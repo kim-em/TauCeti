@@ -9,69 +9,84 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoria
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Boundary
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular symbols and the first group cohomology
 
-Let `Γ ≤ SL(2, ℤ)` act on an `R`-module `V` through a representation `ρ`. A modular symbol
-`φ ∈ Symb_Γ(V)` and a base cusp `x` give the function `γ ↦ φ({γ x} - {x})` on `Γ`, the value of
-`φ` on the path from `x` to `γ x`. Additivity of `φ` on paths and its equivariance give the
-cocycle identity `φ({γ η x} - {x}) = ρ(γ) φ({η x} - {x}) + φ({γ x} - {x})`, and moving the base
-cusp from `x` to `y` changes the cocycle by the coboundary of `φ({y} - {x})`. So `φ` has a class
-`δ(φ) ∈ H¹(Γ, V)` independent of the base cusp. Up to sign, `δ` is the connecting map of
-`Hom_Γ(-, V)` on the sequence `0 → Δ₀ → ℤ[ℙ¹(ℚ)] → ℤ → 0`; it is built here from the explicit
-cocycle, in Mathlib's degree-one group cohomology.
+Let $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` act on an $`R`-module $`V` through a
+representation $`\rho`. A modular symbol $`\varphi \in \operatorname{Symb}_\Gamma(V)` and a base
+cusp $`x` give the function $`\gamma \mapsto \varphi(\{\gamma x\} - \{x\})` on $`\Gamma`, the value
+of $`\varphi` on the path from $`x` to $`\gamma x`. Additivity of $`\varphi` on paths and its
+equivariance give the cocycle identity
+$`\varphi(\{\gamma \eta x\} - \{x\}) = \rho(\gamma) \varphi(\{\eta x\} - \{x\}) + \varphi(\{\gamma x\} - \{x\})`,
+and moving the base cusp from $`x` to $`y` changes the cocycle by the coboundary of
+$`\varphi(\{y\} - \{x\})`. So $`\varphi` has a class $`\delta(\varphi) \in H^1(\Gamma, V)`
+independent of the base cusp. Up to sign, $`\delta` is the connecting map of
+$`\operatorname{Hom}_{\Gamma}(-, V)` on the sequence
+$`0 \to \Delta_0 \to \mathbb{Z}[\mathbb{P}^1(\mathbb{Q})] \to \mathbb{Z} \to 0`; it is built here
+from the explicit cocycle, in Mathlib's degree-one group cohomology.
 
 Together with the boundary symbols of
-`TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Boundary`, this gives the **boundary exact
-sequence of modular symbols**
-`0 → V^Γ → BSymb_Γ(V) → Symb_Γ(V) → H¹(Γ, V) → ∏_c H¹(Γ_c, V)`,
-exact for every subgroup `Γ` and every representation `V`, with no invertibility hypothesis.
-The last map is the product of the restrictions to the stabilisers `Γ_c` of the cusps `c`. Its
-kernel, the classes vanishing on every cusp stabiliser, is parabolic cohomology; the sequence
-identifies it with the image of `δ`, and identifies the kernel of `δ` with the Eisenstein symbols.
+{module}`TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Boundary`, this gives the *boundary
+exact sequence of modular symbols*
+$`0 \to V^\Gamma \to \operatorname{BSymb}_\Gamma(V) \to \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V) \to \prod_c H^1(\Gamma_c, V)`,
+exact for every subgroup $`\Gamma` and every representation $`V`, with no invertibility hypothesis.
+The last map is the product of the restrictions to the stabilisers $`\Gamma_c` of the cusps $`c`.
+Its kernel, the classes vanishing on every cusp stabiliser, is parabolic cohomology; the sequence
+identifies it with the image of $`\delta`, and identifies the kernel of $`\delta` with the
+Eisenstein symbols.
 
-* The kernel of `δ` is `Eis_Γ(V)`: if `φ({γ x} - {x}) = ρ(γ) v - v`, then `c ↦ φ({c} - {x}) + v`
-  is a boundary symbol restricting to `φ`.
-* The image of `δ` is the kernel of the restrictions: moving the base point to a cusp `c` shows
-  that `δ(φ)` vanishes on `Γ_c`; conversely, a cocycle that is a coboundary on every cusp
-  stabiliser is the defect `F(γ c) - ρ(γ) F(c)` of a function `F` on the cusps
-  (`groupCohomology.exists_forall_apply_smul_eq_iff`), and `F` restricts to a modular symbol
-  with class `δ(F)` equal to the class of the cocycle.
+* The kernel of $`\delta` is $`\operatorname{Eis}_\Gamma(V)`: if
+  $`\varphi(\{\gamma x\} - \{x\}) = \rho(\gamma) v - v`, then
+  $`c \mapsto \varphi(\{c\} - \{x\}) + v` is a boundary symbol restricting to $`\varphi`.
+* The image of $`\delta` is the kernel of the restrictions: moving the base point to a cusp $`c`
+  shows that $`\delta(\varphi)` vanishes on $`\Gamma_c`; conversely, a cocycle that is a coboundary
+  on every cusp stabiliser is the defect $`F(\gamma c) - \rho(\gamma) F(c)` of a function $`F` on
+  the cusps ({name}`groupCohomology.exists_forall_apply_smul_eq_iff`), and $`F` restricts to a
+  modular symbol with class $`\delta(F)` equal to the class of the cocycle.
 
-Since the stabiliser of `γ c` is the conjugate of the stabiliser of `c`, it suffices to restrict
-to one cusp in each `Γ`-orbit; the statement here quantifies over all cusps. Mathlib's group
-cohomology takes the scalars and the coefficients in the universe of the group, so `R` and `V`
-live in `Type` here.
+Since the stabiliser of $`\gamma c` is the conjugate of the stabiliser of $`c`, it suffices to
+restrict to one cusp in each $`\Gamma`-orbit; the statement here quantifies over all cusps.
+Mathlib's group cohomology takes the scalars and the coefficients in the universe of the group, so
+$`R` and $`V` live in {lean}`Type` here.
 
 ## Main definitions
 
-* `TauCeti.ModularSymbol.toCocycles₁ ρ x`: the cocycle `γ ↦ φ({γ x} - {x})` of a modular symbol,
-  for a base cusp `x`.
-* `TauCeti.ModularSymbol.toH1 ρ`: the map `δ : Symb_Γ(V) → H¹(Γ, V)`.
-* `TauCeti.ModularSymbol.cuspStabilizer Γ c`: the stabiliser `Γ_c` of a cusp `c` in `Γ`.
+* {forward_lean}`TauCeti.ModularSymbol.toCocycles₁ ρ x`: the cocycle
+  $`\gamma \mapsto \varphi(\{\gamma x\} - \{x\})` of a modular symbol, for a base cusp $`x`.
+* {forward_lean}`TauCeti.ModularSymbol.toH1 ρ`: the map
+  $`\delta : \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V)`.
+* {forward_lean}`TauCeti.ModularSymbol.cuspStabilizer Γ c`: the stabiliser $`\Gamma_c` of a cusp
+  $`c` in $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`: `δ(φ)` is the class of the cocycle at every
-  base cusp.
-* `TauCeti.ModularSymbol.toH1_eq_zero_iff` and `TauCeti.ModularSymbol.ker_toH1`: exactness at
-  `Symb_Γ(V)`, the kernel of `δ` is `Eis_Γ(V)`.
-* `TauCeti.ModularSymbol.toH1_comp_bsymbRes`: `δ ∘ res = 0`.
-* `TauCeti.ModularSymbol.range_bsymbRes_eq_ker_toH1`: exactness of
-  `BSymb_Γ(V) → Symb_Γ(V) → H¹(Γ, V)`, the image of `res` is the kernel of `δ`.
-* `TauCeti.ModularSymbol.cuspStabilizer_smul_eq_map_conj`: `Γ_{γ c} = γ Γ_c γ⁻¹`.
-* `TauCeti.ModularSymbol.resNatTrans_app_toH1_eq_zero`: `δ(φ)` vanishes on every cusp stabiliser.
-* `TauCeti.ModularSymbol.mem_range_toH1_iff`: exactness at `H¹(Γ, V)`, a class is in the image of
-  `δ` iff it restricts to zero on every cusp stabiliser.
+* {forward}`TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`: $`\delta(\varphi)` is the class of the
+  cocycle at every base cusp.
+* {forward}`TauCeti.ModularSymbol.toH1_eq_zero_iff` and {forward}`TauCeti.ModularSymbol.ker_toH1`:
+  exactness at $`\operatorname{Symb}_\Gamma(V)`, the kernel of $`\delta` is
+  $`\operatorname{Eis}_\Gamma(V)`.
+* {forward}`TauCeti.ModularSymbol.toH1_comp_bsymbRes`: $`\delta \circ \operatorname{res} = 0`.
+* {forward}`TauCeti.ModularSymbol.range_bsymbRes_eq_ker_toH1`: exactness of
+  $`\operatorname{BSymb}_\Gamma(V) \to \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V)`, the image
+  of $`\operatorname{res}` is the kernel of $`\delta`.
+* {forward}`TauCeti.ModularSymbol.cuspStabilizer_smul_eq_map_conj`:
+  $`\Gamma_{\gamma c} = \gamma \Gamma_c \gamma^{-1}`.
+* {forward}`TauCeti.ModularSymbol.resNatTrans_app_toH1_eq_zero`: $`\delta(\varphi)` vanishes on
+  every cusp stabiliser.
+* {forward}`TauCeti.ModularSymbol.mem_range_toH1_iff`: exactness at $`H^1(\Gamma, V)`, a class is in
+  the image of $`\delta` iff it restricts to zero on every cusp stabiliser.
 
 ## References
 
-* G. Wiese, *Computational arithmetic of modular forms*, in *Notes from the International Autumn
+* G. Wiese, _Computational arithmetic of modular forms_, in *Notes from the International Autumn
   School on Computational Number Theory*, Tutor. Sch. Workshops Math. Sci., Birkhäuser, 2019,
   Lemma 5.2, Proposition 4.14 and the proof of Proposition 6.7(a).
-* R. Pollack and G. Stevens, *Overconvergent modular symbols and `p`-adic `L`-functions*,
-  Ann. Sci. Éc. Norm. Supér. (4) **44** (2011), 1–42, §2.1.
+* R. Pollack and G. Stevens, _Overconvergent modular symbols and $`p`-adic $`L`-functions_,
+  Ann. Sci. Éc. Norm. Supér. (4) *44* (2011), 1–42, §2.1.
 -/
 
 public section
@@ -93,9 +108,10 @@ section Cocycle
 
 variable (ρ : Representation R Γ V)
 
-/-- **The cocycle of a modular symbol** at the base cusp `x`: the one-cocycle
-`γ ↦ φ({γ x} - {x})` of `Γ` with values in `V`, the value of `φ` on the path from `x` to `γ x`.
-Its class in `H¹(Γ, V)` does not depend on `x` (`TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`). -/
+/-- *The cocycle of a modular symbol* at the base cusp {lean}`x`: the one-cocycle
+$`\gamma \mapsto \varphi(\{\gamma x\} - \{x\})` of {lean}`Γ` with values in {lean}`V`, the value of
+$`\varphi` on the path from {lean}`x` to $`\gamma x`. Its class in $`H^1(\Gamma, V)` does not depend
+on {lean}`x` ({forward}`TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`). -/
 noncomputable def toCocycles₁ (x : OnePoint ℚ) : symb ρ →ₗ[R] cocycles₁ (Rep.of ρ) where
   toFun φ := ⟨fun γ ↦ (φ : degreeZero ℤ →+ V) (divisor ℤ x (mapGL ℚ (γ : SL(2, ℤ)) • x)), by
     refine (mem_cocycles₁_iff _).2 fun γ η ↦ ?_
@@ -114,8 +130,8 @@ theorem toCocycles₁_apply (x : OnePoint ℚ) (φ : symb ρ) (γ : Γ) :
     toCocycles₁ ρ x φ γ = (φ : degreeZero ℤ →+ V) (divisor ℤ x (mapGL ℚ (γ : SL(2, ℤ)) • x)) :=
   (rfl)
 
-/-- Moving the base cusp from `x` to `y` changes the cocycle of a modular symbol by the
-coboundary of `φ({y} - {x})`. -/
+/-- Moving the base cusp from {lean}`x` to {lean}`y` changes the cocycle of a modular symbol by the
+coboundary of $`\varphi(\{y\} - \{x\})`. -/
 theorem toCocycles₁_sub_toCocycles₁ (x y : OnePoint ℚ) (φ : symb ρ) :
     ⇑(toCocycles₁ ρ y φ) - ⇑(toCocycles₁ ρ x φ) = fun γ ↦
       ρ γ ((φ : degreeZero ℤ →+ V) (divisor ℤ x y)) - (φ : degreeZero ℤ →+ V) (divisor ℤ x y) := by
@@ -131,29 +147,31 @@ theorem toCocycles₁_sub_toCocycles₁ (x y : OnePoint ℚ) (φ : symb ρ) :
 
 end Cocycle
 
-/-! ### The map to `H¹(Γ, V)` -/
+/-! ### The map to $`H^1(\Gamma, V)` -/
 
 section ToH1
 
 variable (ρ : Representation R Γ V)
 
-/-- **The map `δ : Symb_Γ(V) → H¹(Γ, V)`** sending a modular symbol `φ` to the class of the
-cocycle `γ ↦ φ({γ x} - {x})`. The class does not depend on the base cusp `x`
-(`TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`); the definition uses `x = ∞`. -/
+/-- *The map $`\delta : \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V)`* sending a modular symbol
+$`\varphi` to the class of the cocycle $`\gamma \mapsto \varphi(\{\gamma x\} - \{x\})`. The class
+does not depend on the base cusp $`x` ({forward}`TauCeti.ModularSymbol.toH1_eq_H1π_toCocycles₁`);
+the definition uses $`x = \infty`. -/
 noncomputable def toH1 : symb ρ →ₗ[R] H1 (Rep.of ρ) :=
   (H1π (Rep.of ρ)).hom ∘ₗ toCocycles₁ ρ ∞
 
 variable {ρ}
 
-/-- `δ(φ)` is the class of the cocycle `γ ↦ φ({γ x} - {x})` for every base cusp `x`. -/
+/-- $`\delta(\varphi)` is the class of the cocycle $`\gamma \mapsto \varphi(\{\gamma x\} - \{x\})`
+for every base cusp {lean}`x`. -/
 theorem toH1_eq_H1π_toCocycles₁ (x : OnePoint ℚ) (φ : symb ρ) :
     toH1 ρ φ = H1π (Rep.of ρ) (toCocycles₁ ρ x φ) := by
   refine ((H1π_eq_iff _ _).2 ?_).symm
   rw [toCocycles₁_sub_toCocycles₁]
   exact ⟨_, funext fun γ ↦ d₀₁_hom_apply _ _ γ⟩
 
-/-- **Exactness at `Symb_Γ(V)`**: a modular symbol has zero class in `H¹(Γ, V)` iff it is an
-Eisenstein symbol. -/
+/-- *Exactness at $`\operatorname{Symb}_\Gamma(V)`*: a modular symbol has zero class in
+$`H^1(\Gamma, V)` iff it is an Eisenstein symbol. -/
 theorem toH1_eq_zero_iff (φ : symb ρ) : toH1 ρ φ = 0 ↔ (φ : degreeZero ℤ →+ V) ∈ eis ρ := by
   rw [toH1_eq_H1π_toCocycles₁ ∞, H1π_eq_zero_iff, mem_eis_iff]
   constructor
@@ -175,21 +193,24 @@ theorem toH1_eq_zero_iff (φ : symb ρ) : toH1 ρ φ = 0 ↔ (φ : degreeZero �
     refine ⟨ψ ∞, funext fun γ ↦ ?_⟩
     rw [d₀₁_hom_apply, toCocycles₁_apply, ← hφ, restrictDivisor_divisor, apply_mapGL_smul hψ]
 
-/-- **Exactness at `Symb_Γ(V)`**: the kernel of `δ : Symb_Γ(V) → H¹(Γ, V)` is `Eis_Γ(V)`. -/
+/-- *Exactness at $`\operatorname{Symb}_\Gamma(V)`*: the kernel of
+$`\delta : \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V)` is $`\operatorname{Eis}_\Gamma(V)`. -/
 theorem ker_toH1 : LinearMap.ker (toH1 ρ) = (eis ρ).comap (symb ρ).subtype := by
   ext φ
   exact toH1_eq_zero_iff φ
 
 variable (ρ) in
-/-- `δ ∘ res = 0`: the restriction of a boundary symbol has zero class in `H¹(Γ, V)`. -/
+/-- $`\delta \circ \operatorname{res} = 0`: the restriction of a boundary symbol has zero class in
+$`H^1(\Gamma, V)`. -/
 theorem toH1_comp_bsymbRes : toH1 ρ ∘ₗ bsymbRes ρ = 0 :=
   LinearMap.ext fun ψ ↦ (toH1_eq_zero_iff _).2 <| by
     rw [coe_bsymbRes]
     exact restrictDivisor_mem_eis ψ.property
 
 variable (ρ) in
-/-- **Exactness of `BSymb_Γ(V) → Symb_Γ(V) → H¹(Γ, V)`**: the image of the restriction map is the
-kernel of `δ`. -/
+/-- *Exactness of
+$`\operatorname{BSymb}_\Gamma(V) \to \operatorname{Symb}_\Gamma(V) \to H^1(\Gamma, V)`*: the image
+of the restriction map is the kernel of $`\delta`. -/
 theorem range_bsymbRes_eq_ker_toH1 : LinearMap.range (bsymbRes ρ) = LinearMap.ker (toH1 ρ) := by
   rw [ker_toH1, ← map_subtype_range_bsymbRes,
     Submodule.comap_map_eq_of_injective (symb ρ).injective_subtype]
@@ -200,8 +221,9 @@ end ToH1
 
 section CuspStabilizer
 
-/-- **The stabiliser `Γ_c` of a cusp** `c ∈ ℙ¹(ℚ)` in a subgroup `Γ ≤ SL(2, ℤ)`: the elements
-of `Γ` fixing `c` under the Möbius action, as a subgroup of `Γ`. -/
+/-- *The stabiliser $`\Gamma_c` of a cusp* $`c \in \mathbb{P}^1(\mathbb{Q})` in a subgroup
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`: the elements of {lean}`Γ` fixing {lean}`c` under the
+Möbius action, as a subgroup of {lean}`Γ`. -/
 def cuspStabilizer (Γ : Subgroup SL(2, ℤ)) (c : OnePoint ℚ) : Subgroup Γ :=
   (MulAction.stabilizer (GL (Fin 2) ℚ) c).comap ((mapGL ℚ).comp Γ.subtype)
 
@@ -249,7 +271,8 @@ theorem coe_cuspFixedPointsEquivInvariants_symm_apply (x : OnePoint ℚ)
 
 end
 
-/-- The stabiliser of the cusp `γ c` is the conjugate `γ Γ_c γ⁻¹` of the stabiliser of `c`. -/
+/-- The stabiliser of the cusp $`\gamma c` is the conjugate $`\gamma \Gamma_c \gamma^{-1}` of the
+stabiliser of {lean}`c`. -/
 theorem cuspStabilizer_smul_eq_map_conj (γ : Γ) (c : OnePoint ℚ) :
     cuspStabilizer Γ (mapGL ℚ (γ : SL(2, ℤ)) • c) =
       (cuspStabilizer Γ c).map (MulAut.conj γ).toMonoidHom := by
@@ -259,17 +282,19 @@ theorem cuspStabilizer_smul_eq_map_conj (γ : Γ) (c : OnePoint ℚ) :
 
 variable {ρ : Representation R Γ V}
 
-/-- The class `δ(φ)` restricts to zero on every cusp stabiliser `Γ_c`: with base cusp `c`, the
-cocycle `γ ↦ φ({γ c} - {c})` vanishes on `Γ_c`. -/
+/-- The class $`\delta(\varphi)` restricts to zero on every cusp stabiliser $`\Gamma_c`: with base
+cusp {lean}`c`, the cocycle $`\gamma \mapsto \varphi(\{\gamma c\} - \{c\})` vanishes on $`\Gamma_c`.
+-/
 theorem resNatTrans_app_toH1_eq_zero (c : OnePoint ℚ) (φ : symb ρ) :
     (resNatTrans R (cuspStabilizer Γ c).subtype 1).app (Rep.of ρ) (toH1 ρ φ) = 0 := by
   rw [toH1_eq_H1π_toCocycles₁ c, resNatTrans_app_H1π_eq_zero_iff]
   exact ⟨0, fun γ hγ ↦ by rw [toCocycles₁_apply, mem_cuspStabilizer_iff.1 hγ]; simp⟩
 
-/-- **Exactness at `H¹(Γ, V)`** of the boundary exact sequence: a class in `H¹(Γ, V)` is `δ(φ)` for
-a modular symbol `φ` iff it restricts to zero on the stabiliser `Γ_c` of every cusp `c`. A cocycle
-that is a coboundary on every cusp stabiliser is the defect `F(γ c) - ρ(γ) F(c)` of a function `F`
-on the cusps, and its class is `δ` of the restriction of `F` to the degree-zero divisors. -/
+/-- *Exactness at $`H^1(\Gamma, V)`* of the boundary exact sequence: a class in $`H^1(\Gamma, V)` is
+$`\delta(\varphi)` for a modular symbol $`\varphi` iff it restricts to zero on the stabiliser
+$`\Gamma_c` of every cusp $`c`. A cocycle that is a coboundary on every cusp stabiliser is the
+defect $`F(\gamma c) - \rho(\gamma) F(c)` of a function $`F` on the cusps, and its class is
+$`\delta` of the restriction of $`F` to the degree-zero divisors. -/
 theorem mem_range_toH1_iff (y : H1 (Rep.of ρ)) :
     y ∈ LinearMap.range (toH1 ρ) ↔
       ∀ c : OnePoint ℚ, (resNatTrans R (cuspStabilizer Γ c).subtype 1).app (Rep.of ρ) y = 0 := by

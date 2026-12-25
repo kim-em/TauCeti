@@ -7,33 +7,37 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slashing by the main involution
 
-The classical adjoint theory of the Hecke operators is written with the **main involution**
-`α^ι = (det α) · α⁻¹` rather than with `α⁻¹`, because `α ↦ α^ι` preserves the integral matrices
-and so acts on the Hecke cosets, which `α ↦ α⁻¹` does not. This file records what the weight-`k`
-slash does to it. On `GL(2, R)` the main involution is `Matrix.adjugate`, so
-`Matrix.GeneralLinearGroup.adjugate` is the map in question:
+The classical adjoint theory of the Hecke operators is written with the *main involution*
+$`\alpha^{\iota} = (\det \alpha) \cdot \alpha^{-1}` rather than with $`\alpha^{-1}`, because
+$`\alpha \mapsto \alpha^{\iota}` preserves the integral matrices and so acts on the Hecke cosets,
+which $`\alpha \mapsto \alpha^{-1}` does not. This file records what the weight-$`k` slash does to
+it. On $`\operatorname{GL}(2, R)` the main involution is {name}`Matrix.adjugate`, so
+{name}`Matrix.GeneralLinearGroup.adjugate` is the map in question:
 
-```text
+```
 f ∣[k] α^ι = (det α) ^ (k - 2) • (f ∣[k] α⁻¹).
 ```
 
-The proof reduces to the scalar case `f ∣[k] (u · I) = u ^ (k - 2) • f`, which is
-`ModularForm.slash_scalar` from `TauCeti.NumberTheory.ModularForms.Basic`. No determinant sign
-condition is needed: the scalar `(det α) ^ (k - 2)` is real, so the conjugation `σ` that the slash
-applies on the negative-determinant branch fixes it.
+The proof reduces to the scalar case $`f \mid[k] (u \cdot I) = u^{k - 2} \cdot f`, which is
+{name}`ModularForm.slash_scalar` from {module}`TauCeti.NumberTheory.ModularForms.Basic`. No
+determinant sign condition is needed: the scalar $`(\det \alpha)^{k - 2}` is real, so the
+conjugation $`\sigma` that the slash applies on the negative-determinant branch fixes it.
 
 ## Main results
 
-* `ModularForm.slash_adjugate`: the slash by the main involution, in terms of the slash by
+* {forward}`ModularForm.slash_adjugate`: the slash by the main involution, in terms of the slash by
   the inverse.
 
-The factorization `α^ι = (det α · I) * α⁻¹` it uses is
-`Matrix.GeneralLinearGroup.adjugate_eq_scalar_mul_inv`, in `Adjugate.lean` beside
-`Matrix.GeneralLinearGroup.adjugate`.
+The factorization $`\alpha^{\iota} = (\det \alpha \cdot I) \cdot \alpha^{-1}` it uses is
+{name}`Matrix.GeneralLinearGroup.adjugate_eq_scalar_mul_inv`, in the file Adjugate.lean beside
+{name}`Matrix.GeneralLinearGroup.adjugate`.
 -/
 
 public section
@@ -42,16 +46,21 @@ namespace ModularForm
 
 open UpperHalfPlane Matrix
 
-/-- **The slash by the main involution.** `f ∣[k] α^ι = (det α) ^ (k - 2) • (f ∣[k] α⁻¹)`: the
-involution and the inverse differ by the scalar `det α`, which slashes by `slash_scalar`.
+/-- *The slash by the main involution.*
+$`f \mid[k] \alpha^{\iota} = (\det \alpha)^{k - 2} \cdot (f \mid[k] \alpha^{-1})`: the involution
+and the inverse differ by the scalar $`\det \alpha`, which slashes by {name}`slash_scalar`.
 
 This is the bridge between the two ways of writing the adjoint theory — the change-of-variables
-form, which produces `α⁻¹` and a determinant factor, and the classical form, which uses `α^ι` and
-carries no factor because the involution has absorbed it.
+form, which produces $`\alpha^{-1}` and a determinant factor, and the classical form, which uses
+$`\alpha^{\iota}` and carries no factor because the involution has absorbed it.
 
-Adapted from AINTLIB (github.com/CBirkbeck/AINTLIB @ `6d87d596a537`, Apache-2.0),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean`, whose
-`peterssonAdj` (:322) is this involution. -/
+Adapted from AINTLIB (github.com/CBirkbeck/AINTLIB @ [6d87d596a537][AINTLIB-6d87d59], Apache-2.0),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean][AdjointTheory], whose
+the source's Petersson adjoint declaration peterssonAdj (:322) is this involution.
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+[AdjointTheory]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean
+-/
 @[simp]
 theorem slash_adjugate (k : ℤ) (g : GL (Fin 2) ℝ) (f : ℍ → ℂ) :
     f ∣[k] g.adjugate =

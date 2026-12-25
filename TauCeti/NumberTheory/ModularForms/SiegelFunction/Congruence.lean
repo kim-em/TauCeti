@@ -13,28 +13,33 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.LinearAlgebra.Matrix.RationalVector
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.NumberTheory.ModularForms.SiegelFunction.LevelThree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence invariance of powers and products of Siegel functions
 
-For a row vector `r = a / N` with integral numerator, the power
-`g_r ^ (12 * N / gcd(6, N))` is invariant under the principal congruence subgroup
-`Γ(N)`. More generally, twelfth powers transform by the right matrix action on
-`r`, and `g_r ^ (12 * k)` is unchanged by integral translations of `r` whenever
-both coordinates of `6 * k * r` are integers.
+For a row vector $`r = a / N` with integral numerator, the power
+$`g_r^{12 \cdot N / \gcd(6, N)}` is invariant under the principal congruence subgroup
+$`\Gamma(N)`. More generally, twelfth powers transform by the right matrix action on
+$`r`, and $`g_r^{12 \cdot k}` is unchanged by integral translations of $`r` whenever
+both coordinates of $`6 \cdot k \cdot r` are integers.
 
 The second part of the file proves the Kubert–Lang criterion for a finite product
-`∏ g_{aᵢ/N}^{mᵢ}` with integral numerators `aᵢ` and integral exponents `mᵢ`. Suppose that
-`gcd(2, N) N` divides `∑ mᵢ aᵢ₁²` and `∑ mᵢ aᵢ₂²`, and `N` divides `∑ mᵢ aᵢ₁ aᵢ₂` (the
-quadratic relations). Then under `γ ∈ Γ(N)` the product is multiplied by exactly
-`ε ^ ∑ mᵢ`, where `ε` is the multiplier with `g_r(γ τ) = ε g_{r γ}(τ)`. Indeed, writing
-`γ = 1 + N B`, each factor is translated by `aᵢ B`. The resulting roots of unity cancel by
-a parity computation modulo `2N` that uses `det γ = 1`. The multiplier itself has order
-dividing `12 / gcd(12, N)`. This is read off from three products whose behaviour is known
-independently: `g₀ g₁ g₂ = 2 ζ₈` at levels `2` and `4`, and the `SL₂(ℤ)`-invariant product of
-the four level-three functions. Hence the product is `Γ(N)`-invariant as soon as `12` also
-divides `gcd(12, N) ∑ mᵢ`. Unlike the power `12 N / gcd(6, N)`, this condition admits small
-exponents. For example `g_{(0, 1/2)}⁴` is invariant under `Γ(6)`.
+$`\prod_i g_{a_i/N}^{m_i}` with integral numerators $`a_i` and integral exponents $`m_i`. Suppose
+that $`\gcd(2, N) N` divides $`\sum_i m_i a_{i1}^2` and $`\sum_i m_i a_{i2}^2`, and $`N` divides
+$`\sum_i m_i a_{i1} a_{i2}` (the quadratic relations). Then under $`\gamma \in \Gamma(N)` the
+product is multiplied by exactly $`\varepsilon^{\sum_i m_i}`, where $`\varepsilon` is the multiplier
+with $`g_r(\gamma \tau) = \varepsilon g_{r \gamma}(\tau)`. Indeed, writing $`\gamma = 1 + N B`, each
+factor is translated by $`a_i B`. The resulting roots of unity cancel by a parity computation modulo
+$`2N` that uses $`\det \gamma = 1`. The multiplier itself has order dividing $`12 / \gcd(12, N)`.
+This is read off from three products whose behaviour is known independently:
+$`g_0 g_1 g_2 = 2 \zeta_8` at levels $`2` and $`4`, and the
+$`\operatorname{SL}_2(\mathbb{Z})`-invariant product of the four level-three functions. Hence the
+product is $`\Gamma(N)`-invariant as soon as $`12` also divides $`\gcd(12, N) \sum_i m_i`. Unlike
+the power $`12 N / \gcd(6, N)`, this condition admits small exponents. For example $`g_{(0, 1/2)}^4`
+is invariant under $`\Gamma(6)`.
 
 These statements remove the root-of-unity ambiguity from the transformation law.
 They provide the invariance needed to regard the indicated powers and products as modular
@@ -44,22 +49,23 @@ For modular units one additionally excludes integral parameters.
 
 ## Main results
 
-* `TauCeti.ModularForm.siegelFunction_div_pow_smul_of_mem_Gamma`: `g_{a/N}^{12N / gcd(6, N)}`
-  is invariant under `Γ(N)`.
-* `TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`: `g_{a/N}^{12N / gcd(6, N)}`
-  depends only on `a` modulo `N`.
-* `TauCeti.ModularForm.prod_siegelFunction_div_zpow_smul_eq_zpow_mul`: under the quadratic
-  relations, `∏ g_{aᵢ/N}^{mᵢ}` is multiplied by `ε ^ ∑ mᵢ` under `γ ∈ Γ(N)`.
-* `TauCeti.ModularForm.pow_twelve_div_gcd_eq_one_of_mem_Gamma`: the multiplier of `γ ∈ Γ(N)`
-  satisfies `ε ^ (12 / gcd(12, N)) = 1`.
-* `TauCeti.ModularForm.prod_siegelFunction_div_zpow_smul_of_mem_Gamma`: the Kubert–Lang
-  criterion for `∏ g_{aᵢ/N}^{mᵢ}` to be invariant under `Γ(N)`.
+* {forward}`TauCeti.ModularForm.siegelFunction_div_pow_smul_of_mem_Gamma`:
+  $`g_{a/N}^{12N / \gcd(6, N)}` is invariant under $`\Gamma(N)`.
+* {forward}`TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`:
+  $`g_{a/N}^{12N / \gcd(6, N)}` depends only on $`a` modulo $`N`.
+* {forward}`TauCeti.ModularForm.prod_siegelFunction_div_zpow_smul_eq_zpow_mul`: under the quadratic
+  relations, $`\prod_i g_{a_i/N}^{m_i}` is multiplied by $`\varepsilon^{\sum_i m_i}` under
+  $`\gamma \in \Gamma(N)`.
+* {forward}`TauCeti.ModularForm.pow_twelve_div_gcd_eq_one_of_mem_Gamma`: the multiplier of
+  $`\gamma \in \Gamma(N)` satisfies $`\varepsilon^{12 / \gcd(12, N)} = 1`.
+* {forward}`TauCeti.ModularForm.prod_siegelFunction_div_zpow_smul_of_mem_Gamma`: the Kubert–Lang
+  criterion for $`\prod_i g_{a_i/N}^{m_i}` to be invariant under $`\Gamma(N)`.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Chapter 2, §1, and Chapter 3, §5 (the quadratic
+* D. S. Kubert, S. Lang, _Modular Units_, Chapter 2, §1, and Chapter 3, §5 (the quadratic
   relations).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2.
 -/
 
 public section
@@ -71,7 +77,7 @@ open scoped Real MatrixGroups
 namespace TauCeti.ModularForm
 
 /-- Twelfth multiples of the Siegel function transform without a multiplier:
-`g_r(γτ)^(12k) = g_(rγ)(τ)^(12k)`, with a right action on row vectors. -/
+$`g_r(\gamma\tau)^{12k} = g_{r\gamma}(\tau)^{12k}`, with a right action on row vectors. -/
 theorem siegelFunction_pow_twelve_mul_smul (r : Fin 2 → ℝ) (k : ℕ)
     (γ : SL(2, ℤ)) (τ : ℍ) :
     siegelFunction r ↑(γ • τ) ^ (12 * k) =
@@ -80,8 +86,8 @@ theorem siegelFunction_pow_twelve_mul_smul (r : Fin 2 → ℝ) (k : ℕ)
   obtain ⟨ε, hε, hγ⟩ := exists_siegelFunction_smul_eq_mul γ
   rw [hγ, mul_pow, pow_mul ε, hε, one_pow, one_mul]
 
-/-- Integral translation does not change `g_r^(12k)` when the coordinates of
-`6kr` are integral. This includes parameters that are themselves integral. -/
+/-- Integral translation does not change $`g_r^{12k}` when the coordinates of
+$`6kr` are integral. This includes parameters that are themselves integral. -/
 theorem siegelFunction_add_intCast_pow_twelve_mul (r : Fin 2 → ℝ) (s : Fin 2 → ℤ)
     (k : ℕ) (hr : ∀ i, ∃ a : ℤ, (6 * k : ℝ) * r i = a) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction (r + fun i ↦ (s i : ℝ)) τ ^ (12 * k) =
@@ -102,8 +108,8 @@ theorem siegelFunction_add_intCast_pow_twelve_mul (r : Fin 2 → ℝ) (s : Fin 2
     exact Even.neg_one_zpow ⟨z * (6 * k), by push_cast; ring⟩
   rw [siegelFunction_add_intCast r s hτ, mul_pow, mul_pow, hsign, hexp, one_mul, one_mul]
 
-/-- For an integral numerator `a`, the power `g_(a/N)^(12k)` is invariant under
-`Γ(N)` as soon as `N` divides `6k`. -/
+/-- For an integral numerator {lean}`a`, the power $`g_{a/N}^{12k}` is invariant under
+$`\Gamma(N)` as soon as {lean}`N` divides $`6k`. -/
 theorem siegelFunction_div_pow_twelve_mul_smul_of_mem_Gamma {N : ℕ}
     (a : Fin 2 → ℤ) (k : ℕ) (hk : N ∣ 6 * k) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) (τ : ℍ) :
@@ -124,8 +130,8 @@ theorem siegelFunction_div_pow_twelve_mul_smul_of_mem_Gamma {N : ℕ}
   push_cast
   field_simp
 
-/-- The standard exponent `12N / gcd(6,N)` kills both multipliers for a
-level-`N` Siegel function. This is invariance under `Γ(N)`, not a claim about
+/-- The standard exponent $`12N / \gcd(6,N)` kills both multipliers for a
+level-{lean}`N` Siegel function. This is invariance under $`\Gamma(N)`, not a claim about
 its Fourier coefficients or its behavior at cusps. -/
 theorem siegelFunction_div_pow_smul_of_mem_Gamma {N : ℕ}
     (a : Fin 2 → ℤ) {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma N) (τ : ℍ) :
@@ -135,9 +141,9 @@ theorem siegelFunction_div_pow_smul_of_mem_Gamma {N : ℕ}
   exact siegelFunction_div_pow_twelve_mul_smul_of_mem_Gamma a _
     ⟨_, (Nat.mul_div_gcd_eq_div_gcd_mul 6 N).trans (mul_comm _ _)⟩ hγ τ
 
-/-- **`g_{a/N}^{12N / gcd(6, N)}` depends only on `a` modulo `N`**: if the integral vectors `a`
-and `b` are congruent modulo `N`, then `g_{a/N}` and `g_{b/N}` differ by a root of unity killed
-by the exponent `12N / gcd(6, N)`. -/
+/-- *$`g_{a/N}^{12N / \gcd(6, N)}` depends only on {lean}`a` modulo {lean}`N`*: if the integral
+vectors {lean}`a` and {lean}`b` are congruent modulo {lean}`N`, then $`g_{a/N}` and $`g_{b/N}`
+differ by a root of unity killed by the exponent $`12N / \gcd(6, N)`. -/
 theorem siegelFunction_div_pow_eq_of_intCast_eq {N : ℕ} {a b : Fin 2 → ℤ}
     (hab : ∀ i, (a i : ZMod N) = b i) (τ : ℍ) :
     siegelFunction (fun i ↦ (a i : ℝ) / N) τ ^ (12 * N / Nat.gcd 6 N) =
@@ -162,7 +168,7 @@ theorem siegelFunction_div_pow_eq_of_intCast_eq {N : ℕ} {a b : Fin 2 → ℤ}
 
 /-! ### Products of Siegel functions and the quadratic relations -/
 
-/-- `g_{(0, 1/2)}` has no zero on the upper half-plane, since `g₀ g₁ g₂ = 2 ζ₈`. -/
+/-- $`g_{(0, 1/2)}` has no zero on the upper half-plane, since $`g_0 g_1 g_2 = 2 \zeta_8`. -/
 private theorem siegelFunction_zero_half_ne_zero (τ : ℍ) :
     siegelFunction ![0, 1 / 2] τ ≠ 0 := by
   intro h
@@ -170,7 +176,7 @@ private theorem siegelFunction_zero_half_ne_zero (τ : ℍ) :
   rw [h, zero_mul, zero_mul] at h'
   exact mul_ne_zero two_ne_zero (Complex.exp_ne_zero _) h'.symm
 
-/-- A multiplier of `γ` for the Siegel functions is nonzero. -/
+/-- A multiplier of {lean}`γ` for the Siegel functions is nonzero. -/
 private theorem ne_zero_of_siegelFunction_smul_eq_mul {γ : SL(2, ℤ)} {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
       ε * siegelFunction (r ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom ℝ)) τ) :
@@ -180,7 +186,7 @@ private theorem ne_zero_of_siegelFunction_smul_eq_mul {γ : SL(2, ℤ)} {ε : �
   rw [smul_inv_smul, zero_mul] at h
   exact siegelFunction_zero_half_ne_zero _ h
 
-/-- The multiplier of `γ` for the Siegel functions is unique. -/
+/-- The multiplier of {lean}`γ` for the Siegel functions is unique. -/
 private theorem eq_of_siegelFunction_smul_eq_mul {γ : SL(2, ℤ)} {ε ε' : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
       ε * siegelFunction (r ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom ℝ)) τ)
@@ -194,14 +200,16 @@ private theorem eq_of_siegelFunction_smul_eq_mul {γ : SL(2, ℤ)} {ε ε' : ℂ
   rw [SpecialLinearGroup.vecMul_map_inv_vecMul_map] at h
   exact mul_right_cancel₀ (siegelFunction_zero_half_ne_zero _) h
 
-/-- The integer `N (s₁ s₂ + s₁ + s₂) - (s₁ a₂ - s₂ a₁)` with `s = a B`: for `γ = 1 + N B`, the
-translation `g_{(a/N) γ} = g_{a/N + s}` multiplies `g_{a/N}` by `exp(π i e / N)` for this `e`. -/
+/-- The integer $`N (s_1 s_2 + s_1 + s_2) - (s_1 a_2 - s_2 a_1)` with $`s = a B`: for
+$`\gamma = 1 + N B`, the translation $`g_{(a/N) \gamma} = g_{a/N + s}` multiplies $`g_{a/N}` by
+$`\exp(\pi i e / N)` for this $`e`. -/
 private def translationPhase (N : ℤ) (B : Matrix (Fin 2) (Fin 2) ℤ) (a : Fin 2 → ℤ) : ℤ :=
   N * ((a ᵥ* B) 0 * (a ᵥ* B) 1 + (a ᵥ* B) 0 + (a ᵥ* B) 1) -
     ((a ᵥ* B) 0 * a 1 - (a ᵥ* B) 1 * a 0)
 
-/-- The transformation of one Siegel function of level `N` under `γ = 1 + N B ∈ Γ(N)`, in terms
-of a multiplier `ε` of `γ` and an explicit root of unity. -/
+/-- The transformation of one Siegel function of level {lean}`N` under
+$`\gamma = 1 + N B \in \Gamma(N)`, in terms of a multiplier {lean}`ε` of {lean}`γ` and an explicit
+root of unity. -/
 private theorem siegelFunction_div_smul_eq_mul_exp {N : ℕ} (hN : N ≠ 0) {γ : SL(2, ℤ)}
     {B : Matrix (Fin 2) (Fin 2) ℤ} (hB : (γ : Matrix (Fin 2) (Fin 2) ℤ) = 1 + (N : ℤ) • B)
     {ε : ℂ} (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -220,8 +228,9 @@ private theorem siegelFunction_div_smul_eq_mul_exp {N : ℕ} (hN : N ≠ 0) {γ 
   field_simp
   ring
 
-/-- Parity of the phases in `ZMod 2`: the reduction of `γ = 1 + N B ∈ SL₂(ℤ)` modulo `2`,
-together with the trace relation `B₁₁ + B₂₂ + N det B = 0`, forces the needed cancellation. -/
+/-- Parity of the phases in {lean}`ZMod 2`: the reduction of
+$`\gamma = 1 + N B \in \operatorname{SL}_2(\mathbb{Z})` modulo $`2`, together with the trace
+relation $`B_{11} + B_{22} + N \det B = 0`, forces the needed cancellation. -/
 private theorem translationPhase_parity :
     ∀ n b₀₀ b₀₁ b₁₀ b₁₁ u₀ u₁ w : ZMod 2,
       b₀₀ + b₁₁ + n * (b₀₀ * b₁₁ - b₀₁ * b₁₀) = 0 →
@@ -231,9 +240,10 @@ private theorem translationPhase_parity :
         (n * (b₀₀ * b₁₁ + b₁₀ * b₀₁) - b₀₀ + b₁₁) * w = 0 := by
   decide
 
-/-- **The quadratic relations make the phases cancel.** If `γ = 1 + N B ∈ SL₂(ℤ)` and the
-family `(a_i, m_i)` satisfies the quadratic relations of level `N`, then the weighted sum of the
-phase exponents is divisible by `2N`. -/
+/-- *The quadratic relations make the phases cancel.* If
+$`\gamma = 1 + N B \in \operatorname{SL}_2(\mathbb{Z})` and the family $`(a_i, m_i)` satisfies the
+quadratic relations of level {lean}`N`, then the weighted sum of the phase exponents is divisible by
+$`2N`. -/
 private theorem two_mul_dvd_sum_mul_translationPhase {N : ℕ} (hN : N ≠ 0)
     {B : Matrix (Fin 2) (Fin 2) ℤ}
     (hdet : (1 + N * B 0 0) * (1 + N * B 1 1) - N * B 0 1 * (N * B 1 0) = 1)
@@ -279,11 +289,12 @@ private theorem two_mul_dvd_sum_mul_translationPhase {N : ℕ} (hN : N ≠ 0)
       (by exact_mod_cast congrArg (Int.cast : ℤ → ZMod 2) hdet)
   exact ⟨y - ρ, by push_cast; linear_combination (N : ℤ) * hy⟩
 
-/-- **Products of Siegel functions under `Γ(N)`.** Let `(a_i, m_i)` be a finite family of
-integral numerators and integral exponents satisfying the quadratic relations of level `N`:
-`gcd(2, N) N` divides `∑ mᵢ aᵢ₁²` and `∑ mᵢ aᵢ₂²`, and `N` divides `∑ mᵢ aᵢ₁ aᵢ₂`. If `ε` is a
-multiplier of `γ ∈ Γ(N)` for the Siegel functions, so that `g_r(γ τ) = ε g_{r γ}(τ)` for every
-`r`, then `∏ g_{aᵢ/N}^{mᵢ}` is multiplied by exactly `ε ^ ∑ mᵢ` under `γ`. -/
+/-- *Products of Siegel functions under $`\Gamma(N)`.* Let $`(a_i, m_i)` be a finite family of
+integral numerators and integral exponents satisfying the quadratic relations of level {lean}`N`:
+$`\gcd(2, N) N` divides $`\sum_i m_i a_{i1}^2` and $`\sum_i m_i a_{i2}^2`, and {lean}`N` divides
+$`\sum_i m_i a_{i1} a_{i2}`. If {lean}`ε` is a multiplier of $`\gamma \in \Gamma(N)` for the Siegel
+functions, so that $`g_r(\gamma \tau) = \varepsilon g_{r \gamma}(\tau)` for every $`r`, then
+$`\prod_i g_{a_i/N}^{m_i}` is multiplied by exactly $`\varepsilon^{\sum_i m_i}` under {lean}`γ`. -/
 theorem prod_siegelFunction_div_zpow_smul_eq_zpow_mul {N : ℕ} {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -326,10 +337,11 @@ theorem prod_siegelFunction_div_zpow_smul_eq_zpow_mul {N : ℕ} {γ : SL(2, ℤ)
   rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, hphase, mul_one,
     Finset.prod_zpow_eq_zpow_sum_of_isUnit _ (ne_zero_of_siegelFunction_smul_eq_mul hε).isUnit]
 
-/-! ### The multiplier on `Γ(N)` -/
+/-! ### The multiplier on $`\Gamma(N)` -/
 
-/-- On `Γ(2)` the multiplier is a sixth root of unity: `(g₀ g₁ g₂)²` is the constant `(2 ζ₈)²`,
-and its family `2 · {(0, 1), (1, 0), (1, 1)} / 2` satisfies the quadratic relations of level `2`. -/
+/-- On $`\Gamma(2)` the multiplier is a sixth root of unity: $`(g_0 g_1 g_2)^2` is the constant
+$`(2 \zeta_8)^2`, and its family $`2 \cdot \{(0, 1), (1, 0), (1, 1)\} / 2` satisfies the quadratic
+relations of level $`2`. -/
 private theorem pow_six_eq_one_of_mem_Gamma_two {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma 2) {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -354,8 +366,9 @@ private theorem pow_six_eq_one_of_mem_Gamma_two {γ : SL(2, ℤ)}
     simpa using this
   exact_mod_cast h'
 
-/-- On `Γ(4)` the multiplier is a cube root of unity: `g₀ g₁ g₂` is the constant `2 ζ₈`, and its
-family `{(0, 2), (2, 0), (2, 2)} / 4` satisfies the quadratic relations of level `4`. -/
+/-- On $`\Gamma(4)` the multiplier is a cube root of unity: $`g_0 g_1 g_2` is the constant
+$`2 \zeta_8`, and its family $`\{(0, 2), (2, 0), (2, 2)\} / 4` satisfies the quadratic relations of
+level $`4`. -/
 private theorem pow_three_eq_one_of_mem_Gamma_four {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma 4) {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -379,9 +392,9 @@ private theorem pow_three_eq_one_of_mem_Gamma_four {γ : SL(2, ℤ)}
     simpa using this
   exact_mod_cast h'
 
-/-- On `Γ(3)` the multiplier is a fourth root of unity: the product of the four level-three
-Siegel functions is invariant under `SL₂(ℤ)` and nowhere zero, and its family
-`{(0, 1), (1, 0), (1, 1), (1, 2)} / 3` satisfies the quadratic relations of level `3`. -/
+/-- On $`\Gamma(3)` the multiplier is a fourth root of unity: the product of the four level-three
+Siegel functions is invariant under $`\operatorname{SL}_2(\mathbb{Z})` and nowhere zero, and its
+family $`\{(0, 1), (1, 0), (1, 1), (1, 2)\} / 3` satisfies the quadratic relations of level $`3`. -/
 private theorem pow_four_eq_one_of_mem_Gamma_three {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma 3) {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -421,9 +434,10 @@ private theorem pow_four_eq_one_of_mem_Gamma_three {γ : SL(2, ℤ)}
     simpa using this
   exact_mod_cast h'
 
-/-- **The multiplier on `Γ(N)`.** If `γ ∈ Γ(N)` and `ε` is a multiplier of `γ` for the Siegel
-functions, so that `g_r(γ τ) = ε g_{r γ}(τ)` for every `r`, then `ε` is a root of unity of order
-dividing `12 / gcd(12, N)`. In particular `ε = 1` when `12 ∣ N`. -/
+/-- *The multiplier on $`\Gamma(N)`.* If $`\gamma \in \Gamma(N)` and {lean}`ε` is a multiplier of
+{lean}`γ` for the Siegel functions, so that $`g_r(\gamma \tau) = \varepsilon g_{r \gamma}(\tau)` for
+every $`r`, then {lean}`ε` is a root of unity of order dividing $`12 / \gcd(12, N)`. In particular
+$`\varepsilon = 1` when $`12 \mid N`. -/
 theorem pow_twelve_div_gcd_eq_one_of_mem_Gamma {N : ℕ} {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) {ε : ℂ}
     (hε : ∀ (r : Fin 2 → ℝ) (τ : ℍ), siegelFunction r ↑(γ • τ) =
@@ -458,14 +472,15 @@ theorem pow_twelve_div_gcd_eq_one_of_mem_Gamma {N : ℕ} {γ : SL(2, ℤ)}
     rw [show 4 = 3 + 1 by rfl, pow_add, h₄ (dvd_trans (by norm_num) hdN), one_mul] at h4
     simpa using h4
 
-/-- **The Kubert–Lang congruence criterion.** Let `(a_i, m_i)` be a finite family of integral
+/-- *The Kubert–Lang congruence criterion.* Let $`(a_i, m_i)` be a finite family of integral
 numerators and integral exponents such that
-* `gcd(2, N) N` divides `∑ mᵢ aᵢ₁²` and `∑ mᵢ aᵢ₂²`,
-* `N` divides `∑ mᵢ aᵢ₁ aᵢ₂`, and
-* `12` divides `gcd(12, N) ∑ mᵢ`.
+* $`\gcd(2, N) N` divides $`\sum_i m_i a_{i1}^2` and $`\sum_i m_i a_{i2}^2`,
+* {lean}`N` divides $`\sum_i m_i a_{i1} a_{i2}`, and
+* $`12` divides $`\gcd(12, N) \sum_i m_i`.
 
-Then the product `∏ g_{aᵢ/N}^{mᵢ}` of Siegel functions is invariant under `Γ(N)`. This removes
-every root of unity from the transformation law: no power of the product needs to be taken. -/
+Then the product $`\prod_i g_{a_i/N}^{m_i}` of Siegel functions is invariant under $`\Gamma(N)`.
+This removes every root of unity from the transformation law: no power of the product needs to be
+taken. -/
 theorem prod_siegelFunction_div_zpow_smul_of_mem_Gamma {N : ℕ} {ι : Type*} (s : Finset ι)
     (a : ι → Fin 2 → ℤ) (m : ι → ℤ)
     (h₀ : ((Nat.gcd 2 N * N : ℕ) : ℤ) ∣ ∑ i ∈ s, m i * a i 0 ^ 2)

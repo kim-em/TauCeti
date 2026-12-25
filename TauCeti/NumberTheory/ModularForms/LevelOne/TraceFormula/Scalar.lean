@@ -13,25 +13,27 @@ public import TauCeti.RingTheory.Polynomial.Dickson
 public import TauCeti.NumberTheory.HurwitzClassNumber
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+
 /-!
 # The scalar contribution to the level-one trace formula
 
-For a nonzero integer `a`, the scalar matrix `aI` has determinant `a²` and one class modulo
-simultaneous sign. Popa and Zagier's explicit element has coefficient `1/6` on this class. On
-binary forms of degree `w`, `aI` acts by `aʷ`, so its contribution to the ambient trace is
-`(w + 1) aʷ / 6`. This is the scalar term in the ambient conjugacy-type calculation of the
+For a nonzero integer $`a`, the scalar matrix $`aI` has determinant $`a^2` and one class modulo
+simultaneous sign. Popa and Zagier's explicit element has coefficient $`1/6` on this class. On
+binary forms of degree $`w`, $`aI` acts by $`a^w`, so its contribution to the ambient trace is
+$`(w + 1) a^w / 6`. This is the scalar term in the ambient conjugacy-type calculation of the
 Eichler–Selberg trace formula. The period-polynomial transfer gives the cusp-form trace as
-`(tr(Tₙ | W_w) - σ_{w+1}(n))/2`. The scalar term has no Eisenstein correction, and its half
-agrees with the two `t = ±2a` boundary terms involving `H(0) = -1/12`.
+$`(tr(T_n | W_w) - \sigma_{w+1}(n))/2`. The scalar term has no Eisenstein correction, and its half
+agrees with the two $`t = \pm2a` boundary terms involving $`H(0) = -1/12`.
 
 The coefficient is computed from Popa–Zagier's four weighted regions, while the trace uses the
-standard basis of degree-`w` binary monomials. The scalar calculation is independent of the
+standard basis of degree-$`w` binary monomials. The scalar calculation is independent of the
 other elliptic, hyperbolic, and parabolic conjugacy types.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
 -/
 
 public section
@@ -42,7 +44,7 @@ namespace TauCeti
 
 namespace TraceFormulaMatrixModule
 
-/-- The coefficient of a nonzero scalar class in Popa–Zagier's element is `1/6`. -/
+/-- The coefficient of a nonzero scalar class in Popa–Zagier's element is $`1/6`. -/
 theorem coeff_popaZagierElement_scalar {k : Type*} [DivisionRing k] [CharZero k]
     {n : ℤ} (a : ℤ) (h : a * a = n) (ha : a ≠ 0) :
     (popaZagierElement k n).coeff (mk (FixedDetMatrix.diagonal a a h)) = 1 / 6 := by
@@ -52,7 +54,7 @@ theorem coeff_popaZagierElement_scalar {k : Type*} [DivisionRing k] [CharZero k]
       PopaZagier.weight₃, PopaZagier.weight₄, PopaZagier.chainWeight₃,
       h.le, h, not_le.mpr h] <;> norm_num
 
-/-- A scalar matrix acts on degree-`w` binary forms by `aʷ`. -/
+/-- A scalar matrix acts on degree-{lean}`w` binary forms by $`a^w`. -/
 theorem binaryFormAction_scalar {R : Type*} [CommRing R] {n : ℤ}
     (w : ℕ) (hw : Even w) (a : ℤ) (h : a * a = n) :
     binaryFormAction (R := R) hw (mk (FixedDetMatrix.diagonal a a h)) =
@@ -60,7 +62,7 @@ theorem binaryFormAction_scalar {R : Type*} [CommRing R] {n : ℤ}
   simpa only [binaryFormAction_mk, FixedDetMatrix.val_diagonal] using
     (binaryFormRep_op_scalar (R := R) (w := w) a)
 
-/-- The coefficient-weighted scalar action has trace `(w + 1) aʷ / 6`. -/
+/-- The coefficient-weighted scalar action has trace $`(w + 1) a^w / 6`. -/
 theorem coeff_popaZagierElement_mul_trace_binaryFormAction_scalar
     {k : Type*} [Field k] [CharZero k] {n : ℤ}
     (w : ℕ) (hw : Even w) (a : ℤ) (h : a * a = n) (ha : a ≠ 0) :
@@ -73,8 +75,8 @@ theorem coeff_popaZagierElement_mul_trace_binaryFormAction_scalar
   simp only [map_smul, LinearMap.trace_one, finrank_homogeneousSubmodule_fin_two, smul_eq_mul]
   ring
 
-/-- The scalar-class summand of Popa–Zagier's element contributes `(w + 1) aʷ / 6` to the
-trace of its action on all binary forms of degree `w`. -/
+/-- The scalar-class summand of Popa–Zagier's element contributes $`(w + 1) a^w / 6` to the
+trace of its action on all binary forms of degree {lean}`w`. -/
 theorem trace_periodAction_single_scalar {k : Type*} [Field k] [CharZero k]
     {n : ℤ} (w : ℕ) (hw : Even w) (a : ℤ) (h : a * a = n) (ha : a ≠ 0) :
     LinearMap.trace k (homogeneousSubmodule (Fin 2) k w)
@@ -85,7 +87,7 @@ theorem trace_periodAction_single_scalar {k : Type*} [Field k] [CharZero k]
   rw [periodAction_single, map_smul, smul_eq_mul]
   exact coeff_popaZagierElement_mul_trace_binaryFormAction_scalar w hw a h ha
 
-/-- The scalar contribution to the ambient trace matches the pair of `t = ±2a`
+/-- The scalar contribution to the ambient trace matches the pair of $`t = \pm2a`
 terms in Zagier's class-number sum. Both sides are halved when passing to the cusp-form trace. -/
 theorem trace_periodAction_single_scalar_eq_neg_dickson_eval_mul_hurwitzClassNumber_zero
     {k : Type*} [Field k] [CharZero k] {n : ℤ}

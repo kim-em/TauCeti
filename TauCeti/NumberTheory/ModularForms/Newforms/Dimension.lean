@@ -14,26 +14,29 @@ public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.NumberTheory.ModularForms.SturmBound
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of newspaces by divisor-count Möbius inversion
 
-Because each level-raising operator `V_d` is injective, the all-divisor direct-sum decompositions of
-`TauCeti/NumberTheory/ModularForms/Newforms/DirectSum.lean` turn into divisor-count convolutions for
-dimensions:
+Because each level-raising operator $`V_d` is injective, the all-divisor direct-sum decompositions
+of {module}`TauCeti.NumberTheory.ModularForms.Newforms.DirectSum` turn into divisor-count
+convolutions for dimensions:
 
-```text
+```
 dim S_k(Γ₁(N)) = ∑_{M ∣ N} σ₀(N / M) · dim S_k(Γ₁(M))ⁿᵉʷ,
 dim S_k(N, χ)  = ∑_{cond(χ) ∣ M ∣ N} σ₀(N / M) · dim S_k(M, χ_M)ⁿᵉʷ,
 dim S_k(Γ₀(N)) = ∑_{M ∣ N} σ₀(N / M) · dim S_k(M, 1)ⁿᵉʷ.
 ```
 
-Inverting against `(μ * μ) * σ₀ = 1`
-(`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_mul_of_dvd`) gives the newspace dimension
-formulas of Diamond–Shurman, Theorem 5.8.3, in all integral weights `k`, stated in `ℤ` so
-subtraction is not truncated:
+Inverting against $`(\mu \cdot \mu) \cdot \sigma_0 = 1`
+({name}`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_mul_of_dvd`) gives the newspace
+dimension formulas of Diamond–Shurman, Theorem 5.8.3, in all integral weights $`k`, stated in
+$`\mathbb{Z}` so subtraction is not truncated:
 
-```text
+```
 dim S_k(Γ₁(N))ⁿᵉʷ = ∑_{M ∣ N} (μ * μ)(N / M) · dim S_k(Γ₁(M)),
 dim S_k(N, χ)ⁿᵉʷ  = ∑_{cond(χ) ∣ M ∣ N} (μ * μ)(N / M) · dim S_k(M, χ_M),
 dim S_k(N, 1)ⁿᵉʷ  = ∑_{M ∣ N} (μ * μ)(N / M) · dim S_k(Γ₀(M)).
@@ -41,33 +44,34 @@ dim S_k(N, 1)ⁿᵉʷ  = ∑_{M ∣ N} (μ * μ)(N / M) · dim S_k(Γ₀(M)).
 
 ## Main results
 
-* `TauCeti.finrank_cuspFormCharSpace_eq_add`: the dimension of `S_k(N, χ)` is the sum of those of
-  its old and new parts.
-* `TauCeti.finrank_cuspForm_Gamma1_eq_sum_card_divisors_mul`,
-  `TauCeti.finrank_cuspFormCharSpace_eq_sum_dite_card_divisors_mul`,
-  `TauCeti.finrank_cuspForm_Gamma0_eq_sum_card_divisors_mul`: the divisor-count dimension
-  convolutions for `S_k(Γ₁(N))`, `S_k(N, χ)`, and `S_k(Γ₀(N))`.
-* `TauCeti.natCast_finrank_cuspFormsNew_eq_sum_divisors`: the Möbius-inverted dimension formula for
-  `S_k(Γ₁(N))ⁿᵉʷ`.
-* `TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_eq_sum_divisors`: the Möbius-inverted
-  dimension formula for `S_k(N, χ)ⁿᵉʷ`.
-* `TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_eq_sum_divisors`: the
-  Möbius-inverted dimension formula for the trivial-nebentypus (`Γ₀(N)`) newspace.
-* `TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_prime_pow_add_two`: at level
-  `p^(n+2)` the trivial-character new dimension is the second difference of the full cusp
-  dimensions at levels `p^n`, `p^(n+1)` and `p^(n+2)`.
-* `TauCeti.card_newform_eq_newDimension`: the weight-two newforms of trivial character at level
-  `N` are counted by `newDimension N`.
-* `TauCeti.newDimension`: the dimension `g⁺(N)` of the weight-two trivial-nebentypus newspace,
-  and `TauCeti.newDimension_eq_zero_of_index_lt_six`: it vanishes when `[SL(2, ℤ) : Γ₀(N)] < 6`,
-  that is at the levels `1`, `2` and `3`.
+* {forward}`TauCeti.finrank_cuspFormCharSpace_eq_add`: the dimension of $`S_k(N, \chi)` is the sum
+  of those of its old and new parts.
+* {forward}`TauCeti.finrank_cuspForm_Gamma1_eq_sum_card_divisors_mul`,
+  {forward}`TauCeti.finrank_cuspFormCharSpace_eq_sum_dite_card_divisors_mul`,
+  {forward}`TauCeti.finrank_cuspForm_Gamma0_eq_sum_card_divisors_mul`: the divisor-count dimension
+  convolutions for $`S_k(\Gamma_1(N))`, $`S_k(N, \chi)`, and $`S_k(\Gamma_0(N))`.
+* {forward}`TauCeti.natCast_finrank_cuspFormsNew_eq_sum_divisors`: the Möbius-inverted dimension
+  formula for $`S_k(\Gamma_1(N))^{new}`.
+* {forward}`TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_eq_sum_divisors`: the
+  Möbius-inverted dimension formula for $`S_k(N, \chi)^{new}`.
+* {forward}`TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_eq_sum_divisors`: the
+  Möbius-inverted dimension formula for the trivial-nebentypus ($`\Gamma_0(N)`) newspace.
+* {forward}`TauCeti.natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_prime_pow_add_two`: at
+  level $`p^{n+2}` the trivial-character new dimension is the second difference of the full cusp
+  dimensions at levels $`p^n`, $`p^{n+1}` and $`p^{n+2}`.
+* {forward}`TauCeti.card_newform_eq_newDimension`: the weight-two newforms of trivial character at
+  level $`N` are counted by {forward}`TauCeti.newDimension` applied to $`N`.
+* {forward}`TauCeti.newDimension`: the dimension $`g^+(N)` of the weight-two trivial-nebentypus
+  newspace, and {forward}`TauCeti.newDimension_eq_zero_of_index_lt_six`: it vanishes when
+  $`[\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)] < 6`, that is at the levels $`1`, $`2` and
+  $`3`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.3.
-* G. Martin, *Dimensions of the spaces of cuspforms and newforms on `Γ₀(N)` and `Γ₁(N)`*,
-  J. Number Theory 112 (2005), 298–331, for the notation `g⁺(N)`.
+* G. Martin, _Dimensions of the spaces of cuspforms and newforms on $`\Gamma_0(N)` and
+  $`\Gamma_1(N)`_, J. Number Theory 112 (2005), 298–331, for the notation $`g^+(N)`.
 -/
 
 public section
@@ -80,11 +84,12 @@ namespace TauCeti
 
 open _root_.CuspForm
 
-/-! ### The old and new parts of `S_k(N, χ)` -/
+/-! ### The old and new parts of $`S_k(N, \chi)` -/
 
-/-- **The dimension of `S_k(N, χ)` is the sum of those of its old and new parts**:
-`dim S_k(N, χ) = dim S_k(N, χ)ᵒˡᵈ + dim S_k(N, χ)ⁿᵉʷ`, by the old/new decomposition of `S_k(N, χ)`
-(`TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace`). -/
+/-- *The dimension of $`S_k(N, \chi)` is the sum of those of its old and new parts*:
+$`\dim S_k(N, \chi) = \dim S_k(N, \chi)^{old} + \dim S_k(N, \chi)^{new}`, by the old/new
+decomposition of $`S_k(N, \chi)`
+({name}`TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace`). -/
 theorem finrank_cuspFormCharSpace_eq_add {N : ℕ} [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.finrank ℂ (cuspFormCharSpace k χ) =
       Module.finrank ℂ ↥(cuspFormsOld N k ⊓ cuspFormCharSpace k χ) +
@@ -97,8 +102,9 @@ theorem finrank_cuspFormCharSpace_eq_add {N : ℕ} [NeZero N] (k : ℤ) (χ : (Z
 
 /-! ### Forward divisor-count dimension convolutions -/
 
-/-- **Divisor-count dimension formula for `S_k(Γ₁(N))`** (Diamond–Shurman, Theorem 5.8.3):
-`dim S_k(Γ₁(N)) = ∑_{M ∣ N} #(N / M).divisors * dim S_k(Γ₁(M))ⁿᵉʷ`. -/
+/-- *Divisor-count dimension formula for $`S_k(\Gamma_1(N))`* (Diamond–Shurman, Theorem 5.8.3):
+$`\dim S_k(\Gamma_1(N)) = \sum_{M \mid N} \#\operatorname{divisors}(N / M) \cdot \dim S_k(\Gamma_1(M))^{new}`.
+-/
 theorem finrank_cuspForm_Gamma1_eq_sum_card_divisors_mul {N : ℕ} [NeZero N] (k : ℤ) :
     Module.finrank ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) =
       ∑ M : {M : ℕ+ // (M : ℕ) ∣ N},
@@ -109,8 +115,9 @@ theorem finrank_cuspForm_Gamma1_eq_sum_card_divisors_mul {N : ℕ} [NeZero N] (k
     sum_pnatMulDvd_eq_sum_card_divisors_smul (N := N)
       (fun m ↦ Module.finrank ℂ (cuspFormsNew (m : ℕ) k))
 
-/-- **Divisor-count dimension formula for `S_k(N, χ)`** (Diamond–Shurman, Theorem 5.8.3):
-`dim S_k(N, χ) = ∑_{cond(χ) ∣ M ∣ N} #(N / M).divisors * dim S_k(M, χ_M)ⁿᵉʷ`. -/
+/-- *Divisor-count dimension formula for $`S_k(N, \chi)`* (Diamond–Shurman, Theorem 5.8.3):
+$`\dim S_k(N, \chi) = \sum_{\operatorname{cond}(\chi) \mid M \mid N} \#\operatorname{divisors}(N / M) \cdot \dim S_k(M, \chi_M)^{new}`.
+-/
 theorem finrank_cuspFormCharSpace_eq_sum_dite_card_divisors_mul {N : ℕ} [NeZero N] (k : ℤ)
     (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.finrank ℂ (cuspFormCharSpace k χ) =
@@ -132,8 +139,9 @@ theorem finrank_cuspFormCharSpace_eq_sum_dite_card_divisors_mul {N : ℕ} [NeZer
         (DirichletCharacter.changeLevel h
           (DirichletCharacter.primitiveCharacter (MulChar.ofUnitHom χ))).toUnitHom))
 
-/-- **Divisor-count dimension formula for `S_k(Γ₀(N))`**:
-`dim S_k(Γ₀(N)) = ∑_{M ∣ N} #(N / M).divisors * dim S_k(M, 1)ⁿᵉʷ`. -/
+/-- *Divisor-count dimension formula for $`S_k(\Gamma_0(N))`*:
+$`\dim S_k(\Gamma_0(N)) = \sum_{M \mid N} \#\operatorname{divisors}(N / M) \cdot \dim S_k(M, 1)^{new}`.
+-/
 theorem finrank_cuspForm_Gamma0_eq_sum_card_divisors_mul {N : ℕ} [NeZero N] (k : ℤ) :
     Module.finrank ℂ (CuspForm ((Gamma0 N).map (mapGL ℝ)) k) =
       ∑ M : {M : ℕ+ // (M : ℕ) ∣ N},
@@ -149,8 +157,9 @@ theorem finrank_cuspForm_Gamma0_eq_sum_card_divisors_mul {N : ℕ} [NeZero N] (k
 
 /-! ### Möbius-inverted newspace dimension formulas -/
 
-/-- **Dimension of the `Γ₁(N)` newspace** (Diamond–Shurman, Theorem 5.8.3):
-`dim S_k(Γ₁(N))ⁿᵉʷ = ∑_{M ∣ N} (μ * μ)(N / M) · dim S_k(Γ₁(M))`, in all integral weights `k`. -/
+/-- *Dimension of the $`\Gamma_1(N)` newspace* (Diamond–Shurman, Theorem 5.8.3):
+$`\dim S_k(\Gamma_1(N))^{new} = \sum_{M \mid N} (\mu \cdot \mu)(N / M) \cdot \dim S_k(\Gamma_1(M))`,
+in all integral weights {lean}`k`. -/
 theorem natCast_finrank_cuspFormsNew_eq_sum_divisors {N : ℕ} [NeZero N] (k : ℤ) :
     (Module.finrank ℂ (cuspFormsNew N k) : ℤ) =
       ∑ M ∈ N.divisors, (μ * μ) (N / M) *
@@ -173,8 +182,8 @@ theorem natCast_finrank_cuspFormsNew_eq_sum_divisors {N : ℕ} [NeZero N] (k : �
   dsimp only [f]
   rw [coe_pnatDvdEquivDivisors_apply, dite_eq_left M.val.ne_zero, Nat.cast_mul]
 
-/-- Dimension in `ℤ` of the fixed-nebentypus newspace `S_k(d, χ_d)ⁿᵉʷ` for `cond(χ) ∣ d` and
-`d ≠ 0`, extended by `0` elsewhere. -/
+/-- Dimension in $`\mathbb{Z}` of the fixed-nebentypus newspace $`S_k(d, \chi_d)^{new}` for
+$`\operatorname{cond}(\chi) \mid d` and $`d \ne 0`, extended by $`0` elsewhere. -/
 private noncomputable def newCharSpaceDim {N : ℕ} (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (d : ℕ) : ℤ :=
   if hd : DirichletCharacter.conductor (MulChar.ofUnitHom χ) ∣ d ∧ d ≠ 0 then
     have : NeZero d := ⟨hd.2⟩
@@ -183,8 +192,9 @@ private noncomputable def newCharSpaceDim {N : ℕ} (k : ℤ) (χ : (ZMod N)ˣ �
         (DirichletCharacter.primitiveCharacter (MulChar.ofUnitHom χ))).toUnitHom) : ℤ)
   else 0
 
-/-- At an intermediate divisor `m ∣ N` divisible by `cond(χ)`, the dimension of `S_k(m, χ_m)` over
-`ℤ` expands as the divisor-count sum over `d ∈ m.divisors` of `newCharSpaceDim k χ d`. -/
+/-- At an intermediate divisor $`m \mid N` divisible by $`\operatorname{cond}(\chi)`, the dimension
+of $`S_k(m, \chi_m)` over $`\mathbb{Z}` expands as the divisor-count sum over $`d` in
+{lean}`m.divisors` of {lean}`newCharSpaceDim k χ` at $`d`. -/
 private lemma finrank_cuspFormCharSpace_changeLevel_eq_sum_divisors {N m : ℕ} [NeZero N]
     (hmN : m ∣ N) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (hcm : DirichletCharacter.conductor (MulChar.ofUnitHom χ) ∣ m) :
@@ -225,9 +235,11 @@ private lemma finrank_cuspFormCharSpace_changeLevel_eq_sum_divisors {N m : ℕ} 
     have hcM0 : ¬ (c ∣ M.val ∧ (M.val : ℕ) ≠ 0) := fun h ↦ hcM h.1
     rw [dite_eq_right hcM0, dite_eq_right hcM', mul_zero, Nat.cast_zero]
 
-/-- **Dimension of the fixed-nebentypus newspace `S_k(N, χ)ⁿᵉʷ`** (Diamond–Shurman,
-Theorem 5.8.3): `dim S_k(N, χ)ⁿᵉʷ = ∑_{cond(χ) ∣ M ∣ N} (μ * μ)(N / M) · dim S_k(M, χ_M)` in all
-integral weights `k`, where `χ_M` is the raise of the primitive character of `χ` to level `M`. -/
+/-- *Dimension of the fixed-nebentypus newspace $`S_k(N, \chi)^{new}`* (Diamond–Shurman, Theorem
+5.8.3):
+$`\dim S_k(N, \chi)^{new} = \sum_{\operatorname{cond}(\chi) \mid M \mid N} (\mu \ast \mu)(N / M) \cdot \dim S_k(M, \chi_M)`
+in all integral weights {lean}`k`, where $`\chi_M` is the raise of the primitive character of
+{lean}`χ` to level $`M`. -/
 theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_eq_sum_divisors {N : ℕ} [NeZero N]
     (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     (Module.finrank ℂ ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k χ) : ℤ) =
@@ -273,8 +285,10 @@ theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_eq_sum_divisors {N : 
   · dsimp only [g]
     rw [dite_eq_right hcM, dite_eq_right hcM, mul_zero]
 
-/-- **Dimension of the trivial-nebentypus (`Γ₀(N)`) newspace** (Diamond–Shurman, Theorem 5.8.3):
-`dim S_k(N, 1)ⁿᵉʷ = ∑_{M ∣ N} (μ * μ)(N / M) · dim S_k(Γ₀(M))`, in all integral weights `k`. -/
+/-- *Dimension of the trivial-nebentypus ($`\Gamma_0(N)`) newspace* (Diamond–Shurman, Theorem
+5.8.3):
+$`\dim S_k(N, 1)^{new} = \sum_{M \mid N} (\mu \cdot \mu)(N / M) \cdot \dim S_k(\Gamma_0(M))`, in all
+integral weights {lean}`k`. -/
 theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_eq_sum_divisors {N : ℕ} [NeZero N]
     (k : ℤ) :
     (Module.finrank ℂ ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k (1 : (ZMod N)ˣ →* ℂˣ)) : ℤ) =
@@ -290,7 +304,7 @@ theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_eq_sum_divisors {
 
 /-- At a prime power of exponent at least two, the trivial-character new dimension is
 the second difference of the three consecutive full cusp dimensions. Only the quotients
-`1`, `p` and `p²` contribute to the divisor formula. -/
+$`1`, {lean}`p` and $`p^2` contribute to the divisor formula. -/
 theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_prime_pow_add_two
     {p : ℕ} (hp : p.Prime) (n : ℕ) (k : ℤ) :
     letI : NeZero p := ⟨hp.ne_zero⟩
@@ -319,9 +333,10 @@ theorem natCast_finrank_cuspFormsNew_inf_cuspFormCharSpace_one_prime_pow_add_two
 
 /-! ### The weight-two trivial-nebentypus newspace dimension -/
 
-/-- **The dimension `g⁺(N)` of the weight-two newspace on `Γ₀(N)`**: the complex dimension of the
-intersection of the `Γ₁(N)` newspace `S₂(Γ₁(N))ⁿᵉʷ` with the trivial-nebentypus eigenspace. It is
-the number of weight-two newforms of level `N` with trivial character. -/
+/-- *The dimension $`g^+(N)` of the weight-two newspace on $`\Gamma_0(N)`*: the complex dimension of
+the intersection of the $`\Gamma_1(N)` newspace $`S_2(\Gamma_1(N))^{new}` with the
+trivial-nebentypus eigenspace. It is the number of weight-two newforms of level {lean}`N` with
+trivial character. -/
 noncomputable def newDimension (N : ℕ) [NeZero N] : ℕ :=
   Module.finrank ℂ ↥(cuspFormsNew N 2 ⊓ cuspFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ))
 
@@ -331,16 +346,17 @@ theorem newDimension_def (N : ℕ) [NeZero N] :
   (rfl)
 
 open HeckeRing.GL2 in
-/-- The number of normalized weight-two newforms of trivial character at level `N` equals
-the dimension of the newspace on `Γ₀(N)`. -/
+/-- The number of normalized weight-two newforms of trivial character at level {lean}`N` equals
+the dimension of the newspace on $`\Gamma_0(N)`. -/
 theorem card_newform_eq_newDimension (N : ℕ) [NeZero N] :
     Nat.card {f : Newform N 2 // f.χ = 1} = newDimension N := by
   rw [← Newform.finrank_cuspFormsNew_comap_cuspFormCharSpace, Submodule.finrank_comap_subtype,
     newDimension_def]
 
-/-- **No weight-two newforms at levels of index below six.** If `[SL(2, ℤ) : Γ₀(N)] < 6`, already
-the whole space `S₂(Γ₀(N))` vanishes by the Sturm bound, so `g⁺(N) = 0`. This covers the levels
-`N = 1, 2, 3`, of indices `1, 3, 4`. -/
+/-- *No weight-two newforms at levels of index below six.* If
+$`[\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)] < 6`, already the whole space $`S_2(\Gamma_0(N))`
+vanishes by the Sturm bound, so $`g^+(N) = 0`. This covers the levels $`N = 1, 2, 3`, of indices
+$`1, 3, 4`. -/
 theorem newDimension_eq_zero_of_index_lt_six {N : ℕ} [NeZero N] (h : (Gamma0 N).index < 6) :
     newDimension N = 0 := by
   rw [newDimension_def]
@@ -348,7 +364,7 @@ theorem newDimension_eq_zero_of_index_lt_six {N : ℕ} [NeZero N] (h : (Gamma0 N
   rw [(cuspFormCharSpaceOneEquiv N 2).finrank_eq]
   exact CuspForm.finrank_eq_zero_of_mul_index_lt_twelve (by omega)
 
-/-- There are no weight-two newforms of level one: `g⁺(1) = 0`. -/
+/-- There are no weight-two newforms of level one: $`g^+(1) = 0`. -/
 @[simp]
 theorem newDimension_one : newDimension 1 = 0 :=
   newDimension_eq_zero_of_index_lt_six (by simp)

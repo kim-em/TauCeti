@@ -9,42 +9,55 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Chain.MainPair
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cutoff
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.DescentPair.Jumps
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Weight.Admissible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Main summand weights of admissible data
 
-Let `D` be admissible data, with `m = 2 ^ D.e` lifts, rank `r = 3 ^ D.e'`, string length
-`t = 5 r`, half-gap `g = r ^ 8`, gap `Δ = 2 g`, `k = r + 1 - m`, and lift weights
-`w_j = D.liftWeight j`. A complex embedding of the host field is recorded by its infinite place
-`w` and its sign `ε` (`1` on the CM type, `-1` off it); complex conjugation changes the sign.
+Let $`D` be admissible data, with $`m = 2^{e_D}` lifts, rank $`r = 3^{e'_D}`, string length
+$`t = 5 r`, half-gap $`g = r^8`, gap $`\Delta = 2 g`, $`k = r + 1 - m`, and lift weights
+$`w_j = \operatorname{liftWeight}_D(j)`. A complex embedding of the host field is recorded by its
+infinite place $`w` and its sign $`\varepsilon` ($`1` on the CM type, $`-1` off it); complex
+conjugation changes the sign.
 
-Jumps `J w ε` (a multiset of integers for each place and sign) are *main summand weights*
-`(r', t')` when `1 ≤ r' ≤ r`, `t' ≤ t`, and: for one `j ≤ m`, every jump `u` is low,
-`Δ ≤ 4 |u| ≤ 8 m Δ`, or high, `|ε u + w_j| ≤ t`; at most `r' m / k` jumps at each embedding have
-`|u| ≤ 2 g ²`; and at most `r'` jumps at an embedding and its conjugate together are negative.
+Jumps $`J w \varepsilon` (a multiset of integers for each place and sign) are _main summand weights_
+$`(r', t')` when $`1 \le r' \le r`, $`t' \le t`, and: for one $`j \le m`, every jump $`u` is low,
+$`\Delta \le 4 |u| \le 8 m \Delta`, or high, $`|\varepsilon u + w_j| \le t`; at most $`r' m / k`
+jumps at each embedding have $`|u| \le 2 g^2`; and at most $`r'` jumps at an embedding and its
+conjugate together are negative.
 
 ## Main definitions
 
-* `AdmissibleData.IsMainSummandWeights`: the main summand weight conditions.
+* {forward (full := TauCeti.OneSidedBound.AdmissibleData.IsMainSummandWeights)}`AdmissibleData.IsMainSummandWeights`:
+  the main summand weight conditions.
 
 ## Main results
 
-* `AdmissibleData.two_mul_sq_lt_natAbs_of_abs_sign_mul_add_liftWeight_le`: a jump within `t`
-  of `-ε w_j` has `|u| > 2 g ²`.
-* `AdmissibleData.isMainSummandWeights_descentPair`: the `r` jumps `descentPairJump` of the
-  descent pair for a lift `j ≤ m` are main summand weights `(r, t)`.
-* `AdmissibleData.abs_sign_mul_mainPairJump_add_liftWeight_le`,
-  `AdmissibleData.isMainSummandWeights_mainPair`: the single jump `z - 1 - ε c` of a main pair
-  `(ν, z)` for `j`, with `ν` of weight `-c`, is high, and is a main summand weight `(1, 2 z - 1)`.
+* {forward (full := TauCeti.OneSidedBound.AdmissibleData.two_mul_sq_lt_natAbs_of_abs_sign_mul_add_liftWeight_le)}`AdmissibleData.two_mul_sq_lt_natAbs_of_abs_sign_mul_add_liftWeight_le`:
+  a jump within $`t` of $`-\varepsilon w_j` has $`|u| > 2 g^2`.
+* {forward (full := TauCeti.OneSidedBound.AdmissibleData.isMainSummandWeights_descentPair)}`AdmissibleData.isMainSummandWeights_descentPair`:
+  the $`r` jumps
+  {forward_lean (ns := TauCeti.OneSidedBound.AdmissibleData.IsMainSummandWeights)}`descentPairJump`
+  of the descent pair for a lift $`j \le m` are main summand weights $`(r, t)`.
+* {forward (full := TauCeti.OneSidedBound.AdmissibleData.abs_sign_mul_mainPairJump_add_liftWeight_le)}`AdmissibleData.abs_sign_mul_mainPairJump_add_liftWeight_le`,
+  {forward (full := TauCeti.OneSidedBound.AdmissibleData.isMainSummandWeights_mainPair)}`AdmissibleData.isMainSummandWeights_mainPair`:
+  the single jump $`z - 1 - \varepsilon c` of a main pair $`(\nu, z)` for $`j`, with $`\nu` of
+  weight $`-c`, is high, and is a main summand weight $`(1, 2 z - 1)`.
 
 ## References
 
-The definition and the two instances follow `New.Selmer.IsMainSummandWeights` in
-`New/Congruences/LocalLoss/Basic.lean`, and `New.Selmer.isMainSummandWeights_descentPair`,
-`New.Selmer.abs_mainPair_weight_add_liftWeight_le` and `New.Selmer.isMainSummandWeights_mainPair`
-in `New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean`, of the formal proof in the
-folder `grh` of https://github.com/lsernau/grh-lean at commit
+The definition and the two instances follow the source's structure New.Selmer.IsMainSummandWeights
+in [New/Congruences/LocalLoss/Basic.lean][Basic], and the source's theorem that the descent pair
+gives main summand weights, the source's bound on a main pair weight plus the lift weight and the
+source's theorem that a main pair gives main summand weights in
+[New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean][RowsFromEigensystems], of the
+formal proof in the folder grh of https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean
+[RowsFromEigensystems]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean
 -/
 
 public section
@@ -59,31 +72,33 @@ variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ} (D : AdmissibleData 
 local notation "s" => 22 * D.e
 local notation "E" => P.hostField s
 
-/-- The **main summand weight conditions** `(r', t')` on jumps `J w ε`, one multiset of integers
-for each infinite place `w` and sign `ε` of an embedding at `w`. With `m = 2 ^ D.e`,
-`r = 3 ^ D.e'`, `t = 5 r`, half-gap `g = r ^ 8` and `k = r + 1 - m`: `1 ≤ r' ≤ r` and `t' ≤ t`;
-for one `j ≤ m`, every jump is low, `2 g ≤ 4 |u| ≤ 8 m (2 g)`, or within `t` of `-ε w_j`; at most
-`r' m / k` jumps at each embedding have `|u| ≤ 2 g ²`; and at most `r'` jumps at `(w, ε)` and
-`(w, -ε)` together are negative. -/
+/-- The *main summand weight conditions* $`(r', t')` on jumps $`J w \varepsilon`, one multiset of
+integers for each infinite place $`w` and sign $`\varepsilon` of an embedding at $`w`. With
+$`m = 2^{e_D}`, $`r = 3^{e'_D}`, $`t = 5 r`, half-gap $`g = r^8` and $`k = r + 1 - m`:
+$`1 \le r' \le r` and $`t' \le t`; for one $`j \le m`, every jump is low,
+$`2 g \le 4 |u| \le 8 m (2 g)`, or within $`t` of $`-\varepsilon w_j`; at most $`r' m / k` jumps at
+each embedding have $`|u| \le 2 g^2`; and at most {lean}`r'` jumps at $`(w, \varepsilon)` and
+$`(w, -\varepsilon)` together are negative. -/
 structure IsMainSummandWeights (r' t' : ℕ) (J : InfinitePlace E → ℤˣ → Multiset ℤ) : Prop where
-  /-- The rank satisfies `1 ≤ r' ≤ r`. -/
+  /-- The rank satisfies $`1 \le r' \le r`. -/
   rank_mem : r' ∈ Set.Icc 1 (3 ^ D.e')
-  /-- The string length satisfies `t' ≤ t`. -/
+  /-- The string length satisfies $`t' \le t`. -/
   length_le : t' ≤ 5 * 3 ^ D.e'
-  /-- For one `j ≤ m`, every jump is low or within `t` of `-ε w_j`. -/
+  /-- For one $`j \le m`, every jump is low or within $`t` of $`-\varepsilon w_j`. -/
   low_or_high : ∃ j ≤ 2 ^ D.e, ∀ w ε, ∀ u ∈ J w ε,
     (2 * ((3 : ℕ) ^ D.e') ^ 8 ≤ 4 * u.natAbs ∧
       u.natAbs ≤ 2 * 2 ^ D.e * (2 * ((3 : ℕ) ^ D.e') ^ 8)) ∨
     |(ε : ℤ) * u + D.liftWeight j (P.hostPlaceEquiv s w)| ≤ 5 * 3 ^ D.e'
-  /-- At most `r' m / k` jumps at each embedding have `|u| ≤ 2 g ²`. -/
+  /-- At most $`r' m / k` jumps at each embedding have $`|u| \le 2 g^2`. -/
   card_small_le (w : InfinitePlace E) (ε : ℤˣ) :
     (J w ε).countP (·.natAbs ≤ 2 * (((3 : ℕ) ^ D.e') ^ 8) ^ 2) * (3 ^ D.e' + 1 - 2 ^ D.e) ≤
       r' * 2 ^ D.e
-  /-- At most `r'` jumps at an embedding and at its conjugate together are negative. -/
+  /-- At most {lean}`r'` jumps at an embedding and at its conjugate together are negative. -/
   card_neg_le (w : InfinitePlace E) (ε : ℤˣ) :
     (J w ε).countP (· < 0) + (J w (-ε)).countP (· < 0) ≤ r'
 
-/-- The stem radius `⌊t / 2⌋ + ⌊(k - 1) / 2⌋` of the descent-pair jumps is at most `t`. -/
+/-- The stem radius $`\lfloor t / 2\rfloor + \lfloor(k - 1) / 2\rfloor` of the descent-pair jumps is
+at most $`t`. -/
 private theorem halfLength_add_half_le_five_mul_rank :
     5 * 3 ^ D.e' / 2 + (3 ^ D.e' + 1 - 2 ^ D.e - 1) / 2 ≤ 5 * 3 ^ D.e' := by
   have hm : 2 ^ D.e ≤ 3 ^ D.e' := D.chainLength_le_rank
@@ -91,7 +106,7 @@ private theorem halfLength_add_half_le_five_mul_rank :
   generalize 3 ^ D.e' = r at hm ⊢
   omega
 
-/-- A jump `u` within `t` of `-ε w_j(v)` has `|u| > 2 g ²`. -/
+/-- A jump {lean}`u` within $`t` of $`-\varepsilon w_j(v)` has $`|u| > 2 g^2`. -/
 theorem two_mul_sq_lt_natAbs_of_abs_sign_mul_add_liftWeight_le {j : ℕ} {v : (ZMod (P.q₁ s))ˣ}
     {ε : ℤˣ} {u : ℤ} (h : |(ε : ℤ) * u + D.liftWeight j v| ≤ 5 * 3 ^ D.e') :
     2 * (((3 : ℕ) ^ D.e') ^ 8) ^ 2 < u.natAbs := by
@@ -102,8 +117,10 @@ theorem two_mul_sq_lt_natAbs_of_abs_sign_mul_add_liftWeight_le {j : ℕ} {v : (Z
   rcases Int.units_eq_one_or ε with rfl | rfl <;>
     simp only [Units.val_one, Units.val_neg] at h <;> omega
 
-/-- A jump `u = descentPairJump k (cutoffWeight v) g t j ε i` of the descent pair for a lift
-`j ≤ m`, with `i < r`, is low, `2 g ≤ 4 |u| ≤ 8 m (2 g)`, or within `t` of `-ε w_j(v)`. -/
+/-- A jump
+$`u = \operatorname{descentPairJump}(k, \operatorname{cutoffWeight}(v), g, t, j, \varepsilon, i)` of
+the descent pair for a lift $`j \le m`, with $`i < r`, is low, $`2 g \le 4 |u| \le 8 m (2 g)`, or
+within $`t` of $`-\varepsilon w_j(v)`. -/
 theorem descentPairJump_low_or_high {j i : ℕ} (hj : j ≤ 2 ^ D.e) (hi : i < 3 ^ D.e')
     (v : (ZMod (P.q₁ s))ˣ) (ε : ℤˣ) {u : ℤ} (hu : u = descentPairJump (3 ^ D.e' + 1 - 2 ^ D.e)
       (D.cutoffWeight v) (((3 : ℕ) ^ D.e') ^ 8) (5 * 3 ^ D.e') j ε i) :
@@ -126,9 +143,9 @@ theorem descentPairJump_low_or_high {j i : ℕ} (hj : j ≤ 2 ^ D.e) (hi : i < 3
     exact (abs_sign_mul_descentPairJump_add_liftWeight_le (D.cutoffWeight v) _ j ε
       (by omega)).trans (by exact_mod_cast D.halfLength_add_half_le_five_mul_rank)
 
-/-- The jumps of the descent pair for a lift `j ≤ m`, the `r` integers
-`descentPairJump k (cutoffWeight (P.hostPlaceEquiv s w)) g t j ε i`, `i < r`, at the place `w`,
-are main summand weights `(r, t)`. -/
+/-- The jumps of the descent pair for a lift $`j \le m`, the $`r` integers
+$`\operatorname{descentPairJump}(k, \operatorname{cutoffWeight}(\operatorname{hostPlaceEquiv}(s, w)), g, t, j, \varepsilon, i)`,
+$`i < r`, at the place $`w`, are main summand weights $`(r, t)`. -/
 theorem isMainSummandWeights_descentPair {j : ℕ} (hj : j ≤ 2 ^ D.e) :
     D.IsMainSummandWeights (3 ^ D.e') (5 * 3 ^ D.e') fun w ε ↦
       (Multiset.range (3 ^ D.e')).map (descentPairJump (3 ^ D.e' + 1 - 2 ^ D.e)
@@ -165,8 +182,8 @@ theorem isMainSummandWeights_descentPair {j : ℕ} (hj : j ≤ 2 ^ D.e) :
 
 variable {D} {t B j : ℕ}
 
-/-- The jump `z - 1 - ε c` of a main pair `(ν, z)` for `j`, with `ν` of weight `-c`, at a place
-`w` and sign `ε`, is within `5 r` of `-ε w_j`. -/
+/-- The jump $`z - 1 - \varepsilon c` of a main pair $`(\nu, z)` for {lean}`j`, with $`\nu` of
+weight $`-c`, at a place {lean}`w` and sign {lean}`ε`, is within $`5 r` of $`-\varepsilon w_j`. -/
 theorem abs_sign_mul_mainPairJump_add_liftWeight_le
     {p : CriticalPair (P.hostCMType s) D.auxiliaryPrimePlaces t B} (hp : D.IsMainPair p j)
     (w : InfinitePlace E) (ε : ℤˣ) :
@@ -181,8 +198,8 @@ theorem abs_sign_mul_mainPairJump_add_liftWeight_le
   rcases Int.units_eq_one_or ε with rfl | rfl <;> simp only [Units.val_one, Units.val_neg] <;>
     constructor <;> omega
 
-/-- The single jump `z - 1 - ε c` of a main pair `(ν, z)` for `j`, with `ν` of weight `-c`, is a
-main summand weight `(1, 2 z - 1)`. -/
+/-- The single jump $`z - 1 - \varepsilon c` of a main pair $`(\nu, z)` for {lean}`j`, with $`\nu`
+of weight $`-c`, is a main summand weight $`(1, 2 z - 1)`. -/
 theorem isMainSummandWeights_mainPair
     {p : CriticalPair (P.hostCMType s) D.auxiliaryPrimePlaces t B} (hp : D.IsMainPair p j) :
     D.IsMainSummandWeights 1 (2 * p.point - 1) fun w ε ↦

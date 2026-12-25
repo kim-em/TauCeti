@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate expansion of a smoothed Siegel function
 
-`TauCeti.ModularForm.siegelFunction_pow_div_eq_qTheta` gives the exact comparison
-between the smoothed quotient of Siegel functions and the normalized theta product
-in Kato, *p-adic Hodge theory and values of zeta functions of modular forms*
-(2004), §1.3(3), p. 122. The comparison uses `siegelFunction_eq_qTheta` and keeps the
-Tate parameter factor before reduction of the indices.
+{forward}`TauCeti.ModularForm.siegelFunction_pow_div_eq_qTheta` gives the exact comparison between
+the smoothed quotient of Siegel functions and the normalized theta product in Kato, _p-adic Hodge
+theory and values of zeta functions of modular forms_ (2004), §1.3(3), p. 122. The comparison uses
+{name (full := TauCeti.ModularForm.siegelFunction_eq_qTheta)}`siegelFunction_eq_qTheta` and keeps
+the Tate parameter factor before reduction of the indices.
 -/
 
 public section
@@ -25,10 +28,10 @@ open scoped Real
 namespace TauCeti.ModularForm
 
 /-- The smoothed quotient at unreduced indices is the Tate theta quotient with the factor
-`q^((c² - 1)/12)` and the full phase `(-t)^((c - c²)/2)` (Kato, §1.3(3)).
-The additional sign comes from the convention in `siegelFunction_eq_qTheta`.
-Here `q = exp(2πiτ)` and `t = exp(2πi(r₁τ + r₂))`; the power of `q` is written as an
-exponential in `τ` to avoid a choice of logarithm. -/
+$`q^{(c^2 - 1)/12}` and the full phase $`(-t)^{(c - c^2)/2}` (Kato, §1.3(3)). The additional sign
+comes from the convention in {name}`siegelFunction_eq_qTheta`. Here $`q = \exp(2\pi i\tau)` and
+$`t = \exp(2\pi i(r_1\tau + r_2))`; the power of $`q` is written as an exponential in {lean}`τ` to
+avoid a choice of logarithm. -/
 theorem siegelFunction_pow_div_eq_qTheta (c : ℕ) (r : Fin 2 → ℝ) (τ : ℂ) :
     siegelFunction r τ ^ (c ^ 2) / siegelFunction ((c : ℝ) • r) τ =
       (-1 : ℂ) ^ (((c : ℤ) ^ 2 + c) / 2 + 1) *

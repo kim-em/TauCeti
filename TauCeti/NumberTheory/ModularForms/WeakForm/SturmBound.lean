@@ -8,32 +8,36 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 public import TauCeti.NumberTheory.ModularForms.SturmBound
 public import TauCeti.NumberTheory.ModularForms.WeakForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A Sturm test for weak forms on `Γ(N)`
+# A Sturm test for weak forms on $`\Gamma(N)`
 
-Let `f` be a weak form of weight `k` on `Γ(N)` such that `f Δᵐ` is bounded at every cusp, so that
-`f Δᵐ` is a modular form of weight `K = k + 12 m` on `Γ(N)`, and let
-`B = ⌊max 0 (K [SL₂(ℤ) : Γ(N)]) / 12⌋` be its Sturm bound in the parameter
-`q_N = exp (2 π i τ / N)`, the strict width of `Γ(N)` at `i∞`; so `B = 0` when `K < 0`. In `q_N`
-the discriminant has order `N`
-(`TauCeti.ModularForm.orderTop_laurentQExpansion_discriminant_pow`), so `Δᵐ` has order `m N`.
-Since `f Δᵐ` has no pole at `i∞`, the Laurent expansion of `f` in `q_N` has no coefficient below
-`-m N`. If its coefficients of index `ℓ` with `-m N ≤ ℓ ≤ B - m N` all vanish, then `f Δᵐ`
-vanishes to order greater than `B`, so it is zero by the Sturm bound
-`ModularForm.sturm_bound_finiteIndex_SL2Z`, and so is `f` because `Δ` has no zeros on `ℍ`.
-Boundedness of `f Δᵐ` at every cusp is needed, not only at `i∞`: a pole of `f` at another cusp
-that `Δᵐ` does not clear would make `f Δᵐ` fail to be a modular form.
+Let $`f` be a weak form of weight $`k` on $`\Gamma(N)` such that $`f \Delta^m` is bounded at every
+cusp, so that $`f \Delta^m` is a modular form of weight $`K = k + 12 m` on $`\Gamma(N)`, and let
+$`B = \lfloor\max 0 (K [\operatorname{SL}_2(\mathbb{Z}) : \Gamma(N)]) / 12\rfloor` be its Sturm
+bound in the parameter $`q_N = \exp(2 \pi i \tau / N)`, the strict width of $`\Gamma(N)` at
+$`i\infty`; so $`B = 0` when $`K < 0`. In $`q_N` the discriminant has order $`N`
+({name}`TauCeti.ModularForm.orderTop_laurentQExpansion_discriminant_pow`), so $`\Delta^m` has order
+$`m N`. Since $`f \Delta^m` has no pole at $`i\infty`, the Laurent expansion of $`f` in $`q_N` has
+no coefficient below $`-m N`. If its coefficients of index $`\mathcal{l}` with
+$`-m N \le \mathcal{l} \le B - m N` all vanish, then $`f \Delta^m` vanishes to order greater than
+$`B`, so it is zero by the Sturm bound {name}`ModularForm.sturm_bound_finiteIndex_SL2Z`, and so is
+$`f` because $`\Delta` has no zeros on $`\mathbb{H}`. Boundedness of $`f \Delta^m` at every cusp is
+needed, not only at $`i\infty`: a pole of $`f` at another cusp that $`\Delta^m` does not clear would
+make $`f \Delta^m` fail to be a modular form.
 
 ## Main declarations
 
-* `TauCeti.IsWeakForm.eq_zero_of_sturm_bound`: a weak form on `Γ(N)` whose poles are cleared by
-  `Δᵐ` at every cusp, and whose Laurent coefficients at `i∞` vanish from `-m N` up to `B - m N`,
-  is zero.
+* {forward}`TauCeti.IsWeakForm.eq_zero_of_sturm_bound`: a weak form on $`\Gamma(N)` whose poles are
+  cleared by $`\Delta^m` at every cusp, and whose Laurent coefficients at $`i\infty` vanish from
+  $`-m N` up to $`B - m N`, is zero.
 
 ## References
 
-* J. Sturm, *On the congruence of modular forms*, Number theory (New York, 1984–1985), Lecture
+* J. Sturm, _On the congruence of modular forms_, Number theory (New York, 1984–1985), Lecture
   Notes in Math. 1240, Springer, 1987, 275–280.
 -/
 
@@ -47,12 +51,13 @@ namespace TauCeti
 
 variable {k : ℤ}
 
-/-- **A Sturm test for weak forms on `Γ(N)`.** Let `f` be a weak form of weight `k` on `Γ(N)` such
-that `f Δᵐ` is bounded at every cusp, and let `B = ⌊max 0 ((k + 12 m) [SL₂(ℤ) : Γ(N)]) / 12⌋` be
-the Sturm bound in weight `k + 12 m` (so `B = 0` when `k + 12 m < 0`). If the Laurent
-coefficients of `f` at `i∞` in `q_N = exp (2 π i τ / N)` vanish at every index `ℓ` with
-`-m N ≤ ℓ ≤ B - m N`, then `f = 0`. The coefficients below `-m N` vanish automatically, since
-`f Δᵐ` has no pole at `i∞`. -/
+/-- *A Sturm test for weak forms on $`\Gamma(N)`.* Let {lean}`f` be a weak form of weight {lean}`k`
+on $`\Gamma(N)` such that $`f \Delta^m` is bounded at every cusp, and let
+$`B = \lfloor\max 0 ((k + 12 m) [\operatorname{SL}_2(\mathbb{Z}) : \Gamma(N)]) / 12\rfloor` be the
+Sturm bound in weight $`k + 12 m` (so $`B = 0` when $`k + 12 m < 0`). If the Laurent coefficients of
+{lean}`f` at $`i\infty` in $`q_N = \exp(2 \pi i \tau / N)` vanish at every index $`\mathcal{l}` with
+$`-m N \le \mathcal{l} \le B - m N`, then $`f = 0`. The coefficients below $`-m N` vanish
+automatically, since $`f \Delta^m` has no pole at $`i\infty`. -/
 theorem IsWeakForm.eq_zero_of_sturm_bound {N : ℕ} [NeZero N] {f : ℍ → ℂ} (m : ℕ)
     (hf : IsWeakForm (Gamma N) k f)
     (hpole : ∀ g : SL(2, ℤ),

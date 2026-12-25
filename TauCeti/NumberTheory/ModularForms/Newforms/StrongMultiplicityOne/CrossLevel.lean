@@ -14,53 +14,64 @@ import TauCeti.NumberTheory.DirichletCharacter.PrimeValues
 import TauCeti.NumberTheory.LSeries.DilateSq
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong multiplicity one across levels from the coefficients at the primes
 
-Let `f` and `g` be newforms of the same weight `k` and of levels `N` and `M`, whose Fourier
-coefficients `a_p` agree at every prime `p ∤ N M` outside a finite set. Nothing is assumed about
-their nebentypes `χ` and `χ'`. Then `N = M`, `χ = χ'`, and `f = g` as functions on `ℍ` (Miyake,
-Theorem 4.6.19). By
-`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` it suffices to
-show that `χ` and `χ'` induce the same character modulo `lcm N M`.
+Let $`f` and $`g` be newforms of the same weight $`k` and of levels $`N` and $`M`, whose Fourier
+coefficients $`a_p` agree at every prime $`p \nmid N M` outside a finite set. Nothing is assumed
+about their nebentypes $`\chi` and $`\chi'`. Then $`N = M`, $`\chi = \chi'`, and $`f = g` as
+functions on $`\mathbb{H}` (Miyake, Theorem 4.6.19). By
+{name}`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` it suffices
+to show that $`\chi` and $`\chi'` induce the same character modulo {forward_lean}`Nat.lcm N M`.
 
-The value of a nebentypus at a good prime `ℓ` is not determined by `a_ℓ`. It is recovered from the
-nebentypus identity `Newform.smoothFactor_mul_LFunction_eq`. For a nonzero common multiple `Q` of
-`N` and `M` such that `a_p(f) = a_p(g)` at every prime `p ∤ Q`, write `χ` and `χ'` also for the
-nebentypes raised to level `Q`. On `Re s > k / 2 + 1` the identity has the shape
-`A_f(s) B_f(s) = A_g(s) B_g(s)`, where
+The value of a nebentypus at a good prime $`\mathcal{l}` is not determined by $`a_{\mathcal{l}}`. It
+is recovered from the nebentypus identity
+{name (full := HeckeRing.GL2.Newform.smoothFactor_mul_LFunction_eq)}`Newform.smoothFactor_mul_LFunction_eq`.
+For a nonzero common multiple $`Q` of $`N` and $`M` such that $`a_p(f) = a_p(g)` at every prime
+$`p \nmid Q`, write $`\chi` and $`\chi'` also for the nebentypes raised to level $`Q`. On
+$`\operatorname{Re} s > k / 2 + 1` the identity has the shape $`A_f(s) B_f(s) = A_g(s) B_g(s)`,
+where
 
-`B_f(s) = L(2s - k, χ⁻¹) L(4s - 2k - 1, χ'⁻²) L(2s - k + 1, χ'⁻¹) L(4s - 2k + 2, χ⁻²)`
+$`B_f(s) = L(2s - k, \chi^{-1}) L(4s - 2k - 1, \chi'^{-2}) L(2s - k + 1, \chi'^{-1}) L(4s - 2k + 2, \chi^{-2})`
 
-is a product of Dirichlet L-functions of characters modulo `Q`, `B_g` is the same with `χ` and
-`χ'` exchanged, and `A_f`, `A_g` (`Newform.smoothFactor`) are finite products of constants, powers
-`n^s` and Euler factors at the primes dividing `Q`. So `A_f(s) = D^s ∑ α(n) n^(-s)` for some `D`
-and some nonzero `α` supported on the `Q`-smooth numbers `Nat.factoredNumbers Q.primeFactors`, the
-positive integers all of whose prime factors divide `Q` (`TauCeti.LSeries.IsSmoothFactor`,
-`Newform.isSmoothFactor_smoothFactor`). The coefficients `b_f` of `B_f` are supported on the
-integers prime to `Q`, with `b_f(1) = 1`. Clearing the powers `D^s` and comparing coefficients,
-the `Q`-smooth and the coprime parts separate, so `b_f = b_g`
-(`TauCeti.LSeries.IsSmoothFactor.eq_of_mul_eq_mul`). At the square of a prime `ℓ ∤ Q`,
+is a product of Dirichlet L-functions of characters modulo $`Q`, $`B_g` is the same with $`\chi` and
+$`\chi'` exchanged, and $`A_f`, $`A_g`
+({name (full := HeckeRing.GL2.Newform.smoothFactor)}`Newform.smoothFactor`) are finite products of
+constants, powers $`n^s` and Euler factors at the primes dividing $`Q`. So
+$`A_f(s) = D^s \sum \alpha(n) n^{-s}` for some $`D` and some nonzero $`\alpha` supported on the
+$`Q`-smooth numbers {forward_lean}`Nat.factoredNumbers (Q : ℕ).primeFactors`, the positive integers
+all of whose prime factors divide $`Q` ({name}`TauCeti.LSeries.IsSmoothFactor`,
+{name (full := HeckeRing.GL2.Newform.isSmoothFactor_smoothFactor)}`Newform.isSmoothFactor_smoothFactor`).
+The coefficients $`b_f` of $`B_f` are supported on the integers prime to $`Q`, with $`b_f(1) = 1`.
+Clearing the powers $`D^s` and comparing coefficients, the $`Q`-smooth and the coprime parts
+separate, so $`b_f = b_g` ({name}`TauCeti.LSeries.IsSmoothFactor.eq_of_mul_eq_mul`). At the square
+of a prime $`\mathcal{l} \nmid Q`,
 
-`b_f(ℓ²) = χ(ℓ)⁻¹ ℓ^k + χ'(ℓ)⁻¹ ℓ^(k-1)` and `b_g(ℓ²) = χ'(ℓ)⁻¹ ℓ^k + χ(ℓ)⁻¹ ℓ^(k-1)`,
+$`b_f(\mathcal{l}^2) = \chi(\mathcal{l})^{-1} \mathcal{l}^k + \chi'(\mathcal{l})^{-1} \mathcal{l}^{k-1}`
+and
+$`b_g(\mathcal{l}^2) = \chi'(\mathcal{l})^{-1} \mathcal{l}^k + \chi(\mathcal{l})^{-1} \mathcal{l}^{k-1}`,
 
-so `(χ(ℓ)⁻¹ - χ'(ℓ)⁻¹) (ℓ^k - ℓ^(k-1)) = 0`, and `χ(ℓ) = χ'(ℓ)`.
+so $`(\chi(\mathcal{l})^{-1} - \chi'(\mathcal{l})^{-1}) (\mathcal{l}^k - \mathcal{l}^{k-1}) = 0`,
+and $`\chi(\mathcal{l}) = \chi'(\mathcal{l})`.
 
 ## Main results
 
-All in the namespace `HeckeRing.GL2.Newform`:
+All in the namespace {name}`HeckeRing.GL2.Newform`:
 
-* `χ_comp_unitsMap_eq_of_forall_notMem_prime_qExpansion_coeff_eq`: if `a_p(f) = a_p(g)` at every
-  prime `p ∤ Q` outside a finite set, for a common multiple `Q` of the levels, the nebentypes
-  induce the same character modulo `Q`.
-* `exists_level_eq_and_χ_eq_and_coe_eq_of_forall_notMem_prime_qExpansion_coeff_eq`: **strong
-  multiplicity one across levels**, from the coefficients at the primes alone: `N = M`, the
-  nebentypes agree, and `f = g` as functions on `ℍ`.
+* {forward (full := HeckeRing.GL2.Newform.χ_comp_unitsMap_eq_of_forall_notMem_prime_qExpansion_coeff_eq)}`χ_comp_unitsMap_eq_of_forall_notMem_prime_qExpansion_coeff_eq`:
+  if $`a_p(f) = a_p(g)` at every prime $`p \nmid Q` outside a finite set, for a common multiple $`Q`
+  of the levels, the nebentypes induce the same character modulo $`Q`.
+* {forward (full := HeckeRing.GL2.Newform.exists_level_eq_and_χ_eq_and_coe_eq_of_forall_notMem_prime_qExpansion_coeff_eq)}`exists_level_eq_and_χ_eq_and_coe_eq_of_forall_notMem_prime_qExpansion_coeff_eq`:
+  *strong multiplicity one across levels*, from the coefficients at the primes alone: $`N = M`, the
+  nebentypes agree, and $`f = g` as functions on $`\mathbb{H}`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.19.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.19.
 -/
 
 public section
@@ -74,10 +85,11 @@ variable {Q : ℕ}
 
 /-! ### The Dirichlet L-functions of the nebentypus identity as one Dirichlet series -/
 
-/-- The Dirichlet coefficients of the product of the L-series of `ψ₁` at `2s - k`, of `ψ₂` at
-`4s - 2k - 1`, of `ψ₃` at `2s - k + 1` and of `ψ₄` at `4s - 2k + 2`. For `Q ≠ 0` and
-`Re s > k / 2 + 1 / 2` its L-series sums to the product of the Dirichlet L-functions `LFunction`
-at these points (`LSeriesHasSum_bCoeff`). -/
+/-- The Dirichlet coefficients of the product of the L-series of {lean}`ψ₁` at $`2s - k`, of
+{lean}`ψ₂` at $`4s - 2k - 1`, of {lean}`ψ₃` at $`2s - k + 1` and of {lean}`ψ₄` at $`4s - 2k + 2`.
+For $`Q \ne 0` and $`\operatorname{Re} s > k / 2 + 1 / 2` its L-series sums to the product of the
+Dirichlet L-functions {name}`LFunction` at these points
+({forward}`HeckeRing.GL2.Newform.LSeriesHasSum_bCoeff`). -/
 private noncomputable def bCoeff (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ₄ : DirichletCharacter ℂ Q) :
     ArithmeticFunction ℂ :=
   (ψ₁.twistCoeff k * (ψ₂.twistCoeff (2 * k + 1)).dilateSq * ψ₃.twistCoeff (k - 1) *
@@ -112,7 +124,7 @@ private theorem LSeriesHasSum_bCoeff [NeZero Q] (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ�
     ((LSeriesHasSum_dilateSq_iff _ _).mpr (ψ₄.LSeriesHasSum_twistCoeff _ h₄))
 
 /-- Like the characters, the coefficients of their L-functions are supported on the integers
-coprime to `Q`. -/
+coprime to {lean}`Q`. -/
 private theorem support_bCoeff_subset (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ₄ : DirichletCharacter ℂ Q) :
     Function.support (bCoeff k ψ₁ ψ₂ ψ₃ ψ₄) ⊆ {n | n.Coprime Q} := by
   have hmul : ∀ a ∈ {n : ℕ | n.Coprime Q}, ∀ b ∈ {n : ℕ | n.Coprime Q},
@@ -131,7 +143,7 @@ private theorem bCoeff_apply_one (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ₄ : DirichletC
   simp only [bCoeff, dilateSq_apply_one, ArithmeticFunction.mul_apply_one, twistCoeff_apply_one,
     mul_one]
 
-/-- At the square of a prime `ℓ` only the L-series of `ψ₁` and `ψ₃` contribute. -/
+/-- At the square of a prime {lean}`ℓ` only the L-series of {lean}`ψ₁` and {lean}`ψ₃` contribute. -/
 private theorem bCoeff_apply_sq (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ₄ : DirichletCharacter ℂ Q) {ℓ : ℕ}
     (hℓ : ℓ.Prime) :
     bCoeff k ψ₁ ψ₂ ψ₃ ψ₄ (ℓ ^ 2) = ψ₁ ℓ * (ℓ : ℂ) ^ (k : ℂ) + ψ₃ ℓ * (ℓ : ℂ) ^ ((k : ℂ) - 1) := by
@@ -148,9 +160,9 @@ private theorem bCoeff_apply_sq (k : ℤ) (ψ₁ ψ₂ ψ₃ ψ₄ : DirichletCh
 
 variable {N M : ℕ} [NeZero N] [NeZero M] {k : ℤ}
 
-/-- The Dirichlet coefficients of the four Dirichlet L-functions on the left side of the
-nebentypus identity. For `Q ≠ 0` and `Re s > k / 2 + 1 / 2` its L-series sums to their product
-(`LSeriesHasSum_lFunctionCoeff`). -/
+/-- The Dirichlet coefficients of the four Dirichlet L-functions on the left side of the nebentypus
+identity. For $`Q \ne 0` and $`\operatorname{Re} s > k / 2 + 1 / 2` its L-series sums to their
+product ({forward}`HeckeRing.GL2.Newform.LSeriesHasSum_lFunctionCoeff`). -/
 private noncomputable def lFunctionCoeff (f : Newform N k) (g : Newform M k) (hN : N ∣ Q)
     (hM : M ∣ Q) : ArithmeticFunction ℂ :=
   bCoeff k (changeLevel hN f.dirichletLift)⁻¹ (changeLevel hM g.dirichletLift ^ 2)⁻¹
@@ -175,13 +187,15 @@ private theorem lFunctionCoeff_apply_one (f : Newform N k) (g : Newform M k) (hN
     (hM : M ∣ Q) : lFunctionCoeff f g hN hM 1 = 1 := by
   rw [lFunctionCoeff, bCoeff_apply_one]
 
-/-- The nebentypes of newforms whose coefficients agree at every prime `p ∤ Q` induce the same
-Dirichlet character modulo `Q`. For `Q ≠ 0`, cancelling the smooth factors from the nebentypus
-identity (`TauCeti.LSeries.IsSmoothFactor.eq_of_mul_eq_mul`) shows that the coefficients of the
-Dirichlet L-functions on its two sides are equal. At the square of a prime `ℓ ∤ Q` they are
-`χ(ℓ)⁻¹ ℓ^k + χ'(ℓ)⁻¹ ℓ^(k-1)` and `χ'(ℓ)⁻¹ ℓ^k + χ(ℓ)⁻¹ ℓ^(k-1)`, and these agree only if
-`χ(ℓ) = χ'(ℓ)`. (For `Q = 0` no prime is prime to `Q`, and the conclusion holds because both
-nebentypes take the value `(-1)^k` at `-1`.) -/
+/-- The nebentypes of newforms whose coefficients agree at every prime $`p \nmid Q` induce the same
+Dirichlet character modulo {lean}`Q`. For $`Q \ne 0`, cancelling the smooth factors from the
+nebentypus identity ({name}`TauCeti.LSeries.IsSmoothFactor.eq_of_mul_eq_mul`) shows that the
+coefficients of the Dirichlet L-functions on its two sides are equal. At the square of a prime
+$`\mathcal{l} \nmid Q` they are
+$`\chi(\mathcal{l})^{-1} \mathcal{l}^k + \chi'(\mathcal{l})^{-1} \mathcal{l}^{k-1}` and
+$`\chi'(\mathcal{l})^{-1} \mathcal{l}^k + \chi(\mathcal{l})^{-1} \mathcal{l}^{k-1}`, and these agree
+only if $`\chi(\mathcal{l}) = \chi'(\mathcal{l})`. (For $`Q = 0` no prime is prime to {lean}`Q`, and
+the conclusion holds because both nebentypes take the value $`(-1)^k` at $`-1`.) -/
 private theorem changeLevel_dirichletLift_eq (f : Newform N k) (g : Newform M k) (hN : N ∣ Q)
     (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →
@@ -222,16 +236,16 @@ private theorem changeLevel_dirichletLift_eq (f : Newform N k) (g : Newform M k)
 
 /-! ### Strong multiplicity one across levels -/
 
-/-- **The coefficients at the primes determine the nebentypus across levels.** If newforms `f`
-and `g` of the same weight and of levels `N` and `M` dividing `Q` have the same Fourier
-coefficient `a_p` at every prime `p ∤ Q` outside a finite set, their nebentypes induce the same
-character modulo `Q`. (For `Q = 0` no prime is prime to `Q`, and the conclusion holds because
-both nebentypes take the value `(-1)^k` at `-1`.)
+/-- *The coefficients at the primes determine the nebentypus across levels.* If newforms {lean}`f`
+and {lean}`g` of the same weight and of levels {lean}`N` and {lean}`M` dividing {lean}`Q` have the
+same Fourier coefficient $`a_p` at every prime $`p \nmid Q` outside a finite set, their nebentypes
+induce the same character modulo {lean}`Q`. (For $`Q = 0` no prime is prime to {lean}`Q`, and the
+conclusion holds because both nebentypes take the value $`(-1)^k` at $`-1`.)
 
-Unlike `Newform.χ_comp_unitsMap_eq_of_forall_notMem_qExpansion_coeff_eq`, nothing is assumed at
-the composite indices. For `Q ≠ 0` the proof compares the coefficients of the two sides of the
-nebentypus identity `Newform.smoothFactor_mul_LFunction_eq` at a multiple of `Q` divisible by the
-exceptional primes. -/
+Unlike {name}`Newform.χ_comp_unitsMap_eq_of_forall_notMem_qExpansion_coeff_eq`, nothing is assumed
+at the composite indices. For $`Q \ne 0` the proof compares the coefficients of the two sides of the
+nebentypus identity {name}`Newform.smoothFactor_mul_LFunction_eq` at a multiple of {lean}`Q`
+divisible by the exceptional primes. -/
 theorem χ_comp_unitsMap_eq_of_forall_notMem_prime_qExpansion_coeff_eq (f : Newform N k)
     (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q) {S : Finset ℕ}
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q → p ∉ S →
@@ -254,17 +268,17 @@ theorem χ_comp_unitsMap_eq_of_forall_notMem_prime_qExpansion_coeff_eq (f : Newf
   refine (MonoidHom.cancel_right (ZMod.unitsMap_surjective hL)).mp ?_
   rwa [MonoidHom.comp_assoc, MonoidHom.comp_assoc, ZMod.unitsMap_comp, ZMod.unitsMap_comp]
 
-/-- **Strong multiplicity one across levels, from the coefficients at the primes** (Miyake,
-Theorem 4.6.19, for newforms). Let `f` and `g` be newforms of the same weight `k` and of levels
-`N` and `M`, whose Fourier coefficients `a_p` agree at every prime `p ∤ N M` outside a finite set
-`S`. Then `N = M`, the nebentypes of `f` and `g` are equal, and `f` and `g` are the same function
-on `ℍ`.
+/-- *Strong multiplicity one across levels, from the coefficients at the primes* (Miyake, Theorem
+4.6.19, for newforms). Let {lean}`f` and {lean}`g` be newforms of the same weight {lean}`k` and of
+levels {lean}`N` and {lean}`M`, whose Fourier coefficients $`a_p` agree at every prime
+$`p \nmid N M` outside a finite set {lean}`S`. Then $`N = M`, the nebentypes of {lean}`f` and
+{lean}`g` are equal, and {lean}`f` and {lean}`g` are the same function on $`\mathbb{H}`.
 
 Nothing is assumed about the nebentypes, nor at the composite indices; compare
-`Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`, which assumes that the
-nebentypes induce the same character modulo `lcm N M`, and
-`Newform.level_eq_and_coe_eq_of_forall_notMem_qExpansion_coeff_eq`, which assumes that the
-coefficients agree at all indices prime to `N M` outside `S`. -/
+{name}`Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`, which assumes that the
+nebentypes induce the same character modulo {lean}`lcm N M`, and
+{name}`Newform.level_eq_and_coe_eq_of_forall_notMem_qExpansion_coeff_eq`, which assumes that the
+coefficients agree at all indices prime to {lean}`N * M` outside {lean}`S`. -/
 theorem exists_level_eq_and_χ_eq_and_coe_eq_of_forall_notMem_prime_qExpansion_coeff_eq
     (f : Newform N k) (g : Newform M k) (S : Finset ℕ)
     (h : ∀ p : ℕ, p.Prime → p ∉ S → Nat.Coprime p (N * M) →

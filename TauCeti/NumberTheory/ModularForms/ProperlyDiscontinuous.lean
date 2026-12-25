@@ -8,27 +8,35 @@ module
 public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 public import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SL(2, ℤ)` acts properly discontinuously on the upper half-plane
+# $`\operatorname{SL}(2, \mathbb{Z})` acts properly discontinuously on the upper half-plane
 
-Mathlib's `properlyDiscontinuousSL2ZRange` makes the image `𝒮ℒ` of `SL(2, ℤ)` in `GL(2, ℝ)` act
-properly discontinuously on `ℍ`, but `SL(2, ℤ)` itself, acting through
-`UpperHalfPlane.SLAction`, is a type rather than a subgroup of `GL(2, ℝ)`, so that instance does
-not apply to it. This file transports it along the injective `Matrix.SpecialLinearGroup.mapGL`.
+Mathlib's {name}`properlyDiscontinuousSL2ZRange` makes the image $`\mathcal{S}\mathcal{L}` of
+$`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{GL}(2, \mathbb{R})` act properly
+discontinuously on $`\mathbb{H}`, but $`\operatorname{SL}(2, \mathbb{Z})` itself, acting through
+{name}`UpperHalfPlane.SLAction`, is a type rather than a subgroup of
+$`\operatorname{GL}(2, \mathbb{R})`, so that instance does not apply to it. This file transports it
+along the injective {name}`Matrix.SpecialLinearGroup.mapGL`.
 
-The module also re-exports `Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup`, whose instance
-passes proper discontinuity from a group to each of its subgroups, and
-`TauCeti.Topology.Algebra.ConstMulAction`, whose
-`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul` turns proper discontinuity into a
-`Finite` instance on point stabilisers. Importing this file therefore gives
-`ProperlyDiscontinuousSMul Γ ℍ` and `Finite (MulAction.stabilizer Γ z)` for `SL(2, ℤ)` and for
-every `Γ : Subgroup SL(2, ℤ)` by typeclass search.
+The module also re-exports {module}`Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup`, whose
+instance passes proper discontinuity from a group to each of its subgroups, and
+{module}`TauCeti.Topology.Algebra.ConstMulAction`, whose
+{name}`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul` turns proper discontinuity into a
+{name}`Finite` instance on point stabilisers. Importing this file therefore gives, by typeclass
+search,
+{lean}`∀ Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ), ProperlyDiscontinuousSMul Γ UpperHalfPlane`
+and
+{lean}`∀ (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) (z : UpperHalfPlane), Finite (MulAction.stabilizer Γ z)`,
+and the same two instances for $`\operatorname{SL}(2, \mathbb{Z})` itself.
 
 ## Main declarations
 
-* `TauCeti.ModularGroup.properlyDiscontinuousSMul`: `SL(2, ℤ)` acts properly discontinuously on
-  `ℍ`.
+* {forward}`TauCeti.ModularGroup.properlyDiscontinuousSMul`: $`\operatorname{SL}(2, \mathbb{Z})`
+  acts properly discontinuously on $`\mathbb{H}`.
 -/
 
 public section
@@ -37,10 +45,11 @@ open scoped MatrixGroups UpperHalfPlane
 
 namespace TauCeti.ModularGroup
 
-/-- **`SL(2, ℤ)` acts properly discontinuously on `ℍ`**, and hence, through Mathlib's subgroup
-instance, so does each of its subgroups. In particular every point stabiliser is finite, through
-`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`, so the elliptic order `e_P` is defined
-at every point of `ℍ` and not only inside the fundamental domain. -/
+/-- *$`\operatorname{SL}(2, \mathbb{Z})` acts properly discontinuously on $`\mathbb{H}`*, and hence,
+through Mathlib's subgroup instance, so does each of its subgroups. In particular every point
+stabiliser is finite, through {name}`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`, so the
+elliptic order $`e_P` is defined at every point of $`\mathbb{H}` and not only inside the fundamental
+domain. -/
 instance properlyDiscontinuousSMul : ProperlyDiscontinuousSMul SL(2, ℤ) ℍ :=
   -- `SL(2, ℤ)` acts through the injective `mapGL ℝ`, onto Mathlib's image group `𝒮ℒ`
   (MonoidHom.rangeRestrict_injective_iff.2

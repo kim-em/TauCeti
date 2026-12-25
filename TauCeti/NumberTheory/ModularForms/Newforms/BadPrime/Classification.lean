@@ -11,47 +11,55 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
 public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Ramified
 public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Vanishing
 import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Primes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bad-prime eigenvalues of a newform, by the conductor of its nebentypus
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ`, and let `p ∣ N` be prime. By
-the Atkin–Lehner–Li theorem `a_p(f)` is the `U_p`-eigenvalue of `f`. Write `v = v_p(N)` and
-`c = v_p(cond χ)`, so that `c ≤ v`, and let `χ⁽ᵖ⁾` be the prime-to-`p` part of `χ`
-(`TauCeti.primeToPart`). Li's classification (Miyake, Theorem 4.6.17) reads:
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi`, and let $`p \mid N` be
+prime. By the Atkin–Lehner–Li theorem $`a_p(f)` is the $`U_p`-eigenvalue of $`f`. Write
+$`v = v_p(N)` and $`c = v_p(\operatorname{cond}(\chi))`, so that $`c \le v`, and let $`\chi^{(p)}`
+be the prime-to-$`p` part of $`\chi` ({name}`TauCeti.primeToPart`). Li's classification (Miyake,
+Theorem 4.6.17) reads:
 
-* if `v = 1` and `c = 0`, then `a_p(f) ² = χ⁽ᵖ⁾(p) · p ^ (k - 2)`;
-* if `c = v`, then `|a_p(f)| = p ^ ((k - 1) / 2)`;
-* otherwise, that is if `c < v` and `v ≥ 2`, then `a_p(f) = 0`.
+* if $`v = 1` and $`c = 0`, then $`a_p(f)^2 = \chi^{(p)}(p) \cdot p^{k - 2}`;
+* if $`c = v`, then $`|a_p(f)| = p^{(k - 1) / 2}`;
+* otherwise, that is if $`c < v` and $`v \ge 2`, then $`a_p(f) = 0`.
 
-In particular `a_p(f) ≠ 0` if and only if `v = max(1, c)`. In that case its squared norm
-is an integral power of `p` (`HeckeRing.GL2.Newform.exists_sq_norm_qExpansion_coeff_prime_eq_zpow`).
+In particular $`a_p(f) \ne 0` if and only if $`v = \max(1, c)`. In that case its squared norm is an
+integral power of $`p`
+({forward}`HeckeRing.GL2.Newform.exists_sq_norm_qExpansion_coeff_prime_eq_zpow`).
 
-The three cases are proved in `Newforms/BadPrime/AtkinLehner.lean`,
-`Newforms/BadPrime/Ramified.lean` and `Newforms/BadPrime/Vanishing.lean`, where they are
-distinguished by whether `χ` is defined modulo `N / p`. This file restates them in terms of `c`
-and `χ⁽ᵖ⁾`. The translation rests on
-`DirichletCharacter.factorsThrough_div_iff_factorization_conductor_lt` (`χ` is defined modulo
-`N / p` exactly when `c < v`) and, in the first case, on the identification of the value at `p` of
-the lowered character modulo `N / p` with `χ⁽ᵖ⁾(p)`.
+The three cases are proved in
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner`,
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Ramified` and
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Vanishing`, where they are
+distinguished by whether $`\chi` is defined modulo $`N / p`. This file restates them in terms of
+$`c` and $`\chi^{(p)}`. The translation rests on
+{name}`DirichletCharacter.factorsThrough_div_iff_factorization_conductor_lt` ($`\chi` is defined
+modulo $`N / p` exactly when $`c < v`) and, in the first case, on the identification of the value at
+$`p` of the lowered character modulo $`N / p` with $`\chi^{(p)}(p)`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`: the case `v = 1`,
-  `c = 0`.
-* `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq`: the case
-  `c = v`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt`: the case
-  `c < v`, `v ≥ 2`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_iff`: `a_p(f) ≠ 0 ↔ v = max(1, c)`.
-* `HeckeRing.GL2.Newform.forall_dvd_qExpansion_coeff_eq_zero_iff`: for any prime `p`, all
-  coefficients at multiples of `p` vanish exactly when `max(1, c) < v`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`: the case
+  $`v = 1`, $`c = 0`.
+* {forward}`HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq`: the
+  case $`c = v`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt`: the
+  case $`c < v`, $`v \ge 2`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_iff`:
+  $`a_p(f) \ne 0 \leftrightarrow v = \max(1, c)`.
+* {forward}`HeckeRing.GL2.Newform.forall_dvd_qExpansion_coeff_eq_zero_iff`: for any prime $`p`, all
+  coefficients at multiples of $`p` vanish exactly when $`\max(1, c) < v`.
 
 ## References
 
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315,
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315,
   Theorem 3.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.17.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.17.
 -/
 
 public section
@@ -64,9 +72,10 @@ namespace HeckeRing.GL2.Newform
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The bad-prime eigenvalue when `v_p(N) = 1` and `p ∤ cond χ`** (Li, Theorem 3): a newform `f`
-of nebentypus `χ` has `a_p(f) ² = χ⁽ᵖ⁾(p) · p ^ (k - 2)`, where `χ⁽ᵖ⁾` is the prime-to-`p` part of
-`χ`. -/
+/-- *The bad-prime eigenvalue when $`v_p(N) = 1` and $`p \nmid \operatorname{cond}(\chi)`* (Li,
+Theorem 3): a newform {lean}`f` of nebentypus $`\chi` has
+$`a_p(f)^2 = \chi^{(p)}(p) \cdot p^{k - 2}`, where $`\chi^{(p)}` is the prime-to-{lean}`p` part of
+$`\chi`. -/
 theorem qExpansion_coeff_prime_sq_of_factorization_eq_one (f : Newform N k) (hp : p.Prime)
     (hN : N.factorization p = 1) (hc : f.dirichletLift.conductor.factorization p = 0) :
     (qExpansion 1 f.toCuspForm).coeff p ^ 2 =
@@ -96,9 +105,9 @@ theorem qExpansion_coeff_prime_sq_of_factorization_eq_one (f : Newform N k) (hp 
     ZMod.coe_unitOfCoprime, primeToPart_apply_prime_of_not_dvd hp _ fun hd ↦
       (hp.factorization_pos_of_dvd f.dirichletLift.conductor_ne_zero hd).ne' hc, hprim]
 
-/-- **The bad-prime eigenvalue when `v_p(cond χ) = v_p(N)`** (Li, Theorem 3): for a prime `p ∣ N`
-whose full power in `N` divides the conductor of the nebentypus, a newform `f` has
-`|a_p(f)| = p ^ ((k - 1) / 2)`. -/
+/-- *The bad-prime eigenvalue when $`v_p(\operatorname{cond}(\chi)) = v_p(N)`* (Li, Theorem 3): for
+a prime $`p \mid N` whose full power in {lean}`N` divides the conductor of the nebentypus, a newform
+{lean}`f` has $`|a_p(f)| = p^{(k - 1) / 2}`. -/
 theorem norm_qExpansion_coeff_prime_of_factorization_conductor_eq (f : Newform N k)
     (hp : p.Prime) (hpN : p ∣ N)
     (hc : f.dirichletLift.conductor.factorization p = N.factorization p) :
@@ -108,8 +117,8 @@ theorem norm_qExpansion_coeff_prime_of_factorization_conductor_eq (f : Newform N
   exact ((DirichletCharacter.factorsThrough_div_iff_factorization_conductor_lt hp hpN _).mp
     hfac).ne hc
 
-/-- **The bad-prime eigenvalue vanishes when `v_p(cond χ) < v_p(N)` and `v_p(N) ≥ 2`**
-(Atkin–Lehner for trivial nebentypus; Li, Theorem 3). -/
+/-- *The bad-prime eigenvalue vanishes when $`v_p(\operatorname{cond}(\chi)) < v_p(N)` and
+$`v_p(N) \ge 2`* (Atkin–Lehner for trivial nebentypus; Li, Theorem 3). -/
 theorem qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt (f : Newform N k)
     (hp : p.Prime) (hN : 2 ≤ N.factorization p)
     (hc : f.dirichletLift.conductor.factorization p < N.factorization p) :
@@ -119,9 +128,9 @@ theorem qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt (f : Newfor
     ((DirichletCharacter.factorsThrough_div_iff_factorization_conductor_lt hp
       ((dvd_pow_self p two_ne_zero).trans hpsq) _).mpr hc)
 
-/-- **The nonvanishing criterion for the bad-prime eigenvalues** (Li, Theorem 3; Miyake,
-Theorem 4.6.17): for a prime `p ∣ N`, a newform `f` of nebentypus `χ` has `a_p(f) ≠ 0` if and
-only if `v_p(N) = max(1, v_p(cond χ))`. -/
+/-- *The nonvanishing criterion for the bad-prime eigenvalues* (Li, Theorem 3; Miyake, Theorem
+4.6.17): for a prime $`p \mid N`, a newform {lean}`f` of nebentypus $`\chi` has $`a_p(f) \ne 0` if
+and only if $`v_p(N) = \max(1, v_p(\operatorname{cond}(\chi)))`. -/
 theorem qExpansion_coeff_prime_ne_zero_iff (f : Newform N k) (hp : p.Prime) (hpN : p ∣ N) :
     (qExpansion 1 f.toCuspForm).coeff p ≠ 0 ↔
       N.factorization p = max 1 (f.dirichletLift.conductor.factorization p) := by

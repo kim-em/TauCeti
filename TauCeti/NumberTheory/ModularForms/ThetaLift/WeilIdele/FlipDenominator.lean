@@ -8,19 +8,24 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.PadicEmbedding
 
+set_option doc.verso true
+
 /-!
 # Denominators of the flip scalar of a Weil idele
 
-For an integral modulus generator `t` and a finite Weil idele `α`, the flip scalar is
-`star (t * α) / (t * α)`. Its two signed powers enter the branching pairing on the last path
-of the theta-lift comparison. A common denominator comes from the generator and the Weil
-idele; the factor from the twisting norm can be dropped at primes coprime to that norm.
+For an integral modulus generator $`t` and a finite Weil idele $`\alpha`, the flip scalar is
+$`\operatorname{star}(t \cdot \alpha) / (t \cdot \alpha)`. Its two signed powers enter the branching
+pairing on the last path of the theta-lift comparison. A common denominator comes from the generator
+and the Weil idele; the factor from the twisting norm can be dropped at primes coprime to that norm.
 
-The calculation concerns `New.generator_inv_mul_normQ_mul_star_mem` and
-`New.norm_mul_det_flipScalar_zpow_le_one` in
-`New/Determinant/AuxiliaryForms/SpanningForms.lean` of [lsernau/grh-lean][short-proof].
+The calculation concerns the source's lemma that the generator inverse times the norm to ℚ times its
+star is a member and the source's lemma bounding by one the norm of the determinant times a power of
+the flip scalar in [New/Determinant/AuxiliaryForms/SpanningForms.lean][SpanningForms] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
+
+[SpanningForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
 -/
 
 public section
@@ -32,9 +37,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- The denominator `a * q` clears `star (t * α) / (t * α)`, where `t` is integral and
-`a` clears `t⁻¹`. Here `α` is the finite Weil idele and the algebraic integer `c` inverted at
-its selected places divides the image of `q` in `𝓞 E`. -/
+/-- The denominator $`a \cdot q` clears $`\operatorname{star}(t \cdot \alpha) / (t \cdot \alpha)`,
+where {lean}`t` is integral and {lean}`a` clears $`t^{-1}`. Here $`\alpha` is the finite Weil idele
+and the algebraic integer {lean}`c` inverted at its selected places divides the image of {lean}`q`
+in {lean}`𝓞 E`. -/
 theorem natCast_mul_star_div_finiteWeilIdele_mem_integralAdeles
     {t : 𝔸ᶠ[E]ˣ} {a q : ℕ} {β c : 𝓞 E} (hc : c ≠ 0) (hq : c ∣ (q : 𝓞 E))
     (ht : (t : 𝔸ᶠ[E]) ∈ integralAdeles (𝓞 E) E)
@@ -57,10 +63,11 @@ namespace RingHom
 
 open TauCeti.GlobalNumberFields
 
-/-- At a prime `p` coprime to the twisting norm `N`, multiplying the image of the `k`-th
-power of `star (t * α) / (t * α)` under `σ.finiteAdeleRingExtension p` by `(A * q)^|k|`
-gives norm at most one. Here `t` is integral, `A * N` clears `t⁻¹`, and the element `c`
-inverted at the selected places of the finite Weil idele `α` divides `q` in `𝓞 E`. -/
+/-- At a prime {lean}`p` coprime to the twisting norm {lean}`N`, multiplying the image of the
+{lean}`k`-th power of $`\operatorname{star}(t \cdot \alpha) / (t \cdot \alpha)` under
+{lean}`σ.finiteAdeleRingExtension p` by $`(A \cdot q)^{|k|}` gives norm at most one. Here {lean}`t`
+is integral, $`A \cdot N` clears $`t^{-1}`, and the element {lean}`c` inverted at the selected
+places of the finite Weil idele $`\alpha` divides {lean}`q` in {lean}`𝓞 E`. -/
 theorem norm_pow_mul_finiteAdeleRingExtension_star_div_zpow_le_one
     {E F : Type*} [Field E] [NumberField E] [IsCMField E] [NormedDivisionRing F] (σ : E →+* F)
     (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F] {t : 𝔸ᶠ[E]ˣ} {A N q : ℕ}

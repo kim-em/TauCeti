@@ -8,43 +8,51 @@ module
 public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.Fricke
 import TauCeti.NumberTheory.ModularForms.Newforms.Fricke
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bad-prime eigenvalue of a newform when the nebentypus is not defined modulo `N / p`
+# The bad-prime eigenvalue of a newform when the nebentypus is not defined modulo $`N / p`
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ`, and let `p` be a prime dividing
-`N` such that `χ` is not defined modulo `N / p`, that is, the `p`-part of the conductor of `χ` is
-the full `p`-part of `N`. Then the `U_p`-eigenvalue `a_p(f)` satisfies
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi`, and let $`p` be a prime
+dividing $`N` such that $`\chi` is not defined modulo $`N / p`, that is, the $`p`-part of the
+conductor of $`\chi` is the full $`p`-part of $`N`. Then the $`U_p`-eigenvalue $`a_p(f)` satisfies
 
-`|a_p(f)| = p ^ ((k - 1) / 2)`,
+$`|a_p(f)| = p^{(k - 1) / 2}`,
 
-and in particular `a_p(f) ≠ 0` (Li, Theorem 3; Miyake, Theorem 4.6.17). Note the exponent
-`(k - 1) / 2`, rather than the exponent `(k - 2) / 2` of the case `p ∥ N` with `χ` defined modulo
-`N / p` (`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor`).
+and in particular $`a_p(f) \ne 0` (Li, Theorem 3; Miyake, Theorem 4.6.17). Note the exponent
+$`(k - 1) / 2`, rather than the exponent $`(k - 2) / 2` of the case $`p \parallel N` with $`\chi`
+defined modulo $`N / p`
+({name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner")}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor`).
 
-The proof combines `U_p 𝒲_N U_p = p ^ (k - 1) 𝒲_N` on `S_k(N, χ)`
-(`HeckeRing.GL2.heckeUCuspNat_normalizedFrickeOperatorCusp_heckeUCuspNat`) with the Fricke
-relation `𝒲_N f = λ_N(f) • f_ρ`, where `λ_N(f) ≠ 0` and the conjugate newform `f_ρ` is a
-`U_p`-eigenvector with eigenvalue `conj (a_p(f))`. Applying both sides to `f` gives
-`a_p(f) · conj (a_p(f)) · λ_N(f) = p ^ (k - 1) · λ_N(f)`.
+The proof combines $`U_p \mathcal{W}_N U_p = p^{k - 1} \mathcal{W}_N` on $`S_k(N, \chi)`
+({name}`HeckeRing.GL2.heckeUCuspNat_normalizedFrickeOperatorCusp_heckeUCuspNat`) with the Fricke
+relation $`\mathcal{W}_N f = \lambda_N(f) \cdot f_{\rho}`, where $`\lambda_N(f) \ne 0` and the
+conjugate newform $`f_{\rho}` is a $`U_p`-eigenvector with eigenvalue
+$`\operatorname{conj}(a_p(f))`. Applying both sides to $`f` gives
+$`a_p(f) \cdot \operatorname{conj}(a_p(f)) \cdot \lambda_N(f) = p^{k - 1} \cdot \lambda_N(f)`.
 
-Together with `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor` (`p ∥ N`, `χ`
-defined modulo `N / p`) and `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd`
-(`p ^ 2 ∣ N`, `χ` defined modulo `N / p`), this covers every prime dividing the level.
+Together with
+{name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner")}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor`
+($`p \parallel N`, $`\chi` defined modulo $`N / p`) and
+{name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Vanishing")}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd`
+($`p^2 \mid N`, $`\chi` defined modulo $`N / p`), this covers every prime dividing the level.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.sq_norm_qExpansion_coeff_prime_of_not_factorsThrough`:
-  `‖a_p(f)‖ ^ 2 = p ^ (k - 1)`.
-* `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_not_factorsThrough`:
-  `‖a_p(f)‖ = (√p) ^ (k - 1)`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_of_not_factorsThrough`: `a_p(f) ≠ 0`.
+* {forward}`HeckeRing.GL2.Newform.sq_norm_qExpansion_coeff_prime_of_not_factorsThrough`:
+  $`\|a_p(f)\|^2 = p^{k - 1}`.
+* {forward}`HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_not_factorsThrough`:
+  $`\|a_p(f)\| = (\sqrt{p})^{k - 1}`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_of_not_factorsThrough`:
+  $`a_p(f) \ne 0`.
 
 ## References
 
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315,
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315,
   Theorem 3.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.17.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.17.
 -/
 
 public section
@@ -55,9 +63,9 @@ namespace HeckeRing.GL2.Newform
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The bad-prime eigenvalue when the nebentypus is not defined modulo `N / p`** (Li,
-Theorem 3): for a newform `f` and a prime `p ∣ N` such that the nebentypus of `f` is not defined
-modulo `N / p`, `‖a_p(f)‖ ^ 2 = p ^ (k - 1)`. -/
+/-- *The bad-prime eigenvalue when the nebentypus is not defined modulo $`N / p`* (Li, Theorem 3):
+for a newform {lean}`f` and a prime $`p \mid N` such that the nebentypus of {lean}`f` is not defined
+modulo $`N / p`, $`\|a_p(f)\|^2 = p^{k - 1}`. -/
 theorem sq_norm_qExpansion_coeff_prime_of_not_factorsThrough (f : Newform N k) (hp : p.Prime)
     (hpN : p ∣ N)
     (hχ : ¬ f.dirichletLift.FactorsThrough (N / p)) :
@@ -94,8 +102,8 @@ theorem sq_norm_qExpansion_coeff_prime_of_not_factorsThrough (f : Newform N k) (
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq] at hmul
   exact Complex.ofReal_injective (by rw [hmul, Complex.ofReal_zpow, Complex.ofReal_natCast])
 
-/-- **The absolute value of the bad-prime eigenvalue when the nebentypus is not defined modulo
-`N / p`**: `‖a_p(f)‖ = (√p) ^ (k - 1)`, that is `|a_p(f)| = p ^ ((k - 1) / 2)`. -/
+/-- *The absolute value of the bad-prime eigenvalue when the nebentypus is not defined modulo
+$`N / p`*: $`\|a_p(f)\| = (\sqrt{p})^{k - 1}`, that is $`|a_p(f)| = p^{(k - 1) / 2}`. -/
 theorem norm_qExpansion_coeff_prime_of_not_factorsThrough (f : Newform N k) (hp : p.Prime)
     (hpN : p ∣ N)
     (hχ : ¬ f.dirichletLift.FactorsThrough (N / p)) :
@@ -105,9 +113,9 @@ theorem norm_qExpansion_coeff_prime_of_not_factorsThrough (f : Newform N k) (hp 
   rw [f.sq_norm_qExpansion_coeff_prime_of_not_factorsThrough hp hpN hχ, ← zpow_natCast,
     ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hs]
 
-/-- **The bad-prime eigenvalue is nonzero when the nebentypus is not defined modulo `N / p`**:
-its absolute value is `p ^ ((k - 1) / 2)`
-(`HeckeRing.GL2.Newform.sq_norm_qExpansion_coeff_prime_of_not_factorsThrough`). -/
+/-- *The bad-prime eigenvalue is nonzero when the nebentypus is not defined modulo $`N / p`*:
+its absolute value is $`p^{(k - 1) / 2}`
+({name}`HeckeRing.GL2.Newform.sq_norm_qExpansion_coeff_prime_of_not_factorsThrough`). -/
 theorem qExpansion_coeff_prime_ne_zero_of_not_factorsThrough (f : Newform N k) (hp : p.Prime)
     (hpN : p ∣ N)
     (hχ : ¬ f.dirichletLift.FactorsThrough (N / p)) :

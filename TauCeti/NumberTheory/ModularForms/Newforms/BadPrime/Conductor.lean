@@ -9,34 +9,42 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Primes
 public import TauCeti.NumberTheory.ModularForms.Newforms.Conductor
 import Mathlib.Tactic.Simproc.Factors
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bad primes of an eigenform away from the level
 
-A Hecke eigenform `f` away from the level `N` need not be new: it comes from a newform of level
-`f.conductor ∣ N`, its primitive associate (`EigenformAwayFromLevel.primitiveAssociate`). Its bad
-primes are those of the primitive associate, that is, the prime divisors of the primitive level
-`f.conductor`, and not those of the ambient level `N`. So raising the level, which keeps the
-conductor (`EigenformAwayFromLevel.conductor_levelRaise`), keeps them: a newform of level `11`
-viewed at level `22` still has the single bad prime `11`.
+A Hecke eigenform $`f` away from the level $`N` need not be new: it comes from a newform of level
+{name (full := HeckeRing.GL2.EigenformAwayFromLevel.conductor)}`EigenformAwayFromLevel.conductor` of
+$`f`, a divisor of $`N`, its primitive associate
+({name (full := HeckeRing.GL2.EigenformAwayFromLevel.primitiveAssociate)}`EigenformAwayFromLevel.primitiveAssociate`).
+Its bad primes are those of the primitive associate, that is, the prime divisors of the primitive
+level
+{name (full := HeckeRing.GL2.EigenformAwayFromLevel.conductor)}`EigenformAwayFromLevel.conductor` of
+$`f`, and not those of the ambient level $`N`. So raising the level, which keeps the conductor
+({name (full := HeckeRing.GL2.EigenformAwayFromLevel.conductor_levelRaise)}`EigenformAwayFromLevel.conductor_levelRaise`),
+keeps them: a newform of level $`11` viewed at level $`22` still has the single bad prime $`11`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.badPrimes`: the bad primes of the primitive associate.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.badPrimes`: the bad primes of the primitive
+  associate.
 
 ## Main results
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.badPrimes_eq_primeFactors`: the bad primes are the prime
-  factors of the conductor.
-* `HeckeRing.GL2.EigenformAwayFromLevel.mem_badPrimes_iff_dvd`: a prime is bad exactly when it
-  divides the conductor.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.badPrimes_eq_primeFactors`: the bad primes are the
+  prime factors of the conductor.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.mem_badPrimes_iff_dvd`: a prime is bad exactly when
+  it divides the conductor.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.3.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, knowl `cmf.bad_prime`,
-  <https://www.lmfdb.org/knowledge/show/cmf.bad_prime>.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, knowl
+  [cmf.bad\_prime](https://www.lmfdb.org/knowledge/show/cmf.bad_prime).
 -/
 
 public section
@@ -47,18 +55,18 @@ variable {N : ℕ} {k : ℤ}
 
 namespace EigenformAwayFromLevel
 
-/-- The **bad primes** of a Hecke eigenform away from the level: those of its primitive associate,
-the prime divisors of its primitive level `f.conductor` (`badPrimes_eq_primeFactors`). -/
+/-- The *bad primes* of a Hecke eigenform away from the level: those of its primitive associate, the
+prime divisors of its primitive level {lean}`f.conductor` ({forward}`badPrimes_eq_primeFactors`). -/
 noncomputable def badPrimes [NeZero N] (f : EigenformAwayFromLevel N k) : Set ℕ :=
   f.primitiveAssociate.badPrimes
 
-/-- **The bad primes are the prime factors of the primitive level.** -/
+/-- *The bad primes are the prime factors of the primitive level.* -/
 @[simp]
 theorem badPrimes_eq_primeFactors [NeZero N] (f : EigenformAwayFromLevel N k) :
     f.badPrimes = f.conductor.primeFactors :=
   f.primitiveAssociate.badPrimes_eq_primeFactors
 
-/-- **A prime is bad exactly when it divides the primitive level.** -/
+/-- *A prime is bad exactly when it divides the primitive level.* -/
 theorem mem_badPrimes_iff_dvd [NeZero N] (f : EigenformAwayFromLevel N k) {p : ℕ} :
     p ∈ f.badPrimes ↔ p.Prime ∧ p ∣ f.conductor :=
   f.primitiveAssociate.mem_badPrimes_iff_dvd

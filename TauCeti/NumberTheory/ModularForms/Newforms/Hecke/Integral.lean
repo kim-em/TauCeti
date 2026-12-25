@@ -11,11 +11,14 @@ import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Hecke
 import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Injective
 import TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Hecke algebra of the newspace
 
-The good prime Hecke operators and the diamond operators generate a finite `ℤ`-algebra on
+The good prime Hecke operators and the diamond operators generate a finite $`\mathbb{Z}`-algebra on
 the newspace in weight at least two. Including diamonds retains the nebentypus information
 when studying the rational algebra and its characters. Its complex algebraic span is the
 complex newspace Hecke algebra.
@@ -26,17 +29,21 @@ Since these are algebraic integers in every weight, every character value is an 
 
 ## Main results
 
-* `TauCeti.heckeTDiamondCuspNewIntegralAlgebra_finite`: finiteness over `ℤ` when `2 ≤ k`.
-* `TauCeti.adjoin_heckeTDiamondCuspNewIntegralAlgebra`: recovery of the complex algebra.
-* `TauCeti.Newform.isIntegral_heckeTDiamondCuspNewIntegralCharacter`: integrality of the
-  restricted `heckeTDiamondCuspNewCharacter` in every weight.
+* {forward}`TauCeti.heckeTDiamondCuspNewIntegralAlgebra_finite`: finiteness over $`\mathbb{Z}` when
+  $`2 \le k`.
+* {forward}`TauCeti.adjoin_heckeTDiamondCuspNewIntegralAlgebra`: recovery of the complex algebra.
+* {forward}`TauCeti.Newform.isIntegral_heckeTDiamondCuspNewIntegralCharacter`: integrality of the
+  restricted
+  {name (full := TauCeti.Newform.heckeTDiamondCuspNewCharacter)}`heckeTDiamondCuspNewCharacter` in
+  every weight.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Chapter 3, especially Theorems 3.48 and 3.51.
-* [T. Miyake, *Modular forms*][miyake1989], Section 4.5.
-* `LinearMap.finite_adjoin_of_injective_pairing`, the underlying finite-algebra infrastructure.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Chapter 3, especially Theorems 3.48 and 3.51.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Section 4.5.
+* {name}`LinearMap.finite_adjoin_of_injective_pairing`, the underlying finite-algebra
+  infrastructure.
 -/
 
 public noncomputable section
@@ -132,7 +139,7 @@ theorem adjoin_heckeTDiamondCuspNewIntegralAlgebra :
       exact Algebra.subset_adjoin (diamondOpCuspNewEnd_mem_heckeTDiamondCuspNewIntegralAlgebra N k
         u)
 
-/-- The integral newspace Hecke algebra, including diamonds, is finite over `ℤ` in weight
+/-- The integral newspace Hecke algebra, including diamonds, is finite over $`\mathbb{Z}` in weight
 at least two. -/
 theorem heckeTDiamondCuspNewIntegralAlgebra_finite (hk : 2 ≤ k) :
     Module.Finite ℤ (heckeTDiamondCuspNewIntegralAlgebra N k) := by

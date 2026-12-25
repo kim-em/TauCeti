@@ -8,42 +8,48 @@ module
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Integral
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The raw period pairing
 
-Let `f` be a cusp form of weight `w + 2` and `R` a commutative ring with an algebra map to `ℂ`
-(typically `ℤ`). The raw period pairing of `f` sends a degree-zero `R`-divisor on the rational
-cusps, tensored with a homogeneous binary form `P` of degree `w` with coefficients in `R`, to the
-corresponding period of `f`. On the generators it is
+Let $`f` be a cusp form of weight $`w + 2` and $`R` a commutative ring with an algebra map to
+$`\mathbb{C}` (typically $`\mathbb{Z}`). The raw period pairing of $`f` sends a degree-zero
+$`R`-divisor on the rational cusps, tensored with a homogeneous binary form $`P` of degree $`w` with
+coefficients in $`R`, to the corresponding period of $`f`. On the generators it is
 
-`([α] - [β]) ⊗ P ↦ ∫_β^α f(z) P(z, 1) dz`.
+$`([\alpha] - [\beta]) \otimes P \mapsto \int_{\beta}^{\alpha} f(z) P(z, 1) dz`.
 
-The construction first pairs a divisor with the cusp values `∫_∞^α f(z) P(z, 1) dz`. Additivity
-of periods shows that the difference of two such values is the integral from `β` to `α`. This
-produces an `R`-bilinear pairing on
-`Div⁰(ℙ¹(ℚ)) × Sym^w(R²)`, which is then lifted through the tensor product. The pairing is
-`ℂ`-linear in `f`. Its invariance under the diagonal modular-group action and its descent to
-modular symbols are in `TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map`.
+The construction first pairs a divisor with the cusp values
+$`\int_{\infty}^{\alpha} f(z) P(z, 1) dz`. Additivity of periods shows that the difference of two
+such values is the integral from $`\beta` to $`\alpha`. This produces an $`R`-bilinear pairing on
+$`\operatorname{Div}^0(\mathbb{P}^1(\mathbb{Q})) \times \operatorname{Sym}^w(R^2)`, which is then
+lifted through the tensor product. The pairing is $`\mathbb{C}`-linear in $`f`. Its invariance under
+the diagonal modular-group action and its descent to modular symbols are in
+{module -checked}`TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map`.
 
 ## Main definitions
 
-* `TauCeti.ModularSymbols.rawPairing`: the raw period functional on
-  `Div⁰(ℙ¹(ℚ)) ⊗ Sym^w(R²)`.
+* {forward}`TauCeti.ModularSymbols.rawPairing`: the raw period functional on
+  $`\operatorname{Div}^0(\mathbb{P}^1(\mathbb{Q})) \otimes \operatorname{Sym}^w(R^2)`.
 
 ## Main results
 
-* `TauCeti.ModularSymbols.rawPairing_divisor_tmul`: the raw pairing sends `([α] - [β]) ⊗ P`, the
-  divisor of the path from `β` to `α` tensored with `P`, to `∫_β^α f(z) P(z, 1) dz`.
-* `TauCeti.ModularSymbols.rawPairing_add`, `TauCeti.ModularSymbols.rawPairing_smul`: the raw
-  pairing is `ℂ`-linear in the cusp form.
+* {forward}`TauCeti.ModularSymbols.rawPairing_divisor_tmul`: the raw pairing sends
+  $`([\alpha] - [\beta]) \otimes P`, the divisor of the path from $`\beta` to $`\alpha` tensored
+  with $`P`, to $`\int_{\beta}^{\alpha} f(z) P(z, 1) dz`.
+* {forward}`TauCeti.ModularSymbols.rawPairing_add`,
+  {forward}`TauCeti.ModularSymbols.rawPairing_smul`: the raw pairing is $`\mathbb{C}`-linear in the
+  cusp form.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2, (8.2.15)–(8.2.16).
-* Y. I. Manin, *Parabolic points and zeta functions of modular curves*, Izv. Akad. Nauk SSSR
-  Ser. Mat. **36** (1972), 19–66, §1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2, (8.2.15)–(8.2.16).
+* Y. I. Manin, _Parabolic points and zeta functions of modular curves_, Izv. Akad. Nauk SSSR
+  Ser. Mat. *36* (1972), 19–66, §1.
 -/
 
 public noncomputable section
@@ -58,8 +64,8 @@ variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] {k : ℤ} {w : �
 variable {F : Type*} [hF : FunLike F UpperHalfPlane ℂ]
 
 variable (R) in
-/-- The period of `f(z) P(z, 1) dz` from `∞` to the cusp `α`, as an `R`-linear functional in
-the binary form `P` with coefficients in `R`. -/
+/-- The period of $`f(z) P(z, 1)\, dz` from $`\infty` to the cusp {lean}`α`, as an {lean}`R`-linear
+functional in the binary form $`P` with coefficients in {lean}`R`. -/
 private def periodAtCusp [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2)
     (α : OnePoint ℚ) :
     homogeneousSubmodule (Fin 2) R w →ₗ[R] ℂ where
@@ -79,7 +85,7 @@ private def periodAtCusp [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2)
     rw [periodIntegrand_smul_right, ← algebraMap_smul ℂ, cuspIntegral_smul, RingHom.id_apply,
       Algebra.smul_def]
 
-/-- Evaluating `periodAtCusp` gives the integral from `∞` to the chosen cusp. -/
+/-- Evaluating {name}`periodAtCusp` gives the integral from $`\infty` to the chosen cusp. -/
 @[simp]
 private theorem periodAtCusp_apply [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2)
     (α : OnePoint ℚ)
@@ -89,7 +95,7 @@ private theorem periodAtCusp_apply [CuspFormClass F 𝒢 k] (f : F) (hk : k = w 
 
 variable (R) in
 /-- Pair a degree-zero divisor with a binary form by taking the coefficient-weighted sum of the
-periods from `∞` to its cusps. -/
+periods from $`\infty` to its cusps. -/
 private def periodDivisorPairing [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2) :
     degreeZero R →ₗ[R] homogeneousSubmodule (Fin 2) R w →ₗ[R] ℂ :=
   (((Finsupp.linearCombination R (periodAtCusp R f hk)) :
@@ -98,13 +104,14 @@ private def periodDivisorPairing [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 
       (MonoidAlgebra.coeffLinearEquiv R).toLinearMap).comp (degreeZero R).subtype
 
 variable (R) in
-/-- The **raw period pairing** of a cusp form of weight `w + 2`. It is the `R`-linear
-functional on `Div⁰(ℙ¹(ℚ)) ⊗ Sym^w(R²)` induced by integrating against binary forms. -/
+/-- The *raw period pairing* of a cusp form of weight $`w + 2`. It is the {lean}`R`-linear
+functional on $`\operatorname{Div}^0(\mathbb{P}^1(\mathbb{Q})) \otimes \operatorname{Sym}^w(R^2)`
+induced by integrating against binary forms. -/
 def rawPairing [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2) :
     degreeZero R ⊗[R] homogeneousSubmodule (Fin 2) R w →ₗ[R] ℂ :=
   TensorProduct.lift (periodDivisorPairing R f hk)
 
-/-- On a pure tensor, the raw pairing is the coefficient-weighted sum of periods from `∞` to
+/-- On a pure tensor, the raw pairing is the coefficient-weighted sum of periods from $`\infty` to
 the cusps in the divisor. -/
 theorem rawPairing_tmul [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2)
     (D : degreeZero R)
@@ -115,9 +122,9 @@ theorem rawPairing_tmul [CuspFormClass F 𝒢 k] (f : F) (hk : k = w + 2)
         (MonoidAlgebra.coeff D.val) := by
   simp [rawPairing, periodDivisorPairing, Finsupp.linearCombination_apply, periodAtCusp_apply]
 
-/-- The raw pairing sends `([α] - [β]) ⊗ P`, the divisor of the path from `β` to `α` tensored with
-`P`, to the period from `β` to `α`. This is the characteristic formula relating the analytic
-pairing to the generators of modular symbols. -/
+/-- The raw pairing sends $`([\alpha] - [\beta]) \otimes P`, the divisor of the path from {lean}`β`
+to {lean}`α` tensored with {lean}`P`, to the period from {lean}`β` to {lean}`α`. This is the
+characteristic formula relating the analytic pairing to the generators of modular symbols. -/
 @[simp]
 theorem rawPairing_divisor_tmul [CuspFormClass F 𝒢 k] (f : F)
     (hk : k = w + 2)
@@ -143,7 +150,7 @@ theorem rawPairing_add (f g : CuspForm 𝒢 k) (hk : k = w + 2) :
   exact cuspIntegral_add (integrableOn_resToImagAxis_periodIntegrand_slash f hk P hγ)
     (integrableOn_resToImagAxis_periodIntegrand_slash g hk P hγ)
 
-/-- The raw pairing is `ℂ`-homogeneous in the cusp form. -/
+/-- The raw pairing is $`\mathbb{C}`-homogeneous in the cusp form. -/
 theorem rawPairing_smul [𝒢.HasDetOne] (c : ℂ) (f : CuspForm 𝒢 k) (hk : k = w + 2) :
     rawPairing R (c • f) hk = c • rawPairing R f hk := by
   refine hom_ext_unimodular fun γ P ↦ ?_

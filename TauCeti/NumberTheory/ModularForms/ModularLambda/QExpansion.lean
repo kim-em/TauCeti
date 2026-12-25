@@ -12,24 +12,27 @@ import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Combinatorics.Enumerative.Pentagonal.EulerFunction
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.RingTheory.MvPowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral `q`-expansion of the modular lambda function
+# The integral $`q`-expansion of the modular lambda function
 
-In the nome `q = exp (π i τ)`, the normalized modular function `λ / 16` has expansion
-`q (E(q) E(q⁴)² / E(q²)³)⁸`, where `E(q) = ∏_{n ≥ 1} (1 - q^n)`. This is the
+In the nome $`q = \exp(\pi(i, \tau))`, the normalized modular function $`\lambda / 16` has expansion
+$`q (E(q) E(q^4)^2 / E(q^2)^3)^8`, where $`E(q) = \prod_{n \ge 1} (1 - q^n)`. This is the
 complex image of the integral formal coordinate.
 
 ## Main results
 
-* `TauCeti.ModularForm.analyticAt_cuspFunction_modularLambda_div_sixteen`: the cusp function
-  of `λ / 16` is analytic at zero.
-* `TauCeti.ModularForm.modularLambdaCoordinate_map_eq_qExpansion`: the width-two expansion
-  is obtained by mapping the integral coordinate to `ℂ`.
+* {forward}`TauCeti.ModularForm.analyticAt_cuspFunction_modularLambda_div_sixteen`: the cusp
+  function of $`\lambda / 16` is analytic at zero.
+* {forward}`TauCeti.ModularForm.modularLambdaCoordinate_map_eq_qExpansion`: the width-two expansion
+  is obtained by mapping the integral coordinate to $`\mathbb{C}`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), §1.1.3.
 -/
 
@@ -92,12 +95,12 @@ private theorem cuspFunction_modularLambda_div_sixteen_eventuallyEq :
   exact TauCeti.UpperHalfPlane.cuspFunction_comp_qParam_eventuallyEq (by norm_num)
     analyticAt_normalizedLambdaEuler.continuousAt
 
-/-- The width-two cusp function of `λ / 16` is analytic at the origin. -/
+/-- The width-two cusp function of $`\lambda / 16` is analytic at the origin. -/
 theorem analyticAt_cuspFunction_modularLambda_div_sixteen :
     AnalyticAt ℂ (UpperHalfPlane.cuspFunction 2 (fun τ : ℍ ↦ modularLambda τ / 16)) 0 :=
   analyticAt_normalizedLambdaEuler.congr cuspFunction_modularLambda_div_sixteen_eventuallyEq.symm
 
-/-- The integral formal coordinate is the width-two `q`-expansion of `λ / 16`. -/
+/-- The integral formal coordinate is the width-two $`q`-expansion of $`\lambda / 16`. -/
 theorem modularLambdaCoordinate_map_eq_qExpansion :
     modularLambdaCoordinate.toPowerSeries.map (Int.castRingHom ℂ) =
       UpperHalfPlane.qExpansion 2 (fun τ : ℍ ↦ modularLambda τ / 16) := by

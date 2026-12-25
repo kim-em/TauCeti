@@ -16,45 +16,54 @@ import TauCeti.NumberTheory.ModularForms.Integral.CoefficientModule
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
 import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient field of a newform is a number field
 
-For a normalised full eigenform on `Γ₁(N)`, every Fourier coefficient is an algebraic integer.
-This includes weight one and the coefficients at primes dividing the level. The coefficient
-field `ℚ(a_n(f) : n ≥ 1)` of a newform is a number field.
+For a normalised full eigenform on $`\Gamma_1(N)`, every Fourier coefficient is an algebraic
+integer. This includes weight one and the coefficients at primes dividing the level. The coefficient
+field $`\mathbb{Q}(a_n(f) : n \ge 1)` of a newform is a number field.
 
-The coefficients of a cusp form belong to a finitely generated `ℤ`-module. The Hecke recurrence
-at a prime `p` shows that multiplication by `a_p` preserves a nonzero finitely generated
-`ℤ`-module, proving integrality. The recurrences then give integrality at all indices. A finite
-subset of the coefficients generates their `ℤ`-span and hence the coefficient field over `ℚ`.
+The coefficients of a cusp form belong to a finitely generated $`\mathbb{Z}`-module. The Hecke
+recurrence at a prime $`p` shows that multiplication by $`a_p` preserves a nonzero finitely
+generated $`\mathbb{Z}`-module, proving integrality. The recurrences then give integrality at all
+indices. A finite subset of the coefficients generates their $`\mathbb{Z}`-span and hence the
+coefficient field over $`\mathbb{Q}`.
 
 ## Main results
 
-* `HeckeRing.GL2.Eigenform.isIntegral_qExpansion_coeff`: the Fourier coefficients of a normalised
-  full eigenform are algebraic integers.
-* `HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff`: the newform specialisation.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_mem_algebraicClosure`: the Fourier coefficients of a
-  newform lie in the algebraic closure of `ℚ` in `ℂ`.
-* `TauCeti.numberField_CoefficientField`: the coefficient field of a newform is a number field.
+* {forward}`HeckeRing.GL2.Eigenform.isIntegral_qExpansion_coeff`: the Fourier coefficients of a
+  normalised full eigenform are algebraic integers.
+* {forward}`HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff`: the newform specialisation.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_mem_algebraicClosure`: the Fourier coefficients
+  of a newform lie in the algebraic closure of $`\mathbb{Q}` in $`\mathbb{C}`.
+* {forward}`TauCeti.numberField_CoefficientField`: the coefficient field of a newform is a number
+  field.
 
 ## Provenance
 
-The eigenvalue homomorphism follows the AINTLIB `LeanModularForms`
-project (Chris Birkbeck, Apache-2.0), `Labels/NewformOrbit.lean`. The finite-module argument
-proves integrality and the number-field result in every weight. It is adapted from LeanBridge
-(Apache-2.0, revision `ac7c63720660`),
-`ForMathlib/NumberTheory/ModularForms/Newform/CoefficientIntegrality.lean`. David Kurniadi
-Angdinata also formalized the all-weight number-field result in LeanBridge's
-[GaloisOrbit.lean, lines 122–132](https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisOrbit.lean#L122-L132).
+The eigenvalue homomorphism follows the AINTLIB LeanModularForms project (Chris Birkbeck,
+Apache-2.0), Labels/NewformOrbit.lean. The finite-module argument proves integrality and the
+number-field result in every weight. It is adapted from LeanBridge (Apache-2.0, revision
+[ac7c63720660][LeanBridge-ac7c637]),
+[ForMathlib/NumberTheory/ModularForms/Newform/CoefficientIntegrality.lean][CoefficientIntegrality].
+David Kurniadi Angdinata also formalized the all-weight number-field result in LeanBridge's
+[GaloisOrbit.lean, lines
+122–132](https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisOrbit.lean#L122-L132).
 
 ## References
 
-* P. Deligne and J.-P. Serre, [*Formes modulaires de poids 1*](https://doi.org/10.24033/asens.1277),
+* P. Deligne and J.-P. Serre, [_Formes modulaires de poids 1_](https://doi.org/10.24033/asens.1277),
   Proposition 2.7.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Chapter 3.
-* [T. Miyake, *Modular forms*][miyake1989], Section 4.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Chapter 3.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Section 4.5.
+
+[LeanBridge-ac7c637]: https://github.com/CBirkbeck/LeanBridge/tree/ac7c63720660d7eb627d0436dbf087afd2a1bf5a
+[CoefficientIntegrality]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/CoefficientIntegrality.lean
 -/
 
 public section

@@ -12,109 +12,140 @@ import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.Twist.Basic
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coprime-index filters on `M_k(Γ₁(N), χ)`: Miyake's Lemma 4.6.5
+# Coprime-index filters on $`M_k(\Gamma_1(N), \chi)`: Miyake's Lemma 4.6.5
 
-For a modular form `f ∈ M_k(Γ₁(N), χ)` and a positive integer `L`, keeping only the
-coefficients of `f` at the indices coprime to `L` gives a modular form again:
+For a modular form $`f \in M_k(\Gamma_1(N), \chi)` and a positive integer $`L`, keeping only the
+coefficients of $`f` at the indices coprime to $`L` gives a modular form again:
 
-`g = ∑_{(n, L) = 1} aₙ(f) qⁿ ∈ M_k(Γ₁(M), χ)`, where `M = N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`,
+$`g = \sum_{(n, L) = 1} a_n(f) q^n \in M_k(\Gamma_1(M), \chi)`, where
+$`M = N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`,
 
-and `g` is a cusp form when `f` is. This is Miyake's Lemma 4.6.5. In Lean the level is
-`N * (∏ p ∈ L.primeFactors with p ∣ N, p) * ∏ p ∈ L.primeFactors with ¬p ∣ N, p ^ 2`, and the
-nebentypus of `g` is `χ` read modulo that level. The statements here hold for every weight `k`.
+and $`g` is a cusp form when $`f` is. This is Miyake's Lemma 4.6.5. In Lean the level is
+$`N \cdot \left(\prod_{p \in \operatorname{primeFactors}(L),\, p \mid N} p\right) \cdot \prod_{p \in \operatorname{primeFactors}(L),\, p \nmid N} p^2`,
+and the nebentypus of $`g` is $`\chi` read modulo that level. The statements here hold for every
+weight $`k`.
 
-A prime of `L` that divides `N` raises the level by a factor `p`, and a prime that does not by a
-factor `p²`. A single factor `p` is not enough for the second kind: for `N = 1`, `L = 2` and
-`f = Δ` the filter is `Δ(z) + 24 Δ(2z) + 2048 Δ(4z)`, which is not in `S_12(Γ₁(2))`, a space
-spanned by `Δ(z)` and `Δ(2z)`.
+A prime of $`L` that divides $`N` raises the level by a factor $`p`, and a prime that does not by a
+factor $`p^2`. A single factor $`p` is not enough for the second kind: for $`N = 1`, $`L = 2` and
+$`f = \Delta` the filter is $`\Delta(z) + 24 \Delta(2z) + 2048 \Delta(4z)`, which is not in
+$`S_{12}(\Gamma_1(2))`, a space spanned by $`\Delta(z)` and $`\Delta(2z)`.
 
-Miyake's level is the least common multiple of `N ∏_{p ∣ L} p` and `∏_{p ∣ L} p²`, so the levels
-`M` with `N * ∏ p ∈ L.primeFactors, p ∣ M` and `(∏ p ∈ L.primeFactors, p) ^ 2 ∣ M` are exactly
-its multiples. The filter and the `h`-form below are also stated at every such `M` (the `_of_dvd`
-forms), so a caller can land at a level of its choice, such as `N * L ^ 2`, without a further
-restriction.
+Miyake's level is the least common multiple of $`N \prod_{p \mid L} p` and $`\prod_{p \mid L} p^2`,
+so the levels $`M` with $`N \cdot \prod_{p \in \operatorname{primeFactors}(L)} p \mid M` and
+$`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right)^2 \mid M` are exactly its multiples.
+The filter and the $`h`-form below are also stated at every such $`M` (the forms at every multiple
+of Miyake's level listed under Main results), so a caller can land at a level of its choice, such
+as $`N \cdot L^2`, without a further restriction.
 
-Subtracting the filter from `f` leaves the complementary *`h`-form* `∑_{(n, L) ≠ 1} aₙ(f) qⁿ`,
-again a modular form at the same level, and a cusp form when `f` is.
+Subtracting the filter from $`f` leaves the complementary _$`h`-form_
+$`\sum_{(n, L) \ne 1} a_n(f) q^n`, again a modular form at the same level, and a cusp form when $`f`
+is.
 
 ## Main results
 
-* `TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`: Miyake's Lemma 4.6.5.
-  For `f ∈ M_k(Γ₁(N), χ)` and a nonzero `L`, the filter of `f` at `L` lies in `M_k(Γ₁(M), χ)` at
-  Miyake's level `M`, and it is a cusp form when `f` is.
-  `TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd` is the same
+* {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`: Miyake's Lemma
+  4.6.5. For $`f \in M_k(\Gamma_1(N), \chi)` and a nonzero $`L`, the filter of $`f` at $`L` lies in
+  $`M_k(\Gamma_1(M), \chi)` at Miyake's level $`M`, and it is a cusp form when $`f` is.
+  {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd` is the same
   statement at every multiple of Miyake's level.
-* `TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul`: when
-  `L.primeFactors ⊆ N.primeFactors`, the filter read at level `L * N`. Miyake's level is then
-  `∏ L.primeFactors * N`, which divides `L * N`; for `N ≠ 0` the two are equal exactly when `L` is
-  squarefree.
-* `TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero`, with its forms
-  `_zero_of_dvd` at every multiple of Miyake's level and `_zero_mul_sq` at level `N * L ^ 2`: the
-  `h`-form.
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime` and its `_of_dvd`,
-  `_mul`, `_zero`, `_zero_of_dvd` and `_zero_mul_sq` forms: the same statements on
-  `S_k(Γ₁(N), χ)`, landing in `S_k(Γ₁(M), χ)`.
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd`: for an `f` vanishing at every
-  index coprime to `p * L`, with `L.primeFactors ⊆ N.primeFactors`, the filter at level
-  `∏ L.primeFactors * N` is also **supported on the multiples of `p`**. This is the hypothesis
-  the Atkin–Lehner descent consumes.
-  `TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd_mul` is the same result read at
-  level `L * N`.
+* {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul`: when
+  {forward_lean}`(L : ℕ).primeFactors ⊆ (N : ℕ).primeFactors`, the filter read at level
+  $`L \cdot N`. Miyake's level is then
+  $`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N`, which divides
+  $`L \cdot N`; for $`N \ne 0` the two are equal exactly when $`L` is squarefree.
+* {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero`, with its
+  forms
+  {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd` at
+  every multiple of Miyake's level and
+  {forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq` at
+  level $`N \cdot L^2`: the $`h`-form.
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime` and its forms
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`,
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul`,
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero`,
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd` and
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq`: the
+  same statements on $`S_k(\Gamma_1(N), \chi)`, landing in $`S_k(\Gamma_1(M), \chi)`.
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd`: for an $`f` vanishing at
+  every index coprime to $`p \cdot L`, with
+  {forward_lean}`(L : ℕ).primeFactors ⊆ (N : ℕ).primeFactors`, the filter at level
+  $`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N` is also *supported on the
+  multiples of $`p`*. This is the hypothesis the Atkin–Lehner descent consumes.
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd_mul` is the same result
+  read at level $`L \cdot N`.
 
 ## Implementation notes
 
-The filter is a twist. Write `R = ∏ p ∈ L.primeFactors, p`. The trivial Dirichlet character `1`
-modulo `R` is `1` at the `n` coprime to `R` and `0` at the others
-(`DirichletCharacter.one_natCast`), and `n` is coprime to `R` exactly when it is coprime to `L`
-(`Nat.coprime_prod_primeFactors_right_iff`). The twist of `f` by this character
-(`ModularForm.twist`, `CuspForm.twist`) has `q`-expansion `∑ 1(n) aₙ(f) qⁿ`
-(`ModularForm.qExpansion_twist_coeff`), which is the filter. The twist is defined at every level
-`M` with `N R ∣ M` and `R² ∣ M`, and its nebentypus is `χ · 1² = χ`
-(`ModularForm.twist_mem_modFormCharSpace` and `MulChar.equivToUnitHom_one`). Twisting commutes
-with the inclusion of cusp forms into modular forms (`ModularForm.twist_coe_cuspForm`), so the
-filter of a cusp form is a cusp form. The `h`-form is `f` minus the filter, both read at the same
-level.
+The filter is a twist. Write $`R = \prod_{p \in \operatorname{primeFactors}(L)} p`. The trivial
+Dirichlet character $`1` modulo $`R` is $`1` at the $`n` coprime to $`R` and $`0` at the others
+({name}`DirichletCharacter.one_natCast`), and $`n` is coprime to $`R` exactly when it is coprime to
+$`L` ({name}`Nat.coprime_prod_primeFactors_right_iff`). The twist of $`f` by this character
+({name}`ModularForm.twist`, {name}`CuspForm.twist`) has $`q`-expansion $`\sum 1(n)\, a_n(f)\, q^n`
+({name}`ModularForm.qExpansion_twist_coeff`), which is the filter. The twist is defined at every
+level $`M` with $`N R \mid M` and $`R^2 \mid M`, and its nebentypus is $`\chi \cdot 1^2 = \chi`
+({name}`ModularForm.twist_mem_modFormCharSpace` and {name}`MulChar.equivToUnitHom_one`). Twisting
+commutes with the inclusion of cusp forms into modular forms
+({name}`ModularForm.twist_coe_cuspForm`), so the filter of a cusp form is a cusp form. The $`h`-form
+is $`f` minus the filter, both read at the same level.
 
 ## Provenance
 
-The statements adapt AINTLIB's `StrongMultiplicityOne/LevelChangeCharSpace.lean` (see References):
-the filter `miyake_4_6_5_iterated_L` and the `h`-form `miyake_h_form_general`. The source states
-these for cusp forms only. Its filter assumes a squarefree `L` whose primes divide `N`, at level
-`L * N`. Its `h`-form assumes a squarefree `L`, at level `N * L ^ 2`. Deliberate differences from
-the source:
+The statements adapt AINTLIB's
+[StrongMultiplicityOne/LevelChangeCharSpace.lean][LevelChangeCharSpace] (see References): the filter
+lemma iterating Lemma 4.6.5 over the primes of $`L` and the $`h`-form
+[miyake\_h\_form\_general][LevelChangeCharSpace-542]. The source states these for cusp forms only.
+Its filter assumes a squarefree $`L` whose primes divide $`N`, at level $`L \cdot N`. Its
+$`h`-form assumes a squarefree $`L`, at level $`N \cdot L^2`.
+Deliberate differences from the source:
 
-* The statements cover `M_k(Γ₁(N), χ)` as well as cusp forms, and need no `NeZero N`.
-* The filter and the `h`-form are stated for every nonzero `L`, at Miyake's level and at every
+* The statements cover $`M_k(\Gamma_1(N), \chi)` as well as cusp forms, and need no {name}`NeZero`
+  instance for $`N`.
+* The filter and the $`h`-form are stated for every nonzero $`L`, at Miyake's level and at every
   multiple of it. Squarefreeness is assumed nowhere.
-* The proof is the twist by the trivial character modulo `∏ L.primeFactors`. The source instead
-  peels one prime at a time through `f - V_p (T_p f)` (`miyake_4_6_5_single_prime_dvd_N`, with
-  its `q`-expansion and `ite`-composition helpers), and handles the primes of `L` that do not
-  divide `N` by a second recursion (`miyake_4_6_5_single_prime_coprime_to_N` /
-  `miyake_4_6_5_iterated_helper_general` / `miyake_4_6_5_iterated_L_general`) with `Eq.ndrec`
-  casts along equalities of levels.
-* The `h`-form at level `N * L ^ 2` is the `_of_dvd` form at that level, where the source casts
-  with `Eq.ndrec`. The final `q`-expansion computation uses `ModularForm.qExpansion_sub` directly
-  in place of the source's `sub_eq_add_neg` rewriting through `qExpansion_add` and
-  `qExpansion_neg`.
+* The proof is the twist by the trivial character modulo
+  $`\prod_{p \in \operatorname{primeFactors}(L)} p`. The source instead peels one prime at a time
+  through $`f - V_p(T_p(f))` (the source's single-prime case of Lemma 4.6.5 for $`p \mid N`, with
+  its $`q`-expansion and {name}`ite`-composition helpers), and handles the primes of $`L` that do
+  not divide $`N` by a second recursion (its single-prime case for $`p \nmid N` / its general
+  iteration helper / its general iterated lemma) with {name}`Eq.ndrec` casts along equalities of
+  levels.
+* The $`h`-form at level $`N \cdot L^2` is the form at every multiple of Miyake's level
+  ({forward}`TauCeti.exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd` and
+  {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd`) read
+  at that level, where the source casts with {name}`Eq.ndrec`. The final $`q`-expansion computation
+  uses {name}`ModularForm.qExpansion_sub` directly in place of the source's {name}`sub_eq_add_neg`
+  rewriting through {name (full := ModularForm.qExpansion_add)}`qExpansion_add` and
+  {name (full := ModularForm.qExpansion_neg)}`qExpansion_neg`.
 
-`exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd` and its level-`L * N` form `_mul` state
-AINTLIB's `miyake_g_p_supported`, which lives in
-`StrongMultiplicityOne/DescentCosets.lean` at the same pinned commit and license. The source
-states it for a squarefree `l'` and concludes membership in its `qSupportedOnDvdSubmodule`. Here
-the primary statement holds for any `L` with `L.primeFactors ⊆ N.primeFactors`, and the conclusion
-is the `QExpansionSupportedOnDvd` predicate this repository already uses. The level-`L * N` form
-`_mul` is derived from it by `CuspForm.restrict` rather than proved separately; for squarefree `L`
-the two levels agree.
+{forward (full := TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd)}`exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd`
+and its level-$`L \cdot N` form
+{forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd_mul` state AINTLIB's
+lemma that the filter $`g_p` is supported on the multiples of $`p`, which lives in
+[StrongMultiplicityOne/DescentCosets.lean][DescentCosets] at the same pinned commit and license.
+The source states it for a squarefree $`l'` and concludes
+membership in its {forward_lean (ns := TauCeti)}`qSupportedOnDvdSubmodule`. Here the primary
+statement holds for any $`L` with {forward_lean}`(L : ℕ).primeFactors ⊆ (N : ℕ).primeFactors`, and
+the conclusion is the {forward_lean (ns := TauCeti)}`QExpansionSupportedOnDvd` predicate this
+repository already uses. The level-$`L \cdot N` form is derived from it by
+{name}`CuspForm.restrict` rather than proved separately; for squarefree $`L` the two levels agree.
 
 ## References
 
-* [Miyake, *Modular forms*][miyake1989], Lemma 4.6.5.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), Apache-2.0, commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, files
-  `projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelChangeCharSpace.lean`
-  and `projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean`.
+* {cite "miyake1989"}[Miyake, _Modular forms_], Lemma 4.6.5.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), Apache-2.0, commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], files
+  [StrongMultiplicityOne/LevelChangeCharSpace.lean][LevelChangeCharSpace] and
+  [StrongMultiplicityOne/DescentCosets.lean][DescentCosets] of its LeanModularForms project.
+
+[LevelChangeCharSpace]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelChangeCharSpace.lean
+[LevelChangeCharSpace-542]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelChangeCharSpace.lean#L542
+[DescentCosets]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -127,16 +158,18 @@ namespace TauCeti
 
 variable {N : ℕ} {k : ℤ}
 
-/-- **The filter at a multiple of Miyake's level.** For `f ∈ M_k(Γ₁(N), χ)`, a positive integer
-`L`, and a level `M` with `N * ∏ L.primeFactors ∣ M` and `(∏ L.primeFactors) ^ 2 ∣ M`, there is a
-modular form `g ∈ M_k(Γ₁(M), χ)`, with the nebentypus `χ` read modulo `M`, that is a cusp form
-when `f` is and whose `q`-expansion is that of `f` restricted to the indices coprime to `L`:
+/-- *The filter at a multiple of Miyake's level.* For $`f \in M_k(\Gamma_1(N), \chi)`, a positive
+integer {lean}`L`, and a level {lean}`M` with {lean}`N * ∏ p ∈ L.primeFactors, p ∣ M` and
+{lean}`(∏ p ∈ L.primeFactors, p) ^ 2 ∣ M`, there is a modular form $`g \in M_k(\Gamma_1(M), \chi)`,
+with the nebentypus {lean}`χ` read modulo {lean}`M`, that is a cusp form when {lean}`f` is and whose
+$`q`-expansion is that of {lean}`f` restricted to the indices coprime to {lean}`L`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`.
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`.
 
-The two conditions on `M` say that `M` is a multiple of Miyake's level
-`N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`. The form `g` is the twist of `f` by the trivial
-Dirichlet character modulo `∏ L.primeFactors`. -/
+The two conditions on {lean}`M` say that {lean}`M` is a multiple of Miyake's level
+$`N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`. The form $`g` is the twist of
+{lean}`f` by the trivial Dirichlet character modulo
+$`\prod_{p \in \operatorname{primeFactors}(L)} p`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) {L M : ℕ} [NeZero L]
@@ -158,15 +191,17 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd
   · simp only [ModularForm.qExpansion_twist_coeff, DirichletCharacter.one_natCast,
       Nat.coprime_prod_primeFactors_right_iff (NeZero.ne L), ite_mul, one_mul, zero_mul]
 
-/-- **The filter on cusp forms at a multiple of Miyake's level.** For `f ∈ S_k(Γ₁(N), χ)`, a
-positive integer `L`, and a level `M` with `N * ∏ L.primeFactors ∣ M` and
-`(∏ L.primeFactors) ^ 2 ∣ M`, there is a cusp form `g ∈ S_k(Γ₁(M), χ)`, with the nebentypus `χ`
-read modulo `M`, whose `q`-expansion is that of `f` restricted to the indices coprime to `L`:
+/-- *The filter on cusp forms at a multiple of Miyake's level.* For $`f \in S_k(\Gamma_1(N), \chi)`,
+a positive integer {lean}`L`, and a level {lean}`M` with {lean}`N * ∏ p ∈ L.primeFactors, p ∣ M` and
+{lean}`(∏ p ∈ L.primeFactors, p) ^ 2 ∣ M`, there is a cusp form $`g \in S_k(\Gamma_1(M), \chi)`,
+with the nebentypus {lean}`χ` read modulo {lean}`M`, whose $`q`-expansion is that of {lean}`f`
+restricted to the indices coprime to {lean}`L`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`.
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`.
 
-As for modular forms (`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`), `g` is
-the twist of `f` by the trivial Dirichlet character modulo `∏ L.primeFactors`. -/
+As for modular forms ({name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`),
+$`g` is the twist of {lean}`f` by the trivial Dirichlet character modulo
+$`\prod_{p \in \operatorname{primeFactors}(L)} p`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {L M : ℕ} [NeZero L]
@@ -182,16 +217,17 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd
   · simp only [CuspForm.qExpansion_twist_coeff, DirichletCharacter.one_natCast,
       Nat.coprime_prod_primeFactors_right_iff (NeZero.ne L), ite_mul, one_mul, zero_mul]
 
-/-- **The `h`-form at a multiple of Miyake's level.** For `f ∈ M_k(Γ₁(N), χ)`, a positive
-integer `L`, and a level `M` with `N * ∏ L.primeFactors ∣ M` and `(∏ L.primeFactors) ^ 2 ∣ M`,
-there is a modular form `h ∈ M_k(Γ₁(M), χ)`, with the nebentypus `χ` read modulo `M`, that is a
-cusp form when `f` is and whose `q`-expansion is that of `f` restricted to the indices *not*
-coprime to `L`:
+/-- *The $`h`-form at a multiple of Miyake's level.* For $`f \in M_k(\Gamma_1(N), \chi)`, a positive
+integer {lean}`L`, and a level {lean}`M` with {lean}`N * ∏ p ∈ L.primeFactors, p ∣ M` and
+{lean}`(∏ p ∈ L.primeFactors, p) ^ 2 ∣ M`, there is a modular form $`h \in M_k(\Gamma_1(M), \chi)`,
+with the nebentypus {lean}`χ` read modulo {lean}`M`, that is a cusp form when {lean}`f` is and whose
+$`q`-expansion is that of {lean}`f` restricted to the indices _not_ coprime to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-It is `f` minus the filter of
-`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, both read at level `M`. -/
+It is {lean}`f` minus the filter of
+{name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, both read at level
+{lean}`M`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) {L M : ℕ} [NeZero L]
@@ -211,16 +247,17 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd
     (one_mem_strictPeriods_Gamma1_map _), map_sub, _root_.ModularForm.coe_restrict, hgq n]
   split_ifs <;> simp
 
-/-- **The `h`-form of a cusp form at a multiple of Miyake's level.** For `f ∈ S_k(Γ₁(N), χ)`, a
-positive integer `L`, and a level `M` with `N * ∏ L.primeFactors ∣ M` and
-`(∏ L.primeFactors) ^ 2 ∣ M`, there is a cusp form `h ∈ S_k(Γ₁(M), χ)`, with the nebentypus `χ`
-read modulo `M`, whose `q`-expansion is that of `f` restricted to the indices *not* coprime to
-`L`:
+/-- *The $`h`-form of a cusp form at a multiple of Miyake's level.* For
+$`f \in S_k(\Gamma_1(N), \chi)`, a positive integer {lean}`L`, and a level {lean}`M` with
+{lean}`N * ∏ p ∈ L.primeFactors, p ∣ M` and {lean}`(∏ p ∈ L.primeFactors, p) ^ 2 ∣ M`, there is a
+cusp form $`h \in S_k(\Gamma_1(M), \chi)`, with the nebentypus {lean}`χ` read modulo {lean}`M`,
+whose $`q`-expansion is that of {lean}`f` restricted to the indices _not_ coprime to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-It is `f` minus the filter of
-`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, both read at level `M`. -/
+It is {lean}`f` minus the filter of
+{name}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, both read at level
+{lean}`M`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {L M : ℕ} [NeZero L]
@@ -237,9 +274,11 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd
     (one_mem_strictPeriods_Gamma1_map _), map_sub, CuspForm.coe_restrict, hgq n]
   split_ifs <;> simp
 
-/-- **Miyake's level admits the filter.** `N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²` is a multiple
-of `N ∏_{p ∣ L} p` and of `∏_{p ∣ L} p²`. The first because the primes of `L` not dividing `N`
-enter it squared; the second because the primes of `L` dividing `N` already divide `N`. -/
+/-- *Miyake's level admits the filter.*
+$`N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2` is a multiple of
+$`N \prod_{p \mid L} p` and of $`\prod_{p \mid L} p^2`. The first because the primes of {lean}`L`
+not dividing {lean}`N` enter it squared; the second because the primes of {lean}`L` dividing
+{lean}`N` already divide {lean}`N`. -/
 private theorem mul_prod_primeFactors_dvd_and_sq_dvd (N L : ℕ) :
     N * ∏ p ∈ L.primeFactors, p ∣
         N * (∏ p ∈ L.primeFactors with p ∣ N, p) * ∏ p ∈ L.primeFactors with ¬p ∣ N, p ^ 2 ∧
@@ -255,17 +294,18 @@ private theorem mul_prod_primeFactors_dvd_and_sq_dvd (N L : ℕ) :
   · rw [sq]
     exact mul_dvd_mul_right hA _
 
-/-- **Miyake's Lemma 4.6.5.** For `f ∈ M_k(Γ₁(N), χ)` and a positive integer `L`, the series
-`∑_{(n, L) = 1} aₙ(f) qⁿ` is a modular form `g ∈ M_k(Γ₁(M), χ)` at level
-`M = N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`:
+/-- *Miyake's Lemma 4.6.5.* For $`f \in M_k(\Gamma_1(N), \chi)` and a positive integer {lean}`L`,
+the series $`\sum_{(n, L) = 1} a_n(f) q^n` is a modular form $`g \in M_k(\Gamma_1(M), \chi)` at
+level $`M = N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`,
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`,
 
-and `g` is a cusp form when `f` is. The nebentypus of `g` is `χ` read modulo `M`. A prime of `L`
-dividing `N` raises the level by a factor `p`, and one not dividing `N` by a factor `p²`. The
-same statement at every multiple of `M` is
-`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, and on `S_k(Γ₁(N), χ)` it
-is `exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
+and $`g` is a cusp form when {lean}`f` is. The nebentypus of $`g` is {lean}`χ` read modulo $`M`. A
+prime of {lean}`L` dividing {lean}`N` raises the level by a factor $`p`, and one not dividing
+{lean}`N` by a factor $`p^2`. The same statement at every multiple of $`M` is
+{name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`, and on
+$`S_k(\Gamma_1(N), \chi)` it is
+{forward}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime (χ : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) {L : ℕ}
     [NeZero L] :
@@ -277,15 +317,16 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime (χ : (ZMod 
   exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd χ hf
     (mul_prod_primeFactors_dvd_and_sq_dvd N L).1 (mul_prod_primeFactors_dvd_and_sq_dvd N L).2
 
-/-- **Miyake's Lemma 4.6.5 on cusp forms.** For `f ∈ S_k(Γ₁(N), χ)` and a positive integer `L`,
-there is a cusp form `g ∈ S_k(Γ₁(M), χ)` at Miyake's level
-`M = N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`, with the nebentypus `χ` read modulo `M`, whose
-`q`-expansion is that of `f` restricted to the indices coprime to `L`:
+/-- *Miyake's Lemma 4.6.5 on cusp forms.* For $`f \in S_k(\Gamma_1(N), \chi)` and a positive integer
+{lean}`L`, there is a cusp form $`g \in S_k(\Gamma_1(M), \chi)` at Miyake's level
+$`M = N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`, with the nebentypus {lean}`χ`
+read modulo $`M`, whose $`q`-expansion is that of {lean}`f` restricted to the indices coprime to
+{lean}`L`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`.
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`.
 
-The same statement at every multiple of `M` is
-`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`. -/
+The same statement at every multiple of $`M` is
+{name}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {L : ℕ}
     [NeZero L] :
@@ -296,9 +337,10 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime (χ : (ZMod
   exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_of_dvd χ hf
     (mul_prod_primeFactors_dvd_and_sq_dvd N L).1 (mul_prod_primeFactors_dvd_and_sq_dvd N L).2
 
-/-- **`L * N` admits the filter when `L.primeFactors ⊆ N.primeFactors`.** Then
-`∏ L.primeFactors` divides both `L` and `N`, so `L * N` is a multiple of `N * ∏ L.primeFactors`
-and of `(∏ L.primeFactors) ^ 2`. -/
+/-- *$`L \cdot N` admits the filter when {lean}`L.primeFactors ⊆ N.primeFactors`.* Then
+$`\prod_{p \in \operatorname{primeFactors}(L)} p` divides both {lean}`L` and {lean}`N`, so
+$`L \cdot N` is a multiple of {lean}`N * ∏ p ∈ L.primeFactors, p` and of
+{lean}`(∏ p ∈ L.primeFactors, p) ^ 2`. -/
 private theorem mul_prod_primeFactors_dvd_and_sq_dvd_mul {N L : ℕ}
     (hLN : L.primeFactors ⊆ N.primeFactors) :
     N * ∏ p ∈ L.primeFactors, p ∣ L * N ∧ (∏ p ∈ L.primeFactors, p) ^ 2 ∣ L * N := by
@@ -308,19 +350,22 @@ private theorem mul_prod_primeFactors_dvd_and_sq_dvd_mul {N L : ℕ}
   · rw [sq]
     exact mul_dvd_mul (Nat.prod_primeFactors_dvd L) (Nat.prod_dvd_of_subset_primeFactors hLN)
 
-/-- **The filter at level `L * N`, for `L.primeFactors ⊆ N.primeFactors`.** For
-`f ∈ M_k(Γ₁(N), χ)` and a nonzero `L` with `L.primeFactors ⊆ N.primeFactors` (for `N ≠ 0`: every
-prime of `L` divides `N`; for `N = 0` this forces `L = 1`), there is a modular form `g` of level
-`L * N`, with the nebentypus `χ` read at that level, that is a cusp form when `f` is and whose
-`q`-expansion is that of `f` restricted to the indices coprime to `L`:
+/-- *The filter at level $`L \cdot N`, for {lean}`L.primeFactors ⊆ N.primeFactors`.* For
+$`f \in M_k(\Gamma_1(N), \chi)` and a nonzero {lean}`L` with {lean}`L.primeFactors ⊆ N.primeFactors`
+(for $`N \ne 0`: every prime of {lean}`L` divides {lean}`N`; for $`N = 0` this forces $`L = 1`),
+there is a modular form $`g` of level $`L \cdot N`, with the nebentypus {lean}`χ` read at that
+level, that is a cusp form when {lean}`f` is and whose $`q`-expansion is that of {lean}`f`
+restricted to the indices coprime to {lean}`L`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`.
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`.
 
-Under this hypothesis Miyake's level `N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²` is
-`∏ L.primeFactors * N`; it divides `L * N`, and for `N ≠ 0` it equals `L * N` exactly when `L` is
-squarefree. The hypothesis on the primes of `L` matters for this level: a prime `p ∤ N` costs
-Miyake's level a factor `p²`, more than `L * N` supplies when `p ^ 2 ∤ L`. For an arbitrary `L`
-see `exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
+Under this hypothesis Miyake's level
+$`N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2` is
+$`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N`; it divides $`L \cdot N`, and
+for $`N \ne 0` it equals $`L \cdot N` exactly when {lean}`L` is squarefree. The hypothesis on the
+primes of {lean}`L` matters for this level: a prime $`p \nmid N` costs Miyake's level a factor
+$`p^2`, more than $`L \cdot N` supplies when $`p^2 \nmid L`. For an arbitrary {lean}`L` see
+{name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) {L : ℕ} [NeZero L]
@@ -333,16 +378,18 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul hLN).1
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul hLN).2
 
-/-- **The cusp-form filter at level `L * N`, for `L.primeFactors ⊆ N.primeFactors`.** For
-`f ∈ S_k(Γ₁(N), χ)` and a nonzero `L` with `L.primeFactors ⊆ N.primeFactors`, there is a cusp
-form `g` of level `L * N`, with the nebentypus `χ` read at that level, whose `q`-expansion is that
-of `f` restricted to the indices coprime to `L`:
+/-- *The cusp-form filter at level $`L \cdot N`, for {lean}`L.primeFactors ⊆ N.primeFactors`.* For
+$`f \in S_k(\Gamma_1(N), \chi)` and a nonzero {lean}`L` with
+{lean}`L.primeFactors ⊆ N.primeFactors`, there is a cusp form $`g` of level $`L \cdot N`, with the
+nebentypus {lean}`χ` read at that level, whose $`q`-expansion is that of {lean}`f` restricted to the
+indices coprime to {lean}`L`:
 
-`aₙ(g) = if (n, L) = 1 then aₙ(f) else 0`.
+$`a_n(g) = \text{if } (n, L) = 1 \text{ then } a_n(f) \text{ else } 0`.
 
-As for modular forms (`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul`), Miyake's
-level is then `∏ L.primeFactors * N`, which divides `L * N`. For an arbitrary `L` see
-`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
+As for modular forms ({name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul`),
+Miyake's level is then $`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N`, which
+divides $`L \cdot N`. For an arbitrary {lean}`L` see
+{name}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {L : ℕ} [NeZero L]
@@ -354,15 +401,16 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul hLN).1
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul hLN).2
 
-/-- **The `h`-form at Miyake's level.** For `f ∈ M_k(Γ₁(N), χ)` and a positive integer `L`, there
-is a modular form `h` at Miyake's level `M = N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`, with the
-nebentypus `χ` read modulo `M`, that is a cusp form when `f` is and whose `q`-expansion is that
-of `f` restricted to the indices *not* coprime to `L`:
+/-- *The $`h`-form at Miyake's level.* For $`f \in M_k(\Gamma_1(N), \chi)` and a positive integer
+{lean}`L`, there is a modular form $`h` at Miyake's level
+$`M = N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`, with the nebentypus {lean}`χ`
+read modulo $`M`, that is a cusp form when {lean}`f` is and whose $`q`-expansion is that of
+{lean}`f` restricted to the indices _not_ coprime to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-It is `f` minus the filter of `exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`,
-both read at level `M`. -/
+It is {lean}`f` minus the filter of
+{name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime`, both read at level $`M`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) {L : ℕ} [NeZero L] :
@@ -374,15 +422,16 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero
   exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd χ hf
     (mul_prod_primeFactors_dvd_and_sq_dvd N L).1 (mul_prod_primeFactors_dvd_and_sq_dvd N L).2
 
-/-- **The `h`-form of a cusp form at Miyake's level.** For `f ∈ S_k(Γ₁(N), χ)` and a positive
-integer `L`, there is a cusp form `h` at Miyake's level
-`M = N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`, with the nebentypus `χ` read modulo `M`, whose
-`q`-expansion is that of `f` restricted to the indices *not* coprime to `L`:
+/-- *The $`h`-form of a cusp form at Miyake's level.* For $`f \in S_k(\Gamma_1(N), \chi)` and a
+positive integer {lean}`L`, there is a cusp form $`h` at Miyake's level
+$`M = N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`, with the nebentypus {lean}`χ`
+read modulo $`M`, whose $`q`-expansion is that of {lean}`f` restricted to the indices _not_ coprime
+to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-It is `f` minus the filter of `exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`,
-both read at level `M`. -/
+It is {lean}`f` minus the filter of
+{name}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime`, both read at level $`M`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {L : ℕ} [NeZero L] :
@@ -393,24 +442,25 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero
   exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_of_dvd χ hf
     (mul_prod_primeFactors_dvd_and_sq_dvd N L).1 (mul_prod_primeFactors_dvd_and_sq_dvd N L).2
 
-/-- **`N * L ^ 2` admits the filter.** It is a multiple of `N * ∏ L.primeFactors` and of
-`(∏ L.primeFactors) ^ 2`, since `∏ L.primeFactors` divides `L`. -/
+/-- *$`N \cdot L^2` admits the filter.* It is a multiple of {lean}`N * ∏ p ∈ L.primeFactors, p` and
+of {lean}`(∏ p ∈ L.primeFactors, p) ^ 2`, since $`\prod_{p \in \operatorname{primeFactors}(L)} p`
+divides {lean}`L`. -/
 private theorem mul_prod_primeFactors_dvd_and_sq_dvd_mul_sq (N L : ℕ) :
     N * ∏ p ∈ L.primeFactors, p ∣ N * L ^ 2 ∧ (∏ p ∈ L.primeFactors, p) ^ 2 ∣ N * L ^ 2 :=
   ⟨mul_dvd_mul_left N ((Nat.prod_primeFactors_dvd L).trans (dvd_pow_self L two_ne_zero)),
     (pow_dvd_pow_of_dvd (Nat.prod_primeFactors_dvd L) 2).trans (dvd_mul_left _ N)⟩
 
-/-- **The `h`-form at level `N * L ^ 2`.** For `f ∈ M_k(Γ₁(N), χ)` and any nonzero `L`, there is
-a modular form `h` of level `N * L ^ 2`, with the nebentypus `χ` read at that level, that is a
-cusp form when `f` is and whose `q`-expansion is that of `f` restricted to the indices *not*
-coprime to `L`:
+/-- *The $`h`-form at level $`N \cdot L^2`.* For $`f \in M_k(\Gamma_1(N), \chi)` and any nonzero
+{lean}`L`, there is a modular form $`h` of level $`N \cdot L^2`, with the nebentypus {lean}`χ` read
+at that level, that is a cusp form when {lean}`f` is and whose $`q`-expansion is that of {lean}`f`
+restricted to the indices _not_ coprime to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-`N * L ^ 2` is the level at which the source this file adapts (AINTLIB's
-`miyake_h_form_general`) states the `h`-form. It is a multiple of Miyake's level
-`N ∏_{p ∣ L, p ∣ N} p ∏_{p ∣ L, p ∤ N} p²`, and for `N ≠ 0` it is equal to it exactly when `L` is
-squarefree and coprime to `N`. -/
+$`N \cdot L^2` is the level at which the source this file adapts (AINTLIB's lemma on the general
+$`h`-form) states the $`h`-form. It is a multiple of Miyake's level
+$`N \prod_{p \mid L, p \mid N} p \prod_{p \mid L, p \nmid N} p^2`, and for $`N \ne 0` it is equal to
+it exactly when {lean}`L` is squarefree and coprime to {lean}`N`. -/
 theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) {L : ℕ} [NeZero L] :
@@ -422,14 +472,16 @@ theorem exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul_sq N L).1
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul_sq N L).2
 
-/-- **The `h`-form of a cusp form at level `N * L ^ 2`.** For `f ∈ S_k(Γ₁(N), χ)` and any nonzero
-`L`, there is a cusp form `h` of level `N * L ^ 2`, with the nebentypus `χ` read at that level,
-whose `q`-expansion is that of `f` restricted to the indices *not* coprime to `L`:
+/-- *The $`h`-form of a cusp form at level $`N \cdot L^2`.* For $`f \in S_k(\Gamma_1(N), \chi)` and
+any nonzero {lean}`L`, there is a cusp form $`h` of level $`N \cdot L^2`, with the nebentypus
+{lean}`χ` read at that level, whose $`q`-expansion is that of {lean}`f` restricted to the indices
+_not_ coprime to {lean}`L`:
 
-`aₙ(h) = if (n, L) = 1 then 0 else aₙ(f)`.
+$`a_n(h) = \text{if } (n, L) = 1 \text{ then } 0 \text{ else } a_n(f)`.
 
-As for modular forms (`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq`),
-`N * L ^ 2` is the source's level, a multiple of Miyake's. -/
+As for modular forms
+({name}`exists_mem_modFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq`), $`N \cdot L^2` is
+the source's level, a multiple of Miyake's. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {L : ℕ} [NeZero L] :
@@ -440,16 +492,19 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul_sq N L).1
     (mul_prod_primeFactors_dvd_and_sq_dvd_mul_sq N L).2
 
-/-- **The filter of a form vanishing off `p · L` is supported on the multiples of `p`.** If
-`f ∈ S_k(Γ₁(N), χ)` has `aₙ(f) = 0` at every `n` coprime to `p · L`, then its coprime-to-`L`
-filter — a cusp form of level `∏ L.primeFactors * N` whose `q`-expansion is `aₙ(f)` at the `n`
-coprime to `L` and `0` elsewhere — satisfies `QExpansionSupportedOnDvd p`.
+/-- *The filter of a form vanishing off $`p \cdot L` is supported on the multiples of {lean}`p`.* If
+$`f \in S_k(\Gamma_1(N), \chi)` has $`a_n(f) = 0` at every $`n` coprime to $`p \cdot L`, then its
+coprime-to-{lean}`L` filter — a cusp form of level
+$`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N` whose $`q`-expansion is
+$`a_n(f)` at the $`n` coprime to {lean}`L` and $`0` elsewhere — satisfies
+{lean}`QExpansionSupportedOnDvd p`.
 
-`QExpansionSupportedOnDvd p g` is the hypothesis of
-`TauCeti.mem_cuspFormsOld_of_qExpansionSupportedOnDvd`, so this is what carries the coprime filter
-into the level-lowering dichotomy. Here `L` may be any natural number with
-`L.primeFactors ⊆ N.primeFactors`, including `0`, where the witness is the zero form; `p` need not
-divide `N`, and no relation between `p` and `L` is assumed. -/
+{forward_lean}`QExpansionSupportedOnDvd p g` is the hypothesis of
+{name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.AtkinLehner")}`TauCeti.mem_cuspFormsOld_of_qExpansionSupportedOnDvd`,
+so this is what carries the coprime filter into the level-lowering dichotomy. Here {lean}`L` may be
+any natural number with {lean}`L.primeFactors ⊆ N.primeFactors`, including $`0`, where the witness
+is the zero form; {lean}`p` need not divide {lean}`N`, and no relation between {lean}`p` and
+{lean}`L` is assumed. -/
 theorem exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {p L : ℕ} (hp : p.Prime)
@@ -490,10 +545,11 @@ theorem exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd
   · exact hvan n (Nat.Coprime.mul_right (hp.coprime_iff_not_dvd.mpr hn).symm hcop)
   · rfl
 
-/-- **The `p`-supported filter at level `L * N`.** This is
-`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd` read at level `L * N` instead of
-`∏ L.primeFactors * N`: the latter divides the former, and the form is restricted along that
-divisibility. For a squarefree `L` the two levels agree. -/
+/-- *The {lean}`p`-supported filter at level $`L \cdot N`.* This is
+{name}`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd` read at level $`L \cdot N`
+instead of $`\left(\prod_{p \in \operatorname{primeFactors}(L)} p\right) \cdot N`: the latter
+divides the former, and the form is restricted along that divisibility. For a squarefree {lean}`L`
+the two levels agree. -/
 theorem exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd_mul
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) {p L : ℕ} (hp : p.Prime)

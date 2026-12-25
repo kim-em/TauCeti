@@ -11,28 +11,35 @@ import Mathlib.Data.Int.Order.Units
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Separation of the jumps of a theta-lift descent pair
 
-Shift the target row by the lift weight `κ + (2j + 1)g` and reflect it according to the
+Shift the target row by the lift weight $`\kappa + (2j + 1)g` and reflect it according to the
 CM embedding sign. The stem jumps remain close to the signed negative lift weight, whereas
-the tail jumps have size controlled by the chain length and the half-gap `g`. Consequently,
+the tail jumps have size controlled by the chain length and the half-gap $`g`. Consequently,
 a cutoff between these two scales selects exactly the tail, with multiplicity equal to the
 chain length. This is the jump count used to impose the weight conditions in anticyclotomic
 twisting arguments.
 
-The jump formula and its separation follow `New.Selmer.abs_descentPair_weight_add_liftWeight_le`,
-`New.Selmer.le_natAbs_descentPair_jump_and_le`, and `New.Selmer.countP_low_weights_descentPair`
-in `grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+The jump formula and its separation follow the source's bound on the absolute value of the descent
+pair weight plus the lift weight, the source's two-sided bound on the natural absolute value of the
+descent pair jump, and the source's count of low weights of the descent pair in
+[grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean][RowsFromEigensystems] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[RowsFromEigensystems]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- The normalized jump at one CM embedding of sign `ε`, in the descent pair for lift `j`.
-Here `k` is the source rank, `κ` the base weight, `g` the half-gap, and `t` the string length. -/
+/-- The normalized jump at one CM embedding of sign {lean}`ε`, in the descent pair for lift
+{lean}`j`. Here {lean}`k` is the source rank, {lean}`κ` the base weight, {lean}`g` the half-gap, and
+{lean}`t` the string length. -/
 def descentPairJump (k κ g t j : ℕ) (ε : ℤˣ) (i : ℕ) : ℤ :=
   (t / 2 : ℕ) - (ε : ℤ) * (targetParameter k κ g i + (κ + (2 * (j : ℤ) + 1) * g))
 
@@ -58,8 +65,8 @@ multiple of the half-gap. -/
       (t / 2 : ℕ) - (ε : ℤ) * ((2 * ((j : ℤ) - ((i : ℤ) + 2 - k)) + 1) * g) := by
   rw [descentPairJump_def, targetParameter_add_liftWeight_of_le_succ _ _ _ hi]
 
-/-- Stem jumps lie within `⌊t/2⌋ + ⌊(k - 1)/2⌋` of the signed negative lift weight.
-This radius is at most `t` whenever `k ≤ t`. -/
+/-- Stem jumps lie within $`\lfloor t/2\rfloor + \lfloor(k - 1)/2\rfloor` of the signed negative
+lift weight. This radius is at most {lean}`t` whenever $`k \le t`. -/
 theorem abs_sign_mul_descentPairJump_add_liftWeight_le {k t i : ℕ} (κ g j : ℕ) (ε : ℤˣ)
     (hi : i + 1 < k) :
     |(ε : ℤ) * descentPairJump k κ g t j ε i + (κ + (2 * j + 1) * g : ℕ)| ≤
@@ -93,8 +100,8 @@ theorem le_abs_descentPairJump_of_tail {k t i : ℕ} (κ g j : ℕ) (ε : ℤˣ)
   rw [descentPairJump_def]
   linarith
 
-/-- Tail jumps are bounded above and below independently of the base weight. The lower
-endpoint is allowed to be negative, so this estimate needs no relation between `t` and `g`. -/
+/-- Tail jumps are bounded above and below independently of the base weight. The lower endpoint is
+allowed to be negative, so this estimate needs no relation between {lean}`t` and {lean}`g`. -/
 theorem abs_descentPairJump_mem_Icc_of_tail {k m t j i : ℕ} (κ g : ℕ) (ε : ℤˣ)
     (hjm : j ≤ m) (hi : k ≤ i + 1) (him : i + 2 ≤ k + m) :
     |descentPairJump k κ g t j ε i| ∈
@@ -137,7 +144,7 @@ theorem abs_descentPairJump_le_iff {k m t j i : ℕ} (κ g : ℕ) (ε : ℤˣ) (
   · intro hi
     exact (Set.mem_Icc.mp (abs_descentPairJump_mem_Icc_of_tail κ g ε hjm hi him)).2.trans hB
 
-/-- In rank `k - 1 + m`, precisely `m` normalized jumps have absolute value at most a cutoff
+/-- In rank $`k - 1 + m`, precisely {lean}`m` normalized jumps have absolute value at most a cutoff
 separating the tail from the stem. The count includes multiplicities and allows an empty tail. -/
 theorem card_filter_abs_descentPairJump_le {k m t j : ℕ} (κ g : ℕ) (ε : ℤˣ) (B : ℤ)
     (hk : 0 < k) (hjm : j ≤ m)
@@ -157,8 +164,8 @@ theorem card_filter_abs_descentPairJump_le {k m t j : ℕ} (κ g : ℕ) (ε : �
   rw [Finset.card_univ, Fintype.card_fin, Fin.card_filter_val_lt] at hcard
   omega
 
-/-- On a multiset `S` of indices, the number of negative descent-pair jumps at the sign `ε`, plus
-the number at the sign `-ε`, is at most the cardinality of `S`. -/
+/-- On a multiset {lean}`S` of indices, the number of negative descent-pair jumps at the sign
+{lean}`ε`, plus the number at the sign $`-\varepsilon`, is at most the cardinality of {lean}`S`. -/
 theorem countP_descentPairJump_neg_add_le (k κ g t j : ℕ) (ε : ℤˣ) (S : Multiset ℕ) :
     S.countP (fun i ↦ descentPairJump k κ g t j ε i < 0) +
       S.countP (fun i ↦ descentPairJump k κ g t j (-ε) i < 0) ≤ Multiset.card S := by

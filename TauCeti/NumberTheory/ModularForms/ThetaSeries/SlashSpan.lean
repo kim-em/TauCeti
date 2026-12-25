@@ -8,17 +8,19 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
+set_option doc.verso true
+
 /-!
 # The span of the coset theta series under the modular group
 
-For an even lattice of rank `2k`, the weight-`k` slash of a dual-coset theta series by any
-matrix in `SL(2, ℤ)` is a finite linear combination of dual-coset theta series. The translation
-law gives a scalar multiple of one coset series and the inversion law gives a finite Fourier
-sum. The span formulation accommodates the relations among the coset series.
+For an even lattice of rank $`2k`, the weight-$`k` slash of a dual-coset theta series by any matrix
+in $`\operatorname{SL}(2, \mathbb{Z})` is a finite linear combination of dual-coset theta series.
+The translation law gives a scalar multiple of one coset series and the inversion law gives a finite
+Fourier sum. The span formulation accommodates the relations among the coset series.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Chapter 2.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Chapter 2.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace ZLattice.IsEven
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L] {k : ℕ}
 
-/-- In weight `k`, the slash of any dual-coset theta series of an even full lattice of rank `2k`
-lies in the complex span of the coset theta series. -/
+/-- In weight {lean}`k`, the slash of any dual-coset theta series of an even full lattice of rank
+$`2k` lies in the complex span of the coset theta series. -/
 theorem thetaCosetClass_slash_mem_span (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (γ : DiscriminantGroup L) (A : SL(2, ℤ)) :
     thetaCosetClass L γ ∣[(k : ℤ)] A ∈ Submodule.span ℂ (Set.range (thetaCosetClass L)) := by

@@ -10,48 +10,58 @@ public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Eta
 import TauCeti.Algebra.Polynomial.Cubic.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate
 import TauCeti.NumberTheory.ModularForms.LevelOne.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weber's cubic: the level-two Siegel functions and the modular invariant `j`
+# Weber's cubic: the level-two Siegel functions and the modular invariant $`j`
 
-The twelfth powers of the three level-two Siegel functions `g₀ = g_{(0, 1/2)}`,
-`g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}` are the three roots of
+The twelfth powers of the three level-two Siegel functions $`g_0 = g_{(0, 1/2)}`,
+$`g_1 = g_{(1/2, 0)}` and $`g_2 = g_{(1/2, 1/2)}` are the three roots of
 
-  `(X + 16)³ - j X = X³ + 48 X² + (768 - j) X + 4096`,
+  $`(X + 16)^3 - j X = X^3 + 48 X^2 + (768 - j) X + 4096`,
 
-so that `(g¹² + 16)³ = j g¹²` for each of them. In Weber's notation `g₀¹² = 𝔣₂²⁴`,
-`g₁¹² = 𝔣₁²⁴` and `g₂¹² = -𝔣²⁴`.
+so that $`(g^{12} + 16)^3 = j g^{12}` for each of them. In Weber's notation
+$`g_0^{12} = \mathfrak{f}_2^{24}`, $`g_1^{12} = \mathfrak{f}_1^{24}` and
+$`g_2^{12} = -\mathfrak{f}^{24}`.
 
-The proof compares elementary symmetric functions. The product `g₀¹² g₁¹² g₂¹² = -4096` is the
-twelfth power of `g₀ g₁ g₂ = 2 ζ₈`. The cubic with roots `g₀¹², g₁¹², g₂¹²` is invariant under
-`SL₂(ℤ)` (`prod_X_sub_C_siegelFunction_pow_twelve_smul`), so `g₀¹² + g₁¹² + g₂¹²` and
-`g₀¹² g₁¹² + g₀¹² g₂¹² + g₁¹² g₂¹² + j` are holomorphic `SL₂(ℤ)`-invariant functions. Both have
-limits at `i∞`, so they are constant (`TauCeti.ModularForm.levelOne_eq_of_tendsto_atImInfty`), and
-the constants are the limits `-48` and `768`.
+The proof compares elementary symmetric functions. The product $`g_0^{12} g_1^{12} g_2^{12} = -4096`
+is the twelfth power of $`g_0 g_1 g_2 = 2 \zeta_8`. The cubic with roots
+$`g_0^{12}, g_1^{12}, g_2^{12}` is invariant under $`\operatorname{SL}_2(\mathbb{Z})`
+({name (full := TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve_smul)}`prod_X_sub_C_siegelFunction_pow_twelve_smul`),
+so $`g_0^{12} + g_1^{12} + g_2^{12}` and
+$`g_0^{12} g_1^{12} + g_0^{12} g_2^{12} + g_1^{12} g_2^{12} + j` are holomorphic
+$`\operatorname{SL}_2(\mathbb{Z})`-invariant functions. Both have limits at $`i\infty`, so they are
+constant ({name}`TauCeti.ModularForm.levelOne_eq_of_tendsto_atImInfty`), and the constants are the
+limits $`-48` and $`768`.
 
-The limits come from the product expansions. With `s = e^{π i τ}`, `q = s²` and
-`Φ(s) = ∏_{n ≥ 0} (1 - s^{2n+1})²⁴`, one has `g₁¹² = s⁻¹ Φ(s)` and `g₂¹² = -s⁻¹ Φ(-s)`, and
-`Φ(s) Φ(-s) = Φ(q)`. Since `Φ(s) = 1 - 24 s + O(s²)`, at `i∞`
-`g₁¹² + g₂¹² = (Φ(s) - Φ(-s)) / s → -48` and `g₁¹² g₂¹² + q⁻¹ = (1 - Φ(q)) / q → 24`, while
-`g₀¹² = 4096 q / Φ(q) → 0`. Together with `j - q⁻¹ → 744` this gives the two constants.
+The limits come from the product expansions. With $`s = e^{\pi i \tau}`, $`q = s^2` and
+$`\Phi(s) = \prod_{n \ge 0} (1 - s^{2n+1})^{24}`, one has $`g_1^{12} = s^{-1} \Phi(s)` and
+$`g_2^{12} = -s^{-1} \Phi(-s)`, and $`\Phi(s) \Phi(-s) = \Phi(q)`. Since
+$`\Phi(s) = 1 - 24 s + O(s^2)`, at $`i\infty`
+$`g_1^{12} + g_2^{12} = (\Phi(s) - \Phi(-s)) / s \to -48` and
+$`g_1^{12} g_2^{12} + q^{-1} = (1 - \Phi(q)) / q \to 24`, while
+$`g_0^{12} = 4096 q / \Phi(q) \to 0`. Together with $`j - q^{-1} \to 744` this gives the two
+constants.
 
-This is the input for the cube root `γ₂ = (g¹² + 16) / g⁴` of `j`.
+This is the input for the cube root $`\gamma_2 = (g^{12} + 16) / g^4` of $`j`.
 
 ## Main results
 
-* `TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve`: Weber's cubic
-  `(X - g₀¹²)(X - g₁¹²)(X - g₂¹²) = (X + 16)³ - j X`.
-* `TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three`,
-  `TauCeti.ModularForm.siegelFunction_half_zero_pow_twelve_add_sixteen_pow_three`,
-  `TauCeti.ModularForm.siegelFunction_half_half_pow_twelve_add_sixteen_pow_three`:
-  `(g¹² + 16)³ = j g¹²` for `g = g₀, g₁, g₂`.
+* {forward}`TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve`: Weber's cubic
+  $`(X - g_0^{12})(X - g_1^{12})(X - g_2^{12}) = (X + 16)^3 - j X`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero_pow_twelve_add_sixteen_pow_three`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half_pow_twelve_add_sixteen_pow_three`:
+  $`(g^{12} + 16)^3 = j g^{12}` for $`g = g_0, g_1, g_2`.
 
 ## References
 
-* H. Weber, *Lehrbuch der Algebra*, Band III (the functions `𝔣, 𝔣₁, 𝔣₂` and the cubic satisfied
-  by their 24th powers).
-* D. A. Cox, *Primes of the Form x² + ny²*, §12 (Weber's functions and `γ₂`).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §5.
+* H. Weber, _Lehrbuch der Algebra_, Band III (the functions
+  $`\mathfrak{f}, \mathfrak{f}_1, \mathfrak{f}_2` and the cubic satisfied by their 24th powers).
+* D. A. Cox, _Primes of the Form x² + ny²_, §12 (Weber's functions and $`\gamma_2`).
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §5.
 -/
 
 public section
@@ -64,14 +74,15 @@ namespace TauCeti.ModularForm
 
 local notation "𝕢" => Function.Periodic.qParam
 
-/-! ### The twelfth powers as products in `s = e^{π i τ}` -/
+/-! ### The twelfth powers as products in $`s = e^{\pi i \tau}` -/
 
-/-- `(∏_{n ≥ 0} (1 - s^{2n+1}))²⁴ = 1 - 24 s + O(s²)`. -/
+/-- $`(\prod_{n \ge 0} (1 - s^{2n+1}))^{24} = 1 - 24 s + O(s^2)`. -/
 private theorem hasDerivAt_tprod_one_sub_pow_odd_pow :
     HasDerivAt (fun s : ℂ ↦ (∏' n : ℕ, (1 - s ^ (2 * n + 1))) ^ 24) (-24) 0 := by
   simpa using (hasDerivAt_tprod_one_sub_pow_odd (𝕜 := ℂ)).fun_pow 24
 
-/-- `Φ(s) Φ(-s) = Φ(s²)` for `Φ(s) = (∏_{n ≥ 0} (1 - s^{2n+1}))²⁴` and `‖s‖ < 1`. -/
+/-- $`\Phi(s) \Phi(-s) = \Phi(s^2)` for $`\Phi(s) = (\prod_{n \ge 0} (1 - s^{2n+1}))^{24}` and
+$`\|s\| < 1`. -/
 private theorem tprod_one_sub_pow_odd_pow_mul_neg {s : ℂ} (hs : ‖s‖ < 1) :
     (∏' n : ℕ, (1 - s ^ (2 * n + 1))) ^ 24 * (∏' n : ℕ, (1 - (-s) ^ (2 * n + 1))) ^ 24 =
       (∏' n : ℕ, (1 - (s ^ 2) ^ (2 * n + 1))) ^ 24 := by
@@ -86,7 +97,7 @@ private theorem exp_neg_pi_I_mul_div_three_pow_three (τ : ℂ) :
   push_cast
   ring
 
-/-- `g₁¹² = s⁻¹ (∏_{n ≥ 0} (1 - s^{2n+1}))²⁴` for `s = e^{π i τ}`. -/
+/-- $`g_1^{12} = s^{-1} (\prod_{n \ge 0} (1 - s^{2n+1}))^{24}` for $`s = e^{\pi i \tau}`. -/
 private theorem siegelFunction_half_zero_pow_twelve {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] τ ^ 12 =
       (𝕢 2 τ)⁻¹ * (∏' n : ℕ, (1 - 𝕢 2 τ ^ (2 * n + 1))) ^ 24 := by
@@ -95,7 +106,7 @@ private theorem siegelFunction_half_zero_pow_twelve {τ : ℂ} (hτ : 0 < τ.im)
       rw [siegelFunction_half_zero_pow_four hτ, ← exp_neg_pi_I_mul_div_three_pow_three]
       ring
 
-/-- `g₂¹² = -s⁻¹ (∏_{n ≥ 0} (1 - (-s)^{2n+1}))²⁴` for `s = e^{π i τ}`. -/
+/-- $`g_2^{12} = -s^{-1} (\prod_{n \ge 0} (1 - (-s)^{2n+1}))^{24}` for $`s = e^{\pi i \tau}`. -/
 private theorem siegelFunction_half_half_pow_twelve {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 1 / 2] τ ^ 12 =
       -((𝕢 2 τ)⁻¹ * (∏' n : ℕ, (1 - (-𝕢 2 τ) ^ (2 * n + 1))) ^ 24) := by
@@ -105,7 +116,7 @@ private theorem siegelFunction_half_half_pow_twelve {τ : ℂ} (hτ : 0 < τ.im)
       rw [siegelFunction_half_half_pow_four hτ, ← exp_neg_pi_I_mul_div_three_pow_three]
       ring
 
-/-- `g₀¹² g₁¹² g₂¹² = -4096`, the cube of `g₀⁴ g₁⁴ g₂⁴ = -16`. -/
+/-- $`g_0^{12} g_1^{12} g_2^{12} = -4096`, the cube of $`g_0^4 g_1^4 g_2^4 = -16`. -/
 private theorem siegelFunction_pow_twelve_mul_mul (τ : ℍ) :
     siegelFunction ![0, 1 / 2] τ ^ 12 * siegelFunction ![1 / 2, 0] τ ^ 12 *
       siegelFunction ![1 / 2, 1 / 2] τ ^ 12 = -4096 := by
@@ -117,7 +128,8 @@ private theorem siegelFunction_pow_twelve_mul_mul (τ : ℍ) :
       rw [siegelFunction_pow_four_mul_mul]
       norm_num
 
-/-- `g₁¹² g₂¹² = -q⁻¹ (∏_{n ≥ 0} (1 - q^{2n+1}))²⁴` for `q = e^{2π i τ}`. -/
+/-- $`g_1^{12} g_2^{12} = -q^{-1} (\prod_{n \ge 0} (1 - q^{2n+1}))^{24}` for $`q = e^{2\pi i \tau}`.
+-/
 private theorem siegelFunction_half_zero_pow_twelve_mul {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] τ ^ 12 * siegelFunction ![1 / 2, 1 / 2] τ ^ 12 =
       -((𝕢 1 τ)⁻¹ * (∏' n : ℕ, (1 - 𝕢 1 τ ^ (2 * n + 1))) ^ 24) := by
@@ -127,9 +139,9 @@ private theorem siegelFunction_half_zero_pow_twelve_mul {τ : ℂ} (hτ : 0 < τ
     ← tprod_one_sub_pow_odd_pow_mul_neg (Function.Periodic.norm_qParam_lt_one two_pos hτ)]
   ring
 
-/-! ### Limits at `i∞` -/
+/-! ### Limits at $`i\infty` -/
 
-/-- `g₁¹² + g₂¹² → -48` at `i∞`. -/
+/-- $`g_1^{12} + g_2^{12} \to -48` at $`i\infty`. -/
 private theorem tendsto_siegelFunction_half_zero_pow_twelve_add :
     Tendsto (fun τ : ℍ ↦ siegelFunction ![1 / 2, 0] τ ^ 12 +
       siegelFunction ![1 / 2, 1 / 2] τ ^ 12) atImInfty (𝓝 (-48)) := by
@@ -140,7 +152,7 @@ private theorem tendsto_siegelFunction_half_zero_pow_twelve_add :
     ring
   · norm_num
 
-/-- `g₁¹² g₂¹² + q⁻¹ → 24` at `i∞`. -/
+/-- $`g_1^{12} g_2^{12} + q^{-1} \to 24` at $`i\infty`. -/
 private theorem tendsto_siegelFunction_half_zero_pow_twelve_mul_add_inv_qParam :
     Tendsto (fun τ : ℍ ↦ siegelFunction ![1 / 2, 0] τ ^ 12 *
       siegelFunction ![1 / 2, 1 / 2] τ ^ 12 + (𝕢 1 τ)⁻¹) atImInfty (𝓝 24) := by
@@ -151,7 +163,7 @@ private theorem tendsto_siegelFunction_half_zero_pow_twelve_mul_add_inv_qParam :
   simp only [siegelFunction_half_zero_pow_twelve_mul τ.im_pos]
   ring
 
-/-- `g₀¹² → 0` at `i∞`. -/
+/-- $`g_0^{12} \to 0` at $`i\infty`. -/
 private theorem tendsto_siegelFunction_zero_half_pow_twelve :
     Tendsto (fun τ : ℍ ↦ siegelFunction ![0, 1 / 2] τ ^ 12) atImInfty (𝓝 0) := by
   have hq := (TauCeti.UpperHalfPlane.tendsto_qParam_atImInfty one_pos).mono_right
@@ -174,7 +186,7 @@ private theorem tendsto_siegelFunction_zero_half_pow_twelve :
 
 /-! ### The symmetric functions of the twelfth powers -/
 
-/-- `g₀¹² + g₁¹² + g₂¹² = -48`. -/
+/-- $`g_0^{12} + g_1^{12} + g_2^{12} = -48`. -/
 private theorem siegelFunction_pow_twelve_add_add (τ : ℍ) :
     siegelFunction ![0, 1 / 2] τ ^ 12 + siegelFunction ![1 / 2, 0] τ ^ 12 +
       siegelFunction ![1 / 2, 1 / 2] τ ^ 12 = -48 := by
@@ -190,7 +202,7 @@ private theorem siegelFunction_pow_twelve_add_add (τ : ℍ) :
     rw [zero_add] at h
     exact h.congr fun τ ↦ by ring
 
-/-- `g₀¹² g₁¹² + g₀¹² g₂¹² + g₁¹² g₂¹² = 768 - j`. -/
+/-- $`g_0^{12} g_1^{12} + g_0^{12} g_2^{12} + g_1^{12} g_2^{12} = 768 - j`. -/
 private theorem siegelFunction_pow_twelve_mul_add_mul_add_mul (τ : ℍ) :
     siegelFunction ![0, 1 / 2] τ ^ 12 * siegelFunction ![1 / 2, 0] τ ^ 12 +
       siegelFunction ![0, 1 / 2] τ ^ 12 * siegelFunction ![1 / 2, 1 / 2] τ ^ 12 +
@@ -218,8 +230,8 @@ private theorem siegelFunction_pow_twelve_mul_add_mul_add_mul (τ : ℍ) :
 
 /-! ### Weber's cubic -/
 
-/-- **Weber's cubic.** The twelfth powers of the level-two Siegel functions `g₀ = g_{(0, 1/2)}`,
-`g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}` are the three roots of `(X + 16)³ - j X`. -/
+/-- *Weber's cubic.* The twelfth powers of the level-two Siegel functions $`g_0 = g_{(0, 1/2)}`,
+$`g_1 = g_{(1/2, 0)}` and $`g_2 = g_{(1/2, 1/2)}` are the three roots of $`(X + 16)^3 - j X`. -/
 theorem prod_X_sub_C_siegelFunction_pow_twelve (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 2] τ ^ 12)) * (X - C (siegelFunction ![1 / 2, 0] τ ^ 12)) *
         (X - C (siegelFunction ![1 / 2, 1 / 2] τ ^ 12)) =
@@ -238,7 +250,7 @@ theorem prod_X_sub_C_siegelFunction_pow_twelve (τ : ℍ) :
   simp only [map_neg, map_sub, map_ofNat]
   ring
 
-/-- A root `x` of Weber's cubic satisfies `(x + 16)³ = j x`. -/
+/-- A root {lean}`x` of Weber's cubic satisfies $`(x + 16)^3 = j x`. -/
 private theorem add_sixteen_pow_three_of_eval_eq_zero {x : ℂ} (τ : ℍ)
     (hx : ((X - C (siegelFunction ![0, 1 / 2] τ ^ 12)) *
       (X - C (siegelFunction ![1 / 2, 0] τ ^ 12)) *
@@ -248,17 +260,17 @@ private theorem add_sixteen_pow_three_of_eval_eq_zero {x : ℂ} (τ : ℍ)
   simp only [eval_sub, eval_pow, eval_add, eval_X, eval_ofNat, eval_mul, eval_C] at hx
   linear_combination hx
 
-/-- `(g₀¹² + 16)³ = j g₀¹²` for `g₀ = g_{(0, 1/2)}`. -/
+/-- $`(g_0^{12} + 16)^3 = j g_0^{12}` for $`g_0 = g_{(0, 1/2)}`. -/
 theorem siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three (τ : ℍ) :
     (siegelFunction ![0, 1 / 2] τ ^ 12 + 16) ^ 3 = j τ * siegelFunction ![0, 1 / 2] τ ^ 12 :=
   add_sixteen_pow_three_of_eval_eq_zero τ (by simp)
 
-/-- `(g₁¹² + 16)³ = j g₁¹²` for `g₁ = g_{(1/2, 0)}`. -/
+/-- $`(g_1^{12} + 16)^3 = j g_1^{12}` for $`g_1 = g_{(1/2, 0)}`. -/
 theorem siegelFunction_half_zero_pow_twelve_add_sixteen_pow_three (τ : ℍ) :
     (siegelFunction ![1 / 2, 0] τ ^ 12 + 16) ^ 3 = j τ * siegelFunction ![1 / 2, 0] τ ^ 12 :=
   add_sixteen_pow_three_of_eval_eq_zero τ (by simp)
 
-/-- `(g₂¹² + 16)³ = j g₂¹²` for `g₂ = g_{(1/2, 1/2)}`. -/
+/-- $`(g_2^{12} + 16)^3 = j g_2^{12}` for $`g_2 = g_{(1/2, 1/2)}`. -/
 theorem siegelFunction_half_half_pow_twelve_add_sixteen_pow_three (τ : ℍ) :
     (siegelFunction ![1 / 2, 1 / 2] τ ^ 12 + 16) ^ 3 =
       j τ * siegelFunction ![1 / 2, 1 / 2] τ ^ 12 :=

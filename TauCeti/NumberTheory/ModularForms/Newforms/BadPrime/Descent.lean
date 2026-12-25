@@ -9,34 +9,39 @@ public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Gamma1
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.CuspForm
 public import TauCeti.NumberTheory.ModularForms.Newforms.Basic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unramified bad-prime descent relation
 
-Let `p` exactly divide `N`, and let the nebentypus of a cusp form `f` of level `Γ₁(N)`
-descend to `N / p`. Miyake's descent family consists of the `p` upper-triangular matrices
-for `U_p` and one extra matrix `W = diag(1,p) γ_p`. The latter is an Atkin–Lehner matrix
-for `p`, so the descent is `U_p f + W f`. This is a cusp form of level `Γ₁(N/p)`;
-its restriction to level `N` is therefore old.
+Let $`p` exactly divide $`N`, and let the nebentypus of a cusp form $`f` of level $`\Gamma_1(N)`
+descend to $`N / p`. Miyake's descent family consists of the $`p` upper-triangular matrices for
+$`U_p` and one extra matrix $`W = \operatorname{diag}(1,p)\, \gamma_p`. The latter is an
+Atkin–Lehner matrix for $`p`, so the descent is $`U_p f + W f`. This is a cusp form of level
+$`\Gamma_1(N/p)`; its restriction to level $`N` is therefore old.
 
 The identity is stated for the unnormalized arithmetic slash operator and the particular
 matrix supplied by the descent family. No trivial-nebentypus assumption is needed.
-It gives the relation between `U_p` and `W_p` modulo old forms in the unramified-character
+It gives the relation between $`U_p` and $`W_p` modulo old forms in the unramified-character
 case of the bad-prime eigenvalue classification.
 
 ## Main results
 
-* `isAtkinLehnerMatrix_descendExtra`: the extra descent matrix is an Atkin–Lehner matrix.
-* `descendSlash_eq_heckeSlashUpperTri_add_slash_atkinLehnerGL`: the identity on functions.
-* `restrict_descendCuspForm_eq_heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp`: the bundled
-  identity.
-* `heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp_mem_cuspFormsOld_inf_cuspFormCharSpace`:
+* {forward (full := TauCeti.isAtkinLehnerMatrix_descendExtra)}`isAtkinLehnerMatrix_descendExtra`:
+  the extra descent matrix is an Atkin–Lehner matrix.
+* {forward (full := TauCeti.descendSlash_eq_heckeSlashUpperTri_add_slash_atkinLehnerGL)}`descendSlash_eq_heckeSlashUpperTri_add_slash_atkinLehnerGL`:
+  the identity on functions.
+* {forward (full := TauCeti.restrict_descendCuspForm_eq_heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp)}`restrict_descendCuspForm_eq_heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp`:
+  the bundled identity.
+* {forward (full := TauCeti.heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp_mem_cuspFormsOld_inf_cuspFormCharSpace)}`heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp_mem_cuspFormsOld_inf_cuspFormCharSpace`:
   the sum is old and has the original nebentypus.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.14 and Theorem 4.6.17.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on Γ₀(m)*, Math. Ann. **185** (1970),
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.14 and Theorem 4.6.17.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on Γ₀(m)_, Math. Ann. *185* (1970),
   134–160, Theorem 3, for the trivial-nebentypus specialization.
 -/
 
@@ -50,8 +55,8 @@ namespace TauCeti
 
 variable {p N : ℕ}
 
-/-- The extra descent matrix `diag(1,p) γ_p` is an Atkin–Lehner matrix for `p` at level `N`
-when `p` exactly divides `N`. -/
+/-- The extra descent matrix $`\operatorname{diag}(1,p)\, \gamma_p` is an Atkin–Lehner matrix for
+{lean}`p` at level {lean}`N` when {lean}`p` exactly divides {lean}`N`. -/
 theorem isAtkinLehnerMatrix_descendExtra (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) :
     IsAtkinLehnerMatrix N p
       (!![1, 0; 0, (p : ℤ)] * (descendExtraGamma p N : Matrix (Fin 2) (Fin 2) ℤ)) := by
@@ -76,8 +81,8 @@ theorem isAtkinLehnerMatrix_descendExtra (hp : p.Prime) (hpN : p ∣ N) (hpsq : 
   exact isAtkinLehnerMatrix_of_entries (Nat.mul_div_cancel' hpN).symm _ _ _ _ <| by
     linear_combination hdet
 
-/-- The extra member of the descent family, read in `GL₂(ℝ)`, is the Atkin–Lehner matrix
-`diag(1,p) γ_p`. -/
+/-- The extra member of the descent family, read in $`\operatorname{GL}_2(\mathbb{R})`, is the
+Atkin–Lehner matrix $`\operatorname{diag}(1,p)\, \gamma_p`. -/
 theorem descendMatrix_eq_atkinLehnerGL (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N)
     {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val) :
     haveI : NeZero p := ⟨hp.ne_zero⟩
@@ -91,8 +96,8 @@ theorem descendMatrix_eq_atkinLehnerGL (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬
       Matrix.vecMul, dotProduct]
 
 variable (k : ℤ) in
-/-- When `p` exactly divides `N`, the descent slash sum is `U_p f + f ∣[k] W_p`,
-with `W_p = diag(1,p) γ_p` the extra descent matrix. -/
+/-- When {lean}`p` exactly divides {lean}`N`, the descent slash sum is $`U_p f + f \mid[k] W_p`,
+with $`W_p = \operatorname{diag}(1,p)\, \gamma_p` the extra descent matrix. -/
 theorem descendSlash_eq_heckeSlashUpperTri_add_slash_atkinLehnerGL (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) (f : ℍ → ℂ) :
     haveI : NeZero p := ⟨hp.ne_zero⟩
@@ -112,8 +117,8 @@ theorem descendSlash_eq_heckeSlashUpperTri_add_slash_atkinLehnerGL (hp : p.Prime
 
 variable [NeZero N] (k : ℤ)
 
-/-- For a nebentypus descending to `N/p`, the restriction of Miyake's descent is exactly
-`U_p f + W_p f` as a cusp form of level `Γ₁(N)`. -/
+/-- For a nebentypus descending to $`N/p`, the restriction of Miyake's descent is exactly
+$`U_p f + W_p f` as a cusp form of level $`\Gamma_1(N)`. -/
 theorem restrict_descendCuspForm_eq_heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp
     (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
@@ -131,9 +136,9 @@ theorem restrict_descendCuspForm_eq_heckeUCuspNat_add_atkinLehnerOperatorGamma1C
     FunLike.coe_add, heckeUCuspNat_eq_heckeTCuspNat, heckeTCuspNat_eq_upperTri k hpN,
     coe_heckeSlashUpperTriCuspFormEnd, coe_atkinLehnerOperatorGamma1Cusp]
 
-/-- At `p ∥ N`, `U_p f + W_p f` is old with nebentypus `χ` whenever `χ` descends to
-`N/p`. The operator `W_p` uses the extra matrix in Miyake's descent family; it is not normalized.
-This is the unramified-character trace relation in the fixed-character old subspace. -/
+/-- At {lean}`p ∥ N`, $`U_p f + W_p f` is old with nebentypus {lean}`χ` whenever {lean}`χ` descends
+to $`N/p`. The operator $`W_p` uses the extra matrix in Miyake's descent family; it is not
+normalized. This is the unramified-character trace relation in the fixed-character old subspace. -/
 theorem heckeUCuspNat_add_atkinLehnerOperatorGamma1Cusp_mem_cuspFormsOld_inf_cuspFormCharSpace
     (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}

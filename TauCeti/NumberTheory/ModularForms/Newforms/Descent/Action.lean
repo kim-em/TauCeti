@@ -8,72 +8,92 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MoebiusZMod
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.UpperTriFactorization
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Cosets
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-descent matrices are permuted by `Γ₀(N / p)`
+# The level-descent matrices are permuted by $`\Gamma_0(N / p)`
 
-`Newforms/Descent/Cosets.lean` defines the family `descendMatrix p N` that Miyake's level
-descent at a prime `p` runs over, and leaves open both that the family is a set of coset
-representatives and that the associated slash sum descends the level. This file proves neither of
-those; it supplies a prerequisite for both: for `p ∣ N`, right multiplication by an element of
-`Γ₀(N / p)` permutes the family, up to left multiplication by an element of `Γ₀(N)`, and the
-`Γ₀(N)` witness has the lower-right entry of `γ` modulo `N / p`. The two cases `p² ∣ N` and
-`p ∥ N` have different index maps and are proved separately.
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.Cosets` defines the family
+$`\operatorname{descendMatrix}(p, N)` that Miyake's level descent at a prime $`p` runs over, and
+leaves open both that the family is a set of coset representatives and that the associated slash sum
+descends the level. This file proves neither of those; it supplies a prerequisite for both: for
+$`p \mid N`, right multiplication by an element of $`\Gamma_0(N / p)` permutes the family, up to
+left multiplication by an element of $`\Gamma_0(N)`, and the $`\Gamma_0(N)` witness has the
+lower-right entry of $`\gamma` modulo $`N / p`. The two cases $`p^2 \mid N` and $`p \parallel N`
+have different index maps and are proved separately.
 
-The permutation is named rather than left existential, because that is what the descent
-consumes: a slash by `γ ∈ Γ₀(N / p)` sends the summand at `v` to the summand at the image of `v`,
-and the sum is unchanged only because that map is a bijection of the index set.
+The permutation is named rather than left existential, because that is what the descent consumes: a
+slash by $`\gamma \in \Gamma_0(N / p)` sends the summand at $`v` to the summand at the image of
+$`v`, and the sum is unchanged only because that map is a bijection of the index set.
 
-## The case `p² ∣ N`
+## The case $`p^2 \mid N`
 
-The hypothesis enters twice. It collapses `descendMatrixCount p N` to `p`, so every index is
-that of an upper-triangular member; and it gives `p ∣ N / p`, which places `γ` in `Γ₀(p)`, and
-that is what makes the offset map `HeckeRing.GL2.upperTriShift` a bijection (`descendShift`).
+The hypothesis enters twice. It collapses {forward_lean (ns := TauCeti)}`descendMatrixCount p N` to
+$`p`, so every index is that of an upper-triangular member; and it gives $`p \mid N / p`, which
+places $`\gamma` in $`\Gamma_0(p)`, and that is what makes the offset map
+{name}`HeckeRing.GL2.upperTriShift` a bijection
+({forward (full := TauCeti.descendShift)}`descendShift`).
 
-## The case `p ∥ N`: the index line
+## The case $`p \parallel N`: the index line
 
-With `p + 1` members the natural index set is the projective line over `ZMod p`: the
-upper-triangular member `[1, j; 0, p]` sits at the affine point `j`, the extra member
-`[1, 0; 0, p] γ_p` (for `γ_p = descendExtraGamma p N`) at `∞` (`descendIndexEquiv`). On that
-line the descent's index map `j ↦ (b + j d) / (a + j c)` is the Möbius action of `moebiusGL`
-(`LinearAlgebra/Matrix/GeneralLinearGroup/MoebiusZMod.lean`) at `γ` reduced modulo `p`, so it is
-a bijection for free (`descendIndexShift_bijective`): the affine index with `a + j c ≡ 0` — which
-exists exactly when `p ∤ c` — goes to `∞`, and `∞` comes back to `d / c`.
+With $`p + 1` members the natural index set is the projective line over {forward_lean}`ZMod p`: the
+upper-triangular member $`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix}` sits at the affine point
+$`j`, the extra member $`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix} \gamma_p` (for
+$`\gamma_p = \operatorname{descendExtraGamma}(p, N)`) at $`\infty`
+({forward (full := TauCeti.descendIndexEquiv)}`descendIndexEquiv`). On that line the descent's index
+map $`j \mapsto (b + j d) / (a + j c)` is the Möbius action of
+{name (full := TauCeti.moebiusGL)}`moebiusGL`
+({module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MoebiusZMod`) at $`\gamma` reduced modulo
+$`p`, so it is a bijection for free
+({forward (full := TauCeti.descendIndexShift_bijective)}`descendIndexShift_bijective`): the affine
+index with $`a + j c \equiv 0` — which exists exactly when $`p \nmid c` — goes to $`\infty`, and
+$`\infty` comes back to $`d / c`.
 
-## The case `p ∥ N`: the factorisation
+## The case $`p \parallel N`: the factorisation
 
 Every case is the general upper-triangular factorisation
-`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`, applied to `γ` twisted by `γ_p`:
-to `γ` itself at an affine index with `a + j c` a unit, to `γ γ_p⁻¹` at the degenerate affine
-index, to `γ_p γ` at `∞` when `p ∤ c`, and to `γ_p γ γ_p⁻¹` at `∞` when `p ∣ c`. Since
-`γ_p ≡ S = [0, -1; 1, 0] (mod p)` the twists have computable residues, which is what makes the
-denominators units and pins the target indices; since `γ_p ≡ 1 (mod N / p)` every witness has
-the lower-right entry of `γ` modulo `N / p`, which is what transporting a nebentypus needs.
+{name}`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`, applied to $`\gamma` twisted by
+$`\gamma_p`: to $`\gamma` itself at an affine index with $`a + j c` a unit, to
+$`\gamma \gamma_p^{-1}` at the degenerate affine index, to $`\gamma_p \gamma` at $`\infty` when
+$`p \nmid c`, and to $`\gamma_p \gamma \gamma_p^{-1}` at $`\infty` when $`p \mid c`. Since
+$`\gamma_p \equiv S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \pmod{p}` the twists have
+computable residues, which is what makes the denominators units and pins the target indices; since
+$`\gamma_p \equiv 1 (\operatorname{mod}(N) / p)` every witness has the lower-right entry of
+$`\gamma` modulo $`N / p`, which is what transporting a nebentypus needs.
 
 ## Main definitions
 
-* `TauCeti.descendShift`: at `p² ∣ N`, `HeckeRing.GL2.upperTriShift` carried to
-  `Fin (descendMatrixCount p N)` along `descendMatrixCount p N = p`.
-* `TauCeti.descendIndexEquiv`: at `p ∥ N`, `Fin (descendMatrixCount p N) ≃ OnePoint (ZMod p)`.
-* `TauCeti.descendIndexGL`: `moebiusGL` of `γ` modulo `p`, the element whose action is the
-  descent's index map at `p ∥ N`.
-* `TauCeti.descendIndexShift`: that action read back on the index set.
+* {forward}`TauCeti.descendShift`: at $`p^2 \mid N`, {name}`HeckeRing.GL2.upperTriShift` carried to
+  {forward_lean (ns := TauCeti)}`Fin (descendMatrixCount p N)` along
+  {forward_lean (ns := TauCeti)}`descendMatrixCount p N = p`.
+* {forward}`TauCeti.descendIndexEquiv`: at $`p \parallel N`,
+  {forward_lean (ns := TauCeti)}`Fin (descendMatrixCount p N) ≃ OnePoint (ZMod p)`.
+* {forward}`TauCeti.descendIndexGL`: {name (full := TauCeti.moebiusGL)}`moebiusGL` of $`\gamma`
+  modulo $`p`, the element whose action is the descent's index map at $`p \parallel N`.
+* {forward}`TauCeti.descendIndexShift`: that action read back on the index set.
 
 ## Main results
 
-* `TauCeti.cast_descendShift`, `TauCeti.descendShift_bijective`: at `p² ∣ N` the index map is
-  `upperTriShift` transported, and a bijection.
-* `TauCeti.exists_mem_Gamma0_descendMatrix_mul`: at `p² ∣ N`,
-  `descendMatrix p N v * γ = α * descendMatrix p N (descendShift … v)` for some `α ∈ Γ₀(N)`
-  whose lower-right entry is `γ 1 1 - γ 1 0 * shift v`.
-* `TauCeti.descendIndexShift_bijective`: at `p ∥ N` the index map is a bijection.
-* `TauCeti.exists_mem_Gamma0_descendMatrix_mul_of_not_sq_dvd`: at `p ∥ N`,
-  `descendMatrix p N v * γ = α * descendMatrix p N (descendIndexShift … v)` for some
-  `α ∈ Γ₀(N)` with `α 1 1 ≡ γ 1 1 (mod N / p)`; assembled from four private cases, one per value
-  of the index map.
-* `TauCeti.descendIndexShift_val_of_isUnit`, `TauCeti.descendIndexShift_val_of_eq_zero`,
-  `TauCeti.descendIndexShift_val_of_le_of_ne_zero` and
-  `TauCeti.descendIndexShift_val_of_le_of_eq_zero`: the value of the index map in each case.
+* {forward}`TauCeti.cast_descendShift`, {forward}`TauCeti.descendShift_bijective`: at $`p^2 \mid N`
+  the index map is {name (full := HeckeRing.GL2.upperTriShift)}`upperTriShift` transported, and a
+  bijection.
+* {forward}`TauCeti.exists_mem_Gamma0_descendMatrix_mul`: at $`p^2 \mid N`,
+  $`\operatorname{descendMatrix}(p, N, v) \cdot \gamma = \alpha \cdot \operatorname{descendMatrix}(p, N, \operatorname{descendShift}(\ldots, v))`
+  for some $`\alpha \in \Gamma_0(N)` whose lower-right entry is
+  $`\gamma(1, 1) - \gamma(1, 0) \cdot \operatorname{shift}(v)`.
+* {forward}`TauCeti.descendIndexShift_bijective`: at $`p \parallel N` the index map is a bijection.
+* {forward}`TauCeti.exists_mem_Gamma0_descendMatrix_mul_of_not_sq_dvd`: at $`p \parallel N`,
+  $`\operatorname{descendMatrix}(p, N, v) \cdot \gamma = \alpha \cdot \operatorname{descendMatrix}(p, N, \operatorname{descendIndexShift}(\ldots, v))`
+  for some $`\alpha \in \Gamma_0(N)` with
+  $`\alpha(1, 1) \equiv \gamma(1, 1, \operatorname{mod}(N) / p)`; assembled from four private cases,
+  one per value of the index map.
+* {forward}`TauCeti.descendIndexShift_val_of_isUnit`,
+  {forward}`TauCeti.descendIndexShift_val_of_eq_zero`,
+  {forward}`TauCeti.descendIndexShift_val_of_le_of_ne_zero` and
+  {forward}`TauCeti.descendIndexShift_val_of_le_of_eq_zero`: the value of the index map in each
+  case.
 
 ## Scope
 
@@ -81,15 +101,21 @@ A statement uniform in the two cases is not made. The completeness of the family
 system, the invariance of the slash sum and the behaviour at cusps are separate statements and
 none of them is claimed here.
 
-Corresponds to `descendCosetList_action_upper_tri_clean` (the `p² ∣ N` case) and to
-`descendCosetList_action_upper_tri_extra`, `descendCosetList_action_extra` and
-`descendCosetList_action` (the `p² ∤ N` branch, including its `Gamma0MapUnits` compatibility) of
-the AINTLIB `LeanModularForms` project
-(`LeanModularForms/StrongMultiplicityOne/DescentCosets.lean`, Chris Birkbeck, commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>). The source
-handles the pole by a direct matrix computation and proves bijectivity of the index map by an
-injectivity argument on `Fin (p + 1)`; here both come from the projective line.
+Corresponds to [descendCosetList\_action\_upper\_tri\_clean][DescentCosets-352] (the $`p^2 \mid N`
+case) and to the source's lemma on the upper-triangular action at the extra member, the source's
+lemma on the action at the extra member and [descendCosetList\_action][DescentCosets-1100] (the
+$`p^2 \nmid N` branch, including its
+Gamma0MapUnits compatibility) of the AINTLIB LeanModularForms project
+([LeanModularForms/StrongMultiplicityOne/DescentCosets.lean][DescentCosets], Chris Birkbeck, commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`). The source handles
+the pole by a direct matrix computation and proves bijectivity of the index map by an injectivity
+argument on {forward_lean}`Fin (p + 1)`; here both come from the projective line.
+
+[DescentCosets]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[DescentCosets-352]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean#L352
+[DescentCosets-1100]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean#L1100
 -/
 
 public section
@@ -102,52 +128,54 @@ namespace TauCeti
 
 variable {p N : ℕ}
 
-/-- **The offset map on the descent index set.** `HeckeRing.GL2.upperTriShift` carried across
-`descendMatrixCount p N = p`, which holds because `p² ∣ N`. This is the map the descent's slash
-sum reindexes along. -/
+/-- *The offset map on the descent index set.* {name}`HeckeRing.GL2.upperTriShift` carried across
+{lean}`descendMatrixCount p N = p`, which holds because $`p^2 \mid N`. This is the map the descent's
+slash sum reindexes along. -/
 def descendShift (p N : ℕ) [NeZero p] (hpsq : p ^ 2 ∣ N) (γ : SL(2, ℤ))
     (v : Fin (descendMatrixCount p N)) : Fin (descendMatrixCount p N) :=
   (finCongr (descendMatrixCount_of_sq_dvd hpsq)).symm
     (upperTriShift p γ (finCongr (descendMatrixCount_of_sq_dvd hpsq) v))
 
-/-- **The defining property of `descendShift`**: transported to `Fin p`, it is
-`HeckeRing.GL2.upperTriShift`. Read the map off this rather than off the definition, whose
-`finCongr` plumbing carries a proof argument. Stated with `Fin.cast` because that, not
-`finCongr`, is the `simp` normal form. -/
+/-- *The defining property of {name}`descendShift`*: transported to {lean}`Fin p`, it is
+{name}`HeckeRing.GL2.upperTriShift`. Read the map off this rather than off the definition, whose
+{name}`finCongr` plumbing carries a proof argument. Stated with {name}`Fin.cast` because that, not
+{name}`finCongr`, is the {tactic}`simp` normal form. -/
 @[simp] theorem cast_descendShift [NeZero p] (hpsq : p ^ 2 ∣ N) (γ : SL(2, ℤ))
     (v : Fin (descendMatrixCount p N)) :
     Fin.cast (descendMatrixCount_of_sq_dvd hpsq) (descendShift p N hpsq γ v)
       = upperTriShift p γ (Fin.cast (descendMatrixCount_of_sq_dvd hpsq) v) :=
   Equiv.apply_symm_apply (finCongr (descendMatrixCount_of_sq_dvd hpsq)) _
 
-/-- The same, on underlying naturals, which is the form the `descendMatrix` branches read. -/
+/-- The same, on underlying naturals, which is the form the {name}`descendMatrix` branches read. -/
 @[simp] theorem descendShift_val [NeZero p] (hpsq : p ^ 2 ∣ N) (γ : SL(2, ℤ))
     (v : Fin (descendMatrixCount p N)) : (descendShift p N hpsq γ v : ℕ)
       = (upperTriShift p γ (Fin.cast (descendMatrixCount_of_sq_dvd hpsq) v) : ℕ) :=
   congrArg Fin.val (cast_descendShift hpsq γ v)
 
-/-- **The offset map is a bijection of the descent index set.** The hypothesis is `γ ∈ Γ₀(p)`,
-which is all bijectivity needs. The descent acts by `γ ∈ Γ₀(N / p)`, and `p² ∣ N` puts that group
-inside `Γ₀(p)`: a descent caller turns `p² ∣ N` into `p ∣ N / p` with
-`Nat.dvd_div_of_mul_dvd` and feeds that to `Gamma0_le_Gamma0_of_dvd`. Reindexing the descent's
-slash sum along this map is what the bijection is for. -/
+/-- *The offset map is a bijection of the descent index set.* The hypothesis is
+$`\gamma \in \Gamma_0(p)`, which is all bijectivity needs. The descent acts by
+$`\gamma \in \Gamma_0(N / p)`, and $`p^2 \mid N` puts that group inside $`\Gamma_0(p)`: a descent
+caller turns $`p^2 \mid N` into $`p \mid N / p` with {name}`Nat.dvd_div_of_mul_dvd` and feeds that
+to {name}`Gamma0_le_Gamma0_of_dvd`. Reindexing the descent's slash sum along this map is what the
+bijection is for. -/
 theorem descendShift_bijective [NeZero p] (hpsq : p ^ 2 ∣ N) {γ : SL(2, ℤ)}
     (hγp : γ ∈ Gamma0 p) : Function.Bijective (descendShift p N hpsq γ) :=
   (finCongr (descendMatrixCount_of_sq_dvd (N := N) hpsq)).symm.bijective.comp
     ((upperTriShift_bijective hγp).comp
       (finCongr (descendMatrixCount_of_sq_dvd (N := N) hpsq)).bijective)
 
-/-- **The descent family is permuted by `Γ₀(N / p)` when `p² ∣ N`.** For `γ ∈ Γ₀(N / p)`, the
-product `descendMatrix p N v * γ` is an element of `Γ₀(N)` times the member of the family at
-`descendShift p N hpsq γ v` — and that map is a bijection, by `descendShift_bijective`.
+/-- *The descent family is permuted by $`\Gamma_0(N / p)` when $`p^2 \mid N`.* For
+$`\gamma \in \Gamma_0(N / p)`, the product {lean}`descendMatrix p N v * γ` is an element of
+$`\Gamma_0(N)` times the member of the family at {lean}`descendShift p N hpsq γ v` — and that map is
+a bijection, by {name}`descendShift_bijective`.
 
 The target index is named rather than existentially quantified, because reindexing the descent's
 slash sum needs the permutation itself, not merely that some member of the family appears.
 
-The lower-right entry of `α` is given as an equation, as `exists_mem_Gamma0_upperTriRep_mul`
-gives it, rather than as a congruence: the modulus at which it is useful varies with the caller.
-Transporting a nebentypus through the descent reads off from it that `α` and `γ` agree modulo
-`N / p`, since `N / p ∣ γ 1 0`. -/
+The lower-right entry of $`\alpha` is given as an equation, as
+{name}`exists_mem_Gamma0_upperTriRep_mul` gives it, rather than as a congruence: the modulus at
+which it is useful varies with the caller. Transporting a nebentypus through the descent reads off
+from it that $`\alpha` and {lean}`γ` agree modulo $`N / p`, since $`N / p \mid \gamma 1 0`. -/
 theorem exists_mem_Gamma0_descendMatrix_mul (p N : ℕ) [NeZero p] (hpsq : p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) (v : Fin (descendMatrixCount p N)) :
     ∃ α : SL(2, ℤ), α ∈ Gamma0 N ∧
@@ -174,22 +202,23 @@ theorem exists_mem_Gamma0_descendMatrix_mul (p N : ℕ) [NeZero p] (hpsq : p ^ 2
   · simpa only [descendMatrix_of_lt hv, descendMatrix_of_lt hv', htgt, map_mul, map_mapGL]
       using congrArg (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ)) hmul
 
-/-! ## When `p` exactly divides `N` -/
+/-! ## When $`p` exactly divides $`N` -/
 
-/-- A prime is nonzero. Primality is what the projective line over `ZMod p` needs, and it supplies
-the `NeZero p` that the descent family and the offset map need throughout this file. -/
+/-- A prime is nonzero. Primality is what the projective line over {lean}`ZMod p` needs, and it
+supplies the {lean}`NeZero p` that the descent family and the offset map need throughout this file.
+-/
 local instance neZero_of_fact_prime [Fact p.Prime] : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
 
-/-- **When `p²` does not divide `N`, the descent's index set is the projective line over
-`ZMod p`.** `descendMatrixCount p N` is `p + 1` then, and `Fin (p + 1) ≃ Option (Fin p) ≃
-Option (ZMod p)`, which is `OnePoint (ZMod p)`: the upper-triangular members are the affine
-points and the extra representative is `∞`. -/
+/-- *When $`p^2` does not divide {lean}`N`, the descent's index set is the projective line over
+{lean}`ZMod p`.* {lean}`descendMatrixCount p N` is $`p + 1` then, and
+{lean}`Fin (p + 1) ≃ Option (Fin p) ≃ Option (ZMod p)`, which is {lean}`OnePoint (ZMod p)`: the
+upper-triangular members are the affine points and the extra representative is $`\infty`. -/
 def descendIndexEquiv (p N : ℕ) [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
     Fin (descendMatrixCount p N) ≃ OnePoint (ZMod p) :=
   (finCongr (descendMatrixCount_of_not_sq_dvd hpsq)).trans
     (finSuccEquivLast.trans (ZMod.finEquiv p).toEquiv.optionCongr)
 
-/-- An index below `p` is the affine point it names. -/
+/-- An index below {lean}`p` is the affine point it names. -/
 @[simp] theorem descendIndexEquiv_apply_of_lt [NeZero p] (hpsq : ¬ p ^ 2 ∣ N)
     {v : Fin (descendMatrixCount p N)} (hv : v.val < p) :
     descendIndexEquiv p N hpsq v = (((v : ℕ) : ZMod p) : OnePoint (ZMod p)) := by
@@ -204,7 +233,7 @@ def descendIndexEquiv (p N : ℕ) [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
   rw [hcast, finSuccEquivLast_castSucc, Equiv.optionCongr_apply, Option.map_some]
   exact congrArg some (ZMod.finEquiv_apply ⟨v.val, hv⟩)
 
-/-- The index `p` is the point at infinity. -/
+/-- The index {lean}`p` is the point at infinity. -/
 @[simp] theorem descendIndexEquiv_apply_of_le [NeZero p] (hpsq : ¬ p ^ 2 ∣ N)
     {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val) :
     descendIndexEquiv p N hpsq v = ∞ := by
@@ -219,7 +248,7 @@ def descendIndexEquiv (p N : ℕ) [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
   rw [hcast, finSuccEquivLast_last, Equiv.optionCongr_apply, Option.map_none]
   rfl
 
-/-- The index of an affine point is its representative below `p`. -/
+/-- The index of an affine point is its representative below {lean}`p`. -/
 @[simp] theorem descendIndexEquiv_symm_coe_val [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) (k : ZMod p) :
     ((descendIndexEquiv p N hpsq).symm (k : OnePoint (ZMod p)) : ℕ) = k.val := by
   have hk : k.val < descendMatrixCount p N := by
@@ -230,7 +259,7 @@ def descendIndexEquiv (p N : ℕ) [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
     simp
   rw [this]
 
-/-- The index of the point at infinity is `p`. -/
+/-- The index of the point at infinity is {lean}`p`. -/
 @[simp] theorem descendIndexEquiv_symm_infty_val [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
     ((descendIndexEquiv p N hpsq).symm ∞ : ℕ) = p := by
   have hp : p < descendMatrixCount p N := by
@@ -240,14 +269,15 @@ def descendIndexEquiv (p N : ℕ) [NeZero p] (hpsq : ¬ p ^ 2 ∣ N) :
     rw [Equiv.symm_apply_eq, descendIndexEquiv_apply_of_le hpsq (v := ⟨p, hp⟩) le_rfl]
   rw [this]
 
-/-- **The Möbius element of the descent at `γ`**: `moebiusGL` of `γ` reduced modulo `p`, whose
-action on the projective line is the descent's index map `j ↦ (b + j d) / (a + j c)`. -/
+/-- *The Möbius element of the descent at {lean}`γ`*: {name}`moebiusGL` of {lean}`γ` reduced modulo
+{lean}`p`, whose action on the projective line is the descent's index map
+$`j \mapsto (b + j d) / (a + j c)`. -/
 noncomputable def descendIndexGL (p : ℕ) [Fact p.Prime] (γ : SL(2, ℤ)) : GL (Fin 2) (ZMod p) :=
   moebiusGL ((γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod p))) (by
     rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, Matrix.SpecialLinearGroup.det_coe, map_one]
     exact one_ne_zero)
 
-/-- The value of the descent's Möbius element at an affine point, in the entries of `γ`. -/
+/-- The value of the descent's Möbius element at an affine point, in the entries of {lean}`γ`. -/
 theorem descendIndexGL_smul_coe [Fact p.Prime] (γ : SL(2, ℤ)) (k : ZMod p) :
     descendIndexGL p γ • (k : OnePoint (ZMod p))
       = if ((γ 1 0 : ℤ) : ZMod p) * k + ((γ 0 0 : ℤ) : ZMod p) = 0 then ∞
@@ -264,7 +294,7 @@ theorem descendIndexGL_smul_infty [Fact p.Prime] (γ : SL(2, ℤ)) :
   rw [descendIndexGL, moebiusGL_smul_infty]
   simp only [Matrix.map_apply, eq_intCast]
 
-/-- **An affine index with `a + j c` a unit goes to the offset map's value.** -/
+/-- *An affine index with $`a + j c` a unit goes to the offset map's value.* -/
 @[simp] theorem descendIndexGL_smul_coe_of_isUnit [Fact p.Prime] {γ : SL(2, ℤ)} {j : Fin p}
     (hA : ((γ 0 0 : ℤ) : ZMod p) + ((j : ℕ) : ZMod p) * ((γ 1 0 : ℤ) : ZMod p) ≠ 0) :
     descendIndexGL p γ • (((j : ℕ) : ZMod p) : OnePoint (ZMod p))
@@ -281,8 +311,8 @@ theorem descendIndexGL_smul_infty [Fact p.Prime] (γ : SL(2, ℤ)) :
   · rw [OnePoint.coe_eq_coe, div_eq_iff hne]
     linear_combination -(mul_upperTriShift_natCast hA')
 
-/-- **The degenerate affine index goes to infinity.** When `a + j c ≡ 0`, the offset map has no
-affine target — which is why the index set is the projective line, not `Fin p`. -/
+/-- *The degenerate affine index goes to infinity.* When $`a + j c \equiv 0`, the offset map has no
+affine target — which is why the index set is the projective line, not {lean}`Fin p`. -/
 @[simp] theorem descendIndexGL_smul_coe_of_eq_zero [Fact p.Prime] {γ : SL(2, ℤ)} {j : Fin p}
     (h : (((γ 0 0 + (j : ℕ) * γ 1 0 : ℤ) : ZMod p)) = 0) :
     descendIndexGL p γ • (((j : ℕ) : ZMod p) : OnePoint (ZMod p)) = ∞ := by
@@ -292,7 +322,7 @@ affine target — which is why the index set is the projective line, not `Fin p`
   · rfl
   · exact absurd (by linear_combination h) hc
 
-/-- **Infinity comes back to `d / c` when `p ∤ c`.** -/
+/-- *Infinity comes back to $`d / c` when $`p \nmid c`.* -/
 @[simp] theorem descendIndexGL_smul_infty_of_ne_zero [Fact p.Prime] {γ : SL(2, ℤ)}
     (hc : ((γ 1 0 : ℤ) : ZMod p) ≠ 0) :
     descendIndexGL p γ • (∞ : OnePoint (ZMod p))
@@ -302,22 +332,22 @@ affine target — which is why the index set is the projective line, not `Fin p`
   · exact absurd h hc
   · rfl
 
-/-- **Infinity is fixed when `p ∣ c`.** -/
+/-- *Infinity is fixed when $`p \mid c`.* -/
 @[simp] theorem descendIndexGL_smul_infty_of_eq_zero [Fact p.Prime] {γ : SL(2, ℤ)}
     (hc : ((γ 1 0 : ℤ) : ZMod p) = 0) : descendIndexGL p γ • (∞ : OnePoint (ZMod p)) = ∞ := by
   rw [descendIndexGL_smul_infty]
   split_ifs
   rfl
 
-/-- **The index map when `p²` does not divide `N`**: the Möbius action of `descendIndexGL p γ` on
-the projective line, read through `descendIndexEquiv`. It is a bijection
-(`descendIndexShift_bijective`), and the descent's factorisation sends the member of the family
-at `v` to the member at `descendIndexShift p N hpsq γ v`. -/
+/-- *The index map when $`p^2` does not divide {lean}`N`*: the Möbius action of
+{lean}`descendIndexGL p γ` on the projective line, read through {name}`descendIndexEquiv`. It is a
+bijection ({forward}`descendIndexShift_bijective`), and the descent's factorisation sends the member
+of the family at {lean}`v` to the member at {lean}`descendIndexShift p N hpsq γ v`. -/
 noncomputable def descendIndexShift (p N : ℕ) [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
     (γ : SL(2, ℤ)) (v : Fin (descendMatrixCount p N)) : Fin (descendMatrixCount p N) :=
   (descendIndexEquiv p N hpsq).symm (descendIndexGL p γ • descendIndexEquiv p N hpsq v)
 
-/-- **The index map is a bijection**, because a group action is. -/
+/-- *The index map is a bijection*, because a group action is. -/
 theorem descendIndexShift_bijective [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
     (γ : SL(2, ℤ)) : Function.Bijective (descendIndexShift p N hpsq γ) := by
   have h : descendIndexShift p N hpsq γ = ((descendIndexEquiv p N hpsq).trans
@@ -326,7 +356,7 @@ theorem descendIndexShift_bijective [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
   rw [h]
   exact Equiv.bijective _
 
-/-- **The value of the index map at an affine index whose denominator is a unit**: the offset map's
+/-- *The value of the index map at an affine index whose denominator is a unit*: the offset map's
 value. -/
 @[simp] theorem descendIndexShift_val_of_isUnit [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} {v : Fin (descendMatrixCount p N)} (hv : v.val < p)
@@ -336,7 +366,7 @@ value. -/
     descendIndexGL_smul_coe_of_isUnit (j := ⟨v.val, hv⟩) (by simpa using hA),
     descendIndexEquiv_symm_coe_val, ZMod.val_natCast_of_lt (upperTriShift p γ ⟨v.val, hv⟩).isLt]
 
-/-- **The value of the index map at the degenerate affine index**: the extra index `p`. -/
+/-- *The value of the index map at the degenerate affine index*: the extra index {lean}`p`. -/
 @[simp] theorem descendIndexShift_val_of_eq_zero [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} {v : Fin (descendMatrixCount p N)} (hv : v.val < p)
     (h0 : (((γ 0 0 + (v : ℕ) * γ 1 0 : ℤ) : ZMod p)) = 0) :
@@ -344,7 +374,7 @@ value. -/
   rw [descendIndexShift, descendIndexEquiv_apply_of_lt hpsq hv,
     descendIndexGL_smul_coe_of_eq_zero (j := ⟨v.val, hv⟩) h0, descendIndexEquiv_symm_infty_val]
 
-/-- **The value of the index map at the extra index when `p ∣ c`**: the extra index itself. -/
+/-- *The value of the index map at the extra index when $`p \mid c`*: the extra index itself. -/
 @[simp] theorem descendIndexShift_val_of_le_of_eq_zero [Fact p.Prime] (hpsq : ¬ p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val)
     (hc : ((γ 1 0 : ℤ) : ZMod p) = 0) : (descendIndexShift p N hpsq γ v : ℕ) = p := by
@@ -353,21 +383,21 @@ value. -/
 
 /-! ## The residues of the extra matrix and of its twists -/
 
-/-- Modulo `p`, `γ γ_p⁻¹` reduces as `γ S⁻¹` does. -/
+/-- Modulo {lean}`p`, $`\gamma \gamma_p^{-1}` reduces as $`\gamma S^{-1}` does. -/
 private theorem map_mul_inv_descendExtraGamma (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N)
     (γ : SL(2, ℤ)) :
     Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) (γ * (descendExtraGamma p N)⁻¹)
       = Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) (γ * ModularGroup.S⁻¹) := by
   rw [map_mul, map_inv, descendExtraGamma_map_intCast_zmod_eq_S hp hpN hpsq, ← map_inv, ← map_mul]
 
-/-- Modulo `p`, `γ_p γ` reduces as `S γ` does. -/
+/-- Modulo {lean}`p`, $`\gamma_p \gamma` reduces as $`S \gamma` does. -/
 private theorem map_descendExtraGamma_mul (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N)
     (γ : SL(2, ℤ)) :
     Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) (descendExtraGamma p N * γ)
       = Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p)) (ModularGroup.S * γ) := by
   rw [map_mul, descendExtraGamma_map_intCast_zmod_eq_S hp hpN hpsq, ← map_mul]
 
-/-- Modulo `p`, `γ_p γ γ_p⁻¹` reduces as `S γ S⁻¹` does. -/
+/-- Modulo {lean}`p`, $`\gamma_p \gamma \gamma_p^{-1}` reduces as $`S \gamma S^{-1}` does. -/
 private theorem map_descendExtraGamma_mul_mul_inv (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) (γ : SL(2, ℤ)) :
     Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod p))
@@ -377,7 +407,8 @@ private theorem map_descendExtraGamma_mul_mul_inv (hp : p.Prime) (hpN : p ∣ N)
   rw [map_mul, map_mul, map_inv, descendExtraGamma_map_intCast_zmod_eq_S hp hpN hpsq, ← map_inv,
     ← map_mul, ← map_mul]
 
-/-- The residues of `γ γ_p⁻¹` modulo `p`: those of `γ S⁻¹ = [-b, a; -d, c]`. -/
+/-- The residues of $`\gamma \gamma_p^{-1}` modulo {lean}`p`: those of
+$`\gamma S^{-1} = \begin{pmatrix} -b & a \\ -d & c \end{pmatrix}`. -/
 private theorem mul_inv_descendExtraGamma_apply_intCast_zmod (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) (γ : SL(2, ℤ)) :
     (((γ * (descendExtraGamma p N)⁻¹) 0 0 : ℤ) : ZMod p) = -((γ 0 1 : ℤ) : ZMod p) ∧
@@ -392,7 +423,8 @@ private theorem mul_inv_descendExtraGamma_apply_intCast_zmod (hp : p.Prime) (hpN
     simp [coe_mul, coe_inv, adjugate_fin_two, ModularGroup.coe_S, Matrix.mul_apply,
       Fin.sum_univ_two]
 
-/-- The residues of `γ_p γ` modulo `p`: those of `S γ = [-c, -d; a, b]`. -/
+/-- The residues of $`\gamma_p \gamma` modulo {lean}`p`: those of
+$`S \gamma = \begin{pmatrix} -c & -d \\ a & b \end{pmatrix}`. -/
 private theorem descendExtraGamma_mul_apply_intCast_zmod (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) (γ : SL(2, ℤ)) :
     (((descendExtraGamma p N * γ) 0 0 : ℤ) : ZMod p) = -((γ 1 0 : ℤ) : ZMod p) ∧
@@ -406,7 +438,8 @@ private theorem descendExtraGamma_mul_apply_intCast_zmod (hp : p.Prime) (hpN : p
   refine ⟨?_, ?_, ?_, ?_⟩ <;> [rw [h 0 0]; rw [h 0 1]; rw [h 1 0]; rw [h 1 1]] <;>
     simp [coe_mul, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The residues of `γ_p γ γ_p⁻¹` modulo `p`: those of `S γ S⁻¹ = [d, -c; -b, a]`. -/
+/-- The residues of $`\gamma_p \gamma \gamma_p^{-1}` modulo {lean}`p`: those of
+$`S \gamma S^{-1} = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix}`. -/
 private theorem descendExtraGamma_mul_mul_inv_apply_intCast_zmod (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) (γ : SL(2, ℤ)) :
     (((descendExtraGamma p N * γ * (descendExtraGamma p N)⁻¹) 0 0 : ℤ) : ZMod p)
@@ -423,7 +456,7 @@ private theorem descendExtraGamma_mul_mul_inv_apply_intCast_zmod (hp : p.Prime) 
 
 /-! ## The four cases of the factorisation -/
 
-/-- **An affine index with `a + j c` a unit stays affine**, at the offset map's value: the
+/-- *An affine index with $`a + j c` a unit stays affine*, at the offset map's value: the
 factorisation is the upper-triangular one, unchanged. -/
 private theorem exists_mem_Gamma0_descendMatrix_mul_of_isUnit [Fact p.Prime] (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p))
@@ -443,9 +476,9 @@ private theorem exists_mem_Gamma0_descendMatrix_mul_of_isUnit [Fact p.Prime] (hp
   simpa only [descendMatrix_of_lt hv, descendMatrix_of_lt hv', htgt, map_mul, map_mapGL]
     using congrArg (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ)) hmul
 
-/-- At the degenerate affine index the twist `γ γ_p⁻¹ ≡ γ S⁻¹` has unit denominator
-`-(b + j d)` — both `a + j c` and `b + j d` cannot vanish, by `a d - b c = 1` — and its offset map
-sends `j` to `0`. -/
+/-- At the degenerate affine index the twist $`\gamma \gamma_p^{-1} \equiv \gamma S^{-1}` has unit
+denominator $`-(b + j d)` — both $`a + j c` and $`b + j d` cannot vanish, by $`a d - b c = 1` — and
+its offset map sends {lean}`j` to $`0`. -/
 private theorem mul_inv_descendExtraGamma_isUnit_and_upperTriShift_eq [Fact p.Prime]
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} {j : Fin p}
     (h0 : (((γ 0 0 + (j : ℕ) * γ 1 0 : ℤ) : ZMod p)) = 0) :
@@ -468,8 +501,8 @@ private theorem mul_inv_descendExtraGamma_isUnit_and_upperTriShift_eq [Fact p.Pr
   push_cast at h0
   exact h0.symm
 
-/-- At `∞` with `p ∤ c` the twist `γ_p γ ≡ S γ` has unit denominator `-c` at `0`, and its offset
-map sends `0` to `d / c`. -/
+/-- At $`\infty` with $`p \nmid c` the twist $`\gamma_p \gamma \equiv S \gamma` has unit denominator
+$`-c` at $`0`, and its offset map sends $`0` to $`d / c`. -/
 private theorem descendExtraGamma_mul_isUnit_and_upperTriShift_eq [Fact p.Prime]
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hc : ((γ 1 0 : ℤ) : ZMod p) ≠ 0) :
     IsUnit ((((descendExtraGamma p N * γ) 0 0
@@ -489,8 +522,8 @@ private theorem descendExtraGamma_mul_isUnit_and_upperTriShift_eq [Fact p.Prime]
   rw [eq_div_iff hc]
   linear_combination -h
 
-/-- **The value of the index map at the extra index when `p ∤ c`**: the offset map of the twist
-`γ_p γ` at `0`, that is `d / c`. -/
+/-- *The value of the index map at the extra index when $`p \nmid c`*: the offset map of the twist
+$`\gamma_p \gamma` at $`0`, that is $`d / c`. -/
 @[simp] theorem descendIndexShift_val_of_le_of_ne_zero [Fact p.Prime] (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val)
     (hc : ((γ 1 0 : ℤ) : ZMod p) ≠ 0) : (descendIndexShift p N hpsq γ v : ℕ)
@@ -501,8 +534,9 @@ private theorem descendExtraGamma_mul_isUnit_and_upperTriShift_eq [Fact p.Prime]
     ZMod.val_natCast_of_lt
       (upperTriShift p (descendExtraGamma p N * γ) ⟨0, NeZero.pos p⟩).isLt]
 
-/-- At `∞` with `p ∣ c` the twist `γ_p γ γ_p⁻¹ ≡ S γ S⁻¹` has unit denominator `d` at `0` — as
-`a d ≡ 1` — and its offset map sends `0` to `-c / d ≡ 0`. -/
+/-- At $`\infty` with $`p \mid c` the twist $`\gamma_p \gamma \gamma_p^{-1} \equiv S \gamma S^{-1}`
+has unit denominator $`d` at $`0` — as $`a d \equiv 1` — and its offset map sends $`0` to
+$`-c / d \equiv 0`. -/
 private theorem descendExtraGamma_mul_mul_inv_isUnit_and_upperTriShift_eq [Fact p.Prime]
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hc : ((γ 1 0 : ℤ) : ZMod p) = 0) :
     IsUnit ((((descendExtraGamma p N * γ * (descendExtraGamma p N)⁻¹) 0 0
@@ -525,9 +559,10 @@ private theorem descendExtraGamma_mul_mul_inv_isUnit_and_upperTriShift_eq [Fact 
   rw [upperTriShift_eq_iff hA', hδ01, hc]
   simp only [Nat.cast_zero, mul_zero, zero_mul, neg_zero, add_zero]
 
-/-- **The degenerate affine index goes to the extra representative.** The factorisation of the
-twist `γ γ_p⁻¹` at `j` lands on `[1, 0; 0, p]`; multiplying it back by `γ_p` lands on the extra
-member `[1, 0; 0, p] γ_p`. -/
+/-- *The degenerate affine index goes to the extra representative.* The factorisation of the twist
+$`\gamma \gamma_p^{-1}` at $`j` lands on $`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`;
+multiplying it back by $`\gamma_p` lands on the extra member
+$`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix} \gamma_p`. -/
 private theorem exists_mem_Gamma0_descendMatrix_mul_of_eq_zero [Fact p.Prime] (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p))
     {v : Fin (descendMatrixCount p N)} (hv : v.val < p)
@@ -556,8 +591,8 @@ private theorem exists_mem_Gamma0_descendMatrix_mul_of_eq_zero [Fact p.Prime] (h
       ← inv_mul_cancel_right γ (descendExtraGamma p N), map_mul, map_mul, ← mul_assoc, h,
       mul_assoc]
 
-/-- **The extra representative moves into the affine line when `p ∤ c`**, landing at `d / c`:
-the factorisation of the twist `γ_p γ` at `0`. -/
+/-- *The extra representative moves into the affine line when $`p \nmid c`*, landing at $`d / c`:
+the factorisation of the twist $`\gamma_p \gamma` at $`0`. -/
 private theorem exists_mem_Gamma0_descendMatrix_mul_of_le_of_ne_zero [Fact p.Prime]
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p))
     {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val) (hc : ((γ 1 0 : ℤ) : ZMod p) ≠ 0) :
@@ -585,9 +620,9 @@ private theorem exists_mem_Gamma0_descendMatrix_mul_of_le_of_ne_zero [Fact p.Pri
     simpa only [map_mul, map_mapGL]
       using congrArg (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ)) hmul
 
-/-- **The extra representative is fixed when `p ∣ c`**: the factorisation of the twist
-`γ_p γ γ_p⁻¹` at `0` lands on `[1, 0; 0, p]`, and multiplying back by `γ_p` returns to the extra
-member. -/
+/-- *The extra representative is fixed when $`p \mid c`*: the factorisation of the twist
+$`\gamma_p \gamma \gamma_p^{-1}` at $`0` lands on $`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`,
+and multiplying back by $`\gamma_p` returns to the extra member. -/
 private theorem exists_mem_Gamma0_descendMatrix_mul_of_le_of_eq_zero [Fact p.Prime]
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p))
     {v : Fin (descendMatrixCount p N)} (hv : p ≤ v.val) (hc : ((γ 1 0 : ℤ) : ZMod p) = 0) :
@@ -616,11 +651,11 @@ private theorem exists_mem_Gamma0_descendMatrix_mul_of_le_of_eq_zero [Fact p.Pri
       ← inv_mul_cancel_right (descendExtraGamma p N * γ) (descendExtraGamma p N), map_mul,
       map_mul, map_mul, ← mul_assoc, h, mul_assoc]
 
-/-- **The descent family is permuted by `Γ₀(N / p)` when `p` exactly divides `N`.** For
-`γ ∈ Γ₀(N / p)`, the product `descendMatrix p N v * γ` is an element of `Γ₀(N)` times the member
-of the family at `descendIndexShift p N hpsq γ v`, a bijection of the index set by
-`descendIndexShift_bijective`; and the `Γ₀(N)` witness has the lower-right entry of `γ` modulo
-`N / p`. -/
+/-- *The descent family is permuted by $`\Gamma_0(N / p)` when {lean}`p` exactly divides {lean}`N`.*
+For $`\gamma \in \Gamma_0(N / p)`, the product {lean}`descendMatrix p N v * γ` is an element of
+$`\Gamma_0(N)` times the member of the family at {lean}`descendIndexShift p N hpsq γ v`, a bijection
+of the index set by {name}`descendIndexShift_bijective`; and the $`\Gamma_0(N)` witness has the
+lower-right entry of {lean}`γ` modulo $`N / p`. -/
 theorem exists_mem_Gamma0_descendMatrix_mul_of_not_sq_dvd [Fact p.Prime] (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p))
     (v : Fin (descendMatrixCount p N)) :

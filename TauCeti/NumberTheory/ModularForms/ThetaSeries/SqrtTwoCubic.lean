@@ -11,79 +11,90 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cubic
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gauss sums and theta series of the lattice `√2 ℤⁿ`
+# Gauss sums and theta series of the lattice $`\sqrt{2} \mathbb{Z}^n`
 
-Let `b` be an orthonormal basis of a real inner product space `E` of dimension `n ≥ 1`, and let
-`L = √2 ℤ b` be the cubic lattice `ℤ b = span ℤ (range b)` scaled by `√2`, a copy of `√2 ℤⁿ`. It is
-an even lattice of level `4` and determinant `2ⁿ`, with dual `L^∨ = (1/√2) ℤ b`, and it is the
-smallest lattice on which several hypotheses of the general theory of Gauss sums and theta series
-of an even lattice can be seen to be necessary, and on which the reciprocity law for Gauss sums
-reduces to a classical identity. This file records these tests.
+Let $`b` be an orthonormal basis of a real inner product space $`E` of dimension $`n \ge 1`, and let
+$`L = \sqrt{2} \mathbb{Z} b` be the cubic lattice
+$`\mathbb{Z} b = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))` scaled by $`\sqrt{2}`, a
+copy of $`\sqrt{2} \mathbb{Z}^n`. It is an even lattice of level $`4` and determinant $`2^n`, with
+dual $`L^\vee = (1/\sqrt{2}) \mathbb{Z} b`, and it is the smallest lattice on which several
+hypotheses of the general theory of Gauss sums and theta series of an even lattice can be seen to be
+necessary, and on which the reciprocity law for Gauss sums reduces to a classical identity. This
+file records these tests.
 
-**The asymptotic at a cusp is additive.** As `t → 0⁺`,
-`t^k Θ_L(a/c + i t) → G_L(a, c) / (c^{2k} covol L)` for `L` of rank `2k`
-(`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`). On `L = √2 ℤ b`, the Gauss sum
-`G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c))` is the `n`-th power of the classical quadratic Gauss
-sum `∑_{u mod c} e(a u² / c)`, which vanishes for odd `a` and `c ≡ 2 (mod 4)`; for instance
-`G_L(1, 2) = (1 - 1)ⁿ = 0`. Yet `Θ_L(1/2 + i t) = θ(1 + 2 i t)ⁿ` is a positive real number, where
-`θ` is Jacobi's theta function: by its functional equation,
-`θ(1 + 2 i t) = (2 t)^{-1/2} ∑_{s ∈ ℤ} e^{-π (s - 1/2)² / (2t)} > 0`
-(`TauCeti.jacobiTheta_one_add_I_mul_pos`). So the leading term of `Θ_L` at the cusp `1/2`
-vanishes although `Θ_L` does not, and the asymptotic is a limit of `t^k Θ_L`, not a statement
-`Θ_L ~ G_L(a, c) · (…)`.
+*The asymptotic at a cusp is additive.* As $`t \to 0^+`,
+$`t^k \Theta_L(a/c + i t) \to G_L(a, c) / (c^{2k} \operatorname{covol}(L))` for $`L` of rank $`2k`
+({name}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`). On $`L = \sqrt{2} \mathbb{Z} b`, the
+Gauss sum $`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c))` is the $`n`-th power of the
+classical quadratic Gauss sum $`\sum_{u \bmod c} e(a u^2 / c)`, which vanishes for odd $`a` and
+$`c \equiv 2 (\operatorname{mod}(4))`; for instance $`G_L(1, 2) = (1 - 1)^n = 0`. Yet
+$`\Theta_L(1/2 + i t) = \theta(1 + 2 i t)^n` is a positive real number, where $`\theta` is Jacobi's
+theta function: by its functional equation,
+$`\theta(1 + 2 i t) = (2 t)^{-1/2} \sum_{s \in \mathbb{Z}} e^{-\pi (s - 1/2)^2 / (2t)} > 0`
+({name}`TauCeti.jacobiTheta_one_add_I_mul_pos`). So the leading term of $`\Theta_L` at the cusp
+$`1/2` vanishes although $`\Theta_L` does not, and the asymptotic is a limit of $`t^k \Theta_L`, not
+a statement $`\Theta_L \sim G_L(a, c) \cdot (\ldots)`.
 
-**The odd-modulus evaluation needs coprimality.** For an even lattice of rank `2k` and level `N`,
-an odd `a` and a multiple `t` of `N` prime to `a`,
-`∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = det L · (D_L / a) · a^k` with `D_L = (-1)^k det L`
-(`ZLattice.IsEven.dualGaussSum_eq_jacobiSym`). On `L = √2 ℤ b` every summand is `1` as soon as
-`4a ∣ t`, so the sum is the number `(2a)ⁿ` of classes of `L^∨ / aL`. In rank `2`, with `a = 3` and
-`t = -12`, this is `36`, while `det L · (D_L / a) · a^k = 4 · (-4 / 3) · 3 = -12`. The hypothesis
-that fails is that `t` is prime to `a`.
+*The odd-modulus evaluation needs coprimality.* For an even lattice of rank $`2k` and level $`N`, an
+odd $`a` and a multiple $`t` of $`N` prime to $`a`,
+$`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = \det L \cdot (D_L / a) \cdot a^k` with
+$`D_L = (-1)^k \det L` ({name}`ZLattice.IsEven.dualGaussSum_eq_jacobiSym`). On
+$`L = \sqrt{2} \mathbb{Z} b` every summand is $`1` as soon as $`4a \mid t`, so the sum is the number
+$`(2a)^n` of classes of $`L^\vee / aL`. In rank $`2`, with $`a = 3` and $`t = -12`, this is $`36`,
+while $`\det L \cdot (D_L / a) \cdot a^k = 4 \cdot (-4 / 3) \cdot 3 = -12`. The hypothesis that
+fails is that $`t` is prime to $`a`.
 
-**The discriminant Gauss sum is multiplicative.** In rank `1`, `L = √2 ℤ b` has discriminant
-group `L^∨ / L ≅ ℤ/2` with `q_L = 0, 1/4`, so `∑_{γ ∈ L^∨/L} e(q_L(γ)) = 1 + i`. Rank `1` is odd,
-so this is not an instance of Milgram's formula. The orthogonal sum of two such lattices, a copy of
-`√2 ℤ²`, has discriminant Gauss sum `(1 + i)² = 2i`, the product of the sums of its summands
-(`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`), which is also the value `√4 · i` of
-Milgram's formula in rank `2`.
+*The discriminant Gauss sum is multiplicative.* In rank $`1`, $`L = \sqrt{2} \mathbb{Z} b` has
+discriminant group $`L^\vee / L \cong \mathbb{Z}/2` with $`q_L = 0, 1/4`, so
+$`\sum_{\gamma \in L^\vee/L} e(q_L(\gamma)) = 1 + i`. Rank $`1` is odd, so this is not an instance
+of Milgram's formula. The orthogonal sum of two such lattices, a copy of $`\sqrt{2} \mathbb{Z}^2`,
+has discriminant Gauss sum $`(1 + i)^2 = 2i`, the product of the sums of its summands
+({name}`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`), which is also the value
+$`\sqrt{4} \cdot i` of Milgram's formula in rank $`2`.
 
-**Reciprocity on `√2 ℤ²` is the squared Landsberg–Schaar identity.** In the coordinates of `b`,
-`L / cL` is `(ℤ / c)ⁿ` and, since `aL = 2a L^∨`, `L^∨ / aL` is `(ℤ / 2a)ⁿ`; both Gauss sums
-factor over the coordinates: `G_L(a, c) = (∑_{u < c} e(a u² / c))ⁿ` and
-`∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = (∑_{u < 2a} e(t u² / (4a)))ⁿ`. In rank `2`, where
-`covol L = 2`, the reciprocity law `ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum` therefore reads
-`(∑_{u < c} e(a u² / c))² = (c / (2a)) · i · (∑_{u < 2a} e(-c u² / (4a)))²`
-for all positive integers `a` and `c`, the square of the Landsberg–Schaar identity.
+*Reciprocity on $`\sqrt{2} \mathbb{Z}^2` is the squared Landsberg–Schaar identity.* In the
+coordinates of $`b`, $`L / cL` is $`(\mathbb{Z} / c)^n` and, since $`aL = 2a L^\vee`, $`L^\vee / aL`
+is $`(\mathbb{Z} / 2a)^n`; both Gauss sums factor over the coordinates:
+$`G_L(a, c) = (\sum_{u < c} e(a u^2 / c))^n` and
+$`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = (\sum_{u < 2a} e(t u^2 / (4a)))^n`. In rank $`2`,
+where $`\operatorname{covol}(L) = 2`, the reciprocity law
+{name}`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum` therefore reads
+$`(\sum_{u < c} e(a u^2 / c))^2 = (c / (2a)) \cdot i \cdot (\sum_{u < 2a} e(-c u^2 / (4a)))^2` for
+all positive integers $`a` and $`c`, the square of the Landsberg–Schaar identity.
 
 ## Main statements
 
-* `ZLattice.isEven_sqrt_two_smul_span_orthonormalBasis`: `√2 ℤ b` is even.
-* `ZLattice.gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_zero`: `G_{√2 ℤ b}(a, c) = 0` for
-  odd `a` and `c ≡ 2 (mod 4)`.
-* `ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos`: `Θ_{√2 ℤ b}(τ) > 0` on the
-  line `re τ = 1/2`.
-* `ZLattice.tendsto_pow_mul_thetaSeries_sqrt_two_smul_span_orthonormalBasis_nhdsGT`:
-  `t^k Θ_{√2 ℤ b}(1/2 + i t) → 0` as `t → 0⁺`.
-* `ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis`: the Gauss sum over `L^∨ / aL` is
-  `(2a)ⁿ` when `4a ∣ t`.
-* `ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis_ne_jacobiSym`: in rank `2` the
-  Gauss sum at `a = 3`, `t = -12` differs from the odd-modulus closed form.
-* `ZLattice.gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow`,
-  `ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow`: the two Gauss sums of
-  `√2 ℤ b` as powers of one-variable quadratic Gauss sums.
-* `ZLattice.finsum_discriminantQuadraticChar_sqrt_two_smul_span_orthonormalBasis`: in rank `1`,
-  the Gauss sum of the discriminant form of `√2 ℤ b` is `1 + i`.
-* `ZLattice.finsum_discriminantQuadraticChar_orthSum_sqrt_two_smul_span_orthonormalBasis`: the
-  Gauss sum of the discriminant form of `√2 ℤ ⊕ √2 ℤ` is `(1 + i)² = 2i`.
-* `TauCeti.sq_sum_range_cexp_two_pi_I_mul_sq_div`: the squared Landsberg–Schaar identity.
+* {forward}`ZLattice.isEven_sqrt_two_smul_span_orthonormalBasis`: $`\sqrt{2} \mathbb{Z} b` is even.
+* {forward}`ZLattice.gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_zero`:
+  $`G_{\sqrt{2} \mathbb{Z} b}(a, c) = 0` for odd $`a` and $`c \equiv 2 (\operatorname{mod}(4))`.
+* {forward}`ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos`:
+  $`\Theta_{\sqrt{2} \mathbb{Z} b}(\tau) > 0` on the line $`re \tau = 1/2`.
+* {forward}`ZLattice.tendsto_pow_mul_thetaSeries_sqrt_two_smul_span_orthonormalBasis_nhdsGT`:
+  $`t^k \Theta_{\sqrt{2} \mathbb{Z} b}(1/2 + i t) \to 0` as $`t \to 0^+`.
+* {forward}`ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis`: the Gauss sum over
+  $`L^\vee / aL` is $`(2a)^n` when $`4a \mid t`.
+* {forward}`ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis_ne_jacobiSym`: in rank $`2`
+  the Gauss sum at $`a = 3`, $`t = -12` differs from the odd-modulus closed form.
+* {forward}`ZLattice.gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow`,
+  {forward}`ZLattice.dualGaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow`: the two Gauss sums of
+  $`\sqrt{2} \mathbb{Z} b` as powers of one-variable quadratic Gauss sums.
+* {forward}`ZLattice.finsum_discriminantQuadraticChar_sqrt_two_smul_span_orthonormalBasis`: in rank
+  $`1`, the Gauss sum of the discriminant form of $`\sqrt{2} \mathbb{Z} b` is $`1 + i`.
+* {forward}`ZLattice.finsum_discriminantQuadraticChar_orthSum_sqrt_two_smul_span_orthonormalBasis`:
+  the Gauss sum of the discriminant form of $`\sqrt{2} \mathbb{Z} \oplus \sqrt{2} \mathbb{Z}` is
+  $`(1 + i)^2 = 2i`.
+* {forward}`TauCeti.sq_sum_range_cexp_two_pi_I_mul_sq_div`: the squared Landsberg–Schaar identity.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Springer, 1973, Appendix 4.
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* H. Rademacher, *Topics in Analytic Number Theory*, Springer, 1973, Chapter 9 (the
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Springer, 1973, Appendix 4.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* H. Rademacher, _Topics in Analytic Number Theory_, Springer, 1973, Chapter 9 (the
   Landsberg–Schaar relation).
 -/
 
@@ -98,17 +109,19 @@ namespace ZLattice
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*} [Fintype ι]
   (b : OrthonormalBasis ι ℝ E)
 
-/-- The lattice instances of `√2 ℤ b` need the scalar `√2` to be nonzero. -/
+/-- The lattice instances of $`\sqrt{2} \mathbb{Z} b` need the scalar $`\sqrt{2}` to be nonzero. -/
 local instance : NeZero √(2 : ℝ) := ⟨Real.sqrt_ne_zero'.mpr two_pos⟩
 
-/-- The lattice `√2 ℤ b` is even: `ℤ b` is integral and `2` is even. -/
+/-- The lattice $`\sqrt{2} \mathbb{Z} b` is even: $`\mathbb{Z} b` is integral and $`2` is even. -/
 theorem isEven_sqrt_two_smul_span_orthonormalBasis : IsEven (√2 • span ℤ (Set.range b)) := by
   simpa using (isUnimodular_span_orthonormalBasis b).isIntegral.isEven_sqrt_smul even_two
 
-/-- **Vanishing Gauss sums of `√2 ℤ b`.** For an orthonormal basis `b` of a nonzero space, an odd
-`a` and `c ≡ 2 (mod 4)`, the Gauss sum `G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c))` of the even
-lattice `L = √2 ℤ b` vanishes: translating `y` by `(c/2) √2 b i` multiplies every summand by
-`e(a c / 4) = -1`. -/
+/-- *Vanishing Gauss sums of $`\sqrt{2} \mathbb{Z} b`.* For an orthonormal basis {lean}`b` of a
+nonzero space, an odd {lean}`a` and $`c \equiv 2 (\operatorname{mod}(4))`, the Gauss sum
+$`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c))` of the even lattice
+$`L = \sqrt{2} \mathbb{Z} b` vanishes: translating $`y` by $`(c/2) \sqrt{2} b i` multiplies every
+summand by $`e(a c / 4) = -1`.
+-/
 theorem gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_zero [Nonempty ι] {a : ℤ} (ha : Odd a)
     {c : ℕ} (hc : c ≡ 2 [MOD 4])
     [Fintype ((√2 • span ℤ (Set.range b) : Submodule ℤ E) ⧸
@@ -170,9 +183,10 @@ theorem gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_zero [Nonempty ι] {a : 
   rw [Fintype.sum_congr _ _ hterm, Finset.sum_neg_distrib, ← gaussSum_def] at h
   exact self_eq_neg.mp h.symm
 
-/-- **`Θ_{√2 ℤ b}` is positive on the line `re τ = 1/2`.** For an orthonormal basis `b`, the theta
-series of `√2 ℤ b` is `θ(2τ)ⁿ`, and `θ(1 + iy)` is a positive real number for `y > 0`
-(`TauCeti.jacobiTheta_one_add_I_mul_pos`). -/
+/-- *$`\Theta_{\sqrt{2} \mathbb{Z} b}` is positive on the line {lean}`re τ = 1/2`.* For an
+orthonormal basis {lean}`b`, the theta series of $`\sqrt{2} \mathbb{Z} b` is $`\theta(2\tau)^n`, and
+$`\theta(1 + iy)` is a positive real number for $`y > 0`
+({name}`TauCeti.jacobiTheta_one_add_I_mul_pos`). -/
 theorem thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos {τ : ℍ} (hτ : τ.re = 1 / 2) :
     0 < thetaSeries (√2 • span ℤ (Set.range b)) τ := by
   rw [thetaSeries_smul_span_orthonormalBasis b (Real.sqrt_ne_zero'.mpr two_pos),
@@ -182,10 +196,12 @@ theorem thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos {τ : ℍ} (hτ : τ
   rw [h2τ]
   exact pow_pos (TauCeti.jacobiTheta_one_add_I_mul_pos (by positivity)) _
 
-/-- **The leading term of `Θ_{√2 ℤ b}` at the cusp `1/2` vanishes.** For an orthonormal basis `b`
-of a space of dimension `2k ≥ 2`, `t^k Θ_{√2 ℤ b}(1/2 + i t) → 0` as `t → 0⁺`, since the limit is
-`G_L(1, 2) / (2^{2k} covol L)` and `G_L(1, 2) = 0`; yet `Θ_{√2 ℤ b}(1/2 + i t) > 0`
-(`ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos`). -/
+/-- *The leading term of $`\Theta_{\sqrt{2} \mathbb{Z} b}` at the cusp $`1/2` vanishes.* For an
+orthonormal basis {lean}`b` of a space of dimension $`2k \ge 2`,
+$`t^k \Theta_{\sqrt{2} \mathbb{Z} b}(1/2 + i t) \to 0` as $`t \to 0^+`, since the limit is
+$`G_L(1, 2) / (2^{2k} \operatorname{covol}(L))` and $`G_L(1, 2) = 0`; yet
+$`\Theta_{\sqrt{2} \mathbb{Z} b}(1/2 + i t) > 0`
+({name}`ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_pos`). -/
 theorem tendsto_pow_mul_thetaSeries_sqrt_two_smul_span_orthonormalBasis_nhdsGT [Nonempty ι]
     {k : ℕ} (hk : Fintype.card ι = 2 * k) :
     Tendsto (fun t : ℝ ↦ (t : ℂ) ^ k *
@@ -197,9 +213,9 @@ theorem tendsto_pow_mul_thetaSeries_sqrt_two_smul_span_orthonormalBasis_nhdsGT [
   rw [gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_zero b odd_one rfl, zero_div] at h
   simpa using h
 
-/-- **The trivial Gauss sums over `L^∨ / aL` for `L = √2 ℤ b`.** For an orthonormal basis `b` of
-a space of dimension `n` and `4a ∣ t`, every summand `e(t ‖y‖² / (2a))` is `1`, and
-`∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = (2a)ⁿ`. -/
+/-- *The trivial Gauss sums over $`L^\vee / aL` for $`L = \sqrt{2} \mathbb{Z} b`.* For an
+orthonormal basis {lean}`b` of a space of dimension $`n` and $`4a \mid t`, every summand
+$`e(t \|y\|^2 / (2a))` is $`1`, and $`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = (2a)^n`. -/
 theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis {t : ℤ} {a : ℕ}
     [Fintype (dual (√2 • span ℤ (Set.range b)) ⧸
       ((a : ℝ) • (√2 • span ℤ (Set.range b))).submoduleOf (dual (√2 • span ℤ (Set.range b))))]
@@ -220,11 +236,12 @@ theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis {t : ℤ} {a : ℕ}
   push_cast
   ring
 
-/-- **The odd-modulus evaluation fails without coprimality.** For `L = √2 ℤ b` of rank `2`, with
-`det L = 4` and `D_L = -4`, the Gauss sum `∑_{y ∈ L^∨ / 3L} e(-12 ‖y‖² / 6)` is `36`, while the
-closed form `det L · (D_L / 3) · 3` of `ZLattice.IsEven.dualGaussSum_eq_jacobiSym` would be
-`-12`. That theorem applies to odd `a` and multiples `t` of the level `4` prime to `a`; here
-`a = 3` and `t = -12` are not coprime. -/
+/-- *The odd-modulus evaluation fails without coprimality.* For $`L = \sqrt{2} \mathbb{Z} b` of rank
+$`2`, with $`\det L = 4` and $`D_L = -4`, the Gauss sum
+$`\sum_{y \in L^\vee / 3L} e(-12 \|y\|^2 / 6)` is $`36`, while the closed form
+$`\det L \cdot (D_L / 3) \cdot 3` of {name}`ZLattice.IsEven.dualGaussSum_eq_jacobiSym` would be
+$`-12`. That theorem applies to odd $`a` and multiples $`t` of the level $`4` prime to $`a`; here
+$`a = 3` and $`t = -12` are not coprime. -/
 theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis_ne_jacobiSym (hι : Fintype.card ι = 2)
     [Fintype (dual (√2 • span ℤ (Set.range b)) ⧸
       (((3 : ℕ) : ℝ) • (√2 • span ℤ (Set.range b))).submoduleOf
@@ -239,12 +256,12 @@ theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis_ne_jacobiSym (hι : Fin
     finrank_eq_card_basis b.toBasis, hι]
   norm_num
 
-/-! ### The Gauss sums of `√2 ℤ b` and the squared Landsberg–Schaar identity -/
+/-! ### The Gauss sums of $`\sqrt{2} \mathbb{Z} b` and the squared Landsberg–Schaar identity -/
 
-/-- Let `M` be a lattice with a `ℤ`-basis `r b`. A function `f` on `M / mM` given by
-`e(s ‖v‖²)` on the class of each `v ∈ M` sums to the `n`-th power of the one-variable sum
-`∑_{u < m} e(s r² u²)`, where `n` is the rank: in the coordinates of `(ℤ / m)ⁿ`, `e(s ‖v‖²)` is
-a product of one factor per coordinate. -/
+/-- Let {lean}`M` be a lattice with a $`\mathbb{Z}`-basis $`r b`. A function {lean}`f` on $`M / mM`
+given by $`e(s \|v\|^2)` on the class of each $`v \in M` sums to the $`n`-th power of the
+one-variable sum $`\sum_{u < m} e(s r^2 u^2)`, where $`n` is the rank: in the coordinates of
+$`(\mathbb{Z} / m)^n`, $`e(s \|v\|^2)` is a product of one factor per coordinate. -/
 private theorem sum_quotient_eq_pow {M : Submodule ℤ E} (B : Basis ι ℤ M) {r : ℝ}
     (hB : ∀ i, (B i : E) = r • b i) (m : ℕ) [NeZero m] {P : Submodule ℤ M}
     (hP : P = ((m : ℝ) • M).submoduleOf M) [Fintype (M ⧸ P)] (s : ℝ) (f : M ⧸ P → ℂ)
@@ -280,9 +297,10 @@ private theorem sum_quotient_eq_pow {M : Submodule ℤ E} (B : Basis ι ℤ M) {
   · exact Finset.mem_range.mpr (ZMod.val_lt u)
   · exact ZMod.val_cast_of_lt (Finset.mem_range.mp hn)
 
-/-- **The Gauss sums of `√2 ℤ b`.** For an orthonormal basis `b` of a space of dimension `n`, the
-Gauss sum `G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c))` of `L = √2 ℤ b` is the `n`-th power of
-the classical quadratic Gauss sum: `G_L(a, c) = (∑_{u < c} e(a u² / c))ⁿ`. -/
+/-- *The Gauss sums of $`\sqrt{2} \mathbb{Z} b`.* For an orthonormal basis {lean}`b` of a space of
+dimension $`n`, the Gauss sum $`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c))` of
+$`L = \sqrt{2} \mathbb{Z} b` is the $`n`-th power of the classical quadratic Gauss sum:
+$`G_L(a, c) = (\sum_{u < c} e(a u^2 / c))^n`. -/
 theorem gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow (a : ℤ) (c : ℕ) [NeZero c]
     [Fintype ((√2 • span ℤ (Set.range b) : Submodule ℤ E) ⧸
       ((c : ℝ) • (√2 • span ℤ (Set.range b))).submoduleOf (√2 • span ℤ (Set.range b)))] :
@@ -300,9 +318,10 @@ theorem gaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow (a : ℤ) (c : ℕ) 
   · rw [gaussTerm_mk, ZeroMemClass.coe_zero, inner_zero_right, add_zero]
     exact congrArg (fun x : ℝ ↦ cexp (2 * π * I * x)) (by ring)
 
-/-- **The Gauss sums over `L^∨ / aL` for `L = √2 ℤ b`.** For an orthonormal basis `b` of a space
-of dimension `n`, the dual lattice is `L^∨ = (1/√2) ℤ b` and `aL = 2a L^∨`, so
-`∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = (∑_{u < 2a} e(t u² / (4a)))ⁿ`. -/
+/-- *The Gauss sums over $`L^\vee / aL` for $`L = \sqrt{2} \mathbb{Z} b`.* For an orthonormal basis
+{lean}`b` of a space of dimension $`n`, the dual lattice is $`L^\vee = (1/\sqrt{2}) \mathbb{Z} b`
+and $`aL = 2a L^\vee`, so
+$`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = (\sum_{u < 2a} e(t u^2 / (4a)))^n`. -/
 theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow (t : ℤ) (a : ℕ) [NeZero a]
     [Fintype (dual (√2 • span ℤ (Set.range b)) ⧸
       ((a : ℝ) • (√2 • span ℤ (Set.range b))).submoduleOf (dual (√2 • span ℤ (Set.range b))))] :
@@ -333,9 +352,10 @@ theorem dualGaussSum_sqrt_two_smul_span_orthonormalBasis_eq_pow (t : ℤ) (a : �
   · rw [dualGaussTerm_mk]
     exact congrArg (fun x : ℝ ↦ cexp (2 * π * I * x)) (by ring)
 
-/-- **The discriminant Gauss sum of `√2 ℤ`.** For an orthonormal basis `b` of a space of dimension
-`1`, the discriminant group of `L = √2 ℤ b` is `{0, γ}` with `γ` the class of `(1/√2) b`, of
-quadratic phase `e(q_L(γ)) = e(1/4) = i`, so `∑_{γ ∈ L^∨/L} e(q_L(γ)) = 1 + i`. -/
+/-- *The discriminant Gauss sum of $`\sqrt{2} \mathbb{Z}`.* For an orthonormal basis {lean}`b` of a
+space of dimension $`1`, the discriminant group of $`L = \sqrt{2} \mathbb{Z} b` is $`\{0, \gamma\}`
+with $`\gamma` the class of $`(1/\sqrt{2}) b`, of quadratic phase $`e(q_L(\gamma)) = e(1/4) = i`, so
+$`\sum_{\gamma \in L^\vee/L} e(q_L(\gamma)) = 1 + i`. -/
 theorem finsum_discriminantQuadraticChar_sqrt_two_smul_span_orthonormalBasis
     [FiniteDimensional ℝ E] [Unique ι] :
     ∑ᶠ γ, (isEven_sqrt_two_smul_span_orthonormalBasis b).discriminantQuadraticChar γ = 1 + I := by
@@ -374,11 +394,13 @@ section OrthSum
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {κ : Type*} [Fintype κ]
   (c : OrthonormalBasis κ ℝ F)
 
-/-- **The discriminant Gauss sum of `√2 ℤ ⊕ √2 ℤ`.** For orthonormal bases `b` and `c` of spaces
-of dimension `1`, the Gauss sum of the discriminant form of the orthogonal sum `√2 ℤ b ⊕ √2 ℤ c`,
-a copy of `√2 ℤ²`, is the product `(1 + i)² = 2i` of the sums of the two summands. This is the
-value `√4 · i` that Milgram's formula `ZLattice.IsEven.sum_discriminantQuadraticChar` gives in
-rank `2` for the discriminant group `(ℤ/2)²`. -/
+/-- *The discriminant Gauss sum of $`\sqrt{2} \mathbb{Z} \oplus \sqrt{2} \mathbb{Z}`.* For
+orthonormal bases {lean}`b` and {lean}`c` of spaces of dimension $`1`, the Gauss sum of the
+discriminant form of the orthogonal sum $`\sqrt{2} \mathbb{Z} b \oplus \sqrt{2} \mathbb{Z} c`, a
+copy of $`\sqrt{2} \mathbb{Z}^2`, is the product $`(1 + i)^2 = 2i` of the sums of the two summands.
+This is the value $`\sqrt{4} \cdot i` that Milgram's formula
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaSeries.Milgram")}`ZLattice.IsEven.sum_discriminantQuadraticChar`
+gives in rank $`2` for the discriminant group $`(\mathbb{Z}/2)^2`. -/
 theorem finsum_discriminantQuadraticChar_orthSum_sqrt_two_smul_span_orthonormalBasis
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [Unique ι] [Unique κ] :
     ∑ᶠ γ, (isEven_orthSum_iff.mpr ⟨isEven_sqrt_two_smul_span_orthonormalBasis b,
@@ -396,13 +418,14 @@ namespace TauCeti
 
 open ZLattice
 
-/-- **The squared Landsberg–Schaar identity.** For a positive integer `a` and a natural number `c`,
-`(∑_{u < c} e(a u² / c))² = (c / (2a)) · i · (∑_{u < 2a} e(-c u² / (4a)))²`.
-This is the reciprocity law `ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum` for the lattice
-`L = √2 ℤ²` of rank `2`, with covolume `2`, whose two Gauss sums are the squares of the
-one-variable sums. The Landsberg–Schaar identity itself,
-`∑_{u < c} e(a u² / c) = √(c / (2a)) e(1/8) ∑_{u < 2a} e(-c u² / (4a))`, is the case of rank one,
-which is not covered by the reciprocity law of even rank. -/
+/-- *The squared Landsberg–Schaar identity.* For a positive integer {lean}`a` and a natural number
+{lean}`c`,
+$`(\sum_{u < c} e(a u^2 / c))^2 = (c / (2a)) \cdot i \cdot (\sum_{u < 2a} e(-c u^2 / (4a)))^2`. This
+is the reciprocity law {name}`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum` for the lattice
+$`L = \sqrt{2} \mathbb{Z}^2` of rank $`2`, with covolume $`2`, whose two Gauss sums are the squares
+of the one-variable sums. The Landsberg–Schaar identity itself,
+$`\sum_{u < c} e(a u^2 / c) = \sqrt{c / (2a)} \, e(1/8) \sum_{u < 2a} e(-c u^2 / (4a))`, is the case
+of rank one, which is not covered by the reciprocity law of even rank. -/
 theorem sq_sum_range_cexp_two_pi_I_mul_sq_div (a c : ℕ) [NeZero a] :
     (∑ u ∈ Finset.range c, cexp (2 * π * I * a * u ^ 2 / c)) ^ 2 =
       c / (2 * a) * I *

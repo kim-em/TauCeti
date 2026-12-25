@@ -9,24 +9,29 @@ public import TauCeti.Combinatorics.Enumerative.Pentagonal.PowerSeries
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 public import Mathlib.RingTheory.PowerSeries.Expand
 public import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral formal coordinate of the modular lambda function
 
-With `E(q) = ∏_{n ≥ 1} (1 - q^n)`, the normalized modular lambda series is
-`q (E(q) E(q⁴)² / E(q²)³)⁸`. Its linear coefficient is one, so this defines a strict
-`FormalCoordinate ℤ`. The coordinate inverse represents `q` as a series in `λ / 16`,
-and `FormalCoordinate.substAlgEquiv` gives the change of variables over any commutative
-ring after base change.
+With $`E(q) = \prod_{n \ge 1} (1 - q^n)`, the normalized modular lambda series is
+$`q (E(q) E(q^4)^2 / E(q^2)^3)^8`. Its linear coefficient is one, so this defines a strict
+{forward_lean (ns := TauCeti.ModularForm)}`FormalCoordinate ℤ`. The coordinate inverse represents
+$`q` as a series in $`\lambda / 16`, and
+{name (full := TauCeti.FormalCoordinate.substAlgEquiv)}`FormalCoordinate.substAlgEquiv` gives the
+change of variables over any commutative ring after base change.
 
 ## Main results
 
-* `TauCeti.ModularForm.modularLambdaCoordinate`: the strict integral coordinate.
-* `TauCeti.ModularForm.modularLambdaCoordinate_toPowerSeries`: its Euler-product formula.
-* `TauCeti.ModularForm.val_unitsEquiv_modularLambdaCoordinate`: its quotient by `q` is the eighth
-  power of an integral Euler quotient.
-* `TauCeti.ModularForm.coeff_one_modularLambdaCoordinate` and
-  `TauCeti.ModularForm.coeff_two_modularLambdaCoordinate`: its coefficients in degrees one and two.
+* {forward}`TauCeti.ModularForm.modularLambdaCoordinate`: the strict integral coordinate.
+* {forward}`TauCeti.ModularForm.modularLambdaCoordinate_toPowerSeries`: its Euler-product formula.
+* {forward}`TauCeti.ModularForm.val_unitsEquiv_modularLambdaCoordinate`: its quotient by $`q` is the
+  eighth power of an integral Euler quotient.
+* {forward}`TauCeti.ModularForm.coeff_one_modularLambdaCoordinate` and
+  {forward}`TauCeti.ModularForm.coeff_two_modularLambdaCoordinate`: its coefficients in degrees one
+  and two.
 -/
 
 public noncomputable section
@@ -50,8 +55,8 @@ theorem modularLambdaCoordinate_toPowerSeries :
         ((pentagonalSeries ℤ).expand 2 two_ne_zero).invOfUnit 1 ^ 3) ^ 8 := by
   rw [modularLambdaCoordinate]
 
-/-- The unit `x / q` of the normalized series `x` is the eighth power of the integral Euler
-quotient `E(q) E(q⁴)² / E(q²)³`. -/
+/-- The unit $`x / q` of the normalized series $`x` is the eighth power of the integral Euler
+quotient $`E(q) E(q^4)^2 / E(q^2)^3`. -/
 theorem val_unitsEquiv_modularLambdaCoordinate :
     (modularLambdaCoordinate.unitsEquiv : ℤ⟦X⟧) =
       ((pentagonalSeries ℤ) * ((pentagonalSeries ℤ).expand 4 (by decide)) ^ 2 *
@@ -65,7 +70,7 @@ theorem coeff_one_modularLambdaCoordinate :
     coeff 1 modularLambdaCoordinate.toPowerSeries = 1 := by
   simp [modularLambdaCoordinate_toPowerSeries, constantCoeff_invOfUnit]
 
-/-- The quadratic coefficient of the normalized modular lambda series is `-8`. -/
+/-- The quadratic coefficient of the normalized modular lambda series is $`-8`. -/
 @[simp]
 theorem coeff_two_modularLambdaCoordinate :
     coeff 2 modularLambdaCoordinate.toPowerSeries = -8 := by

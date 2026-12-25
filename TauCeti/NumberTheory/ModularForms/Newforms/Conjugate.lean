@@ -10,39 +10,45 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
 import TauCeti.NumberTheory.ModularForms.Petersson.Conjugate
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate of a newform
 
-The conjugate form `f_ρ(τ) = conj (f (-conj τ))` has the complex-conjugate `q`-expansion
-coefficients, and carries `S_k(N, χ)` to `S_k(N, χ⁻¹)` intertwining the Hecke operators
-(`TauCeti/NumberTheory/ModularForms/Conjugate.lean`). This file shows that it also preserves the
-old and the new subspaces of `S_k(Γ₁(N))`: it commutes with the level-raising operators that span
-the old subspace, and it conjugates the Petersson product, so it preserves the orthogonal
-complement. Consequently the conjugate of a newform `f` of nebentypus `χ` is again a newform,
-of nebentypus `χ⁻¹`, with the conjugate eigenvalues: the **conjugate newform** `f_ρ` of
-Miyake, §4.6. It is the form to which the Fricke involution sends `f`, up to a scalar.
+The conjugate form $`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))` has the
+complex-conjugate $`q`-expansion coefficients, and carries $`S_k(N, \chi)` to $`S_k(N, \chi^{-1})`
+intertwining the Hecke operators ({module}`TauCeti.NumberTheory.ModularForms.Conjugate`). This file
+shows that it also preserves the old and the new subspaces of $`S_k(\Gamma_1(N))`: it commutes with
+the level-raising operators that span the old subspace, and it conjugates the Petersson product, so
+it preserves the orthogonal complement. Consequently the conjugate of a newform $`f` of nebentypus
+$`\chi` is again a newform, of nebentypus $`\chi^{-1}`, with the conjugate eigenvalues: the
+*conjugate newform* $`f_{\rho}` of Miyake, §4.6. It is the form to which the Fricke involution sends
+$`f`, up to a scalar.
 
 For trivial nebentypus the good Hecke eigenvalues of a newform are real, so by strong
 multiplicity one the conjugate newform is the newform itself.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.conj`: the conjugate newform `f_ρ`.
+* {forward}`HeckeRing.GL2.Newform.conj`: the conjugate newform $`f_{\rho}`.
 
 ## Main results
 
-* `TauCeti.conj_mem_cuspFormsOld`, `TauCeti.conj_mem_cuspFormsNew`: `f ↦ f_ρ` preserves the
-  old and the new subspaces.
-* `HeckeRing.GL2.Newform.qExpansion_conj`, `HeckeRing.GL2.Newform.qExpansion_coeff_conj`: the
-  coefficients of `f_ρ` are the conjugates of those of `f`.
-* `HeckeRing.GL2.Newform.conj_conj`: `f ↦ f_ρ` is an involution on newforms.
-* `HeckeRing.GL2.Newform.conj_eq_self_of_χ_eq_one`: a newform of trivial nebentypus is its own
-  conjugate.
+* {forward}`TauCeti.conj_mem_cuspFormsOld`, {forward}`TauCeti.conj_mem_cuspFormsNew`:
+  $`f \mapsto f_{\rho}` preserves the old and the new subspaces.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_conj`,
+  {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_conj`: the coefficients of $`f_{\rho}` are the
+  conjugates of those of $`f`.
+* {forward}`HeckeRing.GL2.Newform.conj_conj`: $`f \mapsto f_{\rho}` is an involution on newforms.
+* {forward}`HeckeRing.GL2.Newform.conj_eq_self_of_χ_eq_one`: a newform of trivial nebentypus is its
+  own conjugate.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], §4.6, where the conjugate form is written `f_ρ`.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6, where the conjugate form is written
+  $`f_{\rho}`.
 -/
 
 public section
@@ -55,8 +61,8 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Conjugation preserves the old subspace**: the conjugate of a level-raise `V_d g` from a
-proper divisor level is the level-raise `V_d (g_ρ)`. -/
+/-- *Conjugation preserves the old subspace*: the conjugate of a level-raise $`V_d g` from a
+proper divisor level is the level-raise $`V_d (g_{\rho})`. -/
 theorem conj_mem_cuspFormsOld {f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormsOld N k) :
     CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) f ∈ cuspFormsOld N k := by
@@ -69,8 +75,8 @@ theorem conj_mem_cuspFormsOld {f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) 
       exact levelRaise_mem_cuspFormsOld h hM k _
   simpa only [Submodule.mem_comap, CuspForm.conjₗ_apply] using key hf
 
-/-- **Conjugation preserves the new subspace**: if `f` is a new cusp form of level `N`, so is
-its conjugate `f_ρ`. -/
+/-- *Conjugation preserves the new subspace*: if {lean}`f` is a new cusp form of level {lean}`N`, so
+is its conjugate $`f_{\rho}`. -/
 theorem conj_mem_cuspFormsNew {f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormsNew N k) :
     CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) f ∈ cuspFormsNew N k := by
@@ -90,9 +96,9 @@ open TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The conjugate newform** `f_ρ(τ) = conj (f (-conj τ))` of a newform `f` of nebentypus `χ`:
-a newform of nebentypus `χ⁻¹` whose eigenvalues and `q`-expansion coefficients are the complex
-conjugates of those of `f`. -/
+/-- *The conjugate newform* $`f_{\rho}(\tau) = \operatorname{conj}(f(-\operatorname{conj}(\tau)))`
+of a newform {lean}`f` of nebentypus $`\chi`: a newform of nebentypus $`\chi^{-1}` whose eigenvalues
+and $`q`-expansion coefficients are the complex conjugates of those of {lean}`f`. -/
 noncomputable def conj (f : Newform N k) : Newform N k where
   toCuspForm := CuspForm.conj (Gamma1_map_le_conjAct_inv_J N) f.toCuspForm
   χ := f.χ⁻¹
@@ -136,14 +142,14 @@ theorem eigenvalue_conj (f : Newform N k) (n : ℕ+) (hn : Nat.Coprime n.val N) 
     f.conj.eigenvalue n hn = starRingEnd ℂ (f.eigenvalue n hn) :=
   (rfl)
 
-/-- The `q`-expansion coefficients of the conjugate newform are the complex conjugates of those of
+/-- The $`q`-expansion coefficients of the conjugate newform are the complex conjugates of those of
 the newform. -/
 theorem qExpansion_conj (f : Newform N k) :
     qExpansion 1 f.conj.toCuspForm = PowerSeries.map (starRingEnd ℂ) (qExpansion 1 f.toCuspForm) :=
   CuspForm.qExpansion_conj one_pos (one_mem_strictPeriods_Gamma1_map N) _ _
 
-/-- The `n`-th `q`-expansion coefficient of the conjugate newform is the complex conjugate of the
-`n`-th coefficient of the newform. -/
+/-- The {lean}`n`-th $`q`-expansion coefficient of the conjugate newform is the complex conjugate of
+the {lean}`n`-th coefficient of the newform. -/
 theorem qExpansion_coeff_conj (f : Newform N k) (n : ℕ) :
     (qExpansion 1 f.conj.toCuspForm).coeff n =
       starRingEnd ℂ ((qExpansion 1 f.toCuspForm).coeff n) := by
@@ -154,7 +160,7 @@ theorem qExpansion_coeff_conj (f : Newform N k) (n : ℕ) :
 theorem conj_conj (f : Newform N k) : f.conj.conj = f :=
   Newform.ext (CuspForm.conj_conj _ _)
 
-/-- **A newform of trivial nebentypus is its own conjugate.** -/
+/-- *A newform of trivial nebentypus is its own conjugate.* -/
 theorem conj_eq_self_of_χ_eq_one (f : Newform N k) (hχ : f.χ = 1) : f.conj = f := by
   -- The good eigenvalues of `f` are real, so `f` and `f_ρ` have the same nebentypus and the same
   -- good eigenvalues, hence are equal by strong multiplicity one.

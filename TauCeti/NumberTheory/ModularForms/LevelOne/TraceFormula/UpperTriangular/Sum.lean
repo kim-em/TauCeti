@@ -7,48 +7,59 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.UpperTriangular.Basic
 public import TauCeti.RepresentationTheory.Coinvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The element `Tₙ^∞` of the group ring `ℛₙ`
+# The element $`T_n^{\infty}` of the group ring $`\mathcal{R}_n`
 
-Popa and Zagier write `Tₙ^∞` for the formal sum of the upper-triangular representatives
-`ℳₙ^∞ = TauCeti.TraceFormulaMatrixModule.upperTriangularReps n` of `Γ \ ℳₙ`, an element of the
-group ring `ℛₙ = ℚ[ℳₙ]`. This file defines it, over an arbitrary coefficient semiring `k`, as the
-element `TauCeti.TraceFormulaMatrixModule.upperTriangularSum k n` of `k[ℳₙ]`.
+Popa and Zagier write $`T_n^{\infty}` for the formal sum of the upper-triangular representatives
+$`\mathcal{M}_n^{\infty}` $`=`
+{forward_lean}`TauCeti.TraceFormulaMatrixModule.upperTriangularReps n` of
+$`\Gamma \backslash \mathcal{M}_n`, an element of the group ring
+$`\mathcal{R}_n = \mathbb{Q}[\mathcal{M}_n]`. This file defines it, over an arbitrary coefficient
+semiring $`k`, as the element {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSum` applied
+to $`k` and $`n` of $`k[\mathcal{M}_n]`.
 
-Since `ℳₙ^∞` is a set of orbit representatives for `n ≠ 0`, every `SL(2, ℤ)`-orbit sum of the
-coefficients of `Tₙ^∞` equals `1`. Right multiplication by `g ∈ PSL(2, ℤ)` commutes with the left
-action, so it permutes the `SL(2, ℤ)`-orbits, and the orbit sums of the right translate `Tₙ^∞ · g`
-are those of `Tₙ^∞` permuted; so they equal `1` too. Hence `Tₙ^∞ (1 - g)` lies in the
-coinvariant kernel of the left action, which is the input for the existence of a solution of
-Popa–Zagier's period relation (A). For `g = T ^ j` more is true: right multiplication by `T ^ j`
-keeps matrices upper-triangular, so it permutes the `⟨T⟩`-orbits that meet `ℳₙ^∞`. Hence
-`Tₙ^∞ · T ^ j` and `Tₙ^∞` have the same `⟨T⟩`-orbit sums, and `Tₙ^∞ (1 - T ^ j)` lies in
-`(1 - T)·k[ℳₙ]`.
+Since $`\mathcal{M}_n^{\infty}` is a set of orbit representatives for $`n \ne 0`, every
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit sum of the coefficients of $`T_n^{\infty}` equals $`1`.
+Right multiplication by $`g \in \operatorname{PSL}(2, \mathbb{Z})` commutes with the left action, so
+it permutes the $`\operatorname{SL}(2, \mathbb{Z})`-orbits, and the orbit sums of the right
+translate $`T_n^{\infty} \cdot g` are those of $`T_n^{\infty}` permuted; so they equal $`1` too.
+Hence $`T_n^{\infty} (1 - g)` lies in the coinvariant kernel of the left action, which is the input
+for the existence of a solution of Popa–Zagier's period relation (A). For $`g = T^j` more is true:
+right multiplication by $`T^j` keeps matrices upper-triangular, so it permutes the
+$`\langle T\rangle`-orbits that meet $`\mathcal{M}_n^{\infty}`. Hence $`T_n^{\infty} \cdot T^j` and
+$`T_n^{\infty}` have the same $`\langle T\rangle`-orbit sums, and $`T_n^{\infty} (1 - T^j)` lies in
+$`(1 - T)\cdot k[\mathcal{M}_n]`.
 
 ## Main definitions
 
-* `TauCeti.TraceFormulaMatrixModule.upperTriangularSum k n`: the element `Tₙ^∞` of `k[ℳₙ]`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSum` applied to $`k` and $`n`: the
+  element $`T_n^{\infty}` of $`k[\mathcal{M}_n]`.
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.coeff_upperTriangularSum`: `Tₙ^∞` is the indicator function
-  of `ℳₙ^∞`.
-* `TauCeti.TraceFormulaMatrixModule.upperTriangularSum_eq_sum_reps`: `Tₙ^∞` as a sum over the
-  matrices of `FixedDetMatrices.reps n`.
-* `TauCeti.TraceFormulaMatrixModule.upperTriangularSum_zero`: `T₀^∞ = 0`.
-* `TauCeti.TraceFormulaMatrixModule.mapDomain_coeff_upperTriangularSum_apply`: for `n ≠ 0`,
-  every `SL(2, ℤ)`-orbit sum of `Tₙ^∞` is `1`.
-* `TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_op_upperTriangularSum_mem`:
-  `Tₙ^∞ (1 - g)` lies in the coinvariant kernel of the left action of `SL(2, ℤ)`.
-* `TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_op_T_zpow_upperTriangularSum_mem_range`:
-  `Tₙ^∞ (1 - T ^ j)` lies in `(1 - T)·k[ℳₙ]`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.coeff_upperTriangularSum`: $`T_n^{\infty}` is the
+  indicator function of $`\mathcal{M}_n^{\infty}`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSum_eq_sum_reps`: $`T_n^{\infty}` as a
+  sum over the matrices of {forward_lean}`FixedDetMatrices.reps n`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSum_zero`: $`T_0^{\infty} = 0`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.mapDomain_coeff_upperTriangularSum_apply`: for
+  $`n \ne 0`, every $`\operatorname{SL}(2, \mathbb{Z})`-orbit sum of $`T_n^{\infty}` is $`1`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_op_upperTriangularSum_mem`:
+  $`T_n^{\infty} (1 - g)` lies in the coinvariant kernel of the left action of
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_op_T_zpow_upperTriangularSum_mem_range`:
+  $`T_n^{\infty} (1 - T^j)` lies in $`(1 - T)\cdot k[\mathcal{M}_n]`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327. The element `Tₙ^∞` enters
-  the period relation (A) of §1; that `Tₙ^∞ (1 - T)` lies in `(1 - T)·ℛₙ` is used in §3.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_, J. Reine Angew.
+  Math. *762* (2020), 105–122, arXiv:1711.00327. The element $`T_n^{\infty}` enters the period
+  relation (A) of §1; that $`T_n^{\infty} (1 - T)` lies in $`(1 - T)\cdot\mathcal{R}_n` is used in
+  §3.
 -/
 
 public section
@@ -65,18 +76,19 @@ section Semiring
 variable [Semiring k]
 
 variable (k) in
-/-- Popa–Zagier's element `Tₙ^∞` of the group ring `k[ℳₙ]`: the formal sum of the
-upper-triangular representatives `ℳₙ^∞` of `Γ \ ℳₙ`. -/
+/-- Popa–Zagier's element $`T_n^{\infty}` of the group ring $`k[\mathcal{M}_n]`: the formal sum of
+the upper-triangular representatives $`\mathcal{M}_n^{\infty}` of
+$`\Gamma \backslash \mathcal{M}_n`. -/
 noncomputable def upperTriangularSum (n : ℤ) : k[TraceFormulaMatrixModule n] :=
   ∑ x ∈ (upperTriangularReps n).toFinite.toFinset, single x 1
 
 variable (k n) in
-/-- Definition of `Tₙ^∞`: the formal sum of the elements of `ℳₙ^∞`. -/
+/-- Definition of $`T_n^{\infty}`: the formal sum of the elements of $`\mathcal{M}_n^{\infty}`. -/
 theorem upperTriangularSum_def :
     upperTriangularSum k n = ∑ x ∈ (upperTriangularReps n).toFinite.toFinset, single x 1 := by
   rw [upperTriangularSum]
 
-/-- The coefficients of `Tₙ^∞` are the indicator function of `ℳₙ^∞`. -/
+/-- The coefficients of $`T_n^{\infty}` are the indicator function of $`\mathcal{M}_n^{\infty}`. -/
 @[simp]
 theorem coeff_upperTriangularSum (x : TraceFormulaMatrixModule n) :
     (upperTriangularSum k n).coeff x = (upperTriangularReps n).indicator 1 x := by
@@ -84,7 +96,8 @@ theorem coeff_upperTriangularSum (x : TraceFormulaMatrixModule n) :
   simp [upperTriangularSum, Finsupp.single_apply, Set.indicator_apply]
 
 variable (k n) in
-/-- `Tₙ^∞` is the sum of the classes of the matrices `(a b; 0 d)` of `FixedDetMatrices.reps n`. -/
+/-- $`T_n^{\infty}` is the sum of the classes of the matrices
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of {lean}`FixedDetMatrices.reps n`. -/
 theorem upperTriangularSum_eq_sum_reps :
     upperTriangularSum k n = ∑ A : FixedDetMatrices.reps n, single (mk A.val) 1 := by
   classical
@@ -95,12 +108,13 @@ theorem upperTriangularSum_eq_sum_reps :
   ext x
   simp [mem_upperTriangularReps]
 
-/-- `T₀^∞ = 0`. -/
+/-- $`T_0^{\infty} = 0`. -/
 @[simp]
 theorem upperTriangularSum_zero : upperTriangularSum k 0 = 0 := by
   simp [upperTriangularSum]
 
-/-- For `n ≠ 0`, every `SL(2, ℤ)`-orbit sum of the coefficients of `Tₙ^∞` is `1`. -/
+/-- For $`n \ne 0`, every $`\operatorname{SL}(2, \mathbb{Z})`-orbit sum of the coefficients of
+$`T_n^{\infty}` is $`1`. -/
 @[simp]
 theorem mapDomain_coeff_upperTriangularSum_apply (hn : n ≠ 0)
     (q : MulAction.orbitRel.Quotient SL(2, ℤ) (TraceFormulaMatrixModule n)) :
@@ -112,8 +126,9 @@ theorem mapDomain_coeff_upperTriangularSum_apply (hn : n ≠ 0)
     (fun x ↦ (exists_smul_mem_upperTriangularReps hn x).imp fun _ ↦ (Set.Finite.mem_toFinset _).2)
     (by simpa using fun _ hx _ ↦ smul_eq_self_of_mem_upperTriangularReps hx) 1 q
 
-/-- For `n ≠ 0` and `g ∈ PSL(2, ℤ)`, every `SL(2, ℤ)`-orbit sum of the coefficients of the right
-translate `Tₙ^∞ · g` is `1`. -/
+/-- For $`n \ne 0` and $`g \in \operatorname{PSL}(2, \mathbb{Z})`, every
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit sum of the coefficients of the right translate
+$`T_n^{\infty} \cdot g` is $`1`. -/
 @[simp]
 theorem mapDomain_coeff_ofMulAction_op_upperTriangularSum_apply (hn : n ≠ 0) (g : PSL(2, ℤ))
     (q : MulAction.orbitRel.Quotient SL(2, ℤ) (TraceFormulaMatrixModule n)) :
@@ -133,8 +148,8 @@ theorem mapDomain_coeff_ofMulAction_op_upperTriangularSum_apply (hn : n ≠ 0) (
     mapDomain_coeff_upperTriangularSum_apply hn]
 
 open ModularGroup MulOpposite in
-/-- For `j ∈ ℤ`, the `⟨T⟩`-orbit sums of the coefficients of the right translate `Tₙ^∞ · T ^ j` are
-those of `Tₙ^∞`. -/
+/-- For $`j \in \mathbb{Z}`, the $`\langle T\rangle`-orbit sums of the coefficients of the right
+translate $`T_n^{\infty} \cdot T^j` are those of $`T_n^{\infty}`. -/
 @[simp]
 theorem mapDomainLinearMap_ofMulAction_op_T_zpow_upperTriangularSum (j : ℤ) :
     mapDomainLinearMap k k (Quotient.mk (MulAction.orbitRel (Subgroup.zpowers T) _))
@@ -165,8 +180,10 @@ theorem mapDomainLinearMap_ofMulAction_op_T_zpow_upperTriangularSum (j : ℤ) :
 
 end Semiring
 
-/-- **The right translates of `Tₙ^∞` have the same orbit sums.** For `g ∈ PSL(2, ℤ)`, the element
-`Tₙ^∞ (1 - g)` of `k[ℳₙ]` lies in the coinvariant kernel of the left action of `SL(2, ℤ)`. -/
+/-- *The right translates of $`T_n^{\infty}` have the same orbit sums.* For
+$`g \in \operatorname{PSL}(2, \mathbb{Z})`, the element $`T_n^{\infty} (1 - g)` of
+$`k[\mathcal{M}_n]` lies in the coinvariant kernel of the left action of
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem one_sub_ofMulAction_op_upperTriangularSum_mem [CommRing k] (g : PSL(2, ℤ)) :
     (1 - ofMulAction k PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) (.op g)) (upperTriangularSum k n) ∈
       Coinvariants.ker (ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n)) := by
@@ -179,9 +196,10 @@ theorem one_sub_ofMulAction_op_upperTriangularSum_mem [CommRing k] (g : PSL(2, �
   simp [hn]
 
 open ModularGroup MulOpposite in
-/-- **The right translates of `Tₙ^∞` by powers of `T`.** For `j ∈ ℤ`, the element
-`Tₙ^∞ (1 - T ^ j)` of `k[ℳₙ]` lies in `(1 - T)·k[ℳₙ]`, the range of left multiplication by
-`1 - T`. Popa–Zagier state the case `j = 1`; their §3 uses `j = ±1`. -/
+/-- *The right translates of $`T_n^{\infty}` by powers of {name}`T`.* For $`j \in \mathbb{Z}`, the
+element $`T_n^{\infty} (1 - T^j)` of $`k[\mathcal{M}_n]` lies in $`(1 - T)\cdot k[\mathcal{M}_n]`,
+the range of left multiplication by $`1 - T`. Popa–Zagier state the case $`j = 1`; their §3 uses
+$`j = \pm1`. -/
 theorem one_sub_ofMulAction_op_T_zpow_upperTriangularSum_mem_range [CommRing k] (j : ℤ) :
     (1 - ofMulAction k PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) (op (T : PSL(2, ℤ)) ^ j))
         (upperTriangularSum k n) ∈

@@ -8,37 +8,46 @@ module
 public import TauCeti.NumberTheory.ModularForms.ConductorDichotomy
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of a supported form within a character space
 
-A cusp form `G ∈ S_k(Γ₁(M), χ₀ ∘ π)` whose `q`-expansion is supported on the multiples of a
-divisor `p ∣ M`, with `χ₀` a character modulo `M / p`, is the level-raise `V_p` of a period-one
-function (`Newforms/Descent/Basic.lean`), and the level-lowering dichotomy
-(`ConductorDichotomy.lean`) either finds that function as a cusp form `F ∈ S_k(Γ₁(M / p), χ₀)`,
-or forces `G = 0`, when `F = 0` will do. Either way `a_n(G) = a_{n/p}(F)` for `p ∣ n` and
-`a_n(G) = 0` otherwise: `G` is `V_p F` on coefficients. This is the step that lowers the level of
-one prime at a time in Miyake's proofs of Lemmas 4.6.7 and 4.6.8.
+A cusp form $`G \in S_k(\Gamma_1(M), \chi_0 \circ \pi)` whose $`q`-expansion is supported on the
+multiples of a divisor $`p \mid M`, with $`\chi_0` a character modulo $`M / p`, is the level-raise
+$`V_p` of a period-one function
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.Basic`), and the level-lowering
+dichotomy ({module}`TauCeti.NumberTheory.ModularForms.ConductorDichotomy`) either finds that
+function as a cusp form $`F \in S_k(\Gamma_1(M / p), \chi_0)`, or forces $`G = 0`, when $`F = 0`
+will do. Either way $`a_n(G) = a_{n/p}(F)` for $`p \mid n` and $`a_n(G) = 0` otherwise: $`G` is
+$`V_p F` on coefficients. This is the step that lowers the level of one prime at a time in Miyake's
+proofs of Lemmas 4.6.7 and 4.6.8.
 
 ## Main results
 
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd`:
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd`:
   peeling a divisor off a form supported on its multiples.
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd`: a form of level `M`
-  supported on the multiples of any `q` is `V_q` of a form of the same level and nebentypus, on
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd`: a form of level $`M`
+  supported on the multiples of any $`q` is $`V_q` of a form of the same level and nebentypus, on
   coefficients.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean`: the
-dichotomy step inside `miyake_V_p_descend_identity_with_char`, separated out with the lowered
-character explicit.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean][SquarefreeDecomp]:
+the dichotomy step inside the source's descent lemma for $`V_p` with character, separated out with
+the lowered character explicit.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.4 and Lemma 4.6.7.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.4 and Lemma 4.6.7.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[SquarefreeDecomp]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean
 -/
 
 public section
@@ -51,10 +60,11 @@ namespace TauCeti
 
 variable {k : ℤ}
 
-/-- **Peeling a divisor off a form supported on its multiples.** If `G ∈ S_k(Γ₁(M), χ₀ ∘ π)` is
-supported on the multiples of `p ∣ M`, where `χ₀` is a character modulo `M / p`, then there is
-`F ∈ S_k(Γ₁(M / p), χ₀)` with `a_n(G) = a_{n/p}(F)` for `p ∣ n` and `a_n(G) = 0` otherwise:
-`G` is `V_p F` on coefficients. -/
+/-- *Peeling a divisor off a form supported on its multiples.* If
+$`G \in S_k(\Gamma_1(M), \chi_0 \circ \pi)` is supported on the multiples of $`p \mid M`, where
+{lean}`χ₀` is a character modulo $`M / p`, then there is $`F \in S_k(\Gamma_1(M / p), \chi_0)` with
+$`a_n(G) = a_{n/p}(F)` for $`p \mid n` and $`a_n(G) = 0` otherwise: {lean}`G` is $`V_p F` on
+coefficients. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd
     {M p : ℕ} [NeZero M] (hpM : p ∣ M) (χ₀ : (ZMod (M / p))ˣ →* ℂˣ)
     {G : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
@@ -93,12 +103,13 @@ theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSu
     rw [hG0, qExpansion_zero, map_zero, FunLike.coe_zero, qExpansion_zero]
     simp only [map_zero, ite_self]
 
-/-- **A form supported on the multiples of `q` is `V_q` of a form of the same level.** If
-`F ∈ S_k(Γ₁(M), χ)` has its `q`-expansion supported on the multiples of `q`, then there is
-`G ∈ S_k(Γ₁(M), χ)` with `a_n(F) = a_{n/q}(G)` for `q ∣ n` and `a_n(F) = 0` otherwise. Nothing
-relates `q` to `M`. For `q ≠ 0` the descent is carried out at level `q M`, where `q` divides the
-level, and lands back at level `q M / q = M`. For `q = 0` the hypotheses force every coefficient of
-`F` to vanish (the constant term of a cusp form is zero), so `G = 0` works. -/
+/-- *A form supported on the multiples of {lean}`q` is $`V_q` of a form of the same level.* If
+$`F \in S_k(\Gamma_1(M), \chi)` has its {lean}`q`-expansion supported on the multiples of {lean}`q`,
+then there is $`G \in S_k(\Gamma_1(M), \chi)` with $`a_n(F) = a_{n/q}(G)` for $`q \mid n` and
+$`a_n(F) = 0` otherwise. Nothing relates {lean}`q` to {lean}`M`. For $`q \ne 0` the descent is
+carried out at level {lean}`q * M`, where {lean}`q` divides the level, and lands back at level
+{lean}`q * M / q = M`. For $`q = 0` the hypotheses force every coefficient of {lean}`F` to vanish
+(the constant term of a cusp form is zero), so $`G = 0` works. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd {M q : ℕ} [NeZero M]
     {χ : (ZMod M)ˣ →* ℂˣ} {F : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hFχ : F ∈ cuspFormCharSpace k χ) (hF : QExpansionSupportedOnDvd q F) :

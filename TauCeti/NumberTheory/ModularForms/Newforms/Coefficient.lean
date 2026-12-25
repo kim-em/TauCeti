@@ -11,85 +11,105 @@ import TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composite
 public import TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
 public import TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier coefficients of a good Hecke eigenform, and of a newform
 
-For an `EigenformAwayFromLevel` the coefficients are the eigenvalues *scaled by* `a₁`; when
-`a₁ = 1` they are the eigenvalues themselves, as for a `Newform` (via `Newform.isNorm`).
+For an {forward_lean (ns := HeckeRing.GL2.Eigenform)}`EigenformAwayFromLevel` the coefficients are
+the eigenvalues _scaled by_ $`a_1`; when $`a_1 = 1` they are the eigenvalues themselves, as for a
+{forward_lean (ns := HeckeRing.GL2.Eigenform)}`Newform` (via
+{name (full := HeckeRing.GL2.Newform.isNorm)}`Newform.isNorm`).
 
-`Newforms/RingEigenvalue.lean` reads the eigenvalue system `λ` of an `EigenformAwayFromLevel` off
-the multiplication table of the `Γ₀(N)` Hecke ring, touching no Fourier coefficient. This file
-supplies the missing half: the composite Hecke element reads the coefficient at `m n` from the
-coefficient at `m`, for `m` coprime to `n`
-(`HeckeSlash/Nebentypus/Composite.lean`), so at `m = 1` the eigenvector equation becomes
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue` reads the eigenvalue system
+$`\lambda` of an {forward_lean (ns := HeckeRing.GL2.Eigenform)}`EigenformAwayFromLevel` off the
+multiplication table of the $`\Gamma_0(N)` Hecke ring, touching no Fourier coefficient. This file
+supplies the missing half: the composite Hecke element reads the coefficient at $`mn` from the
+coefficient at $`m`, for $`m` coprime to $`n`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composite`), so at $`m = 1` the
+eigenvector equation becomes
 
-`a_n(f) = λ_n · a_1(f)`   for every good index `n`,
+$`a_n(f) = \lambda_n \cdot a_1(f)`   for every good index $`n`,
 
-and for a normalised newform, where `a_1 = 1`, simply `a_n(f) = λ_n`. That is the form in which
-strong multiplicity one is classically stated — Miyake's Theorem 4.6.12 compares the `a_n`, not
-the `λ_n` — and the identity that turns the eigenvalue identities of `RingEigenvalue.lean`
-(`eigenvalue_mul`, `eigenvalue_prime_pow_add_two`) into the Fourier-coefficient conditions of
-Diamond–Shurman's Proposition 5.8.5.
+and for a normalised newform, where $`a_1 = 1`, simply $`a_n(f) = \lambda_n`. That is the form in
+which strong multiplicity one is classically stated — Miyake's Theorem 4.6.12 compares the $`a_n`,
+not the $`\lambda_n` — and the identity that turns the eigenvalue identities of
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue`
+({name}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_mul`,
+{name}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_pow_add_two`) into the
+Fourier-coefficient conditions of Diamond–Shurman's Proposition 5.8.5.
 
 Conversely, the coefficient recurrence at every good prime characterises the existence of an
-`EigenformAwayFromLevel` with a prescribed underlying cusp form. In particular, nonvanishing,
-coprime multiplicativity, and the prime-power recurrence imply the good-prime recurrence and
-hence produce a bundled good Hecke eigenform. This is the away-from-the-level part of the
-coefficient characterisation in Diamond–Shurman, Proposition 5.8.5.
+{forward_lean (ns := HeckeRing.GL2.Eigenform)}`EigenformAwayFromLevel` with a prescribed underlying
+cusp form. In particular, nonvanishing, coprime multiplicativity, and the prime-power recurrence
+imply the good-prime recurrence and hence produce a bundled good Hecke eigenform. This is the
+away-from-the-level part of the coefficient characterisation in Diamond–Shurman, Proposition 5.8.5.
 
-The same holds for full Hecke eigenforms once the nebentypus is extended by zero, `χ(p) = 0` for
-`p ∣ N` (Mathlib's `MulChar.ofUnitHom`): at a prime dividing the level the recurrence degenerates
-to `a_{pm} = a_p a_m`, the coefficient form of `U_p f = a_p f`. Together with the coefficient
-identities `Eigenform.qExpansion_coeff_mul` and `Eigenform.qExpansion_coeff_prime_pow_add_two`
-this gives Proposition 5.8.5 itself on `S_k(N, χ)`: a cusp form with `a₁ = 1` is a full Hecke
-eigenform exactly when its coefficients are multiplicative at coprime indices and satisfy the
-Hecke recurrence along the powers of every prime.
+The same holds for full Hecke eigenforms once the nebentypus is extended by zero, $`\chi(p) = 0` for
+$`p \mid N` (Mathlib's {name}`MulChar.ofUnitHom`): at a prime dividing the level the recurrence
+degenerates to $`a_{pm} = a_p a_m`, the coefficient form of $`U_p f = a_p f`. Together with the
+coefficient identities
+{name (full := HeckeRing.GL2.Eigenform.qExpansion_coeff_mul)}`Eigenform.qExpansion_coeff_mul` and
+{name (full := HeckeRing.GL2.Eigenform.qExpansion_coeff_prime_pow_add_two)}`Eigenform.qExpansion_coeff_prime_pow_add_two`
+this gives Proposition 5.8.5 itself on $`S_k(N, \chi)`: a cusp form with $`a_1 = 1` is a full Hecke
+eigenform exactly when its coefficients are multiplicative at coprime indices and satisfy the Hecke
+recurrence along the powers of every prime.
 
 ## Main results
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue_mul_coeff_one`:
-  `a_n(f) = λ_n a_1(f)` at a good index.
-* `exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul`:
-  a nonzero cusp form of nebentypus `χ` underlies a good Hecke eigenform exactly when its
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue_mul_coeff_one`:
+  $`a_n(f) = \lambda_n a_1(f)` at a good index.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul`:
+  a nonzero cusp form of nebentypus $`\chi` underlies a good Hecke eigenform exactly when its
   coefficients satisfy a scalar Hecke recurrence at every good prime.
-* `exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two`:
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two`:
   nonvanishing, coprime multiplicativity, and the prime-power recurrences produce a good Hecke
   eigenform.
-* `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue`: `a_n(f) = λ_n` for a
-  normalised good eigenform (e.g. a newform, via `Newform.isNorm`), and with it the two classical
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue`:
+  $`a_n(f) = \lambda_n` for a normalised good eigenform (e.g. a newform, via
+  {name (full := HeckeRing.GL2.Newform.isNorm)}`Newform.isNorm`), and with it the two classical
   coefficient identities at the good indices,
-  `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_mul` and
-  `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_prime_pow_add_two`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_eq_eigenvalue`: `a_n(f) = λ_n` for a newform at a good
-  index.
-* `Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul`:
-  a cusp form of nebentypus `χ` underlies a full Hecke eigenform exactly when it is nonzero and
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_mul` and
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_prime_pow_add_two`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_eq_eigenvalue`: $`a_n(f) = \lambda_n` for a
+  newform at a good index.
+* {forward (full := HeckeRing.GL2.Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul)}`Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul`:
+  a cusp form of nebentypus $`\chi` underlies a full Hecke eigenform exactly when it is nonzero and
   its coefficients satisfy a scalar Hecke recurrence at every prime.
-* `Eigenform.exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two`:
-  nonvanishing, coprime multiplicativity, and the prime-power recurrences at every prime produce
-  a full Hecke eigenform.
-* `Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_qExpansion_coeff_mul_and_prime_pow_add_two`:
-  Diamond–Shurman's Proposition 5.8.5 on `S_k(N, χ)`.
+* {forward (full := HeckeRing.GL2.Eigenform.exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two)}`Eigenform.exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two`:
+  nonvanishing, coprime multiplicativity, and the prime-power recurrences at every prime produce a
+  full Hecke eigenform.
+* {forward (full := HeckeRing.GL2.Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_qExpansion_coeff_mul_and_prime_pow_add_two)}`Eigenform.exists_toCuspForm_eq_and_χ_eq_iff_qExpansion_coeff_mul_and_prime_pow_add_two`:
+  Diamond–Shurman's Proposition 5.8.5 on $`S_k(N, \chi)`.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bdb4fb8ee323fabba41203bd390e08`),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean` —
-`eigenvalue_eq_fourierCoeff_one` (`λ_n = a_n` for a normalised eigenform) and
-`eigenform_coeff_multiplicative_one` (the divisor-sum form of the coefficient identities). The
-source states them for its `IsNormalisedEigenform_one` predicate and derives them from the
-divisor-sum coefficient formula; here they are statements about `EigenformAwayFromLevel` and
-`Newform`, read off the eigenvector equation through the coprime-index formula of
-`HeckeSlash/Nebentypus/Composite.lean` and the eigenvalue identities of
-`Newforms/RingEigenvalue.lean`.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean][FourierHecke] — the
+source's lemma identifying eigenvalues with Fourier coefficients ($`\lambda_n = a_n` for a
+normalised eigenform) and [eigenform\_coeff\_multiplicative\_one][FourierHecke-757] (the
+divisor-sum form of the coefficient identities). The source states them for its
+normalised-eigenform predicate and derives them from the divisor-sum coefficient formula; here they
+are statements about
+{forward_lean (ns := HeckeRing.GL2.Eigenform)}`EigenformAwayFromLevel` and
+{forward_lean (ns := HeckeRing.GL2.Eigenform)}`Newform`, read off the eigenvector equation through
+the coprime-index formula of
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composite` and the eigenvalue
+identities of {module}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.8.5.
-* [T. Miyake, *Modular forms*][miyake1989], §4.6.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[FourierHecke]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean
+[FourierHecke-757]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean#L757
 -/
 
 public section
@@ -106,9 +126,10 @@ namespace EigenformAwayFromLevel
 
 variable (f : EigenformAwayFromLevel N k)
 
-/-- **The coefficients of a good Hecke eigenform are its eigenvalues, scaled by `a₁`**:
-`a_n(f) = λ_n a_1(f)` at every index `n` coprime to the level. The eigenvector equation at `n`,
-read on the first coefficient: the Hecke element multiplies `a_1` by `λ_n` and reads `a_n`. -/
+/-- *The coefficients of a good Hecke eigenform are its eigenvalues, scaled by $`a_1`*:
+$`a_n(f) = \lambda_n a_1(f)` at every index {lean}`n` coprime to the level. The eigenvector equation
+at {lean}`n`, read on the first coefficient: the Hecke element multiplies $`a_1` by $`\lambda_n` and
+reads $`a_n`. -/
 theorem qExpansion_coeff_eq_eigenvalue_mul_coeff_one (n : ℕ+) (hn : Nat.Coprime (n : ℕ) N) :
     (qExpansion 1 f.toCuspForm).coeff (n : ℕ) =
       f.eigenvalue n hn * (qExpansion 1 f.toCuspForm).coeff 1 := by
@@ -120,17 +141,17 @@ theorem qExpansion_coeff_eq_eigenvalue_mul_coeff_one (n : ℕ+) (hn : Nat.Coprim
     smul_eq_mul] at h
   exact h.symm
 
-/-- **The coefficients of a normalised good eigenform are its eigenvalues**: `a_n(f) = λ_n` at
-every index `n` coprime to the level, when `a_1(f) = 1`. For a `Newform` the normalisation is
-`Newform.isNorm`. -/
+/-- *The coefficients of a normalised good eigenform are its eigenvalues*: $`a_n(f) = \lambda_n` at
+every index {lean}`n` coprime to the level, when $`a_1(f) = 1`. For a {name}`Newform` the
+normalisation is {name}`Newform.isNorm`. -/
 theorem qExpansion_coeff_eq_eigenvalue (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (n : ℕ+)
     (hn : Nat.Coprime (n : ℕ) N) :
     (qExpansion 1 f.toCuspForm).coeff (n : ℕ) = f.eigenvalue n hn := by
   rw [f.qExpansion_coeff_eq_eigenvalue_mul_coeff_one n hn, h₁, mul_one]
 
-/-- **Multiplicativity of the coefficients of a normalised good eigenform, at good indices**:
-`a_{mn} = a_m a_n` when `m` and `n` are coprime to each other and to the level
-(Diamond–Shurman Proposition 5.8.5 (3)). This is the image of `eigenvalue_mul`; newness is not
+/-- *Multiplicativity of the coefficients of a normalised good eigenform, at good indices*:
+$`a_{mn} = a_m a_n` when {lean}`m` and {lean}`n` are coprime to each other and to the level
+(Diamond–Shurman Proposition 5.8.5 (3)). This is the image of {name}`eigenvalue_mul`; newness is not
 used. -/
 theorem qExpansion_coeff_mul (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {m n : ℕ+}
     (hmn : Nat.Coprime (m : ℕ) (n : ℕ)) (hm : Nat.Coprime (m : ℕ) N)
@@ -143,9 +164,9 @@ theorem qExpansion_coeff_mul (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {m
     f.qExpansion_coeff_eq_eigenvalue h₁ m hm, f.qExpansion_coeff_eq_eigenvalue h₁ n hn,
     f.eigenvalue_mul hmn hm hn]
 
-/-- **The prime-power recurrence for a normalised good eigenform, at a good prime**:
-`a_{p^{r+2}} = a_p a_{p^{r+1}} - χ(p) p^{k-1} a_{p^r}` (Diamond–Shurman
-Proposition 5.8.5 (2)). This is the image of `eigenvalue_prime_pow_add_two`; newness is not
+/-- *The prime-power recurrence for a normalised good eigenform, at a good prime*:
+$`a_{p^{r+2}} = a_p a_{p^{r+1}} - \chi(p) p^{k-1} a_{p^r}` (Diamond–Shurman
+Proposition 5.8.5 (2)). This is the image of {name}`eigenvalue_prime_pow_add_two`; newness is not
 used. -/
 theorem qExpansion_coeff_prime_pow_add_two (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1)
     {p : ℕ+} (hp : (p : ℕ).Prime) (hpN : Nat.Coprime (p : ℕ) N) (r : ℕ) :
@@ -161,13 +182,13 @@ theorem qExpansion_coeff_prime_pow_add_two (h₁ : (qExpansion 1 f.toCuspForm).c
     f.qExpansion_coeff_eq_eigenvalue h₁ (p ^ r) (hc r),
     f.qExpansion_coeff_eq_eigenvalue h₁ p hpN, f.eigenvalue_prime_pow_add_two hp hpN r]
 
-/-- **The coefficient recurrence characterises bundled eigen-ness away from the level.** A cusp
-form `f ∈ S_k(N, χ)` underlies an `EigenformAwayFromLevel` exactly when it is nonzero and, at
-every prime `p ∤ N`, its coefficients satisfy
-`a_{pm} = c_p a_m - χ(p) p^{k-1} a_{m/p}` for some scalar `c_p` and every `m`.
+/-- *The coefficient recurrence characterises bundled eigen-ness away from the level.* A cusp form
+$`f \in S_k(N, \chi)` underlies an {name}`EigenformAwayFromLevel` exactly when it is nonzero and, at
+every prime $`p \nmid N`, its coefficients satisfy $`a_{pm} = c_p a_m - \chi(p) p^{k-1} a_{m/p}` for
+some scalar $`c_p` and every $`m`.
 
-The scalar is not required to be named as `a_p` here: that identification needs the separate
-normalisation `a₁ = 1`. -/
+The scalar is not required to be named as $`a_p` here: that identification needs the separate
+normalisation $`a_1 = 1`. -/
 theorem exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul
     {f : CuspForm
     ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ} (hχ : f ∈ cuspFormCharSpace k χ) :
@@ -190,15 +211,15 @@ theorem exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_c
     apply Subtype.ext
     exact (heckeTCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul hp hpN hχ c).2 hc
 
-/-- **Diamond–Shurman's coefficient relations produce a good Hecke eigenform.** Let
-`f ∈ S_k(N, χ)` be nonzero. If its coefficients are multiplicative at coprime indices and
-satisfy the Hecke recurrence along the powers of every good prime, then `f` underlies an
-`EigenformAwayFromLevel`. (Diamond–Shurman state this for normalised `f`, `a₁ = 1`, which
-implies `f ≠ 0`.)
+/-- *Diamond–Shurman's coefficient relations produce a good Hecke eigenform.* Let
+$`f \in S_k(N, \chi)` be nonzero. If its coefficients are multiplicative at coprime indices and
+satisfy the Hecke recurrence along the powers of every good prime, then {lean}`f` underlies an
+{name}`EigenformAwayFromLevel`. (Diamond–Shurman state this for normalised {lean}`f`, $`a_1 = 1`,
+which implies $`f \ne 0`.)
 
-Multiplicativity is needed at all coprime indices, rather than only indices prime to `N`: to prove
-the `T_p` eigen-relation at a good prime, its coefficient recurrence must also hold at indices
-containing prime factors of the level. -/
+Multiplicativity is needed at all coprime indices, rather than only indices prime to {lean}`N`: to
+prove the $`T_p` eigen-relation at a good prime, its coefficient recurrence must also hold at
+indices containing prime factors of the level. -/
 theorem exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two
     {f : CuspForm
     ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ} (hχ : f ∈ cuspFormCharSpace k χ)
@@ -230,13 +251,14 @@ namespace Eigenform
 
 /-! ### The coefficient characterisation of full eigenforms -/
 
-/-- **The coefficient recurrence at every prime characterises full eigen-ness.** A cusp form
-`f ∈ S_k(N, χ)` underlies a full `Eigenform` exactly when it is nonzero and, at every prime `p`,
-its coefficients satisfy `a_{pm} = c_p a_m - χ(p) p^{k-1} a_{m/p}` for some scalar `c_p` and every
-`m`, with the nebentypus extended by zero, so that the last term vanishes for `p ∣ N`.
+/-- *The coefficient recurrence at every prime characterises full eigen-ness.* A cusp form
+$`f \in S_k(N, \chi)` underlies a full {name}`Eigenform` exactly when it is nonzero and, at every
+prime $`p`, its coefficients satisfy $`a_{pm} = c_p a_m - \chi(p) p^{k-1} a_{m/p}` for some scalar
+$`c_p` and every $`m`, with the nebentypus extended by zero, so that the last term vanishes for
+$`p \mid N`.
 
-The scalar is not required to be named as `a_p` here: that identification needs the separate
-normalisation `a₁ = 1`. -/
+The scalar is not required to be named as $`a_p` here: that identification needs the separate
+normalisation $`a_1 = 1`. -/
 theorem exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_coeff_prime_mul
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ}
     (hχ : f ∈ cuspFormCharSpace k χ) :
@@ -258,10 +280,10 @@ theorem exists_toCuspForm_eq_and_χ_eq_iff_ne_zero_and_forall_prime_qExpansion_c
     rw [coe_heckeRingHomCuspCharSpace_heckeTGeneratorGamma0 k χ hp]
     exact (heckeTCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul_ofUnitHom hp hχ c).2 hc
 
-/-- **Diamond–Shurman's coefficient relations at every prime produce a full Hecke eigenform.**
-Let `f ∈ S_k(N, χ)` be nonzero. If its coefficients are multiplicative at coprime indices and
+/-- *Diamond–Shurman's coefficient relations at every prime produce a full Hecke eigenform.*
+Let $`f \in S_k(N, \chi)` be nonzero. If its coefficients are multiplicative at coprime indices and
 satisfy the Hecke recurrence along the powers of every prime, with the nebentypus extended by
-zero to the primes dividing the level, then `f` underlies an `Eigenform`. -/
+zero to the primes dividing the level, then {lean}`f` underlies an {name}`Eigenform`. -/
 theorem exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_two
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ}
     (hχ : f ∈ cuspFormCharSpace k χ) (hf : f ≠ 0)
@@ -283,11 +305,11 @@ theorem exists_toCuspForm_eq_and_χ_eq_of_qExpansion_coeff_mul_of_prime_pow_add_
       (a := fun n ↦ (qExpansion 1 f).coeff n) (L := 1) hp (Nat.coprime_one_right p)
       (fun u v huv _ _ ↦ hmul u v huv) (hpow p hp) m hm (Nat.coprime_one_right m)
 
-/-- **Diamond–Shurman, Proposition 5.8.5, on `S_k(N, χ)`.** A cusp form `f ∈ S_k(N, χ)` with
-`a₁ = 1` underlies a full Hecke eigenform exactly when its coefficients satisfy
-* `a_{mn} = a_m a_n` whenever `m` and `n` are coprime, and
-* `a_{p^{r+2}} = a_p a_{p^{r+1}} - χ(p) p^{k-1} a_{p^r}` for every prime `p` and every `r`,
-  with the nebentypus extended by zero, `χ(p) = 0` for `p ∣ N`. -/
+/-- *Diamond–Shurman, Proposition 5.8.5, on $`S_k(N, \chi)`.* A cusp form $`f \in S_k(N, \chi)` with
+$`a_1 = 1` underlies a full Hecke eigenform exactly when its coefficients satisfy
+* $`a_{mn} = a_m a_n` whenever $`m` and $`n` are coprime, and
+* $`a_{p^{r+2}} = a_p a_{p^{r+1}} - \chi(p) p^{k-1} a_{p^r}` for every prime $`p` and every $`r`,
+  with the nebentypus extended by zero, $`\chi(p) = 0` for $`p \mid N`. -/
 theorem exists_toCuspForm_eq_and_χ_eq_iff_qExpansion_coeff_mul_and_prime_pow_add_two
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {χ : (ZMod N)ˣ →* ℂˣ}
     (hχ : f ∈ cuspFormCharSpace k χ) (h₁ : (qExpansion 1 f).coeff 1 = 1) :
@@ -314,8 +336,8 @@ end Eigenform
 
 namespace Newform
 
-/-- **The coefficients of a newform at its good indices are its eigenvalues**: `a_n(f) = λ_n` at
-every index `n` coprime to the level, by the normalisation `Newform.isNorm`. -/
+/-- *The coefficients of a newform at its good indices are its eigenvalues*: $`a_n(f) = \lambda_n`
+at every index {lean}`n` coprime to the level, by the normalisation {name}`Newform.isNorm`. -/
 theorem qExpansion_coeff_eq_eigenvalue (f : Newform N k) (n : ℕ+) (hn : Nat.Coprime (n : ℕ) N) :
     (qExpansion 1 f.toCuspForm).coeff (n : ℕ) = f.eigenvalue n hn :=
   f.toEigenformAwayFromLevel.qExpansion_coeff_eq_eigenvalue f.isNorm n hn

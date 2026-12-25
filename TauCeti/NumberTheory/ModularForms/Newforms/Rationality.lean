@@ -14,42 +14,46 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Galois.Conjugate
 import TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 import TauCeti.NumberTheory.ModularForms.SturmBound
 import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rationality of a newform from finitely many prime coefficients
 
-Let `f` be a newform of level `N` and weight `k` with trivial nebentypus, and write `μ(N)` for the
-index `[SL(2, ℤ) : Γ₀(N)]`. If the Fourier coefficient `a_q(f)` is an integer at every prime `q`
-with `12 q ≤ k μ(N)`, then every Fourier coefficient of `f` is an integer. In weight two, the case
-used by Kraus, the condition is `q ≤ μ(N) / 6`.
+Let $`f` be a newform of level $`N` and weight $`k` with trivial nebentypus, and write $`\mu(N)` for
+the index $`[\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)]`. If the Fourier coefficient $`a_q(f)`
+is an integer at every prime $`q` with $`12 q \le k \mu(N)`, then every Fourier coefficient of $`f`
+is an integer. In weight two, the case used by Kraus, the condition is $`q \le \mu(N) / 6`.
 
-The proof compares `f` with its Galois conjugates. A trivial-nebentypus newform is a
-`Γ₀(N)`-cusp form, so the Sturm bound on `Γ₀(N)` determines it by its coefficients `a_n`,
-`n ≤ k μ(N) / 12` (`HeckeRing.GL2.Newform.eq_of_forall_prime_qExpansion_coeff_eq`). These are in
-turn determined by the coefficients at the primes in that range: the coefficients of a newform
-form a normalized Hecke eigensequence whose recurrence at a prime `ℓ` has the constant
-`χ(ℓ) ℓ ^ (k - 1)`, the same for all newforms of trivial nebentypus `χ`
-(`TauCeti.IsHeckeEigensequence.apply_eq_of_forall_prime_le`).
-Conjugating `f` by an automorphism `σ` of `ℂ` gives a newform of the same level, weight and
-trivial nebentypus (`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`), whose
-coefficients at the small primes are those of `f` because these are integers; so the conjugate is
-`f`. Each coefficient of `f` is therefore fixed by every automorphism of `ℂ`, hence rational
-(`TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed`), and it is an algebraic integer, hence an
-integer.
+The proof compares $`f` with its Galois conjugates. A trivial-nebentypus newform is a
+$`\Gamma_0(N)`-cusp form, so the Sturm bound on $`\Gamma_0(N)` determines it by its coefficients
+$`a_n`, $`n \le k \mu(N) / 12`
+({forward}`HeckeRing.GL2.Newform.eq_of_forall_prime_qExpansion_coeff_eq`). These are in turn
+determined by the coefficients at the primes in that range: the coefficients of a newform form a
+normalized Hecke eigensequence whose recurrence at a prime $`\mathcal{l}` has the constant
+$`\chi(\mathcal{l}) \mathcal{l}^{k - 1}`, the same for all newforms of trivial nebentypus $`\chi`
+({name}`TauCeti.IsHeckeEigensequence.apply_eq_of_forall_prime_le`). Conjugating $`f` by an
+automorphism $`\sigma` of $`\mathbb{C}` gives a newform of the same level, weight and trivial
+nebentypus ({name}`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`), whose coefficients at
+the small primes are those of $`f` because these are integers; so the conjugate is $`f`. Each
+coefficient of $`f` is therefore fixed by every automorphism of $`\mathbb{C}`, hence rational
+({name}`TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed`), and it is an algebraic integer, hence
+an integer.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.eq_of_forall_prime_qExpansion_coeff_eq`: two trivial-nebentypus
-  newforms of the same level and weight whose coefficients agree at the primes `p` with
-  `12 p ≤ k μ(N)` are equal.
-* `HeckeRing.GL2.Newform.rationality_of_small_prime_coefficients`: a trivial-nebentypus newform
-  whose coefficients at those primes are integers has integral Fourier coefficients.
+* {forward}`HeckeRing.GL2.Newform.eq_of_forall_prime_qExpansion_coeff_eq`: two trivial-nebentypus
+  newforms of the same level and weight whose coefficients agree at the primes $`p` with
+  $`12 p \le k \mu(N)` are equal.
+* {forward}`HeckeRing.GL2.Newform.rationality_of_small_prime_coefficients`: a trivial-nebentypus
+  newform whose coefficients at those primes are integers has integral Fourier coefficients.
 
 ## References
 
-* A. Kraus, *Majorations effectives pour l'équation de Fermat généralisée*, Canad. J. Math. 49
+* A. Kraus, _Majorations effectives pour l'équation de Fermat généralisée_, Canad. J. Math. 49
   (1997), 1139–1161, §3.2, Lemma 1 and its proof, pp. 1144–1145.
-* J. Sturm, *On the congruence of modular forms*, Number theory (New York, 1984–1985), Lecture
+* J. Sturm, _On the congruence of modular forms_, Number theory (New York, 1984–1985), Lecture
   Notes in Math. 1240, Springer, 1987, 275–280.
 -/
 
@@ -61,9 +65,10 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Trivial-nebentypus newforms are determined by their prime coefficients up to the Sturm
-bound.** Two newforms of level `N` and weight `k` with trivial nebentypus whose Fourier
-coefficients agree at every prime `p` with `12 p ≤ k [SL(2, ℤ) : Γ₀(N)]` are equal. -/
+/-- *Trivial-nebentypus newforms are determined by their prime coefficients up to the Sturm bound.*
+Two newforms of level {lean}`N` and weight {lean}`k` with trivial nebentypus whose Fourier
+coefficients agree at every prime $`p` with
+$`12 p \le k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)]` are equal. -/
 theorem eq_of_forall_prime_qExpansion_coeff_eq {f g : Newform N k} (hf : f.χ = 1) (hg : g.χ = 1)
     (h : ∀ p : ℕ, p.Prime → 12 * (p : ℤ) ≤ k * (Gamma0 N).index →
       (qExpansion 1 f.toCuspForm).coeff p = (qExpansion 1 g.toCuspForm).coeff p) :
@@ -90,10 +95,12 @@ theorem eq_of_forall_prime_qExpansion_coeff_eq {f g : Newform N k} (hf : f.χ = 
   rw [hF, hG] at hfg
   exact Newform.ext (CuspForm.ext (congrFun hfg))
 
-/-- **Rationality from finitely many prime coefficients** (Kraus, Lemma 1). Let `f` be a newform
-of level `N` and weight `k` with trivial nebentypus. If its Fourier coefficient `a_q(f)` is an
-integer at every prime `q` with `12 q ≤ k [SL(2, ℤ) : Γ₀(N)]`, then every Fourier coefficient of
-`f` is an integer. In weight two the condition reads `q ≤ [SL(2, ℤ) : Γ₀(N)] / 6`. -/
+/-- *Rationality from finitely many prime coefficients* (Kraus, Lemma 1). Let {lean}`f` be a newform
+of level {lean}`N` and weight {lean}`k` with trivial nebentypus. If its Fourier coefficient
+$`a_q(f)` is an integer at every prime $`q` with
+$`12 q \le k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)]`, then every Fourier coefficient of
+{lean}`f` is an integer. In weight two the condition reads
+$`q \le [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)] / 6`. -/
 theorem rationality_of_small_prime_coefficients (f : Newform N k) (hχ : f.χ = 1)
     (hsmall : ∀ q : ℕ, q.Prime → 12 * (q : ℤ) ≤ k * (Gamma0 N).index →
       ∃ z : ℤ, (qExpansion 1 f.toCuspForm).coeff q = z) (n : ℕ) :

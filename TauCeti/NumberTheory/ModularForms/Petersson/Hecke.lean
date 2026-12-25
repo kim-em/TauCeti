@@ -9,37 +9,42 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Diamond
 public import TauCeti.NumberTheory.ModularForms.Petersson.Trace
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Petersson adjoint of the Hecke operators `Tₙ` at indices prime to the level
+# The Petersson adjoint of the Hecke operators $`T_n` at indices prime to the level
 
-For `n` coprime to `N`, the Hecke operator `Tₙ` on `S_k(Γ₁(N))` has Petersson adjoint
-`⟨n⟩⁻¹ Tₙ`:
+For $`n` coprime to $`N`, the Hecke operator $`T_n` on $`S_k(\Gamma_1(N))` has Petersson adjoint
+$`\langle n\rangle^{-1} T_n`:
 
-```text
+```
 ⟪Tₙ f, g⟫ = ⟪f, ⟨n⟩⁻¹ (Tₙ g)⟫.
 ```
 
-When the second argument has nebentypus `χ`, the inverse diamond acts by the scalar `χ(n)⁻¹`,
-so the formula simplifies to `⟪Tₙ f, g⟫ = ⟪f, χ(n)⁻¹ Tₙ g⟫`. This is the adjoint input for
-the subsequent character-space stability, normality, and simultaneous-diagonalization results.
+When the second argument has nebentypus $`\chi`, the inverse diamond acts by the scalar
+$`\chi(n)^{-1}`, so the formula simplifies to
+$`\langle T_n f, g\rangle = \langle f, \chi(n)^{-1} T_n g\rangle`. This is the adjoint input for the
+subsequent character-space stability, normality, and simultaneous-diagonalization results.
 
-The purely Hecke-theoretic identification of the adjugate double coset, including the
-commutation of `Tₙ` with `⟨n⟩⁻¹`, is in `HeckeSlash/Diamond.lean`. This module only applies the
+The purely Hecke-theoretic identification of the adjugate double coset, including the commutation of
+$`T_n` with $`\langle n\rangle^{-1}`, is in
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Diamond`. This module only applies the
 Petersson trace adjunction and specializes the result to a character space.
 
 ## Main results
 
-* `HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left`: the adjoint formula on
-  `S_k(Γ₁(N))`.
-* `HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left_of_mem_cuspFormCharSpace`: the formula
-  when the second argument has nebentypus `χ`.
+* {forward}`HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left`: the adjoint formula on
+  $`S_k(\Gamma_1(N))`.
+* {forward}`HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left_of_mem_cuspFormCharSpace`: the
+  formula when the second argument has nebentypus $`\chi`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.5.3.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.5.4.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.5.4.
 -/
 
 public section
@@ -55,13 +60,14 @@ namespace HeckeRing.GL2
 
 variable {N n : ℕ} [NeZero N] [NeZero n] (k : ℤ)
 
-/-- **The Petersson adjoint of `Tₙ`** (Diamond–Shurman, Theorem 5.5.3). For `n` coprime to the
-level `N` and cusp forms `f`, `g` on `Γ₁(N)`,
+/-- *The Petersson adjoint of $`T_n`* (Diamond–Shurman, Theorem 5.5.3). For {lean}`n` coprime to the
+level {lean}`N` and cusp forms {lean}`f`, {lean}`g` on $`\Gamma_1(N)`,
 
-`⟪Tₙ f, g⟫ = ⟪f, ⟨n⟩⁻¹ (Tₙ g)⟫`,
+$`\langle T_n f, g\rangle = \langle f, \langle n\rangle^{-1} (T_n g)\rangle`,
 
-for the double-coset operator `Tₙ = heckeTCuspNat k n`, which for `n` coprime to `N` is the
-classical one exactly when `n` is squarefree (see `heckeTNat`). -/
+for the double-coset operator $`T_n = \operatorname{heckeTCuspNat}(k, n)`, which for {lean}`n`
+coprime to {lean}`N` is the classical one exactly when {lean}`n` is squarefree (see
+{name}`heckeTNat`). -/
 theorem peterssonInnerCosets_heckeTCuspNat_left (hn : n.Coprime N)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     CuspForm.peterssonInnerCosets (heckeTCuspNat k n f) g =
@@ -79,8 +85,8 @@ theorem peterssonInnerCosets_heckeTCuspNat_left (hn : n.Coprime N)
     CuspForm.peterssonInnerCosets_trace_translate hdet Iff.rfl,
     trace_translate_adjugate_natDiagGL_eq_diamondOpCusp_heckeTCuspNat k hn]
 
-/-- For `g` of nebentypus `χ`, the adjoint formula simplifies to
-`⟪Tₙ f, g⟫ = ⟪f, χ(n)⁻¹ Tₙ g⟫`. -/
+/-- For {lean}`g` of nebentypus {lean}`χ`, the adjoint formula simplifies to
+$`\langle T_n f, g\rangle = \langle f, \chi(n)^{-1} T_n g\rangle`. -/
 theorem peterssonInnerCosets_heckeTCuspNat_left_of_mem_cuspFormCharSpace
     {χ : (ZMod N)ˣ →* ℂˣ} (hn : n.Coprime N) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)
     {g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hg : g ∈ cuspFormCharSpace k χ) :

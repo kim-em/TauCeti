@@ -12,76 +12,91 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Theta series near the cusps `0` and `a / c`
+# Theta series near the cusps $`0` and $`a / c`
 
-Let `L` be a full lattice in a real inner product space `E` of even dimension `n = 2k`. This file
-computes the leading behaviour of the theta series of `L` and of its translates as the variable
-approaches a rational point of the boundary of `ℍ`.
+Let $`L` be a full lattice in a real inner product space $`E` of even dimension $`n = 2k`. This file
+computes the leading behaviour of the theta series of $`L` and of its translates as the variable
+approaches a rational point of the boundary of $`\mathbb{H}`.
 
-**The cusp `0`.** Let `ε → 0` in `ℍ` in such a way that `im (-1/ε) = im ε / |ε|² → ∞`; this is the
-filter `comap (S • ·) atImInfty`, the preimage of `atImInfty` under the involution
-`S : τ ↦ -1/τ`. The real part of `ε` may vary along the way. Then for every `v : E`,
+*The cusp $`0`.* Let $`\varepsilon \to 0` in $`\mathbb{H}` in such a way that
+$`\operatorname{im}(-1/\varepsilon) = \operatorname{im}(\varepsilon) / |\varepsilon|^2 \to \infty`;
+this is the filter {lean}`Filter.comap (ModularGroup.S • ·) UpperHalfPlane.atImInfty`, the preimage
+of {name}`UpperHalfPlane.atImInfty` under the involution $`S : \tau \mapsto -1/\tau`. The real part
+of $`\varepsilon` may vary along the way. Then for every $`v : E`,
 
-`ε^k θ_{v+L}(ε) → i^k (covol L)⁻¹`.
+$`\varepsilon^k \theta_{v+L}(\varepsilon) \to i^k \operatorname{covol}(L)^{-1}`.
 
-This is the inversion law `ZLattice.thetaCoset_S_smul` read at `τ = -1/ε`: since `ε τ = -1`,
-`ε^k θ_{v+L}(ε) = i^k (covol L)⁻¹ ∑_{m ∈ L^∨} e(⟪v, m⟫) exp (π i ‖m‖² τ)`, and as `im τ → ∞` every
-term of the sum tends to `0`, except the term `1` of `m = 0`.
+This is the inversion law {name}`ZLattice.thetaCoset_S_smul` read at $`\tau = -1/\varepsilon`: since
+$`\varepsilon \tau = -1`,
+$`\varepsilon^k \theta_{v+L}(\varepsilon) = i^k \operatorname{covol}(L)^{-1} \sum_{m \in L^\vee} e(\langle v, m\rangle) \exp(\pi i \|m\|^2 \tau)`,
+and as $`im \tau \to \infty` every term of the sum tends to $`0`, except the term $`1` of $`m = 0`.
 
-**The cusps `a / c`.** Let `L` be even, `a ∈ ℤ` and `c` a positive integer. Splitting `L` into its
-classes `y + cL`, the factor `exp (π i ‖x‖² a / c)` is the same for all `x ∈ y + cL`, namely the
-Gauss summand `e(a ‖y‖² / (2c))` of `ZLattice.gaussTerm`, so
+*The cusps $`a / c`.* Let $`L` be even, $`a \in \mathbb{Z}` and $`c` a positive integer. Splitting
+$`L` into its classes $`y + cL`, the factor $`\exp(\pi i \|x\|^2 a / c)` is the same for all
+$`x \in y + cL`, namely the Gauss summand $`e(a \|y\|^2 / (2c))` of {name}`ZLattice.gaussTerm`, so
 
-`Θ_L(a/c + τ) = ∑_{y ∈ L/cL} e(a ‖y‖² / (2c)) θ_{y+cL}(τ)`.
+$`\Theta_L(a/c + \tau) = \sum_{y \in L/cL} e(a \|y\|^2 / (2c)) \theta_{y+cL}(\tau)`.
 
-More generally, for `γ ∈ L^∨` the factor is `e(a ‖γ + y‖² / (2c))` on the class `γ + y + cL` of the
-coset `γ + L`, and `θ_{γ+L}(a/c + τ)` splits in the same way into the series `θ_{γ+y+cL}(τ)`.
+More generally, for $`\gamma \in L^\vee` the factor is $`e(a \|\gamma + y\|^2 / (2c))` on the class
+$`\gamma + y + cL` of the coset $`\gamma + L`, and $`\theta_{\gamma+L}(a/c + \tau)` splits in the
+same way into the series $`\theta_{\gamma+y+cL}(\tau)`.
 
-Since `covol (cL) = c^{2k} covol L`, the asymptotic at the cusp `0` applied to each lattice coset
-`y + cL` gives `ε^k Θ_L(a/c + ε) → i^k G_L(a, c) / (c^{2k} covol L)`, where `G_L(a, c)` is the
-Gauss sum `ZLattice.gaussSum`. Along the imaginary axis `ε = i t` this reads
+Since $`\operatorname{covol}(cL) = c^{2k} \operatorname{covol}(L)`, the asymptotic at the cusp $`0`
+applied to each lattice coset $`y + cL` gives
+$`\varepsilon^k \Theta_L(a/c + \varepsilon) \to i^k G_L(a, c) / (c^{2k} \operatorname{covol}(L))`,
+where $`G_L(a, c)` is the Gauss sum {name}`ZLattice.gaussSum`. Along the imaginary axis
+$`\varepsilon = i t` this reads
 
-`t^k Θ_L(a/c + i t) → G_L(a, c) / (c^{2k} covol L)` as `t → 0⁺`.
+$`t^k \Theta_L(a/c + i t) \to G_L(a, c) / (c^{2k} \operatorname{covol}(L))` as $`t \to 0^+`.
 
-Both statements hold, with the same proof, for any lattice `M` with `cL ≤ M ≤ L^∨` in place of `L`:
-since `L` is even and `⟪y, ℓ⟫ ∈ ℤ` for `y ∈ M` and `ℓ ∈ L`, the factor `exp (π i ‖x‖² a / c)` is
-constant on `y + cL`, equal to `e(a ‖y‖² / (2c))`. For `M = L^∨` at a cusp `b / a` this gives
+Both statements hold, with the same proof, for any lattice $`M` with $`cL \le M \le L^\vee` in place
+of $`L`: since $`L` is even and $`\langle y, \ell\rangle \in \mathbb{Z}` for $`y \in M` and
+$`\mathcal{l} \in L`, the factor $`\exp(\pi i \|x\|^2 a / c)` is constant on $`y + cL`, equal to
+$`e(a \|y\|^2 / (2c))`. For $`M = L^\vee` at a cusp $`b / a` this gives
 
-`Θ_{L^∨}(b/a + τ) = ∑_{y ∈ L^∨/aL} e(b ‖y‖² / (2a)) θ_{y+aL}(τ)`,
+$`\Theta_{L^\vee}(b/a + \tau) = \sum_{y \in L^\vee/aL} e(b \|y\|^2 / (2a)) \theta_{y+aL}(\tau)`,
 
-and `ε^k Θ_{L^∨}(b/a + ε) → i^k (∑_{y ∈ L^∨/aL} e(b ‖y‖² / (2a))) / (a^{2k} covol L)`.
+and
+$`\varepsilon^k \Theta_{L^\vee}(b/a + \varepsilon) \to i^k \left(\sum_{y \in L^\vee/aL} e(b \|y\|^2 / (2a))\right) / (a^{2k} \operatorname{covol}(L))`.
 
-Comparing the limit at `a/c` with the one obtained from the inversion law at `a/c + i t`, which
-moves the point near the cusp `-c/a` of the dual theta series, is the analytic proof of the
+Comparing the limit at $`a/c` with the one obtained from the inversion law at $`a/c + i t`, which
+moves the point near the cusp $`-c/a` of the dual theta series, is the analytic proof of the
 reciprocity law for the Gauss sums of an even lattice
-(`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`). The statement is additive, not multiplicative:
-`G_L(a, c)` may vanish while `Θ_L(a/c + i t)` does not.
+({name (scope := "TauCeti.NumberTheory.ModularForms.ThetaSeries.Reciprocity")}`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`).
+The statement is additive, not multiplicative: $`G_L(a, c)` may vanish while $`\Theta_L(a/c + i t)`
+does not.
 
 ## Main statements
 
-* `ZLattice.tendsto_pow_mul_thetaCoset_comap_S`, `ZLattice.tendsto_pow_mul_thetaSeries_comap_S`:
-  `ε^k θ_{v+L}(ε) → i^k (covol L)⁻¹` as `ε` tends to the cusp `0`.
-* `ZLattice.IsEven.thetaSeries_vadd_eq_sum_of_le`,
-  `ZLattice.IsEven.tendsto_pow_mul_thetaSeries_vadd_comap_S_of_le`: the splitting of
-  `Θ_M(a/c + τ)` into theta series of translates of `cL`, and the asymptotic of `Θ_M` at the cusp
-  `a / c`, for any lattice `M` with `cL ≤ M ≤ L^∨`.
-* `ZLattice.IsEven.thetaCoset_vadd_eq_sum`, `ZLattice.IsEven.thetaSeries_vadd_eq_sum`: the
-  splitting of `θ_{γ+L}(a/c + τ)`, for `γ ∈ L^∨`, and of `Θ_L(a/c + τ)` into theta series of
-  translates of `cL`, weighted by Gauss summands.
-* `ZLattice.IsEven.tendsto_pow_mul_thetaSeries_vadd_comap_S`,
-  `ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`: the asymptotic of `Θ_L` at the cusp
-  `a / c`.
-* `ZLattice.IsEven.thetaSeries_dual_vadd_eq_sum`,
-  `ZLattice.IsEven.tendsto_pow_mul_thetaSeries_dual_vadd_comap_S`: the splitting of
-  `Θ_{L^∨}(b/a + τ)` into theta series of translates of `aL`, and the asymptotic of `Θ_{L^∨}` at
-  the cusp `b / a`.
+* {forward}`ZLattice.tendsto_pow_mul_thetaCoset_comap_S`,
+  {forward}`ZLattice.tendsto_pow_mul_thetaSeries_comap_S`:
+  $`\varepsilon^k \theta_{v+L}(\varepsilon) \to i^k \operatorname{covol}(L)^{-1}` as $`\varepsilon`
+  tends to the cusp $`0`.
+* {forward}`ZLattice.IsEven.thetaSeries_vadd_eq_sum_of_le`,
+  {forward}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_vadd_comap_S_of_le`: the splitting of
+  $`\Theta_M(a/c + \tau)` into theta series of translates of $`cL`, and the asymptotic of
+  $`\Theta_M` at the cusp $`a / c`, for any lattice $`M` with $`cL \le M \le L^\vee`.
+* {forward}`ZLattice.IsEven.thetaCoset_vadd_eq_sum`,
+  {forward}`ZLattice.IsEven.thetaSeries_vadd_eq_sum`: the splitting of
+  $`\theta_{\gamma+L}(a/c + \tau)`, for $`\gamma \in L^\vee`, and of $`\Theta_L(a/c + \tau)` into
+  theta series of translates of $`cL`, weighted by Gauss summands.
+* {forward}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_vadd_comap_S`,
+  {forward}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`: the asymptotic of $`\Theta_L` at
+  the cusp $`a / c`.
+* {forward}`ZLattice.IsEven.thetaSeries_dual_vadd_eq_sum`,
+  {forward}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_dual_vadd_comap_S`: the splitting of
+  $`\Theta_{L^\vee}(b/a + \tau)` into theta series of translates of $`aL`, and the asymptotic of
+  $`\Theta_{L^\vee}` at the cusp $`b / a`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Springer, 1973, Appendix 4.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Springer, 1973, Appendix 4.
 -/
 
 public section
@@ -96,8 +111,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
   {k : ℕ}
 
-/-- **Theta series of a translate near the cusp `0`**: if `dim E = 2k`, then for `v : E`,
-`ε^k θ_{v+L}(ε) → i^k (covol L)⁻¹` as `ε → 0` with `im (-1/ε) → ∞`. -/
+/-- *Theta series of a translate near the cusp $`0`*: if $`\dim E = 2k`, then for $`v : E`,
+$`\varepsilon^k \theta_{v+L}(\varepsilon) \to i^k \operatorname{covol}(L)^{-1}` as
+$`\varepsilon \to 0` with $`im (-1/\varepsilon) \to \infty`.
+-/
 theorem tendsto_pow_mul_thetaCoset_comap_S (hk : finrank ℝ E = 2 * k) (v : E) :
     Tendsto (fun ε : ℍ ↦ (ε : ℂ) ^ k * thetaCoset L v ε)
       (comap (ModularGroup.S • ·) atImInfty) (𝓝 (I ^ k * (covolume L : ℂ)⁻¹)) := by
@@ -128,8 +145,9 @@ theorem tendsto_pow_mul_thetaCoset_comap_S (hk : finrank ℝ E = 2 * k) (v : E) 
   rw [mul_one] at h
   exact h.congr fun ε ↦ (key ε).symm
 
-/-- **Theta series near the cusp `0`**: if `dim E = 2k`, then `ε^k Θ_L(ε) → i^k (covol L)⁻¹` as
-`ε → 0` with `im (-1/ε) → ∞`. -/
+/-- *Theta series near the cusp $`0`*: if $`\dim E = 2k`, then
+$`\varepsilon^k \Theta_L(\varepsilon) \to i^k \operatorname{covol}(L)^{-1}` as $`\varepsilon \to 0`
+with $`im (-1/\varepsilon) \to \infty`. -/
 theorem tendsto_pow_mul_thetaSeries_comap_S (hk : finrank ℝ E = 2 * k) :
     Tendsto (fun ε : ℍ ↦ (ε : ℂ) ^ k * thetaSeries L ε)
       (comap (ModularGroup.S • ·) atImInfty) (𝓝 (I ^ k * (covolume L : ℂ)⁻¹)) := by
@@ -140,11 +158,12 @@ namespace IsEven
 variable {L}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Splitting the theta series of a dual coset at the cusp `a / c`.** For an even lattice `L`,
-`γ ∈ L^∨`, `a ∈ ℤ` and a positive integer `c`,
-`θ_{γ+L}(a/c + τ) = ∑_{y ∈ L/cL} e(a ‖γ‖² / (2c)) e((a ‖y‖² / 2 + ⟪y, a γ⟫) / c) θ_{γ+y+cL}(τ)`:
-on each class `γ + y + cL` the factor `exp (π i ‖x‖² a / c)` is `e(a ‖γ + y‖² / (2c))`, which is
-`e(a ‖γ‖² / (2c))` times the twisted Gauss summand of `y` at `a γ ∈ L^∨`. -/
+/-- *Splitting the theta series of a dual coset at the cusp $`a / c`.* For an even lattice
+{lean}`L`, $`\gamma \in L^\vee`, $`a \in \mathbb{Z}` and a positive integer {lean}`c`,
+$`\theta_{\gamma+L}(a/c + \tau) = \sum_{y \in L/cL} e(a \|\gamma\|^2 / (2c)) e((a \|y\|^2 / 2 + \langle y, a \gamma\rangle) / c) \theta_{\gamma+y+cL}(\tau)`:
+on each class $`\gamma + y + cL` the factor $`\exp(\pi i \|x\|^2 a / c)` is
+$`e(a \|\gamma + y\|^2 / (2c))`, which is $`e(a \|\gamma\|^2 / (2c))` times the twisted Gauss
+summand of $`y` at $`a \gamma \in L^\vee`. -/
 theorem thetaCoset_vadd_eq_sum (hL : IsEven L) (a : ℤ) (c : ℕ) [NeZero c] (γ : dual L) (τ : ℍ) :
     thetaCoset L γ (((a : ℝ) / c) +ᵥ τ) = ∑ y : L ⧸ ((c : ℝ) • L).submoduleOf L,
       cexp (2 * π * I * ((a * ‖(γ : E)‖ ^ 2 / (2 * c) : ℝ) : ℂ)) * gaussTerm L hL a c (a • γ) y *
@@ -176,11 +195,13 @@ theorem thetaCoset_vadd_eq_sum (hL : IsEven L) (a : ℤ) (c : ℕ) [NeZero c] (�
     ring
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **Splitting a theta series at the cusp `a / c` over an intermediate lattice.** Let `L` be even,
-`a ∈ ℤ`, `c` a natural number and `M` a lattice with `cL ≤ M ≤ L^∨`. If `g` is a function on
-`M / cL` taking the value `e(a ‖v‖² / (2c))` at the class of each `v ∈ M`, then
-`Θ_M(a/c + τ) = ∑_{y ∈ M/cL} g(y) θ_{y+cL}(τ)`: since `⟪M, L⟫ ⊆ ℤ` and `L` is even, the factor
-`exp (π i ‖x‖² a / c)` is constant on each class `y + cL`. -/
+/-- *Splitting a theta series at the cusp $`a / c` over an intermediate lattice.* Let {lean}`L` be
+even, $`a \in \mathbb{Z}`, {lean}`c` a natural number and {lean}`M` a lattice with
+$`cL \le M \le L^\vee`. If {lean}`g` is a function on $`M / cL` taking the value
+$`e(a \|v\|^2 / (2c))` at the class of each $`v \in M`, then
+$`\Theta_M(a/c + \tau) = \sum_{y \in M/cL} g(y) \theta_{y+cL}(\tau)`: since
+$`\langle M, L\rangle \subseteq \mathbb{Z}` and {lean}`L` is even, the factor
+$`\exp(\pi i \|x\|^2 a / c)` is constant on each class $`y + cL`. -/
 theorem thetaSeries_vadd_eq_sum_of_le (hL : IsEven L) {M : Submodule ℤ E} [DiscreteTopology M]
     {c : ℕ} (hcM : (c : ℝ) • L ≤ M) (hM : M ≤ dual L)
     [Fintype (M ⧸ ((c : ℝ) • L).submoduleOf M)] (a : ℤ) {g : M ⧸ ((c : ℝ) • L).submoduleOf M → ℂ}
@@ -213,9 +234,10 @@ theorem thetaSeries_vadd_eq_sum_of_le (hL : IsEven L) {M : Submodule ℤ E} [Dis
     ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Splitting a theta series at the cusp `a / c`.** For an even lattice `L`, `a ∈ ℤ` and a
-positive integer `c`, `Θ_L(a/c + τ) = ∑_{y ∈ L/cL} e(a ‖y‖² / (2c)) θ_{y+cL}(τ)`: on each class
-`y + cL` the factor `exp (π i ‖x‖² a / c)` is the Gauss summand of `y`. -/
+/-- *Splitting a theta series at the cusp $`a / c`.* For an even lattice {lean}`L`,
+$`a \in \mathbb{Z}` and a positive integer {lean}`c`,
+$`\Theta_L(a/c + \tau) = \sum_{y \in L/cL} e(a \|y\|^2 / (2c)) \theta_{y+cL}(\tau)`: on each class
+$`y + cL` the factor $`\exp(\pi i \|x\|^2 a / c)` is the Gauss summand of $`y`. -/
 theorem thetaSeries_vadd_eq_sum (hL : IsEven L) (a : ℤ) (c : ℕ) [NeZero c] (τ : ℍ) :
     thetaSeries L (((a : ℝ) / c) +ᵥ τ) = ∑ y : L ⧸ ((c : ℝ) • L).submoduleOf L,
       gaussTerm L hL a c 0 y * thetaCoset ((c : ℝ) • L) ((Quotient.out y : L) : E) τ :=
@@ -224,10 +246,10 @@ theorem thetaSeries_vadd_eq_sum (hL : IsEven L) (a : ℤ) (c : ℕ) [NeZero c] (
       rw [gaussTerm_mk, ZeroMemClass.coe_zero, inner_zero_right, add_zero, div_div]) τ
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Splitting the theta series of the dual lattice at the cusp `b / a`.** For an even lattice
-`L`, `b ∈ ℤ` and a natural number `a`,
-`Θ_{L^∨}(b/a + τ) = ∑_{y ∈ L^∨/aL} e(b ‖y‖² / (2a)) θ_{y+aL}(τ)`: on each class `y + aL` the factor
-`exp (π i ‖x‖² b / a)` is the dual Gauss summand of `y`. -/
+/-- *Splitting the theta series of the dual lattice at the cusp $`b / a`.* For an even lattice
+{lean}`L`, $`b \in \mathbb{Z}` and a natural number {lean}`a`,
+$`\Theta_{L^\vee}(b/a + \tau) = \sum_{y \in L^\vee/aL} e(b \|y\|^2 / (2a)) \theta_{y+aL}(\tau)`: on
+each class $`y + aL` the factor $`\exp(\pi i \|x\|^2 b / a)` is the dual Gauss summand of $`y`. -/
 theorem thetaSeries_dual_vadd_eq_sum (hL : IsEven L) (b : ℤ) (a : ℕ)
     [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] (τ : ℍ) :
     thetaSeries (dual L) (((b : ℝ) / a) +ᵥ τ) =
@@ -240,11 +262,12 @@ theorem thetaSeries_dual_vadd_eq_sum (hL : IsEven L) (b : ℤ) (a : ℕ)
 variable (hL : IsEven L)
 include hL
 
-/-- **Theta series near the cusp `a / c` over an intermediate lattice**: if `dim E = 2k`, `L` is
-even, `a ∈ ℤ`, `c` is a positive integer, `cL ≤ M ≤ L^∨`, and `g` is a function on `M / cL` taking
-the value `e(a ‖v‖² / (2c))` at the class of each `v ∈ M`, then
-`ε^k Θ_M(a/c + ε) → i^k (∑_{y ∈ M/cL} g(y)) / (c^{2k} covol L)` as `ε → 0` with
-`im (-1/ε) → ∞`. -/
+/-- *Theta series near the cusp $`a / c` over an intermediate lattice*: if $`\dim E = 2k`, {lean}`L`
+is even, $`a \in \mathbb{Z}`, {lean}`c` is a positive integer, $`cL \le M \le L^\vee`, and {lean}`g`
+is a function on $`M / cL` taking the value $`e(a \|v\|^2 / (2c))` at the class of each $`v \in M`,
+then
+$`\varepsilon^k \Theta_M(a/c + \varepsilon) \to i^k \left(\sum_{y \in M/cL} g(y)\right) / (c^{2k} \operatorname{covol}(L))`
+as $`\varepsilon \to 0` with $`im (-1/\varepsilon) \to \infty`. -/
 theorem tendsto_pow_mul_thetaSeries_vadd_comap_S_of_le (hk : finrank ℝ E = 2 * k)
     {M : Submodule ℤ E} {c : ℕ} [NeZero c] (hcM : (c : ℝ) • L ≤ M)
     (hM : M ≤ dual L)
@@ -267,9 +290,11 @@ theorem tendsto_pow_mul_thetaSeries_vadd_comap_S_of_le (hk : finrank ℝ E = 2 *
     push_cast
     field_simp
 
-/-- **Theta series of an even lattice near the cusp `a / c`**: if `dim E = 2k`, then for `a ∈ ℤ`
-and a positive integer `c`, `ε^k Θ_L(a/c + ε) → i^k G_L(a, c) / (c^{2k} covol L)` as `ε → 0` with
-`im (-1/ε) → ∞`, where `G_L(a, c)` is the Gauss sum of `L`. -/
+/-- *Theta series of an even lattice near the cusp $`a / c`*: if $`\dim E = 2k`, then for
+$`a \in \mathbb{Z}` and a positive integer {lean}`c`,
+$`\varepsilon^k \Theta_L(a/c + \varepsilon) \to i^k G_L(a, c) / (c^{2k} \operatorname{covol}(L))` as
+$`\varepsilon \to 0` with $`im (-1/\varepsilon) \to \infty`, where $`G_L(a, c)` is the Gauss sum of
+{lean}`L`. -/
 theorem tendsto_pow_mul_thetaSeries_vadd_comap_S (hk : finrank ℝ E = 2 * k) (a : ℤ) (c : ℕ)
     [NeZero c] :
     Tendsto (fun ε : ℍ ↦ (ε : ℂ) ^ k * thetaSeries L (((a : ℝ) / c) +ᵥ ε))
@@ -280,10 +305,10 @@ theorem tendsto_pow_mul_thetaSeries_vadd_comap_S (hk : finrank ℝ E = 2 * k) (a
     (isIntegral_iff_le_dual.mp hL.isIntegral) a (g := gaussTerm L hL a c 0) fun v ↦ by
       rw [gaussTerm_mk, ZeroMemClass.coe_zero, inner_zero_right, add_zero, div_div]
 
-/-- **The dual theta series of an even lattice near the cusp `b / a`**: if `dim E = 2k`, then for
-`b ∈ ℤ` and a positive integer `a`,
-`ε^k Θ_{L^∨}(b/a + ε) → i^k (∑_{y ∈ L^∨/aL} e(b ‖y‖² / (2a))) / (a^{2k} covol L)` as `ε → 0` with
-`im (-1/ε) → ∞`. -/
+/-- *The dual theta series of an even lattice near the cusp $`b / a`*: if $`\dim E = 2k`, then for
+$`b \in \mathbb{Z}` and a positive integer {lean}`a`,
+$`\varepsilon^k \Theta_{L^\vee}(b/a + \varepsilon) \to i^k \left(\sum_{y \in L^\vee/aL} e(b \|y\|^2 / (2a))\right) / (a^{2k} \operatorname{covol}(L))`
+as $`\varepsilon \to 0` with $`im (-1/\varepsilon) \to \infty`. -/
 theorem tendsto_pow_mul_thetaSeries_dual_vadd_comap_S (hk : finrank ℝ E = 2 * k) (b : ℤ) (a : ℕ)
     [NeZero a] [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] :
     Tendsto (fun ε : ℍ ↦ (ε : ℂ) ^ k * thetaSeries (dual L) (((b : ℝ) / a) +ᵥ ε))
@@ -294,9 +319,10 @@ theorem tendsto_pow_mul_thetaSeries_dual_vadd_comap_S (hk : finrank ℝ E = 2 * 
     ((natCast_smul_le L a).trans (isIntegral_iff_le_dual.mp hL.isIntegral)) le_rfl b
     (dualGaussTerm_mk hL b a)
 
-/-- **Theta series of an even lattice on a vertical line**: if `dim E = 2k`, then for `a ∈ ℤ` and a
-positive integer `c`, `t^k Θ_L(a/c + i t) → G_L(a, c) / (c^{2k} covol L)` as `t → 0⁺`, where
-`G_L(a, c)` is the Gauss sum of `L`. -/
+/-- *Theta series of an even lattice on a vertical line*: if $`\dim E = 2k`, then for
+$`a \in \mathbb{Z}` and a positive integer {lean}`c`,
+$`t^k \Theta_L(a/c + i t) \to G_L(a, c) / (c^{2k} \operatorname{covol}(L))` as $`t \to 0^+`, where
+$`G_L(a, c)` is the Gauss sum of {lean}`L`. -/
 theorem tendsto_pow_mul_thetaSeries_nhdsGT (hk : finrank ℝ E = 2 * k) (a : ℤ) (c : ℕ)
     [NeZero c] :
     Tendsto (fun t : ℝ ↦ (t : ℂ) ^ k * thetaSeries L (ofComplex (a / c + I * t)))

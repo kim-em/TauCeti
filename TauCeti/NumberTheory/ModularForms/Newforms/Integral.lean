@@ -9,13 +9,15 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Decomposition
 import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 import TauCeti.NumberTheory.ModularForms.QExpansion.Scalar
 
+set_option doc.verso true
+
 /-!
 # Integral newform lines
 
-Let `f` be a normalized newform and `R` a subring of the complex numbers containing its
+Let $`f` be a normalized newform and $`R` a subring of the complex numbers containing its
 Fourier coefficients. In the full cusp space of its nebentypus, the common kernel of
-the Hecke operators annihilating `f` cuts out exactly `R ∙ f` among forms with coefficients
-in `R`. It suffices for the operator algebra to contain the good prime operators.
+the Hecke operators annihilating $`f` cuts out exactly $`R \cdot f` among forms with coefficients
+in $`R`. It suffices for the operator algebra to contain the good prime operators.
 
 This common-kernel computation is the q-expansion step in the description of the top
 de Rham filtration in Diamond, Flach and Guo, *Adjoint motives of modular forms and the
@@ -31,17 +33,17 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) {R : Subring ℂ}
 
-/-- If the Fourier coefficients of `f` lie in `R`, then those of `c • f` lie in `R` if and only
-if `c ∈ R`. -/
+/-- If the Fourier coefficients of {lean}`f` lie in {lean}`R`, then those of $`c \cdot f` lie in
+{lean}`R` if and only if $`c \in R`. -/
 theorem forall_qExpansion_coeff_smul_mem_iff
     (hf : ∀ n, (qExpansion 1 f.toCuspForm).coeff n ∈ R) (c : ℂ) :
     (∀ n, (qExpansion 1 (c • f.toCuspForm)).coeff n ∈ R) ↔ c ∈ R := by
   simp only [CuspForm.qExpansion_one_coeff_smul_Gamma1_map]
   exact ⟨fun h ↦ by simpa using h 1, fun hc n ↦ R.mul_mem hc (hf n)⟩
 
-/-- In the nebentypus space, the forms with coefficients in `R` killed by all operators
-in `A` annihilating `f` are precisely the `R`-multiples of `f`. This applies to any
-`R`-algebra of complex-linear operators containing the good prime Hecke operators. -/
+/-- In the nebentypus space, the forms with coefficients in {lean}`R` killed by all operators in
+{lean}`A` annihilating {lean}`f` are precisely the {lean}`R`-multiples of {lean}`f`. This applies to
+any {lean}`R`-algebra of complex-linear operators containing the good prime Hecke operators. -/
 theorem mem_span_iff_mem_charSpace_and_forall_coeff_mem_and_forall_apply_eq_zero
     (hf : ∀ n, (qExpansion 1 f.toCuspForm).coeff n ∈ R)
     (A : Subalgebra R (Module.End ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k)))

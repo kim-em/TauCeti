@@ -9,54 +9,61 @@ public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 public import TauCeti.NumberTheory.ModularForms.GaloisProd
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic properties of the translate package, and the norm decomposition at `∞`
+# Analytic properties of the translate package, and the norm decomposition at $`\infty`
 
-For a modular form `f`, each translate in the package `SlashInvariantForm.quotientFunc` is
-holomorphic, and — when the cusp `∞` is a cusp of `ℋ` of finite relative index — bounded at
-infinity. For `𝒢` of finite relative index in `𝒮ℒ`, the norm of `f` from `𝒢` down to `𝒮ℒ`
-factors at `∞` as the Galois product of the first `Subgroup.integerCuspWidth 𝒢` integer
-translates of `f` times a `1`-periodic remainder analytic at `∞`.
+For a modular form $`f`, each translate in the package {name}`SlashInvariantForm.quotientFunc` is
+holomorphic, and — when the cusp $`\infty` is a cusp of $`\mathcal{H}` of finite relative index —
+bounded at infinity. For $`\mathcal{G}` of finite relative index in $`\mathcal{SL}`, the norm of
+$`f` from $`\mathcal{G}` down to $`\mathcal{SL}` factors at $`\infty` as the Galois product of the
+first {forward_lean (ns := TauCeti.SlashInvariantForm)}`Subgroup.integerCuspWidth 𝒢` integer
+translates of $`f` times a $`1`-periodic remainder analytic at $`\infty`.
 
 ## Main declarations
 
-* `TauCeti.SlashInvariantForm.quotientFunc_eq_zero_iff`: a coset factor of the norm vanishes
-  exactly when the form does.
-* `TauCeti.SlashInvariantForm.mdifferentiable_quotientFunc`.
-* `TauCeti.SlashInvariantForm.isBoundedAtImInfty_quotientFunc`.
-* `TauCeti.ModularForm.normRest`, with `TauCeti.ModularForm.periodic_normRest`,
-  `TauCeti.ModularForm.mdifferentiable_normRest`,
-  `TauCeti.ModularForm.isBoundedAtImInfty_normRest` and
-  `TauCeti.ModularForm.analyticAt_cuspFunction_normRest`.
-* `TauCeti.ModularForm.slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest`, with
-  `TauCeti.ModularForm.norm_apply_eq_galoisProd_mul_normRest` as its modular-form corollary.
-* `TauCeti.ModularForm.normRest_def`: the remainder as a product of coset factors.
-* `TauCeti.ModularForm.normRest_apply_eq_div`: how to compute the remainder off the zeros of
-  the Galois product.
-* `TauCeti.ModularForm.normRest_ne_zero_of_norm_ne_zero`, with
-  `TauCeti.ModularForm.normRest_ne_zero` as its modular-form corollary: the remainder of a
+* {forward}`TauCeti.SlashInvariantForm.quotientFunc_eq_zero_iff`: a coset factor of the norm
+  vanishes exactly when the form does.
+* {forward}`TauCeti.SlashInvariantForm.mdifferentiable_quotientFunc`.
+* {forward}`TauCeti.SlashInvariantForm.isBoundedAtImInfty_quotientFunc`.
+* {forward}`TauCeti.ModularForm.normRest`, with {forward}`TauCeti.ModularForm.periodic_normRest`,
+  {forward}`TauCeti.ModularForm.mdifferentiable_normRest`,
+  {forward}`TauCeti.ModularForm.isBoundedAtImInfty_normRest` and
+  {forward}`TauCeti.ModularForm.analyticAt_cuspFunction_normRest`.
+* {forward}`TauCeti.ModularForm.slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest`, with
+  {forward}`TauCeti.ModularForm.norm_apply_eq_galoisProd_mul_normRest` as its modular-form
+  corollary.
+* {forward}`TauCeti.ModularForm.normRest_def`: the remainder as a product of coset factors.
+* {forward}`TauCeti.ModularForm.normRest_apply_eq_div`: how to compute the remainder off the zeros
+  of the Galois product.
+* {forward}`TauCeti.ModularForm.normRest_ne_zero_of_norm_ne_zero`, with
+  {forward}`TauCeti.ModularForm.normRest_ne_zero` as its modular-form corollary: the remainder of a
   nonzero form is nonzero.
-* `TauCeti.ModularForm.qExpansion_one_norm_order_eq`: the `q`-expansion order of the norm at
-  `∞` splits as the order of `f` plus the order of the remainder.
-* `TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order`: the order of the
-  `q`-expansion of `f` at `∞` is bounded by that of its norm.
-* `TauCeti.ModularForm.qExpansion_one_normRest_ne_zero`: the remainder's `q`-expansion is a
-  nonzero power series.
+* {forward}`TauCeti.ModularForm.qExpansion_one_norm_order_eq`: the $`q`-expansion order of the norm
+  at $`\infty` splits as the order of $`f` plus the order of the remainder.
+* {forward}`TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order`: the order of the
+  $`q`-expansion of $`f` at $`\infty` is bounded by that of its norm.
+* {forward}`TauCeti.ModularForm.qExpansion_one_normRest_ne_zero`: the remainder's $`q`-expansion is
+  a nonzero power series.
 
 The remainder and the decomposition itself are algebraic, so they are stated for
-`SlashInvariantForm.norm` under `SlashInvariantFormClass`; only analyticity at the cusp
-needs `f` to be a modular form.
+{name}`SlashInvariantForm.norm` under {name}`SlashInvariantFormClass`; only analyticity at the cusp
+needs $`f` to be a modular form.
 
 ## References
 
 * [Mathlib PR #39083](https://github.com/leanprover-community/mathlib4/pull/39083) and
   [Mathlib PR #39088](https://github.com/leanprover-community/mathlib4/pull/39088)
   (Chris Birkbeck) — the upstream drafts this file ports onto the current Mathlib pin.
-* [Mathlib PR #39000](https://github.com/leanprover-community/mathlib4/pull/39000)
-  (Chris Birkbeck) — the source of `qExpansion_one_norm_order_eq` and
-  `qExpansion_order_le_qExpansion_norm_order`, whose proofs moved here from the
-  Sturm-bound development.
+* [Mathlib PR #39000](https://github.com/leanprover-community/mathlib4/pull/39000) (Chris Birkbeck)
+  — the source of
+  {forward (full := TauCeti.ModularForm.qExpansion_one_norm_order_eq)}`qExpansion_one_norm_order_eq`
+  and
+  {forward (full := TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order)}`qExpansion_order_le_qExpansion_norm_order`,
+  whose proofs moved here from the Sturm-bound development.
 -/
 
 public noncomputable section
@@ -75,7 +82,7 @@ namespace TauCeti
 namespace SlashInvariantForm
 
 /-- A coset factor of the norm of a form vanishes exactly when the form does: the factor is a slash
-translate of the form, and the slash action of a group element fixes `0` and kills only `0`. -/
+translate of the form, and the slash action of a group element fixes $`0` and kills only $`0`. -/
 @[simp]
 lemma quotientFunc_eq_zero_iff [SlashInvariantFormClass F 𝒢 k] {f : F} (q : 𝒬) :
     _root_.SlashInvariantForm.quotientFunc f q = 0 ↔ (⇑f : ℍ → ℂ) = 0 := by
@@ -86,12 +93,12 @@ lemma quotientFunc_eq_zero_iff [SlashInvariantFormClass F 𝒢 k] {f : F} (q : �
 
 variable [ModularFormClass F 𝒢 k]
 
-/-- Each translate in the package `quotientFunc` of a modular form is holomorphic. -/
+/-- Each translate in the package {name}`quotientFunc` of a modular form is holomorphic. -/
 lemma mdifferentiable_quotientFunc (q : 𝒬) : MDiff (quotientFunc f q) :=
   Quotient.inductionOn q fun r ↦ (ModularForm.translate f r.val⁻¹).holo'
 
-/-- Each translate in the package `quotientFunc` of a modular form is bounded at infinity,
-when `∞` is a cusp of `ℋ` and the relative index is finite. -/
+/-- Each translate in the package {name}`quotientFunc` of a modular form is bounded at infinity,
+when $`\infty` is a cusp of {lean}`ℋ` and the relative index is finite. -/
 lemma isBoundedAtImInfty_quotientFunc [𝒢.IsFiniteRelIndex ℋ] [Fact (IsCusp OnePoint.infty ℋ)]
     (q : 𝒬) : IsBoundedAtImInfty (quotientFunc f q) :=
   Quotient.inductionOn q fun ⟨_, hr⟩ ↦ OnePoint.isBoundedAt_infty_iff.mp <|
@@ -118,12 +125,12 @@ section Algebraic
 variable [SlashInvariantFormClass F 𝒢 k]
 
 variable (𝒢) in
-/-- The coset of `T ^ j` in `𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ)`. -/
+/-- The coset of $`T^j` in $`\mathcal{SL} / (\mathcal{G} \sqcap \mathcal{SL})`. -/
 private def tPowCoset (j : ℕ) : 𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ) :=
   ⟦(mapGL ℝ).rangeRestrict ((ModularGroup.T : SL(2, ℤ))^j)⟧
 
 variable (𝒢) in
-/-- The cosets of `T ^ j` for `j < integerCuspWidth 𝒢`, as a finset. -/
+/-- The cosets of $`T^j` for $`j < \operatorname{integerCuspWidth}(\mathcal{G})`, as a finset. -/
 private def tPowCosets [DecidableEq (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ))] :
     Finset (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) :=
   Finset.univ.image fun j : Fin (Subgroup.integerCuspWidth 𝒢) ↦ tPowCoset 𝒢 j
@@ -217,13 +224,14 @@ private lemma prod_tPowCosets_quotientFunc [DecidableEq (𝒮ℒ ⧸ (𝒢.subgr
     Finset.prod_congr rfl fun j _ ↦ quotientFunc_T_pow_apply f j τ,
     Fin.prod_univ_eq_prod_range (fun n ↦ (f : ℍ → ℂ) (ofComplex ((τ : ℂ) - n))) _]
 
-/-- The remainder factor of the norm at the cusp `∞`: the product of the coset factors
-outside the `T`-power cosets, so that the norm is the Galois product of the integer
-translates of `f` times this factor.
+/-- The remainder factor of the norm at the cusp $`\infty`: the product of the coset factors
+outside the $`T`-power cosets, so that the norm is the Galois product of the integer
+translates of {lean}`f` times this factor.
 
-Under `SlashInvariantFormClass` alone it is `1`-periodic (`periodic_normRest`) and is
-characterised by `slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest`. Analyticity is the
-one property that needs `f` to be a modular form: see `analyticAt_cuspFunction_normRest`. -/
+Under {name}`SlashInvariantFormClass` alone it is $`1`-periodic ({forward}`periodic_normRest`) and
+is characterised by {forward}`slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest`. Analyticity
+is the one property that needs {lean}`f` to be a modular form: see
+{forward}`analyticAt_cuspFunction_normRest`. -/
 public noncomputable def normRest : ℍ → ℂ := by
   classical
   let _ : Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) := Fintype.ofFinite _
@@ -232,7 +240,7 @@ public noncomputable def normRest : ℍ → ℂ := by
 -- The working form, stated against the private `tPowCosets`. `normRest_def` below is the
 -- same product with the index set written out, and is the public one; `tPowCoset` and
 -- `tPowCosets` stay private, bridged by `tPowCosets_eq_image`.
-/-- `normRest` as the product over the cosets that are not represented by a power of `T`,
+/-- {name}`normRest` as the product over the cosets that are not represented by a power of $`T`,
 for any choice of the finiteness and decidability instances on the coset space. -/
 @[simp]
 private lemma normRest_eq_prod_tPowCosets [Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ))]
@@ -248,9 +256,10 @@ private lemma tPowCosets_eq_image [DecidableEq (𝒮ℒ ⧸ (𝒢.subgroupOf �
         𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) :=
   rfl
 
-/-- **The remainder as a product.** `normRest f` is the product of the coset factors
-`quotientFunc f q` over those `q` that are not the class of a power of `T` below the integer
-cusp width, for any choice of the finiteness and decidability instances on the coset space. -/
+/-- *The remainder as a product.* {lean}`normRest f` is the product of the coset factors
+$`\operatorname{quotientFunc}(f, q)` over those $`q` that are not the class of a power of $`T` below
+the integer cusp width, for any choice of the finiteness and decidability instances on the coset
+space. -/
 public lemma normRest_def [Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ))]
     [DecidableEq (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ))] :
     normRest f = ∏ q ∈ Finset.univ.filter (· ∉ Finset.univ.image
@@ -261,7 +270,7 @@ public lemma normRest_def [Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ))]
   rw [normRest_eq_prod_tPowCosets, tPowCosets_eq_image]
   congr!
 
-/-- `normRest` is `1`-periodic. -/
+/-- {name}`normRest` is $`1`-periodic. -/
 public lemma periodic_normRest : Function.Periodic (normRest f ∘ ofComplex) 1 := by
   classical
   let _ : Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) := Fintype.ofFinite _
@@ -269,12 +278,12 @@ public lemma periodic_normRest : Function.Periodic (normRest f ∘ ofComplex) 1 
   rw [normRest_eq_prod_tPowCosets, Finset.prod_apply, Finset.prod_apply]
   exact prod_quotientFunc_one_vadd f τ
 
-/-- **Decomposition of the norm at the cusp**, with the remainder factor named: the norm is
-the Galois product of the first `Subgroup.integerCuspWidth 𝒢` integer translates of `f`
-times `normRest f`.
+/-- *Decomposition of the norm at the cusp*, with the remainder factor named: the norm is
+the Galois product of the first {lean}`Subgroup.integerCuspWidth 𝒢` integer translates of {lean}`f`
+times {lean}`normRest f`.
 
-Stated for `SlashInvariantForm.norm`: the decomposition is algebraic, so it needs only slash
-invariance. `norm_apply_eq_galoisProd_mul_normRest` is the modular-form corollary. -/
+Stated for {name}`SlashInvariantForm.norm`: the decomposition is algebraic, so it needs only slash
+invariance. {forward}`norm_apply_eq_galoisProd_mul_normRest` is the modular-form corollary. -/
 public lemma slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest (τ : ℍ) :
     _root_.SlashInvariantForm.norm 𝒮ℒ f τ =
       galoisProd (Subgroup.integerCuspWidth 𝒢) (f : ℍ → ℂ) τ * normRest f τ := by
@@ -285,8 +294,8 @@ public lemma slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest (τ : ℍ)
     Finset.filter_univ_mem, prod_tPowCosets_quotientFunc f τ, normRest_eq_prod_tPowCosets,
     Finset.prod_apply]
 
-/-- Off the zeros of the Galois product, `normRest` **is** the quotient of the norm by that
-product: together with the decomposition, this says how to compute `normRest` at a point with
+/-- Off the zeros of the Galois product, {name}`normRest` *is* the quotient of the norm by that
+product: together with the decomposition, this says how to compute {name}`normRest` at a point with
 no reference to the coset indexing used to define it.
 
 Nothing is claimed here about the size of the excluded set — slash invariance alone gives no
@@ -300,9 +309,11 @@ public lemma normRest_apply_eq_div {τ : ℍ}
 /-- If the norm does not vanish identically then neither does its remainder factor: the
 remainder is a factor of the norm, so a vanishing remainder would kill the whole product.
 
-This is the algebraic content; `normRest_ne_zero` is the modular-form corollary. Order
-arguments over `normRest` need one of the two, since `orderOfVanishingAt_prod` and the rest
-of the vanishing-order API are stated only for factors that are not identically zero. -/
+This is the algebraic content; {forward}`normRest_ne_zero` is the modular-form corollary. Order
+arguments over {name}`normRest` need one of the two, since
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.OfVanishing")}`TauCeti.ModularForm.orderOfVanishingAt_prod`
+and the rest of the vanishing-order API are stated only for factors that are not identically zero.
+-/
 public lemma normRest_ne_zero_of_norm_ne_zero
     (hf : (⇑(_root_.SlashInvariantForm.norm 𝒮ℒ f) : ℍ → ℂ) ≠ 0) : normRest f ≠ 0 := by
   refine right_ne_zero_of_mul (a := galoisProd (Subgroup.integerCuspWidth 𝒢) (⇑f)) ?_
@@ -315,36 +326,37 @@ end Algebraic
 
 /-! ### The analytic layer
 
-Holomorphy and boundedness of the translates need `f` to be a modular form. -/
+Holomorphy and boundedness of the translates need $`f` to be a modular form. -/
 
 section Analytic
 
 variable [ModularFormClass F 𝒢 k]
 
-/-- `normRest` is holomorphic: it is a product of coset factors, each of which is. -/
+/-- {name}`normRest` is holomorphic: it is a product of coset factors, each of which is. -/
 public lemma mdifferentiable_normRest : MDiff (normRest f) := by
   classical
   let _ : Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) := Fintype.ofFinite _
   exact normRest_eq_prod_tPowCosets f ▸ MDifferentiable.prod fun q _ ↦
     SlashInvariantForm.mdifferentiable_quotientFunc f q
 
-/-- `normRest` is bounded at `∞`: it is a product of coset factors, each of which is. -/
+/-- {name}`normRest` is bounded at $`\infty`: it is a product of coset factors, each of which is. -/
 public lemma isBoundedAtImInfty_normRest : IsBoundedAtImInfty (normRest f) := by
   classical
   let _ : Fintype (𝒮ℒ ⧸ (𝒢.subgroupOf 𝒮ℒ)) := Fintype.ofFinite _
   exact normRest_eq_prod_tPowCosets f ▸ Filter.BoundedAtFilter.prod _ fun q _ ↦
     SlashInvariantForm.isBoundedAtImInfty_quotientFunc f q
 
-/-- The cusp function of `normRest` is analytic at `0`. -/
+/-- The cusp function of {name}`normRest` is analytic at $`0`. -/
 public lemma analyticAt_cuspFunction_normRest :
     AnalyticAt ℂ (cuspFunction 1 (normRest f)) 0 :=
   analyticAt_cuspFunction_zero one_pos (periodic_normRest f)
     (mdifferentiable_normRest f) (isBoundedAtImInfty_normRest f)
 
-/-- **Decomposition of the norm at the cusp** for a modular form: the norm of `f` from `𝒢`
-down to `𝒮ℒ` is the Galois product of the first `Subgroup.integerCuspWidth 𝒢` integer
-translates of `f` times `normRest f`. This is the form to rewrite with when `f` is a modular
-form; `slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest` is the general statement. -/
+/-- *Decomposition of the norm at the cusp* for a modular form: the norm of {lean}`f` from {lean}`𝒢`
+down to {lean}`𝒮ℒ` is the Galois product of the first {lean}`Subgroup.integerCuspWidth 𝒢` integer
+translates of {lean}`f` times {lean}`normRest f`. This is the form to rewrite with when {lean}`f` is
+a modular form; {name}`slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest` is the general
+statement. -/
 public lemma norm_apply_eq_galoisProd_mul_normRest (τ : ℍ) :
     _root_.ModularForm.norm 𝒮ℒ f τ =
       galoisProd (Subgroup.integerCuspWidth 𝒢) (f : ℍ → ℂ) τ * normRest f τ := by
@@ -355,8 +367,8 @@ public lemma norm_apply_eq_galoisProd_mul_normRest (τ : ℍ) :
     rw [_root_.ModularForm.coe_norm, _root_.SlashInvariantForm.coe_norm]
   rw [hcoe, slashInvariantForm_norm_apply_eq_galoisProd_mul_normRest]
 
-/-- The remainder factor of a nonzero modular form is itself nonzero: the modular-form
-corollary of `normRest_ne_zero_of_norm_ne_zero`, discharged by `ModularForm.norm_ne_zero`. -/
+/-- The remainder factor of a nonzero modular form is itself nonzero: the modular-form corollary of
+{name}`normRest_ne_zero_of_norm_ne_zero`, discharged by {name}`ModularForm.norm_ne_zero`. -/
 public lemma normRest_ne_zero (hf : (⇑f : ℍ → ℂ) ≠ 0) : normRest f ≠ 0 := by
   refine normRest_ne_zero_of_norm_ne_zero f ?_
   -- The two norms share an underlying function but not a spelling; both `coe_norm` lemmas
@@ -364,16 +376,16 @@ public lemma normRest_ne_zero (hf : (⇑f : ℍ → ℂ) ≠ 0) : normRest f ≠
   have h : (⇑(_root_.ModularForm.norm 𝒮ℒ f) : ℍ → ℂ) ≠ 0 := fun hz =>
     _root_.ModularForm.norm_ne_zero 𝒮ℒ hf (DFunLike.coe_injective (by simpa using hz))
   rwa [_root_.ModularForm.coe_norm, ← _root_.SlashInvariantForm.coe_norm] at h
-/-- The `q`-expansion order of the norm at the cusp `∞` splits as the order of `f` at width
-`Subgroup.integerCuspWidth 𝒢` plus the order of the remainder factor `normRest f`.
+/-- The $`q`-expansion order of the norm at the cusp $`\infty` splits as the order of {lean}`f` at
+width {lean}`Subgroup.integerCuspWidth 𝒢` plus the order of the remainder factor {lean}`normRest f`.
 
-No discreteness hypothesis is needed here. Discreteness is what converts `𝒢.strictWidthInfty`
-into `Subgroup.integerCuspWidth 𝒢` — see
-`Subgroup.exists_pos_nat_integerCuspWidth_eq_mul_strictWidthInfty` — and that conversion
-belongs to the order comparison `qExpansion_order_le_qExpansion_norm_order` derived from this
-identity, not to the identity itself.
+No discreteness hypothesis is needed here. Discreteness is what converts {lean}`𝒢.strictWidthInfty`
+into {lean}`Subgroup.integerCuspWidth 𝒢` — see
+{name}`Subgroup.exists_pos_nat_integerCuspWidth_eq_mul_strictWidthInfty` — and that conversion
+belongs to the order comparison {forward}`qExpansion_order_le_qExpansion_norm_order` derived from
+this identity, not to the identity itself.
 
-Not `@[simp]`: `ModularForm.coe_norm` is itself an unconditional simp lemma, so the
+Not {attr}`@[simp]`: {name}`ModularForm.coe_norm` is itself an unconditional simp lemma, so the
 left-hand side is not in simp normal form — it simplifies on to the raw coset product. -/
 public lemma qExpansion_one_norm_order_eq :
     (qExpansion 1 (_root_.ModularForm.norm 𝒮ℒ f)).order =
@@ -399,9 +411,9 @@ public lemma qExpansion_one_norm_order_eq :
   rw [h_qexp, PowerSeries.order_mul,
     qExpansion_one_galoisProd_order_eq hn_pos hf_n_per hf_bdd (ModularFormClass.holo f)]
 
-/-- The order of the `q`-expansion of `f` at the cusp `∞` (width `𝒢.strictWidthInfty`) is at
-most the order of the `q`-expansion of its norm down to `𝒮ℒ` at `∞`: enough vanishing of `f`
-at `∞` propagates to the norm. -/
+/-- The order of the $`q`-expansion of {lean}`f` at the cusp $`\infty` (width
+{lean}`𝒢.strictWidthInfty`) is at most the order of the $`q`-expansion of its norm down to
+{lean}`𝒮ℒ` at $`\infty`: enough vanishing of {lean}`f` at $`\infty` propagates to the norm. -/
 public lemma qExpansion_order_le_qExpansion_norm_order [DiscreteTopology 𝒢.strictPeriods] :
     (qExpansion 𝒢.strictWidthInfty f).order ≤
       (qExpansion 1 (_root_.ModularForm.norm 𝒮ℒ f)).order := by
@@ -418,9 +430,10 @@ public lemma qExpansion_order_le_qExpansion_norm_order [DiscreteTopology 𝒢.st
       (ModularFormClass.bdd_at_cusps f
         Subgroup.isCusp_infty_of_finiteRelIndex)) (ModularFormClass.holo f)
 
-/-- The `q`-expansion of `normRest f` is a nonzero power series whenever `f` is nonzero.
+/-- The $`q`-expansion of {lean}`normRest f` is a nonzero power series whenever {lean}`f` is
+nonzero.
 
-This is what makes the order at `∞` of `normRest f` finite, so that it can appear as a
+This is what makes the order at $`\infty` of {lean}`normRest f` finite, so that it can appear as a
 summand in a cusp-order count. -/
 public lemma qExpansion_one_normRest_ne_zero (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     qExpansion 1 (normRest f) ≠ 0 :=

@@ -9,58 +9,65 @@ public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 public import TauCeti.NumberTheory.ModularForms.LevelOne.Invariant
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.RingTheory.HahnSeries.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weakly holomorphic level-one modular functions are polynomials in `j`
+# Weakly holomorphic level-one modular functions are polynomials in $`j`
 
-A *weakly holomorphic modular function* of level one is a holomorphic function `f` on the upper
-half-plane, invariant under `SL₂(ℤ)`, that is meromorphic at `i∞`: its cusp function, the function
-of `q = e^{2πiτ}` attached to `f`, is meromorphic at `q = 0`, so `f` has a Laurent `q`-expansion
-`∑ₙ aₙ qⁿ` with finitely many negative powers of `q`. This file proves that these functions are
-exactly the polynomials in the modular invariant `j`, and that the polynomial has coefficients in
-a subring as soon as the *principal part and constant term* `aₙ`, `n ≤ 0`, of `f` do.
+A _weakly holomorphic modular function_ of level one is a holomorphic function $`f` on the upper
+half-plane, invariant under $`\operatorname{SL}_2(\mathbb{Z})`, that is meromorphic at $`i\infty`:
+its cusp function, the function of $`q = e^{2\pi i\tau}` attached to $`f`, is meromorphic at
+$`q = 0`, so $`f` has a Laurent $`q`-expansion $`\sum_n a_n q^n` with finitely many negative powers
+of $`q`. This file proves that these functions are exactly the polynomials in the modular invariant
+$`j`, and that the polynomial has coefficients in a subring as soon as the _principal part and
+constant term_ $`a_n`, $`n \le 0`, of $`f` do.
 
-More precisely, for a commutative ring `R` with `Algebra R ℂ`, a holomorphic `SL₂(ℤ)`-invariant
-function `f` meromorphic at `i∞` whose coefficients `aₙ`, `n ≤ 0`, lie in the image of `R` is
-`P(j)` for a polynomial `P` over `R`, of degree at most the order of the pole of `f` at `i∞`.
-Conversely every `P(j)` is such a function, and all of its Laurent `q`-coefficients lie in the
-image of `R`, because the Laurent `q`-expansion of `j = q⁻¹ + 744 + 196884 q + ⋯` has integer
-coefficients. When `R → ℂ` is injective the polynomial is unique, since `j` takes infinitely many
-values (`TauCeti.ModularForm.infinite_range_j`). In particular, the Laurent `q`-expansion of a
-weakly holomorphic modular function is integral as soon as its principal part and constant term
-are: this is the integral `q`-expansion principle in level one. It is the form in which symmetric
-functions of the values of `j` along finite orbits, such as the coefficients of modular
-polynomials, are recognised as integral polynomials in `j`.
+More precisely, for a commutative ring $`R` with $`\operatorname{Algebra}(R, \mathbb{C})`, a
+holomorphic $`\operatorname{SL}_2(\mathbb{Z})`-invariant function $`f` meromorphic at $`i\infty`
+whose coefficients $`a_n`, $`n \le 0`, lie in the image of $`R` is $`P(j)` for a polynomial $`P`
+over $`R`, of degree at most the order of the pole of $`f` at $`i\infty`. Conversely every $`P(j)`
+is such a function, and all of its Laurent $`q`-coefficients lie in the image of $`R`, because the
+Laurent $`q`-expansion of $`j = q^{-1} + 744 + 196884 q + \cdots` has integer coefficients. When
+$`R \to \mathbb{C}` is injective the polynomial is unique, since $`j` takes infinitely many values
+({name}`TauCeti.ModularForm.infinite_range_j`). In particular, the Laurent $`q`-expansion of a
+weakly holomorphic modular function is integral as soon as its principal part and constant term are:
+this is the integral $`q`-expansion principle in level one. It is the form in which symmetric
+functions of the values of $`j` along finite orbits, such as the coefficients of modular
+polynomials, are recognised as integral polynomials in $`j`.
 
-The proof is by induction on the order `N` of the pole at `i∞`. If `N = 0` the cusp function is
-analytic at `0`, so `f` has a limit at `i∞` and is constant
-(`TauCeti.ModularForm.levelOne_eq_of_tendsto_atImInfty`). Otherwise, with `c = a_{-N}` the leading
-coefficient of `f`, the function `f - c jᴺ` is again a weakly holomorphic modular function, with a
-pole of order less than `N`, because `jᴺ` has Laurent expansion `q⁻ᴺ + ⋯`; its principal part and
-constant term stay in the image of `R` because those of `jᴺ` are integers.
+The proof is by induction on the order $`N` of the pole at $`i\infty`. If $`N = 0` the cusp function
+is analytic at $`0`, so $`f` has a limit at $`i\infty` and is constant
+({name}`TauCeti.ModularForm.levelOne_eq_of_tendsto_atImInfty`). Otherwise, with $`c = a_{-N}` the
+leading coefficient of $`f`, the function $`f - c j^N` is again a weakly holomorphic modular
+function, with a pole of order less than $`N`, because $`j^N` has Laurent expansion
+$`q^{-N} + \cdots`; its principal part and constant term stay in the image of $`R` because those of
+$`j^N` are integers.
 
 ## Main results
 
-* `Polynomial.laurentQExpansion_aeval_j`: the Laurent `q`-expansion of `P(j)` is `P`
-  evaluated at the Laurent `q`-expansion of `j`.
-* `Polynomial.laurentQExpansion_aeval_j_coeff_mem`: the Laurent `q`-coefficients of
-  `P(j)` lie in the image of `R`.
-* `TauCeti.ModularForm.exists_natDegree_le_and_aeval_j_eq`: a weakly holomorphic modular function
-  with a pole of order at most `N` at `i∞` and principal part and constant term in the image of
-  `R` is `P(j)` for some `P ∈ R[X]` of degree at most `N`.
-* `TauCeti.ModularForm.exists_aeval_j_eq_iff`: a function on the upper half-plane is a polynomial
-  in `j` over `R` exactly when it is a weakly holomorphic modular function whose principal part
-  and constant term lie in the image of `R`.
-* `TauCeti.ModularForm.laurentQExpansion_coeff_mem_of_coeff_mem`: the integral `q`-expansion
-  principle.
-* `TauCeti.ModularForm.aeval_j_injective`: the polynomial is unique when `R → ℂ` is injective.
+* {forward}`Polynomial.laurentQExpansion_aeval_j`: the Laurent $`q`-expansion of $`P(j)` is $`P`
+  evaluated at the Laurent $`q`-expansion of $`j`.
+* {forward}`Polynomial.laurentQExpansion_aeval_j_coeff_mem`: the Laurent $`q`-coefficients of
+  $`P(j)` lie in the image of $`R`.
+* {forward}`TauCeti.ModularForm.exists_natDegree_le_and_aeval_j_eq`: a weakly holomorphic modular
+  function with a pole of order at most $`N` at $`i\infty` and principal part and constant term in
+  the image of $`R` is $`P(j)` for some $`P \in R[X]` of degree at most $`N`.
+* {forward}`TauCeti.ModularForm.exists_aeval_j_eq_iff`: a function on the upper half-plane is a
+  polynomial in $`j` over $`R` exactly when it is a weakly holomorphic modular function whose
+  principal part and constant term lie in the image of $`R`.
+* {forward}`TauCeti.ModularForm.laurentQExpansion_coeff_mem_of_coeff_mem`: the integral
+  $`q`-expansion principle.
+* {forward}`TauCeti.ModularForm.aeval_j_injective`: the polynomial is unique when
+  $`R \to \mathbb{C}` is injective.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973,
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer, 1973,
   §VII.3.3 (the modular invariant and the modular functions of weight zero).
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §11.A (holomorphic modular
-  functions as polynomials in `j`) and §11.C (the integral version, for the modular equation).
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §11.A (holomorphic modular
+  functions as polynomials in $`j`) and §11.C (the integral version, for the modular equation).
 -/
 
 public section
@@ -84,7 +91,7 @@ private theorem aeval_j_monomial (n : ℕ) (a : R) :
   ext τ
   simp [aeval_monomial]
 
-/-- The Laurent `q`-coefficients of the powers of `j` are integers. -/
+/-- The Laurent $`q`-coefficients of the powers of {name}`j` are integers. -/
 private theorem exists_laurentQExpansion_j_pow_coeff_eq_intCast (k : ℕ) (n : ℤ) :
     ∃ m : ℤ, (UpperHalfPlane.laurentQExpansion 1 j ^ k).coeff n = m := by
   obtain ⟨m, hm⟩ := HahnSeries.mem_map_rangeS.mp
@@ -93,17 +100,17 @@ private theorem exists_laurentQExpansion_j_pow_coeff_eq_intCast (k : ℕ) (n : �
 
 end TauCeti.ModularForm
 
-/-! ### Polynomials in `j` -/
+/-! ### Polynomials in $`j` -/
 
 namespace Polynomial
 
 open TauCeti TauCeti.ModularForm
 
-/-- A polynomial in `j` is holomorphic on the upper half-plane. -/
+/-- A polynomial in {name}`j` is holomorphic on the upper half-plane. -/
 theorem mdifferentiable_aeval_j (P : R[X]) : MDiff fun τ : ℍ ↦ aeval (j τ) P :=
   P.differentiable_aeval.mdifferentiable.comp j_mdifferentiable
 
-/-- The cusp function of a polynomial in `j` is meromorphic at `q = 0`. -/
+/-- The cusp function of a polynomial in {name}`j` is meromorphic at $`q = 0`. -/
 theorem meromorphicAt_cuspFunction_aeval_j (P : R[X]) :
     MeromorphicAt (cuspFunction 1 fun τ : ℍ ↦ aeval (j τ) P) 0 := by
   induction P using Polynomial.induction_on' with
@@ -116,8 +123,8 @@ theorem meromorphicAt_cuspFunction_aeval_j (P : R[X]) :
       (UpperHalfPlane.meromorphicAt_cuspFunction_const _)
       (UpperHalfPlane.meromorphicAt_cuspFunction_pow meromorphicAt_cuspFunction_j n)
 
-/-- **The Laurent `q`-expansion of a polynomial in `j`** is the polynomial evaluated at the
-Laurent `q`-expansion of `j`, its coefficients being mapped to constant Laurent series. -/
+/-- *The Laurent $`q`-expansion of a polynomial in {name}`j`* is the polynomial evaluated at the
+Laurent $`q`-expansion of {name}`j`, its coefficients being mapped to constant Laurent series. -/
 theorem laurentQExpansion_aeval_j (P : R[X]) :
     UpperHalfPlane.laurentQExpansion 1 (fun τ ↦ aeval (j τ) P) =
       eval₂ (HahnSeries.C.comp (algebraMap R ℂ)) (UpperHalfPlane.laurentQExpansion 1 j) P := by
@@ -133,8 +140,8 @@ theorem laurentQExpansion_aeval_j (P : R[X]) :
       UpperHalfPlane.laurentQExpansion_pow meromorphicAt_cuspFunction_j]
     simp [UpperHalfPlane.laurentQExpansion_const]
 
-/-- **The Laurent `q`-coefficients of a polynomial in `j` over `R` lie in the image of `R`**, as
-those of `j` are integers. -/
+/-- *The Laurent $`q`-coefficients of a polynomial in {name}`j` over {lean}`R` lie in the image of
+{lean}`R`*, as those of {name}`j` are integers. -/
 theorem laurentQExpansion_aeval_j_coeff_mem (P : R[X]) (n : ℤ) :
     (UpperHalfPlane.laurentQExpansion 1 (fun τ ↦ aeval (j τ) P)).coeff n ∈
       (algebraMap R ℂ).range := by
@@ -152,9 +159,10 @@ end Polynomial
 
 namespace TauCeti.ModularForm
 
-/-! ### The leading term of `jᴺ` -/
+/-! ### The leading term of $`j^N` -/
 
-/-- The Laurent `q`-expansion of `jᴺ` is `q⁻ᴺ` times a power series with constant term `1`. -/
+/-- The Laurent $`q`-expansion of $`j^N` is $`q^{-N}` times a power series with constant term $`1`.
+-/
 private theorem laurentQExpansion_j_pow_coeff (N : ℕ) (n : ℤ) :
     (UpperHalfPlane.laurentQExpansion 1 j ^ N).coeff n =
       if n + N < 0 then 0
@@ -162,12 +170,12 @@ private theorem laurentQExpansion_j_pow_coeff (N : ℕ) (n : ℤ) :
   simp [laurentQExpansion_j, mul_pow, HahnSeries.single_pow, HahnSeries.coeff_single_mul,
     ← map_pow, PowerSeries.coeff_coe, sub_eq_add_neg]
 
-/-- The Laurent `q`-expansion of `jᴺ` vanishes below `q⁻ᴺ`. -/
+/-- The Laurent $`q`-expansion of $`j^N` vanishes below $`q^{-N}`. -/
 private theorem laurentQExpansion_j_pow_coeff_of_lt (N : ℕ) {n : ℤ} (hn : n < -N) :
     (UpperHalfPlane.laurentQExpansion 1 j ^ N).coeff n = 0 := by
   simp [laurentQExpansion_j_pow_coeff, show n + N < 0 by omega]
 
-/-- The leading Laurent `q`-coefficient of `jᴺ` is `1`, the coefficient of `q⁻ᴺ`. -/
+/-- The leading Laurent $`q`-coefficient of $`j^N` is $`1`, the coefficient of $`q^{-N}`. -/
 private theorem laurentQExpansion_j_pow_coeff_neg (N : ℕ) :
     (UpperHalfPlane.laurentQExpansion 1 j ^ N).coeff (-N) = 1 := by
   have h := qExpansion_qParam_mul_j_coeff_zero
@@ -176,8 +184,8 @@ private theorem laurentQExpansion_j_pow_coeff_neg (N : ℕ) :
 
 /-! ### Weakly holomorphic modular functions -/
 
-/-- A weakly holomorphic modular function without a pole at `i∞` is constant: its cusp function is
-analytic at `0`, so it has a limit at `i∞`. -/
+/-- A weakly holomorphic modular function without a pole at $`i\infty` is constant: its cusp
+function is analytic at $`0`, so it has a limit at $`i\infty`. -/
 private theorem eq_laurentQExpansion_coeff_zero {f : ℍ → ℂ} (hf : MDiff f)
     (hinv : ∀ (γ : SL(2, ℤ)) (τ : ℍ), f (γ • τ) = f τ)
     (hmer : MeromorphicAt (cuspFunction 1 f) 0)
@@ -195,10 +203,11 @@ private theorem eq_laurentQExpansion_coeff_zero {f : ℍ → ℂ} (hf : MDiff f)
     ((han.continuousAt.tendsto.comp (qParam_tendsto_atImInfty one_pos)).congr
       fun τ ↦ eq_cuspFunction τ one_ne_zero hper) τ
 
-/-- **A weakly holomorphic modular function is a polynomial in `j`.** Let `f` be a holomorphic
-`SL₂(ℤ)`-invariant function on the upper half-plane whose cusp function is meromorphic at `0`
-with a pole of order at most `N`, and whose Laurent `q`-coefficients `aₙ`, `n ≤ 0`, lie in the
-image of `R`. Then `f = P(j)` for a polynomial `P` over `R` of degree at most `N`. -/
+/-- *A weakly holomorphic modular function is a polynomial in {name}`j`.* Let {lean}`f` be a
+holomorphic $`\operatorname{SL}_2(\mathbb{Z})`-invariant function on the upper half-plane whose cusp
+function is meromorphic at $`0` with a pole of order at most {lean}`N`, and whose Laurent
+$`q`-coefficients $`a_n`, $`n \le 0`, lie in the image of {lean}`R`. Then $`f = P(j)` for a
+polynomial $`P` over {lean}`R` of degree at most {lean}`N`. -/
 theorem exists_natDegree_le_and_aeval_j_eq {f : ℍ → ℂ} (hf : MDiff f)
     (hinv : ∀ (γ : SL(2, ℤ)) (τ : ℍ), f (γ • τ) = f τ)
     (hmer : MeromorphicAt (cuspFunction 1 f) 0) {N : ℕ}
@@ -245,10 +254,10 @@ theorem exists_natDegree_le_and_aeval_j_eq {f : ℍ → ℂ} (hf : MDiff f)
     rw [map_add, hP]
     simp
 
-/-- **A weakly holomorphic modular function is a polynomial in `j`.** A holomorphic
-`SL₂(ℤ)`-invariant function on the upper half-plane whose cusp function is meromorphic at `0`, and
-whose Laurent `q`-coefficients `aₙ`, `n ≤ 0`, lie in the image of `R`, is `P(j)` for a polynomial
-`P` over `R`. -/
+/-- *A weakly holomorphic modular function is a polynomial in {name}`j`.* A holomorphic
+$`\operatorname{SL}_2(\mathbb{Z})`-invariant function on the upper half-plane whose cusp function is
+meromorphic at $`0`, and whose Laurent $`q`-coefficients $`a_n`, $`n \le 0`, lie in the image of
+{lean}`R`, is $`P(j)` for a polynomial $`P` over {lean}`R`. -/
 theorem exists_aeval_j_eq {f : ℍ → ℂ} (hf : MDiff f)
     (hinv : ∀ (γ : SL(2, ℤ)) (τ : ℍ), f (γ • τ) = f τ)
     (hmer : MeromorphicAt (cuspFunction 1 f) 0)
@@ -261,9 +270,10 @@ theorem exists_aeval_j_eq {f : ℍ → ℂ} (hf : MDiff f)
   obtain ⟨P, -, hP⟩ := exists_natDegree_le_and_aeval_j_eq hf hinv hmer hN hR
   exact ⟨P, hP⟩
 
-/-- **Polynomials in `j` are the weakly holomorphic modular functions.** A function on the upper
-half-plane is a polynomial in `j` over `R` exactly when it is holomorphic, invariant under
-`SL₂(ℤ)` and meromorphic at `i∞`, with principal part and constant term in the image of `R`. -/
+/-- *Polynomials in {name}`j` are the weakly holomorphic modular functions.* A function on the upper
+half-plane is a polynomial in {name}`j` over {lean}`R` exactly when it is holomorphic, invariant
+under $`\operatorname{SL}_2(\mathbb{Z})` and meromorphic at $`i\infty`, with principal part and
+constant term in the image of {lean}`R`. -/
 theorem exists_aeval_j_eq_iff {f : ℍ → ℂ} :
     (∃ P : R[X], ∀ τ, aeval (j τ) P = f τ) ↔
       MDiff f ∧ (∀ (γ : SL(2, ℤ)) (τ : ℍ), f (γ • τ) = f τ) ∧
@@ -275,9 +285,9 @@ theorem exists_aeval_j_eq_iff {f : ℍ → ℂ} :
   exact ⟨mdifferentiable_aeval_j P, fun γ τ ↦ by simp only [j_smul_SL2Z],
     meromorphicAt_cuspFunction_aeval_j P, fun n _ ↦ laurentQExpansion_aeval_j_coeff_mem P n⟩
 
-/-- **The integral `q`-expansion principle in level one.** If the principal part and the constant
-term of the Laurent `q`-expansion of a weakly holomorphic modular function lie in the image of
-`R`, then so does every Laurent `q`-coefficient. -/
+/-- *The integral $`q`-expansion principle in level one.* If the principal part and the constant
+term of the Laurent $`q`-expansion of a weakly holomorphic modular function lie in the image of
+{lean}`R`, then so does every Laurent $`q`-coefficient. -/
 theorem laurentQExpansion_coeff_mem_of_coeff_mem {f : ℍ → ℂ} (hf : MDiff f)
     (hinv : ∀ (γ : SL(2, ℤ)) (τ : ℍ), f (γ • τ) = f τ)
     (hmer : MeromorphicAt (cuspFunction 1 f) 0)
@@ -289,8 +299,9 @@ theorem laurentQExpansion_coeff_mem_of_coeff_mem {f : ℍ → ℂ} (hf : MDiff f
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the polynomial in `j`.** When `R → ℂ` is injective, two polynomials over `R`
-that agree after evaluation at `j` on the upper half-plane are equal. -/
+/-- *Uniqueness of the polynomial in {name}`j`.* When $`R \to \mathbb{C}` is injective, two
+polynomials over {lean}`R` that agree after evaluation at {name}`j` on the upper half-plane are
+equal. -/
 theorem aeval_j_injective (hR : Function.Injective (algebraMap R ℂ)) :
     Function.Injective fun (P : R[X]) (τ : ℍ) ↦ aeval (j τ) P := by
   intro P Q hPQ

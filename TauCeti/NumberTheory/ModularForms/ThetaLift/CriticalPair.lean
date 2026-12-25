@@ -9,32 +9,43 @@ public import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.TameModulus
 
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical pairs for characters of the norm-one torus
 
-At a fixed CM type, a critical pair consists of an automorphic character of weight `-c` with tame
-part supported on `Q` (in the sense of `TauCeti.CMType.HasWeightTamePart`) and a point `z`
-satisfying `1 ≤ z ≤ t` and `z ≤ c(w) ≤ B` at every infinite place `w`. The weight and the tame
-presentation certify criticality; they are not extra data in the pair. Lowering the point keeps
-the same character and weight, as needed to compare ratios at successive critical points of the
-same character. There are finitely many pairs: the weight fixes the restriction to one common
-norm-one congruence subgroup, and the point is bounded.
+At a fixed CM type, a critical pair consists of an automorphic character of weight $`-c` with tame
+part supported on $`Q` (in the sense of {name}`TauCeti.CMType.HasWeightTamePart`) and a point $`z`
+satisfying $`1 \le z \le t` and $`z \le c(w) \le B` at every infinite place $`w`. The weight and the
+tame presentation certify criticality; they are not extra data in the pair. Lowering the point keeps
+the same character and weight, as needed to compare ratios at successive critical points of the same
+character. There are finitely many pairs: the weight fixes the restriction to one common norm-one
+congruence subgroup, and the point is bounded.
 
-A pair is ramified (`TauCeti.CriticalPair.IsRamified`) if `Q` contains no conjugate of a place of
-`Q` and its character has a presentation, with the pair's weight, whose residue character is
-nontrivial at every place of `Q`. On the norm-one torus the residue characters at two conjugate
-places could cancel, so without the condition on `Q` a character with trivial finite part could
-have a presentation that is nontrivial at every place of `Q`. When `Q` is the set of primes
-dividing a proper ideal `𝔪`, the character of a ramified pair is tame for `𝔪`
-(`TauCeti.CriticalPair.IsRamified.exists_isTameFor`). Lowering the point keeps a pair ramified
-(`TauCeti.CriticalPair.isRamified_lowerPoint`). The tame part is not shown to be unique, so
-the presentation is part of the statement, as in `TauCeti.CMType.IsTameFor`.
+A pair is ramified ({forward}`TauCeti.CriticalPair.IsRamified`) if $`Q` contains no conjugate of a
+place of $`Q` and its character has a presentation, with the pair's weight, whose residue character
+is nontrivial at every place of $`Q`. On the norm-one torus the residue characters at two conjugate
+places could cancel, so without the condition on $`Q` a character with trivial finite part could
+have a presentation that is nontrivial at every place of $`Q`. When $`Q` is the set of primes
+dividing a proper ideal $`\mathfrak{m}`, the character of a ramified pair is tame for
+$`\mathfrak{m}` ({forward}`TauCeti.CriticalPair.IsRamified.exists_isTameFor`). Lowering the point
+keeps a pair ramified ({forward}`TauCeti.CriticalPair.isRamified_lowerPoint`). The tame part is not
+shown to be unique, so the presentation is part of the statement, as in
+{name}`TauCeti.CMType.IsTameFor`.
 
-The definitions follow `New.Data.CriticalPair`, `New.Data.CriticalPair.lowerPoint` and
-`New.Data.CriticalPair.IsRamified` in `New/Derivatives/Field/ChosenPlaces.lean`,
-`New/OneLift/HeckeValues/TwistedRatio.lean` and `New/Determinant/Twist/FitTwists.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The definitions follow the source's structure New.Data.CriticalPair, the source's definition
+New.Data.CriticalPair.lowerPoint and the source's definition New.Data.CriticalPair.IsRamified in
+[New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces],
+[New/OneLift/HeckeValues/TwistedRatio.lean][TwistedRatio] and
+[New/Determinant/Twist/FitTwists.lean][FitTwists] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ChosenPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+[TwistedRatio]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/TwistedRatio.lean
+[FitTwists]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/FitTwists.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,9 +61,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 local notation "U" => MonoidHom.ker
   (ContinuousMonoidHom.toMonoidHom (ideleNormMap (maximalRealSubfield E) E))
 
-/-- A pair consisting of an automorphic character of weight `-c` with tame part supported on
-`Q` and a critical point `z`, with `1 ≤ z ≤ t` and `z ≤ c(w) ≤ B` at every infinite place.
-The exponents are read in the embeddings chosen by the CM type `Φ`. -/
+/-- A pair consisting of an automorphic character of weight $`-c` with tame part supported on
+{lean}`Q` and a critical point $`z`, with $`1 \le z \le t` and $`z \le c(w) \le B` at every infinite
+place. The exponents are read in the embeddings chosen by the CM type {lean}`Φ`. -/
 @[ext]
 structure CriticalPair (Φ : CMType E) (Q : Finset (HeightOneSpectrum (𝓞 E))) (t B : ℕ) where
   /-- The continuous character on the relative norm-one ideles. -/
@@ -90,7 +101,7 @@ theorem exists_residueCharacter (p : CriticalPair Φ Q t B) : ∃
   obtain ⟨ψ, -, hψ⟩ := p.exists_presentation.choose_spec
   exact ⟨ψ, hψ⟩
 
-/-- On norm-one ideles whose finite part is integral and reduces to one at every place in `Q`,
+/-- On norm-one ideles whose finite part is integral and reduces to one at every place in {lean}`Q`,
 the character equals its archimedean weight character. -/
 theorem character_apply_of_integralUnitsReduction_eq_one (p : CriticalPair Φ Q t B) (x : U)
     (hx : IdeleGroup.toFiniteIdele (𝓞 E) E x.val ∈ integralUnits (𝓞 E) E)
@@ -179,16 +190,16 @@ def lowerPoint (p : CriticalPair Φ Q t B) (z : ℕ) (hz : 0 < z) (hzp : z ≤ p
       p.lowerPoint w hw (hwz.trans hzp) :=
   CriticalPair.ext rfl rfl
 
-/-- A critical pair is **ramified** if the tame support `Q` contains no conjugate of a place of
-`Q`, and its character has a presentation, with the pair's weight, whose residue character is
-nontrivial at every place of `Q`. The condition on `Q` keeps the residue characters at conjugate
-places from cancelling on the norm-one torus. -/
+/-- A critical pair is *ramified* if the tame support {lean}`Q` contains no conjugate of a place of
+{lean}`Q`, and its character has a presentation, with the pair's weight, whose residue character is
+nontrivial at every place of {lean}`Q`. The condition on {lean}`Q` keeps the residue characters at
+conjugate places from cancelling on the norm-one torus. -/
 def IsRamified (p : CriticalPair Φ Q t B) : Prop :=
   (∀ v ∈ Q, v.conjPlace ∉ Q) ∧
     ∃ ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle,
       Φ.HasWeightTamePart (fun w ↦ -(p.negWeight w : ℤ)) ψ p.character ∧ ∀ v, ψ v ≠ 1
 
-/-- The defining formula of `TauCeti.CriticalPair.IsRamified`. -/
+/-- The defining formula of {name}`TauCeti.CriticalPair.IsRamified`. -/
 theorem isRamified_iff (p : CriticalPair Φ Q t B) : p.IsRamified ↔
     (∀ v ∈ Q, v.conjPlace ∉ Q) ∧
       ∃ ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle,
@@ -200,8 +211,9 @@ theorem isRamified_iff (p : CriticalPair Φ Q t B) : p.IsRamified ↔
     (hzp : z ≤ p.point) : (p.lowerPoint z hz hzp).IsRamified ↔ p.IsRamified := by
   simp only [isRamified_iff, lowerPoint_negWeight, lowerPoint_character]
 
-/-- If `Q` is the set of primes dividing a proper ideal `𝔪`, the character of a ramified pair is
-tame for `𝔪`, with the pair's weight and some character of `(𝓞_E ⧸ 𝔪)ˣ`. -/
+/-- If {lean}`Q` is the set of primes dividing a proper ideal {lean}`𝔪`, the character of a ramified
+pair is tame for {lean}`𝔪`, with the pair's weight and some character of
+$`(\mathcal{O}_E / \mathfrak{m})^x`. -/
 theorem IsRamified.exists_isTameFor {p : CriticalPair Φ Q t B} (hp : p.IsRamified)
     {𝔪 : Ideal (𝓞 E)} (hQ : ∀ v, v ∈ Q ↔ 𝔪 ≤ v.asIdeal) (h𝔪 : 𝔪 ≠ ⊤) :
     ∃ χ, Φ.IsTameFor 𝔪 p.character (fun w ↦ -(p.negWeight w : ℤ)) χ := by
@@ -216,10 +228,14 @@ open Set
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- For a fixed CM type, finite tame support, and bounds on the point and weight, there are
-only finitely many critical pairs. This is the finiteness statement of
-`New.Data.finite_criticalPair` in `New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean
-at `72fead1`. -/
+/-- For a fixed CM type, finite tame support, and bounds on the point and weight, there are only
+finitely many critical pairs. This is the finiteness statement of
+[New.Data.finite\_criticalPair][ChosenPlaces-307] in
+[New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
+
+[ChosenPlaces-307]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L307
+-/
 instance CriticalPair.instFinite (Φ : CMType E) (Q : Finset (HeightOneSpectrum (𝓞 E))) (t B : ℕ) :
     Finite (CriticalPair Φ Q t B) := by
   let I := ∏ v ∈ Q, (v : HeightOneSpectrum (𝓞 E)).asIdeal

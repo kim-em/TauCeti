@@ -10,30 +10,36 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Product
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Legendre
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Siegel functions through the Weierstrass `σ` function
+# Siegel functions through the Weierstrass $`\sigma` function
 
-For `r = (r₁, r₂) ∈ ℝ²`, `τ` in the upper half-plane, `q = e^{2π i τ}` and `z = r₁ τ + r₂`, the
-Siegel function is a multiple of the Weierstrass `σ` function of the lattice `ℤ τ + ℤ`:
+For $`r = (r_1, r_2) \in \mathbb{R}^2`, $`\tau` in the upper half-plane, $`q = e^{2\pi i \tau}` and
+$`z = r_1 \tau + r_2`, the Siegel function is a multiple of the Weierstrass $`\sigma` function of
+the lattice $`\mathbb{Z} \tau + \mathbb{Z}`:
 
-  `g_r(τ) = 2π i η_D(τ)² e^{-η(z) z / 2} σ(z)`,
+  $`g_r(\tau) = 2\pi i \eta_D(\tau)^2 e^{-\eta(z) z / 2} \sigma(z)`,
 
-where `η_D(τ) = e^{2π i τ / 24} ∏_{n ≥ 1} (1 - qⁿ)` is the Dedekind eta function
-(`ModularForm.eta`, `TauCeti.ModularForm.eta_eq_exp_mul_tprod`), so that
-`η_D(τ)² = e^{π i τ / 6} ∏_{n ≥ 1} (1 - qⁿ)²`, and `η(z) = r₁ η(τ) + r₂ η(1)` is the `ℝ`-linear
-extension of the quasi-period map. It follows from the product defining `g_r`
-(`TauCeti.ModularForm.siegelFunction_eq_qTheta`), the product formula for `σ`
-(`UpperHalfPlane.weierstrassSigma_periodPair_eq_qTheta`) and Legendre's relation
-`η(τ) = τ η(1) - 2π i` (`UpperHalfPlane.quasiPeriod_ω₁_periodPair`).
+where $`\eta_D(\tau) = e^{2\pi i \tau / 24} \prod_{n \ge 1} (1 - q^n)` is the Dedekind eta function
+({name}`ModularForm.eta`, {name}`TauCeti.ModularForm.eta_eq_exp_mul_tprod`), so that
+$`\eta_D(\tau)^2 = e^{\pi i \tau / 6} \prod_{n \ge 1} (1 - q^n)^2`, and
+$`\eta(z) = r_1 \eta(\tau) + r_2 \eta(1)` is the $`\mathbb{R}`-linear extension of the quasi-period
+map. It follows from the product defining $`g_r`
+({name}`TauCeti.ModularForm.siegelFunction_eq_qTheta`), the product formula for $`\sigma`
+({name}`UpperHalfPlane.weierstrassSigma_periodPair_eq_qTheta`) and Legendre's relation
+$`\eta(\tau) = \tau \eta(1) - 2\pi i` ({name}`UpperHalfPlane.quasiPeriod_ω₁_periodPair`).
 
 ## Main results
 
-* `TauCeti.ModularForm.siegelFunction_eq_weierstrassSigma`: the Siegel function in terms of `σ`.
+* {forward}`TauCeti.ModularForm.siegelFunction_eq_weierstrassSigma`: the Siegel function in terms of
+  $`\sigma`.
 
 ## References
 
-* D. Kubert and S. Lang, *Modular Units* (Klein forms and Siegel functions).
+* D. Kubert and S. Lang, _Modular Units_ (Klein forms and Siegel functions).
 -/
 
 public section
@@ -43,11 +49,12 @@ open scoped Real UpperHalfPlane ModularForm
 
 namespace TauCeti.ModularForm
 
-/-- **The Siegel function through the Weierstrass `σ` function.** For `r = (r₁, r₂) ∈ ℝ²`, `τ` in
-the upper half-plane, `q = e^{2π i τ}` and `z = r₁ τ + r₂`,
-`g_r(τ) = 2π i η_D(τ)² e^{-η(z) z / 2} σ(z)`, where `η_D` is the Dedekind eta function, `σ` is
-the Weierstrass sigma function of `ℤ τ + ℤ` and `η(z) = r₁ η(τ) + r₂ η(1)` extends its
-quasi-period map `ℝ`-linearly. -/
+/-- *The Siegel function through the Weierstrass $`\sigma` function.* For
+$`r = (r_1, r_2) \in \mathbb{R}^2`, {lean}`τ` in the upper half-plane, $`q = e^{2\pi i \tau}` and
+$`z = r_1 \tau + r_2`, $`g_r(\tau) = 2\pi i \eta_D(\tau)^2 e^{-\eta(z) z / 2} \sigma(z)`, where
+$`\eta_D` is the Dedekind eta function, $`\sigma` is the Weierstrass sigma function of
+$`\mathbb{Z} \tau + \mathbb{Z}` and $`\eta(z) = r_1 \eta(\tau) + r_2 \eta(1)` extends its
+quasi-period map $`\mathbb{R}`-linearly. -/
 theorem siegelFunction_eq_weierstrassSigma (r : Fin 2 → ℝ) (τ : ℍ) :
     siegelFunction r τ = 2 * π * I * η τ ^ 2 *
       cexp (-(((r 0 : ℂ) * τ.periodPair.quasiPeriod ⟨_, τ.periodPair.ω₁_mem_lattice⟩ +

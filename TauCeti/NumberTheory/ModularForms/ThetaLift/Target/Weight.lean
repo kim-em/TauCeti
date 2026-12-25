@@ -8,10 +8,12 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Target.Parameter
 public import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 
+set_option doc.verso true
+
 /-!
 # The dominant weight of a theta-lift target row
 
-The target row with stem length `a`, tail length `m`, and half-gap `(a + m)^8` is a
+The target row with stem length $`a`, tail length $`m`, and half-gap $`(a + m)^8` is a
 strictly decreasing integer sequence. Its dominant weight can therefore be read off
 without making any choices of highest-weight coordinates. The Weyl dimension uses
 only differences of row entries, so it is unchanged by a common translation of the row.
@@ -21,8 +23,8 @@ public section
 
 namespace TauCeti.OneSidedBound
 
-/-- The dominant weight with rho-shifted row `targetParameter (a + 1) κ ((a + m)^8)`,
-truncated to `a + m` entries. -/
+/-- The dominant weight with rho-shifted row {lean}`targetParameter (a + 1) κ ((a + m)^8)`,
+truncated to $`a + m` entries. -/
 def targetWeight (a m κ : ℕ) : DominantWeight (a + m) :=
   DominantWeight.ofRhoShift (fun i ↦ targetParameter (a + 1) κ ((a + m) ^ 8) i) <| by
     by_cases h : a + m = 0

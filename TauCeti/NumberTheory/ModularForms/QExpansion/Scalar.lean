@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 
+set_option doc.verso true
+
 /-!
 # Scaling Fourier coefficients
 
 Scaling a modular form scales each Fourier coefficient at any positive strict period.
-At level `Γ₁(N)`, one is a strict period for every `N`, including zero.
+At level $`\Gamma_1(N)`, one is a strict period for every $`N`, including zero.
 The width-one Fourier coefficients of cusp forms therefore commute with scalar multiplication.
 -/
 
@@ -28,7 +30,7 @@ theorem ModularForm.qExpansion_coeff_smul {Γ : Subgroup (GL (Fin 2) ℝ)} {k : 
     (qExpansion h (c • ⇑f)).coeff n = c * (qExpansion h f).coeff n := by
   rw [ModularForm.qExpansion_smul hh hΓ, PowerSeries.coeff_smul, smul_eq_mul]
 
-/-- At level `Γ₁(N)`, scaling a cusp form scales its width-one coefficients. -/
+/-- At level $`\Gamma_1(N)`, scaling a cusp form scales its width-one coefficients. -/
 @[simp]
 theorem CuspForm.qExpansion_one_coeff_smul_Gamma1_map {N : ℕ} {k : ℤ}
     (c : ℂ) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (n : ℕ) :

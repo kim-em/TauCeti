@@ -7,46 +7,55 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Mathlib.NumberTheory.ModularForms.Petersson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson metric of the modular discriminant
 
-For `τ` in the upper half-plane, the **Petersson metric of the modular discriminant** is
+For $`\tau` in the upper half-plane, the *Petersson metric of the modular discriminant* is
 
-```text
+```
 φ(τ) = ‖Δ(τ)‖ (Im τ)⁶,
 ```
 
-where `Δ = η²⁴ = q ∏ (1 - qⁿ)²⁴` is Mathlib's normalized discriminant `ModularForm.discriminant`
-(`UpperHalfPlane.discriminantPeterssonMetric`). Its square is the norm of the pointwise Petersson
-product `conj (Δ τ) Δ(τ) (Im τ)¹²` of `Δ` with itself
-(`UpperHalfPlane.sq_discriminantPeterssonMetric`). Since `Δ` has weight `12` for `SL(2, ℤ)`, the
-function `φ` is `SL(2, ℤ)`-invariant (`UpperHalfPlane.discriminantPeterssonMetric_smul`), and it is
-positive because `Δ` does not vanish on the upper half-plane
-(`UpperHalfPlane.discriminantPeterssonMetric_pos`).
+where $`\Delta = \eta^{24} = q \prod (1 - q^n)^{24}` is Mathlib's normalized discriminant
+{name}`ModularForm.discriminant` ({forward}`UpperHalfPlane.discriminantPeterssonMetric`). Its square
+is the norm of the pointwise Petersson product
+$`\overline{\Delta(\tau)} \Delta(\tau) (\operatorname{Im} \tau)^{12}` of $`\Delta` with itself
+({forward}`UpperHalfPlane.sq_discriminantPeterssonMetric`). Since $`\Delta` has weight $`12` for
+$`\operatorname{SL}(2, \mathbb{Z})`, the function $`\varphi` is
+$`\operatorname{SL}(2, \mathbb{Z})`-invariant
+({forward}`UpperHalfPlane.discriminantPeterssonMetric_smul`), and it is positive because $`\Delta`
+does not vanish on the upper half-plane ({forward}`UpperHalfPlane.discriminantPeterssonMetric_pos`).
 
-The function `φ` is the archimedean term in the formula for the Faltings height of an elliptic
-curve: if `E(ℂ) ≅ ℂ / (ℤ τ + ℤ)` and `ω` is an invariant differential of a Weierstrass equation of
-`E` with discriminant `Δ_ω` and period lattice `Λ_ω`, then
-`‖Δ_ω‖ covol(Λ_ω)⁶ = (2 π)¹² φ(τ)`, the Faltings norm `‖ω‖²` being the covolume of `Λ_ω`. The
-invariance of `φ` says that this does not depend on the choice of `τ`.
+The function $`\varphi` is the archimedean term in the formula for the Faltings height of an
+elliptic curve: if $`E(\mathbb{C}) \cong \mathbb{C} / (\mathbb{Z} \tau + \mathbb{Z})` and $`\omega`
+is an invariant differential of a Weierstrass equation of $`E` with discriminant $`\Delta_{\omega}`
+and period lattice $`\Lambda_{\omega}`, then
+$`\|\Delta_{\omega}\| \operatorname{covol}(\Lambda_{\omega})^6 = (2 \pi)^{12} \varphi(\tau)`, the
+Faltings norm $`\|\omega\|^2` being the covolume of $`\Lambda_{\omega}`. The invariance of
+$`\varphi` says that this does not depend on the choice of $`\tau`.
 
 ## Main definitions
 
-* `UpperHalfPlane.discriminantPeterssonMetric`: `φ(τ) = ‖Δ(τ)‖ (Im τ)⁶`.
+* {forward}`UpperHalfPlane.discriminantPeterssonMetric`:
+  $`\varphi(\tau) = \|\Delta(\tau)\| (\operatorname{Im} \tau)^6`.
 
 ## Main results
 
-* `UpperHalfPlane.discriminantPeterssonMetric_pos`: `0 < φ(τ)`.
-* `UpperHalfPlane.sq_discriminantPeterssonMetric`: `φ(τ)²` is the norm of the Petersson product
-  of `Δ` with itself at `τ`.
-* `UpperHalfPlane.discriminantPeterssonMetric_smul`: `φ(γ τ) = φ(τ)` for `γ ∈ SL(2, ℤ)`.
+* {forward}`UpperHalfPlane.discriminantPeterssonMetric_pos`: $`0 < \varphi(\tau)`.
+* {forward}`UpperHalfPlane.sq_discriminantPeterssonMetric`: $`\varphi(\tau)^2` is the norm of the
+  Petersson product of $`\Delta` with itself at $`\tau`.
+* {forward}`UpperHalfPlane.discriminantPeterssonMetric_smul`:
+  $`\varphi(\gamma \tau) = \varphi(\tau)` for $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
 
 ## References
 
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch (d'après G. Faltings)*,
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch (d'après G. Faltings)_,
   Séminaire Bourbaki 616 (1983/84), Exemple 1.4.
-* É. Gaudron, G. Rémond, *Périodes abéliennes et hauteur de Faltings*, §7.6, proof of Lemme 7.9.
+* É. Gaudron, G. Rémond, _Périodes abéliennes et hauteur de Faltings_, §7.6, proof of Lemme 7.9.
 -/
 
 public section
@@ -57,25 +66,27 @@ open scoped MatrixGroups
 
 namespace UpperHalfPlane
 
-/-- The **Petersson metric of the modular discriminant** at `τ`: `φ(τ) = ‖Δ(τ)‖ (Im τ)⁶`, for
-Mathlib's normalized discriminant `Δ = η²⁴`. This is a function of `τ`, the pointwise length of
-`Δ` for the Petersson metric, not the integrated Petersson norm of `Δ`. It is invariant under
-`SL(2, ℤ)` (`UpperHalfPlane.discriminantPeterssonMetric_smul`). -/
+/-- The *Petersson metric of the modular discriminant* at {lean}`τ`:
+$`\varphi(\tau) = \|\Delta(\tau)\| (\operatorname{Im} \tau)^6`, for Mathlib's normalized
+discriminant $`\Delta = \eta^{24}`. This is a function of {lean}`τ`, the pointwise length of
+$`\Delta` for the Petersson metric, not the integrated Petersson norm of $`\Delta`. It is invariant
+under $`\operatorname{SL}(2, \mathbb{Z})`
+({forward}`UpperHalfPlane.discriminantPeterssonMetric_smul`). -/
 noncomputable def discriminantPeterssonMetric (τ : ℍ) : ℝ :=
   ‖discriminant τ‖ * τ.im ^ 6
 
-/-- The defining formula `φ(τ) = ‖Δ(τ)‖ (Im τ)⁶`. -/
+/-- The defining formula $`\varphi(\tau) = \|\Delta(\tau)\| (\operatorname{Im} \tau)^6`. -/
 theorem discriminantPeterssonMetric_def (τ : ℍ) :
     τ.discriminantPeterssonMetric = ‖discriminant τ‖ * τ.im ^ 6 :=
   (rfl)
 
-/-- **The Petersson metric of `Δ` is positive**, because `Δ` does not vanish on the upper
+/-- *The Petersson metric of $`\Delta` is positive*, because $`\Delta` does not vanish on the upper
 half-plane. -/
 theorem discriminantPeterssonMetric_pos (τ : ℍ) : 0 < τ.discriminantPeterssonMetric :=
   mul_pos (norm_pos_iff.mpr (discriminant_ne_zero τ)) (pow_pos τ.im_pos 6)
 
-/-- The square of `φ(τ)` is the norm of the pointwise Petersson product
-`conj (Δ τ) Δ(τ) (Im τ)¹²` of `Δ` with itself. -/
+/-- The square of $`\varphi(\tau)` is the norm of the pointwise Petersson product
+$`\overline{\Delta(\tau)} \Delta(\tau) (\operatorname{Im} \tau)^{12}` of $`\Delta` with itself. -/
 theorem sq_discriminantPeterssonMetric (τ : ℍ) :
     τ.discriminantPeterssonMetric ^ 2 = ‖petersson 12 discriminant discriminant τ‖ := by
   rw [discriminantPeterssonMetric_def, petersson]
@@ -83,7 +94,8 @@ theorem sq_discriminantPeterssonMetric (τ : ℍ) :
     Real.norm_eq_abs, abs_of_pos τ.im_pos]
   ring
 
-/-- **The Petersson metric of `Δ` is `SL(2, ℤ)`-invariant**: `φ(γ τ) = φ(τ)`. -/
+/-- *The Petersson metric of $`\Delta` is $`\operatorname{SL}(2, \mathbb{Z})`-invariant*:
+$`\varphi(\gamma \tau) = \varphi(\tau)`. -/
 theorem discriminantPeterssonMetric_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     (γ • τ).discriminantPeterssonMetric = τ.discriminantPeterssonMetric := by
   have h : petersson 12 discriminant discriminant (γ • τ) =

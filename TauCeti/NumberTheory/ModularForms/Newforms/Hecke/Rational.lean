@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.ModularForms.Newforms.Hecke.Integral
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Algebra.Algebra.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Hecke algebra of the newspace
@@ -25,14 +28,14 @@ algebra.
 
 ## Main results
 
-* `TauCeti.adjoin_heckeTDiamondCuspNewRationalAlgebra`: the complex span of the rational algebra
-  is the complex newspace Hecke algebra.
-* `TauCeti.heckeTDiamondCuspNewRationalAlgebra_finite`: the rational algebra is
+* {forward}`TauCeti.adjoin_heckeTDiamondCuspNewRationalAlgebra`: the complex span of the rational
+  algebra is the complex newspace Hecke algebra.
+* {forward}`TauCeti.heckeTDiamondCuspNewRationalAlgebra_finite`: the rational algebra is
   finite-dimensional in weight at least two.
-* `TauCeti.restrictHeckeTDiamondCuspNewCharacter_injective`: a complex character is determined by
-  its restriction to the rational algebra.
-* `TauCeti.Newform.heckeTDiamondCuspNewRationalCharacter_injective`: normalized newforms have
-  distinct rational Hecke characters.
+* {forward}`TauCeti.restrictHeckeTDiamondCuspNewCharacter_injective`: a complex character is
+  determined by its restriction to the rational algebra.
+* {forward}`TauCeti.Newform.heckeTDiamondCuspNewRationalCharacter_injective`: normalized newforms
+  have distinct rational Hecke characters.
 -/
 
 public noncomputable section
@@ -53,7 +56,7 @@ instance instAlgebraRatHeckeTDiamondCuspNewAlgebra :
   Algebra.restrictScalars ℚ ℂ _
 
 /-- The rational newspace Hecke algebra, obtained by adjoining the integral Hecke algebra to
-`ℚ` inside the endomorphisms of the complex newspace. -/
+$`\mathbb{Q}` inside the endomorphisms of the complex newspace. -/
 def heckeTDiamondCuspNewRationalAlgebra :
     Subalgebra ℚ (Module.End ℂ (cuspFormsNew N k)) :=
   Algebra.adjoin ℚ (heckeTDiamondCuspNewIntegralAlgebra N k : Set _)

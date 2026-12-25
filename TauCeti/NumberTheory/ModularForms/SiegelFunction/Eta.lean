@@ -9,46 +9,52 @@ public import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level-two Siegel functions as eta quotients
 
-The three Siegel functions of level two, `g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}` and
-`g₂ = g_{(1/2, 1/2)}`, are quotients of values of Mathlib's Dedekind eta function
-`η = ModularForm.eta`, with exact constants:
-`g₀(τ) = 2 i (η(2τ) / η(τ))²`, `g₁(τ) = -(η(τ/2) / η(τ))²` and
-`g₂(τ) = -e^{-π i / 3} (η((τ + 1)/2) / η(τ))²`.
-These follow from the product expansions of `g₀, g₁, g₂` and the product identities for `η` at
-`2τ`, `τ/2` and `(τ + 1)/2`.
+The three Siegel functions of level two, $`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`, are quotients of values of Mathlib's Dedekind eta function
+{forward_lean}`η = ModularForm.eta`, with exact constants:
+$`g_0(\tau) = 2 i (\eta(2\tau) / \eta(\tau))^2`, $`g_1(\tau) = -(\eta(\tau/2) / \eta(\tau))^2` and
+$`g_2(\tau) = -e^{-\pi i / 3} (\eta((\tau + 1)/2) / \eta(\tau))^2`. These follow from the product
+expansions of $`g_0, g_1, g_2` and the product identities for $`\eta` at $`2\tau`, $`\tau/2` and
+$`(\tau + 1)/2`.
 
-The transformation of `η` under `S : τ ↦ -1/τ` then gives the transformation of the level-two
-Siegel functions under `S`, with exact roots of unity:
-`g₀(-1/τ) = -i g₁(τ)`, `g₁(-1/τ) = i g₀(τ)` and `g₂(-1/τ) = g₂(τ)`; the last follows from the first
-two and `g₀ g₁ g₂ = 2 ζ₈`. Together with the translations `τ ↦ τ + 1`
-(`siegelFunction_zero_half_apply_add_one` and its two companions) this shows that `SL₂(ℤ)`
-permutes the twelfth powers `g₀¹², g₁¹², g₂¹²`: `S` exchanges `g₀¹²` and `g₁¹²` and fixes `g₂¹²`,
-while `T` fixes `g₀¹²` and exchanges `g₁¹²` and `g₂¹²`. Equivalently, the monic cubic
-`(X - g₀¹²)(X - g₁¹²)(X - g₂¹²)` is invariant under `SL₂(ℤ)`: its coefficients are
-`SL₂(ℤ)`-invariant holomorphic functions on the upper half-plane. This is the input for expressing
-the cube root `γ₂` of `j` through the level-two Siegel functions.
+The transformation of $`\eta` under $`S : \tau \mapsto -1/\tau` then gives the transformation of the
+level-two Siegel functions under $`S`, with exact roots of unity: $`g_0(-1/\tau) = -i g_1(\tau)`,
+$`g_1(-1/\tau) = i g_0(\tau)` and $`g_2(-1/\tau) = g_2(\tau)`; the last follows from the first two
+and $`g_0 g_1 g_2 = 2 \zeta_8`. Together with the translations $`\tau \mapsto \tau + 1`
+({name (full := TauCeti.ModularForm.siegelFunction_zero_half_apply_add_one)}`siegelFunction_zero_half_apply_add_one`
+and its two companions) this shows that $`\operatorname{SL}_2(\mathbb{Z})` permutes the twelfth
+powers $`g_0^{12}, g_1^{12}, g_2^{12}`: $`S` exchanges $`g_0^{12}` and $`g_1^{12}` and fixes
+$`g_2^{12}`, while $`T` fixes $`g_0^{12}` and exchanges $`g_1^{12}` and $`g_2^{12}`. Equivalently,
+the monic cubic $`(X - g_0^{12})(X - g_1^{12})(X - g_2^{12})` is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`: its coefficients are
+$`\operatorname{SL}_2(\mathbb{Z})`-invariant holomorphic functions on the upper half-plane. This is
+the input for expressing the cube root $`\gamma_2` of $`j` through the level-two Siegel functions.
 
 ## Main results
 
-* `TauCeti.ModularForm.siegelFunction_zero_half_eq_eta`,
-  `TauCeti.ModularForm.siegelFunction_half_zero_eq_eta`,
-  `TauCeti.ModularForm.siegelFunction_half_half_eq_eta`: `g₀, g₁, g₂` as eta quotients.
-* `TauCeti.ModularForm.siegelFunction_zero_half_apply_neg_one_div`,
-  `TauCeti.ModularForm.siegelFunction_half_zero_apply_neg_one_div`,
-  `TauCeti.ModularForm.siegelFunction_half_half_apply_neg_one_div`: the transformation of
-  `g₀, g₁, g₂` under `τ ↦ -1/τ`.
-* `TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve_smul`: the cubic with roots
-  `g₀¹², g₁¹², g₂¹²` is invariant under `SL₂(ℤ)`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_eq_eta`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero_eq_eta`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half_eq_eta`: $`g_0, g_1, g_2` as eta quotients.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_apply_neg_one_div`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero_apply_neg_one_div`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half_apply_neg_one_div`: the transformation of
+  $`g_0, g_1, g_2` under $`\tau \mapsto -1/\tau`.
+* {forward}`TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve_smul`: the cubic with roots
+  $`g_0^{12}, g_1^{12}, g_2^{12}` is invariant under $`\operatorname{SL}_2(\mathbb{Z})`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §12 (Weber's functions `𝔣, 𝔣₁, 𝔣₂` as eta quotients and
-  their transformations under `SL₂(ℤ)`).
-* D. S. Kubert, S. Lang, *Modular Units*, Chapter 2, §1.
+* D. A. Cox, _Primes of the Form x² + ny²_, §12 (Weber's functions
+  $`\mathfrak{f}, \mathfrak{f}_1, \mathfrak{f}_2` as eta quotients and their transformations under
+  $`\operatorname{SL}_2(\mathbb{Z})`).
+* D. S. Kubert, S. Lang, _Modular Units_, Chapter 2, §1.
 -/
 
 public section
@@ -61,7 +67,7 @@ namespace TauCeti.ModularForm
 
 /-! ### Eta quotients -/
 
-/-- `g_{(0, 1/2)}(τ) = 2 i (η(2τ) / η(τ))²` on the upper half-plane. -/
+/-- $`g_{(0, 1/2)}(\tau) = 2 i (\eta(2\tau) / \eta(\tau))^2` on the upper half-plane. -/
 theorem siegelFunction_zero_half_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] τ = 2 * I * (η (2 * τ) / η τ) ^ 2 := by
   have hη : η τ ≠ 0 := _root_.ModularForm.eta_ne_zero hτ
@@ -73,7 +79,7 @@ theorem siegelFunction_zero_half_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
   rw [siegelFunction_zero_half hτ, eta_two_mul hτ, he]
   field_simp
 
-/-- `g_{(1/2, 0)}(τ) = -(η(τ/2) / η(τ))²` on the upper half-plane. -/
+/-- $`g_{(1/2, 0)}(\tau) = -(\eta(\tau/2) / \eta(\tau))^2` on the upper half-plane. -/
 theorem siegelFunction_half_zero_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] τ = -(η (τ / 2) / η τ) ^ 2 := by
   have hη : η τ ≠ 0 := _root_.ModularForm.eta_ne_zero hτ
@@ -85,7 +91,8 @@ theorem siegelFunction_half_zero_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
   rw [siegelFunction_half_zero hτ, eta_div_two hτ, he]
   field_simp
 
-/-- `g_{(1/2, 1/2)}(τ) = -e^{-π i / 3} (η((τ + 1)/2) / η(τ))²` on the upper half-plane. -/
+/-- $`g_{(1/2, 1/2)}(\tau) = -e^{-\pi i / 3} (\eta((\tau + 1)/2) / \eta(\tau))^2` on the upper
+half-plane. -/
 theorem siegelFunction_half_half_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 1 / 2] τ = -cexp (-(π * I / 3)) * (η ((τ + 1) / 2) / η τ) ^ 2 := by
   have hη : η τ ≠ 0 := _root_.ModularForm.eta_ne_zero hτ
@@ -103,10 +110,10 @@ theorem siegelFunction_half_half_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
   rw [siegelFunction_half_half hτ, eta_add_one_div_two hτ, hq]
   linear_combination (-(∏' n : ℕ, (1 + cexp (π * I * τ) ^ (2 * n + 1))) ^ 2) * he
 
-/-! ### The transformation `τ ↦ -1/τ` -/
+/-! ### The transformation $`\tau \mapsto -1/\tau` -/
 
-/-- `g₀(-1/τ) = -i g₁(τ)` on the upper half-plane, where `g₀ = g_{(0, 1/2)}` and
-`g₁ = g_{(1/2, 0)}`. -/
+/-- $`g_0(-1/\tau) = -i g_1(\tau)` on the upper half-plane, where $`g_0 = g_{(0, 1/2)}` and
+$`g_1 = g_{(1/2, 0)}`. -/
 theorem siegelFunction_zero_half_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] (-1 / τ) = -I * siegelFunction ![1 / 2, 0] τ := by
   have hτ₀ : τ ≠ 0 := UpperHalfPlane.ne_zero ⟨τ, hτ⟩
@@ -119,8 +126,8 @@ theorem siegelFunction_zero_half_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) 
     eta_neg_one_div_sq hτ₂, eta_neg_one_div_sq hτ]
   field_simp
 
-/-- `g₁(-1/τ) = i g₀(τ)` on the upper half-plane, where `g₀ = g_{(0, 1/2)}` and
-`g₁ = g_{(1/2, 0)}`. -/
+/-- $`g_1(-1/\tau) = i g_0(\tau)` on the upper half-plane, where $`g_0 = g_{(0, 1/2)}` and
+$`g_1 = g_{(1/2, 0)}`. -/
 theorem siegelFunction_half_zero_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] (-1 / τ) = I * siegelFunction ![0, 1 / 2] τ := by
   have hτ₀ : τ ≠ 0 := UpperHalfPlane.ne_zero ⟨τ, hτ⟩
@@ -134,7 +141,7 @@ theorem siegelFunction_half_zero_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) 
     eta_neg_one_div_sq hτ₂, eta_neg_one_div_sq hτ]
   field_simp
 
-/-- `g₂(-1/τ) = g₂(τ)` on the upper half-plane, where `g₂ = g_{(1/2, 1/2)}`. -/
+/-- $`g_2(-1/\tau) = g_2(\tau)` on the upper half-plane, where $`g_2 = g_{(1/2, 1/2)}`. -/
 theorem siegelFunction_half_half_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 1 / 2] (-1 / τ) = siegelFunction ![1 / 2, 1 / 2] τ := by
   -- Compare `g₀ g₁ g₂ = 2 ζ₈` at `-1/τ` and at `τ`: the factors `g₀ g₁` agree.
@@ -151,9 +158,9 @@ theorem siegelFunction_half_half_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) 
   linear_combination h₁ - h₂ + siegelFunction ![0, 1 / 2] τ * siegelFunction ![1 / 2, 0] τ *
     siegelFunction ![1 / 2, 1 / 2] (-1 / τ) * I_sq
 
-/-! ### The action of `SL₂(ℤ)` on the twelfth powers -/
+/-! ### The action of $`\operatorname{SL}_2(\mathbb{Z})` on the twelfth powers -/
 
-/-- The cubic `(X - g₀¹²)(X - g₁¹²)(X - g₂¹²)` is fixed by `S`. -/
+/-- The cubic $`(X - g_0^{12})(X - g_1^{12})(X - g_2^{12})` is fixed by $`S`. -/
 private theorem prod_X_sub_C_siegelFunction_pow_twelve_S_smul (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 2] ↑(ModularGroup.S • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 2, 0] ↑(ModularGroup.S • τ) ^ 12)) *
@@ -170,7 +177,7 @@ private theorem prod_X_sub_C_siegelFunction_pow_twelve_S_smul (τ : ℍ) :
   simp only [one_mul]
   ring
 
-/-- The cubic `(X - g₀¹²)(X - g₁¹²)(X - g₂¹²)` is fixed by `T`. -/
+/-- The cubic $`(X - g_0^{12})(X - g_1^{12})(X - g_2^{12})` is fixed by $`T`. -/
 private theorem prod_X_sub_C_siegelFunction_pow_twelve_T_smul (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 2] ↑(ModularGroup.T • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 2, 0] ↑(ModularGroup.T • τ) ^ 12)) *
@@ -189,10 +196,11 @@ private theorem prod_X_sub_C_siegelFunction_pow_twelve_T_smul (τ : ℍ) :
   simp only [one_mul]
   ring
 
-/-- **`SL₂(ℤ)` permutes the twelfth powers of the level-two Siegel functions**: for every
-`γ ∈ SL₂(ℤ)` and `τ` in the upper half-plane, the monic cubic `(X - g₀¹²)(X - g₁¹²)(X - g₂¹²)`
-takes the same value at `γ τ` as at `τ`, where `g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}` and
-`g₂ = g_{(1/2, 1/2)}`. -/
+/-- *$`\operatorname{SL}_2(\mathbb{Z})` permutes the twelfth powers of the level-two Siegel
+functions*: for every $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` and {lean}`τ` in the upper
+half-plane, the monic cubic $`(X - g_0^{12})(X - g_1^{12})(X - g_2^{12})` takes the same value at
+$`\gamma \tau` as at {lean}`τ`, where $`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`. -/
 theorem prod_X_sub_C_siegelFunction_pow_twelve_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 2] ↑(γ • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 2, 0] ↑(γ • τ) ^ 12)) *

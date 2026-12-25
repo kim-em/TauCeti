@@ -7,33 +7,38 @@ module
 
 public import TauCeti.NumberTheory.EulerProduct.SymPower
 public import TauCeti.NumberTheory.ModularForms.Newforms.Satake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric power Euler factors of newforms
 
-For a newform `f` of level `N`, weight `k` and nebentypus `χ` with Satake parameters
-`{α_p, β_p}` at `p` (`HeckeRing.GL2.Newform.satakeParameters`), the Euler factor of the `n`-th
-symmetric power at a prime `p ∤ N` is `TauCeti.symPowerEulerFactor n α_p β_p (p ^ (-s))`; at every
-`p` this file uses the factor built from the Satake parameters, without identifying it with the
-local factor of the `n`-th symmetric power at primes dividing `N`. Since the Satake
-parameters have sum `a_p` and product `χ(p) p ^ (k - 1)`, this factor is a polynomial in these two
-numbers and does not depend on the order of the parameters
-(`TauCeti.symPowerEulerFactor_eq_of_pair_eq`). This file records it for `n = 1` and `n = 2`, and
-identifies the Euler product of the first symmetric power with the `L`-series of `f`.
+For a newform $`f` of level $`N`, weight $`k` and nebentypus $`\chi` with Satake parameters
+$`\{\alpha_p, \beta_p\}` at $`p` ({name}`HeckeRing.GL2.Newform.satakeParameters`), the Euler factor
+of the $`n`-th symmetric power at a prime $`p \nmid N` is {name}`TauCeti.symPowerEulerFactor`
+applied to $`n`, $`\alpha_p`, $`\beta_p` and $`p^{-s}`; at every $`p` this file uses the factor
+built from the Satake parameters, without identifying it with the local factor of the $`n`-th
+symmetric power at primes dividing $`N`. Since the Satake parameters have sum $`a_p` and product
+$`\chi(p) p^{k - 1}`, this factor is a polynomial in these two numbers and does not depend on the
+order of the parameters ({name}`TauCeti.symPowerEulerFactor_eq_of_pair_eq`). This file records it
+for $`n = 1` and $`n = 2`, and identifies the Euler product of the first symmetric power with the
+$`L`-series of $`f`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.symPowerEulerFactor_one_of_satakeParameters_eq_pair`: for `n = 1` the
-  factor is the Euler factor `1 - a_p x + χ(p) p ^ (k - 1) x ^ 2` of `L(s, f)`.
-* `HeckeRing.GL2.Newform.symPowerEulerFactor_two_of_satakeParameters_eq_pair`: the symmetric
-  square factor in terms of `a_p` and `χ(p) p ^ (k - 1)`.
-* `HeckeRing.GL2.Newform.LSeries_eulerProduct_hasProd_symPowerEulerFactor_one`: the Euler product
-  of the first symmetric power factors is `L(s, f)` for `Re s > (k + 1) / 2`.
+* {forward}`HeckeRing.GL2.Newform.symPowerEulerFactor_one_of_satakeParameters_eq_pair`: for $`n = 1`
+  the factor is the Euler factor $`1 - a_p x + \chi(p) p^{k - 1} x^2` of $`L(s, f)`.
+* {forward}`HeckeRing.GL2.Newform.symPowerEulerFactor_two_of_satakeParameters_eq_pair`: the
+  symmetric square factor in terms of $`a_p` and $`\chi(p) p^{k - 1}`.
+* {forward}`HeckeRing.GL2.Newform.LSeries_eulerProduct_hasProd_symPowerEulerFactor_one`: the Euler
+  product of the first symmetric power factors is $`L(s, f)` for
+  $`\operatorname{Re} s > (k + 1) / 2`.
 
 ## References
 
-* J. Newton, J. A. Thorne, *Symmetric power functoriality for holomorphic modular forms*,
-  Publ. Math. IHÉS **134** (2021), 1–116, p. 2.
+* J. Newton, J. A. Thorne, _Symmetric power functoriality for holomorphic modular forms_,
+  Publ. Math. IHÉS *134* (2021), 1–116, p. 2.
 -/
 
 public section
@@ -44,9 +49,9 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The first symmetric power Euler factor of a newform** is its `GL₂` Euler factor:
-if `{α, β}` are the Satake parameters of `f` at `p`, then
-`symPowerEulerFactor 1 α β x = 1 - a_p x + χ(p) p ^ (k - 1) x ^ 2`. -/
+/-- *The first symmetric power Euler factor of a newform* is its $`\operatorname{GL}_2` Euler
+factor: if {lean}`({α, β} : Multiset ℂ)` are the Satake parameters of {lean}`f` at {lean}`p`, then
+$`\operatorname{symPowerEulerFactor}(1, \alpha, \beta, x) = 1 - a_p x + \chi(p) p^{k - 1} x^2`. -/
 theorem symPowerEulerFactor_one_of_satakeParameters_eq_pair (f : Newform N k) {p : ℕ}
     {α β : ℂ} (h : f.satakeParameters p = {α, β}) (x : ℂ) :
     symPowerEulerFactor 1 α β x =
@@ -55,9 +60,10 @@ theorem symPowerEulerFactor_one_of_satakeParameters_eq_pair (f : Newform N k) {p
   obtain ⟨hs, hp⟩ := (f.satakeParameters_eq_pair_iff p).1 h
   rw [symPowerEulerFactor_one, hs, hp]
 
-/-- **The symmetric square Euler factor of a newform**: if `{α, β}` are the Satake parameters of
-`f` at `p`, then with `c = χ(p) p ^ (k - 1)`,
-`symPowerEulerFactor 2 α β x = 1 - (a_p ^ 2 - c) x + c (a_p ^ 2 - c) x ^ 2 - c ^ 3 x ^ 3`. -/
+/-- *The symmetric square Euler factor of a newform*: if {lean}`({α, β} : Multiset ℂ)` are the
+Satake parameters of {lean}`f` at {lean}`p`, then with $`c = \chi(p) p^{k - 1}`,
+$`\operatorname{symPowerEulerFactor}(2, \alpha, \beta, x) = 1 - (a_p^2 - c) x + c (a_p^2 - c) x^2 - c^3 x^3`.
+-/
 theorem symPowerEulerFactor_two_of_satakeParameters_eq_pair (f : Newform N k) {p : ℕ}
     {α β : ℂ} (h : f.satakeParameters p = {α, β}) (x : ℂ) :
     symPowerEulerFactor 2 α β x =
@@ -69,9 +75,10 @@ theorem symPowerEulerFactor_two_of_satakeParameters_eq_pair (f : Newform N k) {p
   obtain ⟨hs, hp⟩ := (f.satakeParameters_eq_pair_iff p).1 h
   rw [symPowerEulerFactor_two, hs, hp]
 
-/-- **The Euler product of the first symmetric power is `L(s, f)`**: for any choice of the
-Satake parameters `{α p, β p}` of `f` at every prime `p`,
-`∏_p symPowerEulerFactor 1 (α p) (β p) (p ^ (-s))⁻¹ = L(s, f)` for `Re s > (k + 1) / 2`. -/
+/-- *The Euler product of the first symmetric power is $`L(s, f)`*: for any choice of the Satake
+parameters $`\{\alpha(p), \beta(p)\}` of {lean}`f` at every prime $`p`,
+$`\prod_p \operatorname{symPowerEulerFactor}(1, \alpha(p), \beta(p), p^{-s})^{-1} = L(s, f)` for
+$`\operatorname{Re} s > (k + 1) / 2`. -/
 theorem LSeries_eulerProduct_hasProd_symPowerEulerFactor_one (f : Newform N k)
     (α β : ℕ → ℂ) (hαβ : ∀ p : ℕ, p.Prime → f.satakeParameters p = {α p, β p}) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :

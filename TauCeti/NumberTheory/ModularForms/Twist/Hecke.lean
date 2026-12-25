@@ -10,40 +10,46 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
 import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
 public import TauCeti.NumberTheory.ModularForms.Twist.SharpLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke operators and twists by Dirichlet characters
 
-Let `ψ` be a Dirichlet character modulo `M` and `f ∈ M_k(Γ₁(N), χ)`, and let `L` be a level
-with `N * M ∣ L` and `M * M ∣ L`, so that the twist `f ⊗ ψ` lies in `M_k(Γ₁(L), χψ²)`. At a
-prime `p ∤ L` the Hecke operators of the two levels are intertwined by the twist:
+Let $`\psi` be a Dirichlet character modulo $`M` and $`f \in M_k(\Gamma_1(N), \chi)`, and let $`L`
+be a level with $`N \cdot M \mid L` and $`M \cdot M \mid L`, so that the twist $`f \otimes \psi`
+lies in $`M_k(\Gamma_1(L), \chi\psi^2)`. At a prime $`p \nmid L` the Hecke operators of the two
+levels are intertwined by the twist:
 
-`T_p (f ⊗ ψ) = ψ(p) · (T_p f) ⊗ ψ`.
+$`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi`.
 
-On the `m`-th `q`-expansion coefficient this is the identity
-`ψ(pm) a_{pm} + χ(p)ψ(p)² p^{k-1} ψ(m/p) a_{m/p} = ψ(p) ψ(m) (a_{pm} + χ(p) p^{k-1} a_{m/p})`,
-the terms with `a_{m/p}` present only when `p ∣ m`; it uses only the multiplicativity of `ψ`.
-In particular, if `T_p f = c • f`, then `T_p (f ⊗ ψ) = (ψ(p) c) • (f ⊗ ψ)`: the twist satisfies the
-eigenrelation with eigenvalue `ψ(p) c`, and is a `T_p`-eigenvector whenever it is nonzero (the
-twist can annihilate a nonzero form). The coefficient computation only uses the nebentypus and
-the coefficients of the twist, so the same holds for the twist at the level of Atkin–Li, any `L`
-divisible by `N`, `M · cond(χψ)` and `M²` (`ModularForm.twistCharSpace`,
-`CuspForm.twistCharSpace`).
+On the $`m`-th $`q`-expansion coefficient this is the identity
+$`\psi(pm) a_{pm} + \chi(p)\psi(p)^2 p^{k-1} \psi(m/p) a_{m/p} = \psi(p) \psi(m) (a_{pm} + \chi(p) p^{k-1} a_{m/p})`,
+the terms with $`a_{m/p}` present only when $`p \mid m`; it uses only the multiplicativity of
+$`\psi`. In particular, if $`T_p f = c \cdot f`, then
+$`T_p (f \otimes \psi) = (\psi(p) c) \cdot (f \otimes \psi)`: the twist satisfies the eigenrelation
+with eigenvalue $`\psi(p) c`, and is a $`T_p`-eigenvector whenever it is nonzero (the twist can
+annihilate a nonzero form). The coefficient computation only uses the nebentypus and the
+coefficients of the twist, so the same holds for the twist at the level of Atkin–Li, any $`L`
+divisible by $`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`
+({name}`ModularForm.twistCharSpace`, {name}`CuspForm.twistCharSpace`).
 
 ## Main results
 
-* `ModularForm.heckeTNat_twist`: `T_p (f ⊗ ψ) = ψ(p) • (T_p f) ⊗ ψ` for `p ∤ L`.
-* `CuspForm.heckeTCuspNat_twist`: the same identity for cusp forms.
-* `CuspForm.heckeTCuspNat_twist_eq_smul`: the twist of a `T_p`-eigenrelation.
-* `ModularForm.heckeTNat_twistCharSpace`, `CuspForm.heckeTCuspNat_twistCharSpace`: the same
-  identity at the level of Atkin–Li.
-* `CuspForm.heckeTCuspNat_twistCharSpace_eq_smul`: the twist of a `T_p`-eigenrelation, at the
-  level of Atkin–Li.
+* {forward}`ModularForm.heckeTNat_twist`:
+  $`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi` for $`p \nmid L`.
+* {forward}`CuspForm.heckeTCuspNat_twist`: the same identity for cusp forms.
+* {forward}`CuspForm.heckeTCuspNat_twist_eq_smul`: the twist of a $`T_p`-eigenrelation.
+* {forward}`ModularForm.heckeTNat_twistCharSpace`, {forward}`CuspForm.heckeTCuspNat_twistCharSpace`:
+  the same identity at the level of Atkin–Li.
+* {forward}`CuspForm.heckeTCuspNat_twistCharSpace_eq_smul`: the twist of a $`T_p`-eigenrelation, at
+  the level of Atkin–Li.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Proposition 3.64.
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Proposition 3.64.
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978).
 -/
 
@@ -57,10 +63,11 @@ variable {M N L p : ℕ} {k : ℤ}
 
 namespace ModularForm
 
-/-- **The Hecke recurrence on twisted coefficients.** Let `f ∈ M_k(Γ₁(N), χ)`, let
-`F ∈ M_k(Γ₁(L), χψ²)` have the coefficients `ψ(n) aₙ(f)` of `f ⊗ ψ`, and let `G` have the
-coefficients `ψ(n) aₙ(T_p f)` of `(T_p f) ⊗ ψ`. Then `T_p F = ψ(p) • G` at a prime `p ∤ L`. The
-twist `f ⊗ ψ` can be realised at several levels; this is the computation they share. -/
+/-- *The Hecke recurrence on twisted coefficients.* Let $`f \in M_k(\Gamma_1(N), \chi)`, let
+$`F \in M_k(\Gamma_1(L), \chi\psi^2)` have the coefficients $`\psi(n) a_n(f)` of $`f \otimes \psi`,
+and let {lean}`G` have the coefficients $`\psi(n) a_n(T_p f)` of $`(T_p f) \otimes \psi`. Then
+$`T_p F = \psi(p) \cdot G` at a prime $`p \nmid L`. The twist $`f \otimes \psi` can be realised at
+several levels; this is the computation they share. -/
 private theorem heckeTNat_eq_smul_of_qExpansion_coeff [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) (hNL : N ∣ L) (hML : M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ)
@@ -94,10 +101,10 @@ private theorem heckeTNat_eq_smul_of_qExpansion_coeff [NeZero N] [NeZero L]
     rw [map_mul]
     ring
 
-/-- **Twisting intertwines the Hecke operators at a prime not dividing the level.** For a
-Dirichlet character `ψ` modulo `M`, `f ∈ M_k(Γ₁(N), χ)` and a prime `p ∤ L`,
-`T_p (f ⊗ ψ) = ψ(p) • (T_p f) ⊗ ψ`, with `T_p` taken at level `L` on the left and at level `N`
-on the right. -/
+/-- *Twisting intertwines the Hecke operators at a prime not dividing the level.* For a Dirichlet
+character {lean}`ψ` modulo {lean}`M`, $`f \in M_k(\Gamma_1(N), \chi)` and a prime $`p \nmid L`,
+$`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi`, with $`T_p` taken at level {lean}`L`
+on the left and at level {lean}`N` on the right. -/
 theorem heckeTNat_twist [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L) (hML : M * M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ)
@@ -109,10 +116,11 @@ theorem heckeTNat_twist [NeZero M] [NeZero N] [NeZero L]
     (ModularForm.qExpansion_twist_coeff ψ hNL hML f)
     (ModularForm.qExpansion_twist_coeff ψ hNL hML _)
 
-/-- **Twisting at the level of Atkin–Li intertwines the Hecke operators.** Let `L` be divisible
-by `N`, `M · cond(χψ)` and `M²`. For `f ∈ M_k(Γ₁(N), χ)` and a prime `p ∤ L`,
-`T_p (f ⊗ ψ) = ψ(p) • (T_p f) ⊗ ψ`, with `T_p` taken at level `L` on the left and at level `N`
-on the right. -/
+/-- *Twisting at the level of Atkin–Li intertwines the Hecke operators.* Let {lean}`L` be divisible
+by {lean}`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`. For
+$`f \in M_k(\Gamma_1(N), \chi)` and a prime $`p \nmid L`,
+$`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi`, with $`T_p` taken at level {lean}`L`
+on the left and at level {lean}`N` on the right. -/
 theorem heckeTNat_twistCharSpace [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -130,8 +138,9 @@ end ModularForm
 
 namespace CuspForm
 
-/-- **Twisting intertwines the Hecke operators on cusp forms.** For a Dirichlet character `ψ`
-modulo `M`, `f ∈ S_k(Γ₁(N), χ)` and a prime `p ∤ L`, `T_p (f ⊗ ψ) = ψ(p) • (T_p f) ⊗ ψ`. -/
+/-- *Twisting intertwines the Hecke operators on cusp forms.* For a Dirichlet character {lean}`ψ`
+modulo {lean}`M`, $`f \in S_k(\Gamma_1(N), \chi)` and a prime $`p \nmid L`,
+$`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi`. -/
 theorem heckeTCuspNat_twist [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L) (hML : M * M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ)
@@ -146,9 +155,10 @@ theorem heckeTCuspNat_twist [NeZero M] [NeZero N] [NeZero L]
   ext τ
   simpa using DFunLike.congr_fun h τ
 
-/-- **Twisting preserves a `T_p`-eigenrelation.** If `f ∈ S_k(Γ₁(N), χ)` satisfies
-`T_p f = c • f` at a prime `p ∤ L`, then `T_p (f ⊗ ψ) = (ψ(p) c) • (f ⊗ ψ)`. So `f ⊗ ψ` is a
-`T_p`-eigenvector with eigenvalue `ψ(p) c` whenever it is nonzero; the twist of a nonzero form
+/-- *Twisting preserves a $`T_p`-eigenrelation.* If $`f \in S_k(\Gamma_1(N), \chi)` satisfies
+$`T_p f = c \cdot f` at a prime $`p \nmid L`, then
+$`T_p (f \otimes \psi) = (\psi(p) c) \cdot (f \otimes \psi)`. So $`f \otimes \psi` is a
+$`T_p`-eigenvector with eigenvalue $`\psi(p) c` whenever it is nonzero; the twist of a nonzero form
 can vanish. -/
 theorem heckeTCuspNat_twist_eq_smul [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L) (hML : M * M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
@@ -160,9 +170,10 @@ theorem heckeTCuspNat_twist_eq_smul [NeZero M] [NeZero N] [NeZero L]
   rw [CuspForm.heckeTCuspNat_twist ψ hNL hML hf hp hpL, hc, ← CuspForm.twistₗ_apply,
     _root_.map_smul, CuspForm.twistₗ_apply, smul_smul]
 
-/-- **Twisting cusp forms at the level of Atkin–Li intertwines the Hecke operators.** Let `L` be
-divisible by `N`, `M · cond(χψ)` and `M²`. For `f ∈ S_k(Γ₁(N), χ)` and a prime `p ∤ L`,
-`T_p (f ⊗ ψ) = ψ(p) • (T_p f) ⊗ ψ`. -/
+/-- *Twisting cusp forms at the level of Atkin–Li intertwines the Hecke operators.* Let {lean}`L` be
+divisible by {lean}`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`. For
+$`f \in S_k(\Gamma_1(N), \chi)` and a prime $`p \nmid L`,
+$`T_p (f \otimes \psi) = \psi(p) \cdot (T_p f) \otimes \psi`. -/
 theorem heckeTCuspNat_twistCharSpace [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -185,9 +196,11 @@ theorem heckeTCuspNat_twistCharSpace [NeZero M] [NeZero N] [NeZero L]
   ext τ
   simpa using DFunLike.congr_fun h τ
 
-/-- **Twisting at the level of Atkin–Li preserves a `T_p`-eigenrelation.** Let `L` be divisible
-by `N`, `M · cond(χψ)` and `M²`. If `f ∈ S_k(Γ₁(N), χ)` satisfies `T_p f = c • f` at a prime
-`p ∤ L`, then its twist `f ⊗ ψ ∈ S_k(Γ₁(L), χψ²)` satisfies `T_p (f ⊗ ψ) = (ψ(p) c) • (f ⊗ ψ)`. -/
+/-- *Twisting at the level of Atkin–Li preserves a $`T_p`-eigenrelation.* Let {lean}`L` be divisible
+by {lean}`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`. If
+$`f \in S_k(\Gamma_1(N), \chi)` satisfies $`T_p f = c \cdot f` at a prime $`p \nmid L`, then its
+twist $`f \otimes \psi \in S_k(\Gamma_1(L), \chi\psi^2)` satisfies
+$`T_p (f \otimes \psi) = (\psi(p) c) \cdot (f \otimes \psi)`. -/
 theorem heckeTCuspNat_twistCharSpace_eq_smul [NeZero M] [NeZero N] [NeZero L]
     (ψ : DirichletCharacter ℂ M) {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)

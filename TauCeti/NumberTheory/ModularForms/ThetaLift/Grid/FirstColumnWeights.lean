@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.AuxiliaryModulus
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.QuotientCard
 
+set_option doc.verso true
+
 /-!
 # Change of modulus for the first-column lift weights
 
@@ -18,12 +20,16 @@ auxiliary ideal, depth and node ranks, not on the twist.
 
 ## Provenance
 
-* The weight comparison in `New.Data.exists_diagonalPeriodForm_transposedChain_eq`, via
-  `New.Data.exists_triangleGLCard_eq_mul_levelIndex`, in
-  `grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0).
+* The weight comparison in the source's lemma comparing diagonal period form weights along the
+  transposed chain, via the source's lemma expressing the triangle GL cardinality as a product with
+  the level index, in
+  [grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean][GridFirstColumns] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #51682](https://github.com/TauCetiProject/TauCeti/pull/51682).
+
+[GridFirstColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,10 +39,10 @@ open scoped NNReal NumberField
 
 namespace TauCeti.OneSidedBound.AdmissibleData
 
-/-- The product of the full residue group orders at the deep grid modulus is the
-product at the first-column modulus times a single power of the auxiliary ideal norm.
-Here `V i` indexes the basis at node `i`, for the weight of the `i`-th transposed lift; the nodes
-form any finite type `ι`. -/
+/-- The product of the full residue group orders at the deep grid modulus is the product at the
+first-column modulus times a single power of the auxiliary ideal norm. Here {lean}`V` applied to
+$`i` indexes the basis at node $`i`, for the weight of the $`i`-th transposed lift; the nodes form
+any finite type {lean}`ι`. -/
 theorem prod_natCard_GL_gridModulus_eq {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
     (D : AdmissibleData P vacuumBound x)
     (ξ : MFoldTwist (P.hostField (22 * D.e)) (D.p₀ * D.p₁ * D.N) (2 ^ D.e))

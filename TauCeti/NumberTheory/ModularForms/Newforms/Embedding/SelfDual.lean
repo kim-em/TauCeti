@@ -11,28 +11,30 @@ import TauCeti.Algebra.Group.Hom.Instances
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Basic
 
+set_option doc.verso true
+
 /-!
 # Self-duality under embeddings of newform coefficients
 
-A newform is self-dual if and only if its nebentypus equals its inverse and its Fourier
-coefficient `a_p` vanishes at each good prime outside any chosen finite set for which `χ(p) ≠ 1`.
+A newform is self-dual if and only if its nebentypus equals its inverse and its Fourier coefficient
+$`a_p` vanishes at each good prime outside any chosen finite set for which $`\chi(p) \ne 1`.
 Consequently, a coefficient-field embedding carrying the Fourier coefficients of one newform to
 those of another at all but finitely many indices coprime to the level preserves and reflects
-self-duality. In particular, the unique newform realizing an embedding of the coefficient field of
-a self-dual newform is itself self-dual. Taking the dual also commutes with transporting
-coefficients by a ring endomorphism of `ℂ`.
+self-duality. In particular, the unique newform realizing an embedding of the coefficient field of a
+self-dual newform is itself self-dual. Taking the dual also commutes with transporting coefficients
+by a ring endomorphism of $`\mathbb{C}`.
 
 ## Provenance
 
-The earlier statement `exists_selfDual_galoisConjugate_newform_of_isSelfDual` appears in
-[AINTLIB #5216](https://github.com/CBirkbeck/AINTLIB/pull/5216).
-Xiangmiao Yin used the good-prime criterion to transport self-duality.
+The earlier statement (the existence of a self-dual Galois-conjugate newform from self-duality)
+appears in [AINTLIB #5216](https://github.com/CBirkbeck/AINTLIB/pull/5216). Xiangmiao Yin used the
+good-prime criterion to transport self-duality.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §6.5.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13.
-* K. A. Ribet, *Galois representations attached to eigenforms with Nebentypus*, Proposition 3.3.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §6.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13.
+* K. A. Ribet, _Galois representations attached to eigenforms with Nebentypus_, Proposition 3.3.
 -/
 
 public section
@@ -68,7 +70,7 @@ theorem isSelfDual_iff_of_qExpansion_coeff_eq_map {N : ℕ} [NeZero N] {k : ℤ}
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
 /-- Taking the dual of a newform commutes with transporting its coefficients by a ring
-endomorphism `σ` of `ℂ`. -/
+endomorphism {name}`σ` of $`\mathbb{C}`. -/
 theorem eq_conj_of_qExpansion_coeff_eq_map (σ : ℂ →+* ℂ) {f g g' : Newform N k}
     (hg : ∀ n : ℕ+, (qExpansion 1 g.toCuspForm).coeff n =
       σ ((qExpansion 1 f.toCuspForm).coeff n))

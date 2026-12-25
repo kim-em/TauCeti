@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.ModularForms.LFunction.Depletion
 public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Classification
 
+set_option doc.verso true
+
 /-!
 # Trivial Euler factors of newforms
 
-For a positive-weight newform, removing the Euler factor at a prime `p` preserves its
-entire L-function exactly when the level exponent exceeds both one and the exponent of `p`
+For a positive-weight newform, removing the Euler factor at a prime $`p` preserves its
+entire L-function exactly when the level exponent exceeds both one and the exponent of $`p`
 in the conductor of the nebentypus.
 -/
 
@@ -22,8 +24,8 @@ namespace HeckeRing.GL2.Newform
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-- The entire L-function is unchanged by removing the Euler factor at `p` exactly when the
-level exponent exceeds both one and the conductor exponent at `p`. -/
+/-- The entire L-function is unchanged by removing the Euler factor at {lean}`p` exactly when the
+level exponent exceeds both one and the conductor exponent at {lean}`p`. -/
 theorem L_depletion_eq_iff (f : Newform N k) (hk : 0 < k) [hp : Fact p.Prime]
     {L : ℕ} [NeZero L] (hNL : N * p ∣ L) (hpL : p * p ∣ L) :
     ModularForm.L hk (CuspForm.depletion p hNL hpL f.toCuspForm) = ModularForm.L hk f.toCuspForm ↔

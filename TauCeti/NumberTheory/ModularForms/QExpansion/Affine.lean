@@ -10,34 +10,39 @@ public import TauCeti.RingTheory.LaurentSeries.Rescale
 public import TauCeti.Analysis.Complex.UpperHalfPlane.FixedDetMatrices
 import TauCeti.NumberTheory.ModularForms.QExpansion.Order
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Laurent `q`-expansions under real translations and positive scalings
+# Laurent $`q`-expansions under real translations and positive scalings
 
-For a function `f` on the upper half-plane, the translate `τ ↦ f (x + τ)` by a real number `x`
-and the rescaling `τ ↦ f (c τ)` by a positive real number `c` again have Laurent
-`q`-expansions, read off from that of `f`:
+For a function $`f` on the upper half-plane, the translate $`\tau \mapsto f (x + \tau)` by a real
+number $`x` and the rescaling $`\tau \mapsto f(c \tau)` by a positive real number $`c` again have
+Laurent $`q`-expansions, read off from that of $`f`:
 
-* if `f` is `h`-periodic, then the Laurent `q`-expansion of `τ ↦ f (x + τ)` at period `h` is
-  that of `f` rescaled by the unit `𝕢 h x = exp (2 π i x / h)`: the coefficient of `qᵐ` is
-  multiplied by `(𝕢 h x) ^ m`;
-* the Laurent `q`-expansion of `τ ↦ f (c τ)` at period `h / c` is that of `f` at period `h`,
-  because `exp (2 π i τ c / h) = exp (2 π i (c τ) / h)`.
+* if $`f` is $`h`-periodic, then the Laurent $`q`-expansion of $`\tau \mapsto f (x + \tau)` at
+  period $`h` is that of $`f` rescaled by the unit $`\mathbb{q}(h, x) = \exp(2 \pi i x / h)`: the
+  coefficient of $`q^m` is multiplied by $`(\mathbb{q} h x)^m`;
+* the Laurent $`q`-expansion of $`\tau \mapsto f(c \tau)` at period $`h / c` is that of $`f` at
+  period $`h`, because $`\exp(2 \pi i \tau c / h) = \exp(2 \pi i (c(\tau)) / h)`.
 
-Combined with the change of period `TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`, these
-compute the expansion of `τ ↦ f ((a τ + b) / d)` at period `a d` for an upper-triangular integral
-representative `(a b; 0 d)` and a `1`-periodic `f`: it is the expansion of `f` rescaled by
-`exp (2 π i b / d)` and expanded by `q ↦ q^{a²}`. For `f = j` these are the values of the modular
-invariant along the cyclic isogenies of degree `a d`.
+Combined with the change of period {name}`TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`, these
+compute the expansion of $`\tau \mapsto f ((a \tau + b) / d)` at period $`a d` for an
+upper-triangular integral representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` and a
+$`1`-periodic $`f`: it is the expansion of $`f` rescaled by $`\exp(2 \pi i b / d)` and expanded by
+$`q \mapsto q^{a^2}`. For $`f = j` these are the values of the modular invariant along the cyclic
+isogenies of degree $`a d`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.qExpansion_vadd`: the `q`-expansion of a translate.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_vadd`: the Laurent `q`-expansion of a translate.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_pos_real_smul`: the Laurent `q`-expansion of a
+* {forward}`TauCeti.UpperHalfPlane.qExpansion_vadd`: the $`q`-expansion of a translate.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_vadd`: the Laurent $`q`-expansion of a
+  translate.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_pos_real_smul`: the Laurent $`q`-expansion of a
   rescaling.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_comp_toGLReal_smul`: the Laurent `q`-expansion along
-  an upper-triangular integral matrix.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_comp_toGLReal_smul`: the Laurent $`q`-expansion
+  along an upper-triangular integral matrix.
 -/
 
 public section
@@ -51,14 +56,15 @@ namespace TauCeti.UpperHalfPlane
 
 variable {h : ℝ} {f : ℍ → ℂ}
 
-/-- The local parameter of a translate: `𝕢 h (x + τ) = 𝕢 h x * 𝕢 h τ`. -/
+/-- The local parameter of a translate: {lean}`𝕢 h (x + τ) = 𝕢 h x * 𝕢 h τ`. -/
 theorem qParam_vadd (h x : ℝ) (τ : ℍ) : 𝕢 h ↑(x +ᵥ τ) = 𝕢 h x * 𝕢 h τ := by
   simp only [coe_vadd, Periodic.qParam, mul_add, add_div, Complex.exp_add]
 
 /-! ### Translations -/
 
-/-- Off `q = 0` and inside the unit disc, the cusp function of a translate `τ ↦ f (x + τ)` of an
-`h`-periodic function is the cusp function of `f` at `𝕢 h x * q`. -/
+/-- Off $`q = 0` and inside the unit disc, the cusp function of a translate
+$`\tau \mapsto f (x + \tau)` of an {lean}`h`-periodic function is the cusp function of {lean}`f` at
+{forward_lean}`𝕢 h x * q`. -/
 theorem cuspFunction_vadd_eventuallyEq (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (x : ℝ) :
     cuspFunction h (fun τ ↦ f (x +ᵥ τ)) =ᶠ[𝓝[≠] 0] fun q ↦ cuspFunction h f (𝕢 h x * q) := by
@@ -71,32 +77,33 @@ theorem cuspFunction_vadd_eventuallyEq (hh : 0 < h) (hfper : Periodic (f ∘ ofC
   conv_rhs => rw [← hτ]
   rw [← qParam_vadd, eq_cuspFunction _ hh.ne' hfper]
 
-/-- The translate of an `h`-periodic function by a real number is `h`-periodic. -/
+/-- The translate of an {lean}`h`-periodic function by a real number is {lean}`h`-periodic. -/
 theorem periodic_vadd_comp_ofComplex (hfper : Periodic (f ∘ ofComplex) h) (x : ℝ) :
     Periodic ((fun τ ↦ f (x +ᵥ τ)) ∘ ofComplex) h :=
   periodic_comp_ofComplex_iff.mpr fun τ ↦ by
     rw [vadd_vadd, add_comm, ← vadd_vadd]
     exact periodic_comp_ofComplex_iff.mp hfper _
 
-/-- The cusp function of a translate of an `h`-periodic function with analytic cusp function is
-analytic at `0`, and near `0` it is the cusp function of `f` at `𝕢 h x * q`. -/
+/-- The cusp function of a translate of an {lean}`h`-periodic function with analytic cusp function
+is analytic at $`0`, and near $`0` it is the cusp function of {lean}`f` at
+{forward_lean}`𝕢 h x * q`. -/
 theorem cuspFunction_vadd_eventuallyEq_nhds (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) (x : ℝ) :
     cuspFunction h (fun τ ↦ f (x +ᵥ τ)) =ᶠ[𝓝 0] fun q ↦ cuspFunction h f (𝕢 h x * q) :=
   cuspFunction_eventuallyEq_nhds_of_continuousAt (cuspFunction_vadd_eventuallyEq hh hfper x)
     (hf.continuousAt.comp_of_eq (by fun_prop) (mul_zero _))
 
-/-- The cusp function of a translate of an `h`-periodic function with analytic cusp function is
-analytic at `0`. -/
+/-- The cusp function of a translate of an {lean}`h`-periodic function with analytic cusp function
+is analytic at $`0`. -/
 theorem analyticAt_cuspFunction_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) (x : ℝ) :
     AnalyticAt ℂ (cuspFunction h fun τ ↦ f (x +ᵥ τ)) 0 :=
   (hf.comp_of_eq (by fun_prop) (mul_zero _)).congr
     (cuspFunction_vadd_eventuallyEq_nhds hh hfper hf x).symm
 
-/-- **The `q`-expansion of a translate.** For an `h`-periodic function `f` with analytic cusp
-function, the `q`-expansion of `τ ↦ f (x + τ)` is that of `f` rescaled by `𝕢 h x`: its `m`-th
-coefficient is `(𝕢 h x) ^ m` times that of `f`. -/
+/-- *The $`q`-expansion of a translate.* For an {lean}`h`-periodic function {lean}`f` with analytic
+cusp function, the $`q`-expansion of $`\tau \mapsto f (x + \tau)` is that of {lean}`f` rescaled by
+{lean}`𝕢 h x`: its $`m`-th coefficient is $`(\mathbb{q} h x)^m` times that of {lean}`f`. -/
 theorem qExpansion_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) (x : ℝ) :
     qExpansion h (fun τ ↦ f (x +ᵥ τ)) = PowerSeries.rescale (𝕢 h x) (qExpansion h f) := by
@@ -120,18 +127,18 @@ theorem qExpansion_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     FormalMultilinearSeries.compContinuousLinearMap_apply]
   simp [L]
 
-/-- The cusp function of a translate of an `h`-periodic function with meromorphic cusp function
-is meromorphic at `0`. -/
+/-- The cusp function of a translate of an {lean}`h`-periodic function with meromorphic cusp
+function is meromorphic at $`0`. -/
 theorem meromorphicAt_cuspFunction_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) (x : ℝ) :
     MeromorphicAt (cuspFunction h fun τ ↦ f (x +ᵥ τ)) 0 :=
   (MeromorphicAt.comp_analyticAt (g := (𝕢 h x * ·)) (by rwa [mul_zero]) (by fun_prop)).congr
     (cuspFunction_vadd_eventuallyEq hh hfper x).symm
 
-/-- **The Laurent `q`-expansion of a translate.** For an `h`-periodic function `f` with
-meromorphic cusp function, the Laurent `q`-expansion of `τ ↦ f (x + τ)` is that of `f` rescaled
-by the unit `𝕢 h x`: its coefficient of `qᵐ` is `(𝕢 h x) ^ m` times that of `f`, for every
-integer `m`. -/
+/-- *The Laurent $`q`-expansion of a translate.* For an {lean}`h`-periodic function {lean}`f` with
+meromorphic cusp function, the Laurent $`q`-expansion of $`\tau \mapsto f (x + \tau)` is that of
+{lean}`f` rescaled by the unit {lean}`𝕢 h x`: its coefficient of $`q^m` is $`(\mathbb{q} h x)^m`
+times that of {lean}`f`, for every integer $`m`. -/
 theorem laurentQExpansion_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) (x : ℝ) :
     laurentQExpansion h (fun τ ↦ f (x +ᵥ τ)) =
@@ -161,15 +168,16 @@ theorem laurentQExpansion_vadd (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) 
 
 /-! ### Positive scalings -/
 
-/-- The local parameter of a rescaling: `𝕢 (h / c) τ = 𝕢 h (c τ)`. -/
+/-- The local parameter of a rescaling: $`\mathbb{q}(h / c, \tau) = \mathbb{q}(h, c \tau)`. -/
 theorem qParam_div_pos_real (h : ℝ) (c : {x : ℝ // 0 < x}) (τ : ℍ) :
     𝕢 (h / c) τ = 𝕢 h ↑(c • τ) := by
   simp only [Periodic.qParam, coe_pos_real_smul, Complex.real_smul, Complex.ofReal_div]
   congr 1
   field_simp [Complex.ofReal_ne_zero.mpr c.property.ne']
 
-/-- Off `q = 0` and inside the unit disc, the cusp function of a rescaling `τ ↦ f (c τ)` at
-period `h / c` is the cusp function of `f` at period `h`. -/
+/-- Off $`q = 0` and inside the unit disc, the cusp function of a rescaling
+$`\tau \mapsto f(c \tau)` at period $`h / c` is the cusp function of {lean}`f` at period {lean}`h`.
+-/
 theorem cuspFunction_pos_real_smul_eventuallyEq (hh : 0 < h) (c : {x : ℝ // 0 < x})
     (f : ℍ → ℂ) :
     cuspFunction (h / c) (fun τ ↦ f (c • τ)) =ᶠ[𝓝[≠] 0] cuspFunction h f := by
@@ -186,14 +194,14 @@ theorem cuspFunction_pos_real_smul_eventuallyEq (hh : 0 < h) (c : {x : ℝ // 0 
   simp only [coe_pos_real_smul, Periodic.invQParam, Complex.real_smul, Complex.ofReal_div]
   field_simp [Complex.ofReal_ne_zero.mpr c.property.ne']
 
-/-- The cusp function at period `h / c` of a rescaling `τ ↦ f (c τ)` is meromorphic at `0` when
-the cusp function of `f` at period `h` is. -/
+/-- The cusp function at period $`h / c` of a rescaling $`\tau \mapsto f(c \tau)` is meromorphic at
+$`0` when the cusp function of {lean}`f` at period {lean}`h` is. -/
 theorem meromorphicAt_cuspFunction_pos_real_smul (hh : 0 < h) (c : {x : ℝ // 0 < x})
     (hf : MeromorphicAt (cuspFunction h f) 0) :
     MeromorphicAt (cuspFunction (h / c) fun τ ↦ f (c • τ)) 0 :=
   hf.congr (cuspFunction_pos_real_smul_eventuallyEq hh c f).symm
 
-/-- The rescaling of an `h`-periodic function by `c` is `h / c`-periodic. -/
+/-- The rescaling of an {lean}`h`-periodic function by {lean}`c` is $`h / c`-periodic. -/
 theorem periodic_pos_real_smul_comp_ofComplex (hfper : Periodic (f ∘ ofComplex) h)
     (c : {x : ℝ // 0 < x}) :
     Periodic ((fun τ ↦ f (c • τ)) ∘ ofComplex) ((h / c : ℝ) : ℂ) :=
@@ -205,8 +213,9 @@ theorem periodic_pos_real_smul_comp_ofComplex (hfper : Periodic (f ∘ ofComplex
     rw [hc]
     exact periodic_comp_ofComplex_iff.mp hfper _
 
-/-- **The Laurent `q`-expansion of a rescaling.** The Laurent `q`-expansion of `τ ↦ f (c τ)` at
-period `h / c` is the Laurent `q`-expansion of `f` at period `h`. -/
+/-- *The Laurent $`q`-expansion of a rescaling.* The Laurent $`q`-expansion of
+$`\tau \mapsto f(c \tau)` at period $`h / c` is the Laurent $`q`-expansion of {lean}`f` at period
+{lean}`h`. -/
 theorem laurentQExpansion_pos_real_smul (hh : 0 < h) (c : {x : ℝ // 0 < x})
     (hf : MeromorphicAt (cuspFunction h f) 0) :
     laurentQExpansion (h / c) (fun τ ↦ f (c • τ)) = laurentQExpansion h f := by
@@ -235,7 +244,8 @@ open FixedDetMatrices
 
 variable {m : ℤ} {A : FixedDetMatrix (Fin 2) ℤ m}
 
-/-- The width bookkeeping for a representative `(a b; 0 d)`: `a ^ 2 * (d / a) = m`. -/
+/-- The width bookkeeping for a representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`:
+$`a^2 \cdot (d / a) = m`. -/
 private theorem natAbs_sq_mul_inv_repsScale (hm : 0 < m) (hA : A ∈ reps m) :
     ((((A.val 0 0).natAbs ^ 2).toPNat' : ℕ) : ℝ) * (repsScale hm hA : ℝ)⁻¹ = m := by
   have ha : 0 < (A.val 0 0).natAbs ^ 2 := pow_pos (Int.natAbs_pos.mpr hA.2.1.ne') 2
@@ -271,19 +281,21 @@ private theorem meromorphicAt_cuspFunction_and_laurentQExpansion_comp_toGLReal_s
   rw [laurentQExpansion_pnat_mul hper' hmer', laurentQExpansion_pos_real_smul one_pos c hmer,
     laurentQExpansion_vadd one_pos hfper hf]
 
-/-- Along an upper-triangular representative `(a b; 0 d)` of positive determinant `m`, the
-function `τ ↦ f ((a τ + b) / d)` of a `1`-periodic `f` with meromorphic cusp function has a
-meromorphic cusp function at period `m`. -/
+/-- Along an upper-triangular representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of
+positive determinant {lean}`m`, the function $`\tau \mapsto f ((a \tau + b) / d)` of a $`1`-periodic
+{lean}`f` with meromorphic cusp function has a meromorphic cusp function at period {lean}`m`. -/
 theorem meromorphicAt_cuspFunction_comp_toGLReal_smul (hm : 0 < m) (hA : A ∈ reps m)
     (hfper : Periodic (f ∘ ofComplex) 1) (hf : MeromorphicAt (cuspFunction 1 f) 0) :
     MeromorphicAt (cuspFunction m fun τ ↦ f (toGLReal hm.ne' A • τ)) 0 :=
   (meromorphicAt_cuspFunction_and_laurentQExpansion_comp_toGLReal_smul hm hA hfper hf).1
 
-/-- **The Laurent `q`-expansion along an upper-triangular matrix.** For a representative
-`(a b; 0 d)` of positive determinant `m` and a `1`-periodic `f` with meromorphic cusp function,
-the Laurent expansion of `τ ↦ f ((a τ + b) / d)` at period `m` is that of `f` rescaled by
-`exp (2 π i b / d)` and expanded by `X ↦ X ^ (a ^ 2)`: if `f = ∑ₖ cₖ qᵏ`, then
-`f ((a τ + b) / d) = ∑ₖ cₖ e^{2πibk/d} q_m^{a² k}` with `q_m = e^{2πiτ/m}`. -/
+/-- *The Laurent $`q`-expansion along an upper-triangular matrix.* For a representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of positive determinant {lean}`m` and a
+$`1`-periodic {lean}`f` with meromorphic cusp function, the Laurent expansion of
+$`\tau \mapsto f ((a \tau + b) / d)` at period {lean}`m` is that of {lean}`f` rescaled by
+$`\exp(2 \pi i b / d)` and expanded by $`X \mapsto X^{a^2}`: if $`f = \sum_k c_k q^k`, then
+$`f((a \tau + b) / d) = \sum_k c_k e^{2 \pi i b k / d} q_m^{a^2 k}` with
+$`q_m = e^{2 \pi i \tau / m}`. -/
 theorem laurentQExpansion_comp_toGLReal_smul (hm : 0 < m) (hA : A ∈ reps m)
     (hfper : Periodic (f ∘ ofComplex) 1) (hf : MeromorphicAt (cuspFunction 1 f) 0) :
     laurentQExpansion m (fun τ ↦ f (toGLReal hm.ne' A • τ)) =

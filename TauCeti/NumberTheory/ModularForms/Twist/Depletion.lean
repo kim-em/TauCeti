@@ -11,49 +11,56 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depletion, and twists by imprimitive characters
 
-The `d`-depletion `f - V_d U_d f` of a modular form `f` for `Γ₁(N)`
-(`TauCeti/NumberTheory/ModularForms/HeckeSlash/UpperTri/Depletion.lean`) deletes the
-`q`-expansion terms whose index is divisible by `d`, and lands at level `Γ₁(L)` whenever
-`N * d ∣ L` and `d * d ∣ L`. These are exactly the conditions under which
-`TauCeti/NumberTheory/ModularForms/Twist/Basic.lean` places the twist `f ⊗ Φ` of `f` by a function
-`Φ` modulo `d` at level `Γ₁(L)`.
+The $`d`-depletion $`f - V_d U_d f` of a modular form $`f` for $`\Gamma_1(N)`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Depletion`) deletes the
+$`q`-expansion terms whose index is divisible by $`d`, and lands at level $`\Gamma_1(L)` whenever
+$`N \cdot d \mid L` and $`d \cdot d \mid L`. These are exactly the conditions under which
+{module}`TauCeti.NumberTheory.ModularForms.Twist.Basic` places the twist $`f \otimes \Phi` of $`f`
+by a function $`\Phi` modulo $`d` at level $`\Gamma_1(L)`.
 
-The twist by a Dirichlet character `ψ` uses its zero extension, so it already deletes the
-coefficients at the indices sharing a prime with the modulus. Raising the modulus of `ψ` by a
-prime `p` therefore deletes the multiples of `p` as well, and that is the `p`-depletion:
+The twist by a Dirichlet character $`\psi` uses its zero extension, so it already deletes the
+coefficients at the indices sharing a prime with the modulus. Raising the modulus of $`\psi` by a
+prime $`p` therefore deletes the multiples of $`p` as well, and that is the $`p`-depletion:
 
-`f ⊗ ψ' = (f ⊗ ψ) - V_p U_p (f ⊗ ψ)`, for `ψ'` the character `ψ` read modulo `M p`.
+$`f \otimes \psi' = (f \otimes \psi) - V_p U_p (f \otimes \psi)`, for $`\psi'` the character $`\psi`
+read modulo $`M p`.
 
-Both sides are compared as functions on `ℍ`, since the two constructions land at their own
-levels. If `ψ` is induced from a character `ψ₀` of modulus `r ∣ m`, write `m = r p₁ ⋯ pₛ` with
-primes `pᵢ`. Applying the identity once for each `pᵢ`, the twist `f ⊗ ψ` is the iterated
-depletion of `f ⊗ ψ₀` at `p₁, …, pₛ`. A depletion at a prime that already divides the modulus
-changes nothing (`coe_depletion_twist_of_not_coprime`), and depleting twice at the same index
-is depleting once (`coe_depletion_depletion`), so only the primes dividing `m` but not `r` act,
-each once. The first case, `ψ₀ = 1` modulo `1`, says that the twist by the trivial character
-modulo `p` is the `p`-depletion. It is not `f`: the trivial character modulo `2` has conductor
-`1`, but it vanishes at the even integers.
+Both sides are compared as functions on $`\mathbb{H}`, since the two constructions land at their own
+levels. If $`\psi` is induced from a character $`\psi_0` of modulus $`r \mid m`, write
+$`m = r p_1 \cdots p_s` with primes $`p_i`. Applying the identity once for each $`p_i`, the twist
+$`f \otimes \psi` is the iterated depletion of $`f \otimes \psi_0` at $`p_1, \ldots, p_s`. A
+depletion at a prime that already divides the modulus changes nothing
+({forward}`ModularForm.coe_depletion_twist_of_not_coprime`), and depleting twice at the same index
+is depleting once ({name}`ModularForm.coe_depletion_depletion`), so only the primes dividing $`m`
+but not $`r` act, each once. The first case, $`\psi_0 = 1` modulo $`1`, says that the twist by the
+trivial character modulo $`p` is the $`p`-depletion. It is not $`f`: the trivial character modulo
+$`2` has conductor $`1`, but it vanishes at the even integers.
 
 ## Main results
 
-* `ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`,
-  `CuspForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`: raising the modulus of the character
-  by a prime `p` replaces the twist by its `p`-depletion.
-* `ModularForm.coe_depletion_twist_of_not_coprime`, `CuspForm.coe_depletion_twist_of_not_coprime`:
-  depleting at an index `d` not coprime to the modulus of the character does not change the twist.
-* `ModularForm.coe_twist_one_eq_coe_depletion`, `CuspForm.coe_twist_one_eq_coe_depletion`: the
-  twist by the trivial character modulo a prime `p` is the `p`-depletion.
+* {forward}`ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`,
+  {forward}`CuspForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`: raising the modulus of the
+  character by a prime $`p` replaces the twist by its $`p`-depletion.
+* {forward}`ModularForm.coe_depletion_twist_of_not_coprime`,
+  {forward}`CuspForm.coe_depletion_twist_of_not_coprime`: depleting at an index $`d` not coprime to
+  the modulus of the character does not change the twist.
+* {forward}`ModularForm.coe_twist_one_eq_coe_depletion`,
+  {forward}`CuspForm.coe_twist_one_eq_coe_depletion`: the twist by the trivial character modulo a
+  prime $`p` is the $`p`-depletion.
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), 221–243, §3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.64.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.64.
 -/
 
 public noncomputable section
@@ -68,11 +75,11 @@ variable {N L M d p : ℕ} {k : ℤ}
 
 /-! ### Twists by imprimitive characters -/
 
-/-- **Raising the modulus of the character by a prime depletes the twist.** For a Dirichlet
-character `ψ` modulo `M` and a prime `p`, the twist of `f` by `ψ` read modulo `M * p` is the
-`p`-depletion of the twist of `f` by `ψ`: the zero extension modulo `M * p` vanishes at the
-multiples of `p` and agrees with `ψ` elsewhere. The two sides are compared as functions, each at
-its own level. -/
+/-- *Raising the modulus of the character by a prime depletes the twist.* For a Dirichlet character
+{lean}`ψ` modulo {lean}`M` and a prime {lean}`p`, the twist of {lean}`f` by {lean}`ψ` read modulo
+$`M \cdot p` is the {lean}`p`-depletion of the twist of {lean}`f` by {lean}`ψ`: the zero extension
+modulo $`M \cdot p` vanishes at the multiples of {lean}`p` and agrees with {lean}`ψ` elsewhere. The
+two sides are compared as functions, each at its own level. -/
 theorem _root_.ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist [NeZero M]
     [NeZero p] {L' L'' : ℕ} [NeZero L''] (hp : p.Prime) (ψ : DirichletCharacter ℂ M)
     (hNL : N * M ∣ L) (hML : M * M ∣ L) (hNL' : N * (M * p) ∣ L') (hML' : M * p * (M * p) ∣ L')
@@ -87,9 +94,10 @@ theorem _root_.ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist [NeZ
     DirichletCharacter.changeLevel_mul_prime_natCast hp]
   split_ifs <;> simp
 
-/-- **Depleting at an index not coprime to the modulus does not change the twist.** If `d` is
-not coprime to `M` (for instance a divisor `d ≠ 1` of `M`), the twist of `f` by a character
-modulo `M` already vanishes at the multiples of `d`, which share a factor with `M`. -/
+/-- *Depleting at an index not coprime to the modulus does not change the twist.* If {lean}`d` is
+not coprime to {lean}`M` (for instance a divisor $`d \ne 1` of {lean}`M`), the twist of {lean}`f` by
+a character modulo {lean}`M` already vanishes at the multiples of {lean}`d`, which share a factor
+with {lean}`M`. -/
 theorem _root_.ModularForm.coe_depletion_twist_of_not_coprime [NeZero M] [NeZero d] {L' : ℕ}
     [NeZero L'] (hdM : ¬ d.Coprime M) (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L)
     (hML : M * M ∣ L) (hLL' : L * d ∣ L') (hdL' : d * d ∣ L')
@@ -105,9 +113,10 @@ theorem _root_.ModularForm.coe_depletion_twist_of_not_coprime [NeZero M] [NeZero
         ((ZMod.isUnit_iff_coprime n M).mp hu))), zero_mul]
   · rfl
 
-/-- **The twist by the trivial character modulo a prime `p` is the `p`-depletion.** The trivial
-character modulo `p` has conductor `1`, but its zero extension vanishes at the multiples of `p`,
-so the twist deletes those coefficients of `f` and keeps the others. -/
+/-- *The twist by the trivial character modulo a prime {lean}`p` is the {lean}`p`-depletion.* The
+trivial character modulo {lean}`p` has conductor $`1`, but its zero extension vanishes at the
+multiples of {lean}`p`, so the twist deletes those coefficients of {lean}`f` and keeps the others.
+-/
 theorem _root_.ModularForm.coe_twist_one_eq_coe_depletion [NeZero p] {L' : ℕ}
     [NeZero L'] (hp : p.Prime) (hNL : N * p ∣ L) (hpL : p * p ∣ L) (hNL' : N * p ∣ L')
     (hpL' : p * p ∣ L') (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -123,8 +132,8 @@ theorem _root_.ModularForm.coe_twist_one_eq_coe_depletion [NeZero p] {L' : ℕ}
   · rw [zero_mul]
   · exact absurd ((Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpn))) hn
 
-/-- **Depleting a twisted cusp form at an index not coprime to the modulus does not change
-it.** The cusp-form reading of `ModularForm.coe_depletion_twist_of_not_coprime`. -/
+/-- *Depleting a twisted cusp form at an index not coprime to the modulus does not change
+it.* The cusp-form reading of {name}`ModularForm.coe_depletion_twist_of_not_coprime`. -/
 theorem _root_.CuspForm.coe_depletion_twist_of_not_coprime [NeZero M] [NeZero d] {L' : ℕ}
     [NeZero L'] (hdM : ¬ d.Coprime M) (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L)
     (hML : M * M ∣ L) (hLL' : L * d ∣ L') (hdL' : d * d ∣ L')
@@ -134,8 +143,8 @@ theorem _root_.CuspForm.coe_depletion_twist_of_not_coprime [NeZero M] [NeZero d]
   rw [CuspForm.coe_depletion, CuspForm.coe_twist, ← ModularForm.twist_coe_cuspForm]
   exact ModularForm.coe_depletion_twist_of_not_coprime hdM ψ hNL hML hLL' hdL' _
 
-/-- **Raising the modulus of the character by a prime depletes the twist of a cusp form.** The
-cusp-form reading of `ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`. -/
+/-- *Raising the modulus of the character by a prime depletes the twist of a cusp form.* The
+cusp-form reading of {name}`ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist`. -/
 theorem _root_.CuspForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist [NeZero M]
     [NeZero p] {L' L'' : ℕ} [NeZero L''] (hp : p.Prime) (ψ : DirichletCharacter ℂ M)
     (hNL : N * M ∣ L) (hML : M * M ∣ L) (hNL' : N * (M * p) ∣ L') (hML' : M * p * (M * p) ∣ L')
@@ -147,8 +156,8 @@ theorem _root_.CuspForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist [NeZero
   exact ModularForm.coe_twist_changeLevel_mul_eq_coe_depletion_twist hp ψ hNL hML hNL' hML'
     hLL'' hpL'' _
 
-/-- **The twist of a cusp form by the trivial character modulo a prime `p` is its
-`p`-depletion.** -/
+/-- *The twist of a cusp form by the trivial character modulo a prime {lean}`p` is its
+{lean}`p`-depletion.* -/
 theorem _root_.CuspForm.coe_twist_one_eq_coe_depletion [NeZero p] {L' : ℕ}
     [NeZero L'] (hp : p.Prime) (hNL : N * p ∣ L) (hpL : p * p ∣ L) (hNL' : N * p ∣ L')
     (hpL' : p * p ∣ L') (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :

@@ -9,17 +9,23 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.Codimension
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Dimension of the ramified source of a theta lift
 
 The ramification conditions are the kernels of the cyclic sums of the level-prime translations.
 Given the fixed-space bound for one translation, intersecting the conditions loses at most a
-fraction `f / (N - 1)` of the source dimension, where `f` bounds the number of places involved.
-The separation of the level prime from the prime-sum scale bounds this fraction by `b⁻⁸`.
+fraction $`f / (N - 1)` of the source dimension, where $`f` bounds the number of places involved.
+The separation of the level prime from the prime-sum scale bounds this fraction by $`b^{-8}`.
 
-The bounds are those of `New.Data.le_finrank_ramifiedSourceForms` and
-`New.Data.f_div_N_sub_one_le` in `grh/src/New/UpperBound/Size/ShortColumns.lean` of
-lsernau/grh-lean (`72fead1`).
+The bounds are those of [New.Data.le_finrank_ramifiedSourceForms][ShortColumns-944] and the
+source's upper bound on $`f / (N - 1)` in
+[grh/src/New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ShortColumns.lean)
+of lsernau/grh-lean (commit [72fead1][grh-72fead1]).
+
+[ShortColumns-944]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L944
+[grh-72fead1]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,7 +35,7 @@ open Module
 namespace TauCeti.OneSidedBound
 
 /-- The simultaneous cyclic norm conditions at the level prime leave at least the indicated
-fraction of the source. Here `f` is an upper bound on the number of local conditions. -/
+fraction of the source. Here {lean}`f` is an upper bound on the number of local conditions. -/
 theorem le_finrank_ramifiedSourceForms {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
     [Fintype ι] (z : ι → Module.End K V) {N f : ℕ} (hN : 1 ≤ N) (hf : Fintype.card ι ≤ f)
     (hz : ∀ w, z w ^ (N - 1) = 1)
@@ -61,8 +67,8 @@ theorem le_finrank_ramifiedSourceForms {K V ι : Type*} [Field K] [AddCommGroup 
     exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr this) (Nat.cast_nonneg _)).trans
       (Nat.cast_nonneg _)
 
-/-- For a scale `b` dominating the number of places, level `N ≥ b ^ 10` makes the fractional
-loss at most `1 / b ^ 8`. -/
+/-- For a scale {lean}`b` dominating the number of places, level $`N \ge b^{10}` makes the
+fractional loss at most $`1 / b^8`. -/
 theorem f_div_N_sub_one_le {f b N : ℕ} (hf : f ≤ b) (hN : b ^ 10 ≤ N) :
     (f : ℝ) / (N - 1) ≤ 1 / (b : ℝ) ^ 8 := by
   by_cases hb : 2 ≤ b

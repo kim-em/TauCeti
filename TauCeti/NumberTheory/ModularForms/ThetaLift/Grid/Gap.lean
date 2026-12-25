@@ -8,19 +8,23 @@ module
 public import Mathlib.Data.Fintype.Sum
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Grid.Centers
 
+set_option doc.verso true
+
 /-!
 # The full gap of the theta-lift grid parameters
 
-Parameters of both theta-lift grid center systems satisfy `HasGap (2 * g)` for any subset of
-inserted blocks. This full gap, stronger than the gap supplied by separation alone, gives the
-parameter gap needed to construct discrete-series cusp kernels of order `g`. The proof compares
-oppositely signed entries to an omitted center, shifting its threshold by one on the enlarged
-grid to match the shift of the doubled stem.
+Parameters of both theta-lift grid center systems satisfy $`\operatorname{HasGap}(2 g)` for any
+subset of inserted blocks. This full gap, stronger than the gap supplied by separation alone, gives
+the parameter gap needed to construct discrete-series cusp kernels of order $`g`. The proof compares
+oppositely signed entries to an omitted center, shifting its threshold by one on the enlarged grid
+to match the shift of the doubled stem.
 
-The full-gap statement is `New.Data.hasGap_gridParam` in `New/UpperBound/Objects/Parameters.lean`
-of [lsernau/grh-lean][short-proof].
+The full-gap statement is the source's lemma New.Data.hasGap\_gridParam in
+[New/UpperBound/Objects/Parameters.lean][Parameters] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Parameters.lean
+
+[Parameters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Parameters.lean
 -/
 
 open Finset TauCeti.OneSidedBound
@@ -89,9 +93,9 @@ private theorem flips_iff_shifted (hg : 0 < g) (c : Fin m ⊕ Fin m) {y : ℤ}
 
 public section
 
-/-- A parameter of either theta-lift grid center system has the full gap `2 * g`, for any
+/-- A parameter of either theta-lift grid center system has the full gap $`2 \cdot g`, for any
 subset of inserted blocks and either overall sign. In doubled coordinates its entries of
-opposite signs are at least `4 * g` apart. -/
+opposite signs are at least $`4 \cdot g` apart. -/
 theorem CenterSystem.IsParam.hasGap_thetaGridCenterSystem {ι : Type*} [Fintype ι]
     {B : Finset (Fin m ⊕ Fin m)} {σ : ℤˣ} {s : ι → ℤˣ} {l : ι → ℤ}
     (hl : (𝒦).IsParam B σ s l) (ht : Odd t) (htg : t < 2 * g) (hr : Odd (k - 1 + m))

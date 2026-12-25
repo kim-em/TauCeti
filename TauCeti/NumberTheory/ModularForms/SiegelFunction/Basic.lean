@@ -12,73 +12,82 @@ import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Values
 public import TauCeti.Analysis.SpecialFunctions.QPochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel functions
 
-For `r = (r₁, r₂) ∈ ℝ²` the **Siegel function** `g_r` is the holomorphic function on the upper
-half-plane given by the product
-`g_r(τ) = -e^{π i B₂(r₁) τ} e^{π i r₂ (r₁ - 1)} (1 - w) ∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)`,
-where `q = e^{2π i τ}`, `w = e^{2π i (r₁ τ + r₂)}` and `B₂(x) = x² - x + 1/6` is the second
-Bernoulli polynomial. For rational `r` these functions are the basic building blocks of modular
-units of level `N`: suitable powers and products of them are modular functions whose values at
-imaginary quadratic points generate ray class fields, and they control the small-power class field
-inclusions in the proof of the class number one theorem.
+For $`r = (r_1, r_2) \in \mathbb{R}^2` the *Siegel function* $`g_r` is the holomorphic function on
+the upper half-plane given by the product
+$`g_r(\tau) = -e^{\pi i B_2(r_1) \tau} e^{\pi i r_2 (r_1 - 1)} (1 - w) \prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})`,
+where $`q = e^{2\pi i \tau}`, $`w = e^{2\pi i (r_1 \tau + r_2)}` and $`B_2(x) = x^2 - x + 1/6` is
+the second Bernoulli polynomial. For rational $`r` these functions are the basic building blocks of
+modular units of level $`N`: suitable powers and products of them are modular functions whose values
+at imaginary quadratic points generate ray class fields, and they control the small-power class
+field inclusions in the proof of the class number one theorem.
 
-This file constructs `g_r` and develops its elementary analytic and algebraic properties:
-the defining product converges locally uniformly on the upper half-plane, so `g_r` is
-holomorphic there; `g_r` vanishes nowhere on the upper half-plane when `r ∉ ℤ²`; and `g_r`
-transforms by an explicit constant of modulus one (a root of unity when `r` is rational) under
-integral translations of `r`, and by an explicit root of unity under `τ ↦ τ + 1`. The phases are
-exact: no root of unity is lost to a choice of branch. Finally it computes the three
-Siegel functions of level two, `g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}`,
-as explicit products (up to constant factors they are the squares `𝔣₂²`, `𝔣₁²` and `𝔣²` of
-Weber's modular functions), proves `g₀ g₁ g₂ = 2 ζ₈` with `ζ₈ = e^{2π i / 8}`, expands their
-fourth powers in `q = e^{2π i τ}` and `s = e^{π i τ}`, and records how `τ ↦ τ + 1` permutes them
-up to roots of unity.
+This file constructs $`g_r` and develops its elementary analytic and algebraic properties: the
+defining product converges locally uniformly on the upper half-plane, so $`g_r` is holomorphic
+there; $`g_r` vanishes nowhere on the upper half-plane when $`r \notin \mathbb{Z}^2`; and $`g_r`
+transforms by an explicit constant of modulus one (a root of unity when $`r` is rational) under
+integral translations of $`r`, and by an explicit root of unity under $`\tau \mapsto \tau + 1`. The
+phases are exact: no root of unity is lost to a choice of branch. Finally it computes the three
+Siegel functions of level two, $`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`, as explicit products (up to constant factors they are the squares
+$`\mathfrak{f}_2^2`, $`\mathfrak{f}_1^2` and $`\mathfrak{f}^2` of Weber's modular functions), proves
+$`g_0 g_1 g_2 = 2 \zeta_8` with $`\zeta_8 = e^{2\pi i / 8}`, expands their fourth powers in
+$`q = e^{2\pi i \tau}` and $`s = e^{\pi i \tau}`, and records how $`\tau \mapsto \tau + 1` permutes
+them up to roots of unity.
 
 ## Main definitions and results
 
-* `TauCeti.ModularForm.siegelFunction r τ`: the Siegel function `g_r(τ)`.
-* `TauCeti.ModularForm.siegelFunction_eq_qTheta`,
-  `TauCeti.ModularForm.siegelFunction_eq_mul_tprod_mul_tprod`: `g_r` as a phase times the theta
-  product `θ_q(w)`, and as a phase times `1 - w` and its two half products.
-* `TauCeti.ModularForm.hasProdLocallyUniformlyOn_siegelFunction`: the defining product
-  `∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)` converges locally uniformly on the upper half-plane.
-* `TauCeti.ModularForm.differentiableOn_siegelFunction`,
-  `TauCeti.ModularForm.mdifferentiable_siegelFunction`: `g_r` is holomorphic on the upper
-  half-plane, as a function on `upperHalfPlaneSet` and as a function on `ℍ`.
-* `TauCeti.ModularForm.siegelFunction_ne_zero`: for `r ∉ ℤ²`, `g_r` has no zero on the upper
+* {forward_lean}`TauCeti.ModularForm.siegelFunction r τ`: the Siegel function $`g_r(\tau)`.
+* {forward}`TauCeti.ModularForm.siegelFunction_eq_qTheta`,
+  {forward}`TauCeti.ModularForm.siegelFunction_eq_mul_tprod_mul_tprod`: $`g_r` as a phase times the
+  theta product $`\theta_q(w)`, and as a phase times $`1 - w` and its two half products.
+* {forward}`TauCeti.ModularForm.hasProdLocallyUniformlyOn_siegelFunction`: the defining product
+  $`\prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})` converges locally uniformly on the upper
   half-plane.
-* `TauCeti.ModularForm.siegelFunction_add_intCast`: for `s ∈ ℤ²`,
-  `g_{r + s} = (-1)^{s₁ s₂ + s₁ + s₂} e^{-π i (s₁ r₂ - s₂ r₁)} g_r`.
-* `TauCeti.ModularForm.siegelFunction_apply_add_one`:
-  `g_r(τ + 1) = e^{π i / 6} g_{(r₁, r₁ + r₂)}(τ)`, the transformation under the translation
-  `T = [[1, 1], [0, 1]]` acting on the row vector `r` on the right.
-* `TauCeti.ModularForm.siegelFunction_zero_half`, `TauCeti.ModularForm.siegelFunction_half_zero`,
-  `TauCeti.ModularForm.siegelFunction_half_half`: the product expansions of `g₀`, `g₁` and `g₂`,
-  and `TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve`:
-  `g₀¹² = 4096 q ∏_{n ≥ 1} (1 + qⁿ)²⁴`.
-* `TauCeti.ModularForm.siegelFunction_zero_half_mul_half_zero_mul_half_half`:
-  `g₀ g₁ g₂ = 2 ζ₈` on the upper half-plane.
-* `TauCeti.ModularForm.siegelFunction_zero_half_pow_four`,
-  `TauCeti.ModularForm.siegelFunction_half_zero_pow_four`,
-  `TauCeti.ModularForm.siegelFunction_half_half_pow_four`: the product expansions
-  `g₀⁴ = 16 q^{1/3} / P(q)⁸`, `g₁⁴ = s^{-1/3} P(s)⁸` and `g₂⁴ = -s^{-1/3} P(-s)⁸` for
-  `s = e^{π i τ}`, `q = s²` and `P(s) = ∏_{n ≥ 0} (1 - s^{2n+1})`.
-* `TauCeti.ModularForm.siegelFunction_pow_four_mul_mul`: `g₀⁴ g₁⁴ g₂⁴ = -16`.
-* `TauCeti.ModularForm.siegelFunction_zero_half_apply_add_one`,
-  `TauCeti.ModularForm.siegelFunction_half_zero_apply_add_one`,
-  `TauCeti.ModularForm.siegelFunction_half_half_apply_add_one`: `τ ↦ τ + 1` sends `g₀, g₁, g₂` to
-  `e^{π i / 6} g₀`, `e^{π i / 6} g₂` and `e^{-π i / 3} g₁`.
+* {forward}`TauCeti.ModularForm.differentiableOn_siegelFunction`,
+  {forward}`TauCeti.ModularForm.mdifferentiable_siegelFunction`: $`g_r` is holomorphic on the upper
+  half-plane, as a function on {name}`UpperHalfPlane.upperHalfPlaneSet` and as a function on
+  $`\mathbb{H}`.
+* {forward}`TauCeti.ModularForm.siegelFunction_ne_zero`: for $`r \notin \mathbb{Z}^2`, $`g_r` has no
+  zero on the upper half-plane.
+* {forward}`TauCeti.ModularForm.siegelFunction_add_intCast`: for $`s \in \mathbb{Z}^2`,
+  $`g_{r + s} = (-1)^{s_1 s_2 + s_1 + s_2} e^{-\pi i (s_1 r_2 - s_2 r_1)} g_r`.
+* {forward}`TauCeti.ModularForm.siegelFunction_apply_add_one`:
+  $`g_r(\tau + 1) = e^{\pi i / 6} g_{(r_1, r_1 + r_2)}(\tau)`, the transformation under the
+  translation $`T = [[1, 1], [0, 1]]` acting on the row vector $`r` on the right.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half`: the product expansions of $`g_0`, $`g_1`
+  and $`g_2`, and {forward}`TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve`:
+  $`g_0^{12} = 4096 q \prod_{n \ge 1} (1 + q^n)^{24}`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_mul_half_zero_mul_half_half`:
+  $`g_0 g_1 g_2 = 2 \zeta_8` on the upper half-plane.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_pow_four`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero_pow_four`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half_pow_four`: the product expansions
+  $`g_0^4 = 16 q^{1/3} / P(q)^8`, $`g_1^4 = s^{-1/3} P(s)^8` and $`g_2^4 = -s^{-1/3} P(-s)^8` for
+  $`s = e^{\pi i \tau}`, $`q = s^2` and $`P(s) = \prod_{n \ge 0} (1 - s^{2n+1})`.
+* {forward}`TauCeti.ModularForm.siegelFunction_pow_four_mul_mul`: $`g_0^4 g_1^4 g_2^4 = -16`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_half_apply_add_one`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_zero_apply_add_one`,
+  {forward}`TauCeti.ModularForm.siegelFunction_half_half_apply_add_one`: $`\tau \mapsto \tau + 1`
+  sends $`g_0, g_1, g_2` to $`e^{\pi i / 6} g_0`, $`e^{\pi i / 6} g_2` and $`e^{-\pi i / 3} g_1`.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244,
+* D. S. Kubert, S. Lang, _Modular Units_, Grundlehren der mathematischen Wissenschaften 244,
   Chapter 2, §1 (the Klein forms and Siegel functions and their transformation properties).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2.
-* D. A. Cox, *Primes of the Form x² + ny²*, §12 (Weber's functions `𝔣, 𝔣₁, 𝔣₂` and the
-  identity `𝔣 𝔣₁ 𝔣₂ = √2`, equivalent to `g₀ g₁ g₂ = 2 ζ₈`).
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §12 (Weber's functions
+  $`\mathfrak{f}, \mathfrak{f}_1, \mathfrak{f}_2` and the identity
+  $`\mathfrak{f} \mathfrak{f}_1 \mathfrak{f}_2 = \sqrt{2}`, equivalent to
+  $`g_0 g_1 g_2 = 2 \zeta_8`).
 -/
 
 public section
@@ -91,11 +100,12 @@ namespace TauCeti.ModularForm
 
 local notation "𝕢" => Function.Periodic.qParam
 
-/-- **The Siegel function** `g_r(τ)` attached to `r = (r₁, r₂) ∈ ℝ²`:
-`g_r(τ) = -e^{π i B₂(r₁) τ} e^{π i r₂ (r₁ - 1)} (1 - w) ∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)`
-with `q = e^{2π i τ}`, `w = e^{2π i (r₁ τ + r₂)}` and `B₂ = bernoulliFun 2` the second Bernoulli
-polynomial `x² - x + 1/6`. The product converges for `τ` in the upper half-plane, where `g_r` is
-holomorphic; elsewhere the value is a junk value. -/
+/-- *The Siegel function* $`g_r(\tau)` attached to $`r = (r_1, r_2) \in \mathbb{R}^2`:
+$`g_r(\tau) = -e^{\pi i B_2(r_1) \tau} e^{\pi i r_2 (r_1 - 1)} (1 - w) \prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})`
+with $`q = e^{2\pi i \tau}`, $`w = e^{2\pi i (r_1 \tau + r_2)}` and
+{forward_lean}`B₂ = bernoulliFun 2` the second Bernoulli polynomial $`x^2 - x + 1/6`. The product
+converges for {lean}`τ` in the upper half-plane, where $`g_r` is holomorphic; elsewhere the value is
+a junk value. -/
 noncomputable def siegelFunction (r : Fin 2 → ℝ) (τ : ℂ) : ℂ :=
   -cexp (π * I * bernoulliFun 2 (r 0) * τ) * cexp (π * I * r 1 * (r 0 - 1)) *
     (1 - cexp (2 * π * I * (r 0 * τ + r 1))) *
@@ -111,9 +121,9 @@ theorem siegelFunction_def (r : Fin 2 → ℝ) (τ : ℂ) :
           (1 - cexp (2 * π * I * τ) ^ (n + 1) * cexp (-(2 * π * I * (r 0 * τ + r 1)))) :=
   (rfl)
 
-/-- The Siegel function as a phase times the theta product `θ_q(w)`:
-`g_r(τ) = -e^{π i B₂(r₁) τ} e^{π i r₂ (r₁ - 1)} θ_q(w)` with `q = e^{2π i τ}` and
-`w = e^{2π i (r₁ τ + r₂)}`. -/
+/-- The Siegel function as a phase times the theta product $`\theta_q(w)`:
+$`g_r(\tau) = -e^{\pi i B_2(r_1) \tau} e^{\pi i r_2 (r_1 - 1)} \theta_q(w)` with
+$`q = e^{2\pi i \tau}` and $`w = e^{2\pi i (r_1 \tau + r_2)}`. -/
 theorem siegelFunction_eq_qTheta (r : Fin 2 → ℝ) (τ : ℂ) :
     siegelFunction r τ =
       -cexp (π * I * bernoulliFun 2 (r 0) * τ) * cexp (π * I * r 1 * (r 0 - 1)) *
@@ -126,8 +136,10 @@ section Analytic
 /-! ### Convergence and holomorphy on the upper half-plane -/
 
 /-- On the upper half-plane the Siegel function splits into its two half products,
-`g_r(τ) = -e^{π i B₂(r₁) τ} e^{π i r₂ (r₁ - 1)} (1 - w) P(w) P(w⁻¹)` where
-`P(v) = ∏_{n ≥ 1} (1 - qⁿ v)`, with `q = e^{2π i τ}` and `w = e^{2π i (r₁ τ + r₂)}`. -/
+$`g_r(\tau) = -e^{\pi i B_2(r_1) \tau} e^{\pi i r_2 (r_1 - 1)} (1 - w) P(w) P(w^{-1})` where
+$`P(v) = \prod_{n \ge 1} (1 - q^n v)`, with $`q = e^{2\pi i \tau}` and
+$`w = e^{2\pi i (r_1 \tau + r_2)}`.
+-/
 theorem siegelFunction_eq_mul_tprod_mul_tprod (r : Fin 2 → ℝ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction r τ =
       -cexp (π * I * bernoulliFun 2 (r 0) * τ) * cexp (π * I * r 1 * (r 0 - 1)) *
@@ -139,9 +151,9 @@ theorem siegelFunction_eq_mul_tprod_mul_tprod (r : Fin 2 → ℝ) {τ : ℂ} (h�
   rw [siegelFunction_def, (multipliable_one_sub_pow_mul hq _).tprod_mul
     (multipliable_one_sub_pow_mul hq _)]
 
-/-- The infinite product `∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)` defining the Siegel function, with
-`q = e^{2π i τ}` and `w = e^{2π i (r₁ τ + r₂)}`, converges locally uniformly on the upper
-half-plane. -/
+/-- The infinite product $`\prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})` defining the Siegel
+function, with $`q = e^{2\pi i \tau}` and $`w = e^{2\pi i (r_1 \tau + r_2)}`, converges locally
+uniformly on the upper half-plane. -/
 theorem hasProdLocallyUniformlyOn_siegelFunction (r : Fin 2 → ℝ) :
     HasProdLocallyUniformlyOn
       (fun (n : ℕ) τ ↦ (1 - cexp (2 * π * I * τ) ^ (n + 1) * cexp (2 * π * I * (r 0 * τ + r 1))) *
@@ -169,7 +181,7 @@ theorem hasProdLocallyUniformlyOn_siegelFunction (r : Fin 2 → ℝ) :
   · have hq : ‖cexp (2 * π * I * τ)‖ < 1 := norm_exp_two_pi_I_lt_one ⟨τ, hτ⟩
     exact ((multipliable_one_sub_pow_mul hq _).tprod_mul (multipliable_one_sub_pow_mul hq _)).symm
 
-/-- **The Siegel function is holomorphic** on the upper half-plane. -/
+/-- *The Siegel function is holomorphic* on the upper half-plane. -/
 theorem differentiableOn_siegelFunction (r : Fin 2 → ℝ) :
     DifferentiableOn ℂ (siegelFunction r) upperHalfPlaneSet := by
   refine DifferentiableOn.congr ?_ fun τ hτ ↦ siegelFunction_eq_mul_tprod_mul_tprod r hτ
@@ -181,14 +193,14 @@ theorem differentiableOn_siegelFunction (r : Fin 2 → ℝ) :
     (differentiableOn_tprod_one_sub_pow_mul isOpen_upperHalfPlaneSet (by fun_prop) hq₁
       (by fun_prop))
 
-/-- The Siegel function is holomorphic as a function on `ℍ`. -/
+/-- The Siegel function is holomorphic as a function on $`\mathbb{H}`. -/
 theorem mdifferentiable_siegelFunction (r : Fin 2 → ℝ) :
     MDiff fun τ : ℍ ↦ siegelFunction r τ := by
   rw [UpperHalfPlane.mdifferentiable_iff]
   exact (differentiableOn_siegelFunction r).congr fun z hz ↦ by
     simp [Function.comp_apply, ofComplex_apply_of_im_pos hz]
 
-/-- **The Siegel function has no zeros** on the upper half-plane when `r ∉ ℤ²`. -/
+/-- *The Siegel function has no zeros* on the upper half-plane when $`r \notin \mathbb{Z}^2`. -/
 theorem siegelFunction_ne_zero {r : Fin 2 → ℝ} (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ))
     {τ : ℂ} (hτ : 0 < τ.im) : siegelFunction r τ ≠ 0 := by
   have hq : ‖cexp (2 * π * I * τ)‖ < 1 := norm_exp_two_pi_I_lt_one ⟨τ, hτ⟩
@@ -209,9 +221,10 @@ end Analytic
 
 section Translation
 
-/-! ### Translations of `r` and of `τ` -/
+/-! ### Translations of $`r` and of $`\tau` -/
 
-/-- **Translating `r₂` by an integer**: `g_{(r₁, r₂ + n)} = (-1)ⁿ e^{π i n r₁} g_{(r₁, r₂)}`. -/
+/-- *Translating $`r_2` by an integer*:
+$`g_{(r_1, r_2 + n)} = (-1)^n e^{\pi i n r_1} g_{(r_1, r_2)}`. -/
 private theorem siegelFunction_add_zero_intCast (r : Fin 2 → ℝ) (n : ℤ) (τ : ℂ) :
     siegelFunction (r + ![0, (n : ℝ)]) τ =
       (-1) ^ n * cexp (π * I * n * r 0) * siegelFunction r τ := by
@@ -231,7 +244,7 @@ private theorem siegelFunction_add_zero_intCast (r : Fin 2 → ℝ) (n : ℤ) (�
   rw [h, Complex.exp_intCast_mul, Complex.exp_neg_pi_mul_I]
   ring
 
-/-- **Translating `r₁` by one**: `g_{(r₁ + 1, r₂)} = -e^{-π i r₂} g_{(r₁, r₂)}` on the upper
+/-- *Translating $`r_1` by one*: $`g_{(r_1 + 1, r_2)} = -e^{-\pi i r_2} g_{(r_1, r_2)}` on the upper
 half-plane. -/
 private theorem siegelFunction_add_one_zero (r : Fin 2 → ℝ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction (r + ![1, 0]) τ = -cexp (-(π * I * r 1)) * siegelFunction r τ := by
@@ -255,7 +268,7 @@ private theorem siegelFunction_add_one_zero (r : Fin 2 → ℝ) {τ : ℂ} (hτ 
     ring
   linear_combination (qTheta (cexp (2 * π * I * τ)) (cexp (2 * π * I * (r 0 * τ + r 1)))) * h
 
-/-- Translating `r₁` by a natural number `m`. -/
+/-- Translating $`r_1` by a natural number {lean}`m`. -/
 private theorem siegelFunction_add_natCast_zero (r : Fin 2 → ℝ) (m : ℕ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction (r + ![(m : ℝ), 0]) τ =
       (-1) ^ m * cexp (-(π * I * m * r 1)) * siegelFunction r τ := by
@@ -278,8 +291,8 @@ private theorem siegelFunction_add_natCast_zero (r : Fin 2 → ℝ) (m : ℕ) {�
     rw [h', pow_succ]
     ring
 
-/-- **Translating `r₁` by an integer**: `g_{(r₁ + m, r₂)} = (-1)ᵐ e^{-π i m r₂} g_{(r₁, r₂)}` on
-the upper half-plane. -/
+/-- *Translating $`r_1` by an integer*:
+$`g_{(r_1 + m, r_2)} = (-1)^m e^{-\pi i m r_2} g_{(r_1, r_2)}` on the upper half-plane. -/
 private theorem siegelFunction_add_intCast_zero (r : Fin 2 → ℝ) (m : ℤ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction (r + ![(m : ℝ), 0]) τ =
       (-1) ^ m * cexp (-(π * I * m * r 1)) * siegelFunction r τ := by
@@ -301,9 +314,10 @@ private theorem siegelFunction_add_intCast_zero (r : Fin 2 → ℝ) (m : ℤ) {�
       cexp (-(π * I * -(k : ℂ) * r 1)) * cexp (-(π * I * k * r 1))) * h₁ -
       siegelFunction (r + ![-(k : ℝ), 0]) τ * h₂
 
-/-- **Translating `r` by an integral vector.** For `s = (s₁, s₂) ∈ ℤ²`,
-`g_{r + s} = (-1)^{s₁ s₂ + s₁ + s₂} e^{-π i (s₁ r₂ - s₂ r₁)} g_r` on the upper half-plane. In
-particular `g_r` depends on `r` modulo `ℤ²` only up to a root of unity when `r` is rational. -/
+/-- *Translating {lean}`r` by an integral vector.* For $`s = (s_1, s_2) \in \mathbb{Z}^2`,
+$`g_{r + s} = (-1)^{s_1 s_2 + s_1 + s_2} e^{-\pi i (s_1 r_2 - s_2 r_1)} g_r` on the upper
+half-plane. In particular $`g_r` depends on {lean}`r` modulo $`\mathbb{Z}^2` only up to a root of
+unity when {lean}`r` is rational. -/
 theorem siegelFunction_add_intCast (r : Fin 2 → ℝ) (s : Fin 2 → ℤ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction (r + fun i ↦ (s i : ℝ)) τ =
       (-1) ^ (s 0 * s 1 + s 0 + s 1) * cexp (-(π * I * (s 0 * r 1 - s 1 * r 0))) *
@@ -326,8 +340,9 @@ theorem siegelFunction_add_intCast (r : Fin 2 → ℝ) (s : Fin 2 → ℤ) {τ :
   rw [hpow]
   linear_combination ((-1) ^ s 0 * (-1) ^ s 1 * siegelFunction r τ) * hexp
 
-/-- **The translation `τ ↦ τ + 1`**: `g_r(τ + 1) = e^{π i / 6} g_{r T}(τ)`, where
-`r T = (r₁, r₁ + r₂)` is the row vector `r` multiplied on the right by `T = [[1, 1], [0, 1]]`. -/
+/-- *The translation $`\tau \mapsto \tau + 1`*: $`g_r(\tau + 1) = e^{\pi i / 6} g_{r T}(\tau)`,
+where $`r T = (r_1, r_1 + r_2)` is the row vector {lean}`r` multiplied on the right by
+$`T = [[1, 1], [0, 1]]`. -/
 theorem siegelFunction_apply_add_one (r : Fin 2 → ℝ) (τ : ℂ) :
     siegelFunction r (τ + 1) = cexp (π * I / 6) * siegelFunction ![r 0, r 0 + r 1] τ := by
   have hq : cexp (2 * π * I * (τ + 1)) = cexp (2 * π * I * τ) := by
@@ -350,7 +365,8 @@ theorem siegelFunction_apply_add_one (r : Fin 2 → ℝ) (τ : ℂ) :
   linear_combination (-qTheta (cexp (2 * π * I * τ))
     (cexp (2 * π * I * (r 0 * τ + ((r 0 + r 1 : ℝ) : ℂ))))) * h
 
-/-- The factor `e^{π i / 6}` in `siegelFunction_apply_add_one` is a twelfth root of unity. -/
+/-- The factor $`e^{\pi i / 6}` in {name}`siegelFunction_apply_add_one` is a twelfth root of unity.
+-/
 theorem exp_pi_mul_I_div_six_pow_twelve : cexp (π * I / 6) ^ 12 = 1 := by
   rw [← Complex.exp_natCast_mul, show ((12 : ℕ) : ℂ) * (π * I / 6) = 2 * π * I by push_cast; ring,
     exp_two_pi_mul_I]
@@ -361,13 +377,14 @@ section LevelTwo
 
 /-! ### The Siegel functions of level two
 
-With `s = e^{π i τ}`, so that `q = s²`, the three Siegel functions `g_r` with `r ∈ (½ ℤ)² \ ℤ²`
-modulo `ℤ²` are the products below. Multiplying them, Euler's identity
-`∏_{n ≥ 1} (1 + qⁿ) ∏_{n ≥ 0} (1 - q^{2n+1}) = 1` collapses every infinite product, leaving the
-constant `2 ζ₈`. -/
+With $`s = e^{\pi i \tau}`, so that $`q = s^2`, the three Siegel functions $`g_r` with
+$`r \in (\tfrac{1}{2} \mathbb{Z})^2 \setminus \mathbb{Z}^2` modulo $`\mathbb{Z}^2` are the products
+below. Multiplying them, Euler's identity
+$`\prod_{n \ge 1} (1 + q^n) \prod_{n \ge 0} (1 - q^{2n+1}) = 1` collapses every infinite product,
+leaving the constant $`2 \zeta_8`. -/
 
-/-- `g_{(0, 1/2)}(τ) = 2 i e^{π i τ / 6} (∏_{n ≥ 1} (1 + qⁿ))²` on the upper half-plane, where
-`q = e^{2π i τ}`. -/
+/-- $`g_{(0, 1/2)}(\tau) = 2 i e^{\pi i \tau / 6} (\prod_{n \ge 1} (1 + q^n))^2` on the upper
+half-plane, where $`q = e^{2\pi i \tau}`. -/
 theorem siegelFunction_zero_half {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] τ =
       2 * I * cexp (π * I * τ / 6) * (∏' n : ℕ, (1 + cexp (2 * π * I * τ) ^ (n + 1))) ^ 2 := by
@@ -391,8 +408,8 @@ theorem siegelFunction_zero_half {τ : ℂ} (hτ : 0 < τ.im) :
   rw [hw, hB, hph, qTheta_neg_one (norm_exp_two_pi_I_lt_one ⟨τ, hτ⟩)]
   ring
 
-/-- `g_{(0, 1/2)}(τ)¹² = 4096 q (∏_{n ≥ 1} (1 + qⁿ))²⁴` on the upper half-plane, where
-`q = e^{2π i τ}`. -/
+/-- $`g_{(0, 1/2)}(\tau)^{12} = 4096 q (\prod_{n \ge 1} (1 + q^n))^{24}` on the upper half-plane,
+where $`q = e^{2\pi i \tau}`. -/
 theorem siegelFunction_zero_half_pow_twelve {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] τ ^ 12 =
       4096 * cexp (2 * π * I * τ) * (∏' n : ℕ, (1 + cexp (2 * π * I * τ) ^ (n + 1))) ^ 24 := by
@@ -406,8 +423,8 @@ theorem siegelFunction_zero_half_pow_twelve {τ : ℂ} (hτ : 0 < τ.im) :
     ring
   rw [siegelFunction_zero_half hτ, mul_pow, mul_pow, hI, he, ← pow_mul]
 
-/-- `g_{(1/2, 0)}(τ) = -e^{-π i τ / 12} (∏_{n ≥ 0} (1 - s^{2n+1}))²` on the upper half-plane,
-where `s = e^{π i τ}`. -/
+/-- $`g_{(1/2, 0)}(\tau) = -e^{-\pi i \tau / 12} (\prod_{n \ge 0} (1 - s^{2n+1}))^2` on the upper
+half-plane, where $`s = e^{\pi i \tau}`. -/
 theorem siegelFunction_half_zero {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] τ =
       -cexp (-(π * I * τ / 12)) * (∏' n : ℕ, (1 - cexp (π * I * τ) ^ (2 * n + 1))) ^ 2 := by
@@ -426,8 +443,9 @@ theorem siegelFunction_half_zero {τ : ℂ} (hτ : 0 < τ.im) :
     qTheta_sq_self (TauCeti.Periodic.norm_exp_pi_mul_I_mul_lt_one_iff.mpr hτ)]
   simp
 
-/-- `g_{(1/2, 1/2)}(τ) = -e^{-π i / 4} e^{-π i τ / 12} (∏_{n ≥ 0} (1 + s^{2n+1}))²` on the upper
-half-plane, where `s = e^{π i τ}`. -/
+/--
+$`g_{(1/2, 1/2)}(\tau) = -e^{-\pi i / 4} e^{-\pi i \tau / 12} (\prod_{n \ge 0} (1 + s^{2n+1}))^2`
+on the upper half-plane, where $`s = e^{\pi i \tau}`. -/
 theorem siegelFunction_half_half {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 1 / 2] τ =
       -cexp (-(π * I / 4)) * cexp (-(π * I * τ / 12)) *
@@ -459,8 +477,9 @@ theorem siegelFunction_half_half {τ : ℂ} (hτ : 0 < τ.im) :
   simp only [sub_neg_pow_odd]
   ring
 
-/-- **The product of the level-two Siegel functions**: `g₀ g₁ g₂ = 2 ζ₈` on the upper half-plane,
-where `g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}`, `g₂ = g_{(1/2, 1/2)}` and `ζ₈ = e^{2π i / 8}`. -/
+/-- *The product of the level-two Siegel functions*: $`g_0 g_1 g_2 = 2 \zeta_8` on the upper
+half-plane, where $`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}`, $`g_2 = g_{(1/2, 1/2)}` and
+$`\zeta_8 = e^{2\pi i / 8}`. -/
 theorem siegelFunction_zero_half_mul_half_zero_mul_half_half {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] τ * siegelFunction ![1 / 2, 0] τ *
       siegelFunction ![1 / 2, 1 / 2] τ = 2 * cexp (2 * π * I / 8) := by
@@ -491,8 +510,8 @@ private theorem exp_neg_pi_I_mul_div_twelve_pow_four (τ : ℂ) :
   push_cast
   ring
 
-/-- `g₀⁴ = 16 q^{1/3} / (∏_{n ≥ 0} (1 - q^{2n+1}))⁸` for `q = e^{2π i τ}`, where
-`q^{1/3} = e^{2π i τ / 3}`. -/
+/-- $`g_0^4 = 16 q^{1/3} / (\prod_{n \ge 0} (1 - q^{2n+1}))^8` for $`q = e^{2\pi i \tau}`, where
+$`q^{1/3} = e^{2\pi i \tau / 3}`. -/
 theorem siegelFunction_zero_half_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 2] τ ^ 4 =
       16 * 𝕢 3 τ / (∏' n : ℕ, (1 - 𝕢 1 τ ^ (2 * n + 1))) ^ 8 := by
@@ -514,8 +533,8 @@ theorem siegelFunction_zero_half_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
             ∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (2 * n + 1))) ^ 8 := by ring
     _ = 16 * cexp (π * I * τ / 6) ^ 4 := by rw [heuler, I_pow_four]; ring
 
-/-- `g₁⁴ = s^{-1/3} (∏_{n ≥ 0} (1 - s^{2n+1}))⁸` for `s = e^{π i τ}`, where
-`s^{-1/3} = e^{-π i τ / 3}`. -/
+/-- $`g_1^4 = s^{-1/3} (\prod_{n \ge 0} (1 - s^{2n+1}))^8` for $`s = e^{\pi i \tau}`, where
+$`s^{-1/3} = e^{-\pi i \tau / 3}`. -/
 theorem siegelFunction_half_zero_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 0] τ ^ 4 =
       cexp (-(π * I * τ / 3)) * (∏' n : ℕ, (1 - 𝕢 2 τ ^ (2 * n + 1))) ^ 8 := by
@@ -523,8 +542,8 @@ theorem siegelFunction_half_zero_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
     exp_neg_pi_I_mul_div_twelve_pow_four, ← pow_mul]
   norm_num
 
-/-- `g₂⁴ = -s^{-1/3} (∏_{n ≥ 0} (1 - (-s)^{2n+1}))⁸` for `s = e^{π i τ}`, where
-`s^{-1/3} = e^{-π i τ / 3}`. -/
+/-- $`g_2^4 = -s^{-1/3} (\prod_{n \ge 0} (1 - (-s)^{2n+1}))^8` for $`s = e^{\pi i \tau}`, where
+$`s^{-1/3} = e^{-\pi i \tau / 3}`. -/
 theorem siegelFunction_half_half_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 2, 1 / 2] τ ^ 4 =
       -(cexp (-(π * I * τ / 3)) * (∏' n : ℕ, (1 - (-𝕢 2 τ) ^ (2 * n + 1))) ^ 8) := by
@@ -535,7 +554,7 @@ theorem siegelFunction_half_half_pow_four {τ : ℂ} (hτ : 0 < τ.im) :
     exp_neg_pi_I_mul_div_twelve_pow_four, exp_neg_pi_mul_I_div_four_pow_four, ← pow_mul]
   norm_num
 
-/-- `g₀⁴ g₁⁴ g₂⁴ = -16`, the fourth power of `g₀ g₁ g₂ = 2 ζ₈`. -/
+/-- $`g_0^4 g_1^4 g_2^4 = -16`, the fourth power of $`g_0 g_1 g_2 = 2 \zeta_8`. -/
 theorem siegelFunction_pow_four_mul_mul (τ : ℍ) :
     siegelFunction ![0, 1 / 2] τ ^ 4 * siegelFunction ![1 / 2, 0] τ ^ 4 *
       siegelFunction ![1 / 2, 1 / 2] τ ^ 4 = -16 := by
@@ -544,19 +563,21 @@ theorem siegelFunction_pow_four_mul_mul (τ : ℍ) :
     mul_pow, show 2 * π * I / 8 = π * I / 4 by ring, exp_pi_mul_I_div_four_pow_four]
   norm_num
 
-/-- `g₀(τ + 1) = e^{π i / 6} g₀(τ)` for `g₀ = g_{(0, 1/2)}`. -/
+/-- $`g_0(\tau + 1) = e^{\pi i / 6} g_0(\tau)` for $`g_0 = g_{(0, 1/2)}`. -/
 theorem siegelFunction_zero_half_apply_add_one (τ : ℂ) :
     siegelFunction ![0, 1 / 2] (τ + 1) = cexp (π * I / 6) * siegelFunction ![0, 1 / 2] τ := by
   rw [siegelFunction_apply_add_one]
   simp
 
-/-- `g₁(τ + 1) = e^{π i / 6} g₂(τ)` for `g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}`. -/
+/-- $`g_1(\tau + 1) = e^{\pi i / 6} g_2(\tau)` for $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`. -/
 theorem siegelFunction_half_zero_apply_add_one (τ : ℂ) :
     siegelFunction ![1 / 2, 0] (τ + 1) = cexp (π * I / 6) * siegelFunction ![1 / 2, 1 / 2] τ := by
   rw [siegelFunction_apply_add_one]
   simp
 
-/-- `g₂(τ + 1) = e^{-π i / 3} g₁(τ)` for `g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}`. -/
+/-- $`g_2(\tau + 1) = e^{-\pi i / 3} g_1(\tau)` for $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`. -/
 theorem siegelFunction_half_half_apply_add_one (τ : ℂ) :
     siegelFunction ![1 / 2, 1 / 2] (τ + 1) =
       cexp (-(π * I / 3)) * siegelFunction ![1 / 2, 0] τ := by

@@ -11,45 +11,52 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
 import TauCeti.NumberTheory.Modular.Orbits
 import TauCeti.NumberTheory.ModularForms.FiniteZeros
 
+set_option doc.verso true
+
 /-!
 # Orbit-reduction machinery for the valence formula
 
 The valence formula will be proved as an identity over an arbitrary complete divisor set: for
-every finite `S ⊆ 𝒟` catching all nonzero-order points, three sums — over the strict interior,
-the left vertical edge, and the left half-arc minus `ρ` — together with the weighted elliptic
-and cusp terms equal `k/12`. This file provides the orbit-reduction machinery a future proof of
-that theorem will need: a canonical set of representatives for the non-elliptic orbits of
-nonzero order, and the rewriting of a `∑ᶠ` over those orbits as the sum over the three
-representative families.
+every finite $`S \subseteq \mathcal{D}` catching all nonzero-order points, three sums — over the
+strict interior, the left vertical edge, and the left half-arc minus $`\rho` — together with the
+weighted elliptic and cusp terms equal $`k/12`. This file provides the orbit-reduction machinery a
+future proof of that theorem will need: a canonical set of representatives for the non-elliptic
+orbits of nonzero order, and the rewriting of a finite sum {name}`finsum` over those orbits as the
+sum over the three representative families.
 
 The reduction picks one representative per non-elliptic orbit of nonzero order inside the canonical
-set `canonicalReps`: interior points represent themselves; a right-vertical-edge point is moved to
-the left edge by `z ↦ z - 1`; a right-half-arc point is moved to the left half-arc by `z ↦ -1/z`
-(`TauCeti.ModularGroup.exists_smul_mem_fd_left`). Faithfulness is the injectivity of the orbit map
-on the left part of `𝒟` (`TauCeti.ModularGroup.orbit_mk_injOn_fd_left`), and the elliptic orbits are
-excluded by their closed-domain descriptions (`orbit_mk_eq_I_iff`, `orbit_mk_eq_ρ_iff`).
+set {forward}`TauCeti.ModularForm.canonicalReps`: interior points represent themselves; a
+right-vertical-edge point is moved to the left edge by $`z \mapsto z - 1`; a right-half-arc point
+is moved to the left half-arc by $`z \mapsto -1/z`
+({name}`TauCeti.ModularGroup.exists_smul_mem_fd_left`). Faithfulness is the injectivity of the
+orbit map on the left part of $`\mathcal{D}` ({name}`TauCeti.ModularGroup.orbit_mk_injOn_fd_left`),
+and the elliptic orbits are excluded by their closed-domain descriptions
+({name}`TauCeti.ModularGroup.orbit_mk_eq_I_iff`, {name}`TauCeti.ModularGroup.orbit_mk_eq_ρ_iff`).
 
 ## Main declarations
 
-* `TauCeti.ModularForm.fdZeros`: the canonical complete divisor set — the nonzero-order points
-  of the closed fundamental domain of a level-one form, empty for the zero form.
-* `TauCeti.ModularForm.canonicalReps`: one representative per non-elliptic orbit of nonzero
-  order — the strict-interior, left-vertical and left-half-arc points of `fdZeros`.
-* `TauCeti.ModularForm.exists_mem_canonicalReps_orbit_mk_eq`: every non-elliptic orbit of
-  nonzero order has a representative in `canonicalReps`.
-* `TauCeti.ModularForm.finsum_orderOfVanishingOnOrbit_eq_sum_canonicalReps`: the `∑ᶠ` over the
-  non-elliptic orbit space equals the `canonicalReps` sum.
-* `TauCeti.ModularForm.sum_canonicalReps_split`: the `canonicalReps` sum splits into the three
-  family sums of the core identity.
+* {forward}`TauCeti.ModularForm.fdZeros`: the canonical complete divisor set — the nonzero-order
+  points of the closed fundamental domain of a level-one form, empty for the zero form.
+* {forward}`TauCeti.ModularForm.canonicalReps`: one representative per non-elliptic orbit of
+  nonzero order — the strict-interior, left-vertical and left-half-arc points of
+  {forward}`TauCeti.ModularForm.fdZeros`.
+* {forward}`TauCeti.ModularForm.exists_mem_canonicalReps_orbit_mk_eq`: every non-elliptic orbit of
+  nonzero order has a representative in {forward}`TauCeti.ModularForm.canonicalReps`.
+* {forward}`TauCeti.ModularForm.finsum_orderOfVanishingOnOrbit_eq_sum_canonicalReps`: the finite
+  sum {name}`finsum` over the non-elliptic orbit space equals the sum over
+  {forward}`TauCeti.ModularForm.canonicalReps`.
+* {forward}`TauCeti.ModularForm.sum_canonicalReps_split`: the sum over
+  {forward}`TauCeti.ModularForm.canonicalReps` splits into the three family sums of the core
+  identity.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/Orbits.lean`, `ForMathlib/CanonicalReps.lean` and
-  `ForMathlib/ValenceFormula.lean`), ported onto the current Mathlib pin. The denominator
+* [AINTLIB (LeanModularForms)](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the Orbits, CanonicalReps and ValenceFormula files of its ForMathlib
+  directory), ported onto the current Mathlib pin. The denominator
   analysis behind AINTLIB's representative selection is replaced here by Mathlib's
-  classification `ModularGroup.cases_of_mem_fd_smul_mem_fd`, through the orbit lemmas of
-  `TauCeti.NumberTheory.Modular.Orbits`.
+  classification {name}`ModularGroup.cases_of_mem_fd_smul_mem_fd`, through the orbit lemmas of
+  {module}`TauCeti.NumberTheory.Modular.Orbits`.
 -/
 
 public noncomputable section
@@ -65,28 +72,28 @@ namespace ModularForm
 variable {k : ℤ} {F : Type*} [FunLike F ℍ ℂ]
 
 /-- The canonical complete divisor set of a level-one form: the finitely many points of the
-closed fundamental domain `𝒟` carrying nonzero vanishing order, as a `Finset`.
+closed fundamental domain $`\mathcal{D}` carrying nonzero vanishing order, as a {name}`Finset`.
 
-No nonvanishing hypothesis — the zero form has order `0` everywhere, so this is empty for it. -/
+No nonvanishing hypothesis — the zero form has order $`0` everywhere, so this is empty for it. -/
 def fdZeros [ModularFormClass F 𝒮ℒ k] (f : F) : Finset ℍ := (finite_zeros_in_fd (f := f)).toFinset
 
-/-- Membership in the canonical divisor set: a point of `𝒟` of nonzero order. -/
+/-- Membership in the canonical divisor set: a point of $`\mathcal{D}` of nonzero order. -/
 @[simp]
 lemma mem_fdZeros [ModularFormClass F 𝒮ℒ k] {f : F} {p : ℍ} :
     p ∈ fdZeros f ↔ p ∈ 𝒟 ∧ orderOfVanishingAt f p ≠ 0 :=
   (finite_zeros_in_fd (f := f)).mem_toFinset
 
-/-- One representative per non-elliptic orbit of nonzero order: the points of `fdZeros` in the
-strict interior, on the left vertical edge, or on the left half-arc minus `ρ`. The right
-vertical edge and right half-arc are omitted — `z ↦ z - 1` and `z ↦ -1/z` move them onto the
-left representatives — and the elliptic points are excluded by all three filters. -/
+/-- One representative per non-elliptic orbit of nonzero order: the points of {name}`fdZeros` in the
+strict interior, on the left vertical edge, or on the left half-arc minus {name}`ρ`. The right
+vertical edge and right half-arc are omitted — $`z \mapsto z - 1` and $`z \mapsto -1/z` move them
+onto the left representatives — and the elliptic points are excluded by all three filters. -/
 def canonicalReps [ModularFormClass F 𝒮ℒ k] (f : F) : Finset ℍ := (fdZeros f).filter fun p : ℍ ↦
     (1 < ‖(p : ℂ)‖ ∧ |(p : ℂ).re| < 1 / 2) ∨
       ((p : ℂ).re = -(1 / 2) ∧ 1 < ‖(p : ℂ)‖) ∨
       ((p : ℂ) ≠ (ρ : ℂ) ∧ ‖(p : ℂ)‖ = 1 ∧ (p : ℂ).re < 0)
 
-/-- Membership in the canonical representatives: a point of `fdZeros` in the strict interior,
-on the left vertical edge, or on the left half-arc minus `ρ`. -/
+/-- Membership in the canonical representatives: a point of {name}`fdZeros` in the strict interior,
+on the left vertical edge, or on the left half-arc minus {name}`ρ`. -/
 @[simp]
 lemma mem_canonicalReps [ModularFormClass F 𝒮ℒ k] {f : F} {p : ℍ} : p ∈ canonicalReps f ↔
     p ∈ fdZeros f ∧
@@ -122,7 +129,7 @@ theorem orbit_mk_ne_I_and_ne_ρ_of_mem_canonicalReps [ModularFormClass F 𝒮ℒ
     fun h ↦ ((ModularGroup.orbit_mk_eq_ρ_iff hfd).mp h).elim hne_ρ hne_vadd⟩
 
 /-- The orbit map is injective on the canonical representatives, which lie left of the
-boundary identifications of `𝒟`. -/
+boundary identifications of $`\mathcal{D}`. -/
 theorem orbit_mk_injOn_canonicalReps [ModularFormClass F 𝒮ℒ k] (f : F) :
     Set.InjOn (fun p : ℍ ↦ (Quotient.mk'' p : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ))
       ↑(canonicalReps f) := by
@@ -151,9 +158,9 @@ theorem exists_mem_canonicalReps_orbit_mk_eq [ModularFormClass F 𝒮ℒ k] {f :
   · exact .inr <| .inr ⟨fun h ↦ hqρ (congrArg _ (coe_injective h)), heq.symm,
       (harc heq.symm).lt_of_ne fun h ↦ hqI (congrArg _ (eq_I_of_re_eq_zero heq.symm h))⟩
 
-/-- The `∑ᶠ` over the non-elliptic orbit space equals the sum over the canonical
-representatives: the orbit map matches `canonicalReps` bijectively with the non-elliptic
-orbits of nonzero order, and the order is orbit-constant. -/
+/-- The finite sum {name}`finsum` over the non-elliptic orbit space equals the sum over the
+canonical representatives: the orbit map matches {name}`canonicalReps` bijectively with the
+non-elliptic orbits of nonzero order, and the order is orbit-constant. -/
 theorem finsum_orderOfVanishingOnOrbit_eq_sum_canonicalReps [ModularFormClass F 𝒮ℒ k] (f : F) :
     ∑ᶠ q : NonEllipticOrbit, orderOfVanishingOnOrbit f q.val =
       ∑ p ∈ canonicalReps f, orderOfVanishingAt f p := by
@@ -175,7 +182,7 @@ theorem finsum_orderOfVanishingOnOrbit_eq_sum_canonicalReps [ModularFormClass F 
     exact (orderOfVanishingOnOrbit_mk f p).symm
 
 /-- The canonical-representative sum splits into the three family sums of the core identity:
-strict interior, left vertical edge, and left half-arc minus `ρ`. -/
+strict interior, left vertical edge, and left half-arc minus {name}`ρ`. -/
 theorem sum_canonicalReps_split [ModularFormClass F 𝒮ℒ k] (f : F) :
     ∑ p ∈ canonicalReps f, orderOfVanishingAt f p =
       ∑ p ∈ (fdZeros f).filter (fun p : ℍ ↦ 1 < ‖(p : ℂ)‖ ∧ |(p : ℂ).re| < 1 / 2),

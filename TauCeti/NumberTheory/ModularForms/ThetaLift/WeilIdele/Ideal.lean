@@ -8,21 +8,27 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Basic
 import TauCeti.RingTheory.Ideal.ConjugateFactor
 
+set_option doc.verso true
+
 /-!
 # The fractional ideal of the finite Weil idele
 
-The diagonal lattice cut out by a finite idele is its fractional ideal. For the finite Weil
-idele, this is the inverse of the factor of `(c)` supported at primes containing the selector `β`.
-With a relative-different generator `c` and the theta model's trace-one selector `β`, this
+The diagonal lattice cut out by a finite idele is its fractional ideal. For the finite Weil idele,
+this is the inverse of the factor of $`(c)` supported at primes containing the selector $`\beta`.
+With a relative-different generator $`c` and the theta model's trace-one selector $`\beta`, this
 identifies the diagonal lattice of rational vectors, not merely its product with its conjugate.
 
-The selector and the diagonal lattice follow `New.Parameters.α` in
-`grh/src/New/Derivatives/Field/WeilData.lean` and `New.idealLattice` in
-`grh/src/Lib/Weil/Construction/ThetaDictionary.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`
+The selector and the diagonal lattice follow the source's parameter selector New.Parameters.α in
+[grh/src/New/Derivatives/Field/WeilData.lean][WeilData] and the source's ideal lattice
+New.idealLattice in [grh/src/Lib/Weil/Construction/ThetaDictionary.lean][ThetaDictionary] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 Adapted from Tau Ceti PR #48636 by sqrt-of-2.
+
+[WeilData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/WeilData.lean
+[ThetaDictionary]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaDictionary.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,8 +38,8 @@ open scoped nonZeroDivisors
 
 namespace TauCeti.GlobalNumberFields
 
-/-- If `(c) = I J` and `β` belongs to every prime of `I` and no prime of `J`, the
-fractional ideal of the finite Weil idele is `I⁻¹`. -/
+/-- If $`(c) = I J` and {lean}`β` belongs to every prime of {lean}`I` and no prime of {lean}`J`, the
+fractional ideal of the finite Weil idele is $`I^{-1}`. -/
 theorem toFractionalIdeal_finiteWeilIdele {R K : Type*} [CommRing R] [IsDedekindDomain R]
     [Field K] [Algebra R K] [IsFractionRing R K] {β c : R} (hc : c ≠ 0) {I J : Ideal R}
     (hprod : I * J = span {c})
@@ -79,7 +85,7 @@ theorem toFractionalIdeal_finiteWeilIdele {R K : Type*} [CommRing R] [IsDedekind
       ite_false, map_one, WithZero.log_one, neg_zero, hzero]
 
 /-- When the selector is the inverted integer itself, the inverse finite Weil idele cuts out
-the ideal `(c)`. -/
+the ideal $`(c)`. -/
 theorem toFractionalIdeal_inv_finiteWeilIdele_self {R K : Type*} [CommRing R]
     [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K] {c : R} (hc : c ≠ 0) :
     (toFractionalIdeal (finiteWeilIdele K c hc)⁻¹ : FractionalIdeal R⁰ K) =
@@ -89,9 +95,9 @@ theorem toFractionalIdeal_inv_finiteWeilIdele_self {R K : Type*} [CommRing R]
     (fun v hv ↦ (v.isPrime.ne_top (top_le_iff.mp hv)).elim)
   rw [map_inv, Units.val_inv_eq_inv_val, h, inv_inv]
 
-/-- If `(c)` is invariant under `e`, `β` and `e β` are coprime, and their product is in the
-radical of `(c)`, then `(c) = I * I.map e`, where `I` is supported at the primes of `(c)`
-containing `β`. The finite Weil idele cuts out the inverse of this factor. -/
+/-- If $`(c)` is invariant under {lean}`e`, {lean}`β` and {lean}`e β` are coprime, and their product
+is in the radical of $`(c)`, then $`(c) = I \cdot e(I)`, where $`I` is supported at the primes of
+$`(c)` containing {lean}`β`. The finite Weil idele cuts out the inverse of this factor. -/
 theorem exists_conjugate_factor_toFractionalIdeal_finiteWeilIdele {R : Type*} [CommRing R]
     [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
     (e : R →+* R) {β c : R} (hc : c ≠ 0) (hconj : (span {c}).map e = span {c})

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ModularForms.SelfDual
 public import TauCeti.NumberTheory.ModularForms.ResToImagAxis
 
+set_option doc.verso true
+
 /-!
 # Self-duality on the imaginary axis
 

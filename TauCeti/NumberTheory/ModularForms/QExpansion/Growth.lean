@@ -8,35 +8,40 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Growth
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential growth at `i∞` and meromorphic cusp functions
+# Exponential growth at $`i\infty` and meromorphic cusp functions
 
-Let `h > 0` and let `f` be an `h`-periodic function on the upper half-plane, holomorphic at all
-sufficiently large heights. Its cusp function `UpperHalfPlane.cuspFunction h f`, the function of
-`q = exp (2 π i τ / h)` attached to `f`, is meromorphic at `q = 0` exactly when `f` has at most
-exponential growth `O(exp (C · Im τ))` as `Im τ → ∞`
-(`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_iff_exists_isBigO_exp`).
+Let $`h > 0` and let $`f` be an $`h`-periodic function on the upper half-plane, holomorphic at all
+sufficiently large heights. Its cusp function {forward_lean}`UpperHalfPlane.cuspFunction h f`, the
+function of $`q = \exp(2 \pi i \tau / h)` attached to $`f`, is meromorphic at $`q = 0` exactly when
+$`f` has at most exponential growth $`O(\exp(C \cdot \operatorname{Im} \tau))` as
+$`\operatorname{Im} \tau \to \infty`
+({forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_iff_exists_isBigO_exp`).
 
-If `f = O(exp (C · Im τ))` and `n ≥ C h / (2 π)`, then `qⁿ f` is bounded at `i∞`, so its cusp
-function has a removable singularity at `0`, and the cusp function of `f` is `q⁻ⁿ` times an
-analytic function. Conversely, if the cusp function has a pole of order at most `n`, then the cusp
-function of `qⁿ f` is analytic at `0`, so `qⁿ f` is bounded at `i∞`, which is the exponential bound
-of rate `2 π n / h`. The growth condition is the one in the definition of weakly holomorphic
-modular forms; this equivalence identifies it with meromorphy of the cusp germ in the local
-parameter.
+If $`f = O(\exp(C \cdot \operatorname{Im} \tau))` and $`n \ge C h / (2 \pi)`, then $`q^n f` is
+bounded at $`i\infty`, so its cusp function has a removable singularity at $`0`, and the cusp
+function of $`f` is $`q^{-n}` times an analytic function. Conversely, if the cusp function has a
+pole of order at most $`n`, then the cusp function of $`q^n f` is analytic at $`0`, so $`q^n f` is
+bounded at $`i\infty`, which is the exponential bound of rate $`2 \pi n / h`. The growth condition
+is the one in the definition of weakly holomorphic modular forms; this equivalence identifies it
+with meromorphy of the cusp germ in the local parameter.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp`: exponential growth gives a
-  meromorphic cusp function.
-* `TauCeti.UpperHalfPlane.exists_isBigO_exp_of_meromorphicAt_cuspFunction`: a meromorphic cusp
-  function gives exponential growth.
-* `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_iff_exists_isBigO_exp`: the equivalence.
+* {forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp`: exponential growth
+  gives a meromorphic cusp function.
+* {forward}`TauCeti.UpperHalfPlane.exists_isBigO_exp_of_meromorphicAt_cuspFunction`: a meromorphic
+  cusp function gives exponential growth.
+* {forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_iff_exists_isBigO_exp`: the
+  equivalence.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §1.1 and §2.4.
 -/
 
@@ -51,8 +56,9 @@ variable {h : ℝ} {f : ℍ → ℂ}
 
 local notation "𝕢" => Function.Periodic.qParam
 
-/-- An `h`-periodic function, holomorphic sufficiently high, with exponential growth
-`O(exp (C · Im τ))` at `i∞`, has a cusp function meromorphic at `q = 0`. -/
+/-- An {lean}`h`-periodic function, holomorphic sufficiently high, with exponential growth
+$`O(\exp(C \cdot \operatorname{Im} \tau))` at $`i\infty`, has a cusp function meromorphic at
+$`q = 0`. -/
 theorem meromorphicAt_cuspFunction_of_isBigO_exp (hh : 0 < h)
     (hper : Periodic (f ∘ ofComplex) h)
     (hhol : ∀ᶠ τ in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f τ) {C : ℝ}
@@ -79,8 +85,8 @@ theorem meromorphicAt_cuspFunction_of_isBigO_exp (hh : 0 < h)
     rw [hq, inv_mul_cancel_left₀ (pow_ne_zero n hq0)]
   exact ((analyticAt_id.pow n).meromorphicAt.inv.mul han.meromorphicAt).congr heq.symm
 
-/-- An `h`-periodic function whose cusp function is meromorphic at `q = 0` has exponential
-growth `O(exp (C · Im τ))` at `i∞`. -/
+/-- An {lean}`h`-periodic function whose cusp function is meromorphic at $`q = 0` has exponential
+growth $`O(\exp(C \cdot \operatorname{Im} \tau))` at $`i\infty`. -/
 theorem exists_isBigO_exp_of_meromorphicAt_cuspFunction (hh : 0 < h)
     (hper : Periodic (f ∘ ofComplex) h) (hf : MeromorphicAt (cuspFunction h f) 0) :
     ∃ C : ℝ, f =O[atImInfty] fun τ ↦ Real.exp (C * τ.im) := by
@@ -99,9 +105,10 @@ theorem exists_isBigO_exp_of_meromorphicAt_cuspFunction (hh : 0 < h)
   refine hbound.congr_right fun τ ↦ ?_
   rw [Int.cast_natCast, mul_div_right_comm]
 
-/-- **Meromorphy at `i∞` is exponential growth.** An `h`-periodic function holomorphic at all
-sufficiently large heights has a cusp function meromorphic at `q = 0` exactly when it grows at
-most exponentially, as `O(exp (C · Im τ))` for some real `C`, when `Im τ → ∞`. -/
+/-- *Meromorphy at $`i\infty` is exponential growth.* An {lean}`h`-periodic function holomorphic at
+all sufficiently large heights has a cusp function meromorphic at $`q = 0` exactly when it grows at
+most exponentially, as $`O(\exp(C \cdot \operatorname{Im} \tau))` for some real $`C`, when
+$`\operatorname{Im} \tau \to \infty`. -/
 theorem meromorphicAt_cuspFunction_iff_exists_isBigO_exp (hh : 0 < h)
     (hper : Periodic (f ∘ ofComplex) h)
     (hhol : ∀ᶠ τ in atImInfty, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f τ) :

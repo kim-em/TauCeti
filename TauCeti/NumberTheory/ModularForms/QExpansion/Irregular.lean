@@ -7,45 +7,48 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Order.AtCusp
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier parity and orders at irregular cusps
 
-If the negative translation `-[1,h;0,1]` belongs to the group of a weight-`k`
-modular form, then `f(z+h) = (-1)^k f(z)`. Its expansion in `q₂ₕ` therefore
-has coefficients only in degrees of the same parity as `k`.
+If the negative translation $`-\begin{pmatrix} 1 & h \\ 0 & 1 \end{pmatrix}` belongs to the group of
+a weight-$`k` modular form, then $`f(z+h) = (-1)^k f(z)`. Its expansion in $`q_{2h}` therefore has
+coefficients only in degrees of the same parity as $`k`.
 
 At an irregular cusp the negative translation by the projective width belongs
-to the group. For a nonzero odd-weight form, its leading `q₂ₕ` degree is odd,
-so the width-normalized order is `m + 1/2` for a nonnegative integer `m`.
+to the group. For a nonzero odd-weight form, its leading $`q_{2h}` degree is odd,
+so the width-normalized order is $`m + 1/2` for a nonnegative integer $`m`.
 In particular the form vanishes at that cusp. In even weight the same convention
 gives integral order, including for the zero form. The period in these statements
 is twice the projective width, independently of the weight.
 
 Twice the projective width is a strict period. When the width is positive,
-`TauCeti.ModularForm.qExpansion_ne_zero` gives a nonzero doubled-width expansion
-for each nonzero form. A negative translation by the width forces the leading
-degree to have the parity of the weight
-(`TauCeti.ModularForm.even_qExpansion_order_toNat_iff_even_weight_of_neg_upperRightHom_mem`).
-When the width is zero, this translation is `-1` and forces the weight of a nonzero form
-to be even.
+{name}`TauCeti.ModularForm.qExpansion_ne_zero` gives a nonzero doubled-width expansion for each
+nonzero form. A negative translation by the width forces the leading degree to have the parity of
+the weight
+({forward}`TauCeti.ModularForm.even_qExpansion_order_toNat_iff_even_weight_of_neg_upperRightHom_mem`).
+When the width is zero, this translation is $`-1` and forces the weight of a nonzero form to be
+even.
 
-For any subgroup, `TauCeti.ModularForm.fract_orderAtCusp` computes the fractional part
+For any subgroup, {forward}`TauCeti.ModularForm.fract_orderAtCusp` computes the fractional part
 of a nonzero form's order. Two such half-integral orders give an extra unit in the
-integral part of the order of the product (`TauCeti.ModularForm.floor_orderAtCusp_mul`).
-For example, doubled-width exponents `1` and `3` give orders `1/2` and `3/2`, so the
-integral part of the product order is `2`.
+integral part of the order of the product ({forward}`TauCeti.ModularForm.floor_orderAtCusp_mul`).
+For example, doubled-width exponents $`1` and $`3` give orders $`1/2` and $`3/2`, so the
+integral part of the product order is $`2`.
 
 The statements are at infinity; applying them to an integral slash of a form
 gives the corresponding statements at the represented cusp.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §§2.4 and 3.6,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §§2.4 and 3.6,
   with the corrected irregular-cusp order convention in the errata to pp. 74–75.
 
-The order is the existing `TauCeti.orderAtCusp`; coefficient uniqueness uses
-Mathlib's `ModularFormClass.qExpansion_coeff_unique`.
+The order is the existing {name}`TauCeti.orderAtCusp`; coefficient uniqueness uses
+Mathlib's {name}`ModularFormClass.qExpansion_coeff_unique`.
 -/
 
 public noncomputable section
@@ -58,7 +61,7 @@ namespace TauCeti.ModularForm
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} {h : ℝ}
 variable {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F Γ k]
 
-/-- A negative translation forces the `q₂ₕ` coefficients to transform by the
+/-- A negative translation forces the $`q_{2h}` coefficients to transform by the
 same sign as the weight. -/
 theorem neg_one_pow_mul_qExpansion_coeff_eq_neg_one_zpow_mul (f : F) (hh : 0 < h)
     (hΓ : -upperRightHom h ∈ Γ) (n : ℕ) :
@@ -93,8 +96,8 @@ theorem neg_one_pow_mul_qExpansion_coeff_eq_neg_one_zpow_mul (f : F) (hh : 0 < h
     (ModularFormClass.qExpansion_coeff_unique (f := f)
       (by positivity : 0 < 2 * h) hperiod hsum n)
 
-/-- Nonzero `q₂ₕ` coefficients have the same parity as the weight when a negative
-translation by `h` belongs to the group. -/
+/-- Nonzero $`q_{2h}` coefficients have the same parity as the weight when a negative
+translation by {lean}`h` belongs to the group. -/
 theorem even_qExpansion_index_iff_even_weight (f : F) (hh : 0 < h)
     (hΓ : -upperRightHom h ∈ Γ) {n : ℕ} (hn : (qExpansion (2 * h) f).coeff n ≠ 0) :
     Even n ↔ Even k := by
@@ -127,7 +130,7 @@ theorem isZeroAtImInfty_of_odd_of_not_isRegularAtInfty [Γ.IsArithmetic]
 
 /-- Under a negative translation by the projective width, the doubled-width leading degree
 of a nonzero form has the parity of its weight. At width zero the negative translation is
-`-1`, so the weight is even and the order convention gives zero. -/
+$`-1`, so the weight is even and the order convention gives zero. -/
 theorem even_qExpansion_order_toNat_iff_even_weight_of_neg_upperRightHom_mem
     (f : F) (hf : (f : ℍ → ℂ) ≠ 0) (hneg : -upperRightHom Γ.widthInfty ∈ Γ) :
     Even (qExpansion (2 * Γ.widthInfty) f).order.toNat ↔ Even k := by

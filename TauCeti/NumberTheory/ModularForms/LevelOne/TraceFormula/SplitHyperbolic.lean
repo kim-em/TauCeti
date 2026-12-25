@@ -7,33 +7,38 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Split.ConjugacyClass
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-trace split contribution
 
-Let `a ≠ d` be integers. The integer matrices of trace `a + d` and determinant `a d`, modulo
-`SL(2, ℤ)`-conjugacy, are the classes with distinct integer eigenvalues `a` and `d` occurring in
-the Eichler–Selberg trace formula; for `a d > 0` they are the split hyperbolic classes. Every
-matrix in this fibre has trace `(Polynomial.dickson 2 (a d) w).eval (a + d)` on the degree-`w`
-binary forms. On the other hand there are exactly `|d - a|` conjugacy classes, represented by the
-matrices `!![a, b; 0, d]` with `0 ≤ b < |d - a|`, and each has automorphism weight
-`2 / |Z_SL(M)| = 1`.
+Let $`a \ne d` be integers. The integer matrices of trace $`a + d` and determinant $`a d`, modulo
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugacy, are the classes with distinct integer eigenvalues
+$`a` and $`d` occurring in the Eichler–Selberg trace formula; for $`a d > 0` they are the split
+hyperbolic classes. Every matrix in this fibre has trace
+{forward_lean}`(Polynomial.dickson 2 ((a * d : ℤ)) (w : ℕ)).eval (a + d)` on the degree-$`w` binary
+forms. On the other hand there are exactly $`|d - a|` conjugacy classes, represented by the matrices
+{forward_lean}`!![a, b; 0, d]` with $`0 \le b < |d - a|`, and each has automorphism weight
+$`2 / |Z_{\operatorname{SL}}(M)| = 1`.
 
 This file combines those two results. It is the split counterpart of the elliptic contribution
-`TauCeti.finsum_elliptic_binaryForm_trace`, for grouping the ambient trace of Popa–Zagier's
-element by conjugacy classes. By `TauCeti.dickson_two_eval_add_mul_sub`, the contribution
-`|d - a| P_{w+2}(a + d, a d)` is `d ^ (w + 1) - a ^ (w + 1)` when `a < d`.
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Elliptic")}`TauCeti.finsum_elliptic_binaryForm_trace`,
+for grouping the ambient trace of Popa–Zagier's element by conjugacy classes. By
+{name (scope := "TauCeti.RingTheory.Polynomial.Dickson")}`TauCeti.dickson_two_eval_add_mul_sub`, the
+contribution $`|d - a| P_{w+2}(a + d, a d)` is $`d^{w + 1} - a^{w + 1}` when $`a < d`.
 
 ## Main result
 
-* `TauCeti.finsum_splitHyperbolic_binaryForm_trace`: the automorphism-weighted sum of the traces
-  on binary forms over all conjugacy classes of trace `a + d` and determinant `a d` is
-  `|d - a| P_{w+2}(a + d, a d)`.
+* {forward}`TauCeti.finsum_splitHyperbolic_binaryForm_trace`: the automorphism-weighted sum of the
+  traces on binary forms over all conjugacy classes of trace $`a + d` and determinant $`a d` is
+  $`|d - a| P_{w+2}(a + d, a d)`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §4.
 -/
 
 public section
@@ -45,13 +50,14 @@ namespace TauCeti
 
 variable {a d : ℤ}
 
-/-- **The fixed-trace split contribution.** If `a ≠ d`, the sum over the `SL(2, ℤ)`-conjugacy
-classes of integer matrices of trace `a + d` and determinant `a d` of their traces on degree-`w`
-binary forms, weighted by `2 / |Z_SL(M)|`, is `|d - a| P_{w+2}(a + d, a d)`.
+/-- *The fixed-trace split contribution.* If $`a \ne d`, the sum over the
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugacy classes of integer matrices of trace $`a + d` and
+determinant $`a d` of their traces on degree-{lean}`w` binary forms, weighted by
+$`2 / |Z_{\operatorname{SL}}(M)|`, is $`|d - a| P_{w+2}(a + d, a d)`.
 
-The representative chosen by `Quotient.out` does not affect the summand: every representative
+The representative chosen by {name}`Quotient.out` does not affect the summand: every representative
 lies in the fixed trace-and-determinant fibre, so its binary-form trace is the same Dickson value.
-Every weight `2 / |Z_SL(M)|` is `1`, and there are `|d - a|` classes. -/
+Every weight $`2 / |Z_{\operatorname{SL}}(M)|` is $`1`, and there are $`|d - a|` classes. -/
 theorem finsum_splitHyperbolic_binaryForm_trace {K : Type*} [Field K] [NeZero (2 : K)] (w : ℕ)
     (h : a ≠ d) :
     ∑ᶠ X : orbitRel.Quotient (ConjAct SL(2, ℤ)) (traceDetFiber (Fin 2) (a + d) (a * d)),

@@ -16,78 +16,86 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import TauCeti.Analysis.Complex.UpperHalfPlane.QExpansion.Order
 import TauCeti.NumberTheory.ModularForms.QExpansion.Order
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Laurent `q`-expansions of functions meromorphic at `i∞`
+# Laurent $`q`-expansions of functions meromorphic at $`i\infty`
 
-Let `h > 0` and let `f` be a function on the upper half-plane whose cusp function
-`UpperHalfPlane.cuspFunction h f`, the function of `q = exp (2 π i τ / h)` attached to `f`, is
-meromorphic at `q = 0`. This is the condition that `f` is meromorphic at `i∞`; unlike for modular
-forms, `f` may have poles in the upper half-plane, and a pole at the cusp. Such an `f` has a
-**Laurent `q`-expansion** `TauCeti.UpperHalfPlane.laurentQExpansion h f`, a formal Laurent series
-over `ℂ`: if the pole at `q = 0` has order at most `k`, then `𝕢 ^ k * f` has an analytic cusp
-function, and the Laurent `q`-expansion is the `q`-expansion of `𝕢 ^ k * f` shifted down by `k`.
-The result does not depend on `k` (`TauCeti.UpperHalfPlane.laurentQExpansion_eq`), and it agrees
-with Mathlib's `UpperHalfPlane.qExpansion` when the cusp function is analytic at `0`, in which case
-its constant term is the value of the cusp function at `0`.
+Let $`h > 0` and let $`f` be a function on the upper half-plane whose cusp function
+{forward_lean}`UpperHalfPlane.cuspFunction h f`, the function of $`q = \exp(2 \pi i \tau / h)`
+attached to $`f`, is meromorphic at $`q = 0`. This is the condition that $`f` is meromorphic at
+$`i\infty`; unlike for modular forms, $`f` may have poles in the upper half-plane, and a pole at the
+cusp. Such an $`f` has a *Laurent $`q`-expansion*
+{forward_lean}`TauCeti.UpperHalfPlane.laurentQExpansion h f`, a formal Laurent series over
+$`\mathbb{C}`: if the pole at $`q = 0` has order at most $`k`, then $`\mathbb{q}^k \cdot f` has an
+analytic cusp function, and the Laurent $`q`-expansion is the $`q`-expansion of
+$`\mathbb{q}^k \cdot f` shifted down by $`k`. The result does not depend on $`k`
+({forward}`TauCeti.UpperHalfPlane.laurentQExpansion_eq`), and it agrees with Mathlib's
+{name}`UpperHalfPlane.qExpansion` when the cusp function is analytic at $`0`, in which case its
+constant term is the value of the cusp function at $`0`.
 
-The Laurent `q`-expansion is compatible with the field operations: it is additive and
+The Laurent $`q`-expansion is compatible with the field operations: it is additive and
 multiplicative, and it commutes with scalars, powers, finite products, inverses and quotients. It
-only depends on the cusp function on a punctured neighbourhood of `0`. Its order is the order of
-the cusp function at `0`, so it vanishes exactly when the cusp function vanishes near `0`, and for
+only depends on the cusp function on a punctured neighbourhood of $`0`. Its order is the order of
+the cusp function at $`0`, so it vanishes exactly when the cusp function vanishes near $`0`, and for
 a periodic function it converges to the function sufficiently high in the upper half-plane. This
-gives the `q`-expansion principle: two periodic functions meromorphic at `i∞` have the same
-Laurent `q`-expansion exactly when they agree near `i∞`. Passing from the period `h` to a multiple
-`d * h` substitutes `q ^ d` for `q`, so whether the expansion has bounded denominators does not
-depend on the period. Meromorphy at `i∞` passes to the multiple `d * h` of the period and, for
-holomorphic `h`-periodic functions, descends back from `d * h` to `h`.
+gives the $`q`-expansion principle: two periodic functions meromorphic at $`i\infty` have the same
+Laurent $`q`-expansion exactly when they agree near $`i\infty`. Passing from the period $`h` to a
+multiple $`d \cdot h` substitutes $`q^d` for $`q`, so whether the expansion has bounded denominators
+does not depend on the period. Meromorphy at $`i\infty` passes to the multiple $`d \cdot h` of the
+period and, for holomorphic $`h`-periodic functions, descends back from $`d \cdot h` to $`h`.
 
-These are the expansions at `i∞` through which modular functions, and fields of modular
+These are the expansions at $`i\infty` through which modular functions, and fields of modular
 functions with prescribed Fourier coefficients, are described. Compare
-`TauCeti.Subgroup.CuspDatum.laurentQExpansion`, which expands functions holomorphic on the whole
-upper half-plane at an arbitrary cusp of a Fuchsian group, for a chosen growth exponent; by
-`TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq_upperHalfPlane_laurentQExpansion` it is the
-expansion here of the function read in the scaling coordinate of the cusp.
+{name}`TauCeti.Subgroup.CuspDatum.laurentQExpansion`, which expands functions holomorphic on the
+whole upper half-plane at an arbitrary cusp of a Fuchsian group, for a chosen growth exponent; by
+{forward}`TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq_upperHalfPlane_laurentQExpansion` it is
+the expansion here of the function read in the scaling coordinate of the cusp.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.laurentQExpansion`: the Laurent `q`-expansion at `i∞`.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_eq`: its description through any admissible twisting
-  exponent, `TauCeti.UpperHalfPlane.laurentQExpansion_eq_of_analyticAt_qParam_pow_mul` for any
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion`: the Laurent $`q`-expansion at $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_eq`: its description through any admissible
+  twisting exponent,
+  {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_eq_of_analyticAt_qParam_pow_mul` for any
   exponent making the twisted cusp function analytic, and
-  `TauCeti.UpperHalfPlane.laurentQExpansion_of_analyticAt` at analytic points, where
-  `TauCeti.UpperHalfPlane.qExpansion_eq_map_iff_laurentQExpansion_eq_mapRingHom` compares
+  {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_of_analyticAt` at analytic points, where
+  {forward}`TauCeti.UpperHalfPlane.qExpansion_eq_map_iff_laurentQExpansion_eq_mapRingHom` compares
   coefficient maps of the two expansions.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_add`, `TauCeti.UpperHalfPlane.laurentQExpansion_mul`,
-  `TauCeti.UpperHalfPlane.laurentQExpansion_inv` and their companions: the field operations.
-* `TauCeti.UpperHalfPlane.orderTop_laurentQExpansion`: the order at `i∞`.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_eq_zero_iff`: uniqueness of the expansion.
-* `TauCeti.UpperHalfPlane.analyticAt_cuspFunction_iff_orderTop_laurentQExpansion_nonneg`: the
-  cusp function is analytic at `0` exactly when the expansion has no negative powers of `q`.
-* `TauCeti.UpperHalfPlane.hasSum_laurentQExpansion`: convergence near `i∞`.
-* `TauCeti.UpperHalfPlane.tendsto_laurentQExpansion_coeff_zero`: without negative powers, the
-  function tends to the constant coefficient at `i∞`.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_eq_laurentQExpansion_iff`: the `q`-expansion
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_add`,
+  {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_mul`,
+  {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_inv` and their companions: the field
+  operations.
+* {forward}`TauCeti.UpperHalfPlane.orderTop_laurentQExpansion`: the order at $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_eq_zero_iff`: uniqueness of the expansion.
+* {forward}`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_iff_orderTop_laurentQExpansion_nonneg`:
+  the cusp function is analytic at $`0` exactly when the expansion has no negative powers of $`q`.
+* {forward}`TauCeti.UpperHalfPlane.hasSum_laurentQExpansion`: convergence near $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_laurentQExpansion_coeff_zero`: without negative powers,
+  the function tends to the constant coefficient at $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_eq_laurentQExpansion_iff`: the $`q`-expansion
   principle.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`: the expansion at period `d * h` is the
-  expansion at period `h` in the variable `q ^ d`, and
-  `TauCeti.UpperHalfPlane.hasBoundedDenominators_laurentQExpansion_pnat_mul_iff`: bounded
-  denominators at `i∞` do not depend on the period.
-* `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_pnat_mul` and
-  `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_pnat_mul`: meromorphy at `i∞` passes to a
-  multiple of the period and, for holomorphic functions, descends to a smaller period.
-* `TauCeti.UpperHalfPlane.laurentQExpansion_qParam_zpow_mul_pnat_mul`: at width `t * w`,
-  multiplying by an integer power of the width-`t * w` parameter reindexes the width-`w`
-  expansion by `HahnSeries.single z 1 * LaurentSeries.expand ℂ t a`.
-* `TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq_upperHalfPlane_laurentQExpansion`: agreement
-  with the Laurent expansion at a cusp of a Fuchsian group.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`: the expansion at period $`d \cdot h`
+  is the expansion at period $`h` in the variable $`q^d`, and
+  {forward}`TauCeti.UpperHalfPlane.hasBoundedDenominators_laurentQExpansion_pnat_mul_iff`: bounded
+  denominators at $`i\infty` do not depend on the period.
+* {forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_pnat_mul` and
+  {forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_pnat_mul`: meromorphy at $`i\infty`
+  passes to a multiple of the period and, for holomorphic functions, descends to a smaller period.
+* {forward}`TauCeti.UpperHalfPlane.laurentQExpansion_qParam_zpow_mul_pnat_mul`: at width
+  $`t \cdot w`, multiplying by an integer power of the width-$`t \cdot w` parameter reindexes the
+  width-$`w` expansion by {forward_lean}`HahnSeries.single z 1 * LaurentSeries.expand ℂ t a`.
+* {forward}`TauCeti.Subgroup.CuspDatum.laurentQExpansion_eq_upperHalfPlane_laurentQExpansion`:
+  agreement with the Laurent expansion at a cusp of a Fuchsian group.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §2.1 (functions meromorphic at a cusp and their Laurent expansions in
   the local parameter at the cusp).
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §1.1 and §2.4.
 -/
 
@@ -102,10 +110,10 @@ variable {h : ℝ} {f g : ℍ → ℂ}
 
 local notation "𝕢" => Function.Periodic.qParam
 
-/-! ### Twisting by powers of the `q`-parameter -/
+/-! ### Twisting by powers of the $`q`-parameter -/
 
-/-- The cusp function of `f` has a pole of order at most `k` at `0` exactly when twisting it by
-`q ^ k` gives a nonnegative order. -/
+/-- The cusp function of {lean}`f` has a pole of order at most {lean}`k` at $`0` exactly when
+twisting it by $`q^k` gives a nonnegative order. -/
 private theorem neg_le_meromorphicOrderAt_iff {k : ℕ} (hf : MeromorphicAt (cuspFunction h f) 0) :
     ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0 ↔
       0 ≤ meromorphicOrderAt (fun q ↦ q ^ k * cuspFunction h f q) 0 := by
@@ -117,8 +125,8 @@ private theorem neg_le_meromorphicOrderAt_iff {k : ℕ} (hf : MeromorphicAt (cus
       WithTop.coe_le_coe]
     omega
 
-/-- If the cusp function of `f` is meromorphic at `0` with a pole of order at most `k`, then the
-cusp function of `𝕢 ^ k * f` is analytic at `0`. -/
+/-- If the cusp function of {lean}`f` is meromorphic at $`0` with a pole of order at most {lean}`k`,
+then the cusp function of $`\mathbb{q}^k \cdot f` is analytic at $`0`. -/
 theorem analyticAt_cuspFunction_qParam_pow_mul {k : ℕ}
     (hf : MeromorphicAt (cuspFunction h f) 0)
     (hk : ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0) :
@@ -132,10 +140,10 @@ theorem analyticAt_cuspFunction_qParam_pow_mul {k : ℕ}
   refine han.congr (cuspFunction_eventuallyEq_nhds_of_continuousAt ?_ han.continuousAt).symm
   exact (cuspFunction_qParam_pow_mul_eventuallyEq hh k f).trans hψ.eq_nhdsNE_toMeromorphicNFAt
 
-/-! ### The Laurent `q`-expansion -/
+/-! ### The Laurent $`q`-expansion -/
 
-/-- The pole order of `f` at `i∞`, as a natural number: the order of the pole at `0` of the cusp
-function of `f`, and `0` if there is no pole. -/
+/-- The pole order of {lean}`f` at $`i\infty`, as a natural number: the order of the pole at $`0` of
+the cusp function of {lean}`f`, and $`0` if there is no pole. -/
 private def cuspPoleOrder (h : ℝ) (f : ℍ → ℂ) : ℕ :=
   (-(meromorphicOrderAt (cuspFunction h f) 0).untop₀).toNat
 
@@ -148,21 +156,22 @@ private theorem neg_cuspPoleOrder_le (h : ℝ) (f : ℍ → ℂ) :
     simp only [cuspPoleOrder, hn, WithTop.untop₀_coe]
     exact WithTop.coe_le_coe.mpr (by omega)
 
-/-- Some twisting exponent `k` bounds the order of the cusp function of `f` at `0` from below by
-`-k`, so that `𝕢 ^ k * f` has an analytic cusp function when that of `f` is meromorphic. -/
+/-- Some twisting exponent $`k` bounds the order of the cusp function of {lean}`f` at $`0` from
+below by $`-k`, so that $`\mathbb{q}^k \cdot f` has an analytic cusp function when that of {lean}`f`
+is meromorphic. -/
 theorem exists_neg_le_meromorphicOrderAt_cuspFunction (h : ℝ) (f : ℍ → ℂ) :
     ∃ k : ℕ, ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0 :=
   ⟨_, neg_cuspPoleOrder_le h f⟩
 
-/-- The **Laurent `q`-expansion** of a function `f` on the upper half-plane at `i∞`, in the
-`q`-parameter `q = exp (2 π i τ / h)`. When the cusp function of `f` is meromorphic at `q = 0`
-with a pole of order `k`, then `𝕢 ^ k * f` has an analytic cusp function, and the Laurent
-expansion is its `q`-expansion shifted down by `k`. -/
+/-- The *Laurent $`q`-expansion* of a function {lean}`f` on the upper half-plane at $`i\infty`, in
+the $`q`-parameter $`q = \exp(2 \pi i \tau / h)`. When the cusp function of {lean}`f` is meromorphic
+at $`q = 0` with a pole of order $`k`, then $`\mathbb{q}^k \cdot f` has an analytic cusp function,
+and the Laurent expansion is its $`q`-expansion shifted down by $`k`. -/
 def laurentQExpansion (h : ℝ) (f : ℍ → ℂ) : LaurentSeries ℂ :=
   HahnSeries.single (-(cuspPoleOrder h f : ℤ)) 1 *
     (qExpansion h (fun τ ↦ 𝕢 h τ ^ cuspPoleOrder h f * f τ) : LaurentSeries ℂ)
 
-/-- Multiplying a twisted `q`-expansion by `X ^ m` twists further by `𝕢 ^ m`. -/
+/-- Multiplying a twisted $`q`-expansion by $`X^m` twists further by $`\mathbb{q}^m`. -/
 private theorem qExpansion_qParam_pow_add_mul (hh : 0 < h) {k : ℕ} (m : ℕ)
     (hk : AnalyticAt ℂ (cuspFunction h (fun τ ↦ 𝕢 h τ ^ k * f τ)) 0) :
     qExpansion h (fun τ ↦ 𝕢 h τ ^ (k + m) * f τ) =
@@ -174,8 +183,9 @@ private theorem qExpansion_qParam_pow_add_mul (hh : 0 < h) {k : ℕ} (m : ℕ)
     ring
   rw [hfun, qExpansion_mul (analyticAt_cuspFunction_qParam_pow h m) hk, qExpansion_qParam_pow hh]
 
-/-- **Independence of the twisting exponent.** The Laurent `q`-expansion is the `q`-expansion of
-`𝕢 ^ k * f` shifted down by `k`, for every `k` bounding the order of the pole at `i∞`. -/
+/-- *Independence of the twisting exponent.* The Laurent $`q`-expansion is the $`q`-expansion of
+$`\mathbb{q}^k \cdot f` shifted down by {lean}`k`, for every {lean}`k` bounding the order of the
+pole at $`i\infty`. -/
 theorem laurentQExpansion_eq (hh : 0 < h) (hf : MeromorphicAt (cuspFunction h f) 0) {k : ℕ}
     (hk : ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0) :
     laurentQExpansion h f = HahnSeries.single (-(k : ℤ)) 1 *
@@ -190,8 +200,9 @@ theorem laurentQExpansion_eq (hh : 0 < h) (hf : MeromorphicAt (cuspFunction h f)
     simp [HahnSeries.single_pow, ← mul_assoc, HahnSeries.single_mul_single]
   rw [laurentQExpansion, ← key (neg_cuspPoleOrder_le h f) k, add_comm, key hk]
 
-/-- If the cusp function of `𝕢 ^ k * f` is analytic at `0`, then the Laurent `q`-expansion of `f`
-is the `q`-expansion of `𝕢 ^ k * f` shifted down by `k`. -/
+/-- If the cusp function of $`\mathbb{q}^k \cdot f` is analytic at $`0`, then the Laurent
+$`q`-expansion of {lean}`f` is the $`q`-expansion of $`\mathbb{q}^k \cdot f` shifted down by
+{lean}`k`. -/
 theorem laurentQExpansion_eq_of_analyticAt_qParam_pow_mul (hh : 0 < h) {k : ℕ}
     (hk : AnalyticAt ℂ (cuspFunction h (fun τ ↦ 𝕢 h τ ^ k * f τ)) 0) :
     laurentQExpansion h f = HahnSeries.single (-(k : ℤ)) 1 *
@@ -207,20 +218,20 @@ theorem laurentQExpansion_eq_of_analyticAt_qParam_pow_mul (hh : 0 < h) {k : ℕ}
   rw [← meromorphicOrderAt_congr htw]
   exact hk.meromorphicOrderAt_nonneg
 
-/-- The pole order only depends on the cusp function off `q = 0`. -/
+/-- The pole order only depends on the cusp function off $`q = 0`. -/
 private theorem cuspPoleOrder_congr (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0] cuspFunction h g) :
     cuspPoleOrder h f = cuspPoleOrder h g := by
   simp only [cuspPoleOrder, meromorphicOrderAt_congr hfg]
 
-/-- When the cusp function of `f` is analytic at `0`, the Laurent `q`-expansion is the
-`q`-expansion. -/
+/-- When the cusp function of {lean}`f` is analytic at $`0`, the Laurent $`q`-expansion is the
+$`q`-expansion. -/
 theorem laurentQExpansion_of_analyticAt (hf : AnalyticAt ℂ (cuspFunction h f) 0) :
     laurentQExpansion h f = qExpansion h f := by
   have hk : cuspPoleOrder h f = 0 := by simp [cuspPoleOrder, hf.meromorphicOrderAt_nonneg]
   rw [laurentQExpansion, hk]
   simp
 
-/-- The Laurent `q`-expansion of a constant function is the constant Laurent series. -/
+/-- The Laurent $`q`-expansion of a constant function is the constant Laurent series. -/
 @[simp]
 theorem laurentQExpansion_const (h : ℝ) (c : ℂ) :
     laurentQExpansion h (fun _ ↦ c) = HahnSeries.C c := by
@@ -234,17 +245,17 @@ theorem laurentQExpansion_const (h : ℝ) (c : ℂ) :
     qExpansion_smul han]
   simpa [qExpansion_one] using (HahnSeries.C_mul_eq_smul (r := c) (x := (1 : LaurentSeries ℂ))).symm
 
-/-- The Laurent `q`-expansion of `1` is `1`. -/
+/-- The Laurent $`q`-expansion of $`1` is $`1`. -/
 @[simp]
 theorem laurentQExpansion_one (h : ℝ) : laurentQExpansion h (1 : ℍ → ℂ) = 1 := by
   rw [Pi.one_def, laurentQExpansion_const, map_one]
 
-/-- The Laurent `q`-expansion of `0` is `0`. -/
+/-- The Laurent $`q`-expansion of $`0` is $`0`. -/
 @[simp]
 theorem laurentQExpansion_zero (h : ℝ) : laurentQExpansion h (0 : ℍ → ℂ) = 0 := by
   rw [Pi.zero_def, laurentQExpansion_const, map_zero]
 
-/-- The Laurent `q`-expansion only depends on the cusp function off `q = 0`. -/
+/-- The Laurent $`q`-expansion only depends on the cusp function off $`q = 0`. -/
 theorem laurentQExpansion_congr (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0] cuspFunction h g) :
     laurentQExpansion h f = laurentQExpansion h g := by
   rcases le_or_gt h 0 with hh | hh
@@ -259,17 +270,17 @@ theorem laurentQExpansion_congr (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0] cuspFu
   filter_upwards [hfg] with q hq
   rw [hq]
 
-/-- For `h ≤ 0`, the Laurent `q`-expansion of `f` is the constant series with value
-`f (Classical.choice inferInstance)`, the value of `f` at the junk value of `ofComplex`
-outside `ℍ`. -/
+/-- For $`h \le 0`, the Laurent $`q`-expansion of {lean}`f` is the constant series with value
+{lean}`f (Classical.choice inferInstance)`, the value of {lean}`f` at the junk value of
+{name}`ofComplex` outside $`\mathbb{H}`. -/
 theorem laurentQExpansion_of_nonpos (hh : h ≤ 0) (f : ℍ → ℂ) :
     laurentQExpansion h f = HahnSeries.C (f (Classical.choice inferInstance)) :=
   (laurentQExpansion_congr (by
     simpa using ((cuspFunction_eventuallyEq_const_of_nonpos hh f).filter_mono
       nhdsWithin_le_nhds : cuspFunction h f =ᶠ[𝓝[≠] 0] _))).trans (laurentQExpansion_const h _)
 
-/-- When the cusp function of `f` is analytic at `0`, the constant term of the Laurent
-`q`-expansion is the value of the cusp function at `0`. -/
+/-- When the cusp function of {lean}`f` is analytic at $`0`, the constant term of the Laurent
+$`q`-expansion is the value of the cusp function at $`0`. -/
 theorem laurentQExpansion_coeff_zero_of_analyticAt
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) :
     (laurentQExpansion h f).coeff 0 = cuspFunction h f 0 := by
@@ -277,9 +288,10 @@ theorem laurentQExpansion_coeff_zero_of_analyticAt
   simpa [UpperHalfPlane.qExpansion_coeff] using
     HahnSeries.ofPowerSeries_apply_coeff (Γ := ℤ) (qExpansion h f) 0
 
-/-- **Coefficient maps of `q`-expansions.** When the cusp functions of `f` and `g` are analytic
-at `0`, applying a ring endomorphism `σ` of `ℂ` to the coefficients of the `q`-expansion of `f`
-gives that of `g` exactly when it does so for their Laurent `q`-expansions. -/
+/-- *Coefficient maps of $`q`-expansions.* When the cusp functions of {lean}`f` and {lean}`g` are
+analytic at $`0`, applying a ring endomorphism {name}`σ` of $`\mathbb{C}` to the coefficients of the
+$`q`-expansion of {lean}`f` gives that of {lean}`g` exactly when it does so for their Laurent
+$`q`-expansions. -/
 theorem qExpansion_eq_map_iff_laurentQExpansion_eq_mapRingHom (σ : ℂ →+* ℂ)
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) (hg : AnalyticAt ℂ (cuspFunction h g) 0) :
     qExpansion h g = PowerSeries.map σ (qExpansion h f) ↔
@@ -288,8 +300,8 @@ theorem qExpansion_eq_map_iff_laurentQExpansion_eq_mapRingHom (σ : ℂ →+* �
     HahnSeries.mapRingHom_apply, HahnSeries.map_ofPowerSeries,
     HahnSeries.ofPowerSeries_injective.eq_iff]
 
-/-- The coefficients of the Laurent `q`-expansion are those of the `q`-expansion of `𝕢 ^ k * f`,
-shifted down by `k`. -/
+/-- The coefficients of the Laurent $`q`-expansion are those of the $`q`-expansion of
+$`\mathbb{q}^k \cdot f`, shifted down by {lean}`k`. -/
 theorem laurentQExpansion_coeff_natCast_sub (hh : 0 < h)
     (hf : MeromorphicAt (cuspFunction h f) 0) {k : ℕ}
     (hk : ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0) (n : ℕ) :
@@ -299,7 +311,7 @@ theorem laurentQExpansion_coeff_natCast_sub (hh : 0 < h)
     PowerSeries.coeff_coe]
   simp
 
-/-- The coefficients of the Laurent `q`-expansion vanish below the order of the pole. -/
+/-- The coefficients of the Laurent $`q`-expansion vanish below the order of the pole. -/
 theorem laurentQExpansion_coeff_eq_zero_of_lt_neg {k : ℕ}
     (hk : ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0) {n : ℤ}
     (hn : n < -k) :
@@ -312,10 +324,10 @@ theorem laurentQExpansion_coeff_eq_zero_of_lt_neg {k : ℕ}
   · rfl
   · omega
 
-/-! ### The order at `i∞` -/
+/-! ### The order at $`i\infty` -/
 
-/-- **The order at `i∞`.** The order of the Laurent `q`-expansion is the order at `0` of the cusp
-function, with value `⊤` exactly for the zero expansion. -/
+/-- *The order at $`i\infty`.* The order of the Laurent $`q`-expansion is the order at $`0` of the
+cusp function, with value {lean}`(⊤ : WithTop ℤ)` exactly for the zero expansion. -/
 theorem orderTop_laurentQExpansion (hf : MeromorphicAt (cuspFunction h f) 0) :
     (laurentQExpansion h f).orderTop = meromorphicOrderAt (cuspFunction h f) 0 := by
   rcases le_or_gt h 0 with hh | hh
@@ -336,14 +348,14 @@ theorem orderTop_laurentQExpansion (hf : MeromorphicAt (cuspFunction h f) 0) :
     norm_cast
     omega
 
-/-- **Uniqueness of the Laurent `q`-expansion.** The Laurent `q`-expansion vanishes exactly when
-the cusp function vanishes on a punctured neighbourhood of `0`. -/
+/-- *Uniqueness of the Laurent $`q`-expansion.* The Laurent $`q`-expansion vanishes exactly when
+the cusp function vanishes on a punctured neighbourhood of $`0`. -/
 theorem laurentQExpansion_eq_zero_iff (hf : MeromorphicAt (cuspFunction h f) 0) :
     laurentQExpansion h f = 0 ↔ ∀ᶠ q in 𝓝[≠] 0, cuspFunction h f q = 0 := by
   rw [← HahnSeries.orderTop_eq_top, orderTop_laurentQExpansion hf, meromorphicOrderAt_eq_top_iff]
 
-/-- **Holomorphy at `i∞`.** A function meromorphic at `i∞` has a cusp function analytic at `0`
-exactly when its Laurent `q`-expansion has no negative powers of `q`. -/
+/-- *Holomorphy at $`i\infty`.* A function meromorphic at $`i\infty` has a cusp function analytic at
+$`0` exactly when its Laurent $`q`-expansion has no negative powers of $`q`. -/
 theorem analyticAt_cuspFunction_iff_orderTop_laurentQExpansion_nonneg
     (hf : MeromorphicAt (cuspFunction h f) 0) :
     AnalyticAt ℂ (cuspFunction h f) 0 ↔ 0 ≤ (laurentQExpansion h f).orderTop := by
@@ -353,7 +365,7 @@ theorem analyticAt_cuspFunction_iff_orderTop_laurentQExpansion_nonneg
 
 /-! ### Field operations -/
 
-/-- The Laurent `q`-expansion is multiplicative. -/
+/-- The Laurent $`q`-expansion is multiplicative. -/
 theorem laurentQExpansion_mul (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) :
     laurentQExpansion h (f * g) = laurentQExpansion h f * laurentQExpansion h g := by
@@ -387,7 +399,7 @@ theorem laurentQExpansion_mul (hf : MeromorphicAt (cuspFunction h f) 0)
     PowerSeries.coe_mul, hs, laurentQExpansion, laurentQExpansion]
   ring
 
-/-- The Laurent `q`-expansion is additive. -/
+/-- The Laurent $`q`-expansion is additive. -/
 theorem laurentQExpansion_add (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) :
     laurentQExpansion h (f + g) = laurentQExpansion h f + laurentQExpansion h g := by
@@ -415,7 +427,7 @@ theorem laurentQExpansion_add (hf : MeromorphicAt (cuspFunction h f) 0)
     (analyticAt_cuspFunction_qParam_pow_mul hf hkf)
     (analyticAt_cuspFunction_qParam_pow_mul hg hkg), PowerSeries.coe_add, mul_add]
 
-/-- The Laurent `q`-expansion commutes with scalar multiplication. -/
+/-- The Laurent $`q`-expansion commutes with scalar multiplication. -/
 theorem laurentQExpansion_smul (hf : MeromorphicAt (cuspFunction h f) 0) (c : ℂ) :
     laurentQExpansion h (c • f) = c • laurentQExpansion h f := by
   have hc : c • f = (fun _ ↦ c) * f := by
@@ -424,21 +436,21 @@ theorem laurentQExpansion_smul (hf : MeromorphicAt (cuspFunction h f) 0) (c : �
   rw [hc, laurentQExpansion_mul (meromorphicAt_cuspFunction_const c) hf,
     laurentQExpansion_const, HahnSeries.C_mul_eq_smul]
 
-/-- The Laurent `q`-expansion commutes with negation. -/
+/-- The Laurent $`q`-expansion commutes with negation. -/
 @[simp]
 theorem laurentQExpansion_neg (hf : MeromorphicAt (cuspFunction h f) 0) :
     laurentQExpansion h (-f) = -laurentQExpansion h f := by
   rw [show -f = (-1 : ℂ) • f by simp, laurentQExpansion_smul hf]
   exact neg_one_smul ℂ (laurentQExpansion h f)
 
-/-- The Laurent `q`-expansion commutes with subtraction. -/
+/-- The Laurent $`q`-expansion commutes with subtraction. -/
 theorem laurentQExpansion_sub (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) :
     laurentQExpansion h (f - g) = laurentQExpansion h f - laurentQExpansion h g := by
   rw [sub_eq_add_neg, laurentQExpansion_add hf (meromorphicAt_cuspFunction_neg hg),
     laurentQExpansion_neg hg, sub_eq_add_neg]
 
-/-- The Laurent `q`-expansion commutes with powers. -/
+/-- The Laurent $`q`-expansion commutes with powers. -/
 theorem laurentQExpansion_pow (hf : MeromorphicAt (cuspFunction h f) 0) (n : ℕ) :
     laurentQExpansion h (f ^ n) = laurentQExpansion h f ^ n := by
   induction n with
@@ -446,7 +458,7 @@ theorem laurentQExpansion_pow (hf : MeromorphicAt (cuspFunction h f) 0) (n : ℕ
   | succ n ih =>
     rw [pow_succ, laurentQExpansion_mul (meromorphicAt_cuspFunction_pow hf n) hf, ih, pow_succ]
 
-/-- The Laurent `q`-expansion commutes with finite products. -/
+/-- The Laurent $`q`-expansion commutes with finite products. -/
 theorem laurentQExpansion_prod {ι : Type*} {s : Finset ι} {F : ι → ℍ → ℂ}
     (hF : ∀ i ∈ s, MeromorphicAt (cuspFunction h (F i)) 0) :
     laurentQExpansion h (∏ i ∈ s, F i) = ∏ i ∈ s, laurentQExpansion h (F i) := by
@@ -519,8 +531,8 @@ theorem laurentQExpansion_coeff_prod_X_sub_C {ι : Type*} {s : Finset ι}
       (∏ i ∈ s, (X - C (laurentQExpansion h (F i)))).coeff k :=
   (meromorphicAt_and_laurentQExpansion_coeff_prod_X_sub_C hF k).2
 
-/-- The Laurent `q`-expansion commutes with inverses. This includes the case where the cusp
-function vanishes near `q = 0`, where both sides are `0`. -/
+/-- The Laurent $`q`-expansion commutes with inverses. This includes the case where the cusp
+function vanishes near $`q = 0`, where both sides are $`0`. -/
 theorem laurentQExpansion_inv (hf : MeromorphicAt (cuspFunction h f) 0) :
     laurentQExpansion h f⁻¹ = (laurentQExpansion h f)⁻¹ := by
   have heq : cuspFunction h f⁻¹ =ᶠ[𝓝[≠] 0] (cuspFunction h f)⁻¹ :=
@@ -541,7 +553,7 @@ theorem laurentQExpansion_inv (hf : MeromorphicAt (cuspFunction h f) 0) :
     rw [cuspFunction_of_ne_zero hq, cuspFunction_of_ne_zero hq, Pi.mul_apply, Pi.inv_apply,
       mul_inv_cancel₀ hq', Pi.one_apply]
 
-/-- The Laurent `q`-expansion takes integer powers to integer powers. -/
+/-- The Laurent $`q`-expansion takes integer powers to integer powers. -/
 theorem laurentQExpansion_zpow (hf : MeromorphicAt (cuspFunction h f) 0) (n : ℤ) :
     laurentQExpansion h (f ^ n) = laurentQExpansion h f ^ n := by
   cases n with
@@ -550,21 +562,21 @@ theorem laurentQExpansion_zpow (hf : MeromorphicAt (cuspFunction h f) 0) (n : �
     rw [zpow_negSucc, zpow_negSucc, laurentQExpansion_inv (meromorphicAt_cuspFunction_pow hf _),
       laurentQExpansion_pow hf]
 
-/-- The Laurent `q`-expansion commutes with quotients. -/
+/-- The Laurent $`q`-expansion commutes with quotients. -/
 theorem laurentQExpansion_div (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) :
     laurentQExpansion h (f / g) = laurentQExpansion h f / laurentQExpansion h g := by
   rw [div_eq_mul_inv, laurentQExpansion_mul hf (meromorphicAt_cuspFunction_inv hg),
     laurentQExpansion_inv hg, div_eq_mul_inv]
 
-/-! ### Convergence and the `q`-expansion principle -/
+/-! ### Convergence and the $`q`-expansion principle -/
 
-/-- **Convergence after clearing a prescribed pole bound.** If `k` bounds the pole order of a
-periodic function at the cusp, then sufficiently high in the upper half-plane the ordinary
-power series obtained by shifting its Laurent coefficients by `k` sums to `𝕢 ^ k * f`.
+/-- *Convergence after clearing a prescribed pole bound.* If {lean}`k` bounds the pole order of a
+periodic function at the cusp, then sufficiently high in the upper half-plane the ordinary power
+series obtained by shifting its Laurent coefficients by {lean}`k` sums to $`\mathbb{q}^k \cdot f`.
 
-Unlike `hasSum_laurentQExpansion`, this statement retains the supplied cutoff `k`; in particular,
-its coefficient of degree `k` is the constant Laurent coefficient. -/
+Unlike {forward}`hasSum_laurentQExpansion`, this statement retains the supplied cutoff {lean}`k`; in
+particular, its coefficient of degree {lean}`k` is the constant Laurent coefficient. -/
 theorem hasSum_laurentQExpansion_natCast_sub (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hf : MeromorphicAt (cuspFunction h f) 0) {k : ℕ}
     (hk : ((-k : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (cuspFunction h f) 0) :
@@ -583,8 +595,8 @@ theorem hasSum_laurentQExpansion_natCast_sub (hh : 0 < h)
   simp only [smul_eq_mul]
   ring
 
-/-- **Convergence of the Laurent `q`-expansion.** A periodic function whose cusp function is
-meromorphic at `0` is the sum of its Laurent `q`-expansion sufficiently high in the upper
+/-- *Convergence of the Laurent $`q`-expansion.* A periodic function whose cusp function is
+meromorphic at $`0` is the sum of its Laurent $`q`-expansion sufficiently high in the upper
 half-plane. -/
 theorem hasSum_laurentQExpansion (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) :
@@ -598,8 +610,8 @@ theorem hasSum_laurentQExpansion (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex
   apply (TauCeti.hasSum_mul_zpow_natCast_sub_iff (Periodic.qParam_ne_zero _) (k : ℤ)).mpr
   simpa only [zpow_natCast, mul_comm (𝕢 h τ ^ k)] using hsum
 
-/-- **The constant term as a limit.** A periodic function whose cusp function is meromorphic at
-`0` and whose Laurent `q`-expansion has no negative powers tends at `i∞` to the constant
+/-- *The constant term as a limit.* A periodic function whose cusp function is meromorphic at
+$`0` and whose Laurent $`q`-expansion has no negative powers tends at $`i\infty` to the constant
 coefficient of that expansion. -/
 theorem tendsto_laurentQExpansion_coeff_zero (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) (h0 : 0 ≤ (laurentQExpansion h f).orderTop) :
@@ -610,7 +622,7 @@ theorem tendsto_laurentQExpansion_coeff_zero (hh : 0 < h) (hfper : Periodic (f �
     eq_cuspFunction τ hh.ne' hfper
 
 /-- Functions which agree sufficiently high in the upper half-plane have the same Laurent
-`q`-expansion. -/
+$`q`-expansion. -/
 theorem laurentQExpansion_eq_of_eventuallyEq (hh : 0 < h) (hfg : f =ᶠ[atImInfty] g) :
     laurentQExpansion h f = laurentQExpansion h g := by
   refine laurentQExpansion_congr ?_
@@ -619,8 +631,8 @@ theorem laurentQExpansion_eq_of_eventuallyEq (hh : 0 < h) (hfg : f =ᶠ[atImInft
   rw [cuspFunction_of_ne_zero hq, cuspFunction_of_ne_zero hq]
   exact hq'
 
-/-- **The `q`-expansion principle.** Two periodic functions whose cusp functions are meromorphic
-at `0` have the same Laurent `q`-expansion exactly when they agree sufficiently high in the upper
+/-- *The $`q`-expansion principle.* Two periodic functions whose cusp functions are meromorphic
+at $`0` have the same Laurent $`q`-expansion exactly when they agree sufficiently high in the upper
 half-plane. -/
 theorem laurentQExpansion_eq_laurentQExpansion_iff (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hgper : Periodic (g ∘ ofComplex) h)
@@ -639,10 +651,10 @@ theorem laurentQExpansion_eq_laurentQExpansion_iff (hh : 0 < h)
 
 /-! ### Changing the period -/
 
-/-- **The Laurent `q`-expansion at period `d * h`.** For an `h`-periodic function whose cusp
-function is meromorphic at `0`, the Laurent `q`-expansion at period `d * h` is the expansion at
-period `h` in the variable `q ^ d`: since `𝕢 (d * h) ^ d = 𝕢 h`, the coefficient of `q ^ n` at
-period `h` becomes the coefficient of `q ^ (d * n)`. -/
+/-- *The Laurent $`q`-expansion at period $`d \cdot h`.* For an {lean}`h`-periodic function whose
+cusp function is meromorphic at $`0`, the Laurent $`q`-expansion at period $`d \cdot h` is the
+expansion at period {lean}`h` in the variable $`q^d`: since {lean}`𝕢 ((d : ℕ) * h) ^ (d : ℕ) = 𝕢 h`,
+the coefficient of $`q^n` at period {lean}`h` becomes the coefficient of $`q^{d \cdot n}`. -/
 theorem laurentQExpansion_pnat_mul (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) (d : ℕ+) :
     laurentQExpansion ((d : ℕ) * h) f = LaurentSeries.expand ℂ d (laurentQExpansion h f) := by
@@ -667,9 +679,10 @@ theorem laurentQExpansion_pnat_mul (hfper : Periodic (f ∘ ofComplex) h)
     laurentQExpansion_eq_of_analyticAt_qParam_pow_mul hh han, map_mul, LaurentSeries.expand_single,
     LaurentSeries.expand_coe, mul_neg, Nat.cast_mul]
 
-/-- **Bounded denominators at `i∞` do not depend on the period.** For an `h`-periodic function
-whose cusp function is meromorphic at `0`, the Laurent `q`-expansion at period `d * h` has bounded
-denominators over `R` exactly when the expansion at period `h` does. -/
+/-- *Bounded denominators at $`i\infty` do not depend on the period.* For an {lean}`h`-periodic
+function whose cusp function is meromorphic at $`0`, the Laurent $`q`-expansion at period
+$`d \cdot h` has bounded denominators over {lean}`R` exactly when the expansion at period {lean}`h`
+does. -/
 theorem hasBoundedDenominators_laurentQExpansion_pnat_mul_iff {R : Type*} [CommSemiring R]
     [Algebra R ℂ] (hfper : Periodic (f ∘ ofComplex) h) (hf : MeromorphicAt (cuspFunction h f) 0)
     (d : ℕ+) :
@@ -677,8 +690,9 @@ theorem hasBoundedDenominators_laurentQExpansion_pnat_mul_iff {R : Type*} [CommS
       (laurentQExpansion h f).HasBoundedDenominators R := by
   rw [laurentQExpansion_pnat_mul hfper hf d, LaurentSeries.hasBoundedDenominators_expand_iff]
 
-/-- Meromorphy at `i∞` passes to a multiple of the period: if `f` is `h`-periodic with cusp
-function meromorphic at `0`, then its cusp function at period `d h` is meromorphic at `0`. -/
+/-- Meromorphy at $`i\infty` passes to a multiple of the period: if {lean}`f` is {lean}`h`-periodic
+with cusp function meromorphic at $`0`, then its cusp function at period {lean}`(d : ℕ) * h` is
+meromorphic at $`0`. -/
 theorem meromorphicAt_cuspFunction_pnat_mul (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hf : MeromorphicAt (cuspFunction h f) 0) (d : ℕ+) :
     MeromorphicAt (cuspFunction ((d : ℕ) * h) f) 0 :=
@@ -686,9 +700,9 @@ theorem meromorphicAt_cuspFunction_pnat_mul (hh : 0 < h) (hfper : Periodic (f �
     (by fun_prop)).congr
     (TauCeti.cuspFunction_nat_mul_eventuallyEq_nhdsNE hh.ne' d.ne_zero hfper).symm
 
-/-- **Meromorphy at `i∞` descends to a smaller period.** If `f` is holomorphic and `h`-periodic
-and its cusp function at period `d h` is meromorphic at `0`, then so is its cusp function at
-period `h`. -/
+/-- *Meromorphy at $`i\infty` descends to a smaller period.* If {lean}`f` is holomorphic and
+{lean}`h`-periodic and its cusp function at period {lean}`(d : ℕ) * h` is meromorphic at $`0`, then
+so is its cusp function at period {lean}`h`. -/
 theorem meromorphicAt_cuspFunction_of_pnat_mul (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (d : ℕ+) (hf : MeromorphicAt (cuspFunction ((d : ℕ) * h) f) 0) :
     MeromorphicAt (cuspFunction h f) 0 := by
@@ -722,9 +736,9 @@ theorem meromorphicAt_cuspFunction_of_pnat_mul (hh : 0 < h) (hfper : Periodic (f
     rw [h₁, inv_mul_cancel_left₀ (pow_ne_zero k hq)]
   exact ((analyticAt_id.pow k).meromorphicAt.inv.mul hg.meromorphicAt).congr heq.symm
 
-/-- If `g` is `w`-periodic and meromorphic at the cusp, then the Laurent expansion at width
-`t * w` of `q_(t * w) ^ z * g` equals `X ^ z` times the substitution `X ↦ X ^ t` in the
-width-`w` Laurent expansion of `g`. -/
+/-- If {lean}`g` is {lean}`w`-periodic and meromorphic at the cusp, then the Laurent expansion at
+width $`t \cdot w` of $`q_{t \cdot w}^z \cdot g` equals $`X^z` times the substitution
+$`X \mapsto X^t` in the width-{lean}`w` Laurent expansion of {lean}`g`. -/
 theorem laurentQExpansion_qParam_zpow_mul_pnat_mul {w : ℝ} (hw : 0 < w)
     {g : ℍ → ℂ} (hgper : Function.Periodic (g ∘ UpperHalfPlane.ofComplex) w)
     (hg : MeromorphicAt (UpperHalfPlane.cuspFunction w g) 0) (t : ℕ+) (z : ℤ) :
@@ -757,9 +771,9 @@ namespace TauCeti.Subgroup.CuspDatum
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- The Laurent expansion `laurentQExpansion D k f` at the cusp of `D`, built from a growth bound
-`k`, is the Laurent `q`-expansion at `i∞`, in width `D.width`, of `f` read in the scaling
-coordinate. -/
+/-- The Laurent expansion {lean}`laurentQExpansion D k f` at the cusp of {lean}`D`, built from a
+growth bound {lean}`k`, is the Laurent $`q`-expansion at $`i\infty`, in width {lean}`D.width`, of
+{lean}`f` read in the scaling coordinate. -/
 theorem laurentQExpansion_eq_upperHalfPlane_laurentQExpansion (D : Γ.CuspDatum) (k : ℤ)
     (f : ℍ → ℂ) (hf : ∀ (g : MulAction.stabilizer Γ D.cusp) (z : ℍ), f (g • z) = f z)
     (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)

@@ -7,26 +7,31 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.EigenFromPrimes
 public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Building a good Hecke eigenform from the prime eigenvalues
 
-`EigenformAwayFromLevel` bundles a cusp form with an eigenvalue at every index coprime to the
-level. Eigen-ness at those indices is already determined by the primes
-(`exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`), so a nonzero cusp form of
-nebentypus `χ` that is an eigenvector of the Hecke-ring generator at every prime `p ∤ N` bundles
-into one. That is the shape in which eigenforms are produced: a coefficient recurrence, a
-diagonalisation or a spectral argument gives the eigenvector equation one prime at a time.
+{forward_lean (ns := HeckeRing.GL2.EigenformAwayFromLevel)}`EigenformAwayFromLevel` bundles a cusp
+form with an eigenvalue at every index coprime to the level. Eigen-ness at those indices is already
+determined by the primes
+({name (full := HeckeRing.GL2.exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime)}`exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`),
+so a nonzero cusp form of nebentypus $`\chi` that is an eigenvector of the Hecke-ring generator at
+every prime $`p \nmid N` bundles into one. That is the shape in which eigenforms are produced: a
+coefficient recurrence, a diagonalisation or a spectral argument gives the eigenvector equation one
+prime at a time.
 
 ## Main results
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.ofForallPrime`: the good Hecke eigenform carried by a
-  nonzero cusp form eigen at every prime away from the level.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.ofForallPrime`: the good Hecke eigenform carried by
+  a nonzero cusp form eigen at every prime away from the level.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.8.
-* [T. Miyake, *Modular forms*][miyake1989], §4.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.5.
 -/
 
 public section
@@ -39,9 +44,9 @@ namespace HeckeRing.GL2.EigenformAwayFromLevel
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **A nonzero cusp form of nebentypus `χ`, eigen at every good prime, is a good Hecke
-eigenform.** Its eigenvalue at a good index is the scalar by which the Hecke ring acts there,
-supplied by `exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`. -/
+/-- *A nonzero cusp form of nebentypus {name}`χ`, eigen at every good prime, is a good Hecke
+eigenform.* Its eigenvalue at a good index is the scalar by which the Hecke ring acts there,
+supplied by {name}`exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`. -/
 noncomputable def ofForallPrime {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hχ : f ∈ cuspFormCharSpace k χ) (hf : f ≠ 0)
     (h : ∀ p : ℕ, p.Prime → Nat.Coprime p N → ∃ c : ℂ,
@@ -56,7 +61,7 @@ noncomputable def ofForallPrime {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime h n hn).choose_spec
   ne_zero := hf
 
-/-- The underlying cusp form of `ofForallPrime` is the form supplied to the constructor. -/
+/-- The underlying cusp form of {name}`ofForallPrime` is the form supplied to the constructor. -/
 @[simp]
 theorem ofForallPrime_toCuspForm {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hχ : f ∈ cuspFormCharSpace k χ) (hf : f ≠ 0)
@@ -64,7 +69,7 @@ theorem ofForallPrime_toCuspForm {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
       heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N p) ⟨f, hχ⟩ = c • ⟨f, hχ⟩) :
     (ofForallPrime hχ hf h).toCuspForm = f := (rfl)
 
-/-- The nebentypus of `ofForallPrime` is the character supplied to the constructor. -/
+/-- The nebentypus of {name}`ofForallPrime` is the character supplied to the constructor. -/
 @[simp]
 theorem ofForallPrime_χ {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hχ : f ∈ cuspFormCharSpace k χ) (hf : f ≠ 0)

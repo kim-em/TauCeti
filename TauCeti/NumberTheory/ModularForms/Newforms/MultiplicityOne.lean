@@ -7,42 +7,47 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Newforms.EigenvectorVanishing
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicity one on the new part of `S_k(N, χ)`
+# Multiplicity one on the new part of $`S_k(N, \chi)`
 
-A cusp form in the new part of `S_k(N, χ)` that is an eigenvector of the Hecke ring at every
-prime not dividing `N` is determined, up to a scalar, by those eigenvalues. Equivalently: each
-simultaneous eigenspace of the good Hecke operators inside `S_k(N, χ)ⁿᵉʷ` is at most
+A cusp form in the new part of $`S_k(N, \chi)` that is an eigenvector of the Hecke ring at every
+prime not dividing $`N` is determined, up to a scalar, by those eigenvalues. Equivalently: each
+simultaneous eigenspace of the good Hecke operators inside $`S_k(N, \chi)^{new}` is at most
 one-dimensional, and is a line as soon as it is nonzero.
 
-It rests on `eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`
-(`Newforms/EigenvectorVanishing.lean`): such an eigenvector with `a₁ = 0` is zero. Scaling each
-of the two eigenvectors by the other's first coefficient and subtracting produces exactly such
-an eigenvector.
+It rests on
+{name (full := HeckeRing.GL2.eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew)}`eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.EigenvectorVanishing`): such an eigenvector
+with $`a_1 = 0` is zero. Scaling each of the two eigenvectors by the other's first coefficient and
+subtracting produces exactly such an eigenvector.
 
 ## Main results
 
-* `HeckeRing.GL2.smul_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew`: two good
-  Hecke eigenvectors in the new part sharing their eigenvalues satisfy `a₁(g) • f = a₁(f) • g`.
-* `HeckeRing.GL2.exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew`: the same
-  conclusion as proportionality — if one of them is nonzero, the other is a scalar multiple of
+* {forward}`HeckeRing.GL2.smul_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew`: two
+  good Hecke eigenvectors in the new part sharing their eigenvalues satisfy
+  $`a_1(g) \cdot f = a_1(f) \cdot g`.
+* {forward}`HeckeRing.GL2.exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew`: the
+  same conclusion as proportionality — if one of them is nonzero, the other is a scalar multiple of
   it.
-* `HeckeRing.GL2.exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew`: an
+* {forward}`HeckeRing.GL2.exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew`: an
   endomorphism commuting with the good Hecke operators and preserving the new part acts on such a
-  nonzero eigenvector by a scalar, which is `±1` when the endomorphism squares to the identity on
+  nonzero eigenvector by a scalar, which is $`\pm1` when the endomorphism squares to the identity on
   it. This is the common step behind the Fricke and Atkin–Lehner signs of a newform.
-* `HeckeRing.GL2.cuspFormsNewEigenspace`: that simultaneous eigenspace, as a submodule, with
-  `HeckeRing.GL2.cuspFormsNewEigenspace_def` and
-  `HeckeRing.GL2.mem_cuspFormsNewEigenspace_iff`.
-* `HeckeRing.GL2.finrank_cuspFormsNewEigenspace_le_one` and
-  `HeckeRing.GL2.finrank_cuspFormsNewEigenspace_eq_one`: multiplicity one in dimensional form —
-  the eigenspace has dimension at most one, and exactly one once it contains a nonzero form.
+* {forward}`HeckeRing.GL2.cuspFormsNewEigenspace`: that simultaneous eigenspace, as a submodule,
+  with {forward}`HeckeRing.GL2.cuspFormsNewEigenspace_def` and
+  {forward}`HeckeRing.GL2.mem_cuspFormsNewEigenspace_iff`.
+* {forward}`HeckeRing.GL2.finrank_cuspFormsNewEigenspace_le_one` and
+  {forward}`HeckeRing.GL2.finrank_cuspFormsNewEigenspace_eq_one`: multiplicity one in dimensional
+  form — the eigenspace has dimension at most one, and exactly one once it contains a nonzero form.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13(1).
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13(1).
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.2.
 -/
 
@@ -56,10 +61,10 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **Multiplicity one on the new part of `S_k(N, χ)`** (Miyake, Theorem 4.6.13(1)): two cusp
-forms in the new part that are eigenvectors of the Hecke ring at every prime not dividing `N`,
-*with the same eigenvalue at each such prime*, are proportional: `a₁(g) • f = a₁(f) • g`. So each
-simultaneous eigenspace of the good Hecke operators inside the new part is at most
+/-- *Multiplicity one on the new part of $`S_k(N, \chi)`* (Miyake, Theorem 4.6.13(1)): two cusp
+forms in the new part that are eigenvectors of the Hecke ring at every prime not dividing {lean}`N`,
+_with the same eigenvalue at each such prime_, are proportional: $`a_1(g) \cdot f = a_1(f) \cdot g`.
+So each simultaneous eigenspace of the good Hecke operators inside the new part is at most
 one-dimensional. -/
 theorem smul_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew
     {f g : cuspFormCharSpace k χ}
@@ -96,14 +101,14 @@ theorem smul_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew
   rw [hcoe, sub_eq_zero] at key
   exact key
 
-/-- **Two good Hecke eigenvectors in the new part are proportional**, in the form a consumer
-wants: if `f` is nonzero, every `g` sharing its eigenvalues is a scalar multiple of it. So a
-simultaneous eigenspace of the good Hecke operators inside the new part of `S_k(N, χ)` is
+/-- *Two good Hecke eigenvectors in the new part are proportional*, in the form a consumer wants: if
+{lean}`f` is nonzero, every {lean}`g` sharing its eigenvalues is a scalar multiple of it. So a
+simultaneous eigenspace of the good Hecke operators inside the new part of $`S_k(N, \chi)` is
 spanned by any one of its nonzero vectors, which is one-dimensionality in concrete form.
 
-The nonvanishing hypothesis is only on `f`: the case `a₁(f) = 0` is not an exception to be
-excluded but is impossible once `f ≠ 0`, by
-`eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`. -/
+The nonvanishing hypothesis is only on {lean}`f`: the case $`a_1(f) = 0` is not an exception to be
+excluded but is impossible once $`f \ne 0`, by
+{name}`eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`. -/
 theorem exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew
     {f g : cuspFormCharSpace k χ}
     (ha : ∀ p : ℕ, p.Prime → Nat.Coprime p N → ∃ c : ℂ,
@@ -122,12 +127,13 @@ theorem exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew
   rw [mul_smul, smul_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew ha hf hg,
     inv_smul_smul₀ ha0]
 
-/-- **A commuting involution acts on a good Hecke eigenvector of the new part by a sign.** Let
-`W` be an endomorphism of `S_k(N, χ)` commuting with the good Hecke operators `Tₚ`, `p ∤ N`, and
-carrying the new part into itself. A nonzero good Hecke eigenvector `f` in the new part on which
-`W` squares to the identity, `W (W f) = f`, satisfies `W f = ε • f` with `ε = 1` or `ε = -1`:
-`W f` is a good eigenvector in the new part with the eigenvalues of `f`, hence a multiple `ε • f`
-by multiplicity one, and `W (W f) = f` forces `ε ^ 2 = 1`. -/
+/-- *A commuting involution acts on a good Hecke eigenvector of the new part by a sign.* Let
+{lean}`W` be an endomorphism of $`S_k(N, \chi)` commuting with the good Hecke operators $`T_p`,
+$`p \nmid N`, and carrying the new part into itself. A nonzero good Hecke eigenvector {lean}`f` in
+the new part on which {lean}`W` squares to the identity, {lean}`W (W f) = f`, satisfies
+$`W f = \varepsilon \cdot f` with $`\varepsilon = 1` or $`\varepsilon = -1`: {lean}`W f` is a good
+eigenvector in the new part with the eigenvalues of {lean}`f`, hence a multiple
+$`\varepsilon \cdot f` by multiplicity one, and {lean}`W (W f) = f` forces $`\varepsilon^2 = 1`. -/
 theorem exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew
     {W : Module.End ℂ (cuspFormCharSpace k χ)}
     (hW : ∀ p : ℕ, p.Prime → Nat.Coprime p N →
@@ -160,14 +166,16 @@ theorem exists_eq_smul_of_commute_heckeRingHomCusp_of_mem_cuspFormsNew
 
 /-! ### Multiplicity one in dimensional form -/
 
-/-- The **simultaneous eigenspace of the good Hecke operators in the new part** of `S_k(N, χ)`,
-for the eigenvalue system `a`: the forms of nebentypus `χ` lying in `S_k(Γ₁(N))ⁿᵉʷ` on which `Tₙ`
-acts by the scalar `a n hn`, at every index `n` coprime to `N`.
+/-- The *simultaneous eigenspace of the good Hecke operators in the new part* of $`S_k(N, \chi)`,
+for the eigenvalue system {lean}`a`: the forms of nebentypus {lean}`χ` lying in
+$`S_k(\Gamma_1(N))^{new}` on which $`T_n` acts by the scalar {lean}`a` applied to $`n` and its
+coprimality proof $`hn`, at every index $`n` coprime to {lean}`N`.
 
-The eigenvalue system is a *dependent* function of the good index and its coprimality proof, the
-spelling `EigenformAwayFromLevel.eigenvalue` uses, so that every value of `a` is used. The index
-runs over `ℕ+`, also as there: at `N = 1` the natural number `0` is coprime to `N`, and `T₀` is the
-identity, so a `ℕ`-indexed system would impose a spurious constraint at that index. -/
+The eigenvalue system is a _dependent_ function of the good index and its coprimality proof, the
+spelling that the eigenvalue field of an eigenform away from the level uses, so that every value of
+{lean}`a` is used. The index runs over $`\mathbb{N}+`, also as there: at $`N = 1` the natural
+number $`0` is coprime to {lean}`N`, and $`T_0` is the identity, so a $`\mathbb{N}`-indexed system
+would impose a spurious constraint at that index. -/
 noncomputable def cuspFormsNewEigenspace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → ℂ) : Submodule ℂ (cuspFormCharSpace k χ) :=
   (⨅ (n : ℕ+) (hn : Nat.Coprime (n : ℕ) N),
@@ -175,8 +183,8 @@ noncomputable def cuspFormsNewEigenspace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
         (a n hn)) ⊓
     (cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype
 
-/-- Defining equation for the sealed `cuspFormsNewEigenspace`: it is the joint eigenspace of the
-good Hecke operators, met with the new subspace. -/
+/-- Defining equation for the sealed {name}`cuspFormsNewEigenspace`: it is the joint eigenspace of
+the good Hecke operators, met with the new subspace. -/
 lemma cuspFormsNewEigenspace_def (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → ℂ) :
     cuspFormsNewEigenspace k χ a =
@@ -196,9 +204,9 @@ lemma mem_cuspFormsNewEigenspace_iff {a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N 
         (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) ∈ cuspFormsNew N k := by
   simp [cuspFormsNewEigenspace, Submodule.mem_iInf]
 
-/-- **The simultaneous eigenspace is spanned by any one of its nonzero forms.** This is
-`exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew` read as a statement about
-the eigenspace rather than about a pair of forms. -/
+/-- *The simultaneous eigenspace is spanned by any one of its nonzero forms.* This is
+{name}`exists_eq_smul_of_forall_prime_heckeRingHomCusp_of_mem_cuspFormsNew` read as a statement
+about the eigenspace rather than about a pair of forms. -/
 theorem cuspFormsNewEigenspace_le_span_singleton {a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → ℂ}
     {f : cuspFormCharSpace k χ}
     (hf : f ∈ cuspFormsNewEigenspace k χ a) (hf0 : f ≠ 0) :
@@ -211,8 +219,8 @@ theorem cuspFormsNewEigenspace_le_span_singleton {a : ∀ n : ℕ+, Nat.Coprime 
     (Submodule.coe_eq_zero.not.2 hf0)
   exact Submodule.mem_span_singleton.2 ⟨c, Subtype.ext hc.symm⟩
 
-/-- **Multiplicity one, in dimensional form** (Miyake, Theorem 4.6.13(1)): a simultaneous
-eigenspace of the good Hecke operators inside `S_k(N, χ)ⁿᵉʷ` has dimension at most one. -/
+/-- *Multiplicity one, in dimensional form* (Miyake, Theorem 4.6.13(1)): a simultaneous
+eigenspace of the good Hecke operators inside $`S_k(N, \chi)^{new}` has dimension at most one. -/
 theorem finrank_cuspFormsNewEigenspace_le_one (a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → ℂ) :
     Module.finrank ℂ (cuspFormsNewEigenspace k χ a) ≤ 1 := by
   rcases eq_or_ne (cuspFormsNewEigenspace k χ a) ⊥ with h | h
@@ -224,8 +232,8 @@ theorem finrank_cuspFormsNewEigenspace_le_one (a : ∀ n : ℕ+, Nat.Coprime (n 
           Submodule.finrank_mono (cuspFormsNewEigenspace_le_span_singleton hf hf0)
       _ = 1 := finrank_span_singleton hf0
 
-/-- **Multiplicity one, in dimensional form**: once a simultaneous eigenspace of the good Hecke
-operators inside `S_k(N, χ)ⁿᵉʷ` contains a nonzero form, it is a line. -/
+/-- *Multiplicity one, in dimensional form*: once a simultaneous eigenspace of the good Hecke
+operators inside $`S_k(N, \chi)^{new}` contains a nonzero form, it is a line. -/
 theorem finrank_cuspFormsNewEigenspace_eq_one {a : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → ℂ}
     {f : cuspFormCharSpace k χ}
     (hf : f ∈ cuspFormsNewEigenspace k χ a) (hf0 : f ≠ 0) :

@@ -16,107 +16,125 @@ import TauCeti.Algebra.MvPolynomial.Conjugation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Growth
 import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Integral
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period integral of a cusp form against a binary form
 
-Let `f` be a cusp form of weight `k = w + 2` on an arithmetic subgroup and `P` a binary form of
-degree `w` with coefficients in a commutative semiring `R` mapping to `ℂ`. The **period integrand**
-is the
-one-form `f(z) P(z, 1) dz`, and its integrals
+Let $`f` be a cusp form of weight $`k = w + 2` on an arithmetic subgroup and $`P` a binary form of
+degree $`w` with coefficients in a commutative semiring $`R` mapping to $`\mathbb{C}`. The *period
+integrand* is the one-form $`f(z) P(z, 1) dz`, and its integrals
 
-`∫_β^α f(z) P(z, 1) dz`
+$`\int_{\beta}^{\alpha} f(z) P(z, 1) dz`
 
-along the geodesics between cusps `α, β ∈ ℙ¹(ℚ)` are the **periods** of `f`. They are the values
-of the period pairing between cusp forms and modular symbols, under which the symbol
-`{α, β} ⊗ P` is sent to the integral above; the pairing itself, its descent to the coinvariants
-`𝕄_w(Γ; R)` and its Hecke equivariance are built on the results of this file.
+along the geodesics between cusps $`\alpha, \beta \in \mathbb{P}^1(\mathbb{Q})` are the *periods* of
+$`f`. They are the values of the period pairing between cusp forms and modular symbols, under which
+the symbol $`\{\alpha, \beta\} \otimes P` is sent to the integral above; the pairing itself, its
+descent to the coinvariants $`\mathbb{M}_w(\Gamma; R)` and its Hecke equivariance are built on the
+results of this file.
 
-Two facts about the integrand are established. First, its **transformation law** under a matrix
-`g ∈ GL(2, ℚ)` of positive determinant: substituting `z ↦ g • z` in `f(z) P(z, 1) dz` produces
-`(det g)⁻ʷ · (f ∣[k] g)(z) · P(az + b, cz + d) dz`, and for `γ ∈ SL(2, ℤ)` this is the one-form
-of `f ∣[k] γ` against `P ∣ γ`, the right action of `TauCeti.binaryFormRep`. This is what makes
-the periods compatible with the relation `{γα, γβ} ⊗ P = {α, β} ⊗ (P ∣ γ)` defining modular
-symbols. Second, **absolute convergence**: both endpoints of the geodesic are cusps, and the
-integrand is integrable along the whole geodesic. Moving each endpoint to `i∞` reduces this to
-the exponential decay of a cusp form there, which beats the polynomial growth of `P`. The same
-estimate, uniform on vertical strips, gives the hypotheses of `TauCeti.cuspIntegral_add_adjacent`,
-so the periods are **additive**: `∫_γ^β + ∫_β^α = ∫_γ^α`, the analytic form of the relation
-`{α, β} + {β, γ} = {α, γ}` of modular symbols. Third, the **reflection** `J = diag(-1, 1)`, of
-determinant `-1`: the slash by it is the conjugate form `τ ↦ conj (f (-conj τ))`, and the periods
-of the conjugate form are, up to sign, the conjugates of the periods of `f` against the reflected
-binary form with conjugated coefficients. Only the statements through `TauCeti.binaryFormRep` on
-`R` need `R` to be a ring.
+Two facts about the integrand are established. First, its *transformation law* under a matrix
+$`g \in \operatorname{GL}(2, \mathbb{Q})` of positive determinant: substituting
+$`z \mapsto g \cdot z` in $`f(z) P(z, 1) dz` produces
+$`(\det g)^{-w} \cdot (f \mid[k] g)(z) \cdot P(az + b, cz + d) dz`, and for
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` this is the one-form of $`f \mid[k] \gamma` against
+$`P \mid \gamma`, the right action of {name}`TauCeti.binaryFormRep`. This is what makes the periods
+compatible with the relation
+$`\{\gamma\alpha, \gamma\beta\} \otimes P = \{\alpha, \beta\} \otimes (P \mid \gamma)` defining
+modular symbols. Second, *absolute convergence*: both endpoints of the geodesic are cusps, and the
+integrand is integrable along the whole geodesic. Moving each endpoint to $`i\infty` reduces this to
+the exponential decay of a cusp form there, which beats the polynomial growth of $`P`. The same
+estimate, uniform on vertical strips, gives the hypotheses of
+{name}`TauCeti.cuspIntegral_add_adjacent`, so the periods are *additive*:
+$`\int_{\gamma}^{\beta} + \int_{\beta}^{\alpha} = \int_{\gamma}^{\alpha}`, the analytic form of the
+relation $`\{\alpha, \beta\} + \{\beta, \gamma\} = \{\alpha, \gamma\}` of modular symbols. Third,
+the *reflection* $`J = \operatorname{diag}(-1, 1)`, of determinant $`-1`: the slash by it is the
+conjugate form $`\tau \mapsto \operatorname{conj}(f(-\operatorname{conj}(\tau)))`, and the periods
+of the conjugate form are, up to sign, the conjugates of the periods of $`f` against the reflected
+binary form with conjugated coefficients. Only the statements through {name}`TauCeti.binaryFormRep`
+on $`R` need $`R` to be a ring.
 
 ## Main definitions
 
-* `TauCeti.ModularSymbols.periodIntegrand f P`: the function `z ↦ f(z) · P(z, 1)` on `ℍ`.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand` applied to $`f` and $`P`: the function
+  $`z \mapsto f(z) \cdot P(z, 1)` on $`\mathbb{H}`.
 
 ## Main results
 
-* `TauCeti.ModularSymbols.periodIntegrand_add_left`,
-  `TauCeti.ModularSymbols.periodIntegrand_sum_left`,
-  `TauCeti.ModularSymbols.periodIntegrand_smul_left`: the integrand is `ℂ`-linear in the
-  function, so that the periods define a linear map on cusp forms.
-* `TauCeti.ModularSymbols.periodIntegrand_add_right`,
-  `TauCeti.ModularSymbols.periodIntegrand_smul_right`: the integrand is `R`-linear in the binary
-  form, so that the periods extend linearly to the module of modular symbols, and
-  `TauCeti.ModularSymbols.periodIntegrand_mapHomogeneousSubmodule`: it does not change when the
-  coefficients of the form are mapped into `ℂ`.
-* `TauCeti.ModularSymbols.periodIntegrand_slash_apply`: the weight-`2` slash of the integrand by a
-  rational matrix `g` of positive determinant is
-  `(det g)⁻ʷ · (f ∣[k] g)(τ) · P(aτ + b, cτ + d)`.
-* `TauCeti.ModularSymbols.mdifferentiable_periodIntegrand`: the integrand of a holomorphic `f` is
-  holomorphic.
-* `TauCeti.ModularSymbols.integrableOn_resToImagAxis_periodIntegrand_slash`: **absolute
-  convergence** of the period integral of a cusp form of weight `w + 2` against a binary form of
-  degree `w` along the geodesic between any two distinct cusps.
-* `TauCeti.ModularSymbols.integrableOn_periodIntegrand_ray`: in every weight, the period
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_add_left`,
+  {forward}`TauCeti.ModularSymbols.periodIntegrand_sum_left`,
+  {forward}`TauCeti.ModularSymbols.periodIntegrand_smul_left`: the integrand is $`\mathbb{C}`-linear
+  in the function, so that the periods define a linear map on cusp forms.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_add_right`,
+  {forward}`TauCeti.ModularSymbols.periodIntegrand_smul_right`: the integrand is $`R`-linear in the
+  binary form, so that the periods extend linearly to the module of modular symbols, and
+  {forward}`TauCeti.ModularSymbols.periodIntegrand_mapHomogeneousSubmodule`: it does not change when
+  the coefficients of the form are mapped into $`\mathbb{C}`.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_slash_apply`: the weight-$`2` slash of the
+  integrand by a rational matrix $`g` of positive determinant is
+  $`(\det g)^{-w} \cdot (f \mid[k] g)(\tau) \cdot P(a\tau + b, c\tau + d)`.
+* {forward}`TauCeti.ModularSymbols.mdifferentiable_periodIntegrand`: the integrand of a holomorphic
+  $`f` is holomorphic.
+* {forward}`TauCeti.ModularSymbols.integrableOn_resToImagAxis_periodIntegrand_slash`: *absolute
+  convergence* of the period integral of a cusp form of weight $`w + 2` against a binary form of
+  degree $`w` along the geodesic between any two distinct cusps.
+* {forward}`TauCeti.ModularSymbols.integrableOn_periodIntegrand_ray`: in every weight, the period
   integrand of a cusp form is integrable along every vertical ray.
-* `TauCeti.ModularSymbols.tendsto_periodIntegrand_slash`: the slashed integrand tends to `0` at
-  `i∞` uniformly on vertical strips; `TauCeti.ModularSymbols.tendsto_periodIntegrand`: so does the
-  integrand itself, in every weight.
-* `TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_add_adjacent`: **additivity** of the
-  periods, `∫_α^β f(z) P(z, 1) dz + ∫_β^γ f(z) P(z, 1) dz = ∫_α^γ f(z) P(z, 1) dz`.
-* `TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow`: the period `∫_α^β f(z) (z - τ)ʷ dz` is a
-  polynomial in `τ` whose coefficients are the periods `∫_α^β f(z) zʲ dz`.
-* `TauCeti.ModularSymbols.periodIntegrand_slash_mapGL`: for `γ ∈ SL(2, ℤ)`, slashing the
-  integrand of `f` against `P` by `γ` gives the integrand of `f ∣[k] γ` against `P ∣ γ`.
-* `TauCeti.ModularSymbols.geodesicIntegral_mapGL_mul_periodIntegrand`: the transformation law
-  `∫_{γβ}^{γα} f(z) P(z, 1) dz = ∫_β^α (f ∣[k] γ)(z) (P ∣ γ)(z, 1) dz` for `γ ∈ SL(2, ℤ)`, and
-  `TauCeti.ModularSymbols.geodesicIntegral_mapGL_mul_periodIntegrand_of_mem`: its form for `γ`
-  in the level of `f`, and
-  `TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_mapGL_smul_of_mem`: the same between
-  arbitrary cusps, `∫_{γβ}^{γα} f(z) P(z, 1) dz = ∫_β^α f(z) (P ∣ γ)(z, 1) dz`.
-* `TauCeti.ModularSymbols.periodIntegrand_slash_ratJ`,
-  `TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ`: the integrand and the periods
-  of the conjugate form `τ ↦ conj (f (-conj τ))`, the slash by the rational reflection
-  `J = diag(-1, 1)`, against a binary form `P` with coefficients in any commutative semiring `S`
-  with `[Algebra S ℂ]`,
-  `∫_a^b conj (f (-conj z)) P(z, 1) dz = -conj (∫_{-a}^{-b} f(z) (conj P)(-z, 1) dz)`, where
-  `conj P` has the conjugate coefficients;
-  `TauCeti.ModularSymbols.periodIntegrand_slash_ratJ_of_real`,
-  `TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ_of_real`: the same with `P` in
-  place of `conj P` when conjugation fixes the coefficients.
-* `TauCeti.ModularSymbols.periodIntegrand_adjugate_slash`: for an integral matrix `δ` of positive
-  determinant, slashing the integrand of `f` against `P ∣ adj δ` by `δ` gives the integrand of
-  `f ∣[k] δ` against `P`, and
-  `TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash`: the resulting substitution
-  `∫_β^α (f ∣[k] δ)(z) P(z, 1) dz = ∫_{δβ}^{δα} f(z) (P ∣ adj δ)(z, 1) dz`, the adjunction between
-  the slash action on forms and the action of integral matrices on modular symbols that underlies
-  the Hecke equivariance of the period pairing.
+* {forward}`TauCeti.ModularSymbols.tendsto_periodIntegrand_slash`: the slashed integrand tends to
+  $`0` at $`i\infty` uniformly on vertical strips;
+  {forward}`TauCeti.ModularSymbols.tendsto_periodIntegrand`: so does the integrand itself, in every
+  weight.
+* {forward}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_add_adjacent`: *additivity* of the
+  periods,
+  $`\int_{\alpha}^{\beta} f(z) P(z, 1) dz + \int_{\beta}^{\gamma} f(z) P(z, 1) dz = \int_{\alpha}^{\gamma} f(z) P(z, 1) dz`.
+* {forward}`TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow`: the period
+  $`\int_{\alpha}^{\beta} f(z) (z - \tau)^w dz` is a polynomial in $`\tau` whose coefficients are
+  the periods $`\int_{\alpha}^{\beta} f(z) z^j dz`.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_slash_mapGL`: for
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, slashing the integrand of $`f` against $`P` by
+  $`\gamma` gives the integrand of $`f \mid[k] \gamma` against $`P \mid \gamma`.
+* {forward}`TauCeti.ModularSymbols.geodesicIntegral_mapGL_mul_periodIntegrand`: the transformation
+  law
+  $`\int_{\gamma\beta}^{\gamma\alpha} f(z) P(z, 1) dz = \int_{\beta}^{\alpha} (f \mid[k] \gamma)(z) (P \mid \gamma)(z, 1) dz`
+  for $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, and
+  {forward}`TauCeti.ModularSymbols.geodesicIntegral_mapGL_mul_periodIntegrand_of_mem`: its form for
+  $`\gamma` in the level of $`f`, and
+  {forward}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_mapGL_smul_of_mem`: the same between
+  arbitrary cusps,
+  $`\int_{\gamma\beta}^{\gamma\alpha} f(z) P(z, 1) dz = \int_{\beta}^{\alpha} f(z) (P \mid \gamma)(z, 1) dz`.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_slash_ratJ`,
+  {forward}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ`: the integrand and the
+  periods of the conjugate form $`\tau \mapsto \operatorname{conj}(f(-\operatorname{conj}(\tau)))`,
+  the slash by the rational reflection $`J = \operatorname{diag}(-1, 1)`, against a binary form $`P`
+  with coefficients in any commutative semiring $`S` with an {name}`Algebra` structure over $`S` on
+  $`\mathbb{C}`,
+  $`\int_a^b \operatorname{conj}(f(-\operatorname{conj}(z))) P(z, 1) dz = -\operatorname{conj}\left(\int_{-a}^{-b} f(z) (\operatorname{conj}(P))(-z, 1) dz\right)`,
+  where $`\operatorname{conj}(P)` has the conjugate coefficients;
+  {forward}`TauCeti.ModularSymbols.periodIntegrand_slash_ratJ_of_real`,
+  {forward}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ_of_real`: the same with
+  $`P` in place of $`\operatorname{conj}(P)` when conjugation fixes the coefficients.
+* {forward}`TauCeti.ModularSymbols.periodIntegrand_adjugate_slash`: for an integral matrix $`\delta`
+  of positive determinant, slashing the integrand of $`f` against
+  $`P \mid \operatorname{adj}(\delta)` by $`\delta` gives the integrand of $`f \mid[k] \delta`
+  against $`P`, and {forward}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash`: the
+  resulting substitution
+  $`\int_{\beta}^{\alpha} (f \mid[k] \delta)(z) P(z, 1) dz = \int_{\delta\beta}^{\delta\alpha} f(z) (P \mid \operatorname{adj}(\delta))(z, 1) dz`,
+  the adjunction between the slash action on forms and the action of integral matrices on modular
+  symbols that underlies the Hecke equivariance of the period pairing.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2, (8.2.15)–(8.2.16).
-* Y. I. Manin, *Parabolic points and zeta functions of modular curves*, Izv. Akad. Nauk SSSR
-  Ser. Mat. **36** (1972), 19–66, §1.
-* R. Pollack, *Overconvergent modular symbols*, Arizona Winter School 2011 lecture notes, §2.7,
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2, (8.2.15)–(8.2.16).
+* Y. I. Manin, _Parabolic points and zeta functions of modular curves_, Izv. Akad. Nauk SSSR
+  Ser. Mat. *36* (1972), 19–66, §1.
+* R. Pollack, _Overconvergent modular symbols_, Arizona Winter School 2011 lecture notes, §2.7,
   for the period symbol of a cusp form.
-* R. Pollack and G. Stevens, *Overconvergent modular symbols and `p`-adic `L`-functions*,
-  Ann. Sci. Éc. Norm. Supér. (4) **44** (2011), 1–42, §2.1, for the involution `ι`.
-* [T. Miyake, *Modular forms*][miyake1989], §4.6, for the conjugate form `f_ρ`.
+* R. Pollack and G. Stevens, _Overconvergent modular symbols and $`p`-adic $`L`-functions_,
+  Ann. Sci. Éc. Norm. Supér. (4) *44* (2011), 1–42, §2.1, for the involution $`\iota`.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6, for the conjugate form $`f_{\rho}`.
 -/
 
 public section
@@ -134,9 +152,9 @@ section CommSemiring
 
 variable [CommSemiring R] [Algebra R ℂ]
 
-/-- The **period integrand** `z ↦ f(z) · P(z, 1)` of a function `f : ℍ → ℂ` against a binary form
-`P` of degree `w`: the one-form `f(z) P(z, 1) dz` whose integrals along geodesics between cusps
-are the periods of `f`. -/
+/-- The *period integrand* $`z \mapsto f(z) \cdot P(z, 1)` of a function
+$`f : \mathbb{H} \to \mathbb{C}` against a binary form {lean}`P` of degree {lean}`w`: the one-form
+$`f(z) P(z, 1) dz` whose integrals along geodesics between cusps are the periods of {lean}`f`. -/
 noncomputable def periodIntegrand (f : ℍ → ℂ) (P : homogeneousSubmodule (Fin 2) R w) : ℍ → ℂ :=
   fun z ↦ f z * aeval ![(z : ℂ), 1] (P : MvPolynomial (Fin 2) R)
 
@@ -167,7 +185,7 @@ theorem periodIntegrand_sum_left {ι : Type*} (s : Finset ι) (f : ι → ℍ �
   funext z
   simp [Finset.sum_mul]
 
-/-- The period integrand is `ℂ`-linear in the function. -/
+/-- The period integrand is $`\mathbb{C}`-linear in the function. -/
 @[simp]
 theorem periodIntegrand_smul_left (c : ℂ) (f : ℍ → ℂ) (P : homogeneousSubmodule (Fin 2) R w) :
     periodIntegrand (c • f) P = c • periodIntegrand f P := by
@@ -188,14 +206,15 @@ theorem periodIntegrand_add_right (f : ℍ → ℂ) (P Q : homogeneousSubmodule 
   funext z
   simp [mul_add]
 
-/-- The period integrand is `R`-linear in the binary form. -/
+/-- The period integrand is {lean}`R`-linear in the binary form. -/
 @[simp]
 theorem periodIntegrand_smul_right (f : ℍ → ℂ) (r : R) (P : homogeneousSubmodule (Fin 2) R w) :
     periodIntegrand f (r • P) = r • periodIntegrand f P := by
   funext z
   simp [Algebra.smul_def, mul_left_comm]
 
-/-- Mapping the coefficients of the binary form into `ℂ` does not change the period integrand. -/
+/-- Mapping the coefficients of the binary form into $`\mathbb{C}` does not change the period
+integrand. -/
 @[simp]
 theorem periodIntegrand_mapHomogeneousSubmodule (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) :
@@ -206,11 +225,12 @@ theorem periodIntegrand_mapHomogeneousSubmodule (f : ℍ → ℂ)
 
 /-! ### The transformation law -/
 
-/-- **The transformation law of the period integrand.** Slashing `f(z) P(z, 1)` in weight `2` by
-a rational matrix `g` of positive determinant gives `(det g)⁻ʷ · (f ∣[k] g)(τ) · P(aτ + b, cτ + d)`,
-where `k = w + 2` and `aτ + b`, `cτ + d` are the numerator and denominator of the Möbius action
-of `g`: the factors `(cτ + d)` of the two slashes combine with the homogeneity of `P` in degree
-`w`. -/
+/-- *The transformation law of the period integrand.* Slashing $`f(z) P(z, 1)` in weight $`2` by a
+rational matrix {lean}`g` of positive determinant gives
+$`(\det g)^{-w} \cdot (f \mid[k] g)(\tau) \cdot P(a\tau + b, c\tau + d)`, where $`k = w + 2` and
+$`a\tau + b`, $`c\tau + d` are the numerator and denominator of the Möbius action of {lean}`g`: the
+factors $`(c\tau + d)` of the two slashes combine with the homogeneity of {lean}`P` in degree
+{lean}`w`. -/
 theorem periodIntegrand_slash_apply {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) (τ : ℍ) :
@@ -278,9 +298,10 @@ theorem mdifferentiable_periodIntegrand {f : ℍ → ℂ} (hf : MDiff f)
     (P : homogeneousSubmodule (Fin 2) R w) : MDiff (periodIntegrand f P) :=
   hf.mul (MvPolynomial.mdifferentiable_aeval_coe _)
 
-/-- **Convergence at `i∞`**: for a cusp form `f` of weight `w + 2` and a binary form `P` of degree
-`w`, the slashed integrand `(f(z) P(z, 1)) ∣[2] g` is integrable along the imaginary axis away
-from `0`, by exponential decay of `f ∣[k] g` against polynomial growth of `P`. -/
+/-- *Convergence at $`i\infty`*: for a cusp form {lean}`f` of weight $`w + 2` and a binary form
+{lean}`P` of degree {lean}`w`, the slashed integrand $`(f(z) P(z, 1)) \mid[2] g` is integrable along
+the imaginary axis away from $`0`, by exponential decay of $`f \mid[k] g` against polynomial growth
+of {lean}`P`. -/
 theorem integrableOn_resToImagAxis_periodIntegrand_slash_Ici [Γ.IsArithmetic] [CuspFormClass F Γ k]
     (f : F) (hk : k = w + 2) (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) :
@@ -318,11 +339,12 @@ theorem integrableOn_resToImagAxis_periodIntegrand_slash_Ici [Γ.IsArithmetic] [
     (hcont.locallyIntegrableOn measurableSet_Ici) hO
     ⟨Ioi 0, Ioi_mem_atTop 0, exp_neg_integrableOn_Ioi 0 (half_pos hc)⟩
 
-/-- **Absolute convergence of the period integral.** For a cusp form `f` of weight `w + 2` on an
-arithmetic subgroup, a binary form `P` of degree `w`, and a rational matrix `g` of positive
-determinant, the integrand of `∫_{g • 0}^{g • ∞} f(z) P(z, 1) dz` is integrable along the whole
-geodesic between the two distinct cusps `g • 0` and `g • ∞`: each endpoint is moved to `i∞`, the
-finite one by the reflection `S`. -/
+/-- *Absolute convergence of the period integral.* For a cusp form {lean}`f` of weight $`w + 2` on
+an arithmetic subgroup, a binary form {lean}`P` of degree {lean}`w`, and a rational matrix {lean}`g`
+of positive determinant, the integrand of $`\int_{g \cdot 0}^{g \cdot \infty} f(z) P(z, 1) dz` is
+integrable along the whole geodesic between the two distinct cusps $`g \cdot 0` and
+$`g \cdot \infty`: each endpoint is moved to $`i\infty`, the finite one by the reflection {name}`S`.
+-/
 theorem integrableOn_resToImagAxis_periodIntegrand_slash [Γ.IsArithmetic] [CuspFormClass F Γ k]
     (f : F) (hk : k = w + 2) (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) :
@@ -338,8 +360,8 @@ theorem integrableOn_resToImagAxis_periodIntegrand_slash [Γ.IsArithmetic] [Cusp
   rwa [SlashAction.slash_mul, ModularForm.rat_slash_mapGL,
     ← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash] at this
 
-/-- The period integrand of a binary form, expanded around `τ`: `f(z) P(z, 1)` is a combination
-of the functions `f(z) (z - τ)ˡ`, `l ≤ w`. -/
+/-- The period integrand of a binary form, expanded around {lean}`τ`: $`f(z) P(z, 1)` is a
+combination of the functions $`f(z) (z - \tau)^l`, $`l \le w`. -/
 private theorem periodIntegrand_eq_sum (f : ℍ → ℂ) (P : homogeneousSubmodule (Fin 2) R w)
     (τ : ℂ) :
     periodIntegrand f P = ∑ j : Fin (w + 1), ∑ l ∈ Finset.range (j + 1),
@@ -363,8 +385,9 @@ private theorem periodIntegrand_eq_sum (f : ℍ → ℂ) (P : homogeneousSubmodu
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   ring
 
-/-- **Integrability along vertical rays.** In every weight, the period integrand `f(z) P(z, 1)`
-of a cusp form on an arithmetic subgroup is integrable along the vertical ray from any `τ ∈ ℍ`. -/
+/-- *Integrability along vertical rays.* In every weight, the period integrand $`f(z) P(z, 1)` of a
+cusp form on an arithmetic subgroup is integrable along the vertical ray from any
+$`\tau \in \mathbb{H}`. -/
 theorem integrableOn_periodIntegrand_ray [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F)
     (P : homogeneousSubmodule (Fin 2) R w) (τ : ℍ) :
     IntegrableOn (fun t : ℝ ↦ periodIntegrand f P (ofComplex (τ + t * I))) (Ioi 0) := by
@@ -374,11 +397,11 @@ theorem integrableOn_periodIntegrand_ray [Γ.IsArithmetic] [CuspFormClass F Γ k
   exact CuspFormClass.integrableOn_ray_smul_eichlerIntegrand f Γ.strictWidthInfty_pos
     Γ.strictWidthInfty_mem_strictPeriods l τ _
 
-/-- **Decay on vertical strips**: for a cusp form `f` of weight `w + 2` on an arithmetic
-subgroup, a binary form `P` of degree `w`, and a rational matrix `g` of positive determinant, the
-slashed integrand `(f(z) P(z, 1)) ∣[2] g` tends to `0` at `i∞` uniformly on every vertical strip:
-the exponential decay of `f ∣[k] g` beats the polynomial growth of `P`, which on a strip is
-polynomial in the imaginary part. -/
+/-- *Decay on vertical strips*: for a cusp form {lean}`f` of weight $`w + 2` on an arithmetic
+subgroup, a binary form {lean}`P` of degree {lean}`w`, and a rational matrix {lean}`g` of positive
+determinant, the slashed integrand $`(f(z) P(z, 1)) \mid[2] g` tends to $`0` at $`i\infty` uniformly
+on every vertical strip: the exponential decay of $`f \mid[k] g` beats the polynomial growth of
+{lean}`P`, which on a strip is polynomial in the imaginary part. -/
 theorem tendsto_periodIntegrand_slash [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F)
     (hk : k = w + 2) (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) (a b : ℝ) :
@@ -403,10 +426,11 @@ theorem tendsto_periodIntegrand_slash [Γ.IsArithmetic] [CuspFormClass F Γ k] (
     (((g : Matrix (Fin 2) (Fin 2) ℚ).det : ℂ) ^ (-(w : ℤ)))) hpoly).congr fun τ ↦ ?_
   rw [periodIntegrand_slash_apply hk f P hg, ← hg']
 
-/-- **Decay on vertical strips, in every weight**: for a cusp form `f` on an arithmetic subgroup
-and a binary form `P`, the period integrand `f(z) P(z, 1)` tends to `0` at `i∞` uniformly on every
-vertical strip. Unlike `TauCeti.ModularSymbols.tendsto_periodIntegrand_slash`, the degree of `P`
-need not match the weight of `f`. -/
+/-- *Decay on vertical strips, in every weight*: for a cusp form {lean}`f` on an arithmetic subgroup
+and a binary form {lean}`P`, the period integrand $`f(z) P(z, 1)` tends to $`0` at $`i\infty`
+uniformly on every vertical strip. Unlike
+{name}`TauCeti.ModularSymbols.tendsto_periodIntegrand_slash`, the degree of {lean}`P` need not match
+the weight of {lean}`f`. -/
 theorem tendsto_periodIntegrand [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F)
     (P : homogeneousSubmodule (Fin 2) R w) (a b : ℝ) :
     Tendsto (periodIntegrand f P) (atImInfty ⊓ 𝓟 {τ | τ.re ∈ Icc a b}) (𝓝 0) := by
@@ -425,12 +449,13 @@ theorem tendsto_periodIntegrand [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F)
   exact (UpperHalfPlane.tendsto_mul_of_isBigO_exp inf_le_left hc hdecay hpoly).congr fun τ ↦ by
     rw [periodIntegrand_apply]
 
-/-- **The periods are additive**: for a cusp form `f` of weight `w + 2` on an arithmetic subgroup
-and a binary form `P` of degree `w`, the periods satisfy
-`∫_α^β f(z) P(z, 1) dz + ∫_β^γ f(z) P(z, 1) dz = ∫_α^γ f(z) P(z, 1) dz` for all cusps `α`, `β`,
-`γ`. Since the symbol `{α, β} ⊗ P` pairs to `∫_β^α f(z) P(z, 1) dz`, this is the analytic
-counterpart of the relation `{α, β} + {β, γ} = {α, γ}` of modular symbols, and is what lets the
-periods define a linear functional on degree-zero divisors on the cusps. -/
+/-- *The periods are additive*: for a cusp form {lean}`f` of weight $`w + 2` on an arithmetic
+subgroup and a binary form {lean}`P` of degree {lean}`w`, the periods satisfy
+$`\int_{\alpha}^{\beta} f(z) P(z, 1) dz + \int_{\beta}^{\gamma} f(z) P(z, 1) dz = \int_{\alpha}^{\gamma} f(z) P(z, 1) dz`
+for all cusps {lean}`α`, {lean}`β`, {lean}`γ`. Since the symbol $`\{\alpha, \beta\} \otimes P` pairs
+to $`\int_{\beta}^{\alpha} f(z) P(z, 1) dz`, this is the analytic counterpart of the relation
+$`\{\alpha, \beta\} + \{\beta, \gamma\} = \{\alpha, \gamma\}` of modular symbols, and is what lets
+the periods define a linear functional on degree-zero divisors on the cusps. -/
 theorem cuspIntegral_periodIntegrand_add_adjacent [Γ.IsArithmetic] [CuspFormClass F Γ k]
     (f : F) (hk : k = w + 2) (P : homogeneousSubmodule (Fin 2) R w) (α β γ : OnePoint ℚ) :
     cuspIntegral (periodIntegrand f P) α β + cuspIntegral (periodIntegrand f P) β γ =
@@ -439,13 +464,13 @@ theorem cuspIntegral_periodIntegrand_add_adjacent [Γ.IsArithmetic] [CuspFormCla
     (fun _ hg ↦ integrableOn_resToImagAxis_periodIntegrand_slash_Ici f hk P hg)
     (fun _ hg ↦ tendsto_periodIntegrand_slash f hk P hg) α β γ
 
-/-- **The period polynomial is a polynomial in `τ` with periods as coefficients.** For a cusp form
-`f` of weight `w + 2` on an arithmetic subgroup, `τ ∈ ℂ` and cusps `α`, `β`, the binomial
-expansion of `(z - τ)ʷ` gives
+/-- *The period polynomial is a polynomial in {lean}`τ` with periods as coefficients.* For a cusp
+form {lean}`f` of weight $`w + 2` on an arithmetic subgroup, $`\tau \in \mathbb{C}` and cusps
+{lean}`α`, {lean}`β`, the binomial expansion of $`(z - \tau)^w` gives
 
-`∫_α^β f(z) (z - τ)ʷ dz = ∑_{j ≤ w} (w choose j) (-τ)ʷ⁻ʲ ∫_α^β f(z) zʲ dz`,
+$`\int_{\alpha}^{\beta} f(z) (z - \tau)^w dz = \sum_{j \le w} \binom{w}{j} (-\tau)^{w-j} \int_{\alpha}^{\beta} f(z) z^j dz`,
 
-where `f(z) zʲ` is the period integrand of `f` against the monomial `X₀ʲ X₁ʷ⁻ʲ`. -/
+where $`f(z) z^j` is the period integrand of {lean}`f` against the monomial $`X_0^j X_1^{w-j}`. -/
 theorem cuspIntegral_mul_sub_pow [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F)
     (hk : k = w + 2) (τ : ℂ) (α β : OnePoint ℚ) :
     cuspIntegral (fun z ↦ f z * ((z : ℂ) - τ) ^ w) α β =
@@ -480,13 +505,14 @@ theorem cuspIntegral_mul_sub_pow [Γ.IsArithmetic] [CuspFormClass F Γ k] (f : F
 
 end CommSemiring
 
-/-! ### The transformation law under `SL(2, ℤ)` -/
+/-! ### The transformation law under $`\operatorname{SL}(2, \mathbb{Z})` -/
 
 variable [CommRing R] [Algebra R ℂ] {F : Type*} [FunLike F ℍ ℂ] {k : ℤ}
 
-/-- **The transformation law under `SL(2, ℤ)`**: slashing the integrand of `f` against `P` by
-`γ ∈ SL(2, ℤ)` gives the integrand of `f ∣[k] γ` against `P ∣ γ`, the right action of `γ` on
-binary forms (`TauCeti.binaryFormRep`). -/
+/-- *The transformation law under $`\operatorname{SL}(2, \mathbb{Z})`*: slashing the integrand of
+{lean}`f` against {lean}`P` by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` gives the integrand of
+$`f \mid[k] \gamma` against $`P \mid \gamma`, the right action of {lean}`γ` on binary forms
+({name}`TauCeti.binaryFormRep`). -/
 theorem periodIntegrand_slash_mapGL {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) (γ : SL(2, ℤ)) :
     periodIntegrand f P ∣[(2 : ℤ)] (mapGL ℚ γ) =
@@ -503,11 +529,12 @@ theorem periodIntegrand_slash_mapGL {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
   ext i
   fin_cases i <;> simp [num, denom, mapGL_coe_matrix, Matrix.map_apply]
 
-/-- **The transformation law of the periods under `SL(2, ℤ)`**:
-`∫_{γ g • 0}^{γ g • ∞} f(z) P(z, 1) dz = ∫_{g • 0}^{g • ∞} (f ∣[k] γ)(z) (P ∣ γ)(z, 1) dz`,
-the substitution `z ↦ γ • z` in the period integral. The identity holds for every rational `g`
-(it is `Matrix.GeneralLinearGroup.geodesicIntegral_mul` and the transformation law of the
-integrand); both sides are period integrals along geodesics when `0 < det g`. -/
+/-- *The transformation law of the periods under $`\operatorname{SL}(2, \mathbb{Z})`*:
+$`\int_{\gamma g \cdot 0}^{\gamma g \cdot \infty} f(z) P(z, 1) dz = \int_{g \cdot 0}^{g \cdot \infty} (f \mid[k] \gamma)(z) (P \mid \gamma)(z, 1) dz`,
+the substitution $`z \mapsto \gamma \cdot z` in the period integral. The identity holds for every
+rational {lean}`g` (it is {name}`Matrix.GeneralLinearGroup.geodesicIntegral_mul` and the
+transformation law of the integrand); both sides are period integrals along geodesics when
+$`0 < \det g`. -/
 theorem geodesicIntegral_mapGL_mul_periodIntegrand {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) (γ : SL(2, ℤ)) (g : GL (Fin 2) ℚ) :
     (mapGL ℚ γ * g).geodesicIntegral (periodIntegrand f P) =
@@ -515,12 +542,14 @@ theorem geodesicIntegral_mapGL_mul_periodIntegrand {k : ℤ} (hk : k = w + 2) (f
         (periodIntegrand (f ∣[k] γ) (binaryFormRep R w (op (γ : Matrix (Fin 2) (Fin 2) ℤ)) P)) := by
   rw [Matrix.GeneralLinearGroup.geodesicIntegral_mul, periodIntegrand_slash_mapGL hk]
 
-/-- **The periods of a form respect the modular-symbol relation**: for `γ` in the level `Γ` of a
-slash-invariant `f`,
-`∫_{γ g • 0}^{γ g • ∞} f(z) P(z, 1) dz = ∫_{g • 0}^{g • ∞} f(z) (P ∣ γ)(z, 1) dz`, the analytic
-counterpart of `{γα, γβ} ⊗ P = {α, β} ⊗ (P ∣ γ)` in `𝕄_w(Γ; R)`. As for
-`geodesicIntegral_mapGL_mul_periodIntegrand`, the identity holds for every rational `g`, and both
-sides are period integrals along geodesics when `0 < det g`. -/
+/-- *The periods of a form respect the modular-symbol relation*: for {lean}`γ` in the level
+{lean}`Γ` of a slash-invariant {lean}`f`,
+$`\int_{\gamma g \cdot 0}^{\gamma g \cdot \infty} f(z) P(z, 1) dz = \int_{g \cdot 0}^{g \cdot \infty} f(z) (P \mid \gamma)(z, 1) dz`,
+the analytic counterpart of
+$`\{\gamma\alpha, \gamma\beta\} \otimes P = \{\alpha, \beta\} \otimes (P \mid \gamma)` in
+$`\mathbb{M}_w(\Gamma; R)`. As for {name}`geodesicIntegral_mapGL_mul_periodIntegrand`, the identity
+holds for every rational {lean}`g`, and both sides are period integrals along geodesics when
+$`0 < \det g`. -/
 theorem geodesicIntegral_mapGL_mul_periodIntegrand_of_mem {Γ : Subgroup SL(2, ℤ)}
     [SlashInvariantFormClass F (Γ.map (mapGL ℝ)) k] (f : F) (hk : k = w + 2)
     (P : homogeneousSubmodule (Fin 2) R w) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (g : GL (Fin 2) ℚ) :
@@ -531,10 +560,14 @@ theorem geodesicIntegral_mapGL_mul_periodIntegrand_of_mem {Γ : Subgroup SL(2, �
     Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
     SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hγ)]
 
-/-- **The periods between cusps respect the modular-symbol relation**: for `γ` in the level `Γ`
-of a slash-invariant `f` and cusps `α`, `β`,
-`∫_{γβ}^{γα} f(z) P(z, 1) dz = ∫_β^α f(z) (P ∣ γ)(z, 1) dz`, the analytic counterpart of
-`{γα, γβ} ⊗ P = {α, β} ⊗ (P ∣ γ)` in `𝕄_w(Γ; R)` (`TauCeti.ModularSymbols.symbol_mapGL_smul`). -/
+/-- *The periods between cusps respect the modular-symbol relation*: for {lean}`γ` in the level
+{lean}`Γ` of a slash-invariant {lean}`f` and cusps {lean}`α`, {lean}`β`,
+$`\int_{\gamma\beta}^{\gamma\alpha} f(z) P(z, 1) dz = \int_{\beta}^{\alpha} f(z) (P \mid \gamma)(z, 1) dz`,
+the analytic counterpart of
+$`\{\gamma\alpha, \gamma\beta\} \otimes P = \{\alpha, \beta\} \otimes (P \mid \gamma)` in
+$`\mathbb{M}_w(\Gamma; R)`
+({name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic")}`TauCeti.ModularSymbols.symbol_mapGL_smul`).
+-/
 theorem cuspIntegral_periodIntegrand_mapGL_smul_of_mem {Γ : Subgroup SL(2, ℤ)}
     [SlashInvariantFormClass F (Γ.map (mapGL ℝ)) k] (f : F) (hk : k = w + 2)
     (P : homogeneousSubmodule (Fin 2) R w) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (α β : OnePoint ℚ) :
@@ -548,18 +581,20 @@ theorem cuspIntegral_periodIntegrand_mapGL_smul_of_mem {Γ : Subgroup SL(2, ℤ)
     Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
     SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hγ)]
 
-/-! ### The reflection `J` and the conjugate form -/
+/-! ### The reflection {name}`J` and the conjugate form -/
 
 section Reflection
 
 open scoped ComplexConjugate
 
-/-- **The period integrand of the conjugate form.** The slash `f ∣[k] J` by the rational
-reflection `J = diag(-1, 1)` (`TauCeti.UpperHalfPlane.ratJ`) is the conjugate form
-`τ ↦ conj (f (-conj τ))` in every weight `k` (`TauCeti.UpperHalfPlane.slash_J_apply`; it is the
-form `f_ρ` of Miyake, §4.6, in `TauCeti.NumberTheory.ModularForms.Conjugate`). Its period integrand
-against a binary form `P` is the weight-`2` slash by `J` of the period integrand of `f` against
-`(conj P)(-X, Y)`, where `conj P` is `P` with its coefficients mapped into `ℂ` and conjugated. -/
+/-- *The period integrand of the conjugate form.* The slash $`f \mid[k] J` by the rational
+reflection $`J = \operatorname{diag}(-1, 1)` ({name}`TauCeti.UpperHalfPlane.ratJ`) is the conjugate
+form $`\tau \mapsto \operatorname{conj}(f(-\operatorname{conj}(\tau)))` in every weight {lean}`k`
+({name}`TauCeti.UpperHalfPlane.slash_J_apply`; it is the form $`f_{\rho}` of Miyake, §4.6, in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Conjugate`). Its period integrand
+against a binary form {lean}`P` is the weight-$`2` slash by {name}`J` of the period integrand of
+{lean}`f` against $`(\operatorname{conj}(P))(-X, Y)`, where $`\operatorname{conj}(P)` is {lean}`P`
+with its coefficients mapped into $`\mathbb{C}` and conjugated. -/
 theorem periodIntegrand_slash_ratJ {S : Type*} [CommSemiring S] [Algebra S ℂ] (k : ℤ)
     (f : ℍ → ℂ) (P : homogeneousSubmodule (Fin 2) S w) :
     periodIntegrand (f ∣[k] UpperHalfPlane.ratJ) P =
@@ -575,15 +610,17 @@ theorem periodIntegrand_slash_ratJ {S : Type*} [CommSemiring S] [Algebra S ℂ] 
   funext i
   fin_cases i <;> simp [coe_J_smul, mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- **The periods of the conjugate form.** For cusps `a`, `b` and a binary form `P` with
-coefficients in any commutative semiring `S` with `[Algebra S ℂ]`,
-`∫_a^b conj (f (-conj z)) P(z, 1) dz = -conj (∫_{-a}^{-b} f(z) (conj P)(-z, 1) dz)` in every
-weight, where `conj P` is `P` with its coefficients mapped into `ℂ` and conjugated, and `J` acts on
-the cusps by `x ↦ -x` (`TauCeti.UpperHalfPlane.ratJ_smul_coe`). The conjugate form is
-`TauCeti.UpperHalfPlane.slash_J_apply` (Miyake's `f_ρ`, §4.6, in
-`TauCeti.NumberTheory.ModularForms.Conjugate`). This is the homological form of the identity
-`ψ_f ∣ ι = (-1)ᵏ conj (ψ_{fᶜ})` between the period symbol `ψ_f` of Pollack's Arizona Winter School
-notes, §2.7, and the involution `ι` of Pollack–Stevens, §2.1, in which `conj` also conjugates the
+/-- *The periods of the conjugate form.* For cusps {lean}`a`, {lean}`b` and a binary form {lean}`P`
+with coefficients in any commutative semiring {name}`S` with {lean}`[Algebra S ℂ]`,
+$`\int_a^b \operatorname{conj}(f(-\operatorname{conj}(z))) P(z, 1) dz = -\operatorname{conj}\left(\int_{-a}^{-b} f(z) (\operatorname{conj}(P))(-z, 1) dz\right)`
+in every weight, where $`\operatorname{conj}(P)` is {lean}`P` with its coefficients mapped into
+$`\mathbb{C}` and conjugated, and {name}`J` acts on the cusps by $`x \mapsto -x`
+({name}`TauCeti.UpperHalfPlane.ratJ_smul_coe`). The conjugate form is
+{name}`TauCeti.UpperHalfPlane.slash_J_apply` (Miyake's $`f_{\rho}`, §4.6, in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Conjugate`). This is the homological
+form of the identity $`\psi_f \mid \iota = (-1)^k \operatorname{conj}(\psi_{f^c})` between the
+period symbol $`\psi_f` of Pollack's Arizona Winter School notes, §2.7, and the involution $`\iota`
+of Pollack–Stevens, §2.1, in which {name (full := Filter.Tendsto.conj)}`conj` also conjugates the
 coefficients of the polynomials. -/
 theorem cuspIntegral_periodIntegrand_slash_ratJ {S : Type*} [CommSemiring S] [Algebra S ℂ]
     (k : ℤ) (f : ℍ → ℂ) (P : homogeneousSubmodule (Fin 2) S w) (a b : OnePoint ℚ) :
@@ -593,11 +630,12 @@ theorem cuspIntegral_periodIntegrand_slash_ratJ {S : Type*} [CommSemiring S] [Al
           (UpperHalfPlane.ratJ • a) (UpperHalfPlane.ratJ • b)) := by
   rw [periodIntegrand_slash_ratJ, cuspIntegral_slash_of_det_neg _ (by simp)]
 
-/-- **The period integrand of the conjugate form, real coefficients.** When complex conjugation
-fixes the coefficients `algebraMap R ℂ r`, as for `R = ℤ`, `ℚ` or `ℝ`, the integrand of
-`f ∣[k] J` against `P` is the weight-`2` slash by `J` of the integrand of `f` against
-`P(-X, Y) = P ∣ diag(-1, 1)`. This is `TauCeti.ModularSymbols.periodIntegrand_slash_ratJ` with
-`conj P = P`. -/
+/-- *The period integrand of the conjugate form, real coefficients.* When complex conjugation fixes
+the coefficients {lean}`algebraMap R ℂ` applied to $`r \in R`, as for $`R = \mathbb{Z}`,
+$`\mathbb{Q}` or $`\mathbb{R}`, the integrand of $`f \mid[k] J` against {lean}`P` is the weight-$`2`
+slash by {name}`J` of the integrand of {lean}`f` against
+$`P(-X, Y) = P \mid \operatorname{diag}(-1, 1)`. This is
+{name}`TauCeti.ModularSymbols.periodIntegrand_slash_ratJ` with $`\operatorname{conj}(P) = P`. -/
 theorem periodIntegrand_slash_ratJ_of_real
     (hR : ∀ r : R, conj (algebraMap R ℂ r) = algebraMap R ℂ r) (k : ℤ) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) :
@@ -608,11 +646,13 @@ theorem periodIntegrand_slash_ratJ_of_real
     RingHom.ext hR, ← mapHomogeneousSubmodule_binaryFormRep,
     periodIntegrand_mapHomogeneousSubmodule]
 
-/-- **The periods of the conjugate form, real coefficients.** When complex conjugation fixes the
-coefficients `algebraMap R ℂ r`, as for `R = ℤ`, `ℚ` or `ℝ`,
-`∫_a^b conj (f (-conj z)) P(z, 1) dz = -conj (∫_{-a}^{-b} f(z) P(-z, 1) dz)` in every weight:
-`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ` with `conj P = P`. On modular
-symbols this is the identity `ψ_f ∣ ι = (-1)ᵏ conj (ψ_{fᶜ})` of Pollack's Arizona Winter School
+/-- *The periods of the conjugate form, real coefficients.* When complex conjugation fixes the
+coefficients {lean}`algebraMap R ℂ` applied to $`r \in R`, as for $`R = \mathbb{Z}`, $`\mathbb{Q}`
+or $`\mathbb{R}`,
+$`\int_a^b \operatorname{conj}(f(-\operatorname{conj}(z))) P(z, 1) dz = -\operatorname{conj}\left(\int_{-a}^{-b} f(z) P(-z, 1) dz\right)`
+in every weight: {name}`TauCeti.ModularSymbols.cuspIntegral_periodIntegrand_slash_ratJ` with
+$`\operatorname{conj}(P) = P`. On modular symbols this is the identity
+$`\psi_f \mid \iota = (-1)^k \operatorname{conj}(\psi_{f^c})` of Pollack's Arizona Winter School
 notes, §2.7, and Pollack–Stevens, §2.1, for the coefficients that conjugation fixes. -/
 theorem cuspIntegral_periodIntegrand_slash_ratJ_of_real
     (hR : ∀ r : R, conj (algebraMap R ℂ r) = algebraMap R ℂ r) (k : ℤ) (f : ℍ → ℂ)
@@ -626,12 +666,13 @@ end Reflection
 
 /-! ### The transformation law under integral matrices -/
 
-/-- **The transformation law under integral matrices of positive determinant.** For a rational
-matrix `g` with integral entries `A` and `0 < det g`, slashing the integrand of `f` against
-`P ∣ adj A` in weight `2` by `g` gives the integrand of `f ∣[k] g` against `P`: the adjugate sends
-`(aτ + b, cτ + d)` to `det g • (τ, 1)`, and the resulting factor `(det g)ʷ` cancels the
-`(det g)⁻ʷ` of `periodIntegrand_slash_apply`. On `SL(2, ℤ)` the adjugate is the inverse, and this
-is `periodIntegrand_slash_mapGL` read backwards. -/
+/-- *The transformation law under integral matrices of positive determinant.* For a rational matrix
+{lean}`g` with integral entries {lean}`A` and $`0 < \det g`, slashing the integrand of {lean}`f`
+against $`P \mid \operatorname{adj}(A)` in weight $`2` by {lean}`g` gives the integrand of
+$`f \mid[k] g` against {lean}`P`: the adjugate sends $`(a\tau + b, c\tau + d)` to
+$`\det g \cdot (\tau, 1)`, and the resulting factor $`(\det g)^w` cancels the $`(\det g)^{-w}` of
+{name}`periodIntegrand_slash_apply`. On $`\operatorname{SL}(2, \mathbb{Z})` the adjugate is the
+inverse, and this is {name}`periodIntegrand_slash_mapGL` read backwards. -/
 theorem periodIntegrand_adjugate_slash {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ} {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : (g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -655,11 +696,13 @@ theorem periodIntegrand_adjugate_slash {k : ℤ} (hk : k = w + 2) (f : ℍ → �
     smul_eq_mul, _root_.zpow_neg, zpow_natCast]
   field_simp
 
-/-- **The substitution `z ↦ g • z` for integral matrices of positive determinant**: for a rational
-matrix `g` with integral entries `A` and `0 < det g`,
-`∫_β^α (f ∣[k] g)(z) P(z, 1) dz = ∫_{gβ}^{gα} f(z) (P ∣ adj A)(z, 1) dz`. Since the symbol
-`{α, β} ⊗ P` pairs to `∫_β^α f(z) P(z, 1) dz`, this says that slashing a form by `g` is adjoint to
-the action `{α, β} ⊗ P ↦ {gα, gβ} ⊗ (P ∣ adj A)` of `g` on modular symbols. -/
+/-- *The substitution $`z \mapsto g \cdot z` for integral matrices of positive determinant*: for a
+rational matrix {lean}`g` with integral entries {lean}`A` and $`0 < \det g`,
+$`\int_{\beta}^{\alpha} (f \mid[k] g)(z) P(z, 1) dz = \int_{g\beta}^{g\alpha} f(z) (P \mid \operatorname{adj}(A))(z, 1) dz`.
+Since the symbol $`\{\alpha, \beta\} \otimes P` pairs to $`\int_{\beta}^{\alpha} f(z) P(z, 1) dz`,
+this says that slashing a form by {lean}`g` is adjoint to the action
+$`\{\alpha, \beta\} \otimes P \mapsto \{g\alpha, g\beta\} \otimes (P \mid \operatorname{adj}(A))` of
+{lean}`g` on modular symbols. -/
 theorem cuspIntegral_periodIntegrand_slash {k : ℤ} (hk : k = w + 2) (f : ℍ → ℂ)
     (P : homogeneousSubmodule (Fin 2) R w) {g : GL (Fin 2) ℚ} {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : (g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))

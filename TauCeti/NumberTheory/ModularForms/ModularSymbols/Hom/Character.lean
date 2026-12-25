@@ -8,24 +8,28 @@ module
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Coefficients
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Involution
 public import TauCeti.RepresentationTheory.LinearCharacter.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular symbols with character
 
-For a representation `ρ` of `Γ₀(N)`, the symbols of level `Γ₁(N)` with nebentypus `χ` form
-`symbCharSpace ρ χ`. The comparison `symbCharSpaceEquiv` identifies
-this submodule with the symbols of level `Γ₀(N)` for the twisted representation on the
-same coefficient module. The left action acquires the factor `χ(d)`, so the corresponding
-right action acquires `χ(d)⁻¹`. This is the tensor twist by the character line under
-`Representation.tprodOfLinearCharacterEquivCharTwist`.
+For a representation $`\rho` of $`\Gamma_0(N)`, the symbols of level $`\Gamma_1(N)` with nebentypus
+$`\chi` form $`\operatorname{symbCharSpace}(\rho, \chi)`. The comparison
+{forward (full := TauCeti.ModularSymbol.symbCharSpaceEquiv)}`symbCharSpaceEquiv` identifies this
+submodule with the symbols of level $`\Gamma_0(N)` for the twisted representation on the same
+coefficient module. The left action acquires the factor $`\chi(d)`, so the corresponding right
+action acquires $`\chi(d)^{-1}`. This is the tensor twist by the character line under
+{name}`Representation.tprodOfLinearCharacterEquivCharTwist`.
 
 The Hecke operators and the involution at infinity preserve this space. For polynomial
-coefficients of degree `k`, the scalar `χ(-1) - (-1)^k` annihilates it. Keeping the scalar
+coefficients of degree $`k`, the scalar $`\chi(-1) - (-1)^k` annihilates it. Keeping the scalar
 in the statement allows coefficients with torsion.
 
 ## References
 
-* G. Wiese, *Computational arithmetic of modular forms*, arXiv:1809.04645, §1.2,
+* G. Wiese, _Computational arithmetic of modular forms_, arXiv:1809.04645, §1.2,
   pp. 8–9, for the character twist.
 -/
 
@@ -43,8 +47,8 @@ section CommSemiring
 variable {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V] {N : ℕ}
   (ρ : Representation R (Gamma0 N) V) (χ : (ZMod N)ˣ →* Rˣ)
 
-/-- The character twist is trivial on `Γ₁(N)`, so a twisted `Γ₀(N)`-symbol is an
-ordinary `Γ₁(N)`-symbol with the original coefficients. -/
+/-- The character twist is trivial on $`\Gamma_1(N)`, so a twisted $`\Gamma_0(N)`-symbol is an
+ordinary $`\Gamma_1(N)`-symbol with the original coefficients. -/
 theorem symb_charTwist_le_symb_gamma1 :
     symb (charTwist (χ.comp (Gamma0Map N).toHomUnits) ρ) ≤
       symb (ρ.comp (Subgroup.inclusion (Gamma1_le_Gamma0 N))) := by
@@ -62,19 +66,20 @@ end CommSemiring
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] {N : ℕ}
   (ρ : Representation R (Gamma0 N) V) (χ : (ZMod N)ˣ →* Rˣ)
 
-/-- The space of modular symbols of level `Γ₁(N)` and character `χ`. Bundling the diamond
-eigenspace here fixes the additive group instance before specialising to polynomial
+/-- The space of modular symbols of level $`\Gamma_1(N)` and character {lean}`χ`. Bundling the
+diamond eigenspace here fixes the additive group instance before specialising to polynomial
 coefficients, where inference through the nested submodules can fail. -/
 noncomputable abbrev symbCharSpace := (diamondSymb ρ).charEigenspace χ
 
-/-- Membership means that every diamond operator acts through `χ`. -/
+/-- Membership means that every diamond operator acts through {lean}`χ`. -/
 theorem mem_symbCharSpace_iff
     {φ : symb (ρ.comp (Subgroup.inclusion (Gamma1_le_Gamma0 N)))} :
     φ ∈ symbCharSpace ρ χ ↔ ∀ d, diamondSymb ρ d φ = (χ d : R) • φ :=
   mem_charEigenspace_iff _ χ
 
-/-- A symbol has diamond character `χ` exactly when `φ(g D) = χ(d) • ρ(g) (φ D)`
-for every `g ∈ Γ₀(N)` with lower-right entry `d` modulo `N`. -/
+/-- A symbol has diamond character {lean}`χ` exactly when
+$`\varphi(g D) = \chi(d) \cdot \rho(g) (\varphi D)` for every $`g \in \Gamma_0(N)` with lower-right
+entry $`d` modulo {lean}`N`. -/
 theorem mem_symbCharSpace_iff_charTwist
     {φ : symb (ρ.comp (Subgroup.inclusion (Gamma1_le_Gamma0 N)))} :
     φ ∈ symbCharSpace ρ χ ↔
@@ -86,7 +91,7 @@ theorem mem_symbCharSpace_iff_charTwist
   simp only [coe_diamondSymb_apply ρ g rfl, Submodule.coe_smul, AddMonoidHom.smul_apply,
     ρ.inv_apply_eq_iff, map_smul, charTwist_apply_apply, MonoidHom.comp_apply]
 
-/-- Trivial nebentypus recovers exactly the symbols of level `Γ₀(N)`. -/
+/-- Trivial nebentypus recovers exactly the symbols of level $`\Gamma_0(N)`. -/
 @[simp↓]
 theorem mem_symbCharSpace_one_iff
     {φ : symb (ρ.comp (Subgroup.inclusion (Gamma1_le_Gamma0 N)))} :
@@ -94,7 +99,7 @@ theorem mem_symbCharSpace_one_iff
   rw [mem_symbCharSpace_iff, coe_mem_symb_iff_forall_diamondSymb_eq]
   simp
 
-/-- **Symbols with character as twisted symbols at level `Γ₀(N)`**. Both directions
+/-- *Symbols with character as twisted symbols at level $`\Gamma_0(N)`*. Both directions
 preserve the underlying additive map on integral divisors. -/
 noncomputable def symbCharSpaceEquiv :
     symbCharSpace ρ χ ≃ₗ[R]
@@ -126,7 +131,7 @@ theorem heckeTGamma1Symb_mem_symbCharSpace [NeZero N] (hact : IsSlashExtension a
   IntertwiningMap.apply_mem_charEigenspace χ
     ⟨heckeTGamma1Symb hact p, fun d ↦ (commute_diamondSymb_heckeTGamma1Symb hact d p).eq.symm⟩ hφ
 
-/-- `U_q` preserves the nebentypus whenever all prime factors of `q` divide the level. -/
+/-- $`U_q` preserves the nebentypus whenever all prime factors of {lean}`q` divide the level. -/
 theorem heckeUGamma1Symb_mem_symbCharSpace (hact : IsSlashExtension act ρ)
     {q : ℕ} (hq : 0 < q) (hqN : q.primeFactors ⊆ N.primeFactors)
     (hφ : φ ∈ symbCharSpace ρ χ) :
@@ -145,7 +150,7 @@ theorem iotaSymb_mem_symbCharSpace (hact : IsSlashExtension act ρ)
 
 end Operators
 
-/-- On polynomial-valued symbols of degree `k`, the diamond at `-1` acts by `(-1)^k`. -/
+/-- On polynomial-valued symbols of degree {lean}`k`, the diamond at $`-1` acts by $`(-1)^k`. -/
 @[simp]
 theorem diamondSymb_vkRep_neg_one (k : ℕ)
     (φ : symb ((vkRep R (Gamma0 N) k).comp (Subgroup.inclusion (Gamma1_le_Gamma0 N)))) :

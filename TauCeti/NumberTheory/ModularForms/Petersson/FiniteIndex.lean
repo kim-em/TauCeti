@@ -10,63 +10,74 @@ public import TauCeti.NumberTheory.ModularForms.Petersson.Basic
 public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.NumberTheory.ModularForms.WithCenter
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson inner product for a finite-index subgroup
 
-The Petersson pairing of `Mathlib.NumberTheory.ModularForms.Petersson` is integrated over
-the standard fundamental domain `𝒟` of `SL₂(ℤ)`, which is too small for forms on a proper
-subgroup `Γ ≤ SL₂(ℤ)`: a fundamental domain for `Γ` is tiled by `[SL₂(ℤ) : Γ·{±I}]` translates of
-`𝒟`. This file defines the pairing on `S_k(Γ)` as the corresponding sum over cosets,
+The Petersson pairing of {module}`Mathlib.NumberTheory.ModularForms.Petersson` is integrated over
+the standard fundamental domain $`\mathcal{D}` of $`\operatorname{SL}_2(\mathbb{Z})`, which is too
+small for forms on a proper subgroup $`\Gamma \le \operatorname{SL}_2(\mathbb{Z})`: a fundamental
+domain for $`\Gamma` is tiled by $`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma \cdot \{\pm I\}]`
+translates of $`\mathcal{D}`. This file defines the pairing on $`S_k(\Gamma)` as the corresponding
+sum over cosets,
 
-`⟪f, g⟫ = ∑_{[δ] ∈ SL₂(ℤ)/Γ·{±I}} ∫_𝒟 conj((f ∣[k] δ⁻¹)(τ)) (g ∣[k] δ⁻¹)(τ) (Im τ)^k dμ`,
+$`\langle f, g \rangle = \sum_{[\delta] \in \operatorname{SL}_2(\mathbb{Z})/\Gamma \cdot \{\pm I\}} \int_{\mathcal{D}} \overline{(f \mid_k \delta^{-1})(\tau)} \, (g \mid_k \delta^{-1})(\tau) \, (\operatorname{Im} \tau)^k \, d\mu`,
 
 and establishes that it is a positive-definite Hermitian form: conjugate-symmetric, additive
 and complex-linear in the second argument, conjugate-linear in the first, and vanishing on
-the diagonal only at `0`.
+the diagonal only at $`0`.
 
-The sum runs over the cosets of `Γ·{±I}`, not of `Γ`: since `-I` acts trivially on `ℍ`, the
-cosets of `q` and `-q` carry the same translate of `𝒟`, so indexing by `Γ` alone would count
-every translate twice whenever `-I ∉ Γ`. The summand does not depend on the chosen
-representative: the `Γ` part of the subgroup fixes a `Γ`-invariant form, and `-I` scales it by
-the real sign `(-1)^k`, which the conjugate-linear pairing cancels against itself.
+The sum runs over the cosets of $`\Gamma \cdot \{\pm I\}`, not of $`\Gamma`: since $`-I` acts
+trivially on $`\mathbb{H}`, the cosets of $`q` and $`-q` carry the same translate of $`\mathcal{D}`,
+so indexing by $`\Gamma` alone would count every translate twice whenever $`-I \notin \Gamma`. The
+summand does not depend on the chosen representative: the $`\Gamma` part of the subgroup fixes a
+$`\Gamma`-invariant form, and $`-I` scales it by the real sign $`(-1)^k`, which the conjugate-linear
+pairing cancels against itself.
 
-Finite index is what makes the sum finite, and it is also exactly what makes the image of `Γ`
-in `GL(2, ℝ)` arithmetic, which the definiteness argument needs. Taking `Γ = Γ₁(N)` gives the
-classical level-`N` Petersson product.
+Finite index is what makes the sum finite, and it is also exactly what makes the image of $`\Gamma`
+in $`\operatorname{GL}(2, \mathbb{R})` arithmetic, which the definiteness argument needs. Taking
+$`\Gamma = \Gamma_1(N)` gives the classical level-$`N` Petersson product.
 
 The pairing is deliberately left un-normalized by the volume of the fundamental domain: a
 positive-definite Hermitian form is all that the adjoint theory downstream needs.
 
 ## Main definitions
 
-* `CuspForm.peterssonInnerCosets`: the Petersson inner product on `S_k(Γ)`.
+* {forward}`CuspForm.peterssonInnerCosets`: the Petersson inner product on $`S_k(\Gamma)`.
 
 ## Main results
 
-* `CuspForm.exists_slash_eq_smul_of_mem_withCenter`: slashing by an element of `Γ·{±I}` scales
-  every form by one and the same unimodular constant.
-* `CuspForm.peterssonInner_slash_of_mem_withCenter`: the summand is independent of the coset
-  representative, which is what makes the sum well defined.
-* `CuspForm.peterssonInner_slash_inv_out`: the same, for the chosen representative of the coset of
-  an arbitrary `δ`, the form in which the sum is reindexed.
-* `CuspForm.peterssonInnerCosets_conj_symm`: Hermitian symmetry.
-* `CuspForm.peterssonInnerCosets_add_left`/`_right`, `_smul_right`, `_smul_left`:
-  sesquilinearity.
-* `CuspForm.peterssonInnerCosets_definite`: positive definiteness.
-* `CuspForm.peterssonInnerCosets_restrict_restrict`: restricting two forms for `Γ` to a finite-index
-  `Γ' ≤ Γ` multiplies their pairing by the index `[Γ·{±I} : Γ'·{±I}]`.
-* `CuspForm.peterssonInnerCosetsCore`: the pairing bundled as an `InnerProductSpace.Core`.
+* {forward}`CuspForm.exists_slash_eq_smul_of_mem_withCenter`: slashing by an element of
+  $`\Gamma \cdot \{\pm I\}` scales every form by one and the same unimodular constant.
+* {forward}`CuspForm.peterssonInner_slash_of_mem_withCenter`: the summand is independent of the
+  coset representative, which is what makes the sum well defined.
+* {forward}`CuspForm.peterssonInner_slash_inv_out`: the same, for the chosen representative of the
+  coset of an arbitrary $`\delta`, the form in which the sum is reindexed.
+* {forward}`CuspForm.peterssonInnerCosets_conj_symm`: Hermitian symmetry.
+* {forward}`CuspForm.peterssonInnerCosets_add_left`,
+  {forward}`CuspForm.peterssonInnerCosets_add_right`,
+  {forward}`CuspForm.peterssonInnerCosets_smul_right` and
+  {forward}`CuspForm.peterssonInnerCosets_smul_left`: sesquilinearity.
+* {forward}`CuspForm.peterssonInnerCosets_definite`: positive definiteness.
+* {forward}`CuspForm.peterssonInnerCosets_restrict_restrict`: restricting two forms for $`\Gamma` to
+  a finite-index $`\Gamma' \le \Gamma` multiplies their pairing by the index
+  $`[\Gamma \cdot \{\pm I\} : \Gamma' \cdot \{\pm I\}]`.
+* {forward}`CuspForm.peterssonInnerCosetsCore`: the pairing bundled as an
+  {name}`InnerProductSpace.Core`.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/Modularforms/PeterssonLevelN.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), with the
-bespoke hyperbolic measure replaced by the `volume` of `ℍ` used throughout TauCeti, and
-stated for an arbitrary finite-index subgroup rather than only `Γ₁(N)`.
+Ported from the AINTLIB LeanModularForms project (file
+LeanModularForms/Modularforms/PeterssonLevelN.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), with the bespoke
+hyperbolic measure replaced by the {name (full := MeasureTheory.MeasureSpace.volume)}`volume` of
+$`\mathbb{H}` used throughout TauCeti, and stated for an arbitrary finite-index subgroup rather than
+only $`\Gamma_1(N)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Section 5.4.
 -/
 
@@ -79,8 +90,8 @@ open scoped MatrixGroups ModularForm ComplexConjugate
 
 namespace Subgroup
 
-/-- The coset space of `Γ.withCenter` is finite when `Γ` has finite index; this is what makes
-the defining sum of `CuspForm.peterssonInnerCosets` a finite one. -/
+/-- The coset space of {lean}`Γ.withCenter` is finite when {lean}`Γ` has finite index; this is what
+makes the defining sum of {forward}`CuspForm.peterssonInnerCosets` a finite one. -/
 noncomputable instance fintypeQuotientWithCenter {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] :
     Fintype (SL(2, ℤ) ⧸ Γ.withCenter) :=
   Subgroup.fintypeQuotientOfFiniteIndex
@@ -91,10 +102,11 @@ namespace CuspForm
 
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
 
-/-- The **Petersson inner product** on `S_k(Γ)` for a finite-index `Γ ≤ SL₂(ℤ)`: the sum,
-over the cosets of `Γ·{±I}` in `SL₂(ℤ)`, of the level-one pairing of the correspondingly
-slashed forms. The subgroup is `Γ.withCenter`, not `Γ`, because `-I` acts trivially on `ℍ`.
-For `Γ = Γ₁(N)` this is the classical level-`N` Petersson product. -/
+/-- The *Petersson inner product* on $`S_k(\Gamma)` for a finite-index
+$`\Gamma \le \operatorname{SL}_2(\mathbb{Z})`: the sum, over the cosets of $`\Gamma \cdot \{\pm I\}`
+in $`\operatorname{SL}_2(\mathbb{Z})`, of the level-one pairing of the correspondingly slashed
+forms. The subgroup is {lean}`Γ.withCenter`, not {lean}`Γ`, because $`-I` acts trivially on
+$`\mathbb{H}`. For $`\Gamma = \Gamma_1(N)` this is the classical level-$`N` Petersson product. -/
 noncomputable def peterssonInnerCosets
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) : ℂ :=
   ∑ q : SL(2, ℤ) ⧸ Γ.withCenter,
@@ -128,10 +140,11 @@ private theorem out_one_mem_WithCenter :
     ((QuotientGroup.mk 1 : SL(2, ℤ) ⧸ Γ.withCenter)).out ∈ Γ.withCenter := by simp
 
 omit [Γ.FiniteIndex] in
-/-- **Slashing by `Γ·{±I}` scales every form by one and the same unimodular constant**: by `1`
-on `Γ` itself, where the forms are invariant, and by `(-1)^k` on its negatives, since `-I` acts
-trivially on `ℍ` and contributes only the automorphy factor. Unimodularity `conj c * c = 1` is
-what makes the constant invisible to the conjugate-linear Petersson pairing. -/
+/-- *Slashing by $`\Gamma \cdot \{\pm I\}` scales every form by one and the same unimodular
+constant*: by $`1` on {lean}`Γ` itself, where the forms are invariant, and by $`(-1)^k` on its
+negatives, since $`-I` acts trivially on $`\mathbb{H}` and contributes only the automorphy factor.
+Unimodularity {forward_lean}`conj c * c = 1` is what makes the constant invisible to the
+conjugate-linear Petersson pairing. -/
 theorem exists_slash_eq_smul_of_mem_withCenter {γ : SL(2, ℤ)} (hγ : γ ∈ Γ.withCenter) :
     ∃ c : ℂ, conj c * c = 1 ∧ ∀ f : CuspForm (Γ.map (mapGL ℝ)) k, ⇑f ∣[k] γ = c • ⇑f := by
   obtain ⟨γ', hγ', hcase⟩ := Subgroup.mem_withCenter_iff_exists_eq_or_eq_neg.mp hγ
@@ -148,13 +161,13 @@ theorem exists_slash_eq_smul_of_mem_withCenter {γ : SL(2, ℤ)} (hγ : γ ∈ �
       rfl
 
 omit [Γ.FiniteIndex] in
-/-- **Slashing both arguments by an element of `Γ·{±I}` is invisible to the level-one-domain
-pairing, before any common further slash `β`.**
+/-- *Slashing both arguments by an element of $`\Gamma \cdot \{\pm I\}` is invisible to the
+level-one-domain pairing, before any common further slash {lean}`β`.*
 
-This is the general form of `peterssonInner_slash_of_mem_withCenter` below, which is the `β = 1`
-case. It is what the coset-representative arguments consume: the pairing of two forms slashed into
-a coset does not depend on which representative of that coset is used to reach it, so the defining
-sum of the Petersson product may be reindexed over the coset space. -/
+This is the general form of {forward}`peterssonInner_slash_of_mem_withCenter` below, which is the
+$`\beta = 1` case. It is what the coset-representative arguments consume: the pairing of two forms
+slashed into a coset does not depend on which representative of that coset is used to reach it, so
+the defining sum of the Petersson product may be reindexed over the coset space. -/
 theorem peterssonInner_slash_slash_of_mem_withCenter (f g : CuspForm (Γ.map (mapGL ℝ)) k)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Γ.withCenter) (β : SL(2, ℤ)) :
     UpperHalfPlane.peterssonInner k fd ((⇑f ∣[k] γ) ∣[k] β) ((⇑g ∣[k] γ) ∣[k] β) =
@@ -164,9 +177,10 @@ theorem peterssonInner_slash_slash_of_mem_withCenter (f g : CuspForm (Γ.map (ma
     peterssonInner_smul_left, peterssonInner_smul_right, ← mul_assoc, hc, one_mul]
 
 omit [Γ.FiniteIndex] in
-/-- **The summand does not depend on the coset representative**: the level-one-domain pairing
-is unchanged by slashing with `Γ·{±I}`. This is what lets the defining sum be reindexed over the
-coset space. It is the `β = 1` case of `peterssonInner_slash_slash_of_mem_withCenter`. -/
+/-- *The summand does not depend on the coset representative*: the level-one-domain pairing is
+unchanged by slashing with $`\Gamma \cdot \{\pm I\}`. This is what lets the defining sum be
+reindexed over the coset space. It is the $`\beta = 1` case of
+{name}`peterssonInner_slash_slash_of_mem_withCenter`. -/
 theorem peterssonInner_slash_of_mem_withCenter
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ.withCenter) :
     UpperHalfPlane.peterssonInner k fd (⇑f ∣[k] γ) (⇑g ∣[k] γ) = peterssonInnerFd f g := by
@@ -174,10 +188,10 @@ theorem peterssonInner_slash_of_mem_withCenter
     peterssonInner_slash_slash_of_mem_withCenter f g hγ 1
 
 omit [Γ.FiniteIndex] in
-/-- **The summand of the Petersson product is a function of the coset.** Replacing the chosen
-representative `q.out` of a coset by any other element of it does not change the level-one-domain
-pairing of the correspondingly slashed forms. This is the form in which the defining sum of
-`peterssonInnerCosets` is reindexed along a bijection onto the coset space. -/
+/-- *The summand of the Petersson product is a function of the coset.* Replacing the chosen
+representative {name}`Quotient.out` $`q` of a coset by any other element of it does not change the
+level-one-domain pairing of the correspondingly slashed forms. This is the form in which the
+defining sum of {name}`peterssonInnerCosets` is reindexed along a bijection onto the coset space. -/
 theorem peterssonInner_slash_inv_out (f g : CuspForm (Γ.map (mapGL ℝ)) k) (δ : SL(2, ℤ)) :
     UpperHalfPlane.peterssonInner k fd
         (⇑f ∣[k] ((QuotientGroup.mk δ : SL(2, ℤ) ⧸ Γ.withCenter).out)⁻¹)
@@ -192,7 +206,7 @@ theorem peterssonInner_slash_inv_out (f g : CuspForm (Γ.map (mapGL ℝ)) k) (δ
 
 omit [Γ.FiniteIndex] in
 /-- Each summand of the self-pairing is a non-negative real: the integrand is
-`‖(f ∣[k] q.out⁻¹)(τ)‖² (Im τ)^k`. -/
+$`\|(f \mid_k \operatorname{out}(q)^{-1})(\tau)\|^2 (\operatorname{Im} \tau)^k`. -/
 private theorem peterssonInnerCosets_summand_nonneg
     (f : CuspForm (Γ.map (mapGL ℝ)) k) (q : SL(2, ℤ) ⧸ Γ.withCenter) :
     ∃ r : ℝ, 0 ≤ r ∧
@@ -203,7 +217,7 @@ private theorem peterssonInnerCosets_summand_nonneg
   have hnn := UpperHalfPlane.peterssonInner_self_re_nonneg k fd h
   rwa [UpperHalfPlane.peterssonInner_self_eq_ofReal, Complex.ofReal_re] at hnn
 
-/-- **Positive definiteness** of the Petersson inner product: every summand of the
+/-- *Positive definiteness* of the Petersson inner product: every summand of the
 self-pairing is non-negative, so the whole sum vanishes only if the identity-coset summand
 does, and that summand is the level-one pairing. -/
 theorem peterssonInnerCosets_definite (f : CuspForm (Γ.map (mapGL ℝ)) k)
@@ -302,11 +316,12 @@ theorem peterssonInnerCosets_self_eq_zero (f : CuspForm (Γ.map (mapGL ℝ)) k) 
 
 /-! ### Restriction to a sublevel -/
 
-/-- **Restriction to a sublevel multiplies the Petersson product by the index.** For subgroups
-`Γ' ≤ Γ` of finite index in `SL₂(ℤ)` and cusp forms `f`, `g` for `Γ`, read as cusp forms for
-`Γ'`,
+/-- *Restriction to a sublevel multiplies the Petersson product by the index.* For subgroups
+$`\Gamma' \le \Gamma` of finite index in $`\operatorname{SL}_2(\mathbb{Z})` and cusp forms
+{lean}`f`, {lean}`g` for {lean}`Γ`, read as cusp forms for {lean}`Γ'`,
 
-`⟪f, g⟫_Γ' = [Γ·{±I} : Γ'·{±I}] · ⟪f, g⟫_Γ`. -/
+$`\langle f, g \rangle_{\Gamma'} = [\Gamma \cdot \{\pm I\} : \Gamma' \cdot \{\pm I\}] \cdot \langle f, g \rangle_{\Gamma}`.
+-/
 theorem peterssonInnerCosets_restrict_restrict {Γ' : Subgroup SL(2, ℤ)} [Γ'.FiniteIndex]
     (hle : Γ'.map (mapGL ℝ) ≤ Γ.map (mapGL ℝ)) (f g : CuspForm (Γ.map (mapGL ℝ)) k) :
     peterssonInnerCosets (CuspForm.restrict hle f) (CuspForm.restrict hle g) =
@@ -339,16 +354,16 @@ theorem peterssonInnerCosets_restrict_restrict {Γ' : Subgroup SL(2, ℤ)} [Γ'.
   simp only [key, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
   rw [Subgroup.relIndex, Subgroup.index_eq_card, Nat.card_eq_fintype_card]
 
-/-- The Petersson pairing bundled as an `InnerProductSpace.Core` on `S_k(Γ)`: the Hermitian
-interface behind Mathlib's inner-product, norm, orthogonality and adjoint APIs, which the
-adjoint theory consumes. Evaluation is `peterssonInnerCosetsCore_inner`.
+/-- The Petersson pairing bundled as an {name}`InnerProductSpace.Core` on $`S_k(\Gamma)`: the
+Hermitian interface behind Mathlib's inner-product, norm, orthogonality and adjoint APIs, which the
+adjoint theory consumes. Evaluation is {forward}`peterssonInnerCosetsCore_inner`.
 
-Unlike the level-one `peterssonInnerCore`, this one does integrate over a fundamental domain
-for the group in question, so it is the genuine Petersson product of `Γ`. It is still a
-plain `def` rather than an instance, following the same convention: consumers name it
-explicitly, and no `InnerProductSpace` instance is derived from it. The
-`@[instance_reducible]` attribute is required by Lean's class-definition reducibility linter
-for any `def` of class type. -/
+Unlike the level-one {name}`peterssonInnerCore`, this one does integrate over a fundamental domain
+for the group in question, so it is the genuine Petersson product of {lean}`Γ`. It is still a
+plain definition rather than an instance, following the same convention: consumers name it
+explicitly, and no {name}`InnerProductSpace` instance is derived from it. The
+{attr}`@[instance_reducible]` attribute is required by Lean's class-definition reducibility linter
+for any definition of class type. -/
 @[instance_reducible]
 noncomputable def peterssonInnerCosetsCore :
     InnerProductSpace.Core ℂ (CuspForm (Γ.map (mapGL ℝ)) k) where
@@ -359,7 +374,7 @@ noncomputable def peterssonInnerCosetsCore :
   smul_left f g c := peterssonInnerCosets_smul_left c f g
   definite := peterssonInnerCosets_definite
 
-/-- Evaluation of the bundled core: its inner product is `peterssonInnerCosets`. -/
+/-- Evaluation of the bundled core: its inner product is {name}`peterssonInnerCosets`. -/
 @[simp]
 theorem peterssonInnerCosetsCore_inner
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) :

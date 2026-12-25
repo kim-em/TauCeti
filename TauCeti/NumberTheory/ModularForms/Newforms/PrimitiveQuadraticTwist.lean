@@ -11,60 +11,67 @@ import TauCeti.NumberTheory.FundamentalDiscriminant
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.CrossLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive quadratic twists of newforms
 
-Let `f` be a newform of level `N` and weight `k`, and let `D` be a fundamental discriminant, with
-primitive quadratic character `χ_D` of conductor `|D|`
-(`TauCeti.Multiquadratic.fundamentalDiscriminantChar`, the splitting character of `ℚ(√D)`). A
-newform `g` of level `M` and weight `k` is a **primitive quadratic twist** of `f` by `D` when
+Let $`f` be a newform of level $`N` and weight $`k`, and let $`D` be a fundamental discriminant,
+with primitive quadratic character $`\chi_D` of conductor $`|D|`
+({name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar`, the splitting character of
+$`\mathbb{Q}(\sqrt{D})`). A newform $`g` of level $`M` and weight $`k` is a *primitive quadratic
+twist* of $`f` by $`D` when
 
-`a_q(g) = χ_D(q) a_q(f)` at every prime `q ∤ N M D`,
+$`a_q(g) = \chi_D(q) a_q(f)` at every prime $`q \nmid N M D`,
 
-where `a_q` is the `q`-th Fourier coefficient at `∞`. This is the twist `f ⊗ χ_D` appearing in
-the nonvanishing theorems of Bump, Friedberg and Hoffstein for quadratic twists, and in the choice
-of auxiliary imaginary quadratic fields in Skinner's converse to the theorem of Gross, Zagier and
-Kolyvagin. The predicate is a relation between `f`, `g` and `D`: nothing is assumed about the level
-or the nebentypus of `g`, and both are recovered from the relation.
+where $`a_q` is the $`q`-th Fourier coefficient at $`\infty`. This is the twist $`f \otimes \chi_D`
+appearing in the nonvanishing theorems of Bump, Friedberg and Hoffstein for quadratic twists, and in
+the choice of auxiliary imaginary quadratic fields in Skinner's converse to the theorem of Gross,
+Zagier and Kolyvagin. The predicate is a relation between $`f`, $`g` and $`D`: nothing is assumed
+about the level or the nebentypus of $`g`, and both are recovered from the relation.
 
-Since `χ_D(q) = ±1` at the primes `q ∤ D`, the relation is symmetric in `f` and `g`. By strong
-multiplicity one across levels it has exactly one solution `g` for given `f` and `D`, namely the
-primitive twist `HeckeRing.GL2.Newform.primitiveTwist f χ_D`, together with its level. Its
-nebentypus, read at any common multiple of the levels, is that of `f`, since `χ_D² = 1` away from
-`D`; in particular the primitive quadratic twist of a newform of trivial nebentypus has trivial
-nebentypus. At `D = 1` the character is trivial and the primitive quadratic twist of `f` is `f`.
+Since $`\chi_D(q) = \pm1` at the primes $`q \nmid D`, the relation is symmetric in $`f` and $`g`. By
+strong multiplicity one across levels it has exactly one solution $`g` for given $`f` and $`D`,
+namely the primitive twist of $`f` by $`\chi_D`
+({name}`HeckeRing.GL2.Newform.primitiveTwist`), together with its level.
+Its nebentypus, read at any common multiple of the levels, is that of $`f`, since $`\chi_D^2 = 1`
+away from $`D`; in particular the primitive quadratic twist of a newform of trivial nebentypus has
+trivial nebentypus. At $`D = 1` the character is trivial and the primitive quadratic twist of $`f`
+is $`f`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist`: `g` is the primitive quadratic twist of `f`
-  by the fundamental discriminant `D`.
+* {forward}`HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist`: $`g` is the primitive quadratic twist
+  of $`f` by the fundamental discriminant $`D`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_primitiveTwist`: the primitive twist of `f` by
-  `χ_D` is a primitive quadratic twist of `f` by `D`.
-* `HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq`:
-  uniqueness: two primitive quadratic twists of `f` by `D` have the same level, the same
+* {forward}`HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_primitiveTwist`: the primitive twist of
+  $`f` by $`\chi_D` is a primitive quadratic twist of $`f` by $`D`.
+* {forward}`HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq`:
+  uniqueness: two primitive quadratic twists of $`f` by $`D` have the same level, the same
   nebentypus and the same function.
-* `HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_iff_level_eq_and_coe_eq_primitiveTwist`:
-  the primitive quadratic twists of `f` by `D` are exactly the primitive twist of `f` by `χ_D`.
-* `HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_comm`: the relation is symmetric, so twisting
-  a primitive quadratic twist by the same `D` returns `f`.
-* `HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.χ_comp_unitsMap_eq`,
-  `HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.χ_eq_one`: the nebentypus of a primitive
-  quadratic twist is that of `f`, read at a common multiple of the levels; it is trivial when the
-  nebentypus of `f` is.
-* `HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_one_iff`: the primitive quadratic twist by
-  `D = 1` is `f` itself.
+* {forward}`HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_iff_level_eq_and_coe_eq_primitiveTwist`:
+  the primitive quadratic twists of $`f` by $`D` are exactly the primitive twist of $`f` by
+  $`\chi_D`.
+* {forward}`HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_comm`: the relation is symmetric, so
+  twisting a primitive quadratic twist by the same $`D` returns $`f`.
+* {forward}`HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.χ_comp_unitsMap_eq`,
+  {forward}`HeckeRing.GL2.Newform.IsPrimitiveQuadraticTwist.χ_eq_one`: the nebentypus of a primitive
+  quadratic twist is that of $`f`, read at a common multiple of the levels; it is trivial when the
+  nebentypus of $`f` is.
+* {forward}`HeckeRing.GL2.Newform.isPrimitiveQuadraticTwist_one_iff`: the primitive quadratic twist
+  by $`D = 1` is $`f` itself.
 
 ## References
 
 * D. Bump, S. Friedberg, J. Hoffstein, *Nonvanishing theorems for L-functions of modular forms and
   their derivatives*, Invent. Math. 102 (1990), Introduction, pp. 543–544.
-* C. Skinner, *A converse to a theorem of Gross, Zagier, and Kolyvagin*, Ann. of Math. 191 (2020),
+* C. Skinner, _A converse to a theorem of Gross, Zagier, and Kolyvagin_, Ann. of Math. 191 (2020),
   §3.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.19, for the uniqueness across levels.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.19, for the uniqueness across levels.
 -/
 
 public section
@@ -75,20 +82,22 @@ namespace HeckeRing.GL2.Newform
 
 variable {N M M' : ℕ} [NeZero N] [NeZero M] [NeZero M'] {k : ℤ}
 
-/-- `g` is the **primitive quadratic twist** of the newform `f` by the fundamental discriminant
-`D`: the `q`-th Fourier coefficient of `g` is `χ_D(q) a_q(f)` at every prime `q` not dividing
-`N M D`, where `N` and `M` are the levels of `f` and `g` and `χ_D` is the primitive quadratic
-character of `D`. Nothing is assumed about the level or the nebentypus of `g`: by strong
-multiplicity one across levels the relation determines `g`, its level and its nebentypus
-(`IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq`), and the primitive twist of `f`
-by `χ_D` satisfies it (`isPrimitiveQuadraticTwist_primitiveTwist`). -/
+/-- {lean}`g` is the *primitive quadratic twist* of the newform {lean}`f` by the fundamental
+discriminant {lean}`D`: the $`q`-th Fourier coefficient of {lean}`g` is $`\chi_D(q) a_q(f)` at every
+prime $`q` not dividing {lean}`(N : ℤ) * M * D`, where {lean}`N` and {lean}`M` are the levels of
+{lean}`f` and {lean}`g` and $`\chi_D` is the primitive quadratic character of {lean}`D`. Nothing is
+assumed about the level or the nebentypus of {lean}`g`: by strong multiplicity one across levels the
+relation determines {lean}`g`, its level and its nebentypus
+({forward}`IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq`), and the primitive twist
+of {lean}`f` by $`\chi_D` satisfies it ({forward}`isPrimitiveQuadraticTwist_primitiveTwist`). -/
 def IsPrimitiveQuadraticTwist (f : Newform N k) (g : Newform M k) (D : ℤ)
     (hD : Int.IsFundamentalDiscr D) : Prop :=
   ∀ q : ℕ, q.Prime → ¬ q ∣ N * M * D.natAbs →
     (qExpansion 1 g.toCuspForm).coeff q =
       fundamentalDiscriminantCharCast ℂ D hD q * (qExpansion 1 f.toCuspForm).coeff q
 
-/-- Unfolding `IsPrimitiveQuadraticTwist`: `a_q(g) = χ_D(q) a_q(f)` at every prime `q ∤ N M D`. -/
+/-- Unfolding {name}`IsPrimitiveQuadraticTwist`: $`a_q(g) = \chi_D(q) a_q(f)` at every prime
+$`q \nmid N M D`. -/
 theorem isPrimitiveQuadraticTwist_iff {f : Newform N k} {g : Newform M k} {D : ℤ}
     {hD : Int.IsFundamentalDiscr D} :
     f.IsPrimitiveQuadraticTwist g D hD ↔ ∀ q : ℕ, q.Prime → ¬ q ∣ N * M * D.natAbs →
@@ -96,8 +105,9 @@ theorem isPrimitiveQuadraticTwist_iff {f : Newform N k} {g : Newform M k} {D : �
         fundamentalDiscriminantCharCast ℂ D hD q * (qExpansion 1 f.toCuspForm).coeff q :=
   Iff.rfl
 
-/-- **Symmetry.** If `g` is the primitive quadratic twist of `f` by `D`, then `f` is the primitive
-quadratic twist of `g` by `D`, because `χ_D(q)² = 1` at the primes `q ∤ D`. -/
+/-- *Symmetry.* If {lean}`g` is the primitive quadratic twist of {lean}`f` by {lean}`D`, then
+{lean}`f` is the primitive quadratic twist of {lean}`g` by {lean}`D`, because $`\chi_D(q)^2 = 1` at
+the primes $`q \nmid D`. -/
 theorem IsPrimitiveQuadraticTwist.symm {f : Newform N k} {g : Newform M k} {D : ℤ}
     {hD : Int.IsFundamentalDiscr D} (h : f.IsPrimitiveQuadraticTwist g D hD) :
     g.IsPrimitiveQuadraticTwist f D hD := fun q hq hqMN ↦ by
@@ -108,16 +118,16 @@ theorem IsPrimitiveQuadraticTwist.symm {f : Newform N k} {g : Newform M k} {D : 
   rw [h q hq hqMN, ← mul_assoc, ← sq, ← MulChar.pow_apply' _ two_ne_zero,
     (fundamentalDiscriminantCharCast_isQuadratic hD).sq_eq_one, MulChar.one_apply hqD, one_mul]
 
-/-- The relation of being a primitive quadratic twist by `D` is symmetric. In particular,
-twisting the primitive quadratic twist of `f` by the same `D` returns `f`. -/
+/-- The relation of being a primitive quadratic twist by {lean}`D` is symmetric. In particular,
+twisting the primitive quadratic twist of {lean}`f` by the same {lean}`D` returns {lean}`f`. -/
 theorem isPrimitiveQuadraticTwist_comm {f : Newform N k} {g : Newform M k} {D : ℤ}
     {hD : Int.IsFundamentalDiscr D} :
     f.IsPrimitiveQuadraticTwist g D hD ↔ g.IsPrimitiveQuadraticTwist f D hD :=
   ⟨.symm, .symm⟩
 
-/-- **Uniqueness of the primitive quadratic twist** (strong multiplicity one across levels). Two
-primitive quadratic twists of `f` by `D` have the same level, the same nebentypus and the same
-function on `ℍ`. -/
+/-- *Uniqueness of the primitive quadratic twist* (strong multiplicity one across levels). Two
+primitive quadratic twists of {lean}`f` by {lean}`D` have the same level, the same nebentypus and
+the same function on $`\mathbb{H}`. -/
 theorem IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq {f : Newform N k}
     {g : Newform M k} {g' : Newform M' k} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hg : f.IsPrimitiveQuadraticTwist g D hD) (hg' : f.IsPrimitiveQuadraticTwist g' D hD) :
@@ -133,9 +143,10 @@ theorem IsPrimitiveQuadraticTwist.exists_level_eq_and_χ_eq_and_coe_eq {f : Newf
   rw [hg p hp (by simp only [hp.dvd_mul, not_or]; exact ⟨⟨hpND.1, hpM⟩, hpND.2⟩),
     hg' p hp (by simp only [hp.dvd_mul, not_or]; exact ⟨⟨hpND.1, hpM'⟩, hpND.2⟩)]
 
-/-- **Existence of the primitive quadratic twist.** The primitive twist of `f` by the character
-`χ_D` of the fundamental discriminant `D` is a primitive quadratic twist of `f` by `D`. (The
-instance `NeZero |D|` follows from `hD` by `Int.IsFundamentalDiscr.neZero_natAbs`.) -/
+/-- *Existence of the primitive quadratic twist.* The primitive twist of {lean}`f` by the character
+$`\chi_D` of the fundamental discriminant {lean}`D` is a primitive quadratic twist of {lean}`f` by
+{lean}`D`. (The instance {lean}`NeZero |D|` follows from {lean}`hD` by
+{name}`Int.IsFundamentalDiscr.neZero_natAbs`.) -/
 @[simp]
 theorem isPrimitiveQuadraticTwist_primitiveTwist (f : Newform N k) {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) [NeZero D.natAbs] :
@@ -152,9 +163,9 @@ theorem exists_isPrimitiveQuadraticTwist (f : Newform N k) {D : ℤ}
   have := hD.neZero_natAbs
   ⟨_, inferInstance, _, f.isPrimitiveQuadraticTwist_primitiveTwist hD⟩
 
-/-- **The primitive quadratic twists of `f` by `D` are exactly the primitive twist of `f` by
-`χ_D`**: `g` is a primitive quadratic twist of `f` by `D` if and only if it has the level of the
-primitive twist and is the same function. -/
+/-- *The primitive quadratic twists of {lean}`f` by {lean}`D` are exactly the primitive twist of
+{lean}`f` by $`\chi_D`*: {lean}`g` is a primitive quadratic twist of {lean}`f` by {lean}`D` if and
+only if it has the level of the primitive twist and is the same function. -/
 theorem isPrimitiveQuadraticTwist_iff_level_eq_and_coe_eq_primitiveTwist
     {f : Newform N k} {g : Newform M k} {D : ℤ} {hD : Int.IsFundamentalDiscr D} [NeZero D.natAbs] :
     f.IsPrimitiveQuadraticTwist g D hD ↔
@@ -169,9 +180,10 @@ theorem isPrimitiveQuadraticTwist_iff_level_eq_and_coe_eq_primitiveTwist
     rw [isPrimitiveQuadraticTwist_iff, hg]
     exact f.isPrimitiveQuadraticTwist_primitiveTwist hD
 
-/-- **The nebentypus of a primitive quadratic twist.** If `g` is the primitive quadratic twist of
-`f` by `D`, then the nebentypus of `g`, read at any common multiple `L` of the levels, is that of
-`f`: the nebentypus of the primitive twist is `χ χ_D²`, and `χ_D² = 1` away from `D`. -/
+/-- *The nebentypus of a primitive quadratic twist.* If {lean}`g` is the primitive quadratic twist
+of {lean}`f` by {lean}`D`, then the nebentypus of {lean}`g`, read at any common multiple {lean}`L`
+of the levels, is that of {lean}`f`: the nebentypus of the primitive twist is $`\chi \chi_D^2`, and
+$`\chi_D^2 = 1` away from {lean}`D`. -/
 theorem IsPrimitiveQuadraticTwist.χ_comp_unitsMap_eq {f : Newform N k} {g : Newform M k} {D : ℤ}
     {hD : Int.IsFundamentalDiscr D} (hg : f.IsPrimitiveQuadraticTwist g D hD) {L : ℕ}
     (hML : M ∣ L) (hNL : N ∣ L) :
@@ -209,8 +221,8 @@ theorem IsPrimitiveQuadraticTwist.χ_comp_unitsMap_eq {f : Newform N k} {g : New
   rw [MonoidHom.comp_assoc, MonoidHom.comp_assoc, ZMod.unitsMap_comp, ZMod.unitsMap_comp]
   exact hgT.trans (mul_eq_left.mpr hψ)
 
-/-- **The primitive quadratic twist of a newform of trivial nebentypus has trivial
-nebentypus.** -/
+/-- *The primitive quadratic twist of a newform of trivial nebentypus has trivial
+nebentypus.* -/
 theorem IsPrimitiveQuadraticTwist.χ_eq_one {f : Newform N k} {g : Newform M k} {D : ℤ}
     {hD : Int.IsFundamentalDiscr D} (hg : f.IsPrimitiveQuadraticTwist g D hD) (hf : f.χ = 1) :
     g.χ = 1 := by
@@ -218,9 +230,9 @@ theorem IsPrimitiveQuadraticTwist.χ_eq_one {f : Newform N k} {g : Newform M k} 
   refine (MonoidHom.cancel_right (ZMod.unitsMap_surjective hML)).mp ?_
   rw [hg.χ_comp_unitsMap_eq hML (dvd_mul_left N M), hf, MonoidHom.one_comp, MonoidHom.one_comp]
 
-/-- **The primitive quadratic twist by `D = 1`.** A newform `g` is the primitive quadratic twist
-of `f` by the trivial discriminant `1` exactly when it is `f`: same level, same nebentypus and same
-function on `ℍ`. -/
+/-- *The primitive quadratic twist by $`D = 1`.* A newform {lean}`g` is the primitive quadratic
+twist of {lean}`f` by the trivial discriminant $`1` exactly when it is {lean}`f`: same level, same
+nebentypus and same function on $`\mathbb{H}`. -/
 theorem isPrimitiveQuadraticTwist_one_iff {f : Newform N k} {g : Newform M k} :
     f.IsPrimitiveQuadraticTwist g 1 Int.isFundamentalDiscr_one ↔
       ∃ hNM : N = M, (hNM ▸ f.χ) = g.χ ∧ ⇑f.toCuspForm = ⇑g.toCuspForm := by

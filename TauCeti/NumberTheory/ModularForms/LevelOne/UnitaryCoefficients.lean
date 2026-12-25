@@ -9,25 +9,28 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.ModularForms.Newforms.Conjugate
 import TauCeti.NumberTheory.ModularForms.QExpansion.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime Hecke equations and unitary coefficients at level one
 
-For a level-one cusp form with Fourier coefficients `a(n)`, the prime Hecke equations
-characterize the simultaneous eigenlines of the operators `Tₚ`. By prime-Hecke separation
-(`TauCeti.levelOneNewformBasis_mem_of_forall_prime`), each such line contains a unique
-normalized newform. Thus the prime equations determine the action of every `Tₙ`, even
+For a level-one cusp form with Fourier coefficients $`a(n)`, the prime Hecke equations
+characterize the simultaneous eigenlines of the operators $`T_p`. By prime-Hecke separation
+({name}`TauCeti.levelOneNewformBasis_mem_of_forall_prime`), each such line contains a unique
+normalized newform. Thus the prime equations determine the action of every $`T_n`, even
 when the given form has not been normalized. The coefficient formula for these operators
-is `TauCeti.qExpansion_coeff_heckeTCuspLevelOne`.
+is {name}`TauCeti.qExpansion_coeff_heckeTCuspLevelOne`.
 
-The unitary coefficients `λ(n) = (a(n) / a(1)) / n^((k-1)/2)` are independent of the
+The unitary coefficients $`\lambda(n) = \frac{a(n) / a(1)}{n^{(k-1)/2}}` are independent of the
 choice of generator of the line. In this normalization the weight drops out of the Hecke
-product formula. In particular, `CuspForm.isHeckeEigensequence_unitaryHeckeCoeff` gives
+product formula. In particular, {forward}`CuspForm.isHeckeEigensequence_unitaryHeckeCoeff` gives
 coprime multiplicativity and the recurrence with second Euler coefficient one via
-`TauCeti.IsHeckeEigensequence.apply_mul_of_coprime` and
-`TauCeti.IsHeckeEigensequence.apply_prime_pow_add_two`.
+{name}`TauCeti.IsHeckeEigensequence.apply_mul_of_coprime` and
+{name}`TauCeti.IsHeckeEigensequence.apply_prime_pow_add_two`.
 
-At level one the nebentypus is trivial, so `HeckeRing.GL2.Newform.conj_eq_self_of_χ_eq_one`
+At level one the nebentypus is trivial, so {name}`HeckeRing.GL2.Newform.conj_eq_self_of_χ_eq_one`
 gives reality of the normalized coefficients. Thus the squares in the Rankin–Selberg
 series can be read as squared absolute values.
 -/
@@ -44,7 +47,7 @@ variable {k : ℤ} (f : CuspForm 𝒮ℒ k)
 variable (h : ∀ p : Nat.Primes, ∃ a : ℂ, heckeTCuspLevelOne k p.val f = a • f)
 
 /-- The unitary Hecke coefficient of a level-one cusp form. We use the positive
-real power of each positive index. At zero, or if `a(1) = 0`, the value is zero. -/
+real power of each positive index. At zero, or if $`a(1) = 0`, the value is zero. -/
 def unitaryHeckeCoeff (n : ℕ) : ℂ :=
   (qExpansion 1 f).coeff n / (qExpansion 1 f).coeff 1 /
     ((n : ℝ) ^ (((k - 1 : ℤ) : ℝ) / 2) : ℝ)
@@ -93,7 +96,7 @@ theorem conj_unitaryHeckeCoeff (n : ℕ) : conj (f.unitaryHeckeCoeff n) = f.unit
     g.conj_eq_self_of_χ_eq_one (Subsingleton.elim _ _)]
 
 include h in
-/-- **The unitary Hecke product formula.** Each common divisor contributes with
+/-- *The unitary Hecke product formula.* Each common divisor contributes with
 coefficient one. The identity extends to zero indices by cuspidality. -/
 theorem unitaryHeckeCoeff_mul_eq_sum_divisors_gcd (m n : ℕ) :
     f.unitaryHeckeCoeff m * f.unitaryHeckeCoeff n =

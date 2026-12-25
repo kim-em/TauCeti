@@ -7,30 +7,41 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Basic
 public import Mathlib.RingTheory.DedekindDomain.Different
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse different of the finite Weil idele
 
-Let `σ` be an automorphism of a number field `E` and let `α` be the finite Weil idele that inverts
-`x` at the primes containing `β` (`TauCeti.GlobalNumberFields.finiteWeilIdele`). Suppose that
-`δ * x` generates the absolute different `𝔇`, that `x` is associated to `σ x`, that `β` and `σ β`
-are coprime, and that every prime containing `x` contains `β` or `σ β`. Then
-`(-1/δ) α σ(α) Ô = 𝔇⁻¹ Ô`, that is, the fractional ideal of `-δ⁻¹ α σ(α)` is the trace dual of
-`𝓞 E` (`RingEquiv.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_map`). Without the
-support hypothesis this fails: for `β = 1` no prime is selected and `α = 1`.
+Let $`\sigma` be an automorphism of a number field $`E` and let $`\alpha` be the finite Weil idele
+that inverts $`x` at the primes containing $`\beta`
+({name}`TauCeti.GlobalNumberFields.finiteWeilIdele`). Suppose that $`\delta \cdot x` generates the
+absolute different $`\mathfrak{D}`, that $`x` is associated to $`\sigma x`, that $`\beta` and
+$`\sigma \beta` are coprime, and that every prime containing $`x` contains $`\beta` or
+$`\sigma \beta`. Then $`(-1/\delta) \alpha \sigma(\alpha) \hat{O} = \mathfrak{D}^{-1} \hat{O}`, that
+is, the fractional ideal of $`-\delta^{-1} \alpha \sigma(\alpha)` is the trace dual of
+$`\mathcal{O} E` ({forward}`RingEquiv.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_map`).
+Without the support hypothesis this fails: for $`\beta = 1` no prime is selected and $`\alpha = 1`.
 
 For a CM field and complex conjugation this is the inverse-different identity
-`ord_w(j α (conj α)) = -ord_w(𝔇)` with `j = -δ⁻¹` required of the idele in Weil data, the field
-`TauCeti.WeilData.spanSingleton_mul_toFractionalIdeal`
-(`TauCeti.GlobalNumberFields.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_star`). The
-sign does not change the ideal; it is kept so that the statement matches that field.
+$`\operatorname{ord}_w(j(\alpha, \operatorname{conj}(\alpha))) = -\operatorname{ord}_w(\mathfrak{D})`
+with $`j = -\delta^{-1}` required of the idele in Weil data, the field
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data")}`TauCeti.WeilData.spanSingleton_mul_toFractionalIdeal`
+({forward}`TauCeti.GlobalNumberFields.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_star`).
+The sign does not change the ideal; it is kept so that the statement matches that field.
 
-The normalization is that of `New.Parameters.v_weilData_j_mul_alpha_mul_star` in
-`grh/src/New/Derivatives/Field/WeilData.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`
+The normalization is that of
+[New.Parameters.v_weilData_j_mul_alpha_mul_star][WeilData-447] in
+[grh/src/New/Derivatives/Field/WeilData.lean][WeilData] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 Adapted from Tau Ceti PR #48445 by sqrt-of-2.
+
+[WeilData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/WeilData.lean
+[WeilData-447]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/WeilData.lean#L447
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +53,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable {E : Type*} [Field E] [NumberField E] {β x δ : 𝓞 E}
 
-/-- If `δ * x` generates the absolute different, `x` is associated to its image under `σ`, `β`
-and `σ β` are coprime, and every prime containing `x` contains `β` or `σ β`, then `-δ⁻¹` times
-the fractional ideal of the finite Weil idele and its image under `σ` is the inverse different. -/
+/-- If $`\delta \cdot x` generates the absolute different, {lean}`x` is associated to its image
+under {lean}`σ`, {lean}`β` and {lean}`σ β` are coprime, and every prime containing {lean}`x`
+contains {lean}`β` or {lean}`σ β`, then $`-\delta^{-1}` times the fractional ideal of the finite
+Weil idele and its image under {lean}`σ` is the inverse different. -/
 theorem _root_.RingEquiv.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_map
     (σ : E ≃+* E) (hx : x ≠ 0) (hβ : IsCoprime β (RingOfIntegers.mapRingEquiv σ β))
     (hassoc : Associated x (RingOfIntegers.mapRingEquiv σ x))
@@ -74,10 +86,10 @@ theorem _root_.RingEquiv.spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul
   rw [hI, hsign, FractionalIdeal.spanSingleton_inv, ← map_mul,
     ← mul_inv, ← FractionalIdeal.spanSingleton_inv, hD', inv_inv]
 
-/-- If `δ * x` generates the absolute different of a CM field, `x` is associated to its
-conjugate, `β` is coprime to its conjugate, and every prime containing `x` contains `β` or its
-conjugate, then `-δ⁻¹` times the fractional ideal of the finite Weil idele and its conjugate is
-the inverse different. -/
+/-- If $`\delta \cdot x` generates the absolute different of a CM field, {lean}`x` is associated to
+its conjugate, {lean}`β` is coprime to its conjugate, and every prime containing {lean}`x` contains
+{lean}`β` or its conjugate, then $`-\delta^{-1}` times the fractional ideal of the finite Weil idele
+and its conjugate is the inverse different. -/
 theorem spanSingleton_mul_toFractionalIdeal_finiteWeilIdele_mul_star [IsCMField E]
     (hx : x ≠ 0) (hβ : IsCoprime β (ringOfIntegersComplexConj E β))
     (hassoc : Associated x (ringOfIntegersComplexConj E x))

@@ -9,37 +9,41 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Reciprocity
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.CosetSplitting
 public import TauCeti.Algebra.Module.ZLattice.SignedDiscriminant
 import TauCeti.NumberTheory.Modular.ConjugateTranslation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed formula for lattice Gauss sums
 
-For an even full lattice `L` of rank `2k`, an odd positive integer `a`, and a positive multiple
-`c` of the level prime to `a`, the Gauss sum is
+For an even full lattice $`L` of rank $`2k`, an odd positive integer $`a`, and a positive multiple
+$`c` of the level prime to $`a`, the Gauss sum is
 
-`G_L(a, c) = c^k √|L^∨/L| i^k ((-1)^k |L^∨/L| / a)`.
+$`G_L(a, c) = c^k \sqrt{|L^\vee/L|}\, i^k \left((-1)^k |L^\vee/L| / a\right)`.
 
-The symbol on the right is the Jacobi symbol. The factor `√|L^∨/L|` is the covolume, not the
-determinant. Combining lattice reciprocity with the evaluation of the dual sum at the odd
-modulus `a` gives this formula without evaluating any Gauss sum at an even modulus directly.
+The symbol on the right is the Jacobi symbol. The factor $`\sqrt{|L^\vee/L|}` is the covolume, not
+the determinant. Combining lattice reciprocity with the evaluation of the dual sum at the odd
+modulus $`a` gives this formula without evaluating any Gauss sum at an even modulus directly.
 
-The normalized scalar `(-i)^k c^(-k) (covol L)^(-1) G_L(a, c)` is consequently just the Jacobi
-symbol. This evaluates the scalar in the theta transformation law for matrices whose first
-column is nonnegative (the Gauss-sum normalization needs `c > 0`, and for `c = 0` the matrix is a
-power of `T`) and whose upper-left entry is odd. No character at the level, or reduction
-of arbitrary matrices to this case, is asserted here.
+The normalized scalar $`(-i)^k c^{-k} (\operatorname{covol} L)^{-1} G_L(a, c)` is consequently just
+the Jacobi symbol. This evaluates the scalar in the theta transformation law for matrices whose
+first column is nonnegative (the Gauss-sum normalization needs $`c > 0`, and for $`c = 0` the matrix
+is a power of $`T`) and whose upper-left entry is odd. No character at the level, or reduction of
+arbitrary matrices to this case, is asserted here.
 
-The sum depends only on `a` modulo `c`. At `c = level L`, comparing an odd `a ≡ 1` with `1`
-therefore shows `(D_L / a) = 1` for the signed discriminant `D_L = signedDiscr L =
-(-1)^k |L^∨/L|`. The unit-kernel criterion `TauCeti.conductor_kroneckerChar_dvd_iff` then proves
-that the conductor of the Kronecker character of `D_L` divides `level L`
-(`ZLattice.IsEven.conductor_kroneckerChar_signedDiscr_dvd_level`). No divisibility between the
-level and `|D_L|` is assumed. This is the arithmetic descent needed to put the theta
+The sum depends only on $`a` modulo $`c`. At $`c = \operatorname{level}(L)`, comparing an odd
+$`a \equiv 1` with $`1` therefore shows $`(D_L / a) = 1` for the signed discriminant
+$`D_L` = {forward}`ZLattice.IsEven.signedDiscr` $`L = (-1)^k |L^\vee/L|`. The unit-kernel criterion
+{name}`TauCeti.conductor_kroneckerChar_dvd_iff` then proves that the conductor of the Kronecker
+character of $`D_L` divides $`\operatorname{level}(L)`
+({forward}`ZLattice.IsEven.conductor_kroneckerChar_signedDiscr_dvd_level`). No divisibility between
+the level and $`|D_L|` is assumed. This is the arithmetic descent needed to put the theta
 transformation character at the lattice's level.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer (2013), Chapter 3.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer (2013), Chapter 3.
 -/
 
 public section
@@ -54,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 include hL
 
-/-- The closed formula for `G_L(a, c)` when `a` is odd, `c` is a positive multiple of the level,
-and `a` and `c` are coprime. The discriminant is written as `|L^∨/L|`. -/
+/-- The closed formula for $`G_L(a, c)` when {lean}`a` is odd, {lean}`c` is a positive multiple of
+the level, and {lean}`a` and {lean}`c` are coprime. The discriminant is written as $`|L^\vee/L|`. -/
 theorem gaussSum_eq_sqrt_card_mul_jacobiSym (hk : finrank ℝ E = 2 * k) {a c : ℕ}
     [NeZero c] (ha : Odd a) (hN : level L ∣ c) (hac : a.Coprime c) :
     gaussSum L hL a c = (c : ℂ) ^ k * (√(Nat.card (DiscriminantGroup L) : ℝ) : ℂ) *
@@ -78,7 +82,7 @@ theorem gaussSum_eq_sqrt_card_mul_jacobiSym (hk : finrank ℝ E = 2 * k) {a c : 
 variable [MeasurableSpace E] [BorelSpace E]
 
 /-- The normalized Gauss scalar in the theta transformation law is the Jacobi symbol of the
-signed discriminant, for odd positive `a` prime to the positive level-multiple `c`. -/
+signed discriminant, for odd positive {lean}`a` prime to the positive level-multiple {lean}`c`. -/
 theorem normalized_gaussSum_eq_jacobiSym (hk : finrank ℝ E = 2 * k) {a c : ℕ}
     [NeZero c] (ha : Odd a) (hN : level L ∣ c) (hac : a.Coprime c) :
     (-I) ^ k * ((c : ℂ) ^ k)⁻¹ * (covolume L : ℂ)⁻¹ * gaussSum L hL a c =
@@ -92,7 +96,7 @@ theorem normalized_gaussSum_eq_jacobiSym (hk : finrank ℝ E = 2 * k) {a c : ℕ
   linear_combination (jacobiSym ((-1) ^ k * Nat.card (DiscriminantGroup L)) a : ℂ) * hI
 
 /-- The evaluated theta transformation law when the first column is nonnegative and the upper-left
-entry is odd. The Jacobi symbol here has denominator `a`, not the matrix's lower-right entry;
+entry is odd. The Jacobi symbol here has denominator {lean}`a`, not the matrix's lower-right entry;
 passing to a character at the level is a separate arithmetic assertion. -/
 theorem thetaSeries_slash_eq_jacobiSym_smul (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ))
     {a c : ℕ} (ha : A 0 0 = a) (hc : A 1 0 = c) (haodd : Odd a)
@@ -119,8 +123,8 @@ theorem thetaSeries_slash_eq_jacobiSym_smul (hk : finrank ℝ E = 2 * k) (A : SL
     hL.normalized_gaussSum_eq_jacobiSym hk haodd hN hac.natCoprime]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The Jacobi symbol of the signed discriminant is `1` on odd natural numbers
-congruent to `1` modulo the level. No separate coprimality assumption is needed. -/
+/-- The Jacobi symbol of the signed discriminant is $`1` on odd natural numbers
+congruent to $`1` modulo the level. No separate coprimality assumption is needed. -/
 theorem jacobiSym_signedDiscr_eq_one (hk : finrank ℝ E = 2 * k) {a : ℕ}
     (ha : Odd a) (hmod : a ≡ 1 [MOD level L]) :
     jacobiSym (signedDiscr L) a = 1 := by
@@ -145,9 +149,9 @@ theorem jacobiSym_signedDiscr_eq_one (hk : finrank ℝ E = 2 * k) {a : ℕ}
   exact_mod_cast (mul_left_cancel₀ hne (hsum.trans (mul_one _).symm))
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The discriminant-character conductor divides the lattice level.** The character
-is initially defined modulo `|D_L|`; its primitive character can consequently be
-induced to `level L`. The coefficient ring need only distinguish `1` and `-1`. -/
+/-- *The discriminant-character conductor divides the lattice level.* The character
+is initially defined modulo $`|D_L|`; its primitive character can consequently be
+induced to {lean}`level L`. The coefficient ring need only distinguish $`1` and $`-1`. -/
 theorem conductor_kroneckerChar_signedDiscr_dvd_level (R : Type*) [CommRing R]
     [NeZero (2 : R)] (hE : Even (finrank ℝ E)) :
     (TauCeti.kroneckerChar R (signedDiscr L) (hL.signedDiscr_modEq_zero_or_one hE)

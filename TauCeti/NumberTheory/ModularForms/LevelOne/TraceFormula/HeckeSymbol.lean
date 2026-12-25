@@ -17,10 +17,10 @@ set_option doc.verso true
 # Solutions of the period relation act as Hecke operators
 
 Let $`\mathcal{M}_n` be the projective determinant-$`n` matrix module and
-$`\mathcal{R}_n = R[\mathcal{M}_n]`. An element `ξ = ∑ c_M M` of $`\mathcal{R}_n` sends a binary
-form $`P` of even degree $`w` to the level-one modular symbol
+$`\mathcal{R}_n = R[\mathcal{M}_n]`. An element $`\xi = \sum c_M M` of $`\mathcal{R}_n` sends a
+binary form $`P` of even degree $`w` to the level-one modular symbol
 
-`∑ c_M {∞, 0} ⊗ (P ∣ adj M) ∈ 𝕄_w(SL(2, ℤ); R)`
+$`\sum c_M \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M)) \in \mathbb{M}_w(\operatorname{SL}(2, \mathbb{Z}); R)`
 
 ({forward}`TauCeti.TraceFormulaMatrixModule.symbolAction`), where $`P \mid \operatorname{adj}(M)` is
 the adjugate substitution. Through the duality {name}`TauCeti.binaryFormDual` between binary forms
@@ -32,52 +32,63 @@ Popa and Zagier's Proposition 2 says that every solution $`\xi` of the period re
 $`(1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n` acts on period
 polynomials as the classical Hecke operator $`T_n`. On modular symbols this is the identity
 
-`∑ c_M {∞, 0} ⊗ (P ∣ adj M) = ∑_{(a b; 0 d) ∈ ℳₙ^∞} {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`
+$`\sum c_M \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M)) = \sum_{\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right) \in \mathcal{M}_n^{\infty}} \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)`
 
 ({forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.symbolAction_eq`). Its right-hand side
-{forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol` is `∑ {a∞, a0} ⊗ (P ∣ adj a)`, the
-sum of the translates of `{∞, 0} ⊗ P` by the upper-triangular representatives `a = (a b; 0 d)` of
-`Γ \ ℳₙ`; for $`n > 0` these are the matrices with `ad = n`, $`a > 0` and $`0 \le b < d`. For
-$`n > 0` this is the classical Hecke operator $`T_n` applied to `{∞, 0} ⊗ P`, which runs over all
-determinant-$`n` double cosets `Γ diag(a, d) Γ` with $`a \mid d`. Identifying it with the sum of the
-double-coset operators `TauCeti.ModularSymbols.heckeSymbol` over these cosets is not proved here;
-for non-squarefree $`n` this sum has more terms than the single double coset `Γ diag(1, n) Γ` of
-`TauCeti.ModularSymbols.heckeTSymbol`.
+{forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol` is
+$`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))`, the sum of the translates of
+$`\{\infty, 0\} \otimes P` by the upper-triangular representatives
+$`a = \left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)` of
+$`\Gamma \backslash \mathcal{M}_n`; for $`n > 0` these are the matrices with $`ad = n`, $`a > 0` and
+$`0 \le b < d`. For $`n > 0` this is the classical Hecke operator $`T_n` applied to
+$`\{\infty, 0\} \otimes P`, which runs over all determinant-$`n` double cosets
+$`\Gamma \operatorname{diag}(a, d) \Gamma` with $`a \mid d`. Identifying it with the sum of the
+double-coset operators
+{name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Basic")}`TauCeti.ModularSymbols.heckeSymbol`
+over these cosets is not proved here; for non-squarefree $`n` this sum has more terms than the
+single double coset $`\Gamma \operatorname{diag}(1, n) \Gamma` of
+{name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Basic")}`TauCeti.ModularSymbols.heckeTSymbol`.
 
-The proof applies to the relation (A) the linear map `M ↦ {∞, M0} ⊗ (P ∣ adj M)`. Left
-multiplication by $`g \in \operatorname{SL}(2, \mathbb{Z})` replaces its value by
-`{g⁻¹∞, M0} ⊗ (P ∣ adj M)`. For $`g = T` nothing changes, so the map kills
-$`(1 - T)\cdot\mathcal{R}_n`; for $`g = S` the value drops by `{∞, 0} ⊗ (P ∣ adj M)`, so the map
-sends $`(1 - S)\cdot\xi` to the action of $`\xi`. It sends $`T_n^{\infty}` to the right-hand side
-above and kills $`T_n^{\infty}\cdot S`, since `(a S)0 = a∞ = ∞` for upper-triangular $`a`.
+The proof applies to the relation (A) the linear map
+$`M \mapsto \{\infty, M0\} \otimes (P \mid \operatorname{adj}(M))`. Left multiplication by
+$`g \in \operatorname{SL}(2, \mathbb{Z})` replaces its value by
+$`\{g^{-1}\infty, M0\} \otimes (P \mid \operatorname{adj}(M))`. For $`g = T` nothing changes, so the
+map kills $`(1 - T)\cdot\mathcal{R}_n`; for $`g = S` the value drops by
+$`\{\infty, 0\} \otimes (P \mid \operatorname{adj}(M))`, so the map sends $`(1 - S)\cdot\xi` to the
+action of $`\xi`. It sends $`T_n^{\infty}` to the right-hand side above and kills
+$`T_n^{\infty}\cdot S`, since $`(a S)0 = a\infty = \infty` for upper-triangular $`a`.
 
-The period map of a level-one cusp form $`f` is a functional on `𝕄_w(SL(2, ℤ); ℂ)`, and the binary
-form attached to its restriction to the symbols `{∞, 0} ⊗ P` is the period polynomial $`r_f`. So
+The period map of a level-one cusp form $`f` is a functional on
+$`\mathbb{M}_w(\operatorname{SL}(2, \mathbb{Z}); \mathbb{C})`, and the binary form attached to its
+restriction to the symbols $`\{\infty, 0\} \otimes P` is the period polynomial $`r_f`. So
 {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_binaryFormDual` expresses the
-action of $`\xi` on $`r_f` through the periods of $`f` on the symbols `∑ {a∞, a0} ⊗ (P ∣ adj a)`.
-The substitution $`z \mapsto a z` turns these into the periods of the slashes $`f \mid[k] a` on
-`{∞, 0}`, whose sum is the classical Hecke transform `Tₙ f = TauCeti.heckeTCuspLevelOne k n f`.
-Hence $`r_f \mid \xi = r_{T_n f}` for every $`n \ge 1`
+action of $`\xi` on $`r_f` through the periods of $`f` on the symbols
+$`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))`. The substitution $`z \mapsto a z`
+turns these into the periods of the slashes $`f \mid[k] a` on $`\{\infty, 0\}`, whose sum is the
+classical Hecke transform $`T_n f`, that is, {forward_lean}`TauCeti.heckeTCuspLevelOne k n f`. Hence
+$`r_f \mid \xi = r_{T_n f}` for every $`n \ge 1`
 ({forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_periodPolynomial`).
 
 ## Main definitions
 
-* `TauCeti.TraceFormulaMatrixModule.symbolAction hw`: the action
-  `ξ ↦ (P ↦ ∑ c_M {∞, 0} ⊗ (P ∣ adj M))` of $`\mathcal{R}_n` on level-one modular symbols.
-* `TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol R n w`: the map
-  `P ↦ ∑_{(a b; 0 d) ∈ ℳₙ^∞} {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.symbolAction` applied to a proof hw that $`w` is even:
+  the action
+  $`\xi \mapsto (P \mapsto \sum c_M \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M)))` of
+  $`\mathcal{R}_n` on level-one modular symbols.
+* {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol` for $`R`, $`n` and $`w`: the map
+  $`P \mapsto \sum_{\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right) \in \mathcal{M}_n^{\infty}} \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)`.
 
 ## Main results
 
 * {forward}`TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol_eq_sum_toGL_smul`: for
   $`n \ne 0`,
   {forward (full := TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol)}`upperTriangularSymbol`
-  is `P ↦ ∑ {a∞, a0} ⊗ (P ∣ adj a)`.
+  is $`P \mapsto \sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))`.
 * {forward}`TauCeti.TraceFormulaMatrixModule.periodAction_binaryFormDual`: the substitution action
-  of $`\xi` on the binary form attached to `φ ∘ {∞, 0}` is the binary form attached to
-  $`\varphi \circ \operatorname{symbolAction}(\xi)`.
+  of $`\xi` on the binary form attached to $`\varphi \circ \{\infty, 0\}` is the binary form
+  attached to $`\varphi \circ \operatorname{symbolAction}(\xi)`.
 * {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.symbolAction_eq`: for $`n \ne 0`, a
-  solution of the period relation (A) acts on `{∞, 0}` as
+  solution of the period relation (A) acts on $`\{\infty, 0\}` as
   {forward (full := TauCeti.TraceFormulaMatrixModule.upperTriangularSymbol)}`upperTriangularSymbol`,
   the sum over $`\mathcal{M}_n^{\infty}`.
 * {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_binaryFormDual`: the same
@@ -107,13 +118,13 @@ namespace TauCeti.TraceFormulaMatrixModule
 
 variable {R : Type*} [CommRing R] {n : ℤ} {w : ℕ}
 
-/-! ### The action of $`\mathcal{R}_n` on the Manin symbol `{∞, 0}` -/
+/-! ### The action of $`\mathcal{R}_n` on the Manin symbol $`\{\infty, 0\}` -/
 
-/-- *The action of $`\mathcal{R}_n` on the Manin symbol `{∞, 0}`.* An element `ξ = ∑ c_M M` of
-$`R[\mathcal{M}_n]` sends a binary form $`P` of even degree {lean}`w` to
-`∑ c_M {∞, 0} ⊗ (P ∣ adj M)` in the level-one modular symbols. Under the duality between binary
-forms and functionals it is the transpose of the substitution action
-{name}`TauCeti.TraceFormulaMatrixModule.periodAction`
+/-- *The action of $`\mathcal{R}_n` on the Manin symbol $`\{\infty, 0\}`.* An element
+$`\xi = \sum c_M M` of $`R[\mathcal{M}_n]` sends a binary form $`P` of even degree {lean}`w` to
+$`\sum c_M \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M))` in the level-one modular symbols.
+Under the duality between binary forms and functionals it is the transpose of the substitution
+action {name}`TauCeti.TraceFormulaMatrixModule.periodAction`
 ({forward}`TauCeti.TraceFormulaMatrixModule.periodAction_binaryFormDual`). -/
 noncomputable def symbolAction (hw : Even w) :
     R[TraceFormulaMatrixModule n] →ₗ[R]
@@ -121,7 +132,8 @@ noncomputable def symbolAction (hw : Even w) :
   linearLift (fun A ↦ symbol ⊤ ∞ ((0 : ℚ) : OnePoint ℚ) ∘ₗ binaryFormAdjugateRep R w A.val)
     fun A ↦ by rw [TraceFormulaMatrix.val_neg, binaryFormAdjugateRep_neg_of_even hw]
 
-/-- A basis element $`c \cdot [M]` acts by `P ↦ c • {∞, 0} ⊗ (P ∣ adj M)`. -/
+/-- A basis element $`c \cdot [M]` acts by
+$`P \mapsto c \cdot \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M))`. -/
 @[simp]
 theorem symbolAction_single (hw : Even w) (A : TraceFormulaMatrix n) (c : R) :
     symbolAction hw (single (mk A) c) =
@@ -130,7 +142,7 @@ theorem symbolAction_single (hw : Even w) (A : TraceFormulaMatrix n) (c : R) :
 
 /-- *The action on modular symbols is the transpose of the action on binary forms.* For a functional
 {lean}`φ` on the level-one modular symbols, the substitution action of {lean}`ξ` on the binary form
-attached to `P ↦ φ ({∞, 0} ⊗ P)` is the binary form attached to
+attached to $`P \mapsto \varphi(\{\infty, 0\} \otimes P)` is the binary form attached to
 $`\varphi \circ \operatorname{symbolAction}(\xi)`. For {lean}`φ` the period map of a cusp form $`f`,
 the former binary form is the period polynomial $`r_f`. -/
 theorem periodAction_binaryFormDual (hw : Even w) (ξ : R[TraceFormulaMatrixModule n])
@@ -148,11 +160,16 @@ theorem periodAction_binaryFormDual (hw : Even w) (ξ : R[TraceFormulaMatrixModu
 /-! ### The sum over the upper-triangular representatives -/
 
 variable (R n w) in
-/-- *The sum over the upper-triangular representatives* of `Γ \ ℳₙ`: the map sending a binary form
-$`P` to `∑ {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`, the sum over {lean}`FixedDetMatrices.reps n`. Each
-summand is the translate `{a∞, a0} ⊗ (P ∣ adj a)` of `{∞, 0} ⊗ P` by `a = (a b; 0 d)`. For $`n > 0`
-this is the classical Hecke operator $`T_n`, over all determinant-{lean}`n` double cosets, applied
-to `{∞, 0} ⊗ P`; its identification with `TauCeti.ModularSymbols.heckeSymbol` is not proved here. -/
+/-- *The sum over the upper-triangular representatives* of $`\Gamma \backslash \mathcal{M}_n`: the
+map sending a binary form $`P` to
+$`\sum \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)`,
+the sum over {lean}`FixedDetMatrices.reps n`. Each summand is the translate
+$`\{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))` of $`\{\infty, 0\} \otimes P` by
+$`a = \left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)`. For $`n > 0` this is the
+classical Hecke operator $`T_n`, over all determinant-{lean}`n` double cosets, applied to
+$`\{\infty, 0\} \otimes P`; its identification with
+{name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Basic")}`TauCeti.ModularSymbols.heckeSymbol`
+is not proved here. -/
 noncomputable def upperTriangularSymbol :
     homogeneousSubmodule (Fin 2) R w →ₗ[R] ModularSymbols R ⊤ w :=
   ∑ A : FixedDetMatrices.reps n,
@@ -160,7 +177,8 @@ noncomputable def upperTriangularSymbol :
         A.val.val
 
 /-- The value of {lean}`upperTriangularSymbol R n w` at {lean}`P` is
-`∑ {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`. -/
+$`\sum \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)`.
+-/
 theorem upperTriangularSymbol_apply (P : homogeneousSubmodule (Fin 2) R w) :
     upperTriangularSymbol R n w P =
       ∑ A : FixedDetMatrices.reps n,
@@ -168,10 +186,11 @@ theorem upperTriangularSymbol_apply (P : homogeneousSubmodule (Fin 2) R w) :
           (binaryFormAdjugateRep R w A.val.val P) := by
   simp [upperTriangularSymbol]
 
-/-! ### The auxiliary map `M ↦ {∞, M0} ⊗ (P ∣ adj M)` -/
+/-! ### The auxiliary map $`M \mapsto \{\infty, M0\} \otimes (P \mid \operatorname{adj}(M))` -/
 
-/-- The image of the cusp $`0` under a determinant-{lean}`n` matrix `(a b; c d)` is $`b / d`, or
-$`\infty` when $`d = 0`. -/
+/-- The image of the cusp $`0` under a determinant-{lean}`n` matrix
+$`\left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)` is $`b / d`, or $`\infty` when
+$`d = 0`. -/
 private theorem toGL_smul_zero (hn : n ≠ 0) (A : TraceFormulaMatrix n) :
     toGL hn A • ((0 : ℚ) : OnePoint ℚ) =
       if A.val 1 1 = 0 then ∞ else (((A.val 0 1 : ℚ) / A.val 1 1 : ℚ) : OnePoint ℚ) := by
@@ -179,8 +198,9 @@ private theorem toGL_smul_zero (hn : n ≠ 0) (A : TraceFormulaMatrix n) :
   simp
 
 /-- *The sum over $`\mathcal{M}_n^{\infty}` as a sum of translates.* For $`n \ne 0`,
-{lean}`upperTriangularSymbol R n w` sends $`P` to `∑ {a∞, a0} ⊗ (P ∣ adj a)`, the sum over the
-upper-triangular representatives $`a` of `Γ \ ℳₙ` acting on the cusps through
+{lean}`upperTriangularSymbol R n w` sends $`P` to
+$`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))`, the sum over the upper-triangular
+representatives $`a` of $`\Gamma \backslash \mathcal{M}_n` acting on the cusps through
 {name}`FixedDetMatrices.toGL`. -/
 theorem upperTriangularSymbol_eq_sum_toGL_smul (hn : n ≠ 0) :
     upperTriangularSymbol R n w = ∑ A : FixedDetMatrices.reps n,
@@ -193,12 +213,14 @@ theorem upperTriangularSymbol_eq_sum_toGL_smul (hn : n ≠ 0) :
   rw [toGL_smul_zero, OnePoint.smul_infty_eq_self_iff.2 (by simp [A.property.1])]
   simp only [hd, ↓reduceIte]
 
-/-- The symbol `{∞, M0} ⊗ (P ∣ adj M)` of a representative $`M`, as a linear map in $`P`. -/
+/-- The symbol $`\{\infty, M0\} \otimes (P \mid \operatorname{adj}(M))` of a representative $`M`, as
+a linear map in $`P`. -/
 private noncomputable def cuspSymbol (hn : n ≠ 0) (A : TraceFormulaMatrix n) :
     homogeneousSubmodule (Fin 2) R w →ₗ[R] ModularSymbols R ⊤ w :=
   symbol ⊤ ∞ (toGL hn A • ((0 : ℚ) : OnePoint ℚ)) ∘ₗ binaryFormAdjugateRep R w A.val
 
-/-- The symbol `{∞, M0} ⊗ (P ∣ adj M)` depends only on the class of $`M` modulo sign. -/
+/-- The symbol $`\{\infty, M0\} \otimes (P \mid \operatorname{adj}(M))` depends only on the class of
+$`M` modulo sign. -/
 private theorem cuspSymbol_neg (hn : n ≠ 0) (hw : Even w) (A : TraceFormulaMatrix n) :
     cuspSymbol (R := R) (w := w) hn (-A) = cuspSymbol hn A := by
   rw [cuspSymbol, cuspSymbol, TraceFormulaMatrix.val_neg, binaryFormAdjugateRep_neg_of_even hw,
@@ -206,7 +228,8 @@ private theorem cuspSymbol_neg (hn : n ≠ 0) (hw : Even w) (A : TraceFormulaMat
   simp [neg_div_neg_eq]
 
 /-- *Left multiplication changes the symbol by a symbol from $`g^{-1}\infty` to $`\infty`*:
-`{∞, gM0} ⊗ (P ∣ adj (gM)) = {g⁻¹∞, M0} ⊗ (P ∣ adj M)`. -/
+$`\{\infty, gM0\} \otimes (P \mid \operatorname{adj}(gM)) = \{g^{-1}\infty, M0\} \otimes (P \mid \operatorname{adj}(M))`.
+-/
 private theorem cuspSymbol_smul (hn : n ≠ 0) (g : SL(2, ℤ)) (A : TraceFormulaMatrix n) :
     cuspSymbol (R := R) (w := w) hn (g • A) =
       symbol ⊤ (Matrix.SpecialLinearGroup.mapGL ℚ g⁻¹ • ∞) (toGL hn A • ((0 : ℚ) : OnePoint ℚ)) ∘ₗ
@@ -220,7 +243,8 @@ private theorem cuspSymbol_smul (hn : n ≠ 0) (g : SL(2, ℤ)) (A : TraceFormul
   nth_rw 1 [hinf]
   rw [symbol_mapGL_smul ⊤ (Subgroup.mem_top g), binaryFormRep_binaryFormSLRep]
 
-/-- The linear extension of `M ↦ {∞, M0} ⊗ (P ∣ adj M)` to $`R[\mathcal{M}_n]`. -/
+/-- The linear extension of $`M \mapsto \{\infty, M0\} \otimes (P \mid \operatorname{adj}(M))` to
+$`R[\mathcal{M}_n]`. -/
 private noncomputable def cuspSymbolAction (hn : n ≠ 0) (hw : Even w) :
     R[TraceFormulaMatrixModule n] →ₗ[R]
       homogeneousSubmodule (Fin 2) R w →ₗ[R] ModularSymbols R ⊤ w :=
@@ -244,7 +268,7 @@ private theorem cuspSymbolAction_ofMulAction_T (hn : n ≠ 0) (hw : Even w)
     rw [ofMulAction_single, smul_mk, cuspSymbolAction_single, cuspSymbolAction_single,
       cuspSymbol_smul, map_inv, inv_smul_eq_iff.2 mapGL_T_smul_infty.symm, cuspSymbol]
 
-/-- The auxiliary map sends $`(1 - S)\cdot\xi` to the action of {lean}`ξ` on `{∞, 0}`. -/
+/-- The auxiliary map sends $`(1 - S)\cdot\xi` to the action of {lean}`ξ` on $`\{\infty, 0\}`. -/
 private theorem cuspSymbolAction_sub_ofMulAction_S (hn : n ≠ 0) (hw : Even w)
     (ξ : R[TraceFormulaMatrixModule n]) :
     cuspSymbolAction hn hw ξ -
@@ -272,7 +296,7 @@ private theorem cuspSymbolAction_upperTriangularSum (hn : n ≠ 0) (hw : Even w)
   simp only [hd, ↓reduceIte]
 
 /-- The auxiliary map kills $`T_n^{\infty}\cdot S`: for $`a \in \mathcal{M}_n^{\infty}`
-upper-triangular, `(a S)0 = a∞ = ∞`. -/
+upper-triangular, $`(a S)0 = a\infty = \infty`. -/
 private theorem cuspSymbolAction_ofMulAction_op_S_upperTriangularSum (hn : n ≠ 0)
     (hw : Even w) :
     cuspSymbolAction (w := w) hn hw
@@ -290,13 +314,14 @@ private theorem cuspSymbolAction_ofMulAction_op_S_upperTriangularSum (hn : n ≠
 /-! ### Popa–Zagier's Proposition 2 on modular symbols -/
 
 /-- *Popa–Zagier, Proposition 2, on modular symbols.* For $`n \ne 0`, every solution
-`ξ = ∑ c_M M` of the period relation (A) satisfies
+$`\xi = \sum c_M M` of the period relation (A) satisfies
 
-`∑ c_M {∞, 0} ⊗ (P ∣ adj M) = ∑_{(a b; 0 d)} {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`,
+$`\sum c_M \{\infty, 0\} \otimes (P \mid \operatorname{adj}(M)) = \sum_{\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)} \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)`,
 
 the sum {lean}`upperTriangularSymbol R n w` on the right running over the upper-triangular
-representatives {lean}`FixedDetMatrices.reps n` of `Γ \ ℳₙ`, on which `(a b; 0 d)` sends $`\infty`
-to $`\infty` and $`0` to $`b/d`. -/
+representatives {lean}`FixedDetMatrices.reps n` of $`\Gamma \backslash \mathcal{M}_n`, on which
+$`\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)` sends $`\infty` to $`\infty`
+and $`0` to $`b/d`. -/
 theorem PeriodRelation.symbolAction_eq (hn : n ≠ 0) (hw : Even w)
     {ξ : R[TraceFormulaMatrixModule n]} (h : PeriodRelation R n ξ) :
     symbolAction hw ξ = upperTriangularSymbol R n w := by
@@ -310,10 +335,13 @@ theorem PeriodRelation.symbolAction_eq (hn : n ≠ 0) (hw : Even w)
 
 /-- *Popa–Zagier, Proposition 2.* Let $`n \ne 0`, let {lean}`ξ` be a solution of the period relation
 (A), and let {lean}`φ` be a functional on the level-one modular symbols. The substitution action of
-{lean}`ξ` on the binary form attached to `P ↦ φ ({∞, 0} ⊗ P)` is the binary form attached to
-{lean}`φ ∘ upperTriangularSymbol R n w`, that is, to `P ↦ φ (∑ {∞, b/d} ⊗ (P ∣ adj (a b; 0 d)))`,
-the sum over the upper-triangular representatives `(a b; 0 d)` of `Γ \ ℳₙ`. For {lean}`φ` the period
-map of a level-one cusp form $`f`, the former binary form is the period polynomial $`r_f`. -/
+{lean}`ξ` on the binary form attached to $`P \mapsto \varphi(\{\infty, 0\} \otimes P)` is the binary
+form attached to {lean}`φ ∘ upperTriangularSymbol R n w`, that is, to
+$`P \mapsto \varphi\left(\sum \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)\right)\right)`,
+the sum over the upper-triangular representatives
+$`\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)` of
+$`\Gamma \backslash \mathcal{M}_n`. For {lean}`φ` the period map of a level-one cusp form $`f`, the
+former binary form is the period polynomial $`r_f`. -/
 theorem PeriodRelation.periodAction_binaryFormDual (hn : n ≠ 0) (hw : Even w)
     {ξ : R[TraceFormulaMatrixModule n]} (h : PeriodRelation R n ξ)
     (φ : ModularSymbols R ⊤ w →ₗ[R] R) :
@@ -323,12 +351,13 @@ theorem PeriodRelation.periodAction_binaryFormDual (hn : n ≠ 0) (hw : Even w)
 
 /-! ### Popa–Zagier's Proposition 2 on period polynomials of cusp forms -/
 
-/-- *The periods of $`T_n f` on `{∞, 0}`.* For a level-one cusp form {lean}`f` of weight $`w + 2`,
-the period of $`T_n f` on `{∞, 0} ⊗ P` is the period of {lean}`f` on `∑ {a∞, a0} ⊗ (P ∣ adj a)`, the
-sum over the upper-triangular representatives $`a` of `Γ \ ℳₙ`: the substitution $`z \mapsto a z` in
-each summand of `∫₀^{i∞} (Tₙ f)(z) P(z, 1) dz`. Here {lean}`F` and {lean}`G` are {lean}`f` and
-$`T_n f` viewed as cusp forms for the image of {lean}`⊤ : Subgroup SL(2, ℤ)`, the group of the
-period map. -/
+/-- *The periods of $`T_n f` on $`\{\infty, 0\}`.* For a level-one cusp form {lean}`f` of weight
+$`w + 2`, the period of $`T_n f` on $`\{\infty, 0\} \otimes P` is the period of {lean}`f` on
+$`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))`, the sum over the upper-triangular
+representatives $`a` of $`\Gamma \backslash \mathcal{M}_n`: the substitution $`z \mapsto a z` in
+each summand of $`\int_0^{i\infty} (T_n f)(z) P(z, 1)\, dz`. Here {lean}`F` and {lean}`G` are
+{lean}`f` and $`T_n f` viewed as cusp forms for the image of {lean}`⊤ : Subgroup SL(2, ℤ)`, the
+group of the period map. -/
 private theorem periodMap_symbol_heckeTCuspLevelOne {k : ℤ} (hk : k = w + 2) (n : ℕ) [NeZero n]
     (f : CuspForm 𝒮ℒ k) {F G : CuspForm ((⊤ : Subgroup SL(2, ℤ)).map (mapGL ℝ)) k}
     (hF : ⇑F = ⇑f) (hG : ⇑G = ⇑(heckeTCuspLevelOne k n f))
@@ -364,8 +393,8 @@ transform:
 
 $`r_f \mid \xi = r_{T_n f}`,
 
-with `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n` the classical Hecke operator, the sum
-over all of `SL(2, ℤ) \ ℳₙ`. -/
+with $`T_n`, that is, {lean}`TauCeti.heckeTCuspLevelOne (w + 2) n`, the classical Hecke operator,
+the sum over all of $`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`. -/
 theorem PeriodRelation.periodAction_periodPolynomial {k : ℤ} (hk : k = w + 2) (hw : Even w)
     (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)
     (f : CuspForm 𝒮ℒ k) :

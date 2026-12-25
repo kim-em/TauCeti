@@ -11,54 +11,62 @@ import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel functions of level three
 
-Modulo `ℤ²` and sign, the vectors `r ∈ (⅓ ℤ)² \ ℤ²` are represented by `(0, 1/3)`, `(1/3, 0)`,
-`(1/3, 1/3)` and `(1/3, 2/3)`, one for each point of the projective line over `𝔽₃`. This file
-expresses the four Siegel functions `g_r` attached to them as quotients of values of Mathlib's
-Dedekind eta function `η = ModularForm.eta`, with exact constants:
-`g_{(0, 1/3)}(τ) = √3 i η(3τ) / η(τ)` and, for every integer `k`,
-`g_{(1/3, k/3)}(τ) = -e^{-π i k / 4} η((τ + k)/3) / η(τ)`.
-The first comes from the factorization `(1 - x)(1 - ζ₃ x)(1 - ζ₃² x) = 1 - x³`, the second from
-sorting the factors of `∏_{m ≥ 1} (1 - tᵐ)` by the residue of `m` modulo `3`, with
-`t = e^{2π i (τ + k)/3}`.
+Modulo $`\mathbb{Z}^2` and sign, the vectors
+$`r \in (\tfrac{1}{3} \mathbb{Z})^2 \setminus \mathbb{Z}^2` are represented by $`(0, 1/3)`,
+$`(1/3, 0)`, $`(1/3, 1/3)` and $`(1/3, 2/3)`, one for each point of the projective line over
+$`\mathbb{F}_3`. This file expresses the four Siegel functions $`g_r` attached to them as quotients
+of values of Mathlib's Dedekind eta function {forward_lean}`η = ModularForm.eta`, with exact
+constants: $`g_{(0, 1/3)}(\tau) = \sqrt{3} i \eta(3\tau) / \eta(\tau)` and, for every integer $`k`,
+$`g_{(1/3, k/3)}(\tau) = -e^{-\pi i k / 4} \eta((\tau + k)/3) / \eta(\tau)`. The first comes from
+the factorization $`(1 - x)(1 - \zeta_3 x)(1 - \zeta_3^2 x) = 1 - x^3`, the second from sorting the
+factors of $`\prod_{m \ge 1} (1 - t^m)` by the residue of $`m` modulo $`3`, with
+$`t = e^{2\pi i (\tau + k)/3}`.
 
-The transformation of `η` under `S : τ ↦ -1/τ`, compared at `τ` and at `3τ`, then gives
-`g_{(0, 1/3)}(-1/τ) = -i g_{(1/3, 0)}(τ)` and `g_{(1/3, 0)}(-1/τ) = i g_{(0, 1/3)}(τ)`. Writing
-`S T S` as `T⁻¹ S T⁻¹`, these and the translations `τ ↦ τ + 1` give the transformation of the other
-two functions under `S`, again with exact roots of unity:
-`g_{(1/3, 1/3)}(-1/τ) = e^{π i / 6} g_{(1/3, 2/3)}(τ)`. Under `τ ↦ τ + 1` the function
-`g_{(0, 1/3)}` is multiplied by `e^{π i / 6}`, while `g_{(1/3, 0)}`, `g_{(1/3, 1/3)}` and
-`g_{(1/3, 2/3)}` are permuted cyclically up to roots of unity. All these roots of unity are twelfth
-roots of unity, so `SL₂(ℤ)` permutes the twelfth powers of the four functions: the monic quartic
-with these roots is invariant under `SL₂(ℤ)`. The quartic is the input for computing the
-conjugates of the value of `g_{(0, 1/3)}¹²` at a CM point, products of which are estimated in
-`TauCeti.NumberTheory.ModularForms.SiegelFunction.ClassNumberOne`. In the product of the four
-functions the roots of unity cancel exactly, so the product itself is invariant under `SL₂(ℤ)`;
-this pins down the multiplier of the Siegel functions on `Γ(3)`.
+The transformation of $`\eta` under $`S : \tau \mapsto -1/\tau`, compared at $`\tau` and at
+$`3\tau`, then gives $`g_{(0, 1/3)}(-1/\tau) = -i g_{(1/3, 0)}(\tau)` and
+$`g_{(1/3, 0)}(-1/\tau) = i g_{(0, 1/3)}(\tau)`. Writing $`S T S` as $`T^{-1} S T^{-1}`, these and
+the translations $`\tau \mapsto \tau + 1` give the transformation of the other two functions under
+$`S`, again with exact roots of unity:
+$`g_{(1/3, 1/3)}(-1/\tau) = e^{\pi i / 6} g_{(1/3, 2/3)}(\tau)`. Under $`\tau \mapsto \tau + 1` the
+function $`g_{(0, 1/3)}` is multiplied by $`e^{\pi i / 6}`, while $`g_{(1/3, 0)}`, $`g_{(1/3, 1/3)}`
+and $`g_{(1/3, 2/3)}` are permuted cyclically up to roots of unity. All these roots of unity are
+twelfth roots of unity, so $`\operatorname{SL}_2(\mathbb{Z})` permutes the twelfth powers of the
+four functions: the monic quartic with these roots is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`. The quartic is the input for computing the conjugates of the
+value of $`g_{(0, 1/3)}^{12}` at a CM point, products of which are estimated in
+{module -checked}`TauCeti.NumberTheory.ModularForms.SiegelFunction.ClassNumberOne`. In the product
+of the four functions the roots of unity cancel exactly, so the product itself is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`; this pins down the multiplier of the Siegel functions on
+$`\Gamma(3)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.siegelFunction_zero_third_eq_eta`,
-  `TauCeti.ModularForm.siegelFunction_third_eq_eta`,
-  `TauCeti.ModularForm.siegelFunction_third_zero_eq_eta`: the level-three Siegel functions as eta
-  quotients.
-* `TauCeti.ModularForm.siegelFunction_zero_third_apply_add_one` and its three companions: the
-  transformation under `τ ↦ τ + 1`.
-* `TauCeti.ModularForm.siegelFunction_zero_third_apply_neg_one_div` and its three companions: the
-  transformation under `τ ↦ -1/τ`.
-* `TauCeti.ModularForm.prod_X_sub_C_siegelFunction_third_pow_twelve_smul`: the quartic whose roots
-  are the twelfth powers of the four functions is invariant under `SL₂(ℤ)`.
-* `siegelFunction_zero_third_mul_third_zero_mul_third_third_mul_third_two_thirds_smul`:
-  the product of the four functions is invariant under `SL₂(ℤ)`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_third_eq_eta`,
+  {forward}`TauCeti.ModularForm.siegelFunction_third_eq_eta`,
+  {forward}`TauCeti.ModularForm.siegelFunction_third_zero_eq_eta`: the level-three Siegel functions
+  as eta quotients.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_third_apply_add_one` and its three companions:
+  the transformation under $`\tau \mapsto \tau + 1`.
+* {forward}`TauCeti.ModularForm.siegelFunction_zero_third_apply_neg_one_div` and its three
+  companions: the transformation under $`\tau \mapsto -1/\tau`.
+* {forward}`TauCeti.ModularForm.prod_X_sub_C_siegelFunction_third_pow_twelve_smul`: the quartic
+  whose roots are the twelfth powers of the four functions is invariant under
+  $`\operatorname{SL}_2(\mathbb{Z})`.
+* {forward (full := TauCeti.ModularForm.siegelFunction_zero_third_mul_third_zero_mul_third_third_mul_third_two_thirds_smul)}`siegelFunction_zero_third_mul_third_zero_mul_third_third_mul_third_two_thirds_smul`:
+  the product of the four functions is invariant under $`\operatorname{SL}_2(\mathbb{Z})`.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244,
-  Chapter 2, §1 (Siegel functions and their transformation under `SL₂(ℤ)`).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 5 (the
+* D. S. Kubert, S. Lang, _Modular Units_, Grundlehren der mathematischen Wissenschaften 244, Chapter
+  2, §1 (Siegel functions and their transformation under $`\operatorname{SL}_2(\mathbb{Z})`).
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 5 (the
   level-three Siegel functions in the class number one problem).
 -/
 
@@ -72,7 +80,7 @@ namespace TauCeti.ModularForm
 
 /-! ### Eta quotients -/
 
-/-- `g_{(0, 1/3)}(τ) = √3 i η(3τ) / η(τ)` on the upper half-plane. -/
+/-- $`g_{(0, 1/3)}(\tau) = \sqrt{3} i \eta(3\tau) / \eta(\tau)` on the upper half-plane. -/
 theorem siegelFunction_zero_third_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 3] τ = √3 * I * (η (3 * τ) / η τ) := by
   have hη : η τ ≠ 0 := _root_.ModularForm.eta_ne_zero hτ
@@ -122,8 +130,8 @@ theorem siegelFunction_zero_third_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
       ∏' n : ℕ, (1 - (cexp (2 * π * I * τ) ^ 3) ^ (n + 1))) *
       ((1 / 4 : ℂ) * h3 - ((√3 : ℂ) ^ 2 / 4) * I_sq)
 
-/-- `g_{(1/3, k/3)}(τ) = -e^{-π i k / 4} η((τ + k)/3) / η(τ)` on the upper half-plane, for every
-integer `k`. -/
+/-- $`g_{(1/3, k/3)}(\tau) = -e^{-\pi i k / 4} \eta((\tau + k)/3) / \eta(\tau)` on the upper
+half-plane, for every integer {lean}`k`. -/
 theorem siegelFunction_third_eq_eta (k : ℤ) {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, k / 3] τ = -cexp (-(π * I * k / 4)) * (η ((τ + k) / 3) / η τ) := by
   have hη : η τ ≠ 0 := _root_.ModularForm.eta_ne_zero hτ
@@ -164,33 +172,33 @@ theorem siegelFunction_third_eq_eta (k : ℤ) {τ : ℂ} (hτ : 0 < τ.im) :
       cexp (π * I * ((k / 3 : ℝ) : ℂ) * (((1 / 3 : ℝ) : ℂ) - 1)) *
         cexp (2 * π * I * τ / 24))) * hθ - (∏' n : ℕ, (1 - t ^ (n + 1))) * he
 
-/-- `g_{(1/3, 0)}(τ) = -η(τ/3) / η(τ)` on the upper half-plane. -/
+/-- $`g_{(1/3, 0)}(\tau) = -\eta(\tau/3) / \eta(\tau)` on the upper half-plane. -/
 theorem siegelFunction_third_zero_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, 0] τ = -(η (τ / 3) / η τ) := by
   simpa using siegelFunction_third_eq_eta 0 hτ
 
-/-! ### The translation `τ ↦ τ + 1` -/
+/-! ### The translation $`\tau \mapsto \tau + 1` -/
 
-/-- `g_{(0, 1/3)}(τ + 1) = e^{π i / 6} g_{(0, 1/3)}(τ)`. -/
+/-- $`g_{(0, 1/3)}(\tau + 1) = e^{\pi i / 6} g_{(0, 1/3)}(\tau)`. -/
 theorem siegelFunction_zero_third_apply_add_one (τ : ℂ) :
     siegelFunction ![0, 1 / 3] (τ + 1) = cexp (π * I / 6) * siegelFunction ![0, 1 / 3] τ := by
   rw [siegelFunction_apply_add_one]
   simp
 
-/-- `g_{(1/3, 0)}(τ + 1) = e^{π i / 6} g_{(1/3, 1/3)}(τ)`. -/
+/-- $`g_{(1/3, 0)}(\tau + 1) = e^{\pi i / 6} g_{(1/3, 1/3)}(\tau)`. -/
 theorem siegelFunction_third_zero_apply_add_one (τ : ℂ) :
     siegelFunction ![1 / 3, 0] (τ + 1) = cexp (π * I / 6) * siegelFunction ![1 / 3, 1 / 3] τ := by
   rw [siegelFunction_apply_add_one]
   simp
 
-/-- `g_{(1/3, 1/3)}(τ + 1) = e^{π i / 6} g_{(1/3, 2/3)}(τ)`. -/
+/-- $`g_{(1/3, 1/3)}(\tau + 1) = e^{\pi i / 6} g_{(1/3, 2/3)}(\tau)`. -/
 theorem siegelFunction_third_third_apply_add_one (τ : ℂ) :
     siegelFunction ![1 / 3, 1 / 3] (τ + 1) =
       cexp (π * I / 6) * siegelFunction ![1 / 3, 2 / 3] τ := by
   rw [siegelFunction_apply_add_one]
   norm_num
 
-/-- `g_{(1/3, 2/3)}(τ + 1) = -i g_{(1/3, 0)}(τ)` on the upper half-plane. -/
+/-- $`g_{(1/3, 2/3)}(\tau + 1) = -i g_{(1/3, 0)}(\tau)` on the upper half-plane. -/
 theorem siegelFunction_third_two_thirds_apply_add_one {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, 2 / 3] (τ + 1) = -I * siegelFunction ![1 / 3, 0] τ := by
   -- `(1/3, 2/3) T = (1/3, 1)`, the translate of `(1/3, 0)` by `(0, 1)`.
@@ -209,9 +217,9 @@ theorem siegelFunction_third_two_thirds_apply_add_one {τ : ℂ} (hτ : 0 < τ.i
   rw [h]
   linear_combination (-siegelFunction ![1 / 3, 0] τ) * he
 
-/-! ### The transformation `τ ↦ -1/τ` -/
+/-! ### The transformation $`\tau \mapsto -1/\tau` -/
 
-/-- `g_{(0, 1/3)}(-1/τ) = -i g_{(1/3, 0)}(τ)` on the upper half-plane. -/
+/-- $`g_{(0, 1/3)}(-1/\tau) = -i g_{(1/3, 0)}(\tau)` on the upper half-plane. -/
 theorem siegelFunction_zero_third_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![0, 1 / 3] (-1 / τ) = -I * siegelFunction ![1 / 3, 0] τ := by
   have hτ₀ : τ ≠ 0 := UpperHalfPlane.ne_zero ⟨τ, hτ⟩
@@ -232,7 +240,7 @@ theorem siegelFunction_zero_third_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im)
   field_simp
   linear_combination √3 * h + (C * B) * hs
 
-/-- `g_{(1/3, 0)}(-1/τ) = i g_{(0, 1/3)}(τ)` on the upper half-plane. -/
+/-- $`g_{(1/3, 0)}(-1/\tau) = i g_{(0, 1/3)}(\tau)` on the upper half-plane. -/
 theorem siegelFunction_third_zero_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, 0] (-1 / τ) = I * siegelFunction ![0, 1 / 3] τ := by
   have him : 0 < (-1 / τ).im := im_neg_one_div_pos hτ
@@ -245,7 +253,7 @@ theorem siegelFunction_third_zero_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im)
     mul_div_assoc', neg_div', div_eq_div_iff hη' hη]
   linear_combination (-1 : ℂ) * h - (√3 * η (3 * τ) * η (-1 / τ)) * I_sq
 
-/-- `g_{(1/3, 1/3)}(-1/τ) = e^{π i / 6} g_{(1/3, 2/3)}(τ)` on the upper half-plane. -/
+/-- $`g_{(1/3, 1/3)}(-1/\tau) = e^{\pi i / 6} g_{(1/3, 2/3)}(\tau)` on the upper half-plane. -/
 theorem siegelFunction_third_third_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, 1 / 3] (-1 / τ) =
       cexp (π * I / 6) * siegelFunction ![1 / 3, 2 / 3] τ := by
@@ -285,7 +293,7 @@ theorem siegelFunction_third_third_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im
   linear_combination (-cexp (π * I / 6)) * ha + cexp (π * I / 6) * hb - I * hc -
     siegelFunction ![1 / 3, 2 / 3] τ * hI - I * hd
 
-/-- `g_{(1/3, 2/3)}(-1/τ) = e^{-π i / 6} g_{(1/3, 1/3)}(τ)` on the upper half-plane. -/
+/-- $`g_{(1/3, 2/3)}(-1/\tau) = e^{-\pi i / 6} g_{(1/3, 1/3)}(\tau)` on the upper half-plane. -/
 theorem siegelFunction_third_two_thirds_apply_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     siegelFunction ![1 / 3, 2 / 3] (-1 / τ) =
       cexp (-(π * I / 6)) * siegelFunction ![1 / 3, 1 / 3] τ := by
@@ -295,14 +303,14 @@ theorem siegelFunction_third_two_thirds_apply_neg_one_div {τ : ℂ} (hτ : 0 < 
   rw [show -1 / (-1 / τ) = τ by field_simp] at h
   rw [h, ← mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul]
 
-/-! ### The action of `SL₂(ℤ)` on the twelfth powers -/
+/-! ### The action of $`\operatorname{SL}_2(\mathbb{Z})` on the twelfth powers -/
 
-/-- The factor `-i` in `siegelFunction_third_two_thirds_apply_add_one` and
-`siegelFunction_zero_third_apply_neg_one_div` is a twelfth root of unity. -/
+/-- The factor $`-i` in {name}`siegelFunction_third_two_thirds_apply_add_one` and
+{name}`siegelFunction_zero_third_apply_neg_one_div` is a twelfth root of unity. -/
 private theorem neg_I_pow_twelve : (-I) ^ 12 = 1 := by norm_num
 
 /-- The quartic with roots the twelfth powers of the level-three Siegel functions is fixed by
-`S`. -/
+$`S`. -/
 private theorem prod_X_sub_C_siegelFunction_third_pow_twelve_S_smul (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 3] ↑(ModularGroup.S • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 3, 0] ↑(ModularGroup.S • τ) ^ 12)) *
@@ -325,7 +333,7 @@ private theorem prod_X_sub_C_siegelFunction_third_pow_twelve_S_smul (τ : ℍ) :
   ring
 
 /-- The quartic with roots the twelfth powers of the level-three Siegel functions is fixed by
-`T`. -/
+$`T`. -/
 private theorem prod_X_sub_C_siegelFunction_third_pow_twelve_T_smul (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 3] ↑(ModularGroup.T • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 3, 0] ↑(ModularGroup.T • τ) ^ 12)) *
@@ -343,10 +351,11 @@ private theorem prod_X_sub_C_siegelFunction_third_pow_twelve_T_smul (τ : ℍ) :
   simp only [one_mul]
   ring
 
-/-- **`SL₂(ℤ)` permutes the twelfth powers of the level-three Siegel functions**: for every
-`γ ∈ SL₂(ℤ)` and `τ` in the upper half-plane, the monic quartic whose roots are the twelfth powers
-of `g_{(0, 1/3)}`, `g_{(1/3, 0)}`, `g_{(1/3, 1/3)}` and `g_{(1/3, 2/3)}` takes the same value at
-`γ τ` as at `τ`. -/
+/-- *$`\operatorname{SL}_2(\mathbb{Z})` permutes the twelfth powers of the level-three Siegel
+functions*: for every $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` and {lean}`τ` in the upper
+half-plane, the monic quartic whose roots are the twelfth powers of $`g_{(0, 1/3)}`,
+$`g_{(1/3, 0)}`, $`g_{(1/3, 1/3)}` and $`g_{(1/3, 2/3)}` takes the same value at $`\gamma \tau` as
+at {lean}`τ`. -/
 theorem prod_X_sub_C_siegelFunction_third_pow_twelve_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     (X - C (siegelFunction ![0, 1 / 3] ↑(γ • τ) ^ 12)) *
         (X - C (siegelFunction ![1 / 3, 0] ↑(γ • τ) ^ 12)) *
@@ -368,10 +377,11 @@ theorem prod_X_sub_C_siegelFunction_third_pow_twelve_smul (γ : SL(2, ℤ)) (τ 
 
 /-! ### The product of the four functions -/
 
-/-- **`SL₂(ℤ)` fixes the product of the level-three Siegel functions**: for every `γ ∈ SL₂(ℤ)`,
-the product `g_{(0, 1/3)} g_{(1/3, 0)} g_{(1/3, 1/3)} g_{(1/3, 2/3)}` takes the same value at
-`γ τ` as at `τ`. The roots of unity in the transformations under `S` and `T` cancel exactly in
-the product, so no power needs to be taken. -/
+/-- *$`\operatorname{SL}_2(\mathbb{Z})` fixes the product of the level-three Siegel functions*: for
+every $`\gamma \in \operatorname{SL}_2(\mathbb{Z})`, the product
+$`g_{(0, 1/3)} g_{(1/3, 0)} g_{(1/3, 1/3)} g_{(1/3, 2/3)}` takes the same value at $`\gamma \tau` as
+at {lean}`τ`. The roots of unity in the transformations under $`S` and $`T` cancel exactly in the
+product, so no power needs to be taken. -/
 theorem siegelFunction_zero_third_mul_third_zero_mul_third_third_mul_third_two_thirds_smul
     (γ : SL(2, ℤ)) (τ : ℍ) :
     siegelFunction ![0, 1 / 3] ↑(γ • τ) * siegelFunction ![1 / 3, 0] ↑(γ • τ) *

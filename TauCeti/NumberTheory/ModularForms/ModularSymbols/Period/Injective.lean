@@ -9,19 +9,23 @@ public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map
 import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Transformation
 import Mathlib.NumberTheory.ModularForms.NormTrace
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the period map
 
-For a finite-index subgroup `Γ ≤ SL(2, ℤ)`, the periods of a cusp form of weight `k = w + 2`
-determine the form. This holds for the period map with coefficients in any commutative ring
-`R` equipped with an algebra map to `ℂ`, in particular for the integral modular symbols.
+For a finite-index subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the periods of a cusp
+form of weight $`k = w + 2` determine the form. This holds for the period map with coefficients in
+any commutative ring $`R` equipped with an algebra map to $`\mathbb{C}`, in particular for the
+integral modular symbols.
 
 If the period functional vanishes, all monomial periods vanish, including those of each
 translate of the form. The transformation law of the Eichler integral then identifies its
-weight-`-w` slash at every cusp with the Eichler integral of the translated cusp form. Thus it
+weight-$`-w` slash at every cusp with the Eichler integral of the translated cusp form. Thus it
 vanishes at every cusp and is a modular form of nonpositive weight. Mathlib's negative-weight
-vanishing and weight-zero constancy force it to vanish. Differentiating `w + 1` times recovers
+vanishing and weight-zero constancy force it to vanish. Differentiating $`w + 1` times recovers
 the original cusp form.
 
 Together with Hecke equivariance, injectivity allows relations among integral operators on
@@ -29,16 +33,18 @@ modular symbols to be transferred to operators on cusp forms.
 
 ## Main results
 
-* `TauCeti.ModularSymbols.periodMap_injective`: the period map is injective for `k = w + 2`.
+* {forward}`TauCeti.ModularSymbols.periodMap_injective`: the period map is injective for
+  $`k = w + 2`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, Math. Z. **67** (1957), 267–298.
-* The AINTLIB `LeanModularForms` project, `ModularSymbols/EichlerInjective.lean`
-  (`periodMap'_injective_eichler`), for the Eichler-integral route to injectivity. No code is
-  transcribed; the proof uses the Eichler-integral and period APIs already in Tau Ceti.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* M. Eichler, _Eine Verallgemeinerung der Abelschen Integrale_, Math. Z. *67* (1957), 267–298.
+* The AINTLIB LeanModularForms project, the file EichlerInjective.lean in its ModularSymbols
+  directory (its Eichler injectivity theorem for the period map), for the Eichler-integral route to
+  injectivity. No code is transcribed; the proof uses the Eichler-integral and period APIs already
+  in Tau Ceti.
 -/
 
 public noncomputable section
@@ -142,9 +148,10 @@ private lemma eichlerIntegral_eq_zero (hk : k = w + 2)
   · rw [← hE, ModularForm.isZero_of_neg_weight (by omega) E]
     exact FunLike.coe_zero
 
-/-- **Periods determine a cusp form.** For a finite-index subgroup of `SL(2, ℤ)` and weight
-`k = w + 2 ≥ 2`, the period map into the dual of the modular symbols over `R` is injective.
-In particular this applies to the integral modular symbols (`R = ℤ`). -/
+/-- *Periods determine a cusp form.* For a finite-index subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` and weight $`k = w + 2 \ge 2`, the period map into the dual of
+the modular symbols over {lean}`R` is injective. In particular this applies to the integral modular
+symbols ($`R = \mathbb{Z}`). -/
 theorem periodMap_injective (hk : k = w + 2) :
     Function.Injective (periodMap R Γ hk) := by
   apply LinearMap.ker_eq_bot.mp

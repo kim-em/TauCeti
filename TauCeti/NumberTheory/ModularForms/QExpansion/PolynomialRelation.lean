@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Polynomial.Bivariate.Evaluation
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
 
+set_option doc.verso true
+
 /-!
 # Polynomial relations between Laurent expansions at the cusp
 

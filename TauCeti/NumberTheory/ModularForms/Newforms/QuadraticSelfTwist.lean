@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus
 import TauCeti.NumberTheory.ModularForms.Twist.LevelOne
 
+set_option doc.verso true
+
 /-!
 # Quadratic self-twists of newforms
 
@@ -18,21 +20,21 @@ A nonprincipal quadratic Dirichlet character is a self-twist when the good prime
 coefficients are unchanged by twisting. The condition survives enlarging its modulus and
 is equivalent to equality with the primitive twist as a function on the upper half-plane.
 A character whose primitive twist fixes the newform has square one, since twisting multiplies the
-nebentypus by its square (`HeckeRing.GL2.Newform.sq_eq_one_of_coe_primitiveTwist_eq`).
+nebentypus by its square ({forward}`HeckeRing.GL2.Newform.sq_eq_one_of_coe_primitiveTwist_eq`).
 By multiplicativity and the prime-power recurrence, the coefficient condition at the primes
 extends to every index coprime to the level and the modulus.
 
 No newform of level one has a quadratic self-twist. The self-twist descends to the primitive
-character `ψ` of the witness, a primitive twist being unchanged by raising the modulus. The twist
-of `f` by `1 - ψ` then vanishes, and at the cusp `0` this forces `a₁(f) = 0`
-(`CuspForm.qExpansion_coeff_one_eq_zero_of_isPrimitive_of_mul_coeff_eq`), which a newform does
+character $`\psi` of the witness, a primitive twist being unchanged by raising the modulus. The
+twist of $`f` by $`1 - \psi` then vanishes, and at the cusp $`0` this forces $`a_1(f) = 0`
+({name}`CuspForm.qExpansion_coeff_one_eq_zero_of_isPrimitive_of_mul_coeff_eq`), which a newform does
 not satisfy.
 
 ## References
 
 * J. Newton, J. A. Thorne, [*Symmetric power functoriality for holomorphic modular forms,
   II*](https://pmihes.centre-mersenne.org/item/10.1007/s10240-021-00126-4.pdf), p. 2, footnote 1.
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), 221–243, §3.
 -/
 
@@ -82,8 +84,9 @@ theorem changeLevel [NeZero L] (hML : M ∣ L) (hψ : f.IsQuadraticSelfTwist ψ)
     rw [DirichletCharacter.changeLevel_natCast_of_coprime hML ψ hpL]
     exact hψ.coeff_mul_eq p hp hpNM
 
-/-- **The self-twist condition at every good index.** If `ψ` is a quadratic self-twist of `f`,
-then `aₙ(f) ψ(n) = aₙ(f)` for every `n` coprime to `N M`, not only for the primes. -/
+/-- *The self-twist condition at every good index.* If {lean}`ψ` is a quadratic self-twist of
+{lean}`f`, then $`a_n(f) \psi(n) = a_n(f)` for every {lean}`n` coprime to {lean}`N * M`, not only
+for the primes. -/
 theorem coeff_mul_eq_of_coprime (hψ : f.IsQuadraticSelfTwist ψ) {n : ℕ}
     (hn : n.Coprime (N * M)) :
     (qExpansion 1 f.toCuspForm).coeff n * ψ n = (qExpansion 1 f.toCuspForm).coeff n := by
@@ -176,8 +179,8 @@ theorem isQuadraticSelfTwist_iff_coe_primitiveTwist_eq [NeZero M]
   rw [he, mul_comm] at hq
   exact hq.symm
 
-/-- **Self-twists are quadratic.** If the primitive twist of `f` by `ψ` is `f`, then `ψ² = 1`:
-twisting by `ψ` multiplies the nebentypus by `ψ²`. -/
+/-- *Self-twists are quadratic.* If the primitive twist of {lean}`f` by {lean}`ψ` is {lean}`f`, then
+$`\psi^2 = 1`: twisting by {lean}`ψ` multiplies the nebentypus by $`\psi^2`. -/
 theorem sq_eq_one_of_coe_primitiveTwist_eq [NeZero M]
     (h : ⇑(f.primitiveTwist ψ).toCuspForm = ⇑f.toCuspForm) : ψ ^ 2 = 1 := by
   set P := f.primitiveTwistLevel ψ
@@ -210,7 +213,7 @@ theorem hasQuadraticSelfTwist_iff_exists_coe_primitiveTwist_eq (f : Newform N k)
     let : NeZero M := ⟨hM.ne'⟩
     exact ((isQuadraticSelfTwist_iff_coe_primitiveTwist_eq hψ hψ₂).2 h).hasQuadraticSelfTwist hM
 
-/-- **A newform of level one has no quadratic self-twist.** -/
+/-- *A newform of level one has no quadratic self-twist.* -/
 theorem not_hasQuadraticSelfTwist {k : ℤ} (f : Newform 1 k) : ¬f.HasQuadraticSelfTwist := by
   -- a witness `ψ` descends to its primitive character, which is again a quadratic self-twist
   -- since raising the modulus does not change the primitive twist; then `a₁(f) = 0`

@@ -24,17 +24,19 @@ even $`w` and $`n > 0` over a field of characteristic zero, the trace is
 
 $`\sigma_{w+1}(n) - \sum_{ad=n} \min(a,d)^{w+1} - \sum_{t^2\le4n} H(4n-t^2) P_{w+2}(t,n)`.
 
-Here Popa–Zagier's $`P_{w+2}(t,n)` is {forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`, the degree-$`w` second-kind Dickson
-polynomial evaluated at $`t`. The convention $`H(0) = -1/12` absorbs the repeated-root contribution.
-For $`w > 0`, the trace on $`W_w` equals the ambient trace on $`V_w` by Popa–Zagier's trace
-reduction; passing to cusp forms uses the Hecke-equivariant Eichler–Shimura comparison and
-subtraction of the Eisenstein eigenvalue $`\sigma_{w+1}(n)`, followed by division by two.
+Here Popa–Zagier's $`P_{w+2}(t,n)` is {forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`, the
+degree-$`w` second-kind Dickson polynomial evaluated at $`t`. The convention $`H(0) = -1/12` absorbs
+the repeated-root contribution. For $`w > 0`, the trace on $`W_w` equals the ambient trace on $`V_w`
+by Popa–Zagier's trace reduction; passing to cusp forms uses the Hecke-equivariant Eichler–Shimura
+comparison and subtraction of the Eisenstein eigenvalue $`\sigma_{w+1}(n)`, followed by division by
+two.
 
-The inputs are the fixed-trace assembly in {module}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Trace` and the elliptic,
-hyperbolic and repeated-root fibre evaluations. Pairing the fibres of traces $`t` and $`-t`
-removes the sign asymmetry of the explicit representative. Split hyperbolic traces correspond
-to unordered positive factorizations $`n = ad`; the Dickson root formula changes their
-contribution into $`d^{w+1} - a^{w+1}`.
+The inputs are the fixed-trace assembly in
+{module}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Trace` and the
+elliptic, hyperbolic and repeated-root fibre evaluations. Pairing the fibres of traces $`t` and
+$`-t` removes the sign asymmetry of the explicit representative. Split hyperbolic traces correspond
+to unordered positive factorizations $`n = ad`; the Dickson root formula changes their contribution
+into $`d^{w+1} - a^{w+1}`.
 
 ## Main results
 
@@ -313,8 +315,9 @@ theorem trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNu
 /-- *The class-number trace formula on period polynomials.* For positive even degree {lean}`w`,
 Popa–Zagier's explicit Hecke element has trace $`\sigma_{w+1}(n)` minus the divisor-minimum sum and
 the Hurwitz-class-number sum, whose weight $`P_{w+2}(t,n)` in Popa–Zagier's indexing is
-{forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`. The discriminant-zero terms use $`H(0) = -1/12`. This is the trace
-on the full space $`W_w`, before the Eichler–Shimura transfer to cusp forms. -/
+{forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`. The discriminant-zero terms use
+$`H(0) = -1/12`. This is the trace on the full space $`W_w`, before the Eichler–Shimura transfer to
+cusp forms. -/
 theorem trace_periodActionRestrict_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber
     {K : Type*} [Field K] [CharZero K] (n : ℕ) (hn : 0 < n)
     (w : ℕ) (hw : Even w) (hw₀ : w ≠ 0) :

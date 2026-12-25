@@ -9,53 +9,67 @@ public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Gamma1
 import TauCeti.LinearAlgebra.Eigenspace.Separation
 import TauCeti.NumberTheory.HeckeRing.GL2.Sigma0.Action
 import TauCeti.NumberTheory.ModularForms.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The involution at infinity and the signs of modular symbols
 
-The matrix `ι = !![-1, 0; 0, 1]` has determinant `-1` and square `1`. It acts on the cusps by
-`x ↦ -x`, fixing `0` and `∞`, and it lies in the monoid `Σ₀(N)` of
-`TauCeti.NumberTheory.HeckeRing.GL2.Sigma0.Basic` (`HeckeRing.GL2.Sigma0.iota`). So when
-`Σ₀(N)` acts on the right on the coefficients `V` through `act`, every additive map `φ : Δ₀ → V` has
-the slash `(φ ∣ ι)(D) = φ(ι D) ∣ ι`, and `φ ∣ ι ∣ ι = φ`.
+The matrix {forward_lean}`ι = !![-1, 0; 0, 1]` has determinant $`-1` and square $`1`. It acts on the
+cusps by $`x \mapsto -x`, fixing $`0` and $`\infty`, and it lies in the monoid $`\Sigma_0(N)` of
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Sigma0.Basic` ({name}`HeckeRing.GL2.Sigma0.iota`). So
+when $`\Sigma_0(N)` acts on the right on the coefficients $`V` through $`\operatorname{act}`, every
+additive map $`\varphi : \Delta_0 \to V` has the slash
+$`(\varphi \mid \iota)(D) = \varphi(\iota D) \mid \iota`, and
+$`\varphi \mid \iota \mid \iota = \varphi`.
 
-Conjugation by `ι` negates the off-diagonal entries of a matrix
-(`Matrix.SpecialLinearGroup.conjJ` on `SL(2, ℤ)`). Let `Γ ≤ Γ₀(N)` be stable under it, as `Γ₀(N)`
-and `Γ₁(N)` are, and let `act` extend the representation `ρ` of `Γ`
-(`TauCeti.ModularSymbol.IsSlashExtension`). Then `ι γ = γ' ι` with `γ' = conjJ γ ∈ Γ`, so the slash
-by `ι` maps a modular symbol `φ ∈ Symb_Γ(V)`, which is fixed by the slash of `Γ`, to a modular
-symbol: this is the **involution at infinity** `φ ↦ φ ∣ ι` of `Symb_Γ(V)`. Since `ι ∉ SL(2, ℤ)`, it
-is not one of the trivial slashes by `Γ`.
+Conjugation by $`\iota` negates the off-diagonal entries of a matrix
+({name}`Matrix.SpecialLinearGroup.conjJ` on $`\operatorname{SL}(2, \mathbb{Z})`). Let
+$`\Gamma \le \Gamma_0(N)` be stable under it, as $`\Gamma_0(N)` and $`\Gamma_1(N)` are, and let
+$`\operatorname{act}` extend the representation $`\rho` of $`\Gamma`
+({name}`TauCeti.ModularSymbol.IsSlashExtension`). Then $`\iota \gamma = \gamma' \iota` with
+$`\gamma' = \operatorname{conjJ}(\gamma) \in \Gamma`, so the slash by $`\iota` maps a modular symbol
+$`\varphi \in \operatorname{Symb}_\Gamma(V)`, which is fixed by the slash of $`\Gamma`, to a modular
+symbol: this is the *involution at infinity* $`\varphi \mapsto \varphi \mid \iota` of
+$`\operatorname{Symb}_\Gamma(V)`. Since $`\iota \notin \operatorname{SL}(2, \mathbb{Z})`, it is not
+one of the trivial slashes by $`\Gamma`.
 
-At level `Γ₀(N)` the involution commutes with the Hecke operators `T_p` and `U_q`: `ι` commutes
-with `!![p, 0; 0, 1]`, and `!![1, b; 0, q] ι` lies in the right coset of `Γ₀(N)` of
-`ι !![1, -b; 0, q]`, so conjugation by `ι` permutes the terms of `U_q` modulo `Γ₀(N)`.
+At level $`\Gamma_0(N)` the involution commutes with the Hecke operators $`T_p` and $`U_q`: $`\iota`
+commutes with {forward_lean}`!![p, 0; 0, 1]`, and {forward_lean}`!![1, b; 0, q] ι` lies in the right
+coset of $`\Gamma_0(N)` of $`\iota \begin{pmatrix} 1 & -b \\ 0 & q \end{pmatrix}`, so conjugation by
+$`\iota` permutes the terms of $`U_q` modulo $`\Gamma_0(N)`.
 
-If `2` is a unit in `R`, the module of modular symbols is the direct sum of the `±1`-eigenspaces
-`Symb_Γ(V)^±` of `ι`, through `φ = (φ + φ ∣ ι) / 2 + (φ - φ ∣ ι) / 2`, and the Hecke operators
-preserve each sign (`Module.End.mapsTo_genEigenspace_of_comm`). Over an arbitrary ring, the sum of
-the two eigenspaces contains `2 φ` for every `φ`
-(`TauCeti.two_smul_mem_eigenspace_one_sup_eigenspace_neg_one`), but it need not be everything.
+If $`2` is a unit in $`R`, the module of modular symbols is the direct sum of the
+$`\pm1`-eigenspaces $`\operatorname{Symb}_\Gamma(V)^\pm` of $`\iota`, through
+$`\varphi = (\varphi + \varphi \mid \iota) / 2 + (\varphi - \varphi \mid \iota) / 2`, and the Hecke
+operators preserve each sign ({name}`Module.End.mapsTo_genEigenspace_of_comm`). Over an arbitrary
+ring, the sum of the two eigenspaces contains $`2 \varphi` for every $`\varphi`
+({name}`TauCeti.two_smul_mem_eigenspace_one_sup_eigenspace_neg_one`), but it need not be everything.
 
 ## Main results
 
-* `TauCeti.ModularSymbol.slash_iota_slash_iota`: `φ ∣ ι ∣ ι = φ`.
-* `TauCeti.ModularSymbol.slash_iota_mem_symb`: for `Γ ≤ Γ₀(N)` stable under `conjJ`, the slash by
-  `ι` preserves `Symb_Γ(V)`.
-* `TauCeti.ModularSymbol.iotaSymb`: the involution at infinity of `Symb_Γ(V)`, involutive by
-  `TauCeti.ModularSymbol.iotaSymb_involutive`.
-* `TauCeti.ModularSymbol.heckeU_slash_iota`, `TauCeti.ModularSymbol.heckeT_slash_iota`: on
-  `Symb_{Γ₀(N)}(V)`, `U_q` and `T_p` commute with `ι`, and
-  `TauCeti.ModularSymbol.commute_iotaSymb_heckeUSymb`,
-  `TauCeti.ModularSymbol.commute_iotaSymb_heckeTSymb`: the same for the endomorphisms of the
-  modular symbols.
-* `TauCeti.ModularSymbol.isCompl_eigenspace_iotaSymb`: if `2` is a unit, `Symb_Γ(V)` is the direct
-  sum of its plus and minus parts.
+* {forward}`TauCeti.ModularSymbol.slash_iota_slash_iota`:
+  $`\varphi \mid \iota \mid \iota = \varphi`.
+* {forward}`TauCeti.ModularSymbol.slash_iota_mem_symb`: for $`\Gamma \le \Gamma_0(N)` stable under
+  {name (full := Matrix.SpecialLinearGroup.conjJ)}`conjJ`, the slash by $`\iota` preserves
+  $`\operatorname{Symb}_\Gamma(V)`.
+* {forward}`TauCeti.ModularSymbol.iotaSymb`: the involution at infinity of
+  $`\operatorname{Symb}_\Gamma(V)`, involutive by
+  {forward}`TauCeti.ModularSymbol.iotaSymb_involutive`.
+* {forward}`TauCeti.ModularSymbol.heckeU_slash_iota`,
+  {forward}`TauCeti.ModularSymbol.heckeT_slash_iota`: on $`\operatorname{Symb}_{\Gamma_0(N)}(V)`,
+  $`U_q` and $`T_p` commute with $`\iota`, and
+  {forward}`TauCeti.ModularSymbol.commute_iotaSymb_heckeUSymb`,
+  {forward}`TauCeti.ModularSymbol.commute_iotaSymb_heckeTSymb`: the same for the endomorphisms of
+  the modular symbols.
+* {forward}`TauCeti.ModularSymbol.isCompl_eigenspace_iotaSymb`: if $`2` is a unit,
+  $`\operatorname{Symb}_\Gamma(V)` is the direct sum of its plus and minus parts.
 
 ## References
 
-* R. Pollack and G. Stevens, *Overconvergent modular symbols and `p`-adic `L`-functions*,
-  Ann. Sci. Éc. Norm. Supér. (4) **44** (2011), 1–42, §2.1.
+* R. Pollack and G. Stevens, _Overconvergent modular symbols and $`p`-adic $`L`-functions_,
+  Ann. Sci. Éc. Norm. Supér. (4) *44* (2011), 1–42, §2.1.
 -/
 
 public section
@@ -72,15 +86,15 @@ section CommSemiring
 variable {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V] {N : ℕ}
   {act : Representation R (Sigma0 N)ᵐᵒᵖ V}
 
-/-! ### The slash by `ι` -/
+/-! ### The slash by $`\iota` -/
 
-/-- **`φ ∣ ι ∣ ι = φ`**, since `ι² = 1`. -/
+/-- *$`\varphi \mid \iota \mid \iota = \varphi`*, since $`\iota^2 = 1`. -/
 @[simp]
 theorem slash_iota_slash_iota (φ : degreeZero ℤ →+ V) :
     slash act (Sigma0.iota N) (slash act (Sigma0.iota N) φ) = φ := by
   rw [slash_slash, Sigma0.iota_mul_iota, slash_one, LinearMap.id_apply]
 
-/-- The slash by `ι` is an involution of the additive maps `Δ₀ →+ V`. -/
+/-- The slash by $`\iota` is an involution of the additive maps from $`\Delta_0` to $`V`. -/
 theorem slash_iota_involutive : Function.Involutive (slash act (Sigma0.iota N)) :=
   slash_iota_slash_iota
 
@@ -88,9 +102,10 @@ theorem slash_iota_involutive : Function.Involutive (slash act (Sigma0.iota N)) 
 
 variable {Γ : Subgroup SL(2, ℤ)} {ρ : Representation R Γ V}
 
-/-- **The slash by `ι` preserves the modular symbols** of a subgroup `Γ ≤ Γ₀(N)` stable under
-conjugation by `ι` (`Matrix.SpecialLinearGroup.conjJ`), when `act` extends the representation of
-`Γ`: `ι γ = γ' ι` with `γ' = conjJ γ ∈ Γ`, and `γ'` fixes `φ`. -/
+/-- *The slash by $`\iota` preserves the modular symbols* of a subgroup $`\Gamma \le \Gamma_0(N)`
+stable under conjugation by $`\iota` ({name}`Matrix.SpecialLinearGroup.conjJ`), when {lean}`act`
+extends the representation of {lean}`Γ`: $`\iota \gamma = \gamma' \iota` with
+$`\gamma' = \operatorname{conjJ}(\gamma) \in \Gamma`, and $`\gamma'` fixes {lean}`φ`. -/
 theorem slash_iota_mem_symb (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 N)
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) {φ : degreeZero ℤ →+ V} (hφ : φ ∈ symb ρ) :
     slash act (Sigma0.iota N) φ ∈ symb ρ :=
@@ -98,16 +113,18 @@ theorem slash_iota_mem_symb (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma
     simpa only [slashRep_op] using Sigma0.apply_iota_apply_eq (A := slashRep act) hΓι
       (fun _ ↦ slashRep_gamma0ToSigma0_eq_self hact hφ) γ.property
 
-/-- **The involution at infinity** `φ ↦ φ ∣ ι` of the modular symbols `Symb_Γ(V)`, for a subgroup
-`Γ ≤ Γ₀(N)` stable under conjugation by `ι` and a right action `act` of `Σ₀(N)` extending the
-representation of `Γ` (`slash_iota_mem_symb`). It is involutive (`iotaSymb_involutive`); its `±1`
-eigenspaces are the plus and minus parts of `Symb_Γ(V)`. For `Γ₀(N)` and `Γ₁(N)` the stability
-hypothesis `hΓι` is `TauCeti.conjJ_mem_Gamma0` and `TauCeti.conjJ_mem_Gamma1`. -/
+/-- *The involution at infinity* $`\varphi \mapsto \varphi \mid \iota` of the modular symbols
+$`\operatorname{Symb}_\Gamma(V)`, for a subgroup $`\Gamma \le \Gamma_0(N)` stable under conjugation
+by $`\iota` and a right action {lean}`act` of $`\Sigma_0(N)` extending the representation of
+{lean}`Γ` ({name}`slash_iota_mem_symb`). It is involutive ({forward}`iotaSymb_involutive`); its
+$`\pm1` eigenspaces are the plus and minus parts of $`\operatorname{Symb}_\Gamma(V)`. For
+$`\Gamma_0(N)` and $`\Gamma_1(N)` the stability hypothesis {lean}`hΓι` is
+{name}`TauCeti.conjJ_mem_Gamma0` and {name}`TauCeti.conjJ_mem_Gamma1`. -/
 noncomputable def iotaSymb (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 N)
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) : Module.End R (symb ρ) :=
   (slash act (Sigma0.iota N)).restrict fun _ ↦ slash_iota_mem_symb hact hΓ hΓι
 
-/-- The modular symbol `iotaSymb hact hΓ hΓι φ` is `φ ∣ ι`. -/
+/-- The modular symbol {lean}`iotaSymb hact hΓ hΓι φ` is $`\varphi \mid \iota`. -/
 @[simp]
 theorem coe_iotaSymb_apply (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 N)
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) (φ : symb ρ) :
@@ -125,14 +142,16 @@ theorem iotaSymb_mul_self (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) : iotaSymb hact hΓ hΓι * iotaSymb hact hΓ hΓι = 1 :=
   LinearMap.ext <| iotaSymb_involutive hact hΓ hΓι
 
-/-! ### Commutation with the Hecke operators at level `Γ₀(N)` -/
+/-! ### Commutation with the Hecke operators at level $`\Gamma_0(N)` -/
 
 variable {ρ : Representation R (Gamma0 N) V}
 
-/-- **`U_q` commutes with `ι` on the modular symbols of level `Γ₀(N)`**:
-`(φ ∣ ι) ∣ U_q = (φ ∣ U_q) ∣ ι`. The terms `φ ∣ !![1, b; 0, q] ∣ ι` and
-`φ ∣ ι ∣ !![1, -b; 0, q]` agree, since the two matrices `!![1, b; 0, q] ι` and
-`ι !![1, -b; 0, q]` lie in the same right coset of `Γ₀(N)`. -/
+/-- *$`U_q` commutes with $`\iota` on the modular symbols of level $`\Gamma_0(N)`*:
+$`(\varphi \mid \iota) \mid U_q = (\varphi \mid U_q) \mid \iota`. The terms
+$`\varphi \mid \begin{pmatrix} 1 & b \\ 0 & q \end{pmatrix} \mid \iota` and
+$`\varphi \mid \iota \mid \begin{pmatrix} 1 & -b \\ 0 & q \end{pmatrix}` agree, since the two
+matrices {forward_lean}`!![1, b; 0, q] ι` and $`\iota \begin{pmatrix} 1 & -b \\ 0 & q \end{pmatrix}`
+lie in the same right coset of $`\Gamma_0(N)`. -/
 theorem heckeU_slash_iota (hact : IsSlashExtension act ρ) (q : ℕ) {φ : degreeZero ℤ →+ V}
     (hφ : φ ∈ symb ρ) :
     heckeU act q (slash act (Sigma0.iota N) φ) = slash act (Sigma0.iota N) (heckeU act q φ) := by
@@ -147,9 +166,9 @@ theorem heckeU_slash_iota (hact : IsSlashExtension act ρ) (q : ℕ) {φ : degre
   rw [Equiv.neg_apply, slash_slash _ (Sigma0.upperTri N q (-b)), hγ, ← slash_slash,
     slash_gamma0ToSigma0_eq_self hact hφ γ.property, slash_slash]
 
-/-- **`T_p` commutes with `ι` on the modular symbols of level `Γ₀(N)`**:
-`(φ ∣ ι) ∣ T_p = (φ ∣ T_p) ∣ ι`. Besides the terms of `U_p`, `T_p` has the term
-`!![p, 0; 0, 1]` when `p ∤ N`, which commutes with `ι`. -/
+/-- *$`T_p` commutes with $`\iota` on the modular symbols of level $`\Gamma_0(N)`*:
+$`(\varphi \mid \iota) \mid T_p = (\varphi \mid T_p) \mid \iota`. Besides the terms of $`U_p`,
+$`T_p` has the term {lean}`!![p, 0; 0, 1]` when $`p \nmid N`, which commutes with $`\iota`. -/
 theorem heckeT_slash_iota (hact : IsSlashExtension act ρ) (p : ℕ) [Fact p.Prime]
     {φ : degreeZero ℤ →+ V} (hφ : φ ∈ symb ρ) :
     heckeT act p (slash act (Sigma0.iota N) φ) = slash act (Sigma0.iota N) (heckeT act p φ) := by
@@ -159,23 +178,26 @@ theorem heckeT_slash_iota (hact : IsSlashExtension act ρ) (p : ℕ) [Fact p.Pri
   · rw [slash_slash, slash_slash, (Sigma0.commute_iota_scale _ _ _).eq]
   · simp
 
-/-- **`U_q` commutes with the involution at infinity** on `Symb_{Γ₀(N)}(V)`, for a prime `q ∣ N`. -/
+/-- *$`U_q` commutes with the involution at infinity* on $`\operatorname{Symb}_{\Gamma_0(N)}(V)`,
+for a prime $`q \mid N`.
+-/
 theorem commute_iotaSymb_heckeUSymb (hact : IsSlashExtension act ρ) (q : ℕ) [Fact q.Prime]
     (hqN : q ∣ N) :
     Commute (iotaSymb hact le_rfl fun _ ↦ TauCeti.conjJ_mem_Gamma0) (heckeUSymb hact q hqN) :=
   LinearMap.ext fun φ ↦ Subtype.ext <| by
     simp [heckeU_slash_iota hact q φ.property]
 
-/-- **`T_p` commutes with the involution at infinity** on `Symb_{Γ₀(N)}(V)`, for every prime `p`.
+/-- *$`T_p` commutes with the involution at infinity* on $`\operatorname{Symb}_{\Gamma_0(N)}(V)`,
+for every prime {lean}`p`.
 -/
 theorem commute_iotaSymb_heckeTSymb (hact : IsSlashExtension act ρ) (p : ℕ) [Fact p.Prime] :
     Commute (iotaSymb hact le_rfl fun _ ↦ TauCeti.conjJ_mem_Gamma0) (heckeTSymb hact p) :=
   LinearMap.ext fun φ ↦ Subtype.ext <| by
     simp [heckeT_slash_iota hact p φ.property]
 
-/-! ### Commutation with the diamond operators at level `Γ₁(N)` -/
+/-! ### Commutation with the diamond operators at level $`\Gamma_1(N)` -/
 
-/-- The involution at infinity commutes with the diamond operators at level `Γ₁(N)`,
+/-- The involution at infinity commutes with the diamond operators at level $`\Gamma_1(N)`,
 since conjugation by the involution preserves the diamond label. -/
 theorem commute_diamondSymb_iotaSymb (hact : IsSlashExtension act ρ) (d : (ZMod N)ˣ) :
     Commute (diamondSymb ρ d)
@@ -197,16 +219,18 @@ section CommRing
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] {N : ℕ}
   {act : Representation R (Sigma0 N)ᵐᵒᵖ V} {Γ : Subgroup SL(2, ℤ)} {ρ : Representation R Γ V}
 
-/-- A modular symbol lies in the `s`-eigenspace of the involution at infinity iff
-`φ ∣ ι = s φ`; for `s = 1` and `s = -1` these are the plus and minus parts of `Symb_Γ(V)`. -/
+/-- A modular symbol lies in the {lean}`s`-eigenspace of the involution at infinity iff
+$`\varphi \mid \iota = s \varphi`; for $`s = 1` and $`s = -1` these are the plus and minus parts of
+$`\operatorname{Symb}_\Gamma(V)`. -/
 theorem mem_eigenspace_iotaSymb_iff (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 N)
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) {s : R} {φ : symb ρ} :
     φ ∈ (iotaSymb hact hΓ hΓι).eigenspace s ↔
       slash act (Sigma0.iota N) φ = s • (φ : degreeZero ℤ →+ V) := by
   rw [Module.End.mem_eigenspace_iff, ← Subtype.coe_inj, coe_iotaSymb_apply, Submodule.coe_smul]
 
-/-- **The plus/minus decomposition**: if `2` is a unit in `R`, the modular symbols `Symb_Γ(V)` are
-the direct sum of the `±1`-eigenspaces `Symb_Γ(V)^±` of the involution at infinity. -/
+/-- *The plus/minus decomposition*: if $`2` is a unit in {lean}`R`, the modular symbols
+$`\operatorname{Symb}_\Gamma(V)` are the direct sum of the $`\pm1`-eigenspaces
+$`\operatorname{Symb}_\Gamma(V)^\pm` of the involution at infinity. -/
 theorem isCompl_eigenspace_iotaSymb (hact : IsSlashExtension act ρ) (hΓ : Γ ≤ Gamma0 N)
     (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ) (h2 : IsUnit (2 : R)) :
     IsCompl ((iotaSymb hact hΓ hΓι).eigenspace 1) ((iotaSymb hact hΓ hΓι).eigenspace (-1)) :=

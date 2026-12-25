@@ -9,45 +9,52 @@ public import TauCeti.NumberTheory.ModularForms.AtkinLehner.NewSpace
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Sign
 public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Descent
 public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bad-prime eigenvalue of a newform when `p` exactly divides the level
+# The bad-prime eigenvalue of a newform when $`p` exactly divides the level
 
-Let `f` be a newform of level `N` and `p ∥ N` a prime whose nebentypus `χ` is defined modulo
-`N / p`, that is `χ = χ₀ ∘ (ZMod N → ZMod (N / p))` for a character `χ₀` modulo `N / p`. Let
-`W_p` be the slash by the Atkin–Lehner matrix `diag(1, p) γ_p` of Miyake's descent family. The
-descent relation puts `U_p f + W_p f` in the old subspace
-(`Newforms/BadPrime/Descent.lean`). Both summands are new: `U_p f = a_p(f) f`, and `W_p`
-preserves the new subspace. So the sum vanishes and
+Let $`f` be a newform of level $`N` and $`p \parallel N` a prime whose nebentypus $`\chi` is defined
+modulo $`N / p`, that is
+$`\chi = \chi_0 \circ (\operatorname{ZMod}(N) \to \operatorname{ZMod}(N / p))` for a character
+$`\chi_0` modulo $`N / p`. Let $`W_p` be the slash by the Atkin–Lehner matrix
+$`\operatorname{diag}(1, p)\, \gamma_p` of Miyake's descent family. The descent relation puts
+$`U_p f + W_p f` in the old subspace
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Descent`). Both summands are new:
+$`U_p f = a_p(f) f`, and $`W_p` preserves the new subspace. So the sum vanishes and
 
-`W_p f = -a_p(f) · f`.
+$`W_p f = -a_p(f) \cdot f`.
 
-The square `W_p ∘ W_p` is `p ^ (k - 2)` times the diamond operator of a unit that is `p` modulo
-`N / p`, and it acts on `f` by `p ^ (k - 2) χ₀(p)`. Hence
+The square $`W_p \circ W_p` is $`p^{k - 2}` times the diamond operator of a unit that is $`p` modulo
+$`N / p`, and it acts on $`f` by $`p^{k - 2} \chi_0(p)`. Hence
 
-`a_p(f) ² = χ₀(p) · p ^ (k - 2)`,
+$`a_p(f)^2 = \chi_0(p) \cdot p^{k - 2}`,
 
-and in particular `a_p(f) ≠ 0` (Li, Theorem 3; Miyake, Theorem 4.6.17). For trivial nebentypus
-`W_p` acts on `f` through its Atkin–Lehner sign, and the eigenvalue is
-`a_p(f) = -ε_p(f) · (√p) ^ (k - 2)` (Atkin–Lehner, Theorem 3), where `ε_p(f) = ±1` is the
-eigenvalue of the normalized operator `𝒲_p = (√p) ^ (2 - k) • W_p`.
+and in particular $`a_p(f) \ne 0` (Li, Theorem 3; Miyake, Theorem 4.6.17). For trivial nebentypus
+$`W_p` acts on $`f` through its Atkin–Lehner sign, and the eigenvalue is
+$`a_p(f) = -\varepsilon_p(f) \cdot (\sqrt{p})^{k - 2}` (Atkin–Lehner, Theorem 3), where
+$`\varepsilon_p(f) = \pm1` is the eigenvalue of the normalized operator
+$`\mathcal{W}_p = (\sqrt{p})^{2 - k} \cdot W_p`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.atkinLehnerOperatorGamma1Cusp_eq_neg_qExpansion_coeff_smul`:
-  `W_p f = -a_p(f) • f`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor`: the square of `a_p`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_of_isExactDivisor`: nonvanishing.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`: the eigenvalue formula
-  for trivial nebentypus.
+* {forward}`HeckeRing.GL2.Newform.atkinLehnerOperatorGamma1Cusp_eq_neg_qExpansion_coeff_smul`:
+  $`W_p f = -a_p(f) \cdot f`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_isExactDivisor`: the square of
+  $`a_p`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_of_isExactDivisor`: nonvanishing.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`: the eigenvalue
+  formula for trivial nebentypus.
 
 ## References
 
-* A. O. L. Atkin and J. Lehner, *Hecke operators on Γ₀(m)*, Math. Ann. **185** (1970),
+* A. O. L. Atkin and J. Lehner, _Hecke operators on Γ₀(m)_, Math. Ann. *185* (1970),
   134–160, Theorem 3.
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315,
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315,
   Theorem 3.
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.14 and Theorem 4.6.17.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.14 and Theorem 4.6.17.
 -/
 
 public section
@@ -60,14 +67,14 @@ namespace HeckeRing.GL2.Newform
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-! ### Nebentypus defined modulo `N / p` -/
+/-! ### Nebentypus defined modulo $`N / p` -/
 
-/-- **A newform is a `W_p`-eigenvector with eigenvalue `-a_p` at `p ∥ N`**, when its nebentypus
-is defined modulo `N / p`. Here `W_p` is the unnormalized slash by the Atkin–Lehner matrix
-`diag(1, p) γ_p` of Miyake's descent family.
+/-- *A newform is a $`W_p`-eigenvector with eigenvalue $`-a_p` at {lean}`p ∥ N`*, when its
+nebentypus is defined modulo $`N / p`. Here $`W_p` is the unnormalized slash by the Atkin–Lehner
+matrix $`\operatorname{diag}(1, p)\, \gamma_p` of Miyake's descent family.
 
-The hypothesis `p ∥ N` is stated as `p ∣ N` and `¬ p ^ 2 ∣ N`, the form the descent matrix
-takes. -/
+The hypothesis {lean}`p ∥ N` is stated as $`p \mid N` and $`\neg p^2 \mid N`, the form the descent
+matrix takes. -/
 theorem atkinLehnerOperatorGamma1Cusp_eq_neg_qExpansion_coeff_smul (f : Newform N k)
     (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hχ : f.χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN))) :
@@ -85,9 +92,10 @@ theorem atkinLehnerOperatorGamma1Cusp_eq_neg_qExpansion_coeff_smul (f : Newform 
       (atkinLehnerOperatorGamma1Cusp_mem_cuspFormsNew hp.pos hpN _ f.isNew))
   exact (eq_neg_of_add_eq_zero_right h0).trans (_root_.neg_smul _ _).symm
 
-/-- **The square of the bad-prime eigenvalue at `p ∥ N`** (Li, Theorem 3): a newform `f` whose
-nebentypus is the pull-back of a character `χ₀` modulo `N / p` has `a_p(f) ² = χ₀(p) p ^ (k - 2)`.
-In particular `a_p(f) ² = p ^ (k - 2)` for trivial nebentypus. -/
+/-- *The square of the bad-prime eigenvalue at {lean}`p ∥ N`* (Li, Theorem 3): a newform {lean}`f`
+whose nebentypus is the pull-back of a character {lean}`χ₀` modulo $`N / p` has
+$`a_p(f)^2 = \chi_0(p)\, p^{k - 2}`. In particular $`a_p(f)^2 = p^{k - 2}` for trivial nebentypus.
+-/
 theorem qExpansion_coeff_prime_sq_of_isExactDivisor (f : Newform N k) (hp : p.Prime) (h : p ∥ N)
     {χ₀ : (ZMod (N / p))ˣ →* ℂˣ} (hχ : f.χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd h.dvd))) :
     (qExpansion 1 f.toCuspForm).coeff p ^ 2 =
@@ -119,8 +127,9 @@ theorem qExpansion_coeff_prime_sq_of_isExactDivisor (f : Newform N k) (hp : p.Pr
     smul_smul] at hWW
   linear_combination smul_left_injective ℂ f.ne_zero hWW
 
-/-- **The bad-prime eigenvalue at `p ∥ N` is nonzero**, for a newform whose nebentypus is defined
-modulo `N / p`: its square is `χ₀(p) p ^ (k - 2)` (`qExpansion_coeff_prime_sq_of_isExactDivisor`).
+/-- *The bad-prime eigenvalue at {lean}`p ∥ N` is nonzero*, for a newform whose nebentypus is
+defined modulo $`N / p`: its square is $`\chi_0(p) p^{k - 2}`
+({name}`qExpansion_coeff_prime_sq_of_isExactDivisor`).
 -/
 theorem qExpansion_coeff_prime_ne_zero_of_isExactDivisor (f : Newform N k) (hp : p.Prime)
     (h : p ∥ N) {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
@@ -133,13 +142,14 @@ theorem qExpansion_coeff_prime_ne_zero_of_isExactDivisor (f : Newform N k) (hp :
 
 /-! ### Trivial nebentypus -/
 
-/-- **The bad-prime eigenvalue at `p ∥ N`** (Atkin–Lehner, Theorem 3): a newform `f` of trivial
-nebentypus has `a_p(f) = -ε_p(f) · (√p) ^ (k - 2)` at every prime `p` exactly dividing the
-level, where `ε_p(f) = ±1` is its Atkin–Lehner sign at `p`. With
-`Newform.heckeUCuspNat_eq_qExpansion_coeff_smul` this is the eigenvalue of `U_p` on `f`.
+/-- *The bad-prime eigenvalue at {lean}`p ∥ N`* (Atkin–Lehner, Theorem 3): a newform {lean}`f` of
+trivial nebentypus has $`a_p(f) = -\varepsilon_p(f) \cdot (\sqrt{p})^{k - 2}` at every prime
+{lean}`p` exactly dividing the level, where $`\varepsilon_p(f) = \pm1` is its Atkin–Lehner sign at
+{lean}`p`. With {name}`Newform.heckeUCuspNat_eq_qExpansion_coeff_smul` this is the eigenvalue of
+$`U_p` on {lean}`f`.
 
-The hypothesis `p ∥ N` is stated as `p ∣ N` and `¬ p ^ 2 ∣ N`, which characterize it for a prime
-`p` (`TauCeti.Nat.IsExactDivisor.of_not_sq_dvd`). -/
+The hypothesis {lean}`p ∥ N` is stated as $`p \mid N` and $`\neg p^2 \mid N`, which characterize it
+for a prime {lean}`p` ({name}`TauCeti.Nat.IsExactDivisor.of_not_sq_dvd`). -/
 @[simp]
 theorem qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul (f : Newform N k) (hχ : f.χ = 1)
     (hp : p.Prime) (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) :
@@ -175,9 +185,10 @@ theorem qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul (f : Newform N k) (hχ
     (hχ.trans (MonoidHom.one_comp _).symm)] at hW₁
   linear_combination -smul_left_injective ℂ f.ne_zero hW₁
 
-/-- The square of `ε_p(f) · (√p) ^ (k - 2)` is `p ^ (k - 2)`, since the Atkin–Lehner sign
-`ε_p(f)` at an exact divisor `p ∥ N` is `±1`. By `qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`
-this is the square of the eigenvalue `a_p(f)`. -/
+/-- The square of $`\varepsilon_p(f) \cdot (\sqrt{p})^{k - 2}` is $`p^{k - 2}`, since the
+Atkin–Lehner sign $`\varepsilon_p(f)` at an exact divisor {lean}`p ∥ N` is $`\pm1`. By
+{name}`qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul` this is the square of the eigenvalue
+$`a_p(f)`. -/
 @[simp]
 theorem atkinLehnerSign_mul_sqrt_zpow_sq (f : Newform N k) (hχ : f.χ = 1) (h : p ∥ N) :
     (f.atkinLehnerSign hχ h * ((Real.sqrt p : ℝ) : ℂ) ^ (k - 2)) ^ 2 = (p : ℂ) ^ (k - 2) := by

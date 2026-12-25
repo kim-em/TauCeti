@@ -8,15 +8,19 @@ module
 public import TauCeti.NumberTheory.ModularForms.ModularLambda.Theta
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.ImaginaryAxis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular lambda on the imaginary axis
 
-The value `λ(it)` is real for every real `t` (`Real.conj_modularLambda_I_mul`, and in the form
-`((λ(it)).re : ℂ) = λ(it)`, `Real.ofReal_re_modularLambda_I_mul`), since `η`
-commutes with conjugation up to the reflection `z ↦ -conj z`, which fixes `it`. For `t > 0`,
-the identity `λ(it) = k(it)²` places `λ(it)` in the real interval `(0, 1)`.
-The function is continuous for `t > 0` and tends to `1` at zero and to `0` at infinity.
+The value $`\lambda(it)` is real for every real $`t` ({forward}`Real.conj_modularLambda_I_mul`, and
+in the form $`\operatorname{Re}(\lambda(it)) = \lambda(it)` (the real part, cast back to
+$`\mathbb{C}`), {forward}`Real.ofReal_re_modularLambda_I_mul`), since $`\eta` commutes with
+conjugation up to the reflection $`z \mapsto -\overline{z}`, which fixes $`it`. For $`t > 0`, the
+identity $`\lambda(it) = k(it)^2` places $`\lambda(it)` in the real interval $`(0, 1)`. The function
+is continuous for $`t > 0` and tends to $`1` at zero and to $`0` at infinity.
 -/
 
 public section
@@ -26,17 +30,18 @@ open scoped ComplexConjugate
 
 namespace TauCeti.ModularForm
 
-/-- Modular lambda is real on the imaginary axis: `λ(it)` is real for every real `t`. -/
+/-- Modular lambda is real on the imaginary axis: $`\lambda(it)` is real for every real {lean}`t`.
+-/
 @[simp] theorem _root_.Real.conj_modularLambda_I_mul (t : ℝ) :
     conj (modularLambda (I * t)) = modularLambda (I * t) := by
   simp [modularLambda_def, conj_eta, map_ofNat, mul_left_comm (2 : ℂ), neg_div]
 
-/-- `λ(it)` is the complex number of its real part, for real `t`. -/
+/-- $`\lambda(it)` is the complex number of its real part, for real {lean}`t`. -/
 @[simp] theorem _root_.Real.ofReal_re_modularLambda_I_mul (t : ℝ) :
     ((modularLambda (I * t)).re : ℂ) = modularLambda (I * t) :=
   conj_eq_iff_re.1 (Real.conj_modularLambda_I_mul t)
 
-/-- The real part of `λ(it)` lies strictly between zero and one for `t > 0`. -/
+/-- The real part of $`\lambda(it)` lies strictly between zero and one for $`t > 0`. -/
 theorem modularLambda_I_mul_re_mem_Ioo {t : ℝ} (ht : 0 < t) :
     (modularLambda (I * t)).re ∈ Ioo (0 : ℝ) 1 := by
   rw [modularLambda_eq_thetaModulus_sq (by simpa using ht),
@@ -50,12 +55,12 @@ theorem continuousOn_modularLambda_I_mul :
   ((differentiableAt_modularLambda (by simpa using ht)).continuousAt.comp
     (by fun_prop)).continuousWithinAt
 
-/-- `λ(it) → 0` as `t → ∞`. -/
+/-- $`\lambda(it) \to 0` as $`t \to \infty`. -/
 theorem tendsto_modularLambda_I_mul_atTop :
     Tendsto (fun t : ℝ ↦ modularLambda (I * t)) atTop (𝓝 0) :=
   tendsto_modularLambda.comp tendsto_I_mul_comap_im_atTop
 
-/-- `λ(it) → 1` as `t → 0⁺`, since `k(it) = k′(i/t)`. -/
+/-- $`\lambda(it) \to 1` as $`t \to 0^+`, since $`k(it) = k'(i/t)`. -/
 theorem tendsto_modularLambda_I_mul_nhdsGT_zero :
     Tendsto (fun t : ℝ ↦ modularLambda (I * t)) (𝓝[>] 0) (𝓝 1) := by
   have h := ((tendsto_thetaComplModulus_comap_im_atTop.comp

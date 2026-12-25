@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.NumberTheory.Padics.Complex.CoordinateIntegral
 import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection denominators
@@ -18,36 +21,44 @@ Orthogonal projection can take integral vectors outside the coordinate lattice. 
 estimates of theta lifts, the denominator bound controls the determinant cost of clearing those
 projections and obtaining integral pairings.
 
-For a finite-dimensional subspace `Z` of a complex inner product space `E`, an ultrametric place
-`place : ℂ →+* K`, a rank factor `r`, an admissible subspace `admissible`, and a real budget `β`,
-the predicate `TauCeti.ThetaLift.DenominatorLe` asserts the existence of an endomorphism `Λ` of `Z`
-whose determinant at `place` satisfies `exp(-(finrank ℂ Z * r) * β) ≤ ‖place (det Λ)‖` and which
-maps the orthogonal projection `Z.orthogonalProjectionOnto y` of every locally integral vector
-`y ∈ admissible` into the local coordinate lattice with integral pairings against every globally
-coordinate-integral vector. Here `β` is a logarithmic denominator budget and `r` is the rank
-factor from the application. The exponential lower bound allocates `r * β` per dimension of `Z`.
+For a finite-dimensional subspace $`Z` of a complex inner product space $`E`, an ultrametric place a
+ring homomorphism $`\operatorname{place}` from $`\mathbb{C}` to $`K`, a rank factor $`r`, an
+admissible subspace $`\operatorname{admissible}`, and a real budget $`\beta`, the predicate
+{forward}`TauCeti.ThetaLift.DenominatorLe` asserts the existence of an endomorphism $`\Lambda` of
+$`Z` whose determinant at $`\operatorname{place}` satisfies
+$`\exp(-(\operatorname{finrank}_{\mathbb{C}}(Z) \cdot r) \cdot \beta) \le \lVert \operatorname{place}(\det \Lambda) \rVert`
+and which maps the orthogonal projection $`\operatorname{orthogonalProjectionOnto}_Z(y)` of every
+locally integral vector $`y \in \operatorname{admissible}` into the local coordinate lattice with
+integral pairings against every globally coordinate-integral vector. Here $`\beta` is a logarithmic
+denominator budget and $`r` is the rank factor from the application. The exponential lower bound
+allocates $`r \cdot \beta` per dimension of $`Z`.
 
 ## Main declarations
 
-* `TauCeti.ThetaLift.DenominatorLe`: determinant-controlled denominator bound for orthogonal
-  projection onto a finite-dimensional subspace.
-* `TauCeti.ThetaLift.denominatorLe_bot` and `TauCeti.ThetaLift.denominatorLe_top_zero` give the
-  bounds for the zero and whole subspaces.
-* `TauCeti.ThetaLift.DenominatorLe.mono_mul` preserves the bound when the product of the rank
-  factor and budget increases. Its corollaries `DenominatorLe.mono_beta` and
-  `DenominatorLe.mono_rank` handle increases in the individual factors.
-* `TauCeti.ThetaLift.DenominatorLe.restrict_admissible` restricts the bound to a smaller admissible
-  subspace.
-* `TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le` bounds the pairing with the
-  unscaled orthogonal projection in rank one.
-* `TauCeti.ThetaLift.DenominatorLe.sup_of_orthogonal_of_le` combines bounds on orthogonal summands
-  using their dimension-weighted budgets. `DenominatorLe.sup_of_orthogonal` gives the common-budget
-  case.
+* {forward}`TauCeti.ThetaLift.DenominatorLe`: determinant-controlled denominator bound for
+  orthogonal projection onto a finite-dimensional subspace.
+* {forward}`TauCeti.ThetaLift.denominatorLe_bot` and
+  {forward}`TauCeti.ThetaLift.denominatorLe_top_zero` give the bounds for the zero and whole
+  subspaces.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.mono_mul` preserves the bound when the product of the
+  rank factor and budget increases. Its corollaries
+  {forward (full := TauCeti.ThetaLift.DenominatorLe.mono_beta)}`DenominatorLe.mono_beta` and
+  {forward (full := TauCeti.ThetaLift.DenominatorLe.mono_rank)}`DenominatorLe.mono_rank` handle
+  increases in the individual factors.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.restrict_admissible` restricts the bound to a smaller
+  admissible subspace.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le` bounds the pairing with
+  the unscaled orthogonal projection in rank one.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.sup_of_orthogonal_of_le` combines bounds on orthogonal
+  summands using their dimension-weighted budgets.
+  {forward (full := TauCeti.ThetaLift.DenominatorLe.sup_of_orthogonal)}`DenominatorLe.sup_of_orthogonal`
+  gives the common-budget case.
 
 ## References
 
-* L. Sernau, `lsernau/grh-lean` at commit `72fead1`, `New/OneLift/TestedForms.lean`
-  (`New.Selmer.DenominatorLe`).
+* L. Sernau, [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit 72fead1,
+  [New/OneLift/TestedForms.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/OneLift/TestedForms.lean)
+  (the source's predicate New.Selmer.DenominatorLe).
 -/
 
 public section
@@ -64,9 +75,11 @@ section Denominator
 
 variable {ι : Type u} {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- The projection to `Z` has denominator at most `β` at `place` if some endomorphism `Λ` of `Z`
-has determinant norm at least `exp(-(finrank ℂ Z * r) * β)` and clears the projection denominators
-on `admissible`, with integral pairings against every globally integral vector. -/
+/-- The projection to {lean}`Z` has denominator at most {lean}`β` at {lean}`place` if some
+endomorphism $`\Lambda` of {lean}`Z` has determinant norm at least
+$`\exp(-(\operatorname{finrank}(\mathbb{C}, Z) \cdot r) \cdot \beta)` and clears the projection
+denominators on {lean}`admissible`, with integral pairings against every globally integral vector.
+-/
 def DenominatorLe (p : ℕ) [Fact p.Prime] {K : Type w} [SeminormedRing K] [IsUltrametricDist K]
     (place : ℂ →+* K) (b : Basis ι ℂ E) (Z : Submodule ℂ E) [FiniteDimensional ℂ Z]
     (admissible : Submodule ℂ E) (r : ℕ) (β : ℝ) : Prop :=
@@ -78,7 +91,7 @@ def DenominatorLe (p : ℕ) [Fact p.Prime] {K : Type w} [SeminormedRing K] [IsUl
         ‖place ⟪y', ((Λ (Z.orthogonalProjectionOnto y) : Z) : E)⟫_ℂ‖ ≤ 1
 
 /-- A denominator bound is equivalent to the existence of a denominator-clearing endomorphism
-with the required determinant bound and integral pairings on `admissible`. -/
+with the required determinant bound and integral pairings on {lean}`admissible`. -/
 theorem denominatorLe_def {p : ℕ} [Fact p.Prime] {K : Type w}
     [SeminormedRing K] [IsUltrametricDist K] {place : ℂ →+* K} {b : Basis ι ℂ E}
     {Z : Submodule ℂ E} [FiniteDimensional ℂ Z] {admissible : Submodule ℂ E} {r : ℕ} {β : ℝ} :
@@ -105,8 +118,9 @@ theorem denominatorLe_bot (p : ℕ) [Fact p.Prime] {K : Type w} [SeminormedRing 
     intro y _ _
     simp
 
-/-- If `1 ≤ ‖(1 : K)‖` and every globally integral vector pairs integrally with the locally
-integral vectors in `admissible`, then the projection to the whole space has denominator zero. -/
+/-- If $`1 \le \|(1 : K)\|` and every globally integral vector pairs integrally with the locally
+integral vectors in {lean}`admissible`, then the projection to the whole space has denominator zero.
+-/
 theorem denominatorLe_top_zero (p : ℕ) [Fact p.Prime] {K : Type w}
     [SeminormedRing K] [IsUltrametricDist K]
     (place : ℂ →+* K) (b : Basis ι ℂ E) [FiniteDimensional ℂ E]
@@ -129,7 +143,7 @@ theorem DenominatorLe.mono_mul {p : ℕ} [Fact p.Prime] {K : Type w} [Seminormed
   simp only [Nat.cast_mul, neg_mul, mul_assoc, neg_le_neg_iff]
   exact mul_le_mul_of_nonneg_left hβ (Nat.cast_nonneg _)
 
-/-- Increasing the real denominator budget preserves `DenominatorLe`. -/
+/-- Increasing the real denominator budget preserves {name}`DenominatorLe`. -/
 theorem DenominatorLe.mono_beta {p : ℕ} [Fact p.Prime] {K : Type w} [SeminormedRing K]
     [IsUltrametricDist K] {place : ℂ →+* K} {b : Basis ι ℂ E} {Z : Submodule ℂ E}
     [FiniteDimensional ℂ Z] {admissible : Submodule ℂ E} {r : ℕ} {β₁ β₂ : ℝ}
@@ -137,7 +151,8 @@ theorem DenominatorLe.mono_beta {p : ℕ} [Fact p.Prime] {K : Type w} [Seminorme
     DenominatorLe p place b Z admissible r β₂ :=
   h.mono_mul (mul_le_mul_of_nonneg_left hβ (Nat.cast_nonneg _))
 
-/-- For a nonnegative denominator budget, increasing the rank factor preserves `DenominatorLe`. -/
+/-- For a nonnegative denominator budget, increasing the rank factor preserves
+{name}`DenominatorLe`. -/
 theorem DenominatorLe.mono_rank {p : ℕ} [Fact p.Prime] {K : Type w} [SeminormedRing K]
     [IsUltrametricDist K] {place : ℂ →+* K} {b : Basis ι ℂ E} {Z : Submodule ℂ E}
     [FiniteDimensional ℂ Z] {admissible : Submodule ℂ E} {r₁ r₂ : ℕ} {β : ℝ}
@@ -162,7 +177,7 @@ theorem DenominatorLe.norm_inner_starProjection_le {p : ℕ} [Fact p.Prime] {K :
     simpa only [hZ, one_mul] using hdet
   exact (mul_le_mul_of_nonneg_right hdet' (norm_nonneg _)).trans hpair
 
-/-- Restricting to a smaller admissible subspace preserves `DenominatorLe`. -/
+/-- Restricting to a smaller admissible subspace preserves {name}`DenominatorLe`. -/
 theorem DenominatorLe.restrict_admissible {p : ℕ} [Fact p.Prime] {K : Type w} [SeminormedRing K]
     [IsUltrametricDist K] {place : ℂ →+* K} {b : Basis ι ℂ E} {Z : Submodule ℂ E}
     [FiniteDimensional ℂ Z] {U W : Submodule ℂ E} {r : ℕ} {β : ℝ} (hUW : U ≤ W)

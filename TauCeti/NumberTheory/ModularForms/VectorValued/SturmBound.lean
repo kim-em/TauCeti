@@ -6,39 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.WeakForm.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sturm comparison of vector-valued forms with a congruence kernel
 
-Let `Γ ≤ SL₂(ℤ)`, let `ρ : Γ → GL_ι(ℂ)` be a finite-dimensional representation and let
-`F : ℍ → ℂ^ι` satisfy `F ∣[k] γ = ρ(γ) F` componentwise for `γ ∈ Γ`, with holomorphic components
-of at most exponential growth at every cusp. If `ρ` is trivial on a subgroup `Γ' ≤ Γ`, each
-component of `F` is a scalar weak form of weight `k` on `Γ'`
-(`TauCeti.VectorValuedModularForm.isWeakForm_apply`). For `Γ' = Γ(N)` this reduces equality of
-two such forms to finitely many scalar Laurent coefficients
-(`TauCeti.VectorValuedModularForm.eq_of_sturm_bound`). The kernel containment is a hypothesis,
-proved independently for the representation at hand.
+Let $`\Gamma \le \operatorname{SL}_2(\mathbb{Z})`, let
+$`\rho : \Gamma \to \operatorname{GL}_{\iota}(\mathbb{C})` be a finite-dimensional representation
+and let $`F : \mathbb{H} \to \mathbb{C}^{\iota}` satisfy $`F \mid[k] \gamma = \rho(\gamma) F`
+componentwise for $`\gamma \in \Gamma`, with holomorphic components of at most exponential growth at
+every cusp. If $`\rho` is trivial on a subgroup $`\Gamma' \le \Gamma`, each component of $`F` is a
+scalar weak form of weight $`k` on $`\Gamma'`
+({forward}`TauCeti.VectorValuedModularForm.isWeakForm_apply`). For $`\Gamma' = \Gamma(N)` this
+reduces equality of two such forms to finitely many scalar Laurent coefficients
+({forward}`TauCeti.VectorValuedModularForm.eq_of_sturm_bound`). The kernel containment is a
+hypothesis, proved independently for the representation at hand.
 
-The scalar input is the Sturm test for weak forms on `Γ(N)`,
-`TauCeti.IsWeakForm.eq_zero_of_sturm_bound`, applied to each component of `F - G`. Here `Δᵐ` is a
-power of the discriminant clearing the poles of the components, and
-`B = ⌊max 0 ((k + 12 m) [SL₂(ℤ) : Γ(N)]) / 12⌋` is the Sturm bound in weight `k + 12 m` (so
-`B = 0` when `k + 12 m < 0`).
+The scalar input is the Sturm test for weak forms on $`\Gamma(N)`,
+{name}`TauCeti.IsWeakForm.eq_zero_of_sturm_bound`, applied to each component of $`F - G`. Here
+$`\Delta^m` is a power of the discriminant clearing the poles of the components, and
+$`B = \lfloor\max 0 ((k + 12 m) [\operatorname{SL}_2(\mathbb{Z}) : \Gamma(N)]) / 12\rfloor` is the
+Sturm bound in weight $`k + 12 m` (so $`B = 0` when $`k + 12 m < 0`).
 
 ## Main declarations
 
-* `TauCeti.VectorValuedModularForm.isWeakForm_apply`: on a subgroup where the representation is
-  trivial, the components are scalar weak forms.
-* `TauCeti.VectorValuedModularForm.eq_of_sturm_bound`: two vector-valued forms for a
-  representation trivial on `Γ(N)` agree once all components of their difference have their poles
-  cleared by `Δᵐ` at every cusp and their Laurent coefficients at `i∞` agree from `-m N` up to
-  `B - m N`.
+* {forward}`TauCeti.VectorValuedModularForm.isWeakForm_apply`: on a subgroup where the
+  representation is trivial, the components are scalar weak forms.
+* {forward}`TauCeti.VectorValuedModularForm.eq_of_sturm_bound`: two vector-valued forms for a
+  representation trivial on $`\Gamma(N)` agree once all components of their difference have their
+  poles cleared by $`\Delta^m` at every cusp and their Laurent coefficients at $`i\infty` agree from
+  $`-m N` up to $`B - m N`.
 
 ## References
 
-* T. Gannon, *The theory of vector-valued modular forms for the modular group*,
+* T. Gannon, _The theory of vector-valued modular forms for the modular group_,
   arXiv:1310.4458, §2.
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math.
   Soc. 38 (2025), 627–702, Definition 7.3.1.
 -/
 
@@ -56,10 +61,11 @@ namespace VectorValuedModularForm
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Γ : Subgroup SL(2, ℤ)}
 
-/-- **Components on the kernel are scalar weak forms.** Let `F : ℍ → ℂ^ι` have holomorphic
-components of at most exponential growth at every cusp and satisfy `F ∣[k] γ = ρ(γ) F`
-componentwise for `γ ∈ Γ`. If `ρ` is trivial on `Γ' ≤ Γ`, every component of `F` is a weak form
-of weight `k` on `Γ'`. -/
+/-- *Components on the kernel are scalar weak forms.* Let $`F : \mathbb{H} \to \mathbb{C}^{\iota}`
+have holomorphic components of at most exponential growth at every cusp and satisfy
+$`F \mid[k] \gamma = \rho(\gamma) F` componentwise for $`\gamma \in \Gamma`. If {name}`ρ` is trivial
+on $`\Gamma' \le \Gamma`, every component of {lean}`F` is a weak form of weight {lean}`k` on
+{lean}`Γ'`. -/
 theorem isWeakForm_apply {Γ' : Subgroup SL(2, ℤ)} (ρ : Γ →* GL ι ℂ) (hΓ' : Γ' ≤ Γ)
     (hker : ∀ γ : Γ, (γ : SL(2, ℤ)) ∈ Γ' → ρ γ = 1) {F : ℍ → ι → ℂ}
     (hhol : ∀ j, MDiff (fun τ ↦ F τ j))
@@ -74,13 +80,16 @@ theorem isWeakForm_apply {Γ' : Subgroup SL(2, ℤ)} (ρ : Γ →* GL ι ℂ) (h
     simpa [hker ⟨γ, hΓ' hγ⟩ hγ] using haut ⟨γ, hΓ' hγ⟩ τ j
   exists_isBigO_exp := hgrowth j
 
-/-- **Sturm comparison of vector-valued forms with a congruence kernel.** Let `ρ : Γ → GL_ι(ℂ)` be
-trivial on `Γ(N) ≤ Γ`, and let `F, G : ℍ → ℂ^ι` satisfy `F ∣[k] γ = ρ(γ) F` and
-`G ∣[k] γ = ρ(γ) G` componentwise for `γ ∈ Γ`, with holomorphic components of at most
-exponential growth at every cusp. Suppose that every component of `(F - G) Δᵐ` is bounded at every
-cusp, and put `B = ⌊max 0 ((k + 12 m) [SL₂(ℤ) : Γ(N)]) / 12⌋`, so `B = 0` when `k + 12 m < 0`.
-If the Laurent coefficients of each component of `F` and `G` at `i∞`, in `q_N = exp (2 π i τ / N)`,
-agree at every index `ℓ` with `-m N ≤ ℓ ≤ B - m N`, then `F = G`. -/
+/-- *Sturm comparison of vector-valued forms with a congruence kernel.* Let
+$`\rho : \Gamma \to \operatorname{GL}_{\iota}(\mathbb{C})` be trivial on $`\Gamma(N) \le \Gamma`,
+and let $`F, G : \mathbb{H} \to \mathbb{C}^{\iota}` satisfy $`F \mid[k] \gamma = \rho(\gamma) F` and
+$`G \mid[k] \gamma = \rho(\gamma) G` componentwise for $`\gamma \in \Gamma`, with holomorphic
+components of at most exponential growth at every cusp. Suppose that every component of
+$`(F - G) \Delta^m` is bounded at every cusp, and put
+$`B = \lfloor\max 0 ((k + 12 m) [\operatorname{SL}_2(\mathbb{Z}) : \Gamma(N)]) / 12\rfloor`, so
+$`B = 0` when $`k + 12 m < 0`. If the Laurent coefficients of each component of {lean}`F` and
+{lean}`G` at $`i\infty`, in $`q_N = \exp(2 \pi i \tau / N)`, agree at every index $`\mathcal{l}`
+with $`-m N \le \mathcal{l} \le B - m N`, then $`F = G`. -/
 theorem eq_of_sturm_bound {N : ℕ} [NeZero N] (m : ℕ) (ρ : Γ →* GL ι ℂ) (hΓ : Gamma N ≤ Γ)
     (hker : ∀ γ : Γ, (γ : SL(2, ℤ)) ∈ Gamma N → ρ γ = 1) {F G : ℍ → ι → ℂ}
     (hFhol : ∀ j, MDiff (fun τ ↦ F τ j)) (hGhol : ∀ j, MDiff (fun τ ↦ G τ j))

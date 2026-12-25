@@ -14,51 +14,59 @@ import Mathlib.NumberTheory.Real.Irrational
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient.BigOperators
 import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
 import TauCeti.RingTheory.Norm.Charpoly.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm factorization of Hecke characteristic polynomials
 
-The characteristic polynomial of the Hecke operator `Tₙ` on the new part `S_k(N, χ)ⁿᵉʷ` of
-`S_k(N, χ)` is `∏_f (X - aₙ(f))` over the newforms `f` of nebentypus `χ`
-(`TauCeti.charpoly_heckeTCuspNewCharEnd`). Grouping the newforms into Galois orbits refines this
-factorization over `ℂ` to one over the character field `ℚ(χ)`:
+The characteristic polynomial of the Hecke operator $`T_n` on the new part $`S_k(N, \chi)^{new}` of
+$`S_k(N, \chi)` is $`\prod_f (X - a_n(f))` over the newforms $`f` of nebentypus $`\chi`
+({name}`TauCeti.charpoly_heckeTCuspNewCharEnd`). Grouping the newforms into Galois orbits refines
+this factorization over $`\mathbb{C}` to one over the character field $`\mathbb{Q}(\chi)`:
 
-`charpoly(Tₙ | S_k(N, χ)ⁿᵉʷ) = ∏_[f] N_{K_f/ℚ(χ)}(X - aₙ(f))`,
+$`\operatorname{charpoly}(T_n \mid S_k(N, \chi)^{\mathrm{new}}) = \prod_{[f]} N_{K_f/\mathbb{Q}(\chi)}(X - a_n(f))`,
 
-the product running over the orbits of the automorphisms of `ℂ` fixing `ℚ(χ)`, where
-`N_{K_f/ℚ(χ)}(X - aₙ(f))` is the characteristic polynomial over `ℚ(χ)` of multiplication by
-`aₙ(f)` on the coefficient field `K_f`
-(`TauCeti.charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`). Over `ℚ`, take a set of
-characters stable under the automorphisms of `ℂ`, such as the Galois orbit of a character. The
-product of the characteristic polynomials of `Tₙ` on the spaces `S_k(N, ψ)ⁿᵉʷ`, for `ψ` in the set,
-is the product of `N_{K_f/ℚ}(X - aₙ(f))` over the Galois orbits of the newforms with nebentypus in
-the set (`TauCeti.prod_charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`). A factor may
-occur more than once, and is a power of a minimal polynomial when `aₙ(f)` does not generate `K_f`.
+the product running over the orbits of the automorphisms of $`\mathbb{C}` fixing
+$`\mathbb{Q}(\chi)`, where $`N_{K_f/\mathbb{Q}(\chi)}(X - a_n(f))` is the characteristic polynomial
+over $`\mathbb{Q}(\chi)` of multiplication by $`a_n(f)` on the coefficient field $`K_f`
+({forward}`TauCeti.charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`). Over $`\mathbb{Q}`,
+take a set of characters stable under the automorphisms of $`\mathbb{C}`, such as the Galois orbit
+of a character. The product of the characteristic polynomials of $`T_n` on the spaces
+$`S_k(N, \psi)^{new}`, for $`\psi` in the set, is the product of $`N_{K_f/\mathbb{Q}}(X - a_n(f))`
+over the Galois orbits of the newforms with nebentypus in the set
+({forward}`TauCeti.prod_charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`). A factor may
+occur more than once, and is a power of a minimal polynomial when $`a_n(f)` does not generate
+$`K_f`.
 
-Both rest on `HeckeRing.GL2.Newform.prod_orbit_X_sub_C_eq_map_charpoly_lmul`: the conjugates of
-`f` over a field `K` correspond to the `K`-embeddings of the field `L` generated over `K` by the
-coefficients of `f`, so `∏_g (X - aₙ(g))` over the orbit of `f` is `∏_σ (X - σ (aₙ(f)))` over these
-embeddings, which is the characteristic polynomial of multiplication by `aₙ(f)` on `L`
-(`TauCeti.Algebra.map_charpoly_lmul_eq_prod_embeddings`). A product over the newforms is grouped
-into products over orbits by `MulAction.prod_subtype_eq_prod_orbit_out`.
+Both rest on {forward}`HeckeRing.GL2.Newform.prod_orbit_X_sub_C_eq_map_charpoly_lmul`: the
+conjugates of $`f` over a field $`K` correspond to the $`K`-embeddings of the field $`L` generated
+over $`K` by the coefficients of $`f`, so $`\prod_g (X - a_n(g))` over the orbit of $`f` is
+$`\prod_{\sigma} (X - \sigma (a_n(f)))` over these embeddings, which is the characteristic
+polynomial of multiplication by $`a_n(f)` on $`L`
+({name}`TauCeti.Algebra.map_charpoly_lmul_eq_prod_embeddings`). A product over the newforms is
+grouped into products over orbits by {name}`MulAction.prod_subtype_eq_prod_orbit_out`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.prod_orbit_X_sub_C_eq_map_charpoly_lmul`: the product of `X - aₙ(g)`
-  over the orbit of `f` over `K` is `N_{L/K}(X - aₙ(f))`.
-* `HeckeRing.GL2.Newform.prod_X_sub_C_eq_prod_map_charpoly_lmul`: over a set of newforms stable
-  under the automorphisms of `ℂ`, the product of `X - aₙ(f)` is the product of
-  `N_{K_f/ℚ}(X - aₙ(f))` over the Galois orbits.
-* `TauCeti.charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`: `charpoly(Tₙ | S_k(N, χ)ⁿᵉʷ)`
-  is the product of `N_{K_f/ℚ(χ)}(X - aₙ(f))` over the orbits.
-* `TauCeti.prod_charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`: over a Galois-stable set
-  of characters, the product of the `charpoly(Tₙ | S_k(N, ψ)ⁿᵉʷ)` is the product of
-  `N_{K_f/ℚ}(X - aₙ(f))` over the Galois orbits.
+* {forward}`HeckeRing.GL2.Newform.prod_orbit_X_sub_C_eq_map_charpoly_lmul`: the product of
+  $`X - a_n(g)` over the orbit of $`f` over $`K` is $`N_{L/K}(X - a_n(f))`.
+* {forward}`HeckeRing.GL2.Newform.prod_X_sub_C_eq_prod_map_charpoly_lmul`: over a set of newforms
+  stable under the automorphisms of $`\mathbb{C}`, the product of $`X - a_n(f)` is the product of
+  $`N_{K_f/\mathbb{Q}}(X - a_n(f))` over the Galois orbits.
+* {forward}`TauCeti.charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`:
+  $`\operatorname{charpoly}(T_n \mid S_k(N, \chi)^{\mathrm{new}})` is the product of
+  $`N_{K_f/\mathbb{Q}(\chi)}(X - a_n(f))` over the orbits.
+* {forward}`TauCeti.prod_charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul`: over a
+  Galois-stable set of characters, the product of the
+  $`\operatorname{charpoly}(T_n \mid S_k(N, \psi)^{\mathrm{new}})` is the product of
+  $`N_{K_f/\mathbb{Q}}(X - a_n(f))` over the Galois orbits.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §6.5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition 2.6.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §6.5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition 2.6.
 -/
 
 public section
@@ -69,10 +77,10 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The norm of `X - aₙ(f)`.** Let `L` be the field generated over `K` by the coefficients of a
-newform `f`. The product of `X - aₙ(g)` over the conjugates `g` of `f` over `K` is
-`N_{L/K}(X - aₙ(f))`, the characteristic polynomial over `K` of multiplication by `aₙ(f)` on
-`L`. -/
+/-- *The norm of $`X - a_n(f)`.* Let {lean}`L` be the field generated over {lean}`K` by the
+coefficients of a newform {lean}`f`. The product of $`X - a_n(g)` over the conjugates $`g` of
+{lean}`f` over {lean}`K` is $`N_{L/K}(X - a_n(f))`, the characteristic polynomial over {lean}`K` of
+multiplication by $`a_n(f)` on {lean}`L`. -/
 theorem prod_orbit_X_sub_C_eq_map_charpoly_lmul {K : Type*} [Field K] [Algebra K ℂ]
     (f : Newform N k) {L : IntermediateField K ℂ}
     (hL : L = IntermediateField.adjoin K
@@ -87,10 +95,11 @@ theorem prod_orbit_X_sub_C_eq_map_charpoly_lmul {K : Type*} [Field K] [Algebra K
   exact Fintype.prod_equiv (orbitEquivAlgHom f hL) _ _ fun g ↦ by
     rw [qExpansion_coeff_eq_orbitEquivAlgHom f hL g n]
 
-/-- **Norm factorization over `ℚ`.** Let `P` be a property of newforms preserved by the
-automorphisms of `ℂ`, such as having its nebentypus in a given Galois orbit of characters. The
-product of `X - aₙ(f)` over the newforms `f` of level `N` and weight `k` with `P` is the product of
-`N_{K_f/ℚ}(X - aₙ(f))` over their Galois orbits, a factorization in `ℚ[X]`. -/
+/-- *Norm factorization over $`\mathbb{Q}`.* Let {lean}`P` be a property of newforms preserved by
+the automorphisms of $`\mathbb{C}`, such as having its nebentypus in a given Galois orbit of
+characters. The product of $`X - a_n(f)` over the newforms $`f` of level {lean}`N` and weight
+{lean}`k` with {lean}`P` is the product of $`N_{K_f/\mathbb{Q}}(X - a_n(f))` over their Galois
+orbits, a factorization in $`\mathbb{Q}[X]`. -/
 theorem prod_X_sub_C_eq_prod_map_charpoly_lmul {P : Newform N k → Prop}
     (hP : ∀ (σ : ℂ ≃ₐ[ℚ] ℂ) (f : Newform N k), P f → P (σ • f)) [Fintype {f // P f}]
     [Fintype {ω : MulAction.orbitRel.Quotient (ℂ ≃ₐ[ℚ] ℂ) (Newform N k) // P ω.out}] (n : ℕ+) :
@@ -113,10 +122,11 @@ open HeckeRing.GL2 HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Norm factorization of Hecke characteristic polynomials** (Diamond–Shurman §6.5). The
-characteristic polynomial of `Tₙ` on `S_k(N, χ)ⁿᵉʷ` is the product of `N_{K_f/ℚ(χ)}(X - aₙ(f))`
-over the orbits of the newforms `f` of nebentypus `χ` under the automorphisms of `ℂ` fixing the
-character field `ℚ(χ)`, a factorization in `ℚ(χ)[X]`. -/
+/-- *Norm factorization of Hecke characteristic polynomials* (Diamond–Shurman §6.5). The
+characteristic polynomial of $`T_n` on $`S_k(N, \chi)^{new}` is the product of
+$`N_{K_f/\mathbb{Q}(\chi)}(X - a_n(f))` over the orbits of the newforms $`f` of nebentypus {lean}`χ`
+under the automorphisms of $`\mathbb{C}` fixing the character field $`\mathbb{Q}(\chi)`, a
+factorization in $`\mathbb{Q}(\chi)[X]`. -/
 theorem charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul {χ : (ZMod N)ˣ →* ℂˣ}
     [Fintype {ω : MulAction.orbitRel.Quotient (ℂ ≃ₐ[CharacterField χ] ℂ) (Newform N k) //
       ω.out.χ = χ}] (n : ℕ+) :
@@ -136,11 +146,12 @@ theorem charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul {χ : (ZMod N)ˣ
   exact Finset.prod_congr rfl fun ω _ ↦ prod_orbit_X_sub_C_eq_map_charpoly_lmul ω.val.out
     (extendScalars_CoefficientField_eq_adjoin ω.val.out ω.property) n
 
-/-- **Norm factorization over `ℚ` on a character orbit** (Diamond–Shurman §6.5). Let `s` be a set
-of characters stable under the automorphisms of `ℂ`, such as the Galois orbit of a character. The
-product of the characteristic polynomials of `Tₙ` on `S_k(N, ψ)ⁿᵉʷ` over `ψ ∈ s` is the product of
-`N_{K_f/ℚ}(X - aₙ(f))` over the Galois orbits of the newforms `f` with nebentypus in `s`, a
-factorization in `ℚ[X]`. -/
+/-- *Norm factorization over $`\mathbb{Q}` on a character orbit* (Diamond–Shurman §6.5). Let
+{lean}`s` be a set of characters stable under the automorphisms of $`\mathbb{C}`, such as the Galois
+orbit of a character. The product of the characteristic polynomials of $`T_n` on
+$`S_k(N, \psi)^{new}` over $`\psi \in s` is the product of $`N_{K_f/\mathbb{Q}}(X - a_n(f))` over
+the Galois orbits of the newforms $`f` with nebentypus in {lean}`s`, a factorization in
+$`\mathbb{Q}[X]`. -/
 theorem prod_charpoly_heckeTCuspNewCharEnd_eq_prod_map_charpoly_lmul
     (s : Finset ((ZMod N)ˣ →* ℂˣ))
     (hs : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, ∀ ψ ∈ s, (Units.map (σ : ℂ →* ℂ)).comp ψ ∈ s)

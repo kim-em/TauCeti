@@ -8,40 +8,55 @@ module
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 import TauCeti.NumberTheory.ModularForms.Norm.Trace
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coset data of the norm map to level one
 
-The general-level valence formula reduces to level one along the norm map
-`ModularForm.norm`: the norm of a form `f` on a finite-index subgroup `Γ ≤ SL(2, ℤ)` is a
-level-one form, and the orders of `f` distribute over its factors. This file sets up the
-multiplicative shape of that reduction for a subgroup of `SL(2, ℤ)`: the coset space `Q Γ`
-indexing the factors, the product `restProd` of the nontrivial factors — so that the norm
-is `f` times `restProd f` — with its boundedness at `Im z → ∞`, and the strict cusp width
-of `Γ` as a strict period at level one.
+The general-level valence formula reduces to level one along the norm map {name}`ModularForm.norm`:
+the norm of a form $`f` on a finite-index subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` is
+a level-one form, and the orders of $`f` distribute over its factors. This file sets up the
+multiplicative shape of that reduction for a subgroup of $`\operatorname{SL}(2, \mathbb{Z})`: the
+coset space $`Q \Gamma` indexing the factors, the product
+{forward (full := TauCeti.ModularForm.NormReduction.restProd)}`restProd` of the nontrivial factors —
+so that the norm is $`f` times
+{forward (full := TauCeti.ModularForm.NormReduction.restProd)}`restProd` of $`f` — with its
+boundedness at $`\operatorname{Im} z \to \infty`, and the strict cusp width of $`\Gamma` as a strict
+period at level one.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.NormReduction.G`, `TauCeti.ModularForm.NormReduction.Q`: a subgroup
-  `Γ ≤ SL(2, ℤ)` viewed in `GL(2, ℝ)` (arithmetic for finite index, by Mathlib's instance),
-  and the coset space indexing the norm factors.
-* `TauCeti.ModularForm.NormReduction.restProd`: the product of the nontrivial slash
-  translates, characterized by `restProd_apply` and bounded at `Im z → ∞`.
-* `TauCeti.ModularForm.NormReduction.strictWidthInfty_mem_strictPeriods_levelOne`: the
-  strict cusp width of `G Γ` is a strict period of the full level-one group.
-* `TauCeti.ModularForm.NormReduction.valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero`:
-  vanishing at the cusp `∞` transfers from a form to its level-one norm.
+* {forward}`TauCeti.ModularForm.NormReduction.G`, {forward}`TauCeti.ModularForm.NormReduction.Q`: a
+  subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` viewed in
+  $`\operatorname{GL}(2, \mathbb{R})` (arithmetic for finite index, by Mathlib's instance), and the
+  coset space indexing the norm factors.
+* {forward}`TauCeti.ModularForm.NormReduction.restProd`: the product of the nontrivial slash
+  translates, characterized by
+  {forward (full := TauCeti.ModularForm.NormReduction.restProd_apply)}`restProd_apply` and bounded
+  at $`\operatorname{Im} z \to \infty`.
+* {forward}`TauCeti.ModularForm.NormReduction.strictWidthInfty_mem_strictPeriods_levelOne`: the
+  strict cusp width of $`G \Gamma` is a strict period of the full level-one group.
+* {forward}`TauCeti.ModularForm.NormReduction.valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero`:
+  vanishing at the cusp $`\infty` transfers from a form to its level-one norm.
 
 ## References
 
-Reduced from AINTLIB's `LeanModularForms` project
-([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), commit `2baa76f742`,
-Apache 2.0, the file
-`projects/LeanModularForms/LeanModularForms/Modularforms/DimGenCongLevels/NormReduction.lean`),
-atop Mathlib's `ModularForm.norm` coset API and this repository's `Norm/Trace` helpers.
+Reduced from AINTLIB's LeanModularForms project
+([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), commit
+[2baa76f742][AINTLIB-2baa76f], Apache 2.0, the file
+[projects/LeanModularForms/…/Modularforms/DimGenCongLevels/NormReduction.lean][NormReduction]),
+atop Mathlib's {name}`ModularForm.norm` coset API and this repository's
+{module}`TauCeti.NumberTheory.ModularForms.Norm.Trace` helpers.
 
-`valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero` comes from a second file of that project,
-`DimGenCongLevels/NormTransfer.lean`, where it is the declaration of the same name.
+{forward (full := TauCeti.ModularForm.NormReduction.valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero)}`valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero`
+comes from a second file of that project, [DimGenCongLevels/NormTransfer.lean][NormTransfer], where
+it is the declaration of the same name.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[NormReduction]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Modularforms/DimGenCongLevels/NormReduction.lean
+[NormTransfer]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Modularforms/DimGenCongLevels/NormTransfer.lean
 -/
 
 open scoped MatrixGroups
@@ -52,7 +67,8 @@ namespace TauCeti.ModularForm.NormReduction
 noncomputable section
 variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 
-/-- View a subgroup `Γ ≤ SL(2, ℤ)` as a subgroup of `GL(2, ℝ)` via the standard coercion. -/
+/-- View a subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` as a subgroup of
+$`\operatorname{GL}(2, \mathbb{R})` via the standard coercion. -/
 @[expose, reducible] public def G (Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ) :=
   (Γ : Subgroup (GL (Fin 2) ℝ))
 
@@ -60,7 +76,8 @@ variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 @[expose, reducible] public def Q (Γ : Subgroup SL(2, ℤ)) : Type :=
   𝒮ℒ ⧸ ((G Γ).subgroupOf 𝒮ℒ)
 
-/-- The strict cusp width of `G Γ` is a strict period of the full level-one group `𝒮ℒ`. -/
+/-- The strict cusp width of {lean}`G Γ` is a strict period of the full level-one group {lean}`𝒮ℒ`.
+-/
 public lemma strictWidthInfty_mem_strictPeriods_levelOne (Γ : Subgroup SL(2, ℤ)) :
     (G Γ).strictWidthInfty ∈ ((𝒮ℒ : Subgroup (GL (Fin 2) ℝ))).strictPeriods := by
   have hle : G Γ ≤ 𝒮ℒ := by
@@ -73,15 +90,15 @@ section RestProd
 variable [Γ.FiniteIndex]
 
 /-- The product of all nontrivial quotient factors appearing in the norm formula: the
-factors of `ModularForm.norm 𝒮ℒ f` other than `f` itself, so that the norm is
-`f * restProd f`. Its value is `restProd_apply`. -/
+factors of {lean}`ModularForm.norm 𝒮ℒ f` other than {lean}`f` itself, so that the norm is
+{lean}`f * restProd f`. Its value is {forward}`restProd_apply`. -/
 public noncomputable def restProd (f : ModularForm (G Γ) k) : ℍ → ℂ := by
   let _ : Fintype (Q Γ) := Fintype.ofFinite (Q Γ)
   let _ : DecidableEq (Q Γ) := Classical.decEq _
   exact (Finset.univ.erase (⟦(1 : 𝒮ℒ)⟧ : Q Γ)).prod fun q ↦
     SlashInvariantForm.quotientFunc (ℋ := 𝒮ℒ) (𝒢 := G Γ) (k := k) f q
 
-/-- The value of `restProd`: the product of the nontrivial quotient factors, for any
+/-- The value of {name}`restProd`: the product of the nontrivial quotient factors, for any
 choice of the finiteness and decidability instances on the coset space. -/
 @[simp] public lemma restProd_apply [Fintype (Q Γ)] [DecidableEq (Q Γ)]
     (f : ModularForm (G Γ) k) (τ : ℍ) :
@@ -90,7 +107,7 @@ choice of the finiteness and decidability instances on the coset space. -/
   unfold restProd
   congr!
 
-/-- The norm of `f` splits off the identity coset: it is `f` times the product of the
+/-- The norm of {lean}`f` splits off the identity coset: it is {lean}`f` times the product of the
 nontrivial factors. -/
 public lemma norm_apply_eq_mul_restProd (f : ModularForm (G Γ) k) (τ : ℍ) :
     _root_.ModularForm.norm 𝒮ℒ f τ = f τ * restProd f τ := by
@@ -107,7 +124,7 @@ public lemma norm_apply_eq_mul_restProd (f : ModularForm (G Γ) k) (τ : ℍ) :
       rw [restProd_apply, Finset.prod_apply, ← hone]
       exact (Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ _)).symm
 
-/-- The product `restProd` is bounded at `Im z → ∞`. -/
+/-- The product {name}`restProd` is bounded at $`\operatorname{Im} z \to \infty`. -/
 public lemma isBoundedAtImInfty_restProd (f : ModularForm (G Γ) k) :
     IsBoundedAtImInfty (restProd f) := by
   have : Fact (IsCusp OnePoint.infty (𝒮ℒ : Subgroup (GL (Fin 2) ℝ))) :=
@@ -120,8 +137,9 @@ public lemma isBoundedAtImInfty_restProd (f : ModularForm (G Γ) k) :
       simpa [IsBoundedAtImInfty] using
         TauCeti.SlashInvariantForm.isBoundedAtImInfty_quotientFunc f q
 
-/-- **The norm inherits vanishing at the cusp `∞`**: if `f` tends to `0` at `i∞`, so does its
-level-one norm. The cusp-side counterpart of the interior domination in `Norm/Order.lean`. -/
+/-- *The norm inherits vanishing at the cusp $`\infty`*: if {lean}`f` tends to $`0` at $`i\infty`,
+so does its level-one norm. The cusp-side counterpart of the interior domination in
+{module -checked}`TauCeti.NumberTheory.ModularForms.Norm.Order`. -/
 public lemma valueAtInfty_norm_eq_zero_of_valueAtInfty_eq_zero (f : ModularForm (G Γ) k)
     (hval0 : valueAtInfty (f : ℍ → ℂ) = 0) :
     valueAtInfty (⇑(_root_.ModularForm.norm 𝒮ℒ f)) = 0 := by

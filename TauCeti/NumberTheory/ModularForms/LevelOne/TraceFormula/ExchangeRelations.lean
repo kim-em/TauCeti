@@ -67,13 +67,16 @@ Right multiplication by $`g \in \Gamma` on $`\mathcal{R}_n` is the representatio
 {name}`Representation.ofMulAction` of $`\operatorname{PSL}(2, \mathbb{Z})^{mop}` on
 $`k[\mathcal{M}_n]` at {forward_lean}`MulOpposite.op g`; $`U` is written
 $`(T : \operatorname{PSL}(2, \mathbb{Z})) \cdot S` there. Left multiplication by the class of
-$`g \in \operatorname{SL}(2, \mathbb{Z})` is `Representation.ofMulAction k SL(2, ℤ) ℳₙ g`, the
-simp-normal form given by {name}`TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`.
+$`g \in \operatorname{SL}(2, \mathbb{Z})` is
+{forward_lean (ns := TauCeti)}`fun [Semiring k] => Representation.ofMulAction k (Matrix.SpecialLinearGroup (Fin 2) ℤ) (TraceFormulaMatrixModule n) g`,
+the simp-normal form given by {name}`TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`.
 
 The right coset $`M \Gamma` is the orbit of $`M` under $`\operatorname{PSL}(2, \mathbb{Z})^{mop}`,
-that is, its class in the quotient by `MulAction.orbitRel PSL(2, ℤ)ᵐᵒᵖ ℳₙ`. The coset sums
-$`K \mapsto \langle\xi, K\rangle` form the finitely supported function
-`ξ.coeff.mapDomain (Quotient.mk (MulAction.orbitRel PSL(2, ℤ)ᵐᵒᵖ ℳₙ))`, the coefficients of the
+that is, its class in the quotient by
+{forward_lean (ns := TauCeti)}`MulAction.orbitRel (Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n)`.
+The coset sums $`K \mapsto \langle\xi, K\rangle` form the finitely supported function
+{forward_lean (ns := TauCeti)}`fun [Semiring k] (ξ : MonoidAlgebra k (TraceFormulaMatrixModule n)) => ξ.coeff.mapDomain (Quotient.mk (MulAction.orbitRel (Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n)))`
+of $`\xi`, the coefficients of the
 orbit-sum map {name}`MonoidAlgebra.mapDomainLinearMap` in simp-normal form.
 
 Popa and Zagier work over $`\mathbb{Q}`. Theorem 2(a) only needs $`2` and $`3` to be cancellable in

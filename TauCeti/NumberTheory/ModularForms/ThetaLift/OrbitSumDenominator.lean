@@ -9,43 +9,53 @@ public import TauCeti.NumberTheory.ModularForms.ThetaLift.ProjectionDenominator
 import TauCeti.Analysis.InnerProductSpace.Projection.FixedSubspace
 import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators of projections to a line through orbit sums
 
-Let the projection to the line `ℂ ∙ φ` have denominator at most `β` at an ultrametric place
-(`TauCeti.ThetaLift.DenominatorLe`), and let `U i`, for `i` in a finite set `s`, be linear
-isometries fixing `φ`, such as the operators of a finite central action that fixes a theta lift.
-The denominator bound applies to the orbit sum `∑ i ∈ s, U i y` instead of `y`. Each translate has
-the same projection to the line as `y`, so the pairing of `y'` with the projection of `y` is
-controlled at the cost of the factor `‖place s.card‖`. At a place to `ℂ_[p]` the inverse of this
-factor is the `p`-part `p ^ v_p(s.card)` of `s.card`.
+Let the projection to the line $`\mathbb{C} \cdot \varphi` have denominator at most $`\beta` at an
+ultrametric place ({name}`TauCeti.ThetaLift.DenominatorLe`), and let $`U(i)`, for $`i` in a finite
+set $`s`, be linear isometries fixing $`\varphi`, such as the operators of a finite central action
+that fixes a theta lift. The denominator bound applies to the orbit sum $`\sum_{i \in s} U(i)(y)`
+instead of $`y`. Each translate has the same projection to the line as $`y`, so the pairing of $`y'`
+with the projection of $`y` is controlled at the cost of the factor
+$`\lVert \operatorname{place}(\# s) \rVert`. At a place to $`\mathbb{C}_p` the inverse of this
+factor is the $`p`-part $`p^{v_p(\# s)}` of $`\# s`.
 
-Only the orbit sum has to be integral and admissible; `y` itself need not be. This is the intended
+Only the orbit sum has to be integral and admissible; $`y` itself need not be. This is the intended
 use: for example, the orbit sum of a test form can be orthogonal to the false lifts while the test
-form is not. When `y` itself is integral and admissible,
-`TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le` applies to `y` directly, without the
-loss of the factor `‖place s.card‖`.
+form is not. When $`y` itself is integral and admissible,
+{name}`TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le` applies to $`y` directly,
+without the loss of the factor $`\lVert \operatorname{place}(\# s) \rVert`.
 
 ## Main results
 
-* `TauCeti.ThetaLift.DenominatorLe.norm_card_mul_inner_starProjection_le`: the bound
-  `exp(-r * β) * ‖place (s.card * ⟪y', pr y⟫)‖ ≤ 1` for the projection `pr` to `ℂ ∙ φ`.
-* `TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le_exp_mul_pow`: at a place to
-  `ℂ_[p]`, `‖place ⟪pr y', pr y⟫‖ ≤ exp(r * β) * p ^ v_p(s.card)`.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.norm_card_mul_inner_starProjection_le`: the bound
+  $`\exp(-r \beta) \cdot \lVert \operatorname{place}(\# s \cdot \langle y', \operatorname{pr}(y) \rangle) \rVert \le 1`
+  for the projection $`\operatorname{pr}` to $`\mathbb{C} \cdot \varphi`.
+* {forward}`TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le_exp_mul_pow`: at a place to
+  $`\mathbb{C}_p`,
+  $`\lVert \operatorname{place}(\langle \operatorname{pr}(y'), \operatorname{pr}(y) \rangle) \rVert \le \exp(r \beta) \cdot p^{v_p(\# s)}`.
 
 ## References
 
-The statements follow `New.Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le` and
-`New.Selmer.DenominatorLe.norm_inner_starProjection_le` in
-`grh/src/New/OneLift/HeckeValues/CentralAction.lean` of
+The statements follow the source's version of
+{forward}`TauCeti.ThetaLift.DenominatorLe.norm_card_mul_inner_starProjection_le` and the source's
+version of {name}`TauCeti.ThetaLift.DenominatorLe.norm_inner_starProjection_le` in
+[grh/src/New/OneLift/HeckeValues/CentralAction.lean][CentralAction] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC). There the
-operators are the normalized central action on algebraic forms and the sum runs over the classes
-of `U(1)`; here they are any finite family of linear isometries fixing `φ`, and the integrality of
-the orbit sum is a hypothesis.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC). There the operators are the normalized central action on algebraic forms and the sum runs over
+the classes of $`U(1)`; here they are any finite family of linear isometries fixing $`\varphi`, and
+the integrality of the orbit sum is a hypothesis.
 
 Adapted from Tau Ceti PR #48137 by suii00.
+
+[CentralAction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/CentralAction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,10 +68,12 @@ namespace TauCeti.ThetaLift
 
 variable {ι κ E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- Let the projection to `ℂ ∙ φ` have denominator at most `β` at `place`, and let `U i` for
-`i ∈ s` be linear isometries fixing `φ`. If the orbit sum `∑ i ∈ s, U i y` is locally integral and
-admissible, then `s.card` times the pairing of a globally integral `y'` with the projection of `y`
-satisfies `exp(-r * β) * ‖place (s.card * ⟪y', pr y⟫)‖ ≤ 1`. -/
+/-- Let the projection to $`\mathbb{C} \cdot \varphi` have denominator at most {lean}`β` at
+{lean}`place`, and let $`U(i)` for $`i \in s` be linear isometries fixing {lean}`φ`. If the orbit
+sum {lean}`∑ i ∈ s, U i y` is locally integral and admissible, then {lean}`s.card` times the pairing
+of a globally integral {lean}`y'` with the projection of {lean}`y` satisfies
+$`\exp(-r \beta) \cdot \lVert \operatorname{place}(\# s \cdot \langle y', \operatorname{pr}(y) \rangle) \rVert \le 1`.
+-/
 theorem DenominatorLe.norm_card_mul_inner_starProjection_le {p : ℕ} [Fact p.Prime] {K : Type*}
     [SeminormedRing K] [NormMulClass K] [IsUltrametricDist K] {place : ℂ →+* K}
     {b : Basis ι ℂ E} {φ : E} {admissible : Submodule ℂ E} {r : ℕ} {β : ℝ}
@@ -80,9 +92,10 @@ theorem DenominatorLe.norm_card_mul_inner_starProjection_le {p : ℕ} [Fact p.Pr
   rwa [Submodule.starProjection_sum_linearIsometry_apply _ U s hfix, ← Nat.cast_smul_eq_nsmul ℂ,
     inner_smul_right] at hpair
 
-/-- At a place to `ℂ_[p]`, under the hypotheses of
-`DenominatorLe.norm_card_mul_inner_starProjection_le` with `s` nonempty, the pairing of the
-projections of `y'` and `y` to `ℂ ∙ φ` has norm at most `exp(r * β) * p ^ v_p(s.card)`. -/
+/-- At a place to $`\mathbb{C}_p`, under the hypotheses of
+{name}`DenominatorLe.norm_card_mul_inner_starProjection_le` with {lean}`s` nonempty, the pairing of
+the projections of {lean}`y'` and {lean}`y` to $`\mathbb{C} \cdot \varphi` has norm at most
+$`\exp(r \beta) \cdot p^{v_p(\# s)}`. -/
 theorem DenominatorLe.norm_inner_starProjection_le_exp_mul_pow {p : ℕ} [Fact p.Prime]
     {place : ℂ →+* ℂ_[p]} {b : Basis ι ℂ E} {φ : E} {admissible : Submodule ℂ E} {r : ℕ}
     {β : ℝ} (h : DenominatorLe p place b (ℂ ∙ φ) admissible r β) (U : κ → E →ₗᵢ[ℂ] E)

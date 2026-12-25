@@ -8,18 +8,20 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.PoincareMap
 public import TauCeti.RepresentationTheory.Intertwining.ProjectedPairing
 
+set_option doc.verso true
+
 /-!
 # Periods of normalized projected Poincaré maps
 
-Pair a normalized translate of a Poincaré map against a test form in the good subspace.
-The orthogonal projector disappears from the pairing and the translation is replaced by
-an inverse translation of the test form. Thus the projected map itself can be constructed
-from a period on the good subspace, without first taking Riesz representatives in the
-ambient space. The projection hypothesis applies to central idempotents of the group
-algebra by `Representation.isSymmetricProjection_asAlgebraHom_of_mem_centralIdempotents`.
+Pair a normalized translate of a Poincaré map against a test form in the good subspace. The
+orthogonal projector disappears from the pairing and the translation is replaced by an inverse
+translation of the test form. Thus the projected map itself can be constructed from a period on the
+good subspace, without first taking Riesz representatives in the ambient space. The projection
+hypothesis applies to central idempotents of the group algebra by
+{name (scope := "TauCeti.RepresentationTheory.GroupAlgebra.OrthogonalIdempotent")}`Representation.isSymmetricProjection_asAlgebraHom_of_mem_centralIdempotents`.
 
-The Poincaré period and normalization are those of `New.Data.poincareAt` and
-`New.Data.normalizedPoincare` in [lsernau/grh-lean][short-proof].
+The Poincaré period and normalization are those of the source's definition New.Data.poincareAt and
+the source's definition New.Data.normalizedPoincare in [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
 -/

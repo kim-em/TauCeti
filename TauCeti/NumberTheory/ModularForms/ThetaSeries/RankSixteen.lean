@@ -8,43 +8,47 @@ module
 public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.NumberTheory.IntegralLattice.EvenUnimodular.Genus
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta series does not determine the lattice
 
-Every even unimodular lattice of rank `16` has theta series `E₄²`
-(`ZLattice.IsEven.thetaSeries_eq_E₄_sq`). Transferred to the real model of a positive definite
-rational lattice, this applies to `E₈ ⊕ E₈` (`TauCeti.IntegralLattice.e8PowLattice 2`) and `D₁₆⁺`
-(`TauCeti.IntegralLattice.checkerboardPlusLattice (8 * 2) _`), which are even and unimodular of rank
-`16`, so their real models have the same theta series. The index of `D₁₆⁺` is written `8 * 2`
-rather than `16` on purpose: this is the form in which
-`TauCeti.IntegralLattice.isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` states the
-non-isometry at `k = 2`, so the two halves below are about the same term.
+Every even unimodular lattice of rank $`16` has theta series $`E_4^2`
+({name}`ZLattice.IsEven.thetaSeries_eq_E₄_sq`). Transferred to the real model of a positive definite
+rational lattice, this applies to $`E_8 \oplus E_8` ({lean}`TauCeti.IntegralLattice.e8PowLattice 2`)
+and $`D_{16}^+` ({lean}`TauCeti.IntegralLattice.checkerboardPlusLattice (8 * 2) _`), which are even
+and unimodular of rank $`16`, so their real models have the same theta series. The index of
+$`D_{16}^+` is written $`8 \cdot 2` rather than $`16` on purpose: this is the form in which
+{name}`TauCeti.IntegralLattice.isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` states the
+non-isometry at $`k = 2`, so the two halves below are about the same term.
 
-The two lattices are nevertheless not isometric: the roots of `E₈ ⊕ E₈` span it, while those of
-`D₁₆⁺` lie in the checkerboard lattice `D₁₆` of index two. A real linear isometry carrying one real
-model onto the other would induce an isometry of the rational lattices
-(`TauCeti.IntegralLattice.Isometry.ofRealModel`), so no such isometry exists. Together these say
-that the theta series of a positive definite lattice does not determine its isometry class, even
+The two lattices are nevertheless not isometric: the roots of $`E_8 \oplus E_8` span it, while those
+of $`D_{16}^+` lie in the checkerboard lattice $`D_{16}` of index two. A real linear isometry
+carrying one real model onto the other would induce an isometry of the rational lattices
+({name}`TauCeti.IntegralLattice.Isometry.ofRealModel`), so no such isometry exists. Together these
+say that the theta series of a positive definite lattice does not determine its isometry class, even
 among the even unimodular lattices of a given rank.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.thetaSeries_realModel_eq_E₄_sq`: the real model of an even unimodular
-  positive definite rational lattice of rank `16` has theta series `E₄²`.
-* `TauCeti.IntegralLattice.thetaSeries_realModel_e8PowLattice_two`: `Θ_{E₈ ⊕ E₈} = E₄²`.
-* `TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardPlusLattice_sixteen`:
-  `Θ_{D₁₆⁺} = E₄²`.
-* `TauCeti.IntegralLattice.not_forall_exists_map_eq_of_thetaSeries_eq`: there are even unimodular
-  full lattices with equal theta series that are not carried onto each other by any linear
-  isometry of the ambient spaces.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_eq_E₄_sq`: the real model of an even
+  unimodular positive definite rational lattice of rank $`16` has theta series $`E_4^2`.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_e8PowLattice_two`:
+  $`\Theta_{E_8 \oplus E_8} = E_4^2`.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardPlusLattice_sixteen`:
+  $`\Theta_{D_{16}^+} = E_4^2`.
+* {forward}`TauCeti.IntegralLattice.not_forall_exists_map_eq_of_thetaSeries_eq`: there are even
+  unimodular full lattices with equal theta series that are not carried onto each other by any
+  linear isometry of the ambient spaces.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VII, §6.6.
-* J. Milnor, *Eigenvalues of the Laplace operator on certain manifolds*, Proc. Nat. Acad. Sci.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VII, §6.6.
+* J. Milnor, _Eigenvalues of the Laplace operator on certain manifolds_, Proc. Nat. Acad. Sci.
   U.S.A. 51 (1964), 542.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 16, §1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 16, §1.
 -/
 
 public section
@@ -57,8 +61,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
 /-! ### The theta series -/
 
-/-- **The theta series of an even unimodular lattice of rank `16` is `E₄²`**, for the real model of
-a positive definite rational lattice. -/
+/-- *The theta series of an even unimodular lattice of rank $`16` is $`E_4^2`*, for the real model
+of a positive definite rational lattice. -/
 theorem thetaSeries_realModel_eq_E₄_sq {M : IntegralLattice V} (hM : M.IsPosDef)
     (heM : M.IsEven) (huM : M.IsUnimodular) (hV : Module.finrank ℚ V = 16) :
     ZLattice.thetaSeries (M.realModel hM) = E₄ ^ 2 :=
@@ -66,12 +70,12 @@ theorem thetaSeries_realModel_eq_E₄_sq {M : IntegralLattice V} (hM : M.IsPosDe
     ((M.isUnimodular_realModel_iff hM).mpr huM)
     (by rw [RealModelSpace.finrank_eq, finrank_carrier, hV])
 
-/-- **The theta series of `E₈ ⊕ E₈` is `E₄²`.** -/
+/-- *The theta series of $`E_8 \oplus E_8` is $`E_4^2`.* -/
 theorem thetaSeries_realModel_e8PowLattice_two :
     ZLattice.thetaSeries ((e8PowLattice 2).realModel (isPosDef_e8PowLattice 2)) = E₄ ^ 2 :=
   thetaSeries_realModel_eq_E₄_sq _ (isEven_e8PowLattice 2) (isUnimodular_e8PowLattice 2) (by simp)
 
-/-- **The theta series of `D₁₆⁺` is `E₄²`.** -/
+/-- *The theta series of $`D_{16}^+` is $`E_4^2`.* -/
 theorem thetaSeries_realModel_checkerboardPlusLattice_sixteen :
     ZLattice.thetaSeries ((checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).realModel
       (isPosDef_checkerboardPlusLattice _ _)) = E₄ ^ 2 :=
@@ -80,9 +84,10 @@ theorem thetaSeries_realModel_checkerboardPlusLattice_sixteen :
 
 /-! ### Non-isometry -/
 
-/-- **The theta series does not determine the lattice.** There are even unimodular full lattices
-`L ⊆ E` and `M ⊆ F` with `Θ_L = Θ_M` such that no linear isometry `E ≃ F` carries `L` onto `M`:
-the real models of `E₈ ⊕ E₈` and `D₁₆⁺`, whose theta series are both `E₄²`. -/
+/-- *The theta series does not determine the lattice.* There are even unimodular full lattices
+$`L \subseteq E` and $`M \subseteq F` with $`\Theta_L = \Theta_M` such that no linear isometry
+$`E \simeq F` carries $`L` onto $`M`: the real models of $`E_8 \oplus E_8` and $`D_{16}^+`, whose
+theta series are both $`E_4^2`. -/
 theorem not_forall_exists_map_eq_of_thetaSeries_eq :
     ¬ ∀ (E F : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
       [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]

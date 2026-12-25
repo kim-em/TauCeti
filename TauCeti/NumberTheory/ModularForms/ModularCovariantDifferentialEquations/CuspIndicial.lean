@@ -13,6 +13,8 @@ public import TauCeti.NumberTheory.ModularForms.Derivative.SerreIterate
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.E2.CuspFunction
 
+set_option doc.verso true
+
 /-!
 # The indicial test for monic modular differential equations
 
@@ -32,7 +34,7 @@ namespace TauCeti.ModularCovariantDifferentialEquations
 open TauCeti.EisensteinSeries
 
 /-- Eventual initial holomorphy on canonical lifts suffices for every Serre iterate
-`serreIter k j f`. -/
+{lean}`serreIter k j f`. -/
 theorem eventually_mdifferentiableAt_serreIter_lift (k : ℤ) {f : ℍ → ℂ}
     (h0 : ∀ᶠ q in 𝓝[≠] (0 : ℂ), q ∈ Complex.slitPlane →
       MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ, ℂ) (f) (ofComplex (Function.Periodic.invQParam 1 q)))
@@ -79,7 +81,7 @@ def monicSerreOperator (s : ℕ) (b : Fin s → ℍ → ℂ)
     monicSerreOperator s b J τ = J s τ + ∑ j : Fin s, b j τ * J j.val τ := by
   simp only [monicSerreOperator, Pi.add_apply, Finset.sum_apply, Pi.mul_apply]
 
-/-- The scalar factor of a width-one cusp representation with integral shift `n`. -/
+/-- The scalar factor of a width-one cusp representation with integral shift {lean}`n`. -/
 def cuspPrefactor (n : ℤ) (r q : ℂ) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I * r * Function.Periodic.invQParam 1 q) * q ^ n
 
@@ -117,8 +119,8 @@ theorem isCuspRep_iff (n : ℤ) (r : ℂ) (F : ℍ → ℂ) (v : ℂ → ℂ) (q
       _root_.UpperHalfPlane.cuspFunction 1 F q = cuspPrefactor n r q * v q :=
   Iff.rfl
 
-/-- This predicate asserts that `v` is analytic at 0 and represents the width-one cusp
-function of `F` with prefactor `cuspPrefactor n r` near 0. -/
+/-- This predicate asserts that {lean}`v` is analytic at 0 and represents the width-one cusp
+function of {lean}`F` with prefactor {lean}`cuspPrefactor n r` near 0. -/
 def HasShiftedCuspGerm (n : ℤ) (r : ℂ) (F : ℍ → ℂ) (v : ℂ → ℂ) : Prop :=
   AnalyticAt ℂ v 0 ∧ ∀ᶠ q in 𝓝[≠] (0 : ℂ), IsCuspRep n r F v q
 
@@ -316,7 +318,7 @@ theorem HasShiftedCuspGerm.eventually_isCuspRep_shiftedSerreCuspGerm
         shifted_serre_next_on_slit j hqslit hq₁ (hqmd hqslit)
           hrep hqan.differentiableAt
 
-/-- The polynomial contributed by the first `j` changing-weight Serre steps. -/
+/-- The polynomial contributed by the first {lean}`j` changing-weight Serre steps. -/
 def serreIndicialFactorEval (k : ℤ) (j : ℕ) (X : ℂ) : ℂ :=
   ∏ t ∈ Finset.range j, (X - ((k + 2 * (t : ℤ) : ℤ) : ℂ) / 12)
 
@@ -466,9 +468,9 @@ private theorem actual_cusp_monic_eq_zero_at_cusp
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := tendsto_const_nhds
   exact tendsto_nhds_unique (hleft.congr' hEpos) hright
 
-/-- If a Serre solution has a shifted convergent initial cusp germ with `v₀ 0 ≠ 0`,
-and the lower coefficients have analytic cusp germs with values `b0` at zero, then
-`serreIndicialPolynomialEval k s b0` vanishes at the exponent `n + r`.
+/-- If a Serre solution has a shifted convergent initial cusp germ with {lean}`v₀ 0 ≠ 0`,
+and the lower coefficients have analytic cusp germs with values {lean}`b0` at zero, then
+{lean}`serreIndicialPolynomialEval k s b0` vanishes at the exponent $`n + r`.
 The monic equation is required eventually on the canonical slit-plane cusp lifts. -/
 theorem serreIndicialPolynomialEval_apply_eq_zero_of_monicSerreOperator_eq_zero
     (k n : ℤ) (r : ℂ) (s : ℕ)

@@ -10,43 +10,46 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
 public import TauCeti.NumberTheory.ModularForms.Newforms.CoprimeFilter.Basic
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.CharacterSpace
 public import TauCeti.NumberTheory.ModularForms.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms supported on multiples of an index prime to the level
 
-A nonzero cusp form `F ∈ S_k(Γ₁(M), χ)` can have its `q`-expansion supported on the multiples
-of `q` when `q` divides the level — the level-raises `V_q` from level `M / q` are exactly such
-forms. When `q` is prime to `M` this cannot happen: such an `F` is `0`
-(`TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`).
+A nonzero cusp form $`F \in S_k(\Gamma_1(M), \chi)` can have its $`q`-expansion supported on the
+multiples of $`q` when $`q` divides the level — the level-raises $`V_q` from level $`M / q` are
+exactly such forms. When $`q` is prime to $`M` this cannot happen: such an $`F` is $`0`
+({forward}`TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`).
 
-The argument first descends `F` at the same level: read at level `q M`, where `q` divides the
-level, `F` is `V_q G` on coefficients for some `G ∈ S_k(Γ₁(M), χ)`
-(`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd`, which holds for every
-`q ≠ 0`). For a prime `q ∤ M` the Hecke operator `T_q` is `U_q + χ(q) q^{k-1} V_q` on
-coefficients, so `V_q F = (χ(q) q^{k-1})⁻¹ (T_q F - G)` is again a form of level `M`, and
-iterating gives `V_{q^j} G ∈ S_k(Γ₁(M), χ)` for every `j`. Their `q`-expansions vanish below
-`q^j`, so the Sturm bound forces `G = 0`, and then `F = 0`. A composite `q ≠ 1` prime to `M`
-reduces to any of its prime factors.
+The argument first descends $`F` at the same level: read at level $`q M`, where $`q` divides the
+level, $`F` is $`V_q G` on coefficients for some $`G \in S_k(\Gamma_1(M), \chi)`
+({name}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd`, which holds for every
+$`q \ne 0`). For a prime $`q \nmid M` the Hecke operator $`T_q` is $`U_q + \chi(q) q^{k-1} V_q` on
+coefficients, so $`V_q F = (\chi(q) q^{k-1})^{-1} (T_q F - G)` is again a form of level $`M`, and
+iterating gives $`V_{q^j} G \in S_k(\Gamma_1(M), \chi)` for every $`j`. Their $`q`-expansions vanish
+below $`q^j`, so the Sturm bound forces $`G = 0`, and then $`F = 0`. A composite $`q \ne 1` prime to
+$`M` reduces to any of its prime factors.
 
 The consequence used in newform theory is that a prime away from the level can be dropped from
-a coprimality condition on the coefficients: if `a_n(h) = 0` at every `n` coprime to `L M`, then
-`a_n(h) = 0` at every `n` coprime to `M`
-(`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`). This is what
+a coprimality condition on the coefficients: if $`a_n(h) = 0` at every $`n` coprime to $`L M`, then
+$`a_n(h) = 0` at every $`n` coprime to $`M`
+({forward}`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`). This is what
 lets strong multiplicity one ignore finitely many primes outside the level.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`: for `q ≠ 1` prime to `M`, a form of
-  `S_k(Γ₁(M), χ)` supported on the multiples of `q` is `0`.
-* `TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`: vanishing of
-  the coefficients at the indices coprime to `L M` implies vanishing at those coprime to `M`.
+* {forward}`TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`: for $`q \ne 1` prime to $`M`, a
+  form of $`S_k(\Gamma_1(M), \chi)` supported on the multiples of $`q` is $`0`.
+* {forward}`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`: vanishing of
+  the coefficients at the indices coprime to $`L M` implies vanishing at those coprime to $`M`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.8 and Theorem 4.6.12, where the auxiliary
-  level `L` of strong multiplicity one is reduced to the level of the form.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Proposition 5.3.1 (the action of `T_p` on `q`-expansions) and Section 5.7.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.8 and Theorem 4.6.12, where the
+  auxiliary level $`L` of strong multiplicity one is reduced to the level of the form.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  Proposition 5.3.1 (the action of $`T_p` on $`q`-expansions) and Section 5.7.
 -/
 
 public section
@@ -59,10 +62,11 @@ namespace TauCeti
 
 variable {M : ℕ} [NeZero M] {k : ℤ}
 
-/-- **`T_q` on a `V_q`-image, for `q` prime to the level.** If `A, B ∈ S_k(Γ₁(M), χ)` and `A` is
-`V_q B` on coefficients, then `C = (χ(q) q^{k-1})⁻¹ (T_q A - B)` is `V_q A` on coefficients,
-since `a_n(T_q A) = a_{qn}(A) + χ(q) q^{k-1} a_{n/q}(A) = a_n(B) + χ(q) q^{k-1} a_{n/q}(A)`.
-So `V_q A` is again a form of level `M`. -/
+/-- *$`T_q` on a $`V_q`-image, for {lean}`q` prime to the level.* If
+$`A, B \in S_k(\Gamma_1(M), \chi)` and {lean}`A` is $`V_q B` on coefficients, then
+$`C = (\chi(q) q^{k-1})^{-1} (T_q A - B)` is $`V_q A` on coefficients, since
+$`a_n(T_q A) = a_{qn}(A) + \chi(q) q^{k-1} a_{n/q}(A) = a_n(B) + \chi(q) q^{k-1} a_{n/q}(A)`. So
+$`V_q A` is again a form of level {lean}`M`. -/
 private theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_coprime {q : ℕ}
     (hq : q.Prime) (hqM : q.Coprime M) {χ : (ZMod M)ˣ →* ℂˣ}
     {A B : CuspForm ((Gamma1 M).map (mapGL ℝ)) k} (hA : A ∈ cuspFormCharSpace k χ)
@@ -89,7 +93,7 @@ private theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_copr
   · simp
 
 omit [NeZero M] in
-/-- A form which is `V_q` of another on coefficients is `0` exactly when the other one is. -/
+/-- A form which is $`V_q` of another on coefficients is $`0` exactly when the other one is. -/
 private theorem eq_zero_iff_of_qExpansion_coeff_eq_ite_dvd {q : ℕ} (hq : 0 < q)
     {A B : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hAB : ∀ n, (qExpansion 1 A).coeff n = if q ∣ n then (qExpansion 1 B).coeff (n / q) else 0) :
@@ -103,9 +107,10 @@ private theorem eq_zero_iff_of_qExpansion_coeff_eq_ite_dvd {q : ℕ} (hq : 0 < q
   · rw [hAB n, hB0]
     simp [qExpansion_zero]
 
-/-- **Iterating `T_q` away from the level.** If `A, B ∈ S_k(Γ₁(M), χ)`, `A` is `V_q B` on
-coefficients and `B ≠ 0`, then for every `j` some nonzero form of `S_k(Γ₁(M), χ)` has
-`q`-expansion vanishing below `q ^ j`: the forms `V_{q^i} B` all have level `M`. -/
+/-- *Iterating $`T_q` away from the level.* If $`A, B \in S_k(\Gamma_1(M), \chi)`, {lean}`A` is
+$`V_q B` on coefficients and $`B \ne 0`, then for every {lean}`j` some nonzero form of
+$`S_k(\Gamma_1(M), \chi)` has {lean}`q`-expansion vanishing below $`q^j`: the forms $`V_{q^i} B` all
+have level {lean}`M`. -/
 private theorem exists_ne_zero_forall_lt_pow_qExpansion_coeff_eq_zero {q : ℕ} (hq : q.Prime)
     (hqM : q.Coprime M) {χ : (ZMod M)ˣ →* ℂˣ} {A B : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hA : A ∈ cuspFormCharSpace k χ) (hB : B ∈ cuspFormCharSpace k χ)
@@ -138,10 +143,10 @@ private theorem exists_ne_zero_forall_lt_pow_qExpansion_coeff_eq_zero {q : ℕ} 
       exact hBv m (by rw [pow_succ, mul_comm] at hn; exact Nat.lt_of_mul_lt_mul_right hn)
     · rfl
 
-/-- **Away from the level, no nonzero form is supported on the multiples of an index.** For
-`q ≠ 1` prime to `M`, a form `F ∈ S_k(Γ₁(M), χ)` whose `q`-expansion is supported on the
-multiples of `q` is `0`. Compare the level-raises `V_q` from level `M / q`, which are nonzero
-forms of this kind when `q ∣ M`. -/
+/-- *Away from the level, no nonzero form is supported on the multiples of an index.* For $`q \ne 1`
+prime to {lean}`M`, a form $`F \in S_k(\Gamma_1(M), \chi)` whose {lean}`q`-expansion is supported on
+the multiples of {lean}`q` is $`0`. Compare the level-raises $`V_q` from level $`M / q`, which are
+nonzero forms of this kind when $`q \mid M`. -/
 theorem eq_zero_of_qExpansionSupportedOnDvd_of_coprime {q : ℕ} (hq : q ≠ 1)
     (hqM : q.Coprime M) {χ : (ZMod M)ˣ →* ℂˣ} {F : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hFχ : F ∈ cuspFormCharSpace k χ) (hF : QExpansionSupportedOnDvd q F) : F = 0 := by
@@ -164,10 +169,11 @@ theorem eq_zero_of_qExpansionSupportedOnDvd_of_coprime {q : ℕ} (hq : q ≠ 1)
     hBv i ((Nat.lt_succ_of_le hi).trans (Nat.lt_pow_self hp.one_lt))]
   simp [qExpansion_zero]
 
-/-- **Dropping a prime away from the level from a coprimality condition.** If
-`h ∈ S_k(Γ₁(M), χ)` has `a_n(h) = 0` at every `n` coprime to `q M`, for a prime `q` prime to
-`M`, then `a_n(h) = 0` at every `n` coprime to `M`: its coprime-to-`M` filter is supported on
-the multiples of `q`, at a level prime to `q`. -/
+/-- *Dropping a prime away from the level from a coprimality condition.* If
+$`h \in S_k(\Gamma_1(M), \chi)` has $`a_n(h) = 0` at every {lean}`n` coprime to $`q M`, for a prime
+{lean}`q` prime to {lean}`M`, then $`a_n(h) = 0` at every {lean}`n` coprime to {lean}`M`: its
+coprime-to-{lean}`M` filter is supported on the multiples of {lean}`q`, at a level prime to
+{lean}`q`. -/
 private theorem qExpansion_coeff_eq_zero_of_forall_coprime_prime_mul {q : ℕ} (hq : q.Prime)
     (hqM : q.Coprime M) {χ : (ZMod M)ˣ →* ℂˣ} {h : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hχ : h ∈ cuspFormCharSpace k χ)
@@ -185,11 +191,11 @@ private theorem qExpansion_coeff_eq_zero_of_forall_coprime_prime_mul {q : ℕ} (
   rw [hg0, FunLike.coe_zero, qExpansion_zero, map_zero, eq_comm, ite_eq_right_iff] at h1
   exact h1 hn
 
-/-- **Vanishing of the coefficients prime to `L M` implies vanishing of those prime to `M`.**
-If `h ∈ S_k(Γ₁(M), χ)` has `a_n(h) = 0` at every `n` coprime to `L M`, for some `L ≠ 0`, then
-`a_n(h) = 0` at every `n` coprime to `M`. The primes of `L` dividing `M` change nothing, and each
-prime of `L` away from `M` is dropped by
-`TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`. -/
+/-- *Vanishing of the coefficients prime to $`L M` implies vanishing of those prime to {lean}`M`.*
+If $`h \in S_k(\Gamma_1(M), \chi)` has $`a_n(h) = 0` at every {lean}`n` coprime to $`L M`, for some
+$`L \ne 0`, then $`a_n(h) = 0` at every {lean}`n` coprime to {lean}`M`. The primes of {lean}`L`
+dividing {lean}`M` change nothing, and each prime of {lean}`L` away from {lean}`M` is dropped by
+{name}`TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`. -/
 theorem qExpansion_coeff_eq_zero_of_forall_coprime_mul {L : ℕ}
     (hL : L ≠ 0) {χ : (ZMod M)ˣ →* ℂˣ} {h : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hχ : h ∈ cuspFormCharSpace k χ)

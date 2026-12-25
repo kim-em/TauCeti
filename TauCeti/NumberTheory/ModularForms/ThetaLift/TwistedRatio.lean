@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of twisted values
 
 This file contains the algebraic part of the twisted-ratio calculation. A pointwise formula for
-values indexed by `1 ≤ j ≤ z` gives a product formula with the power `q ^ (z ^ 2)`, since
-the exponents `2 * j - 1` sum to `z ^ 2`.
+values indexed by $`1 \le j \le z` gives a product formula with the power $`q^{z^2}`, since
+the exponents $`2 \cdot j - 1` sum to $`z^2`.
 
 ## Main result
 
-* `prod_Icc_eq_pow_sq_mul_prod_mul_prod_sq` is the critical-interval product formula.
+* {forward (full := TauCeti.ThetaLift.prod_Icc_eq_pow_sq_mul_prod_mul_prod_sq)}`prod_Icc_eq_pow_sq_mul_prod_mul_prod_sq`
+  is the critical-interval product formula.
 
 ## References
 
-The algebraic normalization follows [ShortProof], `lsernau/grh-lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
-`New/OneLift/HeckeValues/TwistedRatio.lean`. The proofs here are independent.
+The algebraic normalization follows \[ShortProof\],
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead1](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
+[New/OneLift/HeckeValues/TwistedRatio.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/OneLift/HeckeValues/TwistedRatio.lean).
+The proofs here are independent.
 -/
 
 public section
 
 namespace TauCeti.ThetaLift
 
-/-- If each twisted value on `1 ≤ j ≤ z` is the base value times `q ^ (2 * j - 1)` and
-the squared ratio, the product is `q ^ (z ^ 2)` times the base and squared-ratio products. -/
+/-- If each twisted value on $`1 \le j \le z` is the base value times $`q^{2 \cdot j - 1}` and
+the squared ratio, the product is $`q^{z^2}` times the base and squared-ratio products. -/
 theorem prod_Icc_eq_pow_sq_mul_prod_mul_prod_sq {M : Type*} [CommMonoid M]
     (q : M) (Lbase ratio Ltw : ℕ → M) (z : ℕ)
     (h : ∀ j ∈ Finset.Icc 1 z,

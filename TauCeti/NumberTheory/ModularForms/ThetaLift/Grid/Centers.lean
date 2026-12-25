@@ -10,21 +10,30 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.CenterSystem
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centers of the theta-lift grids
 
-The two grids of discrete-series parameters use positive and negative lift weights as centers.
-The ordinary grid uses blocks of length `t`. The enlarged grid raises the doubled stem entries
-by one, adds a stem entry, and uses lengths `t + 1` and `t - 1` at the positive and negative
-centers, respectively. Both systems satisfy the separation criterion for block insertion.
-An up center reverses no stem entry (`thetaGridCenterSystem_not_flips_inl`), and the down center
-of index `l` reverses the stem entry of number `n` exactly when `l < n + 1 - k`
-(`thetaGridCenterSystem_flips_inr_iff`).
+The two grids of discrete-series parameters use positive and negative lift weights as centers. The
+ordinary grid uses blocks of length $`t`. The enlarged grid raises the doubled stem entries by one,
+adds a stem entry, and uses lengths $`t + 1` and $`t - 1` at the positive and negative centers,
+respectively. Both systems satisfy the separation criterion for block insertion. An up center
+reverses no stem entry
+({forward (full := TauCeti.OneSidedBound.thetaGridCenterSystem_not_flips_inl)}`thetaGridCenterSystem_not_flips_inl`),
+and the down center of index $`l` reverses the stem entry of number $`n` exactly when
+$`l < n + 1 - k`
+({forward (full := TauCeti.OneSidedBound.thetaGridCenterSystem_flips_inr_iff)}`thetaGridCenterSystem_flips_inr_iff`).
 
-The center and stem formulas are from `New.Data.gridCentres` in
-`grh/src/New/UpperBound/Objects/Parameters.lean` of lsernau/grh-lean
-(<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The center and stem formulas are from the external project's grid-centres definition in
+[grh/src/New/UpperBound/Objects/Parameters.lean][Parameters] of lsernau/grh-lean
+({url}`https://github.com/lsernau/grh-lean`, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[Parameters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Parameters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,10 +43,10 @@ open TauCeti.DiscreteSeries
 
 namespace TauCeti.OneSidedBound
 
-/-- The center system at one infinite place, with base weight `κ`, half-gap `g`, `m` centers
-of each kind and ordinary block length `t`. The left indices are the positive (up) centers;
-the right indices are the negative (down) centers. `enlarged` selects the grid with an extra
-stem entry and the two shifted block lengths. -/
+/-- The center system at one infinite place, with base weight {lean}`κ`, half-gap {lean}`g`,
+{lean}`m` centers of each kind and ordinary block length {lean}`t`. The left indices are the
+positive (up) centers; the right indices are the negative (down) centers. {lean}`enlarged` selects
+the grid with an extra stem entry and the two shifted block lengths. -/
 def thetaGridCenterSystem (k κ g m t : ℕ) (enlarged : Bool) : CenterSystem (Fin m ⊕ Fin m) where
   center := Sum.elim (fun i ↦ (κ : ℤ) + (2 * (i : ℤ) + 3) * g)
     (fun i ↦ -((κ : ℤ) + (2 * (i : ℤ) + 3) * g))
@@ -48,13 +57,13 @@ def thetaGridCenterSystem (k κ g m t : ℕ) (enlarged : Bool) : CenterSystem (F
 
 variable {k κ g m t : ℕ} {enlarged : Bool}
 
-/-- The positive center at zero-based index `i` is the lift weight at step `i + 1`. -/
+/-- The positive center at zero-based index {lean}`i` is the lift weight at step $`i + 1`. -/
 @[simp]
 theorem thetaGridCenterSystem_center_inl (i : Fin m) :
     (thetaGridCenterSystem k κ g m t enlarged).center (.inl i) =
       (κ : ℤ) + (2 * (i : ℤ) + 3) * g := (rfl)
 
-/-- The negative center at index `i` is the negative of the same lift weight. -/
+/-- The negative center at index {lean}`i` is the negative of the same lift weight. -/
 @[simp]
 theorem thetaGridCenterSystem_center_inr (i : Fin m) :
     (thetaGridCenterSystem k κ g m t enlarged).center (.inr i) =
@@ -172,9 +181,10 @@ private theorem le_abs_sub_thetaGridCenterSystem_of_mem_stem
     cases enlarged <;> simp only [Bool.toNat_false, Bool.toNat_true, Nat.sub_zero,
       Nat.cast_zero, Nat.cast_one, add_zero] at he ⊢ <;> omega
 
-/-- The two center systems are separated with bound `2 * g - t`. The ordinary stem and its
+/-- The two center systems are separated with bound $`2 \cdot g - t`. The ordinary stem and its
 blocks have odd length; the enlarged stem and its shifted blocks have even length. The size
-condition on `k` separates the initial consecutive part of the row from the positive centers. -/
+condition on {lean}`k` separates the initial consecutive part of the row from the positive centers.
+-/
 theorem isSeparated_thetaGridCenterSystem (ht : Odd t) (htg : t < 2 * g)
     (hr : Odd (k - 1 + m)) (hk : k ≤ k / 2 + κ + 2 * g) :
     (thetaGridCenterSystem k κ g m t enlarged).IsSeparated (2 * g - t) := by
@@ -208,7 +218,7 @@ theorem isSeparated_thetaGridCenterSystem (ht : Odd t) (htg : t < 2 * g)
     have := hlen c'
     omega
 
-/-- An up centre `κ_{l+1}` reverses no base entry: no base entry lies above `2 κ_1`. -/
+/-- An up centre $`\kappa_{l+1}` reverses no base entry: no base entry lies above $`2 \kappa_1`. -/
 theorem thetaGridCenterSystem_not_flips_inl (hg : 0 < g) (hk : k ≤ k / 2 + κ + 2 * g)
     (l : Fin m) (n : Fin (k - 1 + m + enlarged.toNat)) :
     ¬(thetaGridCenterSystem k κ g m t enlarged).Flips (.inl l)
@@ -224,8 +234,8 @@ theorem thetaGridCenterSystem_not_flips_inl (hg : 0 < g) (hk : k ≤ k / 2 + κ 
   · rw [targetParameter_of_le_succ _ _ (by omega)]
     nlinarith
 
-/-- A down centre `-κ_{l+1}` reverses the base entry with number `n` exactly when
-`l < n + 1 - k`. -/
+/-- A down centre $`-\kappa_{l+1}` reverses the base entry with number {lean}`n` exactly when
+$`l < n + 1 - k`. -/
 theorem thetaGridCenterSystem_flips_inr_iff (hg : 0 < g) (hk : k ≤ k / 2 + κ + 2 * g)
     (l : Fin m) (n : Fin (k - 1 + m + enlarged.toNat)) :
     (thetaGridCenterSystem k κ g m t enlarged).Flips (.inr l)

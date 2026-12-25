@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ModularForms.Conjugate
 public import TauCeti.RingTheory.PowerSeries.SubringCoeff
 
+set_option doc.verso true
+
 /-!
 # Self-duality of modular forms
 

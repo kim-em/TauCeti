@@ -10,16 +10,21 @@ public import Mathlib.Data.Nat.Totient
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LogCard
 
+set_option doc.verso true
+
 /-!
 # The size of the finite reduction group for a theta-lift chain
 
 The product of the general linear groups at the chosen places bounds the orders of
 class stabilizers. The rank bound and the product bound for the residue norms give a
-logarithmic order budget of `x ^ 32`. Using the tower degree bound `x ^ 11 * L` rather
-than the coarse bound `x ^ 12` on the number of places leaves room for the auxiliary level.
+logarithmic order budget of $`x^{32}`. Using the tower degree bound $`x^{11} \cdot L` rather
+than the coarse bound $`x^{12}` on the number of places leaves room for the auxiliary level.
 
-The order budget is that of `New.Data.log_chosenGroupOrder_le` in lsernau/grh-lean
-(`72fead1`, `grh/src/New/UpperBound/Objects/LiftChains.lean`).
+The order budget is that of [New.Data.log\_chosenGroupOrder\_le][LiftChains-605] in
+lsernau/grh-lean (commit 72fead1, [grh/src/New/UpperBound/Objects/LiftChains.lean][LiftChains]).
+
+[LiftChains-605]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L605
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
 -/
 
 public section
@@ -28,13 +33,13 @@ open scoped BigOperators MatrixGroups
 
 namespace TauCeti.ThetaLift
 
-/-- Let `x` be the main size parameter, `L` an auxiliary scale, `T` the tower degree, and
-`M` the auxiliary level. Assume `2 ≤ L`, `L ^ 100 ≤ x`, and `r ≤ 3 * x ^ 5`, together with
-`φ(q) ≤ L`, `T ≤ x ^ 11 * L`, and `Real.log M ≤ 22 * L`. If the product of the
-coefficient semiring sizes is at most `M ^ (φ(q) * T)`, then the product of the general
-linear groups of rank `r * (5 * r)` has logarithmic order at most `x ^ 32`. In the
-reduction-group application the coefficient semirings are the residue fields at the
-chosen places. -/
+/-- Let {lean}`x` be the main size parameter, {lean}`L` an auxiliary scale, {lean}`T` the tower
+degree, and {lean}`M` the auxiliary level. Assume $`2 \le L`, $`L^{100} \le x`, and
+$`r \le 3 \cdot x^5`, together with $`\varphi(q) \le L`, $`T \le x^{11} \cdot L`, and
+{lean}`Real.log M ≤ 22 * L`. If the product of the coefficient semiring sizes is at most
+$`M^{\varphi(q) \cdot T}`, then the product of the general linear groups of rank
+$`r \cdot (5 \cdot r)` has logarithmic order at most $`x^{32}`. In the reduction-group application
+the coefficient semirings are the residue fields at the chosen places. -/
 theorem log_natCard_pi_GL_le_pow {ι : Type*} [Fintype ι] (R : ι → Type*)
     [∀ i, Semiring (R i)] [∀ i, Finite (R i)] {q T r M : ℕ} {x L : ℝ}
     (hL : 2 ≤ L) (hx : L ^ 100 ≤ x) (hr : (r : ℝ) ≤ 3 * x ^ 5)

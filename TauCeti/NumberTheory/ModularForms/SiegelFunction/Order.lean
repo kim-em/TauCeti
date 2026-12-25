@@ -9,23 +9,26 @@ public import TauCeti.NumberTheory.ModularForms.SiegelFunction.ModularUnit
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Cusp.LogarithmicOrder
 import TauCeti.Data.Int.Cast.Divisibility
 
+set_option doc.verso true
+
 /-!
 # Orders of Siegel modular units at cusps
 
-The logarithmic q-order of `g_r` at the cusp represented by `γ ∞` is
-`B₂({(r γ)₁})/2`, with row-vector multiplication by `γ`. For a finite product
-`∏ g_{aᵢ/N}^{mᵢ}` satisfying the Kubert–Lang conditions, multiplying the sum of these
-orders by the cusp width `N` gives its integer order on `X(N)`. This identifies the order of
+The logarithmic q-order of $`g_r` at the cusp represented by $`\gamma \infty` is
+$`B_2(\{(r \gamma)_1\})/2`, with row-vector multiplication by $`\gamma`. For a finite product
+$`\prod g_{a_i/N}^{m_i}` satisfying the Kubert–Lang conditions, multiplying the sum of these
+orders by the cusp width $`N` gives its integer order on $`X(N)`. This identifies the order of
 the existing meromorphic function, rather than introducing a separate notion of order.
 
-The logarithmic limits also hold for arbitrary real parameters outside `ℤ²`, at every cusp
-`γ ∞`, and for finite products with integral exponents. At `γ ∞` the logarithmic order is
-`B₂({(r γ)₁})/2`, since the root of unity in the transformation law has norm one.
+The logarithmic limits also hold for arbitrary real parameters outside $`\mathbb{Z}^2`, at every
+cusp $`\gamma \infty`, and for finite products with integral exponents. At $`\gamma \infty` the
+logarithmic order is $`B_2(\{(r \gamma)_1\})/2`, since the root of unity in the transformation law
+has norm one.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Chapter 2, §1.
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, Proposition 2.3(i).
+* D. S. Kubert, S. Lang, _Modular Units_, Chapter 2, §1.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, Proposition 2.3(i).
 -/
 
 public noncomputable section
@@ -36,7 +39,7 @@ open scoped Real Topology MatrixGroups
 
 namespace TauCeti.ModularForm
 
-/-- The logarithmic q-order at the cusp `γ ∞` is `B₂({(r γ)₁})/2`.
+/-- The logarithmic q-order at the cusp $`\gamma \infty` is $`B_2(\{(r \gamma)_1\})/2`.
 The root of unity in the transformation law has norm one and contributes no order. -/
 theorem tendsto_log_norm_siegelFunction_smul_div_log_norm_q {r : Fin 2 → ℝ}
     (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ)) (γ : SL(2, ℤ)) :
@@ -49,8 +52,9 @@ theorem tendsto_log_norm_siegelFunction_smul_div_log_norm_q {r : Fin 2 → ℝ}
   apply (tendsto_log_norm_siegelFunction_div_log_norm_q_fract (γ.vecMul_map_ne_intCast hr)).congr
   exact fun τ ↦ by rw [htrans, norm_mul, hnorm, one_mul]
 
-/-- Logarithmic q-orders add for finite products of integral powers, at every cusp.
-Negative exponents are allowed, and only parameters with nonzero exponent need lie outside `ℤ²`. -/
+/-- Logarithmic q-orders add for finite products of integral powers, at every cusp. Negative
+exponents are allowed, and only parameters with nonzero exponent need lie outside $`\mathbb{Z}^2`.
+-/
 theorem tendsto_log_norm_prod_siegelFunction_zpow_smul_div_log_norm_q
     {ι : Type*} (s : Finset ι) (r : ι → Fin 2 → ℝ) (m : ι → ℤ)
     (hr : ∀ i ∈ s, m i ≠ 0 → ∀ t : Fin 2 → ℤ, r i ≠ fun j ↦ (t j : ℝ))
@@ -83,9 +87,10 @@ theorem tendsto_log_norm_prod_siegelFunction_zpow_smul_div_log_norm_q
         (siegelFunction_ne_zero (hr i hi hm) (γ • τ).im_pos))
   simp only [Real.log_zpow, Finset.sum_div, mul_div_assoc]
 
-/-- The integer order of a Siegel modular unit at the cusp represented by `γ ∞` is
-`N ∑ mᵢ B₂({((aᵢ/N) γ)₁})/2`. The order is finite by nonvanishing of the modular unit;
-`untop₀` lets the formula be expressed as a real equality without rounding its right side. -/
+/-- The integer order of a Siegel modular unit at the cusp represented by $`\gamma \infty` is
+$`N \sum m_i B_2(\{((a_i/N) \gamma)_1\})/2`. The order is finite by nonvanishing of the modular
+unit; {name}`WithTop.untop₀` lets the formula be expressed as a real equality without rounding its
+right side. -/
 theorem order_siegelMeromorphicFunction_ofCusp {N : ℕ} [NeZero N]
     {ι : Type*} {s : Finset ι} {a : ι → Fin 2 → ℤ} {m : ι → ℤ}
     (h : IsSiegelUnitData N s a m) (γ : SL(2, ℤ)) :

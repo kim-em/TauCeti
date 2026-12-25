@@ -9,61 +9,64 @@ public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Gamma1
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Normalized
 public import TauCeti.NumberTheory.ModularForms.Fricke.Normalized
 public import TauCeti.NumberTheory.ModularForms.Petersson.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fricke and Atkin–Lehner operators are Petersson-unitary
 
-The Fricke matrix `W_N = !![0, -1; N, 0]` normalises `Γ₁(N)`, and an Atkin–Lehner matrix `W_Q`
-for an exact divisor `Q ∥ N` normalises both `Γ₀(N)` and `Γ₁(N)`. Their determinants are `N`,
-respectively `Q`, so for `N ≠ 1`, respectively `Q ≠ 1`, they do not lie in `SL₂(ℤ)`. Slashing both
-arguments of the Petersson product by such a matrix of determinant `D` multiplies the product by
-`D ^ (k - 2)`
-(`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`), and the arithmetic
-normalization `𝒲_Q = (√Q) ^ (2 - k) • (· ∣[k] W_Q)` is exactly the one that cancels this factor:
-the normalizer is real and its square is `Q ^ (2 - k)`. So the normalized operators are
-**unitary** for the Petersson product,
+The Fricke matrix $`W_N = \begin{pmatrix} 0 & -1 \\ N & 0 \end{pmatrix}` normalises $`\Gamma_1(N)`,
+and an Atkin–Lehner matrix $`W_Q` for an exact divisor $`Q \parallel N` normalises both
+$`\Gamma_0(N)` and $`\Gamma_1(N)`. Their determinants are $`N`, respectively $`Q`, so for
+$`N \ne 1`, respectively $`Q \ne 1`, they do not lie in $`\operatorname{SL}_2(\mathbb{Z})`. Slashing
+both arguments of the Petersson product by such a matrix of determinant $`D` multiplies the product
+by $`D^{k - 2}` ({name}`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`), and the
+arithmetic normalization $`\mathcal{W}_Q = (\sqrt{Q})^{2 - k} \cdot (\cdot \mid[k] W_Q)` is exactly
+the one that cancels this factor: the normalizer is real and its square is $`Q^{2 - k}`. So the
+normalized operators are *unitary* for the Petersson product,
 
-```text
+```
 ⟪𝒲_N f, 𝒲_N g⟫ = ⟪f, g⟫   on S_k(Γ₁(N)),        ⟪𝒲_Q f, 𝒲_Q g⟫ = ⟪f, g⟫   on S_k(Γ₀(N)).
 ```
 
-Combined with the square laws `𝒲_N² = (-1) ^ k` and `𝒲_Q² = 1`, unitarity gives the adjoints:
-`𝒲_Q` is **self-adjoint** on `S_k(Γ₀(N))`, and `𝒲_N` is self-adjoint up to the sign `(-1) ^ k`
-on `S_k(Γ₁(N))`. Consequently the Petersson-orthogonal complement of a subspace stable under one
-of these operators is again stable under it. That is the form in which the Fricke and
-Atkin–Lehner operators reach the newforms: the new subspace is the Petersson-orthogonal complement
-of the old subspace, so an operator preserving the old subspace preserves the new one, and on a
-newform of trivial nebentypus multiplicity one then turns `𝒲_Q f` into a multiple `± f` — the
-Atkin–Lehner sign.
+Combined with the square laws $`\mathcal{W}_N^2 = (-1)^k` and $`\mathcal{W}_Q^2 = 1`, unitarity
+gives the adjoints: $`\mathcal{W}_Q` is *self-adjoint* on $`S_k(\Gamma_0(N))`, and $`\mathcal{W}_N`
+is self-adjoint up to the sign $`(-1)^k` on $`S_k(\Gamma_1(N))`. Consequently the
+Petersson-orthogonal complement of a subspace stable under one of these operators is again stable
+under it. That is the form in which the Fricke and Atkin–Lehner operators reach the newforms: the
+new subspace is the Petersson-orthogonal complement of the old subspace, so an operator preserving
+the old subspace preserves the new one, and on a newform of trivial nebentypus multiplicity one then
+turns $`\mathcal{W}_Q f` into a multiple $`\pm f` — the Atkin–Lehner sign.
 
 ## Main results
 
-* `TauCeti.peterssonInnerCosets_frickeOperatorCusp`: the raw Fricke operator scales the
-  Petersson product by `N ^ (k - 2)`.
-* `TauCeti.peterssonInnerCosets_normalizedFrickeOperatorCusp`: `𝒲_N` is unitary.
-* `TauCeti.peterssonInnerCosets_normalizedFrickeOperatorCusp_left`: its adjoint is
-  `(-1) ^ k • 𝒲_N`.
-* `TauCeti.normalizedFrickeOperatorCusp_mem_peterssonOrthogonal`: the orthogonal
-  complement of a `𝒲_N`-stable subspace is `𝒲_N`-stable.
-* `TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_atkinLehnerOperatorCusp`: the raw
-  Atkin–Lehner operator scales the Petersson product by `Q ^ (k - 2)`.
-* `TauCeti.peterssonInnerCosets_atkinLehnerOperatorGamma1Cusp`: the same scaling law for an
-  arbitrary choice of Atkin–Lehner matrix acting on `S_k(Γ₁(N))`.
-* `TauCeti.peterssonInnerCosets_atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp`: so the
-  normalized operator `(√Q) ^ (2 - k) • W_Q` on `S_k(Γ₁(N))` is unitary.
-* `TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp`: `𝒲_Q` is
-  unitary.
-* `TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp_left`:
-  `𝒲_Q` is self-adjoint.
-* `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_mem_peterssonOrthogonal`: the
-  orthogonal complement of a `𝒲_Q`-stable subspace is `𝒲_Q`-stable.
+* {forward}`TauCeti.peterssonInnerCosets_frickeOperatorCusp`: the raw Fricke operator scales the
+  Petersson product by $`N^{k - 2}`.
+* {forward}`TauCeti.peterssonInnerCosets_normalizedFrickeOperatorCusp`: $`\mathcal{W}_N` is unitary.
+* {forward}`TauCeti.peterssonInnerCosets_normalizedFrickeOperatorCusp_left`: its adjoint is
+  $`(-1)^k \cdot \mathcal{W}_N`.
+* {forward}`TauCeti.normalizedFrickeOperatorCusp_mem_peterssonOrthogonal`: the orthogonal
+  complement of a $`\mathcal{W}_N`-stable subspace is $`\mathcal{W}_N`-stable.
+* {forward}`TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_atkinLehnerOperatorCusp`: the raw
+  Atkin–Lehner operator scales the Petersson product by $`Q^{k - 2}`.
+* {forward}`TauCeti.peterssonInnerCosets_atkinLehnerOperatorGamma1Cusp`: the same scaling law for an
+  arbitrary choice of Atkin–Lehner matrix acting on $`S_k(\Gamma_1(N))`.
+* {forward}`TauCeti.peterssonInnerCosets_atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp`:
+  so the normalized operator $`(\sqrt{Q})^{2 - k} \cdot W_Q` on $`S_k(\Gamma_1(N))` is unitary.
+* {forward}`TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp`:
+  $`\mathcal{W}_Q` is unitary.
+* {forward}`TauCeti.Nat.IsExactDivisor.peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp_left`:
+  $`\mathcal{W}_Q` is self-adjoint.
+* {forward}`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_mem_peterssonOrthogonal`:
+  the orthogonal complement of a $`\mathcal{W}_Q`-stable subspace is $`\mathcal{W}_Q`-stable.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], §5.5 and
-  §5.10.
-* Miyake, *Modular forms*, Sections 4.5 and 4.6.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], §5.5
+  and §5.10.
+* Miyake, _Modular forms_, Sections 4.5 and 4.6.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. 185 (1970), 134–160.
 -/
 
 public section
@@ -82,9 +85,10 @@ variable {N : ℕ} [NeZero N]
 
 /-! ### The Fricke operator -/
 
-/-- **The raw Fricke operator scales the Petersson product by `N ^ (k - 2)`**:
-`⟪f ∣[k] W_N, g ∣[k] W_N⟫ = N ^ (k - 2) · ⟪f, g⟫` on `S_k(Γ₁(N))`, the determinant of
-`W_N = !![0, -1; N, 0]` being `N`. -/
+/-- *The raw Fricke operator scales the Petersson product by $`N^{k - 2}`*:
+$`\langle f \mid_k W_N, g \mid_k W_N \rangle = N^{k - 2} \cdot \langle f, g \rangle` on
+$`S_k(\Gamma_1(N))`, the determinant of $`W_N = \begin{pmatrix} 0 & -1 \\ N & 0 \end{pmatrix}` being
+{lean}`N`. -/
 theorem peterssonInnerCosets_frickeOperatorCusp (k : ℤ)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     peterssonInnerCosets (frickeOperatorCusp k f) (frickeOperatorCusp k g) =
@@ -93,9 +97,10 @@ theorem peterssonInnerCosets_frickeOperatorCusp (k : ℤ)
     Gamma1_map_inv_conjAct_frickeGL_eq (coe_frickeOperatorCusp f) (coe_frickeOperatorCusp g),
     ← Matrix.GeneralLinearGroup.val_det_apply, val_det_frickeGL, Complex.ofReal_natCast]
 
-/-- **The normalized Fricke operator is Petersson-unitary**: `⟪𝒲_N f, 𝒲_N g⟫ = ⟪f, g⟫` on
-`S_k(Γ₁(N))`, in every weight. The normalizer `(√N) ^ (2 - k)` is real, so it contributes its
-square `N ^ (2 - k)`, cancelling the factor `N ^ (k - 2)` of the raw operator. -/
+/-- *The normalized Fricke operator is Petersson-unitary*:
+$`\langle \mathcal{W}_N f, \mathcal{W}_N g \rangle = \langle f, g \rangle` on $`S_k(\Gamma_1(N))`,
+in every weight. The normalizer $`(\sqrt{N})^{2 - k}` is real, so it contributes its square
+$`N^{2 - k}`, cancelling the factor $`N^{k - 2}` of the raw operator. -/
 @[simp]
 theorem peterssonInnerCosets_normalizedFrickeOperatorCusp (k : ℤ)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -106,9 +111,10 @@ theorem peterssonInnerCosets_normalizedFrickeOperatorCusp (k : ℤ)
     peterssonInnerCosets_frickeOperatorCusp, conj_atkinLehnerNormalizer, ← mul_assoc,
     ← mul_assoc, ← pow_two, atkinLehnerNormalizer_sq_mul (NeZero.ne N), one_mul]
 
-/-- **The Petersson adjoint of the normalized Fricke operator** is `(-1) ^ k • 𝒲_N`:
-`⟪𝒲_N f, g⟫ = (-1) ^ k · ⟪f, 𝒲_N g⟫` on `S_k(Γ₁(N))`. Unitarity and the square law
-`𝒲_N² = (-1) ^ k` combine to this; in even weight `𝒲_N` is self-adjoint. -/
+/-- *The Petersson adjoint of the normalized Fricke operator* is $`(-1)^k \cdot \mathcal{W}_N`:
+$`\langle \mathcal{W}_N f, g \rangle = (-1)^k \cdot \langle f, \mathcal{W}_N g \rangle` on
+$`S_k(\Gamma_1(N))`. Unitarity and the square law $`\mathcal{W}_N^2 = (-1)^k` combine to this; in
+even weight $`\mathcal{W}_N` is self-adjoint. -/
 theorem peterssonInnerCosets_normalizedFrickeOperatorCusp_left (k : ℤ)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     peterssonInnerCosets (normalizedFrickeOperatorCusp k f) g =
@@ -121,10 +127,10 @@ theorem peterssonInnerCosets_normalizedFrickeOperatorCusp_left (k : ℤ)
   conv_lhs => rw [← hg]
   rw [peterssonInnerCosets_normalizedFrickeOperatorCusp, peterssonInnerCosets_smul_right]
 
-/-- **The Petersson-orthogonal complement of a `𝒲_N`-stable subspace is `𝒲_N`-stable.** The
-adjoint of `𝒲_N` is a scalar multiple of `𝒲_N` itself
-(`peterssonInnerCosets_normalizedFrickeOperatorCusp_left`), so it preserves `V` whenever `𝒲_N`
-does. -/
+/-- *The Petersson-orthogonal complement of a $`\mathcal{W}_N`-stable subspace is
+$`\mathcal{W}_N`-stable.* The adjoint of $`\mathcal{W}_N` is a scalar multiple of $`\mathcal{W}_N`
+itself ({name}`peterssonInnerCosets_normalizedFrickeOperatorCusp_left`), so it preserves {lean}`V`
+whenever $`\mathcal{W}_N` does. -/
 theorem normalizedFrickeOperatorCusp_mem_peterssonOrthogonal {k : ℤ}
     {V : Submodule ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k)}
     (hV : ∀ f ∈ V, normalizedFrickeOperatorCusp k f ∈ V)
@@ -141,8 +147,8 @@ end Fricke
 
 variable {N Q : ℕ} [NeZero N] {W : Matrix (Fin 2) (Fin 2) ℤ}
 
-/-- **An Atkin–Lehner operator on `S_k(Γ₁(N))` scales the Petersson product by
-`Q ^ (k - 2)`.** -/
+/-- *An Atkin–Lehner operator on $`S_k(\Gamma_1(N))` scales the Petersson product by
+$`Q^{k - 2}`.* -/
 theorem peterssonInnerCosets_atkinLehnerOperatorGamma1Cusp
     (hQ : 0 < Q) (hQN : Q ∣ N) (hW : IsAtkinLehnerMatrix N Q W)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -156,9 +162,10 @@ theorem peterssonInnerCosets_atkinLehnerOperatorGamma1Cusp
       (coe_atkinLehnerOperatorGamma1Cusp hQ hQN hW g),
     ← Matrix.GeneralLinearGroup.val_det_apply, val_det_atkinLehnerGL, Complex.ofReal_natCast]
 
-/-- **The normalized Atkin–Lehner operator on `S_k(Γ₁(N))` is Petersson-unitary**:
-`⟪𝒲_Q f, 𝒲_Q g⟫ = ⟪f, g⟫` for `𝒲_Q = (√Q) ^ (2 - k) • W_Q`, whatever the Atkin–Lehner matrix. The
-real normalizer cancels the factor `Q ^ (k - 2)` of the raw operator. -/
+/-- *The normalized Atkin–Lehner operator on $`S_k(\Gamma_1(N))` is Petersson-unitary*:
+$`\langle \mathcal{W}_Q f, \mathcal{W}_Q g \rangle = \langle f, g \rangle` for
+$`\mathcal{W}_Q = (\sqrt{Q})^{2 - k} \cdot W_Q`, whatever the Atkin–Lehner matrix. The real
+normalizer cancels the factor $`Q^{k - 2}` of the raw operator. -/
 theorem peterssonInnerCosets_atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma1Cusp
     (hQ : 0 < Q) (hQN : Q ∣ N) (hW : IsAtkinLehnerMatrix N Q W)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -172,9 +179,9 @@ theorem peterssonInnerCosets_atkinLehnerNormalizer_smul_atkinLehnerOperatorGamma
 
 namespace Nat.IsExactDivisor
 
-/-- **The raw Atkin–Lehner operator scales the Petersson product by `Q ^ (k - 2)`**:
-`⟪f ∣[k] W_Q, g ∣[k] W_Q⟫ = Q ^ (k - 2) · ⟪f, g⟫` on `S_k(Γ₀(N))`, the determinant of an
-Atkin–Lehner matrix for `Q` being `Q`. -/
+/-- *The raw Atkin–Lehner operator scales the Petersson product by $`Q^{k - 2}`*:
+$`\langle f \mid_k W_Q, g \mid_k W_Q \rangle = Q^{k - 2} \cdot \langle f, g \rangle` on
+$`S_k(\Gamma_0(N))`, the determinant of an Atkin–Lehner matrix for {lean}`Q` being {lean}`Q`. -/
 theorem peterssonInnerCosets_atkinLehnerOperatorCusp (h : Q ∥ N) (k : ℤ)
     (f g : CuspForm ((Gamma0 N).map (mapGL ℝ)) k) :
     peterssonInnerCosets (h.atkinLehnerOperatorCusp k f) (h.atkinLehnerOperatorCusp k g) =
@@ -184,9 +191,9 @@ theorem peterssonInnerCosets_atkinLehnerOperatorCusp (h : Q ∥ N) (k : ℤ)
       (h.coe_atkinLehnerOperatorCusp f) (h.coe_atkinLehnerOperatorCusp g),
     ← Matrix.GeneralLinearGroup.val_det_apply, val_det_atkinLehnerGL, Complex.ofReal_natCast]
 
-/-- **The normalized Atkin–Lehner operator is Petersson-unitary**: `⟪𝒲_Q f, 𝒲_Q g⟫ = ⟪f, g⟫` on
-`S_k(Γ₀(N))`. The real normalizer `(√Q) ^ (2 - k)` cancels the factor `Q ^ (k - 2)` of the raw
-operator. -/
+/-- *The normalized Atkin–Lehner operator is Petersson-unitary*:
+$`\langle \mathcal{W}_Q f, \mathcal{W}_Q g \rangle = \langle f, g \rangle` on $`S_k(\Gamma_0(N))`.
+The real normalizer $`(\sqrt{Q})^{2 - k}` cancels the factor $`Q^{k - 2}` of the raw operator. -/
 @[simp]
 theorem peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp (h : Q ∥ N) (k : ℤ)
     (f g : CuspForm ((Gamma0 N).map (mapGL ℝ)) k) :
@@ -197,8 +204,9 @@ theorem peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp (h : Q ∥ N) (k 
     h.peterssonInnerCosets_atkinLehnerOperatorCusp, conj_atkinLehnerNormalizer, ← mul_assoc,
     ← mul_assoc, ← pow_two, atkinLehnerNormalizer_sq_mul h.ne_zero, one_mul]
 
-/-- **The normalized Atkin–Lehner operator is Petersson self-adjoint**:
-`⟪𝒲_Q f, g⟫ = ⟪f, 𝒲_Q g⟫` on `S_k(Γ₀(N))`, a unitary involution being its own adjoint. -/
+/-- *The normalized Atkin–Lehner operator is Petersson self-adjoint*:
+$`\langle \mathcal{W}_Q f, g \rangle = \langle f, \mathcal{W}_Q g \rangle` on $`S_k(\Gamma_0(N))`, a
+unitary involution being its own adjoint. -/
 theorem peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp_left (h : Q ∥ N) (k : ℤ)
     (f g : CuspForm ((Gamma0 N).map (mapGL ℝ)) k) :
     peterssonInnerCosets (h.normalizedAtkinLehnerOperatorCusp k f) g =
@@ -206,8 +214,8 @@ theorem peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp_left (h : Q ∥ N
   conv_lhs => rw [← h.normalizedAtkinLehnerOperatorCusp_normalizedAtkinLehnerOperatorCusp_self k g]
   exact h.peterssonInnerCosets_normalizedAtkinLehnerOperatorCusp k f _
 
-/-- **The Petersson-orthogonal complement of a `𝒲_Q`-stable subspace is `𝒲_Q`-stable**, `𝒲_Q`
-being self-adjoint. -/
+/-- *The Petersson-orthogonal complement of a $`\mathcal{W}_Q`-stable subspace is
+$`\mathcal{W}_Q`-stable*, $`\mathcal{W}_Q` being self-adjoint. -/
 theorem normalizedAtkinLehnerOperatorCusp_mem_peterssonOrthogonal (h : Q ∥ N) {k : ℤ}
     {V : Submodule ℂ (CuspForm ((Gamma0 N).map (mapGL ℝ)) k)}
     (hV : ∀ f ∈ V, h.normalizedAtkinLehnerOperatorCusp k f ∈ V)

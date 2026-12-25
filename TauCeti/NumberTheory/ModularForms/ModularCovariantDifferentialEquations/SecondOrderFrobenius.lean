@@ -12,6 +12,9 @@ public import TauCeti.Analysis.Calculus.EulerDeriv.Basic
 public import TauCeti.Analysis.ODE.Complex.RegularSingularPoint
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Derivative
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.E2.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order modular equations in a cusp coordinate
@@ -147,14 +150,15 @@ theorem secondOrderSerreEuler_eq_sq_mul_ordinary (k : ℂ) {e b₁ b₀ y : ℂ 
   · simp only [TauCeti.eulerDeriv_def, smul_eq_mul]
     exact differentiableAt_id.mul hy'
 
-/-- The second-order modular indicial polynomial at Frobenius exponent `ρ`. Here `k` is the
-weight, and `b₁₀` and `b₀₀` are the cusp constants of the first and zeroth Serre coefficients. -/
+/-- The second-order modular indicial polynomial at Frobenius exponent {name}`ρ`. Here {lean}`k` is
+the weight, and {lean}`b₁₀` and {lean}`b₀₀` are the cusp constants of the first and zeroth Serre
+coefficients. -/
 def modularIndicialPolynomial (k b₁₀ b₀₀ ρ : ℂ) : ℂ :=
   (ρ - k / 12) * (ρ - (k + 2) / 12) + b₁₀ * (ρ - k / 12) + b₀₀
 
-/-- The ordinary indicial expression with first coefficient `1 + b₁₀ - (k+1)/6` and zeroth
-coefficient `b₀₀ - k*b₁₀/12 + k*(k+2)/144` (the cusp constants when E₂ has constant term `1`)
-equals `modularIndicialPolynomial k b₁₀ b₀₀ ρ`. -/
+/-- The ordinary indicial expression with first coefficient $`1 + b_{10} - (k+1)/6` and zeroth
+coefficient $`b_{00} - k\cdot b_{10}/12 + k\cdot(k+2)/144` (the cusp constants when E₂ has constant
+term $`1`) equals {lean}`modularIndicialPolynomial k b₁₀ b₀₀ ρ`. -/
 theorem regularSingular_indicial_eq_modular (k b₁₀ b₀₀ ρ : ℂ) :
     ρ * (ρ - 1) + (1 + b₁₀ - (k + 1) / 6) * ρ +
       (b₀₀ - k / 12 * b₁₀ + k * (k + 2) / 144) =
@@ -162,15 +166,15 @@ theorem regularSingular_indicial_eq_modular (k b₁₀ b₀₀ ρ : ℂ) :
   rw [modularIndicialPolynomial]
   ring
 
-/-! ### Serre equation for cusp germs agreeing with Frobenius series -/
+/-! ## Serre equation for cusp germs agreeing with Frobenius series -/
 
-/-- The coefficient of `y'` in the ordinary equation associated to the
+/-- The coefficient of $`y'` in the ordinary equation associated to the
 second-order modular equation. -/
 def modularOrdinaryFirstCoeff (k : ℂ) (B₁ : ℍ → ℂ) (q : ℂ) : ℂ :=
   (1 + secondOrderFirstCoeff k (UpperHalfPlane.cuspFunction 1 EisensteinSeries.E2)
     ((UpperHalfPlane.cuspFunction 1) B₁) q) / q
 
-/-- The coefficient of `y` in the ordinary equation associated to the
+/-- The coefficient of $`y` in the ordinary equation associated to the
 second-order modular equation. -/
 def modularOrdinaryZeroCoeff (k : ℂ) (B₁ B₀ : ℍ → ℂ) (q : ℂ) : ℂ :=
   secondOrderZeroCoeff k (UpperHalfPlane.cuspFunction 1 EisensteinSeries.E2)
@@ -238,9 +242,10 @@ theorem sq_mul_modularOrdinaryZeroCoeff {q : ℂ} (hq : q ≠ 0) (k : ℂ) (B₁
 
 open _root_.EisensteinSeries
 
-/-- If `q * modularOrdinaryFirstCoeff k B₁ q` has the power series `∑ fs n qⁿ` on the punctured
-disc of radius `r`, then `fs 0 = 1 + cuspFunction 1 B₁ 0 - (k+1)/6`, and `cuspFunction 1 B₁`
-tends to its value at zero along the punctured cusp. -/
+/-- If {forward_lean}`q * modularOrdinaryFirstCoeff k B₁ q` has the power series
+$`\sum_n \operatorname{fs}(n)\, q^n` on the punctured disc of radius {name}`r`, then
+{lean}`fs 0 = 1 + cuspFunction 1 B₁ 0 - (k+1)/6`, and {lean}`cuspFunction 1 B₁` tends to its value
+at zero along the punctured cusp. -/
 theorem coeff_zero_eq_and_tendsto_cuspFunction_of_hasSum_mul_modularOrdinaryFirstCoeff
     {r : ℝ} (hr : 0 < r) (k : ℂ) (B₁ : ℍ → ℂ) (fs : ℕ → ℂ)
     (hf : ∀ q : ℂ, 0 < ‖q‖ → ‖q‖ < r →
@@ -273,8 +278,9 @@ theorem coeff_zero_eq_and_tendsto_cuspFunction_of_hasSum_mul_modularOrdinaryFirs
   · linear_combination -hB
   · simpa only [← hB] using hlim
 
-/-- Power series for `q * modularOrdinaryFirstCoeff` and `q² * modularOrdinaryZeroCoeff`
-determine `gs 0 = cuspFunction 1 B₀ 0 - (k/12) * cuspFunction 1 B₁ 0 + k*(k+2)/144`. -/
+/-- Power series for {forward_lean}`q * modularOrdinaryFirstCoeff` and
+$`q^2` times {name}`modularOrdinaryZeroCoeff` determine
+{lean}`gs 0 = cuspFunction 1 B₀ 0 - (k/12) * cuspFunction 1 B₁ 0 + k*(k+2)/144`. -/
 theorem coeff_zero_eq_of_hasSum_sq_mul_modularOrdinaryZeroCoeff
     {r : ℝ} (hr : 0 < r) (k : ℂ) (B₁ B₀ : ℍ → ℂ)
     (fs gs : ℕ → ℂ)
@@ -361,9 +367,9 @@ private theorem serreOperator_eq_zero_of_ordinary_cusp_germ (k : ℂ) {B₁ B₀
   rw [mul_zero] at h
   simpa only [modularOrdinaryFirstCoeff, modularOrdinaryZeroCoeff] using h
 
-/-- If the associated ordinary equation holds at a point `q` in the slit unit disc,
+/-- If the associated ordinary equation holds at a point {lean}`q` in the slit unit disc,
 then the native second-order Serre operator vanishes at
-`UpperHalfPlane.ofComplex ((Function.Periodic.invQParam 1) q)`. -/
+{lean}`UpperHalfPlane.ofComplex ((Function.Periodic.invQParam 1) q)`. -/
 theorem secondOrderSerreOperator_eq_zero_of_ordinary (k : ℂ) {B₁ B₀ F : ℍ → ℂ} {q : ℂ}
     (hF : AnalyticAt ℂ (F ∘ UpperHalfPlane.ofComplex) (Function.Periodic.invQParam 1 q))
     (hq : q ∈ slitPlane) (hq1 : ‖q‖ < 1)
@@ -454,9 +460,9 @@ private theorem modular_solution_of_nonpositive_radius (k : ℂ) {B₁ B₀ F : 
     fun q hq ↦ False.elim (hnot q hq.2.1),
     fun q _ hqr _ ↦ False.elim (hnot q hqr)⟩
 
-/-- If the cusp pullback of a given `F` agrees with the resonant
-Frobenius expression on the slit disc of radius `min r 1`, then the `b` coefficient
-series is summable for `‖q‖ < r` and `F` satisfies the Serre equation at the
+/-- If the cusp pullback of a given {lean}`F` agrees with the resonant
+Frobenius expression on the slit disc of radius {lean}`min r 1`, then the {lean}`b` coefficient
+series is summable for $`\|q\| < r` and {lean}`F` satisfies the Serre equation at the
 corresponding lifts near the cusp. -/
 theorem regularSingular_log_modular_solution (k α₁ α₂ c : ℂ) (N : ℕ)
     {B₁ B₀ F : ℍ → ℂ} {r : ℝ} {fs gs a b : ℕ → ℂ}
@@ -502,9 +508,9 @@ theorem regularSingular_log_modular_solution (k α₁ α₂ c : ℂ) (N : ℕ)
   · exact modular_solution_of_nonpositive_radius k hr b
 
 
-/-- If the cusp pullback of a given `F` agrees with the Frobenius series
-on the slit disc of radius `min r 1`, then the coefficient series is summable
-for `‖q‖ < r` and `F` satisfies the Serre equation at the corresponding lifts
+/-- If the cusp pullback of a given {lean}`F` agrees with the Frobenius series
+on the slit disc of radius {lean}`min r 1`, then the coefficient series is summable
+for $`\|q\| < r` and {lean}`F` satisfies the Serre equation at the corresponding lifts
 near the cusp. -/
 theorem regularSingular_modular_solution (k ρ : ℂ) {B₁ B₀ F : ℍ → ℂ} {r : ℝ}
     {fs gs a : ℕ → ℂ}

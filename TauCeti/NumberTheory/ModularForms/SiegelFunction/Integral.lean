@@ -12,56 +12,62 @@ public import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.Data.ZMod.ValMinAbs
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.LinearAlgebra.Matrix.RationalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrality of Siegel functions over `ℤ[j]`
+# Integrality of Siegel functions over $`\mathbb{Z}[j]`
 
-For every level `N ≥ 1` and every integral vector `a`, the Siegel function `g_{a/N}` is integral
-over `ℤ[j]` (Kubert–Lang; Shin, Proposition 2.3(vi)). More generally, if `j` is integral over a
-coefficient ring `R`, then so is `g_{a/N}`, both as a function on the upper half-plane and at each
-point `τ` at which `j(τ)` is integral over `R`. In particular the values of Siegel functions at
-imaginary quadratic points are algebraic integers, since the singular moduli are
-(`TauCeti.ModularForm.isIntegral_j_of_quadratic`). No complex multiplication hypothesis is needed
-otherwise.
+For every level $`N \ge 1` and every integral vector $`a`, the Siegel function $`g_{a/N}` is
+integral over $`\mathbb{Z}[j]` (Kubert–Lang; Shin, Proposition 2.3(vi)). More generally, if $`j` is
+integral over a coefficient ring $`R`, then so is $`g_{a/N}`, both as a function on the upper
+half-plane and at each point $`\tau` at which $`j(\tau)` is integral over $`R`. In particular the
+values of Siegel functions at imaginary quadratic points are algebraic integers, since the singular
+moduli are ({name}`TauCeti.ModularForm.isIntegral_j_of_quadratic`). No complex multiplication
+hypothesis is needed otherwise.
 
-Write `e = 12N / gcd(6, N)`. The function `g_{a/N}^e` depends only on `a` modulo `N`
-(`TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`), and `γ ∈ SL₂(ℤ)` sends it to
-`g_{a γ/N}^e`, since the multiplier of the transformation law is a twelfth root of unity
-(`TauCeti.ModularForm.siegelFunction_pow_twelve_mul_smul`). So `SL₂(ℤ)` permutes the roots of
-the monic polynomial `∏_b (X - g_{b/N}^e)` over the residue vectors `b ∈ (ℤ/Nℤ)²`, and its
-coefficients are holomorphic `SL₂(ℤ)`-invariant functions. At `∞` their Laurent expansions in
-`q^{1/N}` are polynomial expressions in those of the `g_{b/N}^e`, which have algebraic integer
-coefficients (`TauCeti.ModularForm.laurentQExpansion_siegelFunction_pow_coeff_mem`). By the
-integral `q`-expansion principle in level one (`TauCeti.ModularForm.exists_aeval_j_eq`), each
-coefficient is a polynomial in `j` with algebraic integer coefficients. Hence `g_{a/N}^e`, a root
-of this polynomial, and with it `g_{a/N}`, is integral over every ring over which `j` is.
+Write $`e = 12N / \gcd(6, N)`. The function $`g_{a/N}^e` depends only on $`a` modulo $`N`
+({name}`TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`), and
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})` sends it to $`g_{a \gamma/N}^e`, since the multiplier
+of the transformation law is a twelfth root of unity
+({name}`TauCeti.ModularForm.siegelFunction_pow_twelve_mul_smul`). So
+$`\operatorname{SL}_2(\mathbb{Z})` permutes the roots of the monic polynomial
+$`\prod_b (X - g_{b/N}^e)` over the residue vectors $`b \in (\mathbb{Z}/N\mathbb{Z})^2`, and its
+coefficients are holomorphic $`\operatorname{SL}_2(\mathbb{Z})`-invariant functions. At $`\infty`
+their Laurent expansions in $`q^{1/N}` are polynomial expressions in those of the $`g_{b/N}^e`,
+which have algebraic integer coefficients
+({name}`TauCeti.ModularForm.laurentQExpansion_siegelFunction_pow_coeff_mem`). By the integral
+$`q`-expansion principle in level one ({name}`TauCeti.ModularForm.exists_aeval_j_eq`), each
+coefficient is a polynomial in $`j` with algebraic integer coefficients. Hence $`g_{a/N}^e`, a root
+of this polynomial, and with it $`g_{a/N}`, is integral over every ring over which $`j` is.
 
-At level two, Weber's cubic `(g¹² + 16)³ = j g¹²` for the three level-two Siegel functions `g₀`,
-`g₁`, `g₂` also gives the integrality of `2 / gᵢ`: for `y = 2 / g` it takes the reciprocal form
-`(y¹² + 256)³ = j y²⁴`, a monic equation whose coefficients are integral whenever `j` is
-integral. This equation also holds in the ring of functions on the upper half-plane, so the
-integrality assertions apply to the functions themselves, not only to their values. In particular
-the inverses of the level-two Siegel values at imaginary quadratic points are integral away from
-`2`.
+At level two, Weber's cubic $`(g^{12} + 16)^3 = j g^{12}` for the three level-two Siegel functions
+$`g_0`, $`g_1`, $`g_2` also gives the integrality of $`2 / g_i`: for $`y = 2 / g` it takes the
+reciprocal form $`(y^{12} + 256)^3 = j y^{24}`, a monic equation whose coefficients are integral
+whenever $`j` is integral. This equation also holds in the ring of functions on the upper
+half-plane, so the integrality assertions apply to the functions themselves, not only to their
+values. In particular the inverses of the level-two Siegel values at imaginary quadratic points are
+integral away from $`2`.
 
 ## Main results
 
-* `TauCeti.ModularForm.isIntegral_siegelFunction_div`: `g_{a/N}` is integral over every ring
-  over which `j` is integral, such as `ℤ[j]`.
-* `TauCeti.ModularForm.isIntegral_siegelFunction_div_apply`: if `j(τ)` is integral over `R`, so
-  is `g_{a/N}(τ)`.
-* `TauCeti.ModularForm.isIntegral_siegelFunction_div_of_quadratic`: the values of `g_{a/N}` at
-  imaginary quadratic points are algebraic integers.
-* `TauCeti.ModularForm.isIntegral_two_div_siegelFunction_zero_half` and its companions: `2 / gᵢ`
-  is integral over every ring over which `j` is integral.
+* {forward}`TauCeti.ModularForm.isIntegral_siegelFunction_div`: $`g_{a/N}` is integral over every
+  ring over which $`j` is integral, such as $`\mathbb{Z}[j]`.
+* {forward}`TauCeti.ModularForm.isIntegral_siegelFunction_div_apply`: if $`j(\tau)` is integral over
+  $`R`, so is $`g_{a/N}(\tau)`.
+* {forward}`TauCeti.ModularForm.isIntegral_siegelFunction_div_of_quadratic`: the values of
+  $`g_{a/N}` at imaginary quadratic points are algebraic integers.
+* {forward}`TauCeti.ModularForm.isIntegral_two_div_siegelFunction_zero_half` and its companions:
+  $`2 / g_i` is integral over every ring over which $`j` is integral.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244,
-  Chapter 2 (Siegel functions and their integrality over `ℤ[j]`).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, Proposition 2.3(vi)
+* D. S. Kubert, S. Lang, _Modular Units_, Grundlehren der mathematischen Wissenschaften 244,
+  Chapter 2 (Siegel functions and their integrality over $`\mathbb{Z}[j]`).
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, Proposition 2.3(vi)
   and §5.
-* D. A. Cox, *Primes of the Form x² + ny²*, §12 (Weber functions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §12 (Weber functions).
 -/
 public section
 
@@ -86,27 +92,30 @@ private theorem reciprocal_weber_eq {z g : ℂ}
   field_simp [hg0]
   linear_combination 16777216 * hg
 
-/-! ### The functions, over any ring over which `j` is integral -/
+/-! ### The functions, over any ring over which {name}`j` is integral -/
 
 section Functions
 
 variable {R : Type*} [CommRing R] [Algebra R (ℍ → ℂ)]
 
-/-- Twice the inverse of `g₀` is integral over any coefficient ring over which `j` is integral. -/
+/-- Twice the inverse of $`g_0` is integral over any coefficient ring over which {name}`j` is
+integral. -/
 theorem isIntegral_two_div_siegelFunction_zero_half (hj : IsIntegral R j) :
     IsIntegral R (fun τ : ℍ ↦ 2 / siegelFunction ![0, 1 / 2] τ) := by
   apply isIntegral_of_reciprocal_weber_eq hj
   funext τ
   exact reciprocal_weber_eq (siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three τ)
 
-/-- Twice the inverse of `g₁` is integral over any coefficient ring over which `j` is integral. -/
+/-- Twice the inverse of $`g_1` is integral over any coefficient ring over which {name}`j` is
+integral. -/
 theorem isIntegral_two_div_siegelFunction_half_zero (hj : IsIntegral R j) :
     IsIntegral R (fun τ : ℍ ↦ 2 / siegelFunction ![1 / 2, 0] τ) := by
   apply isIntegral_of_reciprocal_weber_eq hj
   funext τ
   exact reciprocal_weber_eq (siegelFunction_half_zero_pow_twelve_add_sixteen_pow_three τ)
 
-/-- Twice the inverse of `g₂` is integral over any coefficient ring over which `j` is integral. -/
+/-- Twice the inverse of $`g_2` is integral over any coefficient ring over which {name}`j` is
+integral. -/
 theorem isIntegral_two_div_siegelFunction_half_half (hj : IsIntegral R j) :
     IsIntegral R (fun τ : ℍ ↦ 2 / siegelFunction ![1 / 2, 1 / 2] τ) := by
   apply isIntegral_of_reciprocal_weber_eq hj
@@ -121,19 +130,19 @@ section Values
 
 variable {R : Type*} [CommRing R] [Algebra R ℂ] (τ : ℍ)
 
-/-- If `j(τ)` is integral over `R`, so is `2 / g₀(τ)`. -/
+/-- If $`j(\tau)` is integral over {lean}`R`, so is $`2 / g_0(\tau)`. -/
 theorem isIntegral_two_div_siegelFunction_zero_half_apply (hj : IsIntegral R (j τ)) :
     IsIntegral R (2 / siegelFunction ![0, 1 / 2] τ) :=
   isIntegral_of_reciprocal_weber_eq hj
     (reciprocal_weber_eq (siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three τ))
 
-/-- If `j(τ)` is integral over `R`, so is `2 / g₁(τ)`. -/
+/-- If $`j(\tau)` is integral over {lean}`R`, so is $`2 / g_1(\tau)`. -/
 theorem isIntegral_two_div_siegelFunction_half_zero_apply (hj : IsIntegral R (j τ)) :
     IsIntegral R (2 / siegelFunction ![1 / 2, 0] τ) :=
   isIntegral_of_reciprocal_weber_eq hj
     (reciprocal_weber_eq (siegelFunction_half_zero_pow_twelve_add_sixteen_pow_three τ))
 
-/-- If `j(τ)` is integral over `R`, so is `2 / g₂(τ)`. -/
+/-- If $`j(\tau)` is integral over {lean}`R`, so is $`2 / g_2(\tau)`. -/
 theorem isIntegral_two_div_siegelFunction_half_half_apply (hj : IsIntegral R (j τ)) :
     IsIntegral R (2 / siegelFunction ![1 / 2, 1 / 2] τ) :=
   isIntegral_of_reciprocal_weber_eq hj
@@ -148,20 +157,21 @@ section Level
 variable {N : ℕ}
 
 variable (N) in
-/-- The function `g_{b/N}^{12N / gcd(6, N)}` attached to a residue vector `b` modulo `N`, through
-the representative of `b` of least absolute value; it depends only on `b`
-(`TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`). -/
+/-- The function $`g_{b/N}^{12N / \gcd(6, N)}` attached to a residue vector {lean}`b` modulo
+{lean}`N`, through the representative of {lean}`b` of least absolute value; it depends only on
+{lean}`b` ({name}`TauCeti.ModularForm.siegelFunction_div_pow_eq_of_intCast_eq`). -/
 private noncomputable abbrev siegelPow (b : Fin 2 → ZMod N) (τ : ℍ) : ℂ :=
   siegelFunction (fun i ↦ ((b i).valMinAbs : ℝ) / N) τ ^ (12 * N / Nat.gcd 6 N)
 
-/-- `g_{a/N}^{12N / gcd(6, N)}` is the function of the residue of `a` modulo `N`. -/
+/-- $`g_{a/N}^{12N / \gcd(6, N)}` is the function of the residue of {lean}`a` modulo {lean}`N`. -/
 private theorem siegelFunction_div_pow_eq_siegelPow (a : Fin 2 → ℤ) (τ : ℍ) :
     siegelFunction (fun i ↦ (a i : ℝ) / N) τ ^ (12 * N / Nat.gcd 6 N) =
       siegelPow N (fun i ↦ (a i : ZMod N)) τ :=
   siegelFunction_div_pow_eq_of_intCast_eq (fun _ ↦ (ZMod.coe_valMinAbs _).symm) τ
 
-/-- `SL₂(ℤ)` permutes the functions `g_{b/N}^{12N / gcd(6, N)}`: `γ` sends the function of `b` to
-the function of `b γ`, with `γ` reduced modulo `N`. -/
+/-- $`\operatorname{SL}_2(\mathbb{Z})` permutes the functions $`g_{b/N}^{12N / \gcd(6, N)}`:
+{lean}`γ` sends the function of {lean}`b` to the function of $`b \gamma`, with {lean}`γ` reduced
+modulo {lean}`N`. -/
 private theorem siegelPow_smul (b : Fin 2 → ZMod N) (γ : SL(2, ℤ)) (τ : ℍ) :
     siegelPow N b (γ • τ) =
       siegelPow N (b ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N))) τ := by
@@ -178,24 +188,25 @@ section Polynomial
 variable [NeZero N]
 
 variable (N) in
-/-- The polynomial `∏_b (X - g_{b/N}(τ)^{12N / gcd(6, N)})` over the residue vectors `b` modulo
-`N`. -/
+/-- The polynomial $`\prod_b (X - g_{b/N}(\tau)^{12N / \gcd(6, N)})` over the residue vectors $`b`
+modulo {lean}`N`. -/
 private noncomputable abbrev siegelPolynomial (τ : ℍ) : ℂ[X] :=
   ∏ b : Fin 2 → ZMod N, (X - C (siegelPow N b τ))
 
-/-- The polynomial `∏_b (X - g_{b/N}^{12N / gcd(6, N)})` is invariant under `SL₂(ℤ)`, which
-permutes its roots. -/
+/-- The polynomial $`\prod_b (X - g_{b/N}^{12N / \gcd(6, N)})` is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`, which permutes its roots. -/
 private theorem siegelPolynomial_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     siegelPolynomial N (γ • τ) = siegelPolynomial N τ := by
   simp_rw [siegelPolynomial, siegelPow_smul]
   exact Matrix.SpecialLinearGroup.prod_comp_vecMul (fun b ↦ X - C (siegelPow N b τ))
     (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N)) γ)
 
-/-- The coefficients of `∏_b (X - g_{b/N}^{12N / gcd(6, N)})` are polynomials in `j` with
-algebraic integer coefficients. They are holomorphic `SL₂(ℤ)`-invariant functions; at period `N`
-their Laurent expansions are the coefficients of the product of the `X - g_{b/N}^{12N/gcd(6,N)}`
-over the Laurent series ring, which have algebraic integer coefficients, and the integral
-`q`-expansion principle applies. -/
+/-- The coefficients of $`\prod_b (X - g_{b/N}^{12N / \gcd(6, N)})` are polynomials in {name}`j`
+with algebraic integer coefficients. They are holomorphic
+$`\operatorname{SL}_2(\mathbb{Z})`-invariant functions; at period {lean}`N` their Laurent expansions
+are the coefficients of the product of the $`X - g_{b/N}^{12N/\gcd(6,N)}` over the Laurent series
+ring, which have algebraic integer coefficients, and the integral $`q`-expansion principle applies.
+-/
 private theorem exists_aeval_j_eq_coeff_siegelPolynomial (k : ℕ) :
     ∃ P : (integralClosure ℤ ℂ)[X], ∀ τ, aeval (j τ) P = (siegelPolynomial N τ).coeff k := by
   set S := (integralClosure ℤ ℂ).toSubring
@@ -244,17 +255,18 @@ private theorem exists_aeval_j_eq_coeff_siegelPolynomial (k : ℕ) :
 
 end Polynomial
 
-/-- A Siegel function of level `0` is the Siegel function at `0`, the zero function. -/
+/-- A Siegel function of level $`0` is the Siegel function at $`0`, the zero function. -/
 private theorem siegelFunction_div_zero (a : Fin 2 → ℤ) :
     (fun τ : ℍ ↦ siegelFunction (fun i ↦ (a i : ℝ) / (0 : ℕ)) τ) = 0 := by
   funext τ
   simp [siegelFunction_def]
 
-/-- The common form of the two integrality statements below: for a `ℂ`-algebra map `ψ` out of
-the functions on the upper half-plane, such as the identity or evaluation at a point, if `ψ j` is
-integral over `R`, so is `ψ g_{a/N}`. Indeed `ψ g_{a/N}^{12N / gcd(6, N)}` is a root of the monic
-polynomial `∏_b (X - ψ g_{b/N}^{12N / gcd(6, N)})`, whose coefficients are the values under `ψ`
-of polynomials in `j` with algebraic integer coefficients. -/
+/-- The common form of the two integrality statements below: for a $`\mathbb{C}`-algebra map
+{lean}`ψ` out of the functions on the upper half-plane, such as the identity or evaluation at a
+point, if {lean}`ψ j` is integral over {lean}`R`, so is $`\psi g_{a/N}`. Indeed
+$`\psi g_{a/N}^{12N / \gcd(6, N)}` is a root of the monic polynomial
+$`\prod_b (X - \psi g_{b/N}^{12N / \gcd(6, N)})`, whose coefficients are the values under {lean}`ψ`
+of polynomials in {name}`j` with algebraic integer coefficients. -/
 private theorem isIntegral_map_siegelFunction_div {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [Algebra ℂ A] (ψ : (ℍ → ℂ) →ₐ[ℂ] A) (hj : IsIntegral R (ψ j))
     (a : Fin 2 → ℤ) :
@@ -297,27 +309,28 @@ private theorem isIntegral_map_siegelFunction_div {R A : Type*} [CommRing R] [Co
       rw [coeff_map]
       exact (integralClosure.isIntegral (P.coeff i)).algebraMap.algebraMap.tower_top
 
-/-- **Siegel functions are integral over `ℤ[j]`** (Kubert–Lang; Shin, Proposition 2.3(vi)). For
-every level `N` and every integral vector `a`, the Siegel function `g_{a/N}` is integral over
-any coefficient ring `R` over which `j` is integral. Take `R = Algebra.adjoin ℤ {j}` for
-integrality over `ℤ[j]`. When `a ∈ N ℤ²` the function is `0`, as it is for the junk level
-`N = 0`. -/
+/-- *Siegel functions are integral over $`\mathbb{Z}[j]`* (Kubert–Lang; Shin, Proposition 2.3(vi)).
+For every level {lean}`N` and every integral vector {lean}`a`, the Siegel function $`g_{a/N}` is
+integral over any coefficient ring {lean}`R` over which {name}`j` is integral. Take
+{forward_lean}`R = Algebra.adjoin ℤ {j}` for integrality over $`\mathbb{Z}[j]`. When
+$`a \in N \mathbb{Z}^2` the function is $`0`, as it is for the junk level $`N = 0`. -/
 theorem isIntegral_siegelFunction_div {R : Type*} [CommRing R] [Algebra R (ℍ → ℂ)]
     (hj : IsIntegral R j) (a : Fin 2 → ℤ) :
     IsIntegral R (fun τ : ℍ ↦ siegelFunction (fun i ↦ (a i : ℝ) / N) τ) :=
   isIntegral_map_siegelFunction_div (AlgHom.id ℂ (ℍ → ℂ)) hj a
 
-/-- **Values of Siegel functions are integral over `ℤ[j(τ)]`.** For every level `N`, every
-integral vector `a` and every `τ`, if `j(τ)` is integral over `R`, so is `g_{a/N}(τ)`. -/
+/-- *Values of Siegel functions are integral over $`\mathbb{Z}[j(\tau)]`.* For every level
+{lean}`N`, every integral vector {lean}`a` and every {lean}`τ`, if $`j(\tau)` is integral over
+{lean}`R`, so is $`g_{a/N}(\tau)`. -/
 theorem isIntegral_siegelFunction_div_apply {R : Type*} [CommRing R] [Algebra R ℂ] {τ : ℍ}
     (hj : IsIntegral R (j τ)) (a : Fin 2 → ℤ) :
     IsIntegral R (siegelFunction (fun i ↦ (a i : ℝ) / N) τ) :=
   isIntegral_map_siegelFunction_div (Pi.evalAlgHom ℂ (fun _ : ℍ ↦ ℂ) τ) hj a
 
-/-- **Siegel values at imaginary quadratic points are algebraic integers.** If `τ` satisfies an
-integral quadratic equation `A τ² + B τ + C = 0` with `A ≠ 0`, then `g_{a/N}(τ)` is an algebraic
-integer for every level `N` and every integral vector `a`, since `j(τ)` is
-(`TauCeti.ModularForm.isIntegral_j_of_quadratic`). -/
+/-- *Siegel values at imaginary quadratic points are algebraic integers.* If {lean}`τ` satisfies an
+integral quadratic equation $`A \tau^2 + B \tau + C = 0` with $`A \ne 0`, then $`g_{a/N}(\tau)` is
+an algebraic integer for every level {lean}`N` and every integral vector {lean}`a`, since $`j(\tau)`
+is ({name}`TauCeti.ModularForm.isIntegral_j_of_quadratic`). -/
 theorem isIntegral_siegelFunction_div_of_quadratic {τ : ℍ} {A B C : ℤ} (hA : A ≠ 0)
     (hτ : (A : ℂ) * τ ^ 2 + B * τ + C = 0) (a : Fin 2 → ℤ) :
     IsIntegral ℤ (siegelFunction (fun i ↦ (a i : ℝ) / N) τ) :=

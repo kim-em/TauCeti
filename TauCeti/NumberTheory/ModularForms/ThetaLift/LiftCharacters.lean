@@ -7,21 +7,26 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Tame
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the lifts in a theta chain
 
-Starting with the character of weight `-(κ + g)`, the splitting character of weight one,
-and the weight-zero level character, form the character of lift `j`. The splitting character
-lowers the weight by `2 * j * g`, while the level character contributes the `j`-th power of its
-residue characters. The evaluation formulas apply on norm-one ideles with integral finite
-components at which the initial and splitting characters equal their pure weight factors.
-There, a weight-zero twist preserves the weight, and the tame factor is the product of the
-powered residue characters over the union of the level and twist moduli.
+Starting with the character of weight $`-(\kappa + g)`, the splitting character of weight one, and
+the weight-zero level character, form the character of lift $`j`. The splitting character lowers the
+weight by $`2 \cdot j \cdot g`, while the level character contributes the $`j`-th power of its
+residue characters. The evaluation formulas apply on norm-one ideles with integral finite components
+at which the initial and splitting characters equal their pure weight factors. There, a weight-zero
+twist preserves the weight, and the tame factor is the product of the powered residue characters
+over the union of the level and twist moduli.
 
-The construction and the weight and tame formulas follow `New.Data.untwistedLiftChar`,
-`New.Data.untwistedLiftChar_hasWeight`, `New.Data.liftTamePart`, `New.Data.hasWeight_liftChar`,
-and `New.Data.chainChar` in [lsernau/grh-lean][short-proof].
+The construction and the weight and tame formulas follow
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.LiftWeightCompatibility")}`New.Data.untwistedLiftChar`,
+the source's weight lemma for the untwisted lift character, {forward}`New.Data.liftTamePart`, the
+source's weight lemma for the lift character, and the source's definition of the chain character in
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean
 -/
@@ -38,8 +43,8 @@ section General
 
 variable {G : Type*} [Monoid G] [TopologicalSpace G]
 
-/-- At lift `j`, multiply the initial character by `j` copies of the level character and of the
-splitting character raised to minus twice the half-gap. -/
+/-- At lift {lean}`j`, multiply the initial character by {lean}`j` copies of the level character and
+of the splitting character raised to minus twice the half-gap. -/
 noncomputable def untwistedLiftCharacter (g j : ℕ) (μ υ χ : G →ₜ* Circle) : G →ₜ* Circle :=
   μ * (υ ^ (-(2 * (g : ℤ))) * χ) ^ j
 
@@ -73,9 +78,10 @@ theorem untwistedLiftCharacter_apply_principal (g j : ℕ) {μ υ : U →ₜ* Ci
     untwistedLiftCharacter g j μ υ χ.toContinuousMonoidHom x = 1 :=
   untwistedLiftCharacter_apply_eq_one g j hμ hυ (χ.apply_principal x hx)
 
-/-- The local residue product of the `j`-th power of the level character and the `n`-th power
-of the twist, extended by one outside their respective moduli. See
-`untwistedLiftCharacter_mul_twist_apply_integral` for when this gives the lift's tame factor. -/
+/-- The local residue product of the {lean}`j`-th power of the level character and the {lean}`n`-th
+power of the twist, extended by one outside their respective moduli. See
+{forward}`untwistedLiftCharacter_mul_twist_apply_integral` for when this gives the lift's tame
+factor. -/
 noncomputable def liftTamePart (j n : ℕ) {Q R : Finset (HeightOneSpectrum (𝓞 E))}
     (χ : NormOneTameCharacter E⁺ E Q) (ξ : NormOneTameCharacter E⁺ E R)
     (w : HeightOneSpectrum (𝓞 E)) :
@@ -106,8 +112,9 @@ noncomputable def liftTamePart (j n : ℕ) {Q R : Finset (HeightOneSpectrum (�
 variable [IsCMField E]
 
 /-- On an idele with integral finite part the untwisted lift has weight
-`-(κ + (2 * j + 1) * g)` and tame part the `j`-th power of the level character's tame part.
-The premises give the initial and splitting character values on that idele, with no tame factor. -/
+$`-(\kappa + (2 \cdot j + 1) \cdot g)` and tame part the {lean}`j`-th power of the level character's
+tame part. The premises give the initial and splitting character values on that idele, with no tame
+factor. -/
 theorem untwistedLiftCharacter_apply_integral {μ υ : U →ₜ* Circle}
     {Q : Finset (HeightOneSpectrum (𝓞 E))} (χ : NormOneTameCharacter E⁺ E Q)
     (κ : InfinitePlace E → ℕ) (g j : ℕ) (x : U)
@@ -140,10 +147,11 @@ theorem untwistedLiftCharacter_apply_integral {μ υ : U →ₜ* Circle}
       (by rw [χ.apply_integral x hx, Finset.prod_pow])
 
 open scoped Classical in
-/-- At a norm-one idele with integral finite part where the initial and splitting values equal
-their pure weight factors, twisting lift `j` by the `n`-th power of a weight-zero tame character
-preserves the weight. The tame factor is the product of `liftTamePart j n χ ξ` over the union of
-the two moduli. Here `n = 1` is a single twist and `n = j` is the twist at step `j` of the chain. -/
+/-- At a norm-one idele with integral finite part where the initial and splitting values equal their
+pure weight factors, twisting lift {lean}`j` by the {lean}`n`-th power of a weight-zero tame
+character preserves the weight. The tame factor is the product of {lean}`liftTamePart j n χ ξ` over
+the union of the two moduli. Here $`n = 1` is a single twist and $`n = j` is the twist at step
+{lean}`j` of the chain. -/
 theorem untwistedLiftCharacter_mul_twist_apply_integral {μ υ : U →ₜ* Circle}
     {Q R : Finset (HeightOneSpectrum (𝓞 E))} (χ : NormOneTameCharacter E⁺ E Q)
     (ξ : NormOneTameCharacter E⁺ E R) (κ : InfinitePlace E → ℕ) (g j n : ℕ) (x : U)

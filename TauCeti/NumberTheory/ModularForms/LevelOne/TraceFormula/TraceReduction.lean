@@ -9,27 +9,30 @@ public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PeriodAction
 import TauCeti.LinearAlgebra.Trace.Exchange
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace reduction to the ambient space of binary forms
 
-Let `K` be a field of characteristic zero, `w` a positive even natural number and
-`ξ ∈ K[ℳₙ]` an element satisfying Popa and Zagier's exchange relations (B). On the space `V_w`
-of binary forms of degree `w`, the action of `ξ` maps each of the subspaces `A = ker (1 + S)` and
-`B = ker (1 + U + U²)`, with `U = T S`, into the other, and `A + B = V_w`. Its trace on the
-period-polynomial space `W_w = A ∩ B` is therefore its trace on `V_w`. This is Popa and Zagier's
-reduction `tr(ξ | W_w) = tr(ξ | V_w)` of the trace on period polynomials to the trace on all
-binary forms.
+Let $`K` be a field of characteristic zero, $`w` a positive even natural number and
+$`\xi \in K[\mathcal{M}_n]` an element satisfying Popa and Zagier's exchange relations (B). On the
+space $`V_w` of binary forms of degree $`w`, the action of $`\xi` maps each of the subspaces
+$`A = \ker (1 + S)` and $`B = \ker (1 + U + U^2)`, with $`U = T S`, into the other, and
+$`A + B = V_w`. Its trace on the period-polynomial space $`W_w = A \cap B` is therefore its trace on
+$`V_w`. This is Popa and Zagier's reduction $`tr(\xi | W_w) = tr(\xi | V_w)` of the trace on period
+polynomials to the trace on all binary forms.
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.ExchangeRelations.trace_periodActionRestrict_eq_trace`: the
-  trace of `ξ` on `W_w` is its trace on `V_w`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.ExchangeRelations.trace_periodActionRestrict_eq_trace`:
+  the trace of $`\xi` on $`W_w` is its trace on $`V_w`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §2, Proposition 3.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §2, Proposition 3.
 -/
 
 public section
@@ -41,7 +44,8 @@ namespace TauCeti.TraceFormulaMatrixModule
 
 variable {K : Type*} [Field K] {n : ℤ} {w : ℕ}
 
-/-- The trace of `ξ` on the period polynomials, computed on `ker (1 + S) ⊓ ker (1 + U + U²)`. -/
+/-- The trace of {lean}`ξ` on the period polynomials, computed on
+$`\ker (1 + S) \sqcap \ker (1 + U + U^2)`. -/
 private theorem ExchangeRelations.trace_periodActionRestrict_eq_trace_restrict_inf (hw : Even w)
     {ξ : K[TraceFormulaMatrixModule n]} (hξ : ExchangeRelations K n ξ) :
     LinearMap.trace K (periodPolynomials K w) (hξ.periodActionRestrict hw) =
@@ -59,9 +63,9 @@ private theorem ExchangeRelations.trace_periodActionRestrict_eq_trace_restrict_i
   rw [h]
   exact LinearMap.trace_restrict_congr periodPolynomials_def _ _ _
 
-/-- **The trace reduction** (Popa–Zagier, §2, Proposition 3): over a field of characteristic zero
-and for positive even `w`, the action of an element `ξ` satisfying the exchange relations has the
-same trace on the period polynomials `W_w` as on the binary forms `V_w`. -/
+/-- *The trace reduction* (Popa–Zagier, §2, Proposition 3): over a field of characteristic zero and
+for positive even {lean}`w`, the action of an element {lean}`ξ` satisfying the exchange relations
+has the same trace on the period polynomials $`W_w` as on the binary forms $`V_w`. -/
 theorem ExchangeRelations.trace_periodActionRestrict_eq_trace [CharZero K] (hw : Even w)
     (hw₀ : w ≠ 0) {ξ : K[TraceFormulaMatrixModule n]} (hξ : ExchangeRelations K n ξ) :
     LinearMap.trace K (periodPolynomials K w) (hξ.periodActionRestrict hw) =

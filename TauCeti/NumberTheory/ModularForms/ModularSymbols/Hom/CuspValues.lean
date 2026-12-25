@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hom.Cohomology
 public import TauCeti.GroupTheory.GroupAction.Hom
 public import Mathlib.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary symbols as stabilizer invariants
@@ -17,17 +20,18 @@ representative of each cusp orbit identifies its module with the product of the 
 the cusp stabilizers. For finitely many cusp orbits this is also a direct sum. This describes the
 boundary term in the exact sequence relating modular symbols to parabolic cohomology.
 
-`bsymbEquivPi` uses an arbitrary family of representatives, with explicit orbit coverage and
-separation hypotheses. The inverse sends the cusp `γ cᵢ` to `ρ(γ) vᵢ`. Thus changing `cᵢ` to
-`ηᵢ cᵢ` changes its coordinate by `ρ(ηᵢ)`, as recorded by
-`coe_bsymbEval_bsymbEquivPi_symm_of_eq_smul`.
+{forward (full := TauCeti.ModularSymbol.bsymbEquivPi)}`bsymbEquivPi` uses an arbitrary family of
+representatives, with explicit orbit coverage and separation hypotheses. The inverse sends the cusp
+$`\gamma c_i` to $`\rho(\gamma) v_i`. Thus changing $`c_i` to $`\eta_i c_i` changes its coordinate
+by $`\rho(\eta_i)`, as recorded by
+{forward (full := TauCeti.ModularSymbol.coe_bsymbEval_bsymbEquivPi_symm_of_eq_smul)}`coe_bsymbEval_bsymbEquivPi_symm_of_eq_smul`.
 No finite-index or torsion-invertibility assumption is needed for the product description.
 
 ## References
 
-* G. Wiese, *Computational arithmetic of modular forms*, arXiv:1809.04645v1,
+* G. Wiese, _Computational arithmetic of modular forms_, arXiv:1809.04645v1,
   Lemma 4.13 and Proposition 4.14, pp. 49–50.
-* R. Pollack and G. Stevens, *Overconvergent modular symbols and p-adic L-functions*,
+* R. Pollack and G. Stevens, _Overconvergent modular symbols and p-adic L-functions_,
   Ann. Sci. Éc. Norm. Supér. (4) 44 (2011), 1–42, §2.1.
 -/
 
@@ -43,8 +47,8 @@ attribute [local instance] cuspMulAction
 variable {R V ι : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   {Γ : Subgroup SL(2, ℤ)} (ρ : Representation R Γ V) (c : ι → OnePoint ℚ)
 
-/-- Evaluate a boundary symbol at chosen cusps. Its value at `c i` is invariant under the cusp
-stabilizer `Γ_(c i)`. -/
+/-- Evaluate a boundary symbol at chosen cusps. Its value at $`c(i)` is invariant under the cusp
+stabilizer $`\Gamma_{c i}`. -/
 def bsymbEval : bsymb ρ →ₗ[R] ∀ i, invariants (ρ.comp (cuspStabilizer Γ (c i)).subtype) where
   toFun ψ i := ⟨ψ.val (c i), fun g ↦ by
     simp only [MonoidHom.comp_apply, Subgroup.coe_subtype]
@@ -114,7 +118,8 @@ theorem bsymbEquivPi_symm_apply
     ((bsymbEquivPi ρ c hcover hsep).symm v).val (c i) = v i :=
   congrArg Subtype.val (congrFun ((bsymbEquivPi ρ c hcover hsep).apply_symm_apply v) i)
 
-/-- At the translate `γ cᵢ`, the boundary symbol extending `v` takes value `ρ(γ) vᵢ`. -/
+/-- At the translate $`\gamma c_i`, the boundary symbol extending {lean}`v` takes value
+$`\rho(\gamma) v_i`. -/
 theorem bsymbEquivPi_symm_apply_smul
     (v : ∀ i, invariants (ρ.comp (cuspStabilizer Γ (c i)).subtype)) (g : Γ) (i : ι) :
     ((bsymbEquivPi ρ c hcover hsep).symm v).val (mapGL ℚ (g : SL(2, ℤ)) • c i) =
@@ -122,8 +127,9 @@ theorem bsymbEquivPi_symm_apply_smul
   rw [apply_mapGL_smul ((bsymbEquivPi ρ c hcover hsep).symm v).property,
     bsymbEquivPi_symm_apply]
 
-/-- Replacing each representative `c i` by `η i • c i` transports its coordinate by `ρ(η i)`.
-The coordinate spaces themselves depend on the representative through its stabilizer. -/
+/-- Replacing each representative {lean}`c i` by {lean}`η i • c i` transports its coordinate by
+$`\rho(\eta i)`. The coordinate spaces themselves depend on the representative through its
+stabilizer. -/
 theorem coe_bsymbEval_bsymbEquivPi_symm_of_eq_smul (c' : ι → OnePoint ℚ)
     (η : ι → Γ) (hη : ∀ i, c' i = mapGL ℚ (η i : SL(2, ℤ)) • c i)
     (v : ∀ i, invariants (ρ.comp (cuspStabilizer Γ (c i)).subtype)) (i : ι) :

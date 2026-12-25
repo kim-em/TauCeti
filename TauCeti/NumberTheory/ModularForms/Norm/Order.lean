@@ -10,44 +10,52 @@ public import TauCeti.NumberTheory.ModularForms.Order.OfVanishing
 import TauCeti.GroupTheory.DoubleCoset.Orbits
 import TauCeti.NumberTheory.ModularForms.Norm.Trace
 import TauCeti.NumberTheory.ModularForms.Order.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders along the norm map
 
-The general-level valence formula reads the level-one formula off the norm
-`ModularForm.norm`, so it needs the orders of a form to distribute over the norm's coset
-product. This file records that distribution at interior points, for a form on any subgroup
-of finite relative index: the vanishing order of the norm is the sum of the orders of the factors
-(each of which is nonzero when the form is, by `SlashInvariantForm.quotientFunc_eq_zero_iff` from
-`Norm/Trace.lean`).
+The general-level valence formula reads the level-one formula off the norm {name}`ModularForm.norm`,
+so it needs the orders of a form to distribute over the norm's coset product. This file records that
+distribution at interior points, for a form on any subgroup of finite relative index: the vanishing
+order of the norm is the sum of the orders of the factors (each of which is nonzero when the form
+is, by
+{name (full := TauCeti.SlashInvariantForm.quotientFunc_eq_zero_iff)}`SlashInvariantForm.quotientFunc_eq_zero_iff`
+from {module}`TauCeti.NumberTheory.ModularForms.Norm.Trace`).
 
 ## Main declarations
 
-* `TauCeti.ModularForm.orderOfVanishingAt_norm`: the vanishing order of the norm at a point
+* {forward}`TauCeti.ModularForm.orderOfVanishingAt_norm`: the vanishing order of the norm at a point
   is the sum, over the coset space, of the vanishing orders of the coset factors.
-* `TauCeti.ModularForm.orderOfVanishingAt_quotientFunc_le_orderOfVanishingAt_norm`: each coset
-  factor vanishes to at most the order the norm does, with
-  `TauCeti.ModularForm.orderOfVanishingAt_le_orderOfVanishingAt_norm` as the identity-coset
+* {forward}`TauCeti.ModularForm.orderOfVanishingAt_quotientFunc_le_orderOfVanishingAt_norm`: each
+  coset factor vanishes to at most the order the norm does, with
+  {forward}`TauCeti.ModularForm.orderOfVanishingAt_le_orderOfVanishingAt_norm` as the identity-coset
   corollary — so the zeros of the norm dominate those of the form.
-* `TauCeti.ModularForm.finite_image_orbit_mk_setOf_orderOfVanishingAt_ne_zero_subgroup`: the
-  consumer of that domination — at any level of finite relative index in `𝒮ℒ`, the image in
-  `𝒢 \ ℍ` of the points at which a form has nonzero vanishing order is finite. Equivalently,
-  those points meet only finitely many `𝒢`-orbits.
+* {forward}`TauCeti.ModularForm.finite_image_orbit_mk_setOf_orderOfVanishingAt_ne_zero_subgroup`:
+  the consumer of that domination — at any level of finite relative index in $`\mathcal{SL}`, the
+  image in $`\mathcal{G} \backslash \mathbb{H}` of the points at which a form has nonzero vanishing
+  order is finite. Equivalently, those points meet only finitely many $`\mathcal{G}`-orbits.
 
 ## References
 
-* The two-step route used here — order domination under the norm carries the support into the
-  finite support of the level-one norm, and finite index makes the fibres of the orbit comparison
-  finite — was arrived at independently of, and concurrently with,
-  [PR #3330](https://github.com/TauCetiProject/TauCeti/pull/3330), which gives the same argument
-  for a subgroup of `SL(2, ℤ)` of finite index. That work has since landed; nothing here depends
-  on it, and the two remain independent derivations rather than one building on the other.
+* The two-step route used here — order domination under the norm carries the support into the finite
+  support of the level-one norm, and finite index makes the fibres of the orbit comparison finite —
+  was arrived at independently of, and concurrently with, [PR
+  #3330](https://github.com/TauCetiProject/TauCeti/pull/3330), which gives the same argument for a
+  subgroup of $`\operatorname{SL}(2, \mathbb{Z})` of finite index. That work has since landed;
+  nothing here depends on it, and the two remain independent derivations rather than one building on
+  the other.
 
-  The statements differ in the group: this one takes `𝒢 ≤ GL (Fin 2) ℝ` of finite *relative* index
-  in `𝒮ℒ`, which **need not lie inside `𝒮ℒ`**. That is also why the order is not descended to the
-  quotient here — `𝒢` may contain elements of negative determinant, under which the vanishing
-  order is not known to be invariant (`orderOfVanishingAt_smul` asks for `0 < det`) — so only the
-  image of the nonzero-order set in `𝒢 \ ℍ` is claimed, not an order function on it.
+  The statements differ in the group: this one takes
+  $`\mathcal{G} \le \operatorname{GL}(\operatorname{Fin}(2), \mathbb{R})` of finite _relative_ index
+  in $`\mathcal{SL}`, which *need not lie inside $`\mathcal{SL}`*. That is also why the order is not
+  descended to the quotient here — $`\mathcal{G}` may contain elements of negative determinant,
+  under which the vanishing order is not known to be invariant
+  ({name (full := TauCeti.orderOfVanishingAt_smul)}`orderOfVanishingAt_smul` asks for $`0 < \det`) —
+  so only the image of the nonzero-order set in $`\mathcal{G} \backslash \mathbb{H}` is claimed, not
+  an order function on it.
 -/
 
 open UpperHalfPlane
@@ -137,17 +145,17 @@ private lemma finite_image_orbit_mk_orbit (𝒢 : Subgroup (GL (Fin 2) ℝ))
   rintro _ ⟨_, ⟨h, rfl⟩, rfl⟩
   exact ⟨((h⁻¹ : 𝒮ℒ) : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ), by simp [Subgroup.smul_def]⟩
 
-/-- **At any level of finite relative index in `𝒮ℒ`, the nonzero-order points of a form meet
-only finitely many `𝒢`-orbits**: the image in `𝒢 \ ℍ` of `{p | orderOfVanishingAt f p ≠ 0}` is
-finite.
+/-- *At any level of finite relative index in {lean}`𝒮ℒ`, the nonzero-order points of a form meet
+only finitely many {lean}`𝒢`-orbits*: the image in $`\mathcal{G} \backslash \mathbb{H}` of
+{lean}`{p | orderOfVanishingAt f p ≠ 0}` is finite.
 
-⚠ This is *not* stated as finite support of an order divisor on `𝒢 \ ℍ`, and cannot be: no order
-function descends to that quotient here, because `𝒢` need not lie inside `𝒮ℒ` and its
-negative-determinant elements are not known to preserve the order. The claim is about the image
-of a set of points, nothing more.
+⚠ This is _not_ stated as finite support of an order divisor on
+$`\mathcal{G} \backslash \mathbb{H}`, and cannot be: no order function descends to that quotient
+here, because {lean}`𝒢` need not lie inside {lean}`𝒮ℒ` and its negative-determinant elements are not
+known to preserve the order. The claim is about the image of a set of points, nothing more.
 
-The nonzero-order set is covered by the finitely many `SL(2, ℤ)`-orbits its points lie on, and
-each of those meets only finitely many `𝒢`-orbits. -/
+The nonzero-order set is covered by the finitely many $`\operatorname{SL}(2, \mathbb{Z})`-orbits its
+points lie on, and each of those meets only finitely many {lean}`𝒢`-orbits. -/
 public lemma finite_image_orbit_mk_setOf_orderOfVanishingAt_ne_zero_subgroup
     {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex 𝒮ℒ] [ModularFormClass F 𝒢 k] (f : F) :
     Set.Finite ((Quotient.mk'' : ℍ → MulAction.orbitRel.Quotient 𝒢 ℍ) ''

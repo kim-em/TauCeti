@@ -12,24 +12,29 @@ import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `q`-expansions of multiples of the discriminant
+# $`q`-expansions of multiples of the discriminant
 
-Let `Γ(N) ≤ Γ ≤ SL₂(ℤ)`. Since `Δ` is invariant under `SL₂(ℤ)`, at every cusp the expansion of
-`f Δ` at the common period `N` is that of `f` times that of `Δ`
-(`ModularForm.qExpansion_translate_mulDiscriminant`). At period `N` the expansion of `Δ` is
-`qᴺ + ⋯`, so the range of multiplication by `Δ` is cut out by the vanishing of the first `N`
-coefficients at every cusp (`ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`),
-linear conditions with integer coefficients.
+Let $`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`. Since $`\Delta` is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`, at every cusp the expansion of $`f \Delta` at the common period
+$`N` is that of $`f` times that of $`\Delta`
+({forward}`ModularForm.qExpansion_translate_mulDiscriminant`). At period $`N` the expansion of
+$`\Delta` is $`q^N + \cdots`, so the range of multiplication by $`\Delta` is cut out by the
+vanishing of the first $`N` coefficients at every cusp
+({forward}`ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`), linear conditions
+with integer coefficients.
 
 ## Main results
 
-* `ModularForm.qExpansion_translate_mulDiscriminant`: at every cusp, the expansion of `f Δ` is
-  that of `f` times that of `Δ`.
-* `ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`: a form of weight
-  `k + 12` is divisible by `Δ` exactly when its first `N` coefficients at period `N` vanish at
-  every cusp.
+* {forward}`ModularForm.qExpansion_translate_mulDiscriminant`: at every cusp, the expansion of
+  $`f \Delta` is that of $`f` times that of $`\Delta`.
+* {forward}`ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`: a form of weight
+  $`k + 12` is divisible by $`\Delta` exactly when its first $`N` coefficients at period $`N` vanish
+  at every cusp.
 -/
 
 public section
@@ -43,7 +48,8 @@ open TauCeti TauCeti.ModularForm
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] {k : ℤ} {N : ℕ} [NeZero N]
 
-/-- At every cusp, the expansion of `f Δ` at period `N` is that of `f` times that of `Δ`. -/
+/-- At every cusp, the expansion of $`f \Delta` at period {lean}`N` is that of {lean}`f` times that
+of $`\Delta`. -/
 theorem qExpansion_translate_mulDiscriminant
     (hΓN : (Γ(N) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ) (hΓ : Γ ≤ 𝒮ℒ) (f : ModularForm Γ k)
     (γ : SL(2, ℤ)) :
@@ -63,9 +69,10 @@ theorem qExpansion_translate_mulDiscriminant
 
 variable [Γ.IsArithmetic]
 
-/-- **The forms divisible by `Δ`.** For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, a form of weight `k + 12` is `Δ`
-times a form of weight `k` exactly when, at every cusp, the first `N` coefficients of its
-expansion at period `N` vanish. -/
+/-- *The forms divisible by $`\Delta`.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, a form of weight $`k + 12` is $`\Delta`
+times a form of weight {lean}`k` exactly when, at every cusp, the first {lean}`N` coefficients of
+its expansion at period {lean}`N` vanish. -/
 theorem mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero
     (hΓN : (Γ(N) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ) (hΓ : Γ ≤ 𝒮ℒ) {g : ModularForm Γ (k + 12)} :
     g ∈ LinearMap.range (mulDiscriminant hΓ) ↔

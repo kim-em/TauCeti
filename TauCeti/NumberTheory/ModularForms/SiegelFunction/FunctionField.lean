@@ -13,82 +13,93 @@ import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.Product
 import TauCeti.NumberTheory.ModularForms.SiegelFunction.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel functions as modular functions with cyclotomic Fourier coefficients
 
-For `a ∈ ℤ²` and `N ≥ 1`, the power `g_{a/N}^{12N / gcd(6, N)}` of the Siegel function is a
-modular function of level `N` whose Fourier expansion at `∞`, in `x = exp (2πiτ / N)`, has its
-coefficients in the cyclotomic field `ℚ(ζ_N)` (Shin, Remark 2.2). For example `g_{(0, 1/2)}¹²` and
-the other twelfth powers of the level-two Siegel functions lie in the field `F_2` of modular
-functions of level `2` with rational coefficients (`TauCeti.modularFunctionField`), and the twelfth
-powers of the level-three ones lie in `F_3`.
+For $`a \in \mathbb{Z}^2` and $`N \ge 1`, the power $`g_{a/N}^{12N / \gcd(6, N)}` of the Siegel
+function is a modular function of level $`N` whose Fourier expansion at $`\infty`, in
+$`x = \exp(2\pi i \tau / N)`, has its coefficients in the cyclotomic field $`\mathbb{Q}(\zeta_N)`
+(Shin, Remark 2.2). For example $`g_{(0, 1/2)}^{12}` and the other twelfth powers of the level-two
+Siegel functions lie in the field $`F_2` of modular functions of level $`2` with rational
+coefficients ({name}`TauCeti.modularFunctionField`), and the twelfth powers of the level-three ones
+lie in $`F_3`.
 
-More generally, every Siegel modular unit `∏ g_{aᵢ/N}^{mᵢ}` satisfying the Kubert–Lang conditions
-of level `N` (`TauCeti.ModularForm.IsSiegelUnitData`) has its Fourier coefficients in `ℚ(ζ_{2N})`.
-Writing `aᵢ₁ = αᵢ + N sᵢ` with `0 ≤ αᵢ < N`, the unit is the constant
-`exp (πi K / N²)`, with `K = ∑ mᵢ (N² (sᵢ + 1) + aᵢ₂ (aᵢ₁ - N - 2N sᵢ))`, times an integral power of
-`x`, its order at `∞` (`TauCeti.ModularForm.order_siegelMeromorphicFunction_ofCusp`), times
-products with coefficients in `ℤ[ζ_N]`. Since `K ≡ ∑ mᵢ aᵢ₁ aᵢ₂ ≡ 0 mod N`, the constant is a
-`2N`-th root of unity. For odd `N` it therefore lies in `ℚ(ζ_N)`, and so does the unit (Shin,
-Proposition 2.1). For even `N`, when `2N` divides `∑ mᵢ aᵢ₁ aᵢ₂`, the constant is an `N`-th root of
-unity and the unit lies in `F_N`. This includes the units all of whose exponents are divisible by
-`12N / gcd(6, N)`. The extra condition cannot be dropped: `g₀² g₁² g₂²`, with
-`g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}` and `g₂ = g_{(1/2, 1/2)}`, satisfies the Kubert–Lang
-conditions of level `2` but is the constant `(2 ζ₈)² = 4i`, which is not in `F_2`.
-Shin's Proposition 2.1 concerns the normalized product `ζ ∏ g_r^{m(r)}`, where
-`ζ = ∏ exp (πi r₂ (1 - r₁) m(r))`; the sufficient conditions here concern the raw product.
+More generally, every Siegel modular unit $`\prod g_{a_i/N}^{m_i}` satisfying the Kubert–Lang
+conditions of level $`N` ({name}`TauCeti.ModularForm.IsSiegelUnitData`) has its Fourier coefficients
+in $`\mathbb{Q}(\zeta_{2N})`. Writing $`a_{i1} = \alpha_i + N s_i` with $`0 \le \alpha_i < N`, the
+unit is the constant $`\exp(\pi i K / N^2)`, with
+$`K = \sum m_i (N^2 (s_i + 1) + a_{i2} (a_{i1} - N - 2N s_i))`, times an integral power of $`x`, its
+order at $`\infty` ({name}`TauCeti.ModularForm.order_siegelMeromorphicFunction_ofCusp`), times
+products with coefficients in $`\mathbb{Z}[\zeta_N]`. Since
+$`K \equiv \sum m_i a_{i1} a_{i2} \equiv 0 \bmod N`, the constant is a $`2N`-th root of unity. For
+odd $`N` it therefore lies in $`\mathbb{Q}(\zeta_N)`, and so does the unit (Shin, Proposition 2.1).
+For even $`N`, when $`2N` divides $`\sum m_i a_{i1} a_{i2}`, the constant is an $`N`-th root of
+unity and the unit lies in $`F_N`. This includes the units all of whose exponents are divisible by
+$`12N / \gcd(6, N)`. The extra condition cannot be dropped: $`g_0^2 g_1^2 g_2^2`, with
+$`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}` and $`g_2 = g_{(1/2, 1/2)}`, satisfies the Kubert–Lang
+conditions of level $`2` but is the constant $`(2 \zeta_8)^2 = 4i`, which is not in $`F_2`. Shin's
+Proposition 2.1 concerns the normalized product $`\zeta \prod g_r^{m(r)}`, where
+$`\zeta = \prod \exp(\pi i r_2 (1 - r_1) m(r))`; the sufficient conditions here concern the raw
+product.
 
-The diagonal cyclotomic action `ζ_N ↦ ζ_N^d` sends the Laurent expansion of
-`g_{(a₁,a₂)/N}^{12N/gcd(6,N)}` to that of `g_{(a₁,d a₂)/N}^{12N/gcd(6,N)}`. This is a
-coefficient action, not pointwise application of a possibly discontinuous automorphism of `ℂ`
-to values of the analytic function. Each coefficient of the two infinite products is determined
-by a finite partial product, so coefficient conjugation follows without assuming continuity.
+The diagonal cyclotomic action $`\zeta_N \mapsto \zeta_N^d` sends the Laurent expansion of
+$`g_{(a_1,a_2)/N}^{12N/\gcd(6,N)}` to that of $`g_{(a_1,d a_2)/N}^{12N/\gcd(6,N)}`. This is a
+coefficient action, not pointwise application of a possibly discontinuous automorphism of
+$`\mathbb{C}` to values of the analytic function. Each coefficient of the two infinite products is
+determined by a finite partial product, so coefficient conjugation follows without assuming
+continuity.
 
-Write `x = exp (2πiτ / N)` and `ζ = exp (2πi / N)`. Translating `a` by `N ℤ²` does not change
-`g_{a/N}^{12N / gcd(6, N)}` (`TauCeti.ModularForm.siegelFunction_add_intCast_pow_twelve_mul`), so
-we may take `0 ≤ a₁ < N`. Then `q = xᴺ` and `exp (2πi (a₁τ + a₂) / N) = ζ^{a₂} x^{a₁}`, and the
-product defining the Siegel function becomes
+Write $`x = \exp(2\pi i \tau / N)` and $`\zeta = \exp(2\pi i / N)`. Translating $`a` by
+$`N \mathbb{Z}^2` does not change $`g_{a/N}^{12N / \gcd(6, N)}`
+({name}`TauCeti.ModularForm.siegelFunction_add_intCast_pow_twelve_mul`), so we may take
+$`0 \le a_1 < N`. Then $`q = x^N` and $`\exp(2\pi i (a_1\tau + a_2) / N) = \zeta^{a_2} x^{a_1}`, and
+the product defining the Siegel function becomes
 
-  `g_{a/N} = -exp (πi B₂(a₁/N) τ) exp (πi a₂ (a₁ - N) / N²)`
-    `· ∏_{n ≥ 0} (1 - ζ^{a₂} x^{N n + a₁}) ∏_{n ≥ 0} (1 - ζ^{-a₂} x^{N (n + 1) - a₁})`.
+  $`g_{a/N} = -\exp(\pi i B_2(a_1/N) \tau) \exp(\pi i a_2 (a_1 - N) / N^2)`
+  $`\cdot \prod_{n \ge 0} (1 - \zeta^{a_2} x^{N n + a_1}) \prod_{n \ge 0} (1 - \zeta^{-a_2} x^{N (n + 1) - a_1})`.
 
-With `g = gcd(6, N)`, the power `12N / g` turns the leading exponential into the integral power
-`x^{(6/g) a₁² - (6N/g) a₁ + N²/g}` and the constant into the root of unity
-`ζ^{(6/g) a₂ (a₁ - N)}`, while the two products have Taylor coefficients in `ℤ[ζ_N]`
-(`TauCeti.UpperHalfPlane.qExpansion_tprod_one_sub_mul_qParam_pow_coeff_mem`).
+With $`g = \gcd(6, N)`, the power $`12N / g` turns the leading exponential into the integral power
+$`x^{(6/g) a_1^2 - (6N/g) a_1 + N^2/g}` and the constant into the root of unity
+$`\zeta^{(6/g) a_2 (a_1 - N)}`, while the two products have Taylor coefficients in
+$`\mathbb{Z}[\zeta_N]`
+({name}`TauCeti.UpperHalfPlane.qExpansion_tprod_one_sub_mul_qParam_pow_coeff_mem`).
 
 ## Main results
 
-* `TauCeti.ModularForm.map_laurentQExpansion_siegelFunction_pow`: the diagonal cyclotomic
+* {forward}`TauCeti.ModularForm.map_laurentQExpansion_siegelFunction_pow`: the diagonal cyclotomic
   action on the Fourier coefficients, with arbitrary integral numerators and the exact exponent
-  `12N/gcd(6,N)`.
-* `TauCeti.ModularForm.meromorphicAt_cuspFunction_siegelFunction_pow` and
-  `TauCeti.ModularForm.laurentQExpansion_siegelFunction_pow_coeff_mem`: for every `a ∈ ℤ²`, the
-  function `g_{a/N}^{12N / gcd(6, N)}` is meromorphic at `∞`, and its Laurent expansion in
-  `x = exp (2πiτ / N)` has its coefficients in every subring of `ℂ` containing the `N`-th roots
-  of unity, such as `ℚ(ζ_N)` or the ring of algebraic integers.
-* `TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_pow_two_mul`: under the
-  Kubert–Lang conditions, the Siegel modular unit `∏ g_{aᵢ/N}^{mᵢ}` has its coefficients in every
-  subfield of `ℂ` containing the `2N`-th roots of unity.
-* `TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField_of_odd`,
-  `TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField_of_two_mul_dvd`: the
-  unit lies in `F_N` when `N` is odd, and when `2N` divides `∑ mᵢ aᵢ₁ aᵢ₂`; the corresponding
-  statements for every subfield containing the `N`-th roots of unity are
-  `TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_odd` and
-  `TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd`.
-* `TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield` and
-  `TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField`: in particular the unit
-  lies in `F_N` when `12N / gcd(6, N)` divides every exponent `mᵢ`.
-* `TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`: the unit
-  `g₀² g₁² g₂² = 4i` of level `2` is not in `F_2`, although it satisfies the Kubert–Lang
-  conditions (`TauCeti.ModularForm.isSiegelUnitData_levelTwo_sq`).
+  $`12N/\gcd(6,N)`.
+* {forward}`TauCeti.ModularForm.meromorphicAt_cuspFunction_siegelFunction_pow` and
+  {forward}`TauCeti.ModularForm.laurentQExpansion_siegelFunction_pow_coeff_mem`: for every
+  $`a \in \mathbb{Z}^2`, the function $`g_{a/N}^{12N / \gcd(6, N)}` is meromorphic at $`\infty`, and
+  its Laurent expansion in $`x = \exp(2\pi i \tau / N)` has its coefficients in every subring of
+  $`\mathbb{C}` containing the $`N`-th roots of unity, such as $`\mathbb{Q}(\zeta_N)` or the ring of
+  algebraic integers.
+* {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_pow_two_mul`: under
+  the Kubert–Lang conditions, the Siegel modular unit $`\prod g_{a_i/N}^{m_i}` has its coefficients
+  in every subfield of $`\mathbb{C}` containing the $`2N`-th roots of unity.
+* {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField_of_odd`,
+  {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField_of_two_mul_dvd`:
+  the unit lies in $`F_N` when $`N` is odd, and when $`2N` divides $`\sum m_i a_{i1} a_{i2}`; the
+  corresponding statements for every subfield containing the $`N`-th roots of unity are
+  {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_odd` and
+  {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd`.
+* {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_coeffSubfield` and
+  {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_mem_modularFunctionField`: in particular
+  the unit lies in $`F_N` when $`12N / \gcd(6, N)` divides every exponent $`m_i`.
+* {forward}`TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`:
+  the unit $`g_0^2 g_1^2 g_2^2 = 4i` of level $`2` is not in $`F_2`, although it satisfies the
+  Kubert–Lang conditions ({forward}`TauCeti.ModularForm.isSiegelUnitData_levelTwo_sq`).
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, Proposition 2.1 and
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, Proposition 2.1 and
   Remark 2.2.
-* D. S. Kubert, S. Lang, *Modular Units*, Chapter 2, §1, and Chapter 3, §5.
+* D. S. Kubert, S. Lang, _Modular Units_, Chapter 2, §1, and Chapter 3, §5.
 -/
 
 public noncomputable section
@@ -102,10 +113,10 @@ local notation "𝕢" => Function.Periodic.qParam
 
 variable {N : ℕ}
 
-/-! ### The product expansion in `x = exp (2πiτ / N)` -/
+/-! ### The product expansion in $`x = \exp(2\pi i \tau / N)` -/
 
-/-- In terms of `x`, `qⁿ w = ζ^β x^{N n + α}` for `q = exp (2πiτ)` and
-`w = exp (2πi (ατ + β) / N)`. -/
+/-- In terms of $`x`, $`q^n w = \zeta^{\beta} x^{N n + \alpha}` for $`q = \exp(2\pi i \tau)` and
+$`w = \exp(2\pi i (\alpha\tau + \beta) / N)`. -/
 private theorem exp_pow_mul_exp_eq [NeZero N] (α : ℕ) (β : ℤ) (n : ℕ) (τ : ℂ) :
     cexp (2 * π * I * τ) ^ n * cexp (2 * π * I * (((α / N : ℝ) : ℂ) * τ + ((β / N : ℝ) : ℂ))) =
       cexp (2 * π * I / N) ^ β * 𝕢 N τ ^ (N * n + α) := by
@@ -117,8 +128,8 @@ private theorem exp_pow_mul_exp_eq [NeZero N] (α : ℕ) (β : ℤ) (n : ℕ) (�
   field_simp
   ring
 
-/-- In terms of `x`, `qⁿ⁺¹ w⁻¹ = ζ^{-β} x^{N (n + 1) - α}` for `q = exp (2πiτ)`,
-`w = exp (2πi (ατ + β) / N)` and `α < N`. -/
+/-- In terms of $`x`, $`q^{n+1} w^{-1} = \zeta^{-\beta} x^{N (n + 1) - \alpha}` for
+$`q = \exp(2\pi i \tau)`, $`w = \exp(2\pi i (\alpha\tau + \beta) / N)` and $`\alpha < N`. -/
 private theorem exp_pow_mul_exp_neg_eq [NeZero N] {α : ℕ} (hα : α < N) (β : ℤ) (n : ℕ)
     (τ : ℂ) :
     cexp (2 * π * I * τ) ^ (n + 1) *
@@ -133,8 +144,8 @@ private theorem exp_pow_mul_exp_neg_eq [NeZero N] {α : ℕ} (hα : α < N) (β 
   field_simp
   ring
 
-/-- **The product expansion of `g_{(α/N, β/N)}` in `x = exp (2πiτ / N)`**, for `0 ≤ α < N`:
-the factor `1 - w` joins the first product as its term `n = 0`. -/
+/-- *The product expansion of $`g_{(\alpha/N, \beta/N)}` in $`x = \exp(2\pi i \tau / N)`*, for
+$`0 \le \alpha < N`: the factor $`1 - w` joins the first product as its term $`n = 0`. -/
 private theorem siegelFunction_div_eq_mul_tprod_mul_tprod [NeZero N] {α : ℕ} (hα : α < N)
     (β : ℤ) (τ : ℍ) :
     siegelFunction ![(α / N : ℝ), (β / N : ℝ)] τ =
@@ -152,8 +163,9 @@ private theorem siegelFunction_div_eq_mul_tprod_mul_tprod [NeZero N] {α : ℕ} 
     ← exp_pow_mul_exp_eq α β 0 τ, pow_zero, one_mul]
   ring
 
-/-- The leading factor of `g_{(α/N, β/N)}`, raised to the power `12k` with `6k = tN`, is the
-root of unity `ζ^{t β (α - N)}` times the integral power `x^{t α² - 6kα + kN}`. -/
+/-- The leading factor of $`g_{(\alpha/N, \beta/N)}`, raised to the power $`12k` with $`6k = tN`, is
+the root of unity $`\zeta^{t \beta (\alpha - N)}` times the integral power
+$`x^{t \alpha^2 - 6k\alpha + kN}`. -/
 private theorem leadingFactor_pow_eq [NeZero N] (α : ℕ) (β : ℤ) {k t : ℕ}
     (hkt : 6 * k = t * N) (τ : ℂ) :
     (-cexp (π * I * bernoulliFun 2 (α / N) * τ) *
@@ -170,8 +182,8 @@ private theorem leadingFactor_pow_eq [NeZero N] (α : ℕ) (β : ℤ) {k t : ℕ
   field_simp
   linear_combination 12 * (τ * α ^ 2 + β * (α - N)) * hkt'
 
-/-- **`g_{(α/N, β/N)}^{12k}` as a product in `x = exp (2πiτ / N)`**, for `0 ≤ α < N` and
-`6k = tN`. -/
+/-- *$`g_{(\alpha/N, \beta/N)}^{12k}` as a product in $`x = \exp(2\pi i \tau / N)`*, for
+$`0 \le \alpha < N` and $`6k = tN`. -/
 private theorem siegelFunction_div_pow_eq [NeZero N] {α : ℕ} (hα : α < N) (β : ℤ) {k t : ℕ}
     (hkt : 6 * k = t * N) (τ : ℍ) :
     siegelFunction ![(α / N : ℝ), (β / N : ℝ)] τ ^ (12 * k) =
@@ -183,18 +195,18 @@ private theorem siegelFunction_div_pow_eq [NeZero N] {α : ℕ} (hα : α < N) (
   rw [siegelFunction_div_eq_mul_tprod_mul_tprod hα, mul_pow, leadingFactor_pow_eq α β hkt,
     mul_assoc]
 
-/-! ### The Laurent expansion at `∞` -/
+/-! ### The Laurent expansion at $`\infty` -/
 
-/-- Every integral power of `ζ_N = exp (2πi / N)` is an `N`-th root of unity, so it lies in every
-subring `S` of `ℂ` containing the `N`-th roots of unity. -/
+/-- Every integral power of $`\zeta_N = \exp(2\pi i / N)` is an {lean}`N`-th root of unity, so it
+lies in every subring {lean}`S` of $`\mathbb{C}` containing the {lean}`N`-th roots of unity. -/
 private theorem exp_zpow_mem [NeZero N] {S : Subring ℂ} (hS : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ S)
     (m : ℤ) : cexp (2 * π * I / N) ^ m ∈ S :=
   hS _ (by rw [← zpow_natCast, ← zpow_mul, mul_comm m, zpow_mul, zpow_natCast,
     (Complex.isPrimitiveRoot_exp N (NeZero.ne N)).pow_eq_one, one_zpow])
 
-/-- A product `∏ (1 - ζ_N^m x^{e n})` with `n ≤ e n` has an analytic cusp function, and its
-expansion in `x = exp (2πiτ / N)` has its coefficients in any subring `S` containing the `N`-th
-roots of unity. -/
+/-- A product $`\prod (1 - \zeta_N^m x^{e(n)})` with $`n \le e n` has an analytic cusp function, and
+its expansion in $`x = \exp(2\pi i \tau / N)` has its coefficients in any subring {lean}`S`
+containing the {lean}`N`-th roots of unity. -/
 private theorem analyticAt_cuspFunction_tprod_and_mem [NeZero N] {S : Subring ℂ}
     (hS : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ S) (m : ℤ) {e : ℕ → ℕ} (he : ∀ n, n ≤ e n) :
     AnalyticAt ℂ (cuspFunction N fun τ : ℍ ↦
@@ -298,9 +310,9 @@ private theorem map_laurentQExpansion_siegelFunction_div_pow [NeZero N] {σ : �
     hprod β he₁, hprod (-β) he₂, hσ]
   simp only [mul_neg, ← zpow_mul, mul_left_comm, mul_assoc]
 
-/-- For `0 ≤ α < N` and `6k = tN`, the function `g_{(α/N, β/N)}^{12k}` is meromorphic at `∞`
-and its Laurent expansion in `x = exp (2πiτ / N)` has its coefficients in any subring `S`
-containing the `N`-th roots of unity. -/
+/-- For $`0 \le \alpha < N` and $`6k = tN`, the function $`g_{(\alpha/N, \beta/N)}^{12k}` is
+meromorphic at $`\infty` and its Laurent expansion in $`x = \exp(2\pi i \tau / N)` has its
+coefficients in any subring {lean}`S` containing the {lean}`N`-th roots of unity. -/
 private theorem laurentQExpansion_siegelFunction_div_pow_mem [NeZero N] {S : Subring ℂ}
     (hS : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ S) {α : ℕ} (hα : α < N) (β : ℤ) {k t : ℕ}
     (hkt : 6 * k = t * N) :
@@ -342,9 +354,9 @@ private theorem siegelFunction_div_pow_eq_reduced [NeZero N] (a : Fin 2 → ℤ)
   funext τ
   rw [siegelFunction_div_pow_eq_of_intCast_eq hb, hfun]
 
-/-- For every `a ∈ ℤ²`, `g_{a/N}^{12N / gcd(6, N)}` is meromorphic at `∞` and its Laurent expansion
-in `x = exp (2πiτ / N)` has its coefficients in any subring `S` containing the `N`-th roots of
-unity. -/
+/-- For every $`a \in \mathbb{Z}^2`, $`g_{a/N}^{12N / \gcd(6, N)}` is meromorphic at $`\infty` and
+its Laurent expansion in $`x = \exp(2\pi i \tau / N)` has its coefficients in any subring {lean}`S`
+containing the {lean}`N`-th roots of unity. -/
 private theorem laurentQExpansion_siegelFunction_pow_mem [NeZero N] {S : Subring ℂ}
     (hS : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ S) (a : Fin 2 → ℤ) :
     MeromorphicAt (cuspFunction N fun τ : ℍ ↦
@@ -356,27 +368,28 @@ private theorem laurentQExpansion_siegelFunction_pow_mem [NeZero N] {S : Subring
   exact laurentQExpansion_siegelFunction_div_pow_mem hS (Int.natMod_lt (NeZero.ne N)) (a 1)
     (Nat.mul_div_gcd_eq_div_gcd_mul 6 N)
 
-/-- **`g_{a/N}^{12N / gcd(6, N)}` is meromorphic at `∞`**: its cusp function in
-`x = exp (2πiτ / N)` is meromorphic at `0`. -/
+/-- *$`g_{a/N}^{12N / \gcd(6, N)}` is meromorphic at $`\infty`*: its cusp function in
+$`x = \exp(2\pi i \tau / N)` is meromorphic at $`0`. -/
 theorem meromorphicAt_cuspFunction_siegelFunction_pow [NeZero N] (a : Fin 2 → ℤ) :
     MeromorphicAt (cuspFunction N fun τ : ℍ ↦
       siegelFunction (fun j ↦ (a j : ℝ) / N) τ ^ (12 * N / Nat.gcd 6 N)) 0 :=
   (laurentQExpansion_siegelFunction_pow_mem (S := ⊤) (fun _ _ ↦ Subring.mem_top _) a).1
 
-/-- **The Fourier coefficients of `g_{a/N}^{12N / gcd(6, N)}` lie in `ℤ[ζ_N]`** (Shin,
-Remark 2.2): for every `a ∈ ℤ²`, the Laurent expansion at `∞` in `x = exp (2πiτ / N)` has its
-coefficients in every subring `S` of `ℂ` containing the `N`-th roots of unity, such as `ℚ(ζ_N)`
-or the ring of algebraic integers. -/
+/-- *The Fourier coefficients of $`g_{a/N}^{12N / \gcd(6, N)}` lie in $`\mathbb{Z}[\zeta_N]`* (Shin,
+Remark 2.2): for every $`a \in \mathbb{Z}^2`, the Laurent expansion at $`\infty` in
+$`x = \exp(2\pi i \tau / N)` has its coefficients in every subring {lean}`S` of $`\mathbb{C}`
+containing the {lean}`N`-th roots of unity, such as $`\mathbb{Q}(\zeta_N)` or the ring of algebraic
+integers. -/
 theorem laurentQExpansion_siegelFunction_pow_coeff_mem [NeZero N] {S : Subring ℂ}
     (hS : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ S) (a : Fin 2 → ℤ) (n : ℤ) :
     (UpperHalfPlane.laurentQExpansion N fun τ : ℍ ↦
         siegelFunction (fun j ↦ (a j : ℝ) / N) τ ^ (12 * N / Nat.gcd 6 N)).coeff n ∈ S :=
   TauCeti.LaurentSeries.mem_coeffSubring.mp (laurentQExpansion_siegelFunction_pow_mem hS a).2 n
 
-/-- **The diagonal cyclotomic action on Siegel Fourier coefficients.** A complex field
-embedding sending `ζ_N` to `ζ_N^d` sends the Laurent expansion of `g_{a/N}^{12N/gcd(6,N)}`
-to that of `g_{(a₁,d a₂)/N}^{12N/gcd(6,N)}`. The first coordinate is unchanged, in accordance
-with the right action of `diag(1,d)` on row vectors. -/
+/-- *The diagonal cyclotomic action on Siegel Fourier coefficients.* A complex field embedding
+sending $`\zeta_N` to $`\zeta_N^d` sends the Laurent expansion of $`g_{a/N}^{12N/\gcd(6,N)}` to that
+of $`g_{(a_1,d a_2)/N}^{12N/\gcd(6,N)}`. The first coordinate is unchanged, in accordance with the
+right action of $`\operatorname{diag}(1,d)` on row vectors. -/
 theorem map_laurentQExpansion_siegelFunction_pow {σ : ℂ →+* ℂ} {d : ℤ}
     (hσ : σ (cexp (2 * π * I / N)) = cexp (2 * π * I / N) ^ d) (a : Fin 2 → ℤ) :
     HahnSeries.mapRingHom σ (UpperHalfPlane.laurentQExpansion N
@@ -395,22 +408,23 @@ theorem map_laurentQExpansion_siegelFunction_pow {σ : ℂ →+* ℂ} {d : ℤ}
   exact map_laurentQExpansion_siegelFunction_div_pow hσ (Int.natMod_lt (NeZero.ne N))
     (a 1) (Nat.mul_div_gcd_eq_div_gcd_mul 6 N)
 
-/-! ### Products of Siegel functions in `x = exp (2πiτ / N)` -/
+/-! ### Products of Siegel functions in $`x = \exp(2\pi i \tau / N)` -/
 
-/-- The integral phase numerator of `g_{a/N}` at `∞`: writing `a₁ = α + N s` with `0 ≤ α < N`, the
-constant factor of `g_{a/N}` in `x = exp (2πiτ / N)` is `exp (πi k / N²)` with
-`k = N² (s + 1) + a₂ (a₁ - N - 2 N s)`. -/
+/-- The integral phase numerator of $`g_{a/N}` at $`\infty`: writing $`a_1 = \alpha + N s` with
+$`0 \le \alpha < N`, the constant factor of $`g_{a/N}` in $`x = \exp(2\pi i \tau / N)` is
+$`\exp(\pi i k / N^2)` with $`k = N^2(s + 1) + a_2(a_1 - N - 2 N s)`. -/
 private def siegelPhase (N : ℕ) (a : Fin 2 → ℤ) : ℤ :=
   N ^ 2 * (a 0 / N + 1) + a 1 * (a 0 - N - 2 * N * (a 0 / N))
 
-/-- The two infinite products of `g_{a/N}` in `x = exp (2πiτ / N)`, with the first numerator
-reduced to `α = a₁ mod N`. -/
+/-- The two infinite products of $`g_{a/N}` in $`x = \exp(2\pi i \tau / N)`, with the first
+numerator reduced to $`\alpha = a_1 \bmod N`. -/
 private def siegelTail (N : ℕ) (a : Fin 2 → ℤ) (τ : ℍ) : ℂ :=
   (∏' n : ℕ, (1 - cexp (2 * π * I / N) ^ a 1 * 𝕢 N τ ^ (N * n + (a 0 % N).toNat))) *
     ∏' n : ℕ, (1 - cexp (2 * π * I / N) ^ (-a 1) * 𝕢 N τ ^ (N * (n + 1) - (a 0 % N).toNat))
 
-/-- **`g_{a/N}` as a product in `x = exp (2πiτ / N)`, for every `a ∈ ℤ²`**: with
-`α = a₁ mod N`, it is `exp (πi k / N²) exp (πi B₂(α/N) τ)` times the two products. -/
+/-- *$`g_{a/N}` as a product in $`x = \exp(2\pi i \tau / N)`, for every $`a \in \mathbb{Z}^2`*: with
+$`\alpha = a_1 \bmod N`, it is $`\exp(\pi i k / N^2) \exp(\pi i B_2(\alpha/N) \tau)` times the two
+products. -/
 private theorem siegelFunction_div_eq_exp_mul_exp_mul [NeZero N] (a : Fin 2 → ℤ) (τ : ℍ) :
     siegelFunction (fun j ↦ (a j : ℝ) / N) τ =
       cexp (π * I * (siegelPhase N a : ℂ) / N ^ 2) *
@@ -452,10 +466,11 @@ private theorem siegelFunction_div_eq_exp_mul_exp_mul [NeZero N] (a : Fin 2 → 
 
 variable {ι : Type*} {s : Finset ι} {a : ι → Fin 2 → ℤ} {m : ι → ℤ}
 
-/-- **`∏ g_{aᵢ/N}^{mᵢ}` as a product in `x = exp (2πiτ / N)`.** Under the Kubert–Lang conditions
-it is the phase `exp (πi K / N²)`, with `K = ∑ mᵢ kᵢ`, times an integral power of `x` times the
-products. The exponent `N ∑ mᵢ B₂(αᵢ/N)/2` of `x` is integral because it is the order of the unit
-at `∞` (`TauCeti.ModularForm.order_siegelMeromorphicFunction_ofCusp`). -/
+/-- *$`\prod g_{a_i/N}^{m_i}` as a product in $`x = \exp(2\pi i \tau / N)`.* Under the Kubert–Lang
+conditions it is the phase $`\exp(\pi i K / N^2)`, with $`K = \sum m_i k_i`, times an integral power
+of $`x` times the products. The exponent $`N \sum m_i B_2(\alpha_i/N)/2` of $`x` is integral because
+it is the order of the unit at $`\infty`
+({name}`TauCeti.ModularForm.order_siegelMeromorphicFunction_ofCusp`). -/
 private theorem exists_prod_siegelFunction_div_zpow_eq [NeZero N] (h : IsSiegelUnitData N s a m) :
     ∃ E : ℤ, ∀ τ : ℍ, ∏ i ∈ s, siegelFunction (fun j ↦ (a i j : ℝ) / N) τ ^ m i =
       cexp (π * I * ((∑ i ∈ s, m i * siegelPhase N (a i) : ℤ) : ℂ) / N ^ 2) *
@@ -482,8 +497,8 @@ private theorem exists_prod_siegelFunction_div_zpow_eq [NeZero N] (h : IsSiegelU
   field_simp
 
 
-/-- With `∑ mᵢ aᵢ₁ aᵢ₂ = N q`, the `N`-th power of the phase `exp (πi K / N²)` is `exp (πi L)` for
-an explicit integer `L`. -/
+/-- With $`\sum m_i a_{i1} a_{i2} = N q`, the {lean}`N`-th power of the phase $`\exp(\pi i K / N^2)`
+is $`\exp(\pi i L)` for an explicit integer $`L`. -/
 private theorem exp_siegelPhase_pow [NeZero N] {q : ℤ}
     (hq : ∑ i ∈ s, m i * (a i 0 * a i 1) = N * q) :
     cexp (π * I * ((∑ i ∈ s, m i * siegelPhase N (a i) : ℤ) : ℂ) / N ^ 2) ^ N =
@@ -498,7 +513,7 @@ private theorem exp_siegelPhase_pow [NeZero N] {q : ℤ}
   congr 1
   field_simp
 
-/-- **The phase is a `2N`-th root of unity** under the Kubert–Lang conditions. -/
+/-- *The phase is a $`2N`-th root of unity* under the Kubert–Lang conditions. -/
 private theorem exp_siegelPhase_pow_two_mul [NeZero N] (h : IsSiegelUnitData N s a m) :
     cexp (π * I * ((∑ i ∈ s, m i * siegelPhase N (a i) : ℤ) : ℂ) / N ^ 2) ^ (2 * N) = 1 := by
   obtain ⟨q, hq⟩ := h.dvd_sum_mul
@@ -509,7 +524,8 @@ private theorem exp_siegelPhase_pow_two_mul [NeZero N] (h : IsSiegelUnitData N s
   push_cast
   ring
 
-/-- **For even `N`, the phase is an `N`-th root of unity** when `2N` divides `∑ mᵢ aᵢ₁ aᵢ₂`. -/
+/-- *For even {lean}`N`, the phase is an {lean}`N`-th root of unity* when $`2N` divides
+$`\sum m_i a_{i1} a_{i2}`. -/
 private theorem exp_siegelPhase_pow_eq_one [NeZero N] (h : IsSiegelUnitData N s a m)
     (hN : Even N) (hd : (2 * N : ℤ) ∣ ∑ i ∈ s, m i * (a i 0 * a i 1)) :
     cexp (π * I * ((∑ i ∈ s, m i * siegelPhase N (a i) : ℤ) : ℂ) / N ^ 2) ^ N = 1 := by
@@ -535,8 +551,8 @@ private theorem exp_siegelPhase_pow_eq_one [NeZero N] (h : IsSiegelUnitData N s 
   ring
 
 
-/-- The two products of `g_{a/N}` have an analytic cusp function, and their Laurent expansion has
-its coefficients in every subfield `K` containing the `N`-th roots of unity. -/
+/-- The two products of $`g_{a/N}` have an analytic cusp function, and their Laurent expansion has
+its coefficients in every subfield {lean}`K` containing the {lean}`N`-th roots of unity. -/
 private theorem meromorphicAt_and_laurentQExpansion_siegelTail_mem [NeZero N] {K : Subfield ℂ}
     (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K) (a : Fin 2 → ℤ) :
     MeromorphicAt (cuspFunction N (siegelTail N a)) 0 ∧
@@ -558,8 +574,9 @@ private theorem meromorphicAt_and_laurentQExpansion_siegelTail_mem [NeZero N] {K
   exact ⟨UpperHalfPlane.meromorphicAt_cuspFunction_mul hP₁.meromorphicAt hP₂.meromorphicAt,
     TauCeti.LaurentSeries.mem_coeffSubfield_iff_mem_coeffSubring.mpr (mul_mem hL₁ hL₂)⟩
 
-/-- **A Siegel modular unit has its Fourier coefficients in `K` as soon as its phase lies in `K`**,
-for every subfield `K` of `ℂ` containing the `N`-th roots of unity. -/
+/-- *A Siegel modular unit has its Fourier coefficients in {lean}`K` as soon as its phase lies in
+{lean}`K`*, for every subfield {lean}`K` of $`\mathbb{C}` containing the {lean}`N`-th roots of
+unity. -/
 private theorem siegelMeromorphicFunction_mem_coeffSubfield_of_exp_mem [NeZero N]
     {K : Subfield ℂ} (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K) (h : IsSiegelUnitData N s a m)
     (hc : cexp (π * I * ((∑ i ∈ s, m i * siegelPhase N (a i) : ℤ) : ℂ) / N ^ 2) ∈ K) :
@@ -593,12 +610,13 @@ private theorem siegelMeromorphicFunction_mem_coeffSubfield_of_exp_mem [NeZero N
   · rw [UpperHalfPlane.laurentQExpansion_zpow (hT (a i)).1]
     exact zpow_mem (hT (a i)).2 _
 
-/-! ### Siegel modular units in `F_N` -/
+/-! ### Siegel modular units in $`F_N` -/
 
-/-- **Siegel modular units have their Fourier coefficients in `ℚ(ζ_{2N})`.** Under the
-Kubert–Lang conditions of level `N`, the Laurent expansion at `∞` of `∏ g_{aᵢ/N}^{mᵢ}` in
-`x = exp (2πiτ / N)` has its coefficients in every subfield `K` of `ℂ` containing the `2N`-th
-roots of unity. When the conditions fail, the unit is `0` by definition. -/
+/-- *Siegel modular units have their Fourier coefficients in $`\mathbb{Q}(\zeta_{2N})`.* Under the
+Kubert–Lang conditions of level {lean}`N`, the Laurent expansion at $`\infty` of
+$`\prod g_{a_i/N}^{m_i}` in $`x = \exp(2\pi i \tau / N)` has its coefficients in every subfield
+{lean}`K` of $`\mathbb{C}` containing the $`2N`-th roots of unity. When the conditions fail, the
+unit is $`0` by definition. -/
 theorem siegelMeromorphicFunction_mem_coeffSubfield_of_pow_two_mul [NeZero N] {K : Subfield ℂ}
     (hK : ∀ ζ : ℂ, ζ ^ (2 * N) = 1 → ζ ∈ K) :
     siegelMeromorphicFunction N s a m ∈ coeffSubfield (cuspDatumInftyGamma N) K := by
@@ -608,10 +626,11 @@ theorem siegelMeromorphicFunction_mem_coeffSubfield_of_pow_two_mul [NeZero N] {K
   · rw [siegelMeromorphicFunction_of_not h]
     exact zero_mem _
 
-/-- **For odd `N`, Siegel modular units have their Fourier coefficients in `ℚ(ζ_N)`** (Shin,
-Proposition 2.1, for odd `N`): the Laurent expansion at `∞` of `∏ g_{aᵢ/N}^{mᵢ}` has its
-coefficients in every subfield `K` of `ℂ` containing the `N`-th roots of unity, since for odd `N`
-such a field contains the `2N`-th roots of unity. -/
+/-- *For odd {lean}`N`, Siegel modular units have their Fourier coefficients in
+$`\mathbb{Q}(\zeta_N)`* (Shin, Proposition 2.1, for odd {lean}`N`): the Laurent expansion at
+$`\infty` of $`\prod g_{a_i/N}^{m_i}` has its coefficients in every subfield {lean}`K` of
+$`\mathbb{C}` containing the {lean}`N`-th roots of unity, since for odd {lean}`N` such a field
+contains the $`2N`-th roots of unity. -/
 theorem siegelMeromorphicFunction_mem_coeffSubfield_of_odd [NeZero N] (hN : Odd N)
     {K : Subfield ℂ} (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K) :
     siegelMeromorphicFunction N s a m ∈ coeffSubfield (cuspDatumInftyGamma N) K := by
@@ -621,11 +640,13 @@ theorem siegelMeromorphicFunction_mem_coeffSubfield_of_odd [NeZero N] (hN : Odd 
   · exact hK ζ h
   · simpa using neg_mem (hK (-ζ) (by rw [hN.neg_pow, h, neg_neg]))
 
-/-- **Siegel modular units have their Fourier coefficients in `ℚ(ζ_N)` when `2N` divides
-`∑ mᵢ aᵢ₁ aᵢ₂`** (Shin, Proposition 2.1, with this additional condition for even `N`): the
-Laurent expansion at `∞` of `∏ g_{aᵢ/N}^{mᵢ}` has its coefficients in every subfield `K` of `ℂ`
-containing the `N`-th roots of unity. For even `N` the Kubert–Lang conditions alone do not suffice
-(`TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`). -/
+/-- *Siegel modular units have their Fourier coefficients in $`\mathbb{Q}(\zeta_N)` when $`2N`
+divides $`\sum m_i a_{i1} a_{i2}`* (Shin, Proposition 2.1, with this additional condition for even
+{lean}`N`): the Laurent expansion at $`\infty` of $`\prod g_{a_i/N}^{m_i}` has its coefficients in
+every subfield {lean}`K` of $`\mathbb{C}` containing the {lean}`N`-th roots of unity. For even
+{lean}`N` the Kubert–Lang conditions alone do not suffice
+({forward}`TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`).
+-/
 theorem siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd [NeZero N]
     {K : Subfield ℂ} (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K)
     (hd : (2 * N : ℤ) ∣ ∑ i ∈ s, m i * (a i 0 * a i 1)) :
@@ -638,10 +659,11 @@ theorem siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd [NeZero N]
       exact zero_mem _
   · exact siegelMeromorphicFunction_mem_coeffSubfield_of_odd hN hK
 
-/-- **Siegel modular units with exponents divisible by `12N / gcd(6, N)` have Fourier coefficients
-in `ℚ(ζ_N)`.** If `12N / gcd(6, N)` divides every exponent `mᵢ`, then the Laurent expansion at `∞`
-of `∏ g_{aᵢ/N}^{mᵢ}` has its coefficients in every subfield `K` of `ℂ` containing the `N`-th roots
-of unity. When the Kubert–Lang conditions fail, the unit is `0` by definition. -/
+/-- *Siegel modular units with exponents divisible by $`12N / \gcd(6, N)` have Fourier coefficients
+in $`\mathbb{Q}(\zeta_N)`.* If $`12N / \gcd(6, N)` divides every exponent $`m_i`, then the Laurent
+expansion at $`\infty` of $`\prod g_{a_i/N}^{m_i}` has its coefficients in every subfield {lean}`K`
+of $`\mathbb{C}` containing the {lean}`N`-th roots of unity. When the Kubert–Lang conditions fail,
+the unit is $`0` by definition. -/
 theorem siegelMeromorphicFunction_mem_coeffSubfield [NeZero N] {K : Subfield ℂ}
     (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K)
     (hm : ∀ i ∈ s, ((12 * N / Nat.gcd 6 N : ℕ) : ℤ) ∣ m i) :
@@ -654,20 +676,21 @@ theorem siegelMeromorphicFunction_mem_coeffSubfield [NeZero N] {K : Subfield ℂ
   exact siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd hK
     (Finset.dvd_sum fun i hi ↦ (h2N.trans (hm i hi)).mul_right _)
 
-/-- **For odd `N`, Siegel modular units lie in `F_N`** (Shin, Proposition 2.1, for odd `N`):
-under the Kubert–Lang conditions, `∏ g_{aᵢ/N}^{mᵢ}` is a modular function of level `N` whose
-Fourier expansion at `∞` has its coefficients in `ℚ(ζ_N)`. When the conditions fail, the unit is
-`0` by definition, which also lies in `F_N`. -/
+/-- *For odd {lean}`N`, Siegel modular units lie in $`F_N`* (Shin, Proposition 2.1, for odd
+{lean}`N`): under the Kubert–Lang conditions, $`\prod g_{a_i/N}^{m_i}` is a modular function of
+level {lean}`N` whose Fourier expansion at $`\infty` has its coefficients in $`\mathbb{Q}(\zeta_N)`.
+When the conditions fail, the unit is $`0` by definition, which also lies in $`F_N`. -/
 theorem siegelMeromorphicFunction_mem_modularFunctionField_of_odd [NeZero N] (hN : Odd N) :
     siegelMeromorphicFunction N s a m ∈ modularFunctionField N := by
   rw [modularFunctionField_def]
   exact siegelMeromorphicFunction_mem_coeffSubfield_of_odd hN
     fun _ hζ ↦ Subfield.subset_closure hζ
 
-/-- **Siegel modular units lie in `F_N` when `2N` divides `∑ mᵢ aᵢ₁ aᵢ₂`** (Shin,
-Proposition 2.1, with this additional condition for even `N`). For even `N` the Kubert–Lang
-conditions alone do not suffice
-(`TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`). -/
+/-- *Siegel modular units lie in $`F_N` when $`2N` divides $`\sum m_i a_{i1} a_{i2}`* (Shin,
+Proposition 2.1, with this additional condition for even {lean}`N`). For even {lean}`N` the
+Kubert–Lang conditions alone do not suffice
+({forward}`TauCeti.ModularForm.siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField`).
+-/
 theorem siegelMeromorphicFunction_mem_modularFunctionField_of_two_mul_dvd [NeZero N]
     (hd : (2 * N : ℤ) ∣ ∑ i ∈ s, m i * (a i 0 * a i 1)) :
     siegelMeromorphicFunction N s a m ∈ modularFunctionField N := by
@@ -675,27 +698,30 @@ theorem siegelMeromorphicFunction_mem_modularFunctionField_of_two_mul_dvd [NeZer
   exact siegelMeromorphicFunction_mem_coeffSubfield_of_two_mul_dvd
     (fun _ hζ ↦ Subfield.subset_closure hζ) hd
 
-/-- **Siegel modular units with exponents divisible by `12N / gcd(6, N)` lie in `F_N`.** If
-`12N / gcd(6, N)` divides every exponent `mᵢ`, then `∏ g_{aᵢ/N}^{mᵢ}` is a modular function of
-level `N` whose Fourier expansion at `∞` has its coefficients in `ℚ(ζ_N)`. In particular
-`g_{a/N}^{12N / gcd(6, N)}` lies in `F_N` for every `a ∉ N ℤ²` (Shin, Remark 2.2). When the
-Kubert–Lang conditions fail, the unit is `0` by definition, which also lies in `F_N`. -/
+/-- *Siegel modular units with exponents divisible by $`12N / \gcd(6, N)` lie in $`F_N`.* If
+$`12N / \gcd(6, N)` divides every exponent $`m_i`, then $`\prod g_{a_i/N}^{m_i}` is a modular
+function of level {lean}`N` whose Fourier expansion at $`\infty` has its coefficients in
+$`\mathbb{Q}(\zeta_N)`. In particular $`g_{a/N}^{12N / \gcd(6, N)}` lies in $`F_N` for every
+$`a \notin N \mathbb{Z}^2` (Shin, Remark 2.2). When the Kubert–Lang conditions fail, the unit is
+$`0` by definition, which also lies in $`F_N`. -/
 theorem siegelMeromorphicFunction_mem_modularFunctionField [NeZero N]
     (hm : ∀ i ∈ s, ((12 * N / Nat.gcd 6 N : ℕ) : ℤ) ∣ m i) :
     siegelMeromorphicFunction N s a m ∈ modularFunctionField N := by
   rw [modularFunctionField_def]
   exact siegelMeromorphicFunction_mem_coeffSubfield (fun _ hζ ↦ Subfield.subset_closure hζ) hm
 
-/-! ### Level two: the Kubert–Lang conditions alone do not give `F_N` for even `N` -/
+/-! ### Level two: the Kubert–Lang conditions alone do not give $`F_N` for even $`N` -/
 
-/-- The level-two Siegel functions `g₀ = g_{(0, 1/2)}`, `g₁ = g_{(1/2, 0)}` and
-`g₂ = g_{(1/2, 1/2)}`, with numerators `(0, 1)`, `(1, 0)` and `(1, 1)` and each with exponent `2`,
-satisfy the Kubert–Lang conditions of level `2`. Here `∑ mᵢ aᵢ₁ aᵢ₂ = 2` is not divisible by `4`. -/
+/-- The level-two Siegel functions $`g_0 = g_{(0, 1/2)}`, $`g_1 = g_{(1/2, 0)}` and
+$`g_2 = g_{(1/2, 1/2)}`, with numerators $`(0, 1)`, $`(1, 0)` and $`(1, 1)` and each with exponent
+$`2`, satisfy the Kubert–Lang conditions of level $`2`. Here $`\sum m_i a_{i1} a_{i2} = 2` is not
+divisible by $`4`. -/
 theorem isSiegelUnitData_levelTwo_sq :
     IsSiegelUnitData 2 Finset.univ ![![0, 1], ![1, 0], ![1, 1]] fun _ : Fin 3 ↦ 2 := by
   refine ⟨by decide, ?_, ?_, ?_, ?_⟩ <;> simp [Fin.sum_univ_three]
 
-/-- **`g₀² g₁² g₂² = 4i`** as a modular unit of level `2`, since `g₀ g₁ g₂ = 2 ζ₈`. -/
+/-- *$`g_0^2 g_1^2 g_2^2 = 4i`* as a modular unit of level $`2`, since $`g_0 g_1 g_2 = 2 \zeta_8`.
+-/
 theorem siegelMeromorphicFunction_levelTwo_sq :
     siegelMeromorphicFunction 2 Finset.univ ![![0, 1], ![1, 0], ![1, 1]] (fun _ : Fin 3 ↦ 2) =
       algebraMap ℂ _ (4 * I) := by
@@ -718,8 +744,9 @@ theorem siegelMeromorphicFunction_levelTwo_sq :
     ← Complex.exp_natCast_mul, hphase, Complex.exp_pi_div_two_mul_I]
   norm_num
 
-/-- **For even `N`, the Kubert–Lang conditions do not imply membership in `F_N`**: the modular unit
-`g₀² g₁² g₂²` of level `2` is the constant `4i`, which does not lie in `ℚ(ζ₂) = ℚ`. -/
+/-- *For even $`N`, the Kubert–Lang conditions do not imply membership in $`F_N`*: the modular unit
+$`g_0^2 g_1^2 g_2^2` of level $`2` is the constant $`4i`, which does not lie in
+$`\mathbb{Q}(\zeta_2) = \mathbb{Q}`. -/
 theorem siegelMeromorphicFunction_levelTwo_sq_notMem_modularFunctionField :
     siegelMeromorphicFunction 2 Finset.univ ![![0, 1], ![1, 0], ![1, 1]] (fun _ : Fin 3 ↦ 2) ∉
       modularFunctionField 2 := by

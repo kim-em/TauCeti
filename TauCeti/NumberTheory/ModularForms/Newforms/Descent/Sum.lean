@@ -10,51 +10,64 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Action
 
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The descent slash sum is `Γ₀(N / p)`-invariant
+# The descent slash sum is $`\Gamma_0(N / p)`-invariant
 
-`Newforms/Descent/Action.lean` shows that, at a prime `p ∣ N`, right multiplication by
-`γ ∈ Γ₀(N / p)` permutes the family `descendMatrix p N` up to `Γ₀(N)` — by `descendShift` when
-`p² ∣ N`, by `descendIndexShift` when `p` exactly divides `N`. This file draws the consequence
-that the descent consumes: if `f` transforms under `Γ₀(N)` by a scalar, the sum of the slashes of
-`f` along the family transforms under `Γ₀(N / p)` by that scalar; in particular the sum is
-`Γ₀(N / p)`-invariant whenever `f` is `Γ₀(N)`-invariant.
+{module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.Action` shows that, at a prime
+$`p \mid N`, right multiplication by $`\gamma \in \Gamma_0(N / p)` permutes the family
+$`\operatorname{descendMatrix}(p, N)` up to $`\Gamma_0(N)` — by
+{forward_lean (ns := TauCeti)}`descendShift` when $`p^2 \mid N`, by
+{forward_lean (ns := TauCeti)}`descendIndexShift` when $`p` exactly divides $`N`. This file draws
+the consequence that the descent consumes: if $`f` transforms under $`\Gamma_0(N)` by a scalar, the
+sum of the slashes of $`f` along the family transforms under $`\Gamma_0(N / p)` by that scalar; in
+particular the sum is $`\Gamma_0(N / p)`-invariant whenever $`f` is $`\Gamma_0(N)`-invariant.
 
 ## Main definitions
 
-* `TauCeti.descendSlash`: `∑ v, f ∣[k] descendMatrix p N v`, the descent slash sum.
+* {forward}`TauCeti.descendSlash`: $`\sum_v f \mid[k] \operatorname{descendMatrix}(p, N, v)`, the
+  descent slash sum.
 
 ## Main results
 
-* `TauCeti.descendSlash_zero`, `TauCeti.descendSlash_add`, `TauCeti.descendSlash_smul`,
-  `TauCeti.descendSlash_finsetSum`:
-  `f ↦ descendSlash k p N f` is linear.
-* `TauCeti.descendSlash_eq_heckeSlashUpperTri`: for `p² ∣ N` the descent slash sum is the
-  upper-triangular Hecke sum `heckeSlashUpperTri k p`, the operator `U_p` on functions.
-* `TauCeti.descendSlash_slash_mapGL_of_mem_Gamma0`: for `p² ∣ N` and `γ ∈ Γ₀(N / p)`, if
-  `f ∣[k] δ = u • f` for every `δ ∈ Γ₀(N)` with the lower-right entry of `γ` modulo `N / p`, then
-  `descendSlash k p N f ∣[k] γ = u • descendSlash k p N f`, for a scalar `u` from any `α` acting
-  compatibly on `ℂ`.
-* `TauCeti.descendSlash_slash_mapGL_eq_self_of_mem_Gamma0`: its case `u = 1` — the descent sum
-  of a `Γ₀(N)`-invariant function is `Γ₀(N / p)`-invariant.
-* `TauCeti.descendSlash_slash_mapGL_of_nebentypus`: if `f` transforms under `Γ₀(N)` by `χ`, and
-  `χ` is the pull-back of `χ₀` modulo `N / p`, then `descendSlash k p N f` transforms under
-  `Γ₀(N / p)` by `χ₀` — the descent lowers the level of the nebentypus.
-* `TauCeti.descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`,
-  `TauCeti.descendSlash_slash_mapGL_eq_self_of_mem_Gamma0_of_prime`,
-  `TauCeti.descendSlash_slash_mapGL_of_nebentypus_of_prime`: the three statements at every prime
-  `p ∣ N`, the `p² ∣ N` case above and the `p ∥ N` case (a private lemma, with the family
-  permuted by `descendIndexShift`) combined.
+* {forward}`TauCeti.descendSlash_zero`, {forward}`TauCeti.descendSlash_add`,
+  {forward}`TauCeti.descendSlash_smul`, {forward}`TauCeti.descendSlash_finsetSum`:
+  $`f \mapsto \operatorname{descendSlash}(k, p, N, f)` is linear.
+* {forward}`TauCeti.descendSlash_eq_heckeSlashUpperTri`: for $`p^2 \mid N` the descent slash sum is
+  the upper-triangular Hecke sum $`\operatorname{heckeSlashUpperTri}(k, p)`, the operator $`U_p` on
+  functions.
+* {forward}`TauCeti.descendSlash_slash_mapGL_of_mem_Gamma0`: for $`p^2 \mid N` and
+  $`\gamma \in \Gamma_0(N / p)`, if $`f \mid[k] \delta = u \cdot f` for every
+  $`\delta \in \Gamma_0(N)` with the lower-right entry of $`\gamma` modulo $`N / p`, then
+  $`\operatorname{descendSlash}(k, p, N, f) \mid[k] \gamma = u \cdot \operatorname{descendSlash}(k, p, N, f)`,
+  for a scalar $`u` from any $`\alpha` acting compatibly on $`\mathbb{C}`.
+* {forward}`TauCeti.descendSlash_slash_mapGL_eq_self_of_mem_Gamma0`: its case $`u = 1` — the descent
+  sum of a $`\Gamma_0(N)`-invariant function is $`\Gamma_0(N / p)`-invariant.
+* {forward}`TauCeti.descendSlash_slash_mapGL_of_nebentypus`: if $`f` transforms under $`\Gamma_0(N)`
+  by $`\chi`, and $`\chi` is the pull-back of $`\chi_0` modulo $`N / p`, then
+  $`\operatorname{descendSlash}(k, p, N, f)` transforms under $`\Gamma_0(N / p)` by $`\chi_0` — the
+  descent lowers the level of the nebentypus.
+* {forward}`TauCeti.descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`,
+  {forward}`TauCeti.descendSlash_slash_mapGL_eq_self_of_mem_Gamma0_of_prime`,
+  {forward}`TauCeti.descendSlash_slash_mapGL_of_nebentypus_of_prime`: the three statements at every
+  prime $`p \mid N`, the $`p^2 \mid N` case above and the $`p \parallel N` case (a private lemma,
+  with the family permuted by {forward_lean (ns := TauCeti)}`descendIndexShift`) combined.
 
 ## Scope
 
-The behaviour at cusps is not claimed; it is `Newforms/Descent/Cusps.lean`.
+The behaviour at cusps is not claimed; it is
+{module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.Cusps`.
 
-Corresponds to `miyake_hecke_descend_char` in the AINTLIB
-`LeanModularForms` project (`LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean`,
-Chris Birkbeck, commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+Corresponds to the source's Hecke descent lemma with character in the AINTLIB LeanModularForms
+project ([LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean][HeckeDescent], Chris Birkbeck,
+commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
+
+[HeckeDescent]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -67,11 +80,12 @@ namespace TauCeti
 
 variable {p N : ℕ}
 
-/-- **The descent slash sum**: `∑ v, f ∣[k] descendMatrix p N v`, over the whole family. -/
+/-- *The descent slash sum*: {lean}`∑ v, f ∣[k] descendMatrix p N v`, over the whole family. -/
 noncomputable def descendSlash (k : ℤ) (p N : ℕ) [NeZero p] (f : ℍ → ℂ) : ℍ → ℂ :=
   ∑ v : Fin (descendMatrixCount p N), f ∣[k] descendMatrix p N v
 
-/-- The defining equation of `descendSlash`: the sum of the slashes of `f` along the family. -/
+/-- The defining equation of {name}`descendSlash`: the sum of the slashes of {lean}`f` along the
+family. -/
 lemma descendSlash_def (k : ℤ) (p N : ℕ) [NeZero p] (f : ℍ → ℂ) :
     descendSlash k p N f = ∑ v : Fin (descendMatrixCount p N), f ∣[k] descendMatrix p N v :=
   (rfl)
@@ -93,16 +107,17 @@ theorem mdifferentiable_descendSlash (k : ℤ) (p N : ℕ) [NeZero p] {f : ℍ �
   rw [descendSlash_def]
   exact Finset.sum_eq_zero fun v _ ↦ SlashAction.zero_slash k (descendMatrix p N v)
 
-/-- The descent slash sum is additive in `f`, since each slash is. -/
+/-- The descent slash sum is additive in {lean}`f`, since each slash is. -/
 @[simp] lemma descendSlash_add (k : ℤ) (p N : ℕ) [NeZero p] (f g : ℍ → ℂ) :
     descendSlash k p N (f + g) = descendSlash k p N f + descendSlash k p N g := by
   rw [descendSlash_def, descendSlash_def, descendSlash_def, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun v _ ↦ SlashAction.add_slash k (descendMatrix p N v) f g
 
-/-- **Scalars pass through the descent slash sum.** With `descendSlash_add` and
-`descendSlash_zero` this is the linearity of `f ↦ descendSlash k p N f`; the scalar generality
-matches `ModularForm.smul_slash_of_det_pos`, which applies because every member of the family has
-positive determinant (`descendMatrix_det_pos`). -/
+/-- *Scalars pass through the descent slash sum.* With {name}`descendSlash_add` and
+{name}`descendSlash_zero` this is the linearity of
+$`f \mapsto \operatorname{descendSlash}(k, p, N, f)`; the scalar generality matches
+{name}`ModularForm.smul_slash_of_det_pos`, which applies because every member of the family has
+positive determinant ({name}`descendMatrix_det_pos`). -/
 @[simp] lemma descendSlash_smul (k : ℤ) (p N : ℕ) [NeZero p] {α : Type*} [DistribSMul α ℂ]
     [IsScalarTower α ℂ ℂ] (c : α) (f : ℍ → ℂ) :
     descendSlash k p N (c • f) = c • descendSlash k p N f := by
@@ -110,8 +125,8 @@ positive determinant (`descendMatrix_det_pos`). -/
   exact Finset.sum_congr rfl fun v _ ↦
     ModularForm.smul_slash_of_det_pos k (descendMatrix_det_pos p N v) f c
 
-/-- **The descent slash sum commutes with a finite sum**, the `Finset.sum` form of
-`descendSlash_add` and `descendSlash_zero`. -/
+/-- *The descent slash sum commutes with a finite sum*, the {name}`Finset.sum` form of
+{name}`descendSlash_add` and {name}`descendSlash_zero`. -/
 @[simp] lemma descendSlash_finsetSum (k : ℤ) (p N : ℕ) [NeZero p] {ι : Type*} (s : Finset ι)
     (f : ι → ℍ → ℂ) :
     descendSlash k p N (∑ i ∈ s, f i) = ∑ i ∈ s, descendSlash k p N (f i) := by
@@ -120,9 +135,10 @@ positive determinant (`descendMatrix_det_pos`). -/
   | empty => simp only [Finset.sum_empty, descendSlash_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, descendSlash_add, ih]
 
-/-- **At `p² ∣ N` the descent slash sum is the upper-triangular Hecke sum**
-`∑ b < p, f ∣[k] [1, b; 0, p]`: the family then has exactly its `p` upper-triangular members.
-So at `p² ∣ N` the descent is the bad-prime operator `U_p` on underlying functions. -/
+/-- *At $`p^2 \mid N` the descent slash sum is the upper-triangular Hecke sum*
+$`\sum_{b < p} f \mid[k] \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}`: the family then has exactly
+its {lean}`p` upper-triangular members. So at $`p^2 \mid N` the descent is the bad-prime operator
+$`U_p` on underlying functions. -/
 theorem descendSlash_eq_heckeSlashUpperTri (k : ℤ) [NeZero p] (hpsq : p ^ 2 ∣ N) (f : ℍ → ℂ) :
     descendSlash k p N f = heckeSlashUpperTri k p f := by
   rw [descendSlash_def, heckeSlashUpperTri_def]
@@ -132,12 +148,14 @@ theorem descendSlash_eq_heckeSlashUpperTri (k : ℤ) [NeZero p] (hpsq : p ^ 2 �
     -- `finCongr _ v` is `⟨v.val, _⟩`, the index `descendMatrix_of_lt` names
     rfl
 
-/-- **The descent slash sum is `Γ₀(N / p)`-equivariant at `p² ∣ N`.** If `f ∣[k] δ = u • f` for
-every `δ ∈ Γ₀(N)` with the same lower-right entry modulo `N / p` as `γ ∈ Γ₀(N / p)`, then
-`descendSlash k p N f ∣[k] γ = u • descendSlash k p N f`. With `u = 1` this is the
-`Γ₀(N / p)`-invariance of the descent sum of a `Γ₀(N)`-invariant function; with `u` a character
-value it is the nebentypus transport `descendSlash_slash_mapGL_of_nebentypus`. The scalar may
-come from any `α` acting compatibly on `ℂ`, as in `descendSlash_smul`. -/
+/-- *The descent slash sum is $`\Gamma_0(N / p)`-equivariant at $`p^2 \mid N`.* If
+$`f \mid[k] \delta = u \cdot f` for every $`\delta \in \Gamma_0(N)` with the same lower-right entry
+modulo $`N / p` as $`\gamma \in \Gamma_0(N / p)`, then
+{lean}`descendSlash k p N f ∣[k] γ = u • descendSlash k p N f`. With $`u = 1` this is the
+$`\Gamma_0(N / p)`-invariance of the descent sum of a $`\Gamma_0(N)`-invariant function; with
+{lean}`u` a character value it is the nebentypus transport
+{forward}`descendSlash_slash_mapGL_of_nebentypus`. The scalar may come from any {lean}`α` acting
+compatibly on $`\mathbb{C}`, as in {name}`descendSlash_smul`. -/
 theorem descendSlash_slash_mapGL_of_mem_Gamma0 (k : ℤ) [NeZero p] (hpsq : p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) {α : Type*} [DistribSMul α ℂ] [IsScalarTower α ℂ ℂ]
     {f : ℍ → ℂ} {u : α}
@@ -163,9 +181,10 @@ theorem descendSlash_slash_mapGL_of_mem_Gamma0 (k : ℤ) [NeZero p] (hpsq : p ^ 
     (fun v ↦ u • (f ∣[k] descendMatrix p N (descendShift p N hpsq γ v)))
     (fun v ↦ u • (f ∣[k] descendMatrix p N v)) fun _ ↦ rfl
 
-/-- **The descent slash sum is `Γ₀(N / p)`-invariant at `p² ∣ N`**: if `f` is invariant under
-`Γ₀(N)`, then `descendSlash k p N f` is invariant under the larger group `Γ₀(N / p)` — the
-descent lowers the level. The case `u = 1` of `descendSlash_slash_mapGL_of_mem_Gamma0`. -/
+/-- *The descent slash sum is $`\Gamma_0(N / p)`-invariant at $`p^2 \mid N`*: if {lean}`f` is
+invariant under $`\Gamma_0(N)`, then {lean}`descendSlash k p N f` is invariant under the larger
+group $`\Gamma_0(N / p)` — the descent lowers the level. The case $`u = 1` of
+{name}`descendSlash_slash_mapGL_of_mem_Gamma0`. -/
 theorem descendSlash_slash_mapGL_eq_self_of_mem_Gamma0 (k : ℤ) [NeZero p] (hpsq : p ^ 2 ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) {f : ℍ → ℂ}
     (hf : ∀ δ ∈ Gamma0 N, f ∣[k] (mapGL ℝ δ : GL (Fin 2) ℝ) = f) :
@@ -173,10 +192,11 @@ theorem descendSlash_slash_mapGL_eq_self_of_mem_Gamma0 (k : ℤ) [NeZero p] (hps
   simpa using descendSlash_slash_mapGL_of_mem_Gamma0 k hpsq hγ (u := (1 : ℂ))
     fun δ hδ _ ↦ by rw [hf δ hδ, one_smul]
 
-/-- **The descent sum lowers the level of the nebentypus at `p² ∣ N`.** If `f` transforms under
-`Γ₀(N)` by `χ`, and `χ` is the pull-back of a character `χ₀` modulo `N / p` (the hypothesis
-`hcomp`, in the shape `cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace` takes), then
-`descendSlash k p N f` transforms under `Γ₀(N / p)` by `χ₀`. -/
+/-- *The descent sum lowers the level of the nebentypus at $`p^2 \mid N`.* If {lean}`f` transforms
+under $`\Gamma_0(N)` by {lean}`χ`, and {lean}`χ` is the pull-back of a character {lean}`χ₀` modulo
+$`N / p` (the hypothesis {lean}`hcomp`, in the shape
+{name (scope := "TauCeti.NumberTheory.ModularForms.ConductorDichotomy")}`TauCeti.cuspFormOfSmulSlashScaleGL_mem_cuspFormCharSpace`
+takes), then {lean}`descendSlash k p N f` transforms under $`\Gamma_0(N / p)` by {lean}`χ₀`. -/
 theorem descendSlash_slash_mapGL_of_nebentypus (k : ℤ) [NeZero p] (hpsq : p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp
@@ -195,8 +215,10 @@ theorem descendSlash_slash_mapGL_of_nebentypus (k : ℤ) [NeZero p] (hpsq : p ^ 
     exact Units.ext hd
   rw [hf ⟨δ, hδ⟩, hcomp, MonoidHom.comp_apply, hmap]
 
-/-- The `p ∥ N` case of `descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`, with the family
-permuted by `descendIndexShift` (`exists_mem_Gamma0_descendMatrix_mul_of_not_sq_dvd`). -/
+/-- The $`p \parallel N` case of {forward}`descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`, with
+the family permuted by {name}`descendIndexShift`
+({name}`exists_mem_Gamma0_descendMatrix_mul_of_not_sq_dvd`).
+-/
 private theorem descendSlash_slash_mapGL_of_mem_Gamma0_of_not_sq_dvd (k : ℤ) (hp : p.Prime)
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) {α : Type*}
     [DistribSMul α ℂ] [IsScalarTower α ℂ ℂ] {f : ℍ → ℂ} {u : α}
@@ -218,9 +240,9 @@ private theorem descendSlash_slash_mapGL_of_mem_Gamma0_of_not_sq_dvd (k : ℤ) (
     (fun v ↦ u • (f ∣[k] descendMatrix p N (descendIndexShift p N hpsq γ v)))
     (fun v ↦ u • (f ∣[k] descendMatrix p N v)) fun _ ↦ rfl
 
-/-- **The descent slash sum is `Γ₀(N / p)`-equivariant at every prime `p ∣ N`**: the case
-`p² ∣ N` is `descendSlash_slash_mapGL_of_mem_Gamma0`; when `p` exactly divides `N` the family is
-permuted by `descendIndexShift` instead. -/
+/-- *The descent slash sum is $`\Gamma_0(N / p)`-equivariant at every prime $`p \mid N`*: the case
+$`p^2 \mid N` is {name}`descendSlash_slash_mapGL_of_mem_Gamma0`; when {lean}`p` exactly divides
+{lean}`N` the family is permuted by {name}`descendIndexShift` instead. -/
 theorem descendSlash_slash_mapGL_of_mem_Gamma0_of_prime (k : ℤ) (hp : p.Prime) (hpN : p ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) {α : Type*} [DistribSMul α ℂ] [IsScalarTower α ℂ ℂ]
     {f : ℍ → ℂ} {u : α}
@@ -233,8 +255,8 @@ theorem descendSlash_slash_mapGL_of_mem_Gamma0_of_prime (k : ℤ) (hp : p.Prime)
   · exact descendSlash_slash_mapGL_of_mem_Gamma0 k hpsq hγ hf
   · exact descendSlash_slash_mapGL_of_mem_Gamma0_of_not_sq_dvd k hp hpN hpsq hγ hf
 
-/-- **The descent slash sum is `Γ₀(N / p)`-invariant at every prime `p ∣ N`**: the case `u = 1`
-of `descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`. -/
+/-- *The descent slash sum is $`\Gamma_0(N / p)`-invariant at every prime $`p \mid N`*: the case
+$`u = 1` of {name}`descendSlash_slash_mapGL_of_mem_Gamma0_of_prime`. -/
 theorem descendSlash_slash_mapGL_eq_self_of_mem_Gamma0_of_prime (k : ℤ) (hp : p.Prime)
     (hpN : p ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (N / p)) {f : ℍ → ℂ}
     (hf : ∀ δ ∈ Gamma0 N, f ∣[k] (mapGL ℝ δ : GL (Fin 2) ℝ) = f) :
@@ -244,8 +266,8 @@ theorem descendSlash_slash_mapGL_eq_self_of_mem_Gamma0_of_prime (k : ℤ) (hp : 
   simpa using descendSlash_slash_mapGL_of_mem_Gamma0_of_prime k hp hpN hγ (u := (1 : ℂ))
     fun δ hδ _ ↦ by rw [hf δ hδ, one_smul]
 
-/-- **The descent sum lowers the level of the nebentypus at every prime `p ∣ N`**: the every-prime
-form of `descendSlash_slash_mapGL_of_nebentypus`. -/
+/-- *The descent sum lowers the level of the nebentypus at every prime $`p \mid N`*: the every-prime
+form of {name}`descendSlash_slash_mapGL_of_nebentypus`. -/
 theorem descendSlash_slash_mapGL_of_nebentypus_of_prime (k : ℤ) (hp : p.Prime) (hpN : p ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN))) (γ : ↥(Gamma0 (N / p)))

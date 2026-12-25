@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.WeilIdele.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrality away from the denominators of a Weil idele
 
@@ -15,8 +17,13 @@ and the nonzero base-ring element being inverted. Dividing by it preserves and r
 integrality at any collection of places outside that intersection. For diagonal elements this
 compares the integrality of a vector's coordinates with that of their finite Weil coordinates.
 
-The application to the cyclotomic denominator is `New.Parameters.isIntegralAbove_of_finiteImage_mem`
-in `grh/src/New/Derivatives/Vacuum/Divisibility.lean` of lsernau/grh-lean (revision `72fead1`).
+The application to the cyclotomic denominator is
+[New.Parameters.isIntegralAbove\_of\_finiteImage\_mem][Divisibility-140]
+in
+[grh/src/New/Derivatives/Vacuum/Divisibility.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/Divisibility.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[Divisibility-140]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/Divisibility.lean#L140
 -/
 
 public section
@@ -30,8 +37,8 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
   {β c : R} {S : Set (HeightOneSpectrum R)}
 
-/-- The Weil idele is an `S`-integral unit precisely when `S` contains every prime at which
-it inverts a nonunit. -/
+/-- The Weil idele is an {lean}`S`-integral unit precisely when {lean}`S` contains every prime at
+which it inverts a nonunit. -/
 @[simp high]
 theorem finiteWeilIdele_mem_sIntegralUnits_iff (hc : c ≠ 0) :
     finiteWeilIdele K β hc ∈ sIntegralUnits R K S ↔ {w | β ∈ w.asIdeal ∧ c ∈ w.asIdeal} ⊆ S := by
@@ -49,8 +56,8 @@ theorem finiteWeilIdele_mem_sIntegralUnits_iff (hc : c ≠ 0) :
   rw [valued_coe_units_inv_apply, inv_eq_one] at hinv
   simpa only [Set.mem_ofPred_eq, not_not] using hinv.not
 
-/-- Division by the Weil idele preserves and reflects `S`-integrality when each prime
-containing both the selector and denominator lies in `S`. -/
+/-- Division by the Weil idele preserves and reflects {lean}`S`-integrality when each prime
+containing both the selector and denominator lies in {lean}`S`. -/
 @[simp high]
 theorem inv_finiteWeilIdele_mul_mem_sIntegralAdeles_iff (hc : c ≠ 0)
     (hS : {w | β ∈ w.asIdeal ∧ c ∈ w.asIdeal} ⊆ S) (x : 𝔸ᶠ[R, K]) :
@@ -58,10 +65,11 @@ theorem inv_finiteWeilIdele_mul_mem_sIntegralAdeles_iff (hc : c ≠ 0)
       x ∈ sIntegralAdeles R K S :=
   inv_mul_mem_sIntegralAdeles_iff ((finiteWeilIdele_mem_sIntegralUnits_iff hc).mpr hS) x
 
-/-- At the places whose prime ideals contain `p`, dividing the diagonal image of `x` by the
-Weil idele preserves and reflects integrality if the inverted element `c` is coprime to `p`.
-For coprime natural numbers `p` and `q`, if `c` divides the image of `q` in the base ring,
-this coprimality follows from `Nat.Coprime.cast` and `IsCoprime.of_isCoprime_of_dvd_right`. -/
+/-- At the places whose prime ideals contain {lean}`p`, dividing the diagonal image of {lean}`x` by
+the Weil idele preserves and reflects integrality if the inverted element {lean}`c` is coprime to
+{lean}`p`. For coprime natural numbers {lean}`p` and $`q`, if {lean}`c` divides the image of $`q` in
+the base ring, this coprimality follows from {name}`Nat.Coprime.cast` and
+{name}`IsCoprime.of_isCoprime_of_dvd_right`. -/
 theorem inv_finiteWeilIdele_mul_algebraMap_mem_sIntegralAdeles_iff (hc : c ≠ 0) {p : R}
     (hpc : IsCoprime p c) (x : K) :
     let S : Set (HeightOneSpectrum R) := {w | p ∉ w.asIdeal}

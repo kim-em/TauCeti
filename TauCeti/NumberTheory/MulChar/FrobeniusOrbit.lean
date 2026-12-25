@@ -9,29 +9,34 @@ public import Mathlib.NumberTheory.MulChar.Basic
 public import TauCeti.FieldTheory.Finite.RegularFrobeniusOrbit
 
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius orbits of finite-field multiplicative characters
 
-Let `k` be a finite field of cardinality `q = Nat.card k` and `L` a finite field extension of `k`
-of degree `d = Module.finrank k L`. Every multiplicative character `χ : MulChar L R` satisfies
-`χ ^ (q ^ d) = χ` (`MulChar.pow_card_pow_finrank_eq_self`), so the `d`-step Frobenius orbits
-`TauCeti.frobeniusOrbit q d χ` partition `MulChar L R` (`MulChar.frobeniusOrbit_eq_of_mem`) and
-Frobenius regularity (`TauCeti.IsFrobeniusRegular k L`) is invariant along orbits
-(`MulChar.isFrobeniusRegular_of_mem_frobeniusOrbit`).
+Let $`k` be a finite field of cardinality {forward_lean}`q = Nat.card k` and $`L` a finite field
+extension of $`k` of degree $`d = \operatorname{finrank}_k(L)`. Every multiplicative character
+$`\chi` in {name}`MulChar` $`L` $`R` satisfies $`\chi^{q^d} = \chi`
+({forward}`MulChar.pow_card_pow_finrank_eq_self`), so the $`d`-step Frobenius orbits
+{name}`TauCeti.frobeniusOrbit` $`q` $`d` $`\chi` partition {name}`MulChar` $`L` $`R`
+({forward}`MulChar.frobeniusOrbit_eq_of_mem`) and Frobenius regularity
+({name}`TauCeti.IsFrobeniusRegular` $`k` $`L`) is invariant along orbits
+({forward}`MulChar.isFrobeniusRegular_of_mem_frobeniusOrbit`).
 
 ## Main results
 
-* `MulChar.pow_card_pow_finrank_eq_self`: `χ ^ (Nat.card k ^ d) = χ` on a degree-`d` finite
-  extension `L / k`.
-* `MulChar.frobeniusOrbit_eq_of_mem`: Frobenius orbits of length `Module.finrank k L` partition
-  `MulChar L R`.
-* `MulChar.isFrobeniusRegular_of_mem_frobeniusOrbit`: Frobenius regularity is invariant along a
-  Frobenius orbit in `MulChar L R`.
+* {forward}`MulChar.pow_card_pow_finrank_eq_self`: $`\chi^{\operatorname{card}(k)^d} = \chi` on a
+  degree-$`d` finite extension $`L / k`.
+* {forward}`MulChar.frobeniusOrbit_eq_of_mem`: Frobenius orbits of length
+  $`\operatorname{finrank}_k(L)` partition {name}`MulChar` $`L` $`R`.
+* {forward}`MulChar.isFrobeniusRegular_of_mem_frobeniusOrbit`: Frobenius regularity is invariant
+  along a Frobenius orbit in {name}`MulChar` $`L` $`R`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 -/
 
@@ -42,8 +47,8 @@ namespace MulChar
 variable (k : Type*) [Field k] [Finite k] {L R : Type*} [Field L] [Finite L] [Algebra k L]
   [CommMonoidWithZero R]
 
-/-- On a finite field extension `L / k` of degree `d`, every multiplicative character satisfies
-`χ ^ (Nat.card k ^ d) = χ`. -/
+/-- On a finite field extension $`L / k` of degree $`d`, every multiplicative character satisfies
+$`\chi^{\operatorname{card}(k)^d} = \chi`. -/
 @[simp]
 theorem pow_card_pow_finrank_eq_self (χ : MulChar L R) :
     χ ^ Nat.card k ^ Module.finrank k L = χ := by
@@ -54,8 +59,8 @@ theorem pow_card_pow_finrank_eq_self (χ : MulChar L R) :
   ext x
   rw [MulChar.pow_apply_coe, hcard, ← map_pow, FiniteField.pow_card]
 
-/-- If `ψ` lies in the Frobenius orbit of `χ` over `k`, then `ψ` and `χ` have the same Frobenius
-orbit. -/
+/-- If {lean}`ψ` lies in the Frobenius orbit of {lean}`χ` over {lean}`k`, then {lean}`ψ` and
+{lean}`χ` have the same Frobenius orbit. -/
 theorem frobeniusOrbit_eq_of_mem {χ ψ : MulChar L R}
     (h : ψ ∈ TauCeti.frobeniusOrbit (Nat.card k) (Module.finrank k L) χ) :
     TauCeti.frobeniusOrbit (Nat.card k) (Module.finrank k L) ψ =

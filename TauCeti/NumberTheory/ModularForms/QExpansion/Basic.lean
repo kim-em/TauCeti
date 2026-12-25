@@ -12,82 +12,89 @@ public import TauCeti.Analysis.Analytic.TaylorSeries
 public import TauCeti.Analysis.Complex.Periodic.Basic
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import TauCeti.Topology.LimUnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-expansion as a linear map, and the power series of a raw cusp function
+# The $`q`-expansion as a linear map, and the power series of a raw cusp function
 
-The `q`-expansion of modular forms for a determinant-one subgroup of `GL(2, ℝ)`, bundled as
-a `ℂ`-linear map into power series, refining Mathlib's additive `ModularForm.qExpansionAddHom`.
+The $`q`-expansion of modular forms for a determinant-one subgroup of
+$`\operatorname{GL}(2, \mathbb{R})`, bundled as a $`\mathbb{C}`-linear map into power series,
+refining Mathlib's additive {name}`ModularForm.qExpansionAddHom`.
 
-Alongside it, `TauCeti.UpperHalfPlane.hasFPowerSeriesAt_cuspFunction`, the statement for a raw
-function `f : ℍ → ℂ` that the `q`-expansion is the power series of an analytic cusp function at
-`0`. `qExpansionFormalMultilinearSeries` needs `[FunLike F ℍ ℂ]`, so the series is spelled out as
-`FormalMultilinearSeries.ofScalars`.
+Alongside it, {forward}`TauCeti.UpperHalfPlane.hasFPowerSeriesAt_cuspFunction`, the statement for a
+raw function $`f : \mathbb{H} \to \mathbb{C}` that the $`q`-expansion is the power series of an
+analytic cusp function at $`0`. {name}`UpperHalfPlane.qExpansionFormalMultilinearSeries` needs
+{forward_lean}`[FunLike F ℍ ℂ]`, so the series is spelled out as
+{name}`FormalMultilinearSeries.ofScalars`.
 
-Alongside them, the `n`-th coefficient bundled as a `ℂ`-linear functional on *cusp* forms,
-`CuspForm.qExpansionCoeffₗ` — the linear map above, composed with the inclusion of cusp forms
-and with `PowerSeries.coeff n`. It is what a coefficient computation on a linear combination of
-cusp forms is run through, and `CuspForm.qExpansion_injective` turns the resulting coefficient
-identity back into an identity of cusp forms.
+Alongside them, the $`n`-th coefficient bundled as a $`\mathbb{C}`-linear functional on _cusp_
+forms, {forward}`CuspForm.qExpansionCoeffₗ` — the linear map above, composed with the inclusion of
+cusp forms and with {name}`PowerSeries.coeff` at $`n`. It is what a coefficient computation on a
+linear combination of cusp forms is run through, and {forward}`CuspForm.qExpansion_injective` turns
+the resulting coefficient identity back into an identity of cusp forms.
 
-Alongside those, the effect of a `1 / d` translation on the `q`-powers a support condition
-leaves alive: shifting the argument by `1 / d` scales the `n`-th `q`-power by a `d`-th root of
-unity raised to `n`, so a coefficient function supported on the multiples of `d` does not see the
-shift. That is what a `q`-support hypothesis is spent on when descending along `V_d`, and it is
+Alongside those, the effect of a $`1 / d` translation on the $`q`-powers a support condition
+leaves alive: shifting the argument by $`1 / d` scales the $`n`-th $`q`-power by a $`d`-th root of
+unity raised to $`n`, so a coefficient function supported on the multiples of $`d` does not see the
+shift. That is what a $`q`-support hypothesis is spent on when descending along $`V_d`, and it is
 stated here rather than at the descent because it mentions only coefficients, divisibility and
-`Function.Periodic.qParam`.
+{name}`Function.Periodic.qParam`.
 
-Cusp functions of raw functions on `ℍ` are then compared off `q = 0`, where the cusp function is
-just the function evaluated at the logarithm of `q`. There they commute with pointwise
-operations, so meromorphy at `q = 0` is preserved by the field operations, twisting by `𝕢 ^ k`
-multiplies the cusp function by `q ^ k`, and the `q`-expansion only depends on the cusp function
-on a punctured neighbourhood of `0`. Constant functions have constant cusp functions, every cusp
-function at the degenerate period `0` is meromorphic at `0`, and for an analytic cusp function
-the cusp function and the `q`-expansion of a power are the powers.
+Cusp functions of raw functions on $`\mathbb{H}` are then compared off $`q = 0`, where the cusp
+function is just the function evaluated at the logarithm of $`q`. There they commute with pointwise
+operations, so meromorphy at $`q = 0` is preserved by the field operations, twisting by
+$`\mathbb{q}^k` multiplies the cusp function by $`q^k`, and the $`q`-expansion only depends on the
+cusp function on a punctured neighbourhood of $`0`. Constant functions have constant cusp functions,
+every cusp function at the degenerate period $`0` is meromorphic at $`0`, and for an analytic cusp
+function the cusp function and the $`q`-expansion of a power are the powers.
 
 When the group of strict periods is nondiscrete, its translations give an accumulating set
 on which a modular form takes one value. The identity theorem then makes the form constant.
 
-Finally, the `q`-parameter as a function on `ℍ`: it is periodic, its own `q`-expansion is `X`
-(and that of its `m`-th power is `X ^ m`),
-and a periodic function whose `q`-expansion has no constant term is asymptotic at `i∞` to its
-`q`-coefficient times `q`.  These are what a function with a pole at the cusp, such as `j`, is
-expanded through: one multiplies by `q` and divides the expansion of the product by `q`.
+Finally, the $`q`-parameter as a function on $`\mathbb{H}`: it is periodic, its own $`q`-expansion
+is $`X` (and that of its $`m`-th power is $`X^m`), and a periodic function whose $`q`-expansion has
+no constant term is asymptotic at $`i\infty` to its $`q`-coefficient times $`q`. These are what a
+function with a pole at the cusp, such as $`j`, is expanded through: one multiplies by $`q` and
+divides the expansion of the product by $`q`.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.analyticAt_cuspFunction_iff_eventually_mdifferentiableAt`:
+* {forward}`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_iff_eventually_mdifferentiableAt`:
   local cusp analyticity.
-* `TauCeti.UpperHalfPlane.hasDerivAt_cuspFunction_of_mem_slitPlane`: the derivative of a raw
-  cusp function off the logarithm's branch cut.
+* {forward}`TauCeti.UpperHalfPlane.hasDerivAt_cuspFunction_of_mem_slitPlane`: the derivative of a
+  raw cusp function off the logarithm's branch cut.
 
-* `TauCeti.ModularForm.qExpansionLinearMap`.
-* `ModularForm.qExpansion_zsmul` (at root, so dot notation on `ModularForm` elaborates): the
-  `q`-expansion commutes with integer multiples.
-* `TauCeti.UpperHalfPlane.hasFPowerSeriesAt_cuspFunction`: the `q`-expansion of a raw function
-  is the power series of its cusp function at `0`.
-* `CuspForm.qExpansionCoeffₗ` (at root, so dot notation on `CuspForm` elaborates): the `n`-th
-  coefficient as a `ℂ`-linear functional on cusp forms.
-* `CuspForm.qExpansion_injective`: a cusp form is determined by its `q`-expansion.
-* `ModularFormClass.coe_eq_of_qExpansion_eq`: modular forms for possibly different groups with the
-  same `q`-expansion are the same function.
-* `ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods` gives constancy on the
-  upper half-plane for a form with nondiscrete strict periods.
-* `TauCeti.UpperHalfPlane.qExpansion_const` identifies the expansion of a constant with its
+* {forward}`TauCeti.ModularForm.qExpansionLinearMap`.
+* {forward}`ModularForm.qExpansion_zsmul` (at root, so dot notation on {name}`ModularForm`
+  elaborates): the $`q`-expansion commutes with integer multiples.
+* {forward}`TauCeti.UpperHalfPlane.hasFPowerSeriesAt_cuspFunction`: the $`q`-expansion of a raw
+  function is the power series of its cusp function at $`0`.
+* {forward}`CuspForm.qExpansionCoeffₗ` (at root, so dot notation on {name}`CuspForm` elaborates):
+  the $`n`-th coefficient as a $`\mathbb{C}`-linear functional on cusp forms.
+* {forward}`CuspForm.qExpansion_injective`: a cusp form is determined by its $`q`-expansion.
+* {forward}`ModularFormClass.coe_eq_of_qExpansion_eq`: modular forms for possibly different groups
+  with the same $`q`-expansion are the same function.
+* {forward}`ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods` gives constancy on
+  the upper half-plane for a form with nondiscrete strict periods.
+* {forward}`TauCeti.UpperHalfPlane.qExpansion_const` identifies the expansion of a constant with its
   constant power series at any real period.
-* `TauCeti.smul_qParam_pow_shift_eq`: a shift by `1 / d` fixes every `q`-power that a
-  `d`-supported coefficient function leaves alive.
-* `TauCeti.UpperHalfPlane.cuspFunction_map₂_eventuallyEq`,
-  `TauCeti.UpperHalfPlane.cuspFunction_qParam_pow_mul_eventuallyEq` and
-  `TauCeti.UpperHalfPlane.qExpansion_congr`: cusp functions off `q = 0`.
-* `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_mul` and its companions: meromorphy at `0`
-  of cusp functions under the field operations.
-* `TauCeti.UpperHalfPlane.cuspFunction_pow` and `TauCeti.UpperHalfPlane.qExpansion_pow`: powers of
-  functions with analytic cusp functions.
-* `TauCeti.UpperHalfPlane.qExpansion_qParam` and `TauCeti.UpperHalfPlane.qExpansion_qParam_pow`:
-  the `q`-expansions of `q` and of its powers are `X` and its powers.
-* `TauCeti.UpperHalfPlane.tendsto_div_qParam_atImInfty`: `f / q` tends to the `q`-coefficient of
-  `f` when the constant coefficient vanishes.
+* {forward}`TauCeti.smul_qParam_pow_shift_eq`: a shift by $`1 / d` fixes every $`q`-power that a
+  $`d`-supported coefficient function leaves alive.
+* {forward}`TauCeti.UpperHalfPlane.cuspFunction_map₂_eventuallyEq`,
+  {forward}`TauCeti.UpperHalfPlane.cuspFunction_qParam_pow_mul_eventuallyEq` and
+  {forward}`TauCeti.UpperHalfPlane.qExpansion_congr`: cusp functions off $`q = 0`.
+* {forward}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_mul` and its companions: meromorphy at
+  $`0` of cusp functions under the field operations.
+* {forward}`TauCeti.UpperHalfPlane.cuspFunction_pow` and
+  {forward}`TauCeti.UpperHalfPlane.qExpansion_pow`: powers of functions with analytic cusp
+  functions.
+* {forward}`TauCeti.UpperHalfPlane.qExpansion_qParam` and
+  {forward}`TauCeti.UpperHalfPlane.qExpansion_qParam_pow`: the $`q`-expansions of $`q` and of its
+  powers are $`X` and its powers.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_div_qParam_atImInfty`: $`f / q` tends to the
+  $`q`-coefficient of $`f` when the constant coefficient vanishes.
 
 ## References
 
@@ -104,8 +111,8 @@ namespace TauCeti
 
 variable {h : ℝ}
 
-/-- The `q`-expansion map as a `ℂ`-linear map to power series over `ℂ`, refining the additive
-`ModularForm.qExpansionAddHom`. -/
+/-- The $`q`-expansion map as a $`\mathbb{C}`-linear map to power series over $`\mathbb{C}`,
+refining the additive {name}`ModularForm.qExpansionAddHom`. -/
 def ModularForm.qExpansionLinearMap {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne]
     (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) (k : ℤ) :
     ModularForm Γ k →ₗ[ℂ] PowerSeries ℂ where
@@ -119,26 +126,27 @@ lemma ModularForm.qExpansionLinearMap_apply {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ
   unfold ModularForm.qExpansionLinearMap
   rfl
 
-/-- The `q`-expansion commutes with integer multiples of a modular form: it is additive, by
-`ModularForm.qExpansionAddHom`. -/
+/-- The $`q`-expansion commutes with integer multiples of a modular form: it is additive, by
+{name}`ModularForm.qExpansionAddHom`. -/
 lemma _root_.ModularForm.qExpansion_zsmul {Γ : Subgroup (GL (Fin 2) ℝ)} (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) {k : ℤ} (n : ℤ) (f : ModularForm Γ k) :
     qExpansion h ⇑(n • f) = n • qExpansion h f :=
   map_zsmul (_root_.ModularForm.qExpansionAddHom hh hΓ k) n f
 
-/-- If the cusp function of a raw function `f` on `ℍ` is analytic at `0`, then the
-`q`-expansion of `f` is its power series at `0`.
+/-- If the cusp function of a raw function {lean}`f` on $`\mathbb{H}` is analytic at $`0`, then the
+$`q`-expansion of {lean}`f` is its power series at $`0`.
 
-This is the raw-function form of the step Mathlib's `UpperHalfPlane.hasFPowerSeries_cuspFunction`
-proves inline: `qExpansionFormalMultilinearSeries` needs `[FunLike F ℍ ℂ]`, so the series is
-written as `FormalMultilinearSeries.ofScalars` of the coefficients. -/
+This is the raw-function form of the step Mathlib's
+{name}`UpperHalfPlane.hasFPowerSeries_cuspFunction` proves inline:
+{name}`qExpansionFormalMultilinearSeries` needs {forward_lean}`[FunLike F ℍ ℂ]`, so the series is
+written as {name}`FormalMultilinearSeries.ofScalars` of the coefficients. -/
 lemma UpperHalfPlane.hasFPowerSeriesAt_cuspFunction {f : ℍ → ℂ}
     (hfanalytic : AnalyticAt ℂ (cuspFunction h f) 0) :
     HasFPowerSeriesAt (cuspFunction h f) (.ofScalars ℂ fun m ↦ (qExpansion h f).coeff m) 0 := by
   simpa [_root_.UpperHalfPlane.qExpansion_coeff, div_eq_mul_inv, mul_comm]
     using hfanalytic.hasFPowerSeriesAt
 
-/-- When a cusp function is analytic at zero, its Taylor series is the `q`-expansion. -/
+/-- When a cusp function is analytic at zero, its Taylor series is the $`q`-expansion. -/
 theorem UpperHalfPlane.qExpansion_eq_taylorSeries {f : ℍ → ℂ}
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) :
     qExpansion h f = taylorSeries (cuspFunction h f) 0 := by
@@ -146,15 +154,16 @@ theorem UpperHalfPlane.qExpansion_eq_taylorSeries {f : ℍ → ℂ}
   rw [(hasFPowerSeriesAt_cuspFunction hf).coeff_taylorSeries]
   simp
 
-/-- The `q`-parameter of width `h` is `h`-periodic, read on `ℂ` through `ofComplex`. -/
+/-- The $`q`-parameter of width {lean}`h` is {lean}`h`-periodic, read on $`\mathbb{C}` through
+{name}`ofComplex`. -/
 theorem UpperHalfPlane.periodic_qParam_comp_ofComplex :
     Function.Periodic ((fun τ : ℍ ↦ Function.Periodic.qParam h τ) ∘ ofComplex) h :=
   _root_.UpperHalfPlane.periodic_comp_ofComplex fun τ ↦ by
     rw [coe_vadd, add_comm]
     exact TauCeti.Periodic.periodic_qParam h τ
 
-/-- Twisting an `h`-periodic function by a power of the `q`-parameter of width `h` keeps it
-`h`-periodic, read on `ℂ` through `ofComplex`. -/
+/-- Twisting an {lean}`h`-periodic function by a power of the $`q`-parameter of width {lean}`h`
+keeps it {lean}`h`-periodic, read on $`\mathbb{C}` through {name}`ofComplex`. -/
 theorem UpperHalfPlane.periodic_qParam_pow_mul_comp_ofComplex {f : ℍ → ℂ}
     (hfper : Function.Periodic (f ∘ ofComplex) h) (k : ℕ) :
     Function.Periodic
@@ -167,19 +176,19 @@ open Filter Topology
 
 variable {f g : ℍ → ℂ}
 
-/-- Off `q = 0`, the cusp function is evaluated at the logarithm of `q`. -/
+/-- Off $`q = 0`, the cusp function is evaluated at the logarithm of {lean}`q`. -/
 theorem UpperHalfPlane.cuspFunction_of_ne_zero {q : ℂ} (hq : q ≠ 0) (f : ℍ → ℂ) :
     cuspFunction h f q = f (ofComplex (Function.Periodic.invQParam h q)) := by
   simp [cuspFunction, Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq]
 
-/-- Off `q = 0`, cusp functions commute with pointwise binary operations. -/
+/-- Off $`q = 0`, cusp functions commute with pointwise binary operations. -/
 theorem UpperHalfPlane.cuspFunction_map₂_eventuallyEq (op : ℂ → ℂ → ℂ) (f g : ℍ → ℂ) :
     cuspFunction h (fun τ ↦ op (f τ) (g τ)) =ᶠ[𝓝[≠] 0]
       fun q ↦ op (cuspFunction h f q) (cuspFunction h g q) :=
   eventually_nhdsWithin_of_forall fun q hq ↦ by
     simp only [cuspFunction_of_ne_zero (Set.mem_compl_singleton_iff.mp hq)]
 
-/-- Off `q = 0`, cusp functions commute with pointwise operations. -/
+/-- Off $`q = 0`, cusp functions commute with pointwise operations. -/
 theorem UpperHalfPlane.cuspFunction_map_eventuallyEq (op : ℂ → ℂ) (f : ℍ → ℂ) :
     cuspFunction h (fun τ ↦ op (f τ)) =ᶠ[𝓝[≠] 0] fun q ↦ op (cuspFunction h f q) :=
   eventually_nhdsWithin_of_forall fun q hq ↦ by
@@ -198,8 +207,8 @@ theorem UpperHalfPlane.cuspFunction_comp_qParam_eventuallyEq_nhdsNE (hh : 0 < h)
       (mem_ball_zero_iff.mp hqn) hq0),
     Function.Periodic.qParam_right_inv hh.ne' hq0]
 
-/-- Off `q = 0` and inside the unit disc, the cusp function of `𝕢 ^ k * f` is `q ^ k` times the
-cusp function of `f`. -/
+/-- Off $`q = 0` and inside the unit disc, the cusp function of $`\mathbb{q}^k \cdot f` is $`q^k`
+times the cusp function of {lean}`f`. -/
 theorem UpperHalfPlane.cuspFunction_qParam_pow_mul_eventuallyEq (hh : 0 < h) (k : ℕ)
     (f : ℍ → ℂ) :
     cuspFunction h (fun τ ↦ Function.Periodic.qParam h τ ^ k * f τ) =ᶠ[𝓝[≠] 0]
@@ -208,7 +217,7 @@ theorem UpperHalfPlane.cuspFunction_qParam_pow_mul_eventuallyEq (hh : 0 < h) (k 
     ((cuspFunction_comp_qParam_eventuallyEq_nhdsNE hh (ψ := fun q ↦ q ^ k)).mul
       EventuallyEq.rfl)
 
-/-- Cusp functions which agree off `q = 0` agree near `q = 0`: the value at `0` is the limit
+/-- Cusp functions which agree off $`q = 0` agree near $`q = 0`: the value at $`0` is the limit
 along the punctured neighbourhoods. -/
 theorem UpperHalfPlane.cuspFunction_eventuallyEq_nhds
     (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0] cuspFunction h g) :
@@ -219,8 +228,8 @@ theorem UpperHalfPlane.cuspFunction_eventuallyEq_nhds
     Function.Periodic.cuspFunction_zero_eq_limUnder_nhds_ne]
   exact Filter.limUnder_congr hfg
 
-/-- A cusp function which agrees off `q = 0` with a function continuous at `0` agrees with it
-near `0`. -/
+/-- A cusp function which agrees off $`q = 0` with a function continuous at $`0` agrees with it
+near $`0`. -/
 theorem UpperHalfPlane.cuspFunction_eventuallyEq_nhds_of_continuousAt {ψ : ℂ → ℂ}
     (hf : cuspFunction h f =ᶠ[𝓝[≠] 0] ψ) (hψ : ContinuousAt ψ 0) :
     cuspFunction h f =ᶠ[𝓝 0] ψ := by
@@ -237,7 +246,7 @@ theorem UpperHalfPlane.cuspFunction_comp_qParam_eventuallyEq (hh : 0 < h) {ψ : 
   cuspFunction_eventuallyEq_nhds_of_continuousAt
     (cuspFunction_comp_qParam_eventuallyEq_nhdsNE hh) hψ
 
-/-- The `q`-expansion only depends on the cusp function off `q = 0`. -/
+/-- The $`q`-expansion only depends on the cusp function off $`q = 0`. -/
 theorem UpperHalfPlane.qExpansion_congr (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0] cuspFunction h g) :
     qExpansion h f = qExpansion h g := by
   ext n
@@ -245,7 +254,7 @@ theorem UpperHalfPlane.qExpansion_congr (hfg : cuspFunction h f =ᶠ[𝓝[≠] 0
     (cuspFunction_eventuallyEq_nhds hfg).iteratedDeriv_eq]
 
 /-- A nonzero value of the cusp function at zero gives a nonzero constant coefficient, so the
-`q`-expansion has order zero. -/
+$`q`-expansion has order zero. -/
 theorem UpperHalfPlane.qExpansion_order_eq_zero_of_cuspFunction_ne_zero
     (h0 : cuspFunction h f 0 ≠ 0) : (qExpansion h f).order = 0 := by
   rw [← not_ne_iff, PowerSeries.order_ne_zero_iff_constCoeff_eq_zero]
@@ -288,7 +297,7 @@ theorem UpperHalfPlane.cuspFunction_const (h : ℝ) (c : ℂ) :
   rw [cuspFunction, Function.Periodic.cuspFunction, h_lim]
   exact Function.update_eq_self 0 (fun _ ↦ c)
 
-/-- The `q`-expansion of a constant function at any period is the constant series. -/
+/-- The $`q`-expansion of a constant function at any period is the constant series. -/
 @[simp]
 theorem UpperHalfPlane.qExpansion_const (h : ℝ) (c : ℂ) :
     qExpansion h (fun _ ↦ c) = PowerSeries.C c := by
@@ -296,8 +305,9 @@ theorem UpperHalfPlane.qExpansion_const (h : ℝ) (c : ℂ) :
   rw [PowerSeries.coeff_C, qExpansion_coeff, UpperHalfPlane.cuspFunction_const, iteratedDeriv_const]
   split_ifs <;> simp_all
 
-/-- For `h ≤ 0`, the cusp function of `f` is constant near `0`, taking the value of `f` at the junk
-value `Classical.choice inferInstance` of `UpperHalfPlane.ofComplex` outside `ℍ`. -/
+/-- For $`h \le 0`, the cusp function of {lean}`f` is constant near $`0`, taking the value of
+{lean}`f` at the junk value {lean}`(Classical.choice inferInstance : ℍ)` of
+{name}`UpperHalfPlane.ofComplex` outside $`\mathbb{H}`. -/
 theorem UpperHalfPlane.cuspFunction_eventuallyEq_const_of_nonpos (hh : h ≤ 0) (f : ℍ → ℂ) :
     cuspFunction h f =ᶠ[𝓝 0] fun _ ↦ f (Classical.choice inferInstance) := by
   refine cuspFunction_eventuallyEq_nhds_of_continuousAt ?_ continuousAt_const
@@ -312,8 +322,8 @@ theorem UpperHalfPlane.cuspFunction_eventuallyEq_const_of_nonpos (hh : h ≤ 0) 
       (div_nonneg (neg_nonneg.2 hh) (by positivity)) hlog
   rw [cuspFunction_of_ne_zero hq, ofComplex_apply_of_im_nonpos him]
 
-/-- At nonpositive width `h`, the `q`-expansion of `f` is that of the constant function with
-value `f (ofComplex 0)`. -/
+/-- At nonpositive width {lean}`h`, the $`q`-expansion of {lean}`f` is that of the constant function
+with value {lean}`f (ofComplex 0)`. -/
 theorem UpperHalfPlane.qExpansion_of_nonpos (hh : h ≤ 0) (f : ℍ → ℂ) :
     qExpansion h f = qExpansion h (fun _ : ℍ ↦ f (ofComplex 0)) := by
   have h0 : (0 : ℂ).im ≤ 0 := by simp
@@ -323,13 +333,13 @@ theorem UpperHalfPlane.qExpansion_of_nonpos (hh : h ≤ 0) (f : ℍ → ℂ) :
     (UpperHalfPlane.cuspFunction_eventuallyEq_const_of_nonpos hh f).filter_mono
       nhdsWithin_le_nhds
 
-/-- The cusp function of `1` is `1`. -/
+/-- The cusp function of $`1` is $`1`. -/
 @[simp]
 theorem UpperHalfPlane.cuspFunction_one (h : ℝ) : cuspFunction h (1 : ℍ → ℂ) = 1 :=
   cuspFunction_const h 1
 
 /-- The cusp function of a power is the power of the cusp function, when the cusp function is
-continuous at `0`. -/
+continuous at $`0`. -/
 theorem UpperHalfPlane.cuspFunction_pow (hf : ContinuousAt (cuspFunction h f) 0) :
     ∀ n : ℕ, cuspFunction h (f ^ n) = cuspFunction h f ^ n
   | 0 => by rw [pow_zero, pow_zero]; exact cuspFunction_one h
@@ -338,8 +348,8 @@ theorem UpperHalfPlane.cuspFunction_pow (hf : ContinuousAt (cuspFunction h f) 0)
       _root_.UpperHalfPlane.cuspFunction_mul
         (by rw [cuspFunction_pow hf n]; exact hf.pow n) hf]
 
-/-- The `q`-expansion of a power is the power of the `q`-expansion, when the cusp function is
-analytic at `0`. -/
+/-- The $`q`-expansion of a power is the power of the $`q`-expansion, when the cusp function is
+analytic at $`0`. -/
 theorem UpperHalfPlane.qExpansion_pow (hf : AnalyticAt ℂ (cuspFunction h f) 0) :
     ∀ n : ℕ, qExpansion h (f ^ n) = qExpansion h f ^ n
   | 0 => by rw [pow_zero, pow_zero, _root_.UpperHalfPlane.qExpansion_one]
@@ -349,60 +359,60 @@ theorem UpperHalfPlane.qExpansion_pow (hf : AnalyticAt ℂ (cuspFunction h f) 0)
       exact hf.pow n
     rw [pow_succ, pow_succ, _root_.UpperHalfPlane.qExpansion_mul h_an hf, qExpansion_pow hf n]
 
-/-- The cusp function of a product is meromorphic at `0` when both cusp functions are. -/
+/-- The cusp function of a product is meromorphic at $`0` when both cusp functions are. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_mul (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) : MeromorphicAt (cuspFunction h (f * g)) 0 :=
   (hf.mul hg).congr (cuspFunction_map₂_eventuallyEq (· * ·) f g).symm
 
-/-- The cusp function of a sum is meromorphic at `0` when both cusp functions are. -/
+/-- The cusp function of a sum is meromorphic at $`0` when both cusp functions are. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_add (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) : MeromorphicAt (cuspFunction h (f + g)) 0 :=
   (hf.add hg).congr (cuspFunction_map₂_eventuallyEq (· + ·) f g).symm
 
-/-- The cusp function of a difference is meromorphic at `0` when both cusp functions are. -/
+/-- The cusp function of a difference is meromorphic at $`0` when both cusp functions are. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_sub (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) : MeromorphicAt (cuspFunction h (f - g)) 0 :=
   (hf.sub hg).congr (cuspFunction_map₂_eventuallyEq (· - ·) f g).symm
 
-/-- The cusp function of a quotient is meromorphic at `0` when both cusp functions are. -/
+/-- The cusp function of a quotient is meromorphic at $`0` when both cusp functions are. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_div (hf : MeromorphicAt (cuspFunction h f) 0)
     (hg : MeromorphicAt (cuspFunction h g) 0) : MeromorphicAt (cuspFunction h (f / g)) 0 :=
   (hf.div hg).congr (cuspFunction_map₂_eventuallyEq (· / ·) f g).symm
 
-/-- The cusp function of a negation is meromorphic at `0` when the cusp function is. -/
+/-- The cusp function of a negation is meromorphic at $`0` when the cusp function is. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_neg (hf : MeromorphicAt (cuspFunction h f) 0) :
     MeromorphicAt (cuspFunction h (-f)) 0 :=
   hf.neg.congr (cuspFunction_map_eventuallyEq (- ·) f).symm
 
-/-- The cusp function of an inverse is meromorphic at `0` when the cusp function is. -/
+/-- The cusp function of an inverse is meromorphic at $`0` when the cusp function is. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_inv (hf : MeromorphicAt (cuspFunction h f) 0) :
     MeromorphicAt (cuspFunction h f⁻¹) 0 :=
   hf.inv.congr (cuspFunction_map_eventuallyEq (·⁻¹) f).symm
 
-/-- The cusp function of a power is meromorphic at `0` when the cusp function is. -/
+/-- The cusp function of a power is meromorphic at $`0` when the cusp function is. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_pow (hf : MeromorphicAt (cuspFunction h f) 0)
     (n : ℕ) : MeromorphicAt (cuspFunction h (f ^ n)) 0 :=
   (hf.pow n).congr (cuspFunction_map_eventuallyEq (· ^ n) f).symm
 
-/-- The cusp function of an integer power is meromorphic at `0` when the cusp function is. -/
+/-- The cusp function of an integer power is meromorphic at $`0` when the cusp function is. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_zpow (hf : MeromorphicAt (cuspFunction h f) 0)
     (n : ℤ) : MeromorphicAt (cuspFunction h (f ^ n)) 0 :=
   (hf.zpow n).congr (cuspFunction_map_eventuallyEq (· ^ n) f).symm
 
-/-- The cusp function of a constant function is meromorphic at `0`. -/
+/-- The cusp function of a constant function is meromorphic at $`0`. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_const (c : ℂ) :
     MeromorphicAt (cuspFunction h fun _ : ℍ ↦ c) 0 :=
   cuspFunction_const h c ▸ analyticAt_const.meromorphicAt
 
-/-- At the degenerate period `0` the cusp function is constant off `q = 0`, since
-`Function.Periodic.invQParam 0` vanishes there, so it is meromorphic at `0`. -/
+/-- At the degenerate period $`0` the cusp function is constant off $`q = 0`, since
+{lean}`Function.Periodic.invQParam 0` vanishes there, so it is meromorphic at $`0`. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_zero_period :
     MeromorphicAt (cuspFunction 0 f) 0 :=
   (MeromorphicAt.const (f (ofComplex 0)) 0).congr <| eventually_nhdsWithin_of_forall fun q hq ↦ by
     rw [cuspFunction_of_ne_zero (Set.mem_compl_singleton_iff.mp hq), Function.Periodic.invQParam,
       Complex.ofReal_zero, zero_div, zero_mul]
 
-/-- The cusp function of a finite product is meromorphic at `0` when all the cusp functions of
+/-- The cusp function of a finite product is meromorphic at $`0` when all the cusp functions of
 the factors are. -/
 theorem UpperHalfPlane.meromorphicAt_cuspFunction_prod {ι : Type*} {s : Finset ι}
     {F : ι → ℍ → ℂ} (hF : ∀ i ∈ s, MeromorphicAt (cuspFunction h (F i)) 0) :
@@ -415,7 +425,7 @@ theorem UpperHalfPlane.meromorphicAt_cuspFunction_prod {ι : Type*} {s : Finset 
     exact meromorphicAt_cuspFunction_mul (hF i (Finset.mem_insert_self i s))
       (ih fun k hk ↦ hF k (Finset.mem_insert_of_mem hk))
 
-/-- The order at `0` of `q ^ k` times the cusp function of `f`. -/
+/-- The order at $`0` of $`q^k` times the cusp function of {lean}`f`. -/
 theorem UpperHalfPlane.meromorphicOrderAt_pow_mul_cuspFunction {k : ℕ}
     (hf : MeromorphicAt (cuspFunction h f) 0) :
     meromorphicOrderAt (fun q ↦ q ^ k * cuspFunction h f q) 0 =
@@ -427,7 +437,7 @@ theorem UpperHalfPlane.meromorphicOrderAt_pow_mul_cuspFunction {k : ℕ}
 
 end CuspFunction
 
-/-- The cusp function of the `q`-parameter is analytic at `0`. -/
+/-- The cusp function of the $`q`-parameter is analytic at $`0`. -/
 theorem UpperHalfPlane.analyticAt_cuspFunction_qParam (h : ℝ) :
     AnalyticAt ℂ (cuspFunction h fun τ : ℍ ↦ Function.Periodic.qParam h τ) 0 := by
   rcases le_or_gt h 0 with hh | hh
@@ -436,7 +446,7 @@ theorem UpperHalfPlane.analyticAt_cuspFunction_qParam (h : ℝ) :
     (Function.Periodic.differentiable_qParam.mdifferentiable.comp mdifferentiable_coe)
     ((_root_.UpperHalfPlane.qParam_tendsto_atImInfty hh).isBigO_one ℝ)
 
-/-- The `q`-expansion of the `q`-parameter itself is the variable `X`. -/
+/-- The $`q`-expansion of the $`q`-parameter itself is the variable $`X`. -/
 @[simp]
 theorem UpperHalfPlane.qExpansion_qParam (hh : 0 < h) :
     qExpansion h (fun τ : ℍ ↦ Function.Periodic.qParam h τ) = PowerSeries.X := by
@@ -447,22 +457,22 @@ theorem UpperHalfPlane.qExpansion_qParam (hh : 0 < h) :
   rw [PowerSeries.coeff_X]
   split_ifs with hm <;> simp [hm]
 
-/-- The cusp function of a power of the `q`-parameter is analytic at `0`. -/
+/-- The cusp function of a power of the $`q`-parameter is analytic at $`0`. -/
 theorem UpperHalfPlane.analyticAt_cuspFunction_qParam_pow (h : ℝ) (m : ℕ) :
     AnalyticAt ℂ (cuspFunction h fun τ : ℍ ↦ Function.Periodic.qParam h τ ^ m) 0 := by
   have hq := analyticAt_cuspFunction_qParam h
   rw [← Pi.pow_def (fun τ : ℍ ↦ Function.Periodic.qParam h τ) m, cuspFunction_pow hq.continuousAt m]
   exact hq.pow m
 
-/-- The `q`-expansion of the `m`-th power of the `q`-parameter is `X ^ m`. -/
+/-- The $`q`-expansion of the {lean}`m`-th power of the $`q`-parameter is $`X^m`. -/
 @[simp]
 theorem UpperHalfPlane.qExpansion_qParam_pow (hh : 0 < h) (m : ℕ) :
     qExpansion h (fun τ : ℍ ↦ Function.Periodic.qParam h τ ^ m) = PowerSeries.X ^ m := by
   rw [← Pi.pow_def (fun τ : ℍ ↦ Function.Periodic.qParam h τ) m,
     qExpansion_pow (analyticAt_cuspFunction_qParam h) m, qExpansion_qParam hh]
 
-/-- A periodic function whose `q`-expansion has no constant term is asymptotic to its first
-coefficient times `q` at `i∞`: `f τ / q` tends to the coefficient of `q`. -/
+/-- A periodic function whose $`q`-expansion has no constant term is asymptotic to its first
+coefficient times $`q` at $`i\infty`: $`f \tau / q` tends to the coefficient of $`q`. -/
 theorem UpperHalfPlane.tendsto_div_qParam_atImInfty {f : ℍ → ℂ} (hh : 0 < h)
     (hfper : Function.Periodic (f ∘ ofComplex) h)
     (hfdiff : DifferentiableAt ℂ (cuspFunction h f) 0) (hf0 : (qExpansion h f).coeff 0 = 0) :
@@ -479,9 +489,10 @@ theorem UpperHalfPlane.tendsto_div_qParam_atImInfty {f : ℍ → ℂ} (hh : 0 < 
   refine (hderiv.tendsto_slope_zero.comp hq).congr fun τ ↦ ?_
   simp [h0, _root_.UpperHalfPlane.eq_cuspFunction τ hh.ne' hfper, div_eq_inv_mul]
 
-/-- **The `n`-th `q`-expansion coefficient as a `ℂ`-linear functional on cusp forms.**
-`f ↦ (qExpansion h f).coeff n`, bundled: the coefficient of a linear combination of cusp forms
-is that combination of their coefficients, by `map_add`, `map_sub` and `map_smul`. -/
+/-- *The {lean}`n`-th $`q`-expansion coefficient as a $`\mathbb{C}`-linear functional on cusp
+forms.* {lean}`fun f : CuspForm Γ k ↦ (qExpansion h f).coeff n`, bundled: the coefficient of a
+linear combination of cusp forms is that combination of their coefficients, by {name}`map_add`,
+{name}`map_sub` and {name}`map_smul`. -/
 def _root_.CuspForm.qExpansionCoeffₗ {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne]
     (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) (k : ℤ) (n : ℕ) : CuspForm Γ k →ₗ[ℂ] ℂ :=
   (PowerSeries.coeff n).comp
@@ -495,9 +506,9 @@ lemma _root_.CuspForm.qExpansionCoeffₗ_apply {Γ : Subgroup (GL (Fin 2) ℝ)} 
     ModularForm.qExpansionLinearMap_apply]
   exact congrArg (fun g ↦ (qExpansion h g).coeff n) (funext (CuspForm.toModularFormₗ_apply f))
 
-/-- **A cusp form is determined by its `q`-expansion.** The cusp-form counterpart of Mathlib's
-`ModularForm.qExpansion_injective`: a cusp form and its image under the inclusion
-`ModularFormClass.modularForm` have the same underlying function. -/
+/-- *A cusp form is determined by its $`q`-expansion.* The cusp-form counterpart of Mathlib's
+{name}`ModularForm.qExpansion_injective`: a cusp form and its image under the inclusion
+{name}`ModularFormClass.modularForm` have the same underlying function. -/
 lemma _root_.CuspForm.qExpansion_injective {Γ : Subgroup (GL (Fin 2) ℝ)}
     (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) {k : ℤ} :
     Function.Injective (fun f : CuspForm Γ k ↦ qExpansion h f) := by
@@ -507,9 +518,9 @@ lemma _root_.CuspForm.qExpansion_injective {Γ : Subgroup (GL (Fin 2) ℝ)}
       (a₁ := ModularFormClass.modularForm f) (a₂ := ModularFormClass.modularForm g) hfg)
   simpa using this
 
-/-- **Modular forms with the same `q`-expansion are the same function**, even for different groups
-and weights: each is the sum of its `q`-expansion at every point of `ℍ`. This compares forms of
-different levels, where `ModularForm.qExpansion_injective` does not apply. -/
+/-- *Modular forms with the same $`q`-expansion are the same function*, even for different groups
+and weights: each is the sum of its $`q`-expansion at every point of $`\mathbb{H}`. This compares
+forms of different levels, where {name}`ModularForm.qExpansion_injective` does not apply. -/
 theorem _root_.ModularFormClass.coe_eq_of_qExpansion_eq {F G : Type*} [FunLike F ℍ ℂ]
     [FunLike G ℍ ℂ] {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} {k k' : ℤ} [ModularFormClass F Γ k]
     [ModularFormClass G Γ' k'] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
@@ -522,21 +533,22 @@ theorem _root_.ModularFormClass.coe_eq_of_qExpansion_eq {F G : Type*} [FunLike F
   rw [hfg]
   exact _root_.ModularForm.hasSum_qExpansion g hh hΓ' τ
 
-/-- The translate `1 / d +ᵥ σ`, read in `ℂ`, is the subtraction `TauCeti.Periodic.qParam_sub`
-expects: that lemma is stated at `z - j`, and the shift here enters as a `+ᵥ` on `ℍ`. Naming the
-coercion bridge keeps the root-of-unity computation below free of casting. -/
+/-- The translate {lean}`((1 : ℝ) / (d : ℝ)) +ᵥ σ`, read in $`\mathbb{C}`, is the subtraction
+{name}`TauCeti.Periodic.qParam_sub` expects: that lemma is stated at $`z - j`, and the shift here
+enters as a $`+_v` on $`\mathbb{H}`. Naming the coercion bridge keeps the root-of-unity computation
+below free of casting. -/
 private lemma coe_vadd_one_div_eq_sub {d : ℕ} (σ : ℍ) :
     ((((1 : ℝ) / (d : ℝ)) +ᵥ σ : ℍ) : ℂ) = (σ : ℂ) - -(1 / (d : ℂ)) := by
   rw [UpperHalfPlane.coe_vadd]
   push_cast
   ring
 
-/-- **A shift by `1 / d` fixes every `q`-power the support condition leaves alive.** Translating
-the argument by `1 / d` scales the `n`-th `q`-power by a `d`-th root of unity raised to `n`, which
-for `d > 0` is trivial exactly on the multiples of `d` — and a coefficient function supported there
-kills every other index. This is what a `q`-support hypothesis is spent on when descending along
-`V_d`. For `d = 0` the shift `1 / d` is `0`, so it is the identity shift and every `q`-power is
-fixed.
+/-- *A shift by $`1 / d` fixes every $`q`-power the support condition leaves alive.* Translating the
+argument by $`1 / d` scales the {lean}`n`-th $`q`-power by a {lean}`d`-th root of unity raised to
+{lean}`n`, which for $`d > 0` is trivial exactly on the multiples of {lean}`d` — and a coefficient
+function supported there kills every other index. This is what a $`q`-support hypothesis is spent on
+when descending along $`V_d`. For $`d = 0` the shift $`1 / d` is $`0`, so it is the identity shift
+and every $`q`-power is fixed.
 -/
 theorem smul_qParam_pow_shift_eq {d : ℕ} {c : ℕ → ℂ}
     (hc : ∀ n : ℕ, ¬ d ∣ n → c n = 0) (σ : ℍ) (n : ℕ) :

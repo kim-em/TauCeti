@@ -8,93 +8,107 @@ module
 public import TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex
 public import TauCeti.NumberTheory.ModularForms.SlashAdjugate
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson product under a slash and as an integral over translated domains
 
-Slashing by `α ∈ GL(2, ℝ)` of positive determinant moves the Petersson integrand along the
-Möbius action, and the invariant measure of `ℍ` does not see that motion. Writing
-`D = det α > 0`, Mathlib's `UpperHalfPlane.petersson_slash` reads
+Slashing by $`\alpha \in \operatorname{GL}(2, \mathbb{R})` of positive determinant moves the
+Petersson integrand along the Möbius action, and the invariant measure of $`\mathbb{H}` does not see
+that motion. Writing $`D = \det \alpha > 0`, Mathlib's {name}`UpperHalfPlane.petersson_slash` reads
 
-```text
+```
 petersson k (f ∣[k] α) (h ∣[k] α) τ = D ^ (k - 2) * petersson k f h (α • τ),
 ```
 
-so integrating over a domain `S` and changing variables gives
+so integrating over a domain $`S` and changing variables gives
 
-```text
+```
 ⟪f ∣[k] α, h ∣[k] α⟫_S = D ^ (k - 2) * ⟪f, h⟫_{α • S}.
 ```
 
-Feeding `h ∣[k] α⁻¹` into that identity moves a slash across the pairing, one argument at a
-time — the **adjoint formula for a single slash**:
+Feeding $`h \mid[k] \alpha^{-1}` into that identity moves a slash across the pairing, one argument
+at a time — the *adjoint formula for a single slash*:
 
-```text
+```
 ⟪f ∣[k] α, h⟫_S = D ^ (k - 2) * ⟪f, h ∣[k] α⁻¹⟫_{α • S}.
 ```
 
 This is the change-of-variables step behind the adjoint theory of the Hecke operators
-(Diamond–Shurman §5.5, Miyake §4.5), in the shape the change of variables produces. The
-classical form uses the main involution `α^ι = (det α) · α⁻¹` in place of `α⁻¹`; the two differ
-by the scalar matrix `D · I`, which slashes as multiplication by `D ^ (k - 2)`, so the two
-statements carry the same content and the determinant factor above is exactly the scalar the
-involution absorbs. Either way it is the analytic input to the Petersson adjoint
-`Tₙ* = ⟨n⟩⁻¹Tₙ` of the Hecke operators at indices prime to the level.
+(Diamond–Shurman §5.5, Miyake §4.5), in the shape the change of variables produces. The classical
+form uses the main involution $`\alpha^{\iota} = (\det \alpha) \cdot \alpha^{-1}` in place of
+$`\alpha^{-1}`; the two differ by the scalar matrix $`D \cdot I`, which slashes as multiplication by
+$`D^{k - 2}`, so the two statements carry the same content and the determinant factor above is
+exactly the scalar the involution absorbs. Either way it is the analytic input to the Petersson
+adjoint $`T_n^* = \langle n\rangle^{-1}T_n` of the Hecke operators at indices prime to the level.
 
-When the slashed right arguments all coincide — `h ∣[k] αᵢ^ι = h'` for every `i` — those
-translated pairings reassemble into *one* pairing over the union `⋃ᵢ αᵢ • S`. The translates
-are only almost-everywhere disjoint, which is why the reassembly runs through
-`TauCeti.MeasureTheory.integral_biUnion_finset₀` rather than Mathlib's
-`MeasureTheory.integral_biUnion_finset`. Whether that union is itself a fundamental domain is a
-separate question about the family, not settled here; once it is, `peterssonInner` moves to any
-other fundamental domain by `UpperHalfPlane.peterssonInner_eq_of_isFundamentalDomain`.
+When the slashed right arguments all coincide — $`h \mid[k] \alpha_i^{\iota} = h'` for every $`i` —
+those translated pairings reassemble into _one_ pairing over the union
+$`\bigcup_i \alpha_i \cdot S`. The translates are only almost-everywhere disjoint, which is why the
+reassembly runs through {name}`TauCeti.MeasureTheory.integral_biUnion_finset₀` rather than Mathlib's
+{name}`MeasureTheory.integral_biUnion_finset`. Whether that union is itself a fundamental domain is
+a separate question about the family, not settled here; once it is,
+{forward_lean (ns := UpperHalfPlane)}`peterssonInner` moves to any other fundamental domain by
+{name}`UpperHalfPlane.peterssonInner_eq_of_isFundamentalDomain`.
 
 The same change of variables identifies the coset sum defining the Petersson product on
-`S_k(Γ)` with a *single* integral. Each summand
-`⟪f ∣[k] q⁻¹, g ∣[k] q⁻¹⟫_𝒟` is the integral of the unslashed Petersson integrand over the
-translate `q⁻¹ • 𝒟`; passing to the open domain `𝒟ᵒ`, which differs from `𝒟` by a null set,
-those translates — one for each coset of `Γ·{±I}` — become pairwise *disjoint*. So `⟪f, g⟫` is
-the integral of `petersson k f g` over `⋃_q q⁻¹ • 𝒟ᵒ`. This file does not formalize that this
-union is itself a fundamental domain for `Γ`.
+$`S_k(\Gamma)` with a _single_ integral. Each summand
+$`\langle f \mid[k] q^{-1}, g \mid[k] q^{-1} \rangle_{\mathcal{D}}` is the integral of the unslashed
+Petersson integrand over the translate $`q^{-1} \cdot \mathcal{D}`; passing to the open domain
+$`\mathcal{D}^o`, which differs from $`\mathcal{D}` by a null set, those translates — one for each
+coset of $`\Gamma \cdot \{\pm I\}` — become pairwise _disjoint_. So $`\langle f, g \rangle` is the
+integral of {forward_lean (ns := UpperHalfPlane)}`petersson k f g` over
+$`\bigcup_q q^{-1} \cdot \mathcal{D}^o`. This file does not formalize that this union is itself a
+fundamental domain for $`\Gamma`.
 
 ## Main results
 
-* `UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`: a simultaneous slash by a
-  positive-determinant `α` rescales the pairing by `(det α) ^ (k - 2)` and translates the
+* {forward}`UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`: a simultaneous slash by a
+  positive-determinant $`\alpha` rescales the pairing by $`(\det \alpha)^{k - 2}` and translates the
   domain.
-* `UpperHalfPlane.peterssonInner_slash_left_of_det_pos` and
-  `UpperHalfPlane.peterssonInner_slash_right_of_det_pos`: the adjoint formula, moving a slash
-  from one argument of the pairing to the other.
-* `UpperHalfPlane.peterssonInner_slash_left_adjugate` and
-  `UpperHalfPlane.peterssonInner_slash_right_adjugate`: the same adjoint formulas written with
-  the main involution `α^ι` in place of `α⁻¹`, where no determinant factor remains.
-* `UpperHalfPlane.peterssonInner_sum_slash_left_adjugate` and
-  `UpperHalfPlane.peterssonInner_sum_slash_right_adjugate`: the same, for a *finite family* of
-  slashes at once — the shape a Hecke operator presents, being a slash sum over coset
+* {forward}`UpperHalfPlane.peterssonInner_slash_left_of_det_pos` and
+  {forward}`UpperHalfPlane.peterssonInner_slash_right_of_det_pos`: the adjoint formula, moving a
+  slash from one argument of the pairing to the other.
+* {forward}`UpperHalfPlane.peterssonInner_slash_left_adjugate` and
+  {forward}`UpperHalfPlane.peterssonInner_slash_right_adjugate`: the same adjoint formulas written
+  with the main involution $`\alpha^{\iota}` in place of $`\alpha^{-1}`, where no determinant factor
+  remains.
+* {forward}`UpperHalfPlane.peterssonInner_sum_slash_left_adjugate` and
+  {forward}`UpperHalfPlane.peterssonInner_sum_slash_right_adjugate`: the same, for a _finite family_
+  of slashes at once — the shape a Hecke operator presents, being a slash sum over coset
   representatives.
-* `UpperHalfPlane.peterssonInner_sum_slash_left_adjugate_biUnion` and
-  `UpperHalfPlane.peterssonInner_sum_slash_right_adjugate_biUnion`: when the slashed arguments
-  all coincide, that finite sum is a *single* pairing over the union of the translated domains.
-* `UpperHalfPlane.peterssonInner_slash_slash_SL`: the determinant-one case, where the scalar
-  disappears and only the domain moves.
-* `CuspForm.peterssonInnerCosets_eq_sum_smul_fd`: the coset pairing is a sum of integrals over
-  translates of `𝒟`.
-* `CuspForm.peterssonInnerCosets_eq_peterssonInner`: that sum is the single integral of
-  `petersson k f g` over the union of the corresponding translates of `𝒟ᵒ` — a union which
-  `ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter` shows is a fundamental
-  domain for the image of `Γ` in `PSL(2, ℤ)`.
+* {forward}`UpperHalfPlane.peterssonInner_sum_slash_left_adjugate_biUnion` and
+  {forward}`UpperHalfPlane.peterssonInner_sum_slash_right_adjugate_biUnion`: when the slashed
+  arguments all coincide, that finite sum is a _single_ pairing over the union of the translated
+  domains.
+* {forward}`UpperHalfPlane.peterssonInner_slash_slash_SL`: the determinant-one case, where the
+  scalar disappears and only the domain moves.
+* {forward}`CuspForm.peterssonInnerCosets_eq_sum_smul_fd`: the coset pairing is a sum of integrals
+  over translates of $`\mathcal{D}`.
+* {forward}`CuspForm.peterssonInnerCosets_eq_peterssonInner`: that sum is the single integral of
+  {forward_lean (ns := UpperHalfPlane)}`petersson k f g` over the union of the corresponding
+  translates of $`\mathcal{D}^o` — a union which
+  {name}`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter` shows is a fundamental
+  domain for the image of $`\Gamma` in $`\operatorname{PSL}(2, \mathbb{Z})`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 5.4 and 5.5.
-* Miyake, *Modular forms*, Section 4.5.
-* The AINTLIB `LeanModularForms` project,
-  <https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>, commit
-  `6d87d596a5372d5b122c47b7082d4c3afa9b7c3b`, Apache-2.0 — `AdjointTheory.lean` for the
-  single-slash involution form, `AdjointTheory/SummandAdjoint.lean` for the finite-family form
-  (`peterssonInner_sum_slash_adjoint`) and for the reassembly over the union
-  (`peterssonInner_sum_slash_adjoint_constantRHS`).
+* Miyake, _Modular forms_, Section 4.5.
+* The AINTLIB LeanModularForms project,
+  {url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`, commit
+  [6d87d596a5372d5b122c47b7082d4c3afa9b7c3b][AINTLIB-6d87d59], Apache-2.0 —
+  [AdjointTheory.lean][AdjointTheory] for the single-slash involution form,
+  [AdjointTheory/SummandAdjoint.lean][SummandAdjoint] for the finite-family form
+  (the source's finite-family adjoint lemma) and for the reassembly over the union
+  (the source's constant-right-hand-side variant of that lemma).
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+[AdjointTheory]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean
+[SummandAdjoint]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/SummandAdjoint.lean
 -/
 
 public section
@@ -111,11 +125,12 @@ variable {k : ℤ} {g : GL (Fin 2) ℝ}
 
 /-! ### Slashing by an element of positive determinant -/
 
-/-- **A simultaneous slash rescales the Petersson pairing and translates its domain**:
-`⟪f ∣[k] α, h ∣[k] α⟫_S = (det α) ^ (k - 2) · ⟪f, h⟫_{α • S}`.
+/-- *A simultaneous slash rescales the Petersson pairing and translates its domain*:
+$`\langle f \mid[k] \alpha, h \mid[k] \alpha \rangle_S = (\det \alpha)^{k - 2} \cdot \langle f, h \rangle_{\alpha \cdot S}`.
 
 No integrability hypothesis is needed: both sides are the same set integral after the change of
-variables, and `MeasureTheory.integral` is defined (as `0`) even where it fails to converge. -/
+variables, and {name}`MeasureTheory.integral` is defined (as $`0`) even where it fails to converge.
+-/
 theorem peterssonInner_slash_slash_of_det_pos (k : ℤ)
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (S : Set ℍ) (f h : ℍ → ℂ) :
@@ -129,12 +144,13 @@ theorem peterssonInner_slash_slash_of_det_pos (k : ℤ)
     Matrix.GeneralLinearGroup.val_det_apply, abs_of_pos hg]
   exact MeasureTheory.integral_const_mul _ _
 
-/-- **The adjoint of a slash, on the left argument**:
-`⟪f ∣[k] α, h⟫_S = (det α) ^ (k - 2) · ⟪f, h ∣[k] α⁻¹⟫_{α • S}` for `α` of positive determinant.
+/-- *The adjoint of a slash, on the left argument*:
+$`\langle f \mid[k] \alpha, h \rangle_S = (\det \alpha)^{k - 2} \cdot \langle f, h \mid[k] \alpha^{-1} \rangle_{\alpha \cdot S}`
+for $`\alpha` of positive determinant.
 
-The classical statement uses the main involution `α^ι = (det α) · α⁻¹` in place of `α⁻¹`;
-slashing by the scalar matrix `(det α) · I` is multiplication by `(det α) ^ (k - 2)`, which is
-precisely the factor carried here. -/
+The classical statement uses the main involution $`\alpha^{\iota} = (\det \alpha) \cdot \alpha^{-1}`
+in place of $`\alpha^{-1}`; slashing by the scalar matrix $`(\det \alpha) \cdot I` is multiplication
+by $`(\det \alpha)^{k - 2}`, which is precisely the factor carried here. -/
 theorem peterssonInner_slash_left_of_det_pos (k : ℤ)
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (S : Set ℍ) (f h : ℍ → ℂ) :
@@ -144,19 +160,25 @@ theorem peterssonInner_slash_left_of_det_pos (k : ℤ)
   have hslash := peterssonInner_slash_slash_of_det_pos k hg S f (h ∣[k] g⁻¹)
   rwa [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one] at hslash
 
-/-- **The adjoint of a slash, in involution form**:
-`⟪f ∣[k] α, h⟫_S = ⟪f, h ∣[k] α^ι⟫_{α • S}`, with no determinant factor.
+/-- *The adjoint of a slash, in involution form*:
+$`\langle f \mid[k] \alpha, h \rangle_S = \langle f, h \mid[k] \alpha^{\iota} \rangle_{\alpha \cdot S}`,
+with no determinant factor.
 
-This is the shape the classical adjoint theory uses (Diamond–Shurman §5.5, Miyake §4.5), and
-the shape the Hecke adjoint `Tₙ* = ⟨n⟩⁻¹Tₙ` is assembled in: the main involution `α^ι` preserves
-the integral matrices, so it acts on the Hecke cosets, where `α⁻¹` does not. The determinant
-factor of `peterssonInner_slash_left_of_det_pos` has not gone away — `ModularForm.slash_adjugate`
-says it is exactly what the involution contributes over the inverse.
+This is the shape the classical adjoint theory uses (Diamond–Shurman §5.5, Miyake §4.5), and the
+shape the Hecke adjoint $`T_n^* = \langle n\rangle^{-1}T_n` is assembled in: the main involution
+$`\alpha^{\iota}` preserves the integral matrices, so it acts on the Hecke cosets, where
+$`\alpha^{-1}` does not. The determinant factor of {name}`peterssonInner_slash_left_of_det_pos` has
+not gone away — {name}`ModularForm.slash_adjugate` says it is exactly what the involution
+contributes over the inverse.
 
-Ported from AINTLIB (github.com/CBirkbeck/AINTLIB @ `6d87d596a537`, Apache-2.0),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean`:
-`peterssonInner_slash_adjoint` (:412), stated over its `peterssonAdj` (:322) — which is
-`Matrix.GeneralLinearGroup.adjugate` specialised to `GL (Fin 2) ℝ`. -/
+Ported from AINTLIB (github.com/CBirkbeck/AINTLIB @ [6d87d596a537][AINTLIB-6d87d59], Apache-2.0),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean][AdjointTheory]:
+the source's slash-adjoint theorem (:412), stated over its own involution map (:322) — which is
+{name}`Matrix.GeneralLinearGroup.adjugate` specialised to {lean}`GL (Fin 2) ℝ`.
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+[AdjointTheory]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean
+-/
 theorem peterssonInner_slash_left_adjugate (k : ℤ)
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (S : Set ℍ) (f h : ℍ → ℂ) :
@@ -164,9 +186,9 @@ theorem peterssonInner_slash_left_adjugate (k : ℤ)
   rw [ModularForm.slash_adjugate, peterssonInner_smul_right,
     peterssonInner_slash_left_of_det_pos k hg]
 
-/-- **The adjoint of a slash, on the right argument**:
-`⟪f, h ∣[k] α⟫_S = (det α) ^ (k - 2) · ⟪f ∣[k] α⁻¹, h⟫_{α • S}`. The mirror of
-`peterssonInner_slash_left_of_det_pos`, with the same proof. -/
+/-- *The adjoint of a slash, on the right argument*:
+$`\langle f, h \mid[k] \alpha \rangle_S = (\det \alpha)^{k - 2} \cdot \langle f \mid[k] \alpha^{-1}, h \rangle_{\alpha \cdot S}`.
+The mirror of {name}`peterssonInner_slash_left_of_det_pos`, with the same proof. -/
 theorem peterssonInner_slash_right_of_det_pos (k : ℤ)
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (S : Set ℍ) (f h : ℍ → ℂ) :
@@ -176,9 +198,10 @@ theorem peterssonInner_slash_right_of_det_pos (k : ℤ)
   have hslash := peterssonInner_slash_slash_of_det_pos k hg S (f ∣[k] g⁻¹) h
   rwa [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one] at hslash
 
-/-- **The adjoint of a slash on the right, in involution form**:
-`⟪f, h ∣[k] α⟫_S = ⟪f ∣[k] α^ι, h⟫_{α • S}`. The mirror of
-`peterssonInner_slash_left_adjugate`, and like it free of the determinant factor. -/
+/-- *The adjoint of a slash on the right, in involution form*:
+$`\langle f, h \mid[k] \alpha \rangle_S = \langle f \mid[k] \alpha^{\iota}, h \rangle_{\alpha \cdot S}`.
+The mirror of {name}`peterssonInner_slash_left_adjugate`, and like it free of the determinant
+factor. -/
 theorem peterssonInner_slash_right_adjugate (k : ℤ)
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (S : Set ℍ) (f h : ℍ → ℂ) :
@@ -189,34 +212,42 @@ theorem peterssonInner_slash_right_adjugate (k : ℤ)
 
 /-! ### A finite family of slashes -/
 
-/-- **The summand-level adjoint, on the left argument**: for a finite family `αᵢ` of
+/-- *The summand-level adjoint, on the left argument*: for a finite family $`\alpha_i` of
 positive-determinant matrices,
 
-```text
+```
 ⟪∑ᵢ f ∣[k] αᵢ, h⟫_S = ∑ᵢ ⟪f, h ∣[k] αᵢ^ι⟫_{αᵢ • S}.
 ```
 
 This is the shape in which the adjoint meets a Hecke operator, which is not a single slash but a
-*sum* of them: `HeckeRing.GL2.heckeSlashSum`, which underlies the Hecke operator
-`HeckeRing.GL2.heckeTCuspNat`, is `∑ᵥ f ∣[k] aᵥ` over representatives of the right cosets in a
-double coset. The domains `αᵢ • S` are left where the change of variables puts
-them — reassembling them into one domain is a separate step, and the reason the integrability
-hypothesis is stated per summand rather than for the sum.
+_sum_ of them:
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic")}`HeckeRing.GL2.heckeSlashSum`,
+which underlies the Hecke operator
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators")}`HeckeRing.GL2.heckeTCuspNat`,
+is $`\sum_v f \mid[k] a_v` over representatives of the right cosets in a double coset. The domains
+$`\alpha_i \cdot S` are left where the change of variables puts them — reassembling them into one
+domain is a separate step, and the reason the integrability hypothesis is stated per summand rather
+than for the sum.
 
-`hint` has to be supplied where the family is fixed. The integrability lemmas already here —
-`UpperHalfPlane.integrableOn_petersson_slash_left` and its relatives — do **not** cover it: they
-are stated over `𝒟`, for a slash by `SL(2, ℤ)`, and with *both* arguments slashed, where `hint`
-allows an arbitrary `S`, a positive-determinant `GL(2, ℝ)` matrix, and only the left argument
-slashed.
+{lean}`hint` has to be supplied where the family is fixed. The integrability lemmas already here —
+{name}`UpperHalfPlane.integrableOn_petersson_slash_left` and its relatives — do *not* cover it: they
+are stated over $`\mathcal{D}`, for a slash by $`\operatorname{SL}(2, \mathbb{Z})`, and with _both_
+arguments slashed, where {lean}`hint` allows an arbitrary {name}`S`, a positive-determinant
+$`\operatorname{GL}(2, \mathbb{R})` matrix, and only the left argument slashed.
 
-Adapted from AINTLIB (github.com/CBirkbeck/AINTLIB @ `6d87d596a5372d5b122c47b7082d4c3afa9b7c3b`,
-Apache-2.0), `projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/
-SummandAdjoint.lean`: `peterssonInner_T_p_family_sum_slashes_eq_aggregate_of_integrable` (:620).
-**The split is deliberate.** That statement bundles this identity with null-measurability of each
-translate, pairwise a.e.-disjointness across the family, and integrability over the union — none
-of which the identity needs. Here the domains are left where the change of variables puts them
-and reassembling them is a separate step, so the only side condition is integrability of each
-summand. The same citation covers `peterssonInner_sum_slash_right_adjugate` below. -/
+Adapted from AINTLIB (github.com/CBirkbeck/AINTLIB @
+[6d87d596a5372d5b122c47b7082d4c3afa9b7c3b][AINTLIB-6d87d59], Apache-2.0),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/SummandAdjoint.lean](https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/SummandAdjoint.lean):
+[peterssonInner\_T\_p\_family\_sum\_slashes\_eq\_aggregate\_of\_integrable][AINTLIB-620].
+*The split is deliberate.* That statement bundles this identity with null-measurability of each
+translate, pairwise a.e.-disjointness across the family, and integrability over the union — none of
+which the identity needs. Here the domains are left where the change of variables puts them and
+reassembling them is a separate step, so the only side condition is integrability of each summand.
+The same citation covers {forward}`peterssonInner_sum_slash_right_adjugate` below.
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+[AINTLIB-620]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/AdjointTheory/SummandAdjoint.lean#L620
+-/
 theorem peterssonInner_sum_slash_left_adjugate (k : ℤ) {ι : Type*} (s : Finset ι)
     (α : ι → GL (Fin 2) ℝ)
     (hα : ∀ i ∈ s, 0 < ((α i : Matrix (Fin 2) (Fin 2) ℝ)).det) (S : Set ℍ) (f h : ℍ → ℂ)
@@ -228,10 +259,10 @@ theorem peterssonInner_sum_slash_left_adjugate (k : ℤ) {ι : Type*} (s : Finse
   exact Finset.sum_congr rfl fun i hi ↦
     peterssonInner_slash_left_adjugate k (hα i hi) S f h
 
-/-- **The summand-level adjoint, on the right argument**: the mirror of
-`peterssonInner_sum_slash_left_adjugate`,
+/-- *The summand-level adjoint, on the right argument*: the mirror of
+{name}`peterssonInner_sum_slash_left_adjugate`,
 
-```text
+```
 ⟪f, ∑ᵢ h ∣[k] αᵢ⟫_S = ∑ᵢ ⟪f ∣[k] αᵢ^ι, h⟫_{αᵢ • S}.
 ```
 -/
@@ -248,26 +279,27 @@ theorem peterssonInner_sum_slash_right_adjugate (k : ℤ) {ι : Type*} (s : Fins
 
 /-! ### Reassembling the translated domains -/
 
-/-- **The aggregate adjoint identity, on the left argument.** When all the translated right
-arguments coincide — `h ∣[k] αᵢ^ι = h'` for every `i` — the sum produced by
-`peterssonInner_sum_slash_left_adjugate` is a *single* pairing, over the union of the
+/-- *The aggregate adjoint identity, on the left argument.* When all the translated right
+arguments coincide — $`h \mid[k] \alpha_i^{\iota} = h'` for every $`i` — the sum produced by
+{name}`peterssonInner_sum_slash_left_adjugate` is a _single_ pairing, over the union of the
 translated domains:
 
-```text
+```
 ⟪∑ᵢ f ∣[k] αᵢ, h⟫_S = ⟪f, h'⟫_{⋃ᵢ αᵢ • S}.
 ```
 
-The constancy hypothesis `hadj` is what makes the reassembly possible at all: with a different
+The constancy hypothesis {lean}`hadj` is what makes the reassembly possible at all: with a different
 integrand on each piece there is nothing to reassemble. It is not a restriction in the Hecke
-setting. There the `αᵢ` are right-coset representatives of a double coset, and their involutions
-`αᵢ^ι` differ from one another by *left* multiplication by elements of the group `h` is modular
-for, which slashing kills. For `Tₚ` on `Γ₁(N)` the representatives are `![![1, b], ![0, p]]`,
-whose involution is `![![1, -b], ![0, 1]] * ![![p, 0], ![0, 1]]` with the first factor in
-`Γ₁(N)`, so every `h ∣[k] αᵢ^ι` is `h ∣[k] ![![p, 0], ![0, 1]]`.
+setting. There the $`\alpha_i` are right-coset representatives of a double coset, and their
+involutions $`\alpha_i^{\iota}` differ from one another by _left_ multiplication by elements of the
+group {lean}`h` is modular for, which slashing kills. For $`T_p` on $`\Gamma_1(N)` the
+representatives are {forward_lean}`![![1, b], ![0, p]]`, whose involution is
+{forward_lean}`![![1, -b], ![0, 1]] * ![![p, 0], ![0, 1]]` with the first factor in $`\Gamma_1(N)`,
+so every $`h \mid[k] \alpha_i^{\iota}` is $`h \mid[k] \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`.
 
 The union is not asserted to be a fundamental domain — that is a separate statement about the
-family, and once it is available `peterssonInner_eq_of_isFundamentalDomain` moves the pairing to
-any other fundamental domain. -/
+family, and once it is available {name}`peterssonInner_eq_of_isFundamentalDomain` moves the pairing
+to any other fundamental domain. -/
 theorem peterssonInner_sum_slash_left_adjugate_biUnion (k : ℤ) {ι : Type*} (s : Finset ι)
     (α : ι → GL (Fin 2) ℝ)
     (hα : ∀ i ∈ s, 0 < ((α i : Matrix (Fin 2) (Fin 2) ℝ)).det) (S : Set ℍ) (f h h' : ℍ → ℂ)
@@ -317,10 +349,10 @@ theorem peterssonInner_sum_slash_left_adjugate_biUnion (k : ℤ) {ι : Type*} (s
     TauCeti.MeasureTheory.integral_biUnion_finset₀ s hd hm hfi]
   exact Finset.sum_congr rfl fun i hi ↦ by rw [peterssonInner_def, hadj i hi]
 
-/-- **The aggregate adjoint identity, on the right argument**: the mirror of
-`peterssonInner_sum_slash_left_adjugate_biUnion`,
+/-- *The aggregate adjoint identity, on the right argument*: the mirror of
+{name}`peterssonInner_sum_slash_left_adjugate_biUnion`,
 
-```text
+```
 ⟪f, ∑ᵢ h ∣[k] αᵢ⟫_S = ⟪f', h⟫_{⋃ᵢ αᵢ • S}    whenever f ∣[k] αᵢ^ι = f' for every i.
 ```
 -/
@@ -342,10 +374,11 @@ theorem peterssonInner_sum_slash_right_adjugate_biUnion (k : ℤ) {ι : Type*} (
   rw [← peterssonInner_conj_symm k S f, ← peterssonInner_conj_symm k _ f' h,
     peterssonInner_sum_slash_left_adjugate_biUnion k s α hα S h f f' hadj hint' hd hm]
 
-/-! ### Slashing by an element of `SL(2, ℤ)` -/
+/-! ### Slashing by an element of $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- **A simultaneous slash by `SL(2, ℤ)` only translates the domain of the Petersson pairing**:
-the determinant is `1`, so the scalar of `peterssonInner_slash_slash_of_det_pos` disappears. -/
+/-- *A simultaneous slash by $`\operatorname{SL}(2, \mathbb{Z})` only translates the domain of the
+Petersson pairing*: the determinant is $`1`, so the scalar of
+{name}`peterssonInner_slash_slash_of_det_pos` disappears. -/
 theorem peterssonInner_slash_slash_SL (k : ℤ) (γ : SL(2, ℤ)) (S : Set ℍ) (f h : ℍ → ℂ) :
     peterssonInner k S (f ∣[k] γ) (h ∣[k] γ) = peterssonInner k (γ • S) f h := by
   have hdet_eq : (((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det) = 1 := by
@@ -367,10 +400,11 @@ open Matrix.SpecialLinearGroup
 
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
 
-/-- **The Petersson product of `S_k(Γ)` is a sum of integrals over translates of `𝒟`.** Each
-coset summand of `CuspForm.peterssonInnerCosets` slashes both arguments by the same element of
-`SL(2, ℤ)`, so `UpperHalfPlane.peterssonInner_slash_slash_SL` strips the slashes at the cost of
-moving the domain. -/
+/-- *The Petersson product of $`S_k(\Gamma)` is a sum of integrals over translates of
+$`\mathcal{D}`.* Each coset summand of {name}`CuspForm.peterssonInnerCosets` slashes both arguments
+by the same element of $`\operatorname{SL}(2, \mathbb{Z})`, so
+{name}`UpperHalfPlane.peterssonInner_slash_slash_SL` strips the slashes at the cost of moving the
+domain. -/
 theorem peterssonInnerCosets_eq_sum_smul_fd (f g : CuspForm (Γ.map (mapGL ℝ)) k) :
     peterssonInnerCosets f g =
       ∑ q : SL(2, ℤ) ⧸ Γ.withCenter,
@@ -378,13 +412,14 @@ theorem peterssonInnerCosets_eq_sum_smul_fd (f g : CuspForm (Γ.map (mapGL ℝ))
   rw [peterssonInnerCosets_def]
   exact Finset.sum_congr rfl fun q _ ↦ UpperHalfPlane.peterssonInner_slash_slash_SL _ _ _ _ _
 
-/-- **The Petersson product of `S_k(Γ)` is a single integral over a union of translates.** The
-sets `q⁻¹ • 𝒟ᵒ`, one for each coset of `Γ·{±I}` in `SL(2, ℤ)`, are open and pairwise disjoint,
-and carry an integrable Petersson integrand, so the sum of integrals over them is the integral
-over their union.
+/-- *The Petersson product of $`S_k(\Gamma)` is a single integral over a union of translates.* The
+sets $`q^{-1} \cdot \mathcal{D}^o`, one for each coset of $`\Gamma \cdot \{\pm I\}` in
+$`\operatorname{SL}(2, \mathbb{Z})`, are open and pairwise disjoint, and carry an integrable
+Petersson integrand, so the sum of integrals over them is the integral over their union.
 
-That union **is** a fundamental domain for the image of `Γ` in `PSL(2, ℤ)`:
-`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter`. -/
+That union *is* a fundamental domain for the image of {lean}`Γ` in
+$`\operatorname{PSL}(2, \mathbb{Z})`:
+{name}`ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter`. -/
 theorem peterssonInnerCosets_eq_peterssonInner (f g : CuspForm (Γ.map (mapGL ℝ)) k) :
     peterssonInnerCosets f g =
       UpperHalfPlane.peterssonInner k

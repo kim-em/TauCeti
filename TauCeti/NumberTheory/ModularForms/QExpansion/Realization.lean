@@ -7,35 +7,39 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sequences realized as `q`-expansions of cusp forms
+# Sequences realized as $`q`-expansions of cusp forms
 
-Let `R` be a semiring with a ring homomorphism `ι : R →+* ℂ`, for instance the ring of integers
-of a number field, or its localization at a prime, embedded into `ℂ`. A sequence `b : ℕ → R` is
-*realized* through `ι` by a cusp form of integer weight `k` on `Γ₁(N)`, for a level `N ≥ 1`,
-when, read through `ι`, it is the `q`-expansion of that cusp form. This is how a form with
-coefficients in `R` is recorded before its coefficients are reduced modulo a prime of `R`.
+Let $`R` be a semiring with a ring homomorphism $`\iota` from $`R` to $`\mathbb{C}`, for instance
+the ring of integers of a number field, or its localization at a prime, embedded into $`\mathbb{C}`.
+A sequence $`b : \mathbb{N} \to R` is _realized_ through $`\iota` by a cusp form of integer weight
+$`k` on $`\Gamma_1(N)`, for a level $`N \ge 1`, when, read through $`\iota`, it is the
+$`q`-expansion of that cusp form. This is how a form with coefficients in $`R` is recorded before
+its coefficients are reduced modulo a prime of $`R`.
 
 The predicate imposes neither eigen-ness nor a nebentypus: a use in a character space carries
 that membership separately. The realizing cusp form is unique, by injectivity of the
-`q`-expansion, and the realized sequences are closed under the `R`-linear operations. A
-realization can be transported along a factorization `ι = j ∘ φ` of the embedding.
+$`q`-expansion, and the realized sequences are closed under the $`R`-linear operations. A
+realization can be transported along a factorization $`\iota = j \circ \varphi` of the embedding.
 
 ## Main definitions
 
-* `TauCeti.IsCuspFormRealization N k ι b`: `b` is realized through `ι` by a cusp form of weight `k`
-  on `Γ₁(N)`.
+* {forward_lean}`TauCeti.IsCuspFormRealization N k ι b`: $`b` is realized through $`\iota` by a
+  cusp form of weight $`k` on $`\Gamma_1(N)`.
 
 ## Main results
 
-* `TauCeti.isCuspFormRealization_of_qExpansion_coeff_eq`: a cusp form realizes its
-  `q`-expansion coefficients.
-* `TauCeti.IsCuspFormRealization.existsUnique`: the realizing cusp form is unique.
-* `TauCeti.isCuspFormRealization_comp_iff`: transport along `ι = j ∘ φ`.
-* `TauCeti.isCuspFormRealization_zero`, `TauCeti.IsCuspFormRealization.add`,
-  `TauCeti.IsCuspFormRealization.smul`: the realized sequences are closed under the `R`-linear
-  operations.
+* {forward}`TauCeti.isCuspFormRealization_of_qExpansion_coeff_eq`: a cusp form realizes its
+  $`q`-expansion coefficients.
+* {forward}`TauCeti.IsCuspFormRealization.existsUnique`: the realizing cusp form is unique.
+* {forward}`TauCeti.isCuspFormRealization_comp_iff`: transport along $`\iota = j \circ \varphi`.
+* {forward}`TauCeti.isCuspFormRealization_zero`, {forward}`TauCeti.IsCuspFormRealization.add`,
+  {forward}`TauCeti.IsCuspFormRealization.smul`: the realized sequences are closed under the
+  $`R`-linear operations.
 -/
 
 public section
@@ -48,37 +52,38 @@ namespace TauCeti
 
 variable {R S : Type*} [Semiring R] [Semiring S] {N : ℕ} {k : ℤ}
 
-/-- The sequence `b : ℕ → R` is **realized through `ι : R →+* ℂ`** by a cusp form of weight `k` on
-`Γ₁(N)`: the level is positive, and there is such a cusp form whose `n`-th `q`-expansion
-coefficient is `ι (b n)` for every `n`. The level `N = 0` is excluded, since `Γ₁(0)` is not a
-congruence subgroup. -/
+/-- The sequence $`b : \mathbb{N} \to R` is *realized through {lean}`ι : R →+* ℂ`* by a cusp form of
+weight {lean}`k` on $`\Gamma_1(N)`: the level is positive, and there is such a cusp form whose
+$`n`-th $`q`-expansion coefficient is $`\iota(b(n))` for every $`n`. The level $`N = 0` is excluded,
+since $`\Gamma_1(0)` is not a congruence subgroup. -/
 def IsCuspFormRealization (N : ℕ) (k : ℤ) (ι : R →+* ℂ) (b : ℕ → R) : Prop :=
   0 < N ∧
     ∃ f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k, ∀ n : ℕ, (qExpansion 1 f).coeff n = ι (b n)
 
-/-- Unfolding `TauCeti.IsCuspFormRealization`. -/
+/-- Unfolding {name}`TauCeti.IsCuspFormRealization`. -/
 theorem isCuspFormRealization_iff {ι : R →+* ℂ} {b : ℕ → R} :
     IsCuspFormRealization N k ι b ↔
       0 < N ∧
         ∃ f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k, ∀ n : ℕ, (qExpansion 1 f).coeff n = ι (b n) :=
   Iff.rfl
 
-/-- At a positive level, a sequence is realized by every cusp form whose `q`-expansion it gives
-through `ι`. -/
+/-- At a positive level, a sequence is realized by every cusp form whose $`q`-expansion it gives
+through {lean}`ι`. -/
 theorem isCuspFormRealization_of_qExpansion_coeff_eq [NeZero N] {ι : R →+* ℂ} {b : ℕ → R}
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hb : ∀ n : ℕ, (qExpansion 1 f).coeff n = ι (b n)) : IsCuspFormRealization N k ι b :=
   ⟨Nat.pos_of_neZero N, f, hb⟩
 
-/-- At a positive level, the `q`-expansion coefficients of a cusp form are realized by that cusp
+/-- At a positive level, the $`q`-expansion coefficients of a cusp form are realized by that cusp
 form. -/
 theorem isCuspFormRealization_qExpansion_coeff [NeZero N]
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     IsCuspFormRealization N k (RingHom.id ℂ) fun n ↦ (qExpansion 1 f).coeff n :=
   isCuspFormRealization_of_qExpansion_coeff_eq f fun _ ↦ rfl
 
-/-- **Transport of a realization** along a factorization `ι = j ∘ φ` of the embedding: `b` is
-realized through `ι` exactly when `φ ∘ b` is realized through `j`. -/
+/-- *Transport of a realization* along a factorization $`\iota = j \circ \varphi` of the embedding:
+{lean}`b` is realized through {lean}`ι` exactly when $`\varphi \circ b` is realized through
+{lean}`j`. -/
 theorem isCuspFormRealization_comp_iff {ι : R →+* ℂ} {φ : R →+* S} {j : S →+* ℂ}
     (h : j.comp φ = ι) {b : ℕ → R} :
     IsCuspFormRealization N k j (φ ∘ b) ↔ IsCuspFormRealization N k ι b := by
@@ -95,7 +100,7 @@ namespace IsCuspFormRealization
 
 variable {ι : R →+* ℂ} {b c : ℕ → R}
 
-/-- **The realizing cusp form is unique**, by injectivity of the `q`-expansion. -/
+/-- *The realizing cusp form is unique*, by injectivity of the $`q`-expansion. -/
 theorem existsUnique (hb : IsCuspFormRealization N k ι b) :
     ∃! f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k, ∀ n : ℕ, (qExpansion 1 f).coeff n = ι (b n) := by
   obtain ⟨-, f, hf⟩ := hb
@@ -113,7 +118,7 @@ theorem add (hb : IsCuspFormRealization N k ι b) (hc : IsCuspFormRealization N 
     CuspForm.qExpansionCoeffₗ_apply, CuspForm.qExpansionCoeffₗ_apply, hf n, hg n, Pi.add_apply,
     map_add]
 
-/-- A multiple `r • b` of a sequence realized by `f` is realized, by `ι r • f`. -/
+/-- A multiple $`r \cdot b` of a sequence realized by $`f` is realized, by $`\iota r \cdot f`. -/
 theorem smul (hb : IsCuspFormRealization N k ι b) (r : R) :
     IsCuspFormRealization N k ι (r • b) := by
   obtain ⟨hN, f, hf⟩ := hb

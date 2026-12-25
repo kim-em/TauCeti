@@ -7,37 +7,41 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
 public import TauCeti.NumberTheory.ModularForms.Newforms.MainLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A good Hecke eigenvector in the new part with `a₁ = 0` vanishes
+# A good Hecke eigenvector in the new part with $`a_1 = 0` vanishes
 
 The one statement both multiplicity one and strong multiplicity one run on. For a cusp form in
-`S_k(N, χ)` that is an eigenvector of the Hecke ring at every prime not dividing `N`, the
-eigenvector recurrences propagate `a₁ = 0` to the vanishing of every coefficient at an index
-coprime to `N`
-(`qExpansion_coeff_eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_coprime`);
-the Main Lemma (`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`) then puts
-the form in the old part, and the old and new parts meet only in `0`.
+$`S_k(N, \chi)` that is an eigenvector of the Hecke ring at every prime not dividing $`N`, the
+eigenvector recurrences propagate $`a_1 = 0` to the vanishing of every coefficient at an index
+coprime to $`N`
+({name (full := HeckeRing.GL2.qExpansion_coeff_eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_coprime)}`qExpansion_coeff_eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_coprime`);
+the Main Lemma ({name}`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`) then
+puts the form in the old part, and the old and new parts meet only in $`0`.
 
-Both consumers reach their theorem by producing such an eigenvector, and neither gets one for
-free: a difference or combination is a Hecke eigenvector only once the two forms are known to
-share an eigenvalue at each good prime. Multiplicity one assumes that agreement and forms
-`a₁(g) • f - a₁(f) • g`; strong multiplicity one first extends agreement from the complement of a
-finite set to every good index (`EigenformAwayFromLevel.eigenvalue_eq_of_forall_notMem`) and only
-then takes the difference of the two newforms.
+Both consumers reach their theorem by producing such an eigenvector, and neither gets one for free:
+a difference or combination is a Hecke eigenvector only once the two forms are known to share an
+eigenvalue at each good prime. Multiplicity one assumes that agreement and forms
+$`a_1(g) \cdot f - a_1(f) \cdot g`; strong multiplicity one first extends agreement from the
+complement of a finite set to every good index
+({name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.EigenvalueExtension")}`EigenformAwayFromLevel.eigenvalue_eq_of_forall_notMem`)
+and only then takes the difference of the two newforms.
 
 ## Main results
 
-* `HeckeRing.GL2.mem_cuspFormsOld_of_forall_prime_heckeRingHomCusp_of_one_eq_zero`: a good Hecke
-  eigenvector of `S_k(N, χ)` with `a₁ = 0` is old.
-* `HeckeRing.GL2.eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`:
+* {forward}`HeckeRing.GL2.mem_cuspFormsOld_of_forall_prime_heckeRingHomCusp_of_one_eq_zero`: a good
+  Hecke eigenvector of $`S_k(N, \chi)` with $`a_1 = 0` is old.
+* {forward}`HeckeRing.GL2.eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew`:
   in the new part, it is zero.
-* `TauCeti.qExpansion_coeff_one_ne_zero_of_mem_cuspFormsNew`: a nonzero good Hecke
+* {forward}`TauCeti.qExpansion_coeff_one_ne_zero_of_mem_cuspFormsNew`: a nonzero good Hecke
   eigenvector in the new part has nonzero first coefficient.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13.
 -/
 
 public section
@@ -50,9 +54,9 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **A good Hecke eigenvector with `a₁ = 0` is old**: a cusp form in `S_k(N, χ)` that is an
-eigenvector of the Hecke ring at every prime not dividing `N` and has first `q`-expansion
-coefficient `0` lies in the old subspace, by the Main Lemma. -/
+/-- *A good Hecke eigenvector with $`a_1 = 0` is old*: a cusp form in $`S_k(N, \chi)` that is an
+eigenvector of the Hecke ring at every prime not dividing {lean}`N` and has first $`q`-expansion
+coefficient $`0` lies in the old subspace, by the Main Lemma. -/
 theorem mem_cuspFormsOld_of_forall_prime_heckeRingHomCusp_of_one_eq_zero
     {F : cuspFormCharSpace k χ}
     (ha : ∀ p : ℕ, p.Prime → Nat.Coprime p N →
@@ -63,9 +67,9 @@ theorem mem_cuspFormsOld_of_forall_prime_heckeRingHomCusp_of_one_eq_zero
     qExpansion_coeff_eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_coprime
       dvd_rfl ha h1 n hn
 
-/-- **A good Hecke eigenvector in the new part with `a₁ = 0` is zero**: a cusp form in
-`S_k(N, χ)ᵐᵉʷ` that is an eigenvector of the Hecke ring at every prime not dividing `N` and has
-first `q`-expansion coefficient `0` vanishes. -/
+/-- *A good Hecke eigenvector in the new part with $`a_1 = 0` is zero*: a cusp form in
+$`S_k(N, \chi)^{mew}` that is an eigenvector of the Hecke ring at every prime not dividing {lean}`N`
+and has first $`q`-expansion coefficient $`0` vanishes. -/
 theorem eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_mem_cuspFormsNew
     {F : cuspFormCharSpace k χ}
     (ha : ∀ p : ℕ, p.Prime → Nat.Coprime p N →

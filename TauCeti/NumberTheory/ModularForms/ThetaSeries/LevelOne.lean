@@ -12,59 +12,69 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta series of even unimodular lattices
 
-Let `L` be an even unimodular lattice in a real inner product space `E` of dimension `n`. This
-file proves that `n` is divisible by `8` and that, writing `n = 2k`, the theta series `Θ_L` is a
-modular form of weight `k` for `SL(2, ℤ)`.
+Let $`L` be an even unimodular lattice in a real inner product space $`E` of dimension $`n`. This
+file proves that $`n` is divisible by $`8` and that, writing $`n = 2k`, the theta series $`\Theta_L`
+is a modular form of weight $`k` for $`\operatorname{SL}(2, \mathbb{Z})`.
 
-For a unimodular lattice `L^∨ = L` and `covol L = 1`, so the inversion law reads
-`Θ_L ∣[k] S = (-i)^k Θ_L` (`ZLattice.IsUnimodular.thetaSeries_slash_S`). The rank argument is
-the elementary one. If `n ≡ 4 (mod 8)`, then `k ≡ 2 (mod 4)` and `Θ_L ∣[k] S = -Θ_L`, while
-`Θ_L ∣[k] T = Θ_L` because `L` is even. The relation `S³ T S T S = T⁻¹` in `SL(2, ℤ)` then
-gives `-Θ_L = Θ_L`, which is impossible since `Θ_L(i) ≠ 0`. A general rank `n` reduces to this
-case: the orthogonal direct sums `L ⊕ L` and `(L ⊕ L) ⊕ (L ⊕ L)` are again even unimodular, of
-ranks `2n` and `4n`, and none of `n`, `2n`, `4n` being `4` modulo `8` forces `8 ∣ n`.
+For a unimodular lattice $`L^\vee = L` and $`\operatorname{covol}(L) = 1`, so the inversion law
+reads $`\Theta_L \mid[k] S = (-i)^k \Theta_L` ({name}`ZLattice.IsUnimodular.thetaSeries_slash_S`).
+The rank argument is the elementary one. If $`n \equiv 4 (\operatorname{mod}(8))`, then
+$`k \equiv 2 (\operatorname{mod}(4))` and $`\Theta_L \mid[k] S = -\Theta_L`, while
+$`\Theta_L \mid[k] T = \Theta_L` because $`L` is even. The relation $`S^3 T S T S = T^{-1}` in
+$`\operatorname{SL}(2, \mathbb{Z})` then gives $`-\Theta_L = \Theta_L`, which is impossible since
+$`\Theta_L(i) \ne 0`. A general rank $`n` reduces to this case: the orthogonal direct sums
+$`L \oplus L` and $`(L \oplus L) \oplus (L \oplus L)` are again even unimodular, of ranks $`2n` and
+$`4n`, and none of $`n`, $`2n`, $`4n` being $`4` modulo $`8` forces $`8 \mid n`.
 
-Once `8 ∣ n`, the factor `(-i)^k` is `1`, so `Θ_L` is invariant under both generators `S` and
-`T` of `SL(2, ℤ)`; with holomorphy and boundedness at `i∞` this makes `Θ_L` a level-one modular
-form, `ZLattice.thetaForm`, built as Mathlib builds `CuspForm.discriminant`. Its `q`-expansion
-coefficients are the representation numbers `r_L(2m)` (`ZLattice.qExpansion_thetaForm_coeff`),
-it is nonzero since `Θ_L(i) ≠ 0`, it is not a cusp form since its value at `∞` is `1`, it is
-invariant under linear isometries, and the theta form of an orthogonal direct sum `L ⊕ M` is the
-product of the theta forms of `L` and `M`, in weight `k + k'`.
+Once $`8 \mid n`, the factor $`(-i)^k` is $`1`, so $`\Theta_L` is invariant under both generators
+$`S` and $`T` of $`\operatorname{SL}(2, \mathbb{Z})`; with holomorphy and boundedness at $`i\infty`
+this makes $`\Theta_L` a level-one modular form, {forward}`ZLattice.thetaForm`, built as Mathlib
+builds {name}`CuspForm.discriminant`. Its $`q`-expansion coefficients are the representation numbers
+$`r_L(2m)` ({forward}`ZLattice.qExpansion_thetaForm_coeff`), it is nonzero since
+$`\Theta_L(i) \ne 0`, it is not a cusp form since its value at $`\infty` is $`1`, it is invariant
+under linear isometries, and the theta form of an orthogonal direct sum $`L \oplus M` is the product
+of the theta forms of $`L` and $`M`, in weight $`k + k'`.
 
-Since `4 ∣ k`, the theta series is then a unique combination of the products `E₄ ^ a * Δ ^ b`
-with `4 a + 12 b = k`. Its `q`-expansion coefficients are the representation numbers `r_L(2m)`,
-and those of `E₄` and `Δ` are rational, so the coefficients of this combination are rational.
-This is the shape in which the theta series of a particular even unimodular lattice is identified
-inside the ring of level-one modular forms.
+Since $`4 \mid k`, the theta series is then a unique combination of the products
+$`E_4^a \cdot \Delta^b` with $`4a + 12b = k`. Its $`q`-expansion coefficients are the
+representation numbers $`r_L(2m)`, and those of $`E_4` and $`\Delta` are rational, so the
+coefficients of this combination are rational. This is the shape in which the theta series of a
+particular even unimodular lattice is identified inside the ring of level-one modular forms.
 
 ## Main definitions
 
-* `ZLattice.thetaForm`: the theta series of an even unimodular lattice of rank `2k`, as a modular
-  form of weight `k` for `SL(2, ℤ)`.
+* {forward}`ZLattice.thetaForm`: the theta series of an even unimodular lattice of rank $`2k`, as a
+  modular form of weight $`k` for $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## Main statements
 
-* `ZLattice.IsEven.eight_dvd_finrank`: the rank of an even unimodular lattice is divisible by `8`.
-* `ZLattice.IsEven.thetaSeries_slash_S`: `Θ_L ∣[k] S = Θ_L` for even unimodular `L`.
-* `ZLattice.qExpansion_thetaForm_coeff`: the `m`-th `q`-expansion coefficient of `Θ_L` is
-  `r_L(2m)`.
-* `ZLattice.thetaForm_ne_zero`: `Θ_L` is a nonzero modular form.
-* `ZLattice.not_isCuspForm_thetaForm`: `Θ_L` is not a cusp form.
-* `ZLattice.thetaForm_comap`: `Θ_L` is invariant under linear isometries.
-* `ZLattice.thetaForm_orthSum`: `Θ_{L ⊕ M} = Θ_L Θ_M` as modular forms of weight `k + k'`.
-* `ZLattice.IsEven.existsUnique_finsupp_thetaSeries_eq_E₄_discriminant`: for even unimodular `L`
-  of rank `2k`, `Θ_L = ∑_{4 a + 12 b = k} c (a, b) • E₄ ^ a * Δ ^ b` for a unique family of
-  rational coefficients `c (a, b)`.
+* {forward}`ZLattice.IsEven.eight_dvd_finrank`: the rank of an even unimodular lattice is divisible
+  by $`8`.
+* {forward}`ZLattice.IsEven.thetaSeries_slash_S`: $`\Theta_L \mid[k] S = \Theta_L` for even
+  unimodular $`L`.
+* {forward}`ZLattice.qExpansion_thetaForm_coeff`: the $`m`-th $`q`-expansion coefficient of
+  $`\Theta_L` is $`r_L(2m)`.
+* {forward}`ZLattice.thetaForm_ne_zero`: $`\Theta_L` is a nonzero modular form.
+* {forward}`ZLattice.not_isCuspForm_thetaForm`: $`\Theta_L` is not a cusp form.
+* {forward}`ZLattice.thetaForm_comap`: $`\Theta_L` is invariant under linear isometries.
+* {forward}`ZLattice.thetaForm_orthSum`: $`\Theta_{L \oplus M} = \Theta_L \Theta_M` as modular forms
+  of weight $`k + k'`.
+* {forward}`ZLattice.IsEven.existsUnique_finsupp_thetaSeries_eq_E₄_discriminant`: for even
+  unimodular $`L` of rank $`2k`,
+  $`\Theta_L = \sum_{4a + 12b = k} c(a, b) \cdot E_4^a \cdot \Delta^b` for a unique family of
+  rational coefficients $`c(a, b)`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII §6.
-* W. Ebeling, *Lattices and Codes*, §3.2.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII §6.
+* W. Ebeling, _Lattices and Codes_, §3.2.
 -/
 
 public section
@@ -80,7 +90,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace IsEven
 
-/-- The rank of an even unimodular lattice is not `4` modulo `8`. -/
+/-- The rank of an even unimodular lattice is not $`4` modulo $`8`. -/
 private theorem finrank_mod_eight_ne_four (hL : IsEven L) (hU : IsUnimodular L) :
     finrank ℝ E % 8 ≠ 4 := by
   intro h8
@@ -106,7 +116,7 @@ private theorem finrank_mod_eight_ne_four (hL : IsEven L) (hU : IsUnimodular L) 
     (by linear_combination (-1 / 2 : ℂ) * hi)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The rank of an even unimodular lattice is divisible by `8`.** -/
+/-- *The rank of an even unimodular lattice is divisible by $`8`.* -/
 theorem eight_dvd_finrank (hL : IsEven L) (hU : IsUnimodular L) : 8 ∣ finrank ℝ E := by
   by_cases hE : FiniteDimensional ℝ E
   swap
@@ -122,8 +132,8 @@ theorem eight_dvd_finrank (hL : IsEven L) (hU : IsUnimodular L) : 8 ∣ finrank 
   rw [(WithLp.linearEquiv 2 ℝ _).finrank_eq, finrank_prod] at h₄
   omega
 
-/-- **The inversion law of an even unimodular lattice**: if `L` is even unimodular and
-`dim E = 2k`, then `Θ_L ∣[k] S = Θ_L`. -/
+/-- *The inversion law of an even unimodular lattice*: if {lean}`L` is even unimodular and
+$`\dim E = 2k`, then $`\Theta_L \mid[k] S = \Theta_L`. -/
 theorem thetaSeries_slash_S (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k) :
     thetaSeries L ∣[(k : ℤ)] S = thetaSeries L := by
   obtain ⟨m, rfl⟩ : 4 ∣ k := by have := hL.eight_dvd_finrank hU; omega
@@ -132,9 +142,10 @@ theorem thetaSeries_slash_S (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank 
 
 end IsEven
 
-/-- **The theta series of an even unimodular lattice is a level-one modular form**: if `L` is
-even unimodular and `dim E = 2k`, then `Θ_L` is a modular form of weight `k` for `SL(2, ℤ)`. Its
-coercion is `thetaSeries L` (`ZLattice.coe_thetaForm`). -/
+/-- *The theta series of an even unimodular lattice is a level-one modular form*: if {lean}`L` is
+even unimodular and $`\dim E = 2k`, then $`\Theta_L` is a modular form of weight {lean}`k` for
+$`\operatorname{SL}(2, \mathbb{Z})`. Its coercion is {lean}`thetaSeries L`
+({forward}`ZLattice.coe_thetaForm`). -/
 noncomputable def thetaForm (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k) :
     ModularForm 𝒮ℒ k where
   toFun := thetaSeries L
@@ -146,15 +157,15 @@ noncomputable def thetaForm (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank 
     rw [slash_action_generators_SL2Z (hL.thetaSeries_slash_S hU hk) (hL.thetaSeries_slash_T _)]
     exact isBoundedAtImInfty_thetaSeries L
 
-/-- The coercion of `ZLattice.thetaForm` to a function is the theta series. -/
+/-- The coercion of {name}`ZLattice.thetaForm` to a function is the theta series. -/
 @[simp]
 theorem coe_thetaForm (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k) :
     ⇑(thetaForm hL hU hk) = thetaSeries L :=
   (rfl)
 
-/-- The `q`-expansion coefficients of the theta form are representation numbers: the `m`-th
-coefficient in `q = exp (2 π i τ)` is the number `r_L(2m)` of vectors of `L` of squared
-norm `2m`. -/
+/-- The $`q`-expansion coefficients of the theta form are representation numbers: the {lean}`m`-th
+coefficient in $`q = \exp(2 \pi i \tau)` is the number $`r_L(2m)` of vectors of {lean}`L` of squared
+norm $`2m`. -/
 theorem qExpansion_thetaForm_coeff (hL : IsEven L) (hU : IsUnimodular L)
     (hk : finrank ℝ E = 2 * k) (m : ℕ) :
     (qExpansion 1 (thetaForm hL hU hk)).coeff m = representationNumber L (2 * m) := by
@@ -166,7 +177,8 @@ theorem thetaForm_ne_zero (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank �
     thetaForm hL hU hk ≠ 0 :=
   ne_zero_of_coe_eq_thetaSeries L (coe_thetaForm hL hU hk)
 
-/-- The theta series of an even unimodular lattice is not a cusp form: its value at `∞` is `1`. -/
+/-- The theta series of an even unimodular lattice is not a cusp form: its value at $`\infty` is
+$`1`. -/
 @[simp]
 theorem not_isCuspForm_thetaForm (hL : IsEven L) (hU : IsUnimodular L)
     (hk : finrank ℝ E = 2 * k) : ¬ ModularForm.IsCuspForm (thetaForm hL hU hk) :=
@@ -176,8 +188,8 @@ section Functoriality
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The theta form is invariant under linear isometries: pulling `L` back along a linear
-isometry equivalence `e : F ≃ₗᵢ[ℝ] E` does not change it. -/
+/-- The theta form is invariant under linear isometries: pulling {lean}`L` back along a linear
+isometry equivalence {lean}`e : F ≃ₗᵢ[ℝ] E` does not change it. -/
 theorem thetaForm_comap (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k)
     (e : F ≃ₗᵢ[ℝ] E) (hL' : IsEven (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap))
     (hU' : IsUnimodular (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap))
@@ -188,7 +200,8 @@ theorem thetaForm_comap (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ 
 variable {M : Submodule ℤ F} [DiscreteTopology M] [IsZLattice ℝ M] {k' : ℕ}
 
 /-- The theta form of an orthogonal direct sum of even unimodular lattices is the product of the
-theta forms of the summands, `Θ_{L ⊕ M} = Θ_L Θ_M`, as modular forms of weight `k + k'`. -/
+theta forms of the summands, $`\Theta_{L \oplus M} = \Theta_L \Theta_M`, as modular forms of weight
+$`k + k'`. -/
 theorem thetaForm_orthSum (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k)
     (hM : IsEven M) (hUM : IsUnimodular M) (hk' : finrank ℝ F = 2 * k') :
     thetaForm (isEven_orthSum_iff.mpr ⟨hL, hM⟩) (isUnimodular_orthSum_iff.mpr ⟨hU, hUM⟩)
@@ -198,10 +211,10 @@ theorem thetaForm_orthSum (hL : IsEven L) (hU : IsUnimodular L) (hk : finrank �
 
 end Functoriality
 
-/-- **The theta series of an even unimodular lattice is a rational polynomial in `E₄` and `Δ`.**
-If `L` is even unimodular and `dim E = 2k`, then
-`Θ_L = ∑_{4 a + 12 b = k} c (a, b) • E₄ ^ a * Δ ^ b` for a unique finitely supported family of
-rational coefficients `c (a, b)`. -/
+/-- *The theta series of an even unimodular lattice is a rational polynomial in {name}`E₄` and
+$`\Delta`.* If {lean}`L` is even unimodular and $`\dim E = 2k`, then
+$`\Theta_L = \sum_{4a + 12b = k} c(a, b) \cdot E_4^a \cdot \Delta^b` for a unique finitely supported
+family of rational coefficients $`c(a, b)`. -/
 theorem IsEven.existsUnique_finsupp_thetaSeries_eq_E₄_discriminant (hL : IsEven L)
     (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k) :
     ∃! c : ℕ × ℕ →₀ ℚ, (∀ ab ∈ c.support, 4 * ab.1 + 12 * ab.2 = k) ∧

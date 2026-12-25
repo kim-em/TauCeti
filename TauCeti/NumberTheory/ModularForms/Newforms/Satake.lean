@@ -11,66 +11,71 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Satake parameters and Satake angles of a newform
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ`, with `χ` extended by zero to
-the integers not coprime to `N` (`HeckeRing.GL2.Newform.dirichletLift`). Its Euler factor at a
-prime `p` is `1 - a_p p^{-s} + χ(p) p^{k-1-2s}`. The **Satake parameters** of `f` at `p` are the
-two roots `α_p`, `β_p`, counted with multiplicity, of `X² - a_p X + χ(p) p^{k-1}`; equivalently
-they are characterised by
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi`, with $`\chi` extended by
+zero to the integers not coprime to $`N` ({name}`HeckeRing.GL2.Newform.dirichletLift`). Its Euler
+factor at a prime $`p` is $`1 - a_p p^{-s} + \chi(p) p^{k-1-2s}`. The *Satake parameters* of $`f` at
+$`p` are the two roots $`\alpha_p`, $`\beta_p`, counted with multiplicity, of
+$`X^2 - a_p X + \chi(p) p^{k-1}`; equivalently they are characterised by
 
-`α_p + β_p = a_p`   and   `α_p β_p = χ(p) p^{k-1}`,
+$`\alpha_p + \beta_p = a_p`   and   $`\alpha_p \beta_p = \chi(p) p^{k-1}`,
 
-and they factor the Euler factor as `(1 - α_p p^{-s}) (1 - β_p p^{-s})`. They form an unordered
-pair, recorded as a multiset of cardinality two, and are defined at every `p` with no
-hypotheses: at a prime dividing the level they are `a_p` and `0`, the Euler factor being linear
+and they factor the Euler factor as $`(1 - \alpha_p p^{-s}) (1 - \beta_p p^{-s})`. They form an
+unordered pair, recorded as a multiset of cardinality two, and are defined at every $`p` with no
+hypotheses: at a prime dividing the level they are $`a_p` and $`0`, the Euler factor being linear
 there, and at a prime not dividing it both are nonzero.
 
-A single **Satake angle** is canonical only when the normalized coefficient is real. At a prime
-`p` with `χ(p) = 1` — for instance any prime not dividing the level when the nebentypus is
-trivial — the coefficient `a_p` is real, because the Petersson adjoint of `T_p` is
-`χ(p)⁻¹ T_p` (`HeckeRing.GL2.Newform.qExpansion_coeff_eq_dirichletLift_mul_conj`). More generally,
-the angle API takes the reality of `a_p` as an explicit hypothesis. Under the Ramanujan–Deligne
-bound `|a_p| ≤ 2 p^{(k-1)/2}`, also explicit since it is not proved here, there is then a unique
-`θ_p ∈ [0, π]` with `a_p = 2 p^{(k-1)/2} cos θ_p`. When moreover `χ(p) = 1`, the Satake parameters
-are `p^{(k-1)/2} e^{± i θ_p}`. The angle equals
-`arccos (Re a_p / (2 p^{(k-1)/2}))`.
+A single *Satake angle* is canonical only when the normalized coefficient is real. At a prime $`p`
+with $`\chi(p) = 1` — for instance any prime not dividing the level when the nebentypus is trivial —
+the coefficient $`a_p` is real, because the Petersson adjoint of $`T_p` is $`\chi(p)^{-1} T_p`
+({name}`HeckeRing.GL2.Newform.qExpansion_coeff_eq_dirichletLift_mul_conj`). More generally, the
+angle API takes the reality of $`a_p` as an explicit hypothesis. Under the Ramanujan–Deligne bound
+$`|a_p| \le 2 p^{(k-1)/2}`, also explicit since it is not proved here, there is then a unique
+$`\theta_p \in [0, \pi]` with $`a_p = 2 p^{(k-1)/2} \cos \theta_p`. When moreover $`\chi(p) = 1`,
+the Satake parameters are $`p^{(k-1)/2} e^{\pm i \theta_p}`. The angle equals
+$`\operatorname{arccos}(\operatorname{Re} a_p / (2 p^{(k-1)/2}))`.
 
-The parameters are taken in the arithmetic normalisation of the coefficients `a_p`, rather than
-in the unitary normalisation `a_p / p^{(k-1)/2}`: at a prime with `χ(p) = 1` (so not dividing the
-level) and under the Ramanujan–Deligne bound, both have absolute value `p^{(k-1)/2}`
-(`HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle`).
+The parameters are taken in the arithmetic normalisation of the coefficients $`a_p`, rather than in
+the unitary normalisation $`a_p / p^{(k-1)/2}`: at a prime with $`\chi(p) = 1` (so not dividing the
+level) and under the Ramanujan–Deligne bound, both have absolute value $`p^{(k-1)/2}`
+({forward}`HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle`).
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.satakeParameters`: the Satake parameters of a newform at `p`.
-* `HeckeRing.GL2.Newform.satakeAngle`: the Satake angle of a newform at a prime `p` where `a_p`
-  is real, under the Ramanujan–Deligne bound.
+* {forward}`HeckeRing.GL2.Newform.satakeParameters`: the Satake parameters of a newform at $`p`.
+* {forward}`HeckeRing.GL2.Newform.satakeAngle`: the Satake angle of a newform at a prime $`p` where
+  $`a_p` is real, under the Ramanujan–Deligne bound.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.satakeParameters_eq_pair_iff`: `{α, β}` are the Satake parameters at
-  `p` exactly when `α + β = a_p` and `α β = χ(p) p^{k-1}`.
-* `HeckeRing.GL2.Newform.mem_satakeParameters_iff`: the Satake parameters are the roots of
-  `X² - a_p X + χ(p) p^{k-1}`.
-* `HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters`: they factor the Euler factor
-  at `p`, and `HeckeRing.GL2.Newform.LSeries_eulerProduct_hasProd_satakeParameters` writes the
-  Euler product of `L(s, f)` through them. At a prime dividing the level the Euler factor is
-  `1 - a_p x` (`HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters_of_not_coprime`).
-* `HeckeRing.GL2.Newform.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle`: when `a_p` is real
-  and satisfies the Ramanujan–Deligne bound, `a_p = 2 p^{(k-1)/2} cos θ_p`, and
-  `HeckeRing.GL2.Newform.satakeAngle_eq_of_qExpansion_coeff_eq` says that `θ_p` is the only
-  angle in `[0, π]` with this property; `HeckeRing.GL2.Newform.satakeAngle_eq_arccos` computes
-  it as `arccos (Re a_p / (2 p^{(k-1)/2}))`.
-* `HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle`: when moreover `χ(p) = 1`, the
-  Satake parameters are `p^{(k-1)/2} e^{± i θ_p}`.
+* {forward}`HeckeRing.GL2.Newform.satakeParameters_eq_pair_iff`: $`\{\alpha, \beta\}` are the Satake
+  parameters at $`p` exactly when $`\alpha + \beta = a_p` and $`\alpha \beta = \chi(p) p^{k-1}`.
+* {forward}`HeckeRing.GL2.Newform.mem_satakeParameters_iff`: the Satake parameters are the roots of
+  $`X^2 - a_p X + \chi(p) p^{k-1}`.
+* {forward}`HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters`: they factor the Euler
+  factor at $`p`, and {forward}`HeckeRing.GL2.Newform.LSeries_eulerProduct_hasProd_satakeParameters`
+  writes the Euler product of $`L(s, f)` through them. At a prime dividing the level the Euler
+  factor is $`1 - a_p x`
+  ({forward}`HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters_of_not_coprime`).
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle`: when $`a_p`
+  is real and satisfies the Ramanujan–Deligne bound, $`a_p = 2 p^{(k-1)/2} \cos \theta_p`, and
+  {forward}`HeckeRing.GL2.Newform.satakeAngle_eq_of_qExpansion_coeff_eq` says that $`\theta_p` is
+  the only angle in $`[0, \pi]` with this property;
+  {forward}`HeckeRing.GL2.Newform.satakeAngle_eq_arccos` computes it as
+  $`\operatorname{arccos}(\operatorname{Re} a_p / (2 p^{(k-1)/2}))`.
+* {forward}`HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle`: when moreover
+  $`\chi(p) = 1`, the Satake parameters are $`p^{(k-1)/2} e^{\pm i \theta_p}`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.9.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.9.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1.
 -/
 
 public section
@@ -83,28 +88,30 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The **Satake parameters** of a newform `f` at a prime `p`: the roots, counted with
-multiplicity, of `X² - a_p X + χ(p) p^{k-1}`, where `a_p` is the `p`-th Fourier coefficient of `f`
-and the nebentypus `χ` is extended by zero to the integers not coprime to the level. This is a
-multiset of cardinality two (`card_satakeParameters`). The definition is stated for every natural
-number `p`, but carries arithmetic meaning only for primes. -/
+/-- The *Satake parameters* of a newform {lean}`f` at a prime {lean}`p`: the roots, counted with
+multiplicity, of $`X^2 - a_p X + \chi(p) p^{k-1}`, where $`a_p` is the {lean}`p`-th Fourier
+coefficient of {lean}`f` and the nebentypus $`\chi` is extended by zero to the integers not coprime
+to the level. This is a multiset of cardinality two ({forward}`card_satakeParameters`). The
+definition is stated for every natural number {lean}`p`, but carries arithmetic meaning only for
+primes. -/
 def satakeParameters (f : Newform N k) (p : ℕ) : Multiset ℂ :=
   (X ^ 2 - C ((qExpansion 1 f.toCuspForm).coeff p) * X +
     C (f.dirichletLift p * (p : ℂ) ^ (k - 1))).roots
 
-/-- The definition of the Satake parameters as the roots of `X² - a_p X + χ(p) p^{k-1}`. -/
+/-- The definition of the Satake parameters as the roots of $`X^2 - a_p X + \chi(p) p^{k-1}`. -/
 theorem satakeParameters_def (f : Newform N k) (p : ℕ) :
     f.satakeParameters p = (X ^ 2 - C ((qExpansion 1 f.toCuspForm).coeff p) * X +
       C (f.dirichletLift p * (p : ℂ) ^ (k - 1))).roots := (rfl)
 
-/-- The monic quadratic `X² - a X + c` in the shape `C a * X ^ 2 + C b * X + C c` of Mathlib's
-quadratic Vieta formulas. -/
+/-- The monic quadratic $`X^2 - a X + c` in the shape $`C(a) \cdot X^2 + C(b) \cdot X + C(c)` of
+Mathlib's quadratic Vieta formulas. -/
 private theorem X_sq_sub_C_mul_X_add_C (a c : ℂ) :
     X ^ 2 - C a * X + C c = C 1 * X ^ 2 + C (-a) * X + C c := by
   simp [sub_eq_add_neg]
 
-/-- **The Satake parameters are characterised by their sum and product**: `{α, β}` are the
-Satake parameters of `f` at `p` exactly when `α + β = a_p` and `α β = χ(p) p^{k-1}`. -/
+/-- *The Satake parameters are characterised by their sum and product*: $`\{\alpha, \beta\}` are the
+Satake parameters of {lean}`f` at {lean}`p` exactly when $`\alpha + \beta = a_p` and
+$`\alpha \beta = \chi(p) p^{k-1}`. -/
 theorem satakeParameters_eq_pair_iff (f : Newform N k) (p : ℕ) {α β : ℂ} :
     f.satakeParameters p = {α, β} ↔
       α + β = (qExpansion 1 f.toCuspForm).coeff p ∧
@@ -113,21 +120,21 @@ theorem satakeParameters_eq_pair_iff (f : Newform N k) (p : ℕ) {α β : ℂ} :
     roots_quadratic_eq_pair_iff_of_ne_zero one_ne_zero]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> exact ⟨by linear_combination h₁, by linear_combination -h₂⟩
 
-/-- The Satake parameters at `p` form an unordered pair. -/
+/-- The Satake parameters at {lean}`p` form an unordered pair. -/
 theorem exists_satakeParameters_eq_pair (f : Newform N k) (p : ℕ) :
     ∃ α β : ℂ, f.satakeParameters p = {α, β} := by
   apply Multiset.card_eq_two.mp
   rw [satakeParameters_def, IsAlgClosed.card_roots_eq_natDegree, X_sq_sub_C_mul_X_add_C,
     natDegree_quadratic one_ne_zero]
 
-/-- There are two Satake parameters at `p`, counted with multiplicity. -/
+/-- There are two Satake parameters at {lean}`p`, counted with multiplicity. -/
 @[simp]
 theorem card_satakeParameters (f : Newform N k) (p : ℕ) :
     Multiset.card (f.satakeParameters p) = 2 := by
   obtain ⟨α, β, h⟩ := f.exists_satakeParameters_eq_pair p
   rw [h, Multiset.card_pair]
 
-/-- The Satake parameters at `p` are the roots of `X² - a_p X + χ(p) p^{k-1}`. -/
+/-- The Satake parameters at {lean}`p` are the roots of $`X^2 - a_p X + \chi(p) p^{k-1}`. -/
 @[simp]
 theorem mem_satakeParameters_iff (f : Newform N k) (p : ℕ) (z : ℂ) :
     z ∈ f.satakeParameters p ↔
@@ -141,7 +148,7 @@ theorem mem_satakeParameters_iff (f : Newform N k) (p : ℕ) (z : ℂ) :
   · refine fun h ↦ ⟨fun h0 ↦ by simpa using congrArg (AddMonoidAlgebra.coeff · 2) h0,
       by linear_combination h⟩
 
-/-- The Satake parameters at `p` sum to the Fourier coefficient `a_p`. -/
+/-- The Satake parameters at {lean}`p` sum to the Fourier coefficient $`a_p`. -/
 @[simp]
 theorem sum_satakeParameters (f : Newform N k) (p : ℕ) :
     (f.satakeParameters p).sum = (qExpansion 1 f.toCuspForm).coeff p := by
@@ -149,7 +156,7 @@ theorem sum_satakeParameters (f : Newform N k) (p : ℕ) :
   rw [h, Multiset.insert_eq_cons, Multiset.sum_cons, Multiset.sum_singleton,
     ((f.satakeParameters_eq_pair_iff p).mp h).1]
 
-/-- The product of the Satake parameters at `p` is `χ(p) p^{k-1}`. -/
+/-- The product of the Satake parameters at {lean}`p` is $`\chi(p) p^{k-1}`. -/
 @[simp]
 theorem prod_satakeParameters (f : Newform N k) (p : ℕ) :
     (f.satakeParameters p).prod = f.dirichletLift p * (p : ℂ) ^ (k - 1) := by
@@ -157,8 +164,8 @@ theorem prod_satakeParameters (f : Newform N k) (p : ℕ) :
   rw [h, Multiset.insert_eq_cons, Multiset.prod_cons, Multiset.prod_singleton,
     ((f.satakeParameters_eq_pair_iff p).mp h).2]
 
-/-- **The Satake parameters factor the Euler factor**:
-`(1 - α_p x) (1 - β_p x) = 1 - a_p x + χ(p) p^{k-1} x²`. -/
+/-- *The Satake parameters factor the Euler factor*:
+$`(1 - \alpha_p x) (1 - \beta_p x) = 1 - a_p x + \chi(p) p^{k-1} x^2`. -/
 theorem prod_map_one_sub_mul_satakeParameters (f : Newform N k) (p : ℕ) (x : ℂ) :
     ((f.satakeParameters p).map fun α ↦ 1 - α * x).prod =
       1 - (qExpansion 1 f.toCuspForm).coeff p * x +
@@ -170,14 +177,14 @@ theorem prod_map_one_sub_mul_satakeParameters (f : Newform N k) (p : ℕ) (x : �
   ring
 
 /-- At a prime dividing the level, where the extended nebentypus vanishes, the Satake parameters
-are `a_p` and `0`. -/
+are $`a_p` and $`0`. -/
 theorem satakeParameters_of_not_coprime (f : Newform N k) {p : ℕ} (hpN : ¬ p.Coprime N) :
     f.satakeParameters p = {(qExpansion 1 f.toCuspForm).coeff p, 0} := by
   rw [satakeParameters_eq_pair_iff, f.dirichletLift_apply_eq_zero p hpN]
   simp
 
 /-- At a prime dividing the level, where the extended nebentypus vanishes, the Euler factor
-`(1 - α_p x) (1 - β_p x)` is `1 - a_p x`. -/
+$`(1 - \alpha_p x) (1 - \beta_p x)` is $`1 - a_p x`. -/
 theorem prod_map_one_sub_mul_satakeParameters_of_not_coprime (f : Newform N k) {p : ℕ}
     (hpN : ¬ p.Coprime N) (x : ℂ) :
     ((f.satakeParameters p).map fun α ↦ 1 - α * x).prod =
@@ -185,7 +192,7 @@ theorem prod_map_one_sub_mul_satakeParameters_of_not_coprime (f : Newform N k) {
   rw [f.prod_map_one_sub_mul_satakeParameters, f.dirichletLift_apply_eq_zero p hpN]
   ring
 
-/-- At a nonzero `p` coprime to the level, the Satake parameters are nonzero. -/
+/-- At a nonzero {lean}`p` coprime to the level, the Satake parameters are nonzero. -/
 theorem zero_notMem_satakeParameters (f : Newform N k) {p : ℕ} (hp : p ≠ 0)
     (hpN : p.Coprime N) : 0 ∉ f.satakeParameters p := by
   intro h0
@@ -196,8 +203,8 @@ theorem zero_notMem_satakeParameters (f : Newform N k) {p : ℕ} (hp : p ≠ 0)
   rw [prod_satakeParameters] at hprod
   exact mul_ne_zero hχ (zpow_ne_zero _ (Nat.cast_ne_zero.mpr hp)) hprod
 
-/-- **The Euler product through the Satake parameters**: for `Re s > (k+1)/2`,
-`L(s, f) = ∏_p ((1 - α_p p^{-s}) (1 - β_p p^{-s}))⁻¹`. -/
+/-- *The Euler product through the Satake parameters*: for $`\operatorname{Re} s > (k+1)/2`,
+$`L(s, f) = \prod_p ((1 - \alpha_p p^{-s}) (1 - \beta_p p^{-s}))^{-1}`. -/
 theorem LSeries_eulerProduct_hasProd_satakeParameters (f : Newform N k) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
     HasProd (fun p : Nat.Primes ↦
@@ -209,7 +216,7 @@ theorem LSeries_eulerProduct_hasProd_satakeParameters (f : Newform N k) {s : ℂ
 
 /-! ### The Satake angle -/
 
-/-- At a prime with `χ(p) = 1`, the `p`-th coefficient of a newform is real. -/
+/-- At a prime with $`\chi(p) = 1`, the {lean}`p`-th coefficient of a newform is real. -/
 theorem conj_qExpansion_coeff_eq_self_of_dirichletLift_eq_one (f : Newform N k) {p : ℕ}
     (hp : p.Prime) (hχ : f.dirichletLift p = 1) :
     conj ((qExpansion 1 f.toCuspForm).coeff p) = (qExpansion 1 f.toCuspForm).coeff p := by
@@ -219,7 +226,7 @@ theorem conj_qExpansion_coeff_eq_self_of_dirichletLift_eq_one (f : Newform N k) 
     exact zero_ne_one hχ
   simpa [hχ] using (f.qExpansion_coeff_eq_dirichletLift_mul_conj hp hpN).symm
 
-/-- `(p^{(k-1)/2})² = p^{k-1}`. -/
+/-- $`(p^{(k-1)/2})^2 = p^{k-1}`. -/
 private theorem sq_ofReal_rpow (p : ℕ) (k : ℤ) :
     (((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) : ℂ) ^ 2 = (p : ℂ) ^ (k - 1) := by
   have hk : ((k : ℝ) - 1) / 2 * ((2 : ℕ) : ℝ) = ((k - 1 : ℤ) : ℝ) := by
@@ -228,9 +235,9 @@ private theorem sq_ofReal_rpow (p : ℕ) (k : ℤ) :
   rw [← Complex.ofReal_pow, ← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg p), hk,
     Real.rpow_intCast, Complex.ofReal_zpow, Complex.ofReal_natCast]
 
-/-- When `a_p` is real and satisfies the Ramanujan–Deligne bound
-`|a_p| ≤ 2 p^{(k-1)/2}`, it is `2 p^{(k-1)/2} cos θ` for
-`θ = arccos (Re a_p / (2 p^{(k-1)/2}))`. -/
+/-- When $`a_p` is real and satisfies the Ramanujan–Deligne bound
+$`|a_p| \le 2 p^{(k-1)/2}`, it is $`2 p^{(k-1)/2} \cos \theta` for
+$`\theta = \operatorname{arccos}(\operatorname{Re} a_p / (2 p^{(k-1)/2}))`. -/
 private theorem qExpansion_coeff_eq_two_mul_rpow_mul_cos_arccos (f : Newform N k) {p : ℕ}
     (hp : p.Prime)
     (hreal : conj ((qExpansion 1 f.toCuspForm).coeff p) =
@@ -250,8 +257,8 @@ private theorem qExpansion_coeff_eq_two_mul_rpow_mul_cos_arccos (f : Newform N k
   rw [Real.cos_arccos ((le_div_iff₀ hr).mpr (by linarith [neg_abs_le a.re]))
     ((div_le_one hr).mpr (le_of_abs_le habs)), mul_div_cancel₀ _ hr.ne', hreal']
 
-/-- When `a_p` is real and satisfies the Ramanujan–Deligne bound `|a_p| ≤ 2 p^{(k-1)/2}`,
-there is an angle `θ ∈ [0, π]` with `a_p = 2 p^{(k-1)/2} cos θ`. -/
+/-- When $`a_p` is real and satisfies the Ramanujan–Deligne bound $`|a_p| \le 2 p^{(k-1)/2}`,
+there is an angle $`\theta \in [0, \pi]` with $`a_p = 2 p^{(k-1)/2} \cos \theta`. -/
 theorem exists_qExpansion_coeff_eq_two_mul_rpow_mul_cos (f : Newform N k) {p : ℕ}
     (hp : p.Prime)
     (hreal : conj ((qExpansion 1 f.toCuspForm).coeff p) =
@@ -262,11 +269,13 @@ theorem exists_qExpansion_coeff_eq_two_mul_rpow_mul_cos (f : Newform N k) {p : �
   ⟨_, ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩,
     f.qExpansion_coeff_eq_two_mul_rpow_mul_cos_arccos hp hreal hR⟩
 
-/-- The **Satake angle** of a newform `f` at a prime `p` where `a_p` is real, under the
-Ramanujan–Deligne bound `|a_p| ≤ 2 p^{(k-1)/2}`: the unique `θ_p ∈ [0, π]` with
-`a_p = 2 p^{(k-1)/2} cos θ_p` (`qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle`,
-`satakeAngle_eq_of_qExpansion_coeff_eq`). It is `arccos (Re a_p / (2 p^{(k-1)/2}))`
-(`satakeAngle_eq_arccos`). -/
+/-- The *Satake angle* of a newform {lean}`f` at a prime {lean}`p` where $`a_p` is real, under the
+Ramanujan–Deligne bound $`|a_p| \le 2 p^{(k-1)/2}`: the unique $`\theta_p \in [0, \pi]` with
+$`a_p = 2 p^{(k-1)/2} \cos \theta_p`
+({forward}`qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle`,
+{forward}`satakeAngle_eq_of_qExpansion_coeff_eq`). It is
+$`\operatorname{arccos}(\operatorname{Re} a_p / (2 p^{(k-1)/2}))`
+({forward}`satakeAngle_eq_arccos`). -/
 def satakeAngle (f : Newform N k) {p : ℕ} (_hp : p.Prime)
     (_hreal : conj ((qExpansion 1 f.toCuspForm).coeff p) =
       (qExpansion 1 f.toCuspForm).coeff p)
@@ -283,12 +292,12 @@ variable (f : Newform N k) {p : ℕ} (hp : p.Prime)
 theorem satakeAngle_nonneg : 0 ≤ f.satakeAngle hp hreal hR :=
   Real.arccos_nonneg _
 
-/-- The Satake angle is at most `π`. -/
+/-- The Satake angle is at most $`\pi`. -/
 theorem satakeAngle_le_pi : f.satakeAngle hp hreal hR ≤ Real.pi :=
   Real.arccos_le_pi _
 
-/-- **The Satake angle for a real coefficient**: under the Ramanujan–Deligne bound
-`|a_p| ≤ 2 p^{(k-1)/2}`, the coefficient is `a_p = 2 p^{(k-1)/2} cos θ_p`. -/
+/-- *The Satake angle for a real coefficient*: under the Ramanujan–Deligne bound
+$`|a_p| \le 2 p^{(k-1)/2}`, the coefficient is $`a_p = 2 p^{(k-1)/2} \cos \theta_p`. -/
 theorem qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle :
     (qExpansion 1 f.toCuspForm).coeff p =
       ((2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2) * Real.cos (f.satakeAngle hp hreal hR) : ℝ) :
@@ -296,7 +305,7 @@ theorem qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle :
   simpa [satakeAngle] using
     f.qExpansion_coeff_eq_two_mul_rpow_mul_cos_arccos hp hreal hR
 
-/-- **The Satake angle is the only angle in `[0, π]` with `a_p = 2 p^{(k-1)/2} cos θ`.** -/
+/-- *The Satake angle is the only angle in $`[0, \pi]` with $`a_p = 2 p^{(k-1)/2} \cos \theta`.* -/
 theorem satakeAngle_eq_of_qExpansion_coeff_eq {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi)
     (h : (qExpansion 1 f.toCuspForm).coeff p =
       ((2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2) * Real.cos θ : ℝ) : ℂ)) :
@@ -308,16 +317,16 @@ theorem satakeAngle_eq_of_qExpansion_coeff_eq {θ : ℝ} (hθ₀ : 0 ≤ θ) (h�
   exact Real.injOn_cos ⟨f.satakeAngle_nonneg hp hreal hR, f.satakeAngle_le_pi hp hreal hR⟩
     ⟨hθ₀, hθπ⟩ hcos
 
-/-- The Satake angle is `arccos (Re a_p / (2 p^{(k-1)/2}))`. -/
+/-- The Satake angle is $`\operatorname{arccos}(\operatorname{Re} a_p / (2 p^{(k-1)/2}))`. -/
 @[simp]
 theorem satakeAngle_eq_arccos :
     f.satakeAngle hp hreal hR = Real.arccos (((qExpansion 1 f.toCuspForm).coeff p).re /
       (2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2))) := by
   rw [satakeAngle]
 
-/-- **The Satake parameters at a prime with `χ(p) = 1`**: under the Ramanujan–Deligne bound they
-are the complex conjugates `p^{(k-1)/2} e^{± i θ_p}`. Here `a_p` is real by
-`conj_qExpansion_coeff_eq_self_of_dirichletLift_eq_one`. -/
+/-- *The Satake parameters at a prime with $`\chi(p) = 1`*: under the Ramanujan–Deligne bound they
+are the complex conjugates $`p^{(k-1)/2} e^{\pm i \theta_p}`. Here $`a_p` is real by
+{name}`conj_qExpansion_coeff_eq_self_of_dirichletLift_eq_one`. -/
 theorem satakeParameters_eq_exp_satakeAngle (hχ : f.dirichletLift p = 1) :
     f.satakeParameters p =
       {((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) * Complex.exp (f.satakeAngle hp

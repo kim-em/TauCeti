@@ -8,20 +8,25 @@ module
 public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 import Mathlib.RingTheory.Ideal.Over
 
+set_option doc.verso true
+
 /-!
 # Unit coefficients on a Weil lattice
 
-A finite Weil idele has component `x⁻¹` above primes containing the trace-one generator
-`β`, and `1` at the other primes. Both `1` and `ζ (1 - β)^j / x` lie in the lattice when
-`x` divides `(β (1 - β))^j` and `ζ` is an integer unit. Over a single prime of the base,
-one of these two elements generates the lattice locally at every prime in the fiber.
-For the cyclotomic power basis, `x` is the cyclotomic derivative at `ζ`, so the second
-vector is the last trace-dual vector multiplied by `ζ (1 - β)^j`.
+A finite Weil idele has component $`x^{-1}` above primes containing the trace-one generator
+$`\beta`, and $`1` at the other primes. Both $`1` and $`\zeta (1 - \beta)^j / x` lie in the lattice
+when $`x` divides $`(\beta (1 - \beta))^j` and $`\zeta` is an integer unit. Over a single prime of
+the base, one of these two elements generates the lattice locally at every prime in the fiber. For
+the cyclotomic power basis, $`x` is the cyclotomic derivative at $`\zeta`, so the second vector is
+the last trace-dual vector multiplied by $`\zeta (1 - \beta)^j`.
 
-The choice of these two test vectors is that of `New.Parameters.exists_hasUnitLinearForm`
-in `grh/src/New/Derivatives/Vacuum/ShortVectors.lean` of [lsernau/grh-lean][short-proof].
+The choice of these two test vectors is that of the source's existence lemma for unit linear forms
+in [grh/src/New/Derivatives/Vacuum/ShortVectors.lean][ShortVectors] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[ShortVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean
 -/
 
 public section
@@ -34,9 +39,9 @@ namespace TauCeti
 open scoped algebraMap
 
 open Classical in
-/-- The trace-dual candidate belongs to the lattice of the finite Weil idele. At a prime
-containing `β`, division by the idele cancels the denominator. Elsewhere `β` is a local unit,
-so the divisibility by `x` still clears the denominator. -/
+/-- The trace-dual candidate belongs to the lattice of the finite Weil idele. At a prime containing
+{lean}`β`, division by the idele cancels the denominator. Elsewhere {lean}`β` is a local unit, so
+the divisibility by {lean}`x` still clears the denominator. -/
 theorem traceDualCandidate_div_mem_adicCompletionIntegers {E : Type*} [Field E] [NumberField E]
     {α : 𝔸ᶠ[E]} {β x : 𝓞 E} {j : ℕ}
     (hα : ∀ w : HeightOneSpectrum (𝓞 E), α w =
@@ -77,7 +82,7 @@ theorem traceDualCandidate_div_mem_adicCompletionIntegers {E : Type*} [Field E] 
 open Classical in
 /-- For a trace-one generator coming from the base, one of the two candidates is a unit
 relative to the Weil idele at every prime over the given base prime. The same candidate
-works throughout the fiber because the local test for `β` is membership in the contracted
+works throughout the fiber because the local test for {lean}`β` is membership in the contracted
 ideal. -/
 theorem exists_weil_idele_unit_coefficients {R E : Type*} [CommRing R] [Field E] [NumberField E]
     [Algebra R (𝓞 E)] {α : 𝔸ᶠ[E]ˣ} {β : R} {x : 𝓞 E}

@@ -17,95 +17,108 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Galois.Conjugate
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus
 import TauCeti.RingTheory.Etale.Reduced
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hecke algebra of a Galois-stable set of characters over a subfield of `ℂ`
+# The Hecke algebra of a Galois-stable set of characters over a subfield of $`\mathbb{C}`
 
-Let `F` be a subfield of `ℂ` and `s` a set of characters modulo `N`. The Hecke operators `Tₙ` at
-every positive index `n` act on the new parts `S_k(N, ψ)ⁿᵉʷ` of `S_k(N, ψ)` for `ψ ∈ s`, hence on
-their product. This file studies the algebra they generate over `F` inside the product of the
-complex endomorphism algebras of the `S_k(N, ψ)ⁿᵉʷ`; equivalently, the algebra generated over `F`
-by the `Tₙ` acting blockwise on `⨁_{ψ ∈ s} S_k(N, ψ)ⁿᵉʷ`. The two descents of the Hecke algebra
-are special cases: over `ℚ` for a whole Galois orbit of characters (`F = ⊥`), and over the
-character field `ℚ(χ)` for a single character (`F = ℚ(χ)`, `s = {χ}`), where evaluation at `χ`
-identifies the algebra with the one the `Tₙ` generate over `ℚ(χ)` inside the endomorphisms of
-`S_k(N, χ)ⁿᵉʷ`.
+Let $`F` be a subfield of $`\mathbb{C}` and $`s` a set of characters modulo $`N`. The Hecke
+operators $`T_n` at every positive index $`n` act on the new parts $`S_k(N, \psi)^{new}` of
+$`S_k(N, \psi)` for $`\psi \in s`, hence on their product. This file studies the algebra they
+generate over $`F` inside the product of the complex endomorphism algebras of the
+$`S_k(N, \psi)^{new}`; equivalently, the algebra generated over $`F` by the $`T_n` acting blockwise
+on $`\bigoplus_{\psi \in s} S_k(N, \psi)^{new}`. The two descents of the Hecke algebra are special
+cases: over $`\mathbb{Q}` for a whole Galois orbit of characters ($`F = \bot`), and over the
+character field $`\mathbb{Q}(\chi)` for a single character ($`F = \mathbb{Q}(\chi)`,
+$`s = \{\chi\}`), where evaluation at $`\chi` identifies the algebra with the one the $`T_n`
+generate over $`\mathbb{Q}(\chi)` inside the endomorphisms of $`S_k(N, \chi)^{new}`.
 
-Each newform `f` with nebentypus in `s` is a joint eigenvector in the component of its
-nebentypus, so it defines an `F`-algebra character of the algebra sending `Tₙ` to the Fourier
-coefficient `aₙ(f)`. Since the newforms of nebentypus `ψ` form a basis of `S_k(N, ψ)ⁿᵉʷ`, an
+Each newform $`f` with nebentypus in $`s` is a joint eigenvector in the component of its nebentypus,
+so it defines an $`F`-algebra character of the algebra sending $`T_n` to the Fourier coefficient
+$`a_n(f)`. Since the newforms of nebentypus $`\psi` form a basis of $`S_k(N, \psi)^{new}`, an
 element of the algebra is determined by its values at these characters, and distinct newforms give
-distinct characters. The character of `f` maps the algebra onto the field `F(aₙ(f) : n)`, which is
-finite over `F` since the coefficient field `K_f` is a number field. Hence the algebra is
-commutative and reduced, and it embeds into the product of these fields; so it is finite étale
-over `F`.
+distinct characters. The character of $`f` maps the algebra onto the field $`F(a_n(f) : n)`, which
+is finite over $`F` since the coefficient field $`K_f` is a number field. Hence the algebra is
+commutative and reduced, and it embeds into the product of these fields; so it is finite étale over
+$`F`.
 
-Every `F`-algebra character of the algebra is the character of a newform `f` followed by an
-`F`-embedding `σ` of `F(aₙ(f) : n)` into `ℂ`: the kernels of the newform characters have zero
-intersection, so the prime kernel of a character contains one of them. The embedding `σ` extends
-to an automorphism `τ` of `ℂ` fixing `F`, and the Galois conjugate of `f` by `τ` is a newform with
-nebentypus `τ ∘ χ_f` and Fourier coefficients `σ(aₙ(f))`
-(`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`). So when `s` contains `τ ∘ χ_f` for
-every such `τ` and every newform `f` with nebentypus in `s` (`TauCeti.IsNebentypusGaloisStable`),
-for instance when `s` is stable under the automorphisms of `ℂ` fixing `F`, or when `s = {χ}` and
-`F = ℚ(χ)`, the characters of the algebra, before or after `⊗_F ℂ`, are exactly the characters of
-the newforms with nebentypus in `s`, and base change to `ℂ` recovers the complex algebra generated
-by the `Tₙ`; for a single character, the complex Hecke algebra of `S_k(N, χ)ⁿᵉʷ`. Over `ℚ` a
-single character need not be stable: complex conjugation sends a newform of a nebentypus `χ` with
-`χ(u) = i` to one of nebentypus `χ⁻¹ ≠ χ`.
+Every $`F`-algebra character of the algebra is the character of a newform $`f` followed by an
+$`F`-embedding $`\sigma` of $`F(a_n(f) : n)` into $`\mathbb{C}`: the kernels of the newform
+characters have zero intersection, so the prime kernel of a character contains one of them. The
+embedding $`\sigma` extends to an automorphism $`\tau` of $`\mathbb{C}` fixing $`F`, and the Galois
+conjugate of $`f` by $`\tau` is a newform with nebentypus $`\tau \circ \chi_f` and Fourier
+coefficients $`\sigma(a_n(f))` ({name}`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`). So
+when $`s` contains $`\tau \circ \chi_f` for every such $`\tau` and every newform $`f` with
+nebentypus in $`s` ({forward}`TauCeti.IsNebentypusGaloisStable`), for instance when $`s` is stable
+under the automorphisms of $`\mathbb{C}` fixing $`F`, or when $`s = \{\chi\}` and
+$`F = \mathbb{Q}(\chi)`, the characters of the algebra, before or after $`\otimes_F \mathbb{C}`, are
+exactly the characters of the newforms with nebentypus in $`s`, and base change to $`\mathbb{C}`
+recovers the complex algebra generated by the $`T_n`; for a single character, the complex Hecke
+algebra of $`S_k(N, \chi)^{new}`. Over $`\mathbb{Q}` a single character need not be stable: complex
+conjugation sends a newform of a nebentypus $`\chi` with $`\chi(u) = i` to one of nebentypus
+$`\chi^{-1} \ne \chi`.
 
 ## Main definitions
 
-* `TauCeti.heckeTCuspNewPiEnd k s n`: the Hecke operator `Tₙ` on the new parts of the characters
-  in `s`.
-* `TauCeti.heckeTCuspNewPiAlgebra k s` and `TauCeti.heckeTCuspNewPiSubfieldAlgebra F k s`: the
-  algebras the `Tₙ` generate over `ℂ` and over `F`.
-* `TauCeti.heckeTCuspNewCharSubfieldAlgebra F k χ`: the algebra the `Tₙ` generate over `F` inside
-  the endomorphisms of `S_k(N, χ)ⁿᵉʷ`.
-* `TauCeti.IsNebentypusGaloisStable F k s`: `s` contains `τ ∘ χ_f` for every newform `f` with
-  nebentypus `χ_f ∈ s` and every automorphism `τ` of `ℂ` fixing `F`.
-* `TauCeti.heckeTCuspNewPiSubfieldCharacter F f`: the character of a newform `f` with nebentypus
-  in `s`, and `TauCeti.heckeTCuspNewPiSubfieldCoefficientCharacter F f` the same character valued
-  in `F(aₙ(f) : n)`.
-* `TauCeti.heckeTCuspNewPiSubfieldCharacterEquiv F k s hs` and
-  `TauCeti.heckeTCuspNewPiSubfieldCharacterEquivBaseChange F k s hs`: when `s` is stable in this
-  sense, the bijections between the newforms with nebentypus in `s` and the characters of the
-  algebra over `F`, before and after `⊗_F ℂ`.
-* `TauCeti.heckeTCuspNewPiSubfieldAlgebraBaseChangeEquiv F k s hs`: for such `s`, the isomorphism
-  from the base change of the algebra over `F` to `ℂ` onto the complex algebra.
-* `TauCeti.heckeTCuspNewPiAlgebraSingletonEquiv k χ` and
-  `TauCeti.heckeTCuspNewPiSubfieldAlgebraSingletonEquiv F k χ`: for `s = {χ}`, evaluation at `χ`
-  identifies the algebras over `ℂ` and over `F` with those of `S_k(N, χ)ⁿᵉʷ`.
-* `TauCeti.heckeTCuspNewCharSubfieldAlgebraBaseChangeEquiv F k χ hχ`: the base change isomorphism
-  for a single character, onto the complex Hecke algebra `TauCeti.heckeTCuspNewCharAlgebra k χ`.
+* {forward}`TauCeti.heckeTCuspNewPiEnd` applied to k, s and n: the Hecke operator $`T_n` on the new
+  parts of the characters in $`s`.
+* {forward}`TauCeti.heckeTCuspNewPiAlgebra` applied to k and s, and
+  {forward}`TauCeti.heckeTCuspNewPiSubfieldAlgebra` applied to F, k and s: the algebras the $`T_n`
+  generate over $`\mathbb{C}` and over $`F`.
+* {name}`TauCeti.heckeTCuspNewCharSubfieldAlgebra` applied to F, k and χ: the algebra the $`T_n`
+  generate over $`F` inside the endomorphisms of $`S_k(N, \chi)^{new}`.
+* {forward}`TauCeti.IsNebentypusGaloisStable` applied to F, k and s: $`s` contains
+  $`\tau \circ \chi_f` for every newform $`f` with nebentypus $`\chi_f \in s` and every automorphism
+  $`\tau` of $`\mathbb{C}` fixing $`F`.
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldCharacter` applied to F and f: the character of a newform
+  $`f` with nebentypus in $`s`, and {forward}`TauCeti.heckeTCuspNewPiSubfieldCoefficientCharacter`
+  applied to F and f the same character valued in $`F(a_n(f) : n)`.
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldCharacterEquiv` and
+  {forward}`TauCeti.heckeTCuspNewPiSubfieldCharacterEquivBaseChange`, applied to F, k, s and hs:
+  when $`s` is stable in this sense, the bijections between the newforms with nebentypus in $`s`
+  and the characters of the algebra over $`F`, before and after $`\otimes_F \mathbb{C}`.
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldAlgebraBaseChangeEquiv` applied to F, k, s and the
+  stability hypothesis hs: for such $`s`, the isomorphism from the base change of the algebra over
+  $`F` to $`\mathbb{C}` onto the complex algebra.
+* {forward}`TauCeti.heckeTCuspNewPiAlgebraSingletonEquiv` applied to k and χ, and
+  {forward}`TauCeti.heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` applied to F, k and χ: for
+  $`s = \{\chi\}`, evaluation at $`\chi` identifies the algebras over $`\mathbb{C}` and over $`F`
+  with those of $`S_k(N, \chi)^{new}`.
+* {forward}`TauCeti.heckeTCuspNewCharSubfieldAlgebraBaseChangeEquiv` applied to F, k, χ and hχ: the
+  base change isomorphism for a single character, onto the complex Hecke algebra
+  {name}`TauCeti.heckeTCuspNewCharAlgebra` applied to k and χ.
 
 ## Main results
 
-* `TauCeti.heckeTCuspNewPiSubfieldCharacter_injective`: distinct newforms give distinct
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldCharacter_injective`: distinct newforms give distinct
   characters.
-* `TauCeti.heckeTCuspNewPiSubfieldAlgebra_finite`,
-  `TauCeti.isSemisimpleRing_heckeTCuspNewPiSubfieldAlgebra`,
-  `TauCeti.heckeTCuspNewPiSubfieldAlgebra_etale`: the algebra over `F` is finite-dimensional,
-  semisimple and étale.
-* `TauCeti.range_heckeTCuspNewPiSubfieldCharacter`: the character of a newform `f` maps the
-  algebra onto `F(aₙ(f) : n)`.
-* `TauCeti.exists_algHom_comp_heckeTCuspNewPiSubfieldCoefficientCharacter_eq`: every
-  `F`-algebra character of the algebra is the character of a newform followed by an `F`-embedding
-  of `F(aₙ(f) : n)`.
-* `TauCeti.exists_heckeTCuspNewPiSubfieldCharacter_eq_comp`: such a composite is the character of
-  a newform with nebentypus in `s` when `s` contains the conjugates `τ ∘ χ_f`.
-* `TauCeti.heckeTCuspNewPiSubfieldCharacter_bijective`: when `s` contains these conjugates for
-  every `f`, the characters of the algebra are exactly the characters of the newforms with
-  nebentypus in `s`.
-* `TauCeti.isNebentypusGaloisStable_of_forall_mem` and
-  `TauCeti.isNebentypusGaloisStable_CharacterField_singleton`: the stability holds when `s` is
-  stable under the automorphisms of `ℂ` fixing `F`, and for `s = {χ}` over `ℚ(χ)`.
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldAlgebra_finite`,
+  {forward}`TauCeti.isSemisimpleRing_heckeTCuspNewPiSubfieldAlgebra`,
+  {forward}`TauCeti.heckeTCuspNewPiSubfieldAlgebra_etale`: the algebra over $`F` is
+  finite-dimensional, semisimple and étale.
+* {forward}`TauCeti.range_heckeTCuspNewPiSubfieldCharacter`: the character of a newform $`f` maps
+  the algebra onto $`F(a_n(f) : n)`.
+* {forward}`TauCeti.exists_algHom_comp_heckeTCuspNewPiSubfieldCoefficientCharacter_eq`: every
+  $`F`-algebra character of the algebra is the character of a newform followed by an $`F`-embedding
+  of $`F(a_n(f) : n)`.
+* {forward}`TauCeti.exists_heckeTCuspNewPiSubfieldCharacter_eq_comp`: such a composite is the
+  character of a newform with nebentypus in $`s` when $`s` contains the conjugates
+  $`\tau \circ \chi_f`.
+* {forward}`TauCeti.heckeTCuspNewPiSubfieldCharacter_bijective`: when $`s` contains these conjugates
+  for every $`f`, the characters of the algebra are exactly the characters of the newforms with
+  nebentypus in $`s`.
+* {forward}`TauCeti.isNebentypusGaloisStable_of_forall_mem` and
+  {forward}`TauCeti.isNebentypusGaloisStable_CharacterField_singleton`: the stability holds when
+  $`s` is stable under the automorphisms of $`\mathbb{C}` fixing $`F`, and for $`s = \{\chi\}` over
+  $`\mathbb{Q}(\chi)`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Chapter 3, for the Hecke algebra and its eigenvalue characters.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Chapter 3, for the Hecke algebra and its eigenvalue characters.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   §6.5, for the coefficient fields of newforms and the Galois conjugates of newforms.
 -/
 
@@ -119,39 +132,42 @@ namespace TauCeti
 
 variable (F : IntermediateField ℚ ℂ) {N : ℕ} [NeZero N] (k : ℤ) (s : Set ((ZMod N)ˣ →* ℂˣ))
 
-/-- The Hecke operator `Tₙ` on the new parts `S_k(N, ψ)ⁿᵉʷ` of the characters `ψ ∈ s`, acting on
-each of them. -/
+/-- The Hecke operator $`T_n` on the new parts $`S_k(N, \psi)^{new}` of the characters
+$`\psi \in s`, acting on each of them. -/
 def heckeTCuspNewPiEnd (n : ℕ+) :
     ∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype) :=
   fun ψ ↦ heckeTCuspNewCharEnd k ψ.val n
 
-/-- The component of `heckeTCuspNewPiEnd k s n` at `ψ ∈ s` is `Tₙ` on `S_k(N, ψ)ⁿᵉʷ`. -/
+/-- The component of {lean}`heckeTCuspNewPiEnd k s n` at $`\psi \in s` is $`T_n` on
+$`S_k(N, \psi)^{new}`. -/
 @[simp]
 theorem heckeTCuspNewPiEnd_apply (n : ℕ+) (ψ : s) :
     heckeTCuspNewPiEnd k s n ψ = heckeTCuspNewCharEnd k ψ.val n :=
   (rfl)
 
-/-- The complex Hecke algebra of the new parts `S_k(N, ψ)ⁿᵉʷ` of the characters `ψ ∈ s`: the
-`ℂ`-subalgebra of the product of their complex endomorphism algebras generated by the `Tₙ`. -/
+/-- The complex Hecke algebra of the new parts $`S_k(N, \psi)^{new}` of the characters
+$`\psi \in s`: the $`\mathbb{C}`-subalgebra of the product of their complex endomorphism algebras
+generated by the $`T_n`. -/
 def heckeTCuspNewPiAlgebra :
     Subalgebra ℂ
       (∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype)) :=
   Algebra.adjoin ℂ (Set.range (heckeTCuspNewPiEnd k s))
 
 /-- The defining generators of the complex Hecke algebra of the new parts of the characters in
-`s`. -/
+{lean}`s`. -/
 theorem heckeTCuspNewPiAlgebra_def :
     heckeTCuspNewPiAlgebra k s = Algebra.adjoin ℂ (Set.range (heckeTCuspNewPiEnd k s)) :=
   (rfl)
 
-/-- Each `Tₙ` lies in the complex Hecke algebra of the new parts of the characters in `s`. -/
+/-- Each $`T_n` lies in the complex Hecke algebra of the new parts of the characters in {lean}`s`.
+-/
 @[simp]
 theorem heckeTCuspNewPiEnd_mem_heckeTCuspNewPiAlgebra (n : ℕ+) :
     heckeTCuspNewPiEnd k s n ∈ heckeTCuspNewPiAlgebra k s :=
   Algebra.subset_adjoin ⟨n, rfl⟩
 
-/-- A `ℂ`-algebra of families of endomorphisms contains the complex Hecke algebra of the new parts
-of the characters in `s` exactly when it contains every `Tₙ`. -/
+/-- A $`\mathbb{C}`-algebra of families of endomorphisms contains the complex Hecke algebra of the
+new parts of the characters in {lean}`s` exactly when it contains every $`T_n`. -/
 theorem heckeTCuspNewPiAlgebra_le_iff
     (A : Subalgebra ℂ
       (∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype))) :
@@ -159,27 +175,29 @@ theorem heckeTCuspNewPiAlgebra_le_iff
   rw [heckeTCuspNewPiAlgebra_def, Algebra.adjoin_le_iff, Set.range_subset_iff]
   simp only [SetLike.mem_coe]
 
-/-- The Hecke algebra over `F` of the new parts `S_k(N, ψ)ⁿᵉʷ` of the characters `ψ ∈ s`: the
-`F`-subalgebra of the product of their complex endomorphism algebras generated by the `Tₙ`. -/
+/-- The Hecke algebra over {lean}`F` of the new parts $`S_k(N, \psi)^{new}` of the characters
+$`\psi \in s`: the {lean}`F`-subalgebra of the product of their complex endomorphism algebras
+generated by the $`T_n`. -/
 def heckeTCuspNewPiSubfieldAlgebra :
     Subalgebra F
       (∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype)) :=
   Algebra.adjoin F (Set.range (heckeTCuspNewPiEnd k s))
 
-/-- The defining generators of the Hecke algebra over `F` of the new parts of the characters in
-`s`. -/
+/-- The defining generators of the Hecke algebra over {lean}`F` of the new parts of the characters
+in {lean}`s`. -/
 theorem heckeTCuspNewPiSubfieldAlgebra_def :
     heckeTCuspNewPiSubfieldAlgebra F k s = Algebra.adjoin F (Set.range (heckeTCuspNewPiEnd k s)) :=
   (rfl)
 
-/-- Each `Tₙ` lies in the Hecke algebra over `F` of the new parts of the characters in `s`. -/
+/-- Each $`T_n` lies in the Hecke algebra over {lean}`F` of the new parts of the characters in
+{lean}`s`. -/
 @[simp]
 theorem heckeTCuspNewPiEnd_mem_heckeTCuspNewPiSubfieldAlgebra (n : ℕ+) :
     heckeTCuspNewPiEnd k s n ∈ heckeTCuspNewPiSubfieldAlgebra F k s :=
   Algebra.subset_adjoin ⟨n, rfl⟩
 
-/-- An `F`-algebra of families of endomorphisms contains the Hecke algebra over `F` of the new
-parts of the characters in `s` exactly when it contains every `Tₙ`. -/
+/-- An {lean}`F`-algebra of families of endomorphisms contains the Hecke algebra over {lean}`F` of
+the new parts of the characters in {lean}`s` exactly when it contains every $`T_n`. -/
 theorem heckeTCuspNewPiSubfieldAlgebra_le_iff
     (A : Subalgebra F
       (∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype))) :
@@ -187,26 +205,26 @@ theorem heckeTCuspNewPiSubfieldAlgebra_le_iff
   rw [heckeTCuspNewPiSubfieldAlgebra_def, Algebra.adjoin_le_iff, Set.range_subset_iff]
   simp only [SetLike.mem_coe]
 
-/-- The Hecke algebra over `F` of the new part `S_k(N, χ)ⁿᵉʷ` of a character `χ`: the
-`F`-subalgebra of its complex endomorphism algebra generated by the `Tₙ`. -/
+/-- The Hecke algebra over {lean}`F` of the new part $`S_k(N, \chi)^{new}` of a character {lean}`χ`:
+the {lean}`F`-subalgebra of its complex endomorphism algebra generated by the $`T_n`. -/
 def heckeTCuspNewCharSubfieldAlgebra (χ : (ZMod N)ˣ →* ℂˣ) :
     Subalgebra F (Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype)) :=
   Algebra.adjoin F (Set.range (heckeTCuspNewCharEnd k χ))
 
-/-- The defining generators of the Hecke algebra over `F` of the new part of a character. -/
+/-- The defining generators of the Hecke algebra over {lean}`F` of the new part of a character. -/
 theorem heckeTCuspNewCharSubfieldAlgebra_def (χ : (ZMod N)ˣ →* ℂˣ) :
     heckeTCuspNewCharSubfieldAlgebra F k χ =
       Algebra.adjoin F (Set.range (heckeTCuspNewCharEnd k χ)) :=
   (rfl)
 
-/-- Each `Tₙ` lies in the Hecke algebra over `F` of the new part of a character. -/
+/-- Each $`T_n` lies in the Hecke algebra over {lean}`F` of the new part of a character. -/
 @[simp]
 theorem heckeTCuspNewCharEnd_mem_heckeTCuspNewCharSubfieldAlgebra (χ : (ZMod N)ˣ →* ℂˣ)
     (n : ℕ+) : heckeTCuspNewCharEnd k χ n ∈ heckeTCuspNewCharSubfieldAlgebra F k χ :=
   Algebra.subset_adjoin ⟨n, rfl⟩
 
-/-- An `F`-algebra of endomorphisms of `S_k(N, χ)ⁿᵉʷ` contains the Hecke algebra over `F` of the new
-part of `χ` exactly when it contains every `Tₙ`. -/
+/-- An {lean}`F`-algebra of endomorphisms of $`S_k(N, \chi)^{new}` contains the Hecke algebra over
+{lean}`F` of the new part of {lean}`χ` exactly when it contains every $`T_n`. -/
 theorem heckeTCuspNewCharSubfieldAlgebra_le_iff (χ : (ZMod N)ˣ →* ℂˣ)
     (A : Subalgebra F (Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype))) :
     heckeTCuspNewCharSubfieldAlgebra F k χ ≤ A ↔ ∀ n : ℕ+, heckeTCuspNewCharEnd k χ n ∈ A := by
@@ -223,8 +241,8 @@ private theorem adjoin_range_heckeTCuspNewPiEnd_eq_top :
 
 variable {F k s}
 
-/-- The component at `ψ ∈ s` of an element of the Hecke algebra over `F` lies in the `F`-algebra
-generated by the `Tₙ` on `S_k(N, ψ)ⁿᵉʷ`. -/
+/-- The component at $`\psi \in s` of an element of the Hecke algebra over {lean}`F` lies in the
+{lean}`F`-algebra generated by the $`T_n` on $`S_k(N, \psi)^{new}`. -/
 theorem apply_mem_heckeTCuspNewCharSubfieldAlgebra (T : heckeTCuspNewPiSubfieldAlgebra F k s)
     {ψ : (ZMod N)ˣ →* ℂˣ} (hψ : ψ ∈ s) :
     T.val ⟨ψ, hψ⟩ ∈ heckeTCuspNewCharSubfieldAlgebra F k ψ := by
@@ -251,8 +269,9 @@ variable (F) in
 -- `AlgHom.eigenvalueHomOfJointEigenvector` expects the `F`-algebra structure of the endomorphisms
 -- of the `F`-module `S_k(N, ψ)ⁿᵉʷ`, while the subalgebra carries the one obtained through `ℂ`; the
 -- evaluation at the nebentypus of `f` is restated as an algebra map for the former.
-/-- The `F`-algebra character of the Hecke algebra over `F` associated with a newform `f` whose
-nebentypus lies in `s`: the eigenvalue on `f` of the component at the nebentypus of `f`. -/
+/-- The {lean}`F`-algebra character of the Hecke algebra over {lean}`F` associated with a newform
+{lean}`f` whose nebentypus lies in {lean}`s`: the eigenvalue on {lean}`f` of the component at the
+nebentypus of {lean}`f`. -/
 def heckeTCuspNewPiSubfieldCharacter (f : {f : Newform N k // f.χ ∈ s}) :
     heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[F] ℂ :=
   AlgHom.eigenvalueHomOfJointEigenvector
@@ -267,8 +286,8 @@ def heckeTCuspNewPiSubfieldCharacter (f : {f : Newform N k // f.χ ∈ s}) :
     (fun T ↦ Module.End.mem_eigenspace_iff.mpr
       (exists_apply_basisCharSpace_eq_smul f T).choose_spec)
 
-/-- Every element of the Hecke algebra over `F` acts on a newform `f` with nebentypus in `s`, in
-the component of its nebentypus, by the value of the character of `f`. -/
+/-- Every element of the Hecke algebra over {lean}`F` acts on a newform {lean}`f` with nebentypus in
+{lean}`s`, in the component of its nebentypus, by the value of the character of {lean}`f`. -/
 @[simp]
 theorem apply_basisCharSpace_eq_heckeTCuspNewPiSubfieldCharacter_smul
     (f : {f : Newform N k // f.χ ∈ s}) (T : heckeTCuspNewPiSubfieldAlgebra F k s) :
@@ -278,7 +297,7 @@ theorem apply_basisCharSpace_eq_heckeTCuspNewPiSubfieldCharacter_smul
   exact (exists_apply_basisCharSpace_eq_smul f T).choose_spec
 
 variable (F) in
-/-- The character of a newform sends `Tₙ` to its `n`th Fourier coefficient `aₙ(f)`. -/
+/-- The character of a newform sends $`T_n` to its {lean}`n`th Fourier coefficient $`a_n(f)`. -/
 @[simp]
 theorem heckeTCuspNewPiSubfieldCharacter_apply_heckeTCuspNewPiEnd
     (f : {f : Newform N k // f.χ ∈ s}) (n : ℕ+) :
@@ -289,8 +308,8 @@ theorem heckeTCuspNewPiSubfieldCharacter_apply_heckeTCuspNewPiEnd
   exact (apply_basisCharSpace_eq_heckeTCuspNewPiSubfieldCharacter_smul f _).symm.trans
     (heckeTCuspNewCharEnd_basisCharSpace n ⟨f.val, rfl⟩)
 
-/-- An element of the Hecke algebra over `F` is determined by its values at the characters of the
-newforms with nebentypus in `s`. -/
+/-- An element of the Hecke algebra over {lean}`F` is determined by its values at the characters of
+the newforms with nebentypus in {lean}`s`. -/
 theorem eq_of_forall_heckeTCuspNewPiSubfieldCharacter_eq
     {T S : heckeTCuspNewPiSubfieldAlgebra F k s}
     (h : ∀ f, heckeTCuspNewPiSubfieldCharacter F f T = heckeTCuspNewPiSubfieldCharacter F f S) :
@@ -305,8 +324,8 @@ theorem eq_of_forall_heckeTCuspNewPiSubfieldCharacter_eq
   exact hT.trans (apply_basisCharSpace_eq_heckeTCuspNewPiSubfieldCharacter_smul ⟨g, hψ⟩ S).symm
 
 variable (F k s) in
-/-- Distinct newforms with nebentypus in `s` give distinct characters of the Hecke algebra over
-`F`: the values at the `Tₙ` are the Fourier coefficients. -/
+/-- Distinct newforms with nebentypus in {lean}`s` give distinct characters of the Hecke algebra
+over {lean}`F`: the values at the $`T_n` are the Fourier coefficients. -/
 theorem heckeTCuspNewPiSubfieldCharacter_injective :
     Function.Injective (heckeTCuspNewPiSubfieldCharacter F (k := k) (s := s)) := by
   intro f g h
@@ -317,8 +336,8 @@ theorem heckeTCuspNewPiSubfieldCharacter_injective :
     DFunLike.congr_fun h ⟨heckeTCuspNewPiEnd k s n,
       heckeTCuspNewPiEnd_mem_heckeTCuspNewPiSubfieldAlgebra F k s n⟩
 
-/-- The Hecke algebra over `F` of the new parts of the characters in `s` is commutative, with its
-existing operator ring structure. -/
+/-- The Hecke algebra over {lean}`F` of the new parts of the characters in {lean}`s` is commutative,
+with its existing operator ring structure. -/
 instance instCommRingHeckeTCuspNewPiSubfieldAlgebra :
     CommRing (heckeTCuspNewPiSubfieldAlgebra F k s) where
   -- `Subalgebra.toRing` needs its scalar ring and ambient algebra named: the expected type does
@@ -328,8 +347,8 @@ instance instCommRingHeckeTCuspNewPiSubfieldAlgebra :
   mul_comm T S := eq_of_forall_heckeTCuspNewPiSubfieldCharacter_eq fun _ ↦
     (map_mul _ T S).trans ((mul_comm _ _).trans (map_mul _ S T).symm)
 
-/-- The Hecke algebra over `F` of the new parts of the characters in `s` is reduced: it has no
-nonzero nilpotent elements. -/
+/-- The Hecke algebra over {lean}`F` of the new parts of the characters in {lean}`s` is reduced: it
+has no nonzero nilpotent elements. -/
 instance instIsReducedHeckeTCuspNewPiSubfieldAlgebra :
     IsReduced (heckeTCuspNewPiSubfieldAlgebra F k s) :=
   isReduced_of_injective
@@ -337,8 +356,8 @@ instance instIsReducedHeckeTCuspNewPiSubfieldAlgebra :
     (fun _ _ h ↦ eq_of_forall_heckeTCuspNewPiSubfieldCharacter_eq (congrFun h))
 
 variable (F) in
-/-- The character of a newform `f` with nebentypus in `s` maps the Hecke algebra over `F` onto
-the field `F(aₙ(f) : n)`. -/
+/-- The character of a newform {lean}`f` with nebentypus in {lean}`s` maps the Hecke algebra over
+{lean}`F` onto the field $`F(a_n(f) : n)`. -/
 theorem range_heckeTCuspNewPiSubfieldCharacter (f : {f : Newform N k // f.χ ∈ s}) :
     (heckeTCuspNewPiSubfieldCharacter F f).range = (IntermediateField.adjoin F
       (Set.range fun n : ℕ+ ↦ (qExpansion 1 f.val.toCuspForm).coeff n)).toSubalgebra := by
@@ -351,8 +370,8 @@ theorem range_heckeTCuspNewPiSubfieldCharacter (f : {f : Newform N k // f.χ ∈
   · rintro _ ⟨n, rfl⟩
     exact ((f.val.isIntegral_qExpansion_coeff n).tower_top).isAlgebraic
 
-/-- Every value of the character of a newform `f` lies in the field `F(aₙ(f) : n)` generated over
-`F` by its Fourier coefficients. -/
+/-- Every value of the character of a newform {lean}`f` lies in the field $`F(a_n(f) : n)` generated
+over {lean}`F` by its Fourier coefficients. -/
 theorem heckeTCuspNewPiSubfieldCharacter_mem_adjoin
     (f : {f : Newform N k // f.χ ∈ s}) (T : heckeTCuspNewPiSubfieldAlgebra F k s) :
     heckeTCuspNewPiSubfieldCharacter F f T ∈ IntermediateField.adjoin F
@@ -360,14 +379,15 @@ theorem heckeTCuspNewPiSubfieldCharacter_mem_adjoin
   (range_heckeTCuspNewPiSubfieldCharacter F f).le (AlgHom.mem_range_self _ T)
 
 variable (F) in
-/-- The character of a newform `f` with nebentypus in `s`, valued in the field `F(aₙ(f) : n)`. -/
+/-- The character of a newform {lean}`f` with nebentypus in {lean}`s`, valued in the field
+$`F(a_n(f) : n)`. -/
 def heckeTCuspNewPiSubfieldCoefficientCharacter (f : {f : Newform N k // f.χ ∈ s}) :
     heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[F]
       IntermediateField.adjoin F (Set.range fun n : ℕ+ ↦ (qExpansion 1 f.val.toCuspForm).coeff n) :=
   (heckeTCuspNewPiSubfieldCharacter F f).codRestrict _
     (heckeTCuspNewPiSubfieldCharacter_mem_adjoin f)
 
-/-- The character of a newform valued in `F(aₙ(f) : n)` takes the values of its character. -/
+/-- The character of a newform valued in $`F(a_n(f) : n)` takes the values of its character. -/
 @[simp]
 theorem coe_heckeTCuspNewPiSubfieldCoefficientCharacter_apply
     (f : {f : Newform N k // f.χ ∈ s}) (T : heckeTCuspNewPiSubfieldAlgebra F k s) :
@@ -376,7 +396,7 @@ theorem coe_heckeTCuspNewPiSubfieldCoefficientCharacter_apply
   (rfl)
 
 variable (F) in
-/-- The character of a newform valued in `F(aₙ(f) : n)` sends `Tₙ` to `aₙ(f)`. -/
+/-- The character of a newform valued in $`F(a_n(f) : n)` sends $`T_n` to $`a_n(f)`. -/
 @[simp]
 theorem heckeTCuspNewPiSubfieldCoefficientCharacter_apply_heckeTCuspNewPiEnd
     (f : {f : Newform N k // f.χ ∈ s}) (n : ℕ+) :
@@ -386,9 +406,10 @@ theorem heckeTCuspNewPiSubfieldCoefficientCharacter_apply_heckeTCuspNewPiEnd
   Subtype.ext (heckeTCuspNewPiSubfieldCharacter_apply_heckeTCuspNewPiEnd F f n)
 
 variable (F k s) in
-/-- The Hecke algebra over `F` of the new parts of the characters in `s` is finite-dimensional.
-It embeds into the product of the fields `F(aₙ(f) : n)` over the newforms `f` with nebentypus in
-`s`, and each of these lies in the compositum of `F` with the number field `K_f`. -/
+/-- The Hecke algebra over {lean}`F` of the new parts of the characters in {lean}`s` is
+finite-dimensional. It embeds into the product of the fields $`F(a_n(f) : n)` over the newforms $`f`
+with nebentypus in {lean}`s`, and each of these lies in the compositum of {lean}`F` with the number
+field $`K_f`. -/
 theorem heckeTCuspNewPiSubfieldAlgebra_finite :
     Module.Finite F (heckeTCuspNewPiSubfieldAlgebra F k s) := by
   have (f : {f : Newform N k // f.χ ∈ s}) : Module.Finite F
@@ -408,7 +429,8 @@ theorem heckeTCuspNewPiSubfieldAlgebra_finite :
       congrArg Subtype.val (congrFun h f)
 
 variable (F k s) in
-/-- The Hecke algebra over `F` of the new parts of the characters in `s` is semisimple. -/
+/-- The Hecke algebra over {lean}`F` of the new parts of the characters in {lean}`s` is semisimple.
+-/
 theorem isSemisimpleRing_heckeTCuspNewPiSubfieldAlgebra :
     IsSemisimpleRing (heckeTCuspNewPiSubfieldAlgebra F k s) := by
   have := heckeTCuspNewPiSubfieldAlgebra_finite F k s
@@ -417,14 +439,15 @@ theorem isSemisimpleRing_heckeTCuspNewPiSubfieldAlgebra :
   exact IsArtinianRing.isSemisimpleRing_of_isReduced _
 
 variable (F k s) in
-/-- The Hecke algebra over `F` of the new parts of the characters in `s` is étale. -/
+/-- The Hecke algebra over {lean}`F` of the new parts of the characters in {lean}`s` is étale. -/
 theorem heckeTCuspNewPiSubfieldAlgebra_etale :
     Algebra.Etale F (heckeTCuspNewPiSubfieldAlgebra F k s) :=
   algebraEtale_iff_finite_and_isReduced.mpr
     ⟨heckeTCuspNewPiSubfieldAlgebra_finite F k s, inferInstance⟩
 
 variable (F) in
-/-- The character of a newform with nebentypus in `s` valued in `F(aₙ(f) : n)` is surjective. -/
+/-- The character of a newform with nebentypus in {lean}`s` valued in $`F(a_n(f) : n)` is
+surjective. -/
 theorem heckeTCuspNewPiSubfieldCoefficientCharacter_surjective
     (f : {f : Newform N k // f.χ ∈ s}) :
     Function.Surjective (heckeTCuspNewPiSubfieldCoefficientCharacter F f) := by
@@ -433,8 +456,8 @@ theorem heckeTCuspNewPiSubfieldCoefficientCharacter_surjective
     rwa [range_heckeTCuspNewPiSubfieldCharacter F f]
   exact ⟨T, Subtype.ext ((coe_heckeTCuspNewPiSubfieldCoefficientCharacter_apply f T).trans hT)⟩
 
-/-- Two `F`-algebra homomorphisms out of the Hecke algebra over `F` of the new parts of the
-characters in `s` are equal when they agree at every `Tₙ`. -/
+/-- Two {lean}`F`-algebra homomorphisms out of the Hecke algebra over {lean}`F` of the new parts of
+the characters in {lean}`s` are equal when they agree at every $`T_n`. -/
 @[ext]
 theorem heckeTCuspNewPiSubfieldAlgebra_algHom_ext {B : Type*} [Semiring B] [Algebra F B]
     {φ₁ φ₂ : heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[F] B}
@@ -447,9 +470,9 @@ theorem heckeTCuspNewPiSubfieldAlgebra_algHom_ext {B : Type*} [Semiring B] [Alge
   rintro _ ⟨n, rfl⟩
   exact h n
 
-/-- Every `F`-algebra character of the Hecke algebra over `F` of the new parts of the characters
-in `s` is the character of a newform `f` with nebentypus in `s`, valued in `F(aₙ(f) : n)`,
-followed by an `F`-embedding of that field. -/
+/-- Every {lean}`F`-algebra character of the Hecke algebra over {lean}`F` of the new parts of the
+characters in {lean}`s` is the character of a newform $`f` with nebentypus in {lean}`s`, valued in
+$`F(a_n(f) : n)`, followed by an {lean}`F`-embedding of that field. -/
 theorem exists_algHom_comp_heckeTCuspNewPiSubfieldCoefficientCharacter_eq
     (φ : heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[F] ℂ) :
     ∃ (f : {f : Newform N k // f.χ ∈ s})
@@ -474,11 +497,12 @@ theorem exists_algHom_comp_heckeTCuspNewPiSubfieldCoefficientCharacter_eq
     (heckeTCuspNewPiSubfieldCoefficientCharacter_surjective F f) φ fun T hT ↦
       hf (RingHom.mem_ker.mpr (congrArg Subtype.val (RingHom.mem_ker.mp hT)))⟩
 
-/-- **Galois stability.** Let `f` be a newform with nebentypus `χ_f ∈ s`, and suppose that `s`
-contains `τ ∘ χ_f` for every automorphism `τ` of `ℂ` fixing `F`. Then the character of `f` followed
-by an `F`-embedding `σ` of `F(aₙ(f) : n)` is the character of a newform with nebentypus in `s`: the
-Galois conjugate of `f` with Fourier coefficients `σ(aₙ(f))`
-(`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`). -/
+/-- *Galois stability.* Let {lean}`f` be a newform with nebentypus $`\chi_f \in s`, and suppose that
+{lean}`s` contains $`\tau \circ \chi_f` for every automorphism $`\tau` of $`\mathbb{C}` fixing
+{lean}`F`. Then the character of {lean}`f` followed by an {lean}`F`-embedding {name}`σ` of
+$`F(a_n(f) : n)` is the character of a newform with nebentypus in {lean}`s`: the Galois conjugate of
+{lean}`f` with Fourier coefficients $`\sigma(a_n(f))`
+({name}`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`). -/
 theorem exists_heckeTCuspNewPiSubfieldCharacter_eq_comp (f : {f : Newform N k // f.χ ∈ s})
     (hf : ∀ τ : ℂ ≃ₐ[F] ℂ, (Units.map (τ : ℂ →* ℂ)).comp f.val.χ ∈ s)
     (σ : IntermediateField.adjoin F (Set.range fun n : ℕ+ ↦
@@ -497,40 +521,43 @@ theorem exists_heckeTCuspNewPiSubfieldCharacter_eq_comp (f : {f : Newform N k //
   simp [hg]
 
 variable (F k s) in
-/-- The set `s` of characters contains the conjugate `τ ∘ χ_f` of the nebentypus `χ_f` of every
-newform `f` of weight `k` with `χ_f ∈ s`, for every automorphism `τ` of `ℂ` fixing `F`: the
-condition under which the characters of the Hecke algebra over `F` of the new parts of the
-characters in `s` are those of the newforms, and its base change to `ℂ` is the complex algebra. -/
+/-- The set {lean}`s` of characters contains the conjugate $`\tau \circ \chi_f` of the nebentypus
+$`\chi_f` of every newform $`f` of weight {lean}`k` with $`\chi_f \in s`, for every automorphism
+$`\tau` of $`\mathbb{C}` fixing {lean}`F`: the condition under which the characters of the Hecke
+algebra over {lean}`F` of the new parts of the characters in {lean}`s` are those of the newforms,
+and its base change to $`\mathbb{C}` is the complex algebra. -/
 def IsNebentypusGaloisStable : Prop :=
   ∀ (f : {f : Newform N k // f.χ ∈ s}) (τ : ℂ ≃ₐ[F] ℂ), (Units.map (τ : ℂ →* ℂ)).comp f.val.χ ∈ s
 
 variable (F k s) in
-/-- The defining property of `TauCeti.IsNebentypusGaloisStable`. -/
+/-- The defining property of {name}`TauCeti.IsNebentypusGaloisStable`. -/
 theorem isNebentypusGaloisStable_def :
     IsNebentypusGaloisStable F k s ↔ ∀ (f : {f : Newform N k // f.χ ∈ s}) (τ : ℂ ≃ₐ[F] ℂ),
       (Units.map (τ : ℂ →* ℂ)).comp f.val.χ ∈ s :=
   Iff.rfl
 
 variable (k) in
-/-- A set of characters stable under the automorphisms of `ℂ` fixing `F` contains the conjugates
-`τ ∘ χ_f` of the nebentypus characters of its newforms. -/
+/-- A set of characters stable under the automorphisms of $`\mathbb{C}` fixing {lean}`F` contains
+the conjugates $`\tau \circ \chi_f` of the nebentypus characters of its newforms. -/
 theorem isNebentypusGaloisStable_of_forall_mem
     (hs : ∀ τ : ℂ ≃ₐ[F] ℂ, ∀ ψ ∈ s, (Units.map (τ : ℂ →* ℂ)).comp ψ ∈ s) :
     IsNebentypusGaloisStable F k s :=
   fun f τ ↦ hs τ _ f.property
 
 variable (k) in
-/-- **A single character over its character field.** The automorphisms of `ℂ` fixing the character
-field `ℚ(χ)` fix `χ` (`TauCeti.units_map_comp_char_eq_self`), so `{χ}` is stable over `ℚ(χ)`. -/
+/-- *A single character over its character field.* The automorphisms of $`\mathbb{C}` fixing the
+character field $`\mathbb{Q}(\chi)` fix {lean}`χ` ({name}`TauCeti.units_map_comp_char_eq_self`), so
+{lean}`({χ} : Set ((ZMod N)ˣ →* ℂˣ))` is stable over $`\mathbb{Q}(\chi)`. -/
 theorem isNebentypusGaloisStable_CharacterField_singleton (χ : (ZMod N)ˣ →* ℂˣ) :
     IsNebentypusGaloisStable (CharacterField χ) k {χ} := fun f τ ↦ by
   rw [Set.mem_singleton_iff.mp f.property]
   exact Set.mem_singleton_iff.mpr (units_map_comp_char_eq_self χ τ)
 
-/-- **The characters of the Hecke algebra over `F` are the newforms.** If `s` contains `τ ∘ χ_f`
-for every newform `f` with nebentypus `χ_f ∈ s` and every automorphism `τ` of `ℂ` fixing `F`, every
-`F`-algebra character of the Hecke algebra over `F` of the new parts of the characters in `s` is
-the character of exactly one newform with nebentypus in `s`. -/
+/-- *The characters of the Hecke algebra over {lean}`F` are the newforms.* If {lean}`s` contains
+$`\tau \circ \chi_f` for every newform $`f` with nebentypus $`\chi_f \in s` and every automorphism
+$`\tau` of $`\mathbb{C}` fixing {lean}`F`, every {lean}`F`-algebra character of the Hecke algebra
+over {lean}`F` of the new parts of the characters in {lean}`s` is the character of exactly one
+newform with nebentypus in {lean}`s`. -/
 theorem heckeTCuspNewPiSubfieldCharacter_bijective
     (hs : IsNebentypusGaloisStable F k s) :
     Function.Bijective (heckeTCuspNewPiSubfieldCharacter F (k := k) (s := s)) := by
@@ -539,16 +566,17 @@ theorem heckeTCuspNewPiSubfieldCharacter_bijective
   exact exists_heckeTCuspNewPiSubfieldCharacter_eq_comp f (hs f) σ
 
 variable (F k s) in
-/-- If `s` contains `τ ∘ χ_f` for every newform `f` with nebentypus `χ_f ∈ s` and every
-automorphism `τ` of `ℂ` fixing `F`, the newforms with nebentypus in `s` are in bijection with the
-`F`-algebra characters of the Hecke algebra over `F` of the new parts of the characters in `s`,
-through `heckeTCuspNewPiSubfieldCharacter`. -/
+/-- If {lean}`s` contains $`\tau \circ \chi_f` for every newform $`f` with nebentypus
+$`\chi_f \in s` and every automorphism $`\tau` of $`\mathbb{C}` fixing {lean}`F`, the newforms with
+nebentypus in {lean}`s` are in bijection with the {lean}`F`-algebra characters of the Hecke algebra
+over {lean}`F` of the new parts of the characters in {lean}`s`, through
+{name}`heckeTCuspNewPiSubfieldCharacter`. -/
 def heckeTCuspNewPiSubfieldCharacterEquiv
     (hs : IsNebentypusGaloisStable F k s) :
     {f : Newform N k // f.χ ∈ s} ≃ (heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[F] ℂ) :=
   Equiv.ofBijective _ (heckeTCuspNewPiSubfieldCharacter_bijective hs)
 
-/-- The bijection `heckeTCuspNewPiSubfieldCharacterEquiv` sends a newform to its character. -/
+/-- The bijection {name}`heckeTCuspNewPiSubfieldCharacterEquiv` sends a newform to its character. -/
 @[simp]
 theorem heckeTCuspNewPiSubfieldCharacterEquiv_apply
     (hs : IsNebentypusGaloisStable F k s)
@@ -557,17 +585,20 @@ theorem heckeTCuspNewPiSubfieldCharacterEquiv_apply
   (rfl)
 
 variable (F k s) in
-/-- **After `⊗_F ℂ`, the characters of the Hecke algebra over `F` are the newforms.** If `s`
-contains `τ ∘ χ_f` for every newform `f` with nebentypus `χ_f ∈ s` and every automorphism `τ` of
-`ℂ` fixing `F`, the newforms with nebentypus in `s` are in bijection with the `ℂ`-algebra
-characters of `ℂ ⊗_F H`, where `H` is the Hecke algebra over `F` of the new parts of the characters
-in `s`: the newform `f` gives the character `c ⊗ T ↦ c · λ_f(T)`. -/
+/-- *After $`\otimes_F \mathbb{C}`, the characters of the Hecke algebra over {lean}`F` are the
+newforms.* If {lean}`s` contains $`\tau \circ \chi_f` for every newform $`f` with nebentypus
+$`\chi_f \in s` and every automorphism $`\tau` of $`\mathbb{C}` fixing {lean}`F`, the newforms with
+nebentypus in {lean}`s` are in bijection with the $`\mathbb{C}`-algebra characters of
+$`\mathbb{C} \otimes_F H`, where $`H` is the Hecke algebra over {lean}`F` of the new parts of the
+characters in {lean}`s`: the newform $`f` gives the character
+$`c \otimes T \mapsto c \cdot \lambda_f(T)`. -/
 def heckeTCuspNewPiSubfieldCharacterEquivBaseChange
     (hs : IsNebentypusGaloisStable F k s) :
     {f : Newform N k // f.χ ∈ s} ≃ (ℂ ⊗[F] heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[ℂ] ℂ) :=
   (heckeTCuspNewPiSubfieldCharacterEquiv F k s hs).trans (AlgHom.liftEquiv _ _ _ _)
 
-/-- The base-changed character of a newform `f` sends `c ⊗ T` to `c · λ_f(T)`. -/
+/-- The base-changed character of a newform {lean}`f` sends $`c \otimes T` to
+$`c \cdot \lambda_f(T)`. -/
 @[simp]
 theorem heckeTCuspNewPiSubfieldCharacterEquivBaseChange_apply_tmul
     (hs : IsNebentypusGaloisStable F k s)
@@ -576,7 +607,8 @@ theorem heckeTCuspNewPiSubfieldCharacterEquivBaseChange_apply_tmul
       c * heckeTCuspNewPiSubfieldCharacter F f T :=
   (rfl)
 
-/-- The `ℂ`-algebra map `c ⊗ T ↦ c • T` from the base change of the Hecke algebra over `F`. -/
+/-- The $`\mathbb{C}`-algebra map $`c \otimes T \mapsto c \cdot T` from the base change of the Hecke
+algebra over {lean}`F`. -/
 private def baseChangeLift :
     ℂ ⊗[F] heckeTCuspNewPiSubfieldAlgebra F k s →ₐ[ℂ]
       ∀ ψ : s, Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k ψ.val).subtype) :=
@@ -627,17 +659,18 @@ private theorem range_baseChangeLift :
   exact (baseChangeLift_tmul 1 _).trans (one_smul ℂ _)
 
 variable (F k s) in
-/-- **Base change recovers the complex Hecke algebra.** If `s` contains `τ ∘ χ_f` for every newform
-`f` with nebentypus `χ_f ∈ s` and every automorphism `τ` of `ℂ` fixing `F`, the map `c ⊗ T ↦ c • T`
-is an isomorphism from `ℂ ⊗_F H`, where `H` is the Hecke algebra over `F` of the new parts of the
-characters in `s`, onto their complex Hecke algebra. -/
+/-- *Base change recovers the complex Hecke algebra.* If {lean}`s` contains $`\tau \circ \chi_f` for
+every newform $`f` with nebentypus $`\chi_f \in s` and every automorphism $`\tau` of $`\mathbb{C}`
+fixing {lean}`F`, the map $`c \otimes T \mapsto c \cdot T` is an isomorphism from
+$`\mathbb{C} \otimes_F H`, where $`H` is the Hecke algebra over {lean}`F` of the new parts of the
+characters in {lean}`s`, onto their complex Hecke algebra. -/
 def heckeTCuspNewPiSubfieldAlgebraBaseChangeEquiv
     (hs : IsNebentypusGaloisStable F k s) :
     ℂ ⊗[F] heckeTCuspNewPiSubfieldAlgebra F k s ≃ₐ[ℂ] heckeTCuspNewPiAlgebra k s :=
   (AlgEquiv.ofInjective (baseChangeLift (F := F) (k := k) (s := s))
     (baseChangeLift_injective hs)).trans (Subalgebra.equivOfEq _ _ range_baseChangeLift)
 
-/-- The base change isomorphism sends `c ⊗ T` to `c • T`. -/
+/-- The base change isomorphism sends $`c \otimes T` to $`c \cdot T`. -/
 @[simp]
 theorem coe_heckeTCuspNewPiSubfieldAlgebraBaseChangeEquiv_tmul
     (hs : IsNebentypusGaloisStable F k s) (c : ℂ)
@@ -654,21 +687,24 @@ section Singleton
 
 variable (χ : (ZMod N)ˣ →* ℂˣ)
 
-/-- The scalar action of `F` on the Hecke algebra over `F` of the new parts of the characters in
-`s`, named because `≃ₐ[F]` needs it: instance search otherwise finds it only after going through
-the normed structures of `ℂ`, beyond the heartbeat limit. -/
+/-- The scalar action of {lean}`F` on the Hecke algebra over {lean}`F` of the new parts of the
+characters in {lean}`s`, named because an $`F`-algebra isomorphism needs it: instance search
+otherwise finds it only after going through the normed structures of $`\mathbb{C}`, beyond the
+heartbeat limit. -/
 instance instSMulHeckeTCuspNewPiSubfieldAlgebra : SMul F (heckeTCuspNewPiSubfieldAlgebra F k s) :=
   Algebra.toSMul
 
-/-- The scalar action of `F` on the Hecke algebra over `F` of the new part of a character, named
-for the same reason. -/
+/-- The scalar action of {lean}`F` on the Hecke algebra over {lean}`F` of the new part of a
+character, named for the same reason. -/
 instance instSMulHeckeTCuspNewCharSubfieldAlgebra :
     SMul F (heckeTCuspNewCharSubfieldAlgebra F k χ) :=
   Algebra.toSMul
 
-/-- The `SMul F` of an `F`-subalgebra, a local instance in this section: `≃ₐ[F]` needs it on the
-image subalgebra through which `heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` passes, where
-instance search otherwise exceeds the heartbeat limit as for the two instances above. -/
+/-- The {lean}`SMul F` of an {lean}`F`-subalgebra, a local instance in this section: an $`F`-algebra
+isomorphism needs it on the image subalgebra through which
+{forward}`heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` passes, where instance search otherwise
+exceeds the heartbeat limit as for the two instances above.
+-/
 private abbrev subalgebraSMul {A : Type*} [Semiring A] [Algebra F A] (S : Subalgebra F A) :
     SMul F S :=
   Algebra.toSMul
@@ -693,17 +729,19 @@ private theorem map_evalAlgHom_heckeTCuspNewPiAlgebra :
   congr 2
 
 variable (k) in
-/-- **The complex Hecke algebra of a single character.** For `s = {χ}`, evaluation at `χ` is an
-isomorphism from the complex Hecke algebra of the new parts of the characters in `{χ}` onto the
-complex Hecke algebra `TauCeti.heckeTCuspNewCharAlgebra k χ` of `S_k(N, χ)ⁿᵉʷ`, sending each
-`heckeTCuspNewPiEnd k {χ} n` to `heckeTCuspNewCharEnd k χ n`. -/
+/-- *The complex Hecke algebra of a single character.* For $`s = \{\chi\}`, evaluation at {lean}`χ`
+is an isomorphism from the complex Hecke algebra of the new parts of the characters in
+{lean}`({χ} : Set ((ZMod N)ˣ →* ℂˣ))` onto the complex Hecke algebra
+{lean}`TauCeti.heckeTCuspNewCharAlgebra k χ` of $`S_k(N, \chi)^{new}`, sending each
+$`\operatorname{heckeTCuspNewPiEnd}(k, \{\chi\}, n)` to
+$`\operatorname{heckeTCuspNewCharEnd}(k, \chi, n)`. -/
 def heckeTCuspNewPiAlgebraSingletonEquiv :
     heckeTCuspNewPiAlgebra k {χ} ≃ₐ[ℂ] heckeTCuspNewCharAlgebra k χ :=
   ((heckeTCuspNewPiAlgebra k {χ}).equivMapOfInjective _
     (injective_evalAlgHom_singleton k χ)).trans
     (Subalgebra.equivOfEq _ _ (map_evalAlgHom_heckeTCuspNewPiAlgebra k χ))
 
-/-- The isomorphism `heckeTCuspNewPiAlgebraSingletonEquiv` is evaluation at `χ`. -/
+/-- The isomorphism {name}`heckeTCuspNewPiAlgebraSingletonEquiv` is evaluation at {lean}`χ`. -/
 @[simp]
 theorem coe_heckeTCuspNewPiAlgebraSingletonEquiv_apply (T : heckeTCuspNewPiAlgebra k {χ}) :
     (heckeTCuspNewPiAlgebraSingletonEquiv k χ T :
@@ -728,17 +766,19 @@ private theorem map_evalAlgHom_heckeTCuspNewPiSubfieldAlgebra :
   congr 2
 
 variable (F k) in
-/-- **The Hecke algebra over `F` of a single character.** For `s = {χ}`, evaluation at `χ` is an
-isomorphism from the Hecke algebra over `F` of the new parts of the characters in `{χ}` onto the
-algebra `TauCeti.heckeTCuspNewCharSubfieldAlgebra F k χ` the `Tₙ` generate over `F` inside the
-endomorphisms of `S_k(N, χ)ⁿᵉʷ`. -/
+/-- *The Hecke algebra over {lean}`F` of a single character.* For $`s = \{\chi\}`, evaluation at
+{lean}`χ` is an isomorphism from the Hecke algebra over {lean}`F` of the new parts of the characters
+in {lean}`({χ} : Set ((ZMod N)ˣ →* ℂˣ))` onto the algebra
+{lean}`TauCeti.heckeTCuspNewCharSubfieldAlgebra F k χ` the $`T_n` generate over {lean}`F` inside the
+endomorphisms of $`S_k(N, \chi)^{new}`. -/
 def heckeTCuspNewPiSubfieldAlgebraSingletonEquiv :
     heckeTCuspNewPiSubfieldAlgebra F k {χ} ≃ₐ[F] heckeTCuspNewCharSubfieldAlgebra F k χ :=
   ((heckeTCuspNewPiSubfieldAlgebra F k {χ}).equivMapOfInjective _
     (injective_restrictScalars_evalAlgHom_singleton F k χ)).trans
     (Subalgebra.equivOfEq _ _ (map_evalAlgHom_heckeTCuspNewPiSubfieldAlgebra F k χ))
 
-/-- The isomorphism `heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` is evaluation at `χ`. -/
+/-- The isomorphism {name}`heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` is evaluation at {lean}`χ`.
+-/
 @[simp]
 theorem coe_heckeTCuspNewPiSubfieldAlgebraSingletonEquiv_apply
     (T : heckeTCuspNewPiSubfieldAlgebra F k {χ}) :
@@ -746,8 +786,8 @@ theorem coe_heckeTCuspNewPiSubfieldAlgebraSingletonEquiv_apply
       Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype)) = T.val ⟨χ, rfl⟩ :=
   (rfl)
 
-/-- The inverse of `heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` sends `T` to the family whose
-value at `χ` is `T`. -/
+/-- The inverse of {name}`heckeTCuspNewPiSubfieldAlgebraSingletonEquiv` sends {lean}`T` to the
+family whose value at {lean}`χ` is {lean}`T`. -/
 @[simp]
 theorem coe_heckeTCuspNewPiSubfieldAlgebraSingletonEquiv_symm_apply
     (T : heckeTCuspNewCharSubfieldAlgebra F k χ) :
@@ -755,8 +795,8 @@ theorem coe_heckeTCuspNewPiSubfieldAlgebraSingletonEquiv_symm_apply
       (T : Module.End ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype)) := by
   rw [← coe_heckeTCuspNewPiSubfieldAlgebraSingletonEquiv_apply, AlgEquiv.apply_symm_apply]
 
-/-- The Hecke algebra over `F` of the new part of a character is commutative, with its existing
-operator ring structure. -/
+/-- The Hecke algebra over {lean}`F` of the new part of a character is commutative, with its
+existing operator ring structure. -/
 instance instCommRingHeckeTCuspNewCharSubfieldAlgebra :
     CommRing (heckeTCuspNewCharSubfieldAlgebra F k χ) where
   -- As in `instCommRingHeckeTCuspNewPiSubfieldAlgebra`, `Subalgebra.toRing` needs its scalar ring
@@ -769,11 +809,12 @@ instance instCommRingHeckeTCuspNewCharSubfieldAlgebra :
     exact e.injective ((e.map_mul' T S).trans ((mul_comm _ _).trans (e.map_mul' S T).symm))
 
 variable (F k) in
-/-- **Base change for a single character.** If `{χ}` is stable over `F`, for instance over the
-character field `ℚ(χ)` (`TauCeti.isNebentypusGaloisStable_CharacterField_singleton`), the map
-`c ⊗ T ↦ c • T` is an isomorphism from `ℂ ⊗_F H`, where `H` is the algebra the `Tₙ` generate over
-`F` inside the endomorphisms of `S_k(N, χ)ⁿᵉʷ`, onto the complex Hecke algebra
-`TauCeti.heckeTCuspNewCharAlgebra k χ` of `S_k(N, χ)ⁿᵉʷ`. -/
+/-- *Base change for a single character.* If {lean}`({χ} : Set ((ZMod N)ˣ →* ℂˣ))` is stable over
+{lean}`F`, for instance over the character field $`\mathbb{Q}(\chi)`
+({name}`TauCeti.isNebentypusGaloisStable_CharacterField_singleton`), the map
+$`c \otimes T \mapsto c \cdot T` is an isomorphism from $`\mathbb{C} \otimes_F H`, where $`H` is the
+algebra the $`T_n` generate over {lean}`F` inside the endomorphisms of $`S_k(N, \chi)^{new}`, onto
+the complex Hecke algebra {lean}`TauCeti.heckeTCuspNewCharAlgebra k χ` of $`S_k(N, \chi)^{new}`. -/
 def heckeTCuspNewCharSubfieldAlgebraBaseChangeEquiv (hχ : IsNebentypusGaloisStable F k {χ}) :
     ℂ ⊗[F] heckeTCuspNewCharSubfieldAlgebra F k χ ≃ₐ[ℂ] heckeTCuspNewCharAlgebra k χ :=
   (Algebra.TensorProduct.congr AlgEquiv.refl
@@ -791,7 +832,7 @@ private theorem heckeTCuspNewCharSubfieldAlgebraBaseChangeEquiv_apply
             (heckeTCuspNewPiSubfieldAlgebraSingletonEquiv F k χ).symm x)) :=
   rfl
 
-/-- The base change isomorphism for a single character sends `c ⊗ T` to `c • T`. -/
+/-- The base change isomorphism for a single character sends $`c \otimes T` to $`c \cdot T`. -/
 @[simp]
 theorem coe_heckeTCuspNewCharSubfieldAlgebraBaseChangeEquiv_tmul
     (hχ : IsNebentypusGaloisStable F k {χ}) (c : ℂ) (T : heckeTCuspNewCharSubfieldAlgebra F k χ) :

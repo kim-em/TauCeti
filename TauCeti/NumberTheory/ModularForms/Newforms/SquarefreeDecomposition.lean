@@ -11,39 +11,47 @@ import Mathlib.Data.Nat.Squarefree
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Sum
 import TauCeti.Algebra.BigOperators.Group.Finset.Attach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squarefree decomposition of a form with vanishing coprime coefficients
 
-Miyake's Lemma 4.6.7: a cusp form `f ∈ S_k(Γ₁(N), χ)` whose `q`-expansion vanishes at every index
-coprime to a squarefree `l` is, coefficient by coefficient, a sum `∑_{q ∈ l.primeFactors} V_q F_q`
-over the **primes** `q` dividing `l`, of
-level-raises of forms `F_q` of level `N l² / q` with nebentypus lowered along `N l² / q ∣ N l²`:
-`a_n(f) = ∑_{q ∈ l.primeFactors, q ∣ n} a_{n/q}(F_q)`. The prime peeled at each step is the one of
-`Newforms/Descent/CharacterSpace.lean`
-(`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd`).
+Miyake's Lemma 4.6.7: a cusp form $`f \in S_k(\Gamma_1(N), \chi)` whose $`q`-expansion vanishes at
+every index coprime to a squarefree $`l` is, coefficient by coefficient, a sum
+$`\sum_{q \in \operatorname{primeFactors}(l)} V_q F_q` over the *primes* $`q` dividing $`l`, of
+level-raises of forms $`F_q` of level $`N l^2 / q` with nebentypus lowered along
+$`N l^2 / q \mid N l^2`:
+$`a_n(f) = \sum_{q \in \operatorname{primeFactors}(l),\ q \mid n} a_{n/q}(F_q)`. The prime peeled at
+each step is the one of {module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.CharacterSpace`
+({name (full := TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd)}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_qExpansionSupportedOnDvd`).
 
 ## Main results
 
-* `TauCeti.exists_qExpansion_coeff_eq_sum_primeFactors_of_squarefree`: Lemma 4.6.7,
+* {forward}`TauCeti.exists_qExpansion_coeff_eq_sum_primeFactors_of_squarefree`: Lemma 4.6.7,
   coefficient by coefficient.
-* `TauCeti.exists_coe_eq_sum_coe_levelRaise_of_squarefree`: the same decomposition as an equality
-  of functions rather than of coefficients, which is the form an arbitrary operator consumes. The
-  two differ by `q`-expansion injectivity at the raised level.
+* {forward}`TauCeti.exists_coe_eq_sum_coe_levelRaise_of_squarefree`: the same decomposition as an
+  equality of functions rather than of coefficients, which is the form an arbitrary operator
+  consumes. The two differ by $`q`-expansion injectivity at the raised level.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean`,
-theorem `squarefree_decomp_with_lower_level` and its `Miyake467Decomp_*` helpers. The source
-states the decomposition through a bundled `Prop`-valued definition and transports forms across
-equalities of levels; here the conclusion is stated directly and levels are related by
-divisibility (`CuspForm.restrict`).
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean][SquarefreeDecomp],
+theorem stating the squarefree decomposition with lower level and its Miyake 4.6.7 decomposition
+helpers. The source states the decomposition through a bundled {lean}`Prop`-valued definition and
+transports forms across equalities of levels; here the conclusion is stated directly and levels are
+related by divisibility ({name}`CuspForm.restrict`).
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.7.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.7.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[SquarefreeDecomp]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/SquarefreeDecomp.lean
 -/
 
 public section
@@ -58,10 +66,11 @@ variable {k : ℤ}
 
 variable {N : ℕ} [NeZero N]
 
-/-- The conclusion of Lemma 4.6.7 at level `N * l ^ 2`, as a predicate on `f`: families `F` and
-`χ'` indexed by the primes of `l`, with `F q` of level `N * l ^ 2 / q` in the space of `χ' q`
-lying over `χ`, and `a_n(f) = ∑_{q ∈ l.primeFactors, q ∣ n} a_{n/q}(F q)`, the sum over the primes
-`q` dividing `l`. Only used to state the induction. -/
+/-- The conclusion of Lemma 4.6.7 at level $`N \cdot l^2`, as a predicate on {lean}`f`: families
+$`F` and $`\chi'` indexed by the primes of {lean}`l`, with $`F(q)` of level $`N \cdot l^2 / q` in
+the space of $`\chi' q` lying over {lean}`χ`, and
+$`a_n(f) = \sum_{q \in \operatorname{primeFactors}(l),\ q \mid n} a_{n/q}(F(q))`, the sum over the
+primes $`q` dividing {lean}`l`. Only used to state the induction. -/
 private def SquarefreeDecomposition (χ : (ZMod N)ˣ →* ℂˣ) (l : ℕ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) : Prop :=
   ∃ (F : ∀ q ∈ l.primeFactors, CuspForm ((Gamma1 (N * l ^ 2 / q)).map (mapGL ℝ)) k)
@@ -76,8 +85,9 @@ private def SquarefreeDecomposition (χ : (ZMod N)ˣ →* ℂˣ) (l : ℕ)
       if q.val ∣ n then (qExpansion 1 (F q.val q.property)).coeff (n / q.val) else 0
 
 omit [NeZero N] in
-/-- Assembling the decomposition at `l = q * l'` from the data at the prime `q` and the families
-over the primes of `l'`, all already read at the levels `N * l ^ 2` and `N * l ^ 2 / q'`. -/
+/-- Assembling the decomposition at $`l = q \cdot l'` from the data at the prime {lean}`q` and the
+families over the primes of {lean}`l'`, all already read at the levels $`N \cdot l^2` and
+$`N \cdot l^2 / q'`. -/
 private theorem squarefreeDecomposition_of_insert {χ : (ZMod N)ˣ →* ℂˣ} {l q l' : ℕ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hq : q.Prime) (hl : l = q * l')
     (hql' : q ∉ l'.primeFactors) (hl' : l' ≠ 0)
@@ -128,10 +138,10 @@ private theorem squarefreeDecomposition_of_insert {χ : (ZMod N)ˣ →* ℂˣ} {
       have hne : q'.val ≠ q := fun h ↦ hql' (h ▸ q'.property)
       simp [hne]
 
-/-- **Peeling a prime off `f`.** The multiples-of-`q` part `h` of `f`, read at level `N q²`
-(`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq`), is `V_q F` on
-coefficients for a form `F` with a nebentypus `χ₁` over `χ`, read at the level `N (q l')² / q`
-the decomposition wants. -/
+/-- *Peeling a prime off {lean}`f`.* The multiples-of-{lean}`q` part $`h` of {lean}`f`, read at
+level $`N q^2` ({name}`exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_zero_mul_sq`),
+is $`V_q F` on coefficients for a form $`F` with a nebentypus $`\chi_1` over {lean}`χ`, read at the
+level $`N (q l')^2 / q` the decomposition wants. -/
 private theorem exists_qExpansion_coeff_eq_ite_coprime_zero_and_ite_dvd {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {q : ℕ}
     (hqp : q.Prime) (l' : ℕ) :
@@ -175,9 +185,9 @@ private theorem exists_qExpansion_coeff_eq_ite_coprime_zero_and_ite_dvd {χ : (Z
   simp only [MonoidHom.comp_assoc, ZMod.unitsMap_comp]
 
 omit [NeZero N] in
-/-- **The rest after peeling.** For the multiples-of-`q` part `h` of `f`, the difference
-`f' = f - h` at level `N q²` carries the coefficients of `f` at the indices coprime to `q`, so
-`a_n(f) = a_n(h) + a_n(f')`. -/
+/-- *The rest after peeling.* For the multiples-of-{lean}`q` part {lean}`h` of {lean}`f`, the
+difference $`f' = f - h` at level $`N q^2` carries the coefficients of {lean}`f` at the indices
+coprime to {lean}`q`, so $`a_n(f) = a_n(h) + a_n(f')`. -/
 private theorem exists_qExpansion_coeff_eq_ite_coprime_and_add {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {q : ℕ}
     {h : CuspForm ((Gamma1 (N * q ^ 2)).map (mapGL ℝ)) k}
@@ -204,7 +214,7 @@ private theorem exists_qExpansion_coeff_eq_ite_coprime_and_add {χ : (ZMod N)ˣ 
   split_ifs <;> simp
 
 omit [NeZero N] in
-/-- The base case of Lemma 4.6.7, `l = q` prime: the peeled prime is the whole decomposition. -/
+/-- The base case of Lemma 4.6.7, $`l = q` prime: the peeled prime is the whole decomposition. -/
 private theorem squarefreeDecomposition_prime {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {q : ℕ} (hqp : q.Prime)
     {F : CuspForm ((Gamma1 (N * (q * 1) ^ 2 / q)).map (mapGL ℝ)) k}
@@ -223,8 +233,9 @@ private theorem squarefreeDecomposition_prime {χ : (ZMod N)ˣ →* ℂˣ}
     (fun q' hq' ↦ (hempty q' hq').elim) (fun q' hq' ↦ (hempty q' hq').elim) F χ₁ hF hχ₁ fun n ↦ ?_
   rw [hcoeff n, Finset.sum_eq_zero fun x _ ↦ (hempty x.val x.property).elim, add_zero]
 
-/-- The inductive step of Lemma 4.6.7 at `l = q * l'`: peel `q`, apply the induction hypothesis
-to the rest at level `N q²` and modulus `l'` (or, when `l' = 1`, nothing remains), and assemble. -/
+/-- The inductive step of Lemma 4.6.7 at $`l = q \cdot l'`: peel {lean}`q`, apply the induction
+hypothesis to the rest at level $`N q^2` and modulus {lean}`l'` (or, when $`l' = 1`, nothing
+remains), and assemble. -/
 private theorem squarefreeDecomposition_mul {m : ℕ}
     (ih : ∀ (l : ℕ), l.primeFactors.card = m → ∀ (N : ℕ) [NeZero N] (χ : (ZMod N)ˣ →* ℂˣ)
       (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k), f ∈ cuspFormCharSpace k χ →
@@ -271,11 +282,12 @@ private theorem squarefreeDecomposition_mul {m : ℕ}
     · rw [hsplit n, hFcoeff n, hcoeff' n]
       simp only [CuspForm.coe_restrict]
 
-/-- **Miyake's Lemma 4.6.7: the squarefree decomposition.** If `f ∈ S_k(Γ₁(N), χ)` vanishes at
-every index coprime to a squarefree `l`, then `a_n(f) = ∑_{q ∈ l.primeFactors, q ∣ n} a_{n/q}(F q)`,
-the sum over the primes `q` dividing `l`, for forms
-`F q ∈ S_k(Γ₁(N l² / q), χ' q)` with `χ' q` lying over `χ`: coefficient by coefficient,
-`f = ∑_{q ∈ l.primeFactors} V_q (F q)`. -/
+/-- *Miyake's Lemma 4.6.7: the squarefree decomposition.* If $`f \in S_k(\Gamma_1(N), \chi)`
+vanishes at every index coprime to a squarefree {lean}`l`, then
+$`a_n(f) = \sum_{q \in \operatorname{primeFactors}(l),\ q \mid n} a_{n/q}(F(q))`, the sum over the
+primes $`q` dividing {lean}`l`, for forms $`F q \in S_k(\Gamma_1(N l^2 / q), \chi' q)` with
+$`\chi' q` lying over {lean}`χ`: coefficient by coefficient,
+$`f = \sum_{q \in \operatorname{primeFactors}(l)} V_q(F(q))`. -/
 theorem exists_qExpansion_coeff_eq_sum_primeFactors_of_squarefree (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {l : ℕ}
     (hsq : Squarefree l)
@@ -322,8 +334,9 @@ theorem exists_qExpansion_coeff_eq_sum_primeFactors_of_squarefree (χ : (ZMod N)
     omega
 
 open scoped Pointwise in
-/-- For a prime `q ∣ l`, `V_q` raises level from `Γ₁(M l² / q)` to `Γ₁(M l²)`: the inclusion of
-`Γ₁(M l²)` in the `scaleGL q`-conjugate of `Γ₁(M l² / q)` that `CuspForm.levelRaise` takes. -/
+/-- For a prime $`q \mid l`, $`V_q` raises level from $`\Gamma_1(M l^2 / q)` to $`\Gamma_1(M l^2)`:
+the inclusion of $`\Gamma_1(M l^2)` in the {lean}`scaleGL q`-conjugate of $`\Gamma_1(M l^2 / q)`
+that {name}`CuspForm.levelRaise` takes. -/
 theorem Gamma1_map_le_conjAct_scaleGL_of_mem_primeFactors {M l q : ℕ} [NeZero q]
     (hq : q ∈ l.primeFactors) :
     ((Gamma1 (M * l ^ 2)).map (mapGL ℝ) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -331,8 +344,8 @@ theorem Gamma1_map_le_conjAct_scaleGL_of_mem_primeFactors {M l q : ℕ} [NeZero 
   Gamma1_map_le_conjAct_scaleGL_of_dvd (dvd_of_eq (Nat.mul_div_cancel' (dvd_mul_of_dvd_right
     ((Nat.dvd_of_mem_primeFactors hq).trans (dvd_pow_self l two_ne_zero)) M)))
 
-/-- The `n`-th coefficient of the sum of the level-raised peeled pieces: `a_{n/q}(F_q)` summed
-over the primes `q ∣ l` dividing `n`. -/
+/-- The {lean}`n`-th coefficient of the sum of the level-raised peeled pieces: $`a_{n/q}(F_q)`
+summed over the primes $`q \mid l` dividing {lean}`n`. -/
 private theorem qExpansion_coeff_sum_levelRaise {l : ℕ}
     (F : ∀ q ∈ l.primeFactors, CuspForm ((Gamma1 (M * l ^ 2 / q)).map (mapGL ℝ)) k) (n : ℕ) :
     (qExpansion 1 ⇑(∑ q ∈ l.primeFactors.attach,
@@ -346,10 +359,11 @@ private theorem qExpansion_coeff_sum_levelRaise {l : ℕ}
   have : NeZero q.val := ⟨(Nat.prime_of_mem_primeFactors q.property).ne_zero⟩
   exact CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _) _ _ n
 
-/-- **The squarefree decomposition, as an identity of functions.** For `Δ ∈ S_k(Γ₁(M), χ)` with
-`a_n(Δ) = 0` at the indices coprime to a squarefree `l`, the peeled pieces `F_q` of level
-`M l² / q` (Lemma 4.6.7) satisfy `Δ = ∑_{q ∣ l} V_q F_q` as functions on `ℍ`: both sides are
-cusp forms of level `Γ₁(M l²)` with the same `q`-expansion. -/
+/-- *The squarefree decomposition, as an identity of functions.* For
+$`\Delta \in S_k(\Gamma_1(M), \chi)` with $`a_n(\Delta) = 0` at the indices coprime to a squarefree
+{lean}`l`, the peeled pieces $`F_q` of level $`M l^2 / q` (Lemma 4.6.7) satisfy
+$`\Delta = \sum_{q \mid l} V_q F_q` as functions on $`\mathbb{H}`: both sides are cusp forms of
+level $`\Gamma_1(M l^2)` with the same $`q`-expansion. -/
 theorem exists_coe_eq_sum_coe_levelRaise_of_squarefree [NeZero M] {l : ℕ}
     (hsq : Squarefree l) {χ : (ZMod M)ˣ →* ℂˣ} {Δ : CuspForm ((Gamma1 M).map (mapGL ℝ)) k}
     (hΔ : Δ ∈ cuspFormCharSpace k χ)

@@ -10,57 +10,69 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.KleinForm
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Discriminant
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.TorsionNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel functions as Klein forms, and their values at CM lattices
 
-For `r = (r₁, r₂) ∈ ℝ²` and `τ` in the upper half-plane, the Siegel function `g_r(τ)` is the Klein
-form `𝔨(u; L)` of the lattice `L = ℤ τ + ℤ` at `u = r₁ τ + r₂` (`PeriodPair.kleinForm`), up to the
-factor `2π i η_D(τ)²`, where `η_D` is the Dedekind eta function:
+For $`r = (r_1, r_2) \in \mathbb{R}^2` and $`\tau` in the upper half-plane, the Siegel function
+$`g_r(\tau)` is the Klein form $`\mathfrak{k}(u; L)` of the lattice
+$`L = \mathbb{Z} \tau + \mathbb{Z}` at $`u = r_1 \tau + r_2` ({name}`PeriodPair.kleinForm`), up to
+the factor $`2\pi i \eta_D(\tau)^2`, where $`\eta_D` is the Dedekind eta function:
 
-  `g_r(τ) = 2π i η_D(τ)² 𝔨(r₁ τ + r₂; ℤ τ + ℤ)`.
+  $`g_r(\tau) = 2\pi i \eta_D(\tau)^2 \mathfrak{k}(r_1 \tau + r_2; \mathbb{Z} \tau + \mathbb{Z})`.
 
-Since `(2π i)¹² η_D(τ)²⁴ = (2π)¹² Δ(τ)` is the discriminant `g₂³ - 27 g₃²` of `ℤ τ + ℤ`, and the
-Klein form and the discriminant are homogeneous of degrees `1` and `-12` in the lattice, the twelfth
-power of a Siegel value is the twelfth power of a Klein-form value times the discriminant of any
-lattice `c (ℤ τ + ℤ)`, `c ∈ ℂˣ`:
+Since $`(2\pi i)^{12} \eta_D(\tau)^{24} = (2\pi)^{12} \Delta(\tau)` is the discriminant
+$`g_2^3 - 27 g_3^2` of $`\mathbb{Z} \tau + \mathbb{Z}`, and the Klein form and the discriminant are
+homogeneous of degrees $`1` and $`-12` in the lattice, the twelfth power of a Siegel value is the
+twelfth power of a Klein-form value times the discriminant of any lattice
+$`c (\mathbb{Z} \tau + \mathbb{Z})`, $`c \in \mathbb{C}^x`:
 
-  `g_r(τ)¹² = 𝔨(c (r₁ τ + r₂); c (ℤ τ + ℤ))¹² Δ(c (ℤ τ + ℤ))`.
+  $`g_r(\tau)^{12} = \mathfrak{k}(c (r_1 \tau + r_2); c (\mathbb{Z} \tau + \mathbb{Z}))^{12} \Delta(c (\mathbb{Z} \tau + \mathbb{Z}))`.
 
-Recall that the Klein form at `u` is the torsion value `σ[u]` of the reduced sigma function
-(`PeriodPair.kleinForm_eq_torsionValue_reducedSigma`). For a normalised pointed lattice
-`(Λ, t, a₁)` (`PeriodPair.IsNormalizedPointed`) with `Λ = c (ℤ τ + ℤ)` and
-`t = c (r°₁ τ + r°₂)` this gives `a₁⁴ - 64 = g_{r°}(τ)¹²`. If `(Λ, t, a₁)` is a CM lattice for a
-squarefree `d ≡ 7 mod 8`, then `Δ(Λ) = a₁⁴ - 64` is a unit at every prime: `‖ι Δ(Λ)‖ = 1` for
-every ring homomorphism `ι` from `ℂ` into an ultrametric seminormed ring with multiplicative norm
-and `‖1‖ = 1` (`PeriodPair.IsCMLattice.norm_map_weierstrassCurve_Δ_eq_one`). Hence, for every
-ring homomorphism `ι` from `ℂ` into an ultrametric seminormed ring with multiplicative norm (such as
-`ℂ_[p]`; here `‖1‖ = 1` is not needed, as for `‖1‖ = 0` every norm vanishes) and for
-`u = c (r₁ τ + r₂)`, the torsion values `σ[u]` of the reduced sigma function and
-`θ[u]` of the translated theta function `θ = Λ.translatedTheta t` satisfy
-`‖ι σ[u]‖ = ‖ι g_r(τ)‖`
-(`PeriodPair.IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunction`), and
-`‖ι θ[u]‖ = ‖ι g_{r + r°}(τ)‖` when `u` is a torsion point
-(`PeriodPair.IsCMLattice.norm_map_torsionValue_translatedTheta_eq_norm_map_siegelFunction`).
+Recall that the Klein form at $`u` is the torsion value $`\sigma[u]` of the reduced sigma function
+({name}`PeriodPair.kleinForm_eq_torsionValue_reducedSigma`). For a normalised pointed lattice
+$`(\Lambda, t, a_1)` ({name}`PeriodPair.IsNormalizedPointed`) with
+$`\Lambda = c (\mathbb{Z} \tau + \mathbb{Z})` and $`t = c (r^\circ_1 \tau + r^\circ_2)` this gives
+$`a_1^4 - 64 = g_{r^\circ}(\tau)^{12}`. If $`(\Lambda, t, a_1)` is a CM lattice for a squarefree
+$`d \equiv 7 \bmod 8`, then $`\Delta(\Lambda) = a_1^4 - 64` is a unit at every prime:
+$`\|\iota \Delta(\Lambda)\| = 1` for every ring homomorphism $`\iota` from $`\mathbb{C}` into an
+ultrametric seminormed ring with multiplicative norm and $`\|1\| = 1`
+({name}`PeriodPair.IsCMLattice.norm_map_weierstrassCurve_Δ_eq_one`). Hence, for every ring
+homomorphism $`\iota` from $`\mathbb{C}` into an ultrametric seminormed ring with multiplicative
+norm (such as $`\mathbb{C}_p`; here $`\|1\| = 1` is not needed, as for $`\|1\| = 0` every norm
+vanishes) and for $`u = c (r_1 \tau + r_2)`, the torsion values $`\sigma[u]` of the reduced sigma
+function and $`\theta[u]` of the translated theta function $`\theta`, given by
+{name}`PeriodPair.translatedTheta` of $`\Lambda` at $`t`, satisfy
+$`\|\iota \sigma[u]\| = \|\iota g_r(\tau)\|`
+({forward}`PeriodPair.IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunction`),
+and $`\|\iota \theta[u]\| = \|\iota g_{r + r^\circ}(\tau)\|` when $`u` is a torsion point
+({forward}`PeriodPair.IsCMLattice.norm_map_torsionValue_translatedTheta_eq_norm_map_siegelFunction`).
 
 ## Main results
 
-* `TauCeti.ModularForm.siegelFunction_eq_kleinForm`: `g_r(τ) = 2π i η_D(τ)² 𝔨(r₁ τ + r₂; ℤ τ + ℤ)`.
-* `TauCeti.ModularForm.siegelFunction_pow_twelve_eq_kleinForm_pow_twelve_mul_Δ`:
-  `g_r(τ)¹² = 𝔨(u; L)¹² Δ(L)` for `L = c (ℤ τ + ℤ)` and `u = c (r₁ τ + r₂)`.
-* `TauCeti.ModularForm.norm_map_kleinForm_eq_norm_map_siegelFunction`: if `‖ι Δ(L)‖ = 1`, then
-  `‖ι 𝔨(u; L)‖ = ‖ι g_r(τ)‖`.
-* `PeriodPair.IsNormalizedPointed.pow_four_sub_sixty_four_eq_siegelFunction_pow_twelve`:
-  `a₁⁴ - 64 = g_{r°}(τ)¹²` for a normalised pointed lattice `(c (ℤ τ + ℤ), c (r°₁ τ + r°₂), a₁)`.
-* `PeriodPair.IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunction` and
-  `PeriodPair.IsCMLattice.norm_map_torsionValue_translatedTheta_eq_norm_map_siegelFunction`:
-  for a CM lattice with squarefree `d ≡ 7 mod 8` and `ι` into an ultrametric seminormed ring with
-  multiplicative norm, `‖ι σ[u]‖ = ‖ι g_r(τ)‖` and, at torsion points,
-  `‖ι θ[u]‖ = ‖ι g_{r + r°}(τ)‖`.
+* {forward}`TauCeti.ModularForm.siegelFunction_eq_kleinForm`:
+  $`g_r(\tau) = 2\pi i \eta_D(\tau)^2 \mathfrak{k}(r_1 \tau + r_2; \mathbb{Z} \tau + \mathbb{Z})`.
+* {forward}`TauCeti.ModularForm.siegelFunction_pow_twelve_eq_kleinForm_pow_twelve_mul_Δ`:
+  $`g_r(\tau)^{12} = \mathfrak{k}(u; L)^{12} \Delta(L)` for $`L = c (\mathbb{Z} \tau + \mathbb{Z})`
+  and $`u = c (r_1 \tau + r_2)`.
+* {forward}`TauCeti.ModularForm.norm_map_kleinForm_eq_norm_map_siegelFunction`: if
+  $`\|\iota \Delta(L)\| = 1`, then $`\|\iota \mathfrak{k}(u; L)\| = \|\iota g_r(\tau)\|`.
+* {forward}`PeriodPair.IsNormalizedPointed.pow_four_sub_sixty_four_eq_siegelFunction_pow_twelve`:
+  $`a_1^4 - 64 = g_{r^\circ}(\tau)^{12}` for a normalised pointed lattice
+  $`(c (\mathbb{Z} \tau + \mathbb{Z}), c (r^\circ_1 \tau + r^\circ_2), a_1)`.
+* {forward}`PeriodPair.IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunction`
+  and
+  {forward}`PeriodPair.IsCMLattice.norm_map_torsionValue_translatedTheta_eq_norm_map_siegelFunction`:
+  for a CM lattice with squarefree $`d \equiv 7 \bmod 8` and $`\iota` into an ultrametric seminormed
+  ring with multiplicative norm, $`\|\iota \sigma[u]\| = \|\iota g_r(\tau)\|` and, at torsion
+  points, $`\|\iota \theta[u]\| = \|\iota g_{r + r^\circ}(\tau)\|`.
 
 ## References
 
-* D. S. Kubert and S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244,
+* D. S. Kubert and S. Lang, _Modular Units_, Grundlehren der mathematischen Wissenschaften 244,
   Springer, 1981.
 -/
 
@@ -71,9 +83,11 @@ open scoped Real UpperHalfPlane ModularForm
 
 namespace TauCeti.ModularForm
 
-/-- **The Siegel function as a Klein form.** For `r = (r₁, r₂) ∈ ℝ²` and `τ` in the upper
-half-plane, `g_r(τ) = 2π i η_D(τ)² 𝔨(r₁ τ + r₂; ℤ τ + ℤ)`, where `η_D` is the Dedekind eta function
-and `𝔨` the Klein form (`PeriodPair.kleinForm`). -/
+/-- *The Siegel function as a Klein form.* For $`r = (r_1, r_2) \in \mathbb{R}^2` and {lean}`τ` in
+the upper half-plane,
+$`g_r(\tau) = 2\pi i \eta_D(\tau)^2 \mathfrak{k}(r_1 \tau + r_2; \mathbb{Z} \tau + \mathbb{Z})`,
+where $`\eta_D` is the Dedekind eta function and $`\mathfrak{k}` the Klein form
+({name}`PeriodPair.kleinForm`). -/
 theorem siegelFunction_eq_kleinForm (r : Fin 2 → ℝ) (τ : ℍ) :
     siegelFunction r τ = 2 * π * I * η τ ^ 2 * τ.periodPair.kleinForm (r 0 * τ + r 1) := by
   -- `η_ℝ(r₁ τ + r₂) = r₁ η(τ) + r₂ η(1)`, as `η_ℝ` is `ℝ`-linear and extends `η`
@@ -87,9 +101,10 @@ theorem siegelFunction_eq_kleinForm (r : Fin 2 → ℝ) (τ : ℍ) :
   rw [siegelFunction_eq_weierstrassSigma, PeriodPair.kleinForm_def, hη]
   ring
 
-/-- **The twelfth power of a Siegel value.** For `r = (r₁, r₂) ∈ ℝ²`, `τ` in the upper half-plane
-and `c ∈ ℂˣ`, let `L = c (ℤ τ + ℤ)` and `u = c (r₁ τ + r₂)`. Then `g_r(τ)¹² = 𝔨(u; L)¹² Δ(L)`, where
-`Δ(L) = g₂³ - 27 g₃²` is the discriminant of `L`. -/
+/-- *The twelfth power of a Siegel value.* For $`r = (r_1, r_2) \in \mathbb{R}^2`, {lean}`τ` in the
+upper half-plane and $`c \in \mathbb{C}^x`, let $`L = c (\mathbb{Z} \tau + \mathbb{Z})` and
+$`u = c (r_1 \tau + r_2)`. Then $`g_r(\tau)^{12} = \mathfrak{k}(u; L)^{12} \Delta(L)`, where
+$`\Delta(L) = g_2^3 - 27 g_3^2` is the discriminant of $`L`. -/
 theorem siegelFunction_pow_twelve_eq_kleinForm_pow_twelve_mul_Δ (r : Fin 2 → ℝ) (τ : ℍ)
     (c : ℂˣ) :
     siegelFunction r τ ^ 12 =
@@ -109,9 +124,10 @@ theorem siegelFunction_pow_twelve_eq_kleinForm_pow_twelve_mul_Δ (r : Fin 2 → 
 
 variable {R : Type*} [SeminormedRing R] [NormMulClass R]
 
-/-- **Absolute values of Klein forms and Siegel values.** Let `L = c (ℤ τ + ℤ)` with `c ∈ ℂˣ`,
-`u = c (r₁ τ + r₂)` with `r ∈ ℝ²`, and `ι` a ring homomorphism from `ℂ` into a seminormed ring with
-multiplicative norm. If `‖ι Δ(L)‖ = 1`, then `‖ι 𝔨(u; L)‖ = ‖ι g_r(τ)‖`. -/
+/-- *Absolute values of Klein forms and Siegel values.* Let $`L = c (\mathbb{Z} \tau + \mathbb{Z})`
+with $`c \in \mathbb{C}^x`, $`u = c (r_1 \tau + r_2)` with $`r \in \mathbb{R}^2`, and {lean}`ι` a
+ring homomorphism from $`\mathbb{C}` into a seminormed ring with multiplicative norm. If
+$`\|\iota \Delta(L)\| = 1`, then $`\|\iota \mathfrak{k}(u; L)\| = \|\iota g_r(\tau)\|`. -/
 theorem norm_map_kleinForm_eq_norm_map_siegelFunction (ι : ℂ →+* R) (r : Fin 2 → ℝ) (τ : ℍ)
     (c : ℂˣ) (hΔ : ‖ι (c • τ.periodPair).weierstrassCurve.Δ‖ = 1) :
     ‖ι ((c • τ.periodPair).kleinForm (c * (r 0 * τ + r 1)))‖ = ‖ι (siegelFunction r τ)‖ := by
@@ -131,9 +147,9 @@ open TauCeti TauCeti.ModularForm
 
 variable {d : ℕ} {τ : ℍ} {c : ℂˣ} {t a₁ : ℂ}
 
-/-- **The discriminant of a normalised pointed lattice as a Siegel value.** If
-`(c (ℤ τ + ℤ), c (r°₁ τ + r°₂), a₁)` is a normalised pointed lattice, then
-`a₁⁴ - 64 = g_{r°}(τ)¹²`. -/
+/-- *The discriminant of a normalised pointed lattice as a Siegel value.* If
+$`(c (\mathbb{Z} \tau + \mathbb{Z}), c (r^\circ_1 \tau + r^\circ_2), a_1)` is a normalised pointed
+lattice, then $`a_1^4 - 64 = g_{r^\circ}(\tau)^{12}`. -/
 theorem IsNormalizedPointed.pow_four_sub_sixty_four_eq_siegelFunction_pow_twelve
     {r : Fin 2 → ℝ} (h : (c • τ.periodPair).IsNormalizedPointed (c * (r 0 * τ + r 1)) a₁) :
     a₁ ^ 4 - 64 = siegelFunction r τ ^ 12 := by
@@ -142,10 +158,12 @@ theorem IsNormalizedPointed.pow_four_sub_sixty_four_eq_siegelFunction_pow_twelve
 
 variable {R : Type*} [SeminormedRing R] [NormMulClass R] [IsUltrametricDist R]
 
-/-- **Absolute values of torsion values of `σ` at a CM lattice through Siegel values.** Let
-`d ≡ 7 mod 8` be squarefree, `(c (ℤ τ + ℤ), t, a₁)` a CM lattice, `σ` its reduced sigma function,
-and `ι` a ring homomorphism from `ℂ` into an ultrametric seminormed ring with multiplicative norm
-(such as `ℂ_[p]`). For `r ∈ ℝ²` and `u = c (r₁ τ + r₂)`, `‖ι σ[u]‖ = ‖ι g_r(τ)‖`. -/
+/-- *Absolute values of torsion values of $`\sigma` at a CM lattice through Siegel values.* Let
+$`d \equiv 7 \bmod 8` be squarefree, $`(c (\mathbb{Z} \tau + \mathbb{Z}), t, a_1)` a CM lattice,
+$`\sigma` its reduced sigma function, and {lean}`ι` a ring homomorphism from $`\mathbb{C}` into an
+ultrametric seminormed ring with multiplicative norm (such as $`\mathbb{C}_p`). For
+$`r \in \mathbb{R}^2` and $`u = c (r_1 \tau + r_2)`, $`\|\iota \sigma[u]\| = \|\iota g_r(\tau)\|`.
+-/
 theorem IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunction
     (hd : d % 8 = 7) (hsq : Squarefree d) (h : (c • τ.periodPair).IsCMLattice d t a₁)
     (ι : ℂ →+* R) (r : Fin 2 → ℝ) :
@@ -157,11 +175,13 @@ theorem IsCMLattice.norm_map_torsionValue_reducedSigma_eq_norm_map_siegelFunctio
   exact norm_map_kleinForm_eq_norm_map_siegelFunction ι r τ c
     (h.norm_map_weierstrassCurve_Δ_eq_one hd hsq ι)
 
-/-- **Absolute values of torsion values of `θ` at a CM lattice through Siegel values.** Let
-`d ≡ 7 mod 8` be squarefree, `(c (ℤ τ + ℤ), t, a₁)` a CM lattice with `t = c (r°₁ τ + r°₂)`, `θ` its
-translated theta function, and `ι` a ring homomorphism from `ℂ` into an ultrametric seminormed ring
-with multiplicative norm (such as `ℂ_[p]`). If `u = c (r₁ τ + r₂)` is a torsion point
-(`n u ∈ Λ` with `n ≠ 0`, that is, `r ∈ ℚ²`), then `‖ι θ[u]‖ = ‖ι g_{r + r°}(τ)‖`. -/
+/-- *Absolute values of torsion values of $`\theta` at a CM lattice through Siegel values.* Let
+$`d \equiv 7 \bmod 8` be squarefree, $`(c (\mathbb{Z} \tau + \mathbb{Z}), t, a_1)` a CM lattice with
+$`t = c (r^\circ_1 \tau + r^\circ_2)`, $`\theta` its translated theta function, and {lean}`ι` a ring
+homomorphism from $`\mathbb{C}` into an ultrametric seminormed ring with multiplicative norm (such
+as $`\mathbb{C}_p`). If $`u = c (r_1 \tau + r_2)` is a torsion point ($`n u \in \Lambda` with
+$`n \ne 0`, that is, $`r \in \mathbb{Q}^2`), then
+$`\|\iota \theta[u]\| = \|\iota g_{r + r^\circ}(\tau)\|`. -/
 theorem IsCMLattice.norm_map_torsionValue_translatedTheta_eq_norm_map_siegelFunction
     (hd : d % 8 = 7) (hsq : Squarefree d) {r₀ : Fin 2 → ℝ}
     (h : (c • τ.periodPair).IsCMLattice d (c * (r₀ 0 * τ + r₀ 1)) a₁) (ι : ℂ →+* R)

@@ -11,21 +11,23 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The parity symmetry of the period relation and Hecke equivariance of `r_f^±`
+# The parity symmetry of the period relation and Hecke equivariance of $`r_f^{\pm}`
 
 Let {forward_lean}`ε = !![-1, 0; 0, 1]`. Conjugation $`A \mapsto \varepsilon A \varepsilon` sends a
-determinant-$`n` matrix `(a b; c d)` to `(a -b; -c d)`, again of determinant $`n`, and descends to
-an involution of the projective matrix module $`\mathcal{M}_n`. It normalizes the data of Popa and
+determinant-$`n` matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` to
+$`\begin{pmatrix} a & -b \\ -c & d \end{pmatrix}`, again of determinant $`n`, and descends to an
+involution of the projective matrix module $`\mathcal{M}_n`. It normalizes the data of Popa and
 Zagier's period relation
 
 $`(A) (1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`:
 
 $`\varepsilon S \varepsilon = -S` acts on $`\mathcal{M}_n` as $`S`, on the left and on the right;
 $`\varepsilon T \varepsilon = T^{-1}`, so the ideal $`(1 - T)\cdot\mathcal{R}_n` is preserved; and
-each upper-triangular representative `(a b; 0 d)` of `Γ \ ℳₙ` goes to `(a -b; 0 d)`, which lies in
-the $`\langle T\rangle`-orbit of another representative, so the conjugate of $`T_n^{\infty}` has the
-same $`\langle T\rangle`-orbit sums as $`T_n^{\infty}`. Hence the conjugate of a solution of (A) is
-again a solution.
+each upper-triangular representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of
+$`\Gamma \backslash \mathcal{M}_n` goes to $`\begin{pmatrix} a & -b \\ 0 & d \end{pmatrix}`, which
+lies in the $`\langle T\rangle`-orbit of another representative, so the conjugate of $`T_n^{\infty}`
+has the same $`\langle T\rangle`-orbit sums as $`T_n^{\infty}`. Hence the conjugate of a solution of
+(A) is again a solution.
 
 The conjugate of $`\xi` acts on binary forms by
 $`P \mapsto ((P \mid \varepsilon) \mid \xi) \mid \varepsilon`. Every solution of (A) acts on the
@@ -33,9 +35,9 @@ period polynomials of level-one cusp forms as the Hecke operator $`T_n` (Popa–
 2). Applying this to $`\xi` and to its conjugate shows that the action of $`\xi` commutes with the
 parity involution $`P(X, Y) \mapsto P(-X, Y)` on period polynomials of cusp forms:
 $`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon`. Consequently the even and odd
-period polynomials are Hecke-equivariant, `r_f^± ∣ ξ = r_{Tₙ f}^±`: the maps `f ↦ r_f^±` from
-$`S_k(\operatorname{SL}(2, \mathbb{Z}))` to `W_w^±` intertwine $`T_n` with the action of any
-solution of (A), such as Popa and Zagier's explicit element.
+period polynomials are Hecke-equivariant, $`r_f^{\pm} \mid \xi = r_{T_n f}^{\pm}`: the maps
+$`f \mapsto r_f^{\pm}` from $`S_k(\operatorname{SL}(2, \mathbb{Z}))` to $`W_w^{\pm}` intertwine
+$`T_n` with the action of any solution of (A), such as Popa and Zagier's explicit element.
 
 ## Main definitions
 
@@ -58,7 +60,7 @@ solution of (A), such as Popa and Zagier's explicit element.
   $`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon` for every solution $`\xi` of (A).
 * {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_evenPeriodPolynomial` and
   {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_oddPeriodPolynomial`:
-  `r_f^± ∣ ξ = r_{Tₙ f}^±`.
+  $`r_f^{\pm} \mid \xi = r_{T_n f}^{\pm}`.
 
 ## References
 
@@ -76,9 +78,10 @@ namespace TauCeti
 
 variable {n : ℤ}
 
-/-- The conjugate $`\varepsilon A \varepsilon` of a determinant-{lean}`n` matrix `A = (a b; c d)` by
-the parity matrix {forward_lean}`ε = !![-1, 0; 0, 1]`: the matrix `(a -b; -c d)`, again of
-determinant {lean}`n`. -/
+/-- The conjugate $`\varepsilon A \varepsilon` of a determinant-{lean}`n` matrix
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` by the parity matrix
+{forward_lean}`ε = !![-1, 0; 0, 1]`: the matrix $`\begin{pmatrix} a & -b \\ -c & d \end{pmatrix}`,
+again of determinant {lean}`n`. -/
 def TraceFormulaMatrix.parityConj (A : TraceFormulaMatrix n) : TraceFormulaMatrix n :=
   ⟨!![-1, 0; 0, 1] * A.val * !![-1, 0; 0, 1],
       by rw [det_mul, det_mul, A.property, det_fin_two_of]; ring⟩
@@ -189,9 +192,10 @@ private theorem exists_T_zpow_smul_parityConj_mem_upperTriangularReps
 variable {R : Type*} [CommRing R]
 
 /-- *The conjugate of $`T_n^{\infty}` by the parity matrix is $`T_n^{\infty}` modulo
-$`(1 - T)\cdot\mathcal{R}_n`.* Conjugation sends the representative `(a b; 0 d)` of
-$`\mathcal{M}_n^{\infty}` to `(a -b; 0 d)`, which lies in the $`\langle T\rangle`-orbit of the
-representative `(a b'; 0 d)` with `b' ≡ -b mod d`. -/
+$`(1 - T)\cdot\mathcal{R}_n`.* Conjugation sends the representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of $`\mathcal{M}_n^{\infty}` to
+$`\begin{pmatrix} a & -b \\ 0 & d \end{pmatrix}`, which lies in the $`\langle T\rangle`-orbit of the
+representative $`\begin{pmatrix} a & b' \\ 0 & d \end{pmatrix}` with $`b' \equiv -b \pmod{d}`. -/
 theorem mapDomainLinearMap_parityConj_upperTriangularSum_sub_mem :
     mapDomainLinearMap R R parityConj (upperTriangularSum R n) - upperTriangularSum R n ∈
       LinearMap.range (1 - ofMulAction R SL(2, ℤ) (TraceFormulaMatrixModule n) T) := by
@@ -299,7 +303,7 @@ theorem periodAction_mapDomainLinearMap_parityConj (hw : Even w)
 let {lean}`ξ` be a solution of the period relation (A). For every level-one cusp form {lean}`f` of
 weight $`w + 2`, $`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon`, where
 {forward_lean}`ε = !![-1, 0; 0, 1]` acts by $`P(X, Y) \mapsto P(-X, Y)` and
-`Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
+$`T_n` = {lean}`TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial {k : ℤ}
     (hk : k = w + 2) (hw : Even w) (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]}
     (h : PeriodRelation ℂ n ξ) (f : CuspForm 𝒮ℒ k) :
@@ -312,7 +316,7 @@ theorem PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial {k : �
 
 /-- *Hecke equivariance of the even period polynomial.* Let $`n \ge 1` and let {lean}`ξ` be a
 solution of the period relation (A). For every level-one cusp form {lean}`f` of weight $`w + 2`,
-`r_f^+ ∣ ξ = r_{Tₙ f}^+`, with `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
+$`r_f^{+} \mid \xi = r_{T_n f}^{+}`, with $`T_n` = {lean}`TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_evenPeriodPolynomial {k : ℤ} (hk : k = w + 2) (hw : Even w)
     (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)
     (f : CuspForm 𝒮ℒ k) :
@@ -324,7 +328,7 @@ theorem PeriodRelation.periodAction_evenPeriodPolynomial {k : ℤ} (hk : k = w +
 
 /-- *Hecke equivariance of the odd period polynomial.* Let $`n \ge 1` and let {lean}`ξ` be a
 solution of the period relation (A). For every level-one cusp form {lean}`f` of weight $`w + 2`,
-`r_f^- ∣ ξ = r_{Tₙ f}^-`, with `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
+$`r_f^{-} \mid \xi = r_{T_n f}^{-}`, with $`T_n` = {lean}`TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_oddPeriodPolynomial {k : ℤ} (hk : k = w + 2) (hw : Even w)
     (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)
     (f : CuspForm 𝒮ℒ k) :

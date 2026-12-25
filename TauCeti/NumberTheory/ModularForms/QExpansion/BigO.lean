@@ -7,35 +7,42 @@ module
 
 public import TauCeti.Analysis.Analytic.ConvergenceRadius
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `q`-coefficient vanishing and cusp-function growth
+# $`q`-coefficient vanishing and cusp-function growth
 
-The dictionary between vanishing of the first `N` `q`-coefficients of a periodic function
-on `ℍ` and `O(‖q‖^N)` growth of its cusp function at `0`, in both directions, together with
-the limit of the function's values along `Im τ → ∞`. The general layer asks only for
-analyticity of the cusp function at `0` (with periodicity for the limit); the corollaries
-specialize to modular forms. These are the analytic inputs of the norm step of the
-general-level valence reduction: growth bounds are multiplicative, so they transport
-coefficient vanishing through the norm map to level one.
+The dictionary between vanishing of the first $`N` $`q`-coefficients of a periodic function on
+$`\mathbb{H}` and $`O(\|q\|^N)` growth of its cusp function at $`0`, in both directions, together
+with the limit of the function's values along $`\operatorname{Im} \tau \to \infty`. The general
+layer asks only for analyticity of the cusp function at $`0` (with periodicity for the limit); the
+corollaries specialize to modular forms. These are the analytic inputs of the norm step of the
+general-level valence reduction: growth bounds are multiplicative, so they transport coefficient
+vanishing through the norm map to level one.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.cuspFunction_isBigO_pow_iff_qExpansion_coeff_eq_zero`: the
-  dictionary, for any function on `ℍ` whose cusp function is analytic at `0`.
-* `TauCeti.UpperHalfPlane.tendsto_valueAtInfty`: an `h`-periodic function with cusp
-  function analytic at `0` tends to `valueAtInfty` along `atImInfty`.
-* The `TauCeti.ModularFormClass` corollaries of both, for a modular form on a
-  subgroup with `h` in its strict period set.
+* {forward}`TauCeti.UpperHalfPlane.cuspFunction_isBigO_pow_iff_qExpansion_coeff_eq_zero`: the
+  dictionary, for any function on $`\mathbb{H}` whose cusp function is analytic at $`0`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_valueAtInfty`: an $`h`-periodic function with cusp
+  function analytic at $`0` tends to {name}`UpperHalfPlane.valueAtInfty` along
+  {name}`UpperHalfPlane.atImInfty`.
+* The {forward}`TauCeti.ModularFormClass` corollaries of both, for a modular form on a
+  subgroup with $`h` in its strict period set.
 
 ## References
 
-Ported from AINTLIB's `LeanModularForms` project
-([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), commit `2baa76f742`,
-Apache 2.0, the file
-`projects/LeanModularForms/LeanModularForms/Modularforms/DimGenCongLevels/Auxiliary.lean`),
-generalized to the function level and reproved through Mathlib's power-series uniqueness
-machinery instead of the source's circle-integral bounds.
+Ported from AINTLIB's LeanModularForms project
+([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), commit
+[2baa76f742][AINTLIB-2baa76f], Apache 2.0, the file
+[LeanModularForms/Modularforms/DimGenCongLevels/Auxiliary.lean][Auxiliary]),
+generalized to the function level and reproved through Mathlib's power-series uniqueness machinery
+instead of the source's circle-integral bounds.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[Auxiliary]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Modularforms/DimGenCongLevels/Auxiliary.lean
 -/
 
 open UpperHalfPlane Filter
@@ -48,8 +55,8 @@ noncomputable section
 
 variable {h : ℝ} {f : ℍ → ℂ}
 
-/-- A function on `ℍ` that is `h`-periodic with cusp function analytic at `0` tends to
-`valueAtInfty` along `atImInfty`. -/
+/-- A function on $`\mathbb{H}` that is {lean}`h`-periodic with cusp function analytic at $`0` tends
+to {name}`valueAtInfty` along {name}`atImInfty`. -/
 public lemma tendsto_valueAtInfty (hh : 0 < h) (hper : Function.Periodic (f ∘ ofComplex) h)
     (hfanalytic : AnalyticAt ℂ (cuspFunction h f) 0) :
     Tendsto f atImInfty (𝓝 (valueAtInfty f)) := by
@@ -57,8 +64,8 @@ public lemma tendsto_valueAtInfty (hh : 0 < h) (hper : Function.Periodic (f ∘ 
   exact (hfanalytic.continuousAt.tendsto.comp (qParam_tendsto_atImInfty hh)).congr fun τ ↦
     eq_cuspFunction τ hh.ne' hper
 
-/-- The cusp function of `f` is `O(‖q‖^N)` near `0` if and only if the first `N`
-`q`-coefficients of `f` vanish, provided the cusp function is analytic at `0`. -/
+/-- The cusp function of {lean}`f` is $`O(\|q\|^N)` near $`0` if and only if the first {lean}`N`
+$`q`-coefficients of {lean}`f` vanish, provided the cusp function is analytic at $`0`. -/
 public lemma cuspFunction_isBigO_pow_iff_qExpansion_coeff_eq_zero
     (hfanalytic : AnalyticAt ℂ (cuspFunction h f) 0) {N : ℕ} :
     cuspFunction h f =O[𝓝 (0 : ℂ)] (fun q : ℂ ↦ ‖q‖ ^ N) ↔
@@ -97,7 +104,7 @@ namespace TauCeti.ModularFormClass
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} {h : ℝ} {F : Type*} [FunLike F ℍ ℂ]
 
-/-- Values of a modular form tend to `valueAtInfty` along `atImInfty`. -/
+/-- Values of a modular form tend to {name}`valueAtInfty` along {name}`atImInfty`. -/
 public lemma tendsto_valueAtInfty [ModularFormClass F Γ k] (f : F) (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) :
     Tendsto f atImInfty (𝓝 (valueAtInfty f)) :=
@@ -105,8 +112,8 @@ public lemma tendsto_valueAtInfty [ModularFormClass F Γ k] (f : F) (hh : 0 < h)
     (SlashInvariantFormClass.periodic_comp_ofComplex (k := k) f hΓ)
     (_root_.ModularFormClass.analyticAt_cuspFunction_zero (F := F) (k := k) (f := f) hh hΓ)
 
-/-- The cusp function of a modular form is `O(‖q‖^N)` near `0` if and only if its first `N`
-`q`-coefficients vanish. -/
+/-- The cusp function of a modular form is $`O(\|q\|^N)` near $`0` if and only if its first
+{lean}`N` $`q`-coefficients vanish. -/
 public lemma cuspFunction_isBigO_pow_iff_qExpansion_coeff_eq_zero [ModularFormClass F Γ k]
     (f : F) (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) {N : ℕ} :
     cuspFunction h f =O[𝓝 (0 : ℂ)] (fun q : ℂ ↦ ‖q‖ ^ N) ↔

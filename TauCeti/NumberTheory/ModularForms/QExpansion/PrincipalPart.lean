@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
 
+set_option doc.verso true
+
 /-!
 # Inclusive principal parts of scalar Laurent q-expansions
 

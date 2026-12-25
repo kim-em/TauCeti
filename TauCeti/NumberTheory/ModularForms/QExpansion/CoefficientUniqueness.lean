@@ -8,19 +8,22 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate
 
 import TauCeti.Analysis.Analytic.OfScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient uniqueness from a common cusp-tail sum
 
-Two scalar power series in the same positive-width `q`-parameter have identical coefficients if
-both complete series sum to the same function eventually at `i∞`. The proof uses that the
-`q`-parameter maps the filter at `i∞` onto the punctured neighbourhood of zero. Convergence at one
-nonzero `q`-value gives both series positive radius; their analytic sums therefore extend the
-punctured equality across zero, where uniqueness of scalar power-series coefficients applies.
+Two scalar power series in the same positive-width $`q`-parameter have identical coefficients if
+both complete series sum to the same function eventually at $`i\infty`. The proof uses that the
+$`q`-parameter maps the filter at $`i\infty` onto the punctured neighbourhood of zero. Convergence
+at one nonzero $`q`-value gives both series positive radius; their analytic sums therefore extend
+the punctured equality across zero, where uniqueness of scalar power-series coefficients applies.
 
 ## Main result
 
-* `TauCeti.UpperHalfPlane.coeff_eq_of_hasSum_qParam_atImInfty`: same-function coefficient
+* {forward}`TauCeti.UpperHalfPlane.coeff_eq_of_hasSum_qParam_atImInfty`: same-function coefficient
   uniqueness on a cusp tail.
 -/
 
@@ -31,8 +34,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Same-function coefficient uniqueness on a cusp tail.** If two scalar power series in the
-same positive-width `q`-parameter both sum to the same function eventually at `i∞`, then their
+/-- *Same-function coefficient uniqueness on a cusp tail.* If two scalar power series in the same
+positive-width $`q`-parameter both sum to the same function eventually at $`i\infty`, then their
 coefficients agree at every natural index. The hypotheses assert only the two complete sum
 identities; they do not supply modularity, a product realization, or convergence of either series
 away from the cusp tail. -/

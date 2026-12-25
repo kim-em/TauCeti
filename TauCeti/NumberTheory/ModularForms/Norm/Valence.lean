@@ -7,15 +7,18 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
 public import TauCeti.NumberTheory.ModularForms.Order.SubgroupOrbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valence formula at general level, transported along the norm map
 
-For a finite-index subgroup `Γ ≤ SL(2, ℤ)`, the norm `ModularForm.norm 𝒮ℒ f = ∏_{γ ∈ SL(2, ℤ) / Γ}
-f ∣[k] γ` of a weight-`k` form on `Γ` is a level-one form of weight `k · [SL(2, ℤ) : Γ]`, and its
-divisor is the `Γ`-divisor of `f` pushed forward. This file carries out that push-forward on the
-**interior** of the upper half-plane and reads the level-one valence formula back as the
-general-level one:
+For a finite-index subgroup `Γ ≤ SL(2, ℤ)`, the norm
+`ModularForm.norm 𝒮ℒ f = ∏_{γ ∈ SL(2, ℤ) / Γ} f ∣\[k\] γ` of a weight-`k` form on `Γ` is a level-one
+form of weight `k · \[SL(2, ℤ) : Γ\]`, and its divisor is the `Γ`-divisor of `f` pushed forward.
+This file carries out that push-forward on the *interior* of the upper half-plane and reads the
+level-one valence formula back as the general-level one:
 
 `Σ_{P ∈ Γ \ ℍ} (2 / |Stab_Γ P|) · ord_P f + ord_∞(Nm f) = k · [SL(2, ℤ) : Γ] / 12`.
 
@@ -26,13 +29,12 @@ translate a point `p` into a given `Γ`-orbit `P` number `|Stab_{SL(2, ℤ)} p| 
 therefore turns the level-one weight `1 / e_p` into the general-level weight `2 / |Stab_Γ P|`,
 uniformly in `P`, with no case split on the elliptic points.
 
-The index is the **full** coset index `[SL(2, ℤ) : Γ]`, not the projective one, and correspondingly
+The index is the *full* coset index `[SL(2, ℤ) : Γ]`, not the projective one, and correspondingly
 the weight is read on the matrix stabiliser rather than on the projective order `e_P`. That is the
 only choice under which both sides are correct in odd weight with `-I ∉ Γ`, where the projective
 norm is not even well defined; the projective statement
-`Σ_P (1 / e_P) · ord_P f + (|{±I} ∩ Γ| / 2) · ord_∞(Nm f) =
-  k · [SL(2, ℤ) : ±Γ] / 12` is obtained by multiplying this identity by
-`|{±I} ∩ Γ| / 2`. See
+`Σ_P (1 / e_P) · ord_P f + (|{±I} ∩ Γ| / 2) · ord_∞(Nm f) = k · \[SL(2, ℤ) : ±Γ\] / 12` is obtained
+by multiplying this identity by `|{±I} ∩ Γ| / 2`. See
 `TauCeti.ModularForm.weightedOrderOfVanishingOnSubgroupOrbit`.
 
 ## Main declarations
@@ -46,7 +48,7 @@ norm is not even well defined; the projective statement
   general-level weights of `f` over the `Γ`-orbits inside it.
 * `TauCeti.ModularForm.finsum_weightedOrderOfVanishingOnSubgroupOrbit_eq_finsum_norm`: the global
   form of the same statement, the two divisor sums being equal.
-* `valence_formula_finiteIndex_norm`: **the norm-intermediate general-level valence formula**,
+* `valence_formula_finiteIndex_norm`: *the norm-intermediate general-level valence formula*,
   with the cusp term still read at level one on the norm.
 * `twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer`
   and
@@ -55,7 +57,7 @@ norm is not even well defined; the projective statement
 
 ## Implementation notes
 
-The **cusp** half — distributing `ord_∞(Nm f)` over the cusps of `Γ`, each read in its width
+The *cusp* half — distributing `ord_∞(Nm f)` over the cusps of `Γ`, each read in its width
 parameter — is carried out in `Norm/Cusps.lean`, which combines it with the identity below into
 the full general-level valence formula `TauCeti.ModularForm.valence_formula_finiteIndex`. The
 norm is decomposed orbitwise by
@@ -65,10 +67,10 @@ are summed in
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §3.
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the norm-map route to
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §3.
+* [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the norm-map route to
   general level, used there for the finite-index Sturm bound (`dim_gen_cong_levels`); the
-  redistribution of the *exact* level-one identity carried out here is new.
+  redistribution of the _exact_ level-one identity carried out here is new.
 -/
 
 public section
@@ -83,25 +85,28 @@ namespace ModularForm
 
 variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ} {F : Type*} [FunLike F ℍ ℂ]
 
-/-- **The weighted vanishing order of a form on a `Γ`-orbit**: `2 · ord_P f / |Stab_Γ P|`, the
-summand of the valence formula at general level.
+/-- *The weighted vanishing order of a form on a {lean}`Γ`-orbit*:
+$`2 \cdot \operatorname{ord}_P f / |\operatorname{Stab}_{\Gamma} P|`, the summand of the valence
+formula at general level.
 
-The weight is written through the **matrix** stabiliser order, not through the projective one:
-`Nat.card (stabilizer Γ P) = Nat.card ((center SL(2, ℤ)).subgroupOf Γ) * e_P` by
-`TauCeti.card_stabilizer_eq_card_subgroupOf_mul_card_stabilizer_map`, so the weight is `1 / e_P`
-when `-I ∈ Γ` and `2 / e_P` when `-I ∉ Γ`. That is the right normalisation for the norm map,
-whose weight is `k · [SL(2, ℤ) : Γ]` for the **full** coset index: both sides of the general-level
-formula double when `-I ∉ Γ`, and dividing by `2` there recovers the projective statement
-`∑_P (1 / e_P) · ord_P f + (|{±I} ∩ Γ| / 2) · ord_∞(Nm f) =
-  k · [SL(2, ℤ) : ±Γ] / 12`.
+The weight is written through the *matrix* stabiliser order, not through the projective one:
+$`|\operatorname{Stab}_\Gamma(P)| = |Z(\operatorname{SL}(2, \mathbb{Z})) \cap \Gamma| \cdot e_P` by
+{name}`TauCeti.card_stabilizer_eq_card_subgroupOf_mul_card_stabilizer_map`, so the weight is
+$`1 / e_P` when $`-I \in \Gamma` and $`2 / e_P` when $`-I \notin \Gamma`. That is the right
+normalisation for the norm map, whose weight is
+$`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma]` for the *full* coset index: both sides of the
+general-level formula double when $`-I \notin \Gamma`, and dividing by $`2` there recovers the
+projective statement
+$`\sum_P (1 / e_P) \cdot \operatorname{ord}_P(f) + (|\{\pm I\} \cap \Gamma| / 2) \cdot \operatorname{ord}_\infty(\operatorname{Nm}(f)) = k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \pm\Gamma] / 12`.
 
-At level one this is the same weight: `weightedOrderOfVanishingOnOrbit_eq_two_mul_div` below. -/
+At level one this is the same weight: {forward}`weightedOrderOfVanishingOnOrbit_eq_two_mul_div`
+below. -/
 noncomputable def weightedOrderOfVanishingOnSubgroupOrbit
     [SlashInvariantFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F)
     (o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ) : ℚ :=
   2 * (orderOfVanishingOnSubgroupOrbit f o : ℚ) / (cardStabilizerOnOrbit o : ℚ)
 
-/-- The defining equation of `weightedOrderOfVanishingOnSubgroupOrbit`. -/
+/-- The defining equation of {name}`weightedOrderOfVanishingOnSubgroupOrbit`. -/
 lemma weightedOrderOfVanishingOnSubgroupOrbit_def
     [SlashInvariantFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F)
     (o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ) :
@@ -109,8 +114,8 @@ lemma weightedOrderOfVanishingOnSubgroupOrbit_def
       2 * (orderOfVanishingOnSubgroupOrbit f o : ℚ) / (cardStabilizerOnOrbit o : ℚ) :=
   (rfl)
 
-/-- Evaluating the weighted order on the orbit of `p` recovers twice the pointwise order divided
-by the order of its stabiliser in `Γ`. -/
+/-- Evaluating the weighted order on the orbit of {lean}`p` recovers twice the pointwise order
+divided by the order of its stabiliser in {lean}`Γ`. -/
 @[simp]
 lemma weightedOrderOfVanishingOnSubgroupOrbit_mk
     [SlashInvariantFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (p : ℍ) :
@@ -130,10 +135,11 @@ lemma cardStabilizerOnOrbit_mul_weightedOrderOfVanishingOnSubgroupOrbit
   rw [weightedOrderOfVanishingOnSubgroupOrbit_def]
   exact mul_div_cancel₀ _ (by exact_mod_cast cardStabilizerOnOrbit_ne_zero o)
 
-/-- **The level-one weight is the same weight.** `ord_P f / e_P` is `2 · ord_P f` divided by the
-order of the matrix stabiliser, because `-I` lies in `SL(2, ℤ)` and fixes every point. This is
-what makes `weightedOrderOfVanishingOnSubgroupOrbit` the general-level form of
-`weightedOrderOfVanishingOnOrbit` rather than a second convention. -/
+/-- *The level-one weight is the same weight.* $`\operatorname{ord}_P f / e_P` is
+$`2 \cdot \operatorname{ord}_P f` divided by the order of the matrix stabiliser, because $`-I` lies
+in $`\operatorname{SL}(2, \mathbb{Z})` and fixes every point. This is what makes
+{name}`weightedOrderOfVanishingOnSubgroupOrbit` the general-level form of
+{name}`weightedOrderOfVanishingOnOrbit` rather than a second convention. -/
 lemma weightedOrderOfVanishingOnOrbit_eq_two_mul_div [SlashInvariantFormClass F 𝒮ℒ k] (f : F)
     (q : orbitRel.Quotient SL(2, ℤ) ℍ) :
     weightedOrderOfVanishingOnOrbit f q =
@@ -145,10 +151,11 @@ lemma weightedOrderOfVanishingOnOrbit_eq_two_mul_div [SlashInvariantFormClass F 
   push_cast
   field_simp
 
-/-- **One `Γ`-orbit's share of the level-one weight.** The summand of the level-one weighted
-order at the `SL(2, ℤ)`-orbit of `p` — the number of cosets translating `p` into the `Γ`-orbit
-`o`, times the order there, scaled by the level-one elliptic order — is the general-level
-weighted order at `o`, and vanishes off the fibre. -/
+/-- *One {lean}`Γ`-orbit's share of the level-one weight.* The summand of the level-one weighted
+order at the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of {lean}`p` — the number of cosets
+translating {lean}`p` into the {lean}`Γ`-orbit {lean}`o`, times the order there, scaled by the
+level-one elliptic order — is the general-level weighted order at {lean}`o`, and vanishes off the
+fibre. -/
 private lemma card_fiber_smul_orderOfVanishingOnSubgroupOrbit_mul_ellipticOrder_inv_eq_indicator
     [SlashInvariantFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (p : ℍ)
     (o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ) :
@@ -179,14 +186,14 @@ private lemma card_fiber_smul_orderOfVanishingOnSubgroupOrbit_mul_ellipticOrder_
       card_fiber_orbitOfCosetTranslate_eq_zero p ho]
     simp
 
-/-- **The level-one weight at a point redistributes over the `Γ`-orbits above it.** The weighted
-vanishing order of the norm at the `SL(2, ℤ)`-orbit of `p` is the sum of the general-level
-weighted orders of `f` over the `Γ`-orbits inside that orbit.
+/-- *The level-one weight at a point redistributes over the {lean}`Γ`-orbits above it.* The weighted
+vanishing order of the norm at the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`p` is the sum of
+the general-level weighted orders of {lean}`f` over the {lean}`Γ`-orbits inside that orbit.
 
-This is the local form of the general-level valence formula: each coset of `Γ` in `SL(2, ℤ)`
-contributes one factor to the norm, the cosets landing in one `Γ`-orbit are counted by the
-orbit-stabiliser identity, and the stabiliser weight is exactly what converts that count into
-the weight `2 / |Stab_Γ P|`. -/
+This is the local form of the general-level valence formula: each coset of {lean}`Γ` in
+$`\operatorname{SL}(2, \mathbb{Z})` contributes one factor to the norm, the cosets landing in one
+{lean}`Γ`-orbit are counted by the orbit-stabiliser identity, and the stabiliser weight is exactly
+what converts that count into the weight $`2 / |\operatorname{Stab}_{\Gamma} P|`. -/
 lemma weightedOrderOfVanishingOnOrbit_norm_eq_finsum_mem
     [(Γ : Subgroup (GL (Fin 2) ℝ)).IsFiniteRelIndex 𝒮ℒ]
     [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0)
@@ -219,8 +226,8 @@ lemma weightedOrderOfVanishingOnSubgroupOrbit_nonneg
   have := orderOfVanishingOnSubgroupOrbit_nonneg f o
   positivity
 
-/-- Only finitely many `Γ`-orbits carry nonzero weighted order: the weight cannot create support
-where the order has none. -/
+/-- Only finitely many {lean}`Γ`-orbits carry nonzero weighted order: the weight cannot create
+support where the order has none. -/
 lemma hasFiniteSupport_weightedOrderOfVanishingOnSubgroupOrbit [Γ.FiniteIndex]
     [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) :
     Function.HasFiniteSupport (weightedOrderOfVanishingOnSubgroupOrbit (Γ := Γ) (k := k) f) := by
@@ -228,12 +235,12 @@ lemma hasFiniteSupport_weightedOrderOfVanishingOnSubgroupOrbit [Γ.FiniteIndex]
   simp only [Function.mem_support, ne_eq] at ho ⊢
   exact fun h0 ↦ ho (by rw [weightedOrderOfVanishingOnSubgroupOrbit_def, h0]; simp)
 
-/-- **The interior mass of the norm, redistributed over the `Γ`-orbits.** The level-one weighted
-divisor sum of `ModularForm.norm 𝒮ℒ f` is the general-level weighted divisor sum of `f`.
+/-- *The interior mass of the norm, redistributed over the {lean}`Γ`-orbits.* The level-one weighted
+divisor sum of {lean}`ModularForm.norm 𝒮ℒ f` is the general-level weighted divisor sum of {lean}`f`.
 
-Each `SL(2, ℤ)`-orbit splits into finitely many `Γ`-orbits, and
-`weightedOrderOfVanishingOnOrbit_norm_eq_finsum_mem` evaluates the level-one weight at that orbit
-as the sum of the general-level weights over the pieces. -/
+Each $`\operatorname{SL}(2, \mathbb{Z})`-orbit splits into finitely many {lean}`Γ`-orbits, and
+{name}`weightedOrderOfVanishingOnOrbit_norm_eq_finsum_mem` evaluates the level-one weight at that
+orbit as the sum of the general-level weights over the pieces. -/
 theorem finsum_weightedOrderOfVanishingOnSubgroupOrbit_eq_finsum_norm [Γ.FiniteIndex]
     [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     (∑ᶠ o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ,
@@ -266,20 +273,24 @@ theorem finsum_weightedOrderOfVanishingOnSubgroupOrbit_eq_finsum_norm [Γ.Finite
   by_contra hne
   exact hPI ⟨o, hne, by simpa using ho⟩
 
-/-- **The valence formula at general level, interior part.** For a nonzero weight-`k` modular
-form on a finite-index subgroup `Γ ≤ SL(2, ℤ)`, the weighted divisor sum over `Γ \ ℍ`, together
-with the cusp order of the level-one norm, is `k · [SL(2, ℤ) : Γ] / 12`.
+/-- *The valence formula at general level, interior part.* For a nonzero weight-{lean}`k` modular
+form on a finite-index subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the weighted divisor
+sum over $`\Gamma \backslash \mathbb{H}`, together with the cusp order of the level-one norm, is
+$`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 12`.
 
-`Σ_{P ∈ Γ \ ℍ} (2 / |Stab_Γ P|) · ord_P f + ord_∞(Nm f) = k · [SL(2, ℤ) : Γ] / 12`.
+$`\sum_{P \in \Gamma \backslash \mathbb{H}} (2 / |\operatorname{Stab}_\Gamma(P)|) \cdot \operatorname{ord}_P(f) + \operatorname{ord}_\infty(\operatorname{Nm}(f)) = k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 12`.
 
-This is `valence_formula_weighted` transported along the norm map: the interior mass is already
-indexed by the `Γ`-orbits, weighted as the level-one `1 / e_P` up to the factor
-`|Stab_Γ P| = |{±I} ∩ Γ| · e_P` (see `weightedOrderOfVanishingOnSubgroupOrbit`), and the index
-is the **full** coset index, as it must be for odd weight with `-I ∉ Γ`.
+This is {name}`valence_formula_weighted` transported along the norm map: the interior mass is
+already indexed by the {lean}`Γ`-orbits, weighted as the level-one $`1 / e_P` up to the factor
+$`|\operatorname{Stab}_\Gamma(P)| = |\{\pm I\} \cap \Gamma| \cdot e_P` (see
+{name}`weightedOrderOfVanishingOnSubgroupOrbit`), and the index is the *full* coset index, as it
+must be for odd weight with $`-I \notin \Gamma`.
 
-The cusp term is still read at level one, on the norm. Distributing it over the cusps of `Γ`,
+The cusp term is still read at level one, on the norm. Distributing it over the cusps of {lean}`Γ`,
 each weighted by its width, is the remaining step of the general-level formula; the norm's
-`q`-expansion order at `∞` is decomposed in `TauCeti.ModularForm.qExpansion_one_norm_order_eq`. -/
+$`q`-expansion order at $`\infty` is decomposed in
+{name (scope := "TauCeti.NumberTheory.ModularForms.Norm.Trace")}`TauCeti.ModularForm.qExpansion_one_norm_order_eq`.
+-/
 theorem valence_formula_finiteIndex_norm [Γ.FiniteIndex]
     [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     (∑ᶠ o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ,
@@ -293,13 +304,14 @@ theorem valence_formula_finiteIndex_norm [Γ.FiniteIndex]
   push_cast
   ring
 
-/-! ### Consequences for a single orbit -/
+/-! # Consequences for a single orbit -/
 
-/-- **The mass at one orbit is bounded by the total mass.** Every other term of the general-level
-valence formula is nonnegative, so `24 · ord_P f ≤ k · [SL(2, ℤ) : Γ] · |Stab_Γ P|` for a nonzero
-form — the general-level counterpart of
-`TauCeti.ModularForm.twelve_mul_orderOfVanishingOnOrbit_le_weight_mul_ellipticOrder`, with the
-`24` in place of `12` because the weight is read on the matrix stabiliser. -/
+/-- *The mass at one orbit is bounded by the total mass.* Every other term of the general-level
+valence formula is nonnegative, so
+$`24 \cdot \operatorname{ord}_P f \le k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] \cdot |\operatorname{Stab}_{\Gamma} P|`
+for a nonzero form — the general-level counterpart of
+{name}`TauCeti.ModularForm.twelve_mul_orderOfVanishingOnOrbit_le_weight_mul_ellipticOrder`, with the
+$`24` in place of $`12` because the weight is read on the matrix stabiliser. -/
 theorem twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer
     [Γ.FiniteIndex]
     [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0)
@@ -322,9 +334,9 @@ theorem twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_c
         (cardStabilizerOnOrbit o : ℚ) := by linarith
   exact_mod_cast hq
 
-/-- **A small enough weighted degree forces vanishing order zero at an orbit.** If `f` is nonzero
-this says that `f` does not vanish there; the statement also covers the zero form, whose vanishing
-order is zero by convention. -/
+/-- *A small enough weighted degree forces vanishing order zero at an orbit.* If {lean}`f` is
+nonzero this says that {lean}`f` does not vanish there; the statement also covers the zero form,
+whose vanishing order is zero by convention. -/
 theorem
     orderOfVanishingOnSubgroupOrbit_eq_zero_of_weight_mul_index_mul_cardStabilizer_lt_twentyFour
     [Γ.FiniteIndex]

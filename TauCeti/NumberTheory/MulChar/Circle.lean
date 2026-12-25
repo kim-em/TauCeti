@@ -10,12 +10,14 @@ public import Mathlib.GroupTheory.Torsion
 public import Mathlib.NumberTheory.MulChar.Basic
 import Mathlib.Analysis.Normed.Ring.Finite
 
+set_option doc.verso true
+
 /-!
 # Circle-valued multiplicative characters
 
 For a commutative monoid with torsion unit group, complex multiplicative characters are
 equivalent to circle-valued homomorphisms on units. The equivalence refines Mathlib's
-`MulChar.mulEquivToUnitHom` using `IsOfFinOrder.norm_eq_one` for the character values.
+{name}`MulChar.mulEquivToUnitHom` using {name}`IsOfFinOrder.norm_eq_one` for the character values.
 -/
 
 public noncomputable section

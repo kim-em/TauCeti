@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.NumberTheory.NumberField.CMField.GaussianNorm
 
+set_option doc.verso true
+
 /-!
 # The logarithmic window for the level of a theta-lift chain
 
@@ -19,8 +21,12 @@ length of the chain, the mean of the log weights, the auxiliary level and the ro
 We bound that endpoint and show how a prime-in-windows estimate supplies a level prime together
 with an algebraic integer of the prescribed conjugate product.
 
-The endpoint and the choice of a level prime follow `New.Parameters.logLevelMin` and
-`New.Parameters.exists_prime_log_mem_Icc_mul_star_eq` in lsernau/grh-lean at `72fead1`.
+The endpoint and the choice of a level prime follow the source's definition
+New.Parameters.logLevelMin and
+[New.Parameters.exists\_prime\_log\_mem\_Icc\_mul\_star\_eq][Existence-513] in
+lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
+
+[Existence-513]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L513
 -/
 
 public noncomputable section
@@ -29,9 +35,9 @@ open NumberField NumberField.IsCMField Real Set
 
 namespace TauCeti.ThetaLift
 
-/-- The lower endpoint of the window for the logarithm of the level prime. Here `m` is the length
-of the chain, `meanLogWeight` is the mean of the logarithmic weights, `M` is the auxiliary level,
-`D` is the root discriminant and `L` is the logarithm of the scale. -/
+/-- The lower endpoint of the window for the logarithm of the level prime. Here {lean}`m` is the
+length of the chain, {lean}`meanLogWeight` is the mean of the logarithmic weights, {lean}`M` is the
+auxiliary level, {lean}`D` is the root discriminant and {lean}`L` is the logarithm of the scale. -/
 def logLevelMin (m : ℕ) (meanLogWeight M D L : ℝ) : ℝ :=
   m * meanLogWeight + ((m : ℝ) - 1) * log (M * D / (2 * π)) - (15 / 2) * L
 
@@ -40,9 +46,9 @@ theorem logLevelMin_def (m : ℕ) (meanLogWeight M D L : ℝ) :
     logLevelMin m meanLogWeight M D L =
       m * meanLogWeight + ((m : ℝ) - 1) * log (M * D / (2 * π)) - (15 / 2) * L := (rfl)
 
-/-- The lower endpoint is between `m * L` and `24 * m * L` when `2 ≤ m`, `log (2 * π) ≤ L`,
-the mean log weight is in `[0,L]`, the auxiliary level is in `[exp(20L),exp(22L)]` and the
-root discriminant is in `[1,exp L]`. -/
+/-- The lower endpoint is between $`m \cdot L` and $`24 \cdot m \cdot L` when $`2 \le m`,
+{lean}`log (2 * π) ≤ L`, the mean log weight is in $`[0,L]`, the auxiliary level is in
+$`[\exp(20L),\exp(22L)]` and the root discriminant is in {lean}`[1,exp L]`. -/
 theorem logLevelMin_mem_Icc {m : ℕ} {w M D L : ℝ} (hm : 2 ≤ m) (hL : log (2 * π) ≤ L)
     (hw : w ∈ Icc 0 L) (hM : M ∈ Icc (exp (20 * L)) (exp (22 * L)))
     (hD : D ∈ Icc 1 (exp L)) : logLevelMin m w M D L ∈ Icc (m * L) (24 * m * L) := by
@@ -68,8 +74,8 @@ theorem logLevelMin_mem_Icc {m : ℕ} {w M D L : ℝ} (hm : 2 ≤ m) (hL : log (
   · nlinarith [mul_le_mul_of_nonneg_left hw.2 (Nat.cast_nonneg m),
       mul_le_mul_of_nonneg_left hhi hm₀]
 
-/-- Choose a level prime from the available logarithmic windows of width `W` at a lower
-endpoint `U` in the covered range. The modulus is divisible by `4`, so the prime is an
+/-- Choose a level prime from the available logarithmic windows of width {lean}`W` at a lower
+endpoint {lean}`U` in the covered range. The modulus is divisible by $`4`, so the prime is an
 integral relative norm in the CM field with the prescribed root of unity. -/
 theorem exists_prime_log_mem_Icc_mul_complexConj_eq
     {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]

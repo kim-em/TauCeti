@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Satake
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.NumberTheory.ModularForms.Newforms.Embedding.Nebentypus
 
+set_option doc.verso true
+
 /-!
 # Galois conjugation of Satake parameters
 

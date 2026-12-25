@@ -8,17 +8,20 @@ module
 public import TauCeti.NumberTheory.ModularForms.QExpansion.PrincipalPart
 public import TauCeti.NumberTheory.ModularForms.WeakForm.Basic
 public import TauCeti.LinearAlgebra.LinearMap.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusive principal maps on scalar weak forms
 
-The carrier uses the existing `IsWeakForm Γ k` predicate and its linear closure API. For a
-finite-index subgroup Γ, the actual cusp germ is meromorphic at its positive strict level.
-The principal map records the Laurent coefficients of this same function at exponents −n,
-including zero. Its kernel is an analytic zero-cusp germ and an attained fibre is a translate
-of that kernel. The full-group scalar exponent-zero case is Γ = ⊤. An attained datum has a
-unique preimage precisely when the kernel is zero, by the generic linear-map criterion.
-No vector-valued reconstruction, dimension, surjectivity or cokernel result is asserted.
+The carrier uses the existing {forward_lean (ns := TauCeti)}`IsWeakForm Γ k` predicate and its
+linear closure API. For a finite-index subgroup Γ, the actual cusp germ is meromorphic at its
+positive strict level. The principal map records the Laurent coefficients of this same function at
+exponents −n, including zero. Its kernel is an analytic zero-cusp germ and an attained fibre is a
+translate of that kernel. The full-group scalar exponent-zero case is Γ = ⊤. An attained datum has a
+unique preimage precisely when the kernel is zero, by the generic linear-map criterion. No
+vector-valued reconstruction, dimension, surjectivity or cokernel result is asserted.
 -/
 
 public noncomputable section

@@ -10,45 +10,57 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Sum
 import TauCeti.Data.ZMod.OnePoint
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Periodic
 import TauCeti.NumberTheory.ModularForms.Newforms.Descent.LevelCommute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descent commutes with the level-raise
 
-Miyake's Lemma 4.6.6 (2): for a prime `p ∣ N` and `l` coprime to `p`, the descent slash sum at
-level `l N` of the level-raise `V_l f` of `f ∈ S_k(Γ₁(N), χ)` is the level-raise of the descent
-slash sum of `f` at level `N`, provided `χ` is the pull-back of a character modulo `N / p`. The
-upper-triangular members `!![1, b; 0, p]` of the two families are
-matched by the permutation `b ↦ l b mod p` of the residues, and the extra members (present when
-`p² ∤ N`) by conjugating the level-`l N` one back to level `N`, where the nebentypus shows the
-two candidates give the same slash.
+Miyake's Lemma 4.6.6 (2): for a prime $`p \mid N` and $`l` coprime to $`p`, the descent slash sum at
+level $`l N` of the level-raise $`V_l f` of $`f \in S_k(\Gamma_1(N), \chi)` is the level-raise of
+the descent slash sum of $`f` at level $`N`, provided $`\chi` is the pull-back of a character modulo
+$`N / p`. The upper-triangular members {forward_lean}`!![1, b; 0, p]` of the two families are
+matched by the permutation $`b \mapsto l b \bmod p` of the residues, and the extra members (present
+when $`p^2 \nmid N`) by conjugating the level-$`l N` one back to level $`N`, where the nebentypus
+shows the two candidates give the same slash.
 
 The identity is what lets the descent be computed piece by piece on the squarefree decomposition
-(`Newforms/SquarefreeDecomposition.lean`): the pieces are level-raises `V_q F_q`, and the descent
-of each is `V_q` of the descent of `F_q`, a form supported on the multiples of `q`. That is how
-the coefficient formula of the descent, the core of Miyake's Lemma 4.6.14, is proved.
+({module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.SquarefreeDecomposition`): the pieces
+are level-raises $`V_q F_q`, and the descent of each is $`V_q` of the descent of $`F_q`, a form
+supported on the multiples of $`q`. That is how the coefficient formula of the descent, the core of
+Miyake's Lemma 4.6.14, is proved.
 
 ## Main results
 
-* `TauCeti.descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_modFormCharSpace`, and its cusp-form
-  case `TauCeti.descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_cuspFormCharSpace`:
-  `descendSlash k p (l N) (V_l f) =
-  l ^ (1 - k) • (descendSlash k p N f ∣[k] diag(l, 1))`, that is, `V_l` of the descent.
+* {forward}`TauCeti.descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_modFormCharSpace`, and its
+  cusp-form case
+  {forward}`TauCeti.descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_cuspFormCharSpace`:
+  $`\operatorname{descendSlash}(k, p, l N, V_l f) = l^{1 - k} \cdot (\operatorname{descendSlash}(k, p, N, f) \mid_k \operatorname{diag}(l, 1))`,
+  that is, $`V_l` of the descent.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelCommute.lean`
-(`level_commute_delta` and its `delta_*` helpers, `descendCosetList_slash_sum_rep_invariance`,
-`extra_rep_levelRaise_bridge`). The source's `modularFormLevelRaise` is this repository's
-`ModularForm.levelRaise`, its `levelRaiseConjOfDvd` is `conjScale`, and its explicit coset list is
-the family `descendMatrix`; the statements are re-proved on those. The source's
-`level_commute_delta` also assumes `l ∣ N / p`, which the argument does not use, so it is
-dropped here.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelCommute.lean][LevelCommute]
+(level-commutation lemma and its delta helpers,
+[descendCosetList_slash_sum_rep_invariance][LevelCommute-146], extra-representative level-raise
+bridge lemma). The source's level-raise operator is this
+repository's {name (full := TauCeti.ModularForm.levelRaise)}`ModularForm.levelRaise`, its
+conjugation-by-scaling map is {forward_lean (ns := TauCeti)}`conjScale`, and its explicit coset list
+is the family {forward_lean (ns := TauCeti)}`descendMatrix`; the statements are re-proved on those.
+The source's level-commutation lemma also assumes $`l \mid N / p`, which the argument does not use,
+so it is dropped here.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.6.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.6.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[LevelCommute]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelCommute.lean
+[LevelCommute-146]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/LevelCommute.lean#L146
 -/
 
 public section
@@ -61,10 +73,11 @@ namespace TauCeti
 
 variable {p l : ℕ} (k : ℤ)
 
-/-- **An upper-triangular member of the family, after the level-raise.** For `f` of level `Γ₁(M)`,
-`(V_l f) ∣[k] !![1, b; 0, p]` is `V_l` of `f ∣[k] !![1, l b mod p; 0, p]`: `diag(l, 1)` moves past
-`!![1, b; 0, p]` at the cost of the shift `T ^ (l b div p)` (`scaleRep_mul_upperTriRep`), which
-`f` absorbs. -/
+/-- *An upper-triangular member of the family, after the level-raise.* For {lean}`f` of level
+$`\Gamma_1(M)`, $`(V_l f) \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}` is $`V_l` of
+$`f \mid_k \begin{pmatrix} 1 & l b \bmod p \\ 0 & p \end{pmatrix}`: $`\operatorname{diag}(l, 1)`
+moves past {forward_lean}`!![1, b; 0, p]` at the cost of the shift $`T^{l b \operatorname{div} p}`
+({name}`scaleRep_mul_upperTriRep`), which {lean}`f` absorbs. -/
 private theorem coe_levelRaise_slash_upperTriRep_eq_smul_slash {M : ℕ} (hp : p.Prime)
     [NeZero l] (f : ModularForm ((Gamma1 M).map (mapGL ℝ)) k) (b : Fin p) :
     ⇑(ModularForm.levelRaise l (Gamma1_map_le_conjAct_scaleGL M l) f) ∣[k]
@@ -83,8 +96,8 @@ private theorem coe_levelRaise_slash_upperTriRep_eq_smul_slash {M : ℕ} (hp : p
     scaleRep_mul_upperTriRep p (NeZero.pos l) b (Nat.mod_lt _ hp.pos) hqr, map_mul, map_mul,
     Matrix.SpecialLinearGroup.map_mapGL, SlashAction.slash_mul, hT, SlashAction.slash_mul]
 
-/-- The level-`l N` extra matrix modulo `N / p`: its diagonal entries are `1`, and `c`, the
-lower-left entry divided by `l`, is `0`. -/
+/-- The level-$`l N` extra matrix modulo $`N / p`: its diagonal entries are $`1`, and {lean}`c`, the
+lower-left entry divided by {lean}`l`, is $`0`. -/
 private theorem descendExtraGamma_mul_left_mod_div {N : ℕ} (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) [NeZero l] (hpl : Nat.Coprime p l) {c : ℤ}
     (hc : descendExtraGamma p (l * N) 1 0 = l * c) :
@@ -122,8 +135,8 @@ private theorem descendExtraGamma_mul_left_mod_div {N : ℕ} (hp : p.Prime) (hpN
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr
     ((mul_dvd_mul_iff_left (Nat.cast_ne_zero.mpr (NeZero.ne l))).mp h10)
 
-/-- The entries of the quotient of the conjugated level-`l N` extra matrix by the level-`N` one
-that the residue computations read. -/
+/-- The entries of the quotient of the conjugated level-$`l N` extra matrix by the level-{lean}`N`
+one that the residue computations read. -/
 private theorem conjScale_descendExtraGamma_mul_inv_apply {N : ℕ} {c : ℤ}
     (hc : descendExtraGamma p (l * N) 1 0 = l * c) :
     (conjScale l (descendExtraGamma p (l * N)) c hc * (descendExtraGamma p N)⁻¹) 0 1 =
@@ -139,8 +152,8 @@ private theorem conjScale_descendExtraGamma_mul_inv_apply {N : ℕ} {c : ℤ}
     simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
       Matrix.adjugate_fin_two, coe_conjScale, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The quotient of the conjugated level-`l N` extra matrix by the level-`N` one has upper-right
-entry `0` modulo `p`, and lower row `(0, 1)` modulo `N / p`. -/
+/-- The quotient of the conjugated level-$`l N` extra matrix by the level-{lean}`N` one has
+upper-right entry $`0` modulo {lean}`p`, and lower row $`(0, 1)` modulo $`N / p`. -/
 private theorem conjScale_descendExtraGamma_mul_inv_mod {N : ℕ} (hp : p.Prime) (hpN : p ∣ N)
     (hpsq : ¬ p ^ 2 ∣ N) [NeZero l] (hpl : Nat.Coprime p l) {c : ℤ}
     (hc : descendExtraGamma p (l * N) 1 0 = l * c) :
@@ -185,14 +198,17 @@ private theorem conjScale_descendExtraGamma_mul_inv_mod {N : ℕ} (hp : p.Prime)
     rw [hcN, h11, m₂ 0 0, Matrix.one_apply_eq]
     ring
 
-/-- **The two extra members give the same slash.** For `p ∥ N`, `l` coprime to `p`, and
-`f ∈ S_k(Γ₁(N), χ)` with `χ` pulled back from `χ₀` modulo `N / p`: conjugating the level-`l N`
-extra matrix `descendExtraGamma p (l N)` back to level `N` by `diag(l, 1)`, then slashing `f` by
-`!![1, 0; 0, p]` times it, is the same as with the level-`N` extra matrix `descendExtraGamma p N`.
-The quotient `δ` of the two candidates has upper-right entry `0` modulo `p` and lower row
-`(0, 1)` modulo `N / p` (`conjScale_descendExtraGamma_mul_inv_mod`), so
-`!![1, 0; 0, p] δ = β !![1, 0; 0, p]` with `β ∈ Γ₀(N)` of lower-right entry `1` modulo `N / p`, on
-which the nebentypus is trivial. -/
+/-- *The two extra members give the same slash.* For $`p \parallel N`, {lean}`l` coprime to
+{lean}`p`, and $`f \in S_k(\Gamma_1(N), \chi)` with {lean}`χ` pulled back from {lean}`χ₀` modulo
+$`N / p`: conjugating the level-$`l N` extra matrix $`\operatorname{descendExtraGamma}(p, l(N))`
+back to level {lean}`N` by $`\operatorname{diag}(l, 1)`, then slashing {lean}`f` by
+{lean}`!![1, 0; 0, p]` times it, is the same as with the level-{lean}`N` extra matrix
+{lean}`descendExtraGamma p N`. The quotient $`\delta` of the two candidates has upper-right entry
+$`0` modulo {lean}`p` and lower row $`(0, 1)` modulo $`N / p`
+({name}`conjScale_descendExtraGamma_mul_inv_mod`), so
+$`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix} \delta = \beta \begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`
+with $`\beta \in \Gamma_0(N)` of lower-right entry $`1` modulo $`N / p`, on which the nebentypus is
+trivial. -/
 private theorem slash_map_upperTriRep_zero_mul_mapGL_conjScale_eq {N : ℕ} (hp : p.Prime)
     (hpN : p ∣ N) (hpsq : ¬ p ^ 2 ∣ N) [NeZero l] (hpl : Nat.Coprime p l)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
@@ -237,10 +253,11 @@ private theorem slash_map_upperTriRep_zero_mul_mapGL_conjScale_eq {N : ℕ} (hp 
     rw [hδ, inv_mul_cancel_right]
   rw [hδγ, map_mul, ← mul_assoc, hfacR, mul_assoc, SlashAction.slash_mul, hfβ]
 
-/-- **Multiplication by `l` on the descent's index set.** On the `p` upper-triangular members it
-is the permutation `mulModEquiv` of the residues modulo `p`; the extra member, when there is
-one, is fixed — read through `descendIndexEquiv`, it is the permutation of `OnePoint (ZMod p)`
-fixing `∞`, which for the prime `p` here is the projective line over `ZMod p`. -/
+/-- *Multiplication by {lean}`l` on the descent's index set.* On the {lean}`p` upper-triangular
+members it is the permutation {name}`mulModEquiv` of the residues modulo {lean}`p`; the extra
+member, when there is one, is fixed — read through {name}`descendIndexEquiv`, it is the permutation
+of {lean}`OnePoint (ZMod p)` fixing $`\infty`, which for the prime {lean}`p` here is the projective
+line over {lean}`ZMod p`. -/
 private noncomputable def descendIndexMulPerm (hp : p.Prime) (hpl : Nat.Coprime p l) (N : ℕ) :
     Equiv.Perm (Fin (descendMatrixCount p N)) :=
   haveI : NeZero p := ⟨hp.ne_zero⟩
@@ -250,9 +267,9 @@ private noncomputable def descendIndexMulPerm (hp : p.Prime) (hpl : Nat.Coprime 
   else
     (descendIndexEquiv p N h).symm.permCongr (onePointMulPerm p hpl.symm)
 
-/-- **The index map between the two descent families**: the two families have the same size
-(`descendMatrixCount_mul_left_of_coprime`), and the level-`l N` member at an index is the
-level-`N` member at `l` times it. -/
+/-- *The index map between the two descent families*: the two families have the same size
+({name}`descendMatrixCount_mul_left_of_coprime`), and the level-$`l N` member at an index is the
+level-{lean}`N` member at {lean}`l` times it. -/
 private noncomputable def descendIndexMulEquiv (hp : p.Prime) (hpl : Nat.Coprime p l) (N : ℕ) :
     Fin (descendMatrixCount p (l * N)) ≃ Fin (descendMatrixCount p N) :=
   (finCongr (descendMatrixCount_mul_left_of_coprime hpl N)).trans (descendIndexMulPerm hp hpl N)
@@ -296,8 +313,8 @@ private theorem val_descendIndexMulEquiv_of_le (hp : p.Prime) (hpl : Nat.Coprime
     (descendIndexMulEquiv hp hpl N v).val = v.val :=
   val_descendIndexMulPerm_of_le hp hpl N (w := finCongr _ v) hv
 
-/-- An upper-triangular member of the level-`l N` family, on `V_l f`, is `V_l` of the matching
-member of the level-`N` family on `f`. -/
+/-- An upper-triangular member of the level-$`l N` family, on $`V_l f`, is $`V_l` of the matching
+member of the level-{lean}`N` family on {lean}`f`. -/
 private theorem coe_levelRaise_slash_descendMatrix_of_lt {N : ℕ} (hp : p.Prime)
     (hpl : Nat.Coprime p l) [NeZero l] (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)
     {v : Fin (descendMatrixCount p (l * N))} (hv : v.val < p) :
@@ -314,8 +331,8 @@ private theorem coe_levelRaise_slash_descendMatrix_of_lt {N : ℕ} (hp : p.Prime
   congr 4
   exact Fin.ext (val_descendIndexMulEquiv_of_lt hp hpl N hv).symm
 
-/-- The extra member of the level-`l N` family, on `V_l f`, is `V_l` of the extra member of the
-level-`N` family on `f`. -/
+/-- The extra member of the level-$`l N` family, on $`V_l f`, is $`V_l` of the extra member of the
+level-{lean}`N` family on {lean}`f`. -/
 private theorem coe_levelRaise_slash_descendMatrix_of_le {N : ℕ} (hp : p.Prime)
     (hpN : p ∣ N) [NeZero l] (hpl : Nat.Coprime p l) {χ : (ZMod N)ˣ →* ℂˣ}
     {χ₀ : (ZMod (N / p))ˣ →* ℂˣ} (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN)))
@@ -358,10 +375,12 @@ private theorem coe_levelRaise_slash_descendMatrix_of_le {N : ℕ} (hp : p.Prime
     ← mul_assoc, SlashAction.slash_mul,
     slash_map_upperTriRep_zero_mul_mapGL_conjScale_eq k hp hpN hpsq hpl hcomp hf hc]
 
-/-- **The descent commutes with the level-raise** (Miyake, Lemma 4.6.6 (2)). For a prime `p ∣ N`,
-`l` coprime to `p`, and `f ∈ M_k(Γ₁(N), χ)` with `χ` the pull-back of a character modulo `N / p`,
-the descent slash sum at level `l N` of `V_l f` is `V_l` of the descent slash sum of `f` at level
-`N`: `descendSlash k p (l N) (V_l f) = l ^ (1 - k) • (descendSlash k p N f ∣[k] diag(l, 1))`. -/
+/-- *The descent commutes with the level-raise* (Miyake, Lemma 4.6.6 (2)). For a prime $`p \mid N`,
+{lean}`l` coprime to {lean}`p`, and $`f \in M_k(\Gamma_1(N), \chi)` with {lean}`χ` the pull-back of
+a character modulo $`N / p`, the descent slash sum at level $`l N` of $`V_l f` is $`V_l` of the
+descent slash sum of {lean}`f` at level {lean}`N`:
+$`\operatorname{descendSlash}(k, p, l N, V_l f) = l^{1 - k} \cdot (\operatorname{descendSlash}(k, p, N, f) \mid_k \operatorname{diag}(l, 1))`.
+-/
 theorem descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_modFormCharSpace {N : ℕ} (hp : p.Prime)
     (hpN : p ∣ N)
     (hpl : Nat.Coprime p l) {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
@@ -379,9 +398,11 @@ theorem descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_modFormCharSpace {N 
   · exact coe_levelRaise_slash_descendMatrix_of_lt k hp hpl f hv
   · exact coe_levelRaise_slash_descendMatrix_of_le k hp hpN hpl hcomp hf hv
 
-/-- **The descent commutes with the level-raise, on cusp forms.** For a prime `p ∣ N`, `l`
-coprime to `p`, and `f ∈ S_k(Γ₁(N), χ)` with `χ` the pull-back of a character modulo `N / p`,
-`descendSlash k p (l N) (V_l f) = l ^ (1 - k) • (descendSlash k p N f ∣[k] diag(l, 1))`. -/
+/-- *The descent commutes with the level-raise, on cusp forms.* For a prime $`p \mid N`, {lean}`l`
+coprime to {lean}`p`, and $`f \in S_k(\Gamma_1(N), \chi)` with {lean}`χ` the pull-back of a
+character modulo $`N / p`,
+$`\operatorname{descendSlash}(k, p, l N, V_l f) = l^{1 - k} \cdot (\operatorname{descendSlash}(k, p, N, f) \mid_k \operatorname{diag}(l, 1))`.
+-/
 theorem descendSlash_coe_levelRaise_mul_left_of_comp_of_mem_cuspFormCharSpace {N : ℕ} (hp : p.Prime)
     (hpN : p ∣ N) (hpl : Nat.Coprime p l) {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN)))

@@ -14,6 +14,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The transfer budget at marked primes of a theta lift
 
@@ -21,11 +23,13 @@ Passing Hecke operators through a theta-lift chain costs a transfer exponent for
 prime and a charge for the columns other than the long rows at its inducing places. For primes
 below the chain length, the separation of scales pays for the entire charge. For larger primes,
 the signed Frobenius has trivial base class, so the main part of the charge is paid by the short
-weight at each inducing place, all of which are then of base class `1`.
+weight at each inducing place, all of which are then of base class $`1`.
 
-The estimate corresponds to `New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le`
-in `New/UpperBound/Divisibility/MarkedPrimes.lean` of lsernau/grh-lean at
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The estimate corresponds to the source's lemma on marked data bounding the cardinality times the
+transfer exponent plus the sum over low columns in
+[New/UpperBound/Divisibility/MarkedPrimes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/UpperBound/Divisibility/MarkedPrimes.lean)
+of lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -34,7 +38,7 @@ open Finset
 
 namespace TauCeti.ThetaLift
 
-/-- The denominator-cleared transfer exponent is paid for by the total order `a`. -/
+/-- The denominator-cleared transfer exponent is paid for by the total order {lean}`a`. -/
 private theorem transferExponent_le {x X a m p r f n : ℝ} (hx : 2 ≤ x)
     (hm : m ≤ x) (hp : p ≤ X) (hr : r ≤ x) (hf : f ≤ x ^ 12) (hn : n ≤ x ^ 7)
     (hX : x ^ 61 ≤ X) (ha : X ^ 2 ≤ a)
@@ -81,7 +85,7 @@ private theorem mul_shortWeight_add_slack_le {x X a m p r : ℝ} (hx : 2 ≤ x)
 
 open Classical in
 /-- The charge for one inducing place is paid by the per-place budget, with a short weight
-credited at places of base class `1`. -/
+credited at places of base class $`1`. -/
 private theorem mul_lowColumns_le {C : Type*} [Monoid C] {c σ : C} {lc m p : ℕ}
     {x X a : ℝ} (hp : 1 < p) (hm₂ : 2 ≤ m) (hm : (m : ℝ) ≤ x)
     (hpX : (p : ℝ) ≤ X) (hX : x ^ 61 ≤ X) (ha : X ^ 2 ≤ a)
@@ -122,15 +126,15 @@ private theorem mul_lowColumns_le {C : Type*} [Monoid C] {c σ : C} {lc m p : �
       · exact le_rfl))
 
 open Classical in
-/-- Bound the combined transfer and column charges for a set `Λ` of marked primes. Here `m`
-is the chain length, `n` its final rank, `p` the rational prime, `X` the second cutoff, and `a`
-the total order. The number `f` of places is the cardinality of `G`. The weight is `b` on the
-base-class-`−1` set `B` and `a / X` elsewhere.
+/-- Bound the combined transfer and column charges for a set {lean}`Λ` of marked primes. Here
+{lean}`m` is the chain length, {lean}`n` its final rank, {lean}`p` the rational prime, {lean}`X` the
+second cutoff, and {lean}`a` the total order. The number $`f` of places is the cardinality of
+{lean}`G`. The weight is {lean}`b` on the base-class-$`-1` set {lean}`B` and $`a / X` elsewhere.
 
-The orbit premise says that each marked prime is induced by a base-class-`1` place, and all
-places inducing that prime lie in the same signed Frobenius orbit. The budget is
-`2 * f * a / (m * p)` plus one short weight for each marked inducing place of base class `1`.
-In particular the budget fits the base loss per lift when `2 ≤ (log b)^2`. -/
+The orbit premise says that each marked prime is induced by a base-class-$`1` place, and all places
+inducing that prime lie in the same signed Frobenius orbit. The budget is
+$`2 \cdot f \cdot a / (m \cdot p)` plus one short weight for each marked inducing place of base
+class $`1`. In particular the budget fits the base loss per lift when $`2 \le (\log b)^2`. -/
 theorem card_mul_transferExponent_add_sum_lowColumns_le
     {G C ι : Type*} [Monoid G] [Fintype G] [Monoid C] [HasDistribNeg C]
     {cls : G →* C} {g : G} {w : G → ι} {Λ : Finset ι} {B : Finset G} {lc : G → ℕ}

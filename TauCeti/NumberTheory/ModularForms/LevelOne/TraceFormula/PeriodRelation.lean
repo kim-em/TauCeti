@@ -17,10 +17,13 @@ Popa and Zagier's proof of the Eichler–Selberg trace formula starts from an el
 group ring $`\mathcal{R}_n = \mathbb{Q}[\mathcal{M}_n]` (written $`T_n` with a tilde in their paper)
 satisfying the _period relation_
 $`(A) (1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`, where
-`S = (0 -1; 1 0)` and `T = (1 1; 0 1)` act on $`\mathcal{M}_n` by left and right multiplication and
-$`T_n^{\infty}` is the formal sum of the upper-triangular representatives of `Γ \ ℳₙ`. This file
-defines the predicate `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ` expressing (A) for
-$`\xi \in \mathcal{R}_n` and proves that it has a solution for every $`n`.
+$`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` and
+$`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` act on $`\mathcal{M}_n` by left and right
+multiplication and $`T_n^{\infty}` is the formal sum of the upper-triangular representatives of
+$`\Gamma \backslash \mathcal{M}_n`. This file defines the predicate
+{forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation` applied to $`k`, $`n` and $`\xi` (written
+PeriodRelation k n ξ) expressing (A) for $`\xi \in \mathcal{R}_n` and proves that it has a solution
+for every $`n`.
 
 By Popa–Zagier's Proposition 2, every solution of (A) acts on period polynomials as the Hecke
 operator $`T_n`. Solutions exist for every $`n`; as in Popa–Zagier, who say that they exist "as in
@@ -28,7 +31,7 @@ operator $`T_n`. Solutions exist for every $`n`; as in Popa–Zagier, who say th
 element $`\eta` with $`(1 - S)\cdot\eta \in (1 - T)\cdot\mathcal{R}_n`. Popa and Zagier also give an
 explicit solution, their eq. (15), and deduce (A) for it from the exchange relations (B) and the
 coset identity $`\langle\xi, K\rangle = -1`. That deduction is
-`TauCeti.TraceFormulaMatrixModule.periodRelation_popaZagierElement`.
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.PeriodRelation")}`TauCeti.TraceFormulaMatrixModule.periodRelation_popaZagierElement`.
 
 Membership in $`(1 - T)\cdot\mathcal{R}_n` is decided by the criterion of Popa–Zagier §3: an element
 of $`\mathcal{R}_n` lies in $`(1 - T)\cdot\mathcal{R}_n` if and only if its coefficients sum to zero
@@ -36,8 +39,9 @@ along every orbit of $`\Gamma_{\infty} = \langle T\rangle` on $`\mathcal{M}_n`.
 
 ## Main definitions
 
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ`: the element $`\xi \in \mathcal{R}_n`
-  satisfies the period relation (A).
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation` applied to $`k`, $`n` and $`\xi`
+  (written PeriodRelation k n ξ): the element $`\xi \in \mathcal{R}_n` satisfies the period relation
+  (A).
 
 ## Main results
 
@@ -56,10 +60,15 @@ along every orbit of $`\Gamma_{\infty} = \langle T\rangle` on $`\mathcal{M}_n`.
 
 The products in (A) are permutation representations on $`\mathcal{R}_n`. The left products are the
 representation of $`\operatorname{SL}(2, \mathbb{Z})`: $`S\cdot\xi` is
-`Representation.ofMulAction ℚ SL(2, ℤ) ℳₙ S ξ`, and similarly for $`T`. This is the simp-normal form
+{forward_lean (ns := TauCeti)}`Representation.ofMulAction ℚ (Matrix.SpecialLinearGroup (Fin 2) ℤ)
+(TraceFormulaMatrixModule n) ModularGroup.S ξ`, and similarly for $`T`. This is the simp-normal form
 of the left representation of $`\operatorname{PSL}(2, \mathbb{Z})` at the classes of $`S` and $`T`
-(by `TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`). The right product $`\xi\cdot S` is
-`Representation.ofMulAction ℚ PSL(2, ℤ)ᵐᵒᵖ ℳₙ (MulOpposite.op S) ξ`, the right representation of
+(by
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PermutationModule")}`TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`).
+The right product $`\xi\cdot S` is
+{forward_lean (ns := TauCeti)}`Representation.ofMulAction ℚ
+(Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n)
+(MulOpposite.op ModularGroup.S) ξ`, the right representation of
 $`\operatorname{PSL}(2, \mathbb{Z})` from
 {module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PermutationModule`, with
 $`S` viewed in $`\operatorname{PSL}(2, \mathbb{Z})`. The matrices $`S` and $`T` are Mathlib's

@@ -9,57 +9,67 @@ public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.Petersson.Orthogonal
 import Mathlib.Analysis.Normed.Ring.Finite
 import TauCeti.NumberTheory.ModularForms.Petersson.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson product is unitary under a normalising slash
 
-The Petersson product `CuspForm.peterssonInnerCosets` on `S_k(Γ)` is a sum over the cosets of
-`Γ·{±I}` in `SL₂(ℤ)` of level-one-domain pairings of slashed forms. Slashing both arguments by
-an `α ∈ SL₂(ℤ)` that *normalises* `Γ·{±I}` permutes those cosets — right multiplication by `α⁻¹`
-is a well-defined permutation of `SL₂(ℤ)/Γ·{±I}` exactly because `α` normalises the group — so it
-leaves the whole sum unchanged: such a slash is **unitary** for the Petersson product.
+The Petersson product {name}`CuspForm.peterssonInnerCosets` on $`S_k(\Gamma)` is a sum over the
+cosets of $`\Gamma \cdot \{\pm I\}` in $`\operatorname{SL}_2(\mathbb{Z})` of level-one-domain
+pairings of slashed forms. Slashing both arguments by an
+$`\alpha \in \operatorname{SL}_2(\mathbb{Z})` that _normalises_ $`\Gamma \cdot \{\pm I\}` permutes
+those cosets — right multiplication by $`\alpha^{-1}` is a well-defined permutation of
+$`\operatorname{SL}_2(\mathbb{Z}) / \Gamma \cdot \{\pm I\}` exactly because $`\alpha` normalises the
+group — so it leaves the whole sum unchanged: such a slash is *unitary* for the Petersson product.
 
-The main case is `Γ = Γ₁(N)` and `α ∈ Γ₀(N)`, that is, the **diamond operators**
-`⟨d⟩` of `TauCeti/NumberTheory/ModularForms/DiamondOperators.lean`: `⟪⟨d⟩f, ⟨d⟩g⟫ = ⟪f, g⟫`.
+The main case is $`\Gamma = \Gamma_1(N)` and $`\alpha \in \Gamma_0(N)`, that is, the *diamond
+operators* $`\langle d\rangle` of {module}`TauCeti.NumberTheory.ModularForms.DiamondOperators`:
+$`\langle\!\langle \langle d\rangle f, \langle d\rangle g \rangle\!\rangle = \langle\!\langle f, g \rangle\!\rangle`.
 
-The normaliser in `SL₂(ℤ)` is not the whole story: the Fricke matrix `!![0, -1; N, 0]` and the
-Atkin–Lehner matrices normalise `Γ₁(N)` or `Γ₀(N)` from inside `GL₂(ℝ)`, with determinant
-`D > 0`, in general different from `1`. For such an `α` the coset-sum argument is unavailable —
-`α` does not act on `SL₂(ℤ)/Γ·{±I}` — and the pairing is instead read as one integral over a
-fundamental domain, which `α` carries to another fundamental domain; what survives of the slash
-is the factor `D ^ (k - 2)` of `UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`. The same
-argument needs no normalising hypothesis: an `α` conjugating `Γ` onto `Γ'` carries a fundamental
-domain for `Γ` to one for `Γ'`, and so compares the Petersson products at the two levels.
+The normaliser in $`\operatorname{SL}_2(\mathbb{Z})` is not the whole story: the Fricke matrix
+{forward_lean}`!![0, -1; N, 0]` and the Atkin–Lehner matrices normalise $`\Gamma_1(N)` or
+$`\Gamma_0(N)` from inside $`\operatorname{GL}_2(\mathbb{R})`, with determinant $`D > 0`, in general
+different from $`1`. For such an $`\alpha` the coset-sum argument is unavailable — $`\alpha` does
+not act on $`\operatorname{SL}_2(\mathbb{Z}) / \Gamma \cdot \{\pm I\}` — and the pairing is instead
+read as one integral over a fundamental domain, which $`\alpha` carries to another fundamental
+domain; what survives of the slash is the factor $`D^{k - 2}` of
+{name}`UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`. The same argument needs no normalising
+hypothesis: an $`\alpha` conjugating $`\Gamma` onto $`\Gamma'` carries a fundamental domain for
+$`\Gamma` to one for $`\Gamma'`, and so compares the Petersson products at the two levels.
 
 Two consequences of the diamond case carry the newform theory forward. First, the
-Petersson-orthogonal complement of a diamond-stable subspace is again diamond-stable — the
-diamonds form a *group* of unitaries, so a stable subspace is mapped *onto* itself, which is
-what an orthogonal complement needs. Second, cusp forms with distinct nebentypus characters are
-Petersson-orthogonal, since the diamond eigenvalues `χ(d)` are roots of unity: unitarity turns
-`⟪f, g⟫` into `conj (χ d) * ψ d * ⟪f, g⟫`, and the scalar differs from `1` at some `d`.
+Petersson-orthogonal complement of a diamond-stable subspace is again diamond-stable — the diamonds
+form a _group_ of unitaries, so a stable subspace is mapped _onto_ itself, which is what an
+orthogonal complement needs. Second, cusp forms with distinct nebentypus characters are
+Petersson-orthogonal, since the diamond eigenvalues $`\chi(d)` are roots of unity: unitarity turns
+$`\langle\!\langle f, g \rangle\!\rangle` into
+$`\operatorname{conj}(\chi(d)) \cdot \psi(d) \cdot \langle\!\langle f, g \rangle\!\rangle`, and the
+scalar differs from $`1` at some $`d`.
 
 ## Main results
 
-* `TauCeti.CuspForm.peterssonInnerCosets_slash`: the Petersson product is unchanged by slashing
-  both arguments with an element of the normaliser of `Γ·{±I}`.
-* `TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`: slashing both arguments by a
-  positive-determinant `α ∈ GL₂(ℝ)` conjugating `Γ` onto `Γ'` multiplies the Petersson product by
-  `(det α) ^ (k - 2)`; for `Γ' = Γ` this is the case of a normaliser.
-* `TauCeti.CuspForm.peterssonInnerCosets_diamondOpCusp`: the diamond operators are
+* {forward}`TauCeti.CuspForm.peterssonInnerCosets_slash`: the Petersson product is unchanged by
+  slashing both arguments with an element of the normaliser of $`\Gamma \cdot \{\pm I\}`.
+* {forward}`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`: slashing both arguments
+  by a positive-determinant $`\alpha \in \operatorname{GL}_2(\mathbb{R})` conjugating $`\Gamma` onto
+  $`\Gamma'` multiplies the Petersson product by $`(\det \alpha)^{k - 2}`; for $`\Gamma' = \Gamma`
+  this is the case of a normaliser.
+* {forward}`TauCeti.CuspForm.peterssonInnerCosets_diamondOpCusp`: the diamond operators are
   Petersson-unitary.
-* `TauCeti.CuspForm.diamondOpCusp_mem_peterssonOrthogonal`: the Petersson-orthogonal complement
-  of a diamond-stable subspace is diamond-stable.
-* `TauCeti.CuspForm.peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne` and its
-  submodule form
-  `TauCeti.CuspForm.cuspFormCharSpace_le_peterssonOrthogonal_of_ne`: cusp forms with distinct
-  nebentypus characters are Petersson-orthogonal, so the nebentypus decomposition of
-  `S_k(Γ₁(N))` is an orthogonal one.
+* {forward}`TauCeti.CuspForm.diamondOpCusp_mem_peterssonOrthogonal`: the Petersson-orthogonal
+  complement of a diamond-stable subspace is diamond-stable.
+* {forward}`TauCeti.CuspForm.peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne` and its
+  submodule form {forward}`TauCeti.CuspForm.cuspFormCharSpace_le_peterssonOrthogonal_of_ne`: cusp
+  forms with distinct nebentypus characters are Petersson-orthogonal, so the nebentypus
+  decomposition of $`S_k(\Gamma_1(N))` is an orthogonal one.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Section 5.5.
-* Miyake, *Modular forms*, Section 4.5.
+* Miyake, _Modular forms_, Section 4.5.
 -/
 
 public section
@@ -78,10 +88,11 @@ variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
 
 /-! ### Slashing by a normalising element -/
 
-/-- Right multiplication by an element normalising `Γ·{±I}`, as a permutation of the coset space
-`SL₂(ℤ)/Γ·{±I}`. Right multiplication is well defined on left cosets precisely because
-`α (Γ·{±I}) α⁻¹ = Γ·{±I}`; this permutation is the reindexing behind
-`peterssonInnerCosets_slash`. -/
+/-- Right multiplication by an element normalising $`\Gamma \cdot \{\pm I\}`, as a permutation of
+the coset space $`\operatorname{SL}_2(\mathbb{Z}) / \Gamma \cdot \{\pm I\}`. Right multiplication is
+well defined on left cosets precisely because
+$`\alpha (\Gamma \cdot \{\pm I\}) \alpha^{-1} = \Gamma \cdot \{\pm I\}`; this permutation is the
+reindexing behind {forward}`peterssonInnerCosets_slash`. -/
 private def cosetRightMul {α : SL(2, ℤ)}
     (hα : α ∈ Subgroup.normalizer (Γ.withCenter : Set SL(2, ℤ))) :
     SL(2, ℤ) ⧸ Γ.withCenter ≃ SL(2, ℤ) ⧸ Γ.withCenter where
@@ -110,17 +121,19 @@ private lemma cosetRightMul_apply {α : SL(2, ℤ)}
   conv_lhs => rw [← Quotient.out_eq q]
   rfl
 
-/-- **The Petersson product is unitary under a normalising slash.** If `α ∈ SL₂(ℤ)` normalises
-`Γ·{±I}` and the slashes `f ∣[k] α`, `g ∣[k] α` are again cusp forms `F`, `G` for `Γ`, then
-`⟪F, G⟫ = ⟪f, g⟫`: right multiplication by `α⁻¹` permutes the cosets of `Γ·{±I}` indexing the
+/-- *The Petersson product is unitary under a normalising slash.* If
+$`\alpha \in \operatorname{SL}_2(\mathbb{Z})` normalises $`\Gamma \cdot \{\pm I\}` and the slashes
+$`f \mid[k] \alpha`, $`g \mid[k] \alpha` are again cusp forms {lean}`F`, {lean}`G` for {lean}`Γ`,
+then $`\langle\!\langle F, G \rangle\!\rangle = \langle\!\langle f, g \rangle\!\rangle`: right
+multiplication by $`\alpha^{-1}` permutes the cosets of $`\Gamma \cdot \{\pm I\}` indexing the
 defining sum, and the summands match up term by term.
 
-It is `Γ·{±I}`, not `Γ`, that the hypothesis constrains, that being the group whose cosets the
-sum runs over; an `α` normalising `Γ` normalises `Γ·{±I}` too, by
-`Subgroup.normalizer_le_normalizer_sup_normal`.
+It is $`\Gamma \cdot \{\pm I\}`, not {lean}`Γ`, that the hypothesis constrains, that being the group
+whose cosets the sum runs over; an {lean}`α` normalising {lean}`Γ` normalises
+$`\Gamma \cdot \{\pm I\}` too, by {name}`Subgroup.normalizer_le_normalizer_sup_normal`.
 
-The forms `F` and `G` are taken as data with their defining equations, rather than built here,
-because the operators that arise this way — the diamond operators, the Atkin–Lehner
+The forms {lean}`F` and {lean}`G` are taken as data with their defining equations, rather than built
+here, because the operators that arise this way — the diamond operators, the Atkin–Lehner
 involutions — each package the slashed function as a cusp form in their own way. -/
 theorem peterssonInnerCosets_slash {α : SL(2, ℤ)}
     (hα : α ∈ Subgroup.normalizer (Γ.withCenter : Set SL(2, ℤ)))
@@ -136,27 +149,31 @@ theorem peterssonInnerCosets_slash {α : SL(2, ℤ)}
   rw [peterssonInnerCosets_def, peterssonInnerCosets_def, Finset.sum_congr rfl fun q _ ↦ hsummand q]
   exact Fintype.sum_equiv (cosetRightMul hα) _ _ fun _ ↦ rfl
 
-/-- **Slashing by a conjugating element of `GL₂(ℝ)` rescales the Petersson product.** If
-`α ∈ GL₂(ℝ)` has positive determinant and conjugates the image of `Γ` in `GL₂(ℝ)` onto that of
-`Γ'` — `α⁻¹ Γ' α = Γ` — and `F`, `G` are the cusp forms for `Γ` obtained by slashing cusp forms
-`f`, `g` for `Γ'` by `α`, then
+/-- *Slashing by a conjugating element of $`\operatorname{GL}_2(\mathbb{R})` rescales the Petersson
+product.* If $`\alpha \in \operatorname{GL}_2(\mathbb{R})` has positive determinant and conjugates
+the image of {lean}`Γ` in $`\operatorname{GL}_2(\mathbb{R})` onto that of {lean}`Γ'` —
+$`\alpha^{-1} \Gamma' \alpha = \Gamma` — and {lean}`F`, {lean}`G` are the cusp forms for {lean}`Γ`
+obtained by slashing cusp forms {lean}`f`, {lean}`g` for {lean}`Γ'` by {lean}`α`, then
 
-```text
+```
 ⟪F, G⟫_Γ = (det α) ^ (k - 2) · ⟪f, g⟫_Γ'.
 ```
 
-The pairing is one integral over the fundamental domain `⋃_q q⁻¹ • 𝒟ᵒ`
-(`CuspForm.peterssonInnerCosets_eq_peterssonInner`); the slash moves it to the translate by `α`
-at the cost of `(det α) ^ (k - 2)` (`UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`), and
-that translate is a fundamental domain for `Γ'`
-(`ModularGroup.isFundamentalDomain_smul_of_inv_conjAct_eq`), over which the pairing is the same
-as over any other (`UpperHalfPlane.peterssonInner_eq_of_isFundamentalDomain`).
+The pairing is one integral over the fundamental domain $`\bigcup_q q^{-1} \cdot \mathcal{D}^\circ`
+({name}`CuspForm.peterssonInnerCosets_eq_peterssonInner`); the slash moves it to the translate by
+{lean}`α` at the cost of $`(\det \alpha)^{k - 2}`
+({name}`UpperHalfPlane.peterssonInner_slash_slash_of_det_pos`), and that translate is a fundamental
+domain for {lean}`Γ'` ({name}`ModularGroup.isFundamentalDomain_smul_of_inv_conjAct_eq`), over which
+the pairing is the same as over any other
+({name}`UpperHalfPlane.peterssonInner_eq_of_isFundamentalDomain`).
 
-With `Γ' = Γ` this is the case of a normaliser, such as the Fricke and Atkin–Lehner matrices; with
-`Γ' ≠ Γ` it is the conjugation step of the adjoint theory of the double coset operators
-(`CuspForm.peterssonInnerCosets_trace_translate`). As in `peterssonInnerCosets_slash`, the forms
-`F` and `G` are taken as data with their defining equations, since the operators that arise this
-way each package the slashed function as a cusp form in their own way. -/
+With $`\Gamma' = \Gamma` this is the case of a normaliser, such as the Fricke and Atkin–Lehner
+matrices; with $`\Gamma' \ne \Gamma` it is the conjugation step of the adjoint theory of the double
+coset operators
+({name (scope := "TauCeti.NumberTheory.ModularForms.Petersson.Trace")}`TauCeti.CuspForm.peterssonInnerCosets_trace_translate`).
+As in {name}`peterssonInnerCosets_slash`, the forms {lean}`F` and {lean}`G` are taken as data with
+their defining equations, since the operators that arise this way each package the slashed function
+as a cusp form in their own way. -/
 theorem peterssonInnerCosets_slash_of_inv_conjAct_eq {Γ' : Subgroup SL(2, ℤ)} [Γ'.FiniteIndex]
     {α : GL (Fin 2) ℝ} (hdet : 0 < (α : Matrix (Fin 2) (Fin 2) ℝ).det)
     (hα : ConjAct.toConjAct α⁻¹ • Γ'.map (mapGL ℝ) = Γ.map (mapGL ℝ))
@@ -175,9 +192,10 @@ theorem peterssonInnerCosets_slash_of_inv_conjAct_eq {Γ' : Subgroup SL(2, ℤ)}
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The diamond operators are Petersson-unitary**: `⟪⟨d⟩f, ⟨d⟩g⟫ = ⟪f, g⟫`. The operator
-`⟨d⟩` is slashing by a representative of `d` in `Γ₀(N)`, and `Γ₀(N)` normalises `Γ₁(N)`, hence
-also `Γ₁(N)·{±I}`. -/
+/-- *The diamond operators are Petersson-unitary*:
+$`\langle\!\langle \langle d\rangle f, \langle d\rangle g \rangle\!\rangle = \langle\!\langle f, g \rangle\!\rangle`.
+The operator $`\langle d\rangle` is slashing by a representative of {lean}`d` in $`\Gamma_0(N)`, and
+$`\Gamma_0(N)` normalises $`\Gamma_1(N)`, hence also $`\Gamma_1(N) \cdot \{\pm I\}`. -/
 @[simp]
 theorem peterssonInnerCosets_diamondOpCusp (k : ℤ) (d : (ZMod N)ˣ)
     (f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -190,10 +208,10 @@ theorem peterssonInnerCosets_diamondOpCusp (k : ℤ) (d : (ZMod N)ˣ)
   exact peterssonInnerCosets_slash hnorm
     (coe_diamondOpCusp k d γ hγ f) (coe_diamondOpCusp k d γ hγ g)
 
-/-- **The Petersson-orthogonal complement of a diamond-stable subspace is diamond-stable.**
-Unitarity alone would not suffice: what is used is that the diamonds form a *group*, so a stable
-subspace `V` is carried *onto* itself by `⟨d⟩`, and every `g ∈ V` is `⟨d⟩` of the element
-`⟨d⁻¹⟩ g` of `V`. -/
+/-- *The Petersson-orthogonal complement of a diamond-stable subspace is diamond-stable.* Unitarity
+alone would not suffice: what is used is that the diamonds form a _group_, so a stable subspace
+{lean}`V` is carried _onto_ itself by $`\langle d\rangle`, and every $`g \in V` is
+$`\langle d\rangle` of the element $`\langle d^{-1}\rangle g` of {lean}`V`. -/
 theorem diamondOpCusp_mem_peterssonOrthogonal {k : ℤ}
     {V : Submodule ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k)}
     (hV : ∀ u : (ZMod N)ˣ, ∀ f ∈ V, diamondOpCusp k u f ∈ V) (d : (ZMod N)ˣ)
@@ -208,11 +226,11 @@ theorem diamondOpCusp_mem_peterssonOrthogonal {k : ℤ}
 
 /-! ### Distinct nebentypus characters are orthogonal -/
 
-/-- **Cusp forms with distinct nebentypus characters are Petersson-orthogonal.** The diamond
-operators are unitary and act on the two forms by the scalars `χ(d)` and `ψ(d)`, so the pairing
-is multiplied by `conj (χ d) * ψ d`; at a `d` where the characters differ this scalar is not `1`,
-the values being unimodular. Hence the nebentypus decomposition of `S_k(Γ₁(N))` is an orthogonal
-decomposition. -/
+/-- *Cusp forms with distinct nebentypus characters are Petersson-orthogonal.* The diamond operators
+are unitary and act on the two forms by the scalars $`\chi(d)` and $`\psi(d)`, so the pairing is
+multiplied by $`\operatorname{conj}(\chi(d)) \cdot \psi(d)`; at a $`d` where the characters differ
+this scalar is not $`1`, the values being unimodular. Hence the nebentypus decomposition of
+$`S_k(\Gamma_1(N))` is an orthogonal decomposition. -/
 theorem peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne {k : ℤ}
     {χ ψ : (ZMod N)ˣ →* ℂˣ} (hne : χ ≠ ψ)
     {f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ)
@@ -242,9 +260,9 @@ theorem peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne {k : ℤ}
   · exact absurd (sub_eq_zero.mp h).symm hscal
   · exact h
 
-/-- **The nebentypus decomposition of `S_k(Γ₁(N))` is orthogonal**: distinct nebentypus spaces
+/-- *The nebentypus decomposition of $`S_k(\Gamma_1(N))` is orthogonal*: distinct nebentypus spaces
 are Petersson-orthogonal, the submodule form of
-`peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne`. -/
+{name}`peterssonInnerCosets_eq_zero_of_mem_cuspFormCharSpace_of_ne`. -/
 theorem cuspFormCharSpace_le_peterssonOrthogonal_of_ne {k : ℤ} {χ ψ : (ZMod N)ˣ →* ℂˣ}
     (hne : χ ≠ ψ) :
     cuspFormCharSpace k ψ ≤ peterssonOrthogonal (cuspFormCharSpace (N := N) k χ) := fun _ hg ↦

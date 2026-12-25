@@ -10,44 +10,50 @@ public import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Order.Group.Unbundled.Int
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The target row parameter of a theta-lift chain
 
-At each infinite place the target parameter has a stem of `k - 1` successive integers, followed
-by an arithmetic progression. The finite parameter for a chain of length `m`
-takes the first `m` entries of that progression, and the enlarged target takes one more entry.
-We give the block decomposition and the distance of the doubled parameter from the signed lift
-centres. The latter is used when inserting the blocks of the discrete-series parameters.
-On the stem the parameter is at most `⌊(k - 1) / 2⌋` in absolute value
-(`abs_targetParameter_le_of_succ_lt`).
+At each infinite place the target parameter has a stem of $`k - 1` successive integers, followed by
+an arithmetic progression. The finite parameter for a chain of length $`m` takes the first $`m`
+entries of that progression, and the enlarged target takes one more entry. We give the block
+decomposition and the distance of the doubled parameter from the signed lift centres. The latter is
+used when inserting the blocks of the discrete-series parameters. On the stem the parameter is at
+most $`\lfloor(k - 1) / 2\rfloor` in absolute value
+({forward (full := TauCeti.OneSidedBound.abs_targetParameter_le_of_succ_lt)}`abs_targetParameter_le_of_succ_lt`).
 
-The normalization is that of `New.Data.targetParameter` and `New.Data.targetParameter_eq` in
-`grh/src/New/Reduction/Data/LevelAndTwists.lean` of lsernau/grh-lean (`72fead1`).
+The normalization is that of {forward}`New.Data.targetParameter` and
+{forward}`New.Data.targetParameter_eq` in
+[grh/src/New/Reduction/Data/LevelAndTwists.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/LevelAndTwists.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- The zero-indexed target row at one place, with source rank `k`, base weight `κ`, and half-gap
-`g`. For positive `k`, the stem decreases by one and the tail starts at `-κ - 2g` and
-has step `-2g`. -/
+/-- The zero-indexed target row at one place, with source rank {lean}`k`, base weight {lean}`κ`, and
+half-gap {lean}`g`. For positive {lean}`k`, the stem decreases by one and the tail starts at
+$`-\kappa - 2g` and has step $`-2g`. -/
 def targetParameter (k κ g i : ℕ) : ℤ :=
   if i + 1 < k then (↑(k / 2) : ℤ) - 1 - i else -((κ : ℤ) + ((i : ℤ) + 2 - k) * (2 * g))
 
-/-- The initial `k - 1` entries of the row decrease by one. -/
+/-- The initial $`k - 1` entries of the row decrease by one. -/
 @[simp] theorem targetParameter_of_succ_lt {k i : ℕ} (κ g : ℕ) (hi : i + 1 < k) :
     targetParameter k κ g i = (↑(k / 2) : ℤ) - 1 - i := by
   rw [targetParameter, ite_eq_left hi]
 
-/-- On the stem the target parameter is at most `⌊(k - 1) / 2⌋` in absolute value. -/
+/-- On the stem the target parameter is at most $`\lfloor(k - 1) / 2\rfloor` in absolute value. -/
 theorem abs_targetParameter_le_of_succ_lt {k i : ℕ} (κ g : ℕ) (hi : i + 1 < k) :
     |targetParameter k κ g i| ≤ ((k - 1) / 2 : ℕ) := by
   rw [targetParameter_of_succ_lt _ _ hi, abs_le]
   omega
 
-/-- If `k ≤ k / 2 + κ + 2 g`, a doubled stem entry is less than `2 κ + 4 g` in absolute value. -/
+/-- If $`k \le k / 2 + \kappa + 2 g`, a doubled stem entry is less than $`2 \kappa + 4 g` in
+absolute value. -/
 theorem abs_two_mul_targetParameter_add_one_le_of_succ_lt {k κ g i : ℕ}
     (hk : k ≤ k / 2 + κ + 2 * g) (hi : i + 1 < k) :
     |2 * targetParameter k κ g i| + 1 ≤ 2 * κ + 4 * g := by
@@ -57,13 +63,13 @@ theorem abs_two_mul_targetParameter_add_one_le_of_succ_lt {k κ g i : ℕ}
   have : (((k - 1) / 2 : ℕ) : ℤ) * 2 + 1 ≤ 2 * κ + 4 * g := by omega
   linarith
 
-/-- The shifted part of the row is an arithmetic progression of step `-2g`. -/
+/-- The shifted part of the row is an arithmetic progression of step $`-2g`. -/
 @[simp] theorem targetParameter_of_le_succ {k i : ℕ} (κ g : ℕ) (hi : k ≤ i + 1) :
     targetParameter k κ g i = -((κ : ℤ) + ((i : ℤ) + 2 - k) * (2 * g)) := by
   rw [targetParameter, ite_eq_right (not_lt.mpr hi)]
 
-/-- Indexing from the beginning of the tail gives the centre `κ + (2(j + 1) + 1)g` with its
-sign reversed and with the half-gap `g` added back. -/
+/-- Indexing from the beginning of the tail gives the centre $`\kappa + (2(j + 1) + 1)g` with its
+sign reversed and with the half-gap {lean}`g` added back. -/
 @[simp] theorem targetParameter_sub_one_add {k : ℕ} (hk : 0 < k) (κ g j : ℕ) :
     targetParameter k κ g (k - 1 + j) = (g : ℤ) - (κ + (2 * (j + 1) + 1) * g) := by
   rw [targetParameter_of_le_succ _ _ (by omega)]
@@ -71,7 +77,7 @@ sign reversed and with the half-gap `g` added back. -/
   rw [h]
   ring
 
-/-- The finite row is the stem of length `k - 1` followed by the `m` shifted entries. -/
+/-- The finite row is the stem of length $`k - 1` followed by the {lean}`m` shifted entries. -/
 theorem targetParameter_fin_eq_append {k : ℕ} (hk : 0 < k) (κ g m : ℕ) :
     (fun i : Fin (k - 1 + m) ↦ targetParameter k κ g i) =
       Fin.append (fun i : Fin (k - 1) ↦ (↑(k / 2) : ℤ) - 1 - (i : ℕ))
@@ -136,7 +142,7 @@ theorem le_targetParameter_sub_of_lt_stem {a κ g i j : ℕ}
   have hi' : (i : ℤ) + 1 ≤ a := by exact_mod_cast hi
   nlinarith only [h, hi', mul_nonneg (Nat.cast_nonneg (α := ℤ) j) (Nat.cast_nonneg g)]
 
-/-- A difference to the `j`-th tail entry is no larger than its lift weight, provided the
+/-- A difference to the {lean}`j`-th tail entry is no larger than its lift weight, provided the
 half-gap bounds the nonnegative part of the stem. -/
 theorem targetParameter_sub_le_liftWeight {a κ g i j : ℕ}
     (hg : (a + 1) / 2 ≤ g + 1) :
@@ -192,8 +198,8 @@ theorem le_abs_targetParameter_add_liftWeight_of_le_succ {k i : ℕ} (κ g j : �
     (Int.one_le_abs (by omega : 2 * ((j : ℤ) - ((i : ℤ) + 2 - k)) + 1 ≠ 0))
     (Nat.cast_nonneg (α := ℤ) g)
 
-/-- Every doubled row entry is at distance at least `2g` from the doubled negative lift centre
-`-2(κ + (2j + 1)g)` when `κ + 2jg` is at least `⌈k/2⌉ - 1`. -/
+/-- Every doubled row entry is at distance at least $`2g` from the doubled negative lift centre
+$`-2(\kappa + (2j + 1)g)` when $`\kappa + 2jg` is at least $`\lceil k/2\rceil - 1`. -/
 theorem le_abs_two_mul_targetParameter_add {k κ g i j : ℕ}
     (hk : k ≤ k / 2 + κ + 2 * j * g + 1) :
     (2 : ℤ) * g ≤ |2 * targetParameter k κ g i + 2 * (κ + (2 * (j : ℤ) + 1) * g)| := by
@@ -207,8 +213,8 @@ theorem le_abs_two_mul_targetParameter_add {k κ g i j : ℕ}
     rw [← mul_add, abs_mul, abs_of_nonneg (by norm_num : (0 : ℤ) ≤ 2)]
     omega
 
-/-- Every doubled row entry is at distance at least `2g` from the doubled positive lift centre
-`2(κ + (2j + 1)g)` when `κ + 2jg` is at least `⌊k/2⌋ - 1`. -/
+/-- Every doubled row entry is at distance at least $`2g` from the doubled positive lift centre
+$`2(\kappa + (2j + 1)g)` when $`\kappa + 2jg` is at least $`\lfloor k/2\rfloor - 1`. -/
 theorem le_abs_two_mul_targetParameter_sub {k κ g i j : ℕ}
     (hk : k / 2 ≤ κ + 2 * j * g + 1) :
     (2 : ℤ) * g ≤ |2 * targetParameter k κ g i - 2 * (κ + (2 * (j : ℤ) + 1) * g)| := by

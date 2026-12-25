@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Int.Units
 public import TauCeti.Data.Fintype.Fiber
 
+set_option doc.verso true
+
 /-!
 # Signatures of the two theta-lift grids
 
@@ -15,23 +17,25 @@ Each grid node has base indices and two families of added blocks. The added entr
 positive, so the signature is determined by a parity condition on the base. On the diagonal,
 the enlarged grid has the signature of the ordinary grid plus one line, whose sign alternates.
 
-The sign convention and the diagonal comparison are those of `New.Data.gridSigns`,
-`New.Data.negCount_gridSigns`, and `New.Data.gridDiagEquiv` in
-`grh/src/New/UpperBound/Objects/Parameters.lean` of lsernau/grh-lean (revision `72fead1`).
+The sign convention and the diagonal comparison are those of the source's grid sign definition
+(New.Data.gridSigns), the source's lemma counting the negative grid signs, and its diagonal
+equivalence of the grid (New.Data.gridDiagEquiv) in
+[grh/src/New/UpperBound/Objects/Parameters.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Objects/Parameters.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
 
 namespace TauCeti.ThetaLift
 
-/-- Indices of the node `(i, j)`, with base rank `r` and block length `t`. In the enlarged
-node there is one more base index, and the two block lengths are `t + 1` and `t - 1`. -/
+/-- Indices of the node $`(i, j)`, with base rank {lean}`r` and block length {lean}`t`. In the
+enlarged node there is one more base index, and the two block lengths are $`t + 1` and $`t - 1`. -/
 abbrev GridIndex (enlarged : Bool) (r t i j : ℕ) :=
   Fin (r + enlarged.toNat) ⊕
     ((Fin i × Fin (t + enlarged.toNat)) ⊕ (Fin j × Fin (t - enlarged.toNat)))
 
-/-- The sign on a base index `n`: for `a = n + 1 - k` (truncated subtraction), the exponent
-of `-1` is `o + a + min (a - o) j`, where `o` is the offset. -/
+/-- The sign on a base index {lean}`n`: for $`a = n + 1 - k` (truncated subtraction), the exponent
+of $`-1` is $`o + a + \min(a - o, j)`, where {lean}`o` is the offset. -/
 def gridBaseSign (k o j n : ℕ) : ℤˣ :=
   let a := n + 1 - k
   if Odd (o + a + min (a - o) j) then -1 else 1
@@ -41,11 +45,12 @@ theorem gridBaseSign_def (k o j n : ℕ) :
     gridBaseSign k o j n =
       if Odd (o + (n + 1 - k) + min (n + 1 - k - o) j : ℕ) then -1 else 1 := (rfl)
 
-/-- Grid signs are given by `gridBaseSign` on base indices and are positive on added indices. -/
+/-- Grid signs are given by {name}`gridBaseSign` on base indices and are positive on added indices.
+-/
 def gridSign {enlarged : Bool} {r t i j : ℕ} (k o : ℕ) : GridIndex enlarged r t i j → ℤˣ :=
   Sum.elim (fun n ↦ gridBaseSign k o j n) (fun _ ↦ 1)
 
-/-- Restricting the grid signature to base indices gives `gridBaseSign`. -/
+/-- Restricting the grid signature to base indices gives {name}`gridBaseSign`. -/
 theorem gridSign_inl_eq_gridBaseSign {enlarged : Bool} {r t i j : ℕ} (k o : ℕ)
     (n : Fin (r + enlarged.toNat)) :
     gridSign (t := t) (i := i) (j := j) k o (Sum.inl n) = gridBaseSign k o j n := (rfl)
@@ -71,7 +76,7 @@ theorem gridSign_inl_eq_neg_one_iff {enlarged : Bool} {r t i j : ℕ} (k o : ℕ
     (n : (Fin i × Fin (t + enlarged.toNat)) ⊕ (Fin j × Fin (t - enlarged.toNat))) :
     gridSign (r := r) k o (Sum.inr n) = 1 := (rfl)
 
-/-- At offset zero the negative base entries occur at `k + j`, `k + j + 2`, and so on. -/
+/-- At offset zero the negative base entries occur at $`k + j`, $`k + j + 2`, and so on. -/
 theorem gridSign_inl_eq_neg_one_iff_even {enlarged : Bool} {r t i j : ℕ} (k : ℕ)
     (n : Fin (r + enlarged.toNat)) :
     gridSign (t := t) (i := i) (j := j) k 0 (Sum.inl n) = -1 ↔
@@ -106,8 +111,8 @@ theorem occCount_gridSign_neg_one (enlarged : Bool) (r t i j k : ℕ) :
       exact Fin.ext hval
     · exact False.elim ((by decide : (1 : ℤˣ) ≠ -1) ((gridSign_inr k 0 n).symm.trans hn))
 
-/-- All signs at offset zero are positive exactly when the base length is at most `k + j`.
-In particular, for `r + 1 = k + m` this holds in both grids as soon as `j ≥ m`. -/
+/-- All signs at offset zero are positive exactly when the base length is at most $`k + j`.
+In particular, for $`r + 1 = k + m` this holds in both grids as soon as $`j \ge m`. -/
 theorem gridSign_eq_one_iff {enlarged : Bool} {r t i j k : ℕ} :
     gridSign (enlarged := enlarged) (r := r) (t := t) (i := i) (j := j) k 0 = 1 ↔
       r + enlarged.toNat ≤ k + j := by
@@ -128,10 +133,10 @@ theorem gridSign_eq_one_iff {enlarged : Bool} {r t i j k : ℕ} :
       omega
     · exact gridSign_inr k 0 n
 
-/-- On the diagonal and at offset zero, the enlarged node has the signature of the ordinary
-node with one additional line of sign `(-1)^j`. The chain length `m` is even,
-`r + 1 = k + m`, and `j` has not passed `m`. The comparison reindexes the full signed sets;
-it does not assert that this reindexing preserves their doubled parameters. -/
+/-- On the diagonal and at offset zero, the enlarged node has the signature of the ordinary node
+with one additional line of sign $`(-1)^j`. The chain length {lean}`m` is even, $`r + 1 = k + m`,
+and {lean}`j` has not passed {lean}`m`. The comparison reindexes the full signed sets; it does not
+assert that this reindexing preserves their doubled parameters. -/
 theorem exists_gridIndex_diag_equiv (r t j k m : ℕ) (ht : 0 < t) (hm : Even m)
     (hr : r + 1 = k + m) (hj : j ≤ m) :
     ∃ e : (GridIndex false r t j j ⊕ Unit) ≃ GridIndex true r t j j,

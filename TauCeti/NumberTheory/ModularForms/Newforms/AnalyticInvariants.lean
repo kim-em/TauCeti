@@ -7,43 +7,47 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic rank and conductor of a newform
 
 For a positive-weight newform, its coefficient Dirichlet series has the entire continuation
-`ModularForm.L`.  This file defines the analytic rank to be the order of vanishing of that
-continuation at the central point `k / 2`.  The continuation is not identically zero, because
+{name}`ModularForm.L`.  This file defines the analytic rank to be the order of vanishing of that
+continuation at the central point $`k / 2`.  The continuation is not identically zero, because
 its Dirichlet coefficients have first coefficient one.  Consequently the order is finite and
 is faithfully represented by a natural number.
 
-The analytic conductor is stated in the arithmetic `s`-coordinate.  If
-`s_an = s - (k - 1) / 2` is the analytic normalization, its two archimedean parameters are
-`s_an + (k - 1) / 2` and `s_an + (k + 1) / 2`.  Thus
+The analytic conductor is stated in the arithmetic $`s`-coordinate. If
+$`s_{\mathrm{an}} = s - (k - 1) / 2` is the analytic normalization, its two archimedean parameters
+are $`s_{\mathrm{an}} + (k - 1) / 2` and $`s_{\mathrm{an}} + (k + 1) / 2`. Thus
 
-`q(f, s) = N (|s_an + (k - 1) / 2| + 3) (|s_an + (k + 1) / 2| + 3)`.
+$`q(f, s) = N \left(\left|s_{\mathrm{an}} + (k - 1) / 2\right| + 3\right) \left(\left|s_{\mathrm{an}} + (k + 1) / 2\right| + 3\right)`.
 
-The constant `3` and this normalization follow Iwaniec--Kowalski, §5.1 and (5.7).
+The constant $`3` and this normalization follow Iwaniec--Kowalski, §5.1 and (5.7).
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.analyticRank`: the order of vanishing at `k / 2`.
-* `HeckeRing.GL2.Newform.analyticConductorAt`: the analytic conductor at `s`.
-* `HeckeRing.GL2.Newform.analyticConductor`: the conductor at the central point.
+* {forward}`HeckeRing.GL2.Newform.analyticRank`: the order of vanishing at $`k / 2`.
+* {forward}`HeckeRing.GL2.Newform.analyticConductorAt`: the analytic conductor at $`s`.
+* {forward}`HeckeRing.GL2.Newform.analyticConductor`: the conductor at the central point.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.L_ne_zero`: the entire continuation is not identically zero.
-* `HeckeRing.GL2.Newform.analyticOrderAt_L_ne_top`: its order is finite at every point.
-* `HeckeRing.GL2.Newform.analyticRank_eq_analyticOrderNatAt`: any entire continuation agreeing
-  with the coefficient series on its convergence half-plane gives the same analytic rank.
-* `HeckeRing.GL2.Newform.analyticRank_eq_zero_iff`: rank zero is equivalent to nonvanishing at
-  the central point.
-* `HeckeRing.GL2.Newform.analyticConductorAt_eq`: the conductor in the arithmetic coordinate.
+* {forward}`HeckeRing.GL2.Newform.L_ne_zero`: the entire continuation is not identically zero.
+* {forward}`HeckeRing.GL2.Newform.analyticOrderAt_L_ne_top`: its order is finite at every point.
+* {forward}`HeckeRing.GL2.Newform.analyticRank_eq_analyticOrderNatAt`: any entire continuation
+  agreeing with the coefficient series on its convergence half-plane gives the same analytic rank.
+* {forward}`HeckeRing.GL2.Newform.analyticRank_eq_zero_iff`: rank zero is equivalent to nonvanishing
+  at the central point.
+* {forward}`HeckeRing.GL2.Newform.analyticConductorAt_eq`: the conductor in the arithmetic
+  coordinate.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1, especially (5.7).
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1, especially (5.7).
 -/
 
 public section
@@ -75,8 +79,8 @@ theorem analyticOrderAt_L_ne_top (f : Newform N k) (hk : 0 < k) (s : ℂ) :
     f.toCuspForm hk s (n := 1)
   simpa only [strictWidthInfty_Gamma1, f.isNorm] using one_ne_zero
 
-/-- The **analytic rank** of a positive-weight newform is the order of vanishing of its entire
-L-function at the central point `s = k / 2`. -/
+/-- The *analytic rank* of a positive-weight newform is the order of vanishing of its entire
+L-function at the central point $`s = k / 2`. -/
 def analyticRank (f : Newform N k) (hk : 0 < k) : ℕ :=
   analyticOrderNatAt (ModularForm.L hk f.toCuspForm) ((k : ℂ) / 2)
 
@@ -118,17 +122,17 @@ theorem analyticRank_pos_iff (f : Newform N k) (hk : 0 < k) :
     0 < f.analyticRank hk ↔ ModularForm.L hk f.toCuspForm ((k : ℂ) / 2) = 0 := by
   rw [Nat.pos_iff_ne_zero, ne_eq, f.analyticRank_eq_zero_iff hk, not_not]
 
-/-- The analytic conductor of a newform at an arithmetic parameter `s`.
+/-- The analytic conductor of a newform at an arithmetic parameter {lean}`s`.
 
-Writing `s_an = s - (k - 1) / 2`, the two norm factors are the archimedean parameters
-`s_an + (k - 1) / 2` and `s_an + (k + 1) / 2`. -/
+Writing $`s_{\mathrm{an}} = s - (k - 1) / 2`, the two norm factors are the archimedean parameters
+$`s_{\mathrm{an}} + (k - 1) / 2` and $`s_{\mathrm{an}} + (k + 1) / 2`. -/
 def analyticConductorAt (_f : Newform N k) (s : ℂ) : ℝ :=
   let s_an := s - ((k : ℂ) - 1) / 2
   (N : ℝ) * (‖s_an + ((k : ℂ) - 1) / 2‖ + 3) *
     (‖s_an + ((k : ℂ) + 1) / 2‖ + 3)
 
-/-- In the arithmetic `s`-coordinate, the two archimedean parameters simplify to `s` and
-`s + 1`. -/
+/-- In the arithmetic {lean}`s`-coordinate, the two archimedean parameters simplify to {lean}`s` and
+$`s + 1`. -/
 @[simp]
 theorem analyticConductorAt_eq (f : Newform N k) (s : ℂ) :
     f.analyticConductorAt s =
@@ -137,7 +141,7 @@ theorem analyticConductorAt_eq (f : Newform N k) (s : ℂ) :
   congr 2 <;> congr 1 <;> ring_nf
 
 /-- The analytic conductor of a newform is its analytic conductor at the central point
-`s = k / 2`. -/
+$`s = k / 2`. -/
 def analyticConductor (f : Newform N k) : ℝ :=
   f.analyticConductorAt ((k : ℂ) / 2)
 

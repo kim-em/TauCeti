@@ -10,39 +10,42 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.Complex.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel function estimates for the class number one problem
 
-At a CM point `τ`, suitable twelfth powers of Siegel function values are algebraic integers, and
+At a CM point $`\tau`, suitable twelfth powers of Siegel function values are algebraic integers, and
 their norms are rational integers equal to products of twelfth powers of Siegel function values at
-`τ`. A nonzero integer has absolute value at least one, so such a product cannot be small. This
-file applies the product bounds of `TauCeti.NumberTheory.ModularForms.SiegelFunction.Bounds` to
-certify the two numerical inequalities used there, with rational bounds on `π`, square roots and
-the exponential. Write `A = |q| = e^{-2π Im τ}`.
+$`\tau`. A nonzero integer has absolute value at least one, so such a product cannot be small. This
+file applies the product bounds of {module}`TauCeti.NumberTheory.ModularForms.SiegelFunction.Bounds`
+to certify the two numerical inequalities used there, with rational bounds on $`\pi`, square roots
+and the exponential. Write $`A = |q| = e^{-2\pi \operatorname{Im} \tau}`.
 
-* For `Im τ ≥ √31 / 2`, that is `A ≤ e^{-π √31}`, both `|g_{(0, 1/2)}(τ)|` and
-  `|g_{(0, 1/2)}(τ) g_{(1/2, b)}(τ)|` are less than one, through the bound
-  `2 A^{1/24} exp ((2A + 2A^{1/2}) / (1 - A)) < 1`.
-* For `Im τ ≥ √51 / 2`, that is `A ≤ e^{-π √51}`, the product
-  `|g_{(0, 1/3)}(τ) g_{(a, b)}(τ) g_{(a', b')}(τ)|` with `a, a' ∈ {1/3, 2/3}` is less than one,
-  through the bound `√3 A^{1/36} exp ((2A + 4A^{1/3}) / (1 - A)) < 1`.
+* For $`\operatorname{Im} \tau \ge \sqrt{31} / 2`, that is $`A \le e^{-\pi \sqrt{31}}`, both
+  $`|g_{(0, 1/2)}(\tau)|` and $`|g_{(0, 1/2)}(\tau) g_{(1/2, b)}(\tau)|` are less than one, through
+  the bound $`2 A^{1/24} \exp ((2A + 2A^{1/2}) / (1 - A)) < 1`.
+* For $`\operatorname{Im} \tau \ge \sqrt{51} / 2`, that is $`A \le e^{-\pi \sqrt{51}}`, the product
+  $`|g_{(0, 1/3)}(\tau) g_{(a, b)}(\tau) g_{(a', b')}(\tau)|` with $`a, a' \in \{1/3, 2/3\}` is less
+  than one, through the bound $`\sqrt{3} A^{1/36} \exp ((2A + 4A^{1/3}) / (1 - A)) < 1`.
 
 ## Main results
 
-* `TauCeti.ModularForm.level_two_bound_lt_one`,
-  `TauCeti.ModularForm.level_three_bound_lt_one`: the two numerical inequalities.
-* `TauCeti.ModularForm.norm_siegelFunction_zero_half_lt_one`,
-  `TauCeti.ModularForm.norm_siegelFunction_zero_half_mul_lt_one`: the level-two estimates for
-  `Im τ ≥ √31 / 2`.
-* `TauCeti.ModularForm.norm_siegelFunction_zero_third_mul_mul_lt_one`: the level-three estimate
-  for `Im τ ≥ √51 / 2`.
+* {forward}`TauCeti.ModularForm.level_two_bound_lt_one`,
+  {forward}`TauCeti.ModularForm.level_three_bound_lt_one`: the two numerical inequalities.
+* {forward}`TauCeti.ModularForm.norm_siegelFunction_zero_half_lt_one`,
+  {forward}`TauCeti.ModularForm.norm_siegelFunction_zero_half_mul_lt_one`: the level-two estimates
+  for $`\operatorname{Im} \tau \ge \sqrt{31} / 2`.
+* {forward}`TauCeti.ModularForm.norm_siegelFunction_zero_third_mul_mul_lt_one`: the level-three
+  estimate for $`\operatorname{Im} \tau \ge \sqrt{51} / 2`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §5 (the use of the
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §5 (the use of the
   product estimates in the class number one problem).
-* H. M. Stark, *A complete determination of the complex quadratic fields of class number one*,
+* H. M. Stark, _A complete determination of the complex quadratic fields of class number one_,
   Michigan Math. J. 14 (1967), 1–27.
 -/
 
@@ -55,8 +58,8 @@ namespace TauCeti.ModularForm
 
 /-! ### Certified numerical inequalities -/
 
-/-- **The level-two numerical inequality.** The bound
-`2 A^{1/24} exp ((2A + 2A^{1/2}) / (1 - A)) < 1` for `0 < A ≤ e^{-π √31}`. -/
+/-- *The level-two numerical inequality.* The bound
+$`2 A^{1/24} \exp ((2A + 2A^{1/2}) / (1 - A)) < 1` for $`0 < A \le e^{-\pi \sqrt{31}}`. -/
 theorem level_two_bound_lt_one {A : ℝ} (hA : 0 < A) (hAt : A ≤ Real.exp (-(π * √31))) :
     2 * A ^ (1 / 24 : ℝ) * Real.exp ((2 * A + 2 * A ^ (1 / 2 : ℝ)) / (1 - A)) < 1 := by
   have hpi := Real.pi_gt_d4
@@ -94,8 +97,8 @@ theorem level_two_bound_lt_one {A : ℝ} (hA : 0 < A) (hAt : A ≤ Real.exp (-(�
       ≤ 2 * (1 / 2.07) * (149 / 145) := by gcongr
     _ < 1 := by norm_num
 
-/-- **The level-three numerical inequality.** The bound
-`√3 A^{1/36} exp ((2A + 4A^{1/3}) / (1 - A)) < 1` for `0 < A ≤ e^{-π √51}`. -/
+/-- *The level-three numerical inequality.* The bound
+$`\sqrt{3} A^{1/36} \exp ((2A + 4A^{1/3}) / (1 - A)) < 1` for $`0 < A \le e^{-\pi \sqrt{51}}`. -/
 theorem level_three_bound_lt_one {A : ℝ} (hA : 0 < A) (hAt : A ≤ Real.exp (-(π * √51))) :
     √3 * A ^ (1 / 36 : ℝ) * Real.exp ((2 * A + 4 * A ^ (1 / 3 : ℝ)) / (1 - A)) < 1 := by
   have hpi := Real.pi_gt_d4
@@ -136,7 +139,7 @@ theorem level_three_bound_lt_one {A : ℝ} (hA : 0 < A) (hAt : A ≤ Real.exp (-
 
 /-! ### The level-two and level-three estimates -/
 
-/-- The bound `|g_{(0, 1/2)}(τ)| ≤ 2 A^{1/12} exp (2A / (1 - A))`. -/
+/-- The bound $`|g_{(0, 1/2)}(\tau)| \le 2 A^{1/12} \exp (2A / (1 - A))`. -/
 private theorem norm_siegelFunction_zero_half_le {τ : ℂ} (hτ : 0 < τ.im) :
     ‖siegelFunction ![0, 1 / 2] τ‖ ≤ 2 * ‖cexp (2 * π * I * τ)‖ ^ (1 / 12 : ℝ) *
       Real.exp (2 * ‖cexp (2 * π * I * τ)‖ / (1 - ‖cexp (2 * π * I * τ)‖)) := by
@@ -146,8 +149,8 @@ private theorem norm_siegelFunction_zero_half_le {τ : ℂ} (hτ : 0 < τ.im) :
   rw [show π * (1 / 2 : ℝ) = π / 2 by ring, Real.sin_pi_div_two, mul_one, abs_two]
   ring
 
-/-- **The level-two estimate for one Siegel function.** If `Im τ ≥ √31 / 2`, then
-`|g_{(0, 1/2)}(τ)| < 1`. -/
+/-- *The level-two estimate for one Siegel function.* If
+$`\operatorname{Im} \tau \ge \sqrt{31} / 2`, then $`|g_{(0, 1/2)}(\tau)| < 1`. -/
 theorem norm_siegelFunction_zero_half_lt_one {τ : ℂ} (hτ : √31 / 2 ≤ τ.im) :
     ‖siegelFunction ![0, 1 / 2] τ‖ < 1 := by
   have hτ₀ : 0 < τ.im := lt_of_lt_of_le (by positivity) hτ
@@ -164,8 +167,9 @@ theorem norm_siegelFunction_zero_half_lt_one {τ : ℂ} (hτ : √31 / 2 ≤ τ.
   gcongr
   linarith
 
-/-- **The level-two estimate for a product of two Siegel functions.** If `Im τ ≥ √31 / 2` and
-`a = 1/2`, then `|g_{(0, 1/2)}(τ) g_{(a, b)}(τ)| < 1`. -/
+/-- *The level-two estimate for a product of two Siegel functions.* If
+$`\operatorname{Im} \tau \ge \sqrt{31} / 2` and $`a = 1/2`, then
+$`|g_{(0, 1/2)}(\tau) g_{(a, b)}(\tau)| < 1`. -/
 theorem norm_siegelFunction_zero_half_mul_lt_one {τ : ℂ} (hτ : √31 / 2 ≤ τ.im)
     {r : Fin 2 → ℝ} (hr : r 0 = 1 / 2) :
     ‖siegelFunction ![0, 1 / 2] τ * siegelFunction r τ‖ < 1 := by
@@ -188,7 +192,7 @@ theorem norm_siegelFunction_zero_half_mul_lt_one {τ : ℂ} (hτ : √31 / 2 ≤
   refine (mul_le_mul h₀ h₁ (norm_nonneg _) (by positivity)).trans_eq ?_
   ring
 
-/-- `|g_{(a, b)}(τ)| ≤ A^{-1/36} exp (2 A^{1/3} / (1 - A))` for `a ∈ {1/3, 2/3}`. -/
+/-- $`|g_{(a, b)}(\tau)| \le A^{-1/36} \exp (2 A^{1/3} / (1 - A))` for $`a \in \{1/3, 2/3\}`. -/
 private theorem norm_siegelFunction_le_of_third {r : Fin 2 → ℝ} (hr : r 0 = 1 / 3 ∨ r 0 = 2 / 3)
     {τ : ℂ} (hτ : 0 < τ.im) :
     ‖siegelFunction r τ‖ ≤ ‖cexp (2 * π * I * τ)‖ ^ (-(1 / 36) : ℝ) *
@@ -204,8 +208,8 @@ private theorem norm_siegelFunction_le_of_third {r : Fin 2 → ℝ} (hr : r 0 = 
     gcongr
     linarith
 
-/-- **The level-three estimate.** If `Im τ ≥ √51 / 2` and `a, a' ∈ {1/3, 2/3}`, then
-`|g_{(0, 1/3)}(τ) g_{(a, b)}(τ) g_{(a', b')}(τ)| < 1`. -/
+/-- *The level-three estimate.* If $`\operatorname{Im} \tau \ge \sqrt{51} / 2` and
+$`a, a' \in \{1/3, 2/3\}`, then $`|g_{(0, 1/3)}(\tau) g_{(a, b)}(\tau) g_{(a', b')}(\tau)| < 1`. -/
 theorem norm_siegelFunction_zero_third_mul_mul_lt_one {τ : ℂ} (hτ : √51 / 2 ≤ τ.im)
     {r r' : Fin 2 → ℝ} (hr : r 0 = 1 / 3 ∨ r 0 = 2 / 3) (hr' : r' 0 = 1 / 3 ∨ r' 0 = 2 / 3) :
     ‖siegelFunction ![0, 1 / 3] τ * siegelFunction r τ * siegelFunction r' τ‖ < 1 := by

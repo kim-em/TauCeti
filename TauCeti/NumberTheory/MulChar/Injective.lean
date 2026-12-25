@@ -14,36 +14,43 @@ import Mathlib.RingTheory.WittVector.Domain
 import Mathlib.RingTheory.WittVector.Teichmuller
 import TauCeti.RingTheory.WittVector.PadicInt
 import TauCeti.RingTheory.WittVector.Teichmuller.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective multiplicative characters on algebraic extensions of finite fields
 
-Every element `x` of a field `K` that is algebraic over a finite field has a `ℤ`-integral
-Teichmüller lift `WittVector.teichmuller p x` (`WittVector.isIntegral_teichmuller_of_isIntegral`).
-The ring of `ℤ`-integral Witt vectors over `K` is a domain of characteristic zero that is integral
-over `ℤ`, hence embeds into any algebraically closed field `L` of characteristic zero. Composing
-this embedding with the Teichmüller lift yields an injective multiplicative character `K → L`.
+Every element $`x` of a field $`K` that is algebraic over a finite field has a
+$`\mathbb{Z}`-integral Teichmüller lift {name}`WittVector.teichmuller` applied to $`p` and $`x`
+({name}`WittVector.isIntegral_teichmuller_of_isIntegral`). The ring of $`\mathbb{Z}`-integral Witt
+vectors over $`K` is a domain of characteristic zero that is integral over $`\mathbb{Z}`, hence
+embeds into any algebraically closed field $`L` of characteristic zero. Composing this embedding
+with the Teichmüller lift yields an injective multiplicative character $`K \to L`.
 
 ## Main results
 
-* `MulChar.exists_injective_of_isAlgebraic`: every algebraic extension of a finite field admits an
-  injective multiplicative character into any algebraically closed field of characteristic zero.
-* `MulChar.exists_injective_algebraicClosure`: specialization to `AlgebraicClosure k`.
+* {forward}`MulChar.exists_injective_of_isAlgebraic`: every algebraic extension of a finite field
+  admits an injective multiplicative character into any algebraically closed field of characteristic
+  zero.
+* {forward}`MulChar.exists_injective_algebraicClosure`: specialization to {name}`AlgebraicClosure`
+  of $`k`.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Green/FaithfulCharacter.lean` (`New.exists_injective_mulChar`),
-  generalized from `AlgebraicClosure k` and `ℂ` to arbitrary algebraic extensions of finite fields
-  and arbitrary algebraically closed fields of characteristic zero.
+  PBC), file src/Lib/LocalGL/Green/FaithfulCharacter.lean (the source's lemma on injective
+  multiplicative characters), generalized from {name}`AlgebraicClosure` of $`k` and $`\mathbb{C}` to
+  arbitrary algebraic extensions of finite fields and arbitrary algebraically closed fields of
+  characteristic zero.
 -/
 
 public section
 
 namespace MulChar
 
-/-- Every algebraic extension `K` of a finite field `k` admits an injective multiplicative character
-into any algebraically closed field `L` of characteristic zero. -/
+/-- Every algebraic extension {lean}`K` of a finite field {lean}`k` admits an injective
+multiplicative character into any algebraically closed field {lean}`L` of characteristic zero. -/
 theorem exists_injective_of_isAlgebraic (k K L : Type*) [Field k] [Finite k]
     [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
     [Field L] [CharZero L] [IsAlgClosed L] :

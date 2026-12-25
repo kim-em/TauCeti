@@ -10,38 +10,42 @@ public import TauCeti.NumberTheory.ModularForms.Petersson.Normal
 public import TauCeti.NumberTheory.ModularForms.Petersson.Unitary
 import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson adjoint on good Hecke eigenforms
 
-On `S_k(N, χ)` the Petersson adjoint of the Hecke operator `Tₚ` at a prime `p ∤ N` is
-`χ(p)⁻¹ Tₚ`. Evaluated on good Hecke eigenforms this gives two consequences for their
+On $`S_k(N, \chi)` the Petersson adjoint of the Hecke operator $`T_p` at a prime $`p \nmid N` is
+$`\chi(p)^{-1} T_p`. Evaluated on good Hecke eigenforms this gives two consequences for their
 eigenvalues.
 
-*Reality up to the nebentypus.* A good Hecke eigenform pairs nontrivially with itself, so its
-eigenvalue `λ_p` is fixed by `c ↦ conj (χ(p)⁻¹ c)`, that is `λ_p = χ(p) · conj λ_p`.
+_Reality up to the nebentypus._ A good Hecke eigenform pairs nontrivially with itself, so its
+eigenvalue $`\lambda_p` is fixed by $`c \mapsto \overline{\chi(p)^{-1} c}`, that is
+$`\lambda_p = \chi(p) \cdot \overline{\lambda_p}`.
 
-*Orthogonality.* Good Hecke eigenforms whose eigenvalues differ at a prime `p ∤ N` are
-orthogonal: for a common nebentypus `χ` because of the adjoint relation, and otherwise because
+_Orthogonality._ Good Hecke eigenforms whose eigenvalues differ at a prime $`p \nmid N` are
+orthogonal: for a common nebentypus $`\chi` because of the adjoint relation, and otherwise because
 the nebentypus decomposition is orthogonal.
 
 ## Main results
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_mul_conj`: at a good prime `p`, the
-  eigenvalue of a good Hecke eigenform satisfies `λ_p = χ(p) · conj λ_p`.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_eq_χ_mul_conj` and
-  `HeckeRing.GL2.Newform.qExpansion_coeff_eq_dirichletLift_mul_conj` give the corresponding
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_mul_conj`: at a good prime $`p`, the
+  eigenvalue of a good Hecke eigenform satisfies $`\lambda_p = \chi(p) \cdot \overline{\lambda_p}`.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_eq_χ_mul_conj` and
+  {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_eq_dirichletLift_mul_conj` give the corresponding
   identity for the Fourier coefficients of a newform, using the nebentypus and its zero extension.
-* `HeckeRing.GL2.EigenformAwayFromLevel.χ_unitOfCoprime_eq_of_eigenvalue_eq`: good Hecke
-  eigenforms with the same nonzero eigenvalue at a good prime `p` have the same nebentypus value
-  at `p`.
-* `HeckeRing.GL2.EigenformAwayFromLevel.peterssonInnerCosets_eq_zero_of_eigenvalue_ne`: good
-  Hecke eigenforms with distinct eigenvalues at a good prime are orthogonal.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.χ_unitOfCoprime_eq_of_eigenvalue_eq`: good Hecke
+  eigenforms with the same nonzero eigenvalue at a good prime $`p` have the same nebentypus value
+  at $`p`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.peterssonInnerCosets_eq_zero_of_eigenvalue_ne`:
+  good Hecke eigenforms with distinct eigenvalues at a good prime are orthogonal.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13(2).
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13(2).
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.2.
 -/
 
@@ -57,8 +61,9 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
 namespace EigenformAwayFromLevel
 
-/-- A good Hecke eigenform of nebentypus `χ`, seen in `S_k(N, χ)`, is an eigenvector of the Hecke
-ring generator `Tₚ` at every prime `p` not dividing `N`, with its eigenvalue at `p`. -/
+/-- A good Hecke eigenform of nebentypus {name}`χ`, seen in $`S_k(N, \chi)`, is an eigenvector of
+the Hecke ring generator $`T_p` at every prime {lean}`p` not dividing {lean}`N`, with its eigenvalue
+at {lean}`p`. -/
 theorem heckeRingHomCuspCharSpace_heckeTGeneratorGamma0_eq_smul
     {f : EigenformAwayFromLevel N k} {x : cuspFormCharSpace k χ} (hχ : f.χ = χ)
     (hx : f.toCuspForm = (x : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)) {p : ℕ} (hp : p.Prime)
@@ -70,7 +75,8 @@ theorem heckeRingHomCuspCharSpace_heckeTGeneratorGamma0_eq_smul
   obtain rfl : ⟨F, hF⟩ = x := Subtype.ext hx
   simpa only [PNat.mk_coe, heckeTCompositeGamma0_prime N hp] using haF ⟨p, hp.pos⟩ hpN
 
-/-- The Petersson adjoint `χ(p)⁻¹ Tₚ` of `Tₚ` on `S_k(N, χ)`, evaluated on two eigenvectors. -/
+/-- The Petersson adjoint $`\chi(p)^{-1} T_p` of $`T_p` on $`S_k(N, \chi)`, evaluated on two
+eigenvectors. -/
 private theorem sub_mul_peterssonInnerCosets_eq_zero {p : ℕ} (hp : p.Prime)
     (hpN : Nat.Coprime p N) (x y : cuspFormCharSpace k χ) (α β : ℂ)
     (hx : heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N p) x = α • x)
@@ -87,7 +93,8 @@ private theorem sub_mul_peterssonInnerCosets_eq_zero {p : ℕ} (hp : p.Prime)
   linear_combination hadj
 
 /-- A good Hecke eigenform pairs nontrivially with itself, so its eigenvalue at a good prime is
-fixed by the antilinear map `c ↦ conj (χ(p)⁻¹ c)` coming from the adjoint of `Tₚ`. -/
+fixed by the antilinear map $`c \mapsto \overline{\chi(p)^{-1} c}` coming from the adjoint of
+$`T_p`. -/
 private theorem conj_inv_mul_eigenvalue (f : EigenformAwayFromLevel N k) {p : ℕ}
     (hp : p.Prime) (hpN : Nat.Coprime p N) :
     conj ((f.χ (ZMod.unitOfCoprime p hpN) : ℂ)⁻¹ * f.eigenvalue ⟨p, hp.pos⟩ hpN) =
@@ -97,10 +104,11 @@ private theorem conj_inv_mul_eigenvalue (f : EigenformAwayFromLevel N k) {p : �
   exact (sub_eq_zero.mp ((mul_eq_zero.mp (sub_mul_peterssonInnerCosets_eq_zero hp hpN y y _ _
     hy hy)).resolve_right (mt (CuspForm.peterssonInnerCosets_self_eq_zero _).mp f.ne_zero))).symm
 
-/-- **The eigenvalues of a good Hecke eigenform are real up to the nebentypus**: at a prime
-`p ∤ N`, the eigenvalue `λ_p` of a good Hecke eigenform of nebentypus `χ` satisfies
-`λ_p = χ(p) · conj λ_p`. This is the shadow of the Petersson adjoint `Tₚ* = χ(p)⁻¹ Tₚ` on the
-eigenvector; for `χ(p) = 1`, for instance for trivial nebentypus, it says that `λ_p` is real. -/
+/-- *The eigenvalues of a good Hecke eigenform are real up to the nebentypus*: at a prime
+$`p \nmid N`, the eigenvalue $`\lambda_p` of a good Hecke eigenform of nebentypus {name}`χ`
+satisfies $`\lambda_p = \chi(p) \cdot \overline{\lambda_p}`. This is the shadow of the Petersson
+adjoint $`T_p^* = \chi(p)^{-1} T_p` on the eigenvector; for $`\chi(p) = 1`, for instance for trivial
+nebentypus, it says that $`\lambda_p` is real. -/
 theorem eigenvalue_eq_mul_conj (f : EigenformAwayFromLevel N k) {p : ℕ} (hp : p.Prime)
     (hpN : Nat.Coprime p N) :
     f.eigenvalue ⟨p, hp.pos⟩ hpN =
@@ -114,10 +122,11 @@ theorem eigenvalue_eq_mul_conj (f : EigenformAwayFromLevel N k) {p : ℕ} (hp : 
     rw [map_inv₀, ← Complex.inv_eq_conj h, inv_inv]
   conv_lhs => rw [← conj_inv_mul_eigenvalue f hp hpN, map_mul, hu]
 
-/-- **At a good prime with a nonzero eigenvalue, the eigenvalue determines the nebentypus.** If
-good Hecke eigenforms `f` and `g` of levels `N` and `M` have the same eigenvalue `λ_p ≠ 0` at a
-prime `p ∤ N M`, their nebentypes agree at `p`: by `EigenformAwayFromLevel.eigenvalue_eq_mul_conj`
-both values are `λ_p / conj λ_p`. -/
+/-- *At a good prime with a nonzero eigenvalue, the eigenvalue determines the nebentypus.* If good
+Hecke eigenforms {lean}`f` and {lean}`g` of levels {lean}`N` and {lean}`M` have the same eigenvalue
+$`\lambda_p \ne 0` at a prime $`p \nmid N M`, their nebentypes agree at {lean}`p`: by
+{name}`EigenformAwayFromLevel.eigenvalue_eq_mul_conj` both values are
+$`\lambda_p / \overline{\lambda_p}`. -/
 theorem χ_unitOfCoprime_eq_of_eigenvalue_eq {M : ℕ} [NeZero M] {k' : ℤ}
     (f : EigenformAwayFromLevel N k) (g : EigenformAwayFromLevel M k') {p : ℕ} (hp : p.Prime)
     (hpN : p.Coprime N) (hpM : p.Coprime M)
@@ -128,8 +137,8 @@ theorem χ_unitOfCoprime_eq_of_eigenvalue_eq {M : ℕ} [NeZero M] {k' : ℤ}
   rw [← f.eigenvalue_eq_mul_conj hp hpN, h]
   exact g.eigenvalue_eq_mul_conj hp hpM
 
-/-- **Good Hecke eigenforms with distinct eigenvalues are orthogonal.** Two good Hecke
-eigenforms whose eigenvalues differ at a prime `p` not dividing `N` are Petersson-orthogonal. -/
+/-- *Good Hecke eigenforms with distinct eigenvalues are orthogonal.* Two good Hecke eigenforms
+whose eigenvalues differ at a prime {lean}`p` not dividing {lean}`N` are Petersson-orthogonal. -/
 theorem peterssonInnerCosets_eq_zero_of_eigenvalue_ne {f g : EigenformAwayFromLevel N k}
     {p : ℕ} (hp : p.Prime) (hpN : Nat.Coprime p N)
     (hne : f.eigenvalue ⟨p, hp.pos⟩ hpN ≠ g.eigenvalue ⟨p, hp.pos⟩ hpN) :
@@ -162,8 +171,9 @@ theorem qExpansion_coeff_eq_χ_mul_conj (f : Newform N k) {p : ℕ} (hp : p.Prim
   rw [hcoeff]
   exact f.toEigenformAwayFromLevel.eigenvalue_eq_mul_conj hp hpN
 
-/-- **The coefficients of a newform are real up to the nebentypus**: at a prime `p ∤ N`,
-`a_p = χ(p) · conj a_p`. In particular `a_p` is real when `χ(p) = 1`. -/
+/-- *The coefficients of a newform are real up to the nebentypus*: at a prime $`p \nmid N`,
+$`a_p = \chi(p) \cdot \operatorname{conj}(a_p)`. In particular $`a_p` is real when $`\chi(p) = 1`.
+-/
 theorem qExpansion_coeff_eq_dirichletLift_mul_conj (f : Newform N k) {p : ℕ} (hp : p.Prime)
     (hpN : p.Coprime N) :
     (qExpansion 1 f.toCuspForm).coeff p =

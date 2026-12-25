@@ -13,66 +13,79 @@ public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Units
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting modular forms by functions modulo `M`
+# Twisting modular forms by functions modulo $`M`
 
-For `Φ : ZMod M → ℂ` and a modular form `f` for `Γ₁(N)` with `q`-expansion `∑ aₙ qⁿ`, the
-*twist* `f ⊗ Φ` is the modular form with `q`-expansion `∑ Φ(n) aₙ qⁿ`. It is the finite
-combination of translates
+For {forward_lean}`(Φ : ZMod M → ℂ)` and a modular form $`f` for $`\Gamma_1(N)` with $`q`-expansion
+$`\sum a_n q^n`, the _twist_ $`f \otimes \Phi` is the modular form with $`q`-expansion
+$`\sum \Phi(n) a_n q^n`. It is the finite combination of translates
 
-`(f ⊗ Φ)(τ) = M⁻¹ ∑_{a mod M} 𝓕Φ(a) f(τ + a / M)`,
+$`(f \otimes \Phi)(\tau) = M^{-1} \sum_{a \bmod M} \mathcal{F}\Phi(a) f(\tau + a / M)`,
 
-where `𝓕Φ` is the discrete Fourier transform of `Φ` on `ZMod M` (`ZMod.dft`): translating by
-`a / M` multiplies the `n`-th coefficient by the root of unity `e(an / M)`, and Fourier inversion
-on `ZMod M` turns the resulting combination of roots of unity back into `Φ(n)`.
+where $`\mathcal{F}\Phi` is the discrete Fourier transform of $`\Phi` on {forward_lean}`ZMod M`
+({name}`ZMod.dft`): translating by $`a / M` multiplies the $`n`-th coefficient by the root of unity
+$`e(an / M)`, and Fourier inversion on {forward_lean}`ZMod M` turns the resulting combination of
+roots of unity back into $`\Phi(n)`.
 
-Each translate `f(τ + a / M)` is a form for the conjugate of `Γ₁(N)` by `[1, a/M; 0, 1]`, and
-that conjugate contains `Γ₁(L)` as soon as `N M ∣ L` and `M² ∣ L`. So `f ⊗ Φ` is a modular form
-of level `Γ₁(L)`, and a cusp form when `f` is one; holomorphy and the conditions at the cusps come
-from mathlib's `ModularForm.translate` and `CuspForm.translate`. The least such `L` is
-`M · lcm(N, M)`.
+Each translate $`f(\tau + a / M)` is a form for the conjugate of $`\Gamma_1(N)` by
+$`[1, a/M; 0, 1]`, and that conjugate contains $`\Gamma_1(L)` as soon as $`N M \mid L` and
+$`M^2 \mid L`. So $`f \otimes \Phi` is a modular form of level $`\Gamma_1(L)`, and a cusp form when
+$`f` is one; holomorphy and the conditions at the cusps come from mathlib's
+{name}`ModularForm.translate` and {name}`CuspForm.translate`. The least such $`L` is
+$`M \cdot \operatorname{lcm}(N, M)`.
 
-When `Φ = ψ` is a Dirichlet character modulo `M` and `f ∈ M_k(Γ₁(N), χ)`, the twist lies in
-`M_k(Γ₁(L), χψ²)`. Moving `[1, a/M; 0, 1]` past a matrix `γ ∈ Γ₀(L)` with lower-right entry `d`
-gives a matrix of `Γ₀(N)` whose lower-right entry agrees with `d` modulo `M c`, where `M² c` is
-the lower-left entry of `γ`, followed by the translation by `a d² / M`. So `χ` takes the value
-`χ(d)` on it as soon as `M · cond(χ) ∣ L`, which holds when `N M ∣ L`. Reindexing `a ↦ a d²`
-then multiplies `𝓕ψ` by `ψ(d)²`. This proves the transformation law under `Γ₀(L')` for every
-`L'` divisible by `N`, `M · cond(χ)` and `M²`, which can be smaller than `L`; the module
-`TauCeti.NumberTheory.ModularForms.Twist.SharpLevel` uses it to put the twist at the level of
-Atkin–Li. No primitivity of `ψ` is needed. For primitive `ψ`, `𝓕ψ` is a Gauss-sum multiple of
-`ψ⁻¹` (`DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum`), and the formula
-above becomes the classical expression of the twist through Gauss sums.
+When $`\Phi = \psi` is a Dirichlet character modulo $`M` and $`f \in M_k(\Gamma_1(N), \chi)`, the
+twist lies in $`M_k(\Gamma_1(L), \chi\psi^2)`. Moving $`[1, a/M; 0, 1]` past a matrix
+$`\gamma \in \Gamma_0(L)` with lower-right entry $`d` gives a matrix of $`\Gamma_0(N)` whose
+lower-right entry agrees with $`d` modulo $`M c`, where $`M^2 c` is the lower-left entry of
+$`\gamma`, followed by the translation by $`a d^2 / M`. So $`\chi` takes the value $`\chi(d)` on it
+as soon as $`M \cdot \operatorname{cond}(\chi) \mid L`, which holds when $`N M \mid L`. Reindexing
+$`a \mapsto a d^2` then multiplies $`\mathcal{F}\psi` by $`\psi(d)^2`. This proves the
+transformation law under $`\Gamma_0(L')` for every $`L'` divisible by $`N`,
+$`M \cdot \operatorname{cond}(\chi)` and $`M^2`, which can be smaller than $`L`; the module
+{module -checked}`TauCeti.NumberTheory.ModularForms.Twist.SharpLevel` uses it to put the twist at
+the level of Atkin–Li. No primitivity of $`\psi` is needed. For primitive $`\psi`,
+$`\mathcal{F}\psi` is a Gauss-sum multiple of $`\psi^{-1}`
+({name}`DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum`), and the formula above
+becomes the classical expression of the twist through Gauss sums.
 
 ## Main definitions
 
-* `ModularForm.twist`, `CuspForm.twist`: the twist `f ⊗ Φ`, from level `Γ₁(N)`
-  to level `Γ₁(L)` for `N * M ∣ L` and `M * M ∣ L`, with their `ℂ`-linear packagings
-  `twistₗ`.
+* {forward}`ModularForm.twist`, {forward}`CuspForm.twist`: the twist $`f \otimes \Phi`, from level
+  $`\Gamma_1(N)` to level $`\Gamma_1(L)` for $`N \cdot M \mid L` and $`M \cdot M \mid L`, with their
+  $`\mathbb{C}`-linear packagings {forward}`ModularForm.twistₗ` and {forward}`CuspForm.twistₗ`.
 
 ## Main results
 
-* `TauCeti.exists_upperRightHom_mul_mapGL_eq_mapGL_mul_upperRightHom`: moving the translation
-  `[1, a/M; 0, 1]` past `γ ∈ SL(2, ℤ)` with `M² ∣ γ₁₀` yields `γ' [1, a'/M; 0, 1]` for an integral
-  `γ'` and any `a' ≡ a d² (mod M)`.
-* `TauCeti.Gamma1_map_le_conjAct_upperRightHom`: `Γ₁(L) ≤ [1, a/M; 0, 1]⁻¹ Γ₁(N) [1, a/M; 0, 1]`.
-* `ModularForm.twist_apply`: `(f ⊗ Φ)(τ) = M⁻¹ ∑ₐ 𝓕Φ(a) f(τ + a / M)`.
-* `ModularForm.twist_coe_cuspForm`: twisting commutes with the inclusion of cusp forms into
+* {forward}`TauCeti.exists_upperRightHom_mul_mapGL_eq_mapGL_mul_upperRightHom`: moving the
+  translation $`[1, a/M; 0, 1]` past $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with
+  $`M^2 \mid \gamma_{10}` yields $`\gamma' [1, a'/M; 0, 1]` for an integral $`\gamma'` and any
+  $`a' \equiv a(d^2, \operatorname{mod}(M))`.
+* {forward}`TauCeti.Gamma1_map_le_conjAct_upperRightHom`:
+  $`\Gamma_1(L) \le [1, a/M; 0, 1]^{-1} \Gamma_1(N) [1, a/M; 0, 1]`.
+* {forward}`ModularForm.twist_apply`:
+  $`(f \otimes \Phi)(\tau) = M^{-1} \sum_a \mathcal{F}\Phi(a) f(\tau + a / M)`.
+* {forward}`ModularForm.twist_coe_cuspForm`: twisting commutes with the inclusion of cusp forms into
   modular forms.
-* `ModularForm.qExpansion_twist_coeff`, `CuspForm.qExpansion_twist_coeff`:
-  `aₙ(f ⊗ Φ) = Φ(n) aₙ(f)`.
-* `ModularForm.coe_twist_mem_functionCharSpace`: the twist of `f ∈ M_k(Γ₁(N), χ)` by a
-  Dirichlet character `ψ` modulo `M` transforms by `χψ²` under `Γ₀(L')` for every `L'` divisible
-  by `N`, `M · cond(χ)` and `M²`.
-* `ModularForm.twist_mem_modFormCharSpace`,
-  `CuspForm.twist_mem_cuspFormCharSpace`: the twist of `f ∈ M_k(Γ₁(N), χ)` by a
-  Dirichlet character `ψ` modulo `M` lies in `M_k(Γ₁(L), χψ²)`, and likewise for `S_k`.
+* {forward}`ModularForm.qExpansion_twist_coeff`, {forward}`CuspForm.qExpansion_twist_coeff`:
+  $`a_n(f \otimes \Phi) = \Phi(n) a_n(f)`.
+* {forward}`ModularForm.coe_twist_mem_functionCharSpace`: the twist of
+  $`f \in M_k(\Gamma_1(N), \chi)` by a Dirichlet character $`\psi` modulo $`M` transforms by
+  $`\chi\psi^2` under $`\Gamma_0(L')` for every $`L'` divisible by $`N`,
+  $`M \cdot \operatorname{cond}(\chi)` and $`M^2`.
+* {forward}`ModularForm.twist_mem_modFormCharSpace`,
+  {forward}`CuspForm.twist_mem_cuspFormCharSpace`: the twist of $`f \in M_k(\Gamma_1(N), \chi)` by a
+  Dirichlet character $`\psi` modulo $`M` lies in $`M_k(\Gamma_1(L), \chi\psi^2)`, and likewise for
+  $`S_k`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Proposition 3.64.
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Proposition 3.64.
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), for the sharper level of the twist.
 -/
 
@@ -87,13 +100,15 @@ namespace TauCeti
 
 variable {M N L : ℕ} {k : ℤ}
 
-/-- **Moving a translation by `a / M` past a matrix of `Γ₀(M²)`.** Let `γ = [A, B; C, D]` be in
-`SL(2, ℤ)` with `C = M² c`, and let `a' ≡ a D² (mod M)`. Then
-`[1, a/M; 0, 1] γ = γ' [1, a'/M; 0, 1]` for some `γ' ∈ SL(2, ℤ)` with lower-left entry `C`,
-upper-left entry `A + a M c` and lower-right entry `D - a' M c`.
+/-- *Moving a translation by $`a / M` past a matrix of $`\Gamma_0(M^2)`.* Let
+$`\gamma = [A, B; C, D]` be in $`\operatorname{SL}(2, \mathbb{Z})` with $`C = M^2 c`, and let
+$`a' \equiv a(D^2, \operatorname{mod}(M))`. Then $`[1, a/M; 0, 1] \gamma = \gamma' [1, a'/M; 0, 1]`
+for some $`\gamma' \in \operatorname{SL}(2, \mathbb{Z})` with lower-left entry $`C`, upper-left
+entry $`A + a M c` and lower-right entry $`D - a' M c`.
 
-The congruence on `a'` is what makes `γ'` integral: `A D ≡ 1 (mod M)`, so `a D ≡ a' A (mod M)`.
-For `M = 0` both translations are the identity (`a / 0 = 0`) and `γ' = γ`. -/
+The congruence on {lean}`a'` is what makes $`\gamma'` integral:
+$`A(D) \equiv 1 (\operatorname{mod}(M))`, so $`a(D) \equiv a'(A, \operatorname{mod}(M))`. For
+$`M = 0` both translations are the identity ($`a / 0 = 0`) and $`\gamma' = \gamma`. -/
 theorem exists_upperRightHom_mul_mapGL_eq_mapGL_mul_upperRightHom (γ : SL(2, ℤ))
     {c a a' : ℤ} (hc : γ 1 0 = M * M * c) (ha : (a' : ZMod M) = a * (γ 1 1 : ZMod M) ^ 2) :
     ∃ γ' : SL(2, ℤ), γ' 0 0 = γ 0 0 + a * M * c ∧ γ' 1 0 = γ 1 0 ∧
@@ -133,9 +148,11 @@ theorem exists_upperRightHom_mul_mapGL_eq_mapGL_mul_upperRightHom (γ : SL(2, �
   · linear_combination heR
   · ring
 
-/-- **The level of a translate by `a / M`.** For `N * M ∣ L` and `M * M ∣ L`, `Γ₁(L)` is contained
-in the conjugate `[1, a/M; 0, 1]⁻¹ Γ₁(N) [1, a/M; 0, 1]`, so the translate `τ ↦ f(τ + a/M)` of a
-form for `Γ₁(N)` is a form for `Γ₁(L)`. -/
+/-- *The level of a translate by $`a / M`.* For $`N \cdot M \mid L` and $`M \cdot M \mid L`,
+$`\Gamma_1(L)` is contained in the conjugate $`[1, a/M; 0, 1]^{-1} \Gamma_1(N) [1, a/M; 0, 1]`, so
+the translate $`\tau \mapsto f(\tau + a/M)` of a form for $`\Gamma_1(N)` is a form for
+$`\Gamma_1(L)`.
+-/
 theorem Gamma1_map_le_conjAct_upperRightHom (hNL : N * M ∣ L) (hML : M * M ∣ L)
     (a : ℤ) : (Gamma1 L).map (mapGL ℝ) ≤
       ConjAct.toConjAct (upperRightHom ((a : ℝ) / M))⁻¹ • (Gamma1 N).map (mapGL ℝ) := by
@@ -159,10 +176,13 @@ theorem Gamma1_map_le_conjAct_upperRightHom (hNL : N * M ∣ L) (hML : M * M ∣
     by simpa [map_one] using congrArg (ZMod.castHom hNL' (ZMod N)) hD,
     by simpa using congrArg (ZMod.castHom hNL' (ZMod N)) hC⟩
 
-/-- **The twist of a modular form by a function modulo `M`.** For `Φ : ZMod M → ℂ` and a modular
-form `f` for `Γ₁(N)`, the modular form `f ⊗ Φ` for `Γ₁(L)`, where `N * M ∣ L` and `M * M ∣ L`,
-given by `(f ⊗ Φ)(τ) = M⁻¹ ∑_{a mod M} 𝓕Φ(a) f(τ + a / M)` (`twist_apply`). Its `q`-expansion is
-`∑ Φ(n) aₙ(f) qⁿ` (`qExpansion_twist_coeff`). -/
+/-- *The twist of a modular form by a function modulo {lean}`M`.* For {lean}`Φ : ZMod M → ℂ` and a
+modular form {lean}`f` for $`\Gamma_1(N)`, the modular form $`f \otimes \Phi` for $`\Gamma_1(L)`,
+where $`N \cdot M \mid L` and $`M \cdot M \mid L`, given by
+$`(f \otimes \Phi)(\tau) = M^{-1} \sum_{a \bmod M} \mathcal{F}\Phi(a) f(\tau + a / M)`
+({forward (full := ModularForm.twist_apply)}`twist_apply`). Its $`q`-expansion is
+$`\sum \Phi(n) a_n(f) q^n`
+({forward (full := ModularForm.qExpansion_twist_coeff)}`qExpansion_twist_coeff`). -/
 def _root_.ModularForm.twist [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L) (hML : M * M ∣ L)
     (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     _root_.ModularForm ((Gamma1 L).map (mapGL ℝ)) k :=
@@ -170,7 +190,8 @@ def _root_.ModularForm.twist [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L
     _root_.ModularForm.restrict (Gamma1_map_le_conjAct_upperRightHom hNL hML (a.val : ℤ))
       (_root_.ModularForm.translate f (upperRightHom (((a.val : ℤ) : ℝ) / M)))
 
-/-- The defining formula of the twist: `(f ⊗ Φ)(τ) = M⁻¹ ∑ₐ 𝓕Φ(a) f(τ + a / M)`. -/
+/-- The defining formula of the twist:
+$`(f \otimes \Phi)(\tau) = M^{-1} \sum_a \mathcal{F}\Phi(a) f(\tau + a / M)`. -/
 @[simp]
 lemma _root_.ModularForm.twist_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L)
     (hML : M * M ∣ L)
@@ -183,7 +204,8 @@ lemma _root_.ModularForm.twist_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : N *
     _root_.ModularForm.coe_restrict, _root_.ModularForm.coe_translate,
     ModularForm.slash_upperRightHom_apply, Int.cast_natCast]
 
-/-- The twist by `Φ`, as a `ℂ`-linear map `M_k(Γ₁(N)) → M_k(Γ₁(L))`. -/
+/-- The twist by {lean}`Φ`, as a $`\mathbb{C}`-linear map $`M_k(\Gamma_1(N)) \to M_k(\Gamma_1(L))`.
+-/
 def _root_.ModularForm.twistₗ [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L)
     (hML : M * M ∣ L) :
     _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ]
@@ -202,7 +224,7 @@ lemma _root_.ModularForm.twistₗ_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : 
     (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ModularForm.twistₗ Φ hNL hML f = ModularForm.twist Φ hNL hML f := (rfl)
 
-/-- The twist as a combination of slashes by the translation matrices `[1, a/M; 0, 1]`. This is
+/-- The twist as a combination of slashes by the translation matrices $`[1, a/M; 0, 1]`. This is
 the form in which the transformation law of the twist is computed. -/
 private lemma _root_.ModularForm.coe_twist_eq_sum_slash [NeZero M] (Φ : ZMod M → ℂ)
     (hNL : N * M ∣ L) (hML : M * M ∣ L)
@@ -213,10 +235,12 @@ private lemma _root_.ModularForm.coe_twist_eq_sum_slash [NeZero M] (Φ : ZMod M 
   simp only [ModularForm.twist_apply, Pi.smul_apply, Finset.sum_apply, smul_eq_mul,
     ModularForm.slash_upperRightHom_apply]
 
-/-- **The twist of a cusp form by a function modulo `M`.** For `Φ : ZMod M → ℂ` and a cusp form
-`f` for `Γ₁(N)`, the cusp form `f ⊗ Φ` for `Γ₁(L)`, where `N * M ∣ L` and `M * M ∣ L`, given by
-`(f ⊗ Φ)(τ) = M⁻¹ ∑_{a mod M} 𝓕Φ(a) f(τ + a / M)`. Its underlying function is that of the twist
-of `f` as a modular form (`coe_twist`). -/
+/-- *The twist of a cusp form by a function modulo {lean}`M`.* For {lean}`Φ : ZMod M → ℂ` and a cusp
+form {lean}`f` for $`\Gamma_1(N)`, the cusp form $`f \otimes \Phi` for $`\Gamma_1(L)`, where
+$`N \cdot M \mid L` and $`M \cdot M \mid L`, given by
+$`(f \otimes \Phi)(\tau) = M^{-1} \sum_{a \bmod M} \mathcal{F}\Phi(a) f(\tau + a / M)`. Its
+underlying function is that of the twist of {lean}`f` as a modular form
+({forward (full := CuspForm.coe_twist)}`coe_twist`). -/
 def _root_.CuspForm.twist [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L) (hML : M * M ∣ L)
     (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     _root_.CuspForm ((Gamma1 L).map (mapGL ℝ)) k :=
@@ -224,7 +248,8 @@ def _root_.CuspForm.twist [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L) (
     _root_.CuspForm.restrict (Gamma1_map_le_conjAct_upperRightHom hNL hML (a.val : ℤ))
       (_root_.CuspForm.translate f (upperRightHom (((a.val : ℤ) : ℝ) / M)))
 
-/-- The defining formula of the twist of a cusp form: `(f ⊗ Φ)(τ) = M⁻¹ ∑ₐ 𝓕Φ(a) f(τ + a / M)`. -/
+/-- The defining formula of the twist of a cusp form:
+$`(f \otimes \Phi)(\tau) = M^{-1} \sum_a \mathcal{F}\Phi(a) f(\tau + a / M)`. -/
 @[simp]
 lemma _root_.CuspForm.twist_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L)
     (hML : M * M ∣ L)
@@ -236,7 +261,8 @@ lemma _root_.CuspForm.twist_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M 
     smul_eq_mul, _root_.CuspForm.coe_restrict, _root_.CuspForm.coe_translate,
     ModularForm.slash_upperRightHom_apply, Int.cast_natCast]
 
-/-- The twist by `Φ`, as a `ℂ`-linear map `S_k(Γ₁(N)) → S_k(Γ₁(L))`. -/
+/-- The twist by {lean}`Φ`, as a $`\mathbb{C}`-linear map $`S_k(\Gamma_1(N)) \to S_k(\Gamma_1(L))`.
+-/
 def _root_.CuspForm.twistₗ [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L)
     (hML : M * M ∣ L) :
     _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ]
@@ -255,8 +281,8 @@ lemma _root_.CuspForm.twistₗ_apply [NeZero M] (Φ : ZMod M → ℂ) (hNL : N *
     (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     CuspForm.twistₗ Φ hNL hML f = CuspForm.twist Φ hNL hML f := (rfl)
 
-/-- The twist of a cusp form has the same underlying function as the twist of `f` regarded as a
-modular form. -/
+/-- The twist of a cusp form has the same underlying function as the twist of {lean}`f` regarded as
+a modular form. -/
 @[simp]
 lemma _root_.CuspForm.coe_twist [NeZero M] (Φ : ZMod M → ℂ) (hNL : N * M ∣ L)
     (hML : M * M ∣ L)
@@ -277,7 +303,7 @@ theorem _root_.ModularForm.twist_coe_cuspForm [NeZero M] (Φ : ZMod M → ℂ) (
 
 section QExpansion
 
-/-- **The `q`-expansion of a twist.** `aₙ(f ⊗ Φ) = Φ(n) aₙ(f)` for every `n`. -/
+/-- *The $`q`-expansion of a twist.* $`a_n(f \otimes \Phi) = \Phi(n) a_n(f)` for every {lean}`n`. -/
 @[simp]
 theorem _root_.ModularForm.qExpansion_twist_coeff [NeZero M] (Φ : ZMod M → ℂ)
     (hNL : N * M ∣ L)
@@ -318,7 +344,8 @@ theorem _root_.ModularForm.qExpansion_twist_coeff [NeZero M] (Φ : ZMod M → �
   exact (ModularFormClass.qExpansion_coeff_unique one_pos (one_mem_strictPeriods_Gamma1_map L)
     key n).symm
 
-/-- **The `q`-expansion of a twisted cusp form.** `aₙ(f ⊗ Φ) = Φ(n) aₙ(f)` for every `n`. -/
+/-- *The $`q`-expansion of a twisted cusp form.* $`a_n(f \otimes \Phi) = \Phi(n) a_n(f)` for every
+{lean}`n`. -/
 theorem _root_.CuspForm.qExpansion_twist_coeff [NeZero M] (Φ : ZMod M → ℂ)
     (hNL : N * M ∣ L)
     (hML : M * M ∣ L) (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (n : ℕ) :
@@ -332,11 +359,12 @@ end QExpansion
 section Nebentypus
 
 open DirichletCharacter in
-/-- One translate of a function with nebentypus `χ` at level `N`, slashed by `g ∈ Γ₀(L)` with
-lower-right entry `d`: the result is `χ(d)` times the translate by `a d² / M`. Besides `N ∣ L` and
-`M² ∣ L`, this needs only `M · cond(χ) ∣ L`: the matrix of `Γ₀(N)` produced by moving the
-translation past `g` has lower-right entry congruent to `d` modulo `M c`, where `M² c` is the
-lower-left entry of `g`, hence modulo the conductor of `χ`. -/
+/-- One translate of a function with nebentypus {lean}`χ` at level {lean}`N`, slashed by
+$`g \in \Gamma_0(L)` with lower-right entry $`d`: the result is $`\chi(d)` times the translate by
+$`a d^2 / M`. Besides $`N \mid L` and $`M^2 \mid L`, this needs only
+$`M \cdot \operatorname{cond}(\chi) \mid L`: the matrix of $`\Gamma_0(N)` produced by moving the
+translation past {lean}`g` has lower-right entry congruent to $`d` modulo $`M c`, where $`M^2 c` is
+the lower-left entry of {lean}`g`, hence modulo the conductor of {lean}`χ`. -/
 private lemma slash_upperRightHom_slash_mapGL [NeZero M] {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L)
     (hML : M * M ∣ L) (hcL : M * conductor (MulChar.ofUnitHom χ) ∣ L) {f : ℍ → ℂ}
     (hf : ∀ g : Gamma0 N,
@@ -371,9 +399,9 @@ private lemma slash_upperRightHom_slash_mapGL [NeZero M] {χ : (ZMod N)ˣ →* �
   simp [hχ]
 
 open DirichletCharacter in
-/-- The transformation law of the twist, for a bare function `f` with nebentypus `χ` at level `N`:
-the twisted function transforms under `Γ₀(L)` by `χψ²`, for `N ∣ L`, `M² ∣ L` and
-`M · cond(χ) ∣ L`. -/
+/-- The transformation law of the twist, for a bare function {lean}`f` with nebentypus {lean}`χ` at
+level {lean}`N`: the twisted function transforms under $`\Gamma_0(L)` by $`\chi\psi^2`, for
+$`N \mid L`, $`M^2 \mid L` and $`M \cdot \operatorname{cond}(\chi) \mid L`. -/
 private lemma sum_slash_upperRightHom_slash_mapGL [NeZero M] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * conductor (MulChar.ofUnitHom χ) ∣ L) {f : ℍ → ℂ}
@@ -420,12 +448,14 @@ private lemma sum_slash_upperRightHom_slash_mapGL [NeZero M] (ψ : DirichletChar
   rw [hre _ (fun b ↦ f ∣[k] upperRightHom ((b.val : ℝ) / M)), hval, smul_comm]
 
 open DirichletCharacter in
-/-- **The nebentypus of a twist, at every admissible level.** For `f ∈ M_k(Γ₁(N), χ)` and a
-Dirichlet character `ψ` modulo `M`, the function `f ⊗ ψ` transforms under `Γ₀(L')` by `χψ²`, both
-characters read at level `L'`, for every `L'` with `N ∣ L'`, `M² ∣ L'` and `M · cond(χ) ∣ L'`.
-This level can be smaller than the level `L` at which `f ⊗ ψ` is constructed, which needs
-`N M ∣ L`. The least such `L'` is `lcm(N, M · cond(χ), M²)`, which for primitive `ψ` is the level
-of Atkin–Li. -/
+/-- *The nebentypus of a twist, at every admissible level.* For $`f \in M_k(\Gamma_1(N), \chi)` and
+a Dirichlet character {lean}`ψ` modulo {lean}`M`, the function $`f \otimes \psi` transforms under
+$`\Gamma_0(L')` by $`\chi\psi^2`, both characters read at level {lean}`L'`, for every {lean}`L'`
+with $`N \mid L'`, $`M^2 \mid L'` and $`M \cdot \operatorname{cond}(\chi) \mid L'`. This level can
+be smaller than the level {lean}`L` at which $`f \otimes \psi` is constructed, which needs
+$`N M \mid L`. The least such {lean}`L'` is
+$`\operatorname{lcm}(N, M \cdot \operatorname{cond}(\chi), M^2)`, which for primitive {lean}`ψ` is
+the level of Atkin–Li. -/
 theorem _root_.ModularForm.coe_twist_mem_functionCharSpace [NeZero M]
     (ψ : DirichletCharacter ℂ M) (hNL : N * M ∣ L) (hML : M * M ∣ L) {L' : ℕ} (hNL' : N ∣ L')
     (hML' : M * M ∣ L') {χ : (ZMod N)ˣ →* ℂˣ} (hcL' : M * conductor (MulChar.ofUnitHom χ) ∣ L')
@@ -437,9 +467,10 @@ theorem _root_.ModularForm.coe_twist_mem_functionCharSpace [NeZero M]
   rw [ModularForm.coe_twist_eq_sum_slash]
   exact sum_slash_upperRightHom_slash_mapGL ψ hNL' hML' hcL' hf g
 
-/-- **The nebentypus of a twist.** For a Dirichlet character `ψ` modulo `M` and
-`f ∈ M_k(Γ₁(N), χ)`, the twist `f ⊗ ψ` lies in `M_k(Γ₁(L), χψ²)`, both characters read at level
-`L` along the reduction maps. -/
+/-- *The nebentypus of a twist.* For a Dirichlet character {lean}`ψ` modulo {lean}`M` and
+$`f \in M_k(\Gamma_1(N), \chi)`, the twist $`f \otimes \psi` lies in
+$`M_k(\Gamma_1(L), \chi\psi^2)`, both characters read at level {lean}`L` along the reduction maps.
+-/
 theorem _root_.ModularForm.twist_mem_modFormCharSpace [NeZero M]
     (ψ : DirichletCharacter ℂ M)
     (hNL : N * M ∣ L) (hML : M * M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
@@ -452,8 +483,9 @@ theorem _root_.ModularForm.twist_mem_modFormCharSpace [NeZero M]
     ((mul_dvd_mul_left M (DirichletCharacter.conductor_dvd_level _)).trans
       (by rwa [mul_comm] at hNL)) hf
 
-/-- **The nebentypus of a twisted cusp form.** For a Dirichlet character `ψ` modulo `M` and
-`f ∈ S_k(Γ₁(N), χ)`, the twist `f ⊗ ψ` lies in `S_k(Γ₁(L), χψ²)`. -/
+/-- *The nebentypus of a twisted cusp form.* For a Dirichlet character {lean}`ψ` modulo {lean}`M`
+and $`f \in S_k(\Gamma_1(N), \chi)`, the twist $`f \otimes \psi` lies in
+$`S_k(\Gamma_1(L), \chi\psi^2)`. -/
 theorem _root_.CuspForm.twist_mem_cuspFormCharSpace [NeZero M] (ψ : DirichletCharacter ℂ M)
     (hNL : N * M ∣ L) (hML : M * M ∣ L) {χ : (ZMod N)ˣ →* ℂˣ}
     {f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :

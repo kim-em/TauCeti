@@ -8,40 +8,46 @@ module
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.CuspForm
 public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 public import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing of the bad-prime eigenvalue when `p² ∣ N` and `χ` is defined modulo `N / p`
+# Vanishing of the bad-prime eigenvalue when $`p^2 \mid N` and $`\chi` is defined modulo $`N / p`
 
-For a prime `p` with `p² ∣ N` and a nebentypus `χ` defined modulo `N / p`, the operator `U_p` on
-`S_k(N, χ)` lowers the level: `U_p f` is a cusp form of level `Γ₁(N / p)`. Since `p ∣ N / p`, the
-`p` upper-triangular matrices `[1, b; 0, p]` defining `U_p` are exactly Miyake's descent family at
-`p² ∣ N`, whose slash sum is `Γ₀(N / p)`-equivariant with the lowered nebentypus
-(`TauCeti.descendCuspForm`). So `U_p f` is old.
+For a prime $`p` with $`p^2 \mid N` and a nebentypus $`\chi` defined modulo $`N / p`, the operator
+$`U_p` on $`S_k(N, \chi)` lowers the level: $`U_p f` is a cusp form of level $`\Gamma_1(N / p)`.
+Since $`p \mid N / p`, the $`p` upper-triangular matrices
+$`\begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}` defining $`U_p` are exactly Miyake's descent family
+at $`p^2 \mid N`, whose slash sum is $`\Gamma_0(N / p)`-equivariant with the lowered nebentypus
+({name}`TauCeti.descendCuspForm`). So $`U_p f` is old.
 
-For a newform `f` this forces `a_p(f) = 0`: `U_p f = a_p(f) • f` is both old and new, hence zero,
-while `f ≠ 0`. This is the vanishing case of the classification of the bad-prime eigenvalues of a
-newform (Atkin–Lehner for trivial nebentypus, Li in general; Miyake, Theorem 4.6.17): in terms of
-`c = v_p(cond χ)`, the hypotheses say `v_p(N) ≥ 2` and `c < v_p(N)`. In the remaining cases the
-classification gives `a_p ≠ 0`; those cases are not treated here. Since the newforms of
-nebentypus `χ` span the new part of `S_k(N, χ)`, `U_p` is zero on that whole new part.
+For a newform $`f` this forces $`a_p(f) = 0`: $`U_p f = a_p(f) \cdot f` is both old and new, hence
+zero, while $`f \ne 0`. This is the vanishing case of the classification of the bad-prime
+eigenvalues of a newform (Atkin–Lehner for trivial nebentypus, Li in general; Miyake, Theorem
+4.6.17): in terms of $`c = v_p(\operatorname{cond}(\chi))`, the hypotheses say $`v_p(N) \ge 2` and
+$`c < v_p(N)`. In the remaining cases the classification gives $`a_p \ne 0`; those cases are not
+treated here. Since the newforms of nebentypus $`\chi` span the new part of $`S_k(N, \chi)`, $`U_p`
+is zero on that whole new part.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeUCuspNat_eq_restrict_descendCuspForm`: for `p² ∣ N` and `χ` pulled back from
-  `χ₀` modulo `N / p`, `U_p f` is the descent of `f`, a cusp form in `S_k(Γ₁(N / p), χ₀)`, read
-  at level `N`.
-* `HeckeRing.GL2.heckeUCuspNat_mem_cuspFormsOld_of_sq_dvd`: in that situation `U_p f` is old.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd`: a newform whose nebentypus
-  factors through `N / p`, with `p² ∣ N`, has `a_p = 0`.
-* `HeckeRing.GL2.heckeUCuspNat_eq_zero_of_mem_cuspFormsNew_of_sq_dvd`: `U_p` vanishes on the new
-  part of `S_k(N, χ)` when `p² ∣ N` and `χ` factors through `N / p`.
+* {forward}`HeckeRing.GL2.heckeUCuspNat_eq_restrict_descendCuspForm`: for $`p^2 \mid N` and $`\chi`
+  pulled back from $`\chi_0` modulo $`N / p`, $`U_p f` is the descent of $`f`, a cusp form in
+  $`S_k(\Gamma_1(N / p), \chi_0)`, read at level $`N`.
+* {forward}`HeckeRing.GL2.heckeUCuspNat_mem_cuspFormsOld_of_sq_dvd`: in that situation $`U_p f` is
+  old.
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd`: a newform whose
+  nebentypus factors through $`N / p`, with $`p^2 \mid N`, has $`a_p = 0`.
+* {forward}`HeckeRing.GL2.heckeUCuspNat_eq_zero_of_mem_cuspFormsNew_of_sq_dvd`: $`U_p` vanishes on
+  the new part of $`S_k(N, \chi)` when $`p^2 \mid N` and $`\chi` factors through $`N / p`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.14 and Theorem 4.6.17.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. **185** (1970),
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.14 and Theorem 4.6.17.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. *185* (1970),
   134–160.
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315.
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315.
 -/
 
 public section
@@ -54,13 +60,14 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-! ### `U_p` lowers the level -/
+/-! ### $`U_p` lowers the level -/
 
 variable (k) in
-/-- **`U_p` lowers the level when `p² ∣ N` and the nebentypus is defined modulo `N / p`.** For
-`f ∈ S_k(Γ₁(N), χ)` with `χ` the pull-back of `χ₀` modulo `N / p`, the form `U_p f` is the descent
-`descendCuspForm` of `f`, a cusp form in `S_k(Γ₁(N / p), χ₀)`
-(`descendCuspForm_mem_cuspFormCharSpace`), read at level `N`. -/
+/-- *$`U_p` lowers the level when $`p^2 \mid N` and the nebentypus is defined modulo $`N / p`.* For
+$`f \in S_k(\Gamma_1(N), \chi)` with {lean}`χ` the pull-back of {lean}`χ₀` modulo $`N / p`, the form
+$`U_p f` is the descent {name}`descendCuspForm` of {lean}`f`, a cusp form in
+$`S_k(\Gamma_1(N / p), \chi_0)` ({name}`descendCuspForm_mem_cuspFormCharSpace`), read at level
+{lean}`N`. -/
 theorem heckeUCuspNat_eq_restrict_descendCuspForm (hp : p.Prime) (hpsq : p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp
@@ -79,9 +86,9 @@ theorem heckeUCuspNat_eq_restrict_descendCuspForm (hp : p.Prime) (hpsq : p ^ 2 �
     coe_heckeSlashUpperTriCuspFormEnd]
 
 variable (k) in
-/-- **`U_p` maps into the old subspace when `p² ∣ N` and the nebentypus is defined modulo
-`N / p`**: `U_p f` comes from the proper divisor level `N / p`
-(`heckeUCuspNat_eq_restrict_descendCuspForm`). -/
+/-- *$`U_p` maps into the old subspace when $`p^2 \mid N` and the nebentypus is defined modulo
+$`N / p`*: $`U_p f` comes from the proper divisor level $`N / p`
+({name}`heckeUCuspNat_eq_restrict_descendCuspForm`). -/
 theorem heckeUCuspNat_mem_cuspFormsOld_of_sq_dvd (hp : p.Prime) (hpsq : p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp
@@ -92,11 +99,11 @@ theorem heckeUCuspNat_mem_cuspFormsOld_of_sq_dvd (hp : p.Prime) (hpsq : p ^ 2 �
   exact restrict_mem_cuspFormsOld (Nat.div_dvd_of_dvd ((dvd_pow_self p two_ne_zero).trans hpsq))
     (Nat.div_lt_self (NeZero.pos N) hp.one_lt).ne k _
 
-/-! ### The vanishing of `a_p` -/
+/-! ### The vanishing of $`a_p` -/
 
-/-- **A newform has `a_p = 0` when `p² ∣ N` and its nebentypus is defined modulo `N / p`**
+/-- *A newform has $`a_p = 0` when $`p^2 \mid N` and its nebentypus is defined modulo $`N / p`*
 (Atkin–Lehner for trivial nebentypus; Li; Miyake, Theorem 4.6.17). With
-`Newform.heckeUCuspNat_eq_qExpansion_coeff_smul` this says `U_p f = 0`. -/
+{name}`Newform.heckeUCuspNat_eq_qExpansion_coeff_smul` this says $`U_p f = 0`. -/
 @[simp]
 theorem Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd (f : Newform N k) (hp : p.Prime)
     (hpsq : p ^ 2 ∣ N) (hχ : f.dirichletLift.FactorsThrough (N / p)) :
@@ -115,8 +122,8 @@ theorem Newform.qExpansion_coeff_prime_eq_zero_of_sq_dvd (f : Newform N k) (hp :
   exact (smul_eq_zero.mp h0).resolve_right f.ne_zero
 
 variable (k) in
-/-- **`U_p` vanishes on the new part of `S_k(N, χ)` when `p² ∣ N` and `χ` is defined modulo
-`N / p`.** In particular the new part of `S_k(N, χ)` is `U_p`-stable in this case. -/
+/-- *$`U_p` vanishes on the new part of $`S_k(N, \chi)` when $`p^2 \mid N` and {lean}`χ` is defined
+modulo $`N / p`.* In particular the new part of $`S_k(N, \chi)` is $`U_p`-stable in this case. -/
 theorem heckeUCuspNat_eq_zero_of_mem_cuspFormsNew_of_sq_dvd (hp : p.Prime) (hpsq : p ^ 2 ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} (hχ : DirichletCharacter.FactorsThrough (MulChar.ofUnitHom χ) (N / p))
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}

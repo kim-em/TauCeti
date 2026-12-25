@@ -8,25 +8,30 @@ module
 public import TauCeti.NumberTheory.ModularForms.ModularLambda.Basic
 public import TauCeti.NumberTheory.ModularForms.WeakForm.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.GammaTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The modular `λ` function is a weak modular function on `Γ(2)`
+# The modular $`\lambda` function is a weak modular function on $`\Gamma(2)`
 
-The modular `λ` function is holomorphic on the upper half-plane and invariant under `Γ(2)`. At the
-cusps of `Γ(2)` it tends to `0`, `1` or `∞`; at the cusps where it has a pole, the pole is simple
-in the nome `q = exp (π i τ)` of the cusp, so `λ` grows like `exp (π Im τ)` there. Hence `λ` is a
-weak form of weight `0` on `Γ(2)` (`TauCeti.ModularForm.isWeakForm_modularLambda`), a weakly
-holomorphic modular function of level `2`. This is what lets `λ` and the rational functions of `λ`
-regular on the upper half-plane enter the spans of weak modular functions of Calegari, Dimitrov and
-Tang's proof of the unbounded denominators theorem.
+The modular $`\lambda` function is holomorphic on the upper half-plane and invariant under
+$`\Gamma(2)`. At the cusps of $`\Gamma(2)` it tends to $`0`, $`1` or $`\infty`; at the cusps where
+it has a pole, the pole is simple in the nome $`q = \exp(\pi(i, \tau))` of the cusp, so $`\lambda`
+grows like $`\exp(\pi \operatorname{Im} \tau)` there. Hence $`\lambda` is a weak form of weight $`0`
+on $`\Gamma(2)` ({forward}`TauCeti.ModularForm.isWeakForm_modularLambda`), a weakly holomorphic
+modular function of level $`2`. This is what lets $`\lambda` and the rational functions of
+$`\lambda` regular on the upper half-plane enter the spans of weak modular functions of Calegari,
+Dimitrov and Tang's proof of the unbounded denominators theorem.
 
 ## Main results
 
-* `TauCeti.ModularForm.isWeakForm_modularLambda`: `λ` is a weak form of weight `0` on `Γ(2)`.
+* {forward}`TauCeti.ModularForm.isWeakForm_modularLambda`: $`\lambda` is a weak form of weight $`0`
+  on $`\Gamma(2)`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), 627–702, (1.0.2), p. 628, and §4.2, p. 655.
 -/
 
@@ -37,9 +42,10 @@ open scoped UpperHalfPlane ModularForm
 
 namespace TauCeti.ModularForm
 
-/-- At a cusp of `Γ(2)` equivalent to `1`, `λ(g τ)` is `O(exp (π Im τ))` as `Im τ → ∞`: there
-`λ(g τ) = (λ(τ + m) - 1) / λ(τ + m)` for some integer `m`, and `λ(τ + m)` is asymptotic to
-`16 exp (π i (τ + m))`. -/
+/-- At a cusp of $`\Gamma(2)` equivalent to $`1`, $`\lambda(g \tau)` is
+$`O(\exp(\pi \operatorname{Im} \tau))` as $`\operatorname{Im} \tau \to \infty`: there
+$`\lambda(g \tau) = (\lambda(\tau + m) - 1) / \lambda(\tau + m)` for some integer $`m`, and
+$`\lambda(\tau + m)` is asymptotic to $`16 \exp (\pi i (\tau + m))`. -/
 private theorem isBigO_modularLambda_smul_of_odd {g : SL(2, ℤ)} (ha : Odd (g 0 0))
     (hc : Odd (g 1 0)) :
     (fun τ : ℍ ↦ modularLambda ↑(g • τ)) =O[UpperHalfPlane.atImInfty]
@@ -77,8 +83,9 @@ private theorem isBigO_modularLambda_smul_of_odd {g : SL(2, ℤ)} (ha : Odd (g 0
   simp only [one_mul]
   exact isBigO_refl _ _
 
-/-- **`λ` is a weak modular function on `Γ(2)`**: it is holomorphic on the upper half-plane,
-invariant under `Γ(2)`, and grows at most like `exp (π Im τ)` at every cusp. -/
+/-- *$`\lambda` is a weak modular function on $`\Gamma(2)`*: it is holomorphic on the upper
+half-plane, invariant under $`\Gamma(2)`, and grows at most like $`\exp(\pi \operatorname{Im} \tau)`
+at every cusp. -/
 theorem isWeakForm_modularLambda :
     IsWeakForm (CongruenceSubgroup.Gamma 2) 0 fun τ ↦ modularLambda τ where
   mdifferentiable := mdifferentiable_modularLambda

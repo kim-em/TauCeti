@@ -8,61 +8,72 @@ module
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.Eigenvector
 public import TauCeti.NumberTheory.ModularForms.Newforms.Decomposition
 public import TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newforms are full Hecke eigenforms
 
 A newform is, by definition, a normalised good Hecke eigenform in the new subspace (Miyake's
-*primitive form*): eigen-ness is demanded only at the indices coprime to the level. This file
-proves that it is an eigenvector of `T_n` at *every* positive index, including the primes dividing
-the level, with eigenvalue the Fourier coefficient `a_n` (Diamond–Shurman, Theorem 5.8.2; Miyake,
+_primitive form_): eigen-ness is demanded only at the indices coprime to the level. This file
+proves that it is an eigenvector of $`T_n` at _every_ positive index, including the primes dividing
+the level, with eigenvalue the Fourier coefficient $`a_n` (Diamond–Shurman, Theorem 5.8.2; Miyake,
 Theorem 4.6.13; the bad-prime eigenvalues go back to Atkin–Lehner and Li). This is the bridge
-between the two definitions of "newform" in the literature: Diamond–Shurman *define* a newform as
+between the two definitions of "newform" in the literature: Diamond–Shurman _define_ a newform as
 a normalised full eigenform in the new subspace, and their Theorem 5.8.2 is exactly the statement
 that Miyake's primitive forms are such.
 
-The textbook route passes through the stability of the new subspace under the bad-prime
-operators `U_p`. The route here needs no bad-prime stability: for `p ∣ N` the operator
-`U_p = T_p` commutes with the good `T_q` in the commutative `Γ₀(N)` Hecke ring, so `U_p f` is a
-good eigenvector of `S_k(N, χ)` with the eigenvalues of `f`, hence the multiple `a₁(U_p f) • f`
-of `f` (`Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul`), and
-`a₁(U_p f) = a_p(f)`.
+The textbook route passes through the stability of the new subspace under the bad-prime operators
+$`U_p`. The route here needs no bad-prime stability: for $`p \mid N` the operator $`U_p = T_p`
+commutes with the good $`T_q` in the commutative $`\Gamma_0(N)` Hecke ring, so $`U_p f` is a good
+eigenvector of $`S_k(N, \chi)` with the eigenvalues of $`f`, hence the multiple
+$`a_1(U_p f) \cdot f` of $`f`
+({name (full := HeckeRing.GL2.Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul)}`Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul`),
+and $`a_1(U_p f) = a_p(f)`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.toEigenform`: a newform as a full Hecke eigenform.
+* {forward}`HeckeRing.GL2.Newform.toEigenform`: a newform as a full Hecke eigenform.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.heckeUCuspNat_eq_qExpansion_coeff_smul`: `U_p f = a_p(f) • f` for a
-  newform `f` and a prime `p ∣ N`, the bad-prime eigenvector equation.
-* `HeckeRing.GL2.Newform.heckeTCuspNat_eq_qExpansion_coeff_smul`: `T_p f = a_p(f) • f` at every
-  prime `p`, the primes dividing the level (where `T_p = U_p`) included.
-* `HeckeRing.GL2.Newform.toEigenform_eigenvalue_eq_qExpansion_coeff`: the eigenvalue of a newform
-  at every positive index is its Fourier coefficient there.
-* `HeckeRing.GL2.Newform.heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_qExpansion_coeff_smul`:
-  `T_n f = a_n(f) • f` in `S_k(N, χ)` at every positive index `n`.
+* {forward}`HeckeRing.GL2.Newform.heckeUCuspNat_eq_qExpansion_coeff_smul`: $`U_p f = a_p(f) \cdot f`
+  for a newform $`f` and a prime $`p \mid N`, the bad-prime eigenvector equation.
+* {forward}`HeckeRing.GL2.Newform.heckeTCuspNat_eq_qExpansion_coeff_smul`: $`T_p f = a_p(f) \cdot f`
+  at every prime $`p`, the primes dividing the level (where $`T_p = U_p`) included.
+* {forward}`HeckeRing.GL2.Newform.toEigenform_eigenvalue_eq_qExpansion_coeff`: the eigenvalue of a
+  newform at every positive index is its Fourier coefficient there.
+* {forward}`HeckeRing.GL2.Newform.heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_qExpansion_coeff_smul`:
+  $`T_n f = a_n(f) \cdot f` in $`S_k(N, \chi)` at every positive index $`n`.
 
 ## Provenance
 
-The same theorem is proved in the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/FullEigenform.lean`:
-`Newform.heckeT_n_cusp_bad_prime_eq` there is the bad-prime equation `U_p f = a_p(f) • f`, and
-`Newform.isFullEigenform` there is `Newform.toEigenform` here, stated as a predicate on the cusp
-form rather than as a bundled `Eigenform`. The proofs are independent: the source takes the
-textbook route through the stability of the new subspace under the bad-prime `U_p`
-(`heckeT_n_cusp_preserves_cuspFormsNewExtended_bad`, via the Petersson adjoint of `U_p`), which
-this file does not use.
+The same theorem is proved in the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/FullEigenform.lean][FE]:
+the source's bad-prime eigenvalue lemma for newforms there is the bad-prime equation
+$`U_p f = a_p(f) \cdot f`, and the source's full-eigenform predicate on newforms there is
+{forward (full := HeckeRing.GL2.Newform.toEigenform)}`Newform.toEigenform` here, stated as a
+predicate on the cusp form rather than as a bundled
+{forward_lean (ns := HeckeRing.GL2.Newform)}`Eigenform`. The proofs are independent: the source
+takes the textbook route through the stability of the new subspace under the bad-prime $`U_p`
+([heckeT\_n\_cusp\_preserves\_cuspFormsNewExtended\_bad][FullEigenform-85], via the
+Petersson adjoint of $`U_p`), which this file does not use.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.2.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13.
-* A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. **185** (1970),
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13.
+* A. O. L. Atkin and J. Lehner, _Hecke operators on $`\Gamma_0(m)`_, Math. Ann. *185* (1970),
   134–160.
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315.
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[FE]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/FullEigenform.lean
+[FullEigenform-85]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/FullEigenform.lean#L85
 -/
 
 public section
@@ -77,12 +88,12 @@ variable {N : ℕ} [NeZero N] {k : ℤ}
 
 /-! ### The bad-prime eigenvalues -/
 
-/-- **A newform is an eigenvector of `U_p` at every prime `p` dividing the level, with eigenvalue
-`a_p(f)`** (Atkin–Lehner; Li; Diamond–Shurman, Theorem 5.8.2; Miyake, Theorem 4.6.13). Together
-with the good eigensystem this makes a newform a full Hecke eigenform (`Newform.toEigenform`).
-The statement is on the bad-prime operator `heckeUCuspNat`, matching the `U_p`-spelled API of
-`HeckeSlash/BadPrime`; `Newform.heckeTCuspNat_eq_qExpansion_coeff_smul` is the statement at
-every prime. -/
+/-- *A newform is an eigenvector of $`U_p` at every prime {lean}`p` dividing the level, with
+eigenvalue $`a_p(f)`* (Atkin–Lehner; Li; Diamond–Shurman, Theorem 5.8.2; Miyake, Theorem 4.6.13).
+Together with the good eigensystem this makes a newform a full Hecke eigenform
+({forward}`Newform.toEigenform`). The statement is on the bad-prime operator {name}`heckeUCuspNat`,
+matching the $`U_p`-spelled API of the HeckeSlash/BadPrime module;
+{forward}`Newform.heckeTCuspNat_eq_qExpansion_coeff_smul` is the statement at every prime. -/
 theorem heckeUCuspNat_eq_qExpansion_coeff_smul (f : Newform N k) {p : ℕ} (hp : p.Prime)
     (hpN : p ∣ N) :
     heckeUCuspNat k p hp hpN f.toCuspForm =
@@ -120,11 +131,11 @@ theorem heckeUCuspNat_eq_qExpansion_coeff_smul (f : Newform N k) {p : ℕ} (hp :
 
 /-! ### The full eigenform -/
 
-/-- **A newform is a full Hecke eigenform** (Diamond–Shurman, Theorem 5.8.2; Miyake, Theorem
-4.6.13): its good eigensystem, together with the bad-prime eigenvector equations
-`U_p f = a_p(f) • f`, makes it an eigenvector of `T_n` at every positive index. This is the
-bridge between Miyake's *primitive form*, the definition of `Newform` here, and Diamond–Shurman's
-*newform*, defined as a normalised full eigenform in the new subspace. -/
+/-- *A newform is a full Hecke eigenform* (Diamond–Shurman, Theorem 5.8.2; Miyake, Theorem 4.6.13):
+its good eigensystem, together with the bad-prime eigenvector equations $`U_p f = a_p(f) \cdot f`,
+makes it an eigenvector of $`T_n` at every positive index. This is the bridge between Miyake's
+_primitive form_, the definition of {name}`Newform` here, and Diamond–Shurman's _newform_, defined
+as a normalised full eigenform in the new subspace. -/
 noncomputable def toEigenform (f : Newform N k) : Eigenform N k :=
   f.toEigenformAwayFromLevel.toEigenform fun _ hp hpN ↦
     ⟨_, f.heckeUCuspNat_eq_qExpansion_coeff_smul hp hpN⟩
@@ -148,8 +159,8 @@ theorem toEigenform_toEigenformAwayFromLevel (f : Newform N k) :
     f.toEigenform.toEigenformAwayFromLevel = f.toEigenformAwayFromLevel :=
   EigenformAwayFromLevel.toEigenform_toEigenformAwayFromLevel _ _
 
-/-- **The Hecke eigenvalues of a newform are its Fourier coefficients, at every positive index**:
-`T_n f = a_n(f) • f` for all `n ≥ 1`, the primes dividing the level included. -/
+/-- *The Hecke eigenvalues of a newform are its Fourier coefficients, at every positive index*:
+$`T_n f = a_n(f) \cdot f` for all $`n \ge 1`, the primes dividing the level included. -/
 @[simp]
 theorem toEigenform_eigenvalue_eq_qExpansion_coeff (f : Newform N k) (n : ℕ+) :
     f.toEigenform.eigenvalue n = (qExpansion 1 f.toCuspForm).coeff n := by
@@ -157,9 +168,9 @@ theorem toEigenform_eigenvalue_eq_qExpansion_coeff (f : Newform N k) (n : ℕ+) 
   rw [toEigenform_toCuspForm] at h
   exact h.symm
 
-/-- **`Tₙ f = aₙ(f) • f` in `S_k(N, χ)` at every positive index `n`**, the indices sharing a
-factor with the level included: the eigenvector equation of `Newform.toEigenform`, read on the
-newform `f` itself. -/
+/-- *$`T_n f = a_n(f) \cdot f` in $`S_k(N, \chi)` at every positive index {lean}`n`*, the indices
+sharing a factor with the level included: the eigenvector equation of {name}`Newform.toEigenform`,
+read on the newform {lean}`f` itself. -/
 theorem heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_qExpansion_coeff_smul (f : Newform N k)
     (n : ℕ+) :
     heckeRingHomCuspCharSpace k f.χ (heckeTCompositeGamma0 N n) ⟨f.toCuspForm, f.mem_charSpace⟩ =
@@ -176,9 +187,10 @@ theorem heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_qExpansion_coeff_smul
     exact h
   exact key _ f.toEigenform_χ f.toEigenform_toCuspForm (f.toEigenform.isEigen n)
 
-/-- **`Tₚ f = aₚ(f) • f` at every prime `p`**, whether or not `p` divides the level: the good
-eigensystem of `f` and the bad-prime equation `Newform.heckeUCuspNat_eq_qExpansion_coeff_smul`
-(at a prime `p ∣ N` the operator is `U_p`, `heckeUCuspNat_eq_heckeTCuspNat`) in one statement. -/
+/-- *$`T_p f = a_p(f) \cdot f` at every prime {lean}`p`*, whether or not {lean}`p` divides the
+level: the good eigensystem of {lean}`f` and the bad-prime equation
+{name}`Newform.heckeUCuspNat_eq_qExpansion_coeff_smul` (at a prime $`p \mid N` the operator is
+$`U_p`, {name}`heckeUCuspNat_eq_heckeTCuspNat`) in one statement. -/
 theorem heckeTCuspNat_eq_qExpansion_coeff_smul (f : Newform N k) {p : ℕ} (hp : p.Prime) :
     heckeTCuspNat k p (_hn := ⟨hp.ne_zero⟩) f.toCuspForm =
       (qExpansion 1 f.toCuspForm).coeff p • f.toCuspForm := by

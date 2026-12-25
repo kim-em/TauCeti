@@ -14,23 +14,31 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowest compact weights at the base of the theta-lift grids
 
-At offset and stage zero, `gridBaseSign` gives the base rows a positive stem followed by
-an alternating tail. In decreasing Harish-Chandra order, the correction `2ρ - 4ρ_c` for the
-doubled lowest `K`-type is the difference of the ordinary and twice the compact signed root
-counts. We compute it using alternating prefix sums, including for the base with one additional
-coordinate. For even `k` and `m` with `0 < k` and `e ≤ 1`, and under the scale bounds
-`k < 2g` and `(m + e)g ≤ κ + g`, the doubled lowest `K`-type vanishes on the stem and decreases
-strictly on the tail, where its values lie in `[-6(κ + g), -2(κ + g)]`.
-Hence the base row is steep in the sense of `TauCeti.DiscreteSeries.IsSteep` for `B = κ + g`
-(`TauCeti.OneSidedBound.isSteep_baseRow`).
+At offset and stage zero, {name}`TauCeti.ThetaLift.gridBaseSign` gives the base rows a positive stem
+followed by an alternating tail. In decreasing Harish-Chandra order, the correction
+$`2\rho - 4\rho_c` for the doubled lowest $`K`-type is the difference of the ordinary and twice the
+compact signed root counts. We compute it using alternating prefix sums, including for the base with
+one additional coordinate. For even $`k` and $`m` with $`0 < k` and $`e \le 1`, and under the scale
+bounds $`k < 2g` and $`(m + e)g \le \kappa + g`, the doubled lowest $`K`-type vanishes on the stem
+and decreases strictly on the tail, where its values lie in $`[-6(\kappa + g), -2(\kappa + g)]`.
+Hence the base row is steep in the sense of {name}`TauCeti.DiscreteSeries.IsSteep` for
+$`B = \kappa + g` ({forward}`TauCeti.OneSidedBound.isSteep_baseRow`).
 
-The weight calculation concerns `New.Data.abs_targetParameter_sub_lowestKType_le_and_eq`
-and `New.Data.exists_isSteep` in `New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+The weight calculation concerns
+[New.Data.abs_targetParameter_sub_lowestKType_le_and_eq][DeepLevelPoincarePeriod-63] and
+the source's steepness existence lemma in
+[New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src).
+
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[DeepLevelPoincarePeriod-63]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean#L63
 -/
 
 public section
@@ -39,7 +47,7 @@ open Finset TauCeti.ThetaLift
 
 namespace TauCeti.OneSidedBound
 
-/-- At offset and stage zero, the base sign alternates after the stem of length `h`. -/
+/-- At offset and stage zero, the base sign alternates after the stem of length {lean}`h`. -/
 private theorem coe_gridBaseSign_succ_zero_zero (h i : ℕ) :
     (gridBaseSign (h + 1) 0 0 i : ℤ) = (-1 : ℤ) ^ (i - h) := by
   rw [gridBaseSign_def, Nat.add_sub_add_right, Nat.zero_add, Nat.min_zero, Nat.add_zero,
@@ -48,8 +56,8 @@ private theorem coe_gridBaseSign_succ_zero_zero (h i : ℕ) :
   · simp [hi, Nat.not_odd_iff_even.mpr hi]
   · simp [hi, Nat.not_even_iff_odd.mp hi]
 
-/-- For `0 < k`, the base sign at offset and stage zero alternates after the stem of
-length `k - 1`. -/
+/-- For $`0 < k`, the base sign at offset and stage zero alternates after the stem of
+length $`k - 1`. -/
 private theorem coe_gridBaseSign_zero_zero {k : ℕ} (hk : 0 < k) (i : ℕ) :
     (gridBaseSign k 0 0 i : ℤ) = (-1 : ℤ) ^ (i - (k - 1)) := by
   rw [← coe_gridBaseSign_succ_zero_zero, Nat.sub_add_cancel hk]
@@ -71,10 +79,10 @@ private theorem sum_range_base_signs (h j : ℕ) :
     congr 1
     simpa only [Nat.add_sub_cancel_left] using neg_one_geom_sum (R := ℤ) (n := j - h)
 
-/-- The difference `4ρ_c - 2ρ` on an ordered row is the sign of the coordinate times the
-signed count of entries after it minus the signed count before it. For a positive stem
-of length `h` and an alternating tail of length `m + e`, with `m` even and `e ≤ 1`, this is
-`h + e - 1 - 2i` on the stem and `(-1)^(i-h) * (e-h-1)` on the tail. -/
+/-- The difference $`4\rho_c - 2\rho` on an ordered row is the sign of the coordinate times the
+signed count of entries after it minus the signed count before it. For a positive stem of length
+{lean}`h` and an alternating tail of length $`m + e`, with {lean}`m` even and $`e \le 1`, this is
+$`h + e - 1 - 2i` on the stem and $`(-1)^{i-h} \cdot (e-h-1)` on the tail. -/
 private theorem baseRow_signed_prefix_difference_eq {h m e i : ℕ} (hm : Even m) (he : e ≤ 1) :
     let s (a : ℕ) : ℤ := (-1) ^ (a - h)
     s i * ((∑ a ∈ range (h + m + e), s a) - (∑ a ∈ range (i + 1), s a) -
@@ -102,9 +110,9 @@ private theorem baseRow_signed_prefix_difference_eq {h m e i : ℕ} (hm : Even m
     · rw [(Nat.not_even_iff_odd.mp ha).neg_one_pow, ite_eq_right ha]
       ring
 
-/-- In an ordered base row with a positive stem of length `h` and an alternating tail of
-length `m + e`, the correction `2ρ - 4ρ_c` is `2i + 1 - h - e` on the stem and the
-coordinate sign times `h + 1 - e` on the tail. -/
+/-- In an ordered base row with a positive stem of length {lean}`h` and an alternating tail of
+length $`m + e`, the correction $`2\rho - 4\rho_c` is $`2i + 1 - h - e` on the stem and the
+coordinate sign times $`h + 1 - e` on the tail. -/
 theorem twoRhoOn_sub_two_mul_twoRhoOn_baseRow {h m e : ℕ} (hm : Even m) (he : e ≤ 1)
     {l : Fin (h + m + e) → ℤ} (hl : StrictAnti l) (i : Fin (h + m + e)) :
     twoRhoOn l (fun _ _ ↦ True) i -
@@ -153,8 +161,8 @@ theorem twoRhoOn_sub_two_mul_twoRhoOn_baseRow {h m e : ℕ} (hm : Even m) (he : 
       simp only [s, coe_gridBaseSign_succ_zero_zero, baseRow_signed_prefix_difference_eq hm he]
       split <;> ring
 
-/-- Apply the doubled lowest `K`-type identity to the ordered base row and evaluate its
-signed root counts. The parameter shift `e` is zero on the ordinary row and one on the
+/-- Apply the doubled lowest $`K`-type identity to the ordered base row and evaluate its
+signed root counts. The parameter shift {lean}`e` is zero on the ordinary row and one on the
 extended row. -/
 private theorem two_mul_lowestKType_baseRow_eq {k κ g m e : ℕ} (hk : 0 < k) (hk₂ : Even k)
     (hm : Even m) (he : e ≤ 1)
@@ -181,7 +189,7 @@ private theorem two_mul_lowestKType_baseRow_eq {k κ g m e : ℕ} (hk : 0 < k) (
   rw [two_mul_lowestKType _ hl.injective i hpar, add_sub_assoc, ← hsign,
     twoRhoOn_sub_two_mul_twoRhoOn_baseRow hm he hl]
 
-/-- For the ordered base row with even `k` and `m`, the doubled lowest `K`-type
+/-- For the ordered base row with even {lean}`k` and {lean}`m`, the doubled lowest $`K`-type
 vanishes at each coordinate of the positive stem. -/
 theorem two_mul_lowestKType_baseRow_eq_zero_of_lt_sub_one {k κ g m e : ℕ}
     (hk₂ : Even k) (hm : Even m) (he : e ≤ 1)
@@ -194,8 +202,8 @@ theorem two_mul_lowestKType_baseRow_eq_zero_of_lt_sub_one {k κ g m e : ℕ}
   rw [Nat.even_iff] at hk₂
   omega
 
-/-- The doubled lowest `K`-type on the tail is an arithmetic progression with an alternating
-Weyl correction of magnitude `k - e`. The tail index `a` is counted from zero. -/
+/-- The doubled lowest $`K`-type on the tail is an arithmetic progression with an alternating
+Weyl correction of magnitude $`k - e`. The tail index {lean}`a` is counted from zero. -/
 theorem two_mul_lowestKType_baseRow_sub_one_add {k κ g m e : ℕ} (hk : 0 < k) (hk₂ : Even k)
     (hm : Even m) (he : e ≤ 1)
     (horder : StrictAnti (fun i : Fin (k - 1 + m + e) ↦ targetParameter k κ g i))
@@ -210,10 +218,10 @@ theorem two_mul_lowestKType_baseRow_sub_one_add {k κ g m e : ℕ} (hk : 0 < k) 
   rw [hh]
   ring
 
-/-- The doubled lowest `K`-type of the base row vanishes on its positive stem. Under
-`k < 2g` and `(m + e)g ≤ κ + g`, it decreases strictly on the alternating tail and lies
-there in `[-6B, -2B]`, where `B = κ + g`. The condition `e ≤ 1` covers the ordinary row
-(`e = 0`) and the enlarged row (`e = 1`), whose doubled parameter is shifted by one. -/
+/-- The doubled lowest $`K`-type of the base row vanishes on its positive stem. Under
+$`k < 2g` and $`(m + e)g \le \kappa + g`, it decreases strictly on the alternating tail and lies
+there in $`[-6B, -2B]`, where $`B = \kappa + g`. The condition $`e \le 1` covers the ordinary row
+($`e = 0`) and the enlarged row ($`e = 1`), whose doubled parameter is shifted by one. -/
 theorem two_mul_lowestKType_baseRow_eq_zero_and_strictAnti_and_mem_Icc
     {k κ g m e : ℕ} (hk : 0 < k) (hk₂ : Even k) (hm : Even m) (he : e ≤ 1)
     (hg : k < 2 * g) (hκ : (m + e) * g ≤ κ + g) :
@@ -258,9 +266,10 @@ theorem two_mul_lowestKType_baseRow_eq_zero_and_strictAnti_and_mem_Icc
     exact ⟨by nlinarith only [hmul, hκ', hg', (hcorr a).1, Nat.cast_nonneg (α := ℤ) e],
       by nlinarith only [hlow, hg'', he', (hcorr a).2]⟩
 
-/-- The base row is steep (`TauCeti.DiscreteSeries.IsSteep`) for `B = κ + g` and the splitting of
-`Fin (k - 1 + m + e)` into the stem `Fin (k - 1)` and the tail `Fin (m + e)`, under the hypotheses
-of `two_mul_lowestKType_baseRow_eq_zero_and_strictAnti_and_mem_Icc`. -/
+/-- The base row is steep ({name}`TauCeti.DiscreteSeries.IsSteep`) for $`B = \kappa + g` and the
+splitting of {lean}`Fin (k - 1 + m + e)` into the stem {lean}`Fin (k - 1)` and the tail
+{lean}`Fin (m + e)`, under the hypotheses of
+{name}`two_mul_lowestKType_baseRow_eq_zero_and_strictAnti_and_mem_Icc`. -/
 theorem isSteep_baseRow {k κ g m e : ℕ} (hk : 0 < k) (hk₂ : Even k) (hm : Even m) (he : e ≤ 1)
     (hg : k < 2 * g) (hκ : (m + e) * g ≤ κ + g) :
     DiscreteSeries.IsSteep (fun a : Fin (k - 1 + m + e) ↦ gridBaseSign k 0 0 a)

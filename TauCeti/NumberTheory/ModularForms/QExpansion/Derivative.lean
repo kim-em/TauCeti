@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 public import TauCeti.Analysis.Calculus.EulerDeriv.Basic
 public import Mathlib.NumberTheory.ModularForms.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized derivatives of raw cusp functions
@@ -16,10 +19,10 @@ At nonnegative cusp width, the Euler derivative agrees with the native normalize
 upper-half-plane derivative multiplied by the width. The basic cusp-function API
 remains independent of the normalized derivative and its modular-form notation.
 
-The first-order Serre cusp formulas `TauCeti.serreEuler`, `TauCeti.serreEuler_apply`,
-`TauCeti.UpperHalfPlane.cuspFunction_serreDerivative`, and
-`TauCeti.serreEuler_eventuallyEq_cuspFunction_serreDerivative` express the native
-Serre step and its analytic germ in this same cusp coordinate.
+The first-order Serre cusp formulas {forward}`TauCeti.serreEuler`,
+{forward}`TauCeti.serreEuler_apply`, {forward}`TauCeti.UpperHalfPlane.cuspFunction_serreDerivative`,
+and {forward}`TauCeti.serreEuler_eventuallyEq_cuspFunction_serreDerivative` express the native Serre
+step and its analytic germ in this same cusp coordinate.
 -/
 
 public noncomputable section
@@ -66,7 +69,7 @@ open scoped Topology Manifold
 
 namespace TauCeti
 
-/-- The Serre derivative written in a cusp coordinate with Eisenstein series `e`. -/
+/-- The Serre derivative written in a cusp coordinate with Eisenstein series {lean}`e`. -/
 def serreEuler (k : ℂ) (e y : ℂ → ℂ) (q : ℂ) : ℂ :=
   TauCeti.eulerDeriv y q - k / 12 * e q * y q
 
@@ -95,8 +98,8 @@ theorem cuspFunction_serreDerivative (k : ℂ) {F : ℍ → ℂ} {q : ℂ}
 
 end UpperHalfPlane
 
-/-- Near a point of the slit unit disc, `serreEuler k` applied to the width-one cusp function
-of `F` agrees as a germ with the width-one cusp function of `serreDerivative k F`. -/
+/-- Near a point of the slit unit disc, {lean}`serreEuler k` applied to the width-one cusp function
+of {lean}`F` agrees as a germ with the width-one cusp function of {lean}`serreDerivative k F`. -/
 theorem serreEuler_eventuallyEq_cuspFunction_serreDerivative (k : ℂ) {F : ℍ → ℂ} {q : ℂ}
     (hF : AnalyticAt ℂ (F ∘ UpperHalfPlane.ofComplex) (Function.Periodic.invQParam 1 q))
     (hq : q ∈ slitPlane) (hq1 : ‖q‖ < 1) :

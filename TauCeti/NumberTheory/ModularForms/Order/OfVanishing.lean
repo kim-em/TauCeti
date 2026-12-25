@@ -9,38 +9,43 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import TauCeti.NumberTheory.ModularForms.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 import TauCeti.Analysis.Meromorphic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vanishing order of a modular form
 
-`TauCeti.orderOfVanishingAt f z` is the order of vanishing of `f : ℍ → ℂ` at `z ∈ ℍ`, read
-as the meromorphic order of `f ∘ ofComplex` at `z`. For a nonzero holomorphic function it
-detects vanishing (`orderOfVanishingAt_eq_zero_iff`), and it transports along the slash
-action of any positive-determinant matrix (`orderOfVanishingAt_slash`); for a
-slash-invariant form it is therefore constant along the group action
-(`orderOfVanishingAt_smul`, a corollary) — the interior half of the order dictionary
-feeding the valence formula. The order at the cusps (`ℚ`-normalized at
-irregular cusps in odd weight) belongs to the general-level layer and is not defined here.
+{forward_lean}`TauCeti.orderOfVanishingAt f z` is the order of vanishing of
+$`f : \mathbb{H} \to \mathbb{C}` at $`z \in \mathbb{H}`, read as the meromorphic order of $`f`
+composed with {name (full := UpperHalfPlane.ofComplex)}`ofComplex` at $`z`. For a nonzero
+holomorphic function it detects vanishing ({forward}`TauCeti.orderOfVanishingAt_eq_zero_iff`),
+and it transports along the slash action of any positive-determinant matrix
+({forward}`TauCeti.orderOfVanishingAt_slash`); for a slash-invariant form it is therefore
+constant along the group action ({forward}`TauCeti.orderOfVanishingAt_smul`, a corollary) — the
+interior half of the order dictionary feeding the valence formula. The order at the cusps
+($`\mathbb{Q}`-normalized at irregular cusps in odd weight) belongs to the general-level layer and
+is not defined here.
 
 ## Main declarations
 
-* `TauCeti.orderOfVanishingAt`.
-* `TauCeti.orderOfVanishingAt_eq_zero_iff`: for a nonzero holomorphic function, the order
-  at `z` vanishes exactly when the function does not vanish at `z`.
-* `TauCeti.orderOfVanishingAt_mul`: orders add under multiplication, with the
-  `Finset.prod` and power versions.
-* `TauCeti.orderOfVanishingAt_pos_iff`: for a nonzero holomorphic function, positive
+* {forward}`TauCeti.orderOfVanishingAt`.
+* {forward}`TauCeti.orderOfVanishingAt_eq_zero_iff`: for a nonzero holomorphic function, the
+  order at $`z` vanishes exactly when the function does not vanish at $`z`.
+* {forward}`TauCeti.orderOfVanishingAt_mul`: orders add under multiplication, with the
+  {name}`Finset.prod` and power versions.
+* {forward}`TauCeti.orderOfVanishingAt_pos_iff`: for a nonzero holomorphic function, positive
   order characterizes the zeros.
-* `TauCeti.orderOfVanishingAt_slash`: the order of a slash translate at `z` is the order at
-  `γ • z`, for any positive-determinant `γ`.
-* `TauCeti.orderOfVanishingAt_smul`: invariance along the action of the group, a corollary
-  of the slash statement.
-* `TauCeti.orderOfVanishingAt_eq_of_coe_eq_add`: invariance under the period translation, for
-  a periodic function.
+* {forward}`TauCeti.orderOfVanishingAt_slash`: the order of a slash translate at $`z` is the
+  order at $`\gamma \cdot z`, for any positive-determinant $`\gamma`.
+* {forward}`TauCeti.orderOfVanishingAt_smul`: invariance along the action of the group, a
+  corollary of the slash statement.
+* {forward}`TauCeti.orderOfVanishingAt_eq_of_coe_eq_add`: invariance under the period
+  translation, for a periodic function.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB, LeanModularForms library](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
 -/
 
@@ -52,14 +57,14 @@ open scoped ModularForm MatrixGroups Manifold
 
 namespace TauCeti
 
-/-- The order of vanishing of `f : ℍ → ℂ` at `z ∈ ℍ`: the meromorphic order of
-`f ∘ ofComplex` at `z`, with the conventions that a function vanishing in a neighborhood
-of `z` (in particular the zero function) and a function not meromorphic at `z` both get
-order `0`. -/
+/-- The order of vanishing of $`f : \mathbb{H} \to \mathbb{C}` at $`z \in \mathbb{H}`: the
+meromorphic order of {lean}`f ∘ ofComplex` at {lean}`z`, with the conventions that a function
+vanishing in a neighborhood of {lean}`z` (in particular the zero function) and a function not
+meromorphic at {lean}`z` both get order $`0`. -/
 def orderOfVanishingAt (f : ℍ → ℂ) (z : ℍ) : ℤ :=
   (meromorphicOrderAt (f ∘ ofComplex) (z : ℂ)).untop₀
 
-/-- The defining equality of `orderOfVanishingAt`: the definition is sealed by the module
+/-- The defining equality of {name}`orderOfVanishingAt`: the definition is sealed by the module
 system, so this restatement is the supported cross-module rewrite for it. -/
 -- Not a `simp` lemma: unfolding the definition is not a normal form, and `simpNF` rejects
 -- it against the dictionary lemmas below.
@@ -90,7 +95,7 @@ private lemma meromorphicOrderAt_comp_ofComplex_ne_top (hf : MDiff f) (hne : f �
     (by simpa [Function.comp_apply, ofComplex_apply] using hτ)]
   exact WithTop.zero_ne_top
 
-/-- A zero of a nonzero holomorphic function on `ℍ` has nonzero vanishing order. -/
+/-- A zero of a nonzero holomorphic function on $`\mathbb{H}` has nonzero vanishing order. -/
 lemma orderOfVanishingAt_ne_zero_of_eq_zero (hf : MDiff f) (hne : f ≠ 0) {z : ℍ}
     (hz : f z = 0) : orderOfVanishingAt f z ≠ 0 := by
   have h_nf : MeromorphicNFAt (f ∘ ofComplex) (z : ℂ) :=
@@ -101,8 +106,8 @@ lemma orderOfVanishingAt_ne_zero_of_eq_zero (hf : MDiff f) (hne : f ≠ 0) {z : 
   exact fun h ↦ h_ne (((WithTop.untop₀_eq_zero).mp h).resolve_right
     (meromorphicOrderAt_comp_ofComplex_ne_top hf hne z))
 
-/-- For a nonzero holomorphic function on `ℍ`, the vanishing order at `z` is zero exactly
-when the function does not vanish at `z`. -/
+/-- For a nonzero holomorphic function on $`\mathbb{H}`, the vanishing order at {lean}`z` is zero
+exactly when the function does not vanish at {lean}`z`. -/
 @[simp]
 lemma orderOfVanishingAt_eq_zero_iff (hf : MDiff f) (hne : f ≠ 0) {z : ℍ} :
     orderOfVanishingAt f z = 0 ↔ f z ≠ 0 :=
@@ -158,8 +163,8 @@ lemma orderOfVanishingAt_nonneg (hf : MDiff f) (z : ℍ) : 0 ≤ orderOfVanishin
   exact WithTop.untop₀_nonneg.mpr
     (analyticAt_comp_ofComplex hf z.im_pos).meromorphicOrderAt_nonneg
 
-/-- For a nonzero holomorphic function, the vanishing order at `z` is positive exactly
-when the function vanishes at `z`. -/
+/-- For a nonzero holomorphic function, the vanishing order at {lean}`z` is positive exactly
+when the function vanishes at {lean}`z`. -/
 @[simp]
 lemma orderOfVanishingAt_pos_iff (hf : MDiff f) (hne : f ≠ 0) {z : ℍ} :
     0 < orderOfVanishingAt f z ↔ f z = 0 := by
@@ -195,9 +200,10 @@ lemma orderOfVanishingAt_pow (hf : MDiff f) (n : ℕ) (z : ℍ) :
 
 variable {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
 
-/-- The vanishing order of a slash translate: the order of `g ∣[k] γ` at `z` is the order of
-`g` at `γ • z`. Positive determinant makes the slash's `σ γ` twist trivial and keeps the
-Möbius action on `ℍ`; no invariance of `g` under `γ` is assumed. -/
+/-- The vanishing order of a slash translate: the order of $`g \mid[k] \gamma` at {lean}`z` is the
+order of {lean}`g` at $`\gamma \cdot z`. Positive determinant makes the slash's {lean}`σ γ` twist
+trivial and keeps the Möbius action on $`\mathbb{H}`; no invariance of {lean}`g` under {lean}`γ` is
+assumed. -/
 @[simp]
 lemma orderOfVanishingAt_slash (g : ℍ → ℂ) {γ : GL (Fin 2) ℝ}
     (hdet : 0 < γ.val.det) (z : ℍ) :
@@ -233,9 +239,9 @@ lemma orderOfVanishingAt_smul [SlashInvariantFormClass F Γ k] (f : F) {γ}
   rw [← orderOfVanishingAt_slash (k := k) (⇑f) hdet z,
     SlashInvariantFormClass.slash_action_eq f γ hγ]
 
-/-- The vanishing order of a `c`-periodic function on `ℍ` agrees at `z` and at `z + c`. For a
-level-one form and `c = 1` this is what makes the two `ρ`-corners of the fundamental domain
-contribute equally to the valence formula. -/
+/-- The vanishing order of a {lean}`c`-periodic function on $`\mathbb{H}` agrees at {lean}`z` and at
+$`z + c`. For a level-one form and $`c = 1` this is what makes the two {name}`ρ`-corners of the
+fundamental domain contribute equally to the valence formula. -/
 theorem orderOfVanishingAt_eq_of_coe_eq_add {c : ℂ} (hper : Function.Periodic (f ∘ ofComplex) c)
     {z w : ℍ} (hzw : (w : ℂ) = (z : ℂ) + c) :
     orderOfVanishingAt f w = orderOfVanishingAt f z := by

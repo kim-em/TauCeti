@@ -7,64 +7,71 @@ module
 
 public import TauCeti.NumberTheory.DirichletCharacter.Galois.OrbitLabel
 public import TauCeti.NumberTheory.ModularForms.Newforms.Galois.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The prefix `N.k.a` of the label of a newform
+# The prefix $`N.k.a` of the label of a newform
 
-A newform `f` of level `N`, weight `k` and nebentypus `χ` is labelled `N.k.a.x`, in the form of the
-LMFDB's labels. The prefix `N.k.a` names the newspace `S_k^new(N, [χ])` spanned by the newforms of
-level `N` and weight `k` whose nebentypus lies in the Galois orbit `[χ]`: the component `a` is the
-label of the Galois orbit of `χ` among the Galois orbits of Dirichlet characters modulo `N`
-(`DirichletCharacter.galoisOrbitIndex`), which lists the trivial orbit first and the others by
-their trace vectors. It agrees with the LMFDB's letter when the orbit `[χ]` has the same index in
-both orders, as every orbit does exactly when the two orders of the orbits modulo `N` agree. The
-last component `x` labels the Galois orbit of `f` inside this newspace.
+A newform $`f` of level $`N`, weight $`k` and nebentypus $`\chi` is labelled $`N.k.a.x`, in the form
+of the LMFDB's labels. The prefix $`N.k.a` names the newspace $`S_k^{\mathrm{new}}(N, [\chi])`
+spanned by the newforms of level $`N` and weight $`k` whose nebentypus lies in the Galois orbit
+$`[\chi]`: the component $`a` is the label of the Galois orbit of $`\chi` among the Galois orbits of
+Dirichlet characters modulo $`N` ({name}`DirichletCharacter.galoisOrbitIndex`), which lists the
+trivial orbit first and the others by their trace vectors. It agrees with the LMFDB's letter when
+the orbit $`[\chi]` has the same index in both orders, as every orbit does exactly when the two
+orders of the orbits modulo $`N` agree. The last component $`x` labels the Galois orbit of $`f`
+inside this newspace.
 
-We record the prefix as a `TauCeti.NewformLabelPrefix`, with the character component as its
-index `0, 1, 2, …`, written in base `26` with the digits `a, …, z`. Two newforms
-of the same level have the same prefix exactly when they have the same weight and Galois
-conjugate nebentypus (`HeckeRing.GL2.Newform.labelPrefix_eq_labelPrefix_iff`). In particular the
-conjugate newform `f_ρ`, of nebentypus `χ⁻¹`, has the same prefix as `f`, and the prefix of a
-newform ends in `a` exactly when its nebentypus is trivial.
+We record the prefix as a {forward}`TauCeti.NewformLabelPrefix`, with the character component as its
+index $`0, 1, 2, \ldots`, written in base $`26` with the digits $`a, \ldots, z`. Two newforms of the
+same level have the same prefix exactly when they have the same weight and Galois conjugate
+nebentypus ({forward}`HeckeRing.GL2.Newform.labelPrefix_eq_labelPrefix_iff`). In particular the
+conjugate newform $`f_{\rho}`, of nebentypus $`\chi^{-1}`, has the same prefix as $`f`, and the
+prefix of a newform ends in $`a` exactly when its nebentypus is trivial.
 
 ## Main definitions
 
-* `TauCeti.NewformLabelPrefix`: the triple `N.k.a` of a level, a weight and the index of a
+* {forward}`TauCeti.NewformLabelPrefix`: the triple $`N.k.a` of a level, a weight and the index of a
   Galois orbit of Dirichlet characters.
-* `HeckeRing.GL2.Newform.labelPrefix f`: the prefix `N.k.a` of the label of the newform `f`.
+* {forward}`HeckeRing.GL2.Newform.labelPrefix` of $`f`: the prefix $`N.k.a` of the label of the
+  newform $`f`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.labelPrefix_eq_labelPrefix_iff`: two newforms of the same level have the
-  same prefix exactly when they have the same weight and Galois conjugate nebentypus.
-* `HeckeRing.GL2.Newform.labelPrefix_conj`, `HeckeRing.GL2.Newform.labelPrefix_smul`: the
-  conjugate newform and the Galois conjugates `σ • f` have the same prefix.
-* `HeckeRing.GL2.Newform.labelPrefix_charOrbit_eq_zero_iff`: the character component is `a`
-  exactly for trivial nebentypus.
+* {forward}`HeckeRing.GL2.Newform.labelPrefix_eq_labelPrefix_iff`: two newforms of the same level
+  have the same prefix exactly when they have the same weight and Galois conjugate nebentypus.
+* {forward}`HeckeRing.GL2.Newform.labelPrefix_conj`,
+  {forward}`HeckeRing.GL2.Newform.labelPrefix_smul`: the conjugate newform and the Galois conjugates
+  $`\sigma \cdot f` have the same prefix.
+* {forward}`HeckeRing.GL2.Newform.labelPrefix_charOrbit_eq_zero_iff`: the character component is
+  $`a` exactly for trivial nebentypus.
 
 ## References
 
-* The LMFDB Collaboration, *Labels for classical modular forms*,
-  <https://www.lmfdb.org/knowledge/show/cmf.label>.
+* The LMFDB Collaboration, _Labels for classical modular forms_,
+  {url}`https://www.lmfdb.org/knowledge/show/cmf.label`.
 * J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee, D. Lowry-Duda,
-  D. Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*.
+  D. Roe, A. V. Sutherland, J. Voight, _Computing classical modular forms_.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The prefix `N.k.a` of the label `N.k.a.x` of a classical newform: a level `N`, a weight `k`,
-and the index `a` of a Galois orbit of Dirichlet characters modulo `N`, the trivial orbit first
-(`DirichletCharacter.galoisOrbitIndex`). It names a newspace `S_k^new(N, [χ])`. -/
+/-- The prefix $`N.k.a` of the label $`N.k.a.x` of a classical newform: a level $`N`, a weight $`k`,
+and the index $`a` of a Galois orbit of Dirichlet characters modulo $`N`, the trivial orbit first
+({name}`DirichletCharacter.galoisOrbitIndex`). It names a newspace $`S_k^{\mathrm{new}}(N, [\chi])`.
+-/
 @[ext]
 structure NewformLabelPrefix where
-  /-- The level `N`. -/
+  /-- The level $`N`. -/
   level : ℕ
-  /-- The weight `k`. -/
+  /-- The weight $`k`. -/
   weight : ℤ
   /-- The index of the Galois orbit of the nebentypus among the Galois orbits of Dirichlet
-  characters modulo the level, written in base `26` with the digits `a, …, z`. -/
+  characters modulo the level, written in base $`26` with the digits $`a, \ldots, z`. -/
   charOrbit : ℕ
 
 end TauCeti
@@ -75,9 +82,9 @@ open TauCeti
 
 variable {N : ℕ} [NeZero N] {k l : ℤ}
 
-/-- **The prefix `N.k.a` of the label** of a newform `f` of level `N`, weight `k` and
-nebentypus `χ`: the level, the weight, and the index of the Galois orbit of `χ` among the Galois
-orbits of Dirichlet characters modulo `N`. -/
+/-- *The prefix $`N.k.a` of the label* of a newform {lean}`f` of level {lean}`N`, weight {lean}`k`
+and nebentypus $`\chi`: the level, the weight, and the index of the Galois orbit of $`\chi` among
+the Galois orbits of Dirichlet characters modulo {lean}`N`. -/
 noncomputable def labelPrefix (f : Newform N k) : NewformLabelPrefix where
   level := N
   weight := k
@@ -97,21 +104,22 @@ nebentypus. -/
 theorem labelPrefix_charOrbit (f : Newform N k) :
     f.labelPrefix.charOrbit = f.dirichletLift.galoisOrbitIndex := (rfl)
 
-/-- **Two newforms of the same level have the same label prefix exactly when they have the same
-weight and Galois conjugate nebentypus.** -/
+/-- *Two newforms of the same level have the same label prefix exactly when they have the same
+weight and Galois conjugate nebentypus.* -/
 theorem labelPrefix_eq_labelPrefix_iff {f : Newform N k} {g : Newform N l} :
     g.labelPrefix = f.labelPrefix ↔ l = k ∧ g.dirichletLift ∈ f.dirichletLift.galoisOrbit := by
   simp [NewformLabelPrefix.ext_iff, DirichletCharacter.galoisOrbitIndex_eq_galoisOrbitIndex_iff]
 
-/-- **The conjugate newform `f_ρ` has the same label prefix as `f`**: its nebentypus `χ⁻¹` is
-Galois conjugate to `χ`. -/
+/-- *The conjugate newform $`f_{\rho}` has the same label prefix as {lean}`f`*: its nebentypus
+$`\chi^{-1}` is Galois conjugate to $`\chi`. -/
 @[simp]
 theorem labelPrefix_conj (f : Newform N k) : f.conj.labelPrefix = f.labelPrefix :=
   labelPrefix_eq_labelPrefix_iff.mpr
     ⟨rfl, dirichletLift_conj f ▸ MulChar.inv_mem_galoisOrbit f.dirichletLift⟩
 
-/-- **Galois conjugates have the same label prefix**: `σ • f` has the label prefix of `f`, since
-its nebentypus `σ ∘ χ` is Galois conjugate to the nebentypus `χ` of `f`. -/
+/-- *Galois conjugates have the same label prefix*: $`\sigma \cdot f` has the label prefix of
+{lean}`f`, since its nebentypus $`\sigma \circ \chi` is Galois conjugate to the nebentypus $`\chi`
+of {lean}`f`. -/
 @[simp]
 theorem labelPrefix_smul (σ : ℂ ≃ₐ[ℚ] ℂ) (f : Newform N k) :
     (σ • f).labelPrefix = f.labelPrefix := by
@@ -121,7 +129,7 @@ theorem labelPrefix_smul (σ : ℂ ≃ₐ[ℚ] ℂ) (f : Newform N k) :
   exact labelPrefix_eq_labelPrefix_iff.mpr
     ⟨rfl, h ▸ f.dirichletLift.ringHomComp_mem_galoisOrbit (σ : ℂ →+* ℂ).injective⟩
 
-/-- The character component of the label prefix of a newform is `a`, the index `0`, exactly when
+/-- The character component of the label prefix of a newform is $`a`, the index $`0`, exactly when
 its nebentypus is trivial. -/
 theorem labelPrefix_charOrbit_eq_zero_iff {f : Newform N k} :
     f.labelPrefix.charOrbit = 0 ↔ f.χ = 1 := by
@@ -131,8 +139,8 @@ theorem labelPrefix_charOrbit_eq_zero_iff {f : Newform N k} :
   ext u
   simp
 
-/-- A newform of level `N` and weight `k` has the label prefix `N.k.a` of the trivial orbit exactly
-when its nebentypus is trivial. -/
+/-- A newform of level {lean}`N` and weight {lean}`k` has the label prefix $`N.k.a` of the trivial
+orbit exactly when its nebentypus is trivial. -/
 @[simp]
 theorem labelPrefix_eq_mk_zero_iff {f : Newform N k} : f.labelPrefix = ⟨N, k, 0⟩ ↔ f.χ = 1 := by
   rw [← labelPrefix_charOrbit_eq_zero_iff]

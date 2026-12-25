@@ -11,63 +11,75 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
 public import TauCeti.RingTheory.HahnSeries.Map
 public import TauCeti.RingTheory.LaurentSeries.CoeffSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Laurent `q`-expansions on the function field of a compactified Fuchsian quotient
+# Laurent $`q`-expansions on the function field of a compactified Fuchsian quotient
 
-Let `Γ ≤ PSL(2, ℝ)` be discrete and let `X = Subgroup.CompactifiedQuotient Γ` be its compactified
-quotient, a connected Riemann surface. Its meromorphic functions form the field
-`TauCeti.RiemannSurface.MeromorphicFunction X`; for a congruence subgroup this is the field of
-meromorphic modular functions of that level. Given a normalized cusp datum `D` of width `w`, a
-meromorphic function `F` on `X` pulls back to the function `z ↦ F (σ⁻¹ • z)` on the upper
-half-plane, read in the scaling `σ` of `D`. This function is periodic of period `w` and is
-meromorphic at `i∞`, so it has a Laurent expansion in `q = exp (2 π i z / w)`.
+Let $`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be discrete and let
+{forward_lean}`X = Subgroup.CompactifiedQuotient Γ` be its compactified quotient, a connected
+Riemann surface. Its meromorphic functions form the field
+{name}`TauCeti.RiemannSurface.MeromorphicFunction` of $`X`; for a congruence subgroup this is the
+field of meromorphic modular functions of that level. Given a normalized cusp datum $`D` of width
+$`w`, a meromorphic function $`F` on $`X` pulls back to the function
+$`z \mapsto F (\sigma^{-1} \cdot z)` on the upper half-plane, read in the scaling $`\sigma` of $`D`.
+This function is periodic of period $`w` and is meromorphic at $`i\infty`, so it has a Laurent
+expansion in $`q = \exp(2 \pi i z / w)`.
 
-This file shows that this **Laurent `q`-expansion at `D`** is a homomorphism of `ℂ`-algebras
-`Subgroup.CompactifiedQuotient.laurentQExpansion D` from the function field to the Laurent series
-`ℂ⸨q⸩`. It is injective, which is the `q`-expansion principle for meromorphic functions on `X`; its
-order is the order of `F` at the cusp of `D`; its constant term is the value of `F` at that cusp
-when `F` is finite there; and the expansion converges to the pullback of `F` sufficiently high in
-the upper half-plane.
+This file shows that this *Laurent $`q`-expansion at $`D`* is a homomorphism of
+$`\mathbb{C}`-algebras {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion` at $`D` from the
+function field to the Laurent series $`\mathbb{C}((q))`. It is injective, which is the
+$`q`-expansion principle for meromorphic functions on $`X`; its order is the order of $`F` at the
+cusp of $`D`; its constant term is the value of $`F` at that cusp when $`F` is finite there; and the
+expansion converges to the pullback of $`F` sufficiently high in the upper half-plane.
 
-For a subfield `K` of `ℂ`, the meromorphic functions whose expansion at `D` has all its
-coefficients in `K` form a subfield `Subgroup.CompactifiedQuotient.coeffSubfield D K` of the
-function field, containing exactly the constants in `K`. For the principal congruence subgroup
-`Γ(N)`, its cusp `∞` in the identity scaling, of width `N`, and `K = ℚ(ζ_N)`, this is the field
-`F_N` of modular functions of level `N` whose Fourier coefficients lie in `ℚ(ζ_N)`.
+For a subfield $`K` of $`\mathbb{C}`, the meromorphic functions whose expansion at $`D` has all its
+coefficients in $`K` form a subfield
+{forward_lean}`Subgroup.CompactifiedQuotient.coeffSubfield D K` of the function field, containing
+exactly the constants in $`K`. For the principal congruence subgroup
+$`\Gamma(N)`, its cusp $`\infty` in the identity scaling, of width $`N`, and
+$`K = \mathbb{Q}(\zeta_N)`, this is the field $`F_N` of modular functions of level $`N` whose
+Fourier coefficients lie in $`\mathbb{Q}(\zeta_N)`.
 
-For an inclusion `Δ ≤ Γ` and cusp data `D` of `Δ` and `E` of `Γ` with the same scaling, the width
-of `D` is a multiple `d` of that of `E`, and the expansion at `D` of the pullback of `F` along the
-map of compactified quotients is the expansion of `F` at `E` in the variable `q ^ d`. So the
-pullback has its coefficients in `K` exactly when `F` does; these are the level maps between the
-fields `F_N`.
+For an inclusion $`\Delta \le \Gamma` and cusp data $`D` of $`\Delta` and $`E` of $`\Gamma` with the
+same scaling, the width of $`D` is a multiple $`d` of that of $`E`, and the expansion at $`D` of the
+pullback of $`F` along the map of compactified quotients is the expansion of $`F` at $`E` in the
+variable $`q^d`. So the pullback has its coefficients in $`K` exactly when $`F` does; these are the
+level maps between the fields $`F_N`.
 
 ## Main declarations
 
-* `Subgroup.CompactifiedQuotient.laurentQExpansion`: the Laurent `q`-expansion at a cusp datum, as a
-  `ℂ`-algebra homomorphism.
-* `Subgroup.CompactifiedQuotient.laurentQExpansion_injective`: the `q`-expansion principle.
-* `Subgroup.CompactifiedQuotient.laurentQExpansion_aeval`: the expansion of a polynomial in `F`.
-* `Subgroup.CompactifiedQuotient.orderTop_laurentQExpansion`: the order at the cusp.
-* `Subgroup.CompactifiedQuotient.laurentQExpansion_coeff_zero_eq_finitePart`: the value at the cusp.
-* `Subgroup.CompactifiedQuotient.hasSum_laurentQExpansion`: convergence near the cusp, for the
-  pullback, which has the width as a period (`Subgroup.CompactifiedQuotient.periodic_finitePart`).
-* `Subgroup.CompactifiedQuotient.laurentQExpansion_ofMeromorphic`: the expansion of the
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion`: the Laurent $`q`-expansion at a cusp
+  datum, as a $`\mathbb{C}`-algebra homomorphism.
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion_injective`: the $`q`-expansion
+  principle.
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion_aeval`: the expansion of a polynomial in
+  $`F`.
+* {forward}`Subgroup.CompactifiedQuotient.orderTop_laurentQExpansion`: the order at the cusp.
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion_coeff_zero_eq_finitePart`: the value at
+  the cusp.
+* {forward}`Subgroup.CompactifiedQuotient.hasSum_laurentQExpansion`: convergence near the cusp, for
+  the pullback, which has the width as a period
+  ({name}`Subgroup.CompactifiedQuotient.periodic_finitePart`).
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion_ofMeromorphic`: the expansion of the
   meromorphic function defined by a function meromorphic at every point.
-* `Subgroup.CompactifiedQuotient.coeffSubfield`, `Subgroup.CompactifiedQuotient.mem_coeffSubfield`
-  and `Subgroup.CompactifiedQuotient.mem_coeffSubfield_iff_exists_mapRingHom_eq`: the subfield of
-  functions with coefficients in a subfield of `ℂ`.
-* `Subgroup.CompactifiedQuotient.mapRingHom_laurentQExpansion_eq_of_mem_coeffSubfield`: a
+* {forward}`Subgroup.CompactifiedQuotient.coeffSubfield`,
+  {forward}`Subgroup.CompactifiedQuotient.mem_coeffSubfield` and
+  {forward}`Subgroup.CompactifiedQuotient.mem_coeffSubfield_iff_exists_mapRingHom_eq`: the subfield
+  of functions with coefficients in a subfield of $`\mathbb{C}`.
+* {forward}`Subgroup.CompactifiedQuotient.mapRingHom_laurentQExpansion_eq_of_mem_coeffSubfield`: a
   coefficient map fixing that subfield pointwise fixes their expansions.
-* `Subgroup.CompactifiedQuotient.laurentQExpansion_compactifiedQuotientComap` and
-  `Subgroup.CompactifiedQuotient.compactifiedQuotientComap_mem_coeffSubfield_iff`: the expansion
-  and the coefficients of a pullback along the map induced by an inclusion of subgroups.
+* {forward}`Subgroup.CompactifiedQuotient.laurentQExpansion_compactifiedQuotientComap` and
+  {forward}`Subgroup.CompactifiedQuotient.compactifiedQuotientComap_mem_coeffSubfield_iff`: the
+  expansion and the coefficients of a pullback along the map induced by an inclusion of subgroups.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§2.1, 6.1.
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.4, 7.5.
 -/
 
@@ -81,8 +93,8 @@ namespace Subgroup.CompactifiedQuotient
 variable {Γ : Subgroup PSL(2, ℝ)} [DiscreteTopology Γ] (D : Γ.CuspDatum)
   {F G : MeromorphicFunction Γ.CompactifiedQuotient}
 
-/-- Off `q = 0`, the cusp function of the pullback of a function on the compactified quotient,
-read in the scaling of `D`, is the function read in the cusp chart of `D`. -/
+/-- Off $`q = 0`, the cusp function of the pullback of a function on the compactified quotient,
+read in the scaling of {lean}`D`, is the function read in the cusp chart of {lean}`D`. -/
 private theorem cuspFunction_eventuallyEq_comp_cuspChart_symm (H : Γ.CompactifiedQuotient → ℂ) :
     cuspFunction D.width (fun z ↦ H (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z))))
       =ᶠ[𝓝[≠] 0] H ∘ (cuspChart D le_rfl).symm := by
@@ -90,8 +102,8 @@ private theorem cuspFunction_eventuallyEq_comp_cuspChart_symm (H : Γ.Compactifi
   rw [TauCeti.Subgroup.CuspDatum.cuspExtension_def] at h
   exact h.symm
 
-/-- Two functions on the compactified quotient that agree near the cusp of `D` have pullbacks,
-read in the scaling of `D`, whose cusp functions agree off `q = 0`. -/
+/-- Two functions on the compactified quotient that agree near the cusp of {lean}`D` have pullbacks,
+read in the scaling of {lean}`D`, whose cusp functions agree off $`q = 0`. -/
 theorem cuspFunction_eventuallyEq_of_eventuallyEq {H₁ H₂ : Γ.CompactifiedQuotient → ℂ}
     (h : H₁ =ᶠ[𝓝[≠] ofCusp D.cuspOrbit] H₂) :
     cuspFunction D.width (fun z ↦ H₁ (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z))))
@@ -100,10 +112,10 @@ theorem cuspFunction_eventuallyEq_of_eventuallyEq {H₁ H₂ : Γ.CompactifiedQu
     .trans (h.comp_tendsto (tendsto_cuspChart_symm_nhdsNE D le_rfl))
       (cuspFunction_eventuallyEq_comp_cuspChart_symm D H₂).symm
 
-/-- **The Laurent `q`-expansion at a cusp datum.** A meromorphic function `F` on the compactified
-quotient is sent to the Laurent expansion in `q = exp (2 π i z / w)` of its pullback
-`z ↦ F (σ⁻¹ • z)`, where `σ` is the scaling and `w` the width of `D`. This is a homomorphism of
-`ℂ`-algebras. -/
+/-- *The Laurent $`q`-expansion at a cusp datum.* A meromorphic function $`F` on the compactified
+quotient is sent to the Laurent expansion in $`q = \exp(2 \pi i z / w)` of its pullback
+$`z \mapsto F (\sigma^{-1} \cdot z)`, where {name}`σ` is the scaling and $`w` the width of
+{lean}`D`. This is a homomorphism of $`\mathbb{C}`-algebras. -/
 def laurentQExpansion : MeromorphicFunction Γ.CompactifiedQuotient →ₐ[ℂ] LaurentSeries ℂ where
   toFun F := TauCeti.UpperHalfPlane.laurentQExpansion D.width
     fun z ↦ F.finitePart (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z)))
@@ -130,20 +142,20 @@ def laurentQExpansion : MeromorphicFunction Γ.CompactifiedQuotient →ₐ[ℂ] 
     exact (TauCeti.UpperHalfPlane.laurentQExpansion_const _ c).trans
       (LaurentSeries.algebraMap_apply ℂ c).symm
 
-/-- The Laurent `q`-expansion of `F` at `D` is the Laurent expansion at `i∞` of the pullback of `F`
-read in the scaling of `D`. -/
+/-- The Laurent $`q`-expansion of {lean}`F` at {lean}`D` is the Laurent expansion at $`i\infty` of
+the pullback of {lean}`F` read in the scaling of {lean}`D`. -/
 theorem laurentQExpansion_apply (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     laurentQExpansion D F = TauCeti.UpperHalfPlane.laurentQExpansion D.width
       fun z ↦ F.finitePart (ofQuotient (Quotient.mk _ (D.scaling⁻¹ • z))) :=
   (rfl)
 
-/-- **The `q`-expansion principle.** A meromorphic function on the compactified quotient is
-determined by its Laurent `q`-expansion at any cusp. -/
+/-- *The $`q`-expansion principle.* A meromorphic function on the compactified quotient is
+determined by its Laurent $`q`-expansion at any cusp. -/
 theorem laurentQExpansion_injective : Injective (laurentQExpansion D) :=
   (laurentQExpansion D).toRingHom.injective
 
-/-- The Laurent `q`-expansion at `D` of a polynomial in `F` is the polynomial evaluated at the
-expansion of `F`, with constants embedded by `HahnSeries.C`. -/
+/-- The Laurent $`q`-expansion at {lean}`D` of a polynomial in {lean}`F` is the polynomial evaluated
+at the expansion of {lean}`F`, with constants embedded by {name}`HahnSeries.C`. -/
 theorem laurentQExpansion_aeval (F : MeromorphicFunction Γ.CompactifiedQuotient)
     (p : Polynomial ℂ) :
     laurentQExpansion D (Polynomial.aeval F p) =
@@ -152,8 +164,8 @@ theorem laurentQExpansion_aeval (F : MeromorphicFunction Γ.CompactifiedQuotient
   congr 1
   exact RingHom.ext fun c ↦ LaurentSeries.algebraMap_apply ℂ c
 
-/-- **The order at a cusp.** The order of the Laurent `q`-expansion of `F` at `D` is the order of
-`F` at the cusp of `D`. -/
+/-- *The order at a cusp.* The order of the Laurent $`q`-expansion of {lean}`F` at {lean}`D` is the
+order of {lean}`F` at the cusp of {lean}`D`. -/
 theorem orderTop_laurentQExpansion (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     (laurentQExpansion D F).orderTop = MeromorphicFunction.order (ofCusp D.cuspOrbit) F := by
   rw [laurentQExpansion_apply, TauCeti.UpperHalfPlane.orderTop_laurentQExpansion
@@ -161,8 +173,8 @@ theorem orderTop_laurentQExpansion (F : MeromorphicFunction Γ.CompactifiedQuoti
     meromorphicOrderAt_ofCusp (F := F.finitePart) D fun _ ↦ rfl,
     TauCeti.Subgroup.CuspDatum.cuspExtension_def]
 
-/-- **The value at a cusp.** If `F` is finite at the cusp of `D`, the constant term of its Laurent
-`q`-expansion at `D` is its value there. -/
+/-- *The value at a cusp.* If {lean}`F` is finite at the cusp of {lean}`D`, the constant term of its
+Laurent $`q`-expansion at {lean}`D` is its value there. -/
 theorem laurentQExpansion_coeff_zero_eq_finitePart (hF : F (ofCusp D.cuspOrbit) ≠ ∞) :
     (laurentQExpansion D F).coeff 0 = F.finitePart (ofCusp D.cuspOrbit) := by
   have hcont : ContinuousAt (F.finitePart ∘ (cuspChart D le_rfl).symm) 0 := by
@@ -179,9 +191,9 @@ theorem laurentQExpansion_coeff_zero_eq_finitePart (hF : F (ofCusp D.cuspOrbit) 
     TauCeti.UpperHalfPlane.laurentQExpansion_coeff_zero_of_analyticAt han,
     heq.eq_of_nhds, comp_apply, cuspChart_symm_zero]
 
-/-- **Convergence of the Laurent `q`-expansion.** Sufficiently high in the upper half-plane, the
-pullback of `F` read in the scaling of `D` is the sum of the Laurent `q`-expansion of `F` at `D`
-evaluated at `q = exp (2 π i z / w)`. -/
+/-- *Convergence of the Laurent $`q`-expansion.* Sufficiently high in the upper half-plane, the
+pullback of {lean}`F` read in the scaling of {lean}`D` is the sum of the Laurent $`q`-expansion of
+{lean}`F` at {lean}`D` evaluated at $`q = \exp(2 \pi i z / w)`. -/
 theorem hasSum_laurentQExpansion (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     ∀ᶠ z : ℍ in atImInfty, HasSum
       (fun n : ℤ ↦ (laurentQExpansion D F).coeff n * Periodic.qParam D.width z ^ n)
@@ -189,9 +201,9 @@ theorem hasSum_laurentQExpansion (F : MeromorphicFunction Γ.CompactifiedQuotien
   TauCeti.UpperHalfPlane.hasSum_laurentQExpansion D.width_pos (periodic_finitePart D F)
     (meromorphicAt_cuspFunction_finitePart D F)
 
-/-- The Laurent `q`-expansion of the meromorphic function defined by a function `H` on the
-compactified quotient, meromorphic at every point, is the Laurent expansion at `i∞` of the pullback
-of `H` read in the scaling of `D`. -/
+/-- The Laurent $`q`-expansion of the meromorphic function defined by a function {lean}`H` on the
+compactified quotient, meromorphic at every point, is the Laurent expansion at $`i\infty` of the
+pullback of {lean}`H` read in the scaling of {lean}`D`. -/
 theorem laurentQExpansion_ofMeromorphic {H : Γ.CompactifiedQuotient → ℂ}
     (hH : ∀ x, MeromorphicAt H x) :
     laurentQExpansion D (MeromorphicFunction.ofMeromorphic hH) =
@@ -203,29 +215,31 @@ theorem laurentQExpansion_ofMeromorphic {H : Γ.CompactifiedQuotient → ℂ}
 
 /-! ### Meromorphic functions with coefficients in a subfield -/
 
-/-- The meromorphic functions on the compactified quotient whose Laurent `q`-expansion at `D` has
-all its coefficients in a subfield `K` of `ℂ`. They form a subfield of the function field, the
-preimage under the expansion of the Laurent series with coefficients in `K`
-(`TauCeti.LaurentSeries.coeffSubfield`, and `Subgroup.CompactifiedQuotient.mem_coeffSubfield`). -/
+/-- The meromorphic functions on the compactified quotient whose Laurent $`q`-expansion at {lean}`D`
+has all its coefficients in a subfield {lean}`K` of $`\mathbb{C}`. They form a subfield of the
+function field, the preimage under the expansion of the Laurent series with coefficients in
+{lean}`K` ({name}`TauCeti.LaurentSeries.coeffSubfield`, and
+{forward}`Subgroup.CompactifiedQuotient.mem_coeffSubfield`). -/
 def coeffSubfield (K : Subfield ℂ) : Subfield (MeromorphicFunction Γ.CompactifiedQuotient) :=
   (TauCeti.LaurentSeries.coeffSubfield K).comap
     (laurentQExpansion D : MeromorphicFunction Γ.CompactifiedQuotient →+* LaurentSeries ℂ)
 
-/-- A meromorphic function lies in `coeffSubfield D K` exactly when all the coefficients of its
-Laurent `q`-expansion at `D` lie in `K`. -/
+/-- A meromorphic function lies in {lean}`coeffSubfield D K` exactly when all the coefficients of
+its Laurent $`q`-expansion at {lean}`D` lie in {lean}`K`. -/
 theorem mem_coeffSubfield {K : Subfield ℂ} :
     F ∈ coeffSubfield D K ↔ ∀ n, (laurentQExpansion D F).coeff n ∈ K := by
   rw [coeffSubfield, Subfield.mem_comap, RingHom.coe_coe, TauCeti.LaurentSeries.mem_coeffSubfield]
 
-/-- A meromorphic function lies in `coeffSubfield D K` exactly when its Laurent `q`-expansion at
-`D` is the image of a Laurent series over `K`. -/
+/-- A meromorphic function lies in {lean}`coeffSubfield D K` exactly when its Laurent $`q`-expansion
+at {lean}`D` is the image of a Laurent series over {lean}`K`. -/
 theorem mem_coeffSubfield_iff_exists_mapRingHom_eq {K : Subfield ℂ} :
     F ∈ coeffSubfield D K ↔
       ∃ φ : LaurentSeries K, HahnSeries.mapRingHom K.subtype φ = laurentQExpansion D F := by
   rw [← RingHom.mem_rangeS, HahnSeries.mem_map_rangeS, mem_coeffSubfield]
   exact forall_congr' fun n ↦ ⟨fun h ↦ ⟨⟨_, h⟩, rfl⟩, fun ⟨c, hc⟩ ↦ hc ▸ c.property⟩
 
-/-- A constant function lies in `coeffSubfield D K` exactly when its value lies in `K`. -/
+/-- A constant function lies in {lean}`coeffSubfield D K` exactly when its value lies in {lean}`K`.
+-/
 @[simp]
 theorem algebraMap_mem_coeffSubfield {K : Subfield ℂ} {c : ℂ} :
     algebraMap ℂ (MeromorphicFunction Γ.CompactifiedQuotient) c ∈ coeffSubfield D K ↔ c ∈ K := by
@@ -236,13 +250,13 @@ theorem algebraMap_mem_coeffSubfield {K : Subfield ℂ} {c : ℂ} :
 theorem coeffSubfield_mono {K L : Subfield ℂ} (h : K ≤ L) : coeffSubfield D K ≤ coeffSubfield D L :=
   fun _ hF ↦ (mem_coeffSubfield D).mpr fun n ↦ h ((mem_coeffSubfield D).mp hF n)
 
-/-- Every meromorphic function has its coefficients in `ℂ`. -/
+/-- Every meromorphic function has its coefficients in $`\mathbb{C}`. -/
 @[simp]
 theorem coeffSubfield_top : coeffSubfield D (⊤ : Subfield ℂ) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ (mem_coeffSubfield D).mpr fun _ ↦ Subfield.mem_top _
 
-/-- A coefficient map fixing every element of `K` fixes the Laurent `q`-expansion of a meromorphic
-function with coefficients in `K`. -/
+/-- A coefficient map fixing every element of {lean}`K` fixes the Laurent $`q`-expansion of a
+meromorphic function with coefficients in {lean}`K`. -/
 theorem mapRingHom_laurentQExpansion_eq_of_mem_coeffSubfield {K : Subfield ℂ} {σ : ℂ →+* ℂ}
     (hσ : ∀ x ∈ K, σ x = x) (hF : F ∈ coeffSubfield D K) :
     HahnSeries.mapRingHom σ (laurentQExpansion D F) = laurentQExpansion D F := by
@@ -257,11 +271,11 @@ section Comap
 variable {Δ : Subgroup PSL(2, ℝ)} [DiscreteTopology Δ] (h : Δ ≤ Γ) {D : Δ.CuspDatum}
   {E : Γ.CuspDatum}
 
-/-- **The Laurent `q`-expansion of a pullback.** Let `Δ ≤ Γ` be discrete subgroups, and let `D`
-and `E` be cusp data of `Δ` and of `Γ` with the same scaling, so that they have the same cusp and
-the width of `D` is a multiple `d` of the width of `E`. Then the expansion at `D` of the pullback
-of `F` to the compactified quotient of `Δ` is the expansion of `F` at `E` in the variable
-`q ^ d`. -/
+/-- *The Laurent $`q`-expansion of a pullback.* Let $`\Delta \le \Gamma` be discrete subgroups, and
+let {lean}`D` and {lean}`E` be cusp data of {lean}`Δ` and of {lean}`Γ` with the same scaling, so
+that they have the same cusp and the width of {lean}`D` is a multiple {lean}`d` of the width of
+{lean}`E`. Then the expansion at {lean}`D` of the pullback of {lean}`F` to the compactified quotient
+of {lean}`Δ` is the expansion of {lean}`F` at {lean}`E` in the variable $`q^d`. -/
 theorem laurentQExpansion_compactifiedQuotientComap (hσ : D.scaling = E.scaling) {d : ℕ+}
     (hw : D.width = d * E.width) (F : MeromorphicFunction Γ.CompactifiedQuotient) :
     laurentQExpansion D (compactifiedQuotientComap h F) =
@@ -271,9 +285,10 @@ theorem laurentQExpansion_compactifiedQuotientComap (hσ : D.scaling = E.scaling
       (meromorphicAt_cuspFunction_finitePart E F)]
   simp only [comp_apply, compactifiedQuotientMap_ofQuotient, TauCeti.Setoid.map_of_le_mk]
 
-/-- **Coefficients of a pullback.** For cusp data `D` of `Δ ≤ Γ` and `E` of `Γ` with the same
-scaling, the pullback of `F` has its coefficients at `D` in a subfield `K` of `ℂ` exactly when
-`F` has its coefficients at `E` in `K`. -/
+/-- *Coefficients of a pullback.* For cusp data {lean}`D` of $`\Delta \le \Gamma` and {lean}`E` of
+{lean}`Γ` with the same scaling, the pullback of {lean}`F` has its coefficients at {lean}`D` in a
+subfield {lean}`K` of $`\mathbb{C}` exactly when {lean}`F` has its coefficients at {lean}`E` in
+{lean}`K`. -/
 theorem compactifiedQuotientComap_mem_coeffSubfield_iff (hσ : D.scaling = E.scaling)
     {K : Subfield ℂ} :
     compactifiedQuotientComap h F ∈ coeffSubfield D K ↔ F ∈ coeffSubfield E K := by

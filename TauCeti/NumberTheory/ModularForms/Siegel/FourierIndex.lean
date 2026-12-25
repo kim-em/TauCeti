@@ -10,13 +10,15 @@ public import Mathlib.Data.PNat.Defs
 import TauCeti.Data.Rat.NumDenDvd
 import TauCeti.LinearAlgebra.ExtendByZero
 
+set_option doc.verso true
+
 /-!
 # Fourier indices for genus-two Siegel forms
 
-At a split cusp of fixed denominator bound `D`, the Fourier indices are the positive
-semidefinite binary forms with all three coefficients in `D⁻¹ℤ`. This additive monoid includes
-the zero and rank-one indices. Integral determinant-one changes of variables preserve the bound,
-and a bound prime to `p` forces every coefficient denominator to be prime to `p`.
+At a split cusp of fixed denominator bound $`D`, the Fourier indices are the positive semidefinite
+binary forms with all three coefficients in $`D^{-1}\mathbb{Z}`. This additive monoid includes the
+zero and rank-one indices. Integral determinant-one changes of variables preserve the bound, and a
+bound prime to $`p` forces every coefficient denominator to be prime to $`p`.
 
 Zero extension identifies coefficient functions on the index monoid with functions on rational
 binary forms that vanish outside it. This allows evaluation at the rational indices produced by
@@ -24,7 +26,7 @@ Hecke operators, using the same convention for any coefficient module.
 
 ## References
 
-Calegari–Geraghty, *Minimal modularity lifting for nonregular symplectic representations*
+Calegari–Geraghty, _Minimal modularity lifting for nonregular symplectic representations_
 (2020), §8.2, pp. 56–57 (internal pagination).
 -/
 
@@ -35,7 +37,7 @@ open scoped MatrixGroups
 
 namespace TauCeti.SiegelModularForm
 
-/-- Genus-two Fourier indices at denominator bound `D`, as an additive submonoid of rational
+/-- Genus-two Fourier indices at denominator bound {lean}`D`, as an additive submonoid of rational
 binary quadratic forms. -/
 def fourierIndices (D : ℕ+) : AddSubmonoid (BinaryQuadraticForm ℚ) where
   carrier := {Q | Q.PosSemidef ∧ Q.a.den ∣ (D : ℕ) ∧ Q.b.den ∣ (D : ℕ) ∧ Q.c.den ∣ (D : ℕ)}
@@ -80,7 +82,8 @@ theorem mem_fourierIndices_iff_exists_int {D : ℕ+} {Q : BinaryQuadraticForm �
   exact ⟨fun ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩⟩ ↦ ⟨⟨a, b, c⟩, ha, hb, hc⟩,
     fun ⟨P, ha, hb, hc⟩ ↦ ⟨⟨P.a, ha⟩, ⟨P.b, hb⟩, ⟨P.c, hc⟩⟩⟩
 
-/-- A bound prime to `p` makes the denominator of each Fourier-index coefficient prime to `p`. -/
+/-- A bound prime to {lean}`p` makes the denominator of each Fourier-index coefficient prime to
+{lean}`p`. -/
 theorem coprime_den_of_mem_fourierIndices {p : ℕ} {D : ℕ+} {Q : BinaryQuadraticForm ℚ}
     (hQ : Q ∈ fourierIndices D) (hD : p.Coprime (D : ℕ)) :
     p.Coprime Q.a.den ∧ p.Coprime Q.b.den ∧ p.Coprime Q.c.den := by
@@ -109,7 +112,7 @@ section Coefficients
 variable (R : Type*) [Semiring R] (M : Type*) [AddCommMonoid M] [Module R M] (D : ℕ+)
 
 /-- The submodule of functions on rational binary forms supported on the Fourier indices of
-denominator bound `D`. -/
+denominator bound {lean}`D`. -/
 noncomputable def fourierCoefficientSubmodule : Submodule R (BinaryQuadraticForm ℚ → M) :=
   LinearMap.range <|
     Function.ExtendByZero.linearMap R M (Subtype.val : fourierIndices D → BinaryQuadraticForm ℚ)

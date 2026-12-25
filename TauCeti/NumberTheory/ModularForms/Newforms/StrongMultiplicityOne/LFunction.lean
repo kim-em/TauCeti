@@ -25,84 +25,95 @@ import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
 import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
 import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The L-functions of eigenforms with the same eigenvalues at almost all primes
 
-Let `f` and `g` be normalized full Hecke eigenforms, for instance newforms, of the same weight `k`
-and levels `N`, `M`, with nebentypes `χ` modulo `N` and `χ'` modulo `M`, extended by zero to
-Dirichlet characters. Let `Q` be a common multiple of `N` and `M` such that `a_p(f) = a_p(g)` at
-every prime `p ∤ Q`, and write `χ_Q`, `χ'_Q` for the nebentypes raised to level `Q`. Nothing is
-assumed about the nebentypes. At a prime `p ∤ Q`, with `a = a_p`, `X = p^(-s)`, `w = 2s - k + 1`
-and `Y = p^(k-1) X² = p^(-w)`, the Euler factors of `f` and `g` are `1 - a X + χ(p) Y` and
-`1 - a X + χ'(p) Y`, and they may differ: when `a ≠ 0` the Petersson adjoint relation
-`a = χ(p) conj a` forces `χ(p) = χ'(p)`, but when `a = 0` nothing relates `χ(p)` and `χ'(p)`. In
-either case `a (χ(p) - χ'(p)) = 0`, and this is exactly the condition under which
+Let $`f` and $`g` be normalized full Hecke eigenforms, for instance newforms, of the same weight
+$`k` and levels $`N`, $`M`, with nebentypes $`\chi` modulo $`N` and $`\chi'` modulo $`M`, extended
+by zero to Dirichlet characters. Let $`Q` be a common multiple of $`N` and $`M` such that
+$`a_p(f) = a_p(g)` at every prime $`p \nmid Q`, and write $`\chi_Q`, $`\chi'_Q` for the nebentypes
+raised to level $`Q`. Nothing is assumed about the nebentypes. At a prime $`p \nmid Q`, with
+$`a = a_p`, $`X = p^{-s}`, $`w = 2s - k + 1` and $`Y = p^{k-1} X^2 = p^{-w}`, the Euler factors of
+$`f` and $`g` are $`1 - a X + \chi(p) Y` and $`1 - a X + \chi'(p) Y`, and they may differ: when
+$`a \ne 0` the Petersson adjoint relation $`a = \chi(p) \overline{a}` forces $`\chi(p) = \chi'(p)`,
+but when $`a = 0` nothing relates $`\chi(p)` and $`\chi'(p)`. In either case
+$`a (\chi(p) - \chi'(p)) = 0`, and this is exactly the condition under which
 
-`(1 - a X + χ(p) Y) (1 - χ(p) Y) (1 - χ'(p)² Y²)`
-`  = (1 - a X + χ'(p) Y) (1 - χ'(p) Y) (1 - χ(p)² Y²)`.
+$`(1 - a X + \chi(p) Y) (1 - \chi(p) Y) (1 - \chi'(p)^2 Y^2)`
+$`= (1 - a X + \chi'(p) Y) (1 - \chi'(p) Y) (1 - \chi(p)^2 Y^2)`.
 
-The two sides are the local factors at `p` of the reciprocals of `L(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-and of `L(g, s) L(w, χ'_Q) L(2w, χ_Q²)`, where `χ_Q(p) = χ(p)` and `χ'_Q(p) = χ'(p)`. Removing the
-Euler factors of `f` and `g` at the primes dividing `Q` therefore gives an identity of Euler
-products on the half-plane of absolute convergence,
+The two sides are the local factors at $`p` of the reciprocals of
+$`L(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)` and of $`L(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`, where
+$`\chi_Q(p) = \chi(p)` and $`\chi'_Q(p) = \chi'(p)`. Removing the Euler factors of $`f` and $`g` at
+the primes dividing $`Q` therefore gives an identity of Euler products on the half-plane of absolute
+convergence,
 
-`L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-`  = L(g, s) ∏_{p ∣ Q} E_p(g, s) L(w, χ'_Q) L(2w, χ_Q²)`,
+$`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)`
+$`= L(g, s) \prod_{p \mid Q} E_p(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`,
 
-where `E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)` with the level-`N` character `χ`, so
-that `χ(p) = 0` exactly at the primes dividing `N`. All the functions in it are entire, except the
-Dirichlet L-functions of trivial characters at their pole, so the identity holds on all of `ℂ`
-away from the points where `w = 1` or `2w = 1` and the character involved is trivial.
+where $`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}` with the level-$`N` character
+$`\chi`, so that $`\chi(p) = 0` exactly at the primes dividing $`N`. All the functions in it are
+entire, except the Dirichlet L-functions of trivial characters at their pole, so the identity holds
+on all of $`\mathbb{C}` away from the points where $`w = 1` or $`2w = 1` and the character involved
+is trivial.
 
-The identity is the input for separating the nebentypes analytically, which strong multiplicity
-one across levels (Miyake, Theorem 4.6.19) needs when only the eigenvalues at the primes are
-known. Both sides are products of L-functions with functional equations: Hecke's for
-`L(f, s)` and `L(g, s)`, relating them to the conjugate newforms, and the classical ones for the
-Dirichlet L-functions. For newforms, the identity at `k - s` and the identity of the conjugate
-newforms at `s` are combined through Hecke's functional equations, which relate `L(f, k - s)` to
-`L(f.conj, s)` with the factor `λ_f N^(s-k/2)` of the Fricke pseudo-eigenvalue; the newform
-L-functions cancel. The reflection `s ↦ k - s` sends `w` to `2 - w`, and the functional equation
-turns `L(2 - w, χ_Q)` into `L(w - 1, χ_Q⁻¹)` up to the root number, a power of the conductor and
-Euler factors at the primes dividing `Q`; since `χ(-1) = χ'(-1) = (-1)^k` the gamma factors of
-the two sides agree and cancel. In the resulting identity every L-function is a Dirichlet
-L-function of a character modulo `Q`, given on `Re s > k / 2 + 1` by its absolutely convergent
-Euler product over the primes not dividing `Q`, and everything else is a finite product of
-Euler factors at the primes dividing `Q`. The coefficient at `ℓ^(-2s)`, for a prime `ℓ ∤ Q`, of
-the product of these L-functions is `χ(ℓ)⁻¹ ℓ^k + χ'(ℓ)⁻¹ ℓ^(k-1)` on one side and
-`χ'(ℓ)⁻¹ ℓ^k + χ(ℓ)⁻¹ ℓ^(k-1)` on the other, so separating these coefficients from the finitely
-many factors at the primes dividing `Q` gives `χ(ℓ) = χ'(ℓ)`; that comparison is not made here.
+The identity is the input for separating the nebentypes analytically, which strong multiplicity one
+across levels (Miyake, Theorem 4.6.19) needs when only the eigenvalues at the primes are known. Both
+sides are products of L-functions with functional equations: Hecke's for $`L(f, s)` and $`L(g, s)`,
+relating them to the conjugate newforms, and the classical ones for the Dirichlet L-functions. For
+newforms, the identity at $`k - s` and the identity of the conjugate newforms at $`s` are combined
+through Hecke's functional equations, which relate $`L(f, k - s)` to $`L(\operatorname{conj}(f), s)`
+with the factor $`\lambda_f N^{s-k/2}` of the Fricke pseudo-eigenvalue; the newform L-functions
+cancel. The reflection $`s \mapsto k - s` sends $`w` to $`2 - w`, and the functional equation turns
+$`L(2 - w, \chi_Q)` into $`L(w - 1, \chi_Q^{-1})` up to the root number, a power of the conductor
+and Euler factors at the primes dividing $`Q`; since $`\chi(-1) = \chi'(-1) = (-1)^k` the gamma
+factors of the two sides agree and cancel. In the resulting identity every L-function is a Dirichlet
+L-function of a character modulo $`Q`, given on $`\operatorname{Re} s > k / 2 + 1` by its absolutely
+convergent Euler product over the primes not dividing $`Q`, and everything else is a finite product
+of Euler factors at the primes dividing $`Q`. The coefficient at $`\mathcal{l}^{-2s}`, for a prime
+$`\mathcal{l} \nmid Q`, of the product of these L-functions is
+$`\chi(\mathcal{l})^{-1} \mathcal{l}^k + \chi'(\mathcal{l})^{-1} \mathcal{l}^{k-1}` on one side and
+$`\chi'(\mathcal{l})^{-1} \mathcal{l}^k + \chi(\mathcal{l})^{-1} \mathcal{l}^{k-1}` on the other, so
+separating these coefficients from the finitely many factors at the primes dividing $`Q` gives
+$`\chi(\mathcal{l}) = \chi'(\mathcal{l})`; that comparison is not made here.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.smoothFactor`: the factor in front of the Dirichlet L-functions in the
-  nebentypus identity, collecting constants, powers of the levels and conductors, and Euler
-  factors at the primes dividing `Q`.
+* {forward}`HeckeRing.GL2.Newform.smoothFactor`: the factor in front of the Dirichlet L-functions in
+  the nebentypus identity, collecting constants, powers of the levels and conductors, and Euler
+  factors at the primes dividing $`Q`.
 
 ## Main results
 
-* `HeckeRing.GL2.Eigenform.LSeries_mul_prod_mul_LFunction_mul_LFunction_eq`: the identity of
-  Euler products on `Re s > (k + 1) / 2`, for normalized full eigenforms.
-* `HeckeRing.GL2.Eigenform.L_mul_prod_mul_LFunction_mul_LFunction_eq`: the identity of the
-  continuations, at every `s` where `w ≠ 1` or `χ`, `χ'` are nontrivial, and `2w ≠ 1` or
-  `χ²`, `χ'²` are nontrivial.
-* `HeckeRing.GL2.Newform.LSeries_mul_prod_mul_LFunction_mul_LFunction_eq` and
-  `HeckeRing.GL2.Newform.L_mul_prod_mul_LFunction_mul_LFunction_eq`: the same for newforms.
-* `HeckeRing.GL2.Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq`: for
-  newforms, on `Re s > k / 2 + 1`, the identity in which the newform L-functions have cancelled,
-  leaving Dirichlet L-functions at `2 - w`, `4 - 2w`, `w` and `2w`.
-* `HeckeRing.GL2.Newform.smoothFactor_mul_LFunction_eq`: the same after the functional equations
-  of the Dirichlet L-functions at `2 - w` and `4 - 2w`, with every L-function in its half-plane of
-  absolute convergence and the remaining factors collected in `Newform.smoothFactor`.
-* `HeckeRing.GL2.Newform.isSmoothFactor_smoothFactor`: `Newform.smoothFactor` is `D^s` times a
-  nonzero Dirichlet series supported on the `Q`-smooth numbers (`TauCeti.LSeries.IsSmoothFactor`).
+* {forward}`HeckeRing.GL2.Eigenform.LSeries_mul_prod_mul_LFunction_mul_LFunction_eq`: the identity
+  of Euler products on $`\operatorname{Re} s > (k + 1) / 2`, for normalized full eigenforms.
+* {forward}`HeckeRing.GL2.Eigenform.L_mul_prod_mul_LFunction_mul_LFunction_eq`: the identity of the
+  continuations, at every $`s` where $`w \ne 1` or $`\chi`, $`\chi'` are nontrivial, and $`2w \ne 1`
+  or $`\chi^2`, $`\chi'^2` are nontrivial.
+* {forward}`HeckeRing.GL2.Newform.LSeries_mul_prod_mul_LFunction_mul_LFunction_eq` and
+  {forward}`HeckeRing.GL2.Newform.L_mul_prod_mul_LFunction_mul_LFunction_eq`: the same for newforms.
+* {forward}`HeckeRing.GL2.Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq`:
+  for newforms, on $`\operatorname{Re} s > k / 2 + 1`, the identity in which the newform L-functions
+  have cancelled, leaving Dirichlet L-functions at $`2 - w`, $`4 - 2w`, $`w` and $`2w`.
+* {forward}`HeckeRing.GL2.Newform.smoothFactor_mul_LFunction_eq`: the same after the functional
+  equations of the Dirichlet L-functions at $`2 - w` and $`4 - 2w`, with every L-function in its
+  half-plane of absolute convergence and the remaining factors collected in
+  {forward (full := HeckeRing.GL2.Newform.smoothFactor)}`Newform.smoothFactor`.
+* {forward}`HeckeRing.GL2.Newform.isSmoothFactor_smoothFactor`:
+  {forward (full := HeckeRing.GL2.Newform.smoothFactor)}`Newform.smoothFactor` is $`D^s` times a
+  nonzero Dirichlet series supported on the $`Q`-smooth numbers
+  ({name}`TauCeti.LSeries.IsSmoothFactor`).
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.19, and §4.3 for the functional
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.19, and §4.3 for the functional
   equations.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.9 for
-  the Euler product.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.9
+  for the Euler product.
 -/
 
 public section
@@ -113,11 +124,11 @@ namespace HeckeRing.GL2.Eigenform
 
 variable {N M Q : ℕ} [NeZero N] [NeZero M] [NeZero Q] {k : ℤ}
 
-/-- The Euler product of `L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, ψ²)` for a normalized full
-eigenform `f` of nebentypus `χ`, raised to a multiple `Q` of its level, and a Dirichlet character
-`ψ` modulo `Q`, where `w = 2s - k + 1`: at a prime `p ∤ Q` its local factor is the product of the
-inverses of `E_p(f, s)`, `1 - χ(p) p^(-w)` and `1 - ψ(p)² p^(-2w)`, and at a prime `p ∣ Q` it is
-`1`. -/
+/-- The Euler product of $`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \psi^2)` for a
+normalized full eigenform {lean}`f` of nebentypus {name}`χ`, raised to a multiple {lean}`Q` of its
+level, and a Dirichlet character {lean}`ψ` modulo {lean}`Q`, where $`w = 2s - k + 1`: at a prime
+$`p \nmid Q` its local factor is the product of the inverses of $`E_p(f, s)`, $`1 - \chi(p) p^{-w}`
+and $`1 - \psi(p)^2 p^{-2w}`, and at a prime $`p \mid Q` it is $`1`. -/
 private theorem hasProd_mul_prod_mul_LFunction (f : Eigenform N k)
     (hf₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hN : N ∣ Q)
     (ψ : DirichletCharacter ℂ Q) {s : ℂ} (hs : ((k : ℝ) + 1) / 2 < s.re) :
@@ -153,11 +164,11 @@ private theorem hasProd_mul_prod_mul_LFunction (f : Eigenform N k)
     fun p ↦ by simp only [eulerFactorDenom_def, mul_assoc]
 
 omit [NeZero Q] in
-/-- The local factors of `hasProd_mul_prod_mul_LFunction` for `f` paired with `χ'_Q` and for `g`
-paired with `χ_Q` agree at every prime, when `a_p(f) = a_p(g)` at the primes `p ∤ Q`. At a prime
-`p ∤ Q` this is the identity
-`(1 - a X + u Y) (1 - u Y) (1 - v² Y²) = (1 - a X + v Y) (1 - v Y) (1 - u² Y²)`, where `u`, `v`
-are the nebentypus values at `p`, which holds because `a (u - v) = 0`. -/
+/-- The local factors of {name}`hasProd_mul_prod_mul_LFunction` for {lean}`f` paired with $`\chi'_Q`
+and for {lean}`g` paired with $`\chi_Q` agree at every prime, when $`a_p(f) = a_p(g)` at the primes
+$`p \nmid Q`. At a prime $`p \nmid Q` this is the identity
+$`(1 - a X + u Y) (1 - u Y) (1 - v^2 Y^2) = (1 - a X + v Y) (1 - v Y) (1 - u^2 Y^2)`, where $`u`,
+$`v` are the nebentypus values at {lean}`p`, which holds because $`a(u - v) = 0`. -/
 private theorem localFactor_eq (f : Eigenform N k) (g : Eigenform M k)
     (hf₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hg₁ : (qExpansion 1 g.toCuspForm).coeff 1 = 1)
     (hN : N ∣ Q) (hM : M ∣ Q)
@@ -225,15 +236,16 @@ private theorem localFactor_eq (f : Eigenform N k) (g : Eigenform M k)
   congr 1
   linear_combination (X * Y * (1 - u * Y) * (1 - v * Y)) * hav
 
-/-- **The Euler-product identity of two eigenforms with the same good eigenvalues.** Let `f`, `g`
-be normalized full Hecke eigenforms of weight `k` and levels `N`, `M`, both dividing `Q`, with
-`a_p(f) = a_p(g)` at every prime `p ∤ Q`. Let `χ`, `χ'` be their nebentypes, extended by zero to
-Dirichlet characters modulo `N` and `M`, and `χ_Q`, `χ'_Q` these characters raised to level `Q`.
-With `w = 2s - k + 1` and `E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)`, on
-`Re s > (k + 1) / 2`
+/-- *The Euler-product identity of two eigenforms with the same good eigenvalues.* Let {lean}`f`,
+{lean}`g` be normalized full Hecke eigenforms of weight {lean}`k` and levels {lean}`N`, {lean}`M`,
+both dividing {lean}`Q`, with $`a_p(f) = a_p(g)` at every prime $`p \nmid Q`. Let {name}`χ`,
+$`\chi'` be their nebentypes, extended by zero to Dirichlet characters modulo {lean}`N` and
+{lean}`M`, and $`\chi_Q`, $`\chi'_Q` these characters raised to level {lean}`Q`. With
+$`w = 2s - k + 1` and $`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}`, on
+$`\operatorname{Re} s > (k + 1) / 2`
 
-`L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-`  = L(g, s) ∏_{p ∣ Q} E_p(g, s) L(w, χ'_Q) L(2w, χ_Q²)`.
+$`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)`
+$`= L(g, s) \prod_{p \mid Q} E_p(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`.
 
 No relation between the nebentypes is assumed. -/
 theorem LSeries_mul_prod_mul_LFunction_mul_LFunction_eq (f : Eigenform N k) (g : Eigenform M k)
@@ -258,9 +270,9 @@ theorem LSeries_mul_prod_mul_LFunction_mul_LFunction_eq (f : Eigenform N k) (g :
     ((hasProd_mul_prod_mul_LFunction g hg₁ hM (changeLevel hN (MulChar.ofUnitHom f.χ)) hs).congr_fun
       (localFactor_eq f g hf₁ hg₁ hN hM h s))
 
-/-- The function `L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ) L(2w, ψ)` of
-`L_mul_prod_mul_LFunction_mul_LFunction_eq`, with `w = 2s - k + 1`, is analytic wherever `w ≠ 1`
-or `χ ≠ 1`, and `2w ≠ 1` or `ψ ≠ 1`. -/
+/-- The function $`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi) L(2w, \psi)` of
+{forward}`L_mul_prod_mul_LFunction_mul_LFunction_eq`, with $`w = 2s - k + 1`, is analytic wherever
+$`w \ne 1` or $`\chi \ne 1`, and $`2w \ne 1` or $`\psi \ne 1`. -/
 private theorem analyticOnNhd_L_mul_prod_mul_LFunction_mul_LFunction (f : Eigenform N k)
     (hk : 0 < k) (χ ψ : DirichletCharacter ℂ Q) :
     AnalyticOnNhd ℂ (fun z ↦ ModularForm.L hk f.toCuspForm z *
@@ -279,8 +291,8 @@ private theorem analyticOnNhd_L_mul_prod_mul_LFunction_mul_LFunction (f : Eigenf
   · exact (differentiableAt_LFunction χ _ hz.1).comp z (by fun_prop)
   · exact (differentiableAt_LFunction ψ _ hz.2).comp z (by fun_prop)
 
-/-- Every set containing the complement of the two points `w = 1` and `2w = 1`, where
-`w = 2z - k + 1`, is preconnected: that complement is connected and dense. -/
+/-- Every set containing the complement of the two points $`w = 1` and $`2w = 1`, where
+$`w = 2z - k + 1`, is preconnected: that complement is connected and dense. -/
 private theorem isPreconnected_of_subset (k : ℤ) {V : Set ℂ}
     (hV : {z : ℂ | 2 * z - k + 1 ≠ 1 ∧ 2 * (2 * z - k + 1) ≠ 1} ⊆ V) : IsPreconnected V := by
   set T : Set ℂ := {(k : ℂ) / 2, (2 * (k : ℂ) - 1) / 4}
@@ -299,19 +311,20 @@ private theorem isPreconnected_of_subset (k : ℤ) {V : Set ℂ}
   rw [(hT.dense_compl ℂ).closure_eq]
   exact Set.subset_univ _
 
-/-- **The Euler-product identity of two eigenforms with the same good eigenvalues, continued to
-`ℂ`.** Let `f`, `g` be normalized full Hecke eigenforms of positive weight `k` and levels `N`,
-`M`, both dividing `Q`, with `a_p(f) = a_p(g)` at every prime `p ∤ Q`. Let `χ`, `χ'` be their
-nebentypes, extended by zero to Dirichlet characters modulo `N` and `M`, and `χ_Q`, `χ'_Q` these
-characters raised to level `Q`. With `w = 2s - k + 1` and
-`E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)`,
+/-- *The Euler-product identity of two eigenforms with the same good eigenvalues, continued to
+$`\mathbb{C}`.* Let {lean}`f`, {lean}`g` be normalized full Hecke eigenforms of positive weight
+{lean}`k` and levels {lean}`N`, {lean}`M`, both dividing {lean}`Q`, with $`a_p(f) = a_p(g)` at every
+prime $`p \nmid Q`. Let {name}`χ`, $`\chi'` be their nebentypes, extended by zero to Dirichlet
+characters modulo {lean}`N` and {lean}`M`, and $`\chi_Q`, $`\chi'_Q` these characters raised to
+level {lean}`Q`. With $`w = 2s - k + 1` and
+$`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}`,
 
-`L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-`  = L(g, s) ∏_{p ∣ Q} E_p(g, s) L(w, χ'_Q) L(2w, χ_Q²)`
+$`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)`
+$`= L(g, s) \prod_{p \mid Q} E_p(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`
 
-for the entire continuations `ModularForm.L` and the continued Dirichlet L-functions, at every
-`s` such that `w ≠ 1` unless both nebentypes are nontrivial, and `2w ≠ 1` unless both of their
-squares are nontrivial. -/
+for the entire continuations {name}`ModularForm.L` and the continued Dirichlet L-functions, at every
+{lean}`s` such that $`w \ne 1` unless both nebentypes are nontrivial, and $`2w \ne 1` unless both of
+their squares are nontrivial. -/
 theorem L_mul_prod_mul_LFunction_mul_LFunction_eq (f : Eigenform N k) (g : Eigenform M k)
     (hf₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hg₁ : (qExpansion 1 g.toCuspForm).coeff 1 = 1)
     (hk : 0 < k) (hN : N ∣ Q) (hM : M ∣ Q)
@@ -378,15 +391,16 @@ namespace HeckeRing.GL2.Newform
 
 variable {N M Q : ℕ} [NeZero N] [NeZero M] [NeZero Q] {k : ℤ}
 
-/-- **The Euler-product identity of two newforms with the same good eigenvalues.** Let `f`, `g`
-be newforms of weight `k` and levels `N`, `M`, both dividing `Q`, with `a_p(f) = a_p(g)` at every
-prime `p ∤ Q`. Let `χ`, `χ'` be their nebentypes, extended by zero to Dirichlet characters modulo
-`N` and `M` (`Newform.dirichletLift`), and `χ_Q`, `χ'_Q` these characters raised to level `Q`.
-With `w = 2s - k + 1` and `E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)`, on
-`Re s > (k + 1) / 2`
+/-- *The Euler-product identity of two newforms with the same good eigenvalues.* Let {lean}`f`,
+{lean}`g` be newforms of weight {lean}`k` and levels {lean}`N`, {lean}`M`, both dividing {lean}`Q`,
+with $`a_p(f) = a_p(g)` at every prime $`p \nmid Q`. Let $`\chi`, $`\chi'` be their nebentypes,
+extended by zero to Dirichlet characters modulo {lean}`N` and {lean}`M`
+({name}`Newform.dirichletLift`), and $`\chi_Q`, $`\chi'_Q` these characters raised to level
+{lean}`Q`. With $`w = 2s - k + 1` and $`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}`, on
+$`\operatorname{Re} s > (k + 1) / 2`
 
-`L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-`  = L(g, s) ∏_{p ∣ Q} E_p(g, s) L(w, χ'_Q) L(2w, χ_Q²)`.
+$`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)`
+$`= L(g, s) \prod_{p \mid Q} E_p(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`.
 
 No relation between the nebentypes is assumed. -/
 theorem LSeries_mul_prod_mul_LFunction_mul_LFunction_eq (f : Newform N k) (g : Newform M k)
@@ -409,19 +423,20 @@ theorem LSeries_mul_prod_mul_LFunction_mul_LFunction_eq (f : Newform N k) (g : N
       f.toEigenform_qExpansion_coeff_one g.toEigenform_qExpansion_coeff_one hN hM
       (by simpa only [toEigenform_toCuspForm] using h) hs
 
-/-- **The Euler-product identity of two newforms with the same good eigenvalues, continued to
-`ℂ`.** Let `f`, `g` be newforms of positive weight `k` and levels `N`, `M`, both dividing `Q`,
-with `a_p(f) = a_p(g)` at every prime `p ∤ Q`. Let `χ`, `χ'` be their nebentypes, extended by zero
-to Dirichlet characters modulo `N` and `M` (`Newform.dirichletLift`), and `χ_Q`, `χ'_Q` these
-characters raised to level `Q`. With `w = 2s - k + 1` and
-`E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)`,
+/-- *The Euler-product identity of two newforms with the same good eigenvalues, continued to
+$`\mathbb{C}`.* Let {lean}`f`, {lean}`g` be newforms of positive weight {lean}`k` and levels
+{lean}`N`, {lean}`M`, both dividing {lean}`Q`, with $`a_p(f) = a_p(g)` at every prime $`p \nmid Q`.
+Let $`\chi`, $`\chi'` be their nebentypes, extended by zero to Dirichlet characters modulo {lean}`N`
+and {lean}`M` ({name}`Newform.dirichletLift`), and $`\chi_Q`, $`\chi'_Q` these characters raised to
+level {lean}`Q`. With $`w = 2s - k + 1` and
+$`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}`,
 
-`L(f, s) ∏_{p ∣ Q} E_p(f, s) L(w, χ_Q) L(2w, χ'_Q²)`
-`  = L(g, s) ∏_{p ∣ Q} E_p(g, s) L(w, χ'_Q) L(2w, χ_Q²)`
+$`L(f, s) \prod_{p \mid Q} E_p(f, s) L(w, \chi_Q) L(2w, \chi_Q'^2)`
+$`= L(g, s) \prod_{p \mid Q} E_p(g, s) L(w, \chi'_Q) L(2w, \chi_Q^2)`
 
-for the entire continuations `ModularForm.L` and the continued Dirichlet L-functions, at every
-`s` such that `w ≠ 1` unless both nebentypes are nontrivial, and `2w ≠ 1` unless both of their
-squares are nontrivial. -/
+for the entire continuations {name}`ModularForm.L` and the continued Dirichlet L-functions, at every
+{lean}`s` such that $`w \ne 1` unless both nebentypes are nontrivial, and $`2w \ne 1` unless both of
+their squares are nontrivial. -/
 theorem L_mul_prod_mul_LFunction_mul_LFunction_eq (f : Newform N k) (g : Newform M k)
     (hk : 0 < k) (hN : N ∣ Q) (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →
@@ -446,8 +461,9 @@ theorem L_mul_prod_mul_LFunction_mul_LFunction_eq (f : Newform N k) (g : Newform
 
 /-! ### Cancelling the newform L-functions -/
 
-/-- The arguments of the Dirichlet L-functions in the identities below avoid `1` on the
-half-plane `Re s > k / 2 + 1`, and those of the functional equations lie to the left of `0`. -/
+/-- The arguments of the Dirichlet L-functions in the identities below avoid $`1` on the half-plane
+$`\operatorname{Re} s > k / 2 + 1`, and those of the functional equations lie to the left of $`0`.
+-/
 private theorem ne_one_of_lt_re {k : ℤ} {s : ℂ} (hs : (k : ℝ) / 2 + 1 < s.re) :
     (k : ℂ) - 2 * s + 1 ≠ 1 ∧ 2 * ((k : ℂ) - 2 * s + 1) ≠ 1 ∧ 2 * s - k + 1 ≠ 1 ∧
       2 * (2 * s - k + 1) ≠ 1 ∧ 2 * s - k ≠ 1 ∧ 4 * s - 2 * k - 1 ≠ 1 ∧
@@ -460,8 +476,9 @@ private theorem ne_one_of_lt_re {k : ℤ} {s : ℂ} (hs : (k : ℝ) / 2 + 1 < s.
       Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul, sub_zero] at *
     linarith
 
-/-- The identity of `Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq`
-at a point where `L(g, k - s) ≠ 0`. -/
+/-- The identity of
+{forward}`Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq` at a point
+where $`L(g, k - s) \ne 0`. -/
 private theorem frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq_of_L_ne_zero
     (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →
@@ -508,23 +525,26 @@ private theorem frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_
       (B * a * X₁ * X₂ * X₃) * hIII + (B * c * W₁ * W₂ * W₃) * hI
   exact alg hI hII hIII hgs (f.conj.L_ne_zero_of_lt_re hk hs)
 
-/-- **The newform L-functions cancel from the reflected Euler-product identity.** Let `f`, `g` be
-newforms of weight `k` and levels `N`, `M`, both dividing `Q`, with `a_p(f) = a_p(g)` at every
-prime `p ∤ Q`. Write `χ`, `χ'` for their nebentypes, extended by zero to Dirichlet characters
-modulo `N` and `M` and raised to level `Q`, `f.conj`, `g.conj` for the conjugate newforms, of
-nebentypes `χ⁻¹` and `χ'⁻¹`, `λ_f`, `λ_g` for the Fricke pseudo-eigenvalues, `w = 2s - k + 1`, and
-`E_p(f, s) = 1 - a_p(f) p^(-s) + χ(p) p^(k-1) p^(-2s)`. Then on `Re s > k / 2 + 1`
+/-- *The newform L-functions cancel from the reflected Euler-product identity.* Let {lean}`f`,
+{lean}`g` be newforms of weight {lean}`k` and levels {lean}`N`, {lean}`M`, both dividing {lean}`Q`,
+with $`a_p(f) = a_p(g)` at every prime $`p \nmid Q`. Write $`\chi`, $`\chi'` for their nebentypes,
+extended by zero to Dirichlet characters modulo {lean}`N` and {lean}`M` and raised to level
+{lean}`Q`, {lean}`f.conj`, {lean}`g.conj` for the conjugate newforms, of nebentypes $`\chi^{-1}` and
+$`\chi'^{-1}`, $`\lambda_f`, $`\lambda_g` for the Fricke pseudo-eigenvalues, $`w = 2s - k + 1`, and
+$`E_p(f, s) = 1 - a_p(f) p^{-s} + \chi(p) p^{k-1} p^{-2s}`. Then on
+$`\operatorname{Re} s > k / 2 + 1`
 
-`λ_f N^(s-k/2) ∏_{p ∣ Q} E_p(f, k - s) ∏_{p ∣ Q} E_p(g.conj, s) L(2 - w, χ) L(4 - 2w, χ'²)`
-`    · L(w, χ'⁻¹) L(2w, χ⁻²)`
-`  = λ_g M^(s-k/2) ∏_{p ∣ Q} E_p(g, k - s) ∏_{p ∣ Q} E_p(f.conj, s) L(2 - w, χ') L(4 - 2w, χ²)`
-`    · L(w, χ⁻¹) L(2w, χ'⁻²)`.
+$`\lambda_f N^{s-k/2} \prod_{p \mid Q} E_p(f, k - s) \prod_{p \mid Q} E_p(\operatorname{conj}(g), s) L(2 - w, \chi) L(4 - 2w, \chi'^2)`
+$`\cdot L(w, \chi'^{-1}) L(2w, \chi^{-2})`
+$`= \lambda_g M^{s-k/2} \prod_{p \mid Q} E_p(g, k - s) \prod_{p \mid Q} E_p(\operatorname{conj}(f), s) L(2 - w, \chi') L(4 - 2w, \chi^2)`
+$`\cdot L(w, \chi^{-1}) L(2w, \chi'^{-2})`.
 
 Only Dirichlet L-functions and finitely many Euler factors remain: the Euler-product identity at
-`k - s` and its conjugate at `s` are combined through Hecke's functional equations of `f` and `g`
-(`Newform.L_sub_mul_L_conj_eq`). No relation between the nebentypes is assumed. On this
-half-plane the Dirichlet L-functions at `w` and `2w` are given by their absolutely convergent
-Euler products, while those at `2 - w` and `4 - 2w` lie to the left of the critical strip. -/
+$`k - s` and its conjugate at {lean}`s` are combined through Hecke's functional equations of
+{lean}`f` and {lean}`g` ({name}`Newform.L_sub_mul_L_conj_eq`). No relation between the nebentypes is
+assumed. On this half-plane the Dirichlet L-functions at $`w` and $`2w` are given by their
+absolutely convergent Euler products, while those at $`2 - w` and $`4 - 2w` lie to the left of the
+critical strip. -/
 theorem frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq
     (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →
@@ -606,17 +626,20 @@ private theorem gammaFactor_changeLevel_dirichletLift_eq (f : Newform N k) (g : 
     gammaFactor_eq_of_apply_neg_one_eq hχ₂,
     gammaFactor_eq_of_apply_neg_one_eq (by simp only [MulChar.inv_apply_eq_inv', hχ₂])⟩
 
-/-- **The factor in front of the Dirichlet L-functions in the nebentypus identity.** Keep the
-notation of `Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq`, and for a
-Dirichlet character `ψ` modulo `Q` write `ψ₀` for its primitive character, `c(ψ)` for its
-conductor, `ε(ψ₀)` for the root number, `P⁺(ψ, z) = ∏_{p ∣ Q} (1 - ψ₀(p) p^(-z))` and
-`P⁻(ψ, z) = ∏_{p ∣ Q} (1 - ψ₀⁻¹(p) p^(z-1))`. With `z = 2 - w = k - 2s + 1`, the factor is
+/-- *The factor in front of the Dirichlet L-functions in the nebentypus identity.* Keep the notation
+of {name}`Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq`, and for a
+Dirichlet character $`\psi` modulo {lean}`Q` write $`\psi_0` for its primitive character, $`c(\psi)`
+for its conductor, $`\varepsilon(\psi_0)` for the root number,
+$`P^+(\psi, z) = \prod_{p \mid Q} (1 - \psi_0(p) p^{-z})` and
+$`P^-(\psi, z) = \prod_{p \mid Q} (1 - \psi_0^{-1}(p) p^{z-1})`. With $`z = 2 - w = k - 2s + 1`, the
+factor is
 
-`λ_f N^(s-k/2) ∏_{p ∣ Q} E_p(f, k - s) ∏_{p ∣ Q} E_p(g.conj, s)`
-`    · ε(χ₀) c(χ)^(1/2-z) P⁺(χ, z) P⁻(χ', z) · ε((χ'²)₀) c(χ'²)^(1/2-2z) P⁺(χ'², 2z) P⁻(χ², 2z)`.
+$`\lambda_f N^{s-k/2} \prod_{p \mid Q} E_p(f, k - s) \prod_{p \mid Q} E_p(\operatorname{conj}(g), s)`
+$`\cdot \varepsilon(\chi_0) c(\chi)^{1/2-z} P^+(\chi, z) P^-(\chi', z) \cdot \varepsilon((\chi'^2)_0) c(\chi'^2)^{1/2-2z} P^+(\chi'^2, 2z) P^-(\chi^2, 2z)`.
 
-Apart from constants, it is a finite product of powers of `N` and of the conductors, which divide
-`Q`, and of Euler factors at the primes dividing `Q` (`Newform.isSmoothFactor_smoothFactor`). -/
+Apart from constants, it is a finite product of powers of {lean}`N` and of the conductors, which
+divide {lean}`Q`, and of Euler factors at the primes dividing {lean}`Q`
+({forward}`Newform.isSmoothFactor_smoothFactor`). -/
 noncomputable def smoothFactor (f : Newform N k) (g : Newform M k) (hN : N ∣ Q)
     (hM : M ∣ Q) (s : ℂ) : ℂ :=
   f.frickePseudoEigenvalue * (N : ℂ) ^ (s - (k : ℂ) / 2) *
@@ -637,7 +660,7 @@ noncomputable def smoothFactor (f : Newform N k) (g : Newform M k) (hN : N ∣ Q
       ∏ p ∈ Q.primeFactors, (1 - (changeLevel hN f.dirichletLift ^ 2).primitiveCharacter⁻¹ p *
         (p : ℂ) ^ (2 * k - 4 * s + 1)))
 
-/-- The value of `Newform.smoothFactor` at `s`. -/
+/-- The value of {name}`Newform.smoothFactor` at {lean}`s`. -/
 theorem smoothFactor_def (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q) (s : ℂ) :
     smoothFactor f g hN hM s = f.frickePseudoEigenvalue * (N : ℂ) ^ (s - (k : ℂ) / 2) *
       (∏ p ∈ Q.primeFactors, (1 - (qExpansion 1 f.toCuspForm).coeff p * (p : ℂ) ^ (s - k) +
@@ -659,11 +682,12 @@ theorem smoothFactor_def (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM 
   rw [smoothFactor]
 
 open TauCeti.LSeries in
-/-- **The factor in front of the Dirichlet L-functions is a smooth factor.** For `Q ≠ 0`,
-`Newform.smoothFactor` is `D^s` times a nonzero Dirichlet series that converges absolutely
-everywhere and is supported on the `Q`-smooth numbers (`TauCeti.LSeries.IsSmoothFactor`): it is a
-product of nonzero constants, of powers `n^(j s + w)` of divisors `n` of `Q`, and of Euler factors
-at the prime factors of `Q`. -/
+/-- *The factor in front of the Dirichlet L-functions is a smooth factor.* For $`Q \ne 0`,
+{name}`Newform.smoothFactor` is $`D^s` times a nonzero Dirichlet series that converges absolutely
+everywhere and is supported on the {lean}`Q`-smooth numbers
+({name}`TauCeti.LSeries.IsSmoothFactor`): it is a product of nonzero constants, of powers
+$`n^{j s + w}` of divisors $`n` of {lean}`Q`, and of Euler factors at the prime factors of
+{lean}`Q`. -/
 theorem isSmoothFactor_smoothFactor (f : Newform N k) (g : Newform M k) (hN : N ∣ Q)
     (hM : M ∣ Q) : IsSmoothFactor Q (smoothFactor f g hN hM) := by
   have hdvd {n : ℕ} (hn : n ∣ Q) : n ∈ Nat.factoredNumbers Q.primeFactors :=
@@ -699,8 +723,8 @@ theorem isSmoothFactor_smoothFactor (f : Newform N k) (g : Newform M k) (hN : N 
     (hfe _ _ four_ne_zero (2 * k + 2) (fun s ↦ by push_cast; ring) (fun s ↦ by push_cast; ring)
       fun s ↦ by push_cast; ring)
 
-/-- The identity of `Newform.smoothFactor_mul_LFunction_eq` at a point where the archimedean
-factors of the functional equations do not vanish. -/
+/-- The identity of {forward}`Newform.smoothFactor_mul_LFunction_eq` at a point where the
+archimedean factors of the functional equations do not vanish. -/
 private theorem smoothFactor_mul_LFunction_eq_of_ne_zero
     (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →
@@ -766,24 +790,24 @@ private theorem smoothFactor_mul_LFunction_eq_of_ne_zero
     (div_ne_zero ((changeLevel hN f.dirichletLift)⁻¹.gammaFactor_ne_zero_of_re_pos h₇) hγ₁)
     (div_ne_zero ((changeLevel hM g.dirichletLift ^ 2)⁻¹.gammaFactor_ne_zero_of_re_pos h₈) hγ₂)
 
-/-- **The nebentypus identity of two newforms with the same good eigenvalues.** Let `f`, `g` be
-newforms of weight `k` and levels `N`, `M`, both dividing `Q`, with `a_p(f) = a_p(g)` at every
-prime `p ∤ Q`. Keep the notation of `Newform.smoothFactor`, and write `A_f(s)` for
-`Newform.smoothFactor f g hN hM s` and `A_g(s)` for `Newform.smoothFactor g f hM hN s`. Then on
-`Re s > k / 2 + 1`
+/-- *The nebentypus identity of two newforms with the same good eigenvalues.* Let {lean}`f`,
+{lean}`g` be newforms of weight {lean}`k` and levels {lean}`N`, {lean}`M`, both dividing {lean}`Q`,
+with $`a_p(f) = a_p(g)` at every prime $`p \nmid Q`. Keep the notation of
+{name}`Newform.smoothFactor`, and write $`A_f(s)` for {lean}`Newform.smoothFactor f g hN hM s` and
+$`A_g(s)` for {lean}`Newform.smoothFactor g f hM hN s`. Then on $`\operatorname{Re} s > k / 2 + 1`
 
-`A_f(s) L(w - 1, χ⁻¹) L(2w - 3, χ'⁻²) L(w, χ'⁻¹) L(2w, χ⁻²)`
-`  = A_g(s) L(w - 1, χ'⁻¹) L(2w - 3, χ⁻²) L(w, χ⁻¹) L(2w, χ'⁻²)`.
+$`A_f(s) L(w - 1, \chi^{-1}) L(2w - 3, \chi'^{-2}) L(w, \chi'^{-1}) L(2w, \chi^{-2})`
+$`= A_g(s) L(w - 1, \chi'^{-1}) L(2w - 3, \chi^{-2}) L(w, \chi^{-1}) L(2w, \chi'^{-2})`.
 
-Every L-function in it is a Dirichlet L-function of a character modulo `Q` at a point of real part
-greater than `1`, where it is given by its Euler product over the primes not dividing `Q`; the
-factors `A_f` and `A_g` collect finitely many Euler factors at the primes dividing `Q`, together
-with constants and powers of the levels and conductors. It comes from
-`Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq` and the functional
-equations of the Dirichlet L-functions at `2 - w` and `4 - 2w`
-(`DirichletCharacter.LFunction_mul_prod_eq_rootNumber_mul_cpow_mul`), whose archimedean factors
-agree on the two sides because the nebentypes of two newforms of the same weight have the same
-parity. No other relation between the nebentypes is assumed. -/
+Every L-function in it is a Dirichlet L-function of a character modulo {lean}`Q` at a point of real
+part greater than $`1`, where it is given by its Euler product over the primes not dividing
+{lean}`Q`; the factors $`A_f` and $`A_g` collect finitely many Euler factors at the primes dividing
+{lean}`Q`, together with constants and powers of the levels and conductors. It comes from
+{name}`Newform.frickePseudoEigenvalue_mul_cpow_mul_prod_mul_prod_mul_LFunction_eq` and the
+functional equations of the Dirichlet L-functions at $`2 - w` and $`4 - 2w`
+({name}`DirichletCharacter.LFunction_mul_prod_eq_rootNumber_mul_cpow_mul`), whose archimedean
+factors agree on the two sides because the nebentypes of two newforms of the same weight have the
+same parity. No other relation between the nebentypes is assumed. -/
 theorem smoothFactor_mul_LFunction_eq
     (f : Newform N k) (g : Newform M k) (hN : N ∣ Q) (hM : M ∣ Q)
     (h : ∀ p : ℕ, p.Prime → p.Coprime Q →

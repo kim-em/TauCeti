@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ColumnRowFixing
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last level and its character for a theta-lift chain
@@ -19,17 +22,20 @@ residue characters of the diagonal block determinants. Only the newly added bloc
 this product: supply them as a finite set, omitting the initial block. The character is
 trivial on the principal level of the product of all the chosen and twist primes.
 At a chosen place the last level lies in the residue level of that place with trivial residue
-(`TauCeti.ThetaLift.lastLevel_le_residueLevel_of_mem`).
+({forward}`TauCeti.ThetaLift.lastLevel_le_residueLevel_of_mem`).
 
-Both are stated for a more general level, `ThetaLift.columnFixingLevel C Q P b`: at the chosen
-places the reductions need only fix the standard basis vectors indexed by a set `P`. The last
-level is the case where `P` is the whole basis, and the level of a descent pair is the case
-where `b` is the indicator of `P`.
+Both are stated for a more general level, {forward}`ThetaLift.columnFixingLevel` of $`C`, $`Q`, $`P`
+and $`b`: at the chosen places the reductions need only fix the standard basis vectors indexed by a
+set $`P`. The last level is the case where $`P` is the whole basis, and the level of a descent pair
+is the case where $`b` is the indicator of $`P`.
 
-The level and character follow `New.Data.lastLevel` and `New.Data.lastLevelChar` in
-`grh/src/New/UpperBound/Objects/RowChain.lean` of [lsernau/grh-lean][short-proof].
+The level and character follow the source's last-level definition and its last-level character
+definition in [grh/src/New/UpperBound/Objects/RowChain.lean][RowChain] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Objects/RowChain.lean
+
+[RowChain]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/RowChain.lean
 -/
 
 public noncomputable section
@@ -42,10 +48,11 @@ namespace TauCeti.ThetaLift
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι β : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder β]
 
-/-! ### Fixing columns at the chosen places -/
+/-! ## Fixing columns at the chosen places -/
 
-/-- The level of integral points whose reductions fix the standard basis vectors indexed by `P`
-at the chosen places `C` and are block upper triangular for `b` at the twist places `Q`. -/
+/-- The level of integral points whose reductions fix the standard basis vectors indexed by
+{lean}`P` at the chosen places {lean}`C` and are block upper triangular for {lean}`b` at the twist
+places {lean}`Q`. -/
 def columnFixingLevel (C Q : Finset (HeightOneSpectrum (𝓞 E))) (P : Set ι) (b : ι → β) :
     Subgroup (finiteAdelicUnitaryGroup E ι) :=
   residueLevel E ι (Sum.elim (fun w : C ↦ w.val) (fun w : Q ↦ w.val))
@@ -128,7 +135,7 @@ def columnFixingLevelResidue {C Q : Finset (HeightOneSpectrum (𝓞 E))} {P : Se
   (rfl)
 
 /-- The character of the level evaluates the supplied residue characters on the diagonal block
-unit determinants at the twist places. Only blocks in `s` are used. -/
+unit determinants at the twist places. Only blocks in {lean}`s` are used. -/
 def columnFixingLevelChar {A : Type*} [CommMonoid A]
     {C Q : Finset (HeightOneSpectrum (𝓞 E))} {P : Set ι} {b : ι → β} (s : Finset β)
     (χ : ∀ w : Q, s → (IsLocalRing.ResidueField (w.val.adicCompletionIntegers E))ˣ →* A) :
@@ -168,9 +175,9 @@ theorem columnFixingLevelChar_eq_one_of_mem_principalUnitaryLevel {A : Type*} [C
 
 /-! ### The last level -/
 
-/-- The last level in a theta-lift chain. Its points are integral, with identity reduction
-at the chosen places `C` and block upper triangular reduction for `b` at the twist places `Q`:
-the level fixing every standard basis vector at the chosen places. -/
+/-- The last level in a theta-lift chain. Its points are integral, with identity reduction at the
+chosen places {lean}`C` and block upper triangular reduction for {lean}`b` at the twist places
+{lean}`Q`: the level fixing every standard basis vector at the chosen places. -/
 def lastLevel (C Q : Finset (HeightOneSpectrum (𝓞 E))) (b : ι → β) :
     Subgroup (finiteAdelicUnitaryGroup E ι) :=
   columnFixingLevel C Q Set.univ b
@@ -200,8 +207,8 @@ theorem mem_lastLevel_iff {C Q : Finset (HeightOneSpectrum (𝓞 E))} {b : ι �
   simp only [lastLevel, mem_columnFixingLevel_iff, columnRowFixingSubgroup_univ_left,
     Subgroup.mem_bot]
 
-/-- At a chosen place `w ∈ C`, the last level lies in the residue level of `w` with trivial
-residue: its points reduce to `1` at `w`. -/
+/-- At a chosen place $`w \in C`, the last level lies in the residue level of {lean}`w` with trivial
+residue: its points reduce to $`1` at {lean}`w`. -/
 theorem lastLevel_le_residueLevel_of_mem {C Q : Finset (HeightOneSpectrum (𝓞 E))} (b : ι → β)
     {w : HeightOneSpectrum (𝓞 E)} (hw : w ∈ C) :
     lastLevel C Q b ≤ residueLevel E ι (fun _ : Unit ↦ w) ⊥ := fun g hg ↦ by
@@ -241,7 +248,7 @@ def lastLevelResidue {C Q : Finset (HeightOneSpectrum (𝓞 E))} {b : ι → β}
   (rfl)
 
 /-- The last-level character evaluates the supplied residue characters on the diagonal block
-unit determinants. Only blocks in `s` are used. Chosen places can be omitted from the product
+unit determinants. Only blocks in {lean}`s` are used. Chosen places can be omitted from the product
 because their reductions are the identity. -/
 def lastLevelChar {A : Type*} [CommMonoid A]
     {C Q : Finset (HeightOneSpectrum (𝓞 E))} {b : ι → β} (s : Finset β)

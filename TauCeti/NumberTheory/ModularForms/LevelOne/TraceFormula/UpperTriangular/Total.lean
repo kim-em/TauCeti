@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.UpperTriangular.Contribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total upper-triangular contribution
 
-The upper-triangular representatives of determinant `n > 0` are the matrices
-`(a b; 0 d)` with `ad = n`, `a, d > 0`, and `0 ≤ b < d`.  The trace of such a matrix on
-degree-`w` binary forms depends only on `(a, d)`, while its coefficient in Popa--Zagier's
-explicit Hecke element is supported on `0 ≤ b ≤ d - a`.
+The upper-triangular representatives of determinant $`n > 0` are the matrices
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` with $`ad = n`, $`a, d > 0`, and $`0 \le b < d`. The
+trace of such a matrix on degree-$`w` binary forms depends only on $`(a, d)`, while its coefficient
+in Popa--Zagier's explicit Hecke element is supported on $`0 \le b \le d - a`.
 
 This file sums the individual contribution computed in
-`UpperTriangular/Contribution.lean`.  For a fixed factor pair `ad = n`, the coefficients sum
-to `d - a` when `a < d`, to `1/6` when `a = d`, and to zero when `d < a`.  Thus the full
-upper-triangular contribution is a divisor sum weighted by the Eichler--Selberg polynomial
-`P_{w+2}(a+d,n)`.  This is an intermediate sum over canonical upper-triangular
-representatives, not over conjugacy classes; it is one ingredient of the assembly of the
-level-one trace formula, in which the conjugacy-type contributions are combined separately.
+{module}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.UpperTriangular.Contribution`. For
+a fixed factor pair $`ad = n`, the coefficients sum to $`d - a` when $`a < d`, to $`1/6` when
+$`a = d`, and to zero when $`d < a`. Thus the full upper-triangular contribution is a divisor sum
+weighted by the Eichler--Selberg polynomial $`P_{w+2}(a+d,n)`. This is an intermediate sum over
+canonical upper-triangular representatives, not over conjugacy classes; it is one ingredient of the
+assembly of the level-one trace formula, in which the conjugacy-type contributions are combined
+separately.
 
 ## Main result
 
-* `TauCeti.PopaZagier.sum_upperTriangularCoeff`: the coefficient sum for one positive factor
-  pair.
-* `TauCeti.TraceFormulaMatrixModule.sum_trace_popaZagierElement_single_upperTriangularRep`:
+* {forward}`TauCeti.PopaZagier.sum_upperTriangularCoeff`: the coefficient sum for one positive
+  factor pair.
+* {forward}`TauCeti.TraceFormulaMatrixModule.sum_trace_popaZagierElement_single_upperTriangularRep`:
   the sum over all canonical upper-triangular representatives as an explicit sum over the
-  positive factor pairs of `n`.
+  positive factor pairs of $`n`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler--Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105--122, arXiv:1711.00327, §4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler--Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105--122, arXiv:1711.00327, §4.
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace TauCeti
 
 namespace PopaZagier
 
-/-- For a fixed positive factor pair `(a, d)`, summing the Popa--Zagier coefficients over
-`0 ≤ b < d` gives `d - a`, except that the scalar pair `a = d` has weight `1/6`. -/
+/-- For a fixed positive factor pair $`(a, d)`, summing the Popa--Zagier coefficients over
+$`0 \le b < d` gives $`d - a`, except that the scalar pair $`a = d` has weight $`1/6`. -/
 theorem sum_upperTriangularCoeff (a d : ℕ) (ha : 0 < a) :
     ∑ b ∈ Finset.range d, upperTriangularCoeff a b d =
       if a < d then ((d - a : ℕ) : ℚ) else if a = d then 1 / 6 else 0 := by
@@ -79,15 +83,15 @@ end PopaZagier
 
 namespace TraceFormulaMatrixModule
 
-/-- **The summed upper-triangular contribution.** Let `n > 0` and let `w` be even. Summing the
+/-- *The summed upper-triangular contribution.* Let $`n > 0` and let {lean}`w` be even. Summing the
 trace contributions of Popa--Zagier's explicit element over the canonical representatives
-`(a b; 0 d)` gives
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` gives
 
-`Σ_{ad=n} c(a,d) P_{w+2}(a+d,n)`,
+$`\Sigma_{ad=n} c(a,d) P_{w+2}(a+d,n)`,
 
-where `c(a,d) = d-a` for `a<d`, `c(a,a)=1/6`, and `c(a,d)=0` for `d<a`.
+where $`c(a,d) = d-a` for $`a<d`, $`c(a,a)=1/6`, and $`c(a,d)=0` for $`d<a`.
 
-The scalar coefficient `1/6` is deliberately retained: the scalar conjugacy class is combined
+The scalar coefficient $`1/6` is deliberately retained: the scalar conjugacy class is combined
 with the other conjugacy types only in the final trace formula. -/
 theorem sum_trace_popaZagierElement_single_upperTriangularRep (n w : ℕ) (hn : 0 < n)
     (hw : Even w) :

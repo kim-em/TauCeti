@@ -9,10 +9,12 @@ public import TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.Mass
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 
+set_option doc.verso true
+
 /-!
 # The coset theta series on the imaginary axis
 
-At `i/s²` the coset theta series agrees with the real Gaussian mass at scale `s`.
+At $`i/s^2` the coset theta series agrees with the real Gaussian mass at scale $`s`.
 -/
 
 public section

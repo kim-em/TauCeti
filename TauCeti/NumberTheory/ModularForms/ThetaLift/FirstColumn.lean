@@ -9,14 +9,16 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Re
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.AuxiliaryModulus
 import TauCeti.RingTheory.Ideal.Quotient.LocalHom
 
+set_option doc.verso true
+
 /-!
 # Support of the first-column point data
 
-On the twisted column, the finite datum is the indicator of the standard inclusion at
-auxiliary depth one, pulled back to the deeper grid modulus. The two levels have the same
-radical, so every matrix in this reduction fiber is a unimodular frame at the deep level.
-This is the support condition used in `New.Data.hasLeftInv_of_edgePointDatum_ne_zero` in
-[lsernau/grh-lean, GridFirstColumns.lean][short-proof].
+On the twisted column, the finite datum is the indicator of the standard inclusion at auxiliary
+depth one, pulled back to the deeper grid modulus. The two levels have the same radical, so every
+matrix in this reduction fiber is a unimodular frame at the deep level. This is the support
+condition used in the source's lemma that a grid datum with nonzero edge-point value has a left
+inverse in [lsernau/grh-lean, GridFirstColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean
 -/

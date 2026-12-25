@@ -10,11 +10,14 @@ public import TauCeti.NumberTheory.ModularForms.Petersson.Normal
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.NumberTheory.ModularForms.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A simultaneous eigenbasis for the good Hecke operators
 
-On a fixed nebentypus space `S_k(N, χ)`, the good prime Hecke operators commute and are
+On a fixed nebentypus space $`S_k(N, \chi)`, the good prime Hecke operators commute and are
 normal for the Petersson product.  This file applies the finite-dimensional spectral theorem to
 obtain a Petersson-orthonormal basis whose vectors are good Hecke eigenforms.
 
@@ -25,23 +28,23 @@ we install the Petersson inner-product core only while applying Mathlib's joint-
 
 ## Main result
 
-* `HeckeRing.GL2.exists_peterssonOrthonormalBasis_eigenformAwayFromLevel`: every fixed
+* {forward}`HeckeRing.GL2.exists_peterssonOrthonormalBasis_eigenformAwayFromLevel`: every fixed
   nebentypus cusp space has a finite Petersson-orthonormal basis whose vectors underlie bundled
   good Hecke eigenforms with that nebentypus.
 
 ## Provenance
 
 The rescaling of a good Hecke operator to a symmetric operator follows the proof of
-`exists_simultaneous_eigenform_basis` in the AINTLIB `LeanModularForms` project at commit
-`112d12d95` (`HeckeRIngs/GL2/AdjointTheoryPetersson.lean`, Apache-2.0).  The basis construction
+the source's simultaneous-eigenform-basis theorem in the AINTLIB LeanModularForms project at commit
+112d12d95 (HeckeRIngs/GL2/AdjointTheoryPetersson.lean, Apache-2.0).  The basis construction
 here instead uses Mathlib's joint-eigenspace and collected-orthonormal-basis APIs, and the public
 statement records spanning and unit norm explicitly.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.5.4.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.5.4.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.5.4.
 -/
 
 public section
@@ -60,12 +63,12 @@ variable {N : ℕ} [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
 /-- A prime index away from the level. -/
 private abbrev GoodPrimeIndex (N : ℕ) := {p : ℕ // p.Prime ∧ p.Coprime N}
 
-/-- The canonical Hecke-ring action of the good prime indexed by `i`. -/
+/-- The canonical Hecke-ring action of the good prime indexed by $`i`. -/
 private noncomputable def goodPrimeHeckeFamily :
     GoodPrimeIndex N → Module.End ℂ (cuspFormCharSpace k χ) :=
   fun i ↦ heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N i.val)
 
-/-- The family at the index `i` is the Hecke-ring action of `T_p` for the prime `p = i`. -/
+/-- The family at the index {lean}`i` is the Hecke-ring action of $`T_p` for the prime $`p = i`. -/
 private theorem goodPrimeHeckeFamily_apply (i : GoodPrimeIndex N) :
     goodPrimeHeckeFamily k χ i =
       heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N i.val) :=
@@ -161,12 +164,12 @@ private theorem symmetricGoodPrimeHeckeFamily_pairwise_commute :
 
 /-! ### The simultaneous eigenbasis -/
 
-/-- **The good Hecke operators admit a simultaneous Petersson-orthonormal eigenbasis.**
+/-- *The good Hecke operators admit a simultaneous Petersson-orthonormal eigenbasis.*
 
-More precisely, the fixed-nebentypus cusp space has a finite algebraic basis `b` satisfying
-`<b_i, b_j>_Pet = δ_ij`, and every `b_i` is the underlying form of a bundled
-`EigenformAwayFromLevel` with nebentypus `χ`.  The explicit Petersson equation avoids changing
-the globally installed function-space norm on cusp forms. -/
+More precisely, the fixed-nebentypus cusp space has a finite algebraic basis $`b` satisfying
+$`\langle b_i, b_j \rangle_{\mathrm{Pet}} = \delta_{ij}`, and every $`b_i` is the underlying form of
+a bundled {name}`EigenformAwayFromLevel` with nebentypus {lean}`χ`. The explicit Petersson equation
+avoids changing the globally installed function-space norm on cusp forms. -/
 theorem exists_peterssonOrthonormalBasis_eigenformAwayFromLevel :
     ∃ (I : Type) (b : Module.Basis I ℂ (cuspFormCharSpace k χ)),
       Finite I ∧

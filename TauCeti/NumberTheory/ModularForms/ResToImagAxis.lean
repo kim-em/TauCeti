@@ -12,15 +12,18 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
 public import TauCeti.NumberTheory.ModularForms.SlashActionRat
 import Mathlib.NumberTheory.ModularForms.NormTrace
 import Mathlib.NumberTheory.ModularForms.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slash action on the imaginary axis
 
-The restriction `UpperHalfPlane.resToImagAxis` of a function on `ℍ` to the positive imaginary
-axis intertwines the weight-`k` slash action of `S = ![![0, -1], ![1, 0]]` with the involution
-`t ↦ 1 / t` of the axis. This is the reflection underlying the functional equation of the
-L-function of a modular form, and, in weight `2`, the change of variables that moves the finite
-endpoint of a geodesic between cusps to `i∞`.
+The restriction {name}`UpperHalfPlane.resToImagAxis` of a function on $`\mathbb{H}` to the positive
+imaginary axis intertwines the weight-$`k` slash action of {forward_lean}`S = ![![0, -1], ![1, 0]]`
+with the involution $`t \mapsto 1 / t` of the axis. This is the reflection underlying the functional
+equation of the L-function of a modular form, and, in weight $`2`, the change of variables that
+moves the finite endpoint of a geodesic between cusps to $`i\infty`.
 
 A cusp form slashed by a rational matrix is a cusp form on the conjugate arithmetic level, so its
 restriction to the imaginary axis decays exponentially; this is the convergence input for
@@ -28,28 +31,30 @@ integrals of cusp forms along geodesics between cusps.
 
 ## Main results
 
-* `UpperHalfPlane.resToImagAxis_slash_S`: the restriction of `F ∣[k] S` at `t` is
-  `i ^ (-k) t ^ (-k)` times the restriction of `F` at `1 / t`, and
-  `UpperHalfPlane.resToImagAxis_slash_two_S`: in weight `2` this is `-t⁻²` times the restriction
-  of `F` at `1 / t`.
-* `UpperHalfPlane.integrableOn_resToImagAxis_Ioi_of_slash_S`: a function whose restriction is
-  integrable near `i∞` and whose weight-`2` `S`-reflection is also integrable near `i∞` has
-  restriction integrable along the whole positive imaginary axis.
-* `UpperHalfPlane.resToImagAxis_slash_two_of_diagonal`: in weight `2`, the restriction of
-  `F ∣[2] d` for a positive diagonal rational matrix `d = diag(a, b)` at `t` is `r` times the
-  restriction of `F` at `r t`, where `r = a / b`.
-* `UpperHalfPlane.resToImagAxis_slash_J`: in every weight, the restriction of `F ∣[k] J` for
-  `J = diag(-1, 1)` is the complex conjugate of the restriction of `F`.
-* `UpperHalfPlane.exists_isBigO_rat_slash_exp`: for a cusp form `f` on an arithmetic subgroup
-  and `g ∈ GL(2, ℚ)`, `f ∣[k] g` is `O(exp (-c Im τ))` at `i∞` for some `c > 0`, and
-  `UpperHalfPlane.exists_isBigO_resToImagAxis_rat_slash_exp`: its restriction to the imaginary axis
-  is `O(exp (-c t))`.
+* {forward}`UpperHalfPlane.resToImagAxis_slash_S`: the restriction of $`F \mid[k] S` at $`t` is
+  $`i^{-k} t^{-k}` times the restriction of $`F` at $`1 / t`, and
+  {forward}`UpperHalfPlane.resToImagAxis_slash_two_S`: in weight $`2` this is $`-t^{-2}` times the
+  restriction of $`F` at $`1 / t`.
+* {forward}`UpperHalfPlane.integrableOn_resToImagAxis_Ioi_of_slash_S`: a function whose restriction
+  is integrable near $`i\infty` and whose weight-$`2` $`S`-reflection is also integrable near
+  $`i\infty` has restriction integrable along the whole positive imaginary axis.
+* {forward}`UpperHalfPlane.resToImagAxis_slash_two_of_diagonal`: in weight $`2`, the restriction of
+  $`F \mid[2] d` for a positive diagonal rational matrix $`d = \operatorname{diag}(a, b)` at $`t` is
+  $`r` times the restriction of $`F` at $`r t`, where $`r = a / b`.
+* {forward}`UpperHalfPlane.resToImagAxis_slash_J`: in every weight, the restriction of
+  $`F \mid[k] J` for $`J = \operatorname{diag}(-1, 1)` is the complex conjugate of the restriction
+  of $`F`.
+* {forward}`UpperHalfPlane.exists_isBigO_rat_slash_exp`: for a cusp form $`f` on an arithmetic
+  subgroup and $`g \in \operatorname{GL}(2, \mathbb{Q})`, $`f \mid[k] g` is
+  $`O(\exp(-c \operatorname{Im} \tau))` at $`i\infty` for some $`c > 0`, and
+  {forward}`UpperHalfPlane.exists_isBigO_resToImagAxis_rat_slash_exp`: its restriction to the
+  imaginary axis is $`O(\exp(-c(t)))`.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/Modularforms/ResToImagAxis.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>); the generic
+Ported from the AINTLIB LeanModularForms project
+(file LeanModularForms/Modularforms/ResToImagAxis.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`); the generic
 material about the restriction is in
-`TauCeti/Analysis/Complex/UpperHalfPlane/ResToImagAxis.lean`.
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis`.
 -/
 
 public section
@@ -60,8 +65,8 @@ open scoped ModularForm MatrixGroups Pointwise
 
 namespace UpperHalfPlane
 
-/-- **The `S`-involution on the imaginary axis**: slashing by `S` turns `t` into `1 / t`,
-`(F ∣[k] S) (i t) = i ^ (-k) t ^ (-k) F (i / t)`. This is the reflection underlying the
+/-- *The {name}`S`-involution on the imaginary axis*: slashing by {name}`S` turns {lean}`t` into
+$`1 / t`, $`(F \mid[k] S) (i t) = i^{-k} t^{-k} F (i / t)`. This is the reflection underlying the
 functional equation of the L-function. -/
 theorem resToImagAxis_slash_S (F : ℍ → ℂ) (k : ℤ) (t : ℝ) :
     resToImagAxis (F ∣[k] S) t =
@@ -84,8 +89,8 @@ theorem resToImagAxis_slash_S (F : ℍ → ℂ) (k : ℤ) (t : ℝ) :
   simp only [mul_zpow]
   ring
 
-/-- **The `S`-involution in weight `2`**: `(F ∣[2] S) (i t) = -t⁻² F (i / t)`, the reflection
-`t ↦ 1 / t` of the axis together with its Jacobian. -/
+/-- *The {name}`S`-involution in weight $`2`*: $`(F \mid[2] S) (i t) = -t^{-2} F (i / t)`, the
+reflection $`t \mapsto 1 / t` of the axis together with its Jacobian. -/
 theorem resToImagAxis_slash_two_S (F : ℍ → ℂ) (t : ℝ) :
     resToImagAxis (F ∣[(2 : ℤ)] S) t = -((t : ℂ) ^ 2)⁻¹ * resToImagAxis F t⁻¹ := by
   rw [resToImagAxis_slash_S F 2 t, one_div]
@@ -96,10 +101,11 @@ theorem resToImagAxis_slash_two_S (F : ℍ → ℂ) (t : ℝ) :
   ring
 
 open MeasureTheory Set in
-/-- **Convergence at the finite end from convergence at `i∞` of the reflection.** If the
-restriction of `G` to the imaginary axis is integrable near `i∞`, and so is that of the weight-`2`
-reflection `G ∣[2] S`, then the restriction of `G` is integrable on the whole positive axis: the
-substitution `t ↦ 1 / t` carries the tail of `G ∣[2] S` onto the initial segment of `G`. -/
+/-- *Convergence at the finite end from convergence at $`i\infty` of the reflection.* If the
+restriction of {lean}`G` to the imaginary axis is integrable near $`i\infty`, and so is that of the
+weight-$`2` reflection $`G \mid[2] S`, then the restriction of {lean}`G` is integrable on the whole
+positive axis: the substitution $`t \mapsto 1 / t` carries the tail of $`G \mid[2] S` onto the
+initial segment of {lean}`G`. -/
 theorem integrableOn_resToImagAxis_Ioi_of_slash_S {G : ℍ → ℂ}
     (h : IntegrableOn (resToImagAxis G) (Ici 1))
     (hS : IntegrableOn (resToImagAxis (G ∣[(2 : ℤ)] S)) (Ici 1)) :
@@ -134,9 +140,10 @@ theorem integrableOn_resToImagAxis_Ioi_of_slash_S {G : ℍ → ℂ}
   rwa [IntegrableOn, Measure.restrict_restrict measurableSet_Ioc,
     inter_eq_left.mpr Ioc_subset_Ioi_self] at this
 
-/-- **A positive diagonal matrix rescales the imaginary axis**: for `d = diag(a, b) ∈ GL(2, ℚ)`
-with `ab > 0`, the weight-`2` slash by `d` restricts to the axis as `(F ∣[2] d) (i t) = r F (i r t)`
-with `r = a / b > 0`, the rescaling `t ↦ r t` of the axis together with its Jacobian. -/
+/-- *A positive diagonal matrix rescales the imaginary axis*: for
+$`d = \operatorname{diag}(a, b) \in \operatorname{GL}(2, \mathbb{Q})` with $`ab > 0`, the
+weight-$`2` slash by {lean}`d` restricts to the axis as $`(F \mid[2] d)(i t) = r F(i r t)` with
+$`r = a / b > 0`, the rescaling $`t \mapsto r t` of the axis together with its Jacobian. -/
 theorem resToImagAxis_slash_two_of_diagonal (F : ℍ → ℂ) {d : GL (Fin 2) ℚ} (h₁₀ : d 1 0 = 0)
     (h₀₁ : d 0 1 = 0) (hd : 0 < (d : Matrix (Fin 2) (Fin 2) ℚ).det) (t : ℝ) :
     resToImagAxis (F ∣[(2 : ℤ)] d) t =
@@ -186,8 +193,8 @@ theorem resToImagAxis_slash_two_of_diagonal (F : ℍ → ℂ) {d : GL (Fin 2) �
   rw [hsmul, hden, hdetd, abs_of_pos (by exact_mod_cast hd'), mul_assoc, hc, mul_comm]
 
 open scoped ComplexConjugate in
-/-- The slash by `J = diag(-1, 1)` restricts to the imaginary axis as complex conjugation, in every
-weight: `J` fixes the points of the axis and `|det J| = 1`. -/
+/-- The slash by $`J = \operatorname{diag}(-1, 1)` restricts to the imaginary axis as complex
+conjugation, in every weight: {name}`J` fixes the points of the axis and $`|\det J| = 1`. -/
 @[simp]
 theorem resToImagAxis_slash_J (G : ℍ → ℂ) (k : ℤ) (t : ℝ) :
     resToImagAxis (G ∣[k] J) t = conj (resToImagAxis G t) := by
@@ -204,9 +211,9 @@ theorem resToImagAxis_slash_J (G : ℍ → ℂ) (k : ℤ) (t : ℝ) :
   · simp [resToImagAxis_of_nonpos _ (not_lt.mp ht)]
 
 open Asymptotics Filter in
-/-- **A cusp form slashed by a rational matrix decays exponentially at `i∞`**: `f ∣[k] g` is a
-cusp form on the conjugate level `g⁻¹ Γ g`, which is again arithmetic, so it has the exponential
-decay of a cusp form at `i∞`, uniformly in the real part. -/
+/-- *A cusp form slashed by a rational matrix decays exponentially at $`i\infty`*: $`f \mid[k] g` is
+a cusp form on the conjugate level $`g^{-1} \Gamma g`, which is again arithmetic, so it has the
+exponential decay of a cusp form at $`i\infty`, uniformly in the real part. -/
 theorem exists_isBigO_rat_slash_exp {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
     {F : Type*} [FunLike F ℍ ℂ] {k : ℤ} [CuspFormClass F Γ k] (f : F) (g : GL (Fin 2) ℚ) :
     ∃ c > 0, (f ∣[k] g) =O[atImInfty] fun τ ↦ Real.exp (-c * τ.im) := by
@@ -221,8 +228,8 @@ theorem exists_isBigO_rat_slash_exp {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArith
   exact ⟨c, hc, hO⟩
 
 open Asymptotics Filter in
-/-- **A cusp form slashed by a rational matrix decays exponentially along the imaginary axis**,
-the restriction of `exists_isBigO_rat_slash_exp` to the axis. -/
+/-- *A cusp form slashed by a rational matrix decays exponentially along the imaginary axis*,
+the restriction of {name}`exists_isBigO_rat_slash_exp` to the axis. -/
 theorem exists_isBigO_resToImagAxis_rat_slash_exp {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
     {F : Type*} [FunLike F ℍ ℂ] {k : ℤ} [CuspFormClass F Γ k] (f : F) (g : GL (Fin 2) ℚ) :
     ∃ c > 0, resToImagAxis (f ∣[k] g) =O[atTop] fun t ↦ Real.exp (-c * t) := by

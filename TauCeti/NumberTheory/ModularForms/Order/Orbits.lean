@@ -13,45 +13,50 @@ public import TauCeti.NumberTheory.ModularForms.Order.OfVanishing
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.NumberTheory.Modular.Orbits
 import TauCeti.NumberTheory.ModularForms.FiniteZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The vanishing order on `SL(2, ℤ)`-orbits
+# The vanishing order on $`\mathrm{SL}_2(\mathbb{Z})`-orbits
 
-The vanishing order of a level-one modular form is constant on `SL(2, ℤ)`-orbits of `ℍ`,
-so it descends to the orbit space (`TauCeti.ModularForm.orderOfVanishingOnOrbit`), and only
-finitely many orbits carry nonzero order — the summation index of the valence formula. No
-nonvanishing hypothesis is needed: the zero form has order `0` on every orbit, so its support is
-empty. The generic orbit facts it rides live in `TauCeti.NumberTheory.Modular.Orbits`.
+The vanishing order of a level-one modular form is constant on $`\mathrm{SL}_2(\mathbb{Z})`-orbits
+of $`\mathbb{H}`, so it descends to the orbit space
+({forward}`TauCeti.ModularForm.orderOfVanishingOnOrbit`), and only finitely many orbits carry
+nonzero order — the summation index of the valence formula. No nonvanishing hypothesis is needed:
+the zero form has order $`0` on every orbit, so its support is empty. The generic orbit facts it
+rides live in {module}`TauCeti.NumberTheory.Modular.Orbits`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.orderOfVanishingOnOrbit`: the order descended to
-  `MulAction.orbitRel.Quotient SL(2, ℤ) ℍ`.
-* `TauCeti.ModularForm.orderOfVanishingOnOrbit_nonneg`: the order on an orbit is nonnegative.
-* `TauCeti.ModularForm.hasFiniteSupport_orderOfVanishingOnOrbit`: finite support on orbits, the
-  zero form having empty support.
-* `TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit`: the elliptic-weighted order
-  `ord_P f / e_P`, together with its values and finite-support properties.
-* `TauCeti.ModularForm.finsum_weightedOrderOfVanishingOnOrbit_eq_finsum_nonElliptic_add_elliptic`:
+* {forward}`TauCeti.ModularForm.orderOfVanishingOnOrbit`: the order descended to
+  {lean}`MulAction.orbitRel.Quotient (Matrix.SpecialLinearGroup (Fin 2) ℤ) UpperHalfPlane`.
+* {forward}`TauCeti.ModularForm.orderOfVanishingOnOrbit_nonneg`: the order on an orbit is
+  nonnegative.
+* {forward}`TauCeti.ModularForm.hasFiniteSupport_orderOfVanishingOnOrbit`: finite support on orbits,
+  the zero form having empty support.
+* {forward}`TauCeti.ModularForm.weightedOrderOfVanishingOnOrbit`: the elliptic-weighted order
+  $`\operatorname{ord}_P f / e_P`, together with its values and finite-support properties.
+* {forward}`TauCeti.ModularForm.finsum_weightedOrderOfVanishingOnOrbit_eq_finsum_nonElliptic_add_elliptic`:
   the uniform weighted sum split into its non-elliptic and two elliptic parts.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_eq_finsum_orbit`: a divisor sum over an arbitrary
-  index set, reindexed over the orbits its points represent, given that the index-to-orbit
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_eq_finsum_orbit`: a divisor sum over an
+  arbitrary index set, reindexed over the orbits its points represent, given that the index-to-orbit
   composite is injective.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit`: the same for the
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit`: the same for the
   valence formula's own divisor sum, whose points are complex numbers carrying the interior
   bounds.
-* `TauCeti.ModularForm.orderOfVanishingOnOrbit_eq_zero_of_notMem`: an orbit outside a set of
-  orbits complete for `f`'s nonzero-order points on `𝒟` carries vanishing order zero.
-* `TauCeti.ModularForm.NonEllipticOrbit`: the orbits other than those of the elliptic points
-  `i` and `ρ` — the index type of the valence formula's divisor sum.
-* `TauCeti.ModularForm.hasFiniteSupport_orderOfVanishingOnOrbit_nonElliptic`: the finite
+* {forward}`TauCeti.ModularForm.orderOfVanishingOnOrbit_eq_zero_of_notMem`: an orbit outside a set
+  of orbits complete for $`f`'s nonzero-order points on $`\mathcal{D}` carries vanishing order zero.
+* {forward}`TauCeti.ModularForm.NonEllipticOrbit`: the orbits other than those of the elliptic
+  points $`i` and $`\rho` — the index type of the valence formula's divisor sum.
+* {forward}`TauCeti.ModularForm.hasFiniteSupport_orderOfVanishingOnOrbit_nonElliptic`: the finite
   support restricted to the non-elliptic orbits.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Chapter 3 — the elliptic-weighted divisor summand; new here, not part of the AINTLIB port above.
 -/
 
@@ -68,7 +73,8 @@ namespace ModularForm
 variable {k : ℤ} {F : Type*} [FunLike F ℍ ℂ] (f : F)
 
 
-/-- The vanishing order of a level-one form, descended to `SL(2, ℤ)`-orbits of `ℍ`. -/
+/-- The vanishing order of a level-one form, descended to $`\operatorname{SL}(2, \mathbb{Z})`-orbits
+of $`\mathbb{H}`. -/
 def orderOfVanishingOnOrbit [SlashInvariantFormClass F 𝒮ℒ k]
     (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) : ℤ :=
   Quotient.liftOn' q (orderOfVanishingAt f) fun _ b ⟨g, hg⟩ ↦ by
@@ -78,8 +84,8 @@ def orderOfVanishingOnOrbit [SlashInvariantFormClass F 𝒮ℒ k]
         (MonoidHom.mem_range.mpr ⟨g, rfl⟩)
         (det_pos_of_mem_slGL (MonoidHom.mem_range.mpr ⟨g, rfl⟩)) b]
 
-/-- Evaluating the descended order on the orbit of `p` recovers the vanishing order at
-`p`. -/
+/-- Evaluating the descended order on the orbit of {lean}`p` recovers the vanishing order at
+{lean}`p`. -/
 @[simp]
 lemma orderOfVanishingOnOrbit_mk [SlashInvariantFormClass F 𝒮ℒ k] (p : ℍ) :
     orderOfVanishingOnOrbit f (Quotient.mk'' p) = orderOfVanishingAt f p := by
@@ -100,11 +106,12 @@ lemma hasFiniteSupport_orderOfVanishingOnOrbit [ModularFormClass F 𝒮ℒ k] (f
   (finite_zeros_in_fd (f := f)).of_surjOn Quotient.mk'' fun q hq ↦
     (ModularGroup.exists_rep_mem_fd q).imp fun p ⟨rfl, hfd⟩ ↦ ⟨⟨hfd, by simpa using hq⟩, rfl⟩
 
-/-! ### The elliptic-weighted order -/
+/-! # The elliptic-weighted order -/
 
-/-- **The elliptic-weighted vanishing order of `f` on an orbit**: `ord_P f / e_P`, the summand
-of the valence formula in its uniform form `∑_P (1 / e_P) · ord_P f + ord_∞ f = k / 12`. The
-weight is `1` on all but the two elliptic orbits, where it is `1/2` and `1/3`. -/
+/-- *The elliptic-weighted vanishing order of {lean}`f` on an orbit*:
+$`\operatorname{ord}_P f / e_P`, the summand of the valence formula in its uniform form
+$`\sum_P (1 / e_P) \cdot \operatorname{ord}_P f + \operatorname{ord}_{\infty} f = k / 12`. The
+weight is $`1` on all but the two elliptic orbits, where it is $`1/2` and $`1/3`. -/
 noncomputable def weightedOrderOfVanishingOnOrbit [SlashInvariantFormClass F 𝒮ℒ k] (f : F)
     (q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ) : ℚ :=
   (orderOfVanishingOnOrbit f q : ℚ) / (ModularGroup.ellipticOrder q : ℚ)
@@ -116,7 +123,7 @@ lemma weightedOrderOfVanishingOnOrbit_def [SlashInvariantFormClass F 𝒮ℒ k] 
       (orderOfVanishingOnOrbit f q : ℚ) / (ModularGroup.ellipticOrder q : ℚ) :=
   (rfl)
 
-/-- Evaluating the weighted order on the orbit of `p` recovers the pointwise order divided by
+/-- Evaluating the weighted order on the orbit of {lean}`p` recovers the pointwise order divided by
 the elliptic order of that orbit. -/
 @[simp]
 lemma weightedOrderOfVanishingOnOrbit_mk [SlashInvariantFormClass F 𝒮ℒ k] (f : F) (p : ℍ) :
@@ -125,7 +132,7 @@ lemma weightedOrderOfVanishingOnOrbit_mk [SlashInvariantFormClass F 𝒮ℒ k] (
         (ModularGroup.ellipticOrder (Quotient.mk'' p) : ℚ) := by
   rw [weightedOrderOfVanishingOnOrbit_def, orderOfVanishingOnOrbit_mk]
 
-/-- Off the two elliptic orbits the weight is `1`, so the summand is the plain order. -/
+/-- Off the two elliptic orbits the weight is $`1`, so the summand is the plain order. -/
 lemma weightedOrderOfVanishingOnOrbit_eq_orderOfVanishingOnOrbit_of_orbit_ne_I_of_orbit_ne_ρ
     [SlashInvariantFormClass F 𝒮ℒ k] (f : F)
     {q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ} (hI : q ≠ Quotient.mk'' UpperHalfPlane.I)
@@ -135,14 +142,14 @@ lemma weightedOrderOfVanishingOnOrbit_eq_orderOfVanishingOnOrbit_of_orbit_ne_I_o
     ModularGroup.ellipticOrder_eq_one_of_orbit_ne_I_of_orbit_ne_ρ hI hρ]
   norm_num
 
-/-- At the orbit of `i` the weight is `1/2`, from `e_i = 2`. -/
+/-- At the orbit of $`i` the weight is $`1/2`, from $`e_i = 2`. -/
 lemma weightedOrderOfVanishingOnOrbit_I [SlashInvariantFormClass F 𝒮ℒ k] (f : F) :
     weightedOrderOfVanishingOnOrbit f (Quotient.mk'' UpperHalfPlane.I) =
       (orderOfVanishingAt ⇑f UpperHalfPlane.I : ℚ) / 2 := by
   rw [weightedOrderOfVanishingOnOrbit_mk, ModularGroup.ellipticOrder_I]
   norm_num
 
-/-- At the orbit of `ρ` the weight is `1/3`, from `e_ρ = 3`. -/
+/-- At the orbit of {name}`ρ` the weight is $`1/3`, from $`e_{\rho} = 3`. -/
 lemma weightedOrderOfVanishingOnOrbit_ρ [SlashInvariantFormClass F 𝒮ℒ k] (f : F) :
     weightedOrderOfVanishingOnOrbit f (Quotient.mk'' ρ) =
       (orderOfVanishingAt ⇑f ρ : ℚ) / 3 := by
@@ -176,18 +183,20 @@ lemma hasFiniteSupport_weightedOrderOfVanishingOnOrbit [ModularFormClass F 𝒮�
   exact fun h ↦ hq (by rw [weightedOrderOfVanishingOnOrbit_def, h]; simp)
 
 /-- A divisor sum reindexed over the orbits its points represent. The index set is arbitrary,
-mapped into `ℍ` by `p`.
+mapped into $`\mathbb{H}` by {lean}`p`.
 
-The hypothesis is that the **composite** `a ↦ ⟦p a⟧` is injective on `X`, which is what makes the
-reindexing lossless. That is strictly more than asking the orbit map to be injective on `p '' X`:
-it also rules out distinct indices with the same `p`, since those would contribute twice on the
-left and once on the right.
+The hypothesis is that the *composite*
+{lean}`fun a ↦ (Quotient.mk'' (p a) : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)` is injective on
+{lean}`X`, which is what makes the reindexing lossless. That is strictly more than asking the orbit
+map to be injective on $`p '' X`: it also rules out distinct indices with the same {lean}`p`, since
+those would contribute twice on the left and once on the right.
 
-For `p` injective — `ofComplex` on the upper half plane, say — the composite's injectivity
-reduces to the orbit map's, which `ModularGroup.orbit_mk_injOn_fdo.mono` supplies on the **open**
-fundamental domain. The open domain is genuinely needed there: on the closed `𝒟` the orbit map is
-not injective, since `T` identifies the two vertical edges and `S` the two halves of the arc, so a
-set holding two identified boundary representatives would count their common orbit twice. -/
+For {lean}`p` injective — {name}`ofComplex` on the upper half plane, say — the composite's
+injectivity reduces to the orbit map's, which {lean}`ModularGroup.orbit_mk_injOn_fdo.mono` supplies
+on the *open* fundamental domain. The open domain is genuinely needed there: on the closed
+$`\mathcal{D}` the orbit map is not injective, since $`T` identifies the two vertical edges and $`S`
+the two halves of the arc, so a set holding two identified boundary representatives would count
+their common orbit twice. -/
 lemma sum_orderOfVanishingAt_eq_finsum_orbit [SlashInvariantFormClass F 𝒮ℒ k] {α : Type*}
     {X : Finset α} (p : α → ℍ)
     (hX : Set.InjOn (fun a ↦ (Quotient.mk'' (p a) :
@@ -201,15 +210,15 @@ lemma sum_orderOfVanishingAt_eq_finsum_orbit [SlashInvariantFormClass F 𝒮ℒ 
   exact (finsum_mem_coe_finset _ X).symm
 
 /-- The divisor sum of the valence formula, whose points are complex numbers carrying the
-interior bounds, reindexed over the orbits they represent — the case `p := ofComplex` of
-`sum_orderOfVanishingAt_eq_finsum_orbit`.
+interior bounds, reindexed over the orbits they represent — the case $`p` := {name}`ofComplex` of
+{name}`sum_orderOfVanishingAt_eq_finsum_orbit`.
 
-The index is a `Set` image rather than a `Finset` one, which keeps the statement free of a
-classical `DecidableEq (MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)` instance — the image elements are
-orbits, so that, not `DecidableEq ℍ`, is what a `Finset` image would need.
+The index is a {name}`Set` image rather than a {name}`Finset` one, which keeps the statement free of
+a classical {lean}`DecidableEq (MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)` instance — the image
+elements are orbits, so that, not {lean}`DecidableEq ℍ`, is what a {name}`Finset` image would need.
 
-The three hypotheses are the interior bounds the valence formula carries: positivity puts each
-point in `ℍ`, and the radial and real-part bounds put it in the open fundamental domain, where
+The three hypotheses are the interior bounds the valence formula carries: positivity puts each point
+in $`\mathbb{H}`, and the radial and real-part bounds put it in the open fundamental domain, where
 distinct points represent distinct orbits. -/
 lemma sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit [SlashInvariantFormClass F 𝒮ℒ k]
     {X : Finset ℂ} (hpos : ∀ z ∈ X, 0 < z.im) (hnorm : ∀ z ∈ X, 1 < ‖z‖)
@@ -233,18 +242,20 @@ lemma sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit [SlashInvariantFormClass 
     ModularGroup.orbit_mk_injOn_fdo (hfdo a ha') (hfdo b hb') hab
   exact (hcoe a ha').symm.trans ((congrArg (fun w : ℍ ↦ (w : ℂ)) h).trans (hcoe b hb'))
 
-/-- **The missing completeness step.** An orbit outside a set `S` that catches every
-fundamental-domain point of nonzero order carries vanishing order zero. Completeness means `hS`:
-every `p ∈ 𝒟` with `orderOfVanishingAt f p ≠ 0` has its orbit `⟦p⟧` inside `S`, the same idiom
-`hasFiniteSupport_orderOfVanishingOnOrbit` uses over `𝒟`.
+/-- *The missing completeness step.* An orbit outside a set {lean}`S` that catches every
+fundamental-domain point of nonzero order carries vanishing order zero. Completeness means
+{lean}`hS`: every $`p \in \mathcal{D}` with {forward_lean}`orderOfVanishingAt f p ≠ 0` has its orbit
+{forward_lean}`⟦p⟧` inside {lean}`S`, the same idiom
+{name}`hasFiniteSupport_orderOfVanishingOnOrbit` uses over $`\mathcal{D}`.
 
-⚠ This does **not** by itself extend `sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit`'s
-image-indexed `∑ᶠ` to the whole orbit space. Instantiated at that lemma's orbit map, `hS` ranges
-over the *closed* `𝒟`, which holds the elliptic points `i` and `ρ` (`‖i‖ = ‖ρ‖ = 1`), whereas that
-lemma confines its divisor set to the *open* `𝒟ᵒ`. For a form of nonzero order at `i` or `ρ` the
-two demands cannot both hold — those are exactly the points the valence formula weights by `1/2`
-and `1/3` instead of counting into the divisor sum. Reaching the non-elliptic orbit space still
-needs separate treatment of the elliptic orbits. -/
+⚠ This does *not* by itself extend {name}`sum_orderOfVanishingAt_ofComplex_eq_finsum_orbit`'s
+image-indexed $`\sum^{f}` to the whole orbit space. Instantiated at that lemma's orbit map,
+{lean}`hS` ranges over the _closed_ $`\mathcal{D}`, which holds the elliptic points $`i` and
+{name}`ρ` ($`\|i\| = \|\rho\| = 1`), whereas that lemma confines its divisor set to the _open_
+$`\mathcal{D}^o`. For a form of nonzero order at $`i` or {name}`ρ` the two demands cannot both hold
+— those are exactly the points the valence formula weights by $`1/2` and $`1/3` instead of counting
+into the divisor sum. Reaching the non-elliptic orbit space still needs separate treatment of the
+elliptic orbits. -/
 lemma orderOfVanishingOnOrbit_eq_zero_of_notMem [SlashInvariantFormClass F 𝒮ℒ k]
     {S : Set (MulAction.orbitRel.Quotient SL(2, ℤ) ℍ)}
     (hS : ∀ p ∈ 𝒟, orderOfVanishingAt f p ≠ 0 →
@@ -258,23 +269,23 @@ lemma orderOfVanishingOnOrbit_eq_zero_of_notMem [SlashInvariantFormClass F 𝒮�
   rw [orderOfVanishingOnOrbit_mk] at hne
   exact hq (hS p hpfd hne)
 
-/-- The non-elliptic orbits of `SL(2, ℤ)` on `ℍ`: all orbits except the two elliptic ones, of
-`i` and of `ρ`. The valence formula's divisor sum is indexed by this type — the elliptic
-orbits enter the formula through fractional weights instead. -/
+/-- The non-elliptic orbits of $`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{H}`: all orbits
+except the two elliptic ones, of $`i` and of {name}`ρ`. The valence formula's divisor sum is indexed
+by this type — the elliptic orbits enter the formula through fractional weights instead. -/
 abbrev NonEllipticOrbit : Type :=
   {q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ //
     q ≠ Quotient.mk'' UpperHalfPlane.I ∧ q ≠ Quotient.mk'' ρ}
 
 /-- Only finitely many non-elliptic orbits of a level-one form carry nonzero order: the finite
-support of `orderOfVanishingOnOrbit`, restricted along the inclusion of the non-elliptic
+support of {name}`orderOfVanishingOnOrbit`, restricted along the inclusion of the non-elliptic
 orbits. -/
 lemma hasFiniteSupport_orderOfVanishingOnOrbit_nonElliptic [ModularFormClass F 𝒮ℒ k] (f : F) :
     Function.HasFiniteSupport fun q : NonEllipticOrbit ↦ orderOfVanishingOnOrbit f q.val :=
   Function.HasFiniteSupport.fun_comp_of_injective Subtype.val_injective
     (hasFiniteSupport_orderOfVanishingOnOrbit f)
 
-/-- **Splitting the uniform divisor sum at the two elliptic orbits.** Away from them the weight
-is `1`, so the sum over all orbits is the non-elliptic sum plus the two weighted elliptic terms. -/
+/-- *Splitting the uniform divisor sum at the two elliptic orbits.* Away from them the weight
+is $`1`, so the sum over all orbits is the non-elliptic sum plus the two weighted elliptic terms. -/
 lemma finsum_weightedOrderOfVanishingOnOrbit_eq_finsum_nonElliptic_add_elliptic
     [ModularFormClass F 𝒮ℒ k] (f : F) :
     (∑ᶠ q : MulAction.orbitRel.Quotient SL(2, ℤ) ℍ,

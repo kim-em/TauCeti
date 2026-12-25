@@ -18,19 +18,21 @@ import TauCeti.RingTheory.AdjoinRoot.Minpoly
 import TauCeti.RingTheory.Polynomial.Factors
 import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Residues
 
+set_option doc.verso true
+
 /-!
 # The L-polynomial of a multiplicative character sum
 
-For a character `χ` of a finite field and a polynomial `f`, each monic modulus `g` has weight
-`χ.normWeight f g = χ(Res(g,f))`. Suppose the target is a commutative semiring with right
-cancellation by nonzero factors. If `f` is not a constant times an `orderOf χ`-th power, the
-L-series has degree strictly less than the degree of the radical of `f`. In degrees at least
-that of the radical, monic polynomials cover the product of the residue fields uniformly, and
-at least one local character sum is zero.
+For a character $`\chi` of a finite field and a polynomial $`f`, each monic modulus $`g` has weight
+$`\operatorname{normWeight}_\chi(f, g) = \chi(\operatorname{Res}(g,f))`. Suppose the target is a commutative semiring with right
+cancellation by nonzero factors. If $`f` is not a constant times an
+$`\operatorname{orderOf}(\chi)`-th power, the L-series has degree strictly less than the degree of
+the radical of $`f`. In degrees at least that of the radical, monic polynomials cover the product of
+the residue fields uniformly, and at least one local character sum is zero.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Chapter 5, Exponential sums.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Chapter 5, Exponential sums.
 -/
 
 public section
@@ -40,8 +42,8 @@ open scoped Polynomial
 
 namespace MulChar
 
-/-- The character of the norm of `f` in `R[X] ⧸ (g)`. For monic `g` this is
-`χ (g.resultant f)`. -/
+/-- The character of the norm of {lean}`f` in $`R[X] / (g)`. For monic {lean}`g` this is
+{lean}`χ (g.resultant f)`. -/
 noncomputable def normWeight {R T : Type*} [CommRing R] [CommMonoidWithZero T]
     (χ : MulChar R T) (f g : R[X]) : T :=
   χ (Algebra.norm R (AdjoinRoot.mk g f))
@@ -76,7 +78,8 @@ theorem normWeight_eq_of_associated {R T : Type*} [CommRing R] [CommMonoidWithZe
     ← Algebra.norm_eq_of_algEquiv e (AdjoinRoot.mk g f), he]
 
 open Classical in
-/-- Monic moduli of equal degree give the same weight if they agree modulo the radical of `f`. -/
+/-- Monic moduli of equal degree give the same weight if they agree modulo the radical of {lean}`f`.
+-/
 theorem normWeight_eq_of_mk_radical_eq {F T : Type*} [Field F] [CommMonoidWithZero T]
     (χ : MulChar F T) (f : F[X]) {g h : F[X]} (hg : g.Monic) (hh : h.Monic)
     (hd : g.natDegree = h.natDegree)
@@ -113,25 +116,25 @@ theorem isMonicMultiplicative_normWeight {R T : Type*} [CommRing R] [CommMonoidW
   rw [normWeight_eq_resultant χ f (monic_X_sub_C c), natDegree_X_sub_C,
     resultant_X_sub_C_left _ _ _ le_rfl]
 
-/-- Raising the weight of the minimal polynomial of `x` to
-`Module.finrank F E / (minpoly F x).natDegree` gives the character of the norm of `f(x)`.
-For a finite extension the exponent is `[E : F⟮x⟯]`. For an infinite extension the finrank
-and the exponent are zero, and the norm from `E` is one. -/
+/-- Raising the weight of the minimal polynomial of {lean}`x` to
+{lean}`Module.finrank F E / (minpoly F x).natDegree` gives the character of the norm of $`f(x)`.
+For a finite extension the exponent is $`[E : F(x)]`. For an infinite extension the finrank
+and the exponent are zero, and the norm from {lean}`E` is one. -/
 theorem normWeight_minpoly_pow {F E T : Type*} [Field F] [Field E] [Algebra F E]
     [CommMonoidWithZero T] (χ : MulChar F T) (f : F[X]) (x : E) :
     χ.normWeight f (minpoly F x) ^ (Module.finrank F E / (minpoly F x).natDegree) =
       χ (Algebra.norm F (aeval x f)) := by
   rw [normWeight, ← map_pow, AdjoinRoot.norm_mk_minpoly_pow]
 
-/-- Summing the weight over a finite extension gives the character sum of the norms of `f(x)`. -/
+/-- Summing the weight over a finite extension gives the character sum of the norms of $`f(x)`. -/
 theorem extensionSum_normWeight {F T : Type*} [Field F] (E : Type*) [Field E] [Fintype E]
     [Algebra F E] [CommSemiring T] (χ : MulChar F T) (f : F[X]) :
     extensionSum E (χ.normWeight f) = ∑ x : E, χ (Algebra.norm F (aeval x f)) := by
   simp only [extensionSum_def, normWeight_minpoly_pow]
 
 open Classical in
-/-- The coefficient sums vanish from the degree of the radical on if `f` is not a scalar
-multiple of an `orderOf χ`-th power and the target commutative semiring admits right
+/-- The coefficient sums vanish from the degree of the radical on if {lean}`f` is not a scalar
+multiple of an {lean}`orderOf χ`-th power and the target commutative semiring admits right
 cancellation by nonzero factors. -/
 theorem coeff_lSeries_normWeight_eq_zero {F T : Type*} [Field F] [Finite F]
     [CommSemiring T] [IsRightCancelMulZero T] (χ : MulChar F T) {f : F[X]}
@@ -173,9 +176,9 @@ theorem coeff_lSeries_normWeight_eq_zero {F T : Type*} [Field F] [Finite F]
   rw [sum_monicOfCoeff_prod_adjoinRoot (fun i ↦ (hp i).2.1) hcop n w, hz, smul_zero, mul_zero]
 
 open Classical in
-/-- If `f` is not a scalar times an `orderOf χ`-th power, the L-series has degree less than the
-number of distinct roots of `f` in an algebraic closure of its finite base field, provided the
-target commutative semiring admits right cancellation by nonzero factors. -/
+/-- If {lean}`f` is not a scalar times an {lean}`orderOf χ`-th power, the L-series has degree less
+than the number of distinct roots of {lean}`f` in an algebraic closure of its finite base field,
+provided the target commutative semiring admits right cancellation by nonzero factors. -/
 theorem exists_degree_lt_coe_eq_lSeries_normWeight {F T : Type*} [Field F] [Finite F]
     [CommSemiring T] [IsRightCancelMulZero T]
     (χ : MulChar F T) {f : F[X]} (hn : ¬ ∃ a : F, ∃ q : F[X], f = C a * q ^ orderOf χ) :

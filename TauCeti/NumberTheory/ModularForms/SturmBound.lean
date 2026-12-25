@@ -10,47 +10,56 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 public import TauCeti.NumberTheory.ModularForms.Norm.Trace
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sturm bound for finite-index subgroups of `SL(2, ℤ)`
+# The Sturm bound for finite-index subgroups of $`\operatorname{SL}(2, \mathbb{Z})`
 
-For `𝒢 ≤ GL(2, ℝ)` of finite relative index in `𝒮ℒ` with discrete strict periods and
-`f : ModularForm 𝒢 k`, if the `q`-expansion of `f` at the cusp `∞` (with cusp width
-`𝒢.strictWidthInfty`) has order strictly greater than `k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12`, then
-`f = 0`.
+For $`\mathcal{G} \le \operatorname{GL}(2, \mathbb{R})` of finite relative index in $`\mathcal{SL}`
+with discrete strict periods and $`f` a {name}`ModularForm` of weight $`k` for $`\mathcal{G}`, if
+the $`q`-expansion of $`f` at the cusp $`\infty` (with cusp width
+{name}`Subgroup.strictWidthInfty` of $`\mathcal{G}`) has order strictly greater than
+$`k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12`, then $`f = 0`.
 
-The proof lifts the level-one bound `ModularForm.sturm_bound_levelOne` through the norm map:
-the norm of `f` vanishes exactly when `f` does, and the norm-order comparison
-`TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order`, derived from the
-decomposition `TauCeti.ModularForm.qExpansion_one_norm_order_eq`, carries sufficient
-vanishing of `f` at `∞` to the norm.
+The proof lifts the level-one bound {name}`ModularForm.sturm_bound_levelOne` through the norm map:
+the norm of $`f` vanishes exactly when $`f` does, and the norm-order comparison
+{name}`TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order`, derived from the
+decomposition {name}`TauCeti.ModularForm.qExpansion_one_norm_order_eq`, carries sufficient
+vanishing of $`f` at $`\infty` to the norm.
 
 ## Main declarations
 
-* `ModularForm.sturm_bound_finiteIndex`: the Sturm bound for finite relative index.
-* `ModularForm.sturm_bound_finiteIndex_SL2Z`: the classical form for finite-index
-  subgroups of `SL(2, ℤ)`.
-* `ModularForm.eq_of_sturm_bound`: forms agreeing up to the bound are equal.
-* `CuspForm.eq_of_sturm_bound`: cusp forms whose coefficients `aₙ` agree for `1 ≤ n` up to the
-  bound are equal, with no discreteness assumption on the strict periods;
-  `CuspForm.eq_of_sturm_bound_SL2Z` is the classical form for finite-index subgroups of
-  `SL(2, ℤ)`.
-* `CuspForm.sturmCoeffsₗ` records the coefficients `a₁, …, a_B` up to the Sturm bound `B`,
-  omitting the constant term. For finite relative index this linear map is injective
-  (`CuspForm.sturmCoeffsₗ_injective`).
-* `CuspForm.eq_zero_of_mul_index_lt_twelve`, `CuspForm.finrank_eq_zero_of_mul_index_lt_twelve`:
-  if `k · [SL(2, ℤ) : Γ] < 12`, the cusp forms of weight `k` for `Γ` vanish, so
-  `dim S_k(Γ) = 0`.
-* `ModularForm.sturmBound`, `ModularForm.sturmLength`, `ModularForm.sturmCoeffsₗ`: the Sturm
-  bound `max 0 ⌊k [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12⌋`, the number `sturmBound 𝒢 k + 1` of coefficients at `∞` up
-  to it (`ModularForm.sturmLength_eq_sturmBound_add_one`), and the `ℂ`-linear map recording them,
-  which is injective (`ModularForm.sturmCoeffsₗ_injective`). The bound is positive when there is a
-  nonzero cusp form (`ModularForm.sturmBound_pos`).
-* `TauCeti.finiteDimensional_modularForm_finiteIndex`: `ModularForm 𝒢 k` is
-  finite-dimensional over `ℂ`.
-* `TauCeti.sturmBound N k`: the Sturm bound `ModularForm.sturmBound` of `Γ₁(N)`, which is
-  `max 0 ⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋` (`TauCeti.sturmBound_def`) and one less than its
-  `ModularForm.sturmLength` (`TauCeti.sturmLength_Gamma1`).
+* {forward}`ModularForm.sturm_bound_finiteIndex`: the Sturm bound for finite relative index.
+* {forward}`ModularForm.sturm_bound_finiteIndex_SL2Z`: the classical form for finite-index
+  subgroups of $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`ModularForm.eq_of_sturm_bound`: forms agreeing up to the bound are equal.
+* {forward}`CuspForm.eq_of_sturm_bound`: cusp forms whose coefficients $`a_n` agree for $`1 \le n`
+  up to the bound are equal, with no discreteness assumption on the strict periods;
+  {forward}`CuspForm.eq_of_sturm_bound_SL2Z` is the classical form for finite-index subgroups of
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`CuspForm.sturmCoeffsₗ` records the coefficients $`a_1, \ldots, a_B` up to the Sturm
+  bound $`B`, omitting the constant term. For finite relative index this linear map is injective
+  ({forward}`CuspForm.sturmCoeffsₗ_injective`).
+* {forward}`CuspForm.eq_zero_of_mul_index_lt_twelve`,
+  {forward}`CuspForm.finrank_eq_zero_of_mul_index_lt_twelve`: if
+  $`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] < 12`, the cusp forms of weight $`k` for
+  $`\Gamma` vanish, so $`\dim S_k(\Gamma) = 0`.
+* {forward}`ModularForm.sturmBound`, {forward}`ModularForm.sturmLength`,
+  {forward}`ModularForm.sturmCoeffsₗ`: the Sturm bound
+  $`\max(0, \lfloor k [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12 \rfloor)`, the number
+  {forward_lean (ns := ModularForm)}`sturmBound 𝒢 k + 1` of coefficients at $`\infty` up to it
+  ({forward}`ModularForm.sturmLength_eq_sturmBound_add_one`), and the $`\mathbb{C}`-linear map
+  recording them, which is injective ({forward}`ModularForm.sturmCoeffsₗ_injective`). The bound is
+  positive when there is a nonzero cusp form ({forward}`ModularForm.sturmBound_pos`).
+* {forward}`TauCeti.finiteDimensional_modularForm_finiteIndex`: {forward_lean}`ModularForm 𝒢 k` is
+  finite-dimensional over $`\mathbb{C}`.
+* {forward_lean}`TauCeti.sturmBound N k`: the Sturm bound {forward}`ModularForm.sturmBound` of
+  $`\Gamma_1(N)`, which is
+  $`\max 0 \lfloor k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12\rfloor`
+  ({forward}`TauCeti.sturmBound_def`) and one less than its {forward}`ModularForm.sturmLength`
+  ({forward}`TauCeti.sturmLength_Gamma1`).
 
 ## References
 
@@ -68,9 +77,10 @@ namespace ModularForm
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex 𝒮ℒ] {k : ℤ} (f : ModularForm 𝒢 k)
 
-/-- **Sturm bound for subgroups of `GL(2, ℝ)` of finite relative index in `SL(2, ℤ)`** with
-discrete strict periods. A modular form of weight `k` whose `q`-expansion at the cusp `∞`
-has order strictly greater than `k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12` is identically zero. -/
+/-- *Sturm bound for subgroups of $`\operatorname{GL}(2, \mathbb{R})` of finite relative index in
+$`\operatorname{SL}(2, \mathbb{Z})`* with discrete strict periods. A modular form of weight
+{lean}`k` whose $`q`-expansion at the cusp $`\infty` has order strictly greater than
+$`k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12` is identically zero. -/
 theorem sturm_bound_finiteIndex [DiscreteTopology 𝒢.strictPeriods]
     (h : (↑((k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)).toNat / 12) : ℕ∞) <
       (qExpansion 𝒢.strictWidthInfty f).order) : f = 0 := by
@@ -78,7 +88,7 @@ theorem sturm_bound_finiteIndex [DiscreteTopology 𝒢.strictPeriods]
   exact sturm_bound_levelOne <|
     h.trans_le (TauCeti.ModularForm.qExpansion_order_le_qExpansion_norm_order f)
 
-/-- **Classical Sturm bound for finite-index subgroups of `SL(2, ℤ)`.** -/
+/-- *Classical Sturm bound for finite-index subgroups of $`\operatorname{SL}(2, \mathbb{Z})`.* -/
 theorem sturm_bound_finiteIndex_SL2Z {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
     {k : ℤ} (f : ModularForm (Γ.map (Matrix.SpecialLinearGroup.mapGL ℝ)) k)
     (h : (↑((k * Γ.index).toNat / 12) : ℕ∞) <
@@ -86,8 +96,9 @@ theorem sturm_bound_finiteIndex_SL2Z {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
     f = 0 := by
   exact sturm_bound_finiteIndex f ((Γ.card_quotient_mapGL_eq_index).symm ▸ h)
 
-/-- **Modular forms agreeing up to the Sturm bound are equal**: two weight-`k` forms whose
-`q`-expansions at `∞` agree in every coefficient up to `k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12` coincide. -/
+/-- *Modular forms agreeing up to the Sturm bound are equal*: two weight-{lean}`k` forms whose
+$`q`-expansions at $`\infty` agree in every coefficient up to
+$`k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12` coincide. -/
 theorem eq_of_sturm_bound [DiscreteTopology 𝒢.strictPeriods]
     (g : ModularForm 𝒢 k)
     (h : ∀ i ≤ (k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)).toNat / 12,
@@ -102,8 +113,9 @@ theorem eq_of_sturm_bound [DiscreteTopology 𝒢.strictPeriods]
   exact h i (Nat.lt_succ_iff.mp hi)
 
 variable (𝒢 k) in
-/-- The number of `q`-expansion coefficients at `∞` that determine a modular form of weight `k`
-on `𝒢`: one more than the Sturm bound `k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12`. -/
+/-- The number of $`q`-expansion coefficients at $`\infty` that determine a modular form of weight
+{lean}`k` on {lean}`𝒢`: one more than the Sturm bound
+$`k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12`. -/
 def sturmLength : ℕ :=
   (k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)).toNat / 12 + 1
 
@@ -121,9 +133,11 @@ theorem lt_sturmLength_iff {i : ℕ} :
   rw [sturmLength_def, Nat.lt_succ_iff]
 
 variable (𝒢 k) in
-/-- The **Sturm bound** `B = max 0 ⌊k [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12⌋` of `𝒢` in weight `k`, one less than
-`sturmLength 𝒢 k`. For `𝒢` of finite relative index in `𝒮ℒ`, cusp forms of weight `k` for `𝒢`
-whose `q`-expansions agree in `a₁, …, a_B` are equal (`CuspForm.eq_of_sturm_bound`). -/
+/-- The *Sturm bound*
+$`B = \max(0, \lfloor k [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12 \rfloor)` of {lean}`𝒢`
+in weight {lean}`k`, one less than {lean}`sturmLength 𝒢 k`. For {lean}`𝒢` of finite relative index
+in {lean}`𝒮ℒ`, cusp forms of weight {lean}`k` for {lean}`𝒢` whose $`q`-expansions agree in
+$`a_1, \ldots, a_B` are equal ({forward}`CuspForm.eq_of_sturm_bound`). -/
 def sturmBound : ℕ :=
   sturmLength 𝒢 k - 1
 
@@ -135,13 +149,14 @@ theorem sturmLength_eq_sturmBound_add_one : sturmLength 𝒢 k = sturmBound 𝒢
 
 omit [𝒢.IsFiniteRelIndex 𝒮ℒ] in
 variable (𝒢 k) in
-/-- The Sturm bound as `⌊k [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12⌋`, with `Int.toNat` sending a negative numerator
-to `0`. -/
+/-- The Sturm bound as $`\lfloor k [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12 \rfloor`,
+with {name}`Int.toNat` sending a negative numerator to $`0`. -/
 theorem sturmBound_def : sturmBound 𝒢 k = (k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)).toNat / 12 := by
   rw [sturmBound, sturmLength_def, Nat.add_sub_cancel]
 
-/-- **Modular forms agreeing below `sturmLength` are equal**: `ModularForm.eq_of_sturm_bound`
-with the bound phrased through `ModularForm.sturmLength`. -/
+/-- *Modular forms agreeing below {name}`sturmLength` are equal*:
+{name}`ModularForm.eq_of_sturm_bound` with the bound phrased through
+{name}`ModularForm.sturmLength`. -/
 theorem eq_of_coeff_eq_of_lt_sturmLength [DiscreteTopology 𝒢.strictPeriods]
     (g : ModularForm 𝒢 k)
     (h : ∀ i < sturmLength 𝒢 k,
@@ -152,8 +167,9 @@ theorem eq_of_coeff_eq_of_lt_sturmLength [DiscreteTopology 𝒢.strictPeriods]
 variable [𝒢.HasDetOne] [DiscreteTopology 𝒢.strictPeriods]
 
 variable (k) in
-/-- The first `sturmLength 𝒢 k` coefficients at `∞` of a modular form, as a `ℂ`-linear map. By
-the Sturm bound it is injective (`ModularForm.sturmCoeffsₗ_injective`). -/
+/-- The first {lean}`sturmLength 𝒢 k` coefficients at $`\infty` of a modular form, as a
+$`\mathbb{C}`-linear map. By the Sturm bound it is injective
+({forward}`ModularForm.sturmCoeffsₗ_injective`). -/
 def sturmCoeffsₗ : ModularForm 𝒢 k →ₗ[ℂ] Fin (sturmLength 𝒢 k) → ℂ :=
   LinearMap.pi fun i ↦ (PowerSeries.coeff (i : ℕ)).comp
     (TauCeti.ModularForm.qExpansionLinearMap TauCeti.Subgroup.strictWidthInfty_pos_of_finiteRelIndex
@@ -164,7 +180,7 @@ theorem sturmCoeffsₗ_apply (i : Fin (sturmLength 𝒢 k)) :
     sturmCoeffsₗ k f i = (qExpansion 𝒢.strictWidthInfty f).coeff i := by
   simp [sturmCoeffsₗ]
 
-/-- **A modular form is determined by its coefficients up to the Sturm bound.** -/
+/-- *A modular form is determined by its coefficients up to the Sturm bound.* -/
 theorem sturmCoeffsₗ_injective :
     Function.Injective (sturmCoeffsₗ (𝒢 := 𝒢) k) := fun f g h ↦
   eq_of_coeff_eq_of_lt_sturmLength f g fun i hi ↦ by
@@ -174,14 +190,15 @@ end ModularForm
 
 namespace CuspForm
 
-/-- **Cusp forms agreeing up to the Sturm bound are equal**: for `𝒢` of finite relative index in
-`𝒮ℒ`, two weight-`k` cusp forms for `𝒢` whose `q`-expansions at `∞`, of width the strict width
-`𝒢.strictWidthInfty`, agree in every coefficient `aₙ` with `1 ≤ n ≤ k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] / 12`
-coincide. The strict periods of `𝒢` need not be discrete. If they are, this is
-`ModularForm.eq_of_sturm_bound`, since the constant coefficients of cusp forms vanish; if not,
-every cusp form for `𝒢` is constant
-(`ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods`), hence zero
-(`CuspFormClass.coe_eq_zero_of_coe_eq_const`). -/
+/-- *Cusp forms agreeing up to the Sturm bound are equal*: for {lean}`𝒢` of finite relative index in
+{lean}`𝒮ℒ`, two weight-{lean}`k` cusp forms for {lean}`𝒢` whose $`q`-expansions at $`\infty`, of
+width the strict width {lean}`𝒢.strictWidthInfty`, agree in every coefficient $`a_n` with
+$`1 \le n \le k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] / 12` coincide. The strict
+periods of {lean}`𝒢` need not be discrete. If they are, this is
+{name}`ModularForm.eq_of_sturm_bound`, since the constant coefficients of cusp forms vanish; if not,
+every cusp form for {lean}`𝒢` is constant
+({name}`ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods`), hence zero
+({name}`CuspFormClass.coe_eq_zero_of_coe_eq_const`). -/
 theorem eq_of_sturm_bound {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex 𝒮ℒ] {k : ℤ}
     {f g : CuspForm 𝒢 k}
     (h : ∀ i, 0 < i → i ≤ (k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)).toNat / 12 →
@@ -211,14 +228,15 @@ section
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.HasDetOne] {k : ℤ}
 
-/-- The Fourier coefficients `a₁, …, a_B` of a cusp form at `∞`, where
-`B = ModularForm.sturmBound 𝒢 k`. At width zero the expansion is constant, so this map is zero. -/
+/-- The Fourier coefficients $`a_1, \ldots, a_B` of a cusp form at $`\infty`, where
+{forward_lean}`B = ModularForm.sturmBound 𝒢 k`. At width zero the expansion is constant, so this map
+is zero. -/
 def sturmCoeffsₗ (k : ℤ) : CuspForm 𝒢 k →ₗ[ℂ] Fin (ModularForm.sturmBound 𝒢 k) → ℂ :=
   if hh : 0 < 𝒢.strictWidthInfty then
     LinearMap.pi fun i ↦ qExpansionCoeffₗ hh 𝒢.strictWidthInfty_mem_strictPeriods k (i.val + 1)
   else 0
 
-/-- Entry `i` records the coefficient of `q ^ (i + 1)`, skipping the constant term. -/
+/-- Entry {lean}`i` records the coefficient of $`q^{i + 1}`, skipping the constant term. -/
 @[simp]
 theorem sturmCoeffsₗ_apply (f : CuspForm 𝒢 k) (i : Fin (ModularForm.sturmBound 𝒢 k)) :
     sturmCoeffsₗ k f i = (qExpansion 𝒢.strictWidthInfty f).coeff (i.val + 1) := by
@@ -228,7 +246,7 @@ theorem sturmCoeffsₗ_apply (f : CuspForm 𝒢 k) (i : Fin (ModularForm.sturmBo
     simp [sturmCoeffsₗ, hh]
 
 /-- A cusp form for a subgroup of finite relative index is determined by its coefficients
-`a₁, …, a_B` up to the Sturm bound, even when the strict periods are not discrete. -/
+$`a_1, \ldots, a_B` up to the Sturm bound, even when the strict periods are not discrete. -/
 theorem sturmCoeffsₗ_injective [𝒢.IsFiniteRelIndex 𝒮ℒ] :
     Function.Injective (sturmCoeffsₗ (𝒢 := 𝒢) k) := by
   intro f g h
@@ -241,10 +259,11 @@ theorem sturmCoeffsₗ_injective [𝒢.IsFiniteRelIndex 𝒮ℒ] :
 end
 
 open Matrix.SpecialLinearGroup in
-/-- **Cusp forms agreeing up to the Sturm bound are equal**, for a finite-index subgroup `Γ` of
-`SL(2, ℤ)`: two weight-`k` cusp forms for `Γ` whose `q`-expansions at `∞`, of width the strict
-width `(Γ.map (mapGL ℝ)).strictWidthInfty`, agree in every coefficient `aₙ` with
-`1 ≤ n ≤ k · [SL(2, ℤ) : Γ] / 12` coincide. -/
+/-- *Cusp forms agreeing up to the Sturm bound are equal*, for a finite-index subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})`: two weight-{lean}`k` cusp forms for {lean}`Γ` whose
+$`q`-expansions at $`\infty`, of width the strict width {lean}`(Γ.map (mapGL ℝ)).strictWidthInfty`,
+agree in every coefficient $`a_n` with
+$`1 \le n \le k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 12` coincide. -/
 theorem eq_of_sturm_bound_SL2Z {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
     {f g : CuspForm (Γ.map (mapGL ℝ)) k}
     (h : ∀ i, 0 < i → i ≤ (k * Γ.index).toNat / 12 →
@@ -253,25 +272,28 @@ theorem eq_of_sturm_bound_SL2Z {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : 
     f = g :=
   eq_of_sturm_bound ((Γ.card_quotient_mapGL_eq_index).symm ▸ h)
 
-/-- **Cusp forms of small weight times index vanish.** If `k · [𝒮ℒ : 𝒢 ⊓ 𝒮ℒ] < 12`, the Sturm
-bound is `0`, so `CuspForm.eq_of_sturm_bound` compares no coefficients with the zero form: every
-cusp form of weight `k` for `𝒢` is zero. At `𝒢 = 𝒮ℒ` this recovers the vanishing of cusp forms of
-level one and weight `k < 12`. -/
+/-- *Cusp forms of small weight times index vanish.* If
+$`k \cdot [\mathcal{SL} : \mathcal{G} \sqcap \mathcal{SL}] < 12`, the Sturm bound is $`0`, so
+{name}`CuspForm.eq_of_sturm_bound` compares no coefficients with the zero form: every cusp form of
+weight {lean}`k` for {lean}`𝒢` is zero. At {lean}`𝒢 = 𝒮ℒ` this recovers the vanishing of cusp forms
+of level one and weight $`k < 12`. -/
 theorem eq_zero_of_mul_card_quotient_lt_twelve {𝒢 : Subgroup (GL (Fin 2) ℝ)}
     [𝒢.IsFiniteRelIndex 𝒮ℒ] {k : ℤ} (h : k * Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) < 12)
     (f : CuspForm 𝒢 k) : f = 0 :=
   eq_of_sturm_bound fun _ hi hiB ↦ absurd hiB (by omega)
 
-/-- **Cusp forms of small weight times index vanish**, for a finite-index subgroup `Γ` of
-`SL(2, ℤ)`: if `k · [SL(2, ℤ) : Γ] < 12`, every cusp form of weight `k` for `Γ` is zero. -/
+/-- *Cusp forms of small weight times index vanish*, for a finite-index subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})`: if $`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] < 12`,
+every cusp form of weight {lean}`k` for {lean}`Γ` is zero. -/
 theorem eq_zero_of_mul_index_lt_twelve {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
     (h : k * Γ.index < 12) (f : CuspForm (Γ.map (Matrix.SpecialLinearGroup.mapGL ℝ)) k) :
     f = 0 :=
   eq_of_sturm_bound_SL2Z fun _ hi hiB ↦ absurd hiB (by omega)
 
-/-- **`dim S_k(Γ) = 0` for small weight times index**, for a finite-index subgroup `Γ` of
-`SL(2, ℤ)`: if `k · [SL(2, ℤ) : Γ] < 12`, every cusp form of weight `k` for `Γ` is zero
-(`CuspForm.eq_zero_of_mul_index_lt_twelve`). -/
+/-- *$`\dim S_k(\Gamma) = 0` for small weight times index*, for a finite-index subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})`: if $`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] < 12`,
+every cusp form of weight {lean}`k` for {lean}`Γ` is zero
+({name}`CuspForm.eq_zero_of_mul_index_lt_twelve`). -/
 theorem finrank_eq_zero_of_mul_index_lt_twelve {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] {k : ℤ}
     (h : k * Γ.index < 12) :
     Module.finrank ℂ (CuspForm (Γ.map (Matrix.SpecialLinearGroup.mapGL ℝ)) k) = 0 :=
@@ -284,8 +306,9 @@ end CuspForm
 
 namespace ModularForm
 
-/-- **The Sturm bound is positive when there is a nonzero cusp form**: if it is `0`, every cusp
-form of weight `k` for `𝒢` vanishes (`CuspForm.eq_zero_of_mul_card_quotient_lt_twelve`). -/
+/-- *The Sturm bound is positive when there is a nonzero cusp form*: if it is $`0`, every cusp form
+of weight {lean}`k` for {lean}`𝒢` vanishes
+({name}`CuspForm.eq_zero_of_mul_card_quotient_lt_twelve`). -/
 theorem sturmBound_pos {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsFiniteRelIndex 𝒮ℒ] {k : ℤ}
     {f : CuspForm 𝒢 k} (hf : f ≠ 0) : 0 < sturmBound 𝒢 k := by
   by_contra hB
@@ -296,45 +319,49 @@ end ModularForm
 
 namespace TauCeti
 
-/-- **Finite-dimensionality of modular forms.** As a corollary of the Sturm bound, the space
-`ModularForm 𝒢 k` is finite-dimensional over `ℂ` for any subgroup `𝒢 ≤ GL(2, ℝ)` of finite
-relative index in `𝒮ℒ` with determinant-one elements and discrete strict periods. -/
+/-- *Finite-dimensionality of modular forms.* As a corollary of the Sturm bound, the space
+{lean}`ModularForm 𝒢 k` is finite-dimensional over $`\mathbb{C}` for any subgroup
+$`\mathcal{G} \le \operatorname{GL}(2, \mathbb{R})` of finite relative index in {lean}`𝒮ℒ` with
+determinant-one elements and discrete strict periods. -/
 instance finiteDimensional_modularForm_finiteIndex
     {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.HasDetOne] [𝒢.IsFiniteRelIndex 𝒮ℒ]
     [DiscreteTopology 𝒢.strictPeriods] {k : ℤ} :
     Module.Finite ℂ (ModularForm 𝒢 k) :=
   Module.Finite.of_injective (ModularForm.sturmCoeffsₗ k) ModularForm.sturmCoeffsₗ_injective
 
-/-- **Finite-dimensionality of cusp forms.** A cusp form is a modular form, injectively, so this
-is `TauCeti.finiteDimensional_modularForm_finiteIndex` transported along
-`CuspForm.toModularFormₗ`, under exactly the same hypotheses.
+/-- *Finite-dimensionality of cusp forms.* A cusp form is a modular form, injectively, so this
+is {name}`TauCeti.finiteDimensional_modularForm_finiteIndex` transported along
+{name}`CuspForm.toModularFormₗ`, under exactly the same hypotheses.
 
-It is stated here rather than at its use sites because cusp-form finite-dimensionality is a
-standing hypothesis of the old/new theory, not a fact local to any one argument: before this,
-the two proofs in `TauCeti/NumberTheory/ModularForms/Petersson/Orthogonal.lean` that need it
-each built it inline. -/
+It is stated here rather than at its use sites because cusp-form finite-dimensionality is a standing
+hypothesis of the old/new theory, not a fact local to any one argument: before this, the two proofs
+in {module -checked}`TauCeti.NumberTheory.ModularForms.Petersson.Orthogonal` that need it each built
+it inline. -/
 instance finiteDimensional_cuspForm_finiteIndex
     {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.HasDetOne] [𝒢.IsFiniteRelIndex 𝒮ℒ]
     [DiscreteTopology 𝒢.strictPeriods] {k : ℤ} :
     Module.Finite ℂ (CuspForm 𝒢 k) :=
   Module.Finite.of_injective CuspForm.toModularFormₗ CuspForm.toModularFormₗ_injective
 
-/-- The **Sturm bound** of `Γ₁(N)` in weight `k`: `ModularForm.sturmBound` of `Γ₁(N)`, one less
-than its `ModularForm.sturmLength`. It is `B = max 0 ⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋`
-(`sturmBound_def`), so `B = 0` for `k < 0`. For `N ≠ 0`, cusp forms for `Γ₁(N)` of weight `k`
-whose `q`-expansions agree in `a₁, …, a_B` are equal (`CuspForm.eq_of_sturm_bound_SL2Z`). -/
+/-- The *Sturm bound* of $`\Gamma_1(N)` in weight {lean}`k`: {name}`ModularForm.sturmBound` of
+$`\Gamma_1(N)`, one less than its {name}`ModularForm.sturmLength`. It is
+$`B = \max 0 \lfloor k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12\rfloor`
+({forward}`sturmBound_def`), so $`B = 0` for $`k < 0`. For $`N \ne 0`, cusp forms for $`\Gamma_1(N)`
+of weight {lean}`k` whose $`q`-expansions agree in $`a_1, \ldots, a_B` are equal
+({name}`CuspForm.eq_of_sturm_bound_SL2Z`). -/
 abbrev sturmBound (N : ℕ) (k : ℤ) : ℕ :=
   ModularForm.sturmBound ((CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k
 
-/-- The Sturm bound of `Γ₁(N)` as `⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋`, with `Int.toNat` sending a
-negative numerator to `0`. -/
+/-- The Sturm bound of $`\Gamma_1(N)` as
+$`\lfloor k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12\rfloor`, with {name}`Int.toNat`
+sending a negative numerator to $`0`. -/
 theorem sturmBound_def (N : ℕ) (k : ℤ) :
     sturmBound N k = (k * (CongruenceSubgroup.Gamma1 N).index).toNat / 12 := by
   rw [sturmBound, ModularForm.sturmBound_def, Subgroup.card_quotient_mapGL_eq_index]
 
-/-- `ModularForm.sturmLength` of `Γ₁(N)` is one more than the Sturm bound `B = sturmBound N k`.
-For `N ≠ 0` it is the number of coefficients `a₀, …, a_B` that determine a modular form for
-`Γ₁(N)`. -/
+/-- {name}`ModularForm.sturmLength` of $`\Gamma_1(N)` is one more than the Sturm bound
+{forward_lean}`B = sturmBound N k`. For $`N \ne 0` it is the number of coefficients
+$`a_0, \ldots, a_B` that determine a modular form for $`\Gamma_1(N)`. -/
 theorem sturmLength_Gamma1 (N : ℕ) (k : ℤ) :
     ModularForm.sturmLength
       ((CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k =

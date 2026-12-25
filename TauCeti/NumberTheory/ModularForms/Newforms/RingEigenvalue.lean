@@ -10,65 +10,78 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recurrence
 public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenvalue system of a good Hecke eigenform
 
-The eigenvalues of a good Hecke eigenform `f` (`EigenformAwayFromLevel`) inherit the
-multiplication table of the `Γ₀(N)` Hecke ring: they are multiplicative on coprime indices, and
-along the powers of a good prime `p` they satisfy the Diamond–Shurman recurrence
-`λ_{p^{r+2}} = λ_p λ_{p^{r+1}} − χ(p) p^{k−1} λ_{p^r}`, because the scalar coset `T(p, p)` acts on
-the character space by `χ(p) p^{k−2}`. Nothing here touches Fourier coefficients: the three
-identities `eigenvalue_one`, `eigenvalue_mul` and `eigenvalue_prime_pow_add_two` are images of
-relations in the ring under `heckeRingHomCuspCharSpace`, evaluated on the (nonzero) form; the
-remaining statements are consequences (a congruence in the index, the prime-square instance, and
-the cancellation argument below).
+The eigenvalues of a good Hecke eigenform $`f`
+({forward_lean (ns := HeckeRing.GL2.EigenformAwayFromLevel)}`EigenformAwayFromLevel`) inherit the
+multiplication table of the $`\Gamma_0(N)` Hecke ring: they are multiplicative on coprime indices,
+and along the powers of a good prime $`p` they satisfy the Diamond–Shurman recurrence
+$`\lambda_{p^{r+2}} = \lambda_p \lambda_{p^{r+1}} - \chi(p) p^{k-1} \lambda_{p^r}`, because the
+scalar coset $`T(p, p)` acts on the character space by $`\chi(p) p^{k-2}`. Nothing here touches
+Fourier coefficients: the three identities
+{forward (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_one)}`eigenvalue_one`,
+{forward (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_mul)}`eigenvalue_mul` and
+{forward (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_pow_add_two)}`eigenvalue_prime_pow_add_two`
+are images of relations in the ring under
+{forward_lean (ns := HeckeRing.GL2.EigenformAwayFromLevel)}`heckeRingHomCuspCharSpace`, evaluated on
+the (nonzero) form; the remaining statements are consequences (a congruence in the index, the
+prime-square instance, and the cancellation argument below).
 
 These identities are what the strong-multiplicity-one argument consumes: they let the eigenvalues
 at composite good indices be read off the eigenvalues at good primes and the character.
 
 ## Main results
 
-* `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_one`: `λ₁ = 1`.
-* `HeckeRing.GL2.EigenformAwayFromLevel.heckeTCuspNat_eq_eigenvalue_smul`: at a good prime the
-  classical operator `Tₚ` on `S_k(Γ₁(N))` acts on the form by `λₚ`, and
-  `HeckeRing.GL2.EigenformAwayFromLevel.heckeTCuspNat_levelRaise_eq_eigenvalue_smul`: so does
-  `Tₚ` at a level `N` with `d * M ∣ N` on the level-raise `V_d f`.
-* `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_mul`: `λ_{mn} = λ_m λ_n` for coprime good
-  indices.
-* `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_pow_add_two`: the recurrence along the
-  powers of a good prime, and its first instance
-  `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_sq`.
-* `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_of_comp_unitsMap_eq_of_forall_prime`: if
-  `g` of level `M ∣ N` has nebentypus inducing that of `f` modulo `N` and agrees with `f` at every
-  prime `p ∤ N`, then `g` and `f` agree at every index coprime to `N`.
-* `HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_forall_prime_and_sq_eigenvalue_eq`: **the
-  nebentypus is determined by the eigenvalues at the good primes and their squares**, with
-  `HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_forall_eigenvalue_eq` the convenience form
-  assuming agreement at every good index. The prime case is
-  `HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_eigenvalue_eq_prime_and_sq`, read off
-  `eigenvalue_prime_sq`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_one`: $`\lambda_1 = 1`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.heckeTCuspNat_eq_eigenvalue_smul`: at a good prime
+  the classical operator $`T_p` on $`S_k(\Gamma_1(N))` acts on the form by $`\lambda_p`, and
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.heckeTCuspNat_levelRaise_eq_eigenvalue_smul`: so
+  does $`T_p` at a level $`N` with $`d \cdot M \mid N` on the level-raise $`V_d f`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_mul`:
+  $`\lambda_{mn} = \lambda_m \lambda_n` for coprime good indices.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_pow_add_two`: the recurrence along
+  the powers of a good prime, and its first instance
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_sq`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_of_comp_unitsMap_eq_of_forall_prime`:
+  if $`g` of level $`M \mid N` has nebentypus inducing that of $`f` modulo $`N` and agrees with $`f`
+  at every prime $`p \nmid N`, then $`g` and $`f` agree at every index coprime to $`N`.
+* {forward}`HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_forall_prime_and_sq_eigenvalue_eq`: *the
+  nebentypus is determined by the eigenvalues at the good primes and their squares*, with
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_forall_eigenvalue_eq` the convenience
+  form assuming agreement at every good index. The prime case is
+  {forward}`HeckeRing.GL2.EigenformAwayFromLevel.chi_eq_of_eigenvalue_eq_prime_and_sq`, read off
+  {forward (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_prime_sq)}`eigenvalue_prime_sq`.
 
-The statements build the coprimality proofs guarding `eigenvalue` from their hypotheses
-(`Nat.coprime_mul_iff_left`, `Nat.Coprime.pow_left`, cast along the coercion lemmas of `ℕ+`); by
-proof irrelevance they rewrite whichever proof a consumer holds, and `eigenvalue_congr` moves
+The statements build the coprimality proofs guarding
+{name (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue)}`eigenvalue` from their hypotheses
+({name}`Nat.coprime_mul_iff_left`, {name}`Nat.Coprime.pow_left`, cast along the coercion lemmas of
+$`\mathbb{N}+`); by proof irrelevance they rewrite whichever proof a consumer holds, and
+{forward (full := HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_congr)}`eigenvalue_congr` moves
 between spellings of an index.
 
 ## Provenance
 
-The multiplicativity and the prime-square identity appear as
-`Eigenform.coeff_eq_coeff_one_mul_eigenvalue` and `eigenvalue_at_prime_sq_of_coeff_one_ne_zero`
-in the AINTLIB `LeanModularForms` project
-(`LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean`, Chris Birkbeck, commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), derived there from
-the Fourier coefficients of a normalised eigenform. Here both are read off the Hecke ring
-instead, so no normalisation and no coefficient formula is needed.
+The multiplicativity and the prime-square identity appear as the source's coefficient lemma for
+eigenforms (multiplicativity of coefficients against the first coefficient) and the source's
+prime-square eigenvalue lemma (assuming a nonzero first coefficient) in the AINTLIB LeanModularForms
+project ([LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean][ConstantMultiple], Chris
+Birkbeck, commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), derived there from
+the Fourier coefficients of a normalised eigenform. Here both are read off the Hecke ring instead,
+so no normalisation and no coefficient formula is needed.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.8.
-* [T. Miyake, *Modular forms*][miyake1989], §4.6.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6.
+
+[ConstantMultiple]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -98,15 +111,16 @@ theorem eigenvalue_congr {m n : ℕ+} (hmn : m = n) {hm : Nat.Coprime m N} {hn :
   subst hmn
   rfl
 
-/-- The eigenvalue at `1` is `1`: the ring element at index `1` is the identity. -/
+/-- The eigenvalue at $`1` is $`1`: the ring element at index $`1` is the identity. -/
 @[simp]
 theorem eigenvalue_one : f.eigenvalue 1 (Nat.coprime_one_left N) = 1 := by
   refine f.eq_of_smul_eq ?_
   rw [← f.isEigen 1 (Nat.coprime_one_left N), PNat.one_coe, heckeTCompositeGamma0_one, map_one,
     one_apply_eq_self, one_smul]
 
-/-- **At a good prime the classical `Tₚ` acts by the eigenvalue**: the ring generator at `p` acts
-on the character space as `heckeTCuspNat k p`, so `Tₚ f = λₚ f` on `S_k(Γ₁(N))`. -/
+/-- *At a good prime the classical $`T_p` acts by the eigenvalue*: the ring generator at {lean}`p`
+acts on the character space as $`\operatorname{heckeTCuspNat}(k, p)`, so $`T_p f = \lambda_p f` on
+$`S_k(\Gamma_1(N))`. -/
 theorem heckeTCuspNat_eq_eigenvalue_smul {p : ℕ} (hp : p.Prime) (hpN : Nat.Coprime p N) :
     heckeTCuspNat k p (_hn := ⟨hp.ne_zero⟩) f.toCuspForm =
       f.eigenvalue ⟨p, hp.pos⟩ hpN • f.toCuspForm :=
@@ -114,9 +128,10 @@ theorem heckeTCuspNat_eq_eigenvalue_smul {p : ℕ} (hp : p.Prime) (hpN : Nat.Cop
   heckeTCuspNat_eq_smul_of_heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_smul
     (F := ⟨f.toCuspForm, f.mem_charSpace⟩) hp (f.isEigen ⟨p, hp.pos⟩ hpN)
 
-/-- **`V_d` of a good eigenform is a good eigenvector with the same eigenvalues**: for
-`d * M ∣ N` and a prime `p ∤ N`, `Tₚ (V_d g) = λₚ(g) • V_d g` at level `N`, since `Tₚ` commutes
-with the level-raising operator `V_d` (`heckeTCuspNat_levelRaise`). -/
+/-- *$`V_d` of a good eigenform is a good eigenvector with the same eigenvalues*: for
+$`d \cdot M \mid N` and a prime $`p \nmid N`, $`T_p(V_d g) = \lambda_p(g) \cdot V_d g` at level
+{lean}`N`, since $`T_p` commutes with the level-raising operator $`V_d`
+({name}`heckeTCuspNat_levelRaise`). -/
 theorem heckeTCuspNat_levelRaise_eq_eigenvalue_smul {M d : ℕ} [NeZero M] [NeZero d]
     (g : EigenformAwayFromLevel M k) (h : d * M ∣ N) {p : ℕ} (hp : p.Prime)
     (hpN : Nat.Coprime p N) :
@@ -131,8 +146,8 @@ theorem heckeTCuspNat_levelRaise_eq_eigenvalue_smul {M d : ℕ} [NeZero M] [NeZe
     g.heckeTCuspNat_eq_eigenvalue_smul hp (hpN.coprime_dvd_right (dvd_of_mul_left_dvd h)),
     CuspForm.levelRaise_smul]
 
-/-- **Multiplicativity on coprime good indices**: `λ_{mn} = λ_m λ_n`, the image of the coprime
-multiplication rule `heckeTCompositeGamma0_mul_of_coprime` of the Hecke ring. -/
+/-- *Multiplicativity on coprime good indices*: $`\lambda_{mn} = \lambda_m \lambda_n`, the image of
+the coprime multiplication rule {name}`heckeTCompositeGamma0_mul_of_coprime` of the Hecke ring. -/
 theorem eigenvalue_mul {m n : ℕ+} (hmn : Nat.Coprime m n) (hm : Nat.Coprime m N)
     (hn : Nat.Coprime n N) :
     f.eigenvalue (m * n) (PNat.mul_coe m n ▸ Nat.coprime_mul_iff_left.mpr ⟨hm, hn⟩) =
@@ -142,7 +157,9 @@ theorem eigenvalue_mul {m n : ℕ+} (hmn : Nat.Coprime m n) (hm : Nat.Coprime m 
     PNat.mul_coe, heckeTCompositeGamma0_mul_of_coprime N hmn, map_mul, mul_apply_eq_comp,
     f.isEigen n hn, map_smul, f.isEigen m hm, smul_smul, mul_comm]
 
-/-- The recurrence block `heckeTGeneratorRecGamma0 N p v` acts by `λ_{p^v}` at a good prime. -/
+/-- The recurrence block {lean}`heckeTGeneratorRecGamma0 N p v` acts by $`\lambda_{p^v}` at a good
+prime.
+-/
 private theorem heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0 {p : ℕ+}
     (hp : (p : ℕ).Prime) {v : ℕ} (hv : Nat.Coprime ((p ^ v : ℕ+) : ℕ) N) :
     heckeRingHomCuspCharSpace k f.χ (heckeTGeneratorRecGamma0 N p v)
@@ -151,10 +168,11 @@ private theorem heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0 {p : ℕ+}
   have h := f.isEigen (p ^ v) hv
   rwa [PNat.pow_coe, heckeTCompositeGamma0_prime_pow N hp] at h
 
-/-- **The recurrence along the powers of a good prime**:
-`λ_{p^{r+2}} = λ_p λ_{p^{r+1}} − χ(p) p^{k−1} λ_{p^r}`. This is the image of the defining
-recurrence of the ring on the character space
-(`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply`), evaluated on the form. -/
+/-- *The recurrence along the powers of a good prime*:
+$`\lambda_{p^{r+2}} = \lambda_p \lambda_{p^{r+1}} - \chi(p) p^{k-1} \lambda_{p^r}`. This is the
+image of the defining recurrence of the ring on the character space
+({name}`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply`), evaluated on the form.
+-/
 theorem eigenvalue_prime_pow_add_two {p : ℕ+} (hp : (p : ℕ).Prime) (hpN : Nat.Coprime p N)
     (r : ℕ) :
     f.eigenvalue (p ^ (r + 2)) (PNat.pow_coe p (r + 2) ▸ hpN.pow_left (r + 2)) =
@@ -179,7 +197,8 @@ theorem eigenvalue_prime_pow_add_two {p : ℕ+} (hp : (p : ℕ).Prime) (hpN : Na
   rw [f.eq_of_smul_eq h]
   ring
 
-/-- **The prime-square identity**: `λ_{p²} = λ_p² − χ(p) p^{k−1}` at a good prime. -/
+/-- *The prime-square identity*: $`\lambda_{p^2} = \lambda_p^2 - \chi(p) p^{k-1}` at a good prime.
+-/
 theorem eigenvalue_prime_sq {p : ℕ+} (hp : (p : ℕ).Prime) (hpN : Nat.Coprime p N) :
     f.eigenvalue (p ^ 2) (PNat.pow_coe p 2 ▸ hpN.pow_left 2) =
       f.eigenvalue p hpN ^ 2 - (f.χ (ZMod.unitOfCoprime p hpN) : ℂ) * (p : ℂ) ^ (k - 1) := by
@@ -190,9 +209,10 @@ theorem eigenvalue_prime_sq {p : ℕ+} (hp : (p : ℕ).Prime) (hpN : Nat.Coprime
     f.eigenvalue_congr (by rw [zero_add, pow_one])
   rw [f.eigenvalue_prime_pow_add_two hp hpN 0, e₀, e₁, mul_one, sq]
 
-/-- **Good-prime eigenvalues and compatible nebentypus determine all good eigenvalues.** If `g` of
-level `M ∣ N` has nebentypus inducing that of `f` modulo `N` and agrees with `f` at every prime
-`p ∤ N`, then `g` and `f` have the same eigenvalue at every positive index coprime to `N`. -/
+/-- *Good-prime eigenvalues and compatible nebentypus determine all good eigenvalues.* If {lean}`g`
+of level $`M \mid N` has nebentypus inducing that of {lean}`f` modulo {lean}`N` and agrees with
+{lean}`f` at every prime $`p \nmid N`, then {lean}`g` and {lean}`f` have the same eigenvalue at
+every positive index coprime to {lean}`N`. -/
 theorem eigenvalue_eq_of_comp_unitsMap_eq_of_forall_prime {M : ℕ} [NeZero M]
     (g : EigenformAwayFromLevel M k) (f : EigenformAwayFromLevel N k) (hM : M ∣ N)
     (hχ : g.χ.comp (ZMod.unitsMap hM) = f.χ)
@@ -255,12 +275,13 @@ theorem eigenvalue_eq_of_comp_unitsMap_eq_of_forall_prime {M : ℕ} [NeZero M]
 
 /-! ### The nebentypus is determined by the good eigenvalues -/
 
-/-- **At a good prime, the character value is a function of the eigenvalues at `p` and `p²`**:
-`eigenvalue_prime_sq` reads `λ_{p²} = λ_p² − χ(p) p^{k−1}`, so two eigenforms agreeing at those
-two indices have the same `χ(p)`.
+/-- *At a good prime, the character value is a function of the eigenvalues at {lean}`p` and $`p^2`*:
+{name}`eigenvalue_prime_sq` reads $`\lambda_{p^2} = \lambda_p^2 - \chi(p) p^{k-1}`, so two
+eigenforms agreeing at those two indices have the same $`\chi(p)`.
 
-The coprimality arguments of `eigenvalue` are the canonical proofs built from `hpN`; by proof
-irrelevance a consumer holding some other proof of the same statement can pass it unchanged. -/
+The coprimality arguments of {name}`eigenvalue` are the canonical proofs built from {lean}`hpN`; by
+proof irrelevance a consumer holding some other proof of the same statement can pass it unchanged.
+-/
 theorem chi_eq_of_eigenvalue_eq_prime_and_sq {f f' : EigenformAwayFromLevel N k} {p : ℕ}
     (hp : p.Prime) (hpN : Nat.Coprime p N)
     (h₁ : f.eigenvalue ⟨p, hp.pos⟩ hpN = f'.eigenvalue ⟨p, hp.pos⟩ hpN)
@@ -275,16 +296,16 @@ theorem chi_eq_of_eigenvalue_eq_prime_and_sq {f f' : EigenformAwayFromLevel N k}
   rw [h₁] at key
   exact Units.ext (mul_right_cancel₀ hpow (sub_right_injective key))
 
-/-- **The nebentypus character is determined by the eigenvalues at the good primes and their
-squares.**
+/-- *The nebentypus character is determined by the eigenvalues at the good primes and their
+squares.*
 
-`chi_eq_of_eigenvalue_eq_prime_and_sq` gives the value at each good prime; it spreads to every unit
-because every unit of `ZMod N` is `ZMod.unitOfCoprime m` for some `m` coprime to `N`
-(`ZMod.exists_unitOfCoprime_eq`), and both sides are multiplicative in `m`
-(`ZMod.unitOfCoprime_mul`).
+{name}`chi_eq_of_eigenvalue_eq_prime_and_sq` gives the value at each good prime; it spreads to every
+unit because every unit of {lean}`ZMod N` is {forward_lean}`ZMod.unitOfCoprime m` for some $`m`
+coprime to {lean}`N` ({name}`ZMod.exists_unitOfCoprime_eq`), and both sides are multiplicative in
+$`m` ({name}`ZMod.unitOfCoprime_mul`).
 
-This is the eigenvalue-side counterpart of `eq_of_mem_cuspFormCharSpace_of_ne_zero`, which recovers
-the character from the underlying *form*. -/
+This is the eigenvalue-side counterpart of {name}`eq_of_mem_cuspFormCharSpace_of_ne_zero`, which
+recovers the character from the underlying _form_. -/
 theorem chi_eq_of_forall_prime_and_sq_eigenvalue_eq {f f' : EigenformAwayFromLevel N k}
     (h : ∀ (p : ℕ) (hp : p.Prime) (hpN : Nat.Coprime p N),
       f.eigenvalue ⟨p, hp.pos⟩ hpN = f'.eigenvalue ⟨p, hp.pos⟩ hpN ∧
@@ -318,9 +339,9 @@ theorem chi_eq_of_forall_prime_and_sq_eigenvalue_eq {f f' : EigenformAwayFromLev
   obtain ⟨m, hm, rfl⟩ := ZMod.exists_unitOfCoprime_eq (d := N) u
   exact hnat m hm
 
-/-- **The nebentypus character is determined by the good eigenvalues**, the convenience form:
-agreement at *every* index coprime to `N` is more than
-`chi_eq_of_forall_prime_and_sq_eigenvalue_eq` needs, and gives the same conclusion. -/
+/-- *The nebentypus character is determined by the good eigenvalues*, the convenience form:
+agreement at _every_ index coprime to {lean}`N` is more than
+{name}`chi_eq_of_forall_prime_and_sq_eigenvalue_eq` needs, and gives the same conclusion. -/
 theorem chi_eq_of_forall_eigenvalue_eq {f f' : EigenformAwayFromLevel N k}
     (h : ∀ (n : ℕ+) (hn : Nat.Coprime (n : ℕ) N), f.eigenvalue n hn = f'.eigenvalue n hn) :
     f.χ = f'.χ :=

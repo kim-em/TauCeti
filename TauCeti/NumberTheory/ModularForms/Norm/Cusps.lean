@@ -10,76 +10,98 @@ public import TauCeti.NumberTheory.ModularForms.Norm.Trace
 public import TauCeti.NumberTheory.ModularForms.Norm.Valence
 import TauCeti.GroupTheory.GroupAction.Period
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cusp term of the general-level valence formula
 
-For `𝒢 ≤ GL(2, ℝ)` of finite relative index in `𝒮ℒ`, the norm
-`ModularForm.norm 𝒮ℒ f = ∏_{q ∈ 𝒮ℒ ⧸ 𝒢 ⊓ 𝒮ℒ} f ∣[k] q⁻¹` of a weight-`k` form on `𝒢` is a
-level-one form, and `TauCeti/NumberTheory/ModularForms/Norm/Valence.lean` reads the level-one
-valence formula back along it as
+For $`\mathcal{G} \le \operatorname{GL}(2, \mathbb{R})` of finite relative index in $`\mathcal{SL}`,
+the norm {name}`ModularForm.norm`
+$`\operatorname{Nm} f = \prod_{q \in \mathcal{SL} / (\mathcal{G} \cap \mathcal{SL})} f \mid[k] q^{-1}`
+of a weight-$`k` form on $`\mathcal{G}` is a level-one form, and
+{module}`TauCeti.NumberTheory.ModularForms.Norm.Valence` reads the level-one valence formula
+back along it as
 
-`Σ_{P ∈ 𝒢 \ ℍ} (2 / |Stab_𝒢 P|) · ord_P f + ord_∞(Nm f) = k · [SL(2, ℤ) : 𝒢] / 12`,
+$`\sum_{P \in \mathcal{G} \backslash \mathbb{H}} \frac{2}{|\operatorname{Stab}_{\mathcal{G}} P|} \cdot \operatorname{ord}_P f + \operatorname{ord}_\infty(\operatorname{Nm} f) = k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \mathcal{G}] / 12`,
 
-whose cusp term is still one order at `∞`, taken on the norm. This file distributes that term
-over the cusps of `𝒢`, each read in its own width parameter, and so closes the general-level
-valence formula (`valence_formula_finiteIndex`).
+whose cusp term is still one order at $`\infty`, taken on the norm. This file distributes that term
+over the cusps of $`\mathcal{G}`, each read in its own width parameter, and so closes the
+general-level valence formula
+({forward (full := TauCeti.ModularForm.valence_formula_finiteIndex)}`valence_formula_finiteIndex`).
 
 ## Indexing the cusp translation orbits
 
-The coset of `x` contributes the factor `f ∣[k] x⁻¹`, which is `f` read at the cusp `x⁻¹ ∞`, and
-two cosets contribute at the same cusp exactly when they differ by left multiplication by an
-element of the stabiliser `⟨T, -I⟩` of `∞` in `SL(2, ℤ)`. Here the cusp term is indexed by the
-orbits of `⟨T⟩` alone (`CuspTranslationOrbit`), so a classical cusp of `𝒢` corresponds to one
-cusp translation orbit or two, according as its `⟨T⟩`-orbit is stable under `-I` or not. That is
-the **full**-coset convention that
-`Norm/Valence.lean` already makes on the interior term — the weight there is read on the matrix
-stabiliser, and the norm's weight is `k · [SL(2, ℤ) : 𝒢]` for the full index — so both halves of
+The coset of $`x` contributes the factor $`f \mid[k] x^{-1}`, which is $`f` read at the cusp
+$`x^{-1} \infty`, and two cosets contribute at the same cusp exactly when they differ by left
+multiplication by an element of the stabiliser $`\langle T, -I\rangle` of $`\infty` in
+$`\operatorname{SL}(2, \mathbb{Z})`. Here the cusp term is indexed by the orbits of
+$`\langle T\rangle` alone
+({forward (full := TauCeti.ModularForm.CuspTranslationOrbit)}`CuspTranslationOrbit`), so a classical
+cusp of $`\mathcal{G}` corresponds to one cusp translation orbit or two, according as its
+$`\langle T\rangle`-orbit is stable under $`-I` or not. That is the *full*-coset convention that
+{module}`TauCeti.NumberTheory.ModularForms.Norm.Valence` already makes on the interior term — the
+weight there is read on the matrix stabiliser, and the norm's weight is
+$`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \mathcal{G}]` for the full index — so both halves of
 the identity are read for the full coset space, which is what makes them match.
 
-The **width** of an orbit is the period of that action: the least `m > 0` with
-`x⁻¹ T ^ m x ∈ 𝒢` (`minimalPeriod_TSL_dvd_iff`, `cuspTranslationOrbitWidth_mk`). It is the
-classical width of the cusp `x⁻¹ ∞` when `-I ∈ 𝒢`, and otherwise that width or twice it, in step
-with the same convention. For `Γ ≤ SL(2, ℤ)` it is read on integral representatives by
-`cuspTranslationOrbitWidth_mk_dvd_iff`, and the width for an intersection `𝒢₁ ⊓ 𝒢₂` is the least
-common multiple of the two widths (`cuspTranslationOrbitWidth_mk_inf`).
-The widths sum to the index (`sum_cuspTranslationOrbitWidth`), and the orbit of the base coset —
-the cusp `∞` — has width `Subgroup.integerCuspWidth 𝒢`
-(`cuspTranslationOrbitWidth_mk_one`).
+The *width* of an orbit is the period of that action: the least $`m > 0` with
+$`x^{-1} T^m x \in \mathcal{G}`
+({forward (full := TauCeti.ModularForm.minimalPeriod_TSL_dvd_iff)}`minimalPeriod_TSL_dvd_iff`,
+{forward (full := TauCeti.ModularForm.cuspTranslationOrbitWidth_mk)}`cuspTranslationOrbitWidth_mk`).
+It is the classical width of the cusp $`x^{-1} \infty` when $`-I \in \mathcal{G}`, and otherwise
+that width or twice it, in step with the same convention. For
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` it is read on integral representatives by
+{forward (full := TauCeti.ModularForm.cuspTranslationOrbitWidth_mk_dvd_iff)}`cuspTranslationOrbitWidth_mk_dvd_iff`,
+and the width for an intersection $`\mathcal{G}_1 \sqcap \mathcal{G}_2` is the least common multiple
+of the two widths
+({forward (full := TauCeti.ModularForm.cuspTranslationOrbitWidth_mk_inf)}`cuspTranslationOrbitWidth_mk_inf`).
+The widths sum to the index
+({forward (full := TauCeti.ModularForm.sum_cuspTranslationOrbitWidth)}`sum_cuspTranslationOrbitWidth`),
+and the orbit of the base coset — the cusp $`\infty` — has width
+{forward_lean (ns := TauCeti.ModularForm.CuspTranslationOrbit)}`Subgroup.integerCuspWidth 𝒢`
+({forward (full := TauCeti.ModularForm.cuspTranslationOrbitWidth_mk_one)}`cuspTranslationOrbitWidth_mk_one`).
 
 ## The mechanism
 
-Over one orbit the coset factors are the integer translates of a single factor, so they multiply
-to the Galois product `galoisProd` of it; and the width-`1` expansion of a Galois product has the
-same order as the width-`m` expansion of the function it is built from
-(`qExpansion_one_galoisProd_order_eq`). The norm is the product of these Galois products over the
-orbits, so its order at `∞` is the sum of the orders of `f` at the cusp translation orbits.
-Nothing here divides by an order that could be `⊤`: each factor of a nonzero form is nonzero
-(`SlashInvariantForm.quotientFunc_eq_zero_iff`), which is what the additivity of
-`qExpansionOrderAtCusp` over products asks for.
+Over one orbit the coset factors are the integer translates of a single factor, so they multiply to
+the Galois product {name (full := TauCeti.ModularForm.galoisProd)}`galoisProd` of it; and the
+width-$`1` expansion of a Galois product has the same order as the width-$`m` expansion of the
+function it is built from
+({name (full := TauCeti.ModularForm.qExpansion_one_galoisProd_order_eq)}`qExpansion_one_galoisProd_order_eq`).
+The norm is the product of these Galois products over the orbits, so its order at $`\infty` is the
+sum of the orders of $`f` at the cusp translation orbits. Nothing here divides by an order that
+could be $`\top`: each factor of a nonzero form is nonzero
+({name (full := TauCeti.SlashInvariantForm.quotientFunc_eq_zero_iff)}`SlashInvariantForm.quotientFunc_eq_zero_iff`),
+which is what the additivity of
+{forward_lean (ns := TauCeti.ModularForm.CuspTranslationOrbit)}`qExpansionOrderAtCusp` over products
+asks for.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.CuspTranslationOrbit`: the `T`-orbits on `𝒮ℒ ⧸ 𝒢 ⊓ 𝒮ℒ` that index the
-  cusp term under the full-coset convention.
-* `TauCeti.ModularForm.cuspTranslationOrbitWidth`: the width of a cusp translation orbit.
-* `TauCeti.ModularForm.orderAtCuspTranslationOrbit`: the vanishing order of a form at a cusp
-  translation orbit, read in that orbit's width.
+* {forward}`TauCeti.ModularForm.CuspTranslationOrbit`: the $`T`-orbits on
+  $`\mathcal{SL} / (\mathcal{G} \sqcap \mathcal{SL})` that index the cusp term under the full-coset
+  convention.
+* {forward}`TauCeti.ModularForm.cuspTranslationOrbitWidth`: the width of a cusp translation orbit.
+* {forward}`TauCeti.ModularForm.orderAtCuspTranslationOrbit`: the vanishing order of a form at a
+  cusp translation orbit, read in that orbit's width.
 
 ## Main results
 
-* `TauCeti.ModularForm.orderAtCuspTranslationOrbit_mk`: the order at an orbit may be read at any
-  representative coset, so the `Quotient.out` of the definition is only a spelling.
-* `TauCeti.ModularForm.qExpansionOrderAtCusp_one_norm_eq_sum_orderAtCuspTranslationOrbit`: the cusp
-  distribution — `ord_∞(Nm f) = Σ_c ord_c f`.
-* `TauCeti.ModularForm.valence_formula_finiteIndex`: **the valence formula at general level**,
-  with both halves distributed.
-* `TauCeti.ModularForm.twelve_mul_orderAtCuspTranslationOrbit_le_weight_mul_index`: the mass at
-  one cusp translation orbit is bounded by the total mass.
+* {forward}`TauCeti.ModularForm.orderAtCuspTranslationOrbit_mk`: the order at an orbit may be read
+  at any representative coset, so the {name}`Quotient.out` of the definition is only a spelling.
+* {forward}`TauCeti.ModularForm.qExpansionOrderAtCusp_one_norm_eq_sum_orderAtCuspTranslationOrbit`:
+  the cusp distribution —
+  $`\operatorname{ord}_{\infty}(\operatorname{Nm} f) = \Sigma_c \operatorname{ord}_c f`.
+* {forward}`TauCeti.ModularForm.valence_formula_finiteIndex`: *the valence formula at general
+  level*, with both halves distributed.
+* {forward}`TauCeti.ModularForm.twelve_mul_orderAtCuspTranslationOrbit_le_weight_mul_index`: the
+  mass at one cusp translation orbit is bounded by the total mass.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §3.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §3.
 -/
 
 public section
@@ -94,19 +116,21 @@ namespace ModularForm
 
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} {F : Type*} [FunLike F ℍ ℂ] {k : ℤ}
 
-/-- The translation `T = [1, 1; 0, 1]`, viewed as an element of `𝒮ℒ`. Its powers generate the
-translations of `ℍ` by integers, and left multiplication by them is the action whose orbits on
-`𝒮ℒ ⧸ 𝒢 ⊓ 𝒮ℒ` are the cusp translation orbits. -/
+/-- The translation $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`, viewed as an element of
+{lean}`𝒮ℒ`. Its powers generate the translations of $`\mathbb{H}` by integers, and left
+multiplication by them is the action whose orbits on
+$`\mathcal{SL} / (\mathcal{G} \sqcap \mathcal{SL})` are the cusp translation orbits. -/
 def TSL : 𝒮ℒ := (Matrix.SpecialLinearGroup.mapGL ℝ).rangeRestrict ModularGroup.T
 
-/-- The image of `TSL ^ j` in `GL(2, ℝ)` is the image of `T ^ j`. -/
+/-- The image of {lean}`TSL ^ j` in $`\operatorname{GL}(2, \mathbb{R})` is the image of $`T^j`. -/
 lemma coe_TSL_zpow (j : ℤ) :
     ((TSL ^ j : 𝒮ℒ) : GL (Fin 2) ℝ) = ((ModularGroup.T ^ j : SL(2, ℤ)) : GL (Fin 2) ℝ) := by
   rw [TSL, ← map_zpow, MonoidHom.coe_rangeRestrict,
     ← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL]
 
-/-- **`x⁻¹ T ^ n x` in `GL(2, ℝ)`**: the image of `TSL ^ n` is the translation `[1, n; 0, 1]`, so
-the image of its conjugate by `x` is `x⁻¹ [1, n; 0, 1] x`. -/
+/-- *$`x^{-1} T^n x` in $`\operatorname{GL}(2, \mathbb{R})`*: the image of {lean}`TSL ^ n` is the
+translation $`\begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}`, so the image of its conjugate by
+{lean}`x` is $`x^{-1} \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix} x`. -/
 lemma coe_inv_mul_TSL_pow_mul (x : 𝒮ℒ) (n : ℕ) :
     ((x⁻¹ * TSL ^ n * x : 𝒮ℒ) : GL (Fin 2) ℝ) =
       (x : GL (Fin 2) ℝ)⁻¹ * Matrix.GeneralLinearGroup.upperRightHom (n : ℝ) * x := by
@@ -115,9 +139,10 @@ lemma coe_inv_mul_TSL_pow_mul (x : 𝒮ℒ) (n : ℕ) :
     simpa [Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, -map_pow] using coe_TSL_zpow n
   simp only [Subgroup.coe_mul, InvMemClass.coe_inv, hT]
 
-/-- The **cusp translation orbits** of `𝒢`: the orbits of left translation by `T` on the coset
-space `𝒮ℒ ⧸ 𝒢 ⊓ 𝒮ℒ`. The orbit of the coset of `x` represents the cusp `x⁻¹ ∞` of `𝒢`, indexed
-for the full coset space rather than its projective quotient; see the module docstring. -/
+/-- The *cusp translation orbits* of {lean}`𝒢`: the orbits of left translation by $`T` on the coset
+space $`\mathcal{SL} / (\mathcal{G} \sqcap \mathcal{SL})`. The orbit of the coset of $`x` represents
+the cusp $`x^{-1} \infty` of {lean}`𝒢`, indexed for the full coset space rather than its projective
+quotient; see the module docstring. -/
 abbrev CuspTranslationOrbit (𝒢 : Subgroup (GL (Fin 2) ℝ)) : Type :=
   orbitRel.Quotient (Subgroup.zpowers TSL) (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)
 
@@ -143,7 +168,7 @@ section Translate
 
 variable [SlashInvariantFormClass F 𝒢 k]
 
-/-- Translating a coset by a power of `T` shifts its factor of the norm. -/
+/-- Translating a coset by a power of $`T` shifts its factor of the norm. -/
 lemma quotientFunc_TSL_zpow_smul (f : F) (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) (j : ℤ) (τ : ℍ) :
     quotientFunc f (TSL ^ j • q) τ = quotientFunc f q ((-j : ℝ) +ᵥ τ) := by
   have hmem : ((TSL ^ (-j) : 𝒮ℒ) : GL (Fin 2) ℝ) ∈ 𝒮ℒ := (TSL ^ (-j) : 𝒮ℒ).property
@@ -176,10 +201,10 @@ end Translate
 
 section Width
 
-/-- The **width** of a cusp translation orbit of `𝒢`: the period of the `T`-action. Under
-`[𝒢.IsFiniteRelIndex 𝒮ℒ]`, `minimalPeriod_TSL_dvd_iff` and
-`cuspTranslationOrbitWidth_mk` identify it with the least `m > 0` such that
-`x⁻¹ T ^ m x ∈ 𝒢` for any representative `x` of the orbit. -/
+/-- The *width* of a cusp translation orbit of {lean}`𝒢`: the period of the $`T`-action. Under
+{lean}`[𝒢.IsFiniteRelIndex 𝒮ℒ]`, {forward}`minimalPeriod_TSL_dvd_iff` and
+{forward}`cuspTranslationOrbitWidth_mk` identify it with the least $`m > 0` such that
+$`x^{-1} T^m x \in \mathcal{G}` for any representative $`x` of the orbit. -/
 noncomputable def cuspTranslationOrbitWidth (c : CuspTranslationOrbit 𝒢) : ℕ :=
   minimalPeriod (TSL • ·) c.out
 
@@ -192,7 +217,7 @@ private lemma exists_zpow_smul_eq_out (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) 
   rw [hj]
   exact hh
 
-/-- The width of a cusp translation orbit is the period of the `T`-action at any representative
+/-- The width of a cusp translation orbit is the period of the $`T`-action at any representative
 coset. -/
 @[simp] lemma cuspTranslationOrbitWidth_mk (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) :
     cuspTranslationOrbitWidth (⟦q⟧ : CuspTranslationOrbit 𝒢) =
@@ -200,11 +225,11 @@ coset. -/
   obtain ⟨j, hj⟩ := exists_zpow_smul_eq_out (𝒢 := 𝒢) q
   rw [cuspTranslationOrbitWidth, ← hj, minimalPeriod_zpow_smul]
 
-/-- **What the period of a coset says about the group**: `T ^ n` fixes the coset of `x` exactly
-when `x⁻¹ T ^ n x ∈ 𝒢`. Thus the action period is characterized by divisibility of exactly these
-exponents. When the period is positive — in particular under `[𝒢.IsFiniteRelIndex 𝒮ℒ]` — it is
-the least positive such `n`, the classical width of the cusp `x⁻¹ ∞`, read for the full coset
-space rather than its projective quotient. -/
+/-- *What the period of a coset says about the group*: $`T^n` fixes the coset of {lean}`x` exactly
+when $`x^{-1} T^n x \in \mathcal{G}`. Thus the action period is characterized by divisibility of
+exactly these exponents. When the period is positive — in particular under
+{lean}`[𝒢.IsFiniteRelIndex 𝒮ℒ]` — it is the least positive such {lean}`n`, the classical width of
+the cusp $`x^{-1} \infty`, read for the full coset space rather than its projective quotient. -/
 lemma minimalPeriod_TSL_dvd_iff (x : 𝒮ℒ) (n : ℕ) :
     minimalPeriod (TSL • ·) (QuotientGroup.mk x : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) ∣ n ↔
       ((x⁻¹ * TSL ^ n * x : 𝒮ℒ) : GL (Fin 2) ℝ) ∈ 𝒢 := by
@@ -214,8 +239,9 @@ lemma minimalPeriod_TSL_dvd_iff (x : 𝒮ℒ) (n : ℕ) :
   rw [← MulAction.pow_smul_eq_iff_minimalPeriod_dvd, MulAction.Quotient.smul_mk, smul_eq_mul,
     QuotientGroup.eq, Subgroup.mem_subgroupOf, hconj, InvMemClass.coe_inv, Subgroup.inv_mem_iff]
 
-/-- For `Γ ≤ SL(2, ℤ)`, the width of the cusp translation orbit of the coset of `γ` (the cusp
-`γ⁻¹ ∞`) divides `m` exactly when `γ⁻¹ T ^ m γ ∈ Γ`. -/
+/-- For $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the width of the cusp translation orbit of
+the coset of {lean}`γ` (the cusp $`\gamma^{-1} \infty`) divides {lean}`m` exactly when
+$`\gamma^{-1} T^m \gamma \in \Gamma`. -/
 lemma cuspTranslationOrbitWidth_mk_dvd_iff {Γ : Subgroup SL(2, ℤ)} (γ : SL(2, ℤ)) (m : ℕ) :
     cuspTranslationOrbitWidth
         (⟦(QuotientGroup.mk ((Matrix.SpecialLinearGroup.mapGL ℝ).rangeRestrict γ) :
@@ -234,8 +260,9 @@ lemma cuspTranslationOrbitWidth_mk_dvd_iff {Γ : Subgroup SL(2, ℤ)} (γ : SL(2
   rw [cuspTranslationOrbitWidth_mk, minimalPeriod_TSL_dvd_iff, hconj,
     Subgroup.mem_map_iff_mem Matrix.SpecialLinearGroup.mapGL_injective]
 
-/-- **Widths of an intersection**: at every coset, the width of the cusp translation orbit for
-`𝒢₁ ⊓ 𝒢₂` is the least common multiple of the widths for `𝒢₁` and for `𝒢₂`. -/
+/-- *Widths of an intersection*: at every coset, the width of the cusp translation orbit for
+$`\mathcal{G}_1 \sqcap \mathcal{G}_2` is the least common multiple of the widths for {lean}`𝒢₁` and
+for {lean}`𝒢₂`. -/
 lemma cuspTranslationOrbitWidth_mk_inf (𝒢₁ 𝒢₂ : Subgroup (GL (Fin 2) ℝ)) (x : 𝒮ℒ) :
     cuspTranslationOrbitWidth
         (⟦(QuotientGroup.mk x : 𝒮ℒ ⧸ (𝒢₁ ⊓ 𝒢₂).subgroupOf 𝒮ℒ)⟧ : CuspTranslationOrbit (𝒢₁ ⊓ 𝒢₂)) =
@@ -307,9 +334,9 @@ section SlashInvariant
 
 variable [SlashInvariantFormClass F 𝒢 k]
 
-/-- **The Galois product over a full period does not see the choice of representative.**
-Translating the coset by a power of `T` translates the product's argument by an integer,
-and the Galois product is `1`-periodic. -/
+/-- *The Galois product over a full period does not see the choice of representative.*
+Translating the coset by a power of $`T` translates the product's argument by an integer,
+and the Galois product is $`1`-periodic. -/
 lemma galoisProd_quotientFunc_TSL_zpow_smul (f : F) (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) (j : ℤ) :
     galoisProd (minimalPeriod (TSL • ·) q) (quotientFunc f (TSL ^ j • q)) =
       galoisProd (minimalPeriod (TSL • ·) q) (quotientFunc f q) := by
@@ -344,7 +371,7 @@ end SlashInvariant
 
 variable [𝒢.IsFiniteRelIndex 𝒮ℒ] [ModularFormClass F 𝒢 k]
 
-/-- **The order at a coset does not see the choice of representative** inside its `T`-orbit. -/
+/-- *The order at a coset does not see the choice of representative* inside its $`T`-orbit. -/
 lemma qExpansionOrderAtCusp_quotientFunc_TSL_zpow_smul (f : F)
     (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) (j : ℤ) :
     qExpansionOrderAtCusp ((minimalPeriod (TSL • ·) q : ℕ) : ℝ)
@@ -376,7 +403,7 @@ noncomputable instance fintypeCuspTranslationOrbit : Fintype (CuspTranslationOrb
 
 variable [SlashInvariantFormClass F 𝒢 k]
 
-/-- **The norm, decomposed over the cusp translation orbits**: the coset factors of one orbit
+/-- *The norm, decomposed over the cusp translation orbits*: the coset factors of one orbit
 multiply to the Galois product of that orbit's factor, taken over a full period. -/
 lemma slashInvariantForm_norm_apply_eq_prod_galoisProd (f : F) (τ : ℍ) :
     _root_.SlashInvariantForm.norm 𝒮ℒ f τ =
@@ -400,9 +427,10 @@ section Order
 
 variable [𝒢.IsFiniteRelIndex 𝒮ℒ]
 
-/-- The **vanishing order of `f` at a cusp translation orbit**: the order of the width-`m`
-`q`-expansion of the coset factor `f ∣[k] x⁻¹`, where `m` is the width of the orbit and `x` a
-representative. It does not depend on the representative — `orderAtCuspTranslationOrbit_mk`. -/
+/-- The *vanishing order of {lean}`f` at a cusp translation orbit*: the order of the width-$`m`
+$`q`-expansion of the coset factor $`f \mid[k] x^{-1}`, where $`m` is the width of the orbit and
+$`x` a representative. It does not depend on the representative —
+{forward}`orderAtCuspTranslationOrbit_mk`. -/
 noncomputable def orderAtCuspTranslationOrbit [SlashInvariantFormClass F 𝒢 k] (f : F)
     (c : CuspTranslationOrbit 𝒢) : ℤ :=
   qExpansionOrderAtCusp (cuspTranslationOrbitWidth c : ℝ) (quotientFunc f c.out)
@@ -416,8 +444,8 @@ lemma orderAtCuspTranslationOrbit_nonneg [SlashInvariantFormClass F 𝒢 k] (f :
 
 variable [ModularFormClass F 𝒢 k]
 
-/-- **The order at a cusp translation orbit may be read at any representative coset**, in that
-coset's own period; the `Quotient.out` in the definition is therefore only a choice of spelling. -/
+/-- *The order at a cusp translation orbit may be read at any representative coset*, in that coset's
+own period; the {name}`Quotient.out` in the definition is therefore only a choice of spelling. -/
 @[simp] lemma orderAtCuspTranslationOrbit_mk (f : F) (q : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) :
     orderAtCuspTranslationOrbit f (⟦q⟧ : CuspTranslationOrbit 𝒢) =
       qExpansionOrderAtCusp ((minimalPeriod (TSL • ·) q : ℕ) : ℝ) (quotientFunc f q) := by
@@ -448,7 +476,7 @@ private lemma analyticAt_cuspFunction_one_galoisProd (f : F) (c : CuspTranslatio
     (mdifferentiable_galoisProd (SlashInvariantForm.mdifferentiable_quotientFunc f _))
     (isBoundedAtImInfty_galoisProd (SlashInvariantForm.isBoundedAtImInfty_quotientFunc f _))
 
-/-- The width-`1` order of the Galois product over a cusp translation orbit is the order of that
+/-- The width-$`1` order of the Galois product over a cusp translation orbit is the order of that
 orbit's factor at its own width. -/
 private lemma qExpansion_one_galoisProd_cuspTranslationOrbit_order_eq (f : F)
     (c : CuspTranslationOrbit 𝒢) :
@@ -469,8 +497,8 @@ private lemma qExpansion_cuspTranslationOrbit_ne_zero {f : F} (hf : (⇑f : ℍ 
     ((SlashInvariantForm.quotientFunc_eq_zero_iff _).not.2 hf)
 
 omit [𝒢.IsFiniteRelIndex 𝒮ℒ] in
-/-- The period of the base coset is the integer cusp width of `𝒢`: both are characterised by
-divisibility of the exponents `n` with `T ^ n ∈ 𝒢`. -/
+/-- The period of the base coset is the integer cusp width of {lean}`𝒢`: both are characterised by
+divisibility of the exponents $`n` with $`T^n \in \mathcal{G}`. -/
 private lemma minimalPeriod_TSL_mk_one :
     minimalPeriod (TSL • ·) (QuotientGroup.mk 1 : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) =
       Subgroup.integerCuspWidth 𝒢 := by
@@ -486,15 +514,16 @@ private lemma minimalPeriod_TSL_mk_one :
   exact Nat.dvd_antisymm ((key _).mpr dvd_rfl) ((key _).mp dvd_rfl)
 
 omit [𝒢.IsFiniteRelIndex 𝒮ℒ] in
-/-- The orbit of the base coset represents the cusp `∞`, whose width is the integer cusp width. -/
+/-- The orbit of the base coset represents the cusp $`\infty`, whose width is the integer cusp
+width. -/
 @[simp 1100] lemma cuspTranslationOrbitWidth_mk_one :
     cuspTranslationOrbitWidth
         (⟦(QuotientGroup.mk 1 : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)⟧ : CuspTranslationOrbit 𝒢) =
       Subgroup.integerCuspWidth 𝒢 := by
   rw [cuspTranslationOrbitWidth_mk, minimalPeriod_TSL_mk_one]
 
-/-- **At the cusp `∞` the order is the one the `∞`-decomposition reads**: the order of `f`
-itself at the integer cusp width. -/
+/-- *At the cusp $`\infty` the order is the one the $`\infty`-decomposition reads*: the order of
+{lean}`f` itself at the integer cusp width. -/
 @[simp 1100] lemma orderAtCuspTranslationOrbit_mk_one (f : F) :
     orderAtCuspTranslationOrbit f
         (⟦(QuotientGroup.mk 1 : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)⟧ : CuspTranslationOrbit 𝒢) =
@@ -502,8 +531,8 @@ itself at the integer cusp width. -/
   rw [orderAtCuspTranslationOrbit_mk, minimalPeriod_TSL_mk_one,
     _root_.SlashInvariantForm.quotientFunc_mk, Subgroup.coe_one, inv_one, SlashAction.slash_one]
 
-/-- **The order of the norm at `∞` is the sum of the orders of `f` at the cusp translation
-orbits.** -/
+/-- *The order of the norm at $`\infty` is the sum of the orders of {lean}`f` at the cusp
+translation orbits.* -/
 theorem qExpansionOrderAtCusp_one_norm_eq_sum_orderAtCuspTranslationOrbit (f : F) :
     qExpansionOrderAtCusp 1 ⇑(_root_.ModularForm.norm 𝒮ℒ f) =
       ∑ c : CuspTranslationOrbit 𝒢, orderAtCuspTranslationOrbit f c := by
@@ -536,15 +565,15 @@ end Order
 
 section ValenceFormula
 
-/-- **The widths of the cusp translation orbits sum to the index**
-`[SL(2, ℤ) : 𝒢 ⊓ SL(2, ℤ)]`. -/
+/-- *The widths of the cusp translation orbits sum to the index*
+$`[\operatorname{SL}(2, \mathbb{Z}) : \mathcal{G} \sqcap \operatorname{SL}(2, \mathbb{Z})]`. -/
 lemma sum_cuspTranslationOrbitWidth [𝒢.IsFiniteRelIndex 𝒮ℒ] :
     ∑ c : CuspTranslationOrbit 𝒢, cuspTranslationOrbitWidth c =
       Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) :=
   ((𝒢.subgroupOf 𝒮ℒ).index_eq_card ▸
     Subgroup.index_eq_sum_minimalPeriod (𝒢.subgroupOf 𝒮ℒ) TSL).symm
 
-/-- **A cusp translation orbit of width `m` contains `m` cosets**, in the form of a sum: weighting
+/-- *A cusp translation orbit of width $`m` contains $`m` cosets*, in the form of a sum: weighting
 each coset by the reciprocal width of its orbit, a sum over the cosets is the sum over the
 orbits. -/
 lemma sum_div_cuspTranslationOrbitWidth [𝒢.IsFiniteRelIndex 𝒮ℒ]
@@ -570,12 +599,13 @@ lemma sum_div_cuspTranslationOrbitWidth [𝒢.IsFiniteRelIndex 𝒮ℒ]
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
   [ModularFormClass F (Γ : Subgroup (GL (Fin 2) ℝ)) k]
 
-/-- **The valence formula at general level**: for a nonzero weight-`k` form on a finite-index
-`Γ ≤ SL(2, ℤ)`, the interior orders — weighted by `2 / |Stab_Γ P|` — together with the orders
-indexed by the cusp translation orbits add up to `k · [SL(2, ℤ) : Γ] / 12`.
+/-- *The valence formula at general level*: for a nonzero weight-{lean}`k` form on a finite-index
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`, the interior orders — weighted by
+$`2 / |\operatorname{Stab}_{\Gamma} P|` — together with the orders indexed by the cusp translation
+orbits add up to $`k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 12`.
 
-This is `valence_formula_finiteIndex_norm` with its cusp term, an order at `∞` on the norm,
-distributed over the cusps of `Γ`. -/
+This is {name}`valence_formula_finiteIndex_norm` with its cusp term, an order at $`\infty` on the
+norm, distributed over the cusps of {lean}`Γ`. -/
 theorem valence_formula_finiteIndex (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     (∑ᶠ o : orbitRel.Quotient (Γ : Subgroup (GL (Fin 2) ℝ)) ℍ,
           weightedOrderOfVanishingOnSubgroupOrbit f o) +
@@ -587,11 +617,12 @@ theorem valence_formula_finiteIndex (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
   push_cast
   ring
 
-/-- **The mass at one cusp is bounded by the total mass.** Every other term of the general-level
-valence formula is nonnegative, so `12 · ord_c f ≤ k · [SL(2, ℤ) : Γ]` for a nonzero form — the
-cusp counterpart of the interior bound
-`twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer`,
-with `12` in place of `24` because a cusp carries no stabiliser weight. -/
+/-- *The mass at one cusp is bounded by the total mass.* Every other term of the general-level
+valence formula is nonnegative, so
+$`12 \cdot \operatorname{ord}_c f \le k \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma]` for a
+nonzero form — the cusp counterpart of the interior bound
+{name}`twentyFour_mul_orderOfVanishingOnSubgroupOrbit_le_weight_mul_index_mul_cardStabilizer`, with
+$`12` in place of $`24` because a cusp carries no stabiliser weight. -/
 theorem twelve_mul_orderAtCuspTranslationOrbit_le_weight_mul_index (f : F)
     (hf : (⇑f : ℍ → ℂ) ≠ 0)
     (c : CuspTranslationOrbit (Γ : Subgroup (GL (Fin 2) ℝ))) :

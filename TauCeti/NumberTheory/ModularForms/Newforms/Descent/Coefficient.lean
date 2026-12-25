@@ -14,51 +14,63 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.LevelRaise.Comm
 public import TauCeti.NumberTheory.ModularForms.Newforms.SquarefreeDecomposition
 import Mathlib.RingTheory.Radical.NatInt
 import TauCeti.NumberTheory.ModularForms.QExpansion.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient formula of the descent
 
-For a prime `p ∣ N`, a squarefree `L` coprime to `p` whose primes divide `N`, and a cusp form
-`f ∈ S_k(Γ₁(N), χ)` whose nebentypus is pulled back from level `N / p` and which vanishes at
-every index coprime to `p L`, the descent `Φ = descendSlash k p N` satisfies
+For a prime $`p \mid N`, a squarefree $`L` coprime to $`p` whose primes divide $`N`, and a cusp form
+$`f \in S_k(\Gamma_1(N), \chi)` whose nebentypus is pulled back from level $`N / p` and which
+vanishes at every index coprime to $`p L`, the descent
+$`\Phi = \operatorname{descendSlash}(k, p, N)` satisfies
 
-`a_m(Φ f) = (|family| / p) · a_m(g)`  for every `m` coprime to `L`,
+$`a_m(\Phi f) = (|\mathrm{family}| / p) \cdot a_m(g)`  for every $`m` coprime to $`L`,
 
-where `g` is the coprime filter of `f` read at level `L N / p`. Rescaling by the nonzero
-`|family| = descendMatrixCount p N` turns that into the **descent witness**: a cusp form
-`F ∈ S_k(Γ₁(N / p), χ₀)` with `a_m(F) = a_{pm}(f)` at every `m` coprime to `L` — one prime
-peeled off `f`, with its coefficients shifted by `p`. This is Miyake's Lemma 4.6.14, and the
-inductive step of his Lemma 4.6.8.
+where $`g` is the coprime filter of $`f` read at level $`L N / p`. Rescaling by the nonzero
+$`|\mathrm{family}|` = {forward_lean (ns := TauCeti)}`descendMatrixCount p N` turns that into the
+*descent witness*: a cusp form $`F \in S_k(\Gamma_1(N / p), \chi_0)` with $`a_m(F) = a_{pm}(f)` at
+every $`m` coprime to $`L` — one prime peeled off $`f`, with its coefficients shifted by $`p`. This
+is Miyake's Lemma 4.6.14, and the inductive step of his Lemma 4.6.8.
 
-The proof splits `f = Δ + V_p g` at level `L N`. The level-raise descends to
-`(|family| / p) • g` (`Descent/LevelRaise/Commute.lean`), and the difference `Δ` vanishes at
-every index coprime to `L`, so the squarefree decomposition writes it as `∑_{q ∈ l.primeFactors}
-V_q F_q` (`SquarefreeDecomposition.lean`); the descent commutes with each `V_q` and kills it at
-the indices coprime to `L`.
+The proof splits $`f = \Delta + V_p g` at level $`L N`. The level-raise descends to
+$`(|\mathrm{family}| / p) \cdot g`
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.LevelRaise.Commute`), and the
+difference $`\Delta` vanishes at every index coprime to $`L`, so the squarefree decomposition writes
+it as $`\sum_{q \in \operatorname{primeFactors}(l)} V_q F_q`
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.SquarefreeDecomposition`); the descent commutes
+with each $`V_q` and kills it at the indices coprime to $`L`.
 
 ## Main results
 
-* `TauCeti.qExpansion_coeff_descendSlash_eq_zero_of_coprime`: the descent of a form vanishing at
-  the indices coprime to a squarefree `l` again vanishes there.
-* `TauCeti.qExpansion_coeff_descendSlash_eq_of_coprime`: the coefficient formula above.
-* `TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_coeff_mul_of_coprime`: the descent
-  witness.
+* {forward}`TauCeti.qExpansion_coeff_descendSlash_eq_zero_of_coprime`: the descent of a form
+  vanishing at the indices coprime to a squarefree $`l` again vanishes there.
+* {forward}`TauCeti.qExpansion_coeff_descendSlash_eq_of_coprime`: the coefficient formula above.
+* {forward}`TauCeti.exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_coeff_mul_of_coprime`: the
+  descent witness.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean` —
-`miyake_4_6_14_coeff_formula` with its `delta_vanishing_*` helpers, and the rescaling of
-`HeckeDescent.lean`. The source keeps the descent as an explicit coset list and transports forms
-across equalities of levels by casts; here the descent is `descendSlash`/`descendCuspForm`,
-levels are related by divisibility, and the vanishing half is stated on its own so that the
-squarefree decomposition enters once.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean][InductiveStep]
+— the source's coefficient-formula lemma for Miyake's Lemma 4.6.14 with its delta-vanishing helpers,
+and the rescaling of [HeckeDescent.lean][HeckeDescent]. The source keeps the descent as an explicit
+coset list and transports forms across equalities of levels by casts; here the descent is
+{forward_lean (ns := TauCeti)}`descendSlash`/{forward_lean (ns := TauCeti)}`descendCuspForm`, levels
+are related by divisibility, and the vanishing half is stated on its own so that the squarefree
+decomposition enters once.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemmas 4.6.8 and 4.6.14.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.7.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemmas 4.6.8 and 4.6.14.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.7.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[InductiveStep]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean
+[HeckeDescent]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean
 -/
 public section
 
@@ -70,9 +82,9 @@ namespace TauCeti
 
 variable {N p L : ℕ} {k : ℤ}
 
-/-- **The difference `f − V_p g` vanishes at the indices coprime to `L`.** At `n = p m` both
-have the coefficient `a_{pm}(f)`; at `p ∤ n` the index is coprime to `p L`, so `a_n(f) = 0`,
-and `V_p g` is supported on the multiples of `p`. -/
+/-- *The difference $`f - V_p g` vanishes at the indices coprime to {lean}`L`.* At $`n = p m` both
+have the coefficient $`a_{pm}(f)`; at $`p \nmid n` the index is coprime to $`p L`, so $`a_n(f) = 0`,
+and $`V_p g` is supported on the multiples of {lean}`p`. -/
 private theorem qExpansion_coeff_restrict_sub_levelRaise_eq_zero (hp : p.Prime) (hpN : p ∣ N)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hvan : ∀ n, Nat.Coprime n (p * L) → (qExpansion 1 f).coeff n = 0)
@@ -96,7 +108,7 @@ private theorem qExpansion_coeff_restrict_sub_levelRaise_eq_zero (hp : p.Prime) 
   · simp only [hpn, ↓reduceIte, sub_zero]
     exact hvan n (Nat.Coprime.mul_right (hp.coprime_iff_not_dvd.mpr hpn).symm hn)
 
-/-- **The difference `f − V_p g` has the nebentypus of `f`, read at level `L N`.** -/
+/-- *The difference $`f - V_p g` has the nebentypus of {lean}`f`, read at level $`L N`.* -/
 private theorem restrict_sub_levelRaise_mem_cuspFormCharSpace (hp : p.Prime) (hpN : p ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
     (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN)))
@@ -116,7 +128,7 @@ private theorem restrict_sub_levelRaise_mem_cuspFormCharSpace (hp : p.Prime) (hp
   rw [MonoidHom.comp_assoc, ZMod.unitsMap_comp] at h
   rwa [hcomp, MonoidHom.comp_assoc, ZMod.unitsMap_comp]
 
-/-! ### The descent of the difference vanishes at the indices coprime to `L` -/
+/-! ### The descent of the difference vanishes at the indices coprime to $`L` -/
 
 section Core
 
@@ -152,10 +164,10 @@ private theorem descendSlash_smul_slash_scaleGL_eq_coe_levelRaise (hp : p.Prime)
   rw [CuspForm.coe_levelRaise, Nat.mul_div_cancel' hqMl] at h
   rw [h, CuspForm.coe_levelRaise, coe_descendCuspForm]
 
-/-- **Each peeled piece descends to a form supported on the multiples of its prime.** The
-descent at level `M l²` of the level-raise `V_q F_q` is `V_q` of the bundled descent of `F_q`
-(`descendSlash_smul_slash_scaleGL_eq_coe_levelRaise`), whose `m`-th coefficient vanishes when
-`q ∤ m`. -/
+/-- *Each peeled piece descends to a form supported on the multiples of its prime.* The descent at
+level $`M l^2` of the level-raise $`V_q F_q` is $`V_q` of the bundled descent of $`F_q`
+({name}`descendSlash_smul_slash_scaleGL_eq_coe_levelRaise`), whose {lean}`m`-th coefficient vanishes
+when $`q \nmid m`. -/
 private theorem exists_descendSlash_coe_levelRaise_eq_coe_and_coeff_eq_zero [NeZero M]
     (hp : p.Prime) (hpM : p ∣ M) {l : ℕ} (hl : l ≠ 0) (hpl : Nat.Coprime p l)
     {χ : (ZMod M)ˣ →* ℂˣ} {χ₀ : (ZMod (M / p))ˣ →* ℂˣ}
@@ -197,12 +209,12 @@ private theorem exists_descendSlash_coe_levelRaise_eq_coe_and_coeff_eq_zero [NeZ
     hq.one_lt.ne' (Nat.Coprime.eq_one_of_dvd (hm.coprime_dvd_right hql).symm h)
   simp only [hqm, ↓reduceIte]
 
-/-- **The descent of a form vanishing off `l` vanishes at the indices coprime to `l`** (the core
-of Miyake's Lemma 4.6.14). For `Δ ∈ S_k(Γ₁(M), χ)` with `χ` pulled back from `χ₀` modulo `M / p`,
-vanishing at every index coprime to a squarefree `l` coprime to `p`, the descent
-`descendSlash k p M Δ` has `a_m = 0` at every `m` coprime to `l`: `Δ = ∑_{q ∣ l} V_q F_q`, the
-descent commutes with each `V_q`, and each `V_q` of a bundled descent is supported on the
-multiples of `q`. -/
+/-- *The descent of a form vanishing off {lean}`l` vanishes at the indices coprime to {lean}`l`*
+(the core of Miyake's Lemma 4.6.14). For $`\Delta \in S_k(\Gamma_1(M), \chi)` with {lean}`χ` pulled
+back from {lean}`χ₀` modulo $`M / p`, vanishing at every index coprime to a squarefree {lean}`l`
+coprime to {lean}`p`, the descent $`\operatorname{descendSlash}(k, p, M, \Delta)` has $`a_m = 0` at
+every {lean}`m` coprime to {lean}`l`: $`\Delta = \sum_{q \mid l} V_q F_q`, the descent commutes with
+each $`V_q`, and each $`V_q` of a bundled descent is supported on the multiples of $`q`. -/
 theorem qExpansion_coeff_descendSlash_eq_zero_of_coprime [NeZero M] (hp : p.Prime) (hpM : p ∣ M)
     {l : ℕ} (hsq : Squarefree l) (hpl : Nat.Coprime p l) {χ : (ZMod M)ˣ →* ℂˣ}
     {χ₀ : (ZMod (M / p))ˣ →* ℂˣ} (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM)))
@@ -230,11 +242,12 @@ end Core
 /-! ### The coefficient formula of the descent -/
 
 
-/-- **The coefficients of the descent** (Miyake, Lemma 4.6.14). Let `f ∈ S_k(Γ₁(N), χ)` with `χ`
-pulled back from `χ₀` modulo `N / p`, vanishing at every index coprime to `p L` for a squarefree
-`L` coprime to `p`, and let `g` of level `L N / p` carry the coefficients of `f` along the
-multiples of `p`: `a_m(g) = a_{pm}(f)` for `m` coprime to `L`, and `a_m(g) = 0` otherwise. Then
-at every `m` coprime to `L`, `a_m(descendSlash k p N f) = (|family| / p) · a_m(g)`. -/
+/-- *The coefficients of the descent* (Miyake, Lemma 4.6.14). Let $`f \in S_k(\Gamma_1(N), \chi)`
+with {lean}`χ` pulled back from {lean}`χ₀` modulo $`N / p`, vanishing at every index coprime to
+$`p L` for a squarefree {lean}`L` coprime to {lean}`p`, and let {lean}`g` of level $`L N / p` carry
+the coefficients of {lean}`f` along the multiples of {lean}`p`: $`a_m(g) = a_{pm}(f)` for {lean}`m`
+coprime to {lean}`L`, and $`a_m(g) = 0` otherwise. Then at every {lean}`m` coprime to {lean}`L`,
+$`a_m(\operatorname{descendSlash}(k, p, N)(f)) = (|\mathrm{family}| / p) \cdot a_m(g)`. -/
 theorem qExpansion_coeff_descendSlash_eq_of_coprime [NeZero N] (hp : p.Prime) (hpN : p ∣ N)
     {L : ℕ} (hL : Squarefree L) (hpL : Nat.Coprime p L) {χ : (ZMod N)ˣ →* ℂˣ}
     {χ₀ : (ZMod (N / p))ˣ →* ℂˣ} (hcomp : χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN)))
@@ -284,12 +297,13 @@ theorem qExpansion_coeff_descendSlash_eq_of_coprime [NeZero N] (hp : p.Prime) (h
 
 /-! ### The descent witness -/
 
-/-- **The descent witness** (Miyake, Lemma 4.6.8, the inductive step). For `f ∈ S_k(Γ₁(N), χ)`
-with `χ` pulled back from `χ₀` modulo `N / p`, vanishing at every index coprime to `p L` for an
-arbitrary `L` coprime to `p` whose primes divide `N`, there is `F ∈ S_k(Γ₁(N / p), χ₀)` with
-`a_m(F) = a_{pm}(f)` at every `m` coprime to `L`: the descent of `f`, rescaled by
-`p / |family|`, by the coefficient formula of the descent and the coprime-filter descent.
-`L` need not be squarefree: coprimality to `L` depends only on the prime divisors of `L`. -/
+/-- *The descent witness* (Miyake, Lemma 4.6.8, the inductive step). For
+$`f \in S_k(\Gamma_1(N), \chi)` with {lean}`χ` pulled back from {lean}`χ₀` modulo $`N / p`,
+vanishing at every index coprime to $`p L` for an arbitrary {lean}`L` coprime to {lean}`p` whose
+primes divide {lean}`N`, there is $`F \in S_k(\Gamma_1(N / p), \chi_0)` with $`a_m(F) = a_{pm}(f)`
+at every $`m` coprime to {lean}`L`: the descent of {lean}`f`, rescaled by $`p / |\mathrm{family}|`,
+by the coefficient formula of the descent and the coprime-filter descent. {lean}`L` need not be
+squarefree: coprimality to {lean}`L` depends only on the prime divisors of {lean}`L`. -/
 theorem exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_coeff_mul_of_coprime [NeZero N]
     (hp : p.Prime) (hpN : p ∣ N) {L : ℕ} (hLN : L.primeFactors ⊆ N.primeFactors)
     (hpL : Nat.Coprime p L) {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}

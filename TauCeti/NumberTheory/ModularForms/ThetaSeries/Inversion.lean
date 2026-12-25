@@ -10,46 +10,59 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.FiniteFourier
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.Fourier.Poisson.Lattice
 import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inversion law of theta series
 
-Let `L` be a full lattice in a real inner product space `E` of even dimension `n = 2k`, with dual
-lattice `L^∨`. Poisson summation over `L`, applied to the Gaussian `x ↦ exp (π i (-1/τ) ‖x‖²)`,
-whose Fourier transform is `(-i)^k τ^k exp (π i τ ‖y‖²)`, gives the behaviour of theta series
-under the inversion `S : τ ↦ -1/τ`:
+Let $`L` be a full lattice in a real inner product space $`E` of even dimension $`n = 2k`, with dual
+lattice $`L^\vee`. Poisson summation over $`L`, applied to the Gaussian
+$`x \mapsto \exp(\pi i (-1/\tau) \|x\|^2)`, whose Fourier transform is
+$`(-i)^k \tau^k \exp(\pi i \tau \|y\|^2)`, gives the behaviour of theta series under the inversion
+$`S : \tau \mapsto -1/\tau`:
 
-* at a general translate `v : E`,
-  `θ_{v+L}(-1/τ) = (covol L)⁻¹ (-i)^k τ^k ∑_{m ∈ L^∨} e(⟪v, m⟫) exp (π i ‖m‖² τ)`,
-  with `e(x) = exp (2 π i x)`;
-* at `v = 0`, `Θ_L(-1/τ) = (covol L)⁻¹ (-i)^k τ^k Θ_{L^∨}(τ)`, that is
-  `Θ_L ∣[k] S = (-i)^k (covol L)⁻¹ Θ_{L^∨}` in weight `k`;
-* for integral `L` and `γ ∈ L^∨`, splitting the dual sum into the cosets of `L` gives the
-  vector-valued law `θ_γ(-1/τ) = (covol L)⁻¹ (-i)^k τ^k ∑_{δ ∈ L^∨/L} e(b_L(γ, δ)) θ_δ(τ)`.
+* at a general translate $`v : E`,
+  $`\theta_{v+L}(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \sum_{m \in L^\vee} e(\langle v, m\rangle) \exp(\pi i \|m\|^2 \tau)`,
+  with $`e(x) = \exp(2 \pi i x)`;
+* at $`v = 0`,
+  $`\Theta_L(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \Theta_{L^\vee}(\tau)`, that is
+  $`\Theta_L \mid[k] S = (-i)^k (\operatorname{covol}(L))^{-1} \Theta_{L^\vee}` in weight $`k`;
+* for integral $`L` and $`\gamma \in L^\vee`, splitting the dual sum into the cosets of $`L` gives
+  the vector-valued law
+  $`\theta_\gamma(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \sum_{\delta \in L^\vee/L} e(b_L(\gamma, \delta)) \theta_\delta(\tau)`.
 
-Read for `L^∨` through `(L^∨)^∨ = L` and `covol L^∨ = (covol L)⁻¹`, the scalar law becomes
-`Θ_{L^∨} ∣[k] S = (-i)^k (covol L) Θ_L`. Composing the two laws gives
-`Θ_L ∣[k] (S S) = (-1)^k Θ_L`, the scalar by which `S S = -I` acts in weight `k`
-(`ModularForm.slash_neg_one`); this checks the constant `(-i)^k (covol L)⁻¹` of the law.
+Read for $`L^\vee` through $`(L^\vee)^\vee = L` and
+$`\operatorname{covol}(L^\vee) = (\operatorname{covol}(L))^{-1}`, the scalar law becomes
+$`\Theta_{L^\vee} \mid[k] S = (-i)^k \operatorname{covol}(L) \Theta_L`. Composing the two laws gives
+$`\Theta_L \mid[k] (S S) = (-1)^k \Theta_L`, the scalar by which $`S S = -I` acts in weight $`k`
+({name}`ModularForm.slash_neg_one`); this checks the constant
+$`(-i)^k (\operatorname{covol}(L))^{-1}` of the law.
 
-No integrality is needed for the first two statements. The phase `e(+⟪v, m⟫)` is the one produced
-by Poisson summation with Mathlib's Fourier transform; since `θ_δ = θ_{-δ}`, the vector-valued law
-also holds with the opposite phase (`ZLattice.IsIntegral.sum_discriminantPairingChar_neg`).
+No integrality is needed for the first two statements. The phase $`e(+\langle v, m\rangle)` is the
+one produced by Poisson summation with Mathlib's Fourier transform; since
+$`\theta_{\delta} = \theta_{-\delta}`, the vector-valued law also holds with the opposite phase
+({name}`ZLattice.IsIntegral.sum_discriminantPairingChar_neg`).
 
 ## Main statements
 
-* `ZLattice.thetaCoset_S_smul`: the inversion law at a general translate.
-* `ZLattice.thetaSeries_S_smul`, `ZLattice.thetaSeries_slash_S`: the scalar inversion law.
-* `ZLattice.thetaSeries_dual_slash_S`: the scalar inversion law of the dual lattice.
-* `ZLattice.thetaSeries_slash_S_mul_S`: inverting twice multiplies `Θ_L` by `(-1)^k`.
-* `ZLattice.IsUnimodular.thetaSeries_slash_S`: the scalar inversion law of a unimodular lattice.
-* `ZLattice.IsIntegral.thetaCoset_S_smul`, `ZLattice.IsIntegral.thetaCoset_slash_S`: the
-  vector-valued inversion law, pointwise and in slash form.
+* {forward}`ZLattice.thetaCoset_S_smul`: the inversion law at a general translate.
+* {forward}`ZLattice.thetaSeries_S_smul`, {forward}`ZLattice.thetaSeries_slash_S`: the scalar
+  inversion law.
+* {forward}`ZLattice.thetaSeries_dual_slash_S`: the scalar inversion law of the dual lattice.
+* {forward}`ZLattice.thetaSeries_slash_S_mul_S`: inverting twice multiplies $`\Theta_L` by
+  $`(-1)^k`.
+* {forward}`ZLattice.IsUnimodular.thetaSeries_slash_S`: the scalar inversion law of a unimodular
+  lattice.
+* {forward}`ZLattice.IsIntegral.thetaCoset_S_smul`,
+  {forward}`ZLattice.IsIntegral.thetaCoset_slash_S`: the vector-valued inversion law, pointwise and
+  in slash form.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII §6.
-* W. Ebeling, *Lattices and Codes*, §3.2.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII §6.
+* W. Ebeling, _Lattices and Codes_, §3.2.
 -/
 
 public section
@@ -64,9 +77,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
   {k : ℕ}
 
-/-- **The inversion law of theta series at a general translate**: if `dim E = 2k`, then for every
-`v : E` and `τ ∈ ℍ`,
-`θ_{v+L}(-1/τ) = (covol L)⁻¹ (-i)^k τ^k ∑_{m ∈ L^∨} e(⟪v, m⟫) exp (π i ‖m‖² τ)`. -/
+/-- *The inversion law of theta series at a general translate*: if $`\dim E = 2k`, then for every
+$`v : E` and $`\tau \in \mathbb{H}`,
+$`\theta_{v+L}(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \sum_{m \in L^\vee} e(\langle v, m\rangle) \exp(\pi i \|m\|^2 \tau)`.
+-/
 theorem thetaCoset_S_smul (hk : finrank ℝ E = 2 * k) (v : E) (τ : ℍ) :
     thetaCoset L v (ModularGroup.S • τ) = (covolume L : ℂ)⁻¹ * ((-I) ^ k * (τ : ℂ) ^ k) *
       ∑' m : dual L, cexp (2 * π * I * ⟪v, (m : E)⟫) *
@@ -105,16 +119,16 @@ theorem thetaCoset_S_smul (hk : finrank ℝ E = 2 * k) (v : E) (τ : ℍ) :
         exact tsum_congr fun m ↦ by rw [hF]; ring
     _ = _ := by rw [tsum_mul_left, ← mul_assoc]
 
-/-- **The inversion law of theta series**: if `dim E = 2k`, then for `τ ∈ ℍ`,
-`Θ_L(-1/τ) = (covol L)⁻¹ (-i)^k τ^k Θ_{L^∨}(τ)`. -/
+/-- *The inversion law of theta series*: if $`\dim E = 2k`, then for $`\tau \in \mathbb{H}`,
+$`\Theta_L(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \Theta_{L^\vee}(\tau)`. -/
 theorem thetaSeries_S_smul (hk : finrank ℝ E = 2 * k) (τ : ℍ) :
     thetaSeries L (ModularGroup.S • τ) =
       (covolume L : ℂ)⁻¹ * ((-I) ^ k * (τ : ℂ) ^ k) * thetaSeries (dual L) τ := by
   rw [← thetaCoset_zero, thetaCoset_S_smul L hk, thetaSeries_apply]
   simp
 
-/-- **The inversion law of theta series in slash form**: if `dim E = 2k`, then in weight `k`,
-`Θ_L ∣[k] S = (-i)^k (covol L)⁻¹ Θ_{L^∨}`. -/
+/-- *The inversion law of theta series in slash form*: if $`\dim E = 2k`, then in weight {lean}`k`,
+$`\Theta_L \mid[k] S = (-i)^k (\operatorname{covol}(L))^{-1} \Theta_{L^\vee}`. -/
 theorem thetaSeries_slash_S (hk : finrank ℝ E = 2 * k) :
     thetaSeries L ∣[(k : ℤ)] ModularGroup.S =
       ((-I) ^ k * (covolume L : ℂ)⁻¹) • thetaSeries (dual L) := by
@@ -123,19 +137,22 @@ theorem thetaSeries_slash_S (hk : finrank ℝ E = 2 * k) :
     smul_eq_mul, zpow_neg, zpow_natCast]
   field_simp
 
-/-- **The inversion law of the dual lattice in slash form**: if `dim E = 2k`, then in weight
-`k`, `Θ_{L^∨} ∣[k] S = (-i)^k (covol L) Θ_L`. This is the inversion law of `L^∨`, read through
-`(L^∨)^∨ = L` and `covol L^∨ = (covol L)⁻¹`. -/
+/-- *The inversion law of the dual lattice in slash form*: if $`\dim E = 2k`, then in weight
+{lean}`k`, $`\Theta_{L^\vee} \mid[k] S = (-i)^k \operatorname{covol}(L) \Theta_L`. This is the
+inversion law of {lean}`L^∨`, read through {lean}`(L^∨)^∨ = L` and
+$`\operatorname{covol}(L^\vee) = (\operatorname{covol}(L))^{-1}`. -/
 theorem thetaSeries_dual_slash_S (hk : finrank ℝ E = 2 * k) :
     thetaSeries (dual L) ∣[(k : ℤ)] ModularGroup.S =
       ((-I) ^ k * (covolume L : ℂ)) • thetaSeries L := by
   rw [thetaSeries_slash_S (dual L) hk, covolume_dual, dual_dual, ofReal_inv, inv_inv]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Inverting twice**: if `dim E = 2k`, then in weight `k`, `Θ_L ∣[k] (S S) = (-1)^k Θ_L`.
-The two inversion laws `Θ_L ∣[k] S = (-i)^k (covol L)⁻¹ Θ_{L^∨}` and
-`Θ_{L^∨} ∣[k] S = (-i)^k (covol L) Θ_L` compose to this scalar, which agrees with the action
-`ModularForm.slash_neg_one` of `S S = -I` in weight `k`. In odd weight it is `-1`, not `1`. -/
+/-- *Inverting twice*: if $`\dim E = 2k`, then in weight {lean}`k`,
+$`\Theta_L \mid[k] (S S) = (-1)^k \Theta_L`. The two inversion laws
+$`\Theta_L \mid[k] S = (-i)^k (\operatorname{covol}(L))^{-1} \Theta_{L^\vee}` and
+$`\Theta_{L^\vee} \mid[k] S = (-i)^k \operatorname{covol}(L) \Theta_L` compose to this scalar, which
+agrees with the action {name}`ModularForm.slash_neg_one` of $`S S = -I` in weight {lean}`k`. In odd
+weight it is $`-1`, not $`1`. -/
 theorem thetaSeries_slash_S_mul_S (hk : finrank ℝ E = 2 * k) :
     thetaSeries L ∣[(k : ℤ)] (ModularGroup.S * ModularGroup.S) =
       (-1 : ℂ) ^ k • thetaSeries L := by
@@ -150,8 +167,8 @@ theorem thetaSeries_slash_S_mul_S (hk : finrank ℝ E = 2 * k) :
 
 omit [MeasurableSpace E] [BorelSpace E] in
 variable {L} in
-/-- **The inversion law of a unimodular lattice**: if `L = L^∨` and `dim E = 2k`, then in weight
-`k`, `Θ_L ∣[k] S = (-i)^k Θ_L`. -/
+/-- *The inversion law of a unimodular lattice*: if {lean}`L = L^∨` and $`\dim E = 2k`, then in
+weight {lean}`k`, $`\Theta_L \mid[k] S = (-i)^k \Theta_L`. -/
 theorem IsUnimodular.thetaSeries_slash_S (hU : IsUnimodular L) (hk : finrank ℝ E = 2 * k) :
     thetaSeries L ∣[(k : ℤ)] ModularGroup.S = (-I) ^ k • thetaSeries L := by
   -- The statement involves no measure; the inversion law uses the Borel volume.
@@ -163,10 +180,10 @@ namespace IsIntegral
 
 variable {L}
 
-/-- **The vector-valued inversion law of coset theta series**: if `L` is integral and
-`dim E = 2k`, then for `γ ∈ L^∨` and `τ ∈ ℍ`,
-`θ_{γ+L}(-1/τ) = (covol L)⁻¹ (-i)^k τ^k ∑_{δ ∈ L^∨/L} e(b_L(γ, δ)) θ_{δ+L}(τ)`, a finite sum
-over the discriminant group. -/
+/-- *The vector-valued inversion law of coset theta series*: if {lean}`L` is integral and
+$`\dim E = 2k`, then for $`\gamma \in L^\vee` and $`\tau \in \mathbb{H}`,
+$`\theta_{\gamma+L}(-1/\tau) = (\operatorname{covol}(L))^{-1} (-i)^k \tau^k \sum_{\delta \in L^\vee/L} e(b_L(\gamma, \delta)) \theta_{\delta+L}(\tau)`,
+a finite sum over the discriminant group. -/
 theorem thetaCoset_S_smul (hL : IsIntegral L) [Fintype (DiscriminantGroup L)]
     (hk : finrank ℝ E = 2 * k) (γ : dual L) (τ : ℍ) :
     thetaCoset L γ (ModularGroup.S • τ) = (covolume L : ℂ)⁻¹ * ((-I) ^ k * (τ : ℂ) ^ k) *
@@ -174,7 +191,7 @@ theorem thetaCoset_S_smul (hL : IsIntegral L) [Fintype (DiscriminantGroup L)]
         hL.discriminantPairingChar (Submodule.Quotient.mk γ) δ * thetaCosetClass L δ τ := by
   rw [ZLattice.thetaCoset_S_smul L hk, ← hL.tsum_exp_inner_mul_thetaTerm γ τ]
 
-/-- In weight `k`, inversion sends a coset theta series to a finite linear combination of
+/-- In weight {lean}`k`, inversion sends a coset theta series to a finite linear combination of
 coset theta series, with coefficients given by the discriminant pairing characters. -/
 theorem thetaCoset_slash_S (hL : IsIntegral L) [Fintype (DiscriminantGroup L)]
     (hk : finrank ℝ E = 2 * k) (γ : dual L) :

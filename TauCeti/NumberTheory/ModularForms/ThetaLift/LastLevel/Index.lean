@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Index
 
+set_option doc.verso true
+
 /-!
 # The last-level index of a theta-lift chain
 
@@ -18,11 +20,15 @@ triangular, with the original space as the first block and one block for each li
 out the row weights and the first-lift matrix counts leaves the same residue-field factors
 as for the single lifts, times an inverse power of the twist norm.
 
-This calculation corresponds to `New.Data.exists_stdLevelIndex_lastLevel_eq` in
-[`New/Determinant/Chain/ChainNorms.lean` of grh-lean][chain-norms]; the single-lift factor is
-that of `New.DescentPair.gramFactor_div_card` in `New/Determinant/Norms/AdjointThetaLift.lean`.
+This calculation corresponds to the external grh-lean lemma
+New.Data.exists\_stdLevelIndex\_lastLevel\_eq in [New/Determinant/Chain/ChainNorms.lean of
+grh-lean][chain-norms]; the single-lift factor is that of the external grh-lean lemma
+New.DescentPair.gramFactor\_div\_card in
+[New/Determinant/Norms/AdjointThetaLift.lean][AdjointThetaLift].
 
 [chain-norms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
+
+[AdjointThetaLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean
 -/
 
 public section
@@ -31,8 +37,8 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum IsLocalRing Matrix Numb
 
 namespace TauCeti.ThetaLift
 
-/-- The factor from a twist place of residue size `q` in the Gram operator of a single lift
-from rank `r` to rank `r+t`: `q^(rt) ∏_{i=t+1}^{t+r} (1 - q⁻ⁱ)`. -/
+/-- The factor from a twist place of residue size {lean}`q` in the Gram operator of a single lift
+from rank {lean}`r` to rank $`r+t`: $`q^{rt} \prod_{i=t+1}^{t+r} (1 - q^{-i})`. -/
 def rallisResidueFactor (r t : ℕ) (q : ℚ) : ℚ :=
   q ^ (r * t) * qPochhammer (q⁻¹ ^ (t + 1)) q⁻¹ r
 
@@ -42,13 +48,14 @@ theorem rallisResidueFactor_eq_prod (r t : ℕ) (q : ℚ) :
       ∏ i ∈ Finset.range r, (1 - q⁻¹ ^ (t + 1 + i)) := by
   simp only [rallisResidueFactor, qPochhammer_def, pow_add]
 
-/-- The normalized index of the last level of the chain. For distinct, pairwise non-conjugate
-places `w`, take principal reduction at `A` and block upper triangular reduction at `B`, with
-initial block `N` and `m` copies of `T`. Write `I` for the index in the standard integral
-unitary group, `g₀` and `g j` for the general linear group orders in the initial space and the
-space with `j` extra blocks, and `D` for the first-lift rectangular-matrix count. Then
-`I * g₀ * g(1)^m / g(m) / D^m` is its fixed-place value times the product of the single-lift
-factors at the twist places to the `m`th power, divided by a power of their product norm. -/
+/-- The normalized index of the last level of the chain. For distinct, pairwise non-conjugate places
+{lean}`w`, take principal reduction at {lean}`A` and block upper triangular reduction at {lean}`B`,
+with initial block {lean}`N` and {lean}`m` copies of {lean}`T`. Write $`I` for the index in the
+standard integral unitary group, $`g_0` and $`g(j)` for the general linear group orders in the
+initial space and the space with $`j` extra blocks, and $`D` for the first-lift rectangular-matrix
+count. Then $`I \cdot g_0 \cdot g(1)^m / g(m) / D^m` is its fixed-place value times the product of
+the single-lift factors at the twist places to the {lean}`m`th power, divided by a power of their
+product norm. -/
 theorem relIndex_residueLevel_mul_div_eq_prod_rallisResidueFactor {E A B N T : Type*}
     [Field E] [NumberField E] [IsCMField E] [Fintype A] [Fintype B]
     [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T] (m : ℕ)

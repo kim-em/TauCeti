@@ -9,15 +9,19 @@ public import Mathlib.Data.Matrix.Basic
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.Grid.Signature
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 
+set_option doc.verso true
+
 /-!
 # Ranks and matrix counts in the theta-lift grids
 
-The ordinary and enlarged grids have different block lengths. The enlarged terminal node
-bounds the ranks of both grids, including the off-diagonal nodes. This controls the number
-of finite matrix data in an edge move, and the number of columns to sum in a line Fourier
-transform. The grid conventions and the rank bound `2 * nₘ` are those of `New.Data.gridSpace`
-in `New/Determinant/AuxiliaryForms/PathData.lean` of
+The ordinary and enlarged grids have different block lengths. The enlarged terminal node bounds the
+ranks of both grids, including the off-diagonal nodes. This controls the number of finite matrix
+data in an edge move, and the number of columns to sum in a line Fourier transform. The grid
+conventions and the rank bound $`2 \cdot n_m` are those of the source's grid space definition in
+[New/Determinant/AuxiliaryForms/PathData.lean][PathData] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[PathData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/PathData.lean
 -/
 
 public section
@@ -30,8 +34,8 @@ theorem card_gridIndex (enlarged : Bool) (r t i j : ℕ) :
       (r + enlarged.toNat) + (i * (t + enlarged.toNat) + j * (t - enlarged.toNat)) := by
   simp [GridIndex, Nat.card_eq_fintype_card]
 
-/-- In either grid, the rank of a node with both indices at most `m` is bounded by the rank
-of the enlarged node at `(m, m)`. This includes the case of zero block length. -/
+/-- In either grid, the rank of a node with both indices at most {lean}`m` is bounded by the rank
+of the enlarged node at $`(m, m)`. This includes the case of zero block length. -/
 theorem card_gridIndex_le {enlarged : Bool} {r t i j m : ℕ} (hi : i ≤ m) (hj : j ≤ m) :
     Nat.card (GridIndex enlarged r t i j) ≤ Nat.card (GridIndex true r t m m) := by
   rw [card_gridIndex, card_gridIndex]
@@ -44,7 +48,7 @@ theorem card_gridIndex_le {enlarged : Bool} {r t i j m : ℕ} (hi : i ≤ m) (hj
         gcongr ?_ + m * ?_ <;> omega
       · exact le_rfl
 
-/-- The enlarged terminal node has rank `r + 1 + 2mt` when `t` is positive. -/
+/-- The enlarged terminal node has rank $`r + 1 + 2mt` when {lean}`t` is positive. -/
 theorem card_gridIndex_true_diag {r t m : ℕ} (ht : 0 < t) :
     Nat.card (GridIndex true r t m m) = r + 1 + 2 * m * t := by
   rw [card_gridIndex, Bool.toNat_true, ← Nat.mul_add]
@@ -52,9 +56,9 @@ theorem card_gridIndex_true_diag {r t m : ℕ} (ht : 0 < t) :
   rw [h]
   ring
 
-/-- Every node in either grid has rank at most `2 * (k + m * (t + 1))` when the enlarged stem
-has rank at most `2 * k + m`. In particular this applies when `r + 1 = k + m`, so the bound is
-twice the terminal rank of the source chain. -/
+/-- Every node in either grid has rank at most $`2 \cdot (k + m \cdot (t + 1))` when the enlarged
+stem has rank at most $`2 \cdot k + m`. In particular this applies when $`r + 1 = k + m`, so the
+bound is twice the terminal rank of the source chain. -/
 theorem card_gridIndex_le_two_mul {enlarged : Bool} {r t i j k m : ℕ}
     (hr : r + 1 ≤ 2 * k + m) (hi : i ≤ m) (hj : j ≤ m) :
     Nat.card (GridIndex enlarged r t i j) ≤ 2 * (k + m * (t + 1)) := by

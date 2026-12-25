@@ -14,69 +14,85 @@ import TauCeti.NumberTheory.ModularForms.HeckeSlash.GaloisConjugate
 import TauCeti.NumberTheory.ModularForms.Newforms.Conductor
 import TauCeti.NumberTheory.ModularForms.Newforms.Old.GaloisConjugate
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois conjugates of newforms
 
-Let `σ` be an automorphism of `ℂ`, continuous or not. Every cusp form `f` on `Γ₁(N)` has a
-conjugate: a cusp form on `Γ₁(N)` whose diamond translates have the `q`-expansions of those of
-`f` with `σ` applied to every coefficient (`CuspForm.exists_qExpansion_diamondOpCusp_eq_map`).
-This file shows that the conjugate of a newform is again a newform, of the same level and weight,
-with nebentypus `σ ∘ χ` (Diamond–Shurman, §6.5).
+Let $`\sigma` be an automorphism of $`\mathbb{C}`, continuous or not. Every cusp form $`f` on
+$`\Gamma_1(N)` has a conjugate: a cusp form on $`\Gamma_1(N)` whose diamond translates have the
+$`q`-expansions of those of $`f` with $`\sigma` applied to every coefficient
+({name}`CuspForm.exists_qExpansion_diamondOpCusp_eq_map`). This file shows that the conjugate of a
+newform is again a newform, of the same level and weight, with nebentypus $`\sigma \circ \chi`
+(Diamond–Shurman, §6.5).
 
-The conjugate of `f ∈ S_k(N, χ)` lies in `S_k(N, σ ∘ χ)`, since `σ` carries the identity
-`⟨d⟩ f = χ(d) f` of `q`-expansions to `⟨d⟩ g = σ(χ(d)) g`. At every prime `p`, the relation
-`Tₚ f = c f` is equivalent to a recurrence among the coefficients of `f` whose only constants are
-`χ(p)` and `p^{k-1}`, so `Tₚ g = σ(c) g` follows from it by applying `σ`.
+The conjugate of $`f \in S_k(N, \chi)` lies in $`S_k(N, \sigma \circ \chi)`, since $`\sigma` carries
+the identity $`\langle d\rangle f = \chi(d) f` of $`q`-expansions to
+$`\langle d\rangle g = \sigma(\chi(d)) g`. At every prime $`p`, the relation $`T_p f = c f` is
+equivalent to a recurrence among the coefficients of $`f` whose only constants are $`\chi(p)` and
+$`p^{k-1}`, so $`T_p g = \sigma(c) g` follows from it by applying $`\sigma`.
 
-For a newform `f` the conjugate `g` is therefore a good Hecke eigenvector of `S_k(N, σ ∘ χ)` with
-`a₁(g) = 1` and good eigenvalues `σ(λₚ(f))`. Some newform `h` of a level `M ∣ N`, with nebentypus
-inducing `σ ∘ χ`, has these good eigenvalues
-(`Newform.exists_newform_comp_unitsMap_eq_and_eigenvalue_eq_of_forall_heckeTCuspNat_eq_smul`).
-Conjugating `h` back by `σ⁻¹` and applying the same theorem at level `M` produces a newform of a
-level `M' ∣ M` with the good eigenvalues of `f` and a nebentypus inducing `χ`, so `M' = N` by the
-divisor-level rigidity `Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`, hence `M = N`.
-Finally `g` is a good eigenvector of `S_k(N, χ_h)` with the eigenvalues of `h`, so
-`g = a₁(g) • h = h` (`Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul`),
-and every coefficient of `h`, at the primes dividing the level included, is the conjugate of that
-of `f`.
+For a newform $`f` the conjugate $`g` is therefore a good Hecke eigenvector of
+$`S_k(N, \sigma \circ \chi)` with $`a_1(g) = 1` and good eigenvalues $`\sigma(\lambda_p(f))`. Some
+newform $`h` of a level $`M \mid N`, with nebentypus inducing $`\sigma \circ \chi`, has these good
+eigenvalues
+({name (full := HeckeRing.GL2.Newform.exists_newform_comp_unitsMap_eq_and_eigenvalue_eq_of_forall_heckeTCuspNat_eq_smul)}`Newform.exists_newform_comp_unitsMap_eq_and_eigenvalue_eq_of_forall_heckeTCuspNat_eq_smul`).
+Conjugating $`h` back by $`\sigma^{-1}` and applying the same theorem at level $`M` produces a
+newform of a level $`M' \mid M` with the good eigenvalues of $`f` and a nebentypus inducing $`\chi`,
+so $`M' = N` by the divisor-level rigidity
+{name (full := HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq)}`Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`,
+hence $`M = N`. Finally $`g` is a good eigenvector of $`S_k(N, \chi_h)` with the eigenvalues of
+$`h`, so $`g = a_1(g) \cdot h = h`
+({name (full := HeckeRing.GL2.Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul)}`Newform.eq_qExpansion_coeff_one_smul_of_forall_prime_heckeTCuspNat_eq_smul`),
+and every coefficient of $`h`, at the primes dividing the level included, is the conjugate of that
+of $`f`.
 
-Galois conjugation commutes with primitive twisting: if `g` is the conjugate of `f`, the
-primitive twist of `g` by `σ ∘ ψ` is the conjugate of the primitive twist of `f` by `ψ`. Both are
-newforms with the same nebentypus, read at a common level, and the same eigenvalues at the good
-primes, so they are equal by the uniqueness of primitive twists.
+Galois conjugation commutes with primitive twisting: if $`g` is the conjugate of $`f`, the primitive
+twist of $`g` by $`\sigma \circ \psi` is the conjugate of the primitive twist of $`f` by $`\psi`.
+Both are newforms with the same nebentypus, read at a common level, and the same eigenvalues at the
+good primes, so they are equal by the uniqueness of primitive twists.
 
 Forgetting the nebentypus, every automorphism of ℂ thus carries the positive-index Fourier
 coefficients of a newform to those of a newform of the same level and weight; this weaker form is
 also proved directly through the oldspace. For embeddings of its coefficient field into ℂ,
-`Newforms.Embedding.Realization` gives the unique such newform and the induced nebentypus.
+{forward}`HeckeRing.GL2.Newforms.Embedding.Realization` gives the unique such newform and the
+induced nebentypus.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`: the conjugate of a newform is a
-  newform of the same level with nebentypus `σ ∘ χ`.
-* `HeckeRing.GL2.Newform.exists_newform_qExpansion_coeff_eq_map`: the positive-index
+* {forward}`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map`: the conjugate of a newform is
+  a newform of the same level with nebentypus $`\sigma \circ \chi`.
+* {forward}`HeckeRing.GL2.Newform.exists_newform_qExpansion_coeff_eq_map`: the positive-index
   coefficients of a newform, conjugated, are those of a newform of the same level and weight.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_primitiveTwist_ringHomComp`: Galois conjugation
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_primitiveTwist_ringHomComp`: Galois conjugation
   commutes with primitive twisting.
 
 ## Provenance
 
 The character-space argument, the oldspace argument and the Hecke recurrence follow David Kurniadi
-Angdinata in [LeanBridge](https://github.com/CBirkbeck/LeanBridge), Apache-2.0, commit `ac7c63720660`,
-in `LeanBridge/ForMathlib/NumberTheory/ModularForms/GaloisAction/Gamma1.lean` and
-`LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisConjugateExists.lean`.
-Xiangmiao Yin adapted these proofs to the native newspace and coefficient-field API. We use
-the diamond-compatible conjugation theorem on cusp forms at level Γ₁(N) from
-[David Roe’s formalization](https://github.com/TauCetiProject/TauCeti/commit/65971fdc).
-For realization and uniqueness, see also LeanBridge's
-`Newform/GaloisActionOnNewforms.lean` and `Newform/Embedding.lean`.
+Angdinata in [LeanBridge](https://github.com/CBirkbeck/LeanBridge), Apache-2.0, commit
+[ac7c63720660][LeanBridge-ac7c637], in the files [GaloisAction/Gamma1.lean][Gamma1] and
+[Newform/GaloisConjugateExists.lean][GaloisConjugateExists] under
+LeanBridge/ForMathlib/NumberTheory/ModularForms.
+Xiangmiao Yin adapted these proofs to the native newspace and coefficient-field API. We use the
+diamond-compatible conjugation theorem on cusp forms at level Γ₁(N) from [David Roe’s
+formalization](https://github.com/TauCetiProject/TauCeti/commit/65971fdc). For realization and
+uniqueness, see also LeanBridge's [Newform/GaloisActionOnNewforms.lean][GaloisActionOnNewforms] and
+[Newform/Embedding.lean][Embedding].
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §6.5.
-* P. Deligne and J.-P. Serre, [*Formes modulaires de poids 1*](https://doi.org/10.24033/asens.1277),
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §6.5.
+* P. Deligne and J.-P. Serre, [_Formes modulaires de poids 1_](https://doi.org/10.24033/asens.1277),
   §2.7.
+
+[LeanBridge-ac7c637]: https://github.com/CBirkbeck/LeanBridge/tree/ac7c63720660d7eb627d0436dbf087afd2a1bf5a
+[Gamma1]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/GaloisAction/Gamma1.lean
+[GaloisConjugateExists]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisConjugateExists.lean
+[GaloisActionOnNewforms]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisActionOnNewforms.lean
+[Embedding]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/Embedding.lean
 -/
 
 public section
@@ -122,10 +138,10 @@ theorem exists_newform_qExpansion_coeff_eq_map (f : Newform N k) (σ : ℂ ≃+*
   have hGF : G.toCuspForm = F := hg
   exact ⟨G, fun n ↦ by simp [hGF, hQ]⟩
 
-/-- The conjugate `G` of a newform `f` by `σ` lies in `S_k(N, σ ∘ χ)`, has the `q`-expansion of `f`
-with `σ` applied to every coefficient, and is a good Hecke eigenvector with the conjugated good
-eigenvalues of `f`. These good eigenvalues are those of a newform of a level `M ∣ N` whose
-nebentypus induces `σ ∘ χ`. -/
+/-- The conjugate $`G` of a newform {lean}`f` by {name}`σ` lies in $`S_k(N, \sigma \circ \chi)`, has
+the $`q`-expansion of {lean}`f` with {name}`σ` applied to every coefficient, and is a good Hecke
+eigenvector with the conjugated good eigenvalues of {lean}`f`. These good eigenvalues are those of a
+newform of a level $`M \mid N` whose nebentypus induces $`\sigma \circ \chi`. -/
 private theorem exists_conj_and_newform_eigenvalue_eq (f : Newform N k) (σ : ℂ ≃+* ℂ) :
     ∃ G ∈ cuspFormCharSpace k ((Units.map σ.toMonoidHom).comp f.χ),
       qExpansion 1 G = PowerSeries.map (σ : ℂ →+* ℂ) (qExpansion 1 f.toCuspForm) ∧
@@ -147,10 +163,11 @@ private theorem exists_conj_and_newform_eigenvalue_eq (f : Newform N k) (σ : �
     exists_newform_comp_unitsMap_eq_and_eigenvalue_eq_of_forall_heckeTCuspNat_eq_smul hGχ hG0
       hGeig⟩
 
-/-- **The Galois conjugate of a newform is a newform** (Diamond–Shurman, §6.5). For a
-newform `f` of level `N`, weight `k` and nebentypus `χ`, and an automorphism `σ` of `ℂ`, there is a
-newform `g` of the same level and weight with nebentypus `σ ∘ χ` whose `q`-expansion is that of
-`f` with `σ` applied to every coefficient. -/
+/-- *The Galois conjugate of a newform is a newform* (Diamond–Shurman, §6.5). For a newform
+{lean}`f` of level {lean}`N`, weight {lean}`k` and nebentypus $`\chi`, and an automorphism {name}`σ`
+of $`\mathbb{C}`, there is a newform $`g` of the same level and weight with nebentypus
+$`\sigma \circ \chi` whose $`q`-expansion is that of {lean}`f` with {name}`σ` applied to every
+coefficient. -/
 theorem exists_χ_eq_and_qExpansion_eq_map (f : Newform N k) (σ : ℂ ≃+* ℂ) :
     ∃ g : Newform N k, g.χ = (Units.map σ.toMonoidHom).comp f.χ ∧
       qExpansion 1 g.toCuspForm = PowerSeries.map (σ : ℂ →+* ℂ) (qExpansion 1 f.toCuspForm) := by
@@ -177,10 +194,10 @@ theorem exists_χ_eq_and_qExpansion_eq_map (f : Newform N k) (σ : ℂ ≃+* ℂ
   rw [hG₁, one_smul] at hGh
   exact ⟨h, hhχ, by rw [← hGh, hG]⟩
 
-/-- **Galois conjugation commutes with primitive twisting.** Let `σ` be an automorphism of `ℂ`
-and `g` a newform whose coefficients are the conjugates by `σ` of those of `f`. Then the
-coefficients of the primitive twist of `g` by `σ ∘ ψ` are the conjugates by `σ` of those of the
-primitive twist of `f` by `ψ`. -/
+/-- *Galois conjugation commutes with primitive twisting.* Let {name}`σ` be an automorphism of
+$`\mathbb{C}` and {lean}`g` a newform whose coefficients are the conjugates by {name}`σ` of those of
+{lean}`f`. Then the coefficients of the primitive twist of {lean}`g` by $`\sigma \circ \psi` are the
+conjugates by {name}`σ` of those of the primitive twist of {lean}`f` by {lean}`ψ`. -/
 theorem qExpansion_coeff_primitiveTwist_ringHomComp {M : ℕ} [NeZero M] {R : ℕ} [NeZero R]
     (f : Newform N k) (ψ : DirichletCharacter ℂ M) (σ : ℂ ≃+* ℂ) (g : Newform R k)
     (hg : ∀ n : ℕ+,

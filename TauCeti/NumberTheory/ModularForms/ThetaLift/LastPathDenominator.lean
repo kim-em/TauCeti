@@ -10,19 +10,25 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamificationBudget
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Row.Budget
 
+set_option doc.verso true
+
 /-!
 # Denominators of periods along two theta-lift chains
 
-A last-path period sums pairings of endpoints of two chains. A scalar clearing the
-branching pairings and a common denominator for each edge yield a single denominator
-for the whole sum, with no factor for the number of its terms. We bound this denominator
-at the separated scales of the theta-lift construction. The algebraic clearance is given
-by `Submodule.mul_pow_mul_sum_pairing_mem_of_chain` in the submodule chain denominator API.
+A last-path period sums pairings of endpoints of two chains. A scalar clearing the branching
+pairings and a common denominator for each edge yield a single denominator for the whole sum, with
+no factor for the number of its terms. We bound this denominator at the separated scales of the
+theta-lift construction. The algebraic clearance is given by
+{name (scope := "TauCeti.Algebra.Module.Submodule.ChainDenominator")}`Submodule.mul_pow_mul_sum_pairing_mem_of_chain`
+in the submodule chain denominator API.
 
-The denominator and scale are those of `New.Data.liftDenominator` and
-`New.Data.exists_mul_lastPathPeriod_mem_embValRing` in
-`grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean` of
+The denominator and scale are those of the source's lift denominator definition and
+[`New.Data.exists_mul_lastPathPeriod_mem_embValRing`][SpanningForms-223] in
+[grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean][SpanningForms] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[SpanningForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
+[SpanningForms-223]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean#L223
 -/
 
 public section
@@ -35,8 +41,8 @@ open Real
 
 variable {P : Parameters} {vacuumBound : ℝ≥0} {x : ℕ}
 
-/-- A common denominator candidate for a single last-path edge. Here `f` is the number
-of infinite places and `2 * n` bounds the ranks at the nodes. The two factors budget the
+/-- A common denominator candidate for a single last-path edge. Here {lean}`f` is the number
+of infinite places and $`2 \cdot n` bounds the ranks at the nodes. The two factors budget the
 change to standard data and the boxes of the weight diagram, respectively. -/
 def lastPathEdgeDenominator (D : AdmissibleData P vacuumBound x) (f n : ℕ) : ℕ :=
   ((D.p₀ * D.p₁) ^ D.b) ^ (2 * f * (2 * n) ^ 2) *
@@ -119,7 +125,7 @@ theorem log_lastPathEdgeDenominator_le (D : AdmissibleData P vacuumBound x) {f n
       exact (by norm_num : (2039 : ℝ) ≤ 64 ^ 4).trans (pow_le_pow_left₀ (by norm_num) hx _)
 
 /-- At admissible cutoffs, the edge denominators for both halves and a branching-pairing
-factor of log size at most `x^98 b²` fit in `exp (x^99 b²)`. -/
+factor of log size at most $`x^{98} b^2` fit in $`\exp (x^{99} b^2)`. -/
 theorem mul_lastPathEdgeDenominator_pow_le_exp (D : AdmissibleData P vacuumBound x) {f n a : ℕ}
     (hf : f ≤ x ^ 12) (hn : n ≤ x ^ 7) (ha : log (a : ℝ) ≤ (x : ℝ) ^ 98 * (D.b : ℝ) ^ 2) :
     ((a * D.lastPathEdgeDenominator f n ^ (2 * (2 ^ D.e)) : ℕ) : ℝ) ≤

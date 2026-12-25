@@ -10,26 +10,33 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.SelfDual
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.IntermediateField
 import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Classification
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation on the coefficient field of a newform
 
-A newform and its dual generate the same coefficient field (`coefficientField_conj`).
-Complex conjugation restricts to the involution `coefficientFieldConj` on this field. It is
-the identity exactly when the newform is self-dual (`coefficientFieldConj_eq_one_iff`).
+A newform and its dual generate the same coefficient field
+({forward (full := HeckeRing.GL2.Newform.coefficientField_conj)}`coefficientField_conj`). Complex
+conjugation restricts to the involution
+{forward (full := HeckeRing.GL2.Newform.coefficientFieldConj)}`coefficientFieldConj` on this field.
+It is the identity exactly when the newform is self-dual
+({forward (full := HeckeRing.GL2.Newform.coefficientFieldConj_eq_one_iff)}`coefficientFieldConj_eq_one_iff`).
 These results supply the involution used to classify totally real and CM coefficient fields in
-`TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM`.
+{module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM`.
 
 ## Provenance
 
 The restricted involution and its self-duality criterion follow David Kurniadi Angdinata's
-[LeanBridge implementation](https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/CoefficientFieldCM.lean#L172-L212) (Apache-2.0).
-Xiangmiao Yin proved stability using Tau Ceti’s good- and bad-prime coefficient formulas
-and constructed the restriction with the intermediate-field map equivalence.
+[LeanBridge
+implementation](https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/CoefficientFieldCM.lean#L172-L212)
+(Apache-2.0). Xiangmiao Yin proved stability using Tau Ceti’s good- and bad-prime coefficient
+formulas and constructed the restriction with the intermediate-field map equivalence.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.17.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.17.
 -/
 
 public section

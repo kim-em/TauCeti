@@ -13,47 +13,57 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
 import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
 import TauCeti.NumberTheory.ModularForms.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta series of D₄
 
-The root lattice `D₄ = IntegralLattice.checkerboardLattice 4` has rank `4`, level `2`, and square
-signed discriminant `4 = 2²`. Its nebentypus is therefore trivial, so `ZLattice.thetaFormGamma0`
-bundles the theta series of its real model as a weight-two modular form
-`thetaFormRealModelCheckerboardLatticeFour` on `Γ₀(2)`.
+The root lattice
+{forward_lean (ns := TauCeti.IntegralLattice)}`D₄ = IntegralLattice.checkerboardLattice 4` has rank
+$`4`, level $`2`, and square signed discriminant $`4 = 2^2`. Its nebentypus is therefore trivial, so
+{name}`ZLattice.thetaFormGamma0` bundles the theta series of its real model as a weight-two modular
+form
+{forward (full := TauCeti.IntegralLattice.thetaFormRealModelCheckerboardLatticeFour)}`thetaFormRealModelCheckerboardLatticeFour`
+on $`\Gamma_0(2)`.
 
-By the Sturm bound on `Γ₀(2)` (weight two and index three, so `⌊6 / 12⌋ = 0` and only the constant
-coefficient enters), this modular form equals `-EisensteinSeries.correctedE2 2`, namely
-`2 E₂(2τ) - E₂(τ)`. In particular no enumeration of roots enters the identity. Its Fourier
-coefficients give the representation numbers `r_{D₄}(2m) = 24 ∑_{d ∣ m, d odd} d` of the rational
-lattice and the convergent `q`-series expansion of `Θ_{D₄}`.
+By the Sturm bound on $`\Gamma_0(2)` (weight two and index three, so $`\lfloor6 / 12\rfloor = 0` and
+only the constant coefficient enters), this modular form equals
+{forward_lean (ns := TauCeti.IntegralLattice)}`-EisensteinSeries.correctedE2 2`, namely
+$`2 E_2(2\tau) - E_2(\tau)`. In particular no enumeration of roots enters the identity. Its Fourier
+coefficients give the representation numbers $`r_{D_4}(2m) = 24 \sum_{d \mid m,\ d \text{ odd}} d`
+of the rational lattice and the convergent $`q`-series expansion of $`\Theta_{D_4}`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.thetaFormRealModelCheckerboardLatticeFour`: the theta series of the
-  real model of `D₄`, bundled as a weight-two modular form on `Γ₀(2)`.
+* {forward}`TauCeti.IntegralLattice.thetaFormRealModelCheckerboardLatticeFour`: the theta series of
+  the real model of $`D_4`, bundled as a weight-two modular form on $`\Gamma_0(2)`.
 
 ## Main statements
 
-* `TauCeti.IntegralLattice.nebentypus_realModel_checkerboardLattice_four`: the nebentypus of the
-  real model of `D₄` is trivial.
-* `TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_slash_of_mem_Gamma0`:
-  `Θ_{D₄} ∣[2] A = Θ_{D₄}` for every `A ∈ Γ₀(2)`.
-* `TauCeti.IntegralLattice.thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2`,
-  `TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four`,
-  `TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_apply`: equality of
-  `Θ_{D₄}` with `-EisensteinSeries.correctedE2 2` (`2 E₂(2τ) - E₂(τ)`), as modular forms in
-  `M₂(Γ₀(2))`, as functions on `ℍ`, and pointwise at `τ ∈ ℍ`.
-* `TauCeti.IntegralLattice.representationNumber_checkerboardLattice_four_two_mul`,
-  `TauCeti.IntegralLattice.representationNumber_checkerboardLattice_four_two`:
-  `r_{D₄}(2m) = 24 ∑_{d ∣ m, d odd} d` for `m ≠ 0`, and `r_{D₄}(2) = 24`.
-* `TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_eq_tsum`: the convergent
-  expansion `Θ_{D₄}(τ) = 1 + 24 ∑_{m ≥ 1} (∑_{d ∣ m, d odd} d) q^m`.
+* {forward}`TauCeti.IntegralLattice.nebentypus_realModel_checkerboardLattice_four`: the nebentypus
+  of the real model of $`D_4` is trivial.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_slash_of_mem_Gamma0`:
+  $`\Theta_{D_4} \mid[2] A = \Theta_{D_4}` for every $`A \in \Gamma_0(2)`.
+* {forward}`TauCeti.IntegralLattice.thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2`,
+  {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four`,
+  {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_apply`: equality
+  of $`\Theta_{D_4}` with
+  {forward_lean (ns := TauCeti.IntegralLattice)}`-EisensteinSeries.correctedE2 2`
+  ($`2 E_2(2\tau) - E_2(\tau)`), as modular forms in $`M_2(\Gamma_0(2))`, as functions on
+  $`\mathbb{H}`, and pointwise at $`\tau \in \mathbb{H}`.
+* {forward}`TauCeti.IntegralLattice.representationNumber_checkerboardLattice_four_two_mul`,
+  {forward}`TauCeti.IntegralLattice.representationNumber_checkerboardLattice_four_two`:
+  $`r_{D_4}(2m) = 24 \sum_{d \mid m,\ d \text{ odd}} d` for $`m \ne 0`, and $`r_{D_4}(2) = 24`.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_checkerboardLattice_four_eq_tsum`: the
+  convergent expansion
+  $`\Theta_{D_4}(\tau) = 1 + 24 \sum_{m \ge 1} \left(\sum_{d \mid m,\ d \text{ odd}} d\right) q^m`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, third edition, Chapter 3.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 2, §2.3.
+* W. Ebeling, _Lattices and Codes_, third edition, Chapter 3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 2, §2.3.
 -/
 
 public section
@@ -63,7 +73,7 @@ open scoped MatrixGroups ArithmeticFunction.sigma
 
 namespace TauCeti.IntegralLattice
 
-/-- The nebentypus of the real model of `D₄` is trivial, since its signed discriminant `4` is a
+/-- The nebentypus of the real model of $`D_4` is trivial, since its signed discriminant $`4` is a
 square. -/
 @[simp]
 theorem nebentypus_realModel_checkerboardLattice_four (R : Type*) [CommRing R] [NeZero (2 : R)] :
@@ -72,9 +82,10 @@ theorem nebentypus_realModel_checkerboardLattice_four (R : Type*) [CommRing R] [
   (ZLattice.IsEven.nebentypus_eq_one_iff_isSquare _ _).mpr
     ⟨2, by rw [signedDiscr_realModel_checkerboardLattice_four]; norm_num⟩
 
-/-- **Modularity of `Θ_{D₄}` on `Γ₀(2)`**: the theta series of the real model of `D₄`, bundled as a
-weight-two modular form on `Γ₀(2)` via `ZLattice.thetaFormGamma0` from the lattice invariants
-`level D₄ = 2` and `signedDiscr D₄ = 4 = 2²`. -/
+/-- *Modularity of $`\Theta_{D_4}` on $`\Gamma_0(2)`*: the theta series of the real model of $`D_4`,
+bundled as a weight-two modular form on $`\Gamma_0(2)` via {name}`ZLattice.thetaFormGamma0` from the
+lattice invariants $`\operatorname{level}(D_4) = 2` and
+$`\operatorname{signedDiscr}(D_4) = 4 = 2^2`. -/
 noncomputable def thetaFormRealModelCheckerboardLatticeFour :
     ModularForm ((Gamma0 2).map (mapGL ℝ)) 2 :=
   (ZLattice.thetaFormGamma0
@@ -83,7 +94,7 @@ noncomputable def thetaFormRealModelCheckerboardLatticeFour :
     (nebentypus_realModel_checkerboardLattice_four ℂ)).mcast rfl
     (by rw [level_realModel_checkerboardLattice_four])
 
-/-- The underlying function of the bundled `D₄` theta form is the lattice theta series. -/
+/-- The underlying function of the bundled $`D_4` theta form is the lattice theta series. -/
 @[simp]
 theorem coe_thetaFormRealModelCheckerboardLatticeFour :
     ⇑thetaFormRealModelCheckerboardLatticeFour =
@@ -92,8 +103,8 @@ theorem coe_thetaFormRealModelCheckerboardLatticeFour :
   dsimp only [thetaFormRealModelCheckerboardLatticeFour, ModularForm.coe_mcast]
   exact ZLattice.coe_thetaFormGamma0 _ _ _
 
-/-- The theta series of the real model of `D₄` is invariant in weight two under every matrix
-`A ∈ Γ₀(2)`. -/
+/-- The theta series of the real model of $`D_4` is invariant in weight two under every matrix
+$`A \in \Gamma_0(2)`. -/
 theorem thetaSeries_realModel_checkerboardLattice_four_slash_of_mem_Gamma0 {A : SL(2, ℤ)}
     (hA : A ∈ Gamma0 2) :
     ZLattice.thetaSeries ((checkerboardLattice 4).realModel (isPosDef_checkerboardLattice 4))
@@ -105,8 +116,8 @@ theorem thetaSeries_realModel_checkerboardLattice_four_slash_of_mem_Gamma0 {A : 
   exact thetaFormRealModelCheckerboardLatticeFour.slash_action_eq' _
     (Subgroup.mem_map_of_mem _ hA)
 
-/-- As weight-two modular forms on `Γ₀(2)`, the theta form of the real model of `D₄` equals
-`-EisensteinSeries.correctedE2 2`, namely `2 E₂(2τ) - E₂(τ)`. -/
+/-- As weight-two modular forms on $`\Gamma_0(2)`, the theta form of the real model of $`D_4` equals
+{lean}`-EisensteinSeries.correctedE2 2`, namely $`2 E_2(2\tau) - E_2(\tau)`. -/
 theorem thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2 :
     thetaFormRealModelCheckerboardLatticeFour = -EisensteinSeries.correctedE2 2 := by
   have hi : Nat.card (𝒮ℒ ⧸ ((Gamma0 2).map (mapGL ℝ)).subgroupOf 𝒮ℒ) = 3 := by
@@ -123,7 +134,7 @@ theorem thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2 :
     map_neg, EisensteinSeries.qExpansion_coeff_correctedE2]
   norm_num
 
-/-- The theta series of the real D₄ lattice is `2 E₂(2τ) - E₂(τ)`. -/
+/-- The theta series of the real D₄ lattice is $`2 E_2(2\tau) - E_2(\tau)`. -/
 @[simp]
 theorem thetaSeries_realModel_checkerboardLattice_four :
     ZLattice.thetaSeries ((checkerboardLattice 4).realModel (isPosDef_checkerboardLattice 4)) =
@@ -131,7 +142,7 @@ theorem thetaSeries_realModel_checkerboardLattice_four :
   rw [← coe_thetaFormRealModelCheckerboardLatticeFour,
     thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2]
 
-/-- Pointwise on the upper half-plane, `Θ_{D₄}(τ) = 2 E₂(2τ) - E₂(τ)`. -/
+/-- Pointwise on the upper half-plane, $`\Theta_{D_4}(\tau) = 2 E_2(2\tau) - E_2(\tau)`. -/
 theorem thetaSeries_realModel_checkerboardLattice_four_apply (τ : ℍ) :
     ZLattice.thetaSeries ((checkerboardLattice 4).realModel (isPosDef_checkerboardLattice 4)) τ =
       2 * _root_.EisensteinSeries.E2 (scaleGL 2 • τ) - _root_.EisensteinSeries.E2 τ := by
@@ -140,8 +151,8 @@ theorem thetaSeries_realModel_checkerboardLattice_four_apply (τ : ℍ) :
   push_cast
   ring
 
-/-- For `m ≠ 0`, the number of vectors of norm `2m` in `D₄` is `24` times the sum of the
-odd divisors of `m`. -/
+/-- For $`m \ne 0`, the number of vectors of norm $`2m` in $`D_4` is $`24` times the sum of the
+odd divisors of {lean}`m`. -/
 theorem representationNumber_checkerboardLattice_four_two_mul {m : ℕ} (hm : m ≠ 0) :
     (checkerboardLattice 4).representationNumber (2 * m) =
       24 * ∑ d ∈ m.divisors with Odd d, d := by
@@ -158,15 +169,16 @@ theorem representationNumber_checkerboardLattice_four_two_mul {m : ℕ} (hm : m 
   push_cast at hs ⊢
   linear_combination -hc + 24 * hs
 
-/-- `D₄` has `24` vectors of norm `2` (its minimal vectors). -/
+/-- $`D_4` has $`24` vectors of norm $`2` (its minimal vectors). -/
 theorem representationNumber_checkerboardLattice_four_two :
     (checkerboardLattice 4).representationNumber 2 = 24 := by
   have h := representationNumber_checkerboardLattice_four_two_mul (m := 1) one_ne_zero
   norm_num [Finset.sum_filter] at h ⊢
   exact h
 
-/-- The classical expansion `Θ_{D₄}(τ) = 1 + 24 ∑_{m ≥ 1} (∑_{d ∣ m, d odd} d) q^m`,
-where `q = exp (2 π i τ)`. -/
+/-- The classical expansion
+$`\Theta_{D_4}(\tau) = 1 + 24 \sum_{m \ge 1} \left(\sum_{d \mid m,\ d \text{ odd}} d\right) q^m`,
+where $`q = \exp(2 \pi i \tau)`. -/
 theorem thetaSeries_realModel_checkerboardLattice_four_eq_tsum (τ : ℍ) :
     ZLattice.thetaSeries ((checkerboardLattice 4).realModel (isPosDef_checkerboardLattice 4)) τ =
       1 + 24 * ∑' m : ℕ, (∑ d ∈ (m + 1).divisors with Odd d, (d : ℂ)) *

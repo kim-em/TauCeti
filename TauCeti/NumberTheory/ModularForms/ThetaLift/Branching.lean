@@ -9,29 +9,44 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Branching.Columns
 public import TauCeti.NumberTheory.ThetaLift.LiftDiagram
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The branching exponent of a definite theta-lift chain
 
 The weight at the top of the definite chain has columns of height one and at the
 successive starting ranks of the lifts. To branch to the corank-one space, keep the
 same number of columns at each starting rank and shorten all the other columns by one.
-For a chain of `m + 1` lifts, the resulting interlacing pair has branching exponent
-`a - (m + 1) * g`, where `a` counts the extra height-one columns and `g` is the half-gap
+For a chain of $`m + 1` lifts, the resulting interlacing pair has branching exponent
+$`a - (m + 1) g`, where $`a` counts the extra height-one columns and $`g` is the half-gap
 between lift weights. This exponent determines the power of the level generator in the
 restriction map.
 
 ## Provenance
 
-The diagram comparisons follow `New.Data.liftDiagram_eq_sum_columnCount`,
-`New.Data.liftDiagram` and `New.Data.weightX_succ` in [ShortProof].
-The column multiplicities, weights and exponent follow `New.Data.columnCount`,
-`New.Data.keptColumns`, `New.Data.weightX_eq`, `New.Data.weightY_eq` and
-`New.Data.branchExponent_eq` in the same file.
+The diagram comparisons follow
+[New.Data.liftDiagram\_eq\_sum\_columnCount][Weights-291],
+[New.Data.liftDiagram][Weights-186] and [New.Data.weightX\_succ][Weights-192] in \[ShortProof\].
+The column multiplicities, weights and exponent follow [New.Data.columnCount][Weights-53],
+[New.Data.keptColumns][Weights-77], [New.Data.weightX\_eq][Weights-343],
+[New.Data.weightY\_eq][Weights-535] and [New.Data.branchExponent\_eq][Weights-617] in the same file.
 
 ## References
 
-* [ShortProof]: [grh-lean](https://github.com/lsernau/grh-lean), commit `72fead1`,
-  `grh/src/New/UpperBound/Objects/Weights.lean`.
+* \[ShortProof\]: [grh-lean](https://github.com/lsernau/grh-lean), commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+  [grh/src/New/UpperBound/Objects/Weights.lean][Weights].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Weights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean
+[Weights-291]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L291
+[Weights-186]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L186
+[Weights-192]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L192
+[Weights-53]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L53
+[Weights-77]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L77
+[Weights-343]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L343
+[Weights-535]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L535
+[Weights-617]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L617
 -/
 
 public section
@@ -40,15 +55,16 @@ open Finset
 
 namespace TauCeti.ThetaLift
 
-/-- The multiplicity at height `h` in a definite chain with `m` steps, initial rank `k`
-and rank increment `2 * step`. There are `a` extra height-one columns, `first` columns
-at rank `k`, and `tail` columns at each of the later starting ranks. -/
+/-- The multiplicity at height {lean}`h` in a definite chain with {lean}`m` steps, initial rank
+{lean}`k` and rank increment {lean}`2 * step`. There are {lean}`a` extra height-one columns,
+{lean}`first` columns at rank {lean}`k`, and {lean}`tail` columns at each of the later starting
+ranks. -/
 def definiteColumnCount (k step m a first tail h : ℕ) : ℕ :=
   (if h = 1 then a else 0) +
     ∑ j ∈ range m, if h = k + j * (2 * step) then (if j = 0 then first else tail) else 0
 
 /-- The column count is the sum of the contributions from the height-one columns and from
-all lifts with starting rank `h`. -/
+all lifts with starting rank {lean}`h`. -/
 theorem definiteColumnCount_def (k step m a first tail h : ℕ) :
     definiteColumnCount k step m a first tail h = (if h = 1 then a else 0) +
       ∑ j ∈ range m, if h = k + j * (2 * step) then (if j = 0 then first else tail) else 0 :=
@@ -106,16 +122,16 @@ lies strictly between zero and the final rank. -/
   rw [sum_congr rfl (fun j hj ↦ ite_eq_left (hmem j hj)), sum_range_succ']
   simp [add_assoc, add_comm]
 
-/-- The highest weight at the top of a chain of `m + 1` definite theta lifts, with determinant
-shift `e`. Here `step` is half the rank increment, `g` is the half-gap, and `κ₁` is the first
-lift weight. -/
+/-- The highest weight at the top of a chain of $`m + 1` definite theta lifts, with determinant
+shift {lean}`e`. Here {lean}`step` is half the rank increment, {lean}`g` is the half-gap, and
+{lean}`κ₁` is the first lift weight. -/
 def definiteTopWeight (k step m a g κ₁ : ℕ) (e : ℤ) :
     Fin (k + (m + 1) * (2 * step) - 1 + 1) → ℤ :=
   let c := definiteColumnCount k step (m + 1) a (κ₁ - (k / 2 + step)) (2 * (g - step))
   fun i ↦ columnHighestWeight (k + (m + 1) * (2 * step) - 1 + 1) c e i
 
-/-- The corank-one highest weight obtained by keeping `g - step` columns at each starting
-rank and shortening the other columns by one. Its determinant shift is `e`. -/
+/-- The corank-one highest weight obtained by keeping {lean}`g - step` columns at each starting
+rank and shortening the other columns by one. Its determinant shift is {lean}`e`. -/
 def definiteBottomWeight (k step m a g κ₁ : ℕ) (e : ℤ) :
     Fin (k + (m + 1) * (2 * step) - 1) → ℤ :=
   let c := definiteColumnCount k step (m + 1) a (κ₁ - (k / 2 + step)) (2 * (g - step))
@@ -139,8 +155,8 @@ theorem definiteBottomWeight_apply (k step m a g κ₁ : ℕ) (e : ℤ)
           (definiteColumnCount k step (m + 1) 0 (g - step) (g - step))) e i := (rfl)
 
 /-- The definite weights interlace if the prescribed kept columns fit within the top weight
-at every positive column height below the top rank. The bound `k / 2 + g ≤ κ₁` suffices
-by `definiteColumnCount_mono`, but when `k = 1` extra height-one columns can also cover
+at every positive column height below the top rank. The bound $`k / 2 + g \le \kappa_1` suffices
+by {name}`definiteColumnCount_mono`, but when $`k = 1` extra height-one columns can also cover
 kept columns at the first starting rank. -/
 theorem interlaces_definiteTopWeight_definiteBottomWeight (k step m a g κ₁ : ℕ) (e : ℤ)
     (hle : ∀ h ∈ Ioo 0 (k + (m + 1) * (2 * step) - 1 + 1),
@@ -173,7 +189,7 @@ theorem definiteBranchExponent_def (k step m a g κ₁ : ℕ) :
       ∑ i, definiteBottomWeight k step m a g κ₁
         ((k / 2 : ℕ) + (m : ℤ) * step - ((κ₁ : ℤ) + m * (2 * (g : ℤ)))) i := (rfl)
 
-/-- The branching exponent for the last diagonal coordinate is `a - (m + 1) * g`. -/
+/-- The branching exponent for the last diagonal coordinate is $`a - (m + 1) \cdot g`. -/
 theorem definiteBranchExponent_eq {k step g κ₁ : ℕ} (hk : 0 < k) (hs : 0 < step)
     (hg : step ≤ g) (hκ : k / 2 + g ≤ κ₁) (m a : ℕ) :
     definiteBranchExponent k step m a g κ₁ = (a : ℤ) - (m + 1 : ℤ) * g := by
@@ -200,12 +216,12 @@ theorem definiteBranchExponent_eq {k step g κ₁ : ℕ} (hk : 0 < k) (hs : 0 < 
   push_cast
   ring
 
-/-! ## Reading consecutive weights from lift diagrams
+/-! # Reading consecutive weights from lift diagrams
 
-Here `step` is half the rank increment, whereas `liftDiagram` takes the full increment.
-The base weight `κ` corresponds to first lift weight `κ + 3 * g`. -/
+Here $`\mathit{step}` is half the rank increment, whereas {name}`liftDiagram` takes the full
+increment. The base weight $`\kappa` corresponds to first lift weight $`\kappa + 3 \cdot g`. -/
 
-/-- The columns of a chain of `j + 1` lifts give the rows of the diagram at step `j`.
+/-- The columns of a chain of $`j + 1` lifts give the rows of the diagram at step {lean}`j`.
 The sum stops at the old rank, including columns of full height there. -/
 theorem rowLen_liftDiagram_eq_sum_definiteColumnCount (k step j a κ g i : ℕ) :
     (liftDiagram k (2 * step) j a κ g).rowLen i =
@@ -219,7 +235,7 @@ theorem rowLen_liftDiagram_eq_sum_definiteColumnCount (k step j a κ g i : ℕ) 
   rw [rowLen_liftDiagram_eq_zero (le_of_not_gt hi), Ioc_eq_empty hi, sum_empty]
 
 /-- The weight after a lift is the diagram extended by zero and shifted by the determinant
-exponent `e`. For the chain this exponent is the previous half-rank minus the lift weight. -/
+exponent {lean}`e`. For the chain this exponent is the previous half-rank minus the lift weight. -/
 theorem definiteTopWeight_eq_rowLen_liftDiagram {k step j : ℕ}
     (hr : 0 < k + j * (2 * step)) (hs : 0 < step) (a κ g : ℕ) (e : ℤ)
     (i : Fin (k + (j + 1) * (2 * step) - 1 + 1)) :
@@ -239,7 +255,7 @@ theorem definiteTopWeight_eq_rowLen_liftDiagram {k step j : ℕ}
   rw [definiteColumnCount_of_gt_lastRank hgt, ite_eq_right hne, Nat.cast_zero]
 
 /-- On the old rows, the next diagram is the current weight plus the next lift weight
-minus half the next rank. Here `w` is the current lift weight, so the next is `w + 2g`. -/
+minus half the next rank. Here {lean}`w` is the current lift weight, so the next is $`w + 2g`. -/
 theorem rowLen_liftDiagram_succ_eq_definiteTopWeight {k step j g : ℕ}
     (hs : 0 < step) (hg : step ≤ g) (a κ : ℕ) (w : ℤ)
     (i : Fin (k + (j + 1) * (2 * step) - 1 + 1)) :

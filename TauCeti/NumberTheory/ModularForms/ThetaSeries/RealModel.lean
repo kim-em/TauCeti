@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Module.ZLattice.ModelShell
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.QExpansion
 
+set_option doc.verso true
+
 /-!
 # Theta coefficients of a rational lattice's real model
 
-For a positive definite integral lattice `M`, the coefficients of the theta series of
-`M.realModel hM` are the rational lattice's existing representation numbers. For an even lattice
-the coefficient of `q^m`, with `q = exp (2 π i τ)`, is `M.representationNumber (2 * m)`.
-For any integral lattice the period-two coefficient is `M.representationNumber m`.
+For a positive definite integral lattice $`M`, the coefficients of the theta series of
+$`\operatorname{realModel}(M, hM)` are the rational lattice's existing representation numbers. For
+an even lattice the coefficient of $`q^m`, with $`q = \exp(2 \pi i \tau)`, is
+$`\operatorname{representationNumber}_M(2m)`. For any integral lattice the period-two coefficient is
+$`\operatorname{representationNumber}_M(m)`.
 
 These statements combine the real theta expansion with the shell comparison under scalar
 extension. They let computations in the rational model supply coefficients for analytic theta
@@ -22,7 +25,7 @@ identities without choosing Euclidean coordinates or recounting vectors.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 2.
+* W. Ebeling, _Lattices and Codes_, Chapter 2.
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
   (M : IntegralLattice V) (hM : M.IsPosDef)
 
 /-- The period-two theta coefficients of the real model count rational lattice vectors of norm
-`m`. This applies to odd as well as even integral lattices. -/
+{lean}`m`. This applies to odd as well as even integral lattices. -/
 theorem qExpansion_two_thetaSeries_realModel_coeff (m : ℕ) :
     (UpperHalfPlane.qExpansion 2 (ZLattice.thetaSeries (M.realModel hM))).coeff m =
       (M.representationNumber m : ℂ) := by
@@ -43,8 +46,8 @@ theorem qExpansion_two_thetaSeries_realModel_coeff (m : ℕ) :
   norm_cast
   exact_mod_cast M.representationNumber_realModel hM (m : ℚ)
 
-/-- For an even rational lattice, the coefficient of `q^m` in the theta series of its real
-model counts vectors of rational norm `2 * m`. -/
+/-- For an even rational lattice, the coefficient of $`q^m` in the theta series of its real
+model counts vectors of rational norm $`2 \cdot m`. -/
 theorem IsEven.qExpansion_thetaSeries_realModel_coeff {M : IntegralLattice V} (hE : M.IsEven)
     (hM : M.IsPosDef) (m : ℕ) :
     (UpperHalfPlane.qExpansion 1 (ZLattice.thetaSeries (M.realModel hM))).coeff m =

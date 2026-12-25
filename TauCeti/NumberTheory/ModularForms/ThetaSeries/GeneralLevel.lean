@@ -12,69 +12,83 @@ public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Character
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.PositiveOdd.Slash
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke–Schoeneberg theorem
 
-For an even full lattice `L` of rank `2k` and level `N`, its theta series is a modular form
-of weight `k` on `Γ₁(N)` with quadratic nebentypus `ZLattice.IsEven.nebentypus`. This file
-extends the evaluated Gauss-sum transformation law to every matrix of `Γ₀(N)` and bundles the
-result as `ZLattice.thetaFormOfLevel`. Membership in `TauCeti.modFormCharSpace` records the
-nebentypus in the diamond-eigenspace convention, without introducing a new type of modular form,
-and `ZLattice.mcast_thetaFormOfLevel_mem_modFormCharSpace` transports this membership across a
-computed level `level L = N` to any Dirichlet character modulo `N` agreeing on units with the
-Kronecker symbol of `signedDiscr L`.
+For an even full lattice $`L` of rank $`2k` and level $`N`, its theta series is a modular form of
+weight $`k` on $`\Gamma_1(N)` with quadratic nebentypus {name}`ZLattice.IsEven.nebentypus`. This
+file extends the evaluated Gauss-sum transformation law to every matrix of $`\Gamma_0(N)` and
+bundles the result as {forward}`ZLattice.thetaFormOfLevel`. Membership in
+{name}`TauCeti.modFormCharSpace` records the nebentypus in the diamond-eigenspace convention,
+without introducing a new type of modular form, and
+{forward}`ZLattice.mcast_thetaFormOfLevel_mem_modFormCharSpace` transports this membership across a
+computed level $`\operatorname{level}(L) = N` to any Dirichlet character modulo $`N` agreeing on
+units with the Kronecker symbol of $`\operatorname{signedDiscr}(L)`.
 
-Because `thetaFormOfLevel` is nonzero, its nebentypus in `TauCeti.modFormCharSpace` is uniquely
-determined. In particular, `Θ_L` is slash-invariant in weight `k` under all of `Γ₀(level L)` if
-and only if its nebentypus is trivial — equivalently, when `signedDiscr L` is a square
-(`ZLattice.IsEven.nebentypus_eq_one_iff_isSquare`). In that case
-`TauCeti.modFormCharSpaceOneEquiv` descends `thetaFormOfLevel` from `Γ₁(level L)` to a modular
-form `ZLattice.thetaFormGamma0` on the bare congruence subgroup `Γ₀(level L)`.
+Because {forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` is nonzero, its nebentypus
+in {name}`TauCeti.modFormCharSpace` is uniquely determined. In particular, $`\Theta_L` is
+slash-invariant in weight $`k` under all of $`\Gamma_0(\operatorname{level}(L))` if and only if its
+nebentypus is trivial — equivalently, when $`\operatorname{signedDiscr}(L)` is a square
+({name}`ZLattice.IsEven.nebentypus_eq_one_iff_isSquare`). In that case
+{name}`TauCeti.modFormCharSpaceOneEquiv` descends
+{forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` from
+$`\Gamma_1(\operatorname{level}(L))` to a modular form {forward}`ZLattice.thetaFormGamma0` on the
+bare congruence subgroup $`\Gamma_0(\operatorname{level}(L))`.
 
 The reduction to matrices with positive lower-left and positive odd upper-left entries uses
-translation invariance and the character parity `χ(-1) = (-1)^k`. Holomorphy and boundedness
-at all rational cusps are supplied by the analytic theory of theta series. The coefficients
-are the representation numbers of `L`; when `L` is unimodular both bundled constructions agree with
-the level-one theta form, viewed on the smaller subgroup. Because its constant term at `∞` is
-`1`, the theta form is never a cusp form, and every diamond operator `⟨d⟩` acts on it by the
-scalar `χ_L(d)`.
+translation invariance and the character parity $`\chi(-1) = (-1)^k`. Holomorphy and boundedness at
+all rational cusps are supplied by the analytic theory of theta series. The coefficients are the
+representation numbers of $`L`; when $`L` is unimodular both bundled constructions agree with the
+level-one theta form, viewed on the smaller subgroup. Because its constant term at $`\infty` is
+$`1`, the theta form is never a cusp form, and every diamond operator $`\langle d\rangle` acts on it
+by the scalar $`\chi_L(d)`.
 
 ## Main definitions
 
-* `ZLattice.thetaFormOfLevel`: the theta series of an even full lattice `L` of rank `2k`, as a
-  weight-`k` modular form on `Γ₁(level L)`.
-* `ZLattice.thetaFormGamma0`: when `hL.nebentypus ℂ _ = 1`, the descent of `thetaFormOfLevel`
-  to a weight-`k` modular form on `Γ₀(level L)` via `TauCeti.modFormCharSpaceOneEquiv`.
+* {forward}`ZLattice.thetaFormOfLevel`: the theta series of an even full lattice $`L` of rank $`2k`,
+  as a weight-$`k` modular form on $`\Gamma_1(\operatorname{level}(L))`.
+* {forward}`ZLattice.thetaFormGamma0`: when $`\operatorname{nebentypus}_{\mathbb{C}}(hL) = 1`, the
+  descent of {forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` to a weight-$`k`
+  modular form on $`\Gamma_0(\operatorname{level}(L))` via {name}`TauCeti.modFormCharSpaceOneEquiv`.
 
 ## Main statements
 
-* `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`,
-  `ZLattice.IsEven.thetaSeries_slash_eq_kroneckerSym_smul_of_mem_Gamma0`: the Hecke–Schoeneberg
-  transformation law on `Γ₀(level L)` in nebentypus and Kronecker-symbol form.
-* `ZLattice.thetaFormOfLevel_mem_modFormCharSpace`,
-  `ZLattice.thetaFormOfLevel_mem_modFormCharSpace_iff`,
-  `ZLattice.thetaFormOfLevel_mem_modFormCharSpace_equivToUnitHom_iff`,
-  `ZLattice.thetaFormOfLevel_mem_modFormCharSpace_one_iff`,
-  `ZLattice.mcast_thetaFormOfLevel_mem_modFormCharSpace`: membership of `thetaFormOfLevel` (and
-  its cast along `level L = N`) in `TauCeti.modFormCharSpace`, and uniqueness of its nebentypus.
-* `ZLattice.diamondOp_thetaFormOfLevel`, `ZLattice.diamondOpNat_thetaFormOfLevel`: diamond-operator
-  action on `thetaFormOfLevel`.
-* `ZLattice.IsEven.forall_thetaSeries_slash_eq_self_iff_nebentypus_eq_one`,
-  `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0_of_nebentypus_eq_one`,
-  `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0_of_isSquare`: `Θ_L` is `Γ₀(level L)`-invariant
-  in weight `k` if and only if `χ_L = 1` (in particular when `signedDiscr L` is a square).
-* `ZLattice.coe_thetaFormGamma0`, `ZLattice.restrict_thetaFormGamma0`,
-  `ZLattice.modFormCharSpaceOneEquiv_symm_thetaFormGamma0`,
-  `ZLattice.qExpansion_thetaFormGamma0_coeff`, `ZLattice.thetaFormGamma0_ne_zero`,
-  `ZLattice.not_isCuspForm_thetaFormGamma0`, `ZLattice.thetaFormGamma0_eq_restrict_thetaForm`:
-  coercion, compatibility with `thetaFormOfLevel` and `ZLattice.thetaForm`, Fourier coefficients,
-  nonvanishing, and noncuspidality for `thetaFormGamma0`.
+* {forward}`ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`,
+  {forward}`ZLattice.IsEven.thetaSeries_slash_eq_kroneckerSym_smul_of_mem_Gamma0`: the
+  Hecke–Schoeneberg transformation law on $`\Gamma_0(\operatorname{level}(L))` in nebentypus and
+  Kronecker-symbol form.
+* {forward}`ZLattice.thetaFormOfLevel_mem_modFormCharSpace`,
+  {forward}`ZLattice.thetaFormOfLevel_mem_modFormCharSpace_iff`,
+  {forward}`ZLattice.thetaFormOfLevel_mem_modFormCharSpace_equivToUnitHom_iff`,
+  {forward}`ZLattice.thetaFormOfLevel_mem_modFormCharSpace_one_iff`,
+  {forward}`ZLattice.mcast_thetaFormOfLevel_mem_modFormCharSpace`: membership of
+  {forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` (and its cast along
+  $`\operatorname{level}(L) = N`) in {name}`TauCeti.modFormCharSpace`, and uniqueness of its
+  nebentypus.
+* {forward}`ZLattice.diamondOp_thetaFormOfLevel`, {forward}`ZLattice.diamondOpNat_thetaFormOfLevel`:
+  diamond-operator action on {forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel`.
+* {forward}`ZLattice.IsEven.forall_thetaSeries_slash_eq_self_iff_nebentypus_eq_one`,
+  {forward}`ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0_of_nebentypus_eq_one`,
+  {forward}`ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0_of_isSquare`: $`\Theta_L` is
+  $`\Gamma_0(\operatorname{level}(L))`-invariant in weight $`k` if and only if $`\chi_L = 1` (in
+  particular when $`\operatorname{signedDiscr}(L)` is a square).
+* {forward}`ZLattice.coe_thetaFormGamma0`, {forward}`ZLattice.restrict_thetaFormGamma0`,
+  {forward}`ZLattice.modFormCharSpaceOneEquiv_symm_thetaFormGamma0`,
+  {forward}`ZLattice.qExpansion_thetaFormGamma0_coeff`, {forward}`ZLattice.thetaFormGamma0_ne_zero`,
+  {forward}`ZLattice.not_isCuspForm_thetaFormGamma0`,
+  {forward}`ZLattice.thetaFormGamma0_eq_restrict_thetaForm`: coercion, compatibility with
+  {forward (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` and {name}`ZLattice.thetaForm`,
+  Fourier coefficients, nonvanishing, and noncuspidality for
+  {forward (full := ZLattice.thetaFormGamma0)}`thetaFormGamma0`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Chapter IX.
-* W. Ebeling, *Lattices and Codes*, third edition, Chapter 3.
+* B. Schoeneberg, _Elliptic Modular Functions_, Chapter IX.
+* W. Ebeling, _Lattices and Codes_, third edition, Chapter 3.
 -/
 
 public section
@@ -87,9 +101,9 @@ namespace ZLattice
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L] {k : ℕ}
 
-/-- **The Hecke–Schoeneberg transformation law.** The theta series of an even full lattice of
-rank `2k` transforms under every matrix of `Γ₀(level L)` by its quadratic nebentypus evaluated
-at the lower-right entry. -/
+/-- *The Hecke–Schoeneberg transformation law.* The theta series of an even full lattice of rank
+$`2k` transforms under every matrix of $`\Gamma_0(\operatorname{level}(L))` by its quadratic
+nebentypus evaluated at the lower-right entry. -/
 theorem IsEven.thetaSeries_slash_of_mem_Gamma0 (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) {A : SL(2, ℤ)}
     (hA : A ∈ CongruenceSubgroup.Gamma0 (level L)) :
@@ -119,9 +133,9 @@ theorem IsEven.thetaSeries_slash_of_mem_Gamma0 (hL : IsEven L)
     ← signedDiscr_of_finrank_eq L hk, ← hchar, hL.nebentypus_intCast hE haN,
     TauCeti.kroneckerSym_eq_jacobiSym _ haodd]
 
-/-- **Kronecker-symbol form of the Hecke–Schoeneberg transformation law.** Since the lower-right
-entry of any matrix in `Γ₀(level L)` is coprime to `level L`, the transformation scalar equals the
-Kronecker symbol `(signedDiscr L / A 1 1)`. -/
+/-- *Kronecker-symbol form of the Hecke–Schoeneberg transformation law.* Since the lower-right entry
+of any matrix in $`\Gamma_0(\operatorname{level}(L))` is coprime to {lean}`level L`, the
+transformation scalar equals the Kronecker symbol {lean}`(signedDiscr L / A 1 1)`. -/
 theorem IsEven.thetaSeries_slash_eq_kroneckerSym_smul_of_mem_Gamma0 (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) {A : SL(2, ℤ)}
     (hA : A ∈ CongruenceSubgroup.Gamma0 (level L)) :
@@ -131,9 +145,9 @@ theorem IsEven.thetaSeries_slash_eq_kroneckerSym_smul_of_mem_Gamma0 (hL : IsEven
     hL.nebentypus_intCast ⟨k, by omega⟩
       (CongruenceSubgroup.isCoprime_apply_one_one_of_mem_Gamma0 hA)]
 
-/-- The theta series of an even full lattice of rank `2k`, as a modular form on
-`Γ₁(level L)` of weight `k`. Its character-space membership is
-`ZLattice.thetaFormOfLevel_mem_modFormCharSpace`. -/
+/-- The theta series of an even full lattice of rank $`2k`, as a modular form on
+$`\Gamma_1(\operatorname{level}(L))` of weight {lean}`k`. Its character-space membership is
+{forward}`ZLattice.thetaFormOfLevel_mem_modFormCharSpace`. -/
 noncomputable def thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     ModularForm ((CongruenceSubgroup.Gamma1 (level L)).map (mapGL ℝ)) k where
   toFun := thetaSeries L
@@ -152,7 +166,7 @@ theorem coe_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     ⇑(thetaFormOfLevel hL hk) = thetaSeries L := (rfl)
 
 /-- The general-level theta form lies in the character space of the lattice nebentypus.
-Equivalently, it satisfies the classical nebentypus law on `Γ₀(level L)`. -/
+Equivalently, it satisfies the classical nebentypus law on $`\Gamma_0(\operatorname{level}(L))`. -/
 theorem thetaFormOfLevel_mem_modFormCharSpace (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     thetaFormOfLevel hL hk ∈
       TauCeti.modFormCharSpace k (MulChar.equivToUnitHom (hL.nebentypus ℂ ⟨k, by omega⟩)) := by
@@ -163,7 +177,7 @@ theorem thetaFormOfLevel_mem_modFormCharSpace (hL : IsEven L) (hk : finrank ℝ 
     Matrix.SpecialLinearGroup.coe_GL_eq_mapGL] using
     hL.thetaSeries_slash_of_mem_Gamma0 hk A.property
 
-/-- The coefficients of the theta form in `q = exp (2 π i τ)` are representation numbers. -/
+/-- The coefficients of the theta form in $`q = \exp(2 \pi i \tau)` are representation numbers. -/
 theorem qExpansion_thetaFormOfLevel_coeff (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (m : ℕ) :
     (qExpansion 1 (thetaFormOfLevel hL hk)).coeff m = representationNumber L (2 * m) := by
@@ -175,15 +189,15 @@ theorem thetaFormOfLevel_ne_zero (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     thetaFormOfLevel hL hk ≠ 0 :=
   ne_zero_of_coe_eq_thetaSeries L (coe_thetaFormOfLevel hL hk)
 
-/-- The general-level theta form is not a cusp form: its constant term at `∞` is `1`. -/
+/-- The general-level theta form is not a cusp form: its constant term at $`\infty` is $`1`. -/
 @[simp]
 theorem not_isCuspForm_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     ¬ ModularForm.IsCuspForm (thetaFormOfLevel hL hk) := by
   have : NeZero (level L) := ⟨hL.isIntegral.level_pos.ne'⟩
   exact not_isCuspForm_of_coe_eq_thetaSeries L (coe_thetaFormOfLevel hL hk)
 
-/-- Every diamond operator `⟨d⟩` acts on the general-level theta form by the eigenvalue
-`χ_L(d)`, where `χ_L` is the nebentypus of `L`. -/
+/-- Every diamond operator $`\langle d\rangle` acts on the general-level theta form by the
+eigenvalue $`\chi_L(d)`, where $`\chi_L` is the nebentypus of {lean}`L`. -/
 @[simp]
 theorem diamondOp_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (d : (ZMod (level L))ˣ) :
@@ -195,8 +209,8 @@ theorem diamondOp_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
       (MulChar.equivToUnitHom (hL.nebentypus ℂ ⟨k, by omega⟩)) d
       (thetaFormOfLevel_mem_modFormCharSpace hL hk)
 
-/-- Every natural-number diamond operator `⟨n⟩` acts on the general-level theta form by the
-eigenvalue `χ_L(n)` (which is `0` when `n` is not coprime to `level L`). -/
+/-- Every natural-number diamond operator $`\langle n\rangle` acts on the general-level theta form
+by the eigenvalue $`\chi_L(n)` (which is $`0` when {lean}`n` is not coprime to {lean}`level L`). -/
 @[simp]
 theorem diamondOpNat_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * k) (n : ℕ) :
     TauCeti.diamondOpNat (N := level L) (k : ℤ) n (thetaFormOfLevel hL hk) =
@@ -209,7 +223,8 @@ theorem diamondOpNat_thetaFormOfLevel (hL : IsEven L) (hk : finrank ℝ E = 2 * 
   · rw [MulChar.map_nonunit _ (by rwa [ZMod.isUnit_iff_coprime]), zero_smul]
 
 /-- For an even unimodular lattice, the general-level construction is the restriction of the
-level-one theta form. In this case `level L = 1` by `ZLattice.IsEven.level_eq_one_iff`. -/
+level-one theta form. In this case {lean}`level L = 1` by {name}`ZLattice.IsEven.level_eq_one_iff`.
+-/
 theorem thetaFormOfLevel_eq_restrict_thetaForm (hL : IsEven L) (hU : IsUnimodular L)
     (hk : finrank ℝ E = 2 * k) :
     thetaFormOfLevel hL hk =
@@ -217,9 +232,9 @@ theorem thetaFormOfLevel_eq_restrict_thetaForm (hL : IsEven L) (hU : IsUnimodula
   apply ModularForm.ext
   exact congrFun (by rw [ModularForm.coe_restrict, coe_thetaForm, coe_thetaFormOfLevel])
 
-/-- Transporting `thetaFormOfLevel` along a computed level `level L = N` lands in the character
-space of any Dirichlet character modulo `N` whose values on integers coprime to `N` agree with the
-Kronecker symbol of `signedDiscr L`. -/
+/-- Transporting {name}`thetaFormOfLevel` along a computed level {lean}`level L = N` lands in the
+character space of any Dirichlet character modulo {lean}`N` whose values on integers coprime to
+{lean}`N` agree with the Kronecker symbol of {lean}`signedDiscr L`. -/
 theorem mcast_thetaFormOfLevel_mem_modFormCharSpace (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     {N : ℕ} (hN : level L = N)
     {hΓ : (CongruenceSubgroup.Gamma1 N).map (mapGL ℝ) =
@@ -238,10 +253,12 @@ theorem mcast_thetaFormOfLevel_mem_modFormCharSpace (hL : IsEven L) (hk : finran
     Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← hχ _ haN] using
     hL.thetaSeries_slash_eq_kroneckerSym_smul_of_mem_Gamma0 hk hA
 
-/-! ### Uniqueness of the nebentypus and trivial-nebentypus `Γ₀(level L)` forms -/
+/-! ### Uniqueness of the nebentypus and trivial-nebentypus $`\Gamma_0(\operatorname{level}(L))`
+forms -/
 
-/-- Because `thetaFormOfLevel` is nonzero, its nebentypus in `TauCeti.modFormCharSpace` is
-uniquely determined and equals `MulChar.equivToUnitHom` of `ZLattice.IsEven.nebentypus`. -/
+/-- Because {name}`thetaFormOfLevel` is nonzero, its nebentypus in {name}`TauCeti.modFormCharSpace`
+is uniquely determined and equals {name}`MulChar.equivToUnitHom` of
+{name}`ZLattice.IsEven.nebentypus`. -/
 theorem thetaFormOfLevel_mem_modFormCharSpace_iff (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (χ : (ZMod (level L))ˣ →* ℂˣ) :
     thetaFormOfLevel hL hk ∈ TauCeti.modFormCharSpace k χ ↔
@@ -250,8 +267,8 @@ theorem thetaFormOfLevel_mem_modFormCharSpace_iff (hL : IsEven L) (hk : finrank 
     (thetaFormOfLevel_mem_modFormCharSpace hL hk) (thetaFormOfLevel_ne_zero hL hk),
     fun h ↦ h ▸ thetaFormOfLevel_mem_modFormCharSpace hL hk⟩
 
-/-- For a Dirichlet character `ψ` modulo `level L`, the general-level theta form lies in the
-`ψ`-character space if and only if `ψ` is the lattice's nebentypus. -/
+/-- For a Dirichlet character {lean}`ψ` modulo {lean}`level L`, the general-level theta form lies in
+the {lean}`ψ`-character space if and only if {lean}`ψ` is the lattice's nebentypus. -/
 theorem thetaFormOfLevel_mem_modFormCharSpace_equivToUnitHom_iff (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) (ψ : DirichletCharacter ℂ (level L)) :
     thetaFormOfLevel hL hk ∈ TauCeti.modFormCharSpace k (MulChar.equivToUnitHom ψ) ↔
@@ -259,7 +276,7 @@ theorem thetaFormOfLevel_mem_modFormCharSpace_equivToUnitHom_iff (hL : IsEven L)
   rw [thetaFormOfLevel_mem_modFormCharSpace_iff, MulChar.equivToUnitHom.apply_eq_iff_eq]
 
 /-- The general-level theta form has trivial nebentypus if and only if the lattice's nebentypus is
-`1`. -/
+$`1`. -/
 theorem thetaFormOfLevel_mem_modFormCharSpace_one_iff (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     thetaFormOfLevel hL hk ∈
@@ -268,8 +285,8 @@ theorem thetaFormOfLevel_mem_modFormCharSpace_one_iff (hL : IsEven L)
   rw [← MulChar.mulEquivToUnitHom.map_one, MulChar.mulEquivToUnitHom_apply,
     thetaFormOfLevel_mem_modFormCharSpace_equivToUnitHom_iff, eq_comm]
 
-/-- The theta series of an even full lattice of rank `2k` is slash-invariant in weight `k` under
-all of `Γ₀(level L)` if and only if its nebentypus is trivial. -/
+/-- The theta series of an even full lattice of rank $`2k` is slash-invariant in weight {lean}`k`
+under all of $`\Gamma_0(\operatorname{level}(L))` if and only if its nebentypus is trivial. -/
 theorem IsEven.forall_thetaSeries_slash_eq_self_iff_nebentypus_eq_one (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     (∀ A ∈ CongruenceSubgroup.Gamma0 (level L),
@@ -284,16 +301,16 @@ theorem IsEven.forall_thetaSeries_slash_eq_self_iff_nebentypus_eq_one (hL : IsEv
       Matrix.SpecialLinearGroup.coe_GL_eq_mapGL] using
       h (mapGL ℝ A) (Subgroup.mem_map_of_mem _ hA)
 
-/-- When the nebentypus of an even full lattice of rank `2k` is trivial, its theta series is
-invariant in weight `k` under every matrix of `Γ₀(level L)`. -/
+/-- When the nebentypus of an even full lattice of rank $`2k` is trivial, its theta series is
+invariant in weight {lean}`k` under every matrix of $`\Gamma_0(\operatorname{level}(L))`. -/
 theorem IsEven.thetaSeries_slash_of_mem_Gamma0_of_nebentypus_eq_one (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) {A : SL(2, ℤ)}
     (hA : A ∈ CongruenceSubgroup.Gamma0 (level L)) :
     thetaSeries L ∣[(k : ℤ)] A = thetaSeries L :=
   (hL.forall_thetaSeries_slash_eq_self_iff_nebentypus_eq_one hk).mpr hχ A hA
 
-/-- When the signed discriminant of an even full lattice of rank `2k` is a square, its theta
-series is invariant in weight `k` under every matrix of `Γ₀(level L)`. -/
+/-- When the signed discriminant of an even full lattice of rank $`2k` is a square, its theta series
+is invariant in weight {lean}`k` under every matrix of $`\Gamma_0(\operatorname{level}(L))`. -/
 theorem IsEven.thetaSeries_slash_of_mem_Gamma0_of_isSquare (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) (hD : IsSquare (signedDiscr L)) {A : SL(2, ℤ)}
     (hA : A ∈ CongruenceSubgroup.Gamma0 (level L)) :
@@ -301,10 +318,11 @@ theorem IsEven.thetaSeries_slash_of_mem_Gamma0_of_isSquare (hL : IsEven L)
   hL.thetaSeries_slash_of_mem_Gamma0_of_nebentypus_eq_one hk
     ((hL.nebentypus_eq_one_iff_isSquare ⟨k, by omega⟩).mpr hD) hA
 
-/-- **The `Γ₀` theta form of an even lattice with trivial nebentypus.** When the nebentypus
-of an even full lattice `L` of rank `2k` is trivial — equivalently, when `signedDiscr L` is a square
-(`ZLattice.IsEven.nebentypus_eq_one_iff_isSquare`) — its theta series descends from `Γ₁(level L)`
-to a modular form of weight `k` on `Γ₀(level L)` via `TauCeti.modFormCharSpaceOneEquiv`. -/
+/-- *The $`\Gamma_0` theta form of an even lattice with trivial nebentypus.* When the nebentypus of
+an even full lattice {lean}`L` of rank $`2k` is trivial — equivalently, when {lean}`signedDiscr L`
+is a square ({name}`ZLattice.IsEven.nebentypus_eq_one_iff_isSquare`) — its theta series descends
+from $`\Gamma_1(\operatorname{level}(L))` to a modular form of weight {lean}`k` on
+$`\Gamma_0(\operatorname{level}(L))` via {name}`TauCeti.modFormCharSpaceOneEquiv`. -/
 noncomputable def thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
     ModularForm ((CongruenceSubgroup.Gamma0 (level L)).map (mapGL ℝ)) k :=
@@ -312,7 +330,7 @@ noncomputable def thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
   TauCeti.modFormCharSpaceOneEquiv (level L) k
     ⟨thetaFormOfLevel hL hk, (thetaFormOfLevel_mem_modFormCharSpace_one_iff hL hk).mpr hχ⟩
 
-/-- The underlying function of the `Γ₀` theta form is the lattice theta series. -/
+/-- The underlying function of the $`\Gamma_0` theta form is the lattice theta series. -/
 @[simp]
 theorem coe_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
@@ -320,8 +338,8 @@ theorem coe_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
   have : NeZero (level L) := ⟨hL.isIntegral.level_pos.ne'⟩
   exact (TauCeti.coe_modFormCharSpaceOneEquiv_apply _).trans (coe_thetaFormOfLevel hL hk)
 
-/-- Restricting `thetaFormGamma0` from `Γ₀(level L)` to `Γ₁(level L)` recovers
-`thetaFormOfLevel`. -/
+/-- Restricting {name}`thetaFormGamma0` from $`\Gamma_0(\operatorname{level}(L))` to
+$`\Gamma_1(\operatorname{level}(L))` recovers {name}`thetaFormOfLevel`. -/
 @[simp]
 theorem restrict_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
@@ -331,8 +349,8 @@ theorem restrict_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
   ext τ
   simp
 
-/-- The inverse of `TauCeti.modFormCharSpaceOneEquiv` sends `thetaFormGamma0` to
-`thetaFormOfLevel` in the trivial-character subspace. -/
+/-- The inverse of {name}`TauCeti.modFormCharSpaceOneEquiv` sends {name}`thetaFormGamma0` to
+{name}`thetaFormOfLevel` in the trivial-character subspace. -/
 @[simp]
 theorem modFormCharSpaceOneEquiv_symm_thetaFormGamma0 [NeZero (level L)] (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
@@ -341,20 +359,21 @@ theorem modFormCharSpaceOneEquiv_symm_thetaFormGamma0 [NeZero (level L)] (hL : I
   ext1
   rw [TauCeti.coe_modFormCharSpaceOneEquiv_symm_apply, restrict_thetaFormGamma0]
 
-/-- The coefficients of the `Γ₀` theta form in `q = exp (2 π i τ)` are representation numbers. -/
+/-- The coefficients of the $`\Gamma_0` theta form in $`q = \exp(2 \pi i \tau)` are representation
+numbers. -/
 theorem qExpansion_thetaFormGamma0_coeff (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) (m : ℕ) :
     (qExpansion 1 (thetaFormGamma0 hL hk hχ)).coeff m = representationNumber L (2 * m) := by
   rw [coe_thetaFormGamma0, hL.qExpansion_thetaSeries_coeff]
 
-/-- The `Γ₀` theta form is nonzero. -/
+/-- The $`\Gamma_0` theta form is nonzero. -/
 @[simp]
 theorem thetaFormGamma0_ne_zero (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
     thetaFormGamma0 hL hk hχ ≠ 0 :=
   ne_zero_of_coe_eq_thetaSeries L (coe_thetaFormGamma0 hL hk hχ)
 
-/-- The `Γ₀` theta form is not a cusp form: its constant term at `∞` is `1`. -/
+/-- The $`\Gamma_0` theta form is not a cusp form: its constant term at $`\infty` is $`1`. -/
 @[simp]
 theorem not_isCuspForm_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     (hχ : hL.nebentypus ℂ ⟨k, by omega⟩ = 1) :
@@ -362,8 +381,8 @@ theorem not_isCuspForm_thetaFormGamma0 (hL : IsEven L) (hk : finrank ℝ E = 2 *
   have : NeZero (level L) := ⟨hL.isIntegral.level_pos.ne'⟩
   exact not_isCuspForm_of_coe_eq_thetaSeries L (coe_thetaFormGamma0 hL hk hχ)
 
-/-- For an even unimodular lattice, `thetaFormGamma0` is the restriction of the level-one theta
-form `ZLattice.thetaForm`. -/
+/-- For an even unimodular lattice, {name}`thetaFormGamma0` is the restriction of the level-one
+theta form {name}`ZLattice.thetaForm`. -/
 theorem thetaFormGamma0_eq_restrict_thetaForm (hL : IsEven L) (hU : IsUnimodular L)
     (hk : finrank ℝ E = 2 * k) :
     thetaFormGamma0 hL hk (hL.nebentypus_eq_one_of_isUnimodular _ hU) =

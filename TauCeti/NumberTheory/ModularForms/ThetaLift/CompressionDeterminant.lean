@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Projection.CoordinateLattice
 public import TauCeti.NumberTheory.ModularForms.ThetaLift.ProjectionDenominator
 
+set_option doc.verso true
+
 /-!
 # Compression determinants from a projection denominator bound
 
 An operator taking integral vectors of a subspace into the integral part of the admissible
 space has a bounded determinant after orthogonal compression to that subspace.
 
-This packages the denominator-clearing step of the
-[RH formalization](https://github.com/leanprover-community/riemann-hypothesis/blob/aeeb0836a93e06a2641d55f346b9cc43c66b1f58/src/New/OneLift/LiftVolumeHeight.lean#L640-L672)
-(`New.Data.IsComparisonOperator.norm_padic_det_liftCompression_le`).
+This packages the denominator-clearing step of the [RH
+formalization](https://github.com/leanprover-community/riemann-hypothesis/blob/aeeb0836a93e06a2641d55f346b9cc43c66b1f58/src/New/OneLift/LiftVolumeHeight.lean#L640-L672)
+(the source's lemma bounding the $`p`-adic norm of the determinant of the lift compression, stated
+for comparison operators).
 -/
 
 public section
@@ -25,8 +28,8 @@ open Module
 
 namespace TauCeti.ThetaLift
 
-/-- A projection denominator bound bounds the determinant of the orthogonal compression of
-any operator that sends integral vectors of `Z` into the integral part of `admissible`. -/
+/-- A projection denominator bound bounds the determinant of the orthogonal compression of any
+operator that sends integral vectors of {lean}`Z` into the integral part of {lean}`admissible`. -/
 theorem DenominatorLe.norm_det_orthogonalCompression_le
     {ι E K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E] [NormedField K] [IsUltrametricDist K]

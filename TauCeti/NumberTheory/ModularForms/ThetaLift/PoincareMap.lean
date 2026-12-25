@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.RepresentationTheory.RelativeNorm
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Poincaré maps from periods
 
@@ -19,11 +21,15 @@ constructs the Poincaré map. To pair its image against a form at a different le
 translates of that test form over the relative cosets. This does not require the intersection
 of the levels to be normal.
 
-This is the Riesz construction and finite-level unfolding of `New.Data.poincareAt` and
-`New.Data.integral_mul_poincareAt` in `grh/src/New/UpperBound/Objects/PoincareMap.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
-See also Godement, *Série de Poincaré et Spitzenformen* (1957/58), exposé 10, §4,
-for Poincaré series and their pairing with automorphic forms.
+This is the Riesz construction and finite-level unfolding of the source's definition
+New.Data.poincareAt and the source's unfolding lemma New.Data.integral_mul_poincareAt in
+[grh/src/New/UpperBound/Objects/PoincareMap.lean][PoincareMap] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1]. See also
+Godement, _Série de Poincaré et Spitzenformen_ (1957/58), exposé 10, §4, for Poincaré series and
+their pairing with automorphic forms.
+
+[PoincareMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/PoincareMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,9 +64,9 @@ private theorem poincarePeriodDual_apply (e : V →ₗ[ℂ] (Y → ℂ)) (w : Y 
     (h : ∀ v, Integrable (fun y ↦ w y * conj (e v y)) μ) (v : V) :
     poincarePeriodDual e w h v = conj (∫ y, w y * conj (e v y) ∂μ) := (rfl)
 
-/-- The Poincaré map of an integrable period pairing. Here `W s` is the source coefficient
-on the period space, and `e v` is the restriction of the test form to that space (typically
-restriction along the period orbit followed by a fixed right translate). -/
+/-- The Poincaré map of an integrable period pairing. Here {lean}`W` applied to $`s` is the source
+coefficient on the period space, and {lean}`e` applied to $`v` is the restriction of the test form
+to that space (typically restriction along the period orbit followed by a fixed right translate). -/
 noncomputable def poincareMapOfPeriod (e : V →ₗ[ℂ] (Y → ℂ)) (W : S →ₗ[ℂ] (Y → ℂ))
     (h : ∀ s v, Integrable (fun y ↦ W s y * conj (e v y)) μ) : S →ₗ[ℂ] V :=
   { toFun := fun s ↦ (InnerProductSpace.toDual ℂ V).symm (poincarePeriodDual e (W s) (h s))
@@ -117,10 +123,10 @@ open TauCeti
 variable {Y : Type*} [MeasurableSpace Y] {μ : Measure Y}
 variable {S : Type*} [AddCommMonoid S] [Module ℂ S]
 
-/-- Pair the Poincaré image at level `K` with a test form fixed by a finite-index subgroup
-`H ≤ K`. Multiplying by the index gives the sum of the periods of the translates of the test
-form, over any representatives of `K / H`. In the automorphic application `K` is the
-principal level, `H` is its intersection with the test form's level, and the representation
+/-- Pair the Poincaré image at level {lean}`K` with a test form fixed by a finite-index subgroup
+$`H \le K`. Multiplying by the index gives the sum of the periods of the translates of the test
+form, over any representatives of $`K / H`. In the automorphic application {lean}`K` is the
+principal level, {lean}`H` is its intersection with the test form's level, and the representation
 acts by right translation with respect to the Petersson product. -/
 theorem index_mul_inner_poincareMapOfPeriod_eq_sum {K V : Type*} [Group K]
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : Representation ℂ K V)

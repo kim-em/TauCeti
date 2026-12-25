@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
+set_option doc.verso true
+
 /-!
 # Uniform window lengths for local theta gains
 
-At a prime `p`, the long-orbit calculation uses a depth threshold
-`⌈4 logₚ (k * Y)⌉`. A single window of twice the largest such threshold works for the
-whole family of primes. A power lower bound on those primes and a power upper bound on
-`k * Y` make this window independent of the scale, even when the family of primes is infinite.
+At a prime $`p`, the long-orbit calculation uses a depth threshold
+$`\lceil 4 \log_p(k \cdot Y) \rceil`. A single window of twice the largest such threshold works for
+the whole family of primes. A power lower bound on those primes and a power upper bound on
+$`k \cdot Y` make this window independent of the scale, even when the family of primes is infinite.
 
-The thresholds are those of Levent Alpöge's theta-chain argument: the local length `L₁(p)`
-is doubled to obtain the short windows in the good-orbit condition. See the
+The thresholds are those of Levent Alpöge's theta-chain argument: the local length $`L_1(p)` is
+doubled to obtain the short windows in the good-orbit condition. See the
 [formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
 -/
 
@@ -26,12 +28,12 @@ namespace TauCeti.ThetaLift
 
 open Real Set
 
-/-- Common even window length for the local depth thresholds `⌈4 logₚ z⌉` at the primes in
-`P`. It defaults to `2` when `P` is empty. -/
+/-- Common even window length for the local depth thresholds $`\lceil4 \log_p z\rceil` at the primes
+in {lean}`P`. It defaults to $`2` when {lean}`P` is empty. -/
 noncomputable def gainWindowLength (P : Set ℕ) (z : ℝ) : ℕ :=
   2 * sSup (insert 1 ((fun p : ℕ ↦ ⌈4 * logb p z⌉₊) '' P))
 
-/-- The common window is twice the supremum of the local depths, with `1` included. -/
+/-- The common window is twice the supremum of the local depths, with $`1` included. -/
 theorem gainWindowLength_def (P : Set ℕ) (z : ℝ) :
     gainWindowLength P z = 2 * sSup (insert 1 ((fun p : ℕ ↦ ⌈4 * logb p z⌉₊) '' P)) := (rfl)
 
@@ -54,7 +56,8 @@ private theorem bddAbove_gainDepths (P : Set ℕ) (z : ℝ) :
   exact (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (le_max_left ..) (by norm_num))
     (hlog.le.trans hle)).trans (div_le_div_of_nonneg_left (by positivity) hlog hle)
 
-/-- The window fits inside `2 n` exactly when `n` is positive and bounds every local depth. -/
+/-- The window fits inside {lean}`2 * n` exactly when {lean}`n` is positive and bounds every local
+depth. -/
 theorem gainWindowLength_le_iff {P : Set ℕ} {z : ℝ} {n : ℕ} :
     gainWindowLength P z ≤ 2 * n ↔ 1 ≤ n ∧ ∀ p ∈ P, ⌈4 * logb p z⌉₊ ≤ n := by
   rw [gainWindowLength_def, Nat.mul_le_mul_left_iff (by decide : 0 < 2)]
@@ -102,8 +105,8 @@ theorem exists_gainWindowLength_eq_two_mul_ceil {P : Set ℕ} (hP : ∃ p ∈ P,
     · exact le_csSup hD hm
   · exact le_csSup (hD.insert 1) (mem_insert_of_mem _ (he' ▸ mem_image_of_mem _ hpP))
 
-/-- If all the primes in `P` are at least `x^c`, and the size `z` is at most `x^a`,
-the whole family of depth thresholds fits in the window `2 ⌈4 a / c⌉`. -/
+/-- If all the primes in {lean}`P` are at least $`x^c`, and the size {lean}`z` is at most $`x^a`,
+the whole family of depth thresholds fits in the window $`2 \lceil4 a / c\rceil`. -/
 theorem gainWindowLength_le {P : Set ℕ} {x z a c : ℝ} (hx : 0 ≤ x)
     (hz : 0 ≤ z) (ha : 0 < a) (hc : 0 < c) (hP : ∀ p ∈ P, x ^ c ≤ (p : ℝ))
     (hsize : z ≤ x ^ a) : gainWindowLength P z ≤ 2 * ⌈4 * a / c⌉₊ := by
@@ -126,8 +129,8 @@ theorem gainWindowLength_le {P : Set ℕ} {x z a c : ℝ} (hx : 0 ≤ x)
   exact Nat.ceil_mono (mul_le_mul_of_nonneg_left
     ((logb_le_iff_le_rpow hp1 hz).mpr (hsize.trans hpow)) (by norm_num))
 
-/-- The theta-chain window bound with `Y = x^A`, `k ≤ x^5`, and inert primes above
-`x^(ε/(5J))`. Here `J` is the exponent of the auxiliary prime window. -/
+/-- The theta-chain window bound with $`Y = x^A`, $`k \le x^5`, and inert primes above
+$`x^{\varepsilon/(5J)}`. Here {lean}`J` is the exponent of the auxiliary prime window. -/
 theorem gainWindowLength_mul_rpow_le {P : Set ℕ} {x k A ε J : ℝ} (hx : 0 ≤ x) (hk : 0 ≤ k)
     (hk₅ : k ≤ x ^ (5 : ℝ)) (hA : -5 < A) (hε : 0 < ε) (hJ : 0 < J)
     (hP : ∀ p ∈ P, x ^ (ε / (5 * J)) ≤ (p : ℝ)) :

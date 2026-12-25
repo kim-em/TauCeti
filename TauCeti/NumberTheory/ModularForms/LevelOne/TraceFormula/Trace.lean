@@ -7,13 +7,16 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PeriodAction
 
+set_option doc.verso true
+
 /-!
 # Binary-form traces for arbitrary determinant matrices
 
 Every integral matrix acts on binary forms over any commutative ring with trace
-`P_{w+2}(trace M, det M)`, expressed using the Dickson polynomial `dickson 2 (det M) w`.
-This applies to elliptic and nonsplit hyperbolic matrices, as well as to triangular and scalar
-matrices. On even-degree forms it descends to the projective determinant-matrix module.
+$`P_{w+2}(\operatorname{trace}(M), \det M)`, expressed using the Dickson polynomial
+$`\operatorname{dickson}(2, \det M, w)`. This applies to elliptic and nonsplit hyperbolic matrices,
+as well as to triangular and scalar matrices. On even-degree forms it descends to the projective
+determinant-matrix module.
 
 The linear extension expresses the ambient trace of any finite determinant-matrix sum as the
 sum of its coefficients times these weight polynomials. This permits grouping the trace by
@@ -21,8 +24,8 @@ conjugacy classes, without a rational diagonalization assumption.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler--Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105--122, arXiv:1711.00327, Section 4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler--Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105--122, arXiv:1711.00327, Section 4.
 -/
 
 public section

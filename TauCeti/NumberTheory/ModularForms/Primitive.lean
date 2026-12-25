@@ -8,15 +8,17 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import TauCeti.NumberTheory.ModularForms.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitives and the modular slash action
 
-This file records how primitives on the upper half-plane transform under the modular slash
-action: pulling a primitive of `F` back along the Möbius transformation `z ↦ g • z` gives a
-primitive of the weight-`2` slash `F ∣[2] g`. This is what lets a single primitive of `F` compute
-the integrals of `F(z) dz` along all geodesics `g • (0, i∞)` at once, by comparing its limits at
-the transformed cusps `g • 0` and `g • ∞`; see
-`TauCeti.NumberTheory.ModularForms.GeodesicIntegral.BetweenCusps`.
+This file records how primitives on the upper half-plane transform under the modular slash action:
+pulling a primitive of $`F` back along the Möbius transformation $`z \mapsto g \cdot z` gives a
+primitive of the weight-$`2` slash $`F \mid[2] g`. This is what lets a single primitive of $`F`
+compute the integrals of $`F(z)\,dz` along all geodesics $`g \cdot (0, i\infty)` at once, by
+comparing its limits at the transformed cusps $`g \cdot 0` and $`g \cdot \infty`; see
+{module -checked}`TauCeti.NumberTheory.ModularForms.GeodesicIntegral.BetweenCusps`.
 -/
 
 public section
@@ -26,10 +28,10 @@ open scoped ModularForm
 
 namespace TauCeti
 
-/-- **Primitives pull back along Möbius transformations.** If `Φ` is a primitive of `F` on `ℍ`,
-then `z ↦ Φ (g • z)` is a primitive of the weight-`2` slash `F ∣[2] g`, for `g` of positive
-determinant: the weight-`2` automorphy factor `det g · (cz + d)⁻²` is the derivative of
-`z ↦ g • z`. -/
+/-- *Primitives pull back along Möbius transformations.* If {lean}`Φ` is a primitive of {lean}`F` on
+$`\mathbb{H}`, then $`z \mapsto \Phi (g \cdot z)` is a primitive of the weight-$`2` slash
+$`F \mid[2] g`, for {lean}`g` of positive determinant: the weight-$`2` automorphy factor
+$`\det g \cdot (cz + d)^{-2}` is the derivative of $`z \mapsto g \cdot z`. -/
 theorem hasDerivAt_comp_smul {F : ℍ → ℂ} {Φ : ℂ → ℂ}
     (hΦ : ∀ z : ℍ, HasDerivAt Φ (F z) z) {g : GL (Fin 2) ℝ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (τ : ℍ) :

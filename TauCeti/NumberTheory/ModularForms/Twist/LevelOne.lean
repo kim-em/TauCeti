@@ -9,40 +9,47 @@ public import TauCeti.NumberTheory.ModularForms.Twist.Basic
 import TauCeti.NumberTheory.DirichletCharacter.GaussSum.Imprimitive
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing twists of level-one cusp forms
 
-Let `f = ∑ aₙ qⁿ` be a cusp form of level one and `Φ : ZMod M → ℂ` a function with
-`Φ(n) aₙ = 0` for every `n`, so that the twist `f ⊗ Φ` vanishes. The twist is the combination
-`M⁻¹ ∑_{a mod M} 𝓕Φ(a) f(τ + a / M)` of translates of `f`. Replacing `τ` by `-1 / z` and writing
-`a / M = u / D` in lowest terms, the modularity of `f` under a matrix `[u, b; D, d]` of `SL(2, ℤ)`
-turns `f(u / D - 1 / z)` into `(z / D)ᵏ f((z - d D) / D²)`. Divided by `(z / M)ᵏ e(z / M²)`, this
-tends to `a₁ e(-d / M)` as `Im z → ∞` when `D = M`, and to `0` when `D < M`. Since `D = M`
-exactly when `a` is a unit, with `d ≡ a⁻¹ (mod M)`, the vanishing of the twist gives
-`a₁ ∑_{u ∈ (ℤ/M)ˣ} 𝓕Φ(u) e(-u⁻¹ / M) = 0`. This is the coefficient of `e(z / M²)` in the
-expansion of `f ⊗ Φ` at the cusp `0`.
+Let $`f = \sum a_n q^n` be a cusp form of level one and
+$`\Phi : \operatorname{ZMod}(M) \to \mathbb{C}` a function with $`\Phi(n) a_n = 0` for every $`n`,
+so that the twist $`f \otimes \Phi` vanishes. The twist is the combination
+$`M^{-1} \sum_{a \bmod M} \mathcal{F}\Phi(a) f(\tau + a / M)` of translates of $`f`. Replacing
+$`\tau` by $`-1 / z` and writing $`a / M = u / D` in lowest terms, the modularity of $`f` under a
+matrix $`\begin{pmatrix} u & b \\ D & d \end{pmatrix}` of $`\operatorname{SL}(2, \mathbb{Z})` turns
+$`f(u / D - 1 / z)` into $`(z / D)^k f((z - d D) / D^2)`. Divided by $`(z / M)^k e(z / M^2)`, this
+tends to $`a_1 e(-d / M)` as $`\operatorname{Im} z \to \infty` when $`D = M`, and to $`0` when
+$`D < M`. Since $`D = M` exactly when $`a` is a unit, with
+$`d \equiv a^{-1}(\operatorname{mod}(M))`, the vanishing of the twist gives
+$`a_1 \sum_{u \in (\mathbb{Z}/M)^\times} \mathcal{F}\Phi(u) e(-u^{-1} / M) = 0`. This is the
+coefficient of $`e(z / M^2)` in the expansion of $`f \otimes \Phi` at the cusp $`0`.
 
-For a primitive Dirichlet character `ψ ≠ 1` modulo `M` and `Φ = 1 - ψ`, the sum is
-`μ(M)² - τ(ψ)²` (`DirichletCharacter.sum_units_dft_one_mul_stdAddChar_neg_inv`,
-`DirichletCharacter.IsPrimitive.sum_units_dft_mul_stdAddChar_neg_inv`), which is nonzero because
-`|τ(ψ)|² = M > 1 ≥ μ(M)²`. Hence a level-one cusp form whose coefficients prime to `M` are
-unchanged by multiplication by `ψ` has `a₁ = 0`. In particular a normalised level-one eigenform is
-not its own twist by a nontrivial primitive character.
+For a primitive Dirichlet character $`\psi \ne 1` modulo $`M` and $`\Phi = 1 - \psi`, the sum is
+$`\mu(M)^2 - \tau(\psi)^2` ({name}`DirichletCharacter.sum_units_dft_one_mul_stdAddChar_neg_inv`,
+{name}`DirichletCharacter.IsPrimitive.sum_units_dft_mul_stdAddChar_neg_inv`), which is nonzero
+because $`|\tau(\psi)|^2 = M > 1 \ge \mu(M)^2`. Hence a level-one cusp form whose coefficients prime
+to $`M` are unchanged by multiplication by $`\psi` has $`a_1 = 0`. In particular a normalised
+level-one eigenform is not its own twist by a nontrivial primitive character.
 
 ## Main results
 
-* `CuspForm.qExpansion_coeff_one_mul_sum_units_dft_eq_zero`: if `Φ(n) aₙ(f) = 0` for all `n`,
-  then `a₁(f) ∑_{u ∈ (ℤ/M)ˣ} 𝓕Φ(u) e(-u⁻¹ / M) = 0`.
-* `CuspForm.qExpansion_coeff_one_eq_zero_of_isPrimitive_of_mul_coeff_eq`: if `ψ ≠ 1` is
-  primitive modulo `M` and `ψ(n) aₙ(f) = aₙ(f)` for all `n` prime to `M`, then `a₁(f) = 0`.
+* {forward}`CuspForm.qExpansion_coeff_one_mul_sum_units_dft_eq_zero`: if $`\Phi(n) a_n(f) = 0` for
+  all $`n`, then $`a_1(f) \sum_{u \in (\mathbb{Z}/M)^\times} \mathcal{F}\Phi(u) e(-u^{-1} / M) = 0`.
+* {forward}`CuspForm.qExpansion_coeff_one_eq_zero_of_isPrimitive_of_mul_coeff_eq`: if $`\psi \ne 1`
+  is primitive modulo $`M` and $`\psi(n) a_n(f) = a_n(f)` for all $`n` prime to $`M`, then
+  $`a_1(f) = 0`.
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), 221–243, §3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.64.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.64.
 -/
 
 public section
@@ -60,7 +67,7 @@ private lemma im_sub_mul_div_sq (D d : ℤ) (z : ℍ) :
   rw [show (D : ℂ) ^ 2 = ((D ^ 2 : ℝ) : ℂ) by norm_cast, Complex.div_ofReal_im]
   simp
 
-/-- The point `(z - d D) / D²` of the upper half-plane, for `D > 0`. -/
+/-- The point $`(z - d D) / D^2` of the upper half-plane, for $`D > 0`. -/
 private noncomputable def cuspZeroPoint (D d : ℤ) (hD : 0 < D) (z : ℍ) : ℍ :=
   ⟨((z : ℂ) - d * D) / (D : ℂ) ^ 2, by
     rw [im_sub_mul_div_sq]
@@ -78,8 +85,9 @@ private lemma tendsto_cuspZeroPoint (D d : ℤ) (hD : 0 < D) :
     (tendsto_comap.atTop_div_const (by positivity : (0 : ℝ) < (D : ℝ) ^ 2) :
       Tendsto (fun z : ℍ ↦ z.im / (D : ℝ) ^ 2) atImInfty atTop)
 
-/-- Modularity of a level-one form under `[u, b; D, d] ∈ SL(2, ℤ)`, evaluated at
-`(z - d D) / D²`: `f(u / D - 1 / z) = (z / D)ᵏ f((z - d D) / D²)`. -/
+/-- Modularity of a level-one form under
+$`\begin{pmatrix} u & b \\ D & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, evaluated at
+$`(z - d D) / D^2`: $`f(u / D - 1 / z) = (z / D)^k f((z - d D) / D^2)`. -/
 private lemma apply_vadd_S_smul (f : CuspForm ((Gamma1 1).map (mapGL ℝ)) k) {u b D d : ℤ}
     (hD : 0 < D) (h : u * d - b * D = 1) (z : ℍ) :
     f (((u : ℝ) / D) +ᵥ ModularGroup.S • z) =
@@ -122,8 +130,8 @@ private lemma qParam_cuspZeroPoint_div {D d : ℤ} (hD : 0 < D) (z : ℍ) {h : �
   field_simp
   ring
 
-/-- The contribution of one translate `f(u / D - 1 / z)` at the cusp `0`: after division by
-`(z / M)ᵏ e(z / M²)` it tends to `a₁ e(-d / M)` when `D = M`, and to `0` when `D < M`. -/
+/-- The contribution of one translate $`f(u / D - 1 / z)` at the cusp $`0`: after division by
+$`(z / M)^k e(z / M^2)` it tends to $`a_1 e(-d / M)` when $`D = M`, and to $`0` when $`D < M`. -/
 private lemma tendsto_apply_vadd_S_smul (f : CuspForm ((Gamma1 1).map (mapGL ℝ)) k)
     {u b D d : ℤ} (hD : 0 < D) (h : u * d - b * D = 1) (hDM : D ≤ M) :
     Tendsto (fun z : ℍ ↦ ((M : ℂ) / z) ^ k * f (((u : ℝ) / D) +ᵥ ModularGroup.S • z) /
@@ -176,8 +184,9 @@ private lemma tendsto_apply_vadd_S_smul (f : CuspForm ((Gamma1 1).map (mapGL ℝ
       ((UpperHalfPlane.qParam_tendsto_atImInfty (inv_pos.2 hcr)).mul_const
         (exp (-(2 * π * I * d / D))))
 
-/-- Writing `a / M` in lowest terms `u / D` and completing `(u, D)` to a matrix `[u, b; D, d]` of
-`SL(2, ℤ)`. Then `D = M` exactly when `a` is a unit, and then `d ≡ a⁻¹ (mod M)`. -/
+/-- Writing $`a / M` in lowest terms $`u / D` and completing $`(u, D)` to a matrix
+$`\begin{pmatrix} u & b \\ D & d \end{pmatrix}` of $`\operatorname{SL}(2, \mathbb{Z})`. Then
+$`D = M` exactly when {lean}`a` is a unit, and then $`d \equiv a^{-1}(\operatorname{mod}(M))`. -/
 private lemma exists_lowestTerms [NeZero M] (a : ZMod M) :
     ∃ u b D d : ℤ, 0 < D ∧ D ≤ M ∧ u * d - b * D = 1 ∧
       (a.val : ℝ) / M = (u : ℝ) / D ∧ (D = M ↔ IsUnit a) ∧ (IsUnit a → (d : ZMod M) = a⁻¹) := by
@@ -207,10 +216,10 @@ private lemma exists_lowestTerms [NeZero M] (a : ZMod M) :
     rw [ZMod.natCast_self, mul_zero, add_zero, ZMod.natCast_zmod_val] at this
     rw [mul_comm, this]
 
-/-- **A vanishing twist of a level-one cusp form, at the cusp `0`.** If `Φ : ZMod M → ℂ` satisfies
-`Φ(n) aₙ(f) = 0` for every `n`, so that the twist `f ⊗ Φ` vanishes, then
-`a₁(f) ∑_{u ∈ (ℤ/M)ˣ} 𝓕Φ(u) e(-u⁻¹ / M) = 0`. The left side is `M^(k + 1)` times the
-coefficient of `e(z / M²)` in `z⁻ᵏ (f ⊗ Φ)(-1 / z)`. -/
+/-- *A vanishing twist of a level-one cusp form, at the cusp $`0`.* If {lean}`Φ : ZMod M → ℂ`
+satisfies $`\Phi(n) a_n(f) = 0` for every $`n`, so that the twist $`f \otimes \Phi` vanishes, then
+$`a_1(f) \sum_{u \in (\mathbb{Z}/M)^\times} \mathcal{F}\Phi(u) e(-u^{-1} / M) = 0`. The left side is
+$`M^{k + 1}` times the coefficient of $`e(z / M^2)` in $`z^{-k} (f \otimes \Phi)(-1 / z)`. -/
 theorem _root_.CuspForm.qExpansion_coeff_one_mul_sum_units_dft_eq_zero [NeZero M]
     (Φ : ZMod M → ℂ) (f : CuspForm ((Gamma1 1).map (mapGL ℝ)) k)
     (hΦ : ∀ n : ℕ, Φ n * (qExpansion 1 f).coeff n = 0) :
@@ -257,11 +266,11 @@ theorem _root_.CuspForm.qExpansion_coeff_one_mul_sum_units_dft_eq_zero [NeZero M
     ring_nf
   · simp [mt (hunit a).1 ha, MulChar.map_nonunit _ ha]
 
-/-! ### The coefficient at the cusp `0` of twists by Dirichlet characters -/
+/-! ### The coefficient at the cusp $`0` of twists by Dirichlet characters -/
 
-/-- **A level-one cusp form fixed by twisting by a nontrivial primitive character has
-`a₁ = 0`.** If `ψ ≠ 1` is a primitive Dirichlet character modulo `M` and `ψ(n) aₙ(f) = aₙ(f)`
-for every `n` prime to `M`, then `a₁(f) = 0`. -/
+/-- *A level-one cusp form fixed by twisting by a nontrivial primitive character has $`a_1 = 0`.* If
+$`\psi \ne 1` is a primitive Dirichlet character modulo {lean}`M` and $`\psi(n) a_n(f) = a_n(f)` for
+every $`n` prime to {lean}`M`, then $`a_1(f) = 0`. -/
 theorem _root_.CuspForm.qExpansion_coeff_one_eq_zero_of_isPrimitive_of_mul_coeff_eq
     [NeZero M] (f : CuspForm ((Gamma1 1).map (mapGL ℝ)) k) {ψ : DirichletCharacter ℂ M}
     (hψ : ψ.IsPrimitive) (hψ1 : ψ ≠ 1)

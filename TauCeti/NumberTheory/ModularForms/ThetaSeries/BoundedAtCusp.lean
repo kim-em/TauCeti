@@ -8,28 +8,33 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.SlashSpan
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness of lattice theta series at rational cusps
 
-For an even full lattice of rank `2k`, every coset theta series with offset in the dual lattice
-is bounded at every rational cusp in weight `k`. This supplies the cusp-growth condition for
+For an even full lattice of rank $`2k`, every coset theta series with offset in the dual lattice
+is bounded at every rational cusp in weight $`k`. This supplies the cusp-growth condition for
 bundling these functions as modular forms, independently of their congruence transformation laws.
 
-The modular group preserves the span of the coset theta series in weight `k`. Each constituent
-is bounded at infinity by `ZLattice.isBoundedAtImInfty_thetaCoset`, so the entire span consists
+The modular group preserves the span of the coset theta series in weight $`k`. Each constituent is
+bounded at infinity by {name}`ZLattice.isBoundedAtImInfty_thetaCoset`, so the entire span consists
 of functions bounded at infinity.
 
 ## Main statements
 
-* `ZLattice.IsEven.isBoundedAtImInfty_thetaCoset_slash`: every integral modular-group slash of
-  a dual-coset theta series is bounded at infinity.
-* `ZLattice.IsEven.isBoundedAt_thetaCoset`: boundedness at every cusp of `SL(2, ℤ)`.
-* `ZLattice.IsEven.isBoundedAt_thetaSeries`: the lattice's own theta series has the same property.
+* {forward}`ZLattice.IsEven.isBoundedAtImInfty_thetaCoset_slash`: every integral modular-group slash
+  of a dual-coset theta series is bounded at infinity.
+* {forward}`ZLattice.IsEven.isBoundedAt_thetaCoset`: boundedness at every cusp of
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`ZLattice.IsEven.isBoundedAt_thetaSeries`: the lattice's own theta series has the same
+  property.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Chapter 2.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Chapter 2.
 -/
 
 public section
@@ -43,8 +48,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
   {k : ℕ}
 
-/-- Every weight-`k` slash of a dual-coset theta series by an integral modular-group matrix
-is bounded at infinity, for an even full lattice of rank `2k`. -/
+/-- Every weight-{lean}`k` slash of a dual-coset theta series by an integral modular-group matrix
+is bounded at infinity, for an even full lattice of rank $`2k`. -/
 theorem isBoundedAtImInfty_thetaCoset_slash (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) {γ : E} (hγ : γ ∈ dual L) (A : SL(2, ℤ)) :
     IsBoundedAtImInfty (thetaCoset L γ ∣[(k : ℤ)] A) := by
@@ -61,14 +66,14 @@ theorem isBoundedAtImInfty_thetaCoset_slash (hL : IsEven L)
   exact hL.thetaCosetClass_slash_mem_span hk _ A
 
 /-- Every integral modular-group slash of the theta series of an even full lattice of rank
-`2k` is bounded at infinity in weight `k`. -/
+$`2k` is bounded at infinity in weight {lean}`k`. -/
 theorem isBoundedAtImInfty_thetaSeries_slash (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ)) :
     IsBoundedAtImInfty (thetaSeries L ∣[(k : ℤ)] A) := by
   simpa using hL.isBoundedAtImInfty_thetaCoset_slash hk (zero_mem (dual L)) A
 
-/-- The theta series of a coset with offset in the dual of an even full lattice of rank `2k`
-is bounded at every rational cusp in weight `k`. -/
+/-- The theta series of a coset with offset in the dual of an even full lattice of rank $`2k`
+is bounded at every rational cusp in weight {lean}`k`. -/
 theorem isBoundedAt_thetaCoset (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     {γ : E} (hγ : γ ∈ dual L) {c : OnePoint ℝ} (hc : IsCusp c 𝒮ℒ) :
     c.IsBoundedAt (thetaCoset L γ) k := by
@@ -76,8 +81,8 @@ theorem isBoundedAt_thetaCoset (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
   intro A _
   exact hL.isBoundedAtImInfty_thetaCoset_slash hk hγ A
 
-/-- The theta series of an even full lattice of rank `2k` is bounded at every rational cusp
-in weight `k`. -/
+/-- The theta series of an even full lattice of rank $`2k` is bounded at every rational cusp
+in weight {lean}`k`. -/
 theorem isBoundedAt_thetaSeries (hL : IsEven L) (hk : finrank ℝ E = 2 * k)
     {c : OnePoint ℝ} (hc : IsCusp c 𝒮ℒ) : c.IsBoundedAt (thetaSeries L) k := by
   simpa using hL.isBoundedAt_thetaCoset hk (zero_mem (dual L)) hc

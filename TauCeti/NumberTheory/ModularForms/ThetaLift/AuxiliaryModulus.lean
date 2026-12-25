@@ -9,17 +9,22 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.AdmissibleData
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.ModulusIdeal
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
+set_option doc.verso true
+
 /-!
 # Finite moduli for auxiliary theta-lift grids
 
 A grid of theta lifts uses the product of a fixed principal level and the variable
 modulus ideal of a norm-one twist. Taking exponent one gives the level of the first
-column, and taking exponent `b` gives the deeper level used for the period transfers.
+column, and taking exponent $`b` gives the deeper level used for the period transfers.
 The two factors are comaximal, so one may use the Chinese remainder theorem without
 identifying the deeper principal factor with the first-column factor.
 
-The two moduli follow `New.Data.gridModulus` in `New/Determinant/AuxiliaryForms/PathData.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1).
+The two moduli follow the source's grid modulus definition in
+[New/Determinant/AuxiliaryForms/PathData.lean][PathData] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1).
+
+[PathData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/PathData.lean
 -/
 
 public section
@@ -61,8 +66,8 @@ private theorem natCast_mul_auxiliaryPrimes_mem : ((D.p₀ * D.p₁ : ℕ) : �
 
 variable [IsCMField (P.hostField (22 * D.e))]
 
-/-- The modulus of the auxiliary grid at depth `n`. Use `n = 1` for the initial twisted
- level and `n = D.b` for the common deeper modulus. -/
+/-- The modulus of the auxiliary grid at depth {lean}`n`. Use $`n = 1` for the initial twisted
+ level and {lean}`n = D.b` for the common deeper modulus. -/
 noncomputable def gridModulus (ξ : MFoldTwist E (D.p₀ * D.p₁ * D.N) (2 ^ D.e)) (n : ℕ) :
     Ideal (𝓞 E) :=
   D.auxiliaryIdeal ^ n * ξ.modulusIdeal

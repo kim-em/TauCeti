@@ -8,32 +8,36 @@ module
 public import TauCeti.Algebra.Module.ZLattice.ModelShell
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta series of E₈
 
-The real model of `TauCeti.IntegralLattice.typeE₈RootLattice` has theta series `E₄`.
-Consequently its rational norm shells satisfy `r(2m) = 240 σ₃(m)` for every positive `m`.
-In particular, the value `240` at norm two follows from the Eisenstein coefficients, without
+The real model of {name}`TauCeti.IntegralLattice.typeE₈RootLattice` has theta series $`E_4`.
+Consequently its rational norm shells satisfy $`r(2m) = 240 \sigma_3(m)` for every positive $`m`.
+In particular, the value $`240` at norm two follows from the Eisenstein coefficients, without
 using the enumeration of E₈ roots.
 
-The lattice is the existing Cartan-matrix lattice, not a new coordinate construction. Its
-positive definiteness, evenness and unimodularity pass through `IntegralLattice.realModel`;
-the identity then follows from `ZLattice.IsEven.thetaSeries_eq_E₄` for arbitrary even
-unimodular lattices of rank eight. The shell comparison
-`IntegralLattice.representationNumber_realModel` transfers the coefficients back to the
-rational lattice.
+The lattice is the existing Cartan-matrix lattice, not a new coordinate construction. Its positive
+definiteness, evenness and unimodularity pass through
+{name (full := TauCeti.IntegralLattice.realModel)}`IntegralLattice.realModel`; the identity then
+follows from {name}`ZLattice.IsEven.thetaSeries_eq_E₄` for arbitrary even unimodular lattices of
+rank eight. The shell comparison
+{name (full := TauCeti.IntegralLattice.representationNumber_realModel)}`IntegralLattice.representationNumber_realModel`
+transfers the coefficients back to the rational lattice.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.thetaSeries_realModel_typeE₈RootLattice`: `Θ_{E₈} = E₄`.
-* `TauCeti.IntegralLattice.representationNumber_typeE₈RootLattice_two_mul`:
-  `r_{E₈}(2m) = 240 σ₃(m)` for `m ≠ 0`.
+* {forward}`TauCeti.IntegralLattice.thetaSeries_realModel_typeE₈RootLattice`: $`\Theta_{E_8} = E_4`.
+* {forward}`TauCeti.IntegralLattice.representationNumber_typeE₈RootLattice_two_mul`:
+  $`r_{E_8}(2m) = 240 \sigma_3(m)` for $`m \ne 0`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VII, §6.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 2, §2.3.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VII, §6.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 2, §2.3.
 -/
 
 public section
@@ -44,7 +48,7 @@ open scoped ArithmeticFunction.sigma
 namespace TauCeti.IntegralLattice
 
 /-- The theta series of the real model of the E₈ root lattice is the normalized Eisenstein
-series `E₄`. -/
+series {name}`E₄`. -/
 @[simp]
 theorem thetaSeries_realModel_typeE₈RootLattice :
     ZLattice.thetaSeries (typeE₈RootLattice.realModel isPosDef_typeE₈RootLattice) = E₄ := by
@@ -53,7 +57,8 @@ theorem thetaSeries_realModel_typeE₈RootLattice :
   · exact (typeE₈RootLattice.isUnimodular_realModel_iff _).mpr isUnimodular_typeE₈RootLattice
   · simp [RealModelSpace.finrank_eq, finrank_carrier]
 
-/-- The E₈ root lattice has `240 σ₃(m)` vectors of rational norm `2m` for every `m ≥ 1`. -/
+/-- The E₈ root lattice has $`240 \sigma_3(m)` vectors of rational norm $`2m` for every $`m \ge 1`.
+-/
 theorem representationNumber_typeE₈RootLattice_two_mul {m : ℕ} (hm : m ≠ 0) :
     typeE₈RootLattice.representationNumber (2 * m) = 240 * σ 3 m := by
   have h := ZLattice.IsEven.representationNumber_two_mul_of_finrank_eq_eight

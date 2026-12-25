@@ -10,6 +10,8 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.Galoi
 import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import TauCeti.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois stability of old cusp forms
 
@@ -18,8 +20,12 @@ form to the expansion of another old cusp form. Level raising commutes with this
 it substitutes a power of the variable in the expansion.
 
 The level-raising argument follows David Kurniadi Angdinata's Apache-2.0
-[LeanBridge](https://github.com/CBirkbeck/LeanBridge) formalization, commit `ac7c63720660`,
-`Newform/GaloisConjugateExists.lean`, adapted to the native old subspace by Xiangmiao Yin.
+[LeanBridge](https://github.com/CBirkbeck/LeanBridge) formalization, commit
+[ac7c63720660][LeanBridge-ac7c637], [Newform/GaloisConjugateExists.lean][GaloisConjugateExists],
+adapted to the native old subspace by Xiangmiao Yin.
+
+[LeanBridge-ac7c637]: https://github.com/CBirkbeck/LeanBridge/tree/ac7c63720660d7eb627d0436dbf087afd2a1bf5a
+[GaloisConjugateExists]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisConjugateExists.lean
 -/
 
 public section

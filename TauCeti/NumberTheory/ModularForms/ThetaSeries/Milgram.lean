@@ -9,56 +9,66 @@ public import TauCeti.Algebra.Module.ZLattice.DiscriminantCharacter
 public import TauCeti.Algebra.Module.ZLattice.RootLattice
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Reciprocity
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milgram's formula for a positive definite even lattice
 
-Let `L` be an even full lattice in a real inner product space `E` of even dimension `n = 2k`, with
-discriminant group `A_L = L^∨ / L` and quadratic phase `e(q_L(γ)) = exp (π i ‖γ‖²)` on `A_L`
-(`ZLattice.IsEven.discriminantQuadraticChar`). **Milgram's formula** evaluates the Gauss sum of
+Let $`L` be an even full lattice in a real inner product space $`E` of even dimension $`n = 2k`,
+with discriminant group $`A_L = L^\vee / L` and quadratic phase
+$`e(q_L(\gamma)) = \exp(\pi i \|\gamma\|^2)` on $`A_L`
+({name}`ZLattice.IsEven.discriminantQuadraticChar`). *Milgram's formula* evaluates the Gauss sum of
 the discriminant form:
 
-`∑_{γ ∈ A_L} e(q_L(γ)) = √|A_L| · e(n/8)`,
+$`\sum_{\gamma \in A_L} e(q_L(\gamma)) = \sqrt{|}A_L| \cdot e(n/8)`,
 
-where `e(n/8) = i^k`. It is the case `a = c = 1` of the reciprocity law for the Gauss sums of `L`
-(`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`), whose left side is then `1`: the law reads
-`1 = (covol L)⁻¹ i^k ∑_{γ ∈ A_L} e(-q_L(γ))`, and complex conjugation, together with
-`covol L = √|A_L|`, turns it into the formula. The formula thus comes from the asymptotics of theta
-series near the cusps, as in Milnor–Husemoller, and is independent of the finite arithmetic of the
-rational model behind
-`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`.
+where $`e(n/8) = i^k`. It is the case $`a = c = 1` of the reciprocity law for the Gauss sums of $`L`
+({name}`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`), whose left side is then $`1`: the law reads
+$`1 = (\operatorname{covol} L)^{-1} i^k \sum_{\gamma \in A_L} e(-q_L(\gamma))`, and complex
+conjugation, together with $`\operatorname{covol} L = \sqrt{|A_L|}`, turns it into the formula. The
+formula thus comes from the asymptotics of theta series near the cusps, as in Milnor–Husemoller, and
+is independent of the finite arithmetic of the rational model behind
+{name}`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`.
 
-Since `√|A_L| > 0`, the formula determines `n` modulo `8` from the discriminant form: `8 ∣ n`
-exactly when the Gauss sum is the positive real number `√|A_L|`. For an even unimodular lattice of
-even rank the group `A_L` is trivial and the sum is `1`, so `8 ∣ n`; the general statement for even
-unimodular lattices of any rank is `ZLattice.IsEven.eight_dvd_finrank`. The root lattice `A₂`, of
-rank `2` with `|A_L| = 3`, has Gauss sum `i √3`, and `D₄`, of rank `4` with `|A_L| = 4`, has Gauss
-sum `-2`.
+Since $`\sqrt{|}A_L| > 0`, the formula determines $`n` modulo $`8` from the discriminant form:
+$`8 \mid n` exactly when the Gauss sum is the positive real number $`\sqrt{|}A_L|`. For an even
+unimodular lattice of even rank the group $`A_L` is trivial and the sum is $`1`, so $`8 \mid n`; the
+general statement for even unimodular lattices of any rank is
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaSeries.LevelOne")}`ZLattice.IsEven.eight_dvd_finrank`.
+The root lattice $`A_2`, of rank $`2` with $`|A_L| = 3`, has Gauss sum $`i \sqrt{3}`, and $`D_4`, of
+rank $`4` with $`|A_L| = 4`, has Gauss sum $`-2`.
 
 The Gauss sum of the discriminant form of an orthogonal sum is the product of the Gauss sums of the
-summands (`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`), since `q_{L ⊕ M}` is the sum of
-`q_L` and `q_M`. Both sides of Milgram's formula are multiplicative, and the orthogonal sums
-`A₂ ⊕ A₂` and `D₄ ⊕ D₄` check this against the formula in ranks `4` and `8`: their Gauss sums are
-`(i √3)² = -3 = √9 · i²` and `(-2)² = 4 = √16 · i⁴`.
+summands ({name}`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`), since $`q_{L \oplus M}` is
+the sum of $`q_L` and $`q_M`. Both sides of Milgram's formula are multiplicative, and the orthogonal
+sums $`A_2 \oplus A_2` and $`D_4 \oplus D_4` check this against the formula in ranks $`4` and $`8`:
+their Gauss sums are $`(i \sqrt{3})^2 = -3 = \sqrt{9} \cdot i^2` and
+$`(-2)^2 = 4 = \sqrt{16} \cdot i^4`.
 
 ## Main statements
 
-* `ZLattice.IsEven.sum_discriminantQuadraticChar`: Milgram's formula
-  `∑_{γ ∈ A_L} e(q_L(γ)) = √|A_L| · i^k` for an even lattice of rank `2k`.
-* `ZLattice.IsEven.eight_dvd_finrank_iff_sum_discriminantQuadraticChar_eq`: for an even lattice of
-  even rank `n`, `8 ∣ n` if and only if `∑_{γ ∈ A_L} e(q_L(γ)) = √|A_L|`.
-* `TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_realModel_typeARootLattice_two`: the
-  Gauss sum of the discriminant form of the root lattice `A₂` is `i √3`.
-* `TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_realModel_checkerboardLattice_four`:
-  the Gauss sum of the discriminant form of the root lattice `D₄` is `-2`.
-* `TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_orthSum_realModel_typeARootLattice_two`
-  and its analogue `…_orthSum_realModel_checkerboardLattice_four` for `D₄`: the Gauss sums of
-  `A₂ ⊕ A₂` and `D₄ ⊕ D₄` are `-3` and `4`, the products of the sums of their summands.
+* {forward}`ZLattice.IsEven.sum_discriminantQuadraticChar`: Milgram's formula
+  $`\sum_{\gamma \in A_L} e(q_L(\gamma)) = \sqrt{|}A_L| \cdot i^k` for an even lattice of rank
+  $`2k`.
+* {forward}`ZLattice.IsEven.eight_dvd_finrank_iff_sum_discriminantQuadraticChar_eq`: for an even
+  lattice of even rank $`n`, $`8 \mid n` if and only if
+  $`\sum_{\gamma \in A_L} e(q_L(\gamma)) = \sqrt{|}A_L|`.
+* {forward}`TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_realModel_typeARootLattice_two`:
+  the Gauss sum of the discriminant form of the root lattice $`A_2` is $`i \sqrt{3}`.
+* {forward}`TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_realModel_checkerboardLattice_four`:
+  the Gauss sum of the discriminant form of the root lattice $`D_4` is $`-2`.
+* {forward}`TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_orthSum_realModel_typeARootLattice_two`
+  and its analogue
+  {forward}`TauCeti.IntegralLattice.finsum_discriminantQuadraticChar_orthSum_realModel_checkerboardLattice_four`
+  for $`D_4`: the Gauss sums of $`A_2 \oplus A_2` and $`D_4 \oplus D_4` are $`-3` and $`4`, the
+  products of the sums of their summands.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Springer, 1973, Appendix 4.
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Springer, 1973, Appendix 4.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
 -/
 
 public section
@@ -74,8 +84,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L] {k : ℕ} (hL : IsEven L)
 include hL
 
-/-- **Milgram's formula.** If `L` is an even lattice and `dim E = 2k`, then
-`∑_{γ ∈ L^∨/L} e(q_L(γ)) = √|L^∨/L| · i^k`, where `i^k = e(n/8)` for `n = 2k`. -/
+/-- *Milgram's formula.* If {lean}`L` is an even lattice and $`\dim E = 2k`, then
+$`\sum_{\gamma \in L^\vee/L} e(q_L(\gamma)) = \sqrt{|L^\vee/L|} \cdot i^k`, where $`i^k = e(n/8)`
+for $`n = 2k`. -/
 theorem sum_discriminantQuadraticChar (hk : finrank ℝ E = 2 * k)
     [Fintype (DiscriminantGroup L)] :
     ∑ γ, hL.discriminantQuadraticChar γ = √(Nat.card (DiscriminantGroup L) : ℝ) * I ^ k := by
@@ -106,8 +117,9 @@ theorem sum_discriminantQuadraticChar (hk : finrank ℝ E = 2 * k)
     ring
   rw [← dualGaussSum_one hL 1 _ hq, ← hconj, hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup]
 
-/-- **The rank modulo `8` from Milgram's formula.** For an even lattice of even rank `n`, `8 ∣ n`
-if and only if the Gauss sum `∑_{γ ∈ L^∨/L} e(q_L(γ))` is the positive real number `√|L^∨/L|`. -/
+/-- *The rank modulo $`8` from Milgram's formula.* For an even lattice of even rank $`n`,
+$`8 \mid n` if and only if the Gauss sum $`\sum_{\gamma \in L^\vee/L} e(q_L(\gamma))` is the
+positive real number $`\sqrt{|L^\vee/L|}`. -/
 theorem eight_dvd_finrank_iff_sum_discriminantQuadraticChar_eq (hn : Even (finrank ℝ E))
     [Fintype (DiscriminantGroup L)] :
     8 ∣ finrank ℝ E ↔
@@ -125,9 +137,9 @@ end ZLattice
 
 namespace TauCeti.IntegralLattice
 
-/-- **Milgram's formula for `A₂`.** The Gauss sum of the discriminant form of the real model of
-the root lattice `A₂`, of rank `2` and determinant `3`, is `i √3`. The discriminant group is
-finite, so the `finsum` is its finite sum. -/
+/-- *Milgram's formula for $`A_2`.* The Gauss sum of the discriminant form of the real model of the
+root lattice $`A_2`, of rank $`2` and determinant $`3`, is $`i \sqrt{3}`. The discriminant group is
+finite, so the {name}`finsum` is its finite sum. -/
 theorem finsum_discriminantQuadraticChar_realModel_typeARootLattice_two :
     ∑ᶠ γ, ((isEven_realModel_iff _ (isPosDef_typeARootLattice 2)).mpr
       (isEven_typeARootLattice 2)).discriminantQuadraticChar γ = √3 * I := by
@@ -141,9 +153,9 @@ theorem finsum_discriminantQuadraticChar_realModel_typeARootLattice_two :
     natCard_discriminantGroup_realModel_typeARootLattice_two, pow_one]
   norm_num
 
-/-- **Milgram's formula for `D₄`.** The Gauss sum of the discriminant form of the real model of
-the root lattice `D₄`, of rank `4` and determinant `4`, is `√4 · i² = -2`: the three nonzero
-classes of `(ℤ/2)²` have `q = 1/2`. -/
+/-- *Milgram's formula for $`D_4`.* The Gauss sum of the discriminant form of the real model of the
+root lattice $`D_4`, of rank $`4` and determinant $`4`, is $`\sqrt{4} \cdot i^2 = -2`: the three
+nonzero classes of $`(\mathbb{Z}/2)^2` have $`q = 1/2`. -/
 theorem finsum_discriminantQuadraticChar_realModel_checkerboardLattice_four :
     ∑ᶠ γ, ((isEven_realModel_iff _ (isPosDef_checkerboardLattice 4)).mpr
       (isEven_checkerboardLattice 4)).discriminantQuadraticChar γ = -2 := by
@@ -156,9 +168,10 @@ theorem finsum_discriminantQuadraticChar_realModel_checkerboardLattice_four :
     show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq zero_le_two]
   simp
 
-/-- **The discriminant Gauss sum of `A₂ ⊕ A₂`.** The Gauss sum of the discriminant form of the
-orthogonal sum of two copies of the real model of `A₂` is the product `(i √3)² = -3` of the sums
-of the summands. This is the value `√9 · i²` of Milgram's formula in rank `4`. -/
+/-- *The discriminant Gauss sum of $`A_2 \oplus A_2`.* The Gauss sum of the discriminant form of the
+orthogonal sum of two copies of the real model of $`A_2` is the product $`(i \sqrt{3})^2 = -3` of
+the sums of the summands. This is the value $`\sqrt{9} \cdot i^2` of Milgram's formula in rank $`4`.
+-/
 theorem finsum_discriminantQuadraticChar_orthSum_realModel_typeARootLattice_two :
     ∑ᶠ γ, (ZLattice.isEven_orthSum_iff.mpr
       ⟨(isEven_realModel_iff _ (isPosDef_typeARootLattice 2)).mpr (isEven_typeARootLattice 2),
@@ -169,10 +182,11 @@ theorem finsum_discriminantQuadraticChar_orthSum_realModel_typeARootLattice_two 
     ← ofReal_mul, Real.mul_self_sqrt (by norm_num)]
   simp
 
-/-- **The discriminant Gauss sum of `D₄ ⊕ D₄`.** The Gauss sum of the discriminant form of the
-orthogonal sum of two copies of the real model of `D₄` is the product `(-2)² = 4` of the sums of
-the summands: on `(ℤ/2)⁴`, `q` is `1/2` on the `6` pairs with exactly one nonzero entry and `0` on
-the other `10` classes. This is the value `√16 · i⁴` of Milgram's formula in rank `8`. -/
+/-- *The discriminant Gauss sum of $`D_4 \oplus D_4`.* The Gauss sum of the discriminant form of the
+orthogonal sum of two copies of the real model of $`D_4` is the product $`(-2)^2 = 4` of the sums of
+the summands: on $`(\mathbb{Z}/2)^4`, $`q` is $`1/2` on the $`6` pairs with exactly one nonzero
+entry and $`0` on the other $`10` classes. This is the value $`\sqrt{16} \cdot i^4` of Milgram's
+formula in rank $`8`. -/
 theorem finsum_discriminantQuadraticChar_orthSum_realModel_checkerboardLattice_four :
     ∑ᶠ γ, (ZLattice.isEven_orthSum_iff.mpr
       ⟨(isEven_realModel_iff _ (isPosDef_checkerboardLattice 4)).mpr (isEven_checkerboardLattice 4),

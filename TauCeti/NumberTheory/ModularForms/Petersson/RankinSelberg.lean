@@ -14,48 +14,50 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Measure
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.EpsteinZeta
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.RealAnalytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Rankin–Selberg unfolding for cusp forms with nebentypus
 
-For a cusp form `f ∈ S_k(Γ₁(N), χ)` of weight `k` and nebentypus `χ : (ZMod N)ˣ →* ℂˣ`, the
-weighted squared modulus `|f(τ)|² (Im τ)^k` is invariant under `Γ₀(N)`. Integrating
-`|f(τ)|² (Im τ)^{k + s}` against the hyperbolic measure `dx dy / y²` over the vertical strip
-`0 ≤ Re τ < 1` and unfolding the strip as a `⟨T⟩`-fundamental domain against the `Γ₀(N)`-coset
-tiling of `ℍ` yields the Rankin–Selberg identity
-$$\int_{0 \le \operatorname{Re}\tau < 1} |f(\tau)|^2 (\operatorname{Im}\tau)^{k+s}\, d\mu(\tau)
-  = \int_{\Gamma_0(N) \backslash \mathbb{H}}
-      |f(\tau)|^2 (\operatorname{Im}\tau)^k E_N(\tau, s)\, d\mu(\tau)$$
-for `s > 1`, where `E_N(τ, s)` is the real-analytic Eisenstein series at `∞` for `Γ₀(N)`.
+For a cusp form $`f \in S_k(\Gamma_1(N), \chi)` of weight $`k` and nebentypus $`\chi`, a monoid
+homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^\times` to $`\mathbb{C}^\times`, the weighted squared
+modulus $`|f(\tau)|^2 (\operatorname{Im} \tau)^k` is invariant under $`\Gamma_0(N)`. Integrating
+$`|f(\tau)|^2 (\operatorname{Im} \tau)^{k + s}` against the hyperbolic measure $`dx dy / y^2` over
+the vertical strip $`0 \le \operatorname{Re} \tau < 1` and unfolding the strip as a
+$`\langle T\rangle`-fundamental domain against the $`\Gamma_0(N)`-coset tiling of $`\mathbb{H}`
+yields the Rankin–Selberg identity
+$$`\int_{0 \le \operatorname{Re}\tau < 1} |f(\tau)|^2 (\operatorname{Im}\tau)^{k+s}\, d\mu(\tau) = \int_{\Gamma_0(N) \backslash \mathbb{H}} |f(\tau)|^2 (\operatorname{Im}\tau)^k E_N(\tau, s)\, d\mu(\tau)`
+for $`s > 1`, where $`E_N(\tau, s)` is the real-analytic Eisenstein series at $`\infty` for
+$`\Gamma_0(N)`.
 
-By dominated convergence on the standard fundamental domain `𝒟` and the residue
-`lim_{s → 1⁺} (s - 1) E_N(τ, s) = 3 / (π [SL₂(ℤ) : Γ₀(N)])`, multiplying by `s - 1` and taking
-`s → 1⁺` recovers the index-normalized Petersson norm:
-$$\lim_{s \to 1^+} (s - 1)
-    \int_{0 \le \operatorname{Re}\tau < 1} |f(\tau)|^2 (\operatorname{Im}\tau)^{k+s}\, d\mu(\tau)
-  = \frac{3}{\pi\, [SL_2(\mathbb{Z}) : \Gamma_1(N)\cdot\{\pm I\}]}\, \langle f, f \rangle.$$
+By dominated convergence on the standard fundamental domain $`\mathcal{D}` and the residue
+$`\lim_{s \to 1^+} (s - 1) E_N(\tau, s) = 3 / (\pi [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)])`,
+multiplying by $`s - 1` and taking $`s \to 1^+` recovers the index-normalized Petersson norm:
+$$`\lim_{s \to 1^+} (s - 1) \int_{0 \le \operatorname{Re}\tau < 1} |f(\tau)|^2 (\operatorname{Im}\tau)^{k+s}\, d\mu(\tau) = \frac{3}{\pi\, [SL_2(\mathbb{Z}) : \Gamma_1(N)\cdot\{\pm I\}]}\, \langle f, f \rangle.`
 
-On the other hand, by Parseval's identity along horizontal lines `Im τ = y`, the vertical-strip
-integral depends only on `k`, `s`, and the sequence `n ↦ |a_n(f)|` of Fourier coefficient norms.
-Consequently, any two cusp forms with nebentypus whose `q`-expansion coefficients have the same
-absolute values have equal index-normalized Petersson norms — and, at the same level, equal
-Petersson norms.
+On the other hand, by Parseval's identity along horizontal lines $`\operatorname{Im} \tau = y`, the
+vertical-strip integral depends only on $`k`, $`s`, and the sequence $`n \mapsto |a_n(f)|` of
+Fourier coefficient norms. Consequently, any two cusp forms with nebentypus whose $`q`-expansion
+coefficients have the same absolute values have equal index-normalized Petersson norms — and, at the
+same level, equal Petersson norms.
 
 ## Main results
 
-* `CuspForm.tendsto_sub_one_mul_setIntegral_norm_sq_mul_im`: the Rankin–Selberg residue formula
-  relating the vertical-strip integral of `|f(τ)|² (Im τ)^{k+s}` as `s → 1⁺` to
-  `peterssonInnerCosets f f`.
-* `CuspForm.inv_index_mul_peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`: two cusp
-  forms with nebentypus (possibly of different levels and characters) whose `q`-expansion
+* {forward}`CuspForm.tendsto_sub_one_mul_setIntegral_norm_sq_mul_im`: the Rankin–Selberg residue
+  formula relating the vertical-strip integral of $`|f(\tau)|^2 (\operatorname{Im} \tau)^{k+s}` as
+  $`s \to 1^+` to $`\operatorname{peterssonInnerCosets}(f, f)`.
+* {forward}`CuspForm.inv_index_mul_peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`: two
+  cusp forms with nebentypus (possibly of different levels and characters) whose $`q`-expansion
   coefficients have the same norms have the same index-normalized Petersson norm.
-* `CuspForm.peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`: same-level specialization,
-  `⟪f, f⟫ = ⟪g, g⟫`.
+* {forward}`CuspForm.peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq`: same-level
+  specialization, $`\langle f, f\rangle = \langle g, g\rangle`.
 
 ## References
 
-* D. Bump, *Automorphic Forms and Representations* (1997), §1.6.
-* H. Iwaniec, *Spectral Methods of Automorphic Forms* (2002), Chapter 3.
+* D. Bump, _Automorphic Forms and Representations_ (1997), §1.6.
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_ (2002), Chapter 3.
 -/
 
 public section
@@ -103,7 +105,7 @@ private theorem continuous_weight_smul {N : ℕ} {k : ℤ}
     Continuous fun τ : ℍ ↦ weight f (γ • τ) :=
   (continuous_weight f).comp (continuous_const_smul γ)
 
-/-! ### The vertical strip `{0 ≤ Re τ < 1}` and Parseval's identity -/
+/-! ### The vertical strip $`\{0 \le \operatorname{Re} \tau < 1\}` and Parseval's identity -/
 
 private def stripDensity {N : ℕ} {k : ℤ}
     (f : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k) (s : ℝ) (w : ℂ) : ℝ≥0∞ :=
@@ -192,7 +194,7 @@ private theorem setLIntegral_re_Ico_eq_parseval {N : ℕ} [NeZero N] {k : ℤ}
     ← intervalIntegral.integral_of_le zero_le_one, ← hparseval.tsum_eq,
     ← ENNReal.ofReal_mul (tsum_nonneg fun n ↦ by positivity)]
 
-/-! ### `Γ₀(N)`-invariance and Rankin–Selberg unfolding -/
+/-! ### $`\Gamma_0(N)`-invariance and Rankin–Selberg unfolding -/
 
 private theorem normSq_slash_mul_im_zpow {N : ℕ} {k : ℤ}
     (f : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k) (γ : SL(2, ℤ)) (τ : ℍ) :
@@ -324,7 +326,7 @@ private theorem setLIntegral_re_Ico_eq_sum_fd {N : ℕ} [NeZero N] {k : ℤ}
         tsum_mul_left, ← realAnalyticEisenstein_def]]
   exact setLIntegral_iUnion_out_inv_smul_fdo N _
 
-/-! ### Uniform domination on `𝒟` and passage to `s → 1⁺` -/
+/-! ### Uniform domination on $`\mathcal{D}` and passage to $`s \to 1^+` -/
 
 private theorem measurable_weight_mul_eisenstein {N : ℕ} {k : ℤ}
     (f : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k) (γ : SL(2, ℤ)) (s : ℝ) :
@@ -471,7 +473,7 @@ private theorem integrableOn_re_Ico_and_eq_sum_fd {N : ℕ} [NeZero N] {k : ℤ}
   rw [ofReal_integral_eq_lintegral_ofReal hstrip_int (ae_of_all _ (weight_mul_im_rpow_nonneg f s)),
     hsum_eq]
 
-/-! ### Index bridge from `Γ₀(N)` cosets to `peterssonInnerCosets` -/
+/-! ### Index bridge from $`\Gamma_0(N)` cosets to {name}`peterssonInnerCosets` -/
 
 private theorem peterssonInnerCosets_self_re_eq_sum_weight {N : ℕ} [NeZero N] {k : ℤ}
     (f : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k) :
@@ -546,14 +548,11 @@ private theorem inv_index_Gamma0_mul_sum_fd_eq_inv_index_Gamma1 {N : ℕ} [NeZer
 
 /-! ### Main Rankin–Selberg residue theorem and Petersson norm equality -/
 
-/-- **Rankin–Selberg residue formula for cusp forms with nebentypus**: for
-`f ∈ S_k(Γ₁(N), χ)` (`N ≠ 0`),
-$$\lim_{s \to 1^+} (s - 1) \int_{0 \le \operatorname{Re}\tau < 1}
-    |f(\tau)|^2 (\operatorname{Im}\tau)^{k + s}\, d\mu(\tau)
-  = \frac{3}{\pi\, [SL_2(\mathbb{Z}) : \Gamma_1(N)\cdot\{\pm I\}]}
-    \operatorname{Re}\langle f, f \rangle.$$
-Since `peterssonInnerCosets f f` is real (`peterssonInnerCosets_self_im`), its real part
-determines `peterssonInnerCosets f f`. -/
+/-- *Rankin–Selberg residue formula for cusp forms with nebentypus*: for
+$`f \in S_k(\Gamma_1(N), \chi)` ($`N \ne 0`),
+$$`\lim_{s \to 1^+} (s - 1) \int_{0 \le \operatorname{Re}\tau < 1} |f(\tau)|^2 (\operatorname{Im}\tau)^{k + s}\, d\mu(\tau) = \frac{3}{\pi\, [SL_2(\mathbb{Z}) : \Gamma_1(N)\cdot\{\pm I\}]} \operatorname{Re}\langle f, f \rangle.`
+Since {lean}`peterssonInnerCosets f f` is real ({name}`peterssonInnerCosets_self_im`), its real part
+determines {lean}`peterssonInnerCosets f f`. -/
 theorem tendsto_sub_one_mul_setIntegral_norm_sq_mul_im {N : ℕ} [NeZero N] {k : ℤ}
     {χ : (ZMod N)ˣ →* ℂˣ} {f : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ TauCeti.cuspFormCharSpace k χ) :
@@ -575,10 +574,12 @@ theorem tendsto_sub_one_mul_setIntegral_norm_sq_mul_im {N : ℕ} [NeZero N] {k :
   filter_upwards [Ioc_mem_nhdsGT one_lt_two] with s ⟨hs1, hs2⟩
   rw [← Finset.mul_sum, (integrableOn_re_Ico_and_eq_sum_fd hf hs1 hs2).2]
 
-/-- **Equal Fourier coefficient norms imply equal index-normalized Petersson norms.** If
-`f ∈ S_k(Γ₁(N₁), χ₁)` and `g ∈ S_k(Γ₁(N₂), χ₂)` are cusp forms with nebentypus (at possibly
-different levels and characters) satisfying `‖a_n(f)‖ = ‖a_n(g)‖` for all `n : ℕ`, then
-`[SL₂(ℤ) : Γ₁(N₁)·{±I}]⁻¹ · ⟪f, f⟫ = [SL₂(ℤ) : Γ₁(N₂)·{±I}]⁻¹ · ⟪g, g⟫`. -/
+/-- *Equal Fourier coefficient norms imply equal index-normalized Petersson norms.* If
+$`f \in S_k(\Gamma_1(N_1), \chi_1)` and $`g \in S_k(\Gamma_1(N_2), \chi_2)` are cusp forms with
+nebentypus (at possibly different levels and characters) satisfying $`\|a_n(f)\| = \|a_n(g)\|` for
+all $`n : \mathbb{N}`, then
+$`[\operatorname{SL}_2(\mathbb{Z}) : \Gamma_1(N_1)\cdot\{\pm I\}]^{-1} \cdot \langle f, f\rangle = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_1(N_2)\cdot\{\pm I\}]^{-1} \cdot \langle g, g\rangle`.
+-/
 theorem inv_index_mul_peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq
     {N₁ N₂ : ℕ} [NeZero N₁] [NeZero N₂] {k : ℤ}
     {χ₁ : (ZMod N₁)ˣ →* ℂˣ} {χ₂ : (ZMod N₂)ˣ →* ℂˣ}
@@ -621,9 +622,10 @@ theorem inv_index_mul_peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq
   exact Complex.ext (by simpa [Complex.mul_re] using hre_eq)
     (by simp [Complex.mul_im, CuspForm.peterssonInnerCosets_self_im])
 
-/-- **Equal Fourier coefficient norms at the same level imply equal Petersson norms.** If
-`f ∈ S_k(Γ₁(N), χ₁)` and `g ∈ S_k(Γ₁(N), χ₂)` satisfy `‖a_n(f)‖ = ‖a_n(g)‖` for all `n : ℕ`, then
-`⟪f, f⟫ = ⟪g, g⟫`. -/
+/-- *Equal Fourier coefficient norms at the same level imply equal Petersson norms.* If
+$`f \in S_k(\Gamma_1(N), \chi_1)` and $`g \in S_k(\Gamma_1(N), \chi_2)` satisfy
+$`\|a_n(f)\| = \|a_n(g)\|` for all $`n : \mathbb{N}`, then
+$`\langle f, f\rangle = \langle g, g\rangle`. -/
 theorem peterssonInnerCosets_self_eq_of_norm_qExpansion_coeff_eq
     {N : ℕ} [NeZero N] {k : ℤ} {χ₁ χ₂ : (ZMod N)ˣ →* ℂˣ}
     {f g : CuspForm ((CongruenceSubgroup.Gamma1 N).map (mapGL ℝ)) k}

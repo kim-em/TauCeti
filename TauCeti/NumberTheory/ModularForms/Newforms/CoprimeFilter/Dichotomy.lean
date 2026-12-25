@@ -9,44 +9,55 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import TauCeti.NumberTheory.ModularForms.Newforms.CoprimeFilter.Basic
 import TauCeti.NumberTheory.ModularForms.ConductorDichotomy
 import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factor dichotomy of the coprime sieve
 
-Let `f ∈ S_k(Γ₁(N), χ)` vanish at every index coprime to `p L`, for a prime `p ∣ N` and an
-`L` coprime to `p` (so `L ≠ 0`) whose primes divide `N`. Either `f` already vanishes at every index
-coprime to `L`, or the nebentypus `χ` factors through `N / p`. This is
-the case split of Miyake's proof of Lemma 4.6.8 (the Main Lemma of Diamond–Shurman §5.7, per
-character): the second case is what a later descent along `p` needs, and in the first the prime
-`p` needs no descent at all.
+Let $`f \in S_k(\Gamma_1(N), \chi)` vanish at every index coprime to $`p L`, for a prime $`p \mid N`
+and an $`L` coprime to $`p` (so $`L \ne 0`) whose primes divide $`N`. Either $`f` already vanishes
+at every index coprime to $`L`, or the nebentypus $`\chi` factors through $`N / p`. This is the case
+split of Miyake's proof of Lemma 4.6.8 (the Main Lemma of Diamond–Shurman §5.7, per character): the
+second case is what a later descent along $`p` needs, and in the first the prime $`p` needs no
+descent at all.
 
-The coprime filter of `f` (`Newforms/CoprimeFilter/Basic.lean`) is a form `G` of level `L' N`,
-`L'` the product of the primes of `L`, carrying the coefficients of `f` at the indices coprime
-to `L` and supported on the multiples of `p`; the level-lowering dichotomy
-(`ConductorDichotomy.lean`) either finds `G` to be a level-raise from `L' N / p`, so that the
-pulled-back character factors through `L' N / p` and, by the conductor
-(`DirichletCharacter.factorsThrough_div_of_changeLevel_factorsThrough`), `χ` factors through
-`N / p`, or forces `G = 0`, which is the required vanishing of the coefficients of `f` at the
-indices coprime to `L`.
+The coprime filter of $`f`
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.CoprimeFilter.Basic`) is a form $`G` of level
+$`L' N`, $`L'` the product of the primes of $`L`, carrying the coefficients of $`f` at the indices
+coprime to $`L` and supported on the multiples of $`p`; the level-lowering dichotomy
+({module}`TauCeti.NumberTheory.ModularForms.ConductorDichotomy`) either finds $`G` to be a
+level-raise from $`L' N / p`, so that the pulled-back character factors through $`L' N / p` and, by
+the conductor ({name}`DirichletCharacter.factorsThrough_div_of_changeLevel_factorsThrough`), $`\chi`
+factors through $`N / p`, or forces $`G = 0`, which is the required vanishing of the coefficients of
+$`f` at the indices coprime to $`L`.
 
 ## Main results
 
-* `TauCeti.qExpansion_coeff_eq_zero_of_coprime_or_factorsThrough`: the dichotomy.
+* {forward}`TauCeti.qExpansion_coeff_eq_zero_of_coprime_or_factorsThrough`: the dichotomy.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean`,
-`miyake_4_6_8_factor_dichotomy`. The source's private conductor lemmas
-(`conductor_dvd_of_factorsThrough`, `factorsThrough_of_conductor_dvd`, `conductor_changeLevel`)
-are Mathlib's `DirichletCharacter.conductor_dvd_of_mem_conductorSet`,
-`mem_conductorSet_iff_conductor_dvd` and `conductor_changeLevel`; the source assumes `L`
-squarefree, which the filter at the radical of `L` makes unnecessary.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[LeanModularForms/StrongMultiplicityOne/InductiveStep.lean][InductiveStep], the source's factor
+dichotomy for Miyake's Lemma 4.6.8. The source's private conductor lemmas (the source's lemma that a
+character factoring through a level has conductor dividing that level, its converse, that a
+character factors through any level its conductor divides,
+{name (full := DirichletCharacter.conductor_changeLevel)}`conductor_changeLevel`) are Mathlib's
+{name}`DirichletCharacter.conductor_dvd_of_mem_conductorSet`,
+{name (full := DirichletCharacter.mem_conductorSet_iff_conductor_dvd)}`mem_conductorSet_iff_conductor_dvd`
+and {name (full := DirichletCharacter.conductor_changeLevel)}`conductor_changeLevel`; the source
+assumes $`L` squarefree, which the filter at the radical of $`L` makes unnecessary.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.8.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[InductiveStep]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean
 -/
 
 public section
@@ -59,13 +70,16 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The factor dichotomy.** For `f ∈ S_k(Γ₁(N), χ)` vanishing at every index coprime to `p L`,
-with `p ∣ N` prime and `L` coprime to `p` with primes dividing `N`: either `f` vanishes at
-every index coprime to `L`, or the nebentypus factors through `N / p`.
+/-- *The factor dichotomy.* For $`f \in S_k(\Gamma_1(N), \chi)` vanishing at every index coprime to
+$`p L`, with $`p \mid N` prime and {lean}`L` coprime to {lean}`p` with primes dividing {lean}`N`:
+either {lean}`f` vanishes at every index coprime to {lean}`L`, or the nebentypus factors through
+$`N / p`.
 
-The second branch is stated with Mathlib's `DirichletCharacter.FactorsThrough`: its `χ₀`, `dvd`
-and `eq_changeLevel` give a consumer the lowered character modulo `N / p` and the factorisation
-of `χ` through it, which is what the descent lemmas take.
+The second branch is stated with Mathlib's {name}`DirichletCharacter.FactorsThrough`: its $`\chi_0`,
+{name (full := DirichletCharacter.FactorsThrough.dvd)}`dvd` and
+{name (full := DirichletCharacter.FactorsThrough.eq_changeLevel)}`eq_changeLevel` give a consumer
+the lowered character modulo $`N / p` and the factorisation of {lean}`χ` through it, which is what
+the descent lemmas take.
 -/
 theorem qExpansion_coeff_eq_zero_of_coprime_or_factorsThrough (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {p L : ℕ}

@@ -9,20 +9,27 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Fields
 import TauCeti.NumberTheory.DirichletCharacter.PrimeValues
 import TauCeti.NumberTheory.MulChar.Galois.Orbit
 
+set_option doc.verso true
+
 /-!
 # Nebentypus under embeddings of newform coefficients
 
 An embedding carrying the Fourier coefficients of one newform to those of another at the good
-indices outside a finite set carries every value of the nebentypus to the corresponding value.
-At a good prime `p`, the two coefficients at `p` and `p²` determine the character value. Agreement
-at almost all primes then determines the Dirichlet character.
+indices outside a finite set carries every value of the nebentypus to the corresponding value. At a
+good prime $`p`, the two coefficients at $`p` and $`p^2` determine the character value. Agreement at
+almost all primes then determines the Dirichlet character.
 
 ## Provenance
 
 The character transport formula follows David Kurniadi Angdinata's implementation in
-[LeanBridge](https://github.com/CBirkbeck/LeanBridge), Apache-2.0, commit `ac7c63720660`,
-`Newform/GaloisConjugate.lean`, `IsGaloisConjugateBy.χ_eq`. Its coefficient-field version
-appears in `Newform/Embedding.lean`, `IsEmbedding.χ_apply`.
+[LeanBridge](https://github.com/CBirkbeck/LeanBridge), Apache-2.0, commit
+[ac7c63720660][LeanBridge-ac7c637], [Newform/GaloisConjugate.lean][GaloisConjugate], the source's
+lemma on the character of a Galois conjugate newform. Its coefficient-field version appears in
+[Newform/Embedding.lean][Embedding], the source's lemma on the character of an embedded newform.
+
+[LeanBridge-ac7c637]: https://github.com/CBirkbeck/LeanBridge/tree/ac7c63720660d7eb627d0436dbf087afd2a1bf5a
+[GaloisConjugate]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/GaloisConjugate.lean
+[Embedding]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/Newform/Embedding.lean
 -/
 
 public section
@@ -53,7 +60,7 @@ private theorem char_prime_eq_map_of_qExpansion_coeff_eq_map {p : ℕ} (hp : p.P
     h₁, h₂]
 
 /-- An embedding carrying the Fourier coefficients at good indices outside a finite set from
-`f` to `g` carries the nebentypus of `f` to the nebentypus of `g`. -/
+{lean}`f` to {lean}`g` carries the nebentypus of {lean}`f` to the nebentypus of {lean}`g`. -/
 theorem χ_apply_eq_map_of_qExpansion_coeff_eq_map {S : Finset ℕ}
     (h : ∀ n : ℕ+, Nat.Coprime (n : ℕ) N → (n : ℕ) ∉ S → (qExpansion 1 g.toCuspForm).coeff n =
       σ ⟨_, coeff_mem_CoefficientField f n⟩) (u : (ZMod N)ˣ) :

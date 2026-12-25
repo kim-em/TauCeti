@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness from positive Fourier coefficients
 
@@ -21,7 +23,7 @@ without imposing a spurious condition on the constant term of an Eisenstein seri
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Proposition 5.8.5.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Proposition 5.8.5.
 -/
 
 public noncomputable section

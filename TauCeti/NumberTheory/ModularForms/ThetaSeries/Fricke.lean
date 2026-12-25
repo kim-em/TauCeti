@@ -10,65 +10,75 @@ public import TauCeti.NumberTheory.ModularForms.Fricke.Normalized
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta series under the Fricke matrix
 
-Let `L` be a full lattice in a real inner product space `E` of even dimension `n = 2k`, and let
-`N` be a positive integer. The Fricke matrix `W_N = !![0, -1; N, 0]` (`TauCeti.frickeGL ℝ N`)
-acts on `ℍ` by `τ ↦ -1 / (N τ)`, the inversion `S` composed with the dilation `τ ↦ N τ`. The
-inversion law of theta series at the point `N τ`, together with
-`Θ_{L^∨}(N τ) = Θ_{√N • L^∨}(τ)`, gives the behaviour of `Θ_L` under `W_N`:
-```text
+Let $`L` be a full lattice in a real inner product space $`E` of even dimension $`n = 2k`, and let
+$`N` be a positive integer. The Fricke matrix $`W_N = \begin{pmatrix} 0 & -1 \\ N & 0 \end{pmatrix}`
+({name}`TauCeti.frickeGL` over $`\mathbb{R}`) acts on $`\mathbb{H}` by
+$`\tau \mapsto -1 / (N \tau)`, the inversion $`S` composed with the dilation $`\tau \mapsto N \tau`.
+The inversion law of theta series at the point $`N \tau`, together with
+$`\Theta_{L^\vee}(N \tau) = \Theta_{\sqrt{N} \cdot L^\vee}(\tau)`, gives the behaviour of
+$`\Theta_L` under $`W_N`:
+```
 Θ_L ∣[k] W_N = (-i)^k N^(k-1) (covol L)⁻¹ Θ_{√N • L^∨}
 ```
-for Mathlib's weight-`k` slash, which carries the factor `(det W_N)^(k-1) = N^(k-1)`. Here
-`(covol L)⁻¹ = (det L)^(-1/2)`. When `L` is even of level `N`, the lattice `√N • L^∨` is its
-Fricke partner (`TauCeti/Algebra/Module/ZLattice/FrickePartner.lean`), again even with level
-dividing `N`, so the Fricke matrix exchanges the theta series of a lattice and of its partner.
-The function-level identities themselves need neither evenness nor any relation between `N` and
-the level.
+for Mathlib's weight-$`k` slash, which carries the factor $`(\det W_N)^{k-1} = N^{k-1}`. Here
+$`(\operatorname{covol}(L))^{-1} = (\det L)^{-1/2}`. When $`L` is even of level $`N`, the lattice
+$`\sqrt{N} \cdot L^\vee` is its Fricke partner
+({module}`TauCeti.Algebra.Module.ZLattice.FrickePartner`), again even with level dividing $`N`, so
+the Fricke matrix exchanges the theta series of a lattice and of its partner. The function-level
+identities themselves need neither evenness nor any relation between $`N` and the level.
 
-Since `√N • (√N • L^∨)^∨ = L`, the same law applied to `√N • L^∨` sends its theta series back to
-a multiple of `Θ_L`, with constant `(-i)^k N⁻¹ covol L`. The product of the two constants is
-`(-1)^k N^(k-2)`, the scalar `TauCeti.frickeScalar N k` by which `W_N²` acts.
+Since $`\sqrt{N} \cdot (\sqrt{N} \cdot L^\vee)^\vee = L`, the same law applied to
+$`\sqrt{N} \cdot L^\vee` sends its theta series back to a multiple of $`\Theta_L`, with constant
+$`(-i)^k N^{-1} \operatorname{covol}(L)`. The product of the two constants is $`(-1)^k N^{k-2}`, the
+scalar {forward_lean}`TauCeti.frickeScalar N k` by which $`W_N^2` acts.
 
-The normalized Fricke operator `𝒲_N = (√N)^(2-k) • (· ∣[k] W_N)` of
-`TauCeti/NumberTheory/ModularForms/Fricke/Normalized.lean` uses the constant
-`TauCeti.atkinLehnerNormalizer N k = (√N)^(2-k)`. On theta series it gives
-```text
+The normalized Fricke operator $`\mathcal{W}_N = (\sqrt{N})^{2-k} \cdot (\cdot \mid[k] W_N)` of
+{module}`TauCeti.NumberTheory.ModularForms.Fricke.Normalized` uses the constant
+{forward_lean}`TauCeti.atkinLehnerNormalizer N k = (√N)^(2-k)`. On theta series it gives
+```
 (√N)^(2-k) • (Θ_L ∣[k] W_N) = (-i)^k (√N)^k (covol L)⁻¹ Θ_{√N • L^∨} .
 ```
-Its square is `(-1)^k • id`, so `𝒲_N` is an involution only when the weight `k` is even; even rank
-`n = 2k` does not force `k` to be even (for instance `A₂` has rank `2` and weight `k = 1`).
+Its square is $`(-1)^k \cdot id`, so $`\mathcal{W}_N` is an involution only when the weight $`k` is
+even; even rank $`n = 2k` does not force $`k` to be even (for instance $`A_2` has rank $`2` and
+weight $`k = 1`).
 
-For an even full lattice `L` of rank `2k` and level `N = level L`, the level of the Fricke
-partner `√N • L^∨` divides `N`, so its general-level theta form `thetaFormOfLevel` restricts to
-`Γ₁(N)`. The bundled operators `TauCeti.frickeOperator` and `TauCeti.normalizedFrickeOperator`
-exchange `thetaFormOfLevel` of `L` with this restriction of `thetaFormOfLevel` of `√N • L^∨`.
-Because the nebentypus `χ_L` is quadratic (`χ_L⁻¹ = χ_L`), the restricted theta form of the
-Fricke partner lies in the same nebentypus space `modFormCharSpace k χ_L`.
+For an even full lattice $`L` of rank $`2k` and level $`N = \operatorname{level}(L)`, the level of
+the Fricke partner $`\sqrt{N} \cdot L^\vee` divides $`N`, so its general-level theta form
+{name (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` restricts to $`\Gamma_1(N)`. The
+bundled operators {name}`TauCeti.frickeOperator` and {name}`TauCeti.normalizedFrickeOperator`
+exchange {name (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` of $`L` with this restriction
+of {name (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel` of $`\sqrt{N} \cdot L^\vee`. Because
+the nebentypus $`\chi_L` is quadratic ($`\chi_L^{-1} = \chi_L`), the restricted theta form of the
+Fricke partner lies in the same nebentypus space $`\operatorname{modFormCharSpace}(k, \chi_L)`.
 
 ## Main statements
 
-* `ZLattice.thetaSeries_slash_frickeGL`: the raw Fricke slash of `Θ_L`.
-* `ZLattice.atkinLehnerNormalizer_smul_thetaSeries_slash_frickeGL`: its normalized form.
-* `ZLattice.thetaSeries_sqrt_smul_dual_slash_frickeGL`,
-  `ZLattice.atkinLehnerNormalizer_smul_thetaSeries_sqrt_smul_dual_slash_frickeGL`: the raw and
-  normalized Fricke slash of `Θ_{√N • L^∨}`.
-* `ZLattice.frickeOperator_thetaFormOfLevel`,
-  `ZLattice.normalizedFrickeOperator_thetaFormOfLevel`: the raw and normalized Fricke operators on
-  `thetaFormOfLevel`.
-* `ZLattice.frickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual`,
-  `ZLattice.normalizedFrickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual`: the return
-  maps from the Fricke partner back to `thetaFormOfLevel`.
-* `ZLattice.restrict_thetaFormOfLevel_sqrt_level_smul_dual_mem_modFormCharSpace`: the restricted
-  theta form of the Fricke partner has the same nebentypus `χ_L` at level `N`.
+* {forward}`ZLattice.thetaSeries_slash_frickeGL`: the raw Fricke slash of $`\Theta_L`.
+* {forward}`ZLattice.atkinLehnerNormalizer_smul_thetaSeries_slash_frickeGL`: its normalized form.
+* {forward}`ZLattice.thetaSeries_sqrt_smul_dual_slash_frickeGL`,
+  {forward}`ZLattice.atkinLehnerNormalizer_smul_thetaSeries_sqrt_smul_dual_slash_frickeGL`: the raw
+  and normalized Fricke slash of $`\Theta_{\sqrt{N} \cdot L^\vee}`.
+* {forward}`ZLattice.frickeOperator_thetaFormOfLevel`,
+  {forward}`ZLattice.normalizedFrickeOperator_thetaFormOfLevel`: the raw and normalized Fricke
+  operators on {name (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel`.
+* {forward}`ZLattice.frickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual`,
+  {forward}`ZLattice.normalizedFrickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual`: the
+  return maps from the Fricke partner back to
+  {name (full := ZLattice.thetaFormOfLevel)}`thetaFormOfLevel`.
+* {forward}`ZLattice.restrict_thetaFormOfLevel_sqrt_level_smul_dual_mem_modFormCharSpace`: the
+  restricted theta form of the Fricke partner has the same nebentypus $`\chi_L` at level $`N`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Ch. IX.
-* H. Iwaniec, *Topics in Classical Automorphic Forms*, AMS, 1997, Chapter 10.
+* B. Schoeneberg, _Elliptic Modular Functions_, Ch. IX.
+* H. Iwaniec, _Topics in Classical Automorphic Forms_, AMS, 1997, Chapter 10.
 -/
 
 public section
@@ -85,9 +95,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
   {k : ℕ} (N : ℕ) [NeZero N]
 
-/-- **The Fricke transformation law of theta series**: if `dim E = 2k` and `N` is a positive
-integer, then in weight `k`, `Θ_L ∣[k] W_N = (-i)^k N^(k-1) (covol L)⁻¹ Θ_{√N • L^∨}` for the
-Fricke matrix `W_N = !![0, -1; N, 0]`. -/
+/-- *The Fricke transformation law of theta series*: if $`\dim E = 2k` and {lean}`N` is a positive
+integer, then in weight {lean}`k`,
+$`\Theta_L \mid_k W_N = (-i)^k N^{k-1} (\operatorname{covol}(L))^{-1} \Theta_{\sqrt{N} \cdot L^\vee}`
+for the Fricke matrix $`W_N = \begin{pmatrix} 0 & -1 \\ N & 0 \end{pmatrix}`. -/
 theorem thetaSeries_slash_frickeGL (hk : finrank ℝ E = 2 * k) :
     thetaSeries L ∣[(k : ℤ)] frickeGL ℝ N =
       ((-I) ^ k * (N : ℂ) ^ ((k : ℤ) - 1) * (covolume L : ℂ)⁻¹) •
@@ -108,9 +119,10 @@ theorem thetaSeries_slash_frickeGL (hk : finrank ℝ E = 2 * k) :
   simp [hden, coe_pos_real_smul, abs_of_pos hN]
   field_simp
 
-/-- **The normalized Fricke transformation law of theta series**: if `dim E = 2k` and `N` is a
-positive integer, then `(√N)^(2-k) • (Θ_L ∣[k] W_N) = (-i)^k (√N)^k (covol L)⁻¹ Θ_{√N • L^∨}`.
-The left side is the normalized Fricke operator `𝒲_N` applied to `Θ_L`. -/
+/-- *The normalized Fricke transformation law of theta series*: if $`\dim E = 2k` and {lean}`N` is a
+positive integer, then
+$`(\sqrt{N})^{2-k} \cdot (\Theta_L \mid_k W_N) = (-i)^k (\sqrt{N})^k (\operatorname{covol}(L))^{-1} \Theta_{\sqrt{N} \cdot L^\vee}`.
+The left side is the normalized Fricke operator $`\mathcal{W}_N` applied to $`\Theta_L`. -/
 theorem atkinLehnerNormalizer_smul_thetaSeries_slash_frickeGL (hk : finrank ℝ E = 2 * k) :
     atkinLehnerNormalizer N k • (thetaSeries L ∣[(k : ℤ)] frickeGL ℝ N) =
       ((-I) ^ k * (√(N : ℝ) : ℂ) ^ k * (covolume L : ℂ)⁻¹) •
@@ -128,9 +140,9 @@ theorem atkinLehnerNormalizer_smul_thetaSeries_slash_frickeGL (hk : finrank ℝ 
   rw [hpow]
   ring
 
-/-- **The Fricke matrix sends the theta series of `√N • L^∨` back to `Θ_L`**: if `dim E = 2k`
-and `N` is a positive integer, then in weight `k`,
-`Θ_{√N • L^∨} ∣[k] W_N = (-i)^k N⁻¹ (covol L) Θ_L`. -/
+/-- *The Fricke matrix sends the theta series of {lean}`√N • L^∨` back to $`\Theta_L`*: if
+$`\dim E = 2k` and {lean}`N` is a positive integer, then in weight {lean}`k`,
+$`\Theta_{\sqrt{N} \cdot L^\vee} \mid_k W_N = (-i)^k N^{-1} \operatorname{covol}(L) \Theta_L`. -/
 theorem thetaSeries_sqrt_smul_dual_slash_frickeGL (hk : finrank ℝ E = 2 * k) :
     thetaSeries (√(N : ℝ) • dual L) ∣[(k : ℤ)] frickeGL ℝ N =
       ((-I) ^ k * (N : ℂ)⁻¹ * (covolume L : ℂ)) • thetaSeries L := by
@@ -151,9 +163,10 @@ theorem thetaSeries_sqrt_smul_dual_slash_frickeGL (hk : finrank ℝ E = 2 * k) :
   rw [zpow_sub₀ hN', zpow_natCast, zpow_one]
   field_simp
 
-/-- **The normalized Fricke operator sends the theta series of `√N • L^∨` back to `Θ_L`**: if
-`dim E = 2k` and `N` is a positive integer, then
-`(√N)^(2-k) • (Θ_{√N • L^∨} ∣[k] W_N) = (-i)^k (√N)^(-k) (covol L) Θ_L`. -/
+/-- *The normalized Fricke operator sends the theta series of {lean}`√N • L^∨` back to $`\Theta_L`*:
+if $`\dim E = 2k` and {lean}`N` is a positive integer, then
+$`(\sqrt{N})^{2-k} \cdot (\Theta_{\sqrt{N} \cdot L^\vee} \mid_k W_N) = (-i)^k (\sqrt{N})^{-k} \operatorname{covol}(L) \Theta_L`.
+-/
 theorem atkinLehnerNormalizer_smul_thetaSeries_sqrt_smul_dual_slash_frickeGL
     (hk : finrank ℝ E = 2 * k) :
     atkinLehnerNormalizer N k •
@@ -174,8 +187,9 @@ section Bundled
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L] {k : ℕ}
 
-/-- On underlying functions, the raw Fricke operator `TauCeti.frickeOperator` carries
-`thetaFormOfLevel` to `(-i)^k N^{k-1} |A_L|^{-1/2} Θ_{√N • L^∨}`, where `N = level L`. -/
+/-- On underlying functions, the raw Fricke operator {name}`TauCeti.frickeOperator` carries
+{name}`thetaFormOfLevel` to $`(-i)^k N^{k-1} |A_L|^{-1/2} \Theta_{\sqrt{N} \cdot L^\vee}`, where
+$`N = \operatorname{level}(L)`. -/
 theorem coe_frickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     ⇑(frickeOperator (N := level L) (k : ℤ) (thetaFormOfLevel hL hk)) =
@@ -186,9 +200,10 @@ theorem coe_frickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
   rw [coe_frickeOperator, coe_thetaFormOfLevel, thetaSeries_slash_frickeGL L (level L) hk,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup]
 
-/-- **The raw Fricke operator on `thetaFormOfLevel`**: `TauCeti.frickeOperator` sends the
-general-level theta form of `L` to `(-i)^k N^{k-1} |A_L|^{-1/2}` times the restriction to
-`Γ₁(level L)` of the theta form of its Fricke partner `√(level L) • L^∨`. -/
+/-- *The raw Fricke operator on {name}`thetaFormOfLevel`*: {name}`TauCeti.frickeOperator` sends the
+general-level theta form of {lean}`L` to $`(-i)^k N^{k-1} |A_L|^{-1/2}` times the restriction to
+$`\Gamma_1(\operatorname{level}(L))` of the theta form of its Fricke partner
+{lean}`√(level L) • L^∨`. -/
 theorem frickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     frickeOperator (N := level L) (k : ℤ) (thetaFormOfLevel hL hk) =
@@ -202,8 +217,10 @@ theorem frickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
   rw [coe_frickeOperator_thetaFormOfLevel]
   simp only [FunLike.coe_smul, Pi.smul_apply, ModularForm.coe_restrict, coe_thetaFormOfLevel]
 
-/-- On underlying functions, the normalized Fricke operator `𝒲_N = TauCeti.normalizedFrickeOperator`
-carries `thetaFormOfLevel` to `(-i)^k (√N)^k |A_L|^{-1/2} Θ_{√N • L^∨}`, where `N = level L`. -/
+/-- On underlying functions, the normalized Fricke operator $`\mathcal{W}_N` =
+{name}`TauCeti.normalizedFrickeOperator` carries {name}`thetaFormOfLevel` to
+$`(-i)^k (\sqrt{N})^k |A_L|^{-1/2} \Theta_{\sqrt{N} \cdot L^\vee}`, where
+$`N = \operatorname{level}(L)`. -/
 theorem coe_normalizedFrickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     ⇑(normalizedFrickeOperator (N := level L) (k : ℤ) (thetaFormOfLevel hL hk)) =
@@ -215,10 +232,10 @@ theorem coe_normalizedFrickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : I
     atkinLehnerNormalizer_smul_thetaSeries_slash_frickeGL L (level L) hk,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup]
 
-/-- **The normalized Fricke operator `𝒲_N` on `thetaFormOfLevel`**:
-`TauCeti.normalizedFrickeOperator` sends the general-level theta form of `L` to
-`(-i)^k (√N)^k |A_L|^{-1/2}` times the restriction to `Γ₁(level L)` of the theta form of its
-Fricke partner `√(level L) • L^∨`. -/
+/-- *The normalized Fricke operator $`\mathcal{W}_N` on {name}`thetaFormOfLevel`*:
+{name}`TauCeti.normalizedFrickeOperator` sends the general-level theta form of {lean}`L` to
+$`(-i)^k (\sqrt{N})^k |A_L|^{-1/2}` times the restriction to $`\Gamma_1(\operatorname{level}(L))` of
+the theta form of its Fricke partner {lean}`√(level L) • L^∨`. -/
 theorem normalizedFrickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEven L)
     (hk : finrank ℝ E = 2 * k) :
     normalizedFrickeOperator (N := level L) (k : ℤ) (thetaFormOfLevel hL hk) =
@@ -232,9 +249,9 @@ theorem normalizedFrickeOperator_thetaFormOfLevel [NeZero (level L)] (hL : IsEve
   rw [coe_normalizedFrickeOperator_thetaFormOfLevel]
   simp only [FunLike.coe_smul, Pi.smul_apply, ModularForm.coe_restrict, coe_thetaFormOfLevel]
 
-/-- **The raw Fricke operator sends the Fricke partner back to `thetaFormOfLevel`**:
-`W_N` maps the restriction to `Γ₁(level L)` of the theta form of `√(level L) • L^∨` to
-`(-i)^k N⁻¹ |A_L|^{1/2}` times `thetaFormOfLevel hL hk`. -/
+/-- *The raw Fricke operator sends the Fricke partner back to {name}`thetaFormOfLevel`*: $`W_N` maps
+the restriction to $`\Gamma_1(\operatorname{level}(L))` of the theta form of
+{lean}`√(level L) • L^∨` to $`(-i)^k N^{-1} |A_L|^{1/2}` times {lean}`thetaFormOfLevel hL hk`. -/
 theorem frickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual [NeZero (level L)]
     (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     frickeOperator (N := level L) (k : ℤ)
@@ -254,9 +271,10 @@ theorem frickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual [NeZero (l
   rw [hcoe, thetaSeries_sqrt_smul_dual_slash_frickeGL L (level L) hk,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup, Pi.smul_apply]
 
-/-- **The normalized Fricke operator `𝒲_N` sends the Fricke partner back to `thetaFormOfLevel`**:
-`𝒲_N` maps the restriction to `Γ₁(level L)` of the theta form of `√(level L) • L^∨` to
-`(-i)^k (√N)^(-k) |A_L|^{1/2}` times `thetaFormOfLevel hL hk`. -/
+/-- *The normalized Fricke operator $`\mathcal{W}_N` sends the Fricke partner back to
+{name}`thetaFormOfLevel`*: $`\mathcal{W}_N` maps the restriction to
+$`\Gamma_1(\operatorname{level}(L))` of the theta form of {lean}`√(level L) • L^∨` to
+$`(-i)^k (\sqrt{N})^{-k} |A_L|^{1/2}` times {lean}`thetaFormOfLevel hL hk`. -/
 theorem normalizedFrickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual [NeZero (level L)]
     (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     normalizedFrickeOperator (N := level L) (k : ℤ)
@@ -277,10 +295,10 @@ theorem normalizedFrickeOperator_restrict_thetaFormOfLevel_sqrt_level_smul_dual 
   simpa only [hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup, Pi.smul_apply] using
     congrFun hfn τ
 
-/-- **The restricted theta form of the Fricke partner lies in the same nebentypus space**:
-since `frickeOperator` carries `M_k(Γ₁(N), χ_L)` into `M_k(Γ₁(N), χ_L⁻¹)` and the nebentypus
-`χ_L` is quadratic, the restriction of the Fricke partner's theta form to `Γ₁(level L)` has
-nebentypus `χ_L`. -/
+/-- *The restricted theta form of the Fricke partner lies in the same nebentypus space*: since
+{name}`frickeOperator` carries $`M_k(\Gamma_1(N), \chi_L)` into $`M_k(\Gamma_1(N), \chi_L^{-1})` and
+the nebentypus $`\chi_L` is quadratic, the restriction of the Fricke partner's theta form to
+$`\Gamma_1(\operatorname{level}(L))` has nebentypus $`\chi_L`. -/
 theorem restrict_thetaFormOfLevel_sqrt_level_smul_dual_mem_modFormCharSpace [NeZero (level L)]
     (hL : IsEven L) (hk : finrank ℝ E = 2 * k) :
     (thetaFormOfLevel (isEven_sqrt_level_smul_dual L) hk).restrict

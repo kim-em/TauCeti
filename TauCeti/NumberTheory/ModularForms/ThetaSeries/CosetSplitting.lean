@@ -11,59 +11,67 @@ public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Theta series of an even lattice under `SL(2, ℤ)`: the coset splitting
+# Theta series of an even lattice under $`\operatorname{SL}(2, \mathbb{Z})`: the coset splitting
 
-Let `L` be an even full lattice of rank `n = 2k` in a real inner product space `E`, and write
-`e(x) = exp (2 π i x)` and `q_m(τ) = exp (π i ‖m‖² τ)`. For `A = !![a, b; c, d] ∈ SL(2, ℤ)` with
-`c > 0` the Möbius action is `A τ = a / c - 1 / (c (c τ + d))`. Splitting `L` into its classes
-`y + c L` and applying the inversion law of theta series at the translate `y / c` and the point
-`σ = τ + d / c` to each class expresses `Θ_L(A τ)` through the twisted Gauss sums `G_L(a, c; m)`
-of `L`:
+Let $`L` be an even full lattice of rank $`n = 2k` in a real inner product space $`E`, and write
+$`e(x) = \exp(2 \pi i x)` and $`q_m(\tau) = \exp(\pi i \|m\|^2 \tau)`. For
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0` the Möbius action is $`A \tau = a / c - 1 / (c (c \tau + d))`. Splitting $`L` into its
+classes $`y + c L` and applying the inversion law of theta series at the translate $`y / c` and the
+point $`\sigma = \tau + d / c` to each class expresses $`\Theta_L(A \tau)` through the twisted Gauss
+sums $`G_L(a, c; m)` of $`L`:
 
-`Θ_L(A τ) = (covol L)⁻¹ ((c τ + d) / (i c))^k ∑_{m ∈ L^∨} G_L(a, c; m) e(d ‖m‖² / (2c)) q_m(τ)`.
+$`\Theta_L(A \tau) = \operatorname{covol}(L)^{-1} ((c \tau + d) / (i c))^k \sum_{m \in L^\vee} G_L(a, c; m) e(d \|m\|^2 / (2c)) q_m(\tau)`.
 
-The same splitting applies to the theta series `θ_{γ+L}` of a coset of `L` in its dual, `γ ∈ L^∨`,
-with the classes `γ + y + c L`. Expanding `‖γ + y‖²`, the Gauss sum over the coset `γ + L` is
-`e((a ‖γ‖² / 2 + ⟪γ, m⟫) / c) G_L(a, c; a γ + m)`, so
+The same splitting applies to the theta series $`\theta_{\gamma+L}` of a coset of $`L` in its dual,
+$`\gamma \in L^\vee`, with the classes $`\gamma + y + c L`. Expanding $`\|\gamma + y\|^2`, the Gauss
+sum over the coset $`\gamma + L` is
+$`e((a \|\gamma\|^2 / 2 + \langle \gamma, m \rangle) / c) G_L(a, c; a \gamma + m)`, so
 
-`θ_{γ+L}(A τ) = (covol L)⁻¹ ((c τ + d) / (i c))^k ∑_{m ∈ L^∨} e((a ‖γ‖² / 2 + ⟪γ, m⟫) / c)
-G_L(a, c; a γ + m) e(d ‖m‖² / (2c)) q_m(τ)`.
+$`\theta_{\gamma+L}(A \tau) = \operatorname{covol}(L)^{-1} ((c \tau + d) / (i c))^k \sum_{m \in L^\vee} e((a \|\gamma\|^2 / 2 + \langle \gamma, m \rangle) / c) G_L(a, c; a \gamma + m) e(d \|m\|^2 / (2c)) q_m(\tau)`.
 
-No condition relating `c` to `L` is needed here. When the level `N` of `L` divides `c`, the twisted
-Gauss sums vanish off `L` and are multiples of the untwisted one on `L`. Only the classes
-`m ∈ -a γ + L` survive, and the identity collapses to
+No condition relating $`c` to $`L` is needed here. When the level $`N` of $`L` divides $`c`, the
+twisted Gauss sums vanish off $`L` and are multiples of the untwisted one on $`L`. Only the classes
+$`m \in -a \gamma + L` survive, and the identity collapses to
 
-`θ_{γ+L} ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) e(a b ‖γ‖² / 2) θ_{aγ+L}`,
+$`\theta_{\gamma+L} \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) e(a b \|\gamma\|^2 / 2) \theta_{a\gamma+L}`,
 
-which for `γ = 0` is the transformation law `Θ_L ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) Θ_L`
-of `Θ_L` itself. The evaluation of `G_L(a, c)` by a Jacobi symbol turns the latter into the
-transformation law of `Θ_L` under `Γ₀(N)` with a quadratic nebentypus (Hecke, Schoeneberg). For
-`A ∈ Γ(N)`, where `a ≡ 1` and `b ≡ 0` modulo `N`, the coset `a γ + L` is `γ + L` and the phase is
-`1`, so every coset theta series is an eigenfunction of the slash action of `A`, with the same
-eigenvalue `(-i)^k c^{-k} (covol L)⁻¹ G_L(a, c)` for every `γ`.
+which for $`\gamma = 0` is the transformation law
+$`\Theta_L \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) \Theta_L` of $`\Theta_L`
+itself. The evaluation of $`G_L(a, c)` by a Jacobi symbol turns the latter into the transformation
+law of $`\Theta_L` under $`\Gamma_0(N)` with a quadratic nebentypus (Hecke, Schoeneberg). For
+$`A \in \Gamma(N)`, where $`a \equiv 1` and $`b \equiv 0` modulo $`N`, the coset $`a \gamma + L` is
+$`\gamma + L` and the phase is $`1`, so every coset theta series is an eigenfunction of the slash
+action of $`A`, with the same eigenvalue $`(-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c)` for
+every $`\gamma`.
 
 ## Main statements
 
-* `ZLattice.IsEven.summable_norm_gaussSumTwisted_mul_thetaTerm`: the sum over `L^∨` converges
-  absolutely.
-* `ZLattice.IsEven.thetaCoset_smul_eq_tsum_gaussSumTwisted`,
-  `ZLattice.IsEven.thetaSeries_smul_eq_tsum_gaussSumTwisted`: the coset splitting of
-  `θ_{γ+L}(A τ)` and of `Θ_L(A τ)`.
-* `ZLattice.IsEven.thetaSeries_slash_apply_eq_tsum_gaussSumTwisted`: the same identity in slash
-  form, `(Θ_L ∣[k] A)(τ) = (covol L)⁻¹ (-i / c)^k ∑_{m ∈ L^∨} G_L(a, c; m) e(d ‖m‖² / (2c)) q_m(τ)`.
-* `ZLattice.IsEven.thetaCoset_slash_eq_gaussSum_smul`: for `N ∣ c`,
-  `θ_{γ+L} ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) e(a b ‖γ‖² / 2) θ_{aγ+L}`.
-* `ZLattice.IsEven.thetaSeries_slash_eq_gaussSum_smul`: for `N ∣ c`,
-  `Θ_L ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) Θ_L`.
-* `ZLattice.IsEven.thetaCoset_slash_eq_gaussSum_smul_of_mem_Gamma`: for `A ∈ Γ(N)` with `c > 0`,
-  `θ_{γ+L} ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) θ_{γ+L}`.
+* {forward}`ZLattice.IsEven.summable_norm_gaussSumTwisted_mul_thetaTerm`: the sum over $`L^\vee`
+  converges absolutely.
+* {forward}`ZLattice.IsEven.thetaCoset_smul_eq_tsum_gaussSumTwisted`,
+  {forward}`ZLattice.IsEven.thetaSeries_smul_eq_tsum_gaussSumTwisted`: the coset splitting of
+  $`\theta_{\gamma+L}(A \tau)` and of $`\Theta_L(A \tau)`.
+* {forward}`ZLattice.IsEven.thetaSeries_slash_apply_eq_tsum_gaussSumTwisted`: the same identity in
+  slash form,
+  $`(\Theta_L \mid_k A)(\tau) = \operatorname{covol}(L)^{-1} (-i / c)^k \sum_{m \in L^\vee} G_L(a, c; m) e(d \|m\|^2 / (2c)) q_m(\tau)`.
+* {forward}`ZLattice.IsEven.thetaCoset_slash_eq_gaussSum_smul`: for $`N \mid c`,
+  $`\theta_{\gamma+L} \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) e(a b \|\gamma\|^2 / 2) \theta_{a\gamma+L}`.
+* {forward}`ZLattice.IsEven.thetaSeries_slash_eq_gaussSum_smul`: for $`N \mid c`,
+  $`\Theta_L \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) \Theta_L`.
+* {forward}`ZLattice.IsEven.thetaCoset_slash_eq_gaussSum_smul_of_mem_Gamma`: for $`A \in \Gamma(N)`
+  with $`c > 0`,
+  $`\theta_{\gamma+L} \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) \theta_{\gamma+L}`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* T. Miyake, *Modular Forms*, Springer, 1989, §4.9.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* T. Miyake, _Modular Forms_, Springer, 1989, §4.9.
 -/
 
 public section
@@ -84,8 +92,9 @@ variable (hL : IsEven L)
 include hL
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The sum `∑_{m ∈ L^∨} G_L(a, c; m) e(d ‖m‖² / (2c)) exp (π i ‖m‖² τ)` of the coset splitting
-converges absolutely: the twisted Gauss sums are bounded and the phases have absolute value `1`. -/
+/-- The sum $`\sum_{m \in L^\vee} G_L(a, c; m) e(d \|m\|^2 / (2c)) \exp(\pi i \|m\|^2 \tau)` of the
+coset splitting converges absolutely: the twisted Gauss sums are bounded and the phases have
+absolute value $`1`. -/
 theorem summable_norm_gaussSumTwisted_mul_thetaTerm (a d : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (τ : ℍ) :
     Summable fun m : dual L ↦ ‖gaussSumTwisted L hL a c m *
@@ -100,8 +109,9 @@ theorem summable_norm_gaussSumTwisted_mul_thetaTerm (a d : ℤ) (c : ℕ)
 
 omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] [DiscreteTopology L]
   [IsZLattice ℝ L] in
-/-- Termwise in the coset splitting of `θ_{γ+L}(A τ)`, the twisted Gauss sum at `a γ + m` collects
-the Gauss factors of the classes `y ∈ L / c L`, with `σ = τ + d / c`. -/
+/-- Termwise in the coset splitting of $`\theta_{\gamma+L}(A \tau)`, the twisted Gauss sum at
+$`a \gamma + m` collects the Gauss factors of the classes $`y \in L / c L`, with
+$`\sigma = \tau + d / c`. -/
 private theorem term_eq_sum_gaussTerm (A : SL(2, ℤ)) {c : ℕ}
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (γ : dual L) (τ σ : ℍ)
     (hσ : σ = ((A 1 1 : ℝ) / c) +ᵥ τ) (m : dual L) :
@@ -125,13 +135,16 @@ private theorem term_eq_sum_gaussTerm (A : SL(2, ℤ)) {c : ℕ}
   field_simp
   ring
 
-/-- **The coset splitting of a coset theta series.** Let `L` be an even full lattice of rank `2k`,
-`γ ∈ L^∨` and `A = !![a, b; c, d] ∈ SL(2, ℤ)` with `c > 0`. Then
-`θ_{γ+L}(A τ) = (covol L)⁻¹ ((c τ + d) / (i c))^k ∑_{m ∈ L^∨} e((a ‖γ‖² / 2 + ⟪γ, m⟫) / c)
-G_L(a, c; a γ + m) e(d ‖m‖² / (2c)) q_m(τ)` with `q_m(τ) = exp (π i ‖m‖² τ)`, where
-`G_L(a, c; m)` is the twisted Gauss sum and `e(x) = exp (2 π i x)`. The factor
-`e((a ‖γ‖² / 2 + ⟪γ, m⟫) / c) G_L(a, c; a γ + m)` is the Gauss sum
-`∑_{x ∈ (γ + L) / cL} e(a ‖x‖² / (2c) + ⟪x, m⟫ / c)` over the coset `γ + L`. -/
+/-- *The coset splitting of a coset theta series.* Let {lean}`L` be an even full lattice of rank
+$`2k`, $`\gamma \in L^\vee` and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0`. Then
+$`\theta_{\gamma+L}(A \tau) = \operatorname{covol}(L)^{-1} ((c \tau + d) / (i c))^k \sum_{m \in L^\vee} e((a \|\gamma\|^2 / 2 + \langle \gamma, m \rangle) / c) G_L(a, c; a \gamma + m) e(d \|m\|^2 / (2c)) q_m(\tau)`
+with $`q_m(\tau) = \exp(\pi i \|m\|^2 \tau)`, where $`G_L(a, c; m)` is the twisted Gauss sum and
+$`e(x) = \exp(2 \pi i x)`. The factor
+$`e((a \|\gamma\|^2 / 2 + \langle \gamma, m \rangle) / c) G_L(a, c; a \gamma + m)` is the Gauss sum
+$`\sum_{x \in (\gamma + L) / cL} e(a \|x\|^2 / (2c) + \langle x, m \rangle / c)` over the coset
+$`\gamma + L`. -/
 theorem thetaCoset_smul_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ))
     {c : ℕ} [NeZero c] [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c)
     (γ : dual L) (τ : ℍ) :
@@ -189,11 +202,12 @@ theorem thetaCoset_smul_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 * k) (A 
   refine Finset.sum_congr (by congr; exact Subsingleton.elim _ _) fun y _ => ?_
   ring
 
-/-- **The coset splitting of a theta series.** Let `L` be an even full lattice of rank `2k` and
-`A = !![a, b; c, d] ∈ SL(2, ℤ)` with `c > 0`. Then
-`Θ_L(A τ) = (covol L)⁻¹ ((c τ + d) / (i c))^k ∑_{m ∈ L^∨} G_L(a, c; m) e(d ‖m‖² / (2c)) q_m(τ)`
-with `q_m(τ) = exp (π i ‖m‖² τ)`, where `G_L(a, c; m)` is the twisted Gauss sum and
-`e(x) = exp (2 π i x)`. -/
+/-- *The coset splitting of a theta series.* Let {lean}`L` be an even full lattice of rank $`2k` and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0`. Then
+$`\Theta_L(A \tau) = \operatorname{covol}(L)^{-1} ((c \tau + d) / (i c))^k \sum_{m \in L^\vee} G_L(a, c; m) e(d \|m\|^2 / (2c)) q_m(\tau)`
+with $`q_m(\tau) = \exp(\pi i \|m\|^2 \tau)`, where $`G_L(a, c; m)` is the twisted Gauss sum and
+$`e(x) = \exp(2 \pi i x)`. -/
 theorem thetaSeries_smul_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ))
     {c : ℕ} [NeZero c] [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c) (τ : ℍ) :
     thetaSeries L (A • τ) = (covolume L : ℂ)⁻¹ * ((c * τ + A 1 1) / (I * c)) ^ k *
@@ -202,11 +216,12 @@ theorem thetaSeries_smul_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 * k) (A
           cexp (π * I * (‖(m : E)‖ ^ 2 : ℝ) * τ) := by
   simpa using thetaCoset_smul_eq_tsum_gaussSumTwisted hL hk A hc 0 τ
 
-/-- **The coset splitting in slash form.** Let `L` be an even full lattice of rank `2k` and
-`A = !![a, b; c, d] ∈ SL(2, ℤ)` with `c > 0`. Then in weight `k`,
-`(Θ_L ∣[k] A)(τ) = (covol L)⁻¹ (-i / c)^k ∑_{m ∈ L^∨} G_L(a, c; m) e(d ‖m‖² / (2c)) q_m(τ)`
-with `q_m(τ) = exp (π i ‖m‖² τ)`, where `G_L(a, c; m)` is the twisted Gauss sum and
-`e(x) = exp (2 π i x)`. -/
+/-- *The coset splitting in slash form.* Let {lean}`L` be an even full lattice of rank $`2k` and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0`. Then in weight {lean}`k`,
+$`(\Theta_L \mid_k A)(\tau) = \operatorname{covol}(L)^{-1} (-i / c)^k \sum_{m \in L^\vee} G_L(a, c; m) e(d \|m\|^2 / (2c)) q_m(\tau)`
+with $`q_m(\tau) = \exp(\pi i \|m\|^2 \tau)`, where $`G_L(a, c; m)` is the twisted Gauss sum and
+$`e(x) = \exp(2 \pi i x)`. -/
 theorem thetaSeries_slash_apply_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 * k)
     (A : SL(2, ℤ)) {c : ℕ} [NeZero c] [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)]
     (hc : A 1 0 = c) (τ : ℍ) :
@@ -233,9 +248,10 @@ theorem thetaSeries_slash_apply_eq_tsum_gaussSumTwisted (hk : finrank ℝ E = 2 
   ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- When the level of `L` divides `c`, the dual sum in the coset splitting of `θ_{γ+L}(A τ)`
-collapses: only the classes `m ∈ -a γ + L` contribute, each with the factor
-`G_L(a, c) e(a b ‖γ‖² / 2)`, and they sum to that factor times `θ_{aγ+L}(τ)`. -/
+/-- When the level of {lean}`L` divides {lean}`c`, the dual sum in the coset splitting of
+$`\theta_{\gamma+L}(A \tau)` collapses: only the classes $`m \in -a \gamma + L` contribute, each
+with the factor $`G_L(a, c) e(a b \|\gamma\|^2 / 2)`, and they sum to that factor times
+$`\theta_{a\gamma+L}(\tau)`. -/
 private theorem tsum_gaussSumTwisted_coset_eq (A : SL(2, ℤ)) {c : ℕ} [NeZero c]
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c) (hN : level L ∣ c)
     (γ : dual L) (τ : ℍ) :
@@ -293,10 +309,12 @@ private theorem tsum_gaussSumTwisted_coset_eq (A : SL(2, ℤ)) {c : ℕ} [NeZero
     ext
     simp [f]
 
-/-- **A coset theta series of an even lattice under `Γ₀(N)`, with the Gauss sum unevaluated.**
-Let `L` be an even full lattice of rank `2k` and level `N`, `γ ∈ L^∨`, and
-`A = !![a, b; c, d] ∈ SL(2, ℤ)` with `c > 0` and `N ∣ c`. Then
-`θ_{γ+L} ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) e(a b ‖γ‖² / 2) θ_{aγ+L}`. -/
+/-- *A coset theta series of an even lattice under $`\Gamma_0(N)`, with the Gauss sum unevaluated.*
+Let {lean}`L` be an even full lattice of rank $`2k` and level $`N`, $`\gamma \in L^\vee`, and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0` and $`N \mid c`. Then
+$`\theta_{\gamma+L} \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) e(a b \|\gamma\|^2 / 2) \theta_{a\gamma+L}`.
+-/
 theorem thetaCoset_slash_eq_gaussSum_smul (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ)) {c : ℕ}
     [NeZero c] [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c)
     (hN : level L ∣ c) (γ : dual L) :
@@ -318,9 +336,11 @@ theorem thetaCoset_slash_eq_gaussSum_smul (hk : finrank ℝ E = 2 * k) (A : SL(2
   linear_combination
     (-(gaussSum L hL (A 0 0) c * thetaCoset L (A 0 0 • (γ : E)) τ / (covolume L : ℂ))) * hI
 
-/-- **The theta series of an even lattice under `Γ₀(N)`, with the Gauss sum unevaluated.** Let
-`L` be an even full lattice of rank `2k` and level `N`, and `A = !![a, b; c, d] ∈ SL(2, ℤ)` with
-`c > 0` and `N ∣ c`. Then `Θ_L ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) Θ_L`. -/
+/-- *The theta series of an even lattice under $`\Gamma_0(N)`, with the Gauss sum unevaluated.* Let
+{lean}`L` be an even full lattice of rank $`2k` and level $`N`, and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0` and $`N \mid c`. Then
+$`\Theta_L \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) \Theta_L`. -/
 theorem thetaSeries_slash_eq_gaussSum_smul (hk : finrank ℝ E = 2 * k) (A : SL(2, ℤ)) {c : ℕ}
     [NeZero c] [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c)
     (hN : level L ∣ c) :
@@ -329,11 +349,12 @@ theorem thetaSeries_slash_eq_gaussSum_smul (hk : finrank ℝ E = 2 * k) (A : SL(
         thetaSeries L := by
   simpa using thetaCoset_slash_eq_gaussSum_smul hL hk A hc hN 0
 
-/-- **A coset theta series of an even lattice under `Γ(N)`, with the Gauss sum unevaluated.** Let
-`L` be an even full lattice of rank `2k` and level `N`, `γ ∈ L^∨`, and
-`A = !![a, b; c, d] ∈ Γ(N)` with `c > 0`. Then
-`θ_{γ+L} ∣[k] A = (-i)^k c^{-k} (covol L)⁻¹ G_L(a, c) θ_{γ+L}`: since `a ≡ 1` and `b ≡ 0` modulo
-`N`, the coset `a γ + L` is `γ + L` and the factor `e(a b ‖γ‖² / 2)` is `1`. -/
+/-- *A coset theta series of an even lattice under $`\Gamma(N)`, with the Gauss sum unevaluated.*
+Let {lean}`L` be an even full lattice of rank $`2k` and level $`N`, $`\gamma \in L^\vee`, and
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma(N)` with $`c > 0`. Then
+$`\theta_{\gamma+L} \mid_k A = (-i)^k c^{-k} \operatorname{covol}(L)^{-1} G_L(a, c) \theta_{\gamma+L}`:
+since $`a \equiv 1` and $`b \equiv 0` modulo $`N`, the coset $`a \gamma + L` is $`\gamma + L` and
+the factor $`e(a b \|\gamma\|^2 / 2)` is $`1`. -/
 theorem thetaCoset_slash_eq_gaussSum_smul_of_mem_Gamma (hk : finrank ℝ E = 2 * k)
     {A : SL(2, ℤ)} (hA : A ∈ CongruenceSubgroup.Gamma (level L)) {c : ℕ} [NeZero c]
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : A 1 0 = c) (γ : dual L) :

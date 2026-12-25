@@ -7,59 +7,67 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Newforms.Decomposition
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The all-divisor newform basis and direct-sum decomposition of cusp forms
 
-Every cusp form of level `Γ₁(N)` and weight `k` is a linear combination of the level-raised
-newforms `V_d g`, `(V_d g)(τ) = g(dτ)`, as `(M, d)` ranges over positive integers with `d * M ∣ N`
-and `g` over the newforms of level `M` (`HeckeRing.GL2.Newform.span_levelRaise_eq_top`). This file
-proves that those level-raised newforms are `ℂ`-linearly independent, hence form a basis of
-`S_k(Γ₁(N))`, and deduces the internal direct-sum decompositions of `S_k(Γ₁(N))` and of each
-nebentypus space `S_k(N, χ)` (Diamond–Shurman, Theorem 5.8.3):
+Every cusp form of level $`\Gamma_1(N)` and weight $`k` is a linear combination of the level-raised
+newforms $`V_d g`, $`(V_d g)(\tau) = g(d\tau)`, as $`(M, d)` ranges over positive integers with
+$`d \cdot M \mid N` and $`g` over the newforms of level $`M`
+({name}`HeckeRing.GL2.Newform.span_levelRaise_eq_top`). This file proves that those level-raised
+newforms are $`\mathbb{C}`-linearly independent, hence form a basis of $`S_k(\Gamma_1(N))`, and
+deduces the internal direct-sum decompositions of $`S_k(\Gamma_1(N))` and of each nebentypus space
+$`S_k(N, \chi)` (Diamond–Shurman, Theorem 5.8.3):
 
-```text
+```
 S_k(Γ₁(N)) = ⨁_{d * M ∣ N} V_d(S_k(Γ₁(M))ⁿᵉʷ),
 S_k(N, χ)  = ⨁_{d * M ∣ N, cond(χ) ∣ M} V_d(S_k(M, χ_M)ⁿᵉʷ).
 ```
 
-*Linear independence.* Each `V_d g` is a joint eigenvector of the diamond operators `⟨u⟩` for
-`u ∈ (ZMod N)ˣ` and the good Hecke operators `T_q` for primes `q ∤ N`, with joint eigenvalue system
-determined by `(M, g)`. Strong multiplicity one across divisor levels
-(`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`) shows that distinct pairs `(M, g)`
-carry distinct joint eigenvalue systems, so their spans lie in supremum-independent joint
-eigenspaces (`TauCeti.iSupIndep_iInf_eigenspace`). Within the span attached to a single `(M, g)`,
-the forms `V_d g` at distinct positive `d` are linearly independent by `q`-expansion
-(`CuspForm.linearIndependent_levelRaise`).
+_Linear independence._ Each $`V_d g` is a joint eigenvector of the diamond operators
+$`\langle u\rangle` for {forward_lean (ns := HeckeRing.GL2.Newform)}`(u : (ZMod N)ˣ)` and the good
+Hecke operators $`T_q` for primes $`q \nmid N`, with joint eigenvalue system determined by
+$`(M, g)`. Strong multiplicity one across divisor levels
+({name}`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`) shows that distinct pairs
+$`(M, g)` carry distinct joint eigenvalue systems, so their spans lie in supremum-independent joint
+eigenspaces ({name}`TauCeti.iSupIndep_iInf_eigenspace`). Within the span attached to a single
+$`(M, g)`, the forms $`V_d g` at distinct positive $`d` are linearly independent by $`q`-expansion
+({name}`CuspForm.linearIndependent_levelRaise`).
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.levelRaiseBasis N k`: the basis of `S_k(Γ₁(N))` indexed by
-  `Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.1.1 k`, sending `⟨(M, d), g⟩` to `V_d g`.
-* `HeckeRing.GL2.Newform.levelRaiseBasisCharSpace N k χ`: the basis of `S_k(N, χ)` formed by the
-  level-raised newforms `V_d g` whose nebentypus `g.χ` pulls back to `χ` modulo `N`.
+* {forward}`HeckeRing.GL2.Newform.levelRaiseBasis` applied to $`N` and $`k`: the basis of
+  $`S_k(\Gamma_1(N))` indexed by
+  {forward_lean (ns := HeckeRing.GL2.Newform)}`Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.1.1 k`,
+  sending $`\langle(M, d), g\rangle` to $`V_d g`.
+* {forward}`HeckeRing.GL2.Newform.levelRaiseBasisCharSpace` applied to $`N`, $`k` and $`\chi`:
+  the basis of $`S_k(N, \chi)` formed by the level-raised newforms
+  $`V_d g` whose nebentypus $`\chi_g` pulls back to $`\chi` modulo $`N`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.trunc_qExpansion_levelRaise`: the `q`-expansion of `V_d g` begins with
-  `q^d`.
-* `HeckeRing.GL2.Newform.linearIndependent_levelRaise`: all level-raised newforms `V_d g` with
-  `d * M ∣ N` are `ℂ`-linearly independent in `S_k(Γ₁(N))`.
-* `TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_eq_top`,
-  `TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew`,
-  `TauCeti.isInternal_map_levelRaiseₗ_cuspFormsNew`: `S_k(Γ₁(N))` is the internal direct sum of
-  `V_d(S_k(Γ₁(M))ⁿᵉʷ)` over positive `(M, d)` with `d * M ∣ N`.
-* `TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`,
-  `TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`,
-  `TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`: `S_k(N, χ)` is the
-  internal direct sum of `V_d(S_k(M, χ_M)ⁿᵉʷ)` over positive `(M, d)` with `d * M ∣ N` and
-  `cond(χ) ∣ M`.
+* {forward}`HeckeRing.GL2.Newform.trunc_qExpansion_levelRaise`: the $`q`-expansion of $`V_d g`
+  begins with $`q^d`.
+* {forward}`HeckeRing.GL2.Newform.linearIndependent_levelRaise`: all level-raised newforms $`V_d g`
+  with $`d \cdot M \mid N` are $`\mathbb{C}`-linearly independent in $`S_k(\Gamma_1(N))`.
+* {forward}`TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_eq_top`,
+  {forward}`TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew`,
+  {forward}`TauCeti.isInternal_map_levelRaiseₗ_cuspFormsNew`: $`S_k(\Gamma_1(N))` is the internal
+  direct sum of $`V_d(S_k(\Gamma_1(M))^{new})` over positive $`(M, d)` with $`d \cdot M \mid N`.
+* {forward}`TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`,
+  {forward}`TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`,
+  {forward}`TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`:
+  $`S_k(N, \chi)` is the internal direct sum of $`V_d(S_k(M, \chi_M)^{new})` over positive $`(M, d)`
+  with $`d \cdot M \mid N` and $`\operatorname{cond}(\chi) \mid M`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.3.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.19 and Corollary 4.6.20.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.19 and Corollary 4.6.20.
 -/
 
 public section
@@ -78,9 +86,9 @@ namespace Newform
 
 /-! ### The leading term of a level-raised newform -/
 
-/-- **`V_d g` begins with `q^d`**: for a newform `g` of level `M` and `d * M ∣ N`, the
-`q`-expansion of the level raise `V_d g` at level `N` is `q^d + O(q^{d + 1})`, since `a₀(g) = 0`
-and `a₁(g) = 1`. -/
+/-- *$`V_d g` begins with $`q^d`*: for a newform {lean}`g` of level {lean}`M` and
+$`d \cdot M \mid N`, the $`q`-expansion of the level raise $`V_d g` at level {lean}`N` is
+$`q^d + O(q^{d + 1})`, since $`a_0(g) = 0` and $`a_1(g) = 1`. -/
 theorem trunc_qExpansion_levelRaise {M : ℕ} [NeZero M] (g : Newform M k) {d : ℕ} [NeZero d]
     (h : d * M ∣ N) :
     PowerSeries.trunc (d + 1) (qExpansion 1 (CuspForm.levelRaise d
@@ -99,15 +107,16 @@ theorem trunc_qExpansion_levelRaise {M : ℕ} [NeZero M] (g : Newform M k) {d : 
 
 /-! ### Linear independence and basis of level-raised newforms -/
 
-/-- The joint eigenvalue system of `V_d g` on `(ZMod N)ˣ ⊕ {q : ℕ // q.Prime ∧ q.Coprime N}`,
-depending only on the divisor level `M ∣ N` and the newform `g : Newform M k`. -/
+/-- The joint eigenvalue system of $`V_d g` on {lean}`(ZMod N)ˣ ⊕ {q : ℕ // q.Prime ∧ q.Coprime N}`,
+depending only on the divisor level $`M \mid N` and the newform $`g`, a {name}`Newform` of level
+$`M` and weight $`k`. -/
 private noncomputable def levelRaiseEigenvalues (N : ℕ) (k : ℤ)
     (j : Σ M : {M : ℕ+ // (M : ℕ) ∣ N}, Newform M.val k) :
     (ZMod N)ˣ ⊕ {q : ℕ // q.Prime ∧ Nat.Coprime q N} → ℂ :=
   Sum.elim (fun u ↦ (j.2.χ (ZMod.unitsMap j.1.property u) : ℂ))
     (fun q ↦ j.2.eigenvalue ⟨q.val, q.property.1.pos⟩ (q.property.2.coprime_dvd_right j.1.property))
 
-/-- Strong multiplicity one across divisor levels makes `levelRaiseEigenvalues` injective. -/
+/-- Strong multiplicity one across divisor levels makes {name}`levelRaiseEigenvalues` injective. -/
 private theorem levelRaiseEigenvalues_injective [NeZero N] (k : ℤ) :
     Function.Injective (levelRaiseEigenvalues N k) := by
   rintro ⟨⟨M₁, hM₁⟩, g₁⟩ ⟨⟨M₂, hM₂⟩, g₂⟩ heq
@@ -118,13 +127,13 @@ private theorem levelRaiseEigenvalues_injective [NeZero N] (k : ℤ) :
   obtain rfl : M₁ = M₂ := PNat.eq hM
   exact Sigma.ext (Subtype.ext rfl) (heq_of_eq (Newform.ext (DFunLike.coe_injective hcoe)))
 
-/-- The endomorphism family of diamond operators and good Hecke operators on `S_k(Γ₁(N))`. -/
+/-- The endomorphism family of diamond operators and good Hecke operators on $`S_k(\Gamma_1(N))`. -/
 private noncomputable def levelRaiseEndFamily (N : ℕ) [NeZero N] (k : ℤ) :
     (ZMod N)ˣ ⊕ {q : ℕ // q.Prime ∧ Nat.Coprime q N} →
       Module.End ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Sum.elim (diamondOpCuspHom k) (fun q ↦ heckeTCuspNat k q.val (_hn := ⟨q.property.1.ne_zero⟩))
 
-/-- The fiber `d ↦ V_d g` in `S_k(Γ₁(N))` attached to `j = ⟨M, g⟩`. -/
+/-- The fiber $`d \mapsto V_d g` in $`S_k(\Gamma_1(N))` attached to $`j = \langle M, g\rangle`. -/
 private noncomputable def levelRaiseFiber (N : ℕ) (k : ℤ)
     (j : Σ M : {M : ℕ+ // (M : ℕ) ∣ N}, Newform M.val k)
     (d : {d : ℕ+ // (d : ℕ) * j.1.val ∣ N}) :
@@ -162,9 +171,10 @@ private theorem linearIndependent_levelRaiseFiber_sigma (N : ℕ) [NeZero N] (k 
       (span_range_levelRaiseFiber_le_iInf_eigenspace k)
   exact linearIndependent_iUnion_finite hfib fun _ _ _ hjt ↦ hindep.disjoint_biSup hjt
 
-/-- **The level-raised newforms are linearly independent** (Diamond–Shurman, Theorem 5.8.3):
-as `p = (M, d)` ranges over pairs of positive integers with `d * M ∣ N` and `g` over `Newform M k`,
-the cusp forms `V_d g` in `S_k(Γ₁(N))` are `ℂ`-linearly independent. -/
+/-- *The level-raised newforms are linearly independent* (Diamond–Shurman, Theorem 5.8.3): as
+$`p = (M, d)` ranges over pairs of positive integers with $`d \cdot M \mid N` and $`g` over
+{name}`Newform` of level $`M` and weight $`k`, the cusp forms $`V_d g` in $`S_k(\Gamma_1(N))` are
+$`\mathbb{C}`-linearly independent. -/
 theorem linearIndependent_levelRaise (N : ℕ) [NeZero N] (k : ℤ) :
     LinearIndependent ℂ
       (fun x : Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k ↦
@@ -190,13 +200,15 @@ private theorem top_le_span_range_levelRaise (N : ℕ) [NeZero N] (k : ℤ) :
   rintro _ ⟨M, d, _, _, h, g, rfl⟩
   exact ⟨⟨⟨(⟨M, NeZero.pos M⟩, ⟨d, NeZero.pos d⟩), h⟩, g⟩, rfl⟩
 
-/-- **The level-raised newforms, as a basis of `S_k(Γ₁(N))`** (Diamond–Shurman, Theorem 5.8.3). -/
+/-- *The level-raised newforms, as a basis of $`S_k(\Gamma_1(N))`* (Diamond–Shurman, Theorem 5.8.3).
+-/
 noncomputable def levelRaiseBasis (N : ℕ) [NeZero N] (k : ℤ) :
     Module.Basis (Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k) ℂ
       (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Module.Basis.mk (linearIndependent_levelRaise N k) (top_le_span_range_levelRaise N k)
 
-/-- The basis vector of `Newform.levelRaiseBasis` at `⟨(M, d), g⟩` is `V_d g`. -/
+/-- The basis vector of {name}`Newform.levelRaiseBasis` at $`\langle(M, d), g\rangle` is $`V_d g`.
+-/
 @[simp]
 theorem levelRaiseBasis_apply [NeZero N]
     (x : Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k) :
@@ -207,7 +219,8 @@ theorem levelRaiseBasis_apply [NeZero N]
 
 /-! ### Fixed-nebentypus basis -/
 
-/-- A level-raised newform whose nebentypus pulls back to `χ`, as an element of `S_k(N, χ)`. -/
+/-- A level-raised newform whose nebentypus pulls back to {lean}`χ`, as an element of
+$`S_k(N, \chi)`. -/
 private noncomputable def toLevelRaiseCharSpace (χ : (ZMod N)ˣ →* ℂˣ)
     (x : {x : Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k //
       x.2.χ.comp (ZMod.unitsMap (dvd_of_mul_left_dvd x.1.property)) = χ}) :
@@ -255,7 +268,7 @@ private theorem top_le_span_range_toLevelRaiseCharSpace [NeZero N] (χ : (ZMod N
       rw [levelRaiseBasis_apply, SetLike.mem_coe]
       exact CuspForm.levelRaise_mem_cuspFormCharSpace_of_dvd x.1.property x.2.χ x.2.mem_charSpace) χ
 
-/-- **The level-raised newforms with compatible nebentypus, as a basis of `S_k(N, χ)`**
+/-- *The level-raised newforms with compatible nebentypus, as a basis of $`S_k(N, \chi)`*
 (Diamond–Shurman, Theorem 5.8.3). -/
 noncomputable def levelRaiseBasisCharSpace (N : ℕ) [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.Basis {x : Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k //
@@ -264,7 +277,8 @@ noncomputable def levelRaiseBasisCharSpace (N : ℕ) [NeZero N] (k : ℤ) (χ : 
   Module.Basis.mk (linearIndependent_toLevelRaiseCharSpace χ)
     (top_le_span_range_toLevelRaiseCharSpace χ)
 
-/-- The basis vector of `Newform.levelRaiseBasisCharSpace` at `⟨⟨(M, d), g⟩, h⟩` is `V_d g`. -/
+/-- The basis vector of {name}`Newform.levelRaiseBasisCharSpace` at
+$`\langle\langle(M, d), g\rangle, h\rangle` is $`V_d g`. -/
 @[simp]
 theorem coe_levelRaiseBasisCharSpace_apply [NeZero N] (χ : (ZMod N)ˣ →* ℂˣ)
     (x : {x : Σ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, Newform p.val.1 k //
@@ -284,7 +298,7 @@ open _root_.CuspForm HeckeRing.GL2
 
 variable {N : ℕ} {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-! ### All-divisor direct-sum decomposition of `S_k(Γ₁(N))` -/
+/-! ### All-divisor direct-sum decomposition of $`S_k(\Gamma_1(N))` -/
 
 private lemma map_levelRaiseₗ_cuspFormsNew_eq_span [NeZero N]
     (p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}) :
@@ -300,9 +314,9 @@ private lemma map_levelRaiseₗ_cuspFormsNew_eq_span [NeZero N]
   rintro ⟨⟨p', g⟩, rfl, hg⟩
   exact ⟨g, by simpa using hg⟩
 
-/-- **All-divisor internal direct-sum decomposition of `S_k(Γ₁(N))`** (Diamond–Shurman,
-Theorem 5.8.3): `S_k(Γ₁(N))` is the internal direct sum of the level-raised new subspaces
-`V_d(S_k(Γ₁(M))ⁿᵉʷ)` over positive `(M, d)` with `d * M ∣ N`. -/
+/-- *All-divisor internal direct-sum decomposition of $`S_k(\Gamma_1(N))`* (Diamond–Shurman,
+Theorem 5.8.3): $`S_k(\Gamma_1(N))` is the internal direct sum of the level-raised new subspaces
+$`V_d(S_k(\Gamma_1(M))^{new})` over positive $`(M, d)` with $`d \cdot M \mid N`. -/
 theorem isInternal_map_levelRaiseₗ_cuspFormsNew (N : ℕ) [NeZero N] (k : ℤ) :
     DirectSum.IsInternal (fun p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N} ↦
       (cuspFormsNew p.val.1 k).map
@@ -310,28 +324,28 @@ theorem isInternal_map_levelRaiseₗ_cuspFormsNew (N : ℕ) [NeZero N] (k : ℤ)
   simpa only [map_levelRaiseₗ_cuspFormsNew_eq_span] using
     (Newform.levelRaiseBasis N k).isInternal_span_image_fiber Sigma.fst
 
-/-- **All-divisor spanning of `S_k(Γ₁(N))`**: the images `V_d(S_k(Γ₁(M))ⁿᵉʷ)` over pairs `(M, d)`
-of positive integers with `d * M ∣ N` span `S_k(Γ₁(N))`. -/
+/-- *All-divisor spanning of $`S_k(\Gamma_1(N))`*: the images $`V_d(S_k(\Gamma_1(M))^{new})` over
+pairs $`(M, d)` of positive integers with $`d \cdot M \mid N` span $`S_k(\Gamma_1(N))`. -/
 theorem iSup_map_levelRaiseₗ_cuspFormsNew_eq_top (N : ℕ) [NeZero N] (k : ℤ) :
     (⨆ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N},
       (cuspFormsNew p.val.1 k).map
         (CuspForm.levelRaiseₗ p.val.2 (Gamma1_map_le_conjAct_scaleGL_of_dvd p.property))) = ⊤ :=
   (isInternal_map_levelRaiseₗ_cuspFormsNew N k).submodule_iSup_eq_top
 
-/-- **All-divisor independence in `S_k(Γ₁(N))`**: the images `V_d(S_k(Γ₁(M))ⁿᵉʷ)` over pairs
-`(M, d)` of positive integers with `d * M ∣ N` are supremum-independent. -/
+/-- *All-divisor independence in $`S_k(\Gamma_1(N))`*: the images $`V_d(S_k(\Gamma_1(M))^{new})`
+over pairs $`(M, d)` of positive integers with $`d \cdot M \mid N` are supremum-independent. -/
 theorem iSupIndep_map_levelRaiseₗ_cuspFormsNew (N : ℕ) [NeZero N] (k : ℤ) :
     iSupIndep (fun p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N} ↦
       (cuspFormsNew p.val.1 k).map
         (CuspForm.levelRaiseₗ p.val.2 (Gamma1_map_le_conjAct_scaleGL_of_dvd p.property))) :=
   (isInternal_map_levelRaiseₗ_cuspFormsNew N k).submodule_iSupIndep
 
-/-! ### All-divisor direct-sum decomposition of `S_k(N, χ)` -/
+/-! ### All-divisor direct-sum decomposition of $`S_k(N, \chi)` -/
 
-/-- **All-divisor decomposition of `S_k(N, χ)`** (Diamond–Shurman, Theorem 5.8.3; Miyake, §4.6):
-the nebentypus space `S_k(N, χ)` is the supremum of `V_d(S_k(M, χ_M)ⁿᵉʷ)` over positive `(M, d)`
-with `d * M ∣ N` and `cond(χ) ∣ M`, where `χ_M` is the raise of the primitive character of `χ` to
-level `M`. -/
+/-- *All-divisor decomposition of $`S_k(N, \chi)`* (Diamond–Shurman, Theorem 5.8.3; Miyake, §4.6):
+the nebentypus space $`S_k(N, \chi)` is the supremum of $`V_d(S_k(M, \chi_M)^{new})` over positive
+$`(M, d)` with $`d \cdot M \mid N` and $`\operatorname{cond}(\chi) \mid M`, where $`\chi_M` is the
+raise of the primitive character of {lean}`χ` to level $`M`. -/
 theorem iSup_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace
     (N : ℕ) [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     (⨆ p : {p : ℕ+ × ℕ+ //
@@ -365,8 +379,9 @@ theorem iSup_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace
     rw [← CuspForm.levelRaiseₗ_apply]
     exact Submodule.mem_map_of_mem ⟨x.val.2.isNew, hψ ▸ x.val.2.mem_charSpace⟩
 
-/-- **All-divisor independence in `S_k(N, χ)`**: the summands `V_d(S_k(M, χ_M)ⁿᵉʷ)` over positive
-`(M, d)` with `d * M ∣ N` and `cond(χ) ∣ M` are supremum-independent. -/
+/-- *All-divisor independence in $`S_k(N, \chi)`*: the summands $`V_d(S_k(M, \chi_M)^{new})` over
+positive $`(M, d)` with $`d \cdot M \mid N` and $`\operatorname{cond}(\chi) \mid M` are
+supremum-independent. -/
 theorem iSupIndep_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace
     (N : ℕ) [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     iSupIndep
@@ -383,9 +398,10 @@ theorem iSupIndep_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace
     fun _ _ h ↦ Subtype.ext (by simpa using h)
   hind.mono fun _ ↦ Submodule.map_mono inf_le_left
 
-/-- **All-divisor internal direct-sum decomposition inside `S_k(N, χ)`** (Diamond–Shurman,
-Theorem 5.8.3): pulled back to submodules of `S_k(N, χ)`, the summands `V_d(S_k(M, χ_M)ⁿᵉʷ)` over
-positive `(M, d)` with `d * M ∣ N` and `cond(χ) ∣ M` form an internal direct sum. -/
+/-- *All-divisor internal direct-sum decomposition inside $`S_k(N, \chi)`* (Diamond–Shurman, Theorem
+5.8.3): pulled back to submodules of $`S_k(N, \chi)`, the summands $`V_d(S_k(M, \chi_M)^{new})` over
+positive $`(M, d)` with $`d \cdot M \mid N` and $`\operatorname{cond}(\chi) \mid M` form an internal
+direct sum. -/
 theorem isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace
     (N : ℕ) [NeZero N] (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     DirectSum.IsInternal

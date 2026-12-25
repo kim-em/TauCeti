@@ -29,17 +29,19 @@ $`A \mapsto A \cdot g^{-1}`, so applying $`h` and then $`g` gives the action of 
 $`\operatorname{GL}(2, \mathbb{Q})`, through {name}`FixedDetMatrices.toGL`, it is right
 multiplication by $`g^{-1}` ({forward}`TauCeti.toGL_traceFormulaMatrixRight`). On the
 upper-triangular representatives {forward_lean}`FixedDetMatrices.reps n`, $`n \ne 0`, of
-`SL(2, ℤ) \ ℳₙ`, it is read as {forward}`TauCeti.repsRightMul`, the representative of the coset of
-$`A g^{-1}`; this is injective on the representatives ({forward}`TauCeti.repsRightMul_injOn`), so it
-permutes the cosets. It preserves the primitive representatives
-{forward_lean}`FixedDetMatrices.primitiveReps n` and permutes them
-({forward}`TauCeti.image_repsRightMul_primitiveReps`).
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`, it is read as
+{forward}`TauCeti.repsRightMul`, the representative of the coset of $`A g^{-1}`; this is injective
+on the representatives ({forward}`TauCeti.repsRightMul_injOn`), so it permutes the cosets. It
+preserves the primitive representatives {forward_lean}`FixedDetMatrices.primitiveReps n` and
+permutes them ({forward}`TauCeti.image_repsRightMul_primitiveReps`).
 
 The right and conjugation actions are also {name}`MulAction` instances, of
-$`\operatorname{PSL}(2, \mathbb{Z})^{mop}` and of `ConjAct PSL(2, ℤ)`. With
-`open scoped RightActions`, $`x <\cdot g`, that is `MulOpposite.op g • x`, is Popa--Zagier's product
-$`M \cdot g`, right multiplication by $`g` itself; it equals `x.rightPSL g⁻¹`. Conjugation
-`ConjAct.toConjAct g • x` equals $`g \cdot x <\cdot g^{-1}`.
+$`\operatorname{PSL}(2, \mathbb{Z})^{mop}` and of
+{lean}`ConjAct (Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ)`. With
+{lit}`open scoped RightActions`, $`x <\cdot g`, that is {name}`MulOpposite.op` $`g` acting on
+$`x`, is Popa--Zagier's product $`M \cdot g`, right multiplication by $`g` itself; it equals
+{forward_lean (ns := TauCeti)}`(x : TraceFormulaMatrixModule n).rightPSL g⁻¹`. Conjugation
+{name}`ConjAct.toConjAct` $`g` acting on $`x` equals $`g \cdot x <\cdot g^{-1}`.
 
 For $`n \ne 0` the left action of $`\operatorname{PSL}(2, \mathbb{Z})` is free
 ({forward}`TauCeti.TraceFormulaMatrixModule.isCancelSMul`): a matrix of nonzero determinant is
@@ -50,13 +52,14 @@ $`A g = \pm A` forces $`g = \pm1`
 action is free ({forward}`TauCeti.TraceFormulaMatrixModule.isCancelSMul_mulOpposite`).
 
 Elements of the group ring $`k[\mathcal{M}_n]` are given by weights on integral matrices:
-`TauCeti.TraceFormulaMatrixModule.ofWeight n w B hw`, over any semiring $`k`, gives the class of
-$`A` the coefficient `w A + w (-A)` ({forward}`TauCeti.TraceFormulaMatrixModule.coeff_ofWeight_mk`),
-a bound $`B` on the entries of the determinant-$`n` matrices of nonzero weight making the support
-finite. Its right coset sums are the sums of $`w` over the matrices in the coset
+{forward}`TauCeti.TraceFormulaMatrixModule.ofWeight` applied to $`n`, $`w`, $`B` and the bound hw,
+over any semiring $`k`, gives the class of $`A` the coefficient $`w(A) + w(-A)`
+({forward}`TauCeti.TraceFormulaMatrixModule.coeff_ofWeight_mk`), a bound $`B` on the entries of the
+determinant-$`n` matrices of nonzero weight making the support finite. Its right coset sums are the
+sums of $`w` over the matrices in the coset
 ({forward}`TauCeti.TraceFormulaMatrixModule.mapDomain_orbitRel_mk_coeff_ofWeight`). Conversely, a
 sign-invariant function $`f` of determinant-$`n` matrices extends linearly to $`k[\mathcal{M}_n]`
-({forward}`TauCeti.TraceFormulaMatrixModule.linearLift`), sending `∑ c_M M` to `∑ c_M f M`.
+({forward}`TauCeti.TraceFormulaMatrixModule.linearLift`), sending $`\sum c_M M` to $`\sum c_M f(M)`.
 
 ## References
 
@@ -201,7 +204,8 @@ noncomputable def repsRightMulFactor (hn : n ≠ 0) (g : SL(2, ℤ)) (A : TraceF
     SL(2, ℤ) :=
   (FixedDetMatrices.exists_smul_mem_reps hn (traceFormulaMatrixRight g A)).choose
 
-/-- *Right multiplication by $`g^{-1}` on `SL(2, ℤ) \ ℳₙ`*, read on the representatives
+/-- *Right multiplication by $`g^{-1}` on
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`*, read on the representatives
 {lean}`FixedDetMatrices.reps n`: the representative of the coset
 $`\operatorname{SL}(2, \mathbb{Z}) A g^{-1}`. -/
 noncomputable def repsRightMul (hn : n ≠ 0) (g : SL(2, ℤ)) (A : TraceFormulaMatrix n) :
@@ -234,7 +238,8 @@ theorem toGLReal_repsRightMul (hn : n ≠ 0) (g : SL(2, ℤ)) (A : TraceFormulaM
         (FixedDetMatrices.toGLReal hn A * Matrix.SpecialLinearGroup.mapGL ℝ g⁻¹) := by
   rw [repsRightMul_def, FixedDetMatrices.toGLReal_smul, toGLReal_traceFormulaMatrixRight]
 
-/-- Right multiplication by $`g^{-1}` permutes `SL(2, ℤ) \ ℳₙ`: distinct cosets have distinct right
+/-- Right multiplication by $`g^{-1}` permutes
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`: distinct cosets have distinct right
 translates. -/
 theorem repsRightMul_injOn (hn : n ≠ 0) (g : SL(2, ℤ)) :
     Set.InjOn (repsRightMul hn g) (FixedDetMatrices.reps n) := by
@@ -640,9 +645,10 @@ theorem TraceFormulaMatrixModule.conjPSLHom_apply (g : PSL(2, ℤ))
 open scoped RightActions
 
 /-- Right multiplication makes $`\mathcal{M}_n` a right $`\operatorname{PSL}(2, \mathbb{Z})`-set.
-With `open scoped RightActions`, $`x <\cdot g`, that is `MulOpposite.op g • x`, is Popa--Zagier's
-product $`M \cdot g`: the class of $`A \cdot g` for a representative $`A` of $`x`. It is inverse
-right multiplication by $`g^{-1}`, that is `x.rightPSL g⁻¹`. -/
+With {lit}`open scoped RightActions`, $`x <\cdot g`, that is {name}`MulOpposite.op` $`g` acting on
+$`x`, is Popa--Zagier's product $`M \cdot g`: the class of $`A \cdot g` for a representative $`A`
+of $`x`. It is inverse right multiplication by $`g^{-1}`, that is
+{forward_lean}`(x : TraceFormulaMatrixModule n).rightPSL g⁻¹`. -/
 instance TraceFormulaMatrixModule.instMulActionMulOppositePSL (n : ℤ) :
     MulAction PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) :=
   MulAction.compHom _ ((TraceFormulaMatrixModule.rightPSLHom n).comp
@@ -670,7 +676,7 @@ theorem TraceFormulaMatrixModule.inv_op_smul_mk (g : SL(2, ℤ)) (A : TraceFormu
       TraceFormulaMatrixModule.mk (traceFormulaMatrixRight g A) := by
   simpa using op_smul_mk g⁻¹ A
 
-/-- The class of {lean}`A` lies in the right coset of the class of {lean}`B` exactly when `A = B g`
+/-- The class of {lean}`A` lies in the right coset of the class of {lean}`B` exactly when $`A = B g`
 for some $`g \in \operatorname{SL}(2, \mathbb{Z})`; the sign ambiguity of the classes is absorbed
 into $`g`. -/
 @[simp low]
@@ -718,8 +724,8 @@ instance TraceFormulaMatrixModule.instSMulCommClassSL (n : ℤ) :
     SMulCommClass SL(2, ℤ) PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) where
   smul_comm g := smul_comm (g : PSL(2, ℤ))
 
-/-- Conjugation makes $`\mathcal{M}_n` a {lean}`ConjAct PSL(2, ℤ)`-set: `ConjAct.toConjAct g` sends
-the class of $`A` to the class of $`g \cdot A \cdot g^{-1}`, that is $`x` to
+/-- Conjugation makes $`\mathcal{M}_n` a {lean}`ConjAct PSL(2, ℤ)`-set: {name}`ConjAct.toConjAct`
+$`g` sends the class of $`A` to the class of $`g \cdot A \cdot g^{-1}`, that is $`x` to
 $`g \cdot x <\cdot g^{-1}`. -/
 instance TraceFormulaMatrixModule.instMulActionConjActPSL (n : ℤ) :
     MulAction (ConjAct PSL(2, ℤ)) (TraceFormulaMatrixModule n) :=
@@ -748,7 +754,7 @@ open MonoidAlgebra MulAction
 
 variable {k : Type*} [Semiring k] {n : ℤ}
 
-/-- The element of $`k[\mathcal{M}_n]` in which the class of $`A` has coefficient `w A + w (-A)`,
+/-- The element of $`k[\mathcal{M}_n]` in which the class of $`A` has coefficient $`w(A) + w(-A)`,
 for a weight {lean}`w` on integral matrices that vanishes on every determinant-{lean}`n` matrix with
 an entry larger than {lean}`B` in absolute value. Its coefficients are given by
 {forward}`coeff_ofWeight_mk`. -/
@@ -766,7 +772,7 @@ noncomputable def ofWeight (n : ℤ) (w : Matrix (Fin 2) (Fin 2) ℤ → k) (B :
       simp [h] at hx
     exacts [⟨A, hw A h, rfl⟩, ⟨-A, hw (-A) h, mk_neg A⟩]
 
-/-- The coefficient of the class of {lean}`A` in {lean}`ofWeight n w B hw` is `w A + w (-A)`. -/
+/-- The coefficient of the class of {lean}`A` in {lean}`ofWeight n w B hw` is $`w(A) + w(-A)`. -/
 @[simp]
 theorem coeff_ofWeight_mk (w : Matrix (Fin 2) (Fin 2) ℤ → k) (B : ℤ)
     (hw : ∀ A : TraceFormulaMatrix n, w A.val ≠ 0 → ∀ i j, |A.val i j| ≤ B)
@@ -810,7 +816,7 @@ theorem ofWeight_eq_sum (hn : n ≠ 0)
 /-- *The right coset sums of an element given by a weight*: for $`n \ne 0`, the sum of the
 coefficients of {lean}`ofWeight n w B hw` over the right coset $`x \Gamma` is the sum of {lean}`w`
 over the determinant-{lean}`n` matrices whose class lies in $`x \Gamma`. Each class $`\pm A`
-contributes `w A + w (-A)`, so both representatives of a class are counted. -/
+contributes $`w(A) + w(-A)`, so both representatives of a class are counted. -/
 theorem mapDomain_orbitRel_mk_coeff_ofWeight (hn : n ≠ 0)
     (w : Matrix (Fin 2) (Fin 2) ℤ → k) (B : ℤ)
     (hw : ∀ A : TraceFormulaMatrix n, w A.val ≠ 0 → ∀ i j, |A.val i j| ≤ B)
@@ -840,8 +846,8 @@ theorem mapDomain_orbitRel_mk_coeff_ofWeight (hn : n ≠ 0)
 
 variable {M : Type*} [AddCommMonoid M] [Module k M]
 
-/-- The linear extension `∑ c_M M ↦ ∑ c_M f M` to $`k[\mathcal{M}_n]` of a function {lean}`f` of
-determinant-{lean}`n` matrices that takes the same value on $`A` and $`-A`. -/
+/-- The linear extension $`\sum c_M M \mapsto \sum c_M f(M)` to $`k[\mathcal{M}_n]` of a function
+{lean}`f` of determinant-{lean}`n` matrices that takes the same value on $`A` and $`-A`. -/
 noncomputable def linearLift (f : TraceFormulaMatrix n → M) (hf : ∀ A, f (-A) = f A) :
     k[TraceFormulaMatrixModule n] →ₗ[k] M :=
   Finsupp.linearCombination k

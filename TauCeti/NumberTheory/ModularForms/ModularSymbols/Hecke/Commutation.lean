@@ -7,43 +7,46 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Diamond
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.AtkinLehner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke operators on modular symbols commute
 
-Any two Hecke operators of level `Γ₁(N)` on `𝕄_w(Γ₁(N); R)`, attached to double cosets in
-`Δ₀(N)`, commute. In particular the operators `T_m` and `T_n` commute for all indices `m` and
-`n`, whatever their prime factors and their relation to the level, and every `T_n` commutes with
-every diamond operator. The coefficient ring is any commutative ring, so these relations hold on
-the integral symbol module, before passing to complex periods.
+Any two Hecke operators of level $`\Gamma_1(N)` on $`\mathbb{M}_w(\Gamma_1(N); R)`, attached to
+double cosets in $`\Delta_0(N)`, commute. In particular the operators $`T_m` and $`T_n` commute for
+all indices $`m` and $`n`, whatever their prime factors and their relation to the level, and every
+$`T_n` commutes with every diamond operator. The coefficient ring is any commutative ring, so these
+relations hold on the integral symbol module, before passing to complex periods.
 
-The composite of two Hecke operators is the sum `∑_D m(D₁, D₂; D) • T_D` over the double cosets
-met by the products of right-coset representatives
-(`TauCeti.ModularSymbols.heckeSymbol_comp_heckeSymbol_eq_sum_nsmul`), with coefficients the
-multiplicities `m(δ₂⁻¹, δ₁⁻¹; d⁻¹)`. These are symmetric in `δ₁` and `δ₂`
-(`HeckeRing.GL2.multiplicity_inv_comm_Gamma1`) because the Atkin–Lehner anti-involution fixes
-every double coset of `Γ₁(N)` in `Δ₀(N)`. This is Shimura's Proposition 3.8, transported to the
-action on symbols. A double coset met in one order but not the other has multiplicity zero, so
-the two sums agree term by term.
+The composite of two Hecke operators is the sum $`\sum_D m(D_1, D_2; D) \cdot T_D` over the double
+cosets met by the products of right-coset representatives
+({name}`TauCeti.ModularSymbols.heckeSymbol_comp_heckeSymbol_eq_sum_nsmul`), with coefficients the
+multiplicities $`m(\delta_2^{-1}, \delta_1^{-1}; d^{-1})`. These are symmetric in $`\delta_1` and
+$`\delta_2` ({name}`HeckeRing.GL2.multiplicity_inv_comm_Gamma1`) because the Atkin–Lehner
+anti-involution fixes every double coset of $`\Gamma_1(N)` in $`\Delta_0(N)`. This is Shimura's
+Proposition 3.8, transported to the action on symbols. A double coset met in one order but not the
+other has multiplicity zero, so the two sums agree term by term.
 
-For a double coset in an arbitrary monoid `Δ`, a diamond still commutes with its operator when
+For a double coset in an arbitrary monoid $`\Delta`, a diamond still commutes with its operator when
 the double coset is fixed by conjugation by a lift of the diamond label
-(`TauCeti.ModularSymbols.commute_heckeSymbol_diamondSymbol`), by normalizer covariance of Hecke
-sums on representations.
+({forward}`TauCeti.ModularSymbols.commute_heckeSymbol_diamondSymbol`), by normalizer covariance of
+Hecke sums on representations.
 
 ## Main results
 
-* `TauCeti.ModularSymbols.commute_heckeSymbol_heckeSymbol`: the Hecke operators of any two
-  double cosets of `Γ₁(N)` in `Δ₀(N)` commute.
-* `TauCeti.ModularSymbols.commute_heckeTSymbol`: `T_m` and `T_n` commute.
-* `TauCeti.ModularSymbols.commute_heckeTSymbol_diamondSymbol`: `T_n` commutes with every
+* {forward}`TauCeti.ModularSymbols.commute_heckeSymbol_heckeSymbol`: the Hecke operators of any two
+  double cosets of $`\Gamma_1(N)` in $`\Delta_0(N)` commute.
+* {forward}`TauCeti.ModularSymbols.commute_heckeTSymbol`: $`T_m` and $`T_n` commute.
+* {forward}`TauCeti.ModularSymbols.commute_heckeTSymbol_diamondSymbol`: $`T_n` commutes with every
   diamond operator.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4, and Proposition 3.8.
-* W. Stein, *Modular Forms: A Computational Approach*, §8.3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4, and Proposition 3.8.
+* W. Stein, _Modular Forms: A Computational Approach_, §8.3.
 -/
 
 public section
@@ -86,9 +89,10 @@ theorem commute_heckeSymbol_diamondSymbol {Δ : Submonoid (GL (Fin 2) ℚ)}
   exact LinearMap.congr_fun h x
 
 attribute [local instance] Fintype.ofFinite in
-/-- **Any two Hecke operators of level `Γ₁(N)` commute on modular symbols.** For double cosets
-`D₁`, `D₂` of `Γ₁(N)` in `Δ₀(N)`, both composites are `∑_D m • T_D` with the same coefficients,
-by the symmetry of the multiplicity under the Atkin–Lehner anti-involution. -/
+/-- *Any two Hecke operators of level $`\Gamma_1(N)` commute on modular symbols.* For double cosets
+{lean}`D₁`, {lean}`D₂` of $`\Gamma_1(N)` in $`\Delta_0(N)`, both composites are
+$`\sum_D m \cdot T_D` with the same coefficients, by the symmetry of the multiplicity under the
+Atkin–Lehner anti-involution. -/
 theorem commute_heckeSymbol_heckeSymbol
     (D₁ D₂ : HeckeCoset (Delta0 N) ((Gamma1 N).map (mapGL ℚ)) ((Gamma1 N).map (mapGL ℚ))) :
     Commute (heckeSymbol (R := R) (w := w) (Gamma1 N) (Gamma1 N) D₁
@@ -124,15 +128,16 @@ theorem commute_heckeSymbol_heckeSymbol
   simp only [f]
   rw [multiplicity_inv_comm_Gamma1 N D₁.out.property D₂.out.property D.out.property]
 
-/-- **The Hecke operators `T_m` and `T_n` on modular symbols commute**, for all positive indices
-`m` and `n`, with no condition relating them to each other or to the level. -/
+/-- *The Hecke operators $`T_m` and $`T_n` on modular symbols commute*, for all positive indices
+{lean}`m` and {lean}`n`, with no condition relating them to each other or to the level. -/
 theorem commute_heckeTSymbol (m n : ℕ) [NeZero m] [NeZero n] :
     Commute (heckeTSymbol R w N m) (heckeTSymbol R w N n) := by
   rw [heckeTSymbol_def, heckeTSymbol_def]
   exact commute_heckeSymbol_heckeSymbol _ _
 
-/-- **Every Hecke operator `T_n` commutes with every diamond on modular symbols**, at every index
-`n`, whether or not it is prime to the level. In particular this relation holds over `ℤ`. -/
+/-- *Every Hecke operator $`T_n` commutes with every diamond on modular symbols*, at every index
+{lean}`n`, whether or not it is prime to the level. In particular this relation holds over
+$`\mathbb{Z}`. -/
 theorem commute_heckeTSymbol_diamondSymbol (n : ℕ) [NeZero n] (d : (ZMod N)ˣ) :
     Commute (heckeTSymbol R w N n) (diamondSymbol R w N d) := by
   obtain ⟨g, hg⟩ := Gamma0Map_toHomUnits_surjective d

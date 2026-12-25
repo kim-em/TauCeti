@@ -12,56 +12,65 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.B
 public import TauCeti.NumberTheory.ModularForms.Petersson.Eigenbasis
 import TauCeti.LinearAlgebra.LinearIndependent.Multiset
 import TauCeti.NumberTheory.ModularForms.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The newforms are an orthogonal basis of the new subspace
 
-The newforms of level `N` and weight `k` form a Petersson-orthogonal basis of the new subspace
-`S_k(Γ₁(N))ⁿᵉʷ`, and those of nebentypus `χ` span its `χ`-part `S_k(Γ₁(N))ⁿᵉʷ ⊓ S_k(N, χ)`.
+The newforms of level $`N` and weight $`k` form a Petersson-orthogonal basis of the new subspace
+$`S_k(\Gamma_1(N))^{new}`, and those of nebentypus $`\chi` span its $`\chi`-part
+$`S_k(\Gamma_1(N))^{new} \sqcap S_k(N, \chi)`.
 
-*Orthogonality.* Good Hecke eigenforms whose eigenvalues differ at a prime `p ∤ N` are
-orthogonal (`HeckeRing.GL2.EigenformAwayFromLevel.peterssonInnerCosets_eq_zero_of_eigenvalue_ne`,
-from the Petersson adjoint of `Tₚ`). Two distinct
-newforms differ in nebentypus or at some good prime, since a newform is determined by its
-nebentypus and its eigenvalues at the good primes.
+_Orthogonality._ Good Hecke eigenforms whose eigenvalues differ at a prime $`p \nmid N` are
+orthogonal
+({name}`HeckeRing.GL2.EigenformAwayFromLevel.peterssonInnerCosets_eq_zero_of_eigenvalue_ne`, from
+the Petersson adjoint of $`T_p`). Two distinct newforms differ in nebentypus or at some good prime,
+since a newform is determined by its nebentypus and its eigenvalues at the good primes.
 
-*Spanning.* `S_k(N, χ)` has a basis of good Hecke eigenforms, and its old and new parts are
-stable under the good `Tₚ` and complementary. So the new part of each basis vector is again a
-good Hecke eigenvector, and these new parts span `S_k(Γ₁(N))ⁿᵉʷ ⊓ S_k(N, χ)`. A nonzero good
-Hecke eigenvector in the new subspace has `a₁ ≠ 0`, so dividing by `a₁` makes it a newform.
+_Spanning._ $`S_k(N, \chi)` has a basis of good Hecke eigenforms, and its old and new parts are
+stable under the good $`T_p` and complementary. So the new part of each basis vector is again a good
+Hecke eigenvector, and these new parts span $`S_k(\Gamma_1(N))^{new} \sqcap S_k(N, \chi)`. A nonzero
+good Hecke eigenvector in the new subspace has $`a_1 \ne 0`, so dividing by $`a_1` makes it a
+newform.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.ofForallPrime`: a nonzero cusp form of nebentypus `χ` in the new
-  subspace that is an eigenvector of every good `Tₚ`, divided by its first coefficient, as a
+* {forward}`HeckeRing.GL2.Newform.ofForallPrime`: a nonzero cusp form of nebentypus $`\chi` in the
+  new subspace that is an eigenvector of every good $`T_p`, divided by its first coefficient, as a
   newform.
-* `HeckeRing.GL2.Newform.basis`: the newforms, as a basis of `S_k(Γ₁(N))ⁿᵉʷ`.
-* `HeckeRing.GL2.Newform.basisCharSpace N k χ`: the newforms of nebentypus `χ`, as a basis of
-  `S_k(N, χ)ⁿᵉʷ`.
+* {forward}`HeckeRing.GL2.Newform.basis`: the newforms, as a basis of $`S_k(\Gamma_1(N))^{new}`.
+* {forward_lean}`HeckeRing.GL2.Newform.basisCharSpace N k χ`: the newforms of nebentypus
+  $`\chi`, as a basis of $`S_k(N, \chi)^{new}`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.peterssonInnerCosets_eq_zero_of_ne`: distinct newforms are orthogonal.
-* `HeckeRing.GL2.Newform.span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace`: the
-  newforms of nebentypus `χ` span `S_k(Γ₁(N))ⁿᵉʷ ⊓ S_k(N, χ)`.
-* `HeckeRing.GL2.Newform.span_range_toCuspForm_eq_cuspFormsNew`: the newforms span `S_k(Γ₁(N))ⁿᵉʷ`.
-* `HeckeRing.GL2.Newform.linearIndependent_toCuspForm`: the newforms are linearly independent.
-* `HeckeRing.GL2.Newform.injective_sum_toCuspForm`: a finite set of newforms is determined by the
-  sum of its members.
-* `HeckeRing.GL2.Newform.eq_of_forall_qExpansion_coeff_sum_eq`: by the Sturm bound, finite sets of
-  newforms, such as unions of Galois orbits, are separated by the coefficients `a₁, …, a_B` of
-  their sums, `B = ⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋`.
-* `HeckeRing.GL2.Newform.finrank_cuspFormsNew`: the dimension of `S_k(Γ₁(N))ⁿᵉʷ` is the number of
-  newforms of level `N` and weight `k`.
-* `HeckeRing.GL2.Newform.finrank_cuspFormsNew_comap_cuspFormCharSpace`: the dimension of
-  `S_k(N, χ)ⁿᵉʷ` is the number of newforms of nebentypus `χ`.
+* {forward}`HeckeRing.GL2.Newform.peterssonInnerCosets_eq_zero_of_ne`: distinct newforms are
+  orthogonal.
+* {forward}`HeckeRing.GL2.Newform.span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace`: the
+  newforms of nebentypus $`\chi` span $`S_k(\Gamma_1(N))^{new} \sqcap S_k(N, \chi)`.
+* {forward}`HeckeRing.GL2.Newform.span_range_toCuspForm_eq_cuspFormsNew`: the newforms span
+  $`S_k(\Gamma_1(N))^{new}`.
+* {forward}`HeckeRing.GL2.Newform.linearIndependent_toCuspForm`: the newforms are linearly
+  independent.
+* {forward}`HeckeRing.GL2.Newform.injective_sum_toCuspForm`: a finite set of newforms is determined
+  by the sum of its members.
+* {forward}`HeckeRing.GL2.Newform.eq_of_forall_qExpansion_coeff_sum_eq`: by the Sturm bound, finite
+  sets of newforms, such as unions of Galois orbits, are separated by the coefficients
+  $`a_1, \ldots, a_B` of their sums,
+  $`B = \lfloor k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12\rfloor`.
+* {forward}`HeckeRing.GL2.Newform.finrank_cuspFormsNew`: the dimension of $`S_k(\Gamma_1(N))^{new}`
+  is the number of newforms of level $`N` and weight $`k`.
+* {forward}`HeckeRing.GL2.Newform.finrank_cuspFormsNew_comap_cuspFormCharSpace`: the dimension of
+  $`S_k(N, \chi)^{new}` is the number of newforms of nebentypus $`\chi`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13(2).
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13(2).
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.2.
-* J. Sturm, *On the congruence of modular forms*, in *Number theory (New York, 1984–1985)*,
+* J. Sturm, _On the congruence of modular forms_, in _Number theory (New York, 1984–1985)_,
   Lecture Notes in Math. 1240, Springer, 1987, 275–280.
 -/
 
@@ -79,8 +88,8 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
 namespace Newform
 
-/-- **Distinct newforms are orthogonal**: the Petersson product of two distinct newforms of level
-`N` and weight `k`, of the same or of different nebentypus, vanishes. -/
+/-- *Distinct newforms are orthogonal*: the Petersson product of two distinct newforms of level
+{lean}`N` and weight {lean}`k`, of the same or of different nebentypus, vanishes. -/
 theorem peterssonInnerCosets_eq_zero_of_ne {f g : Newform N k} (h : f ≠ g) :
     CuspForm.peterssonInnerCosets f.toCuspForm g.toCuspForm = 0 := by
   by_contra h0
@@ -90,8 +99,8 @@ theorem peterssonInnerCosets_eq_zero_of_ne {f g : Newform N k} (h : f ≠ g) :
   exact h (eq_of_forall_prime_eigenvalue_eq hχ fun p hp hpN ↦ by_contra fun hne ↦
     h0 (EigenformAwayFromLevel.peterssonInnerCosets_eq_zero_of_eigenvalue_ne hp hpN hne))
 
-/-- **The newforms are linearly independent**: the underlying cusp forms of the newforms of level
-`N` and weight `k` are linearly independent. -/
+/-- *The newforms are linearly independent*: the underlying cusp forms of the newforms of level
+{lean}`N` and weight {lean}`k` are linearly independent. -/
 theorem linearIndependent_toCuspForm :
     LinearIndependent ℂ (fun f : Newform N k ↦ f.toCuspForm) :=
   LinearMap.linearIndependent_of_isOrthoᵢ (B := TauCeti.CuspForm.peterssonInnerCosetsₛₗ)
@@ -101,22 +110,23 @@ theorem linearIndependent_toCuspForm :
 
 /-! ### Sums of newforms -/
 
-/-- **A sum of newforms determines its summands.** The newforms of level `N` and weight `k` are
-linearly independent, so a multiset of them is determined by the sum of its members
-(`LinearIndependent.injective_multiset_map_sum`). -/
+/-- *A sum of newforms determines its summands.* The newforms of level {lean}`N` and weight
+{lean}`k` are linearly independent, so a multiset of them is determined by the sum of its members
+({name}`LinearIndependent.injective_multiset_map_sum`). -/
 theorem injective_multiset_sum_toCuspForm :
     Function.Injective fun s : Multiset (Newform N k) ↦ (s.map fun g ↦ g.toCuspForm).sum :=
   linearIndependent_toCuspForm.injective_multiset_map_sum
 
-/-- **A finite set of newforms is determined by the sum of its members**
-(`LinearIndependent.injective_finset_sum`). -/
+/-- *A finite set of newforms is determined by the sum of its members*
+({name}`LinearIndependent.injective_finset_sum`). -/
 theorem injective_sum_toCuspForm :
     Function.Injective fun s : Finset (Newform N k) ↦ ∑ g ∈ s, g.toCuspForm :=
   linearIndependent_toCuspForm.injective_finset_sum
 
-/-- **Sums of newforms are separated by their first coefficients.** Two finite sets of newforms of
-level `N` and weight `k`, such as two unions of Galois orbits, whose sums agree in the
-coefficients `a₁, …, a_B`, `B = ⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋`, are equal. -/
+/-- *Sums of newforms are separated by their first coefficients.* Two finite sets of newforms of
+level {lean}`N` and weight {lean}`k`, such as two unions of Galois orbits, whose sums agree in the
+coefficients $`a_1, \ldots, a_B`,
+$`B = \lfloor k [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12\rfloor`, are equal. -/
 theorem eq_of_forall_qExpansion_coeff_sum_eq {s t : Finset (Newform N k)}
     (h : ∀ n, 0 < n → n ≤ (k * (Gamma1 N).index).toNat / 12 →
       (qExpansion 1 ⇑(∑ g ∈ s, g.toCuspForm)).coeff n =
@@ -125,9 +135,9 @@ theorem eq_of_forall_qExpansion_coeff_sum_eq {s t : Finset (Newform N k)}
 
 /-! ### Normalising a new eigenvector -/
 
-/-- **A new eigenvector, normalised, is a newform.** A nonzero cusp form of nebentypus `χ` in the
-new subspace that is an eigenvector of the Hecke ring at every prime not dividing `N`, divided
-by its first coefficient (which is nonzero). -/
+/-- *A new eigenvector, normalised, is a newform.* A nonzero cusp form of nebentypus {lean}`χ` in
+the new subspace that is an eigenvector of the Hecke ring at every prime not dividing {lean}`N`,
+divided by its first coefficient (which is nonzero). -/
 noncomputable def ofForallPrime {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hχ : F ∈ cuspFormCharSpace k χ) (hnew : F ∈ cuspFormsNew N k) (hF : F ≠ 0)
     (h : ∀ p : ℕ, p.Prime → Nat.Coprime p N → ∃ c : ℂ,
@@ -154,7 +164,7 @@ noncomputable def ofForallPrime {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
       CuspForm.qExpansionCoeffₗ_apply, smul_eq_mul,
       inv_mul_cancel₀ (qExpansion_coeff_one_ne_zero_of_mem_cuspFormsNew hχ hnew hF h)]
 
-/-- The underlying cusp form of `ofForallPrime` is the supplied form divided by its first
+/-- The underlying cusp form of {name}`ofForallPrime` is the supplied form divided by its first
 coefficient. -/
 @[simp]
 theorem ofForallPrime_toCuspForm {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -164,7 +174,7 @@ theorem ofForallPrime_toCuspForm {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (ofForallPrime hχ hnew hF h).toCuspForm = ((qExpansion 1 F).coeff 1)⁻¹ • F :=
   EigenformAwayFromLevel.ofForallPrime_toCuspForm _ _ _
 
-/-- The nebentypus of `ofForallPrime` is the character supplied to the constructor. -/
+/-- The nebentypus of {name}`ofForallPrime` is the character supplied to the constructor. -/
 @[simp]
 theorem ofForallPrime_χ {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hχ : F ∈ cuspFormCharSpace k χ) (hnew : F ∈ cuspFormsNew N k) (hF : F ≠ 0)
@@ -175,8 +185,8 @@ theorem ofForallPrime_χ {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
 
 /-! ### Spanning -/
 
-/-- A good Hecke eigenvector in the new part of `S_k(N, χ)` lies in the span of the newforms of
-nebentypus `χ`: it is zero or a multiple of the newform `ofForallPrime`. -/
+/-- A good Hecke eigenvector in the new part of $`S_k(N, \chi)` lies in the span of the newforms of
+nebentypus {lean}`χ`: it is zero or a multiple of the newform {name}`ofForallPrime`. -/
 private theorem mem_span_of_forall_prime {F : cuspFormCharSpace k χ}
     (hnew : (F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) ∈ cuspFormsNew N k)
     (h : ∀ p : ℕ, p.Prime → Nat.Coprime p N → ∃ c : ℂ,
@@ -194,8 +204,8 @@ private theorem mem_span_of_forall_prime {F : cuspFormCharSpace k χ}
     Submodule.smul_mem _ ((qExpansion 1 F).coeff 1) hmem
 
 /-- The new part of a good Hecke eigenvector is a good Hecke eigenvector, with the same
-eigenvalue: the old and new parts of `S_k(N, χ)` are both stable under the good `Tₚ`, and they
-meet only in `0`. -/
+eigenvalue: the old and new parts of $`S_k(N, \chi)` are both stable under the good $`T_p`, and they
+meet only in $`0`. -/
 private theorem heckeRingHomCuspCharSpace_eq_smul_of_add_eq {p : ℕ} (hp : p.Prime)
     (hpN : Nat.Coprime p N) {x o n : cuspFormCharSpace k χ}
     (ho : (o : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) ∈ cuspFormsOld N k)
@@ -218,8 +228,9 @@ private theorem heckeRingHomCuspCharSpace_eq_smul_of_add_eq {p : ℕ} (hp : p.Pr
         (Submodule.smul_mem _ _ hn))
   exact sub_eq_zero.mp (Submodule.coe_eq_zero.mp hzero)
 
-/-- **The newforms of nebentypus `χ` span the new part of `S_k(N, χ)`** (Miyake,
-Theorem 4.6.13(2)): the span of their underlying cusp forms is `S_k(Γ₁(N))ⁿᵉʷ ⊓ S_k(N, χ)`. -/
+/-- *The newforms of nebentypus {lean}`χ` span the new part of $`S_k(N, \chi)`* (Miyake, Theorem
+4.6.13(2)): the span of their underlying cusp forms is
+$`S_k(\Gamma_1(N))^{new} \sqcap S_k(N, \chi)`. -/
 theorem span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace (χ : (ZMod N)ˣ →* ℂˣ) :
     Submodule.span ℂ ((fun f : Newform N k ↦ f.toCuspForm) '' {f | f.χ = χ}) =
       cuspFormsNew N k ⊓ cuspFormCharSpace k χ := by
@@ -272,8 +283,8 @@ theorem span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace (χ : (ZMod 
     rw [Submodule.coe_smul]
     exact Submodule.smul_mem _ _ (hnspan i)
 
-/-- **The newforms span the new subspace**: the span of the underlying cusp forms of the newforms
-of level `N` and weight `k` is `S_k(Γ₁(N))ⁿᵉʷ`. -/
+/-- *The newforms span the new subspace*: the span of the underlying cusp forms of the newforms
+of level {lean}`N` and weight {lean}`k` is $`S_k(\Gamma_1(N))^{new}`. -/
 theorem span_range_toCuspForm_eq_cuspFormsNew :
     Submodule.span ℂ (Set.range fun f : Newform N k ↦ f.toCuspForm) = cuspFormsNew N k := by
   refine le_antisymm (Submodule.span_le.mpr (Set.range_subset_iff.mpr fun f ↦ f.isNew)) ?_
@@ -284,14 +295,14 @@ theorem span_range_toCuspForm_eq_cuspFormsNew :
 /-! ### The basis -/
 
 variable (N k) in
-/-- **The newforms, as a basis of the new subspace** `S_k(Γ₁(N))ⁿᵉʷ` (Miyake, Theorem 4.6.13(2);
-Diamond–Shurman, Theorem 5.8.2). It is Petersson-orthogonal:
-`Newform.peterssonInnerCosets_eq_zero_of_ne`. -/
+/-- *The newforms, as a basis of the new subspace* $`S_k(\Gamma_1(N))^{new}` (Miyake, Theorem
+4.6.13(2); Diamond–Shurman, Theorem 5.8.2). It is Petersson-orthogonal:
+{name}`Newform.peterssonInnerCosets_eq_zero_of_ne`. -/
 noncomputable def basis : Module.Basis (Newform N k) ℂ (cuspFormsNew N k) :=
   (Module.Basis.span linearIndependent_toCuspForm).map
     (LinearEquiv.ofEq _ _ span_range_toCuspForm_eq_cuspFormsNew)
 
-/-- The basis vector of `Newform.basis` at a newform is that newform. -/
+/-- The basis vector of {name}`Newform.basis` at a newform is that newform. -/
 @[simp]
 theorem coe_basis_apply (f : Newform N k) :
     (basis N k f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) = f.toCuspForm := by
@@ -301,13 +312,13 @@ theorem coe_basis_apply (f : Newform N k) :
 instance : Finite (Newform N k) :=
   Module.Finite.finite_basis (basis N k)
 
-/-- A newform of nebentypus `χ`, as an element of `S_k(N, χ)ⁿᵉʷ`. -/
+/-- A newform of nebentypus {lean}`χ`, as an element of $`S_k(N, \chi)^{new}`. -/
 private noncomputable def toCuspFormsNewCharSpace {χ : (ZMod N)ˣ →* ℂˣ}
     (f : {f : Newform N k // f.χ = χ}) :
     (cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype :=
   ⟨⟨f.val.toCuspForm, by obtain ⟨f, rfl⟩ := f; exact f.mem_charSpace⟩, f.val.isNew⟩
 
-/-- The inclusion of `S_k(N, χ)ⁿᵉʷ` into `S_k(Γ₁(N))`. -/
+/-- The inclusion of $`S_k(N, \chi)^{new}` into $`S_k(\Gamma_1(N))`. -/
 private noncomputable abbrev cuspFormsNewCharSpaceSubtype (χ : (ZMod N)ˣ →* ℂˣ) :
     (cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype →ₗ[ℂ]
       CuspForm ((Gamma1 N).map (mapGL ℝ)) k :=
@@ -336,15 +347,16 @@ private theorem top_le_span_range_toCuspFormsNewCharSpace (χ : (ZMod N)ˣ →* 
   exact ⟨F.property, F.val.property⟩
 
 variable (N k) in
-/-- **The newforms of nebentypus `χ`, as a basis of `S_k(N, χ)ⁿᵉʷ`** (Miyake, Theorem 4.6.13(2)).
-The basis vector at a newform is that newform: `Newform.coe_coe_basisCharSpace_apply`. -/
+/-- *The newforms of nebentypus {lean}`χ`, as a basis of $`S_k(N, \chi)^{new}`* (Miyake, Theorem
+4.6.13(2)). The basis vector at a newform is that newform:
+{forward}`Newform.coe_coe_basisCharSpace_apply`. -/
 noncomputable def basisCharSpace (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.Basis {f : Newform N k // f.χ = χ} ℂ
       ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype) :=
   Module.Basis.mk (linearIndependent_toCuspFormsNewCharSpace χ)
     (top_le_span_range_toCuspFormsNewCharSpace χ)
 
-/-- The basis vector of `Newform.basisCharSpace` at a newform is that newform. -/
+/-- The basis vector of {name}`Newform.basisCharSpace` at a newform is that newform. -/
 @[simp]
 theorem coe_coe_basisCharSpace_apply (χ : (ZMod N)ˣ →* ℂˣ) (f : {f : Newform N k // f.χ = χ}) :
     ((basisCharSpace N k χ f : cuspFormCharSpace k χ) : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) =
@@ -352,12 +364,13 @@ theorem coe_coe_basisCharSpace_apply (χ : (ZMod N)ˣ →* ℂˣ) (f : {f : Newf
   simp [basisCharSpace, toCuspFormsNewCharSpace]
 
 variable (N k) in
-/-- **The dimension of `S_k(Γ₁(N))ⁿᵉʷ` is the number of newforms of level `N` and weight `k`.** -/
+/-- *The dimension of $`S_k(\Gamma_1(N))^{new}` is the number of newforms of level {lean}`N` and
+weight {lean}`k`.* -/
 theorem finrank_cuspFormsNew :
     Module.finrank ℂ (cuspFormsNew N k) = Nat.card (Newform N k) :=
   Module.finrank_eq_nat_card_basis (basis N k)
 
-/-- **The dimension of `S_k(N, χ)ⁿᵉʷ` is the number of newforms of nebentypus `χ`.** -/
+/-- *The dimension of $`S_k(N, \chi)^{new}` is the number of newforms of nebentypus {lean}`χ`.* -/
 theorem finrank_cuspFormsNew_comap_cuspFormCharSpace (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.finrank ℂ ((cuspFormsNew N k).comap (cuspFormCharSpace k χ).subtype) =
       Nat.card {f : Newform N k // f.χ = χ} :=

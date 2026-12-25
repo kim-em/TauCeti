@@ -6,52 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.Newforms.Satake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bad primes of a newform
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ`, with `χ` extended by zero to
-the integers not coprime to `N`. The Euler factor of `L(s, f)` at a prime `p` is the polynomial
-`1 - a_p T + χ(p) p^{k-1} T²` in `T = p^{-s}`, and the Hecke recurrence at `p` reads
-`a_{p²} = a_p² - χ(p) p^{k-1}`. So the Euler factor is `1 - a_p T + (a_p² - a_{p²}) T²`, a
-polynomial determined by the Fourier coefficients of `f` alone.
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi`, with $`\chi` extended by
+zero to the integers not coprime to $`N`. The Euler factor of $`L(s, f)` at a prime $`p` is the
+polynomial $`1 - a_p T + \chi(p) p^{k-1} T^2` in $`T = p^{-s}`, and the Hecke recurrence at $`p`
+reads $`a_{p^2} = a_p^2 - \chi(p) p^{k-1}`. So the Euler factor is
+$`1 - a_p T + (a_p^2 - a_{p^2}) T^2`, a polynomial determined by the Fourier coefficients of $`f`
+alone.
 
-The **bad primes** of `f` are the primes at which this Euler factor has degree less than two,
-that is, the primes `p` with `a_{p²} = a_p²`. Defined this way, the notion depends only on the
-`q`-expansion of `f`, and not on the level at which `f` is presented. The main theorem is that
-the bad primes are exactly the prime factors of the level. At a prime `p ∣ N` this rests on the
-Atkin–Lehner–Li theorem that a newform is a `U_p`-eigenvector with eigenvalue `a_p`
-(`HeckeRing.GL2.Newform.heckeUCuspNat_eq_qExpansion_coeff_smul`), which makes the coefficients
-along the powers of `p` geometric. At a prime `p ∤ N` the term `χ(p) p^{k-1}` is nonzero.
+The *bad primes* of $`f` are the primes at which this Euler factor has degree less than two,
+that is, the primes $`p` with $`a_{p^2} = a_p^2`. Defined this way, the notion depends only on the
+$`q`-expansion of $`f`, and not on the level at which $`f` is presented. The main theorem is that
+the bad primes are exactly the prime factors of the level. At a prime $`p \mid N` this rests on the
+Atkin–Lehner–Li theorem that a newform is a $`U_p`-eigenvector with eigenvalue $`a_p`
+({name}`HeckeRing.GL2.Newform.heckeUCuspNat_eq_qExpansion_coeff_smul`), which makes the coefficients
+along the powers of $`p` geometric. At a prime $`p \nmid N` the term $`\chi(p) p^{k-1}` is nonzero.
 The LMFDB lists the bad primes of a newform as the prime divisors of its level (knowl
-`cmf.bad_prime`), and `HeckeRing.GL2.Newform.badPrimes_eq_primeFactors` identifies the two.
+[cmf.bad\_prime](https://www.lmfdb.org/knowledge/show/cmf.bad_prime)), and
+{forward}`HeckeRing.GL2.Newform.badPrimes_eq_primeFactors` identifies the two.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.badPrimes`: the primes `p` with `a_{p²}(f) = a_p(f)²`.
+* {forward}`HeckeRing.GL2.Newform.badPrimes`: the primes $`p` with $`a_{p^2}(f) = a_p(f)^2`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq`: `a_{p²} = a_p² - χ(p) p^{k-1}` at every
-  prime `p`.
-* `HeckeRing.GL2.Newform.badPrimes_eq_primeFactors`: the bad primes of a newform of level `N`
-  are the prime factors of `N`.
-* `HeckeRing.GL2.Newform.mem_badPrimes_iff_zero_mem_satakeParameters`: a prime is bad exactly
-  when one of the Satake parameters there vanishes, so that the Euler factor has degree at most
-  one.
-* `HeckeRing.GL2.Newform.mem_badPrimes_iff_forall_qExpansion_coeff_prime_pow`: a prime `p` is
-  bad exactly when `a_{p^r} = a_p^r` for every `r`.
-* `HeckeRing.GL2.Newform.primeFactors_eq_of_forall_qExpansion_coeff_eq`: two newforms whose
+* {forward}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq`: $`a_{p^2} = a_p^2 - \chi(p) p^{k-1}`
+  at every prime $`p`.
+* {forward}`HeckeRing.GL2.Newform.badPrimes_eq_primeFactors`: the bad primes of a newform of level
+  $`N` are the prime factors of $`N`.
+* {forward}`HeckeRing.GL2.Newform.mem_badPrimes_iff_zero_mem_satakeParameters`: a prime is bad
+  exactly when one of the Satake parameters there vanishes, so that the Euler factor has degree at
+  most one.
+* {forward}`HeckeRing.GL2.Newform.mem_badPrimes_iff_forall_qExpansion_coeff_prime_pow`: a prime $`p`
+  is bad exactly when $`a_{p^r} = a_p^r` for every $`r`.
+* {forward}`HeckeRing.GL2.Newform.primeFactors_eq_of_forall_qExpansion_coeff_eq`: two newforms whose
   coefficients agree at every prime and every prime square have levels with the same prime
   factors.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.8.5 and Theorem 5.8.2.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.13.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, knowl `cmf.bad_prime`,
-  <https://www.lmfdb.org/knowledge/show/cmf.bad_prime>.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.13.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, knowl
+  {url}`https://www.lmfdb.org/knowledge/show/cmf.bad_prime`.
 -/
 
 public section
@@ -62,9 +67,9 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The Hecke recurrence at a prime square**: `a_{p²} = a_p² - χ(p) p^{k-1}` at every prime
-`p`, where the nebentypus `χ` is extended by zero, so that `a_{p²} = a_p²` at a prime dividing
-the level. -/
+/-- *The Hecke recurrence at a prime square*: $`a_{p^2} = a_p^2 - \chi(p) p^{k-1}` at every prime
+{lean}`p`, where the nebentypus $`\chi` is extended by zero, so that $`a_{p^2} = a_p^2` at a prime
+dividing the level. -/
 theorem qExpansion_coeff_prime_sq (f : Newform N k) {p : ℕ} (hp : p.Prime) :
     (qExpansion 1 f.toCuspForm).coeff (p ^ 2) =
       (qExpansion 1 f.toCuspForm).coeff p ^ 2 - f.dirichletLift p * (p : ℂ) ^ (k - 1) := by
@@ -73,20 +78,21 @@ theorem qExpansion_coeff_prime_sq (f : Newform N k) {p : ℕ} (hp : p.Prime) :
   simpa only [toEigenform_toCuspForm, toEigenform_χ, ← dirichletLift_def, zero_add, pow_one,
     pow_zero, qExpansion_coeff_one, mul_one, ← sq] using h
 
-/-- The **bad primes** of a newform `f`: the primes `p` with `a_{p²}(f) = a_p(f)²`. These are the
-primes at which the Euler factor `1 - a_p T + (a_p² - a_{p²}) T²` of `L(s, f)` has degree less
-than two; they are the prime factors of the level (`badPrimes_eq_primeFactors`). -/
+/-- The *bad primes* of a newform {lean}`f`: the primes $`p` with $`a_{p^2}(f) = a_p(f)^2`. These
+are the primes at which the Euler factor $`1 - a_p T + (a_p^2 - a_{p^2}) T^2` of $`L(s, f)` has
+degree less than two; they are the prime factors of the level
+({forward}`badPrimes_eq_primeFactors`). -/
 def badPrimes (f : Newform N k) : Set ℕ :=
   {p | p.Prime ∧
     (qExpansion 1 f.toCuspForm).coeff (p ^ 2) = (qExpansion 1 f.toCuspForm).coeff p ^ 2}
 
-/-- The defining condition of a bad prime: `p` is prime and `a_{p²} = a_p²`. -/
+/-- The defining condition of a bad prime: {lean}`p` is prime and $`a_{p^2} = a_p^2`. -/
 theorem mem_badPrimes_iff (f : Newform N k) {p : ℕ} :
     p ∈ f.badPrimes ↔ p.Prime ∧
       (qExpansion 1 f.toCuspForm).coeff (p ^ 2) = (qExpansion 1 f.toCuspForm).coeff p ^ 2 :=
   Iff.rfl
 
-/-- **A prime is bad exactly when it divides the level.** -/
+/-- *A prime is bad exactly when it divides the level.* -/
 theorem mem_badPrimes_iff_dvd (f : Newform N k) {p : ℕ} :
     p ∈ f.badPrimes ↔ p.Prime ∧ p ∣ N := by
   refine and_congr_right fun hp ↦ ?_
@@ -94,7 +100,7 @@ theorem mem_badPrimes_iff_dvd (f : Newform N k) {p : ℕ} :
   rw [f.qExpansion_coeff_prime_sq hp, sub_eq_self, mul_eq_zero, or_iff_left hpow,
     MulChar.apply_eq_zero_iff, ZMod.isUnit_iff_coprime, hp.coprime_iff_not_dvd, not_not]
 
-/-- **The bad primes of a newform of level `N` are the prime factors of `N`.** -/
+/-- *The bad primes of a newform of level {lean}`N` are the prime factors of {lean}`N`.* -/
 @[simp]
 theorem badPrimes_eq_primeFactors (f : Newform N k) : f.badPrimes = N.primeFactors := by
   ext p
@@ -105,8 +111,8 @@ theorem finite_badPrimes (f : Newform N k) : f.badPrimes.Finite := by
   rw [badPrimes_eq_primeFactors]
   exact N.primeFactors.finite_toSet
 
-/-- **A prime is bad exactly when a Satake parameter there vanishes**, that is, when the Euler
-factor `(1 - α_p T)(1 - β_p T)` of `L(s, f)` at `p` has degree at most one. -/
+/-- *A prime is bad exactly when a Satake parameter there vanishes*, that is, when the Euler
+factor $`(1 - \alpha_p T)(1 - \beta_p T)` of $`L(s, f)` at {lean}`p` has degree at most one. -/
 theorem mem_badPrimes_iff_zero_mem_satakeParameters (f : Newform N k) {p : ℕ} :
     p ∈ f.badPrimes ↔ p.Prime ∧ 0 ∈ f.satakeParameters p := by
   rw [mem_badPrimes_iff_dvd]
@@ -116,8 +122,8 @@ theorem mem_badPrimes_iff_zero_mem_satakeParameters (f : Newform N k) {p : ℕ} 
   · by_contra hpN
     exact f.zero_notMem_satakeParameters hp.ne_zero (hp.coprime_iff_not_dvd.mpr hpN) h0
 
-/-- **At a bad prime the coefficients along the powers of `p` are geometric**: `a_{p^r} = a_p^r`
-for every `r`. -/
+/-- *At a bad prime the coefficients along the powers of {lean}`p` are geometric*:
+$`a_{p^r} = a_p^r` for every {lean}`r`. -/
 theorem qExpansion_coeff_prime_pow_of_mem_badPrimes (f : Newform N k) {p : ℕ}
     (hp : p ∈ f.badPrimes) (r : ℕ) :
     (qExpansion 1 f.toCuspForm).coeff (p ^ r) = (qExpansion 1 f.toCuspForm).coeff p ^ r := by
@@ -134,7 +140,7 @@ theorem qExpansion_coeff_prime_pow_of_mem_badPrimes (f : Newform N k) {p : ℕ}
       sub_zero] at h
     rw [h, ih, pow_succ' _ (r + 1)]
 
-/-- **A prime `p` is bad exactly when `a_{p^r} = a_p^r` for every `r`.** -/
+/-- *A prime {lean}`p` is bad exactly when $`a_{p^r} = a_p^r` for every $`r`.* -/
 theorem mem_badPrimes_iff_forall_qExpansion_coeff_prime_pow (f : Newform N k) {p : ℕ} :
     p ∈ f.badPrimes ↔ p.Prime ∧
       ∀ r : ℕ, (qExpansion 1 f.toCuspForm).coeff (p ^ r) =
@@ -142,9 +148,9 @@ theorem mem_badPrimes_iff_forall_qExpansion_coeff_prime_pow (f : Newform N k) {p
   ⟨fun hp ↦ ⟨hp.1, f.qExpansion_coeff_prime_pow_of_mem_badPrimes hp⟩,
     fun hp ↦ ⟨hp.1, hp.2 2⟩⟩
 
-/-- **The prime factors of the level are determined by the coefficients at primes and prime
-squares**: two newforms, of any levels and weights, whose Fourier coefficients agree at every
-prime `p` and at every `p²` have levels with the same prime factors. -/
+/-- *The prime factors of the level are determined by the coefficients at primes and prime
+squares*: two newforms, of any levels and weights, whose Fourier coefficients agree at every
+prime $`p` and at every $`p^2` have levels with the same prime factors. -/
 theorem primeFactors_eq_of_forall_qExpansion_coeff_eq {M : ℕ} [NeZero M] {k' : ℤ}
     (f : Newform N k) (g : Newform M k')
     (h : ∀ p : ℕ, p.Prime →

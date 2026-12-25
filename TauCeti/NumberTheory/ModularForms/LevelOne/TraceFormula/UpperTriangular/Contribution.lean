@@ -10,35 +10,40 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModu
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PeriodAction
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.UpperTriangular.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular contributions to the level-one trace formula
 
-For an upper-triangular matrix `M = (a b; 0 d)`, substitution on degree-`w` binary forms is
-triangular in the monomial basis. Its diagonal entries are `aⁱdʷ⁻ⁱ`, independently of `b`, so
-its trace is the Eichler--Selberg weight polynomial `P_{w+2}(a+d,ad)`.
+For an upper-triangular matrix $`M = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`, substitution on
+degree-$`w` binary forms is triangular in the monomial basis. Its diagonal entries are
+$`a^id^{w-i}`, independently of $`b`, so its trace is the Eichler--Selberg weight polynomial
+$`P_{w+2}(a+d,ad)`.
 
 This file also evaluates Popa--Zagier's explicit Hecke element on upper-triangular matrices
-`(a b; 0 d)` with `0 < a`, in particular on the canonical representatives
-`FixedDetMatrices.reps n`. Its coefficient is `1` in the interior of the interval
-`0 ≤ b ≤ d-a`, `1/2` at a non-scalar endpoint, `1/6` at a scalar matrix, and `0` outside the
-interval. Combining the coefficient and trace calculations gives the contribution of each such
-matrix to the ambient binary-form trace.
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` with $`0 < a`, in particular on the canonical
+representatives {forward_lean}`FixedDetMatrices.reps n`. Its coefficient is $`1` in the interior of
+the interval $`0 \le b \le d-a`, $`1/2` at a non-scalar endpoint, $`1/6` at a scalar matrix, and
+$`0` outside the interval. Combining the coefficient and trace calculations gives the contribution
+of each such matrix to the ambient binary-form trace.
 
 ## Main results
 
-* `TauCeti.trace_binaryFormRep_upperTriangular_eq_dickson_eval`: the binary-form trace of an
-  upper-triangular matrix.
-* `TauCeti.PopaZagier.upperTriangularCoeff`: the normalised coefficient of `(a b; 0 d)`.
-* `TauCeti.TraceFormulaMatrixModule.coeff_popaZagierElement_upperTriangular`: the coefficient
-  of an upper-triangular matrix with positive upper-left entry.
-* `TauCeti.TraceFormulaMatrixModule.trace_popaZagierElement_single_upperTriangular`: the
+* {forward}`TauCeti.trace_binaryFormRep_upperTriangular_eq_dickson_eval`: the binary-form trace of
+  an upper-triangular matrix.
+* {forward}`TauCeti.PopaZagier.upperTriangularCoeff`: the normalised coefficient of
+  $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.coeff_popaZagierElement_upperTriangular`: the
+  coefficient of an upper-triangular matrix with positive upper-left entry.
+* {forward}`TauCeti.TraceFormulaMatrixModule.trace_popaZagierElement_single_upperTriangular`: the
   contribution of one upper-triangular matrix with positive upper-left entry.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler--Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105--122, arXiv:1711.00327, §4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler--Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105--122, arXiv:1711.00327, §4.
 -/
 
 public section
@@ -47,7 +52,7 @@ open Matrix MvPolynomial MulOpposite MonoidAlgebra
 
 namespace TauCeti
 
-/-- The trace of an upper-triangular determinant matrix on degree-`w` binary forms is the
+/-- The trace of an upper-triangular determinant matrix on degree-{lean}`w` binary forms is the
 Eichler--Selberg weight polynomial evaluated at its trace and determinant. In particular, the
 trace is independent of the upper-right entry. -/
 @[simp]
@@ -66,16 +71,17 @@ theorem trace_binaryFormRep_upperTriangular_eq_dickson_eval {R : Type*} [CommRin
 
 namespace PopaZagier
 
-/-- The coefficient of the upper-triangular matrix `(a b; 0 d)` with `0 < a` in
-Popa--Zagier's explicit Hecke element: `1` in the interior of the interval `0 ≤ b ≤ d - a`,
-`1/6` at a scalar matrix, `1/2` at a non-scalar endpoint, and `0` outside the interval. -/
+/-- The coefficient of the upper-triangular matrix $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`
+with $`0 < a` in Popa--Zagier's explicit Hecke element: $`1` in the interior of the interval
+$`0 \le b \le d - a`, $`1/6` at a scalar matrix, $`1/2` at a non-scalar endpoint, and $`0` outside
+the interval. -/
 def upperTriangularCoeff (a b d : ℤ) : ℚ :=
   if 0 < b ∧ b < d - a then 1
   else if a = d ∧ b = 0 then 1 / 6
   else if 0 ≤ b ∧ b ≤ d - a then 1 / 2
   else 0
 
-/-- The defining equation for `upperTriangularCoeff`. -/
+/-- The defining equation for {name}`upperTriangularCoeff`. -/
 theorem upperTriangularCoeff_def (a b d : ℤ) :
     upperTriangularCoeff a b d =
       if 0 < b ∧ b < d - a then 1
@@ -88,9 +94,9 @@ end PopaZagier
 namespace TraceFormulaMatrixModule
 
 /-- The coefficient of an upper-triangular matrix with positive upper-left entry in
-Popa--Zagier's explicit Hecke element. Interior matrices have coefficient `1`, non-scalar
-endpoints have coefficient `1/2`, a scalar matrix has coefficient `1/6`, and all other matrices
-have coefficient `0`. -/
+Popa--Zagier's explicit Hecke element. Interior matrices have coefficient $`1`, non-scalar
+endpoints have coefficient $`1/2`, a scalar matrix has coefficient $`1/6`, and all other matrices
+have coefficient $`0`. -/
 theorem coeff_popaZagierElement_upperTriangular {n : ℤ} (A : TraceFormulaMatrix n)
     (hc : A.val 1 0 = 0) (ha : 0 < A.val 0 0) :
     (popaZagierElement ℚ n).coeff (mk A) =

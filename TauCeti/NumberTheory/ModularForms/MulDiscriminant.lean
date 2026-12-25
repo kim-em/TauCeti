@@ -8,30 +8,38 @@ module
 public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Mathlib.NumberTheory.ModularForms.NormTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by the discriminant at general level
 
-For a subgroup `Γ ≤ SL₂(ℤ)` (inside `GL₂(ℝ)`), multiplication by the discriminant `Δ` is an
-injective linear map `M_k(Γ) → M_{k+12}(Γ)` (`ModularForm.mulDiscriminant`). Since `Δ`
-vanishes nowhere on `ℍ` and is invariant under `SL₂(ℤ)`, its image consists exactly of the forms
-that are `O(Δ)` at every cusp, that is, `O(q)` after every translate by `SL₂(ℤ)`
-(`ModularForm.mem_range_mulDiscriminant_iff`).
+For a subgroup $`\Gamma \le \operatorname{SL}_2(\mathbb{Z})` (inside
+$`\operatorname{GL}_2(\mathbb{R})`), multiplication by the discriminant $`\Delta` is an injective
+linear map $`M_k(\Gamma) \to M_{k+12}(\Gamma)` ({forward}`ModularForm.mulDiscriminant`). Since
+$`\Delta` vanishes nowhere on $`\mathbb{H}` and is invariant under
+$`\operatorname{SL}_2(\mathbb{Z})`, its image consists exactly of the forms that are $`O(\Delta)` at
+every cusp, that is, $`O(q)` after every translate by $`\operatorname{SL}_2(\mathbb{Z})`
+({forward}`ModularForm.mem_range_mulDiscriminant_iff`).
 
-This generalises Mathlib's level-one isomorphism `CuspForm.discriminantEquiv` (Chris Birkbeck)
-to arbitrary level, and the construction of the quotient `g / Δ` follows it. Dividing by `Δ`
-lowers the weight by `12` while keeping a modular form, which is how statements about forms of
-low weight, such as weight one, are reduced to higher weight.
+This generalises Mathlib's level-one isomorphism
+{name (scope := "Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula")}`CuspForm.discriminantEquiv`
+(Chris Birkbeck) to arbitrary level, and the construction of the quotient $`g / \Delta` follows it.
+Dividing by $`\Delta` lowers the weight by $`12` while keeping a modular form, which is how
+statements about forms of low weight, such as weight one, are reduced to higher weight.
 
 ## Main declarations
 
-* `ModularForm.mulDiscriminant`: multiplication by `Δ`, from weight `k` to `k + 12`.
-* `ModularForm.mulDiscriminant_injective`: it is injective.
-* `ModularForm.discriminant_slash`: `Δ` is invariant under slashing by `SL₂(ℤ)` in weight `12`.
-* `ModularForm.div_discriminant_slash`: slashing `g / Δ` in weight `k` slashes `g` in weight
-  `k + 12`.
-* `ModularForm.mem_range_mulDiscriminant_iff`: its range consists of the forms that are
-  `O(Δ)` at every cusp.
+* {forward}`ModularForm.mulDiscriminant`: multiplication by $`\Delta`, from weight $`k` to
+  $`k + 12`.
+* {forward}`ModularForm.mulDiscriminant_injective`: it is injective.
+* {forward}`ModularForm.discriminant_slash`: $`\Delta` is invariant under slashing by
+  $`\operatorname{SL}_2(\mathbb{Z})` in weight $`12`.
+* {forward}`ModularForm.div_discriminant_slash`: slashing $`g / \Delta` in weight $`k` slashes $`g`
+  in weight $`k + 12`.
+* {forward}`ModularForm.mem_range_mulDiscriminant_iff`: its range consists of the forms that are
+  $`O(\Delta)` at every cusp.
 -/
 
 public section
@@ -44,8 +52,8 @@ namespace ModularForm
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] {k : ℤ}
 
-/-- Multiplication by the discriminant `Δ`, as a linear map from forms of weight `k` on
-`Γ ≤ SL₂(ℤ)` to forms of weight `k + 12`. -/
+/-- Multiplication by the discriminant $`\Delta`, as a linear map from forms of weight {lean}`k` on
+$`\Gamma \le \operatorname{SL}_2(\mathbb{Z})` to forms of weight $`k + 12`. -/
 noncomputable def mulDiscriminant (hΓ : Γ ≤ 𝒮ℒ) :
     ModularForm Γ k →ₗ[ℂ] ModularForm Γ (k + 12) where
   toFun f := f.mul (ModularForm.restrict hΓ (CuspForm.toModularFormₗ CuspForm.discriminant))
@@ -56,32 +64,36 @@ noncomputable def mulDiscriminant (hΓ : Γ ≤ 𝒮ℒ) :
     ext τ
     simp [mul_assoc]
 
-/-- The product of `f` with the discriminant, as a function. -/
+/-- The product of {lean}`f` with the discriminant, as a function. -/
 @[simp]
 theorem coe_mulDiscriminant (hΓ : Γ ≤ 𝒮ℒ) (f : ModularForm Γ k) :
     ⇑(mulDiscriminant hΓ f) = ⇑f * discriminant :=
   (rfl)
 
-/-- Multiplication by the discriminant is injective, since `Δ` vanishes nowhere on `ℍ`. -/
+/-- Multiplication by the discriminant is injective, since $`\Delta` vanishes nowhere on
+$`\mathbb{H}`. -/
 theorem mulDiscriminant_injective (hΓ : Γ ≤ 𝒮ℒ) :
     Function.Injective (mulDiscriminant (k := k) hΓ) := fun f g h ↦ by
   ext τ
   simpa [discriminant_ne_zero τ] using congr($h τ)
 
-/-- The discriminant is invariant under slashing by `SL₂(ℤ)` in weight `12`. -/
+/-- The discriminant is invariant under slashing by $`\operatorname{SL}_2(\mathbb{Z})` in weight
+$`12`. -/
 theorem discriminant_slash (γ : SL(2, ℤ)) : discriminant ∣[(12 : ℤ)] γ = discriminant :=
   CuspForm.discriminant.slash_action_eq' _ ⟨γ, rfl⟩
 
-/-- Slashing `g / Δ` in weight `k` by `γ ∈ SL₂(ℤ)` slashes `g` in weight `k + 12`. -/
+/-- Slashing $`g / \Delta` in weight {lean}`k` by $`\gamma \in \operatorname{SL}_2(\mathbb{Z})`
+slashes {lean}`g` in weight $`k + 12`. -/
 theorem div_discriminant_slash (g : ℍ → ℂ) (γ : SL(2, ℤ)) :
     (g / discriminant) ∣[k] γ = (g ∣[k + 12] γ) / discriminant := by
   simpa [discriminant_slash] using div_slash_SL2 (k + 12) 12 γ g discriminant
 
 variable [Γ.IsArithmetic]
 
-/-- **The range of multiplication by the discriminant.** A form of weight `k + 12` on
-`Γ ≤ SL₂(ℤ)` is `Δ` times a form of weight `k` exactly when it is `O(Δ)` at every cusp, that is,
-when each of its translates by `SL₂(ℤ)` is `O(Δ)` at `i∞`. -/
+/-- *The range of multiplication by the discriminant.* A form of weight $`k + 12` on
+$`\Gamma \le \operatorname{SL}_2(\mathbb{Z})` is $`\Delta` times a form of weight {lean}`k` exactly
+when it is $`O(\Delta)` at every cusp, that is, when each of its translates by
+$`\operatorname{SL}_2(\mathbb{Z})` is $`O(\Delta)` at $`i\infty`. -/
 theorem mem_range_mulDiscriminant_iff (hΓ : Γ ≤ 𝒮ℒ) {g : ModularForm Γ (k + 12)} :
     g ∈ LinearMap.range (mulDiscriminant hΓ) ↔
       ∀ γ : SL(2, ℤ), (⇑g ∣[k + 12] γ) =O[atImInfty] discriminant := by

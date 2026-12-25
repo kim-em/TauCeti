@@ -16,66 +16,77 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martin's arithmetic expression for the weight-two newspace dimension
 
-G. Martin gave an explicit formula for the dimension `g⁺(N)` of the space of weight-two newforms
-on `Γ₀(N)` with trivial character. It is built from five multiplicative functions of `N`, each
-determined by an explicit value at every prime power `p ^ e`:
+G. Martin gave an explicit formula for the dimension $`g^+(N)` of the space of weight-two newforms
+on $`\Gamma_0(N)` with trivial character. It is built from five multiplicative functions of $`N`,
+each determined by an explicit value at every prime power $`p^e`:
 
-* `s(p ^ e)`: `1 - 1/p` for `e = 1`, `1 - 1/p - 1/p²` for `e = 2`, and `(1 - 1/p)(1 - 1/p²)` for
-  `e ≥ 3`;
-* `v∞(p ^ e)`: `0` for odd `e`, `p - 2` for `e = 2`, and `p ^ (e/2 - 2) (p - 1)²` for even `e ≥ 4`;
-* `v₂(p ^ e)`: for `e = 1, 2, 3` the values `-1, -1, 1` at `p = 2`, `0, -1, 0` at `p ≡ 1 mod 4`
-  and `-2, 1, 0` at `p ≡ 3 mod 4`, and `0` for `e ≥ 4`;
-* `v₃(p ^ e)`: for `e = 1, 2, 3` the values `-1, -1, 1` at `p = 3`, `0, -1, 0` at `p ≡ 1 mod 3`
-  and `-2, 1, 0` at `p ≡ 2 mod 3`, and `0` for `e ≥ 4`;
-* the Möbius factor: `-1` for `e = 1` and `0` for `e ≥ 2`.
+* $`s(p^e)`: $`1 - 1/p` for $`e = 1`, $`1 - 1/p - 1/p^2` for $`e = 2`, and $`(1 - 1/p)(1 - 1/p^2)`
+  for $`e \ge 3`;
+* $`v_\infty(p^e)`: $`0` for odd $`e`, $`p - 2` for $`e = 2`, and $`p^{e/2 - 2} (p - 1)^2` for even
+  $`e \ge 4`;
+* $`v_2(p^e)`: for $`e = 1, 2, 3` the values $`-1, -1, 1` at $`p = 2`, $`0, -1, 0` at
+  $`p \equiv 1 \pmod 4` and $`-2, 1, 0` at $`p \equiv 3 \pmod 4`, and $`0` for $`e \ge 4`;
+* $`v_3(p^e)`: for $`e = 1, 2, 3` the values $`-1, -1, 1` at $`p = 3`, $`0, -1, 0` at
+  $`p \equiv 1 \pmod 3` and $`-2, 1, 0` at $`p \equiv 2 \pmod 3`, and $`0` for $`e \ge 4`;
+* the Möbius factor: $`-1` for $`e = 1` and $`0` for $`e \ge 2`.
 
-With `(S, I, A, B, M)` the products of these local factors over the prime factorization of
-`N > 0`, Martin's Theorem 1 at weight two reads
+With $`(S, I, A, B, M)` the products of these local factors over the prime factorization of
+$`N > 0`, Martin's Theorem 1 at weight two reads
 
-```text
+```
 g⁺(N) = N S / 12 - I / 2 - A / 4 - B / 3 + M.
 ```
 
-This file defines the local table `TauCeti.martinLocalTerms p e : Fin 5 → ℚ`, its coordinatewise
-product `TauCeti.martinTerms N` over the factorization of `N`, and the right-hand side
-`TauCeti.martinValue N`. It is purely arithmetic: no space of modular forms enters, and the
-identification of `martinValue N` with the actual newspace dimension is a separate comparison
-theorem. The Möbius coordinate of `martinTerms N` is the Möbius function `μ N`.
+This file defines the local table {forward_lean}`(TauCeti.martinLocalTerms p e : Fin 5 → ℚ)`, its
+coordinatewise product {forward_lean}`TauCeti.martinTerms N` over the factorization of $`N`, and the
+right-hand side {forward_lean}`TauCeti.martinValue N`. It is purely arithmetic: no space of modular
+forms enters, and the identification of {forward_lean (ns := TauCeti)}`martinValue N` with the
+actual newspace dimension is a separate comparison theorem. The Möbius coordinate of
+{forward_lean (ns := TauCeti)}`martinTerms N` is the Möbius function $`\mu N`.
 
-The file also proves Martin's bound for the expression: `12 · martinValue N ≤ N + 1` for every
-`N`, with equality exactly when `N = 35` or `N` is a prime congruent to `11` modulo `12`. Combined
-with that comparison theorem, this bounds `g⁺(N)` by the level alone.
+The file also proves Martin's bound for the expression:
+$`12 \cdot \operatorname{martinValue}(N) \le N + 1` for every $`N`, with equality exactly when
+$`N = 35` or $`N` is a prime congruent to $`11` modulo $`12`. Combined with that comparison theorem,
+this bounds $`g^+(N)` by the level alone.
 
 ## Main definitions
 
-* `TauCeti.martinLocalTerms p e`: the five local factors `(s, v∞, v₂, v₃, μ)` at `p ^ e`; it is
-  `1` at `e = 0` and `0` for a nonprime `p` and `e > 0`.
-* `TauCeti.martinTerms N`: the coordinatewise product of the local factors over the
-  factorization of `N`.
-* `TauCeti.martinValue N`: `N S / 12 - I / 2 - A / 4 - B / 3 + M` for `N > 0`, and `0` at `N = 0`
-  as a total-function convention.
+* {forward_lean}`TauCeti.martinLocalTerms p e`: the five local factors
+  $`(s, v_\infty, v_2, v_3, \mu)` at $`p^e`; it is $`1` at $`e = 0` and $`0` for a nonprime $`p` and
+  $`e > 0`.
+* {forward_lean}`TauCeti.martinTerms N`: the coordinatewise product of the local factors over the
+  factorization of $`N`.
+* {forward_lean}`TauCeti.martinValue N`: $`N S / 12 - I / 2 - A / 4 - B / 3 + M` for $`N > 0`, and
+  $`0` at $`N = 0` as a total-function convention.
 
 ## Main results
 
-* `TauCeti.martinLocalTerms_of_prime`: the prime-power table.
-* `TauCeti.martinTerms_mul`, `TauCeti.martinTerms_prime_pow`: `martinTerms` is multiplicative on
-  coprime arguments and equals the local table at a prime power.
-* `TauCeti.martinTerms_apply_four`: the Möbius coordinate is `μ N`.
-* `TauCeti.martinValue_prime`, `TauCeti.twelve_mul_martinValue_prime_of_mod_twelve_eq_eleven`: the
-  expression at a prime level, and its value `(p + 1) / 12` at primes `p ≡ 11 mod 12`.
-* `TauCeti.martinValue_eleven`, `TauCeti.martinValue_thirty`, `TauCeti.martinValue_thirtyFive`:
-  the values `1`, `1` and `3` at levels `11`, `30` and `35`.
-* `TauCeti.twelve_mul_martinValue_le`, `TauCeti.twelve_mul_martinValue_eq_add_one_iff`: Martin's
-  bound `12 · martinValue N ≤ N + 1` and its equality case.
+* {forward}`TauCeti.martinLocalTerms_of_prime`: the prime-power table.
+* {forward}`TauCeti.martinTerms_mul`, {forward}`TauCeti.martinTerms_prime_pow`:
+  {forward (full := TauCeti.martinTerms)}`martinTerms` is multiplicative on coprime arguments and
+  equals the local table at a prime power.
+* {forward}`TauCeti.martinTerms_apply_four`: the Möbius coordinate is $`\mu N`.
+* {forward}`TauCeti.martinValue_prime`,
+  {forward}`TauCeti.twelve_mul_martinValue_prime_of_mod_twelve_eq_eleven`: the expression at a prime
+  level, and its value $`(p + 1) / 12` at primes $`p \equiv 11 \pmod{12}`.
+* {forward}`TauCeti.martinValue_eleven`, {forward}`TauCeti.martinValue_thirty`,
+  {forward}`TauCeti.martinValue_thirtyFive`: the values $`1`, $`1` and $`3` at levels $`11`, $`30`
+  and $`35`.
+* {forward}`TauCeti.twelve_mul_martinValue_le`,
+  {forward}`TauCeti.twelve_mul_martinValue_eq_add_one_iff`: Martin's bound
+  $`12 \cdot \operatorname{martinValue}(N) \le N + 1` and its equality case.
 
 ## References
 
-* G. Martin, *Dimensions of the spaces of cuspforms and newforms on `Γ₀(N)` and `Γ₁(N)`*,
-  J. Number Theory 112 (2005), 298–331, Definitions 1A–1D, Theorem 1 and Theorem 2.
+* G. Martin, _Dimensions of the spaces of cuspforms and newforms on $`\Gamma_0(N)` and
+  $`\Gamma_1(N)`_, J. Number Theory 112 (2005), 298–331, Definitions 1A–1D, Theorem 1 and Theorem 2.
 -/
 
 public section
@@ -88,9 +99,9 @@ namespace TauCeti
 
 /-! ### The local table -/
 
-/-- Martin's five local factors `(s, v∞, v₂, v₃, μ)` at the prime power `p ^ e`, as a vector in
-`ℚ⁵` (Martin, Definitions 1A–1D and the Möbius term of Theorem 1). At exponent `0` it is the
-all-ones vector, and for a nonprime `p` and `e > 0` it is the zero vector. -/
+/-- Martin's five local factors $`(s, v_\infty, v_2, v_3, \mu)` at the prime power $`p^e`, as a
+vector in $`\mathbb{Q}^5` (Martin, Definitions 1A–1D and the Möbius term of Theorem 1). At exponent
+$`0` it is the all-ones vector, and for a nonprime {lean}`p` and $`e > 0` it is the zero vector. -/
 def martinLocalTerms (p e : ℕ) : Fin 5 → ℚ :=
   if e = 0 then 1 else if ¬ p.Prime then 0 else
     ![if e = 1 then 1 - 1 / (p : ℚ) else if e = 2 then 1 - 1 / (p : ℚ) - 1 / (p : ℚ) ^ 2 else
@@ -105,8 +116,8 @@ def martinLocalTerms (p e : ℕ) : Fin 5 → ℚ :=
         else (if e = 1 then -2 else if e = 2 then 1 else 0),
       if e = 1 then -1 else 0]
 
-/-- At exponent zero the local table is the all-ones vector, for every `p` including nonprime
-ones such as `p = 0`. -/
+/-- At exponent zero the local table is the all-ones vector, for every {lean}`p` including nonprime
+ones such as $`p = 0`. -/
 @[simp]
 theorem martinLocalTerms_zero_right (p : ℕ) : martinLocalTerms p 0 = 1 := by
   simp [martinLocalTerms]
@@ -131,7 +142,8 @@ theorem martinLocalTerms_of_prime {p e : ℕ} (hp : p.Prime) (he : e ≠ 0) :
         if e = 1 then -1 else 0] := by
   simp [martinLocalTerms, hp, he]
 
-/-- At a prime `p`, the Möbius coordinate of the local table is the Möbius function of `p ^ e`. -/
+/-- At a prime {lean}`p`, the Möbius coordinate of the local table is the Möbius function of $`p^e`.
+-/
 theorem martinLocalTerms_apply_four {p : ℕ} (hp : p.Prime) (e : ℕ) :
     martinLocalTerms p e 4 = μ (p ^ e) := by
   rcases eq_or_ne e 0 with rfl | he
@@ -139,9 +151,10 @@ theorem martinLocalTerms_apply_four {p : ℕ} (hp : p.Prime) (e : ℕ) :
   · rw [martinLocalTerms_of_prime hp he, ArithmeticFunction.moebius_apply_prime_pow hp he]
     split_ifs <;> simp
 
-/-- At a prime `p` the local table at exponent one is `(1 - 1/p, 0, v₂(p), v₃(p), -1)`, where
-`v₂(p)` is `-1`, `0` or `-2` according as `p = 2`, `p ≡ 1 mod 4` or `p ≡ 3 mod 4`, and `v₃(p)` is
-`-1`, `0` or `-2` according as `p = 3`, `p ≡ 1 mod 3` or `p ≡ 2 mod 3`. -/
+/-- At a prime {lean}`p` the local table at exponent one is $`(1 - 1/p, 0, v_2(p), v_3(p), -1)`,
+where $`v_2(p)` is $`-1`, $`0` or $`-2` according as $`p = 2`, $`p \equiv 1 \pmod 4` or
+$`p \equiv 3 \pmod 4`, and $`v_3(p)` is $`-1`, $`0` or $`-2` according as $`p = 3`,
+$`p \equiv 1 \pmod 3` or $`p \equiv 2 \pmod 3`. -/
 theorem martinLocalTerms_prime_one {p : ℕ} (hp : p.Prime) :
     martinLocalTerms p 1 =
       ![1 - 1 / (p : ℚ), 0, if p = 2 then -1 else if p % 4 = 1 then 0 else -2,
@@ -149,19 +162,19 @@ theorem martinLocalTerms_prime_one {p : ℕ} (hp : p.Prime) :
   ext i
   fin_cases i <;> simp [martinLocalTerms_of_prime hp one_ne_zero]
 
-/-- The local table at `2 ^ 2`; the order-two correction `-1` at `p = 2` differs from the value
-`1` at a prime `p ≡ 3 mod 4`. -/
+/-- The local table at $`2^2`; the order-two correction $`-1` at $`p = 2` differs from the value
+$`1` at a prime $`p \equiv 3 \pmod 4`. -/
 theorem martinLocalTerms_two_two : martinLocalTerms 2 2 = ![1 / 4, 0, -1, 1, 0] := by
   ext i
   fin_cases i <;> norm_num [martinLocalTerms_of_prime Nat.prime_two two_ne_zero]
 
-/-- The local table at `3 ^ 2`; the order-three correction `-1` at `p = 3` differs from the value
-`1` at a prime `p ≡ 2 mod 3`. -/
+/-- The local table at $`3^2`; the order-three correction $`-1` at $`p = 3` differs from the value
+$`1` at a prime $`p \equiv 2 \pmod 3`. -/
 theorem martinLocalTerms_three_two : martinLocalTerms 3 2 = ![5 / 9, 1, 1, -1, 0] := by
   ext i
   fin_cases i <;> norm_num [martinLocalTerms_of_prime Nat.prime_three two_ne_zero]
 
-/-- The local table at `2 ^ 3`: the cusp term vanishes at odd exponent while the order-two
+/-- The local table at $`2^3`: the cusp term vanishes at odd exponent while the order-two
 correction is positive. -/
 theorem martinLocalTerms_two_three : martinLocalTerms 2 3 = ![3 / 8, 0, 1, 0, 0] := by
   ext i
@@ -169,13 +182,13 @@ theorem martinLocalTerms_two_three : martinLocalTerms 2 3 = ![3 / 8, 0, 1, 0, 0]
 
 /-! ### The product over the factorization -/
 
-/-- The coordinatewise product `(S, I, A, B, M)` of Martin's local factors over the prime
-factorization of `N`. -/
+/-- The coordinatewise product $`(S, I, A, B, M)` of Martin's local factors over the prime
+factorization of {lean}`N`. -/
 def martinTerms (N : ℕ) : Fin 5 → ℚ :=
   N.factorization.prod martinLocalTerms
 
-/-- Each coordinate of `martinTerms N` is the product of the local factors over the prime
-factors of `N`. -/
+/-- Each coordinate of {lean}`martinTerms N` is the product of the local factors over the prime
+factors of {lean}`N`. -/
 theorem martinTerms_apply (N : ℕ) (j : Fin 5) :
     martinTerms N j = ∏ p ∈ N.primeFactors, martinLocalTerms p (N.factorization p) j := by
   simp [martinTerms, Finsupp.prod, Finset.prod_apply]
@@ -188,13 +201,13 @@ theorem martinTerms_zero : martinTerms 0 = 1 := by
 theorem martinTerms_one : martinTerms 1 = 1 := by
   simp [martinTerms]
 
-/-- `martinTerms` is multiplicative on coprime arguments. -/
+/-- {name}`martinTerms` is multiplicative on coprime arguments. -/
 theorem martinTerms_mul {m n : ℕ} (h : m.Coprime n) :
     martinTerms (m * n) = martinTerms m * martinTerms n := by
   simp only [martinTerms]
   exact TauCeti.Nat.factorization_prod_mul_of_coprime _ h
 
-/-- At a prime power, `martinTerms` is the local table. -/
+/-- At a prime power, {name}`martinTerms` is the local table. -/
 theorem martinTerms_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
     martinTerms (p ^ e) = martinLocalTerms p e := by
   rw [martinTerms, hp.factorization_pow, Finsupp.prod_single_index (martinLocalTerms_zero_right p)]
@@ -202,7 +215,7 @@ theorem martinTerms_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
 theorem martinTerms_prime {p : ℕ} (hp : p.Prime) : martinTerms p = martinLocalTerms p 1 := by
   simpa using martinTerms_prime_pow hp 1
 
-/-- The Möbius coordinate of `martinTerms N` is the Möbius function, for `N ≠ 0`. -/
+/-- The Möbius coordinate of {lean}`martinTerms N` is the Möbius function, for $`N \ne 0`. -/
 theorem martinTerms_apply_four {N : ℕ} (hN : N ≠ 0) : martinTerms N 4 = μ N := by
   rw [ArithmeticFunction.isMultiplicative_moebius.multiplicative_factorization _ hN,
     martinTerms_apply, Finsupp.prod, Int.cast_prod]
@@ -211,10 +224,10 @@ theorem martinTerms_apply_four {N : ℕ} (hN : N ≠ 0) : martinTerms N 4 = μ N
 
 /-! ### Martin's expression -/
 
-/-- Martin's arithmetic expression `N S / 12 - I / 2 - A / 4 - B / 3 + M` for the dimension of
-the weight-two newspace on `Γ₀(N)` with trivial character, where `(S, I, A, B, M)` is
-`martinTerms N` (Martin, Theorem 1 at weight two). The value `0` at `N = 0` is a total-function
-convention. -/
+/-- Martin's arithmetic expression $`N S / 12 - I / 2 - A / 4 - B / 3 + M` for the dimension of the
+weight-two newspace on $`\Gamma_0(N)` with trivial character, where $`(S, I, A, B, M)` is
+{lean}`martinTerms N` (Martin, Theorem 1 at weight two). The value $`0` at $`N = 0` is a
+total-function convention. -/
 def martinValue (N : ℕ) : ℚ :=
   if N = 0 then 0 else
     N * martinTerms N 0 / 12 - martinTerms N 1 / 2 - martinTerms N 2 / 4 - martinTerms N 3 / 3 +
@@ -229,13 +242,14 @@ theorem martinValue_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
       martinTerms N 3 / 3 + martinTerms N 4 := by
   simp [martinValue, hN]
 
-/-- At level one all five products are empty, giving `1/12 - 1/2 - 1/4 - 1/3 + 1 = 0`. -/
+/-- At level one all five products are empty, giving $`1/12 - 1/2 - 1/4 - 1/3 + 1 = 0`. -/
 @[simp]
 theorem martinValue_one : martinValue 1 = 0 := by
   rw [martinValue_of_ne_zero one_ne_zero, martinTerms_one]
   norm_num
 
-/-- Martin's expression at a prime level `p`: `(p - 1) / 12 - v₂(p) / 4 - v₃(p) / 3 - 1`. -/
+/-- Martin's expression at a prime level {lean}`p`: $`(p - 1) / 12 - v_2(p) / 4 - v_3(p) / 3 - 1`.
+-/
 theorem martinValue_prime {p : ℕ} (hp : p.Prime) :
     martinValue p =
       ((p : ℚ) - 1) / 12 - martinLocalTerms p 1 2 / 4 - martinLocalTerms p 1 3 / 3 - 1 := by
@@ -247,8 +261,8 @@ theorem martinValue_prime {p : ℕ} (hp : p.Prime) :
   field_simp
   ring
 
-/-- At a prime `p ≡ 11 mod 12` Martin's expression equals `(p + 1) / 12`, the case of equality in
-Martin's bound `12 g⁺(N) ≤ N + 1`. -/
+/-- At a prime $`p \equiv 11 \pmod{12}` Martin's expression equals $`(p + 1) / 12`, the case of
+equality in Martin's bound $`12 g^+(N) \le N + 1`. -/
 theorem twelve_mul_martinValue_prime_of_mod_twelve_eq_eleven {p : ℕ} (hp : p.Prime)
     (h : p % 12 = 11) : 12 * martinValue p = p + 1 := by
   have h2 : p ≠ 2 := by omega
@@ -259,13 +273,13 @@ theorem twelve_mul_martinValue_prime_of_mod_twelve_eq_eleven {p : ℕ} (hp : p.P
   simp only [Matrix.cons_val, h2, h3, h4, h3', ↓reduceIte]
   ring
 
-/-- Martin's expression takes the value `1` at level `11`. -/
+/-- Martin's expression takes the value $`1` at level $`11`. -/
 theorem martinValue_eleven : martinValue 11 = 1 := by
   have h := twelve_mul_martinValue_prime_of_mod_twelve_eq_eleven (p := 11) (by norm_num) rfl
   push_cast at h
   linarith
 
-/-- Martin's expression takes the value `3` at level `35`, so that `12 · 3 = 35 + 1`. -/
+/-- Martin's expression takes the value $`3` at level $`35`, so that $`12 \cdot 3 = 35 + 1`. -/
 theorem martinValue_thirtyFive : martinValue 35 = 3 := by
   have h : martinTerms 35 = martinLocalTerms 5 1 * martinLocalTerms 7 1 := by
     rw [show 35 = 5 * 7 by rfl, martinTerms_mul (by norm_num),
@@ -274,7 +288,7 @@ theorem martinValue_thirtyFive : martinValue 35 = 3 := by
   norm_num [martinLocalTerms_of_prime (p := 5) (by norm_num) one_ne_zero,
     martinLocalTerms_of_prime (p := 7) (by norm_num) one_ne_zero]
 
-/-- Martin's expression takes the value `1` at level `30`, which has three distinct prime
+/-- Martin's expression takes the value $`1` at level $`30`, which has three distinct prime
 factors. -/
 theorem martinValue_thirty : martinValue 30 = 1 := by
   have h : martinTerms 30 =
@@ -289,18 +303,18 @@ theorem martinValue_thirty : martinValue 30 = 1 := by
 
 /-! ### Martin's bound
 
-Write `12 · martinValue N = N S - 6 I - 3 A - 4 B + 12 M`. Since `I ≥ 0`, the gap
-`N - 12 · martinValue N` is at least `N (1 - S) - 3 |A| - 4 |B| - 12 M`. The first three terms
-form the *slack* of `N`. If `m` and `n` are coprime, then the slack of `m n` is at least `n` times
-the slack of `m`, so a factor of nonnegative slack coprime to its cofactor makes the slack of `N`
-nonnegative. Such a factor exists unless `N` is `1`, a prime, a product of two distinct primes, or
-one of `4`, `9`, `25`; these levels are treated directly. The Möbius term `M` is `0` or `-1` except
-at squarefree levels with an even number of prime factors, where the slack is at least `12` once
-there are four of them. Equality holds only at `N = 35` and at primes `p ≡ 11 mod 12` (Martin,
-Theorem 2).
+Write $`12 \cdot \operatorname{martinValue}(N) = N(S) - 6 I - 3 A - 4 B + 12 M`. Since $`I \ge 0`,
+the gap $`N - 12 \cdot \operatorname{martinValue}(N)` is at least
+$`N (1 - S) - 3 |A| - 4 |B| - 12 M`. The first three terms form the _slack_ of $`N`. If $`m` and
+$`n` are coprime, then the slack of $`m n` is at least $`n` times the slack of $`m`, so a factor of
+nonnegative slack coprime to its cofactor makes the slack of $`N` nonnegative. Such a factor exists
+unless $`N` is $`1`, a prime, a product of two distinct primes, or one of $`4`, $`9`, $`25`; these
+levels are treated directly. The Möbius term $`M` is $`0` or $`-1` except at squarefree levels with
+an even number of prime factors, where the slack is at least $`12` once there are four of them.
+Equality holds only at $`N = 35` and at primes $`p \equiv 11 \pmod{12}` (Martin, Theorem 2).
 -/
 
-/-- The local factor `s(p ^ e)` lies in `[0, 1]`. -/
+/-- The local factor $`s(p^e)` lies in $`[0, 1]`. -/
 private theorem martinLocalTerms_zero_mem_Icc (p e : ℕ) :
     0 ≤ martinLocalTerms p e 0 ∧ martinLocalTerms p e 0 ≤ 1 := by
   rcases eq_or_ne e 0 with rfl | he
@@ -319,7 +333,7 @@ private theorem martinLocalTerms_zero_mem_Icc (p e : ℕ) :
   have hx1 : x ≤ 1 / 2 := by nlinarith
   split_ifs <;> constructor <;> nlinarith [mul_pos hx0 hx0]
 
-/-- The local cusp factor `v∞(p ^ e)` is nonnegative. -/
+/-- The local cusp factor $`v_\infty(p^e)` is nonnegative. -/
 private theorem martinLocalTerms_one_nonneg (p e : ℕ) : 0 ≤ martinLocalTerms p e 1 := by
   rcases eq_or_ne e 0 with rfl | he
   · simp
@@ -334,7 +348,7 @@ private theorem martinLocalTerms_one_nonneg (p e : ℕ) : 0 ≤ martinLocalTerms
   · linarith
   · positivity
 
-/-- The order-two and order-three local corrections have absolute value at most `2`. -/
+/-- The order-two and order-three local corrections have absolute value at most $`2`. -/
 private theorem abs_martinLocalTerms_le_two (p e : ℕ) :
     |martinLocalTerms p e 2| ≤ 2 ∧ |martinLocalTerms p e 3| ≤ 2 := by
   rcases eq_or_ne e 0 with rfl | he
@@ -346,23 +360,23 @@ private theorem abs_martinLocalTerms_le_two (p e : ℕ) :
   simp only [Matrix.cons_val]
   constructor <;> split_ifs <;> norm_num
 
-/-- `S` is nonnegative. -/
+/-- $`S` is nonnegative. -/
 private theorem martinTerms_zero_nonneg (N : ℕ) : 0 ≤ martinTerms N 0 := by
   rw [martinTerms_apply]
   exact prod_nonneg fun _ _ ↦ (martinLocalTerms_zero_mem_Icc _ _).1
 
-/-- `S` is at most `1`. -/
+/-- $`S` is at most $`1`. -/
 private theorem martinTerms_zero_le_one (N : ℕ) : martinTerms N 0 ≤ 1 := by
   rw [martinTerms_apply]
   exact prod_le_one₀ (fun _ _ ↦ (martinLocalTerms_zero_mem_Icc _ _).1)
     fun _ _ ↦ (martinLocalTerms_zero_mem_Icc _ _).2
 
-/-- `I` is nonnegative. -/
+/-- $`I` is nonnegative. -/
 private theorem martinTerms_one_nonneg (N : ℕ) : 0 ≤ martinTerms N 1 := by
   rw [martinTerms_apply]
   exact prod_nonneg fun _ _ ↦ martinLocalTerms_one_nonneg _ _
 
-/-- A coordinate whose local factors are bounded by `2` has absolute value at most `N`. -/
+/-- A coordinate whose local factors are bounded by $`2` has absolute value at most {lean}`N`. -/
 private theorem abs_martinTerms_le {N : ℕ} (hN : N ≠ 0) {j : Fin 5}
     (hj : ∀ p e, |martinLocalTerms p e j| ≤ 2) : |martinTerms N j| ≤ N := by
   rw [martinTerms_apply, abs_prod]
@@ -376,11 +390,11 @@ private theorem abs_martinTerms_le {N : ℕ} (hN : N ≠ 0) {j : Fin 5}
         exact (hj _ _).trans (h2.trans (le_self_pow₀ (by linarith) he))
     _ = N := by exact_mod_cast (Nat.prod_primeFactors_pow_factorization hN).symm
 
-/-- The quantity `N (1 - S) - 3 |A| - 4 |B|`. -/
+/-- The quantity $`N (1 - S) - 3 |A| - 4 |B|`. -/
 private def martinSlack (N : ℕ) : ℚ :=
   N * (1 - martinTerms N 0) - 3 * |martinTerms N 2| - 4 * |martinTerms N 3|
 
-/-- The gap `N - 12 · martinValue N` is at least the slack minus `12 M`. -/
+/-- The gap $`N - 12 \cdot \operatorname{martinValue}(N)` is at least the slack minus $`12 M`. -/
 private theorem martinSlack_sub_le {N : ℕ} (hN : N ≠ 0) :
     martinSlack N - 12 * martinTerms N 4 ≤ N - 12 * martinValue N := by
   rw [martinValue_of_ne_zero hN, martinSlack]
@@ -395,7 +409,8 @@ private theorem martinSlack_mul {m n : ℕ} (h : m.Coprime n) :
   push_cast
   ring
 
-/-- For coprime `m` and `n`, the slack of `m n` is at least `n` times the slack of `m`. -/
+/-- For coprime {lean}`m` and {lean}`n`, the slack of $`m n` is at least {lean}`n` times the slack
+of {lean}`m`. -/
 private theorem mul_martinSlack_le {m n : ℕ} (h : m.Coprime n) (hn : n ≠ 0) :
     n * martinSlack m ≤ martinSlack (m * n) := by
   rw [martinSlack_mul h, martinSlack]
@@ -406,7 +421,7 @@ private theorem mul_martinSlack_le {m n : ℕ} (h : m.Coprime n) (hn : n ≠ 0) 
     mul_nonneg (abs_nonneg (martinTerms m 2)) (sub_nonneg.2 hA),
     mul_nonneg (abs_nonneg (martinTerms m 3)) (sub_nonneg.2 hB)]
 
-/-- A prime power `p ^ e` with `e ≥ 2` has nonnegative slack, except `4`, `9` and `25`. -/
+/-- A prime power $`p^e` with $`e \ge 2` has nonnegative slack, except $`4`, $`9` and $`25`. -/
 private theorem martinSlack_prime_pow_nonneg {p e : ℕ} (hp : p.Prime) (he : 2 ≤ e)
     (h : e = 2 → 7 ≤ p) : 0 ≤ martinSlack (p ^ e) := by
   have h2 : (2 : ℚ) ≤ p := by exact_mod_cast hp.two_le
@@ -445,7 +460,7 @@ private theorem martinLocalTerms_prime_one_four {p : ℕ} (hp : p.Prime) :
     martinLocalTerms p 1 4 = -1 := by
   simp [martinLocalTerms_prime_one hp]
 
-/-- `martinTerms` at a product of three distinct primes. -/
+/-- {name}`martinTerms` at a product of three distinct primes. -/
 private theorem martinTerms_mul_mul {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     martinTerms (p * q * r) =
@@ -455,7 +470,7 @@ private theorem martinTerms_mul_mul {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) 
     martinTerms_prime hp, martinTerms_prime hq, martinTerms_prime hr]
 
 /-- At a product of three distinct primes the slack is
-`p q + q r + r p - p - q - r + 1 - 3 |A| - 4 |B|`. -/
+$`p q + q r + r p - p - q - r + 1 - 3 |A| - 4 |B|`. -/
 private theorem martinSlack_mul_mul {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     martinSlack (p * q * r) = p * q + q * r + r * p - p - q - r + 1 -
@@ -493,7 +508,7 @@ private theorem abs_martinLocalTerms_five_one_two : |martinLocalTerms 5 1 2| = 0
 private theorem abs_martinLocalTerms_five_one_three : |martinLocalTerms 5 1 3| = 2 := by
   simp [martinLocalTerms_prime_one (p := 5) (by norm_num)]
 
-/-- The slack at `2 q r` is at least `2`, for primes `2 < q < r`. -/
+/-- The slack at $`2 q r` is at least $`2`, for primes $`2 < q < r`. -/
 private theorem two_le_martinSlack_two_mul_mul {q r : ℕ} (hq : q.Prime) (hr : r.Prime)
     (h2q : 2 < q) (hqr : q < r) : 2 ≤ martinSlack (2 * q * r) := by
   rw [martinSlack_mul_mul Nat.prime_two hq hr (by omega) (by omega) hqr.ne]
@@ -520,7 +535,7 @@ private theorem two_le_martinSlack_two_mul_mul {q r : ℕ} (hq : q.Prime) (hr : 
     nlinarith [mul_le_mul haq (abs_martinLocalTerms_le_two r 1).1 h0 (by norm_num),
       mul_le_mul hbq (abs_martinLocalTerms_le_two r 1).2 h0' (by norm_num)]
 
-/-- The slack at `p q r` is at least `2`, for primes `p < q < r`. -/
+/-- The slack at $`p q r` is at least $`2`, for primes $`p < q < r`. -/
 private theorem martinSlack_three_primes_of_lt {p q r : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hr : r.Prime) (hpq : p < q) (hqr : q < r) : 2 ≤ martinSlack (p * q * r) := by
   have hq' : (q : ℚ) ≥ p + 1 := by exact_mod_cast hpq
@@ -550,7 +565,7 @@ private theorem martinSlack_three_primes_of_lt {p q r : ℕ} (hp : p.Prime) (hq 
       (by norm_num)) hbr h0' (by norm_num)
     nlinarith
 
-/-- A product of three distinct primes has slack at least `2`. -/
+/-- A product of three distinct primes has slack at least $`2`. -/
 private theorem martinSlack_three_primes {p q r : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hr : r.Prime) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) : 2 ≤ martinSlack (p * q * r) := by
   rcases hpq.lt_or_gt with h₁ | h₁ <;> rcases hpr.lt_or_gt with h₂ | h₂ <;>
@@ -575,7 +590,7 @@ private theorem martinTerms_sq_five : martinTerms (5 ^ 2) = ![19 / 25, 3, -1, 1,
   ext i
   fin_cases i <;> norm_num [martinLocalTerms_of_prime (p := 5) (by norm_num) two_ne_zero]
 
-/-- For `p ∈ {2, 3, 5}` and a power `q ^ b` of another prime, `p ^ 2 q ^ b` has nonnegative
+/-- For $`p \in \{2, 3, 5\}` and a power $`q^b` of another prime, $`p^2 q^b` has nonnegative
 slack. -/
 private theorem martinSlack_sq_mul_prime_pow {p q b : ℕ} (hp : p = 2 ∨ p = 3 ∨ p = 5)
     (hq : q.Prime) (hpq : p ≠ q) (hb : b ≠ 0) : 0 ≤ martinSlack (p ^ 2 * q ^ b) := by
@@ -625,13 +640,13 @@ private theorem martinSlack_sq_mul_prime_pow {p q b : ℕ} (hp : p = 2 ∨ p = 3
         | simp only [martinTerms_sq_two, martinTerms_sq_three, martinTerms_sq_five]; push_cast
           nlinarith
 
-/-- Martin's expression vanishes at `4`, `9` and `25`. -/
+/-- Martin's expression vanishes at $`4`, $`9` and $`25`. -/
 private theorem martinValue_sq {p : ℕ} (hp : p = 2 ∨ p = 3 ∨ p = 5) : martinValue (p ^ 2) = 0 := by
   rw [martinValue_of_ne_zero (by rcases hp with rfl | rfl | rfl <;> norm_num)]
   rcases hp with rfl | rfl | rfl <;>
     simp only [martinTerms_sq_two, martinTerms_sq_three, martinTerms_sq_five] <;> norm_num
 
-/-- Martin's bound at a prime level, with equality only at primes `p ≡ 11 mod 12`. -/
+/-- Martin's bound at a prime level, with equality only at primes $`p \equiv 11 \pmod{12}`. -/
 private theorem twelve_mul_martinValue_prime_le {p : ℕ} (hp : p.Prime) :
     12 * martinValue p ≤ p + 1 ∧ (12 * martinValue p = p + 1 → p % 12 = 11) := by
   have h2 := hp.eq_one_or_self_of_dvd 2
@@ -656,7 +671,7 @@ private theorem martinLocalTerms_prime_one_three_nonpos {p : ℕ} (hp : p.Prime)
   simp only [Matrix.cons_val]
   split_ifs <;> norm_num
 
-/-- Martin's bound at a product of two distinct primes, with equality only at `35`. -/
+/-- Martin's bound at a product of two distinct primes, with equality only at $`35`. -/
 private theorem twelve_mul_martinValue_mul_primes {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hpq : p < q) :
     12 * martinValue (p * q) ≤ p * q + 1 ∧ (12 * martinValue (p * q) = p * q + 1 → p * q = 35) := by
@@ -695,7 +710,7 @@ private theorem twelve_mul_martinValue_mul_primes {p q : ℕ} (hp : p.Prime) (hq
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       norm_num at key ⊢ <;> first | linarith | exact ⟨by linarith, fun _ ↦ by linarith⟩
 
-/-- At a level that is not squarefree, `12 · martinValue N ≤ N`. -/
+/-- At a level that is not squarefree, $`12 \cdot \operatorname{martinValue}(N) \le N`. -/
 private theorem twelve_mul_martinValue_le_self_of_not_squarefree {N : ℕ} (hN : N ≠ 0)
     (hsq : ¬ Squarefree N) : 12 * martinValue N ≤ N := by
   have hμ : martinTerms N 4 = 0 := by
@@ -746,7 +761,7 @@ private theorem twelve_mul_martinValue_le_self_of_not_squarefree {N : ℕ} (hN :
   linarith
 
 
-/-- At a product of three distinct primes, `12 · martinValue N ≤ N`. -/
+/-- At a product of three distinct primes, $`12 \cdot \operatorname{martinValue}(N) \le N`. -/
 private theorem twelve_mul_martinValue_le_self_of_card_eq_three {N : ℕ} (hsq : Squarefree N)
     (h3 : #N.primeFactors = 3) : 12 * martinValue N ≤ N := by
   have hslack := martinSlack_sub_le hsq.ne_zero
@@ -765,7 +780,8 @@ private theorem twelve_mul_martinValue_le_self_of_card_eq_three {N : ℕ} (hsq :
   rw [← hNpqr] at this
   linarith
 
-/-- At a squarefree level with at least four prime factors, `12 · martinValue N ≤ N`. -/
+/-- At a squarefree level with at least four prime factors,
+$`12 \cdot \operatorname{martinValue}(N) \le N`. -/
 private theorem twelve_mul_martinValue_le_self_of_four_le_card {N : ℕ} (hsq : Squarefree N)
     (h4 : 4 ≤ #N.primeFactors) : 12 * martinValue N ≤ N := by
   have hN := hsq.ne_zero
@@ -844,13 +860,13 @@ private theorem twelve_mul_martinValue_le_and (N : ℕ) :
     exact this.imp_right fun h h' ↦ Or.inl (h h')
   · exact strict (twelve_mul_martinValue_le_self_of_card_eq_three hsq hc)
 
-/-- **Martin's bound for the arithmetic expression**: `12 · martinValue N ≤ N + 1` for every
-level `N`. -/
+/-- *Martin's bound for the arithmetic expression*:
+$`12 \cdot \operatorname{martinValue}(N) \le N + 1` for every level {lean}`N`. -/
 theorem twelve_mul_martinValue_le (N : ℕ) : 12 * martinValue N ≤ N + 1 :=
   (twelve_mul_martinValue_le_and N).1
 
-/-- **The equality case of Martin's bound**: `12 · martinValue N = N + 1` exactly when `N = 35`
-or `N` is a prime congruent to `11` modulo `12`. -/
+/-- *The equality case of Martin's bound*: $`12 \cdot \operatorname{martinValue}(N) = N + 1` exactly
+when $`N = 35` or {lean}`N` is a prime congruent to $`11` modulo $`12`. -/
 theorem twelve_mul_martinValue_eq_add_one_iff {N : ℕ} :
     12 * martinValue N = N + 1 ↔ N = 35 ∨ (N.Prime ∧ N % 12 = 11) := by
   refine ⟨(twelve_mul_martinValue_le_and N).2, ?_⟩

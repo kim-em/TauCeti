@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.ModularForms.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds from growth bounds
 
-If `f : ℍ → ℂ` has period `h > 0`, is holomorphic and bounded at `i∞`, and satisfies
-`f(z) = O(Im(z)^{-e})` as `Im(z) → 0`, then the coefficients of its `q`-expansion are `O(n^e)`.
-The proof integrates over the horizontal line at height `1/n`.
+If $`f : \mathbb{H} \to \mathbb{C}` has period $`h > 0`, is holomorphic and bounded at $`i\infty`,
+and satisfies $`f(z) = O(\operatorname{Im}(z)^{-e})` as $`\operatorname{Im}(z) \to 0`, then the
+coefficients of its $`q`-expansion are $`O(n^e)`. The proof integrates over the horizontal line at
+height $`1/n`.
 
-This adapts Mathlib's `qExpansion_coeff_isBigO_of_norm_isBigO`, which requires
-`ModularFormClass`, to any periodic holomorphic function bounded at `i∞`, so that it also applies
-to forms of half-integral weight.
+This adapts Mathlib's
+{forward (full := TauCeti.UpperHalfPlane.qExpansion_coeff_isBigO_of_norm_isBigO)}`qExpansion_coeff_isBigO_of_norm_isBigO`,
+which requires {name}`ModularFormClass`, to any periodic holomorphic function bounded at $`i\infty`,
+so that it also applies to forms of half-integral weight.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.qExpansion_coeff_isBigO_of_norm_isBigO`: the coefficient bound.
+* {forward}`TauCeti.UpperHalfPlane.qExpansion_coeff_isBigO_of_norm_isBigO`: the coefficient bound.
 -/
 
 public section
@@ -31,11 +36,12 @@ open scoped Real Manifold Topology
 
 namespace TauCeti.UpperHalfPlane
 
-/-- **Coefficient bound from a growth bound.** If `f : ℍ → ℂ` has period `h > 0`, is holomorphic and
-bounded at `i∞`, and satisfies `f(z) = O(Im(z)^{-e})` as `Im(z) → 0`, then the coefficients of
-its `q`-expansion are `O(n^e)`: integrate over the horizontal line at height `1/n`. This adapts
-Mathlib's `qExpansion_coeff_isBigO_of_norm_isBigO`, which requires `ModularFormClass`, to any
-periodic holomorphic function. -/
+/-- *Coefficient bound from a growth bound.* If $`f : \mathbb{H} \to \mathbb{C}` has period
+$`h > 0`, is holomorphic and bounded at $`i\infty`, and satisfies
+$`f(z) = O(\operatorname{Im}(z)^{-e})` as $`\operatorname{Im}(z) \to 0`, then the coefficients of
+its $`q`-expansion are $`O(n^e)`: integrate over the horizontal line at height $`1/n`. This adapts
+Mathlib's {name}`qExpansion_coeff_isBigO_of_norm_isBigO`, which requires {name}`ModularFormClass`,
+to any periodic holomorphic function. -/
 theorem qExpansion_coeff_isBigO_of_norm_isBigO {f : ℍ → ℂ} {h : ℝ} (hh : 0 < h)
     (hfper : Function.Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     {e : ℝ} (hF : f =O[comap UpperHalfPlane.im (𝓝 0)] fun z ↦ z.im ^ (-e)) :

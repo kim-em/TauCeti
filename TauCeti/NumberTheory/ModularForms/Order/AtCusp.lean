@@ -8,43 +8,49 @@ module
 public import Mathlib.Data.ENat.BigOperators
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Order
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vanishing order at the cusp
 
-The vanishing order of a modular form at the cusp is the order of its `q`-expansion, as an
-integer with junk value `0` at the identically vanishing expansion — the convention of the
-interior dictionary `orderOfVanishingAt`. It is computed by the analytic order of the cusp
-function at `0`, vanishes when the constant term is nonzero, and rescales linearly in the
-width — the cusp term of the level-one valence formula. The lemmas take the raw analytic,
-periodicity, and boundedness hypotheses of the underlying `q`-expansion theorems; for a
-modular form all of them are supplied by the `ModularFormClass` machinery.
+The vanishing order of a modular form at the cusp is the order of its $`q`-expansion, as an
+integer with junk value $`0` at the identically vanishing expansion — the convention of the
+interior dictionary
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.OfVanishing")}`TauCeti.orderOfVanishingAt`.
+It is computed by the analytic order of the cusp function at $`0`, vanishes when the constant
+term is nonzero, and rescales linearly in the width — the cusp term of the level-one valence
+formula. The lemmas take the raw analytic, periodicity, and boundedness hypotheses of the
+underlying $`q`-expansion theorems; for a modular form all of them are supplied by the
+{name}`ModularFormClass` machinery.
 
-`qExpansionOrderAtCusp` is the integral exponent of the width-`h` expansion, the correct primitive
-at every cusp; `orderAtCusp` supplies the width-normalized `ℚ`-valued convention
-on top of it — the doubled-width exponent halved, which is the integral order for an
-`h`-periodic function and the conventional half-integer at an irregular cusp of odd
-weight.
+{forward}`TauCeti.qExpansionOrderAtCusp` is the integral exponent of the width-$`h` expansion,
+the correct primitive at every cusp; {forward}`TauCeti.orderAtCusp` supplies the
+width-normalized {lean}`ℚ`-valued convention on top of it — the doubled-width exponent halved,
+which is the integral order for an $`h`-periodic function and the conventional half-integer at an
+irregular cusp of odd weight.
 
 ## Main declarations
 
-* `TauCeti.qExpansionOrderAtCusp`.
-* `TauCeti.qExpansionOrderAtCusp_eq_analyticOrderAt`: the analytic-order dictionary.
-* `TauCeti.qExpansionOrderAtCusp_nat_mul`: linear rescaling in the width.
-* `TauCeti.orderAtCusp`: the `ℚ`-valued cusp order — the doubled-width exponent halved,
-  the conventional half-integral order at irregular cusps.
-* `TauCeti.ModularForm.qExpansion_ne_zero` gives a nonzero expansion at each positive strict
-  period of a nonzero modular form.
-* `TauCeti.ModularForm.qExpansionOrderAtCusp_eq_zero_iff`: for a nonzero modular form, order zero
-  is a nonzero constant term (the class-level interface lives in `TauCeti.ModularForm`).
-* `TauCeti.qExpansionOrderAtCusp_mul`: additivity on products (with `qExpansionOrderAtCusp_pow` and
-  `qExpansionOrderAtCusp_prod`).
-* `TauCeti.qExpansionOrderAtCusp_smul`: a nonzero constant factor, such as the sign `(-1) ^ k` of
-  the slash action of `-I`, does not change the order.
+* {forward}`TauCeti.qExpansionOrderAtCusp`.
+* {forward}`TauCeti.qExpansionOrderAtCusp_eq_analyticOrderAt`: the analytic-order dictionary.
+* {forward}`TauCeti.qExpansionOrderAtCusp_nat_mul`: linear rescaling in the width.
+* {forward}`TauCeti.orderAtCusp`: the {lean}`ℚ`-valued cusp order — the doubled-width exponent
+  halved, the conventional half-integral order at irregular cusps.
+* {forward}`TauCeti.ModularForm.qExpansion_ne_zero` gives a nonzero expansion at each positive
+  strict period of a nonzero modular form.
+* {forward}`TauCeti.ModularForm.qExpansionOrderAtCusp_eq_zero_iff`: for a nonzero modular form,
+  order zero is a nonzero constant term (the class-level interface lives in the namespace of this
+  lemma).
+* {forward}`TauCeti.qExpansionOrderAtCusp_mul`: additivity on products (with
+  {forward}`TauCeti.qExpansionOrderAtCusp_pow` and {forward}`TauCeti.qExpansionOrderAtCusp_prod`).
+* {forward}`TauCeti.qExpansionOrderAtCusp_smul`: a nonzero constant factor, such as the sign
+  $`(-1)^k` of the slash action of $`-I`, does not change the order.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB, LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
 -/
 
@@ -58,15 +64,16 @@ namespace TauCeti
 
 variable {h : ℝ} {g : ℍ → ℂ}
 
-/-- The vanishing order at the cusp: the order of the `q`-expansion at width `h`, as an
-integer, with junk value `0` when the expansion vanishes identically — the `untop₀`
-convention of `orderOfVanishingAt`. This is the exponent of the width-`h` uniformizer;
-normalized orders at other widths (half-integral at irregular cusps) are conversion
-layers over this primitive. -/
+/-- The vanishing order at the cusp: the order of the $`q`-expansion at width {lean}`h`, as an
+integer, with junk value $`0` when the expansion vanishes identically — the
+{name (full := WithTop.untop₀)}`untop₀` convention of
+{name (scope := "TauCeti.NumberTheory.ModularForms.Order.OfVanishing")}`TauCeti.orderOfVanishingAt`.
+This is the exponent of the width-{lean}`h` uniformizer; normalized orders at other widths
+(half-integral at irregular cusps) are conversion layers over this primitive. -/
 def qExpansionOrderAtCusp (h : ℝ) (f : ℍ → ℂ) : ℤ := ((qExpansion h f).order.toNat : ℤ)
 
-/-- `qExpansionOrderAtCusp` unfolded to the `q`-expansion order. The definition is sealed by the
-module system; this equation is the supported cross-module rewrite. -/
+/-- {name}`qExpansionOrderAtCusp` unfolded to the $`q`-expansion order. The definition is sealed by
+the module system; this equation is the supported cross-module rewrite. -/
 lemma qExpansionOrderAtCusp_def (h : ℝ) (f : ℍ → ℂ) :
     qExpansionOrderAtCusp h f = ((qExpansion h f).order.toNat : ℤ) := by
   unfold qExpansionOrderAtCusp
@@ -77,14 +84,14 @@ lemma qExpansionOrderAtCusp_nonneg (h : ℝ) (f : ℍ → ℂ) : 0 ≤ qExpansio
   rw [qExpansionOrderAtCusp_def]
   exact Int.natCast_nonneg _
 
-/-- The cusp order is the analytic order of the cusp function at `0`. For a modular form
-the analyticity is `ModularFormClass.analyticAt_cuspFunction_zero`. -/
+/-- The cusp order is the analytic order of the cusp function at $`0`. For a modular form
+the analyticity is {name}`ModularFormClass.analyticAt_cuspFunction_zero`. -/
 lemma qExpansionOrderAtCusp_eq_analyticOrderAt (hg : AnalyticAt ℂ (cuspFunction h g) 0) :
     qExpansionOrderAtCusp h g = ((analyticOrderAt (cuspFunction h g) 0).toNat : ℤ) := by
   rw [qExpansionOrderAtCusp_def, qExpansion_order_eq_analyticOrderAt_cuspFunction hg]
 
 /-- A nonzero constant term at the cusp forces cusp order zero, with no analyticity
-hypothesis: the constant coefficient of the `q`-expansion is the value at `0`. -/
+hypothesis: the constant coefficient of the $`q`-expansion is the value at $`0`. -/
 lemma qExpansionOrderAtCusp_eq_zero_of_cuspFunction_ne_zero (h0 : cuspFunction h g 0 ≠ 0) :
     qExpansionOrderAtCusp h g = 0 := by
   simp only [qExpansionOrderAtCusp_def,
@@ -92,7 +99,7 @@ lemma qExpansionOrderAtCusp_eq_zero_of_cuspFunction_ne_zero (h0 : cuspFunction h
     ENat.toNat_zero, Nat.cast_zero]
 
 /-- The cusp order is additive on products. The finiteness hypotheses exclude an
-identically vanishing factor, where the junk value `0` would break additivity. -/
+identically vanishing factor, where the junk value $`0` would break additivity. -/
 lemma qExpansionOrderAtCusp_mul {f g : ℍ → ℂ} (hf : AnalyticAt ℂ (cuspFunction h f) 0)
     (hg : AnalyticAt ℂ (cuspFunction h g) 0)
     (hf' : analyticOrderAt (cuspFunction h f) 0 ≠ ⊤)
@@ -110,7 +117,7 @@ lemma qExpansionOrderAtCusp_mul {f g : ℍ → ℂ} (hf : AnalyticAt ℂ (cuspFu
   ring
 
 /-- Multiplying by a nonzero constant does not change the cusp order, for instance by the sign
-`(-1) ^ k` by which the slash action of `-I` in weight `k` changes a function. -/
+$`(-1)^k` by which the slash action of $`-I` in weight $`k` changes a function. -/
 lemma qExpansionOrderAtCusp_smul {c : ℂ} (hc : c ≠ 0) (hg : AnalyticAt ℂ (cuspFunction h g) 0) :
     qExpansionOrderAtCusp h (c • g) = qExpansionOrderAtCusp h g := by
   rw [qExpansionOrderAtCusp_def, qExpansionOrderAtCusp_def, qExpansion_smul hg]
@@ -133,15 +140,15 @@ lemma qExpansionOrderAtCusp_const (h : ℝ) (c : ℂ) : qExpansionOrderAtCusp h 
       rw [UpperHalfPlane.cuspFunction_const]
       exact hc)
 
-/-- At width `0` the cusp function is constant, so the cusp order is the junk value `0`. -/
+/-- At width $`0` the cusp function is constant, so the cusp order is the junk value $`0`. -/
 @[simp]
 lemma qExpansionOrderAtCusp_zero_width : qExpansionOrderAtCusp 0 g = 0 := by
   rw [qExpansionOrderAtCusp_def, TauCeti.UpperHalfPlane.qExpansion_of_nonpos le_rfl,
     ← qExpansionOrderAtCusp_def, qExpansionOrderAtCusp_const]
 
 /-- The cusp order rescales linearly in the width. For a modular form the periodicity,
-boundedness, and holomorphy are `SlashInvariantFormClass.periodic_comp_ofComplex`,
-`ModularFormClass.bdd_at_infty`, and `ModularFormClass.holo`. -/
+boundedness, and holomorphy are {name}`SlashInvariantFormClass.periodic_comp_ofComplex`,
+{name}`ModularFormClass.bdd_at_infty`, and {name}`ModularFormClass.holo`. -/
 lemma qExpansionOrderAtCusp_nat_mul {m : ℕ} (hh : 0 < h)
     (hg_per : Periodic (g ∘ ofComplex) h) (hg_bdd : IsBoundedAtImInfty g)
     (hg_mdiff : MDiff g) : qExpansionOrderAtCusp (m * h) g = m * qExpansionOrderAtCusp h g := by
@@ -196,7 +203,7 @@ private lemma qExpansion_prod {ι : Type*} (s : Finset ι) (f : ι → ℍ → �
       ih fun i hi ↦ hf i (Finset.mem_cons_of_mem hi)]
 
 /-- The cusp order is additive on finite products. The finiteness hypotheses exclude an
-identically vanishing factor, where the junk value `0` would break additivity. -/
+identically vanishing factor, where the junk value $`0` would break additivity. -/
 lemma qExpansionOrderAtCusp_prod {ι : Type*} {f : ι → ℍ → ℂ} (s : Finset ι)
     (hf : ∀ i ∈ s, AnalyticAt ℂ (cuspFunction h (f i)) 0)
     (hf' : ∀ i ∈ s, analyticOrderAt (cuspFunction h (f i)) 0 ≠ ⊤) :
@@ -208,21 +215,21 @@ lemma qExpansionOrderAtCusp_prod {ι : Type*} {f : ι → ℍ → ℂ} (s : Fins
     ENat.toNat_sum hf'', Nat.cast_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [qExpansionOrderAtCusp_def]
 
-/-- The `ℚ`-valued cusp order: the width-`2h` exponent, halved. For an `h`-periodic
-function this is the integral order at width `h`
-(`orderAtCusp_eq_qExpansionOrderAtCusp`);
-at an irregular cusp of odd weight, where the form is only `2h`-periodic, it is the
+/-- The $`\mathbb{Q}`-valued cusp order: the width-$`2h` exponent, halved. For an {lean}`h`-periodic
+function this is the integral order at width {lean}`h`
+({forward}`orderAtCusp_eq_qExpansionOrderAtCusp`);
+at an irregular cusp of odd weight, where the form is only $`2h`-periodic, it is the
 conventional half-integral order. -/
 def orderAtCusp (h : ℝ) (f : ℍ → ℂ) : ℚ := (qExpansionOrderAtCusp (2 * h) f : ℚ) / 2
 
-/-- `orderAtCusp` unfolded to the halved doubled-width exponent. -/
+/-- {name}`orderAtCusp` unfolded to the halved doubled-width exponent. -/
 lemma orderAtCusp_def (h : ℝ) (f : ℍ → ℂ) :
     orderAtCusp h f = (qExpansionOrderAtCusp (2 * h) f : ℚ) / 2 := by
   unfold orderAtCusp
   rfl
 
-/-- For an `h`-periodic bounded holomorphic function the `ℚ`-valued cusp order is the
-integral one: the doubled-width exponent doubles. -/
+/-- For an {lean}`h`-periodic bounded holomorphic function the $`\mathbb{Q}`-valued cusp order is
+the integral one: the doubled-width exponent doubles. -/
 lemma orderAtCusp_eq_qExpansionOrderAtCusp (hh : 0 < h) (hg_per : Periodic (g ∘ ofComplex) h)
     (hg_bdd : IsBoundedAtImInfty g) (hg_mdiff : MDiff g) :
     orderAtCusp h g = (qExpansionOrderAtCusp h g : ℚ) := by
@@ -285,7 +292,7 @@ lemma orderAtCusp_prod {ι : Type*} {f : ι → ℍ → ℂ} (s : Finset ι)
   simp [orderAtCusp_def, Finset.sum_div]
 
 /-- The exponent vanishes iff the constant term — the value of the cusp function at
-`0` — is nonzero, for any function whose cusp function is analytic with finite order. -/
+$`0` — is nonzero, for any function whose cusp function is analytic with finite order. -/
 lemma qExpansionOrderAtCusp_eq_zero_iff (hg : AnalyticAt ℂ (cuspFunction h g) 0)
     (hg' : analyticOrderAt (cuspFunction h g) 0 ≠ ⊤) :
     qExpansionOrderAtCusp h g = 0 ↔ cuspFunction h g 0 ≠ 0 := by
@@ -323,7 +330,7 @@ private lemma cuspFunction_not_eventually_zero [ModularFormClass F Γ k] (hh : 0
     exact_mod_cast Function.Periodic.norm_qParam_lt_one hh τ.im_pos)
 
 /-- The cusp function of a nonzero modular form is nonvanishing on a punctured
-neighborhood of `0`. -/
+neighborhood of $`0`. -/
 lemma cuspFunction_eventually_ne_zero [ModularFormClass F Γ k] (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     ∀ᶠ q in 𝓝[≠] (0 : ℂ), cuspFunction h f q ≠ 0 :=
@@ -340,7 +347,7 @@ lemma qExpansionOrderAtCusp_nat_mul_of_mem_strictPeriods [ModularFormClass F Γ 
   qExpansionOrderAtCusp_nat_mul hh (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ)
     (ModularFormClass.bdd_at_infty f) (ModularFormClass.holo f)
 
-/-- For a nonzero modular form the cusp function does not vanish identically near `0`,
+/-- For a nonzero modular form the cusp function does not vanish identically near $`0`,
 so its analytic order there is finite. -/
 lemma analyticOrderAt_cuspFunction_ne_top [ModularFormClass F Γ k] (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
@@ -348,7 +355,7 @@ lemma analyticOrderAt_cuspFunction_ne_top [ModularFormClass F Γ k] (hh : 0 < h)
   simp only [ne_eq, analyticOrderAt_eq_top]
   exact cuspFunction_not_eventually_zero hh hΓ hf
 
-/-- The `q`-expansion of a nonzero modular form is nonzero at any positive strict period. -/
+/-- The $`q`-expansion of a nonzero modular form is nonzero at any positive strict period. -/
 lemma qExpansion_ne_zero [ModularFormClass F Γ k] (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (hf : (⇑f : ℍ → ℂ) ≠ 0) :
     qExpansion h ⇑f ≠ 0 := by

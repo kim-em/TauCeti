@@ -10,43 +10,55 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.AtkinLehner
 public import TauCeti.NumberTheory.ModularForms.Newforms.CoprimeFilter.Dichotomy
 public import TauCeti.NumberTheory.ModularForms.Newforms.Descent.Coefficient
 public import TauCeti.NumberTheory.ModularForms.Newforms.QSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Main Lemma, per character
 
-Miyake's Lemma 4.6.8: a cusp form `f ∈ S_k(Γ₁(N), χ)` whose Fourier coefficients vanish at every
-index coprime to `N` is a sum, over the primes `p ∣ N`, of forms in `S_k(Γ₁(N), χ)` supported on
-the multiples of `p`; each such summand is old. This file assembles the descent witness
-(`Newforms/Descent/Coefficient.lean`) and the factor dichotomy
-(`Newforms/CoprimeFilter/Dichotomy.lean`) into the inductive step and the induction over the
-primes.
+Miyake's Lemma 4.6.8: a cusp form $`f \in S_k(\Gamma_1(N), \chi)` whose Fourier coefficients vanish
+at every index coprime to $`N` is a sum, over the primes $`p \mid N`, of forms in
+$`S_k(\Gamma_1(N), \chi)` supported on the multiples of $`p`; each such summand is old. This file
+assembles the descent witness
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.Coefficient`) and the factor dichotomy
+({module}`TauCeti.NumberTheory.ModularForms.Newforms.CoprimeFilter.Dichotomy`) into the inductive
+step and the induction over the primes.
 
 ## Main results
 
-* `TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`: the per-character Main
-  Lemma — a cusp form in `S_k(Γ₁(N), χ)` whose coefficients vanish at every index coprime to `N`
-  lies in the old subspace.
-* `TauCeti.exists_eq_sum_of_forall_coprime_prod_qExpansion_coeff_eq_zero`: the induction over a
-  set of primes that proves it.
-* `TauCeti.exists_mem_qSupportedOnDvdSubmodule_and_qExpansion_coeff_sub_eq_zero`: its inductive
-  step, one prime peeled.
+* {forward}`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`: the per-character
+  Main Lemma — a cusp form in $`S_k(\Gamma_1(N), \chi)` whose coefficients vanish at every index
+  coprime to $`N` lies in the old subspace.
+* {forward}`TauCeti.exists_eq_sum_of_forall_coprime_prod_qExpansion_coeff_eq_zero`: the induction
+  over a set of primes that proves it.
+* {forward}`TauCeti.exists_mem_qSupportedOnDvdSubmodule_and_qExpansion_coeff_sub_eq_zero`: its
+  inductive step, one prime peeled.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean` and
-`MainLemma.lean` — declarations `miyake_4_6_8_inductive_step`, `miyake_4_6_8_induction` and
-`mainLemma_charSpace`. The source inducts on the cardinality of the set of remaining primes with
-the decomposition carried as a list; here the induction is on `Finset.card` with the pieces
-produced as a function `ℕ → CuspForm`, and the dichotomy's second branch is consumed through
-`DirichletCharacter.FactorsThrough`.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean][InductiveStep]
+and
+[MainLemma.lean](https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/MainLemma.lean)
+— declarations the source's Miyake 4.6.8 inductive-step lemma, the source's Miyake 4.6.8 induction
+lemma and [the source's per-character Main Lemma][MainLemmaProof-1576]. The source inducts on the
+cardinality of the set of remaining primes with the decomposition carried as a list; here the
+induction is on {name}`Finset.card` with the pieces produced as a function
+$`\mathbb{N} \to \operatorname{CuspForm}`, and the dichotomy's second branch is consumed
+through {name}`DirichletCharacter.FactorsThrough`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.8.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Lemma 4.6.8.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.7.1.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[InductiveStep]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/InductiveStep.lean
+[MainLemmaProof-1576]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/MainLemmaProof.lean#L1576
 -/
 
 public section
@@ -59,10 +71,11 @@ namespace TauCeti
 
 variable {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The inductive step of the Main Lemma** (Miyake, Lemma 4.6.8). For `f ∈ S_k(Γ₁(N), χ)` with
-`χ` pulled back from `χ₀` modulo `N / p`, vanishing at every index coprime to `p L` for an
-`L` whose primes divide `N`, there is `f_p ∈ S_k(Γ₁(N), χ)` supported
-on the multiples of `p` with `f − f_p` vanishing at every index coprime to `L`. -/
+/-- *The inductive step of the Main Lemma* (Miyake, Lemma 4.6.8). For
+$`f \in S_k(\Gamma_1(N), \chi)` with {lean}`χ` pulled back from {lean}`χ₀` modulo $`N / p`,
+vanishing at every index coprime to {lean}`p * L` for an {lean}`L` whose primes divide {lean}`N`,
+there is $`f_p \in S_k(\Gamma_1(N), \chi)` supported on the multiples of {lean}`p` with $`f - f_p`
+vanishing at every index coprime to {lean}`L`. -/
 theorem exists_mem_qSupportedOnDvdSubmodule_and_qExpansion_coeff_sub_eq_zero (hp : p.Prime)
     (hpN : p ∣ N) {L : ℕ} (hLN : L.primeFactors ⊆ N.primeFactors)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod (N / p))ˣ →* ℂˣ}
@@ -102,7 +115,7 @@ theorem exists_mem_qSupportedOnDvdSubmodule_and_qExpansion_coeff_sub_eq_zero (hp
 
 omit [NeZero N] in
 omit [NeZero N] in
-/-- Extending a decomposition over `S.erase p` by a piece at `p`. -/
+/-- Extending a decomposition over {lean}`S.erase p` by a piece at {lean}`p`. -/
 private theorem exists_eq_sum_of_sub_eq_sum_erase {χ : (ZMod N)ˣ →* ℂˣ} {S : Finset ℕ} {p : ℕ}
     (hpS : p ∈ S) {f gp : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hgp_supp : gp ∈ qSupportedOnDvdSubmodule N k p) (hgp_char : gp ∈ cuspFormCharSpace k χ)
@@ -122,9 +135,10 @@ private theorem exists_eq_sum_of_sub_eq_sum_erase {χ : (ZMod N)ˣ →* ℂˣ} {
     · simp only [Function.update_of_ne hqp]
       exact hchar q (Finset.mem_erase.mpr ⟨hqp, hq⟩)
 
-/-- **The coprime sieve decomposes along the primes** (Miyake, Lemma 4.6.8, the induction). For
-`S ⊆ N.primeFactors` and `f ∈ S_k(Γ₁(N), χ)` vanishing at every index coprime to the product of
-`S`, `f = ∑_{p ∈ S} f_p` with each `f_p ∈ S_k(Γ₁(N), χ)` supported on the multiples of `p`. -/
+/-- *The coprime sieve decomposes along the primes* (Miyake, Lemma 4.6.8, the induction). For
+{lean}`S ⊆ N.primeFactors` and $`f \in S_k(\Gamma_1(N), \chi)` vanishing at every index coprime to
+the product of {lean}`S`, $`f = \sum_{p \in S} f_p` with each $`f_p \in S_k(\Gamma_1(N), \chi)`
+supported on the multiples of $`p`. -/
 theorem exists_eq_sum_of_forall_coprime_prod_qExpansion_coeff_eq_zero {χ : (ZMod N)ˣ →* ℂˣ}
     {S : Finset ℕ} (hS : S ⊆ N.primeFactors) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ)
@@ -177,10 +191,10 @@ theorem exists_eq_sum_of_forall_coprime_prod_qExpansion_coeff_eq_zero {χ : (ZMo
 
 /-! ### The Main Lemma -/
 
-/-- **The Main Lemma, per character** (Miyake, Lemma 4.6.8; Diamond–Shurman, Theorem 5.7.1): a
-cusp form in `S_k(Γ₁(N), χ)` whose Fourier coefficients vanish at every index coprime to `N`
-lies in the old subspace. It is a sum, over the primes `p ∣ N`, of forms of the same nebentypus
-supported on the multiples of `p`, and each of those is old. -/
+/-- *The Main Lemma, per character* (Miyake, Lemma 4.6.8; Diamond–Shurman, Theorem 5.7.1): a cusp
+form in $`S_k(\Gamma_1(N), \chi)` whose Fourier coefficients vanish at every index coprime to
+{lean}`N` lies in the old subspace. It is a sum, over the primes $`p \mid N`, of forms of the same
+nebentypus supported on the multiples of $`p`, and each of those is old. -/
 theorem mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero {χ : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ)
     (hvan : ∀ n, Nat.Coprime n N → (qExpansion 1 f).coeff n = 0) : f ∈ cuspFormsOld N k := by

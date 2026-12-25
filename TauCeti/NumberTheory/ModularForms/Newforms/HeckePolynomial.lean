@@ -8,52 +8,56 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Determinant
 public import TauCeti.NumberTheory.ModularForms.Newforms.Fields
 public import TauCeti.NumberTheory.ModularForms.Newforms.Satake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `GL₂` Hecke polynomial of a newform
+# The $`\operatorname{GL}_2` Hecke polynomial of a newform
 
-Let `f` be a newform of level `N`, weight `k` and nebentypus `χ`, extended by zero to the integers
-not coprime to `N`. At a prime `p ∤ N`, the arithmetic Frobenius polynomial of the Galois
-representation of `f` is `X² - a_p X + χ(p) p^{k-1}`, whose roots are the Satake parameters of `f`
-at `p`. The integral `GL₂` Hecke polynomial `X² - T₁ X + p T₂` (`TauCeti.glnHeckePolynomial`)
-is the cohomological form of the same polynomial: it agrees with it for the Hecke eigenvalues
-`T₁ = a_p` and `T₂ = χ(p) p^{k-2}` (`HeckeRing.GL2.Newform.glnHeckeEigenvalues`). Passing to
-geometric Frobenius takes the normalized reciprocal: a two-dimensional determinant with this
-characteristic polynomial at a unit `u` has characteristic polynomial `(X - α⁻¹)(X - β⁻¹)` at
-`u⁻¹`, where `{α, β}` are the Satake parameters.
-The Hecke polynomial over the newform’s coefficient field maps to the complex polynomial
-under the inclusion of that field into `ℂ`.
+Let $`f` be a newform of level $`N`, weight $`k` and nebentypus $`\chi`, extended by zero to the
+integers not coprime to $`N`. At a prime $`p \nmid N`, the arithmetic Frobenius polynomial of the
+Galois representation of $`f` is $`X^2 - a_p X + \chi(p) p^{k-1}`, whose roots are the Satake
+parameters of $`f` at $`p`. The integral $`\operatorname{GL}_2` Hecke polynomial
+$`X^2 - T_1 X + p T_2` ({name}`TauCeti.glnHeckePolynomial`) is the cohomological form of the same
+polynomial: it agrees with it for the Hecke eigenvalues $`T_1 = a_p` and $`T_2 = \chi(p) p^{k-2}`
+({forward}`HeckeRing.GL2.Newform.glnHeckeEigenvalues`). Passing to geometric Frobenius takes the
+normalized reciprocal: a two-dimensional determinant with this characteristic polynomial at a unit
+$`u` has characteristic polynomial $`(X - \alpha^{-1})(X - \beta^{-1})` at $`u^{-1}`, where
+$`\{\alpha, \beta\}` are the Satake parameters. The Hecke polynomial over the newform’s coefficient
+field maps to the complex polynomial under the inclusion of that field into $`\mathbb{C}`.
 
-The comparison concerns the coefficient conventions only. The Galois representation of `f`
+The comparison concerns the coefficient conventions only. The Galois representation of $`f`
 and the identification of its Frobenius polynomials are not constructed here.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.glnHeckeEigenvalues`: the coefficients `(1, a_p, χ(p) p^{k-2})` of the
-  `GL₂` Hecke polynomial of `f` at `p`.
+* {forward}`HeckeRing.GL2.Newform.glnHeckeEigenvalues`: the coefficients
+  $`(1, a_p, \chi(p) p^{k-2})` of the $`\operatorname{GL}_2` Hecke polynomial of $`f` at $`p`.
 
-* `TauCeti.newformHeckePolynomial`: the Hecke polynomial over the coefficient field.
+* {forward}`TauCeti.newformHeckePolynomial`: the Hecke polynomial over the coefficient field.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.glnHeckePolynomial_glnHeckeEigenvalues`: the Hecke polynomial is
-  `X² - a_p X + χ(p) p^{k-1}`.
-* `HeckeRing.GL2.Newform.roots_glnHeckePolynomial_glnHeckeEigenvalues`: its roots are the Satake
-  parameters.
-* `HeckeRing.GL2.Newform.charpoly_inv_eq_prod_satakeParameters`: at geometric Frobenius the
-  characteristic polynomial is `(X - α⁻¹)(X - β⁻¹)`.
+* {forward}`HeckeRing.GL2.Newform.glnHeckePolynomial_glnHeckeEigenvalues`: the Hecke polynomial is
+  $`X^2 - a_p X + \chi(p) p^{k-1}`.
+* {forward}`HeckeRing.GL2.Newform.roots_glnHeckePolynomial_glnHeckeEigenvalues`: its roots are the
+  Satake parameters.
+* {forward}`HeckeRing.GL2.Newform.charpoly_inv_eq_prod_satakeParameters`: at geometric Frobenius the
+  characteristic polynomial is $`(X - \alpha^{-1})(X - \beta^{-1})`.
 
-* `TauCeti.newformHeckePolynomial_eq`: the quadratic formula over the coefficient field.
-* `TauCeti.map_newformHeckePolynomial_ringHom`: the quadratic formula after mapping the
+* {forward}`TauCeti.newformHeckePolynomial_eq`: the quadratic formula over the coefficient field.
+* {forward}`TauCeti.map_newformHeckePolynomial_ringHom`: the quadratic formula after mapping the
   coefficients along a ring homomorphism.
-* `TauCeti.map_newformHeckePolynomial`: the image under the inclusion into `ℂ` is the complex
-  `GL₂` Hecke polynomial.
-* `TauCeti.roots_map_newformHeckePolynomial`: the roots of that image are the Satake parameters.
+* {forward}`TauCeti.map_newformHeckePolynomial`: the image under the inclusion into $`\mathbb{C}` is
+  the complex $`\operatorname{GL}_2` Hecke polynomial.
+* {forward}`TauCeti.roots_map_newformHeckePolynomial`: the roots of that image are the Satake
+  parameters.
 
 ## References
 
 * P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor and J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   §2.2.5, equation (2.2.6), and §2.2.20.
 -/
 
@@ -67,9 +71,9 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The coefficients `(T₀, T₁, T₂) = (1, a_p, χ(p) p^{k-2})` of the `GL₂` Hecke polynomial of a
-newform `f` at `p`, where `a_p` is the `p`-th Fourier coefficient of `f` and `χ` its nebentypus
-extended by zero. -/
+/-- The coefficients $`(T_0, T_1, T_2) = (1, a_p, \chi(p) p^{k-2})` of the $`\operatorname{GL}_2`
+Hecke polynomial of a newform {lean}`f` at {lean}`p`, where $`a_p` is the {lean}`p`-th Fourier
+coefficient of {lean}`f` and $`\chi` its nebentypus extended by zero. -/
 def glnHeckeEigenvalues (f : Newform N k) (p : ℕ) : Fin 3 → ℂ :=
   ![1, (qExpansion 1 f.toCuspForm).coeff p, f.dirichletLift p * (p : ℂ) ^ (k - 2)]
 
@@ -85,15 +89,16 @@ def glnHeckeEigenvalues (f : Newform N k) (p : ℕ) : Fin 3 → ℂ :=
     f.glnHeckeEigenvalues p 2 = f.dirichletLift p * (p : ℂ) ^ (k - 2) :=
   (rfl)
 
-/-- `p T₂ = χ(p) p^{k-1}` for `p ≠ 0`. -/
+/-- $`p T_2 = \chi(p) p^{k-1}` for $`p \ne 0`. -/
 lemma mul_glnHeckeEigenvalues_two (f : Newform N k) {p : ℕ} (hp : p ≠ 0) :
     (p : ℂ) * f.glnHeckeEigenvalues p 2 = f.dirichletLift p * (p : ℂ) ^ (k - 1) := by
   have hp' : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   rw [glnHeckeEigenvalues_two, mul_left_comm, show k - 1 = k - 2 + 1 by ring,
     zpow_add_one₀ hp', mul_comm ((p : ℂ) ^ (k - 2))]
 
-/-- **The classical and cohomological `GL₂` Hecke polynomials agree**: for `p ≠ 0`,
-`X² - T₁ X + p T₂` with `T₁ = a_p` and `T₂ = χ(p) p^{k-2}` is `X² - a_p X + χ(p) p^{k-1}`. -/
+/-- *The classical and cohomological $`\operatorname{GL}_2` Hecke polynomials agree*: for
+$`p \ne 0`, $`X^2 - T_1 X + p T_2` with $`T_1 = a_p` and $`T_2 = \chi(p) p^{k-2}` is
+$`X^2 - a_p X + \chi(p) p^{k-1}`. -/
 theorem glnHeckePolynomial_glnHeckeEigenvalues (f : Newform N k) {p : ℕ} (hp : p ≠ 0) :
     glnHeckePolynomial 2 (p : ℂ) (f.glnHeckeEigenvalues p) =
       X ^ 2 - C ((qExpansion 1 f.toCuspForm).coeff p) * X +
@@ -101,16 +106,18 @@ theorem glnHeckePolynomial_glnHeckeEigenvalues (f : Newform N k) {p : ℕ} (hp :
   rw [glnHeckePolynomial_two, mul_glnHeckeEigenvalues_two f hp, glnHeckeEigenvalues_zero,
     glnHeckeEigenvalues_one, C_1, one_mul]
 
-/-- The roots of the `GL₂` Hecke polynomial of `f` at `p ≠ 0` are the Satake parameters. -/
+/-- The roots of the $`\operatorname{GL}_2` Hecke polynomial of {lean}`f` at $`p \ne 0` are the
+Satake parameters. -/
 theorem roots_glnHeckePolynomial_glnHeckeEigenvalues (f : Newform N k) {p : ℕ} (hp : p ≠ 0) :
     (glnHeckePolynomial 2 (p : ℂ) (f.glnHeckeEigenvalues p)).roots = f.satakeParameters p := by
   rw [glnHeckePolynomial_glnHeckeEigenvalues f hp, satakeParameters_def]
 
-/-- **Geometric Frobenius for a newform.** Let `D` be a two-dimensional determinant whose
-characteristic polynomial at a unit `u`, read as arithmetic Frobenius, is the `GL₂` Hecke
-polynomial of `f` at `p`. Then its characteristic polynomial at the geometric Frobenius `u⁻¹` is
-`(X - α⁻¹)(X - β⁻¹)`, where `{α, β}` are the Satake parameters of `f` at `p`. The hypothesis
-forces `p ≠ 0` and `p` coprime to the level, since `D u = p T₂` is a unit. -/
+/-- *Geometric Frobenius for a newform.* Let {lean}`D` be a two-dimensional determinant whose
+characteristic polynomial at a unit {lean}`u`, read as arithmetic Frobenius, is the
+$`\operatorname{GL}_2` Hecke polynomial of {lean}`f` at {lean}`p`. Then its characteristic
+polynomial at the geometric Frobenius $`u^{-1}` is $`(X - \alpha^{-1})(X - \beta^{-1})`, where
+$`\{\alpha, \beta\}` are the Satake parameters of {lean}`f` at {lean}`p`. The hypothesis forces
+$`p \ne 0` and {lean}`p` coprime to the level, since $`D u = p T_2` is a unit. -/
 theorem charpoly_inv_eq_prod_satakeParameters (f : Newform N k) {p : ℕ} {R : Type*} [Semiring R]
     [Algebra ℂ R] (D : Determinant ℂ R 2) {u : Rˣ}
     (h : D.charpoly u = glnHeckePolynomial 2 (p : ℂ) (f.glnHeckeEigenvalues p)) :
@@ -153,16 +160,16 @@ open HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The `GL₂` Hecke polynomial at a positive index over the newform's coefficient field. The
-character term uses the nebentypus extended by zero. -/
+/-- The $`\operatorname{GL}_2` Hecke polynomial at a positive index over the newform's coefficient
+field. The character term uses the nebentypus extended by zero. -/
 def newformHeckePolynomial (f : Newform N k) (p : ℕ+) : (CoefficientField f)[X] :=
   glnHeckePolynomial 2 (p : CoefficientField f)
     ![1, ⟨(qExpansion 1 f.toCuspForm).coeff p, coeff_mem_CoefficientField f p⟩,
       ⟨f.dirichletLift p, dirichletLift_mem_CoefficientField f p⟩ *
         (p : CoefficientField f) ^ (k - 2)]
 
-/-- The coefficient-field polynomial maps to the complex `GL₂` Hecke polynomial under the
-coefficient field's inclusion into `ℂ`. -/
+/-- The coefficient-field polynomial maps to the complex $`\operatorname{GL}_2` Hecke polynomial
+under the coefficient field's inclusion into $`\mathbb{C}`. -/
 @[simp] theorem map_newformHeckePolynomial (f : Newform N k) (p : ℕ+) :
     (newformHeckePolynomial f p).map (algebraMap (CoefficientField f) ℂ) =
       glnHeckePolynomial 2 (p : ℂ) (f.glnHeckeEigenvalues p) := by
@@ -184,7 +191,7 @@ theorem newformHeckePolynomial_eq (f : Newform N k) (p : ℕ+) :
     map_X, map_C, map_mul, map_zpow₀, map_natCast, IntermediateField.algebraMap_apply]
 
 /-- At an index coprime to the level, the constant term uses the nebentypus at the corresponding
-unit of `ZMod N`. -/
+unit of {lean}`ZMod N`. -/
 theorem newformHeckePolynomial_eq_of_coprime (f : Newform N k) (p : ℕ+)
     (hpN : (p : ℕ).Coprime N) :
     newformHeckePolynomial f p =

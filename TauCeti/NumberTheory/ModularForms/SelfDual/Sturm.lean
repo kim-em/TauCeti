@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.ModularForms.SelfDual
 public import TauCeti.NumberTheory.ModularForms.SturmBound
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite test for self-duality
@@ -15,7 +18,7 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 The finite test uses the width and Sturm length of a common level for a form and its
 reflected conjugate. At a reflection-stable level one can use the original group.
 For nondiscrete strict periods,
-`ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods` reduces the test
+{name}`ModularFormClass.exists_const_of_not_discreteTopology_strictPeriods` reduces the test
 to the reality of the constant term.
 
 ## Provenance
@@ -23,8 +26,8 @@ to the reality of the constant term.
 Ramin Takloo-Bighash and Xiangmiao Yin derived the finite test from Sturm uniqueness and
 their all-coefficients criterion at the strict cusp width for arithmetic groups in
 [AINTLIB #5216](https://github.com/CBirkbeck/AINTLIB/pull/5216).
-The theorem `ModularFormClass.isSelfDual_iff_forall_im_coeff_eq_zero` in
-`TauCeti.NumberTheory.ModularForms.SelfDual` gives the all-coefficients criterion at every
+The theorem {name}`ModularFormClass.isSelfDual_iff_forall_im_coeff_eq_zero` in
+{module}`TauCeti.NumberTheory.ModularForms.SelfDual` gives the all-coefficients criterion at every
 positive strict period.
 -/
 
@@ -35,9 +38,11 @@ open scoped MatrixGroups ModularForm Pointwise
 
 namespace ModularFormClass
 
-/-- Let `H` lie in both `Γ` and its reflected conjugate `J⁻¹ΓJ`, with `H ∩ SL₂(ℤ)` of finite
-index in `SL₂(ℤ)`. A weight-`k` form `f` on `Γ` is self-dual if and only if every coefficient of
-its expansion at `H.strictWidthInfty` with index `n < ModularForm.sturmLength H k` is real. -/
+/-- Let {lean}`H` lie in both {lean}`Γ` and its reflected conjugate $`J^{-1} \Gamma J`, with
+$`H \cap \operatorname{SL}_2(\mathbb{Z})` of finite index in $`\operatorname{SL}_2(\mathbb{Z})`. A
+weight-{lean}`k` form {lean}`f` on {lean}`Γ` is self-dual if and only if every coefficient of its
+expansion at {lean}`H.strictWidthInfty` with index {forward_lean}`n < ModularForm.sturmLength H k`
+is real. -/
 theorem isSelfDual_iff_forall_lt_sturmLength_im_coeff_eq_zero_of_le
     {Γ H : Subgroup (GL (Fin 2) ℝ)} [H.IsFiniteRelIndex 𝒮ℒ]
     (hΓ : H ≤ Γ) (hJ : H ≤ ConjAct.toConjAct J⁻¹ • Γ) {k : ℤ}

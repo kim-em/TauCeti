@@ -10,25 +10,31 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `S`-transformation of the complex extension of a slash-invariant form
+# The $`S`-transformation of the complex extension of a slash-invariant form
 
-For a weight-`k` slash-invariant form `f` whose group `Γ ≤ GL(2, ℝ)` contains the image of
-`S = !![0, -1; 1, 0]`, the transformation law `f (S • τ) = τ ^ k * f τ` transports through
-`ofComplex` to the identity `(⇑f ∘ ofComplex) (-1 / w) = w ^ k * (⇑f ∘ ofComplex) w` on the
-open upper half-plane. Through the same identity the extension is differentiable at `w` exactly
-when it is differentiable at `-1 / w`, and differentiating it expresses the logarithmic
-derivative at `w` through the logarithmic derivative at `-1 / w` up to the weight term `k / w` —
+For a weight-$`k` slash-invariant form $`f` whose group
+$`\Gamma \le \operatorname{GL}(2, \mathbb{R})` contains the image of
+{forward_lean}`S = !![0, -1; 1, 0]`, the transformation law
+$`f(S \cdot \tau) = \tau^k \cdot f(\tau)` transports through
+{name (full := UpperHalfPlane.ofComplex)}`ofComplex` to the identity
+{lean}`∀ (F : Type) [FunLike F UpperHalfPlane ℂ] (f : F) (k : ℤ) (w : ℂ), (⇑f ∘ UpperHalfPlane.ofComplex) (-1 / w) = w ^ k * (⇑f ∘ UpperHalfPlane.ofComplex) w`
+on the open upper half-plane. Through the same identity the extension is differentiable at $`w`
+exactly when it is differentiable at $`-1 / w`, and differentiating it expresses the logarithmic
+derivative at $`w` through the logarithmic derivative at $`-1 / w` up to the weight term $`k / w` —
 the integrand identity behind the arc self-pairing of the valence-formula contour integral.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.comp_ofComplex_S_transform`: the `S`-transformation law of
-  `⇑f ∘ ofComplex`.
-* `TauCeti.ModularForm.differentiableAt_comp_ofComplex_S_transform_iff`: differentiability
-  at `-1 / w` is equivalent to differentiability at `w`.
-* `TauCeti.ModularForm.logDeriv_comp_ofComplex_S_transform`: the `S`-transformation law
+* {forward}`TauCeti.ModularForm.comp_ofComplex_S_transform`: the $`S`-transformation law of
+  $`f \circ \operatorname{ofComplex}`.
+* {forward}`TauCeti.ModularForm.differentiableAt_comp_ofComplex_S_transform_iff`: differentiability
+  at $`-1 / w` is equivalent to differentiability at $`w`.
+* {forward}`TauCeti.ModularForm.logDeriv_comp_ofComplex_S_transform`: the $`S`-transformation law
   of the logarithmic derivative.
 -/
 
@@ -44,7 +50,7 @@ namespace ModularForm
 
 variable {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
-/-- The `S`-transformation law of the complex extension of a slash-invariant form, at the
+/-- The $`S`-transformation law of the complex extension of a slash-invariant form, at the
 points of the open upper half-plane. -/
 theorem comp_ofComplex_S_transform [SlashInvariantFormClass F Γ k] (f : F)
     (hS : (ModularGroup.S : GL (Fin 2) ℝ) ∈ Γ) {w : ℂ} (hw : 0 < w.im) :
@@ -61,8 +67,8 @@ theorem comp_ofComplex_S_transform [SlashInvariantFormClass F Γ k] (f : F)
   field_simp
 
 /-- Differentiability of the complex extension of a slash-invariant form transports
-across the `S`-orbit: at a point `w` of the open upper half-plane, the extension is
-differentiable at `-1 / w` if and only if it is differentiable at `w`. -/
+across the $`S`-orbit: at a point {lean}`w` of the open upper half-plane, the extension is
+differentiable at $`-1 / w` if and only if it is differentiable at {lean}`w`. -/
 theorem differentiableAt_comp_ofComplex_S_transform_iff [SlashInvariantFormClass F Γ k]
     (f : F) (hS : (ModularGroup.S : GL (Fin 2) ℝ) ∈ Γ) {w : ℂ} (hw : 0 < w.im) :
     DifferentiableAt ℂ (⇑f ∘ ofComplex) (-1 / w) ↔
@@ -85,7 +91,7 @@ theorem differentiableAt_comp_ofComplex_S_transform_iff [SlashInvariantFormClass
   exact (hcomp.div (differentiableAt_zpow.mpr (.inl hiw0))
     (zpow_ne_zero k hiw0)).congr_of_eventuallyEq heq
 
-/-- The `S`-transformation law of the logarithmic derivative of the complex extension of
+/-- The $`S`-transformation law of the logarithmic derivative of the complex extension of
 a slash-invariant form, at points of the open upper half-plane where the extension is
 differentiable and does not vanish. -/
 theorem logDeriv_comp_ofComplex_S_transform [SlashInvariantFormClass F Γ k] (f : F)

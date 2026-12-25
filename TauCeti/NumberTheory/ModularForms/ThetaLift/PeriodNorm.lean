@@ -8,19 +8,21 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.Matrix.DualBounds.Exponential
 
+set_option doc.verso true
+
 /-!
 # Squared lengths from conjugated theta-lift periods
 
 A period identity tests a lift against vectors of the dual weight. The rational pairing
-matrix is fixed by every field automorphism of `ℂ`. The pointwise period bounds therefore
+matrix is fixed by every field automorphism of $`\mathbb{C}`. The pointwise period bounds therefore
 control the length of each conjugated lift, without assuming that the automorphism
 preserves complex conjugation or norms. The numerator from denominator clearing, including
 the hook factor, enters the length estimate through its squared absolute value.
 
-This is the archimedean estimate of `New.Data.exists_lowerChain_integral_and_weylNormSq_le`
-and `New.Data.exists_span_short_lifts_eq_top`, using the dual-pairing argument of
-`New.Data.weylNormSq_le_of_dualPairing`, in
-[`New/Determinant/AuxiliaryForms/SpanningForms.lean` of grh-lean][short-proof].
+This is the archimedean estimate of the source's lemma that produces an integral lower chain with
+bounded Weyl norm and the source's lemma that short lifts span the whole space, using the
+dual-pairing argument of the source's lemma bounding the Weyl norm by a dual pairing, in
+[grh-lean's source file on spanning auxiliary forms for the determinant][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
 -/
@@ -31,10 +33,10 @@ open Matrix Real
 
 namespace TauCeti.ThetaLift
 
-/-- The last-path period estimate gives the bound `exp (x^202 * b^2)` for a normalized
-lift of a short form. The rational factor `q` is the clearing numerator (the hook factor
-included), and `ε` permits a vanishing period identity. The budget for `q` is joint with
-the period cost, while the short input form contributes only `x^99 * b^2` to the exponent. -/
+/-- The last-path period estimate gives the bound {lean}`exp (x^202 * b^2)` for a normalized
+lift of a short form. The rational factor {lean}`q` is the clearing numerator (the hook factor
+included), and {lean}`ε` permits a vanishing period identity. The budget for {lean}`q` is joint with
+the period cost, while the short input form contributes only $`x^{99} \cdot b^2` to the exponent. -/
 theorem re_dotProduct_mulVec_comp_le_exp_of_lastPathPeriod {m n : Type*} [Fintype m] [Fintype n]
     {P : Matrix m n ℚ} {G : Matrix n n ℂ} {H : Matrix m m ℂ} {A : Matrix m n ℂ}
     (hP : P.map (algebraMap ℚ ℂ) = H * A) (hG : G = Aᴴ * H * A)

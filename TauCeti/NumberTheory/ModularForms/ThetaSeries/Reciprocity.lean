@@ -7,46 +7,54 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Asymptotics
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reciprocity law for Gauss sums of an even lattice
 
-Let `L` be an even lattice in a real inner product space `E` of even dimension `n = 2k`, and write
-`e(x) = exp (2 π i x)`. For positive integers `a` and `c`, the Gauss sum
-`G_L(a, c) = ∑_{y ∈ L/cL} e(a ‖y‖² / (2c))` (`ZLattice.gaussSum`) satisfies the **reciprocity law**
+Let $`L` be an even lattice in a real inner product space $`E` of even dimension $`n = 2k`, and
+write $`e(x) = \exp(2 \pi i x)`. For positive integers $`a` and $`c`, the Gauss sum
+$`G_L(a, c) = \sum_{y \in L/cL} e(a \|y\|^2 / (2c))` ({name}`ZLattice.gaussSum`) satisfies the
+*reciprocity law*
 
-`G_L(a, c) = (c/a)^k (covol L)⁻¹ e(n/8) ∑_{y ∈ L^∨/aL} e(-c ‖y‖² / (2a))`,
+$`G_L(a, c) = (c/a)^k (\operatorname{covol} L)^{-1} e(n/8) \sum_{y \in L^\vee/aL} e(-c \|y\|^2 / (2a))`,
 
-which exchanges the modulus `c` and the coefficient `a` at the price of passing to the dual
-lattice `L^∨`. Here `e(n/8) = i^k`, and `(covol L)⁻¹ = (det L)^{-1/2}` is the inverse square root
-of the order of the discriminant group `L^∨/L`
-(`ZLattice.IsIntegral.inv_covolume_eq_inv_sqrt_card_discriminantGroup`). No coprimality of `a` and
-`c` is needed.
+which exchanges the modulus $`c` and the coefficient $`a` at the price of passing to the dual
+lattice $`L^\vee`. Here $`e(n/8) = i^k`, and $`(\operatorname{covol} L)^{-1} = (\det L)^{-1/2}` is
+the inverse square root of the order of the discriminant group $`L^\vee/L`
+({name}`ZLattice.IsIntegral.inv_covolume_eq_inv_sqrt_card_discriminantGroup`). No coprimality of
+$`a` and $`c` is needed.
 
-The proof is analytic. The behaviour of `t^k Θ_L(a/c + i t)` as `t → 0⁺` is computed in two ways.
-Splitting `L` into its classes modulo `cL` gives the limit `G_L(a, c) / (c^{2k} covol L)`
-(`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`). On the other hand, the inversion law
-`Θ_L(z) = (covol L)⁻¹ (-i)^k (-1/z)^k Θ_{L^∨}(-1/z)` moves the point `z = a/c + i t` to
-`-1/z = -c/a + ε`, where `ε = -1/w` with `w = -a/c + i a² / (c² t)`, so `ε` tends to the cusp `0`
-with `im (-1/ε) → ∞`. Splitting `L^∨` into its classes modulo `aL` then gives the limit
-`(a/c)^k i^k (∑_{y ∈ L^∨/aL} e(-c ‖y‖² / (2a))) / (a^{2k} covol(L)²)`, by the asymptotic
-`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_dual_vadd_comap_S`. Comparing the two limits gives
-the law. The comparison is between limits of sums, not of their leading terms alone: `G_L(a, c)`
-may vanish while `Θ_L(a/c + i t)` does not.
+The proof is analytic. The behaviour of $`t^k \Theta_L(a/c + i t)` as $`t \to 0^+` is computed in
+two ways. Splitting $`L` into its classes modulo $`cL` gives the limit
+$`G_L(a, c) / (c^{2k} \operatorname{covol} L)`
+({name}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_nhdsGT`). On the other hand, the inversion law
+$`\Theta_L(z) = (\operatorname{covol} L)^{-1} (-i)^k (-1/z)^k \Theta_{L^\vee}(-1/z)` moves the point
+$`z = a/c + i t` to $`-1/z = -c/a + \varepsilon`, where $`\varepsilon = -1/w` with
+$`w = -a/c + i a^2 / (c^2 t)`, so $`\varepsilon` tends to the cusp $`0` with
+$`im (-1/\varepsilon) \to \infty`. Splitting $`L^\vee` into its classes modulo $`aL` then gives the
+limit
+$`(a/c)^k i^k \left(\sum_{y \in L^\vee/aL} e(-c \|y\|^2 / (2a))\right) / (a^{2k} \operatorname{covol}(L)^2)`,
+by the asymptotic {name}`ZLattice.IsEven.tendsto_pow_mul_thetaSeries_dual_vadd_comap_S`. Comparing
+the two limits gives the law. The comparison is between limits of sums, not of their leading terms
+alone: $`G_L(a, c)` may vanish while $`\Theta_L(a/c + i t)` does not.
 
-At `a = c = 1` the left side is `1`, and complex conjugation gives **Milgram's formula**
-`∑_{γ ∈ L^∨/L} e(‖γ‖² / 2) = √|L^∨/L| · e(n/8)` for a positive definite even lattice
-(`ZLattice.IsEven.sum_discriminantQuadraticChar`).
+At $`a = c = 1` the left side is $`1`, and complex conjugation gives *Milgram's formula*
+$`\sum_{\gamma \in L^\vee/L} e(\|\gamma\|^2 / 2) = \sqrt{|L^\vee/L|} \cdot e(n/8)` for a positive
+definite even lattice
+({name (scope := "TauCeti.NumberTheory.ModularForms.ThetaSeries.Milgram")}`ZLattice.IsEven.sum_discriminantQuadraticChar`).
 
 ## Main statements
 
-* `ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`: the reciprocity law for the Gauss sums of an
-  even lattice of even rank.
+* {forward}`ZLattice.IsEven.gaussSum_eq_mul_dualGaussSum`: the reciprocity law for the Gauss sums of
+  an even lattice of even rank.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Springer, 1973, Appendix 4.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Springer, 1973, Appendix 4.
 -/
 
 public section
@@ -67,8 +75,8 @@ section Covolume
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The point `w = -a/c + i a² / (c² t)` of `ℍ`, for `t > 0`. Its image `ε = -1/w` under `S`
-satisfies `-1/(a/c + i t) = -c/a + ε`. -/
+/-- The point $`w = -a/c + i a^2 / (c^2 t)` of $`\mathbb{H}`, for $`t > 0`. Its image
+$`\varepsilon = -1/w` under $`S` satisfies $`-1/(a/c + i t) = -c/a + \varepsilon`. -/
 private noncomputable def recipPoint (a c : ℕ) (t : ℝ) : ℍ :=
   ofComplex (-((a : ℂ) / c) + I * ((a : ℂ) ^ 2 / (c ^ 2 * t)))
 
@@ -91,7 +99,8 @@ private theorem coe_recipPoint {a c : ℕ} [NeZero a] [NeZero c] {t : ℝ} (ht :
   rw [recipPoint, ofComplex_apply_of_im_pos him, UpperHalfPlane.coe_mk]
 
 omit hL in
-/-- As `t → 0⁺`, the points `S • w` tend to the cusp `0`, since `im w = a² / (c² t) → ∞`. -/
+/-- As $`t \to 0^+`, the points $`S \cdot w` tend to the cusp $`0`, since
+$`im w = a^2 / (c^2 t) \to \infty`. -/
 private theorem tendsto_S_smul_recipPoint (a c : ℕ) [NeZero a] [NeZero c] :
     Tendsto (fun t : ℝ ↦ ModularGroup.S • recipPoint a c t) (𝓝[>] 0)
       (comap (ModularGroup.S • ·) atImInfty) := by
@@ -107,8 +116,8 @@ private theorem tendsto_S_smul_recipPoint (a c : ℕ) [NeZero a] [NeZero c] :
   field_simp
 
 omit hL in
-/-- With `z = a/c + i t` and `w = -a/c + i a² / (c² t)`: `-1/z = -c/a - 1/w` and
-`t (-1/z) = (i a / c) (-1/w)`. Both follow from `t w = (i a / c) z`. -/
+/-- With $`z = a/c + i t` and $`w = -a/c + i a^2 / (c^2 t)`: $`-1/z = -c/a - 1/w` and
+$`t (-1/z) = (i a / c) (-1/w)`. Both follow from $`t w = (i a / c) z`. -/
 private theorem neg_inv_eq {a c t : ℂ} (ha : a ≠ 0) (hc : c ≠ 0) (ht : t ≠ 0)
     (hq : a + I * c * t ≠ 0) :
     -(a / c + I * t)⁻¹ = -c / a + -(-(a / c) + I * (a ^ 2 / (c ^ 2 * t)))⁻¹ ∧
@@ -124,8 +133,8 @@ private theorem neg_inv_eq {a c t : ℂ} (ha : a ≠ 0) (hc : c ≠ 0) (ht : t �
   · field_simp
 
 omit hL in
-/-- The point `-1/(a/c + i t)` is `-c/a + ε` with `ε = S • w`, and
-`t (-1/(a/c + i t)) = (i a/c) ε`. -/
+/-- The point $`-1/(a/c + i t)` is $`-c/a + \varepsilon` with $`\varepsilon = S \cdot w`, and
+$`t (-1/(a/c + i t)) = (i a/c) \varepsilon`. -/
 private theorem S_smul_ofComplex_eq {a c : ℕ} [NeZero a] [NeZero c] {t : ℝ} (ht : 0 < t) :
     ModularGroup.S • ofComplex ((a : ℂ) / c + I * t) =
         (((-(c : ℤ) : ℤ) : ℝ) / a) +ᵥ (ModularGroup.S • recipPoint a c t) ∧
@@ -148,9 +157,10 @@ private theorem S_smul_ofComplex_eq {a c : ℕ} [NeZero a] [NeZero c] {t : ℝ} 
     ring
   · rw [hS, hS, ofComplex_apply_of_im_pos him, UpperHalfPlane.coe_mk, coe_recipPoint ht, h₂]
 
-/-- **The other side of the reciprocity law**: if `dim E = 2k`, then for positive integers `a` and
-`c`, `t^k Θ_L(a/c + i t) → (a/c)^k (covol L)⁻¹ i^k S / (a^{2k} covol L)` as `t → 0⁺`, where
-`S = ∑_{y ∈ L^∨/aL} e(-c ‖y‖² / (2a))`. -/
+/-- *The other side of the reciprocity law*: if $`\dim E = 2k`, then for positive integers {lean}`a`
+and {lean}`c`,
+$`t^k \Theta_L(a/c + i t) \to (a/c)^k (\operatorname{covol} L)^{-1} i^k S / (a^{2k} \operatorname{covol} L)`
+as $`t \to 0^+`, where $`S = \sum_{y \in L^\vee/aL} e(-c \|y\|^2 / (2a))`. -/
 private theorem tendsto_pow_mul_thetaSeries_nhdsGT_dual (hk : finrank ℝ E = 2 * k) (a c : ℕ)
     [NeZero a] [NeZero c] [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] :
     Tendsto (fun t : ℝ ↦ (t : ℂ) ^ k * thetaSeries L (ofComplex ((a : ℂ) / c + I * t)))
@@ -181,10 +191,10 @@ private theorem tendsto_pow_mul_thetaSeries_nhdsGT_dual (hk : finrank ℝ E = 2 
         rw [h₂]; simp only [mul_pow]; ring
     _ = _ := by rw [mul_pow]; ring
 
-/-- **The reciprocity law for the Gauss sums of an even lattice.** If `L` is an even lattice and
-`dim E = 2k`, then for positive integers `a` and `c`,
-`G_L(a, c) = (c/a)^k (covol L)⁻¹ i^k ∑_{y ∈ L^∨/aL} e(-c ‖y‖² / (2a))`.
-Here `i^k = e(n/8)` for `n = 2k`, and `(covol L)⁻¹ = (det L)^{-1/2}`. -/
+/-- *The reciprocity law for the Gauss sums of an even lattice.* If {lean}`L` is an even lattice and
+$`\dim E = 2k`, then for positive integers {lean}`a` and {lean}`c`,
+$`G_L(a, c) = (c/a)^k (\operatorname{covol} L)^{-1} i^k \sum_{y \in L^\vee/aL} e(-c \|y\|^2 / (2a))`.
+Here $`i^k = e(n/8)` for $`n = 2k`, and $`(\operatorname{covol} L)^{-1} = (\det L)^{-1/2}`. -/
 theorem gaussSum_eq_mul_dualGaussSum (hk : finrank ℝ E = 2 * k) (a c : ℕ) [NeZero a] [NeZero c]
     [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] :
     gaussSum L hL a c =

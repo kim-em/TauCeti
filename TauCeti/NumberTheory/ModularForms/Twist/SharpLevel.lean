@@ -8,51 +8,61 @@ module
 public import TauCeti.NumberTheory.ModularForms.Twist.Basic
 
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twists at the level of Atkin–Li
 
-Let `f ∈ M_k(Γ₁(N), χ)` and let `ψ` be a Dirichlet character modulo `M`. The twist
-`f ⊗ ψ = ∑ ψ(n) aₙ(f) qⁿ` of `ModularForm.twist` is built at a level `L` with `N M ∣ L` and
-`M² ∣ L`, which is what a form for `Γ₁(N)` without a nebentypus needs. For a form with nebentypus
-`χ` a smaller level suffices: `f ⊗ ψ ∈ M_k(Γ₁(L), χψ²)` as soon as
+Let $`f \in M_k(\Gamma_1(N), \chi)` and let $`\psi` be a Dirichlet character modulo $`M`. The twist
+$`f \otimes \psi = \sum \psi(n) a_n(f) q^n` of {name}`ModularForm.twist` is built at a level $`L`
+with $`N M \mid L` and $`M^2 \mid L`, which is what a form for $`\Gamma_1(N)` without a nebentypus
+needs. For a form with nebentypus $`\chi` a smaller level suffices:
+$`f \otimes \psi \in M_k(\Gamma_1(L), \chi\psi^2)` as soon as
 
-`N ∣ L`, `M · cond(χψ) ∣ L` and `M² ∣ L`,
+$`N \mid L`, $`M \cdot \operatorname{cond}(\chi\psi) \mid L` and $`M^2 \mid L`,
 
-where `cond(χψ)` is the conductor of the product of `χ` and `ψ` at the common modulus `lcm(N, M)`
-(`DirichletCharacter.mul`). For primitive `ψ` of conductor `r = M` the least such level is
-`lcm(N, r · cond(χψ), r²)`, the level of Atkin–Li. For imprimitive `ψ` the modulus `M` enters, not
-the conductor of `ψ`: twisting by the trivial character modulo `2` deletes the even coefficients
-of `Δ`, so the result is not of level `1`.
+where $`\operatorname{cond}(\chi\psi)` is the conductor of the product of $`\chi` and $`\psi` at the
+common modulus $`\operatorname{lcm}(N, M)` ({name}`DirichletCharacter.mul`). For primitive $`\psi`
+of conductor $`r = M` the least such level is
+$`\operatorname{lcm}(N, r \cdot \operatorname{cond}(\chi\psi), r^2)`, the level of Atkin–Li. For
+imprimitive $`\psi` the modulus $`M` enters, not the conductor of $`\psi`: twisting by the trivial
+character modulo $`2` deletes the even coefficients of $`\Delta`, so the result is not of level
+$`1`.
 
-Moving the translation by `a / M` past `γ ∈ Γ₀(L)` gives a matrix of `Γ₀(N)` whose lower-right
-entry agrees with that of `γ` modulo the conductor of `χ` once `M · cond(χ) ∣ L`
-(`ModularForm.coe_twist_mem_functionCharSpace`). At a level divisible by `M²` this is equivalent
-to `M · cond(χψ) ∣ L`, because `χ` and `χψ` differ by `ψ`, whose conductor divides `M`
-(`DirichletCharacter.mul_conductor_dvd_iff_mul_conductor_mul_dvd`). So the twisted function is
-invariant under `Γ₁(L)`, and since congruence subgroups all have the cusps of `SL(2, ℤ)`, the
-twist built at the auxiliary level `L M` is a form for `Γ₁(L)` (`ModularForm.ofSlashInvariant`).
+Moving the translation by $`a / M` past $`\gamma \in \Gamma_0(L)` gives a matrix of $`\Gamma_0(N)`
+whose lower-right entry agrees with that of $`\gamma` modulo the conductor of $`\chi` once
+$`M \cdot \operatorname{cond}(\chi) \mid L` ({name}`ModularForm.coe_twist_mem_functionCharSpace`).
+At a level divisible by $`M^2` this is equivalent to
+$`M \cdot \operatorname{cond}(\chi\psi) \mid L`, because $`\chi` and $`\chi\psi` differ by $`\psi`,
+whose conductor divides $`M`
+({name}`DirichletCharacter.mul_conductor_dvd_iff_mul_conductor_mul_dvd`). So the twisted function is
+invariant under $`\Gamma_1(L)`, and since congruence subgroups all have the cusps of
+$`\operatorname{SL}(2, \mathbb{Z})`, the twist built at the auxiliary level $`L M` is a form for
+$`\Gamma_1(L)` ({name}`ModularForm.ofSlashInvariant`).
 
 ## Main definitions
 
-* `ModularForm.twistCharSpace`, `CuspForm.twistCharSpace`: twisting by `ψ` as a `ℂ`-linear map
-  `M_k(Γ₁(N), χ) → M_k(Γ₁(L), χψ²)`, respectively `S_k(Γ₁(N), χ) → S_k(Γ₁(L), χψ²)`, at every
-  level `L` divisible by `N`, `M · cond(χψ)` and `M²`.
+* {forward}`ModularForm.twistCharSpace`, {forward}`CuspForm.twistCharSpace`: twisting by $`\psi` as
+  a $`\mathbb{C}`-linear map $`M_k(\Gamma_1(N), \chi) \to M_k(\Gamma_1(L), \chi\psi^2)`,
+  respectively $`S_k(\Gamma_1(N), \chi) \to S_k(\Gamma_1(L), \chi\psi^2)`, at every level $`L`
+  divisible by $`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`.
 
 ## Main results
 
-* `ModularForm.twistCharSpace_apply`, `ModularForm.coe_twistCharSpace`,
-  `ModularForm.qExpansion_twistCharSpace_coeff`, and their `CuspForm` versions: the image of `f`
-  is the twist `f ⊗ ψ`, with `aₙ(f ⊗ ψ) = ψ(n) aₙ(f)`.
-* `CuspForm.cuspToModFormCharSpace_twistCharSpace`: the two twists commute with the inclusion of
-  cusp forms into modular forms.
+* {forward}`ModularForm.twistCharSpace_apply`, {forward}`ModularForm.coe_twistCharSpace`,
+  {forward}`ModularForm.qExpansion_twistCharSpace_coeff`, and their {name}`CuspForm` versions: the
+  image of $`f` is the twist $`f \otimes \psi`, with $`a_n(f \otimes \psi) = \psi(n) a_n(f)`.
+* {forward}`CuspForm.cuspToModFormCharSpace_twistCharSpace`: the two twists commute with the
+  inclusion of cusp forms into modular forms.
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), Theorem 3.1.
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Proposition 3.64,
-  for the level `N M²`.
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Proposition 3.64,
+  for the level $`N M^2`.
 -/
 
 public noncomputable section
@@ -65,8 +75,8 @@ variable {M N L : ℕ} {k : ℤ}
 
 namespace ModularForm
 
-/-- The twist of a form with nebentypus `χ`, built at the auxiliary level `L M`, transforms by
-`χψ²` under `Γ₀(L)` at every level `L` of Atkin–Li. -/
+/-- The twist of a form with nebentypus {lean}`χ`, built at the auxiliary level $`L M`, transforms
+by $`\chi\psi^2` under $`\Gamma_0(L)` at every level {lean}`L` of Atkin–Li. -/
 private lemma coe_twist_mem_functionCharSpace_of_dvd [NeZero M] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -79,12 +89,15 @@ private lemma coe_twist_mem_functionCharSpace_of_dvd [NeZero M] (ψ : DirichletC
 
 -- The character is written with `MulChar.equivToUnitHom ψ`, the simp-normal form of
 -- `ψ.toUnitHom` (`MulChar.toUnitHom_eq`), so that the lemmas below can be `@[simp]`.
-/-- **Twisting at the level of Atkin–Li.** For a Dirichlet character `ψ` modulo `M` and a level
-`L` divisible by `N`, `M · cond(χψ)` and `M²`, twisting by `ψ` is a `ℂ`-linear map
-`M_k(Γ₁(N), χ) → M_k(Γ₁(L), χψ²)`, both characters read at level `L`, where `cond(χψ)` is the
-conductor of the product of `χ` and `ψ` at the common modulus. The image of `f` is the twist
-`f ⊗ ψ = ∑ ψ(n) aₙ(f) qⁿ` (`coe_twistCharSpace`, `qExpansion_twistCharSpace_coeff`). For primitive
-`ψ` of conductor `r = M`, the least such level is `lcm(N, r · cond(χψ), r²)`. -/
+/-- *Twisting at the level of Atkin–Li.* For a Dirichlet character {lean}`ψ` modulo {lean}`M` and a
+level {lean}`L` divisible by {lean}`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and $`M^2`,
+twisting by {lean}`ψ` is a $`\mathbb{C}`-linear map
+$`M_k(\Gamma_1(N), \chi) \to M_k(\Gamma_1(L), \chi\psi^2)`, both characters read at level {lean}`L`,
+where $`\operatorname{cond}(\chi\psi)` is the conductor of the product of {lean}`χ` and {lean}`ψ` at
+the common modulus. The image of $`f` is the twist $`f \otimes \psi = \sum \psi(n) a_n(f) q^n`
+({forward}`coe_twistCharSpace`, {forward}`qExpansion_twistCharSpace_coeff`). For primitive {lean}`ψ`
+of conductor $`r = M`, the least such level is
+$`\operatorname{lcm}(N, r \cdot \operatorname{cond}(\chi\psi), r^2)`. -/
 def twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M) {χ : (ZMod N)ˣ →* ℂˣ}
     (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L) :
@@ -104,7 +117,8 @@ def twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M) {χ : (
       _root_.map_smul, RingHom.id_apply]
 
 /-- The defining formula of the twist at the level of Atkin–Li:
-`(f ⊗ ψ)(τ) = M⁻¹ ∑ₐ 𝓕ψ(a) f(τ + a / M)`, as for `ModularForm.twist`. -/
+$`(f \otimes \psi)(\tau) = M^{-1} \sum_a \mathcal{F}\psi(a) f(\tau + a / M)`, as for
+{name}`ModularForm.twist`. -/
 @[simp]
 lemma twistCharSpace_apply [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
@@ -115,8 +129,8 @@ lemma twistCharSpace_apply [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
         𝓕 ψ a * (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (((a.val : ℝ) / M) +ᵥ τ) := by
   simp only [twistCharSpace, LinearMap.coe_mk, AddHom.coe_mk, coe_ofSlashInvariant, twist_apply]
 
-/-- The twist at the level of Atkin–Li is the twist `f ⊗ ψ` of `ModularForm.twist`, built at any
-level `L'` with `N M ∣ L'` and `M² ∣ L'`. -/
+/-- The twist at the level of Atkin–Li is the twist $`f \otimes \psi` of {name}`ModularForm.twist`,
+built at any level {lean}`L'` with $`N M \mid L'` and $`M^2 \mid L'`. -/
 lemma coe_twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -126,7 +140,8 @@ lemma coe_twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
   ext τ
   rw [twistCharSpace_apply, twist_apply]
 
-/-- **The coefficients of the twist at the level of Atkin–Li**: `aₙ(f ⊗ ψ) = ψ(n) aₙ(f)`. -/
+/-- *The coefficients of the twist at the level of Atkin–Li*:
+$`a_n(f \otimes \psi) = \psi(n) a_n(f)`. -/
 @[simp]
 lemma qExpansion_twistCharSpace_coeff [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
@@ -141,8 +156,8 @@ end ModularForm
 
 namespace CuspForm
 
-/-- The cusp-form twist of a form with nebentypus `χ`, built at the auxiliary level `L M`,
-transforms by `χψ²` under `Γ₀(L)` at every level `L` of Atkin–Li. -/
+/-- The cusp-form twist of a form with nebentypus {lean}`χ`, built at the auxiliary level $`L M`,
+transforms by $`\chi\psi^2` under $`\Gamma_0(L)` at every level {lean}`L` of Atkin–Li. -/
 private lemma coe_twist_mem_functionCharSpace_of_dvd [NeZero M] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -154,9 +169,11 @@ private lemma coe_twist_mem_functionCharSpace_of_dvd [NeZero M] (ψ : DirichletC
   exact ModularForm.coe_twist_mem_functionCharSpace_of_dvd ψ hNL hML hcL
     ((coe_mem_modFormCharSpace_iff k χ f).mpr hf)
 
-/-- **Twisting cusp forms at the level of Atkin–Li.** For a Dirichlet character `ψ` modulo `M`
-and a level `L` divisible by `N`, `M · cond(χψ)` and `M²`, twisting by `ψ` is a `ℂ`-linear map
-`S_k(Γ₁(N), χ) → S_k(Γ₁(L), χψ²)`; see `ModularForm.twistCharSpace`. -/
+/-- *Twisting cusp forms at the level of Atkin–Li.* For a Dirichlet character {lean}`ψ` modulo
+{lean}`M` and a level {lean}`L` divisible by {lean}`N`, $`M \cdot \operatorname{cond}(\chi\psi)` and
+$`M^2`, twisting by {lean}`ψ` is a $`\mathbb{C}`-linear map
+$`S_k(\Gamma_1(N), \chi) \to S_k(\Gamma_1(L), \chi\psi^2)`; see {name}`ModularForm.twistCharSpace`.
+-/
 def twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M) {χ : (ZMod N)ˣ →* ℂˣ}
     (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L) :
@@ -176,7 +193,7 @@ def twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M) {χ : (
       _root_.map_smul, RingHom.id_apply]
 
 /-- The defining formula of the cusp-form twist at the level of Atkin–Li:
-`(f ⊗ ψ)(τ) = M⁻¹ ∑ₐ 𝓕ψ(a) f(τ + a / M)`. -/
+$`(f \otimes \psi)(\tau) = M^{-1} \sum_a \mathcal{F}\psi(a) f(\tau + a / M)`. -/
 @[simp]
 lemma twistCharSpace_apply [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
@@ -187,8 +204,8 @@ lemma twistCharSpace_apply [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
         𝓕 ψ a * (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (((a.val : ℝ) / M) +ᵥ τ) := by
   simp only [twistCharSpace, LinearMap.coe_mk, AddHom.coe_mk, coe_ofSlashInvariant, twist_apply]
 
-/-- The cusp-form twist at the level of Atkin–Li is the twist `f ⊗ ψ` of `CuspForm.twist`, built
-at any level `L'` with `N M ∣ L'` and `M² ∣ L'`. -/
+/-- The cusp-form twist at the level of Atkin–Li is the twist $`f \otimes \psi` of
+{name}`CuspForm.twist`, built at any level {lean}`L'` with $`N M \mid L'` and $`M^2 \mid L'`. -/
 lemma coe_twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
     (hcL : M * (DirichletCharacter.mul (MulChar.ofUnitHom χ) ψ).conductor ∣ L)
@@ -198,8 +215,8 @@ lemma coe_twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
   ext τ
   rw [twistCharSpace_apply, twist_apply]
 
-/-- **The coefficients of the cusp-form twist at the level of Atkin–Li**:
-`aₙ(f ⊗ ψ) = ψ(n) aₙ(f)`. -/
+/-- *The coefficients of the cusp-form twist at the level of Atkin–Li*:
+$`a_n(f \otimes \psi) = \psi(n) a_n(f)`. -/
 @[simp]
 lemma qExpansion_twistCharSpace_coeff [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)
     {χ : (ZMod N)ˣ →* ℂˣ} (hNL : N ∣ L) (hML : M * M ∣ L)
@@ -210,7 +227,7 @@ lemma qExpansion_twistCharSpace_coeff [NeZero M] [NeZero L] (ψ : DirichletChara
   rw [coe_twistCharSpace ψ hNL hML hcL f (mul_dvd_mul_right hNL M)
     (mul_dvd_mul_right (dvd_of_mul_left_dvd hML) M), qExpansion_twist_coeff]
 
-/-- Twisting at the level of Atkin–Li commutes with the inclusion `cuspToModFormCharSpace` of
+/-- Twisting at the level of Atkin–Li commutes with the inclusion {name}`cuspToModFormCharSpace` of
 cusp forms into modular forms. -/
 @[simp]
 lemma cuspToModFormCharSpace_twistCharSpace [NeZero M] [NeZero L] (ψ : DirichletCharacter ℂ M)

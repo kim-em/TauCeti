@@ -10,87 +10,95 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
 public import TauCeti.NumberTheory.ModularForms.Newforms.Old.AtPrime
 public import TauCeti.NumberTheory.ModularForms.Newforms.PrimeDecomposition
 public import TauCeti.NumberTheory.ModularForms.Newforms.SupportAwayFromLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong multiplicity one
 
-Two newforms of level `N`, weight `k` and the same nebentypus whose eigenvalues agree at every
-prime `p ∤ N` outside a finite set are equal (Miyake, Theorem 4.6.12). The finite slack is what
-makes the statement *strong*: nothing at all is assumed at the primes dividing the level, nor at
+Two newforms of level $`N`, weight $`k` and the same nebentypus whose eigenvalues agree at every
+prime $`p \nmid N` outside a finite set are equal (Miyake, Theorem 4.6.12). The finite slack is what
+makes the statement _strong_: nothing at all is assumed at the primes dividing the level, nor at
 finitely many good primes, and so in particular at finitely many good indices.
 
-The same argument, run on `f - a₁(g)⁻¹ V₁ g` (the level-raise of `g` renormalised to `a₁ = 1`)
-instead of `f - g`, rigidifies the level across divisors: a
-good Hecke eigenform `g` of a level `M ∣ N` with `a₁(g) ≠ 0` whose nebentypus induces that of a
-newform `f` of level `N`, and whose eigenvalues agree with those of `f` at every prime `p ∤ N`,
-has `M = N` (`Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`). This is the divisor-level
-case of strong multiplicity one across levels (Miyake, Theorem 4.6.19), with agreement asked at
-every good prime rather than outside a finite set.
+The same argument, run on $`f - a_1(g)^{-1} V_1 g` (the level-raise of $`g` renormalised to
+$`a_1 = 1`) instead of $`f - g`, rigidifies the level across divisors: a good Hecke eigenform $`g`
+of a level $`M \mid N` with $`a_1(g) \ne 0` whose nebentypus induces that of a newform $`f` of level
+$`N`, and whose eigenvalues agree with those of $`f` at every prime $`p \nmid N`, has $`M = N`
+({forward (full := HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq)}`Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`).
+This is the divisor-level case of strong multiplicity one across levels (Miyake, Theorem 4.6.19),
+with agreement asked at every good prime rather than outside a finite set.
 
-The difference of the two underlying cusp forms is a Hecke eigenvector, with `a₁ = 0`, at every
-prime not dividing `P N`, where `P` is the product of the exceptional primes; its coefficients
-therefore vanish at every index coprime to `P N`. A prime away from the level can be dropped from
-that condition (`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`), so they vanish at
-every index coprime to `N`, and the difference is old by the Main Lemma
-(`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`). Being a difference of
+The difference of the two underlying cusp forms is a Hecke eigenvector, with $`a_1 = 0`, at every
+prime not dividing $`P N`, where $`P` is the product of the exceptional primes; its coefficients
+therefore vanish at every index coprime to $`P N`. A prime away from the level can be dropped from
+that condition ({name}`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_mul`), so they vanish at
+every index coprime to $`N`, and the difference is old by the Main Lemma
+({name}`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`). Being a difference of
 newforms it is also new, and old and new are disjoint, so it is zero.
 
 Miyake states the theorem on the Fourier coefficients rather than the eigenvalues, at the good
 indices outside a finite set. Those coefficients also determine the nebentypus, so that form needs
-no hypothesis on it (`Newform.eq_of_forall_notMem_qExpansion_coeff_eq`, in
-`TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus`, together with its
-cross-level analogue).
+no hypothesis on it
+({name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus")}`HeckeRing.GL2.Newform.eq_of_forall_notMem_qExpansion_coeff_eq`,
+in {module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus`,
+together with its cross-level analogue).
 
-Across unrelated levels, two newforms `f`, `g` of levels `N`, `M` whose nebentypes induce the
-same character modulo `lcm N M` and whose eigenvalues agree at all but finitely many primes
-`p ∤ N M` have `N = M` (`Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`). Nothing is
-assumed at the primes dividing `N M`; the two forms are separated by the `q`-new subspaces
-(`TauCeti.cuspFormsNewAt`) at a prime `q` where the levels have different valuations. At equal
-levels the fixed-level theorem then makes them the same function
-(`Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`).
+Across unrelated levels, two newforms $`f`, $`g` of levels $`N`, $`M` whose nebentypes induce the
+same character modulo $`\operatorname{lcm}(N, M)` and whose eigenvalues agree at all but finitely
+many primes $`p \nmid N M` have $`N = M`
+({forward (full := HeckeRing.GL2.Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq)}`Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`).
+Nothing is assumed at the primes dividing $`N M`; the two forms are separated by the $`q`-new
+subspaces ({name}`TauCeti.cuspFormsNewAt`) at a prime $`q` where the levels have different
+valuations. At equal levels the fixed-level theorem then makes them the same function
+({forward (full := HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq)}`Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`).
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.eq_of_forall_notMem_prime_eigenvalue_eq`: strong multiplicity one, on
-  the eigenvalues at the primes outside a finite set.
-* `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq`: a newform is determined by its
+* {forward}`HeckeRing.GL2.Newform.eq_of_forall_notMem_prime_eigenvalue_eq`: strong multiplicity one,
+  on the eigenvalues at the primes outside a finite set.
+* {forward}`HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq`: a newform is determined by its
   eigenvalues at the primes not dividing the level.
-* `HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`: a good Hecke eigenform
-  of a divisor level `M ∣ N` with `a₁ ≠ 0` sharing the nebentypus and the good eigensystem of a
-  newform of level `N` has `M = N`.
-* `HeckeRing.GL2.Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`: two newforms of levels
-  `N` and `M` with compatible nebentypes whose eigenvalues agree at all but finitely many primes
-  `p ∤ N M` have `N = M` (Miyake, Theorem 4.6.19, for newforms).
-* `HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`: under the same
-  hypotheses, `N = M` and the two newforms are the same function.
-* `HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`: two newforms of levels
-  dividing `N`, with nebentypes inducing the same character modulo `N` and eigenvalues agreeing
-  at all but finitely many primes `p ∤ N`, have the same level and are the same function
+* {forward}`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`: a good Hecke
+  eigenform of a divisor level $`M \mid N` with $`a_1 \ne 0` sharing the nebentypus and the good
+  eigensystem of a newform of level $`N` has $`M = N`.
+* {forward}`HeckeRing.GL2.Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`: two newforms of
+  levels $`N` and $`M` with compatible nebentypes whose eigenvalues agree at all but finitely many
+  primes $`p \nmid N M` have $`N = M` (Miyake, Theorem 4.6.19, for newforms).
+* {forward}`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq`: under
+  the same hypotheses, $`N = M` and the two newforms are the same function.
+* {forward}`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`: two newforms of levels
+  dividing $`N`, with nebentypes inducing the same character modulo $`N` and eigenvalues agreeing
+  at all but finitely many primes $`p \nmid N`, have the same level and are the same function
   (Miyake, Corollary 4.6.20; Diamond–Shurman, Theorem 5.8.3).
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bd`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean` —
-declaration `strongMultiplicityOne`. The source routes through
-`strongMultiplicityOne_constMul` (a newform and an eigenform sharing eigenvalues are
-proportional, with `a₁ = 1` pinning the constant); here the difference is shown to be zero
-directly from the Main Lemma and the disjointness of the old and new subspaces, so the
-proportionality step is not needed. The source excepts finitely many good indices; excepting
-finitely many primes instead, by dropping them from the coprimality condition on the
-coefficients, is not taken from there. Neither is the comparison across unrelated levels, which
-follows the `q`-new decomposition of Atkin–Lehner and Li.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @ [2baa76f742bd][AINTLIB-2baa76f]),
+[LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean][ConstantMultiple] — declaration
+[strongMultiplicityOne][ConstantMultiple-1292]. The source routes through the source's
+constant-multiple lemma (a newform and an eigenform sharing eigenvalues are proportional, with
+$`a_1 = 1` pinning the constant); here the difference is shown to be zero directly from the Main
+Lemma and the disjointness of the old and new subspaces, so the proportionality step is not needed.
+The source excepts finitely many good indices; excepting finitely many primes instead, by dropping
+them from the coprimality condition on the coefficients, is not taken from there. Neither is the
+comparison across unrelated levels, which follows the $`q`-new decomposition of Atkin–Lehner and Li.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.12, Theorem 4.6.19 for the
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.12, Theorem 4.6.19 for the
   cross-level statement, and Corollary 4.6.20 for the uniqueness of the associated newform.
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. 212 (1975), 285–315, for the
-  comparison across levels through the `q`-new subspaces.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Theorem 5.8.2 (the `∀ n` coprime version; the strong form is deferred to Miyake), and
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. 212 (1975), 285–315, for the
+  comparison across levels through the $`q`-new subspaces.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  Theorem 5.8.2 (the $`\forall n` coprime version; the strong form is deferred to Miyake), and
   Theorem 5.8.3 for the uniqueness of the associated newform.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[ConstantMultiple]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean
+[ConstantMultiple-1292]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/ConstantMultiple.lean#L1292
 -/
 
 public section
@@ -103,9 +111,9 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **The difference of two eigenvectors of the classical `T_p` with a common eigenvalue is a
-ring eigenvector there**, on `S_k(N, χ)`: at a prime the ring generator acts as the classical
-operator, which scales `F` and `G`, hence `F - G`, by the common value. -/
+/-- *The difference of two eigenvectors of the classical $`T_p` with a common eigenvalue is a
+ring eigenvector there*, on $`S_k(N, \chi)`: at a prime the ring generator acts as the classical
+operator, which scales {lean}`F` and {lean}`G`, hence $`F - G`, by the common value. -/
 private theorem exists_heckeRingHomCuspCharSpace_sub_eq_smul {χ : (ZMod N)ˣ →* ℂˣ} {p : ℕ}
     (hp : p.Prime) {F G : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {c : ℂ}
     (hF : heckeTCuspNat k p (_hn := ⟨hp.ne_zero⟩) F = c • F)
@@ -116,10 +124,10 @@ private theorem exists_heckeRingHomCuspCharSpace_sub_eq_smul {χ : (ZMod N)ˣ �
   ⟨c, heckeRingHomCuspCharSpace_heckeTCompositeGamma0_eq_smul_of_heckeTCuspNat_eq_smul hp <| by
     simp only [hd, map_sub, hF, hG, smul_sub]⟩
 
-/-- **Strong multiplicity one at the primes** (Miyake, Theorem 4.6.12, fixed level and
-nebentypus): two newforms of level `N`, weight `k` and the same nebentypus whose eigenvalues
-agree at every prime `p ∤ N` outside a finite set `S` are equal. Nothing is assumed at the
-primes dividing `N`, nor at the primes of `S`. -/
+/-- *Strong multiplicity one at the primes* (Miyake, Theorem 4.6.12, fixed level and nebentypus):
+two newforms of level {lean}`N`, weight {lean}`k` and the same nebentypus whose eigenvalues agree at
+every prime $`p \nmid N` outside a finite set {lean}`S` are equal. Nothing is assumed at the primes
+dividing {lean}`N`, nor at the primes of {lean}`S`. -/
 theorem Newform.eq_of_forall_notMem_prime_eigenvalue_eq {f g : Newform N k} (hχ : f.χ = g.χ)
     {S : Finset ℕ}
     (h : ∀ (p : ℕ) (hp : p.Prime) (hpN : Nat.Coprime p N), p ∉ S →
@@ -153,9 +161,9 @@ theorem Newform.eq_of_forall_notMem_prime_eigenvalue_eq {f g : Newform N k} (hχ
     (Submodule.sub_mem _ f.isNew g.isNew)
   exact Newform.ext (sub_eq_zero.mp hd0)
 
-/-- **A newform is determined by its eigenvalues at the good primes**: two newforms of level
-`N`, weight `k` and the same nebentypus with the same eigenvalue at every prime not dividing `N`
-are equal. -/
+/-- *A newform is determined by its eigenvalues at the good primes*: two newforms of level
+{lean}`N`, weight {lean}`k` and the same nebentypus with the same eigenvalue at every prime not
+dividing {lean}`N` are equal. -/
 theorem Newform.eq_of_forall_prime_eigenvalue_eq {f g : Newform N k} (hχ : f.χ = g.χ)
     (h : ∀ (p : ℕ) (hp : p.Prime) (hpN : Nat.Coprime p N),
       f.eigenvalue ⟨p, hp.pos⟩ hpN = g.eigenvalue ⟨p, hp.pos⟩ hpN) :
@@ -164,11 +172,12 @@ theorem Newform.eq_of_forall_prime_eigenvalue_eq {f g : Newform N k} (hχ : f.χ
 
 /-! ### Across divisor levels -/
 
-/-- **A good Hecke eigenform of a divisor level with `a₁ ≠ 0` that shares the nebentypus and
-the good eigensystem of a newform of level `N` has level `N`.** If `g` is a good Hecke eigenform
-of level `M ∣ N` with `a₁(g) ≠ 0` whose nebentypus induces that of the newform `f` of level `N`,
-and whose eigenvalue agrees with that of `f` at every prime not dividing `N`, then `M = N`.
-Nothing requires `g` to be new; for a newform `g` the hypothesis on `a₁` is `Newform.isNorm`.
+/-- *A good Hecke eigenform of a divisor level with $`a_1 \ne 0` that shares the nebentypus and the
+good eigensystem of a newform of level {lean}`N` has level {lean}`N`.* If {lean}`g` is a good Hecke
+eigenform of level $`M \mid N` with $`a_1(g) \ne 0` whose nebentypus induces that of the newform
+{lean}`f` of level {lean}`N`, and whose eigenvalue agrees with that of {lean}`f` at every prime not
+dividing {lean}`N`, then $`M = N`. Nothing requires {lean}`g` to be new; for a newform {lean}`g` the
+hypothesis on $`a_1` is {name}`Newform.isNorm`.
 
 Compare Miyake, Theorem 4.6.19 (strong multiplicity one across levels, for newforms): this is
 its divisor-level case, with agreement asked at every good prime rather than outside a finite
@@ -225,8 +234,8 @@ theorem Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq {M : ℕ} [NeZero 
 
 /-! ### Across unrelated levels -/
 
-/-- **The `q`-new part of `V_p F` has vanishing first coefficient**, for primes `p ∣ L` and `q`,
-and `F` of level `L / p`. -/
+/-- *The {lean}`q`-new part of $`V_p F` has vanishing first coefficient*, for primes $`p \mid L` and
+{lean}`q`, and {lean}`F` of level $`L / p`. -/
 private theorem qExpansion_coeff_one_projection_levelRaise_eq_zero {L p q : ℕ} [NeZero L]
     [NeZero p] (hp : p.Prime) (hq : q.Prime) (hpL : p ∣ L)
     (F : CuspForm ((Gamma1 (L / p)).map (mapGL ℝ)) k) :
@@ -256,10 +265,10 @@ private theorem qExpansion_coeff_one_projection_levelRaise_eq_zero {L p q : ℕ}
     zero_add, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _),
     ite_eq_right_iff.mpr fun h ↦ absurd (Nat.dvd_one.mp h) hp.ne_one]
 
-/-- **Newforms are separated at a level telling their `q`-parts apart.** Let `f`, `g` be
-newforms of levels `N`, `M`, and `L` a common multiple, for a prime `q` with `q N ∣ L` and
-`q M ∤ L`. Their nebentypes cannot agree at level `L` while their eigenvalues agree at every prime
-`p ∤ L`. -/
+/-- *Newforms are separated at a level telling their {lean}`q`-parts apart.* Let {lean}`f`,
+{lean}`g` be newforms of levels {lean}`N`, {lean}`M`, and {lean}`L` a common multiple, for a prime
+{lean}`q` with $`q N \mid L` and $`q M \nmid L`. Their nebentypes cannot agree at level {lean}`L`
+while their eigenvalues agree at every prime $`p \nmid L`. -/
 private theorem false_of_mul_dvd_of_not_mul_dvd {M L q : ℕ} [NeZero M] [NeZero L]
     (f : Newform N k) (g : Newform M k) (hq : q.Prime) (hqN : q * N ∣ L)
     (hML : M ∣ L) (hqML : ¬q * M ∣ L)
@@ -326,9 +335,9 @@ private theorem false_of_mul_dvd_of_not_mul_dvd {M L q : ℕ} [NeZero M] [NeZero
     neg_eq_zero] at key
   exact one_ne_zero key
 
-/-- **Strong multiplicity one across levels, the level half, when `M ∤ N`**: two newforms of
-levels `N`, `M` with `M ∤ N` cannot have compatible nebentypes and eigenvalues agreeing at all
-but finitely many primes `p ∤ N M`. -/
+/-- *Strong multiplicity one across levels, the level half, when $`M \nmid N`*: two newforms of
+levels {lean}`N`, {lean}`M` with $`M \nmid N` cannot have compatible nebentypes and eigenvalues
+agreeing at all but finitely many primes $`p \nmid N M`. -/
 private theorem false_of_not_dvd {M : ℕ} [NeZero M] (f : Newform N k) (g : Newform M k)
     (hχ : f.χ.comp (ZMod.unitsMap (Nat.dvd_lcm_left N M)) =
       g.χ.comp (ZMod.unitsMap (Nat.dvd_lcm_right N M))) {S : Finset ℕ}
@@ -386,14 +395,14 @@ private theorem false_of_not_dvd {M : ℕ} [NeZero M] (f : Newform N k) (g : New
     refine h p hp _ _ fun hpS ↦ hp.ne_one (Nat.Coprime.eq_one_of_dvd hpL ?_)
     exact (Finset.dvd_prod_of_mem _ (Finset.mem_filter.mpr ⟨hpS, hp, hpNM⟩)).mul_left _
 
-/-- **Strong multiplicity one across levels, the level** (Miyake, Theorem 4.6.19, for
-newforms). Let `f`, `g` be newforms of the same weight and of levels `N`, `M` whose nebentypes
-induce the same character modulo `lcm N M`, and whose eigenvalues agree at every prime
-`p ∤ N M` outside a finite set `S`. Then `N = M`.
+/-- *Strong multiplicity one across levels, the level* (Miyake, Theorem 4.6.19, for newforms). Let
+{lean}`f`, {lean}`g` be newforms of the same weight and of levels {lean}`N`, {lean}`M` whose
+nebentypes induce the same character modulo {lean}`lcm N M`, and whose eigenvalues agree at every
+prime $`p \nmid N M` outside a finite set {lean}`S`. Then $`N = M`.
 
-Nothing is assumed at the primes dividing `N M`, nor at the finitely many primes of `S`. With
-`N = M` in hand, `Newform.eq_of_forall_prime_eigenvalue_eq` gives `f = g` when the eigenvalues
-agree at every good prime. -/
+Nothing is assumed at the primes dividing $`N M`, nor at the finitely many primes of {lean}`S`. With
+$`N = M` in hand, {name}`Newform.eq_of_forall_prime_eigenvalue_eq` gives $`f = g` when the
+eigenvalues agree at every good prime. -/
 theorem Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq {M : ℕ} [NeZero M]
     (f : Newform N k) (g : Newform M k)
     (hχ : f.χ.comp (ZMod.unitsMap (Nat.dvd_lcm_left N M)) =
@@ -410,14 +419,16 @@ theorem Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq {M : ℕ} [NeZero 
       ← MonoidHom.comp_assoc, ← MonoidHom.comp_assoc, hχ]
   · exact false_of_not_dvd f g hχ h hMN
 
-/-- **Strong multiplicity one across levels** (Miyake, Theorem 4.6.19, for newforms). Let `f`,
-`g` be newforms of the same weight and of levels `N`, `M` whose nebentypes induce the same
-character modulo `lcm N M`, and whose eigenvalues agree at every prime `p ∤ N M` outside a finite
-set `S`. Then `N = M` and `f` and `g` are the same function on `ℍ`.
+/-- *Strong multiplicity one across levels* (Miyake, Theorem 4.6.19, for newforms). Let {lean}`f`,
+{lean}`g` be newforms of the same weight and of levels {lean}`N`, {lean}`M` whose nebentypes induce
+the same character modulo {lean}`lcm N M`, and whose eigenvalues agree at every prime $`p \nmid N M`
+outside a finite set {lean}`S`. Then $`N = M` and {lean}`f` and {lean}`g` are the same function on
+$`\mathbb{H}`.
 
-Nothing is assumed at the primes dividing `N M`, nor at the finitely many primes of `S`. The level
-is `Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`; at equal levels the compatibility of
-the nebentypes is their equality, and `Newform.eq_of_forall_notMem_prime_eigenvalue_eq` applies. -/
+Nothing is assumed at the primes dividing $`N M`, nor at the finitely many primes of {lean}`S`. The
+level is {name}`Newform.level_eq_of_forall_notMem_prime_eigenvalue_eq`; at equal levels the
+compatibility of the nebentypes is their equality, and
+{name}`Newform.eq_of_forall_notMem_prime_eigenvalue_eq` applies. -/
 theorem Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq {M : ℕ} [NeZero M]
     (f : Newform N k) (g : Newform M k)
     (hχ : f.χ.comp (ZMod.unitsMap (Nat.dvd_lcm_left N M)) =
@@ -434,11 +445,12 @@ theorem Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq {M : �
     rw [Newform.eq_of_forall_notMem_prime_eigenvalue_eq hχ' fun p hp hpN hpS ↦
       h p hp hpN hpN hpS]⟩
 
-/-- **Uniqueness of the newform with a given good eigensystem and nebentypus.** Let `g` and `g'`
-be newforms of levels `M` and `M'` dividing `N`, whose nebentypes induce the same character `χ`
-modulo `N`. If their eigenvalues agree at every prime `p ∤ N` outside a finite set `S`, then
-`M = M'` and `g` and `g'` are the same function. This is the uniqueness of the newform associated
-with a good Hecke eigenform (Diamond–Shurman, Theorem 5.8.3; Miyake, Corollary 4.6.20). -/
+/-- *Uniqueness of the newform with a given good eigensystem and nebentypus.* Let {lean}`g` and
+{lean}`g'` be newforms of levels {lean}`M` and {lean}`M'` dividing {lean}`N`, whose nebentypes
+induce the same character {lean}`χ` modulo {lean}`N`. If their eigenvalues agree at every prime
+$`p \nmid N` outside a finite set {lean}`S`, then $`M = M'` and {lean}`g` and {lean}`g'` are the
+same function. This is the uniqueness of the newform associated with a good Hecke eigenform
+(Diamond–Shurman, Theorem 5.8.3; Miyake, Corollary 4.6.20). -/
 theorem Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq {M M' : ℕ} [NeZero M] [NeZero M']
     {χ : (ZMod N)ˣ →* ℂˣ} (g : Newform M k) (g' : Newform M' k) (hM : M ∣ N) (hM' : M' ∣ N)
     (hgχ : g.χ.comp (ZMod.unitsMap hM) = χ) (hg'χ : g'.χ.comp (ZMod.unitsMap hM') = χ)

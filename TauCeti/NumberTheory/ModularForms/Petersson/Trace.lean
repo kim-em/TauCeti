@@ -10,67 +10,79 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
 public import TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex
 import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.NumberTheory.ModularForms.Petersson.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Petersson adjoint of the trace and of the double coset operators
 
-For a subgroup `Γ' ≤ Γ` of finite index in `SL₂(ℤ)`, Mathlib's `CuspForm.trace` sends a cusp form
-`h` for `Γ'` to the cusp form `∑ᵢ h ∣[k] γᵢ` for `Γ`, the sum running over representatives `γᵢ`
-of the right cosets `Γ' \ Γ`. For the un-normalised Petersson products
-`CuspForm.peterssonInnerCosets` of the two levels, the trace is **adjoint to restriction**:
+For a subgroup $`\Gamma' \le \Gamma` of finite index in $`\operatorname{SL}_2(\mathbb{Z})`,
+Mathlib's {name}`CuspForm.trace` sends a cusp form $`h` for $`\Gamma'` to the cusp form
+$`\sum_i h \mid[k] \gamma_i` for $`\Gamma`, the sum running over representatives $`\gamma_i` of the
+right cosets $`\Gamma' \backslash \Gamma`. For the un-normalised Petersson products
+{name}`CuspForm.peterssonInnerCosets` of the two levels, the trace is *adjoint to restriction*:
 
-```text
+```
 ⟪tr h, g⟫_Γ = ⟪h, g⟫_Γ'        (g a cusp form for Γ).
 ```
 
-Unfolded, `⟪h, g⟫_Γ'` is an integral over a fundamental domain for `Γ'`, which the translates
-`γᵢ • D` of a fundamental domain `D` for `Γ` tile; moving each piece back to `D` turns `h` into
-`h ∣[k] γᵢ` and leaves `g` unchanged. Here the argument is run on the defining coset sums, where
-it becomes a reindexing: the cosets of `Γ'·{±I}` in `SL₂(ℤ)` are in bijection with pairs of a
-coset of `Γ·{±I}` and a coset of `Γ'` in `Γ`. That bijection needs the hypothesis
-`-I ∈ Γ → -I ∈ Γ'`, and the identity needs it too: if `-I` lies in `Γ` but not in `Γ'`, then the
-trace counts every translate twice, and in even weight the left side is twice the right.
+Unfolded, $`\langle h, g \rangle_{\Gamma'}` is an integral over a fundamental domain for $`\Gamma'`,
+which the translates $`\gamma_i \cdot D` of a fundamental domain $`D` for $`\Gamma` tile; moving
+each piece back to $`D` turns $`h` into $`h \mid[k] \gamma_i` and leaves $`g` unchanged. Here the
+argument is run on the defining coset sums, where it becomes a reindexing: the cosets of
+$`\Gamma' \cdot \{\pm I\}` in $`\operatorname{SL}_2(\mathbb{Z})` are in bijection with pairs of a
+coset of $`\Gamma \cdot \{\pm I\}` and a coset of $`\Gamma'` in $`\Gamma`. That bijection needs the
+hypothesis $`-I \in \Gamma \to -I \in \Gamma'`, and the identity needs it too: if $`-I` lies in
+$`\Gamma` but not in $`\Gamma'`, then the trace counts every translate twice, and in even weight the
+left side is twice the right.
 
-Combined with the conjugation law `TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`,
-this gives the adjoint of the **double coset operator**. For `α ∈ GL₂(ℝ)` of positive determinant,
-`f ↦ tr (f ∣[k] α)` — the trace, from `α⁻¹ Γ₁ α ∩ Γ₂` to `Γ₂`, of the translate of `f` by `α` — is
-the operator `f ↦ f[Γ₁ α Γ₂]_k` of Diamond–Shurman §5.1, from `S_k(Γ₁)` to `S_k(Γ₂)`, and its
-Petersson adjoint is the double coset operator of the main involution `α^ι = (det α) · α⁻¹`:
+Combined with the conjugation law
+{name}`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`, this gives the adjoint of the
+*double coset operator*. For $`\alpha \in \operatorname{GL}_2(\mathbb{R})` of positive determinant,
+$`f \mapsto tr (f \mid[k] \alpha)` — the trace, from $`\alpha^{-1} \Gamma_1 \alpha \cap \Gamma_2` to
+$`\Gamma_2`, of the translate of $`f` by $`\alpha` — is the operator
+$`f \mapsto f[\Gamma_1 \alpha \Gamma_2]_k` of Diamond–Shurman §5.1, from $`S_k(\Gamma_1)` to
+$`S_k(\Gamma_2)`, and its Petersson adjoint is the double coset operator of the main involution
+$`\alpha^{\iota} = (\det \alpha) \cdot \alpha^{-1}`:
 
-```text
+```
 ⟪f[Γ₁ α Γ₂]_k, g⟫_Γ₂ = ⟪f, g[Γ₂ α^ι Γ₁]_k⟫_Γ₁.
 ```
 
-The Hecke operators `Tₙ` are double coset operators of this kind, so this is the analytic core
-of the adjoint formula `Tₙ* = ⟨n⟩⁻¹ Tₙ` at indices prime to the level.
+The Hecke operators $`T_n` are double coset operators of this kind, so this is the analytic core
+of the adjoint formula $`T_n^* = \langle n\rangle^{-1} T_n` at indices prime to the level.
 
-Combined with `CuspForm.restrict_trace`, the adjunction compares forms for two groups `A` and
-`B` neither of which contains the other, on their intersection `L = A ⊓ B`, provided both lie in
-a group `D` every element of which is a product of an element of `A` and one of `B`. The trace
-from `L` to `B` of a form for `A` is then the restriction of its trace from `A` to `D`, so a form
-for `B` orthogonal to every form for `D` is, on `L`, orthogonal to every form for `A`. No
-hypothesis on `-I` is needed there: if `-I ∈ B` but `-I ∉ L`, then `-I ∉ A`, and the pairing is
-moved to `A` instead. For `A = Γ₁(N)` and `B = Γ₁(M)` this is the comparison of forms of levels
-`N` and `M` at level `lcm N M`, through level `gcd N M`.
+Combined with {name}`CuspForm.restrict_trace`, the adjunction compares forms for two groups $`A` and
+$`B` neither of which contains the other, on their intersection $`L = A \sqcap B`, provided both lie
+in a group $`D` every element of which is a product of an element of $`A` and one of $`B`. The trace
+from $`L` to $`B` of a form for $`A` is then the restriction of its trace from $`A` to $`D`, so a
+form for $`B` orthogonal to every form for $`D` is, on $`L`, orthogonal to every form for $`A`. No
+hypothesis on $`-I` is needed there: if $`-I \in B` but $`-I \notin L`, then $`-I \notin A`, and the
+pairing is moved to $`A` instead. For $`A = \Gamma_1(N)` and $`B = \Gamma_1(M)` this is the
+comparison of forms of levels $`N` and $`M` at level $`\operatorname{lcm}(N, M)`, through level
+$`\gcd(N, M)`.
 
 The Petersson products here are not normalised by the volume of the fundamental domain. When
-`Γ₁ = Γ₂` that makes no difference to the identity, and it is Diamond–Shurman's Proposition
-5.5.2(b). When `Γ₁ ≠ Γ₂` it is the un-normalised products that match with no volume factor.
+$`\Gamma_1 = \Gamma_2` that makes no difference to the identity, and it is Diamond–Shurman's
+Proposition 5.5.2(b). When $`\Gamma_1 \ne \Gamma_2` it is the un-normalised products that match with
+no volume factor.
 
 ## Main results
 
-* `CuspForm.peterssonInnerCosets_sum_slash_left`: the adjunction for the trace written with an
-  arbitrary family of coset representatives.
-* `CuspForm.peterssonInnerCosets_trace_left`: the same for Mathlib's `CuspForm.trace`.
-* `CuspForm.peterssonInnerCosets_trace_translate`: the Petersson adjoint of the double coset
-  operator `f ↦ tr (f ∣[k] α)` is `g ↦ tr (g ∣[k] α^ι)`.
-* `CuspForm.peterssonInnerCosets_restrict_restrict_eq_zero`: for `L = A ⊓ B` inside a group `D`
-  that factors as `A · B`, a form for `B` orthogonal to the forms for `D` is, on `L`, orthogonal
-  to the forms for `A`.
+* {forward}`CuspForm.peterssonInnerCosets_sum_slash_left`: the adjunction for the trace written with
+  an arbitrary family of coset representatives.
+* {forward}`CuspForm.peterssonInnerCosets_trace_left`: the same for Mathlib's
+  {name}`CuspForm.trace`.
+* {forward}`CuspForm.peterssonInnerCosets_trace_translate`: the Petersson adjoint of the double
+  coset operator $`f \mapsto tr (f \mid[k] \alpha)` is $`g \mapsto tr (g \mid[k] \alpha^{\iota})`.
+* {forward}`CuspForm.peterssonInnerCosets_restrict_restrict_eq_zero`: for $`L = A \sqcap B` inside a
+  group $`D` that factors as $`A \cdot B`, a form for $`B` orthogonal to the forms for $`D` is, on
+  $`L`, orthogonal to the forms for $`A`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 5.1 and 5.5.
 -/
 
@@ -86,18 +98,20 @@ variable {k : ℤ}
 
 /-! ### The trace is adjoint to restriction -/
 
-/-- **The trace is adjoint to restriction, for a chosen family of coset representatives.** Let
-`Γ' ≤ Γ` be of finite index in `SL₂(ℤ)` with `-I ∈ Γ → -I ∈ Γ'`, and let `γ` enumerate `Γ / Γ'`,
-so that the `(γ i)⁻¹` represent the right cosets `Γ' \ Γ`. If `F` is the trace
-`∑ᵢ h ∣[k] (γ i)⁻¹` of a cusp form `h` for `Γ'`, then for every cusp form `g` for `Γ`
+/-- *The trace is adjoint to restriction, for a chosen family of coset representatives.* Let
+$`\Gamma' \le \Gamma` be of finite index in $`\operatorname{SL}_2(\mathbb{Z})` with
+$`-I \in \Gamma \to -I \in \Gamma'`, and let {lean}`γ` enumerate $`\Gamma / \Gamma'`, so that the
+$`(\gamma i)^{-1}` represent the right cosets $`\Gamma' \backslash \Gamma`. If {lean}`F` is the
+trace $`\sum_i h \mid[k] (\gamma(i))^{-1}` of a cusp form {lean}`h` for {lean}`Γ'`, then for every
+cusp form {lean}`g` for {lean}`Γ`
 
-```text
+```
 ⟪F, g⟫_Γ = ⟪h, g⟫_Γ'.
 ```
 
-The trace is taken as data `F` with its defining equation, so that a caller holding its own coset
-representatives — the Hecke operators come with theirs — need not pass through the quotient. For
-Mathlib's `CuspForm.trace` see `peterssonInnerCosets_trace_left`. -/
+The trace is taken as data {lean}`F` with its defining equation, so that a caller holding its own
+coset representatives — the Hecke operators come with theirs — need not pass through the quotient.
+For Mathlib's {name}`CuspForm.trace` see {forward}`peterssonInnerCosets_trace_left`. -/
 theorem peterssonInnerCosets_sum_slash_left {Γ Γ' : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
     [Γ'.FiniteIndex] (hle : Γ' ≤ Γ) (hneg : (-1 : SL(2, ℤ)) ∈ Γ → (-1 : SL(2, ℤ)) ∈ Γ')
     {ι : Type*} [Fintype ι] (γ : ι → Γ)
@@ -154,19 +168,22 @@ theorem peterssonInnerCosets_sum_slash_left {Γ Γ' : Subgroup SL(2, ℤ)} [Γ.F
   rw [Equiv.ofBijective_apply, hΦ_def, peterssonInner_slash_inv_out, mul_inv_rev, hsummand i,
     CuspForm.coe_restrict, SlashAction.slash_mul, SlashAction.slash_mul]
 
-/-- **The trace is adjoint to restriction.** Let `𝒢 ≤ GL₂(ℝ)` meet the image of a finite-index
-`Γ ≤ SL₂(ℤ)` in the image of `Γ' ≤ Γ`, with `-I ∈ Γ → -I ∈ Γ'`. For a cusp form `h` for `𝒢` and
-a cusp form `g` for `Γ`, the Petersson product of Mathlib's trace `CuspForm.trace` of `h` down to
-`Γ` against `g` is the product at level `Γ'` of `h` and `g`, both read as forms for `Γ'`:
+/-- *The trace is adjoint to restriction.* Let $`\mathcal{G} \le \operatorname{GL}_2(\mathbb{R})`
+meet the image of a finite-index $`\Gamma \le \operatorname{SL}_2(\mathbb{Z})` in the image of
+$`\Gamma' \le \Gamma`, with $`-I \in \Gamma \to -I \in \Gamma'`. For a cusp form {lean}`h` for
+{lean}`𝒢` and a cusp form {lean}`g` for {lean}`Γ`, the Petersson product of Mathlib's trace
+{name}`CuspForm.trace` of {lean}`h` down to {lean}`Γ` against {lean}`g` is the product at level
+{lean}`Γ'` of {lean}`h` and {lean}`g`, both read as forms for {lean}`Γ'`:
 
-```text
+```
 ⟪tr h, g⟫_Γ = ⟪h, g⟫_Γ'.
 ```
 
-The group `𝒢` is general because that is how the trace arises: for the double coset operators
-`h` is a translate `f ∣[k] α`, modular for the conjugate `α⁻¹ Γ₁ α`, which is not contained in
-`Γ`. The hypothesis on `-I` is needed: when `-I ∈ Γ` but `-I ∉ Γ'`, the trace counts each coset
-of `Γ'·{±I}` twice. -/
+The group {lean}`𝒢` is general because that is how the trace arises: for the double coset operators
+{lean}`h` is a translate $`f \mid[k] \alpha`, modular for the conjugate
+$`\alpha^{-1} \Gamma_1 \alpha`, which is not contained in {lean}`Γ`. The hypothesis on $`-I` is
+needed: when $`-I \in \Gamma` but $`-I \notin \Gamma'`, the trace counts each coset of
+$`\Gamma' \cdot \{\pm I\}` twice. -/
 theorem peterssonInnerCosets_trace_left {𝒢 : Subgroup (GL (Fin 2) ℝ)} {Γ Γ' : Subgroup SL(2, ℤ)}
     [Γ.FiniteIndex] [Γ'.FiniteIndex] [𝒢.IsFiniteRelIndex (Γ.map (mapGL ℝ))]
     (hΓ' : Γ'.map (mapGL ℝ) = 𝒢 ⊓ Γ.map (mapGL ℝ))
@@ -212,8 +229,8 @@ theorem peterssonInnerCosets_trace_left {𝒢 : Subgroup (GL (Fin 2) ℝ)} {Γ �
 
 /-! ### The adjoint of a double coset operator -/
 
-/-- If `-I` lies in `Γ` and `Γ'`, it lies in `Γ ∩ (a Γ' a⁻¹)` (pulled back to `SL(2, ℤ)`): `-I` is
-central, hence fixed by conjugation. -/
+/-- If $`-I` lies in {lean}`Γ` and {lean}`Γ'`, it lies in $`\Gamma \cap (a \Gamma' a^{-1})` (pulled
+back to $`\operatorname{SL}(2, \mathbb{Z})`): $`-I` is central, hence fixed by conjugation. -/
 private lemma neg_one_mem_inf_comap_conjAct {Γ Γ' : Subgroup SL(2, ℤ)} (a : GL (Fin 2) ℝ)
     (h : (-1 : SL(2, ℤ)) ∈ Γ) (h' : (-1 : SL(2, ℤ)) ∈ Γ') :
     (-1 : SL(2, ℤ)) ∈ Γ ⊓ (ConjAct.toConjAct a • Γ'.map (mapGL ℝ)).comap (mapGL ℝ) := by
@@ -222,8 +239,9 @@ private lemma neg_one_mem_inf_comap_conjAct {Γ Γ' : Subgroup SL(2, ℤ)} (a : 
     Subgroup.mem_conjAct_smul_iff_of_commute (Commute.neg_one_right a)]
   exact ⟨-1, h', mapGL_neg_one⟩
 
-/-- `α` conjugates the intermediate level `Γ₁ ∩ α Γ₂ α⁻¹` onto `α⁻¹ Γ₁ α ∩ Γ₂`, because
-`α⁻¹ (α^ι)⁻¹` is a scalar. -/
+/-- {lean}`α` conjugates the intermediate level $`\Gamma_1 \cap \alpha \Gamma_2 \alpha^{-1}` onto
+$`\alpha^{-1} \Gamma_1 \alpha \cap \Gamma_2`, because $`\alpha^{-1} (\alpha^{\iota})^{-1}` is a
+scalar. -/
 private lemma conjAct_smul_map_inf_comap_eq {Γ₁ Γ₂ : Subgroup SL(2, ℤ)} (α : GL (Fin 2) ℝ) :
     ConjAct.toConjAct α⁻¹ •
         (Γ₁ ⊓ (ConjAct.toConjAct α.adjugate⁻¹ • Γ₂.map (mapGL ℝ)).comap (mapGL ℝ)).map
@@ -240,28 +258,33 @@ private lemma conjAct_smul_map_inf_comap_eq {Γ₁ Γ₂ : Subgroup SL(2, ℤ)} 
     hmul, Subgroup.conjAct_pointwise_smul_eq_self (Subgroup.center_le_normalizer _ hc),
     inf_comm (Γ₂.map (mapGL ℝ)), inf_comm]
 
-/-- **The Petersson adjoint of a double coset operator.** Let `Γ₁`, `Γ₂` be of finite index in
-`SL₂(ℤ)`, with `-I ∈ Γ₁ ↔ -I ∈ Γ₂`, and let `α ∈ GL₂(ℝ)` have positive determinant, with
-`α⁻¹ Γ₁ α ∩ Γ₂` of finite index in `Γ₂` and `α Γ₂ α⁻¹ ∩ Γ₁` of finite index in `Γ₁`. The operator
-`f ↦ tr (f ∣[k] α)` from `S_k(Γ₁)` to `S_k(Γ₂)` — Mathlib's `CuspForm.trace` of the translate
-`CuspForm.translate f α`, which is the double coset operator `f[Γ₁ α Γ₂]_k` — has Petersson
-adjoint `g ↦ tr (g ∣[k] α^ι)`, the double coset operator of the main involution
-`α^ι = α.adjugate` (`Matrix.GeneralLinearGroup.adjugate`):
+/-- *The Petersson adjoint of a double coset operator.* Let {lean}`Γ₁`, {lean}`Γ₂` be of finite
+index in $`\operatorname{SL}_2(\mathbb{Z})`, with
+$`-I \in \Gamma_1 \leftrightarrow -I \in \Gamma_2`, and let
+$`\alpha \in \operatorname{GL}_2(\mathbb{R})` have positive determinant, with
+$`\alpha^{-1} \Gamma_1 \alpha \cap \Gamma_2` of finite index in {lean}`Γ₂` and
+$`\alpha \Gamma_2 \alpha^{-1} \cap \Gamma_1` of finite index in {lean}`Γ₁`. The operator
+$`f \mapsto tr (f \mid[k] \alpha)` from $`S_k(\Gamma_1)` to $`S_k(\Gamma_2)` — Mathlib's
+{name}`CuspForm.trace` of the translate {lean}`CuspForm.translate f α`, which is the double coset
+operator $`f[\Gamma_1 \alpha \Gamma_2]_k` — has Petersson adjoint
+$`g \mapsto tr (g \mid[k] \alpha^{\iota})`, the double coset operator of the main involution
+$`\alpha^{\iota} =` {lean}`α.adjugate` ({name}`Matrix.GeneralLinearGroup.adjugate`):
 
-```text
+```
 ⟪f[Γ₁ α Γ₂]_k, g⟫_Γ₂ = ⟪f, g[Γ₂ α^ι Γ₁]_k⟫_Γ₁.
 ```
 
 Both sides are computed at the intermediate level: the trace on either side is adjoint to
-restriction (`peterssonInnerCosets_trace_left`), and `α` conjugates `α⁻¹ Γ₁ α ∩ Γ₂` onto
-`Γ₁ ∩ α Γ₂ α⁻¹`, carrying one intermediate product to the other
-(`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`). The main involution rather than
-`α⁻¹` appears because `α^ι α = (det α) · 1`, whose slash is multiplication by `(det α) ^ (k - 2)`:
-exactly the factor the conjugation produces.
+restriction ({name}`peterssonInnerCosets_trace_left`), and {lean}`α` conjugates
+$`\alpha^{-1} \Gamma_1 \alpha \cap \Gamma_2` onto $`\Gamma_1 \cap \alpha \Gamma_2 \alpha^{-1}`,
+carrying one intermediate product to the other
+({name}`TauCeti.CuspForm.peterssonInnerCosets_slash_of_inv_conjAct_eq`). The main involution rather
+than $`\alpha^{-1}` appears because $`\alpha^{\iota} \alpha = (\det \alpha) \cdot 1`, whose slash is
+multiplication by $`(\det \alpha)^{k - 2}`: exactly the factor the conjugation produces.
 
-The two finite-index hypotheses are instance arguments because `CuspForm.trace` requires them.
-For `α` with rational entries both hold, since `Γ₁` and `Γ₂` are commensurable with all their
-rational conjugates; that is not proved here. -/
+The two finite-index hypotheses are instance arguments because {name}`CuspForm.trace` requires them.
+For {lean}`α` with rational entries both hold, since {lean}`Γ₁` and {lean}`Γ₂` are commensurable
+with all their rational conjugates; that is not proved here. -/
 theorem peterssonInnerCosets_trace_translate {Γ₁ Γ₂ : Subgroup SL(2, ℤ)} [Γ₁.FiniteIndex]
     [Γ₂.FiniteIndex] {α : GL (Fin 2) ℝ} (hα : 0 < (α : Matrix (Fin 2) (Fin 2) ℝ).det)
     [(ConjAct.toConjAct α⁻¹ • Γ₁.map (mapGL ℝ)).IsFiniteRelIndex (Γ₂.map (mapGL ℝ))]
@@ -311,7 +334,7 @@ theorem peterssonInnerCosets_trace_translate {Γ₁ Γ₂ : Subgroup SL(2, ℤ)}
 
 /-! ### Orthogonality across two levels -/
 
-/-- The case `A ≤ D` of `peterssonInnerCosets_restrict_restrict_eq_zero`. -/
+/-- The case $`A \le D` of {forward}`peterssonInnerCosets_restrict_restrict_eq_zero`. -/
 private theorem peterssonInnerCosets_restrict_restrict_eq_zero_of_le {A B D L : Subgroup SL(2, ℤ)}
     [A.FiniteIndex] [B.FiniteIndex] [D.FiniteIndex] [L.FiniteIndex] (hAD : A ≤ D) (hBD : B ≤ D)
     (hL : L = A ⊓ B) (hmul : ∀ d ∈ D, ∃ a ∈ A, ∃ b ∈ B, a * b = d)
@@ -353,14 +376,17 @@ private theorem peterssonInnerCosets_restrict_restrict_eq_zero_of_le {A B D L : 
       ← CuspForm.restrict_trace (Subgroup.map_mono hAD) (hmap hmul), htr,
       (CuspForm.restrict_eq_zero_iff _).mpr rfl, peterssonInnerCosets_zero_left, map_zero]
 
-/-- **Orthogonality to the lower level survives restriction to the intersection.** Let
-`L = A ⊓ B`, with `B ≤ D` and every element of `D` a product of one of `A` and one of `B`. If a
-cusp form `F` for `B` is Petersson-orthogonal to (the restriction of) every cusp form for `D`,
-then on `L` its restriction is orthogonal to the restriction of every cusp form for `A`.
+/-- *Orthogonality to the lower level survives restriction to the intersection.* Let
+$`L = A \sqcap B`, with $`B \le D` and every element of {lean}`D` a product of one of {lean}`A` and
+one of {lean}`B`. If a cusp form {lean}`F` for {lean}`B` is Petersson-orthogonal to (the restriction
+of) every cusp form for {lean}`D`, then on {lean}`L` its restriction is orthogonal to the
+restriction of every cusp form for {lean}`A`.
 
-For `A = Γ₁(N)`, `B = Γ₁(M)`, `D = Γ₁(gcd N M)` and `L = Γ₁(lcm N M)` this compares forms of two
-levels neither of which divides the other: a form of level `M` orthogonal to the forms of level
-`gcd N M` stays orthogonal, at level `lcm N M`, to all forms of level `N`. -/
+For $`A = \Gamma_1(N)`, $`B = \Gamma_1(M)`, $`D = \Gamma_1(\gcd N M)` and
+$`L = \Gamma_1(\operatorname{lcm}(N, M))` this compares forms of two levels neither of which divides
+the other: a form of level $`M` orthogonal to the forms of level $`\gcd(N, M)` stays orthogonal, at
+level $`\operatorname{lcm}(N, M)`, to all forms of level $`N`.
+-/
 theorem peterssonInnerCosets_restrict_restrict_eq_zero {A B D L : Subgroup SL(2, ℤ)}
     [A.FiniteIndex] [B.FiniteIndex] [D.FiniteIndex] [L.FiniteIndex] (hBD : B ≤ D)
     (hL : L = A ⊓ B) (hmul : ∀ d ∈ D, ∃ a ∈ A, ∃ b ∈ B, a * b = d)

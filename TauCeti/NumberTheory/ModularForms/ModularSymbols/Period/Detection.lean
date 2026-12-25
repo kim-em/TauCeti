@@ -9,46 +9,56 @@ public import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Mixed
 
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Stokes
 import TauCeti.NumberTheory.ModularForms.STransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Petersson detection of period cocycles
 
-Let `Γ ≤ SL(2, ℤ)` be of finite index, `k = w + 2`, and `f`, `g` cusp forms of weight `k` on `Γ`.
-The period cocycle of `f` at the base cusp `∞` is `γ ↦ (P ↦ ⟨f, {γ • ∞, ∞} ⊗ P⟩)`, a cocycle of
-`Γ` with values in the dual of the binary forms `V_w`, with `periodMap` the pairing. If the period
-cocycle of `f` plus the complex conjugate of the period cocycle of `g`, conjugation acting through
-the real structure of `V_w`, is a coboundary, then `f = g = 0`
-(`CuspForm.eq_zero_of_periodMap_add_conj_eq`). This is the injectivity of
-`S_k(Γ) ⊕ conj S_k(Γ) → H¹(Γ, V_w(ℂ)ᵛ)`, `(f, conj g) ↦ [δ(ψ_f) + conj (δ(ψ_g))]`, the analytic
-half of the Eichler–Shimura isomorphism.
+Let $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` be of finite index, $`k = w + 2`, and $`f`, $`g`
+cusp forms of weight $`k` on $`\Gamma`. The period cocycle of $`f` at the base cusp $`\infty` is
+$`\gamma \mapsto (P \mapsto \langle f, \{\gamma \cdot \infty, \infty\} \otimes P \rangle)`, a
+cocycle of $`\Gamma` with values in the dual of the binary forms $`V_w`, with
+{name (full := TauCeti.ModularSymbols.periodMap)}`periodMap` the pairing. If the period cocycle of
+$`f` plus the complex conjugate of the period cocycle of $`g`, conjugation acting through the real
+structure of $`V_w`, is a coboundary, then $`f = g = 0`
+({forward}`CuspForm.eq_zero_of_periodMap_add_conj_eq`). This is the injectivity of
+$`S_k(\Gamma) \oplus \operatorname{conj} S_k(\Gamma) \to H^1(\Gamma, V_w(\mathbb{C})^\vee)`,
+$`(f, \operatorname{conj} g) \mapsto [\delta(\psi_f) + \operatorname{conj}(\delta(\psi_g))]`, the
+analytic half of the Eichler–Shimura isomorphism.
 
-The proof is Stokes' theorem on the mixed Eichler integrand `G` of `TauCeti.mixedEichlerIntegrand`.
-If the cocycle is the coboundary of `c`, the integrand `G` of `(f, g)` with the functionals
-`(c, 0)` is invariant in weight two under `Γ` (`CuspForm.mixedEichlerIntegrand_slash_of_mem`);
-its trace to level one, `T = ∑_q G ∣[2] q.out⁻¹` over the cosets `q ∈ SL(2, ℤ) ⧸ Γ`, is invariant
-under `SL(2, ℤ)` (`TauCeti.ModularForm.sum_slash_out_inv_slash_eq_self`), real `C¹`, tends to `0`
-at `i∞`, and has `\bar∂T = -(-2i)ʷ ψ` with `ψ = (∑_q |f ∣[k] q.out⁻¹|²) (Im τ)ʷ ≥ 0`. Stokes'
-theorem on the truncated fundamental domain makes the integral of `ψ` over it vanish
-(`TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`), so `f ∣[k] q.out⁻¹` vanishes on
-an open set, and `f = 0` by the identity theorem
-(`CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq`). Exchanging the roles of `f` and `g`, with
-the functionals `(0, c)`, gives `g = 0`. No hypothesis on torsion in `Γ` is needed.
+The proof is Stokes' theorem on the mixed Eichler integrand $`G` of
+{name}`TauCeti.mixedEichlerIntegrand`. If the cocycle is the coboundary of $`c`, the integrand $`G`
+of $`(f, g)` with the functionals $`(c, 0)` is invariant in weight two under $`\Gamma`
+({forward}`CuspForm.mixedEichlerIntegrand_slash_of_mem`); its trace to level one,
+$`T = \sum_q G \mid_{2} \operatorname{out}(q)^{-1}` over the cosets
+$`q \in \operatorname{SL}(2, \mathbb{Z}) / \Gamma`, is invariant under
+$`\operatorname{SL}(2, \mathbb{Z})` ({name}`TauCeti.ModularForm.sum_slash_out_inv_slash_eq_self`),
+real $`C^1`, tends to $`0` at $`i\infty`, and has $`\bar\partial T = -(-2i)^w \psi` with
+$`\psi = \left(\sum_q |f \mid_{k} \operatorname{out}(q)^{-1}|^2\right) (\operatorname{Im} \tau)^w \ge 0`.
+Stokes' theorem on the truncated fundamental domain makes the integral of $`\psi` over it vanish
+({name}`TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`), so
+$`f \mid_{k} \operatorname{out}(q)^{-1}` vanishes on an open set, and $`f = 0` by the identity
+theorem ({forward}`CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq`). Exchanging the roles of
+$`f` and $`g`, with the functionals $`(0, c)`, gives $`g = 0`. No hypothesis on torsion in $`\Gamma`
+is needed.
 
 ## Main results
 
-* `CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq`: if the mixed integrand of `(f, g)` is
-  invariant in weight two under `Γ`, then `f = 0`.
-* `CuspForm.mixedEichlerIntegrand_slash_of_mem`: the mixed integrand is invariant under `γ ∈ Γ`
-  when the periods of `f` and `g` at `γ`, those of `f` conjugated through the real structure of the
-  binary forms, are the coboundary of `(a, b)`.
-* `CuspForm.eq_zero_of_periodMap_add_conj_eq`: **Petersson detection of period cocycles.**
+* {forward}`CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq`: if the mixed integrand of $`(f, g)`
+  is invariant in weight two under $`\Gamma`, then $`f = 0`.
+* {forward}`CuspForm.mixedEichlerIntegrand_slash_of_mem`: the mixed integrand is invariant under
+  $`\gamma \in \Gamma` when the periods of $`f` and $`g` at $`\gamma`, those of $`f` conjugated
+  through the real structure of the binary forms, are the coboundary of $`(a, b)`.
+* {forward}`CuspForm.eq_zero_of_periodMap_add_conj_eq`: *Petersson detection of period cocycles.*
 
 ## References
 
-* Wiese, *Computational arithmetic of modular forms*, Proposition 6.14 and the proof of
+* Wiese, _Computational arithmetic of modular forms_, Proposition 6.14 and the proof of
   Theorem 6.15, pp. 69–71, where the same positivity is reached through a cup pairing.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
 -/
 
 public section
@@ -67,8 +77,8 @@ section Density
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} {F : Type*} [FunLike F ℍ ℂ] [CuspFormClass F 𝒢 k]
   [𝒢.IsArithmetic]
 
-/-- The `\bar∂` of a sum of slashes of the mixed integrand is `-(-2i)ʷ` times the density
-`(∑ |f ∣[k] δ i|²) (Im z)ʷ`. -/
+/-- The $`\bar\partial` of a sum of slashes of the mixed integrand is $`-(-2i)^w` times the density
+$`\left(\sum_i |f \mid_{k} \delta(i)|^2\right) (\operatorname{Im} z)^w`. -/
 private theorem conjWirtingerDeriv_sum_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) {ι : Type*} [Fintype ι]
     (δ : ι → SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
@@ -98,10 +108,11 @@ section Detection
 
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
 
-/-- **Positivity.** If the mixed integrand of `(f, g)` with the functionals `(a, b)` is invariant in
-weight two under `Γ`, then `f = 0`: the trace to level one of the integrand is a one-form on
-`SL(2, ℤ) \ ℍ` whose `\bar∂` is the nonzero multiple `-(-2i)ʷ` of the Petersson density of `f`,
-and it decays at `i∞`, so by Stokes' theorem that density vanishes. -/
+/-- *Positivity.* If the mixed integrand of $`(f, g)` with the functionals $`(a, b)` is invariant in
+weight two under {lean}`Γ`, then $`f = 0`: the trace to level one of the integrand is a one-form on
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathbb{H}` whose $`\bar\partial` is the nonzero
+multiple $`-(-2i)^w` of the Petersson density of {lean}`f`, and it decays at $`i\infty`, so by
+Stokes' theorem that density vanishes. -/
 theorem _root_.CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq (hk : k = w + 2)
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ)
     (h : ∀ γ ∈ Γ, mixedEichlerIntegrand w f g a b ∣[(2 : ℤ)] γ = mixedEichlerIntegrand w f g a b) :
@@ -145,9 +156,10 @@ theorem _root_.CuspForm.eq_zero_of_mixedEichlerIntegrand_slash_eq (hk : k = w + 
       (Finset.mem_univ _)
   · exact absurd h1.1 (hU hz).ne'
 
-/-- The mixed integrand of `(f, g)` with the functionals `(a, b)` is invariant under `γ ∈ Γ` when
-the periods of `f` and `g` at `γ`, those of `f` conjugated through the real structure of the
-binary forms, are the coboundary of `(a, b)` at `γ`. -/
+/-- The mixed integrand of $`(f, g)` with the functionals $`(a, b)` is invariant under
+$`\gamma \in \Gamma` when the periods of {lean}`f` and {lean}`g` at {lean}`γ`, those of {lean}`f`
+conjugated through the real structure of the binary forms, are the coboundary of $`(a, b)` at
+{lean}`γ`. -/
 theorem _root_.CuspForm.mixedEichlerIntegrand_slash_of_mem (hk : k = w + 2)
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Γ)
@@ -185,15 +197,15 @@ theorem _root_.CuspForm.mixedEichlerIntegrand_slash_of_mem (hk : k = w + 2)
   simp only [map_neg, map_one, map_add, map_sub] at h1 ⊢
   linear_combination -h1
 
-/-- **Petersson detection of period cocycles.** Let `f`, `g` be cusp forms of weight `k = w + 2`
-on a finite-index subgroup `Γ` of `SL(2, ℤ)`. If the period cocycle of `f` plus the conjugate of
-the period cocycle of `g` is a coboundary, that is, for some functional `c` on the binary forms of
-degree `w`,
+/-- *Petersson detection of period cocycles.* Let {lean}`f`, {lean}`g` be cusp forms of weight
+$`k = w + 2` on a finite-index subgroup {lean}`Γ` of $`\operatorname{SL}(2, \mathbb{Z})`. If the
+period cocycle of {lean}`f` plus the conjugate of the period cocycle of {lean}`g` is a coboundary,
+that is, for some functional {lean}`c` on the binary forms of degree {lean}`w`,
 
-`⟨f, {γ • ∞, ∞} ⊗ P⟩ + conj ⟨g, {γ • ∞, ∞} ⊗ conj P⟩ = c(P ∣ γ) - c(P)`
+$`\langle f, \{\gamma \cdot \infty, \infty\} \otimes P\rangle + \operatorname{conj} \langle g, \{\gamma \cdot \infty, \infty\} \otimes \operatorname{conj} P\rangle = c(P \mid \gamma) - c(P)`
 
-for every `γ ∈ Γ` and every binary form `P`, where `conj P` has the conjugate coefficients, then
-`f = 0` and `g = 0`. -/
+for every $`\gamma \in \Gamma` and every binary form $`P`, where $`\operatorname{conj}(P)` has the
+conjugate coefficients, then $`f = 0` and $`g = 0`. -/
 theorem _root_.CuspForm.eq_zero_of_periodMap_add_conj_eq (hk : k = w + 2)
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) (c : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ)
     (h : ∀ γ ∈ Γ, ∀ P : homogeneousSubmodule (Fin 2) ℂ w,

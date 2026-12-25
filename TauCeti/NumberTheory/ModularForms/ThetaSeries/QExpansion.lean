@@ -8,61 +8,73 @@ module
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-expansions of theta series
+# The $`q`-expansions of theta series
 
-Let `L` be a discrete subgroup of a finite-dimensional real normed space `E` and `γ : E`. Grouping
-the terms of the theta series `θ_{γ+L}(τ) = ∑_{v ∈ L} exp (π i ‖γ + v‖² τ)` by the squared norm
-`‖γ + v‖²` writes it as a power series in a `q`-parameter, with the representation numbers
-`r_{γ+L}(t) = #{v ∈ L | ‖γ + v‖² = t}` (`ZLattice.cosetRepresentationNumber`) as coefficients.
-This needs the squared norms to lie in a discrete progression: if `h ‖γ + v‖² ∈ 2ℤ` for every
-`v ∈ L`, for some `h > 0`, then with `q_h = exp (2 π i τ / h)`
-`θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / h) q_h^m`,
-since the term of `v` is `q_h^m` for `m = h ‖γ + v‖² / 2`, and the vectors with a given `m` form
-the finite shell of squared norm `2m / h`. By uniqueness of `q`-expansion coefficients, the
-coefficients of `qExpansion h (θ_{γ+L})` are these representation numbers.
+Let $`L` be a discrete subgroup of a finite-dimensional real normed space $`E` and $`\gamma : E`.
+Grouping the terms of the theta series
+$`\theta_{\gamma+L}(\tau) = \sum_{v \in L} \exp(\pi i \|\gamma + v\|^2 \tau)` by the squared norm
+$`\|\gamma + v\|^2` writes it as a power series in a $`q`-parameter, with the representation numbers
+$`r_{\gamma+L}(t) = \#\{v \in L \mid \|\gamma + v\|^2 = t\}`
+({name}`ZLattice.cosetRepresentationNumber`) as coefficients. This needs the squared norms to lie in
+a discrete progression: if $`h \|\gamma + v\|^2 \in 2\mathbb{Z}` for every $`v \in L`, for some
+$`h > 0`, then with $`q_h = \exp(2 \pi i \tau / h)`
+$`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / h) q_h^m`, since the term of $`v` is
+$`q_h^m` for $`m = h \|\gamma + v\|^2 / 2`, and the vectors with a given $`m` form the finite shell
+of squared norm $`2m / h`. By uniqueness of $`q`-expansion coefficients, the coefficients of
+$`\operatorname{qExpansion}(h, \theta_{\gamma+L})` are these representation numbers.
 
 The three cases of interest are the following.
 
-* For an **even** lattice `L` (`h = 1`), in `q = exp (2 π i τ)`,
-  `Θ_L(τ) = ∑_{m ≥ 0} r_L(2m) q^m`: the `m`-th coefficient counts the vectors of half-norm `m`.
-  This is the expansion compared with the `q`-expansions of `E₄`, `Δ` and the other level-one
-  modular forms.
-* For an **integral** lattice `L` (`h = 2`), in `q^{1/2} = exp (π i τ)`,
-  `Θ_L(τ) = ∑_{m ≥ 0} r_L(m) q^{m/2}`, the shape of the expansion of `jacobiTheta`.
-* For an even lattice `L`, `γ ∈ L^∨` and a positive multiple `N` of `level L` (in particular
-  `N = level L` when `L` is a full lattice), in `q_N = exp (2 π i τ / N)`,
-  `θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / N) q_N^m`, and on the discriminant group `A_L`,
-  `θ_δ(τ) = ∑_{m ≥ 0} r_δ(2m / N) q_N^m`. For an even full lattice, the coefficient of `q_N^m`
-  vanishes unless `m mod N` maps to `q_L(δ)` under `ZMod.toRatAddCircle N`
-  (`ZLattice.IsEven.qExpansion_level_thetaCoset_coeff_eq_zero`,
-  `ZLattice.IsEven.qExpansion_level_thetaCosetClass_coeff_eq_zero`). This support condition
-  describes the expansion at the cusp `∞` only; the analysis at the other cusps also needs the
+* For an *even* lattice $`L` ($`h = 1`), in $`q = \exp(2 \pi i \tau)`,
+  $`\Theta_L(\tau) = \sum_{m \ge 0} r_L(2m) q^m`: the $`m`-th coefficient counts the vectors of
+  half-norm $`m`. This is the expansion compared with the $`q`-expansions of $`E_4`, $`\Delta` and
+  the other level-one modular forms.
+* For an *integral* lattice $`L` ($`h = 2`), in $`q^{1/2} = \exp(\pi(i, \tau))`,
+  $`\Theta_L(\tau) = \sum_{m \ge 0} r_L(m) q^{m/2}`, the shape of the expansion of
+  {name (scope := "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable")}`jacobiTheta`.
+* For an even lattice $`L`, $`\gamma \in L^\vee` and a positive multiple $`N` of
+  $`\operatorname{level}(L)` (in particular $`N = \operatorname{level}(L)` when $`L` is a full
+  lattice), in $`q_N = \exp(2 \pi i \tau / N)`,
+  $`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / N) q_N^m`, and on the discriminant
+  group $`A_L`, $`\theta_{\delta}(\tau) = \sum_{m \ge 0} r_{\delta}(2m / N) q_N^m`. For an even full
+  lattice, the coefficient of $`q_N^m` vanishes unless $`m \bmod N` maps to $`q_L(\delta)` under
+  {forward_lean}`ZMod.toRatAddCircle N`
+  ({forward}`ZLattice.IsEven.qExpansion_level_thetaCoset_coeff_eq_zero`,
+  {forward}`ZLattice.IsEven.qExpansion_level_thetaCosetClass_coeff_eq_zero`). This support condition
+  describes the expansion at the cusp $`\infty` only; the analysis at the other cusps also needs the
   theta transformation formulas.
 
 ## Main statements
 
-* `ZLattice.hasSum_thetaCoset_qParam`, `ZLattice.qExpansion_thetaCoset_coeff`: the expansion
-  of `θ_{γ+L}` in `q_h` when `h ‖γ + v‖² ∈ 2ℤ` for all `v ∈ L`, and its coefficients.
-* `ZLattice.IsEven.hasSum_thetaSeries_qParam`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`:
-  `Θ_L = ∑ r_L(2m) q^m` for even `L`.
-* `ZLattice.IsIntegral.hasSum_thetaSeries_qParam_two`,
-  `ZLattice.IsIntegral.qExpansion_two_thetaSeries_coeff`: `Θ_L = ∑ r_L(m) q^{m/2}` for integral
-  `L`.
-* `ZLattice.IsEven.hasSum_thetaCoset_qParam`, `ZLattice.IsEven.qExpansion_thetaCoset_coeff`,
-  `ZLattice.IsEven.hasSum_thetaCoset_level_qParam`,
-  `ZLattice.IsEven.qExpansion_level_thetaCoset_coeff`: `θ_{γ+L} = ∑ r_{γ+L}(2m / N) q_N^m` for
-  even `L` and `γ ∈ L^∨`, including at `N = level L` and on `DiscriminantGroup L`.
-* `ZLattice.IsEven.qExpansion_thetaCoset_coeff_eq_zero`,
-  `ZLattice.IsEven.qExpansion_level_thetaCoset_coeff_eq_zero`,
-  `ZLattice.IsEven.qExpansion_level_thetaCosetClass_coeff_eq_zero`: that coefficient vanishes
-  outside the residue class of `q_L(γ)` modulo `N`.
+* {forward}`ZLattice.hasSum_thetaCoset_qParam`, {forward}`ZLattice.qExpansion_thetaCoset_coeff`: the
+  expansion of $`\theta_{\gamma+L}` in $`q_h` when $`h \|\gamma + v\|^2 \in 2\mathbb{Z}` for all
+  $`v \in L`, and its coefficients.
+* {forward}`ZLattice.IsEven.hasSum_thetaSeries_qParam`,
+  {forward}`ZLattice.IsEven.qExpansion_thetaSeries_coeff`: $`\Theta_L = \sum r_L(2m) q^m` for even
+  $`L`.
+* {forward}`ZLattice.IsIntegral.hasSum_thetaSeries_qParam_two`,
+  {forward}`ZLattice.IsIntegral.qExpansion_two_thetaSeries_coeff`: $`\Theta_L = \sum r_L(m) q^{m/2}`
+  for integral $`L`.
+* {forward}`ZLattice.IsEven.hasSum_thetaCoset_qParam`,
+  {forward}`ZLattice.IsEven.qExpansion_thetaCoset_coeff`,
+  {forward}`ZLattice.IsEven.hasSum_thetaCoset_level_qParam`,
+  {forward}`ZLattice.IsEven.qExpansion_level_thetaCoset_coeff`:
+  $`\theta_{\gamma+L} = \sum r_{\gamma+L}(2m / N) q_N^m` for even $`L` and $`\gamma \in L^\vee`,
+  including at $`N = \operatorname{level}(L)` and on {name}`ZLattice.DiscriminantGroup` of $`L`.
+* {forward}`ZLattice.IsEven.qExpansion_thetaCoset_coeff_eq_zero`,
+  {forward}`ZLattice.IsEven.qExpansion_level_thetaCoset_coeff_eq_zero`,
+  {forward}`ZLattice.IsEven.qExpansion_level_thetaCosetClass_coeff_eq_zero`: that coefficient
+  vanishes outside the residue class of $`q_L(\gamma)` modulo $`N`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII §6.
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 3.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII §6.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 3.
 -/
 
 public section
@@ -78,7 +90,7 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] {L : Submodule ℤ E} {γ : E} {h : ℝ}
 
 /-- The squared norms of an even lattice satisfy the hypothesis of the expansion in
-`q = exp (2 π i τ)`. -/
+$`q = \exp(2 \pi i \tau)`. -/
 private theorem IsEven.exists_one_mul_norm_zero_add_sq_eq (hL : IsEven L) {v : E} (hv : v ∈ L) :
     ∃ m : ℤ, 1 * ‖0 + v‖ ^ 2 = 2 * m := by
   obtain ⟨m, hm⟩ := isEven_iff.mp hL v hv
@@ -87,8 +99,10 @@ private theorem IsEven.exists_one_mul_norm_zero_add_sq_eq (hL : IsEven L) {v : E
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 variable [DiscreteTopology L] in
-/-- **The `q`-expansion of a coset theta series.** If `h ‖γ + v‖² ∈ 2ℤ` for every `v ∈ L`, with
-`h > 0`, then `θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / h) q_h^m` with `q_h = exp (2 π i τ / h)`. -/
+/-- *The $`q`-expansion of a coset theta series.* If $`h \|\gamma + v\|^2 \in 2\mathbb{Z}` for every
+$`v \in L`, with $`h > 0`, then
+$`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / h) q_h^m` with
+$`q_h = \exp(2 \pi i \tau / h)`. -/
 theorem hasSum_thetaCoset_qParam (hh : 0 < h)
     (hnorm : ∀ v ∈ L, ∃ m : ℤ, h * ‖γ + v‖ ^ 2 = 2 * m) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumber L γ (2 * m / h) : ℂ) •
@@ -129,9 +143,10 @@ theorem hasSum_thetaCoset_qParam (hh : 0 < h)
     zpow_natCast, Set.mem_singleton_iff.mp v.property]
 
 variable [DiscreteTopology L] in
-/-- The coefficients of the `q`-expansion of a coset theta series: if `h ‖γ + v‖² ∈ 2ℤ` for every
-`v ∈ L`, with `h > 0`, the `m`-th coefficient of the expansion of `θ_{γ+L}` in
-`q_h = exp (2 π i τ / h)` is `r_{γ+L}(2m / h)`. -/
+/-- The coefficients of the $`q`-expansion of a coset theta series: if
+$`h \|\gamma + v\|^2 \in 2\mathbb{Z}` for every $`v \in L`, with $`h > 0`, the {lean}`m`-th
+coefficient of the expansion of $`\theta_{\gamma+L}` in $`q_h = \exp(2 \pi i \tau / h)` is
+$`r_{\gamma+L}(2m / h)`. -/
 theorem qExpansion_thetaCoset_coeff (hh : 0 < h)
     (hnorm : ∀ v ∈ L, ∃ m : ℤ, h * ‖γ + v‖ ^ 2 = 2 * m) (m : ℕ) :
     (qExpansion h (thetaCoset L γ)).coeff m = cosetRepresentationNumber L γ (2 * m / h) :=
@@ -145,8 +160,9 @@ theorem qExpansion_thetaCoset_coeff (hh : 0 < h)
 
 namespace IsEven
 
-/-- The `q`-expansion of the theta series of an even lattice: in `q = exp (2 π i τ)`,
-`Θ_L(τ) = ∑_{m ≥ 0} r_L(2m) q^m`, where `r_L(2m)` is the number of vectors of half-norm `m`. -/
+/-- The $`q`-expansion of the theta series of an even lattice: in $`q = \exp(2 \pi i \tau)`,
+$`\Theta_L(\tau) = \sum_{m \ge 0} r_L(2m) q^m`, where $`r_L(2m)` is the number of vectors of
+half-norm $`m`. -/
 theorem hasSum_thetaSeries_qParam (hL : IsEven L) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (representationNumber L (2 * m) : ℂ) • Periodic.qParam 1 τ ^ m)
       (thetaSeries L τ) := by
@@ -155,8 +171,9 @@ theorem hasSum_thetaSeries_qParam (hL : IsEven L) (τ : ℍ) :
   simp_rw [thetaCoset_zero, cosetRepresentationNumber_zero_left, div_one] at this
   exact this
 
-/-- The coefficients of the `q`-expansion of the theta series of an even lattice: the `m`-th
-coefficient in `q = exp (2 π i τ)` is the number `r_L(2m)` of vectors of half-norm `m`. -/
+/-- The coefficients of the $`q`-expansion of the theta series of an even lattice: the {lean}`m`-th
+coefficient in $`q = \exp(2 \pi i \tau)` is the number $`r_L(2m)` of vectors of half-norm {lean}`m`.
+-/
 theorem qExpansion_thetaSeries_coeff (hL : IsEven L) (m : ℕ) :
     (qExpansion 1 (thetaSeries L)).coeff m = representationNumber L (2 * m) := by
   have := hL.discreteTopology
@@ -173,7 +190,7 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L : Submodule ℤ E} {γ : E}
 
 /-- The squared norms of an integral lattice are integers, which is the hypothesis of the
-expansion in `q^{1/2} = exp (π i τ)`. -/
+expansion in $`q^{1/2} = \exp(\pi(i, \tau))`. -/
 private theorem IsIntegral.exists_two_mul_norm_zero_add_sq_eq (hL : IsIntegral L)
     {v : E} (hv : v ∈ L) : ∃ m : ℤ, 2 * ‖0 + v‖ ^ 2 = 2 * m := by
   obtain ⟨m, hm⟩ := isIntegral_iff.mp hL v hv v hv
@@ -185,8 +202,8 @@ variable [FiniteDimensional ℝ E]
 
 namespace IsIntegral
 
-/-- The `q`-expansion of the theta series of an integral lattice, with period `2`: in
-`q^{1/2} = exp (π i τ)`, `Θ_L(τ) = ∑_{m ≥ 0} r_L(m) q^{m/2}`. -/
+/-- The $`q`-expansion of the theta series of an integral lattice, with period $`2`: in
+$`q^{1/2} = \exp(\pi(i, \tau))`, $`\Theta_L(\tau) = \sum_{m \ge 0} r_L(m) q^{m/2}`. -/
 theorem hasSum_thetaSeries_qParam_two (hL : IsIntegral L) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (representationNumber L m : ℂ) • Periodic.qParam 2 τ ^ m)
       (thetaSeries L τ) := by
@@ -196,9 +213,9 @@ theorem hasSum_thetaSeries_qParam_two (hL : IsIntegral L) (τ : ℍ) :
     mul_div_cancel_left₀ _ (two_ne_zero (α := ℝ))] at this
   exact this
 
-/-- The coefficients of the `q`-expansion with period `2` of the theta series of an integral
-lattice: the `m`-th coefficient in `q^{1/2} = exp (π i τ)` is the number `r_L(m)` of vectors of
-squared norm `m`. -/
+/-- The coefficients of the $`q`-expansion with period $`2` of the theta series of an integral
+lattice: the {lean}`m`-th coefficient in $`q^{1/2} = \exp(\pi(i, \tau))` is the number $`r_L(m)` of
+vectors of squared norm {lean}`m`. -/
 theorem qExpansion_two_thetaSeries_coeff (hL : IsIntegral L) (m : ℕ) :
     (qExpansion 2 (thetaSeries L)).coeff m = representationNumber L m := by
   have := hL.discreteTopology
@@ -212,9 +229,10 @@ end IsIntegral
 
 namespace IsEven
 
-/-- The `q_N`-expansion of a coset theta series of an even lattice: for `γ ∈ L^∨` and a positive
-integer `N` with `N ‖γ‖² / 2 ∈ ℤ`, in `q_N = exp (2 π i τ / N)`,
-`θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / N) q_N^m`. -/
+/-- The $`q_N`-expansion of a coset theta series of an even lattice: for {lean}`γ ∈ L^∨` and a
+positive integer {lean}`N` with $`N \|\gamma\|^2 / 2 \in \mathbb{Z}`, in
+$`q_N = \exp(2 \pi i \tau / N)`,
+$`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / N) q_N^m`. -/
 theorem hasSum_thetaCoset_qParam (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ} (hN : 0 < N)
     (hNγ : ∃ n : ℤ, N * ‖γ‖ ^ 2 = 2 * n) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumber L γ (2 * m / N) : ℂ) •
@@ -223,9 +241,9 @@ theorem hasSum_thetaCoset_qParam (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ}
   exact ZLattice.hasSum_thetaCoset_qParam (Nat.cast_pos.mpr hN)
     (fun _ hv ↦ hL.exists_natCast_mul_norm_add_sq_eq hγ hNγ hv) τ
 
-/-- The coefficients of the `q_N`-expansion of a coset theta series of an even lattice: for
-`γ ∈ L^∨` and a positive integer `N` with `N ‖γ‖² / 2 ∈ ℤ`, the `m`-th coefficient in
-`q_N = exp (2 π i τ / N)` is `r_{γ+L}(2m / N)`. -/
+/-- The coefficients of the $`q_N`-expansion of a coset theta series of an even lattice: for
+{lean}`γ ∈ L^∨` and a positive integer {lean}`N` with $`N \|\gamma\|^2 / 2 \in \mathbb{Z}`, the
+{lean}`m`-th coefficient in $`q_N = \exp(2 \pi i \tau / N)` is $`r_{\gamma+L}(2m / N)`. -/
 theorem qExpansion_thetaCoset_coeff (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ} (hN : 0 < N)
     (hNγ : ∃ n : ℤ, N * ‖γ‖ ^ 2 = 2 * n) (m : ℕ) :
     (qExpansion N (thetaCoset L γ)).coeff m = cosetRepresentationNumber L γ (2 * m / N) := by
@@ -233,33 +251,35 @@ theorem qExpansion_thetaCoset_coeff (hL : IsEven L) (hγ : γ ∈ dual L) {N : �
   exact ZLattice.qExpansion_thetaCoset_coeff (Nat.cast_pos.mpr hN)
     (fun _ hv ↦ hL.exists_natCast_mul_norm_add_sq_eq hγ hNγ hv) m
 
-/-- **The support of the `q_N`-expansion of a coset theta series.** For an even lattice `L`,
-`γ ∈ L^∨` and a positive integer `N` with `N ‖γ‖² = 2 n`, the coefficient of `q_N^m` in the
-expansion of `θ_{γ+L}` vanishes unless `m ≡ n (mod N)`, that is, unless `m / N` is congruent to
-`‖γ‖² / 2` modulo `ℤ`. -/
+/-- *The support of the $`q_N`-expansion of a coset theta series.* For an even lattice {lean}`L`,
+{lean}`γ ∈ L^∨` and a positive integer {lean}`N` with $`N \|\gamma\|^2 = 2 n`, the coefficient of
+$`q_N^m` in the expansion of $`\theta_{\gamma+L}` vanishes unless
+$`m \equiv n(\operatorname{mod}(N))`, that is, unless $`m / N` is congruent to $`\|\gamma\|^2 / 2`
+modulo $`\mathbb{Z}`. -/
 theorem qExpansion_thetaCoset_coeff_eq_zero (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ}
     (hN : 0 < N) {n : ℤ} (hn : N * ‖γ‖ ^ 2 = 2 * n) {m : ℕ} (hm : ¬ (m : ℤ) ≡ n [ZMOD N]) :
     (qExpansion N (thetaCoset L γ)).coeff m = 0 := by
   rw [hL.qExpansion_thetaCoset_coeff hγ hN ⟨n, hn⟩, Nat.cast_eq_zero]
   simpa using hL.cosetRepresentationNumber_div_eq_zero_of_not_modEq hγ hN hn hm
 
-/-- For an even lattice `L`, `γ ∈ L^∨` and a positive multiple `N` of `level L`,
-`θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / N) q_N^m`. -/
+/-- For an even lattice {lean}`L`, {lean}`γ ∈ L^∨` and a positive multiple {lean}`N` of
+{lean}`level L`, $`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / N) q_N^m`. -/
 theorem hasSum_thetaCoset_qParam_of_level_dvd (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ}
     (hN : 0 < N) (hdvd : level L ∣ N) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumber L γ (2 * m / N) : ℂ) •
       Periodic.qParam N τ ^ m) (thetaCoset L γ τ) :=
   hL.hasSum_thetaCoset_qParam hγ hN (level_dvd_iff.mp hdvd γ hγ) τ
 
-/-- For an even lattice `L`, `γ ∈ L^∨` and a positive multiple `N` of `level L`, the `m`-th
-coefficient of `qExpansion N (θ_{γ+L})` is `r_{γ+L}(2m / N)`. -/
+/-- For an even lattice {lean}`L`, {lean}`γ ∈ L^∨` and a positive multiple {lean}`N` of
+{lean}`level L`, the {lean}`m`-th coefficient of $`\operatorname{qExpansion}(N, \theta_{\gamma+L})`
+is $`r_{\gamma+L}(2m / N)`. -/
 theorem qExpansion_thetaCoset_coeff_of_level_dvd (hL : IsEven L) (hγ : γ ∈ dual L) {N : ℕ}
     (hN : 0 < N) (hdvd : level L ∣ N) (m : ℕ) :
     (qExpansion N (thetaCoset L γ)).coeff m = cosetRepresentationNumber L γ (2 * m / N) :=
   hL.qExpansion_thetaCoset_coeff hγ hN (level_dvd_iff.mp hdvd γ hγ) m
 
-/-- For an even lattice `L`, `δ : DiscriminantGroup L` and a positive multiple `N` of `level L`,
-`θ_δ(τ) = ∑_{m ≥ 0} r_δ(2m / N) q_N^m`. -/
+/-- For an even lattice {lean}`L`, {lean}`δ : DiscriminantGroup L` and a positive multiple {lean}`N`
+of {lean}`level L`, $`\theta_{\delta}(\tau) = \sum_{m \ge 0} r_{\delta}(2m / N) q_N^m`. -/
 theorem hasSum_thetaCosetClass_qParam_of_level_dvd (hL : IsEven L) (δ : DiscriminantGroup L)
     {N : ℕ} (hN : 0 < N) (hdvd : level L ∣ N) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumberClass L δ (2 * m / N) : ℂ) •
@@ -269,8 +289,9 @@ theorem hasSum_thetaCosetClass_qParam_of_level_dvd (hL : IsEven L) (δ : Discrim
     simpa only [thetaCosetClass_mk, cosetRepresentationNumberClass_mk] using
       hL.hasSum_thetaCoset_qParam_of_level_dvd x.property hN hdvd τ
 
-/-- For an even lattice `L`, `δ : DiscriminantGroup L` and a positive multiple `N` of `level L`,
-the `m`-th coefficient of `qExpansion N (θ_δ)` is `r_δ(2m / N)`. -/
+/-- For an even lattice {lean}`L`, {lean}`δ : DiscriminantGroup L` and a positive multiple {lean}`N`
+of {lean}`level L`, the {lean}`m`-th coefficient of $`\operatorname{qExpansion}(N, \theta_{\delta})`
+is $`r_{\delta}(2m / N)`. -/
 theorem qExpansion_thetaCosetClass_coeff_of_level_dvd (hL : IsEven L) (δ : DiscriminantGroup L)
     {N : ℕ} (hN : 0 < N) (hdvd : level L ∣ N) (m : ℕ) :
     (qExpansion N (thetaCosetClass L δ)).coeff m =
@@ -280,8 +301,9 @@ theorem qExpansion_thetaCosetClass_coeff_of_level_dvd (hL : IsEven L) (δ : Disc
     rw [thetaCosetClass_mk, cosetRepresentationNumberClass_mk]
     exact hL.qExpansion_thetaCoset_coeff_of_level_dvd x.property hN hdvd m
 
-/-- For an even lattice `L`, a nonzero class `δ : DiscriminantGroup L`, and a positive multiple `N`
-of `level L`, the constant term of `qExpansion N (θ_δ)` is `0`. -/
+/-- For an even lattice {lean}`L`, a nonzero class {lean}`δ : DiscriminantGroup L`, and a positive
+multiple {lean}`N` of {lean}`level L`, the constant term of
+$`\operatorname{qExpansion}(N, \theta_{\delta})` is $`0`. -/
 theorem qExpansion_thetaCosetClass_coeff_zero_of_level_dvd (hL : IsEven L)
     {δ : DiscriminantGroup L} (hδ : δ ≠ 0) {N : ℕ} (hN : 0 < N) (hdvd : level L ∣ N) :
     (qExpansion N (thetaCosetClass L δ)).coeff 0 = 0 := by
@@ -292,46 +314,50 @@ section FullLattice
 
 variable [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- **The `q_N`-expansion of a coset theta series at the level.** For an even full lattice `L` of
-level `N = level L` and `γ ∈ L^∨`, `θ_{γ+L}(τ) = ∑_{m ≥ 0} r_{γ+L}(2m / N) q_N^m`. -/
+/-- *The $`q_N`-expansion of a coset theta series at the level.* For an even full lattice {lean}`L`
+of level $`N = \operatorname{level}(L)` and {lean}`γ ∈ L^∨`,
+$`\theta_{\gamma+L}(\tau) = \sum_{m \ge 0} r_{\gamma+L}(2m / N) q_N^m`. -/
 theorem hasSum_thetaCoset_level_qParam (hL : IsEven L) (hγ : γ ∈ dual L) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumber L γ (2 * m / level L) : ℂ) •
       Periodic.qParam (level L) τ ^ m) (thetaCoset L γ τ) :=
   hL.hasSum_thetaCoset_qParam_of_level_dvd hγ hL.isIntegral.level_pos dvd_rfl τ
 
-/-- For an even full lattice `L` and `γ ∈ L^∨`, the `m`-th coefficient of the
-`q_{level L}`-expansion of `θ_{γ+L}` is `r_{γ+L}(2m / level L)`. -/
+/-- For an even full lattice {lean}`L` and {lean}`γ ∈ L^∨`, the {lean}`m`-th coefficient of the
+$`q_{\operatorname{level}(L)}`-expansion of $`\theta_{\gamma+L}` is
+$`r_{\gamma+L}(2m / \operatorname{level}(L))`. -/
 theorem qExpansion_level_thetaCoset_coeff (hL : IsEven L) (hγ : γ ∈ dual L) (m : ℕ) :
     (qExpansion (level L) (thetaCoset L γ)).coeff m =
       cosetRepresentationNumber L γ (2 * m / level L) :=
   hL.qExpansion_thetaCoset_coeff_of_level_dvd hγ hL.isIntegral.level_pos dvd_rfl m
 
-/-- **The `q_N`-expansion of a discriminant-class theta series at the level.** For an even full
-lattice `L` of level `N = level L` and `δ : DiscriminantGroup L`,
-`θ_δ(τ) = ∑_{m ≥ 0} r_δ(2m / N) q_N^m`. -/
+/-- *The $`q_N`-expansion of a discriminant-class theta series at the level.* For an even full
+lattice {lean}`L` of level $`N = \operatorname{level}(L)` and {lean}`δ : DiscriminantGroup L`,
+$`\theta_{\delta}(\tau) = \sum_{m \ge 0} r_{\delta}(2m / N) q_N^m`. -/
 theorem hasSum_thetaCosetClass_level_qParam (hL : IsEven L) (δ : DiscriminantGroup L) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ (cosetRepresentationNumberClass L δ (2 * m / level L) : ℂ) •
       Periodic.qParam (level L) τ ^ m) (thetaCosetClass L δ τ) :=
   hL.hasSum_thetaCosetClass_qParam_of_level_dvd δ hL.isIntegral.level_pos dvd_rfl τ
 
-/-- For an even full lattice `L` and `δ : DiscriminantGroup L`, the `m`-th coefficient of the
-`q_{level L}`-expansion of `θ_δ` is `r_δ(2m / level L)`. -/
+/-- For an even full lattice {lean}`L` and {lean}`δ : DiscriminantGroup L`, the {lean}`m`-th
+coefficient of the $`q_{\operatorname{level}(L)}`-expansion of $`\theta_{\delta}` is
+$`r_{\delta}(2m / \operatorname{level}(L))`. -/
 theorem qExpansion_level_thetaCosetClass_coeff (hL : IsEven L) (δ : DiscriminantGroup L)
     (m : ℕ) :
     (qExpansion (level L) (thetaCosetClass L δ)).coeff m =
       cosetRepresentationNumberClass L δ (2 * m / level L) :=
   hL.qExpansion_thetaCosetClass_coeff_of_level_dvd δ hL.isIntegral.level_pos dvd_rfl m
 
-/-- For an even full lattice `L` and a nonzero class `δ : DiscriminantGroup L`, the constant term
-of `qExpansion (level L) (θ_δ)` is `0` (even when `q_L(δ) = 0`). -/
+/-- For an even full lattice {lean}`L` and a nonzero class {lean}`δ : DiscriminantGroup L`, the
+constant term of $`\operatorname{qExpansion}(\operatorname{level}(L), \theta_{\delta})` is $`0`
+(even when $`q_L(\delta) = 0`). -/
 theorem qExpansion_level_thetaCosetClass_coeff_zero (hL : IsEven L)
     {δ : DiscriminantGroup L} (hδ : δ ≠ 0) :
     (qExpansion (level L) (thetaCosetClass L δ)).coeff 0 = 0 :=
   hL.qExpansion_thetaCosetClass_coeff_zero_of_level_dvd hδ hL.isIntegral.level_pos dvd_rfl
 
-/-- For an even full lattice `L`, `x ∈ L^∨`, and a positive multiple `N` of `level L`, the `m`-th
-coefficient of `qExpansion N (θ_{x+L})` vanishes unless `m mod N` maps to `q_L(x + L)` under
-`ZMod.toRatAddCircle N`. -/
+/-- For an even full lattice {lean}`L`, $`x \in L^\vee`, and a positive multiple {lean}`N` of
+{lean}`level L`, the {lean}`m`-th coefficient of $`\operatorname{qExpansion}(N, \theta_{x+L})`
+vanishes unless $`m \bmod N` maps to $`q_L(x + L)` under {lean}`ZMod.toRatAddCircle N`. -/
 theorem qExpansion_thetaCoset_coeff_eq_zero_of_toRatAddCircle_ne (hL : IsEven L) (x : dual L)
     {N : ℕ} (hN : 0 < N) (hdvd : level L ∣ N) {m : ℕ}
     (hm : ZMod.toRatAddCircle N (m : ZMod N) ≠
@@ -343,9 +369,11 @@ theorem qExpansion_thetaCoset_coeff_eq_zero_of_toRatAddCircle_ne (hL : IsEven L)
   simpa using hL.cosetRepresentationNumber_div_eq_zero_of_toRatAddCircle_ne x (N := N) (m := m)
     (by simpa using hm)
 
-/-- **Support congruence for `q_{level L}`-expansions of coset theta series.** For an even full
-lattice `L` and `x ∈ L^∨`, the `m`-th coefficient of `qExpansion (level L) (θ_{x+L})` vanishes
-unless `m mod level L` maps to `q_L(x + L)` under `ZMod.toRatAddCircle (level L)`. -/
+/-- *Support congruence for $`q_{\operatorname{level}(L)}`-expansions of coset theta series.* For an
+even full lattice {lean}`L` and $`x \in L^\vee`, the {lean}`m`-th coefficient of
+$`\operatorname{qExpansion}(\operatorname{level}(L), \theta_{x+L})` vanishes unless
+$`m \bmod \operatorname{level}(L)` maps to $`q_L(x + L)` under
+{lean}`ZMod.toRatAddCircle (level L)`. -/
 theorem qExpansion_level_thetaCoset_coeff_eq_zero (hL : IsEven L) (x : dual L) {m : ℕ}
     (hm : ZMod.toRatAddCircle (level L) (m : ZMod (level L)) ≠
       (ratModel hL.isIntegral).discriminantQuadraticMap
@@ -354,9 +382,10 @@ theorem qExpansion_level_thetaCoset_coeff_eq_zero (hL : IsEven L) (x : dual L) {
     (qExpansion (level L) (thetaCoset L (x : E))).coeff m = 0 :=
   hL.qExpansion_thetaCoset_coeff_eq_zero_of_toRatAddCircle_ne x hL.isIntegral.level_pos dvd_rfl hm
 
-/-- For an even full lattice `L`, `δ : DiscriminantGroup L`, and a positive multiple `N` of
-`level L`, the `m`-th coefficient of `qExpansion N (θ_δ)` vanishes unless `m mod N` maps to
-`q_L(δ)` under `ZMod.toRatAddCircle N`. -/
+/-- For an even full lattice {lean}`L`, {lean}`δ : DiscriminantGroup L`, and a positive multiple
+{lean}`N` of {lean}`level L`, the {lean}`m`-th coefficient of
+$`\operatorname{qExpansion}(N, \theta_{\delta})` vanishes unless $`m \bmod N` maps to $`q_L(\delta)`
+under {lean}`ZMod.toRatAddCircle N`. -/
 theorem qExpansion_thetaCosetClass_coeff_eq_zero_of_toRatAddCircle_ne (hL : IsEven L)
     (δ : DiscriminantGroup L) {N : ℕ} (hN : 0 < N) (hdvd : level L ∣ N) {m : ℕ}
     (hm : ZMod.toRatAddCircle N (m : ZMod N) ≠
@@ -369,9 +398,11 @@ theorem qExpansion_thetaCosetClass_coeff_eq_zero_of_toRatAddCircle_ne (hL : IsEv
     rw [thetaCosetClass_mk]
     exact hL.qExpansion_thetaCoset_coeff_eq_zero_of_toRatAddCircle_ne x hN hdvd hm
 
-/-- **Support congruence for `q_{level L}`-expansions on the discriminant group.** For an even full
-lattice `L` and `δ : DiscriminantGroup L`, the `m`-th coefficient of `qExpansion (level L) (θ_δ)`
-vanishes unless `m mod level L` maps to `q_L(δ)` under `ZMod.toRatAddCircle (level L)`. -/
+/-- *Support congruence for $`q_{\operatorname{level}(L)}`-expansions on the discriminant group.*
+For an even full lattice {lean}`L` and {lean}`δ : DiscriminantGroup L`, the {lean}`m`-th coefficient
+of $`\operatorname{qExpansion}(\operatorname{level}(L), \theta_{\delta})` vanishes unless
+$`m \bmod \operatorname{level}(L)` maps to $`q_L(\delta)` under
+{lean}`ZMod.toRatAddCircle (level L)`. -/
 theorem qExpansion_level_thetaCosetClass_coeff_eq_zero (hL : IsEven L)
     (δ : DiscriminantGroup L) {m : ℕ}
     (hm : ZMod.toRatAddCircle (level L) (m : ZMod (level L)) ≠

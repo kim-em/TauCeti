@@ -8,33 +8,37 @@ module
 public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading terms of Siegel functions at infinity
 
-For `0 ≤ r₁ < 1`, the leading exponential of `g_r(τ)` is
-`exp (π i B₂(r₁) τ)`. After removing it the limit is
-`-exp (π i r₂ (r₁ - 1))`, except on the boundary `r₁ = 0`, where the additional factor
-`1 - exp (2π i r₂)` remains. These limits hold as `Im τ → ∞`, uniformly with respect to the
-unrestricted real part, and retain the exact complex phase.
+For $`0 \le r_1 < 1`, the leading exponential of $`g_r(\tau)` is $`\exp (\pi i B_2(r_1) \tau)`.
+After removing it the limit is $`-\exp (\pi i r_2 (r_1 - 1))`, except on the boundary $`r_1 = 0`,
+where the additional factor $`1 - \exp (2\pi i r_2)` remains. These limits hold as
+$`\operatorname{Im} \tau \to \infty`, uniformly with respect to the unrestricted real part, and
+retain the exact complex phase.
 
-For `r ∉ ℤ²` the leading coefficient is nonzero. Consequently the logarithmic `q`-order is
-`B₂(r₁)/2`: `log ‖g_r(τ)‖ / log ‖exp (2π i τ)‖ → B₂(r₁)/2`.
-This is the growth calculation underlying the orders of Siegel modular units at cusps;
-it does not assert that an arbitrary real-indexed Siegel function has an integral Laurent
-expansion in `q`. In the same way every integral power `g_r^m` with `r ∉ ℤ²` is
-`O(|q|^(m B₂({r₁})/2))` at `i∞`, where `{r₁}` is the fractional part of `r₁`
-(`TauCeti.ModularForm.isBigO_siegelFunction_zpow`), since replacing `r₁` by `{r₁}` does not
-change `‖g_r‖` (`TauCeti.ModularForm.norm_siegelFunction_fract`); this bounds products of Siegel
-functions at the cusps, so that they extend to meromorphic functions on modular curves.
+For $`r \notin \mathbb{Z}^2` the leading coefficient is nonzero. Consequently the logarithmic
+$`q`-order is $`B_2(r_1)/2`: $`\log \|g_r(\tau)\| / \log \|\exp (2\pi i \tau)\| \to B_2(r_1)/2`.
+This is the growth calculation underlying the orders of Siegel modular units at cusps; it does not
+assert that an arbitrary real-indexed Siegel function has an integral Laurent expansion in $`q`. In
+the same way every integral power $`g_r^m` with $`r \notin \mathbb{Z}^2` is
+$`O(|q|^{m B_2(\{r_1\})/2})` at $`i\infty`, where $`\{r_1\}` is the fractional part of $`r_1`
+({forward}`TauCeti.ModularForm.isBigO_siegelFunction_zpow`), since replacing $`r_1` by $`\{r_1\}`
+does not change $`\|g_r\|` ({forward}`TauCeti.ModularForm.norm_siegelFunction_fract`); this bounds
+products of Siegel functions at the cusps, so that they extend to meromorphic functions on modular
+curves.
 
-The logarithmic limit at infinity also holds for arbitrary real parameters outside `ℤ²`,
-with logarithmic order `B₂({r₁})/2`.
+The logarithmic limit at infinity also holds for arbitrary real parameters outside $`\mathbb{Z}^2`,
+with logarithmic order $`B_2(\{r_1\})/2`.
 
 ## References
 
-* D. S. Kubert, S. Lang, *Modular Units*, Chapter 2, §1.
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2.
+* D. S. Kubert, S. Lang, _Modular Units_, Chapter 2, §1.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2.
 -/
 
 public section
@@ -45,7 +49,7 @@ open scoped Real Topology
 
 namespace TauCeti.ModularForm
 
-/-- The infinite-product part of `g_r` tends to `1` when `-1 < r₁ < 1`. -/
+/-- The infinite-product part of $`g_r` tends to $`1` when $`-1 < r_1 < 1`. -/
 private theorem tendsto_siegelFunction_product {r : Fin 2 → ℝ}
     (hlo : -1 < r 0) (hhi : r 0 < 1) :
     Tendsto (fun τ : ℍ ↦
@@ -71,9 +75,9 @@ private theorem tendsto_siegelFunction_product {r : Fin 2 → ℝ}
   simpa only [one_mul] using
     (tendsto_tprod_one_sub_pow_mul hq hplus).mul (tendsto_tprod_one_sub_pow_mul hq hminus)
 
-/-- **The exact leading coefficient of a Siegel function.** For `0 ≤ r₁ < 1`, removing
-`exp (π i B₂(r₁) τ)` leaves `-exp (π i r₂ (r₁ - 1))`, with the extra factor
-`1 - exp (2π i r₂)` when `r₁ = 0`. -/
+/-- *The exact leading coefficient of a Siegel function.* For $`0 \le r_1 < 1`, removing
+$`\exp (\pi i B_2(r_1) \tau)` leaves $`-\exp (\pi i r_2 (r_1 - 1))`, with the extra factor
+$`1 - \exp (2\pi i r_2)` when $`r_1 = 0`. -/
 theorem tendsto_siegelFunction_mul_exp_neg {r : Fin 2 → ℝ}
     (hlo : 0 ≤ r 0) (hhi : r 0 < 1) :
     Tendsto (fun τ : ℍ ↦ siegelFunction r τ * cexp (-(π * I * bernoulliFun 2 (r 0) * τ)))
@@ -94,8 +98,8 @@ theorem tendsto_siegelFunction_mul_exp_neg {r : Fin 2 → ℝ}
   simp only [Complex.exp_neg]
   field_simp
 
-/-- **The leading absolute value of a Siegel function.** For `0 ≤ r₁ < 1`, its norm divided by
-`|q|^(B₂(r₁)/2)` tends to `1`, or to `|1 - exp (2π i r₂)|` on the boundary `r₁ = 0`. -/
+/-- *The leading absolute value of a Siegel function.* For $`0 \le r_1 < 1`, its norm divided by
+$`|q|^{B_2(r_1)/2}` tends to $`1`, or to $`|1 - \exp (2\pi i r_2)|` on the boundary $`r_1 = 0`. -/
 theorem tendsto_norm_siegelFunction_div_rpow {r : Fin 2 → ℝ}
     (hlo : 0 ≤ r 0) (hhi : r 0 < 1) :
     Tendsto (fun τ : ℍ ↦ ‖siegelFunction r τ‖ /
@@ -114,9 +118,9 @@ theorem tendsto_norm_siegelFunction_div_rpow {r : Fin 2 → ℝ}
     mul_zero, zero_add, add_zero, mul_one, coe_im]
   ring
 
-/-- For `r ∉ ℤ²` the leading coefficient in
-`TauCeti.ModularForm.tendsto_norm_siegelFunction_div_rpow` is nonzero: on the boundary `r₁ = 0`,
-the coordinate `r₂` is not an integer. -/
+/-- For $`r \notin \mathbb{Z}^2` the leading coefficient in
+{name}`TauCeti.ModularForm.tendsto_norm_siegelFunction_div_rpow` is nonzero: on the boundary
+$`r_1 = 0`, the coordinate $`r_2` is not an integer. -/
 private theorem leadingCoeff_ne_zero {r : Fin 2 → ℝ} (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ)) :
     (if r 0 = 0 then ‖1 - cexp (2 * π * I * r 1)‖ else 1) ≠ 0 := by
   split_ifs with hz
@@ -131,9 +135,9 @@ private theorem leadingCoeff_ne_zero {r : Fin 2 → ℝ} (hr : ∀ s : Fin 2 →
     · simpa using (by exact_mod_cast hk' : r 1 = k)
   · exact one_ne_zero
 
-/-- **The logarithmic `q`-order of a Siegel function.** For `0 ≤ r₁ < 1` and `r ∉ ℤ²`, the
-logarithmic `q`-order of `g_r` is `B₂(r₁)/2`. The nonintegrality hypothesis excludes the
-identically zero function at the corner of the strip. -/
+/-- *The logarithmic $`q`-order of a Siegel function.* For $`0 \le r_1 < 1` and
+$`r \notin \mathbb{Z}^2`, the logarithmic $`q`-order of $`g_r` is $`B_2(r_1)/2`. The nonintegrality
+hypothesis excludes the identically zero function at the corner of the strip. -/
 theorem tendsto_log_norm_siegelFunction_div_log_norm_q {r : Fin 2 → ℝ}
     (hlo : 0 ≤ r 0) (hhi : r 0 < 1)
     (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ)) :
@@ -159,13 +163,14 @@ theorem tendsto_log_norm_siegelFunction_div_log_norm_q {r : Fin 2 → ℝ}
   field_simp [Real.log_ne_zero_of_pos_of_ne_one hq hq1]
   ring
 
-/-- The decomposition `r = ({r₁}, r₂) + (⌊r₁⌋, 0)` into a parameter with first coordinate in
-`[0, 1)` and an integral translation. -/
+/-- The decomposition $`r = (\{r_1\}, r_2) + (\lfloor r_1 \rfloor, 0)` into a parameter with first
+coordinate in $`[0, 1)` and an integral translation. -/
 private theorem eq_fract_add_floor (r : Fin 2 → ℝ) :
     r = ![Int.fract (r 0), r 1] + fun i ↦ ((![⌊r 0⌋, 0] : Fin 2 → ℤ) i : ℝ) := by
   ext i; fin_cases i <;> simp [Int.fract_add_floor]
 
-/-- Taking the fractional part of the first coordinate preserves nonintegrality in `ℤ²`. -/
+/-- Taking the fractional part of the first coordinate preserves nonintegrality in $`\mathbb{Z}^2`.
+-/
 private theorem fract_vec_ne_intCast {r : Fin 2 → ℝ}
     (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ)) :
     ∀ s : Fin 2 → ℤ, ![Int.fract (r 0), r 1] ≠ fun i ↦ (s i : ℝ) :=
@@ -174,15 +179,16 @@ private theorem fract_vec_ne_intCast {r : Fin 2 → ℝ}
     ext i
     simp
 
-/-- Moving `r₁` into `[0, 1)` by an integral translation does not change `‖g_r‖`. -/
+/-- Moving $`r_1` into $`[0, 1)` by an integral translation does not change $`\|g_r\|`. -/
 theorem norm_siegelFunction_fract (r : Fin 2 → ℝ) {τ : ℂ} (hτ : 0 < τ.im) :
     ‖siegelFunction r τ‖ = ‖siegelFunction ![Int.fract (r 0), r 1] τ‖ := by
   conv_lhs => rw [eq_fract_add_floor r, siegelFunction_add_intCast _ _ hτ]
   simp [Complex.norm_exp]
 
-/-- **Exponential growth of integral powers of a Siegel function.** For `r ∉ ℤ²` and every
-integer `m`, `g_r(τ)^m = O(|q|^(m B₂({r₁})/2))` at `i∞`, where `{r₁}` is the fractional part of
-`r₁` and `|q| = exp (-2π Im τ)`. For negative `m` this bounds `g_r` from below. -/
+/-- *Exponential growth of integral powers of a Siegel function.* For $`r \notin \mathbb{Z}^2` and
+every integer {lean}`m`, $`g_r(\tau)^m = O(|q|^{m B_2(\{r_1\})/2})` at $`i\infty`, where $`\{r_1\}`
+is the fractional part of $`r_1` and $`|q| = \exp (-2\pi \operatorname{Im} \tau)`. For negative
+{lean}`m` this bounds $`g_r` from below. -/
 theorem isBigO_siegelFunction_zpow {r : Fin 2 → ℝ} (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ))
     (m : ℤ) :
     (fun τ : ℍ ↦ siegelFunction r τ ^ m) =O[atImInfty]
@@ -206,8 +212,8 @@ theorem isBigO_siegelFunction_zpow {r : Fin 2 → ℝ} (hr : ∀ s : Fin 2 → �
   rw [← hpow, div_zpow, div_mul_cancel₀ _ (zpow_ne_zero _ (Real.rpow_pos_of_pos hA _).ne'),
     norm_zpow, norm_siegelFunction_fract r τ.im_pos]
 
-/-- The logarithmic q-order at infinity for an arbitrary parameter outside `ℤ²` is
-`B₂({r₁})/2`; no choice of representative for `r₁` is needed. -/
+/-- The logarithmic q-order at infinity for an arbitrary parameter outside $`\mathbb{Z}^2` is
+$`B_2(\{r_1\})/2`; no choice of representative for $`r_1` is needed. -/
 theorem tendsto_log_norm_siegelFunction_div_log_norm_q_fract {r : Fin 2 → ℝ}
     (hr : ∀ s : Fin 2 → ℤ, r ≠ fun i ↦ (s i : ℝ)) :
     Tendsto (fun τ : ℍ ↦ Real.log ‖siegelFunction r τ‖ /

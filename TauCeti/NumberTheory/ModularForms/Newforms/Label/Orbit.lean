@@ -10,68 +10,74 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Label.Newspace
 public import TauCeti.NumberTheory.ModularForms.Newforms.TraceForm
 import Std.Data.String.ToInt
 import Std.Data.String.ToNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The labels `N.k.a.x` of newforms
+# The labels $`N.k.a.x` of newforms
 
-A newform `f` of level `N`, weight `k` and nebentypus `χ` is labelled `N.k.a.x`, in the form of
-the LMFDB's labels. The prefix `N.k.a` (`HeckeRing.GL2.Newform.labelPrefix`) records the level, the
-weight and the Galois orbit `[χ]` of the nebentypus, labelled with the trivial orbit first and the
-others in the lexicographic order of their character-trace vectors
-(`DirichletCharacter.galoisOrbitIndex`). The last component `x` labels the Galois orbit of `f`
-among the newforms with the same prefix (`TauCeti.NewformLabelPrefix.newforms`). These orbits are
-listed in the lexicographic order of their trace vectors `(a₁, …, a_B)`
-(`HeckeRing.GL2.Newform.traceVector`), the coefficients of their trace forms up to the Sturm bound
-`B = TauCeti.sturmBound N k = max 0 ⌊k [SL(2, ℤ) : Γ₁(N)] / 12⌋`, and `x` is the position of the
-orbit of `f`, counted from `0` and written in base `26` with the digits `a, …, z`
-(`Nat.letterCode`).
+A newform $`f` of level $`N`, weight $`k` and nebentypus $`\chi` is labelled $`N.k.a.x`, in the form
+of the LMFDB's labels. The prefix $`N.k.a` ({name}`HeckeRing.GL2.Newform.labelPrefix`) records the
+level, the weight and the Galois orbit $`[\chi]` of the nebentypus, labelled with the trivial orbit
+first and the others in the lexicographic order of their character-trace vectors
+({name}`DirichletCharacter.galoisOrbitIndex`). The last component $`x` labels the Galois orbit of
+$`f` among the newforms with the same prefix ({name}`TauCeti.NewformLabelPrefix.newforms`). These
+orbits are listed in the lexicographic order of their trace vectors $`(a_1, \ldots, a_B)`
+({name}`HeckeRing.GL2.Newform.traceVector`), the coefficients of their trace forms up to the Sturm
+bound
+$`B = \operatorname{sturmBound}(N, k) = \max(0, \lfloor k [\mathrm{SL}(2, \mathbb{Z}) : \Gamma_1(N)] / 12 \rfloor)`,
+and $`x` is the position of the orbit of $`f`, counted from $`0` and written in base $`26` with the
+digits $`a, \ldots, z` ({name}`Nat.letterCode`).
 
-The trace vector of `f` is the same for all members of its Galois orbit
-(`HeckeRing.GL2.Newform.traceVector_smul`), and it separates the orbits
-(`HeckeRing.GL2.Newform.traceVector_eq_traceVector_iff`). Its first entry is the degree
-`[K_f : ℚ]` (`HeckeRing.GL2.Newform.traceCoeff_one`), so the orbits are listed by degree first. As
-distinct orbits already differ in an entry `aₙ` with `n ≤ B`, longer vectors of traces would list
-them in the same order. Hence the label labels the Galois orbits: two newforms of level `N` and
-weight `k` have the same label exactly when they are Galois conjugate
-(`HeckeRing.GL2.Newform.label_eq_label_iff`).
+The trace vector of $`f` is the same for all members of its Galois orbit
+({name}`HeckeRing.GL2.Newform.traceVector_smul`), and it separates the orbits
+({name}`HeckeRing.GL2.Newform.traceVector_eq_traceVector_iff`). Its first entry is the degree
+$`[K_f : \mathbb{Q}]` ({name}`HeckeRing.GL2.Newform.traceCoeff_one`), so the orbits are listed by
+degree first. As distinct orbits already differ in an entry $`a_n` with $`n \le B`, longer vectors
+of traces would list them in the same order. Hence the label labels the Galois orbits: two newforms
+of level $`N` and weight $`k` have the same label exactly when they are Galois conjugate
+({forward}`HeckeRing.GL2.Newform.label_eq_label_iff`).
 
 ## Main definitions
 
-* `TauCeti.NewformLabelPrefix.traceVectors N k p`: the trace vectors of the newforms with label
-  prefix `p`, one for each of their Galois orbits.
-* `HeckeRing.GL2.Newform.orbitIndex f`: the position of the Galois orbit of `f` among the orbits
-  of the newforms with its label prefix, counted from `0`.
-* `TauCeti.NewformLabelPrefix.orbitIndexEquiv N k p`: the numbering of the Galois orbits of the
-  newforms with label prefix `p` by their indices.
-* `TauCeti.NewformLabel`, `HeckeRing.GL2.Newform.label f`: the label `N.k.a.x` of `f`, written
-  out by `TauCeti.NewformLabel.toString`.
+* {forward}`TauCeti.NewformLabelPrefix.traceVectors` applied to $`N`, $`k` and $`p`: the trace
+  vectors of the newforms with label prefix $`p`, one for each of their Galois orbits.
+* {forward}`HeckeRing.GL2.Newform.orbitIndex` of $`f`: the position of the Galois orbit of $`f`
+  among the orbits of the newforms with its label prefix, counted from $`0`.
+* {forward}`TauCeti.NewformLabelPrefix.orbitIndexEquiv` applied to $`N`, $`k` and $`p`: the
+  numbering of the Galois orbits of the newforms with label prefix $`p` by their indices.
+* {forward}`TauCeti.NewformLabel`, {forward}`HeckeRing.GL2.Newform.label` of $`f`: the label
+  $`N.k.a.x` of $`f`, written out by {forward}`TauCeti.NewformLabel.toString`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.orbitIndex_lt_orbitIndex_iff`: for newforms with one label prefix, the
-  index lists the orbits in the order of their trace vectors, so by degree first
-  (`HeckeRing.GL2.Newform.orbitIndex_lt_orbitIndex_of_finrank_lt`).
-* `HeckeRing.GL2.Newform.orbitIndex_lt_card`, `HeckeRing.GL2.Newform.exists_orbitIndex_eq`: the
-  indices of the orbits with a label prefix are below the number `n` of orbits, and every number
-  below `n` is one, so they are exactly `0, 1, …, n - 1`.
-* `TauCeti.NewformLabelPrefix.orbitIndexEquiv_mk`: the numbering sends the orbit of a newform to
-  its index.
-* `HeckeRing.GL2.Newform.orbitIndex_eq_zero_of_forall_mem_orbit`: a newform whose Galois orbit
-  contains every newform with its label prefix has index `0`.
-* `HeckeRing.GL2.Newform.label_eq_label_iff`: two newforms have the same label exactly when they
-  are Galois conjugate.
-* `TauCeti.NewformLabel.toString_injective`: distinct labels are written as distinct strings.
-* `HeckeRing.GL2.Newform.label_eq_mk_zero_zero_of_chi_eq_one_of_forall_mem_orbit`: a newform of
-  trivial nebentypus whose Galois orbit contains every newform with its label prefix has label
-  `N.k.a.a`, such as `11.2.a.a`.
+* {forward}`HeckeRing.GL2.Newform.orbitIndex_lt_orbitIndex_iff`: for newforms with one label prefix,
+  the index lists the orbits in the order of their trace vectors, so by degree first
+  ({forward}`HeckeRing.GL2.Newform.orbitIndex_lt_orbitIndex_of_finrank_lt`).
+* {forward}`HeckeRing.GL2.Newform.orbitIndex_lt_card`,
+  {forward}`HeckeRing.GL2.Newform.exists_orbitIndex_eq`: the indices of the orbits with a label
+  prefix are below the number $`n` of orbits, and every number below $`n` is one, so they are
+  exactly $`0, 1, \ldots, n - 1`.
+* {forward}`TauCeti.NewformLabelPrefix.orbitIndexEquiv_mk`: the numbering sends the orbit of a
+  newform to its index.
+* {forward}`HeckeRing.GL2.Newform.orbitIndex_eq_zero_of_forall_mem_orbit`: a newform whose Galois
+  orbit contains every newform with its label prefix has index $`0`.
+* {forward}`HeckeRing.GL2.Newform.label_eq_label_iff`: two newforms have the same label exactly when
+  they are Galois conjugate.
+* {forward}`TauCeti.NewformLabel.toString_injective`: distinct labels are written as distinct
+  strings.
+* {forward}`HeckeRing.GL2.Newform.label_eq_mk_zero_zero_of_chi_eq_one_of_forall_mem_orbit`: a
+  newform of trivial nebentypus whose Galois orbit contains every newform with its label prefix has
+  label $`N.k.a.a`, such as $`11.2.a.a`.
 
 ## References
 
-* The LMFDB Collaboration, *Labels for classical modular forms*,
-  <https://www.lmfdb.org/knowledge/show/cmf.label>.
+* The LMFDB Collaboration, _Labels for classical modular forms_,
+  {url}`https://www.lmfdb.org/knowledge/show/cmf.label`.
 * A. J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee,
-  D. Lowry-Duda, D. Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*, in
-  *Arithmetic Geometry, Number Theory, and Computation*, Simons Symp., Springer, 2021, 131–213.
+  D. Lowry-Duda, D. Roe, A. V. Sutherland, J. Voight, _Computing classical modular forms_, in
+  _Arithmetic Geometry, Number Theory, and Computation_, Simons Symp., Springer, 2021, 131–213.
 -/
 
 public section
@@ -82,17 +88,17 @@ open scoped Finset
 
 namespace TauCeti
 
-/-- The **label `N.k.a.x`** of a Galois orbit of classical newforms: the label prefix `N.k.a` and
-the index `x` of the orbit among the orbits of the newforms with this prefix, written in base `26`
-with the digits `a, …, z`. -/
+/-- The *label $`N.k.a.x`* of a Galois orbit of classical newforms: the label prefix $`N.k.a` and
+the index $`x` of the orbit among the orbits of the newforms with this prefix, written in base $`26`
+with the digits $`a, \ldots, z`. -/
 @[ext]
 structure NewformLabel extends NewformLabelPrefix where
   /-- The index of the Galois orbit among the orbits of the newforms with the prefix, counted
-  from `0`. -/
+  from $`0`. -/
   orbit : ℕ
 
-/-- The label written out as `N.k.a.x`, with the indices of the character orbit and of the
-newform orbit in letter code (`Nat.letterCode`). -/
+/-- The label written out as $`N.k.a.x`, with the indices of the character orbit and of the
+newform orbit in letter code ({name}`Nat.letterCode`). -/
 def NewformLabel.toString (l : NewformLabel) : String :=
   s!"{l.level}.{l.weight}.{l.charOrbit.letterCode}.{l.orbit.letterCode}"
 
@@ -106,9 +112,9 @@ theorem NewformLabel.toString_eq (l : NewformLabel) :
       s!"{l.level}.{l.weight}.{l.charOrbit.letterCode}.{l.orbit.letterCode}" :=
   (rfl)
 
-/-- **Distinct labels are written as distinct strings**: none of the four fields of `N.k.a.x`,
+/-- *Distinct labels are written as distinct strings*: none of the four fields of $`N.k.a.x`,
 written in decimal or in letters, contains a dot, so splitting the string at its dots recovers
-them (`List.splitOn_intercalate`). -/
+them ({name}`List.splitOn_intercalate`). -/
 theorem NewformLabel.toString_injective : Function.Injective NewformLabel.toString := by
   have hn (n : ℕ) : '.' ∉ n.repr.toList := by
     rw [Nat.toList_repr]
@@ -153,12 +159,12 @@ open HeckeRing.GL2
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
 variable (N k) in
-/-- The trace vectors of the newforms with label prefix `p`, one for each of their Galois orbits
-(`HeckeRing.GL2.Newform.traceVector_eq_traceVector_iff`). -/
+/-- The trace vectors of the newforms with label prefix {lean}`p`, one for each of their Galois
+orbits ({name}`HeckeRing.GL2.Newform.traceVector_eq_traceVector_iff`). -/
 def traceVectors (p : NewformLabelPrefix) : Finset (Lex (Fin (sturmBound N k) → ℤ)) :=
   ((p.newforms N k : Set (Newform N k)).toFinite.image Newform.traceVector).toFinset
 
-/-- The trace vectors with label prefix `p` are those of the newforms with this prefix. -/
+/-- The trace vectors with label prefix {lean}`p` are those of the newforms with this prefix. -/
 @[simp]
 theorem mem_traceVectors {p : NewformLabelPrefix} {v : Lex (Fin (sturmBound N k) → ℤ)} :
     v ∈ p.traceVectors N k ↔ ∃ g : Newform N k, g.labelPrefix = p ∧ g.traceVector = v := by
@@ -174,17 +180,17 @@ variable {N : ℕ} [NeZero N] {k : ℤ}
 
 /-! ### The index of the orbit -/
 
-/-- **The index of the Galois orbit** of `f` among the orbits of the newforms with its label
-prefix: the position of the trace vector of `f`, counted from `0`, when the trace vectors with this
-prefix are listed in increasing order (`Finset.orderIsoOfFin`). It is the position of the orbit of
-`f` when these orbits are listed in increasing order of their trace vectors, and it is written in
-base `26` with the digits `a, …, z`. -/
+/-- *The index of the Galois orbit* of {lean}`f` among the orbits of the newforms with its label
+prefix: the position of the trace vector of {lean}`f`, counted from $`0`, when the trace vectors
+with this prefix are listed in increasing order ({name}`Finset.orderIsoOfFin`). It is the position
+of the orbit of {lean}`f` when these orbits are listed in increasing order of their trace vectors,
+and it is written in base $`26` with the digits $`a, \ldots, z`. -/
 def orbitIndex (f : Newform N k) : ℕ :=
   ((f.labelPrefix.traceVectors N k).orderIsoOfFin rfl).symm
     ⟨f.traceVector, NewformLabelPrefix.mem_traceVectors.mpr ⟨f, rfl, rfl⟩⟩
 
-/-- The index of `f` is the position of its trace vector among the trace vectors with any label
-prefix `p` equal to that of `f`. -/
+/-- The index of {lean}`f` is the position of its trace vector among the trace vectors with any
+label prefix {lean}`p` equal to that of {lean}`f`. -/
 private theorem orbitIndex_eq_of_labelPrefix_eq {f : Newform N k} {p : NewformLabelPrefix}
     (hp : f.labelPrefix = p) :
     f.orbitIndex = ((p.traceVectors N k).orderIsoOfFin rfl).symm
@@ -192,8 +198,8 @@ private theorem orbitIndex_eq_of_labelPrefix_eq {f : Newform N k} {p : NewformLa
   subst hp
   rfl
 
-/-- **For newforms with one label prefix, the index lists the Galois orbits in the order of their
-trace vectors.** -/
+/-- *For newforms with one label prefix, the index lists the Galois orbits in the order of their
+trace vectors.* -/
 theorem orbitIndex_lt_orbitIndex_iff {f g : Newform N k} (h : g.labelPrefix = f.labelPrefix) :
     g.orbitIndex < f.orbitIndex ↔ g.traceVector < f.traceVector := by
   rw [orbitIndex_eq_of_labelPrefix_eq h, orbitIndex_eq_of_labelPrefix_eq (f := f) rfl,
@@ -205,7 +211,7 @@ theorem orbitIndex_le_orbitIndex_iff {f g : Newform N k} (h : g.labelPrefix = f.
     g.orbitIndex ≤ f.orbitIndex ↔ g.traceVector ≤ f.traceVector :=
   not_lt.symm.trans ((orbitIndex_lt_orbitIndex_iff h.symm).not.trans not_lt)
 
-/-- **For newforms with one label prefix, the index labels the Galois orbits**: two of them have
+/-- *For newforms with one label prefix, the index labels the Galois orbits*: two of them have
 the same index exactly when they are Galois conjugate. -/
 theorem orbitIndex_eq_orbitIndex_iff {f g : Newform N k} (h : g.labelPrefix = f.labelPrefix) :
     g.orbitIndex = f.orbitIndex ↔ g ∈ MulAction.orbit (ℂ ≃ₐ[ℚ] ℂ) f := by
@@ -217,8 +223,8 @@ theorem orbitIndex_eq_orbitIndex_iff {f g : Newform N k} (h : g.labelPrefix = f.
 theorem orbitIndex_smul (σ : ℂ ≃ₐ[ℚ] ℂ) (f : Newform N k) : (σ • f).orbitIndex = f.orbitIndex :=
   (orbitIndex_eq_orbitIndex_iff (labelPrefix_smul σ f)).mpr (MulAction.mem_orbit f σ)
 
-/-- **Orbits of smaller degree come first**: for newforms with one label prefix, an orbit of
-smaller degree `[K_f : ℚ]` has a smaller index, since the trace vectors start with the degree. -/
+/-- *Orbits of smaller degree come first*: for newforms with one label prefix, an orbit of smaller
+degree $`[K_f : \mathbb{Q}]` has a smaller index, since the trace vectors start with the degree. -/
 theorem orbitIndex_lt_orbitIndex_of_finrank_lt {f g : Newform N k}
     (h : g.labelPrefix = f.labelPrefix)
     (hfg : finrank ℚ (CoefficientField g) < finrank ℚ (CoefficientField f)) :
@@ -226,17 +232,17 @@ theorem orbitIndex_lt_orbitIndex_of_finrank_lt {f g : Newform N k}
   (orbitIndex_lt_orbitIndex_iff h).mpr
     (traceVector_lt_traceVector_of_traceCoeff_one_lt (by simpa using hfg))
 
-/-- The index of `f` is less than the number of trace vectors with its label prefix, that is, the
-number of Galois orbits of the newforms with this prefix. With `exists_orbitIndex_eq`, the indices
-with this prefix are exactly the numbers below it. -/
+/-- The index of {lean}`f` is less than the number of trace vectors with its label prefix, that is,
+the number of Galois orbits of the newforms with this prefix. With {forward}`exists_orbitIndex_eq`,
+the indices with this prefix are exactly the numbers below it. -/
 theorem orbitIndex_lt_card (f : Newform N k) :
     f.orbitIndex < #(f.labelPrefix.traceVectors N k) :=
   Fin.is_lt _
 
-/-- **Every number below the number of orbits with a label prefix is an index**: for `n` less than
-the number of trace vectors with prefix `p`, one for each Galois orbit, some newform with prefix
-`p` has index `n`. With `orbitIndex_lt_card`, the indices with prefix `p` are exactly
-`0, 1, …, n - 1`, where `n` is the number of orbits. -/
+/-- *Every number below the number of orbits with a label prefix is an index*: for {lean}`n` less
+than the number of trace vectors with prefix {lean}`p`, one for each Galois orbit, some newform with
+prefix {lean}`p` has index {lean}`n`. With {name}`orbitIndex_lt_card`, the indices with prefix
+{lean}`p` are exactly $`0, 1, \ldots, n - 1`, where {lean}`n` is the number of orbits. -/
 theorem exists_orbitIndex_eq {p : NewformLabelPrefix} {n : ℕ} (hn : n < #(p.traceVectors N k)) :
     ∃ g : Newform N k, g.labelPrefix = p ∧ g.orbitIndex = n := by
   obtain ⟨g, hg, hv⟩ :=
@@ -247,9 +253,9 @@ theorem exists_orbitIndex_eq {p : NewformLabelPrefix} {n : ℕ} (hn : n < #(p.tr
     Subtype.ext hv
   exact ⟨g, hg, by rw [orbitIndex_eq_of_labelPrefix_eq hg, hv', OrderIso.symm_apply_apply]⟩
 
-/-- **A newform whose Galois orbit holds every newform with its label prefix has index `0`**,
+/-- *A newform whose Galois orbit holds every newform with its label prefix has index $`0`*,
 whatever its nebentypus: all the newforms with this prefix have its trace vector
-(`traceVector_eq_traceVector_iff`), so there is only one orbit. -/
+({name}`traceVector_eq_traceVector_iff`), so there is only one orbit. -/
 theorem orbitIndex_eq_zero_of_forall_mem_orbit {f : Newform N k}
     (h : ∀ g : Newform N k, g.labelPrefix = f.labelPrefix → g ∈ MulAction.orbit (ℂ ≃ₐ[ℚ] ℂ) f) :
     f.orbitIndex = 0 := by
@@ -269,10 +275,10 @@ open HeckeRing.GL2
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
 variable (N k) in
-/-- **The numbering of the Galois orbits with a label prefix**: the Galois orbits of the newforms
-with label prefix `p` correspond to `0, 1, …, n - 1`, where `n` is the number of trace vectors with
-this prefix. The orbit of `g` goes to the position of its trace vector, the index of `g`
-(`orbitIndexEquiv_mk`). -/
+/-- *The numbering of the Galois orbits with a label prefix*: the Galois orbits of the newforms with
+label prefix {lean}`p` correspond to $`0, 1, \ldots, n - 1`, where $`n` is the number of trace
+vectors with this prefix. The orbit of $`g` goes to the position of its trace vector, the index of
+$`g` ({forward}`orbitIndexEquiv_mk`). -/
 def orbitIndexEquiv (p : NewformLabelPrefix) :
     MulAction.orbitRel.Quotient (ℂ ≃ₐ[ℚ] ℂ) (p.newforms N k) ≃ Fin #(p.traceVectors N k) :=
   -- the trace vector of an orbit, which determines the orbit and is any trace vector with `p`
@@ -293,7 +299,7 @@ def orbitIndexEquiv (p : NewformLabelPrefix) :
       exact ⟨⟦⟨g, mem_newforms.mpr hg⟩⟧, Subtype.ext hv⟩⟩)
     ((p.traceVectors N k).orderIsoOfFin rfl).symm.toEquiv
 
-/-- The numbering sends the Galois orbit of a newform with label prefix `p` to its index. -/
+/-- The numbering sends the Galois orbit of a newform with label prefix {lean}`p` to its index. -/
 @[simp]
 theorem orbitIndexEquiv_mk {p : NewformLabelPrefix} (g : p.newforms N k) :
     (p.orbitIndexEquiv N k ⟦g⟧ : ℕ) = (g : Newform N k).orbitIndex := by
@@ -310,18 +316,18 @@ variable {N : ℕ} [NeZero N] {k : ℤ}
 
 /-! ### Labels -/
 
-/-- **The label `N.k.a.x`** of a newform `f`: its label prefix `N.k.a` (`labelPrefix`) and the
-index `x` of its Galois orbit among the newforms with this prefix (`orbitIndex`). -/
+/-- *The label $`N.k.a.x`* of a newform {lean}`f`: its label prefix $`N.k.a` ({name}`labelPrefix`)
+and the index $`x` of its Galois orbit among the newforms with this prefix ({name}`orbitIndex`). -/
 def label (f : Newform N k) : NewformLabel :=
   { f.labelPrefix with orbit := f.orbitIndex }
 
-/-- The label of `f` extends its label prefix. -/
+/-- The label of {lean}`f` extends its label prefix. -/
 @[simp]
 theorem label_toNewformLabelPrefix (f : Newform N k) :
     f.label.toNewformLabelPrefix = f.labelPrefix :=
   (rfl)
 
-/-- The last component of the label of `f` is the index of its Galois orbit. -/
+/-- The last component of the label of {lean}`f` is the index of its Galois orbit. -/
 @[simp]
 theorem label_orbit (f : Newform N k) : f.label.orbit = f.orbitIndex :=
   (rfl)
@@ -331,8 +337,8 @@ theorem label_orbit (f : Newform N k) : f.label.orbit = f.orbitIndex :=
 theorem label_smul (σ : ℂ ≃ₐ[ℚ] ℂ) (f : Newform N k) : (σ • f).label = f.label := by
   rw [label, label, labelPrefix_smul, orbitIndex_smul]
 
-/-- **The label labels the Galois orbits**: two newforms of level `N` and weight `k` have the same
-label exactly when they are Galois conjugate. -/
+/-- *The label labels the Galois orbits*: two newforms of level {lean}`N` and weight {lean}`k` have
+the same label exactly when they are Galois conjugate. -/
 theorem label_eq_label_iff {f g : Newform N k} :
     g.label = f.label ↔ g ∈ MulAction.orbit (ℂ ≃ₐ[ℚ] ℂ) f := by
   refine ⟨fun h ↦ ?_, fun ⟨σ, hσ⟩ ↦ by rw [← hσ, label_smul]⟩
@@ -342,10 +348,10 @@ theorem label_eq_label_iff {f g : Newform N k} :
   rw [label_orbit, label_orbit] at ho
   exact (orbitIndex_eq_orbitIndex_iff hp).mp ho
 
-/-- **The first orbit for trivial nebentypus**: a newform `f` of trivial nebentypus whose Galois
-orbit contains every newform with its label prefix has the label `N.k.a.a`. The orbit index is
-`0` for any nebentypus (`orbitIndex_eq_zero_of_forall_mem_orbit`); trivial nebentypus gives the
-character letter `a` (`labelPrefix_eq_mk_zero_iff`). -/
+/-- *The first orbit for trivial nebentypus*: a newform {lean}`f` of trivial nebentypus whose Galois
+orbit contains every newform with its label prefix has the label $`N.k.a.a`. The orbit index is $`0`
+for any nebentypus ({name}`orbitIndex_eq_zero_of_forall_mem_orbit`); trivial nebentypus gives the
+character letter $`a` ({name}`labelPrefix_eq_mk_zero_iff`). -/
 theorem label_eq_mk_zero_zero_of_chi_eq_one_of_forall_mem_orbit {f : Newform N k} (hχ : f.χ = 1)
     (h : ∀ g : Newform N k, g.labelPrefix = f.labelPrefix → g ∈ MulAction.orbit (ℂ ≃ₐ[ℚ] ℂ) f) :
     f.label = ⟨⟨N, k, 0⟩, 0⟩ := by

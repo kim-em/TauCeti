@@ -9,22 +9,26 @@ public import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.MulChar.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Kernels of characters on cyclic unit groups
 
-On a finite cyclic unit group, a character of order `m` has an image of size `m`. The same holds
+On a finite cyclic unit group, a character of order $`m` has an image of size $`m`. The same holds
 for any finite unit group when the character takes values in a domain, since its image is then a
-finite group of units of a domain and hence cyclic. In particular,
-the character kills every `d`-torsion unit exactly when `m * gcd(d, #Mˣ)` divides `#Mˣ`.
+finite group of units of a domain and hence cyclic. In particular, the character kills every
+$`d`-torsion unit exactly when $`m \cdot \gcd(d, \#M^\times)` divides $`\#M^\times`.
 
-For a finite field of cardinality `q` with `m² ∣ q - 1`, this constructs a character of order
-`m` as the `m`-th power of a character of order `m²`. The resulting character is trivial on
-roots of unity of every order dividing `m`. This allows a residue character of prescribed
+For a finite field of cardinality $`q` with $`m^2 \mid q - 1`, this constructs a character of order
+$`m` as the $`m`-th power of a character of order $`m^2`. The resulting character is trivial on
+roots of unity of every order dividing $`m`. This allows a residue character of prescribed
 order to kill the reductions of global roots of unity.
 
-The residue character application follows `New.Data.chiMLocal`, `New.Data.orderOf_chiMLocal` and
-`New.Data.chiMLocal_apply_eq_one_of_pow_q₁_eq_one` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean (`72fead1`).
+The residue character application follows the source's residue character definition
+New.Data.chiMLocal, the source's lemma computing the order of that character and the source's lemma
+that the character is trivial on units whose $`q_1`-th power is one in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -44,8 +48,8 @@ theorem natCard_range_toUnitHom (χ : MulChar M R) :
   rw [MonoidHom.range_eq_map, ← htop, MonoidHom.map_zpowers, Nat.card_zpowers,
     ← orderOf_units, coe_toUnitHom, χ.orderOf_apply_eq_orderOf hg]
 
-/-- A character kills every `d`-torsion unit precisely when the size of the `d`-torsion subgroup
-multiplied by the order of the character divides the size of the unit group. -/
+/-- A character kills every {lean}`d`-torsion unit precisely when the size of the {lean}`d`-torsion
+subgroup multiplied by the order of the character divides the size of the unit group. -/
 theorem forall_apply_eq_one_of_pow_eq_one_iff [Finite Mˣ] (χ : MulChar M R) (d : ℕ) :
     (∀ u : Mˣ, u ^ d = 1 → χ u = 1) ↔ orderOf χ * (Nat.card Mˣ).gcd d ∣ Nat.card Mˣ := by
   have hcard := Subgroup.card_ker_mul_card_range χ.toUnitHom
@@ -74,8 +78,9 @@ theorem natCard_range_toUnitHom_of_isDomain (χ : MulChar M R) :
 
 end DomainValued
 
-/-- If `m²` divides the size of the multiplicative group of a finite field, an `m`-th power of a
-character of order `m²` has order `m` and is trivial on every `d`-torsion unit for `d ∣ m`. -/
+/-- If $`m^2` divides the size of the multiplicative group of a finite field, an {lean}`m`-th power
+of a character of order $`m^2` has order {lean}`m` and is trivial on every $`d`-torsion unit for
+$`d \mid m`. -/
 theorem exists_orderOf_eq_and_apply_eq_one_of_pow_eq_one {F R : Type*}
     [Field F] [Fintype F] [CommRing R] {m : ℕ} {ζ : R}
     (hm : m ^ 2 ∣ Fintype.card F - 1) (hζ : IsPrimitiveRoot ζ (m ^ 2)) :
