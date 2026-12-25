@@ -11,32 +11,37 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 import TauCeti.Analysis.Matrix.UnitaryGroup.Trace
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices conjugate to unitary matrices and congruent to one modulo a large ideal
 
-Let `K` be a number field and `γ` a square matrix over `K` of size `n` whose image `φ(γ)` under
-every complex embedding `φ` is conjugate to a unitary matrix. Invariance of the trace under
-conjugation gives `‖φ (tr (γ - 1))‖ ≤ 2n` for every `φ`. If
-`tr (γ - 1)` lies in an integral ideal `I` of norm `N(I) > (2n)^[K:ℚ]`, then it is `0`: otherwise
-its norm, the product of these conjugates, would be a nonzero multiple of `N(I)` of absolute value
-at most `(2n)^[K:ℚ]` (`NumberField.RingOfIntegers.absNorm_le_pow_of_mem`). So `re tr φ(γ) = n`,
-which forces `φ(γ) = 1` and `γ = 1`.
+Let $`K` be a number field and $`\gamma` a square matrix over $`K` of size $`n` whose image
+$`\varphi(\gamma)` under every complex embedding $`\varphi` is conjugate to a unitary matrix.
+Invariance of the trace under conjugation gives $`\|\varphi (tr (\gamma - 1))\| \le 2n` for every
+$`\varphi`. If $`tr (\gamma - 1)` lies in an integral ideal $`I` of norm
+$`N(I) > (2n)^{[K:\mathbb{Q}]}`, then it is $`0`: otherwise its norm, the product of these
+conjugates, would be a nonzero multiple of $`N(I)` of absolute value at most
+$`(2n)^{[K:\mathbb{Q}]}` ({name}`NumberField.RingOfIntegers.absNorm_le_pow_of_mem`). So
+$`re tr \varphi(\gamma) = n`, which forces $`\varphi(\gamma) = 1` and $`\gamma = 1`.
 
-The congruence condition can be read adelically. If `x⁻¹ γ x ≡ 1` modulo `IÔ` for some
-`x ∈ GL_n(𝔸_f)`, where `Ô` is the ring of integral finite adeles, then `tr (γ - 1)` is
-`tr (x⁻¹ γ x - 1) ∈ IÔ`, and `K ∩ IÔ = I`.
+The congruence condition can be read adelically. If $`x^{-1} \gamma x \equiv 1` modulo $`I\hat{O}`
+for some $`x \in \operatorname{GL}_n(\mathbb{A}_f)`, where {forward_lean}`Ô` is the ring of integral
+finite adeles, then $`tr (\gamma - 1)` is $`\operatorname{tr}(x^{-1} \gamma x - 1) \in I\hat{O}`,
+and $`K \cap I\hat{O} = I`.
 
-For a CM field, the hypothesis holds for every `γ` with `γᴴ γ = 1`; see
-`TauCeti.NumberTheory.NumberField.CMField.UnitaryCongruence`.
+For a CM field, the hypothesis holds for every $`\gamma` with $`\gamma^{H} \gamma = 1`; see
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryCongruence`.
 
 ## Main results
 
-* `NumberField.eq_one_of_trace_sub_one_mem_of_archimedean_unitary`: a matrix conjugate to a
-  unitary matrix at every complex embedding is the identity if `tr (γ - 1)` lies in an ideal
-  of norm `> (2n)^[K:ℚ]`.
-* `NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary`: the adelic
-  form, for `x⁻¹ γ x ≡ 1` modulo `IÔ`.
+* {forward}`NumberField.eq_one_of_trace_sub_one_mem_of_archimedean_unitary`: a matrix conjugate to a
+  unitary matrix at every complex embedding is the identity if $`tr (\gamma - 1)` lies in an ideal
+  of norm $`> (2n)^{[K:\mathbb{Q}]}`.
+* {forward}`NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary`: the
+  adelic form, for $`x^{-1} \gamma x \equiv 1` modulo $`I\hat{O}`.
 -/
 
 public section
@@ -48,14 +53,15 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A ring homomorphism carries `tr (γ - 1)` to `tr (f(γ) - 1)`. -/
+/-- A ring homomorphism carries $`tr (\gamma - 1)` to $`tr (f(\gamma) - 1)`. -/
 private theorem map_trace_sub_one {R S : Type*} [Ring R] [Ring S] (f : R →+* S)
     (γ : Matrix n n R) : f (γ - 1).trace = (γ.map f - 1).trace := by
   simp [trace]
 
-/-- Over a number field `K`, let `γ` be a square matrix of size `n` whose image under every
-complex embedding is conjugate to a unitary matrix. If `tr (γ - 1)` is an element `t` of an
-integral ideal `I` with `N(I) > (2n)^[K:ℚ]`, then `γ = 1`. -/
+/-- Over a number field {lean}`K`, let {lean}`γ` be a square matrix of size {lean}`n` whose image
+under every complex embedding is conjugate to a unitary matrix. If $`tr (\gamma - 1)` is an element
+{lean}`t` of an integral ideal {lean}`I` with $`N(I) > (2n)^{[K:\mathbb{Q}]}`, then $`\gamma = 1`.
+-/
 theorem eq_one_of_trace_sub_one_mem_of_archimedean_unitary {γ : Matrix n n K}
     (hγ : ∀ φ : K →+* ℂ, ∃ u : GL n ℂ,
       ((↑u⁻¹ : Matrix n n ℂ) * γ.map φ * (u : Matrix n n ℂ)) ∈ unitaryGroup n ℂ)
@@ -87,11 +93,12 @@ theorem eq_one_of_trace_sub_one_mem_of_archimedean_unitary {γ : Matrix n n K}
       congrArg (fun A : Matrix n n ℂ ↦ (u : Matrix n n ℂ) * A * (↑u⁻¹ : Matrix n n ℂ)) hu1
   exact Matrix.map_injective φ.injective (h1.trans (Matrix.map_one _ φ.map_zero φ.map_one).symm)
 
-/-- **Adelic form.** Over a number field `K`, let `γ` be a square matrix of size `n` whose image
-under every complex embedding is conjugate to a unitary matrix, and `I` an integral ideal with
-`N(I) > (2n)^[K:ℚ]`. If
-`x⁻¹ γ x ≡ 1` modulo `IÔ` for some `x ∈ GL_n(𝔸_f)`, that is, every entry of `x⁻¹ γ x - 1` is an
-element of the completion `IÔ` of `I` in the integral finite adeles, then `γ = 1`. -/
+/-- *Adelic form.* Over a number field {lean}`K`, let {lean}`γ` be a square matrix of size {lean}`n`
+whose image under every complex embedding is conjugate to a unitary matrix, and {lean}`I` an
+integral ideal with $`N(I) > (2n)^{[K:\mathbb{Q}]}`. If $`x^{-1} \gamma x \equiv 1` modulo
+$`I\hat{O}` for some $`x \in \operatorname{GL}_n(\mathbb{A}_f)`, that is, every entry of
+$`x^{-1} \gamma x - 1` is an element of the completion $`I\hat{O}` of {lean}`I` in the integral
+finite adeles, then $`\gamma = 1`. -/
 theorem eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary
     {γ : Matrix n n K} (hγ : ∀ φ : K →+* ℂ, ∃ u : GL n ℂ,
       ((↑u⁻¹ : Matrix n n ℂ) * γ.map φ * (u : Matrix n n ℂ)) ∈ unitaryGroup n ℂ)

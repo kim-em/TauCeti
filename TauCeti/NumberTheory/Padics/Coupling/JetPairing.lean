@@ -16,6 +16,8 @@ import TauCeti.RingTheory.MvPolynomial.JetPairing.LinearSubstitution
 import TauCeti.RingTheory.MvPolynomial.JetPairing.Rescale
 import TauCeti.RingTheory.MvPowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # Jet bounds after an integral change of directions
 
@@ -25,9 +27,12 @@ the integral differential operator to a scalar multiple of the original operator
 same bound applies to the original jet multiplied by that scalar and the homogeneous
 rescaling factor. In products of minors the scalar records determinant and row factors.
 
-This is the jet comparison used in `New.norm_jet_columnDetProd_subst` in
-`grh/src/New/Derivatives/Divisibility/Count.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead1`.
+This is the jet comparison used in the source's lemma on the norm of the jet of a substituted
+column-determinant product in [grh/src/New/Derivatives/Divisibility/Count.lean][Count] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[Count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -37,11 +42,12 @@ open scoped Padic
 
 namespace MvPowerSeries
 
-/-- Suppose `Q` is an integral homogeneous differential operator of degree `B`, and applying
-`Aᵀ` to its variables gives `a • P`. If substituting the integral rows of `A` bounds the coupling
-coefficients through degree `B` by a sufficiently small real number `r`, the original jet along `P`,
-multiplied by `ϖ^B * a`, has the factorial bound in the new variables. Neither the matrix nor the
-extracted scalar is required to be invertible. -/
+/-- Suppose {lean}`Q` is an integral homogeneous differential operator of degree {lean}`B`, and
+applying $`A^T` to its variables gives $`a \cdot P`. If substituting the integral rows of {lean}`A`
+bounds the coupling coefficients through degree {lean}`B` by a sufficiently small real number
+{lean}`r`, the original jet along {lean}`P`, multiplied by $`\varpi^B \cdot a`, has the factorial
+bound in the new variables. Neither the matrix nor the extracted scalar is required to be
+invertible. -/
 theorem HasNormalForm.norm_jetPairing_le_of_aeval_transpose_eq_smul
     {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [Algebra ℚ K] [NormedAlgebra ℚ_[p] K]
     {Φ c τ : Type*} [Fintype Φ] [Fintype c] [Fintype τ]

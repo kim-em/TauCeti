@@ -16,28 +16,31 @@ import TauCeti.NumberTheory.Padics.Complex.CharacterPeriod.Basic
 import TauCeti.FieldTheory.Galois.IsProfiniteGaloisGroup
 import TauCeti.RingTheory.WittVector.PadicInt
 
+set_option doc.verso true
+
 /-!
 # Invariants of characters with finite inertia image
 
-Let `K` be a finite extension of `ℚ_p` in `PadicAlgCl p`, and let `η : G_K → Kˣ` be continuous.
-If the image of inertia is finite, then the twisted action `g ⋅ y = η(g) g(y)` on `ℂ_p`
-has a one-dimensional space of invariants over `K`. We use the canonical embedding of `K`
-in `ℂ_p` given by `PadicComplex.intermediateFieldEmbedding`.
-The representation in `PadicComplex.hodgeTateInvariants` is the line of `η⁻¹`,
-since that construction takes semilinear maps *from* a representation. Evaluating a
-nonzero invariant map gives a nonzero `y` satisfying `η(g) g(y) = y` for every `g ∈ G_K`.
-Every invariant is a unique `K`-multiple of `y` by the fixed field theorem.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` in {name}`PadicAlgCl` $`p`, and let
+$`\eta : G_K \to K^x` be continuous. If the image of inertia is finite, then the twisted action
+$`g \cdot y = \eta(g) g(y)` on $`\mathbb{C}_p` has a one-dimensional space of invariants over $`K`.
+We use the canonical embedding of $`K` in $`\mathbb{C}_p` given by
+{name}`PadicComplex.intermediateFieldEmbedding`. The representation in
+{name}`PadicComplex.hodgeTateInvariants` is the line of $`\eta^{-1}`, since that construction takes
+semilinear maps _from_ a representation. Evaluating a nonzero invariant map gives a nonzero $`y`
+satisfying $`\eta(g) g(y) = y` for every $`g \in G_K`. Every invariant is a unique $`K`-multiple of
+$`y` by the fixed field theorem.
 
-The Witt-vector unit of `TauCeti.PadicComplexInt.exists_period_of_character` gives a nonzero
-period near the identity after Fontaine specialization. The scalar period computes the
-Hodge–Tate jumps by `PadicComplex.hasHodgeTateJumps_of_period`. We descend from a neighbourhood
-of the identity to the full group using `PadicComplex.hodgeTateJump_eq_finrank_hodgeTateInvariants`.
+The Witt-vector unit of {name}`TauCeti.PadicComplexInt.exists_period_of_character` gives a nonzero
+period near the identity after Fontaine specialization. The scalar period computes the Hodge–Tate
+jumps by {name}`PadicComplex.hasHodgeTateJumps_of_period`. We descend from a neighbourhood of the
+identity to the full group using {name}`PadicComplex.hodgeTateJump_eq_finrank_hodgeTateInvariants`.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009),
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009),
   Theorems 2.2.7 and 14.3.4, for the character criterion.
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (1967), §3.3.
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (1967), §3.3.
 -/
 
 public section
@@ -90,7 +93,7 @@ private theorem eventually_eq_one_of_restrictScalars_isFrob
 variable [FiniteDimensional ℚ_[p] K]
 
 /-- The inverse character of a continuous character with finite inertia image has the
-single Hodge–Tate jump `0` at the given embedding of `K` into `ℂ_p`. -/
+single Hodge–Tate jump $`0` at the given embedding of {lean}`K` into $`\mathbb{C}_p`. -/
 theorem hasHodgeTateJumps_inv_of_finite_inertia
     (η : Gal(PadicAlgCl p/K) →ₜ* Kˣ)
     (hη : (((PadicAlgCl.integerValuationSubring p).inertiaGroup
@@ -133,8 +136,8 @@ theorem hasHodgeTateJumps_inv_of_finite_inertia
       (hj.isOpen_range.mem_nhds ⟨1, map_one _⟩) hγ (fun g ↦ (η⁻¹ g : K)) (hz.map _).ne_zero he
       (fun x ↦ Eventually.of_forall fun g ↦ ContinuousRep.ofCharacter_apply η⁻¹ g x)
 
-/-- Global weight-zero invariant maps from the line of `η⁻¹` form a one-dimensional
-`K`-space when `η` has finite inertia image. -/
+/-- Global weight-zero invariant maps from the line of $`\eta^{-1}` form a one-dimensional
+{lean}`K`-space when {lean}`η` has finite inertia image. -/
 theorem finrank_hodgeTateInvariants_inv_of_finite_inertia
     (η : Gal(PadicAlgCl p/K) →ₜ* Kˣ)
     (hη : (((PadicAlgCl.integerValuationSubring p).inertiaGroup
@@ -147,8 +150,8 @@ theorem finrank_hodgeTateInvariants_inv_of_finite_inertia
   rw [hasHodgeTateJumps_iff] at h
   simpa using h 0
 
-/-- If `η` has finite inertia image, `ℂ_p(η)` has a nonzero invariant for the full
-Galois group, and each invariant for this action is a unique `K`-multiple of it. -/
+/-- If {lean}`η` has finite inertia image, $`\mathbb{C}_p(\eta)` has a nonzero invariant for the
+full Galois group, and each invariant for this action is a unique {lean}`K`-multiple of it. -/
 theorem exists_invariant_generator_of_finite_inertia
     (η : Gal(PadicAlgCl p/K) →ₜ* Kˣ)
     (hη : (((PadicAlgCl.integerValuationSubring p).inertiaGroup

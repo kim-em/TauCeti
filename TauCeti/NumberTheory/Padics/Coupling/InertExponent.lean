@@ -11,18 +11,22 @@ import Mathlib.Tactic.FieldSimp
 import TauCeti.RingTheory.PowerSeries.DilationEquation
 import TauCeti.RingTheory.PowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # The rescaled logarithmic exponent at an inert prime
 
-The projected theta logarithm satisfies a dilation equation with an integral right-hand side
-in a Lubin–Tate parameter. At a scale `a` with `p ∣ a^(p² - 1)`, the normalized right-hand side
-reduces modulo `p` to its first term in the rescaled parameter. The integral exponent therefore
-reduces to a multiple of `(X + X^(p²) + X^(p⁴) + ⋯)^(p+1)`. Its odd-gap expansion gives the
+The projected theta logarithm satisfies a dilation equation with an integral right-hand side in a
+Lubin–Tate parameter. At a scale $`a` with $`p \mid a^{p^2 - 1}`, the normalized right-hand side
+reduces modulo $`p` to its first term in the rescaled parameter. The integral exponent therefore
+reduces to a multiple of $`(X + X^{p^2} + X^{p^4} + \cdots)^{p+1}`. Its odd-gap expansion gives the
 monomials used in the coupling of theta functions.
 
-This is the rescaling step in `New.CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert`
-in `grh/src/New/Derivatives/FormalGroup/Exponent.lean` of
+This is the rescaling step in the source's inert-case exponent-series lemma in
+[grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
 -/
 
 public section
@@ -68,12 +72,12 @@ private theorem rescale_subst_X_pow_mul_C_add {p : ℕ} {a l : R} {T : K⟦X⟧}
     map_mul, map_add, map_pow, map_C, smul_mul_assoc]
   rw [← map_pow (C (R := K)), ← smul_eq_C_mul]
 
-/-- Suppose the projected logarithm `g` satisfies `p² g(X) - g(pX) = p H(T(X))`, where
-`H(X) = X^(p+1) (l + X^(p²-1) B(X))` is integral. If `a ≠ 0`, `p ∣ a^(p²-1)` and
-`T(aX) = aY(X)` with `Y` integral and congruent to `X + X^(p²) + X^(p⁴) + ⋯` modulo `p`,
-then `p g(aX) / a^(p+1)` is
-integral and reduces to `l (X + X^(p²) + X^(p⁴) + ⋯)^(p+1)`. The degree-two
-coefficient of `g` must vanish, since dilation does not determine it. -/
+/-- Suppose the projected logarithm {lean}`g` satisfies $`p^2 g(X) - g(pX) = p H(T(X))`, where
+$`H(X) = X^{p+1} (l + X^{p^2-1} B(X))` is integral. If $`a \ne 0`, $`p \mid a^{p^2-1}` and
+$`T(aX) = aY(X)` with {lean}`Y` integral and congruent to $`X + X^{p^2} + X^{p^4} + \cdots` modulo
+{lean}`p`, then $`p g(aX) / a^{p+1}` is integral and reduces to
+$`l (X + X^{p^2} + X^{p^4} + \cdots)^{p+1}`. The degree-two coefficient of {lean}`g` must vanish,
+since dilation does not determine it. -/
 theorem exists_map_eq_and_C_dvd_sub_C_mul_sumXPowPow_pow
     {R K : Type*} [CommRing R] [IsLocalRing R] [Field K] [Algebra R K]
     {p : ℕ} (hp : (p : R) ∈ IsLocalRing.maximalIdeal R)

@@ -11,25 +11,29 @@ public import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt5.Basic
 import TauCeti.NumberTheory.NumberField.Index.PowerBasis
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt5.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real places of `ℚ(√5)`
+# The real places of $`\mathbb{Q}(\sqrt{5})`
 
-For `K` generated over `ℚ` by an algebraic integer `θ` with `minpoly ℤ θ = X² − X − 1`, the
-golden ratio `Real.goldenRatio = (1 + √5)/2` is a real root of `X² − X − 1`, so there is a real
-infinite place `w` with `w θ = Real.goldenRatio`; a real quadratic field has unit rank one.
-At two distinct real places the values of `θ` are the two roots `(1 ± √5)/2`, so `θ` is positive
-at one real place and negative at the other.
+For $`K` generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - X - 1`, the golden ratio
+{lean}`Real.goldenRatio = (1 + √5)/2` is a real root of $`X^2 - X - 1`, so there is a real infinite
+place $`w` with $`w(\theta)` equal to {name}`Real.goldenRatio`; a real quadratic field has unit rank
+one. At two distinct real places the values of $`\theta` are the two roots $`(1 \pm \sqrt{5})/2`, so
+$`\theta` is positive at one real place and negative at the other.
 
 ## Main results
 
-* `TauCeti.NumberField.Sqrt5.exists_isReal_and_apply_eq_goldenRatio`: a real place at the
+* {forward}`TauCeti.NumberField.Sqrt5.exists_isReal_and_apply_eq_goldenRatio`: a real place at the
   golden ratio.
-* `TauCeti.NumberField.Sqrt5.embedding_of_isReal_mul_embedding_of_isReal_eq_neg_one`: the real
-  values of `θ` at two distinct real places multiply to `-1`.
-* `TauCeti.NumberField.Sqrt5.exists_realPlaces_pos_neg`: the two real places, ordered so that
-  `θ` is positive at the first and negative at the second.
-* `TauCeti.NumberField.Sqrt5.units_rank_eq_one`: unit rank one.
+* {forward}`TauCeti.NumberField.Sqrt5.embedding_of_isReal_mul_embedding_of_isReal_eq_neg_one`: the
+  real values of $`\theta` at two distinct real places multiply to $`-1`.
+* {forward}`TauCeti.NumberField.Sqrt5.exists_realPlaces_pos_neg`: the two real places, ordered so
+  that $`\theta` is positive at the first and negative at the second.
+* {forward}`TauCeti.NumberField.Sqrt5.units_rank_eq_one`: unit rank one.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti.NumberField.Sqrt5
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- **The real place at the golden ratio.** There is a real infinite place `w` of `ℚ(√5)` with
-`w θ = Real.goldenRatio`. -/
+/-- *The real place at the golden ratio.* There is a real infinite place $`w` of
+$`\mathbb{Q}(\sqrt{5})` with $`w(\theta)` equal to {name}`Real.goldenRatio`. -/
 theorem exists_isReal_and_apply_eq_goldenRatio (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     ∃ w : InfinitePlace K, w.IsReal ∧ w θ = Real.goldenRatio := by
@@ -71,8 +75,9 @@ theorem exists_isReal_and_apply_eq_goldenRatio (hmin : minpoly ℤ θ = X ^ 2 - 
     Complex.ofRealHom_eq_coe, Complex.norm_real, Real.norm_eq_abs]
   exact abs_of_pos hφ0
 
-/-- **`θ` has opposite signs at the two real places.** At two distinct real places of `ℚ(√5)` the
-real values of `θ` are the two distinct roots of `X² − X − 1`, so their product is `-1`. -/
+/-- *{lean}`θ` has opposite signs at the two real places.* At two distinct real places of
+$`\mathbb{Q}(\sqrt{5})` the real values of {lean}`θ` are the two distinct roots of $`X^2 - X - 1`,
+so their product is $`-1`. -/
 theorem embedding_of_isReal_mul_embedding_of_isReal_eq_neg_one
     (hmin : minpoly ℤ θ = X ^ 2 - X - 1) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     {w₁ w₂ : InfinitePlace K} (hw₁ : w₁.IsReal) (hw₂ : w₂.IsReal) (hne : w₁ ≠ w₂) :
@@ -103,8 +108,8 @@ theorem embedding_of_isReal_mul_embedding_of_isReal_eq_neg_one
   linear_combination embedding_of_isReal hw₁ (θ : K) * hsum - hroot (embedding_of_isReal hw₁)
 
 open scoped Classical in
-/-- The two real places of `ℚ(√5)`, ordered so that `θ` is positive at the first and negative at
-the second. -/
+/-- The two real places of $`\mathbb{Q}(\sqrt{5})`, ordered so that {lean}`θ` is positive at the
+first and negative at the second. -/
 theorem exists_realPlaces_pos_neg (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     ∃ w₁ w₂ : {w : InfinitePlace K // w.IsReal}, w₁ ≠ w₂ ∧ Finset.univ = {w₁, w₂} ∧
@@ -119,7 +124,7 @@ theorem exists_realPlaces_pos_neg (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
   · exact ⟨b, a, hab.symm, by rw [hw, Finset.pair_comm], by nlinarith, ha⟩
   · exact ⟨a, b, hab, hw, ha, by nlinarith⟩
 
-/-- `ℚ(√5)` has unit rank one. -/
+/-- $`\mathbb{Q}(\sqrt{5})` has unit rank one. -/
 theorem units_rank_eq_one (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : rank K = 1 := by
   obtain ⟨w, hw, -⟩ := exists_isReal_and_apply_eq_goldenRatio hmin hgen

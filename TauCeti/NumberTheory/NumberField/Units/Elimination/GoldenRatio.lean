@@ -8,28 +8,34 @@ module
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import TauCeti.NumberTheory.NumberField.Units.Elimination.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elimination certificate at the golden ratio
 
 In a quadratic field, the candidate minimal polynomials of a unit below
-`Real.goldenRatio = (1 + √5)/2` at a real place are the monic quadratics `X² + mX ± 1` with
-`|m| ≤ φ + 1`, hence `|m| ≤ 2`, and none of them has a real root in the open interval `(1, φ)`:
-the elimination certificate at `B = φ` holds by the root test alone, uniformly in the field.
-It certifies a unit of value `φ` at a real place as a generator of the units modulo torsion,
-which is the case of `ℚ(√5)` presented by the golden ratio, and yields the sharp uniform lower
-bound `log φ ≤ regulator K` for every real quadratic number field `K`.
+{lean}`Real.goldenRatio = (1 + √5)/2` at a real place are the monic quadratics $`X^2 + mX \pm 1`
+with $`|m| \le \varphi + 1`, hence $`|m| \le 2`, and none of them has a real root in the open
+interval $`(1, \varphi)`: the elimination certificate at $`B = \varphi` holds by the root test
+alone, uniformly in the field. It certifies a unit of value $`\varphi` at a real place as a
+generator of the units modulo torsion, which is the case of $`\mathbb{Q}(\sqrt{5})` presented by the
+golden ratio, and yields the sharp uniform lower bound
+$`\log \varphi \le \operatorname{regulator}(K)` for every real quadratic number field $`K`.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.unitCandidateEliminationCertificate_goldenRatio`: the certificate
-  `UnitCandidateEliminationCertificate K Real.goldenRatio` for every quadratic field `K`.
-* `TauCeti.NumberField.Units.log_goldenRatio_le_regulator`: `log φ ≤ regulator K` for every real
-  quadratic number field `K`.
+* {forward}`TauCeti.NumberField.Units.unitCandidateEliminationCertificate_goldenRatio`: the
+  certificate
+  {name (full := TauCeti.NumberField.Units.UnitCandidateEliminationCertificate)}`UnitCandidateEliminationCertificate`
+  of $`K` at the bound {name}`Real.goldenRatio`, for every quadratic field $`K`.
+* {forward}`TauCeti.NumberField.Units.log_goldenRatio_le_regulator`:
+  $`\log \varphi \le \operatorname{regulator}(K)` for every real quadratic number field $`K`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §5.7.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §5.7.
 -/
 
 public section
@@ -40,9 +46,9 @@ namespace TauCeti.NumberField.Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The elimination certificate at the golden ratio.** In a quadratic field, every candidate
-polynomial `X² + mX ± 1` with `|m| ≤ φ + 1` has no real root in `(1, φ)`, where
-`φ = Real.goldenRatio`. -/
+/-- *The elimination certificate at the golden ratio.* In a quadratic field, every candidate
+polynomial $`X^2 + mX \pm 1` with $`|m| \le \varphi + 1` has no real root in $`(1, \varphi)`, where
+{forward_lean}`φ = Real.goldenRatio`. -/
 theorem unitCandidateEliminationCertificate_goldenRatio (hdeg : Module.finrank ℚ K = 2) :
     UnitCandidateEliminationCertificate K Real.goldenRatio := by
   obtain ⟨φ, hφ⟩ : ∃ φ : ℝ, φ = Real.goldenRatio := ⟨_, rfl⟩
@@ -77,9 +83,9 @@ theorem unitCandidateEliminationCertificate_goldenRatio (hdeg : Module.finrank �
   generalize g.coeff 1 = m at hm1 hm3
   interval_cases m <;> rcases h0 with h0 | h0 <;> rw [h0] <;> push_cast <;> nlinarith
 
-/-- **Sharp lower bound on the regulator of a real quadratic field.** Every real quadratic field `K`
-has regulator at least `log φ`, where `φ = (1 + √5) / 2` is the golden ratio (attained at
-`ℚ(√5)`). -/
+/-- *Sharp lower bound on the regulator of a real quadratic field.* Every real quadratic field
+{lean}`K` has regulator at least $`\log \varphi`, where $`\varphi = (1 + \sqrt{5}) / 2` is the
+golden ratio (attained at $`\mathbb{Q}(\sqrt{5})`). -/
 theorem log_goldenRatio_le_regulator [IsTotallyReal K] (hdeg : Module.finrank ℚ K = 2) :
     Real.log Real.goldenRatio ≤ NumberField.Units.regulator K := by
   obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace K))

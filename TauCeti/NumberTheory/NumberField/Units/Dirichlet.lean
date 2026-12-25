@@ -7,25 +7,28 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet's unit theorem in structural form
 
-Mathlib's `NumberField.Units.exist_unique_eq_mul_prod` states that every unit of `𝓞 F` has a
-unique decomposition as a root of unity times a product of powers of the fundamental system.
-This file packages that unique decomposition as a multiplicative equivalence
+Mathlib's {name}`NumberField.Units.exist_unique_eq_mul_prod` states that every unit of
+$`\mathcal{O} F` has a unique decomposition as a root of unity times a product of powers of the
+fundamental system. This file packages that unique decomposition as a multiplicative equivalence
 
-`(𝓞 F)ˣ ≃* torsion F × Multiplicative (Fin (rank F) → ℤ)`,
+$`(\mathcal{O}_F)^\times \simeq_{*} \operatorname{torsion}(F) \times \operatorname{Multiplicative}(\operatorname{Fin}(\operatorname{rank}(F)) \to \mathbb{Z})`,
 
 exhibiting the unit group as the product of its (finite cyclic) torsion subgroup and a free
 abelian group of Dirichlet rank. This structural form is what downstream counting arguments
 consume — for instance the exact number of unit square classes in
-`TauCeti.NumberTheory.NumberField.Units.ElementaryTwoQuotient`.
+{module -checked}`TauCeti.NumberTheory.NumberField.Units.ElementaryTwoQuotient`.
 
-The file also records how the unit rank `NumberField.Units.rank` is determined by the degree
+The file also records how the unit rank {name}`NumberField.Units.rank` is determined by the degree
 and the infinite places, and some direct consequences of Dirichlet's theorem: the fundamental
 units are nontorsion, in unit rank one a single unit generates the units modulo torsion, in
-positive unit rank the sum of `N((a))^(-s)` over the nonzero elements `a` of a nonzero ideal
+positive unit rank the sum of $`N((a))^{-s}` over the nonzero elements $`a` of a nonzero ideal
 diverges, and every subgroup of finite index contains a unit that is large at one chosen infinite
 place and small at all the others. Powers of the last unit move an element of the field along a
 unit orbit towards the chosen place; this drives the Koecher principle for Hilbert modular forms
@@ -34,25 +37,27 @@ Hilbert pour Γ₁(c, n)*, proof of Théorème 8.3).
 
 ## Main results
 
-* `NumberField.unitsMulEquivTorsionProdMultiplicative`: the unit group as the product of
+* {forward}`NumberField.unitsMulEquivTorsionProdMultiplicative`: the unit group as the product of
   its torsion subgroup and the free abelian group on the fundamental system.
-* `NumberField.Units.rank_add_one`: the unit rank plus one is the number of infinite places.
-* `NumberField.Units.rank_add_one_eq_nrRealPlaces_add_nrComplexPlaces`: the unit rank plus one
-  is the sum of the numbers of real and complex places.
-* `NumberField.Units.rank_add_nrComplexPlaces_add_one`: the unit rank plus the number of
+* {forward}`NumberField.Units.rank_add_one`: the unit rank plus one is the number of infinite
+  places.
+* {forward}`NumberField.Units.rank_add_one_eq_nrRealPlaces_add_nrComplexPlaces`: the unit rank plus
+  one is the sum of the numbers of real and complex places.
+* {forward}`NumberField.Units.rank_add_nrComplexPlaces_add_one`: the unit rank plus the number of
   complex places plus one is the degree.
-* `NumberField.Units.rank_eq_one_of_finrank_eq_two_of_isReal`: a quadratic field with a real
-  place has unit rank one.
-* `NumberField.Units.rank_eq_zero_iff_card_infinitePlace_eq_one`: the unit rank is zero exactly
-  when there is a single infinite place, as for `ℚ` and the imaginary quadratic fields.
-* `NumberField.Units.fundSystem_notMem_torsion`: fundamental units are nontorsion.
-* `NumberField.Units.prod_fundSystem_zpow_mem_torsion_iff`: a product of integral powers of the
-  fundamental units is torsion only when all the exponents vanish.
-* `NumberField.Units.not_summable_absNorm_of_rank_pos`: in positive unit rank, the sum of
-  `N((a))^(-s)` over the nonzero elements `a` of a nonzero ideal diverges for every `s`.
-* `NumberField.Units.exists_mem_one_lt_and_forall_ne_lt_one`: when there are at least two
-  infinite places, every subgroup of finite index in the units contains a unit that exceeds `1`
-  at a chosen infinite place and is less than `1` at all the others.
+* {forward}`NumberField.Units.rank_eq_one_of_finrank_eq_two_of_isReal`: a quadratic field with a
+  real place has unit rank one.
+* {forward}`NumberField.Units.rank_eq_zero_iff_card_infinitePlace_eq_one`: the unit rank is zero
+  exactly when there is a single infinite place, as for $`\mathbb{Q}` and the imaginary quadratic
+  fields.
+* {forward}`NumberField.Units.fundSystem_notMem_torsion`: fundamental units are nontorsion.
+* {forward}`NumberField.Units.prod_fundSystem_zpow_mem_torsion_iff`: a product of integral powers of
+  the fundamental units is torsion only when all the exponents vanish.
+* {forward}`NumberField.Units.not_summable_absNorm_of_rank_pos`: in positive unit rank, the sum of
+  $`N((a))^{-s}` over the nonzero elements $`a` of a nonzero ideal diverges for every $`s`.
+* {forward}`NumberField.Units.exists_mem_one_lt_and_forall_ne_lt_one`: when there are at least two
+  infinite places, every subgroup of finite index in the units contains a unit that exceeds $`1`
+  at a chosen infinite place and is less than $`1` at all the others.
 -/
 
 public section
@@ -66,7 +71,7 @@ namespace NumberField
 variable (F : Type*) [Field F] [NumberField F]
 
 /-- The homomorphism realizing a pair (root of unity, exponent vector) as a unit, the underlying
-map of `NumberField.unitsMulEquivTorsionProdMultiplicative`. Kept private; the public
+map of {forward}`NumberField.unitsMulEquivTorsionProdMultiplicative`. Kept private; the public
 interface is the equivalence. -/
 private noncomputable def torsionProdMultiplicativeToUnits :
     torsion F × Multiplicative (Fin (rank F) → ℤ) →* (𝓞 F)ˣ :=
@@ -99,15 +104,15 @@ private theorem torsionProdMultiplicativeToUnits_bijective :
     obtain ⟨⟨ζ, v⟩, hx, -⟩ := exist_unique_eq_mul_prod F x
     exact ⟨(ζ, Multiplicative.ofAdd v), hx.symm⟩
 
-/-- **Dirichlet's unit theorem, structural form.** The unit group of the ring of integers of a
+/-- *Dirichlet's unit theorem, structural form.* The unit group of the ring of integers of a
 number field is the product of its torsion subgroup and the free abelian group generated by the
 fundamental system: a unit corresponds to its unique decomposition as a root of unity times a
-product of powers of fundamental units (`NumberField.Units.exist_unique_eq_mul_prod`). -/
+product of powers of fundamental units ({name}`NumberField.Units.exist_unique_eq_mul_prod`). -/
 noncomputable def unitsMulEquivTorsionProdMultiplicative :
     (𝓞 F)ˣ ≃* torsion F × Multiplicative (Fin (rank F) → ℤ) :=
   (MulEquiv.ofBijective _ (torsionProdMultiplicativeToUnits_bijective F)).symm
 
-/-- The inverse of `NumberField.unitsMulEquivTorsionProdMultiplicative` sends a pair to
+/-- The inverse of {name}`NumberField.unitsMulEquivTorsionProdMultiplicative` sends a pair to
 the root of unity times the product of powers of fundamental units. -/
 @[simp] theorem unitsMulEquivTorsionProdMultiplicative_symm_apply
     (ζ : torsion F) (e : Multiplicative (Fin (rank F) → ℤ)) :
@@ -116,9 +121,9 @@ the root of unity times the product of powers of fundamental units. -/
   rw [unitsMulEquivTorsionProdMultiplicative, MulEquiv.symm_symm]
   exact torsionProdMultiplicativeToUnits_apply F ζ e
 
-/-- The forward map of `NumberField.unitsMulEquivTorsionProdMultiplicative` reads off the
-Dirichlet decomposition: a unit presented as a root of unity `ζ` times a product of powers of the
-fundamental system is sent to the pair `(ζ, e)`. -/
+/-- The forward map of {name}`NumberField.unitsMulEquivTorsionProdMultiplicative` reads off the
+Dirichlet decomposition: a unit presented as a root of unity {lean}`ζ` times a product of powers of
+the fundamental system is sent to the pair $`(\zeta, e)`. -/
 @[simp] theorem unitsMulEquivTorsionProdMultiplicative_apply
     (ζ : torsion F) (e : Fin (rank F) → ℤ) :
     unitsMulEquivTorsionProdMultiplicative F
@@ -131,27 +136,29 @@ namespace Units
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The unit rank plus one is the number of infinite places.** Dirichlet's rank is
-`#(InfinitePlace K) - 1`, a truncated subtraction undone here since a number field has at least
-one infinite place. -/
+/-- *The unit rank plus one is the number of infinite places.* Dirichlet's rank is
+{lean}`Nat.card (InfinitePlace K) - 1`, a truncated subtraction undone here since a number field has
+at least one infinite place. -/
 theorem rank_add_one : rank K + 1 = Nat.card (InfinitePlace K) := by
   have := Fintype.card_pos (α := InfinitePlace K)
   rw [rank, Nat.card_eq_fintype_card]
   omega
 
-/-- **The unit rank plus one is the sum of the real and complex places.** Since every infinite
-place is either real or complex, `rank K + 1 = r₁ + r₂`. -/
+/-- *The unit rank plus one is the sum of the real and complex places.* Since every infinite
+place is either real or complex, $`\operatorname{rank} K + 1 = r_1 + r_2`. -/
 theorem rank_add_one_eq_nrRealPlaces_add_nrComplexPlaces :
     rank K + 1 = InfinitePlace.nrRealPlaces K + InfinitePlace.nrComplexPlaces K := by
   rw [rank_add_one, Nat.card_eq_fintype_card,
     InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces]
 
-/-- **The unit rank, the complex places and one exhaust the degree.** Dirichlet's rank is
-`#(InfinitePlace K) - 1` while the degree is `r₁ + 2 * r₂`, so restoring the complex places and
-the one place the rank drops recovers `finrank ℚ K`.
+/-- *The unit rank, the complex places and one exhaust the degree.* Dirichlet's rank is
+{lean}`Nat.card (InfinitePlace K) - 1` while the degree is $`r_1 + 2 \cdot r_2`, so restoring the
+complex places and the one place the rank drops recovers {lean}`finrank ℚ K`.
 
-Stated as an addition rather than as `rank K + nrComplexPlaces K = finrank ℚ K - 1`: the
-subtraction on `ℕ` is truncated, and the additive form needs no positivity side condition. -/
+Stated as an addition rather than as
+$`\operatorname{rank} K + \operatorname{nrComplexPlaces}(K) = \operatorname{finrank}(\mathbb{Q}, K) - 1`:
+the subtraction on $`\mathbb{N}` is truncated, and the additive form needs no positivity side
+condition. -/
 theorem rank_add_nrComplexPlaces_add_one :
     rank K + InfinitePlace.nrComplexPlaces K + 1 = finrank ℚ K := by
   have h₁ := InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces K
@@ -162,14 +169,15 @@ theorem rank_add_nrComplexPlaces_add_one :
   omega
 
 /-- A number field has unit rank zero exactly when it has a single infinite place. This covers
-`ℚ` (one real place) and the imaginary quadratic fields (one complex place). -/
+$`\mathbb{Q}` (one real place) and the imaginary quadratic fields (one complex place). -/
 theorem rank_eq_zero_iff_card_infinitePlace_eq_one :
     rank K = 0 ↔ Fintype.card (InfinitePlace K) = 1 := by
   have := Fintype.card_pos (α := InfinitePlace K)
   rw [NumberField.Units.rank]
   omega
 
-/-- A number field of degree one over `ℚ` (namely `ℚ` itself) has unit rank zero. -/
+/-- A number field of degree one over $`\mathbb{Q}` (namely $`\mathbb{Q}` itself) has unit rank
+zero. -/
 theorem rank_eq_zero_of_finrank_eq_one (h : finrank ℚ K = 1) : rank K = 0 := by
   refine (rank_eq_zero_iff_card_infinitePlace_eq_one K).2 ?_
   have h₁ := InfinitePlace.card_add_two_mul_card_eq_rank K
@@ -187,8 +195,8 @@ theorem rank_eq_zero_of_isTotallyComplex_of_finrank_eq_two
 
 variable {K}
 
-/-- **A real quadratic field has unit rank one.** In degree two, a real infinite place forces
-both infinite places to be real, so the unit rank is `2 - 1 = 1`. -/
+/-- *A real quadratic field has unit rank one.* In degree two, a real infinite place forces
+both infinite places to be real, so the unit rank is $`2 - 1 = 1`. -/
 theorem rank_eq_one_of_finrank_eq_two_of_isReal (hdeg : finrank ℚ K = 2) {w : InfinitePlace K}
     (hw : w.IsReal) : rank K = 1 := by
   classical
@@ -208,7 +216,7 @@ theorem fundSystem_notMem_torsion (i : Fin (rank K)) : fundSystem K i ∉ torsio
   exact (basisUnitLattice K).ne_zero i (Subtype.ext hzero)
 
 /-- A product of integral powers of the fundamental system is a torsion unit only when all the
-exponents vanish: the uniqueness half of `NumberField.Units.exist_unique_eq_mul_prod`. -/
+exponents vanish: the uniqueness half of {name}`NumberField.Units.exist_unique_eq_mul_prod`. -/
 theorem prod_fundSystem_zpow_mem_torsion_iff {e : Fin (rank K) → ℤ} :
     ∏ i, fundSystem K i ^ e i ∈ torsion K ↔ e = 0 := by
   refine ⟨fun he ↦ ?_, fun he ↦ by simp [he, one_mem]⟩
@@ -216,12 +224,12 @@ theorem prod_fundSystem_zpow_mem_torsion_iff {e : Fin (rank K) → ℤ} :
   exact (congrArg Prod.snd ((huniq (⟨_, he⟩, 0) (by simp)).trans
     (huniq (1, e) (by simp)).symm)).symm
 
-/-- **In positive unit rank, the sum over the nonzero elements of an ideal diverges.** If the unit
-group of `𝓞 K` is infinite, every nonzero element `a` of an ideal has infinitely many distinct unit
-multiples `u a` in that ideal, all generating the principal ideal `(a)`. So the family
-`a ↦ N((a))^(-s)` over the nonzero elements of a nonzero ideal takes the nonzero value
-`N((a))^(-s)` infinitely often, and is not summable for any `s`: a sum over the principal ideals
-of a lattice has to be taken over a fundamental domain for the units, not over all of its
+/-- *In positive unit rank, the sum over the nonzero elements of an ideal diverges.* If the unit
+group of {lean}`𝓞 K` is infinite, every nonzero element $`a` of an ideal has infinitely many
+distinct unit multiples $`u a` in that ideal, all generating the principal ideal $`(a)`. So the
+family $`a \mapsto N((a))^{-s}` over the nonzero elements of a nonzero ideal takes the nonzero value
+$`N((a))^{-s}` infinitely often, and is not summable for any {lean}`s`: a sum over the principal
+ideals of a lattice has to be taken over a fundamental domain for the units, not over all of its
 points. -/
 theorem not_summable_absNorm_of_rank_pos (h : 0 < rank K) {𝔞 : Ideal (𝓞 K)} (h𝔞 : 𝔞 ≠ ⊥)
     (s : ℂ) :
@@ -258,11 +266,11 @@ theorem exists_closure_sup_torsion_eq_top_of_rank_eq_one (hr : rank K = 1) :
     Set.range_eq_singleton (fun j => congrArg (fundSystem K) (Fin.ext (by omega)))
   simpa only [hrange] using closure_fundSystem_sup_torsion_eq_top (K := K)
 
-/-- **Units expanding at one place and contracting at the others.** A subgroup of finite index in
-the units of a number field with at least two infinite places contains, for each infinite place
-`w₀`, a unit whose absolute value exceeds `1` at `w₀` and is less than `1` at every other infinite
-place. With a single infinite place every unit has absolute value `1`, so the hypothesis on the
-number of places cannot be dropped. -/
+/-- *Units expanding at one place and contracting at the others.* A subgroup of finite index in the
+units of a number field with at least two infinite places contains, for each infinite place
+{lean}`w₀`, a unit whose absolute value exceeds $`1` at {lean}`w₀` and is less than $`1` at every
+other infinite place. With a single infinite place every unit has absolute value $`1`, so the
+hypothesis on the number of places cannot be dropped. -/
 theorem exists_mem_one_lt_and_forall_ne_lt_one {U : Subgroup (𝓞 K)ˣ} (hU : U.index ≠ 0)
     (hK : 1 < Fintype.card (InfinitePlace K)) (w₀ : InfinitePlace K) :
     ∃ u ∈ U, 1 < w₀ u ∧ ∀ w, w ≠ w₀ → w u < 1 := by

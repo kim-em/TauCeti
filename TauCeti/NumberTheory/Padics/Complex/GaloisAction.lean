@@ -20,75 +20,88 @@ import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Galois action on `ℂ_p`
+# The Galois action on $`\mathbb{C}_p`
 
-Let `K` be a field between `ℚ_p` and its algebraic closure `PadicAlgCl p`, for instance a finite
-extension of `ℚ_p` inside `PadicAlgCl p`, and let `G_K = Gal(PadicAlgCl p / K)` carry its Krull
-topology. Every element of `G_K` fixes `ℚ_p`, so it preserves the spectral norm of
-`PadicAlgCl p` (`AlgEquiv.norm_apply`): `G_K` acts on `PadicAlgCl p` by isometries
-(`PadicAlgCl.instIsIsometricSMul`, in `TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic`).
-This file records the consequences for the completion `ℂ_p = PadicComplex p`, on which
-`σ ∈ G_K` acts by the extension `UniformSpace.Completion.map σ` of `σ` by continuity
-(`UniformSpace.Completion.algEquiv_smul_def`).
+Let $`K` be a field between $`\mathbb{Q}_p` and its algebraic closure {name}`PadicAlgCl` $`p`, for
+instance a finite extension of $`\mathbb{Q}_p` inside {name}`PadicAlgCl` $`p`, and let
+$`G_K = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` carry its Krull topology. Every
+element of $`G_K` fixes $`\mathbb{Q}_p`, so it preserves the spectral norm of {name}`PadicAlgCl`
+$`p` ({name}`AlgEquiv.norm_apply`): $`G_K` acts on {name}`PadicAlgCl` $`p` by isometries
+({name}`PadicAlgCl.instIsIsometricSMul`, in
+{module}`TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic`). This file records the consequences
+for the completion $`\mathbb{C}_p`, that is {forward_lean}`PadicComplex p`, on which
+$`\sigma \in G_K` acts by the extension {name}`UniformSpace.Completion.map` applied to σ of
+$`\sigma` by continuity ({name}`UniformSpace.Completion.algEquiv_smul_def`).
 
 All of the following structure is then inferred from instances.
 
-* `ℂ_p` is a `G_K`-module by ring automorphisms (`MulSemiringAction`) commuting with `ℚ_p`
-  (`SMulCommClass`), so `MulSemiringAction.toAlgAut G_K ℚ_[p] ℂ_[p]` is a group homomorphism
-  from `G_K` to the `ℚ_p`-algebra automorphisms of `ℂ_p`, and `smul_algebraMap` says that every
-  `σ` fixes `ℚ_p`.
-* Every `σ` acts by an isometry (`IsIsometricSMul`), so it preserves the norm
-  (`IsIsometricSMul.norm_smul`), and the action is faithful (`FaithfulSMul`).
-* The action map `G_K × ℂ_p → ℂ_p` is jointly continuous (`ContinuousSMul`), by
-  `AlgEquiv.continuousSMul_of_isIsometricSMul` on `PadicAlgCl p` and
-  `UniformSpace.Completion.continuousSMul_of_isIsometricSMul` on its completion. Continuity of
-  each map `x ↦ σ • x` alone does not give this; it uses the isometries together with the
-  openness of the stabilizer of each algebraic element.
+* $`\mathbb{C}_p` is a $`G_K`-module by ring automorphisms ({name}`MulSemiringAction`) commuting
+  with $`\mathbb{Q}_p` ({name}`SMulCommClass`), so the map {name}`MulSemiringAction.toAlgAut` for
+  $`G_K` acting on $`\mathbb{C}_p` over $`\mathbb{Q}_p` is a group homomorphism from $`G_K` to the
+  $`\mathbb{Q}_p`-algebra automorphisms of $`\mathbb{C}_p`, and {name}`smul_algebraMap` says that
+  every $`\sigma` fixes $`\mathbb{Q}_p`.
+* Every $`\sigma` acts by an isometry ({name}`IsIsometricSMul`), so it preserves the norm
+  ({name}`IsIsometricSMul.norm_smul`), and the action is faithful ({name}`FaithfulSMul`).
+* The action map $`G_K \times \mathbb{C}_p \to \mathbb{C}_p` is jointly continuous
+  ({name}`ContinuousSMul`), by {name}`AlgEquiv.continuousSMul_of_isIsometricSMul` on
+  {name}`PadicAlgCl` $`p` and {name}`UniformSpace.Completion.continuousSMul_of_isIsometricSMul` on
+  its completion. Continuity of each map $`x \mapsto \sigma \cdot x` alone does not give this; it
+  uses the isometries together with the openness of the stabilizer of each algebraic element.
 
-The general completion lemmas characterize the action: on `PadicAlgCl p` it is `σ` itself
-(`UniformSpace.Completion.algEquiv_smul_coe`), and `x ↦ σ • x` is the unique continuous extension
-of `σ` to `ℂ_p` (`UniformSpace.Completion.eq_smul_of_continuous`). Importing this file makes
-the whole structure above available on `ℂ_p`.
+The general completion lemmas characterize the action: on {name}`PadicAlgCl` $`p` it is $`\sigma`
+itself ({name}`UniformSpace.Completion.algEquiv_smul_coe`), and $`x \mapsto \sigma \cdot x` is the
+unique continuous extension of $`\sigma` to $`\mathbb{C}_p`
+({name}`UniformSpace.Completion.eq_smul_of_continuous`). Importing this file makes the whole
+structure above available on $`\mathbb{C}_p`.
 
-The action `σ • x` that instance search finds on `ℂ_p` is `UniformSpace.Completion.instSMul`,
-while generic lemmas such as `smul_add`, `smul_mul'` or `smul_one` reach the action through
-`MulSemiringAction`. The two agree only after unfolding past instance transparency, so `rw` and
-`simp` cannot use the generic lemmas on `σ • x`. The lemmas `PadicComplex.algEquiv_smul_add` and
+The action $`\sigma \cdot x` that instance search finds on $`\mathbb{C}_p` is
+{name}`UniformSpace.Completion.instSMul`, while generic lemmas such as {name}`smul_add`,
+{name}`smul_mul'` or {name}`smul_one` reach the action through {name}`MulSemiringAction`. The two
+agree only after unfolding past instance transparency, so {tactic}`rw` and {tactic}`simp` cannot use
+the generic lemmas on $`\sigma \cdot x`. The lemmas {forward}`PadicComplex.algEquiv_smul_add` and
 its siblings restate them for the action instance search finds.
 
 ## Main results
 
-* `UniformSpace.Completion.algEquiv_smul_def`: `σ` acts on `ℂ_p` by
-  `UniformSpace.Completion.map σ`.
-* `UniformSpace.Completion.algEquiv_smul_coe`: the action on `ℂ_p` extends the action on
-  `PadicAlgCl p`.
-* `UniformSpace.Completion.eq_smul_of_continuous`: the action of `σ` on `ℂ_p` is the unique
-  continuous extension of `σ`.
-* `PadicComplex.algEquiv_smul_add`, `PadicComplex.algEquiv_smul_mul` and their siblings: the
-  ring-automorphism identities for the action of `σ` on `ℂ_p`, in a form `rw` and `simp` can use.
-* `PadicComplex.algEquiv_smul_coe_intermediateField`: every `g ∈ G_L` fixes the image of `L` in
-  `ℂ_p`.
-* `PadicComplex.intermediateFieldEmbedding`: the inclusion of an intermediate field into `ℂ_p`.
-* `PadicComplex.restrictScalarsHom_smul_intermediateFieldEmbedding`: the Galois group over
+* {name}`UniformSpace.Completion.algEquiv_smul_def`: $`\sigma` acts on $`\mathbb{C}_p` by
+  {name}`UniformSpace.Completion.map` applied to σ.
+* {name}`UniformSpace.Completion.algEquiv_smul_coe`: the action on $`\mathbb{C}_p` extends the
+  action on {name}`PadicAlgCl` $`p`.
+* {name}`UniformSpace.Completion.eq_smul_of_continuous`: the action of $`\sigma` on $`\mathbb{C}_p`
+  is the unique continuous extension of $`\sigma`.
+* {forward}`PadicComplex.algEquiv_smul_add`, {forward}`PadicComplex.algEquiv_smul_mul` and their
+  siblings: the ring-automorphism identities for the action of $`\sigma` on $`\mathbb{C}_p`, in a
+  form {tactic}`rw` and {tactic}`simp` can use.
+* {forward}`PadicComplex.algEquiv_smul_coe_intermediateField`: every $`g \in G_L` fixes the image of
+  $`L` in $`\mathbb{C}_p`.
+* {forward}`PadicComplex.intermediateFieldEmbedding`: the inclusion of an intermediate field into
+  $`\mathbb{C}_p`.
+* {forward}`PadicComplex.restrictScalarsHom_smul_intermediateFieldEmbedding`: the Galois group over
   the intermediate field fixes this inclusion pointwise.
-* `TauCeti.PadicComplexInt.galoisEquiv`,
-  `TauCeti.PadicComplexInt.galoisEquiv_symm_sub_pow_mem_maximalIdeal`: the
-  induced ring automorphism of `𝓞_ℂ_[p]` and extension of a Frobenius congruence from
-  `PadicAlgCl p`.
-* `TauCeti.PadicComplexInt.galoisEquiv_apply_eq_pow_of_pow_eq_one`: on the `p^k`-th roots of
-  unity in `𝓞_ℂ_[p]`, the action is exponentiation by the reduction of the cyclotomic character.
-* `TauCeti.PadicComplexInt.instMulSemiringAction`, `TauCeti.PadicComplexInt.smul_eq_galoisEquiv`:
-  `G_K` acts on `𝓞_ℂ_[p]` by ring automorphisms, `σ` acting by `galoisEquiv σ`.
-* `PadicComplexInt.integerEquiv_smul`, `PadicComplexInt.integerEquiv_symm_smul`: the identity
-  isomorphism `PadicComplexInt.integerEquiv` from `𝓞_ℂ_[p]` to the valuation ring of the norm
-  valuation is `G_K`-equivariant.
+* {forward}`TauCeti.PadicComplexInt.galoisEquiv`,
+  {forward}`TauCeti.PadicComplexInt.galoisEquiv_symm_sub_pow_mem_maximalIdeal`: the induced ring
+  automorphism of $`{\mathcal{O}_{\mathbb{C}}}_p` and extension of a Frobenius congruence from
+  {name}`PadicAlgCl` $`p`.
+* {forward}`TauCeti.PadicComplexInt.galoisEquiv_apply_eq_pow_of_pow_eq_one`: on the $`p^k`-th roots
+  of unity in $`{\mathcal{O}_{\mathbb{C}}}_p`, the action is exponentiation by the reduction of the
+  cyclotomic character.
+* {forward}`TauCeti.PadicComplexInt.instMulSemiringAction`,
+  {forward}`TauCeti.PadicComplexInt.smul_eq_galoisEquiv`: $`G_K` acts on
+  $`{\mathcal{O}_{\mathbb{C}}}_p` by ring automorphisms, $`\sigma` acting by
+  {name (full := TauCeti.PadicComplexInt.galoisEquiv)}`galoisEquiv` σ.
+* {forward}`PadicComplexInt.integerEquiv_smul`, {forward}`PadicComplexInt.integerEquiv_symm_smul`:
+  the identity isomorphism {name}`PadicComplexInt.integerEquiv` from $`{\mathcal{O}_{\mathbb{C}}}_p`
+  to the valuation ring of the norm valuation is $`G_K`-equivariant.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §2.1.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, §4.1.2.
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §2.1.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, §4.1.2.
 -/
 
 public section
@@ -99,8 +112,9 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [Algebra ℚ_[p] K]
   [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]
   (σ τ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p)
 
-/-- The action of `σ` on `ℂ_p` is the ring homomorphism `MulSemiringAction.toRingHom` of `σ`;
-rewriting with this exposes `map_mul`, `map_prod` and the other ring-homomorphism lemmas. -/
+/-- The action of {lean}`σ` on $`\mathbb{C}_p` is the ring homomorphism
+{name}`MulSemiringAction.toRingHom` of {lean}`σ`; rewriting with this exposes {name}`map_mul`,
+{name}`map_prod` and the other ring-homomorphism lemmas. -/
 theorem algEquiv_smul_eq_toRingHom (x : ℂ_[p]) :
     σ • x = MulSemiringAction.toRingHom (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) ℂ_[p] σ x :=
   rfl
@@ -149,7 +163,7 @@ theorem algEquiv_smul_inv_smul (x : ℂ_[p]) : σ • σ⁻¹ • x = x :=
 theorem algEquiv_inv_smul_smul (x : ℂ_[p]) : σ⁻¹ • σ • x = x :=
   inv_smul_smul σ x
 
-/-- Every `g : Gal(PadicAlgCl p / L)` fixes the image of `a : L` inside `ℂ_p`. -/
+/-- Every {lean}`g : Gal(PadicAlgCl p / L)` fixes the image of $`a : L` inside $`\mathbb{C}_p`. -/
 -- Not `@[simp]` because `UniformSpace.Completion.algEquiv_smul_coe` already simplifies the LHS.
 theorem algEquiv_smul_coe_intermediateField {L : IntermediateField ℚ_[p] (PadicAlgCl p)}
     (g : PadicAlgCl p ≃ₐ[L] PadicAlgCl p) (a : L) :
@@ -192,8 +206,9 @@ namespace TauCeti.PadicComplexInt
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [Algebra ℚ_[p] K]
   [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]
 
-/-- The ring automorphism of `𝓞_ℂ_[p]` induced by `σ ∈ Gal(PadicAlgCl p / K)` via isometries on
-`ℂ_[p]`. -/
+/-- The ring automorphism of $`{\mathcal{O}_{\mathbb{C}}}_p` induced by
+$`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` via isometries on
+$`\mathbb{C}_p`. -/
 noncomputable def galoisEquiv (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     𝓞_ℂ_[p] ≃+* 𝓞_ℂ_[p] :=
   (MulSemiringAction.toRingEquiv (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) ℂ_[p] σ).restrict
@@ -206,8 +221,8 @@ theorem galoisEquiv_apply_coe (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (a : �
     ((galoisEquiv σ a : 𝓞_ℂ_[p]) : ℂ_[p]) = σ • (a : ℂ_[p]) := by
   rfl
 
-/-- Restricting the scalars of `g ∈ Gal(PadicAlgCl p / K)` to `ℚ_[p]` does not change the induced
-automorphism of `𝓞_ℂ_[p]`. -/
+/-- Restricting the scalars of $`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` to
+$`\mathbb{Q}_p` does not change the induced automorphism of $`{\mathcal{O}_{\mathbb{C}}}_p`. -/
 @[simp]
 theorem _root_.AlgEquiv.galoisEquiv_restrictScalars (g : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     galoisEquiv (g.restrictScalars ℚ_[p]) = galoisEquiv g :=
@@ -215,8 +230,8 @@ theorem _root_.AlgEquiv.galoisEquiv_restrictScalars (g : PadicAlgCl p ≃ₐ[K] 
     rw [galoisEquiv_apply_coe, galoisEquiv_apply_coe]
     exact UniformSpace.Completion.algEquiv_restrictScalars_smul g (a : ℂ_[p])
 
-/-- On each `p^k`-th root of unity in the integers of `ℂ_p`, the extended Galois action is
-exponentiation by the reduction of the cyclotomic character of the algebraic closure. -/
+/-- On each $`p^k`-th root of unity in the integers of $`\mathbb{C}_p`, the extended Galois action
+is exponentiation by the reduction of the cyclotomic character of the algebraic closure. -/
 theorem galoisEquiv_apply_eq_pow_of_pow_eq_one (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p)
     {k : ℕ} {z : 𝓞_ℂ_[p]} (hz : z ^ (p ^ k) = 1) :
     galoisEquiv σ z =
@@ -237,8 +252,9 @@ theorem galoisEquiv_apply_eq_pow_of_pow_eq_one (σ : PadicAlgCl p ≃ₐ[K] Padi
     UniformSpace.Completion.algEquiv_smul_coe, AlgEquiv.coe_toRingEquiv] using
     congrArg j (cyclotomicCharacter.spec p σ.toRingEquiv (ζ ^ a) hza)
 
-/-- If `a : 𝓞_ℂ_[p]` has the same image in `ℂ_[p]` as `x : PadicAlgCl p`, then `galoisEquiv σ`
-fixes `a` if and only if `σ` fixes `x`. -/
+/-- If $`a : {\mathcal{O}_{\mathbb{C}}}_p` has the same image in $`\mathbb{C}_p` as
+{lean}`x : PadicAlgCl p`, then {lean}`galoisEquiv σ` fixes {lean}`a` if and only if {lean}`σ` fixes
+{lean}`x`. -/
 theorem galoisEquiv_eq_self_iff_apply_eq_of_coe_eq {a : 𝓞_ℂ_[p]} {x : PadicAlgCl p}
     (h : (a : ℂ_[p]) = (x : ℂ_[p])) (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     galoisEquiv σ a = a ↔ σ x = x :=
@@ -272,19 +288,23 @@ theorem galoisEquiv_mul_toRingHom (σ τ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) 
       (galoisEquiv σ).toRingHom.comp (galoisEquiv τ).toRingHom := by
   rw [galoisEquiv_mul, RingEquiv.toRingHom_trans']
 
-/-- `Gal(PadicAlgCl p / K)` preserves `𝓞_ℂ_[p]`, as it acts on `ℂ_p` by isometries. -/
+/-- {lean}`Gal(PadicAlgCl p / K)` preserves $`{\mathcal{O}_{\mathbb{C}}}_p`, as it acts on
+$`\mathbb{C}_p` by isometries. -/
 instance isInvariantSubring :
     IsInvariantSubring (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) 𝓞_ℂ_[p].toSubring where
   smul_mem σ x hx := (galoisEquiv σ ⟨x, hx⟩).property
 
-/-- `Gal(PadicAlgCl p / K)` acts on `𝓞_ℂ_[p]` by ring automorphisms, restricting its action on
-`ℂ_p`; `σ` acts by `galoisEquiv σ` (`TauCeti.PadicComplexInt.smul_eq_galoisEquiv`). -/
+/-- {lean}`Gal(PadicAlgCl p / K)` acts on $`{\mathcal{O}_{\mathbb{C}}}_p` by ring automorphisms,
+restricting its action on $`\mathbb{C}_p`; $`\sigma` acts by
+{name (full := TauCeti.PadicComplexInt.galoisEquiv)}`galoisEquiv` σ
+({forward}`TauCeti.PadicComplexInt.smul_eq_galoisEquiv`). -/
 noncomputable instance instMulSemiringAction :
     MulSemiringAction (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) 𝓞_ℂ_[p] :=
   inferInstanceAs (MulSemiringAction _ 𝓞_ℂ_[p].toSubring)
 
-/-- `σ ∈ Gal(PadicAlgCl p / K)` acts on `𝓞_ℂ_[p]` by `galoisEquiv σ`, so by the restriction of
-its action on `ℂ_p` (`TauCeti.PadicComplexInt.galoisEquiv_apply_coe`). -/
+/-- $`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` acts on
+$`{\mathcal{O}_{\mathbb{C}}}_p` by {lean}`galoisEquiv σ`, so by the restriction of its action on
+$`\mathbb{C}_p` ({name}`TauCeti.PadicComplexInt.galoisEquiv_apply_coe`). -/
 theorem smul_eq_galoisEquiv (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (a : 𝓞_ℂ_[p]) :
     σ • a = galoisEquiv σ a :=
   (rfl)
@@ -298,8 +318,9 @@ attribute [local instance high] _root_.NormedField.toValued
 
 open scoped _root_.Valued
 
-/-- The identity isomorphism `PadicComplexInt.integerEquiv` from `𝓞_ℂ_[p]` to the valuation ring
-`𝒪[ℂ_[p]]` of the norm valuation is `Gal(PadicAlgCl p / K)`-equivariant. -/
+/-- The identity isomorphism {name}`PadicComplexInt.integerEquiv` from
+$`{\mathcal{O}_{\mathbb{C}}}_p` to the valuation ring $`\mathcal{O}[\mathbb{C}_p]` of the norm
+valuation is {lean}`Gal(PadicAlgCl p / K)`-equivariant. -/
 @[simp]
 theorem _root_.PadicComplexInt.integerEquiv_smul (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p)
     (a : 𝓞_ℂ_[p]) :
@@ -310,7 +331,8 @@ theorem _root_.PadicComplexInt.integerEquiv_smul (σ : PadicAlgCl p ≃ₐ[K] Pa
   exact Subtype.ext (by
     rw [h, PadicComplexInt.coe_integerEquiv, smul_eq_galoisEquiv, galoisEquiv_apply_coe])
 
-/-- The inverse of `PadicComplexInt.integerEquiv` is `Gal(PadicAlgCl p / K)`-equivariant. -/
+/-- The inverse of {name}`PadicComplexInt.integerEquiv` is
+{lean}`Gal(PadicAlgCl p / K)`-equivariant. -/
 @[simp]
 theorem _root_.PadicComplexInt.integerEquiv_symm_smul (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p)
     (a : 𝒪[ℂ_[p]]) :
@@ -326,8 +348,9 @@ theorem galoisEquiv_symm (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
   ext a
   simp [galoisEquiv_symm_apply_coe]
 
-/-- If `σ⁻¹` is a Frobenius for `p ^ n` on the valuation ring of `PadicAlgCl p`, then
-`σ⁻¹(a) - a ^ p ^ n ∈ maximalIdeal 𝓞_ℂ_[p]` for every `a : 𝓞_ℂ_[p]`. -/
+/-- If $`\sigma^{-1}` is a Frobenius for $`p^n` on the valuation ring of {lean}`PadicAlgCl p`, then
+$`\sigma^{-1}(a) - a^{p^n} \in \operatorname{maximalIdeal}({\mathcal{O}_{\mathbb{C}}}_p)` for every
+$`a : {\mathcal{O}_{\mathbb{C}}}_p`. -/
 theorem galoisEquiv_symm_sub_pow_mem_maximalIdeal {σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p}
     {n : ℕ} (hσ : (NormedField.valuation (K := PadicAlgCl p)).valuationSubring.IsFrob
       (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (p ^ n) σ⁻¹) (a : 𝓞_ℂ_[p]) :

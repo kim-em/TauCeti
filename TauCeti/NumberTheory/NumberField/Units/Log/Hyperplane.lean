@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
 public import TauCeti.RepresentationTheory.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit logarithmic lattice in the sum-zero hyperplane
@@ -16,16 +19,16 @@ The weighted logarithms of the units of a number field form a full lattice in th
 of functions on its infinite places whose coordinate sum is zero. Unlike a logarithmic embedding
 which omits a distinguished place, this presentation is compatible with field automorphisms:
 an automorphism permutes the logarithmic coordinates by its action on infinite places.
-`Subgroup.unitLogLattice` gives the logarithmic image of a subgroup of units as a discrete
-sublattice of `fullUnitLattice`.
+{forward}`Subgroup.unitLogLattice` gives the logarithmic image of a subgroup of units as a discrete
+sublattice of {forward (full := TauCeti.fullUnitLattice)}`fullUnitLattice`.
 
-This is the archimedean part of the equivariant S-unit logarithmic lattice used to compute
-Herbrand quotients. We transfer the lattice property from Mathlib's `NumberField.Units.unitLattice`
-and use its torsion-kernel theorem, rather than proving Dirichlet's theorem again.
+This is the archimedean part of the equivariant S-unit logarithmic lattice used to compute Herbrand
+quotients. We transfer the lattice property from Mathlib's {name}`NumberField.Units.unitLattice` and
+use its torsion-kernel theorem, rather than proving Dirichlet's theorem again.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §4, the logarithmic unit lattice.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §4, the logarithmic unit lattice.
 -/
 
 public noncomputable section
@@ -39,7 +42,7 @@ namespace TauCeti
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The weighted logarithm of a unit, retaining every infinite place. The product formula
-places its image in the sum-zero hyperplane `singleParityCheckCode ℝ (InfinitePlace K)`. -/
+places its image in the sum-zero hyperplane {lean}`singleParityCheckCode ℝ (InfinitePlace K)`. -/
 def unitLogEmbedding : Additive (𝓞 K)ˣ →+ singleParityCheckCode ℝ (InfinitePlace K) where
   toFun u := ⟨fun w => (mult w : ℝ) * Real.log (w (u.toMul : K)),
     (mem_singleParityCheckCode ℝ (InfinitePlace K)).mpr
@@ -81,9 +84,11 @@ def fullUnitLattice : Submodule ℤ (singleParityCheckCode ℝ (InfinitePlace K)
     x ∈ fullUnitLattice K ↔ ∃ u, unitLogEmbedding K u = x :=
   (Iff.rfl)
 
-/-- The **unit logarithmic subgroup** `log |(𝓞 K)ˣ| ⊆ ℝ^{InfinitePlace K}`: the weighted logarithms
-`(mult(v) log |u|_v)_v` of the units `u` of `𝓞 K`, that is the image of `TauCeti.unitLogEmbedding`
-in the ambient space of functions on the infinite places. -/
+/-- The *unit logarithmic subgroup*
+$`\log |(\mathcal{O}_K)^\times| \subseteq \mathbb{R}^{\operatorname{InfinitePlace}(K)}`: the
+weighted logarithms $`(\operatorname{mult}(v) \log |u|_v)_v` of the units $`u` of {lean}`𝓞 K`, that
+is the image of {name}`TauCeti.unitLogEmbedding` in the ambient space of functions on the infinite
+places. -/
 def unitLogSubgroup : AddSubgroup (InfinitePlace K → ℝ) :=
   ((singleParityCheckCode ℝ (InfinitePlace K)).subtype.toAddMonoidHom.comp
     (unitLogEmbedding K)).range
@@ -96,7 +101,8 @@ variable {K} in
   ⟨fun ⟨u, hu⟩ ↦ ⟨u.toMul, hu⟩, fun ⟨u, hu⟩ ↦ ⟨Additive.ofMul u, hu⟩⟩
 
 /-! Comparison with Mathlib's coordinates transfers Dirichlet's lattice property and supplies
-the coordinate map used for the Euclidean covolume comparison in `Log.Covolume`.
+the coordinate map used for the Euclidean covolume comparison in
+{module -checked}`TauCeti.NumberTheory.NumberField.Units.Log.Covolume`.
 The distinguished place is not part of the full logarithmic embedding. -/
 
 open Classical in
@@ -152,7 +158,7 @@ instance discreteTopology_fullUnitLattice : DiscreteTopology (fullUnitLattice K)
   rw [fullUnitLattice_eq_comap]
   infer_instance
 
-/-- **Dirichlet's unit lattice theorem, with all places retained.** The logarithmic image of
+/-- *Dirichlet's unit lattice theorem, with all places retained.* The logarithmic image of
 the units is a full integral lattice in the sum-zero hyperplane. -/
 instance isZLattice_fullUnitLattice : IsZLattice ℝ (fullUnitLattice K) := by
   classical
@@ -163,24 +169,27 @@ section SubgroupLattice
 
 variable {K}
 
-/-- The **logarithmic lattice of a subgroup of units** `Γ ≤ (𝓞 K)ˣ` is the weighted logarithmic
-image of its units, as a `ℤ`-submodule of the sum-zero hyperplane. -/
+/-- The *logarithmic lattice of a subgroup of units* $`\Gamma \le (\mathcal{O} K)^x` is the weighted
+logarithmic image of its units, as a $`\mathbb{Z}`-submodule of the sum-zero hyperplane. -/
 def _root_.Subgroup.unitLogLattice (Γ : Subgroup (𝓞 K)ˣ) :
     Submodule ℤ (singleParityCheckCode ℝ (InfinitePlace K)) :=
   (Γ.toAddSubgroup.map (unitLogEmbedding K)).toIntSubmodule
 
-/-- The logarithmic lattice of `Γ` is the integer submodule associated to its logarithmic image. -/
+/-- The logarithmic lattice of {lean}`Γ` is the integer submodule associated to its logarithmic
+image. -/
 theorem _root_.Subgroup.unitLogLattice_def (Γ : Subgroup (𝓞 K)ˣ) :
     Γ.unitLogLattice = (Γ.toAddSubgroup.map (unitLogEmbedding K)).toIntSubmodule :=
   (rfl)
 
-/-- The additive subgroup underlying the logarithmic lattice of `Γ` is its logarithmic image. -/
+/-- The additive subgroup underlying the logarithmic lattice of {lean}`Γ` is its logarithmic image.
+-/
 @[simp]
 theorem _root_.Subgroup.toAddSubgroup_unitLogLattice (Γ : Subgroup (𝓞 K)ˣ) :
     Γ.unitLogLattice.toAddSubgroup = Γ.toAddSubgroup.map (unitLogEmbedding K) := by
   rw [Γ.unitLogLattice_def, AddSubgroup.toIntSubmodule_toAddSubgroup]
 
-/-- The logarithmic lattice of `Γ` consists of the logarithmic images of the units in `Γ`. -/
+/-- The logarithmic lattice of {lean}`Γ` consists of the logarithmic images of the units in
+{lean}`Γ`. -/
 @[simp]
 theorem _root_.Subgroup.mem_unitLogLattice (Γ : Subgroup (𝓞 K)ˣ)
     {x : singleParityCheckCode ℝ (InfinitePlace K)} :
@@ -217,8 +226,8 @@ instance _root_.Subgroup.discreteTopology_unitLogLattice (Γ : Subgroup (𝓞 K)
 
 end SubgroupLattice
 
-/-- **Equivariance of the logarithmic embedding.** Transporting a unit along a field
-isomorphism transports its coordinate at `w` to the coordinate at the pulled-back place. -/
+/-- *Equivariance of the logarithmic embedding.* Transporting a unit along a field
+isomorphism transports its coordinate at {lean}`w` to the coordinate at the pulled-back place. -/
 theorem unitLogEmbedding_mapRingEquiv {L : Type*} [Field L] [NumberField L]
     (e : K ≃+* L) (u : (𝓞 K)ˣ) (w : InfinitePlace L) :
     (unitLogEmbedding L (.ofMul (Units.map (RingOfIntegers.mapRingEquiv e) u))).val w =

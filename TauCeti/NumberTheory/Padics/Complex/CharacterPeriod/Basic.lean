@@ -12,39 +12,50 @@ import TauCeti.NumberTheory.Padics.AlgebraicClosure.Galois
 import TauCeti.NumberTheory.Padics.Complex.PreTilt
 import TauCeti.RingTheory.Perfectoid.PreTilt.FrobeniusResidue
 import TauCeti.RingTheory.WittVector.ArtinSchreier.Lang
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unramified period units for continuous `PadicAlgCl p`-valued characters
+# Unramified period units for continuous {name}`PadicAlgCl` $`p`-valued characters
 
-Let `Γ` be a group with a topology and an open embedding `j : Γ →* Gal(PadicAlgCl p / ℚ_p)` and let
-`ν : Γ →* (PadicAlgCl p)ˣ` be a continuous character that is trivial on inertia near `1`. Using
-Lang's equation over `A_inf = W(PreTilt 𝓞_ℂ_[p] p)`
-(`TauCeti.WittVector.exists_unramified_period`), we construct a coefficient ring
-`O : PadicAlgCl.CoeffRing p` (the ring of integers of a finite Galois extension of `ℚ_p` in
-`PadicAlgCl p`) and a unit `y ∈ (A_inf ⊗[ℤ_p] O)ˣ` such that:
+Let $`\Gamma` be a group with a topology and an open embedding monoid homomorphism $`j` from
+$`\Gamma` to $`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` and let $`\nu` from
+$`\Gamma` to $`\operatorname{PadicAlgCl}(p)^\times` be a continuous character that is trivial on
+inertia near $`1`. Using Lang's equation over
+$`A_{\inf} = W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))`
+({name}`TauCeti.WittVector.exists_unramified_period`), we construct a coefficient ring $`O` (the
+ring of integers of a finite Galois extension of $`\mathbb{Q}_p` in {name}`PadicAlgCl` $`p`) and a
+unit $`y \in (A_{\inf} \otimes_{\mathbb{Z}_p} O)^\times` such that:
 
-* every Weil pair `(s, k)` (meaning `s⁻¹` is a Frobenius for `p ^ k` on `𝒪[PadicAlgCl p]`) satisfies
-  `φ ^ k (s • y) = y`, and
-* for `g` near `1` in `Γ`, `j g` multiplies `y` by `1 ⊗ ν g⁻¹`.
+* every Weil pair $`(s, k)` (meaning $`s^{-1}` is a Frobenius for $`p^k` on
+  $`\mathcal{O}_{\operatorname{PadicAlgCl}(p)}`) satisfies $`\varphi^k (s \cdot y) = y`, and
+* for $`g` near $`1` in $`\Gamma`, $`j(g)` multiplies $`y` by $`1 \otimes \nu g^{-1}`.
 
 ## Main results
 
-* `TauCeti.PadicComplexInt.exists_unramified_period_coeffRing`: specialization of Lang's equation
-  to `W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O`.
-* `TauCeti.PadicComplexInt.exists_period_of_character`: existence of the coefficient ring `O` and
-  unit period `y ∈ A_inf ⊗[ℤ_[p]] O` for a continuous character `ν : Γ →* (PadicAlgCl p)ˣ`
-  trivial on inertia near `1`.
+* {forward}`TauCeti.PadicComplexInt.exists_unramified_period_coeffRing`: specialization of Lang's
+  equation to $`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O`.
+* {forward}`TauCeti.PadicComplexInt.exists_period_of_character`: existence of the coefficient ring
+  $`O` and unit period $`y \in A_{\inf} \otimes_{\mathbb{Z}_p} O` for a continuous character $`\nu`
+  from $`\Gamma` to $`\operatorname{PadicAlgCl}(p)^\times` trivial on inertia near $`1`.
 
 ## Provenance
 
-Adapted from `New.Period.exists_isFrob_and_dense` and `New.Period.exists_period_of_character` in
-`src/Lib/PadicHodge/Characters.lean` of `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on the existence of dense Frobenius elements and the source's
+counterpart of {forward}`TauCeti.PadicComplexInt.exists_period_of_character` in
+[src/Lib/PadicHodge/Characters.lean][Characters] of grh-lean (https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
-* B. Conrad, *Lifting global representations with local properties* (preprint, 2011), Appendix B.
-* J.-P. Serre, *Abelian `ℓ`-adic representations and elliptic curves* (1968), III, Appendix.
+* B. Conrad, _Lifting global representations with local properties_ (preprint, 2011), Appendix B.
+* J.-P. Serre, _Abelian $`\mathcal{l}`-adic representations and elliptic curves_ (1968), III,
+  Appendix.
+
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -87,8 +98,9 @@ private theorem exists_fixingSubgroup_of_isOpenEmbedding
   obtain ⟨K, hKfin, hKsub⟩ := (krullTopology_mem_nhds_one_iff ℚ_[p] (PadicAlgCl p) _).mp hmem
   exact ⟨K, hKfin, fun s hs ↦ hKsub hs⟩
 
-/-- Specialization of `TauCeti.WittVector.exists_unramified_period` to
-`A_inf = W(PreTilt 𝓞_ℂ_[p] p)` and a coefficient ring `O : PadicAlgCl.CoeffRing p`. -/
+/-- Specialization of {name}`TauCeti.WittVector.exists_unramified_period` to
+$`A_{\inf} = W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))` and a coefficient ring
+{lean}`O : PadicAlgCl.CoeffRing p`. -/
 theorem exists_unramified_period_coeffRing
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     {O : PadicAlgCl.CoeffRing p} (a₀ : O.val) (hnilp : ∃ e : ℕ, (p : O.val) ∣ (1 - a₀) ^ e) :
@@ -157,13 +169,15 @@ private theorem fontaineThetaTensor_eq_of_dense_frob
     (hdense (by simpa [map_inv] using K.fixingSubgroup.inv_mem hg)))
   simpa only [S, Set.mem_ofPred_eq, map_inv, inv_inv] using happly
 
-/-- **Existence of an unramified period unit for a continuous character trivial on inertia near
-`1`.** Let `Γ` be a group with a topology and an open embedding
-`j : Γ →* Gal(PadicAlgCl p / ℚ_p)`, and let `ν : Γ →* (PadicAlgCl p)ˣ` be a continuous character
-such that `ν g = 1` for `g` near `1` with `(j g)⁻¹` in inertia. Then there exist a coefficient
-ring `O : PadicAlgCl.CoeffRing p` and a unit `y : W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O` such that every
-Weil pair `(s, k)` satisfies `φ ^ k (s • y) = y`, and for `g` near `1` in `Γ`, `j g` multiplies `y`
-by `1 ⊗ ν g⁻¹`. -/
+/-- *Existence of an unramified period unit for a continuous character trivial on inertia near
+$`1`.* Let {lean}`Γ` be a group with a topology and an open embedding monoid homomorphism $`j` from
+$`\Gamma` to $`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, and let
+{lean}`ν : Γ →* (PadicAlgCl p)ˣ` be a continuous character such that $`\nu g = 1` for $`g` near $`1`
+with $`(j g)^{-1}` in inertia. Then there exist a coefficient ring $`O` of type
+{name}`PadicAlgCl.CoeffRing` $`p` and a unit
+$`y : W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O` such that
+every Weil pair $`(s, k)` satisfies $`\varphi^k (s \cdot y) = y`, and for $`g` near $`1` in
+{lean}`Γ`, $`j(g)` multiplies $`y` by $`1 \otimes \nu g^{-1}`. -/
 theorem exists_period_of_character
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     {Γ : Type*} [Group Γ] [TopologicalSpace Γ]

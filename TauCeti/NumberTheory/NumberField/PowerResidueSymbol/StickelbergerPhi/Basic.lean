@@ -25,14 +25,14 @@ set_option doc.verso true
 # The Gauss sum power $`\Phi(P) = g(P)^m`
 
 Let $`K` be a number field whose ring of integers contains a primitive $`m`-th root of unity, with
-$`m \ge 2`, and let $`P` be a prime of $`\mathcal{O} K` whose norm `N P` is prime to $`m`. On the
+$`m \ge 2`, and let $`P` be a prime of $`\mathcal{O} K` whose norm $`N P` is prime to $`m`. On the
 residue field $`F = \mathcal{O} K / P` let $`\chi_P = (\cdot / P)_m^{-1}` be the inverse of the
 $`m`-th power residue character, and let $`\psi` be a nontrivial additive character of $`F`, such as
-`t ↦ ζ_p ^ Tr(t)`. The Gauss sum $`g(P) = g(\chi_P, \psi)` lives in a field containing $`K` and the
-$`p`-th roots of unity, but its $`m`-th power $`\Phi(P) = g(P)^m` lies in $`\mathcal{O} K` and does
-not depend on $`\psi`. Extended multiplicatively to ideals, $`\Phi` is the element whose principal
-ideal Stickelberger's relation factors, and from which the Eisenstein reciprocity law is deduced.
-For $`m = l` prime, $`\Phi(P) \equiv -1 (\operatorname{mod}(l))`, hence
+$`t \mapsto \zeta_p^{\operatorname{Tr}(t)}`. The Gauss sum $`g(P) = g(\chi_P, \psi)` lives in a
+field containing $`K` and the $`p`-th roots of unity, but its $`m`-th power $`\Phi(P) = g(P)^m` lies
+in $`\mathcal{O} K` and does not depend on $`\psi`. Extended multiplicatively to ideals, $`\Phi` is
+the element whose principal ideal Stickelberger's relation factors, and from which the Eisenstein
+reciprocity law is deduced. For $`m = l` prime, $`\Phi(P) \equiv -1 (\operatorname{mod}(l))`, hence
 $`\Phi(A) \equiv \pm1 (\operatorname{mod}(l))` for every ideal $`A` whose norm is prime to $`l`.
 
 We define $`\Phi(P)` directly in $`\mathcal{O} K` by Mathlib's expansion of the $`m`-th power of a
@@ -40,27 +40,29 @@ Gauss sum of a character of order $`m` into Jacobi sums ({name}`gaussSum_pow_eq_
 $`\Phi(P) = \chi_P(-1) \cdot N P \cdot \prod_{1 \le i < m - 1} J(\chi_P, \chi_P^i)`. The defining
 property, that $`\Phi(P)` is $`g(\chi_P, \psi)^m` in every domain into which $`\mathcal{O} K` embeds
 and for every primitive $`\psi`, is {forward}`Ideal.stickelbergerPhi_prime`. For an ideal
-$`A = P_1 \cdots P_r` factored into primes, `Φ(A) = ∏ᵢ Φ(Pᵢ)`; the primes whose norm is not prime to
-$`m` contribute $`1`, so that $`\Phi(A)` is the value at the part of $`A` prime to $`m`.
+$`A = P_1 \cdots P_r` factored into primes, $`\Phi(A) = \prod_i \Phi(P_i)`; the primes whose norm is
+not prime to $`m` contribute $`1`, so that $`\Phi(A)` is the value at the part of $`A` prime to
+$`m`.
 
-The residue symbol of $`\Phi(A)` at a second prime $`P'`, with `N P'` prime to $`m` and to `N A`, is
-$`(\Phi(A) / P')_m = (N P' / A)_m`. At a prime $`A = P`, with `q = N P'`, the $`q`-th power of the
-Gauss sum is computed in two ways modulo a prime over $`P'`: it is $`g(P)^q = (q / P)_m g(P)`
+The residue symbol of $`\Phi(A)` at a second prime $`P'`, with $`N P'` prime to $`m` and to $`N A`,
+is $`(\Phi(A) / P')_m = (N P' / A)_m`. At a prime $`A = P`, with $`q = N P'`, the $`q`-th power of
+the Gauss sum is computed in two ways modulo a prime over $`P'`: it is $`g(P)^q = (q / P)_m g(P)`
 because the $`q`-th power map is additive in characteristic $`p'`, and
 $`g(P)^{q - 1} = \Phi(P)^{(q - 1) / m} \equiv (\Phi(P) / P')_m`. This identity is the input from
 $`\Phi` to the Eisenstein reciprocity law.
 
 ## Main definitions and results
 
-* `Ideal.stickelbergerPhi A m`: the Gauss sum power $`\Phi(A) \in \mathcal{O} K`.
+* {forward}`Ideal.stickelbergerPhi` applied to $`A` and $`m`: the Gauss sum power
+  $`\Phi(A) \in \mathcal{O} K`.
 * {forward}`Ideal.stickelbergerPhi_eq_mul_prod_jacobiSum`: the Jacobi-sum expression of $`\Phi(P)`
   at a prime $`P` whose norm is prime to $`m`.
 * {forward}`Ideal.stickelbergerPhi_prime`: $`\Phi(P) = g(\chi_P, \psi)^m`, read in any domain
   containing $`\mathcal{O} K`.
 * {forward}`Ideal.stickelbergerPhi_mul`: $`\Phi(A B) = \Phi(A) \Phi(B)` for nonzero $`A` and $`B`.
 * {forward}`Ideal.stickelbergerPhi_top`: $`\Phi(\mathcal{O} K) = 1`.
-* {forward}`Ideal.stickelbergerPhi_norm_sq`: `|σ(Φ(A))|² = N(A)^m` for every complex embedding
-  $`\sigma` of $`K` and every ideal $`A` whose norm is prime to $`m`.
+* {forward}`Ideal.stickelbergerPhi_norm_sq`: $`|\sigma(\Phi(A))|^2 = N(A)^m` for every complex
+  embedding $`\sigma` of $`K` and every ideal $`A` whose norm is prime to $`m`.
 * {forward}`Ideal.map_stickelbergerPhi`: $`\sigma (\Phi(A)) = \Phi(\sigma A)` for every ring
   isomorphism $`\sigma` of rings of integers, in particular for every automorphism of $`K`.
 * {forward}`Ideal.apply_stickelbergerPhi_eq_gaussSum_pow`: $`\sigma (\Phi(P)) = g(\chi_P^c, \psi)^m`
@@ -71,14 +73,14 @@ $`\Phi` to the Eisenstein reciprocity law.
   roots of unity.
 * {forward}`Ideal.stickelbergerPhi_modEq`: $`\Phi(P) \equiv -1 (\operatorname{mod}(m))` for $`m`
   prime and every maximal ideal $`P` whose norm is prime to $`m`.
-* {forward}`Ideal.stickelbergerPhi_modEq_neg_one_pow`: `Φ(A) ≡ (-1)^r (mod m)` for $`m` prime and
-  every ideal $`A` whose norm is prime to $`m`, where $`r` is the number of prime factors of $`A`,
-  counted with multiplicity.
+* {forward}`Ideal.stickelbergerPhi_modEq_neg_one_pow`:
+  $`\Phi(A) \equiv (-1)^r (\operatorname{mod}(m))` for $`m` prime and every ideal $`A` whose norm is
+  prime to $`m`, where $`r` is the number of prime factors of $`A`, counted with multiplicity.
 * {forward}`Ideal.powerResidueSymbol_stickelbergerPhi`: $`(\Phi(A) / P')_m = (N P' / A)_m` for
   $`m \ge 2`, a maximal ideal $`P'` whose norm is prime to $`m`, and an ideal $`A` whose norm is
-  prime to `N P'`.
+  prime to $`N P'`.
 * {forward}`Ideal.powerResidueSymbolIdeal_stickelbergerPhi`: $`(\Phi(A) / B)_m = (N B / A)_m` for
-  $`m \ge 2` and ideals $`A`, $`B` with `N B` prime to $`m` and `N A` prime to `N B`.
+  $`m \ge 2` and ideals $`A`, $`B` with $`N B` prime to $`m` and $`N A` prime to $`N B`.
 
 ## References
 
@@ -185,7 +187,8 @@ theorem stickelbergerPhi_bot : stickelbergerPhi (⊥ : Ideal (𝓞 K)) m = 1 := 
   rw [stickelbergerPhi, ← zero_eq_bot, normalizedFactors_zero, Multiset.map_zero,
     Multiset.prod_zero]
 
-/-- `|σ(Φ(P))|² = N(P)^m` at a maximal ideal {lean}`P` whose norm is prime to {lean}`m`. -/
+/-- $`|\sigma(\Phi(P))|^2 = N(P)^m` at a maximal ideal {lean}`P` whose norm is prime to {lean}`m`.
+-/
 private theorem stickelbergerPhi_norm_sq_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal]
     (hP : (absNorm P).Coprime m) (hm : 2 ≤ m) (σ : K →+* ℂ) :
     ‖σ (stickelbergerPhi P m)‖ ^ 2 = (absNorm P : ℝ) ^ m := by
@@ -212,7 +215,8 @@ private theorem stickelbergerPhi_norm_sq_of_isMaximal (P : Ideal (𝓞 K)) [P.Is
         simp [absNorm_eq_natCard]
 
 /-- *The absolute value of $`\Phi(A)`.* If $`m \ge 2` and the norm of {lean}`A` is prime to
-{lean}`m`, then `|σ(Φ(A))|² = N(A)^m` for every complex embedding {lean}`σ` of {lean}`K`. -/
+{lean}`m`, then $`|\sigma(\Phi(A))|^2 = N(A)^m` for every complex embedding {lean}`σ` of {lean}`K`.
+-/
 theorem stickelbergerPhi_norm_sq {A : Ideal (𝓞 K)} (hA : (absNorm A).Coprime m) (hm : 2 ≤ m)
     (σ : K →+* ℂ) : ‖σ (stickelbergerPhi A m)‖ ^ 2 = (absNorm A : ℝ) ^ m := by
   induction A using induction_on_prime with
@@ -554,7 +558,7 @@ theorem powerResidueSymbol_stickelbergerPhi (A P' : Ideal (𝓞 K)) [P'.IsMaxima
 
 /-- *The residue symbol of $`\Phi(A)` at an ideal.* Let $`m \ge 2`, let {lean}`B` be an ideal of
 {lean}`𝓞 K` whose norm is prime to {lean}`m`, and let {lean}`A` be an ideal whose norm is prime to
-`N B`. Then $`(\Phi(A) / B)_m = (N B / A)_m`, extending
+$`N B`. Then $`(\Phi(A) / B)_m = (N B / A)_m`, extending
 {name}`Ideal.powerResidueSymbol_stickelbergerPhi` from a maximal ideal $`P'` to a composite ideal
 {lean}`B` by multiplicativity in {lean}`B`. -/
 theorem powerResidueSymbolIdeal_stickelbergerPhi (A B : Ideal (𝓞 K))

@@ -15,57 +15,62 @@ import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of a number field
 
-Basic facts about the units of the ring of integers of a number field `K`, beyond Mathlib's
-`Mathlib.NumberTheory.NumberField.Units.Basic`.
+Basic facts about the units of the ring of integers of a number field $`K`, beyond Mathlib's
+{module}`Mathlib.NumberTheory.NumberField.Units.Basic`.
 
-The norm of a unit is `±1`, so the constant coefficient of its minimal polynomial over `ℤ` is
-`±1`. The units of `ℤ` are `±1`, so a unit of `𝓞 K` whose image in `K` is rational is a root of
-unity: its absolute value is the same at every infinite place, and the product formula forces
-that value to be `1`. Read the other way, a non-torsion unit lies outside the base field `ℚ`,
-which is what field-generation and primitive-element arguments about units need, for instance
-to see that a non-torsion unit of a field of prime degree generates the field.
+The norm of a unit is $`\pm1`, so the constant coefficient of its minimal polynomial over
+$`\mathbb{Z}` is $`\pm1`. The units of $`\mathbb{Z}` are $`\pm1`, so a unit of $`\mathcal{O} K`
+whose image in $`K` is rational is a root of unity: its absolute value is the same at every infinite
+place, and the product formula forces that value to be $`1`. Read the other way, a non-torsion unit
+lies outside the base field $`\mathbb{Q}`, which is what field-generation and primitive-element
+arguments about units need, for instance to see that a non-torsion unit of a field of prime degree
+generates the field.
 
-The torsion results below need no finiteness: they assume only that `K` is a field, together
-with semireality, a real place, or torsion order `2`. A semireal field (one in which `-1` is not
-a sum of squares, such as a field with a real infinite place, or `ℝ(X)`, which has none) has no
-roots of unity other than `±1`: it carries a compatible linear order
-(`IsSemireal.exists_linearOrder`), and in a linearly ordered ring a root of unity is `1` or `-1`
-according to its sign (Mathlib's `IsOfFinOrder.eq_one` and `IsOfFinOrder.eq_neg_one`). So the
-torsion subgroup of `(𝓞 K)ˣ` is `μ₂ = {1, -1}` and the torsion order is `2`. This generalises
-Mathlib's `NumberField.Units.torsionOrder_eq_two_of_odd_finrank`, which obtains a real place from
-odd degree, in particular to the real quadratic fields.
+The torsion results below need no finiteness: they assume only that $`K` is a field, together with
+semireality, a real place, or torsion order $`2`. A semireal field (one in which $`-1` is not a sum
+of squares, such as a field with a real infinite place, or $`\mathbb{R}(X)`, which has none) has no
+roots of unity other than $`\pm1`: it carries a compatible linear order
+({name}`IsSemireal.exists_linearOrder`), and in a linearly ordered ring a root of unity is $`1` or
+$`-1` according to its sign (Mathlib's {name}`IsOfFinOrder.eq_one` and
+{name}`IsOfFinOrder.eq_neg_one`). So the torsion subgroup of $`(\mathcal{O} K)^x` is
+$`\mu_2 = \{1, -1\}` and the torsion order is $`2`. This generalises Mathlib's
+{name}`NumberField.Units.torsionOrder_eq_two_of_odd_finrank`, which obtains a real place from odd
+degree, in particular to the real quadratic fields.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.val_unitsMap_algebraMap_ringOfIntegers_subfield`: the image in
-  `(𝓞 K)ˣ` of an integral unit of a subfield `F` has the same value in `K`.
-* `TauCeti.NumberField.Units.val_map_algebraMap_ringOfIntegers_subfield`: the image in `Kˣ` of
-  an integral unit of a subfield `F` has the same value in `K`.
-* `TauCeti.NumberField.Units.coeff_zero_minpoly_eq_one_or_neg_one`: the constant coefficient
-  of the minimal polynomial of a unit is `±1`.
-* `TauCeti.NumberField.Units.mem_torsion_of_mem_bot`: a unit whose image in `K` lies in the
-  base field `ℚ` is torsion.
-* `Units.prod_norm_embedding_eq_one`: the absolute values of the conjugates of a unit have
-  product `|N(u)| = 1`.
-* `Units.abs_norm_smul`, `Units.abs_norm_val_smul`: multiplying by a unit does not change the
-  absolute value of the norm.
-* `NumberField.InfinitePlace.exists_torsion_mul_embedding_eq_abs`: a torsion sign makes a
+* {forward}`TauCeti.NumberField.Units.val_unitsMap_algebraMap_ringOfIntegers_subfield`: the image in
+  $`(\mathcal{O} K)^x` of an integral unit of a subfield $`F` has the same value in $`K`.
+* {forward}`TauCeti.NumberField.Units.val_map_algebraMap_ringOfIntegers_subfield`: the image in
+  $`K^x` of an integral unit of a subfield $`F` has the same value in $`K`.
+* {forward}`TauCeti.NumberField.Units.coeff_zero_minpoly_eq_one_or_neg_one`: the constant
+  coefficient of the minimal polynomial of a unit is $`\pm1`.
+* {forward}`TauCeti.NumberField.Units.mem_torsion_of_mem_bot`: a unit whose image in $`K` lies in
+  the base field $`\mathbb{Q}` is torsion.
+* {forward}`Units.prod_norm_embedding_eq_one`: the absolute values of the conjugates of a unit have
+  product $`|N(u)| = 1`.
+* {forward}`Units.abs_norm_smul`, {forward}`Units.abs_norm_val_smul`: multiplying by a unit does not
+  change the absolute value of the norm.
+* {forward}`NumberField.InfinitePlace.exists_torsion_mul_embedding_eq_abs`: a torsion sign makes a
   unit's real embedding equal its absolute value at a real place.
-* `IsOfFinOrder.pow_torsionOrder_eq_one`: every root of unity `ζ` of `K` satisfies
-  `ζ ^ torsionOrder K = 1`.
-* `TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal`: in a semireal field,
-  every torsion unit is `1` or `-1`.
-* `TauCeti.NumberField.Units.torsion_eq_rootsOfUnity_two_of_isSemireal`: in a semireal field,
-  the torsion subgroup is `μ₂`.
-* `TauCeti.NumberField.Units.torsionOrder_eq_two_of_isSemireal`,
-  `TauCeti.NumberField.Units.torsionOrder_eq_two_of_isReal`: in a semireal field, in particular
-  in a field with a real place, the torsion order is `2`.
-* `TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two`: with torsion
-  order `2`, every torsion unit is `1` or `-1`.
+* {forward}`IsOfFinOrder.pow_torsionOrder_eq_one`: every root of unity $`\zeta` of $`K` satisfies
+  $`\zeta^{\operatorname{torsionOrder}(K)} = 1`.
+* {forward}`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal`: in a semireal field,
+  every torsion unit is $`1` or $`-1`.
+* {forward}`TauCeti.NumberField.Units.torsion_eq_rootsOfUnity_two_of_isSemireal`: in a semireal
+  field, the torsion subgroup is $`\mu_2`.
+* {forward}`TauCeti.NumberField.Units.torsionOrder_eq_two_of_isSemireal`,
+  {forward}`TauCeti.NumberField.Units.torsionOrder_eq_two_of_isReal`: in a semireal field, in
+  particular in a field with a real place, the torsion order is $`2`.
+* {forward}`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two`: with
+  torsion order $`2`, every torsion unit is $`1` or $`-1`.
 -/
 
 public section
@@ -99,20 +104,20 @@ namespace Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The absolute values of the conjugates of a unit `u` have product `|N(u)| = 1`. -/
+/-- The absolute values of the conjugates of a unit {lean}`u` have product $`|N(u)| = 1`. -/
 @[simp]
 theorem prod_norm_embedding_eq_one (u : (𝓞 K)ˣ) : ∏ σ : K →+* ℂ, ‖σ u‖ = 1 := by
   simp [NumberField.prod_norm_embedding_eq_abs_norm, ← Rat.cast_abs, NumberField.Units.norm]
 
-/-- Multiplying by a unit `u` of `𝓞 K` does not change the absolute value of the norm, since
-`|N(u)| = 1`. -/
+/-- Multiplying by a unit {lean}`u` of {lean}`𝓞 K` does not change the absolute value of the norm,
+since $`|N(u)| = 1`. -/
 @[simp]
 theorem abs_norm_smul (u : (𝓞 K)ˣ) (x : K) :
     |Algebra.norm ℚ (u • x)| = |Algebra.norm ℚ x| := by
   rw [Units.smul_def, Algebra.smul_def, map_mul, abs_mul, NumberField.Units.norm, one_mul]
 
-/-- `Units.abs_norm_smul` for the action of a unit `u` of `𝓞 K` on `Kˣ`, with the norm cast
-to `ℝ`. -/
+/-- {name}`Units.abs_norm_smul` for the action of a unit {lean}`u` of {lean}`𝓞 K` on $`K^x`, with
+the norm cast to $`\mathbb{R}`. -/
 theorem abs_norm_val_smul (u : (𝓞 K)ˣ) (x : Kˣ) :
     |(Algebra.norm ℚ ((u • x : Kˣ) : K) : ℝ)| = |(Algebra.norm ℚ (x : K) : ℝ)| := by
   rw [Units.val_smul]
@@ -124,9 +129,10 @@ namespace IsOfFinOrder
 
 variable {K : Type*} [Field K]
 
-/-- **The torsion order kills every root of unity of the field.** A root of unity of `K` is an
-algebraic integer, hence a torsion unit of `𝓞 K`, so its `torsionOrder K`-th power is `1`. So
-`torsionOrder K` kills all roots of unity of `K`, not only the torsion units of `𝓞 K`. -/
+/-- *The torsion order kills every root of unity of the field.* A root of unity of {lean}`K` is an
+algebraic integer, hence a torsion unit of {lean}`𝓞 K`, so its {lean}`torsionOrder K`-th power is
+$`1`. So {lean}`torsionOrder K` kills all roots of unity of {lean}`K`, not only the torsion units of
+{lean}`𝓞 K`. -/
 theorem pow_torsionOrder_eq_one {x : K} (hx : IsOfFinOrder x) :
     x ^ torsionOrder K = 1 := by
   obtain ⟨y, rfl⟩ : ∃ y : 𝓞 K, (y : K) = x := ⟨⟨x, hx.isIntegral⟩, RingOfIntegers.map_mk _ _⟩
@@ -145,14 +151,16 @@ section Coe
 
 variable {K : Type*} [Field K]
 
-/-- The image in `(𝓞 K)ˣ` of an integral unit of a subfield `F` has the same value in `K`. -/
+/-- The image in {lean}`(𝓞 K)ˣ` of an integral unit of a subfield {lean}`F` has the same value in
+{lean}`K`. -/
 theorem val_unitsMap_algebraMap_ringOfIntegers_subfield (F : Subfield K) (u : (𝓞 F)ˣ) :
     (((Units.map (algebraMap (𝓞 F) (𝓞 K)).toMonoidHom u : (𝓞 K)ˣ) : 𝓞 K) : K) =
       (((u : 𝓞 F) : F) : K) := by
   simp [RingOfIntegers.coe_eq_algebraMap, ← IsScalarTower.algebraMap_apply (𝓞 F) (𝓞 K) K,
     IsScalarTower.algebraMap_apply (𝓞 F) F K, Subfield.algebraMap_ofSubfield]
 
-/-- The image in `Kˣ` of an integral unit of a subfield `F` has the same value in `K`. -/
+/-- The image in $`K^x` of an integral unit of a subfield {lean}`F` has the same value in {lean}`K`.
+-/
 theorem val_map_algebraMap_ringOfIntegers_subfield (F : Subfield K) (u : (𝓞 F)ˣ) :
     ((Units.map (algebraMap (𝓞 F) K).toMonoidHom u : Kˣ) : K) = (((u : 𝓞 F) : F) : K) := by
   rw [← val_unitsMap_algebraMap_ringOfIntegers_subfield]
@@ -164,7 +172,7 @@ section Torsion
 
 variable {K : Type*} [Field K]
 
-/-- In a semireal field, every torsion unit of the ring of integers is `1` or `-1`. -/
+/-- In a semireal field, every torsion unit of the ring of integers is $`1` or $`-1`. -/
 theorem torsion_eq_one_or_neg_one_of_isSemireal [IsSemireal K] (x : torsion K) :
     (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 := by
   obtain ⟨_, _⟩ := IsSemireal.exists_linearOrder (K := K)
@@ -188,19 +196,19 @@ theorem torsion_eq_rootsOfUnity_two_of_isSemireal [IsSemireal K] :
   · rw [torsion, CommGroup.mem_torsion]
     exact isOfFinOrder_iff_pow_eq_one.2 ⟨2, two_pos, hx⟩
 
-/-- In a semireal field, the torsion order is `2`. -/
+/-- In a semireal field, the torsion order is $`2`. -/
 theorem torsionOrder_eq_two_of_isSemireal [IsSemireal K] : torsionOrder K = 2 := by
   have : IsSemireal (𝓞 K) := .of_ringHom (algebraMap (𝓞 K) K)
   rw [torsionOrder, torsion_eq_rootsOfUnity_two_of_isSemireal,
     card_rootsOfUnity_two_eq_two_iff.2 two_ne_zero]
 
-/-- In a field with a real infinite place, the torsion order is `2`. -/
+/-- In a field with a real infinite place, the torsion order is $`2`. -/
 theorem torsionOrder_eq_two_of_isReal {w : InfinitePlace K} (hw : w.IsReal) :
     torsionOrder K = 2 :=
   have : IsSemireal K := .of_ringHom (embedding_of_isReal hw)
   torsionOrder_eq_two_of_isSemireal
 
-/-- In a field with torsion order `2`, every torsion unit is `1` or `-1`. -/
+/-- In a field with torsion order $`2`, every torsion unit is $`1` or $`-1`. -/
 theorem torsion_eq_one_or_neg_one_of_torsionOrder_eq_two (h : torsionOrder K = 2)
     (x : torsion K) : (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 := by
   have hx : ((x : (𝓞 K)ˣ) : 𝓞 K) * ((x : (𝓞 K)ˣ) : 𝓞 K) = 1 := by
@@ -218,7 +226,7 @@ instance : Filter.TendstoCofinite (fun u : (𝓞 K)ˣ ↦ (u : K)) :=
   Filter.tendstoCofinite_of_injective (Units.coe_injective K)
 
 open scoped IntermediateField in
-/-- The constant coefficient of the minimal polynomial of a unit is `±1`. -/
+/-- The constant coefficient of the minimal polynomial of a unit is $`\pm1`. -/
 theorem coeff_zero_minpoly_eq_one_or_neg_one (v : (𝓞 K)ˣ) :
     (minpoly ℤ (v : 𝓞 K)).coeff 0 = 1 ∨ (minpoly ℤ (v : 𝓞 K)).coeff 0 = -1 := by
   have hint : IsIntegral ℚ ((v : 𝓞 K) : K) := IsIntegral.of_finite ℚ _
@@ -241,7 +249,7 @@ theorem coeff_zero_minpoly_eq_one_or_neg_one (v : (𝓞 K)ˣ) :
   rw [isUnit_pow_iff Module.finrank_pos.ne'] at hu
   exact Int.isUnit_iff.mp (isUnit_of_mul_isUnit_right hu)
 
-/-- A unit whose image in `K` lies in the base field `ℚ` is torsion. -/
+/-- A unit whose image in {lean}`K` lies in the base field $`\mathbb{Q}` is torsion. -/
 theorem mem_torsion_of_mem_bot {v : (𝓞 K)ˣ} (hv : (v : K) ∈ (⊥ : IntermediateField ℚ K)) :
     v ∈ torsion K := by
   obtain ⟨q, hq⟩ := IntermediateField.mem_bot.mp hv

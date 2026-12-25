@@ -11,24 +11,31 @@ import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Continuity
 import TauCeti.Topology.Instances.Matrix
 
-/-!
-# Eventual `p ^ m`-divisibility of Hodge–Tate cocycles
+set_option doc.verso true
 
-For a `1`-cocycle `c : Γ → T` of a finite free `ℤ_[p]`-representation occurring as the
-off-diagonal block of an extension `σ` on `T × ℤ_[p]` with a column Hodge–Tate frame
-(`PadicComplex.IsHodgeTateFrame`), `c g` is eventually divisible by `p ^ m` near `1` along
-`j : Γ →* Gal(PadicAlgCl p / ℚ_[p])`.
+/-!
+# Eventual $`p^m`-divisibility of Hodge–Tate cocycles
+
+For a $`1`-cocycle $`c : \Gamma \to T` of a finite free $`\mathbb{Z}_p`-representation occurring as
+the off-diagonal block of an extension $`\sigma` on $`T \times \mathbb{Z}_p` with a column
+Hodge–Tate frame ({name}`PadicComplex.IsHodgeTateFrame`), $`c(g)` is eventually divisible by $`p^m`
+near $`1` along a monoid homomorphism $`j` from $`\Gamma` to
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`.
 
 ## References
 
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, in *The Grothendieck
-  Festschrift*, Vol. I, Progr. Math. **86** (1990), 333–400, §3.8.
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, in *The Grothendieck
+  Festschrift*, Vol. I, Progr. Math. *86* (1990), 333–400, §3.8.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/BlochKato.lean` (`New.Period.crysCocycles.eventually_eq_pow_smul`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/BlochKato.lean][BlochKato]
+(the source's lemma on eventual divisibility of crystalline cocycles by powers of $`p`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
 -/
 
 public section
@@ -41,9 +48,10 @@ variable {p : ℕ} [hp : Fact p.Prime] {Γ T ι : Type*} [Monoid Γ]
   [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] [DecidableEq ι]
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
 
-/-- If an extension representation `σ` on `T × ℤ_[p]` with `(σ g (0, 1)).fst = c g` admits a
-column Hodge–Tate frame `P` of weights `k` in `e.prod (Basis.singleton Unit ℤ_[p])`, then for
-every `m : ℕ`, `c g` is divisible by `p ^ m` in `T` for all `g` near `1` along `j`. -/
+/-- If an extension representation {lean}`σ` on $`T \times \mathbb{Z}_p` with
+{lean}`∀ g, (σ g (0, 1)).fst = c g` admits a column Hodge–Tate frame {lean}`P` of weights {lean}`k`
+in {lean}`e.prod (Basis.singleton Unit ℤ_[p])`, then for every $`m : \mathbb{N}`, $`c(g)` is
+divisible by $`p^m` in {lean}`T` for all $`g` near $`1` along {lean}`j`. -/
 theorem eventually_exists_pow_smul_of_isHodgeTateFrame
     (e : Basis ι ℤ_[p] T) {c : Γ → T} (σ : Representation ℤ_[p] Γ (T × ℤ_[p]))
     (hc : ∀ g : Γ, (σ g (0, 1)).fst = c g) {P : Matrix (ι ⊕ Unit) (ι ⊕ Unit) ℂ_[p]}

@@ -9,25 +9,32 @@ public import TauCeti.Algebra.QuadraticAlgebra.Basic
 public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 public import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import TauCeti.Algebra.QuadraticAlgebra.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional unit groups in the Gaussian and Eisenstein coordinate rings
 
-The unit `omegaUnit` generates all units of `QuadraticAlgebra ℤ (-1) b` when `b = 0`
-(Gaussian integers) or `b = 1` (Eisenstein integers), as shown by
-`zpowers_omegaUnit_neg_one_zero_eq_top` and
-`zpowers_omegaUnit_neg_one_one_eq_top`. Its orders `4` and `6`
-are given by `TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_zero` and
-`TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_one`.
-The unit counts use `ringOfIntegersEquiv`, `ringOfIntegersEquivHalf`, and
-`card_units_of_isTotallyComplex`.
+The unit {name (full := QuadraticAlgebra.omegaUnit)}`omegaUnit` generates all units of
+{forward_lean}`QuadraticAlgebra ℤ (-1) b` when $`b = 0` (Gaussian integers) or $`b = 1` (Eisenstein
+integers), as shown by
+{forward (full := QuadraticAlgebra.zpowers_omegaUnit_neg_one_zero_eq_top)}`zpowers_omegaUnit_neg_one_zero_eq_top`
+and
+{forward (full := QuadraticAlgebra.zpowers_omegaUnit_neg_one_one_eq_top)}`zpowers_omegaUnit_neg_one_one_eq_top`.
+Its orders $`4` and $`6` are given by
+{name}`TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_zero` and
+{name}`TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_one`. The unit counts use
+{name (full := QuadraticAlgebra.ringOfIntegersEquiv)}`ringOfIntegersEquiv`,
+{name (full := QuadraticAlgebra.ringOfIntegersEquivHalf)}`ringOfIntegersEquivHalf`, and
+{name (full := TauCeti.NumberField.Units.card_units_of_isTotallyComplex)}`card_units_of_isTotallyComplex`.
 -/
 
 public section
 
 namespace QuadraticAlgebra
 
-/-- The Gaussian integers have exactly `4` units. -/
+/-- The Gaussian integers have exactly $`4` units. -/
 theorem natCard_units_neg_one_zero : Nat.card (QuadraticAlgebra ℤ (-1) 0)ˣ = 4 := by
   have : Fact (¬ IsSquare (-1 : ℤ)) := ⟨not_isSquare_of_neg (by norm_num)⟩
   have : NumberField.IsTotallyComplex (QuadraticAlgebra ℚ ((-1 : ℤ) : ℚ) 0) :=
@@ -38,7 +45,7 @@ theorem natCard_units_neg_one_zero : Nat.card (QuadraticAlgebra ℤ (-1) 0)ˣ = 
   norm_num [TauCeti.NumberField.Units.card_units_of_isTotallyComplex
     (finrank_eq_two _ _) minpoly_integralSqrt_omega hsf]
 
-/-- The Eisenstein integers have exactly `6` units. -/
+/-- The Eisenstein integers have exactly $`6` units. -/
 theorem natCard_units_neg_one_one : Nat.card (QuadraticAlgebra ℤ (-1) 1)ˣ = 6 := by
   have : Fact (¬ IsSquare (-3 : ℤ)) := ⟨not_isSquare_of_neg (by norm_num)⟩
   have : NumberField.IsTotallyComplex (QuadraticAlgebra ℚ ((-3 : ℤ) : ℚ) 0) :=
@@ -51,7 +58,7 @@ theorem natCard_units_neg_one_one : Nat.card (QuadraticAlgebra ℤ (-1) 1)ˣ = 6
   norm_num [TauCeti.NumberField.Units.card_units_of_isTotallyComplex
     (finrank_eq_two _ _) minpoly_integralSqrt_omega hsf]
 
-/-- The unit `ω` generates the unit group of the Gaussian integers. -/
+/-- The unit $`\omega` generates the unit group of the Gaussian integers. -/
 theorem zpowers_omegaUnit_neg_one_zero_eq_top : Subgroup.zpowers (omegaUnit (0 : ℤ)) = ⊤ := by
   have : Finite (QuadraticAlgebra ℤ (-1) 0)ˣ :=
     Nat.finite_of_card_ne_zero (natCard_units_neg_one_zero.trans_ne (by decide))
@@ -64,7 +71,7 @@ theorem zpowers_omegaUnit_neg_one_zero_eq_top : Subgroup.zpowers (omegaUnit (0 :
 theorem isCyclic_units_neg_one_zero : IsCyclic (QuadraticAlgebra ℤ (-1) 0)ˣ :=
   isCyclic_iff_exists_zpowers_eq_top.mpr ⟨_, zpowers_omegaUnit_neg_one_zero_eq_top⟩
 
-/-- The unit `ω` generates the unit group of the Eisenstein integers. -/
+/-- The unit $`\omega` generates the unit group of the Eisenstein integers. -/
 theorem zpowers_omegaUnit_neg_one_one_eq_top : Subgroup.zpowers (omegaUnit (1 : ℤ)) = ⊤ := by
   have : Finite (QuadraticAlgebra ℤ (-1) 1)ˣ :=
     Nat.finite_of_card_ne_zero (natCard_units_neg_one_one.trans_ne (by decide))

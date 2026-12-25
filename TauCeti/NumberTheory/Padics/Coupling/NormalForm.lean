@@ -17,55 +17,67 @@ import TauCeti.Data.Nat.Pow
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Subst
 import TauCeti.RingTheory.PowerSeries.Exp.Subst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Couplings and normal form of `p`-adic multivariate power series
+# Couplings and normal form of $`p`-adic multivariate power series
 
-For an integer `p > 1`, finite index types `Φ` and `c`, and a partner rule `pr : ℕ → Φ → Φ`, the
-`e`-th coupling is `Γ_e = ∑ x : Φ × c, X x ^ p ^ e * X (pr e x.1, x.2)`, homogeneous of degree
-`p ^ e + 1`. Given `S : Set ℕ` and coefficients `l : ℕ → ℕ → R` in a topological commutative ring,
-the formal sum `Ξ = ∑_{e ∈ S} ∑_j l e j • Γ_e ^ p ^ j` converges coefficientwise.
+For an integer $`p > 1`, finite index types $`\Phi` and $`c`, and a partner rule
+$`pr : \mathbb{N} \to \Phi \to \Phi`, the $`e`-th coupling is
+`Γ_e = ∑ x : Φ × c, X x ^ p ^ e * X (pr e x.1, x.2)`, homogeneous of degree $`p^e + 1`. Given
+`S : Set ℕ` and coefficients $`l : \mathbb{N} \to \mathbb{N} \to R` in a topological commutative
+ring, the formal sum $`\Xi = \sum_{e \in S} \sum_j l e j \cdot \Gamma_e^{p^j}` converges
+coefficientwise.
 
-For a prime `p` and a normed field `K` extending `ℚ_[p]`, a series `F : MvPowerSeries (Φ × c) K`
-has **normal form** `HasNormalForm p S pr ϖ l F` if
-`F(ϖ z) = W * exp ((ϖ ^ (p + 1) / p) • Ξ)` for an integral series `W` (`∀ d, ‖coeff d W‖ ≤ 1`).
+For a prime $`p` and a normed field $`K` extending $`\mathbb{Q}_p`, a series
+`F : MvPowerSeries (Φ × c) K` has *normal form* `HasNormalForm p S pr ϖ l F` if
+$`F(\varpi(z)) = W \cdot \exp((\varpi^{p + 1} / p) \cdot \Xi)` for an integral series $`W`
+(`∀ d, ‖coeff d W‖ ≤ 1`).
 
 ## Main definitions and results
 
-* `MvPowerSeries.coupling`, `MvPowerSeries.couplingSum`, `MvPowerSeries.HasNormalForm`.
-* `MvPowerSeries.map_couplingSum`: coefficient maps act on the weights of the coupling sum.
-* `TauCeti.couplingExponent`: the coupling sum in one coordinate, a power series in `X`.
-  For `1 < p` it is the coefficientwise sum `∑_{e ∈ S} ∑_j l e j • X ^ ((p ^ e + 1) * p ^ j)`
-  (`TauCeti.hasSum_couplingExponent`); for `1 < p` over a Hausdorff coefficient ring its
-  coefficients
-  are finite sums of weights (`TauCeti.coeff_couplingExponent`). The one-variable API is
-  adapted from Tau Ceti PR #48930 by sqrt-of-2.
-* `MvPowerSeries.HasNormalForm.exists_subst_eq_mul_exp`, `MvPowerSeries.HasNormalForm.rescale`,
-  `MvPowerSeries.HasNormalForm.exists_of_norm_eq`: substitution, rescaling, and dependence on `‖ϖ‖`.
-* `MvPowerSeries.HasNormalForm.norm_coeff_subst_le_one`: if `F` has normal form with integral `l`,
-  `0 ≤ r ≤ 1`, `‖ϖ ^ (p + 1) / p‖ * r ≤ p ^ (-(p - 1)⁻¹)`, and `Z` is an integral substitution
-  without constant term whose couplings `Γ_e(Z)` have norm at most `r` up to degree `B` for `e ∈ S`
-  with `e ≤ p.log B`, then `F(ϖ Z)` is integral in degrees at most `B`.
-* `MvPowerSeries.HasNormalForm.of_norm_coeff_sub_le`: the exponent modulo `π`. If
-  `F(ϖ z) = W * exp ((ϖ ^ (p + 1) / p) • Ξ')` with `W` integral, `Ξ'` without constant term and the
-  coefficients of `Ξ' - Ξ` of norm at most `r`, where `‖ϖ ^ (p + 1) / p‖ * r ≤ p ^ (-(p - 1)⁻¹)`,
-  then `F` has the normal form with exponent `Ξ`.
+* {forward}`MvPowerSeries.coupling`, {forward}`MvPowerSeries.couplingSum`,
+  {forward}`MvPowerSeries.HasNormalForm`.
+* {forward}`MvPowerSeries.map_couplingSum`: coefficient maps act on the weights of the coupling sum.
+* {forward}`TauCeti.couplingExponent`: the coupling sum in one coordinate, a power series in $`X`.
+  For $`1 < p` it is the coefficientwise sum
+  $`\sum_{e \in S} \sum_j l e j \cdot X^{(p^e + 1) \cdot p^j}`
+  ({forward}`TauCeti.hasSum_couplingExponent`); for $`1 < p` over a Hausdorff coefficient ring its
+  coefficients are finite sums of weights ({forward}`TauCeti.coeff_couplingExponent`). The
+  one-variable API is adapted from Tau Ceti PR #48930 by sqrt-of-2.
+* {forward}`MvPowerSeries.HasNormalForm.exists_subst_eq_mul_exp`,
+  {forward}`MvPowerSeries.HasNormalForm.rescale`,
+  {forward}`MvPowerSeries.HasNormalForm.exists_of_norm_eq`: substitution, rescaling, and dependence
+  on $`\|\varpi\|`.
+* {forward}`MvPowerSeries.HasNormalForm.norm_coeff_subst_le_one`: if $`F` has normal form with
+  integral $`l`, $`0 \le r \le 1`, $`\|\varpi^{p + 1} / p\| \cdot r \le p^{-(p - 1)^{-1}}`, and $`Z`
+  is an integral substitution without constant term whose couplings $`\Gamma_e(Z)` have norm at most
+  $`r` up to degree $`B` for $`e \in S` with `e ≤ p.log B`, then $`F(\varpi Z)` is integral in
+  degrees at most $`B`.
+* {forward}`MvPowerSeries.HasNormalForm.of_norm_coeff_sub_le`: the exponent modulo $`\pi`. If
+  $`F(\varpi(z)) = W \cdot \exp((\varpi^{p + 1} / p) \cdot \Xi')` with $`W` integral, $`\Xi'`
+  without constant term and the coefficients of $`\Xi' - \Xi` of norm at most $`r`, where
+  $`\|\varpi^{p + 1} / p\| \cdot r \le p^{-(p - 1)^{-1}}`, then $`F` has the normal form with
+  exponent $`\Xi`.
 
-* `MvPowerSeries.HasNormalForm.mul_prod_subst_pow_of_norm_coeff_sub_le`: assemble powers of
+* {forward}`MvPowerSeries.HasNormalForm.mul_prod_subst_pow_of_norm_coeff_sub_le`: assemble powers of
   a rescaled one-variable factorization with an integral prefactor and an integral rescaled
   multiplier, substituting integral linear series. If the weighted exponent meets the bound of
-  `HasNormalForm.of_norm_coeff_sub_le`, the product has normal form. This uses the exponential
-  substitution and product formulas and `MvPowerSeries.norm_coeff_mul_prod_pow_le_one`.
+  {forward (full := MvPowerSeries.HasNormalForm.of_norm_coeff_sub_le)}`HasNormalForm.of_norm_coeff_sub_le`,
+  the product has normal form. This uses the exponential substitution and product formulas and
+  {name}`MvPowerSeries.norm_coeff_mul_prod_pow_le_one`.
 
 ## References
 
 * L. Alpöge, `New.coupling`, `New.couplingSum`, and `New.HasNormalForm` in
   `src/New/Derivatives/Divisibility/NormalForm.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
 * L. Alpöge, `New.HasNormalForm.of_dvd_sub` in the same file, adapted as
-  `MvPowerSeries.HasNormalForm.of_norm_coeff_sub_le`; there divisibility by `π` in the valuation
-  ring of `ℂ_[p]`, here a bound `r` on the norms of the coefficients,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>.
+  {forward}`MvPowerSeries.HasNormalForm.of_norm_coeff_sub_le`; there divisibility by $`\pi` in the
+  valuation ring of $`\mathbb{C}_p`, here a bound $`r` on the norms of the coefficients,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`.
 -/
 
 public section
@@ -82,17 +94,18 @@ variable {R : Type*} [CommRing R] {Φ c : Type*} [Fintype Φ] [Fintype c]
 noncomputable def coupling (p : ℕ) (pr : ℕ → Φ → Φ) (e : ℕ) : MvPowerSeries (Φ × c) R :=
   ∑ x : Φ × c, X x ^ p ^ e * X (pr e x.1, x.2)
 
-/-- Definitional unfolding of `MvPowerSeries.coupling`. -/
+/-- Definitional unfolding of {name}`MvPowerSeries.coupling`. -/
 theorem coupling_def (p : ℕ) (pr : ℕ → Φ → Φ) (e : ℕ) :
     (coupling p pr e : MvPowerSeries (Φ × c) R) =
       ∑ x : Φ × c, X x ^ p ^ e * X (pr e x.1, x.2) := by rfl
 
-/-- The formal sum `Ξ = ∑_{e ∈ S} ∑_j l e j • Γ_e ^ p ^ j` in the coefficientwise topology. -/
+/-- The formal sum $`\Xi = \sum_{e \in S} \sum_j l e j \cdot \Gamma_e^{p^j}` in the coefficientwise
+topology. -/
 noncomputable def couplingSum [TopologicalSpace R] (p : ℕ) (S : Set ℕ) (pr : ℕ → Φ → Φ)
     (l : ℕ → ℕ → R) : MvPowerSeries (Φ × c) R :=
   ∑' x : S × ℕ, l x.1 x.2 • coupling p pr x.1 ^ p ^ x.2
 
-/-- Definitional unfolding of `MvPowerSeries.couplingSum`. -/
+/-- Definitional unfolding of {name}`MvPowerSeries.couplingSum`. -/
 theorem couplingSum_def [TopologicalSpace R] (p : ℕ) (S : Set ℕ) (pr : ℕ → Φ → Φ)
     (l : ℕ → ℕ → R) :
     (couplingSum p S pr l : MvPowerSeries (Φ × c) R) =
@@ -105,27 +118,27 @@ theorem map_coupling {S : Type*} [CommRing S] (f : R →+* S)
     map (σ := Φ × c) f (coupling p pr e) = coupling p pr e := by
   simp [coupling_def]
 
-/-- Substituting `Z` into `coupling p pr e`. -/
+/-- Substituting {lean}`Z` into `coupling p pr e`. -/
 theorem subst_coupling {p : ℕ} {pr : ℕ → Φ → Φ} {τ : Type*} {Z : Φ × c → MvPowerSeries τ R}
     (hZ : HasSubst Z) (e : ℕ) :
     (coupling p pr e : MvPowerSeries (Φ × c) R).subst Z =
       ∑ x : Φ × c, Z x ^ p ^ e * Z (pr e x.1, x.2) := by
   simp only [coupling_def, ← coe_substAlgHom hZ, map_sum, map_mul, map_pow, substAlgHom_X]
 
-/-- The coupling `Γ_e` is homogeneous of degree `p ^ e + 1`. -/
+/-- The coupling $`\Gamma_e` is homogeneous of degree $`p^e + 1`. -/
 theorem rescale_coupling {p : ℕ} {pr : ℕ → Φ → Φ} (α : R) (e : ℕ) :
     rescale (fun _ : Φ × c ↦ α) (coupling p pr e : MvPowerSeries (Φ × c) R) =
       α ^ (p ^ e + 1) • coupling p pr e := by
   rw [rescale_eq_subst, subst_coupling (HasSubst.smul_X _), coupling_def, Finset.smul_sum]
   simp only [Pi.smul_apply', smul_pow, smul_mul_smul_comm, pow_succ]
 
-/-- The constant coefficient of `coupling p pr e` is `0`. -/
+/-- The constant coefficient of `coupling p pr e` is $`0`. -/
 @[simp]
 theorem constantCoeff_coupling {p : ℕ} {pr : ℕ → Φ → Φ} (e : ℕ) :
     constantCoeff (coupling p pr e : MvPowerSeries (Φ × c) R) = 0 := by
   simp [coupling_def]
 
-/-- The coupling `Γ_e` has order at least `p ^ e + 1`. -/
+/-- The coupling $`\Gamma_e` has order at least $`p^e + 1`. -/
 theorem le_order_coupling {p : ℕ} {pr : ℕ → Φ → Φ} (e : ℕ) :
     ((p ^ e + 1 : ℕ) : ℕ∞) ≤ (coupling p pr e : MvPowerSeries (Φ × c) R).order := by
   refine le_order fun d hd ↦ ?_
@@ -141,8 +154,8 @@ theorem le_order_coupling {p : ℕ} {pr : ℕ → Φ → Φ} (e : ℕ) :
     simpa [Nat.cast_add] using add_le_add hpow h2
   exact hsum.trans le_order_mul
 
-/-- Substituting series without constant term into `Γ_e ^ p ^ j` has order at least
-`(p ^ e + 1) * p ^ j`. -/
+/-- Substituting series without constant term into $`\Gamma_e^{p^j}` has order at least
+$`(p^e + 1) \cdot p^j`. -/
 theorem le_order_subst_coupling_pow {p : ℕ} {pr : ℕ → Φ → Φ} {τ : Type*}
     {Z : Φ × c → MvPowerSeries τ R} (hZ : ∀ x, constantCoeff (Z x) = 0) (e j : ℕ) :
     (((p ^ e + 1) * p ^ j : ℕ) : ℕ∞) ≤
@@ -155,7 +168,7 @@ theorem le_order_subst_coupling_pow {p : ℕ} {pr : ℕ → Φ → Φ} {τ : Typ
             (order_le_order_subst (hasSubst_of_constantCoeff_zero hZ) hZ _)) _
     _ ≤ _ := le_order_pow (p ^ j)
 
-/-- `Γ_e ^ p ^ j` has order at least `(p ^ e + 1) * p ^ j`. -/
+/-- $`\Gamma_e^{p^j}` has order at least $`(p^e + 1) \cdot p^j`. -/
 theorem le_order_coupling_pow {p : ℕ} {pr : ℕ → Φ → Φ} (e j : ℕ) :
     (((p ^ e + 1) * p ^ j : ℕ) : ℕ∞) ≤
       ((coupling p pr e : MvPowerSeries (Φ × c) R) ^ p ^ j).order := by
@@ -175,8 +188,8 @@ private lemma coeff_smul_coupling_pow_eq_zero {p : ℕ} (hp : 1 < p) {S : Set �
   rw [coeff_smul, coeff_of_lt_order ((Nat.cast_lt.2 hlt).trans_le (le_order_coupling_pow e j)),
     mul_zero]
 
-/-- For every multi-index `d`, only finitely many terms of `couplingSum` have nonzero `d`-th
-coefficient, so the sum converges coefficientwise in any topology on `R`. -/
+/-- For every multi-index $`d`, only finitely many terms of {name}`couplingSum` have nonzero $`d`-th
+coefficient, so the sum converges coefficientwise in any topology on {lean}`R`. -/
 theorem hasSum_couplingSum [TopologicalSpace R] {p : ℕ} (hp : 1 < p) {S : Set ℕ}
     {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R} :
     HasSum (fun x : S × ℕ ↦ l x.1 x.2 • (coupling p pr x.1 : MvPowerSeries (Φ × c) R) ^ p ^ x.2)
@@ -202,7 +215,7 @@ theorem constantCoeff_couplingSum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp
     exact (hasSum_iff_hasSum_coeff.1 hs.hasSum 0).unique h0
   · rw [tsum_eq_zero_of_not_summable hs, map_zero]
 
-/-- The `d`-th coefficient of `couplingSum p S pr l` equals the finite sum of the `d`-th
+/-- The {lean}`d`-th coefficient of `couplingSum p S pr l` equals the finite sum of the {lean}`d`-th
 coefficients of the terms with `e, j ≤ d.degree`. -/
 theorem coeff_couplingSum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp : 1 < p) {S : Set ℕ}
     {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R} (d : Φ × c →₀ ℕ) :
@@ -214,8 +227,8 @@ theorem coeff_couplingSum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp : 1 < p
   exact (hasSum_iff_hasSum_coeff.1 (hasSum_couplingSum hp (S := S) (pr := pr) (l := l)) d).unique
     (hasSum_sum_of_ne_finset_zero fun _ hx ↦ coeff_smul_coupling_pow_eq_zero hp le_rfl hx)
 
-/-- The `d`-th coefficient of `(couplingSum p S pr l).subst Z` equals the finite sum of the
-`d`-th coefficients of the terms with `e, j ≤ d.degree`. -/
+/-- The {lean}`d`-th coefficient of {lean}`(couplingSum p S pr l).subst Z` equals the finite sum of
+the {lean}`d`-th coefficients of the terms with `e, j ≤ d.degree`. -/
 theorem coeff_subst_couplingSum_eq_sum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp : 1 < p)
     {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R} {τ : Type*}
     {Z : Φ × c → MvPowerSeries τ R} (hZ : ∀ x, constantCoeff (Z x) = 0) (d : τ →₀ ℕ) :
@@ -242,7 +255,8 @@ theorem coeff_subst_couplingSum_eq_sum [TopologicalSpace R] [T2Space R] {p : ℕ
   rw [← coe_substAlgHom hsub, map_sub, map_sum, map_sub, map_sum, sub_eq_zero] at hzero
   simpa only [coe_substAlgHom, subst_smul hsub, subst_pow hsub] using hzero
 
-/-- Multiplying all coefficients `l e j` by a constant `a` scales `couplingSum p S pr l` by `a`. -/
+/-- Multiplying all coefficients `l e j` by a constant {lean}`a` scales `couplingSum p S pr l` by
+{lean}`a`. -/
 theorem couplingSum_const_mul [TopologicalSpace R] [T2Space R] {p : ℕ}
     (hp : 1 < p) {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R} (a : R) :
     (couplingSum p S pr fun e j ↦ a * l e j : MvPowerSeries (Φ × c) R) =
@@ -251,7 +265,8 @@ theorem couplingSum_const_mul [TopologicalSpace R] [T2Space R] {p : ℕ}
   ext d
   simp only [coeff_couplingSum hp, coeff_smul, Finset.mul_sum, mul_assoc]
 
-/-- Rescaling `couplingSum p S pr l` by `α` multiplies `l e j` by `α ^ ((p ^ e + 1) * p ^ j)`. -/
+/-- Rescaling `couplingSum p S pr l` by {lean}`α` multiplies `l e j` by
+$`\alpha^{(p^e + 1) \cdot p^j}`. -/
 theorem rescale_couplingSum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp : 1 < p)
     {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R} (α : R) :
     rescale (fun _ : Φ × c ↦ α) (couplingSum p S pr l : MvPowerSeries (Φ × c) R) =
@@ -269,7 +284,7 @@ theorem rescale_couplingSum [TopologicalSpace R] [T2Space R] {p : ℕ} (hp : 1 <
   rw [rescale_eq_subst, coeff_subst_couplingSum_eq_sum hp (fun x ↦ by simp), coeff_couplingSum hp]
   simp only [Z, hterm]
 
-/-- Mapping the coefficients of the coupling sum by `f` maps each weight `l e j`. The map need
+/-- Mapping the coefficients of the coupling sum by {lean}`f` maps each weight `l e j`. The map need
 not be continuous. -/
 @[simp]
 theorem map_couplingSum [TopologicalSpace R] [T2Space R] {A : Type*} [CommRing A]
@@ -290,9 +305,10 @@ section CouplingBound
 variable {R : Type*} [NormedCommRing R] {Φ c : Type*} [Fintype Φ] [Fintype c]
   {p : ℕ} {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → R}
 
-/-- If `0 ≤ r ≤ 1`, `‖l e j‖ ≤ 1`, `Z` has zero constant term, and
-`‖coeff d ((coupling p pr e).subst Z)‖ ≤ r` for all `e ∈ S` with `e ≤ p.log B` and `d.degree ≤ B`,
-then `‖coeff d ((couplingSum p S pr l).subst Z)‖ ≤ r` for all `d.degree ≤ B`. -/
+/-- If $`0 \le r \le 1`, $`\|l e j\| \le 1`, {lean}`Z` has zero constant term, and
+`‖coeff d ((coupling p pr e).subst Z)‖ ≤ r` for all $`e \in S` with `e ≤ p.log B` and
+{lean}`d.degree ≤ B`, then {lean}`‖coeff d ((couplingSum p S pr l).subst Z)‖ ≤ r` for all
+{lean}`d.degree ≤ B`. -/
 theorem norm_coeff_subst_couplingSum_le [IsUltrametricDist R] (hp : 1 < p) {τ : Type*} {r : ℝ}
     (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hl : ∀ e j, ‖l e j‖ ≤ 1) {Z : Φ × c → MvPowerSeries τ R}
     (hZ : ∀ x, constantCoeff (Z x) = 0) {B : ℕ}
@@ -330,7 +346,8 @@ section NormalForm
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [Algebra ℚ K] [NormedAlgebra ℚ_[p] K]
   {Φ c : Type*} [Fintype Φ] [Fintype c]
 
-/-- `F` has the normal form `F(ϖ z) = W * exp ((ϖ ^ (p + 1) / p) • Ξ)` with `W` integral. -/
+/-- {lean}`F` has the normal form $`F(\varpi(z)) = W \cdot \exp((\varpi^{p + 1} / p) \cdot \Xi)`
+with $`W` integral. -/
 def HasNormalForm (p : ℕ) (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : K) (l : ℕ → ℕ → K)
     (F : MvPowerSeries (Φ × c) K) : Prop :=
   ∃ W : MvPowerSeries (Φ × c) K, (∀ d, ‖coeff d W‖ ≤ 1) ∧
@@ -338,7 +355,7 @@ def HasNormalForm (p : ℕ) (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : K) (l :
       W * (PowerSeries.exp K).subst ((ϖ ^ (p + 1) / p) • couplingSum p S pr l)
 
 omit [Fact p.Prime] [NormedAlgebra ℚ_[p] K] in
-/-- Definitional unfolding of `MvPowerSeries.HasNormalForm`. -/
+/-- Definitional unfolding of {name}`MvPowerSeries.HasNormalForm`. -/
 theorem hasNormalForm_iff {S : Set ℕ} {pr : ℕ → Φ → Φ} {ϖ : K} {l : ℕ → ℕ → K}
     {F : MvPowerSeries (Φ × c) K} :
     HasNormalForm p S pr ϖ l F ↔
@@ -350,8 +367,8 @@ theorem hasNormalForm_iff {S : Set ℕ} {pr : ℕ → Φ → Φ} {ϖ : K} {l : �
 variable {S : Set ℕ} {pr : ℕ → Φ → Φ} {ϖ : K} {l : ℕ → ℕ → K} {F : MvPowerSeries (Φ × c) K}
 
 omit [Fact p.Prime] [NormedAlgebra ℚ_[p] K] in
-/-- Substituting integral `Z` without constant term into `F(ϖ z)` preserves the normal form
-factorization. -/
+/-- Substituting integral {lean}`Z` without constant term into $`F(\varpi z)` preserves the normal
+form factorization. -/
 theorem HasNormalForm.exists_subst_eq_mul_exp [IsUltrametricDist K] (hp : 1 < p)
     (hF : HasNormalForm p S pr ϖ l F) {τ : Type*} {Z : Φ × c → MvPowerSeries τ K}
     (hZ_int : ∀ x d, ‖coeff d (Z x)‖ ≤ 1) (hZ : ∀ x, constantCoeff (Z x) = 0) :
@@ -386,7 +403,8 @@ theorem HasNormalForm.exists_subst_eq_mul_exp [IsUltrametricDist K] (hp : 1 < p)
     simpa only [PowerSeries.subst, Function.const_apply, subst_smul hsub] using hcomp
 
 omit [Fact p.Prime] [NormedAlgebra ℚ_[p] K] in
-/-- Rescaling `F` by an integral scalar `α` (`‖α‖ ≤ 1`) preserves the normal form. -/
+/-- Rescaling {lean}`F` by an integral scalar {lean}`α` ($`\|\alpha\| \le 1`) preserves the normal
+form. -/
 theorem HasNormalForm.rescale [IsUltrametricDist K] (hp : 1 < p)
     (hF : HasNormalForm p S pr ϖ l F) {α : K} (hα : ‖α‖ ≤ 1) :
     HasNormalForm p S pr ϖ (fun e j : ℕ ↦ α ^ ((p ^ e + 1) * p ^ j) * l e j)
@@ -403,7 +421,7 @@ theorem HasNormalForm.rescale [IsUltrametricDist K] (hp : 1 < p)
   split_ifs <;> simp [hα]
 
 omit [Fact p.Prime] [NormedAlgebra ℚ_[p] K] in
-/-- Existence of a normal form depends only on `‖ϖ‖`. -/
+/-- Existence of a normal form depends only on $`\|\varpi\|`. -/
 theorem HasNormalForm.exists_of_norm_eq [IsUltrametricDist K] (hp : 1 < p)
     (hF : HasNormalForm p S pr ϖ l F) {ϖ' : K} (h_norm : ‖ϖ'‖ = ‖ϖ‖) :
     ∃ l' : ℕ → ℕ → K, HasNormalForm p S pr ϖ' l' F := by
@@ -422,10 +440,11 @@ theorem HasNormalForm.exists_of_norm_eq [IsUltrametricDist K] (hp : 1 < p)
   refine ⟨fun e j ↦ β ^ (p + 1) * l₁ e j, W, hW_int, ?_⟩
   rw [couplingSum_const_mul hp, smul_smul, h_const, ← hW, rescale_rescale, h_scale]
 
-/-- If `F` has normal form with integral `l`, `0 ≤ r ≤ 1`,
-`‖ϖ ^ (p + 1) / p‖ * r ≤ p ^ (-(p - 1)⁻¹)`, and `Z` is an integral substitution without constant
-term whose couplings `Γ_e(Z)` have norm at most `r` up to degree `B` for `e ∈ S` with
-`e ≤ p.log B`, then `F(ϖ Z)` is integral in degrees at most `B`. -/
+/-- If {lean}`F` has normal form with integral {lean}`l`, $`0 \le r \le 1`,
+$`\|\varpi^{p + 1} / p\| \cdot r \le p^{-(p - 1)^{-1}}`, and {lean}`Z` is an integral substitution
+without constant term whose couplings $`\Gamma_e(Z)` have norm at most {lean}`r` up to degree
+{lean}`B` for $`e \in S` with `e ≤ p.log B`, then $`F(\varpi Z)` is integral in degrees at most
+{lean}`B`. -/
 theorem HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm p S pr ϖ l F)
     (hl : ∀ e j, ‖l e j‖ ≤ 1) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (hr : ‖ϖ ^ (p + 1) / p‖ * r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {τ : Type*}
@@ -453,10 +472,11 @@ theorem HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm p S pr ϖ l F)
         ((Finsupp.degree_mono hd).trans hm))
   simpa [Finsupp.prod] using h1
 
-/-- **The exponent modulo `π`.** If `F(ϖ z) = W * exp ((ϖ ^ (p + 1) / p) • Ξ')` with `W` integral,
-`Ξ'` without constant term, and the coefficients of `Ξ' - Ξ` of norm at most `r`, where
-`‖ϖ ^ (p + 1) / p‖ * r ≤ p ^ (-(p - 1)⁻¹)`, then `F` has the normal form `(S, pr, ϖ, l)`: the
-factor `exp ((ϖ ^ (p + 1) / p) • (Ξ' - Ξ))` is integral and moves into `W`. -/
+/-- *The exponent modulo $`\pi`.* If $`F(\varpi(z)) = W \cdot \exp((\varpi^{p + 1} / p) \cdot \Xi')`
+with {lean}`W` integral, {lean}`Ξ'` without constant term, and the coefficients of $`\Xi' - \Xi` of
+norm at most {lean}`r`, where $`\|\varpi^{p + 1} / p\| \cdot r \le p^{-(p - 1)^{-1}}`, then
+{lean}`F` has the normal form $`(S, pr, \varpi, l)`: the factor
+$`\exp ((\varpi^{p + 1} / p) \cdot (\Xi' - \Xi))` is integral and moves into {lean}`W`. -/
 theorem HasNormalForm.of_norm_coeff_sub_le {r : ℝ}
     (hr : ‖ϖ ^ (p + 1) / p‖ * r ≤ (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {W Ξ' : MvPowerSeries (Φ × c) K}
     (hW : ∀ d, ‖coeff d W‖ ≤ 1) (hΞ' : constantCoeff Ξ' = 0)
@@ -480,16 +500,21 @@ theorem HasNormalForm.of_norm_coeff_sub_le {r : ℝ}
 
 open scoped PowerSeries in
 /-- Pull a one-variable exponential factorization back along integral linear series `L i`.
-If the multiplicity-weighted sum of the pulled-back exponents is within `r` coefficientwise
+If the multiplicity-weighted sum of the pulled-back exponents is within {lean}`r` coefficientwise
 of the coupling series, and the scaled error meets the exponential integrality threshold,
-the product has coupling normal form. The exponent `G` has zero constant coefficient by its
-type. The rescaled one-variable factorization must have an integral prefactor `W`, and the
-additional multiplier `H` must be integral after rescaling.
+the product has coupling normal form. The exponent {lean}`G` has zero constant coefficient by its
+type. The rescaled one-variable factorization must have an integral prefactor {lean}`W`, and the
+additional multiplier {lean}`H` must be integral after rescaling.
 
 This is the product assembly of `New.CMLattice.rescale_thetaProd_eq_mul_expSubst` and
-`New.Parameters.exists_hasNormalForm` in `New/Derivatives/FormalGroup/ThetaProducts.lean`
-of grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC,
-commit `72fead1`). -/
+`New.Parameters.exists_hasNormalForm` in
+[New/Derivatives/FormalGroup/ThetaProducts.lean][ThetaProducts] of grh-lean
+({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC, commit
+[72fead1][grhlean-72fead1]).
+
+[ThetaProducts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem HasNormalForm.mul_prod_subst_pow_of_norm_coeff_sub_le {ι : Type*}
     {s : Finset ι} {m : ι → ℕ}
     {r : ℝ} {H : MvPowerSeries (Φ × c) K} {L : ι → MvPowerSeries (Φ × c) K}
@@ -549,14 +574,14 @@ open scoped _root_.PowerSeries _root_.PowerSeries.WithPiTopology
 
 variable {R : Type*} [CommRing R]
 
-/-- In a single coordinate, the coupling `Γ_e` is the monomial `X ^ (p ^ e + 1)`. -/
+/-- In a single coordinate, the coupling $`\Gamma_e` is the monomial $`X^{p^e + 1}`. -/
 private theorem coupling_unit (p e : ℕ) :
     (MvPowerSeries.coupling p (fun _ (_ : Unit) ↦ ()) e : MvPowerSeries (Unit × Unit) R) =
       MvPowerSeries.X ((), ()) ^ (p ^ e + 1) := by
   rw [MvPowerSeries.coupling_def,
     Fintype.sum_eq_single ((), ()) fun x hx ↦ absurd (Prod.ext rfl rfl) hx, pow_succ]
 
-/-- The degree-`n` coefficient of a term of the coupling sum in a single coordinate. -/
+/-- The degree-{lean}`n` coefficient of a term of the coupling sum in a single coordinate. -/
 private theorem coeff_single_smul_coupling_unit_pow (p e j n : ℕ) (a : R) :
     MvPowerSeries.coeff (Finsupp.single ((), ()) n)
         (a • (MvPowerSeries.coupling p (fun _ (_ : Unit) ↦ ()) e :
@@ -578,20 +603,20 @@ private theorem coeff_smul_X_pow (p e j n : ℕ) (a : R) :
 
 variable [TopologicalSpace R]
 
-/-- The one-variable coupling exponent `∑_{e ∈ S} ∑_j l e j • X ^ ((p ^ e + 1) * p ^ j)`: the
-coupling sum in a single coordinate, with its variable identified with `X`. For `1 < p` the
-monomial sum converges coefficientwise (`TauCeti.hasSum_couplingExponent`). -/
+/-- The one-variable coupling exponent $`\sum_{e \in S} \sum_j l e j \cdot X^{(p^e + 1) \cdot p^j}`:
+the coupling sum in a single coordinate, with its variable identified with {name}`X`. For $`1 < p`
+the monomial sum converges coefficientwise ({forward}`TauCeti.hasSum_couplingExponent`). -/
 noncomputable def couplingExponent (p : ℕ) (S : Set ℕ) (l : ℕ → ℕ → R) : R⟦X⟧ :=
   (MvPowerSeries.couplingSum p S (fun _ (_ : Unit) ↦ ()) l :
     MvPowerSeries (Unit × Unit) R).subst fun _ ↦ PowerSeries.X
 
-/-- Definitional unfolding of `TauCeti.couplingExponent`. -/
+/-- Definitional unfolding of {name}`TauCeti.couplingExponent`. -/
 theorem couplingExponent_def (p : ℕ) (S : Set ℕ) (l : ℕ → ℕ → R) :
     couplingExponent p S l = (MvPowerSeries.couplingSum p S (fun _ (_ : Unit) ↦ ()) l :
       MvPowerSeries (Unit × Unit) R).subst fun _ ↦ PowerSeries.X := by rfl
 
-/-- The coefficient of the one-variable exponent in degree `n` is that of the coupling sum at
-the monomial of degree `n`. -/
+/-- The coefficient of the one-variable exponent in degree {lean}`n` is that of the coupling sum at
+the monomial of degree {lean}`n`. -/
 theorem coeff_couplingExponent_eq_coeff_couplingSum (p : ℕ) (S : Set ℕ)
     (l : ℕ → ℕ → R) (n : ℕ) :
     PowerSeries.coeff n (couplingExponent p S l) =
@@ -606,7 +631,7 @@ theorem coeff_couplingExponent_eq_coeff_couplingSum (p : ℕ) (S : Set ℕ)
     MvPowerSeries.coeff_embDomain_rename]
 
 /-- After substitution of a series without constant coefficient, only terms indexed by
-`e, j ≤ d.degree` contribute to coefficient `d`. -/
+`e, j ≤ d.degree` contribute to coefficient {lean}`d`. -/
 theorem coeff_subst_couplingExponent [T2Space R] {p : ℕ} (hp : 1 < p) {S : Set ℕ}
     {l : ℕ → ℕ → R} {σ : Type*} {L : MvPowerSeries σ R}
     (hL : MvPowerSeries.constantCoeff L = 0) (d : σ →₀ ℕ) :
@@ -626,7 +651,7 @@ theorem coeff_subst_couplingExponent [T2Space R] {p : ℕ} (hp : 1 < p) {S : Set
   simp [MvPowerSeries.subst_coupling (MvPowerSeries.hasSubst_of_constantCoeff_zero fun _ ↦ hL)]
 
 /-- The coefficient of the one-variable exponent is the sum of the weights of all monomials
-of that degree; different pairs `(e, j)` may contribute to the same coefficient. -/
+of that degree; different pairs $`(e, j)` may contribute to the same coefficient. -/
 theorem coeff_couplingExponent [T2Space R] {p : ℕ} (hp : 1 < p) (S : Set ℕ) (l : ℕ → ℕ → R)
     (n : ℕ) :
     letI := Classical.decPred (· ∈ S)
@@ -666,7 +691,7 @@ theorem hasSum_couplingExponent {p : ℕ} (hp : 1 < p) (S : Set ℕ) (l : ℕ �
   hasSum_couplingExponent_of_summable
     (MvPowerSeries.hasSum_couplingSum hp (S := S) (pr := fun _ (_ : Unit) ↦ ()) (l := l)).summable
 
-/-- The one-variable exponent as the sum of its monomials, for every `p`: if the monomials are
+/-- The one-variable exponent as the sum of its monomials, for every {lean}`p`: if the monomials are
 not summable, both sides are zero. -/
 theorem couplingExponent_eq_tsum [T2Space R] (p : ℕ) (S : Set ℕ) (l : ℕ → ℕ → R) :
     couplingExponent p S l =

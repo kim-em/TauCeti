@@ -9,40 +9,48 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import TauCeti.NumberTheory.Padics.BilinearForm.Classification.Invariants
 public import TauCeti.NumberTheory.Padics.BilinearForm.JordanGaussSum
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic partial signed oddity invariants of dyadic Jordan splittings
 
-For a symmetric bilinear form `B` on a finite free `ℤ_[2]`-module with a Jordan splitting `N` with
-respect to `2`, the partial signed oddity modulo `8` at scale `j` is
+For a symmetric bilinear form $`B` on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting
+$`N` with respect to $`2`, the partial signed oddity modulo $`8` at scale $`j` is
 
-```text
+```
 partialSignedOddity j = ∑ i ≤ j, (t i + if Odd (j + 1 - i) ∧ ε i = -1 then 4 else 0),
 ```
 
-where `ε i` and `t i` are the constituent signs and oddities. Under `ZMod.stdAddChar`, this equals
-the normalized Gauss-sum invariant `∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8)` from
-`TauCeti.NumberTheory.Padics.BilinearForm.JordanGaussSum`. Consequently, whenever `N (j + 1)` is of
-type II, `partialSignedOddity j` is an isometry invariant and independent of the Jordan splitting.
+where $`\varepsilon i` and $`t(i)` are the constituent signs and oddities. Under
+{name}`ZMod.stdAddChar`, this equals the normalized Gauss-sum invariant
+$`\prod_{i \le j} \varepsilon i^{j + 1 - i} \cdot e((\sum_{i \le j} t i) / 8)` from
+{module}`TauCeti.NumberTheory.Padics.BilinearForm.JordanGaussSum`. Consequently, whenever
+$`N(j + 1)` is of type II, {forward}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` at
+scale $`j` is an isometry invariant and independent of the Jordan splitting.
 
 ## Main definitions and results
 
-* `LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity`: the partial signed oddity modulo `8`
-  at scale `j`.
-* `LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_def`, `partialSignedOddity_eq`,
-  `partialSignedOddity_eq_sum_add_ite`: expansion and evaluation formulas.
-* `LinearMap.BilinForm.IsJordanSplitting.stdAddChar_partialSignedOddity`,
-  `stdAddChar_partialSignedOddity_eq`: conversion to the Gauss-sum invariant.
-* `LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_eq_of_equivalent`,
-  `partialSignedOddity_eq_of_isJordanSplitting`: invariance under isometry and change of splitting
-  when `N (j + 1)` is of type II.
-* `IsJordanSplitting.partialSignedOddity_succ_sub_partialSignedOddity_of_eq_bot`:
-  step formula across a zero constituent `N (j + 1) = ⊥`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity`: the partial signed oddity
+  modulo $`8` at scale $`j`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_def`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_eq)}`partialSignedOddity_eq`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_eq_sum_add_ite)}`partialSignedOddity_eq_sum_add_ite`:
+  expansion and evaluation formulas.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.stdAddChar_partialSignedOddity`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.stdAddChar_partialSignedOddity_eq)}`stdAddChar_partialSignedOddity_eq`:
+  conversion to the Gauss-sum invariant.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_eq_of_equivalent`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_eq_of_isJordanSplitting)}`partialSignedOddity_eq_of_isJordanSplitting`:
+  invariance under isometry and change of splitting when $`N(j + 1)` is of type II.
+* {forward (full := LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity_succ_sub_partialSignedOddity_of_eq_bot)}`IsJordanSplitting.partialSignedOddity_succ_sub_partialSignedOddity_of_eq_bot`:
+  step formula across a zero constituent $`N (j + 1) = \bot`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -57,24 +65,26 @@ variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] 
 
 variable [Module.Free ℤ_[2] M] [Module.Finite ℤ_[2] M]
 
-/-- The partial signed oddity invariant modulo `8` at scale `j` of a dyadic Jordan splitting: the
-sum of the constituent oddities `t i` up to `j`, shifted by `4` for each index `i ≤ j` with
-`j + 1 - i` odd and sign `-1`. When `N (j + 1)` is of type II, this signed oddity is an isometry
-invariant (`IsJordanSplitting.partialSignedOddity_eq_of_equivalent`). -/
+/-- The partial signed oddity invariant modulo $`8` at scale {lean}`j` of a dyadic Jordan splitting:
+the sum of the constituent oddities $`t(i)` up to {lean}`j`, shifted by $`4` for each index
+$`i \le j` with $`j + 1 - i` odd and sign $`-1`. When {lean}`N (j + 1)` is of type II, this signed
+oddity is an isometry invariant ({forward}`IsJordanSplitting.partialSignedOddity_eq_of_equivalent`).
+-/
 noncomputable def IsJordanSplitting.partialSignedOddity
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) (j : ℕ) : ZMod (2 ^ 3) :=
   ∑ i ∈ Finset.Iic j,
     (h.constituentOddity hB i + if Odd (j + 1 - i) ∧ h.constituentSign i = -1 then 4 else 0)
 
-/-- Formula expanding `IsJordanSplitting.partialSignedOddity` as a sum over `Finset.Iic j`. -/
+/-- Formula expanding {name}`IsJordanSplitting.partialSignedOddity` as a sum over
+{lean}`Finset.Iic j`. -/
 theorem IsJordanSplitting.partialSignedOddity_def (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm)
     (j : ℕ) :
     h.partialSignedOddity hB j = ∑ i ∈ Finset.Iic j,
       (h.constituentOddity hB i + if Odd (j + 1 - i) ∧ h.constituentSign i = -1 then 4 else 0) :=
   (rfl)
 
-/-- Evaluation of `IsJordanSplitting.partialSignedOddity` from explicit unimodular rescalings,
-finite bases, and characteristic vectors on `i ≤ j`. -/
+/-- Evaluation of {name}`IsJordanSplitting.partialSignedOddity` from explicit unimodular rescalings,
+finite bases, and characteristic vectors on $`i \le j`. -/
 theorem IsJordanSplitting.partialSignedOddity_eq (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm)
     {j : ℕ}
     (C : ∀ i, BilinForm ℤ_[2] (N i)) (hC : ∀ i ≤ j, (2 : ℤ_[2]) ^ i • C i = B.restrict (N i))
@@ -87,8 +97,8 @@ theorem IsJordanSplitting.partialSignedOddity_eq (h : B.IsJordanSplitting 2 N) (
   have hij := Finset.mem_Iic.mp hi
   rw [h.constituentOddity_eq hB (hC i hij) (hw i hij), h.constituentSign_eq (hC i hij) (d i)]
 
-/-- Applying `stdAddChar` to `h.partialSignedOddity hB j` yields the partial Gauss-sum invariant of
-constituent signs and oddities. -/
+/-- Applying {name}`stdAddChar` to {lean}`h.partialSignedOddity hB j` yields the partial Gauss-sum
+invariant of constituent signs and oddities. -/
 theorem IsJordanSplitting.stdAddChar_partialSignedOddity (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) (j : ℕ) :
     stdAddChar (h.partialSignedOddity hB j) =
@@ -97,8 +107,8 @@ theorem IsJordanSplitting.stdAddChar_partialSignedOddity (h : B.IsJordanSplittin
   ZMod.stdAddChar_sum_add_ite_eq_prod_pow_mul_stdAddChar (n := 4)
     (fun i _ ↦ h.constituentSign_eq_one_or_neg_one i) (h.constituentOddity hB) (fun i ↦ j + 1 - i)
 
-/-- Evaluation of `stdAddChar (h.partialSignedOddity hB j)` from explicit unimodular rescalings,
-finite bases, and characteristic vectors on `i ≤ j`. -/
+/-- Evaluation of {lean}`stdAddChar (h.partialSignedOddity hB j)` from explicit unimodular
+rescalings, finite bases, and characteristic vectors on $`i \le j`. -/
 theorem IsJordanSplitting.stdAddChar_partialSignedOddity_eq (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) {j : ℕ}
     (C : ∀ i, BilinForm ℤ_[2] (N i)) (hC : ∀ i ≤ j, (2 : ℤ_[2]) ^ i • C i = B.restrict (N i))
@@ -116,8 +126,8 @@ theorem IsJordanSplitting.stdAddChar_partialSignedOddity_eq (h : B.IsJordanSplit
     refine Finset.sum_congr rfl fun i hi ↦ ?_
     exact h.constituentOddity_eq hB (hC i (Finset.mem_Iic.mp hi)) (hw i (Finset.mem_Iic.mp hi))
 
-/-- Alternative form of `IsJordanSplitting.partialSignedOddity` shifting the sum of constituent
-oddities by `4` when the product of the sign powers is `-1`. -/
+/-- Alternative form of {name}`IsJordanSplitting.partialSignedOddity` shifting the sum of
+constituent oddities by $`4` when the product of the sign powers is $`-1`. -/
 theorem IsJordanSplitting.partialSignedOddity_eq_sum_add_ite (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) (j : ℕ) :
     h.partialSignedOddity hB j = (∑ i ∈ Finset.Iic j, h.constituentOddity hB i) +
@@ -126,8 +136,8 @@ theorem IsJordanSplitting.partialSignedOddity_eq_sum_add_ite (h : B.IsJordanSpli
     (ZMod.prod_pow_mul_stdAddChar_eq_stdAddChar_add_ite (n := 4)
       (fun i _ ↦ h.constituentSign_eq_one_or_neg_one i) _ _))
 
-/-- When `N (j + 1)` is of type II, `IsJordanSplitting.partialSignedOddity` is an isometry
-invariant. -/
+/-- When {lean}`N (j + 1)` is of type II, {name}`IsJordanSplitting.partialSignedOddity` is an
+isometry invariant. -/
 theorem IsJordanSplitting.partialSignedOddity_eq_of_equivalent
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}
@@ -153,16 +163,17 @@ theorem IsJordanSplitting.partialSignedOddity_eq_of_equivalent
     (fun i ↦ Module.finBasis ℤ_[2] (N' i)) (h'.constituentCharVec hB')
     (fun i _ ↦ h'.isCharacteristic_constituentCharVec hB' i)
 
-/-- When `N (j + 1)` is of type II, `IsJordanSplitting.partialSignedOddity` is independent of the
-choice of Jordan splitting. -/
+/-- When {lean}`N (j + 1)` is of type II, {name}`IsJordanSplitting.partialSignedOddity` is
+independent of the choice of Jordan splitting. -/
 theorem IsJordanSplitting.partialSignedOddity_eq_of_isJordanSplitting
     {N' : ℕ → Submodule ℤ_[2] M} (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N')
     (hB : B.IsSymm) {j : ℕ} (hnext : ∀ v ∈ N (j + 1), 2 * 2 ^ (j + 1) ∣ B v v) :
     h.partialSignedOddity hB j = h'.partialSignedOddity hB j :=
   h.partialSignedOddity_eq_of_equivalent h' hB hB (.refl B) hnext
 
-/-- Crossing a zero constituent `N (j + 1) = ⊥` shifts `partialSignedOddity` by `4` for each prior
-constituent of sign `-1`. -/
+/-- Crossing a zero constituent {lean}`N (j + 1) = ⊥` shifts
+{name (full := LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity)}`partialSignedOddity` by
+$`4` for each prior constituent of sign $`-1`. -/
 theorem IsJordanSplitting.partialSignedOddity_succ_sub_partialSignedOddity_of_eq_bot
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {j : ℕ} (hbot : N (j + 1) = ⊥) :
     h.partialSignedOddity hB (j + 1) - h.partialSignedOddity hB j =

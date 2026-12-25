@@ -10,43 +10,48 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.Prime.Decomposition
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.Quadratic.Radicand
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic character and the explicit factorization of primes in `ℚ(√d)`
+# The quadratic character and the explicit factorization of primes in $`\mathbb{Q}(\sqrt{d})`
 
-Let `d ≠ 1` be a squarefree (hence nonsquare) integer, `K = QuadraticAlgebra ℚ d 0` the model of
-`ℚ(√d)` and `D` its discriminant, with quadratic character
-`χ_D = TauCeti.Multiquadratic.fundamentalDiscriminantChar D`.
-The decomposition law `TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_zero_iff` and its
-companions read `χ_D(p)` off the number of primes of `𝓞 K` above `p` and off ramification. This
-file reads it off the explicit prime ideals of
-`QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one` and
-`QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_eq_one`. For every rational prime `p`,
-the prime `2` included, write `√d ∈ 𝓞 K` for `NumberField.integralSqrt` and
-`η = (1 + √d)/2` for `NumberField.halfGen`.
+Let $`d \ne 1` be a squarefree (hence nonsquare) integer, {forward_lean}`K = QuadraticAlgebra ℚ d 0`
+the model of $`\mathbb{Q}(\sqrt{d})` and $`D` its discriminant, with quadratic character $`\chi_D`,
+given by {name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar` applied to $`D`. The
+decomposition law {name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_zero_iff` and
+its companions read $`\chi_D(p)` off the number of primes of $`\mathcal{O} K` above $`p` and off
+ramification. This file reads it off the explicit prime ideals of
+{name}`QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one` and
+{name}`QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_eq_one`. For every rational prime
+$`p`, the prime $`2` included, write $`\sqrt{d} \in \mathcal{O} K` for
+{name}`NumberField.integralSqrt` and $`\eta = (1 + \sqrt{d})/2` for {name}`NumberField.halfGen`.
 
-* For `d ≢ 1 (mod 4)`, so `D = 4d`:
-  `χ_D(p) = 0` iff `p 𝓞 K = (p, √d - r) ^ 2` for some `r` with `r² ≡ d (mod p)`;
-  `χ_D(p) = 1` iff `p 𝓞 K = (p, √d - r) (p, √d + r)` with distinct factors for such an `r`;
-  `χ_D(p) = -1` iff `p 𝓞 K` is prime, which holds for every quadratic field `K`.
-* For `d ≡ 1 (mod 4)`, so `D = d`, the same holds with the primes `(p, η - r)` and
-  `(p, η - (1 - r))` for the roots `r` of `X² - X - (d - 1)/4` modulo `p`.
+* For $`d \not\equiv 1 (\operatorname{mod}(4))`, so $`D = 4d`: $`\chi_D(p) = 0` iff
+  $`p \mathcal{O} K = (p, \sqrt{d} - r)^2` for some $`r` with
+  $`r^2 \equiv d(\operatorname{mod}(p))`; $`\chi_D(p) = 1` iff
+  $`p \mathcal{O} K = (p, \sqrt{d} - r) (p, \sqrt{d} + r)` with distinct factors for such an $`r`;
+  $`\chi_D(p) = -1` iff $`p \mathcal{O} K` is prime, which holds for every quadratic field $`K`.
+* For $`d \equiv 1 (\operatorname{mod}(4))`, so $`D = d`, the same holds with the primes
+  $`(p, \eta - r)` and $`(p, \eta - (1 - r))` for the roots $`r` of $`X^2 - X - (d - 1)/4` modulo
+  $`p`.
 
 ## Main results
 
-* `QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_ne_one`,
-  `QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_ne_one`:
-  ramified and split primes for `d ≢ 1 (mod 4)`.
-* `QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_eq_one`,
-  `QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_eq_one`:
-  the same for `d ≡ 1 (mod 4)`.
-* `TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`: inert primes,
-  for every quadratic field `K`: `χ_D(p) = -1` iff `p 𝓞 K` is prime.
+* {forward}`QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_ne_one`:
+  ramified and split primes for $`d \not\equiv 1 (\operatorname{mod}(4))`.
+* {forward}`QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_eq_one`,
+  {forward}`QuadraticAlgebra.fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_eq_one`:
+  the same for $`d \equiv 1 (\operatorname{mod}(4))`.
+* {forward}`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`: inert
+  primes, for every quadratic field $`K`: $`\chi_D(p) = -1` iff $`p \mathcal{O} K` is prime.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.B.
-* D. A. Marcus, *Number Fields*, Chapter 3, Theorem 25.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.B.
+* D. A. Marcus, _Number Fields_, Chapter 3, Theorem 25.
 -/
 
 public section
@@ -63,10 +68,11 @@ namespace QuadraticAlgebra
 
 section General
 
-/-! Throughout this section `K` is a quadratic field and `p` a prime. The hypotheses describe an
-explicit factorization of `p`: for each integer `r` with `root r`, `p 𝓞 K = P r * P' r` is a product
-of maximal ideals, equal exactly when `p` divides the discriminant; `p 𝓞 K` is maximal exactly when
-there is no such `r`; and such an `r` exists when `p` divides the discriminant. -/
+/-! Throughout this section $`K` is a quadratic field and $`p` a prime. The hypotheses describe an
+explicit factorization of $`p`: for each integer $`r` with $`\operatorname{root}(r)`,
+$`p(\mathcal{O}, K) = P(r) \cdot P'(r)` is a product of maximal ideals, equal exactly when $`p`
+divides the discriminant; $`p \mathcal{O} K` is maximal exactly when there is no such $`r`; and such
+an $`r` exists when $`p` divides the discriminant. -/
 
 variable {K : Type*} [Field K] [NumberField K] {p : ℕ} [Fact p.Prime] (hK : finrank ℚ K = 2)
   {root : ℤ → Prop} {P P' : ℤ → Ideal (𝓞 K)}
@@ -76,7 +82,8 @@ variable {K : Type*} [Field K] [NumberField K] {p : ℕ} [Fact p.Prime] (hK : fi
   (heq : ∀ r, root r → (P r = P' r ↔ (p : ℤ) ∣ NumberField.discr K))
   (hram : (p : ℤ) ∣ NumberField.discr K → ∃ r, root r)
 
-/-- `p 𝓞 K` is prime exactly when it is maximal: `𝓞 K` has dimension one and `p ≠ 0`. -/
+/-- $`p \mathcal{O} K` is prime exactly when it is maximal: {lean}`𝓞 K` has dimension one and
+$`p \ne 0`. -/
 private theorem isPrime_span_natCast_iff_isMaximal :
     (span {(p : 𝓞 K)}).IsPrime ↔ (span {(p : 𝓞 K)}).IsMaximal := by
   refine ⟨fun h => h.isMaximal ?_, IsMaximal.isPrime⟩
@@ -84,8 +91,9 @@ private theorem isPrime_span_natCast_iff_isMaximal :
   exact_mod_cast (Fact.out : p.Prime).ne_zero
 
 include hmax hPmax hP'max hprod heq hram in
-/-- **Inert primes from an explicit factorization.** `χ_D(p) = -1` exactly when `p 𝓞 K` is prime:
-then `p 𝓞 K` is the only prime above `p`, while over a root `r` lie the two primes `P r ≠ P' r`. -/
+/-- *Inert primes from an explicit factorization.* $`\chi_D(p) = -1` exactly when $`p \mathcal{O} K`
+is prime: then $`p \mathcal{O} K` is the only prime above {lean}`p`, while over a root $`r` lie the
+two primes $`P r \ne P' r`. -/
 private theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime_of_factorization :
     fundamentalDiscriminantChar (NumberField.discr K)
       (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = -1 ↔
@@ -135,8 +143,8 @@ private theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime_of_fact
     · exact h
 
 include hPmax hprod heq hram in
-/-- **Ramified primes from an explicit factorization.** `χ_D(p) = 0` exactly when
-`p 𝓞 K = (P r) ^ 2` for a root `r`. -/
+/-- *Ramified primes from an explicit factorization.* $`\chi_D(p) = 0` exactly when
+$`p \mathcal{O} K = (P r)^2` for a root $`r`. -/
 private theorem fundamentalDiscriminantChar_discr_eq_zero_iff_exists_sq :
     fundamentalDiscriminantChar (NumberField.discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = 0 ↔
       ∃ r, root r ∧ P r ^ 2 = span {(p : 𝓞 K)} := by
@@ -148,8 +156,8 @@ private theorem fundamentalDiscriminantChar_discr_eq_zero_iff_exists_sq :
     exact mul_right_inj' (hPmax r hr).ne_bot_of_isIntegral_int |>.mp hsq
 
 include hmax hPmax hP'max hprod heq hram in
-/-- **Split primes from an explicit factorization.** `χ_D(p) = 1` exactly when
-`p 𝓞 K = P r * P' r` with `P r ≠ P' r` for a root `r`. -/
+/-- *Split primes from an explicit factorization.* $`\chi_D(p) = 1` exactly when
+$`p(\mathcal{O}, K) = P(r) \cdot P'(r)` with $`P r \ne P' r` for a root $`r`. -/
 private theorem fundamentalDiscriminantChar_discr_eq_one_iff_exists_mul :
     fundamentalDiscriminantChar (NumberField.discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = 1 ↔
       ∃ r, root r ∧ P r ≠ P' r ∧ P r * P' r = span {(p : 𝓞 K)} := by
@@ -176,14 +184,14 @@ end General
 
 variable {d : ℤ} [Fact (¬ IsSquare d)] (hsf : Squarefree d) (p : ℕ) [Fact p.Prime]
 
-/-! ### The case `d ≢ 1 (mod 4)` -/
+/-! ### The case $`d \not\equiv 1 (\operatorname{mod}(4))` -/
 
 section ModFourNeOne
 
 variable (hd4 : d % 4 ≠ 1)
 include hsf hd4
 
-/-- A prime dividing the discriminant `4d` divides `r² - d` for `r = d`. -/
+/-- A prime dividing the discriminant $`4d` divides $`r^2 - d` for $`r = d`. -/
 private theorem dvd_sq_sub_of_dvd_discr_of_mod_four_ne_one
     (hp : (p : ℤ) ∣ NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0)) : (p : ℤ) ∣ d ^ 2 - d := by
   have hp' : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out
@@ -195,16 +203,18 @@ private theorem dvd_sq_sub_of_dvd_discr_of_mod_four_ne_one
     exact h2.trans (Int.even_mul_pred_self d).two_dvd
   · exact dvd_mul_of_dvd_left hd _
 
-/-- For `d ≢ 1 (mod 4)` and a square root `r` of `d` modulo `p`, the ideal `(p, √d + r)` is
-maximal: it is `(p, √d - (-r))`. -/
+/-- For $`d \not\equiv 1 (\operatorname{mod}(4))` and a square root {lean}`r` of {lean}`d` modulo
+{lean}`p`, the ideal $`(p, \sqrt{d} + r)` is maximal: it is $`(p, \sqrt{d} - (-r))`. -/
 private theorem isMaximal_span_natCast_integralSqrt_add {r : ℤ} (hr : (p : ℤ) ∣ r ^ 2 - d) :
     (span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
       integralSqrt (omega_sq_eq_algebraMap_int (d := d)) + r}).IsMaximal := by
   simpa [sub_eq_add_neg] using
     isMaximal_span_natCast_integralSqrt_sub hsf hd4 (p := p) (r := -r) (by simpa using hr)
 
-/-- **Ramified primes for `d ≢ 1 (mod 4)`.** The character `χ_D` of `ℚ(√d)` vanishes at a prime
-`p` exactly when `p 𝓞 ℚ(√d) = (p, √d - r) ^ 2` for some square root `r` of `d` modulo `p`. -/
+/-- *Ramified primes for $`d \not\equiv 1 (\operatorname{mod}(4))`.* The character $`\chi_D` of
+$`\mathbb{Q}(\sqrt{d})` vanishes at a prime {lean}`p` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d}) = (p, \sqrt{d} - r)^2` for some square root $`r` of {lean}`d`
+modulo {lean}`p`. -/
 theorem fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_ne_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -219,9 +229,10 @@ theorem fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_ne_one :
     (fun _ hr => span_natCast_integralSqrt_sub_eq_span_natCast_integralSqrt_add_iff hsf hd4 hr)
     (fun h => ⟨d, dvd_sq_sub_of_dvd_discr_of_mod_four_ne_one hsf p hd4 h⟩)
 
-/-- **Split primes for `d ≢ 1 (mod 4)`.** The character `χ_D` of `ℚ(√d)` takes the value `1` at a
-prime `p` exactly when `p 𝓞 ℚ(√d)` is the product `(p, √d - r) (p, √d + r)` of two distinct
-primes for some square root `r` of `d` modulo `p`. -/
+/-- *Split primes for $`d \not\equiv 1 (\operatorname{mod}(4))`.* The character $`\chi_D` of
+$`\mathbb{Q}(\sqrt{d})` takes the value $`1` at a prime {lean}`p` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is the product $`(p, \sqrt{d} - r) (p, \sqrt{d} + r)` of two
+distinct primes for some square root $`r` of {lean}`d` modulo {lean}`p`. -/
 theorem fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_ne_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -244,9 +255,9 @@ theorem fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_ne_one :
     (fun _ hr => span_natCast_integralSqrt_sub_eq_span_natCast_integralSqrt_add_iff hsf hd4 hr)
     (fun h => ⟨d, dvd_sq_sub_of_dvd_discr_of_mod_four_ne_one hsf p hd4 h⟩)
 
-/-- Inert primes for `d ≢ 1 (mod 4)`: `χ_D(p) = -1` exactly when `p 𝓞 ℚ(√d)` is prime. The
-statement holds for every quadratic field
-(`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`). -/
+/-- Inert primes for $`d \not\equiv 1 (\operatorname{mod}(4))`: $`\chi_D(p) = -1` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is prime. The statement holds for every quadratic field
+({forward}`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`). -/
 private theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_of_mod_four_ne_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -263,7 +274,7 @@ private theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_of_mod_four_ne_
 
 end ModFourNeOne
 
-/-! ### The case `d ≡ 1 (mod 4)` -/
+/-! ### The case $`d \equiv 1 (\operatorname{mod}(4))` -/
 
 section ModFourEqOne
 
@@ -271,8 +282,8 @@ variable (hd4 : d % 4 = 1)
 include hsf hd4
 
 omit [Fact p.Prime] in
-/-- A prime dividing the discriminant `d = 4k + 1` divides `r² - r - (d - 1)/4 = k d` for
-`r = 2k + 1`. -/
+/-- A prime dividing the discriminant $`d = 4k + 1` divides $`r^2 - r - (d - 1)/4 = k d` for
+$`r = 2k + 1`. -/
 private theorem dvd_sq_sub_sub_of_dvd_discr_of_mod_four_eq_one
     (hp : (p : ℤ) ∣ NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0)) :
     (p : ℤ) ∣ (2 * ((d - 1) / 4) + 1) ^ 2 - (2 * ((d - 1) / 4) + 1) - (d - 1) / 4 := by
@@ -282,9 +293,10 @@ private theorem dvd_sq_sub_sub_of_dvd_discr_of_mod_four_eq_one
   rw [hk, show (2 * k + 1) ^ 2 - (2 * k + 1) - k = k * d by rw [hd]; ring]
   exact dvd_mul_of_dvd_right hp _
 
-/-- **Ramified primes for `d ≡ 1 (mod 4)`.** The character `χ_D` of `ℚ(√d)` vanishes at a prime
-`p` exactly when `p 𝓞 ℚ(√d) = (p, η - r) ^ 2` for some root `r` of `X² - X - (d - 1)/4` modulo
-`p`, where `η = (1 + √d)/2`. -/
+/-- *Ramified primes for $`d \equiv 1 (\operatorname{mod}(4))`.* The character $`\chi_D` of
+$`\mathbb{Q}(\sqrt{d})` vanishes at a prime {lean}`p` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d}) = (p, \eta - r)^2` for some root $`r` of $`X^2 - X - (d - 1)/4`
+modulo {lean}`p`, where $`\eta = (1 + \sqrt{d})/2`. -/
 theorem fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_eq_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -299,9 +311,11 @@ theorem fundamentalDiscriminantChar_discr_eq_zero_iff_of_mod_four_eq_one :
     (fun _ hr => span_natCast_halfGen_sub_eq_span_natCast_halfGen_sub_iff hsf hd4 hr)
     (fun h => ⟨_, dvd_sq_sub_sub_of_dvd_discr_of_mod_four_eq_one hsf p hd4 h⟩)
 
-/-- **Split primes for `d ≡ 1 (mod 4)`.** The character `χ_D` of `ℚ(√d)` takes the value `1` at a
-prime `p` exactly when `p 𝓞 ℚ(√d)` is the product `(p, η - r) (p, η - (1 - r))` of two distinct
-primes for some root `r` of `X² - X - (d - 1)/4` modulo `p`, where `η = (1 + √d)/2`. -/
+/-- *Split primes for $`d \equiv 1 (\operatorname{mod}(4))`.* The character $`\chi_D` of
+$`\mathbb{Q}(\sqrt{d})` takes the value $`1` at a prime {lean}`p` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is the product $`(p, \eta - r) (p, \eta - (1 - r))` of two
+distinct primes for some root $`r` of $`X^2 - X - (d - 1)/4` modulo {lean}`p`, where
+$`\eta = (1 + \sqrt{d})/2`. -/
 theorem fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_eq_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -324,9 +338,9 @@ theorem fundamentalDiscriminantChar_discr_eq_one_iff_of_mod_four_eq_one :
     (fun _ hr => span_natCast_halfGen_sub_eq_span_natCast_halfGen_sub_iff hsf hd4 hr)
     (fun h => ⟨_, dvd_sq_sub_sub_of_dvd_discr_of_mod_four_eq_one hsf p hd4 h⟩)
 
-/-- Inert primes for `d ≡ 1 (mod 4)`: `χ_D(p) = -1` exactly when `p 𝓞 ℚ(√d)` is prime. The
-statement holds for every quadratic field
-(`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`). -/
+/-- Inert primes for $`d \equiv 1 (\operatorname{mod}(4))`: $`\chi_D(p) = -1` exactly when
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is prime. The statement holds for every quadratic field
+({forward}`TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime`). -/
 private theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_of_mod_four_eq_one :
     fundamentalDiscriminantChar (NumberField.discr (QuadraticAlgebra ℚ (d : ℚ) 0))
         (@isFundamentalDiscr_discr (QuadraticAlgebra ℚ (d : ℚ) 0) _ _
@@ -351,8 +365,9 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **`χ_D(p) = -1` exactly when `p` stays prime.** For a quadratic field `K` with discriminant `D`
-and a prime `p`, the character `χ_D` takes the value `-1` at `p` iff `p 𝓞 K` is a prime ideal. -/
+/-- *$`\chi_D(p) = -1` exactly when {lean}`p` stays prime.* For a quadratic field {lean}`K` with
+discriminant $`D` and a prime {lean}`p`, the character $`\chi_D` takes the value $`-1` at {lean}`p`
+iff $`p \mathcal{O} K` is a prime ideal. -/
 theorem fundamentalDiscriminantChar_discr_eq_neg_one_iff_isPrime (hK : finrank ℚ K = 2) (p : ℕ)
     [Fact p.Prime] :
     fundamentalDiscriminantChar (NumberField.discr K)

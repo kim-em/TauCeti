@@ -18,40 +18,51 @@ import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Topology.Algebra.Monoid
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of the coupling series modulo `p`
+# Derivatives of the coupling series modulo $`p`
 
-Let `Γ_e = ∑_{(τ, i)} z_(τ,i) ^ p ^ e * z_(pr_e τ, i)` be the couplings and
-`Ξ_λ = ∑_{e ∈ S} ∑_{j ≥ 0} λ_{e j} Γ_e ^ p ^ j` the coupling series of
-`TauCeti/NumberTheory/Padics/Coupling/NormalForm.lean`. The derivative of `Γ_e` in `z_y` is
-`p ^ e` times a polynomial plus the *partner power sum*
-`P_{e,y} = ∑_{x : (pr_e x₁, x₂) = y} z_x ^ p ^ e` (`MvPowerSeries.pderiv_coupling`). The
-derivative of `Γ_e ^ p ^ j` carries a factor `p ^ j`, so modulo `p` only the terms with `j = 0` and
-their partner power sums survive once `e ≥ 1`.
+Let $`\Gamma_e = \sum_{(\tau, i)} z_{\tau,i}^{p^e} \cdot z_{pr_e \tau, i}` be the couplings and
+$`\Xi_\lambda = \sum_{e \in S} \sum_{j \ge 0} \lambda_{e j} \Gamma_e^{p^j}` the coupling series of
+{module}`TauCeti.NumberTheory.Padics.Coupling.NormalForm`. The derivative of $`\Gamma_e` in $`z_y`
+is $`p^e` times a polynomial plus the _partner power sum_
+$`P_{e,y} = \sum_{x : (pr_e x_1, x_2) = y} z_x^{p^e}` ({forward}`MvPowerSeries.pderiv_coupling`).
+The derivative of $`\Gamma_e^{p^j}` carries a factor $`p^j`, so modulo $`p` only the terms with
+$`j = 0` and their partner power sums survive once $`e \ge 1`.
 
-Over an ultrametric normed commutative ring `K` with `‖1‖ = 1`, with `‖λ_{e j}‖ ≤ 1` and `0 ∉ S`:
+Over an ultrametric normed commutative ring $`K` with $`\|1\| = 1`, with $`\|\lambda_{e j}\| \le 1`
+and $`0 \notin S`:
 
-* `MvPowerSeries.norm_coeff_pderiv_couplingSum_sub_le`: the coefficients of
-  `∂Ξ_λ/∂z_y - ∑_{e ∈ S} λ_{e 0} P_{e,y}` have norm at most `‖p‖`;
-* `MvPowerSeries.exists_eq_single_of_norm_lt_norm_coeff_pderiv`: a coefficient of `∂Ξ_λ/∂z_y` of
-  norm above `‖p‖` is at a monomial `z_x ^ p ^ e` with `e ∈ S` and `y = (pr_e x₁, x₂)`;
-* `MvPowerSeries.norm_coeff_pderiv_couplingSum_sub_le_of_mem`: for `e ∈ S`, the coefficient of
-  `z_x ^ p ^ e` in `∂Ξ_λ/∂z_(pr_e x₁, x₂)` is `λ_{e 0}` up to norm `‖p‖`.
+* {forward}`MvPowerSeries.norm_coeff_pderiv_couplingSum_sub_le`: the coefficients of
+  $`\partial \Xi_\lambda / \partial z_y - \sum_{e \in S} \lambda_{e 0} P_{e,y}` have norm at most
+  $`\|p\|`;
+* {forward}`MvPowerSeries.exists_eq_single_of_norm_lt_norm_coeff_pderiv`: a coefficient of
+  $`\partial \Xi_\lambda / \partial z_y` of norm above $`\|p\|` is at a monomial $`z_x^{p^e}` with
+  $`e \in S` and $`y = (pr_e x_1, x_2)`;
+* {forward}`MvPowerSeries.norm_coeff_pderiv_couplingSum_sub_le_of_mem`: for $`e \in S`, the
+  coefficient of $`z_x^{p^e}` in $`\partial \Xi_\lambda / \partial z_{(pr_e x_1, x_2)}` is
+  $`\lambda_{e 0}` up to norm $`\|p\|`.
 
-When `‖p‖ < 1`, as for `K` a normed `ℚ_[p]`-algebra, these are the statements modulo `p` and modulo
-the maximal ideal of the valuation ring.
+When $`\|p\| < 1`, as for $`K` a normed $`\mathbb{Q}_p`-algebra, these are the statements modulo
+$`p` and modulo the maximal ideal of the valuation ring.
 
 ## Provenance
 
-Adapted from `New.partnerPowerSum`, `New.dvd_pderiv_couplingSum_sub`,
-`New.residue_coeff_pderiv_couplingSum` and `New.exists_eq_single_of_residue_coeff_pderiv_ne_zero`
-in `src/New/Derivatives/Divisibility/NormalForm.lean` of the Lean proof of the Riemann hypothesis
-by Levent Alpöge with Claude, as published under Apache 2.0 at
-https://github.com/leanprover-community/riemann-hypothesis (commit `3ad0b4b58709`). There the
-coefficients are in the valuation ring of `ℂ_[p]` and the statements are divisibility by `p` and
-congruences in the residue field; here they are norm bounds over any ultrametric normed commutative
-ring with `‖1‖ = 1`.
+Adapted from the source's definition of the partner power sum, its divisibility lemma for the
+derivative of the coupling sum, its lemma on the residues of the coefficients of that derivative and
+its lemma locating the coefficients of that derivative with nonzero residue in
+[src/New/Derivatives/Divisibility/NormalForm.lean][NormalForm] of the Lean proof of the Riemann
+hypothesis by Levent Alpöge with Claude, as published under Apache 2.0 at
+https://github.com/leanprover-community/riemann-hypothesis (commit
+[3ad0b4b58709][riemannhypothesis-3ad0b4b]). There the coefficients are in the valuation ring of
+$`\mathbb{C}_p` and the statements are divisibility by $`p` and congruences in the residue field;
+here they are norm bounds over any ultrametric normed commutative ring with $`\|1\| = 1`.
+
+[NormalForm]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Divisibility/NormalForm.lean
+[riemannhypothesis-3ad0b4b]: https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5
 -/
 
 public section
@@ -66,20 +77,20 @@ section CommRing
 variable (R : Type*) [CommRing R] {Φ c : Type*} [Fintype Φ] [Fintype c] [DecidableEq Φ]
   [DecidableEq c]
 
-/-- The partner power sum `P_{e,y} = ∑_{x : (pr_e x₁, x₂) = y} z_x ^ p ^ e`: the part of the
-derivative of the coupling `Γ_e` in `z_y` that does not carry the factor `p ^ e`. -/
+/-- The partner power sum $`P_{e,y} = \sum_{x : (pr_e x_1, x_2) = y} z_x^{p^e}`: the part of the
+derivative of the coupling $`\Gamma_e` in $`z_y` that does not carry the factor $`p^e`. -/
 noncomputable def partnerPowerSum (p : ℕ) (pr : ℕ → Φ → Φ) (e : ℕ) (y : Φ × c) :
     MvPowerSeries (Φ × c) R :=
   ∑ x with (pr e x.1, x.2) = y, X x ^ p ^ e
 
 variable {R} {p : ℕ} {pr : ℕ → Φ → Φ}
 
-/-- Definitional unfolding of `MvPowerSeries.partnerPowerSum`. -/
+/-- Definitional unfolding of {name}`MvPowerSeries.partnerPowerSum`. -/
 theorem partnerPowerSum_def (e : ℕ) (y : Φ × c) :
     partnerPowerSum R p pr e y = ∑ x with (pr e x.1, x.2) = y, X x ^ p ^ e := by rfl
 
-/-- The derivative of the coupling `Γ_e` in `z_y` is `p ^ e` times a polynomial plus the partner
-power sum `P_{e,y}`. -/
+/-- The derivative of the coupling $`\Gamma_e` in $`z_y` is $`p^e` times a polynomial plus the
+partner power sum $`P_{e,y}`. -/
 theorem pderiv_coupling (e : ℕ) (y : Φ × c) :
     pderiv y (coupling p pr e : MvPowerSeries (Φ × c) R) = p ^ e • (∑ x : Φ × c,
       X x ^ (p ^ e - 1) * pderiv y (X x) * X (pr e x.1, x.2)) + partnerPowerSum R p pr e y := by
@@ -89,7 +100,7 @@ theorem pderiv_coupling (e : ℕ) (y : Φ × c) :
   rw [Derivation.leibniz, Derivation.leibniz_pow, pderiv_X, Pi.single_apply]
   split_ifs <;> simp [smul_eq_mul, nsmul_eq_mul, mul_comm, mul_left_comm, add_comm]
 
-/-- The partner power sum `P_{e,y}` has order at least `p ^ e`. -/
+/-- The partner power sum $`P_{e,y}` has order at least $`p^e`. -/
 theorem le_order_partnerPowerSum (e : ℕ) (y : Φ × c) :
     ((p ^ e : ℕ) : ℕ∞) ≤ (partnerPowerSum R p pr e y).order := by
   refine le_order fun d hd ↦ ?_
@@ -97,8 +108,8 @@ theorem le_order_partnerPowerSum (e : ℕ) (y : Φ × c) :
   exact Finset.sum_eq_zero fun x _ ↦ coeff_of_lt_order
     (hd.trans_le (le_order_pow_of_constantCoeff_eq_zero _ (constantCoeff_X x)))
 
-/-- The coefficient of the partner power sum `P_{e,y}` at `d`: the number of `x` with
-`(pr_e x₁, x₂) = y` and `d = single x (p ^ e)`. -/
+/-- The coefficient of the partner power sum $`P_{e,y}` at {lean}`d`: the number of $`x` with
+$`(pr_e x_1, x_2) = y` and $`d = \operatorname{single}(x, p^e)`. -/
 @[simp]
 theorem coeff_partnerPowerSum (e : ℕ) (y : Φ × c) (d : Φ × c →₀ ℕ) :
     coeff d (partnerPowerSum R p pr e y) =
@@ -107,8 +118,9 @@ theorem coeff_partnerPowerSum (e : ℕ) (y : Φ × c) (d : Φ × c →₀ ℕ) :
 
 variable [TopologicalSpace R] {S : Set ℕ}
 
-/-- For `1 < p`, the series `∑_{e ∈ S} λ_e P_{e,y}` converges: its coefficient at `d` only sees the
-terms with `e ≤ d.degree`, as `P_{e,y}` has order at least `p ^ e > e`. -/
+/-- For $`1 < p`, the series $`\sum_{e \in S} \lambda_e P_{e,y}` converges: its coefficient at $`d`
+only sees the terms with $`e \le \operatorname{degree}(d)`, as $`P_{e,y}` has order at least
+$`p^e > e`. -/
 theorem summable_smul_partnerPowerSum (hp : 1 < p) (l : ℕ → R) (y : Φ × c) :
     Summable fun e : S ↦ l e • partnerPowerSum R p pr e y := by
   classical
@@ -128,7 +140,7 @@ section Normed
 variable {K : Type*} [NormedCommRing K] [NormOneClass K] [IsUltrametricDist K] {Φ c : Type*}
   [Fintype Φ] [Fintype c] {p : ℕ} {pr : ℕ → Φ → Φ} {S : Set ℕ} {l : ℕ → ℕ → K}
 
-/-- The coefficients of the coupling `Γ_e` have norm at most `1`. -/
+/-- The coefficients of the coupling $`\Gamma_e` have norm at most $`1`. -/
 theorem norm_coeff_coupling_le_one (e : ℕ) (d : Φ × c →₀ ℕ) :
     ‖coeff d (coupling p pr e : MvPowerSeries (Φ × c) K)‖ ≤ 1 := by
   rw [coupling_def p pr e, map_sum]
@@ -138,7 +150,8 @@ theorem norm_coeff_coupling_le_one (e : ℕ) (d : Φ × c →₀ ℕ) :
 
 variable [DecidableEq Φ] [DecidableEq c]
 
-/-- For `e ≠ 0`, the coefficients of `∂Γ_e/∂z_y - P_{e,y}` have norm at most `‖p‖`. -/
+/-- For $`e \ne 0`, the coefficients of $`\partial\Gamma_e/\partial z_y - P_{e,y}` have norm at most
+$`\|p\|`. -/
 theorem norm_coeff_pderiv_coupling_sub_le {e : ℕ} (he : e ≠ 0) (y : Φ × c) (d : Φ × c →₀ ℕ) :
     ‖coeff d (pderiv y (coupling p pr e : MvPowerSeries (Φ × c) K) - partnerPowerSum K p pr e y)‖ ≤
       ‖(p : K)‖ := by
@@ -156,8 +169,9 @@ theorem norm_coeff_pderiv_coupling_sub_le {e : ℕ} (he : e ≠ 0) (y : Φ × c)
   rw [pow_one]
   exact TauCeti.norm_mul_le_of_norm_le_one_right (hQ d) _
 
-/-- For `e ≠ 0` and `‖λ_j‖ ≤ 1`, the coefficients of the derivative in `z_y` of the term
-`λ_j Γ_e ^ p ^ j`, minus `λ_0 P_{e,y}` when `j = 0`, have norm at most `‖p‖`. -/
+/-- For $`e \ne 0` and $`\|\lambda_j\| \le 1`, the coefficients of the derivative in $`z_y` of the
+term $`\lambda_j \Gamma_e^{p^j}`, minus $`\lambda_0 P_{e,y}` when $`j = 0`, have norm at most
+$`\|p\|`. -/
 theorem norm_coeff_pderiv_smul_coupling_pow_sub_le {e : ℕ} (he : e ≠ 0) {a : ℕ → K}
     (ha : ∀ j, ‖a j‖ ≤ 1) (j : ℕ) (y : Φ × c) (d : Φ × c →₀ ℕ) :
     ‖coeff d (pderiv y (a j • (coupling p pr e : MvPowerSeries (Φ × c) K) ^ p ^ j) -
@@ -179,8 +193,10 @@ theorem norm_coeff_pderiv_smul_coupling_pow_sub_le {e : ℕ} (he : e ≠ 0) {a :
       exact TauCeti.norm_mul_le_of_norm_le_one_right hq _
     exact (TauCeti.norm_mul_le_of_norm_le_one_left (ha j) _).trans (h_pow _ h_rest)
 
-/-- **The derivative of the coupling series modulo `p`.** If `0 ∉ S`, `1 < p` and `‖λ_{e j}‖ ≤ 1`,
-the coefficients of `∂Ξ_λ/∂z_y - ∑_{e ∈ S} λ_{e 0} P_{e,y}` have norm at most `‖p‖`. -/
+/-- *The derivative of the coupling series modulo {lean}`p`.* If $`0 \notin S`, $`1 < p` and
+$`\|\lambda_{e j}\| \le 1`, the coefficients of
+$`\partial \Xi_\lambda / \partial z_y - \sum_{e \in S} \lambda_{e 0} P_{e,y}` have norm at most
+$`\|p\|`. -/
 theorem norm_coeff_pderiv_couplingSum_sub_le (hp : 1 < p) (hS : 0 ∉ S)
     (hl : ∀ e j, ‖l e j‖ ≤ 1) (y : Φ × c) (d : Φ × c →₀ ℕ) :
     ‖coeff d (pderiv y (couplingSum p S pr l) -
@@ -201,7 +217,7 @@ theorem norm_coeff_pderiv_couplingSum_sub_le (hp : 1 < p) (hS : 0 ∉ S)
     (pr := pr) (fun h ↦ hS (h ▸ he)) (hl e) j y d
 
 omit [NormOneClass K] [IsUltrametricDist K] in
-/-- The coefficient of `∑_{e ∈ S} λ_{e 0} P_{e,y}` at `d`. -/
+/-- The coefficient of $`\sum_{e \in S} \lambda_{e 0} P_{e,y}` at {lean}`d`. -/
 theorem coeff_tsum_smul_partnerPowerSum (hp : 1 < p) (y : Φ × c) (d : Φ × c →₀ ℕ) :
     coeff d (∑' e : S, l e 0 • partnerPowerSum K p pr e y) =
       ∑' e : S, l e 0 * coeff d (partnerPowerSum K p pr e y) := by
@@ -209,9 +225,9 @@ theorem coeff_tsum_smul_partnerPowerSum (hp : 1 < p) (y : Φ × c) (d : Φ × c 
     (summable_smul_partnerPowerSum hp (fun e ↦ l e 0) y).hasSum d).tsum_eq).symm
 
 omit [DecidableEq Φ] [DecidableEq c] in
-/-- **The monomials of the derivative modulo `p`.** If `0 ∉ S`, `1 < p` and `‖λ_{e j}‖ ≤ 1`, a
-coefficient of `∂Ξ_λ/∂z_y` of norm above `‖p‖` is at a monomial `z_x ^ p ^ e` with `e ∈ S` and
-`y = (pr_e x₁, x₂)`. -/
+/-- *The monomials of the derivative modulo {lean}`p`.* If $`0 \notin S`, $`1 < p` and
+$`\|\lambda_{e j}\| \le 1`, a coefficient of $`\partial \Xi_\lambda / \partial z_y` of norm above
+$`\|p\|` is at a monomial $`z_x^{p^e}` with $`e \in S` and $`y = (pr_e x_1, x_2)`. -/
 theorem exists_eq_single_of_norm_lt_norm_coeff_pderiv (hp : 1 < p) (hS : 0 ∉ S)
     (hl : ∀ e j, ‖l e j‖ ≤ 1) {y : Φ × c} {d : Φ × c →₀ ℕ}
     (hd : ‖(p : K)‖ < ‖coeff d (pderiv y (couplingSum p S pr l))‖) :
@@ -229,9 +245,9 @@ theorem exists_eq_single_of_norm_lt_norm_coeff_pderiv (hp : 1 < p) (hS : 0 ∉ S
   exact this.not_gt hd
 
 omit [DecidableEq Φ] [DecidableEq c] in
-/-- **The leading coefficients of the derivative modulo `p`.** If `0 ∉ S`, `1 < p`,
-`‖λ_{e j}‖ ≤ 1` and `e ∈ S`, the coefficient of `z_x ^ p ^ e` in `∂Ξ_λ/∂z_(pr_e x₁, x₂)` is
-`λ_{e 0}` up to norm `‖p‖`. -/
+/-- *The leading coefficients of the derivative modulo {lean}`p`.* If $`0 \notin S`, $`1 < p`,
+$`\|\lambda_{e j}\| \le 1` and $`e \in S`, the coefficient of $`z_x^{p^e}` in
+$`\partial \Xi_\lambda / \partial z_{(pr_e x_1, x_2)}` is $`\lambda_{e 0}` up to norm $`\|p\|`. -/
 theorem norm_coeff_pderiv_couplingSum_sub_le_of_mem (hp : 1 < p) (hS : 0 ∉ S)
     (hl : ∀ e j, ‖l e j‖ ≤ 1) {e : ℕ} (he : e ∈ S) (x : Φ × c) :
     ‖coeff (single x (p ^ e)) (pderiv (pr e x.1, x.2) (couplingSum p S pr l)) - l e 0‖ ≤

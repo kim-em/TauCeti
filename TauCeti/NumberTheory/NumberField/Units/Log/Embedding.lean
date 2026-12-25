@@ -13,63 +13,70 @@ public import TauCeti.NumberTheory.Height.NumberField
 public import TauCeti.RepresentationTheory.RestrictScalars
 public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 public import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic embedding of the units
 
-Let `L` be a number field. Mathlib's logarithmic embedding sends a unit `x` of `𝓞 L` to the vector
-`(mult w * log w(x))_w` indexed by the infinite places `w ≠ w₀` of `L`, for a distinguished
-infinite place `w₀`; its image is the unit lattice, a full `ℤ`-lattice in this space
-`logSpace L`. The omitted coordinate is recovered from the product formula: the full vector,
-indexed by all infinite places, has coordinate sum zero. So `logSpace L` is a coordinate chart
-on the sum-zero hyperplane of `ℝ^{InfinitePlace L}` (`TauCeti.NumberField.Units.logSpaceExtend`).
+Let $`L` be a number field. Mathlib's logarithmic embedding sends a unit $`x` of $`\mathcal{O} L` to
+the vector $`(\operatorname{mult}(w) \cdot \log w(x))_w` indexed by the infinite places $`w \ne w_0`
+of $`L`, for a distinguished infinite place $`w_0`; its image is the unit lattice, a full
+$`\mathbb{Z}`-lattice in this space $`\operatorname{logSpace}(L)`. The omitted coordinate is
+recovered from the product formula: the full vector, indexed by all infinite places, has coordinate
+sum zero. So $`\operatorname{logSpace}(L)` is a coordinate chart on the sum-zero hyperplane of
+$`\mathbb{R}^{\operatorname{InfinitePlace}(L)}`
+({forward}`TauCeti.NumberField.Units.logSpaceExtend`).
 
-The relative logarithmic height of a unit is half the `ℓ¹` norm of this full vector. Therefore
-it is the sum of the absolute values of the kept coordinates together with the absolute value of
-their sum, divided by two. This gives two-sided `ℓ¹` comparisons, a sharp supremum-norm bound,
-and the corresponding absolute-height estimate. It also records exactly when the omitted
-coordinate contributes to the positive-part and absolute-value formulas.
+The relative logarithmic height of a unit is half the $`\mathcal{l}^1` norm of this full vector.
+Therefore it is the sum of the absolute values of the kept coordinates together with the absolute
+value of their sum, divided by two. This gives two-sided $`\mathcal{l}^1` comparisons, a sharp
+supremum-norm bound, and the corresponding absolute-height estimate. It also records exactly when
+the omitted coordinate contributes to the positive-part and absolute-value formulas.
 
-An automorphism `σ` of `L` over a subfield `K` permutes the infinite places of `L`, and so acts
-on that hyperplane by permuting coordinates. Read in the chart this is a real representation
-`TauCeti.NumberField.Units.logSpaceRep K L` of `Aut(L/K)` on `logSpace L`. The logarithmic
-embedding is equivariant for the Galois action on the units
-(`TauCeti.NumberField.Units.logEmbedding_smul`), so the unit lattice is a Galois-stable lattice
-in this representation (`TauCeti.NumberField.Units.unitLatticeSubrep`). This is the form in
-which the unit group enters the computation of Herbrand quotients of units in class field theory.
+An automorphism $`\sigma` of $`L` over a subfield $`K` permutes the infinite places of $`L`, and so
+acts on that hyperplane by permuting coordinates. Read in the chart this is a real representation
+{forward}`TauCeti.NumberField.Units.logSpaceRep` of $`\operatorname{Aut}(L/K)` on
+$`\operatorname{logSpace}(L)`. The logarithmic embedding is equivariant for the Galois action on the
+units ({forward}`TauCeti.NumberField.Units.logEmbedding_smul`), so the unit lattice is a
+Galois-stable lattice in this representation
+({forward}`TauCeti.NumberField.Units.unitLatticeSubrep`). This is the form in which the unit group
+enters the computation of Herbrand quotients of units in class field theory.
 
 ## Main definitions
 
-* `TauCeti.NumberField.Units.logSpaceExtend`: the extension of a vector of `logSpace L` to the
-  infinite place `w₀` by minus the sum of its coordinates.
-* `TauCeti.NumberField.Units.logSpaceRep`: the permutation representation of `Aut(L/K)` on
-  `logSpace L`.
-* `TauCeti.NumberField.Units.unitLatticeSubrep`: the unit lattice as an integral
+* {forward}`TauCeti.NumberField.Units.logSpaceExtend`: the extension of a vector of
+  $`\operatorname{logSpace}(L)` to the infinite place $`w_0` by minus the sum of its coordinates.
+* {forward}`TauCeti.NumberField.Units.logSpaceRep`: the permutation representation of
+  $`\operatorname{Aut}(L/K)` on $`\operatorname{logSpace}(L)`.
+* {forward}`TauCeti.NumberField.Units.unitLatticeSubrep`: the unit lattice as an integral
   subrepresentation.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.logSpaceExtend_logSpaceRep`: the extension intertwines
-  `logSpaceRep` with the permutation of the infinite places.
-* `TauCeti.NumberField.Units.mem_unitLattice_iff`: the unit lattice is the set of logarithmic
-  embeddings of units.
-* `TauCeti.NumberField.Units.logEmbedding_smul`: the logarithmic embedding is
-  `Aut(L/K)`-equivariant.
-* `TauCeti.NumberField.Units.two_mul_logHeight₁_eq_sum_mult_mul_abs_log`: twice the height of a
-  unit is the sum of its weighted absolute logarithms over all infinite places.
-* `TauCeti.NumberField.Units.two_mul_logHeight₁_eq_sum_abs_logEmbedding`: the exact relation
-  between logarithmic height and the omitted-coordinate embedding.
-* `TauCeti.NumberField.Units.norm_logEmbedding_le_logHeight₁` and
-  `TauCeti.NumberField.Units.logHeight₁_le_rank_mul_norm_logEmbedding`: the supremum-norm
+* {forward}`TauCeti.NumberField.Units.logSpaceExtend_logSpaceRep`: the extension intertwines
+  {forward (full := TauCeti.NumberField.Units.logSpaceRep)}`logSpaceRep` with the permutation of the
+  infinite places.
+* {forward}`TauCeti.NumberField.Units.mem_unitLattice_iff`: the unit lattice is the set of
+  logarithmic embeddings of units.
+* {forward}`TauCeti.NumberField.Units.logEmbedding_smul`: the logarithmic embedding is
+  $`\operatorname{Aut}(L/K)`-equivariant.
+* {forward}`TauCeti.NumberField.Units.two_mul_logHeight₁_eq_sum_mult_mul_abs_log`: twice the height
+  of a unit is the sum of its weighted absolute logarithms over all infinite places.
+* {forward}`TauCeti.NumberField.Units.two_mul_logHeight₁_eq_sum_abs_logEmbedding`: the exact
+  relation between logarithmic height and the omitted-coordinate embedding.
+* {forward}`TauCeti.NumberField.Units.norm_logEmbedding_le_logHeight₁` and
+  {forward}`TauCeti.NumberField.Units.logHeight₁_le_rank_mul_norm_logEmbedding`: the supremum-norm
   comparisons.
-* `TauCeti.NumberField.Units.sum_abs_logEmbedding_le_sum_mult_mul_abs_log`: the `ℓ¹` norm of
-  the logarithmic embedding of a unit is at most the sum of its weighted absolute logarithms
-  over all infinite places.
+* {forward}`TauCeti.NumberField.Units.sum_abs_logEmbedding_le_sum_mult_mul_abs_log`: the
+  $`\mathcal{l}^1` norm of the logarithmic embedding of a unit is at most the sum of its weighted
+  absolute logarithms over all infinite places.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3 (the Herbrand quotient of the unit group).
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3 (the Herbrand quotient of the unit group).
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, formula (12).
 -/
 
@@ -89,11 +96,11 @@ variable (L : Type*) [Field L] [NumberField L]
 -- the infinite places have no computable equality, so the case split and the sum over
 -- `{w // w ≠ w₀}` are classical, as in Mathlib's `NumberField.Units.dirichletUnitTheorem`
 open Classical in
-/-- The extension of a vector of `logSpace L`, indexed by the infinite places other than `w₀`,
-to all infinite places, with coordinate at `w₀` minus the sum of the others. It identifies
-`logSpace L` with the vectors of `ℝ^{InfinitePlace L}` of coordinate sum zero
-(`TauCeti.NumberField.Units.sum_logSpaceExtend`,
-`TauCeti.NumberField.Units.logSpaceExtend_eq_self`). -/
+/-- The extension of a vector of {lean}`logSpace L`, indexed by the infinite places other than
+{name}`w₀`, to all infinite places, with coordinate at {name}`w₀` minus the sum of the others. It
+identifies {lean}`logSpace L` with the vectors of $`\mathbb{R}^{\operatorname{InfinitePlace}(L)}` of
+coordinate sum zero ({forward}`TauCeti.NumberField.Units.sum_logSpaceExtend`,
+{forward}`TauCeti.NumberField.Units.logSpaceExtend_eq_self`). -/
 def logSpaceExtend : logSpace L →ₗ[ℝ] InfinitePlace L → ℝ where
   toFun y w := if h : w = w₀ then -∑ i, y i else y ⟨w, h⟩
   map_add' y z := by
@@ -115,20 +122,20 @@ theorem logSpaceExtend_apply_val (y : logSpace L) (w : {w : InfinitePlace L // w
     logSpaceExtend L y w.val = y w := by
   simp [logSpaceExtend, w.property]
 
-/-- The coordinates of `logSpaceExtend L y` sum to zero. -/
+/-- The coordinates of {lean}`logSpaceExtend L y` sum to zero. -/
 @[simp]
 theorem sum_logSpaceExtend (y : logSpace L) : ∑ w, logSpaceExtend L y w = 0 := by
   classical
   rw [Fintype.sum_eq_add_sum_subtype_ne _ w₀, logSpaceExtend_apply_w₀, neg_add_eq_zero]
   exact Fintype.sum_congr _ _ fun w ↦ (logSpaceExtend_apply_val y w).symm
 
-/-- The coordinates of `logSpaceExtend L y`, permuted by any permutation of the infinite places,
-sum to zero. -/
+/-- The coordinates of {lean}`logSpaceExtend L y`, permuted by any permutation of the infinite
+places, sum to zero. -/
 theorem sum_logSpaceExtend_perm (y : logSpace L) (e : Equiv.Perm (InfinitePlace L)) :
     ∑ w, logSpaceExtend L y (e w) = 0 := by
   rw [Equiv.sum_comp e (logSpaceExtend L y), sum_logSpaceExtend]
 
-/-- A vector of coordinate sum zero is the extension of its coordinates away from `w₀`. -/
+/-- A vector of coordinate sum zero is the extension of its coordinates away from {name}`w₀`. -/
 theorem logSpaceExtend_eq_self {f : InfinitePlace L → ℝ} (hf : ∑ w, f w = 0) :
     logSpaceExtend L (fun w ↦ f w.val) = f := by
   classical
@@ -139,8 +146,8 @@ theorem logSpaceExtend_eq_self {f : InfinitePlace L → ℝ} (hf : ∑ w, f w = 
       ← Fintype.sum_eq_add_sum_subtype_ne f w₀, hf]
   · exact logSpaceExtend_apply_val (fun w ↦ f w.val) ⟨w, hw⟩
 
-/-- The extension of the logarithmic embedding of a unit `x` is the full vector
-`(mult w * log w(x))_w` over all infinite places, by the product formula. -/
+/-- The extension of the logarithmic embedding of a unit {lean}`x` is the full vector
+$`(\operatorname{mult}(w) \cdot \log w(x))_w` over all infinite places, by the product formula. -/
 @[simp]
 theorem logSpaceExtend_logEmbedding (x : (𝓞 L)ˣ) :
     logSpaceExtend L (logEmbedding L (Additive.ofMul x)) = fun w ↦ w.mult * Real.log (w x) :=
@@ -166,15 +173,15 @@ theorem logEmbedding_mem_unitLattice (x : Additive (𝓞 L)ˣ) : logEmbedding L 
 
 end UnitLattice
 
-/-! ### The `ℓ¹` norm -/
+/-! ### The $`\mathcal{l}^1` norm -/
 
 section Norm
 
 variable {L : Type*} [Field L] [NumberField L]
 
 open Classical in
-/-- The `ℓ¹` norm of the logarithmic embedding of a unit, which omits the distinguished infinite
-place, is at most the sum of the weighted absolute logarithms over all infinite places. -/
+/-- The $`\mathcal{l}^1` norm of the logarithmic embedding of a unit, which omits the distinguished
+infinite place, is at most the sum of the weighted absolute logarithms over all infinite places. -/
 theorem sum_abs_logEmbedding_le_sum_mult_mul_abs_log (u : (𝓞 L)ˣ) :
     ∑ w, |logEmbedding L (Additive.ofMul u) w| ≤
       ∑ w : InfinitePlace L, w.mult * |Real.log (w u)| := by
@@ -206,7 +213,7 @@ theorem two_mul_logHeight₁_eq_sum_mult_mul_abs_log (u : (𝓞 L)ˣ) :
   simp only [Finset.sum_empty, zero_add]
 
 open Classical in
-/-- Twice the relative logarithmic height of a unit is the `ℓ¹` norm of its logarithmic
+/-- Twice the relative logarithmic height of a unit is the $`\mathcal{l}^1` norm of its logarithmic
 embedding, together with the absolute value of the omitted coordinate. -/
 theorem two_mul_logHeight₁_eq_sum_abs_logEmbedding (u : (𝓞 L)ˣ) :
     2 * Height.logHeight₁ (u : L) =
@@ -230,7 +237,7 @@ theorem two_mul_logHeight₁_eq_sum_abs_logEmbedding (u : (𝓞 L)ˣ) :
         |∑ w, logEmbedding L (Additive.ofMul u) w| := add_comm _ _
 
 open Classical in
-/-- The `ℓ¹` norm of the logarithmic embedding of a unit is at most twice its relative
+/-- The $`\mathcal{l}^1` norm of the logarithmic embedding of a unit is at most twice its relative
 logarithmic height. -/
 theorem sum_abs_logEmbedding_le_two_mul_logHeight₁ (u : (𝓞 L)ˣ) :
     ∑ w, |logEmbedding L (Additive.ofMul u) w| ≤ 2 * Height.logHeight₁ (u : L) := by
@@ -238,8 +245,8 @@ theorem sum_abs_logEmbedding_le_two_mul_logHeight₁ (u : (𝓞 L)ˣ) :
   exact le_add_of_nonneg_right (abs_nonneg _)
 
 open Classical in
-/-- The relative logarithmic height of a unit is at most the `ℓ¹` norm of its logarithmic
-embedding. -/
+/-- The relative logarithmic height of a unit is at most the $`\mathcal{l}^1` norm of its
+logarithmic embedding. -/
 theorem logHeight₁_le_sum_abs_logEmbedding (u : (𝓞 L)ˣ) :
     Height.logHeight₁ (u : L) ≤ ∑ w, |logEmbedding L (Additive.ofMul u) w| := by
   have h := two_mul_logHeight₁_eq_sum_abs_logEmbedding u
@@ -247,8 +254,8 @@ theorem logHeight₁_le_sum_abs_logEmbedding (u : (𝓞 L)ˣ) :
   linarith
 
 open Classical in
-/-- The supremum norm of the logarithmic embedding of a unit is at most its relative
-logarithmic height. This improves by a factor of two on the bound obtained from its `ℓ¹` norm. -/
+/-- The supremum norm of the logarithmic embedding of a unit is at most its relative logarithmic
+height. This improves by a factor of two on the bound obtained from its $`\mathcal{l}^1` norm. -/
 theorem norm_logEmbedding_le_logHeight₁ (u : (𝓞 L)ˣ) :
     ‖logEmbedding L (Additive.ofMul u)‖ ≤ Height.logHeight₁ (u : L) := by
   rw [pi_norm_le_iff_of_nonneg (by positivity)]
@@ -274,8 +281,8 @@ theorem logHeight₁_le_rank_mul_norm_logEmbedding (u : (𝓞 L)ˣ) :
   nlinarith
 
 open Classical in
-/-- The absolute logarithmic height of a unit is at most the `ℓ¹` norm of its logarithmic
-embedding divided by the degree of the number field. -/
+/-- The absolute logarithmic height of a unit is at most the $`\mathcal{l}^1` norm of its
+logarithmic embedding divided by the degree of the number field. -/
 theorem absLogHeight₁_le_sum_abs_logEmbedding_div_finrank (u : (𝓞 L)ˣ) :
     NumberField.absLogHeight₁ (u : L) ≤
       (∑ w, |logEmbedding L (Additive.ofMul u) w|) / Module.finrank ℚ L := by
@@ -326,7 +333,7 @@ theorem logHeight₁_eq_sum_posPart_logEmbedding_iff (u : (𝓞 L)ˣ) :
     nlinarith
 
 open Classical in
-/-- Twice the relative logarithmic height of a unit equals the `ℓ¹` norm of the kept
+/-- Twice the relative logarithmic height of a unit equals the $`\mathcal{l}^1` norm of the kept
 logarithmic coordinates exactly when its absolute value at the omitted place is one. -/
 theorem two_mul_logHeight₁_eq_sum_abs_logEmbedding_iff (u : (𝓞 L)ˣ) :
     2 * Height.logHeight₁ (u : L) =
@@ -357,9 +364,10 @@ end Height
 
 variable (K L : Type*) [Field K] [Field L] [NumberField L] [Algebra K L]
 
-/-- The real representation of `Aut(L/K)` on `logSpace L`: an automorphism `σ` permutes the
-coordinates of the sum-zero hyperplane of `ℝ^{InfinitePlace L}` by `w ↦ σ • w`, read in the chart
-`logSpaceExtend L` (`TauCeti.NumberField.Units.logSpaceExtend_logSpaceRep`). -/
+/-- The real representation of $`\operatorname{Aut}(L/K)` on {lean}`logSpace L`: an automorphism
+$`\sigma` permutes the coordinates of the sum-zero hyperplane of
+$`\mathbb{R}^{\operatorname{InfinitePlace}(L)}` by $`w \mapsto \sigma \cdot w`, read in the chart
+{lean}`logSpaceExtend L` ({forward}`TauCeti.NumberField.Units.logSpaceExtend_logSpaceRep`). -/
 def logSpaceRep : Representation ℝ (L ≃ₐ[K] L) (logSpace L) where
   toFun σ := LinearMap.funLeft ℝ ℝ (fun w : {w : InfinitePlace L // w ≠ w₀} ↦ σ⁻¹ • w.val) ∘ₗ
     logSpaceExtend L
@@ -381,8 +389,8 @@ theorem logSpaceRep_apply (σ : L ≃ₐ[K] L) (y : logSpace L)
     logSpaceRep K L σ y w = logSpaceExtend L y (σ⁻¹ • w.val) :=
   (rfl)
 
-/-- **`logSpaceRep` is the permutation of the infinite places**, read through the identification
-`logSpaceExtend L` of `logSpace L` with the sum-zero hyperplane. -/
+/-- *{name}`logSpaceRep` is the permutation of the infinite places*, read through the identification
+{lean}`logSpaceExtend L` of {lean}`logSpace L` with the sum-zero hyperplane. -/
 @[simp]
 theorem logSpaceExtend_logSpaceRep (σ : L ≃ₐ[K] L) (y : logSpace L) :
     logSpaceExtend L (logSpaceRep K L σ y) =
@@ -394,8 +402,8 @@ theorem logSpaceExtend_logSpaceRep (σ : L ≃ₐ[K] L) (y : logSpace L) :
   exact logSpaceExtend_eq_self (f := fun w ↦ logSpaceExtend L y (σ⁻¹ • w))
     (sum_logSpaceExtend_perm y (MulAction.toPerm σ⁻¹))
 
-/-- **The logarithmic embedding is Galois-equivariant**: the logarithmic embedding of `σ • x` is
-`logSpaceRep K L σ` applied to that of `x`. -/
+/-- *The logarithmic embedding is Galois-equivariant*: the logarithmic embedding of
+$`\sigma \cdot x` is {lean}`logSpaceRep K L σ` applied to that of {lean}`x`. -/
 @[simp]
 theorem logEmbedding_smul (σ : L ≃ₐ[K] L) (x : Additive (𝓞 L)ˣ) :
     logEmbedding L (σ • x) = logSpaceRep K L σ (logEmbedding L x) := by
@@ -413,8 +421,9 @@ theorem logEmbedding_smul (σ : L ≃ₐ[K] L) (x : Additive (𝓞 L)ˣ) :
   simp [hmult, AlgEquiv.aut_inv]
 
 variable (K L) in
-/-- The unit lattice `logEmbedding L ((𝓞 L)ˣ)` as an integral subrepresentation of `logSpaceRep`:
-it is stable under `Aut(L/K)` by `TauCeti.NumberField.Units.logEmbedding_smul`. -/
+/-- The unit lattice $`\operatorname{logEmbedding}(L, (\mathcal{O} L)^\times)` as an integral
+subrepresentation of {name}`logSpaceRep`: it is stable under $`\operatorname{Aut}(L/K)` by
+{name}`TauCeti.NumberField.Units.logEmbedding_smul`. -/
 def unitLatticeSubrep : Subrepresentation ((logSpaceRep K L).restrictScalars ℤ) where
   toSubmodule := unitLattice L
   apply_mem_toSubmodule σ y := by

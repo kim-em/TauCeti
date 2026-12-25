@@ -16,45 +16,49 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.Unramified
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.NormalClosure
 import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the classes unramified outside a finite set
 
-Let `F` be a number field, `G_F = Gal(F^alg / F)` its absolute Galois group, `V` a finite discrete
-`G_F`-module and `S` a finite set of finite places of `F`. A class of `H¹(G_F, V)` is unramified at
-a prime `Q` of the integral closure of `𝓞 F` in `F^alg` when its restriction to the inertia group
-`I_Q` vanishes (the unramified condition of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Unramified.lean`). This file proves that
-only finitely many classes are unramified at every prime above every place outside `S`
-(`TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`).
+Let $`F` be a number field, $`G_F = \operatorname{Gal}(F^{\mathrm{alg}} / F)` its absolute Galois
+group, $`V` a finite discrete $`G_F`-module and $`S` a finite set of finite places of $`F`. A class
+of $`H^1(G_F, V)` is unramified at a prime $`Q` of the integral closure of $`\mathcal{O} F` in
+$`F^{\mathrm{alg}}` when its restriction to the inertia group $`I_Q` vanishes (the unramified
+condition of {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Unramified`). This
+file proves that only finitely many classes are unramified at every prime above every place outside
+$`S` ({forward}`TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`).
 
 ## Main results
 
-* `TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`: the classes of
-  `H¹(G_F, V)` unramified at every prime above a place outside a finite set form a finite set.
+* {forward}`TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`: the
+  classes of $`H^1(G_F, V)` unramified at every prime above a place outside a finite set form a
+  finite set.
 
 ## Implementation notes
 
-The proof does not use class field theory. The action on `V` factors through a finite Galois
-extension `E / F`; let `T` be `S` together with the places ramified in `E`. The inertia groups above
-the places outside `T` act trivially on `V`, so on them a class unramified there is represented by
-any of its cocycles `z`, which vanishes there. Hence `z` vanishes on the closed normal subgroup
-that these inertia groups generate
-(`groupCohomology.IsCocycle₁.topologicalClosure_normalClosure_le_zeroLocus`), which contains the
-kernel of `G_F → G_{F,T}` (`TauCeti.RestrictedRamification.fixingSubgroup_maxUnramifiedOutside_le`).
-Applied to the closed normal subgroup of elements acting trivially on `V`, the same lemma shows that
-the kernel of `G_F → G_{F,T}` acts trivially on `V`, so `G_{F,T}` acts continuously on `V`
-(`MonoidHom.distribMulActionOfSurjective`, `TauCeti.continuousSMul_of_isOpenMap`), and `z` descends
-to a cocycle of `G_{F,T}` (`TauCeti.ContCohomology.descendZ1Along`). Finally `H¹(G_{F,T}, V)` is
-finite (`TauCeti.RestrictedRamification.finite_H1_galoisGroupS`).
+The proof does not use class field theory. The action on $`V` factors through a finite Galois
+extension $`E / F`; let $`T` be $`S` together with the places ramified in $`E`. The inertia groups
+above the places outside $`T` act trivially on $`V`, so on them a class unramified there is
+represented by any of its cocycles $`z`, which vanishes there. Hence $`z` vanishes on the closed
+normal subgroup that these inertia groups generate
+({name}`groupCohomology.IsCocycle₁.topologicalClosure_normalClosure_le_zeroLocus`), which contains
+the kernel of $`G_F \to G_{F,T}`
+({name}`TauCeti.RestrictedRamification.fixingSubgroup_maxUnramifiedOutside_le`). Applied to the
+closed normal subgroup of elements acting trivially on $`V`, the same lemma shows that the kernel of
+$`G_F \to G_{F,T}` acts trivially on $`V`, so $`G_{F,T}` acts continuously on $`V`
+({name}`MonoidHom.distribMulActionOfSurjective`, {name}`TauCeti.continuousSMul_of_isOpenMap`), and
+$`z` descends to a cocycle of $`G_{F,T}` ({name}`TauCeti.ContCohomology.descendZ1Along`). Finally
+$`H^1(G_{F,T}, V)` is finite ({name}`TauCeti.RestrictedRamification.finite_H1_galoisGroupS`).
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4.
-* Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6,
-  `src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean` (Apache-2.0; descends from
-  lsernau/grh-lean), adapted: the proof here goes through `G_{F,T}` rather than through class
-  field theory.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4.
+* Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6, the file SelmerLevels.lean in
+  src/Lib/ClassField/GreenbergWiles of that repository (Apache-2.0; descends from lsernau/grh-lean),
+  adapted: the proof here goes through $`G_{F,T}` rather than through class field theory.
 -/
 
 public section
@@ -67,10 +71,11 @@ universe u
 
 variable {F : Type u} [Field F] [NumberField F]
 
-/-- **Finiteness of the classes unramified outside `S`.** Let `F` be a number field, `S` a finite
-set of finite places of `F` and `V` a finite discrete `G_F`-module. Only finitely many classes of
-`H¹(G_F, V)` restrict to zero on the inertia group `I_Q` of every maximal ideal `Q` of the integral
-closure of `𝓞 F` in `F^alg` lying over a place outside `S`. -/
+/-- *Finiteness of the classes unramified outside {lean}`S`.* Let {lean}`F` be a number field,
+{lean}`S` a finite set of finite places of {lean}`F` and {lean}`V` a finite discrete $`G_F`-module.
+Only finitely many classes of $`H^1(G_F, V)` restrict to zero on the inertia group $`I_Q` of every
+maximal ideal $`Q` of the integral closure of {lean}`𝓞 F` in $`F^{\mathrm{alg}}` lying over a place
+outside {lean}`S`. -/
 theorem finite_setOf_explicitRes1_inertiaGroup_eq_zero (S : Set (HeightOneSpectrum (𝓞 F)))
     (hS : S.Finite) (V : Type u) [AddCommGroup V] [Finite V] [TopologicalSpace V]
     [DiscreteTopology V] [DistribMulAction (Field.absoluteGaloisGroup F) V]

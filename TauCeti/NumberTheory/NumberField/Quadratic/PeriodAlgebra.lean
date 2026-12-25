@@ -9,27 +9,34 @@ public import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period-algebra presentations of quadratic rings of integers
 
-For any quadratic number field `K` of discriminant `D = NumberField.discr K`, Stickelberger's
-congruence gives `D % 4 = 0 ∨ D % 4 = 1`, so `QuadraticAlgebra ℤ (D / 4) (D % 4)` has
-discriminant `D` (`QuadraticAlgebra.discr_ediv_emod`). Comparing discriminants with the
-`ℤ[θ]` / `ℤ[(1 + θ)/2]` presentations from
-`TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers` yields a `ℤ`-algebra isomorphism
-`𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ (D / 4) (D % 4)`
-(`TauCeti.NumberField.exists_ringOfIntegers_periodAlgEquiv`).
+For any quadratic number field $`K` of discriminant $`D = \operatorname{discr}(K)`, Stickelberger's
+congruence gives {forward_lean}`D % 4 = 0 ∨ D % 4 = 1`, so
+{forward_lean}`QuadraticAlgebra ℤ (D / 4) (D % 4)` has discriminant $`D`
+({name}`QuadraticAlgebra.discr_ediv_emod`). Comparing discriminants with the $`\mathbb{Z}[\theta]` /
+$`\mathbb{Z}[(1 + \theta)/2]` presentations from
+{module}`TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers` yields a $`\mathbb{Z}`-algebra
+isomorphism
+$`\mathcal{O}_K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, D / 4, D \% 4)`
+({forward}`TauCeti.NumberField.exists_ringOfIntegers_periodAlgEquiv`).
 
-When an odd integer `m` divides `D`, translating the generator when `D ≡ 1 (mod 4)` yields a
-shifted presentation `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ a b` of discriminant `D` with `m ∣ a` and
-`m ∣ b` (`TauCeti.NumberField.exists_ringOfIntegers_algEquiv_of_odd_dvd_discr`), providing the
-`(0, 0)` reduction modulo `3` required at ramified level `3`.
+When an odd integer $`m` divides $`D`, translating the generator when
+$`D \equiv 1 (\operatorname{mod}(4))` yields a shifted presentation
+$`\mathcal{O}_K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, a, b)` of
+discriminant $`D` with $`m \mid a` and $`m \mid b`
+({forward}`TauCeti.NumberField.exists_ringOfIntegers_algEquiv_of_odd_dvd_discr`), providing the
+$`(0, 0)` reduction modulo $`3` required at ramified level $`3`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 4.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 4.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -38,9 +45,9 @@ open Module NumberField
 
 namespace TauCeti.NumberField
 
-/-- **Period-algebra presentation of `𝓞 K`**: for any quadratic number field `K` of discriminant
-`D = discr K`, `𝓞 K` admits a `ℤ`-algebra isomorphism onto the canonical integral quadratic algebra
-`QuadraticAlgebra ℤ (D / 4) (D % 4)`. -/
+/-- *Period-algebra presentation of {lean}`𝓞 K`*: for any quadratic number field {lean}`K` of
+discriminant $`D = \operatorname{discr}(K)`, {lean}`𝓞 K` admits a $`\mathbb{Z}`-algebra isomorphism
+onto the canonical integral quadratic algebra {forward_lean}`QuadraticAlgebra ℤ (D / 4) (D % 4)`. -/
 theorem exists_ringOfIntegers_periodAlgEquiv {K : Type*} [Field K] [NumberField K]
     (hK : finrank ℚ K = 2) :
     Nonempty (𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ (discr K / 4) (discr K % 4)) := by
@@ -59,11 +66,12 @@ theorem exists_ringOfIntegers_periodAlgEquiv {K : Type*} [Field K] [NumberField 
         by rw [hdisc, QuadraticAlgebra.discr_def]; ring
     exact ⟨(ringOfIntegersAlgEquivGen hmin hgen hsf hd4).trans e₂⟩
 
-/-- **Shifted period-algebra presentation divisible by an odd divisor of `discr K`**: for any
-quadratic number field `K` and odd integer `m` dividing `discr K`, `𝓞 K` admits a `ℤ`-algebra
-isomorphism onto `QuadraticAlgebra ℤ a b` of discriminant `discr K` with `m ∣ a` and `m ∣ b`
-(taking `(discr K / 4, 0)` when `4 ∣ discr K`, and `((discr K - m ^ 2) / 4, m)` when
-`discr K ≡ 1 (mod 4)`). -/
+/-- *Shifted period-algebra presentation divisible by an odd divisor of {lean}`discr K`*: for any
+quadratic number field {lean}`K` and odd integer {lean}`m` dividing {lean}`discr K`, {lean}`𝓞 K`
+admits a $`\mathbb{Z}`-algebra isomorphism onto {forward_lean}`QuadraticAlgebra ℤ a b` of
+discriminant {lean}`discr K` with $`m \mid a` and $`m \mid b` (taking {lean}`(discr K / 4, 0)` when
+{lean}`4 ∣ discr K`, and {lean}`((discr K - m ^ 2) / 4, m)` when
+$`\operatorname{discr}(K) \equiv 1 (\operatorname{mod}(4))`). -/
 theorem exists_ringOfIntegers_algEquiv_of_odd_dvd_discr {K : Type*} [Field K] [NumberField K]
     (hK : finrank ℚ K = 2) {m : ℤ} (hm : Odd m) (hdvd : m ∣ discr K) :
     ∃ a b : ℤ, Nonempty (𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ a b) ∧

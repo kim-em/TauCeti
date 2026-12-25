@@ -17,83 +17,99 @@ import TauCeti.NumberTheory.Padics.AlgebraicClosure.NormalizedTrace
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 import TauCeti.NumberTheory.Padics.UnitsCharacter
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tate twists of `ℂ_p` and their Galois invariants
+# Tate twists of $`\mathbb{C}_p` and their Galois invariants
 
-For an arbitrary intermediate field `K` of `PadicAlgCl p / ℚ_p`, this file defines the
-continuous cyclotomic character on the native Galois group `Gal(PadicAlgCl p / K)` and the
-Tate twists `ℂ_p(i)` as continuous representations on the fixed carrier `ℂ_p` and as bundled
-Banach representations. The computation of their invariants below assumes `K/ℚ_p` finite.
+For an arbitrary intermediate field $`K` of $`\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p`, this
+file defines the continuous cyclotomic character on the native Galois group
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` and the Tate twists $`\mathbb{C}_p(i)` as
+continuous representations on the fixed carrier $`\mathbb{C}_p` and as bundled Banach
+representations. The computation of their invariants below assumes $`K/\mathbb{Q}_p` finite.
 
-Let `K` be a finite extension of `ℚ_p` inside `PadicAlgCl p`, let `G_K = Gal(PadicAlgCl p / K)`
-act on `ℂ_p` by continuity, and let `χ : G_K → ℤ_pˣ` be the cyclotomic character (Mathlib's
-`cyclotomicCharacter` of the underlying ring automorphism). For `i ∈ ℤ` the Tate twist `ℂ_p(i)` is
-`ℂ_p` with `σ` acting by `x ↦ χ(σ) ^ i σ(x)`. **Tate's theorem** computes its invariants: they are
-`K` for `i = 0`, which is the Ax–Sen–Tate theorem, and `0` for `i ≠ 0`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` inside $`\operatorname{PadicAlgCl}(p)`, let
+$`G_K = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` act on $`\mathbb{C}_p` by continuity,
+and let $`\chi : G_K \to \mathbb{Z}_p^x` be the cyclotomic character (Mathlib's
+{name}`cyclotomicCharacter` of the underlying ring automorphism). For $`i \in \mathbb{Z}` the Tate
+twist $`\mathbb{C}_p(i)` is $`\mathbb{C}_p` with $`\sigma` acting by
+$`x \mapsto \chi(\sigma)^i \sigma(x)`. *Tate's theorem* computes its invariants: they are $`K` for
+$`i = 0`, which is the Ax–Sen–Tate theorem, and $`0` for $`i \ne 0`.
 
-The vanishing is first proved for the whole group `G_{ℚ_p}`. Let `T` be the normalized trace to
-`ℚ_p` and `F = ℚ_p(μ_{p^∞})`, on which `‖T z‖ ≤ p ‖z‖`
-(`PadicAlgCl.norm_normalizedTrace_le`). The elements of `ℂ_p` fixed by the kernel of `χ` form the
-closure of `F` (Ax–Sen–Tate). For `σ ∈ G_{ℚ_p}` and `w ∈ F` the element `1 - (σ w - w)` of `F`
-has normalized trace `1`, so `1 ≤ p ‖1 - (σ z - z)‖` for every `z` in the closure of `F`. If
-`σ y = χ(σ) ^ (-i) y` for all `σ` and `w ∈ F`, choose `γ` fixing `w` with `b = χ(γ) ^ (-i) ≠ 1`;
-then `z = (b - 1)⁻¹ y w` is fixed by the kernel of `χ` and `γ z - z = y w`, so
-`1 ≤ p ‖1 - y w‖`. By continuity this holds for `w` in the closure of `F`, which contains `y⁻¹`
-if `y ≠ 0`; at `w = y⁻¹` it reads `1 ≤ 0`.
+The vanishing is first proved for the whole group $`G_{\mathbb{Q}_p}`. Let $`T` be the normalized
+trace to $`\mathbb{Q}_p` and $`F = \mathbb{Q}_p(\mu_{p^{\infty}})`, on which $`\|T z\| \le p \|z\|`
+({name}`PadicAlgCl.norm_normalizedTrace_le`). The elements of $`\mathbb{C}_p` fixed by the kernel of
+$`\chi` form the closure of $`F` (Ax–Sen–Tate). For $`\sigma \in G_{\mathbb{Q}_p}` and $`w \in F`
+the element $`1 - (\sigma w - w)` of $`F` has normalized trace $`1`, so
+$`1 \le p \|1 - (\sigma z - z)\|` for every $`z` in the closure of $`F`. If
+$`\sigma y = \chi(\sigma)^{-i} y` for all $`\sigma` and $`w \in F`, choose $`\gamma` fixing $`w`
+with $`b = \chi(\gamma)^{-i} \ne 1`; then $`z = (b - 1)^{-1} y w` is fixed by the kernel of $`\chi`
+and $`\gamma z - z = y w`, so $`1 \le p \|1 - y w\|`. By continuity this holds for $`w` in the
+closure of $`F`, which contains $`y^{-1}` if $`y \ne 0`; at $`w = y^{-1}` it reads $`1 \le 0`.
 
-The vanishing descends to `G_K` by a twisted trace. For `a ∈ K` the sum over the embeddings
-`φ : K → PadicAlgCl p`, with extensions `g_φ ∈ G_{ℚ_p}`, of `χ(g_φ) ^ i g_φ(a y)` is invariant
-in `ℂ_p(i)` under all of `G_{ℚ_p}`, hence zero. It equals `∑_φ φ(a) χ(g_φ) ^ i g_φ(y)`, and the
-embeddings are linearly independent characters of `K` (Dedekind), so `y = 0`.
+The vanishing descends to $`G_K` by a twisted trace. For $`a \in K` the sum over the embeddings
+$`\varphi : K \to \operatorname{PadicAlgCl}(p)`, with extensions
+$`g_{\varphi} \in G_{\mathbb{Q}_p}`, of $`\chi(g_{\varphi})^i g_{\varphi}(a y)` is invariant in
+$`\mathbb{C}_p(i)` under all of $`G_{\mathbb{Q}_p}`, hence zero. It equals
+$`\sum_{\varphi} \varphi(a) \chi(g_{\varphi})^i g_{\varphi}(y)`, and the embeddings are linearly
+independent characters of $`K` (Dedekind), so $`y = 0`.
 
-Every neighbourhood of `1` in `G_{ℚ_p}` contains `G_K` for some finite `K`, so the vanishing also
-holds for a twisted relation that is only known near `1`: if `u ≠ v` and
-`χ(σ) ^ u σ(x) = χ(σ) ^ v x` for all `σ` near `1`, for instance for all `σ` in an open subgroup,
-then `x = 0`.
+Every neighbourhood of $`1` in $`G_{\mathbb{Q}_p}` contains $`G_K` for some finite $`K`, so the
+vanishing also holds for a twisted relation that is only known near $`1`: if $`u \ne v` and
+$`\chi(\sigma)^u \sigma(x) = \chi(\sigma)^v x` for all $`\sigma` near $`1`, for instance for all
+$`\sigma` in an open subgroup, then $`x = 0`.
 
 ## Main definitions
 
-* `TauCeti.padicAlgClContinuousCyclotomicCharacter`: the continuous cyclotomic character on
-  the native Galois group `Gal(PadicAlgCl p / K)`.
-* `TauCeti.padicComplexTateTwistContinuousRep`: the twist on the fixed carrier `ℂ_p`.
-* `TauCeti.padicComplexTateTwist`: the associated bundled Banach representation.
-* `PadicComplex.twist i σ`: the scalar `χ(σ) ^ i ∈ ℂ_p` by which `σ` is twisted in `ℂ_p(i)`.
-* `PadicComplex.twistSpace j m`: the `PadicAlgCl p`-subspace of elements `c : ℂ_[p]` satisfying
-  `j g • c = χ(j g) ^ m · c` near `1`, together with `PadicComplex.twistSpaceEquivOfMem`.
+* {forward}`TauCeti.padicAlgClContinuousCyclotomicCharacter`: the continuous cyclotomic character on
+  the native Galois group $`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)`.
+* {forward}`TauCeti.padicComplexTateTwistContinuousRep`: the twist on the fixed carrier
+  $`\mathbb{C}_p`.
+* {forward}`TauCeti.padicComplexTateTwist`: the associated bundled Banach representation.
+* {forward}`PadicComplex.twist` $`i` $`\sigma`: the scalar $`\chi(\sigma)^i \in \mathbb{C}_p` by
+  which $`\sigma` is twisted in $`\mathbb{C}_p(i)`.
+* {forward}`PadicComplex.twistSpace` of $`j` and $`m`: the $`\operatorname{PadicAlgCl}(p)`-subspace
+  of elements $`c : \mathbb{C}_p` satisfying $`j g \cdot c = \chi(j g)^m \cdot c` near $`1`,
+  together with {forward}`PadicComplex.twistSpaceEquivOfMem`.
 
 ## Main results
 
-* `TauCeti.padicAlgClContinuousCyclotomicCharacter_apply` and
-  `TauCeti.padicComplexTateTwistContinuousRep_apply`: the character and action equations for
-  arbitrary `K`.
-* `PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq_ratPadic`: `ℂ_p(i)` has
-  no nonzero `G_{ℚ_p}`-invariants for `i ≠ 0`.
-* `PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq`: `ℂ_p(i)` has no nonzero
-  `G_K`-invariants for `i ≠ 0` and `K` finite over `ℚ_p`.
-* `PadicComplex.eq_zero_of_eventually_twist_mul_smul_eq` and
-  `PadicComplex.eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq`: no nonzero `x ∈ ℂ_p`
-  has `χ(σ) ^ u σ(x) = χ(σ) ^ v x` for all `σ` near `1` when `u ≠ v`.
-* `PadicComplex.forall_cyclotomicCharacter_zpow_mul_smul_eq_iff`: the `G_K`-invariants of
-  `ℂ_p(i)` are `K` for `i = 0` and `0` otherwise: Tate's computation of `H⁰(G_K, ℂ_p(i))`.
-* `PadicComplex.mul_mem_twistSpace`, `PadicComplex.inv_mem_twistSpace`,
-  `PadicComplex.nonempty_twistSpace_equiv_neg`, and `PadicComplex.finrank_twistSpace_neg`: weight
-  additivity, inversion, and dimension symmetry for `PadicComplex.twistSpace`.
+* {forward}`TauCeti.padicAlgClContinuousCyclotomicCharacter_apply` and
+  {forward}`TauCeti.padicComplexTateTwistContinuousRep_apply`: the character and action equations
+  for arbitrary $`K`.
+* {forward}`PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq_ratPadic`:
+  $`\mathbb{C}_p(i)` has no nonzero $`G_{\mathbb{Q}_p}`-invariants for $`i \ne 0`.
+* {forward}`PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq`: $`\mathbb{C}_p(i)`
+  has no nonzero $`G_K`-invariants for $`i \ne 0` and $`K` finite over $`\mathbb{Q}_p`.
+* {forward}`PadicComplex.eq_zero_of_eventually_twist_mul_smul_eq` and
+  {forward}`PadicComplex.eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq`: no nonzero
+  $`x \in \mathbb{C}_p` has $`\chi(\sigma)^u \sigma(x) = \chi(\sigma)^v x` for all $`\sigma` near
+  $`1` when $`u \ne v`.
+* {forward}`PadicComplex.forall_cyclotomicCharacter_zpow_mul_smul_eq_iff`: the $`G_K`-invariants of
+  $`\mathbb{C}_p(i)` are $`K` for $`i = 0` and $`0` otherwise: Tate's computation of
+  $`H^0(G_K, \mathbb{C}_p(i))`.
+* {forward}`PadicComplex.mul_mem_twistSpace`, {forward}`PadicComplex.inv_mem_twistSpace`,
+  {forward}`PadicComplex.nonempty_twistSpace_equiv_neg`, and
+  {forward}`PadicComplex.finrank_twistSpace_neg`: weight additivity, inversion, and dimension
+  symmetry for {forward}`PadicComplex.twistSpace`.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966),
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen, 1966),
   Springer, 1967, §3.3, Theorem 2.
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), Theorem 2.2.7
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), Theorem 2.2.7
   and §14.1.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, §4.3.5,
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, §4.3.5,
   Proposition 4.46.
 
-The proof over `G_{ℚ_p}` and the descent through linearly independent characters are adapted from
-`New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul`,
-`New.Period.tate_eq_zero_of_cyclotomicGp_twist`
-(`src/Lib/PadicHodge/TateSen.lean`) and `New.Period.mem_span_fixed`
-(`src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean`) of grh-lean
+The proof over $`G_{\mathbb{Q}_p}` and the descent through linearly independent characters are
+adapted from the source's vanishing lemma for cyclotomic-twisted invariants over the absolute Galois
+group of the p-adic numbers, the source's Tate vanishing lemma for the cyclotomic twist (the source
+file src/Lib/PadicHodge/TateSen.lean) and the source's Galois descent lemma placing fixed vectors
+in the span of the invariants (the source file
+src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean) of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -105,7 +121,8 @@ namespace PadicComplex
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The scalar `χ(σ) ^ i ∈ ℂ_p` by which `σ` is twisted in `ℂ_p(i)`. -/
+/-- The scalar $`\chi(\sigma)^i \in \mathbb{C}_p` by which {lean}`σ` is twisted in
+$`\mathbb{C}_p(i)`. -/
 noncomputable def twist (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) : ℂ_[p] :=
   algebraMap ℚ_[p] ℂ_[p] (((cyclotomicCharacter (PadicAlgCl p) p σ ^ i : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p])
 
@@ -123,8 +140,8 @@ theorem twist_mul (i : ℤ) (σ τ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist i (σ * τ) = twist i σ * twist i τ := by
   simp [twist, mul_zpow]
 
-/-- `twist_mul` for automorphisms over a subfield: the product of algebra automorphisms has the
-product of the underlying ring automorphisms as its underlying ring automorphism. -/
+/-- {name}`twist_mul` for automorphisms over a subfield: the product of algebra automorphisms has
+the product of the underlying ring automorphisms as its underlying ring automorphism. -/
 theorem twist_algEquiv_mul {K : Type*} [Field K] [Algebra K (PadicAlgCl p)] (i : ℤ)
     (σ τ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     twist i (σ * τ).toRingEquiv = twist i σ.toRingEquiv * twist i τ.toRingEquiv :=
@@ -134,8 +151,8 @@ theorem twist_algEquiv_mul {K : Type*} [Field K] [Algebra K (PadicAlgCl p)] (i :
 theorem twist_ne_zero (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) : twist i σ ≠ 0 := by
   simp [twist]
 
-/-- The twist scalars lie in `ℚ_p`, so they are fixed by every automorphism over a subfield `K`
-containing `ℚ_p`. -/
+/-- The twist scalars lie in $`\mathbb{Q}_p`, so they are fixed by every automorphism over a
+subfield {lean}`K` containing $`\mathbb{Q}_p`. -/
 theorem smul_twist {K : Type*} [Field K] [Algebra ℚ_[p] K] [Algebra K (PadicAlgCl p)]
     [IsScalarTower ℚ_[p] K (PadicAlgCl p)] (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (i : ℤ)
     (τ : PadicAlgCl p ≃+* PadicAlgCl p) : σ • twist i τ = twist i τ := by
@@ -145,8 +162,9 @@ theorem smul_twist {K : Type*} [Field K] [Algebra ℚ_[p] K] [Algebra K (PadicAl
 /-- The full cyclotomic extension `ℚ_p(μ_{p^∞})` inside `PadicAlgCl p`. -/
 local notation "𝔽" => TauCeti.cyclotomicTower p ℚ_[p] (PadicAlgCl p)
 
-/-- An element of `ℂ_p` fixed by every `σ ∈ G_{ℚ_p}` with trivial cyclotomic character lies in
-the closure of `ℚ_p(μ_{p^∞})`, by the Ax–Sen–Tate theorem. -/
+/-- An element of $`\mathbb{C}_p` fixed by every $`\sigma \in G_{\mathbb{Q}_p}` with trivial
+cyclotomic character lies in the closure of $`\mathbb{Q}_p(\mu_{p^{\infty}})`, by the Ax–Sen–Tate
+theorem. -/
 private theorem mem_closure_of_forall_smul_eq {x : ℂ_[p]}
     (hx : ∀ σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p,
       cyclotomicCharacter (PadicAlgCl p) p σ.toRingEquiv = 1 → σ • x = x) :
@@ -158,9 +176,10 @@ private theorem mem_closure_of_forall_smul_eq {x : ℂ_[p]}
   rw [← TauCeti.cyclotomicTower_def, IntermediateField.mem_fixingSubgroup_iff]
   exact fun w hw ↦ σ.commutes ⟨w, hw⟩
 
-/-- **The trace estimate.** For `σ ∈ G_{ℚ_p}` and `z` in the closure of `ℚ_p(μ_{p^∞})`,
-`1 ≤ p ‖1 - (σ z - z)‖`: on `ℚ_p(μ_{p^∞})` the element `1 - (σ z - z)` has normalized trace `1`,
-and Tate's bound applies. -/
+/-- *The trace estimate.* For $`\sigma \in G_{\mathbb{Q}_p}` and {lean}`z` in the closure of
+$`\mathbb{Q}_p(\mu_{p^{\infty}})`, $`1 \le p \|1 - (\sigma z - z)\|`: on
+$`\mathbb{Q}_p(\mu_{p^{\infty}})` the element $`1 - (\sigma z - z)` has normalized trace $`1`, and
+Tate's bound applies. -/
 private theorem one_le_mul_norm_one_sub (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) {z : ℂ_[p]}
     (hz : z ∈ closure (Set.range fun w : 𝔽 ↦ ((w : PadicAlgCl p) : ℂ_[p]))) :
     1 ≤ p * ‖1 - (σ • z - z)‖ := by
@@ -182,8 +201,9 @@ private theorem one_le_mul_norm_one_sub (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] Padic
   rw [h_trace, norm_one] at h
   simpa [Set.mem_ofPred_eq, algEquiv_smul_coe, ← coe_one, ← coe_sub] using h
 
-/-- Every `w ∈ ℚ_p(μ_{p^∞})` is fixed by some `γ ∈ G_{ℚ_p}` with `χ(γ) ^ i ≠ 1`, for `i ≠ 0`:
-if `w ∈ ℚ_p(μ_{p^N})`, take `χ(γ) = 1 + p ^ (N + 1)`, which is not a root of unity. -/
+/-- Every $`w \in \mathbb{Q}_p(\mu_{p^{\infty}})` is fixed by some $`\gamma \in G_{\mathbb{Q}_p}`
+with $`\chi(\gamma)^i \ne 1`, for $`i \ne 0`: if $`w \in \mathbb{Q}_p(\mu_{p^N})`, take
+$`\chi(\gamma) = 1 + p^{N + 1}`, which is not a root of unity. -/
 private theorem exists_apply_eq_and_cyclotomicCharacter_zpow_ne_one {i : ℤ} (hi : i ≠ 0)
     {w : PadicAlgCl p} (hw : w ∈ 𝔽) :
     ∃ γ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p, γ w = w ∧
@@ -215,8 +235,8 @@ private theorem exists_apply_eq_and_cyclotomicCharacter_zpow_ne_one {i : ℤ} (h
     · omega
     · exact hi (Int.natAbs_eq_zero.mp h)
 
-/-- The key estimate in Tate's argument: if `y` is invariant in `ℂ_p(i)`, `i ≠ 0`, then
-`1 ≤ p ‖1 - y w‖` for every `w ∈ ℚ_p(μ_{p^∞})`. -/
+/-- The key estimate in Tate's argument: if {lean}`y` is invariant in $`\mathbb{C}_p(i)`,
+$`i \ne 0`, then $`1 \le p \|1 - y w\|` for every $`w \in \mathbb{Q}_p(\mu_{p^{\infty}})`. -/
 private theorem one_le_mul_norm_one_sub_mul {i : ℤ} (hi : i ≠ 0) {y : ℂ_[p]}
     (hy : ∀ σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p, twist i σ.toRingEquiv * σ • y = y)
     {w : PadicAlgCl p} (hw : w ∈ 𝔽) : 1 ≤ p * ‖1 - y * (w : ℂ_[p])‖ := by
@@ -244,9 +264,10 @@ private theorem one_le_mul_norm_one_sub_mul {i : ℤ} (hi : i ≠ 0) {y : ℂ_[p
   have h := one_le_mul_norm_one_sub γ hz
   rwa [h_diff] at h
 
-/-- **Tate's theorem for `G_{ℚ_p}`.** For `i ≠ 0`, the only element `y ∈ ℂ_p` with
-`χ(σ) ^ i σ(y) = y` for every `σ ∈ Gal(PadicAlgCl p / ℚ_p)` is `0`: the Tate twist `ℂ_p(i)` has no
-nonzero Galois invariants. -/
+/-- *Tate's theorem for $`G_{\mathbb{Q}_p}`.* For $`i \ne 0`, the only element $`y \in \mathbb{C}_p`
+with $`\chi(\sigma)^i \sigma(y) = y` for every
+$`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` is $`0`: the Tate
+twist $`\mathbb{C}_p(i)` has no nonzero Galois invariants. -/
 theorem eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq_ratPadic {i : ℤ} (hi : i ≠ 0)
     {y : ℂ_[p]} (hy : ∀ σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p,
       algebraMap ℚ_[p] ℂ_[p]
@@ -269,7 +290,8 @@ section Descent
 
 variable {K : IntermediateField ℚ_[p] (PadicAlgCl p)}
 
-/-- Invariance in `ℂ_p(i)` under `G_K` is invariance under the elements of `G_{ℚ_p}` fixing `K`. -/
+/-- Invariance in $`\mathbb{C}_p(i)` under $`G_K` is invariance under the elements of
+$`G_{\mathbb{Q}_p}` fixing {lean}`K`. -/
 private theorem twist_mul_smul_eq_of_forall_apply_eq {i : ℤ} {y : ℂ_[p]}
     (hy : ∀ σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p, twist i σ.toRingEquiv * σ • y = y)
     {σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p} (hσ : ∀ a : K, σ a = a) :
@@ -281,8 +303,9 @@ private theorem twist_mul_smul_eq_of_forall_apply_eq {i : ℤ} {y : ℂ_[p]}
   have h := hy σK
   rwa [← algEquiv_restrictScalars_smul (R := ℚ_[p]), hσK] at h
 
-/-- If `y` is invariant in `ℂ_p(i)` under `G_K`, then for `a ∈ K` the twisted conjugate
-`χ(g) ^ i g(a y)`, `g ∈ G_{ℚ_p}`, only depends on the restriction of `g` to `K`. -/
+/-- If {lean}`y` is invariant in $`\mathbb{C}_p(i)` under $`G_K`, then for $`a \in K` the twisted
+conjugate $`\chi(g)^i g(a y)`, $`g \in G_{\mathbb{Q}_p}`, only depends on the restriction of
+{lean}`g` to {lean}`K`. -/
 private theorem twist_mul_smul_eq_of_apply_eq {i : ℤ} {y : ℂ_[p]}
     (hy : ∀ σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p, twist i σ.toRingEquiv * σ • y = y)
     {g g' : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p} (hgg' : ∀ a : K, g a = g' a) (a : K) :
@@ -304,15 +327,18 @@ private theorem twist_mul_smul_eq_of_apply_eq {i : ℤ} {y : ℂ_[p]}
         rw [algEquiv_smul_mul u, algEquiv_smul_coe, hu, mul_left_comm, hu_y]
 
 variable (K) in
-/-- Every `ℚ_p`-embedding of `K` into `PadicAlgCl p` extends to an automorphism. -/
+/-- Every $`\mathbb{Q}_p`-embedding of {lean}`K` into {lean}`PadicAlgCl p` extends to an
+automorphism. -/
 private theorem exists_algEquiv_apply_eq (φ : K →ₐ[ℚ_[p]] PadicAlgCl p) :
     ∃ g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p, ∀ a : K, g a = φ a :=
   ⟨(Algebra.IsAlgebraic.algEquivEquivAlgHom ℚ_[p] (PadicAlgCl p)).symm
     (φ.liftNormal (PadicAlgCl p)), fun a ↦ φ.liftNormal_commutes (PadicAlgCl p) a⟩
 
-/-- **Tate's theorem.** Let `K` be a finite extension of `ℚ_p` inside `PadicAlgCl p`. For `i ≠ 0`,
-the only element `y ∈ ℂ_p` with `χ(σ) ^ i σ(y) = y` for every `σ ∈ Gal(PadicAlgCl p / K)` is `0`:
-the Tate twist `ℂ_p(i)` has no nonzero `G_K`-invariants. -/
+/-- *Tate's theorem.* Let {lean}`K` be a finite extension of $`\mathbb{Q}_p` inside
+{lean}`PadicAlgCl p`. For $`i \ne 0`, the only element $`y \in \mathbb{C}_p` with
+$`\chi(\sigma)^i \sigma(y) = y` for every
+$`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` is $`0`: the Tate twist
+$`\mathbb{C}_p(i)` has no nonzero $`G_K`-invariants. -/
 theorem eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq [FiniteDimensional ℚ_[p] K]
     {i : ℤ} (hi : i ≠ 0) {y : ℂ_[p]} (hy : ∀ σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p,
       algebraMap ℚ_[p] ℂ_[p]
@@ -362,22 +388,22 @@ theorem twist_add (i j : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (i + j) σ = twist i σ * twist j σ := by
   simp [twist, zpow_add]
 
-/-- `i ↦ χ(σ) ^ i` as a monoid hom from `Multiplicative ℤ`, so that the exponent laws below
-follow from `map_pow` and `map_prod`. -/
+/-- $`i \mapsto \chi(\sigma)^i` as a monoid hom from {lean}`Multiplicative ℤ`, so that the exponent
+laws below follow from {name}`map_pow` and {name}`map_prod`. -/
 private noncomputable def twistHom (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     Multiplicative ℤ →* ℂ_[p] where
   toFun i := twist i.toAdd σ
   map_one' := twist_zero σ
   map_mul' i j := twist_add i.toAdd j.toAdd σ
 
-/-- `χ(σ) ^ (n • i)` is the `n`-th power of `χ(σ) ^ i`. -/
+/-- $`\chi(\sigma)^{n \cdot i}` is the {lean}`n`-th power of $`\chi(\sigma)^i`. -/
 theorem twist_nsmul (n : ℕ) (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (n • i) σ = twist i σ ^ n := by
   simpa only [twistHom, MonoidHom.coe_mk, OneHom.coe_mk, ← ofAdd_nsmul, toAdd_ofAdd] using
     map_pow (twistHom σ) (Multiplicative.ofAdd i) n
 
 
-/-- `χ(σ) ^ (∑ a, f a)` is the product of the `χ(σ) ^ f a`. -/
+/-- $`\chi(\sigma)^{\sum_a f(a)}` is the product of the $`\chi(\sigma)^f a`. -/
 theorem twist_sum {α : Type*} (s : Finset α) (f : α → ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (∑ a ∈ s, f a) σ = ∏ a ∈ s, twist (f a) σ := by
   simpa only [twistHom, MonoidHom.coe_mk, OneHom.coe_mk, ← ofAdd_sum, toAdd_ofAdd] using
@@ -393,25 +419,25 @@ theorem twist_one (i : ℤ) : twist i (1 : PadicAlgCl p ≃+* PadicAlgCl p) = 1 
 theorem twist_inv (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) : twist i σ⁻¹ = twist (-i) σ := by
   simp only [twist, map_inv, inv_zpow', zpow_neg]
 
-/-- `twist_one` for the identity algebra automorphism over a subfield `K`. -/
+/-- {name}`twist_one` for the identity algebra automorphism over a subfield {lean}`K`. -/
 theorem twist_algEquiv_one {K : Type*} [Field K] [Algebra K (PadicAlgCl p)] (i : ℤ) :
     twist i (1 : PadicAlgCl p ≃ₐ[K] PadicAlgCl p).toRingEquiv = 1 :=
   twist_one i
 
-/-- `twist_inv` for algebra automorphisms over a subfield `K`. -/
+/-- {name}`twist_inv` for algebra automorphisms over a subfield {lean}`K`. -/
 @[simp]
 theorem twist_algEquiv_inv {K : Type*} [Field K] [Algebra K (PadicAlgCl p)] (i : ℤ)
     (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     twist i σ⁻¹.toRingEquiv = twist (-i) σ.toRingEquiv :=
   twist_inv i σ.toRingEquiv
 
-/-- Twisting by `i` and by `-i` are multiplicative inverses. -/
+/-- Twisting by {lean}`i` and by $`-i` are multiplicative inverses. -/
 @[simp]
 theorem twist_mul_twist_neg (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist i σ * twist (-i) σ = 1 := by
   rw [← twist_add, add_neg_cancel, twist_zero]
 
-/-- Applying the twisted action of `σ` cancels the twisted action of `σ⁻¹`. -/
+/-- Applying the twisted action of {lean}`σ` cancels the twisted action of $`\sigma^{-1}`. -/
 theorem twist_mul_smul_twist_inv_mul_inv_smul {K : Type*} [Field K] [Algebra ℚ_[p] K]
     [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)] (i : ℤ)
     (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (x : ℂ_[p]) :
@@ -419,32 +445,33 @@ theorem twist_mul_smul_twist_inv_mul_inv_smul {K : Type*} [Field K] [Algebra ℚ
   rw [twist_algEquiv_inv, algEquiv_smul_mul, smul_twist, algEquiv_smul_inv_smul, ← mul_assoc,
     twist_mul_twist_neg, one_mul]
 
-/-- Twisting by `-i` and by `i` are multiplicative inverses. -/
+/-- Twisting by $`-i` and by {lean}`i` are multiplicative inverses. -/
 @[simp]
 theorem twist_neg_mul_twist (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (-i) σ * twist i σ = 1 := by
   rw [← twist_add, neg_add_cancel, twist_zero]
 
-/-- Twisting by `-i` is the multiplicative inverse of twisting by `i`. -/
+/-- Twisting by $`-i` is the multiplicative inverse of twisting by {lean}`i`. -/
 theorem twist_neg (i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (-i) σ = (twist i σ)⁻¹ :=
   (inv_eq_of_mul_eq_one_right (twist_mul_twist_neg i σ)).symm
 
-/-- `χ(σ) ^ (n • i)` is the `n`-th integer power of `χ(σ) ^ i`. -/
+/-- $`\chi(\sigma)^{n \cdot i}` is the {lean}`n`-th integer power of $`\chi(\sigma)^i`. -/
 theorem twist_zsmul (n i : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
     twist (n • i) σ = twist i σ ^ n := by
   simpa only [twistHom, MonoidHom.coe_mk, OneHom.coe_mk, ← ofAdd_zsmul, toAdd_ofAdd] using
     map_zpow (twistHom σ) (Multiplicative.ofAdd i) n
 
-/-- `χ(σ) ^ u y = χ(σ) ^ v x` exactly when `χ(σ) ^ (u - v) y = x`. -/
+/-- $`\chi(\sigma)^u y = \chi(\sigma)^v x` exactly when $`\chi(\sigma)^{u - v} y = x`. -/
 private theorem twist_mul_eq_twist_mul_iff (u v : ℤ) (σ : PadicAlgCl p ≃+* PadicAlgCl p)
     (x y : ℂ_[p]) : twist u σ * y = twist v σ * x ↔ twist (u - v) σ * y = x := by
   have h : twist u σ = twist v σ * twist (u - v) σ := by rw [← twist_add, add_sub_cancel]
   rw [h, mul_assoc, mul_right_inj' (twist_ne_zero v σ)]
 
-/-- **Tate's theorem near `1`.** If `u ≠ v` are integers and `x ∈ ℂ_p` satisfies
-`χ(σ) ^ u σ(x) = χ(σ) ^ v x` for every `σ` in some neighbourhood of `1` in
-`Gal(PadicAlgCl p / ℚ_p)`, for instance for every `σ` in an open subgroup, then `x = 0`. -/
+/-- *Tate's theorem near $`1`.* If $`u \ne v` are integers and $`x \in \mathbb{C}_p` satisfies
+$`\chi(\sigma)^u \sigma(x) = \chi(\sigma)^v x` for every $`\sigma` in some neighbourhood of $`1` in
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, for instance for every $`\sigma`
+in an open subgroup, then $`x = 0`. -/
 theorem eq_zero_of_eventually_twist_mul_smul_eq {u v : ℤ} (huv : u ≠ v) {x : ℂ_[p]}
     (hx : ∀ᶠ σ in 𝓝 (1 : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p),
       twist u σ.toRingEquiv * σ • x = twist v σ.toRingEquiv * x) : x = 0 := by
@@ -457,8 +484,8 @@ theorem eq_zero_of_eventually_twist_mul_smul_eq {u v : ℤ} (huv : u ≠ v) {x :
   rw [← twist_def, ← twist_mul_eq_twist_mul_iff, ← algEquiv_restrictScalars_smul (R := ℚ_[p])]
   exact h
 
-/-- **Tate's theorem near `1`**, with the twist scalars `χ(σ) ^ u`, `χ(σ) ^ v` written out: see
-`eq_zero_of_eventually_twist_mul_smul_eq`. -/
+/-- *Tate's theorem near $`1`*, with the twist scalars $`\chi(\sigma)^u`, $`\chi(\sigma)^v` written
+out: see {name}`eq_zero_of_eventually_twist_mul_smul_eq`. -/
 theorem eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq {u v : ℤ} (huv : u ≠ v)
     {x : ℂ_[p]} (hx : ∀ᶠ σ in 𝓝 (1 : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p),
       algebraMap ℚ_[p] ℂ_[p]
@@ -469,10 +496,11 @@ theorem eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq {u v : ℤ} (
         x) : x = 0 :=
   eq_zero_of_eventually_twist_mul_smul_eq huv (by simpa only [← twist_def] using hx)
 
-/-- **Tate's calculation of `H⁰(G_K, ℂ_p(i))`.** Let `K` be a finite extension of `ℚ_p` inside
-`PadicAlgCl p`. The elements of `ℂ_p` with `χ(σ) ^ i σ(x) = x` for every
-`σ ∈ Gal(PadicAlgCl p / K)` are those of `K` for `i = 0` (the Ax–Sen–Tate theorem) and only `0`
-for `i ≠ 0`. -/
+/-- *Tate's calculation of $`H^0(G_K, \mathbb{C}_p(i))`.* Let {lean}`K` be a finite extension of
+$`\mathbb{Q}_p` inside {lean}`PadicAlgCl p`. The elements of $`\mathbb{C}_p` with
+$`\chi(\sigma)^i \sigma(x) = x` for every
+$`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` are those of {lean}`K` for
+$`i = 0` (the Ax–Sen–Tate theorem) and only $`0` for $`i \ne 0`. -/
 theorem forall_cyclotomicCharacter_zpow_mul_smul_eq_iff
     (K : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] K] (i : ℤ) (x : ℂ_[p]) :
     (∀ σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p,
@@ -495,9 +523,10 @@ open Filter Module
 
 variable {Γ : Type*} [Monoid Γ]
 
-/-- The `PadicAlgCl p`-subspace of elements `c : ℂ_[p]` transforming by the `m`-th power of the
-cyclotomic character near `1` along `j`: `j g • c = twist m (j g).toRingEquiv * c` for `g` in
-`comap j (𝓝 1)`. -/
+/-- The {lean}`PadicAlgCl p`-subspace of elements $`c : \mathbb{C}_p` transforming by the
+{lean}`m`-th power of the cyclotomic character near $`1` along {lean}`j`:
+{lean}`fun (g : Γ) (c : ℂ_[p]) => j g • c = twist m (j g).toRingEquiv * c` for $`g` in
+{lean}`comap j (𝓝 1)`. -/
 noncomputable def twistSpace (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) (m : ℤ) :
     Submodule (PadicAlgCl p) ℂ_[p] where
   carrier := {c | ∀ᶠ g in comap j (𝓝 1), j g • c = twist m (j g).toRingEquiv * c}
@@ -511,13 +540,13 @@ noncomputable def twistSpace (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlg
     filter_upwards [hx, (eventually_smul_comm a x).comap j] with g hx ha
     rw [ha, hx, mul_smul_comm]
 
-/-- Membership characterization of `twistSpace j m`. -/
+/-- Membership characterization of {lean}`twistSpace j m`. -/
 theorem mem_twistSpace {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {m : ℤ} {c : ℂ_[p]} :
     c ∈ twistSpace j m ↔ ∀ᶠ g in comap j (𝓝 1), j g • c = twist m (j g).toRingEquiv * c :=
   Iff.rfl
 
-/-- The product of elements in `twistSpace j m` and `twistSpace j n` lies in
-`twistSpace j (m + n)`. -/
+/-- The product of elements in {lean}`twistSpace j m` and {lean}`twistSpace j n` lies in
+{lean}`twistSpace j (m + n)`. -/
 theorem mul_mem_twistSpace {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {m n : ℤ}
     {c d : ℂ_[p]} (hc : c ∈ twistSpace j m) (hd : d ∈ twistSpace j n) :
     c * d ∈ twistSpace j (m + n) := by
@@ -526,16 +555,17 @@ theorem mul_mem_twistSpace {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl
   rw [algEquiv_smul_mul, hgc, hgd, twist_add]
   ring
 
-/-- The inverse of an element in `twistSpace j m` lies in `twistSpace j (-m)`. -/
+/-- The inverse of an element in {lean}`twistSpace j m` lies in {lean}`twistSpace j (-m)`. -/
 theorem inv_mem_twistSpace {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {m : ℤ} {c : ℂ_[p]}
     (hc : c ∈ twistSpace j m) : c⁻¹ ∈ twistSpace j (-m) := by
   rw [mem_twistSpace] at hc ⊢
   filter_upwards [hc] with g hg
   rw [algEquiv_smul_inv, hg, mul_inv, ← twist_neg]
 
-/-- Given a chosen nonzero element `d ∈ twistSpace j n`, multiplication by `d` defines a
-`PadicAlgCl p`-linear equivalence `twistSpace j m ≃ₗ[PadicAlgCl p] twistSpace j (m + n)`,
-with inverse given by multiplication by `d⁻¹`. The equivalence depends on the choice of `d`. -/
+/-- Given a chosen nonzero element {lean}`d ∈ twistSpace j n`, multiplication by {lean}`d` defines a
+{lean}`PadicAlgCl p`-linear equivalence
+{lean}`twistSpace j m ≃ₗ[PadicAlgCl p] twistSpace j (m + n)`, with inverse given by multiplication
+by $`d^{-1}`. The equivalence depends on the choice of {lean}`d`. -/
 noncomputable def twistSpaceEquivOfMem
     {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {n : ℤ} {d : ℂ_[p]}
     (m : ℤ) (hd : d ≠ 0) (hmem : d ∈ twistSpace j n) :
@@ -565,8 +595,8 @@ theorem twistSpaceEquivOfMem_symm_apply
     (((twistSpaceEquivOfMem m hd hmem).symm y : twistSpace j m) : ℂ_[p]) = y.val * d⁻¹ := by
   rfl
 
-/-- For every weight `m : ℤ`, `twistSpace j m` and `twistSpace j (-m)` are isomorphic as
-`PadicAlgCl p`-vector spaces. -/
+/-- For every weight $`m : \mathbb{Z}`, {lean}`twistSpace j m` and {lean}`twistSpace j (-m)` are
+isomorphic as {lean}`PadicAlgCl p`-vector spaces. -/
 theorem nonempty_twistSpace_equiv_neg
     (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) (m : ℤ) :
     Nonempty (twistSpace j m ≃ₗ[PadicAlgCl p] twistSpace j (-m)) := by
@@ -584,8 +614,8 @@ theorem nonempty_twistSpace_equiv_neg
         hne ⟨c⁻¹, inv_ne_zero hne0, by simpa only [neg_neg] using inv_mem_twistSpace hc⟩
     exact ⟨(LinearEquiv.ofEq _ _ hbot1).trans (LinearEquiv.ofEq _ _ hbot2).symm⟩
 
-/-- For every weight `m : ℤ`, `twistSpace j (-m)` and `twistSpace j m` have the same
-`PadicAlgCl p`-dimension. -/
+/-- For every weight $`m : \mathbb{Z}`, {lean}`twistSpace j (-m)` and {lean}`twistSpace j m` have
+the same {lean}`PadicAlgCl p`-dimension. -/
 theorem finrank_twistSpace_neg
     (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) (m : ℤ) :
     finrank (PadicAlgCl p) (twistSpace j (-m)) = finrank (PadicAlgCl p) (twistSpace j m) :=
@@ -602,7 +632,7 @@ section CyclotomicCharacter
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra K (PadicAlgCl p)]
 
-/-- The continuous cyclotomic character on the native Galois group `Gal(PadicAlgCl p / K)`. -/
+/-- The continuous cyclotomic character on the native Galois group {lean}`Gal(PadicAlgCl p / K)`. -/
 noncomputable def padicAlgClContinuousCyclotomicCharacter :
     (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) →ₜ* ℤ_[p]ˣ :=
   ⟨(cyclotomicCharacter (PadicAlgCl p) p).comp
@@ -621,13 +651,15 @@ end CyclotomicCharacter
 
 variable (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 
-/-- The Tate twist `ℂ_p(i)` as a continuous representation on the fixed carrier `ℂ_p`. -/
+/-- The Tate twist $`\mathbb{C}_p(i)` as a continuous representation on the fixed carrier
+$`\mathbb{C}_p`. -/
 noncomputable def padicComplexTateTwistContinuousRep (i : ℤ) :
     ContinuousRep (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) ℚ_[p] ℂ_[p] :=
   (ContinuousRep.ofDistribMulAction _ ℚ_[p] ℂ_[p]).twist
     ((padicIntUnitsInclusion p).comp (padicAlgClContinuousCyclotomicCharacter p K ^ i))
 
-/-- The action on the fixed carrier `ℂ_p` is the Galois action multiplied by `χ(σ)^i`. -/
+/-- The action on the fixed carrier $`\mathbb{C}_p` is the Galois action multiplied by
+$`\chi(\sigma)^i`. -/
 @[simp]
 theorem padicComplexTateTwistContinuousRep_apply (i : ℤ)
     (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (x : ℂ_[p]) :
@@ -639,16 +671,17 @@ theorem padicComplexTateTwistContinuousRep_apply (i : ℤ)
     ContinuousMonoidHom.zpow_apply, coe_padicIntUnitsInclusion_apply,
     padicAlgClContinuousCyclotomicCharacter_apply]
 
-/-- The Tate twist `ℂ_p(i)` as a Banach representation of `G_K` over `ℚ_p`.
-Its action is computed by `padicComplexTateTwistContinuousRep_apply`. -/
+/-- The Tate twist $`\mathbb{C}_p(i)` as a Banach representation of $`G_K` over $`\mathbb{Q}_p`.
+Its action is computed by {name}`padicComplexTateTwistContinuousRep_apply`. -/
 noncomputable abbrev padicComplexTateTwist (i : ℤ) :
     BanachRep.{0} ℚ_[p] (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :=
   BanachRep.of (padicComplexTateTwistContinuousRep p K i)
 
 end TauCeti
 
-/-- The Tate-twist scalar `τ ↦ PadicComplex.twist i τ.toRingEquiv` is continuous on
-`Gal(PadicAlgCl p / K)`. -/
+/-- The Tate-twist scalar
+{lean}`fun τ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p ↦ PadicComplex.twist i τ.toRingEquiv` is continuous
+on {lean}`Gal(PadicAlgCl p / K)`. -/
 @[fun_prop]
 theorem PadicComplex.continuous_twist (p : ℕ) [Fact p.Prime]
     {K : Type*} [Field K] [Algebra K (PadicAlgCl p)] (i : ℤ) :

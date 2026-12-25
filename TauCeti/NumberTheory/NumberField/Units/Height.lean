@@ -12,15 +12,17 @@ public import TauCeti.NumberTheory.Height.FiniteOrder
 import TauCeti.NumberTheory.Height.House
 import TauCeti.NumberTheory.Height.NumberField
 
+set_option doc.verso true
+
 /-!
 # Height zero and torsion units
 
 A unit of a number field has multiplicative height one, equivalently logarithmic height zero,
-exactly when it belongs to the torsion subgroup. Both relative and absolute heights detect
-this subgroup, which is also the kernel of the logarithmic embedding. Consequently every
-unit in a fundamental system has strictly positive logarithmic height. Conversely, the height of
-a unit `ζ ∏ j, u j ^ e j` with `ζ` torsion is bounded by its exponents `e j` and the houses of the
-`u j`.
+exactly when it belongs to the torsion subgroup. Both relative and absolute heights detect this
+subgroup, which is also the kernel of the logarithmic embedding. Consequently every unit in a
+fundamental system has strictly positive logarithmic height. Conversely, the height of a unit
+$`\zeta \prod_j u(j)^{e(j)}` with $`\zeta` torsion is bounded by its exponents $`e(j)` and the
+houses of the $`u(j)`.
 
 For a nonzero algebraic integer, height one likewise characterizes finite multiplicative
 order and implies that the integer is a unit.
@@ -100,8 +102,9 @@ theorem absLogHeight₁_pos {u : (𝓞 K)ˣ} (hu : u ∉ torsion K) :
     0 < absLogHeight₁ (u : K) :=
   Real.log_pos (one_lt_absMulHeight₁ hu)
 
-/-- A unit `ζ ∏ j, u j ^ e j` with `ζ` a root of unity and every `|e j| ≤ B` has relative height
-at most `[K : ℚ] * B * ∑ j, log (house (u j))`. -/
+/-- A unit $`\zeta \prod_j u(j)^{e(j)}` with {lean}`ζ` a root of unity and every $`|e j| \le B` has
+relative height at most $`[K : \mathbb{Q}] \cdot B \cdot \sum_j \log(\operatorname{house}(u(j)))`.
+-/
 theorem logHeight₁_mul_prod_zpow_le {ι : Type*} [Fintype ι] {u : ι → (𝓞 K)ˣ} {ζ : (𝓞 K)ˣ}
     (hζ : ζ ∈ torsion K) {e : ι → ℤ} {B : ℝ} (he : ∀ j, |(e j : ℝ)| ≤ B) :
     logHeight₁ ((ζ * ∏ j, u j ^ e j : (𝓞 K)ˣ) : K) ≤

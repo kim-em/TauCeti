@@ -9,55 +9,71 @@ public import TauCeti.NumberTheory.Padics.Complex.HodgeTate.RestrictScalars
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import TauCeti.LinearAlgebra.LinearIndependent.MonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of Hodge–Tate maps under restriction of scalars
 
-For a commutative `R₀`-algebra `R` with `PadicAlgCl p ⊗[R₀] R` totally split over `PadicAlgCl p`
-and an `R`-linear representation `ρ` of a monoid `Γ` on `T`, this file decomposes the eigenspace
-of `ζ ∈ R` with eigenvalue `w ∈ ℂ_[p]` inside the weight-`u` Hodge–Tate space
-`hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u` (for `γ₀ : R₀ →+* ℂ_[p]` compatible with
-`algebraMap R₀ (PadicAlgCl p)`), and derives `ℂ_[p]`-span dimension bounds and exact dimension
-formulas for weight-`u` `ζ`-eigenforms.
+For a commutative $`R_0`-algebra $`R` with $`\operatorname{PadicAlgCl}(p) \otimes_{R_0} R` totally
+split over {name}`PadicAlgCl` $`p` and an $`R`-linear representation $`\rho` of a monoid $`\Gamma`
+on $`T`, this file decomposes the eigenspace of $`\zeta \in R` with eigenvalue $`w \in \mathbb{C}_p`
+inside the weight-$`u` Hodge–Tate space
+$`\operatorname{hodgeTateMaps}(j, \operatorname{restrictScalars}(\rho, R_0), \gamma_0, u)` (for a
+ring homomorphism $`\gamma_0` from $`R_0` to $`\mathbb{C}_p` compatible with the structure map
+$`\operatorname{algebraMap} : R_0 \to \operatorname{PadicAlgCl}(p)`), and derives
+$`\mathbb{C}_p`-span dimension bounds and exact dimension formulas for weight-$`u`
+$`\zeta`-eigenforms.
 
 ## Main definitions and results
 
-* `PadicComplex.hodgeTateMaps.smulEigenspace`, `PadicComplex.hodgeTateMaps.mem_smulEigenspace_iff`:
-  the `PadicAlgCl p`-submodule of `hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u` consisting of maps
-  `f` satisfying `f (ζ • t) = w * f t` for all `t : T`, and its membership characterization.
-* `PadicComplex.hodgeTateMaps.forall_apply_smul_eq_iff`: a weight-`u` Hodge–Tate map satisfies
-  `f (ζ • t) = w * f t` for all `t` if and only if its `restrictScalarsEquiv` component vanishes
-  at every `φ : R →ₐ[R₀] PadicAlgCl p` with `(φ ζ : ℂ_[p]) ≠ w`.
-* `PadicComplex.hodgeTateMaps.smulEigenspaceEquiv`,
-  `PadicComplex.hodgeTateMaps.smulEigenspaceEquiv_apply`,
-  `PadicComplex.hodgeTateMaps.restrictScalarsEquiv_smulEigenspaceEquiv_symm`,
-  `PadicComplex.hodgeTateMaps.smulEigenspaceEquiv_symm_apply`: `PadicAlgCl p`-linear equivalence
-  identifying `smulEigenspace u ζ w` with the product of the weight-`u` Hodge–Tate spaces at
-  embeddings `φ` with `(φ ζ : ℂ_[p]) = w`, together with evaluation lemmas in both directions.
-* `PadicComplex.hodgeTateMaps.finite_smulEigenspace`,
-  `PadicComplex.hodgeTateMaps.finrank_smulEigenspace`: finite-dimensionality and exact
-  `PadicAlgCl p`-dimension of `smulEigenspace u ζ w` as the sum of `hodgeTateJump` over
-  `{φ | (φ ζ : ℂ_[p]) = w}`, assuming finite-dimensionality at those embeddings.
-* `PadicComplex.finrank_span_le_sum_hodgeTateJump_of_apply_smul_eq`: any set of weight-`u`
-  Hodge–Tate maps satisfying `f (ζ • t) = w * f t` spans over `ℂ_[p]` a space of dimension at most
-  `∑ φ with (φ ζ : ℂ_[p]) = w, hodgeTateJump j ρ ((algebraMap _ ℂ_[p]).comp φ.toRingHom) u`,
+* {forward}`PadicComplex.hodgeTateMaps.smulEigenspace`,
+  {forward}`PadicComplex.hodgeTateMaps.mem_smulEigenspace_iff`: the {name}`PadicAlgCl`
+  $`p`-submodule of
+  $`\operatorname{hodgeTateMaps}(j, \operatorname{restrictScalars}(\rho, R_0), \gamma_0, u)`
+  consisting of maps $`f` satisfying $`f(\zeta \cdot t) = w \cdot f(t)` for all $`t : T`, and its
+  membership characterization.
+* {forward}`PadicComplex.hodgeTateMaps.forall_apply_smul_eq_iff`: a weight-$`u` Hodge–Tate map
+  satisfies $`f(\zeta \cdot t) = w \cdot f(t)` for all $`t` if and only if its
+  {name (full := PadicComplex.hodgeTateMaps.restrictScalarsEquiv)}`restrictScalarsEquiv` component
+  vanishes at every $`\varphi`, an $`R_0`-algebra homomorphism from $`R` to {name}`PadicAlgCl` $`p`,
+  with $`(\varphi \zeta : \mathbb{C}_p) \ne w`.
+* {forward}`PadicComplex.hodgeTateMaps.smulEigenspaceEquiv`,
+  {forward}`PadicComplex.hodgeTateMaps.smulEigenspaceEquiv_apply`,
+  {forward}`PadicComplex.hodgeTateMaps.restrictScalarsEquiv_smulEigenspaceEquiv_symm`,
+  {forward}`PadicComplex.hodgeTateMaps.smulEigenspaceEquiv_symm_apply`: {name}`PadicAlgCl`
+  $`p`-linear equivalence identifying $`\operatorname{smulEigenspace}(u, \zeta, w)` with the product
+  of the weight-$`u` Hodge–Tate spaces at embeddings $`\varphi` with
+  $`(\varphi \zeta : \mathbb{C}_p) = w`, together with evaluation lemmas in both directions.
+* {forward}`PadicComplex.hodgeTateMaps.finite_smulEigenspace`,
+  {forward}`PadicComplex.hodgeTateMaps.finrank_smulEigenspace`: finite-dimensionality and exact
+  {name}`PadicAlgCl` $`p`-dimension of $`\operatorname{smulEigenspace}(u, \zeta, w)` as the sum of
+  {name}`PadicComplex.hodgeTateJump` over $`\{\varphi \mid (\varphi \zeta : \mathbb{C}_p) = w\}`,
   assuming finite-dimensionality at those embeddings.
-* `PadicComplex.finrank_span_smulEigenspace`: when `Set.range j ∈ 𝓝 1` and assuming
-  finite-dimensionality at those embeddings, the `ℂ_[p]`-span of the full eigenspace attains this
-  bound with equality.
+* {forward}`PadicComplex.finrank_span_le_sum_hodgeTateJump_of_apply_smul_eq`: any set of weight-$`u`
+  Hodge–Tate maps satisfying $`f(\zeta \cdot t) = w \cdot f(t)` spans over $`\mathbb{C}_p` a space
+  of dimension at most
+  $`\sum_{\varphi : (\varphi \zeta : \mathbb{C}_p) = w} \operatorname{hodgeTateJump}(j, \rho, \operatorname{algebraMap} \circ \varphi, u)`,
+  assuming finite-dimensionality at those embeddings.
+* {forward}`PadicComplex.finrank_span_smulEigenspace`: when the range of $`j` is a neighbourhood of
+  $`1` and assuming finite-dimensionality at those embeddings, the $`\mathbb{C}_p`-span of the full
+  eigenspace attains this bound with equality.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), Exp. III.
-* O. Brinon, B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), Exp. III.
+* O. Brinon, B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean`
-(`New.Period.IsPotentiallyCrystalline.sum_jump_eq_jump_overZp`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean][HodgeTateJumps]
+(the source's lemma summing Hodge–Tate jumps over embeddings).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HodgeTateJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
 -/
 
 public section
@@ -71,8 +87,9 @@ variable {p : ℕ} [Fact p.Prime] {Γ R₀ R T : Type*} [Monoid Γ] [CommRing R�
   [Algebra R₀ R] [AddCommMonoid T] [Module R₀ T] [Module R T] [IsScalarTower R₀ R T]
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {ρ : Representation R Γ T} {γ₀ : R₀ →+* ℂ_[p]}
 
-/-- The `PadicAlgCl p`-submodule of weight-`u` Hodge–Tate maps for `ρ.restrictScalars R₀` on which
-scalar multiplication by `ζ : R` acts as multiplication by `w : ℂ_[p]`. -/
+/-- The {lean}`PadicAlgCl p`-submodule of weight-{lean}`u` Hodge–Tate maps for
+{lean}`ρ.restrictScalars R₀` on which scalar multiplication by $`\zeta : R` acts as multiplication
+by $`w : \mathbb{C}_p`. -/
 def hodgeTateMaps.smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p]) :
     Submodule (PadicAlgCl p) (hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) where
   carrier := {f | ∀ t : T, f.val (ζ • t) = w * f.val t}
@@ -82,7 +99,8 @@ def hodgeTateMaps.smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p]) :
     simp only [Submodule.coe_smul_of_tower, LinearMap.smul_apply, Algebra.smul_def, hf t]
     ring
 
-/-- Membership in `hodgeTateMaps.smulEigenspace u ζ w`. -/
+/-- Membership in
+{lean}`hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w`. -/
 @[simp]
 theorem hodgeTateMaps.mem_smulEigenspace_iff (u : ℤ) (ζ : R) (w : ℂ_[p])
     {f : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u} :
@@ -97,10 +115,11 @@ variable [Algebra R₀ (PadicAlgCl p)]
   [Fintype (R →ₐ[R₀] PadicAlgCl p)]
   [Algebra.IsFiniteSplit (PadicAlgCl p) (PadicAlgCl p ⊗[R₀] R)]
 
-/-- Under restriction of scalars for a totally split algebra `PadicAlgCl p ⊗[R₀] R`, a weight-`u`
-Hodge–Tate map satisfies `f (ζ • t) = w * f t` for all `t` if and only if its
-`restrictScalarsEquiv` component vanishes at every embedding `φ : R →ₐ[R₀] PadicAlgCl p` with
-`(φ ζ : ℂ_[p]) ≠ w`. -/
+/-- Under restriction of scalars for a totally split algebra {lean}`PadicAlgCl p ⊗[R₀] R`, a
+weight-{lean}`u` Hodge–Tate map satisfies $`f(\zeta \cdot t) = w \cdot f(t)` for all $`t` if and
+only if its {name (full := PadicComplex.hodgeTateMaps.restrictScalarsEquiv)}`restrictScalarsEquiv`
+component vanishes at every embedding $`\varphi`, an $`R_0`-algebra homomorphism from $`R` to
+{name}`PadicAlgCl` $`p`, with $`(\varphi \zeta : \mathbb{C}_p) \ne w`. -/
 theorem hodgeTateMaps.forall_apply_smul_eq_iff (u : ℤ) (ζ : R) (w : ℂ_[p])
     (f : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :
     (∀ t : T, f.val (ζ • t) = w * f.val t) ↔
@@ -133,9 +152,10 @@ theorem hodgeTateMaps.forall_apply_smul_eq_iff (u : ℤ) (ζ : R) (w : ℂ_[p])
     · simp [hg φ hφ]
 
 open Classical in
-/-- `PadicAlgCl p`-linear equivalence identifying the `ζ`-eigenspace of weight-`u` Hodge–Tate maps
-for `ρ.restrictScalars R₀` with the product of the weight-`u` Hodge–Tate spaces over all embeddings
-`φ : R →ₐ[R₀] PadicAlgCl p` satisfying `(φ ζ : ℂ_[p]) = w`. -/
+/-- {lean}`PadicAlgCl p`-linear equivalence identifying the {lean}`ζ`-eigenspace of weight-{lean}`u`
+Hodge–Tate maps for {lean}`ρ.restrictScalars R₀` with the product of the weight-{lean}`u` Hodge–Tate
+spaces over all embeddings $`\varphi`, an $`R_0`-algebra homomorphism from $`R` to
+{name}`PadicAlgCl` $`p`, satisfying $`(\varphi \zeta : \mathbb{C}_p) = w`. -/
 noncomputable def hodgeTateMaps.smulEigenspaceEquiv (u : ℤ) (ζ : R) (w : ℂ_[p]) :
     hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w ≃ₗ[PadicAlgCl p]
       ∀ φ : {φ : R →ₐ[R₀] PadicAlgCl p // algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w},
@@ -154,8 +174,9 @@ noncomputable def hodgeTateMaps.smulEigenspaceEquiv (u : ℤ) (ζ : R) (w : ℂ_
       (J := {φ : R →ₐ[R₀] PadicAlgCl p | algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w}ᶜ)
       disjoint_compl_right (by simp))
 
-/-- The forward map of `hodgeTateMaps.smulEigenspaceEquiv` restricts `restrictScalarsEquiv` to
-embeddings `φ` with `(φ ζ : ℂ_[p]) = w`. -/
+/-- The forward map of {name}`hodgeTateMaps.smulEigenspaceEquiv` restricts
+{name (full := PadicComplex.hodgeTateMaps.restrictScalarsEquiv)}`restrictScalarsEquiv` to embeddings
+{lean}`φ` with $`(\varphi \zeta : \mathbb{C}_p) = w`. -/
 @[simp]
 theorem hodgeTateMaps.smulEigenspaceEquiv_apply (u : ℤ) (ζ : R) (w : ℂ_[p])
     (f : hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w)
@@ -164,8 +185,10 @@ theorem hodgeTateMaps.smulEigenspaceEquiv_apply (u : ℤ) (ζ : R) (w : ℂ_[p])
       hodgeTateMaps.restrictScalarsEquiv (R₀ := R₀) u f.val φ.val := by
   rfl
 
-/-- The `restrictScalarsEquiv` components of `(smulEigenspaceEquiv u ζ w).symm g` agree with `g` at
-embeddings `φ` with `(φ ζ : ℂ_[p]) = w` and vanish elsewhere. -/
+/-- The {name (full := PadicComplex.hodgeTateMaps.restrictScalarsEquiv)}`restrictScalarsEquiv`
+components of
+{lean}`(hodgeTateMaps.smulEigenspaceEquiv (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w).symm g`
+agree with {lean}`g` at embeddings {lean}`φ` with {lean}`(φ ζ : ℂ_[p]) = w` and vanish elsewhere. -/
 @[simp]
 theorem hodgeTateMaps.restrictScalarsEquiv_smulEigenspaceEquiv_symm (u : ℤ) (ζ : R) (w : ℂ_[p])
     [DecidablePred fun φ : R →ₐ[R₀] PadicAlgCl p ↦ algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w]
@@ -185,8 +208,8 @@ theorem hodgeTateMaps.restrictScalarsEquiv_smulEigenspaceEquiv_symm (u : ℤ) (�
       ((hodgeTateMaps.smulEigenspaceEquiv (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀)
         u ζ w).symm g).property φ hφ]
 
-/-- The inverse of `hodgeTateMaps.smulEigenspaceEquiv` sums the component Hodge–Tate maps over all
-embeddings `φ` with `(φ ζ : ℂ_[p]) = w`. -/
+/-- The inverse of {name}`hodgeTateMaps.smulEigenspaceEquiv` sums the component Hodge–Tate maps over
+all embeddings $`\varphi` with $`(\varphi \zeta : \mathbb{C}_p) = w`. -/
 @[simp]
 theorem hodgeTateMaps.smulEigenspaceEquiv_symm_apply (u : ℤ) (ζ : R) (w : ℂ_[p])
     [DecidablePred fun φ : R →ₐ[R₀] PadicAlgCl p ↦ algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w]
@@ -220,9 +243,10 @@ theorem hodgeTateMaps.smulEigenspaceEquiv_symm_apply (u : ℤ) (ζ : R) (w : ℂ
   exact Finset.sum_congr rfl fun φ _ ↦ dite_eq_left φ.property
 
 omit [Fintype (R →ₐ[R₀] PadicAlgCl p)] in
-/-- The `ζ`-eigenspace `hodgeTateMaps.smulEigenspace u ζ w` is finite-dimensional over
-`PadicAlgCl p`, assuming the Hodge–Tate spaces at embeddings with `(φ ζ : ℂ_[p]) = w` are
-finite-dimensional over `PadicAlgCl p`. -/
+/-- The {lean}`ζ`-eigenspace
+{lean}`hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w` is
+finite-dimensional over {lean}`PadicAlgCl p`, assuming the Hodge–Tate spaces at embeddings with
+$`(\varphi \zeta : \mathbb{C}_p) = w` are finite-dimensional over {lean}`PadicAlgCl p`. -/
 theorem hodgeTateMaps.finite_smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p])
     [Finite (R →ₐ[R₀] PadicAlgCl p)]
     [∀ φ : {φ : R →ₐ[R₀] PadicAlgCl p // algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w},
@@ -235,10 +259,12 @@ theorem hodgeTateMaps.finite_smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p])
   have := Fintype.ofFinite (R →ₐ[R₀] PadicAlgCl p)
   exact Module.Finite.equiv (hodgeTateMaps.smulEigenspaceEquiv (R₀ := R₀) u ζ w).symm
 
-/-- The `PadicAlgCl p`-dimension of the `ζ`-eigenspace `hodgeTateMaps.smulEigenspace u ζ w` equals
-the sum of `hodgeTateJump` over all embeddings `φ : R →ₐ[R₀] PadicAlgCl p` with
-`(φ ζ : ℂ_[p]) = w`, assuming the Hodge–Tate spaces at embeddings with `(φ ζ : ℂ_[p]) = w` are
-finite-dimensional over `PadicAlgCl p`. -/
+/-- The {lean}`PadicAlgCl p`-dimension of the {lean}`ζ`-eigenspace
+{lean}`hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w` equals the sum of
+{name}`hodgeTateJump` over all embeddings $`\varphi`, an $`R_0`-algebra homomorphism from $`R` to
+{name}`PadicAlgCl` $`p`, with $`(\varphi \zeta : \mathbb{C}_p) = w`, assuming the Hodge–Tate spaces
+at embeddings with $`(\varphi \zeta : \mathbb{C}_p) = w` are finite-dimensional over
+{lean}`PadicAlgCl p`. -/
 theorem hodgeTateMaps.finrank_smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p])
     [DecidablePred fun φ : R →ₐ[R₀] PadicAlgCl p ↦ algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w]
     [∀ φ : {φ : R →ₐ[R₀] PadicAlgCl p // algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w},
@@ -258,10 +284,12 @@ theorem hodgeTateMaps.finrank_smulEigenspace (u : ℤ) (ζ : R) (w : ℂ_[p])
     (fun φ : R →ₐ[R₀] PadicAlgCl p ↦
       hodgeTateJump j ρ ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (φ : R →+* PadicAlgCl p)) u)).symm
 
-/-- Any set of weight-`u` Hodge–Tate maps for `ρ.restrictScalars R₀` satisfying
-`f (ζ • t) = w * f t` spans over `ℂ_[p]` a space of dimension at most the sum of `hodgeTateJump`
-over all embeddings `φ : R →ₐ[R₀] PadicAlgCl p` with `(φ ζ : ℂ_[p]) = w`, assuming the Hodge–Tate
-spaces at embeddings with `(φ ζ : ℂ_[p]) = w` are finite-dimensional over `PadicAlgCl p`. -/
+/-- Any set of weight-{lean}`u` Hodge–Tate maps for {lean}`ρ.restrictScalars R₀` satisfying
+$`f(\zeta \cdot t) = w \cdot f(t)` spans over $`\mathbb{C}_p` a space of dimension at most the sum
+of {name}`hodgeTateJump` over all embeddings $`\varphi`, an $`R_0`-algebra homomorphism from $`R` to
+{name}`PadicAlgCl` $`p`, with $`(\varphi \zeta : \mathbb{C}_p) = w`, assuming the Hodge–Tate spaces
+at embeddings with $`(\varphi \zeta : \mathbb{C}_p) = w` are finite-dimensional over
+{lean}`PadicAlgCl p`. -/
 theorem finrank_span_le_sum_hodgeTateJump_of_apply_smul_eq (u : ℤ) (ζ : R) (w : ℂ_[p])
     [DecidablePred fun φ : R →ₐ[R₀] PadicAlgCl p ↦ algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w]
     [∀ φ : {φ : R →ₐ[R₀] PadicAlgCl p // algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w},
@@ -292,10 +320,12 @@ theorem finrank_span_le_sum_hodgeTateJump_of_apply_smul_eq (u : ℤ) (ζ : R) (w
           hodgeTateJump j ρ ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (φ : R →+* PadicAlgCl p)) u :=
         hodgeTateMaps.finrank_smulEigenspace u ζ w
 
-/-- When `Set.range j ∈ 𝓝 1` and the Hodge–Tate spaces at embeddings with `(φ ζ : ℂ_[p]) = w` are
-finite-dimensional over `PadicAlgCl p`, the `ℂ_[p]`-span of the full `ζ`-eigenspace
-`hodgeTateMaps.smulEigenspace u ζ w` has dimension equal to the sum of `hodgeTateJump` over all
-embeddings `φ : R →ₐ[R₀] PadicAlgCl p` with `(φ ζ : ℂ_[p]) = w`. -/
+/-- When {lean}`Set.range j ∈ 𝓝 1` and the Hodge–Tate spaces at embeddings with
+$`(\varphi \zeta : \mathbb{C}_p) = w` are finite-dimensional over {lean}`PadicAlgCl p`, the
+$`\mathbb{C}_p`-span of the full {lean}`ζ`-eigenspace
+{lean}`hodgeTateMaps.smulEigenspace (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u ζ w` has dimension
+equal to the sum of {name}`hodgeTateJump` over all embeddings $`\varphi`, an $`R_0`-algebra
+homomorphism from $`R` to {name}`PadicAlgCl` $`p`, with $`(\varphi \zeta : \mathbb{C}_p) = w`. -/
 theorem finrank_span_smulEigenspace (hj : Set.range j ∈ 𝓝 1) (u : ℤ) (ζ : R) (w : ℂ_[p])
     [DecidablePred fun φ : R →ₐ[R₀] PadicAlgCl p ↦ algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w]
     [∀ φ : {φ : R →ₐ[R₀] PadicAlgCl p // algebraMap (PadicAlgCl p) ℂ_[p] (φ ζ) = w},

@@ -10,21 +10,27 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic
 public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic conjugation of explicit ideals
 
-Let `K` be a quadratic number field with an algebraic integer generator `θ` of minimal polynomial
-`X² - d`, and let `σ = NumberField.ringOfIntegersQuadraticConj` be the quadratic conjugation of
-`𝓞 K`. This file records how `σ` acts on the explicit generators and ideals of `𝓞 K`:
+Let $`K` be a quadratic number field with an algebraic integer generator $`\theta` of minimal
+polynomial $`X^2 - d`, and let $`\sigma` = {name}`NumberField.ringOfIntegersQuadraticConj` be the
+quadratic conjugation of $`\mathcal{O} K`. This file records how $`\sigma` acts on the explicit
+generators and ideals of $`\mathcal{O} K`:
 
-* `NumberField.ringOfIntegersQuadraticConj_halfGen`: for `d ≡ 1 (mod 4)`, `σ` sends the
-  half-integer generator `η = (1 + θ)/2` to `1 - η`;
-* `QuadraticAlgebra.map_ringOfIntegersQuadraticConj_span_natCast_halfGen_sub`: in the model
-  `ℚ(√d)` with `d ≡ 1 (mod 4)`, `σ` maps `(p, η - r)` to `(p, η - (1 - r))`, the conjugate prime
-  ideal in the decomposition of `p`;
-* `NumberField.natCast_absNorm_span_singleton_eq_mul_ringOfIntegersQuadraticConj`: for `d < 0`,
-  the absolute norm of the principal ideal `(x)` is `x · σx`.
+* {forward}`NumberField.ringOfIntegersQuadraticConj_halfGen`: for
+  $`d \equiv 1 (\operatorname{mod}(4))`, $`\sigma` sends the half-integer generator
+  $`\eta = (1 + \theta)/2` to $`1 - \eta`;
+* {forward}`QuadraticAlgebra.map_ringOfIntegersQuadraticConj_span_natCast_halfGen_sub`: in the model
+  $`\mathbb{Q}(\sqrt{d})` with $`d \equiv 1 (\operatorname{mod}(4))`, $`\sigma` maps
+  $`(p, \eta - r)` to $`(p, \eta - (1 - r))`, the conjugate prime ideal in the decomposition of
+  $`p`;
+* {forward}`NumberField.natCast_absNorm_span_singleton_eq_mul_ringOfIntegersQuadraticConj`: for
+  $`d < 0`, the absolute norm of the principal ideal $`(x)` is $`x \cdot \sigma(x)`.
 -/
 
 public section
@@ -35,7 +41,8 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- Quadratic conjugation sends the half-integer generator `η = (1 + θ)/2` to `1 - η`. -/
+/-- Quadratic conjugation sends the half-integer generator $`\eta = (1 + \theta)/2` to $`1 - \eta`.
+-/
 @[simp] theorem ringOfIntegersQuadraticConj_halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd4 : d % 4 = 1) :
     ringOfIntegersQuadraticConj hmin hgen (halfGen hmin hd4) = 1 - halfGen hmin hd4 := by
@@ -46,8 +53,9 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
     quadraticConj_gen]
   ring
 
-/-- **The norm of a principal ideal in an imaginary quadratic field.** For a negative radicand
-`d`, the absolute norm of `(x)` is `x · σx`, where `σ` is the quadratic conjugation. -/
+/-- *The norm of a principal ideal in an imaginary quadratic field.* For a negative radicand
+{lean}`d`, the absolute norm of $`(x)` is $`x \cdot \sigma(x)`, where $`\sigma` is the quadratic
+conjugation. -/
 theorem natCast_absNorm_span_singleton_eq_mul_ringOfIntegersQuadraticConj
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : d < 0)
     (x : 𝓞 K) :
@@ -70,8 +78,9 @@ namespace QuadraticAlgebra
 
 variable {d r : ℤ} {p : ℕ} [Fact (¬ IsSquare d)]
 
-/-- For `d ≡ 1 (mod 4)`, quadratic conjugation maps the ideal `(p, η - r)` of `𝓞 ℚ(√d)` to
-`(p, η - (1 - r))`, where `η = (1 + √d)/2`. -/
+/-- For $`d \equiv 1 (\operatorname{mod}(4))`, quadratic conjugation maps the ideal $`(p, \eta - r)`
+of $`\mathcal{O} \mathbb{Q}(\sqrt{d})` to $`(p, \eta - (1 - r))`, where $`\eta = (1 + \sqrt{d})/2`.
+-/
 theorem map_ringOfIntegersQuadraticConj_span_natCast_halfGen_sub (hd4 : d % 4 = 1) :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
         halfGen minpoly_integralSqrt_omega hd4 - r}).map

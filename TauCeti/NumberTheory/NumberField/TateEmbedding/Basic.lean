@@ -10,56 +10,67 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import TauCeti.Analysis.SpecialFunctions.Complex.TwoPiI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The embedding space of a Tate twist and its integral coordinates
 
-Let `F` be a number field and `k` a natural number. Write `ℝ(k) = (2πi)^k ℝ` and
-`ℤ(k) = (2πi)^k ℤ` for the real and integral Tate twists inside `ℂ`. The *embedding Tate space*
-`tateEmbeddingSpace F k` is the real vector space of functions `v` on the complex embeddings of
-`F` with values in `ℝ(k)` that commute with complex conjugation, `v (conj σ) = conj (v σ)`; the
-*embedding Tate lattice* `tateEmbeddingLattice F k` consists of those with values in `ℤ(k)`.
-For `k = n - 1` these are the target `Vₙ(F)` of Borel's regulator on `K_{2n-1}(F)` and its
-coordinate lattice `Cₙ(F)` (Burgos, Proposition 9.22 and Corollary 9.23).
+Let $`F` be a number field and $`k` a natural number. Write $`\mathbb{R}(k) = (2\pi i)^k \mathbb{R}`
+and $`\mathbb{Z}(k) = (2\pi i)^k \mathbb{Z}` for the real and integral Tate twists inside
+$`\mathbb{C}`. The _embedding Tate space_ {forward}`TauCeti.NumberField.tateEmbeddingSpace` of $`F`
+and $`k` is the real vector space of functions $`v` on the complex embeddings of $`F` with values in
+$`\mathbb{R}(k)` that commute with complex conjugation,
+$`v(\operatorname{conj}(\sigma)) = \operatorname{conj}(v(\sigma))`; the _embedding Tate lattice_
+{forward}`TauCeti.NumberField.tateEmbeddingLattice` of $`F` and $`k` consists of those with values
+in $`\mathbb{Z}(k)`. For $`k = n - 1` these are the target $`V_n(F)` of Borel's regulator on
+$`K_{2n-1}(F)` and its coordinate lattice $`C_n(F)` (Burgos, Proposition 9.22 and Corollary 9.23).
 
-Dividing by `(2πi)^k` turns `v` into a real function with `v (conj σ) = (-1)^k v σ`: a real
-embedding contributes a coordinate only in even twist, and each pair of complex embeddings
-contributes one coordinate. Selecting `w.embedding` at every infinite place `w` that carries a
-coordinate gives a continuous linear equivalence with `ℝ^d`, where `d = r₁ + r₂` for even `k` and
-`d = r₂` for odd `k`, carrying the lattice onto `ℤ^d`. The space keeps the norm and topology it
-inherits from `(F →+* ℂ) → ℂ`; the equivalence is a homeomorphism for them, and the lattice has
-covolume `1` for the coordinate Haar measure transported from `ℝ^d`.
+Dividing by $`(2\pi i)^k` turns $`v` into a real function with
+$`v(\operatorname{conj}(\sigma)) = (-1)^k v(\sigma)`: a real embedding contributes a coordinate only
+in even twist, and each pair of complex embeddings contributes one coordinate. Selecting
+{name}`NumberField.InfinitePlace.embedding` of $`w` at every infinite place $`w` that carries a
+coordinate gives a continuous linear equivalence with $`\mathbb{R}^d`, where $`d = r_1 + r_2` for
+even $`k` and $`d = r_2` for odd $`k`, carrying the lattice onto $`\mathbb{Z}^d`. The space keeps
+the norm and topology it inherits from the complex-valued functions on the ring homomorphisms
+$`F \to \mathbb{C}`; the equivalence is a homeomorphism for them, and the lattice has covolume
+$`1` for the coordinate Haar measure transported from $`\mathbb{R}^d`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.tateEmbeddingSpace F k`: the conjugation-equivariant `ℝ(k)`-valued functions
-  on the complex embeddings of `F`, a real subspace of `(F →+* ℂ) → ℂ`.
-* `TauCeti.NumberField.tateEmbeddingLattice F k`: its `ℤ(k)`-valued elements.
-* `TauCeti.NumberField.tateEmbeddingCoord F k σ`: the real coordinate `v σ / (2πi)^k`.
-* `TauCeti.NumberField.tateEmbeddingCoordEquiv F k`: the continuous linear equivalence with
-  `TateEmbeddingIndex F k → ℝ` given by the coordinates at the embeddings `w.embedding`.
-* `TauCeti.NumberField.tateEmbeddingMeasure F k`: the coordinate Haar measure.
+* {forward}`TauCeti.NumberField.tateEmbeddingSpace` of $`F` and $`k`: the conjugation-equivariant
+  $`\mathbb{R}(k)`-valued functions on the complex embeddings of $`F`, a real subspace of the
+  complex-valued functions on the ring homomorphisms from $`F` to $`\mathbb{C}`.
+* {forward}`TauCeti.NumberField.tateEmbeddingLattice` of $`F` and $`k`:
+  its $`\mathbb{Z}(k)`-valued elements.
+* {forward}`TauCeti.NumberField.tateEmbeddingCoord` of $`F`, $`k` and $`\sigma`: the real
+  coordinate $`v(\sigma) / (2\pi i)^k`.
+* {forward}`TauCeti.NumberField.tateEmbeddingCoordEquiv` of $`F` and $`k`: the continuous linear
+  equivalence with $`\operatorname{TateEmbeddingIndex}(F, k) \to \mathbb{R}` given by the
+  coordinates at the embeddings {name}`NumberField.InfinitePlace.embedding` of $`w`.
+* {forward}`TauCeti.NumberField.tateEmbeddingMeasure` of $`F` and $`k`: the coordinate Haar measure.
 
 ## Main results
 
-* `TauCeti.NumberField.tateEmbeddingCoord_conjugate`: `v (conj σ)` has coordinate
-  `(-1)^k` times that of `v σ`.
-* `TauCeti.NumberField.finrank_tateEmbeddingSpace_of_even`,
-  `TauCeti.NumberField.finrank_tateEmbeddingSpace_of_odd`: the dimension is `r₁ + r₂` in even and
-  `r₂` in odd twist.
-* `TauCeti.NumberField.finrank_tateEmbeddingSpace_pred`: in twist `n - 1` for `1 ≤ n`, the
-  dimension is `r₂` for even `n` and `r₁ + r₂` for odd `n`.
-* `TauCeti.NumberField.tateEmbeddingSpace_ext_embedding`,
-  `TauCeti.NumberField.mem_tateEmbeddingLattice_iff_tateEmbeddingCoordEquiv`: the selected
+* {forward}`TauCeti.NumberField.tateEmbeddingCoord_conjugate`: $`v(\operatorname{conj}(\sigma))` has
+  coordinate $`(-1)^k` times that of $`v \sigma`.
+* {forward}`TauCeti.NumberField.finrank_tateEmbeddingSpace_of_even`,
+  {forward}`TauCeti.NumberField.finrank_tateEmbeddingSpace_of_odd`: the dimension is $`r_1 + r_2` in
+  even and $`r_2` in odd twist.
+* {forward}`TauCeti.NumberField.finrank_tateEmbeddingSpace_pred`: in twist $`n - 1` for $`1 \le n`,
+  the dimension is $`r_2` for even $`n` and $`r_1 + r_2` for odd $`n`.
+* {forward}`TauCeti.NumberField.tateEmbeddingSpace_ext_embedding`,
+  {forward}`TauCeti.NumberField.mem_tateEmbeddingLattice_iff_tateEmbeddingCoordEquiv`: the selected
   coordinates already determine an element, and their integrality characterizes the lattice.
-* `TauCeti.NumberField.covolume_tateEmbeddingLattice`: the lattice is a `ℤ`-lattice of covolume
-  `1` for the coordinate Haar measure.
-* `TauCeti.NumberField.measurePreserving_tateEmbeddingCoord`: the coordinates at any other choice
-  of one embedding per place also carry the coordinate Haar measure to Lebesgue measure.
+* {forward}`TauCeti.NumberField.covolume_tateEmbeddingLattice`: the lattice is a
+  $`\mathbb{Z}`-lattice of covolume $`1` for the coordinate Haar measure.
+* {forward}`TauCeti.NumberField.measurePreserving_tateEmbeddingCoord`: the coordinates at any other
+  choice of one embedding per place also carry the coordinate Haar measure to Lebesgue measure.
 
 ## References
 
-* J. I. Burgos Gil, *The regulators of Beilinson and Borel*, CRM Monograph Series 15, American
+* J. I. Burgos Gil, _The regulators of Beilinson and Borel_, CRM Monograph Series 15, American
   Mathematical Society, 2002, Proposition 9.22 and Corollary 9.23.
 -/
 
@@ -73,9 +84,9 @@ namespace TauCeti.NumberField
 
 variable (F : Type*) [Field F] (k : ℕ)
 
-/-- The conjugation-equivariant functions on the complex embeddings of `F` with values in the
-real Tate twist `ℝ(k) = (2πi)^k ℝ`. For `k = n - 1` this is the target `Vₙ(F)` of Borel's
-regulator on `K_{2n-1}(F)`. -/
+/-- The conjugation-equivariant functions on the complex embeddings of {lean}`F` with values in the
+real Tate twist $`\mathbb{R}(k) = (2\pi i)^k \mathbb{R}`. For $`k = n - 1` this is the target
+$`V_n(F)` of Borel's regulator on $`K_{2n-1}(F)`. -/
 def tateEmbeddingSpace : Submodule ℝ ((F →+* ℂ) → ℂ) where
   carrier := {v | (∀ σ, ∃ r : ℝ, v σ = r * (2 * Real.pi * Complex.I) ^ k) ∧
     ∀ σ, v (ComplexEmbedding.conjugate σ) = conj (v σ)}
@@ -100,8 +111,8 @@ theorem mem_tateEmbeddingSpace_iff {v : (F →+* ℂ) → ℂ} :
         ∀ σ, v (ComplexEmbedding.conjugate σ) = conj (v σ) :=
   Iff.rfl
 
-/-- The real coordinate `v σ / (2πi)^k` of an element of the embedding Tate space at a complex
-embedding `σ`. -/
+/-- The real coordinate $`v(\sigma) / (2\pi i)^k` of an element of the embedding Tate space at a
+complex embedding {lean}`σ`. -/
 def tateEmbeddingCoord (σ : F →+* ℂ) : tateEmbeddingSpace F k →ₗ[ℝ] ℝ where
   toFun v := ((v : (F →+* ℂ) → ℂ) σ / (2 * Real.pi * Complex.I) ^ k).re
   map_add' v v' := by simp [add_div]
@@ -114,8 +125,8 @@ theorem tateEmbeddingCoord_apply (σ : F →+* ℂ) (v : tateEmbeddingSpace F k)
       ((v : (F →+* ℂ) → ℂ) σ / (2 * Real.pi * Complex.I) ^ k).re :=
   (rfl)
 
-/-- An element of the embedding Tate space takes the value `r * (2πi)^k` at `σ`, where `r` is its
-coordinate at `σ`. -/
+/-- An element of the embedding Tate space takes the value $`r \cdot (2\pi i)^k` at {lean}`σ`, where
+$`r` is its coordinate at {lean}`σ`. -/
 theorem ofReal_tateEmbeddingCoord_mul_two_pi_I_pow (v : tateEmbeddingSpace F k) (σ : F →+* ℂ) :
     (tateEmbeddingCoord F k σ v : ℂ) * (2 * Real.pi * Complex.I) ^ k =
       (v : (F →+* ℂ) → ℂ) σ := by
@@ -123,7 +134,8 @@ theorem ofReal_tateEmbeddingCoord_mul_two_pi_I_pow (v : tateEmbeddingSpace F k) 
   have h : (2 * Real.pi * Complex.I : ℂ) ^ k ≠ 0 := pow_ne_zero _ Complex.two_pi_I_ne_zero
   simp [tateEmbeddingCoord, hr, h]
 
-/-- The coordinate of `v` at `σ` is `r` exactly when `v σ = r * (2πi)^k`. -/
+/-- The coordinate of {lean}`v` at {lean}`σ` is {lean}`r` exactly when
+$`v(\sigma) = r \cdot (2\pi i)^k`. -/
 theorem tateEmbeddingCoord_eq_iff {v : tateEmbeddingSpace F k} {σ : F →+* ℂ} {r : ℝ} :
     tateEmbeddingCoord F k σ v = r ↔
       (v : (F →+* ℂ) → ℂ) σ = r * (2 * Real.pi * Complex.I) ^ k := by
@@ -137,7 +149,7 @@ theorem tateEmbeddingSpace_ext {v v' : tateEmbeddingSpace F k}
   rw [← ofReal_tateEmbeddingCoord_mul_two_pi_I_pow, ← ofReal_tateEmbeddingCoord_mul_two_pi_I_pow,
     h]
 
-/-- Replacing an embedding by its complex conjugate multiplies the coordinate by `(-1)^k`. -/
+/-- Replacing an embedding by its complex conjugate multiplies the coordinate by $`(-1)^k`. -/
 @[simp]
 theorem tateEmbeddingCoord_conjugate (v : tateEmbeddingSpace F k) (σ : F →+* ℂ) :
     tateEmbeddingCoord F k (ComplexEmbedding.conjugate σ) v =
@@ -148,7 +160,8 @@ theorem tateEmbeddingCoord_conjugate (v : tateEmbeddingSpace F k) (σ : F →+* 
   push_cast
   ring
 
-/-- The coordinate at `σ` is `(-1)^k` times the coordinate at the complex conjugate of `σ`. -/
+/-- The coordinate at {lean}`σ` is $`(-1)^k` times the coordinate at the complex conjugate of
+{lean}`σ`. -/
 theorem tateEmbeddingCoord_eq_neg_one_pow_mul_conjugate (v : tateEmbeddingSpace F k)
     (σ : F →+* ℂ) :
     tateEmbeddingCoord F k σ v =
@@ -163,8 +176,8 @@ theorem tateEmbeddingCoord_eq_zero_of_isReal (hk : Odd k) (v : tateEmbeddingSpac
   rw [ComplexEmbedding.isReal_iff.mp hσ, hk.neg_one_pow] at h
   linarith
 
-/-- The coordinate at an embedding `σ` equals the coordinate at the chosen embedding
-`(mk σ).embedding` of its place, or is `(-1)^k` times it. -/
+/-- The coordinate at an embedding {lean}`σ` equals the coordinate at the chosen embedding
+{lean}`(mk σ).embedding` of its place, or is $`(-1)^k` times it. -/
 theorem tateEmbeddingCoord_eq_or_eq_neg_one_pow_mul (v : tateEmbeddingSpace F k) (σ : F →+* ℂ) :
     tateEmbeddingCoord F k σ v = tateEmbeddingCoord F k (mk σ).embedding v ∨
       tateEmbeddingCoord F k σ v = (-1) ^ k * tateEmbeddingCoord F k (mk σ).embedding v := by
@@ -174,13 +187,13 @@ theorem tateEmbeddingCoord_eq_or_eq_neg_one_pow_mul (v : tateEmbeddingSpace F k)
 
 variable (F k)
 
-/-- The infinite places of `F` that carry a coordinate of `tateEmbeddingSpace F k`: every place in
-even twist, and only the complex places in odd twist. -/
+/-- The infinite places of {lean}`F` that carry a coordinate of {lean}`tateEmbeddingSpace F k`:
+every place in even twist, and only the complex places in odd twist. -/
 abbrev TateEmbeddingIndex : Type _ := {w : InfinitePlace F // Even k ∨ w.IsComplex}
 
 variable {F k}
 
-/-- If `σ` is not real or the twist is even, its place carries a coordinate. -/
+/-- If {lean}`σ` is not real or the twist is even, its place carries a coordinate. -/
 private theorem even_or_isComplex_mk {σ : F →+* ℂ} (h : Even k ∨ ¬ComplexEmbedding.IsReal σ) :
     Even k ∨ (mk σ).IsComplex := by
   rwa [isComplex_mk_iff]
@@ -217,7 +230,7 @@ private theorem extendCoord_embedding (c : TateEmbeddingIndex F k → ℝ)
   simp [extendCoord, placeCoord, mk_embedding, w.property]
 
 /-- The element of the embedding Tate space with prescribed coordinates at the chosen embeddings
-`w.embedding`. -/
+{name}`NumberField.InfinitePlace.embedding` of $`w`. -/
 private def ofCoord (c : TateEmbeddingIndex F k → ℝ) : tateEmbeddingSpace F k :=
   ⟨fun σ ↦ (extendCoord c σ : ℂ) * (2 * Real.pi * Complex.I) ^ k,
     fun σ ↦ ⟨_, rfl⟩, fun σ ↦ by
@@ -247,8 +260,9 @@ variable (F k) [NumberField F]
 
 instance : Fintype (TateEmbeddingIndex F k) := Fintype.ofFinite _
 
-/-- The coordinates at the embeddings `w.embedding` of the infinite places carrying a
-coordinate identify the embedding Tate space with `ℝ^d`. -/
+/-- The coordinates at the embeddings {name}`NumberField.InfinitePlace.embedding` of
+the infinite places $`w` carrying a coordinate identify the embedding Tate space
+with $`\mathbb{R}^d`. -/
 def tateEmbeddingCoordEquiv : tateEmbeddingSpace F k ≃L[ℝ] (TateEmbeddingIndex F k → ℝ) :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun v w := tateEmbeddingCoord F k w.val.embedding v
@@ -276,7 +290,7 @@ theorem tateEmbeddingCoord_tateEmbeddingCoordEquiv_symm (c : TateEmbeddingIndex 
   congr_fun ((tateEmbeddingCoordEquiv F k).apply_symm_apply c) w
 
 /-- Two elements of the embedding Tate space with the same coordinates at the chosen embeddings
-`w.embedding` are equal. -/
+{name}`NumberField.InfinitePlace.embedding` of $`w` are equal. -/
 theorem tateEmbeddingSpace_ext_embedding {v v' : tateEmbeddingSpace F k}
     (h : ∀ w : TateEmbeddingIndex F k,
       tateEmbeddingCoord F k w.val.embedding v = tateEmbeddingCoord F k w.val.embedding v') :
@@ -290,13 +304,13 @@ theorem finrank_tateEmbeddingSpace :
     finrank ℝ (tateEmbeddingSpace F k) = Fintype.card (TateEmbeddingIndex F k) := by
   rw [(tateEmbeddingCoordEquiv F k).toLinearEquiv.finrank_eq, Module.finrank_fintype_fun_eq_card]
 
-/-- In even twist the embedding Tate space has dimension `r₁ + r₂`. -/
+/-- In even twist the embedding Tate space has dimension $`r_1 + r_2`. -/
 theorem finrank_tateEmbeddingSpace_of_even (hk : Even k) :
     finrank ℝ (tateEmbeddingSpace F k) = nrRealPlaces F + nrComplexPlaces F := by
   rw [finrank_tateEmbeddingSpace, ← card_eq_nrRealPlaces_add_nrComplexPlaces]
   exact Fintype.card_congr (Equiv.subtypeUnivEquiv fun _ ↦ Or.inl hk)
 
-/-- In odd twist the embedding Tate space has dimension `r₂`. -/
+/-- In odd twist the embedding Tate space has dimension $`r_2`. -/
 theorem finrank_tateEmbeddingSpace_of_odd (hk : Odd k) :
     finrank ℝ (tateEmbeddingSpace F k) = nrComplexPlaces F := by
   rw [finrank_tateEmbeddingSpace, Fintype.card_eq_nat_card, nrComplexPlaces,
@@ -304,8 +318,8 @@ theorem finrank_tateEmbeddingSpace_of_odd (hk : Odd k) :
   exact Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ by simp [Nat.not_even_iff_odd.mpr hk])
 
 variable (F) in
-/-- In twist `n - 1` for `1 ≤ n`, the embedding Tate space has dimension `r₂` for even `n`
-and `r₁ + r₂` for odd `n`. -/
+/-- In twist $`n - 1` for $`1 \le n`, the embedding Tate space has dimension $`r_2` for even
+{lean}`n` and $`r_1 + r_2` for odd {lean}`n`. -/
 theorem finrank_tateEmbeddingSpace_pred {n : ℕ} (hn : 1 ≤ n) :
     finrank ℝ (tateEmbeddingSpace F (n - 1)) =
       (if Even n then 0 else nrRealPlaces F) + nrComplexPlaces F := by
@@ -320,8 +334,9 @@ theorem finrank_tateEmbeddingSpace_pred {n : ℕ} (hn : 1 ≤ n) :
     simp [Nat.not_even_iff_odd.mpr ho, finrank_tateEmbeddingSpace_of_even (F := F) h]
 
 variable (F k) in
-/-- The embedding Tate lattice: the elements of the embedding Tate space with values in the
-integral Tate twist `ℤ(k) = (2πi)^k ℤ`. For `k = n - 1` this is the coordinate lattice `Cₙ(F)`. -/
+/-- The embedding Tate lattice: the elements of the embedding Tate space with values in the integral
+Tate twist $`\mathbb{Z}(k) = (2\pi i)^k \mathbb{Z}`. For $`k = n - 1` this is the coordinate lattice
+$`C_n(F)`. -/
 def tateEmbeddingLattice : Submodule ℤ (tateEmbeddingSpace F k) where
   carrier := {v | ∀ σ, ∃ m : ℤ, (v : (F →+* ℂ) → ℂ) σ = m * (2 * Real.pi * Complex.I) ^ k}
   add_mem' := by
@@ -349,8 +364,9 @@ theorem mem_tateEmbeddingLattice_iff_tateEmbeddingCoord {v : tateEmbeddingSpace 
     v ∈ tateEmbeddingLattice F k ↔ ∀ σ, ∃ m : ℤ, tateEmbeddingCoord F k σ v = m := by
   simp only [mem_tateEmbeddingLattice_iff, tateEmbeddingCoord_eq_iff, Complex.ofReal_intCast]
 
-/-- Integrality of the coordinates at the chosen embeddings `w.embedding` already characterizes
-the embedding Tate lattice. -/
+/-- Integrality of the coordinates at the chosen embeddings
+{name}`NumberField.InfinitePlace.embedding` of $`w` already characterizes the embedding Tate
+lattice. -/
 theorem mem_tateEmbeddingLattice_iff_tateEmbeddingCoordEquiv {v : tateEmbeddingSpace F k} :
     v ∈ tateEmbeddingLattice F k ↔
       ∀ w : TateEmbeddingIndex F k, ∃ m : ℤ, tateEmbeddingCoordEquiv F k v w = m := by
@@ -367,7 +383,7 @@ theorem mem_tateEmbeddingLattice_iff_tateEmbeddingCoordEquiv {v : tateEmbeddingS
 
 variable (F k) in
 /-- The coordinate equivalence identifies the embedding Tate lattice with the standard lattice
-`ℤ^d`. -/
+$`\mathbb{Z}^d`. -/
 theorem tateEmbeddingLattice_eq_comap :
     tateEmbeddingLattice F k = ZLattice.comap ℝ
       (Submodule.span ℤ (Set.range (Pi.basisFun ℝ (TateEmbeddingIndex F k))))
@@ -388,7 +404,7 @@ instance : IsZLattice ℝ (tateEmbeddingLattice F k) where
 
 variable (F k) in
 /-- The coordinate Haar measure on the embedding Tate space: the image of Lebesgue measure on
-`ℝ^d` under the inverse of the coordinate equivalence. -/
+$`\mathbb{R}^d` under the inverse of the coordinate equivalence. -/
 def tateEmbeddingMeasure : Measure (tateEmbeddingSpace F k) :=
   Measure.map (tateEmbeddingCoordEquiv F k).symm volume
 
@@ -405,7 +421,7 @@ theorem measurePreserving_tateEmbeddingCoordEquiv :
   simp
 
 variable (F k) in
-/-- The embedding Tate lattice has covolume `1` for the coordinate Haar measure. -/
+/-- The embedding Tate lattice has covolume $`1` for the coordinate Haar measure. -/
 theorem covolume_tateEmbeddingLattice :
     ZLattice.covolume (tateEmbeddingLattice F k) (tateEmbeddingMeasure F k) = 1 := by
   classical
@@ -414,9 +430,9 @@ theorem covolume_tateEmbeddingLattice :
     _ volume (ZSpan.isAddFundamentalDomain (Pi.basisFun ℝ (TateEmbeddingIndex F k)) volume),
     ZSpan.volume_real_fundamentalDomain, ← Pi.basisFun_det_apply, Basis.det_self, abs_one]
 
-/-- For any choice `s` of one embedding at each infinite place, the coordinates at the embeddings
-`s w` carry the coordinate Haar measure to Lebesgue measure: changing the embedding chosen at a
-complex place only multiplies its coordinate by `(-1)^k`. -/
+/-- For any choice {lean}`s` of one embedding at each infinite place, the coordinates at the
+embeddings $`s(w)` carry the coordinate Haar measure to Lebesgue measure: changing the embedding
+chosen at a complex place only multiplies its coordinate by $`(-1)^k`. -/
 theorem measurePreserving_tateEmbeddingCoord (s : InfinitePlace F → F →+* ℂ)
     (hs : ∀ w, mk (s w) = w) :
     MeasurePreserving (fun v (w : TateEmbeddingIndex F k) ↦ tateEmbeddingCoord F k (s w.val) v)

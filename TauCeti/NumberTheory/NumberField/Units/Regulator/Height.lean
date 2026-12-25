@@ -7,31 +7,37 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounding the regulator by heights
 
-Hadamard's inequality bounds the regulator of any family of units by the product of twice
-their relative logarithmic heights. For a fundamental system this bounds the field regulator.
-In absolute logarithmic height the constant is `(2 * [K : ℚ]) ^ rank K`, as in
-Bugeaud–Győry, Lemma 1. In particular, the product of the heights of any fundamental system
-is positive, including in rank zero, when the product is empty and equals one.
+Hadamard's inequality bounds the regulator of any family of units by the product of twice their
+relative logarithmic heights. For a fundamental system this bounds the field regulator. In absolute
+logarithmic height the constant is $`(2 [K : \mathbb{Q}])^{\operatorname{rank}(K)}`, as in
+Bugeaud–Győry, Lemma 1. In particular, the product of the heights of any fundamental system is
+positive, including in rank zero, when the product is empty and equals one.
 
-The estimates combine the determinant bounds in `Regulator.Basic` with the comparison between
-height and the `ℓ¹` norm of the logarithmic embedding in `Units.Log.Embedding`.
+The estimates combine the determinant bounds in
+{module}`TauCeti.NumberTheory.NumberField.Units.Regulator.Basic` with the comparison between height
+and the $`\mathcal{l}^1` norm of the logarithmic embedding in
+{module}`TauCeti.NumberTheory.NumberField.Units.Log.Embedding`.
 
-In unit rank one the comparison is an identity. The two infinite places contribute equally to
-the height of a unit, so the relative logarithmic height of a fundamental unit is the regulator,
-and its absolute logarithmic height is `regulator K / [K : ℚ]`. Hence, at `rank K = 1`, the
-constant `(r!)² / (2 ^ (r - 1) d ^ r) = 1 / d` of Bugeaud–Győry's lower bound for the regulator by
-the heights of a reduced fundamental system is attained by every fundamental unit.
+In unit rank one the comparison is an identity. The two infinite places contribute equally to the
+height of a unit, so the relative logarithmic height of a fundamental unit is the regulator, and its
+absolute logarithmic height is $`\operatorname{regulator}(K) / [K : \mathbb{Q}]`. Hence, at
+$`\operatorname{rank} K = 1`, the constant $`(r!)^2 / (2^{r - 1} d^r) = 1 / d` of Bugeaud–Győry's
+lower bound for the regulator by the heights of a reduced fundamental system is attained by every
+fundamental unit.
 
-For Mathlib's canonical `fundSystem K`, positivity specializes to
-`prod_absLogHeight₁_pos (closure_fundSystem_sup_torsion_eq_top (K := K))`.
+For Mathlib's canonical $`\operatorname{fundSystem}(K)`, positivity specializes to
+{forward_lean (ns := TauCeti.NumberField.Units)}`prod_absLogHeight₁_pos
+(NumberField.Units.closure_fundSystem_sup_torsion_eq_top (K := K))`.
 Both this specialization and the regulator bounds are available from the present module.
 
 ## References
 
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, Lemma 1 (the case of the infinite places).
 -/
 
@@ -70,15 +76,15 @@ theorem regOfFamily_le_prod_absLogHeight₁ (u : Fin (rank K) → (𝓞 K)ˣ) :
   simpa [hheight, Finset.prod_mul_distrib, mul_pow, mul_assoc] using
     regOfFamily_le_prod_logHeight₁ u
 
-/-- Every fundamental system bounds the field regulator by `2 ^ rank K` times the product
+/-- Every fundamental system bounds the field regulator by {lean}`2 ^ rank K` times the product
 of its relative logarithmic heights. -/
 theorem regulator_le_prod_logHeight₁ {ε : Fin (rank K) → (𝓞 K)ˣ}
     (hε : Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤) :
     regulator K ≤ 2 ^ rank K * ∏ i, logHeight₁ (ε i : K) :=
   (regOfFamily_eq_regulator_iff.mpr hε).symm.trans_le (regOfFamily_le_prod_logHeight₁ ε)
 
-/-- Every fundamental system bounds the field regulator by `(2d) ^ r` times the product
-of its absolute logarithmic heights, where `d` is the degree and `r` the unit rank. -/
+/-- Every fundamental system bounds the field regulator by $`(2d)^r` times the product
+of its absolute logarithmic heights, where $`d` is the degree and $`r` the unit rank. -/
 theorem regulator_le_prod_absLogHeight₁ {ε : Fin (rank K) → (𝓞 K)ˣ}
     (hε : Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤) :
     regulator K ≤ (2 * Module.finrank ℚ K : ℝ) ^ rank K *

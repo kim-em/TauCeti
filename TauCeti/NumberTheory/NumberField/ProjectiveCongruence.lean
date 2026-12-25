@@ -14,18 +14,22 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.ComplexTrace
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.NumberTheory.NumberField.Ideal.Norm
 
+set_option doc.verso true
+
 /-!
 # Torsion in projective principal congruence subgroups
 
-If an integral matrix `A` of determinant one reduces to the identity modulo `I`, then
-`det (1 - A) = 2 - tr A` lies in `I²`. If its projective class is nontrivial of finite order,
-every complex embedding sends this determinant into the open real interval `(0, 4)`.
-The determinant bound `Matrix.det_mem_pow_card` and the strict conjugate norm bound
-`NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow` then give `0 < N(I) < 2 ^ [K : ℚ]`.
+If an integral matrix $`A` of determinant one reduces to the identity modulo $`I`, then
+$`\det (1 - A) = 2 - \operatorname{tr} A` lies in $`I^2`. If its projective class is nontrivial of
+finite order, every complex embedding sends this determinant into the open real interval $`(0, 4)`.
+The determinant bound {name}`Matrix.det_mem_pow_card` and the strict conjugate norm bound
+{name}`NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow` then give
+$`0 < N(I) < 2^{[K : \mathbb{Q}]}`.
 
-Over a quadratic field this leaves only the ideal norms `1`, `2`, and `3`. Since the absolute
+Over a quadratic field this leaves only the ideal norms $`1`, $`2`, and $`3`. Since the absolute
 norm of an ideal belongs to the ideal, the image of the principal congruence subgroup in
-`PSL(2, 𝓞 K)` is torsion-free whenever the level contains neither `2` nor `3`.
+$`\operatorname{PSL}(2, \mathcal{O} K)` is torsion-free whenever the level contains neither $`2` nor
+$`3`.
 -/
 
 public section
@@ -37,9 +41,9 @@ namespace Matrix.SpecialLinearGroup
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- All complex embeddings send the trace defect `2 - tr A` of a lift of nontrivial projective
-torsion into `(0, 4)`. Its absolute field norm is consequently positive and less than
-`4 ^ [K : ℚ]`. -/
+/-- All complex embeddings send the trace defect $`2 - \operatorname{tr} A` of a lift of nontrivial
+projective torsion into $`(0, 4)`. Its absolute field norm is consequently positive and less than
+$`4^{[K : \mathbb{Q}]}`. -/
 theorem natAbs_norm_two_sub_trace_mem_Ioo_of_isOfFinOrder_mk (A : SL(2, 𝓞 K))
     (hfin : IsOfFinOrder (A : PSL(2, 𝓞 K))) (hne : (A : PSL(2, 𝓞 K)) ≠ 1) :
     (Algebra.norm ℤ (2 - A.val.trace)).natAbs ∈ Set.Ioo 0 (4 ^ Module.finrank ℚ K) := by
@@ -74,8 +78,9 @@ open Matrix.SpecialLinearGroup
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A nonidentity torsion class represented by a matrix congruent to the identity modulo `I`
-forces the absolute ideal norm of `I` to lie strictly between zero and `2 ^ [K : ℚ]`. -/
+/-- A nonidentity torsion class represented by a matrix congruent to the identity modulo {lean}`I`
+forces the absolute ideal norm of {lean}`I` to lie strictly between zero and
+$`2^{[K : \mathbb{Q}]}`. -/
 theorem absNorm_mem_Ioo_of_isOfFinOrder_mk (I : Ideal (𝓞 K)) {A : SL(2, 𝓞 K)}
     (hA : A ∈ (Matrix.SpecialLinearGroup.map (Ideal.Quotient.mk I)).ker)
     (hfin : IsOfFinOrder (A : PSL(2, 𝓞 K)))
@@ -104,7 +109,7 @@ open Matrix.SpecialLinearGroup
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The integral projective image of the principal congruence subgroup is torsion-free at
-level zero or when the absolute level norm is at least `2 ^ [K : ℚ]`. -/
+level zero or when the absolute level norm is at least $`2^{[K : \mathbb{Q}]}`. -/
 theorem isMulTorsionFree_projectiveImage_principalCongruence_of_absNorm
     {I : Ideal (𝓞 K)} (hI : I.absNorm = 0 ∨ 2 ^ Module.finrank ℚ K ≤ I.absNorm) :
     IsMulTorsionFree ((map (n := Fin 2) (Ideal.Quotient.mk I)).ker.map
@@ -119,7 +124,7 @@ theorem isMulTorsionFree_projectiveImage_principalCongruence_of_absNorm
   exact hI.elim hpos.ne' (not_le.mpr hlt)
 
 /-- Over any number field of degree at most two, the integral projective image of the principal
-congruence subgroup is torsion-free if the level contains neither `2` nor `3`. -/
+congruence subgroup is torsion-free if the level contains neither $`2` nor $`3`. -/
 theorem isMulTorsionFree_projectiveImage_principalCongruence_of_finrank_le_two
     (hK : Module.finrank ℚ K ≤ 2) {I : Ideal (𝓞 K)} (h₂ : (2 : 𝓞 K) ∉ I) (h₃ : (3 : 𝓞 K) ∉ I) :
     IsMulTorsionFree ((map (n := Fin 2) (Ideal.Quotient.mk I)).ker.map

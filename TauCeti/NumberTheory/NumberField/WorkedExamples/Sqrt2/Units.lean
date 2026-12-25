@@ -9,46 +9,52 @@ public import TauCeti.NumberTheory.NumberField.Units.Elimination.Basic
 public import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt2.RealPlace
 import TauCeti.NumberTheory.NumberField.Units.Regulator.Height
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt2.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental unit, the regulator and the height of `1 + √2`
+# The fundamental unit, the regulator and the height of $`1 + \sqrt{2}`
 
-Let `K` be a number field generated over `ℚ` by an algebraic integer `θ` with
-`minpoly ℤ θ = X² − 2`, so that `K = ℚ(√2)`. Then `1 + θ` is a unit, since
-`(1 + θ) (θ − 1) = θ² − 1 = 1`, and at the real place where `θ` has the value `√2` it has the value
-`1 + √2`. The unit candidates below `1 + √2` are the quadratics `X² + mX ± 1` with `|m| ≤ 3`. All
-but `X² − X − 1` have no real root in `(1, 1 + √2)`, and `X² − X − 1` has discriminant `5`, which
-is not `8` times a square, so it is not the minimal polynomial of an integral primitive element of
-a field of discriminant `8`. This elimination certificate makes `1 + θ` a fundamental unit, and the
-regulator of `ℚ(√2)` is `Real.log (1 + √2)`.
+Let $`K` be a number field generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - 2`, so that $`K = \mathbb{Q}(\sqrt{2})`. Then
+$`1 + \theta` is a unit, since $`(1 + \theta) (\theta - 1) = \theta^2 - 1 = 1`, and at the real
+place where $`\theta` has the value $`\sqrt{2}` it has the value $`1 + \sqrt{2}`. The unit
+candidates below $`1 + \sqrt{2}` are the quadratics $`X^2 + mX \pm 1` with $`|m| \le 3`. All but
+$`X^2 - X - 1` have no real root in $`(1, 1 + \sqrt{2})`, and $`X^2 - X - 1` has discriminant $`5`,
+which is not $`8` times a square, so it is not the minimal polynomial of an integral primitive
+element of a field of discriminant $`8`. This elimination certificate makes $`1 + \theta` a
+fundamental unit, and the regulator of $`\mathbb{Q}(\sqrt{2})` is {lean}`Real.log (1 + √2)`.
 
 In unit rank one the logarithmic height of a fundamental unit is the regulator, so
-`absLogHeight₁ (1 + θ) = Real.log (1 + √2) / 2`. This is the test case for the comparison between
-the regulator and the heights of a fundamental system at `r = 1`, `d = 2`: Hadamard's upper bound
-reads `log (1 + √2) ≤ 4 · log (1 + √2) / 2`, while Bugeaud–Győry's bound
-`∏ i, h(ε i) ≤ (r!)² / (2 ^ (r − 1) d ^ r) · regulator K` for a reduced fundamental system holds
-with equality, `log (1 + √2) / 2 = (1 / 2) · log (1 + √2)`, so its constant cannot be lowered.
+$`\operatorname{absLogHeight}_1(1 + \theta) = \log(1 + \sqrt{2}) / 2`. This is the test case for the
+comparison between the regulator and the heights of a fundamental system at $`r = 1`, $`d = 2`:
+Hadamard's upper bound reads $`\log (1 + \sqrt{2}) \le 4 \cdot \log (1 + \sqrt{2}) / 2`, while
+Bugeaud–Győry's bound
+$`\prod_i h(\varepsilon_i) \le \frac{(r!)^2}{2^{r-1} d^r} \cdot \operatorname{regulator}(K)` for a
+reduced fundamental system holds with equality,
+$`\log (1 + \sqrt{2}) / 2 = (1 / 2) \cdot \log (1 + \sqrt{2})`, so its constant cannot be lowered.
 
 ## Main results
 
-* `TauCeti.NumberField.Sqrt2.one_add_mul_sub_one_eq_one`: `(1 + θ) (θ − 1) = 1`, so `1 + θ` is a
-  unit (`TauCeti.NumberField.Sqrt2.isUnit_one_add`).
-* `TauCeti.NumberField.Sqrt2.unitCandidateEliminationCertificate_one_add_sqrt_two`: the
-  elimination certificate at `1 + √2`.
-* `TauCeti.NumberField.Sqrt2.closure_sup_torsion_eq_top`: a unit with value `1 + θ` generates the
-  units of `ℚ(√2)` modulo torsion.
-* `TauCeti.NumberField.Sqrt2.regulator_eq_log_one_add_sqrt_two`:
-  `regulator K = Real.log (1 + √2)`.
-* `TauCeti.NumberField.Sqrt2.absLogHeight₁_one_add_eq`:
-  `absLogHeight₁ (1 + θ) = Real.log (1 + √2) / 2`.
-* `TauCeti.NumberField.Sqrt2.absLogHeight₁_one_add_eq_regulator_div_two` and
-  `TauCeti.NumberField.Sqrt2.regulator_le_four_mul_absLogHeight₁_one_add`: the two comparisons
-  between the regulator and the height of the fundamental unit.
+* {forward}`TauCeti.NumberField.Sqrt2.one_add_mul_sub_one_eq_one`: $`(1 + \theta) (\theta - 1) = 1`,
+  so $`1 + \theta` is a unit ({forward}`TauCeti.NumberField.Sqrt2.isUnit_one_add`).
+* {forward}`TauCeti.NumberField.Sqrt2.unitCandidateEliminationCertificate_one_add_sqrt_two`: the
+  elimination certificate at $`1 + \sqrt{2}`.
+* {forward}`TauCeti.NumberField.Sqrt2.closure_sup_torsion_eq_top`: a unit with value $`1 + \theta`
+  generates the units of $`\mathbb{Q}(\sqrt{2})` modulo torsion.
+* {forward}`TauCeti.NumberField.Sqrt2.regulator_eq_log_one_add_sqrt_two`:
+  $`\operatorname{regulator}(K) = \log(1 + \sqrt{2})`.
+* {forward}`TauCeti.NumberField.Sqrt2.absLogHeight₁_one_add_eq`:
+  $`\operatorname{absLogHeight}_1(1 + \theta) = \log(1 + \sqrt{2}) / 2`.
+* {forward}`TauCeti.NumberField.Sqrt2.absLogHeight₁_one_add_eq_regulator_div_two` and
+  {forward}`TauCeti.NumberField.Sqrt2.regulator_le_four_mul_absLogHeight₁_one_add`: the two
+  comparisons between the regulator and the height of the fundamental unit.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §5.7.
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §5.7.
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, Lemma 1.
 -/
 
@@ -63,21 +69,22 @@ namespace TauCeti.NumberField.Sqrt2
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
 omit [NumberField K] in
-/-- An algebraic integer `θ` with `minpoly ℤ θ = X² − 2` makes `1 + θ` a unit:
-`(1 + θ) (θ − 1) = 1`. -/
+/-- An algebraic integer {lean}`θ` with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - 2`
+makes $`1 + \theta` a unit: $`(1 + \theta) (\theta - 1) = 1`. -/
 @[simp]
 theorem one_add_mul_sub_one_eq_one (hmin : minpoly ℤ θ = X ^ 2 - 2) :
     (1 + θ) * (θ - 1) = 1 := by
   linear_combination sq_eq_two hmin
 
 omit [NumberField K] in
-/-- `1 + θ` is a unit of `𝓞 K`. -/
+/-- $`1 + \theta` is a unit of {lean}`𝓞 K`. -/
 theorem isUnit_one_add (hmin : minpoly ℤ θ = X ^ 2 - 2) : IsUnit (1 + θ) :=
   IsUnit.of_mul_eq_one _ (one_add_mul_sub_one_eq_one hmin)
 
-/-- **The elimination certificate at `1 + √2`.** In `ℚ(√2)`, every candidate polynomial
-`X² + mX ± 1` with `|m| ≤ 2 + √2` either has no real root in `(1, 1 + √2)` or, as for
-`X² − X − 1`, has a discriminant that is not `8` times a positive square. -/
+/-- *The elimination certificate at $`1 + \sqrt{2}`.* In $`\mathbb{Q}(\sqrt{2})`, every candidate
+polynomial $`X^2 + mX \pm 1` with $`|m| \le 2 + \sqrt{2}` either has no real root in
+$`(1, 1 + \sqrt{2})` or, as for $`X^2 - X - 1`, has a discriminant that is not $`8` times a positive
+square. -/
 theorem unitCandidateEliminationCertificate_one_add_sqrt_two (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     UnitCandidateEliminationCertificate K (1 + √2) := by
@@ -121,8 +128,8 @@ theorem unitCandidateEliminationCertificate_one_add_sqrt_two (hmin : minpoly ℤ
   interval_cases m <;> rcases h0 with h0 | h0 <;> rw [h0] <;> push_cast <;>
     first | (exfalso; exact hbad ⟨rfl, h0⟩) | nlinarith
 
-/-- **`1 + √2` is a fundamental unit of `ℚ(√2)`.** A unit `u` with `(u : 𝓞 K) = 1 + θ` generates
-the unit group modulo torsion. -/
+/-- *$`1 + \sqrt{2}` is a fundamental unit of $`\mathbb{Q}(\sqrt{2})`.* A unit {lean}`u` with
+{lean}`(u : 𝓞 K) = 1 + θ` generates the unit group modulo torsion. -/
 theorem closure_sup_torsion_eq_top (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {u : (𝓞 K)ˣ} (hu : (u : 𝓞 K) = 1 + θ) :
     Subgroup.closure {u} ⊔ torsion K = ⊤ := by
@@ -133,7 +140,7 @@ theorem closure_sup_torsion_eq_top (hmin : minpoly ℤ θ = X ^ 2 - 2)
   rw [hwu]
   exact unitCandidateEliminationCertificate_one_add_sqrt_two hmin hgen
 
-/-- **The regulator of `ℚ(√2)`** is `Real.log (1 + √2)`. -/
+/-- *The regulator of $`\mathbb{Q}(\sqrt{2})`* is {lean}`Real.log (1 + √2)`. -/
 theorem regulator_eq_log_one_add_sqrt_two (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : regulator K = Real.log (1 + √2) := by
   obtain ⟨w, hw, hwu⟩ := exists_isReal_and_apply_eq_one_add_sqrt_two hmin hgen
@@ -143,8 +150,8 @@ theorem regulator_eq_log_one_add_sqrt_two (hmin : minpoly ℤ θ = X ^ 2 - 2)
   rw [regulator_eq_mult_log_of_rank_eq_one (units_rank_eq_one hmin hgen) u
     (closure_sup_torsion_eq_top hmin hgen hu) w h1, hwu, hw.mult_eq_one, Nat.cast_one, one_mul]
 
-/-- **The reduced bound is sharp at `ℚ(√2)`.** The absolute logarithmic height of the fundamental
-unit `1 + √2` equals `(r!)² / (2 ^ (r - 1) d ^ r) = 1 / 2` times the regulator. -/
+/-- *The reduced bound is sharp at $`\mathbb{Q}(\sqrt{2})`.* The absolute logarithmic height of the
+fundamental unit $`1 + \sqrt{2}` equals $`(r!)^2 / (2^{r - 1} d^r) = 1 / 2` times the regulator. -/
 theorem absLogHeight₁_one_add_eq_regulator_div_two (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     absLogHeight₁ ((1 + θ : 𝓞 K) : K) = regulator K / 2 := by
@@ -152,16 +159,17 @@ theorem absLogHeight₁_one_add_eq_regulator_div_two (hmin : minpoly ℤ θ = X 
   rw [← hu, absLogHeight₁_eq_regulator_div_finrank_of_rank_eq_one (units_rank_eq_one hmin hgen)
     (closure_sup_torsion_eq_top hmin hgen hu), finrank_eq_two hmin hgen, Nat.cast_ofNat]
 
-/-- The absolute logarithmic height of the fundamental unit `1 + √2` of `ℚ(√2)` is
-`Real.log (1 + √2) / 2`. -/
+/-- The absolute logarithmic height of the fundamental unit $`1 + \sqrt{2}` of
+$`\mathbb{Q}(\sqrt{2})` is {lean}`Real.log (1 + √2) / 2`. -/
 theorem absLogHeight₁_one_add_eq (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     absLogHeight₁ ((1 + θ : 𝓞 K) : K) = Real.log (1 + √2) / 2 := by
   rw [absLogHeight₁_one_add_eq_regulator_div_two hmin hgen,
     regulator_eq_log_one_add_sqrt_two hmin hgen]
 
-/-- **Hadamard's bound at `ℚ(√2)`.** The regulator is at most `(2d) ^ r = 4` times the absolute
-logarithmic height of the fundamental unit; here `log (1 + √2) ≤ 4 · log (1 + √2) / 2`. -/
+/-- *Hadamard's bound at $`\mathbb{Q}(\sqrt{2})`.* The regulator is at most $`(2d)^r = 4` times the
+absolute logarithmic height of the fundamental unit; here
+$`\log (1 + \sqrt{2}) \le 4 \cdot \log (1 + \sqrt{2}) / 2`. -/
 theorem regulator_le_four_mul_absLogHeight₁_one_add (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     regulator K ≤ 4 * absLogHeight₁ ((1 + θ : 𝓞 K) : K) := by

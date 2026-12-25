@@ -8,28 +8,36 @@ module
 public import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.Algebra.AlgebraicCard
 import TauCeti.NumberTheory.Padics.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℓ`-adic criterion for algebraicity of complex numbers
+# $`\mathcal{l}`-adic criterion for algebraicity of complex numbers
 
-Using the continuum cardinality of `PadicAlgCl ℓ`
-(`TauCeti.Padic.cardinalMk_eq_continuum_of_isAlgebraic`) and the extension of transcendental
-correspondences to field isomorphisms `PadicAlgCl ℓ ≃ₐ[ℚ] ℂ`
-(`TauCeti.Complex.exists_algEquiv_apply_eq`), any complex number whose spectral norm `‖ι x‖` is
-uniformly bounded across all ring isomorphisms `ι : ℂ ≃+* PadicAlgCl ℓ` must be algebraic over `ℚ`.
+Using the continuum cardinality of $`\operatorname{PadicAlgCl}(\ell)`
+({name}`TauCeti.Padic.cardinalMk_eq_continuum_of_isAlgebraic`) and the extension of transcendental
+correspondences to field isomorphisms
+$`\operatorname{PadicAlgCl}(\ell) \simeq_{\mathbb{Q}\text{-alg}} \mathbb{C}`
+({name}`TauCeti.Complex.exists_algEquiv_apply_eq`), any complex number whose spectral norm
+$`\|\iota x\|` is uniformly bounded across all ring isomorphisms
+$`\iota : \mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\ell)` must be algebraic over
+$`\mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.isAlgebraic_of_forall_ringEquiv_norm_apply_le`: if `x : ℂ` has uniformly bounded
-  spectral norm `‖ι x‖ ≤ c` across all ring isomorphisms `ι : ℂ ≃+* PadicAlgCl ℓ`, then `x` is
-  algebraic over `ℚ`.
+* {forward}`TauCeti.isAlgebraic_of_forall_ringEquiv_norm_apply_le`: if $`x : \mathbb{C}` has
+  uniformly bounded spectral norm $`\|\iota x\| \le c` across all ring isomorphisms
+  $`\iota : \mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\ell)`, then $`x` is algebraic over
+  $`\mathbb{Q}`.
 
 ## References
 
-* E. Steinitz, *Algebraische Theorie der Körper*, J. Reine Angew. Math. **137** (1910), 167–309.
-* Adapted from `New.isAlgebraic_of_norm_complexToCp_le` in
-  `src/Lib/General/NumberTheory/PadicLimitsValuation.lean` of `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* E. Steinitz, _Algebraische Theorie der Körper_, J. Reine Angew. Math. *137* (1910), 167–309.
+* Adapted from the source's lemma New.isAlgebraic\_of\_norm\_complexToCp\_le in the file
+  src/Lib/General/NumberTheory/PadicLimitsValuation.lean of
+  [grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+  Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -38,9 +46,10 @@ noncomputable section
 
 namespace TauCeti
 
-/-- **`ℓ`-adic criterion for algebraicity of complex numbers.** Let `ℓ` be a prime. If the
-spectral norms `‖ι x‖` of `x : ℂ` under all ring isomorphisms `ι : ℂ ≃+* PadicAlgCl ℓ` have a
-common upper bound `c`, then `x` is algebraic over `ℚ`. -/
+/-- *{lean}`ℓ`-adic criterion for algebraicity of complex numbers.* Let {lean}`ℓ` be a prime. If the
+spectral norms $`\|\iota x\|` of $`x : \mathbb{C}` under all ring isomorphisms
+$`\iota : \mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\ell)` have a common upper bound
+{lean}`c`, then {lean}`x` is algebraic over $`\mathbb{Q}`. -/
 theorem isAlgebraic_of_forall_ringEquiv_norm_apply_le {ℓ : ℕ} [Fact ℓ.Prime] {x : ℂ} {c : ℝ}
     (h_bound : ∀ ι : ℂ ≃+* PadicAlgCl ℓ, ‖ι x‖ ≤ c) : IsAlgebraic ℚ x := by
   by_contra hx

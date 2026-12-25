@@ -13,34 +13,50 @@ public import TauCeti.RingTheory.WittVector.TensorMap
 
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fontaine's specialization map on `W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O`
+# Fontaine's specialization map on
+$`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O`
 
-Given a coefficient ring `O : PadicAlgCl.CoeffRing p`, this file constructs the ring homomorphism
-`TauCeti.PadicComplexInt.fontaineThetaTensor O : W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O →+* ℂ_[p]`
-induced by Fontaine's map `θ : W(PreTilt 𝓞_ℂ_[p] p) →+* 𝓞_ℂ_[p]` and the canonical inclusion
-`O ⊆ PadicAlgCl p ↪ ℂ_[p]`, together with its evaluation lemmas on pure tensors and continuity of
-Galois orbits.
+Given a coefficient ring $`O` (a term of {name}`TauCeti.PadicAlgCl.CoeffRing` at the prime $`p`),
+this file constructs the ring homomorphism
+{forward (full := TauCeti.PadicComplexInt.fontaineThetaTensor)}`fontaineThetaTensor` from
+$`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O` to
+$`\mathbb{C}_p` induced by Fontaine's map $`\theta`, a ring homomorphism from
+$`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))` to $`\mathcal{O}_{\mathbb{C}_p}`, and
+the canonical inclusion $`O \subseteq \operatorname{PadicAlgCl}(p) \hookrightarrow \mathbb{C}_p`,
+together with its evaluation lemmas on pure tensors and continuity of Galois orbits.
 
 ## Main results
 
-* `TauCeti.PadicComplexInt.fontaineThetaTensor`: the specialization ring homomorphism
-  `W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O →+* ℂ_[p]`.
-* `TauCeti.PadicComplexInt.fontaineThetaTensor_tmul`, `fontaineThetaTensor_one_tmul`, and
-  `fontaineThetaTensor_mapTensor_tmul`: evaluation and Galois naturality on pure tensors.
-* `TauCeti.PadicComplexInt.eventually_fontaineThetaTensor_mapTensor`: for each tensor, the
+* {forward}`TauCeti.PadicComplexInt.fontaineThetaTensor`: the specialization ring homomorphism from
+  $`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O` to
+  $`\mathbb{C}_p`.
+* {forward}`TauCeti.PadicComplexInt.fontaineThetaTensor_tmul`,
+  {forward (full := TauCeti.PadicComplexInt.fontaineThetaTensor_one_tmul)}`fontaineThetaTensor_one_tmul`,
+  and
+  {forward (full := TauCeti.PadicComplexInt.fontaineThetaTensor_mapTensor_tmul)}`fontaineThetaTensor_mapTensor_tmul`:
+  evaluation and Galois naturality on pure tensors.
+* {forward}`TauCeti.PadicComplexInt.eventually_fontaineThetaTensor_mapTensor`: for each tensor, the
   specialization intertwines Galois actions near the identity.
-* `TauCeti.PadicComplexInt.continuous_fontaineThetaTensor_mapTensor`: continuity of the Galois
-  orbit `s ↦ fontaineThetaTensor O (s • z)`.
-* `TauCeti.PadicComplexInt.fontaineThetaTensor_mapTensor_eq_smul_of_fixed_coeffRing`: Galois
-  equivariance on automorphisms fixing the coefficient ring.
+* {forward}`TauCeti.PadicComplexInt.continuous_fontaineThetaTensor_mapTensor`: continuity of the
+  Galois orbit $`s \mapsto \operatorname{fontaineThetaTensor}(O)(s \cdot z)`.
+* {forward}`TauCeti.PadicComplexInt.fontaineThetaTensor_mapTensor_eq_smul_of_fixed_coeffRing`:
+  Galois equivariance on automorphisms fixing the coefficient ring.
 
 ## Provenance
 
-Adapted from `New.Period.exists_period_of_character` in `src/Lib/PadicHodge/Characters.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's theorem on the existence of periods of characters in
+[src/Lib/PadicHodge/Characters.lean][Characters] of
+[grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -86,8 +102,10 @@ private lemma coeffRingAlgHom_apply (O : PadicAlgCl.CoeffRing p) (o : O.val) :
     coeffRingAlgHom O o = algebraMap (PadicAlgCl p) ℂ_[p] (o : PadicAlgCl p) :=
   rfl
 
-/-- The ring homomorphism `W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O →+* ℂ_[p]` induced by Fontaine's
-map `θ` and the inclusion `O ⊆ PadicAlgCl p ↪ ℂ_[p]`. -/
+/-- The ring homomorphism from
+$`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O` to
+$`\mathbb{C}_p` induced by Fontaine's map $`\theta` and the inclusion
+$`O \subseteq \operatorname{PadicAlgCl}(p) \hookrightarrow \mathbb{C}_p`. -/
 noncomputable def fontaineThetaTensor
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     (O : PadicAlgCl.CoeffRing p) :
@@ -95,7 +113,8 @@ noncomputable def fontaineThetaTensor
   (Algebra.TensorProduct.lift fontaineThetaAlgHom (coeffRingAlgHom O)
     (fun _ _ ↦ Commute.all _ _)).toRingHom
 
-/-- On pure tensors, `fontaineThetaTensor` multiplies Fontaine's `θ` by the inclusion of `O`. -/
+/-- On pure tensors, {name}`fontaineThetaTensor` multiplies Fontaine's $`\theta` by the inclusion of
+{lean}`O`. -/
 @[simp]
 theorem fontaineThetaTensor_tmul
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
@@ -108,7 +127,8 @@ theorem fontaineThetaTensor_tmul
 
 end
 
-/-- On `1 ⊗ₜ o`, `fontaineThetaTensor` is the canonical inclusion `O → ℂ_[p]`. -/
+/-- On {lean}`(1 ⊗ₜ o : WittVector p (PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O.val)`,
+{name}`fontaineThetaTensor` is the canonical inclusion $`O \to \mathbb{C}_p`. -/
 theorem fontaineThetaTensor_one_tmul
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     (O : PadicAlgCl.CoeffRing p) (o : O.val) :
@@ -116,7 +136,7 @@ theorem fontaineThetaTensor_one_tmul
       algebraMap (PadicAlgCl p) ℂ_[p] (o : PadicAlgCl p) := by
   simp [fontaineThetaTensor_tmul]
 
-/-- Galois naturality of `fontaineThetaTensor` on pure tensors. -/
+/-- Galois naturality of {name}`fontaineThetaTensor` on pure tensors. -/
 theorem fontaineThetaTensor_mapTensor_tmul
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     (O : PadicAlgCl.CoeffRing p) (s : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
@@ -130,8 +150,10 @@ theorem fontaineThetaTensor_mapTensor_tmul
   exact congrArg (· * algebraMap (PadicAlgCl p) ℂ_[p] (o : PadicAlgCl p))
     (galoisEquiv_apply_coe s (WittVector.fontaineTheta 𝓞_ℂ_[p] p w))
 
-/-- For any `z ∈ W(PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O`, the Galois orbit
-`s ↦ fontaineThetaTensor O (s • z)` is continuous on `Gal(PadicAlgCl p / ℚ_[p])`. -/
+/-- For any
+$`z \in W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p)) \otimes_{\mathbb{Z}_p} O`, the
+Galois orbit $`s \mapsto \operatorname{fontaineThetaTensor}(O)(s \cdot z)` is continuous on
+{lean}`Gal(PadicAlgCl p / ℚ_[p])`. -/
 theorem continuous_fontaineThetaTensor_mapTensor
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]
     (O : PadicAlgCl.CoeffRing p) (z : WittVector p (PreTilt 𝓞_ℂ_[p] p) ⊗[ℤ_[p]] O.val) :
@@ -147,7 +169,7 @@ theorem continuous_fontaineThetaTensor_mapTensor
     exact hx.add hy
 
 open Filter Topology in
-/-- For each tensor, specialization by `θ` commutes with the Galois action near the identity.
+/-- For each tensor, specialization by $`\theta` commutes with the Galois action near the identity.
 The neighbourhood may depend on the algebraic coefficients in the tensor. -/
 theorem eventually_fontaineThetaTensor_mapTensor
     [Algebra ℤ_[p] (WittVector p (PreTilt 𝓞_ℂ_[p] p))]

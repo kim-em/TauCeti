@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.Normed.Group.Rounding
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
-/-!
-# Rounding the norm on `ℂ_p` does not preserve the scalar inequality
+set_option doc.verso true
 
-Rounding a module norm to powers of a fixed constant preserves a contractive scalar action
-when the scalar norms already lie in that discrete set. The nondiscrete value group of `ℂ_p`
-prevents dropping this hypothesis. A square root `z` of `p` has norm strictly between `p⁻¹`
-and `1`, so its rounded norm is `1`. Multiplying the module vector `1` by `z` therefore
-violates the scalar inequality for the rounded norm and the original scalar norm.
+/-!
+# Rounding the norm on $`\mathbb{C}_p` does not preserve the scalar inequality
+
+Rounding a module norm to powers of a fixed constant preserves a contractive scalar action when the
+scalar norms already lie in that discrete set. The nondiscrete value group of $`\mathbb{C}_p`
+prevents dropping this hypothesis. A square root $`z` of $`p` has norm strictly between $`p^{-1}`
+and $`1`, so its rounded norm is $`1`. Multiplying the module vector $`1` by $`z` therefore violates
+the scalar inequality for the rounded norm and the original scalar norm.
 
 The rounded additive norm still gives the same complete ultrametric topology; the failure
 concerns only contractivity for the unchanged scalar norm.
@@ -44,7 +46,7 @@ theorem exists_sq_eq_prime_norm_lt_zpowCeil :
     simpa using (zpowCeil_eq_zpow_iff hp₀ hp₁ 0).2 ⟨by simpa using hzlo, hz₁.le⟩
   exact ⟨z, hz, by rwa [hround]⟩
 
-/-- The rounded additive norm on `ℂ_p` fails the module norm inequality for its original
+/-- The rounded additive norm on $`\mathbb{C}_p` fails the module norm inequality for its original
 scalar norm. This holds for every prime, including two. -/
 theorem not_forall_zpowCeil_norm_mul_le :
     ¬ ∀ a x : ℂ_[p], zpowCeil (p : ℝ)⁻¹ ‖a * x‖ ≤

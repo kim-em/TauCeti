@@ -10,40 +10,50 @@ import TauCeti.Analysis.Normed.Field.Approximation
 import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.FieldTheory.IsAlgClosed.Factor
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of automorphisms of `ℚ_pᵃˡᵍ` and dense subfields of `ℚ_pᵃˡᵍ`
+# Continuity of automorphisms of $`\mathbb{Q}_p^{alg}` and dense subfields of $`\mathbb{Q}_p^{alg}`
 
-The automorphisms of `ℚ_pᵃˡᵍ = PadicAlgCl p` over `ℚ_p` are continuous, being isometries. An
-embedding of an algebraically closed field in `ℚ_pᵃˡᵍ` has dense image.
+The automorphisms of $`\mathbb{Q}_p^{alg}` = {forward_lean}`PadicAlgCl p` over $`\mathbb{Q}_p` are
+continuous, being isometries. An embedding of an algebraically closed field in $`\mathbb{Q}_p^{alg}`
+has dense image.
 
 ## Main results
 
-* `PadicAlgCl.denselyNormedField`: the algebraic closure is densely normed.
-* `AlgEquiv.continuous_padicAlgCl`: an automorphism of `ℚ_pᵃˡᵍ` over `ℚ_p` is continuous.
-* `RingHom.denseRange_padicAlgCl`: an embedding of an algebraically closed field in `ℚ_pᵃˡᵍ` has
-  dense image.
+* {forward}`PadicAlgCl.denselyNormedField`: the algebraic closure is densely normed.
+* {forward}`AlgEquiv.continuous_padicAlgCl`: an automorphism of $`\mathbb{Q}_p^{alg}` over
+  $`\mathbb{Q}_p` is continuous.
+* {forward}`RingHom.denseRange_padicAlgCl`: an embedding of an algebraically closed field in
+  $`\mathbb{Q}_p^{alg}` has dense image.
 
 ## Provenance
 
-`RingHom.denseRange_padicAlgCl` is the counterpart, for any algebraically closed field, of
-`New.denseRange_emb_padicAlgCl` in leanprover-community/riemann-hypothesis at commit bc0e48a9c6
-(`src/Lib/ClassField/Places/DecompositionCompletion.lean`), which descends from grh-lean
-(https://github.com/lsernau/grh-lean), Apache 2.0, Copyright 2026 Anthropic, PBC.
+{forward}`RingHom.denseRange_padicAlgCl` is the counterpart, for any algebraically closed field, of
+[New.denseRange\_emb\_padicAlgCl][DecompositionCompletion-120] in
+leanprover-community/riemann-hypothesis at commit bc0e48a9c6
+([src/Lib/ClassField/Places/DecompositionCompletion.lean][DecompositionCompletion]), which descends
+from grh-lean (https://github.com/lsernau/grh-lean), Apache 2.0, Copyright 2026 Anthropic, PBC.
+
+[DecompositionCompletion-120]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Places/DecompositionCompletion.lean#L120
+[DecompositionCompletion]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Places/DecompositionCompletion.lean
 -/
 
 public section
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- An automorphism of `ℚ_pᵃˡᵍ` over `ℚ_p` is continuous, being an isometry. -/
+/-- An automorphism of $`\mathbb{Q}_p^{alg}` over $`\mathbb{Q}_p` is continuous, being an isometry.
+-/
 theorem AlgEquiv.continuous_padicAlgCl (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     Continuous g :=
   (AddMonoidHomClass.isometry_of_norm g (AlgEquiv.norm_apply g)).continuous
 
-/-- **An embedding of an algebraically closed field in `ℚ_pᵃˡᵍ` has dense image.** The image
-contains every element of `ℚ_pᵃˡᵍ` algebraic over `ℚ`, and these are dense since `ℚ` is dense in
-`ℚ_p`. -/
+/-- *An embedding of an algebraically closed field in $`\mathbb{Q}_p^{alg}` has dense image.* The
+image contains every element of $`\mathbb{Q}_p^{alg}` algebraic over $`\mathbb{Q}`, and these are
+dense since $`\mathbb{Q}` is dense in $`\mathbb{Q}_p`. -/
 theorem RingHom.denseRange_padicAlgCl {Ω : Type*} [Field Ω] [IsAlgClosed Ω]
     (e : Ω →+* PadicAlgCl p) : DenseRange e := by
   have : CharZero Ω := (RingHom.charZero_iff e.injective).mpr inferInstance
@@ -60,8 +70,8 @@ namespace PadicAlgCl
 
 variable (p)
 
-/-- **`PadicAlgCl p` is densely normed**: as an algebraically closed nontrivially normed field, its
-positive norms are dense in `(0, ∞)`. -/
+/-- *{lean}`PadicAlgCl p` is densely normed*: as an algebraically closed nontrivially normed field,
+its positive norms are dense in $`(0, \infty)`. -/
 noncomputable instance denselyNormedField : DenselyNormedField (PadicAlgCl p) where
   -- `by` enters a private proof context, keeping `Analysis.Normed.Field.Basic` a private import
   lt_norm_lt _ _ := by exact NormedField.exists_lt_norm_lt_of_isAlgClosed (PadicAlgCl p)

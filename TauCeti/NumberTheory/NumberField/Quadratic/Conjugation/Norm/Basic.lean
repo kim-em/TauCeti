@@ -9,28 +9,37 @@ public import Mathlib.NumberTheory.NumberField.Norm
 public import TauCeti.NumberTheory.DedekindDomain.RelNorm
 public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-principality for quadratic conjugation
 
-For a quadratic number field `K = ℚ(√d)` with quadratic conjugation
-`σ = NumberField.ringOfIntegersQuadraticConj`, this file proves the genus-theoretic
-key fact that `I · σI` is principal for every ideal `I` of `𝓞 K`.  This is the hypothesis
-consumed by `NumberField.mulEquiv_ringOfIntegersQuadraticConj_apply_eq_inv`.
+For a quadratic number field $`K = \mathbb{Q}(\sqrt{d})` with quadratic conjugation $`\sigma` =
+{name}`NumberField.ringOfIntegersQuadraticConj`, this file proves the genus-theoretic key fact that
+$`I \cdot \sigma I` is principal for every ideal $`I` of $`\mathcal{O} K`. This is the hypothesis
+consumed by
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ClassGroup")}`NumberField.mulEquiv_ringOfIntegersQuadraticConj_apply_eq_inv`.
 
 Along the way it records the elementwise norm identities
-`algebraMap_norm_eq_mul_quadraticConj` (`N(y) = y · σy` for `y : K`) and
-`algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj` (its form for `y : 𝓞 K`), and their
-consequence `mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one` for a unit of `𝓞 K`, whose
-norm is a unit of `ℤ`.  The dictionary between the two ways of writing a norm condition is
-`norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast`: `N(x) = n` iff `x σx = n`.
+{forward (full := NumberField.algebraMap_norm_eq_mul_quadraticConj)}`algebraMap_norm_eq_mul_quadraticConj`
+($`N(y) = y \cdot \sigma y` for $`y : K`) and
+{forward (full := NumberField.algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj)}`algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj`
+(its form for $`y : \mathcal{O} K`), and their consequence
+{forward (full := NumberField.mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one)}`mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one`
+for a unit of $`\mathcal{O} K`, whose norm is a unit of $`\mathbb{Z}`. The dictionary between the
+two ways of writing a norm condition is
+{forward (full := NumberField.norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast)}`norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast`:
+$`N(x) = n` iff $`x \, \sigma x = n`.
 
-The proof runs through the relative ideal norm: since `N(x) = x · σx`, the case `τ = (id, σ)` of
-`Ideal.prod_map_algEquiv_eq_map_relNorm` identifies `I · σI` with
-`(Ideal.relNorm ℤ I).map (algebraMap ℤ (𝓞 K))`, and that extension of a principal `ℤ`-ideal is
-principal.  The zero ideal needs no separate treatment.
+The proof runs through the relative ideal norm: since $`N(x) = x \cdot \sigma x`, the case
+$`\tau = (id, \sigma)` of {name}`Ideal.prod_map_algEquiv_eq_map_relNorm` identifies
+$`I \cdot \sigma I` with $`\operatorname{relNorm}(\mathbb{Z}, I)` mapped to $`\mathcal{O} K` along
+the algebra map from $`\mathbb{Z}`, and that extension of a principal $`\mathbb{Z}`-ideal is
+principal. The zero ideal needs no separate treatment.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*, for the
+See D. A. Cox, _Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_, for the
 classical genus theory this norm-principality underlies.
 -/
 
@@ -42,8 +51,9 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The norm as a product with the conjugate.** Applying `Algebra.norm ℚ` to `y : K` and coercing
-back to `K` gives the product `y · σy` of `y` with its quadratic conjugate. -/
+/-- *The norm as a product with the conjugate.* Applying {lean}`(Algebra.norm ℚ : K →* ℚ)` to
+$`y : K` and coercing back to {lean}`K` gives the product $`y \cdot \sigma y` of {lean}`y` with its
+quadratic conjugate. -/
 theorem algebraMap_norm_eq_mul_quadraticConj (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (y : K) :
     algebraMap ℚ K (Algebra.norm ℚ y) = y * quadraticConj hmin hgen y := by
@@ -51,9 +61,10 @@ theorem algebraMap_norm_eq_mul_quadraticConj (hmin : minpoly ℤ θ = X ^ 2 - C 
   exact Algebra.IsQuadraticExtension.algebraMap_norm_eq_mul ℚ K
     (quadraticConj_ne_one hmin hgen) y
 
-/-- **The norm as a product with the conjugate, for an algebraic integer.** For `x : 𝓞 K`, the
-field norm of `x` is the image in `K` of the product `x · σx` of `x` with its quadratic conjugate.
-This is `algebraMap_norm_eq_mul_quadraticConj` transported along `algebraMap (𝓞 K) K`. -/
+/-- *The norm as a product with the conjugate, for an algebraic integer.* For {lean}`x : 𝓞 K`, the
+field norm of {lean}`x` is the image in {lean}`K` of the product $`x \cdot \sigma x` of {lean}`x`
+with its quadratic conjugate. This is {name}`algebraMap_norm_eq_mul_quadraticConj` transported along
+{lean}`algebraMap (𝓞 K) K`. -/
 theorem algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (x : 𝓞 K) :
     algebraMap ℚ K (Algebra.norm ℚ (algebraMap (𝓞 K) K x))
@@ -62,8 +73,8 @@ theorem algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj (hmin : minpoly ℤ �
   simpa only [RingOfIntegers.coe_eq_algebraMap, coe_ringOfIntegersQuadraticConj] using
     algebraMap_norm_eq_mul_quadraticConj hmin hgen (algebraMap (𝓞 K) K x)
 
-/-- **Key norm identity.** For `x : 𝓞 K`, the extension of its integral norm equals `x · σx`, the
-product of `x` with its quadratic conjugate. -/
+/-- *Key norm identity.* For {lean}`x : 𝓞 K`, the extension of its integral norm equals
+$`x \cdot \sigma x`, the product of {lean}`x` with its quadratic conjugate. -/
 private theorem algebraMap_intNorm_eq (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (x : 𝓞 K) :
     algebraMap ℤ (𝓞 K) (Algebra.intNorm ℤ (𝓞 K) x)
@@ -75,10 +86,10 @@ private theorem algebraMap_intNorm_eq (hmin : minpoly ℤ θ = X ^ 2 - C d)
   rw [Algebra.intNorm_eq_norm, algebraMap_int_eq, eq_intCast]
   exact Algebra.coe_norm_int x
 
-/-- **The conjugation norm of a unit is `±1`.** For a unit `u` of `𝓞 K` in a quadratic number
-field, `u σu` is the extension of the integral norm of `u`, which is a unit of `ℤ`. Which of the
-two signs occurs is a genuine invariant of `K`: `-1` is attained in `ℚ(√2)` and in no imaginary
-quadratic field. -/
+/-- *The conjugation norm of a unit is $`\pm1`.* For a unit {lean}`u` of {lean}`𝓞 K` in a quadratic
+number field, $`u \, \sigma u` is the extension of the integral norm of {lean}`u`, which is a unit
+of $`\mathbb{Z}`. Which of the two signs occurs is a genuine invariant of {lean}`K`: $`-1` is
+attained in $`\mathbb{Q}(\sqrt{2})` and in no imaginary quadratic field. -/
 theorem mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (u : (𝓞 K)ˣ) :
     (u : 𝓞 K) * ringOfIntegersQuadraticConj hmin hgen (u : 𝓞 K) = 1 ∨
@@ -89,10 +100,11 @@ theorem mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one
   · exact Or.inl (by rw [← algebraMap_intNorm_eq hmin hgen, h, map_one])
   · exact Or.inr (by rw [← algebraMap_intNorm_eq hmin hgen, h, map_neg, map_one])
 
-/-- **The rational norm reads off the conjugation product.** For `x : 𝓞 K` and an integer `n`, the
-field norm `N(x)` is `n` exactly when `x σx = n`: both sides are the image of the other under an
-injective ring homomorphism, by `algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj`. It is the
-translation between the two ways this file and its neighbours state a norm condition. -/
+/-- *The rational norm reads off the conjugation product.* For {lean}`x : 𝓞 K` and an integer
+{lean}`n`, the field norm $`N(x)` is {lean}`n` exactly when $`x \, \sigma x = n`: both sides are the
+image of the other under an injective ring homomorphism, by
+{name}`algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj`. It is the translation between the two
+ways this file and its neighbours state a norm condition. -/
 theorem norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {x : 𝓞 K} {n : ℤ} :
     Algebra.norm ℚ (x : K) = (n : ℚ) ↔
@@ -107,21 +119,22 @@ theorem norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast
   · intro h
     exact (algebraMap ℚ K).injective (by rw [key, h, hcast])
 
-/-- The degree of `𝓞 K` over `ℤ` is `2`, matching `finrank ℚ K`. -/
+/-- The degree of {lean}`𝓞 K` over $`\mathbb{Z}` is $`2`, matching
+$`\operatorname{finrank}(\mathbb{Q}, K)`. -/
 private theorem finrank_int_eq_two (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     Module.finrank ℤ (𝓞 K) = 2 := by
   rw [RingOfIntegers.rank, finrank_rat_eq_two hmin hgen]
 
-/-- Quadratic conjugation packaged as a `ℤ`-algebra automorphism of `𝓞 K` (every ring
-automorphism is automatically `ℤ`-linear). -/
+/-- Quadratic conjugation packaged as a $`\mathbb{Z}`-algebra automorphism of {lean}`𝓞 K` (every
+ring automorphism is automatically $`\mathbb{Z}`-linear). -/
 private noncomputable def ringOfIntegersQuadraticConjₐ (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : 𝓞 K ≃ₐ[ℤ] 𝓞 K :=
   AlgEquiv.ofCommutes (e := ringOfIntegersQuadraticConj hmin hgen)
     (fun z => by rw [algebraMap_int_eq]; exact map_intCast _ z)
 
-/-- Pushing an ideal forward along quadratic conjugation and along its `ℤ`-algebra form
-`ringOfIntegersQuadraticConjₐ` give the same ideal: the two wrappers carry the same underlying
+/-- Pushing an ideal forward along quadratic conjugation and along its $`\mathbb{Z}`-algebra form
+{name}`ringOfIntegersQuadraticConjₐ` give the same ideal: the two wrappers carry the same underlying
 ring homomorphism. -/
 private theorem map_ringOfIntegersQuadraticConjₐ (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (J : Ideal (𝓞 K)) :
@@ -129,14 +142,16 @@ private theorem map_ringOfIntegersQuadraticConjₐ (hmin : minpoly ℤ θ = X ^ 
       Ideal.map (ringOfIntegersQuadraticConj hmin hgen : 𝓞 K →+* 𝓞 K) J :=
   rfl
 
-/-- The `ℤ`-algebra form `ringOfIntegersQuadraticConjₐ` applies as quadratic conjugation. -/
+/-- The $`\mathbb{Z}`-algebra form {name}`ringOfIntegersQuadraticConjₐ` applies as quadratic
+conjugation. -/
 @[simp] private theorem ringOfIntegersQuadraticConjₐ_apply (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (x : 𝓞 K) :
     ringOfIntegersQuadraticConjₐ hmin hgen x = ringOfIntegersQuadraticConj hmin hgen x :=
   rfl
 
-/-- **The norm-ideal identity.** For quadratic conjugation `σ = ringOfIntegersQuadraticConj`, the
-product `I · σI` is the extension to `𝓞 K` of the relative norm ideal `relNorm ℤ I`. -/
+/-- *The norm-ideal identity.* For quadratic conjugation $`\sigma` =
+{name}`ringOfIntegersQuadraticConj`, the product $`I \cdot \sigma I` is the extension to {lean}`𝓞 K`
+of the relative norm ideal $`\operatorname{relNorm}(\mathbb{Z}, I)`. -/
 @[simp] theorem mul_map_ringOfIntegersQuadraticConj_eq_map_relNorm
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (I : Ideal (𝓞 K)) :
     I * Ideal.map (ringOfIntegersQuadraticConj hmin hgen : 𝓞 K →+* 𝓞 K) I
@@ -150,9 +165,11 @@ product `I · σI` is the extension to `𝓞 K` of the relative norm ideal `relN
       simp) I
   simpa [Fin.prod_univ_two, map_ringOfIntegersQuadraticConjₐ] using h
 
-/-- **Norm-principality (Lemma A).** For quadratic conjugation `σ = ringOfIntegersQuadraticConj`,
-the product `I · σI` is a principal ideal, for every ideal `I` of `𝓞 K`. This is the
-genus-theoretic hypothesis fed to `mulEquiv_ringOfIntegersQuadraticConj_apply_eq_inv`. -/
+/-- *Norm-principality (Lemma A).* For quadratic conjugation $`\sigma` =
+{name}`ringOfIntegersQuadraticConj`, the product $`I \cdot \sigma I` is a principal ideal, for every
+ideal {lean}`I` of {lean}`𝓞 K`. This is the genus-theoretic hypothesis fed to
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ClassGroup")}`NumberField.mulEquiv_ringOfIntegersQuadraticConj_apply_eq_inv`.
+-/
 theorem isPrincipal_mul_map_ringOfIntegersQuadraticConj
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (I : Ideal (𝓞 K)) :
     (I * Ideal.map (ringOfIntegersQuadraticConj hmin hgen : 𝓞 K →+* 𝓞 K) I).IsPrincipal := by

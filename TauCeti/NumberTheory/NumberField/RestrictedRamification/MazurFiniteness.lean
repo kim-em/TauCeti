@@ -8,20 +8,23 @@ module
 public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.MazurFiniteness
 import TauCeti.NumberTheory.NumberField.RestrictedRamification.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mazur's finiteness condition for Galois groups with restricted ramification
 
-For a number field `K` and a finite set `S` of its finite places, Hermite's theorem gives
-finitely many continuous homomorphisms from each open subgroup of `G_{K,S}` to a finite discrete
-group (`TauCeti.RestrictedRamification.finite_continuousMonoidHom`). For `p ≠ 0`, taking the
-target to be the additive group of `ZMod p` supplies the finiteness hypothesis for global Galois
-deformation rings.
+For a number field $`K` and a finite set $`S` of its finite places, Hermite's theorem gives finitely
+many continuous homomorphisms from each open subgroup of $`G_{K,S}` to a finite discrete group
+({name}`TauCeti.RestrictedRamification.finite_continuousMonoidHom`). For $`p \ne 0`, taking the
+target to be the additive group of {forward_lean}`ZMod p` supplies the finiteness hypothesis for
+global Galois deformation rings.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essential Number Theory 1 (2022), §3.1.
-* M. Kisin, *Lectures on deformations of Galois representations*, Lecture 1, (1.2).
+* T. Gee, _Modularity lifting theorems_, Essential Number Theory 1 (2022), §3.1.
+* M. Kisin, _Lectures on deformations of Galois representations_, Lecture 1, (1.2).
 -/
 
 public section
@@ -31,10 +34,10 @@ open scoped NumberField
 
 namespace TauCeti.RestrictedRamification
 
-/-- The Galois group of the maximal subextension of a normal extension `Ω/K` unramified outside
-a finite set `S` of finite places of a number field `K` satisfies Mazur's finiteness condition
-for every `p ≠ 0`, with characters valued in the additive group of `ZMod p`. Ramification at
-infinite places is allowed. -/
+/-- The Galois group of the maximal subextension of a normal extension $`\Omega/K` unramified
+outside a finite set {lean}`S` of finite places of a number field {lean}`K` satisfies Mazur's
+finiteness condition for every $`p \ne 0`, with characters valued in the additive group of
+{lean}`ZMod p`. Ramification at infinite places is allowed. -/
 theorem mazurFiniteness_galoisGroupS {K Ω : Type*} [Field K] [NumberField K] [Field Ω]
     [Algebra K Ω] [Normal K Ω] (p : ℕ) [NeZero p]
     (S : Set (HeightOneSpectrum (𝓞 K))) (hS : S.Finite) :

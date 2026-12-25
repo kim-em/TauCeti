@@ -13,28 +13,34 @@ import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-adic estimates for binomial coefficients
+# $`p`-adic estimates for binomial coefficients
 
-In a normed `ℚ_p`-algebra `K` the binomial coefficient `C(N - 1, j) = ∏_{1 ≤ i ≤ j} (N - i) / i` is
-close to `(-1)ʲ` when `N` is `p`-adically small:
+In a normed $`\mathbb{Q}_p`-algebra $`K` the binomial coefficient
+$`C(N - 1, j) = \prod_{1 \le i \le j} (N - i) / i` is close to $`(-1)^j` when $`N` is $`p`-adically
+small:
 
-`‖C(N - 1, j) - (-1)ʲ‖ ≤ (j + 1) ‖N‖`
+$`\|C(N - 1, j) - (-1)^j\| \le (j + 1) \|N\|`
 
-(`TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`). Dividing by `j + 1`, the coefficient
-`C(N, j + 1) / N` of `t ^ (j + 1)` in `((1 + t) ^ N - 1) / N` is within `(j + 1)² ‖N‖` of the
-coefficient `(-1)ʲ / (j + 1)` of `log (1 + t)` (`TauCeti.norm_natCast_choose_succ_div_sub_le`).
-This is the coefficient estimate behind `log (1 + t) = lim ((1 + t) ^ (p ^ m) - 1) / p ^ m`.
+({forward}`TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`). Dividing by $`j + 1`, the
+coefficient $`C(N, j + 1) / N` of $`t^{j + 1}` in $`((1 + t)^N - 1) / N` is within
+$`(j + 1)^2 \|N\|` of the coefficient $`(-1)^j / (j + 1)` of $`\log (1 + t)`
+({forward}`TauCeti.norm_natCast_choose_succ_div_sub_le`). This is the coefficient estimate behind
+$`\log (1 + t) = \lim ((1 + t)^{p^m} - 1) / p^m`.
 
-The induction uses the recursion `C(n, k) (n - k) = (k + 1) C(n, k + 1)`, cast to an arbitrary ring
-(`Nat.cast_choose_mul_sub`).
+The induction uses the recursion $`C(n, k)(n - k) = (k + 1) C(n, k + 1)`, cast to an arbitrary ring
+({name}`Nat.cast_choose_mul_sub`).
 
 ## Main results
 
-* `TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`: `‖C(N - 1, j) - (-1)ʲ‖ ≤ (j + 1) ‖N‖`.
-* `TauCeti.norm_natCast_choose_succ_div_sub_le`:
-  `‖C(N, j + 1) / N - (-1)ʲ / (j + 1)‖ ≤ (j + 1)² ‖N‖`.
+* {forward}`TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`:
+  $`\|C(N - 1, j) - (-1)^j\| \le (j + 1) \|N\|`.
+* {forward}`TauCeti.norm_natCast_choose_succ_div_sub_le`:
+  $`\|C(N, j + 1) / N - (-1)^j / (j + 1)\| \le (j + 1)^2 \|N\|`.
 -/
 
 public section
@@ -43,9 +49,10 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K]
 
-/-- **`C(N - 1, j)` is `p`-adically close to `(-1)ʲ`.** In a normed `ℚ_p`-algebra the binomial
-coefficient `C(N - 1, j) = ∏_{1 ≤ i ≤ j} (N - i) / i` satisfies the norm bound
-`‖C(N - 1, j) - (-1)ʲ‖ ≤ (j + 1) ‖N‖`, where the factor `j + 1` is a real number, not a norm. -/
+/-- *$`C(N - 1, j)` is {lean}`p`-adically close to $`(-1)^j`.* In a normed $`\mathbb{Q}_p`-algebra
+the binomial coefficient $`C(N - 1, j) = \prod_{1 \le i \le j} (N - i) / i` satisfies the norm bound
+$`\|C(N - 1, j) - (-1)^j\| \le (j + 1) \|N\|`, where the factor $`j + 1` is a real number, not a
+norm. -/
 theorem norm_natCast_choose_pred_sub_neg_one_pow_le (p : ℕ) [Fact p.Prime]
     [NormedAlgebra ℚ_[p] K] {N : ℕ} (hN : N ≠ 0) (j : ℕ) :
     ‖((N - 1).choose j : K) - (-1) ^ j‖ ≤ (j + 1) * ‖(N : K)‖ := by
@@ -92,8 +99,8 @@ theorem norm_natCast_choose_pred_sub_neg_one_pow_le (p : ℕ) [Fact p.Prime]
         push_cast
         nlinarith [norm_nonneg (N : K)]
 
-/-- **The coefficients of `((1 + t) ^ N - 1) / N` approximate those of `log (1 + t)`.** In a normed
-`ℚ_p`-algebra, `‖C(N, j + 1) / N - (-1)ʲ / (j + 1)‖ ≤ (j + 1)² ‖N‖`. -/
+/-- *The coefficients of $`((1 + t)^N - 1) / N` approximate those of $`\log (1 + t)`.* In a normed
+$`\mathbb{Q}_p`-algebra, $`\|C(N, j + 1) / N - (-1)^j / (j + 1)\| \le (j + 1)^2 \|N\|`. -/
 theorem norm_natCast_choose_succ_div_sub_le (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] K] {N : ℕ}
     (hN : N ≠ 0) (j : ℕ) :
     ‖(N.choose (j + 1) : K) / N - (-1) ^ j / (j + 1)‖ ≤ (j + 1) ^ 2 * ‖(N : K)‖ := by

@@ -8,24 +8,29 @@ module
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Algebra.Group.PowerClassGroup.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on unit power classes
 
-For a field `K`, a commutative ring `R` and `n : ℕ`, the ring automorphisms of `K` act on the units
-of `𝓞 K` through their restrictions `RingOfIntegers.mapRingEquiv f`, hence on the group of unit
-power classes `QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)` (the units modulo `n`-th powers, written
-additively) and on its scalar extension `R ⊗[ℤ] QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)`.
+For a field $`K`, a commutative ring $`R` and $`n : \mathbb{N}`, the ring automorphisms of $`K` act
+on the units of $`\mathcal{O} K` through their restrictions
+{name}`NumberField.RingOfIntegers.mapRingEquiv` applied to $`f`, hence on the group of unit power
+classes $`\operatorname{QuotSMulTop}(n, \operatorname{Additive}((\mathcal{O} K)^\times))` (the units
+modulo $`n`-th powers, written additively) and on its scalar extension
+$`R \otimes_{\mathbb{Z}} \operatorname{QuotSMulTop}(n, \operatorname{Additive}((\mathcal{O} K)^\times))`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.Units.unitPowerClassAction`: the action of `K ≃+* K` on
-  `R ⊗[ℤ] QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)`, as a monoid homomorphism to `R`-linear
-  endomorphisms.
+* {forward}`TauCeti.NumberField.Units.unitPowerClassAction`: the action of $`K \simeq_{+*} K` on
+  $`R \otimes_{\mathbb{Z}} \operatorname{QuotSMulTop}(n, \operatorname{Additive}((\mathcal{O} K)^\times))`,
+  as a monoid homomorphism to $`R`-linear endomorphisms.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.unitPowerClassAction_tmul`: the action on pure tensors.
+* {forward}`TauCeti.NumberField.Units.unitPowerClassAction_tmul`: the action on pure tensors.
 -/
 
 public section
@@ -34,9 +39,10 @@ open NumberField TensorProduct
 
 namespace TauCeti.NumberField.Units
 
-/-- The Galois action of `K ≃+* K` on the scalar-extended unit power-class module
-`R ⊗[ℤ] QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)`: an automorphism `f` acts on units through its
-restriction `RingOfIntegers.mapRingEquiv f` to `𝓞 K`. -/
+/-- The Galois action of {lean}`K ≃+* K` on the scalar-extended unit power-class module
+{lean}`R ⊗[ℤ] QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)`: an automorphism $`f` acts on units through its
+restriction to {lean}`𝓞 K`, which is {name}`NumberField.RingOfIntegers.mapRingEquiv` applied to
+$`f`. -/
 noncomputable def unitPowerClassAction (R K : Type*) [CommRing R] [Field K] (n : ℕ) :
     (K ≃+* K) →* Module.End R (R ⊗[ℤ] QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)) where
   toFun f := LinearMap.baseChange R
@@ -55,7 +61,8 @@ noncomputable def unitPowerClassAction (R K : Type*) [CommRing R] [Field K] (n :
       LinearMap.ext fun u ↦ Additive.toMul.injective <| Units.ext <| RingOfIntegers.ext <| by simp
     rw [hcomp, QuotSMulTop.map_comp, LinearMap.baseChange_comp, Module.End.mul_eq_comp]
 
-/-- The Galois action `unitPowerClassAction` acts on pure tensors by applying `f` to the unit. -/
+/-- The Galois action {name}`unitPowerClassAction` acts on pure tensors by applying {lean}`f` to the
+unit. -/
 @[simp]
 theorem unitPowerClassAction_tmul {R K : Type*} [CommRing R] [Field K]
     (n : ℕ) (f : K ≃+* K) (r : R) (u : (𝓞 K)ˣ) :

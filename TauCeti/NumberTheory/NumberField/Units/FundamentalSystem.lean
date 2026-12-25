@@ -12,66 +12,79 @@ import TauCeti.Algebra.Module.ZLattice.GaugeBasis
 import TauCeti.Algebra.Order.BigOperators.Factorial
 import TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond
 import TauCeti.NumberTheory.NumberField.Units.Log.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental systems of units of bounded height
 
-A family of units `ε` of a number field `K` is a fundamental system when, together with the
-torsion subgroup, it generates the units: `Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤`. This
-happens exactly when the logarithmic embeddings of the `ε i` span the unit lattice over `ℤ`, so
-every `ℤ`-basis of the unit lattice lifts to a fundamental system.
+A family of units $`\varepsilon` of a number field $`K` is a fundamental system when, together with
+the torsion subgroup, it generates the units:
+$`\operatorname{closure}(\operatorname{range} \varepsilon) \sqcup \operatorname{torsion}(K) = \top`.
+This happens exactly when the logarithmic embeddings of the $`\varepsilon i` span the unit lattice
+over $`\mathbb{Z}`, so every $`\mathbb{Z}`-basis of the unit lattice lifts to a fundamental system.
 
-A family `u` of `rank K` units with linearly independent logarithmic embeddings need not be a
-fundamental system: it may generate a subgroup of finite index greater than one. Cassels' basis
-lemma, applied to the unit lattice and the `ℓ¹` unit ball of the logarithmic space, replaces `u`
-by a fundamental system `ε` whose logarithmic embeddings are almost as short in the `ℓ¹` norm.
-When the `ℓ¹` norms of the `u j` increase with `j`, the `j`-th member of `ε` is at most
-`max 1 ((j + 1) / 2)` times as long as `u j` (`ZLattice.exists_basis_gauge_le_max_one_mul`), so
-the product of the norms grows at most by `r! / 2 ^ (r - 1)`, where `r = rank K`. The height of a
-unit is bounded by the `ℓ¹` norm of its logarithmic embedding, so this bounds the product of the
-heights of `ε` by `r! / 2 ^ (r - 1)` times the product of the `ℓ¹` norms of the `u j`. That
-product does not depend on the order of the `u j`, so after sorting `u` by `ℓ¹` norm the product
-bounds hold for every independent family.
+A family $`u` of $`\operatorname{rank} K` units with linearly independent logarithmic embeddings
+need not be a fundamental system: it may generate a subgroup of finite index greater than one.
+Cassels' basis lemma, applied to the unit lattice and the $`\mathcal{l}^1` unit ball of the
+logarithmic space, replaces $`u` by a fundamental system $`\varepsilon` whose logarithmic embeddings
+are almost as short in the $`\mathcal{l}^1` norm. When the $`\mathcal{l}^1` norms of the $`u(j)`
+increase with $`j`, the $`j`-th member of $`\varepsilon` is at most
+{forward_lean}`max 1 ((j + 1) / 2)` times as long as $`u(j)`
+({name}`ZLattice.exists_basis_gauge_le_max_one_mul`), so the product of the norms grows at most by
+$`r! / 2^{r - 1}`, where $`r = \operatorname{rank} K`. The height of a unit is bounded by the
+$`\mathcal{l}^1` norm of its logarithmic embedding, so this bounds the product of the heights of
+$`\varepsilon` by $`r! / 2^{r - 1}` times the product of the $`\mathcal{l}^1` norms of the $`u(j)`.
+That product does not depend on the order of the $`u(j)`, so after sorting $`u` by $`\mathcal{l}^1`
+norm the product bounds hold for every independent family.
 
-Units realizing the successive minima of the unit lattice with respect to the `ℓ¹` ball are
-independent, and Minkowski's second theorem bounds the product of their `ℓ¹` norms by
-`r! * regulator K`, since the `ℓ¹` ball has volume `2 ^ r / r!`. For such `u` the product bound
-becomes Bugeaud and Győry's reduced fundamental system,
-`∏ i, absLogHeight₁ (ε i) ≤ (r!) ^ 2 / (2 ^ (r - 1) * [K : ℚ] ^ r) * regulator K`. Hadamard's
-bound `TauCeti.NumberField.Units.regulator_le_prod_absLogHeight₁` holds for every fundamental
-system, so this `ε` satisfies both bounds.
+Units realizing the successive minima of the unit lattice with respect to the $`\mathcal{l}^1` ball
+are independent, and Minkowski's second theorem bounds the product of their $`\mathcal{l}^1` norms
+by $`r! \cdot \operatorname{regulator}(K)`, since the $`\mathcal{l}^1` ball has volume $`2^r / r!`.
+For such $`u` the product bound becomes Bugeaud and Győry's reduced fundamental system,
+$`\prod_i \operatorname{absLogHeight}_1(\varepsilon(i)) \le \frac{(r!)^2}{2^{r - 1} \cdot [K : \mathbb{Q}]^r} \cdot \operatorname{regulator}(K)`.
+Hadamard's bound
+{name (scope := "TauCeti.NumberTheory.NumberField.Units.Regulator.Height")}`TauCeti.NumberField.Units.regulator_le_prod_absLogHeight₁`
+holds for every fundamental system, so this $`\varepsilon` satisfies both bounds.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.span_logEmbedding_eq_unitLattice_iff`: a family of units is a
+* {forward}`TauCeti.NumberField.Units.span_logEmbedding_eq_unitLattice_iff`: a family of units is a
   fundamental system exactly when its logarithmic embeddings span the unit lattice.
-* `TauCeti.NumberField.Units.closure_sup_torsion_eq_top_of_basis`: units whose logarithmic
-  embeddings form a `ℤ`-basis of the unit lattice are a fundamental system.
-* `TauCeti.NumberField.Units.exists_fundSystem_sum_abs_logEmbedding_le_max_one_mul`: a
-  fundamental system whose `j`-th member has `ℓ¹` norm at most `max 1 ((j + 1) / 2)` times that of
-  the `j`-th member of a given independent family with increasing `ℓ¹` norms.
-* `TauCeti.NumberField.Units.exists_fundSystem_prod_logHeight₁_le_of_isMaxRank` and
-  `TauCeti.NumberField.Units.exists_fundSystem_prod_absLogHeight₁_le_of_isMaxRank`: the resulting
-  bounds for the product of the heights of the fundamental system.
-* `TauCeti.NumberField.Units.exists_isMaxRank_prod_sum_abs_logEmbedding_le`: Minkowski's second
-  theorem for the unit lattice and the `ℓ¹` ball, giving independent units whose `ℓ¹` norms have
-  product at most `r! * regulator K`.
-* `TauCeti.NumberField.Units.exists_fundSystem_prod_logHeight₁_le` and
-  `TauCeti.NumberField.Units.exists_fundSystem_prod_absLogHeight₁_le`: a reduced fundamental
-  system, whose product of heights is bounded by the regulator.
+* {forward}`TauCeti.NumberField.Units.closure_sup_torsion_eq_top_of_basis`: units whose logarithmic
+  embeddings form a $`\mathbb{Z}`-basis of the unit lattice are a fundamental system.
+* {forward}`TauCeti.NumberField.Units.exists_fundSystem_sum_abs_logEmbedding_le_max_one_mul`: a
+  fundamental system whose $`j`-th member has $`\mathcal{l}^1` norm at most
+  {forward_lean}`max 1 ((j + 1) / 2)` times that of the $`j`-th member of a given independent family
+  with increasing $`\mathcal{l}^1` norms.
+* {forward}`TauCeti.NumberField.Units.exists_fundSystem_prod_logHeight₁_le_of_isMaxRank` and
+  {forward}`TauCeti.NumberField.Units.exists_fundSystem_prod_absLogHeight₁_le_of_isMaxRank`: the
+  resulting bounds for the product of the heights of the fundamental system.
+* {forward}`TauCeti.NumberField.Units.exists_isMaxRank_prod_sum_abs_logEmbedding_le`: Minkowski's
+  second theorem for the unit lattice and the $`\mathcal{l}^1` ball, giving independent units whose
+  $`\mathcal{l}^1` norms have product at most $`r! \cdot \operatorname{regulator}(K)`.
+* {forward}`TauCeti.NumberField.Units.exists_fundSystem_prod_logHeight₁_le` and
+  {forward}`TauCeti.NumberField.Units.exists_fundSystem_prod_absLogHeight₁_le`: a reduced
+  fundamental system, whose product of heights is bounded by the regulator.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter V,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter V,
   Lemma 8.
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, Lemma 1.
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter VIII
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter VIII
   (Minkowski's second theorem).
 
-The construction follows Ralf Stephan's Apache-2.0 formalization in `rwst/Subspace-Theorems`
-(`ArithmeticHeights/Regulator.lean`, the lemma `closure_sup_torsion_eq_top_of_span` and the proof
-of `exists_fundSystem_prod_absLogHeight₁_le`).
+The construction follows Ralf Stephan's Apache-2.0 formalization in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems)
+([ArithmeticHeights/Regulator.lean][Regulator], the lemma showing that a family whose logarithmic
+embeddings span the unit lattice generates the units together with the torsion subgroup and the
+proof of
+{forward (full := TauCeti.NumberField.Units.exists_fundSystem_prod_absLogHeight₁_le)}`exists_fundSystem_prod_absLogHeight₁_le`).
+
+[Regulator]: https://github.com/rwst/Subspace-Theorems/blob/c98e05fbc89b/ArithmeticHeights/Regulator.lean
 -/
 
 public section
@@ -86,7 +99,7 @@ variable {K : Type*} [Field K] [NumberField K]
 /-! ### Fundamental systems and bases of the unit lattice -/
 
 /-- A family of units generates the units together with the torsion subgroup exactly when the
-logarithmic embeddings of its members span the unit lattice over `ℤ`. -/
+logarithmic embeddings of its members span the unit lattice over $`\mathbb{Z}`. -/
 theorem span_logEmbedding_eq_unitLattice_iff {ι : Type*} (ε : ι → (𝓞 K)ˣ) :
     Submodule.span ℤ (Set.range fun i ↦ logEmbedding K (Additive.ofMul (ε i))) =
         unitLattice K ↔
@@ -106,8 +119,8 @@ theorem span_logEmbedding_eq_unitLattice_iff {ι : Type*} (ε : ι → (𝓞 K)�
   rw [← Submodule.toAddSubgroup_inj, hspan, hlat, AddSubgroup.map_eq_map_iff, logEmbedding_ker]
   simp [← map_sup]
 
-/-- Units whose logarithmic embeddings form a `ℤ`-basis of the unit lattice generate the units
-together with the torsion subgroup. -/
+/-- Units whose logarithmic embeddings form a $`\mathbb{Z}`-basis of the unit lattice generate the
+units together with the torsion subgroup. -/
 theorem closure_sup_torsion_eq_top_of_basis {ι : Type*} (b : Basis ι ℤ (unitLattice K))
     {ε : ι → (𝓞 K)ˣ} (hε : ∀ i, logEmbedding K (Additive.ofMul (ε i)) = b i) :
     Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤ := by
@@ -116,14 +129,14 @@ theorem closure_sup_torsion_eq_top_of_basis {ι : Type*} (b : Basis ι ℤ (unit
   rw [← span_logEmbedding_eq_unitLattice_iff, h, Set.range_comp, ← Submodule.map_span, b.span_eq]
   simp
 
-/-! ### Fundamental systems of controlled `ℓ¹` norm -/
+/-! ### Fundamental systems of controlled $`\mathcal{l}^1` norm -/
 
 open Classical in
-/-- **A fundamental system from an increasing independent family of units.** If the logarithmic
-embeddings of `u 0, …, u (r - 1)` are linearly independent and their `ℓ¹` norms increase, as
-they do for units realizing the successive minima of the unit lattice with respect to the `ℓ¹`
-ball, some fundamental system `ε` satisfies `‖log ε j‖₁ ≤ max 1 ((j + 1) / 2) * ‖log u j‖₁` for
-every `j`. -/
+/-- *A fundamental system from an increasing independent family of units.* If the logarithmic
+embeddings of $`u 0, \ldots, u (r - 1)` are linearly independent and their $`\mathcal{l}^1` norms
+increase, as they do for units realizing the successive minima of the unit lattice with respect to
+the $`\mathcal{l}^1` ball, some fundamental system $`\varepsilon` satisfies
+$`\|\log \varepsilon(j)\|_1 \le \max(1, (j + 1) / 2) \cdot \|\log u(j)\|_1` for every $`j`. -/
 theorem exists_fundSystem_sum_abs_logEmbedding_le_max_one_mul {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u)
     (hmono : Monotone fun i ↦ ∑ w, |logEmbedding K (Additive.ofMul (u i)) w|) :
@@ -141,10 +154,11 @@ theorem exists_fundSystem_sum_abs_logEmbedding_le_max_one_mul {u : Fin (rank K) 
 /-! ### Fundamental systems of controlled height -/
 
 open Classical in
-/-- **A fundamental system of controlled height.** If the logarithmic embeddings of
-`u 0, …, u (r - 1)` are linearly independent, where `r = rank K`, some fundamental system `ε` has
-`∏ i, logHeight₁ (ε i) ≤ r! / 2 ^ (r - 1) * ∏ i, ‖log u i‖₁`, where `‖log x‖₁` is the `ℓ¹` norm
-of the logarithmic embedding of `x`. -/
+/-- *A fundamental system of controlled height.* If the logarithmic embeddings of
+$`u 0, \ldots, u (r - 1)` are linearly independent, where $`r = \operatorname{rank} K`, some
+fundamental system $`\varepsilon` has
+$`\prod_i \operatorname{logHeight}_1(\varepsilon(i)) \le \frac{r!}{2^{r - 1}} \cdot \prod_i \|\log u(i)\|_1`,
+where $`\|\log x\|_1` is the $`\mathcal{l}^1` norm of the logarithmic embedding of $`x`. -/
 theorem exists_fundSystem_prod_logHeight₁_le_of_isMaxRank {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) :
     ∃ ε : Fin (rank K) → (𝓞 K)ˣ, Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤ ∧
@@ -160,10 +174,11 @@ theorem exists_fundSystem_prod_logHeight₁_le_of_isMaxRank {u : Fin (rank K) �
   exact (logHeight₁_le_sum_abs_logEmbedding (ε i)).trans (hle i)
 
 open Classical in
-/-- **A fundamental system of controlled absolute height.** If the logarithmic embeddings of
-`u 0, …, u (r - 1)` are linearly independent, where `r = rank K`, some fundamental system `ε`
-has `∏ i, absLogHeight₁ (ε i) ≤ r! / (2 ^ (r - 1) * [K : ℚ] ^ r) * ∏ i, ‖log u i‖₁`, where
-`‖log x‖₁` is the `ℓ¹` norm of the logarithmic embedding of `x`. -/
+/-- *A fundamental system of controlled absolute height.* If the logarithmic embeddings of
+$`u 0, \ldots, u (r - 1)` are linearly independent, where $`r = \operatorname{rank} K`, some
+fundamental system $`\varepsilon` has
+$`\prod_i \operatorname{absLogHeight}_1(\varepsilon(i)) \le \frac{r!}{2^{r - 1} \cdot [K : \mathbb{Q}]^r} \cdot \prod_i \|\log u(i)\|_1`,
+where $`\|\log x\|_1` is the $`\mathcal{l}^1` norm of the logarithmic embedding of $`x`. -/
 theorem exists_fundSystem_prod_absLogHeight₁_le_of_isMaxRank {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) :
     ∃ ε : Fin (rank K) → (𝓞 K)ˣ, Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤ ∧
@@ -182,11 +197,12 @@ theorem exists_fundSystem_prod_absLogHeight₁_le_of_isMaxRank {u : Fin (rank K)
 /-! ### Reduced fundamental systems -/
 
 open Classical in
-/-- **Minkowski's second theorem for the unit lattice.** There are units `u 0, …, u (r - 1)`, where
-`r = rank K`, with linearly independent logarithmic embeddings and
-`∏ i, ‖log u i‖₁ ≤ r! * regulator K`, where `‖log x‖₁` is the `ℓ¹` norm of the logarithmic
-embedding of `x`. This is Minkowski's second theorem for the unit lattice and the `ℓ¹` unit ball
-`logBall K`, whose volume is `2 ^ r / r!`. -/
+/-- *Minkowski's second theorem for the unit lattice.* There are units $`u 0, \ldots, u (r - 1)`,
+where $`r = \operatorname{rank} K`, with linearly independent logarithmic embeddings and
+$`\prod_i \|\log u(i)\|_1 \le r! \cdot \operatorname{regulator}(K)`, where $`\|\log x\|_1` is the
+$`\mathcal{l}^1` norm of the logarithmic embedding of $`x`. This is Minkowski's second theorem for
+the unit lattice and the $`\mathcal{l}^1` unit ball {lean}`logBall K`, whose volume is $`2^r / r!`.
+-/
 theorem exists_isMaxRank_prod_sum_abs_logEmbedding_le :
     ∃ u : Fin (rank K) → (𝓞 K)ˣ, IsMaxRank u ∧
       ∏ i, ∑ w, |logEmbedding K (Additive.ofMul (u i)) w| ≤
@@ -225,8 +241,10 @@ theorem exists_isMaxRank_prod_sum_abs_logEmbedding_le :
   field_simp
 
 open Classical in
-/-- **A reduced fundamental system** (Bugeaud–Győry). Some fundamental system `ε` of units has
-`∏ i, logHeight₁ (ε i) ≤ (r!) ^ 2 / 2 ^ (r - 1) * regulator K`, where `r = rank K`. -/
+/-- *A reduced fundamental system* (Bugeaud–Győry). Some fundamental system $`\varepsilon` of units
+has
+$`\prod_i \operatorname{logHeight}_1(\varepsilon(i)) \le \frac{(r!)^2}{2^{r - 1}} \cdot \operatorname{regulator}(K)`,
+where $`r = \operatorname{rank} K`. -/
 theorem exists_fundSystem_prod_logHeight₁_le :
     ∃ ε : Fin (rank K) → (𝓞 K)ˣ, Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤ ∧
       ∏ i, logHeight₁ (ε i : K) ≤
@@ -241,11 +259,15 @@ theorem exists_fundSystem_prod_logHeight₁_le :
     _ = _ := by ring
 
 open Classical in
-/-- **A reduced fundamental system** (Bugeaud–Győry, Lemma 1). Some fundamental system `ε` of
-units has `∏ i, absLogHeight₁ (ε i) ≤ (r!) ^ 2 / (2 ^ (r - 1) * [K : ℚ] ^ r) * regulator K`, where
-`r = rank K`. The constant is attained for `ℚ(√2)`. By Hadamard's bound
-`regulator_le_prod_absLogHeight₁`, every fundamental system also has
-`regulator K ≤ (2 * [K : ℚ]) ^ r * ∏ i, absLogHeight₁ (ε i)`. -/
+/-- *A reduced fundamental system* (Bugeaud–Győry, Lemma 1). Some fundamental system $`\varepsilon`
+of units has
+$`\prod_i \operatorname{absLogHeight}_1(\varepsilon(i)) \le \frac{(r!)^2}{2^{r - 1} \cdot [K : \mathbb{Q}]^r} \cdot \operatorname{regulator}(K)`,
+where $`r = \operatorname{rank} K`. The constant is attained for $`\mathbb{Q}(\sqrt{2})`. By
+Hadamard's bound
+{name (scope := "TauCeti.NumberTheory.NumberField.Units.Regulator.Height")}`TauCeti.NumberField.Units.regulator_le_prod_absLogHeight₁`,
+every fundamental system also has
+$`\operatorname{regulator}(K) \le (2 \cdot [K : \mathbb{Q}])^r \cdot \prod_i \operatorname{absLogHeight}_1(\varepsilon(i))`.
+-/
 theorem exists_fundSystem_prod_absLogHeight₁_le :
     ∃ ε : Fin (rank K) → (𝓞 K)ˣ, Subgroup.closure (Set.range ε) ⊔ torsion K = ⊤ ∧
       ∏ i, absLogHeight₁ (ε i : K) ≤

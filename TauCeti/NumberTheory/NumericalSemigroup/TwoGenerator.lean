@@ -8,33 +8,42 @@ module
 public import TauCeti.NumberTheory.NumericalSemigroup.Symmetric
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical semigroups with two generators
 
-For coprime natural numbers `a` and `b`, the submonoid `⟨a, b⟩ = AddSubmonoid.closure {a, b}` of
-`ℕ` is a numerical semigroup. Its Apéry set with respect to `a` is `{0, b, 2 b, …, (a - 1) b}`,
-and Selmer's formulas then give Sylvester's formulas for its invariants:
+For coprime natural numbers $`a` and $`b`, the submonoid $`\langle a, b\rangle` =
+{forward_lean}`AddSubmonoid.closure ({a, b} : Set ℕ)` of $`\mathbb{N}` is a numerical semigroup. Its
+Apéry set with respect to $`a` is $`\{0, b, 2 b, \ldots, (a - 1) b\}`, and Selmer's formulas then
+give Sylvester's formulas for its invariants:
 
-* the Frobenius number is `F = a b - a - b`;
-* the conductor and twice the genus both equal `(a - 1) (b - 1)`.
+* the Frobenius number is $`F = a b - a - b`;
+* the conductor and twice the genus both equal $`(a - 1) (b - 1)`.
 
-In particular `⟨a, b⟩` is symmetric: equality `2 g = F + 1` characterises symmetric numerical
-semigroups. All statements hold for every coprime pair, including the degenerate pairs where `a`
-or `b` is `0` or `1` and `⟨a, b⟩ = ℕ`, whose Frobenius number is `-1`. For `1 < a` and `1 < b`
-the Frobenius number agrees with Mathlib's `frobeniusNumber_pair`.
+In particular $`\langle a, b\rangle` is symmetric: equality $`2 g = F + 1` characterises symmetric
+numerical semigroups. All statements hold for every coprime pair, including the degenerate pairs
+where $`a` or $`b` is $`0` or $`1` and $`\langle a, b\rangle = \mathbb{N}`, whose Frobenius number
+is $`-1`. For $`1 < a` and $`1 < b` the Frobenius number agrees with Mathlib's
+{name}`frobeniusNumber_pair`.
 
 ## Main results
 
-* `AddSubmonoid.aperySet_closure_pair`: `Ap(⟨a, b⟩, a) = {j b | j < a}`.
-* `AddSubmonoid.numericalFrobenius_closure_pair`: `F(⟨a, b⟩) = a b - a - b`.
-* `AddSubmonoid.numericalConductor_closure_pair`: `C(⟨a, b⟩) = (a - 1) (b - 1)`.
-* `AddSubmonoid.two_mul_numericalGenus_closure_pair`: `2 g(⟨a, b⟩) = (a - 1) (b - 1)`.
-* `AddSubmonoid.isSymmetricNumericalSemigroup_closure_pair`: `⟨a, b⟩` is symmetric.
+* {forward}`AddSubmonoid.aperySet_closure_pair`:
+  $`\operatorname{Ap}(\langle a, b\rangle, a) = \{j b \mid j < a\}`.
+* {forward}`AddSubmonoid.numericalFrobenius_closure_pair`: $`F(\langle a, b\rangle) = a b - a - b`.
+* {forward}`AddSubmonoid.numericalConductor_closure_pair`:
+  $`C(\langle a, b\rangle) = (a - 1) (b - 1)`.
+* {forward}`AddSubmonoid.two_mul_numericalGenus_closure_pair`:
+  $`2 g(\langle a, b\rangle) = (a - 1) (b - 1)`.
+* {forward}`AddSubmonoid.isSymmetricNumericalSemigroup_closure_pair`: $`\langle a, b\rangle` is
+  symmetric.
 
 ## References
 
-* A. Assi and P. A. García-Sánchez, *Numerical semigroups and applications* (2014),
+* A. Assi and P. A. García-Sánchez, _Numerical semigroups and applications_ (2014),
   §1, Example 13; §2, Corollary 45.
 -/
 
@@ -44,8 +53,8 @@ namespace AddSubmonoid
 
 variable {a b : ℕ}
 
-/-- The Apéry set of `⟨a, b⟩` with respect to `a` consists of the multiples `j * b` with `j < a`
-when `a` and `b` are coprime. -/
+/-- The Apéry set of $`\langle a, b\rangle` with respect to {lean}`a` consists of the multiples
+$`j \cdot b` with $`j < a` when {lean}`a` and {lean}`b` are coprime. -/
 theorem aperySet_closure_pair (hab : a.Coprime b) :
     (closure ({a, b} : Set ℕ)).aperySet a = (· * b) '' Set.Iio a := by
   ext w
@@ -80,8 +89,8 @@ theorem aperySet_closure_pair (hab : a.Coprime b) :
     have := Nat.le_of_dvd (by omega) (hab.dvd_of_dvd_mul_right hdvd)
     omega
 
-/-- For coprime `a` and `b`, the sum of the Apéry set of `⟨a, b⟩` with respect to `a` satisfies
-`2 Σ_{j < a} j b = a (a - 1) b`. -/
+/-- For coprime {lean}`a` and {lean}`b`, the sum of the Apéry set of $`\langle a, b\rangle` with
+respect to {lean}`a` satisfies $`2 \Sigma_{j < a} j b = a (a - 1) b`. -/
 private theorem two_mul_finsum_aperySet_closure_pair (hab : a.Coprime b) :
     2 * ∑ᶠ w ∈ (closure ({a, b} : Set ℕ)).aperySet a, w = a * (a - 1) * b := by
   -- `j ↦ j * b` is injective on `{0, …, a - 1}`: if `b = 0` then `a = 1`.
@@ -95,9 +104,10 @@ private theorem two_mul_finsum_aperySet_closure_pair (hab : a.Coprime b) :
     ← Finset.sum_mul, ← Finset.sum_range_id_mul_two]
   ring
 
-/-- **Sylvester's formula** for the Frobenius number: for coprime `a` and `b`, the Frobenius
-number of `⟨a, b⟩` is `a b - a - b`. This includes the pairs with `⟨a, b⟩ = ℕ`, whose Frobenius
-number is `-1`; for `1 < a` and `1 < b` it agrees with Mathlib's `frobeniusNumber_pair`. -/
+/-- *Sylvester's formula* for the Frobenius number: for coprime {lean}`a` and {lean}`b`, the
+Frobenius number of $`\langle a, b\rangle` is $`a b - a - b`. This includes the pairs with
+$`\langle a, b\rangle = \mathbb{N}`, whose Frobenius number is $`-1`; for $`1 < a` and $`1 < b` it
+agrees with Mathlib's {name}`frobeniusNumber_pair`. -/
 theorem numericalFrobenius_closure_pair (hab : a.Coprime b) :
     (closure ({a, b} : Set ℕ)).numericalFrobenius = a * b - a - b := by
   have h := (isNumericalSemigroup_closure_pair_iff a b).mpr hab
@@ -113,8 +123,8 @@ theorem numericalFrobenius_closure_pair (hab : a.Coprime b) :
   push_cast [Nat.one_le_iff_ne_zero.mpr hpos]
   ring
 
-/-- **Sylvester's formula** for the conductor: for coprime `a` and `b`, the conductor of `⟨a, b⟩`
-is `(a - 1) (b - 1)`. -/
+/-- *Sylvester's formula* for the conductor: for coprime {lean}`a` and {lean}`b`, the conductor of
+$`\langle a, b\rangle` is $`(a - 1) (b - 1)`. -/
 theorem numericalConductor_closure_pair (hab : a.Coprime b) :
     (closure ({a, b} : Set ℕ)).numericalConductor = (a - 1) * (b - 1) := by
   have hF := numericalFrobenius_closure_pair hab
@@ -130,8 +140,8 @@ theorem numericalConductor_closure_pair (hab : a.Coprime b) :
   zify [ha, hb]
   linear_combination hF - hC
 
-/-- **Sylvester's formula** for the genus: for coprime `a` and `b`, twice the genus of `⟨a, b⟩` is
-`(a - 1) (b - 1)`. -/
+/-- *Sylvester's formula* for the genus: for coprime {lean}`a` and {lean}`b`, twice the genus of
+$`\langle a, b\rangle` is $`(a - 1) (b - 1)`. -/
 theorem two_mul_numericalGenus_closure_pair (hab : a.Coprime b) :
     2 * (closure ({a, b} : Set ℕ)).numericalGenus = (a - 1) * (b - 1) := by
   have h := (isNumericalSemigroup_closure_pair_iff a b).mpr hab
@@ -148,8 +158,8 @@ theorem two_mul_numericalGenus_closure_pair (hab : a.Coprime b) :
   zify [Nat.one_le_iff_ne_zero.mpr hpos, hb] at hS ⊢
   linear_combination -hS
 
-/-- **Two-generator numerical semigroups are symmetric**: for coprime `a` and `b`, the numerical
-semigroup `⟨a, b⟩` is symmetric. -/
+/-- *Two-generator numerical semigroups are symmetric*: for coprime {lean}`a` and {lean}`b`, the
+numerical semigroup $`\langle a, b\rangle` is symmetric. -/
 theorem isSymmetricNumericalSemigroup_closure_pair (hab : a.Coprime b) :
     (closure ({a, b} : Set ℕ)).IsSymmetricNumericalSemigroup := by
   rw [((isNumericalSemigroup_closure_pair_iff a b).mpr hab)

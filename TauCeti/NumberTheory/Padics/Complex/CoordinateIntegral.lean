@@ -8,11 +8,13 @@ module
 public import Mathlib.NumberTheory.Padics.Complex
 public import TauCeti.Analysis.Normed.Ring.CoordinateIntegral
 
+set_option doc.verso true
+
 /-!
 # Coordinate integrality at all complex p-adic places
 
-A vector in a complex module is coordinate-integral at every place over a prime `p` if all its
-basis coordinates map to the closed unit ball under every embedding into `ℂ_[p]`.
+A vector in a complex module is coordinate-integral at every place over a prime $`p` if all its
+basis coordinates map to the closed unit ball under every embedding into $`\mathbb{C}_p`.
 -/
 
 public section
@@ -27,12 +29,12 @@ section AddCommMonoid
 
 variable [AddCommMonoid E] [Module ℂ E]
 
-/-- Global coordinate integrality at a prime `p` means coordinate integrality under every complex
-embedding into `ℂ_[p]`. -/
+/-- Global coordinate integrality at a prime {lean}`p` means coordinate integrality under every
+complex embedding into $`\mathbb{C}_p`. -/
 def IsCoordinateIntegralEverywhere (p : ℕ) [Fact p.Prime] (b : Basis ι ℂ E) (x : E) : Prop :=
   ∀ place : ℂ →+* ℂ_[p], IsCoordinateIntegralAt place b x
 
-/-- Global coordinate integrality is equivalent to integrality at every place over `p`. -/
+/-- Global coordinate integrality is equivalent to integrality at every place over {lean}`p`. -/
 theorem isCoordinateIntegralEverywhere_def {p : ℕ} [Fact p.Prime] {b : Basis ι ℂ E} {x : E} :
     IsCoordinateIntegralEverywhere p b x ↔
       ∀ place : ℂ →+* ℂ_[p], IsCoordinateIntegralAt place b x := Iff.rfl
@@ -56,7 +58,7 @@ theorem IsCoordinateIntegralEverywhere.add (hx : IsCoordinateIntegralEverywhere 
     (hy : IsCoordinateIntegralEverywhere p b y) : IsCoordinateIntegralEverywhere p b (x + y) :=
   fun place ↦ (hx place).add (hy place)
 
-/-- A scalar integral at every place over `p` preserves global coordinate integrality. -/
+/-- A scalar integral at every place over {lean}`p` preserves global coordinate integrality. -/
 theorem IsCoordinateIntegralEverywhere.smul (hx : IsCoordinateIntegralEverywhere p b x)
     {a : ℂ} (ha : ∀ place : ℂ →+* ℂ_[p], ‖place a‖ ≤ 1) :
     IsCoordinateIntegralEverywhere p b (a • x) :=

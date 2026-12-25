@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Units.GeneratorCriterion
 public import TauCeti.NumberTheory.NumberField.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a competing unit at a real place
@@ -14,18 +17,20 @@ public import TauCeti.NumberTheory.NumberField.Units.Basic
 At a real infinite place, an absolute value forgets the sign of an embedding. To turn the
 rank-one minimality criterion for logarithmic embeddings into a search among real roots in an
 interval, invert a unit if its absolute value is below one and multiply it by a torsion unit
-to make its real embedding positive. Given a suitable bound `B`, the resulting unit has a
-real image strictly between `1` and `B`.
+to make its real embedding positive. Given a suitable bound $`B`, the resulting unit has a
+real image strictly between $`1` and $`B`.
 
 The normalization is used before enumerating possible minimal polynomials: it accounts for
 both the inversion and the sign that are invisible in the absolute-value criterion.
 
 ## Main results
 
-* `exists_normalized_unit_between`: a unit detected by the chosen place, with sufficiently
-  small logarithmic absolute value, yields a unit whose real embedding lies in the search interval.
-* `generates_mod_torsion_iff_no_unit_between_real`: at rank one, a unit expanding at a real
-  place generates modulo torsion exactly when that interval contains no unit.
+* {forward (full := TauCeti.NumberField.Units.exists_normalized_unit_between)}`exists_normalized_unit_between`:
+  a unit detected by the chosen place, with sufficiently small logarithmic absolute value, yields a
+  unit whose real embedding lies in the search interval.
+* {forward (full := TauCeti.NumberField.Units.generates_mod_torsion_iff_no_unit_between_real)}`generates_mod_torsion_iff_no_unit_between_real`:
+  at rank one, a unit expanding at a real place generates modulo torsion exactly when that interval
+  contains no unit.
 -/
 
 public section
@@ -40,8 +45,9 @@ namespace TauCeti.NumberField.Units
 
 omit [NumberField K] in
 open scoped Classical in
-/-- A unit with `w v ≠ 1` whose logarithmic absolute value is below `log B` can be inverted and
-multiplied by a torsion unit so that its real image lies in the open interval from `1` to `B`. -/
+/-- A unit with {lean}`w v ≠ 1` whose logarithmic absolute value is below $`\log B` can be inverted
+and multiplied by a torsion unit so that its real image lies in the open interval from $`1` to
+{lean}`B`. -/
 theorem exists_normalized_unit_between (B : ℝ) (v : (𝓞 K)ˣ)
     (w : InfinitePlace K) (hw : w.IsReal) (hBpos : 0 < B)
     (hv : w v ≠ 1) (hvbound : |Real.log (w v)| < Real.log B) :
@@ -83,7 +89,7 @@ theorem exists_normalized_unit_between (B : ℝ) (v : (𝓞 K)ˣ)
 
 open scoped Classical in
 /-- At unit rank one, a unit expanding at a real place generates the units modulo torsion if
-and only if no unit has real image strictly between `1` and `w u`, the absolute value of the
+and only if no unit has real image strictly between $`1` and {lean}`w u`, the absolute value of the
 generator's real embedding. The equivalence includes
 the torsion sign and inversion needed to pass from the intrinsic logarithmic criterion to this
 one-sided interval. -/

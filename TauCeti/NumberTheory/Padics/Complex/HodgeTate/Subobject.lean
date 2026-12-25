@@ -10,32 +10,45 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge–Tate jumps of subobjects of products
 
-If `Set.range j ∈ 𝓝 1` and eventually equivariant maps `f i` from `ρ` into a family `τ i` (whose
-semilinear forms are spanned over `ℂ_[p]` by Hodge–Tate maps) are jointly injective — or, more
-generally, pullbacks of Hodge–Tate families on `S i` span `T' →ₛₗ[γ'] ℂ_[p]` — then every weight
-`u` with nontrivial `hodgeTateMaps` on `ρ` (and, under weightwise finite-dimensionality, every
-Hodge–Tate jump of `ρ`) already occurs for some `τ i` (jump containment for subobjects):
+If the range of $`j` is a neighborhood of $`1` and eventually equivariant maps $`f(i)` from $`\rho`
+into a family $`\tau i` (whose semilinear forms are spanned over $`\mathbb{C}_p` by Hodge–Tate maps)
+are jointly injective — or, more generally, pullbacks of Hodge–Tate families on $`S(i)` span the
+space of $`\gamma'`-semilinear maps from $`T'` to $`\mathbb{C}_p` — then every weight $`u` with
+nontrivial {name}`PadicComplex.hodgeTateMaps` on $`\rho` (and, under weightwise
+finite-dimensionality, every Hodge–Tate jump of $`\rho`) already occurs for some $`\tau i` (jump
+containment for subobjects):
 
-* `PadicComplex.hodgeTateMaps_eq_bot_of_span_pullback`,
-  `exists_hodgeTateJump_ne_zero_of_span_pullback`: vanishing and jump containment when pullbacks of
-  Hodge–Tate families on `S i` span `T' →ₛₗ[γ'] ℂ_[p]`.
-* `PadicComplex.hodgeTateMaps_eq_bot_of_linearIndependent`,
-  `exists_hodgeTateJump_ne_zero_of_linearIndependent`: coordinate linear-independence criterion.
-* `PadicComplex.hodgeTateMaps_eq_bot_of_jointly_injective`,
-  `exists_hodgeTateJump_ne_zero_of_jointly_injective`: specialization to jointly injective
-  eventually equivariant `R`-linear maps `f i : T →ₗ[R] S i` over injective `γ`.
+* {forward}`PadicComplex.hodgeTateMaps_eq_bot_of_span_pullback`,
+  {forward (full := PadicComplex.exists_hodgeTateJump_ne_zero_of_span_pullback)}`exists_hodgeTateJump_ne_zero_of_span_pullback`:
+  vanishing and jump containment when pullbacks of Hodge–Tate families on $`S(i)` span the space of
+  $`\gamma'`-semilinear maps from $`T'` to $`\mathbb{C}_p`.
+* {forward}`PadicComplex.hodgeTateMaps_eq_bot_of_linearIndependent`,
+  {forward (full := PadicComplex.exists_hodgeTateJump_ne_zero_of_linearIndependent)}`exists_hodgeTateJump_ne_zero_of_linearIndependent`:
+  coordinate linear-independence criterion.
+* {forward}`PadicComplex.hodgeTateMaps_eq_bot_of_jointly_injective`,
+  {forward (full := PadicComplex.exists_hodgeTateJump_ne_zero_of_jointly_injective)}`exists_hodgeTateJump_ne_zero_of_jointly_injective`:
+  specialization to jointly injective eventually equivariant $`R`-linear maps $`f(i)`, $`R`-linear
+  from $`T` to $`S(i)`, over injective $`\gamma`.
 
 ## References
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994); O. Brinon
-  and B. Conrad, *CMI summer school notes on `p`-adic Hodge theory* (2009), §2.
-* Adapted from `New.Period.top_le_span_pullback`, `New.Period.exists_jump_of_linearIndependent`,
-  and `New.Period.exists_jump_of_jointly_injective` in `HodgeTateJumps.lean` of grh-lean
-  (`https://github.com/lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994); O. Brinon
+  and B. Conrad, _CMI summer school notes on $`p`-adic Hodge theory_ (2009), §2.
+* Adapted from the source's span-pullback lemma, the source's linear-independence jump lemma, and
+  the source's jointly-injective jump lemma in [HodgeTateJumps.lean][HodgeTateJumps] of grh-lean
+  ([https://github.com/lsernau/grh-lean][grhlean], commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[HodgeTateJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,9 +77,9 @@ variable [∀ i, RingHomCompTriple (φ i) (δ i) γ']
   (hb : ∀ i y, b i y ∈ hodgeTateMaps j (τ i) (δ i) (k i y))
 
 include hf hb in
-/-- If `Set.range j ∈ 𝓝 1` and pullbacks of Hodge–Tate families `b i` along eventually equivariant
-`f i` span `T' →ₛₗ[γ'] ℂ_[p]`, then `∀ i, hodgeTateMaps j (τ i) (δ i) u = ⊥` implies
-`hodgeTateMaps j σ γ' u = ⊥`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1` and pullbacks of Hodge–Tate families $`b(i)` along eventually
+equivariant $`f(i)` span {lean}`T' →ₛₗ[γ'] ℂ_[p]`, then
+{lean}`∀ i, hodgeTateMaps j (τ i) (δ i) u = ⊥` implies {lean}`hodgeTateMaps j σ γ' u = ⊥`. -/
 theorem hodgeTateMaps_eq_bot_of_span_pullback (hj : Set.range j ∈ 𝓝 1)
     (hspan : ⊤ ≤ Submodule.span ℂ_[p] (Set.range fun y : Σ i, m i ↦ (b y.1 y.2).comp (f y.1)))
     {u : ℤ} (hzero : ∀ i, hodgeTateMaps j (τ i) (δ i) u = ⊥) : hodgeTateMaps j σ γ' u = ⊥ := by
@@ -80,8 +93,9 @@ theorem hodgeTateMaps_eq_bot_of_span_pullback (hj : Set.range j ∈ 𝓝 1)
   have hby : b i y = 0 := by rw [← Submodule.mem_bot (PadicAlgCl p), ← hzero i, ← hy]; exact hb i y
   simp [hby]
 include hf hb in
-/-- Jump-level version of `hodgeTateMaps_eq_bot_of_span_pullback` when each weight-`u` space
-`hodgeTateMaps j (τ i) (δ i) u` is finite-dimensional over `PadicAlgCl p`. -/
+/-- Jump-level version of {name}`hodgeTateMaps_eq_bot_of_span_pullback` when each weight-{lean}`u`
+space $`\operatorname{hodgeTateMaps}(j, \tau(i), \delta(i), u)` is finite-dimensional over
+{lean}`PadicAlgCl p`. -/
 theorem exists_hodgeTateJump_ne_zero_of_span_pullback (hj : Set.range j ∈ 𝓝 1)
     (hspan : ⊤ ≤ Submodule.span ℂ_[p] (Set.range fun y : Σ i, m i ↦ (b y.1 y.2).comp (f y.1)))
     {u : ℤ} [∀ i, Module.Finite (PadicAlgCl p) (hodgeTateMaps j (τ i) (δ i) u)]
@@ -97,10 +111,12 @@ variable {κ : Type*} [Finite κ] {n : ι → Type*} (e : Basis κ R' T')
   (hb_span : ∀ i, ⊤ ≤ Submodule.span ℂ_[p] (Set.range (b i)))
 
 include hf hb hindep hb_span in
-/-- If `Set.range j ∈ 𝓝 1`, `f i` are eventually equivariant, `e` is a finite basis of `T'`, the
-`δ i`-images of coordinates of `f i (e a)` in bases `c i` are `ℂ_[p]`-linearly independent, and
-each `S i →ₛₗ[δ i] ℂ_[p]` is spanned by Hodge–Tate maps `b i`, then vanishing of
-`hodgeTateMaps j (τ i) (δ i) u` for all `i` implies `hodgeTateMaps j σ γ' u = ⊥`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, $`f(i)` are eventually equivariant, {lean}`e` is a finite basis of
+{lean}`T'`, the $`\delta i`-images of coordinates of $`f(i)(e(a))` in bases $`c(i)` are
+$`\mathbb{C}_p`-linearly independent, and each space of $`\delta(i)`-semilinear maps from $`S(i)` to
+$`\mathbb{C}_p` is spanned by Hodge–Tate maps $`b(i)`, then vanishing of
+$`\operatorname{hodgeTateMaps}(j, \tau(i), \delta(i), u)` for all $`i` implies
+{lean}`hodgeTateMaps j σ γ' u = ⊥`. -/
 theorem hodgeTateMaps_eq_bot_of_linearIndependent (hj : Set.range j ∈ 𝓝 1)
     {u : ℤ} (hzero : ∀ i, hodgeTateMaps j (τ i) (δ i) u = ⊥) : hodgeTateMaps j σ γ' u = ⊥ := by
   have := Fintype.ofFinite κ
@@ -120,8 +136,9 @@ theorem hodgeTateMaps_eq_bot_of_linearIndependent (hj : Set.range j ∈ 𝓝 1)
   exact (Submodule.map_le_map_iff_of_injective
     (e.semilinearMapEquivFun ℂ_[p] γ').injective ⊤ W).1 (le_top.trans htop)
 include hf hb hindep hb_span in
-/-- Jump-level version of `hodgeTateMaps_eq_bot_of_linearIndependent` when each weight-`u` space
-`hodgeTateMaps j (τ i) (δ i) u` is finite-dimensional over `PadicAlgCl p`. -/
+/-- Jump-level version of {name}`hodgeTateMaps_eq_bot_of_linearIndependent` when each
+weight-{lean}`u` space $`\operatorname{hodgeTateMaps}(j, \tau(i), \delta(i), u)` is
+finite-dimensional over {lean}`PadicAlgCl p`. -/
 theorem exists_hodgeTateJump_ne_zero_of_linearIndependent (hj : Set.range j ∈ 𝓝 1)
     {u : ℤ} [∀ i, Module.Finite (PadicAlgCl p) (hodgeTateMaps j (τ i) (δ i) u)]
     (hne : hodgeTateJump j σ γ' u ≠ 0) : ∃ i, hodgeTateJump j (τ i) (δ i) u ≠ 0 :=
@@ -142,10 +159,11 @@ variable {Γ R T ι κ : Type*} [Monoid Γ] [CommRing R] [AddCommGroup T] [Modul
   (hb_span : ∀ i, ⊤ ≤ Submodule.span ℂ_[p] (Set.range (b i)))
 
 include e c hf hinj hb hb_span in
-/-- If `Set.range j ∈ 𝓝 1`, `f i : T →ₗ[R] S i` are jointly injective eventually equivariant maps
-over injective `γ`, `T` and each `S i` have finite `R`-bases (`ι` finite), and each
-`S i →ₛₗ[γ] ℂ_[p]` is spanned by Hodge–Tate maps, then `∀ i, hodgeTateMaps j (τ i) γ u = ⊥`
-implies `hodgeTateMaps j ρ γ u = ⊥`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, $`f(i)`, $`R`-linear from $`T` to $`S(i)`, are jointly injective
+eventually equivariant maps over injective {lean}`γ`, {lean}`T` and each $`S(i)` have finite
+{lean}`R`-bases ({lean}`ι` finite), and each space of $`\gamma`-semilinear maps from $`S(i)` to
+$`\mathbb{C}_p` is spanned by Hodge–Tate maps, then {lean}`∀ i, hodgeTateMaps j (τ i) γ u = ⊥`
+implies {lean}`hodgeTateMaps j ρ γ u = ⊥`. -/
 theorem hodgeTateMaps_eq_bot_of_jointly_injective (hj : Set.range j ∈ 𝓝 1)
     (hγ : Function.Injective γ) {u : ℤ} (hzero : ∀ i, hodgeTateMaps j (τ i) γ u = ⊥) :
     hodgeTateMaps j ρ γ u = ⊥ := by
@@ -162,10 +180,11 @@ theorem hodgeTateMaps_eq_bot_of_jointly_injective (hj : Set.range j ∈ 𝓝 1)
     (by simpa only [RingHom.algebraMap_toAlgebra] using hindep) hb_span hj hzero
 
 include e c hf hinj hb hb_span in
-/-- If `Set.range j ∈ 𝓝 1`, every Hodge–Tate jump of a finite-rank free representation `T`
-admitting jointly injective eventually equivariant `R`-linear maps `f i : T →ₗ[R] S i` (with `γ`
-injective, `ι` finite, and each `S i` finite-rank free with `S i →ₛₗ[γ] ℂ_[p]` spanned by
-Hodge–Tate maps) is a jump of some `S i`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, every Hodge–Tate jump of a finite-rank free representation
+{lean}`T` admitting jointly injective eventually equivariant {lean}`R`-linear maps $`f(i)`,
+$`R`-linear from $`T` to $`S(i)`, (with {lean}`γ` injective, {lean}`ι` finite, and each $`S(i)`
+finite-rank free with space of $`\gamma`-semilinear maps from $`S(i)` to $`\mathbb{C}_p` spanned by
+Hodge–Tate maps) is a jump of some $`S(i)`. -/
 theorem exists_hodgeTateJump_ne_zero_of_jointly_injective (hj : Set.range j ∈ 𝓝 1)
     (hγ : Function.Injective γ) {u : ℤ} (hne : hodgeTateJump j ρ γ u ≠ 0) :
     ∃ i, hodgeTateJump j (τ i) γ u ≠ 0 := by

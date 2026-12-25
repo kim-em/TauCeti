@@ -13,50 +13,56 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Int.DivMod
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart index sets of cyclic extended semi-modules
 
-Let `m` be coprime to `h`. For the superbasic element of `GL_h` of slope `m / h`, the strata of the
-determinant-zero component of the affine Deligne–Lusztig variety of an increasing Hodge type `μ`
-are indexed by the extended semi-modules `(A, φ)` for `μ`, and the stratum of `(A, φ)` has
-dimension the number of elements of its chart index set
-`V = {(a, b) ∈ A × A | a < b, φ b < φ a, φ (a - h) < φ b}` ([Vie06, Theorem 4.3]). Viehmann's
-dimension formula is `max |V| = ⟨ρ, μ - ν⟩ - (h - 1) / 2`, that is
-`2 max |V| = Σᵢ (2i + 1 - h) μᵢ - (h - 1)` in the increasing convention ([Vie06, Theorem 5.3]).
+Let $`m` be coprime to $`h`. For the superbasic element of $`\operatorname{GL}_h` of slope $`m / h`,
+the strata of the determinant-zero component of the affine Deligne–Lusztig variety of an increasing
+Hodge type $`\mu` are indexed by the extended semi-modules $`(A, \varphi)` for $`\mu`, and the
+stratum of $`(A, \varphi)` has dimension the number of elements of its chart index set
+$`V = \{(a, b) \in A \times A \mid a < b,\ \varphi(b) < \varphi(a),\ \varphi(a - h) < \varphi(b)\}`
+(\[Vie06, Theorem 4.3\]). Viehmann's dimension formula is
+$`\max |V| = \langle\rho, \mu - \nu\rangle - (h - 1) / 2`, that is
+$`2 \max |V| = \Sigma_i (2i + 1 - h) \mu_i - (h - 1)` in the increasing convention (\[Vie06, Theorem
+5.3\]).
 
-This file computes `|V|` for the cyclic extended semi-module of the normalized semi-module of type
-`μ`, which exists by `TauCeti.exists_isNormalizedSemiModule_semiModuleType_eq_of_monotone`: it has
-`2 |V| = Σᵢ (2i + 1 - h) μᵢ - (h - 1)` ([Vie06, Proposition 5.2]), so it attains the value of the
-upper bound of [Vie06, Theorem 5.3], which is not proved here.
+This file computes $`|V|` for the cyclic extended semi-module of the normalized semi-module of type
+$`\mu`, which exists by {name}`TauCeti.exists_isNormalizedSemiModule_semiModuleType_eq_of_monotone`:
+it has $`2 |V| = \Sigma_i (2i + 1 - h) \mu_i - (h - 1)` (\[Vie06, Proposition 5.2\]), so it attains
+the value of the upper bound of \[Vie06, Theorem 5.3\], which is not proved here.
 
 ## Main results
 
-* `TauCeti.ExtendedSemiModule.IsCyclic.chartIndices_eq`: the chart index set of a cyclic extended
-  semi-module consists of the pairs `(a, b)` with `a` in the residue basis, `b ∈ A`, `a < b` and
-  smaller jump at `b` than at `a`.
-* `TauCeti.ExtendedSemiModule.IsCyclic.two_mul_ncard_chartIndices`: for `m` coprime to `h`, a
-  cyclic extended semi-module whose semi-module `A` has increasing type
-  `ν = semiModuleType m h A` has chart index set `V` with
-  `2 |V| = Σᵢ (2i + 1 - h) νᵢ - (h - 1)`.
-* `TauCeti.ExtendedSemiModule.exists_isCyclic_chartIndices_eq`: for `m` coprime to `h` and an
-  increasing `h`-tuple `μ` with sum `m`, some cyclic extended semi-module for `μ` has
-  `2 |V| = Σᵢ (2i + 1 - h) μᵢ - (h - 1)`.
+* {forward}`TauCeti.ExtendedSemiModule.IsCyclic.chartIndices_eq`: the chart index set of a cyclic
+  extended semi-module consists of the pairs $`(a, b)` with $`a` in the residue basis, $`b \in A`,
+  $`a < b` and smaller jump at $`b` than at $`a`.
+* {forward}`TauCeti.ExtendedSemiModule.IsCyclic.two_mul_ncard_chartIndices`: for $`m` coprime to
+  $`h`, a cyclic extended semi-module whose semi-module $`A` has increasing type
+  $`\nu = \operatorname{semiModuleType}(m, h, A)` has chart index set $`V` with
+  $`2 |V| = \Sigma_i (2i + 1 - h) \nu_i - (h - 1)`.
+* {forward}`TauCeti.ExtendedSemiModule.exists_isCyclic_chartIndices_eq`: for $`m` coprime to $`h`
+  and an increasing $`h`-tuple $`\mu` with sum $`m`, some cyclic extended semi-module for $`\mu` has
+  $`2 |V| = \Sigma_i (2i + 1 - h) \mu_i - (h - 1)`.
 
 ## Implementation notes
 
-For a cyclic extended semi-module, `φ` is the jump on `A`, which rises by exactly one from `a`
-to `a + h`; so a pair `(a, b) ∈ V` has `a` in the residue basis `{b₀, …, b_{h-1}}`, the cycle of
-`A`. Writing `b = bⱼ + k h`, the pair `(bᵢ, bⱼ + k h)` lies in `V` exactly when
-`k < μᵢ - μⱼ` and `bᵢ < bⱼ + k h`. For increasing `μ` only `j < i` contributes, and the
-contribution of `(i, j)` is
-`((μᵢ - μⱼ) - |(bᵢ - bⱼ) / h + 1| + |(bᵢ₊₁ - bⱼ₊₁) / h + 1|) / 2`. Summed over `j < i`, the second
-and third terms differ only by the terms involving the start `b₀ = min A` of the cycle, each of
-which contributes one, since `b₀ < bᵢ` and `h ∤ bᵢ - b₀` for `0 < i < h`.
+For a cyclic extended semi-module, $`\varphi` is the jump on $`A`, which rises by exactly one from
+$`a` to $`a + h`; so a pair $`(a, b) \in V` has $`a` in the residue basis
+$`\{b_0, \ldots, b_{h-1}\}`, the cycle of $`A`. Writing $`b = b_j + k h`, the pair
+$`(b_i, b_j + k h)` lies in $`V` exactly when $`k < \mu_i - \mu_j` and $`b_i < b_j + k h`. For
+increasing $`\mu` only $`j < i` contributes, and the contribution of $`(i, j)` is
+$`((\mu_i - \mu_j) - |(b_i - b_j) / h + 1| + |(b_{i+1} - b_{j+1}) / h + 1|) / 2`. Summed over
+$`j < i`, the second and third terms differ only by the terms involving the start $`b_0 = \min A` of
+the cycle, each of which contributes one, since $`b_0 < b_i` and $`h \nmid b_i - b_0` for
+$`0 < i < h`.
 
 ## References
 
-* [Vie06] E. Viehmann, *The dimension of some affine Deligne–Lusztig varieties*,
+* \[Vie06\] E. Viehmann, _The dimension of some affine Deligne–Lusztig varieties_,
   Ann. Sci. École Norm. Sup. (4) 39 (2006), 513–526, Lemma 3.3, Theorem 4.3, Proposition 5.2 and
   Theorem 5.3.
 -/
@@ -69,9 +75,9 @@ open Finset
 
 variable {m h : ℕ} {A : Set ℤ}
 
-/-- For a semi-module `A` with `m` coprime to `0 < h`, cycle `b` and type `μ`, the pairs `(a, c)`
-with `a` in the residue basis, `c ∈ A`, `a < c` and smaller jump at `c` than at `a` are the
-`(bᵢ, bⱼ + k h)` with `k < μᵢ - μⱼ` and `bᵢ < bⱼ + k h`. -/
+/-- For a semi-module {lean}`A` with {lean}`m` coprime to $`0 < h`, cycle $`b` and type $`\mu`, the
+pairs $`(a, c)` with $`a` in the residue basis, $`c \in A`, $`a < c` and smaller jump at $`c` than
+at $`a` are the $`(b_i, b_j + k h)` with $`k < \mu_i - \mu_j` and $`b_i < b_j + k h`. -/
 private theorem ncard_setOf_mem_residueBasis_semiModuleJump_lt (hA : IsSemiModule m h A)
     (hh : 0 < h) (hmh : m.Coprime h) :
     {p : ℤ × ℤ | p.1 ∈ residueBasis h A ∧ p.2 ∈ A ∧ p.1 < p.2 ∧
@@ -116,10 +122,11 @@ private theorem ncard_setOf_mem_residueBasis_semiModuleJump_lt (hA : IsSemiModul
   obtain ⟨rfl, rfl⟩ := Prod.mk.inj (hbij.injOn (Set.mem_univ (j, k)) (Set.mem_univ (j', k')) h2)
   rfl
 
-/-- For a semi-module `A` with `m` coprime to `h = n + 1` and cycle `b`, write
-`g x = |x / h + 1|`. Then `∑_{j < i ≤ n} g (bᵢ - bⱼ) = ∑_{j < i ≤ n} g (bᵢ₊₁ - bⱼ₊₁) + n`: shifting
-the indices of the cycle changes the sum only in the terms involving its start `b₀ = min A`, and
-each of these contributes one. -/
+/-- For a semi-module {lean}`A` with {lean}`m` coprime to $`h = n + 1` and cycle $`b`, write
+$`g(x) = |x / h + 1|`. Then
+$`\sum_{j < i \le n} g (b_i - b_j) = \sum_{j < i \le n} g (b_{i+1} - b_{j+1}) + n`: shifting the
+indices of the cycle changes the sum only in the terms involving its start $`b_0 = \min A`, and each
+of these contributes one. -/
 private theorem sum_range_sum_range_abs_ediv_semiModuleCycle {n : ℕ}
     (hA : IsSemiModule m (n + 1) A) (hmh : m.Coprime (n + 1)) :
     ∑ i ∈ range (n + 1), ∑ j ∈ range i,
@@ -157,8 +164,8 @@ namespace ExtendedSemiModule
 
 variable {μ : Fin h → ℕ} {E : ExtendedSemiModule m h μ}
 
-/-- The chart index set of a cyclic extended semi-module consists of the pairs `(a, b)` with `a` in
-the residue basis, `b ∈ A`, `a < b` and smaller jump at `b` than at `a`. -/
+/-- The chart index set of a cyclic extended semi-module consists of the pairs $`(a, b)` with $`a`
+in the residue basis, $`b \in A`, $`a < b` and smaller jump at $`b` than at $`a`. -/
 theorem IsCyclic.chartIndices_eq (hE : E.IsCyclic) :
     E.chartIndices = {p | p.1 ∈ residueBasis h E.A ∧ p.2 ∈ E.A ∧ p.1 < p.2 ∧
       semiModuleJump m h E.A p.2 < semiModuleJump m h E.A p.1} := by
@@ -185,9 +192,9 @@ theorem IsCyclic.chartIndices_eq (hE : E.IsCyclic) :
     rw [(E.φ_eq_bot_iff _).mpr hah]
     exact WithBot.bot_lt_iff_ne_bot.mpr (E.φ_ne_bot_iff.mpr hb)
 
-/-- For `m` coprime to `h` and a cyclic extended semi-module whose semi-module has increasing
-type, with `bᵢ` the cycle and `νᵢ` the jump at `bᵢ`,
-`|V| = ∑_{j < i < h} #{k < νᵢ - νⱼ | bᵢ < bⱼ + k h}`. -/
+/-- For {lean}`m` coprime to {lean}`h` and a cyclic extended semi-module whose semi-module has
+increasing type, with $`b_i` the cycle and $`\nu_i` the jump at $`b_i`,
+$`|V| = \sum_{j < i < h} \#\{k < \nu_i - \nu_j \mid b_i < b_j + k h\}`. -/
 private theorem ncard_chartIndices_eq_sum_range (hE : E.IsCyclic) (hmh : m.Coprime h)
     (hmono : Monotone (semiModuleType m h E.A)) :
     E.chartIndices.ncard = ∑ i ∈ range h, ∑ j ∈ range i,
@@ -210,10 +217,10 @@ private theorem ncard_chartIndices_eq_sum_range (hE : E.IsCyclic) (hmh : m.Copri
   simp only [semiModuleType_apply] at hle
   simp [hY, Nat.sub_eq_zero_of_le hle]
 
-/-- **Chart index sets of cyclic extended semi-modules** ([Vie06, Proposition 5.2]): for `m` coprime
-to `h`, if the semi-module `A` of a cyclic extended semi-module has increasing type
-`ν = semiModuleType m h A`, its chart index set `V` satisfies
-`2 |V| = Σᵢ (2i + 1 - h) νᵢ - (h - 1)`. -/
+/-- *Chart index sets of cyclic extended semi-modules* (\[Vie06, Proposition 5.2\]): for {lean}`m`
+coprime to {lean}`h`, if the semi-module {name}`A` of a cyclic extended semi-module has increasing
+type $`\nu = \operatorname{semiModuleType}(m, h, A)`, its chart index set $`V` satisfies
+$`2 |V| = \Sigma_i (2i + 1 - h) \nu_i - (h - 1)`. -/
 theorem IsCyclic.two_mul_ncard_chartIndices (hE : E.IsCyclic) (hmh : m.Coprime h)
     (hmono : Monotone (semiModuleType m h E.A)) :
     2 * (E.chartIndices.ncard : ℤ) =
@@ -255,11 +262,12 @@ theorem IsCyclic.two_mul_ncard_chartIndices (hE : E.IsCyclic) (hmh : m.Coprime h
   rw [hfin]
   linear_combination hΔ - hrot + (Nat.cast_succ n : ((n + 1 : ℕ) : ℤ) = n + 1)
 
-/-- **The cyclic chart of increasing type** ([Vie06, Lemma 3.3 and Proposition 5.2]): for `m`
-coprime to `h` and an increasing `h`-tuple `μ` with sum `m`, some cyclic extended semi-module for
-`μ` has finite chart index set `V` with `2 |V| = Σᵢ (2i + 1 - h) μᵢ - (h - 1)`; the witness is the
-cyclic extended semi-module of the normalized semi-module of type `μ`. This is the value of the
-upper bound on `2 |V|` over all extended semi-modules for `μ` in [Vie06, Theorem 5.3]. -/
+/-- *The cyclic chart of increasing type* (\[Vie06, Lemma 3.3 and Proposition 5.2\]): for {lean}`m`
+coprime to {lean}`h` and an increasing {lean}`h`-tuple {lean}`μ` with sum {lean}`m`, some cyclic
+extended semi-module for {lean}`μ` has finite chart index set $`V` with
+$`2 |V| = \Sigma_i (2i + 1 - h) \mu_i - (h - 1)`; the witness is the cyclic extended semi-module of
+the normalized semi-module of type {lean}`μ`. This is the value of the upper bound on $`2 |V|` over
+all extended semi-modules for {lean}`μ` in \[Vie06, Theorem 5.3\]. -/
 theorem exists_isCyclic_chartIndices_eq (hmh : m.Coprime h) (hμ : Monotone μ)
     (hsum : ∑ i, μ i = m) :
     ∃ E : ExtendedSemiModule m h μ, E.IsCyclic ∧ E.chartIndices.Finite ∧

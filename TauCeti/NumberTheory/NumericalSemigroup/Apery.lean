@@ -14,58 +14,65 @@ public import TauCeti.Algebra.Group.Submonoid.Membership
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Data.Nat.Cast.SetInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Apéry sets of numerical semigroups
 
-For an additive submonoid `S` of `ℕ` and `n : ℕ`, the Apéry set `S.aperySet n` consists of the
-elements `s ∈ S` such that `s - n` (computed in `ℤ`) does not lie in `S`. When `0 < n ∈ S` its
-elements are exactly the least elements of `S` in their residue classes modulo `n`, and when
-moreover `S` is a numerical semigroup there is exactly one such element in each residue class.
+For an additive submonoid $`S` of $`\mathbb{N}` and $`n : \mathbb{N}`, the Apéry set
+{forward_lean (ns := AddSubmonoid)}`(S : AddSubmonoid ℕ).aperySet n` consists of the elements
+$`s \in S` such that $`s - n` (computed in $`\mathbb{Z}`) does not lie in $`S`. When $`0 < n \in S`
+its elements are exactly the least elements of $`S` in their residue classes modulo $`n`, and when
+moreover $`S` is a numerical semigroup there is exactly one such element in each residue class.
 
 Apéry sets are the basic tool for computing the invariants of a numerical semigroup: for
-`0 < n ∈ S`, every element of `S` is uniquely a multiple of `n` plus an element of the Apéry set,
-and for every `0 < n` Selmer's formula reads off the Frobenius number as the largest element of
-the Apéry set minus `n`. For `0 < n ∈ S`, the gaps congruent to an element `w` of the Apéry set
-are the `w / n` numbers `w - n, w - 2 n, …`, which gives Selmer's formula for the genus.
+$`0 < n \in S`, every element of $`S` is uniquely a multiple of $`n` plus an element of the Apéry
+set, and for every $`0 < n` Selmer's formula reads off the Frobenius number as the largest element
+of the Apéry set minus $`n`. For $`0 < n \in S`, the gaps congruent to an element $`w` of the Apéry
+set are the $`w / n` numbers $`w - n, w - 2 n, \ldots`, which gives Selmer's formula for the genus.
 
-The Apéry set is the set of natural numbers in the residue basis `TauCeti.residueBasis n` of the
-image of `S` in `ℤ`, and its description for `S = ℕ`, its finiteness, its least-element property
-and the unique decomposition `s = k * n + w` are derived from the corresponding results on residue
-bases.
+The Apéry set is the set of natural numbers in the residue basis
+{forward_lean}`TauCeti.residueBasis n` of the image of $`S` in $`\mathbb{Z}`, and its description
+for $`S = \mathbb{N}`, its finiteness, its least-element property and the unique decomposition
+$`s = k \cdot n + w` are derived from the corresponding results on residue bases.
 
 ## Main definitions
 
-* `AddSubmonoid.aperySet S n`: the Apéry set of `S` with respect to `n`.
+* {forward_lean}`AddSubmonoid.aperySet S n`: the Apéry set of $`S` with respect to $`n`.
 
 ## Main results
 
-* `AddSubmonoid.aperySet_eq_preimage_residueBasis`: the Apéry set is the preimage under the cast
-  `ℕ → ℤ` of the residue basis of the image of `S`.
+* {forward}`AddSubmonoid.aperySet_eq_preimage_residueBasis`: the Apéry set is the preimage under the
+  cast $`\mathbb{N} \to \mathbb{Z}` of the residue basis of the image of $`S`.
 
-* `AddSubmonoid.mem_aperySet_iff_forall_modEq_le`: for `0 < n ∈ S`, the Apéry set consists of
-  the least elements of `S` in their residue classes modulo `n`.
-* `AddSubmonoid.IsNumericalSemigroup.bijOn_mod_aperySet`: reduction modulo `n ∈ S` is a
-  bijection from the Apéry set of a numerical semigroup onto `{0, …, n - 1}`.
-* `AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`: for a numerical semigroup `S` and `n ∈ S`,
-  the Apéry set has exactly `n` elements.
-* `AddSubmonoid.existsUnique_mem_aperySet_mul_add_eq`: for `0 < n ∈ S`, every `s ∈ S` is
-  uniquely `k * n + w` with `w` in the Apéry set.
-* `AddSubmonoid.closure_insert_aperySet`: for `0 < n ∈ S`, `n` and the Apéry set generate `S`.
-* `AddSubmonoid.IsNumericalSemigroup.numericalFrobenius_eq_sSup_aperySet_sub`: Selmer's formula
-  `F(S) = max Ap(S, n) - n`. It holds for every positive `n`, not only for `n ∈ S`.
-* `AddSubmonoid.IsNumericalSemigroup.notMem_iff_exists_mem_aperySet_lt_modEq`: for `0 < n ∈ S`,
-  the gaps of a numerical semigroup are the natural numbers below the element of the Apéry set in
-  their residue class modulo `n`.
-* `AddSubmonoid.IsNumericalSemigroup.numericalGenus_eq_finsum_aperySet_div` and
-  `AddSubmonoid.IsNumericalSemigroup.two_mul_finsum_aperySet`: Selmer's formula
-  `g(S) = (1 / n) Σ_{w ∈ Ap(S, n)} w - (n - 1) / 2` for the genus, for `0 < n ∈ S`.
-* `AddSubmonoid.mem_aperySet_of_add_mem_aperySet_left`: the Apéry set is closed under summands
-  taken in `S`.
+* {forward}`AddSubmonoid.mem_aperySet_iff_forall_modEq_le`: for $`0 < n \in S`, the Apéry set
+  consists of the least elements of $`S` in their residue classes modulo $`n`.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.bijOn_mod_aperySet`: reduction modulo $`n \in S` is a
+  bijection from the Apéry set of a numerical semigroup onto $`\{0, \ldots, n - 1\}`.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`: for a numerical semigroup $`S` and
+  $`n \in S`, the Apéry set has exactly $`n` elements.
+* {forward}`AddSubmonoid.existsUnique_mem_aperySet_mul_add_eq`: for $`0 < n \in S`, every $`s \in S`
+  is uniquely $`k \cdot n + w` with $`w` in the Apéry set.
+* {forward}`AddSubmonoid.closure_insert_aperySet`: for $`0 < n \in S`, $`n` and the Apéry set
+  generate $`S`.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.numericalFrobenius_eq_sSup_aperySet_sub`: Selmer's
+  formula $`F(S) = \max \operatorname{Ap}(S, n) - n`. It holds for every positive $`n`, not only for
+  $`n \in S`.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.notMem_iff_exists_mem_aperySet_lt_modEq`: for
+  $`0 < n \in S`, the gaps of a numerical semigroup are the natural numbers below the element of the
+  Apéry set in their residue class modulo $`n`.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.numericalGenus_eq_finsum_aperySet_div` and
+  {forward}`AddSubmonoid.IsNumericalSemigroup.two_mul_finsum_aperySet`: Selmer's formula
+  $`g(S) = \frac{1}{n} \sum_{w \in \operatorname{Ap}(S, n)} w - \frac{n - 1}{2}` for the genus, for
+  $`0 < n \in S`.
+* {forward}`AddSubmonoid.mem_aperySet_of_add_mem_aperySet_left`: the Apéry set is closed under
+  summands taken in $`S`.
 
 ## References
 
-* A. Assi and P. A. García-Sánchez, *Numerical semigroups and applications* (2014),
+* A. Assi and P. A. García-Sánchez, _Numerical semigroups and applications_ (2014),
   §1, Lemma 4, Proposition 6, Corollary 7 and Proposition 12; §2, Lemma 46.
 -/
 
@@ -75,28 +82,30 @@ namespace AddSubmonoid
 
 variable {S : AddSubmonoid ℕ} {n s w : ℕ}
 
-/-- The **Apéry set** of `S` with respect to `n`: the elements `s ∈ S` that are not `n` more than
-an element of `S`, i.e. those for which `s - n`, computed in `ℤ`, does not belong to `S`. -/
+/-- The *Apéry set* of {lean}`S` with respect to {lean}`n`: the elements $`s \in S` that are not
+{lean}`n` more than an element of {lean}`S`, i.e. those for which $`s - n`, computed in
+$`\mathbb{Z}`, does not belong to {lean}`S`. -/
 def aperySet (S : AddSubmonoid ℕ) (n : ℕ) : Set ℕ :=
   {s | s ∈ S ∧ ∀ t ∈ S, t + n ≠ s}
 
 /-- Membership in the Apéry set, unfolded. -/
 theorem mem_aperySet : s ∈ S.aperySet n ↔ s ∈ S ∧ ∀ t ∈ S, t + n ≠ s := Iff.rfl
 
-/-- Membership in the Apéry set, with the difference `s - n` taken in `ℕ`. -/
+/-- Membership in the Apéry set, with the difference $`s - n` taken in $`\mathbb{N}`. -/
 @[grind =]
 theorem mem_aperySet_iff_sub_notMem : s ∈ S.aperySet n ↔ s ∈ S ∧ (n ≤ s → s - n ∉ S) := by
   refine and_congr_right fun _ ↦ ⟨fun h hle hmem ↦ h _ hmem (Nat.sub_add_cancel hle), ?_⟩
   rintro h t ht rfl
   exact h (Nat.le_add_left n t) (by simpa using ht)
 
-/-- Membership in the Apéry set, with the difference `s - n` taken in `ℤ`. -/
+/-- Membership in the Apéry set, with the difference $`s - n` taken in $`\mathbb{Z}`. -/
 theorem mem_aperySet_iff_natCast_ne_sub : s ∈ S.aperySet n ↔ s ∈ S ∧ ∀ t ∈ S, (t : ℤ) ≠ s - n := by
   refine and_congr_right fun _ ↦ forall₂_congr fun t _ ↦ ?_
   constructor <;> intro h <;> omega
 
-/-- The Apéry set of `S` with respect to `n` consists of the natural numbers whose casts lie in
-the residue basis `TauCeti.residueBasis n` of the image of `S` in `ℤ`. -/
+/-- The Apéry set of {lean}`S` with respect to {lean}`n` consists of the natural numbers whose casts
+lie in the residue basis {lean}`TauCeti.residueBasis n` of the image of {lean}`S` in $`\mathbb{Z}`.
+-/
 theorem aperySet_eq_preimage_residueBasis :
     S.aperySet n = Nat.cast ⁻¹' TauCeti.residueBasis n (S.map (Nat.castAddMonoidHom ℤ)) := by
   ext s
@@ -104,49 +113,49 @@ theorem aperySet_eq_preimage_residueBasis :
     Nat.coe_castAddMonoidHom, Nat.cast_injective.mem_set_image]
   simp only [Set.mem_image, SetLike.mem_coe, not_exists, not_and]
 
-/-- The Apéry set of `S` is contained in `S`. -/
+/-- The Apéry set of {lean}`S` is contained in {lean}`S`. -/
 theorem aperySet_subset : S.aperySet n ⊆ S := fun _ hs ↦ hs.1
 
-/-- For `n ≠ 0`, the Apéry set contains `0`. -/
+/-- For $`n \ne 0`, the Apéry set contains $`0`. -/
 theorem zero_mem_aperySet (hn : n ≠ 0) : 0 ∈ S.aperySet n :=
   ⟨S.zero_mem, fun _ _ h ↦ hn (by omega)⟩
 
-/-- Every element of `S` below `n` lies in the Apéry set. -/
+/-- Every element of {lean}`S` below {lean}`n` lies in the Apéry set. -/
 theorem mem_aperySet_of_lt (hs : s ∈ S) (h : s < n) : s ∈ S.aperySet n :=
   ⟨hs, fun _ _ _ ↦ by omega⟩
 
-/-- The Apéry set with respect to `0` is empty. -/
+/-- The Apéry set with respect to $`0` is empty. -/
 @[simp]
 theorem aperySet_zero : S.aperySet 0 = ∅ := by
   rw [aperySet_eq_preimage_residueBasis, TauCeti.residueBasis_zero, Set.preimage_empty]
 
-/-- An element of `S` plus `n` never lies in the Apéry set. -/
+/-- An element of {lean}`S` plus {lean}`n` never lies in the Apéry set. -/
 @[simp]
 theorem add_notMem_aperySet {t : ℕ} (ht : t ∈ S) : t + n ∉ S.aperySet n :=
   fun h ↦ h.2 t ht rfl
 
-/-- `n` never lies in its own Apéry set. -/
+/-- {lean}`n` never lies in its own Apéry set. -/
 @[simp]
 theorem self_notMem_aperySet : n ∉ S.aperySet n := by
   simpa using add_notMem_aperySet (n := n) S.zero_mem
 
-/-- The Apéry set with respect to `n` contains `0` if and only if `n ≠ 0`. -/
+/-- The Apéry set with respect to {lean}`n` contains $`0` if and only if $`n \ne 0`. -/
 @[simp]
 theorem zero_mem_aperySet_iff : 0 ∈ S.aperySet n ↔ n ≠ 0 :=
   ⟨fun h hn ↦ by subst hn; exact self_notMem_aperySet h, zero_mem_aperySet⟩
 
-/-- The Apéry set with respect to `n` is empty if and only if `n = 0`. -/
+/-- The Apéry set with respect to {lean}`n` is empty if and only if $`n = 0`. -/
 @[simp]
 theorem aperySet_eq_empty_iff : S.aperySet n = ∅ ↔ n = 0 := by
   refine ⟨fun h ↦ by_contra fun hn ↦ ?_, by rintro rfl; exact aperySet_zero⟩
   simpa [h] using zero_mem_aperySet (S := S) hn
 
-/-- The Apéry set with respect to `n` is nonempty if and only if `n ≠ 0`. -/
+/-- The Apéry set with respect to {lean}`n` is nonempty if and only if $`n \ne 0`. -/
 @[simp]
 theorem nonempty_aperySet_iff : (S.aperySet n).Nonempty ↔ n ≠ 0 := by
   rw [← Set.ne_empty_iff_nonempty, ne_eq, aperySet_eq_empty_iff]
 
-/-- The Apéry set of `ℕ` with respect to `n` is `{0, …, n - 1}`. -/
+/-- The Apéry set of $`\mathbb{N}` with respect to {lean}`n` is $`\{0, \ldots, n - 1\}`. -/
 @[simp]
 theorem aperySet_top : (⊤ : AddSubmonoid ℕ).aperySet n = Set.Iio n := by
   rw [aperySet_eq_preimage_residueBasis, coe_map, coe_top, Set.image_univ,
@@ -154,8 +163,8 @@ theorem aperySet_top : (⊤ : AddSubmonoid ℕ).aperySet n = Set.Iio n := by
   ext s
   simp
 
-/-- For `n ∈ S`, an element of the Apéry set is at most every element of `S` congruent to it
-modulo `n`. -/
+/-- For $`n \in S`, an element of the Apéry set is at most every element of {lean}`S` congruent to
+it modulo {lean}`n`. -/
 @[grind →]
 theorem le_of_mem_aperySet_of_modEq (hn : n ∈ S) (hw : w ∈ S.aperySet n) (hs : s ∈ S)
     (h : w ≡ s [MOD n]) : w ≤ s := by
@@ -164,14 +173,14 @@ theorem le_of_mem_aperySet_of_modEq (hn : n ∈ S) (hw : w ∈ S.aperySet n) (hs
     (fun _ ha ↦ add_mem ha (mem_map_of_mem _ hn)) hw (mem_map_of_mem _ hs)
     (Int.natCast_modEq_iff.mpr h)
 
-/-- For `n ∈ S` and an element `w` of the Apéry set, a natural number congruent to `w` modulo `n`
-lies in `S` if and only if it is at least `w`. -/
+/-- For $`n \in S` and an element {lean}`w` of the Apéry set, a natural number congruent to
+{lean}`w` modulo {lean}`n` lies in {lean}`S` if and only if it is at least {lean}`w`. -/
 theorem mem_iff_le_of_mem_aperySet_of_modEq (hn : n ∈ S) (hw : w ∈ S.aperySet n)
     (h : w ≡ s [MOD n]) : s ∈ S ↔ w ≤ s :=
   ⟨fun hs ↦ le_of_mem_aperySet_of_modEq hn hw hs h, fun hle ↦ mem_of_le_of_modEq hn hw.1 hle h⟩
 
-/-- For `0 < n ∈ S`, the Apéry set consists of the least elements of `S` in their residue
-classes modulo `n`. -/
+/-- For $`0 < n \in S`, the Apéry set consists of the least elements of {lean}`S` in their residue
+classes modulo {lean}`n`. -/
 theorem mem_aperySet_iff_forall_modEq_le (hn : n ∈ S) (hpos : n ≠ 0) :
     w ∈ S.aperySet n ↔ w ∈ S ∧ ∀ s ∈ S, w ≡ s [MOD n] → w ≤ s := by
   rw [aperySet_eq_preimage_residueBasis, Set.mem_preimage,
@@ -182,25 +191,25 @@ theorem mem_aperySet_iff_forall_modEq_le (hn : n ∈ S) (hpos : n ≠ 0) :
     forall_exists_index, forall_apply_eq_imp_iff₂, Nat.cast_le, Int.natCast_modEq_iff]
   exact and_congr_right fun _ ↦ forall₂_congr fun _ _ ↦ ⟨fun H h ↦ H h.symm, fun H h ↦ H h.symm⟩
 
-/-- For `n ∈ S`, two elements of the Apéry set congruent modulo `n` are equal. -/
+/-- For $`n \in S`, two elements of the Apéry set congruent modulo {lean}`n` are equal. -/
 @[grind →]
 theorem eq_of_mem_aperySet_of_modEq {v : ℕ} (hn : n ∈ S) (hv : v ∈ S.aperySet n)
     (hw : w ∈ S.aperySet n) (h : v ≡ w [MOD n]) : v = w :=
   le_antisymm (le_of_mem_aperySet_of_modEq hn hv hw.1 h)
     (le_of_mem_aperySet_of_modEq hn hw hv.1 h.symm)
 
-/-- For `n ∈ S`, reduction modulo `n` is injective on the Apéry set. -/
+/-- For $`n \in S`, reduction modulo {lean}`n` is injective on the Apéry set. -/
 theorem injOn_mod_aperySet (hn : n ∈ S) : Set.InjOn (· % n) (S.aperySet n) :=
   fun _ hv _ hw h ↦ eq_of_mem_aperySet_of_modEq hn hv hw h
 
-/-- For `n ∈ S`, the Apéry set is finite. -/
+/-- For $`n \in S`, the Apéry set is finite. -/
 theorem finite_aperySet (hn : n ∈ S) : (S.aperySet n).Finite := by
   rw [aperySet_eq_preimage_residueBasis]
   exact (TauCeti.finite_residueBasis fun _ ha ↦ add_mem ha (mem_map_of_mem _ hn)).preimage
     Nat.cast_injective.injOn
 
-/-- For `n ≠ 0`, below every `s ∈ S` there is an element of the Apéry set congruent to `s`
-modulo `n`. -/
+/-- For $`n \ne 0`, below every $`s \in S` there is an element of the Apéry set congruent to
+{lean}`s` modulo {lean}`n`. -/
 theorem exists_mem_aperySet_modEq_le (hpos : n ≠ 0) (hs : s ∈ S) :
     ∃ w ∈ S.aperySet n, w ≡ s [MOD n] ∧ w ≤ s := by
   obtain ⟨b, hb, k, hbk⟩ := TauCeti.exists_mem_residueBasis_add_mul_eq
@@ -213,7 +222,7 @@ theorem exists_mem_aperySet_modEq_le (hpos : n ≠ 0) (hs : s ∈ S) :
   rw [← Int.natCast_modEq_iff, ← hbk]
   exact Int.modEq_add_mul_modulus_iff.mpr Int.ModEq.rfl
 
-/-- In a numerical semigroup, every residue class modulo `n ≠ 0` contains an element of the
+/-- In a numerical semigroup, every residue class modulo $`n \ne 0` contains an element of the
 Apéry set. -/
 theorem IsNumericalSemigroup.exists_mem_aperySet_modEq (h : S.IsNumericalSemigroup)
     (hpos : n ≠ 0) (i : ℕ) : ∃ w ∈ S.aperySet n, w ≡ i [MOD n] := by
@@ -222,8 +231,8 @@ theorem IsNumericalSemigroup.exists_mem_aperySet_modEq (h : S.IsNumericalSemigro
   obtain ⟨w, hw, hmod, -⟩ := exists_mem_aperySet_modEq_le hpos hs
   exact ⟨w, hw, hmod.trans (Nat.mul_add_mod _ _ _)⟩
 
-/-- **Apéry's lemma.** For a numerical semigroup `S` and `n ∈ S`, reduction modulo `n` is a
-bijection from the Apéry set onto `{0, …, n - 1}`. -/
+/-- *Apéry's lemma.* For a numerical semigroup {lean}`S` and $`n \in S`, reduction modulo {lean}`n`
+is a bijection from the Apéry set onto $`\{0, \ldots, n - 1\}`. -/
 theorem IsNumericalSemigroup.bijOn_mod_aperySet (h : S.IsNumericalSemigroup) (hn : n ∈ S) :
     Set.BijOn (· % n) (S.aperySet n) (Set.Iio n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hpos
@@ -232,13 +241,14 @@ theorem IsNumericalSemigroup.bijOn_mod_aperySet (h : S.IsNumericalSemigroup) (hn
   obtain ⟨w, hw, hmod⟩ := h.exists_mem_aperySet_modEq hpos.ne' i
   exact ⟨w, hw, Eq.trans hmod (Nat.mod_eq_of_lt hi)⟩
 
-/-- For a numerical semigroup `S` and `n ∈ S`, the Apéry set has exactly `n` elements. -/
+/-- For a numerical semigroup {lean}`S` and $`n \in S`, the Apéry set has exactly {lean}`n`
+elements. -/
 theorem IsNumericalSemigroup.ncard_aperySet (h : S.IsNumericalSemigroup) (hn : n ∈ S) :
     (S.aperySet n).ncard = n := by
   rw [(h.bijOn_mod_aperySet hn).ncard_eq, Set.ncard_Iio_nat]
 
-/-- For `n ∈ S`, the decomposition of a natural number as `k * n + w` with `w` in the Apéry set
-is unique. -/
+/-- For $`n \in S`, the decomposition of a natural number as $`k \cdot n + w` with $`w` in the Apéry
+set is unique. -/
 theorem mul_add_eq_mul_add_iff_of_mem_aperySet {k₁ k₂ w₁ w₂ : ℕ} (hn : n ∈ S)
     (hw₁ : w₁ ∈ S.aperySet n) (hw₂ : w₂ ∈ S.aperySet n) :
     k₁ * n + w₁ = k₂ * n + w₂ ↔ k₁ = k₂ ∧ w₁ = w₂ := by
@@ -252,8 +262,8 @@ theorem mul_add_eq_mul_add_iff_of_mem_aperySet {k₁ k₂ w₁ w₂ : ℕ} (hn :
   simp only [Prod.mk.injEq, Nat.cast_inj] at this
   exact ⟨this.2, this.1⟩
 
-/-- For `0 < n ∈ S`, every element of `S` is uniquely of the form `k * n + w` with `w` in the
-Apéry set. -/
+/-- For $`0 < n \in S`, every element of {lean}`S` is uniquely of the form $`k \cdot n + w` with
+$`w` in the Apéry set. -/
 theorem existsUnique_mem_aperySet_mul_add_eq (hn : n ∈ S) (hpos : n ≠ 0) (hs : s ∈ S) :
     ∃! p : ℕ × ℕ, p.2 ∈ S.aperySet n ∧ p.1 * n + p.2 = s := by
   obtain ⟨w, hw, hmod, hle⟩ := exists_mem_aperySet_modEq_le hpos hs
@@ -265,8 +275,8 @@ theorem existsUnique_mem_aperySet_mul_add_eq (hn : n ∈ S) (hpos : n ≠ 0) (hs
     (mul_add_eq_mul_add_iff_of_mem_aperySet hn hw' hw).mp (hsum.trans hs'.symm)
   rfl
 
-/-- For `0 < n ∈ S`, the elements of `S` are exactly the numbers `k * n + w` with `w` in the
-Apéry set. -/
+/-- For $`0 < n \in S`, the elements of {lean}`S` are exactly the numbers $`k \cdot n + w` with $`w`
+in the Apéry set. -/
 theorem mem_iff_exists_mem_aperySet_mul_add_eq (hn : n ∈ S) (hpos : n ≠ 0) :
     s ∈ S ↔ ∃ k, ∃ w ∈ S.aperySet n, k * n + w = s := by
   refine ⟨fun hs ↦ ?_, ?_⟩
@@ -276,8 +286,8 @@ theorem mem_iff_exists_mem_aperySet_mul_add_eq (hn : n ∈ S) (hpos : n ≠ 0) :
     rw [← smul_eq_mul]
     exact S.add_mem (S.nsmul_mem hn k) hw.1
 
-/-- For `0 < n ∈ S`, the submonoid `S` is generated by `n` together with its Apéry set. Since
-`0` lies in every submonoid, the element `0` of the Apéry set may be discarded. -/
+/-- For $`0 < n \in S`, the submonoid {lean}`S` is generated by {lean}`n` together with its Apéry
+set. Since $`0` lies in every submonoid, the element $`0` of the Apéry set may be discarded. -/
 theorem closure_insert_aperySet (hn : n ∈ S) (hpos : n ≠ 0) :
     closure (insert n (S.aperySet n)) = S := by
   refine le_antisymm (closure_le.mpr (Set.insert_subset hn aperySet_subset)) fun s hs ↦ ?_
@@ -286,8 +296,8 @@ theorem closure_insert_aperySet (hn : n ∈ S) (hpos : n ≠ 0) :
   exact add_mem (nsmul_mem (subset_closure (Set.mem_insert n _)) k)
     (subset_closure (Set.mem_insert_of_mem n hw))
 
-/-- For a numerical semigroup `S` and `n ≠ 0`, the largest element of the Apéry set is
-`C(S) + n - 1`, where `C(S)` is the conductor. -/
+/-- For a numerical semigroup {lean}`S` and $`n \ne 0`, the largest element of the Apéry set is
+$`C(S) + n - 1`, where $`C(S)` is the conductor. -/
 theorem IsNumericalSemigroup.isGreatest_aperySet (h : S.IsNumericalSemigroup) (hpos : n ≠ 0) :
     IsGreatest (S.aperySet n) (S.numericalConductor + n - 1) := by
   refine ⟨⟨mem_of_numericalConductor_le h (by omega), fun t ht hsum ↦ ?_⟩, fun s hs ↦ ?_⟩
@@ -299,15 +309,15 @@ theorem IsNumericalSemigroup.isGreatest_aperySet (h : S.IsNumericalSemigroup) (h
   · by_contra! hlt
     exact hs.2 (s - n) (mem_of_numericalConductor_le h (by omega)) (by omega)
 
-/-- For a numerical semigroup `S`, the Apéry set with respect to any `n` is finite. -/
+/-- For a numerical semigroup {lean}`S`, the Apéry set with respect to any {lean}`n` is finite. -/
 theorem IsNumericalSemigroup.finite_aperySet (h : S.IsNumericalSemigroup) :
     (S.aperySet n).Finite := by
   rcases eq_or_ne n 0 with rfl | hpos
   · simp
   exact (Set.finite_Iic _).subset (h.isGreatest_aperySet hpos).2
 
-/-- **Selmer's formula** for the Frobenius number: for a numerical semigroup `S` and `n ≠ 0`,
-`F(S) = max Ap(S, n) - n`. The usual hypothesis `n ∈ S` is not needed. -/
+/-- *Selmer's formula* for the Frobenius number: for a numerical semigroup {lean}`S` and $`n \ne 0`,
+$`F(S) = \max \operatorname{Ap}(S, n) - n`. The usual hypothesis $`n \in S` is not needed. -/
 theorem IsNumericalSemigroup.numericalFrobenius_eq_sSup_aperySet_sub
     (h : S.IsNumericalSemigroup) (hpos : n ≠ 0) :
     S.numericalFrobenius = (sSup (S.aperySet n) : ℕ) - n := by
@@ -315,8 +325,8 @@ theorem IsNumericalSemigroup.numericalFrobenius_eq_sSup_aperySet_sub
   have := S.numericalFrobenius_add_one
   omega
 
-/-- For a numerical semigroup `S` and `0 < n ∈ S`, a natural number is a gap exactly when it lies
-below the element of the Apéry set in its residue class modulo `n`. -/
+/-- For a numerical semigroup {lean}`S` and $`0 < n \in S`, a natural number is a gap exactly when
+it lies below the element of the Apéry set in its residue class modulo {lean}`n`. -/
 theorem IsNumericalSemigroup.notMem_iff_exists_mem_aperySet_lt_modEq
     (h : S.IsNumericalSemigroup) (hn : n ∈ S) (hpos : n ≠ 0) :
     s ∉ S ↔ ∃ w ∈ S.aperySet n, s < w ∧ s ≡ w [MOD n] := by
@@ -325,9 +335,10 @@ theorem IsNumericalSemigroup.notMem_iff_exists_mem_aperySet_lt_modEq
     exact ⟨w, hw, lt_of_not_ge fun hle ↦ hs (mem_of_le_of_modEq hn hw.1 hle hmod), hmod.symm⟩
   · exact (le_of_mem_aperySet_of_modEq hn hw hs hmod.symm).not_gt hlt
 
-/-- For a numerical semigroup `S` and `0 < n ∈ S`, the genus is the sum of the quotients `w / n`
-over the Apéry set `Ap(S, n)`: the gaps congruent to `w ∈ Ap(S, n)` modulo `n` are the `w / n`
-numbers `w - n, w - 2 n, …` below `w`. -/
+/-- For a numerical semigroup {lean}`S` and $`0 < n \in S`, the genus is the sum of the quotients
+$`w / n` over the Apéry set $`\operatorname{Ap}(S, n)`: the gaps congruent to
+$`w \in \operatorname{Ap}(S, n)` modulo {lean}`n` are the $`w / n` numbers $`w - n, w - 2 n, \ldots`
+below $`w`. -/
 theorem IsNumericalSemigroup.numericalGenus_eq_finsum_aperySet_div (h : S.IsNumericalSemigroup)
     (hn : n ∈ S) (hpos : n ≠ 0) :
     S.numericalGenus = ∑ᶠ w ∈ S.aperySet n, w / n := by
@@ -349,9 +360,10 @@ theorem IsNumericalSemigroup.numericalGenus_eq_finsum_aperySet_div (h : S.IsNume
     exact eq_of_mem_aperySet_of_modEq hn (hA.mem_toFinset.mp hv) (hA.mem_toFinset.mp hw)
       (hxv.2.symm.trans hxw.2)
 
-/-- **Selmer's formula** for the genus: for a numerical semigroup `S` and `n ∈ S`,
-`2 Σ_{w ∈ Ap(S, n)} w = 2 n g(S) + n (n - 1)`, that is
-`g(S) = (1 / n) Σ_{w ∈ Ap(S, n)} w - (n - 1) / 2` when `n ≠ 0`. At `n = 0` both sides vanish. -/
+/-- *Selmer's formula* for the genus: for a numerical semigroup {lean}`S` and $`n \in S`,
+$`2 \sum_{w \in \operatorname{Ap}(S, n)} w = 2 n g(S) + n (n - 1)`, that is
+$`g(S) = \frac{1}{n} \sum_{w \in \operatorname{Ap}(S, n)} w - \frac{n - 1}{2}` when $`n \ne 0`. At
+$`n = 0` both sides vanish. -/
 theorem IsNumericalSemigroup.two_mul_finsum_aperySet (h : S.IsNumericalSemigroup) (hn : n ∈ S) :
     2 * ∑ᶠ w ∈ S.aperySet n, w = 2 * n * S.numericalGenus + n * (n - 1) := by
   rcases eq_or_ne n 0 with rfl | hpos
@@ -368,13 +380,13 @@ theorem IsNumericalSemigroup.two_mul_finsum_aperySet (h : S.IsNumericalSemigroup
   rw [hsum, ← Finset.sum_range_id_mul_two]
   ring
 
-/-- If a sum of two elements of `S` lies in the Apéry set, so does the first summand. -/
+/-- If a sum of two elements of {lean}`S` lies in the Apéry set, so does the first summand. -/
 @[grind →]
 theorem mem_aperySet_of_add_mem_aperySet_left {x y : ℕ} (hx : x ∈ S) (hy : y ∈ S)
     (h : x + y ∈ S.aperySet n) : x ∈ S.aperySet n :=
   ⟨hx, fun t ht hsum ↦ h.2 (t + y) (S.add_mem ht hy) (by omega)⟩
 
-/-- If a sum of two elements of `S` lies in the Apéry set, so does the second summand. -/
+/-- If a sum of two elements of {lean}`S` lies in the Apéry set, so does the second summand. -/
 @[grind →]
 theorem mem_aperySet_of_add_mem_aperySet_right {x y : ℕ} (hx : x ∈ S) (hy : y ∈ S)
     (h : x + y ∈ S.aperySet n) : y ∈ S.aperySet n :=

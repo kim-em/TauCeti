@@ -13,45 +13,60 @@ import Mathlib.RingTheory.Ideal.Int
 import Mathlib.Tactic.LinearCombination
 import TauCeti.NumberTheory.RamificationInertia.Splitting
 import TauCeti.NumberTheory.RamificationInertia.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The primes above `2` in Dedekind's cubic field
+# The primes above $`2` in Dedekind's cubic field
 
-Let `θ` be an algebraic integer with minimal polynomial `X³ - X² - 2X - 8` generating a number
-field `K`, and let `β = (θ² - θ) / 2`, so that `𝓞 K = ℤ ⊕ ℤθ ⊕ ℤβ`. The multiplication relations
-`θ² = θ + 2β`, `θβ = θ + 4` and `β² = β + 2θ - 2` reduce modulo `2` to `θ² = θ`, `θβ = θ` and
-`β² = β`, which have exactly three solutions `(θ, β) ∈ {(0, 0), (0, 1), (1, 1)}` in `𝔽₂`. Each
-gives a ring homomorphism `𝓞 K → 𝔽₂`, and their kernels are the three primes
+Let $`\theta` be an algebraic integer with minimal polynomial $`X^3 - X^2 - 2X - 8` generating a
+number field $`K`, and let $`\beta = (\theta^2 - \theta) / 2`, so that
+$`\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\theta \oplus \mathbb{Z}\beta`. The multiplication
+relations $`\theta^2 = \theta + 2\beta`, $`\theta\beta = \theta + 4` and
+$`\beta^2 = \beta + 2\theta - 2` reduce modulo $`2` to $`\theta^2 = \theta`, $`\theta\beta = \theta`
+and $`\beta^2 = \beta`, which have exactly three solutions
+$`(\theta, \beta) \in \{(0, 0), (0, 1), (1, 1)\}` in $`\mathbb{F}_2`. Each gives a ring homomorphism
+$`\mathcal{O} K \to \mathbb{F}_2`, and their kernels are the three primes
 
-`(2, θ, β)`, `(2, θ, β - 1)`, `(2, θ - 1, β - 1)`
+$`(2, \theta, \beta)`, $`(2, \theta, \beta - 1)`, $`(2, \theta - 1, \beta - 1)`
 
-of residue degree one. Since `[K : ℚ] = 3`, these are all the primes above `2`, and
-`(2) = (2, θ, β) · (2, θ, β - 1) · (2, θ - 1, β - 1)`: the prime `2` splits completely.
+of residue degree one. Since $`[K : \mathbb{Q}] = 3`, these are all the primes above $`2`, and
+$`(2) = (2, \theta, \beta) \cdot (2, \theta, \beta - 1) \cdot (2, \theta - 1, \beta - 1)`: the prime
+$`2` splits completely.
 
-There are only two monic polynomials of degree one over `𝔽₂`, so Kummer–Dedekind cannot produce
-three primes of residue degree one above `2` from any single generator. Hence `2` divides the
-index of every integral primitive element, and `K` is not monogenic, although `2` is unramified.
+There are only two monic polynomials of degree one over $`\mathbb{F}_2`, so Kummer–Dedekind cannot
+produce three primes of residue degree one above $`2` from any single generator. Hence $`2` divides
+the index of every integral primitive element, and $`K` is not monogenic, although $`2` is
+unramified.
 
 ## Main definitions
 
-* `TauCeti.NumberField.dedekindPrimeOne`, `dedekindPrimeTwo`, `dedekindPrimeThree`: the three
+* {forward}`TauCeti.NumberField.dedekindPrimeOne`,
+  {forward (full := TauCeti.NumberField.dedekindPrimeTwo)}`dedekindPrimeTwo`,
+  {forward (full := TauCeti.NumberField.dedekindPrimeThree)}`dedekindPrimeThree`: the three
   displayed ideals.
-* `TauCeti.NumberField.dedekindPrimeOneQuotEquiv`, `dedekindPrimeTwoQuotEquiv`,
-  `dedekindPrimeThreeQuotEquiv`: their residue rings are `ZMod 2`.
+* {forward}`TauCeti.NumberField.dedekindPrimeOneQuotEquiv`,
+  {forward (full := TauCeti.NumberField.dedekindPrimeTwoQuotEquiv)}`dedekindPrimeTwoQuotEquiv`,
+  {forward (full := TauCeti.NumberField.dedekindPrimeThreeQuotEquiv)}`dedekindPrimeThreeQuotEquiv`:
+  their residue rings are {lean}`ZMod 2`.
 
 ## Main results
 
-* `TauCeti.NumberField.dedekindCubic_primesOver_two_eq`: the primes above `2` are exactly the
-  three ideals.
-* `TauCeti.NumberField.dedekindCubic_ncard_primesOver_two_eq_finrank`: `2` splits completely.
-* `TauCeti.NumberField.dedekindCubic_map_span_two_eq`:
-  `(2) = (2, θ, β) · (2, θ, β - 1) · (2, θ - 1, β - 1)`.
-* `TauCeti.NumberField.dedekindCubic_isCommonIndexDivisor_two`: `2` is a common index divisor.
-* `TauCeti.NumberField.dedekindCubic_not_isMonogenic`: Dedekind's cubic field is not monogenic.
+* {forward}`TauCeti.NumberField.dedekindCubic_primesOver_two_eq`: the primes above $`2` are exactly
+  the three ideals.
+* {forward}`TauCeti.NumberField.dedekindCubic_ncard_primesOver_two_eq_finrank`: $`2` splits
+  completely.
+* {forward}`TauCeti.NumberField.dedekindCubic_map_span_two_eq`:
+  $`(2) = (2, \theta, \beta) \cdot (2, \theta, \beta - 1) \cdot (2, \theta - 1, \beta - 1)`.
+* {forward}`TauCeti.NumberField.dedekindCubic_isCommonIndexDivisor_two`: $`2` is a common index
+  divisor.
+* {forward}`TauCeti.NumberField.dedekindCubic_not_isMonogenic`: Dedekind's cubic field is not
+  monogenic.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2, Exercise 1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2, Exercise 1.
 -/
 
 public section
@@ -66,29 +81,32 @@ section Ideals
 
 variable {K : Type*} [Field K] [CharZero K] {θ : 𝓞 K}
 
-/-- The ideal `(2, θ, β)` of Dedekind's cubic field, where `β = (θ² - θ) / 2`. -/
+/-- The ideal $`(2, \theta, \beta)` of Dedekind's cubic field, where
+$`\beta = (\theta^2 - \theta) / 2`. -/
 def dedekindPrimeOne (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) : Ideal (𝓞 K) :=
   span {2, θ, dedekindBeta hθ}
 
-/-- The ideal `(2, θ, β - 1)` of Dedekind's cubic field, where `β = (θ² - θ) / 2`. -/
+/-- The ideal $`(2, \theta, \beta - 1)` of Dedekind's cubic field, where
+$`\beta = (\theta^2 - \theta) / 2`. -/
 def dedekindPrimeTwo (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) : Ideal (𝓞 K) :=
   span {2, θ, dedekindBeta hθ - 1}
 
-/-- The ideal `(2, θ - 1, β - 1)` of Dedekind's cubic field, where `β = (θ² - θ) / 2`. -/
+/-- The ideal $`(2, \theta - 1, \beta - 1)` of Dedekind's cubic field, where
+$`\beta = (\theta^2 - \theta) / 2`. -/
 def dedekindPrimeThree (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) : Ideal (𝓞 K) :=
   span {2, θ - 1, dedekindBeta hθ - 1}
 
-/-- The ideal `(2, θ, β)` is the span of its displayed generators. -/
+/-- The ideal $`(2, \theta, \beta)` is the span of its displayed generators. -/
 theorem dedekindPrimeOne_def (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     dedekindPrimeOne hθ = span {2, θ, dedekindBeta hθ} := by
   rw [dedekindPrimeOne]
 
-/-- The ideal `(2, θ, β - 1)` is the span of its displayed generators. -/
+/-- The ideal $`(2, \theta, \beta - 1)` is the span of its displayed generators. -/
 theorem dedekindPrimeTwo_def (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     dedekindPrimeTwo hθ = span {2, θ, dedekindBeta hθ - 1} := by
   rw [dedekindPrimeTwo]
 
-/-- The ideal `(2, θ - 1, β - 1)` is the span of its displayed generators. -/
+/-- The ideal $`(2, \theta - 1, \beta - 1)` is the span of its displayed generators. -/
 theorem dedekindPrimeThree_def (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     dedekindPrimeThree hθ = span {2, θ - 1, dedekindBeta hθ - 1} := by
   rw [dedekindPrimeThree]
@@ -99,19 +117,20 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
   (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 - C 2 * X - C 8)
   (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
 
-/-! ### Reduction modulo `2` at a point of `𝔽₂` -/
+/-! ### Reduction modulo $`2` at a point of $`\mathbb{F}_2` -/
 
 section Residue
 
 include hmin hgen
 
-/-- Every algebraic integer of Dedekind's cubic field is `a + bθ + cβ` with integers `a, b, c`. -/
+/-- Every algebraic integer of Dedekind's cubic field is $`a + b\theta + c\beta` with integers
+$`a, b, c`. -/
 private theorem exists_eq_add_mul_add_mul (x : 𝓞 K) :
     ∃ a b c : ℤ, x = a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin) := by
   rw [← mem_dedekindOrder_iff, dedekindOrder_eq_ringOfIntegers hmin hgen]
   exact Algebra.mem_top
 
-/-- The `ℤ`-linear map `a + bθ + cβ ↦ a + bt + cs` to `ZMod 2`. -/
+/-- The $`\mathbb{Z}`-linear map $`a + b\theta + c\beta \mapsto a + bt + cs` to {lean}`ZMod 2`. -/
 private def residueLinearMap (t s : ℤ) : 𝓞 K →ₗ[ℤ] ZMod 2 :=
   (dedekindIntegralBasis hmin hgen).constr ℤ ![1, (t : ZMod 2), (s : ZMod 2)]
 
@@ -163,8 +182,9 @@ private theorem residueLinearMap_mul (t s : ℤ) (hts : (t * s : ZMod 2) = t) (x
     (c * f : ZMod 2) * hs +
     (2 * b * f + 2 * c * e - c * f + c * f * t + b * e * s : ZMod 2) * h2
 
-/-- The ring homomorphism `𝓞 K → ZMod 2` sending `θ ↦ t` and `β ↦ s`. It exists exactly when
-`ts ≡ t` modulo `2`, the reduction of the relation `θβ = θ + 4`. -/
+/-- The ring homomorphism {lean}`𝓞 K → ZMod 2` sending $`\theta \mapsto t` and $`\beta \mapsto s`.
+It exists exactly when $`ts \equiv t` modulo $`2`, the reduction of the relation
+$`\theta\beta = \theta + 4`. -/
 private def residueHom (t s : ℤ) (hts : (t * s : ZMod 2) = t) : 𝓞 K →+* ZMod 2 where
   toFun := residueLinearMap hmin hgen t s
   map_one' := by
@@ -219,7 +239,7 @@ private theorem residueHom_beta (t s : ℤ) (hts : (t * s : ZMod 2) = t) :
 
 end Residue
 
-/-! ### The three primes above `2` -/
+/-! ### The three primes above $`2` -/
 
 include hmin hgen
 
@@ -241,35 +261,35 @@ private theorem dedekindPrimeThree_eq_ker :
   rw [ker_residueHom, dedekindPrimeThree]
   simp
 
-/-- The residue ring of `(2, θ, β)` is `ZMod 2`: the reduction sends `θ ↦ 0` and `β ↦ 0`, see
-`dedekindPrimeOneQuotEquiv_mk`. -/
+/-- The residue ring of $`(2, \theta, \beta)` is {lean}`ZMod 2`: the reduction sends
+$`\theta \mapsto 0` and $`\beta \mapsto 0`, see {forward}`dedekindPrimeOneQuotEquiv_mk`. -/
 def dedekindPrimeOneQuotEquiv :
     𝓞 K ⧸ dedekindPrimeOne (dedekindCubic_relation hmin) ≃+* ZMod 2 :=
   (quotEquivOfEq (dedekindPrimeOne_eq_ker hmin hgen)).trans
     (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective _))
 
-/-- The residue ring of `(2, θ, β - 1)` is `ZMod 2`: the reduction sends `θ ↦ 0` and `β ↦ 1`,
-see `dedekindPrimeTwoQuotEquiv_mk`. -/
+/-- The residue ring of $`(2, \theta, \beta - 1)` is {lean}`ZMod 2`: the reduction sends
+$`\theta \mapsto 0` and $`\beta \mapsto 1`, see {forward}`dedekindPrimeTwoQuotEquiv_mk`. -/
 def dedekindPrimeTwoQuotEquiv :
     𝓞 K ⧸ dedekindPrimeTwo (dedekindCubic_relation hmin) ≃+* ZMod 2 :=
   (quotEquivOfEq (dedekindPrimeTwo_eq_ker hmin hgen)).trans
     (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective _))
 
-/-- The residue ring of `(2, θ - 1, β - 1)` is `ZMod 2`: the reduction sends `θ ↦ 1` and
-`β ↦ 1`, see `dedekindPrimeThreeQuotEquiv_mk`. -/
+/-- The residue ring of $`(2, \theta - 1, \beta - 1)` is {lean}`ZMod 2`: the reduction sends
+$`\theta \mapsto 1` and $`\beta \mapsto 1`, see {forward}`dedekindPrimeThreeQuotEquiv_mk`. -/
 def dedekindPrimeThreeQuotEquiv :
     𝓞 K ⧸ dedekindPrimeThree (dedekindCubic_relation hmin) ≃+* ZMod 2 :=
   (quotEquivOfEq (dedekindPrimeThree_eq_ker hmin hgen)).trans
     (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective _))
 
-/-- Reduction modulo `(2, θ, β)` sends `θ` to `0`. -/
+/-- Reduction modulo $`(2, \theta, \beta)` sends {lean}`θ` to $`0`. -/
 @[simp] theorem dedekindPrimeOneQuotEquiv_mk_theta :
     dedekindPrimeOneQuotEquiv hmin hgen (Ideal.Quotient.mk _ θ) = 0 := by
   simp only [dedekindPrimeOneQuotEquiv, RingEquiv.trans_apply, quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_theta]
   simp
 
-/-- Reduction modulo `(2, θ, β)` sends `β` to `0`. -/
+/-- Reduction modulo $`(2, \theta, \beta)` sends $`\beta` to $`0`. -/
 @[simp] theorem dedekindPrimeOneQuotEquiv_mk_beta :
     dedekindPrimeOneQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (dedekindBeta (dedekindCubic_relation hmin))) = 0 := by
@@ -277,7 +297,7 @@ def dedekindPrimeThreeQuotEquiv :
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_beta]
   simp
 
-/-- Reduction modulo `(2, θ, β)` sends `a + bθ + cβ` to `a`. -/
+/-- Reduction modulo $`(2, \theta, \beta)` sends $`a + b\theta + c\beta` to {lean}`a`. -/
 theorem dedekindPrimeOneQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeOneQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin))) =
@@ -286,7 +306,8 @@ theorem dedekindPrimeOneQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeOneQuotEquiv_mk_beta]
   ring
 
-/-- An algebraic integer `a + bθ + cβ` lies in `(2, θ, β)` exactly when `2 ∣ a`. -/
+/-- An algebraic integer $`a + b\theta + c\beta` lies in $`(2, \theta, \beta)` exactly when
+$`2 \mid a`. -/
 @[simp] theorem mem_dedekindPrimeOne_iff (a b c : ℤ) :
     (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin) : 𝓞 K) ∈
         dedekindPrimeOne (dedekindCubic_relation hmin) ↔ 2 ∣ a := by
@@ -295,14 +316,14 @@ theorem dedekindPrimeOneQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeOneQuotEquiv_mk, ZMod.intCast_zmod_eq_zero_iff_dvd]
   norm_num
 
-/-- Reduction modulo `(2, θ, β - 1)` sends `θ` to `0`. -/
+/-- Reduction modulo $`(2, \theta, \beta - 1)` sends {lean}`θ` to $`0`. -/
 @[simp] theorem dedekindPrimeTwoQuotEquiv_mk_theta :
     dedekindPrimeTwoQuotEquiv hmin hgen (Ideal.Quotient.mk _ θ) = 0 := by
   simp only [dedekindPrimeTwoQuotEquiv, RingEquiv.trans_apply, quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_theta]
   simp
 
-/-- Reduction modulo `(2, θ, β - 1)` sends `β` to `1`. -/
+/-- Reduction modulo $`(2, \theta, \beta - 1)` sends $`\beta` to $`1`. -/
 @[simp] theorem dedekindPrimeTwoQuotEquiv_mk_beta :
     dedekindPrimeTwoQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (dedekindBeta (dedekindCubic_relation hmin))) = 1 := by
@@ -310,7 +331,7 @@ theorem dedekindPrimeOneQuotEquiv_mk (a b c : ℤ) :
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_beta]
   simp
 
-/-- Reduction modulo `(2, θ, β - 1)` sends `a + bθ + cβ` to `a + c`. -/
+/-- Reduction modulo $`(2, \theta, \beta - 1)` sends $`a + b\theta + c\beta` to $`a + c`. -/
 theorem dedekindPrimeTwoQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeTwoQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin))) =
@@ -320,7 +341,8 @@ theorem dedekindPrimeTwoQuotEquiv_mk (a b c : ℤ) :
   push_cast
   ring
 
-/-- An algebraic integer `a + bθ + cβ` lies in `(2, θ, β - 1)` exactly when `2 ∣ a + c`. -/
+/-- An algebraic integer $`a + b\theta + c\beta` lies in $`(2, \theta, \beta - 1)` exactly when
+$`2 \mid a + c`. -/
 @[simp] theorem mem_dedekindPrimeTwo_iff (a b c : ℤ) :
     (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin) : 𝓞 K) ∈
         dedekindPrimeTwo (dedekindCubic_relation hmin) ↔ 2 ∣ a + c := by
@@ -329,14 +351,14 @@ theorem dedekindPrimeTwoQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeTwoQuotEquiv_mk, ZMod.intCast_zmod_eq_zero_iff_dvd]
   norm_num
 
-/-- Reduction modulo `(2, θ - 1, β - 1)` sends `θ` to `1`. -/
+/-- Reduction modulo $`(2, \theta - 1, \beta - 1)` sends {lean}`θ` to $`1`. -/
 @[simp] theorem dedekindPrimeThreeQuotEquiv_mk_theta :
     dedekindPrimeThreeQuotEquiv hmin hgen (Ideal.Quotient.mk _ θ) = 1 := by
   simp only [dedekindPrimeThreeQuotEquiv, RingEquiv.trans_apply, quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_theta]
   simp
 
-/-- Reduction modulo `(2, θ - 1, β - 1)` sends `β` to `1`. -/
+/-- Reduction modulo $`(2, \theta - 1, \beta - 1)` sends $`\beta` to $`1`. -/
 @[simp] theorem dedekindPrimeThreeQuotEquiv_mk_beta :
     dedekindPrimeThreeQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (dedekindBeta (dedekindCubic_relation hmin))) = 1 := by
@@ -344,7 +366,7 @@ theorem dedekindPrimeTwoQuotEquiv_mk (a b c : ℤ) :
     RingHom.quotientKerEquivOfSurjective_apply_mk, residueHom_beta]
   simp
 
-/-- Reduction modulo `(2, θ - 1, β - 1)` sends `a + bθ + cβ` to `a + b + c`. -/
+/-- Reduction modulo $`(2, \theta - 1, \beta - 1)` sends $`a + b\theta + c\beta` to $`a + b + c`. -/
 theorem dedekindPrimeThreeQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeThreeQuotEquiv hmin hgen
         (Ideal.Quotient.mk _ (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin))) =
@@ -354,7 +376,8 @@ theorem dedekindPrimeThreeQuotEquiv_mk (a b c : ℤ) :
   push_cast
   ring
 
-/-- An algebraic integer `a + bθ + cβ` lies in `(2, θ - 1, β - 1)` exactly when `2 ∣ a + b + c`. -/
+/-- An algebraic integer $`a + b\theta + c\beta` lies in $`(2, \theta - 1, \beta - 1)` exactly when
+$`2 \mid a + b + c`. -/
 @[simp] theorem mem_dedekindPrimeThree_iff (a b c : ℤ) :
     (a + b * θ + c * dedekindBeta (dedekindCubic_relation hmin) : 𝓞 K) ∈
         dedekindPrimeThree (dedekindCubic_relation hmin) ↔ 2 ∣ a + b + c := by
@@ -363,73 +386,75 @@ theorem dedekindPrimeThreeQuotEquiv_mk (a b c : ℤ) :
     dedekindPrimeThreeQuotEquiv_mk, ZMod.intCast_zmod_eq_zero_iff_dvd]
   norm_num
 
-/-- The ideal `(2, θ, β)` is maximal. -/
+/-- The ideal $`(2, \theta, \beta)` is maximal. -/
 theorem isMaximal_dedekindPrimeOne :
     (dedekindPrimeOne (dedekindCubic_relation hmin)).IsMaximal :=
   Quotient.maximal_of_isField _
     ((dedekindPrimeOneQuotEquiv hmin hgen).toMulEquiv.isField (Field.toIsField _))
 
-/-- The ideal `(2, θ, β - 1)` is maximal. -/
+/-- The ideal $`(2, \theta, \beta - 1)` is maximal. -/
 theorem isMaximal_dedekindPrimeTwo :
     (dedekindPrimeTwo (dedekindCubic_relation hmin)).IsMaximal :=
   Quotient.maximal_of_isField _
     ((dedekindPrimeTwoQuotEquiv hmin hgen).toMulEquiv.isField (Field.toIsField _))
 
-/-- The ideal `(2, θ - 1, β - 1)` is maximal. -/
+/-- The ideal $`(2, \theta - 1, \beta - 1)` is maximal. -/
 theorem isMaximal_dedekindPrimeThree :
     (dedekindPrimeThree (dedekindCubic_relation hmin)).IsMaximal :=
   Quotient.maximal_of_isField _
     ((dedekindPrimeThreeQuotEquiv hmin hgen).toMulEquiv.isField (Field.toIsField _))
 
-/-- The prime `(2, θ, β)` lies over `2`. -/
+/-- The prime $`(2, \theta, \beta)` lies over $`2`. -/
 theorem liesOver_dedekindPrimeOne :
     (dedekindPrimeOne (dedekindCubic_relation hmin)).LiesOver (span {(2 : ℤ)}) :=
   (liesOver_span_iff (isMaximal_dedekindPrimeOne hmin hgen).ne_top Int.prime_two).mpr
     (subset_span (by simp))
 
-/-- The prime `(2, θ, β - 1)` lies over `2`. -/
+/-- The prime $`(2, \theta, \beta - 1)` lies over $`2`. -/
 theorem liesOver_dedekindPrimeTwo :
     (dedekindPrimeTwo (dedekindCubic_relation hmin)).LiesOver (span {(2 : ℤ)}) :=
   (liesOver_span_iff (isMaximal_dedekindPrimeTwo hmin hgen).ne_top Int.prime_two).mpr
     (subset_span (by simp))
 
-/-- The prime `(2, θ - 1, β - 1)` lies over `2`. -/
+/-- The prime $`(2, \theta - 1, \beta - 1)` lies over $`2`. -/
 theorem liesOver_dedekindPrimeThree :
     (dedekindPrimeThree (dedekindCubic_relation hmin)).LiesOver (span {(2 : ℤ)}) :=
   (liesOver_span_iff (isMaximal_dedekindPrimeThree hmin hgen).ne_top Int.prime_two).mpr
     (subset_span (by simp))
 
-/-- The prime `(2, θ, β)` has absolute norm `2`: its residue field has two elements. -/
+/-- The prime $`(2, \theta, \beta)` has absolute norm $`2`: its residue field has two elements. -/
 @[simp] theorem absNorm_dedekindPrimeOne :
     absNorm (dedekindPrimeOne (dedekindCubic_relation hmin)) = 2 := by
   rw [absNorm_apply, Submodule.cardQuot_apply,
     Nat.card_congr (dedekindPrimeOneQuotEquiv hmin hgen).toEquiv, Nat.card_zmod]
 
-/-- The prime `(2, θ, β - 1)` has absolute norm `2`: its residue field has two elements. -/
+/-- The prime $`(2, \theta, \beta - 1)` has absolute norm $`2`: its residue field has two elements.
+-/
 @[simp] theorem absNorm_dedekindPrimeTwo :
     absNorm (dedekindPrimeTwo (dedekindCubic_relation hmin)) = 2 := by
   rw [absNorm_apply, Submodule.cardQuot_apply,
     Nat.card_congr (dedekindPrimeTwoQuotEquiv hmin hgen).toEquiv, Nat.card_zmod]
 
-/-- The prime `(2, θ - 1, β - 1)` has absolute norm `2`: its residue field has two elements. -/
+/-- The prime $`(2, \theta - 1, \beta - 1)` has absolute norm $`2`: its residue field has two
+elements. -/
 @[simp] theorem absNorm_dedekindPrimeThree :
     absNorm (dedekindPrimeThree (dedekindCubic_relation hmin)) = 2 := by
   rw [absNorm_apply, Submodule.cardQuot_apply,
     Nat.card_congr (dedekindPrimeThreeQuotEquiv hmin hgen).toEquiv, Nat.card_zmod]
 
-/-- The prime `(2, θ, β)` is nonzero. -/
+/-- The prime $`(2, \theta, \beta)` is nonzero. -/
 theorem dedekindPrimeOne_ne_bot : dedekindPrimeOne (dedekindCubic_relation hmin) ≠ ⊥ :=
   ne_of_apply_ne absNorm (by rw [absNorm_dedekindPrimeOne hmin hgen, absNorm_bot]; decide)
 
-/-- The prime `(2, θ, β - 1)` is nonzero. -/
+/-- The prime $`(2, \theta, \beta - 1)` is nonzero. -/
 theorem dedekindPrimeTwo_ne_bot : dedekindPrimeTwo (dedekindCubic_relation hmin) ≠ ⊥ :=
   ne_of_apply_ne absNorm (by rw [absNorm_dedekindPrimeTwo hmin hgen, absNorm_bot]; decide)
 
-/-- The prime `(2, θ - 1, β - 1)` is nonzero. -/
+/-- The prime $`(2, \theta - 1, \beta - 1)` is nonzero. -/
 theorem dedekindPrimeThree_ne_bot : dedekindPrimeThree (dedekindCubic_relation hmin) ≠ ⊥ :=
   ne_of_apply_ne absNorm (by rw [absNorm_dedekindPrimeThree hmin hgen, absNorm_bot]; decide)
 
-/-- The primes `(2, θ, β)` and `(2, θ, β - 1)` are distinct. -/
+/-- The primes $`(2, \theta, \beta)` and $`(2, \theta, \beta - 1)` are distinct. -/
 theorem dedekindPrimeOne_ne_dedekindPrimeTwo :
     dedekindPrimeOne (dedekindCubic_relation hmin) ≠
       dedekindPrimeTwo (dedekindCubic_relation hmin) := by
@@ -440,7 +465,7 @@ theorem dedekindPrimeOne_ne_dedekindPrimeTwo :
   rw [h, dedekindPrimeTwo_eq_ker hmin hgen, RingHom.mem_ker, residueHom_beta] at hmem
   simp at hmem
 
-/-- The primes `(2, θ, β)` and `(2, θ - 1, β - 1)` are distinct. -/
+/-- The primes $`(2, \theta, \beta)` and $`(2, \theta - 1, \beta - 1)` are distinct. -/
 theorem dedekindPrimeOne_ne_dedekindPrimeThree :
     dedekindPrimeOne (dedekindCubic_relation hmin) ≠
       dedekindPrimeThree (dedekindCubic_relation hmin) := by
@@ -449,7 +474,7 @@ theorem dedekindPrimeOne_ne_dedekindPrimeThree :
   rw [h, dedekindPrimeThree_eq_ker hmin hgen, RingHom.mem_ker, residueHom_theta] at hmem
   simp at hmem
 
-/-- The primes `(2, θ, β - 1)` and `(2, θ - 1, β - 1)` are distinct. -/
+/-- The primes $`(2, \theta, \beta - 1)` and $`(2, \theta - 1, \beta - 1)` are distinct. -/
 theorem dedekindPrimeTwo_ne_dedekindPrimeThree :
     dedekindPrimeTwo (dedekindCubic_relation hmin) ≠
       dedekindPrimeThree (dedekindCubic_relation hmin) := by
@@ -458,7 +483,7 @@ theorem dedekindPrimeTwo_ne_dedekindPrimeThree :
   rw [h, dedekindPrimeThree_eq_ker hmin hgen, RingHom.mem_ker, residueHom_theta] at hmem
   simp at hmem
 
-/-! ### The splitting of `2` -/
+/-! ### The splitting of $`2` -/
 
 private instance : (span {(2 : ℤ)} : Ideal ℤ).IsMaximal := Int.ideal_span_isMaximal_of_prime 2
 
@@ -470,8 +495,8 @@ private theorem ncard_dedekindPrimes :
     dedekindPrimeOne_ne_dedekindPrimeThree hmin hgen,
     dedekindPrimeTwo_ne_dedekindPrimeThree hmin hgen, rfl⟩
 
-/-- The primes of `𝓞 K` above `2` are exactly `(2, θ, β)`, `(2, θ, β - 1)` and
-`(2, θ - 1, β - 1)`. -/
+/-- The primes of {lean}`𝓞 K` above $`2` are exactly $`(2, \theta, \beta)`,
+$`(2, \theta, \beta - 1)` and $`(2, \theta - 1, \beta - 1)`. -/
 theorem dedekindCubic_primesOver_two_eq :
     (span {(2 : ℤ)}).primesOver (𝓞 K) =
       {dedekindPrimeOne (dedekindCubic_relation hmin),
@@ -486,14 +511,14 @@ theorem dedekindCubic_primesOver_two_eq :
       ← RingOfIntegers.rank K]
     exact RamificationInertia.ncard_primesOver_le_finrank _
 
-/-- **The prime `2` splits completely in Dedekind's cubic field**: there are `[K : ℚ]` primes
-above it. -/
+/-- *The prime $`2` splits completely in Dedekind's cubic field*: there are $`[K : \mathbb{Q}]`
+primes above it. -/
 theorem dedekindCubic_ncard_primesOver_two_eq_finrank :
     ((span {(2 : ℤ)}).primesOver (𝓞 K)).ncard = Module.finrank ℚ K := by
   rw [dedekindCubic_primesOver_two_eq hmin hgen, ncard_dedekindPrimes hmin hgen,
     dedekindCubic_finrank_eq_three hmin hgen]
 
-/-- Every prime above `2` is unramified with residue degree one. -/
+/-- Every prime above $`2` is unramified with residue degree one. -/
 theorem dedekindCubic_ramificationIdx_eq_one_and_inertiaDeg_eq_one {P : Ideal (𝓞 K)}
     (hP : P ∈ (span {(2 : ℤ)}).primesOver (𝓞 K)) :
     P.ramificationIdx ℤ = 1 ∧ P.inertiaDeg ℤ = 1 := by
@@ -503,7 +528,8 @@ theorem dedekindCubic_ramificationIdx_eq_one_and_inertiaDeg_eq_one {P : Ideal (�
     (span {(2 : ℤ)}) P ?_
   rw [dedekindCubic_ncard_primesOver_two_eq_finrank hmin hgen, RingOfIntegers.rank K]
 
-/-- **Dedekind's factorization of `2`**: `(2) = (2, θ, β) · (2, θ, β - 1) · (2, θ - 1, β - 1)`. -/
+/-- *Dedekind's factorization of $`2`*:
+$`(2) = (2, \theta, \beta) \cdot (2, \theta, \beta - 1) \cdot (2, \theta - 1, \beta - 1)`. -/
 theorem dedekindCubic_map_span_two_eq :
     (span {(2 : ℤ)}).map (algebraMap ℤ (𝓞 K)) =
       dedekindPrimeOne (dedekindCubic_relation hmin) *
@@ -527,9 +553,9 @@ theorem dedekindCubic_map_span_two_eq :
 
 /-! ### Non-monogenicity -/
 
-/-- **`2` is a common index divisor of Dedekind's cubic field**: it divides the index of every
-integral primitive element. There are three primes of residue degree one above `2`, but only
-two monic polynomials of degree one over `𝔽₂`. -/
+/-- *$`2` is a common index divisor of Dedekind's cubic field*: it divides the index of every
+integral primitive element. There are three primes of residue degree one above $`2`, but only
+two monic polynomials of degree one over $`\mathbb{F}_2`. -/
 theorem dedekindCubic_isCommonIndexDivisor_two : IsCommonIndexDivisor 2 K := by
   refine isCommonIndexDivisor_of_ncard_lt_ncard 2 (d := 1) ?_
   have huniv : primesOverOfInertiaDeg K 2 1 = Set.univ := by
@@ -542,8 +568,8 @@ theorem dedekindCubic_isCommonIndexDivisor_two : IsCommonIndexDivisor 2 K := by
     dedekindCubic_finrank_eq_three hmin hgen]
   norm_num
 
-/-- **Dedekind's cubic field is not monogenic**: its ring of integers is not `ℤ[α]` for any
-algebraic integer `α`. -/
+/-- *Dedekind's cubic field is not monogenic*: its ring of integers is not $`\mathbb{Z}[\alpha]` for
+any algebraic integer $`\alpha`. -/
 theorem dedekindCubic_not_isMonogenic : ¬ IsMonogenic K :=
   (dedekindCubic_isCommonIndexDivisor_two hmin hgen).not_isMonogenic (by norm_num)
 

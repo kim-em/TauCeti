@@ -11,24 +11,27 @@ public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit.OfUnits
 
 import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
 
+set_option doc.verso true
+
 /-!
 # The logarithmic embedding of S-units
 
-For a finite set `S` of finite places of a number field, the logarithmic embedding sends an
-`S`-unit to its weighted logarithms at all infinite places except Mathlib's distinguished place,
-together with its logarithms at the places in `S`. The product formula recovers the omitted
+For a finite set $`S` of finite places of a number field, the logarithmic embedding sends an
+$`S`-unit to its weighted logarithms at all infinite places except Mathlib's distinguished place,
+together with its logarithms at the places in $`S`. The product formula recovers the omitted
 infinite coordinate as minus the sum of these coordinates.
 
-The product formula needs the `S`-unit hypothesis: `2` is an `S`-integer for `S = ∅`, but its
-weighted logarithms at the infinite places sum to `[K : ℚ] * log 2`, so it is not an `∅`-unit.
+The product formula needs the $`S`-unit hypothesis: $`2` is an $`S`-integer for $`S = \emptyset`,
+but its weighted logarithms at the infinite places sum to $`[K : \mathbb{Q}] \cdot \log 2`, so it is
+not an $`\emptyset`-unit.
 
 Ordinary units map to the usual Dirichlet logarithmic embedding in the infinite coordinates and
 to zero in the finite coordinates. These facts are the coordinate foundation for the
-`S`-logarithmic lattice and its regulator.
+$`S`-logarithmic lattice and its regulator.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Theorem 1.5.13.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Theorem 1.5.13.
 -/
 
 public noncomputable section
@@ -40,12 +43,12 @@ namespace TauCeti.NumberField.SUnit
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The logarithmic space for the `S`-units, with the coordinate at the distinguished infinite
+/-- The logarithmic space for the {lean}`S`-units, with the coordinate at the distinguished infinite
 place omitted. -/
 abbrev logSpace (S : Finset (HeightOneSpectrum (𝓞 K))) :=
   ({w : InfinitePlace K // w ≠ w₀} ⊕ S) → ℝ
 
-/-- The logarithmic embedding of the `S`-units. Its infinite coordinates are weighted by the
+/-- The logarithmic embedding of the {lean}`S`-units. Its infinite coordinates are weighted by the
 place multiplicity, while its finite coordinates use the normalized finite-place absolute
 values. -/
 def logEmbedding (S : Finset (HeightOneSpectrum (𝓞 K))) :
@@ -77,7 +80,7 @@ theorem logEmbedding_apply_inr (S : Finset (HeightOneSpectrum (𝓞 K)))
       Real.log (FinitePlace.mk v.val (x : Kˣ)) :=
   (rfl)
 
-/-- An `S`-unit has normalized absolute value `1` at every finite place outside `S`. -/
+/-- An {lean}`S`-unit has normalized absolute value $`1` at every finite place outside {lean}`S`. -/
 theorem normalizedAbsValue_inl_eq_one_of_notMem
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K)
@@ -88,7 +91,8 @@ theorem normalizedAbsValue_inl_eq_one_of_notMem
   rw [GlobalNumberFields.normalizedAbsValue_inl, HeightOneSpectrum.adicAbv_def, hvone]
   simp
 
-/-- The product formula for an `S`-unit, with the finite contribution restricted to `S`. -/
+/-- The product formula for an {lean}`S`-unit, with the finite contribution restricted to {lean}`S`.
+-/
 theorem sum_mult_mul_log_add_sum_log_finitePlace
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
@@ -134,8 +138,8 @@ theorem sum_mult_mul_log_add_sum_log_finitePlace
   simpa only [Real.log_pow, Nat.cast_ofNat, Finset.sum_const_zero, add_zero,
     mul_comm, add_comm] using hlog
 
-/-- The product formula for an `S`-unit in degree-normalized logarithms, summed over the places
-of `S` and the infinite places. -/
+/-- The product formula for an {lean}`S`-unit in degree-normalized logarithms, summed over the
+places of {lean}`S` and the infinite places. -/
 theorem sum_log_normAbs (S : Finset (HeightOneSpectrum (𝓞 K)))
     (x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
     ∑ v : S ⊕ InfinitePlace K,
@@ -166,7 +170,7 @@ theorem sum_log_normAbs (S : Finset (HeightOneSpectrum (𝓞 K)))
     simp only [Sum.map_inl, Sum.map_inr, id, hlog, hfin, hinf]
   rw [hsum, sum_mult_mul_log_add_sum_log_finitePlace S x, mul_zero]
 
-/-! ### The product formula needs the `S`-unit hypothesis -/
+/-! ### The product formula needs the $`S`-unit hypothesis -/
 
 -- `2` is an algebraic integer, hence an `S`-integer for `S = ∅`.
 example : (2 : K) ∈ (∅ : Set (HeightOneSpectrum (𝓞 K))).integer K :=
@@ -185,7 +189,7 @@ example : Units.mk0 (2 : K) two_ne_zero ∉ (∅ : Set (HeightOneSpectrum (𝓞 
   exact this.ne' h0
 
 open Classical in
-/-- The sum of the `S`-logarithmic coordinates is the negative of the omitted infinite-place
+/-- The sum of the {lean}`S`-logarithmic coordinates is the negative of the omitted infinite-place
 coordinate. -/
 theorem sum_logEmbedding (S : Finset (HeightOneSpectrum (𝓞 K)))
     (x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
@@ -197,7 +201,7 @@ theorem sum_logEmbedding (S : Finset (HeightOneSpectrum (𝓞 K)))
   rw [Fintype.sum_eq_add_sum_subtype_ne _ (w₀ (K := K))] at h
   linarith
 
-/-- On ordinary units, the `S`-logarithmic embedding is the usual logarithmic embedding in the
+/-- On ordinary units, the {lean}`S`-logarithmic embedding is the usual logarithmic embedding in the
 infinite coordinates and zero in the finite coordinates. -/
 @[simp]
 theorem logEmbedding_unitOfUnits (S : Finset (HeightOneSpectrum (𝓞 K))) (u : (𝓞 K)ˣ) :

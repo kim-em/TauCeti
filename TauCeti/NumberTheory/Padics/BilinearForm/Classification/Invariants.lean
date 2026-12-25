@@ -22,51 +22,73 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.SerreSigns
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constituent signs and oddities of a dyadic Jordan splitting
 
-For a symmetric bilinear form `B` on a finite free `ℤ_[2]`-module `M` with a Jordan splitting `N`
-with respect to `2`, each constituent `N i` has a unique unimodular rescaling `C i` with
-`2 ^ i • C i = B.restrict (N i)`
-(`LinearMap.BilinForm.IsJordanSplitting.constituentForm`) and two local Conway–Sloane invariants:
+For a symmetric bilinear form $`B` on a finite free {lean}`ℤ_[2]`-module $`M` with a Jordan
+splitting $`N` with respect to $`2`, each constituent $`N(i)` has a unique unimodular rescaling
+$`C(i)` with $`2^i \cdot C(i) = \operatorname{restrict}(B, N(i))`
+({name}`LinearMap.BilinForm.IsJordanSplitting.constituentForm`) and two local Conway–Sloane
+invariants:
 
-* its **sign** `χ₈(det C i) ∈ {1, -1}`
-  (`LinearMap.BilinForm.IsJordanSplitting.constituentSign`), independent of the chosen finite
-  basis (`constituentSign_eq`), together with its `Bool` encoding `constituentSignBool`;
-* its **oddity** `C i w w mod 8` (`LinearMap.BilinForm.IsJordanSplitting.constituentOddity`), where
-  `w` is any characteristic vector of `C i` (`constituentOddity_eq`).
+* its *sign* $`\chi_8(\det C(i)) \in \{1, -1\}`
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign`), independent of the chosen
+  finite basis
+  ({forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq)}`constituentSign_eq`),
+  together with its {name}`Bool` encoding
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSignBool)}`constituentSignBool`;
+* its *oddity* $`C(i)(w, w) \bmod 8`
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.constituentOddity`), where $`w` is any
+  characteristic vector of $`C(i)`
+  ({forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_eq)}`constituentOddity_eq`).
 
 ## Main definitions and results
 
-* `LinearMap.BilinForm.IsJordanSplitting.isSymm_constituentForm`, `constituentCharVec`,
-  `isCharacteristic_constituentCharVec`: symmetry of the unimodular rescaling of each Jordan
-  constituent, and a characteristic vector for it.
-* `LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_isJordanSplitting_two`,
-  `forall_two_mul_pow_dvd_iff_of_isJordanSplitting_two`:
-  rank and parity-type invariance across dyadic Jordan splittings of `B`.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentSign`, `constituentOddity`,
-  `constituentSignBool`, `constituentSign_eq`, `constituentOddity_eq`: definition and independence
-  of choices.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_one_or_neg_one`,
-  `sum_if_constituentSign_eq_neg_one`, `prod_constituentSign_eq_ite`: sign values and products.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_of_eq`, `constituentOddity_eq_of_eq`,
-  `constituentSignBool_eq_of_eq`,
-  `constituentSign_of_eq_bot`, `constituentOddity_of_eq_bot`, `constituentOddity_of_even`:
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.isSymm_constituentForm`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentCharVec)}`constituentCharVec`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.isCharacteristic_constituentCharVec)}`isCharacteristic_constituentCharVec`:
+  symmetry of the unimodular rescaling of each Jordan constituent, and a characteristic vector for
+  it.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_isJordanSplitting_two`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.forall_two_mul_pow_dvd_iff_of_isJordanSplitting_two)}`forall_two_mul_pow_dvd_iff_of_isJordanSplitting_two`:
+  rank and parity-type invariance across dyadic Jordan splittings of $`B`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity)}`constituentOddity`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSignBool)}`constituentSignBool`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq)}`constituentSign_eq`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_eq)}`constituentOddity_eq`:
+  definition and independence of choices.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_one_or_neg_one`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.sum_if_constituentSign_eq_neg_one)}`sum_if_constituentSign_eq_neg_one`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.prod_constituentSign_eq_ite)}`prod_constituentSign_eq_ite`:
+  sign values and products.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_of_eq`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_eq_of_eq)}`constituentOddity_eq_of_eq`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSignBool_eq_of_eq)}`constituentSignBool_eq_of_eq`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign_of_eq_bot)}`constituentSign_of_eq_bot`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_of_eq_bot)}`constituentOddity_of_eq_bot`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_of_even)}`constituentOddity_of_even`:
   agreement on equal constituents, zero constituents, and type-II constituents.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_χ₈_constituentOddity`: the sign of a
-  constituent of rank one is `χ₈` of its oddity.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_mul_of_isSquare_det`,
-  `constituentOddity_eq_add_of_eight_dvd`, `constituentSign_eq_neg_of_isSquare_five_mul_det`:
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_χ₈_constituentOddity`: the sign
+  of a constituent of rank one is $`\chi_8` of its oddity.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_mul_of_isSquare_det`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity_eq_add_of_eight_dvd)}`constituentOddity_eq_add_of_eight_dvd`,
+  {forward (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign_eq_neg_of_isSquare_five_mul_det)}`constituentSign_eq_neg_of_isSquare_five_mul_det`:
   transformation under elementary Jordan-splitting moves.
-* `LinearMap.BilinForm.compartmentSignedOddity`, `compartmentSignedOddity_constituentSignBool`,
-  `compartmentSignedOddity_eq_of_flip_right`: sign-weighted oddity sum
-  `∑ i ∈ Finset.Icc c d, (t i + if Odd (d + 1 - i) ∧ s i then 4 else 0)` modulo `8` on
-  `Finset.Icc c d`, the compartment part of `IsJordanSplitting.partialSignedOddity d`.
+* {forward}`LinearMap.BilinForm.compartmentSignedOddity`,
+  {forward (full := LinearMap.BilinForm.compartmentSignedOddity_constituentSignBool)}`compartmentSignedOddity_constituentSignBool`,
+  {forward (full := LinearMap.BilinForm.compartmentSignedOddity_eq_of_flip_right)}`compartmentSignedOddity_eq_of_flip_right`:
+  sign-weighted oddity sum
+  $`\sum_{i \in [c, d]} \left(t(i) + \begin{cases} 4 & \text{if } d + 1 - i \text{ is odd and } s(i) \\ 0 & \text{otherwise} \end{cases}\right)`
+  modulo $`8` on $`[c, d]`, the compartment part of $`\operatorname{partialSignedOddity}(d)`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -94,13 +116,14 @@ private theorem transport_constituentForm {N' : ℕ → Submodule ℤ_[2] M}
   simpa using LinearMap.congr_fun₂ (h.pow_smul_constituentForm i)
     (LinearEquiv.ofEq _ _ hEq x) (LinearEquiv.ofEq _ _ hEq y)
 
-/-- Two dyadic Jordan splittings of `B` have the same constituent ranks. -/
+/-- Two dyadic Jordan splittings of {lean}`B` have the same constituent ranks. -/
 theorem IsJordanSplitting.finrank_eq_of_isJordanSplitting_two [Module.Finite ℤ_[2] M]
     {N' : ℕ → Submodule ℤ_[2] M} (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N')
     (j : ℕ) : finrank ℤ_[2] (N j) = finrank ℤ_[2] (N' j) :=
   h.finrank_eq h' two_ne_zero PadicInt.not_isUnit_two j
 
-/-- Two dyadic Jordan splittings of `B` have the same constituent parity type at every scale. -/
+/-- Two dyadic Jordan splittings of {lean}`B` have the same constituent parity type at every scale.
+-/
 theorem IsJordanSplitting.forall_two_mul_pow_dvd_iff_of_isJordanSplitting_two
     {N' : ℕ → Submodule ℤ_[2] M} (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N')
     (j : ℕ) :
@@ -112,42 +135,43 @@ section FreeFinite
 
 variable [Module.Free ℤ_[2] M] [Module.Finite ℤ_[2] M]
 
-/-- Canonical characteristic vector for the `i`-th canonical constituent form of a symmetric
+/-- Canonical characteristic vector for the {lean}`i`-th canonical constituent form of a symmetric
 dyadic Jordan splitting. -/
 noncomputable def IsJordanSplitting.constituentCharVec (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) (i : ℕ) : N i :=
   have := h.free i; have := h.isPerfPair_constituentForm i
   ((h.isSymm_constituentForm hB i).exists_isCharacteristic PadicInt.two_dvd_sq_sub_self).choose
 
-/-- `h.constituentCharVec hB i` is characteristic for `h.constituentForm i`. -/
+/-- {lean}`h.constituentCharVec hB i` is characteristic for {lean}`h.constituentForm i`. -/
 theorem IsJordanSplitting.isCharacteristic_constituentCharVec (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) (i : ℕ) :
     (h.constituentForm i).IsCharacteristic (h.constituentCharVec hB i) :=
   have := h.free i; have := h.isPerfPair_constituentForm i
   ((h.isSymm_constituentForm hB i).exists_isCharacteristic PadicInt.two_dvd_sq_sub_self).choose_spec
 
-/-- The sign `χ₈(det C i) ∈ {1, -1}` of the `i`-th constituent of a dyadic Jordan splitting,
-where `C i` is the unimodular rescaling of `B` on `N i`.
+/-- The sign $`\chi_8(\det C(i)) \in \{1, -1\}` of the {lean}`i`-th constituent of a dyadic Jordan
+splitting, where $`C(i)` is the unimodular rescaling of {lean}`B` on {lean}`N i`.
 
-By `IsJordanSplitting.constituentSign_eq`, this value is independent of the choice of unimodular
-rescaling and finite basis of `N i`. -/
+By {forward}`IsJordanSplitting.constituentSign_eq`, this value is independent of the choice of
+unimodular rescaling and finite basis of {lean}`N i`. -/
 noncomputable def IsJordanSplitting.constituentSign
     (h : B.IsJordanSplitting 2 N) (i : ℕ) : ℤ :=
   have := h.free i; have := h.finite i
   χ₈ (PadicInt.toZModPow 3
     ((h.constituentForm i).toMatrix (Module.finBasis ℤ_[2] (N i))).det)
 
-/-- The oddity modulo `8` of the `i`-th constituent of a dyadic Jordan splitting: the residue
-modulo `8` of `C i w w` for any characteristic vector `w` of the unimodular rescaling `C i` of `B`
-on `N i`.
+/-- The oddity modulo $`8` of the {lean}`i`-th constituent of a dyadic Jordan splitting: the residue
+modulo $`8` of $`C(i)(w, w)` for any characteristic vector $`w` of the unimodular rescaling $`C(i)`
+of {lean}`B` on {lean}`N i`.
 
-By `IsJordanSplitting.constituentOddity_eq`, this value is independent of the choice of unimodular
-rescaling and characteristic vector. -/
+By {forward}`IsJordanSplitting.constituentOddity_eq`, this value is independent of the choice of
+unimodular rescaling and characteristic vector. -/
 noncomputable def IsJordanSplitting.constituentOddity
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) (i : ℕ) : ZMod (2 ^ 3) :=
   PadicInt.toZModPow 3 (h.constituentForm i (h.constituentCharVec hB i) (h.constituentCharVec hB i))
 
-/-- `constituentSign` is independent of the choice of unimodular rescaling and finite basis. -/
+/-- {name (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign)}`constituentSign` is
+independent of the choice of unimodular rescaling and finite basis. -/
 theorem IsJordanSplitting.constituentSign_eq (h : B.IsJordanSplitting 2 N) {i : ℕ}
     {C : BilinForm ℤ_[2] (N i)} (hC : (2 : ℤ_[2]) ^ i • C = B.restrict (N i))
     {ι : Type*} [Fintype ι] [DecidableEq ι] (d : Basis ι ℤ_[2] (N i)) :
@@ -159,7 +183,7 @@ theorem IsJordanSplitting.constituentSign_eq (h : B.IsJordanSplitting 2 N) {i : 
   rw [← det_toMatrix_reindex d (Fintype.equivFinOfCardEq (finrank_eq_card_basis d).symm),
     (h.constituentForm i).χ₈_toZModPow_three_det_toMatrix_eq (Module.finBasis ℤ_[2] (N i)) d']
 
-/-- Every constituent sign of a dyadic Jordan splitting is `1` or `-1`. -/
+/-- Every constituent sign of a dyadic Jordan splitting is $`1` or $`-1`. -/
 theorem IsJordanSplitting.constituentSign_eq_one_or_neg_one
     (h : B.IsJordanSplitting 2 N) (i : ℕ) :
     h.constituentSign i = 1 ∨ h.constituentSign i = -1 := by
@@ -170,8 +194,8 @@ theorem IsJordanSplitting.constituentSign_eq_one_or_neg_one
     (PadicInt.isUnit_iff_toZModPow_three_mul_self.mp
       (d.isUnit_det_of_isPerfPair d _ (h.isPerfPair_constituentForm i)))
 
-/-- The sum of `4` in `ZMod 8` over constituents in `u` of sign `-1` equals `4` iff the product of
-their signs is `-1`. -/
+/-- The sum of $`4` in {lean}`ZMod 8` over constituents in {lean}`u` of sign $`-1` equals $`4` iff
+the product of their signs is $`-1`. -/
 theorem IsJordanSplitting.sum_if_constituentSign_eq_neg_one
     (h : B.IsJordanSplitting 2 N) (u : Finset ℕ) :
     (∑ i ∈ u, if h.constituentSign i = -1 then (4 : ZMod (2 ^ 3)) else 0) =
@@ -186,8 +210,8 @@ theorem IsJordanSplitting.sum_if_constituentSign_eq_neg_one
         h2 | h2 <;>
       (rw [h1, h2]; decide)
 
-/-- The product of `h.constituentSign` over a finite set `u` is `-1` iff the sum of `4` over the
-indices in `u` with sign `-1` equals `4` in `ZMod 8`. -/
+/-- The product of {lean}`h.constituentSign` over a finite set {lean}`u` is $`-1` iff the sum of
+$`4` over the indices in {lean}`u` with sign $`-1` equals $`4` in {lean}`ZMod 8`. -/
 theorem IsJordanSplitting.prod_constituentSign_eq_ite
     (h : B.IsJordanSplitting 2 N) (u : Finset ℕ) :
     ∏ i ∈ u, h.constituentSign i =
@@ -198,8 +222,8 @@ theorem IsJordanSplitting.prod_constituentSign_eq_ite
   have h04 : (0 : ZMod (2 ^ 3)) ≠ 4 := by decide
   rcases hpm with hp | hp <;> simp [hp, h04]
 
-/-- `constituentOddity` is independent of the choice of unimodular rescaling and characteristic
-vector. -/
+/-- {name (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity)}`constituentOddity` is
+independent of the choice of unimodular rescaling and characteristic vector. -/
 theorem IsJordanSplitting.constituentOddity_eq (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm)
     {i : ℕ} {C : BilinForm ℤ_[2] (N i)} (hC : (2 : ℤ_[2]) ^ i • C = B.restrict (N i))
     {w : N i} (hw : C.IsCharacteristic w) :
@@ -211,7 +235,7 @@ theorem IsJordanSplitting.constituentOddity_eq (h : B.IsJordanSplitting 2 N) (hB
     (hw.eight_dvd_apply_self_sub_apply_self (h.isSymm_constituentForm hB i)
       (h.isCharacteristic_constituentCharVec hB i))).symm
 
-/-- Equal constituents of two Jordan splittings of `B` have equal signs. -/
+/-- Equal constituents of two Jordan splittings of {lean}`B` have equal signs. -/
 theorem IsJordanSplitting.constituentSign_eq_of_eq {N' : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N') {i : ℕ} (hEq : N' i = N i) :
     h'.constituentSign i = h.constituentSign i := by
@@ -225,7 +249,7 @@ theorem IsJordanSplitting.constituentSign_eq_of_eq {N' : ℕ → Submodule ℤ_[
   rw [h'.constituentSign_eq (transport_constituentForm h hEq) (d.map f.symm),
     h.constituentSign_eq (h.pow_smul_constituentForm i) d, hmat]
 
-/-- Equal constituents of two Jordan splittings of `B` have equal oddities. -/
+/-- Equal constituents of two Jordan splittings of {lean}`B` have equal oddities. -/
 theorem IsJordanSplitting.constituentOddity_eq_of_eq {N' : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N') (hB : B.IsSymm) {i : ℕ}
     (hEq : N' i = N i) : h'.constituentOddity hB i = h.constituentOddity hB i := by
@@ -239,7 +263,7 @@ theorem IsJordanSplitting.constituentOddity_eq_of_eq {N' : ℕ → Submodule ℤ
     h.constituentOddity_eq hB (h.pow_smul_constituentForm i) hw]
   exact congrArg (fun x ↦ PadicInt.toZModPow 3 (h.constituentForm i x x)) (f.apply_symm_apply w)
 
-/-- A zero constituent has sign `1`. -/
+/-- A zero constituent has sign $`1`. -/
 @[simp]
 theorem IsJordanSplitting.constituentSign_of_eq_bot (h : B.IsJordanSplitting 2 N) {i : ℕ}
     (hbot : N i = ⊥) : h.constituentSign i = 1 := by
@@ -248,7 +272,7 @@ theorem IsJordanSplitting.constituentSign_of_eq_bot (h : B.IsJordanSplitting 2 N
   have hdet : ((h.constituentForm i).toMatrix e).det = 1 := Matrix.det_isEmpty
   rw [h.constituentSign_eq (h.pow_smul_constituentForm i) e, hdet, map_one, map_one]
 
-/-- A type-II constituent has oddity `0`. -/
+/-- A type-II constituent has oddity $`0`. -/
 theorem IsJordanSplitting.constituentOddity_of_even (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm)
     {i : ℕ} (heven : ∀ v ∈ N i, 2 * 2 ^ i ∣ B v v) : h.constituentOddity hB i = 0 := by
   have hw : (h.constituentForm i).IsCharacteristic 0 :=
@@ -257,7 +281,7 @@ theorem IsJordanSplitting.constituentOddity_of_even (h : B.IsJordanSplitting 2 N
         (h.pow_smul_constituentForm i) 2).mpr heven)
   simp [h.constituentOddity_eq hB (h.pow_smul_constituentForm i) hw]
 
-/-- A zero constituent has oddity `0`. -/
+/-- A zero constituent has oddity $`0`. -/
 @[simp]
 theorem IsJordanSplitting.constituentOddity_of_eq_bot (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm)
     {i : ℕ} (hbot : N i = ⊥) : h.constituentOddity hB i = 0 :=
@@ -265,9 +289,9 @@ theorem IsJordanSplitting.constituentOddity_of_eq_bot (h : B.IsJordanSplitting 2
     have hv0 : v = 0 := by simpa [hbot] using hv
     simp [hv0]
 
-/-- A constituent of rank one has sign `χ₈` of its oddity: if `N i` is spanned by `e` and
-`B e e = 2 ^ i * u` with `u` a unit, the oddity is the residue of `u` modulo `8` and the sign is
-`χ₈` of that residue. -/
+/-- A constituent of rank one has sign {name}`χ₈` of its oddity: if {lean}`N i` is spanned by $`e`
+and $`B(e, e) = 2^i \cdot u` with $`u` a unit, the oddity is the residue of $`u` modulo $`8` and the
+sign is {name}`χ₈` of that residue. -/
 theorem IsJordanSplitting.constituentSign_eq_χ₈_constituentOddity (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) {i : ℕ} (hi : finrank ℤ_[2] (N i) = 1) :
     h.constituentSign i = χ₈ (h.constituentOddity hB i) := by
@@ -281,10 +305,10 @@ theorem IsJordanSplitting.constituentSign_eq_χ₈_constituentOddity (h : B.IsJo
     h.constituentOddity_eq hB (h.pow_smul_constituentForm i) hd, Matrix.det_unique,
     toMatrix_apply, Fin.default_eq_zero]
 
-/-- **The oddity of a constituent of rank one, read off any vector of norm `2 ^ i * u`.** If the
-constituent `N i` has rank one and contains a vector `v` with `B v v = 2 ^ i * u` for a unit `u`,
-its oddity is the residue of `u` modulo `8`. Here `v` may be any such vector of `N i`, not only a
-chosen generator. -/
+/-- *The oddity of a constituent of rank one, read off any vector of norm $`2^i \cdot u`.* If the
+constituent {lean}`N i` has rank one and contains a vector {lean}`v` with {lean}`B v v = 2 ^ i * u`
+for a unit {lean}`u`, its oddity is the residue of {lean}`u` modulo $`8`. Here {lean}`v` may be any
+such vector of {lean}`N i`, not only a chosen generator. -/
 theorem IsJordanSplitting.constituentOddity_eq_of_apply_self (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) {i : ℕ} (hi : finrank ℤ_[2] (N i) = 1) {v : M} (hv : v ∈ N i) {u : ℤ_[2]}
     (hu : IsUnit u) (hvv : B v v = 2 ^ i * u) :
@@ -309,9 +333,9 @@ theorem IsJordanSplitting.constituentOddity_eq_of_apply_self (h : B.IsJordanSpli
   have hc : IsUnit c := isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left (hC ▸ hu))
   rw [← hC, map_mul, map_mul, PadicInt.isUnit_iff_toZModPow_three_mul_self.mp hc, one_mul]
 
-/-- **The sign of a constituent of rank one, read off any vector of norm `2 ^ i * u`.** If the
-constituent `N i` has rank one and contains a vector `v` with `B v v = 2 ^ i * u` for a unit `u`,
-its sign is `χ₈(u)`. -/
+/-- *The sign of a constituent of rank one, read off any vector of norm $`2^i \cdot u`.* If the
+constituent {lean}`N i` has rank one and contains a vector {lean}`v` with {lean}`B v v = 2 ^ i * u`
+for a unit {lean}`u`, its sign is $`\chi_8(u)`. -/
 theorem IsJordanSplitting.constituentSign_eq_of_apply_self (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) {i : ℕ} (hi : finrank ℤ_[2] (N i) = 1) {v : M} (hv : v ∈ N i) {u : ℤ_[2]}
     (hu : IsUnit u) (hvv : B v v = 2 ^ i * u) :
@@ -319,8 +343,8 @@ theorem IsJordanSplitting.constituentSign_eq_of_apply_self (h : B.IsJordanSplitt
   rw [h.constituentSign_eq_χ₈_constituentOddity hB hi,
     h.constituentOddity_eq_of_apply_self hB hi hv hu hvv]
 
-/-- Multiplying the Gram determinant of a constituent by a unit `c` (up to squares) multiplies its
-constituent sign by `χ₈(c)`. -/
+/-- Multiplying the Gram determinant of a constituent by a unit {lean}`c` (up to squares) multiplies
+its constituent sign by $`\chi_8(c)`. -/
 theorem IsJordanSplitting.constituentSign_eq_mul_of_isSquare_det {N' : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N') {k : ℕ} {c : ℤ_[2]}
     (hc : IsUnit c)
@@ -349,7 +373,9 @@ theorem IsJordanSplitting.constituentSign_eq_mul_of_isSquare_det {N' : ℕ → S
   rw [map_mul] at hmod
   rw [h.constituentSign_eq hC d, h'.constituentSign_eq hC' d', ← hmod, map_mul]
 
-/-- Updating `constituentOddity` from a characteristic-vector congruence modulo `8`. -/
+/-- Updating
+{name (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity)}`constituentOddity` from a
+characteristic-vector congruence modulo $`8`. -/
 theorem IsJordanSplitting.constituentOddity_eq_add_of_eight_dvd {N' : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N') (hB : B.IsSymm) {k : ℕ}
     {δ : ℤ_[2]}
@@ -368,7 +394,7 @@ theorem IsJordanSplitting.constituentOddity_eq_add_of_eight_dvd {N' : ℕ → Su
     ← map_add]
   exact (PadicInt.eight_dvd_sub_iff_toZModPow_three_eq.mp (by convert h8 using 1; ring)).symm
 
-/-- Multiplying the Gram determinant of a constituent by `5` (up to squares) negates its
+/-- Multiplying the Gram determinant of a constituent by $`5` (up to squares) negates its
 constituent sign. -/
 theorem IsJordanSplitting.constituentSign_eq_neg_of_isSquare_five_mul_det
     {N' : ℕ → Submodule ℤ_[2] M} (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N')
@@ -380,13 +406,14 @@ theorem IsJordanSplitting.constituentSign_eq_neg_of_isSquare_five_mul_det
   have hχ5 : χ₈ (PadicInt.toZModPow 3 (5 : ℤ_[2])) = -1 := by rw [map_ofNat]; decide
   rwa [hχ5, neg_one_mul] at hsk
 
-/-- Boolean encoding `decide (h.constituentSign i = -1)` of `constituentSign`, used in
-`Bool`-valued compartment invariants and finite-state checks. -/
+/-- Boolean encoding {lean}`decide (h.constituentSign i = -1)` of
+{name (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign)}`constituentSign`, used in
+{name}`Bool`-valued compartment invariants and finite-state checks. -/
 noncomputable def IsJordanSplitting.constituentSignBool (h : B.IsJordanSplitting 2 N) (i : ℕ) :
     Bool :=
   decide (h.constituentSign i = -1)
 
-/-- `h.constituentSignBool i = true` if and only if `h.constituentSign i = -1`. -/
+/-- {lean}`h.constituentSignBool i = true` if and only if {lean}`h.constituentSign i = -1`. -/
 @[simp]
 theorem IsJordanSplitting.constituentSignBool_eq_true_iff (h : B.IsJordanSplitting 2 N) (i : ℕ) :
     h.constituentSignBool i = true ↔ h.constituentSign i = -1 :=
@@ -403,7 +430,7 @@ theorem IsJordanSplitting.constituentSign_eq_iff_constituentSignBool_eq
   rcases h.constituentSign_eq_one_or_neg_one i with h1 | h1 <;>
     rcases h'.constituentSign_eq_one_or_neg_one i with h2 | h2 <;> simp [h1, h2]
 
-/-- Negating a constituent sign complements `IsJordanSplitting.constituentSignBool`. -/
+/-- Negating a constituent sign complements {name}`IsJordanSplitting.constituentSignBool`. -/
 theorem IsJordanSplitting.constituentSignBool_eq_not_of_constituentSign_eq_neg
     {N' : ℕ → Submodule ℤ_[2] M} (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N')
     {k : ℕ} (hneg : h'.constituentSign k = -h.constituentSign k) :
@@ -411,7 +438,7 @@ theorem IsJordanSplitting.constituentSignBool_eq_not_of_constituentSign_eq_neg
   unfold IsJordanSplitting.constituentSignBool
   rcases h.constituentSign_eq_one_or_neg_one k with hk | hk <;> simp [hneg, hk]
 
-/-- Equal constituents of two Jordan splittings of `B` have equal boolean signs. -/
+/-- Equal constituents of two Jordan splittings of {lean}`B` have equal boolean signs. -/
 theorem IsJordanSplitting.constituentSignBool_eq_of_eq {N' : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) (h' : B.IsJordanSplitting 2 N') {i : ℕ} (hEq : N' i = N i) :
     h'.constituentSignBool i = h.constituentSignBool i :=
@@ -419,21 +446,23 @@ theorem IsJordanSplitting.constituentSignBool_eq_of_eq {N' : ℕ → Submodule �
 
 end FreeFinite
 
-/-- The sign-weighted oddity sum modulo `8` on `Finset.Icc c d`, defined by
-`∑ i ∈ Finset.Icc c d, (t i + if Odd (d + 1 - i) ∧ s i then 4 else 0)` for boolean signs `s`
-(`true` for `-1`) and constituent oddities `t : ℕ → ZMod 8`. This is the compartment part of
-`IsJordanSplitting.partialSignedOddity d`. -/
+/-- The sign-weighted oddity sum modulo $`8` on {lean}`Finset.Icc c d`, defined by
+{lean}`∑ i ∈ Finset.Icc c d, (t i + if Odd (d + 1 - i) ∧ s i then 4 else 0)` for boolean signs
+{lean}`s` ({name}`true` for $`-1`) and constituent oddities {lean}`t : ℕ → ZMod 8`. This is the
+compartment part of $`\operatorname{partialSignedOddity}(d)`. -/
 def compartmentSignedOddity (s : ℕ → Bool) (t : ℕ → ZMod (2 ^ 3)) (c d : ℕ) : ZMod (2 ^ 3) :=
   ∑ i ∈ Finset.Icc c d, (t i + if Odd (d + 1 - i) ∧ s i then 4 else 0)
 
-/-- Expansion of `LinearMap.BilinForm.compartmentSignedOddity` as a sum over `Finset.Icc c d`. -/
+/-- Expansion of {name}`LinearMap.BilinForm.compartmentSignedOddity` as a sum over
+{lean}`Finset.Icc c d`. -/
 theorem compartmentSignedOddity_def (s : ℕ → Bool) (t : ℕ → ZMod (2 ^ 3)) (c d : ℕ) :
     compartmentSignedOddity s t c d =
       ∑ i ∈ Finset.Icc c d, (t i + if Odd (d + 1 - i) ∧ s i then 4 else 0) :=
   (rfl)
 
-/-- Evaluating `compartmentSignedOddity` at `(h.constituentSignBool, h.constituentOddity hB)`
-recovers the sign-weighted oddity sum over `Finset.Icc c d` in terms of `h.constituentSign`. -/
+/-- Evaluating {name}`compartmentSignedOddity` at
+{lean}`(h.constituentSignBool, h.constituentOddity hB)` recovers the sign-weighted oddity sum over
+{lean}`Finset.Icc c d` in terms of {lean}`h.constituentSign`. -/
 theorem compartmentSignedOddity_constituentSignBool [Module.Free ℤ_[2] M] [Module.Finite ℤ_[2] M]
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) (c d : ℕ) :
     compartmentSignedOddity h.constituentSignBool (h.constituentOddity hB) c d =
@@ -441,8 +470,8 @@ theorem compartmentSignedOddity_constituentSignBool [Module.Free ℤ_[2] M] [Mod
         if Odd (d + 1 - i) ∧ h.constituentSign i = -1 then 4 else 0) := by
   simp only [compartmentSignedOddity_def, IsJordanSplitting.constituentSignBool_eq_true_iff]
 
-/-- Flipping the boolean sign and shifting the oddity by `4` modulo `8` at the right endpoint `d`
-of `Finset.Icc c d` leaves `compartmentSignedOddity` unchanged. -/
+/-- Flipping the boolean sign and shifting the oddity by $`4` modulo $`8` at the right endpoint
+{lean}`d` of {lean}`Finset.Icc c d` leaves {name}`compartmentSignedOddity` unchanged. -/
 theorem compartmentSignedOddity_eq_of_flip_right {s s1 : ℕ → Bool} {t t1 : ℕ → ZMod (2 ^ 3)}
     {c d : ℕ} (hlt : ∀ i < d, s1 i = s i ∧ t1 i = t i)
     (hsd : s1 d = !s d) (htd : t1 d = t d + 4) :

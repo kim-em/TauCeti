@@ -11,11 +11,13 @@ public import TauCeti.RingTheory.Huber.Pair
 
 import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral elements of the p-adic complex numbers
 
-The valuation subring `𝓞_ℂ_[p]` is the ring of power-bounded elements of `ℂ_[p]`, so it
-is a ring of integral elements in the sense of Huber.
+The valuation subring $`{\mathcal{O}_{\mathbb{C}}}_p` is the ring of power-bounded elements of
+$`\mathbb{C}_p`, so it is a ring of integral elements in the sense of Huber.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti.PadicComplexInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The valuation subring of `ℂ_p` is a ring of integral elements. -/
+/-- The valuation subring of $`\mathbb{C}_p` is a ring of integral elements. -/
 theorem isRingOfIntegralElements :
     IsRingOfIntegralElements (𝓞_ℂ_[p]).toSubring := by
   have h : (𝓞_ℂ_[p]).toSubring = powerBoundedSubring ℂ_[p] := by

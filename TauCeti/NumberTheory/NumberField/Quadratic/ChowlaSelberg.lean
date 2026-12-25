@@ -27,58 +27,71 @@ import TauCeti.NumberTheory.NumberField.Quadratic.IdealLattice.PeriodBasis
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.Units.Dirichlet
 import TauCeti.RingTheory.FractionalIdeal.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chowla–Selberg formula in class-mean form
 
-Let `K` be an imaginary quadratic field of discriminant `-D`, `χ` its quadratic character and `σ`
-a complex embedding. For each ideal class `C` choose `τ_C` in the upper half-plane with `σ(𝔞_C)`
-homothetic to `ℤ + ℤ τ_C` for a fractional ideal `𝔞_C` of class `C`. The class-mean form of the
-formula of Chowla and Selberg is
+Let $`K` be an imaginary quadratic field of discriminant $`-D`, $`\chi` its quadratic character and
+$`\sigma` a complex embedding. For each ideal class $`C` choose $`\tau_C` in the upper half-plane
+with $`\sigma(\mathfrak{a}_C)` homothetic to $`\mathbb{Z} + \mathbb{Z} \tau_C` for a fractional
+ideal $`\mathfrak{a}_C` of class $`C`. The class-mean form of the formula of Chowla and Selberg is
 
-`(1 / h_K) ∑_C log (4 π Im τ_C |η(τ_C)|⁴) = γ + log (2π / √D) - L'(1, χ) / L(1, χ)`,
+$`\frac{1}{h_K} \sum_C \log(4 \pi \operatorname{Im} \tau_C |\eta(\tau_C)|^4) = \gamma + \log(2\pi / \sqrt{D}) - L'(1, \chi) / L(1, \chi)`,
 
-where `log (4 π Im τ |η(τ)|⁴)` is the logarithmic period `UpperHalfPlane.logPeriod τ`.
+where $`\log(4 \pi \operatorname{Im} \tau |\eta(\tau)|^4)` is the logarithmic period
+{forward_lean}`UpperHalfPlane.logPeriod τ`.
 
-The proof compares the expansions at `s = 1` of the two sides of
-`∑_C (2 / √D)ˢ E(τ_C, s) = w ζ_K(s) = w ζ(s) L(s, χ)`, `w` the number of roots of unity of `K`
-and `E(τ, s)` the real Epstein zeta function of `ℤ τ + ℤ`. On the left, Kronecker's first limit
-formula (`UpperHalfPlane.tendsto_epsteinZeta_sub`) gives the constant terms; on the right the
-pole of `ζ` and the derivative of `L(s, χ)` at `1`. Comparing the residues recovers the class
-number formula `w L(1, χ) = 2π h_K / √D`, and comparing the constant terms gives the formula. The
-number `w` cancels, so no assumption `D > 4` is needed.
+The proof compares the expansions at $`s = 1` of the two sides of
+$`\sum_C (2 / \sqrt{D})^s E(\tau_C, s) = w \zeta_K(s) = w \zeta(s) L(s, \chi)`, $`w` the number of
+roots of unity of $`K` and $`E(\tau, s)` the real Epstein zeta function of
+$`\mathbb{Z} \tau + \mathbb{Z}`. On the left, Kronecker's first limit formula
+({name}`UpperHalfPlane.tendsto_epsteinZeta_sub`) gives the constant terms; on the right the pole of
+$`\zeta` and the derivative of $`L(s, \chi)` at $`1`. Comparing the residues recovers the class
+number formula $`w L(1, \chi) = 2\pi h_K / \sqrt{D}`, and comparing the constant terms gives the
+formula. The number $`w` cancels, so no assumption $`D > 4` is needed.
 
 The identity of Dirichlet series uses, for each class, Tau Ceti's description of the partial zeta
 function of an ideal class as a sum over the points of an ideal lattice in the fundamental cone
-(`TauCeti.LFunctions.hasSum_norm_cpow_idealLattice_fundamentalCone`); in an imaginary quadratic
-field the unit rank is `0` and the cone is the set of points of nonzero norm. The normalisation
-`2 / √D` is the covolume identity `N(𝔞) √D = 2 |c|² Im τ` for `σ(𝔞) = c (ℤ + ℤ τ)`
-(`TauCeti.NumberField.absNorm_mul_sqrt_abs_discr_of_image_eq`), which compares the area from the
-period basis with the area from `NumberField.mixedEmbedding.covolume_smul_map_fractionalIdeal`.
+({name}`TauCeti.LFunctions.hasSum_norm_cpow_idealLattice_fundamentalCone`); in an imaginary
+quadratic field the unit rank is $`0` and the cone is the set of points of nonzero norm. The
+normalisation $`2 / \sqrt{D}` is the covolume identity
+$`N(\mathfrak{a}) \sqrt{D} = 2 |c|^2 \operatorname{Im} \tau` for
+$`\sigma(\mathfrak{a}) = c (\mathbb{Z} + \mathbb{Z} \tau)`
+({name}`TauCeti.NumberField.absNorm_mul_sqrt_abs_discr_of_image_eq`), which compares the area from
+the period basis with the area from
+{name}`NumberField.mixedEmbedding.covolume_smul_map_fractionalIdeal`.
 
 ## Main results
 
-* `TauCeti.NumberField.chowlaSelberg_classMean`: the Chowla–Selberg formula in class-mean form.
-* `TauCeti.NumberField.chowlaSelberg_classMean_fundamentalDiscriminantChar`: the same formula for
-  the quadratic character of the discriminant of `K`, with no hypothesis on `ζ_K`.
-* `TauCeti.NumberField.sum_rpow_mul_epsteinZeta_eq_mul_LFunction`: for lattices `Λ_C` homothetic
-  to ideals of the classes `C` and `s > 1`, `∑_C (2 / √D)ˢ E(Λ_C, s) = w ζ(s) L(s, χ)`.
-* `TauCeti.NumberField.chowlaSelberg_classMean_covolume`: the Chowla–Selberg class-mean formula
-  (`chowlaSelberg_classMean`) for lattices `Λ_C` homothetic to ideals of the classes `C`, with the
-  logarithmic period written as `log (A_C / π) + log |Δ(Λ_C)| / 6` through the area `A_C` and the
-  discriminant `Δ(Λ_C) = g₂³ - 27 g₃²`;
-  `chowlaSelberg_classMean_covolume_fundamentalDiscriminantChar` is its case for the character of
-  the field.
+* {forward}`TauCeti.NumberField.chowlaSelberg_classMean`: the Chowla–Selberg formula in class-mean
+  form.
+* {forward}`TauCeti.NumberField.chowlaSelberg_classMean_fundamentalDiscriminantChar`: the same
+  formula for the quadratic character of the discriminant of $`K`, with no hypothesis on $`\zeta_K`.
+* {forward}`TauCeti.NumberField.sum_rpow_mul_epsteinZeta_eq_mul_LFunction`: for lattices
+  $`\Lambda_C` homothetic to ideals of the classes $`C` and $`s > 1`,
+  $`\sum_C (2 / \sqrt{D})^s E(\Lambda_C, s) = w \zeta(s) L(s, \chi)`.
+* {forward}`TauCeti.NumberField.chowlaSelberg_classMean_covolume`: the Chowla–Selberg class-mean
+  formula ({forward (full := TauCeti.NumberField.chowlaSelberg_classMean)}`chowlaSelberg_classMean`)
+  for lattices $`\Lambda_C` homothetic to ideals of the classes $`C`, with the logarithmic period
+  written as $`\log (A_C / \pi) + \log |\Delta(\Lambda_C)| / 6` through the area $`A_C` and the
+  discriminant $`\Delta(\Lambda_C) = g_2^3 - 27 g_3^2`;
+  {forward (full := TauCeti.NumberField.chowlaSelberg_classMean_covolume_fundamentalDiscriminantChar)}`chowlaSelberg_classMean_covolume_fundamentalDiscriminantChar`
+  is its case for the character of the field.
 
 ## References
 
-The argument is adapted from the file `src/Lib/CM/ChowlaSelberg.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), declarations
-`New.hasSum_ideal_classes`, `New.CMLattice.riemannZeta₁_mul_entireL_eq_sum` and
-`New.CMLattice.sum_kronecker_terms`, which prove the case of a prime `D ≡ 7 (mod 8)` for the
-lattices of CM curves in a different normalisation.
+The argument is adapted from the file ChowlaSelberg.lean in the directory src/Lib/CM of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), declarations the
+source's lemma on sums over ideal classes (hasSum over ideal classes in its namespace New), the
+source's lemma for CM lattices expressing the first Riemann zeta factor times the entire L-function
+as a sum, and the source's lemma for CM lattices summing the Kronecker terms, which prove the case
+of a prime $`D \equiv 7 (\operatorname{mod}(8))` for the lattices of CM curves in a
+different normalisation.
 
-* S. Chowla, A. Selberg, *On Epstein's zeta-function*, J. reine angew. Math. 227 (1967), 86–110:
+* S. Chowla, A. Selberg, _On Epstein's zeta-function_, J. reine angew. Math. 227 (1967), 86–110:
   §12, p. 109, with Kronecker's limit formula in the form of §6, (39), p. 97.
 -/
 
@@ -94,14 +107,15 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ### A fractional ideal whose image is homothetic to `ℤ τ + ℤ` -/
+/-! ### A fractional ideal whose image is homothetic to $`\mathbb{Z} \tau + \mathbb{Z}` -/
 
 section Lattice
 
 variable (σ : K →+* ℂ) {I : FractionalIdeal (𝓞 K)⁰ K} {c : ℂ} {τ : ℍ}
 
-/-- If `σ(I) = c (ℤ + ℤ τ)`, the identification of `ℤ²` with the lattice of `I` in the mixed space
-sending `(m, n)` to the image of the point `y ∈ I` with `σ y = c (m τ + n)`. -/
+/-- If $`\sigma(I) = c (\mathbb{Z} + \mathbb{Z} \tau)`, the identification of $`\mathbb{Z}^2` with
+the lattice of {name}`I` in the mixed space sending $`(m, n)` to the image of the point $`y \in I`
+with $`\sigma(y) = c (m \tau + n)`. -/
 private def intPairEquivIdealLattice {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} (hc : c ≠ 0)
     (hI : σ '' ((I : FractionalIdeal (𝓞 K)⁰ K) : Set K) =
       (c * ·) '' (Submodule.span ℤ {(1 : ℂ), (τ : ℂ)} : Set ℂ)) :
@@ -127,9 +141,10 @@ private theorem norm_intPairEquivIdealLattice [IsTotallyComplex K] (hK : finrank
     apply_idealEquivLattice_symm, PeriodPair.latticeEquiv_symm_apply, norm_mul, mul_pow]
   simp
 
-/-- If `σ(I) = c (ℤ + ℤ τ)`, then for `s > 1` the lattice sum
-`∑_{(m, n)} (k Im τ / |m τ + n|²) ^ s`, `k = 2 / √|d_K|`, is `w` times the partial zeta function
-`∑_{𝔟 ∈ [I]⁻¹} N(𝔟)^(-s)`, `w` the number of roots of unity. -/
+/-- If $`\sigma(I) = c (\mathbb{Z} + \mathbb{Z} \tau)`, then for $`s > 1` the lattice sum
+$`\sum_{(m, n)} (k \operatorname{Im} \tau / |m \tau + n|^2)^s`, $`k = 2 / \sqrt{|}d_K|`, is $`w`
+times the partial zeta function $`\sum_{\mathfrak{b} \in [I]^{-1}} N(\mathfrak{b})^{-s}`, $`w` the
+number of roots of unity. -/
 private theorem hasSum_mul_im_div_norm_sq_rpow [IsTotallyComplex K] (hK : finrank ℚ K = 2)
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} (hc : c ≠ 0)
     (hI : σ '' ((I : FractionalIdeal (𝓞 K)⁰ K) : Set K) =
@@ -185,11 +200,11 @@ private theorem hasSum_mul_im_div_norm_sq_rpow [IsTotallyComplex K] (hK : finran
 
 end Lattice
 
-/-! ### Comparing the expansions at `s = 1` -/
+/-! ### Comparing the expansions at $`s = 1` -/
 
-/-- If `Eᵢ(s) = π / (s - 1) + Lᵢ + o(1)` as `s → 1⁺`, then
-`∑ᵢ kˢ (s - 1) Eᵢ(s) = n k π + (s - 1) B(s)` for `s > 1`, `n` the number of terms, where the
-bracket `B(s)` tends to `∑ᵢ (π k log k + k Lᵢ)`. -/
+/-- If $`E_i(s) = \pi / (s - 1) + L_i + o(1)` as $`s \to 1^+`, then
+$`\sum_i k^s (s - 1) E_i(s) = n k \pi + (s - 1) B(s)` for $`s > 1`, $`n` the number of terms, where
+the bracket $`B(s)` tends to $`\sum_i (\pi k \log k + k L_i)`. -/
 private theorem sum_rpow_mul_sub_one_mul_eq {ι : Type*} [Fintype ι] {k : ℝ} (hk : 0 < k)
     {E : ι → ℝ → ℝ} {L : ι → ℝ}
     (hE : ∀ i, Tendsto (fun s ↦ E i s - π / (s - 1)) (𝓝[>] 1) (𝓝 (L i))) :
@@ -216,9 +231,9 @@ private theorem sum_rpow_mul_sub_one_mul_eq {ι : Type*} [Fintype ι] {k : ℝ} 
   field_simp
   ring
 
-/-- Let `W` be complex differentiable at `1`, and let `W(s) = ∑ᵢ kˢ (s - 1) Eᵢ(s)` for real
-`s > 1` near `1`, where `Eᵢ(s) = π / (s - 1) + Lᵢ + o(1)`. Then `W(1) = n k π`, `n` the number of
-terms, and `W'(1) = ∑ᵢ (π k log k + k Lᵢ)`. -/
+/-- Let {lean}`W` be complex differentiable at $`1`, and let $`W(s) = \sum_i k^s (s - 1) E_i(s)` for
+real $`s > 1` near $`1`, where $`E_i(s) = \pi / (s - 1) + L_i + o(1)`. Then $`W(1) = n k \pi`, $`n`
+the number of terms, and $`W'(1) = \sum_i (\pi k \log k + k L_i)`. -/
 private theorem value_and_deriv_eq_of_tendsto {ι : Type*} [Fintype ι] {k : ℝ} (hk : 0 < k)
     {E : ι → ℝ → ℝ} {L : ι → ℝ}
     (hE : ∀ i, Tendsto (fun s ↦ E i s - π / (s - 1)) (𝓝[>] 1) (𝓝 (L i)))
@@ -255,8 +270,9 @@ private theorem value_and_deriv_eq_of_tendsto {ι : Type*} [Fintype ι] {k : ℝ
 
 /-! ### The class mean -/
 
-/-- A Dirichlet character `χ` modulo `D` with `ζ_K = ζ · L(·, χ)` on `Re s > 1`, for `K` quadratic
-of discriminant `-D`, is the character of `K`, so it is not trivial. -/
+/-- A Dirichlet character {lean}`χ` modulo {lean}`D` with $`\zeta_K = \zeta \cdot L(\cdot, \chi)` on
+$`\operatorname{Re} s > 1`, for {lean}`K` quadratic of discriminant $`-D`, is the character of
+{lean}`K`, so it is not trivial. -/
 private theorem ne_one_of_dedekindZeta_eq (hK : finrank ℚ K = 2) {D : ℕ} [NeZero D]
     (hD : discr K = -(D : ℤ)) {χ : DirichletCharacter ℂ D}
     (hχ : ∀ s : ℂ, 1 < s.re → dedekindZeta K s = riemannZeta s * χ.LFunction s) : χ ≠ 1 := by
@@ -269,8 +285,9 @@ private theorem ne_one_of_dedekindZeta_eq (hK : finrank ℚ K = 2) {D : ℕ} [Ne
     rw [← hχ s hs, dedekindZeta_eq_riemannZeta_mul_LFunction hK hs]
   exact hχK ▸ Multiquadratic.ringHomComp_fundamentalDiscriminantChar_discr_ne_one hK
 
-/-- Summing `hasSum_mul_im_div_norm_sq_rpow` over a system of representatives: for `s > 1`,
-`∑_C kˢ E(τ_C, s) = w ζ_K(s)`, with `k = 2 / √|d_K|` and `w` the number of roots of unity. -/
+/-- Summing {name}`hasSum_mul_im_div_norm_sq_rpow` over a system of representatives: for $`s > 1`,
+$`\sum_C k^s E(\tau_C, s) = w \zeta_K(s)`, with $`k = 2 / \sqrt{|}d_K|` and $`w` the number of roots
+of unity. -/
 private theorem sum_rpow_mul_epsteinZeta_eq [IsTotallyComplex K] (hK : finrank ℚ K = 2)
     (σ : K →+* ℂ) {τ : ClassGroup (𝓞 K) → ℍ} {I : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hIC : ∀ C, ClassGroup.mk K (I C) = C) {c : ClassGroup (𝓞 K) → ℂ} (hc : ∀ C, c C ≠ 0)
@@ -291,9 +308,9 @@ private theorem sum_rpow_mul_epsteinZeta_eq [IsTotallyComplex K] (hK : finrank �
   simp only [hclass]
   exact Fintype.sum_equiv (Equiv.inv _) _ _ fun C ↦ by rw [hIC C]; rfl
 
-/-- The algebra at the end of the proof: if `w L = n k π` and
-`w (γ L + L') = ∑ᵢ (π k log k + k π (2γ + log π - Pᵢ))`, then the mean of the `Pᵢ` is
-`γ + log (k π) - L' / L`. -/
+/-- The algebra at the end of the proof: if $`w L = n k \pi` and
+$`w (\gamma L + L') = \sum_i (\pi k \log k + k \pi (2\gamma + \log \pi - P_i))`, then the mean of
+the $`P_i` is $`\gamma + \log(k(\pi)) - L' / L`. -/
 private theorem classMean_eq_of_value_deriv {ι : Type*} [Fintype ι] [Nonempty ι] {k r : ℝ}
     (hk : 0 < k) {w L L' : ℂ} (hw : w ≠ 0) {P : ι → ℝ}
     (h1 : w * L = ((Fintype.card ι * (k * π) : ℝ) : ℂ))
@@ -326,14 +343,16 @@ private theorem classMean_eq_of_value_deriv {ι : Type*} [Fintype ι] [Nonempty 
   field_simp
   ring
 
-/-- **The Chowla–Selberg formula in class-mean form.** Let `K` be an imaginary quadratic field of
-discriminant `-D`, `σ` a complex embedding of `K`, and `χ` the Dirichlet character modulo `D` with
-`ζ_K(s) = ζ(s) L(s, χ)` for `Re s > 1`. Let `τ_C` be points of the upper half-plane such that the
-image under `σ` of some fractional ideal of the class `C` is homothetic to `ℤ + ℤ τ_C`. Then the
-mean over the ideal classes of the logarithmic periods `log (4 π Im τ_C |η(τ_C)|⁴)` is
-`γ + log (2π / √D) - L'(1, χ) / L(1, χ)`, `γ` Euler's constant.
+/-- *The Chowla–Selberg formula in class-mean form.* Let {lean}`K` be an imaginary quadratic field
+of discriminant $`-D`, {name}`σ` a complex embedding of {lean}`K`, and {lean}`χ` the Dirichlet
+character modulo {lean}`D` with $`\zeta_K(s) = \zeta(s) L(s, \chi)` for $`\operatorname{Re} s > 1`.
+Let $`\tau_C` be points of the upper half-plane such that the image under {name}`σ` of some
+fractional ideal of the class $`C` is homothetic to $`\mathbb{Z} + \mathbb{Z} \tau_C`. Then the mean
+over the ideal classes of the logarithmic periods
+$`\log(4 \pi \operatorname{Im} \tau_C |\eta(\tau_C)|^4)` is
+$`\gamma + \log (2\pi / \sqrt{D}) - L'(1, \chi) / L(1, \chi)`, $`\gamma` Euler's constant.
 
-There is no restriction `D > 4`: the number of roots of unity of `K` cancels. -/
+There is no restriction $`D > 4`: the number of roots of unity of {lean}`K` cancels. -/
 theorem chowlaSelberg_classMean (hK : finrank ℚ K = 2) (σ : K →+* ℂ) (D : ℕ) [NeZero D]
     (hD : discr K = -(D : ℤ)) (χ : DirichletCharacter ℂ D)
     (hχ : ∀ s : ℂ, 1 < s.re → dedekindZeta K s = riemannZeta s * χ.LFunction s)
@@ -380,14 +399,16 @@ theorem chowlaSelberg_classMean (hK : finrank ℚ K = 2) (σ : K →+* ℂ) (D :
     ring
   exact classMean_eq_of_value_deriv hk hw h1 h2 hkπ
 
-/-- **The Chowla–Selberg formula in class-mean form, for the character of the field.** Let `K` be
-a quadratic field, `σ` a complex embedding of `K`, and `χ_K` the quadratic character `(d_K / ·)`
-of the discriminant `d_K` of `K`, at level `|d_K|`. Let `τ_C` be points of the upper half-plane
-such that the image under `σ` of some fractional ideal of the class `C` is homothetic to
-`ℤ + ℤ τ_C` (this forces `K` to be imaginary). Then the mean over the ideal classes of the
-logarithmic periods `log (4 π Im τ_C |η(τ_C)|⁴)` is
-`γ + log (2π / √|d_K|) - L'(1, χ_K) / L(1, χ_K)`. This is `chowlaSelberg_classMean` with the
-factorisation `ζ_K = ζ · L(·, χ_K)` supplied by `dedekindZeta_eq_riemannZeta_mul_LFunction`. -/
+/-- *The Chowla–Selberg formula in class-mean form, for the character of the field.* Let {lean}`K`
+be a quadratic field, {name}`σ` a complex embedding of {lean}`K`, and $`\chi_K` the quadratic
+character $`(d_K / \cdot)` of the discriminant $`d_K` of {lean}`K`, at level $`|d_K|`. Let $`\tau_C`
+be points of the upper half-plane such that the image under {name}`σ` of some fractional ideal of
+the class $`C` is homothetic to $`\mathbb{Z} + \mathbb{Z} \tau_C` (this forces {lean}`K` to be
+imaginary). Then the mean over the ideal classes of the logarithmic periods
+$`\log(4 \pi \operatorname{Im} \tau_C |\eta(\tau_C)|^4)` is
+$`\gamma + \log (2\pi / \sqrt{|}d_K|) - L'(1, \chi_K) / L(1, \chi_K)`. This is
+{name}`chowlaSelberg_classMean` with the factorisation $`\zeta_K = \zeta \cdot L(\cdot, \chi_K)`
+supplied by {name}`dedekindZeta_eq_riemannZeta_mul_LFunction`. -/
 theorem chowlaSelberg_classMean_fundamentalDiscriminantChar (hK : finrank ℚ K = 2)
     (σ : K →+* ℂ) (τ : ClassGroup (𝓞 K) → ℍ)
     (hτ : ∀ C, ∃ I : (FractionalIdeal (𝓞 K)⁰ K)ˣ, ClassGroup.mk K I = C ∧
@@ -408,8 +429,9 @@ theorem chowlaSelberg_classMean_fundamentalDiscriminantChar (hK : finrank ℚ K 
 
 /-! ### Lattices homothetic to ideals of the classes -/
 
-/-- If each `Λ_C` is homothetic to the image under `σ` of a fractional ideal of the class `C`, then
-`Λ_C = c_C (ℤ τ_C + ℤ)`, and the image of that ideal is homothetic to `ℤ + ℤ τ_C`. -/
+/-- If each $`\Lambda_C` is homothetic to the image under {name}`σ` of a fractional ideal of the
+class $`C`, then $`\Lambda_C = c_C (\mathbb{Z} \tau_C + \mathbb{Z})`, and the image of that ideal is
+homothetic to $`\mathbb{Z} + \mathbb{Z} \tau_C`. -/
 private theorem exists_lattice_eq_smul_periodPair_and_image_eq (σ : K →+* ℂ)
     {Λ : ClassGroup (𝓞 K) → PeriodPair}
     (hΛ : ∀ C, ∃ I : (FractionalIdeal (𝓞 K)⁰ K)ˣ, ClassGroup.mk K I = C ∧
@@ -430,11 +452,13 @@ private theorem exists_lattice_eq_smul_periodPair_and_image_eq (σ : K →+* ℂ
   rw [hI, hcτ C, PeriodPair.lattice_smul, hτ, Submodule.map_coe, Set.image_image]
   simp only [LinearMap.mulLeft_apply, mul_assoc]
 
-/-- **The class sum of lattice Epstein zeta functions.** Let `K`, `σ`, `D` and `χ` be as in
-`chowlaSelberg_classMean`, and for each ideal class `C` let `Λ_C` be a period pair whose lattice is
-homothetic to the image under `σ` of a fractional ideal of the class `C`, with area `A_C`. For
-real `s > 1`, `∑_C ∑_{0 ≠ l ∈ Λ_C} (|l|² √D / (2 A_C)) ^ (-s) = w ζ(s) L(s, χ)`, `w` the number of
-roots of unity of `K`; here the inner sum is `(2 / √D) ^ s E(Λ_C, s)`. -/
+/-- *The class sum of lattice Epstein zeta functions.* Let {lean}`K`, {name}`σ`, {lean}`D` and
+{lean}`χ` be as in {name}`chowlaSelberg_classMean`, and for each ideal class $`C` let $`\Lambda_C`
+be a period pair whose lattice is homothetic to the image under {name}`σ` of a fractional ideal of
+the class $`C`, with area $`A_C`. For real $`s > 1`,
+$`\sum_C \sum_{0 \ne l \in \Lambda_C} (|l|^2 \sqrt{D} / (2 A_C))^{-s} = w \zeta(s) L(s, \chi)`, $`w`
+the number of roots of unity of {lean}`K`; here the inner sum is
+$`(2 / \sqrt{D})^s E(\Lambda_C, s)`. -/
 theorem sum_rpow_mul_epsteinZeta_eq_mul_LFunction (σ : K →+* ℂ) (D : ℕ) [NeZero D]
     (hD : discr K = -(D : ℤ)) (χ : DirichletCharacter ℂ D)
     (hχ : ∀ s : ℂ, 1 < s.re → dedekindZeta K s = riemannZeta s * χ.LFunction s)
@@ -453,11 +477,13 @@ theorem sum_rpow_mul_epsteinZeta_eq_mul_LFunction (σ : K →+* ℂ) (D : ℕ) [
     UpperHalfPlane.epsteinZeta_periodPair, ← hD']
   rw [sum_rpow_mul_epsteinZeta_eq hK σ hIC hu hI hs, hχ s (by simpa using hs)]
 
-/-- **The Chowla–Selberg formula in class-mean form, through areas and discriminants.** Let `K`,
-`σ`, `D` and `χ` be as in `chowlaSelberg_classMean`, and for each ideal class `C` let `Λ_C` be a
-period pair whose lattice is homothetic to the image under `σ` of a fractional ideal of the class
-`C`. With `A_C` the area of `Λ_C` and `Δ(Λ_C) = g₂³ - 27 g₃²` its discriminant,
-`(1 / h_K) ∑_C (log (A_C / π) + log |Δ(Λ_C)| / 6) = γ + log (2π / √D) - L'(1, χ) / L(1, χ)`. -/
+/-- *The Chowla–Selberg formula in class-mean form, through areas and discriminants.* Let {lean}`K`,
+{name}`σ`, {lean}`D` and {lean}`χ` be as in {name}`chowlaSelberg_classMean`, and for each ideal
+class $`C` let $`\Lambda_C` be a period pair whose lattice is homothetic to the image under
+{name}`σ` of a fractional ideal of the class $`C`. With $`A_C` the area of $`\Lambda_C` and
+$`\Delta(\Lambda_C) = g_2^3 - 27 g_3^2` its discriminant,
+$`(1 / h_K) \sum_C (\log (A_C / \pi) + \log |\Delta(\Lambda_C)| / 6) = \gamma + \log (2\pi / \sqrt{D}) - L'(1, \chi) / L(1, \chi)`.
+-/
 theorem chowlaSelberg_classMean_covolume (σ : K →+* ℂ) (D : ℕ) [NeZero D]
     (hD : discr K = -(D : ℤ)) (χ : DirichletCharacter ℂ D)
     (hχ : ∀ s : ℂ, 1 < s.re → dedekindZeta K s = riemannZeta s * χ.LFunction s)
@@ -475,9 +501,9 @@ theorem chowlaSelberg_classMean_covolume (σ : K →+* ℂ) (D : ℕ) [NeZero D]
   exact chowlaSelberg_classMean (finrank_eq_two_and_isTotallyComplex_of_image_eq σ hu hI).1 σ D
     hD χ hχ τ hτ
 
-/-- **The Chowla–Selberg formula through areas and discriminants, for the character of the
-field.** This is `chowlaSelberg_classMean_covolume` for the quadratic character `χ_K` of the
-discriminant `d_K` of `K`, at level `|d_K|`, with no hypothesis on `ζ_K`. -/
+/-- *The Chowla–Selberg formula through areas and discriminants, for the character of the field.*
+This is {name}`chowlaSelberg_classMean_covolume` for the quadratic character $`\chi_K` of the
+discriminant $`d_K` of {lean}`K`, at level $`|d_K|`, with no hypothesis on $`\zeta_K`. -/
 theorem chowlaSelberg_classMean_covolume_fundamentalDiscriminantChar (hK : finrank ℚ K = 2)
     (σ : K →+* ℂ) (Λ : ClassGroup (𝓞 K) → PeriodPair)
     (hΛ : ∀ C, ∃ I : (FractionalIdeal (𝓞 K)⁰ K)ˣ, ClassGroup.mk K I = C ∧

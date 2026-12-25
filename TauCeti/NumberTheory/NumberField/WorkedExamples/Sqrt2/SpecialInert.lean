@@ -20,53 +20,61 @@ import TauCeti.NumberTheory.NumberField.Index.Exponent
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt2.Ramification
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Special inert primes of `ℚ(√2)` in the quartic CM field `ℚ(√(√2 - 3))`
+# Special inert primes of $`\mathbb{Q}(\sqrt{2})` in the quartic CM field
+$`\mathbb{Q}(\sqrt{\sqrt{2} - 3})`
 
-Let `K = ℚ(√2)`, presented by `θ : 𝓞 K` with `minpoly ℤ θ = X² - 2`, and let `F` be a quadratic
-extension of `K` containing an algebraic integer `α` with `α² = θ - 3`. Since `θ - 3` is negative
-at both real places of `K`, `F` is a CM field with maximal totally real subfield `K`. The element
-`α` generates `F` over `ℚ`, with minimal polynomial `X⁴ + 6X² + 7` of discriminant `2¹⁰ · 7`, so
-`F = ℚ(α)` is unramified outside `2` and `7`, and `7` ramifies in it.
+Let $`K = \mathbb{Q}(\sqrt{2})`, presented by $`\theta : \mathcal{O} K` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - 2`, and let $`F` be a quadratic extension of
+$`K` containing an algebraic integer $`\alpha` with $`\alpha^2 = \theta - 3`. Since $`\theta - 3` is
+negative at both real places of $`K`, $`F` is a CM field with maximal totally real subfield $`K`.
+The element $`\alpha` generates $`F` over $`\mathbb{Q}`, with minimal polynomial $`X^4 + 6X^2 + 7`
+of discriminant $`2^{10} \cdot 7`, so $`F = \mathbb{Q}(\alpha)` is unramified outside $`2` and $`7`,
+and $`7` ramifies in it.
 
-This file decides which primes of `K` of degree one are special inert in `F`
-(`Ideal.IsSpecialInert`). For a rational prime `p` and an integer `c` with `c² ≡ 2 mod p`, the
-ideal `v = (p, θ - c)` is a prime of `K` of absolute norm `p`, and modulo `v` the generator
-satisfies `α² ≡ c - 3`. The prime `v` is special inert in `F` exactly when `c - 3` is not a square
-modulo `p` (`TauCeti.NumberField.Sqrt2.isSpecialInert_span_sub_intCast_iff`). For `p ≠ 2, 7`,
-both directions come from the Kummer–Dedekind factorization
-`X⁴ + 6X² + 7 ≡ (X² - (c - 3)) (X² + (c + 3)) mod p`: an irreducible factor `X² - (c - 3)` gives a
-prime of `F` above `v` of residue degree two, and a root `d` of `X² - (c - 3)` gives a prime
-`(p, α - d)` above `v` of residue degree one, so that `v` does not stay prime. At `p = 2` and
-`p = 7` the residue `c - 3` is a square, and `v` is excluded by its norm or by the ramification
-of `7`.
+This file decides which primes of $`K` of degree one are special inert in $`F`
+({name}`Ideal.IsSpecialInert`). For a rational prime $`p` and an integer $`c` with
+$`c^2 \equiv 2 \pmod{p}`, the ideal $`v = (p, \theta - c)` is a prime of $`K` of absolute norm $`p`,
+and modulo $`v` the generator satisfies $`\alpha^2 \equiv c - 3`. The prime $`v` is special inert in
+$`F` exactly when $`c - 3` is not a square modulo $`p`
+({forward}`TauCeti.NumberField.Sqrt2.isSpecialInert_span_sub_intCast_iff`). For $`p \ne 2, 7`, both
+directions come from the Kummer–Dedekind factorization
+$`X^4 + 6X^2 + 7 \equiv (X^2 - (c - 3))(X^2 + (c + 3)) \pmod{p}`: an irreducible factor
+$`X^2 - (c - 3)` gives a prime of $`F` above $`v` of residue degree two, and a root $`d` of
+$`X^2 - (c - 3)` gives a prime $`(p, \alpha - d)` above $`v` of residue degree one, so that $`v`
+does not stay prime. At $`p = 2` and $`p = 7` the residue $`c - 3` is a square, and $`v` is excluded
+by its norm or by the ramification of $`7`.
 
-In particular `(17, θ - 6)` and `(103, θ - 38)` are special inert in `F`, because `3` is not a
-square modulo `17` and `35` is not a square modulo `103`, while the other prime `(17, θ + 6)` above
-`17` is not, because `-9 ≡ 5² mod 17`.
+In particular $`(17, \theta - 6)` and $`(103, \theta - 38)` are special inert in $`F`, because $`3`
+is not a square modulo $`17` and $`35` is not a square modulo $`103`, while the other prime
+$`(17, \theta + 6)` above $`17` is not, because $`-9 \equiv 5^2 \pmod{17}`.
 
 ## Main results
 
-* `TauCeti.NumberField.Sqrt2.minpoly_eq_of_sq_eq_sub_three` gives the minimal polynomial
-  `X⁴ + 6X² + 7` from the two square equations in any characteristic-zero algebra.
-* `TauCeti.NumberField.Sqrt2.adjoin_eq_top_of_sq_eq_sub_three` shows that `α` generates `F`
-  over `ℚ` when `θ` generates `K` and `[F : K] = 2`.
-* `TauCeti.NumberField.Sqrt2.isUnramifiedIn_of_sq_eq_sub_three`: every prime `p ≠ 2, 7` is
-  unramified in `F`, and `TauCeti.NumberField.Sqrt2.not_isUnramifiedIn_seven_of_sq_eq_sub_three`:
-  `7` is not.
-* `TauCeti.NumberField.Sqrt2.isSpecialInert_span_sub_intCast_iff`: the special inertness
+* {forward}`TauCeti.NumberField.Sqrt2.minpoly_eq_of_sq_eq_sub_three` gives the minimal polynomial
+  $`X^4 + 6X^2 + 7` from the two square equations in any characteristic-zero algebra.
+* {forward}`TauCeti.NumberField.Sqrt2.adjoin_eq_top_of_sq_eq_sub_three` shows that $`\alpha`
+  generates $`F` over $`\mathbb{Q}` when $`\theta` generates $`K` and $`[F : K] = 2`.
+* {forward}`TauCeti.NumberField.Sqrt2.isUnramifiedIn_of_sq_eq_sub_three`: every prime $`p \ne 2, 7`
+  is unramified in $`F`, and
+  {forward}`TauCeti.NumberField.Sqrt2.not_isUnramifiedIn_seven_of_sq_eq_sub_three`: $`7` is not.
+* {forward}`TauCeti.NumberField.Sqrt2.isSpecialInert_span_sub_intCast_iff`: the special inertness
   criterion.
-* `TauCeti.NumberField.Sqrt2.isSpecialInert_span_seventeen_sub_six`,
-  `TauCeti.NumberField.Sqrt2.isSpecialInert_span_one_hundred_three_sub_thirty_eight`,
-  `TauCeti.NumberField.Sqrt2.not_isSpecialInert_span_seventeen_add_six`: the primes `(17, θ - 6)`
-  and `(103, θ - 38)` are special inert in `F`, and `(17, θ + 6)` is not.
+* {forward}`TauCeti.NumberField.Sqrt2.isSpecialInert_span_seventeen_sub_six`,
+  {forward}`TauCeti.NumberField.Sqrt2.isSpecialInert_span_one_hundred_three_sub_thirty_eight`,
+  {forward}`TauCeti.NumberField.Sqrt2.not_isSpecialInert_span_seventeen_add_six`: the primes
+  $`(17, \theta - 6)` and $`(103, \theta - 38)` are special inert in $`F`, and $`(17, \theta + 6)`
+  is not.
 
 ## References
 
 * Y. Liu, Y. Tian, L. Xiao, W. Zhang, X. Zhu, *On the Beilinson–Bloch–Kato conjecture for
   Rankin–Selberg motives*, Invent. Math. 228 (2022), Definition 3.3.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §8, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §8, Proposition (8.3).
 -/
 
 public section
@@ -76,13 +84,14 @@ open scoped NumberField
 
 namespace TauCeti.NumberField.Sqrt2
 
-/-! ### Primes of degree one of `ℚ(√2)` -/
+/-! ### Primes of degree one of $`\mathbb{Q}(\sqrt{2})` -/
 
 section
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- No prime divides the conductor exponent of `θ`, since `𝓞 K = ℤ[θ]`. -/
+/-- No prime divides the conductor exponent of {lean}`θ`, since
+$`\mathcal{O} K = \mathbb{Z}[\theta]`. -/
 private theorem not_dvd_exponent (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (p : ℕ) [hp : Fact p.Prime] : ¬p ∣ θ.exponent := by
   rw [NumberField.RingOfIntegers.exponent_eq_one_iff.mpr (adjoin_eq_top hmin hgen), Nat.dvd_one]
@@ -94,7 +103,8 @@ private theorem isRoot_map_minpoly (hmin : minpoly ℤ θ = X ^ 2 - 2) {p : ℕ}
     ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))).IsRoot c := by
   simp [hmin, hc]
 
-/-- For `c² ≡ 2 mod p`, the ideal `(p, θ - c)` is a prime of `ℚ(√2)` above `p`. -/
+/-- For $`c^2 \equiv 2 \pmod{p}`, the ideal $`(p, \theta - c)` is a prime of $`\mathbb{Q}(\sqrt{2})`
+above {lean}`p`. -/
 private theorem span_sub_intCast_mem_primesOver (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {p : ℕ} [Fact p.Prime] {c : ℤ}
     (hc : (c : ZMod p) ^ 2 = 2) :
@@ -104,9 +114,9 @@ private theorem span_sub_intCast_mem_primesOver (hmin : minpoly ℤ θ = X ^ 2 -
 
 end
 
-/-! ### The quartic field `ℚ(√(√2 - 3))` -/
+/-! ### The quartic field $`\mathbb{Q}(\sqrt{\sqrt{2} - 3})` -/
 
-/-- The quartic `X⁴ + 6X² + 7` is irreducible over `ℤ`. -/
+/-- The quartic $`X^4 + 6X^2 + 7` is irreducible over $`\mathbb{Z}`. -/
 private theorem irreducible_quartic : Irreducible (X ^ 4 + 6 * X ^ 2 + 7 : ℤ[X]) := by
   -- Modulo 5, the quartic has neither a root nor a monic quadratic factor.
   let : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
@@ -123,8 +133,8 @@ private theorem irreducible_quartic : Irreducible (X ^ 4 + 6 * X ^ 2 + 7 : ℤ[X
   · simp only [X_sq_add_C_mul_X_add_C_dvd_X_pow_four_add_iff]
     decide
 
-/-- A square root of `θ - 3`, with `θ² = 2`, has minimal polynomial `X⁴ + 6X² + 7` over `ℤ`
-in any characteristic-zero algebra. -/
+/-- A square root of $`\theta - 3`, with $`\theta^2 = 2`, has minimal polynomial $`X^4 + 6X^2 + 7`
+over $`\mathbb{Z}` in any characteristic-zero algebra. -/
 theorem minpoly_eq_of_sq_eq_sub_three {A B : Type*} [CommSemiring A] [Ring B] [Algebra A B]
     [CharZero B] {θ : A} {α : B} (hθ : θ ^ 2 = 2) (hα : α ^ 2 = algebraMap A B θ - 3) :
     minpoly ℤ α = X ^ 4 + 6 * X ^ 2 + 7 := by
@@ -138,8 +148,8 @@ theorem minpoly_eq_of_sq_eq_sub_three {A B : Type*} [CommSemiring A] [Ring B] [A
       norm_num
     _ = 0 := by rw [h2, sub_self]
 
-/-- If `F` is a quadratic extension of `ℚ(√2)` containing `α` with `α² = θ - 3`, then `α`
-generates `F` over `ℚ`. -/
+/-- If {lean}`F` is a quadratic extension of $`\mathbb{Q}(\sqrt{2})` containing {lean}`α` with
+$`\alpha^2 = \theta - 3`, then {lean}`α` generates {lean}`F` over $`\mathbb{Q}`. -/
 theorem adjoin_eq_top_of_sq_eq_sub_three {K F : Type*} [Field K] [Field F]
     [CharZero K] [CharZero F] [Algebra K F] {θ : 𝓞 K} {α : 𝓞 F}
     (hmin : minpoly ℤ θ = X ^ 2 - 2) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
@@ -159,26 +169,26 @@ theorem adjoin_eq_top_of_sq_eq_sub_three {K F : Type*} [Field K] [Field F]
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 variable {F : Type*} [Field F] [NumberField F] [Algebra K F] {α : 𝓞 F}
 
-/-- The generator `α` of the quartic field, as an integral primitive element of `F`. -/
+/-- The generator {lean}`α` of the quartic field, as an integral primitive element of {lean}`F`. -/
 private noncomputable def primitiveElement (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : IntegralPrimitiveElement F :=
   ⟨α, adjoin_eq_top_of_sq_eq_sub_three hmin hgen hα hKF⟩
 
-/-- The underlying element of `primitiveElement` is `α`. -/
+/-- The underlying element of {name}`primitiveElement` is {lean}`α`. -/
 private theorem primitiveElement_val (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : (primitiveElement hmin hgen hα hKF).val = α :=
   rfl
 
-/-- The discriminant of `X⁴ + 6X² + 7` is `2¹⁰ · 7`. -/
+/-- The discriminant of $`X^4 + 6X^2 + 7` is $`2^{10} \cdot 7`. -/
 private theorem discr_quartic : (X ^ 4 + 6 * X ^ 2 + 7 : ℤ[X]).discr = 2 ^ 10 * 7 := by
   have h : (X ^ 4 + 6 * X ^ 2 + 7 : ℤ[X]) = X ^ 4 + C 6 * X ^ 2 + C 0 * X + C 7 := by
     simp only [map_ofNat, map_zero, zero_mul, add_zero]
   rw [h, TauCeti.discr_depressedQuartic]
   norm_num
 
-/-- A prime dividing `2¹⁰ · 7` is `2` or `7`. -/
+/-- A prime dividing $`2^{10} \cdot 7` is $`2` or $`7`. -/
 private theorem not_dvd_discr_quartic {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp7 : p ≠ 7) :
     ¬(p : ℤ) ∣ 2 ^ 10 * 7 := by
   intro h
@@ -187,8 +197,8 @@ private theorem not_dvd_discr_quartic {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (
   · exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp (hp.dvd_of_dvd_pow h2))
   · exact hp7 ((Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp h7)
 
-/-- **Ramification in the quartic field.** Every prime `p ≠ 2, 7` is unramified in `F`, since it
-does not divide the discriminant `2¹⁰ · 7` of the minimal polynomial of `α`. -/
+/-- *Ramification in the quartic field.* Every prime $`p \ne 2, 7` is unramified in {lean}`F`, since
+it does not divide the discriminant $`2^{10} \cdot 7` of the minimal polynomial of {lean}`α`. -/
 theorem isUnramifiedIn_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp7 : p ≠ 7) :
@@ -203,9 +213,9 @@ theorem isUnramifiedIn_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^ 2 - 2)
   rw [this]
   exact h.mul_left _
 
-/-- **The prime `7` ramifies in the quartic field.** The discriminant `2¹⁰ · 7` of `X⁴ + 6X² + 7`
-is the square of the index of `ℤ[α]` times the discriminant of `F`, so `7` does not divide the
-index and divides the discriminant of `F`. -/
+/-- *The prime $`7` ramifies in the quartic field.* The discriminant $`2^{10} \cdot 7` of
+$`X^4 + 6X^2 + 7` is the square of the index of $`\mathbb{Z}[\alpha]` times the discriminant of
+{lean}`F`, so $`7` does not divide the index and divides the discriminant of {lean}`F`. -/
 theorem not_isUnramifiedIn_seven_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : ¬Algebra.IsUnramifiedIn (𝓞 F) (span {((7 : ℕ) : ℤ)}) := by
@@ -222,7 +232,7 @@ theorem not_isUnramifiedIn_seven_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^
     omega
   · exact_mod_cast hd
 
-/-- Primes `p ≠ 2, 7` do not divide the conductor exponent of the quartic generator. -/
+/-- Primes $`p \ne 2, 7` do not divide the conductor exponent of the quartic generator. -/
 private theorem not_dvd_exponent_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp7 : p ≠ 7) :
@@ -236,8 +246,8 @@ private theorem not_dvd_exponent_of_sq_eq_sub_three (hmin : minpoly ℤ θ = X ^
 /-! ### Special inert primes -/
 
 omit [NumberField F] in
-/-- A proper ideal of `𝓞 F` containing `p` and the image of `θ - c` lies over the prime
-`(p, θ - c)` of `ℚ(√2)`, which is maximal. -/
+/-- A proper ideal of {lean}`𝓞 F` containing {lean}`p` and the image of $`\theta - c` lies over the
+prime $`(p, \theta - c)` of $`\mathbb{Q}(\sqrt{2})`, which is maximal. -/
 private theorem liesOver_span_sub_intCast (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {p : ℕ} [Fact p.Prime] {c : ℤ}
     (hc : (c : ZMod p) ^ 2 = 2) (P : Ideal (𝓞 F)) (hPtop : P ≠ ⊤) (hp : (p : 𝓞 F) ∈ P)
@@ -250,8 +260,9 @@ private theorem liesOver_span_sub_intCast (hmin : minpoly ℤ θ = X ^ 2 - 2)
   rw [span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
   exact ⟨by simpa [mem_comap] using hp, hθ⟩
 
-/-- If `c - 3` is a square `d²` modulo `p`, the prime `(p, θ - c)` is not special inert: the prime
-`(p, α - d)` of `F` above it has residue degree one, while `v 𝓞 F` would have residue degree two. -/
+/-- If $`c - 3` is a square $`d^2` modulo {lean}`p`, the prime $`(p, \theta - c)` is not special
+inert: the prime $`(p, \alpha - d)` of {lean}`F` above it has residue degree one, while
+$`v \mathcal{O} F` would have residue degree two. -/
 private theorem not_isSpecialInert_of_isSquare (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) {p : ℕ} [Fact p.Prime] (hexp : ¬p ∣ α.exponent) {c : ℤ}
@@ -292,9 +303,9 @@ private theorem not_isSpecialInert_of_isSquare (hmin : minpoly ℤ θ = X ^ 2 - 
     NumberField.Ideal.inertiaDeg_span_sub_intCast hexp hroot, hKF] at this
   omega
 
-/-- If `c - 3` is not a square modulo `p ≠ 2, 7`, the prime `(p, θ - c)` is special inert: the
-irreducible factor `X² - (c - 3)` of `X⁴ + 6X² + 7` modulo `p` gives a prime of `F` above it of
-residue degree two. -/
+/-- If $`c - 3` is not a square modulo $`p \ne 2, 7`, the prime $`(p, \theta - c)` is special inert:
+the irreducible factor $`X^2 - (c - 3)` of $`X^4 + 6X^2 + 7` modulo {lean}`p` gives a prime of
+{lean}`F` above it of residue degree two. -/
 private theorem isSpecialInert_of_not_isSquare (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (hp7 : p ≠ 7) {c : ℤ}
@@ -344,22 +355,23 @@ private theorem isSpecialInert_of_not_isSquare (hmin : minpoly ℤ θ = X ^ 2 - 
         (not_dvd_exponent hmin hgen p) (isRoot_map_minpoly hmin hc), one_mul] at htower
     rw [hKF, ← htower]
 
-/-- Every element of `ZMod 2` is a square. -/
+/-- Every element of {lean}`ZMod 2` is a square. -/
 private theorem isSquare_sub_three_two (x : ZMod 2) : IsSquare (x - 3) := by
   revert x
   unfold IsSquare
   decide
 
-/-- Modulo `7` the square roots of `2` are `±3`, and `3 - 3 = 0²`, `-3 - 3 = 1²`. -/
+/-- Modulo $`7` the square roots of $`2` are $`\pm3`, and $`3 - 3 = 0^2`, $`-3 - 3 = 1^2`. -/
 private theorem isSquare_sub_three_seven (x : ZMod 7) (hx : x ^ 2 = 2) : IsSquare (x - 3) := by
   revert x
   unfold IsSquare
   decide
 
-/-- **Special inert primes of `ℚ(√2)` in the quartic field.** Let `F` be a quadratic extension of
-`ℚ(√2)` containing `α` with `α² = θ - 3`, let `p` be a prime and `c` an integer with
-`c² ≡ 2 mod p`. Then the prime `(p, θ - c)` of `ℚ(√2)` is special inert in `F` if and only if
-`c - 3` is not a square modulo `p`. -/
+/-- *Special inert primes of $`\mathbb{Q}(\sqrt{2})` in the quartic field.* Let {lean}`F` be a
+quadratic extension of $`\mathbb{Q}(\sqrt{2})` containing {lean}`α` with $`\alpha^2 = \theta - 3`,
+let {lean}`p` be a prime and {lean}`c` an integer with $`c^2 \equiv 2 \pmod{p}`. Then the prime
+$`(p, \theta - c)` of $`\mathbb{Q}(\sqrt{2})` is special inert in {lean}`F` if and only if $`c - 3`
+is not a square modulo {lean}`p`. -/
 theorem isSpecialInert_span_sub_intCast_iff (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) {p : ℕ} [hp : Fact p.Prime] {c : ℤ} (hc : (c : ZMod p) ^ 2 = 2) :
@@ -379,8 +391,8 @@ theorem isSpecialInert_span_sub_intCast_iff (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (not_dvd_exponent_of_sq_eq_sub_three hmin hgen hα hKF hp.out hp2 hp7) hc hsq h,
     isSpecialInert_of_not_isSquare hmin hgen hα hKF hp2 hp7 hc⟩
 
-/-- The prime `(17, θ - 6)` of `ℚ(√2)` is special inert in the quartic field: `α² ≡ 3` modulo it,
-and `3` is not a square modulo `17`. -/
+/-- The prime $`(17, \theta - 6)` of $`\mathbb{Q}(\sqrt{2})` is special inert in the quartic field:
+$`\alpha^2 \equiv 3` modulo it, and $`3` is not a square modulo $`17`. -/
 theorem isSpecialInert_span_seventeen_sub_six (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : (span {(17 : 𝓞 K), θ - 6}).IsSpecialInert F := by
@@ -390,8 +402,8 @@ theorem isSpecialInert_span_seventeen_sub_six (hmin : minpoly ℤ θ = X ^ 2 - 2
   have h := (isSpecialInert_span_sub_intCast_iff hmin hgen hα hKF hc).mpr hsq
   simpa using h
 
-/-- The prime `(103, θ - 38)` of `ℚ(√2)` is special inert in the quartic field: `α² ≡ 35` modulo
-it, and `35` is not a square modulo `103`. -/
+/-- The prime $`(103, \theta - 38)` of $`\mathbb{Q}(\sqrt{2})` is special inert in the quartic
+field: $`\alpha^2 \equiv 35` modulo it, and $`35` is not a square modulo $`103`. -/
 theorem isSpecialInert_span_one_hundred_three_sub_thirty_eight (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : (span {(103 : 𝓞 K), θ - 38}).IsSpecialInert F := by
@@ -401,8 +413,8 @@ theorem isSpecialInert_span_one_hundred_three_sub_thirty_eight (hmin : minpoly �
   have h := (isSpecialInert_span_sub_intCast_iff hmin hgen hα hKF hc).mpr hsq
   simpa using h
 
-/-- The conjugate prime `(17, θ + 6)` of `ℚ(√2)` is not special inert in the quartic field: modulo
-it `α² ≡ -9 ≡ 5²`, so it splits. -/
+/-- The conjugate prime $`(17, \theta + 6)` of $`\mathbb{Q}(\sqrt{2})` is not special inert in the
+quartic field: modulo it $`\alpha^2 \equiv -9 \equiv 5^2`, so it splits. -/
 theorem not_isSpecialInert_span_seventeen_add_six (hmin : minpoly ℤ θ = X ^ 2 - 2)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hα : α ^ 2 = algebraMap (𝓞 K) (𝓞 F) θ - 3)
     (hKF : finrank K F = 2) : ¬(span {(17 : 𝓞 K), θ + 6}).IsSpecialInert F := by

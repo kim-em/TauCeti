@@ -12,6 +12,8 @@ import Mathlib.Data.Fintype.Pigeonhole
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Products of split primes as norms in quadratic fields
 
@@ -20,8 +22,10 @@ contains two distinct primes whose product is the norm of an algebraic integer. 
 can thus be chosen from a prescribed progression or interval without asking that either prime
 split into principal ideals individually.
 
-The prime-pair target and its ideal-class argument are from `New.Parameters.exists_prime_pair_norm`
-in `New/Reduction/Data/Existence.lean` of lsernau/grh-lean, commit `72fead1`.
+The prime-pair target and its ideal-class argument are from the source's prime-pair norm existence
+lemma in
+[New/Reduction/Data/Existence.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/Data/Existence.lean)
+of lsernau/grh-lean, commit 72fead1.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace NumberField
 
 /-- In a quadratic number field, among more positive ideal norms than the class number,
 two distinct norms have a product equal to the absolute norm of an algebraic integer.
-The norms need not be prime: the ideal complementary to `I` in `(N(I))` has norm `N(I)`
+The norms need not be prime: the ideal complementary to $`I` in $`(N(I))` has norm $`N(I)`
 and inverse ideal class. -/
 theorem exists_natAbs_norm_eq_mul_of_classNumber_lt_card {K : Type*} [Field K] [NumberField K]
     (hK : finrank ℚ K = 2) {S : Finset ℕ} (hcard : classNumber K < S.card)
@@ -69,7 +73,7 @@ theorem exists_natAbs_norm_eq_mul_of_classNumber_lt_card {K : Type*} [Field K] [
   rw [← absNorm_span_singleton, ← hx', Submonoid.coe_mul, map_mul, hP p]
   exact congrArg ((p : ℕ) * ·) hNJ
 
-/-- **Norm of a pair of split primes.** A set of completely split rational primes in an
+/-- *Norm of a pair of split primes.* A set of completely split rational primes in an
 imaginary quadratic field, of size greater than its class number, contains two distinct primes
 whose product is the integral norm of an algebraic integer. Complete splitting is expressed by
 the number of primes above each rational prime. -/

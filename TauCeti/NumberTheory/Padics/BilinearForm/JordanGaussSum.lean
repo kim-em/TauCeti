@@ -14,58 +14,64 @@ import TauCeti.LinearAlgebra.Submodule.Compl
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.LinearAlgebra.Matrix.GaussSum
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of the lower constituents of a dyadic Jordan splitting
 
-Let `B` be a symmetric form on a finite free `ℤ_[2]`-module with a Jordan splitting `N` with
-respect to `2`, so that `B` restricted to `N i` is `2 ^ i • C i` for a unimodular form `C i` of
-rank `n i`. Write `ε i = χ₈(det C i)` for the sign and `t i = C i (w i) (w i)` for the oddity of
-`C i`, where `w i` is a characteristic vector, and `e(t) = exp (2πi t)`. For `k ≥ j + 2`, this file
-evaluates the Gauss sum modulo `2 ^ k` of the sum `L₍ⱼ₎` of the constituents of index at most `j`:
+Let $`B` be a symmetric form on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting $`N` with
+respect to $`2`, so that $`B` restricted to $`N(i)` is $`2^i \cdot C i` for a unimodular form
+$`C(i)` of rank $`n(i)`. Write $`\varepsilon i = \chi_8(\det C i)` for the sign and
+$`t(i) = C(i)(w(i), w(i))` for the oddity of $`C(i)`, where $`w(i)` is a characteristic vector, and
+$`e(t) = \exp(2\pi i t)`. For $`k \ge j + 2`, this file evaluates the Gauss sum modulo $`2^k` of the
+sum $`L_{(j)}` of the constituents of index at most $`j`:
 
-```text
+```
 ∑_{x ∈ (ℤ/2^k)^{rank L₍ⱼ₎}} e(xᵀ G x / 2^k)
   = ∏_{i ≤ j} √2^{n i (k + i + 1)} · ε i^{k - i + 1} · e(t i / 8)
 ```
 
-for a Gram matrix `G` of `L₍ⱼ₎`
-(`LinearMap.BilinForm.IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod`).
-The Gauss sum of `L₍ⱼ₎` is the product of those of the constituents, the Gauss sum of `2 ^ i • C i`
-modulo `2 ^ k` is `2 ^ (i n i)` times that of `C i` modulo `2 ^ (k - i)`, and the latter is given
-in terms of the rank, sign and oddity of `C i`
-(`LinearMap.BilinForm.IsSymm.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_χ₈`).
+for a Gram matrix $`G` of $`L_{(j)}`
+({forward}`LinearMap.BilinForm.IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod`).
+The Gauss sum of $`L_{(j)}` is the product of those of the constituents, the Gauss sum of
+$`2^i \cdot C i` modulo $`2^k` is $`2^{i n i}` times that of $`C(i)` modulo $`2^{k - i}`, and the
+latter is given in terms of the rank, sign and oddity of $`C(i)`
+({name}`LinearMap.BilinForm.IsSymm.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_χ₈`).
 
-The partial sums `L₍ⱼ₎` are not isometry invariants, but when the constituent `N (j + 1)` is of
-type II their Gauss sums modulo `2 ^ (j + 2)` are
-(`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`).
-Since the ranks `n i` are invariants as well, the evaluation turns this into a condition on the
-Conway–Sloane `2`-adic symbol: the quantity
+The partial sums $`L_{(j)}` are not isometry invariants, but when the constituent $`N(j + 1)` is of
+type II their Gauss sums modulo $`2^{j + 2}` are
+({name}`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`).
+Since the ranks $`n(i)` are invariants as well, the evaluation turns this into a condition on the
+Conway–Sloane $`2`-adic symbol: the quantity
 
-```text
+```
 ∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8)
 ```
 
 is an isometry invariant
-(`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`).
-Sign walking `⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]`
-(`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`) changes the sign and the oddity of the
-constituent of index `0` together, from `(1, 1)` to `(-1, 5)`, and leaves `ε 0 · e(t 0 / 8)`
-unchanged.
+({forward}`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`).
+Sign walking
+$`\langle 1\rangle \perp 2\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} \cong \langle 5\rangle \perp 2\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}`
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.MixedSignWalking.Basic")}`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`)
+changes the sign and the oddity of the constituent of index $`0` together, from $`(1, 1)` to
+$`(-1, 5)`, and leaves $`\varepsilon 0 \cdot e(t 0 / 8)` unchanged.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod`:
-  the Gauss sum of the constituents of index at most `j` modulo `2 ^ k`, for `k ≥ j + 2`, in terms
-  of the ranks, signs and oddities of the constituents.
-* `LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`: if
-  `N (j + 1)` is of type II, then `∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8)` is an
-  isometry invariant.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod`:
+  the Gauss sum of the constituents of index at most $`j` modulo $`2^k`, for $`k \ge j + 2`, in
+  terms of the ranks, signs and oddities of the constituents.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`:
+  if $`N(j + 1)` is of type II, then
+  $`\prod_{i \le j} \varepsilon i^{j + 1 - i} \cdot e((\sum_{i \le j} t i) / 8)` is an isometry
+  invariant.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -79,8 +85,8 @@ namespace LinearMap.BilinForm
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] M}
   {N : ℕ → Submodule ℤ_[2] M} {α : ℕ → Type*} [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
 
-/-- The Gauss sum modulo `2 ^ k` of a single constituent `N i`, with `i + 2 ≤ k`, in terms of the
-rank, sign and oddity of its unimodular rescaling `C`. -/
+/-- The Gauss sum modulo $`2^k` of a single constituent {lean}`N i`, with $`i + 2 \le k`, in terms
+of the rank, sign and oddity of its unimodular rescaling {lean}`C`. -/
 private theorem IsJordanSplitting.sum_stdAddChar_dotProduct_two_pow_smul_toMatrix_map_mulVec_eq
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {i k : ℕ} (hik : i + 2 ≤ k)
     {C : BilinForm ℤ_[2] (N i)} (hC : (2 : ℤ_[2]) ^ i • C = B.restrict (N i))
@@ -109,20 +115,21 @@ private theorem IsJordanSplitting.sum_stdAddChar_dotProduct_two_pow_smul_toMatri
   congr 3
   ring
 
-/-- **The Gauss sum of the lower constituents of a dyadic Jordan splitting.** Let `B` be a
-symmetric form over `ℤ_[2]` with a Jordan splitting `N` with respect to `2`. For `i ≤ j`, let `C i`
-be the unimodular rescaling of the constituent `N i`, so that `2 ^ i • C i` is the restriction of
-`B` to `N i`, let `d i` be a basis of `N i` and `w i` a characteristic vector of `C i`. Then for
-`k ≥ j + 2`, with `e(t) = exp (2πi t)`, the Gauss sum modulo `2 ^ k` of a Gram matrix `G` of the
-sum `L₍ⱼ₎` of the constituents of index at most `j` is
+/-- *The Gauss sum of the lower constituents of a dyadic Jordan splitting.* Let {lean}`B` be a
+symmetric form over {lean}`ℤ_[2]` with a Jordan splitting {lean}`N` with respect to $`2`. For
+$`i \le j`, let $`C(i)` be the unimodular rescaling of the constituent $`N(i)`, so that
+$`2^i \cdot C i` is the restriction of {lean}`B` to $`N(i)`, let $`d(i)` be a basis of $`N(i)` and
+$`w(i)` a characteristic vector of $`C(i)`. Then for $`k \ge j + 2`, with $`e(t) = \exp(2\pi i t)`,
+the Gauss sum modulo $`2^k` of a Gram matrix $`G` of the sum $`L_{(j)}` of the constituents of index
+at most {lean}`j` is
 
-```text
+```
 ∑_x e(xᵀ G x / 2^k)
   = ∏_{i ≤ j} √2^{n i (k + i + 1)} · χ₈(det C i)^{k - i + 1} · e(C i (w i) (w i) / 8),
 ```
 
-where `n i` is the rank of `N i`. In the language of Conway–Sloane `2`-adic symbols, the factors
-are given by the ranks, signs and oddities of the constituents. -/
+where $`n(i)` is the rank of $`N(i)`. In the language of Conway–Sloane $`2`-adic symbols, the
+factors are given by the ranks, signs and oddities of the constituents. -/
 theorem IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {j k : ℕ} (hk : j + 2 ≤ k)
     (C : ∀ i, BilinForm ℤ_[2] (N i)) (hC : ∀ i ≤ j, (2 : ℤ_[2]) ^ i • C i = B.restrict (N i))
@@ -157,23 +164,25 @@ theorem IsJordanSplitting.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_prod
       (by have := Set.mem_Iic.mp i.property; omega)
       (hC i i.property) (d i) (hw i i.property)
 
-/-- **The signs and oddities of the lower constituents of a dyadic Jordan splitting.** Let `B` and
-`B'` be isometric symmetric forms on finite free `ℤ_[2]`-modules, with Jordan splittings `N` and
-`N'` with respect to `2`. For `i ≤ j`, let `C i` and `C' i` be the unimodular rescalings of the
-constituents `N i` and `N' i`, with bases `d i`, `d' i` and characteristic vectors `w i`, `w' i`.
-Suppose that `N (j + 1)` is of type II, that is, even at its own scale (possibly zero). Then, with
-the signs `ε i = χ₈(det C i)`, `ε' i = χ₈(det C' i)`, the oddities `t i = C i (w i) (w i)`,
-`t' i = C' i (w' i) (w' i)` and `e(t) = exp (2πi t)`,
+/-- *The signs and oddities of the lower constituents of a dyadic Jordan splitting.* Let {lean}`B`
+and {lean}`B'` be isometric symmetric forms on finite free {lean}`ℤ_[2]`-modules, with Jordan
+splittings {lean}`N` and {lean}`N'` with respect to $`2`. For $`i \le j`, let $`C(i)` and $`C'(i)`
+be the unimodular rescalings of the constituents $`N(i)` and $`N'(i)`, with bases $`d(i)`, $`d'(i)`
+and characteristic vectors $`w(i)`, $`w'(i)`. Suppose that {lean}`N (j + 1)` is of type II, that is,
+even at its own scale (possibly zero). Then, with the signs $`\varepsilon i = \chi_8(\det C i)`,
+$`\varepsilon' i = \chi_8(\det C' i)`, the oddities $`t(i) = C(i)(w(i), w(i))`,
+$`t'(i) = C'(i)(w'(i), w'(i))` and $`e(t) = \exp(2\pi i t)`,
 
-```text
+```
 ∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8)
   = ∏_{i ≤ j} ε' i^{j + 1 - i} · e((∑_{i ≤ j} t' i) / 8).
 ```
 
-This is the Gauss-sum invariant of the sum of the constituents of index at most `j` modulo
-`2 ^ (j + 2)`, divided by its absolute value, which only depends on the ranks. The parity hypothesis
-cannot be dropped: `⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨3⟩ ⊥ ⟨6⟩`, while for `j = 0` the two sides are `e(1 / 8)` and
-`-e(3 / 8)`. -/
+This is the Gauss-sum invariant of the sum of the constituents of index at most {lean}`j` modulo
+$`2^{j + 2}`, divided by its absolute value, which only depends on the ranks. The parity hypothesis
+cannot be dropped:
+$`\langle1\rangle \bot \langle2\rangle \cong \langle3\rangle \bot \langle6\rangle`, while for
+$`j = 0` the two sides are $`e(1 / 8)` and $`-e(3 / 8)`. -/
 theorem IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M']
     {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'} {α' : ℕ → Type*}

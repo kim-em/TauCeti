@@ -13,61 +13,71 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The annular coefficient ring `ℤ_p⟦T, p/T⟧`
+# The annular coefficient ring $`\mathbb{Z}_p[[T, p/T]]`
 
 This file constructs the integral coefficient ring
 
-`H = {∑_{m ∈ ℤ} d_m T ^ m : d_m ∈ ℤ_p, v_p(d_m) ≥ max(0, -m)}`
+$`H = \{\sum_{m \in \mathbb{Z}} d_m T^m : d_m \in \mathbb{Z}_p, v_p(d_m) \ge \max(0, -m)\}`
 
-of two-sided formal series. The condition says exactly that `|d_m| r ^ m ≤ 1` for every radius
-`p⁻¹ < r < 1`, so these are the integral series bounded by one on the open annulus
-`p⁻¹ < |T| < 1`. Rings of this kind are the coefficient rings of Liu–Wan–Xiao's study of the
+of two-sided formal series. The condition says exactly that $`|d_m| r^m \le 1` for every radius
+$`p^{-1} < r < 1`, so these are the integral series bounded by one on the open annulus
+$`p^{-1} < |T| < 1`. Rings of this kind are the coefficient rings of Liu–Wan–Xiao's study of the
 eigencurve over the boundary of weight space. An element is stored by its normal form, the
-coefficient family `d : ℤ → ℤ_p`, and the valuation condition is stated in norm form
-`‖d_m‖ ≤ p ^ min 0 m`; `TauCeti.AnnularRing.norm_le_zpow_min_iff_pow_dvd` translates it into the
-divisibility `p ^ (-m) ∣ d_m` for `m < 0`.
+coefficient family $`d : \mathbb{Z} \to \mathbb{Z}_p`, and the valuation condition is stated in norm
+form $`\|d_m\| \le p^{\min(0, m)}`; {forward}`TauCeti.AnnularRing.norm_le_zpow_min_iff_pow_dvd`
+translates it into the divisibility $`p^{-m} \mid d_m` for $`m < 0`.
 
-The product is the convolution `(d e)_m = ∑_{i ∈ ℤ} d_i e_{m - i}`, Mathlib's
-`DiscreteConvolution.addRingConvolution` of the coefficient families. Each such coefficient is an
-infinite `p`-adically convergent sum: the term `d_i e_{m - i}` has norm at most
-`p ^ (min 0 i + min 0 (m - i))`, and this exponent tends to `-∞` in both directions. Associativity
-follows from `DiscreteConvolution.addRingConvolution_assoc`, since the double series of three
-coefficient families converges in the same way.
+The product is the convolution $`(d e)_m = \sum_{i \in \mathbb{Z}} d_i e_{m - i}`, Mathlib's
+{name}`DiscreteConvolution.addRingConvolution` of the coefficient families. Each such coefficient is
+an infinite $`p`-adically convergent sum: the term $`d_i e_{m - i}` has norm at most
+$`p^{\min 0 i + \min 0 (m - i)}`, and this exponent tends to $`-\infty` in both directions.
+Associativity follows from {name}`DiscreteConvolution.addRingConvolution_assoc`, since the double
+series of three coefficient families converges in the same way.
 
-The ring contains `T` and `U = p / T`, with `T U = p`. The maps `f ↦ f(T)` and `g ↦ g(U)` are
-ring homomorphisms from `ℤ_p⟦X⟧`, and every element has a unique normal form `f(T) + U g(U)`
-(`TauCeti.AnnularRing.normalForm`). The coefficients of `g` are arbitrary `p`-adic integers, so `H`
-is larger than the `p`-adic completion of `ℤ_p⟦T⟧[p/T]`, in which they tend to zero. For instance
-`1 - U` is a unit whose inverse is the formal geometric series `∑_{j ≥ 0} U ^ j`.
+The ring contains {forward (full := TauCeti.AnnularRing.T)}`T` and $`U = p / T`, with $`T U = p`.
+The maps $`f \mapsto f(T)` and $`g \mapsto g(U)` are ring homomorphisms from $`\mathbb{Z}_p[[X]]`,
+and every element has a unique normal form $`f(T) + U g(U)`
+({forward}`TauCeti.AnnularRing.normalForm`). The coefficients of $`g` are arbitrary $`p`-adic
+integers, so $`H` is larger than the $`p`-adic completion of $`\mathbb{Z}_p[[T]][p/T]`, in which
+they tend to zero. For instance $`1 - U` is a unit whose inverse is the formal geometric series
+$`\sum_{j \ge 0} U^j`.
 
 ## Main definitions
 
-* `TauCeti.AnnularRing p`: the ring `H`, with its `ℤ_p`-algebra structure.
-* `TauCeti.AnnularRing.T`, `TauCeti.AnnularRing.U`: the elements `T` and `U = p / T`.
-* `TauCeti.AnnularRing.ofPowerSeriesT`, `TauCeti.AnnularRing.ofPowerSeriesU`: substitution of `T`,
-  respectively `U`, into integral power series.
-* `TauCeti.AnnularRing.normalForm`: the `ℤ_p`-linear equivalence `(f, g) ↦ f(T) + U g(U)` from
-  `ℤ_p⟦X⟧ × ℤ_p⟦X⟧`.
+* {forward}`TauCeti.AnnularRing` $`p`: the ring $`H`, with its $`\mathbb{Z}_p`-algebra structure.
+* {forward}`TauCeti.AnnularRing.T`, {forward}`TauCeti.AnnularRing.U`: the elements
+  {forward (full := TauCeti.AnnularRing.T)}`T` and $`U = p / T`.
+* {forward}`TauCeti.AnnularRing.ofPowerSeriesT`, {forward}`TauCeti.AnnularRing.ofPowerSeriesU`:
+  substitution of {forward (full := TauCeti.AnnularRing.T)}`T`, respectively
+  {forward (full := TauCeti.AnnularRing.U)}`U`, into integral power series.
+* {forward}`TauCeti.AnnularRing.normalForm`: the $`\mathbb{Z}_p`-linear equivalence
+  $`(f, g) \mapsto f(T) + U g(U)` from $`\mathbb{Z}_p[[X]] \times \mathbb{Z}_p[[X]]`.
 
 ## Main results
 
-* `TauCeti.AnnularRing.hasSum_coeff_mul`: the convolution series of a product converges to the
-  coefficient of the product.
-* `TauCeti.AnnularRing.T_mul_U`: `T U = p`; hence `TauCeti.AnnularRing.span_p_T_eq_span_T` gives
-  `(p, T) = (T)`.
-* `TauCeti.AnnularRing.coeff_T_pow`, `TauCeti.AnnularRing.coeff_U_pow`: the normal forms of
-  `T ^ n` and `U ^ n = p ^ n T ^ (-n)`.
-* `TauCeti.AnnularRing.T_pow_dvd_iff`, `TauCeti.AnnularRing.T_not_dvd_U_pow`: divisibility by
-  `T ^ n` in `H` via coefficients, and non-divisibility of `U ^ j` by `T`.
-* `TauCeti.AnnularRing.coeff_normalForm_natCast`, `TauCeti.AnnularRing.coeff_normalForm_neg_succ`:
-  the coefficients of `f(T) + U g(U)`, which determine it.
-* `TauCeti.AnnularRing.one_sub_U_mul_ofPowerSeriesU_mk_one`: `(1 - U) ∑_{j ≥ 0} U ^ j = 1`.
+* {forward}`TauCeti.AnnularRing.hasSum_coeff_mul`: the convolution series of a product converges to
+  the coefficient of the product.
+* {forward}`TauCeti.AnnularRing.T_mul_U`: $`T U = p`; hence
+  {forward}`TauCeti.AnnularRing.span_p_T_eq_span_T` gives $`(p, T) = (T)`.
+* {forward}`TauCeti.AnnularRing.coeff_T_pow`, {forward}`TauCeti.AnnularRing.coeff_U_pow`: the normal
+  forms of $`T^n` and $`U^n = p^n T^{-n}`.
+* {forward}`TauCeti.AnnularRing.T_pow_dvd_iff`, {forward}`TauCeti.AnnularRing.T_not_dvd_U_pow`:
+  divisibility by $`T^n` in $`H` via coefficients, and non-divisibility of $`U^j` by
+  {forward (full := TauCeti.AnnularRing.T)}`T`.
+* {forward}`TauCeti.AnnularRing.coeff_normalForm_natCast`,
+  {forward}`TauCeti.AnnularRing.coeff_normalForm_neg_succ`: the coefficients of $`f(T) + U g(U)`,
+  which determine it.
+* {forward}`TauCeti.AnnularRing.one_sub_U_mul_ofPowerSeriesU_mk_one`:
+  $`(1 - U) \sum_{j \ge 0} U^j = 1`.
 
 ## References
 
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), §§2–3.
 -/
 
@@ -80,28 +90,28 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The annular coefficient ring `H = ℤ_p⟦T, p/T⟧`: two-sided formal series `∑_{m ∈ ℤ} d_m T ^ m`
-with `d_m ∈ ℤ_p` and `v_p(d_m) ≥ max(0, -m)`, stored by their coefficients. The valuation
-condition is stated as `‖d_m‖ ≤ p ^ min 0 m`. -/
+/-- The annular coefficient ring $`H = \mathbb{Z}_p[[T, p/T]]`: two-sided formal series
+$`\sum_{m \in \mathbb{Z}} d_m T^m` with $`d_m \in \mathbb{Z}_p` and $`v_p(d_m) \ge \max(0, -m)`,
+stored by their coefficients. The valuation condition is stated as $`\|d_m\| \le p^{\min(0, m)}`. -/
 @[ext]
 structure AnnularRing where
-  /-- The coefficient `d_m` of `T ^ m`. -/
+  /-- The coefficient $`d_m` of $`T^m`. -/
   coeff : ℤ → ℤ_[p]
-  /-- The valuation condition `v_p(d_m) ≥ max(0, -m)`, in norm form. -/
+  /-- The valuation condition $`v_p(d_m) \ge \max(0, -m)`, in norm form. -/
   norm_coeff_le : ∀ m, ‖coeff m‖ ≤ (p : ℝ) ^ min 0 m
 
 namespace AnnularRing
 
 variable {p}
 
-/-- The norm condition defining `AnnularRing` is the divisibility `p ^ (-m) ∣ d_m`, read as
-`p ^ 0 ∣ d_m` for `m ≥ 0`. -/
+/-- The norm condition defining {name}`AnnularRing` is the divisibility $`p^{-m} \mid d_m`, read as
+$`p^0 \mid d_m` for $`m \ge 0`. -/
 theorem norm_le_zpow_min_iff_pow_dvd {d : ℤ_[p]} {m : ℤ} :
     ‖d‖ ≤ (p : ℝ) ^ min 0 m ↔ (p : ℤ_[p]) ^ (-m).toNat ∣ d := by
   have h : min 0 m = -(((-m).toNat : ℕ) : ℤ) := by omega
   rw [h, PadicInt.norm_le_pow_iff_mem_span_pow, Ideal.mem_span_singleton]
 
-/-- The coefficient of `T ^ (-n)` is divisible by `p ^ n`. -/
+/-- The coefficient of $`T^{-n}` is divisible by $`p^n`. -/
 theorem pow_dvd_coeff_neg (x : AnnularRing p) (n : ℕ) : (p : ℤ_[p]) ^ n ∣ x.coeff (-n) := by
   simpa using norm_le_zpow_min_iff_pow_dvd.1 (x.norm_coeff_le (-n))
 
@@ -111,14 +121,14 @@ theorem coeff_injective : Function.Injective (coeff : AnnularRing p → ℤ → 
 
 /-! ### Convergence of the convolution series -/
 
-/-- The product of the coefficients of `T ^ i` and `T ^ j` in two elements has norm at most
-`p ^ (min 0 i + min 0 j)`. -/
+/-- The product of the coefficients of $`T^i` and $`T^j` in two elements has norm at most
+$`p^{\min 0 i + \min 0 j}`. -/
 theorem norm_coeff_mul_coeff_le (x y : AnnularRing p) (i j : ℤ) :
     ‖x.coeff i * y.coeff j‖ ≤ (p : ℝ) ^ (min 0 i + min 0 j) := by
   rw [zpow_add₀ (zero_lt_one.trans one_lt_natCast_p).ne']
   exact norm_mul_le_of_le (x.norm_coeff_le i) (y.norm_coeff_le j)
 
-/-- The exponent bounding the terms of a convolution coefficient tends to `-∞`. -/
+/-- The exponent bounding the terms of a convolution coefficient tends to $`-\infty`. -/
 private theorem tendsto_min_add_min (m : ℤ) :
     Tendsto (fun i : ℤ ↦ min 0 i + min 0 (m - i)) cofinite atBot := by
   refine tendsto_atBot.2 fun N ↦ eventually_cofinite.2 <|
@@ -126,7 +136,7 @@ private theorem tendsto_min_add_min (m : ℤ) :
   simp only [Set.mem_ofPred_eq, not_le] at hi
   constructor <;> omega
 
-/-- The exponent bounding the terms of a double convolution tends to `-∞`. -/
+/-- The exponent bounding the terms of a double convolution tends to $`-\infty`. -/
 private theorem tendsto_min_add_min_add_min (m : ℤ) :
     Tendsto (fun ij : ℤ × ℤ ↦ min 0 ij.1 + min 0 ij.2 + min 0 (m - ij.1 - ij.2)) cofinite
       atBot := by
@@ -136,14 +146,15 @@ private theorem tendsto_min_add_min_add_min (m : ℤ) :
   simp only [Set.mem_prod, Set.mem_Icc]
   omega
 
-/-- The convolution series defining the coefficient of `T ^ m` in a product converges. -/
+/-- The convolution series defining the coefficient of $`T^m` in a product converges. -/
 theorem summable_coeff_mul_coeff (x y : AnnularRing p) (m : ℤ) :
     Summable fun i ↦ x.coeff i * y.coeff (m - i) :=
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero <|
     tendsto_zero_of_norm_le_zpow (one_lt_natCast_p (p := p))
       (fun i ↦ norm_coeff_mul_coeff_le x y i (m - i)) (tendsto_min_add_min m)
 
-/-- The double convolution series `∑_{i, j} d_i e_j f_{m - i - j}` of three elements converges. -/
+/-- The double convolution series $`\sum_{i, j} d_i e_j f_{m - i - j}` of three elements converges.
+-/
 theorem summable_coeff_mul_coeff_mul_coeff (x y z : AnnularRing p) (m : ℤ) :
     Summable fun ij : ℤ × ℤ ↦ x.coeff ij.1 * y.coeff ij.2 * z.coeff (m - ij.1 - ij.2) :=
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero <|
@@ -154,15 +165,15 @@ theorem summable_coeff_mul_coeff_mul_coeff (x y z : AnnularRing p) (m : ℤ) :
           (z.norm_coeff_le (m - ij.1 - ij.2)))
       (tendsto_min_add_min_add_min m)
 
-/-- The convolution series defining the coefficient of `T ^ m` in a product satisfies the
-valuation condition in degree `m`. -/
+/-- The convolution series defining the coefficient of $`T^m` in a product satisfies the
+valuation condition in degree {lean}`m`. -/
 theorem norm_tsum_coeff_mul_coeff_le (x y : AnnularRing p) (m : ℤ) :
     ‖∑' i, x.coeff i * y.coeff (m - i)‖ ≤ (p : ℝ) ^ min 0 m :=
   IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (by positivity) fun i ↦
     (norm_coeff_mul_coeff_le x y i (m - i)).trans
       (zpow_le_zpow_right₀ one_lt_natCast_p.le (by omega))
 
-/-! ### The additive structure and the `ℤ_p`-action -/
+/-! ### The additive structure and the $`\mathbb{Z}_p`-action -/
 
 instance : Zero (AnnularRing p) where
   zero := ⟨0, fun _ ↦ by simp only [Pi.zero_apply, norm_zero]; positivity⟩
@@ -255,7 +266,8 @@ families. -/
 theorem coeff_mul_eq_addRingConvolution (x y : AnnularRing p) :
     (x * y).coeff = x.coeff ⋆ᵣ₊ y.coeff := (rfl)
 
-/-- The coefficient of `T ^ m` in a product is the convolution `∑_{i ∈ ℤ} d_i e_{m - i}`. -/
+/-- The coefficient of $`T^m` in a product is the convolution
+$`\sum_{i \in \mathbb{Z}} d_i e_{m - i}`. -/
 theorem coeff_mul (x y : AnnularRing p) (m : ℤ) :
     (x * y).coeff m = ∑' i, x.coeff i * y.coeff (m - i) := by
   rw [coeff_mul_eq_addRingConvolution, DiscreteConvolution.addRingConvolution_eq_tsum_neg_add]
@@ -268,8 +280,8 @@ theorem addConvolutionExists_coeff (x y : AnnularRing p) :
     (summable_coeff_mul_coeff y x m).congr fun i ↦ by simp [mul_comm]
 
 /-- The double convolution series of three coefficient families converges when indexed, as in
-`DiscreteConvolution.addRingConvolution_assoc`, by pairs `((k, c), (a, b))` with `k + c = n` and
-`a + b = k`. -/
+{name}`DiscreteConvolution.addRingConvolution_assoc`, by pairs $`((k, c), (a, b))` with $`k + c = n`
+and $`a + b = k`. -/
 private theorem summable_sigma_addFiber_coeff_mul_coeff_mul_coeff (x y z : AnnularRing p) (n : ℤ) :
     Summable fun σ : Σ q : DiscreteConvolution.addFiber n, DiscreteConvolution.addFiber q.val.1 ↦
       x.coeff σ.2.val.1 * y.coeff σ.2.val.2 * z.coeff σ.1.val.2 := by
@@ -289,7 +301,8 @@ theorem hasSum_coeff_mul (x y : AnnularRing p) (m : ℤ) :
   rw [coeff_mul]
   exact (summable_coeff_mul_coeff x y m).hasSum
 
-/-- Multiplication by a series concentrated in degree `k` shifts the coefficients by `k`. -/
+/-- Multiplication by a series concentrated in degree {lean}`k` shifts the coefficients by
+{lean}`k`. -/
 theorem coeff_mul_of_coeff_eq_zero {x : AnnularRing p} {k : ℤ} (hx : ∀ i ≠ k, x.coeff i = 0)
     (y : AnnularRing p) (m : ℤ) : (x * y).coeff m = x.coeff k * y.coeff (m - k) := by
   rw [coeff_mul, tsum_eq_single k fun i hi ↦ by rw [hx i hi, zero_mul]]
@@ -345,16 +358,16 @@ instance : Algebra ℤ_[p] (AnnularRing p) :=
 instance : Nontrivial (AnnularRing p) :=
   ⟨⟨0, 1, fun h ↦ by simpa using congr_arg (coeff · 0) h⟩⟩
 
-/-! ### The elements `T` and `U = p / T` -/
+/-! ### The elements {forward}`T` and $`U = p / T` -/
 
-/-- The variable `T`, of normal form `T ^ 1`. -/
+/-- The variable {name}`T`, of normal form $`T^1`. -/
 def T : AnnularRing p :=
   ⟨fun m ↦ if m = 1 then 1 else 0, fun m ↦ by
     split_ifs with hm
     · simp [hm]
     · simp only [norm_zero]; positivity⟩
 
-/-- The element `U = p / T`, of normal form `p T ^ (-1)`. -/
+/-- The element $`U = p / T`, of normal form $`p T^{-1}`. -/
 def U : AnnularRing p :=
   ⟨fun m ↦ if m = -1 then (p : ℤ_[p]) else 0, fun m ↦ by
     split_ifs with hm
@@ -366,12 +379,13 @@ def U : AnnularRing p :=
 @[simp] theorem coeff_U (m : ℤ) : (U : AnnularRing p).coeff m = if m = -1 then (p : ℤ_[p]) else 0 :=
   (rfl)
 
-/-- Multiplication by `T` shifts the normal form up by one degree. -/
+/-- Multiplication by {name}`T` shifts the normal form up by one degree. -/
 @[simp] theorem coeff_T_mul (x : AnnularRing p) (m : ℤ) : (T * x).coeff m = x.coeff (m - 1) := by
   rw [coeff_mul_of_coeff_eq_zero (k := 1) fun i hi ↦ by simp [coeff_T, hi]]
   simp [coeff_T]
 
-/-- Multiplication by `U` shifts the normal form down by one degree and multiplies it by `p`. -/
+/-- Multiplication by {name}`U` shifts the normal form down by one degree and multiplies it by
+{lean}`p`. -/
 @[simp] theorem coeff_U_mul (x : AnnularRing p) (m : ℤ) :
     (U * x).coeff m = p * x.coeff (m + 1) := by
   rw [coeff_mul_of_coeff_eq_zero (k := -1) fun i hi ↦ by simp [coeff_U, hi]]
@@ -396,7 +410,7 @@ def U : AnnularRing p :=
     · simp [hm, pow_succ']
     · rw [ite_eq_right (show ¬m + 1 = -(n : ℤ) by omega), ite_eq_right hm, mul_zero]
 
-/-- The monomial `T ^ a U ^ b` has normal form `p ^ b T ^ (a - b)`. -/
+/-- The monomial $`T^a U^b` has normal form $`p^b T^{a - b}`. -/
 theorem coeff_T_pow_mul_U_pow (a b : ℕ) (m : ℤ) :
     ((T : AnnularRing p) ^ a * U ^ b).coeff m = if m = a - b then (p : ℤ_[p]) ^ b else 0 := by
   rw [coeff_mul_of_coeff_eq_zero (k := a) fun i hi ↦ by rw [coeff_T_pow, ite_eq_right hi],
@@ -405,14 +419,14 @@ theorem coeff_T_pow_mul_U_pow (a b : ℕ) (m : ℤ) :
   · rw [ite_eq_left (by omega), ite_eq_left h]
   · rw [ite_eq_right (by omega), ite_eq_right h]
 
-/-- Multiplication by `T ^ n` shifts the normal form up by `n` degrees. -/
+/-- Multiplication by $`T^n` shifts the normal form up by {lean}`n` degrees. -/
 @[simp] theorem coeff_T_pow_mul (n : ℕ) (x : AnnularRing p) (m : ℤ) :
     (T ^ n * x).coeff m = x.coeff (m - n) := by
   rw [coeff_mul_of_coeff_eq_zero (k := (n : ℤ)) fun i hi ↦ by simp [coeff_T_pow, hi]]
   simp [coeff_T_pow]
 
-/-- An element of `AnnularRing p` is divisible by `T ^ n` exactly when its coefficients satisfy
-`‖x.coeff m‖ ≤ p ^ min 0 (m - n)` for every `m ∈ ℤ`. -/
+/-- An element of {lean}`AnnularRing p` is divisible by $`T^n` exactly when its coefficients satisfy
+{lean}`∀ m : ℤ, ‖x.coeff m‖ ≤ (p : ℝ) ^ min 0 (m - n)` for every $`m \in \mathbb{Z}`. -/
 theorem T_pow_dvd_iff {n : ℕ} {x : AnnularRing p} :
     (T : AnnularRing p) ^ n ∣ x ↔ ∀ m : ℤ, ‖x.coeff m‖ ≤ (p : ℝ) ^ min 0 (m - n) := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -424,14 +438,14 @@ theorem T_pow_dvd_iff {n : ℕ} {x : AnnularRing p} :
     · ext m : 2
       simp [coeff_T_pow_mul]
 
-/-- An element of `AnnularRing p` is divisible by `T` exactly when its coefficients satisfy
-`‖x.coeff m‖ ≤ p ^ min 0 (m - 1)` for every `m ∈ ℤ`. -/
+/-- An element of {lean}`AnnularRing p` is divisible by {name}`T` exactly when its coefficients
+satisfy {lean}`∀ m : ℤ, ‖x.coeff m‖ ≤ (p : ℝ) ^ min 0 (m - 1)` for every $`m \in \mathbb{Z}`. -/
 theorem T_dvd_iff {x : AnnularRing p} :
     (T : AnnularRing p) ∣ x ↔ ∀ m : ℤ, ‖x.coeff m‖ ≤ (p : ℝ) ^ min 0 (m - 1) := by
   simpa using T_pow_dvd_iff (p := p) (n := 1) (x := x)
 
-/-- No power `U ^ j` is divisible by `T` in `AnnularRing p`: its degree `-j` coefficient is `p ^ j`,
-which has norm `p ^ (-j) > p ^ (-j - 1)`. -/
+/-- No power $`U^j` is divisible by {name}`T` in {lean}`AnnularRing p`: its degree $`-j` coefficient
+is $`p^j`, which has norm $`p^{-j} > p^{-j - 1}`. -/
 theorem T_not_dvd_U_pow (j : ℕ) : ¬(T : AnnularRing p) ∣ U ^ j := by
   intro h
   have hle := T_dvd_iff.mp h (-(j : ℤ))
@@ -440,34 +454,34 @@ theorem T_not_dvd_U_pow (j : ℕ) : ¬(T : AnnularRing p) ∣ U ^ j := by
     (zpow_lt_zpow_iff_right₀ (one_lt_natCast_p (p := p))).2 (by omega)
   exact hlt.not_ge hle
 
-/-- The defining relation `T U = p` of the annular coefficient ring. -/
+/-- The defining relation $`T U = p` of the annular coefficient ring. -/
 @[simp] theorem T_mul_U : (T : AnnularRing p) * U = (p : AnnularRing p) := by
   ext m : 2
   rw [coeff_T_mul, coeff_U, coeff_natCast]
   congr 1
   simp only [sub_eq_neg_self]
 
-/-- The defining relation in the form `U T = p`. -/
+/-- The defining relation in the form $`U T = p`. -/
 @[simp] theorem U_mul_T : (U : AnnularRing p) * T = (p : AnnularRing p) := by
   rw [mul_comm, T_mul_U]
 
-/-- In the annular coefficient ring, `p = T U`, so the ideal `(p, T)` equals `(T)`. -/
+/-- In the annular coefficient ring, $`p = T U`, so the ideal $`(p, T)` equals $`(T)`. -/
 theorem span_p_T_eq_span_T : Ideal.span {(p : AnnularRing p), T} = Ideal.span {T} := by
   refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_mono (by simp))
   rintro x (rfl | rfl)
   · exact Ideal.mem_span_singleton'.2 ⟨U, by rw [mul_comm, T_mul_U]⟩
   · exact Ideal.subset_span rfl
 
-/-- `T` is a non-zero-divisor. -/
+/-- {name}`T` is a non-zero-divisor. -/
 theorem T_mem_nonZeroDivisors : (T : AnnularRing p) ∈ nonZeroDivisors (AnnularRing p) := by
   have h (x : AnnularRing p) (hx : T * x = 0) : x = 0 := by
     ext m : 2
     simpa using congr_arg (coeff · (m + 1)) hx
   exact mem_nonZeroDivisors_iff.2 ⟨h, fun x hx ↦ h x (by rwa [mul_comm])⟩
 
-/-! ### Substituting `T` and `U` into integral power series -/
+/-! ### Substituting {forward}`T` and {forward}`U` into integral power series -/
 
-/-- The normal form `∑_{n ≥ 0} a_n T ^ n` of a power series in `T`. -/
+/-- The normal form $`\sum_{n \ge 0} a_n T^n` of a power series in {name}`T`. -/
 private def seriesT (f : ℤ_[p]⟦X⟧) : AnnularRing p :=
   ⟨fun m ↦ if 0 ≤ m then PowerSeries.coeff m.toNat f else 0, fun m ↦ by
     split_ifs with hm
@@ -475,7 +489,7 @@ private def seriesT (f : ℤ_[p]⟦X⟧) : AnnularRing p :=
       exact PadicInt.norm_le_one _
     · simp only [norm_zero]; positivity⟩
 
-/-- The normal form `∑_{n ≥ 0} p ^ n b_n T ^ (-n)` of a power series in `U`. -/
+/-- The normal form $`\sum_{n \ge 0} p^n b_n T^{-n}` of a power series in {name}`U`. -/
 private def seriesU (g : ℤ_[p]⟦X⟧) : AnnularRing p :=
   ⟨fun m ↦ if m ≤ 0 then (p : ℤ_[p]) ^ (-m).toNat * PowerSeries.coeff (-m).toNat g else 0,
     fun m ↦ by
@@ -529,7 +543,8 @@ private theorem seriesU_mul (f g : ℤ_[p]⟦X⟧) : seriesU (f * g) = seriesU f
     simp only [coeff_seriesU, neg_nonpos, Nat.cast_nonneg, ite_true, neg_neg, Int.toNat_natCast]
     ring
 
-/-- Substitution of `T` into integral power series, `f ↦ f(T) = ∑_{n ≥ 0} a_n T ^ n`. -/
+/-- Substitution of {name}`T` into integral power series,
+$`f \mapsto f(T) = \sum_{n \ge 0} a_n T^n`. -/
 def ofPowerSeriesT : ℤ_[p]⟦X⟧ →ₐ[ℤ_[p]] AnnularRing p where
   toFun := seriesT
   map_one' := by
@@ -544,8 +559,9 @@ def ofPowerSeriesT : ℤ_[p]⟦X⟧ →ₐ[ℤ_[p]] AnnularRing p where
     by_cases hm : m = 0 <;> simp [coeff_seriesT, PowerSeries.coeff_C, hm]
     omega
 
-/-- Substitution of `U` into integral power series, `g ↦ g(U) = ∑_{n ≥ 0} p ^ n b_n T ^ (-n)`.
-The coefficients `b_n` are arbitrary, so `g(U)` may have a formal tail in `U`. -/
+/-- Substitution of {name}`U` into integral power series,
+$`g \mapsto g(U) = \sum_{n \ge 0} p^n b_n T^{-n}`. The coefficients $`b_n` are arbitrary, so $`g(U)`
+may have a formal tail in {name}`U`. -/
 def ofPowerSeriesU : ℤ_[p]⟦X⟧ →ₐ[ℤ_[p]] AnnularRing p where
   toFun := seriesU
   map_one' := by
@@ -592,8 +608,8 @@ theorem coeff_ofPowerSeriesU_of_pos (g : ℤ_[p]⟦X⟧) {m : ℤ} (hm : 0 < m) 
     rw [coeff_ofPowerSeriesU_neg_natCast, PowerSeries.coeff_X, coeff_U]
     by_cases hn : n = 1 <;> simp [hn]
 
-/-- The element `1 - U` is a unit: its inverse is the formal geometric series
-`∑_{j ≥ 0} U ^ j = ∑_{j ≥ 0} p ^ j T ^ (-j)`. -/
+/-- The element $`1 - U` is a unit: its inverse is the formal geometric series
+$`\sum_{j \ge 0} U^j = \sum_{j \ge 0} p^j T^{-j}`. -/
 theorem one_sub_U_mul_ofPowerSeriesU_mk_one :
     (1 - U) * ofPowerSeriesU (PowerSeries.mk 1 : ℤ_[p]⟦X⟧) = 1 := by
   rw [← ofPowerSeriesU_X, ← map_one ofPowerSeriesU, ← map_sub, ← map_mul, mul_comm,
@@ -613,7 +629,7 @@ private theorem coeff_U_mul_ofPowerSeriesU_neg_succ (g : ℤ_[p]⟦X⟧) (n : �
   rw [coeff_U_mul, show -((n : ℤ) + 1) + 1 = -n by ring, coeff_ofPowerSeriesU_neg_natCast,
     pow_succ', mul_assoc]
 
-/-- The map `(f, g) ↦ f(T) + U g(U)`. -/
+/-- The map $`(f, g) \mapsto f(T) + U g(U)`. -/
 private def normalFormLinearMap : (ℤ_[p]⟦X⟧ × ℤ_[p]⟦X⟧) →ₗ[ℤ_[p]] AnnularRing p :=
   ofPowerSeriesT.toLinearMap.coprod
     ((LinearMap.mulLeft ℤ_[p] (U : AnnularRing p)) ∘ₗ ofPowerSeriesU.toLinearMap)
@@ -653,9 +669,10 @@ private theorem bijective_normalFormLinearMap :
       push_cast
       rfl
 
-/-- **Normal forms in the annular coefficient ring.** Every element is uniquely of the form
-`f(T) + U g(U)` with `f, g ∈ ℤ_p⟦X⟧`: its coefficients are `a_n` at `T ^ n`, `n ≥ 0`, and
-`p ^ (n + 1) b_n` at `T ^ (-(n + 1))`, where `f = ∑ a_n X ^ n` and `g = ∑ b_n X ^ n`. -/
+/-- *Normal forms in the annular coefficient ring.* Every element is uniquely of the form
+$`f(T) + U g(U)` with $`f, g \in \mathbb{Z}_p[[X]]`: its coefficients are $`a_n` at $`T^n`,
+$`n \ge 0`, and $`p^{n + 1} b_n` at $`T^{-(n + 1)}`, where $`f = \sum a_n X^n` and
+$`g = \sum b_n X^n`. -/
 def normalForm : (ℤ_[p]⟦X⟧ × ℤ_[p]⟦X⟧) ≃ₗ[ℤ_[p]] AnnularRing p :=
   LinearEquiv.ofBijective normalFormLinearMap bijective_normalFormLinearMap
 

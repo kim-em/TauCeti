@@ -15,67 +15,84 @@ import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.Localization.Away.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Annulus evaluations on `ℤ_p⟦T, p/T⟧` and `H[1/T]`
+# Annulus evaluations on $`\mathbb{Z}_p[\![T, p/T]\!]` and $`H[1/T]`
 
-Let `H = TauCeti.AnnularRing p` be the integral annular coefficient ring `ℤ_p⟦T, p/T⟧` and `A` be
-any localization of `H` away from `T`. For any complete normed ring `K`, any bounded ring
-homomorphism `f : ℤ_[p] →+* K` (satisfying `∃ C, ∀ a, ‖f a‖ ≤ C * ‖a‖`), and any unit `t : Kˣ` in
-the open annulus `‖t‖ < 1` and `‖t⁻¹‖ < p`, the two-sided series `∑_{m ∈ ℤ} f(d_m) t ^ m`
-converges absolutely in `K` for every `x ∈ H` and defines a ring homomorphism
-`TauCeti.AnnularRing.eval₂ : AnnularRing p →+* K` sending `T ↦ t` and `U ↦ p t⁻¹`. It is the
-unique ring homomorphism bounded on `H` extending `f` and sending `T ↦ t`
-(`TauCeti.AnnularRing.eq_eval₂_of_bound`). Since `t` is a unit, it extends uniquely to
-`TauCeti.AnnularRing.localizedEval₂ : A →+* K`. In general `eval₂` is uniformly bounded on `H`
-(`TauCeti.AnnularRing.exists_norm_eval₂_le`), and when `K` is ultrametric it is uniformly bounded
-by `C` (`TauCeti.AnnularRing.norm_eval₂_le`).
+Let $`H` = {name}`TauCeti.AnnularRing` $`p` be the integral annular coefficient ring
+$`\mathbb{Z}_p[\![T, p/T]\!]` and $`A` be any localization of $`H` away from $`T`. For any complete
+normed ring $`K`, any bounded ring homomorphism $`f` from $`\mathbb{Z}_p` to $`K` (satisfying
+$`\exists C, \forall a, \|f(a)\| \le C \cdot \|a\|`), and any unit $`t : K^x` in the open annulus
+$`\|t\| < 1` and $`\|t^{-1}\| < p`, the two-sided series $`\sum_{m \in \mathbb{Z}} f(d_m) t^m`
+converges absolutely in $`K` for every $`x \in H` and defines a ring homomorphism
+{forward}`TauCeti.AnnularRing.eval₂` from {name}`TauCeti.AnnularRing` $`p` to $`K` sending
+$`T \mapsto t` and $`U \mapsto p t^{-1}`. It is the unique ring homomorphism bounded on $`H`
+extending $`f` and sending $`T \mapsto t` ({forward}`TauCeti.AnnularRing.eq_eval₂_of_bound`). Since
+$`t` is a unit, it extends uniquely to a ring homomorphism
+{forward}`TauCeti.AnnularRing.localizedEval₂` from $`A` to $`K`. In general
+{forward (full := TauCeti.AnnularRing.eval₂)}`eval₂` is uniformly bounded on $`H`
+({forward}`TauCeti.AnnularRing.exists_norm_eval₂_le`), and when $`K` is ultrametric it is uniformly
+bounded by $`C` ({forward}`TauCeti.AnnularRing.norm_eval₂_le`).
 
 We specialize this construction in two directions:
-* `TauCeti.AnnularRing.evalAlgHom` and `TauCeti.AnnularRing.localizedEvalAlgHom` as
-  `ℤ_[p]`-algebra homomorphisms when `[Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K]`.
-* `TauCeti.AnnularRing.eval` and `TauCeti.AnnularRing.localizedEval` for any complete normed
-  division ring extension `K` of `ℚ_[p]` (such as `ℂ_[p]`) and any `t : K` with `p⁻¹ < ‖t‖ < 1`,
-  while `ℚ_[p]` itself contains no points of the open annulus
-  (`TauCeti.AnnularRing.not_exists_padic_annulus`).
+* {forward}`TauCeti.AnnularRing.evalAlgHom` and {forward}`TauCeti.AnnularRing.localizedEvalAlgHom`
+  as $`\mathbb{Z}_p`-algebra homomorphisms when $`K` is a $`\mathbb{Z}_p`-algebra ({name}`Algebra`)
+  with bounded scalar multiplication ({name}`IsBoundedSMul`).
+* {forward}`TauCeti.AnnularRing.eval` and {forward}`TauCeti.AnnularRing.localizedEval` for any
+  complete normed division ring extension $`K` of $`\mathbb{Q}_p` (such as $`\mathbb{C}_p`) and any
+  $`t : K` with $`p^{-1} < \|t\| < 1`, while $`\mathbb{Q}_p` itself contains no points of the open
+  annulus ({forward}`TauCeti.AnnularRing.not_exists_padic_annulus`).
 
-Every annulus evaluation is continuous for any additive group topology on `H[1/T]` whose
-neighbourhoods of zero have basis `T ^ n H` (`TauCeti.AnnularRing.continuous_localizedEval₂`), and
-is the unique continuous ring homomorphism extending `f` and sending `T ↦ t`
-(`TauCeti.AnnularRing.eq_localizedEval₂_of_continuous`).
+Every annulus evaluation is continuous for any additive group topology on $`H[1/T]` whose
+neighbourhoods of zero have basis $`T^n H`
+({forward}`TauCeti.AnnularRing.continuous_localizedEval₂`), and is the unique continuous ring
+homomorphism extending $`f` and sending $`T \mapsto t`
+({forward}`TauCeti.AnnularRing.eq_localizedEval₂_of_continuous`).
 
 ## Main definitions
 
-* `TauCeti.AnnularRing.eval₂`, `TauCeti.AnnularRing.localizedEval₂`: evaluation ring homomorphisms
-  on `H` and `H[1/T]` into any complete normed ring `K`.
-* `TauCeti.AnnularRing.evalAlgHom`, `TauCeti.AnnularRing.localizedEvalAlgHom`: `ℤ_[p]`-algebra
-  evaluations under `[Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K]`.
-* `TauCeti.AnnularRing.eval`, `TauCeti.AnnularRing.localizedEval`: evaluations at `t : K` with
-  `p⁻¹ < ‖t‖ < 1` in any complete normed division ring `K` over `ℚ_[p]`.
+* {forward}`TauCeti.AnnularRing.eval₂`, {forward}`TauCeti.AnnularRing.localizedEval₂`: evaluation
+  ring homomorphisms on $`H` and $`H[1/T]` into any complete normed ring $`K`.
+* {forward}`TauCeti.AnnularRing.evalAlgHom`, {forward}`TauCeti.AnnularRing.localizedEvalAlgHom`:
+  $`\mathbb{Z}_p`-algebra evaluations when $`K` is a $`\mathbb{Z}_p`-algebra ({name}`Algebra`) with
+  bounded scalar multiplication ({name}`IsBoundedSMul`).
+* {forward}`TauCeti.AnnularRing.eval`, {forward}`TauCeti.AnnularRing.localizedEval`: evaluations at
+  $`t : K` with $`p^{-1} < \|t\| < 1` in any complete normed division ring $`K` over
+  $`\mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.AnnularRing.summable_norm_eval₂`, `TauCeti.AnnularRing.summable_eval₂`,
-  `TauCeti.AnnularRing.summable_norm_localizedEval₂`: absolute convergence of the bilateral
-  evaluation series on `H` and `H[1/T]`.
-* `TauCeti.AnnularRing.hasSum_eval₂`, `TauCeti.AnnularRing.hasSum_localizedEval₂`: bilateral series
-  expansions of evaluations on `H` and `H[1/T]`.
-* `TauCeti.AnnularRing.eval₂_ofPowerSeriesT`, `TauCeti.AnnularRing.eval₂_ofPowerSeriesU`:
-  evaluations of power series in `T` and `U = p / T`.
-* `TauCeti.AnnularRing.exists_norm_eval₂_le`, `TauCeti.AnnularRing.norm_eval₂_le`: uniform
-  boundedness of `eval₂` on `H` (in general and in the ultrametric case).
-* `TauCeti.AnnularRing.eq_eval₂_of_bound`, `TauCeti.AnnularRing.eq_localizedEval₂_of_continuous`:
-  uniqueness of bounded evaluations on `H` and `T`-adically continuous evaluations on `H[1/T]`.
-* `TauCeti.AnnularRing.evalAlgHom_toRingHom`, `TauCeti.AnnularRing.localizedEvalAlgHom_toRingHom`,
-  `TauCeti.AnnularRing.eval_eq_eval₂`, `TauCeti.AnnularRing.localizedEval_eq_localizedEval₂`:
-  comparison lemmas relating the specialized evaluations to `eval₂` and `localizedEval₂`.
-* `TauCeti.AnnularRing.continuous_localizedEval₂`: continuity for any additive group topology on
-  `H[1/T]` with zero-neighbourhood basis `T ^ n H`.
-* `TauCeti.AnnularRing.not_exists_padic_annulus`: `ℚ_[p]` has no points in the open annulus.
+* {forward}`TauCeti.AnnularRing.summable_norm_eval₂`, {forward}`TauCeti.AnnularRing.summable_eval₂`,
+  {forward}`TauCeti.AnnularRing.summable_norm_localizedEval₂`: absolute convergence of the bilateral
+  evaluation series on $`H` and $`H[1/T]`.
+* {forward}`TauCeti.AnnularRing.hasSum_eval₂`, {forward}`TauCeti.AnnularRing.hasSum_localizedEval₂`:
+  bilateral series expansions of evaluations on $`H` and $`H[1/T]`.
+* {forward}`TauCeti.AnnularRing.eval₂_ofPowerSeriesT`,
+  {forward}`TauCeti.AnnularRing.eval₂_ofPowerSeriesU`: evaluations of power series in $`T` and
+  $`U = p / T`.
+* {forward}`TauCeti.AnnularRing.exists_norm_eval₂_le`, {forward}`TauCeti.AnnularRing.norm_eval₂_le`:
+  uniform boundedness of {forward (full := TauCeti.AnnularRing.eval₂)}`eval₂` on $`H` (in general
+  and in the ultrametric case).
+* {forward}`TauCeti.AnnularRing.eq_eval₂_of_bound`,
+  {forward}`TauCeti.AnnularRing.eq_localizedEval₂_of_continuous`: uniqueness of bounded evaluations
+  on $`H` and $`T`-adically continuous evaluations on $`H[1/T]`.
+* {forward}`TauCeti.AnnularRing.evalAlgHom_toRingHom`,
+  {forward}`TauCeti.AnnularRing.localizedEvalAlgHom_toRingHom`,
+  {forward}`TauCeti.AnnularRing.eval_eq_eval₂`,
+  {forward}`TauCeti.AnnularRing.localizedEval_eq_localizedEval₂`: comparison lemmas relating the
+  specialized evaluations to {forward (full := TauCeti.AnnularRing.eval₂)}`eval₂` and
+  {forward (full := TauCeti.AnnularRing.localizedEval₂)}`localizedEval₂`.
+* {forward}`TauCeti.AnnularRing.continuous_localizedEval₂`: continuity for any additive group
+  topology on $`H[1/T]` with zero-neighbourhood basis $`T^n H`.
+* {forward}`TauCeti.AnnularRing.not_exists_padic_annulus`: $`\mathbb{Q}_p` has no points in the open
+  annulus.
 
 ## References
 
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), §§2–3.
 -/
 
@@ -91,15 +108,15 @@ section Eval₂
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Any constant `C` satisfying `∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖` is nonnegative. -/
+/-- Any constant {lean}`C` satisfying {lean}`∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖` is nonnegative. -/
 private theorem bound_nonneg {K : Type*} [SeminormedRing K] {f : ℤ_[p] →+* K} {C : ℝ}
     (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖) : 0 ≤ C := by
   have h := hC 1
   simp only [norm_one, mul_one] at h
   exact (norm_nonneg _).trans h
 
-/-- Uniform geometric bound on a term `‖x.coeff m‖ * r ^ |m|` using `r₀` in nonnegative degrees
-and `r₁` in negative degrees. -/
+/-- Uniform geometric bound on a term $`\|\operatorname{coeff}(x, m)\| \cdot r^{|m|}` using
+{lean}`r₀` in nonnegative degrees and {lean}`r₁` in negative degrees. -/
 private theorem norm_coeff_mul_le (x : AnnularRing p) {r₀ r₁ : ℝ} (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁)
     (m : ℤ) :
     ‖x.coeff m‖ * (if 0 ≤ m then r₀ else r₁) ^ m.natAbs ≤ (max r₀ (r₁ / p)) ^ m.natAbs := by
@@ -126,7 +143,7 @@ private theorem norm_coeff_mul_le (x : AnnularRing p) {r₀ r₁ : ℝ} (hr₀ :
           pow_le_pow_left₀ (div_nonneg hr₁ (Nat.cast_pos.mpr (Fact.out : p.Prime).pos).le)
             (le_max_right _ _) _
 
-/-- Uniform geometric bound on every term `f(d_m) t ^ m` for `x ∈ H`. -/
+/-- Uniform geometric bound on every term $`f(d_m) t^m` for $`x \in H`. -/
 private theorem norm_term_le {K : Type*} [SeminormedRing K] {f : ℤ_[p] →+* K} {C : ℝ}
     (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖) (t : Kˣ) (x : AnnularRing p) (m : ℤ) :
     ‖f (x.coeff m) * ((t ^ m : Kˣ) : K)‖ ≤
@@ -160,7 +177,8 @@ private theorem norm_term_le {K : Type*} [SeminormedRing K] {f : ℤ_[p] →+* K
       _ ≤ C * (max ‖(t : K)‖ (‖((t⁻¹ : Kˣ) : K)‖ / p)) ^ m.natAbs :=
           mul_le_mul_of_nonneg_left (norm_coeff_mul_le x (norm_nonneg _) (norm_nonneg _) m) hC0
 
-/-- The joint geometric ratio `max ‖t‖ (‖t⁻¹‖ / p)` on the open annulus lies in `[0, 1)`. -/
+/-- The joint geometric ratio $`\max \|t\| (\|t^{-1}\| / p)` on the open annulus lies in $`[0, 1)`.
+-/
 private theorem annulus_radius_bounds {K : Type*} [SeminormedRing K] {t : Kˣ}
     (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) :
     0 ≤ max ‖(t : K)‖ (‖((t⁻¹ : Kˣ) : K)‖ / p) ∧
@@ -168,8 +186,8 @@ private theorem annulus_radius_bounds {K : Type*} [SeminormedRing K] {t : Kˣ}
   ⟨le_trans (norm_nonneg _) (le_max_left _ _),
     max_lt ht ((div_lt_one (Nat.cast_pos.mpr (Fact.out : p.Prime).pos)).2 htinv)⟩
 
-/-- The norms `‖f(x.coeff m) * t ^ m‖` are summable over `ℤ` whenever `f` is bounded and
-`‖t‖ < 1`, `‖t⁻¹‖ < p`. -/
+/-- The norms $`\|f(\operatorname{coeff}(x, m)) \cdot t^m\|` are summable over $`\mathbb{Z}`
+whenever {lean}`f` is bounded and $`\|t\| < 1`, $`\|t^{-1}\| < p`. -/
 theorem summable_norm_eval₂ {K : Type*} [SeminormedRing K] (f : ℤ_[p] →+* K)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) (x : AnnularRing p) :
@@ -179,8 +197,8 @@ theorem summable_norm_eval₂ {K : Type*} [SeminormedRing K] (f : ℤ_[p] →+* 
   exact Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (norm_term_le hC t x)
     ((summable_pow_natAbs hρ0 hρ1).mul_left C)
 
-/-- The bilateral series `∑_{m ∈ ℤ} f(x.coeff m) * t ^ m` converges in `K` whenever `‖t‖ < 1` and
-`‖t⁻¹‖ < p`. -/
+/-- The bilateral series $`\sum_{m \in \mathbb{Z}} f(\operatorname{coeff}(x, m)) \cdot t^m`
+converges in {lean}`K` whenever $`\|t\| < 1` and $`\|t^{-1}\| < p`. -/
 theorem summable_eval₂ {K : Type*} [SeminormedRing K] [CompleteSpace K] (f : ℤ_[p] →+* K)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) (x : AnnularRing p) :
@@ -189,7 +207,7 @@ theorem summable_eval₂ {K : Type*} [SeminormedRing K] [CompleteSpace K] (f : �
 
 variable {K : Type*} [NormedRing K] [CompleteSpace K]
 
-/-- Multiplicativity of the bilateral evaluation series on `AnnularRing p`. -/
+/-- Multiplicativity of the bilateral evaluation series on {lean}`AnnularRing p`. -/
 private theorem eval₂_mul (f : ℤ_[p] →+* K) (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) (x y : AnnularRing p) :
     (∑' m : ℤ, f ((x * y).coeff m) * ((t ^ m : Kˣ) : K)) =
@@ -217,9 +235,9 @@ private theorem eval₂_mul (f : ℤ_[p] →+* K) (hf : ∃ C : ℝ, ∀ a : ℤ
     (PadicInt.commute_ringHom_of_continuous hf_cont (y.coeff (m - i)) ((t ^ i : Kˣ) : K)).symm
   rw [map_mul, ← ht_add, mul_assoc, ← mul_assoc ((t ^ i : Kˣ) : K), hcomm, mul_assoc, mul_assoc]
 
-/-- The evaluation ring homomorphism `H = ℤ_p⟦T, p/T⟧ →+* K` sending `∑ d_m T ^ m` to
-`∑ f(d_m) t ^ m`, for any bounded `f : ℤ_[p] →+* K` and any unit `t : Kˣ` with `‖t‖ < 1` and
-`‖t⁻¹‖ < p`. -/
+/-- The evaluation ring homomorphism from $`H = \mathbb{Z}_p[\![T, p/T]\!]` to $`K` sending
+$`\sum d_m T^m` to $`\sum f(d_m) t^m`, for any bounded {lean}`f : ℤ_[p] →+* K` and any unit
+$`t : K^x` with $`\|t\| < 1` and $`\|t^{-1}\| < p`. -/
 def eval₂ (f : ℤ_[p] →+* K) (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) : AnnularRing p →+* K where
   toFun x := ∑' m : ℤ, f (x.coeff m) * ((t ^ m : Kˣ) : K)
@@ -235,13 +253,13 @@ def eval₂ (f : ℤ_[p] →+* K) (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ 
 variable (f : ℤ_[p] →+* K) (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
   (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p)
 
-/-- The evaluation `eval₂ f hf t ht htinv x` is the bilateral series
-`∑' m : ℤ, f (x.coeff m) * t ^ m`. -/
+/-- The evaluation {lean}`eval₂ f hf t ht htinv x` is the bilateral series
+{lean}`∑' m : ℤ, f (x.coeff m) * ((t ^ m : Kˣ) : K)`. -/
 theorem eval₂_apply (x : AnnularRing p) :
     eval₂ f hf t ht htinv x = ∑' m : ℤ, f (x.coeff m) * ((t ^ m : Kˣ) : K) := (rfl)
 
-/-- The bilateral series `∑_{m ∈ ℤ} f (x.coeff m) * t ^ m` converges to
-`eval₂ f hf t ht htinv x`. -/
+/-- The bilateral series $`\sum_{m \in \mathbb{Z}} f(\operatorname{coeff}(x, m)) \cdot t^m`
+converges to {lean}`eval₂ f hf t ht htinv x`. -/
 theorem hasSum_eval₂ (x : AnnularRing p) :
     HasSum (fun m : ℤ ↦ f (x.coeff m) * ((t ^ m : Kˣ) : K)) (eval₂ f hf t ht htinv x) :=
   (summable_eval₂ f hf t ht htinv x).hasSum
@@ -259,8 +277,8 @@ theorem hasSum_eval₂ (x : AnnularRing p) :
   rw [eval₂_apply, tsum_eq_single (-1 : ℤ) (fun m hm ↦ by simp [coeff_U, hm])]
   simp [coeff_U]
 
-/-- Evaluating a power series `g(T) ∈ H` gives the convergent power series `∑_{n ≥ 0} f(a_n) t ^ n`
-in `K`. -/
+/-- Evaluating a power series $`g(T) \in H` gives the convergent power series
+$`\sum_{n \ge 0} f(a_n) t^n` in {lean}`K`. -/
 theorem eval₂_ofPowerSeriesT (g : PowerSeries ℤ_[p]) :
     eval₂ f hf t ht htinv (ofPowerSeriesT g) =
       ∑' n : ℕ, f (PowerSeries.coeff n g) * (t : K) ^ n := by
@@ -276,8 +294,8 @@ theorem eval₂_ofPowerSeriesT (g : PowerSeries ℤ_[p]) :
       exact hm
   · simp [coeff_ofPowerSeriesT_natCast]
 
-/-- Evaluating a power series `g(U) ∈ H` gives the convergent power series
-`∑_{n ≥ 0} f(b_n) (p t⁻¹) ^ n` in `K`. -/
+/-- Evaluating a power series $`g(U) \in H` gives the convergent power series
+$`\sum_{n \ge 0} f(b_n) (p t^{-1})^n` in {lean}`K`. -/
 theorem eval₂_ofPowerSeriesU (g : PowerSeries ℤ_[p]) :
     eval₂ f hf t ht htinv (ofPowerSeriesU g) =
       ∑' n : ℕ, f (PowerSeries.coeff n g) * ((p : K) * ((t⁻¹ : Kˣ) : K)) ^ n := by
@@ -302,8 +320,9 @@ theorem eval₂_ofPowerSeriesU (g : PowerSeries ℤ_[p]) :
       exact hm
   · rw [coeff_ofPowerSeriesU_neg_natCast, hterm]
 
-/-- Uniform ultrametric bound on `eval₂` over the integral ring `H`: if `‖f a‖ ≤ C * ‖a‖` for all
-`a ∈ ℤ_p`, then `‖eval₂ x‖ ≤ C` for every `x ∈ H`. -/
+/-- Uniform ultrametric bound on {name}`eval₂` over the integral ring $`H`: if
+$`\|f(a)\| \le C \cdot \|a\|` for all $`a \in \mathbb{Z}_p`, then
+$`\|\operatorname{eval}_2(x)\| \le C` for every $`x \in H`. -/
 theorem norm_eval₂_le [IsUltrametricDist K] {C : ℝ} (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (x : AnnularRing p) : ‖eval₂ f hf t ht htinv x‖ ≤ C := by
   have hC0 : 0 ≤ C := bound_nonneg hC
@@ -311,7 +330,7 @@ theorem norm_eval₂_le [IsUltrametricDist K] {C : ℝ} (hC : ∀ a : ℤ_[p], �
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hC0 fun m ↦ ?_
   exact (norm_term_le hC t x m).trans (mul_le_of_le_one_right hC0 (pow_le_one₀ hρ0 hρ1.le))
 
-/-- Uniform geometric-series bound on `eval₂` over `H` without ultrametricity. -/
+/-- Uniform geometric-series bound on {name}`eval₂` over $`H` without ultrametricity. -/
 theorem exists_norm_eval₂_le :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ a : AnnularRing p, ‖eval₂ f hf t ht htinv a‖ ≤ M := by
   obtain ⟨C, hC⟩ := hf
@@ -324,7 +343,8 @@ theorem exists_norm_eval₂_le :
       (summable_norm_eval₂ f ⟨C, hC⟩ t ht htinv a).tsum_le_tsum (norm_term_le hC t a) hgeom⟩
 
 omit [CompleteSpace K] in
-/-- Any ring homomorphism `φ : H →+* K` sending `T` to `t` sends `U` to `p * t⁻¹`. -/
+/-- Any ring homomorphism {lean}`φ` from $`H` to $`K` sending {name}`T` to {lean}`t` sends {name}`U`
+to $`p \cdot t^{-1}`. -/
 private theorem map_U_of_map_T {t : Kˣ} (φ : AnnularRing p →+* K) (hφ_T : φ T = (t : K)) :
     φ U = (p : K) * ((t⁻¹ : Kˣ) : K) := by
   have hTU : φ T * φ U = (p : K) := by rw [← map_mul, T_mul_U, map_natCast]
@@ -333,21 +353,21 @@ private theorem map_U_of_map_T {t : Kˣ} (φ : AnnularRing p →+* K) (hφ_T : �
     _ = ((t⁻¹ : Kˣ) : K) * (p : K) := by rw [← hφ_T, hTU]
     _ = (p : K) * ((t⁻¹ : Kˣ) : K) := (Nat.cast_commute p _).symm.eq
 
-/-- Degree-`N` polynomial truncation of `x ∈ H` in its normal form `f₀(T) + U g₀(U)`. -/
+/-- Degree-{lean}`N` polynomial truncation of $`x \in H` in its normal form $`f_0(T) + U g_0(U)`. -/
 private def truncPart (x : AnnularRing p) (N : ℕ) : AnnularRing p :=
   ofPowerSeriesT ((normalForm.symm x).1.trunc (N + 1) : PowerSeries ℤ_[p]) +
     U * ofPowerSeriesU ((normalForm.symm x).2.trunc N : PowerSeries ℤ_[p])
 
-/-- Shifted positive-degree tail of `x ∈ H` beyond `T ^ (N + 1)`. -/
+/-- Shifted positive-degree tail of $`x \in H` beyond $`T^{N + 1}`. -/
 private def truncTailPos (x : AnnularRing p) (N : ℕ) : AnnularRing p :=
   ofPowerSeriesT (PowerSeries.mk fun i ↦ PowerSeries.coeff (i + (N + 1)) (normalForm.symm x).1)
 
-/-- Shifted negative-degree tail of `x ∈ H` beyond `U ^ (N + 1)`. -/
+/-- Shifted negative-degree tail of $`x \in H` beyond $`U^{N + 1}`. -/
 private def truncTailNeg (x : AnnularRing p) (N : ℕ) : AnnularRing p :=
   ofPowerSeriesU (PowerSeries.mk fun i ↦ PowerSeries.coeff (i + N) (normalForm.symm x).2)
 
-/-- Truncation decomposition `x = truncPart x N + T ^ (N + 1) * truncTailPos x N +
-U ^ (N + 1) * truncTailNeg x N`. -/
+/-- Truncation decomposition
+{lean}`x = truncPart x N + T ^ (N + 1) * truncTailPos x N + U ^ (N + 1) * truncTailNeg x N`. -/
 private theorem eq_truncPart_add_tail (x : AnnularRing p) (N : ℕ) :
     x = truncPart x N + T ^ (N + 1) * truncTailPos x N + U ^ (N + 1) * truncTailNeg x N := by
   set f₀ := (normalForm.symm x).1
@@ -369,8 +389,9 @@ private theorem eq_truncPart_add_tail (x : AnnularRing p) (N : ℕ) :
       abel
 
 omit [CompleteSpace K] in
-/-- Two ring homomorphisms `H →+* K` that agree on `ℤ_[p]` and on `g X` agree on polynomial
-images under an `AlgHom` `g : ℤ_[p]⟦X⟧ →ₐ[ℤ_[p]] H`. -/
+/-- Two ring homomorphisms from $`H` to $`K` that agree on $`\mathbb{Z}_p` and on $`g(X)` agree on
+polynomial images under an {name}`AlgHom` $`g` from $`\mathbb{Z}_p[\![X]\!]` to $`H` over
+$`\mathbb{Z}_p`. -/
 private theorem comp_ofPowerSeries_eq {g : PowerSeries ℤ_[p] →ₐ[ℤ_[p]] AnnularRing p}
     (φ ψ : AnnularRing p →+* K)
     (h_alg : ∀ c : ℤ_[p],
@@ -384,8 +405,8 @@ private theorem comp_ofPowerSeries_eq {g : PowerSeries ℤ_[p] →ₐ[ℤ_[p]] A
       AlgHom.commutes, h_alg]
   · simp [Polynomial.coeToPowerSeries.ringHom_apply, h_X]
 
-/-- Any ring homomorphism `φ : H →+* K` extending `f` and sending `T ↦ t` agrees with `eval₂` on
-every truncation `truncPart x N`. -/
+/-- Any ring homomorphism {lean}`φ` from $`H` to $`K` extending {lean}`f` and sending $`T \mapsto t`
+agrees with {name}`eval₂` on every truncation {lean}`truncPart x N`. -/
 private theorem map_truncPart_eq (φ : AnnularRing p →+* K)
     (hφ_alg : ∀ c : ℤ_[p], φ (algebraMap ℤ_[p] (AnnularRing p) c) = f c)
     (hφ_T : φ T = (t : K)) (hφ_U : φ U = (p : K) * ((t⁻¹ : Kˣ) : K))
@@ -407,7 +428,7 @@ private theorem map_truncPart_eq (φ : AnnularRing p →+* K)
   simp only [truncPart, map_add, map_mul, hφ_U, eval₂_U, hT, hU]
 
 omit [CompleteSpace K] in
-/-- Power-decay estimate on `T ^ N * y` for any ring homomorphism sending `T ↦ t`. -/
+/-- Power-decay estimate on $`T^N \cdot y` for any ring homomorphism sending $`T \mapsto t`. -/
 private theorem norm_map_T_pow_mul_le {t : Kˣ} (ψ : AnnularRing p →+* K) (hψ_T : ψ T = (t : K))
     (N : ℕ) {y : AnnularRing p} {R : ℝ} (hR : ‖ψ y‖ ≤ R) :
     ‖ψ (T ^ N * y)‖ ≤ ‖(t : K)‖ ^ N * R := by
@@ -419,7 +440,8 @@ private theorem norm_map_T_pow_mul_le {t : Kˣ} (ψ : AnnularRing p →+* K) (h�
         (pow_nonneg (norm_nonneg _) _))
 
 omit [CompleteSpace K] in
-/-- Power-decay estimate on `U ^ (N + 1) * y` for any ring homomorphism sending `U ↦ p * t⁻¹`. -/
+/-- Power-decay estimate on $`U^{N + 1} \cdot y` for any ring homomorphism sending
+$`U \mapsto p \cdot t^{-1}`. -/
 private theorem norm_map_U_pow_mul_le {C : ℝ} (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖) {t : Kˣ}
     (ψ : AnnularRing p →+* K) (hψ_U : ψ U = (p : K) * ((t⁻¹ : Kˣ) : K))
     (N : ℕ) {y : AnnularRing p} {R : ℝ} (hR : ‖ψ y‖ ≤ R) :
@@ -440,8 +462,8 @@ private theorem norm_map_U_pow_mul_le {C : ℝ} (hC : ∀ a : ℤ_[p], ‖f a‖
           rw [← mul_pow, mul_comm ((p : ℝ)⁻¹), ← div_eq_mul_inv]
   exact (norm_mul_le _ _).trans (mul_le_mul hUpow hR (norm_nonneg _) (by positivity))
 
-/-- Per-degree approximation estimate between `eval₂` and any bounded homomorphism `φ` agreeing
-with `f` on `ℤ_[p]` and sending `T ↦ t`. -/
+/-- Per-degree approximation estimate between {name}`eval₂` and any bounded homomorphism {lean}`φ`
+agreeing with {lean}`f` on $`\mathbb{Z}_p` and sending $`T \mapsto t`. -/
 private theorem norm_sub_eval₂_le_of_bound {C B M : ℝ}
     (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (φ : AnnularRing p →+* K) (hφ_bdd : ∀ x : AnnularRing p, ‖φ x‖ ≤ B)
@@ -483,8 +505,9 @@ private theorem norm_sub_eval₂_le_of_bound {C B M : ℝ}
             C * (‖((t⁻¹ : Kˣ) : K)‖ / p) ^ (N + 1) * M) := add_le_add h1 h2
     _ = (‖(t : K)‖ ^ (N + 1) + C * (‖((t⁻¹ : Kˣ) : K)‖ / p) ^ (N + 1)) * (B + M) := by ring
 
-/-- **Uniqueness on `H`**: any ring homomorphism `φ : AnnularRing p →+* K` bounded on `H` that
-agrees with `f` on `ℤ_p` and sends `T` to `t` equals `eval₂ f hf t ht htinv`. -/
+/-- *Uniqueness on $`H`*: any ring homomorphism {lean}`φ : AnnularRing p →+* K` bounded on $`H` that
+agrees with {lean}`f` on $`\mathbb{Z}_p` and sends {name}`T` to {lean}`t` equals
+{lean}`eval₂ f hf t ht htinv`. -/
 theorem eq_eval₂_of_bound (φ : AnnularRing p →+* K) {B : ℝ}
     (hφ_bdd : ∀ x : AnnularRing p, ‖φ x‖ ≤ B)
     (hφ_alg : ∀ c : ℤ_[p], φ (algebraMap ℤ_[p] (AnnularRing p) c) = f c)
@@ -510,14 +533,14 @@ theorem eq_eval₂_of_bound (φ : AnnularRing p →+* K) {B : ℝ}
       (norm_sub_eval₂_le_of_bound f t ht htinv hC φ hφ_bdd hM hφ_alg hφ_T x)
   exact sub_eq_zero.mp (norm_le_zero_iff.mp hle0)
 
-/-! ### Extension to `H[1/T]` and `T`-adic continuity -/
+/-! ### Extension to $`H[1/T]` and {name}`T`-adic continuity -/
 
 section LocalizedEval₂
 
 variable {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A]
 
-/-- The unique extension of `eval₂` to any localization `A = H[1/T]` away from `T`. -/
+/-- The unique extension of {name}`eval₂` to any localization $`A = H[1/T]` away from {name}`T`. -/
 def localizedEval₂ : A →+* K :=
   IsLocalization.Away.liftNoncomm (T : AnnularRing p) (eval₂ f hf t ht htinv) <| by
     rw [eval₂_T]
@@ -527,7 +550,8 @@ def localizedEval₂ : A →+* K :=
     localizedEval₂ f hf t ht htinv (algebraMap (AnnularRing p) A a) = eval₂ f hf t ht htinv a :=
   IsLocalization.Away.liftNoncomm_eq (T : AnnularRing p) _ _ a
 
-/-- On integer powers of the unit `T` in `H[1/T]`, `localizedEval₂` evaluates `T ^ k` to `t ^ k`. -/
+/-- On integer powers of the unit {name}`T` in $`H[1/T]`, {name}`localizedEval₂` evaluates $`T^k` to
+$`t^k`. -/
 @[simp] theorem localizedEval₂_T_zpow (k : ℤ) :
     localizedEval₂ f hf t ht htinv
         (((IsLocalization.Away.algebraMap_isUnit (T : AnnularRing p)).unit ^ k : Aˣ) : A) =
@@ -542,8 +566,9 @@ def localizedEval₂ : A →+* K :=
   rw [hu] at hmap
   simpa only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass] using hmap
 
-/-- For every `x ∈ H[1/T]`, the norms of the terms in the bilateral series
-`∑_{m ∈ ℤ} f(localizedCoeff p x m) * t ^ m` are summable over `ℤ`. -/
+/-- For every $`x \in H[1/T]`, the norms of the terms in the bilateral series
+$`\sum_{m \in \mathbb{Z}} f(\operatorname{localizedCoeff}(p, x, m)) \cdot t^m` are summable over
+$`\mathbb{Z}`. -/
 theorem summable_norm_localizedEval₂ {K : Type*} [SeminormedRing K] (f : ℤ_[p] →+* K)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖)
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) (x : A) :
@@ -560,8 +585,9 @@ theorem summable_norm_localizedEval₂ {K : Type*} [SeminormedRing K] (f : ℤ_[
   rw [localizedCoeff_eq_of_mul_pow ha m, ht_eq, ← mul_assoc]
   exact norm_mul_le _ _
 
-/-- For every `x ∈ H[1/T]`, the bilateral series `∑_{m ∈ ℤ} f(localizedCoeff p x m) * t ^ m`
-converges to `localizedEval₂ x`. -/
+/-- For every $`x \in H[1/T]`, the bilateral series
+$`\sum_{m \in \mathbb{Z}} f(\operatorname{localizedCoeff}(p, x, m)) \cdot t^m` converges to
+$`\operatorname{localizedEval}_2(x)`. -/
 theorem hasSum_localizedEval₂ (x : A) :
     HasSum (fun m : ℤ ↦ f (localizedCoeff p x m) * ((t ^ m : Kˣ) : K))
       (localizedEval₂ f hf t ht htinv x) := by
@@ -585,14 +611,15 @@ theorem hasSum_localizedEval₂ (x : A) :
     add_neg_cancel_right]
   rw [localizedCoeff_eq_of_mul_pow ha m]
 
-/-- On `H[1/T]`, `localizedEval₂` is given by the bilateral series
-`∑' m : ℤ, f (localizedCoeff p x m) * t ^ m`. -/
+/-- On $`H[1/T]`, {name}`localizedEval₂` is given by the bilateral series
+{lean}`∑' m : ℤ, f (localizedCoeff p x m) * ((t ^ m : Kˣ) : K)`. -/
 theorem localizedEval₂_eq_tsum (x : A) :
     localizedEval₂ f hf t ht htinv x =
       ∑' m : ℤ, f (localizedCoeff p x m) * ((t ^ m : Kˣ) : K) :=
   (hasSum_localizedEval₂ f hf t ht htinv x).tsum_eq.symm
 
-/-- Shared power-decay estimate on `T ^ N H` from an arbitrary uniform bound on `eval₂` over `H`. -/
+/-- Shared power-decay estimate on $`T^N H` from an arbitrary uniform bound on {name}`eval₂` over
+$`H`. -/
 private theorem norm_localizedEval₂_le_of_mem_awayNhd_of_bound {M : ℝ}
     (hM : ∀ a : AnnularRing p, ‖eval₂ f hf t ht htinv a‖ ≤ M) {N : ℕ} {x : A}
     (hx : x ∈ Huber.awayNhd (T : AnnularRing p) A N) :
@@ -602,8 +629,8 @@ private theorem norm_localizedEval₂_le_of_mem_awayNhd_of_bound {M : ℝ}
   exact (norm_map_T_pow_mul_le (eval₂ f hf t ht htinv) (eval₂_T f hf t ht htinv) N
     (hM a)).trans_eq (mul_comm _ _)
 
-/-- On the basic `T`-adic neighbourhood `T ^ N H`, the ultrametric evaluation `localizedEval₂` is
-bounded by `C * ‖t‖ ^ N`. -/
+/-- On the basic {name}`T`-adic neighbourhood $`T^N H`, the ultrametric evaluation
+{name}`localizedEval₂` is bounded by $`C \cdot \|t\|^N`. -/
 theorem norm_localizedEval₂_le_of_mem_awayNhd [IsUltrametricDist K] {C : ℝ}
     (hC : ∀ a : ℤ_[p], ‖f a‖ ≤ C * ‖a‖) {N : ℕ} {x : A}
     (hx : x ∈ Huber.awayNhd (T : AnnularRing p) A N) :
@@ -611,8 +638,8 @@ theorem norm_localizedEval₂_le_of_mem_awayNhd [IsUltrametricDist K] {C : ℝ}
   norm_localizedEval₂_le_of_mem_awayNhd_of_bound f hf t ht htinv
     (norm_eval₂_le f hf t ht htinv hC) hx
 
-/-- Every annulus evaluation `H[1/T] →+* K` is continuous for any additive group topology on
-`H[1/T]` whose neighbourhoods of zero have basis `T ^ n H`. -/
+/-- Every annulus evaluation from $`H[1/T]` to $`K` is continuous for any additive group topology on
+$`H[1/T]` whose neighbourhoods of zero have basis $`T^n H`. -/
 theorem continuous_localizedEval₂ [TopologicalSpace A] [IsTopologicalAddGroup A]
     (hb : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun n ↦
       (Huber.awayNhd (T : AnnularRing p) A n : Set A)) :
@@ -629,8 +656,9 @@ theorem continuous_localizedEval₂ [TopologicalSpace A] [IsTopologicalAddGroup 
   rw [dist_zero_right, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass]
   exact (norm_localizedEval₂_le_of_mem_awayNhd_of_bound f hf t ht htinv hM hx).trans_lt hN
 
-/-- **Uniqueness on `H[1/T]`**: any `T`-adically continuous ring homomorphism `ψ : H[1/T] →+* K`
-that agrees with `f` on `ℤ_p` and sends `T` to `t` equals `localizedEval₂ f hf t ht htinv`. -/
+/-- *Uniqueness on $`H[1/T]`*: any {name}`T`-adically continuous ring homomorphism {lean}`ψ` from
+$`H[1/T]` to $`K` that agrees with {lean}`f` on $`\mathbb{Z}_p` and sends {name}`T` to {lean}`t`
+equals {lean}`localizedEval₂ f hf t ht htinv (A := A)`. -/
 theorem eq_localizedEval₂_of_continuous [TopologicalSpace A]
     (hb : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun n ↦
       (Huber.awayNhd (T : AnnularRing p) A n : Set A))
@@ -663,7 +691,7 @@ end LocalizedEval₂
 
 end Eval₂
 
-/-! ### `ℤ_p`-algebra evaluations under `[IsBoundedSMul ℤ_[p] K]` -/
+/-! ### $`\mathbb{Z}_p`-algebra evaluations under {name}`IsBoundedSMul` -/
 
 section EvalAlgHom
 
@@ -671,26 +699,26 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedRing K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [CompleteSpace K]
 
 omit [CompleteSpace K] in
-/-- Real-valued bound on `algebraMap ℤ_[p] K` derived from `[IsBoundedSMul ℤ_[p] K]`. -/
+/-- Real-valued bound on {lean}`algebraMap ℤ_[p] K` derived from {lean}`[IsBoundedSMul ℤ_[p] K]`. -/
 private theorem exists_norm_algebraMap_le :
     ∃ C : ℝ, ∀ a : ℤ_[p], ‖algebraMap ℤ_[p] K a‖ ≤ C * ‖a‖ :=
   (TauCeti.exists_norm_algebraMap_le_of_norm_smul_le (R := ℤ_[p]) (S := K)
     ⟨1, fun r s ↦ by simpa using norm_smul_le r s⟩).elim fun C hC ↦ ⟨C, hC⟩
 
-/-- The `ℤ_p`-algebra evaluation `H →ₐ[ℤ_[p]] K` at a unit `t : Kˣ` with `‖t‖ < 1` and
-`‖t⁻¹‖ < p`. -/
+/-- The $`\mathbb{Z}_p`-algebra evaluation from $`H` to $`K` at a unit $`t : K^x` with $`\|t\| < 1`
+and $`\|t^{-1}\| < p`. -/
 def evalAlgHom (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) :
     AnnularRing p →ₐ[ℤ_[p]] K :=
   { eval₂ (algebraMap ℤ_[p] K) exists_norm_algebraMap_le t ht htinv with
     commutes' := eval₂_algebraMap (algebraMap ℤ_[p] K) exists_norm_algebraMap_le t ht htinv }
 
-/-- The underlying ring homomorphism of `evalAlgHom` is `eval₂ (algebraMap ℤ_[p] K)`. -/
+/-- The underlying ring homomorphism of {name}`evalAlgHom` is {lean}`eval₂ (algebraMap ℤ_[p] K)`. -/
 theorem evalAlgHom_toRingHom (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖algebraMap ℤ_[p] K a‖ ≤ C * ‖a‖) :
     (evalAlgHom t ht htinv).toRingHom = eval₂ (algebraMap ℤ_[p] K) hf t ht htinv := (rfl)
 
-/-- The `ℤ_p`-algebra evaluation `evalAlgHom` sends `x` to
-`∑' m : ℤ, algebraMap ℤ_[p] K (x.coeff m) * t ^ m`. -/
+/-- The $`\mathbb{Z}_p`-algebra evaluation {name}`evalAlgHom` sends {lean}`x` to
+{lean}`∑' m : ℤ, algebraMap ℤ_[p] K (x.coeff m) * ((t ^ m : Kˣ) : K)`. -/
 theorem evalAlgHom_apply (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p)
     (x : AnnularRing p) :
     evalAlgHom t ht htinv x = ∑' m : ℤ, algebraMap ℤ_[p] K (x.coeff m) * ((t ^ m : Kˣ) : K) :=
@@ -704,8 +732,8 @@ theorem evalAlgHom_apply (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹
     evalAlgHom t ht htinv U = (p : K) * ((t⁻¹ : Kˣ) : K) :=
   eval₂_U (algebraMap ℤ_[p] K) exists_norm_algebraMap_le t ht htinv
 
-/-- The `ℤ_p`-algebra evaluation `H[1/T] →ₐ[ℤ_[p]] K` at a unit `t : Kˣ` with `‖t‖ < 1` and
-`‖t⁻¹‖ < p`. -/
+/-- The $`\mathbb{Z}_p`-algebra evaluation from $`H[1/T]` to $`K` at a unit $`t : K^x` with
+$`\|t\| < 1` and $`\|t^{-1}\| < p`. -/
 def localizedEvalAlgHom {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
     [IsLocalization.Away (T : AnnularRing p) A] [Algebra ℤ_[p] A]
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p) : A →ₐ[ℤ_[p]] K :=
@@ -716,8 +744,8 @@ def localizedEvalAlgHom {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
         DFunLike.congr_fun (ringHom_padicInt_eq (algebraMap ℤ_[p] A)) c
       rw [RingHom.toFun_eq_coe, hmap, localizedEval₂_algebraMap, eval₂_algebraMap] }
 
-/-- The underlying ring homomorphism of `localizedEvalAlgHom` is
-`localizedEval₂ (algebraMap ℤ_[p] K)`. -/
+/-- The underlying ring homomorphism of {name}`localizedEvalAlgHom` is
+{lean}`localizedEval₂ (algebraMap ℤ_[p] K)`. -/
 theorem localizedEvalAlgHom_toRingHom {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
     [IsLocalization.Away (T : AnnularRing p) A] [Algebra ℤ_[p] A]
     (t : Kˣ) (ht : ‖(t : K)‖ < 1) (htinv : ‖((t⁻¹ : Kˣ) : K)‖ < p)
@@ -734,7 +762,7 @@ theorem localizedEvalAlgHom_toRingHom {A : Type*} [CommRing A] [Algebra (Annular
 
 end EvalAlgHom
 
-/-! ### Evaluations into complete normed division rings over `ℚ_p` -/
+/-! ### Evaluations into complete normed division rings over $`\mathbb{Q}_p` -/
 
 section Eval
 
@@ -762,15 +790,16 @@ private theorem norm_padicIntAlgebraMap_le_one_mul (a : ℤ_[p]) :
 
 variable [CompleteSpace K]
 
-/-- **Evaluation on the annulus.** For `t` in a complete normed division ring `K` over `ℚ_p`
-(such as `ℂ_[p]`) with `p⁻¹ < ‖t‖ < 1`, the ring homomorphism `∑_m d_m T ^ m ↦ ∑_m d_m t ^ m`
-from the annular coefficient ring, sending `T` to `t` and `U` to `p / t`. -/
+/-- *Evaluation on the annulus.* For {lean}`t` in a complete normed division ring {lean}`K` over
+$`\mathbb{Q}_p` (such as $`\mathbb{C}_p`) with $`p^{-1} < \|t\| < 1`, the ring homomorphism
+$`\sum_m d_m T^m \mapsto \sum_m d_m t^m` from the annular coefficient ring, sending {name}`T` to
+{lean}`t` and {name}`U` to $`p / t`. -/
 def eval (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) : AnnularRing p →+* K :=
   eval₂ (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀)
 
-/-- The specialized evaluation `eval` agrees with `eval₂ (padicIntAlgebraMap p K)` at the
-corresponding unit. -/
+/-- The specialized evaluation {name}`eval` agrees with {lean}`eval₂ (padicIntAlgebraMap p K)` at
+the corresponding unit. -/
 theorem eval_eq_eval₂ (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1)
     (u : Kˣ) (hu : (u : K) = t)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖padicIntAlgebraMap p K a‖ ≤ C * ‖a‖)
@@ -779,7 +808,7 @@ theorem eval_eq_eval₂ (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t
   obtain rfl : u = Units.mk0 t (ne_zero_of_inv_p_lt ht₀) := Units.ext hu
   rfl
 
-/-- The value of `x` at `t` is `∑_m d_m t ^ m`. -/
+/-- The value of {lean}`x` at {lean}`t` is $`\sum_m d_m t^m`. -/
 theorem eval_apply {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (x : AnnularRing p) :
     eval t ht₀ ht₁ x = ∑' m : ℤ, algebraMap ℚ_[p] K (x.coeff m) * t ^ m := by
   refine (eval₂_apply (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
@@ -787,7 +816,7 @@ theorem eval_apply {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ <
   congr 1 with m
   exact padicIntAlgebraMap_mul_mk0_zpow (x.coeff m) ht₀ m
 
-/-- The series `∑_m d_m t ^ m` converges to the value of `x` at `t`. -/
+/-- The series $`\sum_m d_m t^m` converges to the value of {lean}`x` at {lean}`t`. -/
 theorem hasSum_eval {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (x : AnnularRing p) :
     HasSum (fun m : ℤ ↦ algebraMap ℚ_[p] K (x.coeff m) * t ^ m) (eval t ht₀ ht₁ x) := by
   have h := hasSum_eval₂ (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
@@ -801,21 +830,21 @@ theorem hasSum_eval {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ 
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀) c).trans
     (padicIntAlgebraMap_apply c)
 
-/-- The variable `T` evaluates to `t`. -/
+/-- The variable {name}`T` evaluates to {lean}`t`. -/
 @[simp] theorem eval_T {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) :
     eval t ht₀ ht₁ T = t :=
   eval₂_T (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀)
 
-/-- The element `U = p / T` evaluates to `p / t`. -/
+/-- The element $`U = p / T` evaluates to $`p / t`. -/
 @[simp] theorem eval_U {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) :
     eval t ht₀ ht₁ U = (p : K) / t := by
   refine (eval₂_U (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀)).trans ?_
   rw [Units.val_inv_eq_inv_val, Units.val_mk0, div_eq_mul_inv]
 
-/-- Every element of `H` has absolute value at most `1` at every point `t` of the open annulus
-`p⁻¹ < ‖t‖ < 1`. -/
+/-- Every element of $`H` has absolute value at most $`1` at every point {lean}`t` of the open
+annulus $`p^{-1} < \|t\| < 1`. -/
 theorem norm_eval_le_one {t : K} (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (x : AnnularRing p) :
     ‖eval t ht₀ ht₁ x‖ ≤ 1 := by
   have : IsUltrametricDist K := IsUltrametricDist.of_normedAlgebra ℚ_[p]
@@ -828,14 +857,14 @@ section LocalizedEval
 variable {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A]
 
-/-- Evaluation `H[1/T] →+* K` at a point `t` in the open annulus `p⁻¹ < ‖t‖ < 1` of a complete
-normed division ring `K` over `ℚ_[p]`. -/
+/-- Evaluation from $`H[1/T]` to $`K` at a point {lean}`t` in the open annulus $`p^{-1} < \|t\| < 1`
+of a complete normed division ring {lean}`K` over $`\mathbb{Q}_p`. -/
 def localizedEval (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) : A →+* K :=
   localizedEval₂ (padicIntAlgebraMap p K) TauCeti.exists_norm_padicIntAlgebraMap_le
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀)
 
-/-- The specialized evaluation `localizedEval` agrees with `localizedEval₂ (padicIntAlgebraMap p K)`
-at the corresponding unit. -/
+/-- The specialized evaluation {name}`localizedEval` agrees with
+{lean}`localizedEval₂ (padicIntAlgebraMap p K)` at the corresponding unit. -/
 theorem localizedEval_eq_localizedEval₂ (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1)
     (u : Kˣ) (hu : (u : K) = t)
     (hf : ∃ C : ℝ, ∀ a : ℤ_[p], ‖padicIntAlgebraMap p K a‖ ≤ C * ‖a‖)
@@ -860,9 +889,9 @@ theorem localizedEval_eq_localizedEval₂ (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t
     (Units.mk0 t (ne_zero_of_inv_p_lt ht₀)) ht₁ (norm_mk0_inv_lt_p ht₀) k).trans ?_
   rw [Units.val_zpow_eq_zpow_val, Units.val_mk0]
 
-/-- For every `x ∈ H[1/T]`, the bilateral series
-`∑_{m ∈ ℤ} algebraMap ℚ_[p] K (localizedCoeff p x m) * t ^ m` converges to
-`localizedEval t ht₀ ht₁ x`. -/
+/-- For every $`x \in H[1/T]`, the bilateral series
+$`\sum_{m \in \mathbb{Z}} \operatorname{algebraMap}(\operatorname{localizedCoeff}(p, x, m)) \cdot t^m`
+converges to {lean}`localizedEval t ht₀ ht₁ x`. -/
 theorem hasSum_localizedEval (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (x : A) :
     HasSum (fun m : ℤ ↦ algebraMap ℚ_[p] K (localizedCoeff p x m) * t ^ m)
       (localizedEval t ht₀ ht₁ x) := by
@@ -871,7 +900,8 @@ theorem hasSum_localizedEval (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ :
     ht₁ (norm_mk0_inv_lt_p ht₀) x
   exact h.congr_fun fun m ↦ (padicIntAlgebraMap_mul_mk0_zpow (localizedCoeff p x m) ht₀ m).symm
 
-/-- Sharp bound: every element of `T ^ N H` has norm at most `‖t‖ ^ N` under evaluation at `t`. -/
+/-- Sharp bound: every element of $`T^N H` has norm at most $`\|t\|^N` under evaluation at
+{lean}`t`. -/
 theorem norm_localizedEval_le_pow_of_mem_awayNhd (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1)
     {N : ℕ} {x : A} (hx : x ∈ Huber.awayNhd (T : AnnularRing p) A N) :
     ‖localizedEval t ht₀ ht₁ x‖ ≤ ‖t‖ ^ N := by
@@ -882,8 +912,8 @@ theorem norm_localizedEval_le_pow_of_mem_awayNhd (t : K) (ht₀ : (p : ℝ)⁻¹
     ht₁ (norm_mk0_inv_lt_p ht₀)
     norm_padicIntAlgebraMap_le_one_mul hx).trans_eq (by simp)
 
-/-- Evaluation at `t` is continuous for any additive group topology on `H[1/T]` whose
-neighbourhoods of zero have basis `T ^ n H`. -/
+/-- Evaluation at {lean}`t` is continuous for any additive group topology on $`H[1/T]` whose
+neighbourhoods of zero have basis $`T^n H`. -/
 theorem continuous_localizedEval [TopologicalSpace A] [IsTopologicalAddGroup A]
     (hb : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun n ↦
       (Huber.awayNhd (T : AnnularRing p) A n : Set A))
@@ -896,8 +926,8 @@ end LocalizedEval
 
 end Eval
 
-/-- The open annulus `p⁻¹ < ‖t‖ < 1` has no points in `ℚ_[p]`, because the value group of `ℚ_[p]`
-is `p ^ ℤ`. -/
+/-- The open annulus $`p^{-1} < \|t\| < 1` has no points in $`\mathbb{Q}_p`, because the value group
+of $`\mathbb{Q}_p` is $`p^{\mathbb{Z}}`. -/
 theorem not_exists_padic_annulus (p : ℕ) [Fact (Nat.Prime p)] :
     ¬ ∃ t : ℚ_[p], (p : ℝ)⁻¹ < ‖t‖ ∧ ‖t‖ < 1 := by
   rintro ⟨t, ht₀, ht₁⟩

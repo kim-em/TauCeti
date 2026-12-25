@@ -13,48 +13,65 @@ import Mathlib.Tactic.Ring
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 import TauCeti.NumberTheory.Padics.Complex.TateTwist
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois invariants of de Rham-type discrete valuation rings
 
-Let `p` be a prime, `Γ` a group with `j : Γ →* Gal(PadicAlgCl p / ℚ_p)` having open image
-(`Set.range j ∈ 𝓝 1`), and `K_Γ = IntermediateField.fixedField j.range`. For a discrete valuation
-ring `R` with fraction field `K`, a `Γ`-action compatible with `algebraMap R K`, a `Γ`-equivariant
-residue map `θ : R →+* ℂ_p`, a `Γ`-equivariant section `ι : PadicAlgCl p →+* R` of `θ`, and a
-uniformizer `t` with `g • t = ι (χ(j g)) * t` (as in `B_dR⁺ ⊂ B_dR`), any `x ∈ K` with
-`g • x - x ∈ S` for an `R`-submodule `S ≤ K` satisfies `x - algebraMap R K (ι a) ∈ S` for some
-`a ∈ K_Γ`. Taking `S = ⊥`, the `Γ`-invariants of `K` are precisely the image of `K_Γ`.
+Let $`p` be a prime, $`\Gamma` a group with
+$`j : \Gamma \to \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` (a monoid
+homomorphism) having open image ($`\operatorname{range}(j)` is a neighborhood of $`1`), and
+$`K_{\Gamma}` the {name}`IntermediateField.fixedField` of the range of $`j`. For a discrete
+valuation ring $`R` with fraction field $`K`, a $`\Gamma`-action compatible with {name}`algebraMap`
+from $`R` to $`K`, a $`\Gamma`-equivariant residue map $`\theta` (a ring homomorphism from $`R` to
+$`\mathbb{C}_p`), a $`\Gamma`-equivariant section $`\iota` (a ring homomorphism from
+$`\operatorname{PadicAlgCl}(p)` to $`R`) of $`\theta`, and a uniformizer $`t` with
+$`g \cdot t = \iota(\chi(j(g))) \cdot t` (as in $`B_{\mathrm{dR}}^+ \subset B_{\mathrm{dR}}`), any
+$`x \in K` with $`g \cdot x - x \in S` for an $`R`-submodule $`S \le K` satisfies
+$`x - \operatorname{algebraMap}(R, K)(\iota(a)) \in S` for some $`a \in K_{\Gamma}`. Taking
+$`S = \bot`, the $`\Gamma`-invariants of $`K` are precisely the image of $`K_{\Gamma}`.
 
 ## Main results
 
-* `TauCeti.PadicComplex.map_eq_zero_of_smul_eq_cyclotomicCharacter_mul`: when `j` has open image,
-  an equivariant map `θ : R →+* ℂ_p` kills any element `t : R` transforming by the cyclotomic
-  character through a section `ι` of `θ`.
-* `TauCeti.PadicComplex.maximalIdeal_le_ker_of_smul_eq_cyclotomicCharacter_mul`: in a DVR, when
-  `j` has open image and a uniformizer transforms by the cyclotomic character through a section
-  `ι` of an equivariant map `θ : R →+* ℂ_p`, the maximal ideal lies in `RingHom.ker θ`.
-* `TauCeti.PadicComplex.exists_sub_algebraMap_mem_of_smul_sub_mem`: `g • x - x ∈ S` implies
-  `x - algebraMap R K (ι a) ∈ S` for some `a ∈ K_Γ`.
-* `TauCeti.PadicComplex.forall_smul_eq_iff_exists_eq_algebraMap`: `x ∈ K` is `Γ`-invariant iff it
-  lies in the image of `K_Γ`.
-* `TauCeti.PadicComplex.exists_finiteDimensional_eq_algebraMap_mul_of_eventually_mul_smul_eq`:
-  a ratio `a / b` (`b ≠ 0`) fixed near `1` in `Gal(PadicAlgCl p / ℚ_p)` is the image
-  `algebraMap R K (ι α)` of some `α` in a finite extension `E / ℚ_p`.
+* {forward}`TauCeti.PadicComplex.map_eq_zero_of_smul_eq_cyclotomicCharacter_mul`: when $`j` has open
+  image, an equivariant map $`\theta` (a ring homomorphism from $`R` to $`\mathbb{C}_p`) kills any
+  element $`t : R` transforming by the cyclotomic character through a section $`\iota` of $`\theta`.
+* {forward}`TauCeti.PadicComplex.maximalIdeal_le_ker_of_smul_eq_cyclotomicCharacter_mul`: in a DVR,
+  when $`j` has open image and a uniformizer transforms by the cyclotomic character through a
+  section $`\iota` of an equivariant map $`\theta` (a ring homomorphism from $`R` to
+  $`\mathbb{C}_p`), the maximal ideal lies in $`\ker(\theta)`.
+* {forward}`TauCeti.PadicComplex.exists_sub_algebraMap_mem_of_smul_sub_mem`: $`g \cdot x - x \in S`
+  implies $`x - \operatorname{algebraMap}(R, K)(\iota(a)) \in S` for some $`a \in K_{\Gamma}`.
+* {forward}`TauCeti.PadicComplex.forall_smul_eq_iff_exists_eq_algebraMap`: $`x \in K` is
+  $`\Gamma`-invariant iff it lies in the image of $`K_{\Gamma}`.
+* {forward}`TauCeti.PadicComplex.exists_finiteDimensional_eq_algebraMap_mul_of_eventually_mul_smul_eq`:
+  a ratio $`a / b` ($`b \ne 0`) fixed near $`1` in
+  $`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` is the image
+  $`\operatorname{algebraMap}(R, K)(\iota(\alpha))` of some $`\alpha` in a finite extension
+  $`E / \mathbb{Q}_p`.
 
 ## Provenance
 
-Adapted from `New.Period.exists_mem_localFieldOf_of_forall_smul_eq`,
-`New.Period.BdR.exists_sub_mem_of_smul_sub_mem`, `New.Period.BdR.exists_eq_of_forall_smul_eq`
-(`src/Lib/PadicHodge/TateSen.lean`), and `New.Period.Bmax.exists_witt_ratio`
-(`src/Lib/PadicHodge/Crystalline/FixedRatios.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma that Galois-fixed elements lie in a local field, the source's
+$`B_{\mathrm{dR}}` lemma on elements with $`g \cdot x - x \in S`, the source's $`B_{\mathrm{dR}}`
+lemma on Galois-fixed elements ([src/Lib/PadicHodge/TateSen.lean][TateSen]), and the source's
+$`B_{\max}` lemma on fixed Witt ratios
+([src/Lib/PadicHodge/Crystalline/FixedRatios.lean][FixedRatios]) in grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
 
 ## References
 
-* J. Tate, *p-divisible groups*, Local Fields (Driebergen, 1966), Springer, 1967, §3.
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), 59–111, §1.5.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
+* J. Tate, _p-divisible groups_, Local Fields (Driebergen, 1966), Springer, 1967, §3.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), 59–111, §1.5.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
+
+[TateSen]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/TateSen.lean
+[FixedRatios]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/FixedRatios.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -113,9 +130,10 @@ private theorem eq_zero_of_forall_twist_mul_smul_eq {p : ℕ} [Fact p.Prime] {Γ
   eq_zero_of_eventually_twist_mul_smul_eq huv <| Filter.eventually_of_mem hj fun _ ⟨g, hg⟩ ↦ by
     subst hg; exact hy g
 
-/-- If `j : Γ →* Gal(PadicAlgCl p / ℚ_p)` has open image, an equivariant ring homomorphism
-`θ : R →+* ℂ_p` kills any element `t : R` on which `Γ` acts via the cyclotomic character through a
-section `ι : PadicAlgCl p →+* R` of `θ`. -/
+/-- If $`j : \Gamma \to \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` (a monoid
+homomorphism) has open image, an equivariant ring homomorphism {lean}`θ : R →+* ℂ_[p]` kills
+any element $`t : R` on which {lean}`Γ` acts via the cyclotomic character through a section
+{lean}`ι : PadicAlgCl p →+* R` of {lean}`θ`. -/
 theorem map_eq_zero_of_smul_eq_cyclotomicCharacter_mul {p : ℕ} [Fact p.Prime] {R Γ : Type*}
     [CommRing R] [Group Γ] [MulSemiringAction Γ R]
     (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) (hj : Set.range j ∈ 𝓝 1)
@@ -129,9 +147,12 @@ theorem map_eq_zero_of_smul_eq_cyclotomicCharacter_mul {p : ℕ} [Fact p.Prime] 
     rw [twist_zero, one_mul, ← hθ_smul, ht_smul, map_mul,
       map_cyclotomicCharacter θ ι hθ_ι (j g).toRingEquiv]
 
-/-- In a discrete valuation ring `R`, if `j : Γ →* Gal(PadicAlgCl p / ℚ_p)` has open image and a
-uniformizer `t` transforms by the cyclotomic character through a section `ι : PadicAlgCl p →+* R`
-of an equivariant map `θ : R →+* ℂ_p`, then the maximal ideal of `R` lies in `RingHom.ker θ`. -/
+/-- In a discrete valuation ring {lean}`R`, if
+$`j : \Gamma \to \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` (a monoid
+homomorphism) has open image and a uniformizer {lean}`t` transforms by the cyclotomic character
+through a section {lean}`ι : PadicAlgCl p →+* R` of an equivariant map $`\theta` (a ring
+homomorphism from $`R` to $`\mathbb{C}_p`), then the maximal ideal of {lean}`R` lies in
+{lean}`RingHom.ker θ`. -/
 theorem maximalIdeal_le_ker_of_smul_eq_cyclotomicCharacter_mul {p : ℕ} [Fact p.Prime]
     {R Γ : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Group Γ] [MulSemiringAction Γ R]
@@ -215,8 +236,9 @@ private theorem exists_unit_eq_sub_of_smul_sub_mem (S : Submodule R K) {x : K}
   exact ⟨u, by simpa only [zpow_zero, Units.smul_def, Algebra.smul_def, mul_one] using hu,
     b, hb, hbu.symm⟩
 
-/-- **Galois invariants of a de Rham-type DVR modulo an `R`-submodule.** If `g • x - x ∈ S` for
-every `g : Γ`, then `x - algebraMap R K (ι a) ∈ S` for some `a ∈ K_Γ`. -/
+/-- *Galois invariants of a de Rham-type DVR modulo an {lean}`R`-submodule.* If
+$`g \cdot x - x \in S` for every $`g : \Gamma`, then
+$`x - \operatorname{algebraMap}(R, K)(\iota(a)) \in S` for some $`a \in K_{\Gamma}`. -/
 theorem exists_sub_algebraMap_mem_of_smul_sub_mem (S : Submodule R K) {x : K}
     (hx : ∀ g : Γ, g • x - x ∈ S) :
     ∃ a ∈ IntermediateField.fixedField j.range, x - algebraMap R K (ι a) ∈ S := by
@@ -235,7 +257,7 @@ theorem exists_sub_algebraMap_mem_of_smul_sub_mem (S : Submodule R K) {x : K}
   exact (IsLocalRing.isUnit_iff_map_ne_zero θ hle _).mp (huv ▸ v.isUnit)
     (by rw [map_sub, hres, hθ_ι, sub_self])
 
-/-- An element of `K` is fixed by `Γ` iff it lies in the image of `K_Γ`. -/
+/-- An element of {lean}`K` is fixed by {lean}`Γ` iff it lies in the image of $`K_{\Gamma}`. -/
 theorem forall_smul_eq_iff_exists_eq_algebraMap {x : K} :
     (∀ g : Γ, g • x = x) ↔ ∃ a ∈ IntermediateField.fixedField j.range, x = algebraMap R K (ι a) :=
   ⟨fun hx ↦ by
@@ -247,9 +269,11 @@ theorem forall_smul_eq_iff_exists_eq_algebraMap {x : K} :
 
 end DeRhamInvariants
 
-/-- In a de Rham-type DVR `R` with fraction field `K`, if `b ≠ 0` and `b * g • a = g • b * a` for
-all `g` near `1` in `Gal(PadicAlgCl p / ℚ_p)`, then `a = algebraMap R K (ι α) * b` for some `α` in
-a finite extension `E / ℚ_p`. -/
+/-- In a de Rham-type DVR {lean}`R` with fraction field {lean}`K`, if $`b \ne 0` and
+$`b \cdot g \cdot a = g \cdot b \cdot a` for all $`g` near $`1` in
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, then
+$`a = \operatorname{algebraMap}(R, K)(\iota(\alpha)) \cdot b` for some $`\alpha` in a finite
+extension $`E / \mathbb{Q}_p`. -/
 theorem exists_finiteDimensional_eq_algebraMap_mul_of_eventually_mul_smul_eq
     {p : ℕ} [Fact p.Prime] {R K : Type*}
     [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]

@@ -28,52 +28,67 @@ import TauCeti.RingTheory.Perfectoid.Padic
 import TauCeti.RingTheory.Perfectoid.PreTilt.TransitiveAction
 import TauCeti.RingTheory.Perfectoid.Untilt
 import TauCeti.RingTheory.WittVector.PadicInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kummer chart properties of the Breuil–Kisin embedding for finite `p`-adic fields
+# Kummer chart properties of the Breuil–Kisin embedding for finite $`p`-adic fields
 
-Let `K` be a finite extension of `ℚ_p` embedded in `PadicAlgCl p`, with ramification index
-`e = ramificationIndex ℚ_[p] K`, residue degree `f = inertiaDegree ℚ_[p] K`, and Galois group
-`G_K = Gal(PadicAlgCl p / K) ⊆ G_p = Gal(PadicAlgCl p / ℚ_[p])`. For a uniformizer `π` of `𝒪[K]`
-and a chart `c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] f` with `θ(c.z) = π` (such as the
-Breuil–Kisin chart constructed from an Eisenstein polynomial of `π` via
-`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`):
+Let $`K` be a finite extension of $`\mathbb{Q}_p` embedded in {name}`PadicAlgCl` $`p`, with
+ramification index $`e = \operatorname{ramificationIndex}(\mathbb{Q}_p, K)`, residue degree
+$`f = \operatorname{inertiaDegree}(\mathbb{Q}_p, K)`, and Galois group
+$`G_K = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K) \subseteq G_p = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`.
+For a uniformizer $`\pi` of $`\mathcal{O}[K]` and a chart $`c`, a {name}`TauCeti.Perfectoid.Chart`
+for $`p`, $`{\mathcal{O}_{\mathbb{C}}}_p` and $`f`, with $`\theta(z_c) = \pi` (such as the
+Breuil–Kisin chart constructed from an Eisenstein polynomial of $`\pi` via
+{name (scope := "TauCeti.RingTheory.Perfectoid.Chart.Eisenstein")}`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`):
 
-* An element `g ∈ G_p` fixes both the constant ring `Λ = W(𝔽_{p^f})` pointwise and `θ(c.z)` in
-  `𝓞_ℂ_[p]` (`FixesConstAndThetaZ c g`) if and only if `g` fixes `K` pointwise
-  (`fixesConstAndThetaZ_iff_forall_apply_eq`), equivalently
-  `g ∈ embeddingSubgroup ℚ_[p] K (PadicAlgCl p)` (`fixesConstAndThetaZ_iff_mem_embeddingSubgroup`).
-* For every `ε ∈ 𝒪_ℂ_[p]♭` with `ε♯ = 1` and every `l : ℕ`, some `g ∈ G_K` satisfies
-  `g(c.z) = [ε]^l * c.z` (`exists_algEquiv_map_z_eq_teichmuller_pow_mul`).
-* When `K / ℚ_[p]` is unramified, taking `π = -p` yields an unramified chart (`c.e = 1`,
-  `c.E = c.z + p`, `θ(c.z) = -p`) matching the uniformizer `-p` of `𝒪[K]`
-  (`exists_unramified_chart_of_isUnramified`).
+* An element $`g \in G_p` fixes both the constant ring $`\Lambda = W(\mathbb{F}_{p^f})` pointwise
+  and $`\theta(z_c)` in $`{\mathcal{O}_{\mathbb{C}}}_p`
+  ({forward}`TauCeti.PadicComplexInt.FixesConstAndThetaZ` of $`c` and $`g`) if and only if $`g`
+  fixes $`K` pointwise
+  ({forward (full := TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_forall_apply_eq)}`fixesConstAndThetaZ_iff_forall_apply_eq`),
+  equivalently $`g` in {name}`TauCeti.embeddingSubgroup` of $`\mathbb{Q}_p`, $`K` and
+  {name}`PadicAlgCl` $`p`
+  ({forward (full := TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_mem_embeddingSubgroup)}`fixesConstAndThetaZ_iff_mem_embeddingSubgroup`).
+* For every $`\varepsilon \in ({\mathcal{O}_{\mathbb{C}}}_p)^\flat` with $`\varepsilon^\sharp = 1`
+  and every $`l : \mathbb{N}`, some $`g \in G_K` satisfies $`g(z_c) = [\varepsilon]^l \cdot z_c`
+  ({forward (full := TauCeti.PadicComplexInt.exists_algEquiv_map_z_eq_teichmuller_pow_mul)}`exists_algEquiv_map_z_eq_teichmuller_pow_mul`).
+* When $`K / \mathbb{Q}_p` is unramified, taking $`\pi = -p` yields an unramified chart ($`e_c = 1`,
+  $`E_c = z_c + p`, $`\theta(z_c) = -p`) matching the uniformizer $`-p` of $`\mathcal{O}[K]`
+  ({forward (full := TauCeti.PadicComplexInt.exists_unramified_chart_of_isUnramified)}`exists_unramified_chart_of_isUnramified`).
 
 ## Main definitions
 
-* `TauCeti.PadicComplexInt.FixesConstAndThetaZ` (with `fixesConstAndThetaZ_iff`): predicate that
-  `g ∈ Gal(PadicAlgCl p / ℚ_[p])` fixes the constant ring `W(𝔽_{p^f})` pointwise and fixes
-  `θ(c.z)` in `𝓞_ℂ_[p]`.
+* {forward}`TauCeti.PadicComplexInt.FixesConstAndThetaZ` (with
+  {forward (full := TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff)}`fixesConstAndThetaZ_iff`):
+  predicate that $`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixes the
+  constant ring $`W(\mathbb{F}_{p^f})` pointwise and fixes $`\theta(z_c)` in
+  $`{\mathcal{O}_{\mathbb{C}}}_p`.
 
 ## Main results
 
-* `TauCeti.PadicComplexInt.fixes_roots_iff_map_map_subtype_eq`: `g ∈ G_p` fixes all
-  `(p ^ f - 1)`-th roots of unity in `PadicAlgCl p` iff `g` fixes `W(𝔽_{p^f})` pointwise.
-* `TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_forall_apply_eq`: `FixesConstAndThetaZ c g`
-  iff `g` fixes `K` pointwise.
-* `TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_mem_embeddingSubgroup`:
-  `FixesConstAndThetaZ c g` iff `g ∈ TauCeti.embeddingSubgroup ℚ_[p] K (PadicAlgCl p)`.
-* `TauCeti.PadicComplexInt.exists_algEquiv_map_z_eq_teichmuller_pow_mul`: Kummer transitivity
-  `∃ g ∈ G_K, g(c.z) = [ε]^l * c.z`.
-* `TauCeti.PadicComplexInt.exists_unramified_chart_of_isUnramified`: unramified chart with
-  `c.e = 1`, `c.E = c.z + p`, `θ(c.z) = -p`, and uniformizer `π = -p` of `𝒪[K]` when
-  `K / ℚ_[p]` is unramified.
+* {forward}`TauCeti.PadicComplexInt.fixes_roots_iff_map_map_subtype_eq`: $`g \in G_p` fixes all
+  $`(p^f - 1)`-th roots of unity in {name}`PadicAlgCl` $`p` iff $`g` fixes $`W(\mathbb{F}_{p^f})`
+  pointwise.
+* {forward}`TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_forall_apply_eq`:
+  {forward}`TauCeti.PadicComplexInt.FixesConstAndThetaZ` of $`c` and $`g` iff $`g` fixes $`K`
+  pointwise.
+* {forward}`TauCeti.PadicComplexInt.fixesConstAndThetaZ_iff_mem_embeddingSubgroup`:
+  {forward}`TauCeti.PadicComplexInt.FixesConstAndThetaZ` of $`c` and $`g` iff $`g` in
+  {name}`TauCeti.embeddingSubgroup` of $`\mathbb{Q}_p`, $`K` and {name}`PadicAlgCl` $`p`.
+* {forward}`TauCeti.PadicComplexInt.exists_algEquiv_map_z_eq_teichmuller_pow_mul`: Kummer
+  transitivity $`\exists g \in G_K,\ g(z_c) = [\varepsilon]^l \cdot z_c`.
+* {forward}`TauCeti.PadicComplexInt.exists_unramified_chart_of_isUnramified`: unramified chart with
+  $`e_c = 1`, $`E_c = z_c + p`, $`\theta(z_c) = -p`, and uniformizer $`\pi = -p` of
+  $`\mathcal{O}[K]` when $`K / \mathbb{Q}_p` is unramified.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, in *Algebraic geometry and number
+* M. Kisin, _Crystalline representations and F-crystals_, in *Algebraic geometry and number
   theory*, Progr. Math. 253 (2006), §§1–2.
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994), §2.
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994), §2.
 -/
 
 public section
@@ -87,8 +102,9 @@ section PadicComplexHelpers
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- Predicate that `g ∈ Gal(PadicAlgCl p / ℚ_[p])` fixes the constant ring `Λ = W(𝔽_{p^f})`
-pointwise and fixes `θ(c.z)` in `𝓞_ℂ_[p]` (note that `g` need not fix `c.z` itself). -/
+/-- Predicate that $`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixes
+the constant ring $`\Lambda = W(\mathbb{F}_{p^f})` pointwise and fixes $`\theta(z_c)` in
+$`{\mathcal{O}_{\mathbb{C}}}_p` (note that {lean}`g` need not fix {lean}`c.z` itself). -/
 def FixesConstAndThetaZ {f : ℕ} (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] f)
     (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) : Prop :=
   (∀ a : WittVector p (frobeniusFixedSubring (PreTilt 𝓞_ℂ_[p] p) p f),
@@ -97,7 +113,7 @@ def FixesConstAndThetaZ {f : ℕ} (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] f
       WittVector.map (frobeniusFixedSubring (PreTilt 𝓞_ℂ_[p] p) p f).subtype a) ∧
     galoisEquiv g (fontaineTheta 𝓞_ℂ_[p] p c.z) = fontaineTheta 𝓞_ℂ_[p] p c.z
 
-/-- Unfolding lemma for `FixesConstAndThetaZ`. -/
+/-- Unfolding lemma for {name}`FixesConstAndThetaZ`. -/
 theorem fixesConstAndThetaZ_iff {f : ℕ} (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] f)
     (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     FixesConstAndThetaZ c g ↔
@@ -108,9 +124,9 @@ theorem fixesConstAndThetaZ_iff {f : ℕ} (c : TauCeti.Perfectoid.Chart p 𝓞_�
       galoisEquiv g (fontaineTheta 𝓞_ℂ_[p] p c.z) = fontaineTheta 𝓞_ℂ_[p] p c.z :=
   Iff.rfl
 
-/-- An automorphism `g ∈ Gal(PadicAlgCl p / ℚ_[p])` fixes all `(p ^ f - 1)`-th roots of unity in
-`PadicAlgCl p` if and only if `g` fixes the Witt constant ring `W(𝔽_{p^f}) ⊆ W(𝓞_ℂ_[p]♭)`
-pointwise. -/
+/-- An automorphism $`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixes
+all $`(p^f - 1)`-th roots of unity in {lean}`PadicAlgCl p` if and only if {lean}`g` fixes the Witt
+constant ring $`W(\mathbb{F}_{p^f}) \subseteq W(({\mathcal{O}_{\mathbb{C}}}_p)^\flat)` pointwise. -/
 theorem fixes_roots_iff_map_map_subtype_eq {f : ℕ} (hf : f ≠ 0)
     (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     (∀ ζ : PadicAlgCl p, ζ ^ (p ^ f - 1) = 1 → g ζ = ζ) ↔
@@ -149,11 +165,14 @@ variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K] [ValuativeRel K] [T
   [IsNonarchimedeanLocalField K] [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K]
   [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]
 
-/-- **Galois characterization of fixing `W(𝔽_{p^f})` and `θ(c.z)`.** For a finite `p`-adic field
-`K` inside `PadicAlgCl p`, a uniformizer `π` of `𝒪[K]`, and a chart
-`c : Chart p 𝓞_ℂ_[p] (inertiaDegree ℚ_[p] K)` with `θ(c.z) = π`, an automorphism
-`g ∈ Gal(PadicAlgCl p / ℚ_[p])` fixes `W(𝔽_{p^f})` pointwise and fixes `θ(c.z)` if and only if
-`g` fixes `K` pointwise. -/
+/-- *Galois characterization of fixing $`W(\mathbb{F}_{p^f})` and $`\theta(z_c)`.* For a finite
+{lean}`p`-adic field {lean}`K` inside {lean}`PadicAlgCl p`, a uniformizer {lean}`π` of
+$`\mathcal{O}[K]`, and a chart
+$`c \in \operatorname{Chart}(p, {\mathcal{O}_{\mathbb{C}}}_p, \operatorname{inertiaDegree}(\mathbb{Q}_p, K))`
+with $`\theta(z_c) = \pi`, an automorphism
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixes
+$`W(\mathbb{F}_{p^f})` pointwise and fixes $`\theta(z_c)` if and only if {lean}`g` fixes {lean}`K`
+pointwise. -/
 theorem fixesConstAndThetaZ_iff_forall_apply_eq
     (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] (inertiaDegree ℚ_[p] K))
     {π : 𝒪[K]} (hπ : Irreducible π)
@@ -197,9 +216,9 @@ theorem fixesConstAndThetaZ_iff_forall_apply_eq
       exact IntermediateField.subset_adjoin _ _ hζ
     obtain ⟨y, rfl⟩ := hK₀_eq ▸ hmem; exact hg y
 
-/-- Equivalent subgroup-membership form of `fixesConstAndThetaZ_iff_forall_apply_eq`:
-`g ∈ G_p` fixes `W(𝔽_{p^f})` pointwise and fixes `θ(c.z)` if and only if
-`g ∈ TauCeti.embeddingSubgroup ℚ_[p] K (PadicAlgCl p)`. -/
+/-- Equivalent subgroup-membership form of {name}`fixesConstAndThetaZ_iff_forall_apply_eq`:
+$`g \in G_p` fixes $`W(\mathbb{F}_{p^f})` pointwise and fixes $`\theta(z_c)` if and only if
+{lean}`g ∈ TauCeti.embeddingSubgroup ℚ_[p] K (PadicAlgCl p)`. -/
 theorem fixesConstAndThetaZ_iff_mem_embeddingSubgroup
     (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] (inertiaDegree ℚ_[p] K))
     {π : 𝒪[K]} (hπ : Irreducible π)
@@ -217,11 +236,12 @@ variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K] [ValuativeRel K] [T
   [IsNonarchimedeanLocalField K] [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K]
   [Algebra K (PadicAlgCl p)]
 
-/-- **Unramified Breuil–Kisin chart.** When `K / ℚ_[p]` is unramified, taking the uniformizer
-`π = -p` of `𝒪[K]` gives an unramified chart `c : Chart p 𝓞_ℂ_[p] (inertiaDegree ℚ_[p] K)` with
-`c.e = 1`, `c.E = c.z + p`, and `θ(c.z) = -p = π` in `ℂ_[p]`, to which
-`fixesConstAndThetaZ_iff_mem_embeddingSubgroup` and `exists_algEquiv_map_z_eq_teichmuller_pow_mul`
-directly apply. -/
+/-- *Unramified Breuil–Kisin chart.* When $`K / \mathbb{Q}_p` is unramified, taking the uniformizer
+$`\pi = -p` of $`\mathcal{O}[K]` gives an unramified chart
+$`c \in \operatorname{Chart}(p, {\mathcal{O}_{\mathbb{C}}}_p, \operatorname{inertiaDegree}(\mathbb{Q}_p, K))`
+with $`e_c = 1`, $`E_c = z_c + p`, and $`\theta(z_c) = -p = \pi` in $`\mathbb{C}_p`, to which
+{name}`fixesConstAndThetaZ_iff_mem_embeddingSubgroup` and
+{forward}`exists_algEquiv_map_z_eq_teichmuller_pow_mul` directly apply. -/
 theorem exists_unramified_chart_of_isUnramified [IsUnramified ℚ_[p] K] :
     ∃ (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] (inertiaDegree ℚ_[p] K)) (π : 𝒪[K]),
       Irreducible π ∧ c.e = 1 ∧ c.E = c.z + (p : WittVector p (PreTilt 𝓞_ℂ_[p] p)) ∧
@@ -262,9 +282,10 @@ variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K] [ValuativeRel K]
   [IsDiscreteValuationRing 𝒪[K]] [Algebra ℚ_[p] K]
   [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]
 
-/-- **Kummer transitivity on `[π♭]`.** For a uniformizer `π` of `𝒪[K]`, a chart `c` with
-`θ(c.z) = π`, any `ε ∈ 𝒪_ℂ_[p]♭` with `ε♯ = 1`, and any `l : ℕ`, there exists `g ∈ G_K` such that
-`g(c.z) = [ε]^l * c.z`. -/
+/-- *Kummer transitivity on $`[\pi^\flat]`.* For a uniformizer {lean}`π` of $`\mathcal{O}[K]`, a
+chart {lean}`c` with $`\theta(z_c) = \pi`, any
+$`\varepsilon \in ({\mathcal{O}_{\mathbb{C}}}_p)^\flat` with $`\varepsilon^\sharp = 1`, and any
+$`l : \mathbb{N}`, there exists $`g \in G_K` such that $`g(z_c) = [\varepsilon]^l \cdot z_c`. -/
 theorem exists_algEquiv_map_z_eq_teichmuller_pow_mul {f : ℕ}
     (c : TauCeti.Perfectoid.Chart p 𝓞_ℂ_[p] f) {π : 𝒪[K]} (hπ : Irreducible π)
     (hθ : ((fontaineTheta 𝓞_ℂ_[p] p c.z : 𝓞_ℂ_[p]) : ℂ_[p]) =

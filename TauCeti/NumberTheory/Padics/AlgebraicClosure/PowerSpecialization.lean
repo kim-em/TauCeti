@@ -11,17 +11,21 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Analysis.Polynomial.RootLocation
 import TauCeti.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso true
+
 /-!
 # Simultaneous p-adic polynomial specialization at the powers of roots of unity
 
-One tuple of roots of unity can be chosen so that each of its first `m` positive powers
+One tuple of roots of unity can be chosen so that each of its first $`m` positive powers
 satisfies the same polynomial valuation bounds. The order cutoff depends on the number
 of variables, the power bound, the input radius and the valuation budget, but not on
 polynomial degrees or the number of polynomials. The bounds on all coordinate valuations
 also ensure that none of the prescribed powers of a coordinate is one.
 
-The power substitution is the one in `New.Selmer.exists_rootsOfUnity_ellVal_eval_le` in
-`grh/src/New/Congruences/Selmer/GeneralTheorem.lean` of lsernau/grh-lean (revision `72fead1`).
+The power substitution is the one in the source's auxiliary lemma on roots of unity and the
+valuation of an evaluation in
+[grh/src/New/Congruences/Selmer/GeneralTheorem.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/Selmer/GeneralTheorem.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -41,7 +45,7 @@ local notation "V" =>
     (Nat.one_lt_cast.mpr (Nat.Prime.one_lt (Fact.out : p.Prime)))
 local notation "O" => Valuation.valuationSubring (AddValuation.toValuation (V))
 
-/-- Divide the input radius by `m + 1` before pulling it back along any of the power maps. -/
+/-- Divide the input radius by $`m + 1` before pulling it back along any of the power maps. -/
 private theorem exists_shifted_pow_eq {x : O} {r : ℚ≥0} {k m : ℕ} (hk : k ∈ Icc 1 m)
     (hx : ((r : ℝ) : WithTop ℝ) ≤ V (x : K)) :
     ∃ y : O, (1 + y) ^ k - 1 = x ∧ (((r / (m + 1) : ℚ≥0) : ℝ) : WithTop ℝ) ≤ V (y : K) := by
@@ -109,11 +113,12 @@ private theorem sum_testEvaluations_le {σ ι : Type*} [Fintype σ] [Fintype ι]
   rw [hB]
   simpa only [nsmul_add] using h
 
-/-- For any bounded range of positive powers, specialize an integral polynomial family at a
-single tuple of prime-power roots of unity. If the input evaluations at points of valuation at
-least `ρ` have total valuation at most `β`, then at every `k` from `1` through `m` the substitution
-`X j ↦ ζ j ^ k - 1` loses at most `ε` for each polynomial and has coordinate valuations at most
-`ρ`. The cutoff on the root orders is chosen before the polynomial family. -/
+/-- For any bounded range of positive powers, specialize an integral polynomial family at a single
+tuple of prime-power roots of unity. If the input evaluations at points of valuation at least
+{lean}`ρ` have total valuation at most {lean}`β`, then at every $`k` from $`1` through {lean}`m` the
+substitution $`X j \mapsto \zeta j^k - 1` loses at most {lean}`ε` for each polynomial and has
+coordinate valuations at most {lean}`ρ`. The cutoff on the root orders is chosen before the
+polynomial family. -/
 theorem exists_rootsOfUnity_ofNorm_eval_pow_le_add (s₀ m : ℕ)
     {ρ : ℚ≥0} (hρ : 0 < ρ) (β : ℝ≥0) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ h₀ : ℕ, ∀ (σ : Type u) (ι : Type v) [Fintype σ] [Fintype ι]

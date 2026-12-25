@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
 
+set_option doc.verso true
+
 /-!
 # Negative Pell equations and units of norm minus one
 
@@ -19,8 +21,8 @@ conditions stated using Pell equations to be applied to the units of the full ri
 
 The quadratic-integer coordinates are described in Keith Conrad, *Factoring in Quadratic
 Fields*, Theorem 3.4; multiplication and powers of Pell solutions are discussed in his
-*Pell's Equation I*, Theorem 7.1. For the negative Pell equation and its class-group context,
-see Peter Koymans and Carlo Pagano, *On Stevenhagen's conjecture*, Introduction.
+_Pell's Equation I_, Theorem 7.1. For the negative Pell equation and its class-group context,
+see Peter Koymans and Carlo Pagano, _On Stevenhagen's conjecture_, Introduction.
 -/
 
 public section
@@ -33,7 +35,7 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
 /-- The negative Pell equation for a squarefree radicand is soluble over the integers if and
 only if the full ring of integers of the corresponding quadratic field has a unit of norm
-minus one. No positivity assumption on `d` is needed: the quadratic presentation excludes
+minus one. No positivity assumption on {lean}`d` is needed: the quadratic presentation excludes
 square radicands, and both sides are false for negative radicands. -/
 theorem exists_sq_sub_mul_sq_eq_neg_one_iff_exists_norm_eq_neg_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)

@@ -11,50 +11,57 @@ public import Mathlib.NumberTheory.NumberField.House
 public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 
 import TauCeti.NumberTheory.Height.House
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced representatives modulo units and bounded divisors
 
-Let `K` be a number field of degree `d` and let `u` be a family of `rank K` units of maximal rank,
-so that their logarithmic embeddings form a basis of the logarithmic space. Rounding the
-coordinates of a vector of the logarithmic space down on this basis approximates it by the
-logarithmic embedding of a product `∏ j, u j ^ n j`, within the sum of the norms of the
-logarithmic embeddings of the `u j`.
+Let $`K` be a number field of degree $`d` and let $`u` be a family of $`\operatorname{rank} K` units
+of maximal rank, so that their logarithmic embeddings form a basis of the logarithmic space.
+Rounding the coordinates of a vector of the logarithmic space down on this basis approximates it by
+the logarithmic embedding of a product $`\prod_j u_j^{n_j}`, within the sum of the norms of the
+logarithmic embeddings of the $`u_j`.
 
-Applied to the vector `(mult w * (log |N(x)| / d - log w(x)))_{w ≠ w₀}`, this multiplies any
-nonzero `x : K` by a unit `ε` so that every `log w(ε x)` lies within
-`c₁(u) = rank K * ∑ j, ‖log u j‖` of its average value `log |N(x)| / d`. In particular every
-conjugate of `ε x` has absolute value between
-`exp (-c₁(u)) * |N(x)| ^ (1 / d)` and `exp c₁(u) * |N(x)| ^ (1 / d)`.
+Applied to the vector $`(\operatorname{mult}(w) \cdot (\log |N(x)| / d - \log w(x)))_{w \ne w_0}`,
+this multiplies any nonzero $`x : K` by a unit $`\varepsilon` so that every $`\log w(\varepsilon x)`
+lies within $`c_1(u) = \operatorname{rank} K \cdot \sum_j \|\log u_j\|` of its average value
+$`\log |N(x)| / d`. In particular every conjugate of $`\varepsilon x` has absolute value between
+$`\exp (-c_1(u)) \cdot |N(x)|^{1 / d}` and $`\exp c_1(u) \cdot |N(x)|^{1 / d}`.
 
-For a nonzero algebraic integer `α`, the divisors of `α` whose house is at most
-`exp c₁(u) * |N(α)| ^ (1 / d)` form a finite set `boundedDivisors u α`. By the balancing
-argument, every divisor of `α` is a unit times a member of this set. This reduces equations
+For a nonzero algebraic integer $`\alpha`, the divisors of $`\alpha` whose house is at most
+$`\exp c_1(u) \cdot |N(\alpha)|^{1 / d}` form a finite set,
+{forward}`TauCeti.NumberField.Units.boundedDivisors` of $`u` and $`\alpha`. By the balancing
+argument, every divisor of $`\alpha` is a unit times a member of this set. This reduces equations
 whose solutions factor into divisors of a fixed integer, such as Thue equations, to finitely many
-unit equations. For a nonzero rational integer `m`, the members of `boundedDivisors u m` have
-house at most `exp c₁(u) * |m|`, hence relative height at most `d (c₁(u) + log |m|)`.
+unit equations. For a nonzero rational integer $`m`, the members of
+{forward}`TauCeti.NumberField.Units.boundedDivisors` of $`u` and $`m` have house at most
+$`\exp c_1(u) \cdot |m|`, hence relative height at most $`d (c_1(u) + \log |m|)`.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.exists_norm_sub_logEmbedding_prod_zpow_le`: every vector of the
-  logarithmic space lies within `∑ j, ‖log u j‖` of the logarithmic embedding of a product of
-  powers of the `u j`.
-* `TauCeti.NumberField.Units.exists_unit_mul_balanced`: every nonzero `x` has a multiple by a
-  product of powers of the `u j` whose logarithmic absolute values are all within `c₁(u)` of
-  `log |N(x)| / d`.
-* `TauCeti.NumberField.Units.exists_forall_norm_embedding_prod_zpow_mul_mem_Icc`: the same
+* {forward}`TauCeti.NumberField.Units.exists_norm_sub_logEmbedding_prod_zpow_le`: every vector of
+  the logarithmic space lies within $`\sum_j \|\log u_j\|` of the logarithmic embedding of a product
+  of powers of the $`u_j`.
+* {forward}`TauCeti.NumberField.Units.exists_unit_mul_balanced`: every nonzero $`x` has a multiple
+  by a product of powers of the $`u_j` whose logarithmic absolute values are all within $`c_1(u)` of
+  $`\log |N(x)| / d`.
+* {forward}`TauCeti.NumberField.Units.exists_forall_norm_embedding_prod_zpow_mul_mem_Icc`: the same
   statement for the absolute values of the complex embeddings.
-* `TauCeti.NumberField.Units.boundedDivisors`: the divisors of `α` whose house is at most
-  `exp c₁(u) * |N(α)| ^ (1 / d)`.
-* `TauCeti.NumberField.Units.boundedDivisors_finite`: this set is finite.
-* `TauCeti.NumberField.Units.exists_mem_boundedDivisors_of_dvd`: for `u` of maximal rank and
-  `α ≠ 0`, every divisor of `α` is a unit times a member of `boundedDivisors u α`.
-* `TauCeti.NumberField.Units.logHeight₁_le_of_mem_boundedDivisors`: the height bound for the
-  members of `boundedDivisors u m` with `m` a nonzero integer.
+* {forward}`TauCeti.NumberField.Units.boundedDivisors`: the divisors of $`\alpha` whose house is at
+  most $`\exp c_1(u) \cdot |N(\alpha)|^{1 / d}`.
+* {forward}`TauCeti.NumberField.Units.boundedDivisors_finite`: this set is finite.
+* {forward}`TauCeti.NumberField.Units.exists_mem_boundedDivisors_of_dvd`: for $`u` of maximal rank
+  and $`\alpha \ne 0`, every divisor of $`\alpha` is a unit times a member of
+  {forward}`TauCeti.NumberField.Units.boundedDivisors` of $`u` and $`\alpha`.
+* {forward}`TauCeti.NumberField.Units.logHeight₁_le_of_mem_boundedDivisors`: the height bound for
+  the members of {forward}`TauCeti.NumberField.Units.boundedDivisors` of $`u` and $`m`, with
+  $`m` a nonzero integer.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Lemma 5.10 and Corollary 5.11, pp. 92–94.
 -/
 
@@ -69,9 +76,9 @@ namespace TauCeti.NumberField.Units
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **Approximation in the logarithmic space.** If `u` has maximal rank, every vector of the
-logarithmic space lies within `∑ j, ‖log u j‖` of the logarithmic embedding of a product of
-integer powers of the `u j`. -/
+/-- *Approximation in the logarithmic space.* If {lean}`u` has maximal rank, every vector of the
+logarithmic space lies within $`\sum_j \|\log u_j\|` of the logarithmic embedding of a product of
+integer powers of the $`u_j`. -/
 theorem exists_norm_sub_logEmbedding_prod_zpow_le {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) (v : logSpace K) :
     ∃ n : Fin (rank K) → ℤ, ‖v - logEmbedding K (Additive.ofMul (∏ j, u j ^ n j))‖ ≤
@@ -85,9 +92,11 @@ theorem exists_norm_sub_logEmbedding_prod_zpow_le {u : Fin (rank K) → (𝓞 K)
   simpa [b] using ZSpan.norm_fract_le b v
 
 open scoped Classical in
-/-- **Balanced representatives modulo units.** If `u` has maximal rank, every nonzero `x : K` can
-be multiplied by a product of integer powers of the `u j` so that at every infinite place `w`,
-`log w(ε x)` is within `rank K * ∑ j, ‖log u j‖` of `log |N(x)| / [K : ℚ]`. -/
+/-- *Balanced representatives modulo units.* If {lean}`u` has maximal rank, every nonzero $`x : K`
+can be multiplied by a product of integer powers of the $`u_j` so that at every infinite place $`w`,
+$`\log w(\varepsilon x)` is within $`\operatorname{rank} K \cdot \sum_j \|\log u_j\|` of
+$`\log |N(x)| / [K : \mathbb{Q}]`.
+-/
 theorem exists_unit_mul_balanced {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u) {x : K}
     (hx : x ≠ 0) :
     ∃ n : Fin (rank K) → ℤ, ∀ w : InfinitePlace K,
@@ -148,11 +157,11 @@ theorem exists_unit_mul_balanced {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRa
     exact (hcoord ⟨w, hw⟩).trans (le_mul_of_one_le_left hc (by exact_mod_cast hr))
 
 open scoped Classical in
-/-- **Balanced representatives modulo units, for embeddings.** If `u` has maximal rank, every
-nonzero `x : K` can be multiplied by a product `ε` of integer powers of the `u j` so that every
-complex embedding `φ` satisfies
-`exp (-c₁) * |N(x)| ^ (1 / d) ≤ ‖φ (ε x)‖ ≤ exp c₁ * |N(x)| ^ (1 / d)`, where
-`c₁ = rank K * ∑ j, ‖log u j‖` and `d = [K : ℚ]`. -/
+/-- *Balanced representatives modulo units, for embeddings.* If {lean}`u` has maximal rank, every
+nonzero $`x : K` can be multiplied by a product $`\varepsilon` of integer powers of the $`u_j` so
+that every complex embedding $`\varphi` satisfies
+$`\exp(-c_1) \cdot |N(x)|^{1 / d} \le \|\varphi(\varepsilon x)\| \le \exp c_1 \cdot |N(x)|^{1 / d}`,
+where $`c_1 = \operatorname{rank} K \cdot \sum_j \|\log u_j\|` and $`d = [K : \mathbb{Q}]`. -/
 theorem exists_forall_norm_embedding_prod_zpow_mul_mem_Icc {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) {x : K} (hx : x ≠ 0) :
     ∃ n : Fin (rank K) → ℤ, ∀ φ : K →+* ℂ, ‖φ (((∏ j, u j ^ n j : (𝓞 K)ˣ) : K) * x)‖ ∈
@@ -173,10 +182,12 @@ theorem exists_forall_norm_embedding_prod_zpow_mul_mem_Icc {u : Fin (rank K) →
   constructor <;> rw [Real.exp_le_exp] <;> linarith [h.1, h.2]
 
 open scoped Classical in
-/-- The divisors `γ` of `α` with `house γ ≤ exp c₁ * |N(α)| ^ (1 / d)`, where
-`c₁ = rank K * ∑ j, ‖log u j‖` and `d = [K : ℚ]`. When `u` has maximal rank and `α ≠ 0`, every
-divisor of `α` is a unit times a member of this set (`exists_mem_boundedDivisors_of_dvd`), and the
-set is finite (`boundedDivisors_finite`). -/
+/-- The divisors $`\gamma` of {lean}`α` with
+$`\operatorname{house}(\gamma) \le \exp c_1 \cdot |N(\alpha)|^{1 / d}`, where
+$`c_1 = \operatorname{rank} K \cdot \sum_j \|\log u_j\|` and $`d = [K : \mathbb{Q}]`. When {lean}`u`
+has maximal rank and $`\alpha \ne 0`, every divisor of {lean}`α` is a unit times a member of this
+set ({forward}`exists_mem_boundedDivisors_of_dvd`), and the set is finite
+({forward}`boundedDivisors_finite`). -/
 noncomputable def boundedDivisors (u : Fin (rank K) → (𝓞 K)ˣ) (α : 𝓞 K) : Set (𝓞 K) :=
   {γ | γ ∣ α ∧ NumberField.house (γ : K) ≤
     Real.exp (rank K * ∑ j, ‖logEmbedding K (Additive.ofMul (u j))‖) *
@@ -190,13 +201,13 @@ theorem mem_boundedDivisors {u : Fin (rank K) → (𝓞 K)ˣ} {α γ : 𝓞 K} :
         |(Algebra.norm ℚ (α : K) : ℝ)| ^ (1 / (finrank ℚ K : ℝ)) :=
   Iff.rfl
 
-/-- Every member of `boundedDivisors u α` divides `α`. -/
+/-- Every member of {lean}`boundedDivisors u α` divides {lean}`α`. -/
 theorem boundedDivisors_subset_dvd (u : Fin (rank K) → (𝓞 K)ˣ) (α : 𝓞 K) :
     boundedDivisors u α ⊆ {γ | γ ∣ α} :=
   fun _ hγ ↦ hγ.1
 
 open scoped Classical in
-/-- The set `boundedDivisors u α` is finite: its members are algebraic integers of bounded
+/-- The set {lean}`boundedDivisors u α` is finite: its members are algebraic integers of bounded
 house. -/
 theorem boundedDivisors_finite (u : Fin (rank K) → (𝓞 K)ˣ) (α : 𝓞 K) :
     (boundedDivisors u α).Finite := by
@@ -207,7 +218,7 @@ theorem boundedDivisors_finite (u : Fin (rank K) → (𝓞 K)ˣ) (α : 𝓞 K) :
   exact ⟨γ.isIntegral_coe, fun φ ↦ (norm_embedding_le_house _ φ).trans hγ.2⟩
 
 open scoped Classical in
-/-- Multiplying `α` by a unit does not change `boundedDivisors u α`. -/
+/-- Multiplying {lean}`α` by a unit does not change {lean}`boundedDivisors u α`. -/
 @[simp]
 theorem boundedDivisors_mul_unit (u : Fin (rank K) → (𝓞 K)ˣ) (η : (𝓞 K)ˣ) (α : 𝓞 K) :
     boundedDivisors u (η * α) = boundedDivisors u α := by
@@ -217,7 +228,8 @@ theorem boundedDivisors_mul_unit (u : Fin (rank K) → (𝓞 K)ˣ) (η : (𝓞 K
   simp [mem_boundedDivisors, abs_mul, hη]
 
 open scoped Classical in
-/-- For `α ≠ 0`, the divisor `1` belongs to `boundedDivisors u α`, since `|N(α)| ≥ 1`. -/
+/-- For $`\alpha \ne 0`, the divisor $`1` belongs to {lean}`boundedDivisors u α`, since
+$`|N(\alpha)| \ge 1`. -/
 theorem one_mem_boundedDivisors (u : Fin (rank K) → (𝓞 K)ˣ) {α : 𝓞 K} (hα : α ≠ 0) :
     1 ∈ boundedDivisors u α := by
   refine ⟨one_dvd α, ?_⟩
@@ -227,8 +239,8 @@ theorem one_mem_boundedDivisors (u : Fin (rank K) → (𝓞 K)ˣ) {α : 𝓞 K} 
   exact Real.one_le_rpow (RingOfIntegers.one_le_abs_norm hα) (by positivity)
 
 open scoped Classical in
-/-- **Divisors modulo units.** If `u` has maximal rank and `α ≠ 0`, every divisor `β` of `α` is a
-unit times a member of `boundedDivisors u α`. -/
+/-- *Divisors modulo units.* If {lean}`u` has maximal rank and $`\alpha \ne 0`, every divisor
+{lean}`β` of {lean}`α` is a unit times a member of {lean}`boundedDivisors u α`. -/
 theorem exists_mem_boundedDivisors_of_dvd {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u)
     {α β : 𝓞 K} (hα : α ≠ 0) (hβ : β ∣ α) :
     ∃ γ ∈ boundedDivisors u α, ∃ ε : (𝓞 K)ˣ, β = ε * γ := by
@@ -251,9 +263,10 @@ theorem exists_mem_boundedDivisors_of_dvd {u : Fin (rank K) → (𝓞 K)ˣ} (hu 
   exact (hn φ).2.trans (by gcongr)
 
 open scoped Classical in
-/-- A divisor `μ` of a nonzero integer `m` in `boundedDivisors u m` has relative height at most
-`[K : ℚ] * (c₁ + log |m|)`, where `c₁ = rank K * ∑ j, ‖log u j‖`: its house is at most
-`exp c₁ * |N(m)| ^ (1 / [K : ℚ]) = exp c₁ * |m|`. -/
+/-- A divisor {lean}`μ` of a nonzero integer {lean}`m` in {lean}`boundedDivisors u m` has relative
+height at most $`[K : \mathbb{Q}] \cdot (c_1 + \log |m|)`, where
+$`c_1 = \operatorname{rank} K \cdot \sum_j \|\log u_j\|`: its house is at most
+$`\exp c_1 \cdot |N(m)|^{1 / [K : \mathbb{Q}]} = \exp c_1 \cdot |m|`. -/
 theorem logHeight₁_le_of_mem_boundedDivisors {u : Fin (rank K) → (𝓞 K)ˣ} {m : ℤ}
     (hm : m ≠ 0) {μ : 𝓞 K} (hμ : μ ∈ boundedDivisors u (m : 𝓞 K)) :
     Height.logHeight₁ (μ : K) ≤ finrank ℚ K *

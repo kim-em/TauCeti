@@ -7,20 +7,23 @@ module
 
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.NumberTheory.NumberField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting fields over number fields are number fields
 
-The splitting field `f.SplittingField` of a polynomial `f` over a number field `K` is a finite
-extension of `K`, hence a number field. In particular the splitting field of a rational
-polynomial is a number field, so its Galois group `f.Gal` is the Galois group of a number field
-and the arithmetic of `𝓞 f.SplittingField` (primes, Frobenius elements) is available in it
-directly.
+The splitting field $`\operatorname{SplittingField}(f)` of a polynomial $`f` over a number field
+$`K` is a finite extension of $`K`, hence a number field. In particular the splitting field of a
+rational polynomial is a number field, so its Galois group $`\operatorname{Gal}(f)` is the Galois
+group of a number field and the arithmetic of $`𝓞(\operatorname{SplittingField}(f))` (primes,
+Frobenius elements) is available in it directly.
 
 ## Main results
 
-* `Polynomial.SplittingField.instNumberField`: the splitting field of a polynomial over a number
-  field is a number field.
+* {forward}`Polynomial.SplittingField.instNumberField`: the splitting field of a polynomial over a
+  number field is a number field.
 -/
 
 public section

@@ -12,38 +12,43 @@ public import TauCeti.NumberTheory.SmoothNumbers.Basic
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
 
 import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rational `S`-units
+# Rational $`S`-units
 
-For a finite set `S` of natural numbers, the rational `S`-units are Mathlib's `Set.unit S' ℚ`,
-where `S'` is the set of height-one primes `v` of `𝓞 ℚ` whose rational prime
-`Rat.HeightOneSpectrum.primesEquiv v` lies in `S`. Thus `x ∈ U_S` exactly when `x` is a unit at
-every prime outside `S`. This file makes the group explicit.
+For a finite set $`S` of natural numbers, the rational $`S`-units are Mathlib's {name}`Set.unit`
+applied to $`S'` and ℚ, where $`S'` is the set of height-one primes $`v` of
+$`\mathcal{O} \mathbb{Q}` whose rational prime {name}`Rat.HeightOneSpectrum.primesEquiv` $`v` lies
+in $`S`. Thus $`x \in U_S` exactly when $`x` is a unit at every prime outside $`S`. This file makes
+the group explicit.
 
 ## Main results
 
-* `TauCeti.mem_sUnits_rat_iff_num_den`: `x ∈ U_S` iff `|num x|` and `den x` have all their prime
-  factors in `S`.
-* `TauCeti.mem_sUnits_rat_iff_eq_sign_mul_prod`: if `S` consists of primes, `x ∈ U_S` iff
-  `x = ε ∏_{p ∈ S} p ^ z_p` for a sign `ε` and integer exponents `z`.
-* `TauCeti.sUnitsRatMulEquiv`: if `S` consists of primes,
-  `x ↦ (sign x, (v_p(x))_{p ∈ S})` is an isomorphism `U_S ≃* ℤˣ × Multiplicative (S → ℤ)`.
-* `TauCeti.sUnits_rat_fg` and `TauCeti.finrank_sUnits_rat`: `U_S` is finitely generated, and
-  it has rank `|S|` when `S` consists of primes.
-* `TauCeti.mulHeight₁_sUnits_rat`: the height of `x ∈ U_S` is
-  `max (∏_{p ∈ S} p ^ max(v_p(x), 0)) (∏_{p ∈ S} p ^ max(-v_p(x), 0))`.
-* `Padic.forall_norm_rat_eq_one_iff_exists_zpow`: for a prime `l`, a rational number is a `p`-adic
-  unit at every prime `p ≠ l` exactly when it is `± lⁿ` for an integer `n`; this is the case
-  `S = {l}`.
+* {forward}`TauCeti.mem_sUnits_rat_iff_num_den`: $`x \in U_S` iff $`|\operatorname{num}(x)|` and
+  $`\operatorname{den}(x)` have all their prime factors in $`S`.
+* {forward}`TauCeti.mem_sUnits_rat_iff_eq_sign_mul_prod`: if $`S` consists of primes, $`x \in U_S`
+  iff $`x = \varepsilon \prod_{p \in S} p^z_p` for a sign $`\varepsilon` and integer exponents $`z`.
+* {forward}`TauCeti.sUnitsRatMulEquiv`: if $`S` consists of primes,
+  $`x \mapsto (\operatorname{sign}(x), (v_p(x))_{p \in S})` is an isomorphism
+  $`U_S \simeq_* \mathbb{Z}^\times \times \operatorname{Multiplicative}(S \to \mathbb{Z})`.
+* {forward}`TauCeti.sUnits_rat_fg` and {forward}`TauCeti.finrank_sUnits_rat`: $`U_S` is finitely
+  generated, and it has rank $`|S|` when $`S` consists of primes.
+* {forward}`TauCeti.mulHeight₁_sUnits_rat`: the height of $`x \in U_S` is
+  $`\max\left(\prod_{p \in S} p^{\max(v_p(x), 0)}, \prod_{p \in S} p^{\max(-v_p(x), 0)}\right)`.
+* {forward}`Padic.forall_norm_rat_eq_one_iff_exists_zpow`: for a prime $`l`, a rational number is a
+  $`p`-adic unit at every prime $`p \ne l` exactly when it is $`\pm l^n` for an integer $`n`; this
+  is the case $`S = \{l\}`.
 
-The sign, product and height descriptions need `S` to consist of primes: for `S = {4}` the set
-`S'` is empty, so `U_S = {±1}`, while `4 = ∏_{p ∈ S} p ^ 1`.
+The sign, product and height descriptions need $`S` to consist of primes: for $`S = \{4\}` the set
+$`S'` is empty, so $`U_S = \{\pm 1\}`, while $`4 = \prod_{p \in S} p^1`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes for the Leiden/Mastermath course,
-  2019 edition, Chapter 5, Theorem 5.17 and the rational `S`-units it concerns.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes for the Leiden/Mastermath course,
+  2019 edition, Chapter 5, Theorem 5.17 and the rational $`S`-units it concerns.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace TauCeti
 
 open Rat.HeightOneSpectrum
 
-/-- A nonzero rational number is an `S`-unit exactly when its `p`-adic valuation vanishes at
-every prime `p ∉ S`. Here `S` is an arbitrary set of natural numbers. -/
+/-- A nonzero rational number is an {lean}`S`-unit exactly when its $`p`-adic valuation vanishes at
+every prime $`p \notin S`. Here {lean}`S` is an arbitrary set of natural numbers. -/
 theorem mem_sUnits_rat_iff_forall_padicValRat_eq_zero {S : Set ℕ} {x : ℚˣ} :
     x ∈ Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ ↔
       ∀ p : ℕ, p.Prime → p ∉ S → padicValRat p x = 0 := by
@@ -69,9 +74,9 @@ theorem mem_sUnits_rat_iff_forall_padicValRat_eq_zero {S : Set ℕ} {x : ℚˣ} 
 
 variable {S : Finset ℕ}
 
-/-- **Rational `S`-units through numerator and denominator.** A rational number is an `S`-unit
-exactly when the absolute value of its numerator and its denominator are `S`-factored, i.e. have
-all their prime factors in `S`. -/
+/-- *Rational {lean}`S`-units through numerator and denominator.* A rational number is an
+{lean}`S`-unit exactly when the absolute value of its numerator and its denominator are
+{lean}`S`-factored, i.e. have all their prime factors in {lean}`S`. -/
 theorem mem_sUnits_rat_iff_num_den {x : ℚˣ} :
     x ∈ Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ ↔
       (x : ℚ).num.natAbs ∈ Nat.factoredNumbers S ∧ (x : ℚ).den ∈ Nat.factoredNumbers S := by
@@ -79,15 +84,15 @@ theorem mem_sUnits_rat_iff_num_den {x : ℚˣ} :
   simp only [Finset.mem_coe] at h
   exact h.trans (forall_padicValRat_eq_zero_iff_mem_factoredNumbers x.ne_zero)
 
-/-- Only finitely many height-one primes of `𝓞 ℚ` correspond to rational primes in a finite set
-`S`, so the rational `S`-units are those of a finite set of places. -/
+/-- Only finitely many height-one primes of {lean}`𝓞 ℚ` correspond to rational primes in a finite
+set {lean}`S`, so the rational {lean}`S`-units are those of a finite set of places. -/
 instance finite_setOf_primesEquiv_mem :
     Finite {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} :=
   (S.finite_toSet.preimage
     (Subtype.val_injective.comp (primesEquiv (R := 𝓞 ℚ)).injective).injOn).to_subtype
 
-/-- **The rational `S`-units are finitely generated.** This holds for every finite set `S` of
-natural numbers; only the primes in `S` contribute. -/
+/-- *The rational {lean}`S`-units are finitely generated.* This holds for every finite set {lean}`S`
+of natural numbers; only the primes in {lean}`S` contribute. -/
 theorem sUnits_rat_fg :
     Group.FG (Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ) :=
   inferInstance
@@ -109,7 +114,7 @@ private theorem natCast_mem_sUnits_rat {p : ℕ} (hp : p.Prime) (hpS : p ∈ S) 
 
 variable (hS : ∀ p ∈ S, p.Prime)
 
-/-- The sign and the exponents at the primes of `S` of a rational `S`-unit. -/
+/-- The sign and the exponents at the primes of {lean}`S` of a rational {lean}`S`-unit. -/
 private noncomputable def signExponents :
     Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ →*
       ℤˣ × Multiplicative (S → ℤ) :=
@@ -124,7 +129,7 @@ private noncomputable def signExponents :
       have : Fact (p : ℕ).Prime := ⟨hS p p.property⟩
       simp [padicValRat.mul (x : ℚˣ).ne_zero (y : ℚˣ).ne_zero] }
 
-/-- The rational `S`-unit `ε ∏ p ^ z_p` with prescribed sign and exponents. -/
+/-- The rational {lean}`S`-unit $`\varepsilon \prod p^{z_p}` with prescribed sign and exponents. -/
 private noncomputable def ofSignExponents (w : ℤˣ × Multiplicative (S → ℤ)) :
     Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ :=
   ⟨_, intCast_mem_sUnits_rat w.1⟩ *
@@ -193,31 +198,33 @@ private theorem signExponents_injective : Function.Injective (signExponents hS) 
   rw [← Rat.intCast_num_of_den_eq_one hden, hone]
   simp
 
-/-- **The structure of the rational `S`-units.** If `S` consists of primes, the map
-`x ↦ (sign x, (v_p(x))_{p ∈ S})` is an isomorphism from the rational `S`-units to
-`ℤˣ × Multiplicative (S → ℤ)`; its inverse sends `(ε, z)` to `ε ∏_{p ∈ S} p ^ z_p`
-(`TauCeti.coe_sUnitsRatMulEquiv_symm_apply`). -/
+/-- *The structure of the rational {lean}`S`-units.* If {lean}`S` consists of primes, the map
+$`x \mapsto (\operatorname{sign}(x), (v_p(x))_{p \in S})` is an isomorphism from the rational
+{lean}`S`-units to {lean}`ℤˣ × Multiplicative (S → ℤ)`; its inverse sends $`(\varepsilon, z)` to
+$`\varepsilon \prod_{p \in S} p^z_p` ({forward}`TauCeti.coe_sUnitsRatMulEquiv_symm_apply`). -/
 noncomputable def sUnitsRatMulEquiv :
     Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ ≃*
       ℤˣ × Multiplicative (S → ℤ) :=
   MulEquiv.ofBijective (signExponents hS)
     ⟨signExponents_injective hS, fun w ↦ ⟨_, signExponents_ofSignExponents hS w⟩⟩
 
-/-- The first component of `sUnitsRatMulEquiv` is the sign. -/
+/-- The first component of {name}`sUnitsRatMulEquiv` is the sign. -/
 @[simp]
 theorem coe_sUnitsRatMulEquiv_apply_fst
     (x : Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ) :
     ((sUnitsRatMulEquiv hS x).1 : ℤ) = SignType.sign ((x : ℚˣ) : ℚ) :=
   coe_signExponents_fst hS x
 
-/-- The second component of `sUnitsRatMulEquiv` records the `p`-adic valuations at `p ∈ S`. -/
+/-- The second component of {name}`sUnitsRatMulEquiv` records the {lean}`p`-adic valuations at
+$`p \in S`. -/
 @[simp]
 theorem toAdd_sUnitsRatMulEquiv_apply_snd
     (x : Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ) (p : S) :
     (sUnitsRatMulEquiv hS x).2.toAdd p = padicValRat p ((x : ℚˣ) : ℚ) :=
   toAdd_signExponents_snd hS x p
 
-/-- The inverse of `sUnitsRatMulEquiv` sends `(ε, z)` to `ε ∏_{p ∈ S} p ^ z_p`. -/
+/-- The inverse of {name}`sUnitsRatMulEquiv` sends $`(\varepsilon, z)` to
+$`\varepsilon \prod_{p \in S} p^z_p`. -/
 @[simp]
 theorem coe_sUnitsRatMulEquiv_symm_apply (w : ℤˣ × Multiplicative (S → ℤ)) :
     (((sUnitsRatMulEquiv hS).symm w : ℚˣ) : ℚ) =
@@ -227,9 +234,9 @@ theorem coe_sUnitsRatMulEquiv_symm_apply (w : ℤˣ × Multiplicative (S → ℤ
   rw [h, coe_ofSignExponents]
 
 include hS in
-/-- **Rational `S`-units as signed products of prime powers.** If `S` consists of primes, a
-rational number is an `S`-unit exactly when it is `ε ∏_{p ∈ S} p ^ z_p` for a sign `ε ∈ ℤˣ`
-and integer exponents `z`. -/
+/-- *Rational {lean}`S`-units as signed products of prime powers.* If {lean}`S` consists of primes,
+a rational number is an {lean}`S`-unit exactly when it is $`\varepsilon \prod_{p \in S} p^z_p` for a
+sign $`\varepsilon \in \mathbb{Z}^x` and integer exponents $`z`. -/
 theorem mem_sUnits_rat_iff_eq_sign_mul_prod {x : ℚˣ} :
     x ∈ Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ ↔
       ∃ (ε : ℤˣ) (z : S → ℤ), (x : ℚ) = ε * ∏ p : S, ((p : ℕ) : ℚ) ^ z p := by
@@ -242,8 +249,8 @@ theorem mem_sUnits_rat_iff_eq_sign_mul_prod {x : ℚˣ} :
     exact this ▸ (ofSignExponents hS _).property
 
 include hS in
-/-- **The rank of the rational `S`-units.** If `S` consists of primes, the group of rational
-`S`-units has rank `|S|`. -/
+/-- *The rank of the rational {lean}`S`-units.* If {lean}`S` consists of primes, the group of
+rational {lean}`S`-units has rank $`|S|`. -/
 theorem finrank_sUnits_rat :
     Module.finrank ℤ (Additive (Set.unit {v : HeightOneSpectrum (𝓞 ℚ) |
       (primesEquiv v : ℕ) ∈ S} ℚ)) = S.card := by
@@ -256,9 +263,10 @@ theorem finrank_sUnits_rat :
             fun _ ↦ rfl, fun _ ↦ rfl⟩
 
 include hS in
-/-- **The height of a rational `S`-unit.** If `S` consists of primes and `x` is an `S`-unit,
-then `H(x) = max (∏_{p ∈ S} p ^ max(v_p(x), 0)) (∏_{p ∈ S} p ^ max(-v_p(x), 0))`: the two
-products are the absolute value of the numerator and the denominator of `x`. -/
+/-- *The height of a rational {lean}`S`-unit.* If {lean}`S` consists of primes and {lean}`x` is an
+{lean}`S`-unit, then
+$`H(x) = \max\left(\prod_{p \in S} p^{\max(v_p(x), 0)}, \prod_{p \in S} p^{\max(-v_p(x), 0)}\right)`:
+the two products are the absolute value of the numerator and the denominator of {lean}`x`. -/
 theorem mulHeight₁_sUnits_rat {x : ℚˣ}
     (hx : x ∈ Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ) :
     Height.mulHeight₁ (x : ℚ) =
@@ -286,8 +294,9 @@ end TauCeti
 
 namespace Padic
 
-/-- For a prime `l`, a rational number is a `p`-adic unit at every prime `p ≠ l` exactly when it
-is `± lⁿ` for an integer `n`. This is the description of the rational `{l}`-units. -/
+/-- For a prime {lean}`l`, a rational number is a $`p`-adic unit at every prime $`p \ne l` exactly
+when it is $`\pm l^n` for an integer $`n`. This is the description of the rational $`\{l\}`-units.
+-/
 theorem forall_norm_rat_eq_one_iff_exists_zpow {l : ℕ} [Fact l.Prime] {q : ℚ} :
     (∀ p : Nat.Primes, (p : ℕ) ≠ l → ‖(q : ℚ_[p])‖ = 1) ↔
       ∃ n : ℤ, q = (l : ℚ) ^ n ∨ q = -(l : ℚ) ^ n := by

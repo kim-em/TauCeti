@@ -11,30 +11,34 @@ public import TauCeti.NumberTheory.NumberField.SUnits.ScalarHeightNorm
 import Mathlib.Basic.Rel.Cover
 import TauCeti.Basic.Rel.Separated
 import TauCeti.NumberTheory.NumberField.SUnits.FinitelyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Packing groups of `S`-unit tuples of finite rank by the scalar height
+# Packing groups of $`S`-unit tuples of finite rank by the scalar height
 
-Let `Γ` be a group of tuples of `S`-units of a number field, of rank at most `r`, and measure a
-tuple `x` by its scalar-sum height `h_s(x) = ∑ i, h(x i)`. The distance `h_s(x / y)` between two
-tuples vanishes exactly when `x / y` is torsion. This file proves the packing bound for it:
-a finite subset of `Γ` in which `h_s ≤ C` and whose distinct points satisfy `h_s(x / y) ≥ δ > 0`
-has at most `(1 + 2 C / δ) ^ r` elements. Consequently the tuples of `Γ` with `h_s ≤ C` lie within
-`h_s`-distance less than `δ` of at most `(1 + 2 C / δ) ^ r` of them.
+Let $`\Gamma` be a group of tuples of $`S`-units of a number field, of rank at most $`r`, and
+measure a tuple $`x` by its scalar-sum height $`h_s(x) = \sum_i h(x(i))`. The distance $`h_s(x / y)`
+between two tuples vanishes exactly when $`x / y` is torsion. This file proves the packing bound for
+it: a finite subset of $`\Gamma` in which $`h_s \le C` and whose distinct points satisfy
+$`h_s(x / y) \ge \delta > 0` has at most $`(1 + 2 C / \delta)^r` elements. Consequently the tuples
+of $`\Gamma` with $`h_s \le C` lie within $`h_s`-distance less than $`\delta` of at most
+$`(1 + 2 C / \delta)^r` of them.
 
 The scalar-sum height is a seminorm of the logarithmic images of the coordinates
-(`TauCeti.NumberField.SUnit.scalarSumHeightSeminorm_logEmbedding`), so this is the volumetric
-packing bound `Seminorm.card_le_of_rank_le` in the real span of the logarithmic image of `Γ`.
-Torsion has zero logarithms, and the bound does not depend on its size or on the field.
+({name}`TauCeti.NumberField.SUnit.scalarSumHeightSeminorm_logEmbedding`), so this is the volumetric
+packing bound {name}`Seminorm.card_le_of_rank_le` in the real span of the logarithmic image of
+$`\Gamma`. Torsion has zero logarithms, and the bound does not depend on its size or on the field.
 
-For `n ≥ 1` and `q ≥ 1`, take `C = 4 n² log n` and `δ = 1 / (2 q)`. The `n`-tuples of absolute
-affine logarithmic height at most `4 n log n` lie within scalar-sum distance less than `1 / (2 q)`
-of at most `(16 n³ q) ^ r` centres in `Γ`. This is the small-height regime in counting the
-solutions of unit equations in groups of finite rank, where the centres translate the equation
-to one with solutions of small height.
+For $`n \ge 1` and $`q \ge 1`, take $`C = 4 n^2 \log n` and $`\delta = 1 / (2 q)`. The $`n`-tuples
+of absolute affine logarithmic height at most $`4 n \log n` lie within scalar-sum distance less than
+$`1 / (2 q)` of at most $`(16 n^3 q)^r` centres in $`\Gamma`. This is the small-height regime in
+counting the solutions of unit equations in groups of finite rank, where the centres translate the
+equation to one with solutions of small height.
 
 The same bounds hold for algebraic tuples in a group of tuples of units of any field of
-characteristic zero, of rank at most `r`: each finite test family descends to tuples of `S`-units
+characteristic zero, of rank at most $`r`: each finite test family descends to tuples of $`S`-units
 of one number field. The ambient group may have infinitely many generators, and only the tuples in
 the set under consideration need to be algebraic. Centres come from a maximal separated subset,
 and torsion does not enlarge the bound, since two tuples with torsion quotient cannot be separated
@@ -42,14 +46,14 @@ at positive distance.
 
 ## Main results
 
-* `TauCeti.NumberField.SUnit.card_le_of_scalarSumHeight_le`: the packing bound.
-* `TauCeti.encard_le_floor_of_scalarSumHeight_le`: the packing bound for separated sets of
-  algebraic tuples in a group of tuples of units of rank at most `r`.
-* `TauCeti.exists_finset_scalarSumHeight_div_lt`: at most `(1 + 2 C / δ) ^ r` centres drawn from
-  a set of algebraic tuples of such a group with `h_s ≤ C`.
-* `TauCeti.exists_finset_scalarSumHeight_div_lt_of_absoluteLogHeightAff_le`:
-  for `n ≥ 1` and `q ≥ 1`, at most `(16 n³ q) ^ r` centres for the tuples of affine height
-  at most `4 n log n`.
+* {forward}`TauCeti.NumberField.SUnit.card_le_of_scalarSumHeight_le`: the packing bound.
+* {forward}`TauCeti.encard_le_floor_of_scalarSumHeight_le`: the packing bound for separated sets of
+  algebraic tuples in a group of tuples of units of rank at most $`r`.
+* {forward}`TauCeti.exists_finset_scalarSumHeight_div_lt`: at most $`(1 + 2 C / \delta)^r` centres
+  drawn from a set of algebraic tuples of such a group with $`h_s \le C`.
+* {forward}`TauCeti.exists_finset_scalarSumHeight_div_lt_of_absoluteLogHeightAff_le`:
+  for $`n \ge 1` and $`q \ge 1`, at most $`(16 n^3 q)^r` centres for the tuples of affine height
+  at most $`4 n \log n`.
 
 ## References
 
@@ -67,7 +71,7 @@ variable {K : Type*} [Field K] [NumberField K]
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 variable {κ : Type*} [Fintype κ]
 
-/-- The coordinatewise `S`-logarithmic embedding of a group of tuples of `S`-units. -/
+/-- The coordinatewise {lean}`S`-logarithmic embedding of a group of tuples of {lean}`S`-units. -/
 private noncomputable def tupleLogEmbedding
     (Γ : Subgroup (κ → (S : Set (HeightOneSpectrum (𝓞 K))).unit K)) :
     Additive Γ →+ (κ → logSpace S) :=
@@ -96,9 +100,10 @@ private theorem scalarSumHeightSeminorm_tupleLogEmbedding_sub
       scalarSumHeight (fun k ↦ (((x.val / y.val) k : Kˣ) : K)) := by
   rw [← map_sub, ← ofMul_div, scalarSumHeightSeminorm_tupleLogEmbedding, Subgroup.coe_div]
 
-/-- **Packing by the scalar height.** In a group `Γ` of tuples of `S`-units of rank at most `r`,
-a finite set of tuples of scalar-sum height at most `C ≥ 0`, any two distinct of which have
-quotient of scalar-sum height at least `δ > 0`, has at most `(1 + 2 C / δ) ^ r` elements. -/
+/-- *Packing by the scalar height.* In a group {lean}`Γ` of tuples of {lean}`S`-units of rank at
+most {lean}`r`, a finite set of tuples of scalar-sum height at most $`C \ge 0`, any two distinct of
+which have quotient of scalar-sum height at least $`\delta > 0`, has at most $`(1 + 2 C / \delta)^r`
+elements. -/
 theorem card_le_of_scalarSumHeight_le
     {Γ : Subgroup (κ → (S : Set (HeightOneSpectrum (𝓞 K))).unit K)} {r : ℕ}
     (hr : Module.rank ℤ (Additive Γ) ≤ r)
@@ -129,9 +134,9 @@ namespace TauCeti
 
 variable {ι F : Type*} [Fintype ι] [Field F] [CharZero F]
 
-/-- A separated set of algebraic tuples of scalar-sum height at most `C` in a group of rank at
-most `r` has at most `(1 + 2 C / δ) ^ r` elements, where `δ > 0` bounds the height of every
-quotient of distinct tuples from below. -/
+/-- A separated set of algebraic tuples of scalar-sum height at most {lean}`C` in a group of rank at
+most {lean}`r` has at most $`(1 + 2 C / \delta)^r` elements, where $`\delta > 0` bounds the height
+of every quotient of distinct tuples from below. -/
 theorem encard_le_floor_of_scalarSumHeight_le {Γ : Subgroup (ι → Fˣ)} {r : ℕ}
     (hr : Module.rank ℤ (Additive Γ) ≤ r) {s : Set (ι → Fˣ)} (hsΓ : s ⊆ Γ)
     (hsalg : ∀ x ∈ s, ∀ i, IsAlgebraic ℚ (x i : F)) {C δ : ℝ} (hδ : 0 < δ)
@@ -174,9 +179,9 @@ theorem encard_le_floor_of_scalarSumHeight_le {Γ : Subgroup (ι → Fˣ)} {r : 
   rw [Finset.card_image_of_injective _ hx'i, Finset.card_univ, Fintype.card_fin] at hcard
   exact (Nat.not_succ_le_self k) (Nat.le_floor hcard)
 
-/-- A set of algebraic tuples of scalar-sum height at most `C` in a group of rank at most `r`
-admits a set of at most `(1 + 2 C / δ) ^ r` centres drawn from it. Every tuple of the original
-set has quotient height strictly less than `δ` from one of these centres. -/
+/-- A set of algebraic tuples of scalar-sum height at most {lean}`C` in a group of rank at most
+{lean}`r` admits a set of at most $`(1 + 2 C / \delta)^r` centres drawn from it. Every tuple of the
+original set has quotient height strictly less than {lean}`δ` from one of these centres. -/
 theorem exists_finset_scalarSumHeight_div_lt {Γ : Subgroup (ι → Fˣ)} {r : ℕ}
     (hr : Module.rank ℤ (Additive Γ) ≤ r) {s : Set (ι → Fˣ)} (hsΓ : s ⊆ Γ)
     (hsalg : ∀ x ∈ s, ∀ i, IsAlgebraic ℚ (x i : F)) {C δ : ℝ} (hC : 0 ≤ C) (hδ : 0 < δ)
@@ -203,10 +208,11 @@ theorem exists_finset_scalarSumHeight_div_lt {Γ : Subgroup (ι → Fˣ)} {r : �
   obtain ⟨b, hb, hxb⟩ := SetRel.IsCover.of_maximal_isSeparated hB hx
   exact ⟨b, hfin.mem_toFinset.mpr hb, hxb⟩
 
-/-- **Centres for the tuples of small affine height.** Let `Γ` be a group of `n`-tuples of
-units in an algebraic extension of `ℚ`, of rank at most `r`, with `n ≥ 1`, and let `q ≥ 1`.
-There are at most `(16 n³ q) ^ r` tuples `b ∈ Γ` such that every `x ∈ Γ` of absolute affine
-logarithmic height at most `4 n log n` has `h_s(x / b) < 1 / (2 q)` for one of them. -/
+/-- *Centres for the tuples of small affine height.* Let {lean}`Γ` be a group of {lean}`n`-tuples of
+units in an algebraic extension of $`\mathbb{Q}`, of rank at most {lean}`r`, with $`n \ge 1`, and
+let $`q \ge 1`. There are at most $`(16 n^3 q)^r` tuples $`b \in \Gamma` such that every
+$`x \in \Gamma` of absolute affine logarithmic height at most $`4 n \log n` has
+$`h_s(x / b) < 1 / (2 q)` for one of them. -/
 theorem exists_finset_scalarSumHeight_div_lt_of_absoluteLogHeightAff_le
     [Algebra.IsAlgebraic ℚ F] {n : ℕ} (hn : 1 ≤ n)
     {Γ : Subgroup (Fin n → Fˣ)} {r : ℕ}

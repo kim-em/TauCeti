@@ -11,22 +11,26 @@ public import TauCeti.NumberTheory.LocalField.Padic
 
 import Mathlib.Analysis.Normed.Ring.WithAbs
 import TauCeti.Analysis.Normed.Field.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Intermediate fields of `PadicAlgCl p` and their norms
+# Intermediate fields of {name}`PadicAlgCl` $`p` and their norms
 
-An intermediate field `L` between `ℚ_[p]` and its algebraic closure `PadicAlgCl p` carries two
-norms: the restriction of the spectral norm of `PadicAlgCl p`, and the norm
-`algebraicExtensionNormedField ℚ_[p] L` that `L` has as an algebraic extension of `ℚ_[p]`. Both
-extend the norm of `ℚ_[p]`, so uniqueness of such extensions makes them equal.
+An intermediate field $`L` between $`\mathbb{Q}_p` and its algebraic closure {name}`PadicAlgCl` $`p`
+carries two norms: the restriction of the spectral norm of {name}`PadicAlgCl` $`p`, and the norm
+$`\operatorname{algebraicExtensionNormedField}(\mathbb{Q}_p, L)` that $`L` has as an algebraic
+extension of $`\mathbb{Q}_p`. Both extend the norm of $`\mathbb{Q}_p`, so uniqueness of such
+extensions makes them equal.
 
-The intermediate fields finite over `ℚ_[p]` are countably many.
+The intermediate fields finite over $`\mathbb{Q}_p` are countably many.
 
 ## Main results
 
-* `IntermediateField.norm_coe_padicAlgCl`: the two norms on an intermediate field agree.
-* `TauCeti.PadicAlgCl.countable_setOf_finiteDimensional`: `PadicAlgCl p` has countably many
-  intermediate fields finite over `ℚ_[p]`.
+* {forward}`IntermediateField.norm_coe_padicAlgCl`: the two norms on an intermediate field agree.
+* {forward}`TauCeti.PadicAlgCl.countable_setOf_finiteDimensional`: {name}`PadicAlgCl` $`p` has
+  countably many intermediate fields finite over $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -53,9 +57,9 @@ end IntermediateField
 
 namespace TauCeti.PadicAlgCl
 
-/-- `PadicAlgCl p` has countably many intermediate fields finite over `ℚ_[p]`.
+/-- {lean}`PadicAlgCl p` has countably many intermediate fields finite over $`\mathbb{Q}_p`.
 
-Ports `PadicAlgCl.countable_finiteDimensional` from TauCetiProject/TauCeti#43004 by chrisflav. -/
+Ports the corresponding lemma of TauCetiProject/TauCeti#43004 by chrisflav. -/
 theorem countable_setOf_finiteDimensional (p : ℕ) [Fact p.Prime] :
     {E : IntermediateField ℚ_[p] (PadicAlgCl p) | FiniteDimensional ℚ_[p] E}.Countable :=
   (IntermediateField.countable_setOf_finiteDimensional_and_isSeparable_of_denseRange

@@ -9,37 +9,50 @@ public import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Frame
 
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge–Tate frames and kernel elimination from diagonal-power period matrices
 
-For a commutative ring `R` with `θ : R →+* ℂ_p`, a faithful `R`-algebra `K` (such as
-`B_dR⁺ ⊆ B_dR`), ring endomorphisms `φR` of `R` and `φK` of `K` such that `φK` extends `φR` on `R`
-and `θ ∘ φR = g • θ`, and a unit `t : Kˣ` with `φK t = c • t` (`c : Rˣ`) and
-`θ c = twist 1 g.toRingEquiv`, invariance `N * (W * diag (t ^ k i)).map φK = W * diag (t ^ k i)`
-implies the column Hodge–Tate equation for `W.map θ`
-(`PadicComplex.col_eq_of_mul_diagonal_zpow_eq`). Any matrix satisfying this
-equation intertwines the twisted Galois action with `v ↦ N *ᵥ (g • v)`
-(`PadicComplex.mulVec_twist_of_col_eq`), so along `F ≥ 𝓝 1` a singular such matrix admits an
-algebraic, integral, single-weight-supported, eventually `F`-fixed kernel vector with a coordinate
-equal to `1` (`PadicComplex.exists_mem_ker_of_not_isUnit_of_col_eq`,
-`PadicComplex.exists_mem_ker_of_not_isUnit_mul_diagonal_zpow`), while an invertible `W.map θ` is a
-column Hodge–Tate frame (`PadicComplex.isHodgeTateFrame_of_mul_diagonal_zpow`) and hence witnesses
-the Hodge–Tate jump multiset `Finset.univ.val.map k`
-(`PadicComplex.hasHodgeTateJumps_of_mul_diagonal_zpow`).
+For a commutative ring $`R` with a ring homomorphism $`\theta` from $`R` to $`\mathbb{C}_p`, a
+faithful $`R`-algebra $`K` (such as $`B_{dR}^+ \subseteq B_{dR}`), ring endomorphisms $`\varphi_R`
+of $`R` and $`\varphi_K` of $`K` such that $`\varphi_K` extends $`\varphi_R` on $`R` and
+$`\theta \circ \varphi_R = g \bullet \theta`, and a unit $`t : K^x` with
+$`\varphi_K(t) = c \bullet t` ($`c : R^x`) and $`\theta(c) = \operatorname{twist}(1, g)` (with $`g`
+viewed as a ring equivalence), invariance
+$`N \cdot \varphi_K(W \cdot \operatorname{diag}(t^{k(i)})) = W \cdot \operatorname{diag}(t^{k(i)})`
+(with $`\varphi_K` applied entrywise) implies the column Hodge–Tate equation for $`\theta(W)`
+($`\theta` applied entrywise to $`W`) ({forward}`PadicComplex.col_eq_of_mul_diagonal_zpow_eq`). Any
+matrix satisfying this equation intertwines the twisted Galois action with
+$`v \mapsto N \cdot (g \bullet v)` ({forward}`PadicComplex.mulVec_twist_of_col_eq`), so along
+$`F \ge \mathcal{N} 1` a singular such matrix admits an algebraic, integral,
+single-weight-supported, eventually $`F`-fixed kernel vector with a coordinate equal to $`1`
+({forward}`PadicComplex.exists_mem_ker_of_not_isUnit_of_col_eq`,
+{forward}`PadicComplex.exists_mem_ker_of_not_isUnit_mul_diagonal_zpow`), while an invertible
+$`\theta(W)` ($`\theta` applied entrywise to $`W`) is a column Hodge–Tate frame
+({forward}`PadicComplex.isHodgeTateFrame_of_mul_diagonal_zpow`) and hence witnesses the Hodge–Tate
+jump multiset of the values $`k(i)` (as a multiset over $`i`)
+({forward}`PadicComplex.hasHodgeTateJumps_of_mul_diagonal_zpow`).
 
 ## Provenance
 
-Adapted and generalized from `New.Period.IsHodgeTateFrame.mulVec_twist`,
-`New.Period.isHodgeTateFrame_of_hodgeMatrix`, and the kernel-elimination step of
-`New.Period.exists_isHodgeFrame` in `src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` of
-grh-lean (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on twisted matrix–vector multiplication by a
+Hodge–Tate frame, the source's lemma that a Hodge matrix gives a Hodge–Tate frame, and the
+kernel-elimination step of the source's existence theorem for Hodge frames in
+[src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean][HodgeTateJumps] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994).
-* O. Brinon and B. Conrad, *CMI summer school notes on `p`-adic Hodge theory* (2009), §2.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994).
+* O. Brinon and B. Conrad, _CMI summer school notes on $`p`-adic Hodge theory_ (2009), §2.
+
+[HodgeTateJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -52,8 +65,10 @@ section ColumnEquation
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type*} [Fintype ι]
 
-/-- If `N *ᵥ (g • P.col j) = twist (-k j) g.toRingEquiv • P.col j` for all `j`, then `P`
-intertwines `w ↦ (twist (-k j) g.toRingEquiv * g • w j)_j` with `v ↦ N *ᵥ (g • v)`. -/
+/-- If $`N \cdot (g \bullet P_{\cdot j}) = \operatorname{twist}(-k(j), g) \bullet P_{\cdot j}`
+(columns $`P_{\cdot j}` of $`P`, $`g` viewed as a ring equivalence) for all $`j`, then {lean}`P`
+intertwines $`w \mapsto (\operatorname{twist}(-k(j), g) \cdot g(w_j))_j` with
+$`v \mapsto N \cdot (g \bullet v)`. -/
 theorem mulVec_twist_of_col_eq {N P : Matrix ι ι ℂ_[p]} {k : ι → ℤ}
     {g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p}
     (hcol : ∀ j : ι, N *ᵥ (g • P.col j) = twist (-k j) g.toRingEquiv • P.col j)
@@ -71,9 +86,9 @@ theorem mulVec_twist_of_col_eq {N P : Matrix ι ι ℂ_[p]} {k : ι → ℤ}
         simp [Matrix.mulVec, dotProduct, algEquiv_smul_sum, algEquiv_smul_mul, Finset.mul_sum,
           mul_assoc]
 
-/-- A singular matrix `P : Matrix ι ι ℂ_[p]` satisfying the column Hodge–Tate equation along
-`F ≥ 𝓝 1` has an algebraic, integral, eventually `F`-fixed kernel vector `a : ι → PadicAlgCl p`
-with `a i = 1` for some `i` and `a x = 0` whenever `k x ≠ k i`. -/
+/-- A singular matrix {lean}`P : Matrix ι ι ℂ_[p]` satisfying the column Hodge–Tate equation along
+{lean}`F ≥ 𝓝 1` has an algebraic, integral, eventually {lean}`F`-fixed kernel vector $`a` in
+{lean}`ι → PadicAlgCl p` with $`a(i) = 1` for some $`i` and $`a(x) = 0` whenever $`k x \ne k i`. -/
 theorem exists_mem_ker_of_not_isUnit_of_col_eq [DecidableEq ι]
     {F : Filter (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} (hF : 𝓝 1 ≤ F)
     {N : (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) → Matrix ι ι ℂ_[p]} {P : Matrix ι ι ℂ_[p]}
@@ -128,9 +143,10 @@ private theorem map_units_zpow_of_eq {A B : Type*} [CommRing A] [CommRing B] (f 
   have hz := congrArg (fun x : Bˣ ↦ ((x ^ n : Bˣ) : B)) hu
   simpa [← map_zpow] using hz
 
-/-- Invariance of `W * diag (t ^ k i)` under `M ↦ N * M.map φK` over a faithful `R`-algebra `K`
-implies the column Hodge–Tate equation of weights `k` for `W.map θ`, when `φK` extends `φR` on `R`,
-`θ ∘ φR = g • θ`, `φK t = c • t`, and `θ c = twist 1 g.toRingEquiv`. -/
+/-- Invariance of $`W \cdot \operatorname{diag}(t^{k(i)})` under $`M \mapsto N \cdot \varphi_K(M)`
+($`\varphi_K` applied entrywise) over a faithful {lean}`R`-algebra {lean}`K` implies the column
+Hodge–Tate equation of weights {lean}`k` for {lean}`W.map θ`, when {lean}`φK` extends {lean}`φR` on
+{lean}`R`, {lean}`θ ∘ φR = g • θ`, {lean}`φK t = c • t`, and {lean}`θ c = twist 1 g.toRingEquiv`. -/
 theorem col_eq_of_mul_diagonal_zpow_eq {θ : R →+* ℂ_[p]}
     {g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p} {φR : R →+* R} {φK : K →+* K}
     (hφ : ∀ x : R, φK (algebraMap R K x) = algebraMap R K (φR x))
@@ -174,10 +190,11 @@ variable {θ : R →+* ℂ_[p]}
   {φK : (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) → K →+* K}
   {t : Kˣ} {c : (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) → Rˣ}
 
-/-- Kernel elimination for a singular reduction `W.map θ` of a diagonal-power period matrix
-`W * diag (t ^ k i)` that is eventually invariant along `F ≥ 𝓝 1` under `M ↦ N g * M.map (φK g)`,
-assuming the `θ`/`φR`/`φK`/`t`/`c` compatibility hypotheses of `col_eq_of_mul_diagonal_zpow_eq`
-for all `g`. -/
+/-- Kernel elimination for a singular reduction {lean}`W.map θ` of a diagonal-power period matrix
+$`W \cdot \operatorname{diag}(t^{k(i)})` that is eventually invariant along {lean}`F ≥ 𝓝 1` under
+$`M \mapsto N(g) \cdot \varphi_K(g)(M)` ($`\varphi_K(g)` applied entrywise), assuming the
+{lean}`θ`/{lean}`φR`/{lean}`φK`/{lean}`t`/{lean}`c` compatibility hypotheses of
+{name}`col_eq_of_mul_diagonal_zpow_eq` for all $`g`. -/
 theorem exists_mem_ker_of_not_isUnit_mul_diagonal_zpow
     {F : Filter (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} (hF : 𝓝 1 ≤ F)
     (hφ : ∀ g x, φK g (algebraMap R K x) = algebraMap R K (φR g x))
@@ -194,11 +211,14 @@ theorem exists_mem_ker_of_not_isUnit_mul_diagonal_zpow
   exists_mem_ker_of_not_isUnit_of_col_eq hF (N := fun g ↦ (N g).map θ) hW <|
     hinv.mono fun g hg ↦ col_eq_of_mul_diagonal_zpow_eq (hφ g) (hθ g) (ht g) (hc g) hg
 
-/-- An invertible reduction `W.map θ` of a diagonal-power period matrix `W * diag (t ^ k i)`
-that is eventually invariant along `comap j (𝓝 1)` under the matrix of `ρ g` in `e` via `α`
-(`M ↦ (((ρ g).toMatrix e e).map α).map (algebraMap R K) * M.map (φK (j g))`), with `θ.comp α = γ`
-and the `θ`/`φR`/`φK`/`t`/`c` compatibility hypotheses of `col_eq_of_mul_diagonal_zpow_eq`, is a
-column Hodge–Tate frame of weights `k`. -/
+/-- An invertible reduction {lean}`W.map θ` of a diagonal-power period matrix
+$`W \cdot \operatorname{diag}(t^{k(i)})` that is eventually invariant along {lean}`comap j (𝓝 1)`
+under the matrix of $`\rho g` in {lean}`e` via {lean}`α`
+($`M \mapsto \alpha(\operatorname{Mat}_e(\rho(g))) \cdot \varphi_K(j(g))(M)`, where the matrix of
+$`\rho(g)` in {lean}`e` is mapped through {lean}`α` and then {name}`algebraMap` into {lean}`K`, and
+{lean}`φK` is applied entrywise), with {lean}`θ.comp α = γ` and the
+{lean}`θ`/{lean}`φR`/{lean}`φK`/{lean}`t`/{lean}`c` compatibility hypotheses of
+{name}`col_eq_of_mul_diagonal_zpow_eq`, is a column Hodge–Tate frame of weights {lean}`k`. -/
 theorem isHodgeTateFrame_of_mul_diagonal_zpow {Γ A T : Type*} [Monoid Γ] [CommSemiring A]
     [AddCommMonoid T] [Module A T] {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
     {ρ : Representation A Γ T} {γ : A →+* ℂ_[p]} {e : Module.Basis ι A T}
@@ -216,9 +236,10 @@ theorem isHodgeTateFrame_of_mul_diagonal_zpow {Γ A T : Type*} [Monoid Γ] [Comm
     have hcol := col_eq_of_mul_diagonal_zpow_eq (hφ (j g)) (hθ (j g)) (ht (j g)) (hc (j g)) hg l
     simpa only [Matrix.map_map, ← RingHom.coe_comp, hγα] using hcol⟩
 
-/-- An invertible reduction `W.map θ` of a diagonal-power period matrix `W * diag (t ^ k i)` that is
-eventually invariant along `comap j (𝓝 1)` determines the Hodge–Tate jump multiset
-`Finset.univ.val.map k` of `ρ` at `γ = θ ∘ α`. -/
+/-- An invertible reduction {lean}`W.map θ` of a diagonal-power period matrix
+$`W \cdot \operatorname{diag}(t^{k(i)})` that is eventually invariant along {lean}`comap j (𝓝 1)`
+determines the Hodge–Tate jump multiset {lean}`Finset.univ.val.map k` of {lean}`ρ` at
+$`\gamma = \theta \circ \alpha`. -/
 theorem hasHodgeTateJumps_of_mul_diagonal_zpow {Γ A T : Type*} [Monoid Γ] [CommSemiring A]
     [AddCommMonoid T] [Module A T] {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
     (hj : Set.range j ∈ 𝓝 1) {ρ : Representation A Γ T} {γ : A →+* ℂ_[p]}

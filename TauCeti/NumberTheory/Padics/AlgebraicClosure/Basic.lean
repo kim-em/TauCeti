@@ -12,37 +12,45 @@ public import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.FieldTheory.Galois.Infinite
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.FieldTheory.Normal.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subfields of `PadicAlgCl p` and their norms
+# Subfields of $`\operatorname{PadicAlgCl}(p)` and their norms
 
-The algebraic closure `PadicAlgCl p` of `ℚ_p` carries the spectral norm, which extends the norm of
-`ℚ_p` and is preserved by `G_{ℚ_p}`. This file compares a number field `K ⊆ PadicAlgCl p` with the
-`p`-adic field it generates.
+The algebraic closure $`\operatorname{PadicAlgCl}(p)` of $`\mathbb{Q}_p` carries the spectral norm,
+which extends the norm of $`\mathbb{Q}_p` and is preserved by $`G_{\mathbb{Q}_p}`. This file
+compares a number field $`K` ⊆ {forward_lean}`PadicAlgCl p` with the $`p`-adic field it generates.
 
-* A `ℚ`-subfield `K` is dense in its `ℚ_p`-span.
-* For `K / ℚ` finite Galois, a `ℚ`-embedding of `K` into `PadicAlgCl p` preserving the norm
-  agrees on `K` with an element of `G_{ℚ_p}`: the embeddings of `K` inducing the given absolute
-  value are the conjugates under `G_{ℚ_p}`. These are the embeddings whose product computes the
-  norm down to `ℚ_p`.
-* The norm `N_{K/ℚ}(Y)` is close to `N_{M/ℚ_p}(y)`, for `M` the field `K` generates over `ℚ_p`,
-  when `Y` is close to `y` and every embedding of `K` not coming from `G_{ℚ_p}` sends `Y` close to
-  `1`; and `N_{K/ℚ}(Y)` is close to `1` in `ℚ_q` when every embedding into `PadicAlgCl q` sends
-  `Y` close to `1`.
+* A $`\mathbb{Q}`-subfield $`K` is dense in its $`\mathbb{Q}_p`-span.
+* For $`K / \mathbb{Q}` finite Galois, a $`\mathbb{Q}`-embedding of $`K` into
+  $`\operatorname{PadicAlgCl}(p)` preserving the norm agrees on $`K` with an element of
+  $`G_{\mathbb{Q}_p}`: the embeddings of $`K` inducing the given absolute value are the conjugates
+  under $`G_{\mathbb{Q}_p}`. These are the embeddings whose product computes the norm down to
+  $`\mathbb{Q}_p`.
+* The norm $`N_{K/\mathbb{Q}}(Y)` is close to $`N_{M/\mathbb{Q}_p}(y)`, for $`M` the field $`K`
+  generates over $`\mathbb{Q}_p`, when $`Y` is close to $`y` and every embedding of $`K` not coming
+  from $`G_{\mathbb{Q}_p}` sends $`Y` close to $`1`; and $`N_{K/\mathbb{Q}}(Y)` is close to $`1` in
+  $`\mathbb{Q}_q` when every embedding into $`\operatorname{PadicAlgCl}(q)` sends $`Y` close to
+  $`1`.
 
 ## Main results
 
-* `AlgEquiv.norm_apply`: elements of `G_{ℚ_p}` preserve the norm of `PadicAlgCl p`.
-* `PadicAlgCl.instNormal`: `PadicAlgCl p` is normal over every intermediate field `K` between
-  `ℚ_p` and `PadicAlgCl p`.
-* `PadicAlgCl.instIsIsometricSMul`: for every field `K` between `ℚ_p` and `PadicAlgCl p`, the
-  `K`-automorphisms of `PadicAlgCl p` act by isometries.
-* `TauCeti.exists_mem_norm_sub_lt_of_mem_adjoin`
-* `TauCeti.exists_algEquiv_apply_eq_of_norm_apply_eq`
-* `TauCeti.algebraMap_norm_eq_prod_embeddings_of_le_adjoin`: the norm down to `ℚ_p` of an element
-  of `K` is the product over the embeddings of `K` that extend to `G_{ℚ_p}`.
-* `TauCeti.norm_algebraNorm_sub_one_lt`
-* `TauCeti.norm_algebraNorm_sub_algebraNorm_lt`
+* {forward}`AlgEquiv.norm_apply`: elements of $`G_{\mathbb{Q}_p}` preserve the norm of
+  $`\operatorname{PadicAlgCl}(p)`.
+* {forward}`PadicAlgCl.instNormal`: {forward_lean}`PadicAlgCl p` is normal over every
+  intermediate field $`K` between $`\mathbb{Q}_p` and {forward_lean}`PadicAlgCl p`.
+* {forward}`PadicAlgCl.instIsIsometricSMul`: for every field $`K` between $`\mathbb{Q}_p` and
+  {forward_lean}`PadicAlgCl p`, the $`K`-automorphisms of {forward_lean}`PadicAlgCl p` act by
+  isometries.
+* {forward}`TauCeti.exists_mem_norm_sub_lt_of_mem_adjoin`
+* {forward}`TauCeti.exists_algEquiv_apply_eq_of_norm_apply_eq`
+* {forward}`TauCeti.algebraMap_norm_eq_prod_embeddings_of_le_adjoin`: the norm down to
+  $`\mathbb{Q}_p` of an element of $`K` is the product over the embeddings of $`K` that extend to
+  $`G_{\mathbb{Q}_p}`.
+* {forward}`TauCeti.norm_algebraNorm_sub_one_lt`
+* {forward}`TauCeti.norm_algebraNorm_sub_algebraNorm_lt`
 -/
 
 public section
@@ -51,7 +59,7 @@ open NumberField
 
 namespace AlgEquiv
 
-/-- `ℚ_[p]`-automorphisms of `AlgebraicClosure ℚ_[p]` preserve its (spectral) norm. -/
+/-- $`\mathbb{Q}_p`-automorphisms of {lean}`AlgebraicClosure ℚ_[p]` preserve its (spectral) norm. -/
 @[simp]
 theorem norm_apply {p : ℕ} [Fact p.Prime]
     (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) (x : AlgebraicClosure ℚ_[p]) :
@@ -66,15 +74,17 @@ namespace PadicAlgCl
 variable {p : ℕ} [Fact p.Prime] (K : Type*) [Field K] [Algebra ℚ_[p] K]
   [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]
 
-/-- `PadicAlgCl p` is integral over every field between `ℚ_p` and `PadicAlgCl p`. -/
+/-- {lean}`PadicAlgCl p` is integral over every field between $`\mathbb{Q}_p` and
+{lean}`PadicAlgCl p`. -/
 instance instIsIntegral : Algebra.IsIntegral K (PadicAlgCl p) :=
   Algebra.IsIntegral.tower_top ℚ_[p]
 
-/-- `PadicAlgCl p` is normal over every field between `ℚ_p` and `PadicAlgCl p`. -/
+/-- {lean}`PadicAlgCl p` is normal over every field between $`\mathbb{Q}_p` and
+{lean}`PadicAlgCl p`. -/
 instance instNormal : Normal K (PadicAlgCl p) :=
   Normal.tower_top_of_normal ℚ_[p] K (PadicAlgCl p)
 
-/-- The `K`-automorphisms of `PadicAlgCl p` are isometries for its spectral norm. -/
+/-- The {lean}`K`-automorphisms of {lean}`PadicAlgCl p` are isometries for its spectral norm. -/
 instance instIsIsometricSMul : IsIsometricSMul (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (PadicAlgCl p) :=
   ⟨fun σ ↦ AddMonoidHomClass.isometry_of_norm σ fun x ↦ by
     rw [← AlgEquiv.restrictScalars_apply (R := ℚ_[p]), AlgEquiv.norm_apply]⟩
@@ -84,9 +94,10 @@ end PadicAlgCl
 namespace TauCeti
 
 open scoped Classical in
-/-- Let `K ⊆ M` with `M` contained in the field `K` generates over `ℚ_p`. The norm from `M` to
-`ℚ_p` of an element of `K` is the product of its images under the `ℚ`-embeddings of `K` that
-extend to elements of `G_{ℚ_p}`. -/
+/-- Let $`K \subseteq M` with {lean}`M` contained in the field {lean}`K` generates over
+$`\mathbb{Q}_p`. The norm from {lean}`M` to $`\mathbb{Q}_p` of an element of {lean}`K` is the
+product of its images under the $`\mathbb{Q}`-embeddings of {lean}`K` that extend to elements of
+$`G_{\mathbb{Q}_p}`. -/
 theorem algebraMap_norm_eq_prod_embeddings_of_le_adjoin (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ K]
     (M : IntermediateField ℚ_[p] (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ_[p] M]
@@ -133,8 +144,9 @@ theorem algebraMap_norm_eq_prod_embeddings_of_le_adjoin (p : ℕ) [Fact p.Prime]
     rw [hres, hh, AlgHom.comp_apply, IntermediateField.coe_val]
     simp
 
-/-- The global norm of `Y` is close to the local norm of `y` when `Y` is close to `y` and every
-embedding of `K` that does not extend to a `ℚ_[p]`-automorphism sends `Y` close to `1`. -/
+/-- The global norm of {lean}`Y` is close to the local norm of {lean}`y` when {lean}`Y` is close to
+{lean}`y` and every embedding of {lean}`K` that does not extend to a $`\mathbb{Q}_p`-automorphism
+sends {lean}`Y` close to $`1`. -/
 theorem norm_algebraNorm_sub_algebraNorm_lt (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ K]
     (M : IntermediateField ℚ_[p] (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ_[p] M]
@@ -186,8 +198,9 @@ theorem norm_algebraNorm_sub_algebraNorm_lt (p : ℕ) [Fact p.Prime]
   have e2 : ‖b‖ = ‖Algebra.norm ℚ_[p] y‖ := PadicAlgCl.norm_extends p _
   rwa [e1, e2] at hlt
 
-/-- If every embedding of `K` into `PadicAlgCl q` sends `Y` within `ε ≤ 1` of `1`, then the norm of
-`Y` down to `ℚ` is within `ε` of `1` in `ℚ_[q]`. -/
+/-- If every embedding of {lean}`K` into {lean}`PadicAlgCl q` sends {lean}`Y` within
+$`\varepsilon \le 1` of $`1`, then the norm of {lean}`Y` down to $`\mathbb{Q}` is within {lean}`ε`
+of $`1` in $`\mathbb{Q}_q`. -/
 theorem norm_algebraNorm_sub_one_lt {K : Type*} [Field K] [Algebra ℚ K] [FiniteDimensional ℚ K]
     (q : ℕ) [Fact q.Prime] (Y : K) {ε : ℝ} (hε : ε ≤ 1)
     (hY : ∀ φ : K →ₐ[ℚ] AlgebraicClosure ℚ_[q], ‖φ Y - 1‖ < ε) :
@@ -204,8 +217,9 @@ theorem norm_algebraNorm_sub_one_lt {K : Type*} [Field K] [Algebra ℚ K] [Finit
   rw [PadicAlgCl.norm_extends] at key
   simpa using key
 
-/-- An element of a `ℚ`-subfield `K` of `PadicAlgCl p` lying in `ℚ_p` is fixed by every
-`ℚ`-embedding of `K` into `PadicAlgCl p` that preserves the norm: `ℚ` is dense in `ℚ_p`. -/
+/-- An element of a $`\mathbb{Q}`-subfield {lean}`K` of {lean}`PadicAlgCl p` lying in
+$`\mathbb{Q}_p` is fixed by every $`\mathbb{Q}`-embedding of {lean}`K` into {lean}`PadicAlgCl p`
+that preserves the norm: $`\mathbb{Q}` is dense in $`\mathbb{Q}_p`. -/
 theorem algHom_apply_eq_of_norm_apply_eq_of_mem_bot (p : ℕ) [Fact p.Prime]
     {K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])} (φ : K →ₐ[ℚ] AlgebraicClosure ℚ_[p])
     (hφ : ∀ x : K, ‖φ x‖ = ‖(x : AlgebraicClosure ℚ_[p])‖) {y : K}
@@ -228,10 +242,11 @@ theorem algHom_apply_eq_of_norm_apply_eq_of_mem_bot (p : ℕ) [Fact p.Prime]
       rw [dist_eq_norm, dist_comm, dist_eq_norm, h, hnorm]
       linarith
 
-/-- **Embeddings with the same absolute value are conjugate under `G_{ℚ_p}`.** Let
-`K ⊆ PadicAlgCl p` be finite Galois over `ℚ`. A `ℚ`-embedding of `K` into `PadicAlgCl p` preserving
-the norm agrees on `K` with an element of `G_{ℚ_p}`, so these are exactly the embeddings
-contributing to the norm down to `ℚ_p` in `algebraMap_norm_eq_prod_embeddings_of_le_adjoin`. -/
+/-- *Embeddings with the same absolute value are conjugate under $`G_{\mathbb{Q}_p}`.* Let $`K` ⊆
+{forward_lean}`PadicAlgCl p` be finite Galois over $`\mathbb{Q}`. A $`\mathbb{Q}`-embedding of
+{lean}`K` into {lean}`PadicAlgCl p` preserving the norm agrees on {lean}`K` with an element of
+$`G_{\mathbb{Q}_p}`, so these are exactly the embeddings contributing to the norm down to
+$`\mathbb{Q}_p` in {name}`algebraMap_norm_eq_prod_embeddings_of_le_adjoin`. -/
 theorem exists_algEquiv_apply_eq_of_norm_apply_eq (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ K] [IsGalois ℚ K]
     (φ : K →ₐ[ℚ] AlgebraicClosure ℚ_[p])
@@ -266,7 +281,8 @@ theorem exists_algEquiv_apply_eq_of_norm_apply_eq (p : ℕ) [Fact p.Prime]
   refine ⟨h, fun x ↦ ?_⟩
   rw [← hr, hh, hφ']
 
-/-- **A `ℚ`-subfield of `PadicAlgCl p` is dense in the field it generates over `ℚ_p`.** -/
+/-- *A $`\mathbb{Q}`-subfield of {lean}`PadicAlgCl p` is dense in the field it generates over
+$`\mathbb{Q}_p`.* -/
 theorem exists_mem_norm_sub_lt_of_mem_adjoin (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) {y : AlgebraicClosure ℚ_[p]}
     (hy : y ∈ IntermediateField.adjoin ℚ_[p] (K : Set (AlgebraicClosure ℚ_[p])))

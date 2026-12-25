@@ -11,34 +11,46 @@ public import TauCeti.RepresentationTheory.Coboundary
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coboundary injectivity and cyclotomic vanishing for Hodge–Tate representations
 
 This file establishes general reduction lemmas for coboundary injectivity and cyclotomic-twist
-vanishing of submodules of `Γ → T` for Hodge–Tate representations without jump `0`, building on
-`Representation.coboundary` and `Representation.apply_eq_zero_of_coboundary_injective_of_rank_eq`.
+vanishing of submodules of $`\Gamma \to T` for Hodge–Tate representations without jump $`0`,
+building on {name}`Representation.coboundary` and
+{name}`Representation.apply_eq_zero_of_coboundary_injective_of_rank_eq`.
 
 ## Main results
 
-* `PadicComplex.coboundary_injective_of_hodgeTateJump_eq_zero`: when `hodgeTateJump j ρ γ 0 = 0`
-  and a family of Hodge–Tate maps separates points of `T`, `ρ.coboundary` is injective (`T^Γ = 0`).
-* `PadicComplex.coboundary_injective_of_hodgeTateJump_eq_zero_of_span`: finite-free specialization
-  where `T →ₛₗ[γ] ℂ_[p]` is spanned by Hodge–Tate maps.
-* `PadicComplex.coboundary_injective_of_eventually_twist`: when `Γ` acts on `T` near `1` via
-  `twist (-a)` with `a ≠ 0`, `ρ.coboundary` is injective (`T^Γ = 0`).
-* `PadicComplex.apply_eq_zero_of_eventually_twist_of_rank_eq`: conditional vanishing for an
-  arbitrary finite-rank full-rank submodule `Z ≤ (Γ → T)` (`Module.rank R Z = Module.rank R T`)
-  when `Γ` acts via `twist (-a)` near `1` with `a ≠ 0` (in the crystalline-cocycle application,
-  this full-rank equality holds when `a > 0`, i.e., when there are no negative Hodge–Tate jumps).
+* {forward}`PadicComplex.coboundary_injective_of_hodgeTateJump_eq_zero`: when
+  $`\operatorname{hodgeTateJump}(j, \rho, \gamma, 0) = 0` and a family of Hodge–Tate maps separates
+  points of $`T`, the coboundary map {name}`Representation.coboundary` of $`\rho` is injective
+  ($`T^{\Gamma} = 0`).
+* {forward}`PadicComplex.coboundary_injective_of_hodgeTateJump_eq_zero_of_span`: finite-free
+  specialization where the space of $`\gamma`-semilinear maps from $`T` to $`\mathbb{C}_p` is
+  spanned by Hodge–Tate maps.
+* {forward}`PadicComplex.coboundary_injective_of_eventually_twist`: when $`\Gamma` acts on $`T` near
+  $`1` via $`\operatorname{twist}(-a)` with $`a \ne 0`, the coboundary map of $`\rho` is injective
+  ($`T^{\Gamma} = 0`).
+* {forward}`PadicComplex.apply_eq_zero_of_eventually_twist_of_rank_eq`: conditional vanishing for an
+  arbitrary finite-rank full-rank submodule $`Z \le (\Gamma \to T)`
+  ($`\operatorname{rank}_R(Z) = \operatorname{rank}_R(T)`) when $`\Gamma` acts via
+  $`\operatorname{twist}(-a)` near $`1` with $`a \ne 0` (in the crystalline-cocycle application,
+  this full-rank equality holds when $`a > 0`, i.e., when there are no negative Hodge–Tate jumps).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/PadicHodge/BlochKato.lean`
-(`New.Period.IsPotentiallyCrystalline.exists_coboundary_eq_smul`,
-`New.Period.crysCocycles.apply_eq_zero_of_cyclotomicGp`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/BlochKato.lean][BlochKato] (the source's lemma that a coboundary of a
+potentially crystalline representation is a scalar multiple, the source's lemma on the vanishing of
+crystalline cocycles for the cyclotomic character).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
 -/
 
 public section
@@ -54,9 +66,9 @@ variable {p : ℕ} [Fact p.Prime] {Γ R T : Type*} [Monoid Γ] [CommRing R]
   [AddCommGroup T] [Module R T]
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {ρ : Representation R Γ T} {γ : R →+* ℂ_[p]}
 
-/-- If `Set.range j ∈ 𝓝 1`, `hodgeTateMaps j ρ γ 0` is finite over `PadicAlgCl p`,
-`hodgeTateJump j ρ γ 0 = 0`, and `b` is a family of Hodge–Tate maps separating points of `T`,
-then `ρ.coboundary` is injective (equivalently, `T^Γ = 0`). -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, {lean}`hodgeTateMaps j ρ γ 0` is finite over {lean}`PadicAlgCl p`,
+{lean}`hodgeTateJump j ρ γ 0 = 0`, and {lean}`b` is a family of Hodge–Tate maps separating points of
+{lean}`T`, then {lean}`ρ.coboundary` is injective (equivalently, $`T^{\Gamma} = 0`). -/
 theorem coboundary_injective_of_hodgeTateJump_eq_zero
     [Module.Finite (PadicAlgCl p) (hodgeTateMaps j ρ γ 0)]
     {m : Type*} (hj : Set.range j ∈ 𝓝 1)
@@ -74,9 +86,10 @@ theorem coboundary_injective_of_hodgeTateJump_eq_zero
   · exact apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq hj hky (hb y)
       (Eventually.of_forall fun g ↦ by rw [hx_fix g])
 
-/-- If `T` is finite free over `R`, `Set.range j ∈ 𝓝 1`, `γ : R →+* ℂ_[p]` is injective,
-`T →ₛₗ[γ] ℂ_[p]` is spanned by Hodge–Tate maps, and `hodgeTateJump j ρ γ 0 = 0`, then
-`ρ.coboundary` is injective (equivalently, `T^Γ = 0`). -/
+/-- If {lean}`T` is finite free over {lean}`R`, {lean}`Set.range j ∈ 𝓝 1`, {lean}`γ : R →+* ℂ_[p]`
+is injective, {lean}`T →ₛₗ[γ] ℂ_[p]` is spanned by Hodge–Tate maps, and
+{lean}`hodgeTateJump j ρ γ 0 = 0`, then {lean}`ρ.coboundary` is injective (equivalently,
+$`T^{\Gamma} = 0`). -/
 theorem coboundary_injective_of_hodgeTateJump_eq_zero_of_span [Module.Free R T] [Module.Finite R T]
     {m : Type*} (hj : Set.range j ∈ 𝓝 1) (hγ : Injective γ)
     {k : m → ℤ} {b : m → (T →ₛₗ[γ] ℂ_[p])} (hb : ∀ y, b y ∈ hodgeTateMaps j ρ γ (k y))
@@ -98,9 +111,10 @@ theorem coboundary_injective_of_hodgeTateJump_eq_zero_of_span [Module.Free R T] 
   refine e.forall_coord_eq_zero_iff.mp fun i ↦ hγ ?_
   simpa [map_zero] using hall (γ.toSemilinearMap.comp (e.coord i))
 
-/-- If `Set.range j ∈ 𝓝 1`, `γ : R →+* ℂ_[p]` is injective, `T` is torsion-free over `R`, and
-`Γ` acts on `T` near `1` through a scalar `a_char : Γ → R` matching `twist (-a)` near `1` with
-`a ≠ 0`, then `ρ.coboundary` is injective (equivalently, `T^Γ = 0`). -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, {lean}`γ : R →+* ℂ_[p]` is injective, {lean}`T` is torsion-free
+over {lean}`R`, and {lean}`Γ` acts on {lean}`T` near $`1` through a scalar {lean}`a_char : Γ → R`
+matching $`\operatorname{twist}(-a)` near $`1` with $`a \ne 0`, then {lean}`ρ.coboundary` is
+injective (equivalently, $`T^{\Gamma} = 0`). -/
 theorem coboundary_injective_of_eventually_twist [Module.IsTorsionFree R T]
     (hj : Set.range j ∈ 𝓝 1) (hγ : Injective γ)
     (a_char : Γ → R) {a : ℤ} (ha : a ≠ 0)
@@ -123,11 +137,12 @@ theorem coboundary_injective_of_eventually_twist [Module.IsTorsionFree R T]
     simp [h1]
   exact one_ne_zero (eq_zero_of_eventually_twist_mul_smul_eq (neg_ne_zero.mpr ha) htw)
 
-/-- Conditional cyclotomic-twist vanishing (`a ≠ 0`): if `Γ` acts on `T` near `1` through a scalar
-`a_char : Γ → R` matching `χ ^ (-a)` near `1` (`a ≠ 0`), and `Z ≤ (Γ → T)` is a finite-rank
-`R`-submodule containing all coboundaries with `Module.rank R Z = Module.rank R T`, then every
-`c ∈ Z` vanishes at every `s : Γ` with `ρ s = 1`. In the crystalline-cocycle application, the
-full-rank hypothesis `hrank` holds when there are no negative Hodge–Tate jumps (i.e. `a > 0`). -/
+/-- Conditional cyclotomic-twist vanishing ($`a \ne 0`): if {lean}`Γ` acts on {lean}`T` near $`1`
+through a scalar {lean}`a_char : Γ → R` matching $`\chi^{-a}` near $`1` ($`a \ne 0`), and
+$`Z \le (\Gamma \to T)` is a finite-rank {lean}`R`-submodule containing all coboundaries with
+{lean}`Module.rank R Z = Module.rank R T`, then every $`c \in Z` vanishes at every $`s : \Gamma`
+with {lean}`ρ s = 1`. In the crystalline-cocycle application, the full-rank hypothesis {lean}`hrank`
+holds when there are no negative Hodge–Tate jumps (i.e. $`a > 0`). -/
 theorem apply_eq_zero_of_eventually_twist_of_rank_eq.{u} {p : ℕ} [Fact p.Prime] {Γ T : Type u}
     {R : Type*} [Monoid Γ] [CommRing R] [AddCommGroup T] [Module R T] [Module.IsTorsionFree R T]
     {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {ρ : Representation R Γ T} {γ : R →+* ℂ_[p]}

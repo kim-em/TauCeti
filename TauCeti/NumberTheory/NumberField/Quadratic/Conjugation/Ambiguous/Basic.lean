@@ -8,69 +8,80 @@ module
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ClassGroup
 public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Hilbert90
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambiguous ideals of a quadratic field
 
-An ideal of `𝓞 K` is *ambiguous* when quadratic conjugation `σ` fixes it, `σI = I`; an ideal class
-is *ambiguous* when `σ` fixes it, which for a quadratic field means exactly that the class is
-`2`-torsion (`NumberField.mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`, since `σ` acts by
+An ideal of $`\mathcal{O} K` is _ambiguous_ when quadratic conjugation $`\sigma` fixes it,
+$`\sigma I = I`; an ideal class is _ambiguous_ when $`\sigma` fixes it, which for a quadratic field
+means exactly that the class is $`2`-torsion
+({name}`NumberField.mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`, since $`\sigma` acts by
 inversion). Every ambiguous ideal obviously has an ambiguous class. This file proves the converse
-for an **imaginary** quadratic field: every ambiguous class is the class of an ambiguous ideal, so
-the two notions of "ambiguous" match up:
+for an *imaginary* quadratic field: every ambiguous class is the class of an ambiguous ideal, so the
+two notions of "ambiguous" match up:
 
-`C ^ 2 = 1 ↔ ∃ I, σI = I ∧ [I] = C`.
+$`C^2 = 1 \iff \exists I,\ \sigma I = I \land [I] = C`.
 
-This is the descent step of the classical *ambiguous class number formula*, which counts the
-`2`-torsion of `Cl(𝓞 K)`: it replaces a count of ambiguous **classes** by a count of ambiguous
-**ideals**. The remaining step of that count — that the class of an ambiguous ideal is a product of
-classes of ramified primes, which in turn satisfy the relation `∏ 𝔭 = (θ)` of
-`TauCeti.Multiquadratic.span_singleton_eq_prod_primeFactors` — is
-`NumberField.classGroupMk0_mem_closure_of_map_eq_self` in
-`Quadratic/Conjugation/Ambiguous/Ideal.lean`; the two together give the genus-theoretic bound
-`2-rank ≤ t - 1`.
+This is the descent step of the classical _ambiguous class number formula_, which counts the
+$`2`-torsion of $`\operatorname{Cl}(\mathcal{O} K)`: it replaces a count of ambiguous *classes* by a
+count of ambiguous *ideals*. The remaining step of that count — that the class of an ambiguous ideal
+is a product of classes of ramified primes, which in turn satisfy the relation
+$`\prod \mathfrak{p} = (\theta)` of
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Quadratic.RamifiedPrime.Product")}`TauCeti.Multiquadratic.span_singleton_eq_prod_primeFactors`
+— is
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Ideal")}`NumberField.classGroupMk0_mem_closure_of_map_eq_self`
+in {module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Ideal`; the
+two together give the genus-theoretic bound $`2-\operatorname{rank} \le t - 1`.
 
-The proof is Hilbert's Theorem 90 for the quadratic extension `K/ℚ`, in the elementary form
-available for a degree-two extension. If `[σJ] = [J]` then `(x) σJ = (y) J` for nonzero
-`x y : 𝓞 K`; conjugating and cancelling gives `(x σx) = (y σy)`, so `x σx` and `y σy` are
-associates. The unit relating them has norm the square of the rational `N(y) / N(x)`, and in a
-**totally complex** field total positivity is vacuous, so the norm of a nonzero element is strictly
-positive (`NumberField.norm_pos_of_isTotallyPositive`), which forces `x σx = y σy` on the nose.
-Hilbert 90 then produces `ε ≠ 0` with `x ε = y σε`, and `I = (ε) J` is an ambiguous ideal in `J`'s
-class. For a *real* quadratic field the positivity fails — that is exactly where the classical
-unit index `[E : E ∩ N K^×]` enters the ambiguous class number formula — so the hypothesis
-`IsTotallyComplex K` is essential rather than technical. The repair is to pass to the **narrow**
-class group, where total positivity restores the sign for every quadratic field; see
-`Quadratic/Conjugation/Ambiguous/Narrow.lean`.
+The proof is Hilbert's Theorem 90 for the quadratic extension $`K/\mathbb{Q}`, in the elementary
+form available for a degree-two extension. If $`[\sigma J] = [J]` then $`(x)\, \sigma J = (y)\, J`
+for nonzero $`x y : \mathcal{O} K`; conjugating and cancelling gives
+$`(x\, \sigma x) = (y\, \sigma y)`, so $`x\, \sigma x` and $`y\, \sigma y` are associates. The unit
+relating them has norm the square of the rational $`N(y) / N(x)`, and in a *totally complex* field
+total positivity is vacuous, so the norm of a nonzero element is strictly positive
+({name}`NumberField.norm_pos_of_isTotallyPositive`), which forces $`x\, \sigma x = y\, \sigma y` on
+the nose. Hilbert 90 then produces $`\varepsilon \ne 0` with
+$`x \varepsilon = y\, \sigma \varepsilon`, and $`I = (\varepsilon) J` is an ambiguous ideal in
+$`J`'s class. For a _real_ quadratic field the positivity fails — that is exactly where the
+classical unit index $`[E : E \cap N K^\times]` enters the ambiguous class number formula — so the
+hypothesis {name}`NumberField.IsTotallyComplex` of $`K` is essential rather than technical. The
+repair is to pass to the *narrow* class group, where total positivity restores the sign for every
+quadratic field; see
+{module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Narrow`.
 
-The integral Hilbert 90 result used below is proved in `Quadratic.Conjugation.Hilbert90`.
+The integral Hilbert 90 result used below is proved in
+{module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Hilbert90`.
 
-For a quadratic field of either signature, this file also defines a *strongly ambiguous class* to
+For a quadratic field of either signature, this file also defines a _strongly ambiguous class_ to
 be an ordinary ideal class represented by an ambiguous ideal. The definition and its basic API do
 not require the totally complex hypothesis; only the converse from an ambiguous class to an
 ambiguous ideal does.
 
-See F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2, whose Proposition 2.9 is
-the statement proved here, and D. A. Cox, *Primes of the Form x² + ny²*, §6.A, for the classical
+See F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2, whose Proposition 2.9 is
+the statement proved here, and D. A. Cox, _Primes of the Form x² + ny²_, §6.A, for the classical
 ambiguous class number formula.
 
 ## Main results
 
-* `NumberField.mul_ringOfIntegersQuadraticConj_eq_mul_ringOfIntegersQuadraticConj_of_associated`:
+* {forward}`NumberField.mul_ringOfIntegersQuadraticConj_eq_mul_ringOfIntegersQuadraticConj_of_associated`:
   associated norms with a positive norm product are equal, the archimedean input to the descent.
-* `NumberField.mul_ringOfIntegersQuadraticConj_eq_of_span_mul_map_eq`: `(x) σJ = (y) J` forces
-  `x σx = y σy` when the norm of `x y` is positive.
-* `NumberField.exists_map_ringOfIntegersQuadraticConj_eq_self_of_sq_eq_one`: a `2`-torsion ideal
-  class of an imaginary quadratic field is the class of an ambiguous ideal.
-* `NumberField.classGroupMk0_sq_eq_one_of_map_ringOfIntegersQuadraticConj_eq_self`: conversely, the
-  class of an ambiguous ideal is `2`-torsion.
-* `NumberField.IsStronglyAmbiguousClass`: an ordinary ideal class is strongly ambiguous when it is
-  represented by an ideal fixed by quadratic conjugation.
-* `NumberField.stronglyAmbiguousClassSubgroup`: the subgroup of strongly ambiguous ordinary ideal
-  classes.
-* `NumberField.sq_eq_one_iff_exists_map_ringOfIntegersQuadraticConj_eq_self`: the ambiguous classes
-  are exactly the classes of ambiguous ideals.
-* `Ideal.map_map_of_involutive`: pushing an ideal forward twice along an involutive ring
+* {forward}`NumberField.mul_ringOfIntegersQuadraticConj_eq_of_span_mul_map_eq`:
+  $`(x)\, \sigma J = (y)\, J` forces $`x\, \sigma x = y\, \sigma y` when the norm of $`x y` is
+  positive.
+* {forward}`NumberField.exists_map_ringOfIntegersQuadraticConj_eq_self_of_sq_eq_one`: a $`2`-torsion
+  ideal class of an imaginary quadratic field is the class of an ambiguous ideal.
+* {forward}`NumberField.classGroupMk0_sq_eq_one_of_map_ringOfIntegersQuadraticConj_eq_self`:
+  conversely, the class of an ambiguous ideal is $`2`-torsion.
+* {forward}`NumberField.IsStronglyAmbiguousClass`: an ordinary ideal class is strongly ambiguous
+  when it is represented by an ideal fixed by quadratic conjugation.
+* {forward}`NumberField.stronglyAmbiguousClassSubgroup`: the subgroup of strongly ambiguous ordinary
+  ideal classes.
+* {forward}`NumberField.sq_eq_one_iff_exists_map_ringOfIntegersQuadraticConj_eq_self`: the ambiguous
+  classes are exactly the classes of ambiguous ideals.
+* {forward}`Ideal.map_map_of_involutive`: pushing an ideal forward twice along an involutive ring
   automorphism returns it.
 -/
 
@@ -90,14 +101,14 @@ theorem _root_.Ideal.map_map_of_involutive {R : Type*} [CommSemiring R] {f : R �
   have hcomp : (f : R →+* R).comp (f : R →+* R) = RingHom.id R := RingHom.ext hf
   rw [Ideal.map_map, hcomp, Ideal.map_id]
 
-/-- **Two elements with associated norms and positive norm product have equal norms.** If
-`x σx` and `y σy` are associates in `𝓞 K` and the norm of `x y` is positive, then `x σx = y σy`:
-their ratio is a unit whose norm is the square of the rational `N(y) / N(x)`, so `N(x) = ± N(y)`,
-and the sign is fixed by `0 < N(x) N(y)`.
+/-- *Two elements with associated norms and positive norm product have equal norms.* If
+$`x\, \sigma x` and $`y\, \sigma y` are associates in {lean}`𝓞 K` and the norm of $`x y` is
+positive, then $`x\, \sigma x = y\, \sigma y`: their ratio is a unit whose norm is the square of the
+rational $`N(y) / N(x)`, so $`N(x) = \pm N(y)`, and the sign is fixed by $`0 < N(x) N(y)`.
 
 This is where the archimedean input enters the ambiguous class number formula. For a totally complex
 field the norm of a nonzero element is automatically positive; for a real quadratic field the
-positivity has to come from total positivity of `x y`, which is what the *narrow* class group
+positivity has to come from total positivity of $`x y`, which is what the _narrow_ class group
 supplies. -/
 theorem mul_ringOfIntegersQuadraticConj_eq_mul_ringOfIntegersQuadraticConj_of_associated
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {x y : 𝓞 K}
@@ -141,10 +152,11 @@ theorem mul_ringOfIntegersQuadraticConj_eq_mul_ringOfIntegersQuadraticConj_of_as
   rw [← algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj hmin hgen x,
     ← algebraMap_norm_eq_mul_ringOfIntegersQuadraticConj hmin hgen y, ← hnx, ← hny, hnxny]
 
-/-- **Equal ideals `(x) σJ = (y) J` force `x σx = y σy`.** If `(x) σJ = (y) J` for a nonzero ideal
-`J` and the norm of `x y` is positive, conjugating and cancelling `σJ` gives `(x σx) = (y σy)`, and
-the generators then have equal norms. In a totally complex field the norm of a nonzero element is
-positive; in a real quadratic field the positivity comes from total positivity of `x y`. -/
+/-- *Equal ideals $`(x)\, \sigma J = (y)\, J` force $`x\, \sigma x = y\, \sigma y`.* If
+$`(x)\, \sigma J = (y)\, J` for a nonzero ideal {lean}`J` and the norm of $`x y` is positive,
+conjugating and cancelling $`\sigma J` gives $`(x\, \sigma x) = (y\, \sigma y)`, and the generators
+then have equal norms. In a totally complex field the norm of a nonzero element is positive; in a
+real quadratic field the positivity comes from total positivity of $`x y`. -/
 theorem mul_ringOfIntegersQuadraticConj_eq_of_span_mul_map_eq
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     {J : Ideal (𝓞 K)} (hJ0 : J ≠ 0) {x y : 𝓞 K} (hnorm : 0 < Algebra.norm ℚ ((x : K) * (y : K)))
@@ -177,12 +189,12 @@ theorem mul_ringOfIntegersQuadraticConj_eq_of_span_mul_map_eq
   exact mul_ringOfIntegersQuadraticConj_eq_mul_ringOfIntegersQuadraticConj_of_associated hmin hgen
     hnorm (Ideal.span_singleton_eq_span_singleton.mp hspan)
 
-/-- **Every ambiguous ideal class of an imaginary quadratic field is the class of an ambiguous
-ideal.** Let `K` be a totally complex quadratic number field with quadratic conjugation `σ`. A
-`2`-torsion ideal class — equivalently, by
-`mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`, a class fixed by `σ` — is the class of an
-ideal `I` with `σI = I`. This is the Hilbert-90 descent step of the ambiguous class number
-formula. -/
+/-- *Every ambiguous ideal class of an imaginary quadratic field is the class of an ambiguous
+ideal.* Let {lean}`K` be a totally complex quadratic number field with quadratic conjugation
+$`\sigma`. A $`2`-torsion ideal class — equivalently, by
+{name}`mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`, a class fixed by $`\sigma` — is the
+class of an ideal $`I` with $`\sigma I = I`. This is the Hilbert-90 descent step of the ambiguous
+class number formula. -/
 theorem exists_map_ringOfIntegersQuadraticConj_eq_self_of_sq_eq_one [IsTotallyComplex K]
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     {C : ClassGroup (𝓞 K)} (hC : C ^ 2 = 1) :
@@ -226,11 +238,12 @@ theorem exists_map_ringOfIntegersQuadraticConj_eq_self_of_sq_eq_one [IsTotallyCo
             rw [← Ideal.span_singleton_mul_span_singleton]; ring
   · exact ClassGroup.mk0_eq_mk0_iff.mpr ⟨1, ε, one_ne_zero, hε0, by simp⟩
 
-/-- **The class of an ambiguous ideal is `2`-torsion.** An ideal fixed by quadratic conjugation has
-a class fixed by the induced action on `Cl(𝓞 K)`, which is `2`-torsion because that action is
-inversion (`mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`). This is the easy direction of
-`sq_eq_one_iff_exists_map_ringOfIntegersQuadraticConj_eq_self`, and needs no hypothesis on the
-signature of `K`. -/
+/-- *The class of an ambiguous ideal is $`2`-torsion.* An ideal fixed by quadratic conjugation has a
+class fixed by the induced action on $`\operatorname{Cl}(\mathcal{O} K)`, which is $`2`-torsion
+because that action is inversion ({name}`mulEquiv_ringOfIntegersQuadraticConj_apply_eq_self_iff`).
+This is the easy direction of
+{forward}`sq_eq_one_iff_exists_map_ringOfIntegersQuadraticConj_eq_self`, and needs no hypothesis on
+the signature of {lean}`K`. -/
 theorem classGroupMk0_sq_eq_one_of_map_ringOfIntegersQuadraticConj_eq_self
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     {I : (Ideal (𝓞 K))⁰}
@@ -242,7 +255,7 @@ theorem classGroupMk0_sq_eq_one_of_map_ringOfIntegersQuadraticConj_eq_self
     congr 1
     exact Subtype.ext hI
 
-/-- An ordinary ideal class is **strongly ambiguous** if it is represented by an ideal fixed by
+/-- An ordinary ideal class is *strongly ambiguous* if it is represented by an ideal fixed by
 quadratic conjugation. -/
 def IsStronglyAmbiguousClass (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (C : ClassGroup (𝓞 K)) : Prop :=
@@ -319,12 +332,14 @@ quadratic conjugation. -/
       IsStronglyAmbiguousClass hmin hgen C :=
   Iff.rfl
 
-/-- **The ambiguous classes of an imaginary quadratic field are exactly the classes of ambiguous
-ideals.** For a totally complex quadratic number field, an ideal class is `2`-torsion — equivalently
+/-- *The ambiguous classes of an imaginary quadratic field are exactly the classes of ambiguous
+ideals.* For a totally complex quadratic number field, an ideal class is $`2`-torsion — equivalently
 fixed by quadratic conjugation — precisely when it is represented by an ideal that conjugation
 fixes. This is the descent step of the ambiguous class number formula: it turns the count of
-`2`-torsion classes into a count of ambiguous ideals. Classifying those ideals — their classes are
-products of classes of ramified primes — is `classGroupMk0_mem_closure_of_map_eq_self`. -/
+$`2`-torsion classes into a count of ambiguous ideals. Classifying those ideals — their classes are
+products of classes of ramified primes — is
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Ideal")}`NumberField.classGroupMk0_mem_closure_of_map_eq_self`.
+-/
 theorem sq_eq_one_iff_exists_map_ringOfIntegersQuadraticConj_eq_self [IsTotallyComplex K]
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (C : ClassGroup (𝓞 K)) :

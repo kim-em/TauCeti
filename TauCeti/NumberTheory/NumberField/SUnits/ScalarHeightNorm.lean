@@ -8,19 +8,22 @@ module
 public import TauCeti.NumberTheory.Height.ScalarSum
 public import TauCeti.NumberTheory.NumberField.SUnits.ExponentHeight
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-height norm in logarithmic coordinates
 
-The scalar height of an `S`-unit extends to a real norm on its logarithmic space.
+The scalar height of an $`S`-unit extends to a real norm on its logarithmic space.
 The omitted infinite coordinate is recovered as the negative sum of the retained
 coordinates. Consequently the norm is the sum of their absolute values, including
 the omitted coordinate, divided by twice the degree of the number field.
 
-For tuples, summing these norms gives exactly `TauCeti.scalarSumHeight` on the
+For tuples, summing these norms gives exactly {name}`TauCeti.scalarSumHeight` on the
 logarithmic image. Pulling back along the logarithms of generators gives a seminorm
 on real exponent vectors. Independence modulo torsion makes it a norm: discreteness
-of the `S`-unit lattice upgrades integer independence to real independence.
+of the $`S`-unit lattice upgrades integer independence to real independence.
 This supplies the arithmetic norm used in packing arguments for multiplicative groups.
 
 ## References
@@ -40,8 +43,8 @@ variable {K : Type*} [Field K] [NumberField K]
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The absolute scalar-height norm on the `S`-logarithmic space, bundled as a
-seminorm. It is positive definite by `absLogHeight₁Seminorm_eq_zero_iff`. -/
+/-- The absolute scalar-height norm on the {lean}`S`-logarithmic space, bundled as a
+seminorm. It is positive definite by {forward}`absLogHeight₁Seminorm_eq_zero_iff`. -/
 def absLogHeight₁Seminorm : Seminorm ℝ (logSpace S) := by
   classical
   exact ((2 * finrank ℚ K : ℝ≥0)⁻¹) •
@@ -115,7 +118,7 @@ theorem scalarSumHeightSeminorm_logEmbedding
       TauCeti.scalarSumHeight (fun k ↦ ((x k : Kˣ) : K)) := by
   simp [scalarSumHeightSeminorm_apply, TauCeti.scalarSumHeight_def]
 
-/-- The scalar-height seminorm on real exponents of a family of tuples of `S`-units.
+/-- The scalar-height seminorm on real exponents of a family of tuples of {lean}`S`-units.
 It is a norm when the generators are independent modulo torsion. -/
 def exponentHeightSeminorm
     (γ : ι → κ → (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :

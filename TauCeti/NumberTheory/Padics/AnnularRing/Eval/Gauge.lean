@@ -7,39 +7,45 @@ module
 
 public import TauCeti.NumberTheory.Padics.AnnularRing.Eval.Basic
 public import TauCeti.NumberTheory.Padics.AnnularRing.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Annulus evaluations and the `T`-adic Tate gauge on `H[1/T]`
+# Annulus evaluations and the $`T`-adic Tate gauge on $`H[1/T]`
 
-This file compares the annulus evaluations `TauCeti.AnnularRing.localizedEval₂` and
-`TauCeti.AnnularRing.localizedEval` with the `T`-adic Tate gauge
-`TauCeti.Huber.awayNormedCommRing` of radius `α ∈ (0, 1)` on any localization `A = H[1/T]` away
-from `T`.
+This file compares the annulus evaluations {name}`TauCeti.AnnularRing.localizedEval₂` and
+{name}`TauCeti.AnnularRing.localizedEval` with the $`T`-adic Tate gauge
+{name}`TauCeti.Huber.awayNormedCommRing` of radius $`\alpha \in (0, 1)` on any localization
+$`A = H[1/T]` away from $`T`.
 
-Every annulus evaluation is continuous for the `T`-adic Tate gauge of any radius `α ∈ (0, 1)`
-(`TauCeti.AnnularRing.continuous_localizedEval₂_awayNormedCommRing`). However, for evaluation at a
-point `t` in a complete normed division ring `K / ℚ_[p]` with `p⁻¹ < ‖t‖ < 1`:
-* when `α = ‖t‖`, evaluation is contractive: `‖localizedEval t x‖ ≤ ‖x‖`
-  (`TauCeti.AnnularRing.norm_localizedEval_le_of_eq`);
-* when `α ≠ ‖t‖`, evaluation is not bounded by any constant multiple of the `α`-gauge norm, and in
-  particular is not Lipschitz (`TauCeti.AnnularRing.not_exists_bound_localizedEval_of_ne`,
-  `TauCeti.AnnularRing.not_lipschitzWith_localizedEval_of_ne`): for `α < ‖t‖` the powers `T ^ n`
-  blow up `(‖t‖ / α) ^ n`, while for `‖t‖ < α` the negative powers `T ^ (-n)` blow up
-  `(α / ‖t‖) ^ n`.
+Every annulus evaluation is continuous for the $`T`-adic Tate gauge of any radius
+$`\alpha \in (0, 1)` ({forward}`TauCeti.AnnularRing.continuous_localizedEval₂_awayNormedCommRing`).
+However, for evaluation at a point $`t` in a complete normed division ring $`K / \mathbb{Q}_p` with
+$`p^{-1} < \|t\| < 1`:
+* when $`\alpha = \|t\|`, evaluation is contractive:
+  $`\|\operatorname{localizedEval}(t, x)\| \le \|x\|`
+  ({forward}`TauCeti.AnnularRing.norm_localizedEval_le_of_eq`);
+* when $`\alpha \ne \|t\|`, evaluation is not bounded by any constant multiple of the
+  $`\alpha`-gauge norm, and in particular is not Lipschitz
+  ({forward}`TauCeti.AnnularRing.not_exists_bound_localizedEval_of_ne`,
+  {forward}`TauCeti.AnnularRing.not_lipschitzWith_localizedEval_of_ne`): for $`\alpha < \|t\|` the
+  powers $`T^n` blow up $`(\|t\| / \alpha)^n`, while for $`\|t\| < \alpha` the negative powers
+  $`T^{-n}` blow up $`(\alpha / \|t\|)^n`.
 
 ## Main results
 
-* `TauCeti.AnnularRing.continuous_localizedEval₂_awayNormedCommRing`: continuity of
-  `localizedEval₂` for the `α`-gauge.
-* `TauCeti.AnnularRing.norm_localizedEval_le_of_eq`: contractivity of `localizedEval` for the
-  `‖t‖`-gauge.
-* `TauCeti.AnnularRing.not_exists_bound_localizedEval_of_ne`,
-  `TauCeti.AnnularRing.not_lipschitzWith_localizedEval_of_ne`: failure of boundedness and
-  Lipschitz continuity when `α ≠ ‖t‖`.
+* {forward}`TauCeti.AnnularRing.continuous_localizedEval₂_awayNormedCommRing`: continuity of
+  {name (full := TauCeti.AnnularRing.localizedEval₂)}`localizedEval₂` for the $`\alpha`-gauge.
+* {forward}`TauCeti.AnnularRing.norm_localizedEval_le_of_eq`: contractivity of
+  {name (full := TauCeti.AnnularRing.localizedEval)}`localizedEval` for the $`\|t\|`-gauge.
+* {forward}`TauCeti.AnnularRing.not_exists_bound_localizedEval_of_ne`,
+  {forward}`TauCeti.AnnularRing.not_lipschitzWith_localizedEval_of_ne`: failure of boundedness and
+  Lipschitz continuity when $`\alpha \ne \|t\|`.
 
 ## References
 
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), §§2–3.
 -/
 
@@ -57,8 +63,8 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedRing K] [CompleteSpace K]
   {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A]
 
-/-- Every annulus evaluation `H[1/T] →+* K` is continuous for the `T`-adic Tate gauge of any radius
-`α ∈ (0, 1)`. -/
+/-- Every annulus evaluation (a ring homomorphism from $`H[1/T]` to $`K`) is continuous for the
+{name}`T`-adic Tate gauge of any radius $`\alpha \in (0, 1)`. -/
 theorem continuous_localizedEval₂_awayNormedCommRing {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
     Continuous (localizedEval₂ f hf t ht htinv (A := A)) := by
@@ -75,8 +81,8 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedDivisionRing K] [NormedAlge
   [CompleteSpace K] {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A]
 
-/-- When the `T`-gauge radius equals `‖t‖`, evaluation at `t` is contractive:
-`‖localizedEval t x‖ ≤ ‖x‖`. -/
+/-- When the {name}`T`-gauge radius equals $`\|t\|`, evaluation at {lean}`t` is contractive:
+$`\|\operatorname{localizedEval}(t, x)\| \le \|x\|`. -/
 theorem norm_localizedEval_le_of_eq {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1)
     (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (hα : α = ‖t‖) (x : A) :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
@@ -105,10 +111,10 @@ theorem norm_localizedEval_le_of_eq {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 
         (norm_eval_le_one ht₀ ht₁ a)
     _ < r := hr'
 
-/-- For any `T`-gauge radius `α ∈ (0, 1)` different from `‖t‖`, evaluation at `t` is not bounded
-by any constant multiple of the `α`-gauge norm (even though it is continuous for the `T`-adic
-topology): positive powers `T ^ n` witness unboundedness when `α < ‖t‖`, and negative powers
-`T ^ (-n)` witness it when `‖t‖ < α`. -/
+/-- For any {name}`T`-gauge radius $`\alpha \in (0, 1)` different from $`\|t\|`, evaluation at
+{lean}`t` is not bounded by any constant multiple of the {lean}`α`-gauge norm (even though it is
+continuous for the {name}`T`-adic topology): positive powers $`T^n` witness unboundedness when
+$`\alpha < \|t\|`, and negative powers $`T^{-n}` witness it when $`\|t\| < \alpha`. -/
 theorem not_exists_bound_localizedEval_of_ne {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1)
     (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (hne : α ≠ ‖t‖) :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
@@ -146,7 +152,8 @@ theorem not_exists_bound_localizedEval_of_ne {α : ℝ} (hα₀ : 0 < α) (hα�
       _ = C := by field_simp
     exact hn.not_ge hle
 
-/-- In particular, evaluation at `t` is not Lipschitz for the `α`-gauge whenever `α ≠ ‖t‖`. -/
+/-- In particular, evaluation at {lean}`t` is not Lipschitz for the {lean}`α`-gauge whenever
+$`\alpha \ne \|t\|`. -/
 theorem not_lipschitzWith_localizedEval_of_ne {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1)
     (t : K) (ht₀ : (p : ℝ)⁻¹ < ‖t‖) (ht₁ : ‖t‖ < 1) (hne : α ≠ ‖t‖) :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁

@@ -13,49 +13,54 @@ import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary diagonal forms with two scales over `ℤ_[2]`
+# Binary diagonal forms with two scales over {lean}`ℤ_[2]`
 
-Let `a`, `b` be units of `ℤ_[2]` and `k ≥ 1`. The diagonal form `⟨a, 2ᵏ b⟩` is the orthogonal sum
-of two rank-one Jordan constituents of different scales, `⟨a⟩` of scale `1` and `⟨2ᵏ b⟩` of scale
-`2ᵏ`. Over `ℤ_[2]` such a splitting is not unique, and the constituents are not isometry
-invariants: unlike at odd primes, the two scales interact. This file classifies these forms
-completely:
+Let $`a`, $`b` be units of {lean}`ℤ_[2]` and $`k \ge 1`. The diagonal form
+$`\langle a, 2^k b\rangle` is the orthogonal sum of two rank-one Jordan constituents of different
+scales, $`\langle a\rangle` of scale $`1` and $`\langle2^k b\rangle` of scale $`2^k`. Over
+{lean}`ℤ_[2]` such a splitting is not unique, and the constituents are not isometry invariants:
+unlike at odd primes, the two scales interact. This file classifies these forms completely:
 
-```text
+```
 ⟨a, 2ᵏ b⟩ ≅ ⟨a', 2ᵏ b'⟩  ↔  a b a' b' is a square, and a' ≡ a or a' ≡ a + 2ᵏ b (mod 8).
 ```
 
-The first condition compares the determinant square classes. The second says that `a'` is, up to
-a unit square, a unit represented by `⟨a, 2ᵏ b⟩`: modulo `8` these are exactly `a` and `a + 2ᵏ b`.
-Conversely the vectors `(1, 1)` and `(-2ᵏ b, a)` form an orthogonal basis exhibiting
-`⟨a, 2ᵏ b⟩ ≅ ⟨a + 2ᵏ b, 2ᵏ a b (a + 2ᵏ b)⟩`
-(`LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`), and a unit of `ℤ_[2]` is determined
-up to squares by its residue modulo `8`.
+The first condition compares the determinant square classes. The second says that $`a'` is, up to a
+unit square, a unit represented by $`\langle a, 2^k b\rangle`: modulo $`8` these are exactly $`a`
+and $`a + 2^k b`. Conversely the vectors $`(1, 1)` and $`(-2^k b, a)` form an orthogonal basis
+exhibiting $`\langle a, 2^k b\rangle \cong \langle a + 2^k b, 2^k a b (a + 2^k b)\rangle`
+({name}`LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`), and a unit of {lean}`ℤ_[2]` is
+determined up to squares by its residue modulo $`8`.
 
-The answer depends on the gap `k` between the scales:
+The answer depends on the gap $`k` between the scales:
 
-* for `k = 1` both constituents may change, `⟨a, 2b⟩ ≅ ⟨a + 2b, 2ab(a + 2b)⟩`; in the language of
-  Conway and Sloane's `2`-adic symbols, this either moves oddity from one constituent to the
-  other, keeping both signs and the total oddity, or changes both signs and the total oddity
-  by `4`;
-* for `k = 2` the only change is **sign walking**, `⟨a, 4b⟩ ≅ ⟨5a, 20b⟩`, which multiplies both
-  constituents by the nonsquare unit `5`;
-* for `k ≥ 3` nothing changes: the constituents are invariants up to unit squares.
+* for $`k = 1` both constituents may change,
+  $`\langle a, 2b\rangle \cong \langle a + 2b, 2ab(a + 2b)\rangle`; in the language of Conway and
+  Sloane's $`2`-adic symbols, this either moves oddity from one constituent to the other, keeping
+  both signs and the total oddity, or changes both signs and the total oddity by $`4`;
+* for $`k = 2` the only change is *sign walking*,
+  $`\langle a, 4b\rangle \cong \langle5a, 20b\rangle`, which multiplies both constituents by the
+  nonsquare unit $`5`;
+* for $`k \ge 3` nothing changes: the constituents are invariants up to unit squares.
 
 ## Main results
 
-* `TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff`: the classification of `⟨a, 2ᵏ b⟩`.
-* `TauCeti.equivalent_toBilin'_diagonal_four_mul_five_mul`: sign walking at distance `2`.
-* `TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le`: for `k ≥ 3` the two
-  constituents are invariants.
+* {forward}`TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff`: the classification of
+  $`\langle a, 2^k b\rangle`.
+* {forward}`TauCeti.equivalent_toBilin'_diagonal_four_mul_five_mul`: sign walking at distance $`2`.
+* {forward}`TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le`: for $`k \ge 3` the
+  two constituents are invariants.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, §4.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, §4.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -67,8 +72,9 @@ namespace TauCeti
 
 variable {a b a' b' : ℤ_[2]}
 
-/-- If `a ≡ a'` modulo `8` and the determinants agree up to squares, then `⟨a, 2ᵏ b⟩` and
-`⟨a', 2ᵏ b'⟩` have coefficients in the same unit square classes, hence are isometric. -/
+/-- If $`a \equiv a'` modulo $`8` and the determinants agree up to squares, then
+$`\langle a, 2^k b\rangle` and $`\langle a', 2^k b'\rangle` have coefficients in the same unit
+square classes, hence are isometric. -/
 private theorem equivalent_toBilin'_diagonal_two_pow_mul_of_eight_dvd (ha : IsUnit a)
     (hb : IsUnit b) (ha' : IsUnit a') (hb' : IsUnit b') (k : ℕ)
     (hsq : IsSquare (a * b * (a' * b'))) (h8 : (8 : ℤ_[2]) ∣ a' - a) :
@@ -87,9 +93,10 @@ private theorem equivalent_toBilin'_diagonal_two_pow_mul_of_eight_dvd (ha : IsUn
   exact LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two (x := s) (y := 0) (z := 0)
     (t := t) (by simpa using hs.mul ht) (by ring) (by ring) (by ring)
 
-/-- **Binary diagonal forms with two scales over `ℤ_[2]`.** Let `a`, `b`, `a'`, `b'` be units of
-`ℤ_[2]` and `k ≥ 1`. Then `⟨a, 2ᵏ b⟩` and `⟨a', 2ᵏ b'⟩` are isometric exactly when `a b a' b'` is a
-square and `a'` is congruent to `a` or to `a + 2ᵏ b` modulo `8`. -/
+/-- *Binary diagonal forms with two scales over {lean}`ℤ_[2]`.* Let {lean}`a`, {lean}`b`,
+{lean}`a'`, {lean}`b'` be units of {lean}`ℤ_[2]` and $`k \ge 1`. Then $`\langle a, 2^k b\rangle` and
+$`\langle a', 2^k b'\rangle` are isometric exactly when {lean}`a * b * (a' * b')` is a square and
+{lean}`a'` is congruent to {lean}`a` or to $`a + 2^k b` modulo $`8`. -/
 theorem equivalent_toBilin'_diagonal_two_pow_mul_iff (ha : IsUnit a) (hb : IsUnit b)
     (ha' : IsUnit a') (hb' : IsUnit b') {k : ℕ} (hk : k ≠ 0) :
     (toBilin' (diagonal ![a, 2 ^ k * b])).Equivalent
@@ -134,9 +141,10 @@ theorem equivalent_toBilin'_diagonal_two_pow_mul_iff (ha : IsUnit a) (hb : IsUni
     exact equivalent_toBilin'_diagonal_two_pow_mul_of_eight_dvd hu ((ha.mul hb).mul hu) ha' hb'
       (j + 1) ⟨(a + 2 ^ (j + 1) * b) * r, by linear_combination (a + 2 ^ (j + 1) * b) ^ 2 * hr⟩ h8
 
-/-- **Sign walking.** For units `a`, `b` of `ℤ_[2]`, the forms `⟨a, 4b⟩` and `⟨5a, 20b⟩` are
-isometric: multiplying both coefficients by the nonsquare unit `5` changes the sign of both
-rank-one constituents and the oddity of each by `4`. -/
+/-- *Sign walking.* For units {lean}`a`, {lean}`b` of {lean}`ℤ_[2]`, the forms
+$`\langle a, 4b\rangle` and $`\langle5a, 20b\rangle` are isometric: multiplying both coefficients by
+the nonsquare unit $`5` changes the sign of both rank-one constituents and the oddity of each by
+$`4`. -/
 theorem equivalent_toBilin'_diagonal_four_mul_five_mul (ha : IsUnit a) (hb : IsUnit b) :
     (toBilin' (diagonal ![a, 4 * b])).Equivalent
       (toBilin' (diagonal ![5 * a, 4 * (5 * b)])) := by
@@ -156,8 +164,9 @@ theorem equivalent_toBilin'_diagonal_four_mul_five_mul (ha : IsUnit a) (hb : IsU
   revert A B
   decide
 
-/-- **Far-apart scales do not interact.** For units `a`, `b`, `a'`, `b'` of `ℤ_[2]` and `k ≥ 3`,
-the forms `⟨a, 2ᵏ b⟩` and `⟨a', 2ᵏ b'⟩` are isometric exactly when `a a'` and `b b'` are squares. -/
+/-- *Far-apart scales do not interact.* For units {lean}`a`, {lean}`b`, {lean}`a'`, {lean}`b'` of
+{lean}`ℤ_[2]` and $`k \ge 3`, the forms $`\langle a, 2^k b\rangle` and $`\langle a', 2^k b'\rangle`
+are isometric exactly when {lean}`a * a'` and {lean}`b * b'` are squares. -/
 theorem equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le (ha : IsUnit a) (hb : IsUnit b)
     (ha' : IsUnit a') (hb' : IsUnit b') {k : ℕ} (hk : 3 ≤ k) :
     (toBilin' (diagonal ![a, 2 ^ k * b])).Equivalent

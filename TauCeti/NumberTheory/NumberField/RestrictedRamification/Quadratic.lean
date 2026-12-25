@@ -9,21 +9,25 @@ public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import TauCeti.Algebra.Squarefree
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square roots of squarefree integers outside `ℚ_S`
+# Square roots of squarefree integers outside $`\mathbb{Q}_S`
 
-Let `S` be a set of finite places of `ℚ` and `Ω` any field extension of `ℚ`. If `x² = a` with `a`
-a squarefree integer and a prime `p ∣ a` lies below no place of `S`, then `x` does not lie in the
-maximal extension `ℚ_S` unramified outside `S`: the field `ℚ(x)` has discriminant
-`fundamentalDiscriminant a`
-(`TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant`), a multiple of `a`,
-so `p` ramifies in it (`NumberField.not_dvd_discr_iff_isUnramifiedIn`).
+Let $`S` be a set of finite places of $`\mathbb{Q}` and $`\Omega` any field extension of
+$`\mathbb{Q}`. If $`x^2 = a` with $`a` a squarefree integer and a prime $`p \mid a` lies below no
+place of $`S`, then $`x` does not lie in the maximal extension $`\mathbb{Q}_S` unramified outside
+$`S`: the field $`\mathbb{Q}(x)` has discriminant $`\operatorname{fundamentalDiscriminant}(a)`
+({name}`TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant`), a multiple of
+$`a`, so $`p` ramifies in it ({name}`NumberField.not_dvd_discr_iff_isUnramifiedIn`).
 
 ## Main results
 
-* `TauCeti.RestrictedRamification.notMem_maxUnramifiedOutside_of_sq_eq_of_dvd`: a prime dividing a
-  squarefree radicand, below no place of `S`, keeps the square root out of `ℚ_S`.
+* {forward}`TauCeti.RestrictedRamification.notMem_maxUnramifiedOutside_of_sq_eq_of_dvd`: a prime
+  dividing a squarefree radicand, below no place of $`S`, keeps the square root out of
+  $`\mathbb{Q}_S`.
 -/
 
 public section
@@ -38,9 +42,10 @@ open TauCeti.Multiquadratic
 
 variable {Ω : Type*} [Field Ω] [Algebra ℚ Ω] {x : Ω}
 
-/-- **A prime dividing a squarefree radicand keeps the root out of `ℚ_S`.** If `x² = a` with `a` a
-squarefree integer, and a prime `p ∣ a` lies below no place of `S`, then `x ∉ ℚ_S`: `p` divides
-the discriminant `fundamentalDiscriminant a` of `ℚ(x)`, so it ramifies there. -/
+/-- *A prime dividing a squarefree radicand keeps the root out of $`\mathbb{Q}_S`.* If $`x^2 = a`
+with {lean}`a` a squarefree integer, and a prime $`p \mid a` lies below no place of {lean}`S`, then
+$`x \notin \mathbb{Q}_S`: {lean}`p` divides the discriminant {lean}`fundamentalDiscriminant a` of
+$`\mathbb{Q}(x)`, so it ramifies there. -/
 theorem notMem_maxUnramifiedOutside_of_sq_eq_of_dvd {S : Set (HeightOneSpectrum (𝓞 ℚ))} {a : ℤ}
     (hsf : Squarefree a) (hx : x ^ 2 = a) {p : ℕ} (hp : p.Prime) (hpa : (p : ℤ) ∣ a)
     (hS : ∀ v ∈ S, (p : 𝓞 ℚ) ∉ v.asIdeal) :

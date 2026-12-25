@@ -18,58 +18,63 @@ import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Odd unimodular forms over `ℤ_[2]`
+# Odd unimodular forms over {lean}`ℤ_[2]`
 
-A symmetric bilinear form over `ℤ_[2]` is *odd unimodular* when its Gram determinant is a unit
+A symmetric bilinear form over {lean}`ℤ_[2]` is _odd unimodular_ when its Gram determinant is a unit
 and it represents a unit. Such a form has an orthogonal basis whose self-pairings are units
-(`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`). It has
-two invariants besides its rank: the square class of its determinant, and its *oddity*, the
-self-pairing of a characteristic vector modulo `8`
-(`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`), which is also the
-trace modulo `8` of any unit diagonal Gram matrix. This file proves that the rank, the determinant
-square class and the oddity classify odd unimodular forms over `ℤ_[2]`. Together with
-`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even` for even forms, this
-classifies the unimodular forms over `ℤ_[2]`. The forms `⟨1, 1⟩` and `⟨3, 3⟩` show that the oddity
-cannot be dropped (`TauCeti.not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two`).
+({name}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`). It
+has two invariants besides its rank: the square class of its determinant, and its _oddity_, the
+self-pairing of a characteristic vector modulo $`8`
+({name}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`), which is also
+the trace modulo $`8` of any unit diagonal Gram matrix. This file proves that the rank, the
+determinant square class and the oddity classify odd unimodular forms over {lean}`ℤ_[2]`. Together
+with
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Even.Henselian")}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`
+for even forms, this classifies the unimodular forms over {lean}`ℤ_[2]`. The forms
+$`\langle1, 1\rangle` and $`\langle3, 3\rangle` show that the oddity cannot be dropped
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.Basic")}`TauCeti.not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two`).
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_isUnit_apply_self_of_not_forall_two_dvd`: a form over `ℤ_[2]` that
-  is not even represents a unit.
-* `LinearMap.BilinForm.IsSymm.exists_isUnit_apply_self_toZModPow_two_eq_of_three_le`: an odd
-  unimodular form over `ℤ_[2]` of rank at least `3` represents a unit in every unit residue class
-  modulo `4`.
-* `LinearMap.BilinForm.iIsOrtho.exists_basis_iIsOrtho_apply_self_eq`: a form with a unit diagonal
-  orthogonal basis has an orthogonal basis realizing any unit diagonal with the same determinant
-  square class and oddity.
-* `LinearMap.BilinForm.iIsOrtho.equivalent_iff_isSquare_prod_mul_prod_and_eight_dvd`: two forms
-  with unit diagonal orthogonal bases of the same size are isometric exactly when their diagonals
-  have the same product up to a square and the same sum modulo `8`.
-* `LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_and_eight_dvd_of_odd`: odd
-  unimodular forms of the same rank are isometric exactly when the product of their Gram
-  determinants is a square and characteristic vectors have the same self-pairing modulo `8`.
+* {forward}`LinearMap.BilinForm.exists_isUnit_apply_self_of_not_forall_two_dvd`: a form over
+  {lean}`ℤ_[2]` that is not even represents a unit.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_isUnit_apply_self_toZModPow_two_eq_of_three_le`: an
+  odd unimodular form over {lean}`ℤ_[2]` of rank at least $`3` represents a unit in every unit
+  residue class modulo $`4`.
+* {forward}`LinearMap.BilinForm.iIsOrtho.exists_basis_iIsOrtho_apply_self_eq`: a form with a unit
+  diagonal orthogonal basis has an orthogonal basis realizing any unit diagonal with the same
+  determinant square class and oddity.
+* {forward}`LinearMap.BilinForm.iIsOrtho.equivalent_iff_isSquare_prod_mul_prod_and_eight_dvd`: two
+  forms with unit diagonal orthogonal bases of the same size are isometric exactly when their
+  diagonals have the same product up to a square and the same sum modulo $`8`.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_and_eight_dvd_of_odd`:
+  odd unimodular forms of the same rank are isometric exactly when the product of their Gram
+  determinants is a square and characteristic vectors have the same self-pairing modulo $`8`.
 
 ## Implementation notes
 
-A unit of `ℤ_[2]` is a square exactly when it is `1` modulo `8`, so a diagonal entry matters only
-through its residue among `1, 3, 5, 7`. If `b` is an orthogonal basis with self-pairings `dᵢ`, then
-`b i` represents `dᵢ`, and `b i + 2 b k` represents `dᵢ + 4 dₖ ≡ 5 dᵢ` and is orthogonal to
-`-2 dₖ b i + dᵢ b k`. These vectors never change how many diagonal entries are `3` modulo `4`. When
-`d₀`, `d₁`, `d₂` are all `1` or all `3` modulo `4`, the vectors `b₀ + b₁ + b₂` and
-`b₀ + b₁ + b₂ + 2 b₃` represent units of the other kind; the invariants guarantee that a fourth
-basis vector exists whenever this move is needed
-(`ZMod.four_dvd_card_of_forall_eq_or_eq`). Given a target diagonal `v` with the same
-determinant class and oddity, one of these vectors represents some `vⱼ` up to a unit square and is
+A unit of {lean}`ℤ_[2]` is a square exactly when it is $`1` modulo $`8`, so a diagonal entry matters
+only through its residue among $`1, 3, 5, 7`. If $`b` is an orthogonal basis with self-pairings
+$`d_i`, then $`b_i` represents $`d_i`, and $`b_i + 2 b_k` represents $`d_i + 4 d_k \equiv 5 d_i` and
+is orthogonal to $`-2 d_k b i + d_i b k`. These vectors never change how many diagonal entries are
+$`3` modulo $`4`. When $`d_0`, $`d_1`, $`d_2` are all $`1` or all $`3` modulo $`4`, the vectors
+$`b_0 + b_1 + b_2` and $`b_0 + b_1 + b_2 + 2 b_3` represent units of the other kind; the invariants
+guarantee that a fourth basis vector exists whenever this move is needed
+({name}`ZMod.four_dvd_card_of_forall_eq_or_eq`). Given a target diagonal $`v` with the same
+determinant class and oddity, one of these vectors represents some $`v_j` up to a unit square and is
 orthogonal to a vector with unit self-pairing, so it splits off an odd unimodular complement, and
 induction on the rank applies.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, §4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, §4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -90,7 +95,7 @@ section Realization
 variable {M N : Type*} [AddCommGroup M] [Module ℤ_[2] M] [AddCommGroup N] [Module ℤ_[2] N]
 
 /-- Isometric forms with unit diagonal orthogonal bases have diagonals whose products differ by a
-square and whose sums agree modulo `8`. -/
+square and whose sums agree modulo $`8`. -/
 private theorem Equivalent.isSquare_prod_mul_prod_and_eight_dvd {B : BilinForm ℤ_[2] M}
     {C : BilinForm ℤ_[2] N} (h : B.Equivalent C) {n : ℕ} {b : Basis (Fin n) ℤ_[2] M}
     {c : Basis (Fin n) ℤ_[2] N} (hb : B.iIsOrtho b) (hc : C.iIsOrtho c)
@@ -102,10 +107,11 @@ private theorem Equivalent.isSquare_prod_mul_prod_and_eight_dvd {B : BilinForm �
   refine ⟨?_, h.eight_dvd_sum_apply_self_sub_sum_apply_self PadicInt.two_dvd_sq_sub_self hb hc⟩
   simpa [hb.toMatrix_eq_diagonal, hc.toMatrix_eq_diagonal] using h.isSquare_det_mul_det b c
 
-/-- **Multiplying a represented unit by `5`.** Let `z` have unit self-pairing, and let `e` and `f`
-be orthogonal vectors with unit self-pairings such that `B z e = B e e` and `B z f = 0`. Then
-`z + 2 f` represents `B z z + 4 B f f`, which is `5 B z z` modulo `8`, and it is orthogonal to the
-vector `-2 (B f f) e + (B e e) f`, whose self-pairing is a unit. -/
+/-- *Multiplying a represented unit by $`5`.* Let {lean}`z` have unit self-pairing, and let
+{lean}`e` and {lean}`f` be orthogonal vectors with unit self-pairings such that
+{lean}`B z e = B e e` and {lean}`B z f = 0`. Then {lean}`z + (2 : ℤ_[2]) • f` represents
+{lean}`B z z + 4 * B f f`, which is {lean}`5 * B z z` modulo $`8`, and it is orthogonal to the
+vector {lean}`(-2 * B f f) • e + B e e • f`, whose self-pairing is a unit. -/
 private theorem exists_toZModPow_three_apply_self_eq_five_mul {B : BilinForm ℤ_[2] M}
     (hB : B.IsSymm) {z e f : M} (hz : IsUnit (B z z)) (he : IsUnit (B e e))
     (hf : IsUnit (B f f)) (hze : B z e = B e e) (hzf : B z f = 0) (hef : B e f = 0) :
@@ -140,10 +146,11 @@ private theorem exists_toZModPow_three_apply_self_eq_five_mul {B : BilinForm ℤ
       hfe]
     ring
 
-/-- **Representing a residue of the other kind.** Let `b` be an orthogonal basis of rank at least
-four whose self-pairings are units congruent to `y` or `5 y` modulo `8`. Then for `a` equal to `-y`
-or `-5 y`, either `b₀ + b₁ + b₂` or `b₀ + b₁ + b₂ + 2 b₃` represents `a` modulo `8`, and it is
-orthogonal to a vector with unit self-pairing. -/
+/-- *Representing a residue of the other kind.* Let {lean}`b` be an orthogonal basis of rank at
+least four whose self-pairings are units congruent to {lean}`y` or {lean}`5 * y` modulo $`8`. Then
+for {lean}`a` equal to $`-y` or {lean}`-(5 * y)`, either $`b_0 + b_1 + b_2` or
+$`b_0 + b_1 + b_2 + 2 b_3` represents {lean}`a` modulo $`8`, and it is orthogonal to a vector with
+unit self-pairing. -/
 private theorem exists_toZModPow_three_apply_self_eq_of_four_le {B : BilinForm ℤ_[2] M} {m : ℕ}
     {b : Basis (Fin m) ℤ_[2] M} (hb : B.iIsOrtho b) (hbu : ∀ i, IsUnit (B (b i) (b i)))
     (h4 : 4 ≤ m) {y a : ZMod (2 ^ 3)}
@@ -180,9 +187,10 @@ private theorem exists_toZModPow_three_apply_self_eq_of_four_le {B : BilinForm �
       (hbu (e 0)) (hbu (e 3)) hz0 hz3 (hoe 0 3 (by decide))
     exact ⟨x, w, hx.trans haz.symm, hw, hxw⟩
 
-/-- The case of `exists_toZModPow_three_apply_self_eq` where no `vⱼ` is congruent modulo `8` to any
-`dᵢ` or `5 dᵢ`, with `dᵢ = B (b i) (b i)`. Under the product and sum hypotheses, some `vⱼ` is still
-represented modulo `8` by a vector `x` that is orthogonal to a vector `y` with unit self-pairing. -/
+/-- The case of {forward}`LinearMap.BilinForm.exists_toZModPow_three_apply_self_eq` where no $`v_j`
+is congruent modulo $`8` to any $`d_i` or $`5 d_i`, with $`d_i = B(b_i, b_i)`. Under the product and
+sum hypotheses, some $`v_j` is still represented modulo $`8` by a vector $`x` that is orthogonal to
+a vector $`y` with unit self-pairing. -/
 private theorem exists_toZModPow_three_apply_self_eq_of_forall_ne {B : BilinForm ℤ_[2] M}
     {m : ℕ} {b : Basis (Fin (m + 2)) ℤ_[2] M} (hb : B.iIsOrtho b)
     (hbu : ∀ i, IsUnit (B (b i) (b i))) {v : Fin (m + 2) → ℤ_[2]}
@@ -218,10 +226,11 @@ private theorem exists_toZModPow_three_apply_self_eq_of_forall_ne {B : BilinForm
     (hvy 0)
   exact ⟨0, x, z, hx, hz, hxz⟩
 
-/-- **A vector representing a target entry, with an odd orthogonal complement.** Let `b` be an
-orthogonal basis of rank at least two with unit self-pairings `dᵢ`, and let `v` be a family whose
-product and sum agree with those of `d` modulo `8` (so every `vⱼ` is a unit). Then some `vⱼ` is
-represented, modulo `8`, by a vector `x` orthogonal to a vector with unit self-pairing. -/
+/-- *A vector representing a target entry, with an odd orthogonal complement.* Let {lean}`b` be an
+orthogonal basis of rank at least two with unit self-pairings $`d_i`, and let {lean}`v` be a family
+whose product and sum agree with those of $`d` modulo $`8` (so every $`v_j` is a unit). Then some
+$`v_j` is represented, modulo $`8`, by a vector $`x` orthogonal to a vector with unit self-pairing.
+-/
 private theorem exists_toZModPow_three_apply_self_eq {B : BilinForm ℤ_[2] M} {m : ℕ}
     {b : Basis (Fin (m + 2)) ℤ_[2] M} (hb : B.iIsOrtho b) (hbu : ∀ i, IsUnit (B (b i) (b i)))
     {v : Fin (m + 2) → ℤ_[2]}
@@ -245,10 +254,11 @@ private theorem exists_toZModPow_three_apply_self_eq {B : BilinForm ℤ_[2] M} {
   push Not at hA hB5
   exact exists_toZModPow_three_apply_self_eq_of_forall_ne hb hbu hP hS hA hB5
 
-/-- **Splitting off a unit vector.** Let `b` be a unit diagonal orthogonal basis of `B`, and let `x`
-have unit self-pairing and be orthogonal to a vector with unit self-pairing. Then the orthogonal
-complement of `x` has a unit diagonal orthogonal basis `t`, and adjoining `B x x` to the diagonal
-of `t` gives the product and the sum of the diagonal of `b` modulo `8`. -/
+/-- *Splitting off a unit vector.* Let {lean}`b` be a unit diagonal orthogonal basis of {lean}`B`,
+and let {lean}`x` have unit self-pairing and be orthogonal to a vector with unit self-pairing. Then
+the orthogonal complement of {lean}`x` has a unit diagonal orthogonal basis $`t`, and adjoining
+{lean}`B x x` to the diagonal of $`t` gives the product and the sum of the diagonal of {lean}`b`
+modulo $`8`. -/
 private theorem exists_basis_orthogonal_span_singleton {B : BilinForm ℤ_[2] M} {m : ℕ}
     {b : Basis (Fin (m + 2)) ℤ_[2] M} (hb : B.iIsOrtho b) (hbu : ∀ i, IsUnit (B (b i) (b i)))
     {x y : M} (hx : IsUnit (B x x)) (hy : IsUnit (B y y)) (hxy : B x y = 0) :
@@ -274,7 +284,8 @@ private theorem exists_basis_orthogonal_span_singleton {B : BilinForm ℤ_[2] M}
   rw [eight_dvd_sub_iff_toZModPow_three_eq, hcS] at hS
   exact ⟨t, ht, htu, hP, hS⟩
 
-/-- The rank-one case of `exists_basis_iIsOrtho_apply_self_eq_aux`: rescale the basis vector. -/
+/-- The rank-one case of {forward}`LinearMap.BilinForm.exists_basis_iIsOrtho_apply_self_eq_aux`:
+rescale the basis vector. -/
 private theorem exists_basis_iIsOrtho_apply_self_eq_of_card_eq_one {B : BilinForm ℤ_[2] M}
     {b : Basis (Fin 1) ℤ_[2] M} {v : Fin 1 → ℤ_[2]} (hv : ∀ i, IsUnit (v i))
     (hP : PadicInt.toZModPow 3 (∏ i, B (b i) (b i)) = PadicInt.toZModPow 3 (∏ i, v i)) :
@@ -288,9 +299,9 @@ private theorem exists_basis_iIsOrtho_apply_self_eq_of_card_eq_one {B : BilinFor
       LinearMap.smul_apply, smul_eq_mul, hsv]
     ring
 
-/-- Removing the `j`-th entry of a family of `ℤ_[2]`-units from its product, modulo `8`: if `v j`
-times `P` has the same product class as `v`, then `P` has that of the family with `v j` removed
-and the entries swapped to the front. -/
+/-- Removing the {lean}`j`-th entry of a family of {lean}`ℤ_[2]`-units from its product, modulo
+$`8`: if {lean}`v j` times {lean}`P` has the same product class as {lean}`v`, then {lean}`P` has
+that of the family with {lean}`v j` removed and the entries swapped to the front. -/
 private theorem toZModPow_three_prod_tail_swap_eq {m : ℕ} (v : Fin (m + 2) → ℤ_[2])
     (j : Fin (m + 2)) (hj : IsUnit (v j)) {P : ℤ_[2]}
     (h : PadicInt.toZModPow 3 (v j * P) = PadicInt.toZModPow 3 (∏ i, v i)) :
@@ -302,7 +313,7 @@ private theorem toZModPow_three_prod_tail_swap_eq {m : ℕ} (v : Fin (m + 2) →
   refine hcancel _ _ _ (isUnit_iff_toZModPow_three_mul_self.mp hj) ?_
   rw [← map_mul, ← map_mul, ← hvP, ← h]
 
-/-- The additive analogue of `toZModPow_three_prod_tail_swap_eq`, for sums. -/
+/-- The additive analogue of {name}`toZModPow_three_prod_tail_swap_eq`, for sums. -/
 private theorem toZModPow_three_sum_tail_swap_eq {m : ℕ} (v : Fin (m + 2) → ℤ_[2])
     (j : Fin (m + 2)) {S : ℤ_[2]}
     (h : PadicInt.toZModPow 3 (v j + S) = PadicInt.toZModPow 3 (∑ i, v i)) :
@@ -313,8 +324,9 @@ private theorem toZModPow_three_sum_tail_swap_eq {m : ℕ} (v : Fin (m + 2) → 
   refine add_left_cancel (a := PadicInt.toZModPow 3 (v j)) ?_
   rw [← map_add, ← map_add, ← hvS, ← h]
 
-/-- The inductive core of `LinearMap.BilinForm.iIsOrtho.exists_basis_iIsOrtho_apply_self_eq`,
-with the invariants compared modulo `8`. -/
+/-- The inductive core of
+{forward}`LinearMap.BilinForm.iIsOrtho.exists_basis_iIsOrtho_apply_self_eq`, with the invariants
+compared modulo $`8`. -/
 private theorem exists_basis_iIsOrtho_apply_self_eq_aux (n : ℕ) :
     ∀ {M : Type u} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] M}
       (b : Basis (Fin n) ℤ_[2] M), B.iIsOrtho b → (∀ i, IsUnit (B (b i) (b i))) →
@@ -364,10 +376,11 @@ private theorem exists_basis_iIsOrtho_apply_self_eq_aux (n : ℕ) :
   · simp only [Basis.reindex_apply, Equiv.symm_swap, hcv, w, Function.comp_apply,
       Equiv.swap_apply_self]
 
-/-- **Realizing a prescribed diagonal.** Let `B` be a bilinear form over `ℤ_[2]` with an orthogonal
-basis `b` of size `n` whose self-pairings are units. If `v` is a family of `n` units whose product
-differs from `∏ i, B (b i) (b i)` by a square and whose sum agrees with `∑ i, B (b i) (b i)` modulo
-`8`, then `B` has an orthogonal basis with self-pairings exactly `v`. -/
+/-- *Realizing a prescribed diagonal.* Let {lean}`B` be a bilinear form over {lean}`ℤ_[2]` with an
+orthogonal basis {lean}`b` of size {lean}`n` whose self-pairings are units. If {lean}`v` is a family
+of {lean}`n` units whose product differs from {lean}`∏ i, B (b i) (b i)` by a square and whose sum
+agrees with {lean}`∑ i, B (b i) (b i)` modulo $`8`, then {lean}`B` has an orthogonal basis with
+self-pairings exactly {lean}`v`. -/
 theorem iIsOrtho.exists_basis_iIsOrtho_apply_self_eq {B : BilinForm ℤ_[2] M} {n : ℕ}
     {b : Basis (Fin n) ℤ_[2] M} (hb : B.iIsOrtho b) (hbu : ∀ i, IsUnit (B (b i) (b i)))
     {v : Fin n → ℤ_[2]} (hv : ∀ i, IsUnit (v i))
@@ -379,10 +392,10 @@ theorem iIsOrtho.exists_basis_iIsOrtho_apply_self_eq {B : BilinForm ℤ_[2] M} {
       (IsUnit.prod_univ_iff.mpr hv)).mp hsq)
     (eight_dvd_sub_iff_toZModPow_three_eq.mp h8)
 
-/-- **Classification of forms with unit diagonal orthogonal bases over `ℤ_[2]`.** Let `B` and `C`
-have orthogonal bases `b` and `c` of the same size whose self-pairings are units. Then `B` and `C`
-are isometric exactly when the products of their self-pairings differ by a square and their sums
-agree modulo `8`. -/
+/-- *Classification of forms with unit diagonal orthogonal bases over {lean}`ℤ_[2]`.* Let {lean}`B`
+and {lean}`C` have orthogonal bases {lean}`b` and {lean}`c` of the same size whose self-pairings are
+units. Then {lean}`B` and {lean}`C` are isometric exactly when the products of their self-pairings
+differ by a square and their sums agree modulo $`8`. -/
 theorem iIsOrtho.equivalent_iff_isSquare_prod_mul_prod_and_eight_dvd {B : BilinForm ℤ_[2] M}
     {C : BilinForm ℤ_[2] N} {n : ℕ} {b : Basis (Fin n) ℤ_[2] M} {c : Basis (Fin n) ℤ_[2] N}
     (hb : B.iIsOrtho b) (hc : C.iIsOrtho c) (hbu : ∀ i, IsUnit (B (b i) (b i)))
@@ -403,18 +416,19 @@ section Odd
 
 variable {M N : Type*} [AddCommGroup M] [Module ℤ_[2] M] [AddCommGroup N] [Module ℤ_[2] N]
 
-/-- **A form over `ℤ_[2]` that is not even represents a unit.** If `2` does not divide every
-self-pairing `B x x`, then some `B x x` is a unit. -/
+/-- *A form over {lean}`ℤ_[2]` that is not even represents a unit.* If $`2` does not divide every
+self-pairing $`B(x, x)`, then some $`B(x, x)` is a unit. -/
 theorem exists_isUnit_apply_self_of_not_forall_two_dvd {B : BilinForm ℤ_[2] M}
     (h : ¬∀ x, (2 : ℤ_[2]) ∣ B x x) : ∃ x, IsUnit (B x x) := by
   push Not at h
   obtain ⟨x, hx⟩ := h
   exact ⟨x, by_contra fun hu ↦ hx (by simpa using PadicInt.not_isUnit_iff_dvd.mp hu)⟩
 
-/-- **An odd unimodular form of rank at least `3` over `ℤ_[2]` represents both unit residue
-classes modulo `4`.** If `B` is symmetric with unit Gram determinant in a basis of size at least
-`3` and represents a unit, then for every unit `r` of `ZMod (2 ^ 2)` (that is, `1` or `3`), there
-exists `x` such that `B x x` is a unit reducing to `r` modulo `4`. -/
+/-- *An odd unimodular form of rank at least $`3` over {lean}`ℤ_[2]` represents both unit residue
+classes modulo $`4`.* If {lean}`B` is symmetric with unit Gram determinant in a basis of size at
+least $`3` and represents a unit, then for every unit {lean}`r` of {lean}`ZMod (2 ^ 2)` (that is,
+$`1` or $`3`), there exists $`x` such that $`B(x, x)` is a unit reducing to {lean}`r` modulo $`4`.
+-/
 theorem IsSymm.exists_isUnit_apply_self_toZModPow_two_eq_of_three_le {ι : Type*} [Fintype ι]
     [DecidableEq ι] {B : BilinForm ℤ_[2] M} (hB : B.IsSymm) (b : Basis ι ℤ_[2] M)
     (hBdet : IsUnit (B.toMatrix b).det) (hBodd : ∃ x, IsUnit (B x x)) (h3 : 3 ≤ Fintype.card ι)
@@ -453,12 +467,13 @@ theorem IsSymm.exists_isUnit_apply_self_toZModPow_two_eq_of_three_le {ι : Type*
     exact (by decide : ∀ s x : ZMod (2 ^ 2), s * s = 1 → s ≠ 2 * x) r (PadicInt.toZModPow 2 w)
       (hsq hr) (by rw [← hmod, hw, map_mul, map_natCast, Nat.cast_ofNat])
 
-/-- **Classification of odd unimodular forms over `ℤ_[2]`.** Let `B` and `C` be symmetric forms
-over `ℤ_[2]` with unit Gram determinants in bases of the same size, each representing a unit, and
-let `w` and `w'` be characteristic vectors for `B` and `C`. Then `B` and `C` are isometric exactly
-when the product of their Gram determinants is a square and `B w w ≡ C w' w'` modulo `8`.
+/-- *Classification of odd unimodular forms over {lean}`ℤ_[2]`.* Let {lean}`B` and {lean}`C` be
+symmetric forms over {lean}`ℤ_[2]` with unit Gram determinants in bases of the same size, each
+representing a unit, and let {lean}`w` and {lean}`w'` be characteristic vectors for {lean}`B` and
+{lean}`C`. Then {lean}`B` and {lean}`C` are isometric exactly when the product of their Gram
+determinants is a square and $`B w w \equiv C w' w'` modulo $`8`.
 
-The second condition says that the oddities of `B` and `C` agree. -/
+The second condition says that the oddities of {lean}`B` and {lean}`C` agree. -/
 theorem IsSymm.equivalent_iff_isSquare_det_mul_det_and_eight_dvd_of_odd {B : BilinForm ℤ_[2] M}
     {C : BilinForm ℤ_[2] N} (hB : B.IsSymm) (hC : C.IsSymm) {n : ℕ} (b : Basis (Fin n) ℤ_[2] M)
     (c : Basis (Fin n) ℤ_[2] N) (hBdet : IsUnit (B.toMatrix b).det)

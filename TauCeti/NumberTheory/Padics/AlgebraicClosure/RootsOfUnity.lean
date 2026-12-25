@@ -18,68 +18,83 @@ import TauCeti.FieldTheory.Finite.SepClosedSubfield
 import TauCeti.NumberTheory.LocalField.Padic
 import TauCeti.NumberTheory.LocalField.Unramified.Existence
 import TauCeti.Topology.Algebra.Valued.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Roots of unity of prime-to-`p` order in the algebraic closure of `ℚ_p`
+# Roots of unity of prime-to-$`p` order in the algebraic closure of $`\mathbb{Q}_p`
 
-Let `O = 𝒪[PadicAlgCl p]` be the valuation ring of the algebraic closure `PadicAlgCl p` of `ℚ_p`
-and `κ = 𝓀[PadicAlgCl p]` its residue field. For `m` prime to `p`, reduction modulo the maximal
-ideal identifies the `m`-th roots of unity of `PadicAlgCl p` with those of `κ`:
+Let $`O` = {forward_lean}`𝒪[PadicAlgCl p]` be the valuation ring of the algebraic closure
+$`\operatorname{PadicAlgCl}(p)` of $`\mathbb{Q}_p` and $`\kappa` = {forward_lean}`𝓀[PadicAlgCl p]`
+its residue field. For $`m` prime to $`p`, reduction modulo the maximal ideal identifies the $`m`-th
+roots of unity of $`\operatorname{PadicAlgCl}(p)` with those of $`\kappa`:
 
-`μ_m(PadicAlgCl p) ≃* μ_m(κ)`.
+$`\mu_m(\operatorname{PadicAlgCl}(p)) \simeq_{*} \mu_m(\kappa)`.
 
-This is the general `Valued.rootsOfUnityResidueEquiv`: `O` is henselian
-(`PadicAlgCl.instHenselianLocalRingInteger`), and `m` is a unit of `O` because `κ` has
-characteristic `p` (`IsLocalRing.isUnit_natCast_iff_not_dvd`).
+This is the general {name}`Valued.rootsOfUnityResidueEquiv`: $`O` is henselian
+({name}`PadicAlgCl.instHenselianLocalRingInteger`), and $`m` is a unit of $`O` because $`\kappa` has
+characteristic $`p` ({name}`IsLocalRing.isUnit_natCast_iff_not_dvd`).
 
 Specializing the general local-field unramified-extension results in
-`TauCeti.NumberTheory.LocalField.Unramified.Existence` to `K = ℚ_[p]` (where
-`Nat.card 𝓀[ℚ_[p]] = p`):
+{module}`TauCeti.NumberTheory.LocalField.Unramified.Existence` to $`K = \mathbb{Q}_p` (where
+$`\#\,𝓀[\mathbb{Q}_p] = p`):
 
-* For `k ≠ 0`, every `ℚ_p`-automorphism `σ` of `PadicAlgCl p` admits a single exponent `j < k`
-  such that `σ ζ = ζ ^ p ^ j` for all `(p ^ k - 1)`-th roots of unity `ζ`
-  (`exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one`).
-* For any `m` not divisible by `p`, every `ℚ_p`-automorphism `σ` of `PadicAlgCl p` admits a
-  single exponent `j : ℕ` such that `σ ζ = ζ ^ p ^ j` for all `m`-th roots of unity `ζ`
-  (`exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`).
-* For any `k : ℕ` and any `ζ : PadicAlgCl p` with `ζ ^ (p ^ k - 1) = 1`, the degree of `ζ` over
-  `ℚ_p` divides `k` (`natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`), and `ζ` is integral
-  over `ℤ_[p]` (for `k ≠ 0`) with `(minpoly ℤ_[p] ζ).natDegree ∣ k`.
-* For `f ≠ 0`, every `x : PadicAlgCl p` with `‖x‖ = 1` lies within distance `< 1` of a
-  `((p ^ f) ^ m - 1)`-th root of unity `ζ` with `‖ζ‖ = 1`
-  (`exists_rootOfUnity_norm_sub_lt_one`).
+* For $`k \ne 0`, every $`\mathbb{Q}_p`-automorphism $`\sigma` of $`\operatorname{PadicAlgCl}(p)`
+  admits a single exponent $`j < k` such that $`\sigma \zeta = \zeta^{p^j}` for all $`(p^k - 1)`-th
+  roots of unity $`\zeta`
+  ({forward (full := TauCeti.PadicAlgCl.exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one)}`exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one`).
+* For any $`m` not divisible by $`p`, every $`\mathbb{Q}_p`-automorphism $`\sigma` of
+  $`\operatorname{PadicAlgCl}(p)` admits a single exponent $`j : \mathbb{N}` such that
+  $`\sigma \zeta = \zeta^{p^j}` for all $`m`-th roots of unity $`\zeta`
+  ({forward (full := TauCeti.PadicAlgCl.exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one)}`exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`).
+* For any $`k : \mathbb{N}` and any $`\zeta \in \operatorname{PadicAlgCl}(p)` with
+  $`\zeta^{p^k - 1} = 1`, the degree of $`\zeta` over $`\mathbb{Q}_p` divides $`k`
+  ({forward (full := TauCeti.PadicAlgCl.natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one)}`natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`),
+  and $`\zeta` is integral over $`\mathbb{Z}_p` (for $`k \ne 0`) with
+  $`\deg(\operatorname{minpoly}_{\mathbb{Z}_p}(\zeta)) \mid k`.
+* For $`f \ne 0`, every $`x \in \operatorname{PadicAlgCl}(p)` with $`\|x\| = 1` lies within distance
+  $`< 1` of a $`((p^f)^m - 1)`-th root of unity $`\zeta` with $`\|\zeta\| = 1`
+  ({forward (full := TauCeti.PadicAlgCl.exists_rootOfUnity_norm_sub_lt_one)}`exists_rootOfUnity_norm_sub_lt_one`).
 
 ## Main definitions and results
 
-* `TauCeti.PadicAlgCl.rootsOfUnityResidueEquiv`: reduction `μ_m(PadicAlgCl p) ≃* μ_m(κ)` for `m`
-  prime to `p`.
-* `TauCeti.PadicAlgCl.exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one`: for `k ≠ 0`, every
-  `σ ∈ Gal(PadicAlgCl p / ℚ_[p])` acts on all `(p ^ k - 1)`-th roots of unity as `ζ ↦ ζ ^ p ^ j`
-  for a single `j < k`.
-* `TauCeti.PadicAlgCl.exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`: for `¬ p ∣ m`, every
-  `σ ∈ Gal(PadicAlgCl p / ℚ_[p])` acts on all `m`-th roots of unity as `ζ ↦ ζ ^ p ^ j` for a
-  single `j : ℕ`.
-* `TauCeti.PadicAlgCl.natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`: if
-  `ζ ^ (p ^ k - 1) = 1`, then `(minpoly ℚ_[p] ζ).natDegree ∣ k`.
-* `TauCeti.PadicAlgCl.isIntegral_padicInt_of_pow_prime_pow_sub_one_eq_one` and
-  `TauCeti.PadicAlgCl.natDegree_minpoly_padicInt_dvd_of_pow_prime_pow_sub_one_eq_one`: if
-  `ζ ^ (p ^ k - 1) = 1`, then `ζ` is integral over `ℤ_[p]` (for `k ≠ 0`) and
-  `(minpoly ℤ_[p] ζ).natDegree ∣ k`.
-* `PadicAlgCl.exists_monic_natDegree_le_forall_aeval_eq_zero_of_pow_prime_pow_sub_one_eq_one`:
-  any finite set `S` of elements of `PadicAlgCl p` each satisfying `y ^ (p ^ a - 1) = 1` for some
-  `1 ≤ a ≤ r` is annihilated by a monic polynomial over `ℤ_[p]` of degree at most `S.card * r`.
-* `TauCeti.PadicAlgCl.exists_rootOfUnity_norm_sub_lt_one`: for `f ≠ 0`, every `x` with `‖x‖ = 1`
-  lies within distance `< 1` of a `((p ^ f) ^ m - 1)`-th root of unity `ζ` with `‖ζ‖ = 1`.
+* {forward}`TauCeti.PadicAlgCl.rootsOfUnityResidueEquiv`: reduction
+  $`\mu_m(\operatorname{PadicAlgCl}(p)) \simeq_{*} \mu_m(\kappa)` for $`m` prime to $`p`.
+* {forward}`TauCeti.PadicAlgCl.exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one`: for
+  $`k \ne 0`, every $`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`
+  acts on all $`(p^k - 1)`-th roots of unity as $`\zeta \mapsto \zeta^{p^j}` for a single $`j < k`.
+* {forward}`TauCeti.PadicAlgCl.exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one`: for
+  $`\neg p \mid m`, every
+  $`\sigma \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` acts on all $`m`-th
+  roots of unity as $`\zeta \mapsto \zeta^{p^j}` for a single $`j : \mathbb{N}`.
+* {forward}`TauCeti.PadicAlgCl.natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`: if
+  $`\zeta^{p^k - 1} = 1`, then $`\deg(\operatorname{minpoly}_{\mathbb{Q}_p}(\zeta)) \mid k`.
+* {forward}`TauCeti.PadicAlgCl.isIntegral_padicInt_of_pow_prime_pow_sub_one_eq_one` and
+  {forward}`TauCeti.PadicAlgCl.natDegree_minpoly_padicInt_dvd_of_pow_prime_pow_sub_one_eq_one`: if
+  $`\zeta^{p^k - 1} = 1`, then $`\zeta` is integral over $`\mathbb{Z}_p` (for $`k \ne 0`) and
+  $`\deg(\operatorname{minpoly}_{\mathbb{Z}_p}(\zeta)) \mid k`.
+* {forward (full := TauCeti.PadicAlgCl.exists_monic_natDegree_le_forall_aeval_eq_zero_of_pow_prime_pow_sub_one_eq_one)}`PadicAlgCl.exists_monic_natDegree_le_forall_aeval_eq_zero_of_pow_prime_pow_sub_one_eq_one`:
+  any finite set $`S` of elements of $`\operatorname{PadicAlgCl}(p)` each satisfying
+  $`y^{p^a - 1} = 1` for some $`1 \le a \le r` is annihilated by a monic polynomial over
+  $`\mathbb{Z}_p` of degree at most $`\#S \cdot r`.
+* {forward}`TauCeti.PadicAlgCl.exists_rootOfUnity_norm_sub_lt_one`: for $`f \ne 0`, every $`x` with
+  $`\|x\| = 1` lies within distance $`< 1` of a $`((p^f)^m - 1)`-th root of unity $`\zeta` with
+  $`\|\zeta\| = 1`.
 
 ## Provenance
 
-The Frobenius-action and degree-divisibility statements are adapted from `New.exists_apply_eq_pow`
-in `grh/src/Lib/ClassField/Places/TameInertia.lean` and
-`New.Selmer.natDegree_minpoly_le_of_pow_eq_one` in
-`grh/src/Lib/General/NumberTheory/LargeResidueField.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), proved here via the general local-field unramified-extension API
-and `minpoly.isIntegrallyClosed_eq_field_fractions'`.
+The Frobenius-action and degree-divisibility statements are adapted from the source's
+Frobenius-action lemma in [grh/src/Lib/ClassField/Places/TameInertia.lean][TameInertia] and the
+source's degree bound for minimal polynomials of roots of unity in
+[grh/src/Lib/General/NumberTheory/LargeResidueField.lean][LargeResidueField] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), proved here via the general local-field unramified-extension API and
+{name}`minpoly.isIntegrallyClosed_eq_field_fractions'`.
+
+[TameInertia]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/TameInertia.lean
+[LargeResidueField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -92,10 +107,10 @@ namespace TauCeti.PadicAlgCl
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ}
 
-/-- **Roots of unity of prime-to-`p` order reduce isomorphically**: for `m` prime to `p`,
-reduction modulo the maximal ideal of `𝒪[PadicAlgCl p]` is an isomorphism from the `m`-th roots of
-unity of `PadicAlgCl p` onto those of its residue field. It unfolds to
-`Valued.rootsOfUnityResidueEquiv`, whose evaluation lemmas apply to it. -/
+/-- *Roots of unity of prime-to-{lean}`p` order reduce isomorphically*: for {lean}`m` prime to
+{lean}`p`, reduction modulo the maximal ideal of {lean}`𝒪[PadicAlgCl p]` is an isomorphism from the
+{lean}`m`-th roots of unity of {lean}`PadicAlgCl p` onto those of its residue field. It unfolds to
+{name}`Valued.rootsOfUnityResidueEquiv`, whose evaluation lemmas apply to it. -/
 abbrev rootsOfUnityResidueEquiv (hm : ¬ p ∣ m) :
     rootsOfUnity m (PadicAlgCl p) ≃* rootsOfUnity m 𝓀[PadicAlgCl p] :=
   Valued.rootsOfUnityResidueEquiv
@@ -106,8 +121,8 @@ private theorem pow_prime_pow_eq_self {k : ℕ} {ζ : PadicAlgCl p} (hζ : ζ ^ 
   rw [Padic.natCard_residueField]
   exact pow_eq_self_of_pow_sub_one_eq_one (pow_ne_zero k (Fact.out : p.Prime).ne_zero) hζ
 
-/-- Every `ℚ_p`-automorphism of `PadicAlgCl p` acts on all `(p ^ k - 1)`-th roots of unity
-(`k ≠ 0`) as `ζ ↦ ζ ^ p ^ j` for a single `j < k`. -/
+/-- Every $`\mathbb{Q}_p`-automorphism of {lean}`PadicAlgCl p` acts on all $`(p^k - 1)`-th roots of
+unity ($`k \ne 0`) as $`\zeta \mapsto \zeta^{p^j}` for a single $`j < k`. -/
 theorem exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one {k : ℕ} (hk : k ≠ 0)
     (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     ∃ j < k, ∀ ζ : PadicAlgCl p, ζ ^ (p ^ k - 1) = 1 → σ ζ = ζ ^ p ^ j := by
@@ -116,8 +131,8 @@ theorem exists_lt_forall_apply_eq_pow_prime_pow_of_pow_eq_one {k : ℕ} (hk : k 
   exact ⟨j, hj, fun ζ hζ ↦ by
     simpa only [Padic.natCard_residueField] using hact ζ (pow_prime_pow_eq_self hζ)⟩
 
-/-- Every `ℚ_p`-automorphism of `PadicAlgCl p` acts on all `m`-th roots of unity (`¬ p ∣ m`) as
-`ζ ↦ ζ ^ p ^ j` for a single `j : ℕ`. -/
+/-- Every $`\mathbb{Q}_p`-automorphism of {lean}`PadicAlgCl p` acts on all {lean}`m`-th roots of
+unity ($`\neg p \mid m`) as $`\zeta \mapsto \zeta^{p^j}` for a single $`j : \mathbb{N}`. -/
 theorem exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one (hm : ¬ p ∣ m)
     (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     ∃ j : ℕ, ∀ ζ : PadicAlgCl p, ζ ^ m = 1 → σ ζ = ζ ^ p ^ j := by
@@ -125,8 +140,8 @@ theorem exists_forall_apply_eq_pow_prime_pow_of_pow_eq_one (hm : ¬ p ∣ m)
     (by rw [Padic.natCard_residueField]; exact (Fact.out : p.Prime).coprime_iff_not_dvd.mpr hm) σ
   exact ⟨j, fun ζ hζ ↦ by simpa only [Padic.natCard_residueField] using hact ζ hζ⟩
 
-/-- An element `ζ` of `PadicAlgCl p` with `ζ ^ (p ^ k - 1) = 1` has minimal polynomial over `ℚ_p`
-of degree dividing `k`. -/
+/-- An element {lean}`ζ` of {lean}`PadicAlgCl p` with $`\zeta^{p^k - 1} = 1` has minimal polynomial
+over $`\mathbb{Q}_p` of degree dividing {lean}`k`. -/
 theorem natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one {k : ℕ} {ζ : PadicAlgCl p}
     (hζ : ζ ^ (p ^ k - 1) = 1) : (minpoly ℚ_[p] ζ).natDegree ∣ k :=
   natDegree_minpoly_dvd_of_pow_natCard_pow_eq_self (K := ℚ_[p]) (pow_prime_pow_eq_self hζ)
@@ -135,14 +150,15 @@ section IntegralMinpoly
 
 open scoped Polynomial
 
-/-- An element `ζ : PadicAlgCl p` with `ζ ^ (p ^ k - 1) = 1` (`k ≠ 0`) is integral over `ℤ_[p]`. -/
+/-- An element {lean}`ζ : PadicAlgCl p` with $`\zeta^{p^k - 1} = 1` ($`k \ne 0`) is integral over
+$`\mathbb{Z}_p`. -/
 theorem isIntegral_padicInt_of_pow_prime_pow_sub_one_eq_one {k : ℕ} (hk : k ≠ 0)
     {ζ : PadicAlgCl p} (hζ : ζ ^ (p ^ k - 1) = 1) : IsIntegral ℤ_[p] ζ :=
   IsIntegral.of_pow (Nat.sub_pos_of_lt (one_lt_pow₀ (Fact.out : p.Prime).one_lt hk))
     (hζ ▸ isIntegral_one)
 
-/-- An element `ζ : PadicAlgCl p` with `ζ ^ (p ^ k - 1) = 1` has minimal polynomial over `ℤ_[p]` of
-degree dividing `k`. -/
+/-- An element {lean}`ζ : PadicAlgCl p` with $`\zeta^{p^k - 1} = 1` has minimal polynomial over
+$`\mathbb{Z}_p` of degree dividing {lean}`k`. -/
 theorem natDegree_minpoly_padicInt_dvd_of_pow_prime_pow_sub_one_eq_one {k : ℕ}
     {ζ : PadicAlgCl p} (hζ : ζ ^ (p ^ k - 1) = 1) :
     (minpoly ℤ_[p] ζ).natDegree ∣ k := by
@@ -155,9 +171,10 @@ theorem natDegree_minpoly_padicInt_dvd_of_pow_prime_pow_sub_one_eq_one {k : ℕ}
   rw [hdeg]
   exact natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one hζ
 
-/-- **Integral annihilating polynomial of bounded degree for roots of unity.** Any finite set `S`
-of elements of `PadicAlgCl p`, each satisfying `y ^ (p ^ a - 1) = 1` for some `1 ≤ a ≤ r`, is
-annihilated by a monic polynomial `q ∈ ℤ_[p][X]` of degree at most `S.card * r`. -/
+/-- *Integral annihilating polynomial of bounded degree for roots of unity.* Any finite set
+{lean}`S` of elements of {lean}`PadicAlgCl p`, each satisfying $`y^{p^a - 1} = 1` for some
+$`1 \le a \le r`, is annihilated by a monic polynomial $`q \in \mathbb{Z}_p[X]` of degree at most
+{lean}`S.card * r`. -/
 theorem exists_monic_natDegree_le_forall_aeval_eq_zero_of_pow_prime_pow_sub_one_eq_one {r : ℕ}
     (S : Finset (PadicAlgCl p))
     (hS : ∀ y ∈ S, ∃ a ∈ Finset.Icc 1 r, y ^ (p ^ a - 1) = 1) :
@@ -174,8 +191,9 @@ end IntegralMinpoly
 
 section Teichmuller
 
-/-- **Teichmüller approximation in `PadicAlgCl p`.** Every unit `x : PadicAlgCl p` (`‖x‖ = 1`) is
-strictly within distance `1` of a `((p ^ f) ^ m - 1)`-th root of unity `ζ` (`m ≠ 0`, `‖ζ‖ = 1`). -/
+/-- *Teichmüller approximation in {lean}`PadicAlgCl p`.* Every unit {lean}`x : PadicAlgCl p`
+($`\|x\| = 1`) is strictly within distance $`1` of a $`((p^f)^m - 1)`-th root of unity $`\zeta`
+($`m \ne 0`, $`\|\zeta\| = 1`). -/
 theorem exists_rootOfUnity_norm_sub_lt_one {f : ℕ} (hf : f ≠ 0) {x : PadicAlgCl p} (hx : ‖x‖ = 1) :
     ∃ (m : ℕ) (ζ : PadicAlgCl p),
       m ≠ 0 ∧ ζ ^ ((p ^ f) ^ m - 1) = 1 ∧ ‖ζ‖ = 1 ∧ ‖x - ζ‖ < 1 := by

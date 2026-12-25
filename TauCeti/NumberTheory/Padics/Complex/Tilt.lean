@@ -15,45 +15,56 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.Topology.Algebra.Valued.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Galois action on the tilt of `ℂ_p` and on `A_inf`
+# The Galois action on the tilt of $`\mathbb{C}_p` and on $`A_{\mathrm{inf}}`
 
-Let `G_p` be the absolute Galois group of `ℚ_p`, realised as
-`PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p`, act on `ℂ_p` by the continuous extensions of its elements.
-These are isometries, so `G_p` acts on the ring of integers `O_C = 𝓞_ℂ_[p]`
-(`TauCeti.PadicComplexInt.instMulSemiringAction`), and then by instances on the tilt
-`O♭ = PreTilt 𝓞_ℂ_[p] p` (`PreTilt.instMulSemiringAction`), on its fraction field
-`C♭ = Frac(O♭)`, on `A_inf = W(O♭)` and on `W(C♭)`, commuting with the Witt-vector Frobenius;
-Fontaine's map `θ : A_inf → O_C` is `G_p`-equivariant (`WittVector.fontaineTheta_smul`).
+Let $`G_p` be the absolute Galois group of $`\mathbb{Q}_p`, realised as the group of
+$`\mathbb{Q}_p`-algebra automorphisms of {name}`PadicAlgCl` $`p`, act on $`\mathbb{C}_p` by the
+continuous extensions of its elements. These are isometries, so $`G_p` acts on the ring of integers
+$`O_C = {\mathcal{O}_{\mathbb{C}}}_p` ({name}`TauCeti.PadicComplexInt.instMulSemiringAction`), and
+then by instances on the tilt $`O^\flat = \operatorname{PreTilt}({\mathcal{O}_{\mathbb{C}}}_p, p)`
+({name}`PreTilt.instMulSemiringAction`), on its fraction field
+$`C^\flat = \operatorname{Frac}(O^\flat)`, on $`A_{\mathrm{inf}} = W(O^\flat)` and on $`W(C^\flat)`,
+commuting with the Witt-vector Frobenius; Fontaine's map $`\theta : A_{\mathrm{inf}} \to O_C` is
+$`G_p`-equivariant ({name}`WittVector.fontaineTheta_smul`).
 
-The cyclotomic character of the action on `O_C` is the cyclotomic character
-`χ : G_p → ℤ_pˣ` of `PadicAlgCl p`, both being read off from the action on the roots of unity of
-`p`-power order, which lie in `PadicAlgCl p` and in `O_C`. For a compatible system `ε ∈ O♭` of
-`p`-power roots of unity (`PreTilt.exists_isPrimitiveRootSystem`) and `μ = [ε] - 1`, the
-divisibility `μ² ∣ g(μ) - χ(g) μ` then follows from `PreTilt.mu_sq_dvd_smul_mu_sub`. That
-statement is proved for the valuation ring of the norm valuation of a perfectoid field, which for
-`ℂ_p` is `𝓞_ℂ_[p]` only up to the identity ring isomorphism `PadicComplexInt.integerEquiv` of the
-two closed unit balls; the proof transports it along this equivariant isomorphism
-(`PadicComplexInt.integerEquiv_smul`).
+The cyclotomic character of the action on $`O_C` is the cyclotomic character
+$`\chi : G_p \to \mathbb{Z}_p^x` of {name}`PadicAlgCl` $`p`, both being read off from the action on
+the roots of unity of $`p`-power order, which lie in {name}`PadicAlgCl` $`p` and in $`O_C`. For a
+compatible system $`\varepsilon \in O^\flat` of $`p`-power roots of unity
+({name (scope := "TauCeti.RingTheory.Perfectoid.Cyclotomic.RootSystem")}`PreTilt.exists_isPrimitiveRootSystem`)
+and $`\mu = [\varepsilon] - 1`, the divisibility $`\mu^2 \mid g(\mu) - \chi(g) \mu` then follows
+from {name}`PreTilt.mu_sq_dvd_smul_mu_sub`. That statement is proved for the valuation ring of the
+norm valuation of a perfectoid field, which for $`\mathbb{C}_p` is $`{\mathcal{O}_{\mathbb{C}}}_p`
+only up to the identity ring isomorphism {name}`PadicComplexInt.integerEquiv` of the two closed unit
+balls; the proof transports it along this equivariant isomorphism
+({name}`PadicComplexInt.integerEquiv_smul`).
 
 ## Main results
 
-* `PadicComplex.cyclotomicCharacter_integer`: the cyclotomic character of the action of `g ∈ G_p`
-  on `𝓞_ℂ_[p]` is the cyclotomic character `χ(g)`.
-* `PadicComplex.mu_sq_dvd_smul_mu_sub`: `μ²` divides `g(μ) - χ(g) μ` in `A_inf`.
+* {forward}`PadicComplex.cyclotomicCharacter_integer`: the cyclotomic character of the action of
+  $`g \in G_p` on $`{\mathcal{O}_{\mathbb{C}}}_p` is the cyclotomic character $`\chi(g)`.
+* {forward}`PadicComplex.mu_sq_dvd_smul_mu_sub`: $`\mu^2` divides $`g(\mu) - \chi(g) \mu` in
+  $`A_{\mathrm{inf}}`.
 
 ## Provenance
 
-`PadicComplex.mu_sq_dvd_smul_mu_sub` is the statement of `New.Lift.mu_sq_dvd_smul_mu_sub` in
-`src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). The proof here was written independently of
-grh-lean's.
+{forward}`PadicComplex.mu_sq_dvd_smul_mu_sub` is the statement of the corresponding grh-lean lemma
+in [src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean][DeRhamPeriods] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). The proof here was written independently of grh-lean's.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994).
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994).
+
+[DeRhamPeriods]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,8 +75,9 @@ namespace PadicComplex
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The cyclotomic character of the action of `g ∈ Gal(PadicAlgCl p / ℚ_p)` on `𝓞_ℂ_[p]` is the
-cyclotomic character `χ(g)` of `PadicAlgCl p`. -/
+/-- The cyclotomic character of the action of
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` on
+$`{\mathcal{O}_{\mathbb{C}}}_p` is the cyclotomic character $`\chi(g)` of {lean}`PadicAlgCl p`. -/
 theorem cyclotomicCharacter_integer (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
     cyclotomicCharacter 𝓞_ℂ_[p] p
         (MulSemiringAction.toRingEquiv (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) 𝓞_ℂ_[p] g) =
@@ -97,9 +109,10 @@ attribute [local instance high] NormedField.toValued
 
 open scoped Valued
 
-/-- **`μ²` divides `g(μ) - χ(g) μ` in `A_inf`** for every `g ∈ Gal(PadicAlgCl p / ℚ_p)`, where `χ`
-is the cyclotomic character and `μ = [ε] - 1` for a compatible system `ε` of `p`-power roots of
-unity in the tilt of `𝓞_ℂ_[p]`. -/
+/-- *$`\mu^2` divides $`g(\mu) - \chi(g) \mu` in $`A_{\mathrm{inf}}`* for every
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, where $`\chi` is the
+cyclotomic character and $`\mu = [\varepsilon] - 1` for a compatible system {lean}`ε` of
+{lean}`p`-power roots of unity in the tilt of $`{\mathcal{O}_{\mathbb{C}}}_p`. -/
 theorem mu_sq_dvd_smul_mu_sub (ε : PreTilt 𝓞_ℂ_[p] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝓞_ℂ_[p] p) p).symm ε)) p)

@@ -8,23 +8,27 @@ module
 import TauCeti.NumberTheory.Height.Arakelov.Subspace.Covolume
 import TauCeti.NumberTheory.NumberField.WorkedExamples.GaussianRationals.Invariants
 
-/-!
-# Worked example: subspace height and integral-lattice covolume over `ℚ(i)`
+set_option doc.verso true
 
-This file exercises Schmidt's covolume identity (`Submodule.covolume_integerLattice` and
-`Submodule.covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeight`) over
-`K = ℚ(i)` (presented by an algebraic integer `θ` with `minpoly ℤ θ = X² + 1`): the line
-`W = K ∙ ![1, θ]` has absolute height `√2`, relative Arakelov height `2`, and integral-lattice
-covolume `2`. Here `r₂ = 1`, `|discr K| = 4`, and `[K : ℚ] = 2`, so both the complex-place factor
-`2⁻¹ ^ r₂ = 1 / 2` (cancelling `√|discr K| = 2`) and the degree exponent `[K : ℚ] = 2` on
-`W.subspaceHeight` are exercised simultaneously.
+/-!
+# Worked example: subspace height and integral-lattice covolume over $`\mathbb{Q}(i)`
+
+This file exercises Schmidt's covolume identity ({name}`Submodule.covolume_integerLattice` and
+{name}`Submodule.covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeight`) over
+$`K = \mathbb{Q}(i)` (presented by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 + 1`): the line $`W = K \cdot (1, \theta)` has
+absolute height $`\sqrt{2}`, relative Arakelov height $`2`, and integral-lattice covolume $`2`. Here
+$`r_2 = 1`, $`|\operatorname{discr}(K)| = 4`, and $`[K : \mathbb{Q}] = 2`, so both the complex-place
+factor $`{2^{-1}}^r_2 = 1 / 2` (cancelling $`\sqrt{|\operatorname{discr}(K)|} = 2`) and the degree
+exponent $`[K : \mathbb{Q}] = 2` on {name}`Submodule.subspaceHeight` of $`W` are exercised
+simultaneously.
 
 ## References
 
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of Math.
-  **85** (1967), 430–472, §3, Theorem 1.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §6.1.
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of Math.
+  *85* (1967), 430–472, §3, Theorem 1.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §6.1.
 -/
 
 noncomputable section
@@ -32,7 +36,7 @@ noncomputable section
 open MeasureTheory Module NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Set
   Submodule TauCeti TauCeti.NumberField
 
-/-! ### Gaussian-rational line `ℚ(i) ∙ ![1, i]` -/
+/-! ### Gaussian-rational line $`\mathbb{Q}(i) \cdot (1, i)` -/
 
 open scoped Classical in
 example (K : Type*) [Field K] [NumberField K] {θ : 𝓞 K}

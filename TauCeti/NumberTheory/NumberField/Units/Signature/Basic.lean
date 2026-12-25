@@ -6,31 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature map on the units of a number field
 
-The **signature** of a unit records its sign under each real embedding `K →+* ℝ`, as a class in the
-sign group `ℝˣ ⧸ (posSubgroup ℝ)` (the positive units of `ℝ` form an index-`2` subgroup, so each
-factor is the two-element sign group).
+The *signature* of a unit records its sign under each real embedding a ring homomorphism from $`K`
+to $`\mathbb{R}`, as a class in the sign group
+$`\mathbb{R}^x / (\operatorname{posSubgroup}(\mathbb{R}))` (the positive units of $`\mathbb{R}` form
+an index-$`2` subgroup, so each factor is the two-element sign group).
 
-We build it first on the full multiplicative group `Kˣ` — `fieldUnitSignature`, whose kernel is the
-totally positive units `totallyPositiveUnits` — and then restrict along `(𝓞 K)ˣ → Kˣ` to the
-arithmetic unit group to obtain `unitSignature`, whose kernel is the totally positive integer units.
+We build it first on the full multiplicative group $`K^x` —
+{forward (full := NumberField.fieldUnitSignature)}`fieldUnitSignature`, whose kernel is the totally
+positive units {name (full := NumberField.totallyPositiveUnits)}`totallyPositiveUnits` — and then
+restrict along $`(\mathcal{O} K)^x \to K^x` to the arithmetic unit group to obtain
+{forward (full := NumberField.unitSignature)}`unitSignature`, whose kernel is the totally positive
+integer units.
 
-The integer-unit signature is the archimedean input to the narrow class group `Cl⁺(K)`: the
-*cokernel* of the signature — the full sign group modulo the signatures realized by units — is
-what contributes the kernel of the surjection `Cl⁺(K) → Cl(K)` between the narrow and ordinary
-class groups, and the `2`-rank of `Cl⁺(K)` is what the `t - 1` genus-theory formula computes for
-a real quadratic field.
+The integer-unit signature is the archimedean input to the narrow class group
+$`\operatorname{Cl}^+(K)`: the _cokernel_ of the signature — the full sign group modulo the
+signatures realized by units — is what contributes the kernel of the surjection
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` between the narrow and ordinary class groups, and
+the $`2`-rank of $`\operatorname{Cl}^+(K)` is what the $`t - 1` genus-theory formula computes for a
+real quadratic field.
 
 ## Main definitions and results
 
-* `NumberField.fieldUnitSignature`: the signature homomorphism on `Kˣ`, with
-  `fieldUnitSignature_ker` computing its kernel as `totallyPositiveUnits`.
-* `NumberField.unitSignature`: the signature homomorphism on `(𝓞 K)ˣ`, the restriction of
-  `fieldUnitSignature`, with `unitSignature_ker` its kernel `totallyPositiveIntegerUnits` (defined
-  in `TotallyPositive.lean`).
+* {forward}`NumberField.fieldUnitSignature`: the signature homomorphism on $`K^x`, with
+  {forward (full := NumberField.fieldUnitSignature_ker)}`fieldUnitSignature_ker` computing its
+  kernel as {name (full := NumberField.totallyPositiveUnits)}`totallyPositiveUnits`.
+* {forward}`NumberField.unitSignature`: the signature homomorphism on $`(\mathcal{O} K)^x`, the
+  restriction of {forward (full := NumberField.fieldUnitSignature)}`fieldUnitSignature`, with
+  {forward (full := NumberField.unitSignature_ker)}`unitSignature_ker` its kernel
+  {name (full := NumberField.totallyPositiveIntegerUnits)}`totallyPositiveIntegerUnits` (defined in
+  {module}`TauCeti.NumberTheory.NumberField.TotallyPositive`).
 -/
 
 public section
@@ -41,9 +52,10 @@ namespace NumberField
 
 variable {K : Type*} [Field K]
 
-/-- The **signature homomorphism** on `Kˣ`: `u` is sent, at each real infinite place `w`, to the
-class of its image `Units.map (embedding_of_isReal w) u` in the sign group
-`ℝˣ ⧸ (posSubgroup ℝ)`. -/
+/-- The *signature homomorphism* on $`K^x`: $`u` is sent, at each real infinite place $`w`, to the
+class of its image {name}`Units.map`
+({name (full := NumberField.InfinitePlace.embedding_of_isReal)}`embedding_of_isReal` $`w`) $`u` in
+the sign group $`\mathbb{R}^x / (\operatorname{posSubgroup}(\mathbb{R}))`. -/
 noncomputable def fieldUnitSignature :
     Kˣ →* ({w : InfinitePlace K // w.IsReal} → ℝˣ ⧸ Units.posSubgroup ℝ) :=
   MonoidHom.pi fun w =>
@@ -71,27 +83,28 @@ theorem fieldUnitSignature_ker :
     fieldUnitSignature u = 1 ↔ IsTotallyPositive (u : K) := by
   rw [← MonoidHom.mem_ker, fieldUnitSignature_ker, mem_totallyPositiveUnits]
 
-/-- The **signature homomorphism** on the integer units `(𝓞 K)ˣ`, the restriction of
-`fieldUnitSignature` along the inclusion `(𝓞 K)ˣ → Kˣ`. -/
+/-- The *signature homomorphism* on the integer units {lean}`(𝓞 K)ˣ`, the restriction of
+{name}`fieldUnitSignature` along the inclusion {lean}`(𝓞 K)ˣ → Kˣ`. -/
 noncomputable def unitSignature :
     (𝓞 K)ˣ →* ({w : InfinitePlace K // w.IsReal} → ℝˣ ⧸ Units.posSubgroup ℝ) :=
   fieldUnitSignature.comp (Units.map (algebraMap (𝓞 K) K).toMonoidHom)
 
 /-- Componentwise evaluation of the integer-unit signature: the class, in the sign group, of the
-image of `u` under the real embedding `w` composed with `(𝓞 K) → K`. -/
+image of {lean}`u` under the real embedding {lean}`w` composed with {lean}`(𝓞 K) → K`. -/
 @[simp] theorem unitSignature_apply (u : (𝓞 K)ˣ) (w : {w : InfinitePlace K // w.IsReal}) :
     unitSignature u w = (Units.map (embedding_of_isReal w.property).toMonoidHom
       (Units.map (algebraMap (𝓞 K) K).toMonoidHom u) : ℝˣ ⧸ Units.posSubgroup ℝ) := by
   simp only [unitSignature, MonoidHom.comp_apply, fieldUnitSignature_apply]
 
-/-- The signature of an integer unit is the field-unit signature of its image in `Kˣ`. -/
+/-- The signature of an integer unit is the field-unit signature of its image in $`K^x`. -/
 theorem unitSignature_eq_fieldUnitSignature (u : (RingOfIntegers K)ˣ) :
     unitSignature u =
       fieldUnitSignature (Units.map (algebraMap (RingOfIntegers K) K).toMonoidHom u) := by
   funext w
   rw [unitSignature_apply, fieldUnitSignature_apply]
 
-/-- An integer unit has trivial signature exactly when its image in `K` is totally positive. -/
+/-- An integer unit has trivial signature exactly when its image in {lean}`K` is totally positive.
+-/
 @[simp] theorem unitSignature_eq_one_iff {u : (𝓞 K)ˣ} :
     unitSignature u = 1 ↔ IsTotallyPositive (algebraMap (𝓞 K) K (u : 𝓞 K)) := by
   simp only [unitSignature, MonoidHom.comp_apply, fieldUnitSignature_eq_one_iff, Units.coe_map,

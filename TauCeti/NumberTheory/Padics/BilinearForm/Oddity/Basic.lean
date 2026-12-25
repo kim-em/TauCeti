@@ -13,31 +13,35 @@ import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.BilinearForm.Modular
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The oddity of a block with a unary summand over `ℤ_[2]`
+# The oddity of a block with a unary summand over {lean}`ℤ_[2]`
 
-Let `B` be a symmetric form on a `ℤ_[2]`-module, and let `P` be the span of a vector `x` with
-`B x x = 2 ^ k a`, `a` a unit, and of a family `t` orthogonal to `x` whose Gram matrix is `2 ^ k G`
-with `G` of unit determinant. Then `B` is `2 ^ k` times a unimodular form `C` on `P`, and the
-*oddity* of `C`, the self-pairing `C w w` of a characteristic vector `w` modulo `8`
-(`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`), is `a` plus a
-contribution of `t` alone.
+Let $`B` be a symmetric form on a {lean}`ℤ_[2]`-module, and let $`P` be the span of a vector $`x`
+with $`B x x = 2^k a`, $`a` a unit, and of a family $`t` orthogonal to $`x` whose Gram matrix is
+$`2^k G` with $`G` of unit determinant. Then $`B` is $`2^k` times a unimodular form $`C` on $`P`,
+and the _oddity_ of $`C`, the self-pairing $`C w w` of a characteristic vector $`w` modulo $`8`
+({name}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`), is $`a` plus a
+contribution of $`t` alone.
 
-So replacing `x` by another vector `x'` orthogonal to `t`, with `B x' x' = 2 ^ k a'`, changes the
-oddity by `a' - a` modulo `8` (`LinearMap.BilinForm.IsSymm.eight_dvd_sub_sub_of_eq_span`). This is
-how the oddity of a constituent of type I of a dyadic Jordan splitting changes when a rank-one
-block of it is exchanged, as in sign walking and oddity fusion.
+So replacing $`x` by another vector $`x'` orthogonal to $`t`, with $`B x' x' = 2^k a'`, changes the
+oddity by $`a' - a` modulo $`8`
+({forward}`LinearMap.BilinForm.IsSymm.eight_dvd_sub_sub_of_eq_span`). This is how the oddity of a
+constituent of type I of a dyadic Jordan splitting changes when a rank-one block of it is exchanged,
+as in sign walking and oddity fusion.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.eight_dvd_sub_sub_of_eq_span`: exchanging `x` for `x'` changes the
-  oddity by `a' - a` modulo `8`.
+* {forward}`LinearMap.BilinForm.IsSymm.eight_dvd_sub_sub_of_eq_span`: exchanging $`x` for $`x'`
+  changes the oddity by $`a' - a` modulo $`8`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -50,9 +54,10 @@ namespace LinearMap.BilinForm
 
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] M}
 
-/-- The characteristic vectors of `P = ⟨x, t⟩`, with `B x x = 2 ^ k a`, `x` orthogonal to `t` and
-`B` equal to `2 ^ k C` on `P`, have self-pairings `C w w ≡ a + 2 ^ (-k) B w₀ w₀ (mod 8)` for a
-vector `w₀` of the span of `t` that depends only on `t` and its Gram matrix. -/
+/-- The characteristic vectors of $`P = \langle x, t\rangle`, with $`B x x = 2^k a`, {lean}`x`
+orthogonal to {lean}`t` and {lean}`B` equal to $`2^k C` on {lean}`P`, have self-pairings
+$`C(w, w) \equiv a + 2^{-k} B w_0 w_0 (\operatorname{mod}(8))` for a vector $`w_0` of the span of
+{lean}`t` that depends only on {lean}`t` and its Gram matrix. -/
 private theorem IsSymm.two_pow_mul_eight_dvd_of_eq_span (hB : B.IsSymm) {k m : ℕ} {x : M}
     {a : ℤ_[2]}
     {t : Fin m → M} {G : Matrix (Fin m) (Fin m) ℤ_[2]} (hx : B x x = 2 ^ k * a)
@@ -115,8 +120,8 @@ private theorem IsSymm.two_pow_mul_eight_dvd_of_eq_span (hB : B.IsSymm) {k m : �
   obtain ⟨r, hr⟩ := hw₁.eight_dvd_apply_self_sub_apply_self hCs hw
   exact ⟨r, by linear_combination 2 ^ k * hr + hw₁w₁⟩
 
-/-- Replacing `x` by `x'` in `P = ⟨x, t⟩` changes the oddity of the unimodular rescaling by
-`a' - a` modulo `8`, where `B x x = 2 ^ k a` and `B x' x' = 2 ^ k a'`. -/
+/-- Replacing {lean}`x` by {lean}`x'` in $`P = \langle x, t\rangle` changes the oddity of the
+unimodular rescaling by $`a' - a` modulo $`8`, where $`B x x = 2^k a` and $`B x' x' = 2^k a'`. -/
 theorem IsSymm.eight_dvd_sub_sub_of_eq_span (hB : B.IsSymm) {k m : ℕ} {x x' : M} {a a' : ℤ_[2]}
     {t : Fin m → M} {G : Matrix (Fin m) (Fin m) ℤ_[2]} (hx : B x x = 2 ^ k * a)
     (hx' : B x' x' = 2 ^ k * a') (hG : ∀ i j, B (t i) (t j) = 2 ^ k * G i j)

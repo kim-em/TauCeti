@@ -16,11 +16,11 @@ set_option doc.verso true
 # The root-of-unity factor in Stickelberger's relation
 
 For $`m \ge 2` and an integer $`\alpha` in the $`m`-th cyclotomic field, the Stickelberger product
-is `α ^ γ = ∏ σ, (σ⁻¹ α) ^ c(σ)`, where $`c(\sigma)` is the representative of the cyclotomic
-character in $`[1, m)`. Its squared absolute value at every complex embedding is $`|N \alpha|^m`.
-When the norm of $`\alpha` is prime to $`m`, the unit relating it to the Gauss sum power
-$`\Phi((\alpha))` is therefore a root of unity. This separates the ideal-theoretic relation from the
-primary-element normalization of the unit.
+is $`\alpha^\gamma = \prod_{\sigma} (\sigma^{-1} \alpha)^{c(\sigma)}`, where $`c(\sigma)` is the
+representative of the cyclotomic character in $`[1, m)`. Its squared absolute value at every complex
+embedding is $`|N \alpha|^m`. When the norm of $`\alpha` is prime to $`m`, the unit relating it to
+the Gauss sum power $`\Phi((\alpha))` is therefore a root of unity. This separates the
+ideal-theoretic relation from the primary-element normalization of the unit.
 
 The argument uses {name}`Ideal.span_stickelbergerPhi_span_singleton` and
 {name}`Ideal.stickelbergerPhi_norm_sq`, followed by Mathlib's torsion criterion

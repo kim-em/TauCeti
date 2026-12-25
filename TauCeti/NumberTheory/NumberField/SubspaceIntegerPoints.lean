@@ -11,37 +11,46 @@ public import Mathlib.RingTheory.Localization.Submodule
 
 import Mathlib.RingTheory.Localization.Integer
 import TauCeti.RingTheory.DedekindDomain.PseudoBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral points and Steinitz pseudo-bases of number-field subspaces
 
-For a `K`-subspace `W` of `ι → K`, the tuples in `ι → 𝓞 K` whose image in `ι → K` belongs to `W`
-form a saturated `𝓞 K`-submodule `W.integerPoints` (`W ∩ (𝓞 K)^ι`). When `K` is a number field and
-`ι` is finite, `W.integerPoints` need not be free over `𝓞 K`, but Steinitz's structure theorem
-(`Submodule.exists_pseudoBasis`) decomposes it as a direct sum `⊕ k, J k • b k` for a `K`-basis `b`
-of `W` and nonzero ideals `J k` of `𝓞 K` (`Submodule.exists_pseudoBasis_integerPoints`).
+For a $`K`-subspace $`W` of $`\iota \to K`, the tuples in $`\iota \to \mathcal{O} K` whose image in
+$`\iota \to K` belongs to $`W` form a saturated $`\mathcal{O} K`-submodule
+{forward}`Submodule.integerPoints` of $`W` ($`W \cap (\mathcal{O} K)^{\iota}`). When $`K` is a
+number field and $`\iota` is finite, {forward}`Submodule.integerPoints` of $`W` need not be free
+over $`\mathcal{O} K`, but Steinitz's structure theorem ({name}`Submodule.exists_pseudoBasis`)
+decomposes it as a direct sum $`\oplus k, J k \cdot b k` for a $`K`-basis $`b` of $`W` and nonzero
+ideals $`J(k)` of $`\mathcal{O} K` ({forward}`Submodule.exists_pseudoBasis_integerPoints`).
 
 ## Main definitions
 
-* `Submodule.integerPoints W`: the `𝓞 K`-submodule `W ∩ (𝓞 K)^ι` of `ι → 𝓞 K`.
-* `Submodule.IsIntegerPseudoBasis W b J`: the predicate that a `K`-basis `b` of `W` and ideals `J`
-  of `𝓞 K` form a Steinitz pseudo-basis of `W.integerPoints`.
+* {forward}`Submodule.integerPoints` of $`W`: the $`\mathcal{O} K`-submodule
+  $`W \cap (\mathcal{O} K)^{\iota}` of $`\iota \to \mathcal{O} K`.
+* {forward}`Submodule.IsIntegerPseudoBasis` for $`W`, $`b`, $`J`: the predicate that a $`K`-basis
+  $`b` of $`W` and ideals $`J` of $`\mathcal{O} K` form a Steinitz pseudo-basis of
+  {forward}`Submodule.integerPoints` of $`W`.
 
 ## Main results
 
-* `Submodule.mem_integerPoints_of_smul_mem`: `W.integerPoints` is saturated in `ι → 𝓞 K`.
-* `Submodule.IsIntegerPseudoBasis.coe_smul_basis_mem_range`: scaling `b k` by an element of `J k`
-  gives a vector in `W` with ambient coordinates in `𝓞 K`.
-* `Submodule.exists_pseudoBasis_integerPoints`: `W` admits a `K`-basis `b` and nonzero ideals `J k`
-  of `𝓞 K` satisfying `W.IsIntegerPseudoBasis b J`.
-* `Matrix.integerPoints_ker_mulVecLin`: the integral points of the `K`-kernel of an `𝓞 K`-matrix
-  are its `𝓞 K`-kernel.
+* {forward}`Submodule.mem_integerPoints_of_smul_mem`: {forward}`Submodule.integerPoints` of $`W` is
+  saturated in $`\iota \to \mathcal{O} K`.
+* {forward}`Submodule.IsIntegerPseudoBasis.coe_smul_basis_mem_range`: scaling $`b(k)` by an element
+  of $`J(k)` gives a vector in $`W` with ambient coordinates in $`\mathcal{O} K`.
+* {forward}`Submodule.exists_pseudoBasis_integerPoints`: $`W` admits a $`K`-basis $`b` and nonzero
+  ideals $`J(k)` of $`\mathcal{O} K` satisfying {forward}`Submodule.IsIntegerPseudoBasis` for $`W`,
+  $`b`, $`J`.
+* {forward}`Matrix.integerPoints_ker_mulVecLin`: the integral points of the $`K`-kernel of an
+  $`\mathcal{O} K`-matrix are its $`\mathcal{O} K`-kernel.
 
 ## References
 
-* E. Steinitz, *Rechteckige Systeme und Moduln in algebraischen Zahlkörpern*, Math. Ann. **71**
+* E. Steinitz, _Rechteckige Systeme und Moduln in algebraischen Zahlkörpern_, Math. Ann. *71*
   (1911), 328–354.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.8 and Appendix C.2.
 -/
 
@@ -54,12 +63,13 @@ namespace Submodule
 
 variable {K : Type*} [Field K] {ι : Type*}
 
-/-- The integral points of a `K`-subspace `W` of `ι → K`: the tuples `z : ι → 𝓞 K` whose image in
-`ι → K` lies in `W`. -/
+/-- The integral points of a {lean}`K`-subspace {lean}`W` of $`\iota \to K`: the tuples
+$`z : \iota \to \mathcal{O} K` whose image in $`\iota \to K` lies in {lean}`W`. -/
 def integerPoints (W : Submodule K (ι → K)) : Submodule (𝓞 K) (ι → 𝓞 K) :=
   (W.restrictScalars (𝓞 K)).comap ((Algebra.linearMap (𝓞 K) K).compLeft ι)
 
-/-- A tuple in `ι → 𝓞 K` is an integral point of `W` when its image in `ι → K` lies in `W`. -/
+/-- A tuple in {lean}`ι → 𝓞 K` is an integral point of {lean}`W` when its image in $`\iota \to K`
+lies in {lean}`W`. -/
 @[simp]
 theorem mem_integerPoints {W : Submodule K (ι → K)} {z : ι → 𝓞 K} :
     z ∈ W.integerPoints ↔ (fun i ↦ (z i : K)) ∈ W :=
@@ -71,20 +81,21 @@ theorem integerPoints_bot : (⊥ : Submodule K (ι → K)).integerPoints = ⊥ :
   ext z
   simp [funext_iff]
 
-/-- The whole space `ι → K` has all of `ι → 𝓞 K` as integral points. -/
+/-- The whole space $`\iota \to K` has all of {lean}`ι → 𝓞 K` as integral points. -/
 @[simp]
 theorem integerPoints_top : (⊤ : Submodule K (ι → K)).integerPoints = ⊤ := by
   ext z
   simp
 
-/-- `Submodule.integerPoints` is monotone in the subspace. -/
+/-- {name}`Submodule.integerPoints` is monotone in the subspace. -/
 @[gcongr]
 theorem integerPoints_mono {W₁ W₂ : Submodule K (ι → K)} (h : W₁ ≤ W₂) :
     W₁.integerPoints ≤ W₂.integerPoints :=
   fun _ hz ↦ h hz
 
-/-- The integral points of `W` form a saturated `𝓞 K`-submodule of `ι → 𝓞 K`: if a nonzero
-`𝓞 K`-multiple of `z` lies in `W.integerPoints`, then so does `z`. -/
+/-- The integral points of {lean}`W` form a saturated {lean}`𝓞 K`-submodule of {lean}`ι → 𝓞 K`: if a
+nonzero {lean}`𝓞 K`-multiple of {lean}`z` lies in {lean}`W.integerPoints`, then so does {lean}`z`.
+-/
 theorem mem_integerPoints_of_smul_mem {W : Submodule K (ι → K)} {c : 𝓞 K} {z : ι → 𝓞 K}
     (hc : c ≠ 0) (h : c • z ∈ W.integerPoints) : z ∈ W.integerPoints := by
   rw [mem_integerPoints] at h ⊢
@@ -93,23 +104,25 @@ theorem mem_integerPoints_of_smul_mem {W : Submodule K (ι → K)} {c : 𝓞 K} 
   ext i
   simp [inv_mul_cancel_left₀ hcK]
 
-/-- `(b, J)` is a Steinitz pseudo-basis for the integral points of `W`: a vector `w ∈ W` has all
-coordinates in `𝓞 K` if and only if its `k`-th `b`-coordinate lies in `J k` for every `k`. -/
+/-- $`(b, J)` is a Steinitz pseudo-basis for the integral points of {lean}`W`: a vector $`w \in W`
+has all coordinates in {lean}`𝓞 K` if and only if its $`k`-th {lean}`b`-coordinate lies in $`J(k)`
+for every $`k`. -/
 def IsIntegerPseudoBasis (W : Submodule K (ι → K)) {κ : Type*} (b : Basis κ K W)
     (J : κ → Ideal (𝓞 K)) : Prop :=
   ∀ w : W, (∀ i, (w : ι → K) i ∈ range (algebraMap (𝓞 K) K)) ↔
     ∀ k, b.repr w k ∈ IsLocalization.coeSubmodule K (J k)
 
-/-- Under `W.IsIntegerPseudoBasis b J`, integrality of the ambient coordinates of `w ∈ W` is
-equivalent to membership of `b.repr w k` in `J k` for every `k`. -/
+/-- Under {lean}`W.IsIntegerPseudoBasis b J`, integrality of the ambient coordinates of $`w \in W`
+is equivalent to membership of the $`k`-th coordinate of {lean}`b.repr w` in $`J(k)`
+for every $`k`. -/
 theorem IsIntegerPseudoBasis.mem_coeSubmodule_iff {W : Submodule K (ι → K)} {κ : Type*}
     {b : Basis κ K W} {J : κ → Ideal (𝓞 K)} (hW : W.IsIntegerPseudoBasis b J) (w : W) :
     (∀ i, (w : ι → K) i ∈ range (algebraMap (𝓞 K) K)) ↔
       ∀ k, b.repr w k ∈ IsLocalization.coeSubmodule K (J k) :=
   hW w
 
-/-- Scaling a pseudo-basis vector `b k` by a scalar `c` in `J k` produces a vector in `W` whose
-ambient coordinates all lie in `𝓞 K`. -/
+/-- Scaling a pseudo-basis vector {lean}`b k` by a scalar {lean}`c` in {lean}`J k` produces a vector
+in {lean}`W` whose ambient coordinates all lie in {lean}`𝓞 K`. -/
 theorem IsIntegerPseudoBasis.coe_smul_basis_mem_range {W : Submodule K (ι → K)} {κ : Type*}
     {b : Basis κ K W} {J : κ → Ideal (𝓞 K)} (hW : W.IsIntegerPseudoBasis b J) {k : κ} {c : K}
     (hc : c ∈ IsLocalization.coeSubmodule K (J k)) (i : ι) :
@@ -117,9 +130,10 @@ theorem IsIntegerPseudoBasis.coe_smul_basis_mem_range {W : Submodule K (ι → K
   simpa [Algebra.smul_def] using
     (hW.mem_coeSubmodule_iff (c • b k)).2 (b.repr_smul_self_mem_coeSubmodule J hc) i
 
-/-- **Existence of a pseudo-basis for the integral points of a subspace.** Any `K`-subspace `W` of
-`ι → K` over a number field admits a `K`-basis `b` indexed by `Fin (finrank K W)` and nonzero ideals
-`J k` of `𝓞 K` satisfying `W.IsIntegerPseudoBasis b J`. -/
+/-- *Existence of a pseudo-basis for the integral points of a subspace.* Any {lean}`K`-subspace
+{lean}`W` of $`\iota \to K` over a number field admits a {lean}`K`-basis $`b` indexed by
+{lean}`Fin (finrank K W)` and nonzero ideals $`J(k)` of {lean}`𝓞 K` satisfying
+{forward}`Submodule.IsIntegerPseudoBasis` for $`W`, $`b`, $`J`. -/
 theorem exists_pseudoBasis_integerPoints [NumberField K] [Finite ι] (W : Submodule K (ι → K)) :
     ∃ (b : Basis (Fin (finrank K W)) K W) (J : Fin (finrank K W) → Ideal (𝓞 K)),
       (∀ k, J k ≠ ⊥) ∧ W.IsIntegerPseudoBasis b J := by
@@ -160,7 +174,8 @@ open scoped Matrix NumberField
 
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
-/-- The integral points of the `K`-kernel of an `𝓞 K`-matrix are precisely its `𝓞 K`-kernel. -/
+/-- The integral points of the {lean}`K`-kernel of an {lean}`𝓞 K`-matrix are precisely its
+{lean}`𝓞 K`-kernel. -/
 @[simp]
 theorem integerPoints_ker_mulVecLin {m : Type*} (A : Matrix m ι (𝓞 K)) :
     (LinearMap.ker (A.map (algebraMap (𝓞 K) K)).mulVecLin).integerPoints =

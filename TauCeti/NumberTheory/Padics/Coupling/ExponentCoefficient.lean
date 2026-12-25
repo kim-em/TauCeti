@@ -9,30 +9,35 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.RingTheory.PowerSeries.CongruencePart
 
+set_option doc.verso true
+
 /-!
 # The unit coefficient in the normalized theta exponent
 
-For the negative logarithm `g` of a theta series at an inert prime, the exponent
-uses the part of `-g` in degrees congruent to `p + 1` modulo `p² - 1`. Dividing by
-`a^(p+1)/p` cancels the rescaling by `a` at degree `p + 1` and compensates for
-the factor of `p` in the second derivative. The remaining factor `p + 1` is a
-p-adic unit. Thus when `g''` is a constant plus the translated Weierstrass
+For the negative logarithm $`g` of a theta series at an inert prime, the exponent
+uses the part of $`-g` in degrees congruent to $`p + 1` modulo $`p^2 - 1`. Dividing by
+$`a^{p+1}/p` cancels the rescaling by $`a` at degree $`p + 1` and compensates for
+the factor of $`p` in the second derivative. The remaining factor $`p + 1` is a
+p-adic unit. Thus when $`g''` is a constant plus the translated Weierstrass
 coordinate, the unit-coefficient test is exactly the one for that coordinate at
-degree `p - 1`.
+degree $`p - 1`.
 
-This calculation corresponds to `New.CMLattice.norm_coeff_exponentSeries_eq_one`
-in `New/Derivatives/FormalGroup/Exponent.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+This calculation corresponds to the source's lemma on the norm of the coefficients of the exponent
+series of a CM lattice in [New/Derivatives/FormalGroup/Exponent.lean][Exponent] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace PowerSeries
 
-/-- The coefficient of degree `p + 1` in the normalized rescaling of the indicated
-congruence part of `-g` has the same p-adic norm as the coefficient of degree `p - 1`
-in the second derivative of `g`. The modulus is arbitrary because the projection
-retains degree `p + 1`. No assumption on the norm of the nonzero rescaling factor is
+/-- The coefficient of degree $`p + 1` in the normalized rescaling of the indicated
+congruence part of $`-g` has the same p-adic norm as the coefficient of degree $`p - 1`
+in the second derivative of {lean}`g`. The modulus is arbitrary because the projection
+retains degree $`p + 1`. No assumption on the norm of the nonzero rescaling factor is
 needed. -/
 theorem norm_coeff_smul_rescale_neg_congruencePart {p : ℕ} [Fact p.Prime] {K : Type*}
     [NormedField K] [NormedAlgebra ℚ_[p] K] (g : K⟦X⟧) (m : ℕ) {a : K} (ha : a ≠ 0) :

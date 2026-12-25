@@ -6,56 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness, total-multiplicity bounds, and jump multisets for Hodge–Tate maps
 
-Building on `TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump`, we establish the
-finite-dimensional jump theory for Hodge–Tate weight spaces `hodgeTateMaps j ρ γ u`. When
-`Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, choosing a
-`PadicAlgCl p`-basis of each weight space and applying `linearIndependent_sigma_of_hodgeTateMaps`
-yields a single finite `ℂ_[p]`-linearly independent family across all weights, from which
+Building on {module}`TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump`, we establish the
+finite-dimensional jump theory for Hodge–Tate weight spaces
+$`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)`. When
+$`\operatorname{range}(j) \in \mathcal{N}(1)` and the space of $`\gamma`-semilinear maps from $`T`
+to $`\mathbb{C}_p` is finite-dimensional over $`\mathbb{C}_p`, choosing a {name}`PadicAlgCl` of
+$`p`-basis of each weight space and applying
+{name (full := PadicComplex.linearIndependent_sigma_of_hodgeTateMaps)}`linearIndependent_sigma_of_hodgeTateMaps`
+yields a single finite $`\mathbb{C}_p`-linearly independent family across all weights, from which
 weightwise finiteness, the total-multiplicity bound, and finite support all follow:
 
-* `PadicComplex.finite_hodgeTateMaps`: each weight space `hodgeTateMaps j ρ γ u` is
-  finite-dimensional over `PadicAlgCl p` (so nonzero `hodgeTateJump j ρ γ u` detects every
-  nontrivial weight space via `hodgeTateJump_eq_zero_iff`).
-* `PadicComplex.sum_hodgeTateJump_le_finrank`: for any finite set of weights `s : Finset ℤ`,
-  `∑ u ∈ s, hodgeTateJump j ρ γ u ≤ Module.finrank ℂ_[p] (T →ₛₗ[γ] ℂ_[p])`.
-* `PadicComplex.finite_support_hodgeTateJump`: only finitely many weights `u : ℤ` have nonzero
-  `hodgeTateJump j ρ γ u`.
-* `PadicComplex.hodgeTateJump_eq_zero_of_span_range_eq_top`: when
-  `hodgeTateMaps j ρL γ₀ k` is finite-dimensional over `PadicAlgCl p`, vanishing of
-  `hodgeTateJump j ρL γ₀ k` forces vanishing of `hodgeTateJump j ρ γ k` for every compatible `γ`
-  when the images of eventually equivariant semilinear maps from `L` span `V` over `K`.
-* `PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero`: when `Set.range j ∈ 𝓝 1`, uniform
-  finiteness of the union of Hodge–Tate jump supports across all `γ : K →ₐ[O] ℂ_[p]` when the
-  images of eventually equivariant semilinear maps from a source `L` (whose space of semilinear maps
-  `L →ₛₗ[algebraMap O ℂ_[p]] ℂ_[p]` is finite-dimensional over `ℂ_[p]`) span `V` over `K`.
-* `PadicComplex.exists_bound_of_hodgeTateJump_ne_zero`: all weights with nonzero jump lie in
-  `[-a, a]` for some `a : ℕ`.
-* `PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero_family_of_finite`: finiteness of the
-  combined Hodge–Tate jump support across `γ : R →ₐ[O] ℂ_[p]` of a family `ρ η i` when the index
-  types `I` and `ι η` are finite and each `ρ η i` has finite jump support across
-  `γ : R →ₐ[O] ℂ_[p]`.
-* `PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero_family_of_hasHodgeTateJumps`: finiteness
-  of the combined Hodge–Tate jump support across `γ : R →ₐ[O] ℂ_[p]` of a family `ρ η i` whose
-  Hodge–Tate jump multisets all belong to a family `J : τ → Multiset ℤ` indexed by a finite type
-  `τ`.
-* `PadicComplex.exists_common_bound_of_hodgeTateJump_ne_zero`: common bound `d : ℕ` on `k.natAbs`
-  across a representation `r` and a family `ρ η i` whose Hodge–Tate jump supports across
-  `γ : R →ₐ[O] ℂ_[p]` are finite.
-* `PadicComplex.exists_hasHodgeTateJumps`: existence of the Hodge–Tate jump multiset (which
-  records every nontrivial weight space once `finite_hodgeTateMaps` holds).
+* {forward}`PadicComplex.finite_hodgeTateMaps`: each weight space
+  $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)` is finite-dimensional over {name}`PadicAlgCl`
+  of $`p` (so nonzero $`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)` detects every nontrivial
+  weight space via
+  {name (full := PadicComplex.hodgeTateJump_eq_zero_iff)}`hodgeTateJump_eq_zero_iff`).
+* {forward}`PadicComplex.sum_hodgeTateJump_le_finrank`: for any finite set of weights
+  $`s \subseteq \mathbb{Z}`, $`\sum_{u \in s} \operatorname{hodgeTateJump}(j, \rho, \gamma, u)` is
+  at most the $`\mathbb{C}_p`-dimension of the space of $`\gamma`-semilinear maps from $`T` to
+  $`\mathbb{C}_p`.
+* {forward}`PadicComplex.finite_support_hodgeTateJump`: only finitely many weights $`u : \mathbb{Z}`
+  have nonzero $`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)`.
+* {forward}`PadicComplex.hodgeTateJump_eq_zero_of_span_range_eq_top`: when
+  $`\operatorname{hodgeTateMaps}(j, \rho_L, \gamma_0, k)` is finite-dimensional over
+  {name}`PadicAlgCl` of $`p`, vanishing of $`\operatorname{hodgeTateJump}(j, \rho_L, \gamma_0, k)`
+  forces vanishing of $`\operatorname{hodgeTateJump}(j, \rho, \gamma, k)` for every compatible
+  $`\gamma` when the images of eventually equivariant semilinear maps from $`L` span $`V` over $`K`.
+* {forward}`PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero`: when
+  $`\operatorname{range}(j) \in \mathcal{N}(1)`, uniform finiteness of the union of Hodge–Tate jump
+  supports across all $`O`-algebra homomorphisms $`\gamma` from $`K` to $`\mathbb{C}_p` when the
+  images of eventually equivariant semilinear maps from a source $`L` (whose space of
+  $`\operatorname{algebraMap}(O, \mathbb{C}_p)`-semilinear maps $`L \to \mathbb{C}_p` is
+  finite-dimensional over $`\mathbb{C}_p`) span $`V` over $`K`.
+* {forward}`PadicComplex.exists_bound_of_hodgeTateJump_ne_zero`: all weights with nonzero jump lie
+  in $`[-a, a]` for some $`a : \mathbb{N}`.
+* {forward}`PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero_family_of_finite`: finiteness of
+  the combined Hodge–Tate jump support across $`O`-algebra homomorphisms $`\gamma` from $`R` to
+  $`\mathbb{C}_p` of a family $`\rho \eta i` when the index types $`I` and $`\iota \eta` are finite
+  and each $`\rho \eta i` has finite jump support across $`O`-algebra homomorphisms $`\gamma` from
+  $`R` to $`\mathbb{C}_p`.
+* {forward}`PadicComplex.finite_setOf_exists_hodgeTateJump_ne_zero_family_of_hasHodgeTateJumps`:
+  finiteness of the combined Hodge–Tate jump support across $`O`-algebra homomorphisms $`\gamma`
+  from $`R` to $`\mathbb{C}_p` of a family $`\rho \eta i` whose Hodge–Tate jump multisets all belong
+  to a family $`J : \tau \to \operatorname{Multiset}(\mathbb{Z})` indexed by a finite type $`\tau`.
+* {forward}`PadicComplex.exists_common_bound_of_hodgeTateJump_ne_zero`: common bound
+  $`d : \mathbb{N}` on {name}`Int.natAbs` of $`k` across a representation $`r` and a family
+  $`\rho \eta i` whose Hodge–Tate jump supports across $`O`-algebra homomorphisms $`\gamma` from
+  $`R` to $`\mathbb{C}_p` are finite.
+* {forward}`PadicComplex.exists_hasHodgeTateJumps`: existence of the Hodge–Tate jump multiset (which
+  records every nontrivial weight space once
+  {forward (full := PadicComplex.finite_hodgeTateMaps)}`finite_hodgeTateMaps` holds).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), files `src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean`
-(`New.Period.finite_hodgeTateMaps`), `src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean`
-(`New.Period.exists_jump_bound`), and `src/Lib/PadicHodge/Limit/TraceLimit.lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (`finite_setOf_jump_ne_zero`,
-`IsTraceLimit.finite_setOf_jump_approx_ne_zero`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright
+2026 Anthropic, PBC), files [src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean][HodgeTateForms]
+(the source's finiteness theorem for Hodge–Tate maps),
+[src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean][HodgeTateJumps] (the source's jump-bound
+theorem), and [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (the source's finiteness theorem for
+nonzero jumps, the source's finiteness theorem for nonzero approximate jumps of trace limits).
+
+[HodgeTateForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean
+[HodgeTateJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -79,8 +101,9 @@ private theorem linearIndependent_ofVectorSpace_hodgeTateMaps (hj : Set.range j 
     (fun u ↦ (Basis.ofVectorSpace (PadicAlgCl p) (hodgeTateMaps j ρ γ u)).linearIndependent.map'
       (hodgeTateMaps j ρ γ u).subtype (Submodule.ker_subtype _))
 
-/-- If `Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, then each
-Hodge–Tate weight space `hodgeTateMaps j ρ γ u` is finite-dimensional over `PadicAlgCl p`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1` and {lean}`T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, then each Hodge–Tate weight space {lean}`hodgeTateMaps j ρ γ u` is
+finite-dimensional over {lean}`PadicAlgCl p`. -/
 theorem finite_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) [Module.Finite ℂ_[p] (T →ₛₗ[γ] ℂ_[p])]
     (u : ℤ) : Module.Finite (PadicAlgCl p) (hodgeTateMaps j ρ γ u) := by
   let ι (v : ℤ) := Basis.ofVectorSpaceIndex (PadicAlgCl p) (hodgeTateMaps j ρ γ v)
@@ -89,9 +112,9 @@ theorem finite_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) [Module.Finite ℂ_[p
   have : Finite (ι u) := Finite.of_injective _ (sigma_mk_injective (β := fun v ↦ ↥(ι v)) (i := u))
   exact Module.Finite.of_basis (Basis.ofVectorSpace (PadicAlgCl p) (hodgeTateMaps j ρ γ u))
 
-/-- If `Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, then the sum
-of Hodge–Tate jump multiplicities over any finite set of weights `s : Finset ℤ` is at most
-`Module.finrank ℂ_[p] (T →ₛₗ[γ] ℂ_[p])`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1` and {lean}`T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, then the sum of Hodge–Tate jump multiplicities over any finite set of weights
+{lean}`s : Finset ℤ` is at most {lean}`Module.finrank ℂ_[p] (T →ₛₗ[γ] ℂ_[p])`. -/
 theorem sum_hodgeTateJump_le_finrank (hj : Set.range j ∈ 𝓝 1)
     [Module.Finite ℂ_[p] (T →ₛₗ[γ] ℂ_[p])] (s : Finset ℤ) :
     ∑ u ∈ s, hodgeTateJump j ρ γ u ≤ Module.finrank ℂ_[p] (T →ₛₗ[γ] ℂ_[p]) := by
@@ -110,8 +133,9 @@ theorem sum_hodgeTateJump_le_finrank (hj : Set.range j ∈ 𝓝 1)
   rw [Fintype.card_sigma, Finset.sum_coe_sort s (fun u ↦ Fintype.card (ι u))] at hcard
   simpa [hodgeTateJump_def, Module.finrank_eq_card_basis (b _)] using hcard
 
-/-- If `Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, then only
-finitely many weights `u : ℤ` have nonzero `hodgeTateJump j ρ γ u`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1` and {lean}`T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, then only finitely many weights $`u : \mathbb{Z}` have nonzero
+$`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)`. -/
 theorem finite_support_hodgeTateJump (hj : Set.range j ∈ 𝓝 1)
     [Module.Finite ℂ_[p] (T →ₛₗ[γ] ℂ_[p])] :
     (Function.support (hodgeTateJump j ρ γ)).Finite := by
@@ -134,10 +158,10 @@ section UniformJumpBounds
 variable {O K L V : Type*} [CommSemiring O] [CommSemiring K]
   [AddCommMonoid L] [Module O L] [AddCommMonoid V] [Module K V]
 
-/-- If `hodgeTateMaps j ρL γ₀ k` is finite-dimensional over `PadicAlgCl p`,
-`γ : K →+* ℂ_[p]` is compatible with `γ₀ : O →+* ℂ_[p]` via `φ : O →+* K`, and the ranges of
-eventually equivariant `φ`-semilinear maps from `L` span `V` over `K`, then
-`hodgeTateJump j ρL γ₀ k = 0` forces `hodgeTateJump j ρ γ k = 0`. -/
+/-- If {lean}`hodgeTateMaps j ρL γ₀ k` is finite-dimensional over {lean}`PadicAlgCl p`,
+{lean}`γ : K →+* ℂ_[p]` is compatible with {lean}`γ₀ : O →+* ℂ_[p]` via {lean}`φ : O →+* K`, and the
+ranges of eventually equivariant {lean}`φ`-semilinear maps from {lean}`L` span {lean}`V` over
+{lean}`K`, then {lean}`hodgeTateJump j ρL γ₀ k = 0` forces {lean}`hodgeTateJump j ρ γ k = 0`. -/
 theorem hodgeTateJump_eq_zero_of_span_range_eq_top {φ : O →+* K} {γ₀ : O →+* ℂ_[p]}
     {γ : K →+* ℂ_[p]} [RingHomCompTriple φ γ γ₀] {ρL : Representation O Γ L}
     {ρ : Representation K Γ V} {k : ℤ} [Module.Finite (PadicAlgCl p) (hodgeTateMaps j ρL γ₀ k)]
@@ -160,10 +184,10 @@ theorem hodgeTateJump_eq_zero_of_span_range_eq_top {φ : O →+* K} {γ₀ : O �
     exact LinearMap.ker_eq_top.mp hker
   rw [hodgeTateJump_def, hbotV, finrank_bot]
 
-/-- If `Set.range j ∈ 𝓝 1`, `L →ₛₗ[algebraMap O ℂ_[p]] ℂ_[p]` is finite-dimensional over `ℂ_[p]`,
-and the ranges of eventually equivariant `algebraMap O K`-semilinear maps from `L` span `V` over
-`K`, then the union of the Hodge–Tate jump supports of `ρ` across all `γ : K →ₐ[O] ℂ_[p]` is
-finite. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1`, {lean}`L →ₛₗ[algebraMap O ℂ_[p]] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, and the ranges of eventually equivariant {lean}`algebraMap O K`-semilinear maps
+from {lean}`L` span {lean}`V` over {lean}`K`, then the union of the Hodge–Tate jump supports of
+{lean}`ρ` across all $`O`-algebra homomorphisms $`\gamma` from $`K` to $`\mathbb{C}_p` is finite. -/
 theorem finite_setOf_exists_hodgeTateJump_ne_zero [Algebra O K] [Algebra O ℂ_[p]]
     {ρL : Representation O Γ L} {ρ : Representation K Γ V} (hj : Set.range j ∈ 𝓝 1)
     [Module.Finite ℂ_[p] (L →ₛₗ[algebraMap O ℂ_[p]] ℂ_[p])]
@@ -182,8 +206,9 @@ theorem finite_setOf_exists_hodgeTateJump_ne_zero [Algebra O K] [Algebra O ℂ_[
 
 end UniformJumpBounds
 
-/-- If `Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, then all
-weights `u : ℤ` with nonzero `hodgeTateJump j ρ γ u` lie in `[-a, a]` for some `a : ℕ`. -/
+/-- If {lean}`Set.range j ∈ 𝓝 1` and {lean}`T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, then all weights $`u : \mathbb{Z}` with nonzero
+$`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)` lie in $`[-a, a]` for some $`a : \mathbb{N}`. -/
 theorem exists_bound_of_hodgeTateJump_ne_zero (hj : Set.range j ∈ 𝓝 1)
     [Module.Finite ℂ_[p] (T →ₛₗ[γ] ℂ_[p])] :
     ∃ a : ℕ, ∀ u : ℤ, hodgeTateJump j ρ γ u ≠ 0 → -(a : ℤ) ≤ u ∧ u ≤ (a : ℤ) := by
@@ -194,9 +219,10 @@ theorem exists_bound_of_hodgeTateJump_ne_zero (hj : Set.range j ∈ 𝓝 1)
     Finset.le_sup (f := Int.natAbs) (hfin.mem_toFinset.mpr (Function.mem_support.mpr hu))
   omega
 
-/-- The union of the Hodge–Tate jump supports of a family `ρ η i` across all `η`, `i`, and
-`γ : R →ₐ[O] ℂ_[p]` is finite when the index types `I` and `ι η` are finite and each `ρ η i`
-has finite jump support across `γ : R →ₐ[O] ℂ_[p]`. -/
+/-- The union of the Hodge–Tate jump supports of a family $`\rho \eta i` across all $`\eta`, $`i`,
+and $`O`-algebra homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p` is finite when the index types
+{lean}`I` and $`\iota \eta` are finite and each $`\rho \eta i` has finite jump support across
+$`O`-algebra homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p`. -/
 theorem finite_setOf_exists_hodgeTateJump_ne_zero_family_of_finite {O I : Type*} {ι : I → Type*}
     {W : (η : I) → ι η → Type*} [CommSemiring O] [Algebra O R] [Algebra O ℂ_[p]]
     [Finite I] [∀ η, Finite (ι η)]
@@ -210,10 +236,11 @@ theorem finite_setOf_exists_hodgeTateJump_ne_zero_family_of_finite {O I : Type*}
   rintro k ⟨η, i, γ, hk⟩
   exact Set.mem_iUnion₂.mpr ⟨η, i, γ, hk⟩
 
-/-- The union of the Hodge–Tate jump supports of a family `ρ η i` across all `η`, `i`, and
-`γ : R →ₐ[O] ℂ_[p]` is finite when there is a finite label type `τ` and a family of multisets
-`J : τ → Multiset ℤ` such that every `ρ η i` at every `γ : R →ₐ[O] ℂ_[p]` has jumps `J t` for
-some `t : τ`. -/
+/-- The union of the Hodge–Tate jump supports of a family $`\rho \eta i` across all $`\eta`, $`i`,
+and $`O`-algebra homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p` is finite when there is a
+finite label type {lean}`τ` and a family of multisets {lean}`J : τ → Multiset ℤ` such that every
+$`\rho \eta i` at every $`O`-algebra homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p` has jumps
+$`J(t)` for some $`t : \tau`. -/
 theorem finite_setOf_exists_hodgeTateJump_ne_zero_family_of_hasHodgeTateJumps
     {O I τ : Type*} {ι : I → Type*} {W : (η : I) → ι η → Type*}
     [CommSemiring O] [Algebra O R] [Algebra O ℂ_[p]] [Finite τ]
@@ -230,10 +257,11 @@ theorem finite_setOf_exists_hodgeTateJump_ne_zero_family_of_hasHodgeTateJumps
   rw [hasHodgeTateJumps_iff] at ht
   exact Set.mem_iUnion.mpr ⟨t, Multiset.count_ne_zero.mp ((ht k).symm.trans_ne hk)⟩
 
-/-- If `r` has finitely many Hodge–Tate jumps across `R →ₐ[O] ℂ_[p]` and a family `ρ η i` has
-finite combined Hodge–Tate jump support across `η`, `i`, and `γ : R →ₐ[O] ℂ_[p]`, then there is a
-common bound `d : ℕ` on `k.natAbs` for all jumps of `r` and all `ρ η i` across
-`γ : R →ₐ[O] ℂ_[p]`. -/
+/-- If {lean}`r` has finitely many Hodge–Tate jumps across {lean}`R →ₐ[O] ℂ_[p]` and a family
+$`\rho \eta i` has finite combined Hodge–Tate jump support across $`\eta`, $`i`, and $`O`-algebra
+homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p`, then there is a common bound $`d : \mathbb{N}`
+on {name}`Int.natAbs` of $`k` for all jumps of {lean}`r` and all $`\rho \eta i` across $`O`-algebra
+homomorphisms $`\gamma` from $`R` to $`\mathbb{C}_p`. -/
 theorem exists_common_bound_of_hodgeTateJump_ne_zero {O I : Type*} {ι : I → Type*}
     {W : (η : I) → ι η → Type*} [CommSemiring O] [Algebra O R] [Algebra O ℂ_[p]]
     [∀ η i, AddCommMonoid (W η i)] [∀ η i, Module R (W η i)]
@@ -248,8 +276,9 @@ theorem exists_common_bound_of_hodgeTateJump_ne_zero {O I : Type*} {ι : I → T
   exact ⟨d, fun γ k hk ↦ hd ⟨k, Or.inl ⟨γ, hk⟩, rfl⟩,
     fun η i γ k hk ↦ hd ⟨k, Or.inr ⟨η, i, γ, hk⟩, rfl⟩⟩
 
-/-- Whenever `Set.range j ∈ 𝓝 1` and `T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over `ℂ_[p]`, there
-exists a multiset `J : Multiset ℤ` of Hodge–Tate jumps (`HasHodgeTateJumps j ρ γ J`). -/
+/-- Whenever {lean}`Set.range j ∈ 𝓝 1` and {lean}`T →ₛₗ[γ] ℂ_[p]` is finite-dimensional over
+$`\mathbb{C}_p`, there exists a multiset $`J : \operatorname{Multiset}(\mathbb{Z})` of Hodge–Tate
+jumps ($`\operatorname{HasHodgeTateJumps}(j, \rho, \gamma, J)`). -/
 theorem exists_hasHodgeTateJumps (hj : Set.range j ∈ 𝓝 1)
     [Module.Finite ℂ_[p] (T →ₛₗ[γ] ℂ_[p])] :
     ∃ J : Multiset ℤ, HasHodgeTateJumps j ρ γ J :=

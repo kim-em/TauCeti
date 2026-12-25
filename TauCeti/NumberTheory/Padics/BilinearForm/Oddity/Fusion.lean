@@ -17,56 +17,60 @@ import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oddity fusion on dyadic Jordan splittings
 
-Let `B` be a symmetric form on a finite free `ℤ_[2]`-module with a Jordan splitting `N` with
-respect to `2`, so that `B` is `2 ^ i` times a unimodular form `C i` on `N i`. In the Conway–Sloane
-calculus of `2`-adic symbols, a *compartment* is a run of consecutive constituents of type I, and
-the total oddity of a compartment is preserved by *oddity fusion* with constituent signs fixed.
-Sign walking can change both the signs and the total oddity. This file proves the elementary
-move behind these operations on every Jordan splitting, between two adjacent constituents `N k`
-and `N (k + 1)` of type I.
+Let $`B` be a symmetric form on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting $`N` with
+respect to $`2`, so that $`B` is $`2^i` times a unimodular form $`C(i)` on $`N(i)`. In the
+Conway–Sloane calculus of $`2`-adic symbols, a _compartment_ is a run of consecutive constituents of
+type I, and the total oddity of a compartment is preserved by _oddity fusion_ with constituent signs
+fixed. Sign walking can change both the signs and the total oddity. This file proves the elementary
+move behind these operations on every Jordan splitting, between two adjacent constituents $`N(k)`
+and $`N(k + 1)` of type I.
 
-Let `x ∈ N k` and `y ∈ N (k + 1)` with `B x x = 2 ^ k a` and `B y y = 2 ^ (k + 1) b` for units `a`
-and `b`. The vectors `x + y` and `-2 b x + a y` are orthogonal and span the same submodule as `x`
-and `y`, which is the isometry `⟨a, 2 b⟩ ≅ ⟨a + 2 b, 2 a b (a + 2 b)⟩`
-(`LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`).
-Exchanging these blocks gives a Jordan splitting `N'` of `B` agreeing with `N` away from `k` and
-`k + 1`, in which the Gram determinants of both constituents are multiplied by `a (a + 2 b)` up to
-squares, and the oddities of the unimodular rescalings of `N k` and `N (k + 1)` change by `2 b` and
-`2 a` modulo `8`. Since `a` and `b` are odd, there are two cases:
+Let $`x \in N k` and $`y \in N (k + 1)` with $`B x x = 2^k a` and $`B y y = 2^{k + 1} b` for units
+$`a` and $`b`. The vectors $`x + y` and $`-2 b x + a y` are orthogonal and span the same submodule
+as $`x` and $`y`, which is the isometry
+$`\langle a, 2 b\rangle \cong \langle a + 2 b, 2 a b (a + 2 b)\rangle`
+({name}`LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`). Exchanging these blocks gives a
+Jordan splitting $`N'` of $`B` agreeing with $`N` away from $`k` and $`k + 1`, in which the Gram
+determinants of both constituents are multiplied by $`a (a + 2 b)` up to squares, and the oddities
+of the unimodular rescalings of $`N(k)` and $`N(k + 1)` change by $`2 b` and $`2 a` modulo $`8`.
+Since $`a` and $`b` are odd, there are two cases:
 
-* if `a + b ≡ 0` modulo `4`, then `a (a + 2 b) ≡ -1` modulo `8`, so the signs `χ₈(det C i)` are
-  unchanged and an oddity of `2 b` moves from `N (k + 1)` to `N k`
-  (`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`);
-* if `a ≡ b` modulo `4`, then `a (a + 2 b) ≡ 3` modulo `8`, so both signs change and the total
-  oddity changes by `4 b ≡ 4`: this is sign walking between adjacent constituents of type I
-  (`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`).
+* if $`a + b \equiv 0` modulo $`4`, then $`a (a + 2 b) \equiv -1` modulo $`8`, so the signs
+  $`\chi_8(\det C i)` are unchanged and an oddity of $`2 b` moves from $`N(k + 1)` to $`N(k)`
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`);
+* if $`a \equiv b` modulo $`4`, then $`a (a + 2 b) \equiv 3` modulo $`8`, so both signs change and
+  the total oddity changes by $`4 b \equiv 4`: this is sign walking between adjacent constituents of
+  type I ({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`).
 
-For example `⟨1⟩ ⊥ ⟨14⟩ ≅ ⟨7⟩ ⊥ ⟨2⟩` by the first move: the constituents of index `0` have the
-same sign but different determinant classes: their individual oddities `1` and `7` differ, while
-their totals with the oddities `7` and `1` of the constituents of index `1` agree under this
-sign-preserving fusion move. The vectors `x` and `y` are part of the data, since which case occurs
-depends on their norms, and both cases need not be available. In `⟨1⟩ ⊥ ⟨6⟩` every unit value
-`x₁ ^ 2 + 6 x₂ ^ 2` is `1` or `7` modulo `8`, so no Jordan splitting has a constituent of index `0`
-of sign `-1`: sign walking between the two constituents is impossible there, and only oddity fusion
-is available.
+For example $`\langle1\rangle \bot \langle14\rangle \cong \langle7\rangle \bot \langle2\rangle` by
+the first move: the constituents of index $`0` have the same sign but different determinant classes:
+their individual oddities $`1` and $`7` differ, while their totals with the oddities $`7` and $`1`
+of the constituents of index $`1` agree under this sign-preserving fusion move. The vectors $`x` and
+$`y` are part of the data, since which case occurs depends on their norms, and both cases need not
+be available. In $`\langle1\rangle \bot \langle6\rangle` every unit value $`x_1^2 + 6 x_2^2` is $`1`
+or $`7` modulo $`8`, so no Jordan splitting has a constituent of index $`0` of sign $`-1`: sign
+walking between the two constituents is impossible there, and only oddity fusion is available.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`: oddity fusion between adjacent
-  constituents of type I.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`: sign walking between
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`: oddity fusion between
   adjacent constituents of type I.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`: sign walking
+  between adjacent constituents of type I.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.5, for
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.5, for
   compartments, oddity fusion and sign walking.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*, §4.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_, §4.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -104,11 +108,12 @@ private theorem exists_fusion_pair {M : Type*} [AddCommMonoid M] [Module ℤ_[2]
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] M}
   {N : ℕ → Submodule ℤ_[2] M}
 
-/-- **The move between adjacent constituents of type I.** For `x ∈ N k` and `y ∈ N (k + 1)` with
-`B x x = 2 ^ k a` and `B y y = 2 ^ (k + 1) b`, `a` and `b` units, exchanging `x, y` for
-`x + y, -2 b x + a y` gives a Jordan splitting in which the Gram determinants of both constituents
-change by `a (a + 2 b)` up to squares, hence by any `c` with `c a (a + 2 b)` a square, and the
-oddities of the two constituents change by `2 b` and `2 a` modulo `8`. -/
+/-- *The move between adjacent constituents of type I.* For {lean}`x ∈ N k` and
+{lean}`y ∈ N (k + 1)` with $`B x x = 2^k a` and $`B y y = 2^{k + 1} b`, {lean}`a` and {lean}`b`
+units, exchanging $`x, y` for $`x + y, -2 b x + a y` gives a Jordan splitting in which the Gram
+determinants of both constituents change by $`a (a + 2 b)` up to squares, hence by any {lean}`c`
+with $`c a (a + 2 b)` a square, and the oddities of the two constituents change by $`2 b` and $`2 a`
+modulo $`8`. -/
 private theorem IsJordanSplitting.exists_fusion_succ [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ} {x y : M}
     (hx : x ∈ N k) (hy : y ∈ N (k + 1)) {a b : ℤ_[2]} (ha : IsUnit a) (hb : IsUnit b)
@@ -179,16 +184,18 @@ private theorem IsJordanSplitting.exists_fusion_succ [Module.Free ℤ_[2] M]
     convert dvd_add this (eight_dvd_mul_mul_add_two_mul_sub_sub ha hb) using 1
     ring
 
-/-- **Oddity fusion between adjacent constituents of type I.** Let `N` be a Jordan splitting with
-respect to `2` of a symmetric form `B` on a finite free `ℤ_[2]`-module, and let `x ∈ N k` and
-`y ∈ N (k + 1)` with `B x x = 2 ^ k a` and `B y y = 2 ^ (k + 1) b` for units `a`, `b` with
-`a + b ≡ 0` modulo `4`. Then `B` has a Jordan splitting `N'` agreeing with `N` away from `k` and
-`k + 1`, in which the Gram determinants of the constituents of indices `k` and `k + 1` are
-multiplied by `-1` up to squares, and the oddities of the unimodular rescalings of these
-constituents change by `2 b` and `-2 b` modulo `8`. In the language of Conway–Sloane symbols, both
-signs are kept and an oddity of `2 b` moves from the constituent of index `k + 1` to that of
-index `k`. The underlying isometry is `⟨a, 2 b⟩ ≅ ⟨a + 2 b, 2 a b (a + 2 b)⟩`, for instance
-`⟨1, 14⟩ ≅ ⟨15, 210⟩`, and `⟨15, 210⟩ ≅ ⟨7, 2⟩`. -/
+/-- *Oddity fusion between adjacent constituents of type I.* Let {lean}`N` be a Jordan splitting
+with respect to $`2` of a symmetric form {lean}`B` on a finite free {lean}`ℤ_[2]`-module, and let
+{lean}`x ∈ N k` and {lean}`y ∈ N (k + 1)` with $`B x x = 2^k a` and $`B y y = 2^{k + 1} b` for units
+{lean}`a`, {lean}`b` with $`a + b \equiv 0` modulo $`4`. Then {lean}`B` has a Jordan splitting $`N'`
+agreeing with {lean}`N` away from {lean}`k` and $`k + 1`, in which the Gram determinants of the
+constituents of indices {lean}`k` and $`k + 1` are multiplied by $`-1` up to squares, and the
+oddities of the unimodular rescalings of these constituents change by $`2 b` and $`-2 b` modulo
+$`8`. In the language of Conway–Sloane symbols, both signs are kept and an oddity of $`2 b` moves
+from the constituent of index $`k + 1` to that of index {lean}`k`. The underlying isometry is
+$`\langle a, 2 b\rangle \cong \langle a + 2 b, 2 a b (a + 2 b)\rangle`, for instance
+$`\langle1, 14\rangle \cong \langle15, 210\rangle`, and
+$`\langle15, 210\rangle \cong \langle7, 2\rangle`. -/
 theorem IsJordanSplitting.exists_oddityFusion_succ [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ} {x y : M}
     (hx : x ∈ N k) (hy : y ∈ N (k + 1)) {a b : ℤ_[2]} (ha : IsUnit a) (hb : IsUnit b)
@@ -225,15 +232,16 @@ theorem IsJordanSplitting.exists_oddityFusion_succ [Module.Free ℤ_[2] M]
   convert dvd_add (hol C C' w w' hC hC' hw hw') (dvd_mul_right 8 e) using 1
   linear_combination 2 * he
 
-/-- **Sign walking between adjacent constituents of type I.** Let `N` be a Jordan splitting with
-respect to `2` of a symmetric form `B` on a finite free `ℤ_[2]`-module, and let `x ∈ N k` and
-`y ∈ N (k + 1)` with `B x x = 2 ^ k a` and `B y y = 2 ^ (k + 1) b` for units `a`, `b` with
-`a ≡ b` modulo `4`. Then `B` has a Jordan splitting `N'` agreeing with `N` away from `k` and
-`k + 1`, in which the Gram determinants of the constituents of indices `k` and `k + 1` are
-multiplied by `3` up to squares, and the oddities of the unimodular rescalings of both constituents
-change by `2 b` modulo `8`. In the language of Conway–Sloane symbols, both signs change and the
-total oddity changes by `4`. The underlying isometry is `⟨a, 2 b⟩ ≅ ⟨a + 2 b, 2 a b (a + 2 b)⟩`, for
-instance `⟨1, 2⟩ ≅ ⟨3, 6⟩`. -/
+/-- *Sign walking between adjacent constituents of type I.* Let {lean}`N` be a Jordan splitting with
+respect to $`2` of a symmetric form {lean}`B` on a finite free {lean}`ℤ_[2]`-module, and let
+{lean}`x ∈ N k` and {lean}`y ∈ N (k + 1)` with $`B x x = 2^k a` and $`B y y = 2^{k + 1} b` for units
+{lean}`a`, {lean}`b` with $`a \equiv b` modulo $`4`. Then {lean}`B` has a Jordan splitting $`N'`
+agreeing with {lean}`N` away from {lean}`k` and $`k + 1`, in which the Gram determinants of the
+constituents of indices {lean}`k` and $`k + 1` are multiplied by $`3` up to squares, and the
+oddities of the unimodular rescalings of both constituents change by $`2 b` modulo $`8`. In the
+language of Conway–Sloane symbols, both signs change and the total oddity changes by $`4`. The
+underlying isometry is $`\langle a, 2 b\rangle \cong \langle a + 2 b, 2 a b (a + 2 b)\rangle`, for
+instance $`\langle1, 2\rangle \cong \langle3, 6\rangle`. -/
 theorem IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ} {x y : M}
     (hx : x ∈ N k) (hy : y ∈ N (k + 1)) {a b : ℤ_[2]} (ha : IsUnit a) (hb : IsUnit b)

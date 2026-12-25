@@ -8,38 +8,43 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Tactic.IntervalCases
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm arithmetic of `ℤ[√-5]`
+# Norm arithmetic of $`\mathbb{Z}[\sqrt{-}5]`
 
-The norm form of `ℤ[√-5] = QuadraticAlgebra ℤ (-5) 0` is `a² + 5 b²`. It is nonnegative
-(`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`) and never takes the value `2`, so an element whose
-norm divides `2` is a unit. These are the norm inputs to the class-number and unique-factorization
-arguments for `ℚ(√-5)`.
+The norm form of $`\mathbb{Z}[\sqrt{-5}]` $`=` {lean}`QuadraticAlgebra ℤ (-5) 0` is $`a^2 + 5 b^2`.
+It is nonnegative ({name}`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`) and never takes the value
+$`2`, so an element whose norm divides $`2` is a unit. These are the norm inputs to the class-number
+and unique-factorization arguments for $`\mathbb{Q}(\sqrt{-}5)`.
 
 ## Main results
 
-* `QuadraticAlgebra.norm_eq_re_sq_add_five_mul_im_sq`: the norm of `a + b √-5` is `a² + 5 b²`.
-* `QuadraticAlgebra.norm_neg_five_ne_two`: no element of `ℤ[√-5]` has norm `2`.
-* `TauCeti.NumberField.SqrtNegFive.isUnit_of_norm_dvd_two`: an element of `ℤ[√-5]` whose norm
-  divides `2` is a unit.
+* {forward}`QuadraticAlgebra.norm_eq_re_sq_add_five_mul_im_sq`: the norm of $`a + b \sqrt{-}5` is
+  $`a^2 + 5 b^2`.
+* {forward}`QuadraticAlgebra.norm_neg_five_ne_two`: no element of $`\mathbb{Z}[\sqrt{-}5]` has norm
+  $`2`.
+* {forward}`TauCeti.NumberField.SqrtNegFive.isUnit_of_norm_dvd_two`: an element of
+  $`\mathbb{Z}[\sqrt{-}5]` whose norm divides $`2` is a unit.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.
 -/
 
 public section
 
 namespace QuadraticAlgebra
 
-/-- The norm form of `ℤ[√-5]` is `a² + 5 b²`. -/
+/-- The norm form of $`\mathbb{Z}[\sqrt{-}5]` is $`a^2 + 5 b^2`. -/
 theorem norm_eq_re_sq_add_five_mul_im_sq (z : QuadraticAlgebra ℤ (-5) 0) :
     z.norm = z.re ^ 2 + 5 * z.im ^ 2 := by
   rw [norm_def]
   ring
 
-/-- No element of `ℤ[√-5]` has norm `2`. -/
+/-- No element of $`\mathbb{Z}[\sqrt{-}5]` has norm $`2`. -/
 theorem norm_neg_five_ne_two (z : QuadraticAlgebra ℤ (-5) 0) : z.norm ≠ 2 := by
   rw [norm_eq_re_sq_add_five_mul_im_sq]
   intro h
@@ -58,7 +63,7 @@ open QuadraticAlgebra
 
 namespace TauCeti.NumberField.SqrtNegFive
 
-/-- An element of `ℤ[√-5]` whose norm divides `2` is a unit: its norm is `1`. -/
+/-- An element of $`\mathbb{Z}[\sqrt{-}5]` whose norm divides $`2` is a unit: its norm is $`1`. -/
 theorem isUnit_of_norm_dvd_two {z : QuadraticAlgebra ℤ (-5) 0} (h : z.norm ∣ 2) :
     IsUnit z := by
   have h0 : z.norm ≠ 0 := by

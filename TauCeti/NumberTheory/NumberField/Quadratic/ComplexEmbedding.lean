@@ -10,46 +10,56 @@ public import TauCeti.Algebra.QuadraticAlgebra.AlgEquiv
 public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.Algebra.QuadraticAlgebra.Star
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex embeddings of an imaginary quadratic field
 
-For a rational `a ≤ 0`, the model `QuadraticAlgebra ℚ a 0` of `ℚ(√a)` has a distinguished
-complex embedding `QuadraticAlgebra.complexEmbedding`, sending the generator `ω` to `√(-a) · i`,
-the square root of `a` with nonnegative imaginary part. Every complex embedding of the model is
-this one or its complex conjugate, and complex conjugation of the distinguished embedding is
-precomposition with the quadratic involution `QuadraticAlgebra.starAlgEquiv`. For a nonsquare
-`a < 0`
-the model is an imaginary quadratic field: the two embeddings are distinct and are told apart by
-the sign of the imaginary part of the image of `ω`, so the field has a single infinite place, which
-is complex, and its signature is `(0, 1)`.
+For a rational $`a \le 0`, the model {forward_lean}`QuadraticAlgebra ℚ a 0` of
+$`\mathbb{Q}(\sqrt{a})` has a distinguished complex embedding
+{forward}`QuadraticAlgebra.complexEmbedding`, sending the generator $`\omega` to
+$`\sqrt{-a} \cdot i`, the square root of $`a` with nonnegative imaginary part. Every complex
+embedding of the model is this one or its complex conjugate, and complex conjugation of the
+distinguished embedding is precomposition with the quadratic involution
+{name}`QuadraticAlgebra.starAlgEquiv`. For a nonsquare $`a < 0` the model is an imaginary quadratic
+field: the two embeddings are distinct and are told apart by the sign of the imaginary part of the
+image of $`\omega`, so the field has a single infinite place, which is complex, and its signature is
+$`(0, 1)`.
 
 The distinguished embedding fixes the orientation convention for imaginary quadratic fields: the
 chosen square root of the radicand lies in the upper half-plane.
 
 ## Main definitions and results
 
-* `QuadraticAlgebra.complexEmbedding`: the embedding `ω ↦ √(-a) · i`.
-* `QuadraticAlgebra.complexEmbedding_star`: it intertwines `star` with complex conjugation.
-* `QuadraticAlgebra.complexEmbedding_injective`: for `a < 0`, the distinguished embedding is
-  injective.
-* `QuadraticAlgebra.norm_ringHom_eq_norm_complexEmbedding`: for all rational `a ≤ 0`, including
-  `a = 0`, every ring homomorphism to `ℂ` agrees in norm with the distinguished map.
-* `QuadraticAlgebra.complexEmbedding_comp_smulOmegaEquiv_of_pos`,
-  `QuadraticAlgebra.complexEmbedding_comp_smulOmegaEquiv_of_neg`: along the rescaling isomorphism
-  `QuadraticAlgebra.smulOmegaEquiv u h : ℚ(√d) ≃ₐ[ℚ] ℚ(√e)` with `d = u² e`, the distinguished
-  embedding of `ℚ(√e)` pulls back to that of `ℚ(√d)` when `u > 0` and to its complex conjugate
-  when `u < 0`.
-* `QuadraticAlgebra.ringHom_eq_complexEmbedding_iff`: for `a < 0`, a ring homomorphism to `ℂ` is
-  the distinguished embedding exactly when it sends `ω` into the upper half-plane.
-* `QuadraticAlgebra.ringHom_eq_or_eq_conjugate`: the two complex embeddings of the field model.
-* `QuadraticAlgebra.isConj_complexEmbedding`: complex conjugation induces `starAlgEquiv`.
-* `QuadraticAlgebra.not_isReal_complexEmbedding`: for `a < 0` the distinguished embedding is
-  not real.
-* `QuadraticAlgebra.eq_mk_complexEmbedding`: the unique infinite place.
-* `QuadraticAlgebra.nrComplexPlaces_eq_one`: there is exactly one complex place; together with
-  `NumberField.IsTotallyComplex.nrRealPlaces_eq_zero` (via `QuadraticAlgebra.isTotallyComplex_iff`)
-  the signature is `(0, 1)`.
+* {forward}`QuadraticAlgebra.complexEmbedding`: the embedding $`\omega \mapsto \sqrt{-a} \cdot i`.
+* {forward}`QuadraticAlgebra.complexEmbedding_star`: it intertwines {name}`star` with complex
+  conjugation.
+* {forward}`QuadraticAlgebra.complexEmbedding_injective`: for $`a < 0`, the distinguished embedding
+  is injective.
+* {forward}`QuadraticAlgebra.norm_ringHom_eq_norm_complexEmbedding`: for all rational $`a \le 0`,
+  including $`a = 0`, every ring homomorphism to $`\mathbb{C}` agrees in norm with the distinguished
+  map.
+* {forward}`QuadraticAlgebra.complexEmbedding_comp_smulOmegaEquiv_of_pos`,
+  {forward}`QuadraticAlgebra.complexEmbedding_comp_smulOmegaEquiv_of_neg`: along the rescaling
+  isomorphism
+  {forward_lean}`(QuadraticAlgebra.smulOmegaEquiv u h : QuadraticAlgebra ℚ d 0 ≃ₐ[ℚ] QuadraticAlgebra ℚ e 0)`
+  with $`d = u^2 e`, the distinguished embedding of $`\mathbb{Q}(\sqrt{e})` pulls back to that
+  of $`\mathbb{Q}(\sqrt{d})` when $`u > 0` and to its complex conjugate when $`u < 0`.
+* {forward}`QuadraticAlgebra.ringHom_eq_complexEmbedding_iff`: for $`a < 0`, a ring homomorphism to
+  $`\mathbb{C}` is the distinguished embedding exactly when it sends $`\omega` into the upper
+  half-plane.
+* {forward}`QuadraticAlgebra.ringHom_eq_or_eq_conjugate`: the two complex embeddings of the field
+  model.
+* {forward}`QuadraticAlgebra.isConj_complexEmbedding`: complex conjugation induces
+  {name}`QuadraticAlgebra.starAlgEquiv`.
+* {forward}`QuadraticAlgebra.not_isReal_complexEmbedding`: for $`a < 0` the distinguished embedding
+  is not real.
+* {forward}`QuadraticAlgebra.eq_mk_complexEmbedding`: the unique infinite place.
+* {forward}`QuadraticAlgebra.nrComplexPlaces_eq_one`: there is exactly one complex place; together
+  with {name}`NumberField.IsTotallyComplex.nrRealPlaces_eq_zero` (via
+  {name}`QuadraticAlgebra.isTotallyComplex_iff`) the signature is $`(0, 1)`.
 -/
 
 public section
@@ -60,7 +70,7 @@ namespace QuadraticAlgebra
 
 variable {a : ℚ}
 
-/-- For `a ≤ 0`, the complex number `√(-a) · i` squares to `a`. -/
+/-- For $`a \le 0`, the complex number $`\sqrt{-a} \cdot i` squares to {lean}`a`. -/
 private theorem sqrt_mul_I_mul_self (ha : a ≤ 0) :
     ((√(-(a : ℝ)) : ℂ) * I) * ((√(-(a : ℝ)) : ℂ) * I) = a := by
   have h : ((√(-(a : ℝ)) : ℂ)) * (√(-(a : ℝ)) : ℂ) = -(a : ℂ) := by
@@ -69,9 +79,9 @@ private theorem sqrt_mul_I_mul_self (ha : a ≤ 0) :
     ring
   linear_combination (I * I) * h - I_mul_I * (a : ℂ)
 
-/-- **The distinguished complex embedding of `ℚ(√a)`** for `a ≤ 0`: the `ℚ`-algebra map
-`QuadraticAlgebra ℚ a 0 →ₐ[ℚ] ℂ` sending `ω` to `√(-a) · i`, the square root of `a` with
-nonnegative imaginary part. -/
+/-- *The distinguished complex embedding of $`\mathbb{Q}(\sqrt{a})`* for $`a \le 0`: the
+$`\mathbb{Q}`-algebra map {lean}`QuadraticAlgebra ℚ a 0 →ₐ[ℚ] ℂ` sending $`\omega` to
+$`\sqrt{-a} \cdot i`, the square root of {lean}`a` with nonnegative imaginary part. -/
 noncomputable def complexEmbedding (ha : a ≤ 0) : QuadraticAlgebra ℚ a 0 →ₐ[ℚ] ℂ :=
   lift ⟨(√(-(a : ℝ)) : ℂ) * I, by simpa [Rat.smul_def] using sqrt_mul_I_mul_self ha⟩
 
@@ -96,15 +106,15 @@ theorem complexEmbedding_apply (ha : a ≤ 0) (z : QuadraticAlgebra ℚ a 0) :
     complexEmbedding ha (star z) = conj (complexEmbedding ha z) := by
   apply Complex.ext <;> simp
 
-/-- For `a < 0`, the distinguished complex embedding of `ℚ(√a)` is injective. -/
+/-- For $`a < 0`, the distinguished complex embedding of $`\mathbb{Q}(\sqrt{a})` is injective. -/
 theorem complexEmbedding_injective (ha : a < 0) :
     Function.Injective (complexEmbedding ha.le) :=
   have : Fact (¬ IsSquare a) := ⟨not_isSquare_of_neg ha⟩
   (complexEmbedding ha.le).injective
 
-/-- For any rational radicand `a ≤ 0`, every ring homomorphism from `QuadraticAlgebra ℚ a 0`
-to `ℂ` has the same image norm as the distinguished `complexEmbedding` at every element.
-This includes the degenerate algebra at `a = 0`. -/
+/-- For any rational radicand $`a \le 0`, every ring homomorphism from
+{lean}`QuadraticAlgebra ℚ a 0` to $`\mathbb{C}` has the same image norm as the distinguished
+{name}`complexEmbedding` at every element. This includes the degenerate algebra at $`a = 0`. -/
 theorem norm_ringHom_eq_norm_complexEmbedding
     {a : ℚ} (ha : a ≤ 0) (φ : QuadraticAlgebra ℚ a 0 →+* ℂ)
     (z : QuadraticAlgebra ℚ a 0) :
@@ -113,9 +123,9 @@ theorem norm_ringHom_eq_norm_complexEmbedding
   · exact congrArg Norm.norm (AlgHom.congr_fun h z)
   · simpa using congrArg Norm.norm (AlgHom.congr_fun h z)
 
-/-- **The upper half-plane picks out the distinguished embedding.** For `a < 0`, a ring
-homomorphism `QuadraticAlgebra ℚ a 0 →+* ℂ` is the distinguished embedding exactly when it sends
-`ω` to a complex number with positive imaginary part. -/
+/-- *The upper half-plane picks out the distinguished embedding.* For $`a < 0`, a ring homomorphism
+{lean}`QuadraticAlgebra ℚ a 0 →+* ℂ` is the distinguished embedding exactly when it sends $`\omega`
+to a complex number with positive imaginary part. -/
 theorem ringHom_eq_complexEmbedding_iff (ha : a < 0) (φ : QuadraticAlgebra ℚ a 0 →+* ℂ) :
     φ = (complexEmbedding ha.le : QuadraticAlgebra ℚ a 0 →+* ℂ) ↔ 0 < (φ ω).im := by
   have hpos : 0 < √(-(a : ℝ)) := Real.sqrt_pos.mpr (by simpa using ha)
@@ -130,9 +140,11 @@ section smulOmegaEquiv
 
 variable {d e : ℚ}
 
-/-- **Naturality of the distinguished embedding, positive scalar.** If `d = u² e` with `u > 0`,
-the distinguished embedding of `ℚ(√e)` composed with the rescaling isomorphism
-`smulOmegaEquiv u h : ℚ(√d) ≃ₐ[ℚ] ℚ(√e)` is the distinguished embedding of `ℚ(√d)`. -/
+/-- *Naturality of the distinguished embedding, positive scalar.* If $`d = u^2 e` with $`u > 0`, the
+distinguished embedding of $`\mathbb{Q}(\sqrt{e})` composed with the rescaling isomorphism
+{forward_lean}`(smulOmegaEquiv u h : QuadraticAlgebra ℚ d 0 ≃ₐ[ℚ] QuadraticAlgebra ℚ e 0)`
+is the distinguished embedding of $`\mathbb{Q}(\sqrt{d})`.
+-/
 theorem complexEmbedding_comp_smulOmegaEquiv_of_pos (hd : d ≤ 0) (he : e ≤ 0) (u : ℚˣ)
     (h : d = u ^ 2 * e) (hu : 0 < (u : ℚ)) :
     (complexEmbedding he).comp (smulOmegaEquiv u h).toAlgHom = complexEmbedding hd := by
@@ -143,10 +155,11 @@ theorem complexEmbedding_comp_smulOmegaEquiv_of_pos (hd : d ≤ 0) (he : e ≤ 0
     rw [← mul_neg, Real.sqrt_sq_mul]
   apply Complex.ext <;> simp [Rat.smul_def, hs, abs_of_pos hu']
 
-/-- **Naturality of the distinguished embedding, negative scalar.** If `d = u² e` with `u < 0`,
-the distinguished embedding of `ℚ(√e)` composed with the rescaling isomorphism
-`smulOmegaEquiv u h : ℚ(√d) ≃ₐ[ℚ] ℚ(√e)` is the complex conjugate of the distinguished embedding
-of `ℚ(√d)`, that is, its precomposition with the quadratic involution. -/
+/-- *Naturality of the distinguished embedding, negative scalar.* If $`d = u^2 e` with $`u < 0`,
+the distinguished embedding of $`\mathbb{Q}(\sqrt{e})` composed with the rescaling isomorphism
+{forward_lean}`(smulOmegaEquiv u h : QuadraticAlgebra ℚ d 0 ≃ₐ[ℚ] QuadraticAlgebra ℚ e 0)`
+is the complex conjugate of the distinguished embedding of $`\mathbb{Q}(\sqrt{d})`, that is, its
+precomposition with the quadratic involution. -/
 theorem complexEmbedding_comp_smulOmegaEquiv_of_neg (hd : d ≤ 0) (he : e ≤ 0) (u : ℚˣ)
     (h : d = u ^ 2 * e) (hu : (u : ℚ) < 0) :
     (complexEmbedding he).comp (smulOmegaEquiv u h).toAlgHom =
@@ -164,8 +177,8 @@ section Field
 
 variable [Fact (¬ IsSquare a)]
 
-/-- **The two complex embeddings of an imaginary quadratic field.** For a nonsquare `a ≤ 0`, every
-complex embedding of the field `QuadraticAlgebra ℚ a 0` is the distinguished embedding or its
+/-- *The two complex embeddings of an imaginary quadratic field.* For a nonsquare $`a \le 0`, every
+complex embedding of the field {lean}`QuadraticAlgebra ℚ a 0` is the distinguished embedding or its
 complex conjugate. -/
 theorem ringHom_eq_or_eq_conjugate (ha : a ≤ 0) (φ : QuadraticAlgebra ℚ a 0 →+* ℂ) :
     φ = (complexEmbedding ha : QuadraticAlgebra ℚ a 0 →+* ℂ) ∨
@@ -175,22 +188,22 @@ theorem ringHom_eq_or_eq_conjugate (ha : a ≤ 0) (φ : QuadraticAlgebra ℚ a 0
   · refine Or.inr (RingHom.ext fun z => ?_)
     simpa [ComplexEmbedding.conjugate_coe_eq] using AlgHom.congr_fun h z
 
-/-- **Complex conjugation induces the quadratic involution.** Under the distinguished embedding,
-complex conjugation restricts to `starAlgEquiv`, the nontrivial automorphism of
-`QuadraticAlgebra ℚ a 0` over `ℚ`. -/
+/-- *Complex conjugation induces the quadratic involution.* Under the distinguished embedding,
+complex conjugation restricts to {name}`starAlgEquiv`, the nontrivial automorphism of
+{lean}`QuadraticAlgebra ℚ a 0` over $`\mathbb{Q}`. -/
 theorem isConj_complexEmbedding (ha : a ≤ 0) :
     ComplexEmbedding.IsConj (complexEmbedding ha : QuadraticAlgebra ℚ a 0 →+* ℂ) starAlgEquiv :=
   RingHom.ext fun z => by simp [ComplexEmbedding.conjugate_coe_eq]
 
-/-- For a negative nonsquare `a`, the distinguished embedding is not real: the field
-`QuadraticAlgebra ℚ a 0` is totally complex. -/
+/-- For a negative nonsquare {lean}`a`, the distinguished embedding is not real: the field
+{lean}`QuadraticAlgebra ℚ a 0` is totally complex. -/
 theorem not_isReal_complexEmbedding (ha : a < 0) :
     ¬ ComplexEmbedding.IsReal (complexEmbedding ha.le : QuadraticAlgebra ℚ a 0 →+* ℂ) :=
   have := isTotallyComplex_iff.mpr ha
   isComplex_mk_iff.mp (IsTotallyComplex.isComplex _)
 
-/-- **An imaginary quadratic field has a single infinite place**: every infinite place of
-`QuadraticAlgebra ℚ a 0`, for a nonsquare `a ≤ 0`, is the one defined by the distinguished
+/-- *An imaginary quadratic field has a single infinite place*: every infinite place of
+{lean}`QuadraticAlgebra ℚ a 0`, for a nonsquare $`a \le 0`, is the one defined by the distinguished
 embedding. -/
 theorem eq_mk_complexEmbedding (ha : a ≤ 0) (w : InfinitePlace (QuadraticAlgebra ℚ a 0)) :
     w = InfinitePlace.mk (complexEmbedding ha : QuadraticAlgebra ℚ a 0 →+* ℂ) := by
@@ -199,7 +212,7 @@ theorem eq_mk_complexEmbedding (ha : a ≤ 0) (w : InfinitePlace (QuadraticAlgeb
   · rw [h]
   · rw [h, mk_conjugate_eq]
 
-/-- An imaginary quadratic field has exactly one complex place, so its signature is `(0, 1)`. -/
+/-- An imaginary quadratic field has exactly one complex place, so its signature is $`(0, 1)`. -/
 theorem nrComplexPlaces_eq_one (ha : a < 0) : nrComplexPlaces (QuadraticAlgebra ℚ a 0) = 1 :=
   have := isTotallyComplex_iff.mpr ha
   nrComplexPlaces_eq_one_of_finrank_eq_two (finrank_eq_two a 0)

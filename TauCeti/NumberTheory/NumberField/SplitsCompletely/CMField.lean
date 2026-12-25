@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting of finite primes in a CM extension
@@ -18,7 +21,7 @@ A prime of the maximal real subfield splits in the CM field if and only if compl
 conjugation moves a prime above it. This expresses complete splitting using the only
 nonidentity automorphism of the quadratic extension. In that case the prime generates the product
 of the two conjugate primes above it
-(`Ideal.map_under_eq_mul_map_ringOfIntegersComplexConj`).
+({forward}`Ideal.map_under_eq_mul_map_ringOfIntegersComplexConj`).
 -/
 
 public section
@@ -45,9 +48,9 @@ theorem ncard_primesOver_eq_two_iff_complexConj_notMem_stabilizer
   exact (MulAction.stabilizer (E ≃ₐ[maximalRealSubfield E] E) P).eq_bot_or_eq_top_of_prime_card
     |>.resolve_right fun ht ↦ h (ht ▸ Subgroup.mem_top _)
 
-/-- **A prime of a CM field not fixed by conjugation splits its contraction.** If `P` is a nonzero
-prime of `𝓞 E` with `conj P ≠ P`, then the prime of `𝓞 E⁺` below `P` generates `P · conj P` in
-`𝓞 E`. -/
+/-- *A prime of a CM field not fixed by conjugation splits its contraction.* If {lean}`P` is a
+nonzero prime of {lean}`𝓞 E` with $`\operatorname{conj}(P) \ne P`, then the prime of
+$`\mathcal{O} E^+` below {lean}`P` generates $`P \cdot \operatorname{conj}(P)` in {lean}`𝓞 E`. -/
 theorem map_under_eq_mul_map_ringOfIntegersComplexConj {E : Type*} [Field E] [NumberField E]
     [IsCMField E] (P : Ideal (𝓞 E)) [P.IsPrime] (hP : P ≠ ⊥)
     (hne : P.map (ringOfIntegersComplexConj E) ≠ P) :

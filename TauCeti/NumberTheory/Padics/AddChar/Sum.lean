@@ -10,27 +10,34 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.NumberTheory.Padics.PadicNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Character sums of additive characters of `ℚ_p`
+# Character sums of additive characters of $`\mathbb{Q}_p`
 
-Let `ε` be an additive character of `ℚ_p` with values in a commutative ring `K`, trivial on `ℤ_p`
-and with `ε(p⁻¹) - 1` a unit of `K`, as for the character with values in `L_∞ = L(μ_{p^∞})`
-attached to a compatible system of `p`-power roots of unity. Then `ε(z) - 1` is a unit whenever
-`‖z‖ > 1`: some natural multiple `b z` of `z` differs from `p⁻¹` by an element of `ℤ_p`, so
-`ε(p⁻¹) - 1 = ε(z)^b - 1` is a multiple of `ε(z) - 1`.
+Let $`\varepsilon` be an additive character of $`\mathbb{Q}_p` with values in a commutative ring
+$`K`, trivial on $`\mathbb{Z}_p` and with $`\varepsilon(p^{-1}) - 1` a unit of $`K`, as for the
+character with values in $`L_{\infty} = L(\mu_{p^{\infty}})` attached to a compatible system of
+$`p`-power roots of unity. Then $`\varepsilon(z) - 1` is a unit whenever $`\|z\| > 1`: some natural
+multiple $`b z` of $`z` differs from $`p^{-1}` by an element of $`\mathbb{Z}_p`, so
+$`\varepsilon(p^{-1}) - 1 = \varepsilon(z)^b - 1` is a multiple of $`\varepsilon(z) - 1`.
 
-The character sums `∑_{i < p^n} ε(i x)` are then
+The character sums $`\sum_{i < p^n} \varepsilon(i x)` are then
 
-* `p^n`, a unit when `K` is a `ℚ_p`-algebra, for `x ∈ ℤ_p`;
-* a unit when `‖x‖ > p^n`, since `(∑_{i < p^n} ε(x)^i) (ε(x) - 1) = ε(p^n x) - 1`;
-* zero when `1 < ‖x‖ ≤ p^n`, for the same reason.
+* $`p^n`, a unit when $`K` is a $`\mathbb{Q}_p`-algebra, for $`x \in \mathbb{Z}_p`;
+* a unit when $`\|x\| > p^n`, since
+  $`(\sum_{i < p^n} \varepsilon(x)^i) (\varepsilon(x) - 1) = \varepsilon(p^n x) - 1`;
+* zero when $`1 < \|x\| \le p^n`, for the same reason.
 
 ## Main results
 
-* `AddChar.isUnit_sub_one_of_one_lt_norm`: `ε(z) - 1` is a unit for `‖z‖ > 1`.
-* `AddChar.isUnit_sum_range_of_norm_le_one`, `AddChar.isUnit_sum_range_of_lt_norm`,
-  `AddChar.sum_range_nat_mul_eq_zero_of_one_lt_norm`: the three cases above.
+* {forward}`AddChar.isUnit_sub_one_of_one_lt_norm`: $`\varepsilon(z) - 1` is a unit for
+  $`\|z\| > 1`.
+* {forward}`AddChar.isUnit_sum_range_of_norm_le_one`,
+  {forward}`AddChar.isUnit_sum_range_of_lt_norm`,
+  {forward}`AddChar.sum_range_nat_mul_eq_zero_of_one_lt_norm`: the three cases above.
 
 ## References
 
@@ -46,8 +53,9 @@ namespace AddChar
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [CommRing K] (ε : AddChar ℚ_[p] K)
 
-/-- **`ε(z) - 1` is a unit for `‖z‖ > 1`** when `ε` is trivial on `ℤ_p` and `ε(p⁻¹) - 1` is a
-unit: a natural multiple `b z` of `z` lies in `p⁻¹ + ℤ_p`, so `ε(p⁻¹) = ε(z)^b`. -/
+/-- *$`\varepsilon(z) - 1` is a unit for $`\|z\| > 1`* when {lean}`ε` is trivial on $`\mathbb{Z}_p`
+and $`\varepsilon(p^{-1}) - 1` is a unit: a natural multiple $`b z` of {lean}`z` lies in
+$`p^{-1} + \mathbb{Z}_p`, so $`\varepsilon(p^{-1}) = \varepsilon(z)^b`. -/
 theorem isUnit_sub_one_of_one_lt_norm (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {z : ℚ_[p]} (hz : 1 < ‖z‖) : IsUnit (ε z - 1) := by
   have hp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
@@ -76,7 +84,7 @@ theorem isUnit_sub_one_of_one_lt_norm (hε : ∀ c : ℤ_[p], ε c = 1)
   refine isUnit_of_mul_isUnit_right (x := ∑ i ∈ range b, ε z ^ i) ?_
   rwa [geom_sum_mul, ← h]
 
-/-- **For `x ∈ ℤ_p`, the sum `∑_{i < p^n} ε(i x)` is the unit `p^n`.** -/
+/-- *For $`x \in \mathbb{Z}_p`, the sum $`\sum_{i < p^n} \varepsilon(i x)` is the unit $`p^n`.* -/
 theorem isUnit_sum_range_of_norm_le_one [Algebra ℚ_[p] K] (hε : ∀ c : ℤ_[p], ε c = 1)
     {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) (n : ℕ) : IsUnit (∑ i ∈ range (p ^ n), ε ((i : ℚ_[p]) * x)) := by
   have h1 (i : ℕ) : ε ((i : ℚ_[p]) * x) = 1 := by
@@ -85,8 +93,8 @@ theorem isUnit_sum_range_of_norm_le_one [Algebra ℚ_[p] K] (hε : ∀ c : ℤ_[
     (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)).pow n
   simpa [h1] using hp.map (algebraMap ℚ_[p] K)
 
-/-- **For `‖x‖ > p^n`, the sum `∑_{i < p^n} ε(i x)` is a unit**, since its product with
-`ε(x) - 1` is `ε(p^n x) - 1`. -/
+/-- *For $`\|x\| > p^n`, the sum $`\sum_{i < p^n} \varepsilon(i x)` is a unit*, since its product
+with $`\varepsilon(x) - 1` is $`\varepsilon(p^n x) - 1`. -/
 theorem isUnit_sum_range_of_lt_norm (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {x : ℚ_[p]} {n : ℕ} (hx : (p : ℝ) ^ n < ‖x‖) :
     IsUnit (∑ i ∈ range (p ^ n), ε ((i : ℚ_[p]) * x)) := by
@@ -96,8 +104,8 @@ theorem isUnit_sum_range_of_lt_norm (hε : ∀ c : ℤ_[p], ε c = 1)
   refine ε.isUnit_sub_one_of_one_lt_norm hε hεp ?_
   simpa [Padic.norm_p_pow, lt_inv_mul_iff₀ (pow_pos hp n)] using hx
 
-/-- **For `1 < ‖x‖ ≤ p^n`, the sum `∑_{i < p^n} ε(i x)` vanishes**, since its product with the
-unit `ε(x) - 1` is `ε(p^n x) - 1 = 0`. -/
+/-- *For $`1 < \|x\| \le p^n`, the sum $`\sum_{i < p^n} \varepsilon(i x)` vanishes*, since its
+product with the unit $`\varepsilon(x) - 1` is $`\varepsilon(p^n x) - 1 = 0`. -/
 theorem sum_range_nat_mul_eq_zero_of_one_lt_norm (hε : ∀ c : ℤ_[p], ε c = 1)
     (hεp : IsUnit (ε (p : ℚ_[p])⁻¹ - 1)) {x : ℚ_[p]} {n : ℕ} (hx₁ : 1 < ‖x‖)
     (hxn : ‖x‖ ≤ (p : ℝ) ^ n) : ∑ i ∈ range (p ^ n), ε ((i : ℚ_[p]) * x) = 0 := by

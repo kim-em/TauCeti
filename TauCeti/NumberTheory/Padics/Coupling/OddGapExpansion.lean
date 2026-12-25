@@ -12,24 +12,32 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Topology.UniformSpace.DiscreteUniformity
 import TauCeti.Data.Nat.OddGap
 import TauCeti.RingTheory.PowerSeries.PiTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd gap expansion of a Frobenius power series
 
-`TauCeti.hasSum_odd_gap_frobenius_monomials` expands the `(p + 1)`-st power of
-`X + X^(p^2) + X^(p^4) + ⋯` in prime characteristic `p`. Each term is indexed by the
+{forward}`TauCeti.hasSum_odd_gap_frobenius_monomials` expands the $`(p + 1)`-st power of
+$`X + X^{p^2} + X^{p^4} + \cdots` in prime characteristic $`p`. Each term is indexed by the
 smaller of two Frobenius indices and their odd difference. This is the monomial
 expansion used for the exponent of a CM theta function at an inert prime.
 
 The expansion generalizes `New.primePowerSeries_even_pow` and
-`New.hasSum_primePowerSeries_odd_mul_even` in `grh/src/Lib/General/Algebra/SeriesCongruences.lean`
-of [lsernau/grh-lean][reference] (Apache 2.0, Copyright 2026 Anthropic, PBC).
-These are used by `New.CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert` in
-`grh/src/New/Derivatives/FormalGroup/Exponent.lean`.
-We use Mathlib's coefficientwise summation and binomial identity in prime characteristic
-and Tau Ceti's `oddGapEquiv` and `hasSum_X_pow_mk_range`.
+`New.hasSum_primePowerSeries_odd_mul_even` in
+[grh/src/Lib/General/Algebra/SeriesCongruences.lean][SeriesCongruences] of
+[lsernau/grh-lean][reference] (Apache 2.0, Copyright 2026 Anthropic, PBC). These are used by
+`New.CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert` in
+[grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent]. We use Mathlib's coefficientwise
+summation and binomial identity in prime characteristic and Tau Ceti's
+{forward_lean (ns := TauCeti)}`oddGapEquiv` and
+{name (full := TauCeti.hasSum_X_pow_mk_range)}`hasSum_X_pow_mk_range`.
 
 [reference]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+
+[SeriesCongruences]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesCongruences.lean
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
 -/
 
 public section
@@ -41,9 +49,9 @@ namespace TauCeti
 open PowerSeries
 
 open Classical in
-/-- Over a semiring of prime characteristic `p`, the monomials
-`(X ^ (p ^ e) * X) ^ (p ^ j)` over odd `e` and all `j` converge coefficientwise to
-the `(p + 1)`-st power of the series with monomials `X ^ (p ^ (2 * j))`. -/
+/-- Over a semiring of prime characteristic {lean}`p`, the monomials
+$`(X^{p^e} \cdot X)^{p^j}` over odd $`e` and all $`j` converge coefficientwise to
+the $`(p + 1)`-st power of the series with monomials $`X^{p^{2 \cdot j}}`. -/
 theorem hasSum_odd_gap_frobenius_monomials {R : Type*} [Semiring R] [topR : TopologicalSpace R]
     {p : ℕ} [Fact p.Prime] [CharP R p] :
     HasSum (fun x : {e : ℕ // Odd e} × ℕ ↦ ((X : R⟦X⟧) ^ p ^ x.1.val * X) ^ p ^ x.2)

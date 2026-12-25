@@ -9,28 +9,37 @@ public import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 
 import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.NumberTheory.Padics.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Galois characterization and approximation by integral subring towers in `ℂ_p`
+# Galois characterization and approximation by integral subring towers in $`\mathbb{C}_p`
 
-By infinite Galois theory, an algebraic `y : PadicAlgCl p` belongs to a `ℚ_p`-subalgebra `K` of
-`ℂ_p = PadicComplex p` whenever every `g ∈ Gal(PadicAlgCl p / ℚ_p)` fixing all `ℚ_p`-integral
-elements of `K` also fixes `y` (`PadicComplex.mem_subalgebra_of_forall_fixed`).
+By infinite Galois theory, an algebraic $`y` in {name}`PadicAlgCl` $`p` belongs to a
+$`\mathbb{Q}_p`-subalgebra $`K` of $`\mathbb{C}_p` $`=` {name}`PadicComplex` $`p` whenever every
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixing all
+$`\mathbb{Q}_p`-integral elements of $`K` also fixes $`y`
+({forward}`PadicComplex.mem_subalgebra_of_forall_fixed`).
 
-Combined with the Ax–Sen–Tate theorem (`PadicComplex.fixedPoints_eq_closure_fixedField`), for a
-monotone directed family `B : ι → Subring ℂ_[p]` of `ℚ_p`-integral subrings whose union contains
-the image of a commutative ring `R` with `ℚ_p = Frac(R)`, every `t : ℂ_p` fixed by the pointwise
-stabilizer of `⋃ i, B i` is arbitrarily close to an algebraic `x : PadicAlgCl p` with a nonzero
-`R`-multiple eventually in `B i`. Under `R`-saturation on the closed unit ball, every such fixed
-`t` with `‖t‖ ≤ 1` is, for each `ε > 0`, eventually within `ε` of `B i`
-(`PadicComplex.eventually_exists_norm_sub_lt_of_forall_fixed`).
+Combined with the Ax–Sen–Tate theorem ({name}`PadicComplex.fixedPoints_eq_closure_fixedField`), for
+a monotone directed family $`B : \iota \to \operatorname{Subring}(\mathbb{C}_p)` of
+$`\mathbb{Q}_p`-integral subrings whose union contains the image of a commutative ring $`R` with
+$`\mathbb{Q}_p = \operatorname{Frac}(R)`, every $`t : \mathbb{C}_p` fixed by the pointwise
+stabilizer of $`\bigcup i, B i` is arbitrarily close to an algebraic $`x` in {name}`PadicAlgCl` $`p`
+with a nonzero $`R`-multiple eventually in $`B(i)`. Under $`R`-saturation on the closed unit ball,
+every such fixed $`t` with $`\|t\| \le 1` is, for each $`\varepsilon > 0`, eventually within
+$`\varepsilon` of $`B(i)` ({forward}`PadicComplex.eventually_exists_norm_sub_lt_of_forall_fixed`).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/Charts.lean` (`New.Lift.Chart.mem_of_fixed_thetaPhiInvS`,
-`New.Lift.Chart.eventually_exists_coeff_eq_of_fixed`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/Charts.lean][Charts] (the source's chart membership lemma for
+fixed elements, the source's lemma on eventual coefficient equality for fixed elements).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Charts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Charts.lean
 -/
 
 public section
@@ -41,8 +50,10 @@ namespace PadicComplex
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- An algebraic `y : PadicAlgCl p` belongs to a `ℚ_p`-subalgebra `K` of `ℂ_p` whenever every
-`g ∈ Gal(PadicAlgCl p / ℚ_p)` fixing all `ℚ_p`-integral elements of `K` also fixes `y`. -/
+/-- An algebraic {lean}`y : PadicAlgCl p` belongs to a $`\mathbb{Q}_p`-subalgebra {lean}`K` of
+$`\mathbb{C}_p` whenever every
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixing all
+$`\mathbb{Q}_p`-integral elements of {lean}`K` also fixes {lean}`y`. -/
 theorem mem_subalgebra_of_forall_fixed {K : Subalgebra ℚ_[p] ℂ_[p]} {y : PadicAlgCl p}
     (h : ∀ g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p,
       (∀ x ∈ K, IsIntegral ℚ_[p] x → g • x = x) → g y = y) :
@@ -65,10 +76,11 @@ section DirectedTower
 variable {R : Type*} [CommRing R] [Algebra R ℚ_[p]] [IsFractionRing R ℚ_[p]]
   {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {B : ι → Subring ℂ_[p]}
 
-/-- For a monotone directed family `B : ι → Subring ℂ_[p]` of `ℚ_p`-integral subrings whose union
-contains the image of `R` (`ℚ_p = Frac(R)`), any `y : PadicAlgCl p` fixed by all
-`g ∈ Gal(PadicAlgCl p / ℚ_p)` fixing every `B i` pointwise has a nonzero `R`-multiple eventually
-in `B i`. -/
+/-- For a monotone directed family {lean}`B : ι → Subring ℂ_[p]` of $`\mathbb{Q}_p`-integral
+subrings whose union contains the image of {lean}`R` ($`\mathbb{Q}_p = \operatorname{Frac}(R)`), any
+{lean}`y : PadicAlgCl p` fixed by all
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixing every $`B(i)`
+pointwise has a nonzero {lean}`R`-multiple eventually in $`B(i)`. -/
 theorem exists_eventually_mul_mem_of_forall_fixed (hmono : Monotone B)
     (hint : ∀ i, ∀ x ∈ B i, IsIntegral ℚ_[p] x)
     (hR : ∀ r : R, ∃ i, algebraMap ℚ_[p] ℂ_[p] (algebraMap R ℚ_[p] r) ∈ B i)
@@ -107,9 +119,10 @@ theorem exists_eventually_mul_mem_of_forall_fixed (hmono : Monotone B)
   obtain ⟨i₀, hi₀⟩ := Set.mem_iUnion.mp hmem_union
   exact ⟨a, nonZeroDivisors.ne_zero ha, (eventually_ge_atTop i₀).mono fun i hi ↦ hmono hi hi₀⟩
 
-/-- Combining infinite Galois theory with Ax–Sen–Tate: any `t : ℂ_p` fixed by every
-`g ∈ Gal(PadicAlgCl p / ℚ_p)` fixing each `B i` pointwise is within any `ε > 0` of an algebraic
-`x : PadicAlgCl p` having a nonzero `R`-multiple eventually in `B i`. -/
+/-- Combining infinite Galois theory with Ax–Sen–Tate: any $`t : \mathbb{C}_p` fixed by every
+$`g \in \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` fixing each $`B(i)`
+pointwise is within any $`\varepsilon > 0` of an algebraic $`x` in {name}`PadicAlgCl` $`p` having a
+nonzero {lean}`R`-multiple eventually in $`B(i)`. -/
 theorem exists_norm_sub_lt_and_eventually_mul_mem_of_forall_fixed (hmono : Monotone B)
     (hint : ∀ i, ∀ x ∈ B i, IsIntegral ℚ_[p] x)
     (hR : ∀ r : R, ∃ i, algebraMap ℚ_[p] ℂ_[p] (algebraMap R ℚ_[p] r) ∈ B i) {t : ℂ_[p]}
@@ -132,8 +145,9 @@ theorem exists_norm_sub_lt_and_eventually_mul_mem_of_forall_fixed (hmono : Monot
     fun g hg ↦ y.property ⟨g, (hH g).mpr hg⟩
   exact ⟨y.val, a, ha, by simpa [dist_eq_norm] using hy_dist, hay⟩
 
-/-- If `‖t‖ ≤ 1` is fixed by the pointwise stabilizer of `⋃ i, B i` and each `B i` is `R`-saturated
-on the closed unit ball of `ℂ_p`, then `t` is eventually within any `ε > 0` of `B i`. -/
+/-- If $`\|t\| \le 1` is fixed by the pointwise stabilizer of $`\bigcup i, B i` and each $`B(i)` is
+{lean}`R`-saturated on the closed unit ball of $`\mathbb{C}_p`, then {lean}`t` is eventually within
+any $`\varepsilon > 0` of $`B(i)`. -/
 theorem eventually_exists_norm_sub_lt_of_forall_fixed (hmono : Monotone B)
     (hint : ∀ i, ∀ x ∈ B i, IsIntegral ℚ_[p] x)
     (hR : ∀ r : R, ∃ i, algebraMap ℚ_[p] ℂ_[p] (algebraMap R ℚ_[p] r) ∈ B i)

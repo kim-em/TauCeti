@@ -24,8 +24,9 @@ $`\mathcal{O} K` of the Jacobi symbol, and is the form of the symbol in which th
 reciprocity laws relate $`(\alpha / \beta)_n` and $`(\beta / \alpha)_n` for elements
 $`\alpha, \beta`, read at the principal ideals they generate.
 
-We define it as a multiplicative character `Ideal.powerResidueSymbolIdeal 𝔞 n` of
-$`\mathcal{O} K / \mathfrak{a}` with values in $`\mathcal{O} K`. On a unit
+We define it as a multiplicative character {forward}`Ideal.powerResidueSymbolIdeal`, applied
+to $`\mathfrak{a}` and $`n`, of $`\mathcal{O} K / \mathfrak{a}` with values in
+$`\mathcal{O} K`. On a unit
 $`\alpha \bmod \mathfrak{a}` it is the product above, and it vanishes on nonunits. Since it is a
 function of the residue class, $`(\alpha / \mathfrak{a})_n` depends only on $`\alpha` modulo
 $`\mathfrak{a}`, and multiplicativity
@@ -37,8 +38,8 @@ trivial character.
 
 ## Main definitions and results
 
-* `Ideal.powerResidueSymbolIdeal 𝔞 n`: the $`n`-th power residue symbol at the ideal
-  $`\mathfrak{a}`.
+* {forward}`Ideal.powerResidueSymbolIdeal` (applied to $`\mathfrak{a}` and $`n`): the $`n`-th
+  power residue symbol at the ideal $`\mathfrak{a}`.
 * {forward}`Ideal.powerResidueSymbolIdeal_of_isMaximal`: at a maximal ideal it is the prime symbol
   {name}`Ideal.powerResidueSymbol`.
 * {forward}`Ideal.powerResidueSymbolIdeal_mul_right`:
@@ -73,7 +74,7 @@ trivial character.
   $`\zeta` of $`\mathcal{O} K`, when $`N \mathfrak{a}` is prime to $`n`.
 * {forward}`Ideal.map_powerResidueSymbolIdeal`: Galois equivariance,
   $`\sigma ((\alpha / \mathfrak{a})_n) = (\sigma \alpha / \sigma \mathfrak{a})_n` for a ring
-  isomorphism $`\sigma : \mathcal{O} K \simeq_{+*} \mathcal{O} L`.
+  isomorphism $`\sigma \colon \mathcal{O} K \simeq_{+*} \mathcal{O} L`.
 
 ## References
 

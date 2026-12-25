@@ -11,22 +11,30 @@ public import TauCeti.RingTheory.TotallySplit
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.LinearAlgebra.LinearIndependent.MonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for Hodge–Tate maps and jumps
 
-For `R₀ → R` with `[Algebra R₀ (PadicAlgCl p)]` and `PadicAlgCl p ⊗[R₀] R` totally split over
-`PadicAlgCl p`, pulling back the orthogonal idempotents of
-`TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi` decomposes `hodgeTateMaps` for
-`ρ.restrictScalars R₀` over all `φ : R →ₐ[R₀] PadicAlgCl p`, summing `hodgeTateJump` and
-`HasHodgeTateJumps` (`hodgeTateMaps.restrictScalarsEquiv`, `hodgeTateJump_restrictScalars`,
-`hasHodgeTateJumps_restrictScalars`).
+For $`R_0 \to R` with an instance {forward_lean (ns := PadicComplex)}`Algebra R₀ (PadicAlgCl p)` and
+{forward_lean (ns := PadicComplex)}`TensorProduct R₀ (PadicAlgCl p) R` totally split over
+{name}`PadicAlgCl` of $`p`, pulling back the orthogonal idempotents of
+{name}`TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi` decomposes
+{name (full := PadicComplex.hodgeTateMaps)}`hodgeTateMaps` for the restriction of scalars of $`\rho`
+to $`R_0` over all $`\varphi` in {forward_lean (ns := PadicComplex)}`R →ₐ[R₀] PadicAlgCl p`, summing
+{name (full := PadicComplex.hodgeTateJump)}`hodgeTateJump` and
+{name (full := PadicComplex.HasHodgeTateJumps)}`HasHodgeTateJumps`
+({forward (full := PadicComplex.hodgeTateMaps.restrictScalarsEquiv)}`hodgeTateMaps.restrictScalarsEquiv`,
+{forward (full := PadicComplex.hodgeTateJump_restrictScalars)}`hodgeTateJump_restrictScalars`,
+{forward (full := PadicComplex.hasHodgeTateJumps_restrictScalars)}`hasHodgeTateJumps_restrictScalars`).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean`
-(`New.Period.IsPotentiallyCrystalline.sum_jump_eq_jump_overZp`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC), file src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+(the source's theorem that the jumps sum to the jump over $`\mathbb{Z}_p`).
 -/
 
 public section
@@ -40,8 +48,8 @@ variable {p : ℕ} [Fact p.Prime] {Γ R₀ R T : Type*} [Monoid Γ] [CommRing R�
   [Algebra R₀ R] [AddCommMonoid T] [Module R₀ T] [Module R T] [IsScalarTower R₀ R T]
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {ρ : Representation R Γ T} {γ₀ : R₀ →+* ℂ_[p]}
 
-/-- Precomposing a weight-`u` Hodge–Tate map for `ρ.restrictScalars R₀` with scalar multiplication
-by `r : R`. -/
+/-- Precomposing a weight-{lean}`u` Hodge–Tate map for {lean}`ρ.restrictScalars R₀` with scalar
+multiplication by $`r : R`. -/
 private noncomputable def hodgeTateMaps.restrictScalarsPrecomp (u : ℤ) (r : R) :
     Module.End (PadicAlgCl p) (hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :=
   hodgeTateMaps.pull (φ := RingHom.id R₀) u
@@ -60,8 +68,9 @@ section TensorAction
 variable [Algebra R₀ (PadicAlgCl p)]
   [RingHomCompTriple (algebraMap R₀ (PadicAlgCl p)) (algebraMap (PadicAlgCl p) ℂ_[p]) γ₀]
 
-/-- The `PadicAlgCl p`-algebra action of `PadicAlgCl p ⊗[R₀] R` on
-`hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u`, sending `a ⊗ₜ r` to `a • precomp r`. -/
+/-- The {lean}`PadicAlgCl p`-algebra action of {lean}`PadicAlgCl p ⊗[R₀] R` on
+{lean}`hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u`, sending $`a \otimes r` to
+$`a \cdot \operatorname{precomp}(r)`. -/
 private noncomputable def hodgeTateMaps.restrictScalarsTensorAction (u : ℤ) :
     PadicAlgCl p ⊗[R₀] R →ₐ[PadicAlgCl p]
       Module.End (PadicAlgCl p) (hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :=
@@ -100,8 +109,9 @@ variable [Algebra R₀ (PadicAlgCl p)]
   [RingHomCompTriple (algebraMap R₀ (PadicAlgCl p)) (algebraMap (PadicAlgCl p) ℂ_[p]) γ₀]
   [Algebra.IsFiniteSplit (PadicAlgCl p) (PadicAlgCl p ⊗[R₀] R)]
 
-/-- The `φ`-isotypic projection of a Hodge–Tate map `f`, obtained by acting with the orthogonal
-idempotent of `PadicAlgCl p ⊗[R₀] R` corresponding to `φ : R →ₐ[R₀] PadicAlgCl p`. -/
+/-- The {lean}`φ`-isotypic projection of a Hodge–Tate map {lean}`f`, obtained by acting with the
+orthogonal idempotent of {lean}`PadicAlgCl p ⊗[R₀] R` corresponding to
+{lean}`φ : R →ₐ[R₀] PadicAlgCl p`. -/
 private noncomputable def hodgeTateMaps.restrictScalarsProj (u : ℤ) (φ : R →ₐ[R₀] PadicAlgCl p)
     (f : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :
     hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u := by
@@ -110,7 +120,8 @@ private noncomputable def hodgeTateMaps.restrictScalarsProj (u : ℤ) (φ : R �
     ((TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi R₀ (PadicAlgCl p) R).symm
       (Pi.single (M := fun _ ↦ PadicAlgCl p) φ 1)) f
 
-/-- Scalar precomposition acts on `restrictScalarsProj u φ f` by the eigenvalue `φ r`. -/
+/-- Scalar precomposition acts on {lean}`hodgeTateMaps.restrictScalarsProj (R₀ := R₀) u φ f` by the
+eigenvalue {lean}`φ r`. -/
 private theorem hodgeTateMaps.restrictScalarsPrecomp_proj (u : ℤ) (φ : R →ₐ[R₀] PadicAlgCl p)
     (r : R) (f : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :
     hodgeTateMaps.restrictScalarsPrecomp (R₀ := R₀) u r
@@ -137,7 +148,8 @@ variable [Algebra R₀ (PadicAlgCl p)]
   [RingHomCompTriple (algebraMap R₀ (PadicAlgCl p)) (algebraMap (PadicAlgCl p) ℂ_[p]) γ₀]
   [Fintype (R →ₐ[R₀] PadicAlgCl p)]
 
-/-- Summing Hodge–Tate maps over all `R₀`-algebra embeddings `φ : R →ₐ[R₀] PadicAlgCl p`. -/
+/-- Summing Hodge–Tate maps over all {lean}`R₀`-algebra embeddings $`\varphi` in
+{forward_lean (ns := PadicComplex)}`R →ₐ[R₀] PadicAlgCl p`. -/
 private noncomputable def hodgeTateMaps.restrictScalarsSum (u : ℤ) :
     (∀ φ : R →ₐ[R₀] PadicAlgCl p,
       hodgeTateMaps j ρ ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (φ : R →+* PadicAlgCl p)) u)
@@ -163,8 +175,9 @@ private noncomputable def hodgeTateMaps.restrictScalarsSum (u : ℤ) :
     simp only [LinearMap.coe_mk, AddHom.coe_mk, Pi.smul_apply, Submodule.coe_smul_of_tower,
       LinearMap.smul_apply, RingHom.id_apply, Finset.smul_sum]
 
-/-- Injectivity of `restrictScalarsSum`, by linear independence of distinct multiplicative
-characters `R →* ℂ_[p]`. -/
+/-- Injectivity of
+{name (full := PadicComplex.hodgeTateMaps.restrictScalarsSum)}`restrictScalarsSum`, by linear
+independence of distinct multiplicative characters {lean}`R →* ℂ_[p]`. -/
 private theorem hodgeTateMaps.restrictScalarsSum_injective (u : ℤ) :
     Function.Injective
       (hodgeTateMaps.restrictScalarsSum (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u) := by
@@ -184,7 +197,8 @@ private theorem hodgeTateMaps.restrictScalarsSum_injective (u : ℤ) :
 
 variable [Algebra.IsFiniteSplit (PadicAlgCl p) (PadicAlgCl p ⊗[R₀] R)]
 
-/-- The isotypic projections `restrictScalarsProj u φ f` sum to `f`. -/
+/-- The isotypic projections {name}`hodgeTateMaps.restrictScalarsProj` at {lean}`u` of {lean}`f`
+over all $`\varphi` sum to {lean}`f`. -/
 private theorem hodgeTateMaps.sum_restrictScalarsProj (u : ℤ)
     (f : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u) :
     ∑ φ : R →ₐ[R₀] PadicAlgCl p, hodgeTateMaps.restrictScalarsProj (R₀ := R₀) u φ f = f := by
@@ -195,7 +209,9 @@ private theorem hodgeTateMaps.sum_restrictScalarsProj (u : ℤ)
   rw [← LinearMap.sum_apply, ← map_sum, ← map_sum, Finset.univ_sum_single,
     he1, map_one, one_apply_eq_self]
 
-/-- Surjectivity of `restrictScalarsSum`, decomposing `f` via `restrictScalarsProj`. -/
+/-- Surjectivity of
+{name (full := PadicComplex.hodgeTateMaps.restrictScalarsSum)}`restrictScalarsSum`, decomposing $`f`
+via {name (full := PadicComplex.hodgeTateMaps.restrictScalarsProj)}`restrictScalarsProj`. -/
 private theorem hodgeTateMaps.restrictScalarsSum_surjective (u : ℤ) :
     Function.Surjective
       (hodgeTateMaps.restrictScalarsSum (R₀ := R₀) (j := j) (ρ := ρ) (γ₀ := γ₀) u) := by
@@ -218,9 +234,10 @@ private theorem hodgeTateMaps.restrictScalarsSum_surjective (u : ℤ) :
     congrArg (fun h : hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u ↦ h.val t)
       (hodgeTateMaps.sum_restrictScalarsProj u f)
 
-/-- Restriction of scalars for Hodge–Tate weight spaces: when `PadicAlgCl p ⊗[R₀] R` is totally
-split over `PadicAlgCl p`, `hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u` decomposes
-`PadicAlgCl p`-linearly as the product over all `φ : R →ₐ[R₀] PadicAlgCl p`. -/
+/-- Restriction of scalars for Hodge–Tate weight spaces: when {lean}`PadicAlgCl p ⊗[R₀] R` is
+totally split over {lean}`PadicAlgCl p`, {lean}`hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u`
+decomposes {lean}`PadicAlgCl p`-linearly as the product over all $`\varphi` in
+{forward_lean (ns := PadicComplex)}`R →ₐ[R₀] PadicAlgCl p`. -/
 noncomputable def hodgeTateMaps.restrictScalarsEquiv (u : ℤ) :
     hodgeTateMaps j (ρ.restrictScalars R₀) γ₀ u ≃ₗ[PadicAlgCl p]
       ∀ φ : R →ₐ[R₀] PadicAlgCl p,
@@ -229,7 +246,7 @@ noncomputable def hodgeTateMaps.restrictScalarsEquiv (u : ℤ) :
     ⟨hodgeTateMaps.restrictScalarsSum_injective u,
       hodgeTateMaps.restrictScalarsSum_surjective u⟩).symm
 
-/-- The inverse of `hodgeTateMaps.restrictScalarsEquiv` sums the component Hodge–Tate maps. -/
+/-- The inverse of {name}`hodgeTateMaps.restrictScalarsEquiv` sums the component Hodge–Tate maps. -/
 @[simp]
 theorem hodgeTateMaps.restrictScalarsEquiv_symm_apply (u : ℤ)
     (g : ∀ φ : R →ₐ[R₀] PadicAlgCl p,
@@ -240,7 +257,8 @@ theorem hodgeTateMaps.restrictScalarsEquiv_symm_apply (u : ℤ)
       ∑ φ : R →ₐ[R₀] PadicAlgCl p, (g φ).val t := by
   unfold hodgeTateMaps.restrictScalarsEquiv; rfl
 
-/-- Restriction of scalars sums Hodge–Tate jumps over all `φ : R →ₐ[R₀] PadicAlgCl p`. -/
+/-- Restriction of scalars sums Hodge–Tate jumps over all $`\varphi` in
+{forward_lean (ns := PadicComplex)}`R →ₐ[R₀] PadicAlgCl p`. -/
 theorem hodgeTateJump_restrictScalars (u : ℤ)
     [∀ φ : R →ₐ[R₀] PadicAlgCl p, Module.Finite (PadicAlgCl p)
         (hodgeTateMaps j ρ ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (φ : R →+* PadicAlgCl p)) u)] :
@@ -253,7 +271,8 @@ theorem hodgeTateJump_restrictScalars (u : ℤ)
   simp only [hodgeTateJump_def]
   rw [(hodgeTateMaps.restrictScalarsEquiv (R₀ := R₀) u).finrank_eq, Module.finrank_pi_fintype]
 
-/-- Restriction of scalars sums the jump multisets over all `φ : R →ₐ[R₀] PadicAlgCl p`. -/
+/-- Restriction of scalars sums the jump multisets over all $`\varphi` in
+{forward_lean (ns := PadicComplex)}`R →ₐ[R₀] PadicAlgCl p`. -/
 theorem hasHodgeTateJumps_restrictScalars
     [∀ (φ : R →ₐ[R₀] PadicAlgCl p) (u : ℤ), Module.Finite (PadicAlgCl p)
         (hodgeTateMaps j ρ ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (φ : R →+* PadicAlgCl p)) u)]

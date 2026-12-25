@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Units.Dirichlet
 public import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certifying a generator of the units modulo torsion in rank one
@@ -16,18 +19,18 @@ exactly when no unit has a smaller nonzero logarithmic embedding. The statement 
 logarithmic embedding and torsion subgroup. It turns the generation condition used in the
 rank-one regulator formula into a minimality test on units.
 
-The criterion makes the abstract generation condition testable through logarithmic norms.
-The placewise comparison in `Units.Regulator.Basic` expresses these norms as weighted logarithms
-at a chosen infinite place.
+The criterion makes the abstract generation condition testable through logarithmic norms. The
+placewise comparison in {module}`TauCeti.NumberTheory.NumberField.Units.Regulator.Basic` expresses
+these norms as weighted logarithms at a chosen infinite place.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.generates_mod_torsion_iff_no_smaller_logEmbedding`: the rank-one
-  generator criterion.
+* {forward}`TauCeti.NumberField.Units.generates_mod_torsion_iff_no_smaller_logEmbedding`: the
+  rank-one generator criterion.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §5.7.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §5.7.
 -/
 
 public section

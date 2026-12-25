@@ -8,34 +8,40 @@ module
 public import TauCeti.NumberTheory.NumberField.ResidueDegree
 public import TauCeti.RingTheory.DedekindDomain.Totient
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue units modulo a rational integer
 
-For a number field `K` of degree `n` and a positive integer `f`, this file counts the units of
-`𝓞 K ⧸ f 𝓞 K` prime by prime. Euler's totient for ideals
-(`Ideal.card_units_quotient_mul_prod_absNorm`) expresses `#(𝓞 K ⧸ f 𝓞 K)ˣ` through the absolute
-norms of the primes of `𝓞 K` dividing `f`. Grouping those primes by the rational prime below them
-shows that the count is multiplicative up to the expected powers:
+For a number field $`K` of degree $`n` and a positive integer $`f`, this file counts the units of
+$`\mathcal{O} K / f \mathcal{O} K` prime by prime. Euler's totient for ideals
+({name}`Ideal.card_units_quotient_mul_prod_absNorm`) expresses
+$`\#(\mathcal{O} K / f \mathcal{O} K)^\times` through the absolute norms of the primes of
+$`\mathcal{O} K` dividing $`f`. Grouping those primes by the rational prime below them shows that
+the count is multiplicative up to the expected powers:
 
-```text
+```
 #(𝓞 K ⧸ f 𝓞 K)ˣ · ∏_{p ∣ f} p ^ n = f ^ n · ∏_{p ∣ f} #(𝓞 K ⧸ p 𝓞 K)ˣ.
 ```
 
-For a single rational prime `p`, the same totient is indexed by the primes of `𝓞 K` above `p`,
-which is the form in which the splitting of `p` computes `#(𝓞 K ⧸ p 𝓞 K)ˣ`. In a quadratic field
-this gives the residue-unit factor in the class number formula for the order `ℤ + f 𝓞 K`.
+For a single rational prime $`p`, the same totient is indexed by the primes of $`\mathcal{O} K`
+above $`p`, which is the form in which the splitting of $`p` computes
+$`\#(\mathcal{O} K / p \mathcal{O} K)^\times`. In a quadratic field this gives the residue-unit
+factor in the class number formula for the order $`\mathbb{Z} + f \mathcal{O} K`.
 
 ## Main results
 
-* `TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_absNorm`: for a rational prime
-  `p`, `#(𝓞 K ⧸ p 𝓞 K)ˣ · ∏_{𝔭 ∣ p} N 𝔭 = p ^ n · ∏_{𝔭 ∣ p} (N 𝔭 - 1)`.
-* `TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_pow`: the reduction of
-  `#(𝓞 K ⧸ f 𝓞 K)ˣ` to the primes dividing `f`.
+* {forward}`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_absNorm`: for a rational
+  prime $`p`,
+  $`\#(\mathcal{O} K / p \mathcal{O} K)^\times \cdot \prod_{\mathfrak{p} \mid p} N \mathfrak{p} = p^n \cdot \prod_{\mathfrak{p} \mid p} (N \mathfrak{p} - 1)`.
+* {forward}`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_pow`: the reduction of
+  $`\#(\mathcal{O} K / f \mathcal{O} K)^\times` to the primes dividing $`f`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, proof of Theorem 7.24.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, proof of Theorem 7.24.
 -/
 
 public section
@@ -47,9 +53,10 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Residue units modulo a rational prime.** If `p` is a rational prime and `n = [K : ℚ]`, then
-`#(𝓞 K ⧸ p 𝓞 K)ˣ · ∏_{𝔭 ∣ p} N 𝔭 = p ^ n · ∏_{𝔭 ∣ p} (N 𝔭 - 1)`, the products running over the
-primes of `𝓞 K` above `p`. -/
+/-- *Residue units modulo a rational prime.* If {lean}`p` is a rational prime and
+$`n = [K : \mathbb{Q}]`, then
+$`\#(\mathcal{O} K / p \mathcal{O} K)^\times \cdot \prod_{\mathfrak{p} \mid p} N \mathfrak{p} = p^n \cdot \prod_{\mathfrak{p} \mid p} (N \mathfrak{p} - 1)`,
+the products running over the primes of {lean}`𝓞 K` above {lean}`p`. -/
 theorem card_units_quotient_span_natCast_mul_prod_absNorm {p : ℕ} [hp : Fact p.Prime]
     [Fintype ((span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K))] :
     Nat.card (𝓞 K ⧸ span {(p : 𝓞 K)})ˣ *
@@ -77,9 +84,11 @@ theorem card_units_quotient_span_natCast_mul_prod_absNorm {p : ℕ} [hp : Fact p
   rwa [absNorm_span_natCast, NumberField.RingOfIntegers.rank, hreindex (absNorm ·),
     hreindex (absNorm · - 1)] at h
 
-/-- **Residue units modulo `f`, prime by prime.** For a positive integer `f` and `n = [K : ℚ]`,
-`#(𝓞 K ⧸ f 𝓞 K)ˣ · ∏_{p ∣ f} p ^ n = f ^ n · ∏_{p ∣ f} #(𝓞 K ⧸ p 𝓞 K)ˣ`: the number of residue units
-modulo `f` is determined by the numbers of residue units modulo the primes dividing `f`. -/
+/-- *Residue units modulo {lean}`f`, prime by prime.* For a positive integer {lean}`f` and
+$`n = [K : \mathbb{Q}]`,
+$`\#(\mathcal{O} K / f \mathcal{O} K)^\times \cdot \prod_{p \mid f} p^n = f^n \cdot \prod_{p \mid f} \#(\mathcal{O} K / p \mathcal{O} K)^\times`:
+the number of residue units modulo {lean}`f` is determined by the numbers of residue units modulo
+the primes dividing {lean}`f`. -/
 theorem card_units_quotient_span_natCast_mul_prod_pow {f : ℕ} (hf : f ≠ 0) :
     Nat.card (𝓞 K ⧸ span {(f : 𝓞 K)})ˣ * ∏ p ∈ f.primeFactors, p ^ finrank ℚ K =
       f ^ finrank ℚ K * ∏ p ∈ f.primeFactors, Nat.card (𝓞 K ⧸ span {(p : 𝓞 K)})ˣ := by

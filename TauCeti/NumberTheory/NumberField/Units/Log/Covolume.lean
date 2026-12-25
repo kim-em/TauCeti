@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
+set_option doc.verso true
+
 /-!
 # Euclidean covolume of the full weighted logarithmic unit lattice
 
@@ -18,7 +20,7 @@ The full weighted logarithms lie in the sum-zero hyperplane in Euclidean space o
 infinite places. Its induced Euclidean volume differs from the product measure in Mathlib's
 coordinates omitting one place: the factor is the square root of the number of infinite
 places. Consequently the Euclidean covolume of the full unit lattice is
-`sqrt (rank K + 1) * NumberField.Units.regulator K`.
+$`\sqrt{\operatorname{rank}(K) + 1} \cdot \operatorname{regulator}(K)`.
 
 The logarithms retain Mathlib's weights: one at a real place and two at a complex place.
 The factor comes from the coordinate hyperplane, with no further change of these weights.
@@ -161,7 +163,8 @@ theorem det_gram_euclideanLogBasis :
   simpa [hm, dotProduct, NumberField.Units.rank, add_comm] using h
 
 open Classical in
-/-- The coordinate parallelepiped has Euclidean volume `sqrt (rank K + 1)`. -/
+/-- The coordinate parallelepiped has Euclidean volume
+$`\operatorname{sqrt}(\operatorname{rank} K + 1)`. -/
 theorem volume_real_fundamentalDomain_euclideanLogBasis :
     volume.real (ZSpan.fundamentalDomain (euclideanLogBasis K)) =
       Real.sqrt (rank K + 1) := by
@@ -171,9 +174,10 @@ theorem volume_real_fundamentalDomain_euclideanLogBasis :
     det_gram_euclideanLogBasis, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
 
 open Classical in
-/-- **Full-logarithm covolume normalization.** The covolume of the full weighted logarithmic
-unit lattice for the induced Euclidean volume on the sum-zero hyperplane is
-`sqrt (rank K + 1) * regulator K`. In rank zero the factor is one. -/
+/-- *Full-logarithm covolume normalization.* The covolume of the full weighted logarithmic unit
+lattice for the induced Euclidean volume on the sum-zero hyperplane is
+$`\operatorname{sqrt}(\operatorname{rank} K + 1) \cdot \operatorname{regulator}(K)`. In rank zero
+the factor is one. -/
 theorem covolume_euclideanUnitLattice :
     ZLattice.covolume (euclideanUnitLattice K) =
       Real.sqrt (rank K + 1) * regulator K := by
@@ -212,9 +216,9 @@ theorem measurePreserving_euclideanLogSpaceEquiv :
   ⟨(euclideanLogSpaceEquiv K).toContinuousLinearEquiv.continuous.measurable, rfl⟩
 
 open Classical in
-/-- **Full weighted unit-log lattice versus the canonical regulator.** For the induced
+/-- *Full weighted unit-log lattice versus the canonical regulator.* For the induced
 Euclidean Haar measure, the covolume of the existing full logarithmic unit lattice is
-`sqrt (rank K + 1) * regulator K`. -/
+$`\operatorname{sqrt}(\operatorname{rank} K + 1) \cdot \operatorname{regulator}(K)`. -/
 theorem covolume_fullUnitLattice_fullLogEuclideanVolume :
     ZLattice.covolume (fullUnitLattice K) (fullLogEuclideanVolume K) =
       Real.sqrt (rank K + 1) * regulator K := by

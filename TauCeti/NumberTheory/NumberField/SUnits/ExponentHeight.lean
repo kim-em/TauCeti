@@ -9,40 +9,46 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.NumberTheory.NumberField.SUnits.Lattice
 import TauCeti.Analysis.AbsoluteValue.FiniteOrder
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponents in a finitely generated group of S-units are bounded by heights
 
-Let `S` be a finite set of finite places of a number field `K`, and let `γ₁, …, γ_t` be
-`S`-units that are multiplicatively independent: `∏ j, γ j ^ z j` is a root of unity only for
-`z = 0`. Their images under the `S`-logarithmic embedding `ℓ` are then linearly independent over
-`ℝ`, because they span a subgroup of the discrete `S`-unit lattice, where the ranks over `ℤ` and
-over `ℝ` agree. So the map `z ↦ ∑ j, z j • ℓ(γ j)` has a continuous left inverse `T`, and since
-the supremum norm of `ℓ(x)` is at most the logarithmic height of `x`,
+Let $`S` be a finite set of finite places of a number field $`K`, and let
+$`\gamma_1, \ldots, \gamma_t` be $`S`-units that are multiplicatively independent:
+$`\prod_j \gamma_j^{z_j}` is a root of unity only for $`z = 0`. Their images under the
+$`S`-logarithmic embedding $`\mathcal{l}` are then linearly independent over $`\mathbb{R}`, because
+they span a subgroup of the discrete $`S`-unit lattice, where the ranks over $`\mathbb{Z}` and over
+$`\mathbb{R}` agree. So the map $`z \mapsto \sum_j z_j \cdot \mathcal{l}(\gamma_j)` has a continuous
+left inverse $`T`, and since the supremum norm of $`\mathcal{l}(x)` is at most the logarithmic
+height of $`x`,
 
-`|z j| ≤ ‖T‖ * logHeight₁ (ζ * ∏ i, γ i ^ z i)`
+$`|z_j| \le \|T\| \cdot \operatorname{logHeight}_1(\zeta \cdot \prod_i \gamma_i^{z_i})`
 
-for every root of unity `ζ`, every `z ∈ ℤ^t` and every `j`. This turns height bounds for the
-elements of a finitely generated subgroup of `Kˣ` into bounds for their exponents, which is how
-effective results on `S`-unit equations bound the exponents of the solutions.
+for every root of unity $`\zeta`, every $`z \in \mathbb{Z}^t` and every $`j`. This turns height
+bounds for the elements of a finitely generated subgroup of $`K^x` into bounds for their exponents,
+which is how effective results on $`S`-unit equations bound the exponents of the solutions.
 
 ## Main results
 
-* `TauCeti.NumberField.SUnit.linearIndependent_logEmbedding`: multiplicatively independent
-  `S`-units have `ℝ`-linearly independent `S`-logarithmic images.
-* `TauCeti.NumberField.SUnit.linearIndependent_logEmbedding_pi`: the corresponding
-  independence statement for tuples of `S`-units modulo coordinatewise torsion.
-* `TauCeti.NumberField.SUnit.abs_le_opNorm_mul_logHeight₁`: the exponent bound for a given left
-  inverse `T`.
-* `TauCeti.NumberField.SUnit.exists_abs_le_mul_logHeight₁`: for multiplicatively independent
-  elements `γ j` of `K` which are units outside `S`, some `κ ≥ 0` bounds every exponent `|z j|`
-  by `κ * logHeight₁ (ζ * ∏ i, γ i ^ z i)`.
+* {forward}`TauCeti.NumberField.SUnit.linearIndependent_logEmbedding`: multiplicatively independent
+  $`S`-units have $`\mathbb{R}`-linearly independent $`S`-logarithmic images.
+* {forward}`TauCeti.NumberField.SUnit.linearIndependent_logEmbedding_pi`: the corresponding
+  independence statement for tuples of $`S`-units modulo coordinatewise torsion.
+* {forward}`TauCeti.NumberField.SUnit.abs_le_opNorm_mul_logHeight₁`: the exponent bound for a given
+  left inverse $`T`.
+* {forward}`TauCeti.NumberField.SUnit.exists_abs_le_mul_logHeight₁`: for multiplicatively
+  independent elements $`\gamma j` of $`K` which are units outside $`S`, some $`\kappa \ge 0` bounds
+  every exponent $`|z_j|` by
+  $`\kappa \cdot \operatorname{logHeight}_1(\zeta \cdot \prod_i \gamma_i^{z_i})`.
 
 ## References
 
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, Lemma 1.
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Lemma 5.9.
 -/
 
@@ -55,7 +61,7 @@ namespace TauCeti.NumberField.SUnit
 variable {K : Type*} [Field K] [NumberField K] {S : Finset (HeightOneSpectrum (𝓞 K))}
   {ι : Type*} [Fintype ι]
 
-/-- Tuples of `S`-units independent modulo coordinatewise torsion have real-linearly
+/-- Tuples of {lean}`S`-units independent modulo coordinatewise torsion have real-linearly
 independent logarithmic images. -/
 theorem linearIndependent_logEmbedding_pi {κ : Type*} [Finite κ]
     (S : Finset (HeightOneSpectrum (𝓞 K)))
@@ -95,9 +101,9 @@ theorem linearIndependent_logEmbedding_pi {κ : Type*} [Finite κ]
   rw [Real.finrank_eq_int_finrank_of_discrete hdisc]
   exact linearIndependent_iff_card_eq_finrank_span.mp hℤ
 
-/-- **Multiplicatively independent `S`-units have linearly independent logarithms.** If no
-product `∏ j, γ j ^ z j` with `z ≠ 0` is torsion, then the `S`-logarithmic images of the `γ j`
-are linearly independent over `ℝ`. -/
+/-- *Multiplicatively independent {lean}`S`-units have linearly independent logarithms.* If no
+product $`\prod_j \gamma_j^{z_j}` with $`z \ne 0` is torsion, then the {lean}`S`-logarithmic images
+of the $`\gamma j` are linearly independent over $`\mathbb{R}`. -/
 theorem linearIndependent_logEmbedding {γ : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K}
     (hγ : ∀ z : ι → ℤ,
       ∏ j, γ j ^ z j ∈ CommGroup.torsion ((S : Set (HeightOneSpectrum (𝓞 K))).unit K) → z = 0) :
@@ -106,9 +112,11 @@ theorem linearIndependent_logEmbedding {γ : ι → (S : Set (HeightOneSpectrum 
     (linearIndependent_logEmbedding_pi S (γ := fun j _ ↦ γ j) fun z hz ↦ hγ z (hz ()))
 
 open Classical in
-/-- **Exponent bound for `S`-units.** Let `T` be a continuous left inverse of the map
-`z ↦ ∑ j, z j • ℓ(γ j)`, where `ℓ` is the `S`-logarithmic embedding. If `ζ` is torsion, then for
-every `z ∈ ℤ^ι` and every `j`, `|z j| ≤ ‖T‖ * logHeight₁ (ζ * ∏ i, γ i ^ z i)`. -/
+/-- *Exponent bound for {lean}`S`-units.* Let {lean}`T` be a continuous left inverse of the map
+$`z \mapsto \sum_j z_j \cdot \mathcal{l}(\gamma_j)`, where $`\mathcal{l}` is the
+{lean}`S`-logarithmic embedding. If {lean}`ζ` is torsion, then for every $`z \in \mathbb{Z}^{\iota}`
+and every {lean}`j`,
+$`|z_j| \le \|T\| \cdot \operatorname{logHeight}_1(\zeta \cdot \prod_i \gamma_i^{z_i})`. -/
 theorem abs_le_opNorm_mul_logHeight₁ {γ : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K}
     {T : logSpace S →L[ℝ] ι → ℝ}
     (hT : ∀ z : ι → ℝ, T (∑ j, z j • logEmbedding S (Additive.ofMul (γ j))) = z)
@@ -127,13 +135,15 @@ theorem abs_le_opNorm_mul_logHeight₁ {γ : ι → (S : Set (HeightOneSpectrum 
     _ ≤ ‖T‖ * logHeight₁ ((x : Kˣ) : K) :=
         mul_le_mul_of_nonneg_left (norm_logEmbedding_le_logHeight₁ S x) (norm_nonneg T)
 
-/-- **Exponent–height bound for finitely generated groups.** Let `γ j` be nonzero elements of a
-number field `K` with absolute value `1` at every finite place outside a finite set `S`, and
-multiplicatively independent: `∏ j, γ j ^ z j` is a root of unity only for `z = 0`. Then there is
-`κ ≥ 0` such that `|z j| ≤ κ * logHeight₁ (ζ * ∏ i, γ i ^ z i)` for every root of unity `ζ`,
-every `z ∈ ℤ^ι` and every `j`. One may take for `κ` the operator norm of any continuous left
-inverse of `z ↦ ∑ j, z j • ℓ(γ j)`, where `ℓ` is the `S`-logarithmic embedding; see
-`abs_le_opNorm_mul_logHeight₁`. -/
+/-- *Exponent–height bound for finitely generated groups.* Let $`\gamma j` be nonzero elements of a
+number field {lean}`K` with absolute value $`1` at every finite place outside a finite set
+{lean}`S`, and multiplicatively independent: $`\prod_j \gamma_j^{z_j}` is a root of unity only for
+$`z = 0`. Then there is $`\kappa \ge 0` such that
+$`|z_j| \le \kappa \cdot \operatorname{logHeight}_1(\zeta \cdot \prod_i \gamma_i^{z_i})` for every
+root of unity $`\zeta`, every $`z \in \mathbb{Z}^{\iota}` and every $`j`. One may take for $`\kappa`
+the operator norm of any continuous left inverse of
+$`z \mapsto \sum_j z_j \cdot \mathcal{l}(\gamma_j)`, where $`\mathcal{l}` is the
+{lean}`S`-logarithmic embedding; see {name}`abs_le_opNorm_mul_logHeight₁`. -/
 theorem exists_abs_le_mul_logHeight₁ {γ : ι → K} (hγ0 : ∀ j, γ j ≠ 0)
     (hγS : ∀ j, ∀ v ∉ S, HeightOneSpectrum.adicAbv K v (γ j) = 1)
     (hγ : ∀ z : ι → ℤ, IsOfFinOrder (∏ j, γ j ^ z j) → z = 0) :

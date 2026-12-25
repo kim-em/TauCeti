@@ -8,27 +8,36 @@ module
 public import Mathlib.Data.Finsupp.Order
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selected multidegrees and degree allocation for theta couplings
 
-A coupling monomial consumes `q` degrees at its source and one degree at its partner.
-The multiplicities determine a source multidegree `couplingSourceDegree` and a partner
-multidegree `couplingPartnerDegree`. The sharp coefficient uses `couplingPairDegree` to
-place them in two separate copies of the variables. Identifying those copies adds the
-two multidegrees, giving the total cost used in the allocation bounds below.
+A coupling monomial consumes $`q` degrees at its source and one degree at its partner. The
+multiplicities determine a source multidegree
+{forward (full := TauCeti.couplingSourceDegree)}`couplingSourceDegree` and a partner multidegree
+{forward (full := TauCeti.couplingPartnerDegree)}`couplingPartnerDegree`. The sharp coefficient uses
+{forward (full := TauCeti.couplingPairDegree)}`couplingPairDegree` to place them in two separate
+copies of the variables. Identifying those copies adds the two multidegrees, giving the total cost
+used in the allocation bounds below.
 
 When the couplings form a matching with disjoint source and partner sets, the available
 multidegree bounds each multiplicity independently. For a near pair of long places both
-available degrees lie between `b` and `2b`, so the source alone limits the multiplicity
-of a coupling with exponent `q = p^e ≥ 2`.
+available degrees lie between $`b` and $`2b`, so the source alone limits the multiplicity
+of a coupling with exponent $`q = p^e \ge 2`.
 
-The three selected multidegrees generalize `New.powerDegree`, `New.partnerDegree` and
-`New.pairExponent` in `grh/src/New/Derivatives/Sharpness/Couplings.lean` of lsernau/grh-lean
-at `72fead1` to arbitrary source and partner maps and natural number weights.
+The three selected multidegrees generalize the source's power degree, the source's partner degree
+and the source's pair exponent in
+[grh/src/New/Derivatives/Sharpness/Couplings.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/Couplings.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1) to arbitrary
+source and partner maps and natural number weights.
 
-The near-pair allocation is from `New.Data.powerDegree_add_partnerDegree_le_of_isNearPair` in
-`grh/src/New/Derivatives/Sharpness/Cases.lean` of lsernau/grh-lean at `72fead1`.
+The near-pair allocation is from the source's lemma bounding the power degree plus the partner
+degree of a near pair in
+[grh/src/New/Derivatives/Sharpness/Cases.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/Cases.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -42,7 +51,7 @@ open Finsupp Function
 variable {ι σ : Type*} [Fintype ι]
 
 /-- The multidegree spent at the sources of the couplings. Each occurrence of coupling
-`i` contributes `q i` at its source, with `q i = p ^ e i` for a selected exponent `e i`. -/
+$`i` contributes $`q(i)` at its source, with $`q i = p^e i` for a selected exponent $`e(i)`. -/
 noncomputable def couplingSourceDegree (src : ι → σ) (q j : ι → ℕ) : σ →₀ ℕ :=
   ∑ i, j i • single (src i) (q i)
 
@@ -51,8 +60,8 @@ theorem couplingSourceDegree_def (src : ι → σ) (q j : ι → ℕ) :
     couplingSourceDegree src q j = ∑ i, j i • single (src i) (q i) := by
   rfl
 
-/-- The multidegree spent at the partners. Each occurrence of coupling `i` contributes
-one at its partner `dst i`. -/
+/-- The multidegree spent at the partners. Each occurrence of coupling $`i` contributes
+one at its partner $`\operatorname{dst}(i)`. -/
 noncomputable def couplingPartnerDegree (dst : ι → σ) (j : ι → ℕ) : σ →₀ ℕ :=
   ∑ i, j i • single (dst i) 1
 
@@ -85,7 +94,7 @@ theorem couplingSourceDegree_add_couplingPartnerDegree (src dst : ι → σ) (q 
 end Selected
 
 /-- For disjoint couplings the total multidegree fits exactly when each multiplicity
-fits both its source and its partner. The costs `q i` count degrees at the source. -/
+fits both its source and its partner. The costs $`q(i)` count degrees at the source. -/
 theorem sum_couplingDegrees_le_iff {ι σ : Type*} [Fintype ι] (src dst : ι ↪ σ)
     (hdisj : Disjoint (Set.range src) (Set.range dst)) (q j : ι → ℕ) (l : σ →₀ ℕ) :
     (∑ i, (Finsupp.single (src i) (q i * j i) + Finsupp.single (dst i) (j i))) ≤ l ↔
@@ -98,9 +107,9 @@ theorem sum_couplingDegrees_le_iff {ι σ : Type*} [Fintype ι] (src dst : ι �
     Finsupp.sum_single_le_iff_of_injective hinj (Sum.elim (fun i ↦ q i * j i) j)
       (l := l) (fun _ ↦ Nat.zero_le _)
 
-/-- For disjoint near pairs, use each coupling `z_src^q * z_dst` as many times as
-its source degree permits. The partner has room for all of those copies: the source
-degree is at most `2b`, the partner degree at least `b`, and `q` is at least two. -/
+/-- For disjoint near pairs, use each coupling $`z_{\mathrm{src}}^q \cdot z_{\mathrm{dst}}` as many
+times as its source degree permits. The partner has room for all of those copies: the source degree
+is at most $`2b`, the partner degree at least {lean}`b`, and {lean}`q` is at least two. -/
 theorem sum_couplingDegrees_le_of_bounds {ι σ : Type*} [Fintype ι] (src dst : ι ↪ σ)
     (hdisj : Disjoint (Set.range src) (Set.range dst)) (q : ι → ℕ) (hq : ∀ i, 2 ≤ q i)
     (l : σ →₀ ℕ) {b : ℕ} (hsrc : ∀ i, l (src i) ≤ 2 * b) (hdst : ∀ i, b ≤ l (dst i)) :

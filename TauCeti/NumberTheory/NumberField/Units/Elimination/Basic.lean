@@ -11,26 +11,30 @@ public import TauCeti.NumberTheory.NumberField.Index.Discriminant
 import TauCeti.NumberTheory.NumberField.Units.Normalization
 import TauCeti.NumberTheory.NumberField.Units.PrimeDegree
 import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination certificates for fundamental units
 
-A certificate eliminates each polynomial in `unitCandidates K B` either by excluding real roots
-in `(1, B)` or by excluding it as the minimal polynomial of an integral primitive element of `K`.
-The field test can be discharged by the index–discriminant formula. These are proofs of the tests,
-not Boolean assertions about an unchecked root-finding procedure.
+A certificate eliminates each polynomial in $`\operatorname{unitCandidates}(K, B)` either by
+excluding real roots in $`(1, B)` or by excluding it as the minimal polynomial of an integral
+primitive element of $`K`. The field test can be discharged by the index–discriminant formula. These
+are proofs of the tests, not Boolean assertions about an unchecked root-finding procedure.
 
 In a number field of unit rank one with a real place, whose degree is then prime, a certificate
 excludes every unit in the selected real interval, yielding the regulator lower bound
-`log B ≤ regulator K` for `B > 0` (`UnitCandidateEliminationCertificate.log_le_regulator`). With
-`B = w u > 1`, normalization also proves that `u` generates the units modulo torsion. The
+$`\log B \le \operatorname{regulator}(K)` for $`B > 0`
+({forward (full := TauCeti.NumberField.Units.UnitCandidateEliminationCertificate.log_le_regulator)}`UnitCandidateEliminationCertificate.log_le_regulator`).
+With $`B = w(u) > 1`, normalization also proves that $`u` generates the units modulo torsion. The
 certificate does not depend on a choice of real place: the root test excludes all real roots in the
 interval, and soundness can be applied at any real place.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §5.7, for unit search.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2, for the index–discriminant formula.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §5.7, for unit search.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2, for the index–discriminant formula.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace TauCeti.NumberField.Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Every candidate polynomial is excluded either by its real roots in `(1, B)` or as a minimal
-polynomial of an integral primitive element of `K`. -/
+/-- Every candidate polynomial is excluded either by its real roots in $`(1, B)` or as a minimal
+polynomial of an integral primitive element of {lean}`K`. -/
 def UnitCandidateEliminationCertificate (K : Type*) [Field K] [NumberField K] (B : ℝ) : Prop :=
   ∀ f ∈ unitCandidates K B,
     (∀ x ∈ Set.Ioo (1 : ℝ) B, aeval x f ≠ 0) ∨
@@ -76,8 +80,8 @@ theorem of_discr {B : ℝ}
     exact hdiscr θ.index θ.index_pos
       (heq ▸ θ.discr_minpoly_eq_index_sq_mul_discr)
 
-/-- A certificate excludes all units with real image strictly between `1` and `B`, provided the
-unit rank is one. -/
+/-- A certificate excludes all units with real image strictly between $`1` and {lean}`B`, provided
+the unit rank is one. -/
 theorem no_unit_between_real {B : ℝ} (h : UnitCandidateEliminationCertificate K B)
     (hr : rank K = 1) {w : InfinitePlace K} (hw : w.IsReal) :
     ¬ ∃ v : (𝓞 K)ˣ,
@@ -98,8 +102,8 @@ theorem no_unit_between_real {B : ℝ} (h : UnitCandidateEliminationCertificate 
     exact hfield ⟨v, adjoin_eq_top_of_finrank_prime
       (finrank_prime_of_rank_eq_one_of_isReal hr hw) hnot⟩ rfl
 
-/-- In unit rank one with a real infinite place, an elimination certificate at `B > 0` implies
-`log B ≤ regulator K`. -/
+/-- In unit rank one with a real infinite place, an elimination certificate at $`B > 0` implies
+$`\log B \le \operatorname{regulator}(K)`. -/
 theorem log_le_regulator {B : ℝ} (h : UnitCandidateEliminationCertificate K B)
     (hr : rank K = 1) {w : InfinitePlace K} (hw : w.IsReal) (hB : 0 < B) :
     Real.log B ≤ regulator K := by
@@ -113,7 +117,7 @@ theorem log_le_regulator {B : ℝ} (h : UnitCandidateEliminationCertificate K B)
   obtain ⟨ε, δ, -, hlo, hhi⟩ := exists_normalized_unit_between B u w hw hB hne hlt
   exact h.no_unit_between_real hr hw ⟨ε.val * δ, hlo, hhi⟩
 
-/-- **Soundness of unit-candidate elimination.** A unit expanding at a real place generates
+/-- *Soundness of unit-candidate elimination.* A unit expanding at a real place generates
 modulo torsion if every candidate below its absolute value has been eliminated. -/
 theorem sound {u : (𝓞 K)ˣ} {w : InfinitePlace K}
     (h : UnitCandidateEliminationCertificate K (w u))

@@ -9,17 +9,19 @@ public import TauCeti.NumberTheory.Padics.Complex.AlmostCRep
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.Exact
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.Extension
 
+set_option doc.verso true
+
 /-!
-# Almost-split extensions of almost `ℂ_p`-representations
+# Almost-split extensions of almost $`\mathbb{C}_p`-representations
 
 Given presentations of the two ends of an almost-split extension, the middle term has a
 presentation whose dimension and signed height are the sums of the corresponding integers.
-In particular the middle term is an almost `ℂ_p`-representation. These statements concern
+In particular the middle term is an almost $`\mathbb{C}_p`-representation. These statements concern
 the given presentations and use no independence theorem for dimension or height.
 
 ## References
 
-* J.-M. Fontaine, *Presque C_p-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque C\_p-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), §1.4, Théorème D(i) and §5.2.
 -/
 
@@ -44,8 +46,8 @@ theorem exists_almostIso_padicComplexPow_of_isAlmostSplit (hS : exactStructure.C
   obtain ⟨e, he⟩ := hs.exists_almostIso_prod hi hex
   exact ⟨(e.trans (a.prod b)).trans (.ofIso (padicComplexPowAddIso p K m n).symm), by simp [he]⟩
 
-/-- **Fontaine's almost-split extension criterion, sufficient direction.** An almost-split
-extension of almost `ℂ_p`-representations is an almost `ℂ_p`-representation. -/
+/-- *Fontaine's almost-split extension criterion, sufficient direction.* An almost-split
+extension of almost $`\mathbb{C}_p`-representations is an almost $`\mathbb{C}_p`-representation. -/
 theorem isAlmostCRep_of_isAlmostSplit (hS : exactStructure.Conflation S)
     (hs : IsAlmostSplit S.g) (h₁ : IsAlmostCRep p K S.X₁) (h₃ : IsAlmostCRep p K S.X₃) :
     IsAlmostCRep p K S.X₂ := by

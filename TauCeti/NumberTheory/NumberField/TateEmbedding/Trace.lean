@@ -7,45 +7,53 @@ module
 
 public import TauCeti.NumberTheory.NumberField.TateEmbedding.Basic
 import TauCeti.NumberTheory.NumberField.ComplexEmbedding.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and trace between embedding Tate spaces
 
-Let `E/F` be an extension of fields and `k` a natural number. Complex embeddings of `E` restrict to
-complex embeddings of `F`, which gives two real linear maps between the embedding Tate spaces of
-`TauCeti.NumberTheory.NumberField.TateEmbedding.Basic`:
+Let $`E/F` be an extension of fields and $`k` a natural number. Complex embeddings of $`E` restrict
+to complex embeddings of $`F`, which gives two real linear maps between the embedding Tate spaces of
+{module}`TauCeti.NumberTheory.NumberField.TateEmbedding.Basic`:
 
-* the *restriction* `R : tateEmbeddingSpace F k → tateEmbeddingSpace E k`, `(R v) τ = v (τ|F)`,
-  defined more generally along any ring homomorphism `F →+* E`;
-* the *trace* `T : tateEmbeddingSpace E k → tateEmbeddingSpace F k`, `(T w) σ = ∑_{τ|F = σ} w τ`,
-  summing over all complex embeddings of the number field `E` that extend `σ`.
+* the _restriction_
+  $`R : \operatorname{tateEmbeddingSpace}(F, k) \to \operatorname{tateEmbeddingSpace}(E, k)`,
+  $`(R v) \tau = v (\tau|F)`, defined more generally along any ring homomorphism from $`F` to $`E`;
+* the _trace_
+  $`T : \operatorname{tateEmbeddingSpace}(E, k) \to \operatorname{tateEmbeddingSpace}(F, k)`,
+  $`(T w) \sigma = \sum_{\tau|F = \sigma} w \tau`, summing over all complex embeddings of the number
+  field $`E` that extend $`\sigma`.
 
 Both maps preserve the embedding Tate lattices and compose in towers, and since a finite extension
-has exactly `[E : F]` complex embeddings over each complex embedding of `F`, `T ∘ R = [E : F]`.
-For `k = n - 1` these are the maps of target spaces `Vₙ(F) ⇄ Vₙ(E)` that accompany restriction
-and transfer in the algebraic K-theory of number fields under Borel's regulator; the trace is the
-embedding sum of Burgos, Definition 10.8.
+has exactly $`[E : F]` complex embeddings over each complex embedding of $`F`,
+$`T \circ R = [E : F]`. For $`k = n - 1` these are the maps of target spaces
+$`V_n(F) \rightleftarrows V_n(E)` that accompany restriction and transfer in the algebraic K-theory
+of number fields under Borel's regulator; the trace is the embedding sum of Burgos, Definition 10.8.
 
 ## Main definitions
 
-* `TauCeti.NumberField.tateEmbeddingRestrict f k`: restriction along `f : F →+* E`.
-* `TauCeti.NumberField.tateEmbeddingTrace F E k`: the sum over the embeddings of `E` above each
-  embedding of `F`.
+* {forward}`TauCeti.NumberField.tateEmbeddingRestrict` applied to $`f` and $`k`: restriction along
+  $`f`, a ring homomorphism from $`F` to $`E`.
+* {forward}`TauCeti.NumberField.tateEmbeddingTrace` applied to $`F`, $`E` and $`k`: the sum over the
+  embeddings of $`E` above each embedding of $`F`.
 
 ## Main results
 
-* `TauCeti.NumberField.tateEmbeddingRestrict_mem_tateEmbeddingLattice`,
-  `TauCeti.NumberField.tateEmbeddingTrace_mem_tateEmbeddingLattice`: both maps preserve the
+* {forward}`TauCeti.NumberField.tateEmbeddingRestrict_mem_tateEmbeddingLattice`,
+  {forward}`TauCeti.NumberField.tateEmbeddingTrace_mem_tateEmbeddingLattice`: both maps preserve the
   embedding Tate lattices.
-* `TauCeti.NumberField.tateEmbeddingTrace_tateEmbeddingRestrict`: `T (R v) = [E : F] • v`.
-* `TauCeti.NumberField.tateEmbeddingRestrict_comp`,
-  `TauCeti.NumberField.tateEmbeddingTrace_comp_tateEmbeddingTrace`: restriction and trace compose
-  in towers; `TauCeti.NumberField.tateEmbeddingRestrict_id` and
-  `TauCeti.NumberField.tateEmbeddingTrace_self` treat the identity extension.
+* {forward}`TauCeti.NumberField.tateEmbeddingTrace_tateEmbeddingRestrict`:
+  $`T(R(v)) = [E : F] \cdot v`.
+* {forward}`TauCeti.NumberField.tateEmbeddingRestrict_comp`,
+  {forward}`TauCeti.NumberField.tateEmbeddingTrace_comp_tateEmbeddingTrace`: restriction and trace
+  compose in towers; {forward}`TauCeti.NumberField.tateEmbeddingRestrict_id` and
+  {forward}`TauCeti.NumberField.tateEmbeddingTrace_self` treat the identity extension.
 
 ## References
 
-* J. I. Burgos Gil, *The regulators of Beilinson and Borel*, CRM Monograph Series 15, American
+* J. I. Burgos Gil, _The regulators of Beilinson and Borel_, CRM Monograph Series 15, American
   Mathematical Society, 2002, Definition 10.8.
 -/
 
@@ -61,9 +69,11 @@ variable {F E L : Type*} [Field F] [Field E] [Field L]
 
 section Restrict
 
-/-- Restriction along a ring homomorphism `f : F →+* E`: the value of `tateEmbeddingRestrict f k v`
-at a complex embedding `τ` of `E` is the value of `v` at `τ ∘ f`. For a field extension `E/F` and
-`f = algebraMap F E` this is the restriction map `Vₙ(F) → Vₙ(E)` with `k = n - 1`. -/
+/-- Restriction along a ring homomorphism {lean}`f : F →+* E`: the value of
+$`\operatorname{tateEmbeddingRestrict}(f, k, v)` at a complex embedding $`\tau` of {lean}`E` is the
+value of $`v` at $`\tau \circ f`. For a field extension $`E/F` and
+$`f = \operatorname{algebraMap}(F, E)` this is the restriction map $`V_n(F) \to V_n(E)` with
+$`k = n - 1`. -/
 def tateEmbeddingRestrict (f : F →+* E) (k : ℕ) :
     tateEmbeddingSpace F k →ₗ[ℝ] tateEmbeddingSpace E k where
   toFun v := ⟨fun τ ↦ (v : (F →+* ℂ) → ℂ) (τ.comp f), mem_tateEmbeddingSpace_iff.mpr
@@ -86,7 +96,7 @@ theorem tateEmbeddingCoord_tateEmbeddingRestrict (v : tateEmbeddingSpace F k) (�
       tateEmbeddingCoord F k (τ.comp f) v := by
   simp [tateEmbeddingCoord_apply]
 
-/-- Restriction maps the embedding Tate lattice of `F` into that of `E`. -/
+/-- Restriction maps the embedding Tate lattice of {lean}`F` into that of {lean}`E`. -/
 theorem tateEmbeddingRestrict_mem_tateEmbeddingLattice {v : tateEmbeddingSpace F k}
     (hv : v ∈ tateEmbeddingLattice F k) :
     tateEmbeddingRestrict f k v ∈ tateEmbeddingLattice E k :=
@@ -120,8 +130,8 @@ section Trace
 variable (F E) [Algebra F E] [NumberField E]
 
 open scoped Classical in
-/-- The sum of a function on the complex embeddings of `E` over the embeddings above each complex
-embedding of `F`. -/
+/-- The sum of a function on the complex embeddings of {lean}`E` over the embeddings above each
+complex embedding of {lean}`F`. -/
 private def traceFun (w : (E →+* ℂ) → ℂ) (σ : F →+* ℂ) : ℂ :=
   ∑ τ with τ.comp (algebraMap F E) = σ, w τ
 
@@ -137,9 +147,10 @@ private theorem traceFun_mem {k : ℕ} (w : tateEmbeddingSpace E k) :
   · simp only [traceFun, ComplexEmbedding.sum_filter_comp_algebraMap_eq_conjugate, hw₂, map_sum]
 
 variable (F E) in
-/-- The trace from the embedding Tate space of a number field `E` to that of `F`: its value at a
-complex embedding `σ` of `F` is the sum of the values at all complex embeddings of `E` extending
-`σ`. For `k = n - 1` this is the trace map `Vₙ(E) → Vₙ(F)`. -/
+/-- The trace from the embedding Tate space of a number field {lean}`E` to that of {lean}`F`: its
+value at a complex embedding $`\sigma` of {lean}`F` is the sum of the values at all complex
+embeddings of {lean}`E` extending $`\sigma`. For $`k = n - 1` this is the trace map
+$`V_n(E) \to V_n(F)`. -/
 def tateEmbeddingTrace (k : ℕ) : tateEmbeddingSpace E k →ₗ[ℝ] tateEmbeddingSpace F k where
   toFun w := ⟨traceFun F E w, traceFun_mem w⟩
   map_add' w w' := by
@@ -165,7 +176,7 @@ theorem tateEmbeddingCoord_tateEmbeddingTrace (w : tateEmbeddingSpace E k) (σ :
       ∑ τ with τ.comp (algebraMap F E) = σ, tateEmbeddingCoord E k τ w := by
   simp [tateEmbeddingCoord_apply, tateEmbeddingTrace_apply, Finset.sum_div]
 
-/-- The trace maps the embedding Tate lattice of `E` into that of `F`. -/
+/-- The trace maps the embedding Tate lattice of {lean}`E` into that of {lean}`F`. -/
 theorem tateEmbeddingTrace_mem_tateEmbeddingLattice {w : tateEmbeddingSpace E k}
     (hw : w ∈ tateEmbeddingLattice E k) :
     tateEmbeddingTrace F E k w ∈ tateEmbeddingLattice F k := by
@@ -175,7 +186,7 @@ theorem tateEmbeddingTrace_mem_tateEmbeddingLattice {w : tateEmbeddingSpace E k}
   exact ⟨∑ τ with τ.comp (algebraMap F E) = σ, m τ,
     by simp [tateEmbeddingTrace_apply, hm, Finset.sum_mul]⟩
 
-/-- The trace of a restriction is multiplication by the degree: `T (R v) = [E : F] • v`. -/
+/-- The trace of a restriction is multiplication by the degree: $`T(R(v)) = [E : F] \cdot v`. -/
 @[simp]
 theorem tateEmbeddingTrace_tateEmbeddingRestrict (v : tateEmbeddingSpace F k) :
     tateEmbeddingTrace F E k (tateEmbeddingRestrict (algebraMap F E) k v) = finrank F E • v := by
@@ -196,7 +207,7 @@ theorem tateEmbeddingTrace_self [NumberField F] : tateEmbeddingTrace F F k = Lin
 
 variable [Algebra E L] [Algebra F L] [IsScalarTower F E L] [NumberField L]
 
-/-- The trace in a tower `L/E/F` is the composite of the traces. -/
+/-- The trace in a tower $`L/E/F` is the composite of the traces. -/
 @[simp]
 theorem tateEmbeddingTrace_tateEmbeddingTrace (w : tateEmbeddingSpace L k) :
     tateEmbeddingTrace F E k (tateEmbeddingTrace E L k w) = tateEmbeddingTrace F L k w := by
@@ -205,7 +216,7 @@ theorem tateEmbeddingTrace_tateEmbeddingTrace (w : tateEmbeddingSpace L k) :
   simp [tateEmbeddingTrace_apply, ComplexEmbedding.sum_filter_comp_algebraMap_eq_tower]
 
 variable (F E L k) in
-/-- The trace in a tower `L/E/F` is the composite of the traces. -/
+/-- The trace in a tower $`L/E/F` is the composite of the traces. -/
 theorem tateEmbeddingTrace_comp_tateEmbeddingTrace :
     (tateEmbeddingTrace F E k).comp (tateEmbeddingTrace E L k) = tateEmbeddingTrace F L k :=
   LinearMap.ext tateEmbeddingTrace_tateEmbeddingTrace

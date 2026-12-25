@@ -8,42 +8,46 @@ module
 public import TauCeti.NumberTheory.NumericalSemigroup.Apery
 public import Mathlib.Data.Nat.Nth
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric numerical semigroups
 
-Write `C` for the conductor of a numerical semigroup `S`, so that `F = C - 1` is its Frobenius
-number. The reflection `x ↦ C - 1 - x` of `{0, …, C - 1}` sends every element of `S` below `C`
-to a gap, which gives the inequality `C ≤ 2 g` of
-`AddSubmonoid.numericalConductor_le_two_mul_numericalGenus`, where `g` is the genus.
+Write $`C` for the conductor of a numerical semigroup $`S`, so that $`F = C - 1` is its Frobenius
+number. The reflection $`x \mapsto C - 1 - x` of $`\{0, \ldots, C - 1\}` sends every element of $`S`
+below $`C` to a gap, which gives the inequality $`C \le 2 g` of
+{name}`AddSubmonoid.numericalConductor_le_two_mul_numericalGenus`, where $`g` is the genus.
 
-`S` is *symmetric* when the reflection also sends every gap into `S`, that is when for every
-integer `x ∉ S` (negative integers included) one has `F - x ∈ S`. Symmetric semigroups are
-exactly those with `2 g = C`, so their Frobenius number is odd. With respect to any
-`0 < n ∈ S`, symmetry is read off the Apéry set `Ap(S, n)`, whose largest element is `C + n - 1`:
-`S` is symmetric exactly when `w ↦ C + n - 1 - w` maps `Ap(S, n)` to itself, that is when the
-elements `a₀ < a₁ < ⋯ < a_{n - 1}` of `Ap(S, n)` satisfy `a_i + a_{n - 1 - i} = a_{n - 1}`.
+$`S` is _symmetric_ when the reflection also sends every gap into $`S`, that is when for every
+integer $`x \notin S` (negative integers included) one has $`F - x \in S`. Symmetric semigroups are
+exactly those with $`2 g = C`, so their Frobenius number is odd. With respect to any $`0 < n \in S`,
+symmetry is read off the Apéry set $`\operatorname{Ap}(S, n)`, whose largest element is
+$`C + n - 1`: $`S` is symmetric exactly when $`w \mapsto C + n - 1 - w` maps
+$`\operatorname{Ap}(S, n)` to itself, that is when the elements $`a_0 < a_1 < \cdots < a_{n - 1}` of
+$`\operatorname{Ap}(S, n)` satisfy $`a_i + a_{n - 1 - i} = a_{n - 1}`.
 
 ## Main definitions
 
-* `AddSubmonoid.IsSymmetricNumericalSemigroup S`: `S` is a numerical semigroup and
-  `C - 1 - x ∈ S` for every gap `x`.
+* {forward_lean}`AddSubmonoid.IsSymmetricNumericalSemigroup S`: $`S` is a numerical semigroup and
+  $`C - 1 - x \in S` for every gap $`x`.
 
 ## Main results
 
-* `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`: the symmetry condition stated
-  for all integers `x ∉ S`, with the integer-valued Frobenius number.
-* `AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_two_mul_numericalGenus_eq`:
-  a numerical semigroup is symmetric if and only if `2 g = F + 1`.
-* `AddSubmonoid.IsSymmetricNumericalSemigroup.odd_numericalFrobenius`: a symmetric numerical
-  semigroup has odd Frobenius number.
-* `AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet` and
-  `AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_nth_add_nth`: the
-  Apéry-set criterion for symmetry.
+* {forward}`AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`: the symmetry condition
+  stated for all integers $`x \notin S`, with the integer-valued Frobenius number.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_two_mul_numericalGenus_eq`:
+  a numerical semigroup is symmetric if and only if $`2 g = F + 1`.
+* {forward}`AddSubmonoid.IsSymmetricNumericalSemigroup.odd_numericalFrobenius`: a symmetric
+  numerical semigroup has odd Frobenius number.
+* {forward}`AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet`
+  and {forward}`AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_nth_add_nth`:
+  the Apéry-set criterion for symmetry.
 
 ## References
 
-* A. Assi and P. A. García-Sánchez, *Numerical semigroups and applications* (2014),
+* A. Assi and P. A. García-Sánchez, _Numerical semigroups and applications_ (2014),
   §2, Proposition 43(i), Corollary 44(i) and Proposition 47.
 -/
 
@@ -56,10 +60,11 @@ variable {S : AddSubmonoid ℕ} {n : ℕ}
 /-! ### Symmetric numerical semigroups -/
 
 variable (S) in
-/-- A numerical semigroup `S` with conductor `C` is **symmetric** if `C - 1 - x ∈ S` for every
-gap `x`. Since `C - 1` is the Frobenius number `F`, this says that exactly one of `x` and
-`F - x` lies in `S` whenever `0 ≤ x ≤ F`; `isSymmetricNumericalSemigroup_iff_forall_int` states
-it as `F - x ∈ S` for every integer `x ∉ S`, the condition of Assi–García-Sánchez. -/
+/-- A numerical semigroup {lean}`S` with conductor $`C` is *symmetric* if $`C - 1 - x \in S` for
+every gap $`x`. Since $`C - 1` is the Frobenius number $`F`, this says that exactly one of $`x` and
+$`F - x` lies in {lean}`S` whenever $`0 \le x \le F`;
+{forward}`isSymmetricNumericalSemigroup_iff_forall_int` states it as $`F - x \in S` for every
+integer $`x \notin S`, the condition of Assi–García-Sánchez. -/
 def IsSymmetricNumericalSemigroup : Prop :=
   S.IsNumericalSemigroup ∧ ∀ x ∉ S, S.numericalConductor - 1 - x ∈ S
 
@@ -75,20 +80,20 @@ theorem IsSymmetricNumericalSemigroup.isNumericalSemigroup
     (h : S.IsSymmetricNumericalSemigroup) : S.IsNumericalSemigroup :=
   h.1
 
-/-- In a symmetric numerical semigroup with conductor `C`, the reflection `C - 1 - x` of a gap
-`x` lies in the semigroup. -/
+/-- In a symmetric numerical semigroup with conductor $`C`, the reflection $`C - 1 - x` of a gap
+{lean}`x` lies in the semigroup. -/
 theorem IsSymmetricNumericalSemigroup.numericalConductor_sub_one_sub_mem
     (h : S.IsSymmetricNumericalSemigroup) {x : ℕ} (hx : x ∉ S) :
     S.numericalConductor - 1 - x ∈ S :=
   h.2 x hx
 
-/-- `ℕ` is a symmetric numerical semigroup. -/
+/-- $`\mathbb{N}` is a symmetric numerical semigroup. -/
 @[simp]
 theorem isSymmetricNumericalSemigroup_top : (⊤ : AddSubmonoid ℕ).IsSymmetricNumericalSemigroup :=
   ⟨isNumericalSemigroup_top, fun x hx ↦ (hx (mem_top x)).elim⟩
 
-/-- A numerical semigroup with conductor `C` is symmetric if and only if, for every `x < C`,
-exactly one of `x` and `C - 1 - x` lies in it. -/
+/-- A numerical semigroup with conductor $`C` is symmetric if and only if, for every $`x < C`,
+exactly one of $`x` and $`C - 1 - x` lies in it. -/
 theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_mem_iff_notMem
     (h : S.IsNumericalSemigroup) :
     S.IsSymmetricNumericalSemigroup ↔
@@ -100,9 +105,9 @@ theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_mem_iff_notMem
   rw [Nat.sub_sub_self (by omega)] at this
   exact this.mpr hx
 
-/-- The symmetry condition of Assi–García-Sánchez: `S` is a symmetric numerical semigroup if and
-only if `F(S) - x ∈ S` for every integer `x ∉ S`, where `F(S)` is the integer-valued Frobenius
-number. No separate hypothesis that `S` is a numerical semigroup is needed. -/
+/-- The symmetry condition of Assi–García-Sánchez: {lean}`S` is a symmetric numerical semigroup if
+and only if $`F(S) - x \in S` for every integer $`x \notin S`, where $`F(S)` is the integer-valued
+Frobenius number. No separate hypothesis that {lean}`S` is a numerical semigroup is needed. -/
 theorem isSymmetricNumericalSemigroup_iff_forall_int :
     S.IsSymmetricNumericalSemigroup ↔
       ∀ x : ℤ, x ∉ ((↑) : ℕ → ℤ) '' S → S.numericalFrobenius - x ∈ ((↑) : ℕ → ℤ) '' S := by
@@ -129,8 +134,8 @@ theorem isSymmetricNumericalSemigroup_iff_forall_int :
     obtain ⟨m, hm, hmx⟩ := hgap hx
     rwa [show S.numericalConductor - 1 - x = m by omega]
 
-/-- **Symmetric semigroups are those of least genus**: a numerical semigroup `S` is symmetric
-if and only if `2 g(S) = C(S)`, that is `2 g(S) = F(S) + 1`. -/
+/-- *Symmetric semigroups are those of least genus*: a numerical semigroup {lean}`S` is symmetric
+if and only if $`2 g(S) = C(S)`, that is $`2 g(S) = F(S) + 1`. -/
 theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_two_mul_numericalGenus_eq
     (h : S.IsNumericalSemigroup) :
     S.IsSymmetricNumericalSemigroup ↔ 2 * S.numericalGenus = S.numericalConductor := by
@@ -169,13 +174,13 @@ theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_two_mul_numerical
     rw [Nat.sub_sub_self (by have := Set.mem_Iio.mp hs.2; omega)]
     exact hs.1
 
-/-- A symmetric numerical semigroup satisfies `2 g(S) = C(S)`, that is `2 g(S) = F(S) + 1`. -/
+/-- A symmetric numerical semigroup satisfies $`2 g(S) = C(S)`, that is $`2 g(S) = F(S) + 1`. -/
 theorem IsSymmetricNumericalSemigroup.two_mul_numericalGenus_eq
     (h : S.IsSymmetricNumericalSemigroup) : 2 * S.numericalGenus = S.numericalConductor :=
   (h.1.isSymmetricNumericalSemigroup_iff_two_mul_numericalGenus_eq).mp h
 
-/-- The Frobenius number of a symmetric numerical semigroup is odd. This includes `ℕ`, whose
-Frobenius number is `-1`. -/
+/-- The Frobenius number of a symmetric numerical semigroup is odd. This includes $`\mathbb{N}`,
+whose Frobenius number is $`-1`. -/
 theorem IsSymmetricNumericalSemigroup.odd_numericalFrobenius
     (h : S.IsSymmetricNumericalSemigroup) : Odd S.numericalFrobenius := by
   have h2 := congrArg (Nat.cast : ℕ → ℤ) h.two_mul_numericalGenus_eq
@@ -185,9 +190,10 @@ theorem IsSymmetricNumericalSemigroup.odd_numericalFrobenius
 
 /-! ### The Apéry-set criterion -/
 
-/-- **Apéry-set criterion for symmetry**: for a numerical semigroup `S` with conductor `C` and
-`0 < n ∈ S`, the semigroup is symmetric if and only if `w ↦ C + n - 1 - w` maps the Apéry set
-`Ap(S, n)` to itself. Here `C + n - 1` is the largest element of `Ap(S, n)`. -/
+/-- *Apéry-set criterion for symmetry*: for a numerical semigroup {lean}`S` with conductor $`C` and
+$`0 < n \in S`, the semigroup is symmetric if and only if $`w \mapsto C + n - 1 - w` maps the Apéry
+set $`\operatorname{Ap}(S, n)` to itself. Here $`C + n - 1` is the largest element of
+$`\operatorname{Ap}(S, n)`. -/
 theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet
     (h : S.IsNumericalSemigroup) (hn : n ∈ S) (hpos : n ≠ 0) :
     S.IsSymmetricNumericalSemigroup ↔
@@ -219,10 +225,10 @@ theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperyS
       rw [smul_eq_mul, Nat.mul_comm]; omega]
     exact S.add_mem (aperySet_subset (H w hw)) (S.nsmul_mem hn k)
 
-/-- **Apéry-set criterion for symmetry**, with the elements `a₀ < a₁ < ⋯ < a_{n - 1}` of the
-Apéry set `Ap(S, n)` listed in increasing order by `Nat.nth`: for a numerical semigroup `S` and
-`0 < n ∈ S`, the semigroup is symmetric if and only if `a_i + a_{n - 1 - i} = a_{n - 1}` for all
-`i < n`. -/
+/-- *Apéry-set criterion for symmetry*, with the elements $`a_0 < a_1 < \cdots < a_{n - 1}` of the
+Apéry set $`\operatorname{Ap}(S, n)` listed in increasing order by {name}`Nat.nth`: for a numerical
+semigroup {lean}`S` and $`0 < n \in S`, the semigroup is symmetric if and only if
+$`a_i + a_{n - 1 - i} = a_{n - 1}` for all $`i < n`. -/
 theorem IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_nth_add_nth
     (h : S.IsNumericalSemigroup) (hn : n ∈ S) (hpos : n ≠ 0) :
     S.IsSymmetricNumericalSemigroup ↔

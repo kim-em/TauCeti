@@ -13,6 +13,8 @@ import Mathlib.RingTheory.ClassGroup.Basic
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+
 /-!
 # Area of imaginary quadratic ideal lattices
 
@@ -21,9 +23,12 @@ identifies the mixed lattice of a fractional ideal with its image under either c
 without changing the measure. The resulting area formula also computes the area after arbitrary
 nonzero complex scaling, as used for ideal representatives of CM period lattices.
 
-The area statement is the one in `New.QuadField.area_eq_of_eq_scaledIdeal` in
-`Lib/CM/GoodReduction` of [grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
-Here it is deduced from Mathlib's covolume formula for the mixed ideal lattice.
+The area statement is the one in the source's lemma New.QuadField.area_eq_of_eq_scaledIdeal in the
+file Lib/CM/GoodReduction of [grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead1][grhlean-72fead1]. Here it is deduced from Mathlib's covolume formula for the mixed ideal
+lattice.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -37,7 +42,7 @@ variable {K : Type*} [Field K] [NumberField K] [IsTotallyComplex K]
 
 open scoped Classical in
 /-- For an imaginary quadratic field, the mixed embedding is any prescribed complex embedding
-followed by a volume-preserving real-linear identification of `ℂ` with the mixed space. -/
+followed by a volume-preserving real-linear identification of $`\mathbb{C}` with the mixed space. -/
 theorem exists_measurePreserving_complexEquiv (hK : finrank ℚ K = 2) (σ : K →+* ℂ) :
     ∃ e : mixedSpace K ≃L[ℝ] ℂ, MeasurePreserving e volume volume ∧
       ∀ x : K, e (mixedEmbedding K x) = σ x := by
@@ -80,8 +85,9 @@ theorem exists_measurePreserving_complexEquiv (hK : finrank ℚ K = 2) (σ : K �
       Complex.conjLIE.measurePreserving.comp he, fun x ↦ ?_⟩
     simp [happ, h, ComplexEmbedding.conjugate_coe_eq]
 
-/-- The area of the embedded ideal `σ(I)` scaled by `c` is `‖c‖² · N(I) · √|disc(K)| / 2`.
-No choice of periods or ideal basis is required. -/
+/-- The area of the embedded ideal $`\sigma(I)` scaled by {lean}`c` is
+$`\|c\|^2 \cdot N(I) \cdot \sqrt{|\operatorname{disc}(K)|} / 2`. No choice of periods or ideal basis
+is required. -/
 theorem covolume_smul_map_fractionalIdeal (hK : finrank ℚ K = 2) (σ : K →+* ℂ)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (c : ℂˣ) :
     ZLattice.covolume ((c : ℂ) • ((I : Submodule (𝓞 K) K).restrictScalars ℤ).map

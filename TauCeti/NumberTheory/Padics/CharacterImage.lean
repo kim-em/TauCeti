@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.UnitsDecomposition.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of compact p-adic unit characters
 
-The image of a continuous character of a compact group into `ℤ_pˣ` is finite or has an open
-subgroup topologically isomorphic to the additive `ℤ_p`, by the classification of closed
-subgroups of the p-adic units. This is the finite-or-one-dimensional character-image
+The image of a continuous character of a compact group into $`\mathbb{Z}_p^x` is finite or has an
+open subgroup topologically isomorphic to the additive $`\mathbb{Z}_p`, by the classification of
+closed subgroups of the p-adic units. This is the finite-or-one-dimensional character-image
 hypothesis in the Tate–Sen character criterion.
 
 ## Main result
 
-* `ContinuousMonoidHom.finite_range_or_exists_openSubgroup_padicInt_equiv`.
+* {forward}`ContinuousMonoidHom.finite_range_or_exists_openSubgroup_padicInt_equiv`.
 -/
 
 public section

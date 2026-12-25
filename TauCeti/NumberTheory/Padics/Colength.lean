@@ -11,27 +11,34 @@ public import TauCeti.Algebra.Module.Submodule.ColengthDvd
 
 import TauCeti.NumberTheory.Padics.Basic
 
+set_option doc.verso true
+
 /-!
 # Prime-adic determinant bounds from colength
 
-If a submodule has colength dividing `p ^ j` in a second submodule, every finite family in
+If a submodule has colength dividing $`p^j` in a second submodule, every finite family in
 that second submodule admits a matrix of row combinations in the first. Under any coefficient
-map to an algebraic closure of `ℚ_[p]`, the determinant of this matrix has norm at least
-`p ^ (-j)`. This turns a local colength bound into a determinant witness for comparing
+map to an algebraic closure of $`\mathbb{Q}_p`, the determinant of this matrix has norm at least
+$`p^{-j}`. This turns a local colength bound into a determinant witness for comparing
 covolumes at prime-adic embeddings.
 
-The local implication is used in `New.TwistedLattice.indexLe_of_colengthDvd` in
-`grh/src/New/Reduction/Lattices/TwistedLattice.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The local implication is used in
+{name (scope := "TauCeti.NumberTheory.Height.ColengthIndex")}`New.TwistedLattice.indexLe_of_colengthDvd`
+in [grh/src/New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace Submodule.ColengthDvd
 
-/-- Colength dividing `p ^ j` supplies a matrix of row combinations with determinant of
-prime-adic norm at least `p ^ (-d)` after a coefficient map, for any real budget `d ≥ j`.
-For an exact determinant on nonempty families, see `Submodule.ColengthDvd.exists_matrix_det_eq`. -/
+/-- Colength dividing $`p^j` supplies a matrix of row combinations with determinant of prime-adic
+norm at least $`p^{-d}` after a coefficient map, for any real budget $`d \ge j`. For an exact
+determinant on nonempty families, see {name}`Submodule.ColengthDvd.exists_matrix_det_eq`. -/
 theorem exists_matrix_rpow_le_norm_det {O V I : Type*} [CommRing O]
     [AddCommMonoid V] [Module O V] [Fintype I] [DecidableEq I]
     {M N : Submodule O V} {p : ℕ} [Fact p.Prime] {j : ℕ} {d : ℝ}

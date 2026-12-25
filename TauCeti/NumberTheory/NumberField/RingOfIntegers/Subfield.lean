@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic integers of a number field inside a larger field
 
-Let `L` be a field of characteristic zero and `K` an intermediate field of `L / ℚ` of finite
-degree over `ℚ`. The elements of `K` integral over `ℤ`, as the subring
-`(integralClosure ℤ L).toSubring ⊓ K.toSubfield.toSubring` of `L`, are the image of the ring of
-integers `𝓞 K` under the inclusion of `K`, so they form a finitely generated `ℤ`-module. For
-`L = ℂ` this is the coefficient ring of lattices cut out of a complex vector space by
-integrality conditions inside a number field, such as Deligne–Serre's lattice of modular forms
-whose expansions at every cusp lie in the integers of `ℚ(ζ_N)`.
+Let $`L` be a field of characteristic zero and $`K` an intermediate field of $`L / \mathbb{Q}` of
+finite degree over $`\mathbb{Q}`. The elements of $`K` integral over $`\mathbb{Z}`, as the subring
+$`\operatorname{integralClosure}(\mathbb{Z}, L) \cap K` of $`L` (an intersection of subrings), are
+the image of the ring of integers $`\mathcal{O} K` under the inclusion of $`K`, so they form a
+finitely generated $`\mathbb{Z}`-module. For $`L = \mathbb{C}` this is the coefficient ring of
+lattices cut out of a complex vector space by integrality conditions inside a number field, such as
+Deligne–Serre's lattice of modular forms whose expansions at every cusp lie in the integers of
+$`\mathbb{Q}(\zeta_N)`.
 
 ## Main results
 
-* `IntermediateField.instModuleFiniteIntIntegralClosureInfToSubfield`: the algebraic integers of an
-  intermediate field finite over `ℚ` form a finitely generated `ℤ`-module.
+* {forward}`IntermediateField.instModuleFiniteIntIntegralClosureInfToSubfield`: the algebraic
+  integers of an intermediate field finite over $`\mathbb{Q}` form a finitely generated
+  $`\mathbb{Z}`-module.
 -/
 
 public section
@@ -32,9 +37,9 @@ namespace IntermediateField
 
 variable {L : Type*} [Field L] [CharZero L]
 
-/-- In a field `L` of characteristic zero, the elements of an intermediate field `K` of `L / ℚ`
-finite over `ℚ` that are integral over `ℤ` form a finitely generated `ℤ`-module: they are the
-image of the ring of integers `𝓞 K`. -/
+/-- In a field {lean}`L` of characteristic zero, the elements of an intermediate field {lean}`K` of
+$`L / \mathbb{Q}` finite over $`\mathbb{Q}` that are integral over $`\mathbb{Z}` form a finitely
+generated $`\mathbb{Z}`-module: they are the image of the ring of integers {lean}`𝓞 K`. -/
 instance instModuleFiniteIntIntegralClosureInfToSubfield (K : IntermediateField ℚ L)
     [FiniteDimensional ℚ K] :
     Module.Finite ℤ ((integralClosure ℤ L).toSubring ⊓ K.toSubfield.toSubring : Subring L) := by

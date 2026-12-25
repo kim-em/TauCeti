@@ -10,22 +10,24 @@ public import TauCeti.NumberTheory.Padics.Cohomology.Basic
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # First continuous cohomology through a split coefficient projection
 
 For the additive p-adic integers and trivial coefficients on the retained summand, suppose every
 element of the projection kernel lies in the image of the generator minus the identity. Then first
 cohomology is that summand by evaluating the projected cocycle at one. This specializes
-`TauCeti.ContCohomology.H1.equivOfSplitProjectionOfDenseZpowers`.
+{name}`TauCeti.ContCohomology.H1.equivOfSplitProjectionOfDenseZpowers`.
 This is the split-coefficient calculation used with normalized trace projections in the
 cyclotomic Banach cohomology calculation.
 
 ## References
 
-* J. Tate, *p-divisible groups* (1967), §3.3.
-* O. Brinon and B. Conrad, *CMI notes on p-adic Hodge theory*, Proposition 14.3.3 and
+* J. Tate, _p-divisible groups_ (1967), §3.3.
+* O. Brinon and B. Conrad, _CMI notes on p-adic Hodge theory_, Proposition 14.3.3 and
   Theorem 14.3.4, pp. 253–254.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, §4.3.5,
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, §4.3.5,
   Proposition 4.46, pp. 105–106.
 -/
 
@@ -46,7 +48,7 @@ variable {p : ℕ} [Fact p.Prime] {M N : Type*}
 
 local notation "gen" => Multiplicative.ofAdd (1 : ℤ_[p])
 
-/-- For a `ℤ_p`-action with a split projection onto trivial coefficients, the first
+/-- For a $`\mathbb{Z}_p`-action with a split projection onto trivial coefficients, the first
 cohomology is the retained coefficient module when the image of the generator minus the
 identity contains the kernel of the projection. -/
 noncomputable def padicIntH1EquivOfSplitProjection

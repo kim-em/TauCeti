@@ -9,21 +9,28 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.PeriodAlgebra
 import TauCeti.NumberTheory.QuadraticOrder.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit congruences in imaginary quadratic fields
 
-Let `K` be an imaginary quadratic field (`[IsTotallyComplex K]`, `finrank ℚ K = 2`) of
-discriminant `D = discr K < 0`. Transporting `QuadraticAlgebra.ker_unitsMap_quotient_span_natCast`
-along the period-algebra presentation `exists_ringOfIntegers_periodAlgEquiv` shows that the kernel
-of `(𝓞 K)ˣ →* (𝓞 K ⧸ (N))ˣ` is `⊤` at `N = 1`, `Subgroup.zpowers (-1)` at `N = 2`, and `⊥` for
-`3 ≤ N` (`ker_unitsMap_ringOfIntegers_quotient_span_natCast`), uniformly for all imaginary
-quadratic fields including `D = -4` and `D = -3`.
+Let $`K` be an imaginary quadratic field ({name}`NumberField.IsTotallyComplex` $`K`,
+$`\operatorname{finrank}(\mathbb{Q}, K) = 2`) of discriminant $`D = \operatorname{discr}(K) < 0`.
+Transporting {name}`QuadraticAlgebra.ker_unitsMap_quotient_span_natCast` along the period-algebra
+presentation
+{name (full := TauCeti.NumberField.exists_ringOfIntegers_periodAlgEquiv)}`exists_ringOfIntegers_periodAlgEquiv`
+shows that the kernel of the monoid homomorphism
+$`(\mathcal{O}_K)^\times \to (\mathcal{O}_K / (N))^\times` is $`\top` at $`N = 1`,
+{name}`Subgroup.zpowers` of $`-1` at $`N = 2`, and $`\bot` for $`3 \le N`
+({forward (full := TauCeti.NumberField.ker_unitsMap_ringOfIntegers_quotient_span_natCast)}`ker_unitsMap_ringOfIntegers_quotient_span_natCast`),
+uniformly for all imaginary quadratic fields including $`D = -4` and $`D = -3`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 4.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 4.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -35,8 +42,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K]
 
-/-- Transport of `QuadraticAlgebra.ker_unitsMap_quotient_span_natCast` along a `ℤ`-algebra
-isomorphism `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ a b` of negative discriminant. -/
+/-- Transport of {name}`QuadraticAlgebra.ker_unitsMap_quotient_span_natCast` along a
+$`\mathbb{Z}`-algebra isomorphism {lean}`𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ a b` of negative discriminant.
+-/
 private theorem ker_unitsMap_ringOfIntegers_quotient_span_natCast_of_algEquiv {a b : ℤ}
     (e : 𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ a b) (hd : QuadraticAlgebra.discr a b < 0)
     {N : ℕ} (hN : N ≠ 0) :
@@ -67,9 +75,10 @@ private theorem ker_unitsMap_ringOfIntegers_quotient_span_natCast_of_algEquiv {a
       fun ⟨k, hk⟩ ↦ ⟨k, by simpa [heu] using congrArg eu hk⟩⟩
   · exact MonoidHom.ker_eq_bot_iff _ |>.mpr eu.injective
 
-/-- **Kernel of `(𝓞 K)ˣ →* (𝓞 K ⧸ (N))ˣ` in an imaginary quadratic field**: for `N ≠ 0`, the
-units of `𝓞 K` congruent to `1` modulo `(N)` form `⊤` at `N = 1`, `Subgroup.zpowers (-1)` at
-`N = 2`, and `⊥` for `3 ≤ N`. -/
+/-- *Kernel of the monoid homomorphism $`(\mathcal{O}_K)^\times \to (\mathcal{O}_K / (N))^\times` in
+an imaginary quadratic field*: for $`N \ne 0`, the units of {lean}`𝓞 K` congruent to $`1` modulo
+$`(N)` form $`\top` at $`N = 1`, {name}`Subgroup.zpowers` of $`-1` at $`N = 2`, and $`\bot` for
+$`3 \le N`. -/
 theorem ker_unitsMap_ringOfIntegers_quotient_span_natCast [NumberField K] [IsTotallyComplex K]
     (hK : finrank ℚ K = 2) {N : ℕ} (hN : N ≠ 0) :
     (Units.map (Ideal.Quotient.mk (Ideal.span {(N : 𝓞 K)}) :

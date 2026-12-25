@@ -9,32 +9,39 @@ public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import TauCeti.NumberTheory.NumberField.WorkedExamples.GaussianRationals.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The splitting of `5` in `ℚ(i)`
+# The splitting of $`5` in $`\mathbb{Q}(i)`
 
-For `K` generated over `ℚ` by an algebraic integer `θ` with `minpoly ℤ θ = X² + 1`, the rational
-prime `5 = (2 + θ)(2 − θ)` splits: the ideals `(2 + θ)` and `(2 − θ)` both have absolute norm
-`5`, they are distinct, and they are the only ideals of `𝓞 K` of absolute norm `5`. So two
-ideals of `ℚ(i)` share the norm `5`, the standard witness that regrouping ideal sums by norm is not
-compatible with pointwise products.
+For $`K` generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 + 1`, the rational prime
+$`5 = (2 + \theta)(2 - \theta)` splits: the ideals $`(2 + \theta)` and $`(2 - \theta)` both have
+absolute norm $`5`, they are distinct, and they are the only ideals of $`\mathcal{O} K` of absolute
+norm $`5`. So two ideals of $`\mathbb{Q}(i)` share the norm $`5`, the standard witness that
+regrouping ideal sums by norm is not compatible with pointwise products.
 
-The general quadratic splitting law `NumberField.ncard_primesOver_quadratic_iff` counts the primes
-above `5` without naming them; here the two primes, and with them every ideal of norm `5`, are
-given by explicit generators.
+The general quadratic splitting law
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Splitting")}`NumberField.ncard_primesOver_quadratic_iff`
+counts the primes above $`5` without naming them; here the two primes, and with them every ideal of
+norm $`5`, are given by explicit generators.
 
 ## Main results
 
-* `TauCeti.NumberField.GaussianRationals.absNorm_span_two_add`,
-  `absNorm_span_two_sub`: `N(2 + θ) = N(2 − θ) = 5`.
-* `TauCeti.NumberField.GaussianRationals.span_two_add_ne_span_two_sub`: `(2 + θ) ≠ (2 − θ)`.
-* `TauCeti.NumberField.GaussianRationals.absNorm_eq_five_iff`: the ideals of absolute norm `5`
-  are exactly `(2 + θ)` and `(2 − θ)`.
+* {forward}`TauCeti.NumberField.GaussianRationals.absNorm_span_two_add`,
+  {forward (full := TauCeti.NumberField.GaussianRationals.absNorm_span_two_sub)}`absNorm_span_two_sub`:
+  $`N(2 + \theta) = N(2 - \theta) = 5`.
+* {forward}`TauCeti.NumberField.GaussianRationals.span_two_add_ne_span_two_sub`:
+  $`(2 + \theta) \ne (2 - \theta)`.
+* {forward}`TauCeti.NumberField.GaussianRationals.absNorm_eq_five_iff`: the ideals of absolute norm
+  $`5` are exactly $`(2 + \theta)` and $`(2 - \theta)`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 1, §4,
-  for the Gaussian integers and the splitting of primes `p ≡ 1 mod 4`.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 1, §4,
+  for the Gaussian integers and the splitting of primes $`p \equiv 1 \bmod 4`.
 -/
 
 public section
@@ -47,12 +54,12 @@ namespace TauCeti.NumberField.GaussianRationals
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
 omit [NumberField K] in
-/-- `5 = (2 + θ)(2 − θ)` in `𝓞 K`, since `θ² = −1`. -/
+/-- $`5 = (2 + \theta)(2 - \theta)` in {lean}`𝓞 K`, since $`\theta^2 = -1`. -/
 theorem two_add_mul_two_sub_eq_five (hmin : minpoly ℤ θ = X ^ 2 + 1) :
     (2 + θ) * (2 - θ) = 5 := by
   linear_combination -(sq_eq_neg_one hmin)
 
-/-- The ideal `(2 + θ)` has absolute norm `5`: `N(2 + θ) = 2² − (−1) · 1²`. -/
+/-- The ideal $`(2 + \theta)` has absolute norm $`5`: $`N(2 + \theta) = 2^2 - (-1) \cdot 1^2`. -/
 theorem absNorm_span_two_add (hmin : minpoly ℤ θ = X ^ 2 + 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : absNorm (span {2 + θ}) = 5 := by
   have h := norm_int_add_mul_gen (minpoly_eq_X_sq_sub_C hmin) hgen 1 2
@@ -60,7 +67,7 @@ theorem absNorm_span_two_add (hmin : minpoly ℤ θ = X ^ 2 + 1)
   rw [absNorm_span_singleton, h]
   rfl
 
-/-- The ideal `(2 − θ)` has absolute norm `5`: `N(2 − θ) = 2² − (−1) · (−1)²`. -/
+/-- The ideal $`(2 - \theta)` has absolute norm $`5`: $`N(2 - \theta) = 2^2 - (-1) \cdot (-1)^2`. -/
 theorem absNorm_span_two_sub (hmin : minpoly ℤ θ = X ^ 2 + 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : absNorm (span {2 - θ}) = 5 := by
   have h := norm_int_add_mul_gen (minpoly_eq_X_sq_sub_C hmin) hgen (-1) 2
@@ -68,7 +75,8 @@ theorem absNorm_span_two_sub (hmin : minpoly ℤ θ = X ^ 2 + 1)
   rw [absNorm_span_singleton, h]
   rfl
 
-/-- **`(2 + θ)` and `(2 − θ)` are distinct ideals** in any number field containing `θ`. -/
+/-- *$`(2 + \theta)` and $`(2 - \theta)` are distinct ideals* in any number field containing
+{lean}`θ`. -/
 theorem span_two_add_ne_span_two_sub (hmin : minpoly ℤ θ = X ^ 2 + 1) :
     span {2 + θ} ≠ span {2 - θ} := by
   intro h
@@ -94,8 +102,9 @@ theorem span_two_add_ne_span_two_sub (hmin : minpoly ℤ θ = X ^ 2 + 1) :
     0 < Module.finrank ℤ (𝓞 K)))] at hnorm
   rcases Int.isUnit_iff.mp hnorm with h | h <;> omega
 
-/-- **The ideals of `ℚ(i)` of absolute norm `5` are exactly `(2 + θ)` and `(2 − θ)`.**
-This identifies the two terms in the norm-`5` fibre used to compute the zeta coefficient. -/
+/-- *The ideals of $`\mathbb{Q}(i)` of absolute norm $`5` are exactly $`(2 + \theta)` and
+$`(2 - \theta)`.* This identifies the two terms in the norm-$`5` fibre used to compute the zeta
+coefficient. -/
 theorem absNorm_eq_five_iff (hmin : minpoly ℤ θ = X ^ 2 + 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {I : Ideal (𝓞 K)} :
     absNorm I = 5 ↔ I = span {2 + θ} ∨ I = span {2 - θ} := by

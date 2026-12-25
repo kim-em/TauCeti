@@ -25,7 +25,7 @@ $`g = g(\chi_P, \psi)` be the Gauss sum of $`\chi_P = (\cdot / P)_m^{-1}`, so th
 $`g(\chi_P)^b / g(\chi_P^b)` is a product of Jacobi sums of characters with values in
 $`\mathcal{O} K`, so it lies in $`\mathcal{O} K` even though $`g` does not:
 
-  `Ψ_b(P) = Φ(P) ^ (b / m) · ∏_{1 ≤ i < b % m} J(χ_P, χ_P ^ i)`
+  $`\Psi_b(P) = \Phi(P)^{b / m} \cdot \prod_{1 \le i < b \% m} J(\chi_P, \chi_P^i)`
 
 ({name}`gaussSum_pow_eq_prod_jacobiSum_aux`). Extended multiplicatively to ideals this is
 {forward}`Ideal.stickelbergerSmoothing`. If $`\sigma` is an automorphism of $`\mathcal{O} K` raising
@@ -40,22 +40,25 @@ $`\theta = \sum_{\sigma} (c(\sigma) / m) \sigma^{-1}` for the Stickelberger elem
 to $`m`, the positive smoothing
 $`(b - \sigma_b) \theta = \sum_{\sigma} \lfloor b c(\sigma) / m\rfloor \sigma^{-1}` has integral
 coefficients. Comparing the $`m`-th power of $`(\Psi_b(A))` with Stickelberger's relation
-`(Φ(A)) = ∏_σ (σ⁻¹ A) ^ c(σ)` ({name}`Ideal.span_stickelbergerPhi`) gives
+$`(\Phi(A)) = \prod_{\sigma} (\sigma^{-1} A)^{c(\sigma)}` ({name}`Ideal.span_stickelbergerPhi`)
+gives
 
-  `(Ψ_b(A)) = ∏_σ (σ⁻¹ A) ^ ⌊b c(σ) / m⌋`
+  $`(\Psi_b(A)) = \prod_{\sigma} (\sigma^{-1} A)^{\lfloor b c(\sigma) / m \rfloor}`
 
 for every ideal $`A` whose norm is prime to $`m`. Since every ideal class contains an ideal prime to
 $`m`, the positive smoothing of the Stickelberger element annihilates the ideal class group: the
-ideal `∏_σ (σ⁻¹ I) ^ ⌊b c(σ) / m⌋` is principal for every ideal $`I` of $`\mathcal{O} K`. As $`b`
-runs over the integers prime to $`m`, the smoothings $`(b - \sigma_b) \theta` generate the integral
-Stickelberger ideal $`\mathbb{Z}[G] \theta \cap \mathbb{Z}[G]` as an ideal of $`\mathbb{Z}[G]`,
+ideal $`\prod_{\sigma} (\sigma^{-1} I)^{\lfloor b c(\sigma) / m \rfloor}` is principal for every
+ideal $`I` of $`\mathcal{O} K`. As $`b` runs over the integers prime to $`m`, the smoothings
+$`(b - \sigma_b) \theta` generate the integral Stickelberger ideal
+$`\mathbb{Z}[G] \theta \cap \mathbb{Z}[G]` as an ideal of $`\mathbb{Z}[G]`,
 $`G = \operatorname{Gal}(K/\mathbb{Q})` ($`b = m + 1` gives $`m \theta`), so this is the arithmetic
 content of Stickelberger's theorem. The proof uses only Gauss sums at primes prime to $`m` and the
 approximation theorem for ideals, rather than a density theorem for primes in ideal classes.
 
 ## Main definitions and results
 
-* `Ideal.stickelbergerSmoothing A m b`: the smoothed Gauss sum $`\Psi_b(A) \in \mathcal{O} K`.
+* {forward}`Ideal.stickelbergerSmoothing` applied to $`A`, $`m` and $`b`: the smoothed Gauss sum
+  $`\Psi_b(A) \in \mathcal{O} K`.
 * {forward}`Ideal.stickelbergerSmoothing_eq_mul_prod_jacobiSum`: the Jacobi-sum expression of
   $`\Psi_b(P)`.
 * {forward}`Ideal.stickelbergerSmoothing_add_self`: $`\Psi_{b + m}(A) = \Phi(A) \cdot \Psi_b(A)`.
@@ -64,10 +67,12 @@ approximation theorem for ideals, rather than a density theorem for primes in id
 * {forward}`Ideal.stickelbergerSmoothing_pow_mul_apply`:
   $`\Psi_b(A)^m \cdot \sigma(\Phi(A)) = \Phi(A)^b` for an automorphism $`\sigma` raising the $`m`-th
   roots of unity to the power $`b`.
-* {forward}`Ideal.span_stickelbergerSmoothing`: `(Ψ_b(A)) = ∏_σ (σ⁻¹ A) ^ ⌊b c(σ) / m⌋` in the
-  $`m`-th cyclotomic field.
+* {forward}`Ideal.span_stickelbergerSmoothing`:
+  $`(\Psi_b(A)) = \prod_{\sigma} (\sigma^{-1} A)^{\lfloor b c(\sigma) / m \rfloor}` in the $`m`-th
+  cyclotomic field.
 * {forward}`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`: for $`b` prime to $`m`, the ideal
-  `∏_σ (σ⁻¹ I) ^ ⌊b c(σ) / m⌋` is principal for every ideal $`I`.
+  $`\prod_{\sigma} (\sigma^{-1} I)^{\lfloor b c(\sigma) / m \rfloor}` is principal for every ideal
+  $`I`.
 
 ## References
 
@@ -100,11 +105,12 @@ private noncomputable def stickelbergerSmoothingAt (b : ℕ) (P : Ideal (𝓞 K)
 
 /-- *The smoothed Gauss sum* $`\Psi_b(A) \in \mathcal{O} K` of an ideal {lean}`A` of {lean}`𝓞 K`. At
 a maximal ideal $`P` whose norm is prime to {lean}`m` it is
-`Φ(P) ^ (b / m) · ∏_{1 ≤ i < b % m} J(χ_P, χ_P ^ i)`, with $`\chi_P = (\cdot / P)_m^{-1}`; if
-$`m \nmid b`, this is the quotient $`g(\chi_P, \psi)^b / g(\chi_P^b, \psi)` of Gauss sums
+$`\Phi(P)^{b / m} \cdot \prod_{1 \le i < b \% m} J(\chi_P, \chi_P^i)`, with
+$`\chi_P = (\cdot / P)_m^{-1}`; if $`m \nmid b`, this is the quotient
+$`g(\chi_P, \psi)^b / g(\chi_P^b, \psi)` of Gauss sums
 ({forward}`Ideal.stickelbergerSmoothing_mul_gaussSum`). For an ideal $`A = P_1 \cdots P_r` factored
-into primes, `Ψ_b(A) = ∏ᵢ Ψ_b(Pᵢ)`, the primes whose norm is not prime to {lean}`m` contributing
-$`1`. -/
+into primes, $`\Psi_b(A) = \prod_i \Psi_b(P_i)`, the primes whose norm is not prime to {lean}`m`
+contributing $`1`. -/
 noncomputable def stickelbergerSmoothing (A : Ideal (𝓞 K)) (m : ℕ) [NeZero m]
     [HasEnoughRootsOfUnity (𝓞 K) m] (b : ℕ) : 𝓞 K :=
   ((normalizedFactors A).map (stickelbergerSmoothingAt m b)).prod
@@ -118,8 +124,8 @@ private theorem stickelbergerSmoothing_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMa
     Multiset.prod_singleton]
 
 /-- *The Jacobi-sum expression of $`\Psi_b(P)`.* If the norm of the maximal ideal {lean}`P` is prime
-to {lean}`m`, then `Ψ_b(P) = Φ(P) ^ (b / m) · ∏_{1 ≤ i < b % m} J(χ_P, χ_P ^ i)` with
-$`\chi_P = (\cdot / P)_m^{-1}`. -/
+to {lean}`m`, then $`\Psi_b(P) = \Phi(P)^{b / m} \cdot \prod_{1 \le i < b \% m} J(\chi_P, \chi_P^i)`
+with $`\chi_P = (\cdot / P)_m^{-1}`. -/
 theorem stickelbergerSmoothing_eq_mul_prod_jacobiSum (P : Ideal (𝓞 K)) [P.IsMaximal]
     [Fintype (𝓞 K ⧸ P)] (hP : (absNorm P).Coprime m) (b : ℕ) :
     stickelbergerSmoothing P m b = stickelbergerPhi P m ^ (b / m) *
@@ -305,9 +311,9 @@ variable [IsCyclotomicExtension {m} ℚ K]
 /-- *The smoothed Gauss descent.* Let {lean}`K` be the {lean}`m`-th cyclotomic field, $`m \ge 2`,
 let {lean}`b` be prime to {lean}`m`, and let {lean}`A` be an ideal of {lean}`𝓞 K` whose norm is
 prime to {lean}`m`. Then the principal ideal generated by $`\Psi_b(A)` is
-`A ^ ((b - σ_b) θ) = ∏_σ (σ⁻¹ A) ^ ⌊b c(σ) / m⌋`, the product over
-$`\sigma \in \operatorname{Gal}(K/\mathbb{Q})` with $`c(\sigma)` the representative in $`[1, m)` of
-the class of $`\sigma` in {lean}`(ZMod m)ˣ`. -/
+$`A^{(b - \sigma_b) \theta} = \prod_{\sigma} (\sigma^{-1} A)^{\lfloor b c(\sigma) / m \rfloor}`, the
+product over $`\sigma \in \operatorname{Gal}(K/\mathbb{Q})` with $`c(\sigma)` the representative in
+$`[1, m)` of the class of $`\sigma` in {lean}`(ZMod m)ˣ`. -/
 theorem span_stickelbergerSmoothing (hm : 2 ≤ m) {b : ℕ} (hb : b.Coprime m) {A : Ideal (𝓞 K)}
     (hA : (absNorm A).Coprime m) :
     span {stickelbergerSmoothing A m b} =
@@ -357,7 +363,8 @@ theorem span_stickelbergerSmoothing (hm : 2 ≤ m) {b : ℕ} (hb : b.Coprime m) 
 
 /-- *Positive smoothings of the Stickelberger element annihilate the class group.* Let {lean}`K` be
 the {lean}`m`-th cyclotomic field, $`m \ge 2`, and let {lean}`b` be prime to {lean}`m`. For every
-ideal {lean}`I` of {lean}`𝓞 K`, the ideal `I ^ ((b - σ_b) θ) = ∏_σ (σ⁻¹ I) ^ ⌊b c(σ) / m⌋` is
+ideal {lean}`I` of {lean}`𝓞 K`, the ideal
+$`I^{(b - \sigma_b) \theta} = \prod_{\sigma} (\sigma^{-1} I)^{\lfloor b c(\sigma) / m \rfloor}` is
 principal, the product over $`\sigma \in \operatorname{Gal}(K/\mathbb{Q})` with $`c(\sigma)` the
 representative in $`[1, m)` of the class of $`\sigma` in {lean}`(ZMod m)ˣ`. -/
 theorem isPrincipal_prod_inv_smul_pow_mul_div (hm : 2 ≤ m) {b : ℕ} (hb : b.Coprime m)

@@ -7,28 +7,33 @@ module
 
 public import TauCeti.NumberTheory.Padics.Module
 public import TauCeti.Topology.Algebra.Module.ContinuousMapLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous maps from a compact space into `V` land in a lattice
+# Continuous maps from a compact space into $`V` land in a lattice
 
-Let `V` be a topological `ℚ_p`-vector space and `T ⊆ V` an open `ℤ_p`-submodule, for instance the
-`ℤ_p`-span of a basis of a finite-dimensional Hausdorff `V`. Then `T` absorbs `V`: `pⁿ • v ∈ T`
-for `n` large, since `pⁿ → 0` in `ℚ_p`. For a compact space `X`, every continuous `f : X → V`
-lands in `p^{-n} T` for a single `n`, so `C(X, V) = ⋃ₙ C(X, p^{-n} T)`, and the inclusion
-`C(X, T) → C(X, V)` identifies `C(X, V)` with `ℚ_p ⊗[ℤ_p] C(X, T)`. With `X = Gⁱ` this is the
-equality `Cⁱ(G, V) = Cⁱ(G, T) ⊗ ℚ_p` of continuous cochains for a finite free `ℤ_p`-module `T` and
-`V = T ⊗ ℚ_p` (Rubin, *Euler Systems*, Appendix B, §2, Proposition 2.4, printed p. 152).
+Let $`V` be a topological $`\mathbb{Q}_p`-vector space and $`T \subseteq V` an open
+$`\mathbb{Z}_p`-submodule, for instance the $`\mathbb{Z}_p`-span of a basis of a finite-dimensional
+Hausdorff $`V`. Then $`T` absorbs $`V`: $`p^n \cdot v \in T` for $`n` large, since $`p^n \to 0` in
+$`\mathbb{Q}_p`. For a compact space $`X`, every continuous $`f : X \to V` lands in $`p^{-n} T` for
+a single $`n`, so $`C(X, V) = \bigcup_n C(X, p^{-n} T)`, and the inclusion $`C(X, T) \to C(X, V)`
+identifies $`C(X, V)` with $`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} C(X, T)`. With $`X = G^i` this is
+the equality $`C^i(G, V) = C^i(G, T) \otimes \mathbb{Q}_p` of continuous cochains for a finite free
+$`\mathbb{Z}_p`-module $`T` and $`V = T \otimes \mathbb{Q}_p` (Rubin, _Euler Systems_, Appendix B,
+§2, Proposition 2.4, printed p. 152).
 
 ## Main results
 
-* `TauCeti.exists_padicInt_pow_smul_mem`: an open `ℤ_p`-submodule absorbs `V`.
-* `TauCeti.exists_padicInt_pow_smul_apply_mem_of_compactSpace`: a continuous map from a compact
-  space lands in `p^{-n} T` for one `n`.
-* `TauCeti.isBaseChange_padic_compLeftContinuous_subtypeL`:
-  `C(X, V) = ℚ_p ⊗[ℤ_p] C(X, T)`.
+* {forward}`TauCeti.exists_padicInt_pow_smul_mem`: an open $`\mathbb{Z}_p`-submodule absorbs $`V`.
+* {forward}`TauCeti.exists_padicInt_pow_smul_apply_mem_of_compactSpace`: a continuous map from a
+  compact space lands in $`p^{-n} T` for one $`n`.
+* {forward}`TauCeti.isBaseChange_padic_compLeftContinuous_subtypeL`:
+  $`C(X, V) = \mathbb{Q}_p \otimes_{\mathbb{Z}_p} C(X, T)`.
 
-The `ℤ_p`-span of a `ℚ_p`-basis of a finite-dimensional Hausdorff `V` is open
-(`Module.Basis.isOpen_span_padicInt`), so the results apply to it.
+The $`\mathbb{Z}_p`-span of a $`\mathbb{Q}_p`-basis of a finite-dimensional Hausdorff $`V` is open
+({name}`Module.Basis.isOpen_span_padicInt`), so the results apply to it.
 -/
 
 public section
@@ -40,8 +45,8 @@ namespace TauCeti
 variable {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] [Module ℤ_[p] V]
   [IsScalarTower ℤ_[p] ℚ_[p] V] [TopologicalSpace V] [ContinuousSMul ℚ_[p] V]
 
-/-- An open `ℤ_[p]`-submodule `T` of a topological `ℚ_[p]`-module absorbs every vector:
-`pⁿ • v ∈ T` for some `n`. -/
+/-- An open $`\mathbb{Z}_p`-submodule {lean}`T` of a topological $`\mathbb{Q}_p`-module absorbs
+every vector: $`p^n \cdot v \in T` for some $`n`. -/
 theorem exists_padicInt_pow_smul_mem {T : Submodule ℤ_[p] V} (hT : IsOpen (T : Set V)) (v : V) :
     ∃ n : ℕ, (p : ℤ_[p]) ^ n • v ∈ T := by
   have h : Tendsto (fun n : ℕ ↦ (p : ℚ_[p]) ^ n • v) atTop (𝓝 0) := by
@@ -50,8 +55,8 @@ theorem exists_padicInt_pow_smul_mem {T : Submodule ℤ_[p] V} (hT : IsOpen (T :
   obtain ⟨n, hn⟩ := (h.eventually (hT.mem_nhds T.zero_mem)).exists
   exact ⟨n, by simpa [← algebraMap_smul ℚ_[p]] using hn⟩
 
-/-- `exists_padicInt_pow_smul_mem` in the form taken by the localization lemmas: an open
-`ℤ_[p]`-submodule absorbs `V` along the powers of `p`. -/
+/-- {name}`exists_padicInt_pow_smul_mem` in the form taken by the localization lemmas: an open
+$`\mathbb{Z}_p`-submodule absorbs {lean}`V` along the powers of {lean}`p`. -/
 private theorem exists_mem_powers_smul_mem {T : Submodule ℤ_[p] V} (hT : IsOpen (T : Set V))
     (v : V) : ∃ s ∈ Submonoid.powers (p : ℤ_[p]), s • v ∈ T :=
   let ⟨n, hn⟩ := exists_padicInt_pow_smul_mem hT v
@@ -59,16 +64,18 @@ private theorem exists_mem_powers_smul_mem {T : Submodule ℤ_[p] V} (hT : IsOpe
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
-/-- A continuous map from a compact space into a topological `ℚ_[p]`-module `V` lands in
-`p^{-n} T` for a single `n`, for every open `ℤ_[p]`-submodule `T` of `V`. -/
+/-- A continuous map from a compact space into a topological $`\mathbb{Q}_p`-module {lean}`V` lands
+in $`p^{-n} T` for a single $`n`, for every open $`\mathbb{Z}_p`-submodule {lean}`T` of {lean}`V`.
+-/
 theorem exists_padicInt_pow_smul_apply_mem_of_compactSpace {T : Submodule ℤ_[p] V}
     (hT : IsOpen (T : Set V)) (f : C(X, V)) : ∃ n : ℕ, ∀ x, (p : ℤ_[p]) ^ n • f x ∈ T := by
   obtain ⟨s, ⟨n, rfl⟩, h⟩ := exists_smul_apply_mem_of_compactSpace (Submonoid.powers (p : ℤ_[p]))
     T hT (exists_mem_powers_smul_mem hT) f
   exact ⟨n, h⟩
 
-/-- For an open `ℤ_[p]`-submodule `T` of a topological `ℚ_[p]`-vector space `V` and a compact
-space `X`, the inclusion `C(X, T) → C(X, V)` identifies `C(X, V)` with `ℚ_[p] ⊗[ℤ_[p]] C(X, T)`. -/
+/-- For an open $`\mathbb{Z}_p`-submodule {lean}`T` of a topological $`\mathbb{Q}_p`-vector space
+{lean}`V` and a compact space {lean}`X`, the inclusion $`C(X, T) \to C(X, V)` identifies $`C(X, V)`
+with {lean}`TensorProduct ℤ_[p] ℚ_[p] C(X, T)`. -/
 theorem isBaseChange_padic_compLeftContinuous_subtypeL [IsTopologicalAddGroup V]
     {T : Submodule ℤ_[p] V} (hT : IsOpen (T : Set V)) :
     IsBaseChange ℚ_[p] (T.subtypeL.compLeftContinuous ℤ_[p] X : C(X, T) →ₗ[ℤ_[p]] C(X, V)) := by

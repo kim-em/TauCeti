@@ -6,18 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Hilbert 90 for quadratic conjugation
 
 This file proves Hilbert's Theorem 90 for quadratic conjugation in the integral form needed for
-ideal-class descent. Mathlib provides `groupCohomology.exists_div_of_norm_eq_one`; for a quadratic
-extension the elementary construction here gives an element of `𝓞 K` rather than merely of `K`.
+ideal-class descent. Mathlib provides
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90")}`groupCohomology.exists_div_of_norm_eq_one`;
+for a quadratic extension the elementary construction here gives an element of $`\mathcal{O} K`
+rather than merely of $`K`.
 
 ## Main result
 
-* `NumberField.exists_ne_zero_mul_eq_mul_ringOfIntegersQuadraticConj`: if `x y : 𝓞 K` have
-  equal products with their conjugates, there is nonzero `ε : 𝓞 K` satisfying `x ε = y σε`.
+* {forward}`NumberField.exists_ne_zero_mul_eq_mul_ringOfIntegersQuadraticConj`: if
+  $`x y : \mathcal{O} K` have equal products with their conjugates, there is nonzero
+  $`\varepsilon : \mathcal{O} K` satisfying $`x \varepsilon = y \sigma\varepsilon`.
 -/
 
 public section
@@ -28,10 +34,11 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **Hilbert's Theorem 90 for quadratic conjugation.** Let `σ` be the quadratic conjugation of a
-quadratic number field and let `x y : 𝓞 K` have equal norms, `x σx = y σy`. Then there
-is a nonzero `ε : 𝓞 K` with `x ε = y σε`; for `x ≠ 0` this says that `y / x = ε / σε` is a
-"coboundary". -/
+/-- *Hilbert's Theorem 90 for quadratic conjugation.* Let $`\sigma` be the quadratic conjugation of
+a quadratic number field and let $`x y : \mathcal{O} K` have equal norms,
+$`x \sigma x = y \sigma y`. Then there is a nonzero $`\varepsilon : \mathcal{O} K` with
+$`x \varepsilon = y \sigma\varepsilon`; for $`x \ne 0` this says that
+$`y / x = \varepsilon / \sigma\varepsilon` is a "coboundary". -/
 theorem exists_ne_zero_mul_eq_mul_ringOfIntegersQuadraticConj
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {x y : 𝓞 K}
     (hnorm : x * ringOfIntegersQuadraticConj hmin hgen x =

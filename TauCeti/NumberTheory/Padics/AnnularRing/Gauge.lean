@@ -7,40 +7,46 @@ module
 
 public import TauCeti.NumberTheory.Padics.AnnularRing.Localization
 public import TauCeti.RingTheory.Huber.TateGauge.Away
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `T`-adic Tate gauge on `H[1/T]`
+# The $`T`-adic Tate gauge on $`H[1/T]`
 
-Let `H = TauCeti.AnnularRing p` be the integral annular coefficient ring `ℤ_p⟦T, p/T⟧` and let `A`
-be any localization of `H` away from `T`. Since `H` is `(T)`-adically complete and `T` is a
-non-zero-divisor in `H`, `TauCeti.Huber.awayTateNormDatum` and `TauCeti.Huber.awayNormedCommRing`
-give a complete ultrametric Banach–Tate `NormedCommRing` structure on `A` for each radius
-`α ∈ (0, 1)`.
+Let $`H` = {name}`TauCeti.AnnularRing` $`p` be the integral annular coefficient ring
+$`\mathbb{Z}_p[\![T, p/T]\!]` and let $`A` be any localization of $`H` away from $`T`. Since $`H` is
+$`(T)`-adically complete and $`T` is a non-zero-divisor in $`H`,
+{name}`TauCeti.Huber.awayTateNormDatum` and {name}`TauCeti.Huber.awayNormedCommRing` give a complete
+ultrametric Banach–Tate {name}`NormedCommRing` structure on $`A` for each radius
+$`\alpha \in (0, 1)`.
 
-This file records the `AnnularRing`-specific computations for that `T`-adic gauge:
+This file records the {forward_lean (ns := TauCeti.AnnularRing)}`AnnularRing`-specific computations
+for that $`T`-adic gauge:
 
-* Its closed ball of radius `α ^ n` is characterized by the shifted coefficient bound
-  `‖localizedCoeff p x m‖ ≤ p ^ min 0 (m - n)`
-  (`TauCeti.AnnularRing.tateNorm_le_zpow_iff_norm_localizedCoeff_le`,
-  `TauCeti.AnnularRing.norm_le_zpow_iff_awayNormedCommRing`).
-* Every power `U ^ j = p ^ j T ^ (-j)` lies in `H \ T H` and therefore has norm `1`.
-* Since `p = T U`, the element `p` has norm `α`.
+* Its closed ball of radius $`\alpha^n` is characterized by the shifted coefficient bound
+  $`\|\operatorname{localizedCoeff}(p, x, m)\| \le p^{\min(0, m - n)}`
+  ({forward}`TauCeti.AnnularRing.tateNorm_le_zpow_iff_norm_localizedCoeff_le`,
+  {forward}`TauCeti.AnnularRing.norm_le_zpow_iff_awayNormedCommRing`).
+* Every power $`U^j = p^j T^{-j}` lies in $`H \setminus T H` and therefore has norm $`1`.
+* Since $`p = T U`, the element $`p` has norm $`\alpha`.
 
 ## Main results
 
-* `TauCeti.AnnularRing.tateNorm_le_zpow_iff_norm_localizedCoeff_le`,
-  `TauCeti.AnnularRing.norm_le_zpow_iff_awayNormedCommRing`: closed balls of the `T`-gauge in
-  terms of localized coefficients.
-* `TauCeti.AnnularRing.tateNorm_U_pow`, `TauCeti.AnnularRing.tateNorm_U`,
-  `TauCeti.AnnularRing.tateNorm_p`: exact norms of `U ^ j`, `U`, and `p` in any `T`-adic
+* {forward}`TauCeti.AnnularRing.tateNorm_le_zpow_iff_norm_localizedCoeff_le`,
+  {forward}`TauCeti.AnnularRing.norm_le_zpow_iff_awayNormedCommRing`: closed balls of the $`T`-gauge
+  in terms of localized coefficients.
+* {forward}`TauCeti.AnnularRing.tateNorm_U_pow`, {forward}`TauCeti.AnnularRing.tateNorm_U`,
+  {forward}`TauCeti.AnnularRing.tateNorm_p`: exact norms of $`U^j`, $`U`, and $`p` in any $`T`-adic
   topology.
-* `TauCeti.AnnularRing.norm_U_pow_awayNormedCommRing`,
-  `TauCeti.AnnularRing.norm_U_awayNormedCommRing`, `TauCeti.AnnularRing.norm_p_awayNormedCommRing`:
-  the corresponding norms for `Huber.awayNormedCommRing`.
+* {forward}`TauCeti.AnnularRing.norm_U_pow_awayNormedCommRing`,
+  {forward}`TauCeti.AnnularRing.norm_U_awayNormedCommRing`,
+  {forward}`TauCeti.AnnularRing.norm_p_awayNormedCommRing`: the corresponding norms for
+  {name (full := TauCeti.Huber.awayNormedCommRing)}`Huber.awayNormedCommRing`.
 
 ## References
 
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), §§2–3.
 -/
 
@@ -50,7 +56,7 @@ open Filter Topology
 
 namespace TauCeti.AnnularRing
 
-/-! ### Coefficient bounds and `U`, `p` norms in any `T`-adic topology -/
+/-! ### Coefficient bounds and {name}`U`, $`p` norms in any {name}`T`-adic topology -/
 
 section HasBasis
 
@@ -60,8 +66,8 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Algebra (AnnularRing
     (Huber.awayNhd (T : AnnularRing p) A n : Set A))
   [IsTopologicalRing A]
 
-/-- The closed ball of radius `α ^ n` for the `T`-gauge on `H[1/T]` is cut out by the shifted
-coefficient bound `‖localizedCoeff p x m‖ ≤ p ^ min 0 (m - n)`. -/
+/-- The closed ball of radius $`\alpha^n` for the {name}`T`-gauge on $`H[1/T]` is cut out by the
+shifted coefficient bound $`\|\operatorname{localizedCoeff}(p, x, m)\| \le p^{\min(0, m - n)}`. -/
 theorem tateNorm_le_zpow_iff_norm_localizedCoeff_le {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1)
     {x : A} {n : ℤ} :
     Huber.tateNorm (Huber.awayTateNormDatum hb hα₀ hα₁) x ≤ α ^ n ↔
@@ -70,7 +76,7 @@ theorem tateNorm_le_zpow_iff_norm_localizedCoeff_le {α : ℝ} (hα₀ : 0 < α)
   rwa [Huber.awayTateNormDatum_radius, Huber.awayTateNormDatum_pseudoUniformizer,
     Huber.awayTateNormDatum_ringOfDefinition, T_zpow_neg_mul_mem_range_iff] at h
 
-/-- Every power `U ^ j` has norm `1` for the `T`-gauge of any radius `α ∈ (0, 1)`. -/
+/-- Every power $`U^j` has norm $`1` for the {name}`T`-gauge of any radius $`\alpha \in (0, 1)`. -/
 theorem tateNorm_U_pow {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) (j : ℕ) :
     Huber.tateNorm (Huber.awayTateNormDatum hb hα₀ hα₁)
       (algebraMap (AnnularRing p) A (U ^ j)) = 1 := by
@@ -91,12 +97,14 @@ theorem tateNorm_U_pow {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) (j : ℕ) 
   simpa using Huber.tateNorm_eq_zpow_of_mem_of_notMem (Huber.awayTateNormDatum hb hα₀ hα₁)
     hmem hnot
 
-/-- The element `U = p / T` has norm `1` for the `T`-gauge of any radius `α ∈ (0, 1)`. -/
+/-- The element $`U = p / T` has norm $`1` for the {name}`T`-gauge of any radius
+$`\alpha \in (0, 1)`. -/
 theorem tateNorm_U {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) :
     Huber.tateNorm (Huber.awayTateNormDatum hb hα₀ hα₁) (algebraMap (AnnularRing p) A U) = 1 := by
   simpa using tateNorm_U_pow hb hα₀ hα₁ 1
 
-/-- Since `p = T U`, the element `p` has norm `α` for the `T`-gauge of radius `α`. -/
+/-- Since $`p = T U`, the element {lean}`p` has norm {lean}`α` for the {name}`T`-gauge of radius
+{lean}`α`. -/
 theorem tateNorm_p {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) :
     Huber.tateNorm (Huber.awayTateNormDatum hb hα₀ hα₁) (p : A) = α := by
   rw [← map_natCast (algebraMap (AnnularRing p) A), ← T_mul_U, map_mul,
@@ -105,15 +113,15 @@ theorem tateNorm_p {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) :
 
 end HasBasis
 
-/-! ### Coefficient bounds and `U`, `p` norms in `Huber.awayNormedCommRing` -/
+/-! ### Coefficient bounds and {name}`U`, $`p` norms in {name}`Huber.awayNormedCommRing` -/
 
 section AwayNormedCommRing
 
 variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A] {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1)
 
-/-- The closed ball of radius `α ^ n` for `Huber.awayNormedCommRing` is cut out by the shifted
-coefficient bound `‖localizedCoeff p x m‖ ≤ p ^ min 0 (m - n)`. -/
+/-- The closed ball of radius $`\alpha^n` for {name}`Huber.awayNormedCommRing` is cut out by the
+shifted coefficient bound $`\|\operatorname{localizedCoeff}(p, x, m)\| \le p^{\min(0, m - n)}`. -/
 theorem norm_le_zpow_iff_awayNormedCommRing {x : A} {n : ℤ} :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
     ‖x‖ ≤ α ^ n ↔ ∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 (m - n) := by
@@ -124,7 +132,7 @@ theorem norm_le_zpow_iff_awayNormedCommRing {x : A} {n : ℤ} :
       hα₀ hα₁)
     hα₀ hα₁
 
-/-- Every power `U ^ j` has norm `1` in `Huber.awayNormedCommRing`. -/
+/-- Every power $`U^j` has norm $`1` in {name}`Huber.awayNormedCommRing`. -/
 theorem norm_U_pow_awayNormedCommRing (j : ℕ) :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
     ‖algebraMap (AnnularRing p) A (U ^ j)‖ = 1 := by
@@ -135,7 +143,7 @@ theorem norm_U_pow_awayNormedCommRing (j : ℕ) :
       hα₀ hα₁)
     hα₀ hα₁ j
 
-/-- The element `U = p / T` has norm `1` in `Huber.awayNormedCommRing`. -/
+/-- The element $`U = p / T` has norm $`1` in {name}`Huber.awayNormedCommRing`. -/
 theorem norm_U_awayNormedCommRing :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
     ‖algebraMap (AnnularRing p) A U‖ = 1 := by
@@ -146,7 +154,7 @@ theorem norm_U_awayNormedCommRing :
       hα₀ hα₁)
     hα₀ hα₁
 
-/-- The element `p` has norm `α` in `Huber.awayNormedCommRing`. -/
+/-- The element {lean}`p` has norm {lean}`α` in {name}`Huber.awayNormedCommRing`. -/
 theorem norm_p_awayNormedCommRing :
     letI := Huber.awayNormedCommRing (T : AnnularRing p) A T_mem_nonZeroDivisors hα₀ hα₁
     ‖(p : A)‖ = α := by

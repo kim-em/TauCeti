@@ -10,39 +10,46 @@ public import TauCeti.NumberTheory.Padics.UnitsDecomposition.UnitLog
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.CharacterExtension
 
 import TauCeti.NumberTheory.Padics.UnitsDecomposition.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `log χ` extension of `ℚ_p` by `ℚ_p`
+# The $`\log \chi` extension of $`\mathbb{Q}_p` by $`\mathbb{Q}_p`
 
-Let `K` be a field between `ℚ_p` and `PadicAlgCl p`, let `G_K = Gal(PadicAlgCl p / K)` and let
-`χ : G_K → ℤ_pˣ` be the cyclotomic character. Composing with the `p`-adic logarithm of units
-gives the continuous additive character `log χ : G_K → ℚ_p`. The associated extension
-representation `E(log χ)` is `ℚ_p²` with `σ` acting by `[[1, log χ(σ)], [0, 1]]`, and it sits in
-the conflation `0 → ℚ_p → E(log χ) → ℚ_p → 0` of Banach representations of `G_K` over `ℚ_p`
-(`TauCeti.BanachRep.characterExtensionShortComplex_conflation`).
+Let $`K` be a field between $`\mathbb{Q}_p` and {name}`PadicAlgCl` $`p`, let
+$`G_K = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)` and let
+$`\chi : G_K \to \mathbb{Z}_p^x` be the cyclotomic character. Composing with the $`p`-adic logarithm
+of units gives the continuous additive character $`\log \chi : G_K \to \mathbb{Q}_p`. The associated
+extension representation $`E(\log \chi)` is $`\mathbb{Q}_p^2` with $`\sigma` acting by
+$`[[1, \log \chi(\sigma)], [0, 1]]`, and it sits in the conflation
+$`0 \to \mathbb{Q}_p \to E(\log \chi) \to \mathbb{Q}_p \to 0` of Banach representations of $`G_K`
+over $`\mathbb{Q}_p` ({name}`TauCeti.BanachRep.characterExtensionShortComplex_conflation`).
 
-For `K` finite over `ℚ_p` this conflation does not split equivariantly. Indeed `log χ` is not
-trivial: otherwise every `χ(σ)` would be a root of unity of `ℤ_p`, hence `χ(σ) ^ n = 1` for the
-order `n` of the finite group of these roots of unity, and the vector `1 ∈ ℂ_p` would be a nonzero
-invariant of the Tate twist `ℂ_p(n)`, against Tate's theorem.
+For $`K` finite over $`\mathbb{Q}_p` this conflation does not split equivariantly. Indeed
+$`\log \chi` is not trivial: otherwise every $`\chi(\sigma)` would be a root of unity of
+$`\mathbb{Z}_p`, hence $`\chi(\sigma)^n = 1` for the order $`n` of the finite group of these roots
+of unity, and the vector $`1 \in \mathbb{C}_p` would be a nonzero invariant of the Tate twist
+$`\mathbb{C}_p(n)`, against Tate's theorem.
 
 ## Main definitions
 
-* `TauCeti.padicAlgClLogCyclotomicCharacter p K`: the continuous additive character
-  `log χ : G_K → ℚ_p`.
+* {forward}`TauCeti.padicAlgClLogCyclotomicCharacter` applied to $`p` and $`K`: the continuous
+  additive character $`\log \chi : G_K \to \mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.padicAlgClLogCyclotomicCharacter_ne_one`: `log χ` is not trivial on `G_K` for `K`
-  finite over `ℚ_p`.
-* `TauCeti.not_nonempty_splitting_characterExtensionShortComplex_padicAlgClLogCyclotomicCharacter`:
-  the conflation `0 → ℚ_p → E(log χ) → ℚ_p → 0` does not split for `K` finite over `ℚ_p`.
+* {forward}`TauCeti.padicAlgClLogCyclotomicCharacter_ne_one`: $`\log \chi` is not trivial on $`G_K`
+  for $`K` finite over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.not_nonempty_splitting_characterExtensionShortComplex_padicAlgClLogCyclotomicCharacter`:
+  the conflation $`0 \to \mathbb{Q}_p \to E(\log \chi) \to \mathbb{Q}_p \to 0` does not split for
+  $`K` finite over $`\mathbb{Q}_p`.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), 285–385, §1.2.
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966),
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen, 1966),
   Springer, 1967, §3.3, Theorem 2.
 -/
 
@@ -54,20 +61,21 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 
-/-- **The character `log χ`** of `G_K = Gal(PadicAlgCl p / K)`: the `p`-adic logarithm of the
-cyclotomic character, as a continuous homomorphism to `Multiplicative ℚ_p`. -/
+/-- *The character $`\log \chi`* of $`G_K = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / K)`:
+the {lean}`p`-adic logarithm of the cyclotomic character, as a continuous homomorphism to
+$`\operatorname{Multiplicative}(\mathbb{Q}_p)`. -/
 noncomputable def padicAlgClLogCyclotomicCharacter :
     (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) →ₜ* Multiplicative ℚ_[p] :=
   (padicUnitLogHom p).comp (padicAlgClContinuousCyclotomicCharacter p K)
 
-/-- `log χ(σ)` is the unit logarithm of `χ(σ)`. -/
+/-- $`\log \chi(\sigma)` is the unit logarithm of $`\chi(\sigma)`. -/
 @[simp]
 theorem padicAlgClLogCyclotomicCharacter_apply (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     (padicAlgClLogCyclotomicCharacter p K σ).toAdd =
       padicUnitLog p (cyclotomicCharacter (PadicAlgCl p) p σ.toRingEquiv) := by
   simp [padicAlgClLogCyclotomicCharacter]
 
-/-- **`log χ` is not trivial on `G_K`** for `K` finite over `ℚ_p`. -/
+/-- *$`\log \chi` is not trivial on $`G_K`* for {lean}`K` finite over $`\mathbb{Q}_p`. -/
 theorem padicAlgClLogCyclotomicCharacter_ne_one [FiniteDimensional ℚ_[p] K] :
     padicAlgClLogCyclotomicCharacter p K ≠ 1 := by
   -- Otherwise every `χ(σ)` is a root of unity, so `χ(σ) ^ n = 1` for a fixed `n > 0`, and `1`
@@ -88,10 +96,11 @@ theorem padicAlgClLogCyclotomicCharacter_ne_one [FiniteDimensional ℚ_[p] K] :
     rw [zpow_natCast, ← hδ, padicUnitsSection_pow_totient]
   simp [hpow]
 
-/-- **The `log χ` extension of `ℚ_p` by `ℚ_p` does not split** for `K` finite over `ℚ_p`: the
-conflation `0 → ℚ_p → E(log χ) → ℚ_p → 0` of Banach representations of `G_K` has no splitting,
-although it is a conflation of the strict exact structure
-(`TauCeti.BanachRep.characterExtensionShortComplex_conflation`). -/
+/-- *The $`\log \chi` extension of $`\mathbb{Q}_p` by $`\mathbb{Q}_p` does not split* for {lean}`K`
+finite over $`\mathbb{Q}_p`: the conflation
+$`0 \to \mathbb{Q}_p \to E(\log \chi) \to \mathbb{Q}_p \to 0` of Banach representations of $`G_K`
+has no splitting, although it is a conflation of the strict exact structure
+({name}`TauCeti.BanachRep.characterExtensionShortComplex_conflation`). -/
 theorem not_nonempty_splitting_characterExtensionShortComplex_padicAlgClLogCyclotomicCharacter
     [FiniteDimensional ℚ_[p] K] :
     ¬Nonempty (BanachRep.characterExtensionShortComplex

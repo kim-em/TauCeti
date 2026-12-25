@@ -9,91 +9,105 @@ public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite
 public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.InfinitePlace
 import TauCeti.Algebra.Group.Hom.Lift
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.NegOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The narrow-versus-ordinary defect of a quadratic field
 
-For a number field `K` the sequence `Kˣ → Cl⁺(K) → Cl(K) → 1` is exact, so the defect between the
-narrow and the ordinary class group is the image of the principal-class map `mkPrincipal`. That
-image is a quotient of the group of sign patterns of `Kˣ` at the real places, modulo the global
-sign, since `(x)` and `(-x)` are the same ideal. A quadratic field has at most two real places, so
-the defect has at most two elements.
+For a number field $`K` the sequence
+$`K^x \to \operatorname{Cl}^+(K) \to \operatorname{Cl}(K) \to 1` is exact, so the defect between the
+narrow and the ordinary class group is the image of the principal-class map
+{name (full := NumberField.NarrowClassGroup.mkPrincipal)}`mkPrincipal`. That image is a quotient of
+the group of sign patterns of $`K^x` at the real places, modulo the global sign, since $`(x)` and
+$`(-x)` are the same ideal. A quadratic field has at most two real places, so the defect has at most
+two elements.
 
-The quantitative statement proved here is sharper than a place count, and needs no case split on
-the signature. Let `σ` be quadratic conjugation and let `x ∈ Kˣ`. The ratio `r = x / σx` has
-`σ r = r⁻¹`, so `r / σ r = r²` is totally positive, and
-`NumberField.isTotallyPositive_or_isTotallyPositive_neg_of_isTotallyPositive_div_quadraticConj`
-puts `r` or `-r` on the totally positive side. In the first case the same lemma applied to `x`
-makes `x` or `-x` totally positive, so `(x)` is narrowly trivial. In the second case the generator
-`θ` absorbs the discrepancy: `σθ = -θ` gives `(θx) / σ(θx) = -r`, so `θx` or `-θx` is totally
-positive and `[x]⁺ = [θ]⁺`. Hence every principal narrow class is `1` or `[θ]⁺`.
+The quantitative statement proved here is sharper than a place count, and needs no case split on the
+signature. Let $`\sigma` be quadratic conjugation and let $`x \in K^x`. The ratio
+$`r = x / \sigma x` has $`\sigma r = r^{-1}`, so $`r / \sigma r = r^2` is totally positive, and
+{name}`NumberField.isTotallyPositive_or_isTotallyPositive_neg_of_isTotallyPositive_div_quadraticConj`
+puts $`r` or $`-r` on the totally positive side. In the first case the same lemma applied to $`x`
+makes $`x` or $`-x` totally positive, so $`(x)` is narrowly trivial. In the second case the
+generator $`\theta` absorbs the discrepancy: $`\sigma\theta = -\theta` gives
+$`(\theta x) / \sigma(\theta x) = -r`, so $`\theta x` or $`-\theta x` is totally positive and
+$`[x]^+ = [\theta]^+`. Hence every principal narrow class is $`1` or $`[\theta]^+`.
 
-This bounds by one the amount by which the ordinary `2`-rank of a quadratic field can fall short
-of the narrow `2`-rank `t - 1` computed by genus theory: for a real field the drop does happen,
-as `ℚ(√3)` shows.
+This bounds by one the amount by which the ordinary $`2`-rank of a quadratic field can fall short
+of the narrow $`2`-rank $`t - 1` computed by genus theory: for a real field the drop does happen,
+as $`\mathbb{Q}(\sqrt{3})` shows.
 
-Whether the defect is trivial is decided by the units. A unit of norm `-1` scales every nonzero
+Whether the defect is trivial is decided by the units. A unit of norm $`-1` scales every nonzero
 element to a totally positive one
-(`NumberField.exists_unit_isTotallyPositive_smul_of_norm_eq_neg_one`), so every principal narrow
-class is trivial and `Cl⁺(K) → Cl(K)` is injective; the field is then
-automatically real. Conversely, for a real field (`0 < d`), injectivity makes the narrow class of
-`(θ)` trivial, so some `v · θ` is totally positive and has positive norm `N(v) · (-d)`, forcing
-`N(v) = -1`. This is the classical criterion `h⁺ = h ↔ N(ε) = -1` for the fundamental unit `ε`. A
-solution of the negative Pell equation `b² - d a² = -1` supplies such a unit
-(`NumberField.exists_norm_eq_neg_one_of_sq_sub_mul_sq_eq_neg_one`): for `d = 2`, `a = b = 1` gives
-`1 + √2`. For an imaginary field there is no unit of norm `-1`, and the two class groups agree for
-the unrelated reason that positivity is vacuous
-(`NumberField.NarrowClassGroup.toClassGroup_injective`).
+({name}`NumberField.exists_unit_isTotallyPositive_smul_of_norm_eq_neg_one`), so every principal
+narrow class is trivial and $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective; the
+field is then automatically real. Conversely, for a real field ($`0 < d`), injectivity makes the
+narrow class of $`(\theta)` trivial, so some $`v \cdot \theta` is totally positive and has positive
+norm $`N(v) \cdot (-d)`, forcing $`N(v) = -1`. This is the classical criterion
+$`h^+ = h \leftrightarrow N(\varepsilon) = -1` for the fundamental unit $`\varepsilon`. A solution
+of the negative Pell equation $`b^2 - d a^2 = -1` supplies such a unit
+({name}`NumberField.exists_norm_eq_neg_one_of_sq_sub_mul_sq_eq_neg_one`): for $`d = 2`, $`a = b = 1`
+gives $`1 + \sqrt{2}`. For an imaginary field there is no unit of norm $`-1`, and the two class
+groups agree for the unrelated reason that positivity is vacuous
+({name (scope := "TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex")}`NumberField.NarrowClassGroup.toClassGroup_injective`).
 
-The dichotomy pins down the kernel exactly: it is `{1, [θ]⁺}`, the subgroup generated by the
-narrow class of `(θ)`, whose two displayed entries coincide precisely when `[θ]⁺ = 1`. Thus
-`Cl(K) ≃* Cl⁺(K) ⧸ ⟨[θ]⁺⟩`, each fibre of `Cl⁺(K) → Cl(K)` is `{A, [θ]⁺ A}`, the map is injective
-exactly when `[θ]⁺ = 1`, and a homomorphism out of `Cl⁺(K)` factors through `Cl(K)`, necessarily
-uniquely, exactly when it kills `[θ]⁺`. In particular every `±1`-valued character descends when
-`[θ]⁺` is a square, even if `[θ]⁺ ≠ 1`.
+The dichotomy pins down the kernel exactly: it is $`\{1, [\theta]^+\}`, the subgroup generated by
+the narrow class of $`(\theta)`, whose two displayed entries coincide precisely when
+$`[\theta]^+ = 1`. Thus
+$`\operatorname{Cl}(K) \simeq_{*} \operatorname{Cl}^+(K) / \langle [\theta]^+ \rangle`, each fibre
+of $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is $`\{A, [\theta]^+ A\}`, the map is
+injective exactly when $`[\theta]^+ = 1`, and a homomorphism out of $`\operatorname{Cl}^+(K)`
+factors through $`\operatorname{Cl}(K)`, necessarily uniquely, exactly when it kills $`[\theta]^+`.
+In particular every $`\pm1`-valued character descends when $`[\theta]^+` is a square, even if
+$`[\theta]^+ \ne 1`.
 
 ## Main results
 
-* `NumberField.mkPrincipal_eq_one_or_eq_mkPrincipal_gen`: a principal narrow class of a quadratic
-  field is trivial or the narrow class of the generator.
-* `NumberField.mkPrincipal_eq_mkPrincipal_gen_of_norm_neg`: a principal ideal with a generator of
-  negative norm has the narrow class of the generator.
-* `NumberField.card_ker_toClassGroup_le_two`: the kernel of `Cl⁺(K) → Cl(K)` has at most two
-  elements.
-* `NumberField.card_narrowClassGroup_le_two_mul_card_classGroup`: `h⁺(K) ≤ 2 h(K)`.
-* `NumberField.NarrowClassGroup.toClassGroup_eq_one_iff`,
-  `NumberField.NarrowClassGroup.ker_toClassGroup_eq_zpowers`: the kernel of `Cl⁺(K) → Cl(K)` is
-  `{1, [θ]⁺}`, the subgroup generated by `[θ]⁺`.
-* `NumberField.NarrowClassGroup.quotientZPowersMulEquivClassGroup`: `Cl⁺(K) ⧸ ⟨[θ]⁺⟩ ≃* Cl(K)`.
-* `NumberField.NarrowClassGroup.toClassGroup_eq_toClassGroup_iff`: the fibre of `Cl⁺(K) → Cl(K)`
-  through `A` is `{A, [θ]⁺ A}`.
-* `NumberField.NarrowClassGroup.toClassGroup_injective_iff_mkPrincipal_gen_eq_one`: forgetting
-  positivity is injective exactly when `[θ]⁺ = 1`.
-* `NumberField.NarrowClassGroup.mkPrincipal_gen_eq_one_iff_exists_norm_eq_neg_one`: for `0 < d`,
-  `[θ]⁺ = 1` exactly when some unit has norm `-1`.
-* `NumberField.NarrowClassGroup.existsUnique_comp_toClassGroup_eq_iff`: a homomorphism
-  `χ : Cl⁺(K) →* M` has a unique factorization through `Cl(K)` exactly when `χ [θ]⁺ = 1`.
-* `NumberField.NarrowClassGroup.existsUnique_comp_toClassGroup_eq_of_isSquare`: if `[θ]⁺` is a
-  square, every character `Cl⁺(K) →* ℤˣ` factors uniquely through `Cl(K)`.
-* `NumberField.NarrowClassGroup.toClassGroup_injective_of_norm_eq_neg_one`: a unit of norm `-1`
-  makes `Cl⁺(K) → Cl(K)` injective.
-* `NumberField.NarrowClassGroup.toClassGroup_injective_iff_exists_norm_eq_neg_one`: for `0 < d`
-  the converse holds too.
-* `NumberField.NarrowClassGroup.card_eq_card_classGroup_iff_exists_norm_eq_neg_one`: for `0 < d`
-  the narrow class number equals the class number exactly when some unit has norm `-1`.
-* `TauCeti.NumberField.NarrowClassGroup.card_ker_toClassGroup_eq_two_of_forall_norm_ne_neg_one`,
-  `TauCeti.NumberField.NarrowClassGroup.card_eq_two_mul_card_classGroup_of_forall_norm_ne_neg_one`:
-  for
-  `0 < d` without a unit of norm `-1`, the kernel of `Cl⁺(K) → Cl(K)` has order `2` and
-  `h⁺(K) = 2 h(K)`.
+* {forward}`NumberField.mkPrincipal_eq_one_or_eq_mkPrincipal_gen`: a principal narrow class of a
+  quadratic field is trivial or the narrow class of the generator.
+* {forward}`NumberField.mkPrincipal_eq_mkPrincipal_gen_of_norm_neg`: a principal ideal with a
+  generator of negative norm has the narrow class of the generator.
+* {forward}`NumberField.card_ker_toClassGroup_le_two`: the kernel of
+  $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` has at most two elements.
+* {forward}`NumberField.card_narrowClassGroup_le_two_mul_card_classGroup`: $`h^+(K) \le 2 h(K)`.
+* {forward}`NumberField.NarrowClassGroup.toClassGroup_eq_one_iff`,
+  {forward}`NumberField.NarrowClassGroup.ker_toClassGroup_eq_zpowers`: the kernel of
+  $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is $`\{1, [\theta]^+\}`, the subgroup generated
+  by $`[\theta]^+`.
+* {forward}`NumberField.NarrowClassGroup.quotientZPowersMulEquivClassGroup`:
+  $`\operatorname{Cl}^+(K) / \langle [\theta]^+ \rangle \simeq_{*} \operatorname{Cl}(K)`.
+* {forward}`NumberField.NarrowClassGroup.toClassGroup_eq_toClassGroup_iff`: the fibre of
+  $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` through $`A` is $`\{A, [\theta]^+ A\}`.
+* {forward}`NumberField.NarrowClassGroup.toClassGroup_injective_iff_mkPrincipal_gen_eq_one`:
+  forgetting positivity is injective exactly when $`[\theta]^+ = 1`.
+* {forward}`NumberField.NarrowClassGroup.mkPrincipal_gen_eq_one_iff_exists_norm_eq_neg_one`: for
+  $`0 < d`, $`[\theta]^+ = 1` exactly when some unit has norm $`-1`.
+* {forward}`NumberField.NarrowClassGroup.existsUnique_comp_toClassGroup_eq_iff`: a homomorphism
+  $`\chi` from $`\operatorname{Cl}^+(K)` to $`M` has a unique factorization through
+  $`\operatorname{Cl}(K)` exactly when $`\chi [\theta]^+ = 1`.
+* {forward}`NumberField.NarrowClassGroup.existsUnique_comp_toClassGroup_eq_of_isSquare`: if
+  $`[\theta]^+` is a square, every character from $`\operatorname{Cl}^+(K)` to $`\mathbb{Z}^\times`
+  factors uniquely through $`\operatorname{Cl}(K)`.
+* {forward}`NumberField.NarrowClassGroup.toClassGroup_injective_of_norm_eq_neg_one`: a unit of norm
+  $`-1` makes $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` injective.
+* {forward}`NumberField.NarrowClassGroup.toClassGroup_injective_iff_exists_norm_eq_neg_one`: for
+  $`0 < d` the converse holds too.
+* {forward}`NumberField.NarrowClassGroup.card_eq_card_classGroup_iff_exists_norm_eq_neg_one`: for
+  $`0 < d` the narrow class number equals the class number exactly when some unit has norm $`-1`.
+* {forward}`TauCeti.NumberField.NarrowClassGroup.card_ker_toClassGroup_eq_two_of_forall_norm_ne_neg_one`,
+  {forward}`TauCeti.NumberField.NarrowClassGroup.card_eq_two_mul_card_classGroup_of_forall_norm_ne_neg_one`:
+  for $`0 < d` without a unit of norm $`-1`, the kernel of
+  $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` has order $`2` and $`h^+(K) = 2 h(K)`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
-  Euler to Eisenstein*, §2.2, for the narrow class group of a quadratic field and its comparison
-  with the ordinary class group, `h⁺(K) ∈ {h(K), 2 h(K)}`, which is the bound
-  `card_narrowClassGroup_le_two_mul_card_classGroup` proved here.
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From Euler
+  to Eisenstein*, §2.2, for the narrow class group of a quadratic field and its comparison with the
+  ordinary class group, $`h^+(K) \in \{h(K), 2 h(K)\}`, which is the bound
+  {forward (full := NumberField.card_narrowClassGroup_le_two_mul_card_classGroup)}`card_narrowClassGroup_le_two_mul_card_classGroup`
+  proved here.
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), 949–990: §2, pp. 950–951, for the narrow and wide classes over a wide class
   and the norm-unit criterion, and §7, p. 971, the paragraph after (7.7), for the descent of
   genus characters to wide classes.
@@ -108,13 +122,14 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The principal narrow classes of a quadratic field are `1` and `[θ]⁺`.** For `K = ℚ(√d)`
-presented by `θ` and any `x : Kˣ`, the narrow class of the principal ideal `(x)` is trivial or
-equal to the narrow class of `(θ)`.
+/-- *The principal narrow classes of a quadratic field are $`1` and $`[\theta]^+`.* For
+$`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ` and any $`x : K^x`, the narrow class of the
+principal ideal $`(x)` is trivial or equal to the narrow class of $`(\theta)`.
 
-The ratio `r = x / σx` satisfies `σ r = r⁻¹`, so `r / σ r = r²` is totally positive and hence `r`
-or `-r` is. If `r` is, then `x` or `-x` is totally positive and `(x)` is narrowly trivial. If `-r`
-is, the same applies to `θx`, because `σθ = -θ` turns `(θx) / σ(θx)` into `-r`. -/
+The ratio $`r = x / \sigma x` satisfies $`\sigma r = r^{-1}`, so $`r / \sigma r = r^2` is totally
+positive and hence $`r` or $`-r` is. If $`r` is, then {lean}`x` or $`-x` is totally positive and
+$`(x)` is narrowly trivial. If $`-r` is, the same applies to $`\theta x`, because
+$`\sigma\theta = -\theta` turns $`(\theta x) / \sigma(\theta x)` into $`-r`. -/
 theorem mkPrincipal_eq_one_or_eq_mkPrincipal_gen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (x : Kˣ) :
     NarrowClassGroup.mkPrincipal x = 1 ∨
@@ -169,9 +184,9 @@ theorem mkPrincipal_eq_one_or_eq_mkPrincipal_gen (hmin : minpoly ℤ θ = X ^ 2 
               NarrowClassGroup.mkPrincipal x) := by rw [← mul_assoc, hsq, one_mul]
       _ = NarrowClassGroup.mkPrincipal (Units.mk0 (θ : K) hθ) := by rw [huone, mul_one]
 
-/-- **A generator of negative norm has the narrow class of `(θ)`.** For `K = ℚ(√d)` presented by
-`θ` and `x : Kˣ` with `N(x) < 0`, the narrow class of `(x)` is that of `(θ)`, even when both are
-trivial. -/
+/-- *A generator of negative norm has the narrow class of $`(\theta)`.* For
+$`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ` and $`x : K^x` with $`N(x) < 0`, the narrow class
+of $`(x)` is that of $`(\theta)`, even when both are trivial. -/
 theorem mkPrincipal_eq_mkPrincipal_gen_of_norm_neg (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {x : Kˣ} (hx : Algebra.norm ℚ (x : K) < 0) :
     NarrowClassGroup.mkPrincipal x =
@@ -199,10 +214,11 @@ namespace NarrowClassGroup
 
 /-! ### The exact kernel -/
 
-/-- **The kernel of `Cl⁺(K) → Cl(K)` for a quadratic field is `{1, [θ]⁺}`.** For `K = ℚ(√d)`
-presented by `θ`, a narrow class becomes trivial in the ordinary class group exactly when it is
-`1` or the narrow class of `(θ)`. The two entries coincide precisely when `[θ]⁺ = 1`. No sign or
-squarefreeness condition on `d` is needed. -/
+/-- *The kernel of $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` for a quadratic field is
+$`\{1, [\theta]^+\}`.* For $`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ`, a narrow class
+becomes trivial in the ordinary class group exactly when it is $`1` or the narrow class of
+$`(\theta)`. The two entries coincide precisely when $`[\theta]^+ = 1`. No sign or squarefreeness
+condition on {lean}`d` is needed. -/
 theorem toClassGroup_eq_one_iff (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {A : NarrowClassGroup K} :
     toClassGroup A = 1 ↔ A = 1 ∨ A = mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin)) := by
@@ -215,8 +231,9 @@ theorem toClassGroup_eq_one_iff (hmin : minpoly ℤ θ = X ^ 2 - C d)
     · exact one_mem _
     · exact ⟨_, rfl⟩
 
-/-- **The kernel of `Cl⁺(K) → Cl(K)` for a quadratic field is generated by `[θ]⁺`.** The subgroup
-form of `toClassGroup_eq_one_iff`; since `[θ]⁺` has square one, this subgroup is `{1, [θ]⁺}`. -/
+/-- *The kernel of $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` for a quadratic field is
+generated by $`[\theta]^+`.* The subgroup form of {name}`toClassGroup_eq_one_iff`; since
+$`[\theta]^+` has square one, this subgroup is $`\{1, [\theta]^+\}`. -/
 theorem ker_toClassGroup_eq_zpowers (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     (toClassGroup (K := K)).ker =
@@ -226,9 +243,10 @@ theorem ker_toClassGroup_eq_zpowers (hmin : minpoly ℤ θ = X ^ 2 - C d)
   · exact one_mem _
   · exact Subgroup.mem_zpowers _
 
-/-- **The ordinary class group of a quadratic field is `Cl⁺(K) ⧸ ⟨[θ]⁺⟩`.** This is the first
-isomorphism theorem for the surjection `Cl⁺(K) → Cl(K)`, whose kernel is
-`ker_toClassGroup_eq_zpowers`. -/
+/-- *The ordinary class group of a quadratic field is
+$`\operatorname{Cl}^+(K) / \langle[\theta]^+\rangle`.* This is the first isomorphism theorem for the
+surjection $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`, whose kernel is
+{name}`ker_toClassGroup_eq_zpowers`. -/
 noncomputable def quotientZPowersMulEquivClassGroup (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     NarrowClassGroup K ⧸
@@ -237,14 +255,18 @@ noncomputable def quotientZPowersMulEquivClassGroup (hmin : minpoly ℤ θ = X ^
   (QuotientGroup.quotientMulEquivOfEq (ker_toClassGroup_eq_zpowers hmin hgen).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ toClassGroup_surjective)
 
-/-- The isomorphism `Cl⁺(K) ⧸ ⟨[θ]⁺⟩ ≃* Cl(K)` sends the coset of `A` to its ordinary class. -/
+/-- The isomorphism
+$`\operatorname{Cl}^+(K) / \langle [\theta]^+ \rangle \simeq_{*} \operatorname{Cl}(K)` sends the
+coset of {lean}`A` to its ordinary class.
+-/
 @[simp] theorem quotientZPowersMulEquivClassGroup_mk (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (A : NarrowClassGroup K) :
     quotientZPowersMulEquivClassGroup hmin hgen (QuotientGroup.mk A) = toClassGroup A :=
   (rfl)
 
-/-- The inverse of `Cl⁺(K) ⧸ ⟨[θ]⁺⟩ ≃* Cl(K)` sends the ordinary class of `A` to the coset of
-`A`. -/
+/-- The inverse of
+$`\operatorname{Cl}^+(K) / \langle [\theta]^+ \rangle \simeq_{*} \operatorname{Cl}(K)` sends the
+ordinary class of {lean}`A` to the coset of {lean}`A`. -/
 @[simp] theorem quotientZPowersMulEquivClassGroup_symm_toClassGroup
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (A : NarrowClassGroup K) :
@@ -253,10 +275,12 @@ noncomputable def quotientZPowersMulEquivClassGroup (hmin : minpoly ℤ θ = X ^
 
 end NarrowClassGroup
 
-/-- **The narrow class group of a quadratic field exceeds the ordinary one by at most a factor
-of two.** Choosing a presentation `θ` of `K` (`exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top`),
-`NarrowClassGroup.ker_toClassGroup_eq_zpowers` identifies the kernel of `Cl⁺(K) → Cl(K)` with the
-subgroup generated by the narrow class of `(θ)`, which is `2`-torsion. -/
+/-- *The narrow class group of a quadratic field exceeds the ordinary one by at most a factor of
+two.* Choosing a presentation $`\theta` of {lean}`K`
+({name}`exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top`),
+{name}`NarrowClassGroup.ker_toClassGroup_eq_zpowers` identifies the kernel of
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` with the subgroup generated by the narrow class
+of $`(\theta)`, which is $`2`-torsion. -/
 theorem card_ker_toClassGroup_le_two (hK : Module.finrank ℚ K = 2) :
     Nat.card (MonoidHom.ker (NarrowClassGroup.toClassGroup (K := K))) ≤ 2 := by
   obtain ⟨θ, d, hmin, hgen, -⟩ := exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top hK
@@ -270,7 +294,7 @@ theorem card_ker_toClassGroup_le_two (hK : Module.finrank ℚ K = 2) :
   exact le_trans (Nat.card_le_card_of_injective (Subgroup.inclusion hle)
     (Subgroup.inclusion_injective hle)) hzp
 
-/-- **The narrow class number of a quadratic field is at most twice the class number.** -/
+/-- *The narrow class number of a quadratic field is at most twice the class number.* -/
 theorem card_narrowClassGroup_le_two_mul_card_classGroup (hK : Module.finrank ℚ K = 2) :
     Nat.card (NarrowClassGroup K) ≤ 2 * Nat.card (ClassGroup (𝓞 K)) := by
   rw [NarrowClassGroup.card_eq_card_classGroup_mul_card_ker, mul_comm]
@@ -278,10 +302,11 @@ theorem card_narrowClassGroup_le_two_mul_card_classGroup (hK : Module.finrank �
 
 namespace NarrowClassGroup
 
-/-- **A unit of norm `-1` makes the narrow class group the ordinary one.** If some unit of `𝓞 K`
-has norm `-1` then every principal narrow class is trivial, so forgetting positivity
-`Cl⁺(K) → Cl(K)` is injective and the two class groups agree. This is the substantial direction of
-the classical criterion `h⁺ = h ↔ N(ε) = -1`; the field is automatically real. -/
+/-- *A unit of norm $`-1` makes the narrow class group the ordinary one.* If some unit of
+{lean}`𝓞 K` has norm $`-1` then every principal narrow class is trivial, so forgetting positivity
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective and the two class groups agree. This
+is the substantial direction of the classical criterion
+$`h^+ = h \leftrightarrow N(\varepsilon) = -1`; the field is automatically real. -/
 theorem toClassGroup_injective_of_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {u : (𝓞 K)ˣ}
     (hu : Algebra.norm ℚ (((u : 𝓞 K) : K)) = -1) :
@@ -292,10 +317,11 @@ theorem toClassGroup_injective_of_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2
   exact mkPrincipal_eq_one_iff.mpr
     (exists_unit_isTotallyPositive_smul_of_norm_eq_neg_one hmin hgen hu x.ne_zero)
 
-/-- **The narrow and ordinary class groups of a real quadratic field agree exactly when some unit
-has norm `-1`.** For `K = ℚ(√d)` with `0 < d`, forgetting positivity `Cl⁺(K) → Cl(K)` is injective
-if and only if some unit of `𝓞 K` has norm `-1`. The positivity hypothesis is needed only for the
-direction producing such a unit. -/
+/-- *The narrow and ordinary class groups of a real quadratic field agree exactly when some unit has
+norm $`-1`.* For $`K = \mathbb{Q}(\sqrt{d})` with $`0 < d`, forgetting positivity
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective if and only if some unit of
+{lean}`𝓞 K` has norm $`-1`. The positivity hypothesis is needed only for the direction producing
+such a unit. -/
 theorem toClassGroup_injective_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 < d) :
     Function.Injective (toClassGroup (K := K)) ↔
@@ -307,9 +333,9 @@ theorem toClassGroup_injective_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ θ
   obtain ⟨v, hv⟩ := mkPrincipal_eq_one_iff.mp hker
   exact ⟨v, norm_eq_neg_one_of_isTotallyPositive_smul_gen hmin hgen hd (by simpa using hv)⟩
 
-/-- **The narrow class number equals the class number exactly when some unit has norm `-1`.** The
-class-number form of `toClassGroup_injective_iff_exists_norm_eq_neg_one`, which is how the
-classical criterion `h⁺ = h ↔ N(ε) = -1` is usually stated. -/
+/-- *The narrow class number equals the class number exactly when some unit has norm $`-1`.* The
+class-number form of {name}`toClassGroup_injective_iff_exists_norm_eq_neg_one`, which is how the
+classical criterion $`h^+ = h \leftrightarrow N(\varepsilon) = -1` is usually stated. -/
 theorem card_eq_card_classGroup_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 < d) :
     Nat.card (NarrowClassGroup K) = Nat.card (ClassGroup (𝓞 K)) ↔
@@ -325,9 +351,9 @@ theorem card_eq_card_classGroup_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ �
 
 /-! ### Fibres, injectivity and character descent -/
 
-/-- **The narrow classes over an ordinary class are `A` and `[θ]⁺ A`.** For `K = ℚ(√d)` presented
-by `θ`, two narrow classes have the same image in `Cl(K)` exactly when they are equal or differ by
-the narrow class of `(θ)`. -/
+/-- *The narrow classes over an ordinary class are {lean}`A` and $`[\theta]^+ A`.* For
+$`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ`, two narrow classes have the same image in
+$`\operatorname{Cl}(K)` exactly when they are equal or differ by the narrow class of $`(\theta)`. -/
 theorem toClassGroup_eq_toClassGroup_iff (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {A B : NarrowClassGroup K} :
     toClassGroup B = toClassGroup A ↔
@@ -335,18 +361,19 @@ theorem toClassGroup_eq_toClassGroup_iff (hmin : minpoly ℤ θ = X ^ 2 - C d)
   rw [← div_eq_one, ← _root_.map_div, toClassGroup_eq_one_iff hmin hgen, div_eq_one,
     div_eq_iff_eq_mul]
 
-/-- **Forgetting positivity is injective exactly when `[θ]⁺ = 1`.** For `K = ℚ(√d)` presented by
-`θ`, of either signature, `Cl⁺(K) → Cl(K)` is injective if and only if the narrow class of `(θ)`
-is trivial. -/
+/-- *Forgetting positivity is injective exactly when $`[\theta]^+ = 1`.* For
+$`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ`, of either signature,
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective if and only if the narrow class of
+$`(\theta)` is trivial. -/
 theorem toClassGroup_injective_iff_mkPrincipal_gen_eq_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     Function.Injective (toClassGroup (K := K)) ↔
       mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin)) = 1 := by
   rw [← MonoidHom.ker_eq_bot_iff, ker_toClassGroup_eq_zpowers hmin hgen, Subgroup.zpowers_eq_bot]
 
-/-- **In a real quadratic field `[θ]⁺ = 1` exactly when some unit has norm `-1`.** For
-`K = ℚ(√d)` presented by `θ` with `0 < d`, the narrow class of `(θ)` is trivial if and only if
-some unit of `𝓞 K` has norm `-1`. -/
+/-- *In a real quadratic field $`[\theta]^+ = 1` exactly when some unit has norm $`-1`.* For
+$`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ` with $`0 < d`, the narrow class of $`(\theta)` is
+trivial if and only if some unit of {lean}`𝓞 K` has norm $`-1`. -/
 theorem mkPrincipal_gen_eq_one_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 < d) :
     mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin)) = 1 ↔
@@ -354,11 +381,14 @@ theorem mkPrincipal_gen_eq_one_iff_exists_norm_eq_neg_one (hmin : minpoly ℤ θ
   rw [← toClassGroup_injective_iff_mkPrincipal_gen_eq_one hmin hgen,
     toClassGroup_injective_iff_exists_norm_eq_neg_one hmin hgen hd]
 
-/-- **A homomorphism out of `Cl⁺(K)` descends to `Cl(K)` exactly when it kills `[θ]⁺`.** For
-`K = ℚ(√d)` presented by `θ`, of either signature, and a homomorphism `χ : Cl⁺(K) →* M` to a
-monoid, there is a unique homomorphism `ψ : Cl(K) →* M` with `ψ ∘ π = χ`, where
-`π : Cl⁺(K) → Cl(K)` forgets positivity, if and only if `χ` is trivial on the narrow class of
-`(θ)`. Uniqueness is automatic, since `π` is surjective. -/
+/-- *A homomorphism out of $`\operatorname{Cl}^+(K)` descends to $`\operatorname{Cl}(K)` exactly
+when it kills $`[\theta]^+`.* For $`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ`, of either
+signature, and a monoid homomorphism $`\chi : \operatorname{Cl}^+(K) \to M` to a monoid
+$`M`, there is a unique homomorphism $`\psi` from $`\operatorname{Cl}(K)` to $`M` with
+$`\psi \circ \pi = \chi`, where
+$`\pi : \operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` forgets positivity, if and only if
+{lean}`χ` is trivial on the narrow class of $`(\theta)`. Uniqueness is automatic, since $`\pi` is
+surjective. -/
 theorem existsUnique_comp_toClassGroup_eq_iff {M : Type*} [Monoid M]
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (χ : NarrowClassGroup K →* M) :
@@ -367,10 +397,11 @@ theorem existsUnique_comp_toClassGroup_eq_iff {M : Type*} [Monoid M]
   rw [MonoidHom.existsUnique_comp_eq_iff_ker_le χ _ toClassGroup_surjective,
     ker_toClassGroup_eq_zpowers hmin hgen, Subgroup.zpowers_le, MonoidHom.mem_ker]
 
-/-- **If `[θ]⁺` is a square, every real character of `Cl⁺(K)` descends to `Cl(K)`.** For
-`K = ℚ(√d)` presented by `θ`, if the narrow class of `(θ)` is a square then every homomorphism
-`χ : Cl⁺(K) →* ℤˣ` factors uniquely through `Cl⁺(K) → Cl(K)`, because `χ` kills squares. The
-hypothesis does not require `[θ]⁺ = 1`. -/
+/-- *If $`[\theta]^+` is a square, every real character of $`\operatorname{Cl}^+(K)` descends to
+$`\operatorname{Cl}(K)`.* For $`K = \mathbb{Q}(\sqrt{d})` presented by {lean}`θ`, if the narrow
+class of $`(\theta)` is a square then every homomorphism $`\chi` from $`\operatorname{Cl}^+(K)` to
+$`\mathbb{Z}^\times` factors uniquely through $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`,
+because {lean}`χ` kills squares. The hypothesis does not require $`[\theta]^+ = 1`. -/
 theorem existsUnique_comp_toClassGroup_eq_of_isSquare (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsq : IsSquare (mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin))))
@@ -389,8 +420,8 @@ open _root_.NumberField.NarrowClassGroup
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **Without a unit of norm `-1`, the kernel of `Cl⁺(K) → Cl(K)` has order `2`** for a real
-quadratic field `K = ℚ(√d)`, `0 < d`. -/
+/-- *Without a unit of norm $`-1`, the kernel of $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`
+has order $`2`* for a real quadratic field $`K = \mathbb{Q}(\sqrt{d})`, $`0 < d`. -/
 theorem card_ker_toClassGroup_eq_two_of_forall_norm_ne_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 < d)
     (hu : ∀ u : (𝓞 K)ˣ, Algebra.norm ℚ ((u : 𝓞 K) : K) ≠ -1) :
@@ -404,8 +435,9 @@ theorem card_ker_toClassGroup_eq_two_of_forall_norm_ne_neg_one (hmin : minpoly �
   exact le_antisymm (card_ker_toClassGroup_le_two (finrank_rat_eq_two hmin hgen))
     ((Subgroup.one_lt_card_iff_ne_bot _).mpr hne)
 
-/-- **Without a unit of norm `-1`, the narrow class number of a real quadratic field is twice the
-class number.** This is the other half of the classical criterion `h⁺ = h ↔ N(ε) = -1`. -/
+/-- *Without a unit of norm $`-1`, the narrow class number of a real quadratic field is twice the
+class number.* This is the other half of the classical criterion
+$`h^+ = h \leftrightarrow N(\varepsilon) = -1`. -/
 theorem card_eq_two_mul_card_classGroup_of_forall_norm_ne_neg_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 < d)
     (hu : ∀ u : (𝓞 K)ˣ, Algebra.norm ℚ ((u : 𝓞 K) : K) ≠ -1) :

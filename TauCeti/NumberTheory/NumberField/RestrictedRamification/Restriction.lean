@@ -8,37 +8,45 @@ module
 public import TauCeti.FieldTheory.Galois.Quotient
 public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 import TauCeti.FieldTheory.Galois.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction to `G_{K,S}`
+# Restriction to $`G_{K,S}`
 
-Let `K` be a number field, `Ω` a normal extension of `K` (such as an algebraic closure) and `S` a
-set of finite places of `K`. Restriction of automorphisms to the maximal extension `K_S` of `K`
-unramified outside `S` is a continuous surjection `Gal(Ω / K) → G_{K,S}`
-(`TauCeti.RestrictedRamification.restrictionS`) whose kernel is the closed normal subgroup
-`H_S = Gal(Ω / K_S)` fixing `K_S`. It is an open quotient map; the induced isomorphism of
-topological groups `Gal(Ω / K) ⧸ H_S ≃ₜ* G_{K,S}` is `TauCeti.quotientFixingSubgroupEquiv`
-applied to `K_S`. For `S ⊆ T`, restricting from `K_T` to `K_S` gives the
-surjective transition homomorphism `G_{K,T} →ₜ* G_{K,S}`.
+Let $`K` be a number field, $`\Omega` a normal extension of $`K` (such as an algebraic closure) and
+$`S` a set of finite places of $`K`. Restriction of automorphisms to the maximal extension $`K_S` of
+$`K` unramified outside $`S` is a continuous surjection
+$`\operatorname{Gal}(\Omega / K) \to G_{K,S}`
+({forward}`TauCeti.RestrictedRamification.restrictionS`) whose kernel is the closed normal subgroup
+$`H_S = \operatorname{Gal}(\Omega / K_S)` fixing $`K_S`. It is an open quotient map; the induced
+isomorphism of topological groups from $`\operatorname{Gal}(\Omega / K) / H_S` to $`G_{K,S}` is
+{name}`TauCeti.quotientFixingSubgroupEquiv` applied to $`K_S`. For $`S \subseteq T`, restricting
+from $`K_T` to $`K_S` gives the surjective transition homomorphism of topological groups from
+$`G_{K,T}` to $`G_{K,S}`.
 
 ## Main definitions
 
-* `TauCeti.RestrictedRamification.restrictionS`: the restriction `Gal(Ω / K) →ₜ* G_{K,S}`.
+* {forward}`TauCeti.RestrictedRamification.restrictionS`: the restriction map, a continuous
+  homomorphism from $`\operatorname{Gal}(\Omega / K)` to $`G_{K,S}`.
 
-* `TauCeti.RestrictedRamification.galoisGroupSMap`: the transition map `G_{K,T} →ₜ* G_{K,S}`.
+* {forward}`TauCeti.RestrictedRamification.galoisGroupSMap`: the transition map
+  of topological groups from $`G_{K,T}` to $`G_{K,S}`.
 
 ## Main results
 
-* `TauCeti.RestrictedRamification.restrictionS_surjective`: restriction is surjective.
-* `TauCeti.RestrictedRamification.ker_restrictionS`: its kernel is the fixing subgroup of `K_S`.
-* `TauCeti.RestrictedRamification.isQuotientMap_restrictionS`: it is a quotient map.
+* {forward}`TauCeti.RestrictedRamification.restrictionS_surjective`: restriction is surjective.
+* {forward}`TauCeti.RestrictedRamification.ker_restrictionS`: its kernel is the fixing subgroup of
+  $`K_S`.
+* {forward}`TauCeti.RestrictedRamification.isQuotientMap_restrictionS`: it is a quotient map.
 
-* `TauCeti.RestrictedRamification.ext_restrictionS`: maps out of `G_{K,S}` are determined by
-  composition with `restrictionS`.
+* {forward}`TauCeti.RestrictedRamification.ext_restrictionS`: maps out of $`G_{K,S}` are determined
+  by composition with {forward (full := TauCeti.RestrictedRamification.restrictionS)}`restrictionS`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4.
 -/
 
 public section
@@ -54,57 +62,58 @@ namespace TauCeti.RestrictedRamification
 variable (K Ω : Type*) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [Normal K Ω]
   (S : Set (HeightOneSpectrum (𝓞 K)))
 
-/-- **Restriction to `G_{K,S}`.** For `Ω / K` normal, restricting an automorphism of `Ω` to the
-maximal extension `K_S` unramified outside `S` is a continuous homomorphism
-`Gal(Ω / K) → G_{K,S}`. -/
+/-- *Restriction to $`G_{K,S}`.* For $`\Omega / K` normal, restricting an automorphism of {lean}`Ω`
+to the maximal extension $`K_S` unramified outside {lean}`S` is a continuous homomorphism
+$`\operatorname{Gal}(\Omega / K) \to G_{K,S}`. -/
 def restrictionS : Gal(Ω/K) →ₜ* galoisGroupS K Ω S where
   toMonoidHom := AlgEquiv.restrictNormalHom (maxUnramifiedOutside K Ω S)
   continuous_toFun := InfiniteGalois.restrictNormalHom_continuous _
 
 variable {K Ω S}
 
-/-- The restriction of `σ` to `K_S` agrees with `σ` on `K_S`. -/
+/-- The restriction of {lean}`σ` to $`K_S` agrees with {lean}`σ` on $`K_S`. -/
 @[simp]
 theorem coe_restrictionS_apply (σ : Gal(Ω/K)) (x : maxUnramifiedOutside K Ω S) :
     ((restrictionS K Ω S σ x : maxUnramifiedOutside K Ω S) : Ω) = σ x :=
   AlgEquiv.restrictNormal_commutes σ (maxUnramifiedOutside K Ω S) x
 
-/-- `restrictionS` is `AlgEquiv.restrictNormalHom` on `K_S`. -/
+/-- {name}`restrictionS` is {name}`AlgEquiv.restrictNormalHom` on $`K_S`. -/
 theorem restrictionS_apply (σ : Gal(Ω/K)) :
     restrictionS K Ω S σ = AlgEquiv.restrictNormalHom (maxUnramifiedOutside K Ω S) σ :=
   (rfl)
 
 variable (K Ω S)
 
-/-- **Restriction to `G_{K,S}` is surjective.** -/
+/-- *Restriction to $`G_{K,S}` is surjective.* -/
 theorem restrictionS_surjective : Function.Surjective (restrictionS K Ω S) :=
   AlgEquiv.restrictNormalHom_surjective Ω
 
-/-- **The kernel of restriction** is the closed normal subgroup `H_S = Gal(Ω / K_S)` fixing
-`K_S`. -/
+/-- *The kernel of restriction* is the closed normal subgroup
+$`H_S = \operatorname{Gal}(\Omega / K_S)` fixing $`K_S`. -/
 theorem ker_restrictionS :
     (restrictionS K Ω S).toMonoidHom.ker = (maxUnramifiedOutside K Ω S).fixingSubgroup :=
   (maxUnramifiedOutside K Ω S).restrictNormalHom_ker
 
-/-- An automorphism of `Ω` restricts to the identity of `K_S` exactly when it fixes `K_S`. -/
+/-- An automorphism of {lean}`Ω` restricts to the identity of $`K_S` exactly when it fixes $`K_S`.
+-/
 theorem restrictionS_eq_one_iff {σ : Gal(Ω/K)} :
     restrictionS K Ω S σ = 1 ↔ σ ∈ (maxUnramifiedOutside K Ω S).fixingSubgroup := by
   rw [← ker_restrictionS]
   exact MonoidHom.mem_ker.symm
 
-/-- **Restriction to `G_{K,S}` is an open map.** -/
+/-- *Restriction to $`G_{K,S}` is an open map.* -/
 theorem isOpenMap_restrictionS : IsOpenMap (restrictionS K Ω S) :=
   isOpenMap_restrictNormalHom (maxUnramifiedOutside K Ω S)
 
-/-- **Restriction to `G_{K,S}` is a quotient map**: `G_{K,S}` carries the quotient topology of
-`Gal(Ω / K)`. -/
+/-- *Restriction to $`G_{K,S}` is a quotient map*: $`G_{K,S}` carries the quotient topology of
+$`\operatorname{Gal}(\Omega / K)`. -/
 theorem isQuotientMap_restrictionS : Topology.IsQuotientMap (restrictionS K Ω S) :=
   isQuotientMap_restrictNormalHom (maxUnramifiedOutside K Ω S)
 
 variable {S}
 
-/-- Two continuous homomorphisms out of `G_{K,S}` agree if they agree after composing with
-`restrictionS`. -/
+/-- Two continuous homomorphisms out of $`G_{K,S}` agree if they agree after composing with
+{name}`restrictionS`. -/
 @[ext]
 theorem ext_restrictionS {S : Set (HeightOneSpectrum (𝓞 K))}
     {H : Type*} [Monoid H] [TopologicalSpace H] {ψ₁ ψ₂ : galoisGroupS K Ω S →ₜ* H}
@@ -114,8 +123,8 @@ theorem ext_restrictionS {S : Set (HeightOneSpectrum (𝓞 K))}
   obtain ⟨σ, rfl⟩ := restrictionS_surjective K Ω S y
   exact DFunLike.congr_fun h σ
 
-/-- **Functoriality of `G_{K,S}` in `S`.** For `S ⊆ T`, restricting from `K_T` to `K_S` gives a
-continuous group homomorphism `G_{K,T} →ₜ* G_{K,S}`. -/
+/-- *Functoriality of $`G_{K,S}` in {lean}`S`.* For $`S \subseteq T`, restricting from $`K_T` to
+$`K_S` gives a continuous group homomorphism of topological groups from $`G_{K,T}` to $`G_{K,S}`. -/
 def galoisGroupSMap {S T : Set (HeightOneSpectrum (𝓞 K))} (h : S ⊆ T) :
     galoisGroupS K Ω T →ₜ* galoisGroupS K Ω S where
   toMonoidHom := (IntermediateField.inclusion (maxUnramifiedOutside_mono h)).restrictNormalHom
@@ -124,8 +133,8 @@ def galoisGroupSMap {S T : Set (HeightOneSpectrum (𝓞 K))} (h : S ⊆ T) :
     convert (restrictionS K Ω S).continuous using 1
     exact funext fun σ ↦ restrictNormalHom_inclusion (maxUnramifiedOutside_mono h) σ
 
-/-- Restricting from `Gal(Ω / K)` to `G_{K,T}` and then to `G_{K,S}` equals restricting directly
-to `G_{K,S}`. -/
+/-- Restricting from $`\operatorname{Gal}(\Omega / K)` to $`G_{K,T}` and then to $`G_{K,S}` equals
+restricting directly to $`G_{K,S}`. -/
 @[simp]
 theorem galoisGroupSMap_comp_restrictionS {S T : Set (HeightOneSpectrum (𝓞 K))}
     (h : S ⊆ T) :
@@ -133,7 +142,8 @@ theorem galoisGroupSMap_comp_restrictionS {S T : Set (HeightOneSpectrum (𝓞 K)
   ContinuousMonoidHom.ext fun σ ↦
     restrictNormalHom_inclusion (maxUnramifiedOutside_mono h) σ
 
-/-- The transition map `G_{K,T} → G_{K,S}` acts on `K_S` by applying the element of `G_{K,T}`. -/
+/-- The transition map $`G_{K,T} \to G_{K,S}` acts on $`K_S` by applying the element of $`G_{K,T}`.
+-/
 @[simp]
 theorem galoisGroupSMap_apply {S T : Set (HeightOneSpectrum (𝓞 K))} (h : S ⊆ T)
     (σ : galoisGroupS K Ω T) (x : maxUnramifiedOutside K Ω S) :
@@ -142,19 +152,19 @@ theorem galoisGroupSMap_apply {S T : Set (HeightOneSpectrum (𝓞 K))} (h : S �
   congrArg Subtype.val
     ((IntermediateField.inclusion (maxUnramifiedOutside_mono h)).restrictNormalHom_commutes σ x)
 
-/-- The transition map `G_{K,T} → G_{K,S}` is surjective. -/
+/-- The transition map $`G_{K,T} \to G_{K,S}` is surjective. -/
 theorem galoisGroupSMap_surjective {S T : Set (HeightOneSpectrum (𝓞 K))} (h : S ⊆ T) :
     Function.Surjective (galoisGroupSMap K Ω h) :=
   AlgHom.restrictNormalHom_surjective _
 
-/-- The transition map for `S ⊆ S` is the identity homomorphism. -/
+/-- The transition map for $`S \subseteq S` is the identity homomorphism. -/
 @[simp]
 theorem galoisGroupSMap_refl (S : Set (HeightOneSpectrum (𝓞 K))) :
     galoisGroupSMap K Ω (Set.Subset.refl S) = ContinuousMonoidHom.id (galoisGroupS K Ω S) := by
   ext σ x
   simp
 
-/-- Transition maps compose along chains `S ⊆ T ⊆ U`. -/
+/-- Transition maps compose along chains $`S \subseteq T \subseteq U`. -/
 @[simp]
 theorem galoisGroupSMap_comp {S T U : Set (HeightOneSpectrum (𝓞 K))} (h₁ : S ⊆ T) (h₂ : T ⊆ U) :
     (galoisGroupSMap K Ω h₁).comp (galoisGroupSMap K Ω h₂) = galoisGroupSMap K Ω (h₁.trans h₂) := by

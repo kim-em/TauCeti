@@ -15,46 +15,60 @@ import TauCeti.NumberTheory.NumberField.Quadratic.ClassNumber
 import TauCeti.NumberTheory.NumberField.Quadratic.Prime.Decomposition
 import TauCeti.NumberTheory.NumberField.WorkedExamples.SqrtNegFive.Norm
 import TauCeti.RingTheory.DedekindDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class group of `ℚ(√-5)` and the failure of unique factorization in `ℤ[√-5]`
+# The class group of $`\mathbb{Q}(\sqrt{-}5)` and the failure of unique factorization in
+$`\mathbb{Z}[\sqrt{-}5]`
 
-This file specializes the class-number interfaces of the model `QuadraticAlgebra ℚ (-5) 0` of
-`ℚ(√-5)`, whose ring of integers is `ℤ[√-5] = QuadraticAlgebra ℤ (-5) 0` since `-5 ≢ 1 (mod 4)`.
+This file specializes the class-number interfaces of the model {lean}`QuadraticAlgebra ℚ (-5) 0` of
+$`\mathbb{Q}(\sqrt{-}5)`, whose ring of integers is $`\mathbb{Z}[\sqrt{-5}]` $`=`
+{lean}`QuadraticAlgebra ℤ (-5) 0` since $`-5 \not\equiv 1 \pmod{4}`.
 
-* The class number is `2`. This consumes the Minkowski computation
-  `TauCeti.NumberField.classNumber_eq_two_of_minpoly_eq_X_sq_add_five`, valid for every
-  presentation of `ℚ(√-5)` by an integral generator of minimal polynomial `X² + 5`: the
-  discriminant is `-20`, the Minkowski bound is below `3`, and the prime above `2` is not
-  principal. The generator `√-5` of the model supplies the presentation.
-* The prime `𝔭 = (2, √-5 - 1)` above `2` is not principal, while `𝔭² = (2)`
-  (`QuadraticAlgebra.span_two_integralSqrt_sub_one_sq_eq_span_two`). Hence its class generates the
-  class group, of order two: every ideal `I` is principal, or `I 𝔭` is.
-* `ℤ[√-5]` is not a unique factorization domain, by the explicit factorizations
-  `2 · 3 = (1 + √-5)(1 - √-5)`: the element `2` is irreducible, since `ℤ[√-5]` has no element of
-  norm `2`, but it is not prime, since it divides neither `1 + √-5` nor `1 - √-5`. Equivalently,
-  the class number is not `1`.
+* The class number is $`2`. This consumes the Minkowski computation
+  {name}`TauCeti.NumberField.classNumber_eq_two_of_minpoly_eq_X_sq_add_five`, valid for every
+  presentation of $`\mathbb{Q}(\sqrt{-}5)` by an integral generator of minimal polynomial
+  $`X^2 + 5`: the discriminant is $`-20`, the Minkowski bound is below $`3`, and the prime above
+  $`2` is not principal. The generator $`\sqrt{-}5` of the model supplies the presentation.
+* The prime $`\mathfrak{p} = (2, \sqrt{-}5 - 1)` above $`2` is not principal, while
+  $`\mathfrak{p}^2 = (2)` ({name}`QuadraticAlgebra.span_two_integralSqrt_sub_one_sq_eq_span_two`).
+  Hence its class generates the class group, of order two: every ideal $`I` is principal, or
+  $`I \mathfrak{p}` is.
+* $`\mathbb{Z}[\sqrt{-}5]` is not a unique factorization domain, by the explicit factorizations
+  $`2 \cdot 3 = (1 + \sqrt{-}5)(1 - \sqrt{-}5)`: the element $`2` is irreducible, since
+  $`\mathbb{Z}[\sqrt{-}5]` has no element of norm $`2`, but it is not prime, since it divides
+  neither $`1 + \sqrt{-}5` nor $`1 - \sqrt{-}5`. Equivalently, the class number is not $`1`.
 
 ## Main results
 
-* `TauCeti.NumberField.SqrtNegFive.classNumber_eq_two`: the class number of `ℚ(√-5)` is `2`.
-* `TauCeti.NumberField.SqrtNegFive.isDedekindDomain`: `ℤ[√-5]` is a Dedekind domain.
-* `TauCeti.NumberField.SqrtNegFive.natCard_classGroup_eq_two`: `ℤ[√-5]` has two ideal classes.
-* `TauCeti.NumberField.SqrtNegFive.finite_classGroup`: the class group of `ℤ[√-5]` is finite.
-* `TauCeti.NumberField.SqrtNegFive.not_isPrincipal_span_two_omega_sub_one`,
-  `TauCeti.NumberField.SqrtNegFive.not_isPrincipal_span_two_integralSqrt_sub_one`: the prime
-  above `2` is not principal, in `ℤ[√-5]` and in the ring of integers.
-* `Ideal.isPrincipal_or_isPrincipal_mul_span_two_integralSqrt_sub_one`: every ideal `I` of the
-  ring of integers is principal or has `I 𝔭` principal.
-* `TauCeti.NumberField.SqrtNegFive.irreducible_two`, `not_prime_two`, `two_mul_three_eq`: the
-  non-unique factorization `2 · 3 = (1 + √-5)(1 - √-5)` in `ℤ[√-5]`.
-* `TauCeti.NumberField.SqrtNegFive.not_uniqueFactorizationMonoid`,
-  `not_uniqueFactorizationMonoid_ringOfIntegers`: neither `ℤ[√-5]` nor `𝓞 ℚ(√-5)` is a unique
+* {forward}`TauCeti.NumberField.SqrtNegFive.classNumber_eq_two`: the class number of
+  $`\mathbb{Q}(\sqrt{-}5)` is $`2`.
+* {forward}`TauCeti.NumberField.SqrtNegFive.isDedekindDomain`: $`\mathbb{Z}[\sqrt{-}5]` is a
+  Dedekind domain.
+* {forward}`TauCeti.NumberField.SqrtNegFive.natCard_classGroup_eq_two`: $`\mathbb{Z}[\sqrt{-}5]` has
+  two ideal classes.
+* {forward}`TauCeti.NumberField.SqrtNegFive.finite_classGroup`: the class group of
+  $`\mathbb{Z}[\sqrt{-}5]` is finite.
+* {forward}`TauCeti.NumberField.SqrtNegFive.not_isPrincipal_span_two_omega_sub_one`,
+  {forward}`TauCeti.NumberField.SqrtNegFive.not_isPrincipal_span_two_integralSqrt_sub_one`: the
+  prime above $`2` is not principal, in $`\mathbb{Z}[\sqrt{-}5]` and in the ring of integers.
+* {forward}`Ideal.isPrincipal_or_isPrincipal_mul_span_two_integralSqrt_sub_one`: every ideal $`I` of
+  the ring of integers is principal or has $`I \mathfrak{p}` principal.
+* {forward}`TauCeti.NumberField.SqrtNegFive.irreducible_two`,
+  {forward (full := TauCeti.NumberField.SqrtNegFive.not_prime_two)}`not_prime_two`,
+  {forward (full := TauCeti.NumberField.SqrtNegFive.two_mul_three_eq)}`two_mul_three_eq`: the
+  non-unique factorization $`2 \cdot 3 = (1 + \sqrt{-}5)(1 - \sqrt{-}5)` in
+  $`\mathbb{Z}[\sqrt{-}5]`.
+* {forward}`TauCeti.NumberField.SqrtNegFive.not_uniqueFactorizationMonoid`,
+  {forward (full := TauCeti.NumberField.SqrtNegFive.not_uniqueFactorizationMonoid_ringOfIntegers)}`not_uniqueFactorizationMonoid_ringOfIntegers`:
+  neither $`\mathbb{Z}[\sqrt{-}5]` nor $`\mathcal{O} \mathbb{Q}(\sqrt{-}5)` is a unique
   factorization domain.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.
 -/
 
 public section
@@ -64,14 +78,14 @@ open scoped NumberField nonZeroDivisors
 
 namespace TauCeti.NumberField.SqrtNegFive
 
-/-- The radicand `-5` is not a square, so `QuadraticAlgebra ℚ (-5) 0` is the field `ℚ(√-5)`. The
-instance carries an explicit, radicand-specific name, so that it does not collide with analogous
-instances for other radicands. -/
+/-- The radicand $`-5` is not a square, so {lean}`QuadraticAlgebra ℚ (-5) 0` is the field
+$`\mathbb{Q}(\sqrt{-}5)`. The instance carries an explicit, radicand-specific name, so that it does
+not collide with analogous instances for other radicands. -/
 instance fact_not_isSquare_neg_five : Fact (¬ IsSquare (-5 : ℤ)) :=
   ⟨not_isSquare_of_neg (by norm_num)⟩
 
-/-- The discriminant `-20` of `X² + 5` is not a square, so `ℤ[√-5] = QuadraticAlgebra ℤ (-5) 0`
-is a domain. -/
+/-- The discriminant $`-20` of $`X^2 + 5` is not a square, so $`\mathbb{Z}[\sqrt{-5}]` $`=`
+{lean}`QuadraticAlgebra ℤ (-5) 0` is a domain. -/
 instance fact_not_isSquare_discr_neg_five : Fact (¬ IsSquare (discr (-5 : ℤ) 0)) :=
   ⟨not_isSquare_of_neg (by norm_num [discr_def])⟩
 
@@ -80,30 +94,33 @@ private theorem squarefree_neg_five : Squarefree (-5 : ℤ) :=
 
 private theorem neg_five_emod_four : (-5 : ℤ) % 4 = 3 := by decide
 
-/-- `ℤ[√-5]` is a Dedekind domain, being isomorphic to the ring of integers of `ℚ(√-5)`. -/
+/-- $`\mathbb{Z}[\sqrt{-}5]` is a Dedekind domain, being isomorphic to the ring of integers of
+$`\mathbb{Q}(\sqrt{-}5)`. -/
 instance isDedekindDomain : IsDedekindDomain (QuadraticAlgebra ℤ (-5) 0) :=
   .of_ringEquiv (ringOfIntegersEquiv squarefree_neg_five (by decide)).toRingEquiv
 
 /-! ### Class number two -/
 
-/-- **The class number of `ℚ(√-5)` is `2`**, by the Minkowski computation for the presentation of
-`ℚ(√-5)` by its generator `√-5`, of minimal polynomial `X² + 5`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{-}5)` is $`2`*, by the Minkowski computation for the
+presentation of $`\mathbb{Q}(\sqrt{-}5)` by its generator $`\sqrt{-}5`, of minimal polynomial
+$`X^2 + 5`. -/
 theorem classNumber_eq_two : classNumber (QuadraticAlgebra ℚ ((-5 : ℤ) : ℚ) 0) = 2 :=
   classNumber_eq_two_of_minpoly_eq_X_sq_add_five minpoly_integralSqrt_omega
     adjoin_integralSqrt_omega
 
-/-- **`ℤ[√-5]` has two ideal classes**: it is the ring of integers of `ℚ(√-5)`. -/
+/-- *$`\mathbb{Z}[\sqrt{-}5]` has two ideal classes*: it is the ring of integers of
+$`\mathbb{Q}(\sqrt{-}5)`. -/
 theorem natCard_classGroup_eq_two : Nat.card (ClassGroup (QuadraticAlgebra ℤ (-5) 0)) = 2 :=
   (natCard_classGroup_eq_classNumber_of_mod_four_ne_one squarefree_neg_five (by decide)).trans
     classNumber_eq_two
 
-/-- `ℤ[√-5]` has finitely many ideal classes, namely two
-(`TauCeti.NumberField.SqrtNegFive.natCard_classGroup_eq_two`). -/
+/-- $`\mathbb{Z}[\sqrt{-}5]` has finitely many ideal classes, namely two
+({name}`TauCeti.NumberField.SqrtNegFive.natCard_classGroup_eq_two`). -/
 instance finite_classGroup : Finite (ClassGroup (QuadraticAlgebra ℤ (-5) 0)) :=
   Nat.finite_of_card_ne_zero (by simp [natCard_classGroup_eq_two])
 
-/-- **The prime of `ℤ[√-5]` above `2` is not principal**: the maximal ideal `(2, √-5 - 1)` has no
-single generator. -/
+/-- *The prime of $`\mathbb{Z}[\sqrt{-}5]` above $`2` is not principal*: the maximal ideal
+$`(2, \sqrt{-}5 - 1)` has no single generator. -/
 theorem not_isPrincipal_span_two_omega_sub_one :
     ¬ (Ideal.span {(2 : QuadraticAlgebra ℤ (-5) 0), ω - 1}).IsPrincipal := by
   -- a generator `α` has norm dividing `N(2) = 4` and `N(√-5 - 1) = 6`, hence dividing `2`
@@ -129,8 +146,9 @@ theorem not_isPrincipal_span_two_omega_sub_one :
   rw [hα, Ideal.span_singleton_eq_top]
   exact hu
 
-/-- **The prime of `𝓞 ℚ(√-5)` above `2` is not principal.** It is the image of
-`(2, √-5 - 1) ⊆ ℤ[√-5]` under the identification `ℤ[√-5] ≃ 𝓞 ℚ(√-5)`. -/
+/-- *The prime of $`\mathcal{O} \mathbb{Q}(\sqrt{-}5)` above $`2` is not principal.* It is the image
+of $`(2, \sqrt{-}5 - 1) \subseteq \mathbb{Z}[\sqrt{-}5]` under the identification
+$`\mathbb{Z}[\sqrt{-}5] \simeq \mathcal{O} \mathbb{Q}(\sqrt{-}5)`. -/
 theorem not_isPrincipal_span_two_integralSqrt_sub_one :
     ¬ (Ideal.span {(2 : 𝓞 (QuadraticAlgebra ℚ ((-5 : ℤ) : ℚ) 0)),
       integralSqrt (omega_sq_eq_algebraMap_int (d := -5)) - 1}).IsPrincipal := by
@@ -149,10 +167,11 @@ namespace Ideal
 
 open TauCeti.NumberField.SqrtNegFive
 
-/-- **The class group of `ℚ(√-5)` has order two, generated by the prime above `2`.** For
-`𝔭 = (2, √-5 - 1)`, every ideal `I` of `𝓞 ℚ(√-5)` is principal or has `I 𝔭` principal. Both cases
-occur, since `𝔭` itself is not principal (`not_isPrincipal_span_two_integralSqrt_sub_one`) while
-`𝔭² = (2)` is. -/
+/-- *The class group of $`\mathbb{Q}(\sqrt{-}5)` has order two, generated by the prime above $`2`.*
+For $`\mathfrak{p} = (2, \sqrt{-}5 - 1)`, every ideal {lean}`I` of
+$`\mathcal{O} \mathbb{Q}(\sqrt{-}5)` is principal or has $`I \mathfrak{p}` principal. Both cases
+occur, since $`\mathfrak{p}` itself is not principal
+({name}`not_isPrincipal_span_two_integralSqrt_sub_one`) while $`\mathfrak{p}^2 = (2)` is. -/
 theorem isPrincipal_or_isPrincipal_mul_span_two_integralSqrt_sub_one
     (I : Ideal (𝓞 (QuadraticAlgebra ℚ ((-5 : ℤ) : ℚ) 0))) :
     I.IsPrincipal ∨ (I * Ideal.span {(2 : 𝓞 (QuadraticAlgebra ℚ ((-5 : ℤ) : ℚ) 0)),
@@ -195,11 +214,12 @@ namespace TauCeti.NumberField.SqrtNegFive
 
 /-! ### Failure of unique factorization -/
 
-/-- The two factorizations `2 · 3 = (1 + √-5)(1 - √-5)` of `6` in `ℤ[√-5]`. -/
+/-- The two factorizations $`2 \cdot 3 = (1 + \sqrt{-}5)(1 - \sqrt{-}5)` of $`6` in
+$`\mathbb{Z}[\sqrt{-}5]`. -/
 theorem two_mul_three_eq : (2 * 3 : QuadraticAlgebra ℤ (-5) 0) = (1 + ω) * (1 - ω) := by
   ext <;> simp
 
-/-- **`2` is irreducible in `ℤ[√-5]`.** -/
+/-- *$`2` is irreducible in $`\mathbb{Z}[\sqrt{-}5]`.* -/
 theorem irreducible_two : Irreducible (2 : QuadraticAlgebra ℤ (-5) 0) := by
   refine irreducible_iff.mpr ⟨fun h ↦ ?_, fun x y hxy ↦ ?_⟩
   · rw [isUnit_iff_norm_isUnit, Int.isUnit_iff, norm_eq_re_sq_add_five_mul_im_sq] at h
@@ -220,8 +240,8 @@ theorem irreducible_two : Irreducible (2 : QuadraticAlgebra ℤ (-5) 0) := by
       · exact .inr ⟨2, by omega⟩
     exact h1.imp isUnit_of_norm_dvd_two isUnit_of_norm_dvd_two
 
-/-- **`2` is not prime in `ℤ[√-5]`**: it divides `(1 + √-5)(1 - √-5) = 6`, but neither
-`1 + √-5` nor `1 - √-5`. -/
+/-- *$`2` is not prime in $`\mathbb{Z}[\sqrt{-}5]`*: it divides
+$`(1 + \sqrt{-}5)(1 - \sqrt{-}5) = 6`, but neither $`1 + \sqrt{-}5` nor $`1 - \sqrt{-}5`. -/
 theorem not_prime_two : ¬ Prime (2 : QuadraticAlgebra ℤ (-5) 0) := by
   intro h
   have hodd {z : QuadraticAlgebra ℤ (-5) 0} (hz : z.im = 1 ∨ z.im = -1) : ¬ 2 ∣ z := by
@@ -233,12 +253,13 @@ theorem not_prime_two : ¬ Prime (2 : QuadraticAlgebra ℤ (-5) 0) := by
   · exact hodd (by simp) h'
   · exact hodd (by simp) h'
 
-/-- **Unique factorization fails in `ℤ[√-5]`**: the irreducible element `2` is not prime. -/
+/-- *Unique factorization fails in $`\mathbb{Z}[\sqrt{-}5]`*: the irreducible element $`2` is not
+prime. -/
 theorem not_uniqueFactorizationMonoid : ¬ UniqueFactorizationMonoid (QuadraticAlgebra ℤ (-5) 0) :=
   fun _ ↦ not_prime_two (UniqueFactorizationMonoid.irreducible_iff_prime.mp irreducible_two)
 
-/-- **Unique factorization fails in the ring of integers of `ℚ(√-5)`**: its class number is `2`,
-not `1`. -/
+/-- *Unique factorization fails in the ring of integers of $`\mathbb{Q}(\sqrt{-}5)`*: its class
+number is $`2`, not $`1`. -/
 theorem not_uniqueFactorizationMonoid_ringOfIntegers :
     ¬ UniqueFactorizationMonoid (𝓞 (QuadraticAlgebra ℚ ((-5 : ℤ) : ℚ) 0)) := by
   rw [← classNumber_eq_one_iff_uniqueFactorizationMonoid, classNumber_eq_two]

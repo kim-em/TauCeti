@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex embeddings of rings of integers
 
-A number field `K` has a complex embedding `K →+* ℂ`, and `𝓞 K → K` is injective, so the ring of
-integers `𝓞 K` embeds into `ℂ`. This lets identities in `𝓞 K` be checked after mapping to `ℂ`.
+A number field $`K` has a complex embedding {lean}`∀ (K : Type) [Field K], K →+* ℂ`, and
+$`\mathcal{O} K \to K` is injective, so the ring of integers $`\mathcal{O} K` embeds into
+$`\mathbb{C}`. This lets identities in $`\mathcal{O} K` be checked after mapping to $`\mathbb{C}`.
 
 ## Main results
 
-* `NumberField.RingOfIntegers.exists_injective_ringHom_complex`: there is an injective ring
-  homomorphism `𝓞 K →+* ℂ`.
+* {forward}`NumberField.RingOfIntegers.exists_injective_ringHom_complex`: there is an injective ring
+  homomorphism from $`\mathcal{O} K` to $`\mathbb{C}`.
 -/
 
 public section
@@ -27,7 +31,7 @@ namespace NumberField.RingOfIntegers
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The ring of integers of a number field embeds into `ℂ`. -/
+/-- The ring of integers of a number field embeds into $`\mathbb{C}`. -/
 theorem exists_injective_ringHom_complex : ∃ f : 𝓞 K →+* ℂ, Function.Injective f :=
   ⟨(Classical.arbitrary (K →+* ℂ)).comp (algebraMap (𝓞 K) K),
     (Classical.arbitrary (K →+* ℂ)).injective.comp (FaithfulSMul.algebraMap_injective _ _)⟩

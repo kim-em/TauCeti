@@ -12,33 +12,37 @@ import TauCeti.NumberTheory.NumberField.Index.PowerBasis
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.Units.Conjugate
 import TauCeti.NumberTheory.NumberField.Units.PrimeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Candidate minimal polynomials for units in rank one
 
-Let `K` be a number field of unit rank one and degree `n`. A unit `v` generating `K` over `ℚ`
-whose value at a real infinite place lies between `1` and `B` has all its other conjugates of
-absolute value at most `1`, so its minimal polynomial over `ℤ` is a monic polynomial of degree
-`n` with constant coefficient `±1` whose coefficient of `X ^ (n - k)` is at most
-`C(n-1, k-1) B + C(n-1, k)` in absolute value. `unitCandidates K B` is the finite set of all such
-polynomials; the minimal polynomial of every generating unit in the interval belongs to it, and
-at prime degree every unit in the interval generates `K`.
+Let $`K` be a number field of unit rank one and degree $`n`. A unit $`v` generating $`K` over
+$`\mathbb{Q}` whose value at a real infinite place lies between $`1` and $`B` has all its other
+conjugates of absolute value at most $`1`, so its minimal polynomial over $`\mathbb{Z}` is a monic
+polynomial of degree $`n` with constant coefficient $`\pm1` whose coefficient of $`X^{n - k}` is at
+most $`C(n-1, k-1) B + C(n-1, k)` in absolute value.
+{forward}`TauCeti.NumberField.Units.unitCandidates` applied to $`K` and $`B` is the finite set of
+all such polynomials; the minimal polynomial of every generating unit in the interval belongs to it,
+and at prime degree every unit in the interval generates $`K`.
 
-In degree `2` the candidates are `X² + mX ± 1` with `|m| ≤ B + 1`; in degree `3` they are
-`X³ + aX² + bX ± 1` with `|a| ≤ B + 2` and `|b| ≤ 2B + 1`. The enumeration is intentionally an
-overapproximation: a later root test and field test eliminate candidates that cannot be units
-in the given field.
+In degree $`2` the candidates are $`X^2 + mX \pm 1` with $`|m| \le B + 1`; in degree $`3` they are
+$`X^3 + aX^2 + bX \pm 1` with $`|a| \le B + 2` and $`|b| \le 2B + 1`. The enumeration is
+intentionally an overapproximation: a later root test and field test eliminate candidates that
+cannot be units in the given field.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.unitCandidates`: the finite set of candidate minimal polynomials,
-  characterised by `TauCeti.NumberField.Units.mem_unitCandidates_iff`.
-* `TauCeti.NumberField.Units.minpoly_mem_unitCandidates`: completeness of the candidate set at
-  unit rank one.
+* {forward}`TauCeti.NumberField.Units.unitCandidates`: the finite set of candidate minimal
+  polynomials, characterised by {forward}`TauCeti.NumberField.Units.mem_unitCandidates_iff`.
+* {forward}`TauCeti.NumberField.Units.minpoly_mem_unitCandidates`: completeness of the candidate set
+  at unit rank one.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §5.7.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §5.7.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace TauCeti.NumberField.Units
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The set of monic integer polynomials of degree `[K : ℚ]` with constant coefficient `±1`
-and the coefficient bounds of `unitCandidates` is finite. -/
+/-- The set of monic integer polynomials of degree $`[K : \mathbb{Q}]` with constant coefficient
+$`\pm1` and the coefficient bounds of {forward}`unitCandidates` is finite. -/
 private theorem finite_setOf_unitCandidate (B : ℝ) :
     {f : ℤ[X] | f.Monic ∧ f.natDegree = Module.finrank ℚ K ∧ (f.coeff 0 = 1 ∨ f.coeff 0 = -1) ∧
       ∀ k, 0 < k → k < Module.finrank ℚ K →
@@ -89,16 +93,16 @@ private theorem finite_setOf_unitCandidate (B : ℝ) :
   · rw [coeff_eq_zero_of_natDegree_lt (hdeg ▸ hi)]
     simpa using zero_le_one.trans hM1
 
-/-- The finite list of monic integer polynomials of degree `n = [K : ℚ]` with constant
-coefficient `±1` whose coefficient of `X ^ (n - k)`, for `0 < k < n`, is at most
-`C(n-1, k-1) B + C(n-1, k)` in absolute value. -/
+/-- The finite list of monic integer polynomials of degree $`n = [K : \mathbb{Q}]` with constant
+coefficient $`\pm1` whose coefficient of $`X^{n - k}`, for $`0 < k < n`, is at most
+$`C(n-1, k-1) B + C(n-1, k)` in absolute value. -/
 noncomputable def unitCandidates (B : ℝ) : Finset ℤ[X] :=
   (finite_setOf_unitCandidate K B).toFinset
 
 variable {K}
 
 /-- Membership in the candidate list is exactly monicity, field degree, constant coefficient
-`±1`, and the binomial coefficient bounds. -/
+$`\pm1`, and the binomial coefficient bounds. -/
 @[simp]
 theorem mem_unitCandidates_iff (f : ℤ[X]) (B : ℝ) :
     f ∈ unitCandidates K B ↔
@@ -108,8 +112,8 @@ theorem mem_unitCandidates_iff (f : ℤ[X]) (B : ℝ) :
             (Module.finrank ℚ K - 1).choose (k - 1) * B + (Module.finrank ℚ K - 1).choose k :=
   Set.Finite.mem_toFinset _
 
-/-- Every unit generating `K` over `ℚ` whose value at a real infinite place lies in `(1, B]`
-has its minimal polynomial in `unitCandidates K B` when the unit rank is one. -/
+/-- Every unit generating {lean}`K` over $`\mathbb{Q}` whose value at a real infinite place lies in
+$`(1, B]` has its minimal polynomial in {lean}`unitCandidates K B` when the unit rank is one. -/
 theorem minpoly_mem_unitCandidates_of_adjoin_eq_top (hr : rank K = 1)
     {w : InfinitePlace K} (hw : w.IsReal) (v : (𝓞 K)ˣ)
     (hgen : Algebra.adjoin ℚ {((v : 𝓞 K) : K)} = ⊤) {B : ℝ}
@@ -150,8 +154,8 @@ theorem minpoly_mem_unitCandidates_of_adjoin_eq_top (hr : rank K = 1)
   rw [← Complex.norm_intCast, hcoeff]
   exact h
 
-/-- Every unit whose value at a real infinite place lies in `(1, B]` has its minimal polynomial
-in `unitCandidates K B` when the unit rank is one. -/
+/-- Every unit whose value at a real infinite place lies in $`(1, B]` has its minimal polynomial
+in {lean}`unitCandidates K B` when the unit rank is one. -/
 theorem minpoly_mem_unitCandidates (hr : rank K = 1) {w : InfinitePlace K} (hw : w.IsReal)
     (v : (𝓞 K)ˣ) {B : ℝ}
     (hlo : 1 < w.embedding_of_isReal hw (v : K))

@@ -9,41 +9,57 @@ public import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump
 public import TauCeti.Algebra.Module.LinearMap.CompHom
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for Hodge–Tate maps and jumps
 
-Building on `TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump`, we prove that under the
-hypotheses of `hodgeTateMaps.baseChangeEquiv` (a base change `IsBaseChange R' h`, compatible scalar
-maps `γ = γ'.comp (algebraMap R R')`, eventually fixed scalars `γ' r`, and pointwise eventual
-equivariance near `1`), extension of scalars preserves Hodge–Tate weight spaces
-`hodgeTateMaps j ρ γ u` and jumps `hodgeTateJump j ρ γ u`:
+Building on {module}`TauCeti.NumberTheory.Padics.Complex.HodgeTate.Jump`, we prove that under the
+hypotheses of
+{forward (full := PadicComplex.hodgeTateMaps.baseChangeEquiv)}`hodgeTateMaps.baseChangeEquiv` (a
+base change {name}`IsBaseChange` for $`R'` and $`h`, compatible scalar maps
+$`\gamma = \gamma' \circ \operatorname{algebraMap}(R, R')`, eventually fixed scalars $`\gamma' r`,
+and pointwise eventual equivariance near $`1`), extension of scalars preserves Hodge–Tate weight
+spaces $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)` and jumps
+$`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)`:
 
-* `PadicComplex.hodgeTateMaps.baseChangeEquiv`: if `h : T →ₗ[R] T'` is a base change of `T` to an
-  `R`-algebra `R'` (`IsBaseChange R' h`), with compatible scalar maps
-  `γ = γ'.comp (algebraMap R R')`
-  (witnessed by `[RingHomCompTriple (algebraMap R R') γ' γ]`), eventually fixed scalars `γ' r`, and
-  pointwise eventual equivariance `h (ρ g x) = ρ' g (h x)` near `1`, then pullback along `h` is a
-  `PadicAlgCl p`-linear equivalence
-  `hodgeTateMaps j ρ' γ' u ≃ₗ[PadicAlgCl p] hodgeTateMaps j ρ γ u`.
-* `PadicComplex.hodgeTateMaps.toLinearMap_baseChangeEquiv`, `baseChangeEquiv_apply`,
-  `baseChangeEquiv_symm_apply`, and `eq_baseChangeEquiv_symm_iff`: pullback identification, forward
-  and inverse evaluation laws, and uniqueness of base-change extensions on generators.
-* `PadicComplex.hodgeTateJump_baseChange` and `PadicComplex.hasHodgeTateJumps_baseChange`: under
-  the hypotheses of `hodgeTateMaps.baseChangeEquiv`, `hodgeTateJump` is preserved and, for a given
-  multiset `J`, `HasHodgeTateJumps j ρ' γ' J ↔ HasHodgeTateJumps j ρ γ J`.
-* `PadicComplex.hodgeTateJump_baseChange_of_isAlgebraic` and
-  `PadicComplex.hasHodgeTateJumps_baseChange_of_isAlgebraic`: for an algebraic `ℚ_p`-algebra `R'`
-  (such as `PadicAlgCl p`) and `γ' : R' →ₐ[ℚ_p] ℂ_p`, the fixed-scalar hypothesis is discharged
-  automatically via `PadicComplex.eventually_comap_smul_algHom_apply`.
+* {forward}`PadicComplex.hodgeTateMaps.baseChangeEquiv`: if $`h`, an $`R`-linear map from $`T` to
+  $`T'`, is a base change of $`T` to an $`R`-algebra $`R'` ({name}`IsBaseChange` for $`R'` and
+  $`h`), with compatible scalar maps $`\gamma = \gamma' \circ \operatorname{algebraMap}(R, R')`
+  (witnessed by an instance of {name}`RingHomCompTriple` for $`\operatorname{algebraMap}(R, R')`,
+  $`\gamma'` and $`\gamma`), eventually fixed scalars $`\gamma' r`, and pointwise eventual
+  equivariance $`h(\rho(g, x)) = \rho'(g, h(x))` near $`1`, then pullback along $`h` is a
+  {name}`PadicAlgCl` $`p`-linear equivalence from
+  $`\operatorname{hodgeTateMaps}(j, \rho', \gamma', u)` to
+  $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)`.
+* {forward}`PadicComplex.hodgeTateMaps.toLinearMap_baseChangeEquiv`,
+  {forward (full := PadicComplex.hodgeTateMaps.baseChangeEquiv_apply)}`baseChangeEquiv_apply`,
+  {forward (full := PadicComplex.hodgeTateMaps.baseChangeEquiv_symm_apply)}`baseChangeEquiv_symm_apply`,
+  and
+  {forward (full := PadicComplex.hodgeTateMaps.eq_baseChangeEquiv_symm_iff)}`eq_baseChangeEquiv_symm_iff`:
+  pullback identification, forward and inverse evaluation laws, and uniqueness of base-change
+  extensions on generators.
+* {forward}`PadicComplex.hodgeTateJump_baseChange` and
+  {forward}`PadicComplex.hasHodgeTateJumps_baseChange`: under the hypotheses of
+  {forward (full := PadicComplex.hodgeTateMaps.baseChangeEquiv)}`hodgeTateMaps.baseChangeEquiv`,
+  {name (full := PadicComplex.hodgeTateJump)}`hodgeTateJump` is preserved and, for a given multiset
+  $`J`,
+  $`\operatorname{HasHodgeTateJumps}(j, \rho', \gamma', J) \iff \operatorname{HasHodgeTateJumps}(j, \rho, \gamma, J)`.
+* {forward}`PadicComplex.hodgeTateJump_baseChange_of_isAlgebraic` and
+  {forward}`PadicComplex.hasHodgeTateJumps_baseChange_of_isAlgebraic`: for an algebraic
+  $`\mathbb{Q}_p`-algebra $`R'` (such as {name}`PadicAlgCl` $`p`) and $`\mathbb{Q}_p`-algebra map
+  $`\gamma'` from $`R'` to $`\mathbb{C}_p`, the fixed-scalar hypothesis is discharged automatically
+  via {name}`PadicComplex.eventually_comap_smul_algHom_apply`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994).
-* O. Brinon and B. Conrad, *CMI summer school notes on `p`-adic Hodge theory* (2009), §2.
-* Adapted and generalized from `grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
-  `New.Period.jump_baseChange`.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994).
+* O. Brinon and B. Conrad, _CMI summer school notes on $`p`-adic Hodge theory_ (2009), §2.
+* Adapted and generalized from the file grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean in
+  grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC): the
+  source's lemma on base change of Hodge–Tate jumps.
 -/
 
 public section
@@ -62,12 +78,13 @@ variable {p : ℕ} [Fact p.Prime] {Γ R R' T T' : Type*} [Monoid Γ]
   {ρ : Representation R Γ T} {ρ' : Representation R' Γ T'}
   {γ : R →+* ℂ_[p]} {γ' : R' →+* ℂ_[p]}
 
-/-- Extension of scalars for Hodge–Tate weight spaces: if `h : T →ₗ[R] T'` is a base change to
-`R'` (`IsBaseChange R' h`), with compatible scalar maps `γ = γ'.comp (algebraMap R R')`
-(`[RingHomCompTriple (algebraMap R R') γ' γ]`), eventually fixed scalars `γ' r`, and pointwise
-eventual equivariance `h (ρ g x) = ρ' g (h x)` near `1`, then pullback along `h` (viewed as an
-`algebraMap R R'`-semilinear map) is a `PadicAlgCl p`-linear equivalence from
-`hodgeTateMaps j ρ' γ' u` to `hodgeTateMaps j ρ γ u`. -/
+/-- Extension of scalars for Hodge–Tate weight spaces: if {lean}`h : T →ₗ[R] T'` is a base change to
+{lean}`R'` ({lean}`IsBaseChange R' h`), with compatible scalar maps
+{lean}`γ = γ'.comp (algebraMap R R')` ({lean}`[RingHomCompTriple (algebraMap R R') γ' γ]`),
+eventually fixed scalars $`\gamma' r`, and pointwise eventual equivariance
+$`h(\rho(g, x)) = \rho'(g, h(x))` near $`1`, then pullback along {lean}`h` (viewed as an
+{lean}`algebraMap R R'`-semilinear map) is a {lean}`PadicAlgCl p`-linear equivalence from
+{lean}`hodgeTateMaps j ρ' γ' u` to {lean}`hodgeTateMaps j ρ γ u`. -/
 noncomputable def hodgeTateMaps.baseChangeEquiv [RingHomCompTriple (algebraMap R R') γ' γ] (u : ℤ)
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
     (hγ' : ∀ r : R', ∀ᶠ g in comap j (𝓝 1), j g • γ' r = γ' r)
@@ -97,8 +114,8 @@ noncomputable def hodgeTateMaps.baseChangeEquiv [RingHomCompTriple (algebraMap R
             simpa only [LinearMap.comp_apply, hₛ, LinearMap.coe_toSemilinearMapOfCompHom] using
               hbc.liftₛₗ_apply γ' f.val x⟩
 
-/-- The underlying linear map of `hodgeTateMaps.baseChangeEquiv` is `hodgeTateMaps.pull` along
-`h` viewed as an `algebraMap R R'`-semilinear map. -/
+/-- The underlying linear map of {name}`hodgeTateMaps.baseChangeEquiv` is {name}`hodgeTateMaps.pull`
+along {lean}`h` viewed as an {lean}`algebraMap R R'`-semilinear map. -/
 theorem hodgeTateMaps.toLinearMap_baseChangeEquiv [RingHomCompTriple (algebraMap R R') γ' γ]
     (u : ℤ) (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
     (hγ' : ∀ r : R', ∀ᶠ g in comap j (𝓝 1), j g • γ' r = γ' r)
@@ -109,8 +126,8 @@ theorem hodgeTateMaps.toLinearMap_baseChangeEquiv [RingHomCompTriple (algebraMap
   ext f x
   simp only [baseChangeEquiv, LinearEquiv.coe_toLinearMap, LinearEquiv.ofBijective_apply]
 
-/-- Forward evaluation of `hodgeTateMaps.baseChangeEquiv`: pulling back a Hodge–Tate map `f` on
-`T'` evaluates `f` at `h x` for each `x : T`. -/
+/-- Forward evaluation of {name}`hodgeTateMaps.baseChangeEquiv`: pulling back a Hodge–Tate map
+{lean}`f` on {lean}`T'` evaluates {lean}`f` at {lean}`h x` for each $`x : T`. -/
 @[simp]
 theorem hodgeTateMaps.baseChangeEquiv_apply [RingHomCompTriple (algebraMap R R') γ' γ] (u : ℤ)
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
@@ -123,8 +140,9 @@ theorem hodgeTateMaps.baseChangeEquiv_apply [RingHomCompTriple (algebraMap R R')
   simp only [hodgeTateMaps.pull_apply, LinearMap.comp_apply,
     LinearMap.coe_toSemilinearMapOfCompHom]
 
-/-- Inverse restriction law for `hodgeTateMaps.baseChangeEquiv`: extending a Hodge–Tate map `f`
-on `T` produces a Hodge–Tate map on `T'` whose value at `h x` is `f.val x`. -/
+/-- Inverse restriction law for {name}`hodgeTateMaps.baseChangeEquiv`: extending a Hodge–Tate map
+{lean}`f` on {lean}`T` produces a Hodge–Tate map on {lean}`T'` whose value at {lean}`h x` is
+{lean}`f.val x`. -/
 @[simp]
 theorem hodgeTateMaps.baseChangeEquiv_symm_apply [RingHomCompTriple (algebraMap R R') γ' γ] (u : ℤ)
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
@@ -137,9 +155,9 @@ theorem hodgeTateMaps.baseChangeEquiv_symm_apply [RingHomCompTriple (algebraMap 
     ((hodgeTateMaps.baseChangeEquiv u h hbc hγ' hh).symm f) x
   simpa only [LinearEquiv.apply_symm_apply] using happly.symm
 
-/-- A Hodge–Tate map `g` on `T'` equals the base-change extension
-`(hodgeTateMaps.baseChangeEquiv u h hbc hγ' hh).symm f` if and only if `g` agrees with `f` on the
-image of `h`. -/
+/-- A Hodge–Tate map {lean}`g` on {lean}`T'` equals the base-change extension
+{lean}`(hodgeTateMaps.baseChangeEquiv u h hbc hγ' hh).symm f` if and only if {lean}`g` agrees with
+{lean}`f` on the image of {lean}`h`. -/
 theorem hodgeTateMaps.eq_baseChangeEquiv_symm_iff [RingHomCompTriple (algebraMap R R') γ' γ]
     (u : ℤ) (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
     (hγ' : ∀ r : R', ∀ᶠ g in comap j (𝓝 1), j g • γ' r = γ' r)
@@ -151,7 +169,7 @@ theorem hodgeTateMaps.eq_baseChangeEquiv_symm_iff [RingHomCompTriple (algebraMap
   simp only [hodgeTateMaps.baseChangeEquiv_apply]
 
 /-- Extension of scalars preserves Hodge–Tate jumps: under the hypotheses of
-`hodgeTateMaps.baseChangeEquiv`, `hodgeTateJump j ρ' γ' u = hodgeTateJump j ρ γ u`. -/
+{name}`hodgeTateMaps.baseChangeEquiv`, {lean}`hodgeTateJump j ρ' γ' u = hodgeTateJump j ρ γ u`. -/
 theorem hodgeTateJump_baseChange [RingHomCompTriple (algebraMap R R') γ' γ] (u : ℤ)
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
     (hγ' : ∀ r : R', ∀ᶠ g in comap j (𝓝 1), j g • γ' r = γ' r)
@@ -160,8 +178,8 @@ theorem hodgeTateJump_baseChange [RingHomCompTriple (algebraMap R R') γ' γ] (u
   rw [hodgeTateJump_def, hodgeTateJump_def]
   exact (hodgeTateMaps.baseChangeEquiv u h hbc hγ' hh).finrank_eq
 
-/-- Under the hypotheses of `hodgeTateMaps.baseChangeEquiv`, a multiset `J` is the multiset of
-Hodge–Tate jumps for `(ρ', γ')` if and only if it is for `(ρ, γ)`. -/
+/-- Under the hypotheses of {name}`hodgeTateMaps.baseChangeEquiv`, a multiset {lean}`J` is the
+multiset of Hodge–Tate jumps for $`(\rho', \gamma')` if and only if it is for $`(\rho, \gamma)`. -/
 theorem hasHodgeTateJumps_baseChange [RingHomCompTriple (algebraMap R R') γ' γ]
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
     (hγ' : ∀ r : R', ∀ᶠ g in comap j (𝓝 1), j g • γ' r = γ' r)
@@ -181,8 +199,9 @@ variable {p : ℕ} [Fact p.Prime] {Γ R R' T T' : Type*} [Monoid Γ]
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
   {ρ : Representation R Γ T} {ρ' : Representation R' Γ T'} {γ : R →+* ℂ_[p]}
 
-/-- Extension of scalars to an algebraic `ℚ_p`-algebra `R'` (such as `PadicAlgCl p`) preserves
-Hodge–Tate jumps at every `γ' : R' →ₐ[ℚ_p] ℂ_p`, with no extra fixed-scalar hypothesis on `γ'`. -/
+/-- Extension of scalars to an algebraic $`\mathbb{Q}_p`-algebra {lean}`R'` (such as
+{lean}`PadicAlgCl p`) preserves Hodge–Tate jumps at every $`\mathbb{Q}_p`-algebra map $`\gamma'`
+from $`R'` to $`\mathbb{C}_p`, with no extra fixed-scalar hypothesis on {lean}`γ'`. -/
 theorem hodgeTateJump_baseChange_of_isAlgebraic (u : ℤ) (γ' : R' →ₐ[ℚ_[p]] ℂ_[p])
     [RingHomCompTriple (algebraMap R R') (γ' : R' →+* ℂ_[p]) γ]
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)
@@ -191,9 +210,9 @@ theorem hodgeTateJump_baseChange_of_isAlgebraic (u : ℤ) (γ' : R' →ₐ[ℚ_[
   hodgeTateJump_baseChange (γ' := (γ' : R' →+* ℂ_[p])) u h hbc
     (eventually_comap_smul_algHom_apply j γ') hh
 
-/-- Extension of scalars to an algebraic `ℚ_p`-algebra `R'` (such as `PadicAlgCl p`) preserves
-`HasHodgeTateJumps` at every `γ' : R' →ₐ[ℚ_p] ℂ_p`, with no extra fixed-scalar hypothesis on
-`γ'`. -/
+/-- Extension of scalars to an algebraic $`\mathbb{Q}_p`-algebra {lean}`R'` (such as
+{lean}`PadicAlgCl p`) preserves {name}`HasHodgeTateJumps` at every $`\mathbb{Q}_p`-algebra map
+$`\gamma'` from $`R'` to $`\mathbb{C}_p`, with no extra fixed-scalar hypothesis on {lean}`γ'`. -/
 theorem hasHodgeTateJumps_baseChange_of_isAlgebraic (γ' : R' →ₐ[ℚ_[p]] ℂ_[p])
     [RingHomCompTriple (algebraMap R R') (γ' : R' →+* ℂ_[p]) γ]
     (h : T →ₗ[R] T') (hbc : IsBaseChange R' h)

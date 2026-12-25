@@ -25,8 +25,8 @@ Let $`p` be an odd prime, $`K = \mathbb{Q}(\zeta_p)` the $`p`-th cyclotomic fiel
 primitive $`p`-th root of unity, so that $`\mathcal{O} K = \mathbb{Z}[\zeta]`. Recall that
 $`\alpha \in \mathcal{O} K` is _primary_ ({name}`TauCeti.IsEisensteinPrimary`) if it is coprime to
 $`\zeta - 1` and congruent to a rational integer modulo $`(\zeta - 1)^2`. Write
-$`(x / \mathfrak{a})_p` for the $`p`-th power residue symbol `Ideal.powerResidueSymbolIdeal 𝔞 p` at
-an ideal $`\mathfrak{a}` of $`\mathcal{O} K`.
+$`(x / \mathfrak{a})_p` for the $`p`-th power residue symbol {name}`Ideal.powerResidueSymbolIdeal`
+applied to 𝔞 and p at an ideal $`\mathfrak{a}` of $`\mathcal{O} K`.
 
 *The Eisenstein reciprocity law* states that for every primary $`\alpha \in \mathcal{O} K` and every
 rational integer $`a` not divisible by $`p`,

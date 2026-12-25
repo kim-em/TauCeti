@@ -13,33 +13,43 @@ import TauCeti.NumberTheory.ComplexMultiplication.LatticeClass.Maximal
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.SquareIdealRepresentative
 import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
 import TauCeti.NumberTheory.NumberField.Quadratic.IdealLattice.PeriodBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One scale for the conjugates of a CM lattice
 
-For a CM lattice `(L, t, a₁)` over `K = ℚ(√-d)`, `d ≡ 7 (mod 8)` prime, there is one `u ∈ ℂ` with
-`area(ℂ / Λ_{L'}) · |σ u|² = π · exp(γ - Re (L'/L)(1, χ_K)) · 2π / √d` for every automorphism `σ`
-of `ℂ` over `K` and every CM lattice `(L', t', σ a₁)`. It is not shown that `u` is a unit at every
-prime.
+For a CM lattice $`(L, t, a_1)` over $`K = \mathbb{Q}(\sqrt{-}d)`,
+$`d \equiv 7 (\operatorname{mod}(8))` prime, there is one $`u \in \mathbb{C}` with
+$`\operatorname{area}(\mathbb{C} / \Lambda_{L'}) \cdot |\sigma(u)|^2 = \pi \cdot \exp(\gamma - \operatorname{Re} (L'/L)(1, \chi_K)) \cdot 2\pi / \sqrt{d}`
+for every automorphism $`\sigma` of $`\mathbb{C}` over $`K` and every CM lattice
+$`(L', t', \sigma a_1)`. It is not shown that $`u` is a unit at every prime.
 
-With ideals `𝔠_𝒞`, one in each class, of product `(1)` and CM lattices `Λ_{D_𝒞} = μ_𝒞 𝔠_𝒞 Λ_L`, `u`
-is a `12 h`-th root of `∏ μ_𝒞¹² Δ(D_𝒞)`. Transporting isogenies both ways gives
-`Λ_{D_𝒞^σ} = σ(μ_𝒞) 𝔠_𝒞 Λ_{L'}`; then apply `TauCeti.NumberField.chowlaSelberg_classMean_covolume`.
+With ideals $`\mathfrak{c}_{\mathcal{C}}`, one in each class, of product $`(1)` and CM lattices
+$`\Lambda_{D_{\mathcal{C}}} = \mu_{\mathcal{C}} \mathfrak{c}_{\mathcal{C}} \Lambda_L`, $`u` is a
+$`12 h`-th root of $`\prod \mu_{\mathcal{C}}^{12} \Delta(D_{\mathcal{C}})`. Transporting isogenies
+both ways gives
+$`\Lambda_{D_{\mathcal{C}}^{\sigma}} = \sigma(\mu_{\mathcal{C}}) \mathfrak{c}_{\mathcal{C}} \Lambda_{L'}`;
+then apply {name}`TauCeti.NumberField.chowlaSelberg_classMean_covolume`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_covolume_mul_norm_sq_eq`: one scale `u` with
-  `area(Λ_{L'}) |σ u|² = π exp(γ - Re (L'/L)(1, χ)) 2π/√d` for all conjugate CM lattices.
+* {forward}`TauCeti.NumberField.exists_covolume_mul_norm_sq_eq`: one scale $`u` with
+  $`\operatorname{area}(\Lambda_{L'}) |\sigma(u)|^2 = \pi \exp(\gamma - \operatorname{Re} (L'/L)(1, \chi)) 2\pi/\sqrt{d}`
+  for all conjugate CM lattices.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/CM/ChowlaSelberg.lean`, declarations
-`New.CMLattice.scaledIdeal_map_mul_galConjugate_le`,
-`New.CMLattice.latticeModule_galConjugate_eq_mul`,
-`New.CMLattice.prod_area_mul_norm_disc_galConjugate` and `New.CMLattice.chowla_selberg` (its area
+[grh/src/Lib/CM/ChowlaSelberg.lean][ChowlaSelberg], declarations
+New.CMLattice.scaledIdeal\_map\_mul\_galConjugate\_le,
+New.CMLattice.latticeModule\_galConjugate\_eq\_mul,
+New.CMLattice.prod\_area\_mul\_norm\_disc\_galConjugate and New.CMLattice.chowla\_selberg (its area
 clause only).
+
+[ChowlaSelberg]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ChowlaSelberg.lean
 -/
 
 public section
@@ -53,7 +63,7 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : K →+* ℂ} {d : ℕ}
 
-/-- `c ι(J)` is the lattice of a CM lattice, for some `c`. -/
+/-- $`c \iota(J)` is the lattice of a CM lattice, for some $`c`. -/
 private theorem exists_isCMLattice_isIdealLattice (hK : finrank ℚ K = 2)
     (hι : ¬ ComplexEmbedding.IsReal ι) {y₀ : 𝓞 K} (hy₀ : ι y₀ = cmOmega d)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
@@ -70,8 +80,8 @@ private theorem exists_isCMLattice_isIdealLattice (hK : finrank ℚ K = 2)
   exact ⟨c • P, r, b₁, c, h, isIdealLattice_iff.mpr fun z ↦ by
     simp [lattice_smul, hPmem]⟩
 
-/-- If multiplying by `s ι(z)`, `z ∈ 𝔟`, maps `x ι(A)` into `y ι(B)`, then `s x = y ι(ξ)` with
-`ξ 𝔟 A ≤ B`. -/
+/-- If multiplying by $`s \iota(z)`, $`z \in \mathfrak{b}`, maps $`x \iota(A)` into $`y \iota(B)`,
+then $`s x = y \iota(\xi)` with $`\xi \mathfrak{b} A \le B`. -/
 private theorem exists_le_of_mul_mem {L M : PeriodPair} {A B 𝔟 : FractionalIdeal (𝓞 K)⁰ K}
     {x y s : ℂ} (h𝔟 : 𝔟 ≠ 0) (hy : y ≠ 0) (hL : IsIdealLattice ι L A x)
     (hM : IsIdealLattice ι M B y) (h : ∀ z ∈ 𝔟, ∀ l ∈ L.lattice, s * ι z * l ∈ M.lattice) :
@@ -93,7 +103,8 @@ private theorem exists_le_of_mul_mem {L M : PeriodPair} {A B 𝔟 : FractionalId
   rw [e', map_mul, map_mul, ← mul_assoc, ← mul_assoc, hξ]
   ring
 
-/-- Two opposite inclusions `ξ 𝔟 A ≤ B` and `ξ⁻¹ 𝔟⁻¹ B ≤ A` give `B = ξ 𝔟 A`. -/
+/-- Two opposite inclusions $`\xi \mathfrak{b} A \le B` and $`\xi^{-1} \mathfrak{b}^{-1} B \le A`
+give $`B = \xi \mathfrak{b} A`. -/
 private theorem eq_of_le_of_le {A B 𝔟 : (FractionalIdeal (𝓞 K)⁰ K)ˣ} {ξ : K} (hξ : ξ ≠ 0)
     (h₁ : spanSingleton (𝓞 K)⁰ ξ * 𝔟 * A ≤ B)
     (h₂ : spanSingleton (𝓞 K)⁰ ξ⁻¹ * ↑𝔟⁻¹ * B ≤ A) :
@@ -103,8 +114,9 @@ private theorem eq_of_le_of_le {A B 𝔟 : (FractionalIdeal (𝓞 K)⁰ K)ˣ} {�
     map_one, one_mul, Units.mul_inv, one_mul]
 
 omit [NumberField K] in
-/-- Transport of isogenies between ideal lattices: if `𝔟 A ≤ B`, `Λ_L = x ι(A)`, `Λ_M = y ι(B)`
-for CM lattices `L`, `M`, then `σ(y / x) ι(z)`, `z ∈ 𝔟`, maps `Λ_{L'}` into `Λ_{M'}`. -/
+/-- Transport of isogenies between ideal lattices: if $`\mathfrak{b} A \le B`,
+$`\Lambda_L = x \iota(A)`, $`\Lambda_M = y \iota(B)` for CM lattices {lean}`L`, {lean}`M`, then
+$`\sigma(y / x) \iota(z)`, $`z \in \mathfrak{b}`, maps $`\Lambda_{L'}` into $`\Lambda_{M'}`. -/
 private theorem conj_mul_mem (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ : ∀ x, σ (ι x) = ι x)
     {L M L' M' : PeriodPair} {t a₁ r b₁ t' r' : ℂ} (hC : L.IsCMLattice d t a₁)
     (hD : M.IsCMLattice d r b₁) (hC' : L'.IsNormalizedPointed t' (σ a₁))
@@ -119,9 +131,11 @@ private theorem conj_mul_mem (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ : ∀ x,
     field_simp
   simpa [map_mul, hσ] using hC.conjugate_mul_mem hD hd hN σ hC' hD' hl
 
-/-- **Conjugation transports the lattice equation.** If `Λ_M = (y / x) ι(𝔠) Λ_L` for CM lattices
-`L = x ι(A)` and `M = y ι(𝔠 A)`, and `L'`, `M'` are conjugate under an automorphism `σ` of `ℂ` over
-`ι(K)` with `Λ_{L'} = x' ι(A')`, then `Λ_{M'} = σ(y / x) x' ι(𝔠 A')`. -/
+/-- *Conjugation transports the lattice equation.* If
+$`\Lambda_M = (y / x) \iota(\mathfrak{c}) \Lambda_L` for CM lattices $`L = x \iota(A)` and
+$`M = y \iota(\mathfrak{c} A)`, and {lean}`L'`, {lean}`M'` are conjugate under an automorphism
+{lean}`σ` of $`\mathbb{C}` over $`\iota(K)` with $`\Lambda_{L'} = x' \iota(A')`, then
+$`\Lambda_{M'} = \sigma(y / x) x' \iota(\mathfrak{c} A')`. -/
 private theorem isIdealLattice_conj (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ : ∀ x, σ (ι x) = ι x)
     {L M L' M' : PeriodPair} {t a₁ r b₁ t' r' : ℂ} (hC : L.IsCMLattice d t a₁)
     (hD : M.IsCMLattice d r b₁) (hC' : L'.IsNormalizedPointed t' (σ a₁))
@@ -146,7 +160,7 @@ private theorem isIdealLattice_conj (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ :
   refine isIdealLattice_iff.mpr fun z ↦ ?_
   simp [isIdealLattice_iff.mp hM' z, mem_singleton_mul, mul_assoc]
 
-/-- The area of `c ι(I)` is `|c|² N(I) √|d_K| / 2`. -/
+/-- The area of $`c \iota(I)` is $`|c|^2 N(I) \sqrt{|d_K|} / 2`. -/
 private theorem IsIdealLattice.covolume_eq (hK : finrank ℚ K = 2)
     (hι : ¬ ComplexEmbedding.IsReal ι) {L : PeriodPair}
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} {c : ℂ} (hc : c ≠ 0) (h : IsIdealLattice ι L I c) :
@@ -160,9 +174,9 @@ private theorem IsIdealLattice.covolume_eq (hK : finrank ℚ K = 2)
   rw [← Units.val_mk0 hc, ← mixedEmbedding.covolume_smul_map_fractionalIdeal hK ι I,
     Units.val_mk0, ← hL]
 
-/-- The real identity behind the area clause: if `A_i = m_i² N_i A` with `∏ N_i = 1`,
-`v^(12 n) = ∏ m_i¹² δ_i` and the mean of `log (A_i / π) + log δ_i / 6` is `g + log c - r`, then
-`A v² = π exp(g - r) c`. -/
+/-- The real identity behind the area clause: if $`A_i = m_i^2 N_i A` with $`\prod N_i = 1`,
+$`v^{12 n} = \prod m_i^{12} \delta_i` and the mean of $`\log (A_i / \pi) + \log \delta_i / 6` is
+{lean}`g + log c - r`, then $`A v^2 = \pi \exp(g - r) c`. -/
 private theorem mul_sq_eq_of_mean {T : Type*} [Fintype T] [Nonempty T] {A v c g r : ℝ}
     (hA : 0 < A) (hv : 0 ≤ v) (hc : 0 < c) {m N δ : T → ℝ} (hm' : ∀ i, m i ≠ 0)
     (hN' : ∀ i, N i ≠ 0) (hδ' : ∀ i, δ i ≠ 0) (hNp : ∏ i, N i = 1)
@@ -195,7 +209,8 @@ private theorem mul_sq_eq_of_mean {T : Type*} [Fintype T] [Nonempty T] {A v c g 
     _ = _ := by rw [hlog, Real.exp_add, Real.exp_log hc, mul_assoc]
 
 omit [NumberField K] in
-/-- If `ι(𝓞 K) = ℤ + ℤ ω`, `d` prime: `ι` not real, `ω ∈ ι(𝓞 K)`, CM lattices `𝓞 K`-stable. -/
+/-- If $`\iota(\mathcal{O} K) = \mathbb{Z} + \mathbb{Z} \omega`, {lean}`d` prime: {lean}`ι` not
+real, $`\omega \in \iota(\mathcal{O} K)`, CM lattices {lean}`𝓞 K`-stable. -/
 private theorem not_isReal_and_mul_mem (hp : d.Prime)
     (hι : ∀ z : ℂ, (∃ y : 𝓞 K, ι y = z) ↔ ∃ m n : ℤ, z = m + n * cmOmega d) :
     ¬ ComplexEmbedding.IsReal ι ∧ (∃ y₀ : 𝓞 K, ι y₀ = cmOmega d) ∧ ∀ {M : PeriodPair} {r b₁ : ℂ},
@@ -248,10 +263,13 @@ private theorem covolume_mul_norm_sq_of_idealLattices [NeZero d]
     (fun 𝒞 ↦ norm_ne_zero_iff.2 (M' 𝒞).weierstrassCurve_Δ_ne_zero)
     (by simp [← Rat.cast_prod, ← map_prod, ← Units.coe_prod, h_prod]) hvp hre
 
-/-- **One scale for the conjugates of a CM lattice.** Let `d ≡ 7 (mod 8)` be prime, `K` quadratic
-of discriminant `-d` with `ι(𝓞 K) = ℤ + ℤ ω`, `χ` the character with `ζ_K = ζ · L(·, χ)` and
-`(L, t, a₁)` a CM lattice. There is `u` with `area(Λ_{L'}) |σ u|² = π exp(γ - Re (L'/L)(1, χ)) ·
-2π / √d` for every automorphism `σ` of `ℂ` fixing `ι(K)` and every CM lattice `(L', t', σ a₁)`. -/
+/-- *One scale for the conjugates of a CM lattice.* Let $`d \equiv 7 (\operatorname{mod}(8))` be
+prime, {lean}`K` quadratic of discriminant $`-d` with
+$`\iota(\mathcal{O} K) = \mathbb{Z} + \mathbb{Z} \omega`, {lean}`χ` the character with
+$`\zeta_K = \zeta \cdot L(\cdot, \chi)` and $`(L, t, a_1)` a CM lattice. There is $`u` with
+$`\operatorname{area}(\Lambda_{L'}) |\sigma(u)|^2 = \pi \exp(\gamma - \operatorname{Re} (L'/L)(1, \chi)) \cdot 2\pi / \sqrt{d}`
+for every automorphism $`\sigma` of $`\mathbb{C}` fixing $`\iota(K)` and every CM lattice
+$`(L', t', \sigma a_1)`. -/
 theorem exists_covolume_mul_norm_sq_eq [NeZero d] (hp : d.Prime)
     (hD : discr K = -(d : ℤ)) (hd : d % 8 = 7)
     (hι : ∀ z : ℂ, (∃ y : 𝓞 K, ι y = z) ↔ ∃ m n : ℤ, z = m + n * cmOmega d)

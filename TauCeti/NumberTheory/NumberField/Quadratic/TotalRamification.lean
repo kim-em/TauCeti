@@ -11,51 +11,68 @@ import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.RingTheory.Ideal.Int
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 public import Mathlib.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A ramified prime of a quadratic field is totally ramified
 
-Let `K` be a number field of degree `2` over `ℚ` and let `p` be a rational prime that ramifies
-in `K`. This file proves the classical description of that ramification: there is exactly one
-prime `𝔭` of `𝓞 K` above `p`, it has ramification index `2` and inertia degree `1`, and
+Let $`K` be a number field of degree $`2` over $`\mathbb{Q}` and let $`p` be a rational prime that
+ramifies in $`K`. This file proves the classical description of that ramification: there is exactly
+one prime $`\mathfrak{p}` of $`\mathcal{O} K` above $`p`, it has ramification index $`2` and inertia
+degree $`1`, and
 
-`p 𝓞 K = 𝔭 ^ 2`.
+$`p \mathcal{O} K = \mathfrak{p}^2`.
 
-The argument is the fundamental identity `∑_{𝔭 ∣ p} e(𝔭) f(𝔭) = [K : ℚ]`
-(`Ideal.sum_ramification_inertia_eq_finrank`) with the right-hand side equal to `2`: every
-summand is at least `1`, so a single summand with `e ≥ 2` exhausts the sum, forcing `e = 2`,
-`f = 1` and no further primes above `p`. Turning the resulting `e = 2` into the ideal identity
-`p 𝓞 K = 𝔭 ^ 2` is the Dedekind factorization `Ideal.map_algebraMap_eq_finsetProd_pow`, whose
-product runs over the single prime `𝔭`.
+The argument is the fundamental identity
+$`\sum_{\mathfrak{p} \mid p} e(\mathfrak{p}) f(\mathfrak{p}) = [K : \mathbb{Q}]`
+({name}`Ideal.sum_ramification_inertia_eq_finrank`) with the right-hand side equal to $`2`: every
+summand is at least $`1`, so a single summand with $`e \ge 2` exhausts the sum, forcing $`e = 2`,
+$`f = 1` and no further primes above $`p`. Turning the resulting $`e = 2` into the ideal identity
+$`p \mathcal{O} K = \mathfrak{p}^2` is the Dedekind factorization
+{name}`Ideal.map_algebraMap_eq_finsetProd_pow`, whose product runs over the single prime
+$`\mathfrak{p}`.
 
 This file covers every ramified prime of a quadratic field. The splitting law of
-`TauCeti.NumberTheory.NumberField.Quadratic.Splitting` covers the odd primes `p ∤ d` not dividing
-the radicand; the unramified prime `2` (that is, `d ≡ 1 mod 4`, where `2` is split or inert) is
-described by neither file and remains open. It is the ramified case that genus theory needs: the
-`2`-rank formula for `ℚ(√d)` rests on comparing the ramification of `p` in `ℚ(√d)` with its
-ramification in the genus field, and `e(𝔭 ∣ p) = 2` is what makes the genus field unramified over
-`ℚ(√d)` at `p`.
+{module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Splitting` covers the odd primes
+$`p \nmid d` not dividing the radicand; the unramified prime $`2` (that is, $`d \equiv 1 \pmod 4`,
+where $`2` is split or inert) is described by neither file and remains open. It is the ramified case
+that genus theory needs: the $`2`-rank formula for $`\mathbb{Q}(\sqrt{d})` rests on comparing the
+ramification of $`p` in $`\mathbb{Q}(\sqrt{d})` with its ramification in the genus field, and
+$`e(\mathfrak{p} \mid p) = 2` is what makes the genus field unramified over $`\mathbb{Q}(\sqrt{d})`
+at $`p`.
 
 ## Main results
 
-All of the following assume `Module.finrank ℚ K = 2`. They live in the namespace `NumberField`,
-except for the two `TauCeti.NumberField` results whose names are written out in full:
+All of the following assume $`\operatorname{finrank}_{\mathbb{Q}}(K) = 2`. They live in the
+namespace {name}`NumberField`, except for the two TauCeti.NumberField results whose names are
+written out in full:
 
-* `primesOver_eq_singleton_of_mem_ramifiedPrimes` and
-  `ncard_primesOver_eq_one_of_mem_ramifiedPrimes`: a ramified prime has a unique prime above it.
-* `ramificationIdx_eq_two_of_mem_ramifiedPrimes` and `inertiaDeg_eq_one_of_mem_ramifiedPrimes`:
-  that prime has `e = 2` and `f = 1`.
-* `absNorm_eq_of_mem_ramifiedPrimes`: its absolute norm is `p`.
-* `TauCeti.NumberField.eq_of_absNorm_eq_of_mem_ramifiedPrimes`: every ideal of absolute norm `p`
-  is that unique prime.
-* `map_span_eq_sq_of_mem_ramifiedPrimes`: `p 𝓞 K = 𝔭 ^ 2`.
-* `TauCeti.NumberField.eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes`: every ideal of
-  absolute norm `p ^ 2` is the ideal `p 𝓞 K`; hence
-  `TauCeti.NumberField.isPrincipal_of_absNorm_eq_sq_of_mem_ramifiedPrimes`: it is principal.
-* `map_eq_self_of_mem_ramifiedPrimes`: any ring automorphism of `𝓞 K` fixes `𝔭`, and
-  `map_eq_self_of_liesOver_of_mem_ramifiedPrimes` fixes every ideal above `p`.
-* `mem_ramifiedPrimes_iff_ramificationIdx_eq_two`: conversely, `e = 2` characterises the ramified
-  primes among the rational primes.
+* {forward (full := NumberField.primesOver_eq_singleton_of_mem_ramifiedPrimes)}`primesOver_eq_singleton_of_mem_ramifiedPrimes`
+  and
+  {forward (full := NumberField.ncard_primesOver_eq_one_of_mem_ramifiedPrimes)}`ncard_primesOver_eq_one_of_mem_ramifiedPrimes`:
+  a ramified prime has a unique prime above it.
+* {forward (full := NumberField.ramificationIdx_eq_two_of_mem_ramifiedPrimes)}`ramificationIdx_eq_two_of_mem_ramifiedPrimes`
+  and
+  {forward (full := NumberField.inertiaDeg_eq_one_of_mem_ramifiedPrimes)}`inertiaDeg_eq_one_of_mem_ramifiedPrimes`:
+  that prime has $`e = 2` and $`f = 1`.
+* {forward (full := NumberField.absNorm_eq_of_mem_ramifiedPrimes)}`absNorm_eq_of_mem_ramifiedPrimes`:
+  its absolute norm is $`p`.
+* {forward}`TauCeti.NumberField.eq_of_absNorm_eq_of_mem_ramifiedPrimes`: every ideal of absolute
+  norm $`p` is that unique prime.
+* {forward (full := NumberField.map_span_eq_sq_of_mem_ramifiedPrimes)}`map_span_eq_sq_of_mem_ramifiedPrimes`:
+  $`p \mathcal{O} K = \mathfrak{p}^2`.
+* {forward}`TauCeti.NumberField.eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes`: every ideal of
+  absolute norm $`p^2` is the ideal $`p \mathcal{O} K`; hence
+  {forward}`TauCeti.NumberField.isPrincipal_of_absNorm_eq_sq_of_mem_ramifiedPrimes`: it is
+  principal.
+* {forward (full := NumberField.map_eq_self_of_mem_ramifiedPrimes)}`map_eq_self_of_mem_ramifiedPrimes`:
+  any ring automorphism of $`\mathcal{O} K` fixes $`\mathfrak{p}`, and
+  {forward (full := NumberField.map_eq_self_of_liesOver_of_mem_ramifiedPrimes)}`map_eq_self_of_liesOver_of_mem_ramifiedPrimes`
+  fixes every ideal above $`p`.
+* {forward (full := NumberField.mem_ramifiedPrimes_iff_ramificationIdx_eq_two)}`mem_ramifiedPrimes_iff_ramificationIdx_eq_two`:
+  conversely, $`e = 2` characterises the ramified primes among the rational primes.
 -/
 
 public section
@@ -67,17 +84,18 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {p : ℕ}
 
-/-- **The fundamental identity for a quadratic field.** Over a rational prime `p`, the ramification
-indices and inertia degrees of the primes of `𝓞 K` satisfy `∑ e(𝔭) f(𝔭) = 2`. -/
+/-- *The fundamental identity for a quadratic field.* Over a rational prime {lean}`p`, the
+ramification indices and inertia degrees of the primes of {lean}`𝓞 K` satisfy
+$`\sum e(\mathfrak{p}) f(\mathfrak{p}) = 2`. -/
 private theorem sum_ramificationIdx_mul_inertiaDeg_eq_two (hK : finrank ℚ K = 2)
     [(span {(p : ℤ)} : Ideal ℤ).IsMaximal] :
     ∑ q : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K),
       q.val.ramificationIdx ℤ * q.val.inertiaDeg ℤ = 2 := by
   rw [Ideal.sum_ramification_inertia_eq_finrank, NumberField.RingOfIntegers.rank K, hK]
 
-/-- **The engine of the file.** If some prime `𝔭` of `𝓞 K` above a rational prime `p` has
-ramification index different from `1`, then in the quadratic field `K` it is the only prime above
-`p`, and its ramification index and inertia degree are `2` and `1`. -/
+/-- *The engine of the file.* If some prime {lean}`𝔭` of {lean}`𝓞 K` above a rational prime
+{lean}`p` has ramification index different from $`1`, then in the quadratic field {lean}`K` it is
+the only prime above {lean}`p`, and its ramification index and inertia degree are $`2` and $`1`. -/
 private theorem totallyRamified_aux (hK : finrank ℚ K = 2) (hp : p.Prime)
     {𝔭 : Ideal (𝓞 K)} [𝔭.IsPrime] [𝔭.LiesOver (span {(p : ℤ)})]
     (hram : 𝔭.ramificationIdx ℤ ≠ 1) :
@@ -113,7 +131,8 @@ private theorem totallyRamified_aux (hK : finrank ℚ K = 2) (hp : p.Prime)
   exact ⟨heone, hfone, hx1 ▸ Set.eq_singleton_iff_unique_mem.mpr
     ⟨x.property, fun q hq => congrArg Subtype.val (huniq ⟨q, hq.1, hq.2⟩)⟩⟩
 
-/-- A ramified rational prime admits a prime of `𝓞 K` above it with ramification index `≠ 1`. -/
+/-- A ramified rational prime admits a prime of {lean}`𝓞 K` above it with ramification index
+$`\ne 1`. -/
 private theorem exists_ramificationIdx_ne_one (hmem : p ∈ ramifiedPrimes K) :
     ∃ 𝔮 : Ideal (𝓞 K), ∃ _ : 𝔮.IsPrime, 𝔮.LiesOver (span {(p : ℤ)}) ∧
       𝔮.ramificationIdx ℤ ≠ 1 := by
@@ -129,7 +148,8 @@ variable (hK : finrank ℚ K = 2) (hmem : p ∈ ramifiedPrimes K)
 
 include hK hmem
 
-/-- The ramified case of the quadratic splitting law, for the prime `𝔭` named by the caller. -/
+/-- The ramified case of the quadratic splitting law, for the prime {lean}`𝔭` named by the caller.
+-/
 private theorem totallyRamified_of_mem_ramifiedPrimes :
     𝔭.ramificationIdx ℤ = 2 ∧ 𝔭.inertiaDeg ℤ = 1 ∧
       (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K) = {𝔭} := by
@@ -143,34 +163,35 @@ private theorem totallyRamified_of_mem_ramifiedPrimes :
   rw [h𝔭mem]
   exact ⟨he, hf, hset⟩
 
-/-- **A ramified prime of a quadratic field has a unique prime above it.** If `p` ramifies in a
-number field `K` of degree `2`, the primes of `𝓞 K` above `p` are the single prime `𝔭`. -/
+/-- *A ramified prime of a quadratic field has a unique prime above it.* If {lean}`p` ramifies in a
+number field {lean}`K` of degree $`2`, the primes of {lean}`𝓞 K` above {lean}`p` are the single
+prime {lean}`𝔭`. -/
 theorem primesOver_eq_singleton_of_mem_ramifiedPrimes :
     (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K) = {𝔭} :=
   (totallyRamified_of_mem_ramifiedPrimes hK hmem 𝔭).2.2
 
-/-- **A ramified prime of a quadratic field has exactly one prime above it.** The count form of
-`primesOver_eq_singleton_of_mem_ramifiedPrimes`: in the notation of the fundamental identity,
-`g = 1`. -/
+/-- *A ramified prime of a quadratic field has exactly one prime above it.* The count form of
+{name}`primesOver_eq_singleton_of_mem_ramifiedPrimes`: in the notation of the fundamental identity,
+$`g = 1`. -/
 theorem ncard_primesOver_eq_one_of_mem_ramifiedPrimes :
     ((span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)).ncard = 1 := by
   have := Fact.mk (prime_of_mem_ramifiedPrimes hmem)
   obtain ⟨𝔮, _, _⟩ := (inferInstance : Nonempty ((span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)))
   rw [primesOver_eq_singleton_of_mem_ramifiedPrimes hK hmem 𝔮, Set.ncard_singleton]
 
-/-- **A ramified prime of a quadratic field is totally ramified.** The prime `𝔭` above a ramified
-rational prime `p` has ramification index `e(𝔭 ∣ p) = 2`. -/
+/-- *A ramified prime of a quadratic field is totally ramified.* The prime {lean}`𝔭` above a
+ramified rational prime {lean}`p` has ramification index $`e(\mathfrak{p} \mid p) = 2`. -/
 theorem ramificationIdx_eq_two_of_mem_ramifiedPrimes : 𝔭.ramificationIdx ℤ = 2 :=
   (totallyRamified_of_mem_ramifiedPrimes hK hmem 𝔭).1
 
-/-- **The residue field does not grow at a ramified prime of a quadratic field.** The prime `𝔭`
-above a ramified rational prime `p` has inertia degree `f(𝔭 ∣ p) = 1`. -/
+/-- *The residue field does not grow at a ramified prime of a quadratic field.* The prime {lean}`𝔭`
+above a ramified rational prime {lean}`p` has inertia degree $`f(\mathfrak{p} \mid p) = 1`. -/
 theorem inertiaDeg_eq_one_of_mem_ramifiedPrimes : 𝔭.inertiaDeg ℤ = 1 :=
   (totallyRamified_of_mem_ramifiedPrimes hK hmem 𝔭).2.1
 
-/-- **The absolute norm of a ramified prime of a quadratic field is the rational prime below it.**
-Since the residue degree is `1` (`inertiaDeg_eq_one_of_mem_ramifiedPrimes`), the residue field of
-`𝔭` is `ℤ/p`, so `N(𝔭) = p`. -/
+/-- *The absolute norm of a ramified prime of a quadratic field is the rational prime below it.*
+Since the residue degree is $`1` ({name}`inertiaDeg_eq_one_of_mem_ramifiedPrimes`), the residue
+field of {lean}`𝔭` is $`\mathbb{Z}/p`, so $`N(\mathfrak{p}) = p`. -/
 theorem absNorm_eq_of_mem_ramifiedPrimes : Ideal.absNorm 𝔭 = p := by
   have hpprime := prime_of_mem_ramifiedPrimes hmem
   have hne : (span {(p : ℤ)} : Ideal ℤ) ≠ ⊥ := by
@@ -183,9 +204,9 @@ theorem absNorm_eq_of_mem_ramifiedPrimes : Ideal.absNorm 𝔭 = p := by
   rw [← Ideal.pow_inertiaDeg p 𝔭,
     inertiaDeg_eq_one_of_mem_ramifiedPrimes hK hmem 𝔭, pow_one]
 
-/-- **`p 𝓞 K = 𝔭 ^ 2` at a ramified prime of a quadratic field.** The ideal generated by a ramified
-rational prime `p` in the ring of integers of a quadratic field is the square of the unique prime
-above it. -/
+/-- *$`p \mathcal{O} K = \mathfrak{p}^2` at a ramified prime of a quadratic field.* The ideal
+generated by a ramified rational prime {lean}`p` in the ring of integers of a quadratic field is the
+square of the unique prime above it. -/
 theorem map_span_eq_sq_of_mem_ramifiedPrimes :
     (span {(p : ℤ)} : Ideal ℤ).map (algebraMap ℤ (𝓞 K)) = 𝔭 ^ 2 := by
   have hprime := prime_of_mem_ramifiedPrimes hmem
@@ -196,9 +217,10 @@ theorem map_span_eq_sq_of_mem_ramifiedPrimes :
     Set.toFinset_congr (primesOver_eq_singleton_of_mem_ramifiedPrimes hK hmem 𝔭)]
   simp [ramificationIdx_eq_two_of_mem_ramifiedPrimes hK hmem 𝔭]
 
-/-- **A ring automorphism fixes a ramified prime.** In a degree-two number field, any ring
-automorphism `σ` of `𝓞 K` fixes the unique prime `𝔭` above a ramified rational prime `p`: `σ 𝔭` is
-again a prime of `𝓞 K` lying over `p`, and a ramified prime has only one prime above it. -/
+/-- *A ring automorphism fixes a ramified prime.* In a degree-two number field, any ring
+automorphism {lean}`σ` of {lean}`𝓞 K` fixes the unique prime {lean}`𝔭` above a ramified rational
+prime {lean}`p`: $`\sigma \mathfrak{p}` is again a prime of {lean}`𝓞 K` lying over {lean}`p`, and a
+ramified prime has only one prime above it. -/
 theorem map_eq_self_of_mem_ramifiedPrimes (σ : 𝓞 K ≃+* 𝓞 K) :
     Ideal.map (σ : 𝓞 K →+* 𝓞 K) 𝔭 = 𝔭 := by
   have hlo : (Ideal.map (σ : 𝓞 K →+* 𝓞 K) 𝔭).LiesOver (span {(p : ℤ)}) :=
@@ -207,10 +229,11 @@ theorem map_eq_self_of_mem_ramifiedPrimes (σ : 𝓞 K ≃+* 𝓞 K) :
     ⟨inferInstance, hlo⟩
   rwa [primesOver_eq_singleton_of_mem_ramifiedPrimes hK hmem 𝔭, Set.mem_singleton_iff] at hmemset
 
-/-- **A ring automorphism fixes every ideal above a ramified prime.** In a degree-two number field,
-any ideal `I` of `𝓞 K` lying over a ramified rational prime `p` is fixed by every ring automorphism
-`σ` of `𝓞 K`: `I` divides `p 𝓞 K = 𝔭 ^ 2`, so it is a power of the unique prime `𝔭` above `p`, which
-`σ` fixes by `map_eq_self_of_mem_ramifiedPrimes`. -/
+/-- *A ring automorphism fixes every ideal above a ramified prime.* In a degree-two number field,
+any ideal {lean}`I` of {lean}`𝓞 K` lying over a ramified rational prime {lean}`p` is fixed by every
+ring automorphism {lean}`σ` of {lean}`𝓞 K`: {lean}`I` divides $`p \mathcal{O} K = \mathfrak{p}^2`,
+so it is a power of the unique prime $`\mathfrak{p}` above {lean}`p`, which {lean}`σ` fixes by
+{name}`map_eq_self_of_mem_ramifiedPrimes`. -/
 theorem map_eq_self_of_liesOver_of_mem_ramifiedPrimes (I : Ideal (𝓞 K))
     [I.LiesOver (span {(p : ℤ)})] (σ : 𝓞 K ≃+* 𝓞 K) :
     Ideal.map (σ : 𝓞 K →+* 𝓞 K) I = I := by
@@ -228,9 +251,9 @@ theorem map_eq_self_of_liesOver_of_mem_ramifiedPrimes (I : Ideal (𝓞 K))
   rw [associated_iff_eq.1 hi, Ideal.map_pow, map_eq_self_of_mem_ramifiedPrimes hK hmem 𝔭 σ]
 
 omit hmem in
-/-- **Ramification index `2` characterises the ramified primes of a quadratic field.** For a
-rational prime `p` and a prime `𝔭` of `𝓞 K` above it, `p` ramifies in the quadratic field `K` iff
-`e(𝔭 ∣ p) = 2`. -/
+/-- *Ramification index $`2` characterises the ramified primes of a quadratic field.* For a rational
+prime {lean}`p` and a prime {lean}`𝔭` of {lean}`𝓞 K` above it, {lean}`p` ramifies in the quadratic
+field {lean}`K` iff $`e(\mathfrak{p} \mid p) = 2`. -/
 theorem mem_ramifiedPrimes_iff_ramificationIdx_eq_two :
     p ∈ ramifiedPrimes K ↔ 𝔭.ramificationIdx ℤ = 2 := by
   refine ⟨fun hmem => ramificationIdx_eq_two_of_mem_ramifiedPrimes hK hmem 𝔭, fun he => ?_⟩
@@ -255,9 +278,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {p : ℕ}
 
-/-- **A ramified prime of a quadratic field has ramification index `2`**, in the form
-`ramificationIdxIn` that names no prime above `p`: the quadratic field is Galois over `ℚ`, so
-the ramification index is the same at every prime above `p`. -/
+/-- *A ramified prime of a quadratic field has ramification index $`2`*, in the form
+{name}`ramificationIdxIn` that names no prime above {lean}`p`: the quadratic field is Galois over
+$`\mathbb{Q}`, so the ramification index is the same at every prime above {lean}`p`. -/
 theorem ramificationIdxIn_eq_two_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
     (hmem : p ∈ _root_.NumberField.ramifiedPrimes K) :
     (span {(p : ℤ)} : Ideal ℤ).ramificationIdxIn (𝓞 K) = 2 := by
@@ -267,9 +290,9 @@ theorem ramificationIdxIn_eq_two_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
   rw [Ideal.ramificationIdxIn_eq_ramificationIdx (span {(p : ℤ)}) 𝔮 (K ≃ₐ[ℚ] K)]
   exact _root_.NumberField.ramificationIdx_eq_two_of_mem_ramifiedPrimes hK hmem 𝔮
 
-/-- **An ideal of prime norm is the unique prime above a ramified rational prime.** If `p`
-ramifies in a quadratic number field, every ideal of absolute norm `p` equals the caller's chosen
-prime `𝔭` above `p`. -/
+/-- *An ideal of prime norm is the unique prime above a ramified rational prime.* If {lean}`p`
+ramifies in a quadratic number field, every ideal of absolute norm {lean}`p` equals the caller's
+chosen prime {lean}`𝔭` above {lean}`p`. -/
 theorem eq_of_absNorm_eq_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
     (hmem : p ∈ _root_.NumberField.ramifiedPrimes K) (𝔭 I : Ideal (𝓞 K)) [𝔭.IsPrime]
     [𝔭.LiesOver (span {(p : ℤ)})] (hI : I.absNorm = p) : I = 𝔭 := by
@@ -285,9 +308,9 @@ theorem eq_of_absNorm_eq_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
   have : I ∈ ({𝔭} : Set (Ideal (𝓞 K))) := hset ▸ hmemI
   simpa using this
 
-/-- **An ideal whose absolute norm is the square of a ramified rational prime is the ideal that
-prime generates.** In a quadratic number field, such an ideal is the square of the unique prime
-`𝔭` above `p`, and `𝔭 ^ 2 = p 𝓞 K`. -/
+/-- *An ideal whose absolute norm is the square of a ramified rational prime is the ideal that
+prime generates.* In a quadratic number field, such an ideal is the square of the unique prime
+$`\mathfrak{p}` above {lean}`p`, and $`\mathfrak{p}^2 = p \mathcal{O} K`. -/
 theorem eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
     (hmem : p ∈ _root_.NumberField.ramifiedPrimes K) (I : Ideal (𝓞 K))
     (hI : I.absNorm = p ^ 2) :
@@ -307,8 +330,9 @@ theorem eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes (hK : finrank ℚ K =
   rw [hIJ, hJP, ← pow_two]
   exact (_root_.NumberField.map_span_eq_sq_of_mem_ramifiedPrimes hK hmem P).symm
 
-/-- **An ideal whose absolute norm is the square of a ramified rational prime is principal.** By
-`eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes` it is the ideal `p 𝓞 K`, generated by `p`. -/
+/-- *An ideal whose absolute norm is the square of a ramified rational prime is principal.* By
+{name}`eq_map_span_of_absNorm_eq_sq_of_mem_ramifiedPrimes` it is the ideal $`p \mathcal{O} K`,
+generated by {lean}`p`. -/
 theorem isPrincipal_of_absNorm_eq_sq_of_mem_ramifiedPrimes (hK : finrank ℚ K = 2)
     (hmem : p ∈ _root_.NumberField.ramifiedPrimes K) (I : Ideal (𝓞 K))
     (hI : I.absNorm = p ^ 2) : Submodule.IsPrincipal I := by

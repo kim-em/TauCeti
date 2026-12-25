@@ -12,37 +12,45 @@ public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.OfSqua
 public import TauCeti.NumberTheory.NumberField.Quadratic.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
 import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient ideal of a binary quadratic form
 
-Let `K = ℚ(√d)` be a quadratic field, `d` squarefree, presented by an algebraic integer `θ` with
-`θ² = d`, and let `Q = [a, b, c]` be an integral binary quadratic form whose discriminant is the
-fundamental discriminant `D` of `K`. For a square root `ω` of `D` in `K`, the element
-`β = (-b + ω)/2` is an algebraic integer, a root of `X² + bX + ac`, and `1, β` is a `ℤ`-basis of
-`𝓞 K`. The integral combinations of `a` and `β` form the *coefficient ideal* `𝔞 = aℤ + βℤ` of
-`Q`, an integral ideal of absolute norm `|a|`, and `N(ua + vβ) = a Q(u, -v)` for integers `u, v`.
+Let $`K = \mathbb{Q}(\sqrt{d})` be a quadratic field, $`d` squarefree, presented by an algebraic
+integer $`\theta` with $`\theta^2 = d`, and let $`Q = [a, b, c]` be an integral binary quadratic
+form whose discriminant is the fundamental discriminant $`D` of $`K`. For a square root $`\omega` of
+$`D` in $`K`, the element $`\beta = (-b + \omega)/2` is an algebraic integer, a root of
+$`X^2 + bX + ac`, and $`1, \beta` is a $`\mathbb{Z}`-basis of $`\mathcal{O} K`. The integral
+combinations of $`a` and $`\beta` form the _coefficient ideal_
+$`\mathfrak{a} = a\mathbb{Z} + \beta\mathbb{Z}` of $`Q`, an integral ideal of absolute norm $`|a|`,
+and $`N(ua + v\beta) = a Q(u, -v)` for integers $`u, v`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.coeffGen`: the algebraic integer `(-b + ω)/2` attached to `Q` and `ω`.
+* {forward}`TauCeti.NumberField.coeffGen`: the algebraic integer $`(-b + \omega)/2` attached to $`Q`
+  and $`\omega`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_eq_intCast_add_mul_coeffGen` and
-  `TauCeti.NumberField.eq_zero_of_intCast_add_mul_coeffGen_eq_zero`: `1, β` is a `ℤ`-basis of
-  `𝓞 K`.
-* `TauCeti.NumberField.norm_intCast_mul_add_mul_coeffGen`: `N(ua + vβ) = a Q(u, -v)`.
-* `TauCeti.NumberField.absNorm_eq_natAbs_of_forall_mem_iff`: an ideal `aℤ + βℤ` with `a ≠ 0`, for a
-  `ℤ`-basis `1, β` of `𝓞 K`, has absolute norm `|a|`.
-* `TauCeti.NumberField.exists_fractionalIdeal_forall_mem_iff`: the coefficient ideal of `Q` is an
-  invertible fractional ideal.
-* `TauCeti.NumberField.exists_span_singleton_eq_mul`: an element `xa - yβ` of norm `am` generates
-  `𝔞 𝔟` for an integral ideal `𝔟` of absolute norm `m`.
+* {forward}`TauCeti.NumberField.exists_eq_intCast_add_mul_coeffGen` and
+  {forward}`TauCeti.NumberField.eq_zero_of_intCast_add_mul_coeffGen_eq_zero`: $`1, \beta` is a
+  $`\mathbb{Z}`-basis of $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.norm_intCast_mul_add_mul_coeffGen`: $`N(ua + v\beta) = a Q(u, -v)`.
+* {forward}`TauCeti.NumberField.absNorm_eq_natAbs_of_forall_mem_iff`: an ideal
+  $`a\mathbb{Z} + \beta\mathbb{Z}` with $`a \ne 0`, for a $`\mathbb{Z}`-basis $`1, \beta` of
+  $`\mathcal{O} K`, has absolute norm $`|a|`.
+* {forward}`TauCeti.NumberField.exists_fractionalIdeal_forall_mem_iff`: the coefficient ideal of
+  $`Q` is an invertible fractional ideal.
+* {forward}`TauCeti.NumberField.exists_span_singleton_eq_mul`: an element $`xa - y\beta` of norm
+  $`am` generates $`\mathfrak{a} \mathfrak{b}` for an integral ideal $`\mathfrak{b}` of absolute
+  norm $`m`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), 949–990: §2, pp. 951–952.
 -/
 
@@ -57,10 +65,11 @@ open BinaryQuadraticForm Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-! ### The coefficient generator `(-b + ω)/2` -/
+/-! ### The coefficient generator $`(-b + \omega)/2` -/
 
 omit [NumberField K] in
-/-- A square root of the fundamental discriminant of `ℚ(√d)` is an integer multiple of `θ`. -/
+/-- A square root of the fundamental discriminant of $`\mathbb{Q}(\sqrt{d})` is an integer multiple
+of {lean}`θ`. -/
 private theorem exists_eq_intCast_mul_gen (hmin : minpoly ℤ θ = X ^ 2 - C d) {ω : K}
     (hω : ω ^ 2 = (fundamentalDiscriminant d : K)) :
     ∃ m : ℤ, m ^ 2 * d = fundamentalDiscriminant d ∧ ω = m * θ := by
@@ -73,8 +82,8 @@ private theorem exists_eq_intCast_mul_gen (hmin : minpoly ℤ θ = X ^ 2 - C d) 
   · exact ⟨k, hk, h⟩
   · exact ⟨-k, by rw [neg_sq, hk], by rw [h]; push_cast; ring⟩
 
-/-- The element `(-b + ω)/2` attached to a form `Q = [a, b, c]` of discriminant `ω²` is an
-algebraic integer: it is a root of `X² + bX + ac`. -/
+/-- The element $`(-b + \omega)/2` attached to a form $`Q = [a, b, c]` of discriminant $`\omega^2`
+is an algebraic integer: it is a root of $`X^2 + bX + ac`. -/
 theorem isIntegral_neg_add_div_two {Q : BinaryQuadraticForm ℤ} {ω : K}
     (hω : ω ^ 2 = (Q.discrim : K)) : IsIntegral ℤ ((-(Q.b : K) + ω) / 2) := by
   refine ⟨X ^ 2 + C Q.b * X + C (Q.a * Q.c), by monicity!, ?_⟩
@@ -85,18 +94,19 @@ theorem isIntegral_neg_add_div_two {Q : BinaryQuadraticForm ℤ} {ω : K}
   push_cast
   linear_combination hω / 4
 
-/-- The **coefficient generator** `(-b + ω)/2` of a form `Q = [a, b, c]` of discriminant `ω²`, as
-an algebraic integer of `K`. -/
+/-- The *coefficient generator* $`(-b + \omega)/2` of a form $`Q = [a, b, c]` of discriminant
+$`\omega^2`, as an algebraic integer of {lean}`K`. -/
 noncomputable def coeffGen {Q : BinaryQuadraticForm ℤ} {ω : K}
     (hω : ω ^ 2 = (Q.discrim : K)) : 𝓞 K :=
   ⟨(-(Q.b : K) + ω) / 2, isIntegral_neg_add_div_two hω⟩
 
-/-- The coefficient generator is `(-b + ω)/2` in `K`. -/
+/-- The coefficient generator is $`(-b + \omega)/2` in {lean}`K`. -/
 @[simp] theorem coe_coeffGen {Q : BinaryQuadraticForm ℤ} {ω : K} (hω : ω ^ 2 = (Q.discrim : K)) :
     (coeffGen hω : K) = (-(Q.b : K) + ω) / 2 :=
   (rfl)
 
-/-- The coefficient generator `β` of `Q = [a, b, c]` satisfies `β² + bβ + ac = 0`. -/
+/-- The coefficient generator $`\beta` of $`Q = [a, b, c]` satisfies $`\beta^2 + b\beta + ac = 0`.
+-/
 theorem coeffGen_sq_add_mul_add_mul {Q : BinaryQuadraticForm ℤ} {ω : K}
     (hω : ω ^ 2 = (Q.discrim : K)) :
     coeffGen hω ^ 2 + Q.b * coeffGen hω + Q.a * Q.c = 0 := by
@@ -107,8 +117,8 @@ theorem coeffGen_sq_add_mul_add_mul {Q : BinaryQuadraticForm ℤ} {ω : K}
   linear_combination hω / 4
 
 omit [NumberField K] in
-/-- A form whose discriminant is the fundamental discriminant of `ℚ(√d)` has nonzero leading
-coefficient. -/
+/-- A form whose discriminant is the fundamental discriminant of $`\mathbb{Q}(\sqrt{d})` has nonzero
+leading coefficient. -/
 theorem a_ne_zero_of_discrim_eq_fundamentalDiscriminant (hmin : minpoly ℤ θ = X ^ 2 - C d)
     {Q : BinaryQuadraticForm ℤ} (hD : Q.discrim = fundamentalDiscriminant d) : Q.a ≠ 0 := by
   refine a_ne_zero_of_not_isSquare_discrim fun ⟨r, hr⟩ => not_isSquare_radicand hmin ?_
@@ -119,8 +129,9 @@ theorem a_ne_zero_of_discrim_eq_fundamentalDiscriminant (hmin : minpoly ℤ θ =
   field_simp
   linear_combination hkr
 
-/-- The algebraic integers `1` and `(-b + ω)/2` are linearly independent over `ℤ`, for a form of
-discriminant `ω²` equal to the fundamental discriminant of `ℚ(√d)`. -/
+/-- The algebraic integers $`1` and $`(-b + \omega)/2` are linearly independent over $`\mathbb{Z}`,
+for a form of discriminant $`\omega^2` equal to the fundamental discriminant of
+$`\mathbb{Q}(\sqrt{d})`. -/
 theorem eq_zero_of_intCast_add_mul_coeffGen_eq_zero (hmin : minpoly ℤ θ = X ^ 2 - C d)
     {Q : BinaryQuadraticForm ℤ} (hD : Q.discrim = fundamentalDiscriminant d) {ω : K}
     (hω : ω ^ 2 = (Q.discrim : K)) {u v : ℤ} (h : (u : 𝓞 K) + v * coeffGen hω = 0) :
@@ -143,8 +154,9 @@ theorem eq_zero_of_intCast_add_mul_coeffGen_eq_zero (hmin : minpoly ℤ θ = X ^
   subst hv
   simpa using h
 
-/-- Every algebraic integer of `ℚ(√d)` is an integral combination of `1` and `(-b + ω)/2`, for a
-form of discriminant `ω²` equal to the fundamental discriminant of `ℚ(√d)`. -/
+/-- Every algebraic integer of $`\mathbb{Q}(\sqrt{d})` is an integral combination of $`1` and
+$`(-b + \omega)/2`, for a form of discriminant $`\omega^2` equal to the fundamental discriminant of
+$`\mathbb{Q}(\sqrt{d})`. -/
 theorem exists_eq_intCast_add_mul_coeffGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) {Q : BinaryQuadraticForm ℤ}
     (hD : Q.discrim = fundamentalDiscriminant d) {ω : K} (hω : ω ^ 2 = (Q.discrim : K))
@@ -193,8 +205,8 @@ theorem exists_eq_intCast_add_mul_coeffGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     push_cast
     linear_combination (-((e z).im : K) * θ) * hnK
 
-/-- The norm of an integral combination of `a` and the coefficient generator `β = (-b + ω)/2` of
-`Q = [a, b, c]` is `N(ua + vβ) = a Q(u, -v)`. -/
+/-- The norm of an integral combination of {name}`a` and the coefficient generator
+$`\beta = (-b + \omega)/2` of $`Q = [a, b, c]` is $`N(ua + v\beta) = a Q(u, -v)`. -/
 theorem norm_intCast_mul_add_mul_coeffGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {Q : BinaryQuadraticForm ℤ}
     (hD : Q.discrim = fundamentalDiscriminant d) {ω : K} (hω : ω ^ 2 = (Q.discrim : K))
@@ -219,8 +231,8 @@ theorem norm_intCast_mul_add_mul_coeffGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
 
 /-! ### The coefficient ideal -/
 
-/-- An ideal of `𝓞 K` whose elements are the integral combinations of `a ≠ 0` and `β`, where
-`1, β` is a `ℤ`-basis of `𝓞 K`, has absolute norm `|a|`. -/
+/-- An ideal of {lean}`𝓞 K` whose elements are the integral combinations of $`a \ne 0` and
+{lean}`β`, where $`1, \beta` is a $`\mathbb{Z}`-basis of {lean}`𝓞 K`, has absolute norm $`|a|`. -/
 theorem absNorm_eq_natAbs_of_forall_mem_iff {β : 𝓞 K}
     (hspan : ∀ z : 𝓞 K, ∃ u v : ℤ, z = u + v * β)
     (hli : ∀ u v : ℤ, (u : 𝓞 K) + v * β = 0 → u = 0 ∧ v = 0)
@@ -257,8 +269,9 @@ theorem absNorm_eq_natAbs_of_forall_mem_iff {β : 𝓞 K}
   simp
 
 omit [NumberField K] in
-/-- A fractional ideal whose elements are the integral combinations of `a` and an algebraic integer
-`β` is the fractional ideal of an integral ideal, with the same description of its elements. -/
+/-- A fractional ideal whose elements are the integral combinations of {name}`a` and an algebraic
+integer {lean}`β` is the fractional ideal of an integral ideal, with the same description of its
+elements. -/
 theorem exists_coeIdeal_eq_and_forall_mem_iff {β : 𝓞 K} {a : ℤ}
     {𝔞 : FractionalIdeal (𝓞 K)⁰ K} (h𝔞 : ∀ z : K, z ∈ 𝔞 ↔ ∃ u v : ℤ, z = u * a + v * (β : K)) :
     ∃ I : Ideal (𝓞 K), (I : FractionalIdeal (𝓞 K)⁰ K) = 𝔞 ∧
@@ -277,9 +290,9 @@ theorem exists_coeIdeal_eq_and_forall_mem_iff {β : 𝓞 K} {a : ℤ}
   · simpa using h
   · simp [h]
 
-/-- **The coefficient ideal of a form.** For a form `Q = [a, b, c]` whose discriminant is the
-fundamental discriminant `D = ω²` of `ℚ(√d)`, the integral combinations of `a` and `(-b + ω)/2`
-form an invertible fractional ideal of `𝓞 K`. -/
+/-- *The coefficient ideal of a form.* For a form $`Q = [a, b, c]` whose discriminant is the
+fundamental discriminant $`D = \omega^2` of $`\mathbb{Q}(\sqrt{d})`, the integral combinations of
+{name}`a` and $`(-b + \omega)/2` form an invertible fractional ideal of {lean}`𝓞 K`. -/
 theorem exists_fractionalIdeal_forall_mem_iff (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) {ω : K}
     (hω : ω ^ 2 = (fundamentalDiscriminant d : K)) {Q : BinaryQuadraticForm ℤ}
@@ -311,9 +324,10 @@ theorem exists_fractionalIdeal_forall_mem_iff (hmin : minpoly ℤ θ = X ^ 2 - C
   · rintro ⟨u, v, rfl⟩
     exact ⟨u * Q.a + v * coeffGen hωD, (hmem _).mpr ⟨u, v, rfl⟩, by simp⟩
 
-/-- **Factoring a principal ideal through the coefficient ideal.** Let `I = aℤ + βℤ`, `a ≠ 0`, have
-absolute norm `|a|`, and let `α = xa - yβ` have norm `a m` with `m > 0`. Then `α ≠ 0` and
-`(α) = I J` for an integral ideal `J` of absolute norm `m`. -/
+/-- *Factoring a principal ideal through the coefficient ideal.* Let
+$`I = a\mathbb{Z} + \beta\mathbb{Z}`, $`a \ne 0`, have absolute norm $`|a|`, and let
+$`\alpha = xa - y\beta` have norm {forward_lean}`a m` with $`m > 0`. Then $`\alpha \ne 0` and
+$`(\alpha) = I J` for an integral ideal $`J` of absolute norm {lean}`m`. -/
 theorem exists_span_singleton_eq_mul {β : 𝓞 K} {a m x y : ℤ} {I : Ideal (𝓞 K)}
     (hI : ∀ z : 𝓞 K, z ∈ I ↔ ∃ u v : ℤ, z = u * a + v * β) (ha : a ≠ 0)
     (hnormI : Ideal.absNorm I = a.natAbs) (hm : 0 < m)

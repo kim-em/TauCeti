@@ -9,25 +9,29 @@ public import TauCeti.Analysis.Normed.Field.UnitsBall
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-!
-# The cyclotomic radius in `ℂ_p`
+set_option doc.verso true
 
-For a primitive `p`-th root of unity `ζ` in `ℂ_[p]`, the distance from `ζ` to one is
-`p ^ (-1 / (p - 1))`, strictly less than one. In particular the translated constant term
-`ζ - 1` lies in the open unit ball, including at `p = 2`. This is the radius governing
+/-!
+# The cyclotomic radius in $`\mathbb{C}_p`
+
+For a primitive $`p`-th root of unity $`\zeta` in $`\mathbb{C}_p`, the distance from $`\zeta` to one
+is $`p^{-1 / (p - 1)}`, strictly less than one. In particular the translated constant term
+$`\zeta - 1` lies in the open unit ball, including at $`p = 2`. This is the radius governing
 convergent root-of-unity translations of integral power series.
 
 The norm is computed from the cyclotomic product at one, not the field norm of a
-cyclotomic extension. No choice of an algebraic representative of `ζ` is needed.
+cyclotomic extension. No choice of an algebraic representative of $`\zeta` is needed.
 
-The examples at the end check the general bounds of `TauCeti.Analysis.Normed.Field.RootsOfUnity`
-and `TauCeti.Analysis.Normed.Field.UnitsBall` in `ℂ_[p]`: the dyadic root `-1` sits exactly on the
-boundary of the torsion-free ball, a cube root of unity in `ℂ_[2]` lies at distance one from one,
-and the units of `ℂ_[3]` within distance `1 / 2` of one form a torsion-free group.
+The examples at the end check the general bounds of
+{module}`TauCeti.Analysis.Normed.Field.RootsOfUnity` and
+{module}`TauCeti.Analysis.Normed.Field.UnitsBall` in $`\mathbb{C}_p`: the dyadic root $`-1` sits
+exactly on the boundary of the torsion-free ball, a cube root of unity in {lean}`ℂ_[2]` lies at
+distance one from one, and the units of {lean}`ℂ_[3]` within distance $`1 / 2` of one form a
+torsion-free group.
 
 ## References
 
-* Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*, §3.5.3–5,
+* Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_, §3.5.3–5,
   for root-of-unity translation and averaging.
 -/
 
@@ -37,8 +41,8 @@ namespace IsPrimitiveRoot
 
 variable {p : ℕ} [Fact p.Prime] {ζ : ℂ_[p]}
 
-/-- The exact cyclotomic radius of a primitive `p`-th root of unity in `ℂ_[p]`.
-The formula holds also for `p = 2`. -/
+/-- The exact cyclotomic radius of a primitive {lean}`p`-th root of unity in $`\mathbb{C}_p`.
+The formula holds also for $`p = 2`. -/
 theorem norm_sub_one_padicComplex (hζ : IsPrimitiveRoot ζ p) :
     ‖ζ - 1‖ = (p : ℝ) ^ (-1 / ((p : ℝ) - 1)) := by
   have hn : p - 1 ≠ 0 := by have := (Fact.out : p.Prime).one_lt; omega
@@ -48,7 +52,8 @@ theorem norm_sub_one_padicComplex (hζ : IsPrimitiveRoot ζ p) :
     ← Real.rpow_neg_eq_inv_rpow] at h
   simpa [Nat.cast_sub (Fact.out : p.Prime).one_lt.le, div_eq_mul_inv] using h
 
-/-- Every primitive `p`-th root in `ℂ_[p]` lies at distance strictly less than one from one. -/
+/-- Every primitive {lean}`p`-th root in $`\mathbb{C}_p` lies at distance strictly less than one
+from one. -/
 theorem norm_sub_one_padicComplex_lt_one (hζ : IsPrimitiveRoot ζ p) : ‖ζ - 1‖ < 1 := by
   rw [hζ.norm_sub_one_padicComplex]
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt

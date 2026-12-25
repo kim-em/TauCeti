@@ -7,17 +7,21 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Minpoly
 public import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugates of a unit in unit rank one
 
-In a number field of unit rank one, a unit whose value at a real infinite place exceeds `1` has
-all its other conjugates of absolute value at most `1`.
+In a number field of unit rank one, a unit whose value at a real infinite place exceeds $`1` has
+all its other conjugates of absolute value at most $`1`.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.norm_le_one_of_mem_roots_erase`: the roots in `ℂ` of the minimal
-  polynomial of such a unit, other than its value at that real place, have norm at most `1`.
+* {forward}`TauCeti.NumberField.Units.norm_le_one_of_mem_roots_erase`: the roots in $`\mathbb{C}` of
+  the minimal polynomial of such a unit, other than its value at that real place, have norm at most
+  $`1`.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace TauCeti.NumberField.Units
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The conjugates of a unit of a number field of unit rank one, other than its value at a real
-place where it exceeds `1`, have absolute value at most `1`. -/
+place where it exceeds $`1`, have absolute value at most $`1`. -/
 theorem norm_le_one_of_mem_roots_erase (hr : rank K = 1) {w : InfinitePlace K}
     (hw : w.IsReal) (v : (𝓞 K)ˣ) (hw1 : 1 < w v) {z : ℂ}
     (hz : z ∈ ((minpoly ℚ (v : K)).map (algebraMap ℚ ℂ)).roots.erase (embedding w v)) :

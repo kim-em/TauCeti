@@ -9,18 +9,21 @@ public import Mathlib.NumberTheory.Padics.ProperSpace
 public import TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion
 public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.RingTheory.AdicCompletion.InitialTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic completion of an abelian group as a topological module
 
 The quotient tower of an abelian group gives the completion used in Rubin,
-*Euler Systems* (1999 draft), Chapter I, Example 2.1. Even for groups of infinite rank
+_Euler Systems_ (1999 draft), Chapter I, Example 2.1. Even for groups of infinite rank
 one can use the actual adic completion, with no tensor-product or duality hypothesis.
 
-Open the scope `TauCeti.PadicCompletion` to use the adic module topology and the action
-of the p-adic integers via `PadicInt.adicCompletionRingEquiv`. The continuity criterion
-`TauCeti.PadicCompletion.continuous_iff` tests local constancy of each reduction, independently
-of any topology on the original group.
+Open the scope {forward}`TauCeti.PadicCompletion` to use the adic module topology and the action of
+the p-adic integers via {name}`PadicInt.adicCompletionRingEquiv`. The continuity criterion
+{forward}`TauCeti.PadicCompletion.continuous_iff` tests local constancy of each reduction,
+independently of any topology on the original group.
 -/
 
 public section
@@ -29,8 +32,8 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The completion of an abelian group along the powers of `p`, with Mathlib's
-`AdicCompletion.of` and `AdicCompletion.map` as canonical map and functorial action. -/
+/-- The completion of an abelian group along the powers of {lean}`p`, with Mathlib's
+{name}`AdicCompletion.of` and {name}`AdicCompletion.map` as canonical map and functorial action. -/
 abbrev PadicCompletion (p : ℕ) (A : Type*) [AddCommGroup A] :=
   AdicCompletion (Ideal.span {(p : ℤ)}) A
 
@@ -68,7 +71,7 @@ scoped instance : Module ℤ_[p] (PadicCompletion p A) :=
 theorem smul_def (a : ℤ_[p]) (x : PadicCompletion p A) :
     a • x = PadicInt.adicCompletionRingEquiv p a • x := (rfl)
 
-/-- Scalar multiplication at level `n` only needs the residue of the scalar modulo `p ^ n`. -/
+/-- Scalar multiplication at level {lean}`n` only needs the residue of the scalar modulo $`p^n`. -/
 @[simp]
 theorem eval_smul (n : ℕ) (a : ℤ_[p]) (x : PadicCompletion p A) :
     eval _ A n (a • x) =

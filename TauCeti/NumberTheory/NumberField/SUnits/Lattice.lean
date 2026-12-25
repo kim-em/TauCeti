@@ -14,53 +14,57 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.Units.SUnit.FundamentalSystem
 import TauCeti.RingTheory.DedekindDomain.SInteger.Rank
 import TauCeti.RingTheory.DedekindDomain.ValuationOfNeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The S-unit lattice
 
-Let `S` be a finite set of finite places of a number field `K`. The image of the `S`-logarithmic
-embedding `TauCeti.NumberField.SUnit.logEmbedding S` is the `S`-unit lattice
-`TauCeti.NumberField.SUnit.unitLattice S`. This file proves that it is a full `ℤ`-lattice in the
-`S`-logarithmic space, of rank `NumberField.Units.rank K + #S`, and identifies it with the
-`S`-units modulo torsion. This is the `S`-analogue of Mathlib's `NumberField.Units.unitLattice`;
-the covolume of this lattice is what one calls the `S`-regulator.
+Let $`S` be a finite set of finite places of a number field $`K`. The image of the $`S`-logarithmic
+embedding {name}`TauCeti.NumberField.SUnit.logEmbedding` of $`S` is the $`S`-unit lattice
+{forward}`TauCeti.NumberField.SUnit.unitLattice` of $`S`. This file proves that it is a full
+$`\mathbb{Z}`-lattice in the $`S`-logarithmic space, of rank $`\operatorname{rank}(K) + \#S`, and
+identifies it with the $`S`-units modulo torsion. This is the $`S`-analogue of Mathlib's
+{name}`NumberField.Units.unitLattice`; the covolume of this lattice is what one calls the
+$`S`-regulator.
 
-* **Discreteness.** A bounded `S`-logarithmic image forces a bounded height, and a number field has
+* *Discreteness.* A bounded $`S`-logarithmic image forces a bounded height, and a number field has
   only finitely many elements of bounded height (Northcott's theorem,
-  `NumberField.finite_setOfPred_logHeight₁_le`).
-* **Spanning.** The ordinary units fill the infinite coordinates, by Mathlib's
-  `NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top`. For each `v ∈ S`, raising `v`
-  to the class number gives a principal ideal, and a generator is an `S`-unit whose finite
-  coordinates vanish except at `v`.
-* **The quotient.** The kernel of the `S`-logarithmic embedding is the torsion
-  (`TauCeti.NumberField.SUnit.logEmbedding_ker`), so the embedding induces a `ℤ`-linear
-  equivalence from the `S`-units modulo torsion onto the lattice.
+  {name}`NumberField.finite_setOfPred_logHeight₁_le`).
+* *Spanning.* The ordinary units fill the infinite coordinates, by Mathlib's
+  {name}`NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top`. For each $`v \in S`,
+  raising $`v` to the class number gives a principal ideal, and a generator is an $`S`-unit whose
+  finite coordinates vanish except at $`v`.
+* *The quotient.* The kernel of the $`S`-logarithmic embedding is the torsion
+  ({name}`TauCeti.NumberField.SUnit.logEmbedding_ker`), so the embedding induces a
+  $`\mathbb{Z}`-linear equivalence from the $`S`-units modulo torsion onto the lattice.
 
 ## Main definitions and results
 
-* `TauCeti.NumberField.SUnit.unitLattice`: the image of the `S`-logarithmic embedding.
-* `TauCeti.NumberField.SUnit.unitLattice_inter_ball_finite`: the lattice meets every ball in a
-  finite set.
-* `TauCeti.NumberField.SUnit.unitLattice_span_eq_top`: the lattice spans the `S`-logarithmic
-  space.
-* `TauCeti.NumberField.SUnit.unitLattice_rank`: the lattice has rank
-  `NumberField.Units.rank K + #S`.
-* `TauCeti.NumberField.SUnit.logEmbeddingEquiv`: the equivalence from the `S`-units modulo
+* {forward}`TauCeti.NumberField.SUnit.unitLattice`: the image of the $`S`-logarithmic embedding.
+* {forward}`TauCeti.NumberField.SUnit.unitLattice_inter_ball_finite`: the lattice meets every ball
+  in a finite set.
+* {forward}`TauCeti.NumberField.SUnit.unitLattice_span_eq_top`: the lattice spans the
+  $`S`-logarithmic space.
+* {forward}`TauCeti.NumberField.SUnit.unitLattice_rank`: the lattice has rank
+  $`\operatorname{rank}(K) + \#S`.
+* {forward}`TauCeti.NumberField.SUnit.logEmbeddingEquiv`: the equivalence from the $`S`-units modulo
   torsion onto the lattice.
-* `TauCeti.NumberField.SUnit.unitLattice_rank_eq_finrank_unit`: the lattice has the same rank as
-  the group of `S`-units.
-* `TauCeti.NumberField.SUnit.basisUnitLattice`: the basis of the lattice given by the
-  `S`-logarithmic images of the chosen fundamental system of `S`-units.
-* `TauCeti.NumberField.SUnit.isFundSystem_iff_exists_basis`: a family of `S`-units is a
-  fundamental system exactly when its `S`-logarithmic images form a basis of the lattice, and
-  `TauCeti.NumberField.SUnit.basisOfIsFundSystem` is that basis.
-* `TauCeti.NumberField.SUnit.exists_forall_abs_log_sub_le`: every vector of logarithms at the
-  infinite places and the places of `S` summing to `0` lies within a bounded distance, depending
-  only on `K` and `S`, of the logarithms of an `S`-unit.
+* {forward}`TauCeti.NumberField.SUnit.unitLattice_rank_eq_finrank_unit`: the lattice has the same
+  rank as the group of $`S`-units.
+* {forward}`TauCeti.NumberField.SUnit.basisUnitLattice`: the basis of the lattice given by the
+  $`S`-logarithmic images of the chosen fundamental system of $`S`-units.
+* {forward}`TauCeti.NumberField.SUnit.isFundSystem_iff_exists_basis`: a family of $`S`-units is a
+  fundamental system exactly when its $`S`-logarithmic images form a basis of the lattice, and
+  {forward}`TauCeti.NumberField.SUnit.basisOfIsFundSystem` is that basis.
+* {forward}`TauCeti.NumberField.SUnit.exists_forall_abs_log_sub_le`: every vector of logarithms at
+  the infinite places and the places of $`S` summing to $`0` lies within a bounded distance,
+  depending only on $`K` and $`S`, of the logarithms of an $`S`-unit.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Theorem 1.5.13.
 -/
 
@@ -75,20 +79,20 @@ noncomputable section
 
 variable {K : Type*} [Field K] [NumberField K] (S : Finset (HeightOneSpectrum (𝓞 K)))
 
-/-- The `S`-unit lattice: the image of the `S`-logarithmic embedding, as a `ℤ`-submodule of the
-`S`-logarithmic space. -/
+/-- The {lean}`S`-unit lattice: the image of the {lean}`S`-logarithmic embedding, as a
+$`\mathbb{Z}`-submodule of the {lean}`S`-logarithmic space. -/
 def unitLattice : Submodule ℤ (logSpace S) :=
   (logEmbedding S).toIntLinearMap.range
 
 variable {S} in
-/-- A vector lies in the `S`-unit lattice exactly when it is the `S`-logarithmic image of an
-`S`-unit. -/
+/-- A vector lies in the {lean}`S`-unit lattice exactly when it is the {lean}`S`-logarithmic image
+of an {lean}`S`-unit. -/
 theorem mem_unitLattice_iff {y : logSpace S} :
     y ∈ unitLattice S ↔
       ∃ x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K, logEmbedding S (Additive.ofMul x) = y :=
   ⟨fun ⟨x, hx⟩ ↦ ⟨x.toMul, hx⟩, fun ⟨x, hx⟩ ↦ ⟨Additive.ofMul x, hx⟩⟩
 
-/-- The `S`-logarithmic image of an `S`-unit lies in the `S`-unit lattice. -/
+/-- The {lean}`S`-logarithmic image of an {lean}`S`-unit lies in the {lean}`S`-unit lattice. -/
 @[simp]
 theorem logEmbedding_mem_unitLattice (x : Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K)) :
     logEmbedding S x ∈ unitLattice S :=
@@ -97,7 +101,7 @@ theorem logEmbedding_mem_unitLattice (x : Additive ((S : Set (HeightOneSpectrum 
 /-! ### Discreteness -/
 
 open Classical in
-/-- The `S`-unit lattice meets every closed ball in a finite set. -/
+/-- The {lean}`S`-unit lattice meets every closed ball in a finite set. -/
 theorem unitLattice_inter_ball_finite (r : ℝ) :
     ((unitLattice S : Set (logSpace S)) ∩ Metric.closedBall 0 r).Finite := by
   have hfin : {x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K |
@@ -112,7 +116,7 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
   exact (logHeight₁_le_mul_norm_logEmbedding S x).trans
     (mul_le_mul_of_nonneg_left hr (by positivity))
 
-/-- The `S`-unit lattice is discrete. -/
+/-- The {lean}`S`-unit lattice is discrete. -/
 instance : DiscreteTopology (unitLattice S) := by
   classical
   refine discreteTopology_of_isOpen_singleton_zero ?_
@@ -126,8 +130,9 @@ instance : DiscreteTopology (unitLattice S) := by
 
 /-! ### Spanning -/
 
-/-- For each `v ∈ S` there is an `S`-unit whose finite `S`-logarithmic coordinates vanish
-except at `v`, where it is nonzero. It is a generator of a power of `v` that is principal. -/
+/-- For each $`v \in S` there is an {lean}`S`-unit whose finite {lean}`S`-logarithmic coordinates
+vanish except at {lean}`v`, where it is nonzero. It is a generator of a power of {lean}`v` that is
+principal. -/
 private theorem exists_logEmbedding_inr (v : S) :
     ∃ x : (S : Set (HeightOneSpectrum (𝓞 K))).unit K,
       logEmbedding S (Additive.ofMul x) (Sum.inr v) ≠ 0 ∧
@@ -155,7 +160,7 @@ private theorem exists_logEmbedding_inr (v : S) :
       fun h ↦ hv' (Subtype.ext (congrArg Subtype.val h))
     rw [Pi.pow_apply, hf, Pi.mulSingle_eq_of_ne hne, one_pow]
 
-/-- The `S`-unit lattice spans the `S`-logarithmic space over `ℝ`. -/
+/-- The {lean}`S`-unit lattice spans the {lean}`S`-logarithmic space over $`\mathbb{R}`. -/
 theorem unitLattice_span_eq_top :
     Submodule.span ℝ (unitLattice S : Set (logSpace S)) = ⊤ := by
   classical
@@ -201,25 +206,26 @@ theorem unitLattice_span_eq_top :
     rwa [hdiff, smul_smul, inv_mul_cancel₀ hxv, one_smul] at this
 
 open Classical in
-/-- The `S`-unit lattice is a full `ℤ`-lattice in the `S`-logarithmic space. -/
+/-- The {lean}`S`-unit lattice is a full $`\mathbb{Z}`-lattice in the {lean}`S`-logarithmic space.
+-/
 instance : IsZLattice ℝ (unitLattice S) where
   span_top := unitLattice_span_eq_top S
 
 open Classical in
-/-- The `S`-logarithmic space has dimension `NumberField.Units.rank K + #S`. -/
+/-- The {lean}`S`-logarithmic space has dimension {lean}`NumberField.Units.rank K + #S`. -/
 theorem finrank_logSpace : finrank ℝ (logSpace S) = NumberField.Units.rank K + #S := by
   simp [NumberField.Units.rank]
 
 open Classical in
-/-- The `S`-unit lattice has rank `NumberField.Units.rank K + #S`. -/
+/-- The {lean}`S`-unit lattice has rank {lean}`NumberField.Units.rank K + #S`. -/
 @[simp]
 theorem unitLattice_rank : finrank ℤ (unitLattice S) = NumberField.Units.rank K + #S := by
   rw [ZLattice.rank ℝ, finrank_logSpace]
 
 /-! ### The S-units modulo torsion -/
 
-/-- The kernel of the `S`-logarithmic embedding, as a `ℤ`-linear map, is the torsion submodule of
-the `S`-units. -/
+/-- The kernel of the {lean}`S`-logarithmic embedding, as a $`\mathbb{Z}`-linear map, is the torsion
+submodule of the {lean}`S`-units. -/
 theorem ker_logEmbedding_toIntLinearMap :
     LinearMap.ker (logEmbedding S).toIntLinearMap =
       Submodule.torsion ℤ (Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K)) := by
@@ -227,9 +233,9 @@ theorem ker_logEmbedding_toIntLinearMap :
   rw [LinearMap.mem_ker, AddMonoidHom.coe_toIntLinearMap, ← ofMul_toMul x,
     ofMul_mem_torsion_int_iff, logEmbedding_eq_zero_iff]
 
-/-- The `S`-logarithmic embedding induces a `ℤ`-linear equivalence from the `S`-units modulo
-torsion onto the `S`-unit lattice. This is the `S`-analogue of Mathlib's
-`NumberField.Units.logEmbeddingEquiv`. -/
+/-- The {lean}`S`-logarithmic embedding induces a $`\mathbb{Z}`-linear equivalence from the
+{lean}`S`-units modulo torsion onto the {lean}`S`-unit lattice. This is the {lean}`S`-analogue of
+Mathlib's {name}`NumberField.Units.logEmbeddingEquiv`. -/
 def logEmbeddingEquiv :
     (Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K) ⧸
         Submodule.torsion ℤ (Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K))) ≃ₗ[ℤ]
@@ -237,32 +243,33 @@ def logEmbeddingEquiv :
   (Submodule.quotEquivOfEq _ _ (ker_logEmbedding_toIntLinearMap S).symm).trans
     (logEmbedding S).toIntLinearMap.quotKerEquivRange
 
-/-- The class of an `S`-unit modulo torsion is sent to its `S`-logarithmic image. -/
+/-- The class of an {lean}`S`-unit modulo torsion is sent to its {lean}`S`-logarithmic image. -/
 @[simp]
 theorem logEmbeddingEquiv_mk (x : Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K)) :
     (logEmbeddingEquiv S (Submodule.Quotient.mk x) : logSpace S) = logEmbedding S x :=
   (rfl)
 
-/-- The `S`-unit lattice has the same rank as the group of `S`-units: quotienting by torsion keeps
-the `ℤ`-rank, and `logEmbeddingEquiv` identifies the quotient with the lattice. With
-`unitLattice_rank` this computes the rank of the `S`-units through the lattice, in agreement with
-Dirichlet's `S`-unit theorem `TauCeti.finrank_sUnits_numberField`. -/
+/-- The {lean}`S`-unit lattice has the same rank as the group of {lean}`S`-units: quotienting by
+torsion keeps the $`\mathbb{Z}`-rank, and {name}`logEmbeddingEquiv` identifies the quotient with the
+lattice. With {name}`unitLattice_rank` this computes the rank of the {lean}`S`-units through the
+lattice, in agreement with Dirichlet's {lean}`S`-unit theorem
+{name}`TauCeti.finrank_sUnits_numberField`. -/
 theorem unitLattice_rank_eq_finrank_unit :
     finrank ℤ (unitLattice S) =
       finrank ℤ (Additive ((S : Set (HeightOneSpectrum (𝓞 K))).unit K)) := by
   rw [← (logEmbeddingEquiv S).finrank_eq, finrank_quotient_eq_of_le_torsion le_rfl]
 
-/-- The basis of the `S`-unit lattice formed by the `S`-logarithmic images of the fundamental
-system `TauCeti.NumberField.SUnit.fundSystem`. This is the `S`-analogue of Mathlib's
-`NumberField.Units.basisUnitLattice`. -/
+/-- The basis of the {lean}`S`-unit lattice formed by the {lean}`S`-logarithmic images of the
+fundamental system {name}`TauCeti.NumberField.SUnit.fundSystem`. This is the {lean}`S`-analogue of
+Mathlib's {name}`NumberField.Units.basisUnitLattice`. -/
 def basisUnitLattice :
     Basis (Fin (NumberField.Units.rank K + Nat.card (S : Set (HeightOneSpectrum (𝓞 K))))) ℤ
       (unitLattice S) :=
   (basisModTorsion (S : Set (HeightOneSpectrum (𝓞 K)))).map (logEmbeddingEquiv S)
 
-/-- The `S`-logarithmic image of the `i`-th fundamental `S`-unit is the `i`-th vector of
-`basisUnitLattice S`. This is the `S`-analogue of Mathlib's
-`NumberField.Units.logEmbedding_fundSystem`. -/
+/-- The {lean}`S`-logarithmic image of the {lean}`i`-th fundamental {lean}`S`-unit is the
+{lean}`i`-th vector of {lean}`basisUnitLattice S`. This is the {lean}`S`-analogue of Mathlib's
+{name}`NumberField.Units.logEmbedding_fundSystem`. -/
 theorem logEmbedding_fundSystem
     (i : Fin (NumberField.Units.rank K + Nat.card (S : Set (HeightOneSpectrum (𝓞 K))))) :
     logEmbedding S (Additive.ofMul (fundSystem (S : Set (HeightOneSpectrum (𝓞 K))) i)) =
@@ -273,16 +280,18 @@ theorem logEmbedding_fundSystem
 
 variable {S}
 
-/-- The basis of the `S`-unit lattice formed by the `S`-logarithmic images of a fundamental
-system of `S`-units. This is the `S`-analogue of Mathlib's `NumberField.Units.basisOfIsMaxRank`,
-with `ℤ` in place of `ℝ`. -/
+/-- The basis of the {lean}`S`-unit lattice formed by the {lean}`S`-logarithmic images of a
+fundamental system of {lean}`S`-units. This is the {lean}`S`-analogue of Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Units.Regulator")}`NumberField.Units.basisOfIsMaxRank`,
+with $`\mathbb{Z}` in place of $`\mathbb{R}`. -/
 def basisOfIsFundSystem {ι : Type*} {ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K}
     (hε : IsFundSystem (S : Set (HeightOneSpectrum (𝓞 K))) ε) :
     Basis ι ℤ (unitLattice S) :=
   (Basis.mk ((isFundSystem_iff ε).mp hε).1 ((isFundSystem_iff ε).mp hε).2.ge).map
     (logEmbeddingEquiv S)
 
-/-- The `i`-th vector of `basisOfIsFundSystem hε` is the `S`-logarithmic image of `ε i`. -/
+/-- The {lean}`i`-th vector of {lean}`basisOfIsFundSystem hε` is the {lean}`S`-logarithmic image of
+{lean}`ε i`. -/
 @[simp]
 theorem basisOfIsFundSystem_apply {ι : Type*}
     {ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K}
@@ -290,8 +299,8 @@ theorem basisOfIsFundSystem_apply {ι : Type*}
     (basisOfIsFundSystem hε i : logSpace S) = logEmbedding S (Additive.ofMul (ε i)) := by
   rw [basisOfIsFundSystem, Basis.map_apply, Basis.mk_apply, logEmbeddingEquiv_mk]
 
-/-- A family of `S`-units is a fundamental system exactly when its `S`-logarithmic images form a
-`ℤ`-basis of the `S`-unit lattice. -/
+/-- A family of {lean}`S`-units is a fundamental system exactly when its {lean}`S`-logarithmic
+images form a $`\mathbb{Z}`-basis of the {lean}`S`-unit lattice. -/
 theorem isFundSystem_iff_exists_basis {ι : Type*}
     (ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
     IsFundSystem (S : Set (HeightOneSpectrum (𝓞 K))) ε ↔
@@ -308,21 +317,21 @@ theorem isFundSystem_iff_exists_basis {ι : Type*}
   rw [isFundSystem_iff, hmk]
   exact ⟨Basis.linearIndependent _, Basis.span_eq _⟩
 
-/-! ### Approximating a sum-zero vector by the logarithms of an `S`-unit -/
+/-! ### Approximating a sum-zero vector by the logarithms of an $`S`-unit -/
 
 variable (S) in
 open Classical in
-/-- **Every sum-zero vector of logarithms lies within bounded distance of the logarithms of an
-`S`-unit.** There is `R ≥ 0`, depending only on `K` and `S`, such that for all real numbers
-`z w` at the infinite places and `z' v` at the places `v ∈ S` with total sum `0`, some `S`-unit
-`u` has `|mult w * log (w u) - z w| ≤ R` at every infinite place `w` and
-`|log ‖u‖_v - z' v| ≤ R` at every `v ∈ S`.
+/-- *Every sum-zero vector of logarithms lies within bounded distance of the logarithms of an
+{lean}`S`-unit.* There is $`R \ge 0`, depending only on {lean}`K` and {lean}`S`, such that for all
+real numbers $`z(w)` at the infinite places and $`z'(v)` at the places $`v \in S` with total sum
+$`0`, some {lean}`S`-unit $`u` has $`|\operatorname{mult}(w) \cdot \log(w(u)) - z(w)| \le R` at
+every infinite place $`w` and $`|\log \|u\|_v - z' v| \le R` at every $`v \in S`.
 
-This is the cocompactness of the `S`-unit lattice: the vector of the `z` with the coordinate at
-`w₀` omitted is within the diameter of a fundamental parallelepiped of a lattice vector, and the
-omitted coordinates agree up to the sum of the others because both vectors sum to `0`. The
-sum-zero hypothesis is needed, since the weighted logarithms of an `S`-unit always sum to `0`
-(`TauCeti.NumberField.SUnit.sum_mult_mul_log_add_sum_log_finitePlace`). -/
+This is the cocompactness of the {lean}`S`-unit lattice: the vector of the $`z` with the coordinate
+at {name}`w₀` omitted is within the diameter of a fundamental parallelepiped of a lattice vector,
+and the omitted coordinates agree up to the sum of the others because both vectors sum to $`0`. The
+sum-zero hypothesis is needed, since the weighted logarithms of an {lean}`S`-unit always sum to $`0`
+({name}`TauCeti.NumberField.SUnit.sum_mult_mul_log_add_sum_log_finitePlace`). -/
 theorem exists_forall_abs_log_sub_le :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ (z : InfinitePlace K → ℝ) (z' : HeightOneSpectrum (𝓞 K) → ℝ),
       ∑ w, z w + ∑ v ∈ S, z' v = 0 →

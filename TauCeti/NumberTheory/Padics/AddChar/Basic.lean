@@ -12,62 +12,68 @@ public import TauCeti.RingTheory.Huber.Padic.Basic
 public import TauCeti.RingTheory.PowerSeries.Evaluation
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Additive characters of `ℤ_p` in linearly topologised rings
+# Additive characters of $`\mathbb{Z}_p` in linearly topologised rings
 
-Let `S` be a complete separated commutative ring whose topology is linear (it has a basis of
-neighbourhoods of `0` consisting of ideals), with a continuous `ℤ_p`-algebra structure. For a
-topologically nilpotent `z ∈ S`, the hypothesis `PowerSeries.HasEval z` of Mathlib's evaluation
-`PowerSeries.aeval`, the binomial series `(1 + X) ^ s ∈ ℤ_p⟦X⟧` can be evaluated at `z`, and
+Let $`S` be a complete separated commutative ring whose topology is linear (it has a basis of
+neighbourhoods of $`0` consisting of ideals), with a continuous $`\mathbb{Z}_p`-algebra structure.
+For a topologically nilpotent $`z \in S`, the hypothesis {name}`PowerSeries.HasEval` on $`z` of
+Mathlib's evaluation {name}`PowerSeries.aeval`, the binomial series
+$`(1 + X)^s \in \mathbb{Z}_p[[X]]` can be evaluated at $`z`, and
 
-`s ↦ (1 + z) ^ s = ∑ₙ (s choose n) zⁿ`   (`PadicInt.binomialAddChar`)
+$`s \mapsto (1 + z)^s = \sum_n \binom{s}{n} z^n`   ({forward}`PadicInt.binomialAddChar`)
 
-is a continuous additive character `ℤ_p → S` with value `1 + z` at `1`. It is the only one: a
-continuous additive character is determined by its value at `1`, since `ℕ` is dense in `ℤ_p`.
-Conversely, every continuous additive character `ψ` is of this form: `ψ 1 - 1` is topologically
-nilpotent (`AddChar.isTopologicallyNilpotent_eval_one_sub`). Modulo an open ideal `I`, the prime
-`p` is nilpotent and `ψ 1 ^ (p ^ n) = ψ (p ^ n)` is `1` for large `n`, so the binomial theorem
-`(t + 1) ^ (p ^ n) = t ^ (p ^ n) + 1 + p (⋯)` makes `t = ψ 1 - 1` nilpotent modulo `I`.
+is a continuous additive character $`\mathbb{Z}_p \to S` with value $`1 + z` at $`1`. It is the only
+one: a continuous additive character is determined by its value at $`1`, since $`\mathbb{N}` is
+dense in $`\mathbb{Z}_p`. Conversely, every continuous additive character $`\psi` is of this form:
+$`\psi 1 - 1` is topologically nilpotent ({forward}`AddChar.isTopologicallyNilpotent_eval_one_sub`).
+Modulo an open ideal $`I`, the prime $`p` is nilpotent and $`\psi 1^{p^n} = \psi (p^n)` is $`1` for
+large $`n`, so the binomial theorem $`(t + 1)^{p^n} = t^{p^n} + 1 + p (\cdots)` makes
+$`t = \psi 1 - 1` nilpotent modulo $`I`.
 
-This is the adic counterpart of Mathlib's `PadicInt.addChar_of_value_at_one` and
-`AddChar.tendsto_eval_one_sub_pow`, which treat complete ultrametric normed `ℤ_p`-algebras through
-Mahler series. Neither setting contains the other: `ℚ_p` is complete and normed but not linearly
-topologised over itself, while a linear topology need not be metrisable, as for an uncountable
-product of copies of `ℤ_p`. When both apply the two characters agree
-(`PadicInt.binomialAddChar_eq_addChar_of_value_at_one`).
+This is the adic counterpart of Mathlib's {name}`PadicInt.addChar_of_value_at_one` and
+{name}`AddChar.tendsto_eval_one_sub_pow`, which treat complete ultrametric normed
+$`\mathbb{Z}_p`-algebras through Mahler series. Neither setting contains the other: $`\mathbb{Q}_p`
+is complete and normed but not linearly topologised over itself, while a linear topology need not be
+metrisable, as for an uncountable product of copies of $`\mathbb{Z}_p`. When both apply the two
+characters agree ({forward}`PadicInt.binomialAddChar_eq_addChar_of_value_at_one`).
 
 ## Main declarations
 
-* `AddChar.isTopologicallyNilpotent_eval_one_sub`: for a continuous additive character `ψ` of
-  `ℤ_p` with values in a linearly topologised `ℤ_p`-algebra, `ψ 1 - 1` is topologically nilpotent.
-* `PadicInt.binomialAddChar hz`: the additive character `s ↦ (1 + z) ^ s` of `ℤ_p`, for
-  `PowerSeries.HasEval z`.
-* `PadicInt.continuous_binomialAddChar`: it is continuous.
-* `PadicInt.binomialAddChar_one`, `PadicInt.binomialAddChar_natCast`: its values `1 + z` at `1` and
-  `(1 + z) ^ n` at a natural number `n`.
-* `PadicInt.eq_binomialAddChar`: a continuous additive character with value `1 + z` at `1` is
-  `PadicInt.binomialAddChar hz`.
-* `PadicInt.binomialAddChar_eq_addChar_of_value_at_one`: agreement with Mathlib's normed
+* {forward}`AddChar.isTopologicallyNilpotent_eval_one_sub`: for a continuous additive character
+  $`\psi` of $`\mathbb{Z}_p` with values in a linearly topologised $`\mathbb{Z}_p`-algebra,
+  $`\psi 1 - 1` is topologically nilpotent.
+* {forward}`PadicInt.binomialAddChar`: the additive character $`s \mapsto (1 + z)^s` of
+  $`\mathbb{Z}_p`, for {name}`PowerSeries.HasEval` of $`z`.
+* {forward}`PadicInt.continuous_binomialAddChar`: it is continuous.
+* {forward}`PadicInt.binomialAddChar_one`, {forward}`PadicInt.binomialAddChar_natCast`: its values
+  $`1 + z` at $`1` and $`(1 + z)^n` at a natural number $`n`.
+* {forward}`PadicInt.eq_binomialAddChar`: a continuous additive character with value $`1 + z` at
+  $`1` is {forward}`PadicInt.binomialAddChar` applied to the hypothesis hz.
+* {forward}`PadicInt.binomialAddChar_eq_addChar_of_value_at_one`: agreement with Mathlib's normed
   construction when both apply.
-* `PadicInt.addChar_of_value_at_one_mul_addChar_of_value_at_one`: the product of the characters
-  `χ_t` and `χ_w` is `χ_{(1 + t)(1 + w) - 1}`.
-* `PadicInt.addChar_of_value_at_one_sub_one_apply`: if `η ^ pⁿ = 1`, the character `χ_{η - 1}`
-  factors through `ℤ/pⁿ`.
+* {forward}`PadicInt.addChar_of_value_at_one_mul_addChar_of_value_at_one`: the product of the
+  characters $`\chi_t` and $`\chi_w` is $`\chi_{(1 + t)(1 + w) - 1}`.
+* {forward}`PadicInt.addChar_of_value_at_one_sub_one_apply`: if $`\eta^{p^n} = 1`, the character
+  $`\chi_{\eta - 1}` factors through $`\mathbb{Z}/p^n`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.3.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.3.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §4.
 -/
 
 public section
 
 open Filter Topology PowerSeries.WithPiTopology
 
-/-- **The value at `1` of a continuous additive character of `ℤ_p` is `1` plus a topologically
-nilpotent element**, in a linearly topologised commutative ring with a continuous `ℤ_p`-algebra
-structure. No completeness or separation is needed. -/
+/-- *The value at $`1` of a continuous additive character of $`\mathbb{Z}_p` is $`1` plus a
+topologically nilpotent element*, in a linearly topologised commutative ring with a continuous
+$`\mathbb{Z}_p`-algebra structure. No completeness or separation is needed. -/
 theorem AddChar.isTopologicallyNilpotent_eval_one_sub {p : ℕ} [Fact p.Prime] {S : Type*}
     [CommRing S] [TopologicalSpace S] [IsTopologicalRing S] [IsLinearTopology S S]
     [Algebra ℤ_[p] S] [ContinuousSMul ℤ_[p] S] {ψ : AddChar ℤ_[p] S} (hψ : Continuous ψ) :
@@ -106,9 +112,9 @@ variable {p : ℕ} [Fact p.Prime] {S : Type*} [CommRing S] [UniformSpace S] [IsU
   [IsTopologicalRing S] [IsLinearTopology S S] [CompleteSpace S] [T2Space S]
   [Algebra ℤ_[p] S] [ContinuousSMul ℤ_[p] S] {z : S}
 
-/-- The additive character `s ↦ (1 + z) ^ s = ∑ₙ (s choose n) zⁿ` of `ℤ_p`, for `z`
-topologically nilpotent in a complete linearly topologised `ℤ_p`-algebra: the binomial series
-`(1 + X) ^ s` evaluated at `z`. -/
+/-- The additive character $`s \mapsto (1 + z)^s = \sum_n \binom{s}{n} z^n` of $`\mathbb{Z}_p`, for
+{lean}`z` topologically nilpotent in a complete linearly topologised $`\mathbb{Z}_p`-algebra: the
+binomial series $`(1 + X)^s` evaluated at {lean}`z`. -/
 noncomputable def binomialAddChar (hz : PowerSeries.HasEval z) : AddChar ℤ_[p] S where
   toFun s := PowerSeries.aeval hz (PowerSeries.binomialSeries ℤ_[p] s)
   map_zero_eq_one' := by simp [PowerSeries.binomialSeries_zero]
@@ -133,8 +139,8 @@ theorem binomialAddChar_one (hz : PowerSeries.HasEval z) :
     binomialAddChar (p := p) hz 1 = 1 + z := by
   simpa using binomialAddChar_natCast (p := p) hz 1
 
-/-- **Uniqueness of the binomial character.** A continuous additive character `ψ` of `ℤ_p` with
-`ψ 1 = 1 + z` is `s ↦ (1 + z) ^ s`. -/
+/-- *Uniqueness of the binomial character.* A continuous additive character {lean}`ψ` of
+$`\mathbb{Z}_p` with {lean}`ψ 1 = 1 + z` is $`s \mapsto (1 + z)^s`. -/
 theorem eq_binomialAddChar (hz : PowerSeries.HasEval z) {ψ : AddChar ℤ_[p] S}
     (hψ : Continuous ψ) (h₁ : ψ 1 = 1 + z) : ψ = binomialAddChar hz :=
   denseRange_natCast.addChar_eq_of_eval_one_eq hψ (continuous_binomialAddChar hz) (by simp [h₁])
@@ -145,8 +151,8 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **The product of two characters `χ_t χ_w` is the character `χ_{(1 + t)(1 + w) - 1}`**, the
-continuous character with value `(1 + t)(1 + w)` at `1`. -/
+/-- *The product of two characters $`\chi_t \chi_w` is the character $`\chi_{(1 + t)(1 + w) - 1}`*,
+the continuous character with value $`(1 + t)(1 + w)` at $`1`. -/
 theorem addChar_of_value_at_one_mul_addChar_of_value_at_one {A : Type*} [NormedCommRing A]
     [Algebra ℤ_[p] A] [IsBoundedSMul ℤ_[p] A] [IsUltrametricDist A] [CompleteSpace A] {t w : A}
     (ht : Tendsto (t ^ ·) atTop (𝓝 0)) (hw : Tendsto (w ^ ·) atTop (𝓝 0))
@@ -157,9 +163,9 @@ theorem addChar_of_value_at_one_mul_addChar_of_value_at_one {A : Type*} [NormedC
     ((continuous_addChar_of_value_at_one ht).mul (continuous_addChar_of_value_at_one hw))
     (by rw [mul_apply, addChar_of_value_at_one_def, addChar_of_value_at_one_def]; ring)
 
-/-- **A character of finite order factors through `ℤ/pⁿ`.** If `η ^ pⁿ = 1`, the character
-`χ_{η - 1}(x) = η ^ x` takes at `x` the value `η ^ m`, for the representative `m < pⁿ` of `x`
-modulo `pⁿ`. -/
+/-- *A character of finite order factors through $`\mathbb{Z}/p^n`.* If $`\eta^{p^n} = 1`, the
+character $`\chi_{\eta - 1}(x) = \eta^x` takes at {lean}`x` the value $`\eta^m`, for the
+representative $`m < p^n` of {lean}`x` modulo $`p^n`. -/
 theorem addChar_of_value_at_one_sub_one_apply {A : Type*} [NormedCommRing A] [Algebra ℤ_[p] A]
     [IsBoundedSMul ℤ_[p] A] [IsUltrametricDist A] [CompleteSpace A] {η : A} {n : ℕ}
     (hη : η ^ p ^ n = 1) (hr : Tendsto ((η - 1) ^ ·) atTop (𝓝 0)) (x : ℤ_[p]) :
@@ -180,11 +186,11 @@ namespace PadicInt
 variable {p : ℕ} [Fact p.Prime] {S : Type*} [NormedCommRing S] [IsUltrametricDist S]
   [CompleteSpace S] [IsLinearTopology S S] [Algebra ℤ_[p] S] [IsBoundedSMul ℤ_[p] S] {z : S}
 
-/-- **The adic and normed binomial characters agree.** On a complete ultrametric normed
-`ℤ_p`-algebra whose topology is also linear, such as `ℤ_p` or the ring of integers of `ℂ_p`, the
-binomial character `PadicInt.binomialAddChar` is Mathlib's Mahler-series character
-`PadicInt.addChar_of_value_at_one`. Topological nilpotence `PowerSeries.HasEval z` is by
-definition the convergence `z ^ n → 0` assumed there. -/
+/-- *The adic and normed binomial characters agree.* On a complete ultrametric normed
+$`\mathbb{Z}_p`-algebra whose topology is also linear, such as $`\mathbb{Z}_p` or the ring of
+integers of $`\mathbb{C}_p`, the binomial character {name}`PadicInt.binomialAddChar` is Mathlib's
+Mahler-series character {name}`PadicInt.addChar_of_value_at_one`. Topological nilpotence
+{lean}`PowerSeries.HasEval z` is by definition the convergence $`z^n \to 0` assumed there. -/
 theorem binomialAddChar_eq_addChar_of_value_at_one (hz : PowerSeries.HasEval z) :
     binomialAddChar (p := p) hz = addChar_of_value_at_one z hz :=
   eq_addChar_of_value_at_one hz (continuous_binomialAddChar hz) (binomialAddChar_one hz)

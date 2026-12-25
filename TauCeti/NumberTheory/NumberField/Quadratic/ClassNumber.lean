@@ -10,43 +10,56 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 
 import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
 import TauCeti.NumberTheory.NumberField.ClassNumber.SmallDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class number of `ℚ(√d)` from its integral model
+# The class number of $`\mathbb{Q}(\sqrt{d})` from its integral model
 
-For a squarefree nonsquare integer `d`, the ring of integers of the model `QuadraticAlgebra ℚ d 0`
-of `ℚ(√d)` is identified with an explicit integral quadratic algebra: `ℤ[√d]` when `d ≢ 1 (mod 4)`
-(`QuadraticAlgebra.ringOfIntegersEquiv`) and `ℤ[(1 + √d)/2]` when `d ≡ 1 (mod 4)`
-(`QuadraticAlgebra.ringOfIntegersEquivHalf`). Along these ring isomorphisms the class group of
-`ℚ(√d)` is identified with the ideal class group of the integral model by `ClassGroup.mulEquiv`, so
-the class number of `ℚ(√d)` is the number of ideal classes of `ℤ[√d]`, respectively of
-`ℤ[(1 + √d)/2]`.
+For a squarefree nonsquare integer $`d`, the ring of integers of the model
+{forward_lean}`QuadraticAlgebra ℚ d 0` of $`\mathbb{Q}(\sqrt{d})` is identified with an explicit
+integral quadratic algebra: $`\mathbb{Z}[\sqrt{d}]` when $`d \not\equiv 1 (\operatorname{mod}(4))`
+({name}`QuadraticAlgebra.ringOfIntegersEquiv`) and $`\mathbb{Z}[(1 + \sqrt{d})/2]` when
+$`d \equiv 1 (\operatorname{mod}(4))` ({name}`QuadraticAlgebra.ringOfIntegersEquivHalf`). Along
+these ring isomorphisms the class group of $`\mathbb{Q}(\sqrt{d})` is identified with the ideal
+class group of the integral model by {name}`ClassGroup.mulEquiv`, so the class number of
+$`\mathbb{Q}(\sqrt{d})` is the number of ideal classes of $`\mathbb{Z}[\sqrt{d}]`, respectively of
+$`\mathbb{Z}[(1 + \sqrt{d})/2]`.
 
 The integral models are domains because they are isomorphic to a ring of integers; this is the
-`IsDomain` instance used to form their class groups below. Combined with
-`RingEquiv.classNumber_eq` and `NumberField.nonempty_algEquiv_quadraticAlgebra`, they identify the
-class number of any quadratic field presented by a squarefree radicand `d` with the number of ideal
-classes of the integral model of `d`.
+{name}`IsDomain` instance used to form their class groups below. Combined with
+{name}`RingEquiv.classNumber_eq` and
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Radicand")}`NumberField.nonempty_algEquiv_quadraticAlgebra`,
+they identify the class number of any quadratic field presented by a squarefree radicand $`d` with
+the number of ideal classes of the integral model of $`d`.
 
 The same ring isomorphisms specialize the Dedekind equivalences *class number one ⇔ principal ideal
-domain ⇔ unique factorization domain* to the integral models: `ℚ(√d)` has class number `1` exactly
-when `ℤ[√d]`, respectively `ℤ[(1 + √d)/2]`, is a principal ideal domain, and exactly when it is a
-unique factorization domain. Minkowski's bound certifies class number `1` for the radicands with
-`|discr| ≤ 9`, namely `d = -1, ±2` with `d ≢ 1 (mod 4)` and `d = -3, 5, -7` with `d ≡ 1 (mod 4)`.
+domain ⇔ unique factorization domain* to the integral models: $`\mathbb{Q}(\sqrt{d})` has class
+number $`1` exactly when $`\mathbb{Z}[\sqrt{d}]`, respectively $`\mathbb{Z}[(1 + \sqrt{d})/2]`, is a
+principal ideal domain, and exactly when it is a unique factorization domain. Minkowski's bound
+certifies class number $`1` for the radicands with $`|\operatorname{discr}| \le 9`, namely
+$`d = -1, \pm2` with $`d \not\equiv 1 (\operatorname{mod}(4))` and $`d = -3, 5, -7` with
+$`d \equiv 1 (\operatorname{mod}(4))`.
 
 ## Main results
 
-* `QuadraticAlgebra.natCard_classGroup_eq_classNumber_of_mod_four_ne_one`: for `d ≢ 1 (mod 4)`,
-  `ℤ[√d]` has `classNumber ℚ(√d)` ideal classes.
-* `QuadraticAlgebra.natCard_classGroup_eq_classNumber_of_mod_four_eq_one`: for `d ≡ 1 (mod 4)`,
-  `ℤ[(1 + √d)/2]` has `classNumber ℚ(√d)` ideal classes.
-* `QuadraticAlgebra.classNumber_eq_one_iff_isPrincipalIdealRing_of_mod_four_ne_one`,
-  `QuadraticAlgebra.classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_ne_one` and their
-  `_of_mod_four_eq_one` analogues: class number one of `ℚ(√d)` is principality, respectively
-  unique factorization, of its integral model.
-* `QuadraticAlgebra.classNumber_eq_one_of_natAbs_le_two`,
-  `QuadraticAlgebra.classNumber_eq_one_of_mod_four_eq_one_of_natAbs_le_nine`: the Minkowski
-  certificates for the radicands of discriminant at most `9` in absolute value.
+* {forward}`QuadraticAlgebra.natCard_classGroup_eq_classNumber_of_mod_four_ne_one`: for
+  $`d \not\equiv 1 (\operatorname{mod}(4))`, $`\mathbb{Z}[\sqrt{d}]` has
+  $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{d}))` ideal classes.
+* {forward}`QuadraticAlgebra.natCard_classGroup_eq_classNumber_of_mod_four_eq_one`: for
+  $`d \equiv 1 (\operatorname{mod}(4))`, $`\mathbb{Z}[(1 + \sqrt{d})/2]` has
+  $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{d}))` ideal classes.
+* {forward}`QuadraticAlgebra.classNumber_eq_one_iff_isPrincipalIdealRing_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_ne_one`
+  and their analogues
+  {forward}`QuadraticAlgebra.classNumber_eq_one_iff_isPrincipalIdealRing_of_mod_four_eq_one` and
+  {forward}`QuadraticAlgebra.classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_eq_one`:
+  class number one of $`\mathbb{Q}(\sqrt{d})` is principality, respectively unique factorization,
+  of its integral model.
+* {forward}`QuadraticAlgebra.classNumber_eq_one_of_natAbs_le_two`,
+  {forward}`QuadraticAlgebra.classNumber_eq_one_of_mod_four_eq_one_of_natAbs_le_nine`: the Minkowski
+  certificates for the radicands of discriminant at most $`9` in absolute value.
 -/
 
 public section
@@ -57,9 +70,11 @@ namespace QuadraticAlgebra
 
 variable {d : ℤ} [Fact (¬ IsSquare d)] (hsf : Squarefree d)
 
-/-- **The class number of `ℚ(√d)` for `d ≢ 1 (mod 4)`.** For squarefree `d` with `d % 4 ≠ 1`, the
-ideal class group of `ℤ[√d] = QuadraticAlgebra ℤ d 0` has `classNumber ℚ(√d)` elements: it is
-identified with the class group of `ℚ(√d)` by `ClassGroup.mulEquiv` of `ringOfIntegersEquiv`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{d})` for $`d \not\equiv 1 (\operatorname{mod}(4))`.* For
+squarefree {lean}`d` with {lean}`d % 4 ≠ 1`, the ideal class group of $`\mathbb{Z}[\sqrt{d}]` (that
+is, {lean}`QuadraticAlgebra ℤ d 0`) has $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{d}))`
+elements: it is identified with the class group of $`\mathbb{Q}(\sqrt{d})` by
+{name}`ClassGroup.mulEquiv` of {name}`ringOfIntegersEquiv`. -/
 theorem natCard_classGroup_eq_classNumber_of_mod_four_ne_one (hd4 : d % 4 ≠ 1) :
     haveI := (ringOfIntegersEquiv hsf hd4).symm.toMulEquiv.isDomain
     Nat.card (ClassGroup (QuadraticAlgebra ℤ d 0)) =
@@ -67,10 +82,11 @@ theorem natCard_classGroup_eq_classNumber_of_mod_four_ne_one (hd4 : d % 4 ≠ 1)
   haveI := (ringOfIntegersEquiv hsf hd4).symm.toMulEquiv.isDomain
   (ringOfIntegersEquiv hsf hd4).symm.toRingEquiv.natCard_classGroup_eq_classNumber
 
-/-- **The class number of `ℚ(√d)` for `d ≡ 1 (mod 4)`.** For squarefree `d` with `d % 4 = 1`, the
-ideal class group of `ℤ[(1 + √d)/2] = QuadraticAlgebra ℤ ((d - 1) / 4) 1` has `classNumber ℚ(√d)`
-elements: it is identified with the class group of `ℚ(√d)` by `ClassGroup.mulEquiv` of
-`ringOfIntegersEquivHalf`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{d})` for $`d \equiv 1 (\operatorname{mod}(4))`.* For
+squarefree {lean}`d` with {lean}`d % 4 = 1`, the ideal class group of
+$`\mathbb{Z}[(1 + \sqrt{d})/2]` (that is, {lean}`QuadraticAlgebra ℤ ((d - 1) / 4) 1`) has
+$`\operatorname{classNumber}(\mathbb{Q}(\sqrt{d}))` elements: it is identified with the class group
+of $`\mathbb{Q}(\sqrt{d})` by {name}`ClassGroup.mulEquiv` of {name}`ringOfIntegersEquivHalf`. -/
 theorem natCard_classGroup_eq_classNumber_of_mod_four_eq_one (hd4 : d % 4 = 1) :
     haveI := (ringOfIntegersEquivHalf hsf hd4).symm.toMulEquiv.isDomain
     Nat.card (ClassGroup (QuadraticAlgebra ℤ ((d - 1) / 4) 1)) =
@@ -79,16 +95,18 @@ theorem natCard_classGroup_eq_classNumber_of_mod_four_eq_one (hd4 : d % 4 = 1) :
   (ringOfIntegersEquivHalf hsf hd4).symm.toRingEquiv.natCard_classGroup_eq_classNumber
 
 include hsf in
-/-- **Class number one of `ℚ(√d)` is principality of `ℤ[√d]`.** For squarefree `d` with
-`d % 4 ≠ 1`, the class number of `ℚ(√d)` is `1` exactly when `ℤ[√d]` is a principal ideal ring. -/
+/-- *Class number one of $`\mathbb{Q}(\sqrt{d})` is principality of $`\mathbb{Z}[\sqrt{d}]`.* For
+squarefree {lean}`d` with {lean}`d % 4 ≠ 1`, the class number of $`\mathbb{Q}(\sqrt{d})` is $`1`
+exactly when $`\mathbb{Z}[\sqrt{d}]` is a principal ideal ring. -/
 theorem classNumber_eq_one_iff_isPrincipalIdealRing_of_mod_four_ne_one (hd4 : d % 4 ≠ 1) :
     classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 ↔
       IsPrincipalIdealRing (QuadraticAlgebra ℤ d 0) :=
   (ringOfIntegersEquiv hsf hd4).symm.toRingEquiv.classNumber_eq_one_iff_isPrincipalIdealRing
 
 include hsf in
-/-- **Class number one of `ℚ(√d)` is unique factorization in `ℤ[√d]`.** For squarefree `d` with
-`d % 4 ≠ 1`, the class number of `ℚ(√d)` is `1` exactly when `ℤ[√d]` is a unique factorization
+/-- *Class number one of $`\mathbb{Q}(\sqrt{d})` is unique factorization in
+$`\mathbb{Z}[\sqrt{d}]`.* For squarefree {lean}`d` with {lean}`d % 4 ≠ 1`, the class number of
+$`\mathbb{Q}(\sqrt{d})` is $`1` exactly when $`\mathbb{Z}[\sqrt{d}]` is a unique factorization
 domain. -/
 theorem classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_ne_one (hd4 : d % 4 ≠ 1) :
     classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 ↔
@@ -96,17 +114,19 @@ theorem classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_ne_one (hd4
   (ringOfIntegersEquiv hsf hd4).symm.toRingEquiv.classNumber_eq_one_iff_uniqueFactorizationMonoid
 
 include hsf in
-/-- **Class number one of `ℚ(√d)` is principality of `ℤ[(1 + √d)/2]`.** For squarefree `d` with
-`d % 4 = 1`, the class number of `ℚ(√d)` is `1` exactly when `ℤ[(1 + √d)/2]` is a principal
-ideal ring. -/
+/-- *Class number one of $`\mathbb{Q}(\sqrt{d})` is principality of
+$`\mathbb{Z}[(1 + \sqrt{d})/2]`.* For squarefree {lean}`d` with {lean}`d % 4 = 1`, the class number
+of $`\mathbb{Q}(\sqrt{d})` is $`1` exactly when $`\mathbb{Z}[(1 + \sqrt{d})/2]` is a principal ideal
+ring. -/
 theorem classNumber_eq_one_iff_isPrincipalIdealRing_of_mod_four_eq_one (hd4 : d % 4 = 1) :
     classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 ↔
       IsPrincipalIdealRing (QuadraticAlgebra ℤ ((d - 1) / 4) 1) :=
   (ringOfIntegersEquivHalf hsf hd4).symm.toRingEquiv.classNumber_eq_one_iff_isPrincipalIdealRing
 
 include hsf in
-/-- **Class number one of `ℚ(√d)` is unique factorization in `ℤ[(1 + √d)/2]`.** For squarefree
-`d` with `d % 4 = 1`, the class number of `ℚ(√d)` is `1` exactly when `ℤ[(1 + √d)/2]` is a unique
+/-- *Class number one of $`\mathbb{Q}(\sqrt{d})` is unique factorization in
+$`\mathbb{Z}[(1 + \sqrt{d})/2]`.* For squarefree {lean}`d` with {lean}`d % 4 = 1`, the class number
+of $`\mathbb{Q}(\sqrt{d})` is $`1` exactly when $`\mathbb{Z}[(1 + \sqrt{d})/2]` is a unique
 factorization domain. -/
 theorem classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_eq_one (hd4 : d % 4 = 1) :
     classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 ↔
@@ -114,9 +134,9 @@ theorem classNumber_eq_one_iff_uniqueFactorizationMonoid_of_mod_four_eq_one (hd4
   RingEquiv.classNumber_eq_one_iff_uniqueFactorizationMonoid
     (ringOfIntegersEquivHalf hsf hd4).symm.toRingEquiv
 
-/-- **Minkowski certificate for `d ≢ 1 (mod 4)`.** For a nonsquare `d` with `|d| ≤ 2`, that is
-`d = -1, 2, -2`, the field `ℚ(√d)` of discriminant `4d` has class number `1`: `|4d| ≤ 9` lies below
-the quadratic Minkowski threshold. -/
+/-- *Minkowski certificate for $`d \not\equiv 1 (\operatorname{mod}(4))`.* For a nonsquare {lean}`d`
+with $`|d| \le 2`, that is $`d = -1, 2, -2`, the field $`\mathbb{Q}(\sqrt{d})` of discriminant $`4d`
+has class number $`1`: $`|4d| \le 9` lies below the quadratic Minkowski threshold. -/
 theorem classNumber_eq_one_of_natAbs_le_two (hd : d.natAbs ≤ 2) :
     classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 := by
   have hns : ¬ IsSquare d := Fact.out
@@ -134,9 +154,10 @@ theorem classNumber_eq_one_of_natAbs_le_two (hd : d.natAbs ≤ 2) :
       (QuadraticAlgebra.finrank_eq_two _ _)
       (by rw [discr_eq_four_mul_of_mod_four_ne_one hsf hd4]; omega)
 
-/-- **Minkowski certificate for `d ≡ 1 (mod 4)`.** For a nonsquare `d` with `d % 4 = 1` and
-`|d| ≤ 9`, that is `d = -3, 5, -7`, the field `ℚ(√d)` of discriminant `d` has class number `1`:
-`|d| ≤ 9` lies below the quadratic Minkowski threshold. -/
+/-- *Minkowski certificate for $`d \equiv 1 (\operatorname{mod}(4))`.* For a nonsquare {lean}`d`
+with {lean}`d % 4 = 1` and $`|d| \le 9`, that is $`d = -3, 5, -7`, the field $`\mathbb{Q}(\sqrt{d})`
+of discriminant {lean}`d` has class number $`1`: $`|d| \le 9` lies below the quadratic Minkowski
+threshold. -/
 theorem classNumber_eq_one_of_mod_four_eq_one_of_natAbs_le_nine (hd4 : d % 4 = 1)
     (hd : d.natAbs ≤ 9) : classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = 1 := by
   have hns : ¬ IsSquare d := Fact.out

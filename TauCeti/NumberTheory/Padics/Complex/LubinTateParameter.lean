@@ -11,24 +11,26 @@ import TauCeti.Analysis.Normed.Ring.UnitBall
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 
-/-!
-# Lubin–Tate parameter scaling over `ℂ_p`
+set_option doc.verso true
 
-Over the completed algebraic closure of `ℚ_p`, a Lubin–Tate equation with initial nonlinear
-term of degree `q = p^f` and no further terms below degree `2q - 1` admits an integral
-normalized rescaling. Its reduction modulo `π` is the series with terms exactly in degrees
-`q^j`. This identifies the scale and the first nonzero degrees of the reduced parameter, as
-needed when estimating Taylor coefficients in a formal parameter.
+/-!
+# Lubin–Tate parameter scaling over $`\mathbb{C}_p`
+
+Over the completed algebraic closure of $`\mathbb{Q}_p`, a Lubin–Tate equation with initial
+nonlinear term of degree $`q = p^f` and no further terms below degree $`2q - 1` admits an integral
+normalized rescaling. Its reduction modulo $`\pi` is the series with terms exactly in degrees
+$`q^j`. This identifies the scale and the first nonzero degrees of the reduced parameter, as needed
+when estimating Taylor coefficients in a formal parameter.
 -/
 
 public section
 
 namespace PowerSeries
 
-/-- Suppose `T(π X) = F(T)` with `T = X + ⋯` and `F = π X + b X^q + O(X^(2q-1))`, where
-`q = p^f`, `f ≠ 0`, and `b` is a unit. If `π` has norm less than one and divides `p`,
-there is a scale `c` with `‖c‖^(q-1) = ‖π‖`. The normalized series `T(c X)/c` is integral and
-is congruent to `∑ⱼ X^(q^j)` modulo `π`. -/
+/-- Suppose $`T(\pi X) = F(T)` with $`T = X + \cdots` and $`F = \pi X + b X^q + O(X^{2q-1})`, where
+$`q = p^f`, $`f \ne 0`, and {lean}`b` is a unit. If {lean}`π` has norm less than one and divides
+{lean}`p`, there is a scale $`c` with $`\|c\|^{q-1} = \|\pi\|`. The normalized series $`T(c X)/c` is
+integral and is congruent to $`\sum_j X^{q^j}` modulo {lean}`π`. -/
 theorem exists_rescale_eq_and_C_dvd_sub_sumXPowPow {p : ℕ} [Fact p.Prime] {f : ℕ}
     (hf : f ≠ 0) {π : 𝓞_ℂ_[p]} (hπ : ‖(π : ℂ_[p])‖ < 1)
     (hπp : π ∣ (p : 𝓞_ℂ_[p])) (b : 𝓞_ℂ_[p]ˣ) {T : ℂ_[p]⟦X⟧}

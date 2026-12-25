@@ -10,60 +10,66 @@ import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import Mathlib.Data.Pi.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lemma over a number field
 
-Let `K` be a number field of degree `d` and let `a` be an `M × N` matrix over `𝓞 K` whose entries
-have house at most `A ≥ 1`. If `d * M < N`, the system `a x = 0` has a nonzero solution
-`x ∈ ℤ^N` with `|xⱼ| ≤ (3 N A) ^ (d M / (N - d M))` for every `j`. The unknowns are rational
-integers, and the constant depends only on `N` and `A`, not on a choice of integral basis of `K`.
-This is the form of Siegel's lemma used to construct auxiliary polynomials with integer
-coefficients, for instance in the proof of Roth's theorem.
+Let $`K` be a number field of degree $`d` and let $`a` be an $`M \times N` matrix over
+$`\mathcal{O} K` whose entries have house at most $`A \ge 1`. If $`d \cdot M < N`, the system
+$`a x = 0` has a nonzero solution $`x \in \mathbb{Z}^N` with $`|x_j| \le (3 N A)^{d M / (N - d M)}`
+for every $`j`. The unknowns are rational integers, and the constant depends only on $`N` and $`A`,
+not on a choice of integral basis of $`K`. This is the form of Siegel's lemma used to construct
+auxiliary polynomials with integer coefficients, for instance in the proof of Roth's theorem.
 
-Mathlib's `NumberField.house.exists_ne_zero_int_vec_house_le` solves the same system with
-unknowns in `𝓞 K` and a constant depending on an integral basis; Mathlib's
-`Int.Matrix.exists_ne_zero_int_vec_norm_le` is the case of integer coefficients.
+Mathlib's {name}`NumberField.house.exists_ne_zero_int_vec_house_le` solves the same system with
+unknowns in $`\mathcal{O} K` and a constant depending on an integral basis; Mathlib's
+{name}`Int.Matrix.exists_ne_zero_int_vec_norm_le` is the case of integer coefficients.
 
-For unknowns in `𝓞 K` the exponent is `M / (N - M)` rather than `d M / (N - d M)`. Mathlib's
-theorem requires `M ≥ 1` and `a ≠ 0` and does not name its constant;
-`NumberField.exists_siegelConstant` packages it as a constant `C ≥ 1` depending only on `K`, valid
-for every system with `M < N`, with bound `C (C N A) ^ (M / (N - M))`. When `2 M ≤ N` the exponent
-is at most `1`, and after enlarging `C` the bound is linear, `C N A`
-(`NumberField.exists_siegelConstant_linear`). This is the form used to construct auxiliary
+For unknowns in $`\mathcal{O} K` the exponent is $`M / (N - M)` rather than $`d M / (N - d M)`.
+Mathlib's theorem requires $`M \ge 1` and $`a \ne 0` and does not name its constant;
+{forward}`NumberField.exists_siegelConstant` packages it as a constant $`C \ge 1` depending only on
+$`K`, valid for every system with $`M < N`, with bound $`C (C N A)^{M / (N - M)}`. When $`2 M \le N`
+the exponent is at most $`1`, and after enlarging $`C` the bound is linear, $`C N A`
+({forward}`NumberField.exists_siegelConstant_linear`). This is the form used to construct auxiliary
 functions with algebraic coefficients, as in Baker's method.
 
-The proof is a pigeonhole argument in the coordinates of Mathlib's `mixedEmbedding.stdBasis`: an
-algebraic integer has `d` such real coordinates, and it vanishes as soon as all of them are at
-most `2 / 3` in absolute value, because then every conjugate has modulus at most
-`2 √2 / 3 < 1`.
+The proof is a pigeonhole argument in the coordinates of Mathlib's
+{name (full := NumberField.mixedEmbedding.stdBasis)}`mixedEmbedding.stdBasis`: an algebraic integer
+has $`d` such real coordinates, and it vanishes as soon as all of them are at most $`2 / 3` in
+absolute value, because then every conjugate has modulus at most $`2 \sqrt{2} / 3 < 1`.
 
 ## Main results
 
-* `NumberField.mixedEmbedding.abs_stdBasis_repr_le_house`: every `stdBasis` coordinate of the
-  mixed embedding of `x` is bounded by the house of `x`.
-* `NumberField.mixedEmbedding.stdBasis_repr_mulVec_intCast`: the `stdBasis` coordinates of the
-  mixed embedding of `a *ᵥ x`, for an integer vector `x`, are `ℤ`-linear combinations of those of
-  the entries of `a`.
-* `NumberField.RingOfIntegers.eq_zero_of_abs_stdBasis_repr_le`: an algebraic integer whose
-  `stdBasis` coordinates are all at most `2 / 3` in absolute value is zero.
-* `NumberField.RingOfIntegers.eq_zero_of_abs_re_le_of_abs_im_le`: an algebraic integer whose
-  conjugates all have real and imaginary parts at most `2 / 3` in absolute value is zero.
-* `NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`: Siegel's lemma over `K` with unknowns
-  in `ℤ`.
-* `NumberField.sum_mul_intCast_eq_zero_of_mulVec_eq_zero`: such a solution satisfies each row
-  equation `∑ⱼ aᵢⱼ xⱼ = 0` in `K`.
-* `NumberField.exists_siegelConstant`: Siegel's lemma over `K` with unknowns in `𝓞 K`, with a
-  constant depending only on `K`.
-* `NumberField.exists_siegelConstant_linear`: its linear form when `2 M ≤ N`.
+* {forward}`NumberField.mixedEmbedding.abs_stdBasis_repr_le_house`: every
+  {forward_lean (ns := NumberField.mixedEmbedding)}`stdBasis` coordinate of the mixed embedding of
+  $`x` is bounded by the house of $`x`.
+* {forward}`NumberField.mixedEmbedding.stdBasis_repr_mulVec_intCast`: the
+  {forward_lean (ns := NumberField.mixedEmbedding)}`stdBasis` coordinates of the mixed embedding of
+  $`a x`, for an integer vector $`x`, are $`\mathbb{Z}`-linear combinations of those of the
+  entries of $`a`.
+* {forward}`NumberField.RingOfIntegers.eq_zero_of_abs_stdBasis_repr_le`: an algebraic integer whose
+  {forward_lean (ns := NumberField.mixedEmbedding)}`stdBasis` coordinates are all at most $`2 / 3`
+  in absolute value is zero.
+* {forward}`NumberField.RingOfIntegers.eq_zero_of_abs_re_le_of_abs_im_le`: an algebraic integer
+  whose conjugates all have real and imaginary parts at most $`2 / 3` in absolute value is zero.
+* {forward}`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`: Siegel's lemma over $`K` with
+  unknowns in $`\mathbb{Z}`.
+* {forward}`NumberField.sum_mul_intCast_eq_zero_of_mulVec_eq_zero`: such a solution satisfies each
+  row equation $`\sum_j a_{ij} x_j = 0` in $`K`.
+* {forward}`NumberField.exists_siegelConstant`: Siegel's lemma over $`K` with unknowns in
+  $`\mathcal{O} K`, with a constant depending only on $`K`.
+* {forward}`NumberField.exists_siegelConstant_linear`: its linear form when $`2 M \le N`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine approximation and transcendence theory*, lecture notes (2019),
+* J.-H. Evertse, _Diophantine approximation and transcendence theory_, lecture notes (2019),
   Chapter 3, Lemma 3.19 and Theorem 3.20.
-* The counting estimate follows the proof of `Int.Matrix.exists_ne_zero_int_vec_norm_le` in
+* The counting estimate follows the proof of {name}`Int.Matrix.exists_ne_zero_int_vec_norm_le` in
   Mathlib (F. Barroero, L. Capuano, A. Turchet).
-* M. Hindry and J. H. Silverman, *Diophantine Geometry: An Introduction*, GTM 201, §D.4.
+* M. Hindry and J. H. Silverman, _Diophantine Geometry: An Introduction_, GTM 201, §D.4.
 -/
 
 public section
@@ -82,8 +88,8 @@ variable [NumberField K]
 
 namespace mixedEmbedding
 
-/-- Every coordinate of the mixed embedding of `x` in `stdBasis` is bounded in absolute value by
-the house of `x`. -/
+/-- Every coordinate of the mixed embedding of {lean}`x` in {name}`stdBasis` is bounded in absolute
+value by the house of {lean}`x`. -/
 theorem abs_stdBasis_repr_le_house (x : K) (r : index K) :
     |(stdBasis K).repr (mixedEmbedding K x) r| ≤ house x := by
   have hw (w : InfinitePlace K) : w x ≤ house x := by
@@ -99,8 +105,8 @@ theorem abs_stdBasis_repr_le_house (x : K) (r : index K) :
     · exact (Complex.abs_re_le_norm _).trans h
     · exact (Complex.abs_im_le_norm _).trans h
 
-/-- The `stdBasis` coordinates of the mixed embedding of `a *ᵥ x` are the corresponding `ℤ`-linear
-combinations of the coordinates of the entries of `a`. -/
+/-- The {name}`stdBasis` coordinates of the mixed embedding of $`a x` are the corresponding
+$`\mathbb{Z}`-linear combinations of the coordinates of the entries of {lean}`a`. -/
 theorem stdBasis_repr_mulVec_intCast {α β : Type*} [Fintype β] (a : Matrix α β (𝓞 K))
     (x : β → ℤ) (i : α) (r : index K) :
     (stdBasis K).repr (mixedEmbedding K ((a *ᵥ fun j ↦ (x j : 𝓞 K)) i : K)) r =
@@ -117,9 +123,9 @@ open mixedEmbedding
 
 namespace RingOfIntegers
 
-/-- An algebraic integer whose real coordinates `(stdBasis K).repr (mixedEmbedding K x)` are all
-at most `2 / 3` in absolute value is zero: each of its conjugates then has modulus at most
-`2 √2 / 3 < 1`. -/
+/-- An algebraic integer whose real coordinates {lean}`(stdBasis K).repr (mixedEmbedding K x)` are
+all at most $`2 / 3` in absolute value is zero: each of its conjugates then has modulus at most
+$`2 \sqrt{2} / 3 < 1`. -/
 theorem eq_zero_of_abs_stdBasis_repr_le {x : 𝓞 K}
     (h : ∀ r, |(stdBasis K).repr (mixedEmbedding K (x : K)) r| ≤ 2 / 3) : x = 0 := by
   by_contra hx
@@ -138,8 +144,9 @@ theorem eq_zero_of_abs_stdBasis_repr_le {x : 𝓞 K}
     rw [max_le_iff, ← stdBasis_apply_isComplex_fst, ← stdBasis_apply_isComplex_snd]
     exact ⟨h _, h _⟩
 
-/-- **Evertse, Lemma 3.19.** An algebraic integer `x` such that every complex embedding `σ`
-satisfies `|Re σ(x)| ≤ 2 / 3` and `|Im σ(x)| ≤ 2 / 3` is zero. -/
+/-- *Evertse, Lemma 3.19.* An algebraic integer {lean}`x` such that every complex embedding
+$`\sigma` satisfies $`|\operatorname{Re} \sigma(x)| \le 2 / 3` and
+$`|\operatorname{Im} \sigma(x)| \le 2 / 3` is zero. -/
 theorem eq_zero_of_abs_re_le_of_abs_im_le {x : 𝓞 K}
     (hre : ∀ σ : K →+* ℂ, |(σ x).re| ≤ 2 / 3) (him : ∀ σ : K →+* ℂ, |(σ x).im| ≤ 2 / 3) :
     x = 0 := by
@@ -158,10 +165,11 @@ theorem eq_zero_of_abs_re_le_of_abs_im_le {x : 𝓞 K}
 
 end RingOfIntegers
 
-/-- **Siegel's lemma over a number field, with rational integer unknowns** (Evertse,
-Theorem 3.20). Let `K` be a number field of degree `d` and `a` a matrix over `𝓞 K` with `M` rows
-and `N` columns, whose entries have house at most `A ≥ 1`. If `d * M < N`, there is a nonzero
-`x ∈ ℤ^N` with `a x = 0` and `|xⱼ| ≤ (3 N A) ^ (d M / (N - d M))` for every `j`. -/
+/-- *Siegel's lemma over a number field, with rational integer unknowns* (Evertse, Theorem 3.20).
+Let {lean}`K` be a number field of degree $`d` and {lean}`a` a matrix over {lean}`𝓞 K` with $`M`
+rows and $`N` columns, whose entries have house at most $`A \ge 1`. If $`d \cdot M < N`, there is a
+nonzero $`x \in \mathbb{Z}^N` with $`a x = 0` and $`|x_j| \le (3 N A)^{d M / (N - d M)}` for every
+$`j`. -/
 theorem exists_ne_zero_int_vec_abs_le_of_house_le {α β : Type*} [Fintype α] [Fintype β]
     (a : Matrix α β (𝓞 K)) {A : ℝ} (hA : 1 ≤ A)
     (hcard : finrank ℚ K * Fintype.card α < Fintype.card β)
@@ -233,8 +241,8 @@ theorem exists_ne_zero_int_vec_abs_le_of_house_le {α β : Type*} [Fintype α] [
 
 end
 
-/-- An integer solution `x` of `a x = 0` over `𝓞 K` solves every row equation in `K`:
-`∑ⱼ aᵢⱼ xⱼ = 0`. -/
+/-- An integer solution {lean}`x` of $`a x = 0` over {lean}`𝓞 K` solves every row equation in
+{lean}`K`: $`\sum_j a_{ij} x_j = 0`. -/
 theorem sum_mul_intCast_eq_zero_of_mulVec_eq_zero {α β : Type*} [Fintype β] {a : Matrix α β (𝓞 K)}
     {x : β → ℤ} (hax : a *ᵥ (fun j ↦ (x j : 𝓞 K)) = 0) (i : α) : ∑ j, (a i j : K) * x j = 0 := by
   simpa [Matrix.mulVec, dotProduct] using congrArg (algebraMap (𝓞 K) K) (congrFun hax i)
@@ -245,10 +253,10 @@ universe u v
 
 variable (K) [NumberField K]
 
-/-- **Siegel's lemma over a number field, with a constant depending only on the field.** There is
-`C ≥ 1`, depending only on `K`, such that every system `a ξ = 0` of `M` equations in `N > M`
-unknowns, with coefficients in `𝓞 K` of house at most `A ≥ 1`, has a nonzero solution in `𝓞 K`
-whose entries have house at most `C (C N A) ^ (M / (N - M))`. -/
+/-- *Siegel's lemma over a number field, with a constant depending only on the field.* There is
+$`C \ge 1`, depending only on {lean}`K`, such that every system $`a \xi = 0` of $`M` equations in
+$`N > M` unknowns, with coefficients in {lean}`𝓞 K` of house at most $`A \ge 1`, has a nonzero
+solution in {lean}`𝓞 K` whose entries have house at most $`C (C N A)^{M / (N - M)}`. -/
 theorem exists_siegelConstant :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {α : Type u} {β : Type v} [Fintype α] [Fintype β]
       (a : Matrix α β (𝓞 K)) {A : ℝ}, 1 ≤ A → Fintype.card α < Fintype.card β →
@@ -300,10 +308,10 @@ theorem exists_siegelConstant :
       · simpa using (house_intCast (K := K) 1).le
       · simp [Pi.single_eq_of_ne hj, house]
 
-/-- **Siegel's lemma over a number field, linear form.** There is `C ≥ 1`, depending only on `K`,
-such that every system `a ξ = 0` of `M` equations in `N ≥ 1` unknowns with `2 M ≤ N`, with
-coefficients in `𝓞 K` of house at most `A ≥ 1`, has a nonzero solution in `𝓞 K` whose entries
-have house at most `C N A`. -/
+/-- *Siegel's lemma over a number field, linear form.* There is $`C \ge 1`, depending only on
+{lean}`K`, such that every system $`a \xi = 0` of $`M` equations in $`N \ge 1` unknowns with
+$`2 M \le N`, with coefficients in {lean}`𝓞 K` of house at most $`A \ge 1`, has a nonzero solution
+in {lean}`𝓞 K` whose entries have house at most $`C N A`. -/
 theorem exists_siegelConstant_linear :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {α : Type u} {β : Type v} [Fintype α] [Fintype β]
       (a : Matrix α β (𝓞 K)) {A : ℝ}, 1 ≤ A → 1 ≤ Fintype.card β →

@@ -10,58 +10,63 @@ public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge–Tate cocharacter in coordinates
 
-Let `G_{ℚ_p} = Gal(PadicAlgCl p / ℚ_p)` act on `ℂ_p`, and let `χ` be the cyclotomic character.
-Fix points `x i ∈ ℂ_p` and integer weights `κ i`, for `i` in any index type, and a polynomial `F`
-over `ℂ_p` in the variables `X i`. Suppose that `F` vanishes at the twisted translates
-`(χ(g) ^ (-κ i) · g(x i))_i` for every `g` near `1`. Then `F` vanishes at `(T ^ κ i · x i)_i` in
-the ring of Laurent polynomials `ℂ_p[T, T⁻¹]`. Equivalently, every weighted homogeneous component
-of `F`, for the weights `κ`, vanishes at `x`.
+Let $`G_{\mathbb{Q}_p} = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` act on
+$`\mathbb{C}_p`, and let $`\chi` be the cyclotomic character. Fix points $`x i \in \mathbb{C}_p` and
+integer weights $`\kappa i`, for $`i` in any index type, and a polynomial $`F` over $`\mathbb{C}_p`
+in the variables $`X_i`. Suppose that $`F` vanishes at the twisted translates
+$`(\chi(g)^{-\kappa i} \cdot g(x i))_i` for every $`g` near $`1`. Then $`F` vanishes at
+$`(T^{\kappa} i \cdot x i)_i` in the ring of Laurent polynomials $`\mathbb{C}_p[T, T^{-1}]`.
+Equivalently, every weighted homogeneous component of $`F`, for the weights $`\kappa`, vanishes at
+$`x`.
 
 In other words, a polynomial relation between the coordinates that holds along the twisted Galois
-action near `1` also holds along the torus orbit `T ↦ (T ^ κ i · x i)_i` of `x`. The coordinate
-family `x` is arbitrary, and each polynomial relation involves only finitely many coordinates. This
-is in the spirit of the theorem of Serre and Sen that the Hodge–Tate cocharacter of a Hodge–Tate
-representation lies in the Zariski closure of the image of Galois; it concerns arbitrary points of
-`ℂ_p`, not representations.
+action near $`1` also holds along the torus orbit $`T \mapsto (T^{\kappa} i \cdot x i)_i` of $`x`.
+The coordinate family $`x` is arbitrary, and each polynomial relation involves only finitely many
+coordinates. This is in the spirit of the theorem of Serre and Sen that the Hodge–Tate cocharacter
+of a Hodge–Tate representation lies in the Zariski closure of the image of Galois; it concerns
+arbitrary points of $`\mathbb{C}_p`, not representations.
 
 ## Main results
 
-* `PadicComplex.eval_weightedHomogeneousComponent_eq_zero_of_eventually_eval_twist_eq_zero`: if
-  `F`
-  vanishes at the twisted translates of `x` near `1`, every weighted homogeneous component of `F`
-  for the weights `κ` vanishes at `x`.
-* `PadicComplex.aeval_C_mul_T_eq_zero_of_eventually_eval_twist_eq_zero`: under the same hypothesis,
-  `F` vanishes at `(T ^ κ i · x i)_i` in `ℂ_p[T, T⁻¹]`.
+* {forward}`PadicComplex.eval_weightedHomogeneousComponent_eq_zero_of_eventually_eval_twist_eq_zero`:
+  if $`F` vanishes at the twisted translates of $`x` near $`1`, every weighted homogeneous component
+  of $`F` for the weights $`\kappa` vanishes at $`x`.
+* {forward}`PadicComplex.aeval_C_mul_T_eq_zero_of_eventually_eval_twist_eq_zero`: under the same
+  hypothesis, $`F` vanishes at $`(T^{\kappa} i \cdot x i)_i` in $`\mathbb{C}_p[T, T^{-1}]`.
 
 ## Implementation notes
 
-The proof indexes by the monomials `d` of `F`, with weights `u d = ∑ i, d i * κ i` and values
-`y d = x ^ d`. The coefficient vectors `b` with `∑ d, b d · χ(g) ^ (-u d) · g(y d) = 0` for all
-`g` near `1` form a subspace of `ℂ_p ^ (support F)`: the kernel of the linear map sending `b` to
-the germ at `1` of `g ↦ ∑ d, b d · χ(g) ^ (-u d) · g(y d)`. It is stable under the twisted action
-`b ↦ (χ(h) ^ u d · h(b d))_d` for `h` near `1`, and it contains the coefficient vector of `F`.
-By Hodge–Tate elimination
-(`PadicComplex.eq_span_of_forall_eventually_cyclotomicCharacter_zpow_mul_smul_mem`) it is
-spanned by vectors of a single weight. For such a vector `a` the relation at `g = 1` reads
-`∑ d, a d · y d = 0`, and as `a` has a single weight this is the vanishing of every weighted
-homogeneous component at `x`.
+The proof indexes by the monomials $`d` of $`F`, with weights $`u(d) = \sum_i d(i) \cdot \kappa(i)`
+and values $`y d = x^d`. The coefficient vectors $`b` with
+$`\sum_d b(d) \cdot \chi(g)^{-u(d)} \cdot g(y(d)) = 0` for all $`g` near $`1` form a subspace of
+$`\mathbb{C}_p^{\operatorname{support}(F)}`: the kernel of the linear map sending $`b` to the germ
+at $`1` of $`g \mapsto \sum_d b(d) \cdot \chi(g)^{-u(d)} \cdot g(y(d))`. It is stable under the
+twisted action $`b \mapsto (\chi(h)^u d \cdot h(b d))_d` for $`h` near $`1`, and it contains the
+coefficient vector of $`F`. By Hodge–Tate elimination
+({name}`PadicComplex.eq_span_of_forall_eventually_cyclotomicCharacter_zpow_mul_smul_mem`) it is
+spanned by vectors of a single weight. For such a vector $`a` the relation at $`g = 1` reads
+$`\sum_d a(d) \cdot y(d) = 0`, and as $`a` has a single weight this is the vanishing of every
+weighted homogeneous component at $`x`.
 
 ## References
 
-* J.-P. Serre, *Groupes algébriques associés aux modules de Hodge–Tate*, Astérisque 65 (1979),
+* J.-P. Serre, _Groupes algébriques associés aux modules de Hodge–Tate_, Astérisque 65 (1979),
   §1.
-* S. Sen, *Lie algebras of Galois groups arising from Hodge–Tate modules*, Ann. of Math. 97
+* S. Sen, _Lie algebras of Galois groups arising from Hodge–Tate modules_, Ann. of Math. 97
   (1973), 160–170.
 
-The statement and the proof strategy follow `New.Period.aeval_cocharacter_eq_zero`
-(`grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean`) of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC): index the
-relation by the monomials of `F`, apply Hodge–Tate elimination to the space of coefficient vectors
-of vanishing relations, and evaluate the relations of a single weight at `g = 1`.
+The statement and the proof strategy follow the source's cocharacter vanishing lemma
+([grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean))
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC): index
+the relation by the monomials of $`F`, apply Hodge–Tate elimination to the space of coefficient
+vectors of vanishing relations, and evaluate the relations of a single weight at $`g = 1`.
 -/
 
 public section
@@ -75,7 +80,7 @@ variable {p : ℕ} [Fact p.Prime] {ι : Type*} {κ : ι → ℤ} {x : ι → ℂ
 
 local notation "G_p" => PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p
 
-/-- The value of a monomial at the twisted translate of `x` by `g`. -/
+/-- The value of a monomial at the twisted translate of {lean}`x` by {lean}`g`. -/
 private theorem eval_monomial_twist (g : G_p) (d : ι →₀ ℕ) (c : ℂ_[p]) :
     eval (fun i ↦ twist (-κ i) g.toRingEquiv * g • x i) (monomial d c) =
       c * (twist (-Finsupp.weight κ d) g.toRingEquiv * g • eval x (monomial d 1)) := by
@@ -85,8 +90,8 @@ private theorem eval_monomial_twist (g : G_p) (d : ι →₀ ℕ) (c : ℂ_[p]) 
   simp only [Finsupp.prod, ← twist_nsmul, ← twist_sum, Finsupp.weight_apply, Finsupp.sum,
     smul_neg, Finset.sum_neg_distrib]
 
-/-- The value of `F` at the twisted translate of `x` by `g`, as a combination over the monomials
-of `F`. -/
+/-- The value of {lean}`F` at the twisted translate of {lean}`x` by {lean}`g`, as a combination over
+the monomials of {lean}`F`. -/
 private theorem eval_twist_eq_sum (g : G_p) :
     eval (fun i ↦ twist (-κ i) g.toRingEquiv * g • x i) F =
       ∑ d : F.support, F.coeff (d : ι →₀ ℕ) * (twist (-Finsupp.weight κ (d : ι →₀ ℕ))
@@ -95,9 +100,10 @@ private theorem eval_twist_eq_sum (g : G_p) :
   rw [map_sum, ← Finset.sum_coe_sort]
   simp only [eval_monomial_twist]
 
-/-- If a combination of the twisted values `χ(g) ^ (-u d) · g(y d)` vanishes for all `g` near `1`,
-so does the combination with the twisted translate `(χ(h) ^ u d · h(b d))_d` of the coefficients,
-for all `h` near `1`: the latter is `h` applied to the former at `h⁻¹ * g`. -/
+/-- If a combination of the twisted values $`\chi(g)^{-u d} \cdot g(y d)` vanishes for all $`g` near
+$`1`, so does the combination with the twisted translate $`(\chi(h)^u d \cdot h(b d))_d` of the
+coefficients, for all $`h` near $`1`: the latter is $`h` applied to the former at $`h^{-1} \cdot g`.
+-/
 private theorem eventually_eventually_dotProduct_twist_smul_eq_zero {s : Type*} [Fintype s]
     (u : s → ℤ) (y b : s → ℂ_[p])
     (hb : ∀ᶠ g in 𝓝 (1 : G_p), (b ⬝ᵥ fun d ↦ twist (-u d) g.toRingEquiv * g • y d) = 0) :
@@ -123,10 +129,12 @@ private theorem eventually_eventually_dotProduct_twist_smul_eq_zero {s : Type*} 
   filter_upwards [hh] with g hg
   rw [htrans, hg, algEquiv_smul_zero]
 
-/-- **The Hodge–Tate cocharacter in coordinates**, graded form. Let `x i ∈ ℂ_p` and `κ i ∈ ℤ`. If
-the polynomial `F` vanishes at `(χ(g) ^ (-κ i) · g(x i))_i` for every `g` near `1` in
-`Gal(PadicAlgCl p / ℚ_p)`, then every weighted homogeneous component of `F` for the weights `κ`
-vanishes at `x`. -/
+/-- *The Hodge–Tate cocharacter in coordinates*, graded form. Let $`x i \in \mathbb{C}_p` and
+$`\kappa i \in \mathbb{Z}`. If the polynomial {lean}`F` vanishes at
+$`(\chi(g)^{-\kappa i} \cdot g(x i))_i` for every $`g` near $`1` in
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, then every weighted homogeneous
+component of {lean}`F` for the weights {lean}`κ` vanishes at {lean}`x`.
+-/
 theorem eval_weightedHomogeneousComponent_eq_zero_of_eventually_eval_twist_eq_zero
     (hF : ∀ᶠ g in 𝓝 (1 : G_p), eval (fun i ↦ twist (-κ i) g.toRingEquiv * g • x i) F = 0)
     (n : ℤ) : eval x (weightedHomogeneousComponent κ n F) = 0 := by
@@ -180,9 +188,11 @@ theorem eval_weightedHomogeneousComponent_eq_zero_of_eventually_eval_twist_eq_ze
   simp only [y, u]
   split_ifs <;> simp [eval_monomial]
 
-/-- **The Hodge–Tate cocharacter in coordinates.** Let `x i ∈ ℂ_p` and `κ i ∈ ℤ`. If the
-polynomial `F` vanishes at `(χ(g) ^ (-κ i) · g(x i))_i` for every `g` near `1` in
-`Gal(PadicAlgCl p / ℚ_p)`, then `F` vanishes at `(T ^ κ i · x i)_i` in `ℂ_p[T, T⁻¹]`. -/
+/-- *The Hodge–Tate cocharacter in coordinates.* Let $`x i \in \mathbb{C}_p` and
+$`\kappa i \in \mathbb{Z}`. If the polynomial {lean}`F` vanishes at
+$`(\chi(g)^{-\kappa i} \cdot g(x i))_i` for every $`g` near $`1` in
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`, then {lean}`F` vanishes at
+$`(T^{\kappa} i \cdot x i)_i` in $`\mathbb{C}_p[T, T^{-1}]`. -/
 theorem aeval_C_mul_T_eq_zero_of_eventually_eval_twist_eq_zero
     (hF : ∀ᶠ g in 𝓝 (1 : G_p), eval (fun i ↦ twist (-κ i) g.toRingEquiv * g • x i) F = 0) :
     aeval (fun i ↦ (LaurentPolynomial.C (x i) * LaurentPolynomial.T (κ i) :

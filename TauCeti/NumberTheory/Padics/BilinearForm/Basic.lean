@@ -10,30 +10,34 @@ public import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Characteristic
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic counterexamples for bilinear forms
 
-The hyperbolic plane over `ℤ_[2]`, obtained from the integer Gram matrix
-`!![0, 1; 1, 0]`, has no orthogonal basis. It illustrates why diagonalization of
-integral bilinear forms over `ℤ_[p]` requires the prime `p` to be odd.
+The hyperbolic plane over {lean}`ℤ_[2]`, obtained from the integer Gram matrix
+{lean}`!![0, 1; 1, 0]`, has no orthogonal basis. It illustrates why diagonalization of
+integral bilinear forms over $`\mathbb{Z}_p` requires the prime $`p` to be odd.
 
-Odd unimodular forms over `ℤ_[2]` do have orthogonal bases, but unlike at odd primes their rank
-and determinant square class do not classify them: the oddity, the trace of a diagonal Gram matrix
-modulo `8`, is a further invariant. The forms `⟨1, 1⟩` and `⟨3, 3⟩` are separated by it.
+Odd unimodular forms over {lean}`ℤ_[2]` do have orthogonal bases, but unlike at odd primes their
+rank and determinant square class do not classify them: the oddity, the trace of a diagonal Gram
+matrix modulo $`8`, is a further invariant. The forms $`\langle1, 1\rangle` and
+$`\langle3, 3\rangle` are separated by it.
 
-At scale `2`, parity is an independent invariant as well: `⟨2, -2⟩` and `2 • U` both have scale
-`2`, rank `2`, determinant `-4`, and oddity `0`, yet only `2 • U` has all self-pairings divisible
-by `4`.
+At scale $`2`, parity is an independent invariant as well: $`\langle2, -2\rangle` and $`2 \cdot U`
+both have scale $`2`, rank $`2`, determinant $`-4`, and oddity $`0`, yet only $`2 \cdot U` has all
+self-pairings divisible by $`4`.
 
 ## Main results
 
-* `TauCeti.not_exists_orthogonal_basis_hyperbolic_padicInt_two`: the hyperbolic plane over
-  `ℤ_[2]` has no orthogonal basis.
-* `TauCeti.not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two`: the forms `⟨1, 1⟩`
-  and `⟨3, 3⟩` over `ℤ_[2]` are not isometric.
-* `TauCeti.not_equivalent_toBilin'_diagonal_two_neg_two_two_smul_hyperbolic`: the forms `⟨2, -2⟩`
-  and `2 • U` over `ℤ_[2]` are not isometric.
+* {forward}`TauCeti.not_exists_orthogonal_basis_hyperbolic_padicInt_two`: the hyperbolic plane over
+  {lean}`ℤ_[2]` has no orthogonal basis.
+* {forward}`TauCeti.not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two`: the forms
+  $`\langle1, 1\rangle` and $`\langle3, 3\rangle` over {lean}`ℤ_[2]` are not isometric.
+* {forward}`TauCeti.not_equivalent_toBilin'_diagonal_two_neg_two_two_smul_hyperbolic`: the forms
+  $`\langle2, -2\rangle` and $`2 \cdot U` over {lean}`ℤ_[2]` are not isometric.
 -/
 
 public section
@@ -42,7 +46,7 @@ open Module
 
 namespace TauCeti
 
-/-- **The dyadic trap.** The hyperbolic plane over `ℤ_[2]` has no orthogonal basis. -/
+/-- *The dyadic trap.* The hyperbolic plane over {lean}`ℤ_[2]` has no orthogonal basis. -/
 theorem not_exists_orthogonal_basis_hyperbolic_padicInt_two :
     ¬ ∃ b : Basis (Fin 2) ℤ_[2] (Fin 2 → ℤ_[2]),
       (Matrix.toBilin' ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ).map
@@ -56,9 +60,10 @@ theorem not_exists_orthogonal_basis_hyperbolic_padicInt_two :
     (LinearMap.BilinForm.isUnit_two_of_iIsOrtho_toBilin'_hyperbolic (b := b)
       (by simpa [hmat] using hb))
 
-/-- **The determinant does not classify odd unimodular forms over `ℤ_[2]`.** The diagonal forms
-`⟨1, 1⟩` and `⟨3, 3⟩` have the same rank and the square determinants `1` and `9`, but they are not
-isometric: their oddities, the traces `2` and `6` of their Gram matrices, differ modulo `8`. -/
+/-- *The determinant does not classify odd unimodular forms over {lean}`ℤ_[2]`.* The diagonal forms
+$`\langle1, 1\rangle` and $`\langle3, 3\rangle` have the same rank and the square determinants $`1`
+and $`9`, but they are not isometric: their oddities, the traces $`2` and $`6` of their Gram
+matrices, differ modulo $`8`. -/
 theorem not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two :
     ¬ (Matrix.toBilin' (Matrix.diagonal ![(1 : ℤ_[2]), 1])).Equivalent
       (Matrix.toBilin' (Matrix.diagonal ![(3 : ℤ_[2]), 3])) := by
@@ -83,9 +88,9 @@ theorem not_equivalent_toBilin'_diagonal_one_one_three_three_padicInt_two :
   revert k
   decide
 
-/-- The forms `⟨2, -2⟩` and `2 • U` are not isometric over `ℤ_[2]`: both have scale `2`,
-rank `2`, determinant `-4`, and oddity `0`, yet all self-pairings of `2 • U` lie in `4 ℤ_[2]`
-while `⟨2, -2⟩` represents `2`. -/
+/-- The forms $`\langle2, -2\rangle` and $`2 \cdot U` are not isometric over {lean}`ℤ_[2]`: both
+have scale $`2`, rank $`2`, determinant $`-4`, and oddity $`0`, yet all self-pairings of
+$`2 \cdot U` lie in $`4 \mathbb{Z}_2` while $`\langle2, -2\rangle` represents $`2`. -/
 theorem not_equivalent_toBilin'_diagonal_two_neg_two_two_smul_hyperbolic :
     ¬(Matrix.toBilin' (Matrix.diagonal ![2, -2] : Matrix (Fin 2) (Fin 2) ℤ_[2])).Equivalent
       (Matrix.toBilin' ((2 : ℤ_[2]) • !![0, 1; 1, 0])) := by

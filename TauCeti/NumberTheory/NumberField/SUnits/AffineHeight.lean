@@ -8,55 +8,62 @@ module
 public import TauCeti.NumberTheory.Height.LinearForm
 public import TauCeti.NumberTheory.Height.Primitive
 public import TauCeti.NumberTheory.NumberField.SUnits.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `S`-unit multiples of small affine height
+# $`S`-unit multiples of small affine height
 
-Let `K` be a number field and `S` a finite set of finite places of `K`. The projective height
-`Height.mulHeight x` of a tuple `x : ι → K` does not change when `x` is scaled, while its affine
-height `Height.mulHeightAff x` does, and it can be arbitrarily larger: over `ℚ`, with `S` the
-`2`-adic place, the one-coordinate tuples `(2 ^ k)` are `S`-primitive of height `1` and affine
-height `2 ^ k`. This file shows that scaling by a suitable `S`-unit closes the gap up to a
-constant: **every `S`-primitive tuple `x` has an `S`-unit multiple `u • x` with**
+Let $`K` be a number field and $`S` a finite set of finite places of $`K`. The projective height
+{name}`Height.mulHeight` $`x` of a tuple $`x : \iota \to K` does not change when $`x` is scaled,
+while its affine height {name}`Height.mulHeightAff` $`x` does, and it can be arbitrarily larger:
+over $`\mathbb{Q}`, with $`S` the $`2`-adic place, the one-coordinate tuples $`(2^k)` are
+$`S`-primitive of height $`1` and affine height $`2^k`. This file shows that scaling by a suitable
+$`S`-unit closes the gap up to a constant: *every $`S`-primitive tuple $`x` has an $`S`-unit
+multiple $`u \cdot x` with*
 
-`logHeightAff (u • x) ≤ logHeight x + C`,
+$`\operatorname{logHeightAff}(u \cdot x) \le \operatorname{logHeight}(x) + C`,
 
-where `C` depends only on `K` and `S`, and not on the tuple or its index type.
+where $`C` depends only on $`K` and $`S`, and not on the tuple or its index type.
 
-For an `S`-primitive `x`, the height is the product of the local sup norms `s_v` of `x` over the
-infinite places and the places of `S` (`NumberField.mulHeight_eq_prod_of_isPrimitive`). The
-`S`-unit lattice is cocompact in the sum-zero hyperplane
-(`TauCeti.NumberField.SUnit.exists_forall_abs_log_sub_le`), so some `S`-unit `u` has weighted
-logarithms within a bounded distance of the sum-zero vector with entries
-`(mult v / D) * logHeight x - mult v * log s_v`, where `D` is the total multiplicity of these
-places. At each place the local factor `max 1 (|u|_v * s_v)` of the affine height of `u • x`
-then contributes at most `(mult v / D) * logHeight x` plus a constant, and these shares add up to
-`logHeight x`. Every place is handled at once, with no coordinate singled out.
+For an $`S`-primitive $`x`, the height is the product of the local sup norms $`s_v` of $`x` over the
+infinite places and the places of $`S` ({name}`NumberField.mulHeight_eq_prod_of_isPrimitive`). The
+$`S`-unit lattice is cocompact in the sum-zero hyperplane
+({name}`TauCeti.NumberField.SUnit.exists_forall_abs_log_sub_le`), so some $`S`-unit $`u` has
+weighted logarithms within a bounded distance of the sum-zero vector with entries
+$`(\operatorname{mult}(v) / D) \cdot \operatorname{logHeight}(x) - \operatorname{mult}(v) \cdot \log s_v`,
+where $`D` is the total multiplicity of these places. At each place the local factor
+$`\max(1, |u|_v \cdot s_v)` of the affine height of $`u \cdot x` then contributes at most
+$`(\operatorname{mult}(v) / D) \cdot \operatorname{logHeight}(x)` plus a constant, and these shares
+add up to $`\operatorname{logHeight}(x)`. Every place is handled at once, with no coordinate singled
+out.
 
-As a consequence the values of finitely many fixed linear forms at the normalized point `u • x`
-have logarithmic height at most `logHeight x` plus a constant
-(`TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`). By
-`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁` this bounds the logarithm
-of the normalized absolute value of each such value at every place. This normalization is how
-the proof of the Subspace Theorem classifies its solutions by the sizes of the forms at each
+As a consequence the values of finitely many fixed linear forms at the normalized point $`u \cdot x`
+have logarithmic height at most $`\operatorname{logHeight}(x)` plus a constant
+({forward}`TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`). By
+{name}`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁` this bounds the
+logarithm of the normalized absolute value of each such value at every place. This normalization is
+how the proof of the Subspace Theorem classifies its solutions by the sizes of the forms at each
 place.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_forall_logHeightAff_smul_le`: every `S`-primitive tuple has an
-  `S`-unit multiple whose affine logarithmic height exceeds its logarithmic height by at most a
-  constant depending only on `K` and `S`.
-* `TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`: for finitely many linear forms,
-  the same `S`-unit multiple can be chosen so that, in addition, each form takes a value of
-  logarithmic height at most `logHeight x` plus a constant.
+* {forward}`TauCeti.NumberField.exists_forall_logHeightAff_smul_le`: every $`S`-primitive tuple has
+  an $`S`-unit multiple whose affine logarithmic height exceeds its logarithmic height by at most a
+  constant depending only on $`K` and $`S`.
+* {forward}`TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`: for finitely many linear
+  forms, the same $`S`-unit multiple can be chosen so that, in addition, each form takes a value of
+  logarithmic height at most $`\operatorname{logHeight}(x)` plus a constant.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Lemma 7.5.4 and Corollary 7.5.5.
-* Ralf Stephan's `rwst/Subspace-Theorems` (Apache 2.0) formalizes Lemma 7.5.4 in
-  `DiophantineApproximation/UnitNormalization.lean`, at commit
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338`.
+* Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (Apache 2.0)
+  formalizes Lemma 7.5.4 in
+  [DiophantineApproximation/UnitNormalization.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/UnitNormalization.lean),
+  at commit 09835cb23557ae5ae0cf55a9c4ab9055f5d60338.
 -/
 
 public section
@@ -69,14 +76,15 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Every `S`-primitive tuple has an `S`-unit multiple of small affine height** (Bombieri and
-Gubler, Lemma 7.5.4). There is a constant `C`, depending only on `K` and `S` and chosen before
-the index type, such that every `S`-primitive tuple `x : ι → K` has an `S`-unit multiple `u • x`
-with `logHeightAff (u • x) ≤ logHeight x + C`.
+/-- *Every {lean}`S`-primitive tuple has an {lean}`S`-unit multiple of small affine height*
+(Bombieri and Gubler, Lemma 7.5.4). There is a constant $`C`, depending only on {lean}`K` and
+{lean}`S` and chosen before the index type, such that every {lean}`S`-primitive tuple
+$`x : \iota \to K` has an {lean}`S`-unit multiple $`u \cdot x` with
+$`\operatorname{logHeightAff}(u \cdot x) \le \operatorname{logHeight}(x) + C`.
 
-The unit is needed: the affine height is not invariant under scaling, and over `ℚ`, with `S` the
-`2`-adic place, the one-coordinate tuples `(2 ^ k)` are `S`-primitive of height `1` but affine
-height `2 ^ k`. -/
+The unit is needed: the affine height is not invariant under scaling, and over $`\mathbb{Q}`, with
+{lean}`S` the $`2`-adic place, the one-coordinate tuples $`(2^k)` are {lean}`S`-primitive of height
+$`1` but affine height $`2^k`. -/
 theorem exists_forall_logHeightAff_smul_le (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ∃ C : ℝ, ∀ {ι : Type u} [Finite ι] (x : ι → K),
       (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x →
@@ -127,15 +135,16 @@ theorem exists_forall_logHeightAff_smul_le (S : Finset (HeightOneSpectrum (𝓞 
       field_simp
       ring
 
-/-- **The values of fixed linear forms at a normalized point** (Bombieri and Gubler,
-Corollary 7.5.5). For finitely many linear forms `L k` on `ι → K` there is a constant `C` such
-that every `S`-primitive tuple `x` has an `S`-unit multiple `u • x` whose affine logarithmic
-height, and the logarithmic height of every value `L k (u • x)`, are at most `logHeight x + C`.
+/-- *The values of fixed linear forms at a normalized point* (Bombieri and Gubler, Corollary 7.5.5).
+For finitely many linear forms {lean}`L` $`k` on $`\iota \to K` there is a constant $`C` such that
+every {lean}`S`-primitive tuple $`x` has an {lean}`S`-unit multiple $`u \cdot x` whose affine
+logarithmic height, and the logarithmic height of every value $`L k (u \cdot x)`, are at most
+$`\operatorname{logHeight}(x) + C`.
 
 The value of a form is bounded through the affine heights of its coefficient vector and of the
-point (`Height.logHeight₁_sum_mul_le`); no independence of the forms is used. With
-`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁` this bounds
-`|log ‖L k (u • x)‖_v|` by `logHeight x + C` at every place `v`. -/
+point ({name}`Height.logHeight₁_sum_mul_le`); no independence of the forms is used. With
+{name}`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁` this bounds
+$`|\log \|L k (u \cdot x)\|_v|` by $`\operatorname{logHeight}(x) + C` at every place $`v`. -/
 theorem exists_forall_logHeight₁_apply_smul_le (S : Finset (HeightOneSpectrum (𝓞 K)))
     {ι : Type u} {κ : Type*} [Finite ι] [Finite κ] (L : κ → Module.Dual K (ι → K)) :
     ∃ C : ℝ, ∀ x : ι → K, (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x →

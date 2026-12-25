@@ -28,80 +28,92 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification
 import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import TauCeti.NumberTheory.Real.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dedekind zeta function of a quadratic field and the class number formula
 
-Let `K` be a quadratic number field with discriminant `D` and let `χ_D` be the primitive quadratic
-Dirichlet character of conductor `|D|` (`TauCeti.Multiquadratic.fundamentalDiscriminantChar`),
-regarded as a complex character. This file proves the factorization
+Let $`K` be a quadratic number field with discriminant $`D` and let $`\chi_D` be the primitive
+quadratic Dirichlet character of conductor $`|D|`
+({name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar`), regarded as a complex character. This
+file proves the factorization
 
-`ζ_K(s) = ζ(s) L(s, χ_D)` for `Re s > 1`
+$`\zeta_K(s) = \zeta(s) L(s, \chi_D)` for $`\operatorname{Re} s > 1`
 
 and deduces the analytic class number formulas of imaginary and real quadratic fields,
 
-`h(D) = w_D √|D| L(1, χ_D) / (2π)` and `h(D) R_D = √|D| L(1, χ_D) / 2`,
+$`h(D) = w_D \sqrt{|}D| L(1, \chi_D) / (2\pi)` and $`h(D) R_D = \sqrt{|}D| L(1, \chi_D) / 2`,
 
-where `w_D` is the number of units of `𝓞 K` and `R_D` is the regulator, together with the sharp
-uniform lower bound `2 log φ / √|D| ≤ Re L(1, χ_D)` across all quadratic fields.
+where $`w_D` is the number of units of $`\mathcal{O} K` and $`R_D` is the regulator, together with
+the sharp uniform lower bound $`2 \log \varphi / \sqrt{|}D| \le \operatorname{Re} L(1, \chi_D)`
+across all quadratic fields.
 
-The factorization is an identity of Dirichlet coefficients: the number of integral ideals of `𝓞 K`
-of norm `n` is `∑_{d ∣ n} χ_D(d)`. Both sides are multiplicative in `n`, so it suffices to compare
-them at a prime power `p ^ k`. An ideal of norm `p ^ k` only has prime factors above `p`, so its
-count is the coefficient at `p ^ k` of the product of the local Euler factors at the primes above
-`p`. The decomposition law of `χ_D` describes those primes: one prime of norm `p` if `p` ramifies
-(`χ_D(p) = 0`), two primes of norm `p` if `p` splits (`χ_D(p) = 1`), and one prime of norm `p ^ 2`
-if `p` is inert (`χ_D(p) = -1`). In each case the count is `∑_{i ≤ k} χ_D(p) ^ i`.
+The factorization is an identity of Dirichlet coefficients: the number of integral ideals of
+$`\mathcal{O} K` of norm $`n` is $`\sum_{d \mid n} \chi_D(d)`. Both sides are multiplicative in
+$`n`, so it suffices to compare them at a prime power $`p^k`. An ideal of norm $`p^k` only has prime
+factors above $`p`, so its count is the coefficient at $`p^k` of the product of the local Euler
+factors at the primes above $`p`. The decomposition law of $`\chi_D` describes those primes: one
+prime of norm $`p` if $`p` ramifies ($`\chi_D(p) = 0`), two primes of norm $`p` if $`p` splits
+($`\chi_D(p) = 1`), and one prime of norm $`p^2` if $`p` is inert ($`\chi_D(p) = -1`). In each case
+the count is $`\sum_{i \le k} \chi_D(p)^i`.
 
-Multiplying by `s - 1` and letting `s → 1⁺`, the residue of `ζ_K` at `1` is `L(1, χ_D)`, since
-`ζ` has residue `1` and `L(s, χ_D)` is entire. Mathlib's `NumberField.dedekindZeta_residue`
-expresses the residue as `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)`. For an imaginary quadratic field the
-signature is `(r₁, r₂) = (0, 1)` and the regulator is `1`, giving `L(1, χ_D) = 2π h / (w √|D|)`
-and `π / (3 √|D|) ≤ Re L(1, χ_D)` since `h ≥ 1` and `w ≤ 6`. For a real quadratic field the
-signature is `(r₁, r₂) = (2, 0)` and `w = 2`, giving `L(1, χ_D) = 2 h R / √|D|` and
-`2 log φ / √|D| ≤ Re L(1, χ_D)` from `log φ ≤ R`
-(`TauCeti.NumberField.Units.log_goldenRatio_le_regulator`). Since `2 log φ < 1 < π / 3`, the golden
-ratio bound holds uniformly for every quadratic field `K`.
+Multiplying by $`s - 1` and letting $`s \to 1^+`, the residue of $`\zeta_K` at $`1` is
+$`L(1, \chi_D)`, since $`\zeta` has residue $`1` and $`L(s, \chi_D)` is entire. Mathlib's
+{name}`NumberField.dedekindZeta_residue` expresses the residue as
+$`2^r_1 (2\pi)^r_2 R h / (w \sqrt{|}D|)`. For an imaginary quadratic field the signature is
+$`(r_1, r_2) = (0, 1)` and the regulator is $`1`, giving $`L(1, \chi_D) = 2\pi h / (w \sqrt{|}D|)`
+and $`\pi / (3 \sqrt{|}D|) \le \operatorname{Re} L(1, \chi_D)` since $`h \ge 1` and $`w \le 6`. For
+a real quadratic field the signature is $`(r_1, r_2) = (2, 0)` and $`w = 2`, giving
+$`L(1, \chi_D) = 2 h R / \sqrt{|}D|` and
+$`2 \log \varphi / \sqrt{|}D| \le \operatorname{Re} L(1, \chi_D)` from $`\log \varphi \le R`
+({name}`TauCeti.NumberField.Units.log_goldenRatio_le_regulator`). Since
+$`2 \log \varphi < 1 < \pi / 3`, the golden ratio bound holds uniformly for every quadratic field
+$`K`.
 
 ## Main results
 
-* `TauCeti.NumberField.normCoeff_one_eq_zetaMul`: the ideal-counting coefficients of `ζ_K` are
-  the Dirichlet convolution `ζ * χ_D` (Mathlib's `DirichletCharacter.zetaMul`).
-* `TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors`: the number of ideals of norm `n ≠ 0`
-  is `∑_{d ∣ n} χ_D(d)`.
-* `TauCeti.NumberField.dedekindZetaCoeff_le_card_divisors`: there are at most as many ideals of
-  norm `n ≠ 0` as `n` has divisors.
-* `TauCeti.NumberField.two_mul_card_idealsLE_le`: there are at most `B (B + 1) / 2` nonzero
-  ideals of norm at most `x`, where `B = ⌊x⌋₊`.
-* `TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction`: `ζ_K(s) = ζ(s) L(s, χ_D)`
-  on `Re s > 1`.
-* `TauCeti.NumberField.dedekindZeta_residue_eq_LFunction_one`: the residue of `ζ_K` at `1` is
-  `L(1, χ_D)`.
-* `TauCeti.NumberField.LFunction_one_pos`: `L(1, χ_D)` is a positive real number.
-* `TauCeti.NumberField.LFunction_one_eq_two_mul_pi_mul_classNumber_div` and
-  `TauCeti.NumberField.pi_div_three_mul_sqrt_le_LFunction_one_re`: for an imaginary quadratic
-  field, `L(1, χ_D) = 2π h / (w √|D|)` and `π / (3 √|D|) ≤ Re L(1, χ_D)`.
-* `TauCeti.NumberField.sqrt_mul_LFunction_one_re_div_le_classNumber`: the lower bound
-  `√|D| L(1, χ_D) / π ≤ h` for an imaginary quadratic field.
-* `TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one`: the class number formula
-  `h = w √|D| L(1, χ_D) / (2π)` for an imaginary quadratic field, with the specializations
-  `TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_eq_neg_three`,
-  `TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_eq_neg_four` and
-  `TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_ne`.
-* `TauCeti.NumberField.classNumber_le_card_units_mul_sqrt_mul_one_add_log`: the upper bound
-  `h ≤ w √|D| (1 + log |D|) / (2π)`, from `‖L(1, χ_D)‖ ≤ 1 + log |D|`
-  (`DirichletCharacter.norm_LFunction_one_le_one_add_log`), with the specialization
-  `TauCeti.NumberField.classNumber_le_sqrt_mul_one_add_log_of_discr_ne`.
-* `TauCeti.NumberField.classNumber_mul_regulator_eq_LFunction_one` and
-  `TauCeti.NumberField.LFunction_one_eq_two_mul_classNumber_mul_regulator_div`:
-  for a real quadratic field, `h R = √|D| L(1, χ_D) / 2` and `L(1, χ_D) = 2 h R / √|D|`.
-* `TauCeti.NumberField.two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re`: uniform sharp lower
-  bound `2 log φ / √|D| ≤ Re L(1, χ_D)` for every quadratic number field `K`.
+* {forward}`TauCeti.NumberField.normCoeff_one_eq_zetaMul`: the ideal-counting coefficients of
+  $`\zeta_K` are the Dirichlet convolution $`\zeta \cdot \chi_D` (Mathlib's
+  {name}`DirichletCharacter.zetaMul`).
+* {forward}`TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors`: the number of ideals of norm
+  $`n \ne 0` is $`\sum_{d \mid n} \chi_D(d)`.
+* {forward}`TauCeti.NumberField.dedekindZetaCoeff_le_card_divisors`: there are at most as many
+  ideals of norm $`n \ne 0` as $`n` has divisors.
+* {forward}`TauCeti.NumberField.two_mul_card_idealsLE_le`: there are at most $`B(B + 1) / 2` nonzero
+  ideals of norm at most $`x`, where $`B = \lfloor x\rfloor_+`.
+* {forward}`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction`:
+  $`\zeta_K(s) = \zeta(s) L(s, \chi_D)` on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.NumberField.dedekindZeta_residue_eq_LFunction_one`: the residue of $`\zeta_K` at
+  $`1` is $`L(1, \chi_D)`.
+* {forward}`TauCeti.NumberField.LFunction_one_pos`: $`L(1, \chi_D)` is a positive real number.
+* {forward}`TauCeti.NumberField.LFunction_one_eq_two_mul_pi_mul_classNumber_div` and
+  {forward}`TauCeti.NumberField.pi_div_three_mul_sqrt_le_LFunction_one_re`: for an imaginary
+  quadratic field, $`L(1, \chi_D) = 2\pi h / (w \sqrt{|}D|)` and
+  $`\pi / (3 \sqrt{|}D|) \le \operatorname{Re} L(1, \chi_D)`.
+* {forward}`TauCeti.NumberField.sqrt_mul_LFunction_one_re_div_le_classNumber`: the lower bound
+  $`\sqrt{|}D| L(1, \chi_D) / \pi \le h` for an imaginary quadratic field.
+* {forward}`TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one`: the class number
+  formula $`h = w \sqrt{|}D| L(1, \chi_D) / (2\pi)` for an imaginary quadratic field, with the
+  specializations {forward}`TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_eq_neg_three`,
+  {forward}`TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_eq_neg_four` and
+  {forward}`TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_ne`.
+* {forward}`TauCeti.NumberField.classNumber_le_card_units_mul_sqrt_mul_one_add_log`: the upper bound
+  $`h \le w \sqrt{|}D| (1 + \log |D|) / (2\pi)`, from $`\|L(1, \chi_D)\| \le 1 + \log |D|`
+  ({name}`DirichletCharacter.norm_LFunction_one_le_one_add_log`), with the specialization
+  {forward}`TauCeti.NumberField.classNumber_le_sqrt_mul_one_add_log_of_discr_ne`.
+* {forward}`TauCeti.NumberField.classNumber_mul_regulator_eq_LFunction_one` and
+  {forward}`TauCeti.NumberField.LFunction_one_eq_two_mul_classNumber_mul_regulator_div`: for a real
+  quadratic field, $`h R = \sqrt{|}D| L(1, \chi_D) / 2` and $`L(1, \chi_D) = 2 h R / \sqrt{|}D|`.
+* {forward}`TauCeti.NumberField.two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re`: uniform sharp
+  lower bound $`2 \log \varphi / \sqrt{|}D| \le \operatorname{Re} L(1, \chi_D)` for every quadratic
+  number field $`K`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 6.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -121,8 +133,8 @@ section Local
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The local Euler factor at a prime `p` that splits in a quadratic field: two primes above `p`,
-each of norm `p`. -/
+/-- The local Euler factor at a prime {lean}`p` that splits in a quadratic field: two primes above
+{lean}`p`, each of norm {lean}`p`. -/
 private theorem normCoeff_one_apply_prime_pow_of_split (hK : finrank ℚ K = 2) (k : ℕ)
     (h : fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = 1) :
     normCoeff K 1 (p ^ k) = ∑ i ∈ Finset.range (k + 1),
@@ -152,8 +164,8 @@ private theorem normCoeff_one_apply_prime_pow_of_split (hK : finrank ℚ K = 2) 
     Finset.prod_pair hne', localArithmeticFactor_one_mul_apply_pow hN𝔭 hN𝔮, h]
   simp
 
-/-- The local Euler factor at a prime `p` that is inert in a quadratic field: a single prime above
-`p`, of norm `p ^ 2`. -/
+/-- The local Euler factor at a prime {lean}`p` that is inert in a quadratic field: a single prime
+above {lean}`p`, of norm $`p^2`. -/
 private theorem normCoeff_one_apply_prime_pow_of_inert (hK : finrank ℚ K = 2) (k : ℕ)
     (h : fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = -1) :
     normCoeff K 1 (p ^ k) = ∑ i ∈ Finset.range (k + 1),
@@ -180,8 +192,8 @@ private theorem normCoeff_one_apply_prime_pow_of_inert (hK : finrank ℚ K = 2) 
       (Nat.pow_right_injective hp.out.two_le).eq_iff] at hn
     exact Nat.not_even_iff_odd.mpr hodd ⟨n, by omega⟩
 
-/-- **The local Euler factor of `ζ_K` at `p`.** In a quadratic field of discriminant `D`, the
-number of integral ideals of norm `p ^ k` is `∑_{i ≤ k} χ_D(p) ^ i`. -/
+/-- *The local Euler factor of $`\zeta_K` at {lean}`p`.* In a quadratic field of discriminant $`D`,
+the number of integral ideals of norm $`p^k` is $`\sum_{i \le k} \chi_D(p)^i`. -/
 private theorem normCoeff_one_apply_prime_pow (hK : finrank ℚ K = 2) (k : ℕ) :
     normCoeff K 1 (p ^ k) = ∑ i ∈ Finset.range (k + 1),
       ((fundamentalDiscriminantChar (discr K)
@@ -204,15 +216,15 @@ private theorem normCoeff_one_apply_prime_pow (hK : finrank ℚ K = 2) (k : ℕ)
 
 end Local
 
-/-! ### The factorization of `ζ_K` and its residue -/
+/-! ### The factorization of $`\zeta_K` and its residue -/
 
 variable (hK : finrank ℚ K = 2)
 include hK
 
-/-- **The Dirichlet coefficients of `ζ_K` for a quadratic field.** The number of integral ideals
-of `𝓞 K` of norm `n` is `∑_{d ∣ n} χ_D(d)`: the regrouped trivial ideal function is Mathlib's
-convolution `DirichletCharacter.zetaMul` of the constant function `1` with the complex character
-`χ_D` of the discriminant `D` of `K`. -/
+/-- *The Dirichlet coefficients of $`\zeta_K` for a quadratic field.* The number of integral ideals
+of {lean}`𝓞 K` of norm $`n` is $`\sum_{d \mid n} \chi_D(d)`: the regrouped trivial ideal function is
+Mathlib's convolution {name}`DirichletCharacter.zetaMul` of the constant function $`1` with the
+complex character $`\chi_D` of the discriminant $`D` of {lean}`K`. -/
 theorem normCoeff_one_eq_zetaMul :
     normCoeff K 1 = DirichletCharacter.zetaMul
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -226,9 +238,9 @@ theorem normCoeff_one_eq_zetaMul :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [toArithmeticFunction, hp.ne_zero]
 
-/-- **The number of ideals of a given norm in a quadratic field.** If `K` is a quadratic field of
-discriminant `D`, the number `dedekindZetaCoeff K n` of ideals of `𝓞 K` of norm `n ≠ 0` is
-`∑_{d ∣ n} χ_D(d)`. -/
+/-- *The number of ideals of a given norm in a quadratic field.* If {lean}`K` is a quadratic field
+of discriminant $`D`, the number {lean}`dedekindZetaCoeff K n` of ideals of {lean}`𝓞 K` of norm
+$`n \ne 0` is $`\sum_{d \mid n} \chi_D(d)`. -/
 theorem dedekindZetaCoeff_eq_sum_divisors {n : ℕ} (hn : n ≠ 0) :
     (dedekindZetaCoeff K n : ℤ) =
       ∑ d ∈ n.divisors, fundamentalDiscriminantChar (discr K)
@@ -241,8 +253,8 @@ theorem dedekindZetaCoeff_eq_sum_divisors {n : ℕ} (hn : n ≠ 0) :
   refine Finset.sum_congr rfl fun d hd ↦ ?_
   simp [toArithmeticFunction, Nat.ne_of_gt (Nat.pos_of_mem_divisors hd)]
 
-/-- **A quadratic field has at most as many integral ideals of norm `n` as `n` has divisors**, for
-`n ≠ 0`. -/
+/-- *A quadratic field has at most as many integral ideals of norm {lean}`n` as {lean}`n` has
+divisors*, for $`n \ne 0`. -/
 theorem dedekindZetaCoeff_le_card_divisors {n : ℕ} (hn : n ≠ 0) :
     dedekindZetaCoeff K n ≤ n.divisors.card := by
   have h : (dedekindZetaCoeff K n : ℤ) ≤ n.divisors.card := by
@@ -252,8 +264,9 @@ theorem dedekindZetaCoeff_le_card_divisors {n : ℕ} (hn : n ≠ 0) :
       _ = n.divisors.card := by simp
   exact_mod_cast h
 
-/-- **Counting ideals of bounded norm in a quadratic field.** A quadratic field `K` has at most
-`B (B + 1) / 2` nonzero integral ideals of norm at most `x`, where `B = ⌊x⌋₊`. -/
+/-- *Counting ideals of bounded norm in a quadratic field.* A quadratic field {lean}`K` has at most
+$`B(B + 1) / 2` nonzero integral ideals of norm at most {lean}`x`, where $`B = \lfloor x\rfloor_+`.
+-/
 theorem two_mul_card_idealsLE_le (x : ℝ) : 2 * (idealsLE K x).card ≤ ⌊x⌋₊ * (⌊x⌋₊ + 1) := by
   classical
   have hsum : (idealsLE K x).card =
@@ -272,9 +285,9 @@ theorem two_mul_card_idealsLE_le (x : ℝ) : 2 * (idealsLE K x).card ≤ ⌊x⌋
   simp only [Nat.add_sub_cancel] at hgauss
   nlinarith
 
-/-- **The Dedekind zeta function of a quadratic field factors as `ζ(s) L(s, χ_D)`** on the
-half-plane `Re s > 1`, where `χ_D` is the complex quadratic character of the discriminant `D`
-of `K`. -/
+/-- *The Dedekind zeta function of a quadratic field factors as $`\zeta(s) L(s, \chi_D)`* on the
+half-plane $`\operatorname{Re} s > 1`, where $`\chi_D` is the complex quadratic character of the
+discriminant $`D` of {lean}`K`. -/
 theorem dedekindZeta_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s = riemannZeta s * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -282,9 +295,10 @@ theorem dedekindZeta_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : 1 < s.re) :
   rw [dedekindZeta_eq_LSeries_normCoeff_one, normCoeff_one_eq_zetaMul hK,
     DirichletCharacter.LSeries_zetaMul _ hs]
 
-/-- **The residue of the Dedekind zeta function of a quadratic field is `L(1, χ_D)`.** Mathlib's
-`dedekindZeta_residue K`, the limit of `(s - 1) ζ_K(s)` as `s → 1⁺`, is the value at `1` of the
-`L`-function of the complex quadratic character `χ_D` of the discriminant `D` of `K`. -/
+/-- *The residue of the Dedekind zeta function of a quadratic field is $`L(1, \chi_D)`.* Mathlib's
+{lean}`dedekindZeta_residue K`, the limit of $`(s - 1) \zeta_K(s)` as $`s \to 1^+`, is the value at
+$`1` of the $`L`-function of the complex quadratic character $`\chi_D` of the discriminant $`D` of
+{lean}`K`. -/
 theorem dedekindZeta_residue_eq_LFunction_one :
     (dedekindZeta_residue K : ℂ) = DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -306,8 +320,8 @@ theorem dedekindZeta_residue_eq_LFunction_one :
     rw [dedekindZeta_eq_riemannZeta_mul_LFunction hK (s := s) (by simpa using hs), mul_assoc]
   exact tendsto_nhds_unique (tendsto_sub_one_mul_dedekindZeta_nhdsGT K) hF
 
-/-- **`L(1, χ_D)` is a positive real number** for the complex quadratic character `χ_D` of the
-discriminant `D` of a quadratic field `K`. -/
+/-- *$`L(1, \chi_D)` is a positive real number* for the complex quadratic character $`\chi_D` of the
+discriminant $`D` of a quadratic field {lean}`K`. -/
 theorem LFunction_one_pos :
     0 < DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -322,10 +336,10 @@ section ImaginaryQuadratic
 
 variable [IsTotallyComplex K]
 
-/-- **The analytic class number formula of an imaginary quadratic field.** If `K` is imaginary
-quadratic of discriminant `D`, then `h = w √|D| L(1, χ_D) / (2π)`, where `h` is the class number
-of `K`, `w` is the number of units of `𝓞 K` and `χ_D` is the complex quadratic character of
-`D`. -/
+/-- *The analytic class number formula of an imaginary quadratic field.* If {lean}`K` is imaginary
+quadratic of discriminant $`D`, then $`h = w \sqrt{|}D| L(1, \chi_D) / (2\pi)`, where $`h` is the
+class number of {lean}`K`, $`w` is the number of units of {lean}`𝓞 K` and $`\chi_D` is the complex
+quadratic character of $`D`. -/
 theorem classNumber_eq_card_units_mul_LFunction_one :
     (classNumber K : ℂ) = Nat.card (𝓞 K)ˣ * √|(discr K : ℝ)| * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -347,9 +361,9 @@ theorem classNumber_eq_card_units_mul_LFunction_one :
   push_cast
   field_simp
 
-/-- **The class number formula solved for `L(1, χ_D)`.** If `K` is imaginary quadratic of
-discriminant `D`, then `L(1, χ_D)` is the real number `2π h / (w √|D|)`, where `h` is the class
-number of `K` and `w` is the number of units of `𝓞 K`. -/
+/-- *The class number formula solved for $`L(1, \chi_D)`.* If {lean}`K` is imaginary quadratic of
+discriminant $`D`, then $`L(1, \chi_D)` is the real number $`2\pi h / (w \sqrt{|}D|)`, where $`h` is
+the class number of {lean}`K` and $`w` is the number of units of {lean}`𝓞 K`. -/
 theorem LFunction_one_eq_two_mul_pi_mul_classNumber_div :
     DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -363,9 +377,10 @@ theorem LFunction_one_eq_two_mul_pi_mul_classNumber_div :
   rw [classNumber_eq_card_units_mul_LFunction_one hK]
   field_simp
 
-/-- **The lower bound `h ≥ √|D| L(1, χ_D) / π`.** If `K` is imaginary quadratic of discriminant
-`D`, then its class number `h` is at least `√|D| L(1, χ_D) / π`, read for the real part of
-`L(1, χ_D)`. This is the class number formula with the number of units bounded below by `2`. -/
+/-- *The lower bound $`h \ge \sqrt{|}D| L(1, \chi_D) / \pi`.* If {lean}`K` is imaginary quadratic of
+discriminant $`D`, then its class number $`h` is at least $`\sqrt{|}D| L(1, \chi_D) / \pi`, read for
+the real part of $`L(1, \chi_D)`. This is the class number formula with the number of units bounded
+below by $`2`. -/
 theorem sqrt_mul_LFunction_one_re_div_le_classNumber :
     √|(discr K : ℝ)| * (DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -383,8 +398,9 @@ theorem sqrt_mul_LFunction_one_re_div_le_classNumber :
   have := mul_le_mul_of_nonneg_left hw (by positivity : (0 : ℝ) ≤ π * classNumber K)
   linarith
 
-/-- **Effective lower bound on `L(1, χ_D)` for an imaginary quadratic field.** If `K` is imaginary
-quadratic of discriminant `D`, then `π / (3 √|D|) ≤ Re L(1, χ_D)` (attained at `D = -3`). -/
+/-- *Effective lower bound on $`L(1, \chi_D)` for an imaginary quadratic field.* If {lean}`K` is
+imaginary quadratic of discriminant $`D`, then
+$`\pi / (3 \sqrt{|}D|) \le \operatorname{Re} L(1, \chi_D)` (attained at $`D = -3`). -/
 theorem pi_div_three_mul_sqrt_le_LFunction_one_re :
     π / (3 * √|(discr K : ℝ)|) ≤ (DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -400,8 +416,8 @@ theorem pi_div_three_mul_sqrt_le_LFunction_one_re :
   nlinarith [Real.pi_pos, mul_le_mul_of_nonneg_right hw_le hD.le,
     mul_le_mul_of_nonneg_left hh (mul_nonneg Real.pi_pos.le hD.le)]
 
-/-- **The class number formula for `D = -3`.** The field of discriminant `-3` has six units, so
-`h = 3 √3 L(1, χ_{-3}) / π`. -/
+/-- *The class number formula for $`D = -3`.* The field of discriminant $`-3` has six units, so
+$`h = 3 \sqrt{3} L(1, \chi_{-3}) / \pi`. -/
 theorem classNumber_eq_LFunction_one_of_discr_eq_neg_three (h3 : discr K = -3) :
     (classNumber K : ℂ) = 3 * √3 * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -413,8 +429,8 @@ theorem classNumber_eq_LFunction_one_of_discr_eq_neg_three (h3 : discr K = -3) :
   field_simp
   ring
 
-/-- **The class number formula for `D = -4`.** The field of discriminant `-4` has four units, so
-`h = 4 L(1, χ_{-4}) / π`. -/
+/-- *The class number formula for $`D = -4`.* The field of discriminant $`-4` has four units, so
+$`h = 4 L(1, \chi_{-4}) / \pi`. -/
 theorem classNumber_eq_LFunction_one_of_discr_eq_neg_four (h4 : discr K = -4) :
     (classNumber K : ℂ) = 4 * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -426,8 +442,8 @@ theorem classNumber_eq_LFunction_one_of_discr_eq_neg_four (h4 : discr K = -4) :
   push_cast
   field_simp
 
-/-- **The class number formula away from `D = -3, -4`.** An imaginary quadratic field of any
-other discriminant `D` has two units, so `h = √|D| L(1, χ_D) / π`. -/
+/-- *The class number formula away from $`D = -3, -4`.* An imaginary quadratic field of any
+other discriminant $`D` has two units, so $`h = \sqrt{|}D| L(1, \chi_D) / \pi`. -/
 theorem classNumber_eq_LFunction_one_of_discr_ne (h3 : discr K ≠ -3) (h4 : discr K ≠ -4) :
     (classNumber K : ℂ) = √|(discr K : ℝ)| * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -438,9 +454,9 @@ theorem classNumber_eq_LFunction_one_of_discr_ne (h3 : discr K ≠ -3) (h4 : dis
   push_cast
   field_simp
 
-/-- **An upper bound for the class number of an imaginary quadratic field.** If `K` is imaginary
-quadratic of discriminant `D`, then `h ≤ w √|D| (1 + log |D|) / (2π)`, where `h` is the class
-number of `K` and `w` is the number of units of `𝓞 K`. -/
+/-- *An upper bound for the class number of an imaginary quadratic field.* If {lean}`K` is imaginary
+quadratic of discriminant $`D`, then $`h \le w \sqrt{|}D| (1 + \log |D|) / (2\pi)`, where $`h` is
+the class number of {lean}`K` and $`w` is the number of units of {lean}`𝓞 K`. -/
 theorem classNumber_le_card_units_mul_sqrt_mul_one_add_log :
     (classNumber K : ℝ) ≤
       Nat.card (𝓞 K)ˣ * √|(discr K : ℝ)| * (1 + Real.log |(discr K : ℝ)|) / (2 * π) := by
@@ -453,8 +469,8 @@ theorem classNumber_le_card_units_mul_sqrt_mul_one_add_log :
   rw [h]
   gcongr
 
-/-- **An upper bound for the class number away from `D = -3, -4`.** An imaginary quadratic field
-of any other discriminant `D` has two units, so `h ≤ √|D| (1 + log |D|) / π`. -/
+/-- *An upper bound for the class number away from $`D = -3, -4`.* An imaginary quadratic field
+of any other discriminant $`D` has two units, so $`h \le \sqrt{|}D| (1 + \log |D|) / \pi`. -/
 theorem classNumber_le_sqrt_mul_one_add_log_of_discr_ne (h3 : discr K ≠ -3)
     (h4 : discr K ≠ -4) :
     (classNumber K : ℝ) ≤ √|(discr K : ℝ)| * (1 + Real.log |(discr K : ℝ)|) / π := by
@@ -467,15 +483,15 @@ theorem classNumber_le_sqrt_mul_one_add_log_of_discr_ne (h3 : discr K ≠ -3)
 
 end ImaginaryQuadratic
 
-/-! ### The class number formula of a real quadratic field and the uniform `L(1, χ_D)` bound -/
+/-! ### The class number formula of a real quadratic field and the uniform $`L(1, \chi_D)` bound -/
 
 section RealQuadratic
 
 variable [IsTotallyReal K]
 
-/-- **The analytic class number formula of a real quadratic field.** If `K` is real quadratic of
-discriminant `D`, then `h R = √|D| L(1, χ_D) / 2`, where `h` is the class number of `K` and `R` is
-its regulator. -/
+/-- *The analytic class number formula of a real quadratic field.* If {lean}`K` is real quadratic of
+discriminant $`D`, then $`h R = \sqrt{|}D| L(1, \chi_D) / 2`, where $`h` is the class number of
+{lean}`K` and $`R` is its regulator. -/
 theorem classNumber_mul_regulator_eq_LFunction_one :
     (classNumber K : ℂ) * NumberField.Units.regulator K =
       √|(discr K : ℝ)| * DirichletCharacter.LFunction
@@ -492,8 +508,8 @@ theorem classNumber_mul_regulator_eq_LFunction_one :
   push_cast
   field_simp
 
-/-- **The real-quadratic class number formula solved for `L(1, χ_D)`.** If `K` is real quadratic of
-discriminant `D`, then `L(1, χ_D)` is the real number `2 h R / √|D|`. -/
+/-- *The real-quadratic class number formula solved for $`L(1, \chi_D)`.* If {lean}`K` is real
+quadratic of discriminant $`D`, then $`L(1, \chi_D)` is the real number $`2 h R / \sqrt{|}D|`. -/
 theorem LFunction_one_eq_two_mul_classNumber_mul_regulator_div :
     DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -507,9 +523,10 @@ theorem LFunction_one_eq_two_mul_classNumber_mul_regulator_div :
 
 end RealQuadratic
 
-/-- **Sharp uniform lower bound on `L(1, χ_D)` across all quadratic number fields.** If `K` is a
-quadratic number field of discriminant `D`, then `2 log φ / √|D| ≤ Re L(1, χ_D)` (attained at
-`ℚ(√5)`). -/
+/-- *Sharp uniform lower bound on $`L(1, \chi_D)` across all quadratic number fields.* If {lean}`K`
+is a quadratic number field of discriminant $`D`, then
+$`2 \log \varphi / \sqrt{|}D| \le \operatorname{Re} L(1, \chi_D)` (attained at
+$`\mathbb{Q}(\sqrt{5})`). -/
 theorem two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re :
     2 * Real.log Real.goldenRatio / √|(discr K : ℝ)| ≤ (DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp

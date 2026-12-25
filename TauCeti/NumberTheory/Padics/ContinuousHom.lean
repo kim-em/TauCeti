@@ -9,36 +9,40 @@ public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 public import TauCeti.Topology.Algebra.ContinuousZModDual
 import TauCeti.NumberTheory.Padics.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous characters of the p-adic integers
 
-Evaluation at `1` identifies the continuous additive homomorphisms from `ℤ_[p]` to a Hausdorff
-topological `ℤ_[p]`-module `A`, such as `ℤ_[p]` or `ℚ_[p]`, with `A`
-(`PadicInt.continuousAddHomEquiv`): the homomorphism with value `a` at `1` is `x ↦ x • a`.
-Density of the ordinary integers gives uniqueness; continuity of scalar multiplication gives
-existence.
+Evaluation at $`1` identifies the continuous additive homomorphisms from $`\mathbb{Z}_p` to a
+Hausdorff topological $`\mathbb{Z}_p`-module $`A`, such as $`\mathbb{Z}_p` or $`\mathbb{Q}_p`, with
+$`A` ({forward}`PadicInt.continuousAddHomEquiv`): the homomorphism with value $`a` at $`1` is
+$`x \mapsto x \cdot a`. Density of the ordinary integers gives uniqueness; continuity of scalar
+multiplication gives existence.
 
-Viewing `ZMod (p ^ k)` as a discrete `ℤ_[p]`-module through the truncation map specialises this
-to the continuous additive characters of `ℤ_[p]` modulo `p ^ k`: the character with value `a` at
-`1` is `x ↦ PadicInt.toZModPow k x * a`. The exponent `k` may be zero.
+Viewing {forward_lean}`ZMod (p ^ k)` as a discrete $`\mathbb{Z}_p`-module through the truncation map
+specialises this to the continuous additive characters of $`\mathbb{Z}_p` modulo $`p^k`: the
+character with value $`a` at $`1` is $`x \mapsto \operatorname{toZModPow}(k, x) \cdot a` (with
+{name}`PadicInt.toZModPow`). The exponent $`k` may be zero.
 
-The multiplicative encoding identifies the continuous `ZMod (p ^ k)`-dual with the
+The multiplicative encoding identifies the continuous {forward_lean}`ZMod (p ^ k)`-dual with the
 coefficient ring as a module. This is the coefficient calculation for first continuous cohomology
-with trivial action, developed in `TauCeti.NumberTheory.Padics.Cohomology.Basic`.
+with trivial action, developed in {module -checked}`TauCeti.NumberTheory.Padics.Cohomology.Basic`.
 -/
 
 public section
 
-/-! ### Continuous homomorphisms into a topological `ℤ_[p]`-module -/
+/-! ## Continuous homomorphisms into a topological $`\mathbb{Z}_p`-module -/
 
 namespace ContinuousAddMonoidHom
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [AddCommGroup A] [Module ℤ_[p] A]
   [TopologicalSpace A] [T2Space A] [ContinuousSMul ℤ_[p] A]
 
-/-- A continuous additive homomorphism from `ℤ_[p]` to a Hausdorff topological `ℤ_[p]`-module is
-scalar multiplication on its value at `1`. -/
+/-- A continuous additive homomorphism from $`\mathbb{Z}_p` to a Hausdorff topological
+$`\mathbb{Z}_p`-module is scalar multiplication on its value at $`1`. -/
 theorem padicInt_apply_eq_smul_apply_one (φ : ℤ_[p] →ₜ+ A) (x : ℤ_[p]) :
     φ x = x • φ 1 := by
   simpa using TauCeti.map_padicInt_smul φ φ.continuous x (1 : ℤ_[p])
@@ -50,8 +54,9 @@ namespace PadicInt
 variable {p : ℕ} [Fact p.Prime] (A : Type*) [AddCommGroup A] [Module ℤ_[p] A]
   [TopologicalSpace A] [IsTopologicalAddGroup A] [T2Space A] [ContinuousSMul ℤ_[p] A]
 
-/-- Evaluation at `1` identifies the continuous additive homomorphisms from `ℤ_[p]` to a
-Hausdorff topological `ℤ_[p]`-module `A` with `A`. Its inverse sends `a` to `x ↦ x • a`. -/
+/-- Evaluation at $`1` identifies the continuous additive homomorphisms from $`\mathbb{Z}_p` to a
+Hausdorff topological $`\mathbb{Z}_p`-module {lean}`A` with {lean}`A`. Its inverse sends $`a` to
+$`x \mapsto x \cdot a`. -/
 noncomputable def continuousAddHomEquiv : (ℤ_[p] →ₜ+ A) ≃+ A where
   toFun φ := φ 1
   invFun a := ContinuousAddMonoidHom.ofClass (ContinuousLinearMap.toSpanSingleton ℤ_[p] a)
@@ -61,24 +66,24 @@ noncomputable def continuousAddHomEquiv : (ℤ_[p] →ₜ+ A) ≃+ A where
   right_inv a := ContinuousLinearMap.toSpanSingleton_apply_one ℤ_[p] a
   map_add' _ _ := (rfl)
 
-/-- The equivalence evaluates a homomorphism at `1`. -/
+/-- The equivalence evaluates a homomorphism at $`1`. -/
 @[simp] theorem continuousAddHomEquiv_apply (φ : ℤ_[p] →ₜ+ A) :
     continuousAddHomEquiv A φ = φ 1 := (rfl)
 
-/-- The homomorphism with value `a` at `1` is `x ↦ x • a`. -/
+/-- The homomorphism with value {lean}`a` at $`1` is $`x \mapsto x \cdot a`. -/
 @[simp] theorem continuousAddHomEquiv_symm_apply (a : A) (x : ℤ_[p]) :
     (continuousAddHomEquiv (p := p) A).symm a x = x • a := (rfl)
 
 end PadicInt
 
-/-! ### Characters modulo `p ^ k` -/
+/-! ### Characters modulo $`p^k` -/
 
 namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime] (k : ℕ)
 
-/-- Evaluation at `1` identifies the continuous additive characters of `ℤ_[p]` modulo `p ^ k`
-with the coefficient group. Its inverse multiplies the truncation map by the chosen value. -/
+/-- Evaluation at $`1` identifies the continuous additive characters of $`\mathbb{Z}_p` modulo
+$`p^k` with the coefficient group. Its inverse multiplies the truncation map by the chosen value. -/
 noncomputable def continuousAddHomZModPowEquiv :
     (ℤ_[p] →ₜ+ ZMod (p ^ k)) ≃+ ZMod (p ^ k) :=
   -- `ZMod (p ^ k)` is a `ℤ_[p]`-module through truncation: `x • a = toZModPow k x * a`
@@ -88,11 +93,12 @@ noncomputable def continuousAddHomZModPowEquiv :
     MulAction.continuousSMul_compHom (continuous_toZModPow k)
   continuousAddHomEquiv (ZMod (p ^ k))
 
-/-- The character equivalence evaluates a homomorphism at `1`. -/
+/-- The character equivalence evaluates a homomorphism at $`1`. -/
 @[simp] theorem continuousAddHomZModPowEquiv_apply (φ : ℤ_[p] →ₜ+ ZMod (p ^ k)) :
     continuousAddHomZModPowEquiv k φ = φ 1 := (rfl)
 
-/-- The character with parameter `a` sends `x` to its truncation multiplied by `a`. -/
+/-- The character with parameter {lean}`a` sends {lean}`x` to its truncation multiplied by
+{lean}`a`. -/
 -- The inverse formulas simplify before argument normalization changes the exponent presentation.
 @[simp↓]
 theorem continuousAddHomZModPowEquiv_symm_apply (a : ZMod (p ^ k)) (x : ℤ_[p]) :
@@ -102,7 +108,7 @@ theorem continuousAddHomZModPowEquiv_symm_apply (a : ZMod (p ^ k)) (x : ℤ_[p])
 
 /-- Reduction of the coefficient of a character agrees with reducing all its values.
 In particular the evaluation descriptions are compatible for every pair of exponents,
-including reduction to modulus `1`. -/
+including reduction to modulus $`1`. -/
 theorem castHom_continuousAddHomZModPowEquiv_symm_apply (m n : ℕ) (h : m ≤ n)
     (a : ZMod (p ^ n)) (x : ℤ_[p]) :
     ZMod.castHom (pow_dvd_pow p h) (ZMod (p ^ m))
@@ -118,8 +124,8 @@ namespace ContinuousAddMonoidHom
 
 variable {p : ℕ} [Fact p.Prime] {k : ℕ}
 
-/-- A continuous character of the p-adic integers modulo `p ^ k` is the truncation map
-multiplied by its value at `1`. -/
+/-- A continuous character of the p-adic integers modulo $`p^k` is the truncation map
+multiplied by its value at $`1`. -/
 theorem padicInt_apply_eq_toZModPow_mul_apply_one
     (φ : ℤ_[p] →ₜ+ ZMod (p ^ k)) (x : ℤ_[p]) :
     φ x = PadicInt.toZModPow k x * φ 1 := by
@@ -132,14 +138,14 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime] (k : ℕ)
 
-/-- Evaluation at the additive generator `1` identifies the continuous `ZMod (p ^ k)`-dual
-of `ℤ_[p]` with its coefficient ring, as modules. -/
+/-- Evaluation at the additive generator $`1` identifies the continuous {lean}`ZMod (p ^ k)`-dual
+of $`\mathbb{Z}_p` with its coefficient ring, as modules. -/
 noncomputable def continuousZModDualEquiv :
     TauCeti.continuousZModDual (p ^ k) (Multiplicative ℤ_[p]) ≃ₗ[ZMod (p ^ k)] ZMod (p ^ k) :=
   (ContinuousAddMonoidHom.toMultiplicativeAddEquiv.symm.trans
     (continuousAddHomZModPowEquiv k)).toLinearEquiv (ZMod.map_smul _)
 
-/-- The module equivalence evaluates a continuous character at the additive generator `1`. -/
+/-- The module equivalence evaluates a continuous character at the additive generator $`1`. -/
 @[simp] theorem continuousZModDualEquiv_apply
     (χ : TauCeti.continuousZModDual (p ^ k) (Multiplicative ℤ_[p])) :
     continuousZModDualEquiv k χ =

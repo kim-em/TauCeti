@@ -10,40 +10,48 @@ import Mathlib.NumberTheory.NumberField.House
 import Mathlib.RingTheory.FractionalIdeal.Operations
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Few integral vectors have bounded conjugates
 
-Let `K` be a number field with `f′` infinite places and `ι` a finite set. A set of vectors in
-`(𝓞 K) ^ ι` all of whose entries have absolute value at most `r` at every infinite place of `K` has
-at most `(1 + 2r) ^ (2 · #ι · f′)` elements.
+Let $`K` be a number field with $`f'` infinite places and $`\iota` a finite set. A set of vectors in
+$`(\mathcal{O} K)^{\iota}` all of whose entries have absolute value at most $`r` at every infinite
+place of $`K` has at most $`(1 + 2r)^{2 \cdot \#\iota \cdot f'}` elements.
 
-The proof is a pigeonhole argument. Put `m = ⌊2r⌋₊ + 1`. Two such vectors that are congruent
-modulo `m` are equal: an entry of their difference is `m y` with `y ∈ 𝓞 K`, it has absolute value at
-most `2r < m` at every place, while a nonzero `y` has a conjugate of absolute value at least `1`
-(`NumberField.exists_conjugate_one_le_norm`). So the set injects into `(𝓞 K / m) ^ ι`, which has
-`m ^ (#ι · [K : ℚ])` elements (`NumberField.RingOfIntegers.natCard_quotient_span_natCast`), and
-`[K : ℚ] ≤ 2 f′`.
+The proof is a pigeonhole argument. Put $`m = \lfloor2r\rfloor_+ + 1`. Two such vectors that are
+congruent modulo $`m` are equal: an entry of their difference is $`m y` with $`y \in \mathcal{O} K`,
+it has absolute value at most $`2r < m` at every place, while a nonzero $`y` has a conjugate of
+absolute value at least $`1` ({name}`NumberField.exists_conjugate_one_le_norm`). So the set injects
+into $`(\mathcal{O} K / m)^{\iota}`, which has $`m^{\#\iota \cdot [K : \mathbb{Q}]}` elements
+({name}`NumberField.RingOfIntegers.natCard_quotient_span_natCast`), and
+$`[K : \mathbb{Q}] \le 2 f'`.
 
-For a finitely generated `𝓞 K`-submodule of `K`, bounding the absolute values separately at each
-infinite place also leaves a finite set. Clearing a common denominator reduces this to
+For a finitely generated $`\mathcal{O} K`-submodule of $`K`, bounding the absolute values separately
+at each infinite place also leaves a finite set. Clearing a common denominator reduces this to
 finiteness of algebraic integers with bounded conjugates.
 
 ## Main results
 
-* `NumberField.RingOfIntegers.finite_of_forall_infinitePlace_le`: such a set is finite.
-* `NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`: such a set has at most
-  `(⌊2r⌋₊ + 1) ^ (#ι · [K : ℚ])` elements.
-* `NumberField.RingOfIntegers.ncard_le_one_add_two_mul_pow`: such a set has at most
-  `(1 + 2r) ^ (2 · #ι · f′)` elements.
-* `Submodule.FG.finite_setOf_forall_infinitePlace_le`: finitely generated submodules have finite
-  subsets of elements bounded at every infinite place.
+* {forward}`NumberField.RingOfIntegers.finite_of_forall_infinitePlace_le`: such a set is finite.
+* {forward}`NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`: such a set has at most
+  $`(\lfloor 2r\rfloor_+ + 1)^{\#\iota \cdot [K : \mathbb{Q}]}` elements.
+* {forward}`NumberField.RingOfIntegers.ncard_le_one_add_two_mul_pow`: such a set has at most
+  $`(1 + 2r)^{2 \cdot \#\iota \cdot f'}` elements.
+* {forward}`Submodule.FG.finite_setOf_forall_infinitePlace_le`: finitely generated submodules have
+  finite subsets of elements bounded at every infinite place.
 
 ## References
 
-* The statement is the count of integral vectors with bounded conjugates used in the folder `grh`
-  of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`New/Spanning/RemainingTerms/Box.lean`, `New.Filling.encard_le_of_isIntegral_norm_le`).
+* The statement is the count of integral vectors with bounded conjugates used in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
+  ([New/Spanning/RemainingTerms/Box.lean][Box], the source's counting lemma for integral vectors of
+  bounded norm).
+
+[Box]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Box.lean
 -/
 
 public section
@@ -57,8 +65,8 @@ variable {K : Type*} [Field K] [NumberField K]
 
 variable {ι : Type*} {S : Set (ι → 𝓞 K)} {r : ℝ}
 
-/-- Two vectors over `𝓞 K` whose entries have absolute value at most `r` at every infinite place
-and which are congruent modulo `⌊2r⌋₊ + 1` are equal. -/
+/-- Two vectors over {lean}`𝓞 K` whose entries have absolute value at most {lean}`r` at every
+infinite place and which are congruent modulo $`\lfloor2r\rfloor_+ + 1` are equal. -/
 private theorem eq_of_forall_sub_mem_span {v v' : ι → 𝓞 K}
     (hv : ∀ i (w : InfinitePlace K), w (v i) ≤ r) (hv' : ∀ i (w : InfinitePlace K), w (v' i) ≤ r)
     (h : ∀ i, v i - v' i ∈ Ideal.span {((⌊2 * r⌋₊ + 1 : ℕ) : 𝓞 K)}) : v = v' := by
@@ -80,8 +88,8 @@ private theorem eq_of_forall_sub_mem_span {v v' : ι → 𝓞 K}
   push_cast at hm
   linarith [Nat.lt_floor_add_one (2 * r), norm_sub_le (σ (v i : K)) (σ (v' i : K))]
 
-/-- Reduction modulo `⌊2r⌋₊ + 1` is injective on vectors over `𝓞 K` whose entries have absolute
-value at most `r` at every infinite place. -/
+/-- Reduction modulo $`\lfloor2r\rfloor_+ + 1` is injective on vectors over {lean}`𝓞 K` whose
+entries have absolute value at most {lean}`r` at every infinite place. -/
 private theorem injOn_quotient (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K), w (v i) ≤ r) :
     S.InjOn fun v i ↦ Ideal.Quotient.mk (Ideal.span {((⌊2 * r⌋₊ + 1 : ℕ) : 𝓞 K)}) (v i) :=
   fun _ hv _ hv' h ↦ eq_of_forall_sub_mem_span (hS _ hv) (hS _ hv') fun i ↦
@@ -89,14 +97,16 @@ private theorem injOn_quotient (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K), w
 
 variable [Finite ι]
 
-/-- A set of vectors over `𝓞 K` whose entries have absolute value at most `r` at every infinite
-place of `K` is finite. -/
+/-- A set of vectors over {lean}`𝓞 K` whose entries have absolute value at most {lean}`r` at every
+infinite place of {lean}`K` is finite. -/
 theorem finite_of_forall_infinitePlace_le
     (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K), w (v i) ≤ r) : S.Finite :=
   Set.Finite.of_injOn (fun _ _ ↦ Set.mem_univ _) (injOn_quotient hS) Set.finite_univ
 
-/-- A set of vectors in `(𝓞 K) ^ ι` whose entries have absolute value at most `r` at every
-infinite place of `K` has at most `(⌊2r⌋₊ + 1) ^ (#ι · [K : ℚ])` elements. -/
+/-- A set of vectors in $`(\mathcal{O} K)^{\iota}` whose entries have absolute value at most
+{lean}`r` at every infinite place of {lean}`K` has at most
+$`(\lfloor 2r\rfloor_+ + 1)^{\#\iota \cdot [K : \mathbb{Q}]}` elements.
+-/
 theorem ncard_le_floor_add_one_pow (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K), w (v i) ≤ r) :
     S.ncard ≤ (⌊2 * r⌋₊ + 1) ^ (Nat.card ι * finrank ℚ K) := by
   calc S.ncard ≤ (Set.univ : Set (ι → 𝓞 K ⧸ Ideal.span {((⌊2 * r⌋₊ + 1 : ℕ) : 𝓞 K)})).ncard :=
@@ -104,9 +114,9 @@ theorem ncard_le_floor_add_one_pow (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K
     _ = (⌊2 * r⌋₊ + 1) ^ (Nat.card ι * finrank ℚ K) := by
         rw [Set.ncard_univ, Nat.card_fun, natCard_quotient_span_natCast, ← pow_mul']
 
-/-- **Few integral vectors have bounded conjugates.** If `K` has `f′` infinite places, a set of
-vectors in `(𝓞 K) ^ ι` whose entries have absolute value at most `r` at every infinite place of `K`
-has at most `(1 + 2r) ^ (2 · #ι · f′)` elements. -/
+/-- *Few integral vectors have bounded conjugates.* If {lean}`K` has $`f'` infinite places, a set of
+vectors in $`(\mathcal{O} K)^{\iota}` whose entries have absolute value at most {lean}`r` at every
+infinite place of {lean}`K` has at most $`(1 + 2r)^{2 \cdot \#\iota \cdot f'}` elements. -/
 theorem ncard_le_one_add_two_mul_pow (hS : ∀ v ∈ S, ∀ i (w : InfinitePlace K), w (v i) ≤ r) :
     (S.ncard : ℝ) ≤ (1 + 2 * r) ^ (2 * Nat.card ι * Fintype.card (InfinitePlace K)) := by
   rcases lt_or_ge r 0 with hr | hr

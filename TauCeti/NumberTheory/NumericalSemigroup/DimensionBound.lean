@@ -16,55 +16,63 @@ import TauCeti.Algebra.BigOperators.Fin.IncreasingPairs
 import TauCeti.Data.ZMod.Units
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Perm.Cycle.Inversions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Viehmann's bound on chart index sets
 
-Let `m` be coprime to `h`. For an extended semi-module `(A, φ)` for an `h`-tuple `μ`, the chart
-index set `V = {(a, b) ∈ A × A | a < b, φ b < φ a, φ (a - h) < φ b}` has as many elements as the
-dimension of the stratum of `(A, φ)` in the superbasic affine Deligne–Lusztig variety of Hodge type
-`μ` ([Vie06, Theorem 4.3]). This file proves Viehmann's bound on it ([Vie06, Theorem 5.3]):
-`2 |V| + (h - 1) ≤ ∑ᵢ ∑ⱼ (μⱼ - μᵢ)`, the sum of truncated differences over all ordered pairs; for
-increasing `μ` it reads `2 |V| ≤ ∑ᵢ (2i + 1 - h) μᵢ - (h - 1)`, that is
-`|V| ≤ ⟨ρ, μ - ν⟩ - (h - 1) / 2`. The cyclic extended semi-module attached to the normalized
-semi-module of type `μ` attains the bound ([Vie06, Proposition 5.2]), so the right side is the
-dimension of the component of the affine Deligne–Lusztig variety.
+Let $`m` be coprime to $`h`. For an extended semi-module $`(A, \varphi)` for an $`h`-tuple $`\mu`,
+the chart index set
+$`V = \{(a, b) \in A \times A \mid a < b, \varphi(b) < \varphi(a), \varphi(a - h) < \varphi(b)\}`
+has as many elements as the dimension of the stratum of $`(A, \varphi)` in the superbasic affine
+Deligne–Lusztig variety of Hodge type $`\mu` (\[Vie06, Theorem 4.3\]). This file proves Viehmann's
+bound on it (\[Vie06, Theorem 5.3\]): $`2 |V| + (h - 1) \le \sum_i \sum_j (\mu_j - \mu_i)`, the sum
+of truncated differences over all ordered pairs; for increasing $`\mu` it reads
+$`2 |V| \le \sum_i (2i + 1 - h) \mu_i - (h - 1)`, that is
+$`|V| \le \langle\rho, \mu - \nu\rangle - (h - 1) / 2`. The cyclic extended semi-module attached to
+the normalized semi-module of type $`\mu` attains the bound (\[Vie06, Proposition 5.2\]), so the
+right side is the dimension of the component of the affine Deligne–Lusztig variety.
 
 ## Proof outline
 
-For `v : ℕ` and a residue `r` modulo `h`, the residue class of `r` in `A` contains exactly one
-element `a` with `φ (a - h) < v ≤ φ a`, the *level representative* `E.levelRep v r`. Passing from
-level `v` to level `v + 1`, the representatives with `φ a = v` move up by `h`, and the others
-stay. A pair `(a, b) ∈ V` is exactly a pair of level-`φ b` representatives where `b` moves, `a`
-stays, and `a < b`. The number of pairs at level `v` where one representative moves and the other
-stays is `k (h - k)` with `k = #{i | μᵢ ≤ v}`, and summed over all levels these give
-`∑ᵢ ∑ⱼ (μⱼ - μᵢ)`.
+For $`v : \mathbb{N}` and a residue $`r` modulo $`h`, the residue class of $`r` in $`A` contains
+exactly one element $`a` with $`\varphi (a - h) < v \le \varphi a`, the _level representative_
+{forward}`TauCeti.ExtendedSemiModule.levelRep` of $`E` at $`v` and $`r`. Passing from level $`v` to
+level $`v + 1`, the representatives with $`\varphi a = v` move up by $`h`, and the others stay. A
+pair $`(a, b) \in V` is exactly a pair of level-$`\varphi b` representatives where $`b` moves, $`a`
+stays, and $`a < b`. The number of pairs at level $`v` where one representative moves and the other
+stays is $`k(h - k)` with $`k = \#\{i \mid \mu_i \le v\}`, and summed over all levels these give
+$`\sum_i \sum_j (\mu_j - \mu_i)`.
 
-Each such pair contributes to `V` exactly when the moving representative is the larger one. To
-compare the two cases, a potential `Ψ v` sums, over ordered pairs of level-`v` representatives
-`(x, y)`, the number of `k : ℕ` with `k h < x - y`. Moving `b` by `h` past a fixed `a` raises `Ψ`
-by one if `a < b`, lowers it by one if `b + h < a`, and leaves it unchanged if `b < a < b + h`
-(an *overtaking*). Far enough up, the representatives are the residue basis translated by
-`N h - m`, so `Ψ` returns to its initial value, and `2 |V|` is the number of mixed pairs minus the
-number of overtakings. Every pair of residue classes whose representatives end in the opposite
-order from where they start must overtake at some level; since the final representative of the
-class `r` is the translate of the initial one of `r + m`, and `+ m` permutes the residues in one
-cycle, at least `h - 1` pairs end reversed (`Equiv.Perm.card_sub_one_le_card_filter_lt_and_lt`).
+Each such pair contributes to $`V` exactly when the moving representative is the larger one. To
+compare the two cases, a potential $`\Psi v` sums, over ordered pairs of level-$`v` representatives
+$`(x, y)`, the number of $`k : \mathbb{N}` with $`k h < x - y`. Moving $`b` by $`h` past a fixed
+$`a` raises $`\Psi` by one if $`a < b`, lowers it by one if $`b + h < a`, and leaves it unchanged if
+$`b < a < b + h` (an _overtaking_). Far enough up, the representatives are the residue basis
+translated by $`N h - m`, so $`\Psi` returns to its initial value, and $`2 |V|` is the number of
+mixed pairs minus the number of overtakings. Every pair of residue classes whose representatives end
+in the opposite order from where they start must overtake at some level; since the final
+representative of the class $`r` is the translate of the initial one of $`r + m`, and $`+ m`
+permutes the residues in one cycle, at least $`h - 1` pairs end reversed
+({name}`Equiv.Perm.card_sub_one_le_card_filter_lt_and_lt`).
 
-The statement is [Vie06, Theorem 5.3]; the potential argument above is not taken from [Vie06]. It
-uses neither the normalization of `A`, nor the bound `φ ≤ semiModuleJump` off the half-lines of
-`A`, nor the hypothesis `∑ μ = m` of [Vie06], so the theorems here do not assume them.
+The statement is \[Vie06, Theorem 5.3\]; the potential argument above is not taken from \[Vie06\].
+It uses neither the normalization of $`A`, nor the bound $`\varphi \le`
+{name}`TauCeti.semiModuleJump` off the half-lines of $`A`, nor the hypothesis $`\sum \mu = m` of
+\[Vie06\], so the theorems here do not assume them.
 
 ## Main results
 
-* `TauCeti.ExtendedSemiModule.two_mul_ncard_chartIndices_add_le`: for `m` coprime to `h`,
-  `2 |V| + (h - 1) ≤ ∑ᵢ ∑ⱼ (μⱼ - μᵢ)` (truncated subtraction in `ℕ`).
-* `TauCeti.ExtendedSemiModule.chartIndices_bound`: for `m` coprime to `h` and increasing `μ`,
-  `V` is finite and `2 |V| ≤ ∑ᵢ (2i + 1 - h) μᵢ - (h - 1)`.
+* {forward}`TauCeti.ExtendedSemiModule.two_mul_ncard_chartIndices_add_le`: for $`m` coprime to $`h`,
+  $`2 |V| + (h - 1) \le \sum_i \sum_j (\mu_j - \mu_i)` (truncated subtraction in $`\mathbb{N}`).
+* {forward}`TauCeti.ExtendedSemiModule.chartIndices_bound`: for $`m` coprime to $`h` and increasing
+  $`\mu`, $`V` is finite and $`2 |V| \le \sum_i (2i + 1 - h) \mu_i - (h - 1)`.
 
 ## References
 
-* [Vie06] E. Viehmann, *The dimension of some affine Deligne–Lusztig varieties*,
+* \[Vie06\] E. Viehmann, _The dimension of some affine Deligne–Lusztig varieties_,
   Ann. Sci. École Norm. Sup. (4) 39 (2006), 513–526, Theorem 4.3, Proposition 5.2 and
   Theorem 5.3.
 -/
@@ -81,10 +89,13 @@ variable {m h : ℕ} {μ : Fin h → ℕ} (E : ExtendedSemiModule m h μ)
 
 /-! ### Level representatives -/
 
-/-- The level representatives: `E.levelRep 0 r` is the least element of `A` congruent to `r`
-modulo `h`, and passing from level `v` to `v + 1` a representative `a` with `φ a = v` moves to
-`a + h` while the others stay. For `m` coprime to `h`, `E.levelRep v r` is the unique element `a`
-of `A` congruent to `r` with `φ (a - h) < v ≤ φ a` (`levelRep_spec` and `eq_levelRep`). -/
+/-- The level representatives: {forward}`TauCeti.ExtendedSemiModule.levelRep` of $`E` at $`0` and
+$`r` is the least element of {name}`A` congruent to $`r` modulo {lean}`h`, and passing from level
+$`v` to $`v + 1` a representative $`a` with $`\varphi a = v` moves to $`a + h` while the others
+stay. For {lean}`m` coprime to {lean}`h`, {forward}`TauCeti.ExtendedSemiModule.levelRep` of $`E` at
+$`v` and $`r` is the unique element $`a` of {name}`A` congruent to $`r` with
+$`\varphi (a - h) < v \le \varphi a` ({forward}`TauCeti.ExtendedSemiModule.levelRep_spec` and
+{forward}`TauCeti.ExtendedSemiModule.eq_levelRep`). -/
 private noncomputable def levelRep : ℕ → ZMod h → ℤ
   | 0, r => sInf {a | a ∈ E.A ∧ (a : ZMod h) = r}
   | v + 1, r => if E.φ (levelRep v r) = v then levelRep v r + h else levelRep v r
@@ -98,8 +109,8 @@ private theorem levelRep_succ (v : ℕ) (r : ZMod h) :
       if E.φ (E.levelRep v r) = v then E.levelRep v r + h else E.levelRep v r := by
   rw [levelRep]
 
-/-- The level representative `E.levelRep v r` lies in `A`, is congruent to `r`, and satisfies
-`φ (a - h) < v ≤ φ a`. -/
+/-- The level representative {lean}`E.levelRep v r` lies in {name}`A`, is congruent to {lean}`r`,
+and satisfies $`\varphi (a - h) < v \le \varphi a`. -/
 private theorem levelRep_spec (hmh : m.Coprime h) (v : ℕ) (r : ZMod h) :
     E.levelRep v r ∈ E.A ∧ ((E.levelRep v r : ℤ) : ZMod h) = r ∧
       E.φ (E.levelRep v r - h) < v ∧ (v : WithBot ℕ) ≤ E.φ (E.levelRep v r) := by
@@ -142,8 +153,8 @@ private theorem levelRep_spec (hmh : m.Coprime h) (v : ℕ) (r : ZMod h) :
       norm_cast at hup hv ⊢
       omega
 
-/-- Two elements of `A` congruent modulo `h`, one with `v ≤ φ x` and the other with
-`φ (y - h) < v`, satisfy `y ≤ x`. -/
+/-- Two elements of {name}`A` congruent modulo {lean}`h`, one with $`v \le \varphi x` and the other
+with $`\varphi (y - h) < v`, satisfy $`y \le x`. -/
 private theorem le_of_le_φ_of_φ_sub_lt {x y : ℤ} {v : ℕ} (hx : (v : WithBot ℕ) ≤ E.φ x)
     (hy : E.φ (y - h) < v) (hxy : (x : ZMod h) = y) : y ≤ x := by
   by_contra! hlt
@@ -157,8 +168,8 @@ private theorem le_of_le_φ_of_φ_sub_lt {x y : ℤ} {v : ℕ} (hx : (v : WithBo
   rw [← hyx] at hle
   exact absurd (hx.trans ((le_add_of_nonneg_right (by simp)).trans hle)) (not_le.mpr hy)
 
-/-- An element `a` with `φ (a - h) < v ≤ φ a` is the level representative of its residue class
-at level `v`. -/
+/-- An element {lean}`a` with $`\varphi (a - h) < v \le \varphi a` is the level representative of
+its residue class at level {lean}`v`. -/
 private theorem eq_levelRep (hmh : m.Coprime h) {a : ℤ} {v : ℕ} (hlow : E.φ (a - h) < v)
     (hup : (v : WithBot ℕ) ≤ E.φ a) : a = E.levelRep v a := by
   obtain ⟨-, hres, hlow', hup'⟩ := E.levelRep_spec hmh v a
@@ -170,8 +181,8 @@ private theorem levelRep_injective (hmh : m.Coprime h) (v : ℕ) :
     Function.Injective (E.levelRep v) := fun r s hrs => by
   rw [← (E.levelRep_spec hmh v r).2.1, ← (E.levelRep_spec hmh v s).2.1, hrs]
 
-/-- An element `a ∈ A` with `φ a = v` is the level representative of its residue class at level
-`v`. -/
+/-- An element $`a \in A` with $`\varphi a = v` is the level representative of its residue class at
+level {lean}`v`. -/
 private theorem eq_levelRep_of_φ_eq (hmh : m.Coprime h) {a : ℤ} {v : ℕ} (ha : E.φ a = v) :
     a = E.levelRep v a := by
   refine E.eq_levelRep hmh ?_ ha.ge
@@ -186,8 +197,8 @@ private theorem eq_levelRep_of_φ_eq (hmh : m.Coprime h) {a : ℤ} {v : ℕ} (ha
 
 /-! ### Far up, the level representatives are a translate of the residue basis -/
 
-/-- For all large `N`, the level-`N` representative of `r` is the level-`0` representative of
-`r + m` translated by `N h - m`. -/
+/-- For all large $`N`, the level-$`N` representative of $`r` is the level-$`0` representative of
+$`r + m` translated by $`N h - m`. -/
 private theorem eventually_levelRep_eq (hmh : m.Coprime h) :
     ∀ᶠ N : ℕ in Filter.atTop, ∀ r : ZMod h,
       E.levelRep N r = E.levelRep 0 (r + m) + (N * h - m) := by
@@ -232,8 +243,8 @@ private theorem eventually_levelRep_eq (hmh : m.Coprime h) :
 
 /-! ### The number of moving representatives -/
 
-/-- At level `v`, the number of residues whose representative moves is the number of `i` with
-`μᵢ ≤ v`. -/
+/-- At level {lean}`v`, the number of residues whose representative moves is the number of $`i` with
+$`\mu_i \le v`. -/
 private theorem card_filter_φ_levelRep_eq (hmh : m.Coprime h) [NeZero h] (v : ℕ) :
     #{r : ZMod h | E.φ (E.levelRep v r) = v} = #{i : Fin h | μ i ≤ v} := by
   obtain ⟨seq, hseq⟩ := E.exists_isSequenceDecomposition
@@ -262,8 +273,9 @@ private theorem card_filter_φ_levelRep_eq (hmh : m.Coprime h) [NeZero h] (v : �
 
 /-! ### The potential -/
 
-/-- For `0 < h`, the number of `k : ℕ` with `k h < z`. Moving the first point of a pair `(x, y)` up
-by `h` adds one when `y < x + h`, and moving the second up by `h` removes one when `y < x`. -/
+/-- For $`0 < h`, the number of $`k : \mathbb{N}` with $`k h < z`. Moving the first point of a pair
+$`(x, y)` up by {lean}`h` adds one when $`y < x + h`, and moving the second up by {lean}`h` removes
+one when $`y < x`. -/
 private def crossingCount (h : ℕ) (z : ℤ) : ℤ :=
   max ((z - 1) / h + 1) 0
 
@@ -286,9 +298,9 @@ private theorem crossingCount_add (hh : 0 < h) (z : ℤ) :
   simp only [crossingCount, hq]
   split_ifs with hz <;> omega
 
-/-- The change of the potential on an unordered pair of representatives `a, b`, where `a` moves
-by `h` exactly when `P` and `b` exactly when `Q`: unchanged when both or neither move; when only
-`b` moves it is `2 [a < b] + [b < a < b + h] - 1`. -/
+/-- The change of the potential on an unordered pair of representatives $`a, b`, where {lean}`a`
+moves by {lean}`h` exactly when {lean}`P` and {lean}`b` exactly when {lean}`Q`: unchanged when both
+or neither move; when only {lean}`b` moves it is $`2 [a < b] + [b < a < b + h] - 1`. -/
 private theorem crossingCount_step (hh : 0 < h) {a b : ℤ} {P Q : Prop} [Decidable P] [Decidable Q]
     (hab : (P ↔ Q) ∨ a ≠ b) :
     crossingCount h ((if P then a + h else a) - (if Q then b + h else b)) -
@@ -321,30 +333,30 @@ private theorem crossingCount_step (hh : 0 < h) {a b : ℤ} {P Q : Prop} [Decida
 
 variable [NeZero h]
 
-/-- The potential at level `v`: over ordered pairs of level-`v` representatives `(x, y)`, the sum
-of the number of `k : ℕ` with `k h < x - y`. -/
+/-- The potential at level {lean}`v`: over ordered pairs of level-{lean}`v` representatives
+$`(x, y)`, the sum of the number of $`k : \mathbb{N}` with $`k h < x - y`. -/
 private noncomputable def potential (v : ℕ) : ℤ :=
   ∑ p : ZMod h × ZMod h, crossingCount h (E.levelRep v p.1 - E.levelRep v p.2)
 
-/-- At level `v`, the number of ordered pairs of residues whose first representative stays and
+/-- At level {lean}`v`, the number of ordered pairs of residues whose first representative stays and
 whose second moves. -/
 private noncomputable def numMixed (v : ℕ) : ℕ :=
   #{p : ZMod h × ZMod h | E.φ (E.levelRep v p.1) ≠ v ∧ E.φ (E.levelRep v p.2) = v}
 
-/-- At level `v`, the number of mixed pairs whose staying representative is the smaller one: these
-are the elements of the chart index set with second coordinate at level `v`. -/
+/-- At level {lean}`v`, the number of mixed pairs whose staying representative is the smaller one:
+these are the elements of the chart index set with second coordinate at level {lean}`v`. -/
 private noncomputable def numChart (v : ℕ) : ℕ :=
   #{p : ZMod h × ZMod h | (E.φ (E.levelRep v p.1) ≠ v ∧ E.φ (E.levelRep v p.2) = v) ∧
     E.levelRep v p.1 < E.levelRep v p.2}
 
-/-- At level `v`, the number of overtakings: mixed pairs whose moving representative `b` jumps over
-the staying one `a`, that is `b < a < b + h`. -/
+/-- At level {lean}`v`, the number of overtakings: mixed pairs whose moving representative $`b`
+jumps over the staying one $`a`, that is $`b < a < b + h`. -/
 private noncomputable def numOvertake (v : ℕ) : ℕ :=
   #{p : ZMod h × ZMod h | (E.φ (E.levelRep v p.1) ≠ v ∧ E.φ (E.levelRep v p.2) = v) ∧
     E.levelRep v p.2 < E.levelRep v p.1 ∧ E.levelRep v p.1 < E.levelRep v p.2 + h}
 
-/-- From level `v` to level `v + 1`, the potential rises by twice the number of chart pairs plus
-the number of overtakings, minus the number of mixed pairs. -/
+/-- From level {lean}`v` to level $`v + 1`, the potential rises by twice the number of chart pairs
+plus the number of overtakings, minus the number of mixed pairs. -/
 private theorem potential_succ_sub (hmh : m.Coprime h) (v : ℕ) :
     E.potential (v + 1) - E.potential v =
       2 * (E.numChart v : ℤ) + E.numOvertake v - E.numMixed v := by
@@ -378,15 +390,15 @@ private theorem potential_succ_sub (hmh : m.Coprime h) (v : ℕ) :
   simp only [hw, numChart, numOvertake, numMixed, natCast_card_filter, mul_sum, sum_add_distrib,
     sum_sub_distrib]
 
-/-- Summed over the levels below `N`, the change of the potential. -/
+/-- Summed over the levels below {lean}`N`, the change of the potential. -/
 private theorem potential_sub_potential_zero (hmh : m.Coprime h) (N : ℕ) :
     E.potential N - E.potential 0 =
       ∑ v ∈ range N, (2 * (E.numChart v : ℤ) + E.numOvertake v - E.numMixed v) := by
   rw [← sum_range_sub]
   exact sum_congr rfl fun v _ => E.potential_succ_sub hmh v
 
-/-- If every level-`N` representative is the translate by `N h - m` of the level-`0`
-representative of the next residue class, the potential at level `N` is its initial value. -/
+/-- If every level-{lean}`N` representative is the translate by $`N h - m` of the level-$`0`
+representative of the next residue class, the potential at level {lean}`N` is its initial value. -/
 private theorem potential_eq_potential_zero {N : ℕ}
     (hN : ∀ r : ZMod h, E.levelRep N r = E.levelRep 0 (r + m) + (N * h - m)) :
     E.potential N = E.potential 0 := by
@@ -396,8 +408,8 @@ private theorem potential_eq_potential_zero {N : ℕ}
 
 /-! ### Counting the chart index set level by level -/
 
-/-- If `φ b < N` for every `(a, b) ∈ V`, the chart index set has as many elements as the chart
-pairs at the levels below `N`. -/
+/-- If $`\varphi b < N` for every $`(a, b) \in V`, the chart index set has as many elements as the
+chart pairs at the levels below {lean}`N`. -/
 private theorem ncard_chartIndices_eq_sum (hmh : m.Coprime h) {N : ℕ}
     (hN : ∀ p ∈ E.chartIndices, E.φ p.2 < N) :
     E.chartIndices.ncard = ∑ v ∈ range N, E.numChart v := by
@@ -444,7 +456,8 @@ private theorem ncard_chartIndices_eq_sum (hmh : m.Coprime h) {N : ℕ}
   · rw [← (E.levelRep_spec hmh v r).2.1, hr, (E.levelRep_spec hmh v' r').2.1]
   · rw [← (E.levelRep_spec hmh v s).2.1, hs, (E.levelRep_spec hmh v' s').2.1]
 
-/-- Below a level `N` with `μⱼ ≤ N` for all `j`, the mixed pairs number `∑ᵢ ∑ⱼ (μⱼ - μᵢ)`. -/
+/-- Below a level {lean}`N` with $`\mu_j \le N` for all $`j`, the mixed pairs number
+$`\sum_i \sum_j (\mu_j - \mu_i)`. -/
 private theorem sum_numMixed (hmh : m.Coprime h) {N : ℕ} (hN : ∀ j, μ j ≤ N) :
     ∑ v ∈ range N, E.numMixed v = ∑ i, ∑ j, (μ j - μ i) := by
   -- At level `v`, the staying residues number `#{j | v < μⱼ}` and the moving ones `#{i | μᵢ ≤ v}`.
@@ -481,8 +494,9 @@ private theorem sum_numMixed (hmh : m.Coprime h) {N : ℕ} (hN : ∀ j, μ j ≤
 /-! ### Overtakings -/
 
 omit [NeZero h] in
-/-- If the representatives of `r` and `s` start in one order and end at level `N` in the other,
-then at some level below `N` the representative of `r` overtakes that of `s`. -/
+/-- If the representatives of {lean}`r` and {lean}`s` start in one order and end at level {lean}`N`
+in the other, then at some level below {lean}`N` the representative of {lean}`r` overtakes that of
+{lean}`s`. -/
 private theorem exists_overtake (hmh : m.Coprime h) {N : ℕ} {r s : ZMod h}
     (h₀ : E.levelRep 0 r < E.levelRep 0 s) (hN : E.levelRep N s < E.levelRep N r) :
     ∃ v < N, (E.φ (E.levelRep v s) ≠ v ∧ E.φ (E.levelRep v r) = v) ∧
@@ -506,8 +520,9 @@ private theorem exists_overtake (hmh : m.Coprime h) {N : ℕ} {r s : ZMod h}
     simp only [hr, hs, ↓reduceIte, ne_eq, not_true_eq_false, not_false_eq_true, true_and,
       and_true, false_and] at hv' hne ⊢ <;> omega
 
-/-- If every level-`N` representative is the translate by `N h - m` of the level-`0`
-representative of the next residue class, then at least `h - 1` overtakings occur below `N`. -/
+/-- If every level-{lean}`N` representative is the translate by $`N h - m` of the level-$`0`
+representative of the next residue class, then at least $`h - 1` overtakings occur below {lean}`N`.
+-/
 private theorem le_sum_numOvertake (hmh : m.Coprime h) {N : ℕ}
     (hN : ∀ r : ZMod h, E.levelRep N r = E.levelRep 0 (r + m) + (N * h - m)) :
     h - 1 ≤ ∑ v ∈ range N, E.numOvertake v := by
@@ -543,9 +558,10 @@ omit [NeZero h]
 
 /-! ### Viehmann's bound -/
 
-/-- **Viehmann's bound on chart index sets** ([Vie06, Theorem 5.3]): for `m` coprime to `h`,
-every extended semi-module for `μ` satisfies `2 |V| + (h - 1) ≤ ∑ᵢ ∑ⱼ (μⱼ - μᵢ)`, where the
-differences are truncated at `0`, so that the right side sums `|μᵢ - μⱼ|` over the pairs `i < j`.
+/-- *Viehmann's bound on chart index sets* (\[Vie06, Theorem 5.3\]): for {lean}`m` coprime to
+{lean}`h`, every extended semi-module for {lean}`μ` satisfies
+$`2 |V| + (h - 1) \le \sum_i \sum_j (\mu_j - \mu_i)`, where the differences are truncated at $`0`,
+so that the right side sums $`|\mu_i - \mu_j|` over the pairs $`i < j`.
 -/
 theorem two_mul_ncard_chartIndices_add_le (hmh : m.Coprime h) (E : ExtendedSemiModule m h μ) :
     2 * E.chartIndices.ncard + (h - 1) ≤ ∑ i, ∑ j, (μ j - μ i) := by
@@ -574,10 +590,11 @@ theorem two_mul_ncard_chartIndices_add_le (hmh : m.Coprime h) (E : ExtendedSemiM
   have hover := E.le_sum_numOvertake hmh h₃
   omega
 
-/-- **Viehmann's bound on chart index sets** for increasing `μ` ([Vie06, Theorem 5.3]): for `m`
-coprime to `h`, the chart index set `V` of every extended semi-module for `μ` is finite and
-`2 |V| ≤ ∑ᵢ (2i + 1 - h) μᵢ - (h - 1)`; that is, `|V| ≤ ⟨ρ, μ - ν⟩ - (h - 1) / 2` in Viehmann's
-increasing convention, where `⟨ρ, ν⟩ = 0` for the slope `ν = (m / h, …, m / h)`. -/
+/-- *Viehmann's bound on chart index sets* for increasing {lean}`μ` (\[Vie06, Theorem 5.3\]): for
+{lean}`m` coprime to {lean}`h`, the chart index set $`V` of every extended semi-module for {lean}`μ`
+is finite and $`2 |V| \le \sum_i (2i + 1 - h) \mu_i - (h - 1)`; that is,
+$`|V| \le \langle\rho, \mu - \nu\rangle - (h - 1) / 2` in Viehmann's increasing convention, where
+$`\langle\rho, \nu\rangle = 0` for the slope $`\nu = (m / h, \ldots, m / h)`. -/
 theorem chartIndices_bound (hmh : m.Coprime h) (hμ : Monotone μ) (E : ExtendedSemiModule m h μ) :
     E.chartIndices.Finite ∧
       2 * (E.chartIndices.ncard : ℤ) ≤

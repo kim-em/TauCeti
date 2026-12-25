@@ -20,53 +20,58 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Model
 import TauCeti.NumberTheory.NumberField.Quadratic.Radicand
 import TauCeti.NumberTheory.NumberField.Quadratic.Siegel
 import TauCeti.NumberTheory.QuadraticOrder.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Imaginary quadratic fields of bounded class number
 
-By Siegel's theorem, an imaginary quadratic field of class number at most `B` has discriminant
-bounded in terms of `B` (`TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`). This
-file draws the finiteness consequences, in the three usual parametrizations of imaginary quadratic
-fields:
+By Siegel's theorem, an imaginary quadratic field of class number at most $`B` has discriminant
+bounded in terms of $`B` ({name}`TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`).
+This file draws the finiteness consequences, in the three usual parametrizations of imaginary
+quadratic fields:
 
-* by negative fundamental discriminants `-n`, through the model `ℚ(√(-n))`, whose discriminant is
-  `-n` (`QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr`);
-* by negative squarefree radicands `-n`, through the same model, whose discriminant is `-n` or
-  `-4n`;
-* up to `ℚ`-algebra isomorphism: every imaginary quadratic field is isomorphic to `ℚ(√(-n))` for a
-  unique squarefree `n` (`NumberField.existsUnique_neg_squarefree_algEquiv`), and isomorphic fields
-  have the same class number.
+* by negative fundamental discriminants $`-n`, through the model $`\mathbb{Q}(\sqrt{-n})`, whose
+  discriminant is $`-n` ({name}`QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr`);
+* by negative squarefree radicands $`-n`, through the same model, whose discriminant is $`-n` or
+  $`-4n`;
+* up to $`\mathbb{Q}`-algebra isomorphism: every imaginary quadratic field is isomorphic to
+  $`\mathbb{Q}(\sqrt{-n})` for a unique squarefree $`n`
+  ({name}`NumberField.existsUnique_neg_squarefree_algEquiv`), and isomorphic fields have the same
+  class number.
 
-Equivalently, the class number `h(-n)` of a negative fundamental discriminant `-n`, which is the
-number of primitive reduced forms of discriminant `-n`
-(`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`), tends to infinity with
-`n`, and each value of the class number is taken by only finitely many fundamental discriminants.
-All bounds here are ineffective, because the constant in Siegel's theorem is.
+Equivalently, the class number $`h(-n)` of a negative fundamental discriminant $`-n`, which is the
+number of primitive reduced forms of discriminant $`-n`
+({name}`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`), tends to infinity
+with $`n`, and each value of the class number is taken by only finitely many fundamental
+discriminants. All bounds here are ineffective, because the constant in Siegel's theorem is.
 
-The field `ℚ(√-163)` of class number one shows how far the constants of Siegel's bounds are
-constrained: a discriminant bound valid for class number one is at least `163`, and the constant
-`C` of `h(K) ≥ C |disc K| ^ (1 / 2 - ε)` is at most `163 ^ (ε - 1 / 2)`.
+The field $`\mathbb{Q}(\sqrt{-}163)` of class number one shows how far the constants of Siegel's
+bounds are constrained: a discriminant bound valid for class number one is at least $`163`, and the
+constant $`C` of $`h(K) \ge C \lvert \operatorname{disc}(K) \rvert^{1 / 2 - \varepsilon}` is at most
+$`163^{\varepsilon - 1 / 2}`.
 
 ## Main results
 
-* `TauCeti.NumberField.finite_setOf_isFundamentalDiscr_classNumber_le`: there are finitely many
-  negative fundamental discriminants `-n` with `h(ℚ(√(-n))) ≤ B`.
-* `TauCeti.NumberField.finite_setOf_isFundamentalDiscr_classNumber_eq`: the same for
-  `h(ℚ(√(-n))) = h`.
-* `TauCeti.NumberField.finite_setOf_squarefree_classNumber_le`: there are finitely many
-  squarefree `n > 0` with `h(ℚ(√(-n))) ≤ B`.
-* `TauCeti.NumberField.exists_finset_nonempty_algEquiv_of_classNumber_le`: the imaginary quadratic
-  fields of class number at most `B` lie in finitely many isomorphism classes.
-* `TauCeti.NumberField.tendsto_card_primitiveReducedForms_atTop`: `h(-n) → ∞` as `n → ∞` through
-  the fundamental discriminants `-n`.
-* `TauCeti.NumberField.le_of_forall_abs_discr_le_of_classNumber_le_one`,
-  `TauCeti.NumberField.le_rpow_of_forall_mul_rpow_le_classNumber`: the constraints on the
-  constants imposed by `ℚ(√-163)`.
+* {forward}`TauCeti.NumberField.finite_setOf_isFundamentalDiscr_classNumber_le`: there are finitely
+  many negative fundamental discriminants $`-n` with $`h(\mathbb{Q}(\sqrt{-n})) \le B`.
+* {forward}`TauCeti.NumberField.finite_setOf_isFundamentalDiscr_classNumber_eq`: the same for
+  $`h(\mathbb{Q}(\sqrt{-n})) = h`.
+* {forward}`TauCeti.NumberField.finite_setOf_squarefree_classNumber_le`: there are finitely many
+  squarefree $`n > 0` with $`h(\mathbb{Q}(\sqrt{-n})) \le B`.
+* {forward}`TauCeti.NumberField.exists_finset_nonempty_algEquiv_of_classNumber_le`: the imaginary
+  quadratic fields of class number at most $`B` lie in finitely many isomorphism classes.
+* {forward}`TauCeti.NumberField.tendsto_card_primitiveReducedForms_atTop`: $`h(-n) \to \infty` as
+  $`n \to \infty` through the fundamental discriminants $`-n`.
+* {forward}`TauCeti.NumberField.le_of_forall_abs_discr_le_of_classNumber_le_one`,
+  {forward}`TauCeti.NumberField.le_rpow_of_forall_mul_rpow_le_classNumber`: the constraints on the
+  constants imposed by $`\mathbb{Q}(\sqrt{-}163)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 21.
-* D. A. Cox, *Primes of the Form x² + ny²*, §2 and §7.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 21.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2 and §7.
 -/
 
 public section
@@ -76,8 +81,8 @@ open scoped Finset
 
 namespace TauCeti.NumberField
 
-/-- For every `B` there is `N` such that the model `ℚ(√(-n))` has `|disc| ≤ N` whenever its class
-number is at most `B`. -/
+/-- For every {lean}`B` there is $`N` such that the model $`\mathbb{Q}(\sqrt{-n})` has
+$`\lvert \operatorname{disc} \rvert \le N` whenever its class number is at most {lean}`B`. -/
 private theorem exists_natAbs_discr_le (B : ℕ) : ∃ N : ℕ, ∀ (n : ℕ) [NeZero n],
     classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) ≤ B →
       (discr (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0)).natAbs ≤ N := by
@@ -88,9 +93,9 @@ private theorem exists_natAbs_discr_le (B : ℕ) : ∃ N : ℕ, ∀ (n : ℕ) [N
   rw [Nat.cast_natAbs, Int.cast_abs]
   exact hC _ (QuadraticAlgebra.finrank_eq_two _ _) hB
 
-/-- **Finitely many fundamental discriminants of bounded class number.** For every `B`, only
-finitely many negative fundamental discriminants `-n` have `h(ℚ(√(-n))) ≤ B`. The proof goes
-through Siegel's theorem and gives no bound on the size of this set. -/
+/-- *Finitely many fundamental discriminants of bounded class number.* For every {lean}`B`, only
+finitely many negative fundamental discriminants $`-n` have $`h(\mathbb{Q}(\sqrt{-n})) \le B`. The
+proof goes through Siegel's theorem and gives no bound on the size of this set. -/
 theorem finite_setOf_isFundamentalDiscr_classNumber_le (B : ℕ) :
     {n : ℕ | ∃ _ : NeZero n, Int.IsFundamentalDiscr (-n) ∧
       classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) ≤ B}.Finite := by
@@ -100,16 +105,16 @@ theorem finite_setOf_isFundamentalDiscr_classNumber_le (B : ℕ) :
   rwa [QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr.mpr hD, Int.natAbs_neg,
     Int.natAbs_natCast] at this
 
-/-- **Each class number is taken finitely often.** For every `h`, only finitely many negative
-fundamental discriminants `-n` have `h(ℚ(√(-n))) = h`. -/
+/-- *Each class number is taken finitely often.* For every {lean}`h`, only finitely many negative
+fundamental discriminants $`-n` have $`h(\mathbb{Q}(\sqrt{-n})) = h`. -/
 theorem finite_setOf_isFundamentalDiscr_classNumber_eq (h : ℕ) :
     {n : ℕ | ∃ _ : NeZero n, Int.IsFundamentalDiscr (-n) ∧
       classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) = h}.Finite :=
   (finite_setOf_isFundamentalDiscr_classNumber_le h).subset fun _ ⟨hn, hD, he⟩ ↦ ⟨hn, hD, he.le⟩
 
-/-- **Finitely many squarefree radicands of bounded class number.** For every `B`, only finitely
-many squarefree `n > 0` have `h(ℚ(√(-n))) ≤ B`. The discriminant of `ℚ(√(-n))` is `-n` or `-4n`,
-so this follows from Siegel's discriminant bound. -/
+/-- *Finitely many squarefree radicands of bounded class number.* For every {lean}`B`, only finitely
+many squarefree $`n > 0` have $`h(\mathbb{Q}(\sqrt{-n})) \le B`. The discriminant of
+$`\mathbb{Q}(\sqrt{-n})` is $`-n` or $`-4n`, so this follows from Siegel's discriminant bound. -/
 theorem finite_setOf_squarefree_classNumber_le (B : ℕ) :
     {n : ℕ | ∃ _ : NeZero n, Squarefree n ∧
       classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) ≤ B}.Finite := by
@@ -122,9 +127,9 @@ theorem finite_setOf_squarefree_classNumber_le (B : ℕ) :
       Int.natAbs_neg, Int.natAbs_natCast]
     exact Nat.le_mul_of_pos_left n (by decide)
 
-/-- **Finitely many imaginary quadratic fields of bounded class number.** For every `B` there is a
-finite set `S` such that every imaginary quadratic field of class number at most `B` is isomorphic
-to `ℚ(√(-n))` for some `n ∈ S`. -/
+/-- *Finitely many imaginary quadratic fields of bounded class number.* For every {lean}`B` there is
+a finite set $`S` such that every imaginary quadratic field of class number at most {lean}`B` is
+isomorphic to $`\mathbb{Q}(\sqrt{-n})` for some $`n \in S`. -/
 theorem exists_finset_nonempty_algEquiv_of_classNumber_le (B : ℕ) :
     ∃ S : Finset ℕ, ∀ (K : Type*) [Field K] [NumberField K] [IsTotallyComplex K],
       finrank ℚ K = 2 → classNumber K ≤ B →
@@ -138,10 +143,11 @@ theorem exists_finset_nonempty_algEquiv_of_classNumber_le (B : ℕ) :
   exact ⟨inferInstance, by simpa using Int.squarefree_natAbs.mpr hsf,
     (RingEquiv.classNumber_eq e.toRingEquiv).symm.trans_le hB⟩
 
-/-- **Siegel: the class number tends to infinity.** As `n → ∞` through the negative fundamental
-discriminants `-n`, the class number `h(-n)`, the number of primitive reduced forms of
-discriminant `-n`, tends to infinity. For fundamental `-n` this is the class number of
-`ℚ(√(-n))` (`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`). -/
+/-- *Siegel: the class number tends to infinity.* As $`n \to \infty` through the negative
+fundamental discriminants $`-n`, the class number $`h(-n)`, the number of primitive reduced forms of
+discriminant $`-n`, tends to infinity. For fundamental $`-n` this is the class number of
+$`\mathbb{Q}(\sqrt{-n})`
+({name}`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`). -/
 theorem tendsto_card_primitiveReducedForms_atTop :
     Tendsto (fun n ↦ #(primitiveReducedForms n))
       (atTop ⊓ 𝓟 {n | Int.IsFundamentalDiscr (-n)}) atTop := by
@@ -154,7 +160,8 @@ theorem tendsto_card_primitiveReducedForms_atTop :
   by_contra! h
   exact (hN ⟨inferInstance, hD, h.le⟩).not_gt hn
 
-/-- The model `ℚ(√-163)` is totally complex, with discriminant `-163` and class number one. -/
+/-- The model $`\mathbb{Q}(\sqrt{-}163)` is totally complex, with discriminant $`-163` and class
+number one. -/
 private theorem isTotallyComplex_and_discr_and_classNumber_neg_one_hundred_sixty_three :
     IsTotallyComplex (QuadraticAlgebra ℚ ((-(163 : ℕ) : ℤ) : ℚ) 0) ∧
       discr (QuadraticAlgebra ℚ ((-(163 : ℕ) : ℤ) : ℚ) 0) = -163 ∧
@@ -165,9 +172,10 @@ private theorem isTotallyComplex_and_discr_and_classNumber_neg_one_hundred_sixty
     (isFundamentalDiscr_neg_of_mem_heegnerDiscriminants hmem),
     classNumber_neg_eq_one_of_mem_heegnerDiscriminants hmem⟩
 
-/-- **A discriminant bound for class number one is at least `163`.** If every imaginary quadratic
-field of class number one has `|disc K| ≤ C`, as `imaginary_discr_bounded_of_classNumber_le` gives
-for `B = 1`, then `163 ≤ C`, because `ℚ(√-163)` has class number one. -/
+/-- *A discriminant bound for class number one is at least $`163`.* If every imaginary quadratic
+field of class number one has $`\lvert \operatorname{disc}(K) \rvert \le C`, as
+{name}`imaginary_discr_bounded_of_classNumber_le` gives for $`B = 1`, then $`163 \le C`, because
+$`\mathbb{Q}(\sqrt{-}163)` has class number one. -/
 theorem le_of_forall_abs_discr_le_of_classNumber_le_one {C : ℝ}
     (h : ∀ (K : Type) [Field K] [NumberField K] [IsTotallyComplex K], finrank ℚ K = 2 →
       classNumber K ≤ 1 → |(discr K : ℝ)| ≤ C) : 163 ≤ C := by
@@ -178,10 +186,11 @@ theorem le_of_forall_abs_discr_le_of_classNumber_le_one {C : ℝ}
   norm_num at this
   exact this
 
-/-- **The constant of Siegel's class-number bound is at most `163 ^ (ε - 1 / 2)`.** If every
-imaginary quadratic field has `C |disc K| ^ (1 / 2 - ε) ≤ h(K)`, as
-`imaginary_classNumber_lower_bound` gives, then `C ≤ 163 ^ (ε - 1 / 2)`, because `ℚ(√-163)` has
-class number one. -/
+/-- *The constant of Siegel's class-number bound is at most $`163^{\varepsilon - 1 / 2}`.* If every
+imaginary quadratic field has
+$`C \lvert \operatorname{disc}(K) \rvert^{1 / 2 - \varepsilon} \le h(K)`, as
+{name}`imaginary_classNumber_lower_bound` gives, then $`C \le 163^{\varepsilon - 1 / 2}`, because
+$`\mathbb{Q}(\sqrt{-}163)` has class number one. -/
 theorem le_rpow_of_forall_mul_rpow_le_classNumber {ε C : ℝ}
     (h : ∀ (K : Type) [Field K] [NumberField K] [IsTotallyComplex K], finrank ℚ K = 2 →
       C * |(discr K : ℝ)| ^ (1 / 2 - ε) ≤ classNumber K) : C ≤ 163 ^ (ε - 1 / 2) := by

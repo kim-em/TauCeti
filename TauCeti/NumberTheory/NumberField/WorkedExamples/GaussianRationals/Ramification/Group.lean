@@ -10,42 +10,51 @@ public import TauCeti.RingTheory.Ideal.RamificationGroup
 import TauCeti.RingTheory.Ideal.Inertia
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dyadic ramification groups of `ℚ(i)`
+# The dyadic ramification groups of $`\mathbb{Q}(i)`
 
-For `K` generated over `ℚ` by an algebraic integer `θ` with `minpoly ℤ θ = X² + 1`, let `𝔭` be
-the prime of `𝓞 K` above `2`, and let `G_i` be its ramification groups in `Gal(K/ℚ)`, the
-elements acting trivially on `𝓞 K ⧸ 𝔭 ^ (i + 1)`. This file computes the whole filtration:
+For $`K` generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 + 1`, let $`\mathfrak{p}` be the prime of
+$`\mathcal{O} K` above $`2`, and let $`G_i` be its ramification groups in
+$`\operatorname{Gal}(K/\mathbb{Q})`, the elements acting trivially on
+$`\mathcal{O} K / \mathfrak{p}^{i + 1}`. This file computes the whole filtration:
 
-`G_0 = G_1 = Gal(K/ℚ) ≅ ℤ/2`, and `G_i = 1` for `i ≥ 2`.
+$`G_0 = G_1 = \operatorname{Gal}(K/\mathbb{Q}) \cong \mathbb{Z}/2`, and $`G_i = 1` for $`i \ge 2`.
 
-Every automorphism sends `θ` to a square root of `−1`, so to `θ` or `−θ`
-(`TauCeti.NumberField.smul_gen_eq_or_eq_neg`), and `𝓞 K = ℤ[θ]`, so
-by Serre's criterion (`TauCeti.Ideal.mem_inertia_iff_of_adjoin_singleton_eq_top`) an
-automorphism `σ` lies in `G_i` exactly when `σ θ − θ ∈ 𝔭 ^ (i + 1)`. For the conjugation
-`σ θ − θ = −2θ` generates `(2) = 𝔭²`, which lies in `𝔭²` but not in `𝔭³`.
+Every automorphism sends $`\theta` to a square root of $`-1`, so to $`\theta` or $`-\theta`
+({name}`TauCeti.NumberField.smul_gen_eq_or_eq_neg`), and $`\mathcal{O} K = \mathbb{Z}[\theta]`, so
+by Serre's criterion ({name}`TauCeti.Ideal.mem_inertia_iff_of_adjoin_singleton_eq_top`) an
+automorphism $`\sigma` lies in $`G_i` exactly when
+$`\sigma \theta - \theta \in \mathfrak{p}^{i + 1}`. For the conjugation
+$`\sigma \theta - \theta = -2\theta` generates $`(2) = \mathfrak{p}^2`, which lies in
+$`\mathfrak{p}^2` but not in $`\mathfrak{p}^3`.
 
-The two nontrivial groups `G_0` and `G_1` contribute `1` each to Hilbert's formula
-`v_𝔭(𝔡) = Σ_{i ≥ 0} (#G_i − 1)`, which gives back the different exponent `v_𝔭(𝔡) = 2`
-(`TauCeti.NumberField.GaussianRationals.multiplicity_differentIdeal_eq_two`). The jump of the
-filtration is at `1`, not `0`: the prime is wildly ramified, so `G_1`, a `2`-group, is not
+The two nontrivial groups $`G_0` and $`G_1` contribute $`1` each to Hilbert's formula
+$`v_{\mathfrak{p}}(\mathfrak{d}) = \sum_{i \ge 0} (\#G_i - 1)`, which gives back the different
+exponent $`v_{\mathfrak{p}}(\mathfrak{d}) = 2`
+({name}`TauCeti.NumberField.GaussianRationals.multiplicity_differentIdeal_eq_two`). The jump of the
+filtration is at $`1`, not $`0`: the prime is wildly ramified, so $`G_1`, a $`2`-group, is not
 trivial.
 
 ## Main results
 
-* `TauCeti.NumberField.GaussianRationals.mem_ramificationGroup_iff`: `σ ∈ G_i` exactly when
-  `σ = 1` or `i ≤ 1`.
-* `TauCeti.NumberField.GaussianRationals.ramificationGroup_eq_top` and
-  `ramificationGroup_eq_bot`: `G_i = Gal(K/ℚ)` for `i ≤ 1`, and `G_i = 1` for `i ≥ 2`.
-* `TauCeti.NumberField.GaussianRationals.card_ramificationGroup_eq_two_of_le_one`:
-  `#G_0 = #G_1 = 2`.
-* `TauCeti.NumberField.GaussianRationals.finsum_card_ramificationGroup_sub_one_eq_two`: the sum
-  `Σ_{i ≥ 0} (#G_i − 1)` of Hilbert's formula equals `2`, the known different exponent.
+* {forward}`TauCeti.NumberField.GaussianRationals.mem_ramificationGroup_iff`: $`\sigma \in G_i`
+  exactly when $`\sigma = 1` or $`i \le 1`.
+* {forward}`TauCeti.NumberField.GaussianRationals.ramificationGroup_eq_top` and
+  {forward (full := TauCeti.NumberField.GaussianRationals.ramificationGroup_eq_bot)}`ramificationGroup_eq_bot`:
+  $`G_i = \operatorname{Gal}(K/\mathbb{Q})` for $`i \le 1`, and $`G_i = 1` for $`i \ge 2`.
+* {forward}`TauCeti.NumberField.GaussianRationals.card_ramificationGroup_eq_two_of_le_one`:
+  $`\#G_0 = \#G_1 = 2`.
+* {forward}`TauCeti.NumberField.GaussianRationals.finsum_card_ramificationGroup_sub_one_eq_two`: the
+  sum $`\sum_{i \ge 0} (\#G_i - 1)` of Hilbert's formula equals $`2`, the known different exponent.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1.
 -/
 
 public section
@@ -61,7 +70,7 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
 include hmin hgen
 
-/-- `2` lies in `𝔭 ^ n` exactly when `n ≤ 2`, since `(2) = 𝔭²`. -/
+/-- $`2` lies in $`\mathfrak{p}^n` exactly when $`n \le 2`, since $`(2) = \mathfrak{p}^2`. -/
 private theorem two_mem_pow_iff {n : ℕ} : (2 : 𝓞 K) ∈ 𝔭 ^ n ↔ n ≤ 2 := by
   have hsq : 𝔭 ^ 2 = span {2} := by
     rw [← map_span_two_eq_sq hmin hgen 𝔭, map_span, Set.image_singleton, map_ofNat]
@@ -75,12 +84,12 @@ private theorem two_mem_pow_iff {n : ℕ} : (2 : 𝓞 K) ∈ 𝔭 ^ n ↔ n ≤ 
     exact pow_le_pow_right (by omega) h
   exact (pow_succ_lt_pow h𝔭 2).not_ge hle
 
-/-- **The dyadic ramification filtration of `ℚ(i)`.** An automorphism `σ` lies in the `i`-th
-ramification group of the prime above `2` exactly when `σ = 1` or `i ≤ 1`.
+/-- *The dyadic ramification filtration of $`\mathbb{Q}(i)`.* An automorphism {lean}`σ` lies in the
+{lean}`i`-th ramification group of the prime above $`2` exactly when $`\sigma = 1` or $`i \le 1`.
 
-Use `simp [mem_ramificationGroup_iff hmin hgen 𝔭]` to simplify membership. The generator `θ`
-does not occur in the membership expression, so `simp` cannot infer it to apply this theorem
-as a global rule, regardless of priority. -/
+Use {tactic}`simp [mem_ramificationGroup_iff hmin hgen 𝔭]` to simplify membership. The generator
+{lean}`θ` does not occur in the membership expression, so {tactic}`simp` cannot infer it to apply
+this theorem as a global rule, regardless of priority. -/
 theorem mem_ramificationGroup_iff {i : ℕ} {σ : K ≃ₐ[ℚ] K} :
     σ ∈ 𝔭.ramificationGroup (K ≃ₐ[ℚ] K) i ↔ σ = 1 ∨ i ≤ 1 := by
   -- Instance search does not find that the Galois action on `𝓞 K` commutes with `ℤ`.
@@ -108,30 +117,32 @@ theorem mem_ramificationGroup_iff {i : ℕ} {σ : K ≃ₐ[ℚ] K} :
     simp only [hσ, false_or]
     omega
 
-/-- **The ramification groups `G_0` and `G_1` of the prime above `2` are the whole Galois group
-of `ℚ(i)`.** -/
+/-- *The ramification groups $`G_0` and $`G_1` of the prime above $`2` are the whole Galois group
+of $`\mathbb{Q}(i)`.* -/
 theorem ramificationGroup_eq_top {i : ℕ} (hi : i ≤ 1) :
     𝔭.ramificationGroup (K ≃ₐ[ℚ] K) i = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ (mem_ramificationGroup_iff hmin hgen 𝔭).2 (.inr hi)
 
-/-- **The ramification groups `G_i` of the prime above `2` in `ℚ(i)` are trivial for
-`i ≥ 2`.** -/
+/-- *The ramification groups $`G_i` of the prime above $`2` in $`\mathbb{Q}(i)` are trivial for
+$`i \ge 2`.* -/
 theorem ramificationGroup_eq_bot {i : ℕ} (hi : 2 ≤ i) :
     𝔭.ramificationGroup (K ≃ₐ[ℚ] K) i = ⊥ :=
   (Subgroup.eq_bot_iff_forall _).2 fun _ hσ ↦
     ((mem_ramificationGroup_iff hmin hgen 𝔭).1 hσ).resolve_right (by omega)
 
-/-- **`G_0 = G_1 ≅ ℤ/2`**: the ramification groups `G_0` and `G_1` of the prime above `2` in
-`ℚ(i)` have order `2`. -/
+/-- *$`G_0 = G_1 \cong \mathbb{Z}/2`*: the ramification groups $`G_0` and $`G_1` of the prime above
+$`2` in $`\mathbb{Q}(i)` have order $`2`. -/
 theorem card_ramificationGroup_eq_two_of_le_one {i : ℕ} (hi : i ≤ 1) :
     Nat.card (𝔭.ramificationGroup (K ≃ₐ[ℚ] K) i) = 2 := by
   have : Algebra.IsQuadraticExtension ℚ K := ⟨finrank_eq_two hmin hgen⟩
   rw [ramificationGroup_eq_top hmin hgen 𝔭 hi, Subgroup.card_top, IsGalois.card_aut_eq_finrank,
     finrank_eq_two hmin hgen]
 
-/-- **Hilbert's different formula, checked in `ℚ(i)`**: the sum `Σ_{i ≥ 0} (#G_i − 1)` over the
-ramification groups of the prime above `2` is the different exponent `v_𝔭(𝔡) = 2`, as the
-general `multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one` predicts. -/
+/-- *Hilbert's different formula, checked in $`\mathbb{Q}(i)`*: the sum
+$`\sum_{i \ge 0} (\#G_i - 1)` over the ramification groups of the prime above $`2` is the different
+exponent $`v_{\mathfrak{p}}(\mathfrak{d}) = 2`, as the general
+{name (full := IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one)}`multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one`
+predicts. -/
 theorem finsum_card_ramificationGroup_sub_one_eq_two :
     ∑ᶠ i : ℕ, (Nat.card (𝔭.ramificationGroup (K ≃ₐ[ℚ] K) i) - 1) = 2 := by
   have : Algebra.IsQuadraticExtension ℚ K := ⟨finrank_eq_two hmin hgen⟩

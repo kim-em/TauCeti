@@ -7,23 +7,27 @@ module
 
 public import Mathlib.NumberTheory.Padics.MahlerBasis
 public import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic binomial series depends continuously on its exponent
+# The $`p`-adic binomial series depends continuously on its exponent
 
-For a `p`-adic integer `u`, the binomial series `(1 + X) ^ u = ∑ₖ (u choose k) Xᵏ` is a power
-series over any semiring `A` with a scalar action of `ℤ_[p]`. Its coefficients
-`u ↦ (u choose k) • 1` are continuous functions of `u` (`PadicInt.continuous_choose`) as soon as
-the scalar action is continuous, so for the product topology on `A⟦X⟧` the series itself depends
-continuously on `u`. This is the continuity that lets an identity between `(1 + X) ^ u` and a
-`p`-adic power, valid for natural exponents, be extended to all `p`-adic exponents by density of
-`ℕ` in `ℤ_[p]`.
+For a $`p`-adic integer $`u`, the binomial series $`(1 + X)^u = \sum_k \binom{u}{k} X^k` is a power
+series over any semiring $`A` with a scalar action of $`\mathbb{Z}_p`. Its coefficients
+$`u \mapsto \binom{u}{k} \cdot 1` are continuous functions of $`u`
+({name}`PadicInt.continuous_choose`) as soon as the scalar action is continuous, so for the product
+topology on {forward_lean (ns := PowerSeries)}`A⟦X⟧` the series itself depends continuously on $`u`.
+This is the continuity that lets an identity between $`(1 + X)^u` and a $`p`-adic power, valid for
+natural exponents, be extended to all $`p`-adic exponents by density of $`\mathbb{N}` in
+$`\mathbb{Z}_p`.
 
 ## Main results
 
-* `PadicInt.continuous_binomialSeries`: `u ↦ binomialSeries A u` is continuous for the product
-  topology on `A⟦X⟧`.
-* `Continuous.powerSeries_subst_binomialSeries_sub_one`: binomial substitution depends
+* {forward}`PadicInt.continuous_binomialSeries`: $`u \mapsto \operatorname{binomialSeries}(A, u)` is
+  continuous for the product topology on {forward_lean (ns := PowerSeries)}`A⟦X⟧`.
+* {forward}`Continuous.powerSeries_subst_binomialSeries_sub_one`: binomial substitution depends
   continuously on both the exponent and the outer series, in any topological p-adic algebra
   with continuous scalar action. This permits dilation identities to extend from natural to
   p-adic parameters.
@@ -38,8 +42,9 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **The binomial series `(1 + X) ^ u` is a continuous function of the exponent `u ∈ ℤ_[p]`**, for
-the product topology on `A⟦X⟧`: each coefficient `u ↦ (u choose k) • 1` is continuous. -/
+/-- *The binomial series $`(1 + X)^u` is a continuous function of the exponent
+$`u \in \mathbb{Z}_p`*, for the product topology on {lean}`A⟦X⟧`: each coefficient
+$`u \mapsto \binom{u}{k} \cdot 1` is continuous. -/
 theorem continuous_binomialSeries {A : Type*} [Semiring A] [SMul ℤ_[p] A] [TopologicalSpace A]
     [ContinuousSMul ℤ_[p] A] :
     Continuous fun u : ℤ_[p] ↦ binomialSeries A u := by
@@ -50,8 +55,8 @@ theorem continuous_binomialSeries {A : Type*} [Semiring A] [SMul ℤ_[p] A] [Top
 
 end PadicInt
 
-/-- Binomial substitution `F s ↦ (F s)((1 + X) ^ (a s) - 1)` depends continuously on both the
-exponent `a s` and an independently varying outer series `F s`, for the coefficientwise
+/-- Binomial substitution $`F s \mapsto (F s)((1 + X)^{a s} - 1)` depends continuously on both the
+exponent $`a(s)` and an independently varying outer series $`F(s)`, for the coefficientwise
 topologies. -/
 theorem Continuous.powerSeries_subst_binomialSeries_sub_one {p : ℕ} [Fact p.Prime]
     {R S A : Type*} [CommRing R] [TopologicalSpace R] [CommRing S] [TopologicalSpace S]

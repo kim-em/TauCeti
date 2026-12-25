@@ -20,26 +20,32 @@ import TauCeti.NumberTheory.Padics.BilinearForm.SignWalking
 import TauCeti.NumberTheory.Padics.BilinearForm.Unimodular
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compartment normalization for dyadic Jordan splittings
 
-A *compartment* of a dyadic Jordan splitting `N` is a block `Finset.Icc c d` of consecutive type-I
-(odd) constituents. Elementary moves supported inside the compartment — adjacent odd-odd sign
-walking, adjacent oddity fusion, and distance-two sign walking — preserve the compartment sign
-product `∏ i ∈ Finset.Icc c d, h.constituentSign i` and the sign-weighted oddity sum modulo `8`
-(`LinearMap.BilinForm.compartmentSignedOddity`).
+A _compartment_ of a dyadic Jordan splitting $`N` is a block
+{forward_lean (ns := LinearMap.BilinForm)}`Finset.Icc (c : ℕ) d` of consecutive type-I (odd)
+constituents. Elementary moves supported inside the compartment — adjacent odd-odd sign walking,
+adjacent oddity fusion, and distance-two sign walking — preserve the compartment sign product
+$`\prod_{i \in [c, d]} \operatorname{constituentSign}_h(i)` and the sign-weighted oddity sum modulo
+$`8` ({name}`LinearMap.BilinForm.compartmentSignedOddity`).
 
 This file proves that these two invariants are complete for a compartment
-(`LinearMap.BilinForm.IsJordanSplitting.exists_constituentSign_and_oddity_eq_on_Icc`): elementary
-moves inside `Finset.Icc c d` normalize the first splitting to match the signs and oddities of the
-second at every index in `Finset.Icc c d` without changing any constituent outside `Finset.Icc c d`.
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_constituentSign_and_oddity_eq_on_Icc`):
+elementary moves inside {forward_lean (ns := LinearMap.BilinForm)}`Finset.Icc (c : ℕ) d` normalize
+the first splitting to match the signs and oddities of the second at every index in
+{forward_lean (ns := LinearMap.BilinForm)}`Finset.Icc (c : ℕ) d` without changing any constituent
+outside {forward_lean (ns := LinearMap.BilinForm)}`Finset.Icc (c : ℕ) d`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*, §4.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_, §4.
 -/
 
 public section
@@ -56,23 +62,26 @@ section CompartmentState
 private abbrev State := Bool × ZMod (2 ^ 3)
 private abbrev PairState := State × State
 
-/-- Sum of `4` modulo `8` over negative-sign indices in `Finset.Icc c d`, encoding the parity of
-the compartment sign product in `ZMod 8`. -/
+/-- Sum of $`4` modulo $`8` over negative-sign indices in {lean}`Finset.Icc c d`, encoding the
+parity of the compartment sign product in {lean}`ZMod 8`. -/
 private def compS (s : ℕ → Bool) (c d : ℕ) : ZMod (2 ^ 3) :=
   ∑ i ∈ Finset.Icc c d, if s i then (4 : ZMod (2 ^ 3)) else 0
 
-/-- Classification of the rank `n ≥ 1` of a type-I constituent: `0` (`n = 1`), `1` (`n = 2`),
-`2` (`n ≥ 3` odd), `3` (`n ≥ 4` even). -/
+/-- Classification of the rank $`n \ge 1` of a type-I constituent: $`0` ($`n = 1`), $`1` ($`n = 2`),
+$`2` ($`n \ge 3` odd), $`3` ($`n \ge 4` even). -/
 private def rankClass (n : ℕ) : Fin 4 :=
   if n = 1 then 0 else if n = 2 then 1 else if n % 2 = 1 then 2 else 3
 
-/-- Admissible `(s, t)` pairs (where `s = true` encodes sign `-1` and `t` is the oddity in `ZMod 8`)
-for a type-I unimodular form `diag(u₁, …, uₙ)` (`uᵢ ∈ {1, 3, 5, 7}`) in rank class `rc`:
-* `rc = 0` (`n = 1`): `(false, 1), (false, 7), (true, 3), (true, 5)`;
-* `rc = 1` (`n = 2`): `t` is even, with `(false, 0)` (`1+7`, `3+5`), `(true, 4)` (`1+3`, `5+7`),
-  and either sign when `t ∈ {2, 6}`;
-* `rc = 2` (`n ≥ 3` odd): all states with odd `t`;
-* `rc = 3` (`n ≥ 4` even): all states with even `t`. -/
+/-- Admissible $`(s, t)` pairs (where {lean}`s = true` encodes sign $`-1` and {lean}`t` is the
+oddity in {lean}`ZMod 8`) for a type-I unimodular form $`\operatorname{diag}(u_1, \ldots, u_n)`
+($`u_i \in \{1, 3, 5, 7\}`) in rank class {lean}`rc`:
+* {lean}`rc = 0` ($`n = 1`): {lean}`(false, 1)`, {lean}`(false, 7)`, {lean}`(true, 3)`,
+  {lean}`(true, 5)`;
+* {lean}`rc = 1` ($`n = 2`): {lean}`t` is even, with {lean}`(false, 0)` ($`1+7`, $`3+5`),
+  {lean}`(true, 4)` ($`1+3`, $`5+7`), and either sign when
+  {lean}`t ∈ ({2, 6} : Set (ZMod (2 ^ 3)))`;
+* {lean}`rc = 2` ($`n \ge 3` odd): all states with odd {lean}`t`;
+* {lean}`rc = 3` ($`n \ge 4` even): all states with even {lean}`t`. -/
 private def isValidOdd (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3)) : Bool :=
   match rc with
   | 0 => (!s && (t == 1 || t == 7)) || (s && (t == 3 || t == 5))
@@ -80,11 +89,12 @@ private def isValidOdd (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3)) : Bool :=
   | 2 => t == 1 || t == 3 || t == 5 || t == 7
   | 3 => t == 0 || t == 2 || t == 4 || t == 6
 
-/-- Whether a type-I unimodular form of rank class `rc` and state `(s, t)` represents a unit
-congruent to `3 mod 4` (`isThree = true`) or `1 mod 4` (`isThree = false`). For `rc = 0` this is
-fixed by `t mod 4`; for `rc = 1` both residues are represented iff `t + 4[s] ∈ {0, 4}`, while
-`(false, 2)` and `(true, 6)` represent only `1 mod 4` and `(false, 6)` and `(true, 2)` represent
-only `3 mod 4`; for `rc ∈ {2, 3}` (`n ≥ 3`) every odd residue modulo `4` is represented. -/
+/-- Whether a type-I unimodular form of rank class {lean}`rc` and state $`(s, t)` represents a unit
+congruent to $`3 \bmod 4` ({lean}`isThree = true`) or $`1 \bmod 4` ({lean}`isThree = false`). For
+{lean}`rc = 0` this is fixed by $`t \bmod 4`; for {lean}`rc = 1` both residues are represented iff
+$`t + 4[s] \in \{0, 4\}`, while {lean}`(false, 2)` and {lean}`(true, 6)` represent only $`1 \bmod 4`
+and {lean}`(false, 6)` and {lean}`(true, 2)` represent only $`3 \bmod 4`; for
+{lean}`rc ∈ ({2, 3} : Set (Fin 4))` ($`n \ge 3`) every odd residue modulo $`4` is represented. -/
 private def canRepMod4 (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3)) (isThree : Bool) : Bool :=
   match rc with
   | 0 => if isThree then (t == 3 || t == 7) else (t == 1 || t == 5)
@@ -92,8 +102,10 @@ private def canRepMod4 (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3)) (isThree : Boo
   | 2 => true
   | 3 => true
 
-/-- Every odd unimodular symmetric form over `ℤ_[2]` has valid `(sign, oddity)` in its rank class,
-and represents a unit of residue `1` or `3` modulo `4` whenever `canRepMod4` holds. -/
+/-- Every odd unimodular symmetric form over {lean}`ℤ_[2]` has valid $`(\text{sign}, \text{oddity})`
+in its rank class, and represents a unit of residue $`1` or $`3` modulo $`4` whenever
+{name}`canRepMod4` holds.
+-/
 private theorem isValidOdd_and_exists_rep_mod4 {M : Type*} {n : ℕ} [AddCommGroup M]
     [Module ℤ_[2] M] {C : BilinForm ℤ_[2] M} (hC : C.IsSymm) (b : Basis (Fin n) ℤ_[2] M)
     (hdet : IsUnit (C.toMatrix b).det) (hodd : ∃ x, IsUnit (C x x))
@@ -164,13 +176,16 @@ private theorem isValidOdd_and_exists_rep_mod4 {M : Type*} {n : ℕ} [AddCommGro
     · exact (by decide : ∀ s (t : ZMod (2 ^ 3)), 4 * t = 4 → isValidOdd 2 s t = true) _ _ h4s
     · exact (by decide : ∀ s (t : ZMod (2 ^ 3)), 4 * t = 0 → isValidOdd 3 s t = true) _ _ h4s
 
-/-- Effect on `((sₖ, tₖ), (sₖ₊₁, tₖ₊₁))` of an elementary move between adjacent type-I constituents
-using represented units `u ≡ 1 + 2[a] (mod 4)` and `v ≡ 1 + 2[b] (mod 4)` (Conway–Sloane Ch. 15
-§7; Allcock–Gal–Mark §4). Writing `δ := 2v ≡ if b then 6 else 2 (mod 8)`:
-* when `a = b` (`u ≡ v mod 4`), the **adjacent sign walk** `⟨u⟩ ⊥ 2⟨v⟩ ≅ ⟨3u⟩ ⊥ 2⟨3v⟩` flips
-  both signs and shifts both oddities by `+δ`;
-* when `a ≠ b` (`u ≡ -v mod 4`), **oddity fusion** `⟨u⟩ ⊥ 2⟨v⟩ ≅ ⟨-u⟩ ⊥ 2⟨-v⟩` keeps both signs
-  and shifts oddities by `(+δ, -δ)`. -/
+/-- Effect on $`((s_k, t_k), (s_{k+1}, t_{k+1}))` of an elementary move between adjacent type-I
+constituents using represented units $`u \equiv 1 + 2[a] \pmod 4` and $`v \equiv 1 + 2[b] \pmod 4`
+(Conway–Sloane Ch. 15 §7; Allcock–Gal–Mark §4). Writing
+$`\delta := 2v \equiv (\text{if } b \text{ then } 6 \text{ else } 2) \pmod 8`:
+* when $`a = b` ($`u \equiv v \pmod 4`), the *adjacent sign walk*
+  $`\langle u\rangle \bot 2\langle v\rangle \cong \langle3u\rangle \bot 2\langle3v\rangle` flips
+  both signs and shifts both oddities by $`+\delta`;
+* when $`a \ne b` ($`u \equiv -v \pmod 4`), *oddity fusion*
+  $`\langle u\rangle \bot 2\langle v\rangle \cong \langle-u\rangle \bot 2\langle-v\rangle` keeps
+  both signs and shifts oddities by $`(+\delta, -\delta)`. -/
 private def pairStep (u : PairState) (a b : Bool) : PairState :=
   let δ : ZMod (2 ^ 3) := if b then 6 else 2
   if a == b then ((!u.1.1, u.1.2 + δ), (!u.2.1, u.2.2 + δ))
@@ -185,9 +200,9 @@ private def pairValidPath (rc0 rc1 : Fin 4) :
   | u, (a, b) :: rest, v =>
     pairCanStep rc0 rc1 u a b && pairValidPath rc0 rc1 (pairStep u a b) rest v
 
-/-- Every admissible `pairStep` with parameters `(a, b)` lands in a valid `PairState` and is
-inverted by `pairStep` with negated parameters `(!a, !b)` (since `!b` negates `δ = 2v mod 8`
-and `(!a == !b) = (a == b)`). -/
+/-- Every admissible {name}`pairStep` with parameters $`(a, b)` lands in a valid {name}`PairState`
+and is inverted by {name}`pairStep` with negated parameters {lean}`(!a, !b)` (since {lean}`!b`
+negates $`\delta = 2v \bmod 8` and {lean}`(!a == !b) = (a == b)`). -/
 private theorem pairStep_inv_and_valid (rc0 rc1 : Fin 4) (u : PairState) (a b : Bool)
     (hv0 : isValidOdd rc0 u.1.1 u.1.2 = true) (hv1 : isValidOdd rc1 u.2.1 u.2.2 = true)
     (hstep : pairCanStep rc0 rc1 u a b = true) :
@@ -219,9 +234,10 @@ private theorem pairValidPath_reverse (rc0 rc1 : Fin 4) {u v : PairState} {p : L
     rw [List.reverse_cons, List.map_append, List.map_singleton]
     exact pairValidPath_append rc0 rc1 (ih hv0 hv1 hp.2) (by simp [pairValidPath, hinv, heq])
 
-/-- The length-2 compartment invariants `(compartmentSignedOddity, xor s₀ s₁)` on `[c, c + 1]`: here
-`compartmentSignedOddity` reduces to `t₀ + t₁ + 4·[s₁]` (since `Odd (c+2-c)` is false and
-`Odd (c+2-(c+1))` is true), and `compS` determines `xor s₀ s₁`. -/
+/-- The length-2 compartment invariants {forward_lean}`(compartmentSignedOddity, xor s₀ s₁)` on
+$`[c, c + 1]`: here {name}`compartmentSignedOddity` reduces to $`t_0 + t_1 + 4\cdot[s_1]` (since
+{forward_lean}`Odd (c+2-c)` is false and {forward_lean}`Odd (c+2-(c+1))` is true), and {name}`compS`
+determines {forward_lean}`xor s₀ s₁`. -/
 private def pairInv (u : PairState) : ZMod (2 ^ 3) × Bool :=
   (u.1.2 + u.2.2 + (if u.2.1 then 4 else 0), xor u.1.1 u.2.1)
 
@@ -229,26 +245,28 @@ private def allStates : List State :=
   [false, true].flatMap fun s ↦
     ([0, 1, 2, 3, 4, 5, 6, 7] : List (ZMod (2 ^ 3))).map fun t ↦ (s, t)
 
-/-- First valid `PairState` in `(rc0, rc1)` sharing the invariant `inv`, serving as a hub in
-each `pairInv` fiber so any two states with equal `pairInv` connect via `pairCanon`. -/
+/-- First valid {name}`PairState` in {lean}`(rc0, rc1)` sharing the invariant {name}`inv`, serving
+as a hub in each {name}`pairInv` fiber so any two states with equal {name}`pairInv` connect via
+{name}`pairCanon`. -/
 private def pairCanon (rc0 rc1 : Fin 4) (inv : ZMod (2 ^ 3) × Bool) : PairState :=
   let v0 := allStates.filter fun p ↦ isValidOdd rc0 p.1 p.2
   let v1 := allStates.filter fun q ↦ isValidOdd rc1 q.1 q.2
   ((v0.flatMap fun p ↦ v1.map fun q ↦ (p, q)).find? fun u ↦ pairInv u == inv).getD
     ((false, 0), (false, 0))
 
-/-- Bounded breadth-first search over move sequences of length `≤ 2` (`1 + 4 + 16 = 21` paths)
-connecting `u` to `v` via `pairStep`. -/
+/-- Bounded breadth-first search over move sequences of length $`\le 2` ($`1 + 4 + 16 = 21` paths)
+connecting {lean}`u` to {lean}`v` via {name}`pairStep`. -/
 private def pairPath2 (rc0 rc1 : Fin 4) (u v : PairState) : List (Bool × Bool) :=
   let steps : List (Bool × Bool) := [(false, false), (false, true), (true, false), (true, true)]
   let paths := [[]] ++ steps.map (fun s ↦ [s]) ++
     steps.flatMap fun s1 ↦ steps.map fun s2 ↦ [s1, s2]
   (paths.find? fun p ↦ pairValidPath rc0 rc1 u p v).getD []
 
-/-- Exhaustive check across all `16` rank-class pairs `(rc0, rc1)` and valid `PairState`s: every
-valid pair state reaches the canonical representative `pairCanon rc0 rc1 (pairInv u)` of its
-invariant fiber in at most `2` elementary `pairStep` moves. Consequently, any two valid pair states
-with equal `pairInv` are connected by a valid path of length `≤ 4` (via `pairValidPath_reverse`). -/
+/-- Exhaustive check across all $`16` rank-class pairs {lean}`(rc0, rc1)` and valid
+{name}`PairState`s: every valid pair state reaches the canonical representative
+{lean}`pairCanon rc0 rc1 (pairInv u)` of its invariant fiber in at most $`2` elementary
+{name}`pairStep` moves. Consequently, any two valid pair states with equal {name}`pairInv` are
+connected by a valid path of length $`\le 4` (via {name}`pairValidPath_reverse`). -/
 private theorem pairValidPath_pairCanon (rc0 rc1 : Fin 4) (u : PairState)
     (hv0 : isValidOdd rc0 u.1.1 u.1.2 = true) (hv1 : isValidOdd rc1 u.2.1 u.2.2 = true) :
     pairValidPath rc0 rc1 u (pairPath2 rc0 rc1 u (pairCanon rc0 rc1 (pairInv u)))
@@ -260,27 +278,31 @@ private theorem exists_canRepMod4 (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3))
     (hv : isValidOdd rc s t = true) : ∃ b : Bool, canRepMod4 rc s t b = true := by
   revert rc s t hv; decide
 
-/-- The distance-2 sign-walk invariant `stateJ s t = t + 4·[s]` in `ZMod 8` (invariant under
-`(s, t) ↦ (!s, t + 4)`). -/
+/-- The distance-2 sign-walk invariant {lean}`stateJ s t` $`= t + 4 \cdot [s]` in {lean}`ZMod 8`
+(invariant under $`(s, t) \mapsto (\lnot s, t + 4)`). -/
 private def stateJ (s : Bool) (t : ZMod (2 ^ 3)) : ZMod (2 ^ 3) :=
   t + if s then 4 else 0
 
-/-- Every `pairStep` with left parameter `a` shifts `stateJ` on the left constituent by `+2` when
-`a = true` (`u ≡ 3 mod 4`) and `+6 ≡ -2` when `a = false` (`u ≡ 1 mod 4`), independently of `b`. -/
+/-- Every {name}`pairStep` with left parameter {lean}`a` shifts {name}`stateJ` on the left
+constituent by $`+2` when {lean}`a = true` ($`u \equiv 3 \pmod 4`) and $`+6 \equiv -2` when
+{lean}`a = false` ($`u \equiv 1 \pmod 4`), independently of {lean}`b`. -/
 private theorem stateJ_pairStep_fst (u : PairState) (a b : Bool) :
     stateJ (pairStep u a b).1.1 (pairStep u a b).1.2 =
       stateJ u.1.1 u.1.2 + if a then 2 else 6 := by
   rcases u with ⟨⟨s0, t0⟩, ⟨s1, t1⟩⟩; revert s0 t0 s1 t1 a b; decide
 
-/-- Any two valid states `(s, t)` and `(s', t')` in the same rank class `rc` can have their `stateJ`
-values aligned in `0`, `1`, or `2` elementary steps (using only `canRepMod4` on the left slot):
-* `rc = 0` (`n = 1`): reachable `stateJ` values are `{1, 7}`, connected in `1` step (`1 + 6 = 7`,
-  `7 + 2 = 1`).
-* `rc = 1` (`n = 2`): reachable `stateJ` values are `{0, 2, 6}`, forming the reversible chain
-  `2 ↔ 0 ↔ 6` of length `2` (`2 + 6 = 0`, `0 + 6 = 6`; `6 + 2 = 0`, `0 + 2 = 2`).
-* `rc = 2` (`n ≥ 3` odd) and `rc = 3` (`n ≥ 4` even): `stateJ` ranges over all odd (resp. even)
-  residues in `ZMod 8`, and both `+2` (`a = true`) and `-2` (`a = false`) are always available, so
-  every residue is within `≤ 2` steps of any other. -/
+/-- Any two valid states $`(s, t)` and $`(s', t')` in the same rank class {lean}`rc` can have their
+{name}`stateJ` values aligned in $`0`, $`1`, or $`2` elementary steps (using only {name}`canRepMod4`
+on the left slot):
+* {lean}`rc = 0` ($`n = 1`): reachable {name}`stateJ` values are $`\{1, 7\}`, connected in $`1` step
+  ($`1 + 6 = 7`, $`7 + 2 = 1`).
+* {lean}`rc = 1` ($`n = 2`): reachable {name}`stateJ` values are $`\{0, 2, 6\}`, forming the
+  reversible chain $`2 \leftrightarrow 0 \leftrightarrow 6` of length $`2` ($`2 + 6 = 0`,
+  $`0 + 6 = 6`; $`6 + 2 = 0`, $`0 + 2 = 2`).
+* {lean}`rc = 2` ($`n \ge 3` odd) and {lean}`rc = 3` ($`n \ge 4` even): {name}`stateJ` ranges over
+  all odd (resp. even) residues in {lean}`ZMod 8`, and both $`+2` ({forward_lean}`a = true`) and
+  $`-2` ({forward_lean}`a = false`) are always available, so every residue is within $`\le 2` steps
+  of any other. -/
 private theorem exists_steps_stateJ (rc : Fin 4) (s : Bool) (t : ZMod (2 ^ 3))
     (s' : Bool) (t' : ZMod (2 ^ 3))
     (hv : isValidOdd rc s t = true) (hv' : isValidOdd rc s' t' = true) :
@@ -549,8 +571,9 @@ private theorem exists_move_stateJ_step (h : B.IsJordanSplitting 2 N) (hB : B.Is
   rw [stateJ_pairStep_fst] at hf
   exact ⟨N1, h1, hagree1, hf, hTS.1, hTS.2⟩
 
-/-- Match `stateJ` at the left endpoint `c` using at most two elementary moves on `(c, c + 1)`,
-preserving the compartment invariants `compartmentSignedOddity` and `compS` on `[c, d]`. -/
+/-- Match {name}`stateJ` at the left endpoint {lean}`c` using at most two elementary moves on
+$`(c, c + 1)`, preserving the compartment invariants {name}`compartmentSignedOddity` and
+{name}`compS` on $`[c, d]`. -/
 private theorem exists_match_stateJ_at_left (hB : B.IsSymm) {N : ℕ → Submodule ℤ_[2] M}
     (h : B.IsJordanSplitting 2 N) {s' : ℕ → Bool} {t' : ℕ → ZMod (2 ^ 3)} {c d : ℕ}
     (hcd : c + 2 ≤ d) (hodd0 : ¬∀ x ∈ N c, 2 * 2 ^ c ∣ B x x)
@@ -582,9 +605,11 @@ private theorem exists_match_stateJ_at_left (hB : B.IsSymm) {N : ℕ → Submodu
     exact ⟨N2, h2, fun i h1' h2' ↦ (hagree2 i h1' h2').trans (hagree1 i h1' h2'),
       (hf2.trans (by rw [hf1])).trans hJ2, hT2.trans hT1, hS2.trans hS1⟩
 
-/-- Given a match in `stateJ` at `c`, match `(constituentSignBool, constituentOddity)` at `c` by a
-distance-two sign walk on `(c, c + 2)` if needed, preserving `compartmentSignedOddity` and
-`compS` on `[c, d]`. -/
+/-- Given a match in {name}`stateJ` at {lean}`c`, match
+({name (full := LinearMap.BilinForm.IsJordanSplitting.constituentSignBool)}`constituentSignBool`,
+{name (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity)}`constituentOddity`) at
+{lean}`c` by a distance-two sign walk on $`(c, c + 2)` if needed, preserving
+{name}`compartmentSignedOddity` and {name}`compS` on $`[c, d]`. -/
 private theorem exists_match_state_at_left_of_stateJ_eq (hB : B.IsSymm)
     {N1 : ℕ → Submodule ℤ_[2] M} (h1 : B.IsJordanSplitting 2 N1) {s' : ℕ → Bool}
     {t' : ℕ → ZMod (2 ^ 3)} {c d : ℕ} (hcd : c + 2 ≤ d)
@@ -618,7 +643,7 @@ private theorem exists_match_state_at_left_of_stateJ_eq (hB : B.IsSymm)
         exact hagree2 i (by omega) (by omega),
       hsc.trans hs, htc.trans ht, hTS2.1, hTS2.2⟩
 
-/-- Internal induction for compartment normalization on `[c, c + len]`. -/
+/-- Internal induction for compartment normalization on {lean}`[c, c + len]`. -/
 private theorem exists_isJordanSplitting_matching_compartment (hB : B.IsSymm) (s' : ℕ → Bool)
     (t' : ℕ → ZMod (2 ^ 3)) :
     ∀ (len c : ℕ) (N : ℕ → Submodule ℤ_[2] M) (h : B.IsJordanSplitting 2 N),
@@ -709,13 +734,14 @@ private theorem exists_isJordanSplitting_matching_compartment (hB : B.IsSymm) (s
           (h2.constituentOddity_eq_of_eq h3 hB (hagree3 i hc_notMem)).trans htc2⟩
       · exact hmatch3 i hi'
 
-/-- **Compartment normalization for dyadic Jordan splittings.** Let `B` and `B'` be symmetric
-bilinear forms on finite free `ℤ_[2]`-modules with Jordan splittings `N` and `N'` with respect to
-`2`. Suppose that on a closed interval `Finset.Icc c d`, every constituent of `N` and `N'` is of
-type I, `N i` and `N' i` have equal rank, the compartment sign products agree, and the
-sign-weighted compartment oddity sums agree modulo `8`. Then `B` admits a Jordan splitting
-`N''` agreeing with `N` outside `Finset.Icc c d` whose constituent signs and oddities match those
-of `N'` on all of `Finset.Icc c d`. -/
+/-- *Compartment normalization for dyadic Jordan splittings.* Let {lean}`B` and {lean}`B'` be
+symmetric bilinear forms on finite free {lean}`ℤ_[2]`-modules with Jordan splittings {lean}`N` and
+{lean}`N'` with respect to $`2`. Suppose that on a closed interval {lean}`Finset.Icc c d`, every
+constituent of {lean}`N` and {lean}`N'` is of type I, $`N(i)` and $`N'(i)` have equal rank, the
+compartment sign products agree, and the sign-weighted compartment oddity sums agree modulo $`8`.
+Then {lean}`B` admits a Jordan splitting $`N''` agreeing with {lean}`N` outside
+{lean}`Finset.Icc c d` whose constituent signs and oddities match those of {lean}`N'` on all of
+{lean}`Finset.Icc c d`. -/
 theorem IsJordanSplitting.exists_constituentSign_and_oddity_eq_on_Icc
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}

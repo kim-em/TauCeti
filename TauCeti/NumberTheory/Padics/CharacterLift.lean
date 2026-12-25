@@ -8,37 +8,45 @@ module
 public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Data.ZMod.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting characters of `ℤ_p^ι × ℤ_p ⧸ (q)` from `𝔽_p` to `ℤ/p²`
+# Lifting characters of $`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)` from $`\mathbb{F}_p` to
+$`\mathbb{Z}/p^2`
 
-An additive homomorphism `ψ : ℤ_p → 𝔽_p` is determined by `ψ 1`: it kills `pℤ_p`, so it is
-`x ↦ (x mod p) ψ(1)`. Consequently a continuous character of the abelian pro-`p` group
-`A = ℤ_p^ι × ℤ_p ⧸ (q)`, `ι` finite and `p ∣ q`, with values in `𝔽_p` is a combination of the
-reductions modulo `p` of the coordinates. This decides when such a character lifts to a continuous
-character with values in `ℤ/p²`:
+An additive homomorphism $`\psi : \mathbb{Z}_p \to \mathbb{F}_p` is determined by $`\psi 1`: it
+kills $`p\mathbb{Z}_p`, so it is $`x \mapsto (x \bmod p)\, \psi(1)`. Consequently a continuous
+character of the abelian pro-$`p` group $`A = \mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)`,
+$`\iota` finite and $`p \mid q`, with values in $`\mathbb{F}_p` is a combination of the reductions
+modulo $`p` of the coordinates. This decides when such a character lifts to a continuous character
+with values in $`\mathbb{Z}/p^2`:
 
-* if `p² ∣ q`, including `q = 0`, every character `A → 𝔽_p` lifts, the lift being the same
-  combination of the truncations modulo `p²` of the coordinates;
-* if `q = p`, the reduction `(x, y) ↦ y mod p` on the factor `ℤ_p ⧸ (p) = 𝔽_p` does not lift: a
-  lift would take an element of order `p` to an element of `ℤ/p²` killed by `p`, whose reduction
-  modulo `p` is `0`.
+* if $`p^2 \mid q`, including $`q = 0`, every character $`A \to \mathbb{F}_p` lifts, the lift being
+  the same combination of the truncations modulo $`p^2` of the coordinates;
+* if $`q = p`, the reduction $`(x, y) \mapsto y \bmod p` on the factor
+  $`\mathbb{Z}_p / (p) = \mathbb{F}_p` does not lift: a lift would take an element of order $`p` to
+  an element of $`\mathbb{Z}/p^2` killed by $`p`, whose reduction modulo $`p` is $`0`.
 
-At `p = 2` this is the module-theoretic side of the fact that the cup square on `H¹(G, 𝔽₂)` of a
-Demushkin group `G` vanishes identically exactly when its invariant `q` is not `2`: through
-`G^{ab} ≅ ℤ_2^{n-1} × ℤ_2 ⧸ (q)`, the characters of `G` with values in `𝔽₂` that lift to `ℤ/4` are
-exactly those with vanishing cup square.
+At $`p = 2` this is the module-theoretic side of the fact that the cup square on
+$`H^1(G, \mathbb{F}_2)` of a Demushkin group $`G` vanishes identically exactly when its invariant
+$`q` is not $`2`: through $`G^{ab} \cong \mathbb{Z}_2^{n-1} \times \mathbb{Z}_2 / (q)`, the
+characters of $`G` with values in $`\mathbb{F}_2` that lift to $`\mathbb{Z}/4` are exactly those
+with vanishing cup square.
 
 ## Main declarations
 
-* `PadicInt.addMonoidHom_apply_eq_toZMod_mul_apply_one`: an additive homomorphism `ℤ_p → 𝔽_p` is
-  `x ↦ (x mod p) ψ(1)`.
-* `PadicInt.piProdQuotientSpanToZMod`: the character `(x, y) ↦ y mod p` of
-  `ℤ_p^ι × ℤ_p ⧸ (q)`, for `p ∣ q`.
-* `PadicInt.exists_forall_castHom_toAdd_eq_toAdd_of_pow_two_dvd`: **for `p² ∣ q`, every continuous
-  character `ℤ_p^ι × ℤ_p ⧸ (q) → 𝔽_p` lifts to `ℤ/p²`.**
-* `PadicInt.exists_castHom_toAdd_ne_toAdd_piProdQuotientSpanToZMod`: **the character
-  `(x, y) ↦ y mod p` of `ℤ_p^ι × ℤ_p ⧸ (p)` does not lift to `ℤ/p²`.**
+* {forward}`PadicInt.addMonoidHom_apply_eq_toZMod_mul_apply_one`: an additive homomorphism
+  $`\mathbb{Z}_p \to \mathbb{F}_p` is $`x \mapsto (x \bmod p)\, \psi(1)`.
+* {forward}`PadicInt.piProdQuotientSpanToZMod`: the character $`(x, y) \mapsto y \bmod p` of
+  $`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)`, for $`p \mid q`.
+* {forward}`PadicInt.exists_forall_castHom_toAdd_eq_toAdd_of_pow_two_dvd`: *for $`p^2 \mid q`, every
+  continuous character $`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q) \to \mathbb{F}_p` lifts to
+  $`\mathbb{Z}/p^2`.*
+* {forward}`PadicInt.exists_castHom_toAdd_ne_toAdd_piProdQuotientSpanToZMod`: *the character
+  $`(x, y) \mapsto y \bmod p` of $`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (p)` does not lift to
+  $`\mathbb{Z}/p^2`.*
 -/
 
 public section
@@ -47,8 +55,8 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **An additive homomorphism `ℤ_p → 𝔽_p` is determined by its value at `1`**: it kills `pℤ_p`,
-so it is `x ↦ (x mod p) ψ(1)`. -/
+/-- *An additive homomorphism $`\mathbb{Z}_p \to \mathbb{F}_p` is determined by its value at $`1`*:
+it kills $`p\mathbb{Z}_p`, so it is $`x \mapsto (x \bmod p)\, \psi(1)`. -/
 theorem addMonoidHom_apply_eq_toZMod_mul_apply_one (ψ : ℤ_[p] →+ ZMod p) (x : ℤ_[p]) :
     ψ x = toZMod x * ψ 1 := by
   have hmem : x - (ZMod.cast (toZMod x) : ℤ_[p]) ∈ Ideal.span {(p : ℤ_[p])} := by
@@ -65,8 +73,9 @@ theorem addMonoidHom_apply_eq_toZMod_mul_apply_one (ψ : ℤ_[p] →+ ZMod p) (x
 
 variable {ι : Type*} {q : ℤ_[p]}
 
-/-- **The character `(x, y) ↦ y mod p` of `ℤ_p^ι × ℤ_p ⧸ (q)`**, for `p ∣ q`: the reduction
-modulo `p` of the second coordinate, as a continuous character with values in `𝔽_p`. -/
+/-- *The character $`(x, y) \mapsto y \bmod p` of
+$`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)`*, for $`p \mid q`: the reduction modulo {lean}`p`
+of the second coordinate, as a continuous character with values in $`\mathbb{F}_p`. -/
 noncomputable def piProdQuotientSpanToZMod (hq : (p : ℤ_[p]) ∣ q) :
     Multiplicative ((ι → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})) →ₜ* Multiplicative (ZMod p) where
   toFun a := Multiplicative.ofAdd (quotientSpanToZMod hq (Multiplicative.toAdd a).2)
@@ -76,7 +85,7 @@ noncomputable def piProdQuotientSpanToZMod (hq : (p : ℤ_[p]) ∣ q) :
     continuous_ofAdd.comp
       ((continuous_quotientSpanToZMod hq).comp (continuous_snd.comp continuous_toAdd))
 
-/-- The character `(x, y) ↦ y mod p` takes the value `y mod p` at `(x, y)`. -/
+/-- The character $`(x, y) \mapsto y \bmod p` takes the value $`y \bmod p` at $`(x, y)`. -/
 @[simp]
 theorem piProdQuotientSpanToZMod_ofAdd (hq : (p : ℤ_[p]) ∣ q) (x : ι → ℤ_[p])
     (y : ℤ_[p] ⧸ Ideal.span {q}) :
@@ -84,12 +93,14 @@ theorem piProdQuotientSpanToZMod_ofAdd (hq : (p : ℤ_[p]) ∣ q) (x : ι → �
       Multiplicative.ofAdd (quotientSpanToZMod hq y) :=
   (rfl)
 
-/-! ### Lifting from `𝔽_p` to `ℤ/p²` -/
+/-! ### Lifting from $`\mathbb{F}_p` to $`\mathbb{Z}/p^2` -/
 
-/-- **For `p² ∣ q`, every continuous character `ℤ_p^ι × ℤ_p ⧸ (q) → 𝔽_p` lifts to `ℤ/p²`**: writing
-the character as `(x, y) ↦ ∑ᵢ (xᵢ mod p) cᵢ + (y mod p) c₀`, the same combination of the
-truncations modulo `p²` of the coordinates is a continuous character with values in `ℤ/p²` whose
-reduction modulo `p` is the given one. This includes `q = 0`. -/
+/-- *For $`p^2 \mid q`, every continuous character
+$`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q) \to \mathbb{F}_p` lifts to $`\mathbb{Z}/p^2`*:
+writing the character as $`(x, y) \mapsto \sum_i (x_i \bmod p)\, c_i + (y \bmod p)\, c_0`, the same
+combination of the truncations modulo $`p^2` of the coordinates is a continuous character with
+values in $`\mathbb{Z}/p^2` whose reduction modulo {lean}`p` is the given one. This includes
+$`q = 0`. -/
 theorem exists_forall_castHom_toAdd_eq_toAdd_of_pow_two_dvd [Finite ι] (hq : (p : ℤ_[p]) ^ 2 ∣ q)
     (χ : Multiplicative ((ι → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})) →ₜ* Multiplicative (ZMod p)) :
     ∃ φ : Multiplicative ((ι → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})) →ₜ* Multiplicative (ZMod (p ^ 2)),
@@ -146,9 +157,10 @@ theorem exists_forall_castHom_toAdd_eq_toAdd_of_pow_two_dvd [Finite ι] (hq : (p
     ZMod.castHom_apply, ZMod.cast_cast_zmod_of_le (Nat.le_self_pow two_ne_zero p), hρ,
     quotientSpanToZModPow_mk, cast_toZModPow_eq_toZMod two_ne_zero]
 
-/-- **The character `(x, y) ↦ y mod p` of `ℤ_p^ι × ℤ_p ⧸ (p)` does not lift to `ℤ/p²`**: the
-element `(0, 1)` has order `p`, so a lift would send it to an element of `ℤ/p²` killed by `p`,
-whose reduction modulo `p` is `0`, while the character takes the value `1` there. -/
+/-- *The character $`(x, y) \mapsto y \bmod p` of $`\mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (p)`
+does not lift to $`\mathbb{Z}/p^2`*: the element $`(0, 1)` has order {lean}`p`, so a lift would send
+it to an element of $`\mathbb{Z}/p^2` killed by {lean}`p`, whose reduction modulo {lean}`p` is $`0`,
+while the character takes the value $`1` there. -/
 theorem exists_castHom_toAdd_ne_toAdd_piProdQuotientSpanToZMod
     (φ : Multiplicative ((ι → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {(p : ℤ_[p])})) →ₜ*
       Multiplicative (ZMod (p ^ 2))) :

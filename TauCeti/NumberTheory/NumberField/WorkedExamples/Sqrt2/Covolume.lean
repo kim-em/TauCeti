@@ -11,15 +11,19 @@ import TauCeti.Algebra.Polynomial.XPow.SubC
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt2.Units
 
-/-!
-# The covolume of the unit `1 + √2`
+set_option doc.verso true
 
-For an algebraic integer `θ` with minimal polynomial `X² - 2`, `Sqrt2.isUnit_one_add` shows
-that `1 + θ` generates the integral line. The trivial hermitian line has degree zero by
-`HermitianMetric.lineDegree_trivial`, and the singleton family has index at most zero.
-By `NumberField.Embeddings.range_eval_eq_rootSet_minpoly`, the Gram determinants take exactly
-two distinct values, `(1 + √2)²` and `(1 - √2)²`, even in extensions of `ℚ(√2)`.
-The sharp covolume bound is `2 log(1 + √2)`.
+/-!
+# The covolume of the unit $`1 + \sqrt{2}`
+
+For an algebraic integer $`\theta` with minimal polynomial $`X^2 - 2`,
+{name (full := TauCeti.NumberField.Sqrt2.isUnit_one_add)}`Sqrt2.isUnit_one_add` shows that
+$`1 + \theta` generates the integral line. The trivial hermitian line has degree zero by
+{name (full := TauCeti.HermitianMetric.lineDegree_trivial)}`HermitianMetric.lineDegree_trivial`, and
+the singleton family has index at most zero. By
+{name}`NumberField.Embeddings.range_eval_eq_rootSet_minpoly`, the Gram determinants take exactly two
+distinct values, $`(1 + \sqrt{2})^2` and $`(1 - \sqrt{2})^2`, even in extensions of
+$`\mathbb{Q}(\sqrt{2})`. The sharp covolume bound is $`2 \log(1 + \sqrt{2})`.
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti.NumberField.Sqrt2
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- The images of an integral root of `X² - 2` under all complex embeddings are `±√2`. -/
+/-- The images of an integral root of $`X^2 - 2` under all complex embeddings are $`\pm\sqrt{2}`. -/
 theorem range_embedding_of_minpoly_eq_X_sq_sub_two (hmin : minpoly ℤ θ = X ^ 2 - 2) :
     (Set.range fun η : K →+* ℂ ↦ η (θ : K)) = {((√2 : ℝ) : ℂ), -((√2 : ℝ) : ℂ)} := by
   rw [Embeddings.range_eval_eq_rootSet_minpoly, RingOfIntegers.minpoly_rat_coe,
@@ -44,7 +48,7 @@ theorem range_embedding_of_minpoly_eq_X_sq_sub_two (hmin : minpoly ℤ θ = X ^ 
   simp only [map_ofNat, Set.mem_insert_iff, Set.mem_singleton_iff]
   rw [← hs, sq_eq_sq_iff_eq_or_eq_neg]
 
-/-- The squared norms of `1 + θ` in the trivial hermitian line take exactly two values. -/
+/-- The squared norms of $`1 + \theta` in the trivial hermitian line take exactly two values. -/
 theorem range_norm_sq_one_add (hmin : minpoly ℤ θ = X ^ 2 - 2) :
     (Set.range fun η : K →+* ℂ ↦
       ((HermitianMetric.trivial K).norm η (1 ⊗ₜ (1 + θ))) ^ 2) =
@@ -57,7 +61,7 @@ theorem range_norm_sq_one_add (hmin : minpoly ℤ θ = X ^ 2 - 2) :
     range_embedding_of_minpoly_eq_X_sq_sub_two hmin, Set.image_pair, hg, ← Complex.ofReal_neg,
     hg, sub_eq_add_neg]
 
-/-- The Gram determinants are all at most `exp c` exactly when `2 log(1 + √2) ≤ c`. -/
+/-- The Gram determinants are all at most $`\exp c` exactly when $`2 \log(1 + \sqrt{2}) \le c`. -/
 theorem forall_norm_sq_one_add_le_iff (hmin : minpoly ℤ θ = X ^ 2 - 2) {c : ℝ} :
     (∀ η : K →+* ℂ, ((HermitianMetric.trivial K).norm η (1 ⊗ₜ (1 + θ))) ^ 2 ≤ Real.exp c) ↔
       2 * Real.log (1 + √2) ≤ c := by
@@ -66,7 +70,7 @@ theorem forall_norm_sq_one_add_le_iff (hmin : minpoly ℤ θ = X ^ 2 - 2) {c : �
   simp only [Set.forall_mem_insert, Set.forall_mem_singleton, and_iff_left_of_imp hle.trans]
   rw [← Real.log_le_iff_le_exp (by positivity), Real.log_pow, Nat.cast_ofNat]
 
-/-- The sharp covolume threshold of the singleton `1 + θ` is `2 log(1 + √2)`. -/
+/-- The sharp covolume threshold of the singleton $`1 + \theta` is $`2 \log(1 + \sqrt{2})`. -/
 theorem covolumeLE_one_add_iff (hmin : minpoly ℤ θ = X ^ 2 - 2) (f : K →+* ℂ) {c : ℝ} :
     standardLine.CovolumeLE (fun _ : Unit ↦ f ((1 + θ : 𝓞 K) : K)) c ↔
       2 * Real.log (1 + √2) ≤ c :=

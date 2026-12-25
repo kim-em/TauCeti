@@ -13,43 +13,48 @@ public import TauCeti.RingTheory.PowerSeries.Entire.Topology
 public import TauCeti.RingTheory.PowerSeries.Taylor
 import TauCeti.NumberTheory.NewtonPolygon.QuadraticSeries
 import TauCeti.NumberTheory.NewtonPolygon.ZeroCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic quadratic-exponent series `∑ p^(n²) Xⁿ`
+# The $`p`-adic quadratic-exponent series $`\sum p^{n^2} X^n`
 
 Specialising the general quadratic-exponent Newton polygon of
-`TauCeti.NumberTheory.NewtonPolygon.QuadraticSeries` to `a = p` with
-`TauCeti.padicRealValuation p p = 1`, the power series `∑ p^(n²) Xⁿ` over `ℚ_[p]` has Newton
-polygon `n ↦ n ^ 2`, unit slopes `2 * n + 1`, and slope multiplicity `1` at every positive odd
-integer and `0` elsewhere.
+{module}`TauCeti.NumberTheory.NewtonPolygon.QuadraticSeries` to $`a = p` with
+{name}`TauCeti.padicRealValuation` $`p` of $`p` equal to $`1`, the power series $`\sum p^{n^2} X^n`
+over $`\mathbb{Q}_p` has Newton polygon $`n \mapsto n^2`, unit slopes $`2 \cdot n + 1`, and slope
+multiplicity $`1` at every positive odd integer and $`0` elsewhere.
 
-Since `‖p‖ = p⁻¹ < 1` in `ℚ_[p]` and `ℂ_[p]`, `PowerSeries.isEntire_mk_pow_sq` shows that
-`∑ p^(n²) Xⁿ` is entire and nonpolynomial. Combining its Newton polygon over `ℚ_[p]` with the
-zero-counting theorem of `TauCeti.NumberTheory.NewtonPolygon.ZeroCount`, over `ℂ_[p]` the series
-has a unique zero `αₙ` of `p`-adic valuation `-(2 * n + 1)` for every `n : ℕ`, no other zeros in
-`ℂ_[p]`, and every zero is simple. The canonical Weierstrass product factorisation
-(`TauCeti.RingTheory.PowerSeries.Entire.Product`) therefore expresses `∑ p^(n²) Xⁿ` as
-the unconditional infinite product `∏' n : ℕ, (1 - (α n)⁻¹ X)` in
-`PowerSeries.IsEntire.subring ℂ_[p]`.
+Since $`\|p\| = p^{-1} < 1` in $`\mathbb{Q}_p` and $`\mathbb{C}_p`,
+{name}`PowerSeries.isEntire_mk_pow_sq` shows that $`\sum p^{n^2} X^n` is entire and nonpolynomial.
+Combining its Newton polygon over $`\mathbb{Q}_p` with the zero-counting theorem of
+{module}`TauCeti.NumberTheory.NewtonPolygon.ZeroCount`, over $`\mathbb{C}_p` the series has a unique
+zero $`\alpha_n` of $`p`-adic valuation $`-(2 \cdot n + 1)` for every $`n : \mathbb{N}`, no other
+zeros in $`\mathbb{C}_p`, and every zero is simple. The canonical Weierstrass product factorisation
+({module}`TauCeti.RingTheory.PowerSeries.Entire.Product`) therefore expresses $`\sum p^{n^2} X^n` as
+the unconditional infinite product $`\prod'_{n : \mathbb{N}} (1 - \alpha(n)^{-1} X)` in
+{forward_lean}`PowerSeries.IsEntire.subring ℂ_[p]`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.newtonPolygon_mk_padic_pow_sq`,
-  `TauCeti.PowerSeries.unitSlope_newtonPolygon_mk_padic_pow_sq`,
-  `TauCeti.PowerSeries.newtonSlopeMultiplicity_mk_padic_pow_sq_odd` and
-  `TauCeti.PowerSeries.newtonSlopeMultiplicity_mk_padic_pow_sq_eq_zero`: the Newton polygon and
-  slope multiplicities of `∑ p^(n²) Xⁿ` over `ℚ_[p]`.
-* `TauCeti.PowerSeries.existsUnique_zero_mk_padicComplex_pow_sq`,
-  `TauCeti.PowerSeries.exists_addValuation_eq_neg_odd_of_evalAt_mk_padicComplex_pow_sq_eq_zero` and
-  `TauCeti.PowerSeries.order_taylor_zero_mk_padicComplex_pow_sq`: the zeros of `∑ p^(n²) Xⁿ` in
-  `ℂ_[p]` are simple and consist of a unique zero of valuation `-(2 * n + 1)` for each `n : ℕ`.
-* `TauCeti.PowerSeries.hasProd_mk_padicComplex_pow_sq` and
-  `TauCeti.PowerSeries.eq_tprod_mk_padicComplex_pow_sq`: the unconditional entire Weierstrass
-  product expansion of `∑ p^(n²) Xⁿ` over `ℂ_[p]`.
+* {forward}`TauCeti.PowerSeries.newtonPolygon_mk_padic_pow_sq`,
+  {forward}`TauCeti.PowerSeries.unitSlope_newtonPolygon_mk_padic_pow_sq`,
+  {forward}`TauCeti.PowerSeries.newtonSlopeMultiplicity_mk_padic_pow_sq_odd` and
+  {forward}`TauCeti.PowerSeries.newtonSlopeMultiplicity_mk_padic_pow_sq_eq_zero`: the Newton polygon
+  and slope multiplicities of $`\sum p^{n^2} X^n` over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.PowerSeries.existsUnique_zero_mk_padicComplex_pow_sq`,
+  {forward}`TauCeti.PowerSeries.exists_addValuation_eq_neg_odd_of_evalAt_mk_padicComplex_pow_sq_eq_zero`
+  and {forward}`TauCeti.PowerSeries.order_taylor_zero_mk_padicComplex_pow_sq`: the zeros of
+  $`\sum p^{n^2} X^n` in $`\mathbb{C}_p` are simple and consist of a unique zero of valuation
+  $`-(2 \cdot n + 1)` for each $`n : \mathbb{N}`.
+* {forward}`TauCeti.PowerSeries.hasProd_mk_padicComplex_pow_sq` and
+  {forward}`TauCeti.PowerSeries.eq_tprod_mk_padicComplex_pow_sq`: the unconditional entire
+  Weierstrass product expansion of $`\sum p^{n^2} X^n` over $`\mathbb{C}_p`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
 -/
 
@@ -63,30 +68,31 @@ section PadicQuadraticSeries
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- Over `ℚ_[p]`, the entire series `∑ p^(n²) Xⁿ` has Newton polygon `n ↦ n ^ 2` with respect to
-`TauCeti.padicRealValuation p`. -/
+/-- Over $`\mathbb{Q}_p`, the entire series $`\sum p^{n^2} X^n` has Newton polygon $`n \mapsto n^2`
+with respect to {lean}`TauCeti.padicRealValuation p`. -/
 theorem newtonPolygon_mk_padic_pow_sq :
     (mk fun n ↦ (p : ℚ_[p]) ^ (n ^ 2)).newtonPolygon (padicRealValuation p) =
       fun n : ℕ ↦ (((n : ℝ) ^ 2 : ℝ) : WithTop ℝ) := by
   have hp : padicRealValuation p (p : ℚ_[p]) = ((1 : ℝ) : WithTop ℝ) := padicRealValuation_p
   simpa only [one_mul] using PowerSeries.newtonPolygon_mk_pow_sq zero_le_one hp
 
-/-- Over `ℚ_[p]`, the `n`-th unit slope of `∑ p^(n²) Xⁿ` is `2 * n + 1`. -/
+/-- Over $`\mathbb{Q}_p`, the {lean}`n`-th unit slope of $`\sum p^{n^2} X^n` is $`2 \cdot n + 1`. -/
 theorem unitSlope_newtonPolygon_mk_padic_pow_sq (n : ℕ) :
     unitSlope ((mk fun k ↦ (p : ℚ_[p]) ^ (k ^ 2)).newtonPolygon (padicRealValuation p)) n =
       2 * (n : ℝ) + 1 := by
   have hp : padicRealValuation p (p : ℚ_[p]) = ((1 : ℝ) : WithTop ℝ) := padicRealValuation_p
   simpa only [one_mul] using PowerSeries.unitSlope_newtonPolygon_mk_pow_sq zero_le_one hp n
 
-/-- Over `ℚ_[p]`, each odd slope `2 * n + 1` of `∑ p^(n²) Xⁿ` has multiplicity `1`. -/
+/-- Over $`\mathbb{Q}_p`, each odd slope $`2 \cdot n + 1` of $`\sum p^{n^2} X^n` has multiplicity
+$`1`. -/
 theorem newtonSlopeMultiplicity_mk_padic_pow_sq_odd (n : ℕ) :
     (mk fun k ↦ (p : ℚ_[p]) ^ (k ^ 2)).newtonSlopeMultiplicity (padicRealValuation p)
       (2 * (n : ℝ) + 1) = 1 := by
   have hp : padicRealValuation p (p : ℚ_[p]) = ((1 : ℝ) : WithTop ℝ) := padicRealValuation_p
   simpa only [one_mul] using PowerSeries.newtonSlopeMultiplicity_mk_pow_sq_mul zero_lt_one hp n
 
-/-- Over `ℚ_[p]`, any real number outside `{2 * n + 1 | n : ℕ}` has multiplicity `0` in the Newton
-polygon of `∑ p^(n²) Xⁿ`. -/
+/-- Over $`\mathbb{Q}_p`, any real number outside {lean}`{2 * n + 1 | n : ℕ}` has multiplicity $`0`
+in the Newton polygon of $`\sum p^{n^2} X^n`. -/
 theorem newtonSlopeMultiplicity_mk_padic_pow_sq_eq_zero {σ : ℝ}
     (hσ : σ ∉ Set.range fun n : ℕ ↦ (2 * (n : ℝ) + 1)) :
     (mk fun k ↦ (p : ℚ_[p]) ^ (k ^ 2)).newtonSlopeMultiplicity (padicRealValuation p) σ = 0 := by
@@ -127,8 +133,9 @@ private theorem mem_filter_zeroMultiset_mk_padic_pow_sq (σ : ℝ) (β : ℂ_[p]
     map_mk_padic_pow_sq p]
   exact ⟨fun ⟨⟨_, hz⟩, hnorm⟩ ↦ ⟨hnorm, hz⟩, fun ⟨hnorm, hz⟩ ↦ ⟨⟨hnorm.le, hz⟩, hnorm⟩⟩
 
-/-- **Unique zeros of `∑ p^(n²) Xⁿ` on odd spheres in `ℂ_[p]`.** For every `n : ℕ`, the entire
-series `∑ p^(k²) X^k` over `ℂ_[p]` has a unique zero of `p`-adic valuation `-(2 * n + 1)`. -/
+/-- *Unique zeros of $`\sum p^{n^2} X^n` on odd spheres in $`\mathbb{C}_p`.* For every
+$`n : \mathbb{N}`, the entire series $`\sum p^{k^2} X^k` over $`\mathbb{C}_p` has a unique zero of
+{lean}`p`-adic valuation $`-(2 \cdot n + 1)`. -/
 theorem existsUnique_zero_mk_padicComplex_pow_sq (n : ℕ) :
     ∃! α : ℂ_[p],
       PadicComplex.addValuation p α = ↑(-((2 * n + 1 : ℕ) : ℚ)) ∧
@@ -152,7 +159,7 @@ theorem existsUnique_zero_mk_padicComplex_pow_sq (n : ℕ) :
   have hβ_in := (hmem_iff β).mpr hβ
   rwa [hα, Multiset.mem_singleton] at hβ_in
 
-/-- **All zeros of `∑ p^(n²) Xⁿ` in `ℂ_[p]` have negative odd integer valuations.** -/
+/-- *All zeros of $`\sum p^{n^2} X^n` in $`\mathbb{C}_p` have negative odd integer valuations.* -/
 theorem exists_addValuation_eq_neg_odd_of_evalAt_mk_padicComplex_pow_sq_eq_zero {α : ℂ_[p]}
     (hz : (mk fun k ↦ (p : ℂ_[p]) ^ (k ^ 2)).evalAt α = 0) :
     ∃ n : ℕ, PadicComplex.addValuation p α = ↑(-((2 * n + 1 : ℕ) : ℚ)) := by
@@ -179,7 +186,7 @@ theorem exists_addValuation_eq_neg_odd_of_evalAt_mk_padicComplex_pow_sq_eq_zero 
     exact (hn ▸ hrpow).symm
   exact hpos_mult.ne' (newtonSlopeMultiplicity_mk_padic_pow_sq_eq_zero p hnot_range)
 
-/-- **Every zero of `∑ p^(n²) Xⁿ` in `ℂ_[p]` is simple.** -/
+/-- *Every zero of $`\sum p^{n^2} X^n` in $`\mathbb{C}_p` is simple.* -/
 theorem order_taylor_zero_mk_padicComplex_pow_sq {α : ℂ_[p]}
     (hz : (mk fun k ↦ (p : ℂ_[p]) ^ (k ^ 2)).evalAt α = 0) :
     (_root_.PowerSeries.taylor α (mk fun k ↦ (p : ℂ_[p]) ^ (k ^ 2))).order = 1 := by
@@ -202,10 +209,10 @@ theorem order_taylor_zero_mk_padicComplex_pow_sq {α : ℂ_[p]}
     ← Multiset.count_filter_of_pos (p := (‖·‖ = r)) hnorm, hβ, hαβ,
     Multiset.count_singleton_self, Nat.cast_one]
 
-/-- **Unconditional Weierstrass product for `∑ p^(n²) Xⁿ` over `ℂ_[p]`.** If `α : ℕ → ℂ_[p]`
-assigns to each `n : ℕ` the unique zero of `∑ p^(k²) X^k` of valuation `-(2 * n + 1)`, then
-`∑ p^(k²) X^k` is the unconditional product of `1 - (α n)⁻¹ X` in
-`PowerSeries.IsEntire.subring ℂ_[p]`. -/
+/-- *Unconditional Weierstrass product for $`\sum p^{n^2} X^n` over $`\mathbb{C}_p`.* If
+$`\alpha : \mathbb{N} \to \mathbb{C}_p` assigns to each $`n : \mathbb{N}` the unique zero of
+$`\sum p^{k^2} X^k` of valuation $`-(2 \cdot n + 1)`, then $`\sum p^{k^2} X^k` is the unconditional
+product of $`1 - (\alpha n)^{-1} X` in {lean}`PowerSeries.IsEntire.subring ℂ_[p]`. -/
 theorem hasProd_mk_padicComplex_pow_sq {α : ℕ → ℂ_[p]}
     (hval : ∀ n : ℕ, PadicComplex.addValuation p (α n) = ↑(-((2 * n + 1 : ℕ) : ℚ)))
     (hz : ∀ n : ℕ, (mk fun k ↦ (p : ℂ_[p]) ^ (k ^ 2)).evalAt (α n) = 0) :
@@ -238,7 +245,8 @@ theorem hasProd_mk_padicComplex_pow_sq {α : ℕ → ℂ_[p]}
       exact fun m hm ↦ hy (hm ▸ hz m)
     rw [hord0, hset, Set.encard_empty]
 
-/-- **Product identity `∑ p^(k²) X^k = ∏' n : ℕ, (1 - (α n)⁻¹ X)` over `ℂ_[p]`.** -/
+/-- *Product identity $`\sum p^{k^2} X^k = \prod'_{n : \mathbb{N}} (1 - \alpha(n)^{-1} X)` over
+$`\mathbb{C}_p`.* -/
 theorem eq_tprod_mk_padicComplex_pow_sq {α : ℕ → ℂ_[p]}
     (hval : ∀ n : ℕ, PadicComplex.addValuation p (α n) = ↑(-((2 * n + 1 : ℕ) : ℚ)))
     (hz : ∀ n : ℕ, (mk fun k ↦ (p : ℂ_[p]) ^ (k ^ 2)).evalAt (α n) = 0) :

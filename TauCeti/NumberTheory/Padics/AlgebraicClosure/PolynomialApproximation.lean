@@ -17,11 +17,14 @@ import TauCeti.RingTheory.Valuation.AddValuation
 import TauCeti.Algebra.Order.BigOperators.WithTop
 import TauCeti.Algebra.Order.WithTop.Nsmul
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sparse root multiplicities at prime-power cyclotomic radii
 
-The radii `1 / φ(p ^ h)` are eventually below every positive rational radius. Harmonic
+The radii $`1 / \varphi(p^h)` are eventually below every positive rational radius. Harmonic
 averaging gives a bound on the level, independent of degree, at which an integral polynomial
 has few roots of that valuation. This supplies degree-free estimates for evaluation at roots of
 unity. The final theorem chooses one tuple of roots of bounded order that preserves finitely
@@ -29,38 +32,41 @@ many multivariable polynomial values up to any prescribed positive loss.
 
 ## Main results
 
-* `TauCeti.primePowerRootRadius`, `TauCeti.primePowerRadiusExponents`: the cyclotomic radii
-  and their admissible levels.
-* `TauCeti.exists_lt_mul_sum_primePowerRadiusExponents`: the divergent harmonic estimate.
-* `Polynomial.exists_card_roots_valuation_mul_le`: a level with few roots of the same valuation.
-* `Polynomial.exists_isPrimitiveRoot_ofNorm_eval_le_addGaussValuation_add`: the harmonic
+* {forward}`TauCeti.primePowerRootRadius`, {forward}`TauCeti.primePowerRadiusExponents`: the
+  cyclotomic radii and their admissible levels.
+* {forward}`TauCeti.exists_lt_mul_sum_primePowerRadiusExponents`: the divergent harmonic estimate.
+* {forward}`Polynomial.exists_card_roots_valuation_mul_le`: a level with few roots of the same
+  valuation.
+* {forward}`Polynomial.exists_isPrimitiveRoot_ofNorm_eval_le_addGaussValuation_add`: the harmonic
   one-variable evaluation estimate.
-* `TauCeti.exists_rootsOfUnity_ofNorm_eval_le_add`: simultaneous specialization with bounded
-  orders, independent of the degrees and number of polynomials.
+* {forward}`TauCeti.exists_rootsOfUnity_ofNorm_eval_le_add`: simultaneous specialization with
+  bounded orders, independent of the degrees and number of polynomials.
 
 ## Provenance
 
-`Polynomial.exists_isPrimitiveRoot_ofNorm_eval_le_addGaussValuation_add` and
-`TauCeti.exists_rootsOfUnity_ofNorm_eval_le_add` adapt
-`New.Selmer.exists_rootOfUnity_eval_le_gaussVal_add` and
-`New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add` in
-`src/New/Congruences/Selmer/RootsOfUnity.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The radius definitions, harmonic estimate, sparse-radius
-selection and coordinate induction follow the corresponding helpers
-`rootRadius`, `radiusExponents`, `rootRadius_injOn`, `eventually_rootRadius_le`,
-`exists_lt_mul_sum_radiusExponents`, `exists_card_rootsOfValuation_mul_le`,
-`freeCoordinate`, `eval_freeCoordinate`,
-`exists_ellVal_eval_update_le_add` and `exists_ellVal_eval_piecewise_le_add` in that namespace.
-The implementation uses the additive reading of the native Gauss valuation and the existing
-`AddValuation.ofNorm` at base `p` on `PadicAlgCl`; on integral inputs this is the usual
-nonnegative normalized valuation. The general root-counting and averaging results are in their
-own modules, as is the general split-polynomial correction for roots tied in valuation.
+{forward}`Polynomial.exists_isPrimitiveRoot_ofNorm_eval_le_addGaussValuation_add` and
+{forward}`TauCeti.exists_rootsOfUnity_ofNorm_eval_le_add` adapt the source's lemma giving a root of
+unity whose evaluation is bounded by the Gauss valuation and the source's lemma giving roots of
+unity whose evaluations have bounded valuation in
+[src/New/Congruences/Selmer/RootsOfUnity.lean][RootsOfUnity] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The radius definitions, harmonic estimate, sparse-radius selection and coordinate
+induction follow the corresponding helpers the root radius, the radius exponents, injectivity of the
+root radius, the eventual bound on the root radius, the harmonic-sum estimate over the radius
+exponents, the bound on the number of roots of given valuation, the free coordinate, its evaluation
+lemma, the single-coordinate update estimate and the piecewise evaluation estimate in that
+namespace. The implementation uses the additive reading of the native Gauss valuation and the
+existing {name}`AddValuation.ofNorm` at base $`p` on {name}`PadicAlgCl`; on integral inputs this is
+the usual nonnegative normalized valuation. The general root-counting and averaging results are in
+their own modules, as is the general split-polynomial correction for roots tied in valuation.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1 (Gauss valuations).
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, Chapters 1–2.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1 (Gauss valuations).
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., GTM 83, Chapters 1–2.
+
+[RootsOfUnity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/RootsOfUnity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -79,8 +85,9 @@ open scoped NNReal ENNReal NNRat
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 variable (ℓ) in
-/-- The number `ρ_h = 1 / φ(ℓ ^ h)`, where `φ` is Euler's totient. For prime `ℓ` and `h ≥ 1`, it is
-the valuation `v(ζ - 1)`, normalised by `v ℓ = 1`, for `ζ` of order `ℓ ^ h`. -/
+/-- The number $`\rho_h = 1 / \varphi(\mathcal{l}^h)`, where $`\varphi` is Euler's totient. For
+prime {lean}`ℓ` and $`h \ge 1`, it is the valuation $`v(\zeta - 1)`, normalised by
+$`v \mathcal{l} = 1`, for $`\zeta` of order $`\mathcal{l}^h`. -/
 def primePowerRootRadius (h : ℕ) : ℚ≥0 := (Nat.totient (ℓ ^ h) : ℚ≥0)⁻¹
 
 omit [Fact ℓ.Prime] in
@@ -108,7 +115,7 @@ lemma ofNorm_sub_one_eq_primePowerRootRadius {h : ℕ} (hh : 1 ≤ h) {ζ : Padi
       ((primePowerRootRadius ℓ h : ℝ) : WithTop ℝ) := by
   rw [coe_primePowerRootRadius, PadicAlgCl.ofNorm_sub_one ℓ hh hζ]
 
-/-- The radii `primePowerRootRadius ℓ h` with `h ≥ 1` are distinct. -/
+/-- The radii {forward_lean}`primePowerRootRadius ℓ h` with $`h \ge 1` are distinct. -/
 lemma primePowerRootRadius_injOn : Set.InjOn (primePowerRootRadius ℓ) (Set.Ici 1) := by
   intro h hh h' hh' h_eq
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hh
@@ -118,7 +125,8 @@ lemma primePowerRootRadius_injOn : Set.InjOn (primePowerRootRadius ℓ) (Set.Ici
       have H := congrArg (fun r : ℚ≥0 ↦ (r : ℝ)) h_eq
       simpa only [coe_primePowerRootRadius, inv_inj, Nat.cast_inj] using H))
 
-/-- For `ρ > 0`, all large `h` have `primePowerRootRadius ℓ h = 1 / φ(ℓ ^ h) ≤ ρ`. -/
+/-- For $`\rho > 0`, all large $`h` have
+$`\operatorname{primePowerRootRadius}(\ell, h) = 1 / \varphi(\ell^h) \le \rho`. -/
 lemma eventually_primePowerRootRadius_le {ρ : ℚ≥0} (hρ : 0 < ρ) :
     ∀ᶠ h : ℕ in atTop, primePowerRootRadius ℓ h ≤ ρ := by
   filter_upwards [eventually_ge_atTop (⌈ρ⁻¹⌉₊ + 1)] with h hh
@@ -132,7 +140,8 @@ lemma eventually_primePowerRootRadius_le {ρ : ℚ≥0} (hρ : 0 < ρ) :
   exact_mod_cast (Nat.le_ceil (ρ⁻¹)).trans (Nat.cast_le.2 h_totient)
 
 variable (ℓ) in
-/-- The exponents `h` with `1 ≤ h ≤ h₀` and `ρ_h ≤ ρ`, where `ρ_h = primePowerRootRadius ℓ h`. -/
+/-- The exponents $`h` with $`1 \le h \le h_0` and $`\rho_h \le \rho`, where
+$`\rho_h = \operatorname{primePowerRootRadius}(\mathcal{l}, h)`. -/
 def primePowerRadiusExponents (ρ : ℚ≥0) (h₀ : ℕ) : Finset ℕ :=
   {h ∈ Icc 1 h₀ | primePowerRootRadius ℓ h ≤ ρ}
 
@@ -143,9 +152,11 @@ lemma mem_primePowerRadiusExponents {ρ : ℚ≥0} {h h₀ : ℕ} :
     h ∈ primePowerRadiusExponents ℓ ρ h₀ ↔ 1 ≤ h ∧ h ≤ h₀ ∧ primePowerRootRadius ℓ h ≤ ρ := by
   rw [primePowerRadiusExponents, mem_filter, mem_Icc, and_assoc]
 
-/-- Let `ρ > 0` and `δ > 0`. As the harmonic series diverges, there is an `h₀` such that `δ` times
-the sum of `1 / (h + 1)` over `primePowerRadiusExponents ℓ ρ h₀` (the `h` with `1 ≤ h ≤ h₀` and
-`primePowerRootRadius ℓ h = 1 / φ(ℓ ^ h) ≤ ρ`) exceeds `B`. -/
+/-- Let $`\rho > 0` and $`\delta > 0`. As the harmonic series diverges, there is an $`h_0` such that
+{lean}`δ` times the sum of $`1 / (h + 1)` over {forward_lean}`primePowerRadiusExponents ℓ ρ h₀` (the
+$`h` with $`1 \le h \le h_0` and
+$`\operatorname{primePowerRootRadius}(\ell, h) = 1 / \varphi(\ell^h) \le \rho`) exceeds {lean}`B`.
+-/
 lemma exists_lt_mul_sum_primePowerRadiusExponents {ρ : ℚ≥0} {δ : ℝ≥0}
     (hρ : 0 < ρ) (B : ℝ≥0) (hδ : 0 < δ) :
     ∃ h₀ : ℕ, B < δ * ∑ h ∈ primePowerRadiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹ := by
@@ -173,9 +184,9 @@ open scoped NNReal NNRat
 variable {K : Type*} [CommRing K] [IsDomain K] {ℓ : ℕ} [Fact ℓ.Prime]
   {v : AddValuation K (WithTop ℝ)}
 
-/-- For integral coefficients, a weighted coefficient bounded by `B`, and the stated harmonic
-inequality, some admissible `h` has the number of roots of valuation `ρ_h`, counted with
-multiplicity, times `ρ_h` at most `δ / (h + 1)`. -/
+/-- For integral coefficients, a weighted coefficient bounded by {lean}`B`, and the stated harmonic
+inequality, some admissible $`h` has the number of roots of valuation $`\rho_h`, counted with
+multiplicity, times $`\rho_h` at most $`\delta / (h + 1)`. -/
 theorem exists_card_roots_valuation_mul_le (g : K[X])
     (hcoeff : ∀ i, 0 ≤ v (g.coeff i)) {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0}
     (h_harmonic : B < δ * ∑ h ∈ primePowerRadiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
@@ -227,9 +238,10 @@ local notation "V" =>
   AddValuation.ofNorm (R := PadicAlgCl p) (p : ℝ)
     (Nat.one_lt_cast.mpr (Nat.Prime.one_lt (Fact.out : p.Prime)))
 
-/-- The harmonic-sum estimate: an integral polynomial with bounded additive Gauss valuation has
-an admissible level `h` and a primitive `p ^ h`-th root `ζ` such that evaluation at `ζ - 1`
-loses at most `δ` against its additive Gauss valuation at `primePowerRootRadius p h`. -/
+/-- The harmonic-sum estimate: an integral polynomial with bounded additive Gauss valuation has an
+admissible level $`h` and a primitive $`p^h`-th root $`\zeta` such that evaluation at $`\zeta - 1`
+loses at most {lean}`δ` against its additive Gauss valuation at
+{forward_lean}`primePowerRootRadius p h`. -/
 theorem exists_isPrimitiveRoot_ofNorm_eval_le_addGaussValuation_add (g : K[X])
     {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0} (hδ : δ < 1)
     (h_harmonic : B < δ * ∑ h ∈ primePowerRadiusExponents p ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
@@ -453,13 +465,13 @@ private lemma exists_root_eval_piecewise_le_add {σ ι : Type*}
     · simp only [hpoint, hcard, ← add_assoc]
       exact hsumstep.trans (add_le_add hsum le_rfl)
 
-/-- Given inputs `x i j` of valuation at least `ρ` and a bound on the sum of input polynomial
-valuations, choose an order bound before the finite polynomial family. There are roots `ζ j`
-with `ζ j ^ p ^ h₀ = 1` and `v (ζ j - 1) ≤ ρ` such that evaluation at `(ζ j - 1)_j` loses at
-most `ε` against the value at `x i`, for every polynomial `i`. Here `v` is the base-`p`
-valuation `AddValuation.ofNorm`. For fixed prime `p`, the bound `h₀` depends only on `s₀`,
-`ρ`, `β` and `ε`, uniformly over all families with at most `s₀` variables, any number of
-polynomials and any degrees. -/
+/-- Given inputs $`x(i, j)` of valuation at least {lean}`ρ` and a bound on the sum of input
+polynomial valuations, choose an order bound before the finite polynomial family. There are roots
+$`\zeta j` with $`\zeta j^{p^h}_0 = 1` and $`v(\zeta j - 1) \le \rho` such that evaluation at
+$`(\zeta j - 1)_j` loses at most {lean}`ε` against the value at $`x(i)`, for every polynomial $`i`.
+Here $`v` is the base-{lean}`p` valuation {name}`AddValuation.ofNorm`. For fixed prime {lean}`p`,
+the bound $`h_0` depends only on {lean}`s₀`, {lean}`ρ`, {lean}`β` and {lean}`ε`, uniformly over all
+families with at most {lean}`s₀` variables, any number of polynomials and any degrees. -/
 theorem exists_rootsOfUnity_ofNorm_eval_le_add
     (s₀ : ℕ) {ρ : ℚ≥0} (hρ : 0 < ρ) (β : ℝ≥0) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ h₀ : ℕ, ∀ (σ : Type u) (ι : Type v) [Fintype σ] [Fintype ι]

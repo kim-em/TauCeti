@@ -13,22 +13,27 @@ import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import TauCeti.RingTheory.MvPowerSeries.Dvd
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Couplings under linear substitution
 
 Frobenius expands a substituted coupling into contractions of powered and partner columns.
 If all contractions vanish modulo a divisor of a prime, so does the substituted coupling.
 
-The expansion and pairing criterion adapt `New.dvd_subst_coupling` in
-`grh/src/New/Derivatives/Divisibility/Count.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The expansion and pairing criterion adapt the source's lemma on divisibility under substitution coupling in
+[grh/src/New/Derivatives/Divisibility/Count.lean][Count] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace MvPowerSeries
 
-/-- In exponential characteristic `p`, the coefficients in the expansion of a coupling after
+/-- In exponential characteristic {lean}`p`, the coefficients in the expansion of a coupling after
 linear substitution are the contractions of the Frobenius-powered and partner columns.
 The formula sums over ordered pairs of variables, even when their monomials coincide. -/
 theorem subst_coupling_toMvPolynomial_eq_sum {Φ c η R : Type*} [Fintype Φ] [Fintype c]
@@ -54,7 +59,8 @@ theorem subst_coupling_toMvPolynomial_eq_sum {Φ c η R : Type*} [Fintype Φ] [F
         Finset.sum_congr rfl fun x _ ↦ by rw [map_mul]; ring
 
 /-- Divisibility of every contracted pair of columns gives coefficientwise divisibility of the
-substituted coupling. The modulus may be any divisor of `p`, not just a maximal-ideal generator. -/
+substituted coupling. The modulus may be any divisor of {lean}`p`, not just a maximal-ideal
+generator. -/
 theorem C_dvd_subst_coupling_of_dvd_pairings {Φ c η R : Type*} [Fintype Φ] [Fintype c]
     [Fintype η] [CommRing R] {p : ℕ} (hp : p.Prime) {π : R}
     (hπ : π ∣ (p : R)) (pr : ℕ → Φ → Φ) (e : ℕ) (A : Matrix (Φ × c) η R)

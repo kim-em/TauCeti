@@ -8,14 +8,17 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import Mathlib.NumberTheory.Height.NumberField
 public import TauCeti.NumberTheory.NumberField.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded families of units
 
 Only finitely many units of the ring of integers of a number field have absolute value at most
-`B` at every infinite place: such a unit is an algebraic integer all of whose conjugates are
-bounded by `B`, and there are finitely many of those
-(`NumberField.Embeddings.finite_of_norm_le`). This finiteness is what makes the certification
+$`B` at every infinite place: such a unit is an algebraic integer all of whose conjugates are
+bounded by $`B`, and there are finitely many of those
+({name}`NumberField.Embeddings.finite_of_norm_le`). This finiteness is what makes the certification
 of a fundamental unit a finite search.
 
 The relative multiplicative and logarithmic heights also have the Northcott property on units.
@@ -25,12 +28,12 @@ finitely many units.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.finite_setOf_forall_apply_le`: the set of units with absolute value at
-  most `B` at every infinite place is finite.
-* `TauCeti.NumberField.Units.finite_setOf_norm_logEmbedding_le`: the set of units in a bounded
-  region of logarithmic space is finite.
-* `TauCeti.NumberField.Units.finite_setOfPred_mulHeight₁_le` and
-  `TauCeti.NumberField.Units.finite_setOfPred_logHeight₁_le`: the sets of units of bounded
+* {forward}`TauCeti.NumberField.Units.finite_setOf_forall_apply_le`: the set of units with absolute
+  value at most $`B` at every infinite place is finite.
+* {forward}`TauCeti.NumberField.Units.finite_setOf_norm_logEmbedding_le`: the set of units in a
+  bounded region of logarithmic space is finite.
+* {forward}`TauCeti.NumberField.Units.finite_setOfPred_mulHeight₁_le` and
+  {forward}`TauCeti.NumberField.Units.finite_setOfPred_logHeight₁_le`: the sets of units of bounded
   relative multiplicative or logarithmic height are finite.
 -/
 
@@ -71,7 +74,7 @@ theorem finite_setOfPred_logHeight₁_le (B : ℝ) :
 
 /-! ### Finiteness from bounds at the infinite places -/
 
-/-- **Finiteness of bounded units.** Only finitely many units have absolute value at most `B` at
+/-- *Finiteness of bounded units.* Only finitely many units have absolute value at most {lean}`B` at
 every infinite place. -/
 theorem finite_setOf_forall_apply_le (B : ℝ) :
     {u : (𝓞 K)ˣ | ∀ w : InfinitePlace K, w u ≤ B}.Finite := by
@@ -79,8 +82,8 @@ theorem finite_setOf_forall_apply_le (B : ℝ) :
     fun u hu => ⟨RingOfIntegers.isIntegral_coe (u : 𝓞 K), (InfinitePlace.le_iff_le (u : K) B).mp hu⟩
 
 open scoped Classical NumberField in
-/-- **Finiteness of logarithmically bounded units.** Only finitely many units have logarithmic
-embedding of norm at most `r`.
+/-- *Finiteness of logarithmically bounded units.* Only finitely many units have logarithmic
+embedding of norm at most {lean}`r`.
 
 This reduces searches among units with bounded logarithmic embedding to finite searches. -/
 theorem finite_setOf_norm_logEmbedding_le (r : ℝ) :

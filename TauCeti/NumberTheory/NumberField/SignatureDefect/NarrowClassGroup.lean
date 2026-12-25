@@ -9,36 +9,43 @@ public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.ElementaryTwoQuo
 public import TauCeti.NumberTheory.NumberField.SignatureDefect.Basic
 
 import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature defect of a ring of integers and the narrow class group
 
-Let `K` be a number field. Forgetting positivity of generators is a surjection `Cl⁺(K) → Cl(K)` from
-the narrow class group onto the class group, whose kernel consists of the narrow classes of
-principal ideals. This file shows that the kernel of the induced map
-`Cl⁺(K) / Cl⁺(K)² → Cl(K) / Cl(K)²` has dimension the signature defect `j` of the Selmer group
-`K⟮∅, 2⟯`, so that `t + j = u` for the 2-ranks `t` of `Cl(K)` and `u` of `Cl⁺(K)`.
+Let $`K` be a number field. Forgetting positivity of generators is a surjection
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` from the narrow class group onto the class group,
+whose kernel consists of the narrow classes of principal ideals. This file shows that the kernel of
+the induced map
+$`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2 \to \operatorname{Cl}(K) / \operatorname{Cl}(K)^2`
+has dimension the signature defect $`j` of the Selmer group $`K(\emptyset, 2)`, so that $`t + j = u`
+for the 2-ranks $`t` of $`\operatorname{Cl}(K)` and $`u` of $`\operatorname{Cl}^+(K)`.
 
-The narrow class of a principal ideal `(x)` is a square exactly when `(x) = 𝔞² (y)` for a totally
-positive `y`, that is, when `x y` has even valuation at every prime for some totally positive `y`.
-Since `x y` has the signs of `x`, the class is a square exactly when the signature of `x` is that of
-an element of `K⟮∅, 2⟯` (`isSquare_mkPrincipal_iff_mem_selmerSignatureImage`). The kernel above,
-spanned by the narrow principal classes, is therefore the quotient of `(ℤ/2)^{r₁}` by the signature
-image of `K⟮∅, 2⟯`.
+The narrow class of a principal ideal $`(x)` is a square exactly when $`(x) = \mathfrak{a}^2 (y)`
+for a totally positive $`y`, that is, when $`x y` has even valuation at every prime for some totally
+positive $`y`. Since $`x y` has the signs of $`x`, the class is a square exactly when the signature
+of $`x` is that of an element of $`K(\emptyset, 2)`
+({forward (full := TauCeti.isSquare_mkPrincipal_iff_mem_selmerSignatureImage)}`isSquare_mkPrincipal_iff_mem_selmerSignatureImage`).
+The kernel above, spanned by the narrow principal classes, is therefore the quotient of
+$`(\mathbb{Z}/2)^{r_1}` by the signature image of $`K(\emptyset, 2)`.
 
 ## Main results
 
-* `TauCeti.isSquare_mkPrincipal_iff_mem_selmerSignatureImage`: the narrow class of `(x)` is a
-  square exactly when the signature of `x` comes from `K⟮∅, 2⟯`.
-* `TauCeti.finrank_ker_toClassGroupElementaryTwoQuotient`: the kernel of
-  `Cl⁺(K) / Cl⁺(K)² → Cl(K) / Cl(K)²` has dimension `j`.
-* `TauCeti.classGroupTwoRank_add_signatureDefect_ringOfIntegers` and
-  `TauCeti.signatureDefect_ringOfIntegers`: the relation `t + j = u` between the 2-ranks of the
-  class group and of the narrow class group.
+* {forward}`TauCeti.isSquare_mkPrincipal_iff_mem_selmerSignatureImage`: the narrow class of $`(x)`
+  is a square exactly when the signature of $`x` comes from $`K(\emptyset, 2)`.
+* {forward}`TauCeti.finrank_ker_toClassGroupElementaryTwoQuotient`: the kernel of
+  $`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2 \to \operatorname{Cl}(K) / \operatorname{Cl}(K)^2`
+  has dimension $`j`.
+* {forward}`TauCeti.classGroupTwoRank_add_signatureDefect_ringOfIntegers` and
+  {forward}`TauCeti.signatureDefect_ringOfIntegers`: the relation $`t + j = u` between the 2-ranks
+  of the class group and of the narrow class group.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, AMS, 2013, Definition VI.9.6.1 and the exact sequence (9.6.2), pp. 520–521.
 -/
 
@@ -50,10 +57,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The narrow class of a principal ideal is a square exactly when its signs come from the
-Selmer group.** The narrow class of `(x)` is a square in `Cl⁺(K)` if and only if the signature of
-`x` is the signature of an element of `K⟮∅, 2⟯`, that is, of an element of `Kˣ` with even valuation
-at every prime of `𝓞 K`. -/
+/-- *The narrow class of a principal ideal is a square exactly when its signs come from the Selmer
+group.* The narrow class of $`(x)` is a square in $`\operatorname{Cl}^+(K)` if and only if the
+signature of {lean}`x` is the signature of an element of $`K(\emptyset, 2)`, that is, of an element
+of $`K^x` with even valuation at every prime of {lean}`𝓞 K`. -/
 theorem isSquare_mkPrincipal_iff_mem_selmerSignatureImage (x : Kˣ) :
     IsSquare (NarrowClassGroup.mkPrincipal x) ↔
       squareClassSignature K (squareClass x) ∈
@@ -81,12 +88,13 @@ theorem isSquare_mkPrincipal_iff_mem_selmerSignatureImage (x : Kˣ) :
     rw [eq_inv_of_mul_eq_one_left h1, NarrowClassGroup.mkPrincipal_apply, ← hJ, map_pow]
     exact (IsSquare.sq _).inv
 
-/-- **The signature defect of `𝓞 K` is the dimension of the kernel of
-`Cl⁺(K) / Cl⁺(K)² → Cl(K) / Cl(K)²`.** The kernel is spanned by the narrow principal classes
-(`NarrowClassGroup.ker_toClassGroupElementaryTwoQuotient`), and the narrow principal class of `(x)`
-is a square exactly when the signature of `x` lies in the signature image of `K⟮∅, 2⟯`
-(`isSquare_mkPrincipal_iff_mem_selmerSignatureImage`). So the kernel is the quotient of
-`(ℤ/2)^{r₁}` by that image. -/
+/-- *The signature defect of {lean}`𝓞 K` is the dimension of the kernel of
+$`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2 \to
+\operatorname{Cl}(K) / \operatorname{Cl}(K)^2`.* The kernel is spanned by the narrow principal
+classes ({name}`NarrowClassGroup.ker_toClassGroupElementaryTwoQuotient`), and the narrow
+principal class of $`(x)` is a square exactly when the signature of $`x` lies in the signature
+image of $`K(\emptyset, 2)` ({name}`isSquare_mkPrincipal_iff_mem_selmerSignatureImage`). So the
+kernel is the quotient of $`(\mathbb{Z}/2)^{r_1}` by that image. -/
 theorem finrank_ker_toClassGroupElementaryTwoQuotient :
     finrank (ZMod 2) (LinearMap.ker (NarrowClassGroup.toClassGroupElementaryTwoQuotient K)) =
       signatureDefect K (∅ : Set (HeightOneSpectrum (𝓞 K))) := by
@@ -109,17 +117,18 @@ theorem finrank_ker_toClassGroupElementaryTwoQuotient :
     (Submodule.quotEquivOfEq _ _ hker).finrank_eq]
   exact (σ.quotKerEquivOfSurjective hσ).finrank_eq
 
-/-- **`t + j = u` for the ring of integers.** The 2-rank `t` of the class group of `𝓞 K` and the
-signature defect `j` of the Selmer group `K⟮∅, 2⟯` add up to the 2-rank `u` of the narrow class
-group. -/
+/-- *$`t + j = u` for the ring of integers.* The 2-rank $`t` of the class group of {lean}`𝓞 K` and
+the signature defect $`j` of the Selmer group $`K(\emptyset, 2)` add up to the 2-rank $`u` of the
+narrow class group. -/
 theorem classGroupTwoRank_add_signatureDefect_ringOfIntegers :
     ClassGroup.twoRank (𝓞 K) + signatureDefect K (∅ : Set (HeightOneSpectrum (𝓞 K))) =
       NarrowClassGroup.twoRank K := by
   rw [← finrank_ker_toClassGroupElementaryTwoQuotient,
     NarrowClassGroup.classGroupTwoRank_add_finrank_ker_toClassGroupElementaryTwoQuotient]
 
-/-- **`j = u - t` for the ring of integers.** The signature defect of the Selmer group `K⟮∅, 2⟯`
-is the 2-rank of the narrow class group minus that of the class group of `𝓞 K`. -/
+/-- *$`j = u - t` for the ring of integers.* The signature defect of the Selmer group
+$`K(\emptyset, 2)` is the 2-rank of the narrow class group minus that of the class group of
+{lean}`𝓞 K`. -/
 theorem signatureDefect_ringOfIntegers :
     signatureDefect K (∅ : Set (HeightOneSpectrum (𝓞 K))) =
       NarrowClassGroup.twoRank K - ClassGroup.twoRank (𝓞 K) := by

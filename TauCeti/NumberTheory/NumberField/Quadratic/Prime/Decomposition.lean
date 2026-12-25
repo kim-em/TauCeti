@@ -11,58 +11,73 @@ public import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.Algebra.Squarefree
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Explicit prime ideals of the ring of integers of `ℚ(√d)`
+# Explicit prime ideals of the ring of integers of $`\mathbb{Q}(\sqrt{d})`
 
-Let `d` be a squarefree nonsquare integer and `K = QuadraticAlgebra ℚ d 0` the model of `ℚ(√d)`.
-Through the coordinate equivalences `QuadraticAlgebra.ringOfIntegersEquiv` (`𝓞 K ≅ ℤ[√d]` for
-`d ≢ 1 (mod 4)`) and `QuadraticAlgebra.ringOfIntegersEquivHalf` (`𝓞 K ≅ ℤ[(1 + √d)/2]` for
-`d ≡ 1 (mod 4)`), this file transports the explicit prime ideals of an integral quadratic algebra
-(`TauCeti.NumberTheory.QuadraticOrder.PrimeIdeal`) to `𝓞 K`. Write `√d ∈ 𝓞 K` for
-`NumberField.integralSqrt` and `η = (1 + √d)/2` for `NumberField.halfGen`. For every rational
-prime `p`, the prime `2` included:
+Let $`d` be a squarefree nonsquare integer and {forward_lean}`K = QuadraticAlgebra ℚ d 0` the model
+of $`\mathbb{Q}(\sqrt{d})`. Through the coordinate equivalences
+{name}`QuadraticAlgebra.ringOfIntegersEquiv` ($`\mathcal{O} K \cong \mathbb{Z}[\sqrt{d}]` for
+$`d \not\equiv 1 \pmod{4}`) and {name}`QuadraticAlgebra.ringOfIntegersEquivHalf`
+($`\mathcal{O} K \cong \mathbb{Z}[(1 + \sqrt{d})/2]` for $`d \equiv 1 (\operatorname{mod}(4))`),
+this file transports the explicit prime ideals of an integral quadratic algebra
+({module}`TauCeti.NumberTheory.QuadraticOrder.PrimeIdeal`) to $`\mathcal{O} K`. Write
+$`\sqrt{d} \in \mathcal{O} K` for {name}`NumberField.integralSqrt` and $`\eta = (1 + \sqrt{d})/2`
+for {name}`NumberField.halfGen`. For every rational prime $`p`, the prime $`2` included:
 
-* if `d ≢ 1 (mod 4)` and `r² ≡ d (mod p)`, then `(p, √d - r)` is a maximal ideal of norm `p` and
-  `(p) = (p, √d - r) (p, √d + r)`;
-* if `d ≡ 1 (mod 4)` and `r² - r ≡ (d - 1)/4 (mod p)`, then `(p, η - r)` is a maximal ideal of
-  norm `p` and `(p) = (p, η - r) (p, η - (1 - r))`;
-* otherwise, when the relevant polynomial has no root modulo `p`, the ideal `(p)` is maximal:
-  `p` is inert.
+* if $`d \not\equiv 1 \pmod{4}` and $`r^2 \equiv d(\operatorname{mod}(p))`, then
+  $`(p, \sqrt{d} - r)` is a maximal ideal of norm $`p` and
+  $`(p) = (p, \sqrt{d} - r) (p, \sqrt{d} + r)`;
+* if $`d \equiv 1 (\operatorname{mod}(4))` and $`r^2 - r \equiv (d - 1)/4 (\operatorname{mod}(p))`,
+  then $`(p, \eta - r)` is a maximal ideal of norm $`p` and
+  $`(p) = (p, \eta - r) (p, \eta - (1 - r))`;
+* otherwise, when the relevant polynomial has no root modulo $`p`, the ideal $`(p)` is maximal:
+  $`p` is inert.
 
-Every prime of `𝓞 K` above `p` is one of these ideals. The two factors coincide exactly when `p`
-divides the discriminant of `K`, which is `4d`, respectively `d`; then `(p)` is the square of the
-single prime above `p`. So these statements cover split, ramified and inert primes. The ramified
-primes are explicit: `(p) = (p, √d) ^ 2` for every prime `p ∣ d`, and
-`(2) = (2, √d - 1) ^ 2` for `d ≡ 3 (mod 4)`. The factorization needs no case distinction at `2`,
-because Dedekind's criterion holds at every `p` in the maximal order. By
-contrast, in the order `ℤ[√d]` of conductor `2` with `d ≡ 1 (mod 4)` the criterion fails at `2`:
-`(2, √d - 1)² ≠ (2)` (`QuadraticAlgebra.span_two_omega_sub_one_sq_ne_span_two`).
+Every prime of $`\mathcal{O} K` above $`p` is one of these ideals. The two factors coincide exactly
+when $`p` divides the discriminant of $`K`, which is $`4d`, respectively $`d`; then $`(p)` is the
+square of the single prime above $`p`. So these statements cover split, ramified and inert primes.
+The ramified primes are explicit: $`(p) = (p, \sqrt{d})^2` for every prime $`p \mid d`, and
+$`(2) = (2, \sqrt{d} - 1)^2` for $`d \equiv 3 (\operatorname{mod}(4))`. The factorization needs no
+case distinction at $`2`, because Dedekind's criterion holds at every $`p` in the maximal order. By
+contrast, in the order $`\mathbb{Z}[\sqrt{d}]` of conductor $`2` with
+$`d \equiv 1 (\operatorname{mod}(4))` the criterion fails at $`2`: $`(2, \sqrt{d} - 1)^2 \ne (2)`
+({name}`QuadraticAlgebra.span_two_omega_sub_one_sq_ne_span_two`).
 
 ## Main results
 
-* `QuadraticAlgebra.map_ringOfIntegersEquiv_symm_span`,
-  `map_ringOfIntegersEquivHalf_symm_span`: the ideal `(p, ω - r)` of the integral model
-  corresponds to `(p, √d - r)`, respectively `(p, η - r)`, in `𝓞 K`.
-* `QuadraticAlgebra.isMaximal_span_natCast_integralSqrt_sub`,
-  `absNorm_span_natCast_integralSqrt_sub`,
-  `span_natCast_integralSqrt_sub_mul_span_natCast_integralSqrt_add`,
-  `isMaximal_span_natCast_iff_of_mod_four_ne_one`: the case `d ≢ 1 (mod 4)`.
-* `QuadraticAlgebra.isMaximal_span_natCast_halfGen_sub`, `absNorm_span_natCast_halfGen_sub`,
-  `span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub`,
-  `isMaximal_span_natCast_iff_of_mod_four_eq_one`: the case `d ≡ 1 (mod 4)`.
-* `QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one`,
-  `isPrime_and_natCast_mem_iff_of_mod_four_eq_one`: the complete list of primes above `p`.
-* `QuadraticAlgebra.span_natCast_integralSqrt_sub_sq_eq_iff`,
-  `span_natCast_halfGen_sub_sq_eq_iff`: `(p)` is the square of the prime above `p` exactly when
-  `p` divides the discriminant, and the companion criteria for the two factors to coincide.
-* `QuadraticAlgebra.span_natCast_integralSqrt_sq_eq_span_natCast`,
-  `span_two_integralSqrt_sub_one_sq_eq_span_two`: the explicit ramified primes.
+* {forward}`QuadraticAlgebra.map_ringOfIntegersEquiv_symm_span`,
+  {forward (full := QuadraticAlgebra.map_ringOfIntegersEquivHalf_symm_span)}`map_ringOfIntegersEquivHalf_symm_span`:
+  the ideal $`(p, \omega - r)` of the integral model corresponds to $`(p, \sqrt{d} - r)`,
+  respectively $`(p, \eta - r)`, in $`\mathcal{O} K`.
+* {forward}`QuadraticAlgebra.isMaximal_span_natCast_integralSqrt_sub`,
+  {forward (full := QuadraticAlgebra.absNorm_span_natCast_integralSqrt_sub)}`absNorm_span_natCast_integralSqrt_sub`,
+  {forward (full := QuadraticAlgebra.span_natCast_integralSqrt_sub_mul_span_natCast_integralSqrt_add)}`span_natCast_integralSqrt_sub_mul_span_natCast_integralSqrt_add`,
+  {forward (full := QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_ne_one)}`isMaximal_span_natCast_iff_of_mod_four_ne_one`:
+  the case $`d \not\equiv 1 \pmod{4}`.
+* {forward}`QuadraticAlgebra.isMaximal_span_natCast_halfGen_sub`,
+  {forward (full := QuadraticAlgebra.absNorm_span_natCast_halfGen_sub)}`absNorm_span_natCast_halfGen_sub`,
+  {forward (full := QuadraticAlgebra.span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub)}`span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub`,
+  {forward (full := QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_eq_one)}`isMaximal_span_natCast_iff_of_mod_four_eq_one`:
+  the case $`d \equiv 1 (\operatorname{mod}(4))`.
+* {forward}`QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one`,
+  {forward (full := QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_eq_one)}`isPrime_and_natCast_mem_iff_of_mod_four_eq_one`:
+  the complete list of primes above $`p`.
+* {forward}`QuadraticAlgebra.span_natCast_integralSqrt_sub_sq_eq_iff`,
+  {forward (full := QuadraticAlgebra.span_natCast_halfGen_sub_sq_eq_iff)}`span_natCast_halfGen_sub_sq_eq_iff`:
+  $`(p)` is the square of the prime above $`p` exactly when $`p` divides the discriminant, and the
+  companion criteria for the two factors to coincide.
+* {forward}`QuadraticAlgebra.span_natCast_integralSqrt_sq_eq_span_natCast`,
+  {forward (full := QuadraticAlgebra.span_two_integralSqrt_sub_one_sq_eq_span_two)}`span_two_integralSqrt_sub_one_sq_eq_span_two`:
+  the explicit ramified primes.
 
 ## References
 
-* D. A. Marcus, *Number Fields*, Chapter 3, Theorem 25.
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.B.
+* D. A. Marcus, _Number Fields_, Chapter 3, Theorem 25.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.B.
 -/
 
 public section
@@ -101,7 +116,8 @@ private theorem map_symm_injective :
       (Ideal.map (e.symm : QuadraticAlgebra ℤ a b →+* 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))) :=
   (Ideal.relIsoOfBijective _ e.symm.bijective).symm.injective
 
-/-- The primes of `𝓞 ℚ(√d)` above `p`, read off from those of an integral model. -/
+/-- The primes of $`\mathcal{O} \mathbb{Q}(\sqrt{d})` above {lean}`p`, read off from those of an
+integral model. -/
 private theorem isPrime_and_natCast_mem_iff_of_equiv [Fact p.Prime]
     {P : Ideal (𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))} :
     P.IsPrime ∧ (p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)) ∈ P ↔
@@ -124,15 +140,16 @@ private theorem isPrime_and_natCast_mem_iff_of_equiv [Fact p.Prime]
 
 end Transport
 
-/-! ### The case `d ≢ 1 (mod 4)` -/
+/-! ### The case $`d \not\equiv 1 \pmod{4}` -/
 
 section ModFourNeOne
 
 variable (hsf : Squarefree d) (hd4 : d % 4 ≠ 1)
 include hsf hd4
 
-/-- **Ideal transport for `d ≢ 1 (mod 4)`.** The ideal `(p, ω - r)` of `ℤ[√d]` corresponds to
-the ideal `(p, √d - r)` of `𝓞 ℚ(√d)`. -/
+/-- *Ideal transport for $`d \not\equiv 1 \pmod{4}`.* The ideal $`(p, \omega - r)` of
+$`\mathbb{Z}[\sqrt{d}]` corresponds to the ideal $`(p, \sqrt{d} - r)` of
+$`\mathcal{O} \mathbb{Q}(\sqrt{d})`. -/
 theorem map_ringOfIntegersEquiv_symm_span (r : ℤ) :
     (Ideal.span {(p : QuadraticAlgebra ℤ d 0), ω - (r : QuadraticAlgebra ℤ d 0)}).map
         ((ringOfIntegersEquiv hsf hd4).symm : QuadraticAlgebra ℤ d 0 →+*
@@ -141,7 +158,7 @@ theorem map_ringOfIntegersEquiv_symm_span (r : ℤ) :
         integralSqrt (omega_sq_eq_algebraMap_int (d := d)) - r} := by
   rw [map_symm_span_pair, ringOfIntegersEquiv_symm_omega]
 
-/-- **The norm of `(p, √d - r)` is `p`.** -/
+/-- *The norm of $`(p, \sqrt{d} - r)` is {lean}`p`.* -/
 @[simp]
 theorem absNorm_span_natCast_integralSqrt_sub (hr : (p : ℤ) ∣ r ^ 2 - d) :
     Ideal.absNorm (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -151,18 +168,20 @@ theorem absNorm_span_natCast_integralSqrt_sub (hr : (p : ℤ) ∣ r ^ 2 - d) :
 
 variable [Fact p.Prime]
 
-/-- **The prime `(p, √d - r)`.** For `d ≢ 1 (mod 4)` and a square root `r` of `d` modulo `p`,
-the ideal `(p, √d - r)` of `𝓞 ℚ(√d)` is maximal. -/
+/-- *The prime $`(p, \sqrt{d} - r)`.* For $`d \not\equiv 1 \pmod{4}` and a square root {lean}`r` of
+{lean}`d` modulo {lean}`p`, the ideal $`(p, \sqrt{d} - r)` of $`\mathcal{O} \mathbb{Q}(\sqrt{d})` is
+maximal. -/
 theorem isMaximal_span_natCast_integralSqrt_sub (hr : (p : ℤ) ∣ r ^ 2 - d) :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
       integralSqrt (omega_sq_eq_algebraMap_int (d := d)) - r}).IsMaximal := by
   rw [← map_ringOfIntegersEquiv_symm_span hsf hd4, isMaximal_map_symm_iff]
   exact isMaximal_span_natCast_omega_sub (by simpa using hr)
 
-/-- **The factorization of `p` for `d ≢ 1 (mod 4)`.** For a square root `r` of `d` modulo a prime
-`p`, the ideal `p 𝓞 ℚ(√d)` is the product `(p, √d - r) (p, √d + r)` of two maximal ideals of
-norm `p`. The two factors coincide exactly when `p ∣ 2r` (`span_natCast_omega_sub_eq_iff`),
-which is the ramified case. -/
+/-- *The factorization of {lean}`p` for $`d \not\equiv 1 \pmod{4}`.* For a square root {lean}`r` of
+{lean}`d` modulo a prime {lean}`p`, the ideal $`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is the product
+$`(p, \sqrt{d} - r) (p, \sqrt{d} + r)` of two maximal ideals of norm {lean}`p`. The two factors
+coincide exactly when $`p \mid 2r` ({name}`span_natCast_omega_sub_eq_iff`), which is the ramified
+case. -/
 theorem span_natCast_integralSqrt_sub_mul_span_natCast_integralSqrt_add
     (hr : (p : ℤ) ∣ r ^ 2 - d) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -180,8 +199,9 @@ theorem span_natCast_integralSqrt_sub_mul_span_natCast_integralSqrt_add
     map_symm_span_natCast] at h'
   simpa [sub_eq_add_neg] using h'
 
-/-- **Inert primes for `d ≢ 1 (mod 4)`.** The ideal `p 𝓞 ℚ(√d)` is maximal exactly when `d` is
-not a square modulo `p`. -/
+/-- *Inert primes for $`d \not\equiv 1 \pmod{4}`.* The ideal
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is maximal exactly when {lean}`d` is not a square
+modulo {lean}`p`. -/
 theorem isMaximal_span_natCast_iff_of_mod_four_ne_one :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))}).IsMaximal ↔
       ∀ r : ℤ, ¬ (p : ℤ) ∣ r ^ 2 - d := by
@@ -189,9 +209,10 @@ theorem isMaximal_span_natCast_iff_of_mod_four_ne_one :
     isMaximal_span_natCast_iff]
   simp
 
-/-- **The primes above `p` for `d ≢ 1 (mod 4)`.** A prime ideal `P` of `𝓞 ℚ(√d)` contains `p`
-exactly when either `d` is not a square modulo `p` and `P = (p)`, or `P = (p, √d - r)` for a
-square root `r` of `d` modulo `p`. -/
+/-- *The primes above {lean}`p` for $`d \not\equiv 1 \pmod{4}`.* A prime ideal {lean}`P` of
+$`\mathcal{O} \mathbb{Q}(\sqrt{d})` contains {lean}`p` exactly when either {lean}`d` is not a square
+modulo {lean}`p` and $`P = (p)`, or $`P = (p, \sqrt{d} - r)` for a square root $`r` of {lean}`d`
+modulo {lean}`p`. -/
 theorem isPrime_and_natCast_mem_iff_of_mod_four_ne_one
     {P : Ideal (𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))} :
     P.IsPrime ∧ (p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)) ∈ P ↔
@@ -204,9 +225,9 @@ theorem isPrime_and_natCast_mem_iff_of_mod_four_ne_one
     ringOfIntegersEquiv_symm_omega]
   simp
 
-/-- **Ramification for `d ≢ 1 (mod 4)`.** For a square root `r` of `d` modulo `p`, the two
-primes `(p, √d - r)` and `(p, √d + r)` above `p` coincide exactly when `p` divides the
-discriminant `4d` of `ℚ(√d)`. -/
+/-- *Ramification for $`d \not\equiv 1 \pmod{4}`.* For a square root {lean}`r` of {lean}`d` modulo
+{lean}`p`, the two primes $`(p, \sqrt{d} - r)` and $`(p, \sqrt{d} + r)` above {lean}`p` coincide
+exactly when {lean}`p` divides the discriminant $`4d` of $`\mathbb{Q}(\sqrt{d})`. -/
 theorem span_natCast_integralSqrt_sub_eq_span_natCast_integralSqrt_add_iff
     (hr : (p : ℤ) ∣ r ^ 2 - d) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -224,9 +245,10 @@ theorem span_natCast_integralSqrt_sub_eq_span_natCast_integralSqrt_add_iff
     discr_eq_four_mul_of_mod_four_ne_one hsf hd4]
   simp
 
-/-- **Ramified primes for `d ≢ 1 (mod 4)`.** For a square root `r` of `d` modulo `p`, the
-factorization `p 𝓞 ℚ(√d) = (p, √d - r) ^ 2` holds exactly when `p` divides the discriminant `4d`
-of `ℚ(√d)`. Otherwise `p` splits into the two distinct primes `(p, √d ∓ r)`. -/
+/-- *Ramified primes for $`d \not\equiv 1 \pmod{4}`.* For a square root {lean}`r` of {lean}`d`
+modulo {lean}`p`, the factorization $`p \mathcal{O} \mathbb{Q}(\sqrt{d}) = (p, \sqrt{d} - r)^2`
+holds exactly when {lean}`p` divides the discriminant $`4d` of $`\mathbb{Q}(\sqrt{d})`. Otherwise
+{lean}`p` splits into the two distinct primes $`(p, \sqrt{d} \mp r)`. -/
 theorem span_natCast_integralSqrt_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - d) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
         integralSqrt (omega_sq_eq_algebraMap_int (d := d)) - r} ^ 2 =
@@ -238,7 +260,8 @@ theorem span_natCast_integralSqrt_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - d) :
 
 end ModFourNeOne
 
-/-- **The ramified prime above `2` for `d ≡ 3 (mod 4)`.** Then `2 𝓞 ℚ(√d) = (2, √d - 1) ^ 2`. -/
+/-- *The ramified prime above $`2` for $`d \equiv 3 (\operatorname{mod}(4))`.* Then
+$`2 \mathcal{O} \mathbb{Q}(\sqrt{d}) = (2, \sqrt{d} - 1)^2`. -/
 theorem span_two_integralSqrt_sub_one_sq_eq_span_two (hd : d % 4 = 3) :
     Ideal.span {(2 : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
         integralSqrt (omega_sq_eq_algebraMap_int (d := d)) - 1} ^ 2 = Ideal.span {2} := by
@@ -250,15 +273,16 @@ theorem span_two_integralSqrt_sub_one_sq_eq_span_two (hd : d % 4 = 3) :
   exact Ideal.span_pair_sq_eq_span_singleton_of_isCoprime (m := 2 * k + 2 - s)
     (by linear_combination hs) ⟨2 * k + 2 - (k + 1) * s, s, by linear_combination -hs⟩
 
-/-! ### The case `d ≡ 1 (mod 4)` -/
+/-! ### The case $`d \equiv 1 (\operatorname{mod}(4))` -/
 
 section ModFourEqOne
 
 variable (hsf : Squarefree d) (hd4 : d % 4 = 1)
 include hsf hd4
 
-/-- **Ideal transport for `d ≡ 1 (mod 4)`.** The ideal `(p, ω - r)` of `ℤ[(1 + √d)/2]`
-corresponds to the ideal `(p, η - r)` of `𝓞 ℚ(√d)`, where `η = (1 + √d)/2`. -/
+/-- *Ideal transport for $`d \equiv 1 (\operatorname{mod}(4))`.* The ideal $`(p, \omega - r)` of
+$`\mathbb{Z}[(1 + \sqrt{d})/2]` corresponds to the ideal $`(p, \eta - r)` of
+$`\mathcal{O} \mathbb{Q}(\sqrt{d})`, where $`\eta = (1 + \sqrt{d})/2`. -/
 theorem map_ringOfIntegersEquivHalf_symm_span (r : ℤ) :
     (Ideal.span {(p : QuadraticAlgebra ℤ ((d - 1) / 4) 1),
       ω - (r : QuadraticAlgebra ℤ ((d - 1) / 4) 1)}).map
@@ -268,7 +292,7 @@ theorem map_ringOfIntegersEquivHalf_symm_span (r : ℤ) :
         halfGen minpoly_integralSqrt_omega hd4 - r} := by
   rw [map_symm_span_pair, ringOfIntegersEquivHalf_symm_omega]
 
-/-- **The norm of `(p, η - r)` is `p`.** -/
+/-- *The norm of $`(p, \eta - r)` is {lean}`p`.* -/
 @[simp]
 theorem absNorm_span_natCast_halfGen_sub (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     Ideal.absNorm (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -278,27 +302,29 @@ theorem absNorm_span_natCast_halfGen_sub (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1)
 
 variable [Fact p.Prime]
 
-/-- **The prime `(p, η - r)`.** For `d ≡ 1 (mod 4)` and a root `r` of `X² - X - (d - 1)/4`
-modulo `p`, the ideal `(p, η - r)` of `𝓞 ℚ(√d)`, `η = (1 + √d)/2`, is maximal. -/
+/-- *The prime $`(p, \eta - r)`.* For $`d \equiv 1 (\operatorname{mod}(4))` and a root {lean}`r` of
+$`X^2 - X - (d - 1)/4` modulo {lean}`p`, the ideal $`(p, \eta - r)` of
+$`\mathcal{O} \mathbb{Q}(\sqrt{d})`, $`\eta = (1 + \sqrt{d})/2`, is maximal. -/
 theorem isMaximal_span_natCast_halfGen_sub (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
       halfGen minpoly_integralSqrt_omega hd4 - r}).IsMaximal := by
   rw [← map_ringOfIntegersEquivHalf_symm_span hsf hd4, isMaximal_map_symm_iff]
   exact isMaximal_span_natCast_omega_sub (by simpa using hr)
 
-/-- **The conjugate prime `(p, η - (1 - r))`.** For `d ≡ 1 (mod 4)` and a root `r` of
-`X² - X - (d - 1)/4` modulo `p`, the ideal `(p, η - (1 - r))` is maximal: `1 - r` is the other
-root. -/
+/-- *The conjugate prime $`(p, \eta - (1 - r))`.* For $`d \equiv 1 (\operatorname{mod}(4))` and a
+root {lean}`r` of $`X^2 - X - (d - 1)/4` modulo {lean}`p`, the ideal $`(p, \eta - (1 - r))` is
+maximal: $`1 - r` is the other root. -/
 theorem isMaximal_span_natCast_halfGen_sub_one_sub (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
       halfGen minpoly_integralSqrt_omega hd4 - (1 - r : ℤ)}).IsMaximal := by
   have hroot : (1 - r) ^ 2 - (1 - r) - (d - 1) / 4 = r ^ 2 - r - (d - 1) / 4 := by ring
   exact isMaximal_span_natCast_halfGen_sub hsf hd4 (hroot ▸ hr)
 
-/-- **The factorization of `p` for `d ≡ 1 (mod 4)`.** For a root `r` of `X² - X - (d - 1)/4`
-modulo a prime `p`, the ideal `p 𝓞 ℚ(√d)` is the product `(p, η - r) (p, η - (1 - r))` of two
-maximal ideals of norm `p`, where `η = (1 + √d)/2`. The two factors coincide exactly when
-`p ∣ 2r - 1` (`span_natCast_omega_sub_eq_iff`), which is the ramified case. -/
+/-- *The factorization of {lean}`p` for $`d \equiv 1 (\operatorname{mod}(4))`.* For a root {lean}`r`
+of $`X^2 - X - (d - 1)/4` modulo a prime {lean}`p`, the ideal $`p \mathcal{O} \mathbb{Q}(\sqrt{d})`
+is the product $`(p, \eta - r) (p, \eta - (1 - r))` of two maximal ideals of norm {lean}`p`, where
+$`\eta = (1 + \sqrt{d})/2`. The two factors coincide exactly when $`p \mid 2r - 1`
+({name}`span_natCast_omega_sub_eq_iff`), which is the ramified case. -/
 theorem span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub
     (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -315,8 +341,9 @@ theorem span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub
   rwa [Ideal.map_mul, map_ringOfIntegersEquivHalf_symm_span,
     map_ringOfIntegersEquivHalf_symm_span, map_symm_span_natCast] at h'
 
-/-- **Inert primes for `d ≡ 1 (mod 4)`.** The ideal `p 𝓞 ℚ(√d)` is maximal exactly when
-`X² - X - (d - 1)/4` has no root modulo `p`. -/
+/-- *Inert primes for $`d \equiv 1 (\operatorname{mod}(4))`.* The ideal
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d})` is maximal exactly when $`X^2 - X - (d - 1)/4` has no root
+modulo {lean}`p`. -/
 theorem isMaximal_span_natCast_iff_of_mod_four_eq_one :
     (Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))}).IsMaximal ↔
       ∀ r : ℤ, ¬ (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4 := by
@@ -324,9 +351,10 @@ theorem isMaximal_span_natCast_iff_of_mod_four_eq_one :
     isMaximal_span_natCast_iff]
   simp
 
-/-- **The primes above `p` for `d ≡ 1 (mod 4)`.** A prime ideal `P` of `𝓞 ℚ(√d)` contains `p`
-exactly when either `X² - X - (d - 1)/4` has no root modulo `p` and `P = (p)`, or
-`P = (p, η - r)` for a root `r` of it modulo `p`, where `η = (1 + √d)/2`. -/
+/-- *The primes above {lean}`p` for $`d \equiv 1 (\operatorname{mod}(4))`.* A prime ideal {lean}`P`
+of $`\mathcal{O} \mathbb{Q}(\sqrt{d})` contains {lean}`p` exactly when either $`X^2 - X - (d - 1)/4`
+has no root modulo {lean}`p` and $`P = (p)`, or $`P = (p, \eta - r)` for a root $`r` of it modulo
+{lean}`p`, where $`\eta = (1 + \sqrt{d})/2`. -/
 theorem isPrime_and_natCast_mem_iff_of_mod_four_eq_one
     {P : Ideal (𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0))} :
     P.IsPrime ∧ (p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)) ∈ P ↔
@@ -339,9 +367,10 @@ theorem isPrime_and_natCast_mem_iff_of_mod_four_eq_one
     ringOfIntegersEquivHalf_symm_omega]
   simp
 
-/-- **Ramification for `d ≡ 1 (mod 4)`.** For a root `r` of `X² - X - (d - 1)/4` modulo `p`, the
-two primes `(p, η - r)` and `(p, η - (1 - r))` above `p` coincide exactly when `p` divides the
-discriminant `d` of `ℚ(√d)`, where `η = (1 + √d)/2`. -/
+/-- *Ramification for $`d \equiv 1 (\operatorname{mod}(4))`.* For a root {lean}`r` of
+$`X^2 - X - (d - 1)/4` modulo {lean}`p`, the two primes $`(p, \eta - r)` and $`(p, \eta - (1 - r))`
+above {lean}`p` coincide exactly when {lean}`p` divides the discriminant {lean}`d` of
+$`\mathbb{Q}(\sqrt{d})`, where $`\eta = (1 + \sqrt{d})/2`. -/
 theorem span_natCast_halfGen_sub_eq_span_natCast_halfGen_sub_iff
     (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
@@ -357,10 +386,11 @@ theorem span_natCast_halfGen_sub_eq_span_natCast_halfGen_sub_iff
   -- The discriminant of `X² - X - (d - 1)/4` is `1 + 4 ((d - 1)/4) = d`.
   rw [show (1 : ℤ) ^ 2 + 4 * ((d - 1) / 4) = d by omega]
 
-/-- **Ramified primes for `d ≡ 1 (mod 4)`.** For a root `r` of `X² - X - (d - 1)/4` modulo `p`,
-the factorization `p 𝓞 ℚ(√d) = (p, η - r) ^ 2` holds exactly when `p` divides the discriminant
-`d` of `ℚ(√d)`, where `η = (1 + √d)/2`. Otherwise `p` splits into the two distinct primes
-`(p, η - r)` and `(p, η - (1 - r))`. -/
+/-- *Ramified primes for $`d \equiv 1 (\operatorname{mod}(4))`.* For a root {lean}`r` of
+$`X^2 - X - (d - 1)/4` modulo {lean}`p`, the factorization
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d}) = (p, \eta - r)^2` holds exactly when {lean}`p` divides the
+discriminant {lean}`d` of $`\mathbb{Q}(\sqrt{d})`, where $`\eta = (1 + \sqrt{d})/2`. Otherwise
+{lean}`p` splits into the two distinct primes $`(p, \eta - r)` and $`(p, \eta - (1 - r))`. -/
 theorem span_natCast_halfGen_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 1) / 4) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),
         halfGen minpoly_integralSqrt_omega hd4 - r} ^ 2 =
@@ -372,11 +402,12 @@ theorem span_natCast_halfGen_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - r - (d - 
 
 end ModFourEqOne
 
-/-! ### The ramified primes dividing `d` -/
+/-! ### The ramified primes dividing $`d` -/
 
-/-- **The ramified prime above a prime divisor of `d`.** For a prime `p ∣ d` with `p ^ 2 ∤ d`
-(in particular for squarefree `d`), `p 𝓞 ℚ(√d) = (p, √d) ^ 2`, whatever the residue of `d`
-modulo `4`. -/
+/-- *The ramified prime above a prime divisor of {lean}`d`.* For a prime $`p \mid d` with
+$`p^2 \nmid d` (in particular for squarefree {lean}`d`),
+$`p \mathcal{O} \mathbb{Q}(\sqrt{d}) = (p, \sqrt{d})^2`, whatever the residue of {lean}`d` modulo
+$`4`. -/
 theorem span_natCast_integralSqrt_sq_eq_span_natCast [Fact p.Prime] (hp2 : ¬ (p : ℤ) ^ 2 ∣ d)
     (hp : (p : ℤ) ∣ d) :
     Ideal.span {(p : 𝓞 (QuadraticAlgebra ℚ (d : ℚ) 0)),

@@ -18,38 +18,43 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's inequality at an ultrametric place
 
-Let `K` be a number field of degree `d`, let `c` be a nonzero integer and let `x ∈ K` be nonzero
-with `c x` an algebraic integer of house at most `H`. For every ring homomorphism `σ : K → L` into
-an ultrametric normed field `L` in which every integer `n` has norm at least `1 / |n|`,
+Let $`K` be a number field of degree $`d`, let $`c` be a nonzero integer and let $`x \in K` be
+nonzero with $`c x` an algebraic integer of house at most $`H`. For every ring homomorphism
+$`\sigma : K \to L` into an ultrametric normed field $`L` in which every integer $`n` has norm at
+least $`1 / |n|`,
 
-  `1 ≤ H ^ d * ‖σ x‖`.
+  $`1 \le H^d \|\sigma(x)\|`.
 
-This rests on the norm `N` of `c x` from `K` to `ℚ`: a nonzero integer with `|N| ≤ H ^ d` that is
-a multiple of `c x` in the ring of integers of `K`. The exponent is `d`, not the `d - 1` of the
-archimedean inequality (`TauCeti.one_le_house_pow_mul_norm_of_mem_rootSet`), and the bound is
-attained by `x = p` in `ℚ_p`.
+This rests on the norm $`N` of $`c x` from $`K` to $`\mathbb{Q}`: a nonzero integer with
+$`|N| \le H^d` that is a multiple of $`c x` in the ring of integers of $`K`. The exponent is $`d`,
+not the $`d - 1` of the archimedean inequality
+({name (scope := "TauCeti.NumberTheory.Height.Denominator")}`TauCeti.one_le_house_pow_mul_norm_of_mem_rootSet`),
+and the bound is attained by $`x = p` in $`\mathbb{Q}_p`.
 
-Every normed field over `ℚ_p`, such as `ℂ_p`, satisfies the hypotheses on `L`: it is ultrametric
-(Mathlib's `IsUltrametricDist.of_normedAlgebra`) and integers satisfy the norm bound
-(`TauCeti.inv_abs_le_norm_intCast`). The inequality is the lower bound for nonzero algebraic
-values that p-adic transcendence arguments set against analytic upper bounds.
+Every normed field over $`\mathbb{Q}_p`, such as $`\mathbb{C}_p`, satisfies the hypotheses on $`L`:
+it is ultrametric (Mathlib's {name}`IsUltrametricDist.of_normedAlgebra`) and integers satisfy the
+norm bound ({name}`TauCeti.inv_abs_le_norm_intCast`). The inequality is the lower bound for nonzero
+algebraic values that p-adic transcendence arguments set against analytic upper bounds.
 
 ## Main results
 
-* `NumberField.one_le_house_pow_mul_norm_of_isUltrametricDist`: Liouville's inequality
-  `1 ≤ H ^ d * ‖σ x‖` in an ultrametric normed field.
-* `NumberField.one_le_house_pow_mul_norm_of_normedAlgebra`: the same inequality in every normed
-  field over `ℚ_p`.
-* `RingHom.inv_pow_le_norm_sub_prod_pow`: a uniform separation bound for distinct monomials
+* {forward}`NumberField.one_le_house_pow_mul_norm_of_isUltrametricDist`: Liouville's inequality
+  $`1 \le H^d \|\sigma(x)\|` in an ultrametric normed field.
+* {forward}`NumberField.one_le_house_pow_mul_norm_of_normedAlgebra`: the same inequality in every
+  normed field over $`\mathbb{Q}_p`.
+* {forward}`RingHom.inv_pow_le_norm_sub_prod_pow`: a uniform separation bound for distinct monomials
   of bounded total degree whose factors have a common denominator and house bound.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 1.
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 1.
 -/
 
 public section
@@ -60,10 +65,10 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Liouville's inequality at an ultrametric place.** Let `L` be an ultrametric normed field in
-which every integer `n` has norm at least `1 / |n|`. If `c ≠ 0` is an integer and `x ∈ K` is
-nonzero with `c x` an algebraic integer of house at most `H`, then `1 ≤ H ^ [K : ℚ] * ‖σ x‖` for
-every ring homomorphism `σ : K → L`. -/
+/-- *Liouville's inequality at an ultrametric place.* Let {lean}`L` be an ultrametric normed field
+in which every integer $`n` has norm at least $`1 / |n|`. If $`c \ne 0` is an integer and $`x \in K`
+is nonzero with $`c x` an algebraic integer of house at most {lean}`H`, then
+{lean}`1 ≤ H ^ finrank ℚ K * ‖σ x‖` for every ring homomorphism $`\sigma : K \to L`. -/
 theorem one_le_house_pow_mul_norm_of_isUltrametricDist {L : Type*} [NormedField L]
     [IsUltrametricDist L] (hL : ∀ n : ℤ, (|n| : ℝ)⁻¹ ≤ ‖(n : L)‖) {c : ℤ} (hc : c ≠ 0)
     {x : K} (hx : x ≠ 0) (hint : IsIntegral ℤ ((c : K) * x)) {H : ℝ}
@@ -98,9 +103,10 @@ theorem one_le_house_pow_mul_norm_of_isUltrametricDist {L : Type*} [NormedField 
     _ ≤ H ^ finrank ℚ K * ‖σ x‖ :=
       mul_le_mul hNH ((hL N).trans hNσ) (by positivity) (hN0.le.trans hNH)
 
-/-- **Liouville's inequality over `ℚ_p`.** If `c ≠ 0` is an integer and `x ∈ K` is nonzero with
-`c x` an algebraic integer of house at most `H`, then `1 ≤ H ^ [K : ℚ] * ‖σ x‖` for every ring
-homomorphism `σ` from `K` to a normed field over `ℚ_p`, such as `ℂ_p`. -/
+/-- *Liouville's inequality over $`\mathbb{Q}_p`.* If $`c \ne 0` is an integer and $`x \in K` is
+nonzero with $`c x` an algebraic integer of house at most {lean}`H`, then
+{lean}`1 ≤ H ^ finrank ℚ K * ‖σ x‖` for every ring homomorphism {lean}`σ` from {lean}`K` to a normed
+field over $`\mathbb{Q}_p`, such as $`\mathbb{C}_p`. -/
 theorem one_le_house_pow_mul_norm_of_normedAlgebra (p : ℕ) [Fact p.Prime] {L : Type*}
     [NormedField L] [NormedAlgebra ℚ_[p] L] {c : ℤ} (hc : c ≠ 0) {x : K} (hx : x ≠ 0)
     (hint : IsIntegral ℤ ((c : K) * x)) {H : ℝ} (hH : house ((c : K) * x) ≤ H) (σ : K →+* L) :
@@ -110,10 +116,11 @@ theorem one_le_house_pow_mul_norm_of_normedAlgebra (p : ℕ) [Fact p.Prime] {L :
     hH σ
 
 open Finset in
-/-- **Separation of algebraic monomials at an ultrametric place.** Suppose the numbers `δ * α i`
-are integral of house at most `G`, with `0 < δ ≤ G`. Two distinct products of the `α i` of total
-degree at most `N` have distance at least `((2 * G ^ N) ^ [K : ℚ])⁻¹` after embedding into an
-ultrametric field in which every nonzero integer has norm at least its inverse absolute value. -/
+/-- *Separation of algebraic monomials at an ultrametric place.* Suppose the numbers
+$`\delta \cdot \alpha(i)` are integral of house at most {lean}`G`, with $`0 < \delta \le G`. Two
+distinct products of the $`\alpha i` of total degree at most {lean}`N` have distance at least
+{lean}`((2 * G ^ N) ^ finrank ℚ K)⁻¹` after embedding into an ultrametric field in which every
+nonzero integer has norm at least its inverse absolute value. -/
 theorem _root_.RingHom.inv_pow_le_norm_sub_prod_pow {L : Type*} [NormedField L]
     [IsUltrametricDist L] (σ : K →+* L) (hL : ∀ n : ℤ, (|n| : ℝ)⁻¹ ≤ ‖(n : L)‖)
     {ι : Type*} (s : Finset ι) {α : ι → K} {δ N : ℕ} {G : ℝ} (hδ : δ ≠ 0)

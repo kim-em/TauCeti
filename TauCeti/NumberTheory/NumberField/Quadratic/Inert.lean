@@ -10,44 +10,49 @@ import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.RingTheory.Ideal.Int
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.RamificationInertia.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A conjugation-stable prime over an unramified rational prime is inert
 
-Let `K` be a number field of degree `2` over `ℚ`. Such a field is Galois by Mathlib's
-`Algebra.IsQuadraticExtension.isGalois` instance, and its Galois group has order `2`.
-Consequently the two elements of that group act on the primes of `𝓞 K` above a rational prime `p`
-transitively, and a prime `𝔭` above `p` fixed by the nontrivial automorphism is the *only* prime
-above `p`.
+Let $`K` be a number field of degree $`2` over $`\mathbb{Q}`. Such a field is Galois by Mathlib's
+{name}`Algebra.IsQuadraticExtension.isGalois` instance, and its Galois group has order $`2`.
+Consequently the two elements of that group act on the primes of $`\mathcal{O} K` above a rational
+prime $`p` transitively, and a prime $`\mathfrak{p}` above $`p` fixed by the nontrivial automorphism
+is the _only_ prime above $`p`.
 
-Adding that `p` is unramified turns that into
+Adding that $`p` is unramified turns that into
 
-`p 𝓞 K = 𝔭`,
+$`p \mathcal{O} K = \mathfrak{p}`,
 
-so `p` is inert and `𝔭` is principal. Together with the ramified case
-(`TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification`, where `p 𝓞 K = 𝔭 ^ 2`) this
-disposes of every prime that quadratic conjugation fixes: it is either principal, or one of the
-finitely many primes above a ramified rational prime. That dichotomy is what makes the classes of
-the ramified primes generate the ambiguous ideal classes of `K` in
-`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Ideal`, the descent step of the
-ambiguous class number formula of genus theory.
+so $`p` is inert and $`\mathfrak{p}` is principal. Together with the ramified case
+({module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification`, where
+$`p \mathcal{O} K = \mathfrak{p}^2`) this disposes of every prime that quadratic conjugation fixes:
+it is either principal, or one of the finitely many primes above a ramified rational prime. That
+dichotomy is what makes the classes of the ramified primes generate the ambiguous ideal classes of
+$`K` in {module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Ideal`,
+the descent step of the ambiguous class number formula of genus theory.
 
-The automorphism is supplied as a `ℚ`-algebra automorphism `f` of `K` together with a ring
-automorphism `σ` of `𝓞 K` restricting it; that is the shape in which
-`NumberField.ringOfIntegersQuadraticConj` and `NumberField.coe_ringOfIntegersQuadraticConj` present
-quadratic conjugation.
+The automorphism is supplied as a $`\mathbb{Q}`-algebra automorphism $`f` of $`K` together with a
+ring automorphism $`\sigma` of $`\mathcal{O} K` restricting it; that is the shape in which
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic")}`NumberField.ringOfIntegersQuadraticConj`
+and
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic")}`NumberField.coe_ringOfIntegersQuadraticConj`
+present quadratic conjugation.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
+See D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
 Euler to Eisenstein*, §2.2, for the classical genus theory in which this dichotomy is used.
 
 ## Main results
 
-* `Ideal.isUnramifiedIn_of_inertiaDeg_eq_two`: a prime of residue degree two in a quadratic
-  field lies over an unramified prime of `ℤ`.
-* `NumberField.primesOver_eq_singleton_of_map_eq_self`: a prime fixed by the nontrivial
+* {forward}`Ideal.isUnramifiedIn_of_inertiaDeg_eq_two`: a prime of residue degree two in a quadratic
+  field lies over an unramified prime of $`\mathbb{Z}`.
+* {forward}`NumberField.primesOver_eq_singleton_of_map_eq_self`: a prime fixed by the nontrivial
   automorphism is the unique prime above the rational prime it lies over.
-* `NumberField.map_span_eq_of_notMem_ramifiedPrimes`: if that rational prime is moreover
-  unramified, then `p 𝓞 K = 𝔭`, so `𝔭` is principal.
+* {forward}`NumberField.map_span_eq_of_notMem_ramifiedPrimes`: if that rational prime is moreover
+  unramified, then $`p \mathcal{O} K = \mathfrak{p}`, so $`\mathfrak{p}` is principal.
 -/
 
 public section
@@ -59,8 +64,8 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {p : ℕ}
 
-/-- An ideal of `𝓞 K` fixed by the nontrivial automorphism of a quadratic number field is fixed by
-every automorphism: the stabilizer is a nontrivial subgroup of a group of prime order. -/
+/-- An ideal of {lean}`𝓞 K` fixed by the nontrivial automorphism of a quadratic number field is
+fixed by every automorphism: the stabilizer is a nontrivial subgroup of a group of prime order. -/
 private theorem smul_eq_self_of_map_eq_self (hK : finrank ℚ K = 2) {f : K ≃ₐ[ℚ] K} (hf : f ≠ 1)
     {σ : 𝓞 K ≃+* 𝓞 K} (hσ : ∀ x : 𝓞 K, (σ x : K) = f x) {I : Ideal (𝓞 K)}
     (hfix : Ideal.map σ I = I) (τ : K ≃ₐ[ℚ] K) : τ • I = I := by
@@ -77,10 +82,10 @@ private theorem smul_eq_self_of_map_eq_self (hK : finrank ℚ K = 2) {f : K ≃�
     Subgroup.eq_top_of_card_eq _ (by rw [Nat.card_zpowers, orderOf_eq_prime hsq hf, hcard])
   exact hle (htop ▸ Subgroup.mem_top τ)
 
-/-- **A conjugation-stable prime is the unique prime above its rational prime.** In a quadratic
-number field the Galois group has order two, so it acts transitively on the primes above a rational
-prime `p` through the single nontrivial automorphism `f`. A prime `𝔭` above `p` that `f` fixes is
-therefore the whole of that orbit. -/
+/-- *A conjugation-stable prime is the unique prime above its rational prime.* In a quadratic number
+field the Galois group has order two, so it acts transitively on the primes above a rational prime
+{lean}`p` through the single nontrivial automorphism {lean}`f`. A prime {lean}`𝔭` above {lean}`p`
+that {lean}`f` fixes is therefore the whole of that orbit. -/
 theorem primesOver_eq_singleton_of_map_eq_self (hK : finrank ℚ K = 2) (hp : p.Prime)
     {f : K ≃ₐ[ℚ] K} (hf : f ≠ 1) {σ : 𝓞 K ≃+* 𝓞 K} (hσ : ∀ x : 𝓞 K, (σ x : K) = f x)
     (𝔭 : Ideal (𝓞 K)) [𝔭.IsPrime] [𝔭.LiesOver (span {(p : ℤ)})] (hfix : Ideal.map σ 𝔭 = 𝔭) :
@@ -92,9 +97,10 @@ theorem primesOver_eq_singleton_of_map_eq_self (hK : finrank ℚ K = 2) (hp : p.
   obtain ⟨τ, hτ⟩ := Ideal.exists_smul_eq_of_isGaloisGroup (span {(p : ℤ)}) 𝔭 𝔮 (K ≃ₐ[ℚ] K)
   rw [← hτ, smul_eq_self_of_map_eq_self hK hf hσ hfix]
 
-/-- **A conjugation-stable prime over an unramified rational prime is inert.** If `p` does not
-ramify in the quadratic number field `K` and the prime `𝔭` above it is fixed by the nontrivial
-automorphism, then `p 𝓞 K = 𝔭`: the ideal generated by `p` is already prime. -/
+/-- *A conjugation-stable prime over an unramified rational prime is inert.* If {lean}`p` does not
+ramify in the quadratic number field {lean}`K` and the prime {lean}`𝔭` above it is fixed by the
+nontrivial automorphism, then $`p \mathcal{O} K = \mathfrak{p}`: the ideal generated by {lean}`p` is
+already prime. -/
 theorem map_span_eq_of_notMem_ramifiedPrimes (hK : finrank ℚ K = 2) (hp : p.Prime)
     (hmem : p ∉ ramifiedPrimes K) {f : K ≃ₐ[ℚ] K} (hf : f ≠ 1) {σ : 𝓞 K ≃+* 𝓞 K}
     (hσ : ∀ x : 𝓞 K, (σ x : K) = f x) (𝔭 : Ideal (𝓞 K)) [𝔭.IsPrime]
@@ -113,7 +119,7 @@ theorem map_span_eq_of_notMem_ramifiedPrimes (hK : finrank ℚ K = 2) (hp : p.Pr
 end NumberField
 
 /-- In a quadratic number field, a prime of residue degree two lies over an unramified ideal of
-`ℤ`: the residue degree already accounts for the extension degree. -/
+$`\mathbb{Z}`: the residue degree already accounts for the extension degree. -/
 theorem Ideal.isUnramifiedIn_of_inertiaDeg_eq_two {K : Type*} [Field K] [CharZero K]
     (P : Ideal (𝓞 K)) (hK : finrank ℚ K = 2) (hf : P.inertiaDeg ℤ = 2) :
     Algebra.IsUnramifiedIn (𝓞 K) (P.under ℤ) := by

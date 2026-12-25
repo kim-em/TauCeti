@@ -10,13 +10,15 @@ import Mathlib.Analysis.Normed.Lp.PiLp
 import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 
+set_option doc.verso true
+
 /-!
 # Finite covers by local logarithmic patterns
 
-Dividing the local logarithms of a tuple of S-units by its positive absolute affine height
-gives a vector of `ℓ¹` norm at most twice the number of coordinates. These vectors live in a
+Dividing the local logarithms of a tuple of S-units by its positive absolute affine height gives a
+vector of $`\mathcal{l}^1` norm at most twice the number of coordinates. These vectors live in a
 real space of dimension at most the rank of the multiplicative group.
-`TauCeti.exists_finset_isCover_of_subset_closedBall` gives a finite collection of patterns
+{name}`TauCeti.exists_finset_isCover_of_subset_closedBall` gives a finite collection of patterns
 with an error proportional to the affine height.
 
 The centres are themselves normalized logarithms. Each coordinate sums to zero over the
@@ -170,11 +172,11 @@ private theorem exists_logPattern_cover {Γ : Subgroup (SUnitTuple S (n := n))} 
     rw [dist_eq_norm, norm_eq_sum_abs] at hdist
     simpa only [Submodule.coe_sub, PiLp.sub_apply, hdir, table] using hdist
 
-/-- For a group of `n`-tuples of S-units of rank at most `r` with `n > 0`, there are at most
-`(1 + 8n²)^r` local logarithmic patterns. Each coordinate is balanced over the places, the
-total absolute sum is at most `2n`, and the local maxima with zero sum to one. For every tuple
-of positive absolute affine logarithmic height `h`, some pattern multiplied by `h` approximates
-its local logarithms with total absolute error at most `h/(2n)`. -/
+/-- For a group of {lean}`n`-tuples of S-units of rank at most {lean}`r` with $`n > 0`, there are at
+most $`(1 + 8n^2)^r` local logarithmic patterns. Each coordinate is balanced over the places, the
+total absolute sum is at most $`2n`, and the local maxima with zero sum to one. For every tuple of
+positive absolute affine logarithmic height $`h`, some pattern multiplied by $`h` approximates its
+local logarithms with total absolute error at most $`h/(2n)`. -/
 theorem exists_finset_forall_sum_abs_log_normAbs_sub_mul_le (hn : 0 < n)
     {Γ : Subgroup (Fin n → (S : Set (HeightOneSpectrum (𝓞 K))).unit K)} {r : ℕ}
     (hr : Module.rank ℤ (Additive Γ) ≤ r) :

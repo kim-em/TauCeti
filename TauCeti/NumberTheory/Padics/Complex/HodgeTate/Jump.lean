@@ -14,107 +14,137 @@ import TauCeti.LinearAlgebra.Basis.Semilinear
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.LinearAlgebra.LinearIndependent.Restrict
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge–Tate maps and Hodge–Tate jumps
 
-Let `Γ` be a monoid with a homomorphism `j : Γ → G_{ℚ_p} = Gal(PadicAlgCl p / ℚ_p)`, and let `ρ`
-be a representation of `Γ` on a module `T` over a commutative semiring `R`. A property holds for `g`
-*near `1`* if it holds for all `g` with `j g` in some neighbourhood of `1`, that is, along the
-filter `Filter.comap j (𝓝 1)`. Write `χ` for the cyclotomic character.
+Let $`\Gamma` be a monoid with a homomorphism
+$`j : \Gamma \to G_{\mathbb{Q}_p} = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)`,
+and let $`\rho` be a representation of $`\Gamma` on a module $`T` over a commutative semiring $`R`.
+A property holds for $`g` _near $`1`_ if it holds for all $`g` with $`j(g)` in some neighbourhood of
+$`1`, that is, along the filter $`\operatorname{comap}(j, \mathcal{N}(1))`. Write $`\chi` for the
+cyclotomic character.
 
-For a ring map `γ : R → ℂ_p` and `u ∈ ℤ`, the *Hodge–Tate maps of weight `u` at `γ`* are the
-`γ`-semilinear maps `f : T → ℂ_p` such that for every `x ∈ T`,
-`f (ρ g x) = χ(j g) ^ (-u) · (j g) (f x)` for `g` near `1` (the neighbourhood may depend on `x`).
-They form a `PadicAlgCl p`-subspace `PadicComplex.hodgeTateMaps j ρ γ u`, since algebraic elements
-of `ℂ_p` are fixed near `1`. Its dimension is the *Hodge–Tate jump*
-`PadicComplex.hodgeTateJump j ρ γ u` (`0` if the dimension is infinite), and a multiset `J` of
-integers *is the multiset of jumps* (`PadicComplex.HasHodgeTateJumps`) if each `u` has
-multiplicity `hodgeTateJump j ρ γ u` in `J`. With this convention `ℤ_p(1)` has the single jump
-`-1`.
+For a ring map $`\gamma : R \to \mathbb{C}_p` and $`u \in \mathbb{Z}`, the _Hodge–Tate maps of
+weight $`u` at $`\gamma`_ are the $`\gamma`-semilinear maps $`f : T \to \mathbb{C}_p` such that for
+every $`x \in T`, $`f (\rho g x) = \chi(j g)^{-u} \cdot (j g) (f x)` for $`g` near $`1` (the
+neighbourhood may depend on $`x`). They form a {name}`PadicAlgCl` $`p`-subspace
+$`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)`, since algebraic elements of $`\mathbb{C}_p` are
+fixed near $`1`. Its dimension is the _Hodge–Tate jump_
+$`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)` ($`0` if the dimension is infinite), and a
+multiset $`J` of integers _is the multiset of jumps_ ({forward}`PadicComplex.HasHodgeTateJumps`) if
+each $`u` has multiplicity $`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)` in $`J`. With this
+convention $`\mathbb{Z}_p(1)` has the single jump $`-1`.
 
-The main theorem compares the scalars `ℂ_p` and `PadicAlgCl p`. If the image of `j` is a
-neighbourhood of `1` (for a group `Γ`, if it is open), a Hodge–Tate map of weight `u` lying in
-the `ℂ_p`-span of Hodge–Tate maps `f i` of weights `k i` lies in the `PadicAlgCl p`-span of those
-`f i` with `k i = u`. Writing it in a `ℂ_p`-independent
-subfamily, each coefficient `c` satisfies `χ(σ) ^ (-u) σ(c) = χ(σ) ^ (-k i) c` for `σ` near `1`:
-the independent family stays independent on finitely many points
-(`LinearIndependent.exists_finset_linearIndependent_restrict`), at which a single neighbourhood
-of `1` serves. Tate's theorem near `1`
-(`PadicComplex.eq_zero_of_eventually_twist_mul_smul_eq`) kills `c` when
-`k i ≠ u`, and the Ax–Sen–Tate theorem (`PadicComplex.mem_range_coe_iff_eventually_smul_eq`) makes
-`c` algebraic when `k i = u`. Consequently a finite `ℂ_p`-basis of the semilinear maps consisting of
-Hodge–Tate maps of weights `k i` computes the jumps: they form the multiset of the `k i`.
+The main theorem compares the scalars $`\mathbb{C}_p` and {name}`PadicAlgCl` $`p`. If the image of
+$`j` is a neighbourhood of $`1` (for a group $`\Gamma`, if it is open), a Hodge–Tate map of weight
+$`u` lying in the $`\mathbb{C}_p`-span of Hodge–Tate maps $`f(i)` of weights $`k(i)` lies in the
+{name}`PadicAlgCl` $`p`-span of those $`f(i)` with $`k(i) = u`. Writing it in a
+$`\mathbb{C}_p`-independent subfamily, each coefficient $`c` satisfies
+$`\chi(\sigma)^{-u} \sigma(c) = \chi(\sigma)^{-k i} c` for $`\sigma` near $`1`: the independent
+family stays independent on finitely many points
+({name}`LinearIndependent.exists_finset_linearIndependent_restrict`), at which a single
+neighbourhood of $`1` serves. Tate's theorem near $`1`
+({name}`PadicComplex.eq_zero_of_eventually_twist_mul_smul_eq`) kills $`c` when $`k i \ne u`, and the
+Ax–Sen–Tate theorem ({name}`PadicComplex.mem_range_coe_iff_eventually_smul_eq`) makes $`c` algebraic
+when $`k(i) = u`. Consequently a finite $`\mathbb{C}_p`-basis of the semilinear maps consisting of
+Hodge–Tate maps of weights $`k(i)` computes the jumps: they form the multiset of the $`k(i)`.
 
 ## Main definitions
 
-* `PadicComplex.hodgeTateMaps j ρ γ u`: the Hodge–Tate maps of weight `u` at `γ`.
-* `PadicComplex.hodgeTateMaps.pull`: pulling back Hodge–Tate maps along a `φ`-semilinear map
-  `i : T' →ₛₗ[φ] T` that is eventually equivariant near `1` for compatible scalar maps
-  `γ' = γ.comp φ` (`RingHomCompTriple φ γ γ'`).
-* `PadicComplex.hodgeTateMaps.equivOfLinearEquiv`: `PadicAlgCl p`-linear equivalence on
-  `hodgeTateMaps` induced by an eventually equivariant `R`-linear equivalence `e : T' ≃ₗ[R] T`.
-* `PadicComplex.hodgeTateMapsEquivPi`: given a finite `ℂ_p`-basis `b` of `T →ₛₗ[γ] ℂ_p` of
-  Hodge–Tate maps of weights `k`, the `PadicAlgCl p`-linear equivalence
-  `hodgeTateMaps j ρ γ v ≃ₗ[PadicAlgCl p] ∀ i, twistSpace j (v - k i)`.
-* `PadicComplex.hodgeTateJump j ρ γ u`: their dimension over `PadicAlgCl p`.
-* `PadicComplex.HasHodgeTateJumps j ρ γ J`: `J` is the multiset of Hodge–Tate jumps at `γ`.
+* $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, u)`: the Hodge–Tate maps of weight $`u` at
+  $`\gamma`.
+* {forward}`PadicComplex.hodgeTateMaps.pull`: pulling back Hodge–Tate maps along a
+  $`\varphi`-semilinear map $`i : T' \to T` that is eventually equivariant near $`1` for
+  compatible scalar maps $`\gamma' = \gamma \circ \varphi` (a {name}`RingHomCompTriple` instance).
+* {forward}`PadicComplex.hodgeTateMaps.equivOfLinearEquiv`: {name}`PadicAlgCl` $`p`-linear
+  equivalence on {forward (full := PadicComplex.hodgeTateMaps)}`hodgeTateMaps` induced by an
+  eventually equivariant $`R`-linear equivalence $`e` from $`T'` to $`T`.
+* {forward}`PadicComplex.hodgeTateMapsEquivPi`: given a finite $`\mathbb{C}_p`-basis $`b` of the
+  $`\gamma`-semilinear maps $`T \to \mathbb{C}_p` of Hodge–Tate maps of weights $`k`, the
+  {name}`PadicAlgCl` $`p`-linear equivalence
+  $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, v) \simeq_{\operatorname{PadicAlgCl}(p)} \prod_i \operatorname{twistSpace}(j, v - k(i))`.
+* $`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)`: their dimension over {name}`PadicAlgCl` $`p`.
+* $`\operatorname{HasHodgeTateJumps}(j, \rho, \gamma, J)`: $`J` is the multiset of Hodge–Tate jumps
+  at $`\gamma`.
 
 ## Main results
 
-* `PadicComplex.mem_span_image_of_mem_hodgeTateMaps`: a Hodge–Tate map of weight `u` in the
-  `ℂ_p`-span of Hodge–Tate maps lies in the `PadicAlgCl p`-span of those of weight `u`.
-* `PadicComplex.hodgeTateMaps_ne_bot_of_hodgeTateJump_ne_zero`: a nonzero jump implies a
+* {forward}`PadicComplex.mem_span_image_of_mem_hodgeTateMaps`: a Hodge–Tate map of weight $`u` in
+  the $`\mathbb{C}_p`-span of Hodge–Tate maps lies in the {name}`PadicAlgCl` $`p`-span of those of
+  weight $`u`.
+* {forward}`PadicComplex.hodgeTateMaps_ne_bot_of_hodgeTateJump_ne_zero`: a nonzero jump implies a
   nontrivial weight space.
-* `PadicComplex.hodgeTateJump_eq_zero_iff`: when a weight space is finite-dimensional over
-  `PadicAlgCl p`, its jump vanishes iff the weight space is `⊥`.
-* `PadicComplex.exists_hasHodgeTateJumps_iff`: a multiset recording `hodgeTateJump` exists iff the
-  jump function has finite support.
-* `PadicComplex.hodgeTateJump_of_linearEquiv`, `PadicComplex.hasHodgeTateJumps_of_linearEquiv`:
-  invariance of `hodgeTateJump` and `HasHodgeTateJumps` under an eventually equivariant `R`-linear
-  equivalence.
-* `PadicComplex.disjoint_hodgeTateMaps`: Hodge–Tate maps of different weights meet only in `0`.
-* `PadicComplex.linearIndependent_sigma_of_hodgeTateMaps`: `PadicAlgCl p`-linearly independent
-  families in distinct weight spaces remain jointly `ℂ_p`-linearly independent.
-* `PadicComplex.linearIndependent_of_hodgeTateMaps`: a `PadicAlgCl p`-linearly independent family
-  in a single weight space remains `ℂ_p`-linearly independent.
-* `PadicComplex.mem_hodgeTateMaps_of_span`: checking the weight-`u` relation on a spanning set
-  suffices whenever every scalar `γ r` is eventually fixed near `1`.
-* `PadicComplex.hasHodgeTateJumps_of_basis`: a finite `ℂ_p`-basis of Hodge–Tate maps computes the
-  jumps.
-* `PadicComplex.mem_hodgeTateMaps_iff_repr`: in a finite `ℂ_p`-basis `b` of Hodge–Tate maps of
-  weights `k`, a semilinear map `f` lies in `hodgeTateMaps j ρ γ v` iff each coordinate
-  `b.repr f i` lies in `twistSpace j (v - k i)`.
-* `PadicComplex.hasHodgeTateJumps_trivial`: when `Set.range j ∈ 𝓝 1` and `T` is a finite free
-  `R`-module with eventually fixed scalars `γ r`, the trivial representation has jump `0` with
-  multiplicity `Module.finrank R T`.
-* `PadicComplex.apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq`: when `Set.range j ∈ 𝓝 1`, a
-  Hodge–Tate map of nonzero weight `u` vanishes at any vector `y` whose image is eventually fixed
-  by `ρ g` near `1`.
-* `PadicComplex.hodgeTateMaps_trivial_eq_bot`, `PadicComplex.hodgeTateJump_trivial_eq_zero`: when
-  `Set.range j ∈ 𝓝 1`, a trivial representation has no nonzero Hodge–Tate maps (and zero jump) in
-  any nonzero weight `u ≠ 0`.
-* `PadicComplex.hodgeTateMaps.pull_injective_of_trivial_quotient`,
-  `PadicComplex.hodgeTateJump_le_of_trivial_quotient`: when `Set.range j ∈ 𝓝 1`, if
-  `i : T₁ →ₗ[R] T₂` is eventually equivariant near `1` and `ρ₂ g y - y` eventually lies in
-  `LinearMap.range i`, then pullback along `i` is injective in every nonzero weight `u ≠ 0`,
-  bounding `hodgeTateJump j ρ₂ γ u ≤ hodgeTateJump j ρ₁ γ u` whenever `hodgeTateMaps j ρ₁ γ u` is
-  finite-dimensional over `PadicAlgCl p`.
+* {forward}`PadicComplex.hodgeTateJump_eq_zero_iff`: when a weight space is finite-dimensional over
+  {name}`PadicAlgCl` $`p`, its jump vanishes iff the weight space is $`\bot`.
+* {forward}`PadicComplex.exists_hasHodgeTateJumps_iff`: a multiset recording
+  {forward (full := PadicComplex.hodgeTateJump)}`hodgeTateJump` exists iff the jump function has
+  finite support.
+* {forward}`PadicComplex.hodgeTateJump_of_linearEquiv`,
+  {forward}`PadicComplex.hasHodgeTateJumps_of_linearEquiv`: invariance of
+  {forward (full := PadicComplex.hodgeTateJump)}`hodgeTateJump` and
+  {forward (full := PadicComplex.HasHodgeTateJumps)}`HasHodgeTateJumps` under an eventually
+  equivariant $`R`-linear equivalence.
+* {forward}`PadicComplex.disjoint_hodgeTateMaps`: Hodge–Tate maps of different weights meet only in
+  $`0`.
+* {forward}`PadicComplex.linearIndependent_sigma_of_hodgeTateMaps`: {name}`PadicAlgCl` $`p`-linearly
+  independent families in distinct weight spaces remain jointly $`\mathbb{C}_p`-linearly
+  independent.
+* {forward}`PadicComplex.linearIndependent_of_hodgeTateMaps`: a {name}`PadicAlgCl` $`p`-linearly
+  independent family in a single weight space remains $`\mathbb{C}_p`-linearly independent.
+* {forward}`PadicComplex.mem_hodgeTateMaps_of_span`: checking the weight-$`u` relation on a spanning
+  set suffices whenever every scalar $`\gamma r` is eventually fixed near $`1`.
+* {forward}`PadicComplex.hasHodgeTateJumps_of_basis`: a finite $`\mathbb{C}_p`-basis of Hodge–Tate
+  maps computes the jumps.
+* {forward}`PadicComplex.mem_hodgeTateMaps_iff_repr`: in a finite $`\mathbb{C}_p`-basis $`b` of
+  Hodge–Tate maps of weights $`k`, a semilinear map $`f` lies in
+  $`\operatorname{hodgeTateMaps}(j, \rho, \gamma, v)` iff each coordinate
+  $`\operatorname{repr}_b(f)(i)` lies in $`\operatorname{twistSpace}(j, v - k(i))`.
+* {forward}`PadicComplex.hasHodgeTateJumps_trivial`: when the image of $`j` is a neighbourhood of
+  $`1` and $`T` is a finite free $`R`-module with eventually fixed scalars $`\gamma r`, the trivial
+  representation has jump $`0` with multiplicity {name}`Module.finrank` of $`T` over $`R`.
+* {forward}`PadicComplex.apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq`: when the image of
+  $`j` is a neighbourhood of $`1`, a Hodge–Tate map of nonzero weight $`u` vanishes at any vector
+  $`y` whose image is eventually fixed by $`\rho g` near $`1`.
+* {forward}`PadicComplex.hodgeTateMaps_trivial_eq_bot`,
+  {forward}`PadicComplex.hodgeTateJump_trivial_eq_zero`: when the image of $`j` is a neighbourhood
+  of $`1`, a trivial representation has no nonzero Hodge–Tate maps (and zero jump) in any nonzero
+  weight $`u \ne 0`.
+* {forward}`PadicComplex.hodgeTateMaps.pull_injective_of_trivial_quotient`,
+  {forward}`PadicComplex.hodgeTateJump_le_of_trivial_quotient`: when the image of $`j` is a
+  neighbourhood of $`1`, if an $`R`-linear map $`i` from $`T_1` to $`T_2` is eventually equivariant
+  near $`1` and $`\rho_2 g y - y` eventually lies in the range of $`i` ({name}`LinearMap.range`),
+  then pullback along $`i` is injective in every nonzero weight $`u \ne 0`, bounding
+  $`\operatorname{hodgeTateJump}(j, \rho_2, \gamma, u) \le \operatorname{hodgeTateJump}(j, \rho_1, \gamma, u)`
+  whenever $`\operatorname{hodgeTateMaps}(j, \rho_1, \gamma, u)` is finite-dimensional over
+  {name}`PadicAlgCl` $`p`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994).
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §2.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994).
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §2.
 
-The definitions and the argument follow `New.Period.hodgeTateMaps`, `New.Period.jump`,
-`New.Period.HasJumps` (`grh/src/Lib/PadicHodge/Crystalline/Basic.lean`),
-`New.Period.hodgeTateMaps.mem_span_same_weight`, `New.Period.mem_hodgeTateMaps_of_span`,
-`New.Period.hasJumps_of_basis` (`grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean`),
-`New.Period.jump_eq_zero_iff`, `New.Period.hodgeTateMaps.pull`, the `hasJumps_of_rows` /
-`New.Period.hasJumps_of_cyclotomicGp_zpow` coordinate-form argument
-(`grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean`), and `New.Period.jump_extensionRep_le`
-(`src/Lib/PadicHodge/BlochKato.lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`) of grh-lean
+The definitions and the argument follow the source's definition of Hodge–Tate maps, its jump
+function, its jump-multiset predicate ([grh/src/Lib/PadicHodge/Crystalline/Basic.lean][Basic]), its
+same-weight span lemma, its spanning-set criterion, its computation of the jumps from a basis
+([grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean][HodgeTateForms]), its criterion for a jump
+to vanish, its pullback of Hodge–Tate maps, the [hasJumps\_of\_rows][HodgeTateJumps-328] /
+[New.Period.hasJumps\_of\_cyclotomicGp\_zpow][HodgeTateJumps-628] coordinate-form argument
+([grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean][HodgeTateJumps]), and the source's jump
+bound for extension representations ([src/Lib/PadicHodge/BlochKato.lean][BlochKato], commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]) of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Basic.lean
+[HodgeTateForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean
+[HodgeTateJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+[HodgeTateJumps-328]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean#L328
+[HodgeTateJumps-628]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean#L628
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -127,10 +157,11 @@ variable {p : ℕ} [Fact p.Prime] {Γ R T : Type*} [Monoid Γ] [CommSemiring R] 
   [Module R T] (j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)) (ρ : Representation R Γ T)
   (γ : R →+* ℂ_[p])
 
-/-- The *Hodge–Tate maps of weight `u` at `γ`*: the `γ`-semilinear maps `f : T → ℂ_p` such that for
-every `x ∈ T`, `f (ρ g x) = χ(j g) ^ (-u) · (j g) (f x)` for all `g` near `1`, that is, for `g`
-with `j g` in a neighbourhood of `1` that may depend on `x`. They form a subspace over
-`PadicAlgCl p`, since algebraic elements of `ℂ_p` are fixed near `1`. -/
+/-- The _Hodge–Tate maps of weight {lean}`u` at {lean}`γ`_: the {lean}`γ`-semilinear maps
+$`f : T \to \mathbb{C}_p` such that for every $`x \in T`,
+$`f (\rho g x) = \chi(j g)^{-u} \cdot (j g) (f x)` for all $`g` near $`1`, that is, for $`g` with
+$`j(g)` in a neighbourhood of $`1` that may depend on $`x`. They form a subspace over
+{lean}`PadicAlgCl p`, since algebraic elements of $`\mathbb{C}_p` are fixed near $`1`. -/
 noncomputable def hodgeTateMaps (u : ℤ) : Submodule (PadicAlgCl p) (T →ₛₗ[γ] ℂ_[p]) where
   carrier := {f | ∀ x, ∀ᶠ g in comap j (𝓝 1), f (ρ g x) = twist (-u) (j g).toRingEquiv * j g • f x}
   zero_mem' _ := by simp
@@ -148,9 +179,9 @@ theorem mem_hodgeTateMaps {u : ℤ} {f : T →ₛₗ[γ] ℂ_[p]} :
   Iff.rfl
 
 variable {j ρ γ} in
-/-- If every scalar `γ r` is eventually fixed by `j g` near `1` and a `γ`-semilinear map
-`f : T →ₛₗ[γ] ℂ_[p]` satisfies the weight-`u` Hodge–Tate equation on a spanning set `s` of `T`,
-then `f ∈ hodgeTateMaps j ρ γ u`. -/
+/-- If every scalar $`\gamma r` is eventually fixed by $`j(g)` near $`1` and a {lean}`γ`-semilinear
+map {lean}`f : T →ₛₗ[γ] ℂ_[p]` satisfies the weight-{lean}`u` Hodge–Tate equation on a spanning set
+{lean}`s` of {lean}`T`, then {lean}`f ∈ hodgeTateMaps j ρ γ u`. -/
 theorem mem_hodgeTateMaps_of_span {s : Set T} (hs : Submodule.span R s = ⊤)
     (hγ : ∀ r : R, ∀ᶠ g in comap j (𝓝 1), j g • γ r = γ r) {u : ℤ} {f : T →ₛₗ[γ] ℂ_[p]}
     (hf : ∀ x ∈ s, ∀ᶠ g in comap j (𝓝 1),
@@ -173,11 +204,12 @@ variable {R' T' : Type*} [CommSemiring R'] [AddCommMonoid T'] [Module R' T']
   {ρ : Representation R Γ T} {σ : Representation R' Γ T'}
   {γ : R →+* ℂ_[p]} {γ' : R' →+* ℂ_[p]} {φ : R' →+* R}
 
-/-- Pulling back along a `φ`-semilinear map `i : T' →ₛₗ[φ] T` with compatible coefficient maps
-`γ' = γ.comp φ` (witnessed by `[RingHomCompTriple φ γ γ']`) that is eventually equivariant near `1`
-at each `x : T'` (`∀ x, ∀ᶠ g in comap j (𝓝 1), i (σ g x) = ρ g (i x)`) induces a
-`PadicAlgCl p`-linear map `f ↦ f ∘ₛₗ i` from `hodgeTateMaps j ρ γ u` to
-`hodgeTateMaps j σ γ' u`. -/
+/-- Pulling back along a {lean}`φ`-semilinear map {lean}`i : T' →ₛₗ[φ] T` with compatible
+coefficient maps {lean}`γ' = γ.comp φ` (witnessed by {lean}`[RingHomCompTriple φ γ γ']`) that is
+eventually equivariant near $`1` at each $`x : T'`
+({lean}`∀ x, ∀ᶠ g in comap j (𝓝 1), i (σ g x) = ρ g (i x)`) induces a {lean}`PadicAlgCl p`-linear
+map {lean}`fun (f : T →ₛₗ[γ] ℂ_[p]) ↦ f ∘ₛₗ i` from {lean}`hodgeTateMaps j ρ γ u` to
+{lean}`hodgeTateMaps j σ γ' u`. -/
 noncomputable def hodgeTateMaps.pull [RingHomCompTriple φ γ γ'] (u : ℤ) (i : T' →ₛₗ[φ] T)
     (hi : ∀ x : T', ∀ᶠ g in comap j (𝓝 1), i (σ g x) = ρ g (i x)) :
     hodgeTateMaps j ρ γ u →ₗ[PadicAlgCl p] hodgeTateMaps j σ γ' u :=
@@ -223,8 +255,8 @@ theorem hodgeTateMaps.pull_comp {R'' T'' : Type*} [CommSemiring R''] [AddCommMon
 
 end Pull
 
-/-- The *Hodge–Tate jump* of weight `u` at `γ`: the dimension over `PadicAlgCl p` of the space of
-Hodge–Tate maps of weight `u` at `γ`, and `0` if it is infinite. -/
+/-- The _Hodge–Tate jump_ of weight {lean}`u` at {lean}`γ`: the dimension over {lean}`PadicAlgCl p`
+of the space of Hodge–Tate maps of weight {lean}`u` at {lean}`γ`, and $`0` if it is infinite. -/
 noncomputable def hodgeTateJump (u : ℤ) : ℕ :=
   finrank (PadicAlgCl p) (hodgeTateMaps j ρ γ u)
 
@@ -233,8 +265,8 @@ theorem hodgeTateJump_def (u : ℤ) :
   (rfl)
 
 variable {j ρ γ} in
-/-- Whenever the weight-`u` Hodge–Tate space is finite-dimensional over `PadicAlgCl p`,
-`hodgeTateJump j ρ γ u = 0` iff the space is trivial. -/
+/-- Whenever the weight-{lean}`u` Hodge–Tate space is finite-dimensional over {lean}`PadicAlgCl p`,
+{lean}`hodgeTateJump j ρ γ u = 0` iff the space is trivial. -/
 @[simp]
 theorem hodgeTateJump_eq_zero_iff (u : ℤ)
     [Module.Finite (PadicAlgCl p) (hodgeTateMaps j ρ γ u)] :
@@ -248,8 +280,8 @@ theorem hodgeTateMaps_ne_bot_of_hodgeTateJump_ne_zero {u : ℤ}
   intro hbot
   exact h (by rw [hodgeTateJump_def, hbot, finrank_bot])
 
-/-- A multiset `J` of integers *is the multiset of Hodge–Tate jumps at `γ`* if every `u` has
-multiplicity `hodgeTateJump j ρ γ u` in `J`. -/
+/-- A multiset {lean}`J` of integers _is the multiset of Hodge–Tate jumps at {lean}`γ`_ if every
+$`u` has multiplicity $`\operatorname{hodgeTateJump}(j, \rho, \gamma, u)` in {lean}`J`. -/
 def HasHodgeTateJumps (J : Multiset ℤ) : Prop :=
   ∀ u, hodgeTateJump j ρ γ u = J.count u
 
@@ -261,8 +293,9 @@ section Equiv
 
 variable {j ρ γ} {T' : Type*} [AddCommMonoid T'] [Module R T'] {ρ' : Representation R Γ T'}
 
-/-- Pullback along an eventually equivariant `R`-linear equivalence `e : T' ≃ₗ[R] T` is a
-`PadicAlgCl p`-linear equivalence `hodgeTateMaps j ρ γ u ≃ₗ[PadicAlgCl p] hodgeTateMaps j ρ' γ u`.
+/-- Pullback along an eventually equivariant {lean}`R`-linear equivalence {lean}`e : T' ≃ₗ[R] T` is
+a {lean}`PadicAlgCl p`-linear equivalence
+{lean}`hodgeTateMaps j ρ γ u ≃ₗ[PadicAlgCl p] hodgeTateMaps j ρ' γ u`.
 -/
 noncomputable def hodgeTateMaps.equivOfLinearEquiv (u : ℤ) (e : T' ≃ₗ[R] T)
     (he : ∀ x : T', ∀ᶠ g in comap j (𝓝 1), e (ρ' g x) = ρ g (e x)) :
@@ -303,14 +336,14 @@ theorem hodgeTateMaps.equivOfLinearEquiv_symm_apply (u : ℤ) (e : T' ≃ₗ[R] 
     ((hodgeTateMaps.equivOfLinearEquiv u e he).symm f) (e.symm y)
   simpa only [LinearEquiv.apply_symm_apply] using happly.symm
 
-/-- An eventually equivariant `R`-linear equivalence preserves Hodge–Tate jumps. -/
+/-- An eventually equivariant {lean}`R`-linear equivalence preserves Hodge–Tate jumps. -/
 theorem hodgeTateJump_of_linearEquiv (u : ℤ) (e : T' ≃ₗ[R] T)
     (he : ∀ x : T', ∀ᶠ g in comap j (𝓝 1), e (ρ' g x) = ρ g (e x)) :
     hodgeTateJump j ρ' γ u = hodgeTateJump j ρ γ u := by
   rw [hodgeTateJump_def, hodgeTateJump_def]
   exact (hodgeTateMaps.equivOfLinearEquiv u e he).symm.finrank_eq
 
-/-- An eventually equivariant `R`-linear equivalence preserves `HasHodgeTateJumps`. -/
+/-- An eventually equivariant {lean}`R`-linear equivalence preserves {name}`HasHodgeTateJumps`. -/
 theorem hasHodgeTateJumps_of_linearEquiv (e : T' ≃ₗ[R] T)
     (he : ∀ x : T', ∀ᶠ g in comap j (𝓝 1), e (ρ' g x) = ρ g (e x)) (J : Multiset ℤ) :
     HasHodgeTateJumps j ρ' γ J ↔ HasHodgeTateJumps j ρ γ J := by
@@ -319,11 +352,11 @@ theorem hasHodgeTateJumps_of_linearEquiv (e : T' ≃ₗ[R] T)
 end Equiv
 
 variable {j ρ γ} in
-/-- A multiset `J : Multiset ℤ` recording the jump function `hodgeTateJump j ρ γ` exists iff
-`Function.support (hodgeTateJump j ρ γ)` is finite. Note that `hodgeTateJump` is defined via
-`Module.finrank` and therefore assigns `0` to infinite-dimensional weight spaces; weightwise
-finiteness (`hodgeTateJump_eq_zero_iff`) is needed for nonzero jumps to detect all nontrivial
-weight spaces. -/
+/-- A multiset $`J` of type {lean}`Multiset ℤ` recording the jump function
+{lean}`hodgeTateJump j ρ γ` exists iff {lean}`Function.support (hodgeTateJump j ρ γ)` is finite.
+Note that {name}`hodgeTateJump` is defined via {name}`Module.finrank` and therefore assigns $`0` to
+infinite-dimensional weight spaces; weightwise finiteness ({name}`hodgeTateJump_eq_zero_iff`) is
+needed for nonzero jumps to detect all nontrivial weight spaces. -/
 theorem exists_hasHodgeTateJumps_iff :
     (∃ J : Multiset ℤ, HasHodgeTateJumps j ρ γ J) ↔
       (Function.support (hodgeTateJump j ρ γ)).Finite := by
@@ -339,14 +372,14 @@ theorem exists_hasHodgeTateJumps_iff :
 
 variable {j ρ γ}
 
-/-- The multiset of Hodge–Tate jumps at `γ` is unique when it exists. -/
+/-- The multiset of Hodge–Tate jumps at {lean}`γ` is unique when it exists. -/
 theorem HasHodgeTateJumps.unique {J J' : Multiset ℤ} (h : HasHodgeTateJumps j ρ γ J)
     (h' : HasHodgeTateJumps j ρ γ J') : J = J' :=
   Multiset.ext.2 fun u ↦ (h u).symm.trans (h' u)
 
-/-- If `f` is a `ℂ_p`-linearly independent finite family of Hodge–Tate maps of weights `k i` and
-`∑ i, c i • f i` has weight `u`, then each coefficient `c i` satisfies
-`χ(j g) ^ (-u) · (j g) (c i) = χ(j g) ^ (-k i) · c i` near `1`. -/
+/-- If {lean}`f` is a $`\mathbb{C}_p`-linearly independent finite family of Hodge–Tate maps of
+weights {lean}`k i` and {lean}`∑ i, c i • f i` has weight {lean}`u`, then each coefficient
+{lean}`c i` satisfies $`\chi(j g)^{-u} \cdot (j g) (c i) = \chi(j g)^{-k i} \cdot c i` near $`1`. -/
 private theorem eventually_twist_mul_smul_eq_of_linearIndependent
     {ι : Type*} [Fintype ι] {k : ι → ℤ} {f : ι → T →ₛₗ[γ] ℂ_[p]}
     (hli : LinearIndependent ℂ_[p] f) (hf : ∀ i, f i ∈ hodgeTateMaps j ρ γ (k i)) {u : ℤ}
@@ -383,8 +416,9 @@ private theorem eventually_twist_mul_smul_eq_of_linearIndependent
     simpa [L, Finset.sum_apply] using hrel x x.property) i
   rwa [algEquiv_smul_eq_zero_iff, sub_eq_zero] at this
 
-/-- The coefficients of a Hodge–Tate map of weight `u` in a `ℂ_p`-independent finite family of
-Hodge–Tate maps of weights `k i`: a nonzero coefficient has `k i = u` and is algebraic. -/
+/-- The coefficients of a Hodge–Tate map of weight {lean}`u` in a $`\mathbb{C}_p`-independent finite
+family of Hodge–Tate maps of weights {lean}`k i`: a nonzero coefficient has {lean}`k i = u` and is
+algebraic. -/
 private theorem weight_eq_and_mem_range_of_linearIndependent (hj : Set.range j ∈ 𝓝 1)
     {ι : Type*} [Fintype ι] {k : ι → ℤ} {f : ι → T →ₛₗ[γ] ℂ_[p]}
     (hli : LinearIndependent ℂ_[p] f) (hf : ∀ i, f i ∈ hodgeTateMaps j ρ γ (k i)) {u : ℤ}
@@ -402,9 +436,9 @@ private theorem weight_eq_and_mem_range_of_linearIndependent (hj : Set.range j �
   · exact absurd (eq_zero_of_eventually_twist_mul_smul_eq
       (fun h ↦ hki (neg_inj.1 h).symm) hkey') hci
 
-/-- Let the image of `j` be a neighbourhood of `1`. If a Hodge–Tate map `φ` of weight `u` lies in
-the `ℂ_p`-span of Hodge–Tate maps `f i` of weights `k i`, then it lies in the `PadicAlgCl p`-span of
-those `f i` with `k i = u`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If a Hodge–Tate map {lean}`φ` of weight
+{lean}`u` lies in the $`\mathbb{C}_p`-span of Hodge–Tate maps $`f(i)` of weights $`k(i)`, then it
+lies in the {lean}`PadicAlgCl p`-span of those $`f(i)` with $`k(i) = u`. -/
 theorem mem_span_image_of_mem_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {ι : Type*} {k : ι → ℤ}
     {f : ι → T →ₛₗ[γ] ℂ_[p]} (hf : ∀ i, f i ∈ hodgeTateMaps j ρ γ (k i)) {u : ℤ}
     {φ : T →ₛₗ[γ] ℂ_[p]} (hφ : φ ∈ hodgeTateMaps j ρ γ u)
@@ -425,8 +459,8 @@ theorem mem_span_image_of_mem_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {ι : 
   rw [← hd, coe_eq, algebraMap_smul]
   exact Submodule.smul_mem _ d (Submodule.subset_span ⟨a l, hk, rfl⟩)
 
-/-- Let the image of `j` be a neighbourhood of `1`. Hodge–Tate maps of different weights meet only
-in `0`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. Hodge–Tate maps of different weights meet
+only in $`0`. -/
 theorem disjoint_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {u v : ℤ} (huv : u ≠ v) :
     Disjoint (hodgeTateMaps j ρ γ u) (hodgeTateMaps j ρ γ v) := by
   refine Submodule.disjoint_def.2 fun φ hu hv ↦ ?_
@@ -434,9 +468,10 @@ theorem disjoint_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {u v : ℤ} (huv : 
     (fun _ ↦ hv) hu (Submodule.subset_span ⟨(), rfl⟩)
   simpa [Ne.symm huv] using this
 
-/-- Let the image of `j` be a neighbourhood of `1`. If for each weight `u : ℤ` the family `f u`
-consists of Hodge–Tate maps of weight `u` and is `PadicAlgCl p`-linearly independent, then the
-combined family `(u, i) ↦ f u i` across all weights is `ℂ_[p]`-linearly independent. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If for each weight $`u : \mathbb{Z}` the
+family $`f(u)` consists of Hodge–Tate maps of weight $`u` and is {lean}`PadicAlgCl p`-linearly
+independent, then the combined family $`(u, i) \mapsto f u i` across all weights is
+$`\mathbb{C}_p`-linearly independent. -/
 theorem linearIndependent_sigma_of_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1)
     {ι : ℤ → Type*} {f : ∀ u, ι u → T →ₛₗ[γ] ℂ_[p]}
     (hf : ∀ u i, f u i ∈ hodgeTateMaps j ρ γ u)
@@ -456,8 +491,9 @@ theorem linearIndependent_sigma_of_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1)
     exact ⟨k, by simp_all, rfl⟩
   exact linearIndependent_iff_notMem_span.mp (hli u) i (Submodule.span_mono hsub hspan)
 
-/-- Let the image of `j` be a neighbourhood of `1`. A `PadicAlgCl p`-linearly independent family of
-Hodge–Tate maps of weight `u` remains `ℂ_[p]`-linearly independent. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. A {lean}`PadicAlgCl p`-linearly
+independent family of Hodge–Tate maps of weight {lean}`u` remains $`\mathbb{C}_p`-linearly
+independent. -/
 theorem linearIndependent_of_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {u : ℤ}
     {ι : Type*} {f : ι → T →ₛₗ[γ] ℂ_[p]}
     (hf : ∀ i, f i ∈ hodgeTateMaps j ρ γ u)
@@ -470,9 +506,10 @@ theorem linearIndependent_of_hodgeTateMaps (hj : Set.range j ∈ 𝓝 1) {u : �
     (fun _ ↦ hli.comp Subtype.val Subtype.val_injective)
   exact h.comp (fun i ↦ ⟨u, ⟨i, rfl⟩⟩) fun _ _ h ↦ by simpa using h
 
-/-- Let the image of `j` be a neighbourhood of `1`. If a `ℂ_p`-basis `b` of the `γ`-semilinear maps
-`T → ℂ_p` consists of Hodge–Tate maps, `b i` of weight `k i`, then the Hodge–Tate maps of weight `u`
-are spanned over `PadicAlgCl p` by the `b i` with `k i = u`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If a $`\mathbb{C}_p`-basis {lean}`b` of
+the {lean}`γ`-semilinear maps $`T \to \mathbb{C}_p` consists of Hodge–Tate maps, $`b(i)` of weight
+$`k(i)`, then the Hodge–Tate maps of weight {lean}`u` are spanned over {lean}`PadicAlgCl p` by the
+$`b(i)` with $`k(i) = u`. -/
 theorem hodgeTateMaps_eq_span_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*}
     (b : Basis ι ℂ_[p] (T →ₛₗ[γ] ℂ_[p])) {k : ι → ℤ}
     (hb : ∀ i, b i ∈ hodgeTateMaps j ρ γ (k i)) (u : ℤ) :
@@ -484,9 +521,11 @@ theorem hodgeTateMaps_eq_span_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*
     rintro _ ⟨i, hi, rfl⟩
     exact hi ▸ hb i
 
-/-- Let the image of `j` be a neighbourhood of `1`. If a finite `ℂ_p`-basis `b` of the
-`γ`-semilinear maps `T → ℂ_p` consists of Hodge–Tate maps, `b i` of weight `k i`, then the
-Hodge–Tate jump of weight `u` is the number of `i` with `k i = u`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If a finite $`\mathbb{C}_p`-basis
+{lean}`b` of the {lean}`γ`-semilinear maps $`T \to \mathbb{C}_p` consists of Hodge–Tate maps,
+$`b(i)` of weight $`k(i)`, then the Hodge–Tate jump of weight {lean}`u` is the number of $`i` with
+$`k(i) = u`.
+-/
 theorem hodgeTateJump_eq_card_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*} [Fintype ι]
     (b : Basis ι ℂ_[p] (T →ₛₗ[γ] ℂ_[p])) {k : ι → ℤ}
     (hb : ∀ i, b i ∈ hodgeTateMaps j ρ γ (k i)) (u : ℤ) :
@@ -497,9 +536,10 @@ theorem hodgeTateJump_eq_card_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*
     finrank_span_eq_card hli]
   simp [Fintype.card_subtype]
 
-/-- Let the image of `j` be a neighbourhood of `1`. If a finite `ℂ_p`-basis `b` of the
-`γ`-semilinear maps `T → ℂ_p` consists of Hodge–Tate maps, `b i` of weight `k i`, then the weights
-`k i` form the multiset of Hodge–Tate jumps at `γ`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If a finite $`\mathbb{C}_p`-basis
+{lean}`b` of the {lean}`γ`-semilinear maps $`T \to \mathbb{C}_p` consists of Hodge–Tate maps,
+$`b(i)` of weight $`k(i)`, then the weights $`k(i)` form the multiset of Hodge–Tate jumps at
+{lean}`γ`. -/
 theorem hasHodgeTateJumps_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*} [Fintype ι]
     (b : Basis ι ℂ_[p] (T →ₛₗ[γ] ℂ_[p])) {k : ι → ℤ}
     (hb : ∀ i, b i ∈ hodgeTateMaps j ρ γ (k i)) :
@@ -508,9 +548,10 @@ theorem hasHodgeTateJumps_of_basis (hj : Set.range j ∈ 𝓝 1) {ι : Type*} [F
     Finset.filter_val]
   simp_rw [eq_comm]
 
-/-- Given a finite `ℂ_[p]`-basis `b` of `T →ₛₗ[γ] ℂ_[p]` with `b i ∈ hodgeTateMaps j ρ γ (k i)`,
-a semilinear map `f : T →ₛₗ[γ] ℂ_[p]` lies in `hodgeTateMaps j ρ γ v` iff each coordinate
-`b.repr f i` lies in `twistSpace j (v - k i)`. -/
+/-- Given a finite $`\mathbb{C}_p`-basis {lean}`b` of {lean}`T →ₛₗ[γ] ℂ_[p]` with
+$`b(i) \in \operatorname{hodgeTateMaps}(j, \rho, \gamma, k(i))`, a semilinear map
+{lean}`f : T →ₛₗ[γ] ℂ_[p]` lies in {lean}`hodgeTateMaps j ρ γ v` iff each coordinate
+$`\operatorname{repr}_b(f)(i)` lies in $`\operatorname{twistSpace}(j, v - k(i))`. -/
 theorem mem_hodgeTateMaps_iff_repr {ι : Type*} [Finite ι]
     {b : Basis ι ℂ_[p] (T →ₛₗ[γ] ℂ_[p])} {k : ι → ℤ}
     (hb : ∀ i : ι, b i ∈ hodgeTateMaps j ρ γ (k i)) {v : ℤ} {f : T →ₛₗ[γ] ℂ_[p]} :
@@ -539,9 +580,10 @@ theorem mem_hodgeTateMaps_iff_repr {ι : Type*} [Finite ι]
     linear_combination -(b.repr f i * twist (-k i) (j g).toRingEquiv * j g • b i x) *
       twist_neg_mul_twist v (j g).toRingEquiv
 
-/-- Given a finite `ℂ_[p]`-basis `b` of `T →ₛₗ[γ] ℂ_[p]` with `b i ∈ hodgeTateMaps j ρ γ (k i)`,
-sending `f` to its `b`-coordinates gives a `PadicAlgCl p`-linear equivalence between
-`hodgeTateMaps j ρ γ v` and `∀ i : ι, twistSpace j (v - k i)`. -/
+/-- Given a finite $`\mathbb{C}_p`-basis {lean}`b` of {lean}`T →ₛₗ[γ] ℂ_[p]` with
+$`b(i) \in \operatorname{hodgeTateMaps}(j, \rho, \gamma, k(i))`, sending $`f` to its
+{lean}`b`-coordinates gives a {lean}`PadicAlgCl p`-linear equivalence between
+{lean}`hodgeTateMaps j ρ γ v` and {lean}`∀ i : ι, twistSpace j (v - k i)`. -/
 noncomputable def hodgeTateMapsEquivPi {ι : Type*} [Finite ι]
     {b : Basis ι ℂ_[p] (T →ₛₗ[γ] ℂ_[p])} {k : ι → ℤ}
     (hb : ∀ i : ι, b i ∈ hodgeTateMaps j ρ γ (k i)) (v : ℤ) :
@@ -575,15 +617,19 @@ theorem hodgeTateMapsEquivPi_symm_apply {ι : Type*} [Finite ι]
       b.repr.symm (Finsupp.equivFunOnFinite.symm fun i ↦ (g i : ℂ_[p])) := by
   rfl
 
-/-- Let the image of `j` be a neighbourhood of `1`. If `T` is a finite free `R`-module (with
-`StrongRankCondition R`) and every scalar `γ r` is eventually fixed by `j g` near `1`, then the
-trivial representation `Representation.trivial R Γ T` has Hodge–Tate jump multiset
-`Multiset.replicate (Module.finrank R T) 0`.
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If {lean}`T` is a finite free
+{lean}`R`-module (with {lean}`StrongRankCondition R`) and every scalar $`\gamma r` is eventually
+fixed by $`j(g)` near $`1`, then the trivial representation {lean}`Representation.trivial R Γ T` has
+Hodge–Tate jump multiset {lean}`Multiset.replicate (Module.finrank R T) 0`.
 
-Adapted from the weight-zero case of the `hasJumps_of_rows` /
-`New.Period.hasJumps_of_cyclotomicGp_zpow` coordinate-form argument in
-`grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+Adapted from the weight-zero case of the [hasJumps\_of\_rows][HodgeTateJumps-328] /
+[New.Period.hasJumps\_of\_cyclotomicGp\_zpow][HodgeTateJumps-628] coordinate-form argument in
+[grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). 
+
+[HodgeTateJumps-328]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean#L328
+[HodgeTateJumps-628]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean#L628
+-/
 theorem hasHodgeTateJumps_trivial [Module.Free R T] [Module.Finite R T] [StrongRankCondition R]
     (hj : Set.range j ∈ 𝓝 1) (hγ : ∀ r : R, ∀ᶠ g in comap j (𝓝 1), j g • γ r = γ r) :
     HasHodgeTateJumps j (Representation.trivial R Γ T) γ
@@ -605,8 +651,8 @@ theorem hasHodgeTateJumps_trivial [Module.Free R T] [Module.Finite R T] [StrongR
   simpa only [Multiset.map_const', Finset.card_val, Finset.card_univ] using
     hasHodgeTateJumps_of_basis hj e (k := fun _ ↦ 0) he_mem
 
-/-- Let the image of `j` be a neighbourhood of `1`. If `f` is a Hodge–Tate map of nonzero weight
-`u` and `f (ρ g y) = f y` for `g` near `1`, then `f y = 0`. -/
+/-- Let the image of {lean}`j` be a neighbourhood of $`1`. If {lean}`f` is a Hodge–Tate map of
+nonzero weight {lean}`u` and $`f(\rho(g)(y)) = f(y)` for $`g` near $`1`, then {lean}`f y = 0`. -/
 theorem apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq (hj : Set.range j ∈ 𝓝 1) {u : ℤ}
     (hu : u ≠ 0) {f : T →ₛₗ[γ] ℂ_[p]} (hf : f ∈ hodgeTateMaps j ρ γ u) {y : T}
     (hy : ∀ᶠ g in comap j (𝓝 1), f (ρ g y) = f y) :
@@ -616,23 +662,23 @@ theorem apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq (hj : Set.range j �
   filter_upwards [(mem_hodgeTateMaps.mp hf) y, hy] with g hfw hfix
   simpa only [twist_zero, one_mul, hfix] using hfw.symm
 
-/-- When `Set.range j ∈ 𝓝 1`, a trivial representation has no nonzero Hodge–Tate maps of nonzero
-weight `u`. -/
+/-- When {lean}`Set.range j ∈ 𝓝 1`, a trivial representation has no nonzero Hodge–Tate maps of
+nonzero weight {lean}`u`. -/
 theorem hodgeTateMaps_trivial_eq_bot (hj : Set.range j ∈ 𝓝 1) {u : ℤ} (hu : u ≠ 0) :
     hodgeTateMaps j (Representation.trivial R Γ T) γ u = ⊥ :=
   eq_bot_iff.mpr fun _ hf ↦ LinearMap.ext fun _ ↦
     apply_eq_zero_of_mem_hodgeTateMaps_of_eventually_eq hj hu hf
       (Eventually.of_forall fun _ ↦ by simp)
 
-/-- When `Set.range j ∈ 𝓝 1`, every nonzero-weight Hodge–Tate jump of a trivial representation is
-zero. -/
+/-- When {lean}`Set.range j ∈ 𝓝 1`, every nonzero-weight Hodge–Tate jump of a trivial representation
+is zero. -/
 theorem hodgeTateJump_trivial_eq_zero (hj : Set.range j ∈ 𝓝 1) {u : ℤ} (hu : u ≠ 0) :
     hodgeTateJump j (Representation.trivial R Γ T) γ u = 0 := by
   rw [hodgeTateJump_def, hodgeTateMaps_trivial_eq_bot hj hu, finrank_bot]
 
-/-- When `Set.range j ∈ 𝓝 1`, if `i : T₁ →ₗ[R] T₂` is eventually equivariant near `1` and `ρ₂`
-acts trivially modulo `LinearMap.range i` near `1`, then pulling back Hodge–Tate maps along `i` is
-injective in every nonzero weight `u`. -/
+/-- When {lean}`Set.range j ∈ 𝓝 1`, if {lean}`i : T₁ →ₗ[R] T₂` is eventually equivariant near $`1`
+and {lean}`ρ₂` acts trivially modulo {lean}`LinearMap.range i` near $`1`, then pulling back
+Hodge–Tate maps along {lean}`i` is injective in every nonzero weight {lean}`u`. -/
 theorem hodgeTateMaps.pull_injective_of_trivial_quotient {T₁ T₂ : Type*}
     [AddCommMonoid T₁] [Module R T₁] [AddCommGroup T₂] [Module R T₂]
     {ρ₁ : Representation R Γ T₁} {ρ₂ : Representation R Γ T₂}
@@ -647,15 +693,19 @@ theorem hodgeTateMaps.pull_injective_of_trivial_quotient {T₁ T₂ : Type*}
   filter_upwards [hquot y] with g ⟨t, ht⟩
   exact sub_eq_zero.mp (by rw [← map_sub, ← ht, hvan t])
 
-/-- When `Set.range j ∈ 𝓝 1` and `hodgeTateMaps j ρ₁ γ u` is finite-dimensional over
-`PadicAlgCl p`, if `i : T₁ →ₗ[R] T₂` is eventually equivariant near `1` and `ρ₂` acts trivially
-modulo `LinearMap.range i` near `1`, then every nonzero-weight Hodge–Tate jump of `ρ₂` is at most
-that of `ρ₁`.
+/-- When {lean}`Set.range j ∈ 𝓝 1` and {lean}`hodgeTateMaps j ρ₁ γ u` is finite-dimensional over
+{lean}`PadicAlgCl p`, if {lean}`i : T₁ →ₗ[R] T₂` is eventually equivariant near $`1` and {lean}`ρ₂`
+acts trivially modulo {lean}`LinearMap.range i` near $`1`, then every nonzero-weight Hodge–Tate jump
+of {lean}`ρ₂` is at most that of {lean}`ρ₁`.
 
-Adapted and generalized from `New.Period.jump_extensionRep_le` in
-`src/Lib/PadicHodge/BlochKato.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+Adapted and generalized from the source's jump bound for extension representations in
+[src/Lib/PadicHodge/BlochKato.lean][BlochKato] of grh-lean (https://github.com/lsernau/grh-lean,
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem hodgeTateJump_le_of_trivial_quotient {T₁ T₂ : Type*}
     [AddCommMonoid T₁] [Module R T₁] [AddCommGroup T₂] [Module R T₂]
     {ρ₁ : Representation R Γ T₁} {ρ₂ : Representation R Γ T₂}

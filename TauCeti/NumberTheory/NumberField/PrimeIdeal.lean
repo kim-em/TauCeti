@@ -46,7 +46,7 @@ prime into them.
 * {forward}`TauCeti.NumberField.eq_heightOneSpectrumOfLiesOver_of_primesOver_eq_singleton`: if a
   single prime lies above $`p`, it is the only height-one prime containing $`p`.
 * {forward}`TauCeti.NumberField.absNorm_eq_pow_finrank_of_primesOver_eq_singleton`: an unramified
-  prime that is the only prime above $`p` has norm `p ^ [K : ℚ]`, so $`p` is inert.
+  prime that is the only prime above $`p` has norm $`p^{[K : \mathbb{Q}]}`, so $`p` is inert.
 * {forward}`TauCeti.NumberField.coprime_absNorm_of_absNorm_ne`: in a quadratic field, maximal ideals
   with different norms have coprime norms.
 * {forward}`TauCeti.NumberField.card_primesOverFinset_le_finrank`: at most $`[K : \mathbb{Q}]`
@@ -134,8 +134,8 @@ theorem heightOneSpectrumOfLiesOver_asIdeal (𝔭 : Ideal (𝓞 K)) [𝔭.IsPrim
   rw [heightOneSpectrumOfLiesOver]
 
 omit [NumberField K] in
-/-- An ideal {lean}`𝔭` of {lean}`𝓞 K` different from `⊤` lies over {lean}`span {(p : ℤ)}` iff
-{lean}`(p : 𝓞 K) ∈ 𝔭`. -/
+/-- An ideal {lean}`𝔭` of {lean}`𝓞 K` different from {lean}`(⊤ : Ideal (𝓞 K))` lies over
+{lean}`span {(p : ℤ)}` iff {lean}`(p : 𝓞 K) ∈ 𝔭`. -/
 theorem liesOver_span_natCast_iff {𝔭 : Ideal (𝓞 K)} (h𝔭 : 𝔭 ≠ ⊤) :
     𝔭.LiesOver (span {(p : ℤ)}) ↔ (p : 𝓞 K) ∈ 𝔭 := by
   simpa using liesOver_span_iff h𝔭 (Nat.prime_iff_prime_int.mp hp.out)
@@ -241,7 +241,8 @@ end HeightOne
 
 /-- *An unramified prime with a single prime above it is inert.* If {lean}`𝔭` is the only prime of
 {lean}`𝓞 K` above the rational prime {lean}`p` and $`e(\mathfrak{p}) = 1`, the fundamental identity
-`∑ e f = [K : ℚ]` gives $`f(\mathfrak{p}) = [K : \mathbb{Q}]`, so `N(𝔭) = p ^ [K : ℚ]`. -/
+$`\sum e f = [K : \mathbb{Q}]` gives $`f(\mathfrak{p}) = [K : \mathbb{Q}]`, so
+$`N(\mathfrak{p}) = p^{[K : \mathbb{Q}]}`. -/
 theorem absNorm_eq_pow_finrank_of_primesOver_eq_singleton {p : ℕ} (𝔭 : Ideal (𝓞 K))
     (hT : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K) = {𝔭}) (he : 𝔭.ramificationIdx ℤ = 1) :
     absNorm 𝔭 = p ^ Module.finrank ℚ K := by
@@ -279,8 +280,9 @@ theorem coprime_absNorm_of_absNorm_ne (hK : Module.finrank ℚ K = 2) {P₁ P₂
   · exact Nat.Coprime.pow _ _ ((Nat.coprime_primes hp₁ hp₂).mpr hp)
 
 /-- At most $`[K : \mathbb{Q}]` primes of {lean}`𝓞 K` lie over a given nonzero prime of
-$`\mathbb{Z}`, since each contributes a positive `ramificationIdx * inertiaDeg` to the fundamental
-identity. -/
+$`\mathbb{Z}`, since each contributes a positive
+{name (full := Ideal.ramificationIdx)}`ramificationIdx` times
+{name (full := Ideal.inertiaDeg)}`inertiaDeg` to the fundamental identity. -/
 theorem card_primesOverFinset_le_finrank {p : Ideal ℤ} [p.IsMaximal] :
     (IsDedekindDomain.primesOverFinset p (𝓞 K)).card ≤ Module.finrank ℚ K := by
   have hp0 : p ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField ‹p.IsMaximal› Int.not_isField

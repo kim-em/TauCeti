@@ -13,48 +13,59 @@ import Mathlib.Topology.Instances.Matrix
 import TauCeti.Topology.Algebra.Group.Neighborhood
 import TauCeti.Topology.Algebra.Module.ModuleTopology
 import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity of representations admitting a Hodge–Tate frame
 
-Let `ρ` be a representation of a monoid `Γ` on a finite free `R`-module `T` with basis `e`,
-equipped with a homomorphism `j : Γ →* Gal(PadicAlgCl p / ℚ_[p])` and a ring homomorphism
-`γ : R →+* ℂ_[p]`. If `ρ` admits a column Hodge–Tate frame `P` of weights `k` in `e`
-(`PadicComplex.IsHodgeTateFrame`), then along `comap j (𝓝 1)` the matrix of `ρ g` satisfies
-`((ρ g).toMatrix e e).map γ = P * diagonal (χ(j g) ^ (-k l)) * (j g • P⁻¹)`
-(`PadicComplex.toMatrix_eq_of_isHodgeTateFrame`). Continuity of the Galois action on `ℂ_[p]` and of
-the cyclotomic twist implies `((ρ g).toMatrix e e).map γ → 1` along `comap j (𝓝 1)`
-(`PadicComplex.tendsto_toMatrix_map_of_isHodgeTateFrame`).
+Let $`\rho` be a representation of a monoid $`\Gamma` on a finite free $`R`-module $`T` with basis
+$`e`, equipped with a monoid homomorphism
+$`j \colon \Gamma \to \operatorname{Gal}(\overline{\mathbb{Q}}_p / \mathbb{Q}_p)` and a ring
+homomorphism $`\gamma` from $`R` to $`\mathbb{C}_p`. If $`\rho` admits a column Hodge–Tate frame
+$`P` of weights $`k` in $`e` ({name}`PadicComplex.IsHodgeTateFrame`), then along
+$`\operatorname{comap}(j, \mathcal{N}(1))` the matrix of $`\rho g` satisfies
+$`\gamma(\operatorname{toMatrix}_{e,e}(\rho g)) = P \cdot \operatorname{diagonal}(\chi(j(g))^{-k(l)}) \cdot (j(g) \bullet P^{-1})`
+({name}`PadicComplex.toMatrix_eq_of_isHodgeTateFrame`). Continuity of the Galois action on
+$`\mathbb{C}_p` and of the cyclotomic twist implies
+$`\gamma(\operatorname{toMatrix}_{e,e}(\rho g)) \to 1` along
+$`\operatorname{comap}(j, \mathcal{N}(1))`
+({forward}`PadicComplex.tendsto_toMatrix_map_of_isHodgeTateFrame`).
 
-When `γ` is inducing (`Topology.IsInducing γ`), as for `ℚ_[p] → ℂ_[p]` and `ℤ_[p] → ℂ_[p]`,
-`(ρ g).toMatrix e e → 1` in `Matrix ι ι R` (`PadicComplex.tendsto_toMatrix_of_isHodgeTateFrame`),
-and `R` inherits a topological semiring structure from `ℂ_[p]`. For a group `Γ` with separately
-continuous multiplication (`SeparatelyContinuousMul Γ`) and continuous `j`, multiplicativity
-propagates continuity from `1` to all of `Γ`
-(`PadicComplex.continuous_toMatrix_of_isHodgeTateFrame`), yielding joint continuity of
-`(g, v) ↦ ρ g v` whenever `T` carries the `R`-module topology
-(`PadicComplex.continuous_uncurry_of_isHodgeTateFrame`), and without verifying `IsModuleTopology`
-or `IsInducing` separately on finite-dimensional Hausdorff topological `ℚ_[p]`-vector spaces
-(`PadicComplex.continuous_uncurry_ratPadic_of_isHodgeTateFrame`).
+When $`\gamma` is inducing ({name}`Topology.IsInducing`), as for $`\mathbb{Q}_p \to \mathbb{C}_p`
+and $`\mathbb{Z}_p \to \mathbb{C}_p`, $`\operatorname{toMatrix}_{e,e}(\rho g) \to 1` in
+{forward_lean}`Matrix ι ι R` ({forward}`PadicComplex.tendsto_toMatrix_of_isHodgeTateFrame`), and
+$`R` inherits a topological semiring structure from $`\mathbb{C}_p`. For a group $`\Gamma` with
+separately continuous multiplication ({name}`SeparatelyContinuousMul`) and continuous $`j`,
+multiplicativity propagates continuity from $`1` to all of $`\Gamma`
+({forward}`PadicComplex.continuous_toMatrix_of_isHodgeTateFrame`), yielding joint continuity of
+$`(g, v) \mapsto \rho g v` whenever $`T` carries the $`R`-module topology
+({forward}`PadicComplex.continuous_uncurry_of_isHodgeTateFrame`), and without verifying
+{name}`IsModuleTopology` or {name}`Topology.IsInducing` separately on finite-dimensional Hausdorff
+topological $`\mathbb{Q}_p`-vector spaces
+({forward}`PadicComplex.continuous_uncurry_ratPadic_of_isHodgeTateFrame`).
 
 ## Main results
 
-* `PadicComplex.tendsto_toMatrix_map_of_isHodgeTateFrame`,
-  `PadicComplex.tendsto_toMatrix_of_isHodgeTateFrame`: convergence to `1` along `comap j (𝓝 1)`.
-* `PadicComplex.continuous_toMatrix_of_isHodgeTateFrame`,
-  `PadicComplex.continuous_uncurry_of_isHodgeTateFrame`: automatic continuity from a Hodge–Tate
-  frame.
-* `PadicComplex.continuous_uncurry_ratPadic_of_isHodgeTateFrame`: specialization to Hausdorff
-  topological `ℚ_[p]`-vector spaces.
+* {forward}`PadicComplex.tendsto_toMatrix_map_of_isHodgeTateFrame`,
+  {forward}`PadicComplex.tendsto_toMatrix_of_isHodgeTateFrame`: convergence to $`1` along
+  $`\operatorname{comap}(j, \mathcal{N}(1))`.
+* {forward}`PadicComplex.continuous_toMatrix_of_isHodgeTateFrame`,
+  {forward}`PadicComplex.continuous_uncurry_of_isHodgeTateFrame`: automatic continuity from a
+  Hodge–Tate frame.
+* {forward}`PadicComplex.continuous_uncurry_ratPadic_of_isHodgeTateFrame`: specialization to
+  Hausdorff topological $`\mathbb{Q}_p`-vector spaces.
 
 ## Provenance
 
-Original formalization written directly in Tau Ceti's `PadicComplex.IsHodgeTateFrame` framework.
+Original formalization written directly in Tau Ceti's {name}`PadicComplex.IsHodgeTateFrame`
+framework.
 
 ## References
 
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque **223** (1994).
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), §2.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque *223* (1994).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), §2.
 -/
 
 public section
@@ -70,8 +81,9 @@ variable {p : ℕ} [Fact p.Prime] {Γ R T ι : Type*} [Monoid Γ] [CommSemiring 
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
   {ρ : Representation R Γ T} {γ : R →+* ℂ_[p]}
 
-/-- If `ρ` admits a column Hodge–Tate frame `P` in a finite `R`-basis `e`, then
-`((ρ g).toMatrix e e).map γ` tends to `1` in `Matrix ι ι ℂ_[p]` along `comap j (𝓝 1)`. -/
+/-- If {lean}`ρ` admits a column Hodge–Tate frame {lean}`P` in a finite {lean}`R`-basis {lean}`e`,
+then {lean}`fun g : Γ ↦ ((ρ g).toMatrix e e).map γ` tends to $`1` in {lean}`Matrix ι ι ℂ_[p]` along
+{lean}`comap j (𝓝 1)`. -/
 theorem tendsto_toMatrix_map_of_isHodgeTateFrame {e : Basis ι R T}
     {P : Matrix ι ι ℂ_[p]} {k : ι → ℤ} (hP : IsHodgeTateFrame j ρ γ e P k) :
     Tendsto (fun g : Γ ↦ ((ρ g).toMatrix e e).map γ) (comap j (𝓝 1)) (𝓝 1) := by
@@ -101,8 +113,9 @@ theorem tendsto_toMatrix_map_of_isHodgeTateFrame {e : Basis ι R T}
     simp [Matrix.map_apply, MulSemiringAction.toRingHom_apply]
   simpa only [Function.comp_apply, hsmul] using hg.symm
 
-/-- When `γ : R →+* ℂ_[p]` is inducing (`Topology.IsInducing`), a column Hodge–Tate
-frame forces `(ρ g).toMatrix e e` to tend to `1` in `Matrix ι ι R` along `comap j (𝓝 1)`. -/
+/-- When {lean}`γ : R →+* ℂ_[p]` is inducing ({name}`Topology.IsInducing`), a column Hodge–Tate
+frame forces {lean}`fun g : Γ ↦ (ρ g).toMatrix e e` to tend to $`1` in {lean}`Matrix ι ι R` along
+{lean}`comap j (𝓝 1)`. -/
 theorem tendsto_toMatrix_of_isHodgeTateFrame [TopologicalSpace R] (hγ : Topology.IsInducing γ)
     {e : Basis ι R T} {P : Matrix ι ι ℂ_[p]} {k : ι → ℤ} (hP : IsHodgeTateFrame j ρ γ e P k) :
     Tendsto (fun g : Γ ↦ (ρ g).toMatrix e e) (comap j (𝓝 1)) (𝓝 1) := by
@@ -120,9 +133,9 @@ variable {p : ℕ} [Fact p.Prime] {Γ R T ι : Type*} [Group Γ] [TopologicalSpa
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
   {ρ : Representation R Γ T} {γ : R →+* ℂ_[p]}
 
-/-- **Automatic continuity of matrix entries from a Hodge–Tate frame.** If `j` is continuous,
-`γ : R →+* ℂ_[p]` is inducing, and `ρ` admits a column Hodge–Tate frame in a finite
-`R`-basis `e`, then `g ↦ (ρ g).toMatrix e e` is continuous on `Γ`. -/
+/-- *Automatic continuity of matrix entries from a Hodge–Tate frame.* If {lean}`j` is continuous,
+{lean}`γ : R →+* ℂ_[p]` is inducing, and {lean}`ρ` admits a column Hodge–Tate frame in a finite
+{lean}`R`-basis {lean}`e`, then {lean}`fun g ↦ (ρ g).toMatrix e e` is continuous on {lean}`Γ`. -/
 theorem continuous_toMatrix_of_isHodgeTateFrame (hj : Continuous j) (hγ : Topology.IsInducing γ)
     {e : Basis ι R T} {P : Matrix ι ι ℂ_[p]} {k : ι → ℤ} (hP : IsHodgeTateFrame j ρ γ e P k) :
     Continuous (fun g : Γ ↦ (ρ g).toMatrix e e) := by
@@ -140,9 +153,9 @@ theorem continuous_toMatrix_of_isHodgeTateFrame (hj : Continuous j) (hγ : Topol
   exact TauCeti.continuous_of_tendsto_nhds_one
     ((MonoidHom.ofClass (LinearMap.toMatrixAlgEquiv e)).comp ρ) h1
 
-/-- **Joint automatic continuity of a representation from a Hodge–Tate frame.** Under the hypotheses
-of `continuous_toMatrix_of_isHodgeTateFrame`, if `T` carries the `R`-module topology
-(`IsModuleTopology R T`), then `(g, v) ↦ ρ g v` is jointly continuous. -/
+/-- *Joint automatic continuity of a representation from a Hodge–Tate frame.* Under the hypotheses
+of {name}`continuous_toMatrix_of_isHodgeTateFrame`, if {lean}`T` carries the {lean}`R`-module
+topology ({lean}`IsModuleTopology R T`), then $`(g, v) \mapsto \rho g v` is jointly continuous. -/
 theorem continuous_uncurry_of_isHodgeTateFrame [TopologicalSpace T] [IsModuleTopology R T]
     (hj : Continuous j) (hγ : Topology.IsInducing γ)
     {e : Basis ι R T} {P : Matrix ι ι ℂ_[p]} {k : ι → ℤ} (hP : IsHodgeTateFrame j ρ γ e P k) :
@@ -160,8 +173,8 @@ variable {p : ℕ} [Fact p.Prime] {Γ T ι : Type*} [Group Γ] [TopologicalSpace
   {j : Γ →* (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)}
 
 /-- Joint automatic continuity of a representation on a finite-dimensional Hausdorff topological
-`ℚ_[p]`-vector space admitting a column Hodge–Tate frame with respect to the canonical map
-`ℚ_[p] → ℂ_[p]` along a continuous homomorphism `j`. -/
+$`\mathbb{Q}_p`-vector space admitting a column Hodge–Tate frame with respect to the canonical map
+$`\mathbb{Q}_p \to \mathbb{C}_p` along a continuous homomorphism {lean}`j`. -/
 theorem continuous_uncurry_ratPadic_of_isHodgeTateFrame [AddCommGroup T] [Module ℚ_[p] T]
     [TopologicalSpace T] [IsTopologicalAddGroup T] [ContinuousSMul ℚ_[p] T] [T2Space T]
     {ρ : Representation ℚ_[p] Γ T} (hj : Continuous j) {e : Basis ι ℚ_[p] T}

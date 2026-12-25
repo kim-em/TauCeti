@@ -13,38 +13,42 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyCompari
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.BoundedIndex
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of `H¹(G_{K,S}, M)`
+# Finiteness of $`H^1(G_{K,S}, M)`
 
-Let `K` be a number field, `Ω` a normal extension of `K`, such as a separable closure, and `S` a
-finite set of finite places of `K`. This file proves that the first continuous cohomology group
-`H¹(G_{K,S}, M)` of the Galois group `G_{K,S} = Gal(K_S / K)` of the maximal extension unramified
-outside `S` is finite for every finite discrete `G_{K,S}`-module `M`, of any order
-(`TauCeti.RestrictedRamification.finite_H1_galoisGroupS`).
+Let $`K` be a number field, $`\Omega` a normal extension of $`K`, such as a separable closure, and
+$`S` a finite set of finite places of $`K`. This file proves that the first continuous cohomology
+group $`H^1(G_{K,S}, M)` of the Galois group $`G_{K,S} = \operatorname{Gal}(K_S / K)` of the maximal
+extension unramified outside $`S` is finite for every finite discrete $`G_{K,S}`-module $`M`, of any
+order ({forward}`TauCeti.RestrictedRamification.finite_H1_galoisGroupS`).
 
-The arithmetic input is Hermite's theorem: an open subgroup of `G_{K,S}` of index at most `n` is
-the fixing subgroup of a subextension of `K_S` of degree at most `n`, which is unramified outside
-`S`, so there are only finitely many such subgroups
-(`TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le`). The same holds for an open
-subgroup `V` of `G_{K,S}`, so `V` has only finitely many continuous homomorphisms to a finite
-group. The kernel `V` of the action on `M` is open and normal, and
-`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime` reduces
-the finiteness of `H¹(G_{K,S}, M)` to that of `H¹(V, A) = Hom_cont(V, A)` for the trivial
-`V`-modules `A` of prime order.
+The arithmetic input is Hermite's theorem: an open subgroup of $`G_{K,S}` of index at most $`n` is
+the fixing subgroup of a subextension of $`K_S` of degree at most $`n`, which is unramified outside
+$`S`, so there are only finitely many such subgroups
+({forward}`TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le`). The same holds for an open
+subgroup $`V` of $`G_{K,S}`, so $`V` has only finitely many continuous homomorphisms to a finite
+group. The kernel $`V` of the action on $`M` is open and normal, and
+{name}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`
+reduces the finiteness of $`H^1(G_{K,S}, M)` to that of
+$`H^1(V, A) = \operatorname{Hom}_{\mathrm{cont}}(V, A)` for the trivial $`V`-modules $`A` of prime
+order.
 
 ## Main results
 
-* `TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le`: `G_{K,S}` has only finitely
-  many open subgroups of index at most `n`.
-* `TauCeti.RestrictedRamification.finite_continuousMonoidHom`: an open subgroup of `G_{K,S}` has
-  only finitely many continuous homomorphisms to a finite group.
-* `TauCeti.RestrictedRamification.finite_H1_galoisGroupS`: `H¹(G_{K,S}, M)` is finite for every
-  finite discrete `G_{K,S}`-module `M`.
+* {forward}`TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le`: $`G_{K,S}` has only
+  finitely many open subgroups of index at most $`n`.
+* {forward}`TauCeti.RestrictedRamification.finite_continuousMonoidHom`: an open subgroup of
+  $`G_{K,S}` has only finitely many continuous homomorphisms to a finite group.
+* {forward}`TauCeti.RestrictedRamification.finite_H1_galoisGroupS`: $`H^1(G_{K,S}, M)` is finite for
+  every finite discrete $`G_{K,S}`-module $`M`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4, Lemma 4.9.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4, Lemma 4.9.
 -/
 
 public section
@@ -59,8 +63,8 @@ universe u
 
 variable {K : Type*} {Ω : Type u} [Field K] [NumberField K] [Field Ω] [Algebra K Ω]
 
-/-- **Open subgroups of bounded index of `G_{K,S}`.** For `Ω / K` normal and `S` finite, the
-group `G_{K,S}` has only finitely many open subgroups of index at most `n`. -/
+/-- *Open subgroups of bounded index of $`G_{K,S}`.* For $`\Omega / K` normal and {lean}`S` finite,
+the group $`G_{K,S}` has only finitely many open subgroups of index at most {lean}`n`. -/
 theorem finite_setOf_isOpen_index_le [Normal K Ω] (S : Set (HeightOneSpectrum (𝓞 K)))
     (hS : S.Finite) (n : ℕ) :
     {W : Subgroup (galoisGroupS K Ω S) | IsOpen (W : Set (galoisGroupS K Ω S)) ∧
@@ -88,9 +92,9 @@ theorem finite_setOf_isOpen_index_le [Normal K Ω] (S : Set (HeightOneSpectrum (
       ← TauCeti.fixingSubgroup_fixedField (Subgroup.isClosed_of_isOpen W' hW'.1),
       lift_injective _ h]
 
-/-- **Finitely many continuous homomorphisms to a finite group.** For `Ω / K` normal and `S`
-finite, an open subgroup `V` of `G_{K,S}` has only finitely many continuous homomorphisms to a
-finite discrete group `Q`, by Hermite's theorem. -/
+/-- *Finitely many continuous homomorphisms to a finite group.* For $`\Omega / K` normal and
+{lean}`S` finite, an open subgroup {lean}`V` of $`G_{K,S}` has only finitely many continuous
+homomorphisms to a finite discrete group {lean}`Q`, by Hermite's theorem. -/
 theorem finite_continuousMonoidHom [Normal K Ω] (S : Set (HeightOneSpectrum (𝓞 K)))
     (hS : S.Finite) {V : Subgroup (galoisGroupS K Ω S)} (hV : IsOpen (V : Set (galoisGroupS K Ω S)))
     (Q : Type*) [Group Q] [TopologicalSpace Q] [DiscreteTopology Q] [Finite Q] :
@@ -100,9 +104,10 @@ theorem finite_continuousMonoidHom [Normal K Ω] (S : Set (HeightOneSpectrum (�
     (finite_setOf_isOpen_index_le_of_isOpen hV _
       ((finite_setOf_isOpen_index_le S hS _).subset fun _ hW ↦ ⟨hW.1, hW.2.2⟩))
 
-/-- **Finiteness of `H¹(G_{K,S}, M)`.** For `Ω` a normal extension of the number field `K`, such as
-a separable closure, `S` a finite set of finite places of `K` and `M` a finite discrete
-`G_{K,S}`-module, of any order, the continuous cohomology group `H¹(G_{K,S}, M)` is finite. -/
+/-- *Finiteness of $`H^1(G_{K,S}, M)`.* For {lean}`Ω` a normal extension of the number field
+{lean}`K`, such as a separable closure, {lean}`S` a finite set of finite places of {lean}`K` and
+{lean}`M` a finite discrete $`G_{K,S}`-module, of any order, the continuous cohomology group
+$`H^1(G_{K,S}, M)` is finite. -/
 theorem finite_H1_galoisGroupS [Normal K Ω]
     (S : Set (HeightOneSpectrum (𝓞 K))) (hS : S.Finite)
     (M : Type u) [AddCommGroup M] [Finite M] [TopologicalSpace M] [DiscreteTopology M]

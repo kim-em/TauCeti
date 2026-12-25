@@ -10,29 +10,38 @@ public import TauCeti.NumberTheory.NumberField.Index.DedekindCubic.RingOfInteger
 public import TauCeti.NumberTheory.NumberField.IntrinsicLabel
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.NumberTheory.NumberField.Index.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of Dedekind's cubic field
 
-For `K` generated over `ℚ` by an algebraic integer `θ` with `minpoly ℤ θ = X³ − X² − 2X − 8`,
-the ring of integers has the integral basis `(1, θ, (θ² − θ)/2)` of discriminant `−503`. This
-file records the consequences: the field discriminant is `−503`, the generator `θ` has index
-`2` in the ring of integers (since `disc(minpoly θ) = −2012 = 2² · (−503)`), the signature is
-`(1, 1)` and the intrinsic label prefix is `3.1.503`. The integral basis is the one of
-`TauCeti.NumberTheory.NumberField.Index.DedekindCubic.RingOfIntegers`.
+For $`K` generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^3 - X^2 - 2X - 8`, the ring of integers has the
+integral basis $`(1, \theta, (\theta^2 - \theta)/2)` of discriminant $`-503`. This file records the
+consequences: the field discriminant is $`-503`, the generator $`\theta` has index $`2` in the ring
+of integers (since
+$`\operatorname{disc}(\operatorname{minpoly}(\theta)) = -2012 = 2^2 \cdot (-503)`), the signature is
+$`(1, 1)` and the intrinsic label prefix is $`3.1.503`. The integral basis is the one of
+{module}`TauCeti.NumberTheory.NumberField.Index.DedekindCubic.RingOfIntegers`.
 
 ## Main results
 
-* `TauCeti.NumberField.dedekindCubic_discr_polynomial`: `disc(X³ − X² − 2X − 8) = −2012`.
-* `TauCeti.NumberField.dedekindCubic_discr_eq_neg_five_hundred_three`: `discr K = −503`.
-* `TauCeti.NumberField.dedekindCubic_index_eq_two`: `θ` has index `2`.
-* `TauCeti.NumberField.dedekindCubic_nrComplexPlaces_eq_one`, `dedekindCubic_nrRealPlaces_eq_one`:
-  the signature is `(1, 1)`; `dedekindCubic_hasLMFDBIntrinsicLabel`: the intrinsic label prefix
-  is `3.1.503`.
+* {forward}`TauCeti.NumberField.dedekindCubic_discr_polynomial`:
+  $`\operatorname{disc}(X^3 - X^2 - 2X - 8) = -2012`.
+* {forward}`TauCeti.NumberField.dedekindCubic_discr_eq_neg_five_hundred_three`:
+  $`\operatorname{discr}(K) = -503`.
+* {forward}`TauCeti.NumberField.dedekindCubic_index_eq_two`: $`\theta` has index $`2`.
+* {forward}`TauCeti.NumberField.dedekindCubic_nrComplexPlaces_eq_one`,
+  {forward (full := TauCeti.NumberField.dedekindCubic_nrRealPlaces_eq_one)}`dedekindCubic_nrRealPlaces_eq_one`:
+  the signature is $`(1, 1)`;
+  {forward (full := TauCeti.NumberField.dedekindCubic_hasLMFDBIntrinsicLabel)}`dedekindCubic_hasLMFDBIntrinsicLabel`:
+  the intrinsic label prefix is $`3.1.503`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2, Exercise 1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2, Exercise 1.
 -/
 
 public section
@@ -44,7 +53,7 @@ namespace TauCeti.NumberField
 -- Not a `simp` lemma: `simp` rewrites the constants `C 2` and `C 8` of the left-hand side to
 -- numerals, so `simpNF` rejects the tag; the statement keeps the form of the minimal polynomial
 -- used throughout the Dedekind-cubic files.
-/-- The discriminant of Dedekind's cubic is `−2012 = 2² · (−503)`. -/
+/-- The discriminant of Dedekind's cubic is $`-2012 = 2^2 \cdot (-503)`. -/
 theorem dedekindCubic_discr_polynomial :
     (X ^ 3 - X ^ 2 - C 2 * X - C 8 : ℤ[X]).discr = -2012 := by
   rw [Polynomial.discr_of_degree_eq_three (by compute_degree <;> norm_num)]
@@ -56,15 +65,16 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
 include hmin hgen
 
-/-- **The discriminant of Dedekind's cubic field is `−503`**: the integral basis
-`(1, θ, (θ² − θ)/2)` has discriminant `−503` and index `1`. -/
+/-- *The discriminant of Dedekind's cubic field is $`-503`*: the integral basis
+$`(1, \theta, (\theta^2 - \theta)/2)` has discriminant $`-503` and index $`1`. -/
 theorem dedekindCubic_discr_eq_neg_five_hundred_three : discr K = -503 := by
   have h := index_dedekindOrder_sq_mul_discr hmin hgen
   rw [dedekindOrderIndex_eq_one hmin hgen] at h
   simpa using h.symm
 
-/-- **The generator `θ` has index `2`** in the ring of integers:
-`disc(minpoly θ) = −2012 = index² · (−503)`. -/
+/-- *The generator {lean}`θ` has index $`2`* in the ring of integers:
+$`\operatorname{disc}(\operatorname{minpoly}(\theta)) = -2012 = \operatorname{index}^2 \cdot (-503)`.
+-/
 theorem dedekindCubic_index_eq_two :
     IntegralPrimitiveElement.index (⟨θ, hgen⟩ : IntegralPrimitiveElement K) = 2 := by
   let t : IntegralPrimitiveElement K := ⟨θ, hgen⟩
@@ -77,7 +87,7 @@ theorem dedekindCubic_index_eq_two :
     exact_mod_cast this
   exact Nat.pow_left_injective (by norm_num) h4
 
-/-- There is exactly one complex infinite place: the discriminant `−503` is negative. -/
+/-- There is exactly one complex infinite place: the discriminant $`-503` is negative. -/
 theorem dedekindCubic_nrComplexPlaces_eq_one : nrComplexPlaces K = 1 :=
   InfinitePlace.nrComplexPlaces_eq_one_of_discr_lt_zero
     (by rw [dedekindCubic_discr_eq_neg_five_hundred_three hmin hgen]; decide)
@@ -89,7 +99,7 @@ theorem dedekindCubic_nrRealPlaces_eq_one : nrRealPlaces K = 1 := by
   rw [dedekindCubic_finrank_eq_three hmin hgen, dedekindCubic_nrComplexPlaces_eq_one hmin hgen] at h
   omega
 
-/-- The intrinsic label prefix is `3.1.503`. -/
+/-- The intrinsic label prefix is $`3.1.503`. -/
 theorem dedekindCubic_hasLMFDBIntrinsicLabel : HasLMFDBIntrinsicLabel K 3 1 503 := by
   rw [hasLMFDBIntrinsicLabel_iff]
   refine ⟨dedekindCubic_finrank_eq_three hmin hgen, dedekindCubic_nrRealPlaces_eq_one hmin hgen, ?_⟩

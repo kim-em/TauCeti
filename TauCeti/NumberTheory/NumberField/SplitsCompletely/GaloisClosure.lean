@@ -14,68 +14,77 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.RamificationInertia.Splitting
 import TauCeti.RingTheory.Ideal.PrimesOver
 import TauCeti.RingTheory.Unramified.AlgEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete splitting and unramifiedness in composita and Galois closures
 
-Let `M / K` be a finite Galois extension of number fields with group `G`, let `E` be an
-intermediate field, and let `𝔭` be a prime of `𝓞 K`. Say that `𝔭` *splits completely* in `E`
-when it has `[E : K]` primes above it in `𝓞 E`. This file proves
+Let $`M / K` be a finite Galois extension of number fields with group $`G`, let $`E` be an
+intermediate field, and let $`\mathfrak{p}` be a prime of $`\mathcal{O} K`. Say that $`\mathfrak{p}`
+_splits completely_ in $`E` when it has $`[E : K]` primes above it in $`\mathcal{O} E`. This file
+proves
 
-* `𝔭` splits completely in `E` exactly when every decomposition group `D(Q) ≤ G`, for `Q` a prime
-  of `𝓞 M` above `𝔭`, fixes `E` pointwise;
-* `𝔭` is unramified in `E` exactly when every inertia group `I(Q)` fixes `E` pointwise.
+* $`\mathfrak{p}` splits completely in $`E` exactly when every decomposition group $`D(Q) \le G`,
+  for $`Q` a prime of $`\mathcal{O} M` above $`\mathfrak{p}`, fixes $`E` pointwise;
+* $`\mathfrak{p}` is unramified in $`E` exactly when every inertia group $`I(Q)` fixes $`E`
+  pointwise.
 
-Both conditions are about the fixing subgroup of `E`, and the Galois correspondence turns a join
-of fields into a meet of fixing subgroups. So both properties pass to composita: `𝔭` splits
-completely (or is unramified) in `E₁ ⊔ E₂` exactly when it does in `E₁` and in `E₂`, and likewise
-for an arbitrary join. Conjugating `E` by `σ ∈ G` conjugates its fixing subgroup, while the
-decomposition and inertia groups over `𝔭` are permuted among themselves by the same conjugation;
-so neither property changes. As the normal closure of `E` in `M` is the join of the conjugates of
-`E`, the prime `𝔭` splits completely (or is unramified) in `E` exactly when it does in the normal
-closure. When `M` is itself the normal closure of `E`, this compares `E` with `M` directly.
+Both conditions are about the fixing subgroup of $`E`, and the Galois correspondence turns a join of
+fields into a meet of fixing subgroups. So both properties pass to composita: $`\mathfrak{p}` splits
+completely (or is unramified) in $`E_1 \sqcup E_2` exactly when it does in $`E_1` and in $`E_2`, and
+likewise for an arbitrary join. Conjugating $`E` by $`\sigma \in G` conjugates its fixing subgroup,
+while the decomposition and inertia groups over $`\mathfrak{p}` are permuted among themselves by the
+same conjugation; so neither property changes. As the normal closure of $`E` in $`M` is the join of
+the conjugates of $`E`, the prime $`\mathfrak{p}` splits completely (or is unramified) in $`E`
+exactly when it does in the normal closure. When $`M` is itself the normal closure of $`E`, this
+compares $`E` with $`M` directly.
 
-The normal closure of a finite extension `X / K` inside an arbitrary normal extension `Ω / K`
-(for instance a separable closure of `K`) is a finite Galois extension of `K` that need not be
-given in advance. Within it, the normal closure of `X` is the whole field, the compositum of the
-images of the `K`-embeddings of `X`, and each image is `K`-isomorphic to `X`. So a prime is
-unramified in `X` exactly when it is unramified in the normal closure of `X` in `Ω`.
+The normal closure of a finite extension $`X / K` inside an arbitrary normal extension $`\Omega / K`
+(for instance a separable closure of $`K`) is a finite Galois extension of $`K` that need not be
+given in advance. Within it, the normal closure of $`X` is the whole field, the compositum of the
+images of the $`K`-embeddings of $`X`, and each image is $`K`-isomorphic to $`X`. So a prime is
+unramified in $`X` exactly when it is unramified in the normal closure of $`X` in $`\Omega`.
 
 The decomposition-group criterion rests on the local degree formula
-`e(Q ∩ E / 𝔭) f(Q ∩ E / 𝔭) = [D(Q) : D(Q) ∩ Gal(M/E)]`, together with the non-Galois count
-criterion "`[E : K]` primes above `𝔭` exactly when `e = f = 1` at each". The inertia-group
-criterion rests likewise on `e(Q ∩ E / 𝔭) = [I(Q) : I(Q) ∩ Gal(M/E)]`.
+$`e(Q \cap E / \mathfrak{p}) f(Q \cap E / \mathfrak{p}) = [D(Q) : D(Q) \cap \operatorname{Gal}(M/E)]`,
+together with the non-Galois count criterion "$`[E : K]` primes above $`\mathfrak{p}` exactly when
+$`e = f = 1` at each". The inertia-group criterion rests likewise on
+$`e(Q \cap E / \mathfrak{p}) = [I(Q) : I(Q) \cap \operatorname{Gal}(M/E)]`.
 
 ## Main results
 
-* `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le`: `𝔭` splits completely in `E`
-  iff every decomposition group above `𝔭` lies in `Gal(M/E)`.
-* `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_eq_bot`: `𝔭` splits completely in `M`
-  iff every decomposition group above `𝔭` is trivial.
-* `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScalarsHom`: for a
-  field `F` in a tower `K ⊆ F ⊆ M`, `𝔭` splits completely in `F` iff every decomposition group
-  above `𝔭` comes from `Gal(M/F)`.
-* `Ideal.ncard_primesOver_sup_eq_finrank_iff`, `Ideal.ncard_primesOver_iSup_eq_finrank_iff`:
-  complete splitting in a compositum.
-* `Ideal.ncard_primesOver_map_eq_finrank_iff`: complete splitting in a conjugate field.
-* `Ideal.ncard_primesOver_normalClosure_eq_finrank_iff`: `𝔭` splits completely in `E` iff it
-  splits completely in the normal closure of `E`.
-* `Ideal.ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top`: the same, when `M` is the
-  normal closure of `E`.
-* `Ideal.ncard_primesOver_span_eq_finrank_iff_forall_stabilizer_le`: a rational prime splits
-  completely in a number field `F` embedded in a Galois extension `N / ℚ` iff every decomposition
-  group above it fixes `F`.
-* `Ideal.isUnramifiedIn_iff_forall_inertia_le`: `𝔭` is unramified in `E` iff every inertia group
-  above `𝔭` lies in `Gal(M/E)`.
-* `Ideal.isUnramifiedIn_sup_iff`, `Ideal.isUnramifiedIn_iSup_iff`,
-  `Ideal.isUnramifiedIn_map_iff`, `Ideal.isUnramifiedIn_normalClosure_iff`: the same four
-  consequences for unramifiedness.
-* `Ideal.isUnramifiedIn_normalClosure_iff_of_normal`: `𝔭` is unramified in a finite extension
-  `X` of `K` iff it is unramified in the normal closure of `X` in a normal extension of `K`.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le`: $`\mathfrak{p}` splits
+  completely in $`E` iff every decomposition group above $`\mathfrak{p}` lies in
+  $`\operatorname{Gal}(M/E)`.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_eq_bot`: $`\mathfrak{p}` splits
+  completely in $`M` iff every decomposition group above $`\mathfrak{p}` is trivial.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScalarsHom`:
+  for a field $`F` in a tower $`K \subseteq F \subseteq M`, $`\mathfrak{p}` splits completely in
+  $`F` iff every decomposition group above $`\mathfrak{p}` comes from $`\operatorname{Gal}(M/F)`.
+* {forward}`Ideal.ncard_primesOver_sup_eq_finrank_iff`,
+  {forward}`Ideal.ncard_primesOver_iSup_eq_finrank_iff`: complete splitting in a compositum.
+* {forward}`Ideal.ncard_primesOver_map_eq_finrank_iff`: complete splitting in a conjugate field.
+* {forward}`Ideal.ncard_primesOver_normalClosure_eq_finrank_iff`: $`\mathfrak{p}` splits completely
+  in $`E` iff it splits completely in the normal closure of $`E`.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top`: the same, when $`M` is
+  the normal closure of $`E`.
+* {forward}`Ideal.ncard_primesOver_span_eq_finrank_iff_forall_stabilizer_le`: a rational prime
+  splits completely in a number field $`F` embedded in a Galois extension $`N / \mathbb{Q}` iff
+  every decomposition group above it fixes $`F`.
+* {forward}`Ideal.isUnramifiedIn_iff_forall_inertia_le`: $`\mathfrak{p}` is unramified in $`E` iff
+  every inertia group above $`\mathfrak{p}` lies in $`\operatorname{Gal}(M/E)`.
+* {forward}`Ideal.isUnramifiedIn_sup_iff`, {forward}`Ideal.isUnramifiedIn_iSup_iff`,
+  {forward}`Ideal.isUnramifiedIn_map_iff`, {forward}`Ideal.isUnramifiedIn_normalClosure_iff`: the
+  same four consequences for unramifiedness.
+* {forward}`Ideal.isUnramifiedIn_normalClosure_iff_of_normal`: $`\mathfrak{p}` is unramified in a
+  finite extension $`X` of $`K` iff it is unramified in the normal closure of $`X` in a normal
+  extension of $`K`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9, Exercise 4.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9, Exercise 4.
 -/
 
 public section
@@ -91,9 +100,10 @@ variable {K M : Type*} [Field K] [NumberField K] [Field M] [NumberField M]
 
 /-! ### Complete splitting -/
 
-/-- **Complete splitting through decomposition groups.** For `M / K` Galois and `E` an
-intermediate field, a prime `p` of `𝓞 K` has `[E : K]` primes above it in `𝓞 E` exactly when the
-decomposition group of every prime of `𝓞 M` above `p` fixes `E` pointwise. -/
+/-- *Complete splitting through decomposition groups.* For $`M / K` Galois and {lean}`E` an
+intermediate field, a prime {lean}`p` of {lean}`𝓞 K` has $`[E : K]` primes above it in {lean}`𝓞 E`
+exactly when the decomposition group of every prime of {lean}`𝓞 M` above {lean}`p` fixes {lean}`E`
+pointwise. -/
 theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le (p : Ideal (𝓞 K)) [p.IsPrime]
     (E : IntermediateField K M) :
     (p.primesOver (𝓞 E)).ncard = finrank K E ↔
@@ -118,9 +128,9 @@ theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le (p : Ideal (𝓞 K)
     rw [ramificationIdx_mul_inertiaDeg_under_fixedField_eq_relIndex]
     exact h Q ⟨inferInstance, LiesOver.trans Q P p⟩
 
-/-- **Complete splitting in a Galois extension.** For `M / K` Galois, a prime `p` of `𝓞 K` has
-`[M : K]` primes above it exactly when the decomposition group of every prime above it is
-trivial. -/
+/-- *Complete splitting in a Galois extension.* For $`M / K` Galois, a prime {lean}`p` of
+{lean}`𝓞 K` has $`[M : K]` primes above it exactly when the decomposition group of every prime above
+it is trivial. -/
 theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_eq_bot (p : Ideal (𝓞 K))
     [p.IsPrime] :
     (p.primesOver (𝓞 M)).ncard = finrank K M ↔
@@ -128,8 +138,8 @@ theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_eq_bot (p : Ideal (�
   rw [← IsGaloisGroup.card_eq_finrank (M ≃ₐ[K] M) K M,
     ncard_primesOver_eq_natCard_iff_forall_stabilizer_eq_bot]
 
-/-- **Complete splitting in a compositum.** A prime `p` of `𝓞 K` splits completely in `E₁ ⊔ E₂`
-exactly when it splits completely in `E₁` and in `E₂`. -/
+/-- *Complete splitting in a compositum.* A prime {lean}`p` of {lean}`𝓞 K` splits completely in
+$`E_1 \sqcup E_2` exactly when it splits completely in {lean}`E₁` and in {lean}`E₂`. -/
 theorem ncard_primesOver_sup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
     (E₁ E₂ : IntermediateField K M) :
     (p.primesOver (𝓞 ↥(E₁ ⊔ E₂))).ncard = finrank K ↥(E₁ ⊔ E₂) ↔
@@ -138,8 +148,8 @@ theorem ncard_primesOver_sup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
   simp only [ncard_primesOver_eq_finrank_iff_forall_stabilizer_le, fixingSubgroup_sup,
     le_inf_iff, ← forall_and]
 
-/-- **Complete splitting in an arbitrary compositum.** A prime `p` of `𝓞 K` splits completely in
-`⨆ i, E i` exactly when it splits completely in every `E i`. -/
+/-- *Complete splitting in an arbitrary compositum.* A prime {lean}`p` of {lean}`𝓞 K` splits
+completely in {lean}`⨆ i, E i` exactly when it splits completely in every $`E(i)`. -/
 theorem ncard_primesOver_iSup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
     {ι : Sort*} (E : ι → IntermediateField K M) :
     (p.primesOver (𝓞 ↥(⨆ i, E i))).ncard = finrank K ↥(⨆ i, E i) ↔
@@ -148,8 +158,8 @@ theorem ncard_primesOver_iSup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
     le_iInf_iff]
   exact ⟨fun h i Q hQ ↦ h Q hQ i, fun h Q hQ i ↦ h i Q hQ⟩
 
-/-- **Complete splitting in a conjugate field.** A prime `p` of `𝓞 K` splits completely in
-`σ E` exactly when it splits completely in `E`. -/
+/-- *Complete splitting in a conjugate field.* A prime {lean}`p` of {lean}`𝓞 K` splits completely in
+$`\sigma E` exactly when it splits completely in {lean}`E`. -/
 theorem ncard_primesOver_map_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
     (E : IntermediateField K M) (σ : M ≃ₐ[K] M) :
     (p.primesOver (𝓞 ↥(E.map (σ : M →ₐ[K] M)))).ncard = finrank K ↥(E.map (σ : M →ₐ[K] M)) ↔
@@ -174,9 +184,9 @@ theorem ncard_primesOver_map_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
       exact ⟨inferInstance, inferInstance⟩
     exact Subgroup.map_mono (h _ hσQ)
 
-/-- **Complete splitting in the normal closure.** A prime `p` of `𝓞 K` splits completely in an
-intermediate field `E` of `M / K` exactly when it splits completely in the normal closure of `E`
-in `M`. -/
+/-- *Complete splitting in the normal closure.* A prime {lean}`p` of {lean}`𝓞 K` splits completely
+in an intermediate field {lean}`E` of $`M / K` exactly when it splits completely in the normal
+closure of {lean}`E` in {lean}`M`. -/
 theorem ncard_primesOver_normalClosure_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]
     (E : IntermediateField K M) :
     (p.primesOver (𝓞 (normalClosure K E M))).ncard = finrank K (normalClosure K E M) ↔
@@ -184,9 +194,9 @@ theorem ncard_primesOver_normalClosure_eq_finrank_iff (p : Ideal (𝓞 K)) [p.Is
   rw [normalClosure_def'' E, ncard_primesOver_iSup_eq_finrank_iff]
   simp only [ncard_primesOver_map_eq_finrank_iff, forall_const]
 
-/-- **Complete splitting in a field and in its Galois closure.** If `M` is the normal closure of
-the intermediate field `E`, a prime `p` of `𝓞 K` splits completely in `E` exactly when it splits
-completely in `M`. -/
+/-- *Complete splitting in a field and in its Galois closure.* If {lean}`M` is the normal closure of
+the intermediate field {lean}`E`, a prime {lean}`p` of {lean}`𝓞 K` splits completely in {lean}`E`
+exactly when it splits completely in {lean}`M`. -/
 theorem ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top (p : Ideal (𝓞 K)) [p.IsPrime]
     {E : IntermediateField K M} (hE : normalClosure K E M = ⊤) :
     (p.primesOver (𝓞 E)).ncard = finrank K E ↔
@@ -196,11 +206,12 @@ theorem ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top (p : Ideal (𝓞
     ncard_primesOver_eq_finrank_iff_forall_stabilizer_eq_bot]
   simp only [le_bot_iff]
 
-/-- **Complete splitting through decomposition groups, for a field in a tower.** Let `M / K` be
-Galois and `F` a field between them. A prime `p` of `𝓞 K` has `[F : K]` primes above it in
-`𝓞 F` exactly when the decomposition group in `Gal(M/K)` of every prime of `𝓞 M` above `p` comes
-from `Gal(M/F)`. This is `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le` for the
-image of `F` in `M`. -/
+/-- *Complete splitting through decomposition groups, for a field in a tower.* Let $`M / K` be
+Galois and {lean}`F` a field between them. A prime {lean}`p` of {lean}`𝓞 K` has $`[F : K]` primes
+above it in {lean}`𝓞 F` exactly when the decomposition group in $`\operatorname{Gal}(M/K)` of every
+prime of {lean}`𝓞 M` above {lean}`p` comes from $`\operatorname{Gal}(M/F)`. This is
+{name}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le` for the image of {lean}`F` in
+{lean}`M`. -/
 theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScalarsHom
     {F : Type*} [Field F] [Algebra K F] [Algebra F M] [IsScalarTower K F M]
     (p : Ideal (𝓞 K)) [p.IsPrime] :
@@ -213,13 +224,15 @@ theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScala
     f.equivFieldRange.toLinearEquiv.finrank_eq,
     ← ncard_primesOver_congr (NumberField.RingOfIntegers.mapAlgEquiv f.equivFieldRange)]
 
-/-- **Complete splitting of a rational prime in a subfield of a Galois extension of `ℚ`.** Let
-`N / ℚ` be a finite Galois extension and `F` a number field with an embedding `F → N`. A rational
-prime `p` splits completely in `F` exactly when the decomposition group in `Gal(N/ℚ)` of every
-prime of `𝓞 N` above `p` fixes the image of `F` pointwise.
+/-- *Complete splitting of a rational prime in a subfield of a Galois extension of $`\mathbb{Q}`.*
+Let $`N / \mathbb{Q}` be a finite Galois extension and {lean}`F` a number field with an embedding
+$`F \to N`. A rational prime {lean}`p` splits completely in {lean}`F` exactly when the decomposition
+group in $`\operatorname{Gal}(N/\mathbb{Q})` of every prime of {lean}`𝓞 N` above {lean}`p` fixes the
+image of {lean}`F` pointwise.
 
-This is `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le` for the image of `F`, an
-intermediate field of `N / ℚ`, read with base ring `ℤ` and transported back to `F`. -/
+This is {name}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le` for the image of
+{lean}`F`, an intermediate field of $`N / \mathbb{Q}`, read with base ring $`\mathbb{Z}` and
+transported back to {lean}`F`. -/
 theorem ncard_primesOver_span_eq_finrank_iff_forall_stabilizer_le {F N : Type*} [Field F]
     [NumberField F] [Field N] [NumberField N] [Algebra F N] [IsGalois ℚ N] (p : ℕ)
     [Fact p.Prime] :
@@ -241,9 +254,9 @@ theorem ncard_primesOver_span_eq_finrank_iff_forall_stabilizer_le {F N : Type*} 
 
 /-! ### Unramifiedness -/
 
-/-- **Unramifiedness through inertia groups.** For `M / K` Galois and `E` an intermediate field,
-an ideal `p` of `𝓞 K` is unramified in `E` exactly when the inertia group of every prime of `𝓞 M`
-above `p` fixes `E` pointwise. -/
+/-- *Unramifiedness through inertia groups.* For $`M / K` Galois and {lean}`E` an intermediate
+field, an ideal {lean}`p` of {lean}`𝓞 K` is unramified in {lean}`E` exactly when the inertia group
+of every prime of {lean}`𝓞 M` above {lean}`p` fixes {lean}`E` pointwise. -/
 theorem isUnramifiedIn_iff_forall_inertia_le (p : Ideal (𝓞 K)) (E : IntermediateField K M) :
     Algebra.IsUnramifiedIn (𝓞 E) p ↔
       ∀ Q ∈ p.primesOver (𝓞 M), Q.inertia (M ≃ₐ[K] M) ≤ E.fixingSubgroup := by
@@ -266,24 +279,24 @@ theorem isUnramifiedIn_iff_forall_inertia_le (p : Ideal (𝓞 K)) (E : Intermedi
     rw [ramificationIdx_under_fixedField_eq_relIndex]
     exact h Q ⟨inferInstance, LiesOver.trans Q P p⟩
 
-/-- **Unramifiedness in a compositum.** An ideal `p` of `𝓞 K` is unramified in `E₁ ⊔ E₂` exactly
-when it is unramified in `E₁` and in `E₂`. -/
+/-- *Unramifiedness in a compositum.* An ideal {lean}`p` of {lean}`𝓞 K` is unramified in
+$`E_1 \sqcup E_2` exactly when it is unramified in {lean}`E₁` and in {lean}`E₂`. -/
 theorem isUnramifiedIn_sup_iff (p : Ideal (𝓞 K)) (E₁ E₂ : IntermediateField K M) :
     Algebra.IsUnramifiedIn (𝓞 ↥(E₁ ⊔ E₂)) p ↔
       Algebra.IsUnramifiedIn (𝓞 E₁) p ∧ Algebra.IsUnramifiedIn (𝓞 E₂) p := by
   simp only [isUnramifiedIn_iff_forall_inertia_le, fixingSubgroup_sup, le_inf_iff, ← forall_and]
 
-/-- **Unramifiedness in an arbitrary compositum.** An ideal `p` of `𝓞 K` is unramified in
-`⨆ i, E i` exactly when it is unramified in every `E i`. -/
+/-- *Unramifiedness in an arbitrary compositum.* An ideal {lean}`p` of {lean}`𝓞 K` is unramified in
+{lean}`⨆ i, E i` exactly when it is unramified in every $`E(i)`. -/
 theorem isUnramifiedIn_iSup_iff (p : Ideal (𝓞 K)) {ι : Sort*} (E : ι → IntermediateField K M) :
     Algebra.IsUnramifiedIn (𝓞 ↥(⨆ i, E i)) p ↔ ∀ i, Algebra.IsUnramifiedIn (𝓞 (E i)) p := by
   simp only [isUnramifiedIn_iff_forall_inertia_le, fixingSubgroup_iSup, le_iInf_iff]
   exact ⟨fun h i Q hQ ↦ h Q hQ i, fun h Q hQ i ↦ h i Q hQ⟩
 
 omit [NumberField K] [NumberField M] [IsGalois K M] in
-/-- **Unramifiedness in an image field.** For a `K`-embedding `f : M →ₐ[K] M'`, in particular a
-conjugation `σ : M ≃ₐ[K] M`, an ideal `p` of `𝓞 K` is unramified in `f E` exactly when it is
-unramified in `E`. -/
+/-- *Unramifiedness in an image field.* For a {lean}`K`-embedding {lean}`f : M →ₐ[K] M'`, in
+particular a conjugation $`\sigma` in {lean}`M ≃ₐ[K] M`, an ideal {lean}`p` of {lean}`𝓞 K` is
+unramified in {lean}`E.map f` exactly when it is unramified in {lean}`E`. -/
 theorem isUnramifiedIn_map_iff {M' : Type*} [Field M'] [Algebra K M'] (p : Ideal (𝓞 K))
     (E : IntermediateField K M) (f : M →ₐ[K] M') :
     Algebra.IsUnramifiedIn (𝓞 ↥(E.map f)) p ↔ Algebra.IsUnramifiedIn (𝓞 E) p :=
@@ -296,11 +309,12 @@ section NormalAmbient
 variable {X Ω : Type*} [Field X] [Algebra K X] [FiniteDimensional K X] [Field Ω] [Algebra K Ω]
   [Normal K Ω]
 
-/-- **Unramifiedness in a normal closure inside a normal extension.** Let `X` be a finite
-extension of `K` admitting a `K`-embedding into a normal extension `Ω` of `K`. An ideal `p` of
-`𝓞 K` is unramified in `X` exactly when it is unramified in the normal closure of `X` in `Ω`.
-Unlike `Ideal.isUnramifiedIn_normalClosure_iff`, neither `X` nor its normal closure is assumed to
-lie in a given finite Galois extension of `K`. -/
+/-- *Unramifiedness in a normal closure inside a normal extension.* Let {lean}`X` be a finite
+extension of {lean}`K` admitting a {lean}`K`-embedding into a normal extension {lean}`Ω` of
+{lean}`K`. An ideal {lean}`p` of {lean}`𝓞 K` is unramified in {lean}`X` exactly when it is
+unramified in the normal closure of {lean}`X` in {lean}`Ω`. Unlike
+{forward}`Ideal.isUnramifiedIn_normalClosure_iff`, neither {lean}`X` nor its normal closure is
+assumed to lie in a given finite Galois extension of {lean}`K`. -/
 theorem isUnramifiedIn_normalClosure_iff_of_normal [Nonempty (X →ₐ[K] Ω)] (p : Ideal (𝓞 K)) :
     Algebra.IsUnramifiedIn (𝓞 (normalClosure K X Ω)) p ↔ Algebra.IsUnramifiedIn (𝓞 X) p := by
   -- The normal closure `M` is finite Galois over `K`, and the normal closure of `X` inside `M`
@@ -322,9 +336,9 @@ theorem isUnramifiedIn_normalClosure_iff_of_normal [Nonempty (X →ₐ[K] Ω)] (
 
 end NormalAmbient
 
-/-- **Unramifiedness in the normal closure.** An ideal `p` of `𝓞 K` is unramified in an
-intermediate field `E` of `M / K` exactly when it is unramified in the normal closure of `E`
-in `M`. -/
+/-- *Unramifiedness in the normal closure.* An ideal {lean}`p` of {lean}`𝓞 K` is unramified in an
+intermediate field {lean}`E` of $`M / K` exactly when it is unramified in the normal closure of
+{lean}`E` in {lean}`M`. -/
 theorem isUnramifiedIn_normalClosure_iff (p : Ideal (𝓞 K)) (E : IntermediateField K M) :
     Algebra.IsUnramifiedIn (𝓞 (normalClosure K E M)) p ↔ Algebra.IsUnramifiedIn (𝓞 E) p :=
   have : Nonempty (E →ₐ[K] M) := ⟨E.val⟩

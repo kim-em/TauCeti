@@ -9,20 +9,23 @@ public import TauCeti.RingTheory.PowerSeries.CoefficientWitness
 public import TauCeti.NumberTheory.Padics.DerivativeGrowth
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # A p-adic rate for products of rescaled copies
 
-Suppose the parameter `y` has an integral addition law. Let `g` be integral and suppose the
-rescaling of `g(y)` by `ϖ` has coefficient norm at least `‖ϖ‖` in the Frobenius degrees.
-For `‖ϖ‖ = p ^ (-ρ)` put `γ = 1 / (p - 1) - ρ`. Then `y.maxDerivNorm l ≥ p ^ (-γ * l)`.
-Suppose one linear form has coefficients of norm one and the scaled product admits an
-integral inverse in `y`. For every `d` there exist multipliers given by integral series in
-the pulled-back parameters and multidegrees summing to `d` such that the product of
-coefficient norms of the `n + 1` multiplied copies is at least `p ^ (-γ * |d|) / ‖d!‖`.
+Suppose the parameter $`y` has an integral addition law. Let $`g` be integral and suppose the
+rescaling of $`g(y)` by $`\varpi` has coefficient norm at least $`\|\varpi\|` in the Frobenius
+degrees. For $`\|\varpi\| = p^{-\rho}` put $`\gamma = 1 / (p - 1) - \rho`. Then
+$`\operatorname{maxDerivNorm}(y, l) \ge p^{-\gamma \cdot l}`. Suppose one linear form has
+coefficients of norm one and the scaled product admits an integral inverse in $`y`. For every $`d`
+there exist multipliers given by integral series in the pulled-back parameters and multidegrees
+summing to $`d` such that the product of coefficient norms of the $`n + 1` multiplied copies is at
+least $`p^{-\gamma \cdot |d|} / \|d!\|`.
 
-This combines the derivative argument of `New.CMLattice.katz_divisibility_limit` in
-[OneCurve][curve] and the pullback step of `New.CMLattice.leastValLE_of_unit_coefficients` in
-[LeastValuation][least], both from lsernau/grh-lean.
+This combines the derivative argument of the source's Katz divisibility limit lemma in
+[OneCurve][curve] and the pullback step of the source's lemma bounding the least valuation from unit
+coefficients in [LeastValuation][least], both from lsernau/grh-lean.
 
 [curve]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/OneCurve.lean
 [least]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
@@ -37,7 +40,7 @@ namespace PowerSeries
 variable {K J σ : Type*} [NormedField K] [IsUltrametricDist K]
 
 /-- An integral addition law and Frobenius coefficient bounds for a rescaled integral
-series in `y` give a lower bound on the maximal derivative norm at every order. -/
+series in {lean}`y` give a lower bound on the maximal derivative norm at every order. -/
 theorem pow_le_maxDerivNorm_of_padic_rescale_coeff (y : PowerSeries K)
     (hy : HasSubst y) (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] K]
     (G : MvPowerSeries (Fin 2) (Subring.unitClosedBall K))
@@ -64,7 +67,7 @@ theorem pow_le_maxDerivNorm_of_padic_rescale_coeff (y : PowerSeries K)
   exact hsub.pow_le_of_padic_rescale_coeff p (g.subst y) hϖ hf hcoeff (fun _ ↦ hderiv _) l
 
 /-- A Frobenius coefficient bound in an integral coordinate gives the derivative rate for
-products of pullbacks of `θ`. The distinguished form only needs coefficients of norm at least
+products of pullbacks of {lean}`θ`. The distinguished form only needs coefficients of norm at least
 one on the support of the requested multidegree. -/
 theorem hasCoeffNormProductGE_of_padic_rescale_coeff (θ y : PowerSeries K)
     (hy : HasSubst y) (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] K]

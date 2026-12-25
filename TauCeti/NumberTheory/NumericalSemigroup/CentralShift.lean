@@ -7,17 +7,20 @@ module
 
 public import TauCeti.NumberTheory.NumericalSemigroup.ExtendedSemiModule
 import TauCeti.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central shifts of extended semi-modules
 
-Multiplying the superbasic shift by the `k`-th power of a uniformizer replaces `m` by
-`m + k * h` and adds `k` to each Hodge entry. On Viehmann's extended semi-modules
-(*The dimension of some affine Deligne–Lusztig varieties*, §§2–4), this raises all finite
-values of `φ` by `k` and leaves the leading indices unchanged.
+Multiplying the superbasic shift by the $`k`-th power of a uniformizer replaces $`m` by
+$`m + k \cdot h` and adds $`k` to each Hodge entry. On Viehmann's extended semi-modules
+(_The dimension of some affine Deligne–Lusztig varieties_, §§2–4), this raises all finite
+values of $`\varphi` by $`k` and leaves the leading indices unchanged.
 
-`TauCeti.ExtendedSemiModule.centralShift` gives the resulting equivalence of stratum labels.
-In particular, changing the shift used to make the Hodge entries nonnegative leaves the
+{forward}`TauCeti.ExtendedSemiModule.centralShift` gives the resulting equivalence of stratum
+labels. In particular, changing the shift used to make the Hodge entries nonnegative leaves the
 chart index sets unchanged, even for noncyclic labels.
 -/
 
@@ -132,9 +135,9 @@ private theorem surjective_raise : Function.Surjective (raise (m := m) (μ := μ
     rw [hψ] at hs
     exact ⟨seq, (isSequenceDecomposition_add_iff k).1 hs⟩
 
-/-- The equivalence from extended semi-modules for `(m, μ)` to those for
-`(m + k * h, fun i => μ i + k)`. It preserves the leading-index set `A` and raises every
-finite value of `φ` by `k`. -/
+/-- The equivalence from extended semi-modules for $`(m, \mu)` to those for
+{lean}`(m + k * h, fun i => μ i + k)`. It preserves the leading-index set {name}`A` and raises every
+finite value of {name}`φ` by {lean}`k`. -/
 noncomputable def centralShift :
     ExtendedSemiModule m h μ ≃ ExtendedSemiModule (m + k * h) h (fun i => μ i + k) :=
   Equiv.ofBijective (raise k) ⟨by

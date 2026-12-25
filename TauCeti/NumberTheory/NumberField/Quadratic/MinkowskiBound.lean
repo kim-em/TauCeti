@@ -12,45 +12,55 @@ import Mathlib.Tactic.NormNum.RealSqrt
 import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.ClassNumber.Minkowski
 import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's bound for the class number of a quadratic field
 
-Let `K` be a quadratic field of discriminant `D`, with `r₂` complex places. By Minkowski's bound
-(`NumberField.exists_ideal_in_class_of_norm_le`) every ideal class of `K` contains an integral
-ideal of norm at most `M = (4 / π) ^ r₂ √|D| / 2`, so the class number `h` is at most the number
-of integral ideals of norm at most `M` (`TauCeti.NumberField.classNumber_le_card_idealsLE`). In a
-quadratic field there are at most `n` integral ideals of norm `n ≥ 1`, hence at most
-`∑_{n ≤ B} n = B (B + 1) / 2` of norm at most `M`, where `B = ⌊M⌋`
-(`TauCeti.NumberField.two_mul_card_idealsLE_le`). So `2 h ≤ B (B + 1)`, and `h ≤ B²` as `h ≥ 1`.
-Since `M < √|D|`, this gives `h < |D|`.
+Let $`K` be a quadratic field of discriminant $`D`, with $`r_2` complex places. By Minkowski's bound
+({name}`NumberField.exists_ideal_in_class_of_norm_le`) every ideal class of $`K` contains an
+integral ideal of norm at most $`M = (4 / \pi)^r_2 \sqrt{|}D| / 2`, so the class number $`h` is at
+most the number of integral ideals of norm at most $`M`
+({name}`TauCeti.NumberField.classNumber_le_card_idealsLE`). In a quadratic field there are at most
+$`n` integral ideals of norm $`n \ge 1`, hence at most $`\sum_{n \le B} n = B (B + 1) / 2` of norm
+at most $`M`, where $`B = \lfloor M\rfloor` ({name}`TauCeti.NumberField.two_mul_card_idealsLE_le`).
+So $`2 h \le B (B + 1)`, and $`h \le B^2` as $`h \ge 1`. Since $`M < \sqrt{|}D|`, this gives
+$`h < |D|`.
 
-Let `d > 0` be an integer that is not a square, and let `D` be the discriminant of `ℚ(√d)` (the
-model `QuadraticAlgebra ℚ d 0`). Since `√d` is an irrational algebraic integer with `(√d)² = d`,
-`|D| ≤ 4d` (`NumberField.abs_discr_le_int_of_sq_intCast`), and `ℚ(√d)` is real, so `r₂ = 0`.
-Hence `h ≤ ⌊√D / 2⌋² ≤ D / 4 ≤ d`, with `⌊√D / 2⌋² ≠ d` because `d` is not a square. So
-`h(ℚ(√d)) < d`, and `d ∤ h(ℚ(√d))`. In particular, for every prime `ℓ`, `h(ℚ(√ℓ)) < ℓ` and
-`ℓ ∤ h(ℚ(√ℓ))`.
+Let $`d > 0` be an integer that is not a square, and let $`D` be the discriminant of
+$`\mathbb{Q}(\sqrt{d})` (the model {forward_lean}`QuadraticAlgebra ℚ d 0`). Since $`\sqrt{d}` is an
+irrational algebraic integer with $`(\sqrt{d})^2 = d`, $`|D| \le 4d`
+({name}`NumberField.abs_discr_le_int_of_sq_intCast`), and $`\mathbb{Q}(\sqrt{d})` is real, so
+$`r_2 = 0`. Hence $`h \le \lfloor\sqrt{D} / 2\rfloor^2 \le D / 4 \le d`, with
+$`\lfloor\sqrt{D} / 2\rfloor^2 \ne d` because $`d` is not a square. So
+$`h(\mathbb{Q}(\sqrt{d})) < d`, and $`d \nmid h(\mathbb{Q}(\sqrt{d}))`. In particular, for every
+prime $`\mathcal{l}`, $`h(\mathbb{Q}(\sqrt{\mathcal{l}})) < \mathcal{l}` and
+$`\mathcal{l} \nmid h(\mathbb{Q}(\sqrt{\mathcal{l}}))`.
 
 ## Main results
 
-* `TauCeti.NumberField.two_mul_classNumber_le`: `2 h ≤ B (B + 1)` with
-  `B = ⌊(4 / π) ^ r₂ √|D| / 2⌋₊`, for a quadratic field.
-* `TauCeti.NumberField.classNumber_lt_natAbs_discr`: `h < |D|` for a quadratic field.
-* `TauCeti.QuadraticAlgebra.classNumber_lt_radicand_of_pos` and
-  `TauCeti.QuadraticAlgebra.not_dvd_classNumber_of_pos`: `h(ℚ(√d)) < d` and `d ∤ h(ℚ(√d))` for
-  every positive integer `d` that is not a square.
-* `TauCeti.QuadraticAlgebra.classNumber_lt_radicand_of_prime` and
-  `TauCeti.QuadraticAlgebra.not_dvd_classNumber_of_prime`: for a prime `ℓ`, `h(ℚ(√ℓ)) < ℓ` and
-  `ℓ ∤ h(ℚ(√ℓ))`.
+* {forward}`TauCeti.NumberField.two_mul_classNumber_le`: $`2 h \le B (B + 1)` with
+  $`B = \lfloor(4 / \pi)^r_2 \sqrt{|}D| / 2\rfloor_+`, for a quadratic field.
+* {forward}`TauCeti.NumberField.classNumber_lt_natAbs_discr`: $`h < |D|` for a quadratic field.
+* {forward}`TauCeti.QuadraticAlgebra.classNumber_lt_radicand_of_pos` and
+  {forward}`TauCeti.QuadraticAlgebra.not_dvd_classNumber_of_pos`: $`h(\mathbb{Q}(\sqrt{d})) < d` and
+  $`d \nmid h(\mathbb{Q}(\sqrt{d}))` for every positive integer $`d` that is not a square.
+* {forward}`TauCeti.QuadraticAlgebra.classNumber_lt_radicand_of_prime` and
+  {forward}`TauCeti.QuadraticAlgebra.not_dvd_classNumber_of_prime`: for a prime $`\mathcal{l}`,
+  $`h(\mathbb{Q}(\sqrt{\mathcal{l}})) < \mathcal{l}` and
+  $`\mathcal{l} \nmid h(\mathbb{Q}(\sqrt{\mathcal{l}}))`.
 
 ## References
 
-* The statement `h(ℚ(√ℓ)) < ℓ`, hence `ℓ ∤ h(ℚ(√ℓ))`, for primes `ℓ ≡ 1 (mod 4)` is taken from
-  the formal proof https://github.com/leanprover-community/riemann-hypothesis, where it is
-  `UpperTheory.V.X.hQuad`, with the class number bound
-  `GlobalTheory.classNumber_le_sqrt_discr_mul_pow_pred`.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §6.
+* The statement $`h(\mathbb{Q}(\sqrt{\mathcal{l}})) < \mathcal{l}`, hence
+  $`\mathcal{l} \nmid h(\mathbb{Q}(\sqrt{\mathcal{l}}))`, for primes
+  $`\mathcal{l} \equiv 1 (\operatorname{mod}(4))` is taken from the formal proof
+  https://github.com/leanprover-community/riemann-hypothesis, where it is the source's theorem hQuad
+  in the namespace UpperTheory.V.X, with the source's class number bound in terms of the square
+  root of the discriminant.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §6.
 -/
 
 public section
@@ -63,9 +73,9 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] [NumberField K] (hK : finrank ℚ K = 2)
 include hK
 
-/-- **Minkowski's bound for the class number of a quadratic field.** If `K` is a quadratic field
-of discriminant `D` with `r₂` complex places, then `2 h ≤ B (B + 1)` for
-`B = ⌊(4 / π) ^ r₂ √|D| / 2⌋₊`, where `h` is the class number of `K`. -/
+/-- *Minkowski's bound for the class number of a quadratic field.* If {lean}`K` is a quadratic field
+of discriminant $`D` with $`r_2` complex places, then $`2 h \le B (B + 1)` for
+$`B = \lfloor(4 / \pi)^r_2 \sqrt{|}D| / 2\rfloor_+`, where $`h` is the class number of {lean}`K`. -/
 theorem two_mul_classNumber_le :
     2 * classNumber K ≤ ⌊(4 / π) ^ nrComplexPlaces K * √|(discr K : ℝ)| / 2⌋₊ *
       (⌊(4 / π) ^ nrComplexPlaces K * √|(discr K : ℝ)| / 2⌋₊ + 1) := by
@@ -75,16 +85,17 @@ theorem two_mul_classNumber_le :
   norm_num only [Nat.factorial, Nat.cast_ofNat]
   ring
 
-/-- `h ≤ B²` for `B = ⌊(4 / π) ^ r₂ √|D| / 2⌋₊`, since `2 h ≤ B (B + 1)` and `h ≥ 1`. -/
+/-- $`h \le B^2` for $`B = \lfloor(4 / \pi)^r_2 \sqrt{|}D| / 2\rfloor_+`, since $`2 h \le B (B + 1)`
+and $`h \ge 1`. -/
 private theorem classNumber_le_sq_floor :
     classNumber K ≤ ⌊(4 / π) ^ nrComplexPlaces K * √|(discr K : ℝ)| / 2⌋₊ ^ 2 := by
   have h := two_mul_classNumber_le hK
   have := classNumber_pos K
   nlinarith
 
-/-- **The class number of a quadratic field is less than the absolute value of its
-discriminant.** If `K` is a quadratic field of discriminant `D`, then `h < |D|`, where `h` is the
-class number of `K`. -/
+/-- *The class number of a quadratic field is less than the absolute value of its discriminant.* If
+{lean}`K` is a quadratic field of discriminant $`D`, then $`h < |D|`, where $`h` is the class number
+of {lean}`K`. -/
 theorem classNumber_lt_natAbs_discr : classNumber K < (discr K).natAbs := by
   set x : ℝ := (4 / π) ^ nrComplexPlaces K * √|(discr K : ℝ)| / 2 with hx
   have hD : (0 : ℝ) < |(discr K : ℝ)| := abs_cast_discr_pos K
@@ -110,8 +121,8 @@ theorem classNumber_lt_natAbs_discr : classNumber K < (discr K).natAbs := by
     exact_mod_cast hB
   exact h.trans_lt (by exact_mod_cast this)
 
-/-- **The class number of a real quadratic field is less than its discriminant.** If `K` is real
-quadratic of discriminant `D`, then `h < D`, where `h` is the class number of `K`. -/
+/-- *The class number of a real quadratic field is less than its discriminant.* If {lean}`K` is real
+quadratic of discriminant $`D`, then $`h < D`, where $`h` is the class number of {lean}`K`. -/
 theorem classNumber_lt_discr [IsTotallyReal K] : (classNumber K : ℤ) < discr K := by
   have hD : 0 < discr K := (even_nrComplexPlaces_iff_zero_lt_discr K).mp (by simp)
   have := classNumber_lt_natAbs_discr hK
@@ -123,9 +134,9 @@ namespace TauCeti.QuadraticAlgebra
 
 open _root_.QuadraticAlgebra
 
-/-- **The class number of `ℚ(√d)` is less than `d`** for every positive integer `d` that is not a
-square. Here `ℚ(√d)` is the model `QuadraticAlgebra ℚ d 0`, a field by the instance
-`Fact (¬ IsSquare d)`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{d})` is less than {lean}`d`* for every positive integer
+{lean}`d` that is not a square. Here $`\mathbb{Q}(\sqrt{d})` is the model
+{lean}`QuadraticAlgebra ℚ d 0`, a field by the instance {lean}`Fact (¬ IsSquare d)`. -/
 theorem classNumber_lt_radicand_of_pos {d : ℤ} [hsq : Fact (¬ IsSquare d)] (hd : 0 < d) :
     (classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) : ℤ) < d := by
   have hK := finrank_eq_two (d : ℚ) 0
@@ -159,23 +170,25 @@ theorem classNumber_lt_radicand_of_pos {d : ℤ} [hsq : Fact (¬ IsSquare d)] (h
     exact_mod_cast hh
   omega
 
-/-- **A positive integer `d` that is not a square does not divide the class number of `ℚ(√d)`.**
-Here `ℚ(√d)` is the model `QuadraticAlgebra ℚ d 0`. -/
+/-- *A positive integer {lean}`d` that is not a square does not divide the class number of
+$`\mathbb{Q}(\sqrt{d})`.* Here $`\mathbb{Q}(\sqrt{d})` is the model {lean}`QuadraticAlgebra ℚ d 0`.
+-/
 theorem not_dvd_classNumber_of_pos {d : ℤ} [Fact (¬ IsSquare d)] (hd : 0 < d) :
     ¬ d ∣ (classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) : ℤ) := fun h ↦
   (Int.le_of_dvd (by exact_mod_cast classNumber_pos _) h).not_gt
     (classNumber_lt_radicand_of_pos hd)
 
-/-- **The class number of `ℚ(√ℓ)` for a prime `ℓ` is less than `ℓ`.** Here `ℚ(√ℓ)` is the model
-`QuadraticAlgebra ℚ ℓ 0`, a field because a prime is not a square. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{\mathcal{l}})` for a prime {lean}`ℓ` is less than
+{lean}`ℓ`.* Here $`\mathbb{Q}(\sqrt{\mathcal{l}})` is the model {lean}`QuadraticAlgebra ℚ ℓ 0`, a
+field because a prime is not a square. -/
 theorem classNumber_lt_radicand_of_prime {ℓ : ℕ} (hℓ : ℓ.Prime) :
     haveI : Fact (¬ IsSquare (ℓ : ℤ)) := ⟨(Nat.prime_iff_prime_int.mp hℓ).not_isSquare⟩
     classNumber (QuadraticAlgebra ℚ ((ℓ : ℤ) : ℚ) 0) < ℓ := by
   have : Fact (¬ IsSquare (ℓ : ℤ)) := ⟨(Nat.prime_iff_prime_int.mp hℓ).not_isSquare⟩
   exact_mod_cast classNumber_lt_radicand_of_pos (d := ℓ) (by exact_mod_cast hℓ.pos)
 
-/-- **A prime `ℓ` does not divide the class number of `ℚ(√ℓ)`.** Here `ℚ(√ℓ)` is the model
-`QuadraticAlgebra ℚ ℓ 0`. -/
+/-- *A prime {lean}`ℓ` does not divide the class number of $`\mathbb{Q}(\sqrt{\mathcal{l}})`.* Here
+$`\mathbb{Q}(\sqrt{\mathcal{l}})` is the model {lean}`QuadraticAlgebra ℚ ℓ 0`. -/
 theorem not_dvd_classNumber_of_prime {ℓ : ℕ} (hℓ : ℓ.Prime) :
     haveI : Fact (¬ IsSquare (ℓ : ℤ)) := ⟨(Nat.prime_iff_prime_int.mp hℓ).not_isSquare⟩
     ¬ ℓ ∣ classNumber (QuadraticAlgebra ℚ ((ℓ : ℤ) : ℚ) 0) := by

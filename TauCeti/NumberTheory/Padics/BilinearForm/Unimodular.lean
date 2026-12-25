@@ -23,51 +23,57 @@ import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unimodular forms over `ℤ_[2]`
+# Unimodular forms over {lean}`ℤ_[2]`
 
-A symmetric bilinear form over `ℤ_[2]` with unit Gram determinant is either *even*, when `2`
-divides every self-pairing `B x x` (type II), or *odd*, when some `B x x` is a unit (type I). Its
-*oddity* is the self-pairing of a characteristic vector modulo `8`, which is well defined
-(`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`) and is `0` for even
-forms (`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_of_forall_two_dvd`).
+A symmetric bilinear form over {lean}`ℤ_[2]` with unit Gram determinant is either _even_, when $`2`
+divides every self-pairing $`B(x, x)` (type II), or _odd_, when some $`B(x, x)` is a unit (type I).
+Its _oddity_ is the self-pairing of a characteristic vector modulo $`8`, which is well defined
+({name}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`) and is $`0` for
+even forms ({name}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_of_forall_two_dvd`).
 
 This file proves that the rank, the type, the determinant square class and the oddity classify
-unimodular forms over `ℤ_[2]`. It assembles the even classification
-`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even` and the odd one
-`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_and_eight_dvd_of_odd`; the type is
-an isometry invariant by `LinearMap.BilinForm.Equivalent.forall_two_dvd_apply_self_iff`. The type
-is not determined by the other three: the hyperbolic plane `!![0, 1; 1, 0]` and the diagonal form
-`⟨1, -1⟩` both have rank two, determinant `-1` and oddity `0`, and only the second represents a
-unit.
+unimodular forms over {lean}`ℤ_[2]`. It assembles the even classification
+{name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even` and the odd one
+{name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_and_eight_dvd_of_odd`; the
+type is an isometry invariant by
+{name}`LinearMap.BilinForm.Equivalent.forall_two_dvd_apply_self_iff`. The type is not determined by
+the other three: the hyperbolic plane {lean}`!![0, 1; 1, 0]` and the diagonal form
+$`\langle1, -1\rangle` both have rank two, determinant $`-1` and oddity $`0`, and only the second
+represents a unit.
 
-The determinant square class may be replaced by the sign `χ₈(det)`, the entry of the Conway–Sloane
-`2`-adic symbol: modulo `4` the determinant is `1 + t - n` for the oddity `t` and the rank `n`, and
-a unit modulo `8` is determined by its residue modulo `4` and its value under `χ₈`.
+The determinant square class may be replaced by the sign $`\chi_8(\det)`, the entry of the
+Conway–Sloane $`2`-adic symbol: modulo $`4` the determinant is $`1 + t - n` for the oddity $`t` and
+the rank $`n`, and a unit modulo $`8` is determined by its residue modulo $`4` and its value under
+$`\chi_8`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd`:
-  two unimodular forms of the same rank over `ℤ_[2]` are isometric exactly when they have the same
-  type, the product of their Gram determinants is a square, and their characteristic vectors have
-  the same self-pairing modulo `8`.
-* `LinearMap.BilinForm.IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card`: the
-  determinant of a unimodular form over `ℤ_[2]` is `1 + t - n` modulo `4`.
-* `LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd`: unimodular forms
-  of the same rank over `ℤ_[2]` are classified by their type, sign and oddity.
-* `LinearMap.BilinForm.χ₈_toZModPow_three_det_toMatrix_eq`: the determinant sign `χ₈(det)` is
-  invariant under change of finite basis.
-* `LinearMap.BilinForm.iIsOrtho.χ₈_det_toMatrix_eq`: the determinant sign `χ₈(det)` in any basis
-  equals `χ₈` of the diagonal product of an orthogonal basis.
-* `LinearMap.BilinForm.iIsOrtho.toZModPow_three_apply_self_eq_sum`: the oddity modulo `8` of a
-  unit-diagonal orthogonal basis equals the sum of its diagonal entries.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd`:
+  two unimodular forms of the same rank over {lean}`ℤ_[2]` are isometric exactly when they have the
+  same type, the product of their Gram determinants is a square, and their characteristic vectors
+  have the same self-pairing modulo $`8`.
+* {forward}`LinearMap.BilinForm.IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card`: the
+  determinant of a unimodular form over {lean}`ℤ_[2]` is $`1 + t - n` modulo $`4`.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd`:
+  unimodular forms of the same rank over {lean}`ℤ_[2]` are classified by their type, sign and
+  oddity.
+* {forward}`LinearMap.BilinForm.χ₈_toZModPow_three_det_toMatrix_eq`: the determinant sign
+  $`\chi_8(\det)` is invariant under change of finite basis.
+* {forward}`LinearMap.BilinForm.iIsOrtho.χ₈_det_toMatrix_eq`: the determinant sign $`\chi_8(\det)`
+  in any basis equals $`\chi_8` of the diagonal product of an orthogonal basis.
+* {forward}`LinearMap.BilinForm.iIsOrtho.toZModPow_three_apply_self_eq_sum`: the oddity modulo $`8`
+  of a unit-diagonal orthogonal basis equals the sum of its diagonal entries.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, §4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, §4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -80,13 +86,14 @@ namespace LinearMap.BilinForm
 variable {M N : Type*} [AddCommGroup M] [Module ℤ_[2] M] [AddCommGroup N] [Module ℤ_[2] N]
   {B : BilinForm ℤ_[2] M} {C : BilinForm ℤ_[2] N}
 
-/-- **Classification of unimodular forms over `ℤ_[2]`.** Let `B` and `C` be symmetric forms over
-`ℤ_[2]` with unit Gram determinants in bases of the same size, and let `w` and `w'` be
-characteristic vectors for `B` and `C`. Then `B` and `C` are isometric exactly when
+/-- *Classification of unimodular forms over {lean}`ℤ_[2]`.* Let {lean}`B` and {lean}`C` be
+symmetric forms over {lean}`ℤ_[2]` with unit Gram determinants in bases of the same size, and let
+{lean}`w` and {lean}`w'` be characteristic vectors for {lean}`B` and {lean}`C`. Then {lean}`B` and
+{lean}`C` are isometric exactly when
 
-* `B` is even if and only if `C` is even,
+* {lean}`B` is even if and only if {lean}`C` is even,
 * the product of their Gram determinants is a square, and
-* `B w w ≡ C w' w'` modulo `8`, that is, their oddities agree. -/
+* $`B w w \equiv C w' w'` modulo $`8`, that is, their oddities agree. -/
 theorem IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd
     (hB : B.IsSymm) (hC : C.IsSymm) {n : ℕ} (b : Basis (Fin n) ℤ_[2] M)
     (c : Basis (Fin n) ℤ_[2] N) (hBdet : IsUnit (B.toMatrix b).det)
@@ -109,14 +116,15 @@ theorem IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd
       (exists_isUnit_apply_self_of_not_forall_two_dvd hBe)
       (exists_isUnit_apply_self_of_not_forall_two_dvd (mt hpar.mpr hBe)) hw hw').mpr ⟨hsq, h8⟩
 
-/-! ### The determinant modulo `4`, and the classification by sign and oddity -/
+/-! ### The determinant modulo $`4`, and the classification by sign and oddity -/
 
-/-- **The determinant of a unimodular form over `ℤ_[2]` modulo `4`.** Let `B` be a symmetric form
-over `ℤ_[2]` whose Gram matrix in a basis `b` of size `n` has a unit determinant, and let `w` be a
-characteristic vector. Then `det ≡ 1 + B w w - n` modulo `4`: the determinant modulo `4` is
-determined by the rank and the oddity. For instance the hyperbolic plane `!![0, 1; 1, 0]`, of
-rank `2` and oddity `0`, has determinant `-1 ≡ 1 + 0 - 2`, and `⟨3, 3⟩`, of oddity `6`, has
-determinant `9 ≡ 1 + 6 - 2`. -/
+/-- *The determinant of a unimodular form over {lean}`ℤ_[2]` modulo $`4`.* Let {lean}`B` be a
+symmetric form over {lean}`ℤ_[2]` whose Gram matrix in a basis {lean}`b` of size $`n` has a unit
+determinant, and let {lean}`w` be a characteristic vector. Then $`\det \equiv 1 + B w w - n` modulo
+$`4`: the determinant modulo $`4` is determined by the rank and the oddity. For instance the
+hyperbolic plane {lean}`!![0, 1; 1, 0]`, of rank $`2` and oddity $`0`, has determinant
+$`-1 \equiv 1 + 0 - 2`, and $`\langle3, 3\rangle`, of oddity $`6`, has determinant
+$`9 \equiv 1 + 6 - 2`. -/
 theorem IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card (hB : B.IsSymm) {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ_[2] M) (hdet : IsUnit (B.toMatrix b).det) {w : M}
     (hw : B.IsCharacteristic w) :
@@ -154,13 +162,13 @@ theorem IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card (hB : B.IsS
   push_cast at hf ⊢
   linear_combination (∏ i, D (c i) (c i)) * hs + hf + hr
 
-/-- **Classification of unimodular forms over `ℤ_[2]` by type, sign and oddity.** Let `B` and `C`
-be symmetric forms over `ℤ_[2]` with unit Gram determinants in bases of the same size, and let `w`
-and `w'` be characteristic vectors. Then `B` and `C` are isometric exactly when they have the same
-type, the same sign `χ₈(det)`, and the same oddity modulo `8`. These are the entries of the
-Conway–Sloane `2`-adic symbol of a unimodular constituent; the determinant square class is
-recovered from them by
-`LinearMap.BilinForm.IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card`. -/
+/-- *Classification of unimodular forms over {lean}`ℤ_[2]` by type, sign and oddity.* Let {lean}`B`
+and {lean}`C` be symmetric forms over {lean}`ℤ_[2]` with unit Gram determinants in bases of the same
+size, and let {lean}`w` and {lean}`w'` be characteristic vectors. Then {lean}`B` and {lean}`C` are
+isometric exactly when they have the same type, the same sign $`\chi_8(\det)`, and the same oddity
+modulo $`8`. These are the entries of the Conway–Sloane $`2`-adic symbol of a unimodular
+constituent; the determinant square class is recovered from them by
+{name}`LinearMap.BilinForm.IsSymm.four_dvd_det_toMatrix_sub_one_sub_apply_self_add_card`. -/
 theorem IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd (hB : B.IsSymm) (hC : C.IsSymm)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ_[2] M) (c : Basis ι ℤ_[2] N)
     (hBdet : IsUnit (B.toMatrix b).det) (hCdet : IsUnit (C.toMatrix c).det) {w : M} {w' : N}
@@ -189,7 +197,7 @@ theorem IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd (hB : B.IsS
   revert X Y
   decide
 
-/-- Changing between two finite bases of `M` leaves `χ₈(det B)` unchanged, since the
+/-- Changing between two finite bases of {lean}`M` leaves $`\chi_8(\det B)` unchanged, since the
 basis-change matrix has unit determinant. -/
 theorem χ₈_toZModPow_three_det_toMatrix_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (B : BilinForm ℤ_[2] M) (b b' : Basis ι ℤ_[2] M) :
@@ -201,16 +209,16 @@ theorem χ₈_toZModPow_three_det_toMatrix_eq {ι : Type*} [Fintype ι] [Decidab
         (Matrix.isUnit_det_of_right_inverse (b'.toMatrix_mul_toMatrix_flip b))),
     one_mul]
 
-/-- The determinant sign `χ₈(det)` in any finite basis `b` equals `χ₈` of the product of the
-diagonal entries in any orthogonal basis `c`. -/
+/-- The determinant sign $`\chi_8(\det)` in any finite basis {lean}`b` equals {name}`χ₈` of the
+product of the diagonal entries in any orthogonal basis {lean}`c`. -/
 theorem iIsOrtho.χ₈_det_toMatrix_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     {c : Basis ι ℤ_[2] M} (hc : B.iIsOrtho c) (b : Basis ι ℤ_[2] M) :
     χ₈ (PadicInt.toZModPow 3 (B.toMatrix b).det) =
       χ₈ (∏ i, PadicInt.toZModPow 3 (B (c i) (c i))) := by
   rw [B.χ₈_toZModPow_three_det_toMatrix_eq b c, hc.det_toMatrix, map_prod]
 
-/-- The oddity modulo `8` of a form with a unit-diagonal orthogonal basis `c` equals the sum of
-the diagonal entries `B (c i) (c i)` modulo `8`. -/
+/-- The oddity modulo $`8` of a form with a unit-diagonal orthogonal basis {lean}`c` equals the sum
+of the diagonal entries $`B(c(i), c(i))` modulo $`8`. -/
 theorem iIsOrtho.toZModPow_three_apply_self_eq_sum {ι : Type*} [Fintype ι]
     {c : Basis ι ℤ_[2] M} (hc : B.iIsOrtho c) (hcu : ∀ i, IsUnit (B (c i) (c i)))
     {w : M} (hw : B.IsCharacteristic w) :

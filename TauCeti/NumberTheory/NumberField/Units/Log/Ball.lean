@@ -8,21 +8,24 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import TauCeti.Analysis.Convex.L1Ball
 
+set_option doc.verso true
+
 /-!
 # The logarithmic ℓ¹ ball
 
 The closed ℓ¹ unit ball in the logarithmic space of a number field is a compact, symmetric,
 convex neighborhood of zero. Its gauge is the sum of the absolute values of the coordinates,
-and its volume in unit rank `r` is `2 ^ r / r!`, including rank zero.
+and its volume in unit rank $`r` is $`2^r / r!`, including rank zero.
 
 Together with the height comparison for the logarithmic embedding, this ball lets geometry of
 numbers produce fundamental units with a bounded product of heights. The norm on Mathlib's
-`logSpace` is the supremum norm, so this ball is not its metric unit ball. We use the
-finite-coordinate ball `TauCeti.l1Ball` for its geometry, gauge and product volume.
+{name (full := NumberField.Units.dirichletUnitTheorem.logSpace)}`logSpace` is the supremum norm, so
+this ball is not its metric unit ball. We use the finite-coordinate ball {name}`TauCeti.l1Ball` for
+its geometry, gauge and product volume.
 
 ## References
 
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §3, Lemma 1.
 -/
 
@@ -46,7 +49,7 @@ theorem mem_logBall (x : logSpace K) : x ∈ logBall K ↔ ∑ w, |x w| ≤ 1 :=
   mem_l1Ball _ x
 
 open Classical in
-/-- The logarithmic ball is the ℓ¹ unit ball on the coordinates away from `w₀`. -/
+/-- The logarithmic ball is the ℓ¹ unit ball on the coordinates away from {name}`w₀`. -/
 theorem logBall_eq_l1Ball : logBall K = l1Ball {w : InfinitePlace K // w ≠ w₀} := (rfl)
 
 /-- The logarithmic ball is convex. -/
@@ -72,7 +75,7 @@ theorem isClosed_logBall : IsClosed (logBall K) :=
   (isCompact_logBall K).isClosed
 
 open Classical in
-/-- The logarithmic ball is bounded in the supremum norm on `logSpace K`. -/
+/-- The logarithmic ball is bounded in the supremum norm on {lean}`logSpace K`. -/
 theorem isBounded_logBall : Bornology.IsBounded (logBall K) :=
   (isCompact_logBall K).isBounded
 
@@ -93,7 +96,7 @@ theorem gauge_logBall (x : logSpace K) : gauge (logBall K) x = ∑ w, |x w| := b
   exact gauge_l1Ball _ x
 
 open Classical in
-/-- The logarithmic ball has volume `2 ^ r / r!` in unit rank `r`. In rank zero its volume is
+/-- The logarithmic ball has volume $`2^r / r!` in unit rank $`r`. In rank zero its volume is
 one, the volume of the whole zero-dimensional logarithmic space. -/
 theorem volume_logBall :
     volume (logBall K) = ENNReal.ofReal ((2 : ℝ) ^ rank K / (rank K).factorial) := by

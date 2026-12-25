@@ -9,21 +9,26 @@ public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.LocalDegree
 
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Completions of a number field of local degree one over `ℚ_p`
+# Completions of a number field of local degree one over $`\mathbb{Q}_p`
 
-Let `L` be a number field and `w` a finite place of `L` over the prime `p`. If the local degree
-`[L_w : ℚ_p]` is `1`, then `L_w` is isomorphic to `ℚ_[p]` as a topological `ℚ`-algebra.
+Let $`L` be a number field and $`w` a finite place of $`L` over the prime $`p`. If the local degree
+$`[L_w : \mathbb{Q}_p]` is $`1`, then $`L_w` is isomorphic to $`\mathbb{Q}_p` as a topological
+$`\mathbb{Q}`-algebra.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionEquivPadic`: when `[L_w : ℚ_p] = 1`, the
-  continuous `ℚ`-algebra isomorphism `L_w ≃A[ℚ] ℚ_[p]`. It inverts the completion map from the
-  `p`-adic completion of `ℚ` to `L_w` and then applies the inverse of Mathlib's
-  `Padic.adicCompletionEquiv`.
-* `Padic.adicCompletionEquiv_mem_adicCompletionIntegers_iff`: Mathlib's `Padic.adicCompletionEquiv`
-  sends `x ∈ ℚ_[p]` into the integers of the completion of `ℚ` at `p` exactly when `‖x‖ ≤ 1`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionEquivPadic`: when
+  $`[L_w : \mathbb{Q}_p] = 1`, the continuous $`\mathbb{Q}`-algebra isomorphism from $`L_w` to
+  $`\mathbb{Q}_p`. It inverts the completion map from the $`p`-adic completion of $`\mathbb{Q}` to
+  $`L_w` and then applies the inverse of Mathlib's {name}`Padic.adicCompletionEquiv`.
+* {forward}`Padic.adicCompletionEquiv_mem_adicCompletionIntegers_iff`: Mathlib's
+  {name}`Padic.adicCompletionEquiv` sends $`x \in \mathbb{Q}_p` into the integers of the completion
+  of $`\mathbb{Q}` at $`p` exactly when $`\|x\| \le 1`.
 -/
 
 public section
@@ -37,13 +42,14 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {L : Type*} [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L))
 
-/-- **Completions of local degree one over `ℚ_p` are `ℚ_p`.** If `w` is a finite place of the
-number field `L` over the prime `p` and the local degree `[L_w : ℚ_p]` is `1`, then `L_w` is
-isomorphic to `ℚ_[p]` as a topological `ℚ`-algebra. The isomorphism inverts the completion map from
-the `p`-adic completion of `ℚ` to `L_w`
-(`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionEquiv`) and then applies the inverse of
-Mathlib's `Padic.adicCompletionEquiv`; `adicCompletionEquivPadic_symm_apply` and
-`adicCompletionEquivPadic_adicCompletionExtension` record how it acts. -/
+/-- *Completions of local degree one over $`\mathbb{Q}_p` are $`\mathbb{Q}_p`.* If {lean}`w` is a
+finite place of the number field {lean}`L` over the prime {lean}`p` and the local degree
+$`[L_w : \mathbb{Q}_p]` is $`1`, then $`L_w` is isomorphic to $`\mathbb{Q}_p` as a topological
+$`\mathbb{Q}`-algebra. The isomorphism inverts the completion map from the {lean}`p`-adic completion
+of $`\mathbb{Q}` to $`L_w` ({name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionEquiv`)
+and then applies the inverse of Mathlib's {name}`Padic.adicCompletionEquiv`;
+{forward}`adicCompletionEquivPadic_symm_apply` and
+{forward}`adicCompletionEquivPadic_adicCompletionExtension` record how it acts. -/
 noncomputable def adicCompletionEquivPadic (p : ℕ) [Fact p.Prime]
     [w.asIdeal.LiesOver ((Rat.HeightOneSpectrum.primesEquiv (R := ℤ)).symm ⟨p, Fact.out⟩).asIdeal]
     (h : Module.finrank
@@ -61,8 +67,8 @@ noncomputable def adicCompletionEquivPadic (p : ℕ) [Fact p.Prime]
     continuous_toFun := (HomeomorphClass.inv_continuous φ).comp f.symm.continuous
     continuous_invFun := f.continuous.comp (map_continuous φ) }
 
-/-- The inverse of `adicCompletionEquivPadic` is Mathlib's `Padic.adicCompletionEquiv` followed by
-the completion map from the `p`-adic completion of `ℚ` to `L_w`. -/
+/-- The inverse of {name}`adicCompletionEquivPadic` is Mathlib's {name}`Padic.adicCompletionEquiv`
+followed by the completion map from the {lean}`p`-adic completion of $`\mathbb{Q}` to $`L_w`. -/
 @[simp]
 theorem adicCompletionEquivPadic_symm_apply (p : ℕ) [Fact p.Prime]
     [w.asIdeal.LiesOver ((Rat.HeightOneSpectrum.primesEquiv (R := ℤ)).symm ⟨p, Fact.out⟩).asIdeal]
@@ -81,8 +87,8 @@ theorem adicCompletionEquivPadic_symm_apply (p : ℕ) [Fact p.Prime]
   -- `φ` and `f`.
   exact (φ.symm_apply_apply x).symm.trans (congr_arg φ.symm (f.symm_apply_apply (φ x)).symm)
 
-/-- `adicCompletionEquivPadic` sends the image in `L_w` of `x ∈ ℚ_[p]` under the completion map
-back to `x`. -/
+/-- {name}`adicCompletionEquivPadic` sends the image in $`L_w` of $`x \in \mathbb{Q}_p` under the
+completion map back to {lean}`x`. -/
 @[simp]
 theorem adicCompletionEquivPadic_adicCompletionExtension (p : ℕ) [Fact p.Prime]
     [w.asIdeal.LiesOver ((Rat.HeightOneSpectrum.primesEquiv (R := ℤ)).symm ⟨p, Fact.out⟩).asIdeal]
@@ -101,8 +107,9 @@ namespace Padic
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R ℚ] [IsFractionRing R ℚ]
   [IsIntegralClosure R ℤ ℚ]
 
-/-- Mathlib's `Padic.adicCompletionEquiv` matches the integers: it sends `x ∈ ℚ_[p]` into the
-integers of the completion of `ℚ` at `p` exactly when `x ∈ ℤ_[p]`, that is, `‖x‖ ≤ 1`. -/
+/-- Mathlib's {name}`Padic.adicCompletionEquiv` matches the integers: it sends $`x \in \mathbb{Q}_p`
+into the integers of the completion of $`\mathbb{Q}` at {lean}`p` exactly when
+$`x \in \mathbb{Z}_p`, that is, $`\|x\| \le 1`. -/
 theorem adicCompletionEquiv_mem_adicCompletionIntegers_iff {p : ℕ} [Fact p.Prime] {x : ℚ_[p]} :
     adicCompletionEquiv R ⟨p, Fact.out⟩ x ∈
         ((Rat.HeightOneSpectrum.primesEquiv (R := R)).symm ⟨p, Fact.out⟩).adicCompletionIntegers ℚ ↔

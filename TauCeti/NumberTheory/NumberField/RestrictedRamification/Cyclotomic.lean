@@ -10,36 +10,41 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Order
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclotomic extensions inside `K_S` and the primes dividing `[K_S : K]`
+# Cyclotomic extensions inside $`K_S` and the primes dividing $`[K_S : K]`
 
-Let `K` be a number field, `Ω` an extension of `K` and `S` a set of finite places of `K`. If every
-`n ∈ T` is a unit at each finite place outside `S`, the roots of unity of orders in `T` lie in the
-maximal extension `K_S` of `K` unramified outside `S`
-(`TauCeti.RestrictedRamification.adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside`). In particular,
-if `S` contains the places above `ℓ ≠ 0`, then `K(μ_{ℓ^∞}) ≤ K_S`
-(`TauCeti.RestrictedRamification.adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside`).
+Let $`K` be a number field, $`\Omega` an extension of $`K` and $`S` a set of finite places of $`K`.
+If every $`n \in T` is a unit at each finite place outside $`S`, the roots of unity of orders in
+$`T` lie in the maximal extension $`K_S` of $`K` unramified outside $`S`
+({forward}`TauCeti.RestrictedRamification.adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside`). In
+particular, if $`S` contains the places above $`\mathcal{l} \ne 0`, then
+$`K(\mu_{\mathcal{l}^{\infty}}) \le K_S`
+({forward}`TauCeti.RestrictedRamification.adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside`).
 
-The degrees `[K(μ_{ℓ^m}) : K]` have unbounded `ℓ`-adic valuation
-(`IsPrimitiveRoot.pow_dvd_finrank_adjoin`). When `Ω` is separably closed and normal over `K`,
-the finite Galois subextensions `K(μ_{ℓ^m})` of `K_S` give finite quotients of `G_{K,S}` of these
-orders, so `ℓ^∞` divides the supernatural order of `G_{K,S}`
-(`TauCeti.RestrictedRamification.profiniteOrder_galoisGroupS_apply_eq_top`): `ℓ` lies in the set
-`P` of primes `ℓ` with `ℓ^∞ ∣ [K_S : K]`.
+The degrees $`[K(\mu_{\mathcal{l}^m}) : K]` have unbounded $`\mathcal{l}`-adic valuation
+({name}`IsPrimitiveRoot.pow_dvd_finrank_adjoin`). When $`\Omega` is separably closed and normal over
+$`K`, the finite Galois subextensions $`K(\mu_{\mathcal{l}^m})` of $`K_S` give finite quotients of
+$`G_{K,S}` of these orders, so $`\mathcal{l}^{\infty}` divides the supernatural order of $`G_{K,S}`
+({forward}`TauCeti.RestrictedRamification.profiniteOrder_galoisGroupS_apply_eq_top`): $`\mathcal{l}`
+lies in the set $`P` of primes $`\mathcal{l}` with $`\mathcal{l}^{\infty} \mid [K_S : K]`.
 
 ## Main results
 
-* `TauCeti.RestrictedRamification.adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside`: roots of
-  unity of orders that are units outside `S` generate a subfield of `K_S`.
-* `TauCeti.RestrictedRamification.adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside`:
-  `K(μ_{ℓ^∞}) ≤ K_S` when `S` contains the places above `ℓ`.
-* `TauCeti.RestrictedRamification.profiniteOrder_galoisGroupS_apply_eq_top`: `ℓ ∈ P`, that is,
-  the `ℓ`-part of the supernatural order of `G_{K,S}` is `ℓ^∞`.
+* {forward}`TauCeti.RestrictedRamification.adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside`: roots
+  of unity of orders that are units outside $`S` generate a subfield of $`K_S`.
+* {forward}`TauCeti.RestrictedRamification.adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside`:
+  $`K(\mu_{\mathcal{l}^{\infty}}) \le K_S` when $`S` contains the places above $`\mathcal{l}`.
+* {forward}`TauCeti.RestrictedRamification.profiniteOrder_galoisGroupS_apply_eq_top`:
+  $`\mathcal{l} \in P`, that is, the $`\mathcal{l}`-part of the supernatural order of $`G_{K,S}` is
+  $`\mathcal{l}^{\infty}`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4.
 -/
 
 public section
@@ -53,8 +58,9 @@ namespace TauCeti.RestrictedRamification
 variable {K Ω : Type*} [Field K] [NumberField K] [Field Ω] [Algebra K Ω]
   {S : Set (HeightOneSpectrum (𝓞 K))}
 
-/-- **Roots of unity lie in `K_S`.** If every `n ∈ T` is nonzero and lies in no finite place
-outside `S`, the field generated over `K` by the `n`-th roots of unity, `n ∈ T`, lies in `K_S`. -/
+/-- *Roots of unity lie in $`K_S`.* If every $`n \in T` is nonzero and lies in no finite place
+outside {lean}`S`, the field generated over {lean}`K` by the $`n`-th roots of unity, $`n \in T`,
+lies in $`K_S`. -/
 theorem adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside {T : Set ℕ} (hT : 0 ∉ T)
     (h : ∀ n ∈ T, ∀ v ∉ S, (n : 𝓞 K) ∉ v.asIdeal) :
     adjoin K {x : Ω | ∃ n ∈ T, x ^ n = 1} ≤ maxUnramifiedOutside K Ω S := by
@@ -62,8 +68,9 @@ theorem adjoin_setOf_pow_eq_one_le_maxUnramifiedOutside {T : Set ℕ} (hT : 0 �
   rintro x ⟨n, hn, hx⟩
   exact mem_maxUnramifiedOutside_of_pow_eq_one hx (fun h0 ↦ hT (h0 ▸ hn)) (h n hn)
 
-/-- **`K(μ_{ℓ^∞}) ≤ K_S`.** If `ℓ ≠ 0` lies in no finite place outside `S`, the field generated
-over `K` by the roots of unity of order a power of `ℓ` lies in `K_S`. -/
+/-- *$`K(\mu_{\mathcal{l}^{\infty}}) \le K_S`.* If $`\mathcal{l} \ne 0` lies in no finite place
+outside {lean}`S`, the field generated over {lean}`K` by the roots of unity of order a power of
+{lean}`ℓ` lies in $`K_S`. -/
 theorem adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside {ℓ : ℕ} (hℓ : ℓ ≠ 0)
     (h : ∀ v ∉ S, (ℓ : 𝓞 K) ∉ v.asIdeal) :
     adjoin K {x : Ω | ∃ n : ℕ, x ^ (ℓ ^ n) = 1} ≤ maxUnramifiedOutside K Ω S := by
@@ -74,10 +81,10 @@ theorem adjoin_setOf_pow_pow_eq_one_le_maxUnramifiedOutside {ℓ : ℕ} (hℓ : 
       exact v.isPrime.mem_of_pow_mem n hmem)
   simpa only [Set.exists_range_iff] using this
 
-/-- **`ℓ ∈ P`.** If `Ω` is separably closed and normal over `K`, and the finite places outside `S`
-do not lie above the prime `ℓ`, then `ℓ^∞` divides the supernatural order of `G_{K,S}`: the
-fields `K(μ_{ℓ^m}) ≤ K_S` give finite quotients of `G_{K,S}` of order divisible by any power
-of `ℓ`. -/
+/-- *$`\mathcal{l} \in P`.* If {lean}`Ω` is separably closed and normal over {lean}`K`, and the
+finite places outside {lean}`S` do not lie above the prime {lean}`ℓ`, then $`\mathcal{l}^{\infty}`
+divides the supernatural order of $`G_{K,S}`: the fields $`K(\mu_{\mathcal{l}^m}) \le K_S` give
+finite quotients of $`G_{K,S}` of order divisible by any power of {lean}`ℓ`. -/
 theorem profiniteOrder_galoisGroupS_apply_eq_top [Normal K Ω] [IsSepClosed Ω] (ℓ : Nat.Primes)
     (h : ∀ v ∉ S, ((ℓ : ℕ) : 𝓞 K) ∉ v.asIdeal) :
     profiniteOrder (galoisGroupS K Ω S) ℓ = ⊤ := by

@@ -9,29 +9,33 @@ public import TauCeti.NumberTheory.Padics.ContinuousHom
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.ZMod
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 import Mathlib.NumberTheory.Padics.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First continuous cohomology of the p-adic integers
 
-Evaluation at `1` identifies the continuous additive homomorphisms from `ℤ_[p]` to
-`ZMod (p ^ k)` with `ZMod (p ^ k)`: the character with value `a` at `1` is
-`x ↦ PadicInt.toZModPow k x * a`. For trivial coefficients this computes first continuous
-cohomology, as a `ZMod (p ^ k)`-module. The exponent `k` may be zero. Density of the ordinary
-integers gives uniqueness; continuity of the truncation map gives existence.
+Evaluation at $`1` identifies the continuous additive homomorphisms from $`\mathbb{Z}_p` to
+{forward_lean}`ZMod (p ^ k)` with {forward_lean}`ZMod (p ^ k)`: the character with value $`a` at
+$`1` is $`x \mapsto \operatorname{toZModPow}_k(x) \cdot a`, with truncation map
+{name}`PadicInt.toZModPow`. For trivial coefficients this computes first continuous cohomology,
+as a {forward_lean}`ZMod (p ^ k)`-module. The exponent $`k` may be zero. Density of the
+ordinary integers gives uniqueness; continuity of the truncation map gives existence.
 
-More generally, for trivial coefficients in a Hausdorff topological `ℤ_[p]`-module `A`, such
-as `ℤ_[p]` or `ℚ_[p]`, evaluation at `1` identifies `H¹(ℤ_[p], A)` with `A`
-(`TauCeti.padicIntH1Equiv`), `ℤ_[p]`-linearly (`TauCeti.padicIntH1LinearEquiv`). Here density of
-the ordinary integers again gives uniqueness, and continuity of scalar multiplication `x ↦ x • a`
-gives existence.
+More generally, for trivial coefficients in a Hausdorff topological $`\mathbb{Z}_p`-module $`A`,
+such as $`\mathbb{Z}_p` or $`\mathbb{Q}_p`, evaluation at $`1` identifies $`H^1(\mathbb{Z}_p, A)`
+with $`A` ({forward}`TauCeti.padicIntH1Equiv`), $`\mathbb{Z}_p`-linearly
+({forward}`TauCeti.padicIntH1LinearEquiv`). Here density of the ordinary integers again gives
+uniqueness, and continuity of scalar multiplication $`x \mapsto x \cdot a` gives existence.
 
-These contrast with discrete integer coefficients: compactness of `ℤ_[p]` and
-torsion-freeness of `ℤ` imply that every continuous additive homomorphism is zero, hence
+These contrast with discrete integer coefficients: compactness of $`\mathbb{Z}_p` and
+torsion-freeness of $`\mathbb{Z}` imply that every continuous additive homomorphism is zero, hence
 first cohomology vanishes. The final examples use the existing compact-group vanishing theorem.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §2: first cohomology with trivial coefficients
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §2: first cohomology with trivial coefficients
   is the group of continuous homomorphisms.
 -/
 
@@ -50,28 +54,29 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [AddCommGroup A] [Module ℤ_[p] A
 
 include htriv
 
-/-- With trivial coefficients in a Hausdorff topological `ℤ_[p]`-module `A`, first continuous
-cohomology of `ℤ_[p]` is `A`, by evaluation of a character at the additive generator `1`. -/
+/-- With trivial coefficients in a Hausdorff topological $`\mathbb{Z}_p`-module {lean}`A`, first
+continuous cohomology of $`\mathbb{Z}_p` is {lean}`A`, by evaluation of a character at the additive
+generator $`1`. -/
 noncomputable def padicIntH1Equiv : H1 (Multiplicative ℤ_[p]) A ≃+ A :=
   (H1EquivOfSmulEqSelf htriv).trans
     (ContinuousAddMonoidHom.toMultiplicativeAddEquiv.symm.trans
       (PadicInt.continuousAddHomEquiv A))
 
 /-- The equivalence evaluates the continuous character associated with a class at the additive
-generator `1`. -/
+generator $`1`. -/
 @[simp] theorem padicIntH1Equiv_apply (c : H1 (Multiplicative ℤ_[p]) A) :
     padicIntH1Equiv htriv c =
       Multiplicative.toAdd ((H1EquivOfSmulEqSelf htriv c).toMul
         (Multiplicative.ofAdd (1 : ℤ_[p]))) := by
   simp [padicIntH1Equiv]
 
-/-- The class of a continuous one-cocycle maps to its value at the additive generator `1`. -/
+/-- The class of a continuous one-cocycle maps to its value at the additive generator $`1`. -/
 theorem padicIntH1Equiv_apply_mk (c : Z1 (Multiplicative ℤ_[p]) A) :
     padicIntH1Equiv htriv (c : H1 (Multiplicative ℤ_[p]) A) =
       (c : Multiplicative ℤ_[p] → A) (Multiplicative.ofAdd (1 : ℤ_[p])) := by
   simp
 
-/-- The class with value `a` at `1` has character `x ↦ x • a`. -/
+/-- The class with value {lean}`a` at $`1` has character $`x \mapsto x \cdot a`. -/
 @[simp] theorem padicIntH1Equiv_symm_character (a : A) (x : ℤ_[p]) :
     Multiplicative.toAdd ((H1EquivOfSmulEqSelf htriv
       ((padicIntH1Equiv htriv).symm a)).toMul (Multiplicative.ofAdd x)) = x • a := by
@@ -79,18 +84,18 @@ theorem padicIntH1Equiv_apply_mk (c : Z1 (Multiplicative ℤ_[p]) A) :
 
 variable [SMulCommClass (Multiplicative ℤ_[p]) ℤ_[p] A]
 
-/-- The equivalence `padicIntH1Equiv` is `ℤ_[p]`-linear for the module structure of
-`H¹(ℤ_[p], A)` induced by the coefficients. -/
+/-- The equivalence {name}`padicIntH1Equiv` is $`\mathbb{Z}_p`-linear for the module structure of
+$`H^1(\mathbb{Z}_p, A)` induced by the coefficients. -/
 noncomputable def padicIntH1LinearEquiv : H1 (Multiplicative ℤ_[p]) A ≃ₗ[ℤ_[p]] A :=
   (padicIntH1Equiv htriv).toLinearEquiv fun r c ↦ by
     induction c using QuotientAddGroup.induction_on with
     | H z => simp [padicIntH1Equiv_apply_mk, -padicIntH1Equiv_apply, Pi.smul_apply]
 
-/-- The linear equivalence has the same underlying map as `padicIntH1Equiv`. -/
+/-- The linear equivalence has the same underlying map as {name}`padicIntH1Equiv`. -/
 @[simp] theorem padicIntH1LinearEquiv_apply (c : H1 (Multiplicative ℤ_[p]) A) :
     padicIntH1LinearEquiv htriv c = padicIntH1Equiv htriv c := (rfl)
 
-/-- The inverse of the linear equivalence is the inverse of `padicIntH1Equiv`. -/
+/-- The inverse of the linear equivalence is the inverse of {name}`padicIntH1Equiv`. -/
 @[simp] theorem padicIntH1LinearEquiv_symm_apply (a : A) :
     (padicIntH1LinearEquiv htriv).symm a = (padicIntH1Equiv htriv).symm a := (rfl)
 
@@ -103,9 +108,10 @@ variable {p : ℕ} [Fact p.Prime] (k : ℕ)
   [ContinuousSMul (Multiplicative ℤ_[p]) (ZMod (p ^ k))]
   (htriv : ∀ (g : Multiplicative ℤ_[p]) (a : ZMod (p ^ k)), g • a = a)
 
-/-- With trivial coefficients, first continuous cohomology of `ℤ_[p]` modulo `p ^ k`
-is the coefficient ring, by evaluation of a character at the additive generator `1`. This is
-`padicIntH1Equiv` for `ZMod (p ^ k)`, a `ℤ_[p]`-module through the truncation map. -/
+/-- With trivial coefficients, first continuous cohomology of $`\mathbb{Z}_p` modulo $`p^k` is the
+coefficient ring, by evaluation of a character at the additive generator $`1`. This is
+{name}`padicIntH1Equiv` for {lean}`ZMod (p ^ k)`, a $`\mathbb{Z}_p`-module through the truncation
+map. -/
 noncomputable def padicIntH1ZModPowEquiv :
     H1 (Multiplicative ℤ_[p]) (ZMod (p ^ k)) ≃ₗ[ZMod (p ^ k)] ZMod (p ^ k) :=
   letI := (PadicInt.toZModPow (p := p) k).toModule
@@ -114,20 +120,20 @@ noncomputable def padicIntH1ZModPowEquiv :
   (padicIntH1Equiv htriv).toLinearEquiv (ZMod.map_smul _)
 
 /-- The cohomology equivalence evaluates the continuous character associated with a class
-at the additive generator `1`. -/
+at the additive generator $`1`. -/
 @[simp] theorem padicIntH1ZModPowEquiv_apply (c : H1 (Multiplicative ℤ_[p]) (ZMod (p ^ k))) :
     padicIntH1ZModPowEquiv k htriv c =
       Multiplicative.toAdd ((H1EquivOfSmulEqSelf htriv c).toMul
         (Multiplicative.ofAdd (1 : ℤ_[p]))) := by
   simp [padicIntH1ZModPowEquiv]
 
-/-- The class of a continuous one-cocycle maps to its value at the additive generator `1`. -/
+/-- The class of a continuous one-cocycle maps to its value at the additive generator $`1`. -/
 theorem padicIntH1ZModPowEquiv_apply_mk (c : Z1 (Multiplicative ℤ_[p]) (ZMod (p ^ k))) :
     padicIntH1ZModPowEquiv k htriv (c : H1 (Multiplicative ℤ_[p]) (ZMod (p ^ k))) =
       (c : Multiplicative ℤ_[p] → ZMod (p ^ k)) (Multiplicative.ofAdd (1 : ℤ_[p])) := by
   simp
 
-/-- The class with parameter `a` has character `x ↦ (x mod p ^ k) * a`. -/
+/-- The class with parameter {lean}`a` has character $`x \mapsto (x \bmod p^k) \cdot a`. -/
 -- Pre-simplification preserves the exponent presentation before normalizing the arguments.
 @[simp↓]
 theorem padicIntH1ZModPowEquiv_symm_character (a : ZMod (p ^ k)) (x : ℤ_[p]) :

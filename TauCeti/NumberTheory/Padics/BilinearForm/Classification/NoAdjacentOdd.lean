@@ -26,63 +26,67 @@ import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.SerreSigns -- for `TauCeti.isUnit_five_padicInt`
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic forms without adjacent Jordan constituents of type I
 
-Let `B` be a symmetric form on a finite free `ℤ_[2]`-module with a Jordan splitting `N` with
-respect to `2`, so that `B` is `2 ^ i` times a unimodular form `C i` on `N i`. Write
-`ε i = χ₈(det C i)` for the sign of `N i`, `t i` for its oddity, the self-pairing of a
-characteristic vector of `C i` modulo `8`, and `e(t) = exp (2πi t)`. The ranks, the types and,
-whenever `N (j + 1)` is of type II, the quantities
+Let $`B` be a symmetric form on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting $`N` with
+respect to $`2`, so that $`B` is $`2^i` times a unimodular form $`C(i)` on $`N(i)`. Write
+$`\varepsilon i = \chi_8(\det C i)` for the sign of $`N(i)`, $`t(i)` for its oddity, the
+self-pairing of a characteristic vector of $`C(i)` modulo $`8`, and $`e(t) = \exp(2\pi i t)`. The
+ranks, the types and, whenever $`N(j + 1)` is of type II, the quantities
 
-```text
+```
 ∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8)
 ```
 
-are isometry invariants of `B`
-(`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`). This
-file proves that they classify `B` when no two adjacent constituents of `N` are of type I, that is,
-when every compartment of the Conway–Sloane `2`-adic symbol has a single constituent
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_forall_even_or_even`). This extends the
-classification of the forms all of whose constituents are of type II
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even`), in
-which the constituents themselves are invariants, to forms such as
-`⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]` whose constituents are not.
+are isometry invariants of $`B`
+({name}`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`).
+This file proves that they classify $`B` when no two adjacent constituents of $`N` are of type I,
+that is, when every compartment of the Conway–Sloane $`2`-adic symbol has a single constituent
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_forall_even_or_even`). This
+extends the classification of the forms all of whose constituents are of type II
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Even.Henselian")}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even`),
+in which the constituents themselves are invariants, to forms such as
+$`\langle 1\rangle \perp 2\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} \cong \langle 5\rangle \perp 2\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}`
+whose constituents are not.
 
 Two adjacent constituents of type I can also exchange oddity by oddity fusion
-(`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`); compartments with more than one
-constituent are not treated here.
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.Oddity.Fusion")}`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`);
+compartments with more than one constituent are not treated here.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_forall_even_or_even`:
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_forall_even_or_even`:
   two forms with Jordan splittings, the first without adjacent constituents of type I, are isometric
   exactly when their constituents have the same ranks and types and the sign-oddity invariants
   agree.
 
 ## Implementation notes
 
-The proof compares two Jordan splittings `N` and `N'` with the same invariants one index at a
-time, changing `N'` by sign walking
-(`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`,
-`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`,
-`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`) until its
-constituent of index `k` is isometric to that of `N`. A unimodular constituent is determined by its
-rank, type, sign and oddity
-(`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd`). Once the
-constituents below `k` agree, the invariant of index `k`, when it is defined, determines
-`ε k · e(t k / 8)`, so the signs and oddities of the constituents of index `k` agree, or differ by
-a sign walk. If `N k` is of type II and `N (k + 1)` of type I, the sign of `N k` is not an
-invariant, and a sign walk with `N (k + 1)` corrects it. If `N k` is of type I, then `N (k + 1)`
-is of type II; when it is zero, either `N (k + 2)` is of type I and a sign walk across it is
-available, or the invariant of index `k + 1` also fixes `t k`.
+The proof compares two Jordan splittings $`N` and $`N'` with the same invariants one index at a
+time, changing $`N'` by sign walking
+({name}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`,
+{name}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`,
+{name}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`) until its
+constituent of index $`k` is isometric to that of $`N`. A unimodular constituent is determined by
+its rank, type, sign and oddity
+({name}`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_χ₈_eq_and_eight_dvd`). Once the
+constituents below $`k` agree, the invariant of index $`k`, when it is defined, determines
+$`\varepsilon k \cdot e(t k / 8)`, so the signs and oddities of the constituents of index $`k`
+agree, or differ by a sign walk. If $`N(k)` is of type II and $`N(k + 1)` of type I, the sign of
+$`N(k)` is not an invariant, and a sign walk with $`N(k + 1)` corrects it. If $`N(k)` is of type I,
+then $`N(k + 1)` is of type II; when it is zero, either $`N(k + 2)` is of type I and a sign walk
+across it is available, or the invariant of index $`k + 1` also fixes $`t(k)`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*, §4.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_, §4.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -98,11 +102,11 @@ variable {M M' : Type*} [AddCommGroup M] [Module ℤ_[2] M] [AddCommGroup M'] [M
 
 /-! ### Signs and oddities of single constituents -/
 
-/-- **Constituents with the same rank, type, sign and oddity are isometric.** For Jordan
-splittings `N` of `B` and `N'` of `B'` with respect to `2`, with unimodular rescalings `C` and `C'`
-of the constituents of index `i`, bases of the same size and characteristic vectors `w` and `w'`,
-the constituents are isometric exactly when they have the same type, the same sign and the same
-oddity. -/
+/-- *Constituents with the same rank, type, sign and oddity are isometric.* For Jordan splittings
+{lean}`N` of {lean}`B` and {lean}`N'` of {lean}`B'` with respect to $`2`, with unimodular rescalings
+{lean}`C` and {lean}`C'` of the constituents of index {lean}`i`, bases of the same size and
+characteristic vectors {lean}`w` and {lean}`w'`, the constituents are isometric exactly when they
+have the same type, the same sign and the same oddity. -/
 theorem IsJordanSplitting.equivalent_restrict_iff (h : B.IsJordanSplitting 2 N)
     (h' : B'.IsJordanSplitting 2 N') (hB : B.IsSymm) (hB' : B'.IsSymm) {i : ℕ}
     {C : BilinForm ℤ_[2] (N i)} {C' : BilinForm ℤ_[2] (N' i)}
@@ -131,7 +135,7 @@ theorem IsJordanSplitting.equivalent_restrict_iff (h : B.IsJordanSplitting 2 N)
     PadicInt.eight_dvd_sub_iff_toZModPow_three_eq]
   simp only [restrict_apply, LinearMap.domRestrict_apply]
 
-/-- A constituent of type II has oddity `0`. -/
+/-- A constituent of type II has oddity $`0`. -/
 theorem IsJordanSplitting.toZModPow_three_apply_self_eq_zero (h : B.IsJordanSplitting 2 N)
     {i : ℕ} [Module.Free ℤ_[2] (N i)] {C : BilinForm ℤ_[2] (N i)}
     (hC : (2 : ℤ_[2]) ^ i • C = B.restrict (N i)) {w : N i} (hw : C.IsCharacteristic w)
@@ -146,10 +150,11 @@ theorem IsJordanSplitting.toZModPow_three_apply_self_eq_zero (h : B.IsJordanSpli
       hC 2).mpr fun x ↦ by
         simpa only [restrict_apply, LinearMap.domRestrict_apply] using heven x.val x.property)
 
-/-- **The constituent produced by a sign walk.** Let `N` and `N'` be Jordan splittings of `B` and
-`B'`, with constituents of index `k` of the same type and opposite signs, and let `N''` be a
-Jordan splitting of `B'` whose constituent of index `k` has the Gram determinant of `N' k` times
-`5` up to squares and the oddity of `N k`. Then `N k` and `N'' k` are isometric. -/
+/-- *The constituent produced by a sign walk.* Let {lean}`N` and {lean}`N'` be Jordan splittings of
+{lean}`B` and {lean}`B'`, with constituents of index {lean}`k` of the same type and opposite signs,
+and let {lean}`N''` be a Jordan splitting of {lean}`B'` whose constituent of index {lean}`k` has the
+Gram determinant of {lean}`N' k` times $`5` up to squares and the oddity of {lean}`N k`. Then
+{lean}`N k` and {lean}`N'' k` are isometric. -/
 private theorem IsJordanSplitting.equivalent_restrict_of_isSquare_five_mul
     [Module.Free ℤ_[2] M'] [Module.Finite ℤ_[2] M'] {N'' : ℕ → Submodule ℤ_[2] M'}
     (h : B.IsJordanSplitting 2 N) (h' : B'.IsJordanSplitting 2 N')
@@ -226,8 +231,8 @@ variable (h : B.IsJordanSplitting 2 N) (h' : B'.IsJordanSplitting 2 N') (hB : B.
           stdAddChar (PadicInt.toZModPow 3 (∑ i ∈ Finset.Iic j, C' i (w' i) (w' i))))
 
 include h h' hB hB' in
-/-- Matching constituents below `k` cancel from every sign-oddity invariant of index `j ≥ k - 1`.
-No restriction on adjacent constituent types is needed. -/
+/-- Matching constituents below {lean}`k` cancel from every sign-oddity invariant of index
+$`j \ge k - 1`. No restriction on adjacent constituent types is needed. -/
 theorem IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_eq_of_forall_equivalent_restrict {k : ℕ}
     (hC : ∀ i < k, (2 : ℤ_[2]) ^ i • C i = B.restrict (N i))
     (hC' : ∀ i < k, (2 : ℤ_[2]) ^ i • C' i = B'.restrict (N' i))
@@ -264,8 +269,8 @@ theorem IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_eq_of_forall_equivalent_
   · rw [(hlow' i (Finset.mem_range.mp hi)).2.1, (hlow' i (Finset.mem_range.mp hi)).2.2]
 
 include h h' hB hB' in
-/-- After cancelling matching lower constituents, the invariant of index `k` compares the
-sign times the oddity character of the constituents of index `k`. -/
+/-- After cancelling matching lower constituents, the invariant of index {lean}`k` compares the
+sign times the oddity character of the constituents of index {lean}`k`. -/
 theorem IsJordanSplitting.χ₈_mul_stdAddChar_eq_of_forall_equivalent_restrict {k : ℕ}
     (hC : ∀ i < k, (2 : ℤ_[2]) ^ i • C i = B.restrict (N i))
     (hC' : ∀ i < k, (2 : ℤ_[2]) ^ i • C' i = B'.restrict (N' i))
@@ -288,8 +293,8 @@ theorem IsJordanSplitting.χ₈_mul_stdAddChar_eq_of_forall_equivalent_restrict 
       hw' hcard hlow k (by omega) hgauss
 
 include h h' hB hB' in
-/-- If the next constituents vanish, the invariant of index `k + 1` determines the oddity
-of index `k` after cancelling matching lower constituents. -/
+/-- If the next constituents vanish, the invariant of index $`k + 1` determines the oddity
+of index {lean}`k` after cancelling matching lower constituents. -/
 theorem
   IsJordanSplitting.toZModPow_three_apply_self_eq_of_forall_equivalent_restrict_of_card_eq_zero
     {k : ℕ}
@@ -472,24 +477,28 @@ end PrefixCancellation
 
 /-! ### The classification -/
 
-/-- **Classification of dyadic forms without adjacent Jordan constituents of type I.** Let `B` and
-`B'` be symmetric forms on finite free `ℤ_[2]`-modules with Jordan splittings `N` and `N'` with
-respect to `2`, such that of any two adjacent constituents `N i` and `N (i + 1)` at least one is
-of type II, that is, even at its own scale. Let `C i` and `C' i` be the unimodular rescalings of
-the constituents, with bases `d i`, `d' i` and characteristic vectors `w i`, `w' i`, and write
-`ε i = χ₈(det C i)`, `t i = C i (w i) (w i)` and `e(t) = exp (2πi t)`. Then `B` and `B'` are
+/-- *Classification of dyadic forms without adjacent Jordan constituents of type I.* Let {lean}`B`
+and {lean}`B'` be symmetric forms on finite free {lean}`ℤ_[2]`-modules with Jordan splittings
+{lean}`N` and {lean}`N'` with respect to $`2`, such that of any two adjacent constituents $`N(i)`
+and $`N(i + 1)` at least one is of type II, that is, even at its own scale. Let $`C(i)` and $`C'(i)`
+be the unimodular rescalings of the constituents, with bases $`d(i)`, $`d'(i)` and characteristic
+vectors $`w(i)`, $`w'(i)`, and write $`\varepsilon i = \chi_8(\det C i)`,
+$`t(i) = C(i)(w(i), w(i))` and $`e(t) = \exp(2\pi i t)`. Then {lean}`B` and {lean}`B'` are
 isometric exactly when
 
-* the constituents `N i` and `N' i` have the same rank and the same type for every `i`, and
-* `∏_{i ≤ j} ε i^{j + 1 - i} · e((∑_{i ≤ j} t i) / 8) = ∏_{i ≤ j} ε' i^{j + 1 - i} ·
-  e((∑_{i ≤ j} t' i) / 8)` whenever `N (j + 1)` is of type II.
+* the constituents $`N(i)` and $`N'(i)` have the same rank and the same type for every $`i`, and
+* $`\prod_{i \le j} \varepsilon(i)^{j + 1 - i} \cdot e\left(\left(\sum_{i \le j} t(i)\right) / 8\right) = \prod_{i \le j} \varepsilon'(i)^{j + 1 - i} \cdot e\left(\left(\sum_{i \le j} t'(i)\right) / 8\right)`
+  whenever $`N(j + 1)` is of type II.
 
-The constituents themselves need not be isometric: `⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]`
-(`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`), although `⟨1⟩` and `⟨5⟩` have different
-signs. The invariants beyond the last nonzero constituent are needed as well: the forms
-`!![0, 1; 1, 0] ⊥ ⟨2⟩` and `!![2, 1; 1, 2] ⊥ ⟨2⟩` have the same ranks, types and invariant of
-index `1`, and their invariants of index `2` first separate them, through the signs `χ₈(-1) = 1`
-and `χ₈(3) = -1` of their constituents of index `0`. -/
+The constituents themselves need not be isometric:
+$`\langle 1\rangle \perp 2\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} \cong \langle 5\rangle \perp 2\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}`
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.MixedSignWalking.Basic")}`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`),
+although $`\langle1\rangle` and $`\langle5\rangle` have different signs. The invariants beyond the
+last nonzero constituent are needed as well: the forms
+$`\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} \perp \langle 2\rangle` and
+$`\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix} \perp \langle 2\rangle` have the same ranks, types and
+invariant of index $`1`, and their invariants of index $`2` first separate them, through the signs
+$`\chi_8(-1) = 1` and $`\chi_8(3) = -1` of their constituents of index $`0`. -/
 theorem IsJordanSplitting.equivalent_iff_of_forall_even_or_even [Module.Finite ℤ_[2] M]
     (h : B.IsJordanSplitting 2 N) (h' : B'.IsJordanSplitting 2 N') (hB : B.IsSymm)
     (hB' : B'.IsSymm)

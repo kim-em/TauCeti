@@ -10,52 +10,64 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.Away
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `T`-adic completeness of `ℤ_p⟦T, p/T⟧` and its localization `H[1/T]`
+# The $`T`-adic completeness of $`\mathbb{Z}_p[\![T, p/T]\!]` and its localization $`H[1/T]`
 
-Let `H = TauCeti.AnnularRing p` be the integral annular coefficient ring `ℤ_p⟦T, p/T⟧`.
-Multiplication by `T ^ n` shifts the normal form up by `n` degrees, so `x ∈ H` is divisible by
-`T ^ n` exactly when its coefficients satisfy `‖x.coeff m‖ ≤ p ^ min 0 (m - n)` for all `m ∈ ℤ`.
-From this criterion we deduce that `H` is `(T)`-adically (and hence `(p, T)`-adically, since
-`(p, T) = (T)`) separated and complete (`IsAdicComplete (Ideal.span {T}) (AnnularRing p)`).
+Let $`H` = {name}`TauCeti.AnnularRing` $`p` be the integral annular coefficient ring
+$`\mathbb{Z}_p[\![T, p/T]\!]`. Multiplication by $`T^n` shifts the normal form up by $`n` degrees,
+so $`x \in H` is divisible by $`T^n` exactly when its coefficients satisfy
+$`\lVert \operatorname{coeff}(x, m) \rVert \le p^{\min(0, m - n)}` for all $`m \in \mathbb{Z}`. From
+this criterion we deduce that $`H` is $`(T)`-adically (and hence $`(p, T)`-adically, since
+$`(p, T) = (T)`) separated and complete ({name}`IsAdicComplete` for {name}`Ideal.span` $`\{T\}` in
+{name}`TauCeti.AnnularRing` $`p`).
 
-For any localization `A` of `H` away from `T`, writing `x * T ^ k = a` with `a ∈ H` assigns to
-`x ∈ A` a well-defined two-sided coefficient family `localizedCoeff x : ℤ → ℤ_p` given by
-`localizedCoeff x m = a.coeff (m + k)`. This identifies `A = H[1/T]` with the two-sided formal
-series `∑_{m ∈ ℤ} d_m T ^ m` with `d_m ∈ ℤ_p` satisfying the shifted valuation bound
-`v_p(d_m) ≥ max(0, -m - k)` for some `k : ℕ`, stated in norm form as
-`‖d_m‖ ≤ p ^ min 0 (m + k)` (`TauCeti.AnnularRing.existsUnique_localizedCoeff_eq_iff`;
-`TauCeti.AnnularRing.norm_le_zpow_min_iff_pow_dvd` translates this into divisibility by powers of
-`p`). The product in `A` is again given coefficientwise by the `p`-adically convergent convolution
-series, and the `T`-adic filtration `T ^ n H` is characterized by
-`‖localizedCoeff x m‖ ≤ p ^ min 0 (m - n)`.
+For any localization $`A` of $`H` away from $`T`, writing $`x \cdot T^k = a` with $`a \in H` assigns
+to $`x \in A` a well-defined two-sided coefficient family
+$`\operatorname{localizedCoeff}(x) : \mathbb{Z} \to \mathbb{Z}_p` given by
+$`\operatorname{localizedCoeff}(x, m) = \operatorname{coeff}(a, m + k)`. This identifies
+$`A = H[1/T]` with the two-sided formal series $`\sum_{m \in \mathbb{Z}} d_m T^m` with
+$`d_m \in \mathbb{Z}_p` satisfying the shifted valuation bound $`v_p(d_m) \ge \max(0, -m - k)` for
+some $`k : \mathbb{N}`, stated in norm form as $`\lVert d_m \rVert \le p^{\min(0, m + k)}`
+({forward}`TauCeti.AnnularRing.existsUnique_localizedCoeff_eq_iff`;
+{name}`TauCeti.AnnularRing.norm_le_zpow_min_iff_pow_dvd` translates this into divisibility by powers
+of $`p`). The product in $`A` is again given coefficientwise by the $`p`-adically convergent
+convolution series, and the $`T`-adic filtration $`T^n H` is characterized by
+$`\lVert \operatorname{localizedCoeff}(x, m) \rVert \le p^{\min(0, m - n)}`.
 
 ## Main definitions
 
-* `TauCeti.AnnularRing.localizedCoeff`: the coefficient family `ℤ → ℤ_p` of an element of any
-  localization `A` of `AnnularRing p` away from `T`.
-* `TauCeti.AnnularRing.localizedCoeffAddHom`: the `m`-th coefficient map `localizedCoeff p · m` as
-  an additive monoid homomorphism `A →+ ℤ_p`.
+* {forward}`TauCeti.AnnularRing.localizedCoeff`: the coefficient family
+  $`\mathbb{Z} \to \mathbb{Z}_p` of an element of any localization $`A` of
+  {name}`TauCeti.AnnularRing` $`p` away from $`T`.
+* {forward}`TauCeti.AnnularRing.localizedCoeffAddHom`: the $`m`-th coefficient map
+  $`\operatorname{localizedCoeff}(p, \cdot, m)` as an additive monoid homomorphism from $`A` to
+  $`\mathbb{Z}_p`.
 
 ## Main results
 
-* `TauCeti.AnnularRing.instIsAdicCompleteSpanT`, `TauCeti.AnnularRing.isAdicComplete_span_p_T`:
-  `H` is `(T)`-adically and `(p, T)`-adically complete.
-* `TauCeti.AnnularRing.localizedCoeff_injective`, `TauCeti.AnnularRing.localizedCoeff_ext`,
-  `TauCeti.AnnularRing.localizedCoeff_mul`: coefficients determine elements of `H[1/T]` and
-  multiply by convolution.
-* `TauCeti.AnnularRing.existsUnique_localizedCoeff_eq_iff`: the coefficient criterion
-  `‖d m‖ ≤ p ^ min 0 (m + k)` characterizing `H[1/T]`.
-* `TauCeti.AnnularRing.T_zpow_neg_mul_mem_range_iff`,
-  `TauCeti.AnnularRing.mem_awayNhd_iff_norm_localizedCoeff_le`: coefficient description of the
-  `T`-adic filtration `T ^ n H` in `H[1/T]`.
-* `TauCeti.AnnularRing.not_tendsto_sum_U_pow`, `TauCeti.AnnularRing.not_cauchySeq_sum_U_pow`:
-  divergence of the partial sums `∑_{j < N} U ^ j` in the `T`-adic topology on `H[1/T]`.
+* {forward}`TauCeti.AnnularRing.instIsAdicCompleteSpanT`,
+  {forward}`TauCeti.AnnularRing.isAdicComplete_span_p_T`: $`H` is $`(T)`-adically and
+  $`(p, T)`-adically complete.
+* {forward}`TauCeti.AnnularRing.localizedCoeff_injective`,
+  {forward}`TauCeti.AnnularRing.localizedCoeff_ext`,
+  {forward}`TauCeti.AnnularRing.localizedCoeff_mul`: coefficients determine elements of $`H[1/T]`
+  and multiply by convolution.
+* {forward}`TauCeti.AnnularRing.existsUnique_localizedCoeff_eq_iff`: the coefficient criterion
+  $`\lVert d(m) \rVert \le p^{\min(0, m + k)}` characterizing $`H[1/T]`.
+* {forward}`TauCeti.AnnularRing.T_zpow_neg_mul_mem_range_iff`,
+  {forward}`TauCeti.AnnularRing.mem_awayNhd_iff_norm_localizedCoeff_le`: coefficient description of
+  the $`T`-adic filtration $`T^n H` in $`H[1/T]`.
+* {forward}`TauCeti.AnnularRing.not_tendsto_sum_U_pow`,
+  {forward}`TauCeti.AnnularRing.not_cauchySeq_sum_U_pow`: divergence of the partial sums
+  $`\sum_{j < N} U^j` in the $`T`-adic topology on $`H[1/T]`.
 
 ## References
 
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), §§2–3.
 -/
 
@@ -67,10 +79,10 @@ namespace TauCeti.AnnularRing
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-! ### `T`-adic completeness of `H` -/
+/-! ### {name}`T`-adic completeness of $`H` -/
 
-/-- Congruence modulo `(T) ^ n` in `AnnularRing p` is equivalent to the shifted coefficient bound
-on the difference. -/
+/-- Congruence modulo $`(T)^n` in {lean}`AnnularRing p` is equivalent to the shifted coefficient
+bound on the difference. -/
 private theorem smodEq_span_T_pow_iff {n : ℕ} {x y : AnnularRing p} :
     x ≡ y [SMOD (Ideal.span {(T : AnnularRing p)} ^ n • ⊤ :
       Submodule (AnnularRing p) (AnnularRing p))] ↔
@@ -79,7 +91,7 @@ private theorem smodEq_span_T_pow_iff {n : ℕ} {x y : AnnularRing p} :
     Ideal.mem_span_singleton, T_pow_dvd_iff]
   simp only [coeff_sub]
 
-/-- `AnnularRing p` is `(T)`-adically separated. -/
+/-- {lean}`AnnularRing p` is $`(T)`-adically separated. -/
 instance instIsHausdorffSpanT : IsHausdorff (Ideal.span {(T : AnnularRing p)}) (AnnularRing p) := by
   refine ⟨fun x hx ↦ AnnularRing.ext <| funext fun m ↦ ?_⟩
   have hle (n : ℕ) : ‖x.coeff m‖ ≤ (p : ℝ) ^ min 0 (m - n) := by
@@ -89,8 +101,8 @@ instance instIsHausdorffSpanT : IsHausdorff (Ideal.span {(T : AnnularRing p)}) (
       (tendsto_min_zero_sub_nat m)
   exact tendsto_const_nhds_iff.mp ht
 
-/-- `AnnularRing p` is `(T)`-adically precomplete: a `(T)`-adically Cauchy sequence converges
-coefficientwise in `ℤ_p` to an element of `AnnularRing p`. -/
+/-- {lean}`AnnularRing p` is $`(T)`-adically precomplete: a $`(T)`-adically Cauchy sequence
+converges coefficientwise in $`\mathbb{Z}_p` to an element of {lean}`AnnularRing p`. -/
 instance instIsPrecompleteSpanT :
     IsPrecomplete (Ideal.span {(T : AnnularRing p)}) (AnnularRing p) := by
   refine ⟨fun f hf ↦ ?_⟩
@@ -114,36 +126,39 @@ instance instIsPrecompleteSpanT :
   filter_upwards [eventually_ge_atTop i] with n hn
   exact hdiff hn m
 
-/-- `AnnularRing p` is `(T)`-adically complete. -/
+/-- {lean}`AnnularRing p` is $`(T)`-adically complete. -/
 instance instIsAdicCompleteSpanT :
     IsAdicComplete (Ideal.span {(T : AnnularRing p)}) (AnnularRing p) := {}
 
-/-- `AnnularRing p` is `(p, T)`-adically complete, since `(p, T) = (T)`. -/
+/-- {lean}`AnnularRing p` is $`(p, T)`-adically complete, since $`(p, T) = (T)`. -/
 theorem isAdicComplete_span_p_T :
     IsAdicComplete (Ideal.span {(p : AnnularRing p), T}) (AnnularRing p) := by
   rw [span_p_T_eq_span_T]
   infer_instance
 
-/-! ### Coefficients in the localization `H[1/T]` -/
+/-! ### Coefficients in the localization $`H[1/T]` -/
 
 section Localization
 
 variable {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
   [IsLocalization.Away (T : AnnularRing p) A]
 
-/-- The canonical map `H → H[1/T]` is injective, because `T` is a non-zero-divisor in `H`. -/
+/-- The canonical map $`H \to H[1/T]` is injective, because {name}`T` is a non-zero-divisor in $`H`.
+-/
 theorem algebraMap_injective : Function.Injective (algebraMap (AnnularRing p) A) :=
   IsLocalization.injective A (Submonoid.powers_le.mpr T_mem_nonZeroDivisors)
 
-/-- The `m`-th coefficient `d_m ∈ ℤ_p` of an element `x ∈ H[1/T]`: if `x * T ^ k = a` with
-`a ∈ H`, then `localizedCoeff p x m = a.coeff (m + k)`. This is independent of the choice of
-`(a, k)` (`localizedCoeff_eq_of_mul_pow`). -/
+/-- The {lean}`m`-th coefficient $`d_m \in \mathbb{Z}_p` of an element $`x \in H[1/T]`: if
+$`x \cdot T^k = a` with $`a \in H`, then
+$`\operatorname{localizedCoeff}(p, x, m) = \operatorname{coeff}(a, m + k)`. This is independent of
+the choice of $`(a, k)` ({forward}`localizedCoeff_eq_of_mul_pow`). -/
 def localizedCoeff (p : ℕ) [Fact p.Prime] {A : Type*} [CommRing A] [Algebra (AnnularRing p) A]
     [IsLocalization.Away (T : AnnularRing p) A] (x : A) (m : ℤ) : ℤ_[p] :=
   (IsLocalization.Away.surj (T : AnnularRing p) x).choose_spec.choose.coeff
     (m + (IsLocalization.Away.surj (T : AnnularRing p) x).choose)
 
-/-- If `x * T ^ k = a` in `H[1/T]`, then the `m`-th coefficient of `x` is `a.coeff (m + k)`. -/
+/-- If $`x \cdot T^k = a` in $`H[1/T]`, then the {lean}`m`-th coefficient of {lean}`x` is
+{lean}`a.coeff (m + k)`. -/
 theorem localizedCoeff_eq_of_mul_pow {x : A} {a : AnnularRing p} {k : ℕ}
     (h : x * algebraMap (AnnularRing p) A T ^ k = algebraMap (AnnularRing p) A a) (m : ℤ) :
     localizedCoeff p x m = a.coeff (m + k) := by
@@ -160,13 +175,13 @@ theorem localizedCoeff_eq_of_mul_pow {x : A} {a : AnnularRing p} {k : ℕ}
   dsimp only [localizedCoeff]
   convert hc using 2 <;> omega
 
-/-- The coefficients of the image of `a ∈ H` in `H[1/T]` are the coefficients of `a`. -/
+/-- The coefficients of the image of $`a \in H` in $`H[1/T]` are the coefficients of {lean}`a`. -/
 @[simp] theorem localizedCoeff_algebraMap (a : AnnularRing p) (m : ℤ) :
     localizedCoeff p (algebraMap (AnnularRing p) A a) m = a.coeff m := by
   simpa using localizedCoeff_eq_of_mul_pow (x := algebraMap (AnnularRing p) A a) (k := 0)
     (by simp) m
 
-/-- An element of `H[1/T]` is uniquely determined by its coefficients. -/
+/-- An element of $`H[1/T]` is uniquely determined by its coefficients. -/
 theorem localizedCoeff_injective : Function.Injective (localizedCoeff p (A := A)) := by
   intro x y hxy
   obtain ⟨k₁, a₁, h₁⟩ := IsLocalization.Away.surj (T : AnnularRing p) x
@@ -190,14 +205,14 @@ theorem localizedCoeff_injective : Function.Injective (localizedCoeff p (A := A)
   exact ((IsLocalization.Away.algebraMap_isUnit (T : AnnularRing p)).pow (k₁ + k₂)).mul_right_cancel
     hmul
 
-/-- Elements of `H[1/T]` with equal coefficients are equal. -/
+/-- Elements of $`H[1/T]` with equal coefficients are equal. -/
 theorem localizedCoeff_ext {x y : A}
     (h : ∀ m : ℤ, localizedCoeff p x m = localizedCoeff p y m) : x = y :=
   localizedCoeff_injective (funext h)
 
-/-- Pointwise coefficient extensionality registered for `ext` on the canonical localization
-`Localization.Away (T : AnnularRing p)` (Lean's `ext` attribute requires a concrete head type
-constructor rather than an abstract type variable `A`). -/
+/-- Pointwise coefficient extensionality registered for {tactic}`ext` on the canonical localization
+{lean}`Localization.Away (T : AnnularRing p)` (Lean's {tactic}`ext` attribute requires a concrete
+head type constructor rather than an abstract type variable $`A`). -/
 @[ext] theorem localizedCoeff_away_ext {x y : Localization.Away (T : AnnularRing p)}
     (h : ∀ m : ℤ, localizedCoeff p x m = localizedCoeff p y m) : x = y :=
   localizedCoeff_ext h
@@ -221,8 +236,8 @@ constructor rather than an abstract type variable `A`). -/
     localizedCoeff_eq_of_mul_pow h₁, localizedCoeff_eq_of_mul_pow h₂]
   congr 2 <;> omega
 
-/-- The `m`-th coefficient map `localizedCoeff p · m` on `H[1/T]` as an additive monoid
-homomorphism `A →+ ℤ_p`. -/
+/-- The {lean}`m`-th coefficient map $`\operatorname{localizedCoeff}(p, \cdot, m)` on $`H[1/T]` as
+an additive monoid homomorphism from $`A` to $`\mathbb{Z}_p`. -/
 def localizedCoeffAddHom (p : ℕ) [Fact p.Prime] {A : Type*} [CommRing A]
     [Algebra (AnnularRing p) A] [IsLocalization.Away (T : AnnularRing p) A] (m : ℤ) :
     A →+ ℤ_[p] where
@@ -257,8 +272,8 @@ theorem localizedCoeff_zsmul (n : ℤ) (x : A) (m : ℤ) :
     localizedCoeff p ((n : A) * x) m = (n : ℤ_[p]) * localizedCoeff p x m := by
   rw [← zsmul_eq_mul, localizedCoeff_zsmul, zsmul_eq_mul]
 
-/-- Any localization `H[1/T]` is `p`-adically separated, since divisibility by `p ^ n` forces the
-same divisibility on every localized coefficient. -/
+/-- Any localization $`H[1/T]` is {lean}`p`-adically separated, since divisibility by $`p^n` forces
+the same divisibility on every localized coefficient. -/
 instance instIsHausdorffSpanP : IsHausdorff (Ideal.span {(p : A)}) A := by
   refine ⟨fun x hx ↦ localizedCoeff_injective (p := p) (funext fun m ↦ ?_)⟩
   have hle (n : ℕ) : ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ (-(n : ℤ)) := by
@@ -274,8 +289,9 @@ instance instIsHausdorffSpanP : IsHausdorff (Ideal.span {(p : A)}) A := by
       (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
   simpa using tendsto_const_nhds_iff.mp ht
 
-/-- Every ring homomorphism `ℤ_[p] →+* H[1/T]` equals the canonical structure map through `H`,
-since `H[1/T]` is `p`-adically separated (`PadicInt.ringHom_eq_of_isHausdorff`). -/
+/-- Every ring homomorphism from $`\mathbb{Z}_p` to $`H[1/T]` equals the canonical structure map
+through $`H`, since $`H[1/T]` is {lean}`p`-adically separated
+({name}`PadicInt.ringHom_eq_of_isHausdorff`). -/
 theorem ringHom_padicInt_eq (f : ℤ_[p] →+* A) :
     f = (algebraMap (AnnularRing p) A).comp (algebraMap ℤ_[p] (AnnularRing p)) :=
   PadicInt.ringHom_eq_of_isHausdorff f _
@@ -291,7 +307,7 @@ theorem ringHom_padicInt_eq (f : ℤ_[p] →+* A) :
     rw [smul_mul_assoc, h, Algebra.smul_def, Algebra.smul_def, map_mul, hmap]
   rw [localizedCoeff_eq_of_mul_pow hsmul, localizedCoeff_eq_of_mul_pow h, coeff_smul]
 
-/-- Multiplication by `T ^ n` in `H[1/T]` shifts the coefficients up by `n` degrees. -/
+/-- Multiplication by $`T^n` in $`H[1/T]` shifts the coefficients up by {lean}`n` degrees. -/
 @[simp] theorem localizedCoeff_T_pow_mul (n : ℕ) (x : A) (m : ℤ) :
     localizedCoeff p (algebraMap (AnnularRing p) A T ^ n * x) m = localizedCoeff p x (m - n) := by
   obtain ⟨k, a, h⟩ := IsLocalization.Away.surj (T : AnnularRing p) x
@@ -302,13 +318,13 @@ theorem ringHom_padicInt_eq (f : ℤ_[p] →+* A) :
   congr 1
   omega
 
-/-- Multiplication by `T` in `H[1/T]` shifts the coefficients up by one degree. -/
+/-- Multiplication by {name}`T` in $`H[1/T]` shifts the coefficients up by one degree. -/
 @[simp] theorem localizedCoeff_T_mul (x : A) (m : ℤ) :
     localizedCoeff p (algebraMap (AnnularRing p) A T * x) m = localizedCoeff p x (m - 1) := by
   simpa using localizedCoeff_T_pow_mul 1 x m
 
-/-- Multiplication by `U` in `H[1/T]` shifts the coefficients down by one degree and multiplies them
-by `p`. -/
+/-- Multiplication by {name}`U` in $`H[1/T]` shifts the coefficients down by one degree and
+multiplies them by {lean}`p`. -/
 @[simp] theorem localizedCoeff_U_mul (x : A) (m : ℤ) :
     localizedCoeff p (algebraMap (AnnularRing p) A U * x) m = p * localizedCoeff p x (m + 1) := by
   obtain ⟨k, a, h⟩ := IsLocalization.Away.surj (T : AnnularRing p) x
@@ -319,7 +335,7 @@ by `p`. -/
   congr 2
   omega
 
-/-- Multiplication by an integer power `T ^ k` in `H[1/T]` shifts the coefficients by `k`
+/-- Multiplication by an integer power $`T^k` in $`H[1/T]` shifts the coefficients by {lean}`k`
 degrees. -/
 @[simp] theorem localizedCoeff_T_zpow_mul (k : ℤ) (x : A) (m : ℤ) :
     localizedCoeff p (((IsLocalization.Away.algebraMap_isUnit (T : AnnularRing p)).unit ^ k : Aˣ) *
@@ -343,14 +359,14 @@ degrees. -/
     rw [hmul, add_sub_cancel_right] at this
     exact this.symm.trans (congr_arg _ (by omega))
 
-/-- The coefficients of an integer power `T ^ k` in `H[1/T]` vanish outside degree `k`, where the
-coefficient is `1`. -/
+/-- The coefficients of an integer power $`T^k` in $`H[1/T]` vanish outside degree {lean}`k`, where
+the coefficient is $`1`. -/
 @[simp] theorem localizedCoeff_T_zpow (k m : ℤ) :
     localizedCoeff p (((IsLocalization.Away.algebraMap_isUnit (T : AnnularRing p)).unit ^ k : Aˣ) :
       A) m = if m = k then 1 else 0 := by
   simpa [localizedCoeff_one, sub_eq_zero] using localizedCoeff_T_zpow_mul (p := p) k (1 : A) m
 
-/-- The convolution series converges to the coefficient of the product in `H[1/T]`. -/
+/-- The convolution series converges to the coefficient of the product in $`H[1/T]`. -/
 theorem hasSum_localizedCoeff_mul (x y : A) (m : ℤ) :
     HasSum (fun i : ℤ ↦ localizedCoeff p x i * localizedCoeff p y (m - i))
       (localizedCoeff p (x * y) m) := by
@@ -369,28 +385,30 @@ theorem hasSum_localizedCoeff_mul (x y : A) (m : ℤ) :
   congr 2
   omega
 
-/-- The convolution series of the coefficients of two elements of `H[1/T]` converges in `ℤ_p`. -/
+/-- The convolution series of the coefficients of two elements of $`H[1/T]` converges in
+$`\mathbb{Z}_p`. -/
 theorem summable_localizedCoeff_mul_localizedCoeff (x y : A) (m : ℤ) :
     Summable fun i : ℤ ↦ localizedCoeff p x i * localizedCoeff p y (m - i) :=
   (hasSum_localizedCoeff_mul x y m).summable
 
-/-- The coefficient of `T ^ m` in a product in `H[1/T]` is the convolution of the coefficients. -/
+/-- The coefficient of $`T^m` in a product in $`H[1/T]` is the convolution of the coefficients. -/
 theorem localizedCoeff_mul (x y : A) (m : ℤ) :
     localizedCoeff p (x * y) m = ∑' i : ℤ, localizedCoeff p x i * localizedCoeff p y (m - i) :=
   (hasSum_localizedCoeff_mul x y m).tsum_eq.symm
 
-/-! ### The coefficient criterion and `T`-adic filtration in `H[1/T]` -/
+/-! ### The coefficient criterion and {name}`T`-adic filtration in $`H[1/T]` -/
 
-/-- Every element `x ∈ H[1/T]` satisfies the shifted valuation bound `‖d_m‖ ≤ p ^ min 0 (m + k)`
-for some `k : ℕ`. -/
+/-- Every element $`x \in H[1/T]` satisfies the shifted valuation bound
+$`\lVert d_m \rVert \le p^{\min(0, m + k)}` for some $`k : \mathbb{N}`. -/
 theorem exists_norm_localizedCoeff_le (x : A) :
     ∃ k : ℕ, ∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 (m + k) := by
   obtain ⟨k, a, h⟩ := IsLocalization.Away.surj (T : AnnularRing p) x
   exact ⟨k, fun m ↦ (localizedCoeff_eq_of_mul_pow h m).symm ▸ a.norm_coeff_le (m + k)⟩
 
-/-- **Coefficient criterion for `H[1/T]`**: a family `d : ℤ → ℤ_p` is the coefficient family of a
-(unique) element of `H[1/T]` exactly when `‖d m‖ ≤ p ^ min 0 (m + k)` for some `k : ℕ`, i.e.
-`v_p(d_m) ≥ max(0, -m - k)`. -/
+/-- *Coefficient criterion for $`H[1/T]`*: a family $`d : \mathbb{Z} \to \mathbb{Z}_p` is the
+coefficient family of a (unique) element of $`H[1/T]` exactly when
+$`\lVert d(m) \rVert \le p^{\min(0, m + k)}` for some $`k : \mathbb{N}`, i.e.
+$`v_p(d_m) \ge \max(0, -m - k)`. -/
 theorem existsUnique_localizedCoeff_eq_iff {d : ℤ → ℤ_[p]} :
     (∃! x : A, localizedCoeff p x = d) ↔ ∃ k : ℕ, ∀ m : ℤ, ‖d m‖ ≤ (p : ℝ) ^ min 0 (m + k) := by
   refine ⟨?_, ?_⟩
@@ -406,8 +424,9 @@ theorem existsUnique_localizedCoeff_eq_iff {d : ℤ → ℤ_[p]} :
       simp [a]
     exact ⟨x, hx, fun y hy ↦ localizedCoeff_injective (hy.trans hx.symm)⟩
 
-/-- An element `x ∈ H[1/T]` lies in `T ^ n H` (with `n : ℤ`) exactly when its coefficients satisfy
-`‖localizedCoeff p x m‖ ≤ p ^ min 0 (m - n)` for every `m ∈ ℤ`. -/
+/-- An element $`x \in H[1/T]` lies in $`T^n H` (with $`n : \mathbb{Z}`) exactly when its
+coefficients satisfy {lean}`∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 (m - n)` for every
+$`m \in \mathbb{Z}`. -/
 theorem T_zpow_neg_mul_mem_range_iff {x : A} {n : ℤ} :
     (((IsLocalization.Away.algebraMap_isUnit (T : AnnularRing p)).unit ^ (-n) : Aˣ) : A) * x ∈
         (algebraMap (AnnularRing p) A).range ↔
@@ -426,15 +445,16 @@ theorem T_zpow_neg_mul_mem_range_iff {x : A} {n : ℤ} :
       localizedCoeff_injective (p := p) <| funext fun m ↦ ?_⟩
     rw [localizedCoeff_algebraMap, localizedCoeff_T_zpow_mul, sub_neg_eq_add]
 
-/-- An element of `H[1/T]` lies in the subring `H` exactly when its coefficients satisfy
-`‖localizedCoeff p x m‖ ≤ p ^ min 0 m` for every `m ∈ ℤ`. -/
+/-- An element of $`H[1/T]` lies in the subring $`H` exactly when its coefficients satisfy
+{lean}`∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 m` for every $`m \in \mathbb{Z}`. -/
 theorem mem_range_algebraMap_iff_norm_localizedCoeff_le {x : A} :
     x ∈ (algebraMap (AnnularRing p) A).range ↔
       ∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 m := by
   simpa using T_zpow_neg_mul_mem_range_iff (p := p) (A := A) (x := x) (n := 0)
 
-/-- An element of `H[1/T]` lies in the basic `T`-adic neighbourhood `T ^ n H` (`n : ℕ`) exactly
-when its coefficients satisfy `‖localizedCoeff p x m‖ ≤ p ^ min 0 (m - n)` for every `m ∈ ℤ`. -/
+/-- An element of $`H[1/T]` lies in the basic {name}`T`-adic neighbourhood $`T^n H`
+($`n : \mathbb{N}`) exactly when its coefficients satisfy
+{lean}`∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 (m - n)` for every $`m \in \mathbb{Z}`. -/
 theorem mem_awayNhd_iff_norm_localizedCoeff_le {n : ℕ} {x : A} :
     x ∈ Huber.awayNhd (T : AnnularRing p) A n ↔
       ∀ m : ℤ, ‖localizedCoeff p x m‖ ≤ (p : ℝ) ^ min 0 (m - n) := by
@@ -453,8 +473,8 @@ variable [TopologicalSpace A]
     (Huber.awayNhd (T : AnnularRing p) A n : Set A))
 include hb
 
-/-- The terms `U ^ j` do not tend to zero in the `T`-adic topology on `H[1/T]`, since no power
-`U ^ j` is divisible by `T` in `H`. -/
+/-- The terms $`U^j` do not tend to zero in the {name}`T`-adic topology on $`H[1/T]`, since no power
+$`U^j` is divisible by {name}`T` in $`H`. -/
 theorem not_tendsto_U_pow_zero :
     ¬ Tendsto (fun j : ℕ ↦ algebraMap (AnnularRing p) A (U ^ j)) atTop (𝓝 0) := by
   intro h
@@ -462,9 +482,9 @@ theorem not_tendsto_U_pow_zero :
   exact T_not_dvd_U_pow j <| by
     simpa only [pow_one] using (Huber.algebraMap_mem_awayNhd_iff T_mem_nonZeroDivisors).mp hj
 
-/-- The partial sums `∑_{j < N} U ^ j` do not converge in the `T`-adic topology on `H[1/T]`, even
-though the formal geometric series `ofPowerSeriesU (PowerSeries.mk 1)` lies in `H` and inverts
-`1 - U`. -/
+/-- The partial sums $`\sum_{j < N} U^j` do not converge in the {name}`T`-adic topology on
+$`H[1/T]`, even though the formal geometric series
+{lean}`(ofPowerSeriesU (PowerSeries.mk 1) : AnnularRing p)` lies in $`H` and inverts $`1 - U`. -/
 theorem not_tendsto_sum_U_pow [ContinuousSub A] :
     ¬ ∃ L : A, Tendsto (fun N : ℕ ↦ ∑ j ∈ Finset.range N, algebraMap (AnnularRing p) A (U ^ j))
       atTop (𝓝 L) := by
@@ -473,15 +493,15 @@ theorem not_tendsto_sum_U_pow [ContinuousSub A] :
   refine not_tendsto_U_pow_zero hb ?_
   simpa only [Function.comp_def, Finset.sum_range_succ, add_sub_cancel_left, sub_self] using hdiff
 
-/-- The series `∑ U ^ j` is not summable in the `T`-adic topology on `H[1/T]`. -/
+/-- The series $`\sum_j U^j` is not summable in the {name}`T`-adic topology on $`H[1/T]`. -/
 theorem not_summable_U_pow [ContinuousSub A] :
     ¬ Summable fun j : ℕ ↦ algebraMap (AnnularRing p) A (U ^ j) := fun ⟨L, hL⟩ ↦
   not_tendsto_sum_U_pow hb ⟨L, hL.tendsto_sum_nat⟩
 
 end Divergence
 
-/-- The partial sums `∑_{j < N} U ^ j` do not form a Cauchy sequence in the `T`-adic uniformity on
-`H[1/T]`. -/
+/-- The partial sums $`\sum_{j < N} U^j` do not form a Cauchy sequence in the {name}`T`-adic
+uniformity on $`H[1/T]`. -/
 theorem not_cauchySeq_sum_U_pow [UniformSpace A] [IsUniformAddGroup A]
     (hb : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun n ↦
       (Huber.awayNhd (T : AnnularRing p) A n : Set A)) :

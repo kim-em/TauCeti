@@ -8,45 +8,51 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.Character
 public import TauCeti.NumberTheory.NumberField.ResidueUnits
 import TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue units of a quadratic field modulo a rational integer
 
-Let `K` be a quadratic number field with discriminant `D` and quadratic character
-`χ_D = TauCeti.Multiquadratic.fundamentalDiscriminantChar D`. For a rational prime `p`, the ring
-`𝓞 K ⧸ p 𝓞 K` has `p²` elements, and its units are counted by the decomposition of `p`:
+Let $`K` be a quadratic number field with discriminant $`D` and quadratic character $`\chi_D`, given
+by {name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar` applied to $`D`. For a rational prime
+$`p`, the ring $`\mathcal{O} K / p \mathcal{O} K` has $`p^2` elements, and its units are counted by
+the decomposition of $`p`:
 
-* if `p` splits, `p 𝓞 K = 𝔭 𝔭'` with `N 𝔭 = N 𝔭' = p`, and there are `(p - 1)²` units;
-* if `p` is inert, `p 𝓞 K` is prime of norm `p²`, and there are `p² - 1` units;
-* if `p` ramifies, `p 𝓞 K = 𝔭²` with `N 𝔭 = p`, and there are `p (p - 1)` units.
+* if $`p` splits, $`p \mathcal{O} K = \mathfrak{p} \mathfrak{p}'` with
+  $`N \mathfrak{p} = N \mathfrak{p}' = p`, and there are $`(p - 1)^2` units;
+* if $`p` is inert, $`p \mathcal{O} K` is prime of norm $`p^2`, and there are $`p^2 - 1` units;
+* if $`p` ramifies, $`p \mathcal{O} K = \mathfrak{p}^2` with $`N \mathfrak{p} = p`, and there are
+  $`p(p - 1)` units.
 
-Since `χ_D(p) = 1, -1, 0` in these three cases, all three counts are `(p - 1) (p - χ_D(p))`.
+Since $`\chi_D(p) = 1, -1, 0` in these three cases, all three counts are $`(p - 1) (p - \chi_D(p))`.
 Combined with the reduction to primes
-`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_pow`, this gives, for every
-positive integer `f`,
+{name}`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod_pow`, this gives, for every
+positive integer $`f`,
 
-```text
+```
 #(𝓞 K ⧸ f 𝓞 K)ˣ = f² ∏_{p ∣ f} (1 - 1/p) (1 - χ_D(p)/p),
 ```
 
 stated here without denominators. This is the residue-unit factor in the class number formula
-for the order `ℤ + f 𝓞 K` of conductor `f`.
+for the order $`\mathbb{Z} + f \mathcal{O} K` of conductor $`f`.
 
 ## Main results
 
-* `TauCeti.NumberField.card_units_quotient_span_natCast_of_prime`:
-  `#(𝓞 K ⧸ p 𝓞 K)ˣ = (p - 1) (p - χ_D(p))`.
-* `TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod`:
-  `#(𝓞 K ⧸ f 𝓞 K)ˣ · ∏_{p ∣ f} p² = f² ∏_{p ∣ f} (p - 1) (p - χ_D(p))`.
-* `TauCeti.NumberField.card_units_quotient_span_two`,
-  `TauCeti.NumberField.card_units_quotient_span_three`,
-  `TauCeti.NumberField.card_units_quotient_span_six`,
-  `TauCeti.NumberField.card_units_quotient_span_eight`:
-  explicit counts at levels `2`, `3`, `6`, and `8` in terms of `χ_D(2)` and `χ_D(3)`.
+* {forward}`TauCeti.NumberField.card_units_quotient_span_natCast_of_prime`:
+  $`\#(\mathcal{O} K / p \mathcal{O} K)^\times = (p - 1)(p - \chi_D(p))`.
+* {forward}`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod`:
+  $`\#(\mathcal{O} K / f \mathcal{O} K)^\times \cdot \prod_{p \mid f} p^2 = f^2 \prod_{p \mid f} (p - 1)(p - \chi_D(p))`.
+* {forward}`TauCeti.NumberField.card_units_quotient_span_two`,
+  {forward}`TauCeti.NumberField.card_units_quotient_span_three`,
+  {forward}`TauCeti.NumberField.card_units_quotient_span_six`,
+  {forward}`TauCeti.NumberField.card_units_quotient_span_eight`:
+  explicit counts at levels $`2`, $`3`, $`6`, and $`8` in terms of $`\chi_D(2)` and $`\chi_D(3)`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, proof of Theorem 7.24.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, proof of Theorem 7.24.
 -/
 
 public section
@@ -61,8 +67,8 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If the primes of a quadratic field above `p` all have norm `p ^ k` and there are `g` of them,
-then `#(𝓞 K ⧸ p 𝓞 K)ˣ · p ^ (k g) = p² (p ^ k - 1) ^ g`. -/
+/-- If the primes of a quadratic field above {lean}`p` all have norm $`p^k` and there are {lean}`g`
+of them, then $`\#(\mathcal{O} K / p \mathcal{O} K)^\times \cdot p^{k g} = p^2 (p^k - 1)^g`. -/
 private theorem card_units_quotient_span_mul_pow_eq (hK : finrank ℚ K = 2) {p : ℕ}
     [hp : Fact p.Prime] {k g : ℕ}
     (hN : ∀ 𝔭 : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K), absNorm 𝔭.val = p ^ k)
@@ -77,9 +83,11 @@ private theorem card_units_quotient_span_mul_pow_eq (hK : finrank ℚ K = 2) {p 
   push_cast [Nat.cast_sub h1] at this
   exact this
 
-/-- **Residue units modulo a rational prime in a quadratic field.** For a quadratic field `K`
-with discriminant `D` and a rational prime `p`, `#(𝓞 K ⧸ p 𝓞 K)ˣ = (p - 1) (p - χ_D(p))`: this is
-`(p - 1)²`, `p² - 1` or `p (p - 1)` according as `p` splits, is inert or ramifies. -/
+/-- *Residue units modulo a rational prime in a quadratic field.* For a quadratic field {lean}`K`
+with discriminant $`D` and a rational prime {lean}`p`,
+$`\#(\mathcal{O} K / p \mathcal{O} K)^\times = (p - 1)(p - \chi_D(p))`: this is $`(p - 1)^2`,
+$`p^2 - 1` or $`p(p - 1)` according as {lean}`p` splits, is inert or ramifies.
+-/
 theorem card_units_quotient_span_natCast_of_prime (hK : finrank ℚ K = 2) (p : ℕ)
     [hp : Fact p.Prime] :
     (Nat.card (𝓞 K ⧸ span {(p : 𝓞 K)})ˣ : ℤ) =
@@ -119,10 +127,11 @@ theorem card_units_quotient_span_natCast_of_prime (hK : finrank ℚ K = 2) (p : 
     push_cast
     linear_combination key
 
-/-- **Residue units modulo `f` in a quadratic field.** For a quadratic field `K` with
-discriminant `D` and a positive integer `f`,
-`#(𝓞 K ⧸ f 𝓞 K)ˣ · ∏_{p ∣ f} p² = f² ∏_{p ∣ f} (p - 1) (p - χ_D(p))`, that is,
-`#(𝓞 K ⧸ f 𝓞 K)ˣ = f² ∏_{p ∣ f} (1 - 1/p) (1 - χ_D(p)/p)`. -/
+/-- *Residue units modulo {lean}`f` in a quadratic field.* For a quadratic field {lean}`K` with
+discriminant $`D` and a positive integer {lean}`f`,
+$`\#(\mathcal{O} K / f \mathcal{O} K)^\times \cdot \prod_{p \mid f} p^2 = f^2 \prod_{p \mid f} (p - 1)(p - \chi_D(p))`,
+that is,
+$`\#(\mathcal{O} K / f \mathcal{O} K)^\times = f^2 \prod_{p \mid f} (1 - 1/p)(1 - \chi_D(p)/p)`. -/
 theorem card_units_quotient_span_natCast_mul_prod (hK : finrank ℚ K = 2) {f : ℕ} (hf : f ≠ 0) :
     (Nat.card (𝓞 K ⧸ span {(f : 𝓞 K)})ˣ : ℤ) * ∏ p ∈ f.primeFactors, (p : ℤ) ^ 2 =
       f ^ 2 * ∏ p ∈ f.primeFactors,
@@ -139,21 +148,24 @@ theorem card_units_quotient_span_natCast_mul_prod (hK : finrank ℚ K = 2) {f : 
   have := Fact.mk (Nat.prime_of_mem_primeFactors hp)
   exact card_units_quotient_span_natCast_of_prime hK p
 
-/-- Explicit residue-unit count `#(𝓞 K ⧸ (2))ˣ = 2 - χ_D(2)` in a quadratic field. -/
+/-- Explicit residue-unit count $`\#(\mathcal{O} K / (2))^\times = 2 - \chi_D(2)` in a quadratic
+field. -/
 theorem card_units_quotient_span_two (hK : finrank ℚ K = 2) :
     (Nat.card (𝓞 K ⧸ span {(2 : 𝓞 K)})ˣ : ℤ) =
       2 - fundamentalDiscriminantChar (NumberField.discr K)
         (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) 2 := by
   simpa using card_units_quotient_span_natCast_of_prime hK 2
 
-/-- Explicit residue-unit count `#(𝓞 K ⧸ (3))ˣ = 2 * (3 - χ_D(3))` in a quadratic field. -/
+/-- Explicit residue-unit count $`\#(\mathcal{O} K / (3))^\times = 2 \cdot (3 - \chi_D(3))` in a
+quadratic field. -/
 theorem card_units_quotient_span_three (hK : finrank ℚ K = 2) :
     (Nat.card (𝓞 K ⧸ span {(3 : 𝓞 K)})ˣ : ℤ) =
       2 * (3 - fundamentalDiscriminantChar (NumberField.discr K)
         (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) 3) := by
   simpa using card_units_quotient_span_natCast_of_prime hK 3
 
-/-- Explicit residue-unit count `#(𝓞 K ⧸ (6))ˣ = 2 * (2 - χ_D(2)) * (3 - χ_D(3))` in a quadratic
+/-- Explicit residue-unit count
+$`\#(\mathcal{O} K / (6))^\times = 2 \cdot (2 - \chi_D(2)) \cdot (3 - \chi_D(3))` in a quadratic
 field. -/
 theorem card_units_quotient_span_six (hK : finrank ℚ K = 2) :
     (Nat.card (𝓞 K ⧸ span {(6 : 𝓞 K)})ˣ : ℤ) =
@@ -170,7 +182,8 @@ theorem card_units_quotient_span_six (hK : finrank ℚ K = 2) :
   push_cast at h
   linarith
 
-/-- Explicit residue-unit count `#(𝓞 K ⧸ (8))ˣ = 16 * (2 - χ_D(2))` in a quadratic field. -/
+/-- Explicit residue-unit count $`\#(\mathcal{O} K / (8))^\times = 16 \cdot (2 - \chi_D(2))` in a
+quadratic field. -/
 theorem card_units_quotient_span_eight (hK : finrank ℚ K = 2) :
     (Nat.card (𝓞 K ⧸ span {(8 : 𝓞 K)})ˣ : ℤ) =
       16 * (2 - fundamentalDiscriminantChar (NumberField.discr K)

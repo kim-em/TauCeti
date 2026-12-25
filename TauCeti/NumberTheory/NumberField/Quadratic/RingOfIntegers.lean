@@ -18,55 +18,74 @@ import TauCeti.RingTheory.Norm.Quadratic
 import TauCeti.NumberTheory.NumberField.IntegralSqrt
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring of integers of a quadratic field
 
-For a quadratic number field `K = ℚ(√d)` — presented by an algebraic integer `θ : 𝓞 K` with
-`minpoly ℤ θ = X² - d` and `Algebra.adjoin ℚ {θ} = ⊤` — with `d` squarefree, the ring of integers
-depends on `d mod 4`:
+For a quadratic number field $`K = \mathbb{Q}(\sqrt{d})` — presented by an algebraic integer
+$`\theta : \mathcal{O} K` with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` and
+$`\operatorname{Algebra.adjoin}(\mathbb{Q}, \{\theta\}) = \top` — with $`d` squarefree, the ring
+of integers depends on $`d \bmod 4`:
 
-* `d ≢ 1 (mod 4)`: `𝓞 K = ℤ[θ]`, `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ d 0`, and
-  `NumberField.discr K = 4 * d`;
-* `d ≡ 1 (mod 4)`: `𝓞 K = ℤ[ω]` with `ω = (1+θ)/2 = NumberField.halfGen`,
-  `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ ((d - 1) / 4) 1`, and `NumberField.discr K = d`.
+* $`d \not\equiv 1 \pmod 4`: $`\mathcal{O} K = \mathbb{Z}[\theta]`,
+  $`\mathcal{O} K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, d, 0)`,
+  and {name}`NumberField.discr` $`K = 4 \cdot d`;
+* $`d \equiv 1 (\operatorname{mod}(4))`: $`\mathcal{O} K = \mathbb{Z}[\omega]` with
+  $`\omega = (1+\theta)/2` = {name}`NumberField.halfGen`,
+  $`\mathcal{O} K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, (d - 1) / 4, 1)`,
+  and {name}`NumberField.discr` $`K = d`.
 
-The content is the "no more integers" step: an algebraic integer `z` with `(z : K) = a + b·θ`
-(`a, b : ℚ`) has `2a ∈ ℤ` and `a² - d·b² ∈ ℤ` (its trace and norm), whence `2a, 2b ∈ ℤ` (using that
-`d` is squarefree), and the residue `a² ≡ d·b² (mod 4)` fixes the coordinates: `2a, 2b` are both
-even when `d % 4 ≠ 1`, and are equal mod `2` (so `z ∈ ℤ + ℤ·ω`) when `d ≡ 1 (mod 4)`.
+The content is the "no more integers" step: an algebraic integer $`z` with
+$`(z : K) = a + b\cdot\theta` ($`a, b : \mathbb{Q}`) has $`2a \in \mathbb{Z}` and
+$`a^2 - d\cdot b^2 \in \mathbb{Z}` (its trace and norm), whence $`2a, 2b \in \mathbb{Z}` (using that
+$`d` is squarefree), and the residue $`a^2 \equiv d\cdot b^2(\operatorname{mod}(4))` fixes the
+coordinates: $`2a, 2b` are both even when {forward_lean}`d % 4 ≠ 1`, and are equal mod $`2` (so
+$`z \in \mathbb{Z} + \mathbb{Z}\cdot\omega`) when $`d \equiv 1 (\operatorname{mod}(4))`.
 
-The same coordinates give the **norm form** of `K`: writing the trace as `A` and twice the second
-coordinate as `B`, the norm of `z` is `(A² - d·B²)/4`, and the factor `4` disappears when
-`d ≢ 1 (mod 4)` because the coordinates are then integers.
+The same coordinates give the *norm form* of $`K`: writing the trace as $`A` and twice the second
+coordinate as $`B`, the norm of $`z` is $`(A^2 - d\cdot B^2)/4`, and the factor $`4` disappears when
+$`d \not\equiv 1 \pmod 4` because the coordinates are then integers.
 
-Reducing the norm form modulo a prime `p ∣ d` shows that an algebraic integer of norm `-1` makes
-`-1` a square modulo `p`. So no algebraic integer, and in particular no unit, has norm `-1` when
-some prime `p ≡ 3 (mod 4)` divides `d`.
+Reducing the norm form modulo a prime $`p \mid d` shows that an algebraic integer of norm $`-1`
+makes $`-1` a square modulo $`p`. So no algebraic integer, and in particular no unit, has norm $`-1`
+when some prime $`p \equiv 3 (\operatorname{mod}(4))` divides $`d`.
 
 ## Main results
 
-* `NumberField.adjoin_gen_eq_top_of_mod_four_ne_one`: `𝓞 K = ℤ[θ]` for `d % 4 ≠ 1`.
-* `TauCeti.NumberField.ringOfIntegersAlgEquivGen`: `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ d 0` for
-  `d % 4 ≠ 1`.
-* `NumberField.discr_eq_four_mul_of_mod_four_ne_one`: `discr K = 4d` for `d % 4 ≠ 1`.
-* `NumberField.adjoin_halfGen_eq_top_of_mod_four_eq_one`: `𝓞 K = ℤ[(1+θ)/2]` for `d ≡ 1`.
-* `TauCeti.NumberField.ringOfIntegersAlgEquivHalfGen`:
-  `𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ ((d - 1) / 4) 1` for `d ≡ 1`.
-* `NumberField.minpoly_halfGen`: the minimal polynomial of `(1+θ)/2` is `X² - X + (1-d)/4`.
-* `NumberField.adjoin_rat_halfGen_eq_top`: `(1+θ)/2` generates `K` over `ℚ`.
-* `NumberField.discr_eq_of_squarefree_of_mod_four_eq_one`: `discr K = d` for `d ≡ 1`.
-* `TauCeti.NumberField.prod_dvd_natAbs_of_mod_four_eq_one` and
-  `TauCeti.NumberField.prod_dvd_two_mul_natAbs_of_mod_four_ne_one`: a finite set of primes
-  dividing the discriminant of `ℚ(√d)` has product dividing `|d|` (for `d ≡ 1`) or `2 |d|`
-  (otherwise).
-* `NumberField.exists_sq_sub_mul_sq_eq_four_mul_norm`: the norm form `4·N(z) = A² - d·B²`, and
-  `NumberField.exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`: `N(z) = A² - d·B²` for `d ≢ 1`.
-* `TauCeti.NumberField.isSquare_neg_one_of_norm_eq_neg_one`: an algebraic integer of norm `-1`
-  makes `-1` a square modulo every prime dividing `d`.
-* `TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`: if a natural number
-  `p ≡ 3 (mod 4)` divides `d` (so some prime factor of `p` is `≡ 3 (mod 4)`), no algebraic
-  integer has norm `-1`.
+* {forward}`NumberField.adjoin_gen_eq_top_of_mod_four_ne_one`: $`\mathcal{O} K = \mathbb{Z}[\theta]`
+  for {forward_lean}`d % 4 ≠ 1`.
+* {forward}`TauCeti.NumberField.ringOfIntegersAlgEquivGen`:
+  $`\mathcal{O} K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, d, 0)`
+  for {forward_lean}`d % 4 ≠ 1`.
+* {forward}`NumberField.discr_eq_four_mul_of_mod_four_ne_one`: $`\operatorname{discr}(K) = 4d` for
+  {forward_lean}`d % 4 ≠ 1`.
+* {forward}`NumberField.adjoin_halfGen_eq_top_of_mod_four_eq_one`:
+  $`\mathcal{O} K = \mathbb{Z}[(1+\theta)/2]` for $`d \equiv 1`.
+* {forward}`TauCeti.NumberField.ringOfIntegersAlgEquivHalfGen`:
+  $`\mathcal{O} K \simeq_{\mathbb{Z}\text{-alg}} \operatorname{QuadraticAlgebra}(\mathbb{Z}, (d - 1) / 4, 1)`
+  for $`d \equiv 1`.
+* {forward}`NumberField.minpoly_halfGen`: the minimal polynomial of $`(1+\theta)/2` is
+  $`X^2 - X + (1-d)/4`.
+* {forward}`NumberField.adjoin_rat_halfGen_eq_top`: $`(1+\theta)/2` generates $`K` over
+  $`\mathbb{Q}`.
+* {forward}`NumberField.discr_eq_of_squarefree_of_mod_four_eq_one`: $`\operatorname{discr}(K) = d`
+  for $`d \equiv 1`.
+* {forward}`TauCeti.NumberField.prod_dvd_natAbs_of_mod_four_eq_one` and
+  {forward}`TauCeti.NumberField.prod_dvd_two_mul_natAbs_of_mod_four_ne_one`: a finite set of primes
+  dividing the discriminant of $`\mathbb{Q}(\sqrt{d})` has product dividing $`|d|` (for
+  $`d \equiv 1`) or $`2\,|d|` (otherwise).
+* {forward}`NumberField.exists_sq_sub_mul_sq_eq_four_mul_norm`: the norm form
+  $`4\cdot N(z) = A^2 - d\cdot B^2`, and
+  {forward}`NumberField.exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`: $`N(z) = A^2 - d\cdot B^2`
+  for $`d \not\equiv 1`.
+* {forward}`TauCeti.NumberField.isSquare_neg_one_of_norm_eq_neg_one`: an algebraic integer of norm
+  $`-1` makes $`-1` a square modulo every prime dividing $`d`.
+* {forward}`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`: if a natural number
+  $`p \equiv 3 (\operatorname{mod}(4))` divides $`d` (so some prime factor of $`p` is
+  $`\equiv 3 (\operatorname{mod}(4))`), no algebraic integer has norm $`-1`.
 -/
 
 public section
@@ -77,8 +96,8 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If `d` is squarefree and `d · B²` is an integer for a rational `B`, then `B` is an integer:
-the reduced denominator squared divides `d`, so is a unit. -/
+/-- If {lean}`d` is squarefree and $`d \cdot B^2` is an integer for a rational {lean}`B`, then
+{lean}`B` is an integer: the reduced denominator squared divides {lean}`d`, so is a unit. -/
 private theorem den_eq_one_of_squarefree_mul_sq_isInt {d : ℤ} (hd : Squarefree d) {B : ℚ} {m : ℤ}
     (h : (d : ℚ) * B ^ 2 = (m : ℚ)) : B.den = 1 := by
   have hden : (B.den : ℚ) ≠ 0 := by exact_mod_cast B.den_ne_zero
@@ -104,8 +123,9 @@ private theorem den_eq_one_of_squarefree_mul_sq_isInt {d : ℤ} (hd : Squarefree
 
 variable {θ : 𝓞 K} {d : ℤ}
 
-/-- **Trace and norm of a quadratic algebraic integer are integers.** For `z : 𝓞 K` with
-`(z : K) = a + c·θ`, both `2a` (the trace) and `a² - d·c²` (the norm) are integers. -/
+/-- *Trace and norm of a quadratic algebraic integer are integers.* For {lean}`z : 𝓞 K` with
+$`(z : K) = a + c\cdot\theta`, both $`2a` (the trace) and $`a^2 - d\cdot c^2` (the norm) are
+integers. -/
 private theorem exists_intCast_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {z : 𝓞 K} {a c : ℚ}
     (hz : (z : K) = algebraMap ℚ K a + algebraMap ℚ K c * (θ : K)) :
@@ -140,9 +160,10 @@ private theorem exists_intCast_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
   obtain ⟨N, rfl⟩ := RingOfIntegers.exists_intCast_eq_of_coe_mem_range (y := w) ⟨_, hw.symm⟩
   exact ⟨N, (algebraMap ℚ K).injective (by simpa using hw)⟩
 
-/-- **Parity from the norm residue.** If `A² - d·B² = 4N` with `d ≡ 2, 3 (mod 4)`, then `A` and
-`B` are both even: squares are `0, 1 (mod 4)`, so `A² ≡ d·B² (mod 4)` is impossible unless `B`
-(hence `A`) is even. -/
+/-- *Parity from the norm residue.* If $`A^2 - d\cdot B^2 = 4N` with
+$`d \equiv 2, 3 (\operatorname{mod}(4))`, then {lean}`A` and {lean}`B` are both even: squares are
+$`0, 1 \pmod 4`, so $`A^2 \equiv d\cdot B^2(\operatorname{mod}(4))` is impossible unless {lean}`B`
+(hence {lean}`A`) is even. -/
 private theorem two_dvd_of_sq_sub_mul_sq {A B N : ℤ} (hd4 : d % 4 = 2 ∨ d % 4 = 3)
     (h : A ^ 2 - d * B ^ 2 = 4 * N) : 2 ∣ A ∧ 2 ∣ B := by
   have key : ∀ x y w : ZMod 4, (w = 2 ∨ w = 3) → x ^ 2 - w * y ^ 2 = 0 →
@@ -170,8 +191,9 @@ private theorem two_dvd_of_sq_sub_mul_sq {A B N : ℤ} (hd4 : d % 4 = 2 ∨ d % 
     · have h0 : ((B - 2 : ℤ) : ZMod 4) = 0 := by push_cast; rw [h2]; ring
       have := (ZMod.intCast_zmod_eq_zero_iff_dvd (B - 2) 4).mp h0; omega
 
-/-- **Parity from the norm residue, `d ≡ 1 (mod 4)`.** If `A² - d·B² = 4N` then `A ≡ B (mod 2)`:
-in `ZMod 4`, `A² = B²` forces `A - B ∈ {0, 2}`. -/
+/-- *Parity from the norm residue, $`d \equiv 1 (\operatorname{mod}(4))`.* If
+$`A^2 - d\cdot B^2 = 4N` then $`A \equiv B(\operatorname{mod}(2))`: in {lean}`ZMod 4`, $`A^2 = B^2`
+forces $`A - B \in \{0, 2\}`. -/
 private theorem two_dvd_sub_of_sq_sub_mul_sq {A B N : ℤ} (hd4 : d % 4 = 1)
     (h : A ^ 2 - d * B ^ 2 = 4 * N) : 2 ∣ (A - B) := by
   have key : ∀ x y : ZMod 4, x ^ 2 - (1 : ZMod 4) * y ^ 2 = 0 → x - y = 0 ∨ x - y = 2 := by decide
@@ -188,11 +210,13 @@ private theorem two_dvd_sub_of_sq_sub_mul_sq {A B N : ℤ} (hd4 : d % 4 = 1)
   · have h0' : ((A - B - 2 : ℤ) : ZMod 4) = 0 := by push_cast; rw [h2]; ring
     have := (ZMod.intCast_zmod_eq_zero_iff_dvd (A - B - 2) 4).mp h0'; omega
 
-/-- **Shared half-integer coordinate/norm data.** For squarefree `d` and any `z : 𝓞 K`, the
-`{1, θ}`-coordinates of `z` are half-integers: `z = (A/2)·1 + (B/2)·θ` with `A` its trace and `B`
-twice its second coordinate, and the norm relation `A² - d·B² = 4N` holds for some `N : ℤ`. Both
-congruence branches read off their integral basis from this by the appropriate parity argument
-(`two_dvd_of_sq_sub_mul_sq` for `d ≢ 1`, `two_dvd_sub_of_sq_sub_mul_sq` for `d ≡ 1 (mod 4)`). -/
+/-- *Shared half-integer coordinate/norm data.* For squarefree {lean}`d` and any {lean}`z : 𝓞 K`,
+the $`\{1, \theta\}`-coordinates of {lean}`z` are half-integers:
+$`z = (A/2)\cdot1 + (B/2)\cdot\theta` with $`A` its trace and $`B` twice its second coordinate, and
+the norm relation $`A^2 - d\cdot B^2 = 4N` holds for some $`N : \mathbb{Z}`. Both congruence
+branches read off their integral basis from this by the appropriate parity argument
+({name}`two_dvd_of_sq_sub_mul_sq` for $`d \not\equiv 1`, {name}`two_dvd_sub_of_sq_sub_mul_sq` for
+$`d \equiv 1 (\operatorname{mod}(4))`). -/
 private theorem exists_half_int_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (z : 𝓞 K) :
     ∃ A B N : ℤ, (z : K) = algebraMap ℚ K ((A : ℚ) / 2) + algebraMap ℚ K ((B : ℚ) / 2) * (θ : K)
@@ -221,8 +245,9 @@ private theorem exists_half_int_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
   have hBc : (B : ℚ) / 2 = c := by rw [hB]; ring
   rw [hz, hAa, hBc]
 
-/-- **`𝓞 K = ℤ[θ]` for `d ≢ 1 (mod 4)`: coordinates.** Every algebraic integer of `ℚ(√d)` is a
-`ℤ`-combination `k + l·θ` — the "no more integers" step (see the module docstring). -/
+/-- *$`\mathcal{O} K = \mathbb{Z}[\theta]` for $`d \not\equiv 1 \pmod 4`: coordinates.* Every
+algebraic integer of $`\mathbb{Q}(\sqrt{d})` is a $`\mathbb{Z}`-combination $`k + l\cdot\theta` —
+the "no more integers" step (see the module docstring). -/
 private theorem exists_int_repr (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d)
     (hd4 : d % 4 = 2 ∨ d % 4 = 3) (z : 𝓞 K) : ∃ k l : ℤ, z = k • (1 : 𝓞 K) + l • θ := by
@@ -239,16 +264,18 @@ private theorem exists_int_repr (hmin : minpoly ℤ θ = X ^ 2 - C d)
   push_cast [zsmul_eq_mul, map_intCast]
   ring
 
-/-- For `d ≡ 1 (mod 4)`, the half-integer generator `ω = (1 + θ)/2 ∈ 𝓞 K`. -/
+/-- For $`d \equiv 1 (\operatorname{mod}(4))`, the half-integer generator
+$`\omega = (1 + \theta)/2 \in \mathcal{O} K`. -/
 noncomputable def halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d) (hd4 : d % 4 = 1) : 𝓞 K :=
   ⟨(1 + (θ : K)) / 2, TauCeti.isIntegral_one_add_div_two_of_sq_eq (coe_gen_sq hmin) hd4⟩
 
-/-- The half-integer generator coerces to `(1 + θ)/2` in `K`. -/
+/-- The half-integer generator coerces to $`(1 + \theta)/2` in {lean}`K`. -/
 @[simp] theorem coe_halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d) (hd4 : d % 4 = 1) :
     (halfGen hmin hd4 : K) = (1 + (θ : K)) / 2 := by
   unfold halfGen; rfl
 
-/-- The half-integer generator `(1+θ)/2` generates `K` over `ℚ` whenever `θ` does. -/
+/-- The half-integer generator $`(1+\theta)/2` generates {lean}`K` over $`\mathbb{Q}` whenever
+{lean}`θ` does. -/
 theorem adjoin_rat_halfGen_eq_top (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd4 : d % 4 = 1) :
     Algebra.adjoin ℚ {(halfGen hmin hd4 : K)} = ⊤ := by
@@ -257,8 +284,8 @@ theorem adjoin_rat_halfGen_eq_top (hmin : minpoly ℤ θ = X ^ 2 - C d)
   rw [hθ]
   exact sub_mem (mul_mem (ofNat_mem _ 2) (Algebra.subset_adjoin (Set.mem_singleton _))) (one_mem _)
 
-/-- The minimal polynomial of the half-integer generator `(1+θ)/2` over `ℤ` is
-`X² - X + (1 - d)/4`. -/
+/-- The minimal polynomial of the half-integer generator $`(1+\theta)/2` over $`\mathbb{Z}` is
+$`X^2 - X + (1 - d)/4`. -/
 theorem minpoly_halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d) (hd4 : d % 4 = 1) :
     minpoly ℤ (halfGen hmin hd4) = X ^ 2 - X + C ((1 - d) / 4) := by
   set ω := halfGen hmin hd4
@@ -294,9 +321,11 @@ theorem minpoly_halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d) (hd4 : d % 4 = 1) 
   exact (Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hmonic
     (minpoly.isIntegrallyClosed_dvd hint hroot) (by rw [hdeg]; exact h2le)).symm
 
-/-- **`𝓞 K = ℤ[ω]` for `d ≡ 1 (mod 4)`: coordinates.** Every algebraic integer is a `ℤ`-combination
-`k + l·ω` with `ω = (1+θ)/2`. Since `θ = 2ω - 1`, the half-integer coordinates `A/2, B/2` give
-`z = (A-B)/2 · 1 + B · ω`, and `A ≡ B (mod 2)` (`d ≡ 1`) makes `(A-B)/2` an integer. -/
+/-- *$`\mathcal{O} K = \mathbb{Z}[\omega]` for $`d \equiv 1 (\operatorname{mod}(4))`: coordinates.*
+Every algebraic integer is a $`\mathbb{Z}`-combination $`k + l\cdot\omega` with
+$`\omega = (1+\theta)/2`. Since $`\theta = 2\omega - 1`, the half-integer coordinates $`A/2, B/2`
+give $`z = (A-B)/2 \cdot 1 + B \cdot \omega`, and $`A \equiv B(\operatorname{mod}(2))`
+($`d \equiv 1`) makes $`(A-B)/2` an integer. -/
 private theorem exists_int_repr_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1) (z : 𝓞 K) :
     ∃ k l : ℤ, z = k • (1 : 𝓞 K) + l • halfGen hmin hd4 := by
@@ -312,9 +341,10 @@ private theorem exists_int_repr_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
   field_simp
   linear_combination hmABK
 
-/-- **Spanning from a coordinate representation.** If `bs = ![1, g]` is a `ℚ`-basis of `K` whose
-entries are algebraic integers and every `z : 𝓞 K` is an integer combination `k·1 + l·g`, then the
-integral lifts `⟨bs i, _⟩` span `𝓞 K` over `ℤ`. -/
+/-- *Spanning from a coordinate representation.* If {lean}`(bs : Fin 2 → K) = ![1, (g : K)]` is a
+$`\mathbb{Q}`-basis of {lean}`K` whose entries are algebraic integers and every $`z : \mathcal{O} K`
+is an integer combination $`k\cdot1 + l\cdot g`, then the integral lifts
+$`\langle \mathit{bs}(i), \_\rangle` span {lean}`𝓞 K` over $`\mathbb{Z}`. -/
 private theorem span_eq_top_of_int_repr {g : 𝓞 K} {bs : Basis (Fin 2) ℚ K}
     (hbs : (bs : Fin 2 → K) = ![1, (g : K)]) (hb : ∀ i, IsIntegral ℤ (bs i))
     (hrepr : ∀ z : 𝓞 K, ∃ k l : ℤ, z = k • (1 : 𝓞 K) + l • g) :
@@ -335,8 +365,9 @@ private theorem span_eq_top_of_int_repr {g : 𝓞 K} {bs : Basis (Fin 2) ℚ K}
   rw [hkl]
   exact add_mem (Submodule.smul_mem _ _ h1) (Submodule.smul_mem _ _ hg)
 
-/-- **The ring of integers is `ℤ[(1+θ)/2]` when `d ≡ 1 (mod 4)`.** For squarefree `d` with
-`d % 4 = 1`, the ring of integers of `ℚ(√d)` is generated over `ℤ` by `ω = (1+θ)/2`. -/
+/-- *The ring of integers is $`\mathbb{Z}[(1+\theta)/2]` when
+$`d \equiv 1 (\operatorname{mod}(4))`.* For squarefree {lean}`d` with {lean}`d % 4 = 1`, the ring of
+integers of $`\mathbb{Q}(\sqrt{d})` is generated over $`\mathbb{Z}` by $`\omega = (1+\theta)/2`. -/
 theorem adjoin_halfGen_eq_top_of_mod_four_eq_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1) :
     Algebra.adjoin ℤ {halfGen hmin hd4} = (⊤ : Subalgebra ℤ (𝓞 K)) := by
@@ -353,9 +384,10 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **Quadratic-algebra presentation of `𝓞 K` when `d ≡ 1 (mod 4)`**: for squarefree `d` with
-`d % 4 = 1`, `𝓞 K` is isomorphic over `ℤ` to `QuadraticAlgebra ℤ ((d - 1) / 4) 1`, sending
-`halfGen hmin hd4` to `QuadraticAlgebra.omega`. -/
+/-- *Quadratic-algebra presentation of {lean}`𝓞 K` when $`d \equiv 1 (\operatorname{mod}(4))`*: for
+squarefree {lean}`d` with {lean}`d % 4 = 1`, {lean}`𝓞 K` is isomorphic over $`\mathbb{Z}` to
+{lean}`QuadraticAlgebra ℤ ((d - 1) / 4) 1`, sending {lean}`halfGen hmin hd4` to
+{name}`QuadraticAlgebra.omega`. -/
 noncomputable def ringOfIntegersAlgEquivHalfGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1) :
     𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ ((d - 1) / 4) 1 :=
@@ -370,8 +402,8 @@ noncomputable def ringOfIntegersAlgEquivHalfGen (hmin : minpoly ℤ θ = X ^ 2 -
     (fun ⟨q, hq⟩ ↦ gen_notMem_range hmin ⟨2 * q - 1, by
       rw [coe_halfGen] at hq; rw [map_sub, map_mul, map_one, map_ofNat, hq]; ring⟩)
 
-/-- The inverse of `ringOfIntegersAlgEquivHalfGen` sends `z` to
-`z.re • 1 + z.im • halfGen hmin hd4`. -/
+/-- The inverse of {name}`ringOfIntegersAlgEquivHalfGen` sends {lean}`z` to
+{lean}`z.re • 1 + z.im • halfGen hmin hd4`. -/
 @[simp]
 theorem ringOfIntegersAlgEquivHalfGen_symm_apply (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1)
@@ -380,7 +412,8 @@ theorem ringOfIntegersAlgEquivHalfGen_symm_apply (hmin : minpoly ℤ θ = X ^ 2 
       z.re • 1 + z.im • halfGen hmin hd4 := by
   simp [ringOfIntegersAlgEquivHalfGen]
 
-/-- `ringOfIntegersAlgEquivHalfGen` sends `halfGen hmin hd4` to `QuadraticAlgebra.omega`. -/
+/-- {name}`ringOfIntegersAlgEquivHalfGen` sends {lean}`halfGen hmin hd4` to
+{name}`QuadraticAlgebra.omega`. -/
 @[simp]
 theorem ringOfIntegersAlgEquivHalfGen_apply_halfGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1) :
@@ -394,9 +427,10 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The discriminant of `ℚ(√d)` when `d ≡ 1 (mod 4)`.** For squarefree `d` with `d % 4 = 1`, the
-field discriminant is `disc K = d` (the ring of integers is `ℤ[(1+θ)/2]`, whose `{1, ω}` basis has
-discriminant `d`). -/
+/-- *The discriminant of $`\mathbb{Q}(\sqrt{d})` when $`d \equiv 1 (\operatorname{mod}(4))`.* For
+squarefree {lean}`d` with {lean}`d % 4 = 1`, the field discriminant is $`\operatorname{disc}(K) = d`
+(the ring of integers is $`\mathbb{Z}[(1+\theta)/2]`, whose $`\{1, \omega\}` basis has discriminant
+{lean}`d`). -/
 theorem discr_eq_of_squarefree_of_mod_four_eq_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 = 1) :
     NumberField.discr K = d := by
@@ -412,7 +446,8 @@ theorem discr_eq_of_squarefree_of_mod_four_eq_one (hmin : minpoly ℤ θ = X ^ 2
   have hspan := span_eq_top_of_int_repr hbs' hb (exists_int_repr_one hmin hgen hsf hd4)
   exact_mod_cast discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int bs hb hspan hdd
 
-/-- The norm of `z = a + c·θ` in the `{1, θ}`-coordinates is `a² - d·c²`. -/
+/-- The norm of $`z = a + c\cdot\theta` in the $`\{1, \theta\}`-coordinates is $`a^2 - d\cdot c^2`.
+-/
 private theorem norm_eq_of_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {z : 𝓞 K} {a c : ℚ}
     (hz : (z : K) = algebraMap ℚ K a + algebraMap ℚ K c * (θ : K)) :
@@ -420,14 +455,14 @@ private theorem norm_eq_of_coords (hmin : minpoly ℤ θ = X ^ 2 - C d)
   rw [hz, eq_ratCast (algebraMap ℚ K) a, eq_ratCast (algebraMap ℚ K) c]
   exact norm_add_mul_gen hmin hgen c a
 
-/-- **The norm form of a quadratic field.** For squarefree `d`, every algebraic integer `z` of
-`K = ℚ(√d)` has `4·N(z) = A² - d·B²` for integers `A` (its trace) and `B`: the `{1, θ}`-coordinates
-of `z` are the half-integers `A/2` and `B/2` (`exists_half_int_coords`), and the norm of
-`a + c·θ` is `a² - d·c²`.
+/-- *The norm form of a quadratic field.* For squarefree {lean}`d`, every algebraic integer
+{lean}`z` of $`K = \mathbb{Q}(\sqrt{d})` has $`4\cdot N(z) = A^2 - d\cdot B^2` for integers $`A`
+(its trace) and $`B`: the $`\{1, \theta\}`-coordinates of {lean}`z` are the half-integers $`A/2` and
+$`B/2` ({name}`exists_half_int_coords`), and the norm of $`a + c\cdot\theta` is $`a^2 - d\cdot c^2`.
 
 This is the shape in which the norm of a quadratic integer is used arithmetically; when
-`d ≢ 1 (mod 4)` the factor `4` can be removed, see
-`exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`. -/
+$`d \not\equiv 1 \pmod 4` the factor $`4` can be removed, see
+{forward}`exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`. -/
 theorem exists_sq_sub_mul_sq_eq_four_mul_norm (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (z : 𝓞 K) :
     ∃ A B : ℤ, A ^ 2 - d * B ^ 2 = 4 * Algebra.norm ℤ z := by
@@ -441,8 +476,9 @@ theorem exists_sq_sub_mul_sq_eq_four_mul_norm (hmin : minpoly ℤ θ = X ^ 2 - C
     ring
   exact_mod_cast hcast
 
-/-- **The norm form of a quadratic field when `d ≢ 1 (mod 4)`.** There the ring of integers is
-`ℤ[θ]`, so every algebraic integer is `A + B·θ` and its norm is exactly `A² - d·B²`. -/
+/-- *The norm form of a quadratic field when $`d \not\equiv 1 \pmod 4`.* There the ring of integers
+is $`\mathbb{Z}[\theta]`, so every algebraic integer is $`A + B\cdot\theta` and its norm is exactly
+$`A^2 - d\cdot B^2`. -/
 theorem exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 ≠ 1) (z : 𝓞 K) :
     ∃ A B : ℤ, A ^ 2 - d * B ^ 2 = Algebra.norm ℤ z := by
@@ -464,8 +500,9 @@ variable (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ :
   (hsf : Squarefree d) (hd4 : d % 4 ≠ 1)
 
 include hmin hgen hsf hd4 in
-/-- **The ring of integers is `ℤ[θ]` when `d ≢ 1 (mod 4)`.** For squarefree `d` with `d % 4 ≠ 1`,
-the ring of integers of `ℚ(√d)` is generated over `ℤ` by `θ`. -/
+/-- *The ring of integers is $`\mathbb{Z}[\theta]` when $`d \not\equiv 1 \pmod 4`.* For squarefree
+{lean}`d` with {lean}`d % 4 ≠ 1`, the ring of integers of $`\mathbb{Q}(\sqrt{d})` is generated over
+$`\mathbb{Z}` by {lean}`θ`. -/
 theorem adjoin_gen_eq_top_of_mod_four_ne_one :
     Algebra.adjoin ℤ {θ} = (⊤ : Subalgebra ℤ (𝓞 K)) := by
   rw [eq_top_iff]
@@ -477,9 +514,10 @@ theorem adjoin_gen_eq_top_of_mod_four_ne_one :
     (zsmul_mem (Algebra.subset_adjoin (Set.mem_singleton θ)) l)
 
 include hmin hgen hsf hd4 in
-/-- **The discriminant of `ℚ(√d)` when `d ≢ 1 (mod 4)`.** For squarefree `d` with `d % 4 ≠ 1`
-(equivalently `d ≡ 2, 3 (mod 4)`), the field discriminant is `disc K = 4d`. The ring of integers is
-`ℤ[θ]` — see `adjoin_gen_eq_top_of_mod_four_ne_one`. -/
+/-- *The discriminant of $`\mathbb{Q}(\sqrt{d})` when $`d \not\equiv 1 \pmod 4`.* For squarefree
+{lean}`d` with {lean}`d % 4 ≠ 1` (equivalently $`d \equiv 2, 3 (\operatorname{mod}(4))`), the field
+discriminant is $`\operatorname{disc}(K) = 4d`. The ring of integers is $`\mathbb{Z}[\theta]` — see
+{name}`adjoin_gen_eq_top_of_mod_four_ne_one`. -/
 theorem discr_eq_four_mul_of_mod_four_ne_one : NumberField.discr K = 4 * d := by
   have hfr := finrank_rat_eq_two hmin hgen
   have hd4' := TauCeti.Int.emod_four_eq_two_or_three_of_squarefree hsf hd4
@@ -497,9 +535,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **Quadratic-algebra presentation of `𝓞 K` when `d ≢ 1 (mod 4)`**: for squarefree `d` with
-`d % 4 ≠ 1`, `𝓞 K` is isomorphic over `ℤ` to `QuadraticAlgebra ℤ d 0`, sending `θ` to
-`QuadraticAlgebra.omega`. -/
+/-- *Quadratic-algebra presentation of {lean}`𝓞 K` when $`d \not\equiv 1 \pmod 4`*: for squarefree
+{lean}`d` with {lean}`d % 4 ≠ 1`, {lean}`𝓞 K` is isomorphic over $`\mathbb{Z}` to
+{lean}`QuadraticAlgebra ℤ d 0`, sending {lean}`θ` to {name}`QuadraticAlgebra.omega`. -/
 noncomputable def ringOfIntegersAlgEquivGen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 ≠ 1) :
     𝓞 K ≃ₐ[ℤ] QuadraticAlgebra ℤ d 0 :=
@@ -510,7 +548,8 @@ noncomputable def ringOfIntegersAlgEquivGen (hmin : minpoly ℤ θ = X ^ 2 - C d
     (adjoin_gen_eq_top_of_mod_four_ne_one hmin hgen hsf hd4)
     (gen_notMem_range hmin)
 
-/-- The inverse of `ringOfIntegersAlgEquivGen` sends `z` to `z.re • 1 + z.im • θ`. -/
+/-- The inverse of {name}`ringOfIntegersAlgEquivGen` sends {lean}`z` to {lean}`z.re • 1 + z.im • θ`.
+-/
 @[simp]
 theorem ringOfIntegersAlgEquivGen_symm_apply (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 ≠ 1)
@@ -518,15 +557,15 @@ theorem ringOfIntegersAlgEquivGen_symm_apply (hmin : minpoly ℤ θ = X ^ 2 - C 
     (ringOfIntegersAlgEquivGen hmin hgen hsf hd4).symm z = z.re • 1 + z.im • θ := by
   simp [ringOfIntegersAlgEquivGen]
 
-/-- `ringOfIntegersAlgEquivGen` sends `θ` to `QuadraticAlgebra.omega`. -/
+/-- {name}`ringOfIntegersAlgEquivGen` sends {lean}`θ` to {name}`QuadraticAlgebra.omega`. -/
 @[simp]
 theorem ringOfIntegersAlgEquivGen_apply_gen (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd4 : d % 4 ≠ 1) :
     ringOfIntegersAlgEquivGen hmin hgen hsf hd4 θ = QuadraticAlgebra.omega := by
   simp [ringOfIntegersAlgEquivGen]
 
-/-- If `d ≡ 1 (mod 4)`, then a finite set of primes dividing the discriminant of `ℚ(√d)` has
-product dividing `|d|`. -/
+/-- If $`d \equiv 1 (\operatorname{mod}(4))`, then a finite set of primes dividing the discriminant
+of $`\mathbb{Q}(\sqrt{d})` has product dividing $`|d|`. -/
 theorem prod_dvd_natAbs_of_mod_four_eq_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd4 : d % 4 = 1) {s : Finset ℕ}
@@ -537,8 +576,8 @@ theorem prod_dvd_natAbs_of_mod_four_eq_one
   exact Finset.prod_primes_dvd d.natAbs (fun p hp => (hpprime p hp).prime) fun p hp => by
     simpa [hdisc] using Int.natAbs_dvd_natAbs.mpr (hdvddiscr p hp)
 
-/-- If `d ≢ 1 (mod 4)`, then a finite set of primes dividing the discriminant of `ℚ(√d)` has
-product dividing `2 * |d|`. -/
+/-- If $`d \not\equiv 1 \pmod 4`, then a finite set of primes dividing the discriminant of
+$`\mathbb{Q}(\sqrt{d})` has product dividing $`2 \cdot |d|`. -/
 theorem prod_dvd_two_mul_natAbs_of_mod_four_ne_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd4 : d % 4 ≠ 1) {s : Finset ℕ}
@@ -556,9 +595,9 @@ theorem prod_dvd_two_mul_natAbs_of_mod_four_ne_one
         exact ((hpprime p hp).dvd_of_dvd_pow h22).mul_right _
       · exact h'.mul_left 2
 
-/-- **An algebraic integer of norm `-1` makes `-1` a square modulo every prime dividing the
-radicand.** For `p ∣ d`, the norm `(A² - d B²) / 4` of an algebraic integer is congruent to the
-square `(A / 2)²` modulo an odd prime `p`. -/
+/-- *An algebraic integer of norm $`-1` makes $`-1` a square modulo every prime dividing the
+radicand.* For $`p \mid d`, the norm $`(A^2 - d B^2) / 4` of an algebraic integer is congruent to
+the square $`(A / 2)^2` modulo an odd prime {lean}`p`. -/
 theorem isSquare_neg_one_of_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) {p : ℕ} [Fact p.Prime]
     (hpd : (p : ℤ) ∣ d) {z : 𝓞 K} (hz : Algebra.norm ℚ (z : K) = -1) :
@@ -570,9 +609,10 @@ theorem isSquare_neg_one_of_norm_eq_neg_one (hmin : minpoly ℤ θ = X ^ 2 - C d
   rw [← jacobiSym.legendreSym.to_jacobiSym, legendreSym.eq_one_iff p (by simp)] at h
   exact_mod_cast h
 
-/-- **No algebraic integer has norm `-1` when a natural number `p ≡ 3 (mod 4)` divides the
-radicand**: such a `p` is squarefree, so it has a prime factor `q ≡ 3 (mod 4)`, and `-1` is not a
-square modulo `q`. In particular no unit of `𝓞 K` has norm `-1`. -/
+/-- *No algebraic integer has norm $`-1` when a natural number $`p \equiv 3 (\operatorname{mod}(4))`
+divides the radicand*: such a {lean}`p` is squarefree, so it has a prime factor
+$`q \equiv 3 (\operatorname{mod}(4))`, and $`-1` is not a square modulo $`q`. In particular no unit
+of {lean}`𝓞 K` has norm $`-1`. -/
 theorem norm_ne_neg_one_of_mod_four_eq_three_of_dvd (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) {p : ℕ}
     (hp : p % 4 = 3) (hpd : (p : ℤ) ∣ d) (z : 𝓞 K) : Algebra.norm ℚ (z : K) ≠ -1 := fun hz => by

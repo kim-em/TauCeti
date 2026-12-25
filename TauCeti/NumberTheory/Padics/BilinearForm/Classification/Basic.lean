@@ -16,34 +16,37 @@ import TauCeti.NumberTheory.Padics.BilinearForm.Classification.NoAdjacentOdd
 import TauCeti.NumberTheory.Padics.BilinearForm.SignWalking
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classification of symmetric bilinear forms over `ℤ_[2]`
+# Classification of symmetric bilinear forms over {lean}`ℤ_[2]`
 
-Two symmetric bilinear forms `B` and `B'` on finite free `ℤ_[2]`-modules with Jordan splittings
-`N` and `N'` with respect to `2` are isometric if and only if:
+Two symmetric bilinear forms $`B` and $`B'` on finite free {lean}`ℤ_[2]`-modules with Jordan
+splittings $`N` and $`N'` with respect to $`2` are isometric if and only if:
 
-1. `N i` and `N' i` have equal rank at every scale `i`;
-2. `N i` and `N' i` have the same parity type (type I or type II) at every scale `i`;
-3. at every scale `j` where `N (j + 1)` is of type II (including `N (j + 1) = ⊥`), the partial
-   signed oddity invariant `LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` modulo `8`
-   (equivalently, its `stdAddChar` image) agrees for `B` and `B'`.
+1. $`N(i)` and $`N'(i)` have equal rank at every scale $`i`;
+2. $`N(i)` and $`N'(i)` have the same parity type (type I or type II) at every scale $`i`;
+3. at every scale $`j` where $`N(j + 1)` is of type II (including $`N (j + 1) = \bot`), the partial
+   signed oddity invariant {name}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` modulo
+   $`8` (equivalently, its {name}`ZMod.stdAddChar` image) agrees for $`B` and $`B'`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.exists_constituentSign_and_oddity_eq`: normalizing signs
-  and oddities across all scales simultaneously.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq`:
-  complete classification of symmetric bilinear forms over `ℤ_[2]` via partial signed oddities
-  modulo `8`.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_stdAddChar_partialSignedOddity_eq`:
-  the Gauss-sum formulation obtained by applying `ZMod.stdAddChar`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_constituentSign_and_oddity_eq`: normalizing
+  signs and oddities across all scales simultaneously.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq`:
+  complete classification of symmetric bilinear forms over {lean}`ℤ_[2]` via partial signed oddities
+  modulo $`8`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_stdAddChar_partialSignedOddity_eq`:
+  the Gauss-sum formulation obtained by applying {name}`ZMod.stdAddChar`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, §4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, §4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -166,9 +169,10 @@ private theorem exists_matching_succ_of_eq
       (hk.constituentOddity_eq_of_eq h1 hB (hlt i hi)).trans (hmatch i hi).2⟩
   · exact hk_eq
 
-/-- Type-II sweep step `k → k + 1`: when `Nk k` is even, its oddity is already `0`, and its sign
-either is trivial (`Nk k = ⊥`), is forced by `partialSignedOddity k` when `Nk (k + 1)` is also even,
-already matches, or is flipped by a sign walk onto the odd constituent `Nk (k + 1)`. -/
+/-- Type-II sweep step $`k \to k + 1`: when {lean}`Nk k` is even, its oddity is already $`0`, and
+its sign either is trivial ({lean}`Nk k = ⊥`), is forced by $`\operatorname{partialSignedOddity}(k)`
+when {lean}`Nk (k + 1)` is also even, already matches, or is flipped by a sign walk onto the odd
+constituent {lean}`Nk (k + 1)`. -/
 private theorem exists_matching_succ_of_even
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {Nk : ℕ → Submodule ℤ_[2] M}
@@ -216,8 +220,8 @@ private theorem exists_matching_succ_of_even
           ⟨hs1k, (h1.constituentOddity_of_even hB heven1).trans ht'k.symm⟩
 
 omit [Module.Free ℤ_[2] M] in
-/-- Locate the first type-II (or zero) constituent after `k`, returning the right endpoint `d ≥ k`
-of the maximal type-I compartment `[k, d]`. -/
+/-- Locate the first type-II (or zero) constituent after {lean}`k`, returning the right endpoint
+$`d \ge k` of the maximal type-I compartment $`[k, d]`. -/
 private theorem exists_compartment_end {Nk : ℕ → Submodule ℤ_[2] M}
     (hk : B.IsJordanSplitting 2 Nk) {k : ℕ} (hodd_k : ¬∀ v ∈ Nk k, 2 * 2 ^ k ∣ B v v) :
     ∃ d : ℕ, k ≤ d ∧ (∀ i ∈ Finset.Icc k d, ¬∀ v ∈ Nk i, 2 * 2 ^ i ∣ B v v) ∧
@@ -271,8 +275,9 @@ private theorem exists_flip_end_of_compartment
       hk.constituentSign_eq_neg_of_isSquare_five_mul_det h1 hdk,
       by simpa [map_ofNat] using hk.constituentOddity_eq_add_of_eight_dvd h1 hB (δ := 4) hok⟩
 
-/-- Align the compartment invariants `(compartmentSignedOddity, ∏ constituentSign)` on `[k, d]`
-without disturbing constituents `i < k`. -/
+/-- Align the compartment invariants
+$`(\operatorname{compartmentSignedOddity}, \prod \operatorname{constituentSign})` on $`[k, d]`
+without disturbing constituents $`i < k`. -/
 private theorem exists_aligned_compartment
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {Nk : ℕ → Submodule ℤ_[2] M}
@@ -305,8 +310,8 @@ private theorem exists_aligned_compartment
       (Finset.prod_eq_one_or_neg_one _ fun i _ ↦ h'.constituentSign_eq_one_or_neg_one i) hP1 hSd
     exact ⟨N1, h1, fun i hi ↦ hlt i (by omega), hT1.trans hTd, hS1⟩
 
-/-- **Left-to-right sweep.** For every `k`, there exists a Jordan splitting of `B` matching the
-signs and oddities of `h'` at every index `i < k`. -/
+/-- *Left-to-right sweep.* For every {lean}`k`, there exists a Jordan splitting of {lean}`B`
+matching the signs and oddities of {lean}`h'` at every index $`i < k`. -/
 private theorem exists_isJordanSplitting_matching_below
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N : ℕ → Submodule ℤ_[2] M}
@@ -353,10 +358,11 @@ private theorem exists_isJordanSplitting_matching_below
         (fun i hi ↦ (hagree2 i (by simp only [Finset.mem_Icc]; omega)).trans (hagree1 i hi))
         (hmatch2 k (Finset.mem_Icc.mpr ⟨le_rfl, hkd⟩))
 
-/-- **Jordan splitting normalization over `ℤ_[2]`.** If Jordan splittings `N` and `N'` of
-symmetric forms `B` and `B'` over `ℤ_[2]` have the same constituent ranks, parity types, and
-partial invariants at every scale followed by a type-II constituent, then `B` admits a Jordan
-splitting `N''` whose constituent signs and oddities match those of `N'` at every scale. -/
+/-- *Jordan splitting normalization over {lean}`ℤ_[2]`.* If Jordan splittings {lean}`N` and
+{lean}`N'` of symmetric forms {lean}`B` and {lean}`B'` over {lean}`ℤ_[2]` have the same constituent
+ranks, parity types, and partial invariants at every scale followed by a type-II constituent, then
+{lean}`B` admits a Jordan splitting $`N''` whose constituent signs and oddities match those of
+{lean}`N'` at every scale. -/
 theorem IsJordanSplitting.exists_constituentSign_and_oddity_eq
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}
@@ -388,19 +394,19 @@ theorem IsJordanSplitting.exists_constituentSign_and_oddity_eq
 
 end Normalization
 
-/-! ### Complete classification of symmetric bilinear forms over `ℤ_[2]` -/
+/-! ### Complete classification of symmetric bilinear forms over {lean}`ℤ_[2]` -/
 
 section Classification
 
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] [Module.Free ℤ_[2] M]
   [Module.Finite ℤ_[2] M] {B : BilinForm ℤ_[2] M} {N : ℕ → Submodule ℤ_[2] M}
 
-/-- **Classification of symmetric bilinear forms over `ℤ_[2]` via Jordan splittings (`ZMod 8`
-partial signed oddity form).** Symmetric forms `B` and `B'` on finite free `ℤ_[2]`-modules with
-Jordan splittings `N` and `N'` with respect to `2` are isometric if and only if their constituents
-have equal ranks and parity types at every scale, and their partial signed oddities
-`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` agree modulo `8` at every scale `j`
-with `N (j + 1)` of type II. -/
+/-- *Classification of symmetric bilinear forms over {lean}`ℤ_[2]` via Jordan splittings
+({lean}`ZMod 8` partial signed oddity form).* Symmetric forms {lean}`B` and {lean}`B'` on finite
+free {lean}`ℤ_[2]`-modules with Jordan splittings {lean}`N` and {lean}`N'` with respect to $`2` are
+isometric if and only if their constituents have equal ranks and parity types at every scale, and
+their partial signed oddities {name}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity`
+agree modulo $`8` at every scale $`j` with $`N(j + 1)` of type II. -/
 theorem IsJordanSplitting.equivalent_iff_partialSignedOddity_eq
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}
@@ -442,9 +448,9 @@ theorem IsJordanSplitting.equivalent_iff_partialSignedOddity_eq
   exact ⟨(h''.forall_two_mul_pow_dvd_iff_of_isJordanSplitting_two h i).trans (hpar i),
     hsign_i, hodd_i⟩
 
-/-- **Classification of symmetric bilinear forms over `ℤ_[2]` via Jordan splittings (Gauss-sum
-form).** Obtained from `IsJordanSplitting.equivalent_iff_partialSignedOddity_eq` by applying
-the standard additive character `ZMod.stdAddChar`. -/
+/-- *Classification of symmetric bilinear forms over {lean}`ℤ_[2]` via Jordan splittings (Gauss-sum
+form).* Obtained from {name}`IsJordanSplitting.equivalent_iff_partialSignedOddity_eq` by applying
+the standard additive character {name}`ZMod.stdAddChar`. -/
 theorem IsJordanSplitting.equivalent_iff_stdAddChar_partialSignedOddity_eq
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}

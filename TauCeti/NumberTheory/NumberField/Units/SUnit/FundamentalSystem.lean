@@ -8,41 +8,46 @@ module
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.Int
 public import TauCeti.NumberTheory.NumberField.Units.SUnit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental systems of S-units
 
-For a finite set `S` of finite places of a number field, the group of `S`-units modulo its
-torsion subgroup is free of rank `NumberField.Units.rank K + Nat.card S`. Choosing a basis and
-lifting it gives a fundamental system of `S`-units. Every `S`-unit then has a unique expression
-as a torsion element times a product of integral powers of the fundamental system.
+For a finite set $`S` of finite places of a number field, the group of $`S`-units modulo its torsion
+subgroup is free of rank {name}`NumberField.Units.rank` $`K` plus {name}`Nat.card` $`S`. Choosing a
+basis and lifting it gives a fundamental system of $`S`-units. Every $`S`-unit then has a unique
+expression as a torsion element times a product of integral powers of the fundamental system.
 
 This is the decomposition form of Dirichlet's S-unit theorem. It supplies the generators whose
 logarithms form a basis of the S-unit lattice and on which the S-regulator is evaluated.
 
 The construction follows Mathlib's ordinary-unit API in
-`Mathlib.NumberTheory.NumberField.Units.DirichletTheorem`, especially
-`NumberField.Units.basisModTorsion`, `NumberField.Units.fundSystem`, and
-`NumberField.Units.exist_unique_eq_mul_prod`. The corresponding S-unit formalization also appears
-in Ralf Stephan's `ArithmeticHeights/SUnitTheorem.lean` in `rwst/Subspace-Theorems`, commit
-`e443c2479e19f7665b31d8e94e2317c8ced1ca06`, released under Apache 2.0.
+{module}`Mathlib.NumberTheory.NumberField.Units.DirichletTheorem`, especially
+{name}`NumberField.Units.basisModTorsion`, {name}`NumberField.Units.fundSystem`, and
+{name}`NumberField.Units.exist_unique_eq_mul_prod`. The corresponding S-unit formalization also
+appears in Ralf Stephan's
+[ArithmeticHeights/SUnitTheorem.lean](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/SUnitTheorem.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+e443c2479e19f7665b31d8e94e2317c8ced1ca06, released under Apache 2.0.
 
 ## Main definitions and results
 
-* `TauCeti.NumberField.SUnit.basisModTorsion`: a basis of the S-units modulo torsion.
-* `TauCeti.NumberField.SUnit.fundSystem`: arbitrary lifts of that basis to S-units.
-* `TauCeti.NumberField.SUnit.exist_unique_eq_mul_prod`: unique decomposition of an S-unit into
-  its torsion and free parts.
-* `TauCeti.NumberField.SUnit.closure_fundSystem_sup_torsion_eq_top`: the fundamental system and
-  torsion generate all S-units.
-* `TauCeti.NumberField.SUnit.IsFundSystem`: an arbitrary family of S-units is a fundamental
+* {forward}`TauCeti.NumberField.SUnit.basisModTorsion`: a basis of the S-units modulo torsion.
+* {forward}`TauCeti.NumberField.SUnit.fundSystem`: arbitrary lifts of that basis to S-units.
+* {forward}`TauCeti.NumberField.SUnit.exist_unique_eq_mul_prod`: unique decomposition of an S-unit
+  into its torsion and free parts.
+* {forward}`TauCeti.NumberField.SUnit.closure_fundSystem_sup_torsion_eq_top`: the fundamental system
+  and torsion generate all S-units.
+* {forward}`TauCeti.NumberField.SUnit.IsFundSystem`: an arbitrary family of S-units is a fundamental
   system: it has the right number of members and generates the S-units modulo torsion.
-* `TauCeti.NumberField.SUnit.isFundSystem_iff`: a family is a fundamental system exactly when its
-  classes form a basis of the S-units modulo torsion.
+* {forward}`TauCeti.NumberField.SUnit.isFundSystem_iff`: a family is a fundamental system exactly
+  when its classes form a basis of the S-units modulo torsion.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Theorem 1.5.13.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Theorem 1.5.13.
 -/
 
 public section
@@ -63,8 +68,8 @@ def basisModTorsion :
   Module.finBasisOfFinrankEq ℤ _ <|
     (finrank_quotient_eq_of_le_torsion le_rfl).trans (finrank_sUnits_numberField K S)
 
-/-- A fundamental system of S-units, obtained by lifting `basisModTorsion` through the quotient
-by torsion. -/
+/-- A fundamental system of S-units, obtained by lifting {name}`basisModTorsion` through the
+quotient by torsion. -/
 def fundSystem : Fin (NumberField.Units.rank K + Nat.card S) → S.unit K :=
   fun i ↦ (Quotient.out (basisModTorsion S i)).toMul
 
@@ -124,18 +129,18 @@ theorem closure_fundSystem_sup_torsion_eq_top :
 
 /-! ### Arbitrary fundamental systems -/
 
-/-- A family `ε` of S-units is a fundamental system if it is indexed by a finite type with
-`NumberField.Units.rank K + Nat.card S` elements and, together with the torsion subgroup,
+/-- A family {lean}`ε` of S-units is a fundamental system if it is indexed by a finite type with
+{lean}`NumberField.Units.rank K + Nat.card S` elements and, together with the torsion subgroup,
 generates the group of S-units. -/
 structure IsFundSystem {ι : Type*} (ε : ι → S.unit K) : Prop where
   /-- The family is finite. -/
   finite : Finite ι
-  /-- The family has `NumberField.Units.rank K + Nat.card S` members. -/
+  /-- The family has {lean}`NumberField.Units.rank K + Nat.card S` members. -/
   card_eq : Nat.card ι = NumberField.Units.rank K + Nat.card S
   /-- The family and the torsion subgroup generate the group of S-units. -/
   closure_sup_torsion_eq_top : Subgroup.closure (Set.range ε) ⊔ CommGroup.torsion (S.unit K) = ⊤
 
-/-- The chosen family `TauCeti.NumberField.SUnit.fundSystem` is a fundamental system. -/
+/-- The chosen family {name}`TauCeti.NumberField.SUnit.fundSystem` is a fundamental system. -/
 theorem isFundSystem_fundSystem : IsFundSystem S (fundSystem S) :=
   ⟨inferInstance, Nat.card_fin _, closure_fundSystem_sup_torsion_eq_top S⟩
 

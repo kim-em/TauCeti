@@ -8,63 +8,71 @@ module
 public import TauCeti.Analysis.Complex.TateLine
 public import TauCeti.NumberTheory.NumberField.TateEmbedding.Trace
 import TauCeti.NumberTheory.NumberField.ComplexEmbedding.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient model of the embedding Tate space
 
-Let `F` be a field and `k` a natural number, and put `n = k + 1`. The real Deligne cohomology
-`H¹_D(Spec ℂ, ℝ(n))` of a complex point is `ℂ / ℝ(n)`, and that of `Spec (F ⊗_ℚ ℝ)` is the
-real vector space
+Let $`F` be a field and $`k` a natural number, and put $`n = k + 1`. The real Deligne cohomology
+$`H^1_D(\operatorname{Spec} \mathbb{C}, \mathbb{R}(n))` of a complex point is
+$`\mathbb{C} / \mathbb{R}(n)`, and that of $`\operatorname{Spec}(F \otimes_{\mathbb{Q}} \mathbb{R})`
+is the real vector space
 
-  `Dₙ(F) = (∏_{σ : F →+* ℂ} ℂ / ℝ(n))^conj`
+  $`D_n(F) = \left(\prod_{\sigma \colon F \to \mathbb{C}} \mathbb{C} / \mathbb{R}(n)\right)^{\operatorname{conj}}`
 
-of functions `v` on the complex embeddings of `F` with values in `ℂ / ℝ(n)` such that
-`v (conj σ) = conj (v σ)`, where conjugation acts on both the embeddings and the coefficients
-(Burgos, Examples 10.4 and 10.5 and Remark 10.6). This file defines that space as
-`tateEmbeddingQuotientSpace F k` and identifies it with the embedding Tate space
-`Vₙ(F) = tateEmbeddingSpace F k` of `TauCeti.NumberTheory.NumberField.TateEmbedding.Basic`.
+of functions $`v` on the complex embeddings of $`F` with values in $`\mathbb{C} / \mathbb{R}(n)`
+such that $`v(\operatorname{conj}(\sigma)) = \operatorname{conj}(v(\sigma))`, where conjugation acts
+on both the embeddings and the coefficients (Burgos, Examples 10.4 and 10.5 and Remark 10.6). This
+file defines that space as {forward}`TauCeti.NumberField.tateEmbeddingQuotientSpace` of $`F` and
+$`k` and identifies it with the embedding Tate space
+$`V_n(F) = \operatorname{tateEmbeddingSpace}(F, k)` of
+{module}`TauCeti.NumberTheory.NumberField.TateEmbedding.Basic`.
 
 The identification applies at every embedding the projection
-`P_k(z) = (z + (-1)^k conj z) / 2` of `ℂ` onto `ℝ(k)` along `ℝ(n)`
-(`Complex.coe_quotientEquivOfIsCompl_realTateLine_succ_mk`): the class of `z` goes to `P_k(z)`,
-whatever the representative, and the inverse sends a value in `ℝ(k)` to its class modulo `ℝ(n)`.
-In the coordinates of the embedding Tate space, the class of `z` at `σ` has coordinate
-`Re (z / (2πi)^k)`.
+$`P_k(z) = (z + (-1)^k \operatorname{conj}(z)) / 2` of $`\mathbb{C}` onto $`\mathbb{R}(k)` along
+$`\mathbb{R}(n)` ({name}`Complex.coe_quotientEquivOfIsCompl_realTateLine_succ_mk`): the class of
+$`z` goes to $`P_k(z)`, whatever the representative, and the inverse sends a value in
+$`\mathbb{R}(k)` to its class modulo $`\mathbb{R}(n)`. In the coordinates of the embedding Tate
+space, the class of $`z` at $`\sigma` has coordinate $`\operatorname{Re}(z / (2\pi i)^k)`.
 
-The integral structure `tateEmbeddingQuotientLattice F k` is the conjugation-equivariant product of
-the images of `ℤ(k) = (2πi)^k ℤ` in `ℂ / ℝ(n)`. The identification carries it onto the
-embedding Tate lattice `Cₙ(F)`, sending the class of `(2πi)^k` to coordinate `1`. Finally, the
-restriction and the trace of the quotient model, defined by the same formulas as on the embedding
-Tate space (pulling back along restriction of embeddings, and summing over the embeddings above a
-given one), correspond to the restriction and the trace of
-`TauCeti.NumberTheory.NumberField.TateEmbedding.Trace`.
+The integral structure {forward}`TauCeti.NumberField.tateEmbeddingQuotientLattice` of $`F` and $`k`
+is the conjugation-equivariant product of the images of $`\mathbb{Z}(k) = (2\pi i)^k \mathbb{Z}` in
+$`\mathbb{C} / \mathbb{R}(n)`. The identification carries it onto the embedding Tate lattice
+$`C_n(F)`, sending the class of $`(2\pi i)^k` to coordinate $`1`. Finally, the restriction and the
+trace of the quotient model, defined by the same formulas as on the embedding Tate space (pulling
+back along restriction of embeddings, and summing over the embeddings above a given one), correspond
+to the restriction and the trace of {module}`TauCeti.NumberTheory.NumberField.TateEmbedding.Trace`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.tateEmbeddingQuotientSpace F k`: the conjugation-equivariant functions on
-  the complex embeddings of `F` with values in `ℂ / ℝ(k + 1)`.
-* `TauCeti.NumberField.tateEmbeddingQuotientEquiv F k`: its real linear equivalence with
-  `tateEmbeddingSpace F k`.
-* `TauCeti.NumberField.tateEmbeddingQuotientLattice F k`: the elements with values in the image of
-  `ℤ(k)`.
-* `TauCeti.NumberField.tateEmbeddingQuotientRestrict f k`,
-  `TauCeti.NumberField.tateEmbeddingQuotientTrace F E k`: restriction and trace.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientSpace` of $`F` and $`k`: the
+  conjugation-equivariant functions on the complex embeddings of $`F` with values in
+  $`\mathbb{C} / \mathbb{R}(k + 1)`.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientEquiv` of $`F` and $`k`: its real linear
+  equivalence with $`\operatorname{tateEmbeddingSpace}(F, k)`.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientLattice` of $`F` and $`k`: the elements with
+  values in the image of $`\mathbb{Z}(k)`.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientRestrict` of $`f` and $`k`,
+  {forward}`TauCeti.NumberField.tateEmbeddingQuotientTrace` of $`F`, $`E` and $`k`: restriction and
+  trace.
 
 ## Main results
 
-* `TauCeti.NumberField.tateEmbeddingQuotientEquiv_apply_of_eq_mk`: the identification is the
-  projection `[z] ↦ (z + (-1)^k conj z) / 2` at every embedding.
-* `TauCeti.NumberField.tateEmbeddingCoord_tateEmbeddingQuotientEquiv_of_eq_mk`: in coordinates it
-  is `[z] ↦ Re (z / (2πi)^k)`.
-* `TauCeti.NumberField.tateEmbeddingQuotientEquiv_mem_tateEmbeddingLattice_iff`: the
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientEquiv_apply_of_eq_mk`: the identification is
+  the projection $`[z] \mapsto (z + (-1)^k \operatorname{conj}(z)) / 2` at every embedding.
+* {forward}`TauCeti.NumberField.tateEmbeddingCoord_tateEmbeddingQuotientEquiv_of_eq_mk`: in
+  coordinates it is $`[z] \mapsto \operatorname{Re}(z / (2\pi i)^k)`.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientEquiv_mem_tateEmbeddingLattice_iff`: the
   identification carries the quotient lattice onto the embedding Tate lattice.
-* `TauCeti.NumberField.tateEmbeddingQuotientEquiv_tateEmbeddingQuotientRestrict`,
-  `TauCeti.NumberField.tateEmbeddingQuotientEquiv_tateEmbeddingQuotientTrace`: the identification
-  intertwines restriction and trace.
+* {forward}`TauCeti.NumberField.tateEmbeddingQuotientEquiv_tateEmbeddingQuotientRestrict`,
+  {forward}`TauCeti.NumberField.tateEmbeddingQuotientEquiv_tateEmbeddingQuotientTrace`: the
+  identification intertwines restriction and trace.
 
 ## References
 
-* J. I. Burgos Gil, *The regulators of Beilinson and Borel*, CRM Monograph Series 15, American
+* J. I. Burgos Gil, _The regulators of Beilinson and Borel_, CRM Monograph Series 15, American
   Mathematical Society, 2002, Examples 10.4 and 10.5, Remark 10.6 and Definition 10.8.
 -/
 
@@ -78,10 +86,11 @@ namespace TauCeti.NumberField
 
 variable (F : Type*) [Field F] (k : ℕ)
 
-/-- The conjugation-equivariant functions on the complex embeddings of `F` with values in
-`ℂ / ℝ(k + 1)`, where `ℝ(k + 1) = (2πi)^(k + 1) ℝ`: conjugation acts on both the embeddings and the
-coefficients. For `k = n - 1` this is the real vector space `Dₙ(F)` modelling the real Deligne
-cohomology `H¹_D(Spec (F ⊗_ℚ ℝ), ℝ(n))`. -/
+/-- The conjugation-equivariant functions on the complex embeddings of {lean}`F` with values in
+$`\mathbb{C} / \mathbb{R}(k + 1)`, where $`\mathbb{R}(k + 1) = (2\pi i)^{k + 1} \mathbb{R}`:
+conjugation acts on both the embeddings and the coefficients. For $`k = n - 1` this is the real
+vector space $`D_n(F)` modelling the real Deligne cohomology
+$`H^1_D(\operatorname{Spec}(F \otimes_{\mathbb{Q}} \mathbb{R}), \mathbb{R}(n))`. -/
 def tateEmbeddingQuotientSpace :
     Submodule ℝ ((F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) where
   carrier := {v | ∀ σ, v (ComplexEmbedding.conjugate σ) = realTateLineQuotientConj (k + 1) (v σ)}
@@ -97,7 +106,8 @@ theorem mem_tateEmbeddingQuotientSpace_iff {v : (F →+* ℂ) → ℂ ⧸ realTa
       ∀ σ, v (ComplexEmbedding.conjugate σ) = realTateLineQuotientConj (k + 1) (v σ) :=
   Iff.rfl
 
-/-- The projection `ℂ / ℝ(k + 1) ≃ ℝ(k)`, followed by the inclusion of `ℝ(k)` into `ℂ`. -/
+/-- The projection $`\mathbb{C} / \mathbb{R}(k + 1) \simeq \mathbb{R}(k)`, followed by the inclusion
+of $`\mathbb{R}(k)` into $`\mathbb{C}`. -/
 private def proj (k : ℕ) : (ℂ ⧸ realTateLine (k + 1)) →ₗ[ℝ] ℂ :=
   (realTateLine k).subtype ∘ₗ ((realTateLine (k + 1)).quotientEquivOfIsCompl (realTateLine k)
     (isCompl_realTateLine_succ k).symm).toLinearMap
@@ -123,9 +133,10 @@ private theorem mk_mem_tateEmbeddingQuotientSpace (w : tateEmbeddingSpace F k) :
 
 variable (F k)
 
-/-- The identification of the quotient model `Dₙ(F)` with the embedding Tate space `Vₙ(F)`, for
-`k = n - 1`: at every embedding, the class of `z` modulo `ℝ(k + 1)` goes to its projection
-`(z + (-1)^k conj z) / 2` onto `ℝ(k)`. The inverse sends a value in `ℝ(k)` to its class. -/
+/-- The identification of the quotient model $`D_n(F)` with the embedding Tate space $`V_n(F)`, for
+$`k = n - 1`: at every embedding, the class of $`z` modulo $`\mathbb{R}(k + 1)` goes to its
+projection $`(z + (-1)^k \operatorname{conj}(z)) / 2` onto $`\mathbb{R}(k)`. The inverse sends a
+value in $`\mathbb{R}(k)` to its class. -/
 def tateEmbeddingQuotientEquiv : tateEmbeddingQuotientSpace F k ≃ₗ[ℝ] tateEmbeddingSpace F k where
   toFun v := ⟨_, proj_mem_tateEmbeddingSpace v⟩
   map_add' v v' := by
@@ -156,8 +167,8 @@ theorem tateEmbeddingQuotientEquiv_apply (v : tateEmbeddingQuotientSpace F k) (�
         (isCompl_realTateLine_succ k).symm ((v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) σ) :=
   proj_apply k _
 
-/-- At an embedding where `v` is the class of `z`, the identification takes the value
-`(z + (-1)^k conj z) / 2`. -/
+/-- At an embedding where {lean}`v` is the class of {lean}`z`, the identification takes the value
+$`(z + (-1)^k \operatorname{conj}(z)) / 2`. -/
 theorem tateEmbeddingQuotientEquiv_apply_of_eq_mk {v : tateEmbeddingQuotientSpace F k}
     {σ : F →+* ℂ} {z : ℂ}
     (h : (v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) σ = Submodule.Quotient.mk z) :
@@ -170,8 +181,8 @@ theorem tateEmbeddingQuotientEquiv_symm_apply (w : tateEmbeddingSpace F k) (σ :
       Submodule.Quotient.mk ((w : (F →+* ℂ) → ℂ) σ) :=
   (rfl)
 
-/-- At an embedding where `v` is the class of `z`, the identification has coordinate
-`Re (z / (2πi)^k)`. -/
+/-- At an embedding where {lean}`v` is the class of {lean}`z`, the identification has coordinate
+$`\operatorname{Re}(z / (2\pi i)^k)`. -/
 theorem tateEmbeddingCoord_tateEmbeddingQuotientEquiv_of_eq_mk
     {v : tateEmbeddingQuotientSpace F k} {σ : F →+* ℂ} {z : ℂ}
     (h : (v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) σ = Submodule.Quotient.mk z) :
@@ -185,9 +196,9 @@ section Lattice
 
 variable (F k)
 
-/-- The integral structure of the quotient model: the elements whose value at every embedding is
-the class of an element of `ℤ(k) = (2πi)^k ℤ`. For `k = n - 1` it corresponds to the coordinate
-lattice `Cₙ(F)` under `tateEmbeddingQuotientEquiv`. -/
+/-- The integral structure of the quotient model: the elements whose value at every embedding is the
+class of an element of $`\mathbb{Z}(k) = (2\pi i)^k \mathbb{Z}`. For $`k = n - 1` it corresponds to
+the coordinate lattice $`C_n(F)` under {name}`tateEmbeddingQuotientEquiv`. -/
 def tateEmbeddingQuotientLattice : Submodule ℤ (tateEmbeddingQuotientSpace F k) where
   carrier := {v | ∀ σ, ∃ m : ℤ, (v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) σ =
     Submodule.Quotient.mk ((m : ℂ) * (2 * Real.pi * I) ^ k)}
@@ -236,7 +247,7 @@ theorem tateEmbeddingQuotientEquiv_symm_mem_tateEmbeddingQuotientLattice_iff
       w ∈ tateEmbeddingLattice F k := by
   rw [← tateEmbeddingQuotientEquiv_mem_tateEmbeddingLattice_iff, LinearEquiv.apply_symm_apply]
 
-/-- The class of the Tate generator `(2πi)^k` at an embedding has coordinate `1` there. -/
+/-- The class of the Tate generator $`(2\pi i)^k` at an embedding has coordinate $`1` there. -/
 theorem tateEmbeddingCoord_tateEmbeddingQuotientEquiv_of_eq_mk_two_pi_I_pow
     {v : tateEmbeddingQuotientSpace F k} {σ : F →+* ℂ}
     (h : (v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) σ =
@@ -251,8 +262,8 @@ section Restrict
 
 variable {E L : Type*} [Field E] [Field L]
 
-/-- Restriction of the quotient model along a ring homomorphism `f : F →+* E`: the value at a
-complex embedding `τ` of `E` is the value at `τ ∘ f`. -/
+/-- Restriction of the quotient model along a ring homomorphism {lean}`f : F →+* E`: the value at a
+complex embedding $`\tau` of {lean}`E` is the value at $`\tau \circ f`. -/
 def tateEmbeddingQuotientRestrict (f : F →+* E) (k : ℕ) :
     tateEmbeddingQuotientSpace F k →ₗ[ℝ] tateEmbeddingQuotientSpace E k where
   toFun v := ⟨fun τ ↦ (v : (F →+* ℂ) → ℂ ⧸ realTateLine (k + 1)) (τ.comp f), fun τ ↦ by
@@ -301,8 +312,9 @@ variable {E : Type*} [Field E] [Algebra F E] [NumberField E]
 
 variable (F E) in
 open scoped Classical in
-/-- The trace from the quotient model of a number field `E` to that of `F`: its value at a complex
-embedding `σ` of `F` is the sum of the values at all complex embeddings of `E` extending `σ`. -/
+/-- The trace from the quotient model of a number field {lean}`E` to that of {lean}`F`: its value at
+a complex embedding $`\sigma` of {lean}`F` is the sum of the values at all complex embeddings of
+{lean}`E` extending $`\sigma`. -/
 def tateEmbeddingQuotientTrace (k : ℕ) :
     tateEmbeddingQuotientSpace E k →ₗ[ℝ] tateEmbeddingQuotientSpace F k where
   toFun w := ⟨fun σ ↦ ∑ τ with τ.comp (algebraMap F E) = σ,

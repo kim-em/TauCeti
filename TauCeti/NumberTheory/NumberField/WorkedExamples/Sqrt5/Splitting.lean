@@ -12,24 +12,29 @@ import TauCeti.NumberTheory.LegendreSymbol.Five
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt5.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The splitting law of `ℚ(√5)`
+# The splitting law of $`\mathbb{Q}(\sqrt{5})`
 
-For `K` generated over `ℚ` by an algebraic integer `θ` with `minpoly ℤ θ = X² − X − 1`, the
-element `2θ − 1` is a square root of `5`, so the quadratic splitting law applies: an odd prime
-`p` splits in `K` if and only if `legendreSym p 5 = 1`, which by quadratic reciprocity is the
-congruence `p ≡ ±1 (mod 5)`. The congruence criterion also holds at `p = 2`, which is inert.
-The prime `5` ramifies and does not satisfy the congruence. The Legendre-symbol criterion must
-remain restricted to odd primes: `5` is a square modulo `2`, although `2` is inert.
+For $`K` generated over $`\mathbb{Q}` by an algebraic integer $`\theta` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - X - 1`, the element $`2\theta - 1` is a square
+root of $`5`, so the quadratic splitting law applies: an odd prime $`p` splits in $`K` if and only
+if $`\operatorname{legendreSym}(p, 5) = 1`, which by quadratic reciprocity is the congruence
+$`p \equiv \pm1 (\operatorname{mod}(5))`. The congruence criterion also holds at $`p = 2`, which is
+inert. The prime $`5` ramifies and does not satisfy the congruence. The Legendre-symbol criterion
+must remain restricted to odd primes: $`5` is a square modulo $`2`, although $`2` is inert.
 
 ## Main results
 
-* `TauCeti.NumberField.Sqrt5.minpoly_two_mul_sub_one`: `minpoly ℤ (2θ − 1) = X² − 5`.
-* `TauCeti.NumberField.Sqrt5.ncard_primesOver_eq_two_iff_legendreSym`: for an odd prime `p`,
-  there are two primes above `p` if and only if `legendreSym p 5 = 1`.
-* `TauCeti.NumberField.Sqrt5.ncard_primesOver_eq_two_iff_mod_five`: for any prime `p`, there
-  are two primes above `p` if and only if `p % 5 = 1 ∨ p % 5 = 4`.
+* {forward}`TauCeti.NumberField.Sqrt5.minpoly_two_mul_sub_one`:
+  $`\operatorname{minpoly}(\mathbb{Z}, 2\theta - 1) = X^2 - 5`.
+* {forward}`TauCeti.NumberField.Sqrt5.ncard_primesOver_eq_two_iff_legendreSym`: for an odd prime
+  $`p`, there are two primes above $`p` if and only if $`\operatorname{legendreSym}(p, 5) = 1`.
+* {forward}`TauCeti.NumberField.Sqrt5.ncard_primesOver_eq_two_iff_mod_five`: for any prime $`p`,
+  there are two primes above $`p` if and only if {forward_lean}`p % 5 = 1 ∨ p % 5 = 4`.
 -/
 
 public section
@@ -41,16 +46,18 @@ namespace TauCeti.NumberField.Sqrt5
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- `2θ − 1` is a square root of `5`: its minimal polynomial over `ℤ` is `X² − 5`. -/
+/-- $`2\theta - 1` is a square root of $`5`: its minimal polynomial over $`\mathbb{Z}` is
+$`X^2 - 5`. -/
 theorem minpoly_two_mul_sub_one (hmin : minpoly ℤ θ = X ^ 2 - X - 1) :
     minpoly ℤ (2 * θ - 1) = X ^ 2 - C 5 := by
   have h := minpoly_two_mul_sub_one_of_minpoly_eq_X_sq_sub_X_add (minpoly_eq_X_sq_sub_X_add hmin)
   norm_num at h
   exact h
 
-/-- **The splitting law of `ℚ(√5)` at odd primes.** An odd prime `p` splits in `ℚ(√5)`, that is,
-there are two primes above `p`, if and only if `legendreSym p 5 = 1`, that is, `5` is a nonzero
-square modulo `p`. At `p = 5` both sides are false: `5` ramifies. -/
+/-- *The splitting law of $`\mathbb{Q}(\sqrt{5})` at odd primes.* An odd prime {lean}`p` splits in
+$`\mathbb{Q}(\sqrt{5})`, that is, there are two primes above {lean}`p`, if and only if
+{lean}`legendreSym p 5 = 1`, that is, $`5` is a nonzero square modulo {lean}`p`. At $`p = 5` both
+sides are false: $`5` ramifies. -/
 theorem ncard_primesOver_eq_two_iff_legendreSym (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) :
     (Ideal.primesOver (Ideal.span {(p : ℤ)}) (𝓞 K)).ncard = 2 ↔ legendreSym p 5 = 1 := by
@@ -76,8 +83,9 @@ theorem ncard_primesOver_eq_two_iff_legendreSym (hmin : minpoly ℤ θ = X ^ 2 -
   rw [← finrank_eq_two hmin hgen]
   exact ncard_primesOver_quadratic_iff (minpoly_two_mul_sub_one hmin) hgen' hodd hcop
 
-/-- **The splitting law of `ℚ(√5)` at every prime, in congruence form.** A prime `p` splits in
-`ℚ(√5)` if and only if `p ≡ ±1 (mod 5)`. This includes `p = 2`, which is inert. -/
+/-- *The splitting law of $`\mathbb{Q}(\sqrt{5})` at every prime, in congruence form.* A prime
+{lean}`p` splits in $`\mathbb{Q}(\sqrt{5})` if and only if $`p \equiv \pm1 (\operatorname{mod}(5))`.
+This includes $`p = 2`, which is inert. -/
 theorem ncard_primesOver_eq_two_iff_mod_five (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {p : ℕ} [Fact p.Prime] :
     (Ideal.primesOver (Ideal.span {(p : ℤ)}) (𝓞 K)).ncard = 2 ↔ p % 5 = 1 ∨ p % 5 = 4 := by

@@ -11,30 +11,33 @@ import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Localization.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about algebraic integers
 
-Basic facts about tuples `y : ι → 𝓞 K` of algebraic integers and their images in `K`, about
-the integers inside the ring of integers of a number field: an algebraic integer that is rational
-is an integer, and about descent of integral elements along field extensions.
+Basic facts about tuples $`y : \iota \to \mathcal{O} K` of algebraic integers and their images in
+$`K`, about the integers inside the ring of integers of a number field: an algebraic integer that is
+rational is an integer, and about descent of integral elements along field extensions.
 
 ## Main results
 
-* `NumberField.RingOfIntegers.coe_tuple_eq_zero_iff`: a tuple of algebraic integers is zero
-  exactly when its image in `K` is zero.
-* `NumberField.RingOfIntegers.exists_intCast_eq_of_coe_mem_range`: an algebraic integer that is
-  rational is an integer.
-* `NumberField.RingOfIntegers.mem_range_algebraMap_iff_coe_mem_range`: an integer of a field
-  extension descends to a base integer precisely when its field value descends.
-* `NumberField.RingOfIntegers.charZero_of_heightOneSpectrum`: a field whose ring of integers has a
-  height-one prime has characteristic zero.
-* `NumberField.RingOfIntegers.algebraMap_surjective_of_eq_top`: if a subfield `F` of `K` is all
-  of `K`, the map `𝓞 F → 𝓞 K` is surjective.
-* `IntermediateField.toSubalgebra_le_of_forall_isIntegral_mem`: an embedded number field lies
-  in a rational subalgebra if all its algebraic integers lie there.
-* `Submodule.exists_zsmul_mem_of_mem_span`: a vector in the `K`-span of an `𝓞 K`-module has a
-  nonzero integer multiple in it.
+* {forward}`NumberField.RingOfIntegers.coe_tuple_eq_zero_iff`: a tuple of algebraic integers is zero
+  exactly when its image in $`K` is zero.
+* {forward}`NumberField.RingOfIntegers.exists_intCast_eq_of_coe_mem_range`: an algebraic integer
+  that is rational is an integer.
+* {forward}`NumberField.RingOfIntegers.mem_range_algebraMap_iff_coe_mem_range`: an integer of a
+  field extension descends to a base integer precisely when its field value descends.
+* {forward}`NumberField.RingOfIntegers.charZero_of_heightOneSpectrum`: a field whose ring of
+  integers has a height-one prime has characteristic zero.
+* {forward}`NumberField.RingOfIntegers.algebraMap_surjective_of_eq_top`: if a subfield $`F` of $`K`
+  is all of $`K`, the map $`\mathcal{O} F \to \mathcal{O} K` is surjective.
+* {forward}`IntermediateField.toSubalgebra_le_of_forall_isIntegral_mem`: an embedded number field
+  lies in a rational subalgebra if all its algebraic integers lie there.
+* {forward}`Submodule.exists_zsmul_mem_of_mem_span`: a vector in the $`K`-span of an
+  $`\mathcal{O} K`-module has a nonzero integer multiple in it.
 -/
 
 public section
@@ -55,7 +58,7 @@ theorem exists_nat_mul_mem_of_forall_mem
   rw [← nsmul_eq_mul m x, ha, ← coe_eq_algebraMap]
   exact hφ a
 
-/-- A tuple of algebraic integers is zero exactly when its image in `K` is zero. -/
+/-- A tuple of algebraic integers is zero exactly when its image in {lean}`K` is zero. -/
 @[simp]
 theorem coe_tuple_eq_zero_iff {y : ι → 𝓞 K} : (fun i ↦ (y i : K)) = 0 ↔ y = 0 := by
   simp [funext_iff]
@@ -77,13 +80,14 @@ theorem mem_range_algebraMap_iff_coe_mem_range {L : Type*} [Field L] [Algebra K 
   · rintro ⟨t, ht⟩
     exact ⟨t, ext ((IsScalarTower.algebraMap_apply (𝓞 K) (𝓞 L) L t).symm.trans ht)⟩
 
-/-- If a subfield `F` of `K` is all of `K`, the map `𝓞 F → 𝓞 K` is surjective. -/
+/-- If a subfield {lean}`F` of {lean}`K` is all of {lean}`K`, the map {lean}`𝓞 F → 𝓞 K` is
+surjective. -/
 theorem algebraMap_surjective_of_eq_top {F : Subfield K} (hF : F = ⊤) :
     Function.Surjective (algebraMap (𝓞 F) (𝓞 K)) := fun z ↦
   (mem_range_algebraMap_iff_coe_mem_range z).2 ⟨⟨z, hF ▸ Subfield.mem_top _⟩, rfl⟩
 
 open IsDedekindDomain in
-/-- A field with a height-one prime in its ring of integers `𝓞 K` has characteristic zero. -/
+/-- A field with a height-one prime in its ring of integers {lean}`𝓞 K` has characteristic zero. -/
 theorem charZero_of_heightOneSpectrum (v : HeightOneSpectrum (𝓞 K)) : CharZero K := by
   -- In positive characteristic every integral element is algebraic over the prime field, so `𝓞 K`
   -- is a field, which has no height-one prime.
@@ -131,8 +135,9 @@ open scoped nonZeroDivisors
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Every vector `x` in the `K`-span of an `𝓞 K`-submodule `M` of a `K`-vector space has a nonzero
-integer multiple in `M`, as `K` is the localization of `𝓞 K` at the nonzero integers. -/
+/-- Every vector {lean}`x` in the {lean}`K`-span of an {lean}`𝓞 K`-submodule {lean}`M` of a
+{lean}`K`-vector space has a nonzero integer multiple in {lean}`M`, as {lean}`K` is the localization
+of {lean}`𝓞 K` at the nonzero integers. -/
 theorem exists_zsmul_mem_of_mem_span {V : Type*} [AddCommGroup V] [Module K V] [Module (𝓞 K) V]
     [IsScalarTower (𝓞 K) K V] {M : Submodule (𝓞 K) V} {x : V} (hx : x ∈ span K (M : Set V)) :
     ∃ m : ℤ, m ≠ 0 ∧ m • x ∈ M := by

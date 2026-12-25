@@ -11,42 +11,49 @@ public import TauCeti.NumberTheory.NumberField.SUnits.Regulator
 public import TauCeti.NumberTheory.NumberField.Units.Dirichlet
 public import TauCeti.NumberTheory.NumberField.Units.SUnit.Basic
 public import TauCeti.NumberTheory.NumberField.Units.SUnit.FundamentalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `S`-units of `ℚ`
+# The $`S`-units of $`\mathbb{Q}`
 
-Let `S` be a finite set of finite places of `ℚ`, that is, of height-one primes of `𝓞 ℚ`, and for
-`v ∈ S` let `p_v = Rat.HeightOneSpectrum.natGenerator v` be its rational prime. The `S`-units of
-`ℚ` are the rationals `± ∏ p_v ^ n_v`. This file computes the general `S`-unit API of
-`TauCeti.NumberField.SUnit` in this case:
+Let $`S` be a finite set of finite places of $`\mathbb{Q}`, that is, of height-one primes of
+$`\mathcal{O} \mathbb{Q}`, and for $`v \in S` let $`p_v` =
+{name}`Rat.HeightOneSpectrum.natGenerator` $`v` be its rational prime. The $`S`-units of
+$`\mathbb{Q}` are the rationals $`\pm \prod p_v^{n_v}`. This file computes the general $`S`-unit API
+of the TauCeti.NumberField.SUnit namespace in this case:
 
-* the torsion of the `S`-units is `{±1}`;
-* the primes `p_v`, `v ∈ S`, form a fundamental system of `S`-units, of size
-  `NumberField.Units.rank ℚ + #S = #S`;
-* the `S`-regulator is `∏ v ∈ S, log p_v`. In the determinant formula the omitted infinite
-  place is the only one, and the matrix of the logarithms `log |p_u|_v` is diagonal with entries
-  `log |p_v|_v = -log p_v`.
+* the torsion of the $`S`-units is $`\{\pm 1\}`;
+* the primes $`p_v`, $`v \in S`, form a fundamental system of $`S`-units, of size
+  {forward_lean (ns := TauCeti.NumberField.SUnit)}`NumberField.Units.rank ℚ + Finset.card S = Finset.card S`;
+* the $`S`-regulator is $`\prod_{v \in S} \log p_v`. In the determinant formula the omitted infinite
+  place is the only one, and the matrix of the logarithms $`\log |p_u|_v` is diagonal with entries
+  $`\log |p_v|_v = -\log p_v`.
 
-For `S = {2}` this says that the `S`-units have rank `1`, the fundamental system `{2}` and the
-`S`-regulator `log 2`. The `S`-unit `1 / p_v` has multiplicative height `p_v`, all of it carried
-by the finite place `v`: its archimedean local factor is `1`.
+For $`S = \{2\}` this says that the $`S`-units have rank $`1`, the fundamental system $`\{2\}` and
+the $`S`-regulator $`\log 2`. The $`S`-unit $`1 / p_v` has multiplicative height $`p_v`, all of it
+carried by the finite place $`v`: its archimedean local factor is $`1`.
 
 ## Main results
 
-* `Rat.HeightOneSpectrum.mulHeight₁_inv_natGenerator_eq_max_finitePlace` and
-  `Rat.HeightOneSpectrum.mulHeight₁_inv_natGenerator`: the height of `1 / p_v` is its local factor
-  at `v`, which is `p_v`.
-* `TauCeti.NumberField.SUnit.mem_torsion_unit_rat_iff`: the torsion `S`-units of `ℚ` are `±1`.
-* `TauCeti.NumberField.SUnit.finrank_unit_rat`: the `S`-units of `ℚ` have rank `#S`.
-* `TauCeti.NumberField.SUnit.primeUnit`: the prime `p_v` as an `S`-unit, with
-  `TauCeti.NumberField.SUnit.isFundSystem_primeUnit`: these primes form a fundamental system.
-* `TauCeti.NumberField.SUnit.regulator_rat_eq_prod_log`: the `S`-regulator of `ℚ` is
-  `∏ v ∈ S, log p_v`.
+* {forward}`Rat.HeightOneSpectrum.mulHeight₁_inv_natGenerator_eq_max_finitePlace` and
+  {forward}`Rat.HeightOneSpectrum.mulHeight₁_inv_natGenerator`: the height of $`1 / p_v` is its
+  local factor at $`v`, which is $`p_v`.
+* {forward}`TauCeti.NumberField.SUnit.mem_torsion_unit_rat_iff`: the torsion $`S`-units of
+  $`\mathbb{Q}` are $`\pm1`.
+* {forward}`TauCeti.NumberField.SUnit.finrank_unit_rat`: the $`S`-units of $`\mathbb{Q}` have rank
+  $`\#S`.
+* {forward}`TauCeti.NumberField.SUnit.primeUnit`: the prime $`p_v` as an $`S`-unit, with
+  {forward}`TauCeti.NumberField.SUnit.isFundSystem_primeUnit`: these primes form a fundamental
+  system.
+* {forward}`TauCeti.NumberField.SUnit.regulator_rat_eq_prod_log`: the $`S`-regulator of
+  $`\mathbb{Q}` is $`\prod_{v \in S} \log p_v`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
-  §1.5 (the `S`-units 1.5.10–1.5.13).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
+  §1.5 (the $`S`-units 1.5.10–1.5.13).
 -/
 
 public section
@@ -57,9 +64,9 @@ namespace Rat.HeightOneSpectrum
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-/-- The height of the inverse of the rational prime `p` of `v` is carried by the finite place `v`:
-`1 / p` is a `{v}`-integer whose archimedean local factor is `1`, so its height is its local factor
-`max |1 / p|_v 1` at `v`. -/
+/-- The height of the inverse of the rational prime $`p` of {lean}`v` is carried by the finite place
+{lean}`v`: $`1 / p` is a $`\{v\}`-integer whose archimedean local factor is $`1`, so its height is
+its local factor $`\max |1 / p|_v 1` at {lean}`v`. -/
 theorem mulHeight₁_inv_natGenerator_eq_max_finitePlace :
     Height.mulHeight₁ ((natGenerator v : ℚ)⁻¹) =
       max (FinitePlace.mk v (natGenerator v : ℚ)⁻¹) 1 := by
@@ -72,7 +79,7 @@ theorem mulHeight₁_inv_natGenerator_eq_max_finitePlace :
     Fintype.prod_subsingleton _ Rat.infinitePlace, Rat.infinitePlace_apply, abs_inv,
     max_eq_right (by simpa using inv_le_one_of_one_le₀ hp), one_pow, one_mul]
 
-/-- The inverse of the rational prime of `v` has multiplicative height equal to the prime. -/
+/-- The inverse of the rational prime of {lean}`v` has multiplicative height equal to the prime. -/
 theorem mulHeight₁_inv_natGenerator :
     Height.mulHeight₁ ((natGenerator v : ℚ)⁻¹) = natGenerator v := by
   rw [mulHeight₁_inv_natGenerator_eq_max_finitePlace, finitePlace_mk_inv_natGenerator,
@@ -84,7 +91,7 @@ namespace TauCeti.NumberField.SUnit
 
 noncomputable section
 
-/-- The torsion `S`-units of `ℚ` are `1` and `-1`. -/
+/-- The torsion {lean}`S`-units of $`\mathbb{Q}` are $`1` and $`-1`. -/
 theorem mem_torsion_unit_rat_iff {S : Set (HeightOneSpectrum (𝓞 ℚ))} {x : S.unit ℚ} :
     x ∈ CommGroup.torsion (S.unit ℚ) ↔ ((x : ℚˣ) : ℚ) = 1 ∨ ((x : ℚˣ) : ℚ) = -1 := by
   rw [CommGroup.mem_torsion]
@@ -97,7 +104,8 @@ theorem mem_torsion_unit_rat_iff {S : Set (HeightOneSpectrum (𝓞 ℚ))} {x : S
     · exact IsOfFinOrder.one
     · exact isOfFinOrder_iff_pow_eq_one.mpr ⟨2, two_pos, by norm_num⟩
 
-/-- The `S`-units of `ℚ` have rank `#S`: the unit rank of `ℚ` is zero. -/
+/-- The {lean}`S`-units of $`\mathbb{Q}` have rank $`\#S`: the unit rank of $`\mathbb{Q}` is zero.
+-/
 theorem finrank_unit_rat (S : Set (HeightOneSpectrum (𝓞 ℚ))) [Finite S] :
     Module.finrank ℤ (Additive (S.unit ℚ)) = Nat.card S := by
   rw [TauCeti.finrank_sUnits_numberField,
@@ -105,7 +113,7 @@ theorem finrank_unit_rat (S : Set (HeightOneSpectrum (𝓞 ℚ))) [Finite S] :
 
 variable (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
 
-/-- The rational prime of a place `v ∈ S`, as an `S`-unit of `ℚ`. -/
+/-- The rational prime of a place $`v \in S`, as an {lean}`S`-unit of $`\mathbb{Q}`. -/
 def primeUnit (v : S) : (S : Set (HeightOneSpectrum (𝓞 ℚ))).unit ℚ :=
   ⟨Units.mk0 (natGenerator (v : HeightOneSpectrum (𝓞 ℚ)) : ℚ)
       (Nat.cast_ne_zero.mpr (prime_natGenerator _).ne_zero),
@@ -116,8 +124,8 @@ theorem coe_primeUnit (v : S) :
     ((primeUnit S v : ℚˣ) : ℚ) = natGenerator (v : HeightOneSpectrum (𝓞 ℚ)) :=
   (rfl)
 
-/-- The valuations at the places of `S` of the rational prime of `v ∈ S` are `-1` at `v` and `0`
-elsewhere, written multiplicatively. -/
+/-- The valuations at the places of {lean}`S` of the rational prime of $`v \in S` are $`-1` at
+{lean}`v` and $`0` elsewhere, written multiplicatively. -/
 theorem unitValuation_primeUnit [DecidableEq (HeightOneSpectrum (𝓞 ℚ))] (v : S) :
     Set.unitValuation _ ℚ (primeUnit S v) = Pi.mulSingle v (Multiplicative.ofAdd (-1)) := by
   funext w
@@ -128,8 +136,8 @@ theorem unitValuation_primeUnit [DecidableEq (HeightOneSpectrum (𝓞 ℚ))] (v 
   · rw [Pi.mulSingle_eq_of_ne h, valuation_natGenerator_of_ne (Subtype.coe_injective.ne h),
       WithZero.coe_one]
 
-/-- The rational primes of the places of `S`, together with `±1`, generate the `S`-units of
-`ℚ`. -/
+/-- The rational primes of the places of {lean}`S`, together with $`\pm1`, generate the
+{lean}`S`-units of $`\mathbb{Q}`. -/
 theorem closure_range_primeUnit_sup_torsion_eq_top :
     Subgroup.closure (Set.range (primeUnit S)) ⊔
       CommGroup.torsion ((S : Set (HeightOneSpectrum (𝓞 ℚ))).unit ℚ) = ⊤ := by
@@ -158,7 +166,8 @@ theorem closure_range_primeUnit_sup_torsion_eq_top :
   have hx : z * (x * z⁻¹) = x := by rw [mul_comm x, mul_inv_cancel_left]
   exact hx ▸ Subgroup.mul_mem_sup hzc ht
 
-/-- The rational primes of the places of `S` form a fundamental system of `S`-units of `ℚ`. -/
+/-- The rational primes of the places of {lean}`S` form a fundamental system of {lean}`S`-units of
+$`\mathbb{Q}`. -/
 theorem isFundSystem_primeUnit :
     IsFundSystem (S : Set (HeightOneSpectrum (𝓞 ℚ))) (primeUnit S) where
   finite := inferInstance
@@ -166,8 +175,8 @@ theorem isFundSystem_primeUnit :
     simp [NumberField.Units.rank_eq_zero_of_finrank_eq_one ℚ (Module.finrank_self ℚ)]
   closure_sup_torsion_eq_top := closure_range_primeUnit_sup_torsion_eq_top S
 
-/-- **The `S`-regulator of `ℚ`** is the product of the logarithms of the rational primes of the
-places of `S`. For `S = {2}` it is `log 2`. -/
+/-- *The {lean}`S`-regulator of $`\mathbb{Q}`* is the product of the logarithms of the rational
+primes of the places of {lean}`S`. For $`S = \{2\}` it is $`\log 2`. -/
 theorem regulator_rat_eq_prod_log : regulator S = ∏ v ∈ S, Real.log (natGenerator v) := by
   classical
   let w' := Rat.infinitePlace

@@ -9,29 +9,33 @@ public import TauCeti.NumberTheory.Padics.Complex.TateTwist
 
 import TauCeti.NumberTheory.Padics.UnitsCharacter
 
-/-!
-# Equivariant maps between distinct Tate twists of `ℂ_p`
+set_option doc.verso true
 
-For a finite extension `K/ℚ_p` in `PadicAlgCl p`, every continuous `ℚ_p`-linear equivariant
-map `ℂ_p(i) → ℂ_p(j)` is zero when `i ≠ j`. On an algebraic element `x`, restrict to the
-Galois group of `K(x)`: the image of `x` is an invariant in the nonzero twist `j - i`, so
-Tate's theorem makes it zero. Density of the algebraic closure then finishes the proof.
+/-!
+# Equivariant maps between distinct Tate twists of $`\mathbb{C}_p`
+
+For a finite extension $`K/\mathbb{Q}_p` in the algebraic closure {name}`PadicAlgCl` of
+$`\mathbb{Q}_p`, every continuous $`\mathbb{Q}_p`-linear equivariant map
+$`\mathbb{C}_p(i) \to \mathbb{C}_p(j)` is zero when $`i \neq j`. On an algebraic element $`x`,
+restrict to the Galois group of $`K(x)`: the image of $`x` is an invariant in the nonzero twist
+$`j - i`, so Tate's theorem makes it zero. Density of the algebraic closure then finishes the
+proof.
 
 The Tate twists and their characteristic action equations are defined in
-`TauCeti.NumberTheory.Padics.Complex.TateTwist` for arbitrary intermediate fields `K`.
+{module}`TauCeti.NumberTheory.Padics.Complex.TateTwist` for arbitrary intermediate fields $`K`.
 
 ## Main results
 
-* `TauCeti.PadicComplex.continuousLinearMap_eq_zero_of_tateTwist_equivariant`: vanishing of
-  continuous linear equivariant maps between distinct twists for finite `K/ℚ_p`.
-* `TauCeti.padicComplexTateTwist_hom_eq_zero`: the corresponding vanishing of morphisms of
+* {name}`TauCeti.PadicComplex.continuousLinearMap_eq_zero_of_tateTwist_equivariant`: vanishing
+  of continuous linear equivariant maps between distinct twists for finite $`K/\mathbb{Q}_p`.
+* {name}`TauCeti.padicComplexTateTwist_hom_eq_zero`: the corresponding vanishing of morphisms of
   bundled Banach representations.
 
 ## References
 
-* P. Colmez and W. Nizioł, *On the cohomology of p-adic analytic spaces, II: The
-  C_st-conjecture* (2025), Proposition 2.14(i), off-diagonal case.
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (1967),
+* P. Colmez and W. Nizioł, _On the cohomology of p-adic analytic spaces, II: The
+  C\_st-conjecture_ (2025), Proposition 2.14(i), off-diagonal case.
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (1967),
   §3.3, Theorem 2.
 -/
 
@@ -43,8 +47,9 @@ namespace TauCeti.PadicComplex
 
 variable {p : ℕ} [Fact p.Prime] {K : IntermediateField ℚ_[p] (PadicAlgCl p)}
 
-/-- Let `K` be a finite extension of `ℚ_p` inside `PadicAlgCl p`. A continuous `ℚ_p`-linear
-map between distinct Tate twists of `ℂ_p` which intertwines the `G_K`-actions is zero. -/
+/-- Let {lean}`K` be a finite extension of $`\mathbb{Q}_p` inside {lean}`PadicAlgCl p`. A continuous
+$`\mathbb{Q}_p`-linear map between distinct Tate twists of $`\mathbb{C}_p` which intertwines the
+$`G_K`-actions is zero. -/
 theorem continuousLinearMap_eq_zero_of_tateTwist_equivariant [FiniteDimensional ℚ_[p] K]
     {i j : ℤ} (hij : i ≠ j) (f : ℂ_[p] →L[ℚ_[p]] ℂ_[p])
     (hf : ∀ (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) (x : ℂ_[p]),
@@ -90,8 +95,9 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 
-/-- Let `K` be a finite extension of `ℚ_p` inside `PadicAlgCl p`. There are no nonzero morphisms
-between distinct Tate twists of `ℂ_p` in the category of Banach representations of `G_K`. -/
+/-- Let {lean}`K` be a finite extension of $`\mathbb{Q}_p` inside {lean}`PadicAlgCl p`. There are no
+nonzero morphisms between distinct Tate twists of $`\mathbb{C}_p` in the category of Banach
+representations of $`G_K`. -/
 theorem padicComplexTateTwist_hom_eq_zero [FiniteDimensional ℚ_[p] K] {i j : ℤ}
     (hij : i ≠ j) (f : padicComplexTateTwist p K i ⟶ padicComplexTateTwist p K j) :
     f = 0 := by

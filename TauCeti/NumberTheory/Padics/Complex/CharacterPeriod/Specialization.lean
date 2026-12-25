@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.Padics.Complex.CharacterPeriod.Basic
 public import TauCeti.NumberTheory.Padics.Complex.FontaineTheta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specializing an unramified character period to the p-adic complex numbers
@@ -16,31 +19,38 @@ Fontaine's theta map to a nonzero period in the p-adic complex numbers. On the o
 fixing the coefficient ring, the tensor Galois action on the Witt-vector factor agrees under
 theta with the usual Galois action on the p-adic complex numbers.
 
-This provides the period existence direction of the local character criterion near the
-identity, using the existing construction of unramified Witt-vector periods in
-`TauCeti.NumberTheory.Padics.Complex.CharacterPeriod.Basic`. A finite image on inertia implies
-triviality on inertia near the identity by continuity of the character.
+This provides the period existence direction of the local character criterion near the identity,
+using the existing construction of unramified Witt-vector periods in
+{module}`TauCeti.NumberTheory.Padics.Complex.CharacterPeriod.Basic`. A finite image on inertia
+implies triviality on inertia near the identity by continuity of the character.
 
 ## Main results
 
-* `TauCeti.PadicComplexInt.exists_padicComplex_period_of_character`: a nonzero p-adic complex
-  period for a continuous character trivial on inertia near the identity.
-* `TauCeti.PadicComplexInt.exists_padicComplex_period_of_finite_inertia_character`: the same
-  conclusion for a continuous character with finite image on inertia.
+* {forward}`TauCeti.PadicComplexInt.exists_padicComplex_period_of_character`: a nonzero p-adic
+  complex period for a continuous character trivial on inertia near the identity.
+* {forward}`TauCeti.PadicComplexInt.exists_padicComplex_period_of_finite_inertia_character`: the
+  same conclusion for a continuous character with finite image on inertia.
 
 ## Provenance
 
-The theta specialization adapts `New.Period.exists_period_of_character` in
-`src/Lib/PadicHodge/Characters.lean` of `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The finite-inertia corollary is proved here using the finite-image neighborhood argument.
+The theta specialization adapts the source's theorem
+[New.Period.exists\_period\_of\_character][Characters-683] in
+[src/Lib/PadicHodge/Characters.lean][Characters] of grh-lean (https://github.com/lsernau/grh-lean
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The finite-inertia corollary is proved here using the finite-image neighborhood
+argument.
 
 ## References
 
-* B. Conrad, *Lifting global representations with local properties* (preprint, 2011), Appendix B.
-* J.-P. Serre, *Abelian `ℓ`-adic representations and elliptic curves* (1968), III, Appendix.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory*, Theorem 2.2.7
+* B. Conrad, _Lifting global representations with local properties_ (preprint, 2011), Appendix B.
+* J.-P. Serre, _Abelian $`\mathcal{l}`-adic representations and elliptic curves_ (1968), III,
+  Appendix.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_, Theorem 2.2.7
   and §14.
+
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Characters-683]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean#L683
 -/
 
 public section

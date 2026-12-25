@@ -8,35 +8,41 @@ module
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.FieldTheory.Separable
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing the roots of an integer polynomial along a ring homomorphism
 
-Let `f` be a monic integer polynomial which splits in a field `M` of characteristic zero, and let
-`R` be a commutative ring over which `f` is separable. The roots of `f` in `M` are algebraic
-integers, so any ring homomorphism `ρ : 𝓞 M →+* k` to a domain `k` over `R` can be applied to
-them. Their images are all the roots of `f` in `k`, counted with multiplicity, and these are
-distinct because `f` is separable over `R`. So `f` splits in `k`, and reduction along `ρ` is a
-bijection between the root sets.
+Let $`f` be a monic integer polynomial which splits in a field $`M` of characteristic zero, and let
+$`R` be a commutative ring over which $`f` is separable. The roots of $`f` in $`M` are algebraic
+integers, so any ring homomorphism $`\rho` from $`\mathcal{O} M` to a domain $`k` over $`R` can be
+applied to them. Their images are all the roots of $`f` in $`k`, counted with multiplicity, and
+these are distinct because $`f` is separable over $`R`. So $`f` splits in $`k`, and reduction along
+$`\rho` is a bijection between the root sets.
 
-The main case is `R = 𝔽_p` with `M` a number field and `k` a residue field of `𝓞 M`: there `f` is
-separable as soon as `f mod p` is squarefree, as `𝔽_p` is perfect.
+The main case is $`R = \mathbb{F}_p` with $`M` a number field and $`k` a residue field of
+$`\mathcal{O} M`: there $`f` is separable as soon as $`f \bmod p` is squarefree, as $`\mathbb{F}_p`
+is perfect.
 
-Without separability over `k`, but with `f` separable over `ℚ`, the roots of `f` in `M` are still
-distinct algebraic integers, so `f` over `k` is the product of the linear factors at their
-reductions. Distinct roots may now reduce to the same root of `f` in `k`, and the number of roots
-reducing to `z` is the multiplicity of `z` as a root of `f` over `k`.
+Without separability over $`k`, but with $`f` separable over $`\mathbb{Q}`, the roots of $`f` in
+$`M` are still distinct algebraic integers, so $`f` over $`k` is the product of the linear factors
+at their reductions. Distinct roots may now reduce to the same root of $`f` in $`k`, and the number
+of roots reducing to $`z` is the multiplicity of $`z` as a root of $`f` over $`k`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_multiset_map_algebraMap_eq_roots`: a monic integer polynomial which
-  splits in a field `M` of characteristic zero factors over `𝓞 M` into linear factors whose
-  roots map onto the roots in `M`.
-* `TauCeti.NumberField.splits_and_exists_rootSet_equiv_of_separable_map`: `f` splits in `k`, and
-  reduction along `ρ` is a bijection from the roots of `f` in `M` onto the roots of `f` in `k`.
-* `TauCeti.NumberField.splits_and_exists_card_fiber_eq_rootMultiplicity`: without separability
-  over `k`, but with separability over `ℚ`, `f` splits in `k` and reduction along `ρ` puts over
-  each `z : k` as many roots of `f` in `M` as the multiplicity of `z` as a root of `f` over `k`.
+* {forward}`TauCeti.NumberField.exists_multiset_map_algebraMap_eq_roots`: a monic integer polynomial
+  which splits in a field $`M` of characteristic zero factors over $`\mathcal{O} M` into linear
+  factors whose roots map onto the roots in $`M`.
+* {forward}`TauCeti.NumberField.splits_and_exists_rootSet_equiv_of_separable_map`: $`f` splits in
+  $`k`, and reduction along $`\rho` is a bijection from the roots of $`f` in $`M` onto the roots of
+  $`f` in $`k`.
+* {forward}`TauCeti.NumberField.splits_and_exists_card_fiber_eq_rootMultiplicity`: without
+  separability over $`k`, but with separability over $`\mathbb{Q}`, $`f` splits in $`k` and
+  reduction along $`\rho` puts over each $`z : k` as many roots of $`f` in $`M` as the multiplicity
+  of $`z` as a root of $`f` over $`k`.
 -/
 
 public section
@@ -56,9 +62,9 @@ private theorem map_map_intCast_rat (f : ℤ[X]) :
   congr 1
   exact RingHom.ext_int _ _
 
-/-- The roots of a monic integer polynomial `f` which splits in `M` are algebraic integers: there is
-a multiset `t` in `𝓞 M` with `f = ∏ (X - a)` over `a ∈ t` in `(𝓞 M)[X]` and whose image in `M` is
-the multiset of roots of `f` in `M`. -/
+/-- The roots of a monic integer polynomial {lean}`f` which splits in {lean}`M` are algebraic
+integers: there is a multiset $`t` in {lean}`𝓞 M` with $`f = \prod (X - a)` over $`a \in t` in
+{lean}`(𝓞 M)[X]` and whose image in {lean}`M` is the multiset of roots of {lean}`f` in {lean}`M`. -/
 theorem exists_multiset_map_algebraMap_eq_roots (hf : f.Monic)
     (hsplit : ((f.map (Int.castRingHom ℚ)).map (algebraMap ℚ M)).Splits) :
     ∃ t : Multiset (𝓞 M), t.map (algebraMap (𝓞 M) M) =
@@ -79,10 +85,11 @@ theorem exists_multiset_map_algebraMap_eq_roots (hf : f.Monic)
   rw [← map_map_intCast_rat, ← hfM, hsplit.eq_prod_roots_of_monic ((hf.map _).map _), ← ht]
   simp [Polynomial.map_multiset_prod, Multiset.map_map]
 
-/-- **Reducing the roots of `f` along a ring homomorphism.** Let `f` be monic, split in `M`, and
-separable over a commutative ring `R`, and let `ρ : 𝓞 M →+* k` be a ring homomorphism to a domain
-`k` over `R`. Then `f` splits in `k`, and reduction along `ρ` is a bijection from the roots of `f`
-in `M` onto the roots of `f` in `k`. -/
+/-- *Reducing the roots of {lean}`f` along a ring homomorphism.* Let {lean}`f` be monic, split in
+{lean}`M`, and separable over a commutative ring {lean}`R`, and let {lean}`ρ : 𝓞 M →+* k` be a ring
+homomorphism to a domain {lean}`k` over {lean}`R`. Then {lean}`f` splits in {lean}`k`, and reduction
+along {lean}`ρ` is a bijection from the roots of {lean}`f` in {lean}`M` onto the roots of {lean}`f`
+in {lean}`k`. -/
 theorem splits_and_exists_rootSet_equiv_of_separable_map (hf : f.Monic)
     {R : Type*} [CommRing R] (hsep : (f.map (Int.castRingHom R)).Separable)
     (hsplit : ((f.map (Int.castRingHom ℚ)).map (algebraMap ℚ M)).Splits)
@@ -136,12 +143,12 @@ theorem splits_and_exists_rootSet_equiv_of_separable_map (hf : f.Monic)
   obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hg
   exact Splits.X_sub_C a
 
-/-- **Reducing the roots of `f` when the reduction has repeated roots.** Let `f` be monic,
-separable over `ℚ` and split in `M`, and let `ρ : 𝓞 M →+* k` be a ring homomorphism to a
-domain. Then `f` splits over `k`, and reduction of the roots of `f` in `M` along `ρ` puts over
-each `z : k` exactly as many roots as the multiplicity of `z` as a root of `f` over `k`. No
-separability of `f` over `k` is
-assumed: distinct roots in `M` may reduce to the same root in `k`. -/
+/-- *Reducing the roots of {lean}`f` when the reduction has repeated roots.* Let {lean}`f` be monic,
+separable over $`\mathbb{Q}` and split in {lean}`M`, and let {lean}`ρ : 𝓞 M →+* k` be a ring
+homomorphism to a domain. Then {lean}`f` splits over {lean}`k`, and reduction of the roots of
+{lean}`f` in {lean}`M` along {lean}`ρ` puts over each $`z : k` exactly as many roots as the
+multiplicity of $`z` as a root of {lean}`f` over {lean}`k`. No separability of {lean}`f` over
+{lean}`k` is assumed: distinct roots in {lean}`M` may reduce to the same root in {lean}`k`. -/
 theorem splits_and_exists_card_fiber_eq_rootMultiplicity (hf : f.Monic)
     (hsep : (f.map (Int.castRingHom ℚ)).Separable)
     (hsplit : ((f.map (Int.castRingHom ℚ)).map (algebraMap ℚ M)).Splits)

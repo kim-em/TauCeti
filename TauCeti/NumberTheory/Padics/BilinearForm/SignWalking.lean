@@ -21,68 +21,75 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.SerreSigns -- for `TauCeti.isUnit_five_padicInt`
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign walking on dyadic Jordan splittings
 
-Let `B` be a symmetric form on a finite free `ℤ_[2]`-module with a Jordan splitting `N` with
-respect to `2`, so that `B` is `2 ^ i` times a unimodular form `C i` on `N i`. Write
-`U = !![0, 1; 1, 0]` and `V = !![2, 1; 1, 2]`. The Jordan splitting is not determined by `B`, and
-in the Conway–Sloane calculus of `2`-adic symbols the freedom is recorded by *sign walking*: the
-signs `χ₈(det C i)` of two constituents in the same train can be changed together, the oddity of
-each constituent of type I among them changing by `4`. This file proves that sign walking is
-available on every Jordan splitting in the following three configurations, which are the steps of
-a sign walk that do not pass between two adjacent constituents of type I:
+Let $`B` be a symmetric form on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting $`N` with
+respect to $`2`, so that $`B` is $`2^i` times a unimodular form $`C(i)` on $`N(i)`. Write
+{forward_lean}`U = !![0, 1; 1, 0]` and {forward_lean}`V = !![2, 1; 1, 2]`. The Jordan splitting is
+not determined by $`B`, and in the Conway–Sloane calculus of $`2`-adic symbols the freedom is
+recorded by _sign walking_: the signs $`\chi_8(\det C i)` of two constituents in the same train can
+be changed together, the oddity of each constituent of type I among them changing by $`4`. This file
+proves that sign walking is available on every Jordan splitting in the following three
+configurations, which are the steps of a sign walk that do not pass between two adjacent
+constituents of type I:
 
-* `N k` of type I and `N (k + 1)` of type II and nonzero
-  (`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`), from
-  `⟨a⟩ ⊥ 2 U ≅ ⟨5 a⟩ ⊥ 2 V` and `⟨a⟩ ⊥ 2 V ≅ ⟨5 a⟩ ⊥ 2 U`;
-* `N k` of type II and nonzero and `N (k + 1)` of type I
-  (`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`), from
-  `U ⊥ ⟨2 a⟩ ≅ V ⊥ ⟨10 a⟩` and `V ⊥ ⟨2 a⟩ ≅ U ⊥ ⟨10 a⟩`;
-* `N k` and `N (k + 2)` of type I
-  (`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`), from
-  `⟨a, 4 b⟩ ≅ ⟨5 a, 20 b⟩`.
+* $`N(k)` of type I and $`N(k + 1)` of type II and nonzero
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`), from
+  $`\langle a\rangle \bot 2 U \cong \langle5 a\rangle \bot 2 V` and
+  $`\langle a\rangle \bot 2 V \cong \langle5 a\rangle \bot 2 U`;
+* $`N(k)` of type II and nonzero and $`N(k + 1)` of type I
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`), from
+  $`U \bot \langle2 a\rangle \cong V \bot \langle10 a\rangle` and
+  $`V \bot \langle2 a\rangle \cong U \bot \langle10 a\rangle`;
+* $`N(k)` and $`N(k + 2)` of type I
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`), from
+  $`\langle a, 4 b\rangle \cong \langle5 a, 20 b\rangle`.
 
-In each case there is another Jordan splitting `N'` of `B`, agreeing with `N` away from the two
-indices, in which the Gram determinants of the two constituents are multiplied by the nonsquare
-unit `5` up to squares, and the oddities of the constituents of type I among them change by `4`
-modulo `8`. Since `5 ≡ 1` modulo `4` and its sign is `χ₈(5) = -1`, this is the sign walk. The
-isometries above concern one or two vectors of each constituent: a vector `x` of `N k` with
-`B x x = 2 ^ k a`,
-`a` a unit, for a constituent of type I, and a pair with Gram matrix `2 ^ k U` or `2 ^ k V` for a
-nonzero constituent of type II. These blocks are exchanged by
-`LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`, which keeps their
+In each case there is another Jordan splitting $`N'` of $`B`, agreeing with $`N` away from the two
+indices, in which the Gram determinants of the two constituents are multiplied by the nonsquare unit
+$`5` up to squares, and the oddities of the constituents of type I among them change by $`4` modulo
+$`8`. Since $`5 \equiv 1` modulo $`4` and its sign is $`\chi_8(5) = -1`, this is the sign walk. The
+isometries above concern one or two vectors of each constituent: a vector $`x` of $`N(k)` with
+$`B x x = 2^k a`, $`a` a unit, for a constituent of type I, and a pair with Gram matrix $`2^k U` or
+$`2^k V` for a nonzero constituent of type II. These blocks are exchanged by
+{name}`LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`, which keeps their
 orthogonal complements in the two constituents.
 
-The move between two adjacent constituents of type I is `⟨a, 2 b⟩ ≅ ⟨a + 2 b, 2 a b (a + 2 b)⟩`,
-for instance `⟨1, 2⟩ ≅ ⟨3, 6⟩`. It multiplies both determinants by `3` or by `-1` up to squares,
-rather than by `5`, and is accordingly a sign walk
-(`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`) or oddity fusion
-(`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`).
+The move between two adjacent constituents of type I is
+$`\langle a, 2 b\rangle \cong \langle a + 2 b, 2 a b (a + 2 b)\rangle`, for instance
+$`\langle1, 2\rangle \cong \langle3, 6\rangle`. It multiplies both determinants by $`3` or by $`-1`
+up to squares, rather than by $`5`, and is accordingly a sign walk
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.Oddity.Fusion")}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_odd`)
+or oddity fusion
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.Oddity.Fusion")}`LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ`).
 
 The isometry invariants of a dyadic Jordan splitting, such as the determinant conditions of
-`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent` and the
-sign-oddity conditions of
-`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`, do not
-see these moves. Comparing two Jordan splittings with the same invariants, the moves are what
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Determinant")}`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`
+and the sign-oddity conditions of
+{name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.JordanGaussSum")}`LinearMap.BilinForm.IsJordanSplitting.prod_χ₈_pow_mul_stdAddChar_sum_eq_of_equivalent`,
+do not see these moves. Comparing two Jordan splittings with the same invariants, the moves are what
 remove a difference in the sign of a constituent, by walking it to the next constituent of its
 train.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`,
-  `LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`: sign walking between
-  adjacent constituents of different types.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`: sign walking
-  between constituents of type I two scales apart.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_odd_of_even`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_succ_of_even_of_odd`: sign walking
+  between adjacent constituents of different types.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd`: sign
+  walking between constituents of type I two scales apart.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.5, for
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.5, for
   sign walking.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*, Lemma 4.2.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_, Lemma 4.2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -98,7 +105,7 @@ variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] 
 
 /-! ### Vectors of constituents of type I and type II -/
 
-/-- A constituent `N k` of type I has a vector `x` with `B x x = 2 ^ k a` for a unit `a`. -/
+/-- A constituent {lean}`N k` of type I has a vector $`x` with $`B x x = 2^k a` for a unit $`a`. -/
 theorem IsJordanSplitting.exists_mem_apply_self_eq_two_pow_mul (h : B.IsJordanSplitting 2 N)
     {k : ℕ} (hodd : ¬∀ x ∈ N k, 2 * 2 ^ k ∣ B x x) :
     ∃ x ∈ N k, ∃ a : ℤ_[2], IsUnit a ∧ B x x = 2 ^ k * a := by
@@ -109,8 +116,8 @@ theorem IsJordanSplitting.exists_mem_apply_self_eq_two_pow_mul (h : B.IsJordanSp
   obtain ⟨c, rfl⟩ := PadicInt.not_isUnit_iff_dvd.mp hu
   exact ⟨c, by simpa [mul_comm, mul_assoc, mul_left_comm] using ha⟩
 
-/-- A nonzero constituent `N k` of type II has a pair `e, f` whose Gram matrix is `2 ^ k` times
-`U = !![0, 1; 1, 0]` or `V = !![2, 1; 1, 2]`. -/
+/-- A nonzero constituent {lean}`N k` of type II has a pair $`e, f` whose Gram matrix is $`2^k`
+times {forward_lean}`U = !![0, 1; 1, 0]` or {forward_lean}`V = !![2, 1; 1, 2]`. -/
 theorem IsJordanSplitting.exists_mem_apply_eq_two_pow [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ}
     (heven : ∀ x ∈ N k, 2 * 2 ^ k ∣ B x x) (hne : N k ≠ ⊥) :
@@ -140,8 +147,9 @@ theorem IsJordanSplitting.exists_mem_apply_eq_two_pow [Module.Free ℤ_[2] M]
   · exact .inl ⟨by rw [← hBC, he, mul_zero], by rw [← hBC, hf, mul_zero]⟩
   · exact .inr ⟨by rw [← hBC, he, pow_succ], by rw [← hBC, hf, pow_succ]⟩
 
-/-- Exchanging blocks of the constituents `N k` and `N l` whose Gram determinants change by `5`
-up to squares changes the Gram determinants of `N k` and `N l` by `5` up to squares. -/
+/-- Exchanging blocks of the constituents {lean}`N k` and {lean}`N l` whose Gram determinants change
+by $`5` up to squares changes the Gram determinants of {lean}`N k` and {lean}`N l` by $`5` up to
+squares. -/
 private theorem IsJordanSplitting.exists_signWalk_aux [Module.Free ℤ_[2] M] [Module.Finite ℤ_[2] M]
     (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k l : ℕ}
     (hkl : k ≠ l) {p q : ℕ} {v v' : Fin p → M} {w w' : Fin q → M}
@@ -181,9 +189,10 @@ private theorem IsJordanSplitting.exists_signWalk_aux [Module.Free ℤ_[2] M] [M
       hDu.mem_nonZeroDivisors hD'u.mem_nonZeroDivisors h5D hNl hN'l d d',
     ⟨m, t, G, hG, hGu, hvt, hv't, hNk, hN'k⟩, ⟨m', s, H, hH, hHu, hws, hw's, hNl, hN'l⟩⟩
 
-/-- Exchanging a vector `x` of `N u` with `B x x = 2 ^ u a` and a pair `e, f` of `N p` with Gram
-matrix `2 ^ p D` for vectors `z'` with Gram matrix `⟨2 ^ u 5 a⟩ ⊥ 2 ^ p D'`, spanning the same
-submodule, is a sign walk between `N u` and `N p` when `5 det D det D'` is a square. -/
+/-- Exchanging a vector {lean}`x` of {lean}`N u` with $`B x x = 2^u a` and a pair $`e, f` of
+{lean}`N p` with Gram matrix $`2^p D` for vectors {lean}`z'` with Gram matrix
+$`\langle2^u 5 a\rangle \bot 2^p D'`, spanning the same submodule, is a sign walk between
+{lean}`N u` and {lean}`N p` when {lean}`5 * D.det * D'.det` is a square. -/
 private theorem IsJordanSplitting.exists_signWalk_unary_binary [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {u p : ℕ}
     (hup : u ≠ p) {x e f : M} (hx : x ∈ N u) (he : e ∈ N p) (hf : f ∈ N p) {a : ℤ_[2]}
@@ -226,16 +235,17 @@ private theorem IsJordanSplitting.exists_signWalk_unary_binary [Module.Free ℤ_
     (hB.eight_dvd_sub_sub_of_eq_span hxx hz'0 hG (fun j ↦ by simpa using hvt 0 j)
       (fun j ↦ by simpa using hv't 0 j) ha h5a hGu hNu hN'u hC hC' hw hw')
 
-/-- **Sign walking from a constituent of type I to the constituent of type II above it.** Let `N`
-be a Jordan splitting with respect to `2` of a symmetric form `B` on a finite free `ℤ_[2]`-module.
-Suppose that `N k` is of type I, that is, some `B x x` with `x ∈ N k` is not divisible by
-`2 * 2 ^ k`, and that `N (k + 1)` is nonzero and of type II. Then `B` has a Jordan splitting `N'`
-agreeing with `N` away from `k` and `k + 1`, in which the Gram determinants of the constituents of
-indices `k` and `k + 1` are multiplied by `5` up to squares, and the oddity of the unimodular
-rescaling of the constituent of index `k` changes by `4` modulo `8`. In the language of
-Conway–Sloane symbols, the signs of both constituents change. The underlying isometry is
-`⟨a⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5 a⟩ ⊥ 2 !![2, 1; 1, 2]`
-(`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`), or its reverse. -/
+/-- *Sign walking from a constituent of type I to the constituent of type II above it.* Let
+{lean}`N` be a Jordan splitting with respect to $`2` of a symmetric form {lean}`B` on a finite free
+{lean}`ℤ_[2]`-module. Suppose that {lean}`N k` is of type I, that is, some $`B(x, x)` with
+$`x \in N k` is not divisible by $`2 \cdot 2^k`, and that {lean}`N (k + 1)` is nonzero and of type
+II. Then {lean}`B` has a Jordan splitting $`N'` agreeing with {lean}`N` away from {lean}`k` and
+$`k + 1`, in which the Gram determinants of the constituents of indices {lean}`k` and $`k + 1` are
+multiplied by $`5` up to squares, and the oddity of the unimodular rescaling of the constituent of
+index {lean}`k` changes by $`4` modulo $`8`. In the language of Conway–Sloane symbols, the signs of
+both constituents change. The underlying isometry is
+$`\langle a\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \cong \langle 5 a\rangle \bot 2 \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}`
+({name}`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`), or its reverse. -/
 theorem IsJordanSplitting.exists_signWalk_succ_of_odd_of_even [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ}
     (hodd : ¬∀ x ∈ N k, 2 * 2 ^ k ∣ B x x) (heven : ∀ x ∈ N (k + 1), 2 * 2 ^ (k + 1) ∣ B x x)
@@ -294,15 +304,16 @@ theorem IsJordanSplitting.exists_signWalk_succ_of_odd_of_even [Module.Free ℤ_[
   exact h.exists_signWalk_unary_binary hB (by omega) hx he hf ha hxx hD hD' hDu hD'u h5D hz'0
     hz'1 hz'2 hspan
 
-/-- **Sign walking from a constituent of type II to the constituent of type I above it.** Let `N`
-be a Jordan splitting with respect to `2` of a symmetric form `B` on a finite free `ℤ_[2]`-module.
-Suppose that `N k` is nonzero and of type II, that is, `2 * 2 ^ k` divides `B x x` for `x ∈ N k`,
-and that `N (k + 1)` is of type I. Then `B` has a Jordan splitting `N'` agreeing with `N` away from
-`k` and `k + 1`, in which the Gram determinants of the constituents of indices `k` and `k + 1` are
-multiplied by `5` up to squares, and the oddity of the unimodular rescaling of the constituent of
-index `k + 1` changes by `4` modulo `8`. The underlying isometry is
-`!![0, 1; 1, 0] ⊥ ⟨2 a⟩ ≅ !![2, 1; 1, 2] ⊥ ⟨10 a⟩`
-(`TauCeti.equivalent_toBilin'_two_unary_hyperbolic`), or its reverse. -/
+/-- *Sign walking from a constituent of type II to the constituent of type I above it.* Let
+{lean}`N` be a Jordan splitting with respect to $`2` of a symmetric form {lean}`B` on a finite free
+{lean}`ℤ_[2]`-module. Suppose that {lean}`N k` is nonzero and of type II, that is, $`2 \cdot 2^k`
+divides $`B(x, x)` for $`x \in N k`, and that {lean}`N (k + 1)` is of type I. Then {lean}`B` has a
+Jordan splitting $`N'` agreeing with {lean}`N` away from {lean}`k` and $`k + 1`, in which the Gram
+determinants of the constituents of indices {lean}`k` and $`k + 1` are multiplied by $`5` up to
+squares, and the oddity of the unimodular rescaling of the constituent of index $`k + 1` changes by
+$`4` modulo $`8`. The underlying isometry is
+$`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \bot \langle 2 a\rangle \cong \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \bot \langle 10 a\rangle`
+({name}`TauCeti.equivalent_toBilin'_two_unary_hyperbolic`), or its reverse. -/
 theorem IsJordanSplitting.exists_signWalk_succ_of_even_of_odd [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ}
     (heven : ∀ x ∈ N k, 2 * 2 ^ k ∣ B x x) (hne : N k ≠ ⊥)
@@ -368,13 +379,14 @@ theorem IsJordanSplitting.exists_signWalk_succ_of_even_of_odd [Module.Free ℤ_[
     hf ha hxx hD hD' hDu hD'u h5D hz'0 hz'1 hz'2 hspan
   exact ⟨N', hN', fun i hik hik' ↦ hagree i hik' hik, hdp, hdu, hodd'⟩
 
-/-- **Sign walking between constituents of type I two scales apart.** Let `N` be a Jordan splitting
-with respect to `2` of a symmetric form `B` on a finite free `ℤ_[2]`-module, with `N k` and
-`N (k + 2)` of type I; the constituent `N (k + 1)` is arbitrary. Then `B` has a Jordan splitting
-`N'` agreeing with `N` away from `k` and `k + 2`, in which the Gram determinants of the
-constituents of indices `k` and `k + 2` are multiplied by `5` up to squares, and the oddities of
-their unimodular rescalings change by `4` modulo `8`. The underlying isometry is
-`⟨a, 4 b⟩ ≅ ⟨5 a, 20 b⟩` (`TauCeti.equivalent_toBilin'_diagonal_four_mul_five_mul`). -/
+/-- *Sign walking between constituents of type I two scales apart.* Let {lean}`N` be a Jordan
+splitting with respect to $`2` of a symmetric form {lean}`B` on a finite free {lean}`ℤ_[2]`-module,
+with {lean}`N k` and {lean}`N (k + 2)` of type I; the constituent {lean}`N (k + 1)` is arbitrary.
+Then {lean}`B` has a Jordan splitting $`N'` agreeing with {lean}`N` away from {lean}`k` and
+$`k + 2`, in which the Gram determinants of the constituents of indices {lean}`k` and $`k + 2` are
+multiplied by $`5` up to squares, and the oddities of their unimodular rescalings change by $`4`
+modulo $`8`. The underlying isometry is $`\langle a, 4 b\rangle \cong \langle5 a, 20 b\rangle`
+({name}`TauCeti.equivalent_toBilin'_diagonal_four_mul_five_mul`). -/
 theorem IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd [Module.Free ℤ_[2] M]
     [Module.Finite ℤ_[2] M] (h : B.IsJordanSplitting 2 N) (hB : B.IsSymm) {k : ℕ}
     (hodd : ¬∀ x ∈ N k, 2 * 2 ^ k ∣ B x x)

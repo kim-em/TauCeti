@@ -13,26 +13,28 @@ import Mathlib.Order.Interval.Set.Nat
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Numerical semigroups and their finite-gap invariants
 
-A numerical semigroup is an additive submonoid of `ℕ` with finite complement.
+A numerical semigroup is an additive submonoid of $`\mathbb{N}` with finite complement.
 We characterize this condition by gcd one, and define its gaps, genus, conductor,
-integer-valued Frobenius number, and multiplicity. The conductor is the least `c` such
-that every natural number `n ≥ c` belongs to the semigroup; subtracting one gives
-Frobenius number `-1` for `⊤`, without excluding this case from the API.
+integer-valued Frobenius number, and multiplicity. The conductor is the least $`c` such
+that every natural number $`n \ge c` belongs to the semigroup; subtracting one gives
+Frobenius number $`-1` for {lean}`(⊤ : AddSubmonoid ℕ)`, without excluding this case from the API.
 
-The reflection `x ↦ C - 1 - x` of `{0, …, C - 1}`, where `C` is the conductor, sends every
-element of the semigroup below `C` to a gap, since otherwise `C - 1` would be a sum of two
-elements of the semigroup. Counting gives the inequality `C ≤ 2 g`, where `g` is the genus.
+The reflection $`x \mapsto C - 1 - x` of $`\{0, \ldots, C - 1\}`, where $`C` is the conductor, sends
+every element of the semigroup below $`C` to a gap, since otherwise $`C - 1` would be a sum of two
+elements of the semigroup. Counting gives the inequality $`C \le 2 g`, where $`g` is the genus.
 
 These invariants provide the basic interface for counting gaps using Apéry sets.
-The comparison with Mathlib's `FrobeniusNumber` allows results about generators,
+The comparison with Mathlib's {name}`FrobeniusNumber` allows results about generators,
 including the two-generator formula, to be used without constructing a new carrier.
 
 ## References
 
-* A. Assi and P. A. García-Sánchez, *Numerical semigroups and applications* (2014),
+* A. Assi and P. A. García-Sánchez, _Numerical semigroups and applications_ (2014),
   §1, Proposition 1, Lemma 14 and the definitions of gaps, genus, Frobenius number and
   conductor.
 -/
@@ -43,7 +45,7 @@ namespace AddSubmonoid
 
 variable (S : AddSubmonoid ℕ)
 
-/-- An additive submonoid of `ℕ` is a numerical semigroup if its complement is finite. -/
+/-- An additive submonoid of $`\mathbb{N}` is a numerical semigroup if its complement is finite. -/
 def IsNumericalSemigroup : Prop := (S : Set ℕ)ᶜ.Finite
 
 /-- The defining finite-complement condition for a numerical semigroup. -/
@@ -62,11 +64,11 @@ noncomputable def numericalGenus : ℕ := S.numericalGaps.ncard
 /-- The genus is the cardinality of the set of gaps. -/
 theorem numericalGenus_def : S.numericalGenus = S.numericalGaps.ncard := (rfl)
 
-/-- The least `c` such that every natural number `n ≥ c` belongs to `S`.
-It is zero if there is no such `c`. -/
+/-- The least $`c` such that every natural number $`n \ge c` belongs to {lean}`S`.
+It is zero if there is no such $`c`. -/
 noncomputable def numericalConductor : ℕ := sInf {c : ℕ | ∀ n ≥ c, n ∈ S}
 
-/-- The Frobenius number, with value `-1` for the full semigroup (and for
+/-- The Frobenius number, with value $`-1` for the full semigroup (and for
 submonoids that are not numerical semigroups). -/
 noncomputable def numericalFrobenius : ℤ := (S.numericalConductor : ℤ) - 1
 
@@ -80,7 +82,7 @@ theorem isNumericalSemigroup_iff_exists_bound :
     Filter.eventually_cofinite]
   simp only [Set.compl_def, SetLike.mem_coe]
 
-/-- A submonoid of `ℕ` has finite complement exactly when its elements have gcd one. -/
+/-- A submonoid of $`\mathbb{N}` has finite complement exactly when its elements have gcd one. -/
 theorem isNumericalSemigroup_iff_setGcd :
     S.IsNumericalSemigroup ↔ Nat.setGcd S = 1 := by
   rw [isNumericalSemigroup_iff_exists_bound]
@@ -133,7 +135,7 @@ theorem numericalGenus_eq_zero_iff (h : S.IsNumericalSemigroup) :
   rw [numericalGenus, Set.ncard_eq_zero h.finite_numericalGaps]
   simp [numericalGaps, SetLike.ext'_iff]
 
-/-- The only numerical semigroup with Frobenius number `-1` is the full semigroup. -/
+/-- The only numerical semigroup with Frobenius number $`-1` is the full semigroup. -/
 @[simp]
 theorem numericalFrobenius_eq_neg_one_iff (h : S.IsNumericalSemigroup) :
     S.numericalFrobenius = -1 ↔ S = ⊤ := by
@@ -193,13 +195,14 @@ theorem numericalConductor_sub_one_notMem (hS : S.numericalConductor ≠ 0) :
     S.numericalConductor - 1 ∉ S :=
   ((numericalFrobenius_eq_natCast_iff S _).mp (by unfold numericalFrobenius; omega)).1
 
-/-- The reflection `s ↦ C - 1 - s` sends an element of `S` below the conductor `C` to a gap. -/
+/-- The reflection $`s \mapsto C - 1 - s` sends an element of {lean}`S` below the conductor $`C` to
+a gap. -/
 theorem numericalConductor_sub_one_sub_notMem {s : ℕ} (hs : s ∈ S)
     (hlt : s < S.numericalConductor) : S.numericalConductor - 1 - s ∉ S := fun h ↦
   numericalConductor_sub_one_notMem (S := S) (by omega) <| by
     simpa [Nat.sub_add_cancel (show s ≤ S.numericalConductor - 1 by omega)] using S.add_mem h hs
 
-/-- The natural numbers below the conductor are the elements of `S` below the conductor
+/-- The natural numbers below the conductor are the elements of {lean}`S` below the conductor
 together with the gaps. -/
 theorem ncard_inter_Iio_add_numericalGenus (S : AddSubmonoid ℕ) :
     ((S : Set ℕ) ∩ Set.Iio S.numericalConductor).ncard + S.numericalGenus =
@@ -216,7 +219,7 @@ theorem ncard_inter_Iio_add_numericalGenus (S : AddSubmonoid ℕ) :
     rw [hC, numericalGenus_def, Set.Infinite.ncard (s := S.numericalGaps) h]
     simp
 
-/-- A submonoid of `ℕ` has at most as many elements below its conductor as it has gaps. -/
+/-- A submonoid of $`\mathbb{N}` has at most as many elements below its conductor as it has gaps. -/
 theorem ncard_inter_Iio_le_numericalGenus (S : AddSubmonoid ℕ) :
     ((S : Set ℕ) ∩ Set.Iio S.numericalConductor).ncard ≤ S.numericalGenus := by
   by_cases h : S.IsNumericalSemigroup
@@ -227,8 +230,8 @@ theorem ncard_inter_Iio_le_numericalGenus (S : AddSubmonoid ℕ) :
       h.finite_numericalGaps
   · simp [not_not.mp (mt isNumericalSemigroup_of_numericalConductor_ne_zero h)]
 
-/-- **The genus is at least half the conductor**: `C(S) ≤ 2 g(S)` for every submonoid `S` of
-`ℕ`; for a numerical semigroup this is `F(S) + 1 ≤ 2 g(S)`. -/
+/-- *The genus is at least half the conductor*: $`C(S) \le 2 g(S)` for every submonoid {lean}`S` of
+$`\mathbb{N}`; for a numerical semigroup this is $`F(S) + 1 \le 2 g(S)`. -/
 theorem numericalConductor_le_two_mul_numericalGenus (S : AddSubmonoid ℕ) :
     S.numericalConductor ≤ 2 * S.numericalGenus := by
   have := S.ncard_inter_Iio_add_numericalGenus
@@ -303,7 +306,7 @@ theorem numericalGenus_top : (⊤ : AddSubmonoid ℕ).numericalGenus = 0 :=
 theorem numericalFrobenius_top : (⊤ : AddSubmonoid ℕ).numericalFrobenius = -1 :=
   (numericalFrobenius_eq_neg_one_iff isNumericalSemigroup_top).mpr rfl
 
-/-- The gaps of the semigroup generated by `3` and `5`. -/
+/-- The gaps of the semigroup generated by $`3` and $`5`. -/
 private theorem numericalGaps_closure_three_five :
     (closure ({3, 5} : Set ℕ)).numericalGaps = {1, 2, 4, 7} := by
   ext n

@@ -19,35 +19,40 @@ import TauCeti.NumberTheory.Multiquadratic.Quadratic.Character
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
 import TauCeti.NumberTheory.NumberField.Quadratic.Model
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An imaginary quadratic field in which `2` splits and a given odd prime is inert
+# An imaginary quadratic field in which $`2` splits and a given odd prime is inert
 
-For every odd prime `p` there is an imaginary quadratic field `K` in which `2` splits into two
-distinct prime ideals, `p` is inert, and `p` does not divide the class number of `K`
-(`TauCeti.NumberField.exists_auxiliaryQuadraticField`). Burungale, Kobayashi and Ota use such a
-field as the auxiliary CM field of their proof of Rubin's conjecture on local units in the
-anticyclotomic tower at an inert prime [BKO21, Lemma 3.1]; there `p ≥ 5`, and the argument also
-covers `p = 3`. No such field exists for `p = 2`: if `2 𝓞 K` were both prime and a product of two
-distinct primes, cancelling it would make one factor the unit ideal.
+For every odd prime $`p` there is an imaginary quadratic field $`K` in which $`2` splits into two
+distinct prime ideals, $`p` is inert, and $`p` does not divide the class number of $`K`
+({forward}`TauCeti.NumberField.exists_auxiliaryQuadraticField`). Burungale, Kobayashi and Ota use
+such a field as the auxiliary CM field of their proof of Rubin's conjecture on local units in the
+anticyclotomic tower at an inert prime \[BKO21, Lemma 3.1\]; there $`p \ge 5`, and the argument also
+covers $`p = 3`. No such field exists for $`p = 2`: if $`2 \mathcal{O} K` were both prime and a
+product of two distinct primes, cancelling it would make one factor the unit ideal.
 
-The field is `ℚ(√(-n))` for a squarefree `n ≡ 7 (mod 8)` with `-n` a nonresidue modulo `p`. Its
-discriminant is `-n ≡ 1 (mod 8)`, so `χ_{-n}(2) = 1` and `2` splits; `χ_{-n}(p)` is the Legendre
-symbol of `-n` modulo `p`, so `p` is inert. It remains to make the class number smaller than `p`.
+The field is $`\mathbb{Q}(\sqrt{-n})` for a squarefree $`n \equiv 7 (\operatorname{mod}(8))` with
+$`-n` a nonresidue modulo $`p`. Its discriminant is $`-n \equiv 1 (\operatorname{mod}(8))`, so
+$`\chi_{-n}(2) = 1` and $`2` splits; $`\chi_{-n}(p)` is the Legendre symbol of $`-n` modulo $`p`, so
+$`p` is inert. It remains to make the class number smaller than $`p`.
 
-* For `p ≥ 37`, take a nonresidue `-a` with `0 ≤ a < p` and `0 ≤ k < 8` with `a + k p ≡ 7 (mod 8)`,
-  which exists because `p` is odd, and let `n` be the squarefree part of `a + k p`. The removed
-  square is odd and prime to `p`, so `n ≡ 7 (mod 8)`, `-n` is still a nonresidue, and `n < 8 p`.
-  The analytic class number bound `h ≤ √|D| (1 + log |D|) / π`
-  (`TauCeti.NumberField.classNumber_le_sqrt_mul_one_add_log_of_discr_ne`) then gives `h < p`.
-* For the odd primes `p < 37`, one of the fields of discriminant `-7`, `-15` and `-31`, with class
-  numbers `1`, `2` and `3` counted by reduced forms, has `p` inert.
+* For $`p \ge 37`, take a nonresidue $`-a` with $`0 \le a < p` and $`0 \le k < 8` with
+  $`a + k(p) \equiv 7 (\operatorname{mod}(8))`, which exists because $`p` is odd, and let $`n` be
+  the squarefree part of $`a + k p`. The removed square is odd and prime to $`p`, so
+  $`n \equiv 7 (\operatorname{mod}(8))`, $`-n` is still a nonresidue, and $`n < 8 p`. The analytic
+  class number bound $`h \le \sqrt{|}D| (1 + \log |D|) / \pi`
+  ({name}`TauCeti.NumberField.classNumber_le_sqrt_mul_one_add_log_of_discr_ne`) then gives $`h < p`.
+* For the odd primes $`p < 37`, one of the fields of discriminant $`-7`, $`-15` and $`-31`, with
+  class numbers $`1`, $`2` and $`3` counted by reduced forms, has $`p` inert.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_auxiliaryQuadraticField`: for every odd prime `p` there is an
-  imaginary quadratic field in which `2` splits into two distinct primes, `p` is inert, and `p`
-  does not divide the class number.
+* {forward}`TauCeti.NumberField.exists_auxiliaryQuadraticField`: for every odd prime $`p` there is
+  an imaginary quadratic field in which $`2` splits into two distinct primes, $`p` is inert, and
+  $`p` does not divide the class number.
 
 ## References
 
@@ -63,8 +68,9 @@ open NumberField.QuadraticField (isFundamentalDiscr_discr)
 
 namespace TauCeti.NumberField
 
-/-- For `37 ≤ p` and `0 < n < 8 p`, the quantity `√n (1 + log n)` is less than `π p`. Writing
-`t = √n`, the tangent line of `log` at `16` gives `log n = 2 log t ≤ 8 log 2 - 2 + t / 8`. -/
+/-- For $`37 \le p` and $`0 < n < 8 p`, the quantity $`\sqrt{n}(1 + \log n)` is less than $`\pi p`.
+Writing $`t = \sqrt{n}`, the tangent line of $`\log` at $`16` gives
+$`\log n = 2 \log t \le 8 \log 2 - 2 + t / 8`. -/
 private theorem sqrt_mul_one_add_log_lt_pi_mul {n p : ℝ} (hn : 0 < n) (hnp : n < 8 * p)
     (hp : 37 ≤ p) : √n * (1 + Real.log n) < π * p := by
   set t := √n
@@ -94,14 +100,16 @@ section Model
 
 variable (n : ℕ) [NeZero n]
 
-/-- The discriminant of `ℚ(√(-n))` is `-n` when `n` is squarefree and `n ≡ 3 (mod 4)`. -/
+/-- The discriminant of $`\mathbb{Q}(\sqrt{-n})` is $`-n` when {lean}`n` is squarefree and
+$`n \equiv 3 (\operatorname{mod}(4))`. -/
 private theorem discr_neg_eq (hsf : Squarefree n) (hn4 : n % 4 = 3) :
     discr (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) = -n :=
   QuadraticAlgebra.discr_eq_of_mod_four_eq_one (Int.squarefree_natCast.mpr hsf).neg (by omega)
 
-/-- `ℚ(√(-n))` has the properties of `exists_auxiliaryQuadraticField` as soon as `n` is squarefree
-with `n ≡ 7 (mod 8)`, `-n` is a quadratic nonresidue modulo `p`, and the class number of `ℚ(√(-n))`
-is less than `p`. -/
+/-- $`\mathbb{Q}(\sqrt{-n})` has the properties of {forward}`exists_auxiliaryQuadraticField` as soon
+as {lean}`n` is squarefree with $`n \equiv 7 (\operatorname{mod}(8))`, $`-n` is a quadratic
+nonresidue modulo {lean}`p`, and the class number of $`\mathbb{Q}(\sqrt{-n})` is less than
+{lean}`p`. -/
 private theorem exists_auxiliaryQuadraticField_of_squarefree (p : ℕ) [hp : Fact p.Prime]
     (hsf : Squarefree n) (hn8 : n % 8 = 7) (hleg : legendreSym p (-n) = -1)
     (hh : classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) < p) :
@@ -136,8 +144,8 @@ private theorem exists_auxiliaryQuadraticField_of_squarefree (p : ℕ) [hp : Fac
 
 end Model
 
-/-- For every odd prime `p` there is a squarefree `n < 8 p` with `n ≡ 7 (mod 8)` such that `-n` is
-not a square modulo `p`. -/
+/-- For every odd prime {lean}`p` there is a squarefree $`n < 8 p` with
+$`n \equiv 7 (\operatorname{mod}(8))` such that $`-n` is not a square modulo {lean}`p`. -/
 private theorem exists_squarefree_lt_not_isSquare_neg (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) :
     ∃ n : ℕ, 0 < n ∧ n < 8 * p ∧ Squarefree n ∧ n % 8 = 7 ∧ ¬ IsSquare (-(n : ZMod p)) := by
   obtain ⟨b, hb⟩ := FiniteField.exists_nonsquare (F := ZMod p) (by rwa [ZMod.ringChar_zmod_n])
@@ -172,8 +180,9 @@ private theorem exists_squarefree_lt_not_isSquare_neg (p : ℕ) [hp : Fact p.Pri
   push_cast at hm
   linear_combination hm + (r : ZMod p) ^ 2 * hc
 
-/-- For `p ≥ 37`, the class number of `ℚ(√(-n))` is less than `p` when `n < 8 p` is squarefree
-with `n ≡ 7 (mod 8)`, by the analytic bound `h ≤ √n (1 + log n) / π`. -/
+/-- For $`p \ge 37`, the class number of $`\mathbb{Q}(\sqrt{-n})` is less than {lean}`p` when
+$`n < 8 p` is squarefree with $`n \equiv 7 (\operatorname{mod}(8))`, by the analytic bound
+$`h \le \sqrt{n}(1 + \log n) / \pi`. -/
 private theorem classNumber_lt_of_lt_eight_mul (n p : ℕ) [NeZero n] (hsf : Squarefree n)
     (hn8 : n % 8 = 7) (hnp : n < 8 * p) (hp : 37 ≤ p) :
     classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) < p := by
@@ -193,8 +202,8 @@ private theorem classNumber_lt_of_lt_eight_mul (n p : ℕ) [NeZero n] (hsf : Squ
   rw [← div_lt_iff₀' Real.pi_pos] at hlt
   exact_mod_cast hbound.trans_lt hlt
 
-/-- The odd primes `p < 37`: one of `ℚ(√(-7))`, `ℚ(√(-15))` and `ℚ(√(-31))`, of class numbers
-`1`, `2` and `3`, has `p` inert. -/
+/-- The odd primes $`p < 37`: one of $`\mathbb{Q}(\sqrt{-7})`, $`\mathbb{Q}(\sqrt{-15})` and
+$`\mathbb{Q}(\sqrt{-31})`, of class numbers $`1`, $`2` and $`3`, has {lean}`p` inert. -/
 private theorem exists_auxiliaryQuadraticField_of_lt (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2)
     (hp37 : p < 37) :
     ∃ (K : Type) (_ : Field K) (_ : NumberField K),
@@ -232,9 +241,9 @@ private theorem exists_auxiliaryQuadraticField_of_lt (p : ℕ) [hp : Fact p.Prim
   · exact h15 29 (by norm_num) (by norm_num)
   · exact h7 31 (by norm_num) (by norm_num)
 
-/-- **An auxiliary imaginary quadratic field.** For every odd prime `p` there is an imaginary
-quadratic field `K` in which `2` splits into two distinct prime ideals, `p` is inert, and `p` does
-not divide the class number of `K` [BKO21, Lemma 3.1]. -/
+/-- *An auxiliary imaginary quadratic field.* For every odd prime {lean}`p` there is an imaginary
+quadratic field $`K` in which $`2` splits into two distinct prime ideals, {lean}`p` is inert, and
+{lean}`p` does not divide the class number of $`K` \[BKO21, Lemma 3.1\]. -/
 theorem exists_auxiliaryQuadraticField (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     ∃ (K : Type) (_ : Field K) (_ : NumberField K),
         finrank ℚ K = 2 ∧ IsTotallyComplex K ∧

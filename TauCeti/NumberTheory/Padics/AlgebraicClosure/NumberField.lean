@@ -10,12 +10,14 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.NumberTheory.Padics.Complex
 public import TauCeti.Data.Nat.Prime.Basic
 
-/-!
-# Realising algebraic `p`-adic numbers in one number field
+set_option doc.verso true
 
-Finitely many `p`-adic numbers algebraic over `ℚ` are images of elements of a common number
-field under embeddings into the corresponding `PadicAlgCl p`. The splitting field of the
-product of their minimal polynomials provides such a field.
+/-!
+# Realising algebraic $`p`-adic numbers in one number field
+
+Finitely many $`p`-adic numbers algebraic over $`\mathbb{Q}` are images of elements of a common
+number field under embeddings into the corresponding {name}`PadicAlgCl` of $`p`. The splitting field
+of the product of their minimal polynomials provides such a field.
 -/
 
 public section
@@ -24,9 +26,10 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- Finitely many `p`-adic numbers algebraic over `ℚ`, at distinct primes, are the images of
-elements of one number field `F` under `ℚ`-algebra maps from `F` to the algebraic closures of the
-`ℚ_[p]`: take for `F` the splitting field of the product of their minimal polynomials. -/
+/-- Finitely many $`p`-adic numbers algebraic over $`\mathbb{Q}`, at distinct primes, are the images
+of elements of one number field $`F` under $`\mathbb{Q}`-algebra maps from $`F` to the algebraic
+closures of the $`\mathbb{Q}_p`: take for $`F` the splitting field of the product of their minimal
+polynomials. -/
 theorem exists_numberField_algHom_padicAlgCl (S : Finset Nat.Primes)
     (a : (p : Nat.Primes) → ℚ_[p]) (ha : ∀ p ∈ S, IsAlgebraic ℚ (a p)) :
     ∃ (F : Type) (_ : Field F) (_ : NumberField F) (τ : (p : Nat.Primes) → F →ₐ[ℚ] PadicAlgCl p)

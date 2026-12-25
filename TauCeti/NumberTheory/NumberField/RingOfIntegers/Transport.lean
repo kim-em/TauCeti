@@ -8,41 +8,51 @@ module
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting ideals of a ring of integers along an isomorphism of fields
 
-An isomorphism of fields `e : K ≃+* L` restricts to `NumberField.RingOfIntegers.mapRingEquiv e`
-between the rings of integers, and pulling ideals back along it identifies the ideals of `𝓞 L`
-with those of `𝓞 K`.  This file records that this identification is functorial and reflects the
-zero ideal, which is what a construction transported along `e` needs in order to be well defined
-on nonzero ideals. If `e` carries a subfield `A` of `K` onto a subfield `B` of `L`, it also
-restricts to an isomorphism `𝓞 A ≃+* 𝓞 B` compatible with `mapRingEquiv e`, along which the ideal
-of `𝓞 A` under an ideal of `𝓞 K` is carried to the ideal of `𝓞 B` under its image.
+An isomorphism of fields $`e \colon K \simeq_{+*} L` restricts to $`\operatorname{mapRingEquiv}(e)`
+between the rings of integers, and pulling ideals back along it identifies the ideals of
+$`\mathcal{O} L` with those of $`\mathcal{O} K`. This file records that this identification is
+functorial and reflects the zero ideal, which is what a construction transported along $`e` needs in
+order to be well defined on nonzero ideals. If $`e` carries a subfield $`A` of $`K` onto a subfield
+$`B` of $`L`, it also restricts to an isomorphism $`\mathcal{O} A \simeq_{+*} \mathcal{O} B`
+compatible with $`\operatorname{mapRingEquiv}(e)`, along which the ideal of $`\mathcal{O} A` under
+an ideal of $`\mathcal{O} K` is carried to the ideal of $`\mathcal{O} B` under its image.
 
 ## Main results
 
-* `NumberField.RingOfIntegers.mapAlgHom_apply`, `NumberField.RingOfIntegers.mapAlgHom_injective`:
-  evaluation and injectivity of `mapAlgHom`.
-* `NumberField.RingOfIntegers.mapAlgEquiv_apply`,
-  `NumberField.RingOfIntegers.mapAlgEquiv_refl_apply`,
-  `NumberField.RingOfIntegers.mapAlgEquiv_one_apply`: evaluation and identity behavior of
-  `mapAlgEquiv`.
-* `NumberField.RingOfIntegers.mapRingEquiv_refl_apply`,
-  `NumberField.RingOfIntegers.mapRingEquiv_trans_apply`: functoriality on elements.
-* `NumberField.RingOfIntegers.mapRingEquiv_refl`, `NumberField.RingOfIntegers.mapRingEquiv_symm`,
-  `NumberField.RingOfIntegers.mapRingEquiv_trans`: the same functoriality for the bundled
+* {forward}`NumberField.RingOfIntegers.mapAlgHom_apply`,
+  {forward}`NumberField.RingOfIntegers.mapAlgHom_injective`: evaluation and injectivity of
+  {name (full := NumberField.RingOfIntegers.mapAlgHom)}`mapAlgHom`.
+* {forward}`NumberField.RingOfIntegers.mapAlgEquiv_apply`,
+  {forward}`NumberField.RingOfIntegers.mapAlgEquiv_refl_apply`,
+  {forward}`NumberField.RingOfIntegers.mapAlgEquiv_one_apply`: evaluation and identity behavior of
+  {name (full := NumberField.RingOfIntegers.mapAlgEquiv)}`mapAlgEquiv`.
+* {forward}`NumberField.RingOfIntegers.mapRingEquiv_refl_apply`,
+  {forward}`NumberField.RingOfIntegers.mapRingEquiv_trans_apply`: functoriality on elements.
+* {forward}`NumberField.RingOfIntegers.mapRingEquiv_refl`,
+  {forward}`NumberField.RingOfIntegers.mapRingEquiv_symm`,
+  {forward}`NumberField.RingOfIntegers.mapRingEquiv_trans`: the same functoriality for the bundled
   isomorphisms, including inverses.
-* `NumberField.RingOfIntegers.ringEquivOfRingEquiv_mapRingEquiv`: extending `mapRingEquiv e` from
-  the rings of integers back to their fraction fields recovers `e`.
-* `NumberField.RingOfIntegers.subfieldMapRingEquiv`: the isomorphism `𝓞 A ≃+* 𝓞 B` induced by `e`
-  when it carries a subfield `A` onto a subfield `B`, with
-  `NumberField.RingOfIntegers.algebraMap_subfieldMapRingEquiv` (compatibility with
-  `mapRingEquiv e`) and `NumberField.RingOfIntegers.subfieldMapRingEquiv_symm`.
-* `Ideal.under_map_mapRingEquiv`: the ideal of `𝓞 B` under the image of `P` is the image of the
-  ideal of `𝓞 A` under `P`.
-* `Ideal.comap_mapRingEquiv_refl`, `Ideal.comap_mapRingEquiv_trans`: functoriality on ideals.
-* `Ideal.comap_mapRingEquiv_eq_bot_iff`: the pullback is the zero ideal only for the zero ideal.
+* {forward}`NumberField.RingOfIntegers.ringEquivOfRingEquiv_mapRingEquiv`: extending
+  $`\operatorname{mapRingEquiv}(e)` from the rings of integers back to their fraction fields
+  recovers $`e`.
+* {forward}`NumberField.RingOfIntegers.subfieldMapRingEquiv`: the isomorphism
+  $`\mathcal{O} A \simeq_{+*} \mathcal{O} B` induced by $`e` when it carries a subfield $`A` onto a
+  subfield $`B`, with {forward}`NumberField.RingOfIntegers.algebraMap_subfieldMapRingEquiv`
+  (compatibility with $`\operatorname{mapRingEquiv}(e)`) and
+  {forward}`NumberField.RingOfIntegers.subfieldMapRingEquiv_symm`.
+* {forward}`Ideal.under_map_mapRingEquiv`: the ideal of $`\mathcal{O} B` under the image of $`P` is
+  the image of the ideal of $`\mathcal{O} A` under $`P`.
+* {forward}`Ideal.comap_mapRingEquiv_refl`, {forward}`Ideal.comap_mapRingEquiv_trans`: functoriality
+  on ideals.
+* {forward}`Ideal.comap_mapRingEquiv_eq_bot_iff`: the pullback is the zero ideal only for the zero
+  ideal.
 -/
 
 public section
@@ -57,8 +67,8 @@ theorem algebraMap_comp_mapRingHom (f : K →+* L) :
   ext x
   simp only [RingHom.comp_apply, ← coe_eq_algebraMap, mapRingHom_apply]
 
-/-- Restricting an algebra homomorphism `f : K →ₐ[k] L` to rings of integers acts as `f` on
-underlying field elements. -/
+/-- Restricting an algebra homomorphism {lean}`f : K →ₐ[k] L` to rings of integers acts as {lean}`f`
+on underlying field elements. -/
 @[simp]
 theorem mapAlgHom_apply {k F : Type*} [Field k] [Algebra k K] [Algebra k L]
     [FunLike F K L] [AlgHomClass F k K L] (f : F) (x : 𝓞 K) :
@@ -72,8 +82,8 @@ theorem mapAlgHom_injective {k F : Type*} [Field k] [Algebra k K] [Algebra k L]
   fun _ _ h ↦ RingOfIntegers.ext <| (RingHomClass.toRingHom f).injective <| by
     simpa only [RingOfIntegers.ext_iff, mapAlgHom_apply, RingHom.coe_coe] using h
 
-/-- Restricting an algebra equivalence `e : K ≃ₐ[k] L` to rings of integers acts as `e` on
-underlying field elements. -/
+/-- Restricting an algebra equivalence {lean}`e : K ≃ₐ[k] L` to rings of integers acts as {lean}`e`
+on underlying field elements. -/
 @[simp]
 theorem mapAlgEquiv_apply {k F : Type*} [Field k] [Algebra k K] [Algebra k L]
     [EquivLike F K L] [AlgEquivClass F k K L] (e : F) (x : 𝓞 K) :
@@ -86,14 +96,15 @@ theorem mapAlgEquiv_refl_apply {k : Type*} [Field k] [Algebra k K] (x : 𝓞 K) 
     mapAlgEquiv (AlgEquiv.refl : K ≃ₐ[k] K) x = x :=
   RingOfIntegers.ext rfl
 
-/-- The identity algebra automorphism `1 : K ≃ₐ[k] K` restricts to the identity on integers. -/
+/-- The identity algebra automorphism {lean}`1 : K ≃ₐ[k] K` restricts to the identity on integers.
+-/
 @[simp]
 theorem mapAlgEquiv_one_apply {k : Type*} [Field k] [Algebra k K] (x : 𝓞 K) :
     mapAlgEquiv (1 : K ≃ₐ[k] K) x = x :=
   RingOfIntegers.ext rfl
 
-/-- As a ring hom, the restriction `mapRingEquiv e` of a ring isomorphism is the restriction
-`mapRingHom e` of the underlying ring hom. -/
+/-- As a ring hom, the restriction {lean}`mapRingEquiv e` of a ring isomorphism is the restriction
+$`\operatorname{mapRingHom}(e)` of the underlying ring hom. -/
 @[simp]
 theorem mapRingEquiv_toRingHom (e : K ≃+* L) :
     (mapRingEquiv e : 𝓞 K →+* 𝓞 L) = mapRingHom (e : K →+* L) :=
@@ -112,8 +123,9 @@ theorem mapRingEquiv_trans_apply (e : K ≃+* L) (e' : L ≃+* M) (x : 𝓞 K) :
   RingOfIntegers.ext rfl
 
 /-- The identity isomorphism of fields restricts to the identity isomorphism of the ring of
-integers. This is not a simp lemma: `mapRingEquiv_refl_apply` is the simp form, and rewriting the
-bundled isomorphism would take `Ideal.comap_mapRingEquiv_refl` out of simp normal form. -/
+integers. This is not a simp lemma: {name}`mapRingEquiv_refl_apply` is the simp form, and rewriting
+the bundled isomorphism would take {forward}`Ideal.comap_mapRingEquiv_refl` out of simp normal form.
+-/
 theorem mapRingEquiv_refl : mapRingEquiv (RingEquiv.refl K) = RingEquiv.refl (𝓞 K) :=
   RingEquiv.ext mapRingEquiv_refl_apply
 
@@ -123,14 +135,14 @@ theorem mapRingEquiv_symm (e : K ≃+* L) : (mapRingEquiv e).symm = mapRingEquiv
   RingEquiv.ext fun _ ↦ RingOfIntegers.ext rfl
 
 /-- Restricting to integers is compatible with composing isomorphisms of fields, as bundled
-isomorphisms. This is not a simp lemma: `mapRingEquiv_trans_apply` is the simp form, which
+isomorphisms. This is not a simp lemma: {name}`mapRingEquiv_trans_apply` is the simp form, which
 rewrites in the opposite direction. -/
 theorem mapRingEquiv_trans (e : K ≃+* L) (e' : L ≃+* M) :
     mapRingEquiv (e.trans e') = (mapRingEquiv e).trans (mapRingEquiv e') :=
   RingEquiv.ext fun x ↦ (mapRingEquiv_trans_apply e e' x).symm
 
-/-- Extending `mapRingEquiv e` from the rings of integers back to their fraction fields recovers
-`e`. -/
+/-- Extending {lean}`mapRingEquiv e` from the rings of integers back to their fraction fields
+recovers {lean}`e`. -/
 @[simp]
 theorem ringEquivOfRingEquiv_mapRingEquiv [IsFractionRing (𝓞 K) K] [IsFractionRing (𝓞 L) L]
     (e : K ≃+* L) :
@@ -140,23 +152,23 @@ theorem ringEquivOfRingEquiv_mapRingEquiv [IsFractionRing (𝓞 K) K] [IsFractio
   ext x
   exact IsFractionRing.ringEquivOfRingEquiv_algebraMap (K := K) (L := L) (mapRingEquiv e) x
 
-/-- The isomorphism of rings of integers of subfields `A` of `K` and `B` of `L` induced by an
-isomorphism `e : K ≃+* L` carrying `A` onto `B`. -/
+/-- The isomorphism of rings of integers of subfields {lean}`A` of {lean}`K` and {lean}`B` of
+{lean}`L` induced by an isomorphism {lean}`e : K ≃+* L` carrying {lean}`A` onto {lean}`B`. -/
 noncomputable def subfieldMapRingEquiv (e : K ≃+* L) {A : Subfield K} {B : Subfield L}
     (h : A.map (e : K →+* L) = B) : 𝓞 A ≃+* 𝓞 B :=
   mapRingEquiv <| e.restrict A B fun x ↦ by
     rw [← h, Subfield.mem_map]
     exact ⟨fun hx ↦ ⟨x, hx, rfl⟩, fun ⟨y, hy, hyx⟩ ↦ e.injective hyx ▸ hy⟩
 
-/-- `subfieldMapRingEquiv e h` acts as `e` on underlying field elements. -/
+/-- {lean}`subfieldMapRingEquiv e h` acts as {lean}`e` on underlying field elements. -/
 @[simp]
 theorem subfieldMapRingEquiv_apply (e : K ≃+* L) {A : Subfield K} {B : Subfield L}
     (h : A.map (e : K →+* L) = B) (x : 𝓞 A) :
     ((subfieldMapRingEquiv e h x : B) : L) = e ((x : A) : K) :=
   (rfl)
 
-/-- `subfieldMapRingEquiv e h` is compatible with `mapRingEquiv e` along the inclusions of the
-rings of integers of the subfields. -/
+/-- {lean}`subfieldMapRingEquiv e h` is compatible with {lean}`mapRingEquiv e` along the inclusions
+of the rings of integers of the subfields. -/
 @[simp]
 theorem algebraMap_subfieldMapRingEquiv (e : K ≃+* L) {A : Subfield K} {B : Subfield L}
     (h : A.map (e : K →+* L) = B) (x : 𝓞 A) :
@@ -164,7 +176,7 @@ theorem algebraMap_subfieldMapRingEquiv (e : K ≃+* L) {A : Subfield K} {B : Su
       mapRingEquiv e (algebraMap (𝓞 A) (𝓞 K) x) :=
   (rfl)
 
-/-- The inverse of `subfieldMapRingEquiv e h` is the same construction for `e.symm`. -/
+/-- The inverse of {lean}`subfieldMapRingEquiv e h` is the same construction for {lean}`e.symm`. -/
 theorem subfieldMapRingEquiv_symm (e : K ≃+* L) {A : Subfield K} {B : Subfield L}
     (h : A.map (e : K →+* L) = B) (h' : B.map (e.symm : L →+* K) = A) :
     (subfieldMapRingEquiv e h).symm = subfieldMapRingEquiv e.symm h' :=
@@ -184,7 +196,7 @@ theorem comap_mapRingEquiv_refl (I : Ideal (𝓞 K)) :
   ext x
   rw [Ideal.mem_comap, RingHom.coe_coe, RingOfIntegers.mapRingEquiv_refl_apply]
 
-/-- Pulling back along `e` and then `e'` is pulling back along `e.trans e'`. -/
+/-- Pulling back along {lean}`e` and then {lean}`e'` is pulling back along {lean}`e.trans e'`. -/
 theorem comap_mapRingEquiv_trans (I : Ideal (𝓞 M)) (e : K ≃+* L) (e' : L ≃+* M) :
     Ideal.comap (RingOfIntegers.mapRingEquiv e : 𝓞 K →+* 𝓞 L)
         (Ideal.comap (RingOfIntegers.mapRingEquiv e' : 𝓞 L →+* 𝓞 M) I) =
@@ -200,8 +212,9 @@ theorem comap_mapRingEquiv_eq_bot_iff (I : Ideal (𝓞 L)) (e : K ≃+* L) :
   rw [← Ideal.map_symm]
   exact Ideal.map_eq_bot_iff_of_injective (RingOfIntegers.mapRingEquiv e).symm.injective
 
-/-- If `e : K ≃+* L` carries a subfield `A` onto a subfield `B`, the ideal of `𝓞 B` under the
-image of an ideal `P` of `𝓞 K` is the image of the ideal of `𝓞 A` under `P`. -/
+/-- If {lean}`e : K ≃+* L` carries a subfield {lean}`A` onto a subfield {lean}`B`, the ideal of
+{lean}`𝓞 B` under the image of an ideal {lean}`P` of {lean}`𝓞 K` is the image of the ideal of
+{lean}`𝓞 A` under {lean}`P`. -/
 theorem under_map_mapRingEquiv (e : K ≃+* L) {A : Subfield K} {B : Subfield L}
     (h : A.map (e : K →+* L) = B) (P : Ideal (𝓞 K)) :
     (P.map (RingOfIntegers.mapRingEquiv e : 𝓞 K →+* 𝓞 L)).under (𝓞 B) =

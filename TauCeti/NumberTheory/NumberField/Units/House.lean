@@ -8,39 +8,47 @@ module
 public import Mathlib.NumberTheory.NumberField.House
 public import TauCeti.NumberTheory.NumberField.Units.Basic
 public import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The house of a unit and exponent bounds
 
-Let `K` be a number field of degree `d` and `u` a unit of `𝓞 K`. Since `|N(u)| = 1` and every
-conjugate of `u` has absolute value at most `house u`, every conjugate of `u` also has absolute
-value at least `house u ^ (-(d - 1))`. Hence `|log ‖σ u‖| ≤ (d - 1) * log (house u)` for every
-complex embedding `σ`, and the logarithmic embedding of `u` has sup norm at most
-`2 * (d - 1) * log (house u)`. When `d ≥ 2`, some conjugate of `u` is at most
-`house u ^ (-1 / (d - 1))` in absolute value.
+Let $`K` be a number field of degree $`d` and $`u` a unit of $`\mathcal{O} K`. Since $`|N(u)| = 1`
+and every conjugate of $`u` has absolute value at most $`\operatorname{house}(u)`, every conjugate
+of $`u` also has absolute value at least $`\operatorname{house}(u)^{-(d - 1)}`. Hence
+$`|\log \|\sigma(u)\|| \le (d - 1) \cdot \log(\operatorname{house}(u))` for every complex embedding
+$`\sigma`, and the logarithmic embedding of $`u` has sup norm at most
+$`2 \cdot (d - 1) \cdot \log(\operatorname{house}(u))`. When $`d \ge 2`, some conjugate of $`u` is
+at most $`\operatorname{house}(u)^{-1 / (d - 1)}` in absolute value.
 
-For a family `u` of `rank K` units of maximal rank, a unit `x = ζ * ∏ j, u j ^ e j` with `ζ` a
-root of unity has its exponent vector `e` equal to the coordinates of the logarithmic embedding
-of `x` on the basis `basisOfIsMaxRank`
-(`TauCeti.NumberField.Units.basisOfIsMaxRank_repr_logEmbedding`). Writing `κ(u)` for the operator
-norm of this coordinate map with respect to the sup norms, every exponent is therefore bounded by
-`2 * (d - 1) * κ(u) * log (house x)`. This converts upper bounds for the house of a unit into
-bounds for its exponents, which is how unit equations are reduced to finitely many cases.
+For a family $`u` of $`\operatorname{rank} K` units of maximal rank, a unit
+$`x = \zeta \cdot \prod_j u(j)^{e(j)}` with $`\zeta` a root of unity has its exponent vector $`e`
+equal to the coordinates of the logarithmic embedding of $`x` on the basis
+{name (full := NumberField.Units.basisOfIsMaxRank)}`basisOfIsMaxRank`
+({name}`TauCeti.NumberField.Units.basisOfIsMaxRank_repr_logEmbedding`). Writing $`\kappa(u)` for the
+operator norm of this coordinate map with respect to the sup norms, every exponent is therefore
+bounded by $`2 \cdot (d - 1) \cdot \kappa(u) \cdot \log(\operatorname{house}(x))`. This converts
+upper bounds for the house of a unit into bounds for its exponents, which is how unit equations are
+reduced to finitely many cases.
 
 ## Main results
 
-* `Units.inv_house_pow_le_norm_embedding`: every conjugate of a unit `u` has absolute value at
-  least `(house u ^ (d - 1))⁻¹`.
-* `Units.abs_log_norm_embedding_le`: `|log ‖σ u‖| ≤ (d - 1) * log (house u)`.
-* `Units.exists_norm_embedding_le_house_rpow`: for `d ≥ 2`, some conjugate of `u` has absolute
-  value at most `house u ^ (-1 / (d - 1))`.
-* `Units.norm_logEmbedding_le_mul_log_house`: `‖logEmbedding u‖ ≤ 2 * (d - 1) * log (house u)`.
-* `TauCeti.NumberField.Units.abs_le_mul_log_house_of_eq_mul_prod_zpow`: the exponent bound
-  `|e j| ≤ 2 * (d - 1) * κ(u) * log (house x)`.
+* {forward}`Units.inv_house_pow_le_norm_embedding`: every conjugate of a unit $`u` has absolute
+  value at least $`(\operatorname{house}(u)^{d - 1})^{-1}`.
+* {forward}`Units.abs_log_norm_embedding_le`:
+  $`|\log \|\sigma(u)\|| \le (d - 1) \cdot \log(\operatorname{house}(u))`.
+* {forward}`Units.exists_norm_embedding_le_house_rpow`: for $`d \ge 2`, some conjugate of $`u` has
+  absolute value at most $`\operatorname{house}(u)^{-1 / (d - 1)}`.
+* {forward}`Units.norm_logEmbedding_le_mul_log_house`:
+  $`\|\operatorname{logEmbedding}(u)\| \le 2 \cdot (d - 1) \cdot \log(\operatorname{house}(u))`.
+* {forward}`TauCeti.NumberField.Units.abs_le_mul_log_house_of_eq_mul_prod_zpow`: the exponent bound
+  $`|e(j)| \le 2 \cdot (d - 1) \cdot \kappa(u) \cdot \log(\operatorname{house}(x))`.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Lemma 5.9 and the proof of Theorem 5.12, pp. 91–95.
 -/
 
@@ -54,21 +62,21 @@ namespace Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The house of a unit is at least `1`. -/
+/-- The house of a unit is at least $`1`. -/
 theorem one_le_house (u : (𝓞 K)ˣ) : 1 ≤ house (u : K) :=
   one_le_house_of_isIntegral (RingOfIntegers.isIntegral_coe _) (NumberField.Units.coe_ne_zero u)
 
-/-- Every conjugate of a unit `u` of a number field of degree `d` has absolute value at least
-`(house u ^ (d - 1))⁻¹`, since `|N(u)| = 1` and the other `d - 1` conjugates are at most
-`house u` in absolute value. -/
+/-- Every conjugate of a unit {lean}`u` of a number field of degree $`d` has absolute value at least
+$`(\operatorname{house}(u)^{d - 1})^{-1}`, since $`|N(u)| = 1` and the other $`d - 1` conjugates are
+at most $`\operatorname{house}(u)` in absolute value. -/
 theorem inv_house_pow_le_norm_embedding (u : (𝓞 K)ˣ) (σ : K →+* ℂ) :
     (house (u : K) ^ (finrank ℚ K - 1))⁻¹ ≤ ‖σ u‖ := by
   have h : 1 ≤ ‖σ u‖ * house (u : K) ^ (finrank ℚ K - 1) := by
     simpa [← Rat.norm_cast_real, ← Rat.cast_abs] using norm_norm_le_norm_mul_house_pow (u : K) σ
   rwa [inv_le_iff_one_le_mul₀ (pow_pos (zero_lt_one.trans_le (one_le_house u)) _)]
 
-/-- For a unit `u` of a number field of degree `d` and every complex embedding `σ`,
-`|log ‖σ u‖| ≤ (d - 1) * log (house u)`. -/
+/-- For a unit {lean}`u` of a number field of degree $`d` and every complex embedding {lean}`σ`,
+$`|\log \|\sigma(u)\|| \le (d - 1) \cdot \log(\operatorname{house}(u))`. -/
 theorem abs_log_norm_embedding_le (u : (𝓞 K)ˣ) (σ : K →+* ℂ) :
     |Real.log ‖σ u‖| ≤ (finrank ℚ K - 1 : ℝ) * Real.log (house (u : K)) := by
   have hH := one_le_house u
@@ -96,9 +104,9 @@ theorem abs_log_norm_embedding_le (u : (𝓞 K)ˣ) (σ : K →+* ℂ) :
             le_mul_of_one_le_left hL (by linarith)
   exact abs_le.mpr ⟨hlow, hup⟩
 
-/-- In a number field of degree `d ≥ 2`, every unit `u` has a conjugate of absolute value at most
-`house u ^ (-1 / (d - 1))`: the product of the `d - 1` conjugates other than the largest one is
-`(house u)⁻¹`. -/
+/-- In a number field of degree $`d \ge 2`, every unit {lean}`u` has a conjugate of absolute value
+at most $`\operatorname{house}(u)^{-1 / (d - 1)}`: the product of the $`d - 1` conjugates other than
+the largest one is {lean}`(house (u : K))⁻¹`. -/
 theorem exists_norm_embedding_le_house_rpow (u : (𝓞 K)ˣ) (hd : 2 ≤ finrank ℚ K) :
     ∃ σ : K →+* ℂ, ‖σ u‖ ≤ house (u : K) ^ (-1 / (finrank ℚ K - 1 : ℝ)) := by
   classical
@@ -137,8 +145,8 @@ theorem exists_norm_embedding_le_house_rpow (u : (𝓞 K)ˣ) (hd : 2 ≤ finrank
   exact lt_irrefl _ this
 
 open scoped Classical in
-/-- The logarithmic embedding of a unit `u` of a number field of degree `d` has sup norm at most
-`2 * (d - 1) * log (house u)`. -/
+/-- The logarithmic embedding of a unit {lean}`u` of a number field of degree $`d` has sup norm at
+most $`2 \cdot (d - 1) \cdot \log(\operatorname{house}(u))`. -/
 theorem norm_logEmbedding_le_mul_log_house (u : (𝓞 K)ˣ) :
     ‖logEmbedding K (Additive.ofMul u)‖ ≤
       2 * (finrank ℚ K - 1 : ℝ) * Real.log (house (u : K)) := by
@@ -162,10 +170,11 @@ namespace TauCeti.NumberField.Units
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **Exponent bound for units.** Let `u` be a family of units of maximal rank in a number field
-of degree `d`, and let `κ(u)` be the operator norm, for the sup norms, of the coordinate map of
-`basisOfIsMaxRank`. If `x = ζ * ∏ j, u j ^ e j` with `ζ` a root of unity, then
-`|e j| ≤ 2 * (d - 1) * κ(u) * log (house x)` for every `j`. -/
+/-- *Exponent bound for units.* Let {lean}`u` be a family of units of maximal rank in a number field
+of degree $`d`, and let $`\kappa(u)` be the operator norm, for the sup norms, of the coordinate map
+of {name}`basisOfIsMaxRank`. If {lean}`x = ζ * ∏ j, u j ^ e j` with {lean}`ζ` a root of unity, then
+$`|e(j)| \le 2 \cdot (d - 1) \cdot \kappa(u) \cdot \log(\operatorname{house}(x))` for every
+{lean}`j`. -/
 theorem abs_le_mul_log_house_of_eq_mul_prod_zpow {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) {x ζ : (𝓞 K)ˣ} (hζ : ζ ∈ torsion K) {e : Fin (rank K) → ℤ}
     (hx : x = ζ * ∏ j, u j ^ e j) (j : Fin (rank K)) :

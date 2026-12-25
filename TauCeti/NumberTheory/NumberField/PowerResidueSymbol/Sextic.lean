@@ -15,12 +15,14 @@ set_option doc.verso true
 /-!
 # Sextic residue characters at composite moduli
 
-For a number field containing the sixth roots of unity, `Ideal.sexticResidueSymbol 𝔞 ι` is the
-sextic character modulo $`\mathfrak{a}` with values transported by $`\iota`. In particular, given a
-complex embedding of the Eisenstein integers, take $`\mathfrak{a} = \operatorname{span}\{c\}` to obtain $`\chi_c`.
-Indexing by the ideal makes the symbol independent of the choice of generator. Its domain is the
-residue ring, so numerator multiplicativity is {name}`map_mul`. For $`\mathfrak{a} \ne \bot`, the
-character can be passed to `gaussSum` once a `Fintype (𝓞 K ⧸ 𝔞)` instance is supplied.
+For a number field containing the sixth roots of unity, {forward}`Ideal.sexticResidueSymbol`
+applied to $`\mathfrak{a}` and $`\iota` is the sextic character modulo $`\mathfrak{a}` with values
+transported by $`\iota`. In particular, given a complex embedding of the Eisenstein integers, take
+$`\mathfrak{a} = (c)`, the {name}`Ideal.span` of $`\{c\}`, to obtain $`\chi_c`. Indexing by the
+ideal makes the symbol independent of the choice of generator. Its domain is the residue ring, so
+numerator multiplicativity is {name}`map_mul`. For $`\mathfrak{a} \ne \bot`, the character can be
+passed to [gaussSum][gaussSum] once a {name}`Fintype` instance on $`\mathcal{O}_K / \mathfrak{a}`
+is supplied.
 
 The square and cube are the cubic and quadratic characters when the modulus is prime to six.
 These are equalities of {name}`MulChar`s: even the zeroth and sixth powers take value zero on
@@ -29,6 +31,8 @@ nonunits. This convention matters when decomposing Gauss sums into local factors
 ## Reference
 
 OpenAI, _The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8_, §4.1.
+
+[gaussSum]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/GaussSum.html#gaussSum
 -/
 
 public section

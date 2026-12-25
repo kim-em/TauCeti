@@ -10,39 +10,45 @@ public import Mathlib.NumberTheory.NumberField.Units.Regulator
 public import TauCeti.LinearAlgebra.Matrix.Determinant.ZeroRowSum
 public import TauCeti.Logic.Equiv.Sum
 public import TauCeti.NumberTheory.NumberField.SUnits.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The S-regulator
 
-Let `S` be a finite set of finite places of a number field `K`. A family `ε : ι → S.unit K` is a
-fundamental system of `S`-units if, together with the torsion, it generates the `S`-units and it
-has `NumberField.Units.rank K + #S` members. The imported lattice API identifies fundamental
-systems with the families whose `S`-logarithmic images form a `ℤ`-basis of the `S`-unit lattice
-`TauCeti.NumberField.SUnit.unitLattice S`.
+Let $`S` be a finite set of finite places of a number field $`K`. A family $`\varepsilon` of
+$`S`-units of $`K` indexed by $`\iota` is a fundamental system of $`S`-units if, together with the
+torsion, it generates the $`S`-units and it has {name}`NumberField.Units.rank` of $`K` plus $`\#S`
+members. The imported lattice API identifies fundamental systems with the families whose
+$`S`-logarithmic images form a $`\mathbb{Z}`-basis of the $`S`-unit lattice
+{name}`TauCeti.NumberField.SUnit.unitLattice` of $`S`.
 
-The `S`-regulator is the covolume of the `S`-unit lattice. It is positive, and for any fundamental
-system `ε` and any infinite place `w'` it is the absolute value of the determinant of the square
-matrix of weighted logarithms of the `ε i` at the places of `S` and the infinite places other
-than `w'`. The choice of `w'` does not matter because the product formula makes the rows of the
-full matrix of weighted logarithms, over all places in `S` and at infinity, sum to zero. For
-`S = ∅` the `S`-regulator is the regulator of `K`.
+The $`S`-regulator is the covolume of the $`S`-unit lattice. It is positive, and for any fundamental
+system $`\varepsilon` and any infinite place $`w'` it is the absolute value of the determinant of
+the square matrix of weighted logarithms of the $`\varepsilon i` at the places of $`S` and the
+infinite places other than $`w'`. The choice of $`w'` does not matter because the product formula
+makes the rows of the full matrix of weighted logarithms, over all places in $`S` and at infinity,
+sum to zero. For $`S = \emptyset` the $`S`-regulator is the regulator of $`K`.
 
 ## Main definitions and results
 
-* `TauCeti.NumberField.SUnit.regulator`: the `S`-regulator, with
-  `TauCeti.NumberField.SUnit.regulator_pos` and `TauCeti.NumberField.SUnit.regulator_ne_zero`.
-* `TauCeti.NumberField.SUnit.regulator_eq_abs_det`: the determinant formula for the
-  `S`-regulator, the `S`-analogue of Mathlib's `NumberField.Units.regulator_eq_det`.
-* `TauCeti.NumberField.SUnit.regulator_empty`: the `∅`-regulator is the regulator of `K`.
+* {forward}`TauCeti.NumberField.SUnit.regulator`: the $`S`-regulator, with
+  {forward}`TauCeti.NumberField.SUnit.regulator_pos` and
+  {forward}`TauCeti.NumberField.SUnit.regulator_ne_zero`.
+* {forward}`TauCeti.NumberField.SUnit.regulator_eq_abs_det`: the determinant formula for the
+  $`S`-regulator, the $`S`-analogue of Mathlib's {name}`NumberField.Units.regulator_eq_det`.
+* {forward}`TauCeti.NumberField.SUnit.regulator_empty`: the $`\emptyset`-regulator is the regulator
+  of $`K`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
-  §1.5 (the `S`-unit theorem 1.5.13).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
+  §1.5 (the $`S`-unit theorem 1.5.13).
 
 The definitions and the determinant formula are modelled on Mathlib's regulator of a number field,
-`NumberField.Units.regulator` and `NumberField.Units.regulator_eq_det` in
-`Mathlib.NumberTheory.NumberField.Units.Regulator`, by Xavier Roblot.
+{name}`NumberField.Units.regulator` and {name}`NumberField.Units.regulator_eq_det` in
+{module}`Mathlib.NumberTheory.NumberField.Units.Regulator`, by Xavier Roblot.
 -/
 
 public section
@@ -59,20 +65,20 @@ variable {K : Type*} [Field K] [NumberField K] (S : Finset (HeightOneSpectrum (�
 /-! ### The S-regulator -/
 
 open Classical in
-/-- The `S`-regulator is the covolume of the `S`-unit lattice. -/
+/-- The {lean}`S`-regulator is the covolume of the {lean}`S`-unit lattice. -/
 def regulator : ℝ := ZLattice.covolume (unitLattice S)
 
 open Classical in
-/-- The defining covolume formula for the `S`-regulator. -/
+/-- The defining covolume formula for the {lean}`S`-regulator. -/
 theorem regulator_def : regulator S = ZLattice.covolume (unitLattice S) :=
   (rfl)
 
-/-- The `S`-regulator is positive. -/
+/-- The {lean}`S`-regulator is positive. -/
 theorem regulator_pos : 0 < regulator S := by
   classical
   exact ZLattice.covolume_pos _ _
 
-/-- The `S`-regulator is nonzero. -/
+/-- The {lean}`S`-regulator is nonzero. -/
 theorem regulator_ne_zero : regulator S ≠ 0 :=
   (regulator_pos S).ne'
 
@@ -80,8 +86,9 @@ theorem regulator_ne_zero : regulator S ≠ 0 :=
 
 variable {S}
 
-/-- The full matrix of weighted logarithms of a family of `S`-units: the row of `ε i` lists
-`mult w * log (w (ε i))` at the infinite places `w` and `log ‖ε i‖_v` at the places `v ∈ S`. -/
+/-- The full matrix of weighted logarithms of a family of {lean}`S`-units: the row of
+$`\varepsilon i` lists $`\operatorname{mult}(w) \cdot \log(w(\varepsilon(i)))` at the infinite
+places $`w` and $`\log \|\varepsilon i\|_v` at the places $`v \in S`. -/
 private def fullLogMatrix {ι : Type*} (ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
     Matrix ι (InfinitePlace K ⊕ S) ℝ :=
   Matrix.of fun i ↦ Sum.elim (fun w ↦ (w.mult : ℝ) * Real.log (w ((ε i : Kˣ) : K)))
@@ -94,9 +101,10 @@ private theorem sum_fullLogMatrix {ι : Type*}
   rw [Fintype.sum_sum_type]
   exact sum_mult_mul_log_add_sum_log_finitePlace S (ε i)
 
-/-- The square matrix of weighted logarithms of a family of `S`-units, without the column of the
-infinite place `w'`: the row of `ε i` lists `mult w * log (w (ε i))` at the infinite places
-`w ≠ w'` and `log ‖ε i‖_v` at the places `v ∈ S`, in the order given by `e`. -/
+/-- The square matrix of weighted logarithms of a family of {lean}`S`-units, without the column of
+the infinite place {lean}`w'`: the row of $`\varepsilon i` lists
+$`\operatorname{mult}(w) \cdot \log(w(\varepsilon(i)))` at the infinite places $`w \ne w'` and
+$`\log \|\varepsilon i\|_v` at the places $`v \in S`, in the order given by {lean}`e`. -/
 private def logMatrix {ι : Type*} (ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K)
     (w' : InfinitePlace K) (e : ι ≃ ({w // w ≠ w'} ⊕ S)) : Matrix ι ι ℝ :=
   Matrix.of fun i k ↦ Sum.elim (fun w : {w // w ≠ w'} ↦
@@ -117,7 +125,7 @@ private theorem logMatrix_eq {ι : Type*} (ε : ι → (S : Set (HeightOneSpectr
       (fun v : S ↦ Real.log (FinitePlace.mk v.val ((ε i : Kˣ) : K))) (e k) :=
   rfl
 
-/-- Deleting the column of the infinite place `w'` from the full matrix of weighted logarithms
+/-- Deleting the column of the infinite place {lean}`w'` from the full matrix of weighted logarithms
 gives the matrix of the determinant formula. -/
 private theorem fullLogMatrix_submatrix {ι : Type*}
     (ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K) (w' : InfinitePlace K)
@@ -127,13 +135,15 @@ private theorem fullLogMatrix_submatrix {ι : Type*}
   ext i k
   rcases hk : e k with w | v <;> simp [fullLogMatrix, logMatrix_apply, hk]
 
-/-- **The determinant formula for the `S`-regulator.** For a family `ε` of `S`-units that, together
-with the torsion subgroup, generates the `S`-units, an infinite place `w'` and any identification
-`e` of `ι` with the places of `S` and the infinite places other than `w'`, the `S`-regulator is the
-absolute value of the determinant of the matrix whose `i`-th row lists `mult w * log (w (ε i))` at
-the infinite places `w ≠ w'` and `log ‖ε i‖_v` at the places `v ∈ S`, in the order given by `e`.
-The family `ε` is then a fundamental system, its cardinality being forced by `e`. This is the
-`S`-analogue of Mathlib's `NumberField.Units.regulator_eq_det`. -/
+/-- *The determinant formula for the {lean}`S`-regulator.* For a family {lean}`ε` of {lean}`S`-units
+that, together with the torsion subgroup, generates the {lean}`S`-units, an infinite place
+{lean}`w'` and any identification {lean}`e` of {lean}`ι` with the places of {lean}`S` and the
+infinite places other than {lean}`w'`, the {lean}`S`-regulator is the absolute value of the
+determinant of the matrix whose $`i`-th row lists
+$`\operatorname{mult}(w) \cdot \log(w(\varepsilon(i)))` at the infinite places $`w \ne w'` and
+$`\log \|\varepsilon i\|_v` at the places $`v \in S`, in the order given by {lean}`e`. The family
+{lean}`ε` is then a fundamental system, its cardinality being forced by {lean}`e`. This is the
+{lean}`S`-analogue of Mathlib's {name}`NumberField.Units.regulator_eq_det`. -/
 theorem regulator_eq_abs_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → (S : Set (HeightOneSpectrum (𝓞 K))).unit K}
     (hε : Subgroup.closure (Set.range ε) ⊔
@@ -164,7 +174,7 @@ theorem regulator_eq_abs_det {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [h₀, ← fullLogMatrix_submatrix, ← fullLogMatrix_submatrix]
   exact Matrix.abs_det_submatrix_eq_of_sum_eq_zero _ (sum_fullLogMatrix ε) _ _
 
-/-- The `S`-regulator of the empty set of places is the regulator of `K`. -/
+/-- The $`S`-regulator of the empty set of places is the regulator of {lean}`K`. -/
 theorem regulator_empty : regulator (∅ : Finset (HeightOneSpectrum (𝓞 K))) =
     NumberField.Units.regulator K := by
   classical

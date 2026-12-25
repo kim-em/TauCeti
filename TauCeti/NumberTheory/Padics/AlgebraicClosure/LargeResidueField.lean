@@ -14,33 +14,42 @@ import TauCeti.Analysis.Polynomial.ExpGrowth
 import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.RootsOfUnity
 import TauCeti.RingTheory.RootsOfUnity.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient rings with a large residue field
 
-Adjoining a primitive `(p ^ k - 1)`-th root of unity to a finite Galois extension `K₀` of `ℚ_[p]`
-inside `PadicAlgCl p` multiplies the degree over `ℚ_[p]` by at most `k` and produces a residue
-field with at least `p ^ k - 1` elements. Because the ramification index `addVal O.val p` of a
-coefficient ring `O` is bounded above by the degree of any finite extension containing it, while
-`p ^ k` grows exponentially in `k`, cofinally many coefficient rings have residue field arbitrarily
-large compared with any affine function of their ramification index.
+Adjoining a primitive $`(p^k - 1)`-th root of unity to a finite Galois extension $`K_0` of
+$`\mathbb{Q}_p` inside {name}`PadicAlgCl` $`p` multiplies the degree over $`\mathbb{Q}_p` by at
+most $`k` and produces a residue field with at least $`p^k - 1` elements. Because the ramification
+index $`\operatorname{addVal}(O, p)` of a coefficient ring $`O` is bounded above by the degree of
+any finite extension containing it, while $`p^k` grows exponentially in $`k`, cofinally many
+coefficient rings have residue field arbitrarily large compared with any affine function of their
+ramification index.
 
 ## Main results
 
-* `TauCeti.PadicAlgCl.CoeffRing.frequently_lt_natCard_residueField`: for any `c b : ℕ`, cofinally
-  many coefficient rings `O : CoeffRing p` satisfy
-  `c * addVal O.val (p : O.val) + b < Nat.card (ResidueField O.val)`.
+* {forward}`TauCeti.PadicAlgCl.CoeffRing.frequently_lt_natCard_residueField`: for any
+  $`c b : \mathbb{N}`, cofinally many coefficient rings $`O` in {name}`TauCeti.PadicAlgCl.CoeffRing`
+  $`p` satisfy
+  $`c \cdot \operatorname{addVal}(O, p) + b < \operatorname{Nat.card}(\operatorname{ResidueField}(O))`.
 
 ## Provenance
 
-Adapted from `New.Selmer.exists_mul_add_one_lt_pow_sub_one` and
-`New.Selmer.frequently_lt_card_residueField` in
-`grh/src/Lib/General/NumberTheory/LargeResidueField.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), unified onto `TauCeti.PadicAlgCl.CoeffRing`,
-`IsPrimitiveRoot.le_natCard_residueField`, and
-`TauCeti.PadicAlgCl.natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`, and generalized to
-arbitrary affine offsets `b : ℕ`.
+Adapted from the source's auxiliary lemma and
+the source's main theorem on large residue fields in
+[grh/src/Lib/General/NumberTheory/LargeResidueField.lean][LargeResidueField] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), unified onto {name}`TauCeti.PadicAlgCl.CoeffRing`,
+{name}`IsPrimitiveRoot.le_natCard_residueField`, and
+{name}`TauCeti.PadicAlgCl.natDegree_minpoly_dvd_of_pow_prime_pow_sub_one_eq_one`, and generalized to
+arbitrary affine offsets $`b : \mathbb{N}`.
+
+[LargeResidueField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,8 +60,10 @@ open IntermediateField IsDiscreteValuationRing IsLocalRing Module
 
 namespace TauCeti.PadicAlgCl.CoeffRing
 
-/-- For every `c b : ℕ` and every coefficient ring `O₀ : CoeffRing p`, there is a coefficient ring
-`O ≥ O₀` whose residue field has more than `c * addVal O.val p + b` elements. -/
+/-- For every $`c b : \mathbb{N}` and every coefficient ring $`O_0` in {lean}`CoeffRing p`, there is
+a coefficient ring $`O \ge O_0` whose residue field has more than
+$`c \cdot \operatorname{addVal}(O, p) + b` elements.
+-/
 theorem frequently_lt_natCard_residueField (p : ℕ) [Fact p.Prime] (c b : ℕ) :
     ∃ᶠ O : CoeffRing p in Filter.atTop,
       c * addVal O.val (p : O.val) + b < Nat.card (ResidueField O.val) := by

@@ -11,44 +11,48 @@ public import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The infinite places of a quadratic field `ℚ(√d)`
+# The infinite places of a quadratic field $`\mathbb{Q}(\sqrt{d})`
 
-The signature of `ℚ(√d)` is read off the sign of `d`: for `d < 0` the field is totally complex
-and for `0 ≤ d` it is totally real. Both are special cases of the generic square-root criteria
-`NumberField.isTotallyComplex_of_sq_ratCast_of_neg` and
-`NumberField.isTotallyReal_of_sq_ratCast_of_nonneg`, applied to the generator `θ` with `θ² = d`.
-Total reality needs the generator hypothesis as well, since a real square root only forces the
-embeddings fixed on `ℚ(θ)` to be real. Combining them,
-`NumberField.isTotallyComplex_iff_neg_of_sq_ratCast` shows that `ℚ(√d)` is totally complex exactly
-when `d < 0`, both for a presented field and for the model `QuadraticAlgebra ℚ a 0` of a nonsquare
-rational `a`.
+The signature of $`\mathbb{Q}(\sqrt{d})` is read off the sign of $`d`: for $`d < 0` the field is
+totally complex and for $`0 \le d` it is totally real. Both are special cases of the generic
+square-root criteria {name}`NumberField.isTotallyComplex_of_sq_ratCast_of_neg` and
+{name}`NumberField.isTotallyReal_of_sq_ratCast_of_nonneg`, applied to the generator $`\theta` with
+$`\theta^2 = d`. Total reality needs the generator hypothesis as well, since a real square root only
+forces the embeddings fixed on $`\mathbb{Q}(\theta)` to be real. Combining them,
+{name}`NumberField.isTotallyComplex_iff_neg_of_sq_ratCast` shows that $`\mathbb{Q}(\sqrt{d})` is
+totally complex exactly when $`d < 0`, both for a presented field and for the model
+{forward_lean}`QuadraticAlgebra ℚ a 0` of a nonsquare rational $`a`.
 
-A field of degree two with two distinct real embeddings `v₁ ≠ v₂` has no further real
-embeddings, so an element is totally positive exactly when it is positive at `v₁` and at `v₂`.
+A field of degree two with two distinct real embeddings $`v_1 \ne v_2` has no further real
+embeddings, so an element is totally positive exactly when it is positive at $`v_1` and at $`v_2`.
 
-An imaginary quadratic field, a totally complex field of degree `2`, has a single infinite place,
-the place of either of its two complex embeddings `σ`. Hence its norm and trace are read off `σ`:
-`|N(x)| = |σ x|²` and `Tr x = 2 Re (σ x)`.
+An imaginary quadratic field, a totally complex field of degree $`2`, has a single infinite place,
+the place of either of its two complex embeddings $`\sigma`. Hence its norm and trace are read off
+$`\sigma`: $`|N(x)| = |\sigma(x)|^2` and $`\operatorname{Tr}(x) = 2 \operatorname{Re}(\sigma(x))`.
 
 ## Main results
 
-* `NumberField.isTotallyComplex_of_minpoly_eq_X_sq_sub_C_of_neg`.
-* `NumberField.isTotallyReal_of_minpoly_eq_X_sq_sub_C_of_nonneg`.
-* `NumberField.isTotallyComplex_iff_neg_of_minpoly_eq_X_sq_sub_C`: `ℚ(θ)` with `θ² = d` is totally
-  complex exactly when `d < 0`.
-* `NumberField.exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top_of_isTotallyComplex`: an imaginary
-  quadratic field has a presentation with negative squarefree radicand.
-* `QuadraticAlgebra.isTotallyComplex_iff`: `QuadraticAlgebra ℚ a 0` is totally complex exactly
-  when `a < 0`.
-* `NumberField.eq_or_eq_of_finrank_eq_two`, `NumberField.isTotallyPositive_iff_of_finrank_eq_two`:
-  a field of degree two with distinct real embeddings `v₁ ≠ v₂` has no other real embeddings, and
-  an element is totally positive exactly when it is positive at `v₁` and at `v₂`.
-* `TauCeti.NumberField.infinitePlace_eq_mk_of_finrank_eq_two`: an imaginary quadratic field has a
-  single infinite place.
-* `TauCeti.NumberField.abs_norm_eq_norm_sq_of_finrank_eq_two`,
-  `TauCeti.NumberField.trace_eq_two_mul_re_of_finrank_eq_two`: the norm and the trace of an
+* {forward}`NumberField.isTotallyComplex_of_minpoly_eq_X_sq_sub_C_of_neg`.
+* {forward}`NumberField.isTotallyReal_of_minpoly_eq_X_sq_sub_C_of_nonneg`.
+* {forward}`NumberField.isTotallyComplex_iff_neg_of_minpoly_eq_X_sq_sub_C`: $`\mathbb{Q}(\theta)`
+  with $`\theta^2 = d` is totally complex exactly when $`d < 0`.
+* {forward}`NumberField.exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top_of_isTotallyComplex`: an
+  imaginary quadratic field has a presentation with negative squarefree radicand.
+* {forward}`QuadraticAlgebra.isTotallyComplex_iff`: {forward_lean}`QuadraticAlgebra ℚ a 0` is
+  totally complex exactly when $`a < 0`.
+* {forward}`NumberField.eq_or_eq_of_finrank_eq_two`,
+  {forward}`NumberField.isTotallyPositive_iff_of_finrank_eq_two`: a field of degree two with
+  distinct real embeddings $`v_1 \ne v_2` has no other real embeddings, and an element is totally
+  positive exactly when it is positive at $`v_1` and at $`v_2`.
+* {forward}`TauCeti.NumberField.infinitePlace_eq_mk_of_finrank_eq_two`: an imaginary quadratic field
+  has a single infinite place.
+* {forward}`TauCeti.NumberField.abs_norm_eq_norm_sq_of_finrank_eq_two`,
+  {forward}`TauCeti.NumberField.trace_eq_two_mul_re_of_finrank_eq_two`: the norm and the trace of an
   imaginary quadratic field through a complex embedding.
 -/
 
@@ -60,32 +64,34 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **An imaginary quadratic field is totally complex.** Any number field `K` containing an
-algebraic integer `θ` with `minpoly ℤ θ = X² - d` and `d < 0` is totally complex — in particular the
-imaginary quadratic field `ℚ(√d)`. -/
+/-- *An imaginary quadratic field is totally complex.* Any number field {lean}`K` containing an
+algebraic integer {lean}`θ` with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` and
+$`d < 0` is totally complex — in particular the imaginary quadratic field $`\mathbb{Q}(\sqrt{d})`.
+-/
 theorem isTotallyComplex_of_minpoly_eq_X_sq_sub_C_of_neg (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hd : d < 0) : IsTotallyComplex K :=
   isTotallyComplex_of_sq_ratCast_of_neg (x := (θ : K)) (r := (d : ℚ))
     (coe_gen_sq_ratCast hmin) (by exact_mod_cast hd)
 
-/-- **A real quadratic field is totally real.** A number field `K` generated over `ℚ` by an
-algebraic integer `θ` with `minpoly ℤ θ = X² - d` and `0 ≤ d` is totally real — in particular
-the real quadratic field `ℚ(√d)`. -/
+/-- *A real quadratic field is totally real.* A number field {lean}`K` generated over $`\mathbb{Q}`
+by an algebraic integer {lean}`θ` with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` and
+$`0 \le d` is totally real — in particular the real quadratic field $`\mathbb{Q}(\sqrt{d})`. -/
 theorem isTotallyReal_of_minpoly_eq_X_sq_sub_C_of_nonneg (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hd : 0 ≤ d) : IsTotallyReal K :=
   isTotallyReal_of_sq_ratCast_of_nonneg (x := (θ : K)) (r := (d : ℚ))
     (coe_gen_sq_ratCast hmin) hgen (by exact_mod_cast hd)
 
-/-- **A quadratic field `ℚ(√d)` is imaginary exactly when `d < 0`.** For a number field generated
-by an algebraic integer `θ` with `minpoly ℤ θ = X² - d`, total complexity is equivalent to the
+/-- *A quadratic field $`\mathbb{Q}(\sqrt{d})` is imaginary exactly when $`d < 0`.* For a number
+field generated by an algebraic integer {lean}`θ` with
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d`, total complexity is equivalent to the
 negativity of the radicand. -/
 theorem isTotallyComplex_iff_neg_of_minpoly_eq_X_sq_sub_C (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : IsTotallyComplex K ↔ d < 0 := by
   rw [isTotallyComplex_iff_neg_of_sq_ratCast (coe_gen_sq_ratCast hmin) hgen, Int.cast_lt_zero]
 
-/-- **Imaginary quadratic fields have negative squarefree radicands.** A totally complex number
-field of degree `2` over `ℚ` is generated by an algebraic integer `θ` with minimal polynomial
-`X² - d` for a negative squarefree integer `d`. -/
+/-- *Imaginary quadratic fields have negative squarefree radicands.* A totally complex number field
+of degree $`2` over $`\mathbb{Q}` is generated by an algebraic integer $`\theta` with minimal
+polynomial $`X^2 - d` for a negative squarefree integer $`d`. -/
 theorem exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top_of_isTotallyComplex [IsTotallyComplex K]
     (hK : Module.finrank ℚ K = 2) :
     ∃ (θ : 𝓞 K) (d : ℤ), minpoly ℤ θ = X ^ 2 - C d ∧ Algebra.adjoin ℚ {(θ : K)} = ⊤ ∧
@@ -94,8 +100,8 @@ theorem exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top_of_isTotallyComplex [IsTo
   exact ⟨θ, d, hmin, hgen, hd,
     (isTotallyComplex_iff_neg_of_minpoly_eq_X_sq_sub_C hmin hgen).mp inferInstance⟩
 
-/-- A field of degree two over `ℚ` with two distinct real embeddings `v₁ ≠ v₂` has no other real
-embeddings. -/
+/-- A field of degree two over $`\mathbb{Q}` with two distinct real embeddings $`v_1 \ne v_2` has no
+other real embeddings. -/
 theorem eq_or_eq_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) {v₁ v₂ : K →+* ℝ} (hv : v₁ ≠ v₂)
     (φ : K →+* ℝ) : φ = v₁ ∨ φ = v₂ := by
   -- Composed with `ℝ → ℂ`, the three embeddings would be distinct complex embeddings of `K`, of
@@ -108,8 +114,8 @@ theorem eq_or_eq_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) {v₁ v₂ : 
   rw [Embeddings.card, hK] at h3
   exact lt_irrefl _ h3
 
-/-- In a field of degree two over `ℚ` with distinct real embeddings `v₁ ≠ v₂`, an element is
-totally positive exactly when it is positive at `v₁` and at `v₂`. -/
+/-- In a field of degree two over $`\mathbb{Q}` with distinct real embeddings $`v_1 \ne v_2`, an
+element is totally positive exactly when it is positive at {lean}`v₁` and at {lean}`v₂`. -/
 theorem isTotallyPositive_iff_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) {v₁ v₂ : K →+* ℝ}
     (hv : v₁ ≠ v₂) {x : K} : IsTotallyPositive x ↔ 0 < v₁ x ∧ 0 < v₂ x := by
   refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ isTotallyPositive_iff.2 fun w hw ↦ ?_⟩
@@ -128,23 +134,23 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] [NumberField K] [IsTotallyComplex K]
 
 /-- An imaginary quadratic field has a single infinite place: every infinite place is the place of
-either complex embedding `σ`. -/
+either complex embedding {lean}`σ`. -/
 theorem infinitePlace_eq_mk_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) (σ : K →+* ℂ)
     (w : InfinitePlace K) : w = InfinitePlace.mk σ := by
   refine Fintype.card_le_one_iff.mp ?_ _ _
   rw [card_eq_nrRealPlaces_add_nrComplexPlaces, IsTotallyComplex.nrRealPlaces_eq_zero,
     nrComplexPlaces_eq_one_of_finrank_eq_two hK]
 
-/-- In an imaginary quadratic field the absolute value of the norm of `x` is `|σ x|²`, for either
-complex embedding `σ`. -/
+/-- In an imaginary quadratic field the absolute value of the norm of {lean}`x` is $`|\sigma(x)|^2`,
+for either complex embedding {lean}`σ`. -/
 theorem abs_norm_eq_norm_sq_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) (σ : K →+* ℂ)
     (x : K) : |(Algebra.norm ℚ x : ℝ)| = ‖σ x‖ ^ 2 := by
   rw [← Rat.cast_abs, ← prod_eq_abs_norm, Fintype.prod_eq_single (InfinitePlace.mk σ)
     fun w hw ↦ (hw (infinitePlace_eq_mk_of_finrank_eq_two hK σ w)).elim, apply,
     IsTotallyComplex.mult_eq]
 
-/-- In an imaginary quadratic field the trace of `x` is `2 Re (σ x)`, for either complex
-embedding `σ`. -/
+/-- In an imaginary quadratic field the trace of {lean}`x` is $`2 \operatorname{Re}(\sigma(x))`, for
+either complex embedding {lean}`σ`. -/
 theorem trace_eq_two_mul_re_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) (σ : K →+* ℂ)
     (x : K) : (Algebra.trace ℚ K x : ℝ) = 2 * (σ x).re := by
   classical
@@ -157,9 +163,9 @@ end TauCeti.NumberField
 
 namespace QuadraticAlgebra
 
-/-- **The model `ℚ(√a)` is imaginary exactly when `a < 0`.** For a nonsquare rational `a`, the
-number field `QuadraticAlgebra ℚ a 0`, generated by `ω` with `ω² = a`, is totally complex exactly
-when `a` is negative. -/
+/-- *The model $`\mathbb{Q}(\sqrt{a})` is imaginary exactly when $`a < 0`.* For a nonsquare rational
+{lean}`a`, the number field {lean}`QuadraticAlgebra ℚ a 0`, generated by $`\omega` with
+$`\omega^2 = a`, is totally complex exactly when {lean}`a` is negative. -/
 @[simp] theorem isTotallyComplex_iff {a : ℚ} [Fact (¬ IsSquare a)] :
     IsTotallyComplex (QuadraticAlgebra ℚ a 0) ↔ a < 0 := by
   have hω : (ω : QuadraticAlgebra ℚ a 0) ^ 2 = algebraMap ℚ _ a := by

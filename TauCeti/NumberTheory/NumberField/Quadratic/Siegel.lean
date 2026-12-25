@@ -19,46 +19,57 @@ import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.Quadratic.Model
 import TauCeti.NumberTheory.NumberField.Quadratic.Radicand
 import TauCeti.NumberTheory.QuadraticOrder.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lower bound and finiteness for class numbers of imaginary quadratic fields
 
-For every `ε > 0` there is `C > 0` such that every imaginary quadratic field `K` has class number
-`h(K) ≥ C |disc K| ^ (1 / 2 - ε)` (`TauCeti.NumberField.imaginary_classNumber_lower_bound`). This
-combines Siegel's theorem `L(1, χ_D) ≥ c |D| ^ (-ε)`
-(`TauCeti.Multiquadratic.quadratic_LFunction_siegel`), applied to the quadratic character `χ_D` of
-the discriminant `D` of `K` at its level `|D|`, with the class number formula in the form
-`h ≥ √|D| L(1, χ_D) / π` (`TauCeti.NumberField.sqrt_mul_LFunction_one_re_div_le_classNumber`).
+For every $`\varepsilon > 0` there is $`C > 0` such that every imaginary quadratic field $`K` has
+class number $`h(K) \ge C |\operatorname{disc}(K)|^{1/2 - \varepsilon}`
+({forward}`TauCeti.NumberField.imaginary_classNumber_lower_bound`). This combines Siegel's theorem
+$`L(1, \chi_D) \ge c |D|^{-\varepsilon}`
+({name}`TauCeti.Multiquadratic.quadratic_LFunction_siegel`), applied to the quadratic character
+$`\chi_D` of the discriminant $`D` of $`K` at its level $`|D|`, with the class number formula in the
+form $`h \ge \sqrt{|}D| L(1, \chi_D) / \pi`
+({name}`TauCeti.NumberField.sqrt_mul_LFunction_one_re_div_le_classNumber`).
 
-Taking `ε = 1 / 4` bounds the discriminant of an imaginary quadratic field in terms of its class
-number (`TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`). The bounds are
-ineffective, because the constant in Siegel's theorem is. From this follow divergence
-`classNumber K → ∞` as `|discr K| → ∞` and finiteness of imaginary quadratic fields up to
-isomorphism, of negative squarefree radicands, and of negative fundamental discriminants with
-bounded or prescribed class number.
+Taking $`\varepsilon = 1 / 4` bounds the discriminant of an imaginary quadratic field in terms of
+its class number ({forward}`TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`). The
+bounds are ineffective, because the constant in Siegel's theorem is. From this follow divergence
+$`\operatorname{classNumber}(K) \to \infty` as $`|\operatorname{discr}(K)| \to \infty` and
+finiteness of imaginary quadratic fields up to isomorphism, of negative squarefree radicands, and of
+negative fundamental discriminants with bounded or prescribed class number.
 
 ## Main results
 
-* `TauCeti.NumberField.imaginary_classNumber_lower_bound`: `h(K) ≥ C |disc K| ^ (1 / 2 - ε)`.
-* `TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`: for every `B` there is `C` with
-  `|disc K| ≤ C` whenever `h(K) ≤ B`.
-* `TauCeti.NumberField.exists_le_classNumber_of_le_abs_discr`: `h(K) → ∞` as `|disc K| → ∞`.
-* `TauCeti.NumberField.finite_neg_squarefree_of_classNumber_le` and
-  `TauCeti.NumberField.finite_neg_squarefree_of_classNumber_eq`: finiteness of negative squarefree
-  radicands `d` with `classNumber ℚ(√d) ≤ B` or `= B`.
-* `TauCeti.NumberField.exists_finset_neg_squarefree_algEquiv_of_classNumber_le`: exact finite
-  classification of imaginary quadratic fields with `h(K) ≤ B` by negative squarefree radicands.
-* `TauCeti.NumberField.finite_neg_isFundamentalDiscr_of_classNumber_le` and
-  `TauCeti.NumberField.finite_neg_isFundamentalDiscr_of_classNumber_eq`: finiteness of negative
-  fundamental discriminants `D` with `classNumber ℚ(√D) ≤ B` or `= B`.
-* `TauCeti.NumberField.finite_neg_discr_of_classNumber_le` and
-  `TauCeti.NumberField.finite_neg_discr_of_classNumber_eq`: finiteness of negative discriminants of
-  abstract quadratic fields `K : Type u` with bounded or prescribed class number.
+* {forward}`TauCeti.NumberField.imaginary_classNumber_lower_bound`:
+  $`h(K) \ge C |\operatorname{disc}(K)|^{1/2 - \varepsilon}`.
+* {forward}`TauCeti.NumberField.imaginary_discr_bounded_of_classNumber_le`: for every $`B` there is
+  $`C` with $`|\operatorname{disc}(K)| \le C` whenever $`h(K) \le B`.
+* {forward}`TauCeti.NumberField.exists_le_classNumber_of_le_abs_discr`: $`h(K) \to \infty` as
+  $`|\operatorname{disc}(K)| \to \infty`.
+* {forward}`TauCeti.NumberField.finite_neg_squarefree_of_classNumber_le` and
+  {forward}`TauCeti.NumberField.finite_neg_squarefree_of_classNumber_eq`: finiteness of negative
+  squarefree radicands $`d` with $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{d})) \le B` or
+  $`= B`.
+* {forward}`TauCeti.NumberField.exists_finset_neg_squarefree_algEquiv_of_classNumber_le`: exact
+  finite classification of imaginary quadratic fields with $`h(K) \le B` by negative squarefree
+  radicands.
+* {forward}`TauCeti.NumberField.finite_neg_isFundamentalDiscr_of_classNumber_le` and
+  {forward}`TauCeti.NumberField.finite_neg_isFundamentalDiscr_of_classNumber_eq`: finiteness of
+  negative fundamental discriminants $`D` with
+  $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{D})) \le B` or $`= B`.
+* {forward}`TauCeti.NumberField.finite_neg_discr_of_classNumber_le` and
+  {forward}`TauCeti.NumberField.finite_neg_discr_of_classNumber_eq`: finiteness of negative
+  discriminants of abstract quadratic fields $`K` in universe $`u` with bounded or prescribed class
+  number.
 
 ## References
 
-* C. L. Siegel, *Über die Classenzahl quadratischer Zahlkörper*, Acta Arith. 1 (1935), 83–86.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 21.
+* C. L. Siegel, _Über die Classenzahl quadratischer Zahlkörper_, Acta Arith. 1 (1935), 83–86.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 21.
 -/
 
 public section
@@ -70,9 +81,9 @@ namespace TauCeti.NumberField
 
 universe u
 
-/-- **Siegel's lower bound for class numbers.** For every `ε > 0` there is `C > 0` such that every
-imaginary quadratic field `K` has class number at least `C |disc K| ^ (1 / 2 - ε)`. The constant is
-ineffective. -/
+/-- *Siegel's lower bound for class numbers.* For every $`\varepsilon > 0` there is $`C > 0` such
+that every imaginary quadratic field $`K` has class number at least
+$`C |\operatorname{disc}(K)|^{1/2 - \varepsilon}`. The constant is ineffective. -/
 theorem imaginary_classNumber_lower_bound {ε : ℝ} (hε : 0 < ε) :
     ∃ C > 0, ∀ (K : Type u) [Field K] [NumberField K] [IsTotallyComplex K], finrank ℚ K = 2 →
       C * |(discr K : ℝ)| ^ (1 / 2 - ε) ≤ classNumber K := by
@@ -95,9 +106,9 @@ theorem imaginary_classNumber_lower_bound {ε : ℝ} (hε : 0 < ε) :
         gcongr
     _ ≤ classNumber K := sqrt_mul_LFunction_one_re_div_le_classNumber hK
 
-/-- **Discriminants of bounded class number are bounded.** For every `B` there is `C` such that
-every imaginary quadratic field `K` with class number at most `B` has `|disc K| ≤ C`. The bound is
-ineffective. -/
+/-- *Discriminants of bounded class number are bounded.* For every {lean}`B` there is $`C` such that
+every imaginary quadratic field $`K` with class number at most {lean}`B` has
+$`|\operatorname{disc}(K)| \le C`. The bound is ineffective. -/
 theorem imaginary_discr_bounded_of_classNumber_le (B : ℕ) :
     ∃ C : ℝ, ∀ (K : Type u) [Field K] [NumberField K] [IsTotallyComplex K], finrank ℚ K = 2 →
       classNumber K ≤ B → |(discr K : ℝ)| ≤ C := by
@@ -114,9 +125,9 @@ theorem imaginary_discr_bounded_of_classNumber_le (B : ℕ) :
         norm_num
     _ ≤ (B / C) ^ 4 := by gcongr
 
-/-- **Divergence of the imaginary quadratic class number.** For every `B : ℕ` there exists `C : ℝ`
-such that every totally complex quadratic number field `K : Type u` with `C ≤ |discr K|` satisfies
-`B ≤ classNumber K`. -/
+/-- *Divergence of the imaginary quadratic class number.* For every $`B : \mathbb{N}` there exists
+$`C : \mathbb{R}` such that every totally complex quadratic number field $`K` in universe $`u` with
+$`C \le |\operatorname{discr}(K)|` satisfies $`B \le \operatorname{classNumber}(K)`. -/
 theorem exists_le_classNumber_of_le_abs_discr (B : ℕ) :
     ∃ C : ℝ, ∀ (K : Type u) [Field K] [NumberField K] [IsTotallyComplex K],
       finrank ℚ K = 2 → C ≤ |(discr K : ℝ)| → B ≤ classNumber K := by
@@ -145,9 +156,9 @@ private theorem neg_le_ceil_of_classNumber_le {B : ℕ} {C : ℝ}
       (le_max_left C 0).trans (by simpa using Nat.le_ceil (max C 0))
   exact_mod_cast hle
 
-/-- **Finiteness of negative squarefree radicands with bounded class number.** For every `B : ℕ`,
-only finitely many negative squarefree integers `d` satisfy
-`classNumber (QuadraticAlgebra ℚ d 0) ≤ B`. -/
+/-- *Finiteness of negative squarefree radicands with bounded class number.* For every
+$`B : \mathbb{N}`, only finitely many negative squarefree integers $`d` satisfy
+$`\operatorname{classNumber}(\operatorname{QuadraticAlgebra}(\mathbb{Q}, d, 0)) \le B`. -/
 theorem finite_neg_squarefree_of_classNumber_le (B : ℕ) :
     {d : ℤ | d < 0 ∧ Squarefree d ∧
       ∃ (_ : Fact (¬ IsSquare d)), classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) ≤ B}.Finite := by
@@ -162,20 +173,22 @@ theorem finite_neg_squarefree_of_classNumber_le (B : ℕ) :
   have hM := neg_le_ceil_of_classNumber_le hC hneg hdiscr hB
   exact ⟨by omega, hneg.le⟩
 
-/-- **Finite fibers of the imaginary quadratic class number on radicands.** For every `B : ℕ`,
-only finitely many negative squarefree integers `d` satisfy
-`classNumber (QuadraticAlgebra ℚ d 0) = B`. -/
+/-- *Finite fibers of the imaginary quadratic class number on radicands.* For every
+$`B : \mathbb{N}`, only finitely many negative squarefree integers $`d` satisfy
+$`\operatorname{classNumber}(\operatorname{QuadraticAlgebra}(\mathbb{Q}, d, 0)) = B`. -/
 theorem finite_neg_squarefree_of_classNumber_eq (B : ℕ) :
     {d : ℤ | d < 0 ∧ Squarefree d ∧
       ∃ (_ : Fact (¬ IsSquare d)), classNumber (QuadraticAlgebra ℚ (d : ℚ) 0) = B}.Finite :=
   (finite_neg_squarefree_of_classNumber_le B).subset
     fun _ ⟨hneg, hsf, hns, hB⟩ ↦ ⟨hneg, hsf, hns, hB.le⟩
 
-/-- **Finiteness of imaginary quadratic fields of bounded class number up to isomorphism.** For
-every `B : ℕ` there exists a finite set `S` consisting precisely of the negative squarefree
-integers `d` with `classNumber (QuadraticAlgebra ℚ d 0) ≤ B`, such that every totally complex
-quadratic number field `K : Type u` with `classNumber K ≤ B` is `ℚ`-isomorphic to
-`QuadraticAlgebra ℚ d 0` for some `d ∈ S`. -/
+/-- *Finiteness of imaginary quadratic fields of bounded class number up to isomorphism.* For every
+$`B : \mathbb{N}` there exists a finite set $`S` consisting precisely of the negative squarefree
+integers $`d` with
+$`\operatorname{classNumber}(\operatorname{QuadraticAlgebra}(\mathbb{Q}, d, 0)) \le B`, such that
+every totally complex quadratic number field $`K` in universe $`u` with
+$`\operatorname{classNumber}(K) \le B` is $`\mathbb{Q}`-isomorphic to
+{forward_lean}`QuadraticAlgebra ℚ d 0` for some $`d \in S`. -/
 theorem exists_finset_neg_squarefree_algEquiv_of_classNumber_le (B : ℕ) :
     ∃ S : Finset ℤ,
       (∀ d : ℤ, d ∈ S ↔ d < 0 ∧ Squarefree d ∧
@@ -193,9 +206,9 @@ theorem exists_finset_neg_squarefree_algEquiv_of_classNumber_le (B : ℕ) :
     exact hB
   exact ⟨d, hfin.mem_toFinset.mpr ⟨hneg, hsf, hns, hB'⟩, ⟨φ⟩⟩
 
-/-- **Finiteness of negative fundamental discriminants with bounded class number.** For every
-`B : ℕ`, only finitely many negative fundamental discriminants `D` satisfy
-`classNumber (QuadraticAlgebra ℚ D 0) ≤ B`. -/
+/-- *Finiteness of negative fundamental discriminants with bounded class number.* For every
+$`B : \mathbb{N}`, only finitely many negative fundamental discriminants $`D` satisfy
+$`\operatorname{classNumber}(\operatorname{QuadraticAlgebra}(\mathbb{Q}, D, 0)) \le B`. -/
 theorem finite_neg_isFundamentalDiscr_of_classNumber_le (B : ℕ) :
     {D : ℤ | D < 0 ∧ Int.IsFundamentalDiscr D ∧
       ∃ (_ : Fact (¬ IsSquare D)), classNumber (QuadraticAlgebra ℚ (D : ℚ) 0) ≤ B}.Finite := by
@@ -207,18 +220,19 @@ theorem finite_neg_isFundamentalDiscr_of_classNumber_le (B : ℕ) :
   have hDM := neg_le_ceil_of_classNumber_le hC hneg hdiscr hB
   exact ⟨by omega, hneg.le⟩
 
-/-- **Finite fibers of the imaginary quadratic class number on fundamental discriminants.** For
-every `B : ℕ`, only finitely many negative fundamental discriminants `D` satisfy
-`classNumber (QuadraticAlgebra ℚ D 0) = B`. -/
+/-- *Finite fibers of the imaginary quadratic class number on fundamental discriminants.* For
+every $`B : \mathbb{N}`, only finitely many negative fundamental discriminants $`D` satisfy
+$`\operatorname{classNumber}(\operatorname{QuadraticAlgebra}(\mathbb{Q}, D, 0)) = B`. -/
 theorem finite_neg_isFundamentalDiscr_of_classNumber_eq (B : ℕ) :
     {D : ℤ | D < 0 ∧ Int.IsFundamentalDiscr D ∧
       ∃ (_ : Fact (¬ IsSquare D)), classNumber (QuadraticAlgebra ℚ (D : ℚ) 0) = B}.Finite :=
   (finite_neg_isFundamentalDiscr_of_classNumber_le B).subset
     fun _ ⟨hneg, hD, hns, hB⟩ ↦ ⟨hneg, hD, hns, hB.le⟩
 
-/-- **Finiteness of negative discriminants of imaginary quadratic fields of bounded class number.**
-For every `B : ℕ`, only finitely many negative integers `D` arise as `discr K` for a quadratic
-number field `K : Type u` with `classNumber K ≤ B`. -/
+/-- *Finiteness of negative discriminants of imaginary quadratic fields of bounded class number.*
+For every $`B : \mathbb{N}`, only finitely many negative integers $`D` arise as
+$`\operatorname{discr}(K)` for a quadratic number field $`K` in universe $`u` with
+$`\operatorname{classNumber}(K) \le B`. -/
 theorem finite_neg_discr_of_classNumber_le (B : ℕ) :
     {D : ℤ | D < 0 ∧
       ∃ (K : Type u) (_ : Field K) (_ : NumberField K),
@@ -234,9 +248,9 @@ theorem finite_neg_discr_of_classNumber_le (B : ℕ) :
   subst hDK
   exact ⟨hneg, hfd, hns, heq ▸ hB⟩
 
-/-- **Finite fibers of the imaginary quadratic class number on discriminants.** For every `B : ℕ`,
-only finitely many negative integers `D` arise as `discr K` for a quadratic number field
-`K : Type u` with `classNumber K = B`. -/
+/-- *Finite fibers of the imaginary quadratic class number on discriminants.* For every
+$`B : \mathbb{N}`, only finitely many negative integers $`D` arise as $`\operatorname{discr}(K)` for
+a quadratic number field $`K` in universe $`u` with $`\operatorname{classNumber}(K) = B`. -/
 theorem finite_neg_discr_of_classNumber_eq (B : ℕ) :
     {D : ℤ | D < 0 ∧
       ∃ (K : Type u) (_ : Field K) (_ : NumberField K),

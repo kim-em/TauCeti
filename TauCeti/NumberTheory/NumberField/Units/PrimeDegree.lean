@@ -8,21 +8,24 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import TauCeti.NumberTheory.NumberField.Units.Basic
 import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of a number field of prime degree
 
 In a number field of prime degree, a non-torsion unit lies in no proper subfield, since a unit
-with rational value is torsion, and therefore generates `K` over `ℚ`. This is what lets a
-statement about integral primitive elements of `K` apply to every non-torsion unit when the
+with rational value is torsion, and therefore generates $`K` over $`\mathbb{Q}`. This is what lets a
+statement about integral primitive elements of $`K` apply to every non-torsion unit when the
 degree is prime.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.adjoin_eq_top_of_finrank_prime`: in prime degree, a non-torsion
-  unit generates `K` over `ℚ`.
-* `TauCeti.NumberField.Units.finrank_prime_of_rank_eq_one_of_isReal`: a number field of unit rank
-  one with a real place has prime degree.
+* {forward}`TauCeti.NumberField.Units.adjoin_eq_top_of_finrank_prime`: in prime degree, a
+  non-torsion unit generates $`K` over $`\mathbb{Q}`.
+* {forward}`TauCeti.NumberField.Units.finrank_prime_of_rank_eq_one_of_isReal`: a number field of
+  unit rank one with a real place has prime degree.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace TauCeti.NumberField.Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Prime degree makes a competing unit a generator.** In a number field of prime degree, a
-non-torsion unit generates `K` over `ℚ`. -/
+/-- *Prime degree makes a competing unit a generator.* In a number field of prime degree, a
+non-torsion unit generates {lean}`K` over $`\mathbb{Q}`. -/
 theorem adjoin_eq_top_of_finrank_prime (hp : Nat.Prime (Module.finrank ℚ K)) {v : (𝓞 K)ˣ}
     (hv : v ∉ torsion K) : Algebra.adjoin ℚ {((v : 𝓞 K) : K)} = ⊤ := by
   -- A field of prime degree has no proper subfield, and a non-torsion unit is not rational.
@@ -47,7 +50,7 @@ theorem adjoin_eq_top_of_finrank_prime (hp : Nat.Prime (Module.finrank ℚ K)) {
     IsAlgebraic.of_finite ℚ x).mp h
 
 /-- A number field of unit rank one with a real infinite place has prime degree: it has two
-infinite places, one of them real, so its degree is `2` or `3`. -/
+infinite places, one of them real, so its degree is $`2` or $`3`. -/
 theorem finrank_prime_of_rank_eq_one_of_isReal (hr : rank K = 1) {w : InfinitePlace K}
     (hw : w.IsReal) : Nat.Prime (Module.finrank ℚ K) := by
   have hcard := card_eq_nrRealPlaces_add_nrComplexPlaces (K := K)

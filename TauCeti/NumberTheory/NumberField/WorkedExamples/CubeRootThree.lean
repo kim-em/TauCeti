@@ -17,21 +17,26 @@ import TauCeti.NumberTheory.NumberField.Index.PureCubic
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.RingTheory.Polynomial.Eisenstein.Basic
 
+set_option doc.verso true
+
 /-!
 # The wildly ramified cubic field of discriminant −243
 
-Let θ be a root of `X³ − 3`. Dedekind's index criterion at 3 gives
-`𝓞 ℚ(θ) = ℤ[θ]`, so the polynomial discriminant is the field discriminant.
-The identity `(3) = (θ)³` and the norm of `(θ)` determine the unique prime
-above 3 and its ramification index and residue degree.
+Let θ be a root of $`X^3 - 3`. Dedekind's index criterion at 3 gives
+$`\mathcal{O} \mathbb{Q}(\theta) = \mathbb{Z}[\theta]`, so the polynomial discriminant is the field
+discriminant. The identity $`(3) = (\theta)^3` and the norm of $`(\theta)` determine the unique
+prime above 3 and its ramification index and residue degree.
 
 This field contributes to the count of cubic fields totally ramified at 3 once the strict
 bound on the absolute discriminant exceeds 243.
 
 ## Provenance
 
-This formalisation adapts Xiangmiao Yin’s [discriminant proof](https://github.com/SmwYin/XYin/blob/7cd0cf07c987ce49a78c99d7a625ebdb27491d1b/XYin/NFIL/NumberField/FieldExamples/CubeRootThree/Discriminant.lean#L31-L72)
-and [prime factorisation proof](https://github.com/SmwYin/XYin/blob/7cd0cf07c987ce49a78c99d7a625ebdb27491d1b/XYin/NFIL/NumberField/FieldExamples/CubeRootThree/PrimeSplitting.lean#L32-L106) from `SmwYin/XYin`.
+This formalisation adapts Xiangmiao Yin’s [discriminant
+proof](https://github.com/SmwYin/XYin/blob/7cd0cf07c987ce49a78c99d7a625ebdb27491d1b/XYin/NFIL/NumberField/FieldExamples/CubeRootThree/Discriminant.lean#L31-L72)
+and [prime factorisation
+proof](https://github.com/SmwYin/XYin/blob/7cd0cf07c987ce49a78c99d7a625ebdb27491d1b/XYin/NFIL/NumberField/FieldExamples/CubeRootThree/PrimeSplitting.lean#L32-L106)
+from [SmwYin/XYin](https://github.com/SmwYin/XYin).
 -/
 
 public section

@@ -10,46 +10,53 @@ public import TauCeti.NumberTheory.Padics.Complex.GaloisAction
 
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 import TauCeti.NumberTheory.Padics.Complex.TateTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted-stable subspaces of `ℂ_p^ι`
+# Twisted-stable subspaces of $`\mathbb{C}_p^{\iota}`
 
-Let `G_{ℚ_p} = Gal(PadicAlgCl p / ℚ_p)` act on `ℂ_p`, let `χ` be the cyclotomic character, and let
-`u : ι → ℤ` be weights on a finite set `ι`. Then `G_{ℚ_p}` acts semilinearly on `ℂ_p^ι` by
-`g ⋆ a = (χ(g) ^ u i · g(a i))_i`: this is the direct sum of the Tate twists `ℂ_p(u i)`.
+Let $`G_{\mathbb{Q}_p} = \operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` act on
+$`\mathbb{C}_p`, let $`\chi` be the cyclotomic character, and let $`u : \iota \to \mathbb{Z}` be
+weights on a finite set $`\iota`. Then $`G_{\mathbb{Q}_p}` acts semilinearly on
+$`\mathbb{C}_p^{\iota}` by $`g \star a = (\chi(g)^{u(i)} \cdot g(a(i)))_i`: this is the direct sum
+of the Tate twists $`\mathbb{C}_p(u i)`.
 
-This file shows that every `ℂ_p`-subspace `W` of `ℂ_p^ι` stable under this action is spanned by
-vectors of a special shape: vectors with coordinates in `PadicAlgCl p` of norm at most `1`, equal
-to `1` at some coordinate `k`, vanishing at the coordinates `i` with `u i ≠ u k`, and fixed by the
-untwisted Galois action. Stability is only asked along a filter `F` on `G_{ℚ_p}` whose members
-are neighbourhoods of `1`: for each `a ∈ W`, `g ⋆ a ∈ W` for `F`-almost all `g`, and the spanning
-vectors are then fixed by `F`-almost all `g`. Taking `F = ⊤` asks for stability under the whole
-group, and `F = 𝓝 1` for stability under the elements of a neighbourhood of `1` that may depend
-on `a`. In particular a nonzero stable subspace contains a vector of this shape.
+This file shows that every $`\mathbb{C}_p`-subspace $`W` of $`\mathbb{C}_p^{\iota}` stable under
+this action is spanned by vectors of a special shape: vectors with coordinates in {name}`PadicAlgCl`
+$`p` of norm at most $`1`, equal to $`1` at some coordinate $`k`, vanishing at the coordinates $`i`
+with $`u i \ne u k`, and fixed by the untwisted Galois action. Stability is only asked along a
+filter $`F` on $`G_{\mathbb{Q}_p}` whose members are neighbourhoods of $`1`: for each $`a \in W`,
+$`g \star a \in W` for $`F`-almost all $`g`, and the spanning vectors are then fixed by $`F`-almost
+all $`g`. Taking $`F = \top` asks for stability under the whole group, and $`F = \mathcal{N} 1` for
+stability under the elements of a neighbourhood of $`1` that may depend on $`a`. In particular a
+nonzero stable subspace contains a vector of this shape.
 
-Each spanning vector has a single weight, so `W` is the sum of its intersections with the
-summands of `ℂ_p^ι` of a single weight, each spanned by vectors with coordinates in
-`PadicAlgCl p`: this is a form of the Hodge–Tate decomposition. It rests on Tate's theorem that
-no nonzero `x ∈ ℂ_p` has `χ(g) ^ u g(x) = χ(g) ^ v x` for all `g` near `1` when `u ≠ v`
-(`PadicComplex.eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq`), and on the
-Ax–Sen–Tate theorem that the elements of `ℂ_p` fixed near `1` are algebraic
-(`PadicComplex.mem_range_coe_iff_eventually_smul_eq`).
+Each spanning vector has a single weight, so $`W` is the sum of its intersections with the summands
+of $`\mathbb{C}_p^{\iota}` of a single weight, each spanned by vectors with coordinates in
+{name}`PadicAlgCl` $`p`: this is a form of the Hodge–Tate decomposition. It rests on Tate's theorem
+that no nonzero $`x \in \mathbb{C}_p` has $`\chi(g)^u g(x) = \chi(g)^v x` for all $`g` near $`1`
+when $`u \ne v` ({name}`PadicComplex.eq_zero_of_eventually_cyclotomicCharacter_zpow_mul_smul_eq`),
+and on the Ax–Sen–Tate theorem that the elements of $`\mathbb{C}_p` fixed near $`1` are algebraic
+({name}`PadicComplex.mem_range_coe_iff_eventually_smul_eq`).
 
 ## Main results
 
-* `PadicComplex.eq_span_of_forall_eventually_cyclotomicCharacter_zpow_mul_smul_mem`: a subspace of
-  `ℂ_p^ι` stable under the twisted action along `F` is spanned by its algebraic, integral vectors
-  of a single weight fixed by `F`-almost all `g`.
+* {forward}`PadicComplex.eq_span_of_forall_eventually_cyclotomicCharacter_zpow_mul_smul_mem`: a
+  subspace of $`\mathbb{C}_p^{\iota}` stable under the twisted action along $`F` is spanned by its
+  algebraic, integral vectors of a single weight fixed by $`F`-almost all $`g`.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966),
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen, 1966),
   Springer, 1967, §3.
-* J.-P. Serre, *Groupes algébriques associés aux modules de Hodge–Tate*, Astérisque 65 (1979).
+* J.-P. Serre, _Groupes algébriques associés aux modules de Hodge–Tate_, Astérisque 65 (1979).
 
-The argument on vectors of minimal support follows the method of
-`New.Period.le_of_hodgeTate_stable` (`src/Lib/PadicHodge/TateSen.lean`) of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The argument on vectors of minimal support follows the method of the source's lemma on
+Hodge–Tate-stable periods
+([src/Lib/PadicHodge/TateSen.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/TateSen.lean))
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -62,8 +69,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {ι : Type*} [Finite ι] {u : ι → ℤ}
   {F : Filter (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)} {W : Submodule ℂ_[p] (ι → ℂ_[p])}
 
 omit [Finite ι] in
-/-- If `a ∈ W` takes the value `1` at `k` and no nonzero vector of `W` has support strictly inside
-that of `a`, then for `F`-almost all `g` the twisted translate of `a` is `χ(g) ^ u k • a`. -/
+/-- If $`a \in W` takes the value $`1` at {lean}`k` and no nonzero vector of {lean}`W` has support
+strictly inside that of {lean}`a`, then for {lean}`F`-almost all $`g` the twisted translate of
+{lean}`a` is $`\chi(g)^u k \cdot a`. -/
 private theorem eventually_cyclotomicCharacter_zpow_mul_smul_eq
     (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦ algebraMap ℚ_[p] ℂ_[p]
       (((cyclotomicCharacter (PadicAlgCl p) p g.toRingEquiv ^ u i : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) *
@@ -90,8 +98,9 @@ private theorem eventually_cyclotomicCharacter_zpow_mul_smul_eq
   intro i
   simpa [b, sub_eq_zero] using congrFun hb i
 
-/-- If, for `F`-almost all `g`, the twisted translate of `a` is `χ(g) ^ u k • a`, then `a` is fixed
-by `F`-almost all `g`, and its coordinates are algebraic and vanish where `u i ≠ u k`. -/
+/-- If, for {lean}`F`-almost all $`g`, the twisted translate of {lean}`a` is $`\chi(g)^u k \cdot a`,
+then {lean}`a` is fixed by {lean}`F`-almost all $`g`, and its coordinates are algebraic and vanish
+where $`u i \ne u k`. -/
 private theorem eventually_smul_eq_and_forall_mem_range_coe (hF : 𝓝 1 ≤ F) {a : ι → ℂ_[p]}
     {k : ι}
     (ha : ∀ᶠ g in F, ∀ i, algebraMap ℚ_[p] ℂ_[p]
@@ -114,13 +123,16 @@ private theorem eventually_smul_eq_and_forall_mem_range_coe (hF : 𝓝 1 ≤ F) 
   refine ⟨(eventually_all.mpr hfix).mono fun g hg ↦ funext hg, fun i ↦ ⟨?_, hzero i⟩⟩
   exact mem_range_coe_iff_eventually_smul_eq.mpr ((hfix i).filter_mono hF)
 
-/-- **Hodge–Tate decomposition of twisted-stable subspaces.** Let `ι` be finite, `u : ι → ℤ`, and
-`F` a filter on `Gal(PadicAlgCl p / ℚ_p)` each of whose members is a neighbourhood of `1` (for
-instance `⊤`, `𝓝 1`, or the principal filter of an open subgroup). Let `W ⊆ ℂ_p^ι` be a
-`ℂ_p`-subspace such that for every `a ∈ W` the vector `(χ(g) ^ u i · g(a i))_i` lies in `W` for
-`F`-almost all `g`. Then `W` is spanned by its vectors `a` fixed by `F`-almost all `g` such that,
-for some `k`: `a k = 1`, and every coordinate `a i` lies in `PadicAlgCl p`, has norm at most `1`,
-and vanishes unless `u i = u k`. -/
+/-- *Hodge–Tate decomposition of twisted-stable subspaces.* Let {lean}`ι` be finite,
+$`u : \iota \to \mathbb{Z}`, and {lean}`F` a filter on
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` each of whose members is a
+neighbourhood of $`1` (for instance {lean}`(⊤ : Filter (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p))`,
+{lean}`𝓝 1`, or the principal filter of an open subgroup). Let $`W \subseteq \mathbb{C}_p^{\iota}`
+be a $`\mathbb{C}_p`-subspace such that for every $`a \in W` the vector
+$`(\chi(g)^u i \cdot g(a i))_i` lies in {lean}`W` for {lean}`F`-almost all $`g`. Then {lean}`W` is
+spanned by its vectors $`a` fixed by {lean}`F`-almost all $`g` such that, for some $`k`:
+$`a(k) = 1`, and every coordinate $`a(i)` lies in {lean}`PadicAlgCl p`, has norm at most $`1`, and
+vanishes unless $`u(i) = u(k)`. -/
 theorem eq_span_of_forall_eventually_cyclotomicCharacter_zpow_mul_smul_mem (hF : 𝓝 1 ≤ F)
     (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦ algebraMap ℚ_[p] ℂ_[p]
       (((cyclotomicCharacter (PadicAlgCl p) p g.toRingEquiv ^ u i : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) *

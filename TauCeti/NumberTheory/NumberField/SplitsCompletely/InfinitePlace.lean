@@ -11,24 +11,30 @@ public import TauCeti.NumberTheory.RamificationInertia.Galois
 import TauCeti.NumberTheory.NumberField.CMField.ConjugateFactor
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelling split-prime conjugate pairs by infinite places
 
-In a Galois CM field, fix an infinite place `w` and a prime `Q` over a completely split
-rational prime. A set `S` containing one prime of each conjugate pair above that rational
-prime is in bijection with the infinite places. The bijection sends `g • w` to `g • Q`
-whenever `g • Q` belongs to `S`.
+In a Galois CM field, fix an infinite place $`w` and a prime $`Q` over a completely split
+rational prime. A set $`S` containing one prime of each conjugate pair above that rational
+prime is in bijection with the infinite places. The bijection sends $`g \cdot w` to $`g \cdot Q`
+whenever $`g \cdot Q` belongs to $`S`.
 
-If `a * conj a = r * c` with `r ∤ c` and `(r)` splits completely, the primes above `r`
-containing `a` form such a transversal (`Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`,
-in `CMField/ConjugateFactor.lean`), so they are in bijection with the
-infinite places (`NumberField.InfinitePlace.equivPrimesOverMemOfMulConj`). This complements
-the count of `Ideal.primesOverEquivSumOfConjugateFactors`.
+If $`a \cdot \operatorname{conj}(a) = r \cdot c` with $`r \nmid c` and $`(r)` splits completely, the
+primes above $`r` containing $`a` form such a transversal
+({name}`Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`, in
+{module}`TauCeti.NumberTheory.NumberField.CMField.ConjugateFactor`), so they are in bijection with
+the infinite places ({forward}`NumberField.InfinitePlace.equivPrimesOverMemOfMulConj`). This
+complements the count of {name}`Ideal.primesOverEquivSumOfConjugateFactors`.
 
-This is the pairing used in `New.Parameters.nonempty_infinitePlace_equiv_finPlace`
-in `New/Derivatives/Field/WeilData` of lsernau/grh-lean (`72fead1`); see Neukirch,
-*Algebraic Number Theory*, Chapter I, §9, for decomposition groups.
+This is the pairing used in the source's lemma giving an equivalence between infinite places and
+finite places in
+[New/Derivatives/Field/WeilData](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/WeilData.lean)
+of lsernau/grh-lean (commit 72fead1); see Neukirch, _Algebraic Number Theory_, Chapter I, §9, for
+decomposition groups.
 -/
 
 public section
@@ -83,9 +89,9 @@ private theorem chosenPrimeOrbit_bijective (w : InfinitePlace E)
       have hcomm : g * c = c * g := g.commute_complexConj.eq
       rw [← hcomm, mul_smul, hc, hg]
 
-/-- Given a finite prime `Q` above a completely split rational prime and a transversal `S`
-of complex conjugation on that fiber, each infinite place has a unique prime label in `S`.
-The two base places are used to compare the Galois actions. -/
+/-- Given a finite prime {lean}`Q` above a completely split rational prime and a transversal
+{lean}`S` of complex conjugation on that fiber, each infinite place has a unique prime label in
+{lean}`S`. The two base places are used to compare the Galois actions. -/
 noncomputable def equivPrimesOverTransversal (w : InfinitePlace E) (Q : P.primesOver (𝓞 E))
     (hP : (P.primesOver (𝓞 E)).ncard = Module.finrank ℚ E)
     {S : Set (P.primesOver (𝓞 E))}
@@ -107,7 +113,7 @@ theorem equivPrimesOverTransversal_symm_apply (w : InfinitePlace E) (Q : P.prime
   simp only [equivPrimesOverTransversal, Equiv.symm_symm, Equiv.ofBijective_apply,
     TauCeti.smul_primesOver_galRestrict_eq, galEquivPrimesOver_symm_smul]
 
-/-- If the translate of `Q` belongs to the transversal, it labels the corresponding translate
+/-- If the translate of {lean}`Q` belongs to the transversal, it labels the corresponding translate
 of the infinite base place. -/
 @[simp]
 theorem equivPrimesOverTransversal_apply_smul (w : InfinitePlace E) (Q : P.primesOver (𝓞 E))
@@ -125,8 +131,8 @@ open IsCMField Pointwise
 
 variable {r c : ℤ} {a : 𝓞 E}
 
-/-- If `(r)` splits completely, the primes above `r` containing `a` form a transversal of the
-conjugate pairs. -/
+/-- If $`(r)` splits completely, the primes above {lean}`r` containing {lean}`a` form a transversal
+of the conjugate pairs. -/
 private theorem mem_complexConj_smul_iff_notMem_of_ncard_eq
     (hsplit : ((span {r}).primesOver (𝓞 E)).ncard = Module.finrank ℚ E) (hc : ¬r ∣ c)
     (ha : a * ringOfIntegersComplexConj E a = r * c) (R : (span {r}).primesOver (𝓞 E)) :
@@ -138,10 +144,11 @@ private theorem mem_complexConj_smul_iff_notMem_of_ncard_eq
   exact mem_complexConj_smul_iff_notMem_of_mul_eq hr hc ha R
     (R.val.ramificationIdx_eq_one_of_ncard_primesOver_int_eq_finrank _ hsplit)
 
-/-- In a Galois CM field, let `(r)` split completely and `a * conj a = r * c` with `r ∤ c`.
-Given an infinite place `w` and a prime `Q` above `r`, the infinite places are in bijection
-with the primes above `r` that contain `a`: this is `equivPrimesOverTransversal` for the
-transversal of `Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`. -/
+/-- In a Galois CM field, let $`(r)` split completely and
+$`a \cdot \operatorname{conj}(a) = r \cdot c` with $`r \nmid c`. Given an infinite place {lean}`w`
+and a prime {lean}`Q` above {lean}`r`, the infinite places are in bijection with the primes above
+{lean}`r` that contain {lean}`a`: this is {name}`equivPrimesOverTransversal` for the transversal of
+{name}`Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`. -/
 noncomputable def equivPrimesOverMemOfMulConj (w : InfinitePlace E)
     (Q : (span {r}).primesOver (𝓞 E))
     (hsplit : ((span {r}).primesOver (𝓞 E)).ncard = Module.finrank ℚ E) (hc : ¬r ∣ c)
@@ -150,7 +157,8 @@ noncomputable def equivPrimesOverMemOfMulConj (w : InfinitePlace E)
   w.equivPrimesOverTransversal Q hsplit (mem_complexConj_smul_iff_notMem_of_ncard_eq hsplit hc ha)
 
 -- Evaluate before simp normalizes the action inside the subtype argument.
-/-- If the translate `g • Q` contains `a`, the inverse bijection sends `g • Q` to `g • w`. -/
+/-- If the translate $`g \cdot Q` contains {lean}`a`, the inverse bijection sends $`g \cdot Q` to
+$`g \cdot w`. -/
 @[simp↓]
 theorem equivPrimesOverMemOfMulConj_symm_apply (w : InfinitePlace E)
     (Q : (span {r}).primesOver (𝓞 E))
@@ -161,7 +169,8 @@ theorem equivPrimesOverMemOfMulConj_symm_apply (w : InfinitePlace E)
     (mem_complexConj_smul_iff_notMem_of_ncard_eq hsplit hc ha) g hg
 
 -- Evaluate before simp rewrites the place `g • w`, for instance when `w` is `mk φ`.
-/-- If the translate `g • Q` contains `a`, the bijection sends `g • w` to `g • Q`. -/
+/-- If the translate $`g \cdot Q` contains {lean}`a`, the bijection sends $`g \cdot w` to
+$`g \cdot Q`. -/
 @[simp↓]
 theorem equivPrimesOverMemOfMulConj_apply_smul (w : InfinitePlace E)
     (Q : (span {r}).primesOver (𝓞 E))

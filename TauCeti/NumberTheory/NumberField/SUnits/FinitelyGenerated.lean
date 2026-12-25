@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit.FiniteSupport
 
 import TauCeti.GroupTheory.Subgroup.AdditiveRank
 
+set_option doc.verso true
+
 /-!
 # S-unit models of finitely generated groups of algebraic tuples
 
@@ -32,7 +34,7 @@ rank. No bound for solutions of a unit equation is asserted.
 ## References
 
 * J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, *Linear equations in variables which lie
-  in a multiplicative group*, Annals of Mathematics **155** (2002), §6 and §7.
+  in a multiplicative group*, Annals of Mathematics *155* (2002), §6 and §7.
 -/
 
 public section
@@ -45,10 +47,10 @@ namespace Subgroup.FG
 variable {ι F : Type*} [Finite ι] [Field F] [CharZero F]
 
 /-- A finitely generated group of algebraic tuples is isomorphic to a subgroup of a finite
-product of S-unit groups over one intermediate number field. As a group isomorphism, `e`
-preserves rank, torsion and multiplicative relations; in addition, each coordinate of `e x` maps
-to the corresponding coordinate of `x` under the field inclusion `E → F`, so quantities defined
-from the coordinates in `F`, such as heights, are unchanged. -/
+product of S-unit groups over one intermediate number field. As a group isomorphism, $`e`
+preserves rank, torsion and multiplicative relations; in addition, each coordinate of $`e(x)` maps
+to the corresponding coordinate of $`x` under the field inclusion $`E \to F`, so quantities defined
+from the coordinates in {lean}`F`, such as heights, are unchanged. -/
 theorem exists_numberField_subgroup_pi_unit_mulEquiv {Γ : Subgroup (ι → Fˣ)} (hΓ : Γ.FG)
     (hΓalg : ∀ x ∈ Γ, ∀ i, IsAlgebraic ℚ ((x i : Fˣ) : F)) :
     ∃ (E : IntermediateField ℚ F) (_ : NumberField E)
@@ -92,12 +94,12 @@ namespace Subgroup
 
 variable {ι F : Type*} [Finite ι] [Field F] [CharZero F]
 
-/-- Finitely many tuples `x j` of a group `Γ ≤ (Fˣ)^ι` and finitely many further tuples `z k`, all
-with algebraic coordinates, descend to one intermediate number field `E`. The `x j` descend to
-tuples `x' j` of `S`-units of `E`, for a finite set `S` of finite places, which generate a
-finitely generated group `Δ` of rank at most that of `Γ`, and the `z k` descend to tuples `z' k`
-of `S`-units of `E`. Here `Γ` need not be finitely generated, and its other elements need not be
-algebraic. -/
+/-- Finitely many tuples $`x(j)` of a group $`\Gamma \le (F^x)^{\iota}` and finitely many further
+tuples $`z(k)`, all with algebraic coordinates, descend to one intermediate number field $`E`. The
+$`x(j)` descend to tuples $`x'(j)` of $`S`-units of $`E`, for a finite set $`S` of finite places,
+which generate a finitely generated group $`\Delta` of rank at most that of {lean}`Γ`, and the
+$`z(k)` descend to tuples $`z'(k)` of $`S`-units of $`E`. Here {lean}`Γ` need not be finitely
+generated, and its other elements need not be algebraic. -/
 theorem exists_numberField_subgroup_pi_unit_rank_le {J K : Type*} [Finite J] [Finite K]
     (Γ : Subgroup (ι → Fˣ)) {x : J → ι → Fˣ} {z : K → ι → Fˣ} (hxΓ : ∀ j, x j ∈ Γ)
     (hxalg : ∀ j i, IsAlgebraic ℚ (x j i : F)) (hzalg : ∀ k i, IsAlgebraic ℚ (z k i : F)) :

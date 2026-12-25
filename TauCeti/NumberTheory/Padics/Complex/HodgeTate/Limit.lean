@@ -9,32 +9,43 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Twist
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Hodge–Tate jumps under uniform trace readouts
 
 Combining the general ultrametric readout limit theorem
-`TendstoUniformly.tendsto_sum_mul_of_isUltrametricDist` (in `TauCeti.Analysis.Normed.Ring.Ultra`)
-with cyclotomic twisting of Hodge–Tate jumps yields convergence and relation transfer for
-Hodge–Tate jump multiplicities under uniform trace limits:
+{name}`TendstoUniformly.tendsto_sum_mul_of_isUltrametricDist` (in
+{module}`TauCeti.Analysis.Normed.Ring.Ultra`) with cyclotomic twisting of Hodge–Tate jumps yields
+convergence and relation transfer for Hodge–Tate jump multiplicities under uniform trace limits:
 
-* `PadicComplex.tendsto_hodgeTateJump_of_cyclotomic_twist`: specialization to `hodgeTateJump` via
-  `hodgeTateJump_twist_of_cyclotomic`.
-* `PadicComplex.rel_hodgeTateJump_of_cyclotomic_twist`: transfer of multiset relations `(R', R₀)`
-  on Hodge–Tate jumps across a family of embeddings `γ : α → (K →+* ℂ_[p])`.
-* `PadicComplex.hasHodgeTateJumps_of_tendsto_hodgeTateJump`: constancy of `HasHodgeTateJumps`
-  along weighted limits with weights summing to `1`.
+* {forward}`PadicComplex.tendsto_hodgeTateJump_of_cyclotomic_twist`: specialization to
+  {name}`PadicComplex.hodgeTateJump` via
+  {name (full := PadicComplex.hodgeTateJump_twist_of_cyclotomic)}`hodgeTateJump_twist_of_cyclotomic`.
+* {forward}`PadicComplex.rel_hodgeTateJump_of_cyclotomic_twist`: transfer of multiset relations
+  $`(R', R_0)` on Hodge–Tate jumps across a family of embeddings
+  $`\gamma : \alpha \to (K \to \mathbb{C}_p)` of ring homomorphisms from $`K` to $`\mathbb{C}_p`.
+* {forward}`PadicComplex.hasHodgeTateJumps_of_tendsto_hodgeTateJump`: constancy of
+  {name}`PadicComplex.HasHodgeTateJumps` along weighted limits with weights summing to $`1`.
 
 ## References
 
-* L. Berger, *Limites de représentations cristallines*, Compositio Math. 140 (2004), 1473–1498;
-  T. Liu, *Torsion p-adic Galois representations and a conjecture of Fontaine*, Ann. Sci. ENS 40
-  (2007), 633–674; P. Wake and C. Wang-Erickson, *Deformation conditions for pseudorepresentations*,
+* L. Berger, _Limites de représentations cristallines_, Compositio Math. 140 (2004), 1473–1498;
+  T. Liu, _Torsion p-adic Galois representations and a conjecture of Fontaine_, Ann. Sci. ENS 40
+  (2007), 633–674; P. Wake and C. Wang-Erickson, _Deformation conditions for pseudorepresentations_,
   Forum Math. Sigma 7 (2019).
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Limit/TraceLimit.lean`
-  (`New.GaloisRep.IsTraceLimit.tendsto_jump`, `New.GaloisRep.IsTraceLimit.jumpsRelAt`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] (the source's lemma
+  [New.GaloisRep.IsTraceLimit.tendsto\_jump][TraceLimit-612], the source's lemma
+  [New.GaloisRep.IsTraceLimit.jumpsRelAt][TraceLimit-671]).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
+[TraceLimit-612]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean#L612
+[TraceLimit-671]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean#L671
 -/
 
 public section
@@ -52,9 +63,10 @@ variable {p : ℕ} [Fact p.Prime] {Γ K A I V : Type*} [Monoid Γ] [SeminormedCo
   {r r' : Representation K Γ V} {ρ ρ' : (η : I) → (i : ι η) → Representation K Γ (W η i)}
   {a : (η : I) → ι η → K} {tr : A → K} {tr_approx : (η : I) → ι η → A → K}
 
-/-- Weighted Hodge–Tate jumps converge along `F` when cyclotomic twists `r'` and `ρ' η i` (by a
-scalar `b : Γ → K` matching `twist c` near `1`) have their shifted jumps at `w - c` uniformly read
-out along an isometric `γ : K →+* ℂ_[p]` from uniformly convergent weighted traces. -/
+/-- Weighted Hodge–Tate jumps converge along {lean}`F` when cyclotomic twists {lean}`r'` and
+$`\rho' \eta i` (by a scalar $`b : \Gamma \to K` matching $`\operatorname{twist}(c)` near $`1`) have
+their shifted jumps at $`w - c` uniformly read out along an isometric {lean}`γ : K →+* ℂ_[p]` from
+uniformly convergent weighted traces. -/
 theorem tendsto_hodgeTateJump_of_cyclotomic_twist {S : I → Type*} [∀ η, Fintype (S η)]
     {γ : K →+* ℂ_[p]} (hγ : ∀ x : K, ‖γ x‖ = ‖x‖) (b : Γ → K) (c : ℤ)
     (h_char : ∀ᶠ g in comap j (𝓝 1), γ (b g) = twist c (j g).toRingEquiv)
@@ -76,10 +88,10 @@ theorem tendsto_hodgeTateJump_of_cyclotomic_twist {S : I → Type*} [∀ η, Fin
     (hc.mono fun η hη ↦ by simpa only [hr_eq, map_natCast] using hη)
     (hc_approx.mono fun η hη i ↦ by simpa only [hρ_eq η i, map_natCast] using hη i)
 
-/-- Relation transfer for Hodge–Tate jumps across embeddings `γ : α → (K →+* ℂ_[p])`: if the jumps
-of each `ρ η i` are `R'`-related to `J' η i`, the cyclotomic-twisted jumps admit uniform trace
-readouts, and `(R', R₀)` passes to weighted limits along `F`, then the jumps of `r` are
-`R₀`-related to `J`. -/
+/-- Relation transfer for Hodge–Tate jumps across embeddings {lean}`γ : α → (K →+* ℂ_[p])`: if the
+jumps of each $`\rho \eta i` are {lean}`R'`-related to $`J' \eta i`, the cyclotomic-twisted jumps
+admit uniform trace readouts, and $`(R', R_0)` passes to weighted limits along {lean}`F`, then the
+jumps of {lean}`r` are {lean}`R₀`-related to {lean}`J`. -/
 theorem rel_hodgeTateJump_of_cyclotomic_twist {α : Type*} {γ : α → (K →+* ℂ_[p])}
     (hγ : ∀ τ (x : K), ‖γ τ x‖ = ‖x‖) (b : Γ → K) (c : ℤ)
     (h_char : ∀ τ, ∀ᶠ g in comap j (𝓝 1), γ τ (b g) = twist c (j g).toRingEquiv)
@@ -106,9 +118,10 @@ theorem rel_hodgeTateJump_of_cyclotomic_twist {α : Type*} {γ : α → (K →+*
 
 end CyclotomicTwistLimit
 
-/-- If every `ρ η i` has Hodge–Tate jump multiset `J`, the weights `∑ i, a η i` converge to `1`
-along a nontrivial filter `F`, and weighted jumps converge to those of `r` in a Hausdorff
-characteristic-zero topological semiring `K`, then `r` has Hodge–Tate jump multiset `J`. -/
+/-- If every $`\rho \eta i` has Hodge–Tate jump multiset {lean}`J`, the weights
+{lean}`fun η => ∑ i, a η i` converge to $`1` along a nontrivial filter {lean}`F`, and weighted jumps
+converge to those of {lean}`r` in a Hausdorff characteristic-zero topological semiring {lean}`K`,
+then {lean}`r` has Hodge–Tate jump multiset {lean}`J`. -/
 theorem hasHodgeTateJumps_of_tendsto_hodgeTateJump
     {p : ℕ} [Fact p.Prime] {Γ K I V : Type*} [Monoid Γ]
     [CommSemiring K] [TopologicalSpace K] [T2Space K] [ContinuousMul K] [CharZero K]

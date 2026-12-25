@@ -9,12 +9,15 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 public import TauCeti.NumberTheory.NumberField.Quadratic.IdealLattice
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # The area of a fractional ideal in period coordinates
 
-If `σ(I) = c (ℤ + ℤ τ)` for `τ` in the upper half-plane and `c ≠ 0`, then the period basis
-identifies `I` with the lattice of `τ` and forces the number field to be imaginary quadratic.
-Comparing the resulting area with the ideal covolume gives `N(I) √|d_K| = 2 |c|² Im τ`.
+If $`\sigma(I) = c (\mathbb{Z} + \mathbb{Z} \tau)` for $`\tau` in the upper half-plane and
+$`c \ne 0`, then the period basis identifies $`I` with the lattice of $`\tau` and forces the number
+field to be imaginary quadratic. Comparing the resulting area with the ideal covolume gives
+$`N(I) \sqrt{|d_K|} = 2 |c|^2 \operatorname{Im} \tau`.
 -/
 
 public noncomputable section
@@ -27,7 +30,7 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] [NumberField K]
 variable (σ : K →+* ℂ) {I : FractionalIdeal (𝓞 K)⁰ K} {c : ℂ} {τ : ℍ}
 
-/-- The `ℤ`-linear map `y ↦ σ y / c` on a fractional ideal. -/
+/-- The $`\mathbb{Z}`-linear map $`y \mapsto \sigma y / c` on a fractional ideal. -/
 private def divEmbedding (I : FractionalIdeal (𝓞 K)⁰ K) (c : ℂ) :
     (I : Submodule (𝓞 K) K) →ₗ[ℤ] ℂ :=
   LinearMap.mulLeft ℤ c⁻¹ ∘ₗ σ.toAddMonoidHom.toIntLinearMap ∘ₗ
@@ -56,7 +59,8 @@ private theorem range_divEmbedding (hc : c ≠ 0)
     obtain ⟨y, hy, hyz⟩ : c * z ∈ σ '' (I : Set K) := hI ▸ Set.mem_image_of_mem _ hz
     exact ⟨⟨y, hy⟩, by rw [divEmbedding_apply, hyz, inv_mul_cancel_left₀ hc]⟩
 
-/-- If `σ(I) = c (ℤ + ℤ τ)`, the map `y ↦ σ y / c` identifies `I` with the lattice `ℤ τ + ℤ`. -/
+/-- If $`\sigma(I) = c (\mathbb{Z} + \mathbb{Z} \tau)`, the map $`y \mapsto \sigma y / c` identifies
+{name}`I` with the lattice $`\mathbb{Z} \tau + \mathbb{Z}`. -/
 def idealEquivLattice (hc : c ≠ 0)
     (hI : σ '' (I : Set K) = (c * ·) '' (Submodule.span ℤ {(1 : ℂ), (τ : ℂ)} : Set ℂ)) :
     (I : Submodule (𝓞 K) K) ≃ₗ[ℤ] τ.periodPair.lattice :=
@@ -64,7 +68,8 @@ def idealEquivLattice (hc : c ≠ 0)
     (LinearEquiv.ofEq _ _ (range_divEmbedding σ hc hI))
 
 omit [NumberField K] in
-/-- The inverse period-lattice identification sends `l` to the element of `I` with image `c * l`. -/
+/-- The inverse period-lattice identification sends {lean}`l` to the element of {name}`I` with image
+$`c \cdot l`. -/
 theorem apply_idealEquivLattice_symm (hc : c ≠ 0)
     (hI : σ '' (I : Set K) = (c * ·) '' (Submodule.span ℤ {(1 : ℂ), (τ : ℂ)} : Set ℂ))
     (l : τ.periodPair.lattice) :
@@ -84,8 +89,9 @@ private theorem ne_zero_of_image_eq (hc : c ≠ 0)
   have hx : c * 1 ∈ σ '' (I : Set K) := hI ▸ ⟨1, Submodule.subset_span (by simp), rfl⟩
   exact hc (by simpa [hzero, eq_comm] using hx)
 
-/-- A number field with a fractional ideal whose image under `σ` is `c (ℤ + ℤ τ)` for `c ≠ 0`
-is imaginary quadratic: the ideal has rank two and `σ` is not a real embedding. -/
+/-- A number field with a fractional ideal whose image under {name}`σ` is
+$`c (\mathbb{Z} + \mathbb{Z} \tau)` for $`c \ne 0` is imaginary quadratic: the ideal has rank two
+and {name}`σ` is not a real embedding. -/
 theorem finrank_eq_two_and_isTotallyComplex_of_image_eq (hc : c ≠ 0)
     (hI : σ '' (I : Set K) = (c * ·) '' (Submodule.span ℤ {(1 : ℂ), (τ : ℂ)} : Set ℂ)) :
     finrank ℚ K = 2 ∧ IsTotallyComplex K := by
@@ -107,9 +113,10 @@ theorem finrank_eq_two_and_isTotallyComplex_of_image_eq (hc : c ≠ 0)
     exact τ.im_pos.ne' h'
   exact ⟨hK, .of_finrank_le_two_of_not_isReal hK.le hσ⟩
 
-/-- If the image of a fractional ideal `I` under `σ` is `c (ℤ + ℤ τ)`, then
-`N(I) √|d_K| = 2 |c|² Im τ`. When `c ≠ 0` both sides are twice the area of `ℂ / σ(I)`.
-When `c = 0`, the image equality forces `I = 0` and the identity reduces to `0 = 0`. -/
+/-- If the image of a fractional ideal {name}`I` under {name}`σ` is
+$`c (\mathbb{Z} + \mathbb{Z} \tau)`, then $`N(I) \sqrt{|d_K|} = 2 |c|^2 \operatorname{Im} \tau`.
+When $`c \ne 0` both sides are twice the area of $`\mathbb{C} / \sigma(I)`. When $`c = 0`, the image
+equality forces $`I = 0` and the identity reduces to $`0 = 0`. -/
 theorem absNorm_mul_sqrt_abs_discr_of_image_eq
     (hI : σ '' (I : Set K) = (c * ·) '' (Submodule.span ℤ {(1 : ℂ), (τ : ℂ)} : Set ℂ)) :
     (FractionalIdeal.absNorm I : ℝ) * √|(discr K : ℝ)| = 2 * ‖c‖ ^ 2 * τ.im := by

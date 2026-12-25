@@ -8,38 +8,49 @@ module
 public import TauCeti.NumberTheory.Padics.Complex.GaloisAction
 public import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 public import TauCeti.RingTheory.Perfectoid.PreTilt.FrobeniusResidue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Triviality of `φ ^ n ∘ g` on the Witt residue specialization for `𝓞_ℂ_[p]`
+# Triviality of $`\varphi^n \circ g` on the Witt residue specialization for
+$`{\mathcal{O}_{\mathbb{C}}}_p`
 
-For `g : PadicAlgCl p ≃ₐ[K] PadicAlgCl p` whose inverse `g⁻¹` is a Frobenius for `p ^ n` on the
-valuation ring of `PadicAlgCl p`, the composite `φ ^ n ∘ g` acts trivially on the image of
-`A_inf = W(PreTilt 𝓞_ℂ_[p] p)` in `W(ResidueField 𝓞_ℂ_[p])`.
+For a $`K`-algebra equivalence $`g` from {name}`PadicAlgCl` $`p` to itself whose inverse $`g^{-1}`
+is a Frobenius for $`p^n` on the valuation ring of {name}`PadicAlgCl` $`p`, the composite
+$`\varphi^n \circ g` acts trivially on the image of
+$`A_{\inf} = W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))` in
+$`W(\operatorname{ResidueField}(\mathcal{O}_{\mathbb{C}_p}))`.
 
 ## Main results
 
-* `TauCeti.PadicComplexInt.map_residue_iterate_frobenius_galoisEquiv`: `φ ^ n ∘ g` acts trivially
-  on the Witt residue specialization of `W(PreTilt 𝓞_ℂ_[p] p)` when `g⁻¹` is a Frobenius for
-  `p ^ n`.
+* {forward}`TauCeti.PadicComplexInt.map_residue_iterate_frobenius_galoisEquiv`: $`\varphi^n \circ g`
+  acts trivially on the Witt residue specialization of
+  $`W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))` when $`g^{-1}` is a Frobenius for
+  $`p^n`.
 
 ## Provenance
 
-Adapted from `New.Period.toWittResidue_smul_of_isFrob` in
-`src/Lib/PadicHodge/PeriodRings/Ainf.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
+Adapted from grh-lean's lemma on the Witt residue action of a Frobenius element in
+[src/Lib/PadicHodge/PeriodRings/Ainf.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/PadicHodge/PeriodRings/Ainf.lean)
+in grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
 Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994), §2.
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994), §2.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti.PadicComplexInt
 
-/-- If `g⁻¹` is a Frobenius for `p ^ n` on the valuation ring of `PadicAlgCl p`, then `φ ^ n ∘ g`
-acts trivially on the image of `A_inf = W(PreTilt 𝓞_ℂ_[p] p)` in `W(ResidueField 𝓞_ℂ_[p])`. -/
+/-- If $`g^{-1}` is a Frobenius for $`p^n` on the valuation ring of {lean}`PadicAlgCl p`, then
+$`\varphi^n \circ g` acts trivially on the image of
+$`A_{\inf} = W(\operatorname{PreTilt}(\mathcal{O}_{\mathbb{C}_p}, p))` in
+$`W(\operatorname{ResidueField}(\mathcal{O}_{\mathbb{C}_p}))`. -/
 theorem map_residue_iterate_frobenius_galoisEquiv {p : ℕ} [Fact p.Prime]
     {K : Type*} [Field K] [Algebra ℚ_[p] K]
     [Algebra K (PadicAlgCl p)] [IsScalarTower ℚ_[p] K (PadicAlgCl p)]

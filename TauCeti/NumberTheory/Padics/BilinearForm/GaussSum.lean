@@ -23,55 +23,60 @@ import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.NumberTheory.LegendreSymbol.ZModChar
 import TauCeti.LinearAlgebra.BilinearForm.Odd.LocalRing
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gauss sums of unimodular forms over `ℤ_[2]`
+# Gauss sums of unimodular forms over {lean}`ℤ_[2]`
 
-Let `C` be a symmetric bilinear form over `ℤ_[2]` whose Gram matrix `A` in a basis of size `n` has
-a unit determinant. For `k ≥ 2`, write `e(t) = exp (2πi t)`. This file evaluates the Gauss sum
-of `A` modulo `2 ^ k`:
+Let $`C` be a symmetric bilinear form over {lean}`ℤ_[2]` whose Gram matrix $`A` in a basis of size
+$`n` has a unit determinant. For $`k \ge 2`, write $`e(t) = \exp(2\pi i t)`. This file evaluates the
+Gauss sum of $`A` modulo $`2^k`:
 
-```text
+```
 ∑_{x ∈ (ℤ/2^k)^n} e(xᵀ A x / 2^k) = √2^{n (k + 1)} · ε^{k + 1} · e(t / 8),
 ```
 
-where `ε = χ₈(det A) = (2 / det A)` is the sign of `C` and `t` is its oddity, the self-pairing
-`C w w` of a characteristic vector `w` modulo `8`. Both are the entries of the Conway–Sloane
-`2`-adic symbol of a unimodular constituent: the sign and the oddity are read off from the Gauss
-sums modulo `4` and `8`. The formula holds for odd and even forms alike; an even form has oddity
-`0`.
+where $`\varepsilon = \chi_8(\det A) = (2 / \det A)` is the sign of $`C` and $`t` is its oddity, the
+self-pairing $`C(w, w)` of a characteristic vector $`w` modulo $`8`. Both are the entries of the
+Conway–Sloane $`2`-adic symbol of a unimodular constituent: the sign and the oddity are read off
+from the Gauss sums modulo $`4` and $`8`. The formula holds for odd and even forms alike; an even
+form has oddity $`0`.
 
-The Gauss-sum invariants of a Jordan splitting over `ℤ_[2]`
-(`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`)
-are, up to powers of `2`, products of Gauss sums of the unimodular rescalings of its constituents
+The Gauss-sum invariants of a Jordan splitting over {lean}`ℤ_[2]`
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.GaussSum")}`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`)
+are, up to powers of $`2`, products of Gauss sums of the unimodular rescalings of its constituents
 at various moduli. This evaluation expresses such factors through the ranks, signs and oddities of
 the constituents.
 
 ## Main results
 
-* `PadicInt.sum_stdAddChar_dotProduct_map_pow_smul_mulVec`: over `ℤ_[p]`, the Gauss sum of `p^i A`
-  modulo `p^(i + m)` is `p^{i n}` times the Gauss sum of `A` modulo `p^m`.
-* `PadicInt.sum_stdAddChar_toZModPow_mul_sq_eq_χ₈`: for a unit `u` of `ℤ_[2]`,
-  `∑_{y ∈ ℤ/2^k} e(u y² / 2^k) = √2^{k + 1} · χ₈(u)^{k + 1} · e(u / 8)`.
-* `LinearMap.BilinForm.IsSymm.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_χ₈`: the Gauss
-  sum of a unimodular form over `ℤ_[2]` in terms of its rank, sign and oddity.
+* {forward}`PadicInt.sum_stdAddChar_dotProduct_map_pow_smul_mulVec`: over $`\mathbb{Z}_p`, the Gauss
+  sum of $`p^i A` modulo $`p^{i + m}` is $`p^{i n}` times the Gauss sum of $`A` modulo $`p^m`.
+* {forward}`PadicInt.sum_stdAddChar_toZModPow_mul_sq_eq_χ₈`: for a unit $`u` of {lean}`ℤ_[2]`,
+  $`\sum_{y \in \mathbb{Z}/2^k} e(u y^2 / 2^k) = \sqrt{2}^{k + 1} \cdot \chi_8(u)^{k + 1} \cdot e(u / 8)`.
+* {forward}`LinearMap.BilinForm.IsSymm.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_χ₈`: the
+  Gauss sum of a unimodular form over {lean}`ℤ_[2]` in terms of its rank, sign and oddity.
 
 ## Implementation notes
 
-The rank-one sum modulo `2 ^ (j + 1)` is twice the Gauss sum of Nikulin's dyadic generator
-`q_θ^{(2)}(2^j)`, whose value `θ + 4jω(θ)` with `ω(θ) = (θ² - 1) / 8` is
-`TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic`, and `(-1)^{ω(θ)} = χ₈(θ)`. A diagonal
-Gauss sum is a product of rank-one sums. A unimodular form need not be diagonalizable over
-`ℤ_[2]`, but its orthogonal sum `C ⊥ ⟨1⟩` with the unit form is odd, so it has an orthogonal basis
-with unit self-pairings
-(`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`). Its
-Gauss sum is the product of that of `C` and of `⟨1⟩`, and the sign and oddity of `C ⊥ ⟨1⟩` are
-those of `C`, the oddity shifted by `1`.
+The rank-one sum modulo $`2^{j + 1}` is twice the Gauss sum of Nikulin's dyadic generator
+$`q_{\theta}^{(2)}(2^j)`, whose value $`\theta + 4j\omega(\theta)` with
+$`\omega(\theta) = (\theta^2 - 1) / 8` is
+{name}`TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic`, and
+$`(-1)^{\omega(\theta)} = \chi_8(\theta)`. A diagonal Gauss sum is a product of rank-one sums. A
+unimodular form need not be diagonalizable over {lean}`ℤ_[2]`, but its orthogonal sum
+$`C \bot \langle1\rangle` with the unit form is odd, so it has an orthogonal basis with unit
+self-pairings
+({name}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`). Its
+Gauss sum is the product of that of $`C` and of $`\langle1\rangle`, and the sign and oddity of
+$`C \bot \langle1\rangle` are those of $`C`, the oddity shifted by $`1`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.11.2.
 -/
 
@@ -89,10 +94,11 @@ section Scaling
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Gauss sums of a scaled matrix.** For a matrix `A` over `ℤ_[p]` and `i + m = k`, with
-`e(t) = exp (2πi t)`, the Gauss sum `∑_{x ∈ (ℤ/p^k)^n} e(p^i xᵀ A x / p^k)` is `p^{i n}` times the
-Gauss sum `∑_{y ∈ (ℤ/p^m)^n} e(yᵀ A y / p^m)`: the summand depends only on `x` modulo `p^m`. This
-reduces the Gauss sum of a `p^i`-modular Jordan constituent to that of its unimodular rescaling. -/
+/-- *Gauss sums of a scaled matrix.* For a matrix {lean}`A` over $`\mathbb{Z}_p` and $`i + m = k`,
+with $`e(t) = \exp(2\pi i t)`, the Gauss sum $`\sum_{x \in (\mathbb{Z}/p^k)^n} e(p^i x^T A x / p^k)`
+is $`p^{i n}` times the Gauss sum $`\sum_{y \in (\mathbb{Z}/p^m)^n} e(y^T A y / p^m)`: the summand
+depends only on $`x` modulo $`p^m`. This reduces the Gauss sum of a $`p^i`-modular Jordan
+constituent to that of its unimodular rescaling. -/
 theorem sum_stdAddChar_dotProduct_map_pow_smul_mulVec (A : Matrix ι ι ℤ_[p]) {i m k : ℕ}
     (h : i + m = k) :
     ∑ x : ι → ZMod (p ^ k), stdAddChar (x ⬝ᵥ ((p : ℤ_[p]) ^ i • A).map (toZModPow k) *ᵥ x) =
@@ -130,8 +136,8 @@ theorem sum_stdAddChar_dotProduct_map_pow_smul_mulVec (A : Matrix ι ι ℤ_[p])
 
 end Scaling
 
-/-- For `j ≥ 1`, the Gauss sum `∑_{y ∈ ℤ/2^{j+1}} e(θy² / 2^{j+1})` is twice the Gauss sum of
-`q_θ^{(2)}(2^j)`: the summand depends only on `y` modulo `2^j`. -/
+/-- For $`j \ge 1`, the Gauss sum $`\sum_{y \in \mathbb{Z}/2^{j+1}} e(\theta y^2 / 2^{j+1})` is
+twice the Gauss sum of $`q_{\theta}^{(2)}(2^j)`: the summand depends only on $`y` modulo $`2^j`. -/
 private theorem sum_stdAddChar_eq_two_mul_gaussSum_dyadicCyclic (j : ℕ) [NeZero j] (θ : ℤ) :
     ∑ y : ZMod (2 ^ (j + 1)), stdAddChar ((θ : ZMod (2 ^ (j + 1))) * y ^ 2) =
       2 * (dyadicCyclic j θ).gaussSum := by
@@ -157,10 +163,10 @@ private theorem sum_stdAddChar_eq_two_mul_gaussSum_dyadicCyclic (j : ℕ) [NeZer
   congr 1
   exact Fintype.sum_equiv (Equiv.funUnique Unit (ZMod (2 ^ j))) _ _ fun y ↦ rfl
 
-/-- **The quadratic Gauss sum modulo a power of `2`.** For a unit `u` of `ℤ_[2]` and `k ≥ 2`,
-with `e(t) = exp (2πi t)`,
-`∑_{y ∈ ℤ/2^k} e(u y² / 2^k) = √2^{k + 1} · χ₈(u)^{k + 1} · e(u / 8)`. For `k = 1` the sum is
-`0`. -/
+/-- *The quadratic Gauss sum modulo a power of $`2`.* For a unit {lean}`u` of {lean}`ℤ_[2]` and
+$`k \ge 2`, with $`e(t) = \exp(2\pi i t)`,
+$`\sum_{y \in \mathbb{Z}/2^k} e(u y^2 / 2^k) = \sqrt{2}^{k + 1} \cdot \chi_8(u)^{k + 1} \cdot e(u / 8)`.
+For $`k = 1` the sum is $`0`. -/
 theorem sum_stdAddChar_toZModPow_mul_sq_eq_χ₈ {k : ℕ} (hk : 2 ≤ k) {u : ℤ_[2]} (hu : IsUnit u) :
     ∑ y : ZMod (2 ^ k), stdAddChar (toZModPow k u * y ^ 2) =
       (√2 : ℂ) ^ (k + 1) * ((χ₈ (toZModPow 3 u) : ℤ) : ℂ) ^ (k + 1) *
@@ -220,8 +226,8 @@ namespace LinearMap.BilinForm
 
 variable {M ι : Type*} [AddCommGroup M] [Module ℤ_[2] M] [Fintype ι] [DecidableEq ι]
 
-/-- The Gauss sum modulo `2 ^ k` of a diagonal matrix with unit entries `d i` over `ℤ_[2]`, in
-terms of the product and the sum of the entries. -/
+/-- The Gauss sum modulo $`2^k` of a diagonal matrix with unit entries $`d(i)` over {lean}`ℤ_[2]`,
+in terms of the product and the sum of the entries. -/
 private theorem sum_stdAddChar_dotProduct_diagonal_map_mulVec_eq {k : ℕ} (hk : 2 ≤ k)
     {d : ι → ℤ_[2]} (hd : ∀ i, IsUnit (d i)) :
     ∑ x : ι → ZMod (2 ^ k), stdAddChar (x ⬝ᵥ (Matrix.diagonal d).map (PadicInt.toZModPow k) *ᵥ x) =
@@ -235,11 +241,12 @@ private theorem sum_stdAddChar_dotProduct_diagonal_map_mulVec_eq {k : ℕ} (hk :
   simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, ← pow_mul',
     Finset.prod_pow, map_prod, Int.cast_prod]
 
-/-- **The odd case.** If a form over `ℤ_[2]` has an orthogonal basis `c` with unit self-pairings,
-then its Gauss sum modulo `2 ^ k` in any basis `e` of the same size is
-`√2^{n (k + 1)} · χ₈(det)^{k + 1} · e(B w w / 8)` for every characteristic vector `w`: in the basis
-`c` it is a product of rank-one sums, the determinants in `c` and `e` differ by the square of a
-unit, and `∑ i, c i` is characteristic with self-pairing `∑ i, B (c i) (c i)`. -/
+/-- *The odd case.* If a form over {lean}`ℤ_[2]` has an orthogonal basis {lean}`c` with unit
+self-pairings, then its Gauss sum modulo $`2^k` in any basis {lean}`e` of the same size is
+$`\sqrt{2}^{n (k + 1)} \cdot \chi_8(\det)^{k + 1} \cdot e(B w w / 8)` for every characteristic
+vector {lean}`w`: in the basis {lean}`c` it is a product of rank-one sums, the determinants in
+{lean}`c` and {lean}`e` differ by the square of a unit, and {lean}`∑ i, c i` is characteristic with
+self-pairing {lean}`∑ i, B (c i) (c i)`. -/
 private theorem iIsOrtho.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq {N : Type*}
     [AddCommGroup N] [Module ℤ_[2] N] {B : BilinForm ℤ_[2] N} {n : ℕ} {c : Basis (Fin n) ℤ_[2] N}
     (hc : B.iIsOrtho c) (hcu : ∀ i, IsUnit (B (c i) (c i))) (e : Basis (Fin n) ℤ_[2] N) {w : N}
@@ -272,14 +279,15 @@ private theorem iIsOrtho.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq {N : T
     (hc.isCharacteristic_sum PadicInt.two_dvd_sq_sub_self)
   rw [(PadicInt.eight_dvd_sub_iff_toZModPow_three_eq.mp h8).symm]
 
-/-- **The Gauss sum of a unimodular form over `ℤ_[2]`.** Let `C` be a symmetric bilinear form over
-`ℤ_[2]` whose Gram matrix `A` in a basis `b` of size `n` has a unit determinant, and let `w` be a
-characteristic vector of `C`. For `k ≥ 2`, with `e(t) = exp (2πi t)`,
-`∑_{x ∈ (ℤ/2^k)^n} e(xᵀ A x / 2^k) = √2^{n (k + 1)} · χ₈(det A)^{k + 1} · e(C w w / 8)`.
+/-- *The Gauss sum of a unimodular form over {lean}`ℤ_[2]`.* Let {lean}`C` be a symmetric bilinear
+form over {lean}`ℤ_[2]` whose Gram matrix $`A` in a basis {lean}`b` of size $`n` has a unit
+determinant, and let {lean}`w` be a characteristic vector of {lean}`C`. For $`k \ge 2`, with
+$`e(t) = \exp(2\pi i t)`,
+$`\sum_{x \in (\mathbb{Z}/2^k)^n} e(x^T A x / 2^k) = \sqrt{2}^{n (k + 1)} \cdot \chi_8(\det A)^{k + 1} \cdot e(C w w / 8)`.
 
-The sign `χ₈(det A)` and the oddity `C w w` modulo `8` are the invariants of the Conway–Sloane
-`2`-adic symbol of `C`; the sum modulo `8` is `2^{2n} e(C w w / 8)`, and the sum modulo `4` brings
-in the sign. -/
+The sign $`\chi_8(\det A)` and the oddity {lean}`C w w` modulo $`8` are the invariants of the
+Conway–Sloane $`2`-adic symbol of {lean}`C`; the sum modulo $`8` is $`2^{2n} e(C w w / 8)`, and the
+sum modulo $`4` brings in the sign. -/
 theorem IsSymm.sum_stdAddChar_dotProduct_toMatrix_map_mulVec_eq_χ₈ {C : BilinForm ℤ_[2] M}
     (hC : C.IsSymm) (b : Basis ι ℤ_[2] M) (hdet : IsUnit (C.toMatrix b).det) {w : M}
     (hw : C.IsCharacteristic w) {k : ℕ} (hk : 2 ≤ k) :

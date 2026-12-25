@@ -9,40 +9,50 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import Mathlib.RingTheory.Smooth.Fiber
 public import Mathlib.RingTheory.Unramified.Locus
 import Mathlib.RingTheory.LocalProperties.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rings of integers are étale over `ℤ` away from the discriminant
+# Rings of integers are étale over $`\mathbb{Z}` away from the discriminant
 
-Let `K` be a number field with ring of integers `𝒪` and let `Δ` be an integer such that every
-rational prime dividing `NumberField.discr K` divides `Δ`. Then every localization `R` of `𝒪`
-away from `Δ` is étale over `ℤ`. For instance, `𝒪[1/Δ]` is étale over `ℤ` whenever
-`discr K ∣ Δ`. Over `ℤ[1/Δ]` the same ring is étale, and for `Δ ≠ 0` it has rank `[K : ℚ]`.
+Let $`K` be a number field with ring of integers $`\mathcal{O}` and let $`\Delta` be an integer such
+that every rational prime dividing {name}`NumberField.discr` of $`K` divides $`\Delta`. Then every
+localization $`R` of $`\mathcal{O}` away from $`\Delta` is étale over $`\mathbb{Z}`. For instance,
+$`\mathcal{O}[1/\Delta]` is étale over $`\mathbb{Z}` whenever
+$`\operatorname{discr}(K) \mid \Delta`. Over $`\mathbb{Z}[1/\Delta]` the same ring is étale, and for
+$`\Delta \ne 0` it has rank $`[K : \mathbb{Q}]`.
 
-Primes dividing `Δ` are units in `R`, so the fibres of `ℤ → R` over them are empty, while every
-prime of `𝒪` not containing `Δ` is unramified over `ℤ` by the discriminant criterion
-`NumberField.not_dvd_discr_iff_forall_mem`. Only the radical of `discr K` matters, and `Δ = 0` is
-allowed (then `R` is the zero ring).
+Primes dividing $`\Delta` are units in $`R`, so the fibres of $`\mathbb{Z} \to R` over them are
+empty, while every prime of $`\mathcal{O}` not containing $`\Delta` is unramified over $`\mathbb{Z}`
+by the discriminant criterion {name}`NumberField.not_dvd_discr_iff_forall_mem`. Only the radical of
+$`\operatorname{discr}(K)` matters, and $`\Delta = 0` is allowed (then $`R` is the zero ring).
 
-These rings `𝒪[1/Δ]` are the coefficient rings of the Habiro ring of a number field.
+These rings $`\mathcal{O}[1/\Delta]` are the coefficient rings of the Habiro ring of a number field.
 
 ## Main results
 
-* `NumberField.isUnramifiedAt_of_notMem_of_prime_dvd`: a prime of `𝒪` not containing `Δ` is
-  unramified over `ℤ` when every prime factor of `discr K` divides `Δ`.
-* `NumberField.formallyUnramified_localization_away_of_prime_dvd`: a localization of `𝒪` away
-  from `Δ` is formally unramified over `ℤ` under the same hypothesis.
-* `NumberField.etale_localization_away_of_prime_dvd`: under the same hypothesis it is étale.
-* `NumberField.etale_localization_away_of_discr_dvd`: it is étale when `discr K ∣ Δ`.
-* `NumberField.etale_localizationLocalization_of_prime_dvd`,
-  `NumberField.etale_localizationLocalization_of_discr_dvd`: under the same hypotheses it is étale
-  over any localization `A` of `ℤ` away from `Δ`.
-* `NumberField.finrank_localizationLocalization`: for `Δ ≠ 0` its rank over `A` is `[K : ℚ]`.
+* {forward}`NumberField.isUnramifiedAt_of_notMem_of_prime_dvd`: a prime of $`\mathcal{O}` not
+  containing $`\Delta` is unramified over $`\mathbb{Z}` when every prime factor of
+  $`\operatorname{discr}(K)` divides $`\Delta`.
+* {forward}`NumberField.formallyUnramified_localization_away_of_prime_dvd`: a localization of
+  $`\mathcal{O}` away from $`\Delta` is formally unramified over $`\mathbb{Z}` under the same
+  hypothesis.
+* {forward}`NumberField.etale_localization_away_of_prime_dvd`: under the same hypothesis it is
+  étale.
+* {forward}`NumberField.etale_localization_away_of_discr_dvd`: it is étale when
+  $`\operatorname{discr}(K) \mid \Delta`.
+* {forward}`NumberField.etale_localizationLocalization_of_prime_dvd`,
+  {forward}`NumberField.etale_localizationLocalization_of_discr_dvd`: under the same hypotheses it
+  is étale over any localization $`A` of $`\mathbb{Z}` away from $`\Delta`.
+* {forward}`NumberField.finrank_localizationLocalization`: for $`\Delta \ne 0` its rank over $`A` is
+  $`[K : \mathbb{Q}]`.
 
 ## References
 
 * Stavros Garoufalidis, Peter Scholze, Campbell Wheeler and Don Zagier,
-  *The Habiro ring of a number field*, arXiv:2412.04241v2, §1.4, Definition 1.1.
-* Ferdinand Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782v2, §2.2,
+  _The Habiro ring of a number field_, arXiv:2412.04241v2, §1.4, Definition 1.1.
+* Ferdinand Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782v2, §2.2,
   Corollary 2.13.
 -/
 
@@ -54,8 +64,8 @@ variable {K 𝒪 R : Type*} [Field K] [NumberField K] [CommRing 𝒪] [Algebra �
   [IsIntegralClosure 𝒪 ℤ K] [CommRing R] [Algebra 𝒪 R] [Algebra ℤ R]
 
 variable (K 𝒪) in
-/-- A prime of `𝒪` that does not contain the integer `Δ` is unramified over `ℤ`, provided every
-rational prime dividing `discr K` divides `Δ`. -/
+/-- A prime of {lean}`𝒪` that does not contain the integer {lean}`Δ` is unramified over
+$`\mathbb{Z}`, provided every rational prime dividing {lean}`discr K` divides {lean}`Δ`. -/
 theorem isUnramifiedAt_of_notMem_of_prime_dvd {Δ : ℤ}
     (hΔ : ∀ p : ℤ, Prime p → p ∣ discr K → p ∣ Δ) (q : Ideal 𝒪) [q.IsPrime]
     (hq : algebraMap ℤ 𝒪 Δ ∉ q) : Algebra.IsUnramifiedAt ℤ q := by
@@ -76,9 +86,9 @@ theorem isUnramifiedAt_of_notMem_of_prime_dvd {Δ : ℤ}
   exact (not_dvd_discr_iff_forall_mem K 𝒪 hp).mp hpd q inferInstance hpq
 
 variable (K 𝒪) in
-/-- **A ring of integers is formally unramified over `ℤ` away from its discriminant.** If every
-rational prime dividing `discr K` divides `Δ`, then every localization of `𝒪` away from `Δ` is
-formally unramified over `ℤ`. -/
+/-- *A ring of integers is formally unramified over $`\mathbb{Z}` away from its discriminant.* If
+every rational prime dividing {lean}`discr K` divides {lean}`Δ`, then every localization of
+{lean}`𝒪` away from {lean}`Δ` is formally unramified over $`\mathbb{Z}`. -/
 theorem formallyUnramified_localization_away_of_prime_dvd {Δ : ℤ}
     (hΔ : ∀ p : ℤ, Prime p → p ∣ discr K → p ∣ Δ) [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] :
     Algebra.FormallyUnramified ℤ R := by
@@ -91,9 +101,10 @@ theorem formallyUnramified_localization_away_of_prime_dvd {Δ : ℤ}
     (Localization.Away (algebraMap ℤ 𝒪 Δ)) R).restrictScalars ℤ)
 
 variable (K 𝒪) in
-/-- **A ring of integers is étale over `ℤ` away from its discriminant.** If every rational prime
-dividing `discr K` divides `Δ`, then every localization of `𝒪` away from `Δ` is étale over `ℤ`.
-Only the prime factors of `discr K` matter, not their multiplicities. -/
+/-- *A ring of integers is étale over $`\mathbb{Z}` away from its discriminant.* If every rational
+prime dividing {lean}`discr K` divides {lean}`Δ`, then every localization of {lean}`𝒪` away from
+{lean}`Δ` is étale over $`\mathbb{Z}`. Only the prime factors of {lean}`discr K` matter, not their
+multiplicities. -/
 theorem etale_localization_away_of_prime_dvd {Δ : ℤ}
     (hΔ : ∀ p : ℤ, Prime p → p ∣ discr K → p ∣ Δ) [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] :
     Algebra.Etale ℤ R := by
@@ -110,13 +121,14 @@ theorem etale_localization_away_of_prime_dvd {Δ : ℤ}
   exact .of_formallyUnramified_of_flat
 
 variable (K 𝒪) in
-/-- **A ring of integers with its discriminant inverted is étale over `ℤ`.** If `discr K ∣ Δ`,
-then every localization of `𝒪` away from `Δ` is étale over `ℤ`. -/
+/-- *A ring of integers with its discriminant inverted is étale over $`\mathbb{Z}`.* If
+{lean}`discr K ∣ Δ`, then every localization of {lean}`𝒪` away from {lean}`Δ` is étale over
+$`\mathbb{Z}`. -/
 theorem etale_localization_away_of_discr_dvd {Δ : ℤ} (hΔ : discr K ∣ Δ)
     [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] : Algebra.Etale ℤ R :=
   etale_localization_away_of_prime_dvd K 𝒪 fun _ _ hp ↦ hp.trans hΔ
 
-/-! ### Over `ℤ[1/Δ]` -/
+/-! ### Over $`\mathbb{Z}[1/\Delta]` -/
 
 section LocalizationLocalization
 
@@ -125,9 +137,9 @@ omit [Algebra ℤ R]
 variable {A : Type*} [CommRing A] [Algebra ℤ A] [Algebra A R]
 
 variable (K 𝒪) in
-/-- **A ring of integers is étale over `ℤ[1/Δ]` away from its discriminant.** If every rational
-prime dividing `discr K` divides `Δ`, then every localization of `𝒪` away from `Δ` is étale over
-every localization `A` of `ℤ` away from `Δ`. -/
+/-- *A ring of integers is étale over $`\mathbb{Z}[1/\Delta]` away from its discriminant.* If every
+rational prime dividing {lean}`discr K` divides {lean}`Δ`, then every localization of {lean}`𝒪` away
+from {lean}`Δ` is étale over every localization {lean}`A` of $`\mathbb{Z}` away from {lean}`Δ`. -/
 theorem etale_localizationLocalization_of_prime_dvd {Δ : ℤ}
     (hΔ : ∀ p : ℤ, Prime p → p ∣ discr K → p ∣ Δ) [IsLocalization.Away Δ A]
     [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] : Algebra.Etale A R := by
@@ -138,16 +150,16 @@ theorem etale_localizationLocalization_of_prime_dvd {Δ : ℤ}
   exact .of_restrictScalars ℤ A R
 
 variable (K 𝒪) in
-/-- **A ring of integers with its discriminant inverted is étale over `ℤ[1/Δ]`.** If
-`discr K ∣ Δ`, then every localization of `𝒪` away from `Δ` is étale over every localization of
-`ℤ` away from `Δ`. -/
+/-- *A ring of integers with its discriminant inverted is étale over $`\mathbb{Z}[1/\Delta]`.* If
+{lean}`discr K ∣ Δ`, then every localization of {lean}`𝒪` away from {lean}`Δ` is étale over every
+localization of $`\mathbb{Z}` away from {lean}`Δ`. -/
 theorem etale_localizationLocalization_of_discr_dvd {Δ : ℤ} (hΔ : discr K ∣ Δ)
     [IsLocalization.Away Δ A] [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] : Algebra.Etale A R :=
   etale_localizationLocalization_of_prime_dvd K 𝒪 fun _ _ hp ↦ hp.trans hΔ
 
 variable (K 𝒪) in
-/-- For a nonzero integer `Δ`, a localization of `𝒪` away from `Δ` has rank `[K : ℚ]` over a
-localization of `ℤ` away from `Δ`. -/
+/-- For a nonzero integer {lean}`Δ`, a localization of {lean}`𝒪` away from {lean}`Δ` has rank
+$`[K : \mathbb{Q}]` over a localization of $`\mathbb{Z}` away from {lean}`Δ`. -/
 theorem finrank_localizationLocalization {Δ : ℤ} (hΔ : Δ ≠ 0) [IsLocalization.Away Δ A]
     [IsLocalization.Away (algebraMap ℤ 𝒪 Δ) R] : Module.finrank A R = Module.finrank ℚ K := by
   obtain rfl : ‹Algebra ℤ A› = Ring.toIntAlgebra A := Subsingleton.elim _ _
