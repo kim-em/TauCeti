@@ -9,12 +9,14 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Algebra.Module.Equiv.Basic
 import Mathlib.Data.Finset.Order
 
+set_option doc.verso true
+
 /-!
 # Linear independence of integer powers
 
-For a linear automorphism `e` of a module and a vector `v`, the vectors `(e ^ n) v` for
-integer `n` are linearly independent exactly when those for natural `n` are. Applying a
-suitable power of `e` to a finite relation shifts every exponent into the natural numbers.
+For a linear automorphism $`e` of a module and a vector $`v`, the vectors $`(e^n) v` for
+integer $`n` are linearly independent exactly when those for natural $`n` are. Applying a
+suitable power of $`e` to a finite relation shifts every exponent into the natural numbers.
 
 Specializing to right multiplication by a unit of a semiring shows that the integer powers
 of a unit are linearly independent exactly when its natural powers are. Scalars need only
@@ -64,7 +66,7 @@ variable {R B : Type*} [Semiring R] [Semiring B] [Module R B]
 
 /-- Integer powers of a unit are linearly independent if and only if its natural powers are.
 The scalar action need not be central. This specializes
-`LinearEquiv.linearIndependent_zpow_iff` to right multiplication by the unit. -/
+{name}`LinearEquiv.linearIndependent_zpow_iff` to right multiplication by the unit. -/
 theorem linearIndependent_zpow_iff (x : Bˣ) :
     LinearIndependent R (fun n : ℤ ↦ (↑(x ^ n) : B)) ↔
       LinearIndependent R (fun n : ℕ ↦ (↑(x ^ n) : B)) := by

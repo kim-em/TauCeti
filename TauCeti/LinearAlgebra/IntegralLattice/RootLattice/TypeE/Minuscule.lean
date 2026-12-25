@@ -9,13 +9,15 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.CosetMinim
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Reflection
 
+set_option doc.verso true
+
 /-!
 # The 27 minuscule weights as dual vectors of the E₆ lattice
 
 The minuscule weight table of the pinned E₆ root datum uses fundamental-weight coordinates,
 whereas the integral root lattice uses simple-root coordinates. Pairing with the simple roots
 identifies the literal dual carrier with the weight lattice. This identification realizes the
-27 weights as distinct vectors of norm `4/3` in the class of `ϖ₁`. Representatives in the
+27 weights as distinct vectors of norm $`4/3` in the class of $`\varpi_1`. Representatives in the
 other nonzero discriminant class can then be obtained by negation.
 
 The realization intertwines the table's simple reflections with lattice root reflections.
@@ -23,25 +25,25 @@ Thus the norm and discriminant class are transported along the already checked r
 paths, without introducing another weight table. The coset minimum theorem proves that all
 these representatives are shortest.
 
-Conversely these exhaust the minimizers. A dual vector of squared norm `4/3` pairs with every
-simple root to `-1`, `0` or `1`, by positivity at `x ± αᵢ`, and three times its norm is the value
-of the integral thrice-inverse Cartan matrix on these pairings. The finite check of the weight
-table then identifies it with a minuscule weight or the negative of one. Since the two nonzero
-discriminant classes are distinct, the 27 weights are exactly the shortest vectors of the class
-of `ϖ₁`, their negatives exactly those of the class of `-ϖ₁`, and there are 54 dual vectors of
-squared norm `4/3` in all.
+Conversely these exhaust the minimizers. A dual vector of squared norm $`4/3` pairs with every
+simple root to $`-1`, $`0` or $`1`, by positivity at $`x \pm \alpha_i`, and three times its norm is
+the value of the integral thrice-inverse Cartan matrix on these pairings. The finite check of the
+weight table then identifies it with a minuscule weight or the negative of one. Since the two
+nonzero discriminant classes are distinct, the 27 weights are exactly the shortest vectors of the
+class of $`\varpi_1`, their negatives exactly those of the class of $`-\varpi_1`, and there are 54
+dual vectors of squared norm $`4/3` in all.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 4, §8.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 
-The weight table and reflection paths are those of
-`TauCeti.DynkinType.e6MinusculeWeight` and `exists_e6MinusculeReflections_eq`. The exhaustiveness
-argument follows the parallel E₇ argument in
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Minuscule.E7`, by the Tau Ceti
-contributors in https://github.com/TauCetiProject/TauCeti/pull/30755.
+The weight table and reflection paths are those of {name}`TauCeti.DynkinType.e6MinusculeWeight` and
+{name (full := TauCeti.DynkinType.exists_e6MinusculeReflections_eq)}`exists_e6MinusculeReflections_eq`.
+The exhaustiveness argument follows the parallel E₇ argument in
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Minuscule.E7`, by the Tau
+Ceti contributors in https://github.com/TauCetiProject/TauCeti/pull/30755.
 -/
 
 public section
@@ -86,7 +88,7 @@ theorem typeE₆MinusculeDual_injective : Function.Injective typeE₆MinusculeDu
   apply e6MinusculeWeight_injective
   simpa only [typeE₆DualWeightEquiv_typeE₆MinusculeDual] using congrArg typeE₆DualWeightEquiv h
 
-/-- The highest table weight realizes the previously chosen discriminant generator `ϖ₁`. -/
+/-- The highest table weight realizes the previously chosen discriminant generator $`\varpi_1`. -/
 @[simp]
 theorem typeE₆MinusculeDual_zero : typeE₆MinusculeDual 0 = typeE₆MinusculeWeightDual := by
   apply typeE₆DualWeightEquiv.injective
@@ -162,13 +164,13 @@ private theorem minusculeDual_norm_and_class (a : Fin 27) :
       simpa only [List.foldl_append, List.foldl_cons, List.foldl_nil,
         norm_minusculeDual_reflection, mk_minusculeDual_reflection] using ih
 
-/-- All 27 realized weights have squared norm `4/3`. -/
+/-- All 27 realized weights have squared norm $`4/3`. -/
 @[simp]
 theorem form_typeE₆MinusculeDual_self (a : Fin 27) :
     typeE₆RootLattice.form (typeE₆MinusculeDual a) (typeE₆MinusculeDual a) = 4 / 3 :=
   (minusculeDual_norm_and_class a).1
 
-/-- All 27 realized weights represent the class of `ϖ₁`. -/
+/-- All 27 realized weights represent the class of $`\varpi_1`. -/
 @[simp]
 theorem mk_typeE₆MinusculeDual (a : Fin 27) :
     (Submodule.Quotient.mk (typeE₆MinusculeDual a) : typeE₆RootLattice.DiscriminantGroup) =
@@ -263,7 +265,7 @@ private theorem mem_range_e6DoubledMinusculeWeight_iff (x : typeE₆RootLattice.
         rw [e6DoubledMinusculeWeight_inr, ← typeE₆DualWeightEquiv_typeE₆MinusculeDual, ha,
           map_neg, neg_neg]⟩
 
-/-- **The shortest nonzero dual vectors of `E₆`.** A dual vector has squared norm `4/3` exactly
+/-- *The shortest nonzero dual vectors of $`E_6`.* A dual vector has squared norm $`4/3` exactly
 when it or its negative is one of the 27 realized minuscule weights. -/
 theorem form_self_eq_four_thirds_iff_mem_range_typeE₆MinusculeDual_or_neg_mem
     (x : typeE₆RootLattice.dualCarrier) :
@@ -292,8 +294,8 @@ private theorem typeE₆MinusculeWeightClass_ne_neg :
     exact add_neg_cancel _
   exact absurd ((zsmul_typeE₆MinusculeWeightClass_eq_zero_iff 2).mp h2) (by decide)
 
-/-- **The 27 realized minuscule weights are exactly the shortest representatives of the class
-of `ϖ₁`.** -/
+/-- *The 27 realized minuscule weights are exactly the shortest representatives of the class
+of $`\varpi_1`.* -/
 theorem form_self_eq_four_thirds_iff_mem_range_typeE₆MinusculeDual
     {x : typeE₆RootLattice.dualCarrier}
     (hx : (Submodule.Quotient.mk x : typeE₆RootLattice.DiscriminantGroup) =
@@ -305,8 +307,8 @@ theorem form_self_eq_four_thirds_iff_mem_range_typeE₆MinusculeDual
   rw [ha, Submodule.Quotient.mk_neg, hx] at h
   exact typeE₆MinusculeWeightClass_ne_neg h.symm
 
-/-- **The negatives of the 27 realized minuscule weights are exactly the shortest
-representatives of the class of `-ϖ₁`.** -/
+/-- *The negatives of the 27 realized minuscule weights are exactly the shortest
+representatives of the class of $`-\varpi_1`.* -/
 theorem form_self_eq_four_thirds_iff_neg_mem_range_typeE₆MinusculeDual
     {x : typeE₆RootLattice.dualCarrier}
     (hx : (Submodule.Quotient.mk x : typeE₆RootLattice.DiscriminantGroup) =
@@ -316,7 +318,7 @@ theorem form_self_eq_four_thirds_iff_neg_mem_range_typeE₆MinusculeDual
   rintro ⟨a, rfl⟩
   exact typeE₆MinusculeWeightClass_ne_neg ((mk_typeE₆MinusculeDual a).symm.trans hx)
 
-/-- There are exactly 54 dual vectors of squared norm `4/3`: the 27 realized minuscule weights
+/-- There are exactly 54 dual vectors of squared norm $`4/3`: the 27 realized minuscule weights
 and their negatives. -/
 theorem ncard_form_self_eq_four_thirds_typeE₆RootLattice :
     {x : typeE₆RootLattice.dualCarrier | typeE₆RootLattice.form x x = 4 / 3}.ncard = 54 := by

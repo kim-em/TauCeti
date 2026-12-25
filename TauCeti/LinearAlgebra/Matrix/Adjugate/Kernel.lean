@@ -12,20 +12,26 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Determinant
 import TauCeti.LinearAlgebra.Matrix.Determinant.Reindex
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjugate and one-dimensional kernels over a field
 
-Over a field `K`, a square matrix `M : Matrix n n K` with a one-dimensional kernel has rank
-`card n - 1`, so some codimension-one minor is nonzero and hence `M.adjugate ≠ 0`
-(`Matrix.adjugate_ne_zero_of_finrank_ker_eq_one`). In particular, some column of `M.adjugate` is a
-nonzero vector in the kernel of `M` (`Matrix.exists_adjugate_col_mem_ker_ne_zero`).
+Over a field $`K`, a square matrix {forward_lean (ns := Matrix)}`(M : Matrix n n K)` with a
+one-dimensional kernel has rank $`\operatorname{card} n - 1`, so some codimension-one minor is
+nonzero and hence {name}`Matrix.adjugate` of $`M` is nonzero, $`\operatorname{adjugate}(M) \ne 0`
+({forward}`Matrix.adjugate_ne_zero_of_finrank_ker_eq_one`). In particular, some column of
+$`\operatorname{adjugate}(M)` is a nonzero vector in the kernel of $`M`
+({forward}`Matrix.exists_adjugate_col_mem_ker_ne_zero`).
 
 ## Main results
 
-* `Matrix.adjugate_ne_zero_of_finrank_ker_eq_one`: if `dim ker M = 1`, then `M.adjugate ≠ 0`.
-* `Matrix.exists_adjugate_col_mem_ker_ne_zero`: if `dim ker M = 1`, some column of `M.adjugate`
-  is a nonzero vector in `ker M`.
+* {forward}`Matrix.adjugate_ne_zero_of_finrank_ker_eq_one`: if $`\dim \ker M = 1`, then
+  {name}`Matrix.adjugate` of $`M` is nonzero, $`\operatorname{adjugate}(M) \ne 0`.
+* {forward}`Matrix.exists_adjugate_col_mem_ker_ne_zero`: if $`\dim \ker M = 1`, some column of
+  $`\operatorname{adjugate}(M)` is a nonzero vector in $`\ker M`.
 -/
 
 public section
@@ -34,7 +40,7 @@ namespace Matrix
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
-/-- If `dim ker M = 1`, then `M.adjugate ≠ 0`. -/
+/-- If $`\dim \ker M = 1`, then {lean}`M.adjugate ≠ 0`. -/
 theorem adjugate_ne_zero_of_finrank_ker_eq_one {M : Matrix n n K}
     (hker : Module.finrank K (LinearMap.ker M.mulVecLin) = 1) : M.adjugate ≠ 0 := by
   -- Extract a nonzero minor of size `m = M.rank = card n - 1`.
@@ -62,7 +68,7 @@ theorem adjugate_ne_zero_of_finrank_ker_eq_one {M : Matrix n n K}
   apply hadj_e
   rw [adjugate_submatrix_equiv_self e M, submatrix_apply, hadj, Matrix.zero_apply]
 
-/-- If `dim ker M = 1`, some column of `M.adjugate` is a nonzero vector in `ker M`. -/
+/-- If $`\dim \ker M = 1`, some column of {lean}`M.adjugate` is a nonzero vector in $`\ker M`. -/
 theorem exists_adjugate_col_mem_ker_ne_zero {M : Matrix n n K}
     (hker : Module.finrank K (LinearMap.ker M.mulVecLin) = 1) :
     ∃ k : n, (fun i => M.adjugate i k) ≠ 0 ∧ M *ᵥ (fun i => M.adjugate i k) = 0 := by

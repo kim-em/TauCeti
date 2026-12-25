@@ -8,25 +8,29 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.CoveringRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The covering radius of `E₈` is at most one
+# The covering radius of $`E_8` is at most one
 
-Every vector of the ambient rational space of the `E₈` root lattice lies within norm `1` of a
-lattice vector: for each `x` there is `w` in `E₈` with `⟨x - w, x - w⟩ ≤ 1`. This is the classical
-bound on the covering radius of `E₈` (which is in fact equal to `1`, attained at the deep holes).
+Every vector of the ambient rational space of the $`E_8` root lattice lies within norm $`1` of a
+lattice vector: for each $`x` there is $`w` in $`E_8` with $`\langle x - w, x - w\rangle \le 1`.
+This is the classical bound on the covering radius of $`E_8` (which is in fact equal to $`1`,
+attained at the deep holes).
 
-The bound is transported along the isometry `E₈ ≃ D₈⁺` from the covering bound for the spinor glue
-lattice `D₈⁺`, where it is the decoding argument of Conway and Sloane.
+The bound is transported along the isometry $`E_8 \simeq D_8^+` from the covering bound for the
+spinor glue lattice $`D_8^+`, where it is the decoding argument of Conway and Sloane.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_norm_sub_le_one_typeE₈RootLattice`: every rational vector is
-  within norm `1` of the `E₈` root lattice.
+* {forward}`TauCeti.IntegralLattice.exists_norm_sub_le_one_typeE₈RootLattice`: every rational vector
+  is within norm $`1` of the $`E_8` root lattice.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1, and
   Chapter 20, §2.
 -/
 
@@ -34,8 +38,8 @@ public section
 
 namespace TauCeti.IntegralLattice
 
-/-- **The covering radius of `E₈` is at most one.** Every vector `x` of the ambient rational space
-of the `E₈` root lattice lies within norm `1` of a lattice vector `w`. -/
+/-- *The covering radius of $`E_8` is at most one.* Every vector {lean}`x` of the ambient rational
+space of the $`E_8` root lattice lies within norm $`1` of a lattice vector $`w`. -/
 theorem exists_norm_sub_le_one_typeE₈RootLattice (x : Fin 8 → ℚ) :
     ∃ w ∈ typeE₈RootLattice.carrier, typeE₈RootLattice.norm (x - w) ≤ 1 := by
   obtain ⟨z, hz, hle⟩ :=

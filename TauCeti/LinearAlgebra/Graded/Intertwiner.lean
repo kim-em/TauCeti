@@ -9,20 +9,22 @@ public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
 import TauCeti.LinearAlgebra.LinearMap.Intertwiner
 
+set_option doc.verso true
+
 /-!
 # Extending homogeneous intertwiners from images
 
-Let `f` and `g` be endomorphisms of the same degree on modules with internal ℤ-gradings.
-Suppose the inclusion of the image of `f` admits a retraction and the map onto the
-image of `g` admits a section. A homogeneous intertwiner between the images then
+Let $`f` and $`g` be endomorphisms of the same degree on modules with internal ℤ-gradings.
+Suppose the inclusion of the image of $`f` admits a retraction and the map onto the
+image of $`g` admits a section. A homogeneous intertwiner between the images then
 extends to an intertwiner of the same degree between the ambient modules.
 
 The splittings need not respect the grading because taking
-`TauCeti.InternalGrading.homogeneousPart` preserves both required equations. For semisimple
-modules, Mathlib's `IsSemisimpleModule.extension_property` and
-`IsSemisimpleModule.lifting_property` supply these splittings.
+{name}`TauCeti.InternalGrading.homogeneousPart` preserves both required equations. For semisimple
+modules, Mathlib's {name}`IsSemisimpleModule.extension_property` and
+{name}`IsSemisimpleModule.lifting_property` supply these splittings.
 
-For a single operator `f = g` of degree +1 or −1 on a finite-dimensional graded complex
+For a single operator $`f = g` of degree +1 or −1 on a finite-dimensional graded complex
 vector space, the commuting case with an intertwiner of opposite degree is Lemma 3.2 of
 H. Atobe, S. Kondo and S. Yasuda, *Local newforms for the general linear groups over a
 non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24.
@@ -38,10 +40,10 @@ variable {R V W : Type*} [Semiring R] [AddCommMonoid V] [Module R V] [AddCommGro
   {G : InternalGrading R V ℤ} {H : InternalGrading R W ℤ}
   {f : Module.End R V} {g : Module.End R W} {r q : ℤ}
 
-/-- For modules with internal ℤ-gradings, let two operators of the same degree admit a
-retraction onto the source image and a section of the target operator onto its image.
-Any degree-`q` intertwiner between their images extends to a degree-`q` intertwiner on the
-ambient modules. -/
+/-- For modules with internal ℤ-gradings, let two operators of the same degree admit a retraction
+onto the source image and a section of the target operator onto its image. Any degree-{lean}`q`
+intertwiner between their images extends to a degree-{lean}`q` intertwiner on the ambient modules.
+-/
 theorem exists_intertwiner_extension (hf : IsHomogeneous f G.piece G.piece r)
     (hg : IsHomogeneous g H.piece H.piece r)
     (p : V →ₗ[R] f.range) (hp : p ∘ₗ f.range.subtype = LinearMap.id)

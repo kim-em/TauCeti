@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 
+set_option doc.verso true
+
 /-!
 # Metabolic finite quadratic modules
 

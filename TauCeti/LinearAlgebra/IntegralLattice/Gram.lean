@@ -7,13 +7,16 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 import TauCeti.LinearAlgebra.BilinearMap.GramCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram determinants of integral lattices
 
 This file attaches an integral Gram matrix to every basis of an integral lattice. Its determinant
-is independent of the carrier basis: an integral change-of-basis matrix has determinant `1` or
-`-1`, and the Gram matrix changes by multiplication by that matrix and its transpose. The resulting
+is independent of the carrier basis: an integral change-of-basis matrix has determinant $`1` or
+$`-1`, and the Gram matrix changes by multiplication by that matrix and its transpose. The resulting
 basis-free signed determinant and its absolute value are the determinant and discriminant of the
 lattice. An integral-lattice isometry carries every carrier basis to one with the same Gram matrix,
 so it preserves both basis-free invariants.
@@ -25,39 +28,40 @@ discriminant group.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.gramMatrix`: the integral matrix of the restricted form in a carrier
-  basis.
-* `TauCeti.IntegralLattice.gramDet`: its signed determinant.
-* `TauCeti.IntegralLattice.determinant`: the basis-independent signed determinant.
-* `TauCeti.IntegralLattice.discriminant`: the nonnegative absolute determinant.
-* `TauCeti.IntegralLattice.determinantUnit`: the signed determinant of a nondegenerate lattice as a
-  nonzero rational number.
+* {forward}`TauCeti.IntegralLattice.gramMatrix`: the integral matrix of the restricted form in a
+  carrier basis.
+* {forward}`TauCeti.IntegralLattice.gramDet`: its signed determinant.
+* {forward}`TauCeti.IntegralLattice.determinant`: the basis-independent signed determinant.
+* {forward}`TauCeti.IntegralLattice.discriminant`: the nonnegative absolute determinant.
+* {forward}`TauCeti.IntegralLattice.determinantUnit`: the signed determinant of a nondegenerate
+  lattice as a nonzero rational number.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.gramDet_eq_gramDet`: Gram determinants agree in any two bases.
-* `TauCeti.IntegralLattice.gramDet_ne_zero_iff`: a Gram determinant is nonzero exactly when the
-  ambient form is nondegenerate.
-* `TauCeti.IntegralLattice.nondegenerate_integralForm_iff`: the integral form on the carrier is
-  nondegenerate exactly when the ambient form is.
-* `TauCeti.IntegralLattice.gramMatrix_ofGramMatrix`: the Gram matrix of `ofGramMatrix` in its
-  canonical basis is `G`.
-* `TauCeti.IntegralLattice.determinant_ofGramMatrix`: the signed determinant of `ofGramMatrix` is
-  the determinant of `G`.
-* `TauCeti.IntegralLattice.isNondegenerate_ofGramMatrix`: a nonsingular Gram matrix produces a
-  nondegenerate integral lattice.
-* `TauCeti.IntegralLattice.discriminant_ofGramMatrix`: the discriminant of `ofGramMatrix` is the
-  absolute determinant of `G`.
-* `TauCeti.IntegralLattice.Isometry.determinant_eq` and `Isometry.discriminant_eq`: isometry
-  invariance of the basis-free invariants.
-* `TauCeti.IntegralLattice.Isometry.ofGramMatrixEq`: lattices with bases of equal Gram matrices
-  are isometric.
-* `TauCeti.IntegralLattice.nonempty_isometry_of_finrank_le_one`: lattices of equal rank at most
-  one and equal determinant are isometric.
+* {forward}`TauCeti.IntegralLattice.gramDet_eq_gramDet`: Gram determinants agree in any two bases.
+* {forward}`TauCeti.IntegralLattice.gramDet_ne_zero_iff`: a Gram determinant is nonzero exactly when
+  the ambient form is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.nondegenerate_integralForm_iff`: the integral form on the
+  carrier is nondegenerate exactly when the ambient form is.
+* {forward}`TauCeti.IntegralLattice.gramMatrix_ofGramMatrix`: the Gram matrix of
+  {forward}`TauCeti.IntegralLattice.ofGramMatrix` in its canonical basis is $`G`.
+* {forward}`TauCeti.IntegralLattice.determinant_ofGramMatrix`: the signed determinant of
+  {forward}`TauCeti.IntegralLattice.ofGramMatrix` is the determinant of $`G`.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_ofGramMatrix`: a nonsingular Gram matrix
+  produces a nondegenerate integral lattice.
+* {forward}`TauCeti.IntegralLattice.discriminant_ofGramMatrix`: the discriminant of
+  {forward}`TauCeti.IntegralLattice.ofGramMatrix` is the absolute determinant of $`G`.
+* {forward}`TauCeti.IntegralLattice.Isometry.determinant_eq` and
+  {forward (full := TauCeti.IntegralLattice.Isometry.discriminant_eq)}`Isometry.discriminant_eq`:
+  isometry invariance of the basis-free invariants.
+* {forward}`TauCeti.IntegralLattice.Isometry.ofGramMatrixEq`: lattices with bases of equal Gram
+  matrices are isometric.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_of_finrank_le_one`: lattices of equal rank at
+  most one and equal determinant are isometric.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -118,7 +122,7 @@ theorem gramMatrix_eq_of_form_eq_of_le (M : IntegralLattice V) (hform : L.form =
   L.gramMatrix_eq_transpose_mul_gramMatrix_mul (Submodule.inclusion hle)
     (fun x y ↦ (L.integralForm_inclusion M hform hle x y).symm) bL bM
 
-/-- Casting a Gram-matrix entry to `ℚ` recovers the ambient rational form. -/
+/-- Casting a Gram-matrix entry to $`\mathbb{Q}` recovers the ambient rational form. -/
 theorem intCast_gramMatrix_apply {ι : Type v} (e : Basis ι ℤ L) (i j : ι) :
     (L.gramMatrix e i j : ℚ) = L.form (e i : V) (e j : V) := by
   rw [gramMatrix_apply, integralForm_cast]
@@ -129,8 +133,8 @@ theorem isSymm_gramMatrix {ι : Type v} (e : Basis ι ℤ L) :
   ext i j
   rw [Matrix.transpose_apply, gramMatrix_apply, gramMatrix_apply, L.isSymm_integralForm.eq]
 
-/-- Extending the carrier basis and the entries of its Gram matrix to `ℚ` gives the matrix of the
-ambient rational form. -/
+/-- Extending the carrier basis and the entries of its Gram matrix to $`\mathbb{Q}` gives the matrix
+of the ambient rational form. -/
 theorem map_gramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι] (e : Basis ι ℤ L) :
     (L.gramMatrix e).map (algebraMap ℤ ℚ) =
       LinearMap.BilinForm.toMatrix (e.extendOfIsFullLattice ℚ) L.form := by
@@ -154,8 +158,8 @@ theorem gramDet_def {ι : Type v} [Fintype ι] [DecidableEq ι]
     L.gramDet e = Matrix.det (L.gramMatrix e) :=
   (rfl)
 
-/-- Casting the signed Gram determinant to `ℚ` gives the determinant of the ambient rational form
-in the extended basis. -/
+/-- Casting the signed Gram determinant to $`\mathbb{Q}` gives the determinant of the ambient
+rational form in the extended basis. -/
 theorem intCast_gramDet {ι : Type v} [Fintype ι] [DecidableEq ι]
     (e : Basis ι ℤ L) :
     (L.gramDet e : ℚ) =
@@ -176,7 +180,7 @@ theorem gramDet_reindex {ι : Type v} {κ : Type w} [Fintype ι] [Fintype κ]
     L.gramDet (e.reindex σ) = L.gramDet e := by
   rw [gramDet_def, gramMatrix_reindex, Matrix.det_submatrix_equiv_self, ← gramDet_def]
 
-/-- **The signed Gram determinant is independent of the carrier basis.** This permits both the
+/-- *The signed Gram determinant is independent of the carrier basis.* This permits both the
 index type and the basis to change. -/
 theorem gramDet_eq_gramDet {ι : Type v} {κ : Type w} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (e : Basis ι ℤ L) (f : Basis κ ℤ L) :
@@ -197,7 +201,7 @@ theorem gramDet_ne_zero_iff {ι : Type v} [Fintype ι] [DecidableEq ι]
     ← intCast_gramDet]
   exact (Int.cast_ne_zero (α := ℚ) (n := L.gramDet e)).symm
 
-/-- The Gram matrix of `ofGramMatrix b G hG` in its canonical carrier basis is `G`. -/
+/-- The Gram matrix of {lean}`ofGramMatrix b G hG` in its canonical carrier basis is {lean}`G`. -/
 @[simp]
 theorem gramMatrix_ofGramMatrix {ι : Type v} [Fintype ι]
     (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
@@ -205,8 +209,8 @@ theorem gramMatrix_ofGramMatrix {ι : Type v} [Fintype ι]
   ext i j
   rw [gramMatrix_apply, integralForm_ofGramMatrix_apply]
 
-/-- The signed Gram determinant of `ofGramMatrix b G hG` in its canonical carrier basis is the
-determinant of `G`. -/
+/-- The signed Gram determinant of {lean}`ofGramMatrix b G hG` in its canonical carrier basis is the
+determinant of {lean}`G`. -/
 @[simp]
 theorem gramDet_ofGramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
@@ -228,7 +232,8 @@ theorem determinant_eq_gramDet (L : IntegralLattice V) {ι : Type v} [Fintype ι
   classical
   exact L.gramDet_eq_gramDet _ _
 
-/-- The basis-independent signed determinant of `ofGramMatrix b G hG` is the determinant of `G`. -/
+/-- The basis-independent signed determinant of {lean}`ofGramMatrix b G hG` is the determinant of
+{lean}`G`. -/
 @[simp]
 theorem determinant_ofGramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
@@ -249,7 +254,8 @@ noncomputable def determinantUnit (L : IntegralLattice V) [L.IsNondegenerate] : 
   Units.mk0 (L.determinant : ℚ) <| by
     exact_mod_cast (L.determinant_ne_zero_iff.mpr L.form_nondegenerate)
 
-/-- The value underlying `determinantUnit` is the integral Gram determinant cast to `ℚ`. -/
+/-- The value underlying {name}`determinantUnit` is the integral Gram determinant cast to
+$`\mathbb{Q}`. -/
 @[simp]
 theorem coe_determinantUnit (L : IntegralLattice V) [L.IsNondegenerate] :
     (L.determinantUnit : ℚ) = L.determinant :=
@@ -288,7 +294,8 @@ theorem discriminant_eq_natAbs_gramDet (L : IntegralLattice V) {ι : Type v} [Fi
   classical
   rw [discriminant_def, L.determinant_eq_gramDet e]
 
-/-- The discriminant of `ofGramMatrix b G hG` is the absolute value of the determinant of `G`. -/
+/-- The discriminant of {lean}`ofGramMatrix b G hG` is the absolute value of the determinant of
+{lean}`G`. -/
 @[simp]
 theorem discriminant_ofGramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
@@ -355,15 +362,15 @@ private theorem integralForm_basisEquiv {ι : Type v} (b : Basis ι ℤ L) (b' :
       simpa [gramMatrix_apply] using (congrFun (congrFun h i) j).symm
   simpa using LinearMap.congr_fun₂ hforms x y
 
-/-- **Lattices with bases of equal Gram matrices are isometric.** The isometry carries the `i`-th
-vector of the first basis to the `i`-th vector of the second; this is the converse of
-`TauCeti.IntegralLattice.Isometry.gramMatrix_carrierBasisEquiv`. -/
+/-- *Lattices with bases of equal Gram matrices are isometric.* The isometry carries the $`i`-th
+vector of the first basis to the $`i`-th vector of the second; this is the converse of
+{name}`TauCeti.IntegralLattice.Isometry.gramMatrix_carrierBasisEquiv`. -/
 noncomputable def ofGramMatrixEq {ι : Type v} (b : Basis ι ℤ L) (b' : Basis ι ℤ M)
     (h : L.gramMatrix b = M.gramMatrix b') : Isometry L M :=
   ofCarrierEquiv (b.equiv b' (Equiv.refl ι)) (integralForm_basisEquiv b b' h)
 
-/-- The isometry `ofGramMatrixEq b b' h` carries each vector of `b` to the corresponding vector
-of `b'`. -/
+/-- The isometry {lean}`ofGramMatrixEq b b' h` carries each vector of {lean}`b` to the corresponding
+vector of {lean}`b'`. -/
 @[simp]
 theorem ofGramMatrixEq_apply_basis {ι : Type v} (b : Basis ι ℤ L) (b' : Basis ι ℤ M)
     (h : L.gramMatrix b = M.gramMatrix b') (i : ι) :
@@ -373,9 +380,9 @@ theorem ofGramMatrixEq_apply_basis {ι : Type v} (b : Basis ι ℤ L) (b' : Basi
 
 end Isometry
 
-/-- **Lattices of rank at most one are classified by their determinant.** Two integral lattices of
+/-- *Lattices of rank at most one are classified by their determinant.* Two integral lattices of
 equal rank at most one and equal determinant are isometric: in rank one the Gram matrix of any
-basis is the `1 × 1` matrix of the determinant. -/
+basis is the $`1 \times 1` matrix of the determinant. -/
 theorem nonempty_isometry_of_finrank_le_one {L : IntegralLattice V} {M : IntegralLattice W}
     (hrank : finrank ℤ L = finrank ℤ M) (hle : finrank ℤ L ≤ 1)
     (hdet : L.determinant = M.determinant) : Nonempty (Isometry L M) := by

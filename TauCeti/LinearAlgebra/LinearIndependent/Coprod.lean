@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of a sum of a linear combination and a section
 
-If a linear map `dF` kills a linearly independent family `X` and inverts a linear map `S`, then
-`(a, b) ↦ ∑ i, aᵢ • Xᵢ + S b` is injective
-(`LinearMap.injective_coprod_linearCombination`).
+If a linear map $`dF` kills a linearly independent family $`X` and inverts a linear map $`S`, then
+$`(a, b) \mapsto \sum_i a_i \cdot X_i + S(b)` is injective
+({forward}`LinearMap.injective_coprod_linearCombination`).
 -/
 
 public section
@@ -23,9 +26,9 @@ open Function
 
 namespace LinearMap
 
-/-- The map `(a, b) ↦ ∑ i, aᵢ • Xᵢ + S b`, for `a : ι → R` and `b` in a module `B`, is injective
-when a linear map `dF : E → B` inverts `S : B → E` and kills the linearly independent family
-`X`. -/
+/-- The map $`(a, b) \mapsto \sum_i a_i \cdot X_i + S(b)`, for $`a : \iota \to R` and $`b` in a
+module {lean}`B`, is injective when a linear map {lean}`dF : E → B` inverts $`S : B \to E` and kills
+the linearly independent family {lean}`X`. -/
 theorem injective_coprod_linearCombination {R E B ι : Type*} [Ring R] [AddCommGroup E]
     [Module R E] [AddCommGroup B] [Module R B] [Fintype ι] {X : ι → E}
     (hX : LinearIndependent R X) {S : B →ₗ[R] E} (dF : E →ₗ[R] B) (hdFX : ∀ i, dF (X i) = 0)

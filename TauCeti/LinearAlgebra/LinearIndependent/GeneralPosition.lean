@@ -9,12 +9,15 @@ public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of vectors in general position
 
-A family of vectors in an `n`-dimensional coordinate space is in general position when every
-subfamily of cardinality `n` is linearly independent.  This file gives equivalent finset and
+A family of vectors in an $`n`-dimensional coordinate space is in general position when every
+subfamily of cardinality $`n` is linearly independent.  This file gives equivalent finset and
 determinant formulations and shows that general position is unchanged by the operations used for
 families of linear forms: rescaling, extension of scalars, and invertible changes of coordinates.
 It is also preserved by restriction along an injection.
@@ -22,7 +25,7 @@ It is also preserved by restriction along an injection.
 The final result verifies that the coordinate vectors together with their sum are in general
 position.  This is the basic family of linear forms used in applications of the Subspace Theorem.
 
-The terminology and motivating family follow J.-H. Evertse, *Diophantine Approximation*, lecture
+The terminology and motivating family follow J.-H. Evertse, _Diophantine Approximation_, lecture
 notes (2019), Chapter 7, Section 7.1.
 -/
 
@@ -34,9 +37,9 @@ namespace TauCeti
 
 variable {K ι κ : Type*} {n : ℕ}
 
-/-- A family of vectors in `Fin n → K` is in general position if every subfamily indexed by an
-injection from `Fin n` is linearly independent.  In particular, a family with fewer than `n`
-members is in general position. -/
+/-- A family of vectors in {lean}`Fin n → K` is in general position if every subfamily indexed by an
+injection from {lean}`Fin n` is linearly independent. In particular, a family with fewer than
+{lean}`n` members is in general position. -/
 def InGeneralPosition [Field K] (L : ι → Fin n → K) : Prop :=
   ∀ e : Fin n → ι, Injective e → LinearIndependent K (L ∘ e)
 
@@ -70,7 +73,7 @@ theorem inGeneralPosition_iff_det_ne_zero :
   forall₂_congr fun e _ ↦ by
     rw [← nonsingular_iff_det_ne_zero, ← linearIndependent_row_iff, row_of, comp_def]
 
-/-- For a family of exactly `n` vectors, general position is ordinary linear independence. -/
+/-- For a family of exactly {lean}`n` vectors, general position is ordinary linear independence. -/
 theorem inGeneralPosition_iff_linearIndependent [Fintype ι] (hcard : Fintype.card ι = n) :
     InGeneralPosition L ↔ LinearIndependent K L :=
   ⟨fun hL ↦ (linearIndependent_equiv (Fintype.equivFinOfCardEq hcard).symm).mp
@@ -88,7 +91,7 @@ theorem inGeneralPosition_smul_iff {c : ι → K} (hc : ∀ i, c i ≠ 0) :
   rw [hu, LinearIndependent.units_smul_iff]
 
 /-- An invertible linear change of coordinates does not change general position: the row vectors
-`L i` are multiplied on the right by a matrix `A` of nonzero determinant. -/
+$`L(i)` are multiplied on the right by a matrix {lean}`A` of nonzero determinant. -/
 @[simp]
 theorem inGeneralPosition_vecMul_iff {A : Matrix (Fin n) (Fin n) K} (hA : A.det ≠ 0) :
     InGeneralPosition (fun i ↦ L i ᵥ* A) ↔ InGeneralPosition L := by
@@ -120,9 +123,9 @@ theorem inGeneralPosition_two_iff {L : ι → Fin 2 → K} :
 
 section CoordinateForms
 
-/-- Omitting the `k`th coordinate vector, the remaining coordinate vectors together with the
-all-ones vector are linearly independent.  The index `none` labels the all-ones vector and
-`some j` labels the `j`th coordinate vector. -/
+/-- Omitting the {lean}`k`th coordinate vector, the remaining coordinate vectors together with the
+all-ones vector are linearly independent.  The index {name}`none` labels the all-ones vector and
+{forward_lean}`some j` labels the $`j`th coordinate vector. -/
 theorem linearIndependent_one_option_piSingle_ne (k : Fin n) :
     LinearIndependent K (fun o : Option {j : Fin n // j ≠ k} ↦
       o.casesOn' (fun _ ↦ (1 : K)) (fun j ↦ Pi.single j.val (1 : K))) := by
@@ -139,8 +142,8 @@ theorem linearIndependent_one_option_piSingle_ne (k : Fin n) :
     simp [LinearMap.mem_ker, j.property]
   simpa [LinearMap.mem_ker] using hspan hmem
 
-/-- The `n` coordinate vectors together with their sum are in general position.  The index `none`
-labels the sum and `some i` labels the `i`th coordinate vector. -/
+/-- The {lean}`n` coordinate vectors together with their sum are in general position. The index
+{name}`none` labels the sum and {forward_lean}`some i` labels the $`i`th coordinate vector. -/
 theorem inGeneralPosition_coords_add_sum :
     InGeneralPosition (fun o : Option (Fin n) ↦
       o.casesOn' (fun _ ↦ 1 : Fin n → K) (fun i ↦ Pi.single i 1)) := by

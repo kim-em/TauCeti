@@ -11,56 +11,65 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Covolume
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.SuccessiveMinima
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import TauCeti.Geometry.Euclidean.Volume.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's theorems on the minima of a positive definite lattice
 
-Let `L` be a positive definite integral lattice of rank `n`, with successive minima
-`λ₀ ≤ ⋯ ≤ λ_{n-1}` measured as norms `B(x, x)`, so that `λ₀ = min L`. Minkowski's convex body
-theorem, applied to a realization of `L` in `ℝⁿ`, bounds their product by the determinant:
+Let $`L` be a positive definite integral lattice of rank $`n`, with successive minima
+$`\lambda_0 \le \cdots \le \lambda_{n-1}` measured as norms $`B(x, x)`, so that
+$`\lambda_0 = \min L`. Minkowski's convex body theorem, applied to a realization of $`L` in
+$`\mathbb{R}^n`, bounds their product by the determinant:
 
-```text
+```
 λ₀ ⋯ λ_{n-1} ≤ cₙⁿ · det L,   cₙ = (4 / π) · Γ(n / 2 + 1) ^ (2 / n).
 ```
 
-This is Minkowski's second theorem, with the explicit constant `cₙ` of the convex body theorem for
-the Euclidean ball; `cₙ` is an upper bound for the Hermite constant `γₙ`. Since every `λᵢ` is at
-least `min L`, it contains Minkowski's bound for the minimum (his first theorem),
+This is Minkowski's second theorem, with the explicit constant $`c_n` of the convex body theorem for
+the Euclidean ball; $`c_n` is an upper bound for the Hermite constant $`\gamma_n`. Since every
+$`\lambda_i` is at least $`\min L`, it contains Minkowski's bound for the minimum (his first
+theorem),
 
-```text
+```
 min L ≤ (4 / π) · Γ(n / 2 + 1) ^ (2 / n) · (det L) ^ (1 / n).
 ```
 
-For the proof, let `x₀, …, x_{n-1}` be independent lattice vectors with `B(xᵢ, xᵢ) = λᵢ`, let
-`φ : L → ℝⁿ` be a realization, and let `e₀, …, e_{n-1}` be the Gram–Schmidt orthonormalization of
-`φ x₀, …, φ x_{n-1}`. If the last nonzero coordinate of `φ y` in the basis `e` is the `k`-th, then
-`y` is independent of `x₀, …, x_{k-1}`, so `B(y, y) ≥ λₖ` and hence `∑ⱼ ⟪eⱼ, φ y⟫² / λⱼ ≥ 1`. The
-open ellipsoid `∑ⱼ ⟪eⱼ, v⟫² / λⱼ < 1` thus contains no nonzero vector of `φ(L)`, and by the convex
-body theorem its volume `√(λ₀ ⋯ λ_{n-1}) · π^(n/2) / Γ(n/2 + 1)` is at most `2ⁿ` times the covolume
-`√(det L)`.
+For the proof, let $`x_0, \ldots, x_{n-1}` be independent lattice vectors with
+$`B(x_i, x_i) = \lambda_i`, let $`\varphi : L \to \mathbb{R}^n` be a realization, and let
+$`e_0, \ldots, e_{n-1}` be the Gram–Schmidt orthonormalization of
+$`\varphi x_0, \ldots, \varphi x_{n-1}`. If the last nonzero coordinate of $`\varphi y` in the basis
+$`e` is the $`k`-th, then $`y` is independent of $`x_0, \ldots, x_{k-1}`, so
+$`B(y, y) \ge \lambda_k` and hence $`\sum_j \langle e_j, \varphi y \rangle^2 / \lambda_j \ge 1`. The
+open ellipsoid $`\sum_j \langle e_j, v \rangle^2 / \lambda_j < 1` thus contains no nonzero vector of
+$`\varphi(L)`, and by the convex body theorem its volume
+$`\sqrt{\lambda_0 \cdots \lambda_{n-1}} \cdot \pi^{n/2} / \Gamma(n/2 + 1)` is at most $`2^n` times
+the covolume $`\sqrt{\det L}`.
 
-The bounds are stated without real powers, as `(∏ᵢ λᵢ) · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L` and
-`(min L)ⁿ · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L`, and the bound for the minimum also in the root form
-displayed above. None needs a rank hypothesis: in rank zero the product is empty, the minimum is
-`0`, and all statements hold trivially.
+The bounds are stated without real powers, as
+$`(\prod_i \lambda_i) \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L` and
+$`(\min L)^n \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`, and the bound for the
+minimum also in the root form displayed above. None needs a rank hypothesis: in rank zero the
+product is empty, the minimum is $`0`, and all statements hold trivially.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_ne_zero_mem_of_two_pow_mul_sqrt_determinant_lt`: the convex body
-  theorem for a realization of a nondegenerate lattice: a symmetric convex set of volume greater
-  than `2ⁿ √(det L)` contains a nonzero lattice vector.
-* `TauCeti.IntegralLattice.IsPosDef.prod_successiveMinimum_mul_pi_pow_le`: Minkowski's second
-  theorem, `(∏ᵢ λᵢ) · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L`.
-* `TauCeti.IntegralLattice.IsPosDef.minimum_pow_mul_pi_pow_le`:
-  `(min L)ⁿ · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L`.
-* `TauCeti.IntegralLattice.IsPosDef.minimum_le_mul_determinant_rpow`:
-  `min L ≤ (4 / π) · Γ(n/2 + 1) ^ (2/n) · (det L) ^ (1/n)`.
+* {forward}`TauCeti.IntegralLattice.exists_ne_zero_mem_of_two_pow_mul_sqrt_determinant_lt`: the
+  convex body theorem for a realization of a nondegenerate lattice: a symmetric convex set of volume
+  greater than $`2^n \sqrt{\det L}` contains a nonzero lattice vector.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.prod_successiveMinimum_mul_pi_pow_le`: Minkowski's
+  second theorem, $`(\prod_i \lambda_i) \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_pow_mul_pi_pow_le`:
+  $`(\min L)^n \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_le_mul_determinant_rpow`:
+  $`\min L \le (4 / \pi) \cdot \Gamma(n/2 + 1)^{2/n} \cdot (\det L)^{1/n}`.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Chapter III, §2, Chapter VIII,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Chapter III, §2, Chapter VIII,
   and Chapter X.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 1, §1.5.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 1, §1.5.
 -/
 
 public section
@@ -74,10 +83,10 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
-/-- **Minkowski's convex body theorem for a realized lattice.** Let `φ` realize a nondegenerate
-integral lattice `L` in a real inner product space `E` of dimension `n`. A convex set `K ⊆ E`,
-symmetric about the origin, of volume greater than `2ⁿ · √(det L)` contains `φ y` for some
-nonzero `y ∈ L`. -/
+/-- *Minkowski's convex body theorem for a realized lattice.* Let {lean}`φ` realize a nondegenerate
+integral lattice {lean}`L` in a real inner product space {lean}`E` of dimension $`n`. A convex set
+$`K \subseteq E`, symmetric about the origin, of volume greater than $`2^n \cdot \sqrt{\det L}`
+contains $`\varphi y` for some nonzero $`y \in L`. -/
 theorem exists_ne_zero_mem_of_two_pow_mul_sqrt_determinant_lt {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] [L.IsNondegenerate] {φ : L →ₗ[ℤ] E}
@@ -113,11 +122,12 @@ section SecondTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Let `φ` carry the form of a positive definite lattice `L` to the inner product, and let `e` be
-the Gram–Schmidt orthonormalization of the images of independent vectors `x₀, …, x_{n-1}`
-attaining the successive minima `λ₀, …, λ_{n-1}`. Every nonzero `y ∈ L` satisfies
-`∑ⱼ ⟪eⱼ, φ y⟫² / λⱼ ≥ 1`: if the last nonzero coordinate of `φ y` is the `k`-th, then `y` is
-independent of `x₀, …, x_{k-1}`, so `B(y, y) ≥ λₖ ≥ λⱼ` for every `j ≤ k`. -/
+/-- Let {lean}`φ` carry the form of a positive definite lattice {lean}`L` to the inner product, and
+let $`e` be the Gram–Schmidt orthonormalization of the images of independent vectors
+$`x_0, \ldots, x_{n-1}` attaining the successive minima $`\lambda_0, \ldots, \lambda_{n-1}`. Every
+nonzero $`y \in L` satisfies $`\sum_j \langle e_j, \varphi y \rangle^2 / \lambda_j \ge 1`: if the
+last nonzero coordinate of {lean}`φ y` is the $`k`-th, then {lean}`y` is independent of
+$`x_0, \ldots, x_{k-1}`, so $`B(y, y) \ge \lambda_k \ge \lambda_j` for every $`j \le k`. -/
 private lemma one_le_sum_inner_sq_div_successiveMinimum [FiniteDimensional ℝ E] (hL : L.IsPosDef)
     {φ : L →ₗ[ℤ] E}
     (hφ : ∀ x y : L, ⟪φ x, φ y⟫_ℝ = L.integralForm x y) {x : Fin (finrank ℤ L) → L}
@@ -171,12 +181,13 @@ private lemma one_le_sum_inner_sq_div_successiveMinimum [FiniteDimensional ℝ E
             (by simpa [μ] using L.monotone_successiveMinimum hjk)
         · simp [hzero j hjk]
 
-/-- Let `φ` carry the form of a positive definite lattice `L` of rank `n` to the inner product of
-an `n`-dimensional space `E`. There is a linear map `T : E → E` with `|det T|⁻¹ = √(λ₀ ⋯ λ_{n-1})`
-sending every nonzero vector of `φ(L)` outside the open unit ball. In the Gram–Schmidt
-orthonormalization `e` of the images of independent vectors attaining the successive minima, it
-scales the `j`-th coordinate by `1 / √λⱼ`, so that `T⁻¹(ball 0 1)` is the open ellipsoid
-`∑ⱼ ⟪eⱼ, v⟫² / λⱼ < 1`. -/
+/-- Let {lean}`φ` carry the form of a positive definite lattice {lean}`L` of rank $`n` to the inner
+product of an $`n`-dimensional space {lean}`E`. There is a linear map $`T : E \to E` with
+$`|\det T|^{-1} = \sqrt{\lambda_0 \cdots \lambda_{n-1}}` sending every nonzero vector of
+$`\varphi(L)` outside the open unit ball. In the Gram–Schmidt orthonormalization $`e` of the images
+of independent vectors attaining the successive minima, it scales the $`j`-th coordinate by
+$`1 / \sqrt{\lambda_j}`, so that $`T^{-1}(\operatorname{ball}(0, 1))` is the open ellipsoid
+$`\sum_j \langle e_j, v \rangle^2 / \lambda_j < 1`. -/
 private lemma exists_linearMap_one_le_norm [FiniteDimensional ℝ E] (hL : L.IsPosDef)
     {φ : L →ₗ[ℤ] E} (hφ : ∀ x y : L, ⟪φ x, φ y⟫_ℝ = L.integralForm x y)
     (hE : finrank ℝ E = Fintype.card (Fin (finrank ℤ L))) :
@@ -213,10 +224,11 @@ private lemma exists_linearMap_one_le_norm [FiniteDimensional ℝ E] (hL : L.IsP
 
 end SecondTheorem
 
-/-- **Minkowski's second theorem.** The successive minima `λ₀, …, λ_{n-1}` of a positive definite
-integral lattice of rank `n` satisfy `(∏ᵢ λᵢ) · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L`, that is,
-`∏ᵢ λᵢ ≤ cₙⁿ · det L` with `cₙ = (4 / π) · Γ(n/2 + 1) ^ (2/n)` the constant of Minkowski's bound for
-the minimum. -/
+/-- *Minkowski's second theorem.* The successive minima $`\lambda_0, \ldots, \lambda_{n-1}` of a
+positive definite integral lattice of rank $`n` satisfy
+$`(\prod_i \lambda_i) \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`, that is,
+$`\prod_i \lambda_i \le c_n^n \cdot \det L` with $`c_n = (4 / \pi) \cdot \Gamma(n/2 + 1)^{2/n}` the
+constant of Minkowski's bound for the minimum. -/
 theorem IsPosDef.prod_successiveMinimum_mul_pi_pow_le (hL : L.IsPosDef) :
     (∏ i, (L.successiveMinimum i : ℝ)) * Real.pi ^ finrank ℤ L ≤
       4 ^ finrank ℤ L * Real.Gamma (finrank ℤ L / 2 + 1) ^ 2 * L.determinant := by
@@ -268,8 +280,8 @@ theorem IsPosDef.prod_successiveMinimum_mul_pi_pow_le (hL : L.IsPosDef) :
     (fun v hv ↦ by simpa using hv) ((convex_ball 0 1).linear_preimage T) hvol
   exact (hT y hy).not_gt (by simpa using hyK)
 
-/-- **Minkowski's bound for the minimum, without roots.** A positive definite integral lattice of
-rank `n` satisfies `(min L)ⁿ · πⁿ ≤ 4ⁿ · Γ(n/2 + 1)² · det L`. -/
+/-- *Minkowski's bound for the minimum, without roots.* A positive definite integral lattice of
+rank $`n` satisfies $`(\min L)^n \cdot \pi^n \le 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`. -/
 theorem IsPosDef.minimum_pow_mul_pi_pow_le (hL : L.IsPosDef) :
     (L.minimum : ℝ) ^ finrank ℤ L * Real.pi ^ finrank ℤ L ≤
       4 ^ finrank ℤ L * Real.Gamma (finrank ℤ L / 2 + 1) ^ 2 * L.determinant := by
@@ -281,8 +293,8 @@ theorem IsPosDef.minimum_pow_mul_pi_pow_le (hL : L.IsPosDef) :
   rw [← hL.isPosSemidef.successiveMinimum_zero i.pos]
   exact_mod_cast L.monotone_successiveMinimum (Nat.zero_le i.val)
 
-/-- **Minkowski's bound for the minimum.** A positive definite integral lattice of rank `n`
-satisfies `min L ≤ (4 / π) · Γ(n/2 + 1) ^ (2/n) · (det L) ^ (1/n)`. -/
+/-- *Minkowski's bound for the minimum.* A positive definite integral lattice of rank $`n`
+satisfies $`\min L \le (4 / \pi) \cdot \Gamma(n/2 + 1)^{2/n} \cdot (\det L)^{1/n}`. -/
 theorem IsPosDef.minimum_le_mul_determinant_rpow (hL : L.IsPosDef) :
     (L.minimum : ℝ) ≤ 4 / Real.pi * Real.Gamma (finrank ℤ L / 2 + 1) ^ (2 / finrank ℤ L : ℝ) *
       (L.determinant : ℝ) ^ (1 / finrank ℤ L : ℝ) := by

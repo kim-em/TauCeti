@@ -7,20 +7,25 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank normal form of a linear map
 
-A linear map `D : V →ₗ[K] W` between finite-dimensional vector spaces, of rank
-`r = dim (range D)`, reads as `(x₁, …, x_m) ↦ (x₁, …, x_r, 0, …, 0)` in suitable coordinates
-`V ≃ₗ[K] K^m` and `W ≃ₗ[K] K^n` (`LinearMap.exists_rank_normal_form`). This is the coordinate-free
-form of Mathlib's `Matrix.exists_rank_normal_form`, which treats square matrices only, and it is
-the linear input for writing a map of constant rank as a coordinate projection followed by a
-coordinate inclusion.
+A linear map $`D` from $`V` to $`W` over $`K` between finite-dimensional vector spaces, of rank
+$`r = \dim(\operatorname{range} D)`, reads as
+$`(x_1, \ldots, x_m) \mapsto (x_1, \ldots, x_r, 0, \ldots, 0)` in suitable coordinates
+$`V \simeq_{K} K^m` and $`W \simeq_{K} K^n` ({forward}`LinearMap.exists_rank_normal_form`). This is
+the coordinate-free form of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Rank")}`Matrix.exists_rank_normal_form`, which treats
+square matrices only, and it is the linear input for writing a map of constant rank as a coordinate
+projection followed by a coordinate inclusion.
 
-The source coordinates are the coordinates of `D v` in the range followed by those of the
-projection of `v` onto `ker D` along a complement; the target coordinates are those of the
-projections onto the range of `D` and onto a complement of it.
+The source coordinates are the coordinates of $`D(v)` in the range followed by those of the
+projection of $`v` onto $`\ker D` along a complement; the target coordinates are those of the
+projections onto the range of $`D` and onto a complement of it.
 -/
 
 public section
@@ -32,10 +37,10 @@ namespace LinearMap
 variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup W]
   [Module K W] [FiniteDimensional K V] [FiniteDimensional K W]
 
-/-- Two families of coordinates `a` and `b` on `V` that jointly determine vectors, with `r + s`
-coordinates in total where `r + s = dim V`, are the coordinates of a linear equivalence
-`V ≃ₗ[K] K^(dim V)`: the first `r` coordinates are those of `a`, and the remaining ones those of
-`b`. -/
+/-- Two families of coordinates {lean}`a` and {lean}`b` on {lean}`V` that jointly determine vectors,
+with $`r + s` coordinates in total where $`r + s = \dim V`, are the coordinates of a linear
+equivalence $`V \simeq_{K} K^{\dim V}`: the first {lean}`r` coordinates are those of {lean}`a`, and
+the remaining ones those of {lean}`b`. -/
 private theorem exists_linearEquiv_apply_eq_dite {r s : ℕ} (a : V →ₗ[K] Fin r → K)
     (b : V →ₗ[K] Fin s → K) (hab : ∀ v, a v = 0 → b v = 0 → v = 0)
     (hdim : r + s = finrank K V) :
@@ -61,9 +66,10 @@ private theorem exists_linearEquiv_apply_eq_dite {r s : ℕ} (a : V →ₗ[K] Fi
   rw [LinearMap.linearEquivOfInjective_apply]
   simp [A₀]
 
-/-- **The rank normal form of a linear map.** A linear map `D : V →ₗ[K] W` between
-finite-dimensional vector spaces is `(x₁, …, x_m) ↦ (x₁, …, x_r, 0, …, 0)` in suitable linear
-coordinates on `V` and `W`, where `r` is the dimension of the range of `D`. -/
+/-- *The rank normal form of a linear map.* A linear map {lean}`D : V →ₗ[K] W` between
+finite-dimensional vector spaces is $`(x_1, \ldots, x_m) \mapsto (x_1, \ldots, x_r, 0, \ldots, 0)`
+in suitable linear coordinates on {lean}`V` and {lean}`W`, where $`r` is the dimension of the range
+of {lean}`D`. -/
 theorem exists_rank_normal_form (D : V →ₗ[K] W) :
     ∃ (A : V ≃ₗ[K] (Fin (finrank K V) → K)) (B : W ≃ₗ[K] (Fin (finrank K W) → K)),
       ∀ v (j : Fin (finrank K W)), B (D v) j =

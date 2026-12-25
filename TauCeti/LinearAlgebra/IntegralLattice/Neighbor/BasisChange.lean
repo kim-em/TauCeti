@@ -14,50 +14,55 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.LinearAlgebra.Matrix.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deciding a neighbor edge from a change of basis
 
-Let `L` be an integral lattice spanned by a rational basis `b`, and `M` an integral lattice with
-the same form spanned by a rational basis `c`. Write `A = b.toMatrix c` for the change-of-basis
-matrix, whose columns are the vectors of `c` in the coordinates of `b`. Then `L` and `M` are
-`p`-neighbors exactly when
+Let $`L` be an integral lattice spanned by a rational basis $`b`, and $`M` an integral lattice with
+the same form spanned by a rational basis $`c`. Write $`A`, that is {name}`Module.Basis.toMatrix`
+applied to $`b` and $`c`, for the change-of-basis matrix, whose columns are the vectors of $`c` in
+the coordinates of $`b`. Then $`L` and $`M` are $`p`-neighbors exactly when
 
-* `p • A` has integer entries, that is `p M ⊆ L`;
-* `|det A| = 1`, that is `[L : L ∩ M] = [M : L ∩ M]`;
-* the column space of `p • A` reduced modulo `p` has exactly `p` elements.
+* $`p \cdot A` has integer entries, that is $`p M \subseteq L`;
+* $`|\det A| = 1`, that is $`[L : L \cap M] = [M : L \cap M]`;
+* the column space of $`p \cdot A` reduced modulo $`p` has exactly $`p` elements.
 
-The third condition computes `[M : L ∩ M]`. The vectors of `M` are `c`-integral combinations, and
-such a vector lies in `L` exactly when its `b`-coordinates, which are `A` times its
-`c`-coordinates, are integers. When `p • A` is integral this happens exactly when `p • A` times
-the `c`-coordinates vanishes modulo `p`, so `M / (L ∩ M)` is the column space of `p • A` modulo
-`p`. The second condition compares the two indices: both are absolute determinants against a
-basis of `L ∩ M`, and these determinants differ by `det A`.
+The third condition computes $`[M : L \cap M]`. The vectors of $`M` are $`c`-integral combinations,
+and such a vector lies in $`L` exactly when its $`b`-coordinates, which are $`A` times its
+$`c`-coordinates, are integers. When $`p \cdot A` is integral this happens exactly when $`p \cdot A`
+times the $`c`-coordinates vanishes modulo $`p`, so $`M / (L \cap M)` is the column space of
+$`p \cdot A` modulo $`p`. The second condition compares the two indices: both are absolute
+determinants against a basis of $`L \cap M`, and these determinants differ by $`\det A`.
 
-Each condition is a finite computation on the rational matrix `A`, so the predicate
-`Matrix.IsNeighborBasisChange` is decidable, and one neighbor edge can be checked by kernel
-evaluation with `decide +kernel`.
-For a prime `p`, the third condition says that the reduction of `p • A` modulo `p` has rank one.
+Each condition is a finite computation on the rational matrix $`A`, so the predicate
+{forward}`Matrix.IsNeighborBasisChange` is decidable, and one neighbor edge can be checked by kernel
+evaluation with {tactic}`decide +kernel`. For a prime $`p`, the third condition says that the
+reduction of $`p \cdot A` modulo $`p` has rank one.
 
 ## Main definitions
 
-* `Matrix.neighborReduction`: the reduction modulo `p` of the numerators of `p • A`.
-* `Matrix.IsNeighborBasisChange`: the decidable edge test on a rational change-of-basis matrix.
+* {forward}`Matrix.neighborReduction`: the reduction modulo $`p` of the numerators of $`p \cdot A`.
+* {forward}`Matrix.IsNeighborBasisChange`: the decidable edge test on a rational change-of-basis
+  matrix.
 
 ## Main results
 
-* `Module.Basis.relIndex_inf_span_eq_natCard_range`: if `p • b.toMatrix c` is integral, then the
-  index of `span b ∩ span c` in `span c` is the size of the column space of
-  `p • b.toMatrix c` modulo `p`.
-* `TauCeti.IntegralLattice.isNeighbor_iff_isNeighborBasisChange`: `L` and `M` are `p`-neighbors
-  exactly when their change-of-basis matrix passes the edge test.
-* `Matrix.isNeighborBasisChange_iff_rank_eq_one`: for a prime `p`, the edge test asks for a
-  reduction of rank one.
+* {forward}`Module.Basis.relIndex_inf_span_eq_natCard_range`: if $`p` times the matrix
+  {name}`Module.Basis.toMatrix` of $`b` and $`c` is integral, then the index of
+  $`\operatorname{span}(b) \cap \operatorname{span}(c)` in $`\operatorname{span}(c)` is the size of
+  the column space of $`p \cdot \operatorname{toMatrix}_b(c)` modulo $`p`.
+* {forward}`TauCeti.IntegralLattice.isNeighbor_iff_isNeighborBasisChange`: $`L` and $`M` are
+  $`p`-neighbors exactly when their change-of-basis matrix passes the edge test.
+* {forward}`Matrix.isNeighborBasisChange_iff_rank_eq_one`: for a prime $`p`, the edge test asks for
+  a reduction of rank one.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241--250.
-* J. Voight, *Kneser's method of neighbors*, arXiv:2308.11566, §3.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241--250.
+* J. Voight, _Kneser's method of neighbors_, arXiv:2308.11566, §3.
 -/
 
 public section
@@ -68,15 +73,16 @@ namespace Matrix
 
 variable {m n ι : Type*}
 
-/-- The reduction modulo `p` of `p • A`, for a rational matrix `A`: its entries are the numerators
-of the entries of `(p : ℚ) • A`, read in `ZMod p`. When `p • A` has integer entries, this is the
-reduction of the integer matrix `p • A` modulo `p`. -/
+/-- The reduction modulo {lean}`p` of $`p \cdot A`, for a rational matrix {lean}`A`: its entries are
+the numerators of the entries of $`(p : \mathbb{Q}) \cdot A`, read in {lean}`ZMod p`. When
+$`p \cdot A` has integer entries, this is the reduction of the integer matrix $`p \cdot A` modulo
+{lean}`p`. -/
 @[expose]
 def neighborReduction (A : Matrix m n ℚ) (p : ℕ) : Matrix m n (ZMod p) :=
   fun i j ↦ (((p : ℚ) * A i j).num : ZMod p)
 
-/-- The entries of `A.neighborReduction p` are the numerators of the entries of `(p : ℚ) • A`,
-read modulo `p`. -/
+/-- The entries of {lean}`A.neighborReduction p` are the numerators of the entries of
+$`(p : \mathbb{Q}) \cdot A`, read modulo {lean}`p`. -/
 @[simp]
 theorem neighborReduction_apply (A : Matrix m n ℚ) (p : ℕ) (i : m) (j : n) :
     A.neighborReduction p i j = (((p : ℚ) * A i j).num : ZMod p) :=
@@ -84,17 +90,17 @@ theorem neighborReduction_apply (A : Matrix m n ℚ) (p : ℕ) (i : m) (j : n) :
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- **The edge test for Kneser neighbors.** A rational square matrix `A` passes the `p`-neighbor
-test when `p • A` has integer entries, `A` has determinant `±1`, and the column space of `p • A`
-modulo `p` has exactly `p` elements. By
-`TauCeti.IntegralLattice.isNeighbor_iff_isNeighborBasisChange`, this says exactly that the
-lattices spanned by two bases with change-of-basis matrix `A` are `p`-neighbors. -/
+/-- *The edge test for Kneser neighbors.* A rational square matrix {lean}`A` passes the
+{lean}`p`-neighbor test when $`p \cdot A` has integer entries, {lean}`A` has determinant $`\pm1`,
+and the column space of $`p \cdot A` modulo {lean}`p` has exactly {lean}`p` elements. By
+{forward}`TauCeti.IntegralLattice.isNeighbor_iff_isNeighborBasisChange`, this says exactly that the
+lattices spanned by two bases with change-of-basis matrix {lean}`A` are {lean}`p`-neighbors. -/
 structure IsNeighborBasisChange (A : Matrix ι ι ℚ) (p : ℕ) : Prop where
-  /-- The matrix `p • A` has integer entries. -/
+  /-- The matrix $`p \cdot A` has integer entries. -/
   den_eq_one : ∀ i j, ((p : ℚ) * A i j).den = 1
-  /-- The determinant of `A` is `±1`. -/
+  /-- The determinant of {lean}`A` is $`\pm1`. -/
   abs_det_eq_one : |A.det| = 1
-  /-- The column space of `p • A` modulo `p` has exactly `p` elements. -/
+  /-- The column space of $`p \cdot A` modulo {lean}`p` has exactly {lean}`p` elements. -/
   natCard_range : Nat.card (Set.range (A.neighborReduction p).mulVec) = p
 
 /-- The edge test is the conjunction of its three conditions. -/
@@ -103,13 +109,15 @@ theorem isNeighborBasisChange_iff {A : Matrix ι ι ℚ} {p : ℕ} :
       Nat.card (Set.range (A.neighborReduction p).mulVec) = p :=
   ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩⟩
 
-/-- The edge test is decidable: each of its three conditions is a finite computation on `A`. -/
+/-- The edge test is decidable: each of its three conditions is a finite computation on {lean}`A`.
+-/
 instance (A : Matrix ι ι ℚ) (p : ℕ) [NeZero p] : Decidable (A.IsNeighborBasisChange p) :=
   decidable_of_iff ((∀ i j, ((p : ℚ) * A i j).den = 1) ∧ |A.det| = 1 ∧
       Fintype.card (Set.range (A.neighborReduction p).mulVec) = p) <| by
     rw [← Nat.card_eq_fintype_card, isNeighborBasisChange_iff]
 
-/-- For a prime `p`, the edge test asks that the reduction of `p • A` modulo `p` have rank one. -/
+/-- For a prime {lean}`p`, the edge test asks that the reduction of $`p \cdot A` modulo {lean}`p`
+have rank one. -/
 theorem isNeighborBasisChange_iff_rank_eq_one {A : Matrix ι ι ℚ} {p : ℕ} [hp : Fact p.Prime] :
     A.IsNeighborBasisChange p ↔
       (∀ i j, ((p : ℚ) * A i j).den = 1) ∧ |A.det| = 1 ∧ (A.neighborReduction p).rank = 1 := by
@@ -124,9 +132,10 @@ open Matrix
 
 variable {ι V : Type*} [Fintype ι] [AddCommGroup V] [Module ℚ V]
 
-/-- **The index of `span b ∩ span c` in `span c`, in coordinates.** If `p • b.toMatrix c` has
-integer entries, then `span c / (span b ∩ span c)` is the column space of `p • b.toMatrix c`
-modulo `p`. -/
+/-- *The index of $`\operatorname{span}(b) \cap \operatorname{span}(c)` in
+$`\operatorname{span}(c)`, in coordinates.* If {lean}`p • b.toMatrix c` has integer entries, then
+$`\operatorname{span}(c) / (\operatorname{span}(b) \cap \operatorname{span}(c))` is the column space
+of {lean}`p • b.toMatrix c` modulo {lean}`p`. -/
 theorem relIndex_inf_span_eq_natCard_range (b c : Basis ι ℚ V) {p : ℕ} [NeZero p]
     (hp : ∀ i j, ((p : ℚ) * b.toMatrix c i j).den = 1) :
     (span ℤ (Set.range b) ⊓ span ℤ (Set.range c)).toAddSubgroup.relIndex
@@ -196,11 +205,12 @@ namespace TauCeti.IntegralLattice
 variable {ι V : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup V] [Module ℚ V]
   {L M : IntegralLattice V} {p : ℕ}
 
-/-- **A decidable check for one neighbor edge.** Let `L` and `M` be integral lattices with the
-same form, spanned by rational bases `b` and `c`. Then `L` and `M` are `p`-neighbors exactly when
-the change-of-basis matrix `b.toMatrix c` passes the edge test `Matrix.IsNeighborBasisChange`:
-`p • b.toMatrix c` is integral, `b.toMatrix c` has determinant `±1`, and the column space of
-`p • b.toMatrix c` modulo `p` has `p` elements. -/
+/-- *A decidable check for one neighbor edge.* Let {lean}`L` and {lean}`M` be integral lattices with
+the same form, spanned by rational bases {lean}`b` and {lean}`c`. Then {lean}`L` and {lean}`M` are
+{lean}`p`-neighbors exactly when the change-of-basis matrix {lean}`b.toMatrix c` passes the edge
+test {name}`Matrix.IsNeighborBasisChange`: {lean}`p • b.toMatrix c` is integral,
+{lean}`b.toMatrix c` has determinant $`\pm1`, and the column space of {lean}`p • b.toMatrix c`
+modulo {lean}`p` has {lean}`p` elements. -/
 theorem isNeighbor_iff_isNeighborBasisChange [NeZero p] (b c : Basis ι ℚ V)
     (hL : L.carrier = span ℤ (Set.range b)) (hM : M.carrier = span ℤ (Set.range c))
     (hform : L.form = M.form) :

@@ -15,49 +15,54 @@ import TauCeti.NumberTheory.LegendreSymbol.Complex
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.GaussSum
 import Mathlib.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of the odd cyclic generators
 
-For an odd prime `p`, `k ≥ 0` and `θ` prime to `p`, this file computes the Gauss-sum invariant
-of Nikulin's cyclic generator `q_θ^{(p)}(p^k)`, the odd-prime values of Nikulin's
+For an odd prime $`p`, $`k \ge 0` and $`\theta` prime to $`p`, this file computes the Gauss-sum
+invariant of Nikulin's cyclic generator $`q_{\theta}^{(p)}(p^k)`, the odd-prime values of Nikulin's
 Proposition 1.11.2:
 
-```text
+```
 sign q_θ^{(p)}(p^k) ≡ k²(1 - p) + 4kη (mod 8),   where (θ/p) = (-1)^η.
 ```
 
-The invariant is first shown to be periodic with period two in the exponent, for every odd `p`:
-the `p`-torsion in `ℤ/p^{k+2}` consists of the multiples of `p^{k+1}` and is
-quadratic-isotropic, and multiplication by `p`, followed by reduction modulo `p^k`, identifies
-the remaining quadratic form with `q_θ^{(p)}(p^k)`. Isotropic reduction therefore preserves the
-Gauss-sum invariant, and the formula reduces to the exponents `0` and `1`. The exponent `0` is
-the trivial module. At exponent `1` the form is `x ↦ θx²/(2p)`, with division by `2` modulo
-`p`, so its Gauss sum is `(θ/p)(2/p)` times the classical quadratic Gauss sum
-`∑_{r < p} e^{2πi r²/p}` (`TauCeti.quadraticExpSum_eq_quadraticChar_mul`). Gauss's evaluation of
-that sum (`TauCeti.sum_range_cexp_two_pi_I_sq_div`) and the second supplementary law
-`(2/p) = χ₈(p)` give the value `(1 - p) + 4η`.
+The invariant is first shown to be periodic with period two in the exponent, for every odd $`p`: the
+$`p`-torsion in $`\mathbb{Z}/p^{k+2}` consists of the multiples of $`p^{k+1}` and is
+quadratic-isotropic, and multiplication by $`p`, followed by reduction modulo $`p^k`, identifies the
+remaining quadratic form with $`q_{\theta}^{(p)}(p^k)`. Isotropic reduction therefore preserves the
+Gauss-sum invariant, and the formula reduces to the exponents $`0` and $`1`. The exponent $`0` is
+the trivial module. At exponent $`1` the form is $`x \mapsto \theta x^2/(2p)`, with division by $`2`
+modulo $`p`, so its Gauss sum is $`(\theta/p)(2/p)` times the classical quadratic Gauss sum
+$`\sum_{r < p} e^{2\pi i r^2/p}` ({name}`TauCeti.quadraticExpSum_eq_quadraticChar_mul`). Gauss's
+evaluation of that sum ({name}`TauCeti.sum_range_cexp_two_pi_I_sq_div`) and the second supplementary
+law $`(2/p) = \chi_8(p)` give the value $`(1 - p) + 4\eta`.
 
-The Gauss-sum values also give the Gauss sums of the scaled forms `p^j • q`: scaling the form of
-`q_θ^{(p)}(p^{j+e})` by `p^j` is the form of `q_θ^{(p)}(p^e)` read through the `p^j`-to-one
-reduction modulo `p^e`, and scaling by `p^j` with `j ≥ k` kills the form of `q_θ^{(p)}(p^k)`.
+The Gauss-sum values also give the Gauss sums of the scaled forms $`p^j \cdot q`: scaling the form
+of $`q_{\theta}^{(p)}(p^{j+e})` by $`p^j` is the form of $`q_{\theta}^{(p)}(p^e)` read through the
+$`p^j`-to-one reduction modulo $`p^e`, and scaling by $`p^j` with $`j \ge k` kills the form of
+$`q_{\theta}^{(p)}(p^k)`.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic_pow_add_two`: increasing the exponent
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic_pow_add_two`: increasing the exponent
   of an odd-base cyclic form by two does not change its Gauss-sum invariant.
-* `TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic`:
-  `sign q_θ^{(p)}(p^k) = k²(1 - p) + 2k(1 - (θ/p))`.
-* `TauCeti.FiniteQuadraticModule.gaussSum_oddCyclic_eq_legendreSym_pow_mul`:
-  `G(q_θ^{(p)}(p^k)) = (θ/p)^k · G(q_1^{(p)}(p^k))`.
-* `TauCeti.FiniteQuadraticModule.scaledGaussSum_oddCyclic`: the Gauss sum of the form of
-  `q_θ^{(p)}(p^k)` scaled by `p^j` is `(θ/p)^{k - j}` times that of `q_1^{(p)}(p^k)`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic`:
+  $`\operatorname{sign} q_{\theta}^{(p)}(p^k) = k^2(1 - p) + 2k(1 - (\theta/p))`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum_oddCyclic_eq_legendreSym_pow_mul`:
+  $`G(q_{\theta}^{(p)}(p^k)) = (\theta/p)^k \cdot G(q_1^{(p)}(p^k))`.
+* {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum_oddCyclic`: the Gauss sum of the form of
+  $`q_{\theta}^{(p)}(p^k)` scaled by $`p^j` is $`(\theta/p)^{k - j}` times that of
+  $`q_1^{(p)}(p^k)`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.11.2.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -65,10 +70,10 @@ public section
 
 namespace TauCeti.FiniteQuadraticModule
 
-/-- **The Gauss-sum invariant of an odd-base cyclic form is periodic with period two in the
-exponent.** The `p`-torsion in `ℤ/p^{k+2}` is quadratic-isotropic, and multiplication by `p`
-followed by reduction modulo `p^k` carries its quadratic form to that of `ℤ/p^k`. In particular,
-this applies to Nikulin's odd-prime cyclic generators. -/
+/-- *The Gauss-sum invariant of an odd-base cyclic form is periodic with period two in the
+exponent.* The {lean}`p`-torsion in $`\mathbb{Z}/p^{k+2}` is quadratic-isotropic, and multiplication
+by {lean}`p` followed by reduction modulo $`p^k` carries its quadratic form to that of
+$`\mathbb{Z}/p^k`. In particular, this applies to Nikulin's odd-prime cyclic generators. -/
 @[simp]
 theorem gaussSign_oddCyclic_pow_add_two {p : ℕ} (hp : Odd p) (k : ℕ) {θ : ℤ}
     (hθ : IsCoprime (p : ℤ) θ) :
@@ -132,17 +137,18 @@ theorem gaussSign_oddCyclic_pow_add_two {p : ℕ} (hp : Odd p) (k : ℕ) {θ : �
 open Complex
 open scoped Real
 
-/-- `e^{2πi · 2j/8} = i^j`. -/
+/-- $`e^{2\pi i \cdot 2j/8} = i^j`. -/
 private theorem expCircle_toRatAddCircle_eight_two_mul (j : ℕ) :
     expCircle (ZMod.toRatAddCircle 8 ((2 * j : ℕ) : ZMod 8)) = I ^ j := by
   rw [Nat.cast_mul, mul_comm, ← nsmul_eq_mul, map_nsmul, AddChar.map_nsmul_eq_pow,
     ZMod.toRatAddCircle_natCast, show ((2 : ℕ) : ℚ) / (8 : ℕ) = 1 / 4 by norm_num,
     expCircle_one_div_four]
 
-/-- The Gauss sum of `q_θ^{(p)}(p)` is `(θ/p)(2/p) G_p`, where
-`G_p = ∑_{r < p} e^{2πi r²/p}` is the classical quadratic Gauss sum: the form is
-`x ↦ θ x² / (2p)` with division by `2` modulo `p`, and the factor `(θ · 2⁻¹ / p) = (θ/p)(2/p)`
-comes from `TauCeti.quadraticExpSum_eq_quadraticChar_mul`. -/
+/-- The Gauss sum of $`q_{\theta}^{(p)}(p)` is $`(\theta/p)(2/p) G_p`, where
+$`G_p = \sum_{r < p} e^{2\pi i r^2/p}` is the classical quadratic Gauss sum: the form is
+$`x \mapsto \theta x^2 / (2p)` with division by $`2` modulo {lean}`p`, and the factor
+$`(\theta \cdot 2^{-1} / p) = (\theta/p)(2/p)` comes from
+{name}`TauCeti.quadraticExpSum_eq_quadraticChar_mul`. -/
 private theorem gaussSum_oddCyclic_prime {p : ℕ} [Fact p.Prime] (hp : Odd p) {θ : ℤ}
     (hθ : IsCoprime (p : ℤ) θ) :
     (oddCyclic p hp θ).gaussSum = legendreSym p θ * ZMod.χ₈ p *
@@ -191,8 +197,9 @@ private theorem gaussSum_oddCyclic_prime {p : ℕ} [Fact p.Prime] (hp : Odd p) {
         rw [← quadraticExpSum_def, quadraticExpSum_eq_quadraticChar_mul hψ hc,
           quadraticExpSum_one, hsum, map_mul, Int.cast_mul, hχh, legendreSym]
 
-/-- For odd `p`, `χ₈(p) G_p / √p = e^{2πi(1 - p)/8}`, checked on the residues of `p` modulo `8`
-with Gauss's evaluation `G_p = (1 + i)/2 · (1 + (-i)^p) · √p`. -/
+/-- For odd {lean}`p`, $`\chi_8(p) G_p / \sqrt{p} = e^{2\pi i(1 - p)/8}`, checked on the residues of
+{lean}`p` modulo $`8` with Gauss's evaluation $`G_p = (1 + i)/2 \cdot (1 + (-i)^p) \cdot \sqrt{p}`.
+-/
 private theorem chi_eight_mul_gaussFactor {p : ℕ} (hp : Odd p) :
     (ZMod.χ₈ p : ℂ) * ((1 + I) / 2 * (1 + (-I) ^ p)) =
       expCircle (ZMod.toRatAddCircle 8 ((1 - p : ℤ) : ZMod 8)) := by
@@ -229,7 +236,8 @@ private theorem chi_eight_mul_gaussFactor {p : ℕ} (hp : Odd p) :
     simp only [show ZMod.χ₈ ((7 : ℕ) : ZMod 8) = 1 by decide]
     apply Complex.ext <;> norm_num [pow_succ]
 
-/-- **The Gauss-sum invariant of `q_θ^{(p)}(p)`** is `(1 - p) + 4η`, where `(θ/p) = (-1)^η`. -/
+/-- *The Gauss-sum invariant of $`q_{\theta}^{(p)}(p)`* is $`(1 - p) + 4\eta`, where
+$`(\theta/p) = (-1)^{\eta}`. -/
 private theorem gaussSign_oddCyclic_prime {p : ℕ} [Fact p.Prime] (hp : Odd p) {θ : ℤ}
     (hθ : IsCoprime (p : ℤ) θ) :
     (oddCyclic p hp θ).gaussSign = ((1 - p + 2 * (1 - legendreSym p θ) : ℤ) : ZMod 8) := by
@@ -241,7 +249,7 @@ private theorem gaussSign_oddCyclic_prime {p : ℕ} [Fact p.Prime] (hp : Odd p) 
     map_add, AddChar.map_add_eq_mul, ← chi_eight_mul_gaussFactor hp, ← legendreSym_eq_expCircle hθ0]
   ring
 
-/-- The Gauss-sum invariant of the trivial module `oddCyclic 1` is `0`. -/
+/-- The Gauss-sum invariant of the trivial module {lean}`oddCyclic 1` is $`0`. -/
 private theorem gaussSign_oddCyclic_one (h1 : Odd 1) (θ : ℤ) :
     (oddCyclic 1 h1 θ).gaussSign = 0 := by
   have hcard : Nat.card (oddCyclic 1 h1 θ) = 1 := natCard_oddCyclic 1 h1 θ
@@ -251,9 +259,11 @@ private theorem gaussSign_oddCyclic_one (h1 : Odd 1) (θ : ℤ) :
   rw [gaussSum_eq_sum, Fintype.sum_subsingleton _ 0, QuadraticMap.map_zero, hcard]
   simp
 
-/-- **Nikulin's Gauss-sum invariant of the odd cyclic generator** `q_θ^{(p)}(p^k)`: for an odd
-prime `p` and `θ` prime to `p`, `sign q_θ^{(p)}(p^k) ≡ k²(1 - p) + 4kη (mod 8)`, where
-`(θ/p) = (-1)^η`. Since `4η = 2(1 - (θ/p))`, the invariant is stated with the Legendre symbol. -/
+/-- *Nikulin's Gauss-sum invariant of the odd cyclic generator* $`q_{\theta}^{(p)}(p^k)`: for an odd
+prime {lean}`p` and {lean}`θ` prime to {lean}`p`,
+$`\operatorname{sign} q_{\theta}^{(p)}(p^k) \equiv k^2(1 - p) + 4k\eta \pmod{8}`, where
+$`(\theta/p) = (-1)^{\eta}`. Since $`4\eta = 2(1 - (\theta/p))`, the invariant is stated with the
+Legendre symbol. -/
 theorem gaussSign_oddCyclic {p : ℕ} [Fact p.Prime] (hp : Odd p) (k : ℕ) {θ : ℤ}
     (hθ : IsCoprime (p : ℤ) θ) :
     (oddCyclic (p ^ k) hp.pow θ).gaussSign =
@@ -275,8 +285,8 @@ theorem gaussSign_oddCyclic {p : ℕ} [Fact p.Prime] (hp : Odd p) (k : ℕ) {θ 
 
 /-! ### Scaled Gauss sums of the generators -/
 
-/-- **The `p^j`-scaled Gauss sum of `q_θ^{(p)}(p^{j+e})`** is `p^j` times the Gauss sum of
-`q_θ^{(p)}(p^e)`: reduction modulo `p^e` is `p^j`-to-one. -/
+/-- *The $`p^j`-scaled Gauss sum of $`q_{\theta}^{(p)}(p^{j+e})`* is $`p^j` times the Gauss sum of
+$`q_{\theta}^{(p)}(p^e)`: reduction modulo $`p^e` is $`p^j`-to-one. -/
 theorem scaledGaussSum_oddCyclic_pow_add {p : ℕ} (hp : Odd p) (j e : ℕ) (θ : ℤ) :
     scaledGaussSum (oddCyclic (p ^ (j + e)) hp.pow θ) (p ^ j) =
       p ^ j * (oddCyclic (p ^ e) hp.pow θ).gaussSum := by
@@ -297,8 +307,8 @@ theorem scaledGaussSum_oddCyclic_pow_add {p : ℕ} (hp : Odd p) (j e : ℕ) (θ 
   refine Eq.trans ?_ hsum
   exact Finset.sum_congr rfl fun x _ ↦ congrArg expCircle (pow_nsmul_oddCyclic_quadratic hp j e θ x)
 
-/-- Scaling by `p^j` with `k ≤ j` kills the form of `q_θ^{(p)}(p^k)`, so the scaled Gauss sum is
-the order `p^k`. -/
+/-- Scaling by $`p^j` with $`k \le j` kills the form of $`q_{\theta}^{(p)}(p^k)`, so the scaled
+Gauss sum is the order $`p^k`. -/
 theorem scaledGaussSum_oddCyclic_of_le {p : ℕ} (hp : Odd p) {k j : ℕ} (hkj : k ≤ j) (θ : ℤ) :
     scaledGaussSum (oddCyclic (p ^ k) hp.pow θ) (p ^ j) = p ^ k := by
   have : NeZero p := ⟨hp.pos.ne'⟩
@@ -315,7 +325,8 @@ theorem scaledGaussSum_oddCyclic_of_le {p : ℕ} (hp : Odd p) {k j : ℕ} (hkj :
   simp only [hzero, AddChar.map_zero_eq_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     mul_one, ← Nat.card_eq_fintype_card, hcard, Nat.cast_pow]
 
-/-- **The Gauss sum of `q_θ^{(p)}(p^e)`** is `(θ/p)^e` times that of `q_1^{(p)}(p^e)`. -/
+/-- *The Gauss sum of $`q_{\theta}^{(p)}(p^e)`* is $`(\theta/p)^e` times that of $`q_1^{(p)}(p^e)`.
+-/
 theorem gaussSum_oddCyclic_eq_legendreSym_pow_mul {p : ℕ} [Fact p.Prime] (hp : Odd p) (e : ℕ)
     {θ : ℤ} (hθ : IsCoprime (p : ℤ) θ) :
     (oddCyclic (p ^ e) hp.pow θ).gaussSum =
@@ -341,8 +352,8 @@ theorem gaussSum_oddCyclic_eq_legendreSym_pow_mul {p : ℕ} [Fact p.Prime] (hp :
   push_cast
   ring
 
-/-- **The scaled Gauss sums of `q_θ^{(p)}(p^k)`**: scaling by `p^j` multiplies the scaled Gauss
-sum of `q_1^{(p)}(p^k)` by `(θ/p)^{k - j}`, with truncated subtraction. -/
+/-- *The scaled Gauss sums of $`q_{\theta}^{(p)}(p^k)`*: scaling by $`p^j` multiplies the scaled
+Gauss sum of $`q_1^{(p)}(p^k)` by $`(\theta/p)^{k - j}`, with truncated subtraction. -/
 theorem scaledGaussSum_oddCyclic {p : ℕ} [Fact p.Prime] (hp : Odd p) (k j : ℕ) {θ : ℤ}
     (hθ : IsCoprime (p : ℤ) θ) :
     scaledGaussSum (oddCyclic (p ^ k) hp.pow θ) (p ^ j) =
@@ -355,7 +366,7 @@ theorem scaledGaussSum_oddCyclic {p : ℕ} [Fact p.Prime] (hp : Odd p) (k j : �
       gaussSum_oddCyclic_eq_legendreSym_pow_mul hp e hθ, Nat.add_sub_cancel_left]
     ring
 
-/-- The scaled Gauss sums of `q_1^{(p)}(p^k)` do not vanish. -/
+/-- The scaled Gauss sums of $`q_1^{(p)}(p^k)` do not vanish. -/
 theorem scaledGaussSum_oddCyclic_one_ne_zero {p : ℕ} (hp : Odd p) (k j : ℕ) :
     scaledGaussSum (oddCyclic (p ^ k) hp.pow 1) (p ^ j) ≠ 0 := by
   have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hp.pos.ne'

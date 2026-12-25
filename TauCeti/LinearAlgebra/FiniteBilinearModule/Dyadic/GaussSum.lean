@@ -11,55 +11,61 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.GaussSum
 import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.Data.ZMod.Torsion
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of the dyadic generators
 
-Nikulin's dyadic generators are the cyclic forms `q_θ^{(2)}(2^k)` on `ℤ/2^k`, for odd `θ` and
-`k ≥ 1`, with `q(x) = θx² / 2^{k+1}`, and the rank-two forms `u^{(2)}(2^k)` and `v^{(2)}(2^k)` on
-`(ℤ/2^k)²`, with `q(x) = x₁x₂ / 2^k` and `q(x) = (x₁² + x₁x₂ + x₂²) / 2^k`. This file computes
-their Gauss-sum invariants, which are the dyadic values of Nikulin's Proposition 1.11.2:
+Nikulin's dyadic generators are the cyclic forms $`q_{\theta}^{(2)}(2^k)` on $`\mathbb{Z}/2^k`, for
+odd $`\theta` and $`k \ge 1`, with $`q(x) = \theta x^2 / 2^{k+1}`, and the rank-two forms
+$`u^{(2)}(2^k)` and $`v^{(2)}(2^k)` on $`(\mathbb{Z}/2^k)^2`, with $`q(x) = x_1x_2 / 2^k` and
+$`q(x) = (x_1^2 + x_1x_2 + x_2^2) / 2^k`. This file computes their Gauss-sum invariants, which are
+the dyadic values of Nikulin's Proposition 1.11.2:
 
-```text
+```
 sign q_θ^{(2)}(2^k) ≡ θ + 4kω(θ),   where ω(θ) = (θ² - 1) / 8,
 sign u^{(2)}(2^k)   ≡ 0,
 sign v^{(2)}(2^k)   ≡ 4k            (mod 8),
 ```
 
-together with the Gauss sums `2^k` of `u^{(2)}(2^k)` and `(-2)^k` of `v^{(2)}(2^k)`.
+together with the Gauss sums $`2^k` of $`u^{(2)}(2^k)` and $`(-2)^k` of $`v^{(2)}(2^k)`.
 
-The first coordinate axis of `u^{(2)}(2^k)` is a quadratic Lagrangian, so that module is metabolic.
+The first coordinate axis of $`u^{(2)}(2^k)` is a quadratic Lagrangian, so that module is metabolic.
 Isotropy for the polar pairing alone would not suffice to determine the Gauss sum.
 
-The other two families are reduced by two in the exponent. In `q_θ^{(2)}(2^{k+2})`, with
-`k ≥ 1`, and in `v^{(2)}(2^{k+2})`, the `2`-torsion is quadratic-isotropic, and `q(2y)` is the
-form of the same generator of exponent `2^k` evaluated on the reduction of `y`; by
-`TauCeti.FiniteQuadraticModule.gaussSign_eq_of_quadratic_zsmul_eq` the invariant does not change.
-The base cases are explicit sums: `q_θ^{(2)}(2)` has Gauss sum `1 + e^{2πiθ/4}`, which is the
-Gauss sum of the discriminant form of `⟨2⟩` or of its negative according to `θ` modulo `4`;
-`q_θ^{(2)}(4)` has Gauss sum `2e^{2πiθ/8}`; `v^{(2)}(1)` is trivial; and `v^{(2)}(2)` has Gauss
-sum `-2`, because its form takes the value `1/2` on the three nonzero elements of `(ℤ/2)²`.
+The other two families are reduced by two in the exponent. In $`q_{\theta}^{(2)}(2^{k+2})`, with
+$`k \ge 1`, and in $`v^{(2)}(2^{k+2})`, the $`2`-torsion is quadratic-isotropic, and $`q(2y)` is the
+form of the same generator of exponent $`2^k` evaluated on the reduction of $`y`; by
+{name}`TauCeti.FiniteQuadraticModule.gaussSign_eq_of_quadratic_zsmul_eq` the invariant does not
+change. The base cases are explicit sums: $`q_{\theta}^{(2)}(2)` has Gauss sum
+$`1 + e^{2\pi i\theta/4}`, which is the Gauss sum of the discriminant form of $`\langle2\rangle` or
+of its negative according to $`\theta` modulo $`4`; $`q_{\theta}^{(2)}(4)` has Gauss sum
+$`2e^{2\pi i\theta/8}`; $`v^{(2)}(1)` is trivial; and $`v^{(2)}(2)` has Gauss sum $`-2`, because its
+form takes the value $`1/2` on the three nonzero elements of $`(\mathbb{Z}/2)^2`.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic`: `sign q_θ^{(2)}(2^k) = θ + 4kω(θ)`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic_one_eq_one_or_eq_neg_one`: in particular
-  `sign q_θ^{(2)}(2) = ±1`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_dyadicU` and
-  `TauCeti.FiniteQuadraticModule.gaussSum_dyadicU`: `sign u^{(2)}(2^k) = 0` and its Gauss sum
-  is `2^k`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_dyadicV` and
-  `TauCeti.FiniteQuadraticModule.gaussSum_dyadicV`: `sign v^{(2)}(2^k) = 4k` and its Gauss sum
-  is `(-2)^k`.
-* `TauCeti.FiniteQuadraticModule.scaledGaussSum_dyadicU_pow_add` and
-  `TauCeti.FiniteQuadraticModule.scaledGaussSum_dyadicV_pow_add`: scaling a generator at
-  exponent `j + e` by `2^j` gives `2^(2j)` times its Gauss sum at exponent `e`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic`:
+  $`\operatorname{sign} q_{\theta}^{(2)}(2^k) = \theta + 4k\omega(\theta)`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_dyadicCyclic_one_eq_one_or_eq_neg_one`: in
+  particular $`\operatorname{sign} q_{\theta}^{(2)}(2) = \pm 1`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_dyadicU` and
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSum_dyadicU`: $`\operatorname{sign} u^{(2)}(2^k) = 0`
+  and its Gauss sum is $`2^k`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_dyadicV` and
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSum_dyadicV`:
+  $`\operatorname{sign} v^{(2)}(2^k) = 4k` and its Gauss sum is $`(-2)^k`.
+* {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum_dyadicU_pow_add` and
+  {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum_dyadicV_pow_add`: scaling a generator at
+  exponent $`j + e` by $`2^j` gives $`2^{2j}` times its Gauss sum at exponent $`e`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.11.2, the values on the dyadic generators.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298, for the Gauss sum of a metabolic quadratic module and the reduction by isotropic
   subgroups.
 -/
@@ -72,7 +78,7 @@ namespace TauCeti.FiniteQuadraticModule
 
 variable (k : ℕ)
 
-/-- **The Gauss sum of `u^{(2)}(2^k)` is `2^k`**, in the half-norm convention. -/
+/-- *The Gauss sum of $`u^{(2)}(2^k)` is $`2^k`*, in the half-norm convention. -/
 @[simp]
 theorem gaussSum_dyadicU : (dyadicU k).gaussSum = (2 : ℂ) ^ k := by
   have hc : Nat.card ((⊤ : AddSubgroup (ZMod (2 ^ k))).prod
@@ -83,29 +89,29 @@ theorem gaussSum_dyadicU : (dyadicU k).gaussSum = (2 : ℂ) ^ k := by
   rw [gaussSum_eq_natCard_of_isLagrangian (isLagrangian_dyadicU_top_prod_bot k)]
   exact_mod_cast hc
 
-/-- **Nikulin's Gauss-sum invariant of `u^{(2)}(2^k)` is zero.** -/
+/-- *Nikulin's Gauss-sum invariant of $`u^{(2)}(2^k)` is zero.* -/
 @[simp]
 theorem gaussSign_dyadicU : (dyadicU k).gaussSign = 0 :=
   gaussSign_eq_zero_of_isMetabolic (isMetabolic_dyadicU k)
 
 /-! ## Reduction of the exponent by two -/
 
-/-- The form `x₁² + x₁x₂ + x₂²` of `v^{(2)}` commutes with reducing integers. -/
+/-- The form $`x_1^2 + x_1x_2 + x_2^2` of $`v^{(2)}` commutes with reducing integers. -/
 private theorem intCast_sq_add_mul_add_sq {m : ℕ} (a b : ℤ) :
     (a : ZMod m) ^ 2 + a * b + b ^ 2 = ((a ^ 2 + a * b + b ^ 2 : ℤ) : ZMod m) := by
   push_cast
   ring
 
-/-- Doubling the reduction of an integer `j` gives the reduction of `2j`. -/
+/-- Doubling the reduction of an integer {lean}`j` gives the reduction of $`2j`. -/
 private theorem two_zsmul_intCast {m : ℕ} (j : ℤ) :
     (2 : ℤ) • (j : ZMod m) = ((2 * j : ℤ) : ZMod m) := by
   rw [zsmul_eq_mul, Int.cast_mul]
 
 variable {k} in
-/-- The Gauss-sum invariant of `q_θ^{(2)}(2^{k+2})` is that of `q_θ^{(2)}(2^k)`, for odd `θ`
-and `k ≥ 1`. The `2`-torsion of `ℤ/2^{k+2}` is generated by `2^{k+1}`, on which `q` takes the
-integral value `θ 2^{k-1}`, and `q(2y) = θy² / 2^{k+1}` is the form of `q_θ^{(2)}(2^k)` on the
-reduction of `y` modulo `2^k`. -/
+/-- The Gauss-sum invariant of $`q_{\theta}^{(2)}(2^{k+2})` is that of $`q_{\theta}^{(2)}(2^k)`, for
+odd {lean}`θ` and $`k \ge 1`. The $`2`-torsion of $`\mathbb{Z}/2^{k+2}` is generated by $`2^{k+1}`,
+on which $`q` takes the integral value $`\theta 2^{k-1}`, and $`q(2y) = \theta y^2 / 2^{k+1}` is the
+form of $`q_{\theta}^{(2)}(2^k)` on the reduction of $`y` modulo $`2^k`. -/
 private theorem gaussSign_dyadicCyclic_add_two [NeZero k] {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic (k + 2) θ).gaussSign = (dyadicCyclic k θ).gaussSign := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (NeZero.ne k)
@@ -133,10 +139,10 @@ private theorem gaussSign_dyadicCyclic_add_two [NeZero k] {θ : ℤ} (hθ : Odd 
     ((isIsotropic_def _).2 fun x hx ↦ hiso x ((zsmulAddGroupHom_apply 2 x).symm.trans hx)) r
     (ZMod.castHom_surjective hdvd) hq
 
-/-- The Gauss-sum invariant of `v^{(2)}(2^{k+2})` is that of `v^{(2)}(2^k)`. The
-`2`-torsion of `(ℤ/2^{k+2})²` is `(2^{k+1}ℤ/2^{k+2})²`, on which
-`q(x) = (x₁² + x₁x₂ + x₂²) / 2^{k+2}` is integral, and `q(2y)` is the form of `v^{(2)}(2^k)`
-on the reduction of `y` modulo `2^k`. -/
+/-- The Gauss-sum invariant of $`v^{(2)}(2^{k+2})` is that of $`v^{(2)}(2^k)`. The $`2`-torsion of
+$`(\mathbb{Z}/2^{k+2})^2` is $`(2^{k+1}\mathbb{Z}/2^{k+2})^2`, on which
+$`q(x) = (x_1^2 + x_1x_2 + x_2^2) / 2^{k+2}` is integral, and $`q(2y)` is the form of
+$`v^{(2)}(2^k)` on the reduction of $`y` modulo $`2^k`. -/
 private theorem gaussSign_dyadicV_add_two :
     (dyadicV (k + 2)).gaussSign = (dyadicV k).gaussSign := by
   have hdvd : 2 ^ k ∣ 2 ^ (k + 2) := pow_dvd_pow 2 (by omega)
@@ -172,10 +178,10 @@ private theorem gaussSign_dyadicV_add_two :
 
 /-! ## Base cases -/
 
-/-- `(8 : ℤ/8) = 0`, the relation behind every congruence modulo `8` below. -/
+/-- $`(8 : \mathbb{Z}/8) = 0`, the relation behind every congruence modulo $`8` below. -/
 private theorem eight_eq_zero : (8 : ZMod 8) = 0 := by decide
 
-/-- The Gauss sum of `q_θ^{(2)}(2)` is `1 + e^{2πiθ/4}`. -/
+/-- The Gauss sum of $`q_{\theta}^{(2)}(2)` is $`1 + e^{2\pi i\theta/4}`. -/
 private theorem gaussSum_dyadicCyclic_one (θ : ℤ) :
     (dyadicCyclic 1 θ).gaussSum = 1 + expCircle ((θ / 4 : ℚ) : AddCircle (1 : ℚ)) := by
   let : Fintype (dyadicCyclic 1 θ) := inferInstanceAs (Fintype (ZMod (2 ^ 1)))
@@ -195,9 +201,10 @@ private theorem gaussSum_dyadicCyclic_one (θ : ℤ) :
   rw [gaussSum_eq_sum]
   exact key
 
-/-- **The Gauss-sum invariant of `q_θ^{(2)}(2)` is `θ + 4ω(θ)`** for odd `θ`, where
-`ω(θ) = (θ² - 1) / 8`: it is `1` for `θ ≡ 1 (mod 4)` and `-1` for `θ ≡ 3 (mod 4)`, the values
-of the discriminant form of `⟨2⟩` and of its negative. -/
+/-- *The Gauss-sum invariant of $`q_{\theta}^{(2)}(2)` is $`\theta + 4\omega(\theta)`* for odd
+{lean}`θ`, where $`\omega(\theta) = (\theta^2 - 1) / 8`: it is $`1` for
+$`\theta \equiv 1 (\operatorname{mod}(4))` and $`-1` for $`\theta \equiv 3 (\operatorname{mod}(4))`,
+the values of the discriminant form of $`\langle2\rangle` and of its negative. -/
 private theorem gaussSign_dyadicCyclic_one {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic 1 θ).gaussSign = ((θ + 4 * ((θ ^ 2 - 1) / 8) : ℤ) : ZMod 8) := by
   have hA := (isNondegenerate_dyadicCyclic_iff 1 θ).2 hθ
@@ -234,8 +241,8 @@ private theorem gaussSign_dyadicCyclic_one {θ : ℤ} (hθ : Odd θ) :
     push_cast
     linear_combination (-(t ^ 2 + 2 * t + 1) : ZMod 8) * eight_eq_zero
 
-/-- **The Gauss sum of `q_θ^{(2)}(4)` is `2 e^{2πiθ/8}`** for odd `θ`: the terms at `0` and `2`
-cancel, and those at `1` and `3` agree. -/
+/-- *The Gauss sum of $`q_{\theta}^{(2)}(4)` is $`2 e^{2\pi i\theta/8}`* for odd {lean}`θ`: the
+terms at $`0` and $`2` cancel, and those at $`1` and $`3` agree. -/
 private theorem gaussSum_dyadicCyclic_two {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic 2 θ).gaussSum = 2 * expCircle ((θ / 8 : ℚ) : AddCircle (1 : ℚ)) := by
   let : Fintype (dyadicCyclic 2 θ) := inferInstanceAs (Fintype (ZMod (2 ^ 2)))
@@ -271,7 +278,7 @@ private theorem gaussSum_dyadicCyclic_two {θ : ℤ} (hθ : Odd θ) :
   rw [gaussSum_eq_sum]
   exact key
 
-/-- **The Gauss-sum invariant of `q_θ^{(2)}(4)` is `θ`** for odd `θ`. -/
+/-- *The Gauss-sum invariant of $`q_{\theta}^{(2)}(4)` is {lean}`θ`* for odd {lean}`θ`. -/
 private theorem gaussSign_dyadicCyclic_two {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic 2 θ).gaussSign = θ := by
   refine gaussSign_eq_of_gaussSum_eq _ ?_
@@ -280,7 +287,7 @@ private theorem gaussSign_dyadicCyclic_two {θ : ℤ} (hθ : Odd θ) :
   push_cast
   ring_nf
 
-/-- **The Gauss-sum invariant of `v^{(2)}(1)` is zero**: the module is trivial. -/
+/-- *The Gauss-sum invariant of $`v^{(2)}(1)` is zero*: the module is trivial. -/
 private theorem gaussSign_dyadicV_zero : (dyadicV 0).gaussSign = 0 := by
   let : Fintype (dyadicV 0) := inferInstanceAs (Fintype (ZMod (2 ^ 0) × ZMod (2 ^ 0)))
   -- The carrier of `dyadicV 0` is `(ℤ/1)²` only after unfolding, so the sum is computed there and
@@ -294,8 +301,8 @@ private theorem gaussSign_dyadicV_zero : (dyadicV 0).gaussSign = 0 := by
   refine key.trans ?_
   simp
 
-/-- **The Gauss sum of `v^{(2)}(2)` is `-2`**: the form takes the value `1/2` on the three
-nonzero elements of `(ℤ/2)²`. -/
+/-- *The Gauss sum of $`v^{(2)}(2)` is $`-2`*: the form takes the value $`1/2` on the three
+nonzero elements of $`(\mathbb{Z}/2)^2`. -/
 private theorem gaussSum_dyadicV_one : (dyadicV 1).gaussSum = -2 := by
   let : Fintype (dyadicV 1) := inferInstanceAs (Fintype (ZMod (2 ^ 1) × ZMod (2 ^ 1)))
   have hv (i j : ℤ) : (dyadicV 1).quadratic ((i : ZMod (2 ^ 1)), (j : ZMod (2 ^ 1))) =
@@ -331,14 +338,14 @@ private theorem gaussSum_dyadicV_one : (dyadicV 1).gaussSum = -2 := by
   rw [gaussSum_eq_sum]
   exact key
 
-/-- `4 ∈ ℤ/8` corresponds to `1/2` in `ℚ/ℤ`. -/
+/-- $`4 \in \mathbb{Z}/8` corresponds to $`1/2` in $`\mathbb{Q}/\mathbb{Z}`. -/
 private theorem toRatAddCircle_eight_four :
     ZMod.toRatAddCircle 8 4 = ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) := by
   have h := ZMod.toRatAddCircle_natCast 8 4
   norm_num at h
   exact h
 
-/-- **The Gauss-sum invariant of `v^{(2)}(2)` is `4`.** -/
+/-- *The Gauss-sum invariant of $`v^{(2)}(2)` is $`4`.* -/
 private theorem gaussSign_dyadicV_one : (dyadicV 1).gaussSign = 4 := by
   refine gaussSign_eq_of_gaussSum_eq _ ?_
   rw [gaussSum_dyadicV_one, natCard_dyadicV, toRatAddCircle_eight_four, expCircle_one_div_two,
@@ -348,7 +355,8 @@ private theorem gaussSign_dyadicV_one : (dyadicV 1).gaussSign = 4 := by
 
 /-! ## The values on the dyadic generators -/
 
-/-- The closed formula for `q_θ^{(2)}(2^{j+1})`, by induction on `j` in steps of two. -/
+/-- The closed formula for $`q_{\theta}^{(2)}(2^{j+1})`, by induction on {lean}`j` in steps of two.
+-/
 private theorem gaussSign_dyadicCyclic_add_one {θ : ℤ} (hθ : Odd θ) (j : ℕ) :
     (dyadicCyclic (j + 1) θ).gaussSign =
       ((θ + 4 * ((j + 1 : ℕ) : ℤ) * ((θ ^ 2 - 1) / 8) : ℤ) : ZMod 8) := by
@@ -363,17 +371,19 @@ private theorem gaussSign_dyadicCyclic_add_one {θ : ℤ} (hθ : Odd θ) (j : �
       push_cast
       linear_combination (-((θ ^ 2 - 1) / 8 : ℤ) : ZMod 8) * eight_eq_zero
 
-/-- **The Gauss-sum invariant of `q_θ^{(2)}(2^k)` is `θ + 4kω(θ)`** for odd `θ` and `k ≥ 1`,
-where `ω(θ) = (θ² - 1) / 8`. This is Nikulin's value `sign q_θ^{(2)}(2^k) ≡ θ + 4kω(θ)
-(mod 8)`; it depends only on `θ` modulo `8` and on the parity of `k`. -/
+/-- *The Gauss-sum invariant of $`q_{\theta}^{(2)}(2^k)` is $`\theta + 4k\omega(\theta)`* for odd
+{lean}`θ` and $`k \ge 1`, where $`\omega(\theta) = (\theta^2 - 1) / 8`. This is Nikulin's value
+$`\operatorname{sign} q_{\theta}^{(2)}(2^k) \equiv \theta + 4k\omega(\theta) \pmod{8}`; it depends
+only on {lean}`θ` modulo $`8` and on the parity of {lean}`k`. -/
 @[simp]
 theorem gaussSign_dyadicCyclic [NeZero k] {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic k θ).gaussSign = ((θ + 4 * k * ((θ ^ 2 - 1) / 8) : ℤ) : ZMod 8) := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (NeZero.ne k)
   exact gaussSign_dyadicCyclic_add_one hθ j
 
-/-- **The Gauss-sum invariant of `q_θ^{(2)}(2)` is `±1`** for odd `θ`: it is `1` for
-`θ ≡ 1 (mod 4)` and `-1` for `θ ≡ 3 (mod 4)`. -/
+/-- *The Gauss-sum invariant of $`q_{\theta}^{(2)}(2)` is $`\pm1`* for odd {lean}`θ`: it is $`1` for
+$`\theta \equiv 1 (\operatorname{mod}(4))` and $`-1` for $`\theta \equiv 3 (\operatorname{mod}(4))`.
+-/
 theorem gaussSign_dyadicCyclic_one_eq_one_or_eq_neg_one {θ : ℤ} (hθ : Odd θ) :
     (dyadicCyclic 1 θ).gaussSign = 1 ∨ (dyadicCyclic 1 θ).gaussSign = -1 := by
   rw [gaussSign_dyadicCyclic (k := 1) hθ]
@@ -403,8 +413,9 @@ theorem gaussSign_dyadicCyclic_one_eq_one_or_eq_neg_one {θ : ℤ} (hθ : Odd θ
     push_cast
     linear_combination (4 * m ^ 2 + 8 * m + 4 : ZMod 8) * eight_eq_zero
 
-/-- **The Gauss-sum invariant of `v^{(2)}(2^k)` is `4k`.** This is Nikulin's value
-`sign v^{(2)}(2^k) ≡ 4k (mod 8)`; it also holds at `k = 0`, where the module is trivial. -/
+/-- *The Gauss-sum invariant of $`v^{(2)}(2^k)` is $`4k`.* This is Nikulin's value
+$`\operatorname{sign} v^{(2)}(2^k) \equiv 4k \pmod{8}`; it also holds at $`k = 0`, where the module
+is trivial. -/
 @[simp]
 theorem gaussSign_dyadicV : (dyadicV k).gaussSign = 4 * k := by
   induction k using Nat.strong_induction_on with
@@ -416,7 +427,7 @@ theorem gaussSign_dyadicV : (dyadicV k).gaussSign = 4 * k := by
       push_cast
       linear_combination (-1 : ZMod 8) * eight_eq_zero
 
-/-- **The Gauss sum of `v^{(2)}(2^k)` is `(-2)^k`**, in the half-norm convention. -/
+/-- *The Gauss sum of $`v^{(2)}(2^k)` is $`(-2)^k`*, in the half-norm convention. -/
 @[simp]
 theorem gaussSum_dyadicV : (dyadicV k).gaussSum = (-2 : ℂ) ^ k := by
   rw [(isNondegenerate_dyadicV k).gaussSum_eq, gaussSign_dyadicV, natCard_dyadicV,
@@ -429,7 +440,7 @@ theorem gaussSum_dyadicV : (dyadicV k).gaussSum = (-2 : ℂ) ^ k := by
 
 /-! ## Scaled Gauss sums of the rank-two generators -/
 
-/-- Coordinatewise reduction modulo `2^e` counts each quadratic exponential `2^(2j)` times. -/
+/-- Coordinatewise reduction modulo $`2^e` counts each quadratic exponential $`2^{2j}` times. -/
 private theorem sum_expCircle_dyadic_reduction (j e : ℕ)
     (q : ZMod (2 ^ (j + e)) × ZMod (2 ^ (j + e)) → AddCircle (1 : ℚ))
     (q' : ZMod (2 ^ e) × ZMod (2 ^ e) → AddCircle (1 : ℚ))
@@ -457,8 +468,8 @@ private theorem sum_expCircle_dyadic_reduction (j e : ℕ)
   simpa only [r, AddMonoidHom.coe_prodMap, Prod.map_apply,
     RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, map_intCast] using hq a b
 
-/-- The `2^j`-scaled Gauss sum of `u^{(2)}(2^{j+e})` is `2^{2j}` times the Gauss sum of
-`u^{(2)}(2^e)`: coordinatewise reduction modulo `2^e` has `2^{2j}` elements in every fiber. -/
+/-- The $`2^j`-scaled Gauss sum of $`u^{(2)}(2^{j+e})` is $`2^{2j}` times the Gauss sum of
+$`u^{(2)}(2^e)`: coordinatewise reduction modulo $`2^e` has $`2^{2j}` elements in every fiber. -/
 theorem scaledGaussSum_dyadicU_pow_add (j e : ℕ) :
     scaledGaussSum (dyadicU (j + e)) (2 ^ j) =
       (2 : ℂ) ^ (2 * j) * (dyadicU e).gaussSum := by
@@ -474,8 +485,8 @@ theorem scaledGaussSum_dyadicU_pow_add (j e : ℕ) :
   rw [pow_add]
   field_simp
 
-/-- The `2^j`-scaled Gauss sum of `v^{(2)}(2^{j+e})` is `2^{2j}` times the Gauss sum of
-`v^{(2)}(2^e)`: coordinatewise reduction modulo `2^e` has `2^{2j}` elements in every fiber. -/
+/-- The $`2^j`-scaled Gauss sum of $`v^{(2)}(2^{j+e})` is $`2^{2j}` times the Gauss sum of
+$`v^{(2)}(2^e)`: coordinatewise reduction modulo $`2^e` has $`2^{2j}` elements in every fiber. -/
 theorem scaledGaussSum_dyadicV_pow_add (j e : ℕ) :
     scaledGaussSum (dyadicV (j + e)) (2 ^ j) =
       (2 : ℂ) ^ (2 * j) * (dyadicV e).gaussSum := by

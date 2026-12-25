@@ -10,57 +10,62 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
 public import TauCeti.LinearAlgebra.IntegralLattice.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the vectors of norm one
 
-Let `L` be a positive definite integral lattice. Two vectors of norm one are either equal up to
-sign or orthogonal, since `B(x ∓ y, x ∓ y) = 2 ∓ 2 B(x, y)` is positive unless `x = ±y`. Choosing
-one vector from each pair `±x` therefore gives an orthonormal basis of the sublattice `U` spanned
-by the vectors of norm one, so `U` is a copy of the standard lattice `I_k`. Its pairing is perfect,
-so it splits off orthogonally:
+Let $`L` be a positive definite integral lattice. Two vectors of norm one are either equal up to
+sign or orthogonal, since $`B(x \mp y, x \mp y) = 2 \mp 2 B(x, y)` is positive unless $`x = \pm y`.
+Choosing one vector from each pair $`\pm x` therefore gives an orthonormal basis of the sublattice
+$`U` spanned by the vectors of norm one, so $`U` is a copy of the standard lattice $`I_k`. Its
+pairing is perfect, so it splits off orthogonally:
 
-```text
+```
 L ≅ I_k ⊕ U^⊥,   2k = #{x ∈ L : B(x, x) = 1},
 ```
 
-and the complement `U^⊥` has no vector of norm one, because such a vector would lie in `U` and be
-orthogonal to itself. The complement is positive definite, has the same determinant as `L`, and is
-unimodular exactly when `L` is. This is the first reduction in the classification of positive
-definite unimodular lattices of small rank: every such lattice is `I_k` plus a lattice without
-vectors of norm one.
+and the complement $`U^{\perp}` has no vector of norm one, because such a vector would lie in $`U`
+and be orthogonal to itself. The complement is positive definite, has the same determinant as $`L`,
+and is unimodular exactly when $`L` is. This is the first reduction in the classification of
+positive definite unimodular lattices of small rank: every such lattice is $`I_k` plus a lattice
+without vectors of norm one.
 
-The splitting is canonical. An isometry `L ≅ M` restricts to an isometry of the complements, and a
-lattice of the form `I_ι ⊕ N`, with `N` positive definite without vectors of norm one, has
-complement isometric to `N`. Hence `I_ι ⊕ N ≅ I_κ ⊕ N'` with `N`, `N'` positive definite without
-vectors of norm one forces `#ι = #κ` and `N ≅ N'`.
+The splitting is canonical. An isometry $`L \cong M` restricts to an isometry of the complements,
+and a lattice of the form $`I_{\iota} \oplus N`, with $`N` positive definite without vectors of norm
+one, has complement isometric to $`N`. Hence $`I_{\iota} \oplus N \cong I_{\kappa} \oplus N'` with
+$`N`, $`N'` positive definite without vectors of norm one forces $`\#\iota = \#\kappa` and
+$`N \cong N'`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.unitNormSubmodule`: the span of the vectors of norm one.
-* `TauCeti.IntegralLattice.unitNormComplement`: its orthogonal complement, as an integral lattice.
-* `TauCeti.IntegralLattice.IsPosDef.unitNormBasis`: an orthonormal basis of the unit-norm
+* {forward}`TauCeti.IntegralLattice.unitNormSubmodule`: the span of the vectors of norm one.
+* {forward}`TauCeti.IntegralLattice.unitNormComplement`: its orthogonal complement, as an integral
+  lattice.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.unitNormBasis`: an orthonormal basis of the unit-norm
   sublattice of a positive definite lattice.
-* `TauCeti.IntegralLattice.IsPosDef.unitNormDecomposition`: the isometry
-  `I_k ⊕ unitNormComplement L ≅ L`.
-* `TauCeti.IntegralLattice.vectorsOfNorm_one_unitNormComplement`: the complement has no vector of
-  norm one.
-* `TauCeti.IntegralLattice.IsPosDef.two_mul_finrank_unitNormSubmodule`: `2k` is the number of
-  vectors of norm one.
-* `TauCeti.IntegralLattice.two_le_finrank_unitNormSubmodule`: two orthogonal vectors of norm one
-  give `2 ≤ k`.
-* `TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_unitLattice_of_unitNormSubmodule_eq_top`:
-  a positive definite lattice spanned by its vectors of norm one is `I_n`.
-* `TauCeti.IntegralLattice.Isometry.unitNormComplement`: isometric lattices have isometric
+* {forward}`TauCeti.IntegralLattice.IsPosDef.unitNormDecomposition`: the isometry
+  $`I_k \oplus \operatorname{unitNormComplement}(L) \cong L`.
+* {forward}`TauCeti.IntegralLattice.vectorsOfNorm_one_unitNormComplement`: the complement has no
+  vector of norm one.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.two_mul_finrank_unitNormSubmodule`: $`2k` is the number
+  of vectors of norm one.
+* {forward}`TauCeti.IntegralLattice.two_le_finrank_unitNormSubmodule`: two orthogonal vectors of
+  norm one give $`2 \le k`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_unitLattice_of_unitNormSubmodule_eq_top`:
+  a positive definite lattice spanned by its vectors of norm one is $`I_n`.
+* {forward}`TauCeti.IntegralLattice.Isometry.unitNormComplement`: isometric lattices have isometric
   complements.
-* `TauCeti.IntegralLattice.nonempty_isometry_of_isometry_orthogonalSum_unitLattice` and
-  `TauCeti.IntegralLattice.card_eq_of_isometry_orthogonalSum_unitLattice`: cancellation of
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_of_isometry_orthogonalSum_unitLattice` and
+  {forward}`TauCeti.IntegralLattice.card_eq_of_isometry_orthogonalSum_unitLattice`: cancellation of
   standard summands against lattices without vectors of norm one.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §82.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 16.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §82.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 16.
 -/
 
 public section
@@ -73,7 +78,7 @@ universe u v
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
 
-/-- The **unit-norm sublattice** of an integral lattice: the span of its vectors of norm one. -/
+/-- The *unit-norm sublattice* of an integral lattice: the span of its vectors of norm one. -/
 noncomputable def unitNormSubmodule : Submodule ℤ L :=
   Submodule.span ℤ (L.vectorsOfNorm 1)
 
@@ -112,26 +117,27 @@ noncomputable def unitNormComplement :
     (L.isSymm_integralForm.restrict _)
 
 /-- The canonical identification of the orthogonal complement of the unit-norm sublattice with
-the carrier of `unitNormComplement`. -/
+the carrier of {name}`unitNormComplement`. -/
 noncomputable def unitNormComplementEquiv :
     L.integralForm.orthogonal L.unitNormSubmodule ≃ₗ[ℤ] L.unitNormComplement :=
   ofIntegralForm.carrierEquiv _ _
 
-/-- The identification `unitNormComplementEquiv` sends `x` to the pure tensor `1 ⊗ x`. -/
+/-- The identification {name}`unitNormComplementEquiv` sends {lean}`x` to the pure tensor
+$`1 \otimes x`. -/
 @[simp]
 theorem coe_unitNormComplementEquiv_apply (x : L.integralForm.orthogonal L.unitNormSubmodule) :
     (L.unitNormComplementEquiv x : ℚ ⊗[ℤ] L.integralForm.orthogonal L.unitNormSubmodule) =
       1 ⊗ₜ[ℤ] x :=
   ofIntegralForm.coe_carrierEquiv_apply _ _ x
 
-/-- The identification `unitNormComplementEquiv` preserves the integral forms. -/
+/-- The identification {name}`unitNormComplementEquiv` preserves the integral forms. -/
 @[simp]
 theorem integralForm_unitNormComplementEquiv (x y : L.integralForm.orthogonal L.unitNormSubmodule) :
     L.unitNormComplement.integralForm (L.unitNormComplementEquiv x)
       (L.unitNormComplementEquiv y) = L.integralForm x y :=
   ofIntegralForm.integralForm_carrierEquiv _ _ x y
 
-/-- **The complement of the unit-norm sublattice has no vector of norm one.** -/
+/-- *The complement of the unit-norm sublattice has no vector of norm one.* -/
 @[simp]
 theorem vectorsOfNorm_one_unitNormComplement : L.unitNormComplement.vectorsOfNorm 1 = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun y hy ↦ ?_
@@ -149,7 +155,7 @@ namespace IsPosDef
 variable (hL : L.IsPosDef)
 include hL
 
-/-- **Vectors of norm one in a positive definite lattice are equal up to sign or orthogonal.** -/
+/-- *Vectors of norm one in a positive definite lattice are equal up to sign or orthogonal.* -/
 theorem integralForm_eq_zero_of_mem_vectorsOfNorm_one {x y : L}
     (hx : x ∈ L.vectorsOfNorm 1) (hy : y ∈ L.vectorsOfNorm 1) (hxy : y ≠ x) (hxy' : y ≠ -x) :
     L.integralForm x y = 0 := by
@@ -177,7 +183,7 @@ private def signSetoid : Setoid (L.vectorsOfNorm 1) where
         rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂ <;> simp [h₁, h₂] }
 
 variable (L) in
-/-- The chosen representative of a pair `±x` of vectors of norm one. -/
+/-- The chosen representative of a pair $`\pm x` of vectors of norm one. -/
 private noncomputable def signRep (q : Quotient (signSetoid L)) : L :=
   (Quotient.out q : L.vectorsOfNorm 1)
 
@@ -233,7 +239,7 @@ private theorem span_range_signRep :
 variable (hL : L.IsPosDef)
 include hL
 
-/-- The orthonormal basis of the unit-norm sublattice indexed by the pairs `±x` of vectors of
+/-- The orthonormal basis of the unit-norm sublattice indexed by the pairs $`\pm x` of vectors of
 norm one. -/
 private noncomputable def signBasis : Basis (Quotient (signSetoid L)) ℤ L.unitNormSubmodule :=
   (Basis.span (linearIndependent_signRep hL)).map (LinearEquiv.ofEq _ _ span_range_signRep)
@@ -253,19 +259,19 @@ private noncomputable def signEquivFin :
 
 namespace IsPosDef
 
-/-- **The unit-norm sublattice of a positive definite lattice has an orthonormal basis**, made of
-one vector from each pair `±x` of vectors of norm one. -/
+/-- *The unit-norm sublattice of a positive definite lattice has an orthonormal basis*, made of
+one vector from each pair $`\pm x` of vectors of norm one. -/
 noncomputable def unitNormBasis :
     Basis (Fin (finrank ℤ L.unitNormSubmodule)) ℤ L.unitNormSubmodule :=
   (signBasis hL).reindex (signEquivFin hL)
 
-/-- The vectors of `unitNormBasis` have norm one. -/
+/-- The vectors of {name}`unitNormBasis` have norm one. -/
 theorem unitNormBasis_mem_vectorsOfNorm (i : Fin (finrank ℤ L.unitNormSubmodule)) :
     (hL.unitNormBasis i : L) ∈ L.vectorsOfNorm 1 := by
   rw [unitNormBasis, Basis.reindex_apply, coe_signBasis]
   exact signRep_mem _
 
-/-- The basis `unitNormBasis` is orthonormal. -/
+/-- The basis {name}`unitNormBasis` is orthonormal. -/
 theorem integralForm_unitNormBasis (i j : Fin (finrank ℤ L.unitNormSubmodule)) :
     L.integralForm (hL.unitNormBasis i) (hL.unitNormBasis j) = if i = j then 1 else 0 := by
   classical
@@ -273,7 +279,7 @@ theorem integralForm_unitNormBasis (i j : Fin (finrank ℤ L.unitNormSubmodule))
     integralForm_signRep hL]
   simp
 
-/-- **Twice the rank of the unit-norm sublattice is the number of vectors of norm one.** -/
+/-- *Twice the rank of the unit-norm sublattice is the number of vectors of norm one.* -/
 theorem two_mul_finrank_unitNormSubmodule :
     2 * finrank ℤ L.unitNormSubmodule = (L.vectorsOfNorm 1).ncard := by
   let f : Bool × Quotient (signSetoid L) → L.vectorsOfNorm 1 := fun p ↦
@@ -300,7 +306,7 @@ theorem two_mul_finrank_unitNormSubmodule :
     ← Nat.card_eq_of_bijective f hf, Nat.card_prod]
   simp
 
-/-- **The unit-norm sublattice of a positive definite lattice is unimodular**: its restricted
+/-- *The unit-norm sublattice of a positive definite lattice is unimodular*: its restricted
 integral pairing is perfect. -/
 theorem bijective_integralForm_restrict_unitNormSubmodule :
     Function.Bijective (L.integralForm.restrict L.unitNormSubmodule) := by
@@ -349,9 +355,9 @@ private theorem unitLatticeIsometry_single (i : Fin (finrank ℤ L.unitNormSubmo
   rw [h, unitLatticeIsometry, Isometry.ofGramMatrixEq_apply_basis, Basis.map_apply,
     ofIntegralForm.coe_carrierEquiv_apply]
 
-/-- **A positive definite lattice is `I_k` plus a lattice without vectors of norm one.** The
-standard lattice `I_k` is carried onto the unit-norm sublattice, with `k` its rank, and the second
-summand is the complement `unitNormComplement L`. -/
+/-- *A positive definite lattice is $`I_k` plus a lattice without vectors of norm one.* The
+standard lattice $`I_k` is carried onto the unit-norm sublattice, with $`k` its rank, and the second
+summand is the complement {lean}`unitNormComplement L`. -/
 noncomputable def unitNormDecomposition :
     Isometry ((unitLattice (Fin (finrank ℤ L.unitNormSubmodule))).orthogonalSum
       L.unitNormComplement) L :=
@@ -359,8 +365,8 @@ noncomputable def unitNormDecomposition :
   ((unitLatticeIsometry hL).orthogonalSum (Isometry.refl _)).trans
     (L.orthogonalSplittingIsometry _ hL.bijective_integralForm_restrict_unitNormSubmodule)
 
-/-- The splitting sends the `i`-th coordinate vector of `I_k` to the `i`-th vector of the
-orthonormal basis `unitNormBasis`. -/
+/-- The splitting sends the {lean}`i`-th coordinate vector of $`I_k` to the {lean}`i`-th vector of
+the orthonormal basis {name}`unitNormBasis`. -/
 @[simp]
 theorem unitNormDecomposition_apply_single (i : Fin (finrank ℤ L.unitNormSubmodule)) :
     hL.unitNormDecomposition (Pi.single i 1, 0) = (hL.unitNormBasis i : V) := by
@@ -424,8 +430,8 @@ theorem unitNormSubmodule_eq_top_iff :
   rw [← L.unitNormComplementEquiv.subsingleton_congr, Submodule.subsingleton_iff_eq_bot]
   exact ⟨fun hS ↦ top_disjoint.1 (hS ▸ h.disjoint), fun hT ↦ codisjoint_bot.1 (hT ▸ h.codisjoint)⟩
 
-/-- **A positive definite lattice spanned by its vectors of norm one is the standard lattice**
-`I_n`, with `n` its rank. -/
+/-- *A positive definite lattice spanned by its vectors of norm one is the standard lattice*
+$`I_n`, with $`n` its rank. -/
 theorem nonempty_isometry_unitLattice_of_unitNormSubmodule_eq_top
     (htop : L.unitNormSubmodule = ⊤) :
     Nonempty (Isometry (unitLattice (Fin (finrank ℤ L))) L) := by
@@ -458,7 +464,7 @@ theorem map_orthogonal_unitNormSubmodule (e : Isometry L M) :
       M.integralForm.orthogonal M.unitNormSubmodule := by
   rw [e.map_orthogonal, e.map_unitNormSubmodule]
 
-/-- **Isometric lattices have isometric complements of their unit-norm sublattices.** -/
+/-- *Isometric lattices have isometric complements of their unit-norm sublattices.* -/
 noncomputable def unitNormComplement (e : Isometry L M) :
     Isometry L.unitNormComplement M.unitNormComplement :=
   ofCarrierEquiv (L.unitNormComplementEquiv.symm ≪≫ₗ
@@ -468,8 +474,8 @@ noncomputable def unitNormComplement (e : Isometry L M) :
     obtain ⟨y, rfl⟩ := L.unitNormComplementEquiv.surjective y
     simp [LinearEquiv.ofSubmodules_apply]
 
-/-- The isometry `Isometry.unitNormComplement` acts on the orthogonal complement of the unit-norm
-sublattice as the carrier equivalence of the original isometry. -/
+/-- The isometry {name}`Isometry.unitNormComplement` acts on the orthogonal complement of the
+unit-norm sublattice as the carrier equivalence of the original isometry. -/
 @[simp]
 theorem coe_unitNormComplementEquiv_symm_unitNormComplement_apply (e : Isometry L M)
     (t : L.integralForm.orthogonal L.unitNormSubmodule) :
@@ -485,8 +491,8 @@ section OrthogonalSum
 variable {ι : Type*} [Fintype ι] {W : Type v} [AddCommGroup W] [Module ℚ W]
   {N : IntegralLattice W}
 
-/-- In `I_ι ⊕ N` with `N` positive definite without vectors of norm one, every vector of norm one
-lies in the first summand. -/
+/-- In $`I_{\iota} \oplus N` with {lean}`N` positive definite without vectors of norm one, every
+vector of norm one lies in the first summand. -/
 private theorem eq_orthogonalSumInl_of_mem_vectorsOfNorm_one (hN : N.IsPosDef)
     (hN1 : N.vectorsOfNorm 1 = ∅) {z : (unitLattice ι).orthogonalSum N}
     (hz : z ∈ ((unitLattice ι).orthogonalSum N).vectorsOfNorm 1) :
@@ -503,8 +509,8 @@ private theorem eq_orthogonalSumInl_of_mem_vectorsOfNorm_one (hN : N.IsPosDef)
     omega
   conv_lhs => rw [← orthogonalSumInl_fst_add_inr_snd_eq _ N z, h₂, map_zero, add_zero]
 
-/-- In `I_ι ⊕ N` with `N` positive definite without vectors of norm one, the orthogonal
-complement of the unit-norm sublattice is the second summand. -/
+/-- In $`I_{\iota} \oplus N` with {lean}`N` positive definite without vectors of norm one, the
+orthogonal complement of the unit-norm sublattice is the second summand. -/
 private theorem orthogonal_unitNormSubmodule_orthogonalSum (hN : N.IsPosDef)
     (hN1 : N.vectorsOfNorm 1 = ∅) :
     ((unitLattice ι).orthogonalSum N).integralForm.orthogonal
@@ -539,8 +545,8 @@ private theorem orthogonal_unitNormSubmodule_orthogonalSum (hN : N.IsPosDef)
       eq_orthogonalSumInl_of_mem_vectorsOfNorm_one hN hN1 hz]
     simp [S]
 
-/-- **The complement of the unit-norm sublattice of `I_ι ⊕ N` is `N`**, when `N` is positive
-definite without vectors of norm one. -/
+/-- *The complement of the unit-norm sublattice of $`I_{\iota} \oplus N` is {lean}`N`*, when
+{lean}`N` is positive definite without vectors of norm one. -/
 noncomputable def unitNormComplementOrthogonalSumIsometry (hN : N.IsPosDef)
     (hN1 : N.vectorsOfNorm 1 = ∅) :
     Isometry N ((unitLattice ι).orthogonalSum N).unitNormComplement :=
@@ -551,8 +557,8 @@ noncomputable def unitNormComplementOrthogonalSumIsometry (hN : N.IsPosDef)
       ((unitLattice ι).orthogonalSum N).unitNormComplementEquiv) fun x y ↦ by
     simp [integralForm_orthogonalSum]
 
-/-- The isometry `unitNormComplementOrthogonalSumIsometry` is the second inclusion of `I_ι ⊕ N`,
-read in the orthogonal complement of the unit-norm sublattice. -/
+/-- The isometry {name}`unitNormComplementOrthogonalSumIsometry` is the second inclusion of
+$`I_{\iota} \oplus N`, read in the orthogonal complement of the unit-norm sublattice. -/
 @[simp]
 theorem coe_unitNormComplementEquiv_symm_unitNormComplementOrthogonalSumIsometry_apply
     (hN : N.IsPosDef) (hN1 : N.vectorsOfNorm 1 = ∅) (x : N) :
@@ -565,8 +571,8 @@ theorem coe_unitNormComplementEquiv_symm_unitNormComplementOrthogonalSumIsometry
 variable {κ : Type*} [Fintype κ] {X : Type*} [AddCommGroup X] [Module ℚ X]
   {N' : IntegralLattice X}
 
-/-- **Cancellation of standard summands.** If `I_ι ⊕ N ≅ I_κ ⊕ N'`, where `N` and `N'` are positive
-definite without vectors of norm one, then `N ≅ N'`. -/
+/-- *Cancellation of standard summands.* If $`I_{\iota} \oplus N \cong I_{\kappa} \oplus N'`, where
+{lean}`N` and {lean}`N'` are positive definite without vectors of norm one, then $`N \cong N'`. -/
 theorem nonempty_isometry_of_isometry_orthogonalSum_unitLattice (hN : N.IsPosDef)
     (hN1 : N.vectorsOfNorm 1 = ∅) (hN' : N'.IsPosDef) (hN1' : N'.vectorsOfNorm 1 = ∅)
     (e : Isometry ((unitLattice ι).orthogonalSum N) ((unitLattice κ).orthogonalSum N')) :
@@ -574,8 +580,9 @@ theorem nonempty_isometry_of_isometry_orthogonalSum_unitLattice (hN : N.IsPosDef
   ⟨((unitNormComplementOrthogonalSumIsometry hN hN1).trans e.unitNormComplement).trans
     (unitNormComplementOrthogonalSumIsometry hN' hN1').symm⟩
 
-/-- **Cancellation of standard summands, rank part.** If `I_ι ⊕ N ≅ I_κ ⊕ N'`, where `N` and `N'`
-are positive definite without vectors of norm one, then `#ι = #κ`. -/
+/-- *Cancellation of standard summands, rank part.* If
+$`I_{\iota} \oplus N \cong I_{\kappa} \oplus N'`, where {lean}`N` and {lean}`N'` are positive
+definite without vectors of norm one, then $`\#\iota = \#\kappa`. -/
 theorem card_eq_of_isometry_orthogonalSum_unitLattice (hN : N.IsPosDef)
     (hN1 : N.vectorsOfNorm 1 = ∅) (hN' : N'.IsPosDef) (hN1' : N'.vectorsOfNorm 1 = ∅)
     (e : Isometry ((unitLattice ι).orthogonalSum N) ((unitLattice κ).orthogonalSum N')) :

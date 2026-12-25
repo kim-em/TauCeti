@@ -8,12 +8,15 @@ module
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Graph
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.OrthogonalGroup
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing lattices with opposite discriminant forms
 
-An isometry between the discriminant form of an even lattice `L` and the negative
-discriminant form of `M` determines an even unimodular overlattice of `L ⊥ M`.
+An isometry between the discriminant form of an even lattice $`L` and the negative
+discriminant form of $`M` determines an even unimodular overlattice of $`L \bot M`.
 Its vectors are precisely the pairs in the two dual carriers whose discriminant
 classes correspond under the isometry. In particular, its intersection with either
 coordinate space is the original lattice, the condition needed for primitive embeddings.
@@ -21,22 +24,21 @@ coordinate space is the original lattice, the condition needed for primitive emb
 The construction uses the existing discriminant-product isometry and isotropic-subgroup
 gluing correspondence. The ambient rational form is the orthogonal sum form throughout.
 
-Conversely, every even unimodular lattice for the orthogonal sum form which contains `L ⊥ M`
-and meets the two coordinate spaces in exactly `L` and `M` arises by this construction. Its
-subgroup of the discriminant group of `L ⊥ M` is a Lagrangian meeting both factors trivially,
+Conversely, every even unimodular lattice for the orthogonal sum form which contains $`L \bot M`
+and meets the two coordinate spaces in exactly $`L` and $`M` arises by this construction. Its
+subgroup of the discriminant group of $`L \bot M` is a Lagrangian meeting both factors trivially,
 hence the graph of an isometry of opposite discriminant forms. This is the orthogonal-sum model of
 the statement that a nondegenerate primitive sublattice of an even unimodular lattice and its
 orthogonal complement have opposite discriminant forms.
 
-Finally, isometries extend across the gluing exactly when their discriminant actions are
-compatible with it: integral isometries `g : L ≃ L'` and `h : M ≃ M'` extend, necessarily uniquely
-and by `g × h`, from the lattice glued along `e` to the lattice glued along `e'` if and only if
-`e' ∘ g_A = h_A ∘ e`, where `g_A` and `h_A` are the induced maps of discriminant groups
-(`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv`). Conversely, an isometry of glued
-lattices preserving both coordinate spaces restricts to such a compatible pair and is its
-extension. This is the criterion used to decide which pairs of isometries of a primitive
-sublattice and its orthogonal complement come from an isometry of the ambient even unimodular
-lattice.
+Finally, isometries extend across the gluing exactly when their discriminant actions are compatible
+with it: integral isometries $`g : L \simeq L'` and $`h : M \simeq M'` extend, necessarily uniquely
+and by $`g \times h`, from the lattice glued along $`e` to the lattice glued along $`e'` if and only
+if $`e' \circ g_A = h_A \circ e`, where $`g_A` and $`h_A` are the induced maps of discriminant
+groups ({name}`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv`). Conversely, an isometry of
+glued lattices preserving both coordinate spaces restricts to such a compatible pair and is its
+extension. This is the criterion used to decide which pairs of isometries of a primitive sublattice
+and its orthogonal complement come from an isometry of the ambient even unimodular lattice.
 
 When every isometry of the discriminant form of one summand is induced by an integral isometry,
 every isometry of the other summand has a compatible partner, so it extends to the glued lattice.
@@ -45,32 +47,33 @@ trivially on the discriminant group.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.glueAlongDiscriminant`: the lattice glued along a discriminant
+* {forward}`TauCeti.IntegralLattice.glueAlongDiscriminant`: the lattice glued along a discriminant
   anti-isometry.
-* `TauCeti.IntegralLattice.exists_eq_glueAlongDiscriminant`: every even unimodular overlattice
-  meeting both coordinate spaces exactly in `L` and `M` is such a gluing.
-* `TauCeti.IntegralLattice.Isometry.mapsTo_prodMap_glueAlongDiscriminant_iff`: `g × h` preserves
-  the gluing exactly when the discriminant actions are compatible.
-* `TauCeti.IntegralLattice.Isometry.glueAlongDiscriminant`: the extension of a compatible pair.
-* `TauCeti.IntegralLattice.Isometry.existsUnique_glueAlongDiscriminant_iff`: the extension
+* {forward}`TauCeti.IntegralLattice.exists_eq_glueAlongDiscriminant`: every even unimodular
+  overlattice meeting both coordinate spaces exactly in $`L` and $`M` is such a gluing.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapsTo_prodMap_glueAlongDiscriminant_iff`:
+  $`g \times h` preserves the gluing exactly when the discriminant actions are compatible.
+* {forward}`TauCeti.IntegralLattice.Isometry.glueAlongDiscriminant`: the extension of a compatible
+  pair.
+* {forward}`TauCeti.IntegralLattice.Isometry.existsUnique_glueAlongDiscriminant_iff`: the extension
   criterion.
-* `TauCeti.IntegralLattice.Isometry.restrictGlueLeft`,
-  `TauCeti.IntegralLattice.Isometry.restrictGlueRight` and
-  `TauCeti.IntegralLattice.Isometry.glueAlongDiscriminant_restrictGlueLeft_restrictGlueRight`:
+* {forward}`TauCeti.IntegralLattice.Isometry.restrictGlueLeft`,
+  {forward}`TauCeti.IntegralLattice.Isometry.restrictGlueRight` and
+  {forward}`TauCeti.IntegralLattice.Isometry.glueAlongDiscriminant_restrictGlueLeft_restrictGlueRight`:
   restriction of an isometry preserving both coordinate spaces, inverse to extension.
-* `TauCeti.IntegralLattice.Isometry.exists_discriminantGroupEquiv_intertwine_left` and
-  `TauCeti.IntegralLattice.Isometry.exists_discriminantGroupEquiv_intertwine_right`: if
-  `O(L) → O(q_L)` is surjective, every isometry of `M` has a compatible partner, and vice versa.
-* `TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_intertwine_refl_left_iff` and
-  `TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_intertwine_refl_right_iff`: the identity
-  of one summand is compatible with an isometry of the other exactly when the latter lies in the
-  discriminant kernel.
+* {forward}`TauCeti.IntegralLattice.Isometry.exists_discriminantGroupEquiv_intertwine_left` and
+  {forward}`TauCeti.IntegralLattice.Isometry.exists_discriminantGroupEquiv_intertwine_right`: if
+  $`O(L) \to O(q_L)` is surjective, every isometry of $`M` has a compatible partner, and vice versa.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_intertwine_refl_left_iff` and
+  {forward}`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_intertwine_refl_right_iff`: the
+  identity of one summand is compatible with an isometry of the other exactly when the latter lies
+  in the discriminant kernel.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.6.1 and §1.5.
-* D. Huybrechts, *Lectures on K3 surfaces*, Chapter 14, §2.2.
+* D. Huybrechts, _Lectures on K3 surfaces_, Chapter 14, §2.2.
 -/
 
 public section
@@ -83,11 +86,11 @@ variable (hL : L.IsEven) (hM : M.IsEven)
 variable (e : FiniteQuadraticModule.Isometry (L.discriminantQuadraticModule hL)
   (M.discriminantQuadraticModule hM).neg)
 
-/-- The graph glue subgroup, transported to the actual discriminant group of `L ⊥ M`. -/
+/-- The graph glue subgroup, transported to the actual discriminant group of $`L \bot M`. -/
 noncomputable def discriminantGraph : AddSubgroup (L.orthogonalSum M).DiscriminantGroup :=
   e.toAddEquiv.toAddMonoidHom.graph.comap (L.discriminantGroupOrthogonalSumEquiv M).toAddMonoidHom
 
-/-- A class lies in the glue subgroup exactly when its components correspond under `e`. -/
+/-- A class lies in the glue subgroup exactly when its components correspond under {lean}`e`. -/
 @[simp]
 theorem mem_discriminantGraph_iff (x : (L.orthogonalSum M).DiscriminantGroup) :
     x ∈ L.discriminantGraph M hL hM e ↔
@@ -191,7 +194,7 @@ theorem mem_glueAlongDiscriminant_iff_exists (x : V × W) :
   · rintro ⟨hx, hy, h⟩
     exact (L.mem_glueAlongDiscriminant_iff M hL hM e _ _).mpr h
 
-/-- The glued lattice intersects the first coordinate space in exactly `L`. -/
+/-- The glued lattice intersects the first coordinate space in exactly {lean}`L`. -/
 @[simp]
 theorem mem_glueAlongDiscriminant_left_iff (x : V) :
     (x, 0) ∈ (L.glueAlongDiscriminant M hL hM e).carrier ↔ x ∈ L.carrier := by
@@ -208,7 +211,7 @@ theorem mem_glueAlongDiscriminant_left_iff (x : V) :
     rw [orthogonalSum_carrier, Submodule.mem_prod]
     exact ⟨hx, M.carrier.zero_mem⟩
 
-/-- The glued lattice intersects the second coordinate space in exactly `M`. -/
+/-- The glued lattice intersects the second coordinate space in exactly {lean}`M`. -/
 @[simp]
 theorem mem_glueAlongDiscriminant_right_iff (y : W) :
     (0, y) ∈ (L.glueAlongDiscriminant M hL hM e).carrier ↔ y ∈ M.carrier := by
@@ -349,8 +352,8 @@ theorem signature_glueAlongDiscriminant :
 /-! ## Even unimodular overlattices are graph gluings -/
 
 omit [L.IsNondegenerate] [M.IsNondegenerate] in
-/-- A pair of dual vectors has its pair of classes in the image of `N / (L ⊥ M)` exactly when it
-lies in `N`. -/
+/-- A pair of dual vectors has its pair of classes in the image of $`N / (L \bot M)` exactly when it
+lies in {lean}`N`. -/
 private theorem mk_mem_map_discriminantSubgroup_iff (N : (L.orthogonalSum M).IntermediateCarrier)
     (x : L.dualCarrier) (y : M.dualCarrier) :
     ((Submodule.Quotient.mk x, Submodule.Quotient.mk y) :
@@ -365,13 +368,13 @@ private theorem mk_mem_map_discriminantSubgroup_iff (N : (L.orthogonalSum M).Int
   rw [← hz, AddSubgroup.mem_map_iff_mem (AddEquiv.injective _),
     mk_mem_discriminantSubgroup_iff, coe_orthogonalSumDualCarrierEquiv_symm_apply]
 
-/-- **Even unimodular overlattices of `L ⊥ M` are graph gluings.** Let `N` be an even unimodular
-lattice for the orthogonal sum form which contains `L ⊥ M` and meets the two coordinate spaces in
-exactly `L` and `M`. Then `N` is obtained by gluing along an isometry from the discriminant form of
-`L` to the negative of that of `M`. This is the converse of the construction
-`TauCeti.IntegralLattice.glueAlongDiscriminant`, and the orthogonal-sum model of the statement
-that a nondegenerate primitive sublattice of an even unimodular lattice and its orthogonal
-complement have opposite discriminant forms. -/
+/-- *Even unimodular overlattices of $`L \bot M` are graph gluings.* Let {lean}`N` be an even
+unimodular lattice for the orthogonal sum form which contains $`L \bot M` and meets the two
+coordinate spaces in exactly {lean}`L` and {lean}`M`. Then {lean}`N` is obtained by gluing along an
+isometry from the discriminant form of {lean}`L` to the negative of that of {lean}`M`. This is the
+converse of the construction {name}`TauCeti.IntegralLattice.glueAlongDiscriminant`, and the
+orthogonal-sum model of the statement that a nondegenerate primitive sublattice of an even
+unimodular lattice and its orthogonal complement have opposite discriminant forms. -/
 theorem exists_eq_glueAlongDiscriminant (N : IntegralLattice (V × W))
     (hform : N.form = (L.orthogonalSum M).form)
     (hle : (L.orthogonalSum M).carrier ≤ N.carrier) (hNe : N.IsEven) (hNu : N.IsUnimodular)
@@ -413,9 +416,9 @@ theorem exists_eq_glueAlongDiscriminant (N : IntegralLattice (V × W))
   · rintro ⟨hx, hy, h⟩
     exact (hmem ⟨z.1, hx⟩ ⟨z.2, hy⟩).mp ((hf _ _).mpr h)
 
-/-- **The gluing is injective in the isometry.** An even unimodular overlattice of `L ⊥ M` obtained
-by gluing determines the isometry of discriminant forms used to build it. Together with
-`TauCeti.IntegralLattice.exists_eq_glueAlongDiscriminant` this is the uniqueness half of
+/-- *The gluing is injective in the isometry.* An even unimodular overlattice of $`L \bot M`
+obtained by gluing determines the isometry of discriminant forms used to build it. Together with
+{name}`TauCeti.IntegralLattice.exists_eq_glueAlongDiscriminant` this is the uniqueness half of
 Nikulin's correspondence. -/
 theorem glueAlongDiscriminant_injective :
     Function.Injective (L.glueAlongDiscriminant M hL hM) := by
@@ -429,7 +432,7 @@ theorem glueAlongDiscriminant_injective :
     rw [h] at hmem
     exact (((L.mem_glueAlongDiscriminant_iff M hL hM e' x y).mp hmem).trans hy).symm
 
-/-- Two gluings of `L ⊥ M` are equal if and only if they use the same isometry of discriminant
+/-- Two gluings of $`L \bot M` are equal if and only if they use the same isometry of discriminant
 forms. -/
 @[simp]
 theorem glueAlongDiscriminant_inj
@@ -440,10 +443,10 @@ theorem glueAlongDiscriminant_inj
 
 /-! ## Extending isometries across the gluing
 
-A pair of integral isometries `g : L ≃ L'` and `h : M ≃ M'` acts on the ambient product by
-`g × h`. This map carries the lattice glued along `e` onto the lattice glued along `e'` exactly
-when the induced discriminant actions `g_A` and `h_A` intertwine the two gluing isometries,
-`e' ∘ g_A = h_A ∘ e`. -/
+A pair of integral isometries $`g : L \simeq L'` and $`h : M \simeq M'` acts on the ambient product
+by $`g \times h`. This map carries the lattice glued along $`e` onto the lattice glued along $`e'`
+exactly when the induced discriminant actions $`g_A` and $`h_A` intertwine the two gluing
+isometries, $`e' \circ g_A = h_A \circ e`. -/
 
 section Extension
 
@@ -456,10 +459,10 @@ variable {L' : IntegralLattice V'} {M' : IntegralLattice W'} [L'.IsNondegenerate
 
 namespace Isometry
 
-/-- **The product map preserves the gluing exactly when the discriminant actions intertwine the
-gluing isometries.** For integral isometries `g : L ≃ L'` and `h : M ≃ M'`, the ambient map
-`g × h` sends the lattice glued along `e` into the lattice glued along `e'` if and only if
-`e' ∘ g_A = h_A ∘ e` on the discriminant group of `L`. -/
+/-- *The product map preserves the gluing exactly when the discriminant actions intertwine the
+gluing isometries.* For integral isometries $`g : L \simeq L'` and $`h : M \simeq M'`, the ambient
+map $`g \times h` sends the lattice glued along {lean}`e` into the lattice glued along {lean}`e'` if
+and only if $`e' \circ g_A = h_A \circ e` on the discriminant group of {lean}`L`. -/
 theorem mapsTo_prodMap_glueAlongDiscriminant_iff (g : Isometry L L') (h : Isometry M M') :
     Set.MapsTo (Prod.map g h) (L.glueAlongDiscriminant M hL hM e).carrier
         (L'.glueAlongDiscriminant M' hL' hM' e').carrier ↔
@@ -482,7 +485,8 @@ theorem mapsTo_prodMap_glueAlongDiscriminant_iff (g : Isometry L L') (h : Isomet
         rw [← discriminantGroupEquiv_mk, hc, hvw, discriminantGroupEquiv_mk])
     simpa only [coe_dualCarrierEquiv_apply, Prod.map_apply, SetLike.mem_coe] using hmem
 
-/-- Discriminant actions intertwining `e` with `e'` have inverses intertwining `e'` with `e`. -/
+/-- Discriminant actions intertwining {lean}`e` with {lean}`e'` have inverses intertwining
+{lean}`e'` with {lean}`e`. -/
 theorem symm_discriminantGroupEquiv_intertwine {g : Isometry L L'} {h : Isometry M M'}
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a))
     (b : L'.DiscriminantGroup) :
@@ -492,10 +496,10 @@ theorem symm_discriminantGroupEquiv_intertwine {g : Isometry L L'} {h : Isometry
   exact ((hc _).symm.trans (congrArg e' (g.discriminantGroupEquiv.apply_symm_apply b))).trans
     (h.discriminantGroupEquiv.apply_symm_apply _).symm
 
-/-- **Extension of a compatible pair of isometries across the gluing.** Integral isometries
-`g : L ≃ L'` and `h : M ≃ M'` whose discriminant actions intertwine the gluing isometries,
-`e' ∘ g_A = h_A ∘ e`, extend to the isometry `g × h` from the lattice glued along `e` to the
-lattice glued along `e'`. -/
+/-- *Extension of a compatible pair of isometries across the gluing.* Integral isometries
+$`g : L \simeq L'` and $`h : M \simeq M'` whose discriminant actions intertwine the gluing
+isometries, $`e' \circ g_A = h_A \circ e`, extend to the isometry $`g \times h` from the lattice
+glued along {lean}`e` to the lattice glued along {lean}`e'`. -/
 noncomputable def glueAlongDiscriminant (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a)) :
     Isometry (L.glueAlongDiscriminant M hL hM e) (L'.glueAlongDiscriminant M' hL' hM' e') where
@@ -514,7 +518,7 @@ noncomputable def glueAlongDiscriminant (g : Isometry L L') (h : Isometry M M')
           (symm_discriminantGroupEquiv_intertwine hc) hp, ?_⟩
       simp
 
-/-- The extended isometry acts by `g` and `h` on the two coordinates. -/
+/-- The extended isometry acts by {lean}`g` and {lean}`h` on the two coordinates. -/
 @[simp]
 theorem glueAlongDiscriminant_apply (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a)) (p : V × W) :
@@ -539,8 +543,8 @@ theorem glueAlongDiscriminant_refl
   ext p : 1
   simp
 
-/-- Discriminant actions intertwining `e` with `e'` and `e'` with `e''` compose to actions
-intertwining `e` with `e''`. -/
+/-- Discriminant actions intertwining {lean}`e` with {lean}`e'` and {lean}`e'` with {lean}`e''`
+compose to actions intertwining {lean}`e` with {lean}`e''`. -/
 theorem trans_discriminantGroupEquiv_intertwine {V'' W'' : Type*} [AddCommGroup V'']
     [Module ℚ V''] [AddCommGroup W''] [Module ℚ W''] {L'' : IntegralLattice V''}
     {M'' : IntegralLattice W''} [L''.IsNondegenerate] [M''.IsNondegenerate] {hL'' : L''.IsEven}
@@ -571,7 +575,7 @@ theorem glueAlongDiscriminant_trans {V'' W'' : Type*} [AddCommGroup V''] [Module
   ext p : 1
   simp
 
-/-- The extension restricts to `g` on the first glued summand. -/
+/-- The extension restricts to {lean}`g` on the first glued summand. -/
 @[simp]
 theorem glueAlongDiscriminant_carrierEquiv_glueLeft (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a)) (x : L) :
@@ -580,7 +584,7 @@ theorem glueAlongDiscriminant_carrierEquiv_glueLeft (g : Isometry L L') (h : Iso
   apply Subtype.ext
   simp
 
-/-- The extension restricts to `h` on the second glued summand. -/
+/-- The extension restricts to {lean}`h` on the second glued summand. -/
 @[simp]
 theorem glueAlongDiscriminant_carrierEquiv_glueRight (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a)) (y : M) :
@@ -589,13 +593,13 @@ theorem glueAlongDiscriminant_carrierEquiv_glueRight (g : Isometry L L') (h : Is
   apply Subtype.ext
   simp
 
-/-- **Extension criterion for isometries of glued lattices.** Let `L` and `M` be even
-nondegenerate lattices glued along an isometry `e` from the discriminant form of `L` to the
-negative of that of `M`, and similarly `L'` and `M'` along `e'`. A pair of integral isometries
-`g : L ≃ L'` and `h : M ≃ M'` extends to an integral isometry of the glued lattices, necessarily
-unique, exactly when the induced discriminant actions satisfy `e' ∘ g_A = h_A ∘ e`. Taking
-`L' = L`, `M' = M` and `e' = e`, a pair `g ∈ O(L)`, `h ∈ O(M)` extends to the glued lattice
-exactly when `e ∘ g_A = h_A ∘ e`. -/
+/-- *Extension criterion for isometries of glued lattices.* Let {lean}`L` and {lean}`M` be even
+nondegenerate lattices glued along an isometry {lean}`e` from the discriminant form of {lean}`L` to
+the negative of that of {lean}`M`, and similarly {lean}`L'` and {lean}`M'` along {lean}`e'`. A pair
+of integral isometries $`g : L \simeq L'` and $`h : M \simeq M'` extends to an integral isometry of
+the glued lattices, necessarily unique, exactly when the induced discriminant actions satisfy
+$`e' \circ g_A = h_A \circ e`. Taking $`L' = L`, $`M' = M` and $`e' = e`, a pair $`g \in O(L)`,
+$`h \in O(M)` extends to the glued lattice exactly when $`e \circ g_A = h_A \circ e`. -/
 theorem existsUnique_glueAlongDiscriminant_iff (g : Isometry L L') (h : Isometry M M') :
     (∃! F : Isometry (L.glueAlongDiscriminant M hL hM e) (L'.glueAlongDiscriminant M' hL' hM' e'),
         ∀ v w, F (v, w) = (g v, h w)) ↔
@@ -613,8 +617,8 @@ theorem existsUnique_glueAlongDiscriminant_iff (g : Isometry L L') (h : Isometry
 
 /-! ### Restriction to the summands
 
-An isometry of glued lattices which preserves both coordinate spaces, sending `(v, 0)` into the
-first and `(0, w)` into the second, restricts to isometries of the two summands, and is the
+An isometry of glued lattices which preserves both coordinate spaces, sending $`(v, 0)` into the
+first and $`(0, w)` into the second, restricts to isometries of the two summands, and is the
 extension of that compatible pair. -/
 
 section Restrict
@@ -672,8 +676,8 @@ private theorem snd_apply_mem_carrier_iff (y : W) : (F (0, y)).2 ∈ M'.carrier 
   rw [← L'.mem_glueAlongDiscriminant_right_iff M' hL' hM' e', ← F.apply_inr_eq hF' y,
     apply_mem_carrier_iff, mem_glueAlongDiscriminant_right_iff]
 
-/-- **Restriction to the first summand.** An isometry of glued lattices preserving both
-coordinate spaces restricts to an isometry `L ≃ L'`, acting by `v ↦ (F (v, 0)).1`. -/
+/-- *Restriction to the first summand.* An isometry of glued lattices preserving both coordinate
+spaces restricts to an isometry $`L \simeq L'`, acting by {lean}`fun (v : V) ↦ (F (v, 0)).1`. -/
 noncomputable def restrictGlueLeft : Isometry L L' where
   toLinearEquiv := LinearEquiv.ofBijective
     ((LinearMap.fst ℚ V' W').comp (F.toLinearEquiv.toLinearMap.comp
@@ -694,8 +698,8 @@ noncomputable def restrictGlueLeft : Isometry L L' where
       obtain ⟨x, rfl⟩ := (F.bijective_fst_comp_inl hF hF').2 x'
       exact ⟨x, (F.fst_apply_mem_carrier_iff hF x).mp hx', rfl⟩
 
-/-- **Restriction to the second summand.** An isometry of glued lattices preserving both
-coordinate spaces restricts to an isometry `M ≃ M'`, acting by `w ↦ (F (0, w)).2`. -/
+/-- *Restriction to the second summand.* An isometry of glued lattices preserving both coordinate
+spaces restricts to an isometry $`M \simeq M'`, acting by {lean}`fun (w : W) ↦ (F (0, w)).2`. -/
 noncomputable def restrictGlueRight : Isometry M M' where
   toLinearEquiv := LinearEquiv.ofBijective
     ((LinearMap.snd ℚ V' W').comp (F.toLinearEquiv.toLinearMap.comp
@@ -716,12 +720,13 @@ noncomputable def restrictGlueRight : Isometry M M' where
       obtain ⟨x, rfl⟩ := (F.bijective_snd_comp_inr hF hF').2 x'
       exact ⟨x, (F.snd_apply_mem_carrier_iff hF' x).mp hx', rfl⟩
 
-/-- The first restriction acts by the first coordinate of `F` on the first coordinate space. -/
+/-- The first restriction acts by the first coordinate of {lean}`F` on the first coordinate space.
+-/
 @[simp]
 theorem restrictGlueLeft_apply (v : V) : F.restrictGlueLeft hF hF' v = (F (v, 0)).1 :=
   (rfl)
 
-/-- The second restriction acts by the second coordinate of `F` on the second coordinate
+/-- The second restriction acts by the second coordinate of {lean}`F` on the second coordinate
 space. -/
 @[simp]
 theorem restrictGlueRight_apply (w : W) : F.restrictGlueRight hF hF' w = (F (0, w)).2 :=
@@ -741,7 +746,7 @@ theorem restrictGlue_discriminantGroupEquiv_intertwine (a : L.DiscriminantGroup)
   rw [hmap]
   exact (F.apply_mem_carrier_iff _).mpr hp
 
-/-- **Gluing inverts restriction.** An isometry of glued lattices preserving both coordinate
+/-- *Gluing inverts restriction.* An isometry of glued lattices preserving both coordinate
 spaces is the extension of its two restrictions. -/
 theorem glueAlongDiscriminant_restrictGlueLeft_restrictGlueRight :
     (F.restrictGlueLeft hF hF').glueAlongDiscriminant (F.restrictGlueRight hF hF')
@@ -752,7 +757,7 @@ theorem glueAlongDiscriminant_restrictGlueLeft_restrictGlueRight :
 
 end Restrict
 
-/-- **Restriction inverts gluing**, on the first summand. -/
+/-- *Restriction inverts gluing*, on the first summand. -/
 @[simp]
 theorem restrictGlueLeft_glueAlongDiscriminant (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a))
@@ -762,7 +767,7 @@ theorem restrictGlueLeft_glueAlongDiscriminant (g : Isometry L L') (h : Isometry
   ext v
   simp
 
-/-- **Restriction inverts gluing**, on the second summand. -/
+/-- *Restriction inverts gluing*, on the second summand. -/
 @[simp]
 theorem restrictGlueRight_glueAlongDiscriminant (g : Isometry L L') (h : Isometry M M')
     (hc : ∀ a, e' (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a))
@@ -774,14 +779,15 @@ theorem restrictGlueRight_glueAlongDiscriminant (g : Isometry L L') (h : Isometr
 
 /-! ### Compatible partners
 
-The extension criterion asks for pairs `(g, h)` with `e ∘ g_A = h_A ∘ e`. Conjugation by `e`
-identifies the orthogonal groups of `q_L` and of `-q_M`, which is the orthogonal group of `q_M`;
-so when one of `O(L) → O(q_L)` and `O(M) → O(q_M)` is surjective, every isometry of the other
-summand has a compatible partner. -/
+The extension criterion asks for pairs $`(g, h)` with $`e \circ g_A = h_A \circ e`. Conjugation by
+$`e` identifies the orthogonal groups of $`q_L` and of $`-q_M`, which is the orthogonal group of
+$`q_M`; so when one of $`O(L) \to O(q_L)` and $`O(M) \to O(q_M)` is surjective, every isometry of
+the other summand has a compatible partner. -/
 
-/-- **Partners on the first summand.** If every isometry of the discriminant form of `L` is induced
-by an integral isometry of `L`, then every isometry `h` of `M` has a partner `g` of `L` with
-`e ∘ g_A = h_A ∘ e`, so that `(g, h)` extends to the glued lattice. -/
+/-- *Partners on the first summand.* If every isometry of the discriminant form of {lean}`L` is
+induced by an integral isometry of {lean}`L`, then every isometry {lean}`h` of {lean}`M` has a
+partner $`g` of {lean}`L` with $`e \circ g_A = h_A \circ e`, so that $`(g, h)` extends to the glued
+lattice. -/
 theorem exists_discriminantGroupEquiv_intertwine_left
     (hsurj : Function.Surjective (discriminantOrthogonalHom L hL)) (h : Isometry M M) :
     ∃ g : Isometry L L, ∀ a, e (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a) := by
@@ -799,9 +805,10 @@ theorem exists_discriminantGroupEquiv_intertwine_left
   have hσa := QuadraticMap.IsometryEquiv.coe_orthogonalGroupCongr_symm_apply e ⟨_, hh⟩ a
   exact (congrArg e (hga.trans hσa)).trans (e.apply_symm_apply _)
 
-/-- **Partners on the second summand.** If every isometry of the discriminant form of `M` is
-induced by an integral isometry of `M`, then every isometry `g` of `L` has a partner `h` of `M`
-with `e ∘ g_A = h_A ∘ e`, so that `(g, h)` extends to the glued lattice. -/
+/-- *Partners on the second summand.* If every isometry of the discriminant form of {lean}`M` is
+induced by an integral isometry of {lean}`M`, then every isometry {lean}`g` of {lean}`L` has a
+partner $`h` of {lean}`M` with $`e \circ g_A = h_A \circ e`, so that $`(g, h)` extends to the glued
+lattice. -/
 theorem exists_discriminantGroupEquiv_intertwine_right
     (hsurj : Function.Surjective (discriminantOrthogonalHom M hM)) (g : Isometry L L) :
     ∃ h : Isometry M M, ∀ a, e (g.discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a) := by
@@ -824,8 +831,8 @@ theorem exists_discriminantGroupEquiv_intertwine_right
     exact congrArg (fun x ↦ e (g.discriminantGroupEquiv x)) (e.symm_apply_apply a)
   exact (hha.trans hσa).symm
 
-/-- The identity of `L` is compatible with an isometry `h` of `M` exactly when `h` acts trivially on
-the discriminant group of `M`. -/
+/-- The identity of {lean}`L` is compatible with an isometry {lean}`h` of {lean}`M` exactly when
+{lean}`h` acts trivially on the discriminant group of {lean}`M`. -/
 theorem discriminantGroupEquiv_intertwine_refl_left_iff (h : Isometry M M) :
     (∀ a, e ((refl L).discriminantGroupEquiv a) = h.discriminantGroupEquiv (e a)) ↔
       h ∈ discriminantKernel M := by
@@ -836,8 +843,8 @@ theorem discriminantGroupEquiv_intertwine_refl_left_iff (h : Isometry M M) :
   obtain ⟨a, rfl⟩ := e.surjective b
   exact (hc a).symm
 
-/-- An isometry `g` of `L` is compatible with the identity of `M` exactly when `g` acts trivially on
-the discriminant group of `L`. -/
+/-- An isometry {lean}`g` of {lean}`L` is compatible with the identity of {lean}`M` exactly when
+{lean}`g` acts trivially on the discriminant group of {lean}`L`. -/
 theorem discriminantGroupEquiv_intertwine_refl_right_iff (g : Isometry L L) :
     (∀ a, e (g.discriminantGroupEquiv a) = (refl M).discriminantGroupEquiv (e a)) ↔
       g ∈ discriminantKernel L := by

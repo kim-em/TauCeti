@@ -12,20 +12,22 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The even sublattice of an integral lattice
 
-The kernel of norm parity consists exactly of the vectors with even integral norm.
-It contains twice the carrier, so its image in the original rational ambient space is full.
-Restricting the form gives a canonical even sublattice with the same signature.
-For an odd lattice the quotient by this submodule is canonically `ℤ/2` through norm parity.
+The kernel of norm parity consists exactly of the vectors with even integral norm. It contains twice
+the carrier, so its image in the original rational ambient space is full. Restricting the form gives
+a canonical even sublattice with the same signature. For an odd lattice the quotient by this
+submodule is canonically $`\mathbb{Z}/2` through norm parity.
 
 The even sublattice supplies the discriminant-form construction used to prove
 van der Blij's characteristic-norm congruence for odd unimodular lattices.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public section
@@ -52,7 +54,7 @@ theorem two_smul_mem_evenSubmodule (x : L) : (2 : ℤ) • x ∈ L.evenSubmodule
   rw [evenSubmodule, LinearMap.mem_ker, map_smul]
   simp [show (2 : ZMod 2) = 0 by decide]
 
-/-- The embedded even-norm submodule is full: it contains the full sublattice `2L`. -/
+/-- The embedded even-norm submodule is full: it contains the full sublattice $`2L`. -/
 instance instIsFullLatticeEvenSubmodule :
     (L.evenSubmodule.map L.carrier.subtype).IsFullLattice ℚ := by
   refine Submodule.IsFullLattice.of_le_of_fg ℚ
@@ -134,7 +136,7 @@ theorem evenSublattice_signature : L.evenSublattice.signature = L.signature := b
   simp only [signature, sigPos, sigNull, sigNeg, evenSublattice_form]
   rw [hr]
 
-/-- The norm-parity kernel has finite quotient, through the finite range in `ℤ/2`. -/
+/-- The norm-parity kernel has finite quotient, through the finite range in $`\mathbb{Z}/2`. -/
 instance instFiniteQuotientEvenSubmodule : Finite (L ⧸ L.evenSubmodule) :=
   Finite.of_equiv (LinearMap.range L.normParity.toIntLinearMap)
     L.normParity.toIntLinearMap.quotKerEquivRange.symm.toEquiv
@@ -155,7 +157,8 @@ theorem normParity_surjective_of_not_isEven (hL : ¬ L.IsEven) :
   · exact ⟨0, map_zero _⟩
   · exact ⟨w, hw'⟩
 
-/-- For an odd lattice, norm parity identifies the quotient by the even submodule with `ℤ/2`. -/
+/-- For an odd lattice, norm parity identifies the quotient by the even submodule with
+$`\mathbb{Z}/2`. -/
 noncomputable def evenSubmoduleQuotientEquiv (hL : ¬ L.IsEven) :
     (L ⧸ L.evenSubmodule) ≃ₗ[ℤ] ZMod 2 :=
   L.normParity.toIntLinearMap.quotKerEquivOfSurjective

@@ -9,36 +9,37 @@ public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Golay.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionB.Minimum
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 
+set_option doc.verso true
+
 /-!
 # The Construction B lattice of the extended binary Golay code
 
 Construction B applied to the extended binary Golay code is the lattice of integer vectors in
-`ℚ^(Fin 24)` reducing to a Golay codeword modulo two and having coordinate sum divisible by four,
-with the halved dot product. It is the kernel of half the coordinate sum modulo two on the
+{lean}`Fin 24 → ℚ` reducing to a Golay codeword modulo two and having coordinate sum divisible by
+four, with the halved dot product. It is the kernel of half the coordinate sum modulo two on the
 unimodular Golay Construction A lattice, so it has index two there and discriminant four. It is
-positive definite, even, and of rank `24`.
+positive definite, even, and of rank $`24`.
 
-This is the half-lattice of the Construction B model of the Leech lattice: the Leech lattice is
-the union of it and one odd shifted coset. Every nonzero vector of the half-lattice has norm at
-least `4`. Under the congruence conditions describing the Leech lattice in the coordinates
-`x = a / 2`, every nonzero admissible integer vector `a` has `∑ aᵢ² ≥ 32`. Both bounds use the
-minimum distance `8` of the Golay code; the second also uses the divisibility of its weights by
-four.
+This is the half-lattice of the Construction B model of the Leech lattice: the Leech lattice is the
+union of it and one odd shifted coset. Every nonzero vector of the half-lattice has norm at least
+$`4`. Under the congruence conditions describing the Leech lattice in the coordinates $`x = a / 2`,
+every nonzero admissible integer vector $`a` has $`\sum_i a_i^2 \ge 32`. Both bounds use the minimum
+distance $`8` of the Golay code; the second also uses the divisibility of its weights by four.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11, and
   Chapter 10, §1.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
 
 namespace TauCeti.BinaryGolay
 
-/-- **The Construction B lattice of the extended binary Golay code**: the integer vectors of
-`ℚ^(Fin 24)` reducing to a Golay codeword modulo two whose coordinate sum is divisible by four,
-with the dot product halved. -/
+/-- *The Construction B lattice of the extended binary Golay code*: the integer vectors of
+{lean}`Fin 24 → ℚ` reducing to a Golay codeword modulo two whose coordinate sum is divisible by
+four, with the dot product halved. -/
 noncomputable def constructionBLattice : IntegralLattice (Fin 24 → ℚ) :=
   ConstructionB.integralLattice code isDoublyEven_code.isSelfOrthogonal
 
@@ -59,7 +60,7 @@ theorem constructionBLattice_carrier_le :
   rw [constructionBLattice_carrier, constructionALattice_carrier]
   exact ConstructionB.lattice_le code
 
-/-- **The Golay Construction B lattice has index two in the Golay Construction A lattice.** -/
+/-- *The Golay Construction B lattice has index two in the Golay Construction A lattice.* -/
 theorem relIndex_constructionBLattice :
     constructionBLattice.carrier.toAddSubgroup.relIndex
       constructionALattice.carrier.toAddSubgroup = 2 := by
@@ -70,7 +71,7 @@ theorem relIndex_constructionBLattice :
 instance instIsNondegenerateConstructionBLattice : constructionBLattice.IsNondegenerate :=
   ConstructionB.isNondegenerate_integralLattice _ _
 
-/-- The Golay Construction B lattice has rank `24`. -/
+/-- The Golay Construction B lattice has rank $`24`. -/
 @[simp]
 theorem finrank_constructionBLattice : Module.finrank ℤ constructionBLattice = 24 := by
   rw [constructionBLattice, ConstructionB.finrank_integralLattice, Fintype.card_fin]
@@ -79,11 +80,11 @@ theorem finrank_constructionBLattice : Module.finrank ℤ constructionBLattice =
 theorem isPosDef_constructionBLattice : constructionBLattice.IsPosDef :=
   ConstructionB.isPosDef_integralLattice _ _
 
-/-- **The Golay Construction B lattice is even.** -/
+/-- *The Golay Construction B lattice is even.* -/
 theorem isEven_constructionBLattice : constructionBLattice.IsEven :=
   ConstructionB.isEven_integralLattice isDoublyEven_code
 
-/-- **The Golay Construction B lattice has discriminant four**, being of index two in the
+/-- *The Golay Construction B lattice has discriminant four*, being of index two in the
 unimodular Golay Construction A lattice. -/
 @[simp]
 theorem discriminant_constructionBLattice : constructionBLattice.discriminant = 4 := by
@@ -98,7 +99,7 @@ theorem natCard_discriminantGroup_constructionBLattice :
     Nat.card constructionBLattice.DiscriminantGroup = 4 := by
   rw [IntegralLattice.natCard_discriminantGroup, discriminant_constructionBLattice]
 
-/-- **The Golay Construction B lattice has no nonzero vector of norm less than four**, since the
+/-- *The Golay Construction B lattice has no nonzero vector of norm less than four*, since the
 Golay code has minimum distance eight. -/
 theorem four_le_norm_constructionBLattice {x : Fin 24 → ℚ}
     (hx : x ∈ constructionBLattice.carrier) (hne : x ≠ 0) : 4 ≤ constructionBLattice.norm x := by
@@ -106,11 +107,12 @@ theorem four_le_norm_constructionBLattice {x : Fin 24 → ℚ}
   rw [constructionBLattice_carrier] at hx
   exact ConstructionB.four_le_form_self (fun _ ↦ eight_le_hammingNorm) hx hne
 
-/-- **The norm bound for the Leech lattice in congruence coordinates.** Let `m ∈ {0, 1}` and let
-`b` be an integer vector reducing to a Golay codeword modulo two, and put `a = 2b + m 𝟙`. If
-`∑ aᵢ ≡ 4m (mod 8)` and `a ≠ 0`, then `∑ aᵢ² ≥ 32`. These are the congruence conditions that
-describe the Leech lattice in the coordinates `x = a / 2`, in which the halved dot product of `x`
-with itself is `∑ aᵢ² / 8`; so the bound says that such an `x` has norm at least `4`. -/
+/-- *The norm bound for the Leech lattice in congruence coordinates.* Let
+{lean}`m ∈ ({0, 1} : Set ℤ)` and let {lean}`b` be an integer vector reducing to a Golay codeword
+modulo two, and put $`a = 2b + m \mathbb{1}`. If $`\sum_i a_i \equiv 4m \pmod{8}` and $`a \ne 0`,
+then $`\sum_i a_i^2 \ge 32`. These are the congruence conditions that describe the Leech lattice in
+the coordinates $`x = a / 2`, in which the halved dot product of $`x` with itself is
+$`\sum_i a_i^2 / 8`; so the bound says that such an $`x` has norm at least $`4`. -/
 theorem thirtyTwo_le_sum_sq {m : ℤ} (hm : m = 0 ∨ m = 1) {b : Fin 24 → ℤ}
     (hb : (fun i ↦ (b i : ZMod 2)) ∈ code) (hsum : ∑ i, (2 * b i + m) ≡ 4 * m [ZMOD 8])
     (hne : (fun i ↦ 2 * b i + m) ≠ 0) : 32 ≤ ∑ i, (2 * b i + m) ^ 2 := by

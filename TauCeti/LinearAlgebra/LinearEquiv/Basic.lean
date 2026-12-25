@@ -14,38 +14,40 @@ public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Ring.Int.Units
 import TauCeti.Algebra.Module.LinearMap.End
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary linear-equivalence transport
 
-Transport of submodule stability through an intertwining semilinear equivalence.
-Symmetry of a linear automorphism agrees with inversion in its group structure, and commutes with
-restriction of scalars.
-Through a linear equivalence `L : M ≃ₗ[R] M₁ × M₂`, the vectors `L⁻¹ (0, vᵢ)` for a spanning
-family `v` of `M₂` span the kernel of `u ↦ (L u).1`.
-A ring isomorphism over a common target carries the kernel of one map to the kernel of the other.
-Composites of rescaled linear equivalences rescale by the quotient of the factors.
-Linear maps conjugate under linear equivalences have linearly equivalent kernels and cokernels,
-`LinearMap.kerEquivOfComp` and `LinearMap.cokerEquivOfComp`.
-Coordinate relabelling of function modules (`LinearEquiv.funCongrLeft`) is injective in the
-coordinate equivalence over a nontrivial target module, and respects multiplication, identity, and
-inverses of coordinate permutations (`LinearEquiv.funCongrLeft_mul_symm`,
-`LinearEquiv.funCongrLeft_one_symm`, `LinearEquiv.funCongrLeft_inv_symm_cancel`,
-`LinearEquiv.funCongrLeft_inv_cancel`).
-Every `R`-linear automorphism of a rank-one free `R`-module `ι → R` over a commutative semiring `R`
-is scalar multiplication by a unit (`LinearEquiv.exists_eq_smulOfUnit_of_unique`), specializing over
-`ℤ` to `LinearMap.id` or `-LinearMap.id` (`LinearEquiv.toLinearMap_eq_id_or_neg_of_unique`).
-Conjugating an algebra homomorphism into `Module.End` by `LinearEquiv.conjAlgEquiv` agrees with
-pointwise intertwining (`LinearEquiv.conjAlgEquiv_toAlgHom_comp_eq_iff`).
-Following the identification of equal submodules by an inclusion is the other inclusion,
-`Submodule.subtype_comp_ofEq`.
-Index-cast equivalences `LinearEquiv.cast` satisfy generic reflexive, symmetry, and composition
-laws (`LinearEquiv.cast_refl`, `LinearEquiv.cast_refl_apply`, `LinearEquiv.cast_symm`,
-`LinearEquiv.cast_trans`, `LinearEquiv.cast_cast`).
-Linear maps intertwined by linear equivalences are simultaneously bijective
-(`LinearEquiv.bijective_iff_of_comp_eq`).
-Every vector is its image under a linear equivalence `e : M ≃ₗ[R] R` times the generator
-`e.symm 1` (`LinearEquiv.apply_smul_symm_one`).
+Transport of submodule stability through an intertwining semilinear equivalence. Symmetry of a
+linear automorphism agrees with inversion in its group structure, and commutes with restriction of
+scalars. Through a linear equivalence $`L` from $`M` to $`M_1 \times M_2`, the vectors
+$`L^{-1} (0, v_i)` for a spanning family $`v` of $`M_2` span the kernel of $`u \mapsto (L(u))_1`. A
+ring isomorphism over a common target carries the kernel of one map to the kernel of the other.
+Composites of rescaled linear equivalences rescale by the quotient of the factors. Linear maps
+conjugate under linear equivalences have linearly equivalent kernels and cokernels,
+{forward}`LinearMap.kerEquivOfComp` and {forward}`LinearMap.cokerEquivOfComp`. Coordinate
+relabelling of function modules ({name}`LinearEquiv.funCongrLeft`) is injective in the coordinate
+equivalence over a nontrivial target module, and respects multiplication, identity, and inverses of
+coordinate permutations ({forward}`LinearEquiv.funCongrLeft_mul_symm`,
+{forward}`LinearEquiv.funCongrLeft_one_symm`, {forward}`LinearEquiv.funCongrLeft_inv_symm_cancel`,
+{forward}`LinearEquiv.funCongrLeft_inv_cancel`). Every $`R`-linear automorphism of a rank-one free
+$`R`-module $`\iota \to R` over a commutative semiring $`R` is scalar multiplication by a unit
+({forward}`LinearEquiv.exists_eq_smulOfUnit_of_unique`), specializing over $`\mathbb{Z}` to
+{name}`LinearMap.id` or {lean}`-(LinearMap.id : ℤ →ₗ[ℤ] ℤ)`
+({forward}`LinearEquiv.toLinearMap_eq_id_or_neg_of_unique`). Conjugating an algebra homomorphism
+into {name}`Module.End` by {name}`LinearEquiv.conjAlgEquiv` agrees with pointwise intertwining
+({forward}`LinearEquiv.conjAlgEquiv_toAlgHom_comp_eq_iff`). Following the identification of equal
+submodules by an inclusion is the other inclusion, {forward}`Submodule.subtype_comp_ofEq`.
+Index-cast equivalences {name}`LinearEquiv.cast` satisfy generic reflexive, symmetry, and
+composition laws ({forward}`LinearEquiv.cast_refl`, {forward}`LinearEquiv.cast_refl_apply`,
+{forward}`LinearEquiv.cast_symm`, {forward}`LinearEquiv.cast_trans`,
+{forward}`LinearEquiv.cast_cast`). Linear maps intertwined by linear equivalences are simultaneously
+bijective ({forward}`LinearEquiv.bijective_iff_of_comp_eq`). Every vector is its image under a
+linear equivalence $`e` from $`M` to $`R` times the generator $`e^{-1}(1)`
+({forward}`LinearEquiv.apply_smul_symm_one`).
 -/
 
 public section
@@ -79,8 +81,9 @@ theorem mem_of_preserves_map
   subst hmap
   simpa [← hcomm] using hstable (Submodule.mem_map_of_mem hx)
 
-/-- Through a linear equivalence `L : M ≃ₗ[R] M₁ × M₂`, the vectors `L⁻¹ (0, vᵢ)` for a spanning
-family `v` of `M₂` span the kernel of the first component `u ↦ (L u).1`. -/
+/-- Through a linear equivalence {lean}`L : M ≃ₗ[R] M₁ × M₂`, the vectors $`L^{-1} (0, v_i)` for a
+spanning family {lean}`v` of {lean}`M₂` span the kernel of the first component
+$`u \mapsto (L(u))_1`. -/
 theorem span_range_symm_inr_eq_ker {R M M₁ M₂ ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid M₁] [Module R M₁]
     [AddCommMonoid M₂] [Module R M₂] (L : M ≃ₗ[R] M₁ × M₂) {v : ι → M₂}
@@ -97,9 +100,9 @@ theorem span_range_symm_inr_eq_ker {R M M₁ M₂ ι : Type*} [Semiring R]
   rw [hspan, LinearMap.range_comp, LinearMap.range_inr, LinearMap.ker_comp,
     Submodule.map_equiv_eq_comap_symm, L.symm_symm, LinearMap.ker_fst]
 
-/-- If two isomorphisms `M₁` and `M₂` out of a common space are the multiples `c₁` and `c₂` of
-isomorphisms `M₁'` and `M₂'`, with `c₂ ≠ 0`, then `M₁ ∘ M₂⁻¹` is the multiple `c₁ / c₂` of
-`M₁' ∘ M₂'⁻¹`. -/
+/-- If two isomorphisms {lean}`M₁` and {lean}`M₂` out of a common space are the multiples {lean}`c₁`
+and {lean}`c₂` of isomorphisms {lean}`M₁'` and {lean}`M₂'`, with $`c_2 \ne 0`, then
+$`M_1 \circ M_2^{-1}` is the multiple $`c_1 / c_2` of $`M_1' \circ M_2'^{-1}`. -/
 theorem apply_symm_eq_div_smul {R A B C : Type*} [Semifield R] [AddCommMonoid A] [Module R A]
     [AddCommMonoid B] [Module R B] [AddCommMonoid C] [Module R C] (M₁ M₁' : A ≃ₗ[R] B)
     (M₂ M₂' : A ≃ₗ[R] C) {c₁ c₂ : R} (h₁ : ∀ a, M₁ a = c₁ • M₁' a)
@@ -135,18 +138,19 @@ theorem cast_refl {i : ι} (h : i = i) :
     LinearEquiv.cast (R := R) (M := M) h = LinearEquiv.refl R (M i) := by
   ext x; rfl
 
-/-- Evaluating a reflexive `LinearEquiv.cast` is the identity. -/
+/-- Evaluating a reflexive {name}`LinearEquiv.cast` is the identity. -/
 theorem cast_refl_apply {i : ι} (h : i = i) (x : M i) :
     LinearEquiv.cast (R := R) (M := M) h x = x := rfl
 
-/-- Inverting a `LinearEquiv.cast` gives the cast along the symmetric equality. -/
+/-- Inverting a {name}`LinearEquiv.cast` gives the cast along the symmetric equality. -/
 @[simp]
 theorem cast_symm {i j : ι} (h : i = j) :
     (LinearEquiv.cast (R := R) (M := M) h).symm =
       LinearEquiv.cast (R := R) (M := M) h.symm := by
   subst h; rfl
 
-/-- Composing two `LinearEquiv.cast` equivalences yields the cast along the transitive equality. -/
+/-- Composing two {name}`LinearEquiv.cast` equivalences yields the cast along the transitive
+equality. -/
 @[simp]
 theorem cast_trans {i j k : ι} (h₁ : i = j) (h₂ : j = k) :
     (LinearEquiv.cast (R := R) (M := M) h₁).trans
@@ -154,13 +158,13 @@ theorem cast_trans {i j k : ι} (h₁ : i = j) (h₂ : j = k) :
       LinearEquiv.cast (R := R) (M := M) (h₁.trans h₂) := by
   subst h₁ h₂; rfl
 
-/-- Applying two `LinearEquiv.cast` equivalences in succession collapses to a single cast. -/
+/-- Applying two {name}`LinearEquiv.cast` equivalences in succession collapses to a single cast. -/
 theorem cast_cast {i j k : ι} (h₁ : i = j) (h₂ : j = k) (x : M i) :
     LinearEquiv.cast (R := R) (M := M) h₂ (LinearEquiv.cast (R := R) (M := M) h₁ x) =
       LinearEquiv.cast (R := R) (M := M) (h₁.trans h₂) x := by
   subst h₁ h₂; rfl
 
-/-- `LinearEquiv.cast` is independent of the equality proof. -/
+/-- {name}`LinearEquiv.cast` is independent of the equality proof. -/
 theorem cast_congr {i j : ι} (h₁ h₂ : i = j) (x : M i) :
     LinearEquiv.cast (R := R) (M := M) h₁ x = LinearEquiv.cast (R := R) (M := M) h₂ x := rfl
 
@@ -184,20 +188,20 @@ theorem funCongrLeft_one_symm :
     funCongrLeft R M (1 : Equiv.Perm σ).symm = refl R (σ → M) := by
   rw [Equiv.Perm.one_def, Equiv.refl_symm, funCongrLeft_id]
 
-/-- Coordinate relabelling along `a⁻¹.symm` cancels relabelling along `a.symm`. -/
+/-- Coordinate relabelling along {lean}`a⁻¹.symm` cancels relabelling along {lean}`a.symm`. -/
 theorem funCongrLeft_inv_symm_cancel (a : Equiv.Perm σ) (v : σ → M) :
     funCongrLeft R M a⁻¹.symm (funCongrLeft R M a.symm v) = v := by
   rw [← funCongrLeft_mul_symm, inv_mul_cancel, funCongrLeft_one_symm, refl_apply]
 
-/-- Coordinate relabelling along `a.symm` cancels relabelling along `a⁻¹.symm`. -/
+/-- Coordinate relabelling along {lean}`a.symm` cancels relabelling along {lean}`a⁻¹.symm`. -/
 theorem funCongrLeft_inv_cancel (a : Equiv.Perm σ) (v : σ → M) :
     funCongrLeft R M a.symm (funCongrLeft R M a⁻¹.symm v) = v := by
   rw [← funCongrLeft_mul_symm, mul_inv_cancel, funCongrLeft_one_symm, refl_apply]
 
 end FunCongrLeftPerm
 
-/-- Every `R`-linear automorphism of a rank-one free `R`-module `ι → R` over a commutative semiring
-`R` is scalar multiplication by a unit of `R`. -/
+/-- Every {lean}`R`-linear automorphism of a rank-one free {lean}`R`-module $`\iota \to R` over a
+commutative semiring {lean}`R` is scalar multiplication by a unit of {lean}`R`. -/
 theorem exists_eq_smulOfUnit_of_unique {R ι : Type*} [CommSemiring R] [Unique ι]
     (e : (ι → R) ≃ₗ[R] (ι → R)) : ∃ u : Rˣ, e = LinearEquiv.smulOfUnit u := by
   let φ := LinearEquiv.funUnique ι R R
@@ -213,15 +217,17 @@ theorem exists_eq_smulOfUnit_of_unique {R ι : Type*} [CommSemiring R] [Unique �
   rw [hval, hx]
   simpa [φ, smulOfUnit] using LinearMap.congr_fun he' (φ x)
 
-/-- Every `ℤ`-linear automorphism of `ι → ℤ` (`Unique ι`) is `id` or `-id`. -/
+/-- Every $`\mathbb{Z}`-linear automorphism of $`\iota \to \mathbb{Z}` ({lean}`Unique ι`) is
+{name}`id` or $`-\operatorname{id}`. -/
 theorem toLinearMap_eq_id_or_neg_of_unique {ι : Type*} [Unique ι] (e : (ι → ℤ) ≃ₗ[ℤ] (ι → ℤ)) :
     (e : (ι → ℤ) →ₗ[ℤ] (ι → ℤ)) = LinearMap.id ∨ (e : (ι → ℤ) →ₗ[ℤ] (ι → ℤ)) = -LinearMap.id := by
   obtain ⟨u, rfl⟩ := e.exists_eq_smulOfUnit_of_unique
   rcases Int.units_eq_one_or u with rfl | rfl <;>
     [left; right] <;> exact LinearMap.ext fun x => by simp [smulOfUnit]
 
-/-- Conjugating an algebra homomorphism `φ` into `Module.End S M₁` along `e : M₁ ≃ₗ[S] M₂` equals
-`ψ` into `Module.End S M₂` exactly when `e` intertwines `φ a` with `ψ a` for every `a`. -/
+/-- Conjugating an algebra homomorphism {lean}`φ` into {lean}`Module.End S M₁` along
+{lean}`e : M₁ ≃ₗ[S] M₂` equals {lean}`ψ` into {lean}`Module.End S M₂` exactly when {lean}`e`
+intertwines $`\varphi a` with $`\psi a` for every $`a`. -/
 theorem conjAlgEquiv_toAlgHom_comp_eq_iff {R S A M₁ M₂ : Type*}
     [CommSemiring R] [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
     [Semiring S] [Module S M₁] [Module S M₂] [SMulCommClass S R M₁] [SMulCommClass S R M₂]
@@ -235,8 +241,8 @@ theorem conjAlgEquiv_toAlgHom_comp_eq_iff {R S A M₁ M₂ : Type*}
   · obtain ⟨t, rfl⟩ := e.surjective y
     simp [LinearEquiv.conjAlgEquiv_apply, h]
 
-/-- If two linear maps are intertwined by linear equivalences, `eR ∘ₗ g = f ∘ₗ eL`, then `f` is
-bijective if and only if `g` is bijective. -/
+/-- If two linear maps are intertwined by linear equivalences, {lean}`eR ∘ₗ g = f ∘ₗ eL`, then
+{lean}`f` is bijective if and only if {lean}`g` is bijective. -/
 theorem bijective_iff_of_comp_eq {R M₁ M₂ M₃ M₄ : Type*} [Semiring R]
     [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄]
     [Module R M₁] [Module R M₂] [Module R M₃] [Module R M₄]
@@ -248,8 +254,8 @@ theorem bijective_iff_of_comp_eq {R M₁ M₂ M₃ M₄ : Type*} [Semiring R]
   rw [← Function.Bijective.of_comp_iff' eR.bijective g, hfn,
     Function.Bijective.of_comp_iff f eL.bijective]
 
-/-- Every vector is its image under a linear equivalence `e : M ≃ₗ[R] R` times the generator
-`e.symm 1`. -/
+/-- Every vector is its image under a linear equivalence {lean}`e : M ≃ₗ[R] R` times the generator
+{lean}`e.symm 1`. -/
 @[simp]
 theorem apply_smul_symm_one {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     (e : M ≃ₗ[R] R) (x : M) : e x • e.symm 1 = x := by
@@ -259,8 +265,8 @@ end LinearEquiv
 
 namespace Submodule
 
-/-- Following the identification `p ≃ q` of equal submodules by the inclusion of `q` is the
-inclusion of `p`. -/
+/-- Following the identification $`p \simeq q` of equal submodules by the inclusion of {lean}`q` is
+the inclusion of {lean}`p`. -/
 @[simp]
 theorem subtype_comp_ofEq {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {p q : Submodule R M} (h : p = q) :
@@ -278,8 +284,8 @@ variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 variable [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
 variable {f : M →ₗ[R] N} {g : M' →ₗ[R] N'}
 
-/-- Linear maps conjugate under linear equivalences, `e' ∘ f = g ∘ e`, have linearly equivalent
-kernels, through `e`. -/
+/-- Linear maps conjugate under linear equivalences, $`e' \circ f = g \circ e`, have linearly
+equivalent kernels, through {lean}`e`. -/
 def kerEquivOfComp (e : M ≃ₗ[R] M') (e' : N ≃ₗ[R] N')
     (h : (e' : N →ₗ[R] N') ∘ₗ f = g ∘ₗ (e : M →ₗ[R] M')) : f.ker ≃ₗ[R] g.ker :=
   (e.submoduleMap f.ker).trans <| LinearEquiv.ofEq _ _ <| by
@@ -292,8 +298,8 @@ lemma coe_kerEquivOfComp_apply (e : M ≃ₗ[R] M') (e' : N ≃ₗ[R] N')
     (kerEquivOfComp e e' h x : M') = e x := by
   rfl
 
-/-- Linear maps conjugate under linear equivalences, `e' ∘ f = g ∘ e`, have linearly equivalent
-cokernels, through `e'`. -/
+/-- Linear maps conjugate under linear equivalences, $`e' \circ f = g \circ e`, have linearly
+equivalent cokernels, through {lean}`e'`. -/
 def cokerEquivOfComp (e : M ≃ₗ[R] M') (e' : N ≃ₗ[R] N')
     (h : (e' : N →ₗ[R] N') ∘ₗ f = g ∘ₗ (e : M →ₗ[R] M')) : (N ⧸ f.range) ≃ₗ[R] N' ⧸ g.range :=
   Submodule.Quotient.equiv _ _ e' <| by

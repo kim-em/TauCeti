@@ -12,26 +12,30 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.GeneralLinearGroup.SubmoduleOrbit
 import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-triangular parametrization of pointwise fixing subgroups
 
-Given a submodule `H ≤ V` and a linear equivalence `e : V ≃ₗ[k] H × W` identifying `H` with the
-first factor (`∀ h : H, e h = (h, 0)`), the pointwise fixer
-`fixingSubgroup (Module.End k V)ˣ (H : Set V)` is parametrized bijectively by
-`(Module.End k W)ˣ × (W →ₗ[k] H)` via block upper triangular automorphisms
-(`LinearEquiv.fixingSubgroupEquivProd`), obtained by restricting `Submodule.stabilizerBlockEquiv`
-to automorphisms whose `H`-block is `1`. Its determinant equals the determinant of the `W`-block
-(`LinearEquiv.det_fixingSubgroupEquivProd`).
+Given a submodule $`H \le V` and a linear equivalence $`e : V \simeq_{k} H \times W` identifying
+$`H` with the first factor ($`\forall h \in H,\ e(h) = (h, 0)`), the pointwise fixer
+$`\operatorname{fixingSubgroup}((\operatorname{End}_k V)^\times, H)` is parametrized bijectively by
+$`(\operatorname{End}_k W)^\times \times \operatorname{Hom}_k(W, H)` via block upper triangular
+automorphisms ({forward}`LinearEquiv.fixingSubgroupEquivProd`), obtained by restricting
+{name}`Submodule.stabilizerBlockEquiv` to automorphisms whose $`H`-block is $`1`. Its determinant
+equals the determinant of the $`W`-block ({forward}`LinearEquiv.det_fixingSubgroupEquivProd`).
 
 ## Main definitions and results
 
-* `LinearEquiv.fixingSubgroupEquivProd`: bijection
-  `((Module.End k W)ˣ × (W →ₗ[k] H)) ≃ fixingSubgroup (Module.End k V)ˣ (H : Set V)`.
-* `LinearEquiv.coe_fixingSubgroupEquivProd_apply`,
-  `LinearEquiv.fixingSubgroupEquivProd_symm_apply_fst`,
-  `LinearEquiv.fixingSubgroupEquivProd_symm_apply_snd`: characterizing lemmas.
-* `LinearEquiv.det_fixingSubgroupEquivProd`: determinant formula.
+* {forward}`LinearEquiv.fixingSubgroupEquivProd`: bijection from
+  $`(\operatorname{End}_k W)^\times \times \operatorname{Hom}_k(W, H)` to
+  $`\operatorname{fixingSubgroup}((\operatorname{End}_k V)^\times, H)`.
+* {forward}`LinearEquiv.coe_fixingSubgroupEquivProd_apply`,
+  {forward}`LinearEquiv.fixingSubgroupEquivProd_symm_apply_fst`,
+  {forward}`LinearEquiv.fixingSubgroupEquivProd_symm_apply_snd`: characterizing lemmas.
+* {forward}`LinearEquiv.det_fixingSubgroupEquivProd`: determinant formula.
 -/
 
 public section
@@ -45,7 +49,8 @@ section FixingSubgroup
 variable {k V W : Type*} [CommRing k] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W] {H : Submodule k V}
 
-/-- Forward map of `fixingSubgroupEquivProd`: conjugates `blockTriangularUnit 1 g x` along `e`. -/
+/-- Forward map of {forward}`fixingSubgroupEquivProd`: conjugates
+$`\operatorname{blockTriangularUnit}(1, g, x)` along {lean}`e`. -/
 private noncomputable def fixingBlockParam (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     (p : (Module.End k W)ˣ × (W →ₗ[k] H)) : fixingSubgroup (Module.End k V)ˣ (H : Set V) :=
   ⟨LinearMap.GeneralLinearGroup.ofLinearEquiv
@@ -54,8 +59,8 @@ private noncomputable def fixingBlockParam (e : V ≃ₗ[k] H × W) (he : ∀ h 
    (mem_fixingSubgroup_iff _).mpr fun v hv ↦ by
      simp [Units.smul_def, he ⟨v, hv⟩, e.symm_apply_eq.mpr (he ⟨v, hv⟩).symm]⟩
 
-/-- The `e`-conjugate of `blockTriangularUnit 1 g x` equals `Submodule.blockUnit` on the induced
-complement `Z ≃ₗ[k] W`. -/
+/-- The {lean}`e`-conjugate of $`\operatorname{blockTriangularUnit}(1, g, x)` equals
+{name}`Submodule.blockUnit` on the induced complement {lean}`Z ≃ₗ[k] W`. -/
 private lemma fixingBlockParam_eq_blockUnit (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     {Z : Submodule k V} (hHZ : IsCompl H Z) (eW : W ≃ₗ[k] Z)
     (heW : ∀ (h : H) (w : W), (H.prodEquivOfIsCompl Z hHZ) (h, eW w) = e.symm (h, w))
@@ -72,7 +77,8 @@ private lemma fixingBlockParam_eq_blockUnit (e : V ≃ₗ[k] H × W) (he : ∀ h
   rw [Submodule.blockUnit_apply, hprod]
   simp [fixingBlockParam, heW]
 
-/-- Injectivity of `fixingBlockParam`, transported from `Submodule.stabilizerBlockEquiv`. -/
+/-- Injectivity of {name}`fixingBlockParam`, transported from
+{name}`Submodule.stabilizerBlockEquiv`. -/
 private lemma fixingBlockParam_injective (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0)) :
     Function.Injective (fixingBlockParam e he) := by
   obtain ⟨Z, hHZ, eW, heW⟩ := e.exists_isCompl_of_prod he
@@ -94,8 +100,8 @@ private lemma fixingBlockParam_injective (e : V ≃ₗ[k] H × W) (he : ∀ h : 
       (by simpa [φ] using congrArg (fun t ↦ (t.2.1 : Module.End k Z) (eW w)) hinj)
   · simpa using congrArg (fun t ↦ t.2.2 (eW w)) hinj
 
-/-- Surjectivity of `fixingBlockParam`, by restricting `Submodule.stabilizerBlockEquiv` to
-automorphisms whose `H`-block is `1`. -/
+/-- Surjectivity of {name}`fixingBlockParam`, by restricting {name}`Submodule.stabilizerBlockEquiv`
+to automorphisms whose {lean}`H`-block is $`1`. -/
 private lemma fixingBlockParam_surjective (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0)) :
     Function.Surjective (fixingBlockParam e he) := by
   obtain ⟨Z, hHZ, eW, heW⟩ := e.exists_isCompl_of_prod he
@@ -125,20 +131,21 @@ private lemma fixingBlockParam_surjective (e : V ≃ₗ[k] H × W) (he : ∀ h :
   · exact Units.ext (LinearMap.ext fun z ↦ by simp)
   · exact LinearMap.ext fun z ↦ by simp
 
-/-- Bijectivity of `fixingBlockParam`. -/
+/-- Bijectivity of {name}`fixingBlockParam`. -/
 private lemma fixingBlockParam_bijective (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0)) :
     Function.Bijective (fixingBlockParam e he) :=
   ⟨fixingBlockParam_injective e he, fixingBlockParam_surjective e he⟩
 
-/-- Given `e : V ≃ₗ[k] H × W` identifying `H` with the first factor, the pointwise fixer
-`fixingSubgroup (Module.End k V)ˣ (H : Set V)` is parametrized bijectively by
-`(Module.End k W)ˣ × (W →ₗ[k] H)` via block upper triangular automorphisms, obtained by restricting
-`Submodule.stabilizerBlockEquiv` to automorphisms with `H`-block equal to `1`. -/
+/-- Given {lean}`e : V ≃ₗ[k] H × W` identifying {lean}`H` with the first factor, the pointwise fixer
+{lean}`fixingSubgroup (Module.End k V)ˣ (H : Set V)` is parametrized bijectively by
+{lean}`(Module.End k W)ˣ × (W →ₗ[k] H)` via block upper triangular automorphisms, obtained by
+restricting {name}`Submodule.stabilizerBlockEquiv` to automorphisms with {lean}`H`-block equal to
+$`1`. -/
 noncomputable def fixingSubgroupEquivProd (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0)) :
     ((Module.End k W)ˣ × (W →ₗ[k] H)) ≃ fixingSubgroup (Module.End k V)ˣ (H : Set V) :=
   Equiv.ofBijective (fixingBlockParam e he) (fixingBlockParam_bijective e he)
 
-/-- Underlying endomorphism of `e.fixingSubgroupEquivProd he p`. -/
+/-- Underlying endomorphism of {lean}`e.fixingSubgroupEquivProd he p`. -/
 @[simp]
 theorem coe_fixingSubgroupEquivProd_apply (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     (p : (Module.End k W)ˣ × (W →ₗ[k] H)) :
@@ -148,8 +155,9 @@ theorem coe_fixingSubgroupEquivProd_apply (e : V ≃ₗ[k] H × W) (he : ∀ h :
   ext v
   simp [fixingBlockParam, LinearEquiv.conj_apply]
 
-/-- Conjugating `u ∈ fixingSubgroup` by `e` yields the block upper triangular endomorphism
-with blocks `1`, `((e.fixingSubgroupEquivProd he).symm u).fst`, and `.snd`. -/
+/-- Conjugating {lean}`u` in {name}`fixingSubgroup` by {lean}`e` yields the block upper triangular
+endomorphism with blocks $`1`, {lean}`((e.fixingSubgroupEquivProd he).symm u).fst`, and
+{lean}`((e.fixingSubgroupEquivProd he).symm u).snd`. -/
 private lemma conj_eq_blockTriangular_fixingSubgroupEquivProd_symm
     (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     (u : fixingSubgroup (Module.End k V)ˣ (H : Set V)) :
@@ -162,7 +170,7 @@ private lemma conj_eq_blockTriangular_fixingSubgroupEquivProd_symm
   rw [coe_fixingSubgroupEquivProd_apply] at h
   ext p <;> simp [← h, LinearEquiv.conj_apply]
 
-/-- The `W`-block of `(e.fixingSubgroupEquivProd he).symm u`. -/
+/-- The {lean}`W`-block of {lean}`(e.fixingSubgroupEquivProd he).symm u`. -/
 @[simp]
 theorem fixingSubgroupEquivProd_symm_apply_fst (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     (u : fixingSubgroup (Module.End k V)ˣ (H : Set V)) :
@@ -172,7 +180,7 @@ theorem fixingSubgroupEquivProd_symm_apply_fst (e : V ≃ₗ[k] H × W) (he : �
   rw [conj_eq_blockTriangular_fixingSubgroupEquivProd_symm e he u]
   simp
 
-/-- The `W →ₗ[k] H` shear block of `(e.fixingSubgroupEquivProd he).symm u`. -/
+/-- The {lean}`W →ₗ[k] H` shear block of {lean}`(e.fixingSubgroupEquivProd he).symm u`. -/
 @[simp]
 theorem fixingSubgroupEquivProd_symm_apply_snd (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0))
     (u : fixingSubgroup (Module.End k V)ˣ (H : Set V)) :
@@ -184,8 +192,8 @@ theorem fixingSubgroupEquivProd_symm_apply_snd (e : V ≃ₗ[k] H × W) (he : �
 
 end FixingSubgroup
 
-/-- The determinant of `e.fixingSubgroupEquivProd he (g, x)` equals the determinant of its
-quotient-block automorphism `g : (Module.End k W)ˣ`. -/
+/-- The determinant of {lean}`e.fixingSubgroupEquivProd he (g, x)` equals the determinant of its
+quotient-block automorphism {lean}`g : (Module.End k W)ˣ`. -/
 theorem det_fixingSubgroupEquivProd {k V W : Type*} [Field k] [AddCommGroup V] [Module k V]
     [Module.Finite k V] [AddCommGroup W] [Module k W] {H : Submodule k V}
     (e : V ≃ₗ[k] H × W) (he : ∀ h : H, e h = (h, 0)) (g : (Module.End k W)ˣ) (x : W →ₗ[k] H) :

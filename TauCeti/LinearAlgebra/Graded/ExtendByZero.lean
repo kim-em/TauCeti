@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending an `ℕ`-indexed grading by zero to `ℤ`
+# Extending an $`\mathbb{N}`-indexed grading by zero to $`\mathbb{Z}`
 
 A grading indexed by the natural numbers, such as the path-length grading of a quiver algebra, is
-extended to the integers by putting `⊥` in every negative degree. Integer indexing is the one in
-which internal grading shifts `M{d}_p = M_{p-d}` are stated, so this is how a nonnegatively graded
-module enters the signed-degree API.
+extended to the integers by putting $`\bot` in every negative degree. Integer indexing is the one in
+which internal grading shifts $`M\{d\}_p = M_{p-d}` are stated, so this is how a nonnegatively
+graded module enters the signed-degree API.
 
 ## Main definitions
 
-* `TauCeti.Graded.extendByZero`: the extension by `⊥` of an `ℕ`-indexed family to `ℤ`.
-* `TauCeti.Graded.gradedAlgebraExtendByZero`: the induced integer-graded algebra structure.
+* {forward}`TauCeti.Graded.extendByZero`: the extension by $`\bot` of an $`\mathbb{N}`-indexed
+  family to $`\mathbb{Z}`.
+* {forward}`TauCeti.Graded.gradedAlgebraExtendByZero`: the induced integer-graded algebra structure.
 
 ## Main results
 
-* `TauCeti.Graded.isInternal_extendByZero_iff`: the extension of a family of submodules is an
-  internal direct sum exactly when the family is.
-* `TauCeti.Graded.mul_mem_extendByZero`: if multiplication adds degrees in the `ℕ`-indexed
-  family, it adds signed degrees in its extension.
+* {forward}`TauCeti.Graded.isInternal_extendByZero_iff`: the extension of a family of submodules is
+  an internal direct sum exactly when the family is.
+* {forward}`TauCeti.Graded.mul_mem_extendByZero`: if multiplication adds degrees in the
+  $`\mathbb{N}`-indexed family, it adds signed degrees in its extension.
 -/
 
 public section
@@ -39,8 +43,9 @@ namespace Graded
 
 variable {α : Type*} [Bot α]
 
-/-- The extension by zero of an `ℕ`-indexed family of graded pieces to `ℤ`: its degree-`d` piece
-is `𝒜 d` in nonnegative degrees and `⊥` in negative degrees. -/
+/-- The extension by zero of an $`\mathbb{N}`-indexed family of graded pieces to $`\mathbb{Z}`: its
+degree-{lean}`d` piece is $`\mathcal{A} d` in nonnegative degrees and $`\bot` in negative degrees.
+-/
 def extendByZero (𝒜 : ℕ → α) (d : ℤ) : α :=
   if 0 ≤ d then 𝒜 d.toNat else ⊥
 
@@ -53,8 +58,8 @@ theorem extendByZero_natCast (𝒜 : ℕ → α) (n : ℕ) : extendByZero 𝒜 n
 theorem extendByZero_of_neg (𝒜 : ℕ → α) {d : ℤ} (hd : d < 0) : extendByZero 𝒜 d = ⊥ := by
   simp [extendByZero, not_le_of_gt hd]
 
-/-- **The extension by zero of a family is an internal direct sum exactly when the family is**:
-its pieces in nonnegative degrees are those of `𝒜`, and those in negative degrees vanish. -/
+/-- *The extension by zero of a family is an internal direct sum exactly when the family is*:
+its pieces in nonnegative degrees are those of {lean}`𝒜`, and those in negative degrees vanish. -/
 @[simp]
 theorem isInternal_extendByZero_iff {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {𝒜 : ℕ → Submodule R M} :
@@ -100,8 +105,8 @@ theorem isInternal_extendByZero_iff {R M : Type*} [Semiring R] [AddCommMonoid M]
   rw [DirectSum.IsInternal, DirectSum.IsInternal, ← Function.Bijective.of_comp_iff _ hbij]
   exact iff_of_eq (congrArg _ (funext hφ))
 
-/-- **Multiplication adds signed degrees in the extension by zero** of an `ℕ`-indexed family in
-which it adds degrees. -/
+/-- *Multiplication adds signed degrees in the extension by zero* of an $`\mathbb{N}`-indexed family
+in which it adds degrees. -/
 theorem mul_mem_extendByZero {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
     {𝒜 : ℕ → Submodule R A}
     (h𝒜 : ∀ {m n : ℕ} {x y : A}, x ∈ 𝒜 m → y ∈ 𝒜 n → x * y ∈ 𝒜 (m + n)) {m n : ℤ} {x y : A}
@@ -119,7 +124,8 @@ theorem mul_mem_extendByZero {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiri
   rw [← Nat.cast_add, extendByZero_natCast]
   exact h𝒜 hx hy
 
-/-- An `ℕ`-graded algebra is `ℤ`-graded after extending its grading by zero in negative degrees. -/
+/-- An $`\mathbb{N}`-graded algebra is $`\mathbb{Z}`-graded after extending its grading by zero in
+negative degrees. -/
 @[instance_reducible]
 noncomputable def gradedAlgebraExtendByZero {R A : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜] :

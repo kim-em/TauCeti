@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import TauCeti.LinearAlgebra.IntegralLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of integral lattices
@@ -20,45 +23,51 @@ integral linear equivalence of carriers, and extends every form-preserving carri
 uniquely to the rational ambient spaces.  It also transports an integral lattice along an ambient
 linear equivalence and records the canonical isometry to the transported lattice.
 
-The isometry API (coercions, `EquivLike`/`LinearEquivClass` instances, and identity, inverse, and
-composition) follows Mathlib's `LinearMap.BilinForm.IsometryEquiv` API in
-`Mathlib/LinearAlgebra/BilinearForm/IsometryEquiv.lean`.
+The isometry API (coercions, {name}`EquivLike`/{name}`LinearEquivClass` instances, and identity,
+inverse, and composition) follows Mathlib's {name}`LinearMap.BilinForm.IsometryEquiv` API in
+{module}`Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.Isometry`: a form-preserving rational linear equivalence mapping one
-  integral carrier onto another.
-* `TauCeti.IntegralLattice.Isometry.ambientEquiv`: the ambient equivalence of an isometry, read
-  over `ℤ`.
-* `TauCeti.IntegralLattice.Isometry.carrierEquiv`: restriction of an isometry to the carriers.
-* `TauCeti.IntegralLattice.Isometry.toIntegralFormIsometryEquiv`: the carrier equivalence, as an
-  isometric equivalence of the integral forms.
-* `TauCeti.IntegralLattice.Isometry.carrierBasisEquiv`: transport of carrier bases along an
+* {forward}`TauCeti.IntegralLattice.Isometry`: a form-preserving rational linear equivalence mapping
+  one integral carrier onto another.
+* {forward}`TauCeti.IntegralLattice.Isometry.ambientEquiv`: the ambient equivalence of an isometry,
+  read over $`\mathbb{Z}`.
+* {forward}`TauCeti.IntegralLattice.Isometry.carrierEquiv`: restriction of an isometry to the
+  carriers.
+* {forward}`TauCeti.IntegralLattice.Isometry.toIntegralFormIsometryEquiv`: the carrier equivalence,
+  as an isometric equivalence of the integral forms.
+* {forward}`TauCeti.IntegralLattice.Isometry.carrierBasisEquiv`: transport of carrier bases along an
   isometry.
-* `TauCeti.IntegralLattice.Isometry.ofCarrierEquiv`: rational extension of a form-preserving
-  integral linear equivalence of carriers.
-* `TauCeti.IntegralLattice.transport`: transport of a lattice along a rational linear equivalence.
-* `TauCeti.IntegralLattice.transportIsometry`: the canonical isometry to a transported lattice.
+* {forward}`TauCeti.IntegralLattice.Isometry.ofCarrierEquiv`: rational extension of a
+  form-preserving integral linear equivalence of carriers.
+* {forward}`TauCeti.IntegralLattice.transport`: transport of a lattice along a rational linear
+  equivalence.
+* {forward}`TauCeti.IntegralLattice.transportIsometry`: the canonical isometry to a transported
+  lattice.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.Isometry.ambientEquiv_eq_of_forall_apply_eq` and
-  `TauCeti.IntegralLattice.Isometry.map_carrier_ambientEquiv`: ambient equivalences depend only on
-  pointwise action, and `ambientEquiv` maps the source carrier onto the target carrier.
-* `TauCeti.IntegralLattice.Isometry.carrierEquiv_ofCarrierEquiv` and
-  `TauCeti.IntegralLattice.Isometry.ofCarrierEquiv_carrierEquiv`: the two round trips between
-  ambient isometries and form-preserving carrier equivalences.
-* `TauCeti.IntegralLattice.Isometry.carrierEquiv_injective`: an isometry is determined by its
-  restriction to the carriers.
-* `TauCeti.IntegralLattice.Isometry.finrank_carrier_eq`: invariance of the carrier rank.
-* `TauCeti.IntegralLattice.transport_refl`: transporting along the identity changes no lattice.
-* `TauCeti.IntegralLattice.Isometry.transport_eq` and
-  `TauCeti.IntegralLattice.Isometry.transport_symm_eq`: transporting along an isometry moves its
-  source to its target, and back.
+* {forward}`TauCeti.IntegralLattice.Isometry.ambientEquiv_eq_of_forall_apply_eq` and
+  {forward}`TauCeti.IntegralLattice.Isometry.map_carrier_ambientEquiv`: ambient equivalences depend
+  only on pointwise action, and
+  {forward (full := TauCeti.IntegralLattice.Isometry.ambientEquiv)}`ambientEquiv` maps the source
+  carrier onto the target carrier.
+* {forward}`TauCeti.IntegralLattice.Isometry.carrierEquiv_ofCarrierEquiv` and
+  {forward}`TauCeti.IntegralLattice.Isometry.ofCarrierEquiv_carrierEquiv`: the two round trips
+  between ambient isometries and form-preserving carrier equivalences.
+* {forward}`TauCeti.IntegralLattice.Isometry.carrierEquiv_injective`: an isometry is determined by
+  its restriction to the carriers.
+* {forward}`TauCeti.IntegralLattice.Isometry.finrank_carrier_eq`: invariance of the carrier rank.
+* {forward}`TauCeti.IntegralLattice.transport_refl`: transporting along the identity changes no
+  lattice.
+* {forward}`TauCeti.IntegralLattice.Isometry.transport_eq` and
+  {forward}`TauCeti.IntegralLattice.Isometry.transport_symm_eq`: transporting along an isometry
+  moves its source to its target, and back.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1
+* W. Ebeling, _Lattices and Codes_, Chapter 1
 -/
 
 public section
@@ -120,7 +129,7 @@ theorem map_app (e : Isometry L M) (x y : V) : M.form (e x) (e y) = L.form x y :
   e.toIsometryEquiv.map_app y x
 
 /-- The ambient rational equivalence of an integral-lattice isometry, read as an equivalence of
-the underlying `ℤ`-modules. Carriers, dual carriers, and every submodule between them are
+the underlying $`\mathbb{Z}`-modules. Carriers, dual carriers, and every submodule between them are
 transported along this equivalence. -/
 def ambientEquiv (e : Isometry L M) : V ≃ₗ[ℤ] W :=
   (e : V ≃ₗ[ℚ] W).restrictScalars ℤ
@@ -187,7 +196,7 @@ theorem ofEq_apply {L M : IntegralLattice V} (h : L = M) (x : V) : ofEq h x = x 
   subst h
   rfl
 
-/-- Identifying a lattice with itself along `rfl` is the identity isometry. -/
+/-- Identifying a lattice with itself along {name}`rfl` is the identity isometry. -/
 @[simp]
 theorem ofEq_rfl (L : IntegralLattice V) : ofEq (rfl : L = L) = refl L :=
   ext fun x ↦ by rw [ofEq_apply, refl_apply]
@@ -292,7 +301,7 @@ theorem toLinearEquiv_trans (e : Isometry L M) (f : Isometry M N) :
 
 /-- The rational linear equivalence underlying the inverse isometry is the inverse of the
 underlying equivalence. This is not a simp lemma: the simp normal form of the inverse applied to
-a vector is `e.symm y`, as in `ambientEquiv_symm_apply`. -/
+a vector is {lean}`∀ y : W, e.symm y = e.symm y`, as in {name}`ambientEquiv_symm_apply`. -/
 theorem toLinearEquiv_symm (e : Isometry L M) :
     ((e.symm : Isometry M L) : W ≃ₗ[ℚ] V) = (e : V ≃ₗ[ℚ] W).symm :=
   (rfl)

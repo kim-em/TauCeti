@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 public import TauCeti.LinearAlgebra.LinearPMap.Conj
 
+set_option doc.verso true
+
 /-!
 # Conjugation of natural iterated domains
 
@@ -15,11 +17,11 @@ Linear conjugation transports finite and infinite natural iterated domains.
 The infinite equality is derived from the finite equalities and intersection
 transport through an injective linear map. Membership is expressed through
 the inverse equivalence. Arbitrary-function transport and invariant-domain
-criteria are in `TauCeti.LinearAlgebra.LinearPMap.DomainPow`.
+criteria are in {module}`TauCeti.LinearAlgebra.LinearPMap.DomainPow`.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Sections 1.1 and 1.2.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Sections 1.1 and 1.2.
 -/
 
 public section

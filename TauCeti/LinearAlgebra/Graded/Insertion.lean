@@ -10,6 +10,9 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fin.Tuple.Reflection
 public import TauCeti.LinearAlgebra.Graded.Multilinear
 public import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed insertion of graded multilinear maps
@@ -19,10 +22,10 @@ the block consumed by the inserted map, and a suffix.  Using sum types for these
 the evaluation rule definitional and avoids transports between propositionally equal finite
 arities.
 
-For graded maps, inserting a map of degree `q` after homogeneous prefix inputs of degrees `d i`
+For graded maps, inserting a map of degree $`q` after homogeneous prefix inputs of degrees $`d(i)`
 contributes the Koszul coefficient
 
-`(-1) ^ (q * ∑ i, d i)`.
+$`(-1)^{q \sum_i d(i)}`.
 
 The signed operation takes the intended degrees of the homogeneous prefix inputs as an explicit
 parameter.  The API does not enforce that these degrees correspond to the inputs; on the intended
@@ -31,25 +34,28 @@ proves that insertion adds the degrees of the outer and inner operations.
 
 ## Main definitions
 
-* `MultilinearMap.evalNat`: evaluate a finite-arity map on a natural-indexed input family.
-* `TauCeti.replaceBlock`: collapse a consecutive block in a natural-indexed family.  Collapsing
-  a block of homogeneous entries to a homogeneous entry keeps the family homogeneous
-  (`TauCeti.replaceBlock_mem`), replacing a block of one entry is `Function.update`
-  (`TauCeti.replaceBlock_one`), and collapsing a block of a family in a monoid to the product of
-  its entries keeps the product of the family (`TauCeti.prod_ofFn_replaceBlock`).
-* `TauCeti.IsComposableString`: natural-indexed arrows `aᵢ ⟶ bᵢ` forming a composable string;
-  blocks of a composable string, and replacements of blocks, are composable
-  (`TauCeti.IsComposableString.block`, `TauCeti.IsComposableString.replaceBlock`).
-* `Fin.blockEquiv` and `Fin.oneSlotEquiv`: canonical reindexings for one-slot substitution.
-* `MultilinearMap.oneSlot`: substitute one multilinear map into a specified block of another.
-* `MultilinearMap.koszulSign`: the sign acquired by crossing the prefix inputs.
-* `MultilinearMap.signedOneSlot`: one-slot substitution scaled by the Koszul sign for supplied
-  prefix degrees, correct when the prefix inputs have those degrees.
+* {forward}`MultilinearMap.evalNat`: evaluate a finite-arity map on a natural-indexed input family.
+* {forward}`TauCeti.replaceBlock`: collapse a consecutive block in a natural-indexed family.
+  Collapsing a block of homogeneous entries to a homogeneous entry keeps the family homogeneous
+  ({forward}`TauCeti.replaceBlock_mem`), replacing a block of one entry is {name}`Function.update`
+  ({forward}`TauCeti.replaceBlock_one`), and collapsing a block of a family in a monoid to the
+  product of its entries keeps the product of the family
+  ({forward}`TauCeti.prod_ofFn_replaceBlock`).
+* {forward}`TauCeti.IsComposableString`: natural-indexed arrows $`a_i \longrightarrow b_i` forming a
+  composable string; blocks of a composable string, and replacements of blocks, are composable
+  ({forward}`TauCeti.IsComposableString.block`, {forward}`TauCeti.IsComposableString.replaceBlock`).
+* {forward}`Fin.blockEquiv` and {forward}`Fin.oneSlotEquiv`: canonical reindexings for one-slot
+  substitution.
+* {forward}`MultilinearMap.oneSlot`: substitute one multilinear map into a specified block of
+  another.
+* {forward}`MultilinearMap.koszulSign`: the sign acquired by crossing the prefix inputs.
+* {forward}`MultilinearMap.signedOneSlot`: one-slot substitution scaled by the Koszul sign for
+  supplied prefix degrees, correct when the prefix inputs have those degrees.
 
 ## References
 
-* Ezra Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* Bernhard Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* Ezra Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* Bernhard Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -66,7 +72,8 @@ section EvalNat
 
 variable {R : Type uR} {M : Type uM} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Evaluate an arity-`k` operation on the first `k` entries of a family indexed by the naturals. -/
+/-- Evaluate an arity-{lean}`k` operation on the first {lean}`k` entries of a family indexed by the
+naturals. -/
 def evalNat {k : ℕ} {N : Type uN} [AddCommMonoid N] [Module R N]
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ M) N) (x : ℕ → M) : N :=
   f fun i ↦ x i.val
@@ -75,7 +82,7 @@ theorem evalNat_def {k : ℕ} {N : Type uN} [AddCommMonoid N] [Module R N]
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ M) N) (x : ℕ → M) :
     evalNat f x = f (fun i ↦ x i.val) := (rfl)
 
-/-- `evalNat` only reads the entries whose indices are below the operation's arity. -/
+/-- {name}`evalNat` only reads the entries whose indices are below the operation's arity. -/
 theorem evalNat_congr {k : ℕ} {N : Type uN} [AddCommMonoid N] [Module R N]
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ M) N) {x y : ℕ → M}
     (h : ∀ i < k, x i = y i) : evalNat f x = evalNat f y := by
@@ -115,9 +122,10 @@ theorem evalNat_four {N : Type uN} [AddCommMonoid N] [Module R N]
     evalNat f x = f ![x 0, x 1, x 2, x 3] := by
   exact congrArg f (FinVec.etaExpand_eq _).symm
 
-/-- **Reindexing composite terms.** A sum over `k ≤ n` of an operation `F (n - k)` fed the output
-of `G k` on the first `k` entries of `b` and the next `n - k` entries of `b`, written with
-`Fin (n + 1)`, is the same sum over `Finset.range (n + 1)` written with `evalNat`. -/
+/-- *Reindexing composite terms.* A sum over $`k \le n` of an operation $`F(n - k)` fed the output
+of $`G(k)` on the first $`k` entries of {lean}`b` and the next $`n - k` entries of {lean}`b`,
+written with {lean}`Fin (n + 1)`, is the same sum over {lean}`Finset.range (n + 1)` written with
+{name}`evalNat`. -/
 theorem sum_fin_apply_apply_eq_sum_range_evalNat {V W : Type*} [AddCommMonoid V] [Module R V]
     [AddCommMonoid W] [Module R W]
     (F : (j : ℕ) → V → MultilinearMap (RingHom.id R) (fun _ : Fin j ↦ M) W)
@@ -166,18 +174,19 @@ private def oneSlotMaps {α : Type uα} {β : Type uβ} {γ : Type uγ}
   | .inr (.inl _) => g
   | .inr (.inr _) => unaryId
 
-/-- Substitute `g` into the middle input of `f`.
+/-- Substitute {lean}`g` into the middle input of {lean}`f`.
 
-The domain is divided into prefix inputs `α`, the inputs `β` consumed by `g`, and suffix
-inputs `γ`.  Correspondingly, `f` has prefix inputs, one middle input, and suffix inputs. -/
+The domain is divided into prefix inputs {lean}`α`, the inputs {lean}`β` consumed by {lean}`g`, and
+suffix inputs {lean}`γ`. Correspondingly, {lean}`f` has prefix inputs, one middle input, and suffix
+inputs. -/
 def oneSlot {α : Type uα} {β : Type uβ} {γ : Type uγ}
     (f : MultilinearMap (RingHom.id R) (fun _ : α ⊕ (Unit ⊕ γ) ↦ M) N)
     (g : MultilinearMap (RingHom.id R) (fun _ : β ↦ M) M) :
     MultilinearMap (RingHom.id R) (fun _ : α ⊕ (β ⊕ γ) ↦ M) N :=
   (f.compMultilinearMap (oneSlotMaps g)).domDomCongr (oneSlotIndexEquiv α β γ)
 
-/-- Evaluating `oneSlot f g` substitutes the value of `g` on the middle block between the
-unchanged prefix and suffix inputs of `f`. -/
+/-- Evaluating {lean}`oneSlot f g` substitutes the value of {lean}`g` on the middle block between
+the unchanged prefix and suffix inputs of {lean}`f`. -/
 @[simp]
 theorem oneSlot_apply {α : Type uα} {β : Type uβ} {γ : Type uγ}
     (f : MultilinearMap (RingHom.id R) (fun _ : α ⊕ (Unit ⊕ γ) ↦ M) N)
@@ -201,7 +210,8 @@ end MultilinearMap
 
 namespace TauCeti
 
-/-- Replace the block of `s` entries at position `p` of a natural-indexed family by `v`. -/
+/-- Replace the block of {lean}`s` entries at position {lean}`p` of a natural-indexed family by
+{lean}`v`. -/
 def replaceBlock {α : Type*} (x : ℕ → α) (p s : ℕ) (v : α) : ℕ → α := fun i ↦
   if i < p then x i else if i = p then v else x (i + s - 1)
 
@@ -222,7 +232,7 @@ theorem replaceBlock_of_gt {α : Type*} (x : ℕ → α) (p s : ℕ) (v : α) {i
   · exact absurd h₂ (by omega)
   · rfl
 
-/-- Replacing a block of a family of length `n` by its last entry leaves the last entry
+/-- Replacing a block of a family of length {lean}`n` by its last entry leaves the last entry
 of the family unchanged. -/
 theorem replaceBlock_last {α : Type*} (a : ℕ → α) {n p d : ℕ} (hpd : p + d ≤ n) :
     replaceBlock a p d (a (p + d - 1)) (p + 1 + (n - p - d) - 1) = a (n - 1) := by
@@ -267,8 +277,8 @@ theorem replaceBlock_one_self {α : Type*} (x : ℕ → α) (p : ℕ) :
     replaceBlock x p 1 (x p) = x := by
   rw [replaceBlock_one, Function.update_eq_self]
 
-/-- Replacing the entry at `p` of a family by `v` changes the sum of its first `m` entries by
-`v - x p` when `p < m`, and does not change it otherwise. -/
+/-- Replacing the entry at {lean}`p` of a family by {lean}`v` changes the sum of its first {lean}`m`
+entries by {lean}`v - x p` when $`p < m`, and does not change it otherwise. -/
 theorem sum_range_replaceBlock_one {β : Type*} [AddCommGroup β] (x : ℕ → β) (p : ℕ) (v : β)
     (m : ℕ) :
     ∑ i ∈ Finset.range m, replaceBlock x p 1 v i =
@@ -313,10 +323,11 @@ section IsComposableString
 
 variable {α : Type*}
 
-/-- The arrows `aᵢ ⟶ bᵢ`, for `i < n`, of a natural-indexed family form a **composable string**
-in the input order of `A∞` operations: the source of each arrow is the target of the next one. -/
+/-- The arrows $`a_i \longrightarrow b_i`, for $`i < n`, of a natural-indexed family form a
+*composable string* in the input order of $`A_\infty` operations: the source of each arrow is the
+target of the next one. -/
 structure IsComposableString (a b : ℕ → α) (n : ℕ) : Prop where
-  /-- The target of the arrow after the `i`-th is the source of the `i`-th. -/
+  /-- The target of the arrow after the {lean}`i`-th is the source of the {lean}`i`-th. -/
   eq : ∀ i, i + 1 < n → b (i + 1) = a i
 
 /-- A block of a composable string is composable. -/
@@ -345,9 +356,9 @@ theorem IsComposableString.replaceBlock {a b : ℕ → α} {n p s : ℕ} (h : Is
       convert h.eq (i + s - 1) (by omega) using 2
       omega
 
-/-- If a string is not composable, then for every decomposition `n = p + s + t` either the block
-of length `s` at `p` is not composable, or replacing it by a single arrow leaves a string which is
-not composable. -/
+/-- If a string is not composable, then for every decomposition $`n = p + s + t` either the block of
+length {lean}`s` at {lean}`p` is not composable, or replacing it by a single arrow leaves a string
+which is not composable. -/
 theorem not_isComposableString_block_or_replaceBlock {a b : ℕ → α} {n p s : ℕ}
     (h : ¬ IsComposableString a b n) :
     ¬ IsComposableString (fun j ↦ a (p + j)) (fun j ↦ b (p + j)) s ∨
@@ -497,8 +508,8 @@ section KoszulSign
 
 variable [Ring R]
 
-/-- The Koszul coefficient acquired when a degree-`q` operation crosses homogeneous inputs with
-degrees `d i`. -/
+/-- The Koszul coefficient acquired when a degree-{lean}`q` operation crosses homogeneous inputs
+with degrees $`d(i)`. -/
 def koszulSign {α : Type uα} [Fintype α] (q : ℤ) (d : α → ℤ) : R :=
   TauCeti.negOnePowCast R (q * ∑ i, d i)
 
@@ -518,11 +529,11 @@ section SignedOneSlot
 
 variable [CommRing R]
 
-/-- Signed one-slot substitution using `d` as the supplied degrees of the homogeneous prefix
+/-- Signed one-slot substitution using {lean}`d` as the supplied degrees of the homogeneous prefix
 inputs.
 
-The API does not enforce that `d` corresponds to the input components.  On the intended component
-the sign is constant, so scalar multiplication preserves multilinearity. -/
+The API does not enforce that {lean}`d` corresponds to the input components. On the intended
+component the sign is constant, so scalar multiplication preserves multilinearity. -/
 def signedOneSlot {M : Type uM} {N : Type uN} [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {α : Type uα} [Fintype α] {β : Type uβ} {γ : Type uγ}
     (q : ℤ) (d : α → ℤ)
@@ -531,8 +542,8 @@ def signedOneSlot {M : Type uM} {N : Type uN} [AddCommMonoid M] [Module R M]
     MultilinearMap (RingHom.id R) (fun _ : α ⊕ (β ⊕ γ) ↦ M) N :=
   koszulSign (R := R) q d • f.oneSlot g
 
-/-- Evaluating `signedOneSlot q d f g` gives the one-slot substitution formula multiplied by the
-Koszul sign determined by `q` and the supplied prefix degrees `d`. -/
+/-- Evaluating {lean}`signedOneSlot q d f g` gives the one-slot substitution formula multiplied by
+the Koszul sign determined by {lean}`q` and the supplied prefix degrees {lean}`d`. -/
 @[simp]
 theorem signedOneSlot_apply {M : Type uM} {N : Type uN} [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {α : Type uα} [Fintype α] {β : Type uβ} {γ : Type uγ}

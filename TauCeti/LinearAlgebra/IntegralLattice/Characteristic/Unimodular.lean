@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Characteristic.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 import TauCeti.Data.Int.MulPred
 
+set_option doc.verso true
+
 /-!
 # Characteristic vectors in unimodular lattices
 
@@ -18,7 +20,7 @@ form one coset of twice the carrier, so their norms agree modulo eight.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public section

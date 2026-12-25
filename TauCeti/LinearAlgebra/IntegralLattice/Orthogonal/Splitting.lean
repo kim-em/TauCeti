@@ -7,18 +7,21 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal splitting of integral lattices
 
-A sublattice with perfect restricted pairing is complementary to its orthogonal complement.
-A vector of unit norm spans such a summand. These specialize the corresponding results for
-symmetric bilinear forms over commutative rings.
-The lattice theorems expose these results on `IntegralLattice` without requiring callers to
-provide the symmetry of `integralForm` separately. The orthogonal complement of a vector
-with nonzero pairing functional has integral rank one less than the lattice.
+A sublattice with perfect restricted pairing is complementary to its orthogonal complement. A vector
+of unit norm spans such a summand. These specialize the corresponding results for symmetric bilinear
+forms over commutative rings. The lattice theorems expose these results on
+{forward_lean (ns := TauCeti.IntegralLattice)}`IntegralLattice` without requiring callers to provide
+the symmetry of {name}`TauCeti.IntegralLattice.integralForm` separately. The orthogonal complement
+of a vector with nonzero pairing functional has integral rank one less than the lattice.
 
-The unimodular splitting theorem is from O. T. O'Meara, *Introduction to Quadratic Forms*, §82.
+The unimodular splitting theorem is from O. T. O'Meara, _Introduction to Quadratic Forms_, §82.
 -/
 
 public section

@@ -9,12 +9,15 @@ public import TauCeti.LinearAlgebra.JordanChevalley.Prod
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Intertwining
 
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the multiplicative Jordan decomposition
 
 The multiplicative Jordan--Chevalley decomposition of a linear automorphism does not depend on
-the coordinates used to describe it.  A linear equivalence `e : V ≃ₗ[K] W` transports an
+the coordinates used to describe it.  A $`K`-linear equivalence $`e \colon V \simeq W` transports an
 automorphism by conjugation.  This file proves that semisimplicity is invariant under this
 transport and that both canonical Jordan factors commute with it.  More generally,
 every linear map between finite-dimensional modules over a perfect field that intertwines two
@@ -27,22 +30,22 @@ group.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.isSemisimple_congrLinearEquiv_iff`: semisimplicity is invariant
-  under linear conjugation.
-* `LinearMap.GeneralLinearGroup.isSemisimple_conj_iff`: semisimplicity is invariant under
+* {forward}`LinearMap.GeneralLinearGroup.isSemisimple_congrLinearEquiv_iff`: semisimplicity is
+  invariant under linear conjugation.
+* {forward}`LinearMap.GeneralLinearGroup.isSemisimple_conj_iff`: semisimplicity is invariant under
   conjugation within the general linear group.
-* `LinearMap.GeneralLinearGroup.jordanDecomposition_congrLinearEquiv`: the canonical pair is
-  equivariant under linear conjugation.
-* `LinearMap.GeneralLinearGroup.semisimplePart_congrLinearEquiv` and
-  `LinearMap.GeneralLinearGroup.unipotentPart_congrLinearEquiv`: the two factor formulas.
-* `LinearMap.GeneralLinearGroup.comp_semisimplePart_eq_of_comp_eq`: intertwiners commute with
-  semisimple factors.
-* `LinearMap.GeneralLinearGroup.comp_unipotentPart_eq_of_comp_eq`: intertwiners commute with
-  unipotent factors.
+* {forward}`LinearMap.GeneralLinearGroup.jordanDecomposition_congrLinearEquiv`: the canonical pair
+  is equivariant under linear conjugation.
+* {forward}`LinearMap.GeneralLinearGroup.semisimplePart_congrLinearEquiv` and
+  {forward}`LinearMap.GeneralLinearGroup.unipotentPart_congrLinearEquiv`: the two factor formulas.
+* {forward}`LinearMap.GeneralLinearGroup.comp_semisimplePart_eq_of_comp_eq`: intertwiners commute
+  with semisimple factors.
+* {forward}`LinearMap.GeneralLinearGroup.comp_unipotentPart_eq_of_comp_eq`: intertwiners commute
+  with unipotent factors.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

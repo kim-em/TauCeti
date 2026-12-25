@@ -6,65 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal quotients of finite bilinear modules
 
-Let `A` be a finite bilinear module and let `H` be an additive subgroup of it.  The pairing of
-`A` restricted to `H⊥` kills the vectors of `H` that lie in `H⊥`, so it descends to the quotient
+Let $`A` be a finite bilinear module and let $`H` be an additive subgroup of it. The pairing of $`A`
+restricted to $`H\bot` kills the vectors of $`H` that lie in $`H\bot`, so it descends to the
+quotient
 
-```text
+```
 H⊥ / (H ∩ H⊥).
 ```
 
-For an isotropic `H`, where `H ≤ H⊥`, this is the classical orthogonal quotient `H⊥ / H`.  The
-construction itself needs no isotropy hypothesis, and is given here without one; isotropy is
+For an isotropic $`H`, where $`H \le H\bot`, this is the classical orthogonal quotient $`H\bot / H`.
+The construction itself needs no isotropy hypothesis, and is given here without one; isotropy is
 assumed exactly in the two places where it is used, namely the squared-order corollary and the
 Lagrangian criterion.
 
-The results are the ones the gluing theory of integral lattices asks of this quotient.  It is
-nondegenerate precisely when `H` swallows the radical of `A`, which for nondegenerate `A` is
-automatic.  Its order is the index of `H ∩ H⊥` in `H⊥`, so for nondegenerate `A` and isotropic
-`H` the double-complement cardinality identity `|H| |H⊥| = |A|` of
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Complement` turns into
+The results are the ones the gluing theory of integral lattices asks of this quotient. It is
+nondegenerate precisely when $`H` swallows the radical of $`A`, which for nondegenerate $`A` is
+automatic. Its order is the index of $`H \cap H\bot` in $`H\bot`, so for nondegenerate $`A` and
+isotropic $`H` the double-complement cardinality identity $`|H| |H\bot| = |A|` of
+{module}`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Complement` turns into
 
-```text
+```
 |H⊥ / H| · |H|² = |A|.
 ```
 
-The quotient is trivial exactly when `H⊥ ≤ H`, hence — for isotropic `H` — exactly when `H` is
-Lagrangian.  Read through the discriminant form of an integral lattice, that last statement is
-the module-level form of "an overlattice glued along a Lagrangian subgroup is unimodular".
+The quotient is trivial exactly when $`H\bot \le H`, hence — for isotropic $`H` — exactly when $`H`
+is Lagrangian. Read through the discriminant form of an integral lattice, that last statement is the
+module-level form of "an overlattice glued along a Lagrangian subgroup is unimodular".
 
-The quadratic refinement `TauCeti.FiniteQuadraticModule.orthogonalQuotient` of
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient` carries a quadratic map on the same
-quotient group, and its underlying bilinear module is definitionally the construction of this
-file; `TauCeti.FiniteQuadraticModule.orthogonalQuotient_toFiniteBilinearModule` records that
-identification.
+The quadratic refinement
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient")}`TauCeti.FiniteQuadraticModule.orthogonalQuotient`
+of {module -checked}`TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient` carries a
+quadratic map on the same quotient group, and its underlying bilinear module is definitionally the
+construction of this file;
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient")}`TauCeti.FiniteQuadraticModule.orthogonalQuotient_toFiniteBilinearModule`
+records that identification.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.orthogonalQuotient`: the finite bilinear module induced on
-  `H⊥ / (H ∩ H⊥)`.
-* `TauCeti.FiniteBilinearModule.orthogonalQuotient_pairing_mk`: its pairing, on representatives.
-* `TauCeti.FiniteBilinearModule.radical_orthogonalQuotient`: its radical, as the image of the
-  restricted radical.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_orthogonalQuotient_iff`: it is nondegenerate
-  exactly when `rad(A) ≤ H`.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate.card_orthogonalQuotient_mul_card_sq`: the order
-  computation `|H⊥ / H| · |H|² = |A|`, for a nondegenerate module and an isotropic subgroup.
-* `TauCeti.FiniteBilinearModule.card_orthogonalQuotient_eq_one_iff_isLagrangian`: the quotient of
-  an isotropic subgroup is trivial exactly when that subgroup is Lagrangian.
-* `TauCeti.FiniteBilinearModule.subsingleton_orthogonalQuotient_iff_isLagrangian`: the same
-  criterion phrased as `Subsingleton`.
-* `TauCeti.FiniteBilinearModule.Isometry.orthogonalQuotientEquiv`: transport of orthogonal
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalQuotient`: the finite bilinear module induced on
+  $`H\bot / (H \cap H\bot)`.
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalQuotient_pairing_mk`: its pairing, on
+  representatives.
+* {forward}`TauCeti.FiniteBilinearModule.radical_orthogonalQuotient`: its radical, as the image of
+  the restricted radical.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_orthogonalQuotient_iff`: it is
+  nondegenerate exactly when $`\operatorname{rad}(A) \le H`.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate.card_orthogonalQuotient_mul_card_sq`: the
+  order computation $`|H^\bot / H| \cdot |H|^2 = |A|`, for a nondegenerate module and an isotropic
+  subgroup.
+* {forward}`TauCeti.FiniteBilinearModule.card_orthogonalQuotient_eq_one_iff_isLagrangian`: the
+  quotient of an isotropic subgroup is trivial exactly when that subgroup is Lagrangian.
+* {forward}`TauCeti.FiniteBilinearModule.subsingleton_orthogonalQuotient_iff_isLagrangian`: the same
+  criterion phrased as {name}`Subsingleton`.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.orthogonalQuotientEquiv`: transport of orthogonal
   quotients along an isometry carrying one subgroup onto another.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4,
   Proposition 1.4.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -75,26 +83,28 @@ universe u v
 
 variable (A : FiniteBilinearModule.{u})
 
-/-! ## The induced pairing on `H⊥ / (H ∩ H⊥)` -/
+/-! ## The induced pairing on $`H\bot / (H \cap H\bot)` -/
 
-/-- **The orthogonal quotient of a finite bilinear module.**  The pairing of `A` is restricted to
-`H⊥` and then divided by the part of `H` lying in `H⊥`, which is degenerate for the restricted
-pairing by
-`TauCeti.FiniteBilinearModule.addSubgroupOf_orthogonalComplement_le_radical_restrict`.
+/-- *The orthogonal quotient of a finite bilinear module.* The pairing of {lean}`A` is restricted to
+$`H\bot` and then divided by the part of {lean}`H` lying in $`H\bot`, which is degenerate for the
+restricted pairing by
+{name}`TauCeti.FiniteBilinearModule.addSubgroupOf_orthogonalComplement_le_radical_restrict`.
 
-No isotropy hypothesis is needed: `H ∩ H⊥` is always killed by the restricted pairing.  When `H`
-is isotropic, so that `H ≤ H⊥`, this is the classical `H⊥ / H`.
+No isotropy hypothesis is needed: $`H \cap H\bot` is always killed by the restricted pairing. When
+{lean}`H` is isotropic, so that $`H \le H\bot`, this is the classical $`H\bot / H`.
 
-Exposed for the same reason as `quotientOfLeRadical`, on which it is built: so that its carrier
-reduces to the `Submodule` quotient and maps out of it are definable with `Submodule.liftQ`,
-`Submodule.mapQ` and `Submodule.Quotient.equiv`, and so that this package is definitionally the
-underlying bilinear module of `TauCeti.FiniteQuadraticModule.orthogonalQuotient`. -/
+Exposed for the same reason as {name}`quotientOfLeRadical`, on which it is built: so that its
+carrier reduces to the {name}`Submodule` quotient and maps out of it are definable with
+{name}`Submodule.liftQ`, {name}`Submodule.mapQ` and {name}`Submodule.Quotient.equiv`, and so that
+this package is definitionally the underlying bilinear module of
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient")}`TauCeti.FiniteQuadraticModule.orthogonalQuotient`.
+-/
 @[expose] noncomputable def orthogonalQuotient (H : AddSubgroup A) : FiniteBilinearModule :=
   (A.restrict (A.orthogonalComplement H)).quotientOfLeRadical
     (H.addSubgroupOf (A.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_radical_restrict H)
 
-/-- The quotient map from `H⊥` onto the orthogonal quotient. -/
+/-- The quotient map from $`H\bot` onto the orthogonal quotient. -/
 noncomputable def orthogonalQuotientMk (H : AddSubgroup A) :
     A.orthogonalComplement H →+ A.orthogonalQuotient H :=
   quotientOfLeRadicalMk (A.restrict (A.orthogonalComplement H))
@@ -107,7 +117,7 @@ theorem orthogonalQuotientMk_apply (H : AddSubgroup A) (x : A.orthogonalCompleme
   unfold orthogonalQuotientMk
   exact quotientOfLeRadicalMk_apply _ _ _ _
 
-/-- The pairing of the orthogonal quotient is the pairing of `A` on representatives. -/
+/-- The pairing of the orthogonal quotient is the pairing of {lean}`A` on representatives. -/
 @[simp]
 theorem orthogonalQuotient_pairing_mk (H : AddSubgroup A) (x y : A.orthogonalComplement H) :
     (A.orthogonalQuotient H).pairing (A.orthogonalQuotientMk H x)
@@ -123,7 +133,7 @@ theorem orthogonalQuotientMk_surjective (H : AddSubgroup A) :
     (H.addSubgroupOf (A.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_radical_restrict H)
 
-/-- Every element of the orthogonal quotient is the class of an element of `H⊥`. -/
+/-- Every element of the orthogonal quotient is the class of an element of $`H\bot`. -/
 @[elab_as_elim]
 theorem orthogonalQuotient_induction_on (H : AddSubgroup A)
     {motive : A.orthogonalQuotient H → Prop} (q : A.orthogonalQuotient H)
@@ -131,7 +141,7 @@ theorem orthogonalQuotient_induction_on (H : AddSubgroup A)
   obtain ⟨x, rfl⟩ := A.orthogonalQuotientMk_surjective H q
   exact mk x
 
-/-- **The radical of the orthogonal quotient** is the image of the radical of the restricted
+/-- *The radical of the orthogonal quotient* is the image of the radical of the restricted
 pairing. -/
 @[simp]
 theorem radical_orthogonalQuotient (H : AddSubgroup A) :
@@ -141,8 +151,8 @@ theorem radical_orthogonalQuotient (H : AddSubgroup A) :
   unfold orthogonalQuotient orthogonalQuotientMk
   rw [radical_quotientOfLeRadical, A.radical_restrict_orthogonalComplement]
 
-/-- **The kernel of the quotient map** onto the orthogonal quotient is the part of `H` that lies
-in `H⊥`. -/
+/-- *The kernel of the quotient map* onto the orthogonal quotient is the part of {lean}`H` that lies
+in $`H\bot`. -/
 @[simp]
 theorem orthogonalQuotientMk_ker (H : AddSubgroup A) :
     (A.orthogonalQuotientMk H).ker = H.addSubgroupOf (A.orthogonalComplement H) :=
@@ -150,7 +160,8 @@ theorem orthogonalQuotientMk_ker (H : AddSubgroup A) :
     (H.addSubgroupOf (A.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_radical_restrict H)
 
-/-- An element of `H⊥` has zero class in the orthogonal quotient exactly when it lies in `H`. -/
+/-- An element of $`H\bot` has zero class in the orthogonal quotient exactly when it lies in
+{lean}`H`. -/
 @[simp]
 theorem orthogonalQuotientMk_eq_zero_iff (H : AddSubgroup A) (x : A.orthogonalComplement H) :
     A.orthogonalQuotientMk H x = 0 ↔ (x : A) ∈ H :=
@@ -158,8 +169,8 @@ theorem orthogonalQuotientMk_eq_zero_iff (H : AddSubgroup A) (x : A.orthogonalCo
     (H.addSubgroupOf (A.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_radical_restrict H) x
 
-/-- Two elements of `H⊥` have the same class in the orthogonal quotient exactly when they differ
-by an element of `H`. -/
+/-- Two elements of $`H\bot` have the same class in the orthogonal quotient exactly when they differ
+by an element of {lean}`H`. -/
 @[simp]
 theorem orthogonalQuotientMk_eq_iff (H : AddSubgroup A) (x y : A.orthogonalComplement H) :
     A.orthogonalQuotientMk H x = A.orthogonalQuotientMk H y ↔ (x : A) - y ∈ H :=
@@ -185,11 +196,11 @@ theorem orthogonalQuotientCongr_orthogonalQuotientMk {H K : AddSubgroup A} (h : 
 
 /-! ## Nondegeneracy -/
 
-/-- **Nondegeneracy of the orthogonal quotient.** The quotient `H⊥ / (H ∩ H⊥)` is
-nondegenerate exactly when `H` contains the radical of `A`.
+/-- *Nondegeneracy of the orthogonal quotient.* The quotient $`H\bot / (H \cap H\bot)` is
+nondegenerate exactly when {lean}`H` contains the radical of {lean}`A`.
 
-Only the radical can survive: an element of `H⊥` orthogonal to all of `H⊥` lies in `H⊥⊥`, which
-is `H` enlarged by the radical. -/
+Only the radical can survive: an element of $`H\bot` orthogonal to all of $`H\bot` lies in
+$`H\bot\bot`, which is {lean}`H` enlarged by the radical. -/
 theorem isNondegenerate_orthogonalQuotient_iff (H : AddSubgroup A) :
     (A.orthogonalQuotient H).IsNondegenerate ↔ A.radical ≤ H := by
   have hiff := isNondegenerate_quotientOfLeRadical_iff (A.restrict (A.orthogonalComplement H))
@@ -211,7 +222,7 @@ theorem IsNondegenerate.isNondegenerate_orthogonalQuotient (hA : A.IsNondegenera
 
 /-! ## Order -/
 
-/-- The order of the orthogonal quotient is the index of `H ∩ H⊥` in `H⊥`. -/
+/-- The order of the orthogonal quotient is the index of $`H \cap H\bot` in $`H\bot`. -/
 theorem card_orthogonalQuotient (H : AddSubgroup A) :
     Nat.card (A.orthogonalQuotient H) = (H.addSubgroupOf (A.orthogonalComplement H)).index :=
   card_quotientOfLeRadical (A.restrict (A.orthogonalComplement H))
@@ -219,9 +230,9 @@ theorem card_orthogonalQuotient (H : AddSubgroup A) :
     (A.addSubgroupOf_orthogonalComplement_le_radical_restrict H)
 
 variable {A} in
-/-- **The general order formula for an orthogonal quotient.** In a nondegenerate finite bilinear
-module, the orders of `H⊥ / (H ∩ H⊥)`, `H ∩ H⊥`, and `H` multiply to the order of the
-ambient module. -/
+/-- *The general order formula for an orthogonal quotient.* In a nondegenerate finite bilinear
+module, the orders of $`H\bot / (H \cap H\bot)`, $`H \cap H\bot`, and {lean}`H` multiply to the
+order of the ambient module. -/
 theorem IsNondegenerate.card_orthogonalQuotient_mul_card_addSubgroupOf_mul_card
     (hA : A.IsNondegenerate) (H : AddSubgroup A) :
     Nat.card (A.orthogonalQuotient H) *
@@ -231,8 +242,8 @@ theorem IsNondegenerate.card_orthogonalQuotient_mul_card_addSubgroupOf_mul_card
   exact hA.card_mul_card_orthogonalComplement H
 
 variable {A} in
-/-- **The order of the orthogonal quotient of an isotropic subgroup.**  In a nondegenerate finite
-bilinear module, `|H⊥ / H| · |H|² = |A|`. -/
+/-- *The order of the orthogonal quotient of an isotropic subgroup.*  In a nondegenerate finite
+bilinear module, $`|H^\bot / H| \cdot |H|^2 = |A|`. -/
 theorem IsNondegenerate.card_orthogonalQuotient_mul_card_sq (hA : A.IsNondegenerate)
     {H : AddSubgroup A} (hH : A.IsIsotropic H) :
     Nat.card (A.orthogonalQuotient H) * Nat.card H ^ 2 = Nat.card A := by
@@ -244,13 +255,13 @@ theorem IsNondegenerate.card_orthogonalQuotient_mul_card_sq (hA : A.IsNondegener
 
 /-! ## The Lagrangian criterion -/
 
-/-- The orthogonal quotient is trivial exactly when `H⊥` is contained in `H`.  No hypothesis on
-`A` or on `H` is needed. -/
+/-- The orthogonal quotient is trivial exactly when $`H\bot` is contained in {lean}`H`. No
+hypothesis on {lean}`A` or on {lean}`H` is needed. -/
 theorem card_orthogonalQuotient_eq_one_iff (H : AddSubgroup A) :
     Nat.card (A.orthogonalQuotient H) = 1 ↔ A.orthogonalComplement H ≤ H := by
   rw [A.card_orthogonalQuotient H, AddSubgroup.index_eq_one, AddSubgroup.addSubgroupOf_eq_top]
 
-/-- **The Lagrangian criterion.**  The orthogonal quotient of an isotropic subgroup is trivial
+/-- *The Lagrangian criterion.*  The orthogonal quotient of an isotropic subgroup is trivial
 exactly when that subgroup is Lagrangian. -/
 theorem card_orthogonalQuotient_eq_one_iff_isLagrangian {H : AddSubgroup A}
     (hH : A.IsIsotropic H) :
@@ -273,8 +284,8 @@ namespace Isometry
 
 variable {A : FiniteBilinearModule.{u}} {B : FiniteBilinearModule.{v}}
 
-/-- An isometry maps the part of `H` in `H⊥` onto the part of its image in the corresponding
-orthogonal complement. -/
+/-- An isometry maps the part of {lean}`H` in $`H\bot` onto the part of its image in the
+corresponding orthogonal complement. -/
 private theorem map_toIntSubmodule_addSubgroupOf_orthogonalComplement
     (f : Isometry A B) (H : AddSubgroup A) :
     (H.addSubgroupOf (A.orthogonalComplement H)).toIntSubmodule.map
@@ -305,8 +316,8 @@ private noncomputable def orthogonalQuotientAddEquiv (f : Isometry A B) (H : Add
     (f.orthogonalComplementEquiv H).toIntLinearEquiv
     (map_toIntSubmodule_addSubgroupOf_orthogonalComplement f H)).toAddEquiv
 
-/-- The image-subgroup additive equivalence sends the class of `x ∈ H⊥` to the class of
-`f x`. -/
+/-- The image-subgroup additive equivalence sends the class of $`x \in H\bot` to the class of
+{lean}`f x`. -/
 @[simp]
 private theorem orthogonalQuotientAddEquiv_orthogonalQuotientMk (f : Isometry A B)
     (H : AddSubgroup A) (x : A.orthogonalComplement H) :
@@ -335,7 +346,7 @@ private noncomputable def orthogonalQuotientMap (f : Isometry A B) (H : AddSubgr
         simp only [orthogonalQuotientAddEquiv_orthogonalQuotientMk, orthogonalQuotient_pairing_mk,
           Isometry.coe_orthogonalComplementEquiv_apply, f.map_pairing]
 
-/-- The image-subgroup transport sends the class of `x ∈ H⊥` to the class of `f x`. -/
+/-- The image-subgroup transport sends the class of $`x \in H\bot` to the class of {lean}`f x`. -/
 @[simp]
 private theorem orthogonalQuotientMap_orthogonalQuotientMk (f : Isometry A B)
     (H : AddSubgroup A) (x : A.orthogonalComplement H) :
@@ -345,15 +356,16 @@ private theorem orthogonalQuotientMap_orthogonalQuotientMk (f : Isometry A B)
   rw [orthogonalQuotientMap]
   exact orthogonalQuotientAddEquiv_orthogonalQuotientMk f H x
 
-/-- **Transport of an orthogonal quotient along an isometry.** An isometry `f : A ≅ B` carrying
-`H` onto `K` induces an isometry `H⊥ / (H ∩ H⊥) ≅ K⊥ / (K ∩ K⊥)`. -/
+/-- *Transport of an orthogonal quotient along an isometry.* An isometry $`f : A \cong B` carrying
+{lean}`H` onto {lean}`K` induces an isometry $`H\bot / (H \cap H\bot) \cong K\bot / (K \cap K\bot)`.
+-/
 noncomputable def orthogonalQuotientEquiv (f : Isometry A B) {H : AddSubgroup A}
     {K : AddSubgroup B} (h : H.map f.toAddEquiv = K) :
     Isometry (A.orthogonalQuotient H) (B.orthogonalQuotient K) :=
   (f.orthogonalQuotientMap H).trans (B.orthogonalQuotientCongr h)
 
-/-- **The representative formula for a transported orthogonal quotient.** The transported
-isometry sends the class of `x ∈ H⊥` to the class of `f x ∈ K⊥`. -/
+/-- *The representative formula for a transported orthogonal quotient.* The transported
+isometry sends the class of $`x \in H\bot` to the class of $`f x \in K\bot`. -/
 @[simp]
 theorem orthogonalQuotientEquiv_orthogonalQuotientMk (f : Isometry A B)
     {H : AddSubgroup A} {K : AddSubgroup B} (h : H.map f.toAddEquiv = K)
@@ -366,8 +378,8 @@ theorem orthogonalQuotientEquiv_orthogonalQuotientMk (f : Isometry A B)
   apply congrArg (B.orthogonalQuotientMk K)
   exact Subtype.ext (Isometry.coe_orthogonalComplementEquiv_apply f H x)
 
-/-- **The inverse representative formula for a transported orthogonal quotient.** The inverse
-transport sends the class of `y ∈ K⊥` to the class of `f⁻¹ y ∈ H⊥`. -/
+/-- *The inverse representative formula for a transported orthogonal quotient.* The inverse
+transport sends the class of $`y \in K\bot` to the class of $`f^{-1} y \in H\bot`. -/
 @[simp]
 theorem orthogonalQuotientEquiv_symm_orthogonalQuotientMk (f : Isometry A B)
     {H : AddSubgroup A} {K : AddSubgroup B} (h : H.map f.toAddEquiv = K)

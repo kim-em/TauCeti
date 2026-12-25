@@ -9,18 +9,21 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
 public import TauCeti.Algebra.AddCircle
 import Mathlib.Data.ZMod.Units
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-square criterion for cyclic pairings
 
-Two pairings presented on `ZMod m` by `cxy / m` and `dxy / m` are isometric exactly
+Two pairings presented on {forward_lean}`ZMod m` by $`cxy / m` and $`dxy / m` are isometric exactly
 when their coefficients differ by a unit square. The modulus is arbitrary, so the
 criterion includes mixed-prime orders and degenerate pairings, and reduces cyclic
 pairing classification to arithmetic in the residue ring.
 
 The proof adapts the generator and unit argument of
-`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff` in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification`.
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification")}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff`
+in {module -checked}`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification`.
 -/
 
 public section

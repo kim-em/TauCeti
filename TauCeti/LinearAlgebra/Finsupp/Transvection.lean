@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Transvection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary transvections of a free module
 
-For two distinct generators `a ≠ b` of the free module `ι →₀ R` over a ring `R` and `c ∈ R`, the
-elementary transvection `Finsupp.transvection hab c` sends `x` to `x + single b (x a * c)`: it
-sends the generator `a` to `a + c b` and fixes the other generators. It is Mathlib's
-`LinearEquiv.transvection` for the coordinate form at `a` and the vector `single b c`, which this
-form kills because `a ≠ b`, so its group laws come from Mathlib's.
+For two distinct generators $`a \ne b` of the free module $`\iota \to_0 R` over a ring $`R` and
+$`c \in R`, the elementary transvection {forward}`Finsupp.transvection` applied to
+$`\mathit{hab} : a \ne b` and $`c` sends $`x` to $`x + \operatorname{single}(b, x(a) \cdot c)`: it
+sends the generator $`a` to $`a + c b` and fixes the other generators. It is Mathlib's
+{name}`LinearEquiv.transvection` for the coordinate form at $`a` and the vector
+$`\operatorname{single}(b, c)`, which this form kills because $`a \ne b`, so its group laws come
+from Mathlib's.
 
 ## Main results
 
-* `Finsupp.transvection_apply`: the transvection sends `x` to `x + single b (x a * c)`.
-* `Finsupp.transvection_trans`, `Finsupp.transvection_symm`, `Finsupp.transvection_zero`:
-  transvections along the same pair of generators compose by adding their coefficients.
-* `Finsupp.mapRange_transvection`: transvections commute with changes of coefficients along a
-  ring homomorphism.
+* {forward}`Finsupp.transvection_apply`: the transvection sends $`x` to
+  $`x + \operatorname{single}(b, x(a) \cdot c)`.
+* {forward}`Finsupp.transvection_trans`, {forward}`Finsupp.transvection_symm`,
+  {forward}`Finsupp.transvection_zero`: transvections along the same pair of generators compose by
+  adding their coefficients.
+* {forward}`Finsupp.mapRange_transvection`: transvections commute with changes of coefficients along
+  a ring homomorphism.
 -/
 
 public section
@@ -31,11 +38,12 @@ namespace Finsupp
 
 variable {R ι : Type*} [Ring R] {a b : ι}
 
-/-- The elementary transvection of the free module `ι →₀ R` adding `c` times the generator `b` to
-the generator `a`: it sends `x` to `x + single b (x a * c)`, so `single a r` to
-`single a r + single b (r * c)`, and fixes the other generators. It is Mathlib's
-`LinearEquiv.transvection` for the coordinate form at `a` and the vector `single b c`, which this
-form kills because `a ≠ b`. -/
+/-- The elementary transvection of the free module {lean}`ι →₀ R` adding {lean}`c` times the
+generator {lean}`b` to the generator {lean}`a`: it sends $`x` to
+$`x + \operatorname{single}(b, x(a) \cdot c)`, so $`\operatorname{single}(a, r)` to
+$`\operatorname{single}(a, r) + \operatorname{single}(b, r \cdot c)`, and fixes the other
+generators. It is Mathlib's {name}`LinearEquiv.transvection` for the coordinate form at {lean}`a`
+and the vector {lean}`single b c`, which this form kills because $`a \ne b`. -/
 noncomputable def transvection (hab : a ≠ b) (c : R) : (ι →₀ R) ≃ₗ[R] (ι →₀ R) :=
   LinearEquiv.transvection (f := FunLike.evalLinearMap R (ι →₀ R) a) (v := single b c)
     (by simp [hab])
@@ -45,13 +53,14 @@ variable (hab : a ≠ b) (c : R)
 theorem transvection_apply (x : ι →₀ R) : transvection hab c x = x + single b (x a * c) := by
   simp [transvection, LinearMap.transvection.apply, smul_single]
 
-/-- The transvection only changes the coefficient of `b`. -/
+/-- The transvection only changes the coefficient of {lean}`b`. -/
 @[simp]
 theorem transvection_apply_of_ne (x : ι →₀ R) {j : ι} (hj : j ≠ b) :
     transvection hab c x j = x j := by
   simp [transvection_apply, single_eq_of_ne hj]
 
-/-- The transvection adds `c` times the coefficient of `a` to the coefficient of `b`. -/
+/-- The transvection adds {lean}`c` times the coefficient of {lean}`a` to the coefficient of
+{lean}`b`. -/
 @[simp]
 theorem transvection_apply_right (x : ι →₀ R) : transvection hab c x b = x b + x a * c := by
   simp [transvection_apply]

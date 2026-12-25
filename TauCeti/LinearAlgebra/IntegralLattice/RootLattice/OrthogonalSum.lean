@@ -10,64 +10,73 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Pi
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of root lattices and their glue words
 
-A reducible simply-laced root system is a finite family `t : ι → DynkinType` of valid simply-laced
-components; for an ordered list of components, `ι = Fin n` and the order of the components is the
-order of the coordinates.  Its root lattice is the orthogonal sum
-`⊥ i, (t i).rootLattice` (`TauCeti.IntegralLattice.pi`), and a glue word records one label of the
-glue alphabet `(t i).glueAlphabet` per component (Conway--Sloane, Chapter 4 §3 and
-Chapter 16 §1).
+A reducible simply-laced root system is a finite family
+{forward_lean (ns := TauCeti)}`(t : ι → DynkinType)` of valid simply-laced components; for an
+ordered list of components, {forward_lean}`ι = Fin n` and the order of the components is the order
+of the coordinates. Its root lattice is the orthogonal sum
+$`\bot_i \operatorname{rootLattice}(t(i))` ({name}`TauCeti.IntegralLattice.pi`), and a glue word
+records one label of the glue alphabet {name}`TauCeti.DynkinType.glueAlphabet` of $`t(i)` per
+component (Conway--Sloane, Chapter 4 §3 and Chapter 16 §1).
 
 This file shows that the orthogonal sum of root lattices is even and positive definite, of rank
-`∑ i, rank (t i)`, spanned over `ℤ` by the computable finite set
-`TauCeti.DynkinType.piSimpleRootVectors` of componentwise simple-root vectors, and identifies the
-orthogonal sum of the glue alphabets with the actual discriminant quadratic module of the
-orthogonal sum of root lattices (`TauCeti.DynkinType.glueWordIsometry`).  The identification acts
-componentwise by the single-component isometries `TauCeti.DynkinType.glueAlphabetIsometry`
-(`TauCeti.DynkinType.discriminantGroupPiEquiv_glueWordIsometry`), so a glue word is a coordinate
-description of a class in the discriminant group.  The identification is natural under componentwise
-isometries of the root lattices and under permutations of the components
-(`TauCeti.DynkinType.discriminantQuadraticIsometry_pi_glueWordIsometry`,
-`TauCeti.DynkinType.discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry`), so glue words
-may be transported along either change of coordinates; when all components have the same type,
+$`\sum_i \operatorname{rank}(t(i))`, spanned over $`\mathbb{Z}` by the computable finite set
+{forward}`TauCeti.DynkinType.piSimpleRootVectors` of componentwise simple-root vectors, and
+identifies the orthogonal sum of the glue alphabets with the actual discriminant quadratic module of
+the orthogonal sum of root lattices ({forward}`TauCeti.DynkinType.glueWordIsometry`). The
+identification acts componentwise by the single-component isometries
+{name}`TauCeti.DynkinType.glueAlphabetIsometry`
+({forward}`TauCeti.DynkinType.discriminantGroupPiEquiv_glueWordIsometry`), so a glue word is a
+coordinate description of a class in the discriminant group. The identification is natural under
+componentwise isometries of the root lattices and under permutations of the components
+({forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_pi_glueWordIsometry`,
+{forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry`), so glue
+words may be transported along either change of coordinates; when all components have the same type,
 the two combine to signed permutations of the components
-(`TauCeti.DynkinType.discriminantQuadraticIsometry_signedPerm_glueWordIsometry`).
-Isotropic and Lagrangian subgroups of glue words correspond to those of the discriminant group by
-`TauCeti.FiniteQuadraticModule.Isometry.isIsotropic_map_iff` and
-`TauCeti.FiniteQuadraticModule.Isometry.isLagrangian_map_iff`.
+({forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_signedPerm_glueWordIsometry`). Isotropic
+and Lagrangian subgroups of glue words correspond to those of the discriminant group by
+{name}`TauCeti.FiniteQuadraticModule.Isometry.isIsotropic_map_iff` and
+{name}`TauCeti.FiniteQuadraticModule.Isometry.isLagrangian_map_iff`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.isEven_pi_rootLattice`, `TauCeti.DynkinType.isPosDef_pi_rootLattice`,
-  `TauCeti.DynkinType.finrank_pi_rootLattice`: the orthogonal sum of root lattices is even,
+* {forward}`TauCeti.DynkinType.isEven_pi_rootLattice`,
+  {forward}`TauCeti.DynkinType.isPosDef_pi_rootLattice`,
+  {forward}`TauCeti.DynkinType.finrank_pi_rootLattice`: the orthogonal sum of root lattices is even,
   positive definite, and of rank the sum of the ranks.
-* `TauCeti.DynkinType.piSimpleRootVector`, `TauCeti.DynkinType.piSimpleRootVectors`,
-  `TauCeti.DynkinType.span_piSimpleRootVectors`: computable componentwise simple-root vectors
-  spanning the orthogonal sum of root lattices.
-* `TauCeti.DynkinType.glueWordIsometry`: the isometry from the orthogonal sum of glue alphabets
-  to the discriminant quadratic module of the orthogonal sum of root lattices.
-* `TauCeti.DynkinType.discriminantQuadraticIsometry_pi_glueWordIsometry`,
-  `TauCeti.DynkinType.discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry`,
-  `TauCeti.DynkinType.discriminantQuadraticIsometry_piCongr_glueWordIsometry`,
-  `TauCeti.DynkinType.discriminantQuadraticIsometry_piCongr'_glueWordIsometry`: naturality of
-  the glue-word isometry under componentwise isometries, permutations of the components, and their
-  composites.
-* `TauCeti.DynkinType.discriminantQuadraticIsometry_signedPerm_glueWordIsometry`: naturality of
-  glue words under signed permutations of identical components.
-* `TauCeti.DynkinType.piGlueAlphabetCongr`: quadratic isometry of glue words induced by
-  equalities of component types along a reindexing, with `_refl` and `_trans` lemmas.
-* `TauCeti.DynkinType.isNondegenerate_pi_glueAlphabet`,
-  `TauCeti.DynkinType.natCard_pi_glueAlphabet`: the module of glue words is nondegenerate, of
-  order `∏ i, |det (t i).cartanMatrix|`.
+* {forward}`TauCeti.DynkinType.piSimpleRootVector`,
+  {forward}`TauCeti.DynkinType.piSimpleRootVectors`,
+  {forward}`TauCeti.DynkinType.span_piSimpleRootVectors`: computable componentwise simple-root
+  vectors spanning the orthogonal sum of root lattices.
+* {forward}`TauCeti.DynkinType.glueWordIsometry`: the isometry from the orthogonal sum of glue
+  alphabets to the discriminant quadratic module of the orthogonal sum of root lattices.
+* {forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_pi_glueWordIsometry`,
+  {forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry`,
+  {forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_piCongr_glueWordIsometry`,
+  {forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_piCongr'_glueWordIsometry`: naturality
+  of the glue-word isometry under componentwise isometries, permutations of the components, and
+  their composites.
+* {forward}`TauCeti.DynkinType.discriminantQuadraticIsometry_signedPerm_glueWordIsometry`:
+  naturality of glue words under signed permutations of identical components.
+* {forward}`TauCeti.DynkinType.piGlueAlphabetCongr`: quadratic isometry of glue words induced by
+  equalities of component types along a reindexing, with lemmas
+  {forward}`TauCeti.DynkinType.piGlueAlphabetCongr_refl` and
+  {forward}`TauCeti.DynkinType.piGlueAlphabetCongr_trans`.
+* {forward}`TauCeti.DynkinType.isNondegenerate_pi_glueAlphabet`,
+  {forward}`TauCeti.DynkinType.natCard_pi_glueAlphabet`: the module of glue words is nondegenerate,
+  of order $`\prod_i |\det \operatorname{cartanMatrix}(t(i))|`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3, and
   Chapter 16, §1.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.
 -/
 
 public section
@@ -111,24 +120,27 @@ section SimpleRootVectors
 
 variable {ι : Type v} [DecidableEq ι] (t : ι → DynkinType)
 
-/-- The `(i, j)`-th simple-root vector of an orthogonal sum of component root lattices, supported
-in component `i` as the `j`-th Bourbaki simple root `Pi.single j 1`. -/
+/-- The $`(i, j)`-th simple-root vector of an orthogonal sum of component root lattices, supported
+in component {lean}`i` as the $`j`-th Bourbaki simple root {name}`Pi.single` applied to $`j` and
+$`1`. -/
 def piSimpleRootVector (p : Σ i, Fin (t i).rank) : ∀ i, Fin (t i).rank → ℚ :=
   Pi.single p.1 (Pi.single p.2 1)
 
-/-- `piSimpleRootVector` embeds the `j`-th standard basis vector into component `i`. -/
+/-- {name}`piSimpleRootVector` embeds the $`j`-th standard basis vector into component $`i`. -/
 theorem piSimpleRootVector_def (p : Σ i, Fin (t i).rank) :
     piSimpleRootVector t p = Pi.single p.1 (Pi.single p.2 1) :=
   (rfl)
 
-/-- Evaluating `piSimpleRootVector` at component `i` gives `Pi.single p.1 (Pi.single p.2 1) i`. -/
+/-- Evaluating {name}`piSimpleRootVector` at component {lean}`i` gives
+{lean}`Pi.single (M := fun i ↦ Fin (t i).rank → ℚ) p.1 (Pi.single p.2 (1 : ℚ)) i`. -/
 @[simp]
 theorem piSimpleRootVector_apply (p : Σ i, Fin (t i).rank) (i : ι) :
     piSimpleRootVector t p i =
       Pi.single (M := fun i ↦ Fin (t i).rank → ℚ) p.1 (Pi.single p.2 1) i :=
   (rfl)
 
-/-- Distinct `(component, simple-root)` indices produce distinct simple-root vectors. -/
+/-- Distinct $`(\text{component}, \text{simple-root})` indices produce distinct simple-root vectors.
+-/
 theorem piSimpleRootVector_injective : Function.Injective (piSimpleRootVector t) :=
   (Pi.linearIndependent_single (fun i (j : Fin (t i).rank) ↦ Pi.single j (1 : ℚ)) fun i ↦
     Pi.linearIndependent_single_one (Fin (t i).rank) ℚ).injective
@@ -141,7 +153,7 @@ theorem piSimpleRootVector_inj {p q : Σ i, Fin (t i).rank} :
 
 variable [Fintype ι]
 
-/-- Every `piSimpleRootVector` lies in the carrier of the orthogonal sum of root lattices. -/
+/-- Every {name}`piSimpleRootVector` lies in the carrier of the orthogonal sum of root lattices. -/
 theorem piSimpleRootVector_mem_carrier (ht : ∀ i, (t i).IsSimplyLaced)
     (p : Σ i, Fin (t i).rank) :
     piSimpleRootVector t p ∈ (pi fun i ↦ (t i).rootLattice (ht i)).carrier := by
@@ -150,7 +162,7 @@ theorem piSimpleRootVector_mem_carrier (ht : ∀ i, (t i).IsSimplyLaced)
   rw [← coe_simpleRootBasis (t p.1) (ht p.1) p.2]
   exact ((t p.1).simpleRootBasis (ht p.1) p.2).property
 
-/-- Every `piSimpleRootVector` has squared norm `2`. -/
+/-- Every {name}`piSimpleRootVector` has squared norm $`2`. -/
 theorem form_piSimpleRootVector_self (ht : ∀ i, (t i).IsSimplyLaced)
     (p : Σ i, Fin (t i).rank) :
     (pi fun i ↦ (t i).rootLattice (ht i)).form
@@ -159,23 +171,24 @@ theorem form_piSimpleRootVector_self (ht : ∀ i, (t i).IsSimplyLaced)
     rootLattice_form_single_single, cartanMatrix_apply_same]
   norm_num
 
-/-- **Computable finite set of simple-root vectors** of an orthogonal sum of ADE root lattices. -/
+/-- *Computable finite set of simple-root vectors* of an orthogonal sum of ADE root lattices. -/
 def piSimpleRootVectors : Finset (∀ i, Fin (t i).rank → ℚ) :=
   Finset.univ.image (piSimpleRootVector t)
 
-/-- `piSimpleRootVectors` is the image of `Finset.univ` under `piSimpleRootVector`. -/
+/-- {name}`piSimpleRootVectors` is the image of {name}`Finset.univ` under
+{name}`piSimpleRootVector`. -/
 theorem piSimpleRootVectors_def :
     piSimpleRootVectors t = Finset.univ.image (piSimpleRootVector t) :=
   (rfl)
 
-/-- A vector belongs to `piSimpleRootVectors` if and only if it is `piSimpleRootVector t p` for
-some componentwise simple-root index `p`. -/
+/-- A vector belongs to {name}`piSimpleRootVectors` if and only if it is
+{lean}`piSimpleRootVector t` applied to $`p` for some componentwise simple-root index $`p`. -/
 @[simp]
 theorem mem_piSimpleRootVectors_iff {v : ∀ i, Fin (t i).rank → ℚ} :
     v ∈ piSimpleRootVectors t ↔ ∃ p, piSimpleRootVector t p = v := by
   simp [piSimpleRootVectors_def]
 
-/-- The number of simple-root vectors is the total rank `∑ i, (t i).rank`. -/
+/-- The number of simple-root vectors is the total rank {lean}`∑ i, (t i).rank`. -/
 @[simp]
 theorem card_piSimpleRootVectors :
     (piSimpleRootVectors t).card = ∑ i, (t i).rank := by
@@ -183,8 +196,8 @@ theorem card_piSimpleRootVectors :
     Finset.card_univ, Fintype.card_sigma]
   simp
 
-/-- **The `ℤ`-span of `piSimpleRootVectors` is the carrier of the orthogonal sum of root
-lattices.** -/
+/-- *The $`\mathbb{Z}`-span of {name}`piSimpleRootVectors` is the carrier of the orthogonal sum of
+root lattices.* -/
 @[simp]
 theorem span_piSimpleRootVectors (ht : ∀ i, (t i).IsSimplyLaced) :
     Submodule.span ℤ (piSimpleRootVectors t : Set (∀ i, Fin (t i).rank → ℚ)) =
@@ -199,7 +212,7 @@ theorem span_piSimpleRootVectors (ht : ∀ i, (t i).IsSimplyLaced) :
   simp_rw [hrange, Submodule.span_image _, ← rootLattice_carrier _ (ht _),
     Submodule.iSup_map_single, pi_carrier]
 
-/-- Every vector in `piSimpleRootVectors` belongs to the orthogonal sum of root lattices. -/
+/-- Every vector in {name}`piSimpleRootVectors` belongs to the orthogonal sum of root lattices. -/
 theorem piSimpleRootVectors_subset_carrier (ht : ∀ i, (t i).IsSimplyLaced) :
     (piSimpleRootVectors t : Set (∀ i, Fin (t i).rank → ℚ)) ⊆
       (pi fun i ↦ (t i).rootLattice (ht i)).carrier := by
@@ -210,10 +223,10 @@ end SimpleRootVectors
 
 variable {ι : Type v} [Fintype ι] (t : ι → DynkinType) (ht : ∀ i, (t i).IsSimplyLaced)
 
-/-- **Glue words are the discriminant classes of an orthogonal sum of root lattices.**  For a
+/-- *Glue words are the discriminant classes of an orthogonal sum of root lattices.*  For a
 finite family of valid simply-laced components, this is the isometry from the orthogonal sum of
 the glue alphabets to the discriminant quadratic module of the orthogonal sum of the root
-lattices, acting on each component by `TauCeti.DynkinType.glueAlphabetIsometry`. -/
+lattices, acting on each component by {name}`TauCeti.DynkinType.glueAlphabetIsometry`. -/
 noncomputable def glueWordIsometry (hv : ∀ i, (t i).Valid) :
     FiniteQuadraticModule.Isometry (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i))
       ((pi fun i ↦ (t i).rootLattice (ht i)).discriminantQuadraticModule
@@ -237,7 +250,8 @@ theorem isNondegenerate_pi_glueAlphabet :
     (t i).isNondegenerate_glueAlphabet (ht i)
 
 /-- The module of glue words of a finite family of valid simply-laced components has order
-`∏ i, |det (t i).cartanMatrix|`, the discriminant of the orthogonal sum of root lattices. -/
+$`\prod_i |\det \operatorname{cartanMatrix}(t(i))|`, the discriminant of the orthogonal sum of root
+lattices. -/
 theorem natCard_pi_glueAlphabet (hv : ∀ i, (t i).Valid) :
     Nat.card (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)) =
       ∏ i, (t i).cartanMatrix.det.natAbs := by
@@ -247,12 +261,13 @@ theorem natCard_pi_glueAlphabet (hv : ∀ i, (t i).Valid) :
 /-! ## Naturality of glue words
 
 A componentwise isometry of root lattices, and a permutation of the components, act on glue words
-and on discriminant classes compatibly with `TauCeti.DynkinType.glueWordIsometry`. -/
+and on discriminant classes compatibly with {forward}`TauCeti.DynkinType.glueWordIsometry`. -/
 
-/-- **Naturality of glue words under componentwise isometries.**  Let `f i` be isometries from the
-root lattices of the components `t i` to those of `s i`, and `g i` maps of glue labels compatible
-with them through the component glue isometries.  Then the orthogonal sum of the `f i` carries the
-discriminant class of a glue word `w` to the class of the word `i ↦ g i (w i)`. -/
+/-- *Naturality of glue words under componentwise isometries.* Let $`f(i)` be isometries from the
+root lattices of the components $`t(i)` to those of $`s(i)`, and $`g(i)` maps of glue labels
+compatible with them through the component glue isometries. Then the orthogonal sum of the $`f(i)`
+carries the discriminant class of a glue word {lean}`w` to the class of the word
+{lean}`fun i ↦ g i (w i)`. -/
 theorem discriminantQuadraticIsometry_pi_glueWordIsometry (hv : ∀ i, (t i).Valid)
     {s : ι → DynkinType} {hs : ∀ i, (s i).IsSimplyLaced} (hvs : ∀ i, (s i).Valid)
     (f : ∀ i, IntegralLattice.Isometry ((t i).rootLattice (ht i)) ((s i).rootLattice (hs i)))
@@ -266,10 +281,10 @@ theorem discriminantQuadraticIsometry_pi_glueWordIsometry (hv : ∀ i, (t i).Val
       glueWordIsometry s hs hvs fun i ↦ g i (w i) :=
   discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsometry _ _ f g h w
 
-/-- **Naturality of glue words under permutations of the components.**  For an equivalence
-`σ : κ ≃ ι`, reindexing the orthogonal sum of root lattices carries the discriminant class of a
-glue word `w` of the reindexed components `k ↦ t (σ k)` to the class of the reindexed word, whose
-label in position `σ k` is `w k`. -/
+/-- *Naturality of glue words under permutations of the components.* For an equivalence
+$`\sigma : \kappa \simeq \iota`, reindexing the orthogonal sum of root lattices carries the
+discriminant class of a glue word {lean}`w` of the reindexed components {lean}`fun k ↦ t (σ k)` to
+the class of the reindexed word, whose label in position $`\sigma k` is $`w(k)`. -/
 theorem discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry (hv : ∀ i, (t i).Valid)
     {κ : Type*} [Fintype κ] (σ : κ ≃ ι) (w : ∀ k, (t (σ k)).glueAlphabet (ht (σ k))) :
     (Isometry.piCongrLeft (fun i ↦ (t i).rootLattice (ht i)) σ).discriminantQuadraticIsometry
@@ -279,10 +294,11 @@ theorem discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry (hv : ∀ i, 
   discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryPiOfIsometry
     (fun i ↦ (t i).rootLattice (ht i)) (fun i ↦ (t i).glueAlphabetIsometry (hv i) (ht i)) σ w
 
-/-- **Naturality of glue words under `Isometry.piCongr`.**  Given `σ : ι ≃ κ`, root-lattice
-isometries `f i` from `t i` to `s (σ i)`, and compatible glue-label maps `g i`,
-`Isometry.piCongr σ f` carries the discriminant class of a glue word `w` to the class of
-`Equiv.piCongrLeft _ σ (fun i ↦ g i (w i))`. -/
+/-- *Naturality of glue words under {name}`Isometry.piCongr`.* Given
+$`\sigma : \iota \simeq \kappa`, root-lattice isometries $`f(i)` from $`t(i)` to $`s(\sigma(i))`,
+and compatible glue-label maps $`g(i)`, {name}`Isometry.piCongr` applied to {lean}`σ` and {lean}`f`
+carries the discriminant class of a glue word {lean}`w` to the class of
+{lean}`Equiv.piCongrLeft (fun k ↦ (s k).glueAlphabet (hs k)) σ (fun i ↦ g i (w i))`. -/
 theorem discriminantQuadraticIsometry_piCongr_glueWordIsometry (hv : ∀ i, (t i).Valid)
     {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).IsSimplyLaced}
     (hvs : ∀ k, (s k).Valid) (σ : ι ≃ κ)
@@ -301,10 +317,11 @@ theorem discriminantQuadraticIsometry_piCongr_glueWordIsometry (hv : ∀ i, (t i
     (fun i ↦ (t i).glueAlphabetIsometry (hv i) (ht i))
     (fun k ↦ (s k).glueAlphabetIsometry (hvs k) (hs k)) σ f g h w
 
-/-- **Naturality of glue words under componentwise isometries indexed by the target.**  Given
-`σ : ι ≃ κ`, root-lattice isometries `f k` from `t (σ.symm k)` to `s k`, and compatible glue-label
-maps `g k`, `Isometry.piCongr' σ f` carries the discriminant class of a glue word `w` to the class
-of `fun k ↦ g k (w (σ.symm k))`. -/
+/-- *Naturality of glue words under componentwise isometries indexed by the target.* Given
+$`\sigma : \iota \simeq \kappa`, root-lattice isometries $`f(k)` from $`t(\sigma^{-1}(k))` to
+$`s(k)`, and compatible glue-label maps $`g(k)`, {name}`Isometry.piCongr'` applied to {lean}`σ` and
+{lean}`f` carries the discriminant class of a glue word {lean}`w` to the class of
+{lean}`fun k ↦ g k (w (σ.symm k))`. -/
 theorem discriminantQuadraticIsometry_piCongr'_glueWordIsometry (hv : ∀ i, (t i).Valid)
     {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).IsSimplyLaced}
     (hvs : ∀ k, (s k).Valid) (σ : ι ≃ κ)
@@ -326,11 +343,11 @@ section SignedPermutation
 
 variable {T : DynkinType} {hT : T.IsSimplyLaced} (hvT : T.Valid)
 
-/-- **Naturality of glue words under signed permutations of identical components.**  Let all
-components have the same type `T`.  Multiplying component `i` of the orthogonal sum of root
-lattices by the sign `u i` and then moving it to position `σ i` carries the discriminant class of
-a glue word `w` to the class of the word whose label in position `j` is
-`u (σ.symm j) • w (σ.symm j)`. -/
+/-- *Naturality of glue words under signed permutations of identical components.* Let all components
+have the same type {lean}`T`. Multiplying component $`i` of the orthogonal sum of root lattices by
+the sign $`u(i)` and then moving it to position $`\sigma i` carries the discriminant class of a glue
+word {lean}`w` to the class of the word whose label in position $`j` is
+$`u(\sigma^{-1}(j)) \cdot w(\sigma^{-1}(j))`. -/
 theorem discriminantQuadraticIsometry_signedPerm_glueWordIsometry (u : ι → ℤˣ)
     (σ : Equiv.Perm ι) (w : ∀ _ : ι, T.glueAlphabet hT) :
     ((Isometry.pi fun i ↦ Isometry.unitsSMul (u i) (T.rootLattice hT)).trans
@@ -354,17 +371,18 @@ section OfEq
 variable {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).IsSimplyLaced}
   (σ : κ ≃ ι) (h : ∀ k, t (σ k) = s k)
 
-/-- **Glue words of an equal family of components.**  If the components `s k` are the components
-`t (σ k)` for an equivalence `σ : κ ≃ ι`, a glue word `w` of `t` gives the glue word of `s` whose
-label in position `k` is the label `w (σ k)`, read in the equal alphabet of `s k`.  This is an
-isometry of the modules of glue words. -/
+/-- *Glue words of an equal family of components.* If the components $`s(k)` are the components
+$`t(\sigma(k))` for an equivalence $`\sigma : \kappa \simeq \iota`, a glue word $`w` of {lean}`t`
+gives the glue word of {lean}`s` whose label in position $`k` is the label $`w(\sigma(k))`, read in
+the equal alphabet of $`s(k)`. This is an isometry of the modules of glue words. -/
 noncomputable def piGlueAlphabetCongr :
     FiniteQuadraticModule.Isometry (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i))
       (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k)) :=
   QuadraticMap.IsometryEquiv.piCongr' σ.symm fun k ↦
     FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_congr (h k) (ht (σ k)) (hs k))
 
-/-- The glue word of the equal family `s` reads its label in position `k` from position `σ k`. -/
+/-- The glue word of the equal family {lean}`s` reads its label in position {lean}`k` from position
+{lean}`σ k`. -/
 @[simp]
 theorem piGlueAlphabetCongr_apply (w : ∀ i, (t i).glueAlphabet (ht i)) (k : κ) :
     piGlueAlphabetCongr t ht σ h w k =
@@ -381,7 +399,8 @@ theorem piGlueAlphabetCongr_refl (h : ∀ i, t (Equiv.refl ι i) = t i) :
   -- A cast along an equality of a type with itself is the identity.
   exact cast_eq _ _
 
-/-- Reindexing glue words along `σ` and then along `τ` is reindexing along `τ.trans σ`. -/
+/-- Reindexing glue words along {lean}`σ` and then along {lean}`τ` is reindexing along
+{lean}`τ.trans σ`. -/
 theorem piGlueAlphabetCongr_trans {μ : Type*} [Fintype μ] {u : μ → DynkinType}
     {hu : ∀ m, (u m).IsSimplyLaced} (τ : μ ≃ κ) (h' : ∀ m, s (τ m) = u m) :
     (piGlueAlphabetCongr t ht σ h).trans (piGlueAlphabetCongr s hs τ h' (hs := hu)) =

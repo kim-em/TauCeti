@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearPMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar shifts of partial linear maps
 
-For a partial linear map `A`, subtracting the scalar operator `omega I` leaves its domain
-unchanged.  This file develops the generic construction and its basic normalization API.
-The base ring `R` is any ring, and `omega` ranges over any scalars `S` acting on `X` by
-`R`-linear maps (`SMulCommClass R S X`), for instance `R` itself when it is commutative.
+For a partial linear map $`A`, subtracting the scalar operator $`\operatorname{omega}(I)` leaves its
+domain unchanged. This file develops the generic construction and its basic normalization API. The
+base ring $`R` is any ring, and {tactic}`omega` ranges over any scalars $`S` acting on $`X` by
+$`R`-linear maps ({name}`SMulCommClass` on $`R`, $`S` and $`X`),
+for instance $`R` itself when it is commutative.
 
 ## Main results
 
-* `LinearPMap.subScalar`: the operator `A - omega I` on the domain of `A`.
-* `LinearPMap.subScalar_domain`: scalar shifts preserve the domain.
-* `LinearPMap.subScalar_apply`: pointwise evaluation of a scalar shift.
-* `LinearPMap.mem_ker_subScalar_iff`: the kernel of `A - omega I` consists of the vectors of the
-  domain of `A` on which `A` acts by `omega`; `LinearPMap.mem_ker_subScalar_iff_mem_graph` states
-  this as `(x, omega • x)` lying on the graph of `A`.
-* `LinearPMap.map_ker_subScalar_eq_ker_subScalar_inf_range`: a linear map `J` with
-  `(J u, J w) ∈ graph B ↔ (u, w) ∈ graph A` maps the eigenspace `ker (A - mu I)` onto the part of
-  `ker (B - mu I)` in its range.
-* `LinearPMap.vadd_subScalar` and `LinearPMap.subScalar_vadd`: scalar shifts
+* {forward}`LinearPMap.subScalar`: the operator $`A - \operatorname{omega}(I)` on the domain of
+  $`A`.
+* {forward}`LinearPMap.subScalar_domain`: scalar shifts preserve the domain.
+* {forward}`LinearPMap.subScalar_apply`: pointwise evaluation of a scalar shift.
+* {forward}`LinearPMap.mem_ker_subScalar_iff`: the kernel of $`A - \operatorname{omega}(I)` consists
+  of the vectors of the domain of $`A` on which $`A` acts by {tactic}`omega`;
+  {forward}`LinearPMap.mem_ker_subScalar_iff_mem_graph` states this as
+  $`(x, \operatorname{omega} \cdot x)` lying on the graph of $`A`.
+* {forward}`LinearPMap.map_ker_subScalar_eq_ker_subScalar_inf_range`: a linear map $`J` with
+  $`(J(u), J(w)) \in \operatorname{graph}(B) \leftrightarrow (u, w) \in \operatorname{graph}(A)`
+  maps the eigenspace $`\ker(A - \operatorname{mu}(I))` onto the part of
+  $`\ker(B - \operatorname{mu}(I))` in its range.
+* {forward}`LinearPMap.vadd_subScalar` and {forward}`LinearPMap.subScalar_vadd`: scalar shifts
   commute with adding a globally defined map, and absorb into it.
 -/
 
@@ -40,9 +47,9 @@ section DistribSMul
 
 variable [DistribSMul S X] [SMulCommClass R S X]
 
-/-- Subtract the scalar operator `omega I` from an unbounded operator `A`, without changing its
-domain. The scalar `omega` may lie in any type acting distributively on `X` compatibly with the
-`R`-action. -/
+/-- Subtract the scalar operator $`\operatorname{omega}(I)` from an unbounded operator {lean}`A`,
+without changing its domain. The scalar {lean}`omega` may lie in any type acting distributively on
+{lean}`X` compatibly with the {lean}`R`-action. -/
 def subScalar (A : X →ₗ.[R] X) (omega : S) : X →ₗ.[R] X :=
   -(omega • (LinearMap.id : X →ₗ[R] X)) +ᵥ A
 
@@ -52,7 +59,7 @@ theorem subScalar_domain (A : X →ₗ.[R] X) (omega : S) :
     (subScalar A omega).domain = A.domain :=
   LinearPMap.vadd_domain _ _
 
-/-- Pointwise evaluation of the shifted operator `A - omega I`. -/
+/-- Pointwise evaluation of the shifted operator $`A - \operatorname{omega}(I)`. -/
 @[simp]
 theorem subScalar_apply (A : X →ₗ.[R] X) (omega : S) (x : (subScalar A omega).domain) :
     subScalar A omega x =
@@ -61,8 +68,8 @@ theorem subScalar_apply (A : X →ₗ.[R] X) (omega : S) (x : (subScalar A omega
   change -(omega • (x : X)) + A x = A x - omega • (x : X)
   exact neg_add_eq_sub _ _
 
-/-- The kernel of `A - omega I` consists of the vectors `x` of the domain of `A` with
-`A x = omega • x`. -/
+/-- The kernel of $`A - \operatorname{omega}(I)` consists of the vectors {lean}`x` of the domain of
+{lean}`A` with $`A(x) = \operatorname{omega} \cdot x`. -/
 theorem mem_ker_subScalar_iff {A : X →ₗ.[R] X} {omega : S} {x : X} :
     x ∈ (subScalar A omega).ker ↔ ∃ hx : x ∈ A.domain, A ⟨x, hx⟩ = omega • x := by
   rw [mem_ker_iff]
@@ -75,8 +82,8 @@ theorem mem_ker_subScalar_iff {A : X →ₗ.[R] X} {omega : S} {x : X} :
     rw [subScalar_apply, sub_eq_zero]
     exact hAx
 
-/-- The kernel of `A - omega I` consists of the vectors `x` with `(x, omega • x)` on the graph of
-`A`. -/
+/-- The kernel of $`A - \operatorname{omega}(I)` consists of the vectors {lean}`x` with
+{lean}`(x, omega • x)` on the graph of {lean}`A`. -/
 theorem mem_ker_subScalar_iff_mem_graph {A : X →ₗ.[R] X} {omega : S} {x : X} :
     x ∈ (subScalar A omega).ker ↔ (x, omega • x) ∈ A.graph := by
   rw [mem_ker_subScalar_iff, mem_graph_iff]
@@ -84,8 +91,8 @@ theorem mem_ker_subScalar_iff_mem_graph {A : X →ₗ.[R] X} {omega : S} {x : X}
   obtain rfl : y = x := hyx
   exact ⟨hy, h⟩
 
-/-- A globally defined linear summand and a scalar shift commute: adding the map to `A` and then
-subtracting `omega I` gives the same operator either way round. -/
+/-- A globally defined linear summand and a scalar shift commute: adding the map to {lean}`A` and
+then subtracting $`\operatorname{omega}(I)` gives the same operator either way round. -/
 @[simp]
 theorem vadd_subScalar {A : X →ₗ.[R] X} (f : X →ₗ[R] X) (omega : S) :
     f +ᵥ subScalar A omega = subScalar (f +ᵥ A) omega := by
@@ -93,8 +100,8 @@ theorem vadd_subScalar {A : X →ₗ.[R] X} (f : X →ₗ[R] X) (omega : S) :
   rw [vadd_apply, subScalar_apply, subScalar_apply, vadd_apply]
   exact (add_sub_assoc _ _ _).symm
 
-/-- A scalar shift of a globally defined linear perturbation absorbs into the perturbing map.
-This is the form in which the domain of a shifted perturbation is visibly the domain of `A`. -/
+/-- A scalar shift of a globally defined linear perturbation absorbs into the perturbing map. This
+is the form in which the domain of a shifted perturbation is visibly the domain of {lean}`A`. -/
 @[simp]
 theorem subScalar_vadd {A : X →ₗ.[R] X} (f : X →ₗ[R] X) (omega : S) :
     subScalar (f +ᵥ A) omega = (f - omega • LinearMap.id) +ᵥ A := by
@@ -132,10 +139,10 @@ namespace LinearPMap
 
 variable {R X Y : Type*} [CommRing R] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
 
-/-- **Eigenspaces along a graph-preserving map.** If a linear map `J : X → Y` identifies `A` with
-the part of `B` over its range, in the sense that `(J u, J w)` lies on the graph of `B` exactly when
-`(u, w)` lies on the graph of `A`, then `J` maps the eigenspace `ker (A - μ I)` onto the part of
-`ker (B - μ I)` in the range of `J`. -/
+/-- *Eigenspaces along a graph-preserving map.* If a linear map $`J : X \to Y` identifies {lean}`A`
+with the part of {lean}`B` over its range, in the sense that $`(J(u), J(w))` lies on the graph of
+{lean}`B` exactly when $`(u, w)` lies on the graph of {lean}`A`, then {lean}`J` maps the eigenspace
+$`\ker(A - \mu(I))` onto the part of $`\ker(B - \mu(I))` in the range of {lean}`J`. -/
 theorem map_ker_subScalar_eq_ker_subScalar_inf_range {A : X →ₗ.[R] X} {B : Y →ₗ.[R] Y}
     {J : X →ₗ[R] Y} (hJ : ∀ u w, (J u, J w) ∈ B.graph ↔ (u, w) ∈ A.graph) (μ : R) :
     (A.subScalar μ).ker.map J = (B.subScalar μ).ker ⊓ LinearMap.range J := by

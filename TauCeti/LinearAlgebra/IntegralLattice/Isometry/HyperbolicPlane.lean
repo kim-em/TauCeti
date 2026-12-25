@@ -12,17 +12,19 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Integral isometries of the hyperbolic plane
 
-The hyperbolic plane `U` has Gram matrix `!![0, 1; 1, 0]`. Every integral isometry
+The hyperbolic plane $`U` has Gram matrix {lean}`!![0, 1; 1, 0]`. Every integral isometry
 is the identity, simultaneous negation, coordinate exchange, or their composite.
 Consequently its full integral isometry group has four elements, although its
 rational isometry group is infinite.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §1.
+* D. A. Cox, _Primes of the Form x² + ny²_, §1.
 -/
 
 public section

@@ -8,22 +8,25 @@ module
 public import TauCeti.LinearAlgebra.Finsupp.ReducedFree.Basic
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced free modules and collapsing a based subset
 
-If a based map makes identifications only over the basepoint, its kernel on reduced free modules
-is spanned by the generators of that fibre (`TauCeti.ReducedFreeModule.ker_map_eq_span`). Thus
-collapsing a based subset gives a short exact sequence of reduced free modules, and the quotient
-by that span is linearly equivalent to the reduced free module on the collapsed type
-(`TauCeti.ReducedFreeModule.quotientSpanEquiv`).
+If a based map makes identifications only over the basepoint, its kernel on reduced free modules is
+spanned by the generators of that fibre ({forward}`TauCeti.ReducedFreeModule.ker_map_eq_span`). Thus
+collapsing a based subset gives a short exact sequence of reduced free modules, and the quotient by
+that span is linearly equivalent to the reduced free module on the collapsed type
+({forward}`TauCeti.ReducedFreeModule.quotientSpanEquiv`).
 
 This is the degreewise algebra behind the reduced free simplicial module sequence of a
 cofibration and its cofiber. No flatness assumption on the coefficient ring is needed.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter III.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter III.
 -/
 
 public section

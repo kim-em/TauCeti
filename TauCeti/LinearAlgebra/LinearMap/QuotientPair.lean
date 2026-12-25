@@ -10,12 +10,14 @@ public import Mathlib.RingTheory.QuotSMulTop
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Comparing a module with a pair of scalar quotients
 
-Consider two surjections from `M` to `P` and `N`, and reduce their targets modulo `a` and
-`b`, respectively. The ideal `(a, b)` kills the cokernel of the resulting map to the product.
-If `ab` kills `M` and each original kernel is killed by the *other* scalar, the same ideal
+Consider two surjections from $`M` to $`P` and $`N`, and reduce their targets modulo $`a` and
+$`b`, respectively. The ideal $`(a, b)` kills the cokernel of the resulting map to the product.
+If $`ab` kills $`M` and each original kernel is killed by the _other_ scalar, the same ideal
 kills the kernel. This gives an integral form of the Chinese remainder argument even when
 the scalars only become coprime after localization.
 -/
@@ -29,8 +31,8 @@ namespace LinearMap
 variable {R M P N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup P] [Module R P] [AddCommGroup N] [Module R N]
 
-/-- The map to the product obtained by reducing the values of `f` modulo `aP` and
-those of `g` modulo `bN`. -/
+/-- The map to the product obtained by reducing the values of {lean}`f` modulo $`aP` and
+those of {lean}`g` modulo $`bN`. -/
 def prodQuotSMulTop (f : M →ₗ[R] P) (g : M →ₗ[R] N) (a b : R) :
     M →ₗ[R] QuotSMulTop a P × QuotSMulTop b N :=
   ((a • (⊤ : Submodule R P)).mkQ ∘ₗ f).prod ((b • (⊤ : Submodule R N)).mkQ ∘ₗ g)
@@ -51,8 +53,8 @@ theorem ker_prodQuotSMulTop (hf : Function.Surjective f) (hg : Function.Surjecti
     ← Submodule.ideal_span_singleton_smul, Submodule.comap_smul_top_of_surjective _ f hf,
     Submodule.comap_smul_top_of_surjective _ g hg]
 
-/-- If `ab` kills the source and `b` kills the kernel of `f`, then `b` still kills the
-kernel after reducing the target modulo `a`. -/
+/-- If $`ab` kills the source and {lean}`b` kills the kernel of {lean}`f`, then {lean}`b` still
+kills the kernel after reducing the target modulo {lean}`a`. -/
 theorem mem_annihilator_ker_mkQ_comp_of_mul_mem (hf : Function.Surjective f)
     (hab : a * b ∈ Module.annihilator R M) (hb : b ∈ (ker f).annihilator) :
     b ∈ (ker ((a • (⊤ : Submodule R P)).mkQ ∘ₗ f)).annihilator := by

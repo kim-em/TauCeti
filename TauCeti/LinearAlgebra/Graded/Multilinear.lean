@@ -7,42 +7,47 @@ module
 
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous multilinear maps
 
-This file records the degree of a multilinear map between modules equipped with families of
-graded subobjects. A multilinear map has degree `q` when it maps inputs lying in `𝒜 i (d i)`
-into `ℬ ((∑ i, d i) + q)`; as in the linear case
-(`TauCeti.LinearAlgebra.Graded.LinearMap`) this is a containment condition, so no direct-sum
+This file records the degree of a multilinear map between modules equipped with families of graded
+subobjects. A multilinear map has degree $`q` when it maps inputs lying in $`\mathcal{A}(i, d(i))`
+into $`\mathcal{B}((\sum_i d(i)) + q)`; as in the linear case
+({module}`TauCeti.LinearAlgebra.Graded.LinearMap`) this is a containment condition, so no direct-sum
 hypothesis is imposed and a map can have several degrees at once.
 
 The main results show that degrees add under composition, both for precomposition by a family of
 linear maps and for simultaneous substitution of multilinear maps. The composition operations are
-Mathlib's `MultilinearMap.compLinearMap` and `MultilinearMap.compMultilinearMap`; this file supplies
-their unsigned degree calculations, which underlie signed substitution for DG and `A∞` structures.
+Mathlib's {name}`MultilinearMap.compLinearMap` and {name}`MultilinearMap.compMultilinearMap`; this
+file supplies their unsigned degree calculations, which underlie signed substitution for DG and
+$`A_\infty` structures.
 
 ## Main definitions
 
-* `MultilinearMap.IsHomogeneous`: a multilinear map shifts the sum of its input degrees.
-* `MultilinearMap.homogeneousSubmodule`: the submodule of multilinear maps of a fixed degree.
+* {forward}`MultilinearMap.IsHomogeneous`: a multilinear map shifts the sum of its input degrees.
+* {forward}`MultilinearMap.homogeneousSubmodule`: the submodule of multilinear maps of a fixed
+  degree.
 
 ## Main results
 
-* `MultilinearMap.IsHomogeneous.compLinearMap`: precomposing the inputs by homogeneous linear
-  maps adds their degrees to the degree of the multilinear map.
-* `MultilinearMap.IsHomogeneous.compMultilinearMap`: simultaneously substituting homogeneous
-  multilinear maps adds their degrees to the degree of the outer map; the composite is indexed by
-  the sigma type `Σ i, β i`.
-* `MultilinearMap.IsHomogeneous.domDomCongrLinearEquiv'`: reindexing the inputs along an
+* {forward}`MultilinearMap.IsHomogeneous.compLinearMap`: precomposing the inputs by homogeneous
+  linear maps adds their degrees to the degree of the multilinear map.
+* {forward}`MultilinearMap.IsHomogeneous.compMultilinearMap`: simultaneously substituting
+  homogeneous multilinear maps adds their degrees to the degree of the outer map; the composite is
+  indexed by the sigma type $`\Sigma i, \beta i`.
+* {forward}`MultilinearMap.IsHomogeneous.domDomCongrLinearEquiv'`: reindexing the inputs along an
   equivalence preserves the degree, which turns a sigma-indexed composite into one of any
   equivalent arity.
-* `LinearMap.IsHomogeneous.compMultilinearMap`: postcomposing by a homogeneous linear map adds
-  its degree.
+* {forward}`LinearMap.IsHomogeneous.compMultilinearMap`: postcomposing by a homogeneous linear map
+  adds its degree.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -62,15 +67,17 @@ variable {R : Type uR} {ι : Type uι} {κ : Type uκ}
   [∀ i, Module R (M i)] [Module R N]
   [∀ i, SetLike (σM i) (M i)] [SetLike σN N]
 
-/-- A multilinear map is homogeneous of degree `q` if it maps inputs lying in `𝒜 i (d i)` into
-`ℬ ((∑ i, d i) + q)`. No direct-sum hypothesis on the families is needed. -/
+/-- A multilinear map is homogeneous of degree {lean}`q` if it maps inputs lying in
+$`\mathcal{A}(i, d(i))` into $`\mathcal{B}((\sum_i d(i)) + q)`. No direct-sum hypothesis on the
+families is needed. -/
 def IsHomogeneous (f : MultilinearMap (RingHom.id R) M N)
     (𝒜 : (i : κ) → ι → σM i) (ℬ : ι → σN) (q : ι) : Prop :=
   ∀ (d : κ → ι) (x : ∀ i, M i),
     (∀ i, x i ∈ 𝒜 i (d i)) → f x ∈ ℬ ((∑ i, d i) + q)
 
-/-- Homogeneity of degree `q` is exactly the mapping condition on homogeneous inputs. This is a
-convenient introduction rule, and `IsHomogeneous.map_mem` is the corresponding elimination rule. -/
+/-- Homogeneity of degree {lean}`q` is exactly the mapping condition on homogeneous inputs. This is
+a convenient introduction rule, and {forward}`IsHomogeneous.map_mem` is the corresponding
+elimination rule. -/
 theorem isHomogeneous_def {f : MultilinearMap (RingHom.id R) M N}
     {𝒜 : (i : κ) → ι → σM i} {ℬ : ι → σN} {q : ι} :
     IsHomogeneous f 𝒜 ℬ q ↔

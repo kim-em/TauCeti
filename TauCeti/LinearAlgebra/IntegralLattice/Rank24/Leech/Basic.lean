@@ -9,42 +9,45 @@ public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionB.Golay
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leech lattice from Construction B and an odd shift
 
-Let `K` be the Construction B lattice of the extended binary Golay code: the integer vectors of
-`ℚ^(Fin 24)` reducing to a Golay codeword modulo two and having coordinate sum divisible by four,
-with the halved dot product `B(x, y) = (∑ xᵢ yᵢ) / 2`. It is even of discriminant four.
+Let $`K` be the Construction B lattice of the extended binary Golay code: the integer vectors of
+{lean}`Fin 24 → ℚ` reducing to a Golay codeword modulo two and having coordinate sum divisible by
+four, with the halved dot product $`B(x, y) = (\sum x_i y_i) / 2`. It is even of discriminant four.
 
-The *odd Leech shift* is `s = (-3/2, 1/2, …, 1/2)`, the distinguished coordinate being `0`.
-It pairs integrally with `K`, since `B(s, x) = (∑ xᵢ) / 4 - x₀`; it has norm `B(s, s) = 4`;
-and `2s = (-3, 1, …, 1)` lies in `K` while `s` does not, because its coordinates are not
-integers. Its class therefore generates an order-two subgroup of the discriminant group `A_K`,
-which is quadratic-isotropic because `B(s, s) / 2` is an integer, and Lagrangian because
-`2² = #A_K`.
+The _odd Leech shift_ is $`s = (-3/2, 1/2, \ldots, 1/2)`, the distinguished coordinate being $`0`.
+It pairs integrally with $`K`, since $`B(s, x) = (\sum x_i) / 4 - x_0`; it has norm $`B(s, s) = 4`;
+and $`2s = (-3, 1, \ldots, 1)` lies in $`K` while $`s` does not, because its coordinates are not
+integers. Its class therefore generates an order-two subgroup of the discriminant group $`A_K`,
+which is quadratic-isotropic because $`B(s, s) / 2` is an integer, and Lagrangian because
+$`2^2 = \#A_K`.
 
-The Leech lattice is the even overlattice of `K` glued along this subgroup. Its carrier is
-literally `K ∪ (s + K)`, and it is a positive definite, even, unimodular lattice of rank `24`.
+The Leech lattice is the even overlattice of $`K` glued along this subgroup. Its carrier is
+literally $`K \cup (s + K)`, and it is a positive definite, even, unimodular lattice of rank $`24`.
 Its congruence model and rootlessness, which use the Golay weights, are proved in
-`TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Minimum`.
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Minimum`.
 
 ## Main declarations
 
-* `TauCeti.leechShift`: the odd shift `(-3/2, 1/2, …, 1/2)`.
-* `TauCeti.leechShiftClass`, `TauCeti.leechShiftSubgroup`: its discriminant class and the
-  order-two Lagrangian subgroup it generates.
-* `TauCeti.leechLattice`: the Leech lattice, with
-  `TauCeti.ofIsotropicSubgroup_leechShiftSubgroup_eq_leechLattice`, the carrier decomposition
-  `TauCeti.mem_leechLattice_carrier_iff`, and `TauCeti.isEven_leechLattice`,
-  `TauCeti.isUnimodular_leechLattice`, `TauCeti.isPosDef_leechLattice`, and
-  `TauCeti.finrank_leechLattice`.
+* {forward}`TauCeti.leechShift`: the odd shift $`(-3/2, 1/2, \ldots, 1/2)`.
+* {forward}`TauCeti.leechShiftClass`, {forward}`TauCeti.leechShiftSubgroup`: its discriminant class
+  and the order-two Lagrangian subgroup it generates.
+* {forward}`TauCeti.leechLattice`: the Leech lattice, with
+  {forward}`TauCeti.ofIsotropicSubgroup_leechShiftSubgroup_eq_leechLattice`, the carrier
+  decomposition {forward}`TauCeti.mem_leechLattice_carrier_iff`, and
+  {forward}`TauCeti.isEven_leechLattice`, {forward}`TauCeti.isUnimodular_leechLattice`,
+  {forward}`TauCeti.isPosDef_leechLattice`, and {forward}`TauCeti.finrank_leechLattice`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11, and
   Chapter 10.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -55,20 +58,20 @@ open BinaryGolay IntegralLattice
 
 /-! ### The odd shift -/
 
-/-- **The odd Leech shift** `(-3/2, 1/2, …, 1/2)`, whose distinguished coordinate is `0`. -/
+/-- *The odd Leech shift* $`(-3/2, 1/2, \ldots, 1/2)`, whose distinguished coordinate is $`0`. -/
 def leechShift : Fin 24 → ℚ := fun i ↦ if i = 0 then -(3 / 2) else 1 / 2
 
-/-- The coordinates of the Leech shift: `-3/2` at the distinguished coordinate `0` and `1/2`
+/-- The coordinates of the Leech shift: $`-3/2` at the distinguished coordinate $`0` and $`1/2`
 elsewhere. -/
 theorem leechShift_apply (i : Fin 24) : leechShift i = if i = 0 then -(3 / 2) else 1 / 2 :=
   (rfl)
 
-/-- The distinguished coordinate of the Leech shift is `-3/2`. -/
+/-- The distinguished coordinate of the Leech shift is $`-3/2`. -/
 @[simp]
 theorem leechShift_zero : leechShift 0 = -(3 / 2) := by
   simp [leechShift]
 
-/-- Every other coordinate of the Leech shift is `1/2`. -/
+/-- Every other coordinate of the Leech shift is $`1/2`. -/
 @[simp]
 theorem leechShift_of_ne_zero {i : Fin 24} (hi : i ≠ 0) : leechShift i = 1 / 2 := by
   simp [leechShift, hi]
@@ -89,15 +92,15 @@ theorem leechShift_dotProduct (x : Fin 24 → ℚ) :
     ← Finset.mul_sum]
   ring
 
-/-- The Golay Construction B form pairs the Leech shift with `x` to a quarter of the coordinate
-sum minus the distinguished coordinate. -/
+/-- The Golay Construction B form pairs the Leech shift with {lean}`x` to a quarter of the
+coordinate sum minus the distinguished coordinate. -/
 theorem constructionBLattice_form_leechShift_left (x : Fin 24 → ℚ) :
     constructionBLattice.form leechShift x = (∑ i, x i) / 4 - x 0 := by
   rw [constructionBLattice_form, ConstructionA.form_apply, leechShift_dotProduct]
   push_cast
   ring
 
-/-- **The Leech shift has norm four.** -/
+/-- *The Leech shift has norm four.* -/
 theorem constructionBLattice_form_leechShift_leechShift :
     constructionBLattice.form leechShift leechShift = 4 := by
   rw [constructionBLattice_form_leechShift_left, Fin.sum_univ_succ, leechShift_zero]
@@ -105,8 +108,8 @@ theorem constructionBLattice_form_leechShift_leechShift :
     Fintype.card_fin, nsmul_eq_mul]
   norm_num
 
-/-- **The Leech shift pairs integrally with Construction B**: for `x` in Construction B,
-`B(s, x) = (∑ xᵢ) / 4 - x₀` is an integer. -/
+/-- *The Leech shift pairs integrally with Construction B*: for $`x` in Construction B,
+$`B(s, x) = (\sum x_i) / 4 - x_0` is an integer. -/
 theorem leechShift_mem_constructionBLattice_dualCarrier :
     leechShift ∈ constructionBLattice.dualCarrier := by
   rw [IntegralLattice.dualCarrier, LinearMap.BilinForm.mem_dualSubmodule]
@@ -119,8 +122,8 @@ theorem leechShift_mem_constructionBLattice_dualCarrier :
   simp only [algebraMap_int_eq, eq_intCast, Int.cast_sub]
   ring
 
-/-- Twice the Leech shift, `(-3, 1, …, 1)`, lies in Construction B: it reduces to the all-ones
-Golay word and has coordinate sum `20`. -/
+/-- Twice the Leech shift, $`(-3, 1, \ldots, 1)`, lies in Construction B: it reduces to the all-ones
+Golay word and has coordinate sum $`20`. -/
 theorem two_zsmul_leechShift_mem_constructionBLattice_carrier :
     (2 : ℤ) • leechShift ∈ constructionBLattice.carrier := by
   have hcast : (2 : ℤ) • leechShift = fun i ↦ ((if i = 0 then -3 else 1 : ℤ) : ℚ) := by
@@ -182,7 +185,7 @@ theorem two_nsmul_leechShiftClass : 2 • leechShiftClass = 0 := by
 theorem addOrderOf_leechShiftClass : addOrderOf leechShiftClass = 2 :=
   addOrderOf_eq_prime two_nsmul_leechShiftClass leechShiftClass_ne_zero
 
-/-- **The Leech glue subgroup** of the discriminant group of the Golay Construction B lattice,
+/-- *The Leech glue subgroup* of the discriminant group of the Golay Construction B lattice,
 generated by the class of the Leech shift. -/
 noncomputable def leechShiftSubgroup : AddSubgroup constructionBLattice.DiscriminantGroup :=
   AddSubgroup.zmultiples leechShiftClass
@@ -198,7 +201,7 @@ theorem natCard_leechShiftSubgroup : Nat.card leechShiftSubgroup = 2 := by
   rw [leechShiftSubgroup, Nat.card_zmultiples, addOrderOf_leechShiftClass]
 
 /-- The discriminant quadratic map vanishes on the class of the Leech shift, whose half-norm
-`4 / 2` is an integer. -/
+$`4 / 2` is an integer. -/
 @[simp]
 theorem discriminantQuadraticMap_leechShiftClass :
     constructionBLattice.discriminantQuadraticMap isEven_constructionBLattice
@@ -206,7 +209,7 @@ theorem discriminantQuadraticMap_leechShiftClass :
   rw [leechShiftClass_def, constructionBLattice.discriminantQuadraticMap_mk_eq_zero_iff]
   exact ⟨2, by rw [constructionBLattice_form_leechShift_leechShift]; norm_num⟩
 
-/-- **The Leech glue subgroup is quadratic-isotropic.** -/
+/-- *The Leech glue subgroup is quadratic-isotropic.* -/
 theorem isIsotropic_leechShiftSubgroup :
     (constructionBLattice.discriminantQuadraticModule
       isEven_constructionBLattice).IsIsotropic leechShiftSubgroup := by
@@ -219,7 +222,7 @@ theorem isIsotropic_leechShiftSubgroup :
   · exact QuadraticMap.map_zero _
   · exact discriminantQuadraticMap_leechShiftClass
 
-/-- **The Leech glue subgroup is Lagrangian**: it is isotropic of order two in a discriminant
+/-- *The Leech glue subgroup is Lagrangian*: it is isotropic of order two in a discriminant
 group of order four. -/
 theorem isLagrangian_leechShiftSubgroup :
     (constructionBLattice.discriminantQuadraticModule
@@ -235,9 +238,9 @@ theorem isLagrangian_leechShiftSubgroup :
 
 /-! ### The Leech lattice -/
 
-/-- **The Leech lattice**, glued from the Golay Construction B lattice along the order-two
-subgroup generated by the odd shift `(-3/2, 1/2, …, 1/2)`. Its carrier is the union of the
-Construction B lattice and its translate by the shift, by `mem_leechLattice_carrier_iff`. -/
+/-- *The Leech lattice*, glued from the Golay Construction B lattice along the order-two subgroup
+generated by the odd shift $`(-3/2, 1/2, \ldots, 1/2)`. Its carrier is the union of the Construction
+B lattice and its translate by the shift, by {forward}`mem_leechLattice_carrier_iff`. -/
 noncomputable def leechLattice : IntegralLattice (Fin 24 → ℚ) :=
   constructionBLattice.ofIsotropicSubgroup isEven_constructionBLattice leechShiftSubgroup
     isIsotropic_leechShiftSubgroup
@@ -263,7 +266,7 @@ theorem leechLattice_carrier : leechLattice.carrier =
 theorem leechLattice_form : leechLattice.form = ConstructionA.form 2 := by
   rw [leechLattice, ofIsotropicSubgroup_form, constructionBLattice_form]
 
-/-- **The carrier decomposition of the Leech lattice**: a vector lies in the Leech lattice
+/-- *The carrier decomposition of the Leech lattice*: a vector lies in the Leech lattice
 exactly when it or its difference with the odd shift lies in the Golay Construction B
 lattice. -/
 @[simp]
@@ -307,7 +310,7 @@ theorem mem_constructionBLattice_carrier_of_apply_eq_intCast {x : Fin 24 → ℚ
   have h3 := Int.cast_injective h2
   split_ifs at h3 <;> omega
 
-/-- **The Golay Construction B lattice has index two in the Leech lattice.** -/
+/-- *The Golay Construction B lattice has index two in the Leech lattice.* -/
 theorem relIndex_constructionBLattice_leechLattice :
     constructionBLattice.carrier.toAddSubgroup.relIndex leechLattice.carrier.toAddSubgroup = 2 := by
   rw [leechLattice_carrier, ← IntermediateCarrier.index_def,
@@ -318,11 +321,11 @@ theorem relIndex_constructionBLattice_leechLattice :
 instance instIsNondegenerateLeechLattice : leechLattice.IsNondegenerate :=
   instIsNondegenerateOfIsotropicSubgroup _ _ _ _
 
-/-- **The Leech lattice is even.** -/
+/-- *The Leech lattice is even.* -/
 theorem isEven_leechLattice : leechLattice.IsEven :=
   isEven_ofIsotropicSubgroup _ _ _ _
 
-/-- **The Leech lattice is unimodular**, being glued along a Lagrangian subgroup. -/
+/-- *The Leech lattice is unimodular*, being glued along a Lagrangian subgroup. -/
 theorem isUnimodular_leechLattice : leechLattice.IsUnimodular :=
   (constructionBLattice.isUnimodular_ofIsotropicSubgroup_iff_isLagrangian _ _ _).mpr
     isLagrangian_leechShiftSubgroup.toFiniteBilinearModule
@@ -332,11 +335,11 @@ theorem isUnimodular_leechLattice : leechLattice.IsUnimodular :=
 theorem discriminant_leechLattice : leechLattice.discriminant = 1 :=
   leechLattice.isUnimodular_iff_discriminant_eq_one.mp isUnimodular_leechLattice
 
-/-- **The Leech lattice is positive definite.** -/
+/-- *The Leech lattice is positive definite.* -/
 theorem isPosDef_leechLattice : leechLattice.IsPosDef :=
   (isPosDef_ofIsotropicSubgroup_iff _ _ _ _).mpr isPosDef_constructionBLattice
 
-/-- The Leech lattice has rank `24`. -/
+/-- The Leech lattice has rank $`24`. -/
 @[simp]
 theorem finrank_leechLattice : Module.finrank ℤ leechLattice = 24 := by
   rw [finrank_carrier, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]

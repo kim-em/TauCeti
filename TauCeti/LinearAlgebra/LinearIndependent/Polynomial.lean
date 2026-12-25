@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.Inductions
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting linear independence from `k` to `k[X]`
+# Lifting linear independence from $`k` to $`k[X]`
 
-Let `M` be a `k[X]`-module. A family in `M` that is linearly independent over `k` need not be
-linearly independent over `k[X]`. It is, provided `X` acts injectively on the `k[X]`-span of the
-family and the `k`-span of the family meets `X` times its `k[X]`-span only in zero: a relation over
-`k[X]` then has vanishing constant terms, so it can be divided by `X` indefinitely.
+Let $`M` be a $`k[X]`-module. A family in $`M` that is linearly independent over $`k` need not be
+linearly independent over $`k[X]`. It is, provided $`X` acts injectively on the $`k[X]`-span of the
+family and the $`k`-span of the family meets $`X` times its $`k[X]`-span only in zero: a relation
+over $`k[X]` then has vanishing constant terms, so it can be divided by $`X` indefinitely.
 
 ## Main results
 
-* `LinearIndependent.polynomial`: a `k`-linearly independent family is `k[X]`-linearly independent
-  if `X` is injective on its `k[X]`-span and its `k`-span meets `X` times that span only in zero.
+* {forward}`LinearIndependent.polynomial`: a $`k`-linearly independent family is $`k[X]`-linearly
+  independent if $`X` is injective on its $`k[X]`-span and its $`k`-span meets $`X` times that span
+  only in zero.
 -/
 
 public section
@@ -32,10 +36,10 @@ namespace LinearIndependent
 variable {k M ι : Type*} [Ring k] [AddCommGroup M] [Module k M] [Module k[X] M]
   [IsScalarTower k k[X] M] {b : ι → M}
 
-/-- A family that is linearly independent over `k` is linearly independent over `k[X]`, provided
-`X` acts injectively on its `k[X]`-span and its `k`-span meets `X` times its `k[X]`-span only in
-zero. A relation over `k[X]` then has vanishing constant terms, so it can be divided by `X`
-indefinitely. -/
+/-- A family that is linearly independent over {lean}`k` is linearly independent over $`k[X]`,
+provided {name}`X` acts injectively on its $`k[X]`-span and its {lean}`k`-span meets {name}`X` times
+its $`k[X]`-span only in zero. A relation over $`k[X]` then has vanishing constant terms, so it can
+be divided by {name}`X` indefinitely. -/
 theorem polynomial (hli : LinearIndependent k b)
     (hreg : ∀ x ∈ Submodule.span k[X] (Set.range b), (X : k[X]) • x = 0 → x = 0)
     (hdisj : ∀ z ∈ Submodule.span k (Set.range b), ∀ y ∈ Submodule.span k[X] (Set.range b),

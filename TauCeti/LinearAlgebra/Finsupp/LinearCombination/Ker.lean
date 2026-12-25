@@ -16,18 +16,22 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.Flat.Localization
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of finite linear combinations
 
-Given a finite family `v : ι → N` of vectors in an `R`-module `N`, let
-`V = Fintype.linearCombination R v : (ι → R) →ₗ[R] N`. Saturation for torsion-free `N` follows
-from the quotient torsion-freeness instance in `TauCeti.LinearAlgebra.Quotient.Basic`.
+Given a finite family $`v : \iota \to N` of vectors in an $`R`-module $`N`, let $`V = `
+{name}`Fintype.linearCombination` $`R` $`v`, an $`R`-linear map from $`\iota \to R` to $`N`.
+Saturation for torsion-free $`N` follows from the quotient torsion-freeness instance in
+{module -checked}`TauCeti.LinearAlgebra.Quotient.Basic`.
 
-Over a domain `R` with fraction field `K`, a family that spans after extension to `K`
-has kernel of rank `#ι - finrank R N` by
-`Fintype.finrank_ker_linearCombination_of_span_baseChange`. In particular, if the extended
-family spans a plane, the kernel has rank `#ι - 2`.
+Over a domain $`R` with fraction field $`K`, a family that spans after extension to $`K`
+has kernel of rank $`\#\iota - \operatorname{finrank}(R, N)` by
+{forward}`Fintype.finrank_ker_linearCombination_of_span_baseChange`. In particular, if the extended
+family spans a plane, the kernel has rank $`\#\iota - 2`.
 -/
 
 public section
@@ -41,8 +45,8 @@ section FractionField
 variable {R K N ι : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] [AddCommGroup N] [Module R N] [Fintype ι]
 
-/-- If the image of `v` spans `K ⊗[R] N` over `K`, then `ker V` has `R`-rank
-`#ι - finrank R N`. -/
+/-- If the image of {lean}`v` spans $`K \otimes_{R} N` over {lean}`K`, then $`\ker V` has
+{lean}`R`-rank $`\#\iota - \operatorname{finrank}(R, N)`. -/
 theorem finrank_ker_linearCombination_of_span_baseChange {v : ι → N}
     (hspan : Submodule.span K (Set.range fun i ↦ (1 : K) ⊗ₜ[R] v i) = ⊤) :
     Module.finrank R (LinearMap.ker (Fintype.linearCombination R v)) =
@@ -65,7 +69,7 @@ theorem finrank_ker_linearCombination_of_span_baseChange {v : ι → N}
 
 end FractionField
 
-/-! ### Concrete checks -/
+/-! ## Concrete checks -/
 
 section Checks
 

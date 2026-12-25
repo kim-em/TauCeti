@@ -10,68 +10,77 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper isometries and proper classes of integral lattices
 
-An isometry `e : L ≅ M` between two integral lattices in the same rational space `V` is
-**proper** when its ambient linear equivalence of `V` has positive determinant, that is, when it
-preserves the orientations of `V`. For a self-isometry of `L` the ambient determinant is the
+An isometry $`e : L \cong M` between two integral lattices in the same rational space $`V` is
+*proper* when its ambient linear equivalence of $`V` has positive determinant, that is, when it
+preserves the orientations of $`V`. For a self-isometry of $`L` the ambient determinant is the
 determinant of its restriction to the carrier, so the proper self-isometries are exactly the
-elements of `SO(L)`. The ambient determinant of a self-isometry, or of an isometry between
-lattices carrying the same nondegenerate form, is `±1`, and there proper means determinant one.
-Since source and target may carry different forms, the ambient determinant of a general isometry
-need not be `±1`: for instance `x ↦ 2 • x` on `ℚ` carries `ℤ` with the form `x * y` onto `2ℤ`
-with the form `x * y / 4`. Properness therefore asks only for a positive determinant.
+elements of $`\operatorname{SO}(L)`. The ambient determinant of a self-isometry, or of an isometry
+between lattices carrying the same nondegenerate form, is $`\pm1`, and there proper means
+determinant one. Since source and target may carry different forms, the ambient determinant of a
+general isometry need not be $`\pm1`: for instance $`x \mapsto 2 \cdot x` on $`\mathbb{Q}` carries
+$`\mathbb{Z}` with the form $`x \cdot y` onto $`2\mathbb{Z}` with the form $`x \cdot y / 4`.
+Properness therefore asks only for a positive determinant.
 
-Proper isometry is an equivalence relation, and its classes are the **proper classes**
-`cls⁺ L`. Every proper class lies in a single class `cls L`, and each class consists of one or
-two proper classes. In positive rank, it is one proper class exactly when `L` has an improper
-self-isometry, so that `[O(L) : SO(L)] = 2`, and two proper classes when `O(L) = SO(L)`; in
-either case the number of proper classes in the class of `L` times `[O(L) : SO(L)]` is `2`.
-In rank zero every isometry is proper, and the class of `L` is a single proper class.
+Proper isometry is an equivalence relation, and its classes are the *proper classes*
+$`\operatorname{cls}^+(L)`. Every proper class lies in a single class $`\operatorname{cls}(L)`, and
+each class consists of one or two proper classes. In positive rank, it is one proper class exactly
+when $`L` has an improper self-isometry, so that $`[O(L) : \operatorname{SO}(L)] = 2`, and two
+proper classes when $`O(L) = \operatorname{SO}(L)`; in either case the number of proper classes in
+the class of $`L` times $`[O(L) : \operatorname{SO}(L)]` is $`2`. In rank zero every isometry is
+proper, and the class of $`L` is a single proper class.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.Isometry.IsProper`: an isometry whose ambient equivalence has positive
-  determinant.
-* `TauCeti.IntegralLattice.properIsometrySetoid`: proper isometry of integral lattices in `V`.
-* `TauCeti.IntegralLattice.ProperIsometryQuotient`: the proper classes of integral lattices in
-  `V`, and `TauCeti.IntegralLattice.properIsometryClass`: the proper class `cls⁺ L` of a lattice.
-* `TauCeti.IntegralLattice.ProperIsometryQuotient.toIsometryQuotient`: the class containing a
-  proper class.
-* `TauCeti.IntegralLattice.properIsometryQuotientEquiv`: transport of proper classes along an
-  ambient linear equivalence.
-* `TauCeti.IntegralLattice.instMulActionIntProperIsometryQuotient`: scaling the forms by an
+* {forward}`TauCeti.IntegralLattice.Isometry.IsProper`: an isometry whose ambient equivalence has
+  positive determinant.
+* {forward}`TauCeti.IntegralLattice.properIsometrySetoid`: proper isometry of integral lattices in
+  $`V`.
+* {forward}`TauCeti.IntegralLattice.ProperIsometryQuotient`: the proper classes of integral lattices
+  in $`V`, and {forward}`TauCeti.IntegralLattice.properIsometryClass`: the proper class
+  $`\operatorname{cls}^+(L)` of a lattice.
+* {forward}`TauCeti.IntegralLattice.ProperIsometryQuotient.toIsometryQuotient`: the class containing
+  a proper class.
+* {forward}`TauCeti.IntegralLattice.properIsometryQuotientEquiv`: transport of proper classes along
+  an ambient linear equivalence.
+* {forward}`TauCeti.IntegralLattice.instMulActionIntProperIsometryQuotient`: scaling the forms by an
   integer acts on proper classes.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.Isometry.isProper_iff_det_eq_one`: a self-isometry is proper exactly
-  when it lies in `SO(L)`.
-* `TauCeti.IntegralLattice.Isometry.isProper_trans_iff`: a composite of isometries is proper
-  exactly when both factors are proper or both are improper.
-* `TauCeti.IntegralLattice.Isometry.isProper_smul_iff` and
-  `TauCeti.IntegralLattice.natCard_specialOrthogonalGroup_smul`: scaling the forms by an integer
-  preserves properness, and by a nonzero integer it keeps the order of `SO(L)`.
-* `TauCeti.IntegralLattice.properIsometryClass_eq_properIsometryClass_iff_of_index_eq_two`: when
-  `L` has an improper self-isometry, the proper class of `L` is its class.
-* `TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_pair` and
-  `TauCeti.IntegralLattice.properIsometryClass_transport_eq_iff`: the proper classes in the class
-  of `L` are those of `L` and of its transport along an orientation-reversing equivalence, and
-  these agree exactly when `L` has an improper self-isometry.
-* `TauCeti.IntegralLattice.natCard_preimage_toIsometryQuotient_mul_index`: in positive rank, the
-  number of proper classes in the class of `L`, times `[O(L) : SO(L)]`, is `2`.
-* `TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_singleton_of_index_eq_two` and
-  `TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_singleton_of_finrank_eq_zero`: the class
-  of `L` is the single proper class of `L` when `L` has an improper self-isometry, and in rank
-  zero.
+* {forward}`TauCeti.IntegralLattice.Isometry.isProper_iff_det_eq_one`: a self-isometry is proper
+  exactly when it lies in $`\operatorname{SO}(L)`.
+* {forward}`TauCeti.IntegralLattice.Isometry.isProper_trans_iff`: a composite of isometries is
+  proper exactly when both factors are proper or both are improper.
+* {forward}`TauCeti.IntegralLattice.Isometry.isProper_smul_iff` and
+  {forward}`TauCeti.IntegralLattice.natCard_specialOrthogonalGroup_smul`: scaling the forms by an
+  integer preserves properness, and by a nonzero integer it keeps the order of
+  $`\operatorname{SO}(L)`.
+* {forward}`TauCeti.IntegralLattice.properIsometryClass_eq_properIsometryClass_iff_of_index_eq_two`:
+  when $`L` has an improper self-isometry, the proper class of $`L` is its class.
+* {forward}`TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_pair` and
+  {forward}`TauCeti.IntegralLattice.properIsometryClass_transport_eq_iff`: the proper classes in the
+  class of $`L` are those of $`L` and of its transport along an orientation-reversing equivalence,
+  and these agree exactly when $`L` has an improper self-isometry.
+* {forward}`TauCeti.IntegralLattice.natCard_preimage_toIsometryQuotient_mul_index`: in positive
+  rank, the number of proper classes in the class of $`L`, times $`[O(L) : \operatorname{SO}(L)]`,
+  is $`2`.
+* {forward}`TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_singleton_of_index_eq_two` and
+  {forward}`TauCeti.IntegralLattice.preimage_toIsometryQuotient_eq_singleton_of_finrank_eq_zero`:
+  the class of $`L` is the single proper class of $`L` when $`L` has an improper self-isometry, and
+  in rank zero.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102A, for classes and proper classes of
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102A, for classes and proper classes of
   lattices.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 9, §1.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 9, §1.
 -/
 
 public section
@@ -90,8 +99,8 @@ section IsProper
 
 variable {L M N : IntegralLattice V}
 
-/-- An isometry between integral lattices in the same rational space is *proper* when its ambient
-linear equivalence has positive determinant, that is, preserves the orientations of `V`. -/
+/-- An isometry between integral lattices in the same rational space is _proper_ when its ambient
+linear equivalence has positive determinant, that is, preserves the orientations of {lean}`V`. -/
 def IsProper (e : Isometry L M) : Prop :=
   0 < (LinearEquiv.det (e : V ≃ₗ[ℚ] V) : ℚ)
 
@@ -152,17 +161,18 @@ theorem coe_det_toLinearEquiv (e : Isometry L L) :
   exact LinearMap.det_eq_algebraMap_det_of_isFullLattice _ _ fun x ↦
     (coe_carrierEquiv_apply e x).symm
 
-/-- A self-isometry is proper exactly when it lies in `SO(L)`, that is, has determinant one. -/
+/-- A self-isometry is proper exactly when it lies in $`\operatorname{SO}(L)`, that is, has
+determinant one. -/
 theorem isProper_iff_det_eq_one (e : Isometry L L) : e.IsProper ↔ det L e = 1 := by
   rw [isProper_iff, coe_det_toLinearEquiv]
   rcases det_eq_one_or_neg_one e with h | h <;> simp [h]
 
-/-- A self-isometry is improper exactly when it has determinant `-1`. -/
+/-- A self-isometry is improper exactly when it has determinant $`-1`. -/
 theorem det_eq_neg_one_iff_not_isProper (e : Isometry L L) : det L e = -1 ↔ ¬ e.IsProper := by
   rw [isProper_iff_det_eq_one]
   rcases det_eq_one_or_neg_one e with h | h <;> simp [h]
 
-/-- A self-isometry is proper exactly when it lies in `SO(L)`. -/
+/-- A self-isometry is proper exactly when it lies in $`\operatorname{SO}(L)`. -/
 theorem isProper_iff_mem_specialOrthogonalGroup (e : Isometry L L) :
     e.IsProper ↔ e ∈ specialOrthogonalGroup L := by
   rw [mem_specialOrthogonalGroup_iff, isProper_iff_det_eq_one]
@@ -199,17 +209,17 @@ def properIsometrySetoid : Setoid (IntegralLattice V) where
   iseqv := ⟨fun L ↦ ⟨refl L, isProper_refl L⟩, fun ⟨e, he⟩ ↦ ⟨e.symm, he.symm⟩,
     fun ⟨e, he⟩ ⟨f, hf⟩ ↦ ⟨e.trans f, he.trans hf⟩⟩
 
-/-- Two lattices are related by `properIsometrySetoid` exactly when they are properly
+/-- Two lattices are related by {name}`properIsometrySetoid` exactly when they are properly
 isometric. -/
 theorem properIsometrySetoid_apply {L M : IntegralLattice V} :
     properIsometrySetoid V L M ↔ ∃ e : Isometry L M, e.IsProper :=
   Iff.rfl
 
 variable (V) in
-/-- The proper classes of integral lattices in a rational space `V`. -/
+/-- The proper classes of integral lattices in a rational space {lean}`V`. -/
 abbrev ProperIsometryQuotient : Type u := Quotient (properIsometrySetoid V)
 
-/-- The proper class `cls⁺ L` of an integral lattice. -/
+/-- The proper class $`\operatorname{cls}^+(L)` of an integral lattice. -/
 def properIsometryClass (L : IntegralLattice V) : ProperIsometryQuotient V :=
   Quotient.mk _ L
 
@@ -246,7 +256,7 @@ def ProperIsometryQuotient.toIsometryQuotient :
     ProperIsometryQuotient V → IsometryQuotient V :=
   Quotient.lift isometryClass fun _ _ ⟨e, _⟩ ↦ e.isometryClass_eq
 
-/-- The proper class of `L` lies in the class of `L`. -/
+/-- The proper class of {lean}`L` lies in the class of {lean}`L`. -/
 @[simp]
 theorem ProperIsometryQuotient.toIsometryQuotient_properIsometryClass (L : IntegralLattice V) :
     L.properIsometryClass.toIsometryQuotient = L.isometryClass :=
@@ -267,9 +277,9 @@ theorem ProperIsometryQuotient.nonempty_isometry_out (d : ProperIsometryQuotient
 
 open ProperIsometryQuotient
 
-/-- **A class with an improper automorphism is a single proper class.** If `L` has an improper
-self-isometry, so that `[O(L) : SO(L)] = 2`, then the lattices properly isometric to `L` are
-exactly those isometric to `L`. -/
+/-- *A class with an improper automorphism is a single proper class.* If {lean}`L` has an improper
+self-isometry, so that $`[O(L) : \operatorname{SO}(L)] = 2`, then the lattices properly isometric to
+{lean}`L` are exactly those isometric to {lean}`L`. -/
 theorem properIsometryClass_eq_properIsometryClass_iff_of_index_eq_two {L M : IntegralLattice V}
     (h : (specialOrthogonalGroup L).index = 2) :
     L.properIsometryClass = M.properIsometryClass ↔ L.isometryClass = M.isometryClass := by
@@ -282,7 +292,8 @@ theorem properIsometryClass_eq_properIsometryClass_iff_of_index_eq_two {L M : In
   have ha' : ¬ a.IsProper := (det_eq_neg_one_iff_not_isProper a).mp ha
   exact ((isProper_trans_iff a e).mpr (iff_of_false ha' he)).properIsometryClass_eq
 
-/-- When `L` has an improper self-isometry, its class is the single proper class of `L`. -/
+/-- When {lean}`L` has an improper self-isometry, its class is the single proper class of {lean}`L`.
+-/
 theorem preimage_toIsometryQuotient_eq_singleton_of_index_eq_two {L : IntegralLattice V}
     (h : (specialOrthogonalGroup L).index = 2) :
     toIsometryQuotient ⁻¹' {L.isometryClass} = {L.properIsometryClass} := by
@@ -291,9 +302,10 @@ theorem preimage_toIsometryQuotient_eq_singleton_of_index_eq_two {L : IntegralLa
   simp only [Set.mem_preimage, toIsometryQuotient_properIsometryClass, Set.mem_singleton_iff]
   rw [eq_comm, ← properIsometryClass_eq_properIsometryClass_iff_of_index_eq_two h, eq_comm]
 
-/-- **A class consists of the proper classes of `L` and of a reversed copy.** The proper classes
-in the class of `L` are the proper class of `L` and the proper class of its transport along any
-orientation-reversing equivalence `g` of `V` (one exists exactly in positive rank). -/
+/-- *A class consists of the proper classes of {lean}`L` and of a reversed copy.* The proper classes
+in the class of {lean}`L` are the proper class of {lean}`L` and the proper class of its transport
+along any orientation-reversing equivalence {lean}`g` of {lean}`V` (one exists exactly in positive
+rank). -/
 theorem preimage_toIsometryQuotient_eq_pair {L : IntegralLattice V} {g : V ≃ₗ[ℚ] V}
     (hg : (LinearEquiv.det g : ℚ) < 0) :
     toIsometryQuotient ⁻¹' {L.isometryClass} =
@@ -314,8 +326,8 @@ theorem preimage_toIsometryQuotient_eq_pair {L : IntegralLattice V} {g : V ≃�
     · simpa using congrArg toIsometryQuotient h
     · simpa [(L.transportIsometry g).isometryClass_eq] using congrArg toIsometryQuotient h
 
-/-- The proper class of `L` and that of its transport along an orientation-reversing equivalence
-agree exactly when `L` has an improper self-isometry. -/
+/-- The proper class of {lean}`L` and that of its transport along an orientation-reversing
+equivalence agree exactly when {lean}`L` has an improper self-isometry. -/
 theorem properIsometryClass_transport_eq_iff {L : IntegralLattice V} {g : V ≃ₗ[ℚ] V}
     (hg : (LinearEquiv.det g : ℚ) < 0) :
     L.properIsometryClass = (L.transport g).properIsometryClass ↔
@@ -331,9 +343,9 @@ theorem properIsometryClass_transport_eq_iff {L : IntegralLattice V} {g : V ≃�
     have ha' : ¬ a.IsProper := (det_eq_neg_one_iff_not_isProper a).mp ha
     exact ⟨a.trans (L.transportIsometry g), (isProper_trans_iff _ _).mpr (iff_of_false ha' ht)⟩
 
-/-- **The class of a lattice of positive rank splits into `2 / [O(L) : SO(L)]` proper classes.**
-It is one proper class when `L` has an improper self-isometry, and two proper classes when
-`O(L) = SO(L)`. -/
+/-- *The class of a lattice of positive rank splits into $`2 / [O(L) : \operatorname{SO}(L)]` proper
+classes.* It is one proper class when {lean}`L` has an improper self-isometry, and two proper
+classes when $`O(L) = \operatorname{SO}(L)`. -/
 theorem natCard_preimage_toIsometryQuotient_mul_index (L : IntegralLattice V)
     (hV : 0 < finrank ℚ V) :
     Nat.card (toIsometryQuotient ⁻¹' {L.isometryClass}) *
@@ -348,7 +360,7 @@ theorem natCard_preimage_toIsometryQuotient_mul_index (L : IntegralLattice V)
     rw [preimage_toIsometryQuotient_eq_pair hg, h, Nat.card_coe_set_eq, Set.ncard_pair hne]
   · rw [preimage_toIsometryQuotient_eq_singleton_of_index_eq_two h, h, Nat.card_unique]
 
-/-- **In rank zero a class is a single proper class**: every isometry of the zero space is
+/-- *In rank zero a class is a single proper class*: every isometry of the zero space is
 proper. -/
 theorem preimage_toIsometryQuotient_eq_singleton_of_finrank_eq_zero (L : IntegralLattice V)
     (hV : finrank ℚ V = 0) :
@@ -395,9 +407,10 @@ theorem natCard_preimage_toIsometryQuotient_le_two (c : IsometryQuotient V) :
           (specialOrthogonalGroup L).index := Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero h₀)
       _ = 2 := h
 
-/-- Conjugating an isometry of lattices in `V` by the transport isometries along `f : V ≃ W`
-gives an isometry of the transported lattices in `W`, which is proper exactly when the original
-one is: conjugation does not change the determinant of an ambient equivalence. -/
+/-- Conjugating an isometry of lattices in {lean}`V` by the transport isometries along
+$`f : V \simeq W` gives an isometry of the transported lattices in {lean}`W`, which is proper
+exactly when the original one is: conjugation does not change the determinant of an ambient
+equivalence. -/
 theorem isProper_transportIsometry_symm_trans_trans_iff (f : V ≃ₗ[ℚ] W)
     {M N : IntegralLattice V} (e : Isometry M N) :
     (((M.transportIsometry f).symm.trans e).trans (N.transportIsometry f)).IsProper ↔
@@ -409,8 +422,8 @@ theorem isProper_transportIsometry_symm_trans_trans_iff (f : V ≃ₗ[ℚ] W)
     simp
   rw [isProper_iff, isProper_iff, h, LinearEquiv.det_conj]
 
-/-- Transport along a rational linear equivalence `V ≃ W` identifies the proper classes of
-integral lattices in `V` with those in `W`. -/
+/-- Transport along a rational linear equivalence $`V \simeq W` identifies the proper classes of
+integral lattices in {lean}`V` with those in {lean}`W`. -/
 noncomputable def properIsometryQuotientEquiv (f : V ≃ₗ[ℚ] W) :
     ProperIsometryQuotient V ≃ ProperIsometryQuotient W where
   toFun := Quotient.map (·.transport f) fun _ _ ⟨e, he⟩ ↦
@@ -432,15 +445,15 @@ noncomputable def properIsometryQuotientEquiv (f : V ≃ₗ[ℚ] W) :
     ext x
     simp
 
-/-- `properIsometryQuotientEquiv f` sends the proper class of `M` to the proper class of its
-transport along `f`. -/
+/-- {lean}`properIsometryQuotientEquiv f` sends the proper class of {lean}`M` to the proper class of
+its transport along {lean}`f`. -/
 @[simp]
 theorem properIsometryQuotientEquiv_properIsometryClass (f : V ≃ₗ[ℚ] W) (M : IntegralLattice V) :
     properIsometryQuotientEquiv f M.properIsometryClass = (M.transport f).properIsometryClass :=
   (rfl)
 
-/-- The inverse of `properIsometryQuotientEquiv f` sends the proper class of `M` to the proper
-class of its transport along `f.symm`. -/
+/-- The inverse of {lean}`properIsometryQuotientEquiv f` sends the proper class of {lean}`M` to the
+proper class of its transport along {lean}`f.symm`. -/
 @[simp]
 theorem properIsometryQuotientEquiv_symm_properIsometryClass (f : V ≃ₗ[ℚ] W)
     (M : IntegralLattice W) :
@@ -456,8 +469,8 @@ theorem toIsometryQuotient_properIsometryQuotientEquiv (f : V ≃ₗ[ℚ] W)
   obtain ⟨M, rfl⟩ := properIsometryClass_surjective c
   simp
 
-/-- The transport along `f` of the representative of a proper class is properly isometric to the
-representative of the transported proper class. -/
+/-- The transport along {lean}`f` of the representative of a proper class is properly isometric to
+the representative of the transported proper class. -/
 theorem ProperIsometryQuotient.exists_isProper_transport_out (d : ProperIsometryQuotient V)
     (f : V ≃ₗ[ℚ] W) :
     ∃ e : Isometry (d.out.transport f) (properIsometryQuotientEquiv f d).out, e.IsProper := by
@@ -503,7 +516,8 @@ theorem smul_properIsometryClass (n : ℤ) (L : IntegralLattice V) :
     (properIsometryClass_out L.properIsometryClass)
   exact ((Isometry.isProper_smul_iff n e).mpr he).properIsometryClass_eq
 
-/-- Integer scaling of forms is an action of the multiplicative monoid `ℤ` on proper classes. -/
+/-- Integer scaling of forms is an action of the multiplicative monoid $`\mathbb{Z}` on proper
+classes. -/
 noncomputable instance instMulActionIntProperIsometryQuotient :
     MulAction ℤ (ProperIsometryQuotient V) where
   one_smul d := by

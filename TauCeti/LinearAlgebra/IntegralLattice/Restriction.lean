@@ -15,52 +15,72 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PrimitiveEmbedding
 public import TauCeti.LinearAlgebra.IntegralLattice.Ideals
 public import TauCeti.LinearAlgebra.IntegralLattice.Rationalization
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an integral lattice to a submodule
 
-A submodule `S` of an integral lattice `L` need not span the rational ambient space. Its
-restricted integral form nevertheless defines a full integral lattice in `ℚ ⊗[ℤ] S`.
-`IntegralLattice.restrict` constructs this lattice, and `restrictMap` embeds its ambient space
-into that of `L`, preserving the forms. Its range is exactly the rational span of the embedded
-submodule, and its integral carrier maps onto that submodule.
-`isEven_restrict_iff` characterizes evenness by the original integral norm on the submodule.
+A submodule $`S` of an integral lattice $`L` need not span the rational ambient space. Its
+restricted integral form nevertheless defines a full integral lattice in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} S`.
+{forward (full := TauCeti.IntegralLattice.restrict)}`IntegralLattice.restrict` constructs this
+lattice, and {forward (full := TauCeti.IntegralLattice.restrictMap)}`restrictMap` embeds its ambient
+space into that of $`L`, preserving the forms. Its range is exactly the rational span of the
+embedded submodule, and its integral carrier maps onto that submodule.
+{forward (full := TauCeti.IntegralLattice.isEven_restrict_iff)}`isEven_restrict_iff` characterizes
+evenness by the original integral norm on the submodule.
 
-When the embedded submodule is full, `restrictFull` instead keeps the original ambient space.
-`restrictFullIsometry` identifies these two constructions through the canonical rational
-extension of the inclusion. Neither construction assumes nondegeneracy: restrictions to
-isotropic submodules and to the zero submodule are allowed.
+When the embedded submodule is full,
+{forward (full := TauCeti.IntegralLattice.restrictFull)}`restrictFull` instead keeps the original
+ambient space.
+{forward (full := TauCeti.IntegralLattice.restrictFullIsometry)}`restrictFullIsometry` identifies
+these two constructions through the canonical rational extension of the inclusion. Neither
+construction assumes nondegeneracy: restrictions to isotropic submodules and to the zero submodule
+are allowed.
 
 These constructions let orthogonal summands be treated as lattices without imposing an
 incorrect full-span hypothesis on each summand.
 
-The rationalization uses `IntegralLattice.ofIntegralForm` and Mathlib's
-`LinearMap.liftBaseChange`.
+The rationalization uses
+{name (full := TauCeti.IntegralLattice.ofIntegralForm)}`IntegralLattice.ofIntegralForm` and
+Mathlib's {name}`LinearMap.liftBaseChange`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.restrict`: restriction in the submodule's own rational ambient space.
-* `TauCeti.IntegralLattice.restrictCarrierEquiv`: the canonical integral carrier equivalence.
-* `TauCeti.IntegralLattice.exists_ne_zero_smul_restrictMap_eq`: clearing denominators in the
-  restricted lattice realizes a nonzero multiple of a rational vector in the submodule.
-* `TauCeti.IntegralLattice.isEven_restrict_iff`: evenness characterized on the chosen submodule.
-* `TauCeti.IntegralLattice.restrictMap`: the rational extension of the inclusion, characterized by
-  `restrictMap_injective`, `range_restrictMap`,
-  `range_restrictMap_orthogonal_span_singleton_eq_ker`,
-  `form_restrictMap`, and `map_restrictMap_restrict_carrier`.
-* `TauCeti.IntegralLattice.restrictIsometry`: `restrictMap` as an isometric embedding of rational
-  forms; `anisotropic_restrict` passes anisotropy of the rational norm form to restrictions.
-* `TauCeti.IntegralLattice.restrictFull`: restriction to a full ambient submodule contained in the
-  original carrier, retaining the original rational ambient space; it inherits nondegeneracy and,
-  by `isEven_restrictFull`, evenness.
-* `TauCeti.IntegralLattice.inf`: the full restriction to the intersection of two carriers on the
-  same rational space, with the form of the first lattice.
-* `TauCeti.IntegralLattice.restrictFullIsometry`: the canonical comparison of the two restrictions
-  when the embedded submodule is full.
+* {forward}`TauCeti.IntegralLattice.restrict`: restriction in the submodule's own rational ambient
+  space.
+* {forward}`TauCeti.IntegralLattice.restrictCarrierEquiv`: the canonical integral carrier
+  equivalence.
+* {forward}`TauCeti.IntegralLattice.exists_ne_zero_smul_restrictMap_eq`: clearing denominators in
+  the restricted lattice realizes a nonzero multiple of a rational vector in the submodule.
+* {forward}`TauCeti.IntegralLattice.isEven_restrict_iff`: evenness characterized on the chosen
+  submodule.
+* {forward}`TauCeti.IntegralLattice.restrictMap`: the rational extension of the inclusion,
+  characterized by
+  {forward (full := TauCeti.IntegralLattice.restrictMap_injective)}`restrictMap_injective`,
+  {forward (full := TauCeti.IntegralLattice.range_restrictMap)}`range_restrictMap`,
+  {forward (full := TauCeti.IntegralLattice.range_restrictMap_orthogonal_span_singleton_eq_ker)}`range_restrictMap_orthogonal_span_singleton_eq_ker`,
+  {forward (full := TauCeti.IntegralLattice.form_restrictMap)}`form_restrictMap`, and
+  {forward (full := TauCeti.IntegralLattice.map_restrictMap_restrict_carrier)}`map_restrictMap_restrict_carrier`.
+* {forward}`TauCeti.IntegralLattice.restrictIsometry`:
+  {forward (full := TauCeti.IntegralLattice.restrictMap)}`restrictMap` as an isometric embedding of
+  rational forms;
+  {forward (full := TauCeti.IntegralLattice.anisotropic_restrict)}`anisotropic_restrict` passes
+  anisotropy of the rational norm form to restrictions.
+* {forward}`TauCeti.IntegralLattice.restrictFull`: restriction to a full ambient submodule contained
+  in the original carrier, retaining the original rational ambient space; it inherits nondegeneracy
+  and, by {forward (full := TauCeti.IntegralLattice.isEven_restrictFull)}`isEven_restrictFull`,
+  evenness.
+* {forward}`TauCeti.IntegralLattice.inf`: the full restriction to the intersection of two carriers
+  on the same rational space, with the form of the first lattice.
+* {forward}`TauCeti.IntegralLattice.restrictFullIsometry`: the canonical comparison of the two
+  restrictions when the embedded submodule is full.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -75,7 +95,7 @@ universe u
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 /-- Restrict a lattice to an arbitrary submodule of its carrier, in that submodule's own rational
-ambient space. Every such submodule is finite free over `ℤ`. -/
+ambient space. Every such submodule is finite free over $`\mathbb{Z}`. -/
 noncomputable def restrict (L : IntegralLattice V) (S : Submodule ℤ L) :
     IntegralLattice (ℚ ⊗[ℤ] S) :=
   ofIntegralForm (L.integralForm.restrict S) (L.isSymm_integralForm.restrict S)
@@ -175,8 +195,9 @@ theorem restrictMap_injective (L : IntegralLattice V) (S : Submodule ℤ L) :
   (L.carrier.subtype.comp S.subtype).liftBaseChange_injective (K := ℚ) (nonZeroDivisors ℤ)
     (L.carrier.injective_subtype.comp S.injective_subtype)
 
-/-- Clearing denominators in a restricted lattice: every vector in `ℚ ⊗[ℤ] S` has a nonzero
-integer multiple whose image under `restrictMap` comes from `S`. -/
+/-- Clearing denominators in a restricted lattice: every vector in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} S` has a nonzero integer multiple whose image under
+{name}`restrictMap` comes from {lean}`S`. -/
 theorem exists_ne_zero_smul_restrictMap_eq (L : IntegralLattice V) (S : Submodule ℤ L)
     (a : ℚ ⊗[ℤ] S) :
     ∃ k : ℤ, k ≠ 0 ∧ ∃ s : S, (k : ℚ) • L.restrictMap S a = ((s : L) : V) := by
@@ -192,8 +213,8 @@ theorem range_restrictMap (L : IntegralLattice V) (S : Submodule ℤ L) :
   rw [restrictMap, LinearMap.range_liftBaseChange, LinearMap.range_comp,
     Submodule.range_subtype]
 
-/-- The rational span of the orthogonal complement of a lattice vector `v` is the kernel of the
-rational pairing functional `L.form v`. -/
+/-- The rational span of the orthogonal complement of a lattice vector {lean}`v` is the kernel of
+the rational pairing functional {lean}`L.form v`. -/
 theorem range_restrictMap_orthogonal_span_singleton_eq_ker (L : IntegralLattice V) (v : L) :
     LinearMap.range (L.restrictMap (L.integralForm.orthogonal (ℤ ∙ v))) =
       LinearMap.ker (L.form (v : V)) := by
@@ -268,8 +289,8 @@ theorem restrictIsometryEquivOfLeSaturation_tmul (L : IntegralLattice V) {S T : 
     L.restrictIsometryEquivOfLeSaturation h hT (q ⊗ₜ[ℤ] x) =
       q ⊗ₜ[ℤ] Submodule.inclusion h x :=
   LinearMap.baseChange_tmul _ _ _
-/-- The restriction of `L.form` to the rational image of `S` is nondegenerate exactly when
-`L.restrict S` is nondegenerate. -/
+/-- The restriction of {lean}`L.form` to the rational image of {lean}`S` is nondegenerate exactly
+when {lean}`L.restrict S` is nondegenerate. -/
 theorem nondegenerate_form_restrict_range_restrictMap_iff (L : IntegralLattice V)
     (S : Submodule ℤ L) :
     (L.form.restrict (LinearMap.range (L.restrictMap S))).Nondegenerate ↔
@@ -342,8 +363,9 @@ theorem isPrimitiveEmbedding_restrictMap (L : IntegralLattice V) (S : Submodule 
     rwa [← hcarrier]
 
 /-- Restriction to a full ambient submodule contained in the carrier, retaining the original
-rational ambient space. Fullness is supplied as an `IsFullLattice ℚ` instance. The constructor
-`restrict` needs no span condition because it builds its own rational ambient space. -/
+rational ambient space. Fullness is supplied as an {lean}`N.IsFullLattice ℚ` instance. The
+constructor {name}`restrict` needs no span condition because it builds its own rational ambient
+space. -/
 def restrictFull (L : IntegralLattice V) (N : Submodule ℤ V) (hN : N ≤ L.carrier)
     [N.IsFullLattice ℚ] : IntegralLattice V :=
   ofSubmodule N L.form L.isSymm (L.le_dualSubmodule_of_le_carrier hN)
@@ -382,17 +404,17 @@ instance isFullLattice_carrier_inf (L M : IntegralLattice V) :
   have := L.finiteDimensional
   inferInstance
 
-/-- The integral lattice on the intersection of the carriers of `L` and `M`, with the form of
-`L`. -/
+/-- The integral lattice on the intersection of the carriers of {lean}`L` and {lean}`M`, with the
+form of {lean}`L`. -/
 noncomputable def inf (L M : IntegralLattice V) : IntegralLattice V :=
   L.restrictFull (L.carrier ⊓ M.carrier) inf_le_left
 
-/-- The carrier of `L.inf M` is the intersection of the two carriers. -/
+/-- The carrier of {lean}`L.inf M` is the intersection of the two carriers. -/
 @[simp]
 theorem inf_carrier (L M : IntegralLattice V) : (L.inf M).carrier = L.carrier ⊓ M.carrier :=
   restrictFull_carrier ..
 
-/-- The lattice `L.inf M` carries the form of `L`. -/
+/-- The lattice {lean}`L.inf M` carries the form of {lean}`L`. -/
 @[simp]
 theorem inf_form (L M : IntegralLattice V) : (L.inf M).form = L.form :=
   restrictFull_form ..

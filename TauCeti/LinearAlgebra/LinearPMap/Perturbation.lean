@@ -7,19 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.LinearPMap
 
+set_option doc.verso true
+
 /-!
 # Domain-defined perturbations of partial linear maps
 
-Adding a (semi)linear map defined on the domain of a partial (semi)linear map
-`A : E →ₛₗ.[σ] F` gives a partial map `A.perturb V` with the same domain, acting by
-`A x + V x`. Unlike Mathlib's `f +ᵥ A`, the perturbation `V : A.domain →ₛₗ[σ] F` need only
-be defined on the domain of `A`.
+Adding a (semi)linear map defined on the domain of a partial (semi)linear map $`A` from $`E` to $`F`
+(over $`\sigma`) gives a partial map {forward}`LinearPMap.perturb` applied to $`A` and $`V` with the
+same domain, acting by $`A(x) + V(x)`. Unlike Mathlib's $`f +_{v} A`, the perturbation $`V`, a
+$`\sigma`-semilinear map from the domain of $`A` to $`F`, need only be defined on the domain of
+$`A`.
 
 ## Provenance
 
 Adapted from the Apache-2.0 Spectra formalization
-(`Spectra/Operator/KatoRellich.lean`, commit
-`8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`; copyright (c) 2026
+(file Spectra/Operator/KatoRellich.lean, commit
+8dbaaf6728d1342ae16acf79fd7eef7c59b37e63; copyright (c) 2026
 Spectra Formalization Project), through the Kitware DKPS formalization.
 -/
 
@@ -32,17 +35,17 @@ section Algebraic
 variable {R S E F : Type*} [Ring R] [Ring S] {σ : R →+* S}
 variable [AddCommGroup E] [AddCommGroup F] [Module R E] [Module S F]
 
-/-- Add a map defined on `dom A` to `A`, keeping the domain unchanged. -/
+/-- Add a map defined on $`\operatorname{dom}(A)` to {lean}`A`, keeping the domain unchanged. -/
 def perturb (A : E →ₛₗ.[σ] F) (V : A.domain →ₛₗ[σ] F) : E →ₛₗ.[σ] F where
   domain := A.domain
   toFun := A.toFun + V
 
-/-- Perturbing leaves the domain alone — that is the point of `perturb`, and
+/-- Perturbing leaves the domain alone — that is the point of {name}`perturb`, and
 what lets a perturbed operator be compared with the original on the nose. -/
 @[simp] theorem perturb_domain (A : E →ₛₗ.[σ] F) (V : A.domain →ₛₗ[σ] F) :
     (perturb A V).domain = A.domain := (rfl)
 
-/-- The perturbed map acts by `A + V` pointwise on the shared domain. -/
+/-- The perturbed map acts by $`A + V` pointwise on the shared domain. -/
 @[simp] theorem perturb_apply (A : E →ₛₗ.[σ] F) (V : A.domain →ₛₗ[σ] F)
     (x : (perturb A V).domain) :
     perturb A V x = A ⟨x, perturb_domain A V ▸ x.property⟩ + V ⟨x, perturb_domain A V ▸ x.property⟩

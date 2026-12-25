@@ -12,73 +12,76 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.UnitNorm
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Covolume
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Hermite
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.UnitNormSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definite unimodular lattices of rank at most nine
 
-A positive definite unimodular lattice of rank at most nine is the standard lattice `Iₙ`, the root
-lattice `E₈`, or `I₁ ⊕ E₈`. In particular `E₈` is the unique even unimodular positive definite
-lattice of rank eight.
+A positive definite unimodular lattice of rank at most nine is the standard lattice $`I_n`, the root
+lattice $`E_8`, or $`I_1 \oplus E_8`. In particular $`E_8` is the unique even unimodular positive
+definite lattice of rank eight.
 
-For a positive definite unimodular lattice `L` of rank `n`, Hermite's inequality
-`3 ^ (n choose 2) · (min L)ⁿ ≤ 4 ^ (n choose 2)` bounds the minimum:
+For a positive definite unimodular lattice $`L` of rank $`n`, Hermite's inequality
+$`3^{\binom{n}{2}} \cdot (\min L)^n \le 4^{\binom{n}{2}}` bounds the minimum:
 
-* if `1 ≤ n ≤ 5`, then `min L = 1`, since `3 ^ (n choose 2) · 2ⁿ > 4 ^ (n choose 2)`;
-* if `n ≤ 8`, then `min L ≤ 2`: in rank zero the minimum is zero, and if `1 ≤ n ≤ 8`, then
-  `3 ^ (n choose 2) · 3ⁿ > 4 ^ (n choose 2)`.
+* if $`1 \le n \le 5`, then $`\min L = 1`, since $`3^{\binom{n}{2}} \cdot 2^n > 4^{\binom{n}{2}}`;
+* if $`n \le 8`, then $`\min L \le 2`: in rank zero the minimum is zero, and if $`1 \le n \le 8`,
+  then $`3^{\binom{n}{2}} \cdot 3^n > 4^{\binom{n}{2}}`.
 
 Both ranges are the exact ones in which this inequality excludes the next value of the minimum.
-Combined with the splitting `L ≅ I_k ⊕ L₀` of the vectors of norm one, the first bound shows
-that a positive definite unimodular lattice of rank at most five is `Iₙ`; equivalently, a nonzero
-positive definite unimodular lattice without vectors of norm one has rank at least six.
+Combined with the splitting $`L \cong I_k \oplus L_0` of the vectors of norm one, the first bound
+shows that a positive definite unimodular lattice of rank at most five is $`I_n`; equivalently, a
+nonzero positive definite unimodular lattice without vectors of norm one has rank at least six.
 
 Hermite's inequality also gives vectors of norm two up to rank nine. Applied to the even
 sublattice, which has determinant at most four, it shows that a positive definite unimodular
-lattice of rank between two and nine has a vector `r` of norm two. Applied to the orthogonal
-complement of `r` inside the vectors pairing evenly with `r`, which has rank `n - 1` and
-determinant two, it gives a second vector `s` of norm at most two orthogonal to `r`.
+lattice of rank between two and nine has a vector $`r` of norm two. Applied to the orthogonal
+complement of $`r` inside the vectors pairing evenly with $`r`, which has rank $`n - 1` and
+determinant two, it gives a second vector $`s` of norm at most two orthogonal to $`r`.
 
-Now let `L` have no vectors of norm one, so `r` and `s` both have norm two. The two-neighbor of
-`L` along `r + s` contains the orthonormal vectors `(r + s) / 2` and `(r - s) / 2`, so it is
-`I_k ⊕ M₀` with `k ≥ 2` and `M₀` of rank `n - k ≤ n - 2 ≤ 7` and without vectors of norm one.
-In rank at most seven such an `M₀` is zero: by induction from rank at most five, since otherwise
-the neighbor is `Iₙ` and `4 ∣ n`. Hence the neighbor is `Iₙ`. A two-neighbor of `Iₙ` without
-vectors of norm one has `4 ∣ n` and, in rank eight, is `E₈`. So `L` is zero or `E₈`, and the
-classification follows from the splitting `L ≅ I_k ⊕ L₀`.
+Now let $`L` have no vectors of norm one, so $`r` and $`s` both have norm two. The two-neighbor of
+$`L` along $`r + s` contains the orthonormal vectors $`(r + s) / 2` and $`(r - s) / 2`, so it is
+$`I_k \oplus M_0` with $`k \ge 2` and $`M_0` of rank $`n - k \le n - 2 \le 7` and without vectors of
+norm one. In rank at most seven such an $`M_0` is zero: by induction from rank at most five, since
+otherwise the neighbor is $`I_n` and $`4 \mid n`. Hence the neighbor is $`I_n`. A two-neighbor of
+$`I_n` without vectors of norm one has $`4 \mid n` and, in rank eight, is $`E_8`. So $`L` is zero or
+$`E_8`, and the classification follows from the splitting $`L \cong I_k \oplus L_0`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IsPosDef.minimum_eq_one_of_isUnimodular_of_finrank_le_five`:
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_eq_one_of_isUnimodular_of_finrank_le_five`:
   a nonzero lattice of rank at most five has minimum one.
-* `TauCeti.IntegralLattice.IsPosDef.minimum_le_two_of_isUnimodular_of_finrank_le_eight`:
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_le_two_of_isUnimodular_of_finrank_le_eight`:
   in rank at most eight the minimum is at most two.
-* `TauCeti.IntegralLattice.IsPosDef.six_le_finrank_of_vectorsOfNorm_one_eq_empty`: a nonzero
-  positive definite unimodular lattice without vectors of norm one has rank at least six.
-* `TauCeti.IntegralLattice.IsPosDef.minimum_eq_two_of_vectorsOfNorm_one_eq_empty` and
-  `TauCeti.IntegralLattice.IsPosDef.minimum_eq_two_of_isUnimodular_of_isEven`: in rank at most
-  eight such a lattice, and in particular a nonzero even unimodular lattice, has minimum two.
-* `IntegralLattice.IsPosDef.nonempty_isometry_unitLattice_of_isUnimodular_of_finrank_le_five`:
-  a positive definite unimodular lattice of rank at most five is `Iₙ`.
-* `TauCeti.IntegralLattice.IsPosDef.exists_integralNorm_eq_two_of_isUnimodular_of_finrank_le_nine`:
+* {forward}`TauCeti.IntegralLattice.IsPosDef.six_le_finrank_of_vectorsOfNorm_one_eq_empty`: a
+  nonzero positive definite unimodular lattice without vectors of norm one has rank at least six.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_eq_two_of_vectorsOfNorm_one_eq_empty` and
+  {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_eq_two_of_isUnimodular_of_isEven`: in rank at
+  most eight such a lattice, and in particular a nonzero even unimodular lattice, has minimum two.
+* {forward (full := TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_unitLattice_of_isUnimodular_of_finrank_le_five)}`IntegralLattice.IsPosDef.nonempty_isometry_unitLattice_of_isUnimodular_of_finrank_le_five`:
+  a positive definite unimodular lattice of rank at most five is $`I_n`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.exists_integralNorm_eq_two_of_isUnimodular_of_finrank_le_nine`:
   in rank between two and nine there is a vector of norm two.
-* `TauCeti.IntegralLattice.IsPosDef.exists_integralForm_eq_zero_of_integralNorm_eq_two`: in rank
-  at most nine a vector of norm two is orthogonal to a nonzero vector of norm at most two.
-* `TauCeti.IntegralLattice.IsPosDef.subsingleton_of_vectorsOfNorm_one_eq_empty_of_finrank_le_seven`:
+* {forward}`TauCeti.IntegralLattice.IsPosDef.exists_integralForm_eq_zero_of_integralNorm_eq_two`: in
+  rank at most nine a vector of norm two is orthogonal to a nonzero vector of norm at most two.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.subsingleton_of_vectorsOfNorm_one_eq_empty_of_finrank_le_seven`:
   without vectors of norm one, a lattice of rank at most seven is zero.
-* `IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_vectorsOfNorm_one_eq_empty`:
-  without vectors of norm one, a nonzero lattice of rank at most nine is `E₈`.
-* `TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`: a
-  lattice of rank at most nine is `Iₙ`, `E₈` or `I₁ ⊕ E₈`.
-* `TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`: an even
-  lattice of rank eight is `E₈`.
+* {forward (full := TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_vectorsOfNorm_one_eq_empty)}`IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_vectorsOfNorm_one_eq_empty`:
+  without vectors of norm one, a nonzero lattice of rank at most nine is $`E_8`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`:
+  a lattice of rank at most nine is $`I_n`, $`E_8` or $`I_1 \oplus E_8`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`: an even
+  lattice of rank eight is $`E_8`.
 
 ## References
 
 * C. Hermite, *Extraits de lettres de M. Ch. Hermite à M. Jacobi sur différents objets de la
   théorie des nombres*, J. Reine Angew. Math. 40 (1850), 261–315.
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241--250.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 16.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §106.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241--250.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 16.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §106.
 -/
 
 public section
@@ -93,8 +96,8 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
 namespace IsPosDef
 
-/-- Hermite's inequality for a lattice of determinant at most `d`: the minimum lies below every
-`k` with `4 ^ (n choose 2) · d < 3 ^ (n choose 2) · kⁿ`. -/
+/-- Hermite's inequality for a lattice of determinant at most {lean}`d`: the minimum lies below
+every {lean}`k` with $`4^{\binom{n}{2}} \cdot d < 3^{\binom{n}{2}} \cdot k^n`. -/
 private theorem minimum_lt_of_four_pow_mul_lt (hL : L.IsPosDef) {d : ℤ} (hd : L.determinant ≤ d)
     {k : ℕ}
     (hk : 4 ^ (finrank ℤ L).choose 2 * d < 3 ^ (finrank ℤ L).choose 2 * k ^ finrank ℤ L) :
@@ -109,10 +112,10 @@ private theorem minimum_lt_of_four_pow_mul_lt (hL : L.IsPosDef) {d : ℤ} (hd : 
     gcongr
   omega
 
-/-- Let `N` be positive definite of rank at most nine and determinant four, and `x` a vector of
-norm two pairing evenly with `N`. Splitting off `x` leaves a complement of rank `n - 1` and
-determinant two, hence nonzero. By Hermite's inequality its minimum is at most two, so `x` is
-orthogonal to a nonzero vector of norm at most two. -/
+/-- Let {lean}`N` be positive definite of rank at most nine and determinant four, and {lean}`x` a
+vector of norm two pairing evenly with {lean}`N`. Splitting off {lean}`x` leaves a complement of
+rank $`n - 1` and determinant two, hence nonzero. By Hermite's inequality its minimum is at most
+two, so {lean}`x` is orthogonal to a nonzero vector of norm at most two. -/
 private theorem exists_integralForm_eq_zero_of_determinant_eq_four {N : IntegralLattice V}
     (hN : N.IsPosDef) (hdet : N.determinant = 4) (h9 : finrank ℤ N ≤ 9)
     {x : N} (hx : N.integralForm x x = 2) (hdvd : ∀ y, 2 ∣ N.integralForm x y) :
@@ -148,7 +151,7 @@ private theorem exists_integralForm_eq_zero_of_determinant_eq_four {N : Integral
 variable (hL : L.IsPosDef) (hU : L.IsUnimodular)
 include hL hU
 
-/-- **A nonzero positive definite unimodular lattice of rank at most five has minimum one.** -/
+/-- *A nonzero positive definite unimodular lattice of rank at most five has minimum one.* -/
 theorem minimum_eq_one_of_isUnimodular_of_finrank_le_five [Nontrivial L] (hn : finrank ℤ L ≤ 5) :
     L.minimum = 1 := by
   have h1 : 0 < finrank ℤ L := finrank_pos
@@ -158,7 +161,7 @@ theorem minimum_eq_one_of_isUnimodular_of_finrank_le_five [Nontrivial L] (hn : f
   have := hL.minimum_pos
   omega
 
-/-- **A positive definite unimodular lattice of rank at most eight has minimum at most two.** -/
+/-- *A positive definite unimodular lattice of rank at most eight has minimum at most two.* -/
 theorem minimum_le_two_of_isUnimodular_of_finrank_le_eight (hn : finrank ℤ L ≤ 8) :
     L.minimum ≤ 2 := by
   rcases subsingleton_or_nontrivial L with hL0 | hL0
@@ -170,16 +173,16 @@ theorem minimum_le_two_of_isUnimodular_of_finrank_le_eight (hn : finrank ℤ L �
     interval_cases finrank ℤ L <;> norm_num [Nat.choose_two_right]
   omega
 
-/-- **A nonzero positive definite unimodular lattice without vectors of norm one has rank at least
-six.** -/
+/-- *A nonzero positive definite unimodular lattice without vectors of norm one has rank at least
+six.* -/
 theorem six_le_finrank_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
     (h1 : L.vectorsOfNorm 1 = ∅) : 6 ≤ finrank ℤ L := by
   by_contra! hn
   exact hL.isPosSemidef.minimum_ne_of_vectorsOfNorm_eq_empty (n := 1) h1
     (hL.minimum_eq_one_of_isUnimodular_of_finrank_le_five hU (by omega))
 
-/-- **A nonzero positive definite unimodular lattice of rank at most eight without vectors of norm
-one has minimum two.** -/
+/-- *A nonzero positive definite unimodular lattice of rank at most eight without vectors of norm
+one has minimum two.* -/
 theorem minimum_eq_two_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
     (h1 : L.vectorsOfNorm 1 = ∅) (hn : finrank ℤ L ≤ 8) : L.minimum = 2 := by
   have hle := hL.minimum_le_two_of_isUnimodular_of_finrank_le_eight hU hn
@@ -188,14 +191,14 @@ theorem minimum_eq_two_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
     hL.isPosSemidef.minimum_ne_of_vectorsOfNorm_eq_empty (n := 1) h1
   omega
 
-/-- **A nonzero even positive definite unimodular lattice of rank at most eight has minimum
-two.** -/
+/-- *A nonzero even positive definite unimodular lattice of rank at most eight has minimum
+two.* -/
 theorem minimum_eq_two_of_isUnimodular_of_isEven [Nontrivial L] (he : L.IsEven)
     (hn : finrank ℤ L ≤ 8) : L.minimum = 2 :=
   le_antisymm (hL.minimum_le_two_of_isUnimodular_of_finrank_le_eight hU hn) (hL.two_le_minimum he)
 
-/-- **A positive definite unimodular lattice of rank at most five is the standard lattice
-`Iₙ`.** -/
+/-- *A positive definite unimodular lattice of rank at most five is the standard lattice
+$`I_n`.* -/
 theorem nonempty_isometry_unitLattice_of_isUnimodular_of_finrank_le_five (hn : finrank ℤ L ≤ 5) :
     Nonempty (Isometry (unitLattice (Fin (finrank ℤ L))) L) := by
   refine hL.nonempty_isometry_unitLattice_of_unitNormSubmodule_eq_top <|
@@ -209,8 +212,8 @@ theorem nonempty_isometry_unitLattice_of_isUnimodular_of_finrank_le_five (hn : f
     L.vectorsOfNorm_one_unitNormComplement
   omega
 
-/-- **A positive definite unimodular lattice of rank between two and nine has a vector of norm
-two.** Such a vector already lies in the even sublattice. -/
+/-- *A positive definite unimodular lattice of rank between two and nine has a vector of norm
+two.* Such a vector already lies in the even sublattice. -/
 theorem exists_integralNorm_eq_two_of_isUnimodular_of_finrank_le_nine (h2 : 2 ≤ finrank ℤ L)
     (h9 : finrank ℤ L ≤ 9) : ∃ x : L, L.integralNorm x = 2 := by
   have hE : L.evenSublattice.IsPosDef := by
@@ -235,8 +238,8 @@ theorem exists_integralNorm_eq_two_of_isUnimodular_of_finrank_le_nine (h2 : 2 �
   rw [integralNorm_apply, integralForm_inclusion _ _ L.evenSublattice_form, ← integralNorm_apply]
   omega
 
-/-- **In a positive definite unimodular lattice of rank at most nine, every vector of norm two is
-orthogonal to a nonzero vector of norm at most two.** -/
+/-- *In a positive definite unimodular lattice of rank at most nine, every vector of norm two is
+orthogonal to a nonzero vector of norm at most two.* -/
 theorem exists_integralForm_eq_zero_of_integralNorm_eq_two (h9 : finrank ℤ L ≤ 9) {r : L}
     (hr : L.integralNorm r = 2) :
     ∃ s : L, s ≠ 0 ∧ L.integralForm r s = 0 ∧ L.integralNorm s ≤ 2 := by
@@ -269,11 +272,11 @@ theorem exists_integralForm_eq_zero_of_integralNorm_eq_two (h9 : finrank ℤ L �
     (hBN r' t).symm.trans hrt, ?_⟩
   rwa [integralNorm_apply, ← hBN, ← integralNorm_apply]
 
-/-- **Two orthogonal vectors of norm two give a neighbor with two orthonormal vectors.** Let `L` be
-positive definite and unimodular without vectors of norm one, and `r`, `s` orthogonal of norm two.
-The two-neighbor `M` of `L` along `r + s` contains the orthogonal vectors `(r + s) / 2` and
-`(r - s) / 2` of norm one, so the complement of its unit-norm sublattice has rank at most
-`rank L - 2`. -/
+/-- *Two orthogonal vectors of norm two give a neighbor with two orthonormal vectors.* Let {lean}`L`
+be positive definite and unimodular without vectors of norm one, and {lean}`r`, {lean}`s` orthogonal
+of norm two. The two-neighbor $`M` of {lean}`L` along $`r + s` contains the orthogonal vectors
+$`(r + s) / 2` and $`(r - s) / 2` of norm one, so the complement of its unit-norm sublattice has
+rank at most $`\operatorname{rank} L - 2`. -/
 private theorem exists_isNeighbor_finrank_unitNormComplement_add_two_le
     (h1 : L.vectorsOfNorm 1 = ∅) {r s : L} (hr : L.integralNorm r = 2)
     (hs : L.integralNorm s = 2) (hrs : L.integralForm r s = 0) :
@@ -311,8 +314,8 @@ private theorem exists_isNeighbor_finrank_unitNormComplement_add_two_le
   omega
 
 /-- A nonzero positive definite unimodular lattice of rank at most nine without vectors of norm
-one has a two-neighbor `M`, positive definite and unimodular, for which the complement of the
-unit-norm sublattice has rank at most `rank L - 2`. -/
+one has a two-neighbor $`M`, positive definite and unimodular, for which the complement of the
+unit-norm sublattice has rank at most $`\operatorname{rank} L - 2`. -/
 private theorem exists_isNeighbor_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
     (h1 : L.vectorsOfNorm 1 = ∅) (hn : finrank ℤ L ≤ 9) :
     ∃ M : IntegralLattice V, L.IsNeighbor M 2 ∧ M.IsPosDef ∧ M.IsUnimodular ∧
@@ -327,8 +330,8 @@ private theorem exists_isNeighbor_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
   have hpos := hL.posDef_integralNorm s hs0
   exact hL.exists_isNeighbor_finrank_unitNormComplement_add_two_le hU h1 hr (by omega) hrs
 
-/-- **A positive definite unimodular lattice of rank at most seven without vectors of norm one is
-zero.** -/
+/-- *A positive definite unimodular lattice of rank at most seven without vectors of norm one is
+zero.* -/
 theorem subsingleton_of_vectorsOfNorm_one_eq_empty_of_finrank_le_seven
     (h1 : L.vectorsOfNorm 1 = ∅) (hn : finrank ℤ L ≤ 7) : Subsingleton L := by
   by_contra hns
@@ -349,8 +352,8 @@ theorem subsingleton_of_vectorsOfNorm_one_eq_empty_of_finrank_le_seven
   rw [finrank_carrier M, ← finrank_carrier L] at h4
   omega
 
-/-- **A nonzero positive definite unimodular lattice of rank at most nine without vectors of norm
-one is `E₈`.** -/
+/-- *A nonzero positive definite unimodular lattice of rank at most nine without vectors of norm
+one is $`E_8`.* -/
 theorem nonempty_isometry_typeE₈RootLattice_of_vectorsOfNorm_one_eq_empty [Nontrivial L]
     (h1 : L.vectorsOfNorm 1 = ∅) (hn : finrank ℤ L ≤ 9) :
     Nonempty (Isometry typeE₈RootLattice L) := by
@@ -370,8 +373,8 @@ theorem nonempty_isometry_typeE₈RootLattice_of_vectorsOfNorm_one_eq_empty [Non
   rw [h8] at e
   exact nonempty_isometry_typeE₈RootLattice_of_isNeighbor_of_isometry_unitLattice e hN h1
 
-/-- **Positive definite unimodular lattices of rank at most nine.** Such a lattice is the
-standard lattice `Iₙ`, the root lattice `E₈`, or `I₁ ⊕ E₈`. -/
+/-- *Positive definite unimodular lattices of rank at most nine.* Such a lattice is the
+standard lattice $`I_n`, the root lattice $`E_8`, or $`I_1 \oplus E_8`. -/
 theorem nonempty_isometry_of_isUnimodular_of_finrank_le_nine (hn : finrank ℤ L ≤ 9) :
     Nonempty (Isometry (unitLattice (Fin (finrank ℤ L))) L) ∨
       Nonempty (Isometry typeE₈RootLattice L) ∨
@@ -400,7 +403,7 @@ theorem nonempty_isometry_of_isUnimodular_of_finrank_le_nine (hn : finrank ℤ L
     rw [hk] at d
     exact Or.inr (Or.inr ⟨((Isometry.refl _).orthogonalSum e₀).trans d⟩)
 
-/-- **`E₈` is the unique even unimodular positive definite lattice of rank eight.** -/
+/-- *$`E_8` is the unique even unimodular positive definite lattice of rank eight.* -/
 theorem nonempty_isometry_typeE₈RootLattice_of_isEven (he : L.IsEven)
     (hn : finrank ℤ L = 8) : Nonempty (Isometry typeE₈RootLattice L) := by
   have : Nontrivial L := Module.nontrivial_of_finrank_pos (R := ℤ) (by omega)

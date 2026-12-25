@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Rat.Floor
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 public import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness in a definite lattice: bounded-norm sets, shells and isometries
@@ -18,37 +21,38 @@ the shells and the representation numbers of a positive definite lattice finite 
 A negative definite lattice likewise has only finitely many vectors of norm at least any given
 bound, and finite shells.
 
-Finite shells make the isometry group finite: an isometry `L → M` is determined by the images of
-a `ℤ`-basis of `L`, and each of these lies in the shell of `M` of the corresponding norm. Hence
-there are only finitely many isometries into a definite lattice, and in particular the isometry
-group `O(L) = Isometry L L` of a definite lattice `L` is finite.
+Finite shells make the isometry group finite: an isometry $`L \to M` is determined by the images of
+a $`\mathbb{Z}`-basis of $`L`, and each of these lies in the shell of $`M` of the corresponding
+norm. Hence there are only finitely many isometries into a definite lattice, and in particular the
+isometry group $`O(L) = \operatorname{Isometry}(L, L)` of a definite lattice $`L` is finite.
 
-Definiteness is load-bearing: the hyperbolic plane is nondegenerate, yet its isotropic
-vectors form an infinite shell of norm zero
-(`TauCeti.IntegralLattice.infinite_vectorsOfNorm_zero_hyperbolicPlane`).
+Definiteness is load-bearing: the hyperbolic plane is nondegenerate, yet its isotropic vectors form
+an infinite shell of norm zero
+({name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Examples")}`TauCeti.IntegralLattice.infinite_vectorsOfNorm_zero_hyperbolicPlane`).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IsPosSemidef.integralNorm_nonneg`,
-  `TauCeti.IntegralLattice.IsPosSemidef.isPosSemidef_integralForm` and
-  `TauCeti.IntegralLattice.IsPosDef.posDef_integralNorm`: the integral norm form of a positive
-  semidefinite lattice is nonnegative (and its integral bilinear form is positive semidefinite),
-  and that of a positive definite lattice is positive definite.
-* `TauCeti.IntegralLattice.IsPosDef.finite_setOf_norm_le`: only finitely many lattice vectors have
-  norm at most a given rational bound.
-* `TauCeti.IntegralLattice.IsPosDef.finite_vectorsOfNorm` and
-  `TauCeti.IntegralLattice.IsNegDef.finite_vectorsOfNorm`: every shell of a definite lattice is
-  finite.
-* `TauCeti.IntegralLattice.finite_isometry_of_forall_finite_vectorsOfNorm`: there are only
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.integralNorm_nonneg`,
+  {forward}`TauCeti.IntegralLattice.IsPosSemidef.isPosSemidef_integralForm` and
+  {forward}`TauCeti.IntegralLattice.IsPosDef.posDef_integralNorm`: the integral norm form of a
+  positive semidefinite lattice is nonnegative (and its integral bilinear form is positive
+  semidefinite), and that of a positive definite lattice is positive definite.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.finite_setOf_norm_le`: only finitely many lattice
+  vectors have norm at most a given rational bound.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.finite_vectorsOfNorm` and
+  {forward}`TauCeti.IntegralLattice.IsNegDef.finite_vectorsOfNorm`: every shell of a definite
+  lattice is finite.
+* {forward}`TauCeti.IntegralLattice.finite_isometry_of_forall_finite_vectorsOfNorm`: there are only
   finitely many isometries into a lattice all of whose shells are finite.
-* `TauCeti.IntegralLattice.IsPosDef.finite_isometry` and
-  `TauCeti.IntegralLattice.IsNegDef.finite_isometry`: there are only finitely many isometries
-  into a definite lattice; in particular the isometry group of a definite lattice is finite.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.finite_isometry` and
+  {forward}`TauCeti.IntegralLattice.IsNegDef.finite_isometry`: there are only finitely many
+  isometries into a definite lattice; in particular the isometry group of a definite lattice is
+  finite.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 1, §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 1, §2.
 -/
 
 public section
@@ -92,7 +96,7 @@ theorem IsPosDef.posDef_toQuadraticMap_integralForm (hL : L.IsPosDef) :
     L.integralForm.toQuadraticMap.PosDef := fun x hx ↦ by
   simpa [integralNorm_apply] using hL.posDef_integralNorm x hx
 
-/-- **Bounded-norm sets of a positive definite lattice are finite.** Only finitely many vectors of
+/-- *Bounded-norm sets of a positive definite lattice are finite.* Only finitely many vectors of
 a positive definite integral lattice have norm at most a given rational bound. -/
 theorem IsPosDef.finite_setOf_norm_le (hL : L.IsPosDef) (C : ℚ) :
     {x : L | L.norm x ≤ C}.Finite := by
@@ -101,7 +105,7 @@ theorem IsPosDef.finite_setOf_norm_le (hL : L.IsPosDef) (C : ℚ) :
   rw [Int.le_floor, L.integralNorm_cast]
   exact hx
 
-/-- **Every shell of a positive definite lattice is finite.** -/
+/-- *Every shell of a positive definite lattice is finite.* -/
 theorem IsPosDef.finite_vectorsOfNorm (hL : L.IsPosDef) (n : ℚ) :
     (L.vectorsOfNorm n).Finite :=
   (hL.finite_setOf_norm_le n).subset fun _ hx ↦ (mem_vectorsOfNorm.mp hx).le
@@ -116,7 +120,7 @@ theorem IsNegDef.posDef_neg_integralNorm (hL : L.IsNegDef) : (-L.integralNorm).P
   rw [neg_apply, neg_pos]
   exact_mod_cast h
 
-/-- **Sets of bounded norm in a negative definite lattice are finite.** Only finitely many vectors
+/-- *Sets of bounded norm in a negative definite lattice are finite.* Only finitely many vectors
 of a negative definite integral lattice have norm at least a given rational bound. -/
 theorem IsNegDef.finite_setOf_le_norm (hL : L.IsNegDef) (C : ℚ) :
     {x : L | C ≤ L.norm x}.Finite := by
@@ -125,16 +129,17 @@ theorem IsNegDef.finite_setOf_le_norm (hL : L.IsNegDef) (C : ℚ) :
   rw [neg_apply, Int.le_floor, Int.cast_neg, L.integralNorm_cast, neg_le_neg_iff]
   exact hx
 
-/-- **Every shell of a negative definite lattice is finite.** -/
+/-- *Every shell of a negative definite lattice is finite.* -/
 theorem IsNegDef.finite_vectorsOfNorm (hL : L.IsNegDef) (n : ℚ) :
     (L.vectorsOfNorm n).Finite :=
   (hL.finite_setOf_le_norm n).subset fun _ hx ↦ (mem_vectorsOfNorm.mp hx).ge
 
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] {M : IntegralLattice W}
 
-/-- **Finite shells give finitely many isometries.** An isometry `L → M` is determined by the
-images of a `ℤ`-basis of `L`, each of which lies in the shell of `M` of the corresponding norm; so
-if every shell of `M` is finite, there are only finitely many isometries from `L` to `M`. -/
+/-- *Finite shells give finitely many isometries.* An isometry $`L \to M` is determined by the
+images of a $`\mathbb{Z}`-basis of {lean}`L`, each of which lies in the shell of {lean}`M` of the
+corresponding norm; so if every shell of {lean}`M` is finite, there are only finitely many
+isometries from {lean}`L` to {lean}`M`. -/
 theorem finite_isometry_of_forall_finite_vectorsOfNorm
     (h : ∀ n : ℚ, (M.vectorsOfNorm n).Finite) : Finite (Isometry L M) := by
   let b := Module.Free.chooseBasis ℤ L
@@ -147,12 +152,12 @@ theorem finite_isometry_of_forall_finite_vectorsOfNorm
   refine Isometry.carrierEquiv_injective (LinearEquiv.toLinearMap_injective (b.ext fun i ↦ ?_))
   exact congrArg Subtype.val (congrFun hef i)
 
-/-- **The isometry group of a positive definite lattice is finite.** More generally, there are only
+/-- *The isometry group of a positive definite lattice is finite.* More generally, there are only
 finitely many isometries into a positive definite lattice. -/
 theorem IsPosDef.finite_isometry (hM : M.IsPosDef) : Finite (Isometry L M) :=
   finite_isometry_of_forall_finite_vectorsOfNorm hM.finite_vectorsOfNorm
 
-/-- **The isometry group of a negative definite lattice is finite.** More generally, there are only
+/-- *The isometry group of a negative definite lattice is finite.* More generally, there are only
 finitely many isometries into a negative definite lattice. -/
 theorem IsNegDef.finite_isometry (hM : M.IsNegDef) : Finite (Isometry L M) :=
   finite_isometry_of_forall_finite_vectorsOfNorm hM.finite_vectorsOfNorm

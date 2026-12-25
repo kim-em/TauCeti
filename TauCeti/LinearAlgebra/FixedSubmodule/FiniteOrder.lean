@@ -7,33 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.FixedSubmodule
 public import TauCeti.LinearAlgebra.FixedSubmodule.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of fixed vectors of finite-order maps
 
-If `f ^ n = 1`, summing the first `n` powers of `f` gives a map into its fixed submodule.
-On fixed vectors this norm is multiplication by `n`. After extension to an algebra in which
-`n` is invertible, its normalized scalar extension is an inverse of the canonical map
-`LinearMap.fixedSubmoduleBaseChange`.
+If $`f^n = 1`, summing the first $`n` powers of $`f` gives a map into its fixed submodule.
+On fixed vectors this norm is multiplication by $`n`. After extension to an algebra in which
+$`n` is invertible, its normalized scalar extension is an inverse of the canonical map
+{name}`LinearMap.fixedSubmoduleBaseChange`.
 
 Thus fixed vectors commute with this scalar extension without flatness, finite generation,
-or freeness assumptions. The order need only be invertible in the *new* coefficient ring,
+or freeness assumptions. The order need only be invertible in the _new_ coefficient ring,
 not in the original ring. In particular, this applies to integral Cartan lattices with a
 finite-order action, including actions not given by permutations of a basis.
 
 The norm argument is the cyclic form of the averaging argument for invariants; compare
-Mathlib's `Representation.averageMap` for finite group representations. Here division is
+Mathlib's {name}`Representation.averageMap` for finite group representations. Here division is
 performed only after scalar extension.
 
 ## Main definitions
 
-* `LinearMap.fixedNorm`: the unnormalized cyclic norm, with codomain the fixed submodule.
-* `LinearMap.fixedSubmoduleBaseChangeEquivOfInvertible`: the canonical scalar-extension
+* {forward}`LinearMap.fixedNorm`: the unnormalized cyclic norm, with codomain the fixed submodule.
+* {forward}`LinearMap.fixedSubmoduleBaseChangeEquivOfInvertible`: the canonical scalar-extension
   comparison as a linear equivalence when an exponent of the action is invertible.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 1 (averaging).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 1 (averaging).
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace LinearMap
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   (f : M →ₗ[R] M) {n : ℕ}
 
-/-- Sum the first `n` powers of a map satisfying `f ^ n = 1`, with values in its fixed
-submodule. No invertibility of `n` is needed. -/
+/-- Sum the first {lean}`n` powers of a map satisfying $`f^n = 1`, with values in its fixed
+submodule. No invertibility of {lean}`n` is needed. -/
 def fixedNorm (hn : f ^ n = 1) : M →ₗ[R] f.fixedSubmodule :=
   (∑ i ∈ Finset.range n, f ^ i).codRestrict _ fun x ↦ by
     rw [mem_fixedSubmodule_iff]
@@ -115,7 +118,7 @@ variable [Invertible (n : A)]
 /-- Fixed vectors commute with scalar extension whenever an exponent of the original action
 is invertible in the target algebra. Neither flatness nor invertibility in the base ring is
 required. The forward map is the canonical comparison; its inverse is the scalar-extended
-cyclic norm divided by `n`. -/
+cyclic norm divided by {lean}`n`. -/
 noncomputable def fixedSubmoduleBaseChangeEquivOfInvertible (hn : f ^ n = 1) :
     A ⊗[R] f.fixedSubmodule ≃ₗ[A] (f.baseChange A).fixedSubmodule := by
   let g := (⅟(n : A)) • (f.fixedNorm hn).baseChange A ∘ₗ

@@ -8,37 +8,44 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.Algebra.Module.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral symmetric lattices
 
 An integral symmetric lattice in a rational vector space consists of a full finitely generated
-`ℤ`-submodule together with a symmetric `ℚ`-bilinear form whose values on the lattice are
-integers.  The integrality condition is expressed using Mathlib's
-`LinearMap.BilinForm.dualSubmodule`: the carrier is contained in its dual submodule.
+$`\mathbb{Z}`-submodule together with a symmetric $`\mathbb{Q}`-bilinear form whose values on the
+lattice are integers. The integrality condition is expressed using Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule`: the carrier is contained in its dual submodule.
 
-The form restricts to a canonical `ℤ`-bilinear form on the carrier.  Conversely, a finite
-`ℚ`-basis and an integral symmetric Gram matrix construct an integral lattice.
+The form restricts to a canonical $`\mathbb{Z}`-bilinear form on the carrier.  Conversely, a finite
+$`\mathbb{Q}`-basis and an integral symmetric Gram matrix construct an integral lattice.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice`: an integral symmetric lattice in a rational vector space.
-* `TauCeti.IntegralLattice.IsNondegenerate`: the nondegeneracy mixin for an integral lattice.
-* `TauCeti.IntegralLattice.form_mem_one`: the rational form takes integer values on lattice vectors.
-* `TauCeti.IntegralLattice.le_dualSubmodule_of_le_carrier`: every submodule of the carrier is
-  integral for the lattice form.
-* `TauCeti.IntegralLattice.rationalBasis`: the ambient `ℚ`-basis extending a chosen `ℤ`-basis of
-  the carrier.
-* `TauCeti.IntegralLattice.integralForm`: the induced `ℤ`-bilinear form on the carrier.
-* `TauCeti.IntegralLattice.ofSubmodule`: constructor from a full submodule, symmetric form, and
-  integrality proof.
-* `TauCeti.IntegralLattice.ofBasis`: the lattice spanned by a basis on which a given form is
-  integral.
-* `TauCeti.IntegralLattice.ofBasis.basis`: the canonical carrier basis induced by a rational basis.
-* `TauCeti.IntegralLattice.ofGramMatrix`: the lattice and form determined by an integral
+* {forward}`TauCeti.IntegralLattice`: an integral symmetric lattice in a rational vector space.
+* {forward}`TauCeti.IntegralLattice.IsNondegenerate`: the nondegeneracy mixin for an integral
+  lattice.
+* {forward}`TauCeti.IntegralLattice.form_mem_one`: the rational form takes integer values on lattice
+  vectors.
+* {forward}`TauCeti.IntegralLattice.le_dualSubmodule_of_le_carrier`: every submodule of the carrier
+  is integral for the lattice form.
+* {forward}`TauCeti.IntegralLattice.rationalBasis`: the ambient $`\mathbb{Q}`-basis extending a
+  chosen $`\mathbb{Z}`-basis of the carrier.
+* {forward}`TauCeti.IntegralLattice.integralForm`: the induced $`\mathbb{Z}`-bilinear form on the
+  carrier.
+* {forward}`TauCeti.IntegralLattice.ofSubmodule`: constructor from a full submodule, symmetric form,
+  and integrality proof.
+* {forward}`TauCeti.IntegralLattice.ofBasis`: the lattice spanned by a basis on which a given form
+  is integral.
+* {forward}`TauCeti.IntegralLattice.ofBasis.basis`: the canonical carrier basis induced by a
+  rational basis.
+* {forward}`TauCeti.IntegralLattice.ofGramMatrix`: the lattice and form determined by an integral
   symmetric Gram matrix.
-* `TauCeti.IntegralLattice.ofGramMatrix.basis`: the canonical carrier basis induced by a rational
-  basis.
+* {forward}`TauCeti.IntegralLattice.ofGramMatrix.basis`: the canonical carrier basis induced by a
+  rational basis.
 -/
 
 public section
@@ -53,10 +60,11 @@ variable (V : Type u) [AddCommGroup V] [Module ℚ V]
 
 /-- An integral symmetric lattice in a rational vector space.
 
-The field `le_dual` says exactly that the form takes integer values on pairs of vectors in
-`carrier`. -/
+The field {forward (full := TauCeti.IntegralLattice.le_dual)}`le_dual` says exactly that the form
+takes integer values on pairs of vectors in
+{forward (full := TauCeti.IntegralLattice.carrier)}`carrier`. -/
 structure IntegralLattice where
-  /-- The full `ℤ`-submodule underlying the lattice. -/
+  /-- The full $`\mathbb{Z}`-submodule underlying the lattice. -/
   carrier : Submodule ℤ V
   /-- The rational symmetric bilinear form on the ambient vector space. -/
   form : LinearMap.BilinForm ℚ V
@@ -74,11 +82,11 @@ variable {V}
 /-- The carrier of an integral lattice is a Mathlib lattice. -/
 instance (L : IntegralLattice V) : L.carrier.IsFullLattice ℚ := L.isFullLattice
 
-/-- The carrier of an integral lattice is a free `ℤ`-module. -/
+/-- The carrier of an integral lattice is a free $`\mathbb{Z}`-module. -/
 instance (L : IntegralLattice V) : Module.Free ℤ L.carrier :=
   Submodule.IsLattice.free ℚ L.carrier
 
-/-- The carrier of an integral lattice is a finite `ℤ`-module. -/
+/-- The carrier of an integral lattice is a finite $`\mathbb{Z}`-module. -/
 instance (L : IntegralLattice V) : Module.Finite ℤ L.carrier :=
   Submodule.IsLattice.finite ℚ L.carrier
 
@@ -110,7 +118,8 @@ theorem le_dualSubmodule_of_le_carrier (L : IntegralLattice V) {N : Submodule �
   intro y hy
   exact L.le_dual (hN hx) y (hN hy)
 
-/-- The chosen `ℤ`-basis of an integral lattice extends to a `ℚ`-basis of the ambient space. -/
+/-- The chosen $`\mathbb{Z}`-basis of an integral lattice extends to a $`\mathbb{Q}`-basis of the
+ambient space. -/
 noncomputable def rationalBasis (L : IntegralLattice V) :
     Basis (Module.Free.ChooseBasisIndex ℤ L) ℚ V :=
   (Module.Free.chooseBasis ℤ L).extendOfIsFullLattice ℚ
@@ -124,8 +133,8 @@ theorem rationalBasis_apply (L : IntegralLattice V) (i : Module.Free.ChooseBasis
 theorem finiteDimensional (L : IntegralLattice V) : FiniteDimensional ℚ V :=
   Module.Finite.of_basis L.rationalBasis
 
-/-- The `ℤ`-finrank of the carrier of an integral lattice equals the `ℚ`-finrank of the ambient
-space. -/
+/-- The $`\mathbb{Z}`-finrank of the carrier of an integral lattice equals the $`\mathbb{Q}`-finrank
+of the ambient space. -/
 theorem finrank_carrier (L : IntegralLattice V) :
     Module.finrank ℤ L = Module.finrank ℚ V :=
   Submodule.IsFullLattice.finrank_eq ℚ L.carrier
@@ -151,9 +160,9 @@ instance [Subsingleton V] : Subsingleton (IntegralLattice V) :=
   ⟨fun _ _ ↦ IntegralLattice.ext (Subsingleton.elim _ _) <| LinearMap.ext fun x ↦
     LinearMap.ext fun _ ↦ by simp [Subsingleton.elim x 0]⟩
 
-/-- An integral lattice is nondegenerate when its ambient rational bilinear form is
-nondegenerate. This is a mixin rather than a field of `IntegralLattice`, so degenerate lattices
-remain objects of the same type. -/
+/-- An integral lattice is nondegenerate when its ambient rational bilinear form is nondegenerate.
+This is a mixin rather than a field of {name}`IntegralLattice`, so degenerate lattices remain
+objects of the same type. -/
 class IsNondegenerate (L : IntegralLattice V) : Prop where
   /-- The rational bilinear form has trivial kernel. -/
   nondegenerate : L.form.Nondegenerate
@@ -165,12 +174,12 @@ theorem form_nondegenerate (L : IntegralLattice V) [L.IsNondegenerate] :
 
 /-- The integral bilinear form induced on the carrier.
 
-This is the integral-valued restriction of `L.form`, obtained from Mathlib's canonical pairing
+This is the integral-valued restriction of {lean}`L.form`, obtained from Mathlib's canonical pairing
 between a submodule and its dual submodule. -/
 noncomputable def integralForm (L : IntegralLattice V) : LinearMap.BilinForm ℤ L :=
   (L.form.dualSubmoduleToDual L.carrier).comp (Submodule.inclusion L.le_dual)
 
-/-- The integral form recovers the rational form after coercion to `ℚ`. -/
+/-- The integral form recovers the rational form after coercion to $`\mathbb{Q}`. -/
 @[simp]
 theorem integralForm_cast (L : IntegralLattice V) (x y : L) :
     (L.integralForm x y : ℚ) = L.form x y := by
@@ -218,8 +227,8 @@ variable {ι : Type*} [Finite ι]
 
 /-- A symmetric rational form that is integral on basis vectors defines an integral lattice.
 
-The carrier is the `ℤ`-span of the basis.  Bilinearity propagates the integral-value hypothesis
-from basis vectors to their integral span. -/
+The carrier is the $`\mathbb{Z}`-span of the basis. Bilinearity propagates the integral-value
+hypothesis from basis vectors to their integral span. -/
 noncomputable def ofBasis (b : Basis ι ℚ V) (B : LinearMap.BilinForm ℚ V) (hB : B.IsSymm)
     (hint : ∀ i j, B (b i) (b j) ∈ (1 : Submodule ℤ ℚ)) : IntegralLattice V where
   carrier := Submodule.span ℤ (Set.range b)
@@ -253,7 +262,7 @@ theorem ofBasis_form (b : Basis ι ℚ V) (B : LinearMap.BilinForm ℚ V) (hB : 
     (hint : ∀ i j, B (b i) (b j) ∈ (1 : Submodule ℤ ℚ)) :
     (ofBasis b B hB hint).form = B := (rfl)
 
-/-- The canonical carrier basis of `ofBasis b B hB hint` induced by `b`. -/
+/-- The canonical carrier basis of {lean}`ofBasis b B hB hint` induced by {lean}`b`. -/
 noncomputable def ofBasis.basis (b : Basis ι ℚ V) (B : LinearMap.BilinForm ℚ V) (hB : B.IsSymm)
     (hint : ∀ i j, B (b i) (b j) ∈ (1 : Submodule ℤ ℚ)) :
     Basis ι ℤ (ofBasis b B hB hint) :=
@@ -293,7 +302,7 @@ theorem ofGramMatrix_form (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.Is
     (ofGramMatrix b G hG).form = Matrix.toBilin b (G.map (algebraMap ℤ ℚ)) := (rfl)
 
 open Classical in
-/-- The canonical carrier basis of `ofGramMatrix b G hG` induced by `b`. -/
+/-- The canonical carrier basis of {lean}`ofGramMatrix b G hG` induced by {lean}`b`. -/
 noncomputable def ofGramMatrix.basis (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
     Basis ι ℤ (ofGramMatrix b G hG) :=
   b.restrictScalars ℤ
@@ -305,7 +314,7 @@ theorem ofGramMatrix.coe_basis (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG :
   b.restrictScalars_apply ℤ i
 
 open Classical in
-/-- Evaluating the induced integral form of `ofGramMatrix` on embedded basis vectors recovers
+/-- Evaluating the induced integral form of {name}`ofGramMatrix` on embedded basis vectors recovers
 the corresponding entry of the Gram matrix. -/
 @[simp]
 theorem integralForm_ofGramMatrix_apply (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm)

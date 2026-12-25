@@ -9,18 +9,24 @@ public import Mathlib.LinearAlgebra.JordanChevalley
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 import Mathlib.RingTheory.Artinian.Instances
 import TauCeti.RingTheory.Adjoin.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple linear automorphisms
 
-* `LinearMap.GeneralLinearGroup.IsSemisimple`: a linear automorphism is semisimple when its
+* {forward}`LinearMap.GeneralLinearGroup.IsSemisimple`: a linear automorphism is semisimple when its
   underlying endomorphism is semisimple.
-* `LinearMap.GeneralLinearGroup.IsSemisimple.inv` and `.zpow`: semisimple automorphisms are closed
+* {forward}`LinearMap.GeneralLinearGroup.IsSemisimple.inv` and
+  {forward}`LinearMap.GeneralLinearGroup.IsSemisimple.zpow`: semisimple automorphisms are closed
   under inverses and integer powers.
-* `LinearMap.GeneralLinearGroup.isSemisimple_pow_iff` and `isSemisimple_zpow_iff`: a power is
-  semisimple exactly when the original automorphism is, if the exponent is nonzero in the field.
-* `LinearMap.GeneralLinearGroup.IsSemisimple.mul_of_commute`: commuting semisimple automorphisms
-  have semisimple product.
+* {forward}`LinearMap.GeneralLinearGroup.isSemisimple_pow_iff` and
+  {forward (full := LinearMap.GeneralLinearGroup.isSemisimple_zpow_iff)}`isSemisimple_zpow_iff`: a
+  power is semisimple exactly when the original automorphism is, if the exponent is nonzero in the
+  field.
+* {forward}`LinearMap.GeneralLinearGroup.IsSemisimple.mul_of_commute`: commuting semisimple
+  automorphisms have semisimple product.
 -/
 
 public section
@@ -100,7 +106,7 @@ theorem IsSemisimple.zpow {g : GeneralLinearGroup K V} (hg : IsSemisimple g) (n 
   | negSucc n => simpa only [zpow_negSucc] using (hg.pow n.succ).inv
 
 open Polynomial in
-/-- A power `g ^ n` with `n` nonzero in `K` is semisimple exactly when `g` is. -/
+/-- A power $`g^n` with {lean}`n` nonzero in {lean}`K` is semisimple exactly when {lean}`g` is. -/
 theorem isSemisimple_pow_iff {n : ℕ} (hn : (n : K) ≠ 0) (g : GeneralLinearGroup K V) :
     IsSemisimple (g ^ n) ↔ IsSemisimple g := by
   refine ⟨fun hgn ↦ ?_, fun hg ↦ hg.pow n⟩
@@ -149,7 +155,8 @@ theorem isSemisimple_pow_iff {n : ℕ} (hn : (n : K) ≠ 0) (g : GeneralLinearGr
   simpa only [ψ, eval₂AlgHom_apply, eval₂_map, AlgHom.comp_algebraMap_of_tower, ← aeval_def]
     using (congrArg ψ hb).trans (by rw [map_mul, h0, zero_mul])
 
-/-- An integer power `g ^ n` with `n` nonzero in `K` is semisimple exactly when `g` is. -/
+/-- An integer power $`g^n` with {lean}`n` nonzero in {lean}`K` is semisimple exactly when {lean}`g`
+is. -/
 theorem isSemisimple_zpow_iff {n : ℤ} (hn : (n : K) ≠ 0) (g : GeneralLinearGroup K V) :
     IsSemisimple (g ^ n) ↔ IsSemisimple g := by
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n

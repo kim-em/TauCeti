@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Naturality
 
+set_option doc.verso true
+
 /-!
 # Monomial coordinate changes and Construction A
 

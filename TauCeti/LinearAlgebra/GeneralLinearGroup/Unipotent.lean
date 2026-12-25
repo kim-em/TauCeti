@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import TauCeti.RingTheory.Nilpotent.Units
 import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent linear automorphisms
@@ -23,39 +26,40 @@ conjugates are unipotent.
 It also records the rank-one rigidity statement: over a reduced base, a unipotent automorphism
 of a free rank-one module is the identity.
 
-Products require commutativity. Indeed, `gh - 1 = (g - 1)h + (h - 1)`; when `g` and `h` commute,
+Products require commutativity. Indeed, $`gh - 1 = (g - 1)h + (h - 1)`; when $`g` and $`h` commute,
 the first summand is nilpotent and commutes with the second.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.IsUnipotent`: a linear automorphism is unipotent when its
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent`: a linear automorphism is unipotent when its
   difference from the identity is nilpotent.
-* `LinearMap.GeneralLinearGroup.isUnipotent_def`: the defining nilpotence criterion.
-* `LinearMap.GeneralLinearGroup.isUnipotent_of_charpoly_eq`: the characteristic-polynomial
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_def`: the defining nilpotence criterion.
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_of_charpoly_eq`: the characteristic-polynomial
   sufficient condition over a commutative ring.
-* `LinearMap.GeneralLinearGroup.isUnipotent_iff_charpoly`: the characteristic-polynomial
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_iff_charpoly`: the characteristic-polynomial
   criterion over a reduced commutative ring.
-* `LinearMap.GeneralLinearGroup.isUnipotent_one`: the identity automorphism is unipotent.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.inv`: the inverse of a unipotent automorphism is
-  unipotent.
-* `LinearMap.GeneralLinearGroup.isUnipotent_ofLinearEquiv_iff`: unipotence after converting a
-  linear equivalence to a general-linear-group element.
-* `LinearMap.GeneralLinearGroup.isUnipotent_congrLinearEquiv_iff`: unipotence is invariant under
-  transport by a semilinear equivalence.
-* `LinearMap.GeneralLinearGroup.isUnipotent_inv_iff`: an automorphism is unipotent exactly when
-  its inverse is.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.mul_of_commute`: commuting unipotent automorphisms have
-  unipotent product.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.pow` and `.zpow`: every natural or integer power of a
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_one`: the identity automorphism is unipotent.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.inv`: the inverse of a unipotent automorphism
+  is unipotent.
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_ofLinearEquiv_iff`: unipotence after converting
+  a linear equivalence to a general-linear-group element.
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_congrLinearEquiv_iff`: unipotence is invariant
+  under transport by a semilinear equivalence.
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_inv_iff`: an automorphism is unipotent exactly
+  when its inverse is.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.mul_of_commute`: commuting unipotent
+  automorphisms have unipotent product.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.pow` and
+  {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.zpow`: every natural or integer power of a
   unipotent automorphism is unipotent.
-* `LinearMap.GeneralLinearGroup.isUnipotent_conj_iff`: unipotence is invariant under
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_conj_iff`: unipotence is invariant under
   conjugation.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.eq_one_of_finrank_eq_one`: a unipotent automorphism
-  of a free rank-one module over a reduced commutative ring is the identity.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.eq_one_of_finrank_eq_one`: a unipotent
+  automorphism of a free rank-one module over a reduced commutative ring is the identity.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -79,7 +83,7 @@ theorem isUnipotent_def (g : GeneralLinearGroup K V) :
   Iff.rfl
 
 /-- An automorphism of a finite free module over a commutative ring is unipotent if its
-characteristic polynomial is a power of `X - 1`. -/
+characteristic polynomial is a power of $`X - 1`. -/
 theorem isUnipotent_of_charpoly_eq
     {F : Type u} {W : Type v} [CommRing F] [AddCommGroup W] [Module F W]
     [Module.Free F W] [Module.Finite F W] (g : GeneralLinearGroup F W) {n : ℕ}
@@ -90,7 +94,7 @@ theorem isUnipotent_of_charpoly_eq
     (by simpa using h)
 
 /-- Over a reduced commutative ring, an automorphism of a finite free module is unipotent exactly
-when its characteristic polynomial is a power of `X - 1`. -/
+when its characteristic polynomial is a power of $`X - 1`. -/
 theorem isUnipotent_iff_charpoly
     {F : Type u} {W : Type v} [CommRing F] [IsReduced F] [AddCommGroup W] [Module F W]
     [Module.Free F W] [Module.Finite F W] (g : GeneralLinearGroup F W) :

@@ -13,16 +13,21 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.LinearAlgebra.Submodule.CardFinrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting linear maps of fixed rank over finite fields
 
-`TauCeti.natCard_linearMap_finrank_range_eq_gaussianBinomial_mul_prod` counts linear maps of
-a specified rank without choosing bases, using `TauCeti.card_submodule_finrank_eq_gaussianBinomial`
-and `TauCeti.natCard_linearMap_surjective` for the possible images and their fibres.
-`TauCeti.natCast_card_linearMap_finrank_range_eq_prod_div` gives the same count as a product of
-rational quotients using `TauCeti.gaussianBinomial_mul_prod_pow_sub_pow`. These counts give the
-rank distribution on a finite space of linear maps after dividing by the total number of maps.
+{forward}`TauCeti.natCard_linearMap_finrank_range_eq_gaussianBinomial_mul_prod` counts linear maps
+of a specified rank without choosing bases, using
+{name}`TauCeti.card_submodule_finrank_eq_gaussianBinomial` and
+{name}`TauCeti.natCard_linearMap_surjective` for the possible images and their fibres.
+{forward}`TauCeti.natCast_card_linearMap_finrank_range_eq_prod_div` gives the same count as a
+product of rational quotients using {name}`TauCeti.gaussianBinomial_mul_prod_pow_sub_pow`. These
+counts give the rank distribution on a finite space of linear maps after dividing by the total
+number of maps.
 -/
 
 public section
@@ -31,8 +36,8 @@ open Finset Module
 
 namespace TauCeti
 
-/-- The number of rank-`r` maps from an `n`-dimensional space to an `m`-dimensional space
-over a field of order `q` is `[m r]_q ∏_{i<r} (q^n - q^i)`. -/
+/-- The number of rank-{lean}`r` maps from an $`n`-dimensional space to an $`m`-dimensional space
+over a field of order $`q` is $`[m r]_q \prod_{i<r} (q^n - q^i)`. -/
 theorem natCard_linearMap_finrank_range_eq_gaussianBinomial_mul_prod
     (K V W : Type*) [DivisionRing K] [Finite K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -62,8 +67,8 @@ theorem natCard_linearMap_finrank_range_eq_gaussianBinomial_mul_prod
     _ = _ := by
       rw [card_submodule_finrank_eq_gaussianBinomial, Nat.card_eq_fintype_card (α := K)]
 
-/-- The rank-`r` count for maps from dimension `n` to dimension `m` over a field of order `q`
-equals `∏_{i<r} (q^m - q^i) (q^n - q^i) / (q^r - q^i)` in `ℚ`. -/
+/-- The rank-{lean}`r` count for maps from dimension $`n` to dimension $`m` over a field of order
+$`q` equals $`\prod_{i<r} (q^m - q^i) (q^n - q^i) / (q^r - q^i)` in $`\mathbb{Q}`. -/
 theorem natCast_card_linearMap_finrank_range_eq_prod_div
     (K V W : Type*) [DivisionRing K] [Finite K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V]

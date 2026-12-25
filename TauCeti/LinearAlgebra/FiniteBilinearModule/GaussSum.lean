@@ -12,97 +12,107 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.ZMod.Standard
 import Mathlib.NumberTheory.SumFourSquares
 import TauCeti.LinearAlgebra.QuadraticForm.FourSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of finite quadratic modules
 
-The Gauss sum of a finite quadratic module `(A, q)` is
+The Gauss sum of a finite quadratic module $`(A, q)` is
 
-```text
+```
 G(q) = ∑_{a ∈ A} e^{2πi q(a)},
 ```
 
-the sum of the standard character `TauCeti.expCircle` of `ℚ/ℤ` over the values of `q`. In the
-half-norm convention of discriminant forms, `q(x) = B(x, x) / 2` modulo `ℤ`, the factor in the
-exponent is `2πi`.
+the sum of the standard character {name}`TauCeti.expCircle` of $`\mathbb{Q}/\mathbb{Z}` over the
+values of $`q`. In the half-norm convention of discriminant forms, $`q(x) = B(x, x) / 2` modulo
+$`\mathbb{Z}`, the factor in the exponent is $`2\pi i`.
 
-This file proves the properties of `G(q)` that hold for every finite quadratic module, before any
+This file proves the properties of $`G(q)` that hold for every finite quadratic module, before any
 classification is available:
 
-* it is an isometry invariant, it is multiplicative over orthogonal sums, and negating `q`
-  conjugates it; the scaled Gauss sums `∑_{a ∈ A} e^{2πi n q(a)}` of the forms `n • q` are
-  isometry invariants too, and multiplicative over orthogonal sums;
-* restricting to the orthogonal complement of a quadratic-isotropic subgroup leaves `G(q)`
+* it is an isometry invariant, it is multiplicative over orthogonal sums, and negating $`q`
+  conjugates it; the scaled Gauss sums $`\sum_{a \in A} e^{2\pi i n q(a)}` of the forms $`n \cdot q`
+  are isometry invariants too, and multiplicative over orthogonal sums;
+* restricting to the orthogonal complement of a quadratic-isotropic subgroup leaves $`G(q)`
   unchanged;
-* quotienting by a subgroup `K` in the quadratic radical gives `G(q) = #K · G(q/K)`;
-* for nondegenerate `q`, `G(q) · conj G(q) = #A`, so `|G(q)| = √#A`. Expanding the product and
-  substituting `a = b + c` turns it into `∑_c e(q(c)) ∑_b e(b(c, b))`, and nondegeneracy kills
-  every inner sum except the one at `c = 0`;
-* for a Lagrangian subgroup `H` (isotropic for `q` itself, and equal to its orthogonal complement)
-  `G(q) = #H`, so a nondegenerate metabolic module has `G(q) = √#A`.
+* quotienting by a subgroup $`K` in the quadratic radical gives $`G(q) = \#K \cdot G(q/K)`;
+* for nondegenerate $`q`, $`G(q) \cdot \operatorname{conj}(G(q)) = \#A`, so $`|G(q)| = \sqrt{\#A}`.
+  Expanding the product and substituting $`a = b + c` turns it into
+  $`\sum_c e(q(c)) \sum_b e(b(c, b))`, and nondegeneracy kills every inner sum except the one at
+  $`c = 0`;
+* for a Lagrangian subgroup $`H` (isotropic for $`q` itself, and equal to its orthogonal complement)
+  $`G(q) = \#H`, so a nondegenerate metabolic module has $`G(q) = \sqrt{\#A}`.
 
-The normalized Gauss sum `G(q) / √#A` of a nondegenerate module is therefore a complex number of
-absolute value one, equal to `1` on metabolic modules. It is moreover an eighth root of unity, and
-this needs no classification of finite quadratic modules. Write `2#A - 1 = a² + b² + c² + d²` by
-Lagrange's four-square theorem. Multiplication by the quaternion `a + bi + cj + dk` is a bijection
-of `A⁴`, because composing it with multiplication by the conjugate quaternion is multiplication by
-`2#A - 1`, which is `-1` on `A`. By Euler's four-square identity for quadratic maps it carries
-`q(x₁) + ⋯ + q(x₄)` to `(2#A - 1)(q(x₁) + ⋯ + q(x₄)) = -(q(x₁) + ⋯ + q(x₄))`, since `2#A` kills
-every value of `q`. Reindexing the sum that defines `G(q)⁴` along it gives
-`G(q)⁴ = conj (G(q)⁴)`, so `G(q)⁸ = (G(q) · conj G(q))⁴ = #A⁴`.
+The normalized Gauss sum $`G(q) / \sqrt{\#A}` of a nondegenerate module is therefore a complex
+number of absolute value one, equal to $`1` on metabolic modules. It is moreover an eighth root of
+unity, and this needs no classification of finite quadratic modules. Write
+$`2\#A - 1 = a^2 + b^2 + c^2 + d^2` by Lagrange's four-square theorem. Multiplication by the
+quaternion $`a + bi + cj + dk` is a bijection of $`A^4`, because composing it with multiplication by
+the conjugate quaternion is multiplication by {forward_lean}`2#A - 1`, which is $`-1` on $`A`. By
+Euler's four-square identity for quadratic maps it carries $`q(x_1) + \cdots + q(x_4)` to
+$`(2\#A - 1)(q(x_1) + \cdots + q(x_4)) = -(q(x_1) + \cdots + q(x_4))`, since {forward_lean}`2#A`
+kills every value of $`q`. Reindexing the sum that defines $`G(q)^4` along it gives
+$`G(q)^4 = \operatorname{conj}(G(q)^4)`, so
+$`G(q)^8 = (G(q) \cdot \operatorname{conj}(G(q)))^4 = \#A^4`.
 
-The exponent of that root of unity is the **Gauss-sum invariant** `sign q ∈ ℤ/8`, defined by
+The exponent of that root of unity is the *Gauss-sum invariant*
+$`\operatorname{sign}(q) \in \mathbb{Z}/8`, defined by
 
-```text
+```
 G(q) = √#A · e^{2πi sign(q) / 8},
 ```
 
 the invariant that Milgram's theorem compares with the signature of an even lattice. It is an
-isometry invariant, additive over orthogonal sums, negated by negating `q`, and zero on metabolic
-modules; the discriminant form of `A₁` has invariant `1`.
+isometry invariant, additive over orthogonal sums, negated by negating $`q`, and zero on metabolic
+modules; the discriminant form of $`A_1` has invariant $`1`.
 
-Quadratic isotropy is needed in the Lagrangian statement, not merely isotropy for the polar
-pairing: the discriminant form of `A₁ ⊕ A₁`, the orthogonal sum of two copies of
-`q(x) = x² / 4` on `ℤ/2`, has a subgroup equal to its own orthogonal complement on which the
-pairing vanishes, while its Gauss sum is `(1 + i)² = 2i ≠ 2`, so it is not metabolic.
+Quadratic isotropy is needed in the Lagrangian statement, not merely isotropy for the polar pairing:
+the discriminant form of $`A_1 \oplus A_1`, the orthogonal sum of two copies of $`q(x) = x^2 / 4` on
+$`\mathbb{Z}/2`, has a subgroup equal to its own orthogonal complement on which the pairing
+vanishes, while its Gauss sum is $`(1 + i)^2 = 2i \ne 2`, so it is not metabolic.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.gaussSum`: the Gauss sum `∑_{a ∈ A} e^{2πi q(a)}`.
-* `TauCeti.FiniteQuadraticModule.gaussSum_prod` and `TauCeti.FiniteQuadraticModule.gaussSum_pi`:
-  multiplicativity over orthogonal sums.
-* `TauCeti.FiniteQuadraticModule.scaledGaussSum`: the Gauss sum `∑_{a ∈ A} e^{2πi n q(a)}` of the
-  scaled form `n • q`, with its isometry invariance
-  `TauCeti.FiniteQuadraticModule.Isometry.scaledGaussSum_eq` and multiplicativity
-  `TauCeti.FiniteQuadraticModule.scaledGaussSum_prod` and
-  `TauCeti.FiniteQuadraticModule.scaledGaussSum_pi`.
-* `TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_mul_conj` and
-  `TauCeti.FiniteQuadraticModule.IsNondegenerate.norm_gaussSum`: `|G(q)|² = #A`.
-* `TauCeti.FiniteQuadraticModule.gaussSum_eq_natCard_of_isLagrangian` and
-  `TauCeti.FiniteQuadraticModule.gaussSum_eq_sqrt_natCard_of_isMetabolic`: the value on modules
-  with a Lagrangian subgroup.
-* `TauCeti.FiniteQuadraticModule.gaussSum_zmodStandard_two` and
-  `TauCeti.FiniteQuadraticModule.isLagrangian_zmultiples_and_not_isMetabolic_zmodStandard_two_prod`:
-  the discriminant forms of `A₁` and of `A₁ ⊕ A₁`.
-* `TauCeti.FiniteQuadraticModule.conj_gaussSum_pow_four` and
-  `TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_pow_eight`: `G(q)⁴` is real, and
-  `G(q)⁸ = #A⁴` for nondegenerate `q`.
-* `TauCeti.FiniteQuadraticModule.gaussSign`: the Gauss-sum invariant `sign q ∈ ℤ/8`, with its
-  defining property `TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_eq` and its
-  uniqueness `TauCeti.FiniteQuadraticModule.gaussSign_eq_of_gaussSum_eq`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_eq_of_gaussSum_eq_mul`: nondegenerate modules whose
-  Gauss sums differ by a nonnegative real factor have the same invariant.
-* `TauCeti.FiniteQuadraticModule.gaussSign_prod`, `TauCeti.FiniteQuadraticModule.gaussSign_pi`,
-  `TauCeti.FiniteQuadraticModule.gaussSign_neg` and
-  `TauCeti.FiniteQuadraticModule.gaussSign_eq_zero_of_isMetabolic`: additivity over orthogonal sums,
-  behaviour under negation, and vanishing on metabolic modules.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum`: the Gauss sum
+  $`\sum_{a \in A} e^{2\pi i q(a)}`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum_prod` and
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSum_pi`: multiplicativity over orthogonal sums.
+* {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum`: the Gauss sum
+  $`\sum_{a \in A} e^{2\pi i n q(a)}` of the scaled form $`n \cdot q`, with its isometry invariance
+  {forward}`TauCeti.FiniteQuadraticModule.Isometry.scaledGaussSum_eq` and multiplicativity
+  {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum_prod` and
+  {forward}`TauCeti.FiniteQuadraticModule.scaledGaussSum_pi`.
+* {forward}`TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_mul_conj` and
+  {forward}`TauCeti.FiniteQuadraticModule.IsNondegenerate.norm_gaussSum`: $`|G(q)|^2 = \#A`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum_eq_natCard_of_isLagrangian` and
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSum_eq_sqrt_natCard_of_isMetabolic`: the value on
+  modules with a Lagrangian subgroup.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum_zmodStandard_two` and
+  {forward}`TauCeti.FiniteQuadraticModule.isLagrangian_zmultiples_and_not_isMetabolic_zmodStandard_two_prod`:
+  the discriminant forms of $`A_1` and of $`A_1 \oplus A_1`.
+* {forward}`TauCeti.FiniteQuadraticModule.conj_gaussSum_pow_four` and
+  {forward}`TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_pow_eight`: $`G(q)^4` is real,
+  and $`G(q)^8 = \#A^4` for nondegenerate $`q`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign`: the Gauss-sum invariant
+  $`\operatorname{sign}(q) \in \mathbb{Z}/8`, with its defining property
+  {forward}`TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_eq` and its uniqueness
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSign_eq_of_gaussSum_eq`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_eq_of_gaussSum_eq_mul`: nondegenerate modules
+  whose Gauss sums differ by a nonnegative real factor have the same invariant.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_prod`,
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSign_pi`,
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSign_neg` and
+  {forward}`TauCeti.FiniteQuadraticModule.gaussSign_eq_zero_of_isMetabolic`: additivity over
+  orthogonal sums, behaviour under negation, and vanishing on metabolic modules.
 
 ## References
 
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.11.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.11.
 -/
 
 public section
@@ -114,7 +124,7 @@ namespace TauCeti.FiniteQuadraticModule
 
 variable (A : FiniteQuadraticModule)
 
-/-- **The Gauss sum** `∑_{a ∈ A} e^{2πi q(a)}` of a finite quadratic module. -/
+/-- *The Gauss sum* $`\sum_{a \in A} e^{2\pi i q(a)}` of a finite quadratic module. -/
 noncomputable def gaussSum : ℂ :=
   ∑ᶠ a : A, expCircle (A.quadratic a)
 
@@ -132,8 +142,8 @@ theorem Isometry.gaussSum_eq {B : FiniteQuadraticModule} (f : Isometry A B) :
   exact Fintype.sum_equiv f.toLinearEquiv.toEquiv _ _ fun x ↦
     congrArg expCircle (f.map_app x).symm
 
-/-- **The scaled Gauss sum** `∑_{a ∈ A} e^{2πi n q(a)}`, the Gauss sum of the scaled quadratic
-form `n • q`. -/
+/-- *The scaled Gauss sum* $`\sum_{a \in A} e^{2\pi i n q(a)}`, the Gauss sum of the scaled
+quadratic form $`n \cdot q`. -/
 noncomputable def scaledGaussSum (n : ℕ) : ℂ :=
   ∑ᶠ a : A, expCircle (n • A.quadratic a)
 
@@ -142,13 +152,13 @@ theorem scaledGaussSum_eq_sum [Fintype A] (n : ℕ) :
     A.scaledGaussSum n = ∑ a, expCircle (n • A.quadratic a) :=
   finsum_eq_sum_of_fintype _
 
-/-- Scaling by `0` gives the order of the module. -/
+/-- Scaling by $`0` gives the order of the module. -/
 @[simp]
 theorem scaledGaussSum_zero : A.scaledGaussSum 0 = Nat.card A := by
   obtain ⟨_⟩ := nonempty_fintype A
   simp [scaledGaussSum_eq_sum, Nat.card_eq_fintype_card]
 
-/-- Scaling by `1` gives the Gauss sum. -/
+/-- Scaling by $`1` gives the Gauss sum. -/
 @[simp]
 theorem scaledGaussSum_one : A.scaledGaussSum 1 = A.gaussSum := by
   simp only [scaledGaussSum, gaussSum, one_nsmul]
@@ -163,7 +173,7 @@ theorem Isometry.scaledGaussSum_eq {B : FiniteQuadraticModule} (f : Isometry A B
   exact Fintype.sum_equiv f.toLinearEquiv.toEquiv _ _ fun x ↦
     congrArg (fun t ↦ expCircle (n • t)) (f.map_app x).symm
 
-/-- **The scaled Gauss sums are multiplicative** over orthogonal sums. -/
+/-- *The scaled Gauss sums are multiplicative* over orthogonal sums. -/
 @[simp]
 theorem scaledGaussSum_prod (B : FiniteQuadraticModule) (n : ℕ) :
     (A.prod B).scaledGaussSum n = A.scaledGaussSum n * B.scaledGaussSum n := by
@@ -173,13 +183,13 @@ theorem scaledGaussSum_prod (B : FiniteQuadraticModule) (n : ℕ) :
     Finset.sum_mul_sum]
   simp only [QuadraticMap.prod_apply, smul_add, AddChar.map_add_eq_mul]
 
-/-- **The Gauss sum is multiplicative** over orthogonal sums. -/
+/-- *The Gauss sum is multiplicative* over orthogonal sums. -/
 @[simp]
 theorem gaussSum_prod (B : FiniteQuadraticModule) :
     (A.prod B).gaussSum = A.gaussSum * B.gaussSum := by
   simpa only [scaledGaussSum_one] using A.scaledGaussSum_prod B 1
 
-/-- **The scaled Gauss sums are multiplicative** over orthogonal sums of finite families. -/
+/-- *The scaled Gauss sums are multiplicative* over orthogonal sums of finite families. -/
 @[simp]
 theorem scaledGaussSum_pi {ι : Type*} [Fintype ι] (B : ι → FiniteQuadraticModule) (n : ℕ) :
     (pi B).scaledGaussSum n = ∏ i, (B i).scaledGaussSum n := by
@@ -194,7 +204,7 @@ theorem scaledGaussSum_pi {ι : Type*} [Fintype ι] (B : ι → FiniteQuadraticM
   simp only [AddChar.toMonoidHom_apply, ← ofAdd_sum, toAdd_ofAdd] at h
   rw [QuadraticMap.pi_apply, Finset.smul_sum, h]
 
-/-- **The Gauss sum is multiplicative** over orthogonal sums of finite families. -/
+/-- *The Gauss sum is multiplicative* over orthogonal sums of finite families. -/
 @[simp]
 theorem gaussSum_pi {ι : Type*} [Fintype ι] (B : ι → FiniteQuadraticModule) :
     (pi B).gaussSum = ∏ i, (B i).gaussSum := by
@@ -212,8 +222,8 @@ theorem gaussSum_neg : A.neg.gaussSum = conj A.gaussSum := by
     rw [← expCircle_neg]
     exact congrArg expCircle (A.neg_quadratic a)
 
-/-- Expanding `G(q) · conj G(q)` and substituting `a = b + c` gives
-`∑_c e(q(c)) ∑_b e(b(c, b))`, and each inner sum is a character sum. -/
+/-- Expanding $`G(q) \cdot \operatorname{conj}(G(q))` and substituting $`a = b + c` gives
+$`\sum_c e(q(c)) \sum_b e(b(c, b))`, and each inner sum is a character sum. -/
 private theorem gaussSum_mul_conj_eq_sum [Fintype A] [DecidableEq (CharacterModule A)] :
     A.gaussSum * conj A.gaussSum =
       ∑ c, expCircle (A.quadratic c) *
@@ -236,7 +246,7 @@ private theorem gaussSum_mul_conj_eq_sum [Fintype A] [DecidableEq (CharacterModu
   rw [← Finset.mul_sum, CharacterModule.sum_expCircle]
 
 variable {A} in
-/-- **The Gauss sum of a nondegenerate module has squared absolute value `#A`.** -/
+/-- *The Gauss sum of a nondegenerate module has squared absolute value $`\#A`.* -/
 theorem IsNondegenerate.gaussSum_mul_conj (hA : A.IsNondegenerate) :
     A.gaussSum * conj A.gaussSum = Nat.card A := by
   classical
@@ -250,7 +260,7 @@ theorem IsNondegenerate.gaussSum_mul_conj (hA : A.IsNondegenerate) :
   · simp
 
 variable {A} in
-/-- **The Gauss sum of a nondegenerate module has absolute value `√#A`.** -/
+/-- *The Gauss sum of a nondegenerate module has absolute value $`\sqrt{\#A}`.* -/
 theorem IsNondegenerate.norm_gaussSum (hA : A.IsNondegenerate) :
     ‖A.gaussSum‖ = √(Nat.card A) := by
   have h := hA.gaussSum_mul_conj
@@ -320,7 +330,7 @@ theorem gaussSum_restrict_orthogonalComplement {H : AddSubgroup A} (hH : A.IsIso
         split_ifs <;> simp [mul_comm]
 
 variable {A} in
-/-- **The Gauss sum of a module with a Lagrangian subgroup `H` is `#H`.** -/
+/-- *The Gauss sum of a module with a Lagrangian subgroup {lean}`H` is $`\#H`.* -/
 theorem gaussSum_eq_natCard_of_isLagrangian {H : AddSubgroup A} (hH : A.IsLagrangian H) :
     A.gaussSum = Nat.card H := by
   classical
@@ -337,8 +347,8 @@ theorem gaussSum_eq_natCard_of_isLagrangian {H : AddSubgroup A} (hH : A.IsLagran
 end
 
 variable {A} in
-/-- **The Gauss sum of a nondegenerate metabolic module is `√#A`**, the value that makes the
-Gauss-sum invariant vanish. Nondegeneracy is what makes `#H² = #A` for a Lagrangian `H`. -/
+/-- *The Gauss sum of a nondegenerate metabolic module is $`\sqrt{\#A}`*, the value that makes the
+Gauss-sum invariant vanish. Nondegeneracy is what makes $`\#H^2 = \#A` for a Lagrangian $`H`. -/
 theorem gaussSum_eq_sqrt_natCard_of_isMetabolic (hA : A.IsNondegenerate) (h : A.IsMetabolic) :
     A.gaussSum = √(Nat.card A) := by
   obtain ⟨H, hH⟩ := (isMetabolic_def A).1 h
@@ -375,10 +385,10 @@ theorem gaussSum_eq_card_mul_gaussSum_quotientOfLeQuadraticRadical
     ← Nat.card_eq_fintype_card, hcard]
   rfl
 
-/-! ## The discriminant forms of `A₁` and `A₁ ⊕ A₁` -/
+/-! ## The discriminant forms of $`A_1` and $`A_1 \oplus A_1` -/
 
-/-- The discriminant form of `A₁`, the quadratic form `q(x) = x² / 4` on `ℤ/2`, has Gauss sum
-`1 + i = √2 · e^{2πi/8}`. -/
+/-- The discriminant form of $`A_1`, the quadratic form $`q(x) = x^2 / 4` on $`\mathbb{Z}/2`, has
+Gauss sum $`1 + i = \sqrt{2} \cdot e^{2\pi i/8}`. -/
 theorem gaussSum_zmodStandard_two : (zmodStandard 2 even_two).gaussSum = 1 + I := by
   rw [gaussSum_eq_sum, Fintype.sum_eq_add 0 1 zero_ne_one (by decide), zmodStandard_quadratic,
     map_zero, AddChar.map_zero_eq_one, zmodStandard_quadratic, zmodStandardMap_val, ZMod.val_one,
@@ -388,10 +398,11 @@ theorem gaussSum_zmodStandard_two : (zmodStandard 2 even_two).gaussSum = 1 + I :
     ring
   rw [h, exp_pi_div_two_mul_I]
 
-/-- **Bilinear Lagrangians do not make a module metabolic.** In the discriminant form of
-`A₁ ⊕ A₁`, the orthogonal sum of two copies of `q(x) = x² / 4` on `ℤ/2`, the subgroup generated
-by `(1, 1)` is Lagrangian for the polar pairing, but the module is not metabolic: its Gauss sum
-is `(1 + i)² = 2i`, not `√4`. The quadratic form takes the value `1/2` on `(1, 1)`. -/
+/-- *Bilinear Lagrangians do not make a module metabolic.* In the discriminant form of
+$`A_1 \oplus A_1`, the orthogonal sum of two copies of $`q(x) = x^2 / 4` on $`\mathbb{Z}/2`, the
+subgroup generated by $`(1, 1)` is Lagrangian for the polar pairing, but the module is not
+metabolic: its Gauss sum is $`(1 + i)^2 = 2i`, not $`\sqrt{4}`. The quadratic form takes the value
+$`1/2` on $`(1, 1)`. -/
 theorem isLagrangian_zmultiples_and_not_isMetabolic_zmodStandard_two_prod :
     ((zmodStandard 2 even_two).prod (zmodStandard 2 even_two)).toFiniteBilinearModule.IsLagrangian
         (AddSubgroup.zmultiples ((1, 1) : ZMod 2 × ZMod 2)) ∧
@@ -418,9 +429,10 @@ theorem isLagrangian_zmultiples_and_not_isMetabolic_zmodStandard_two_prod :
 
 /-! ## The eighth power of the Gauss sum -/
 
-/-- Multiplication by a quaternion `a + bi + cj + dk` of norm `2#A - 1` is a bijection of `A⁴`
-which negates `q(x₁) + ⋯ + q(x₄)`. Its composite with multiplication by the conjugate quaternion
-is multiplication by `2#A - 1`, which is `-1` on `A`. -/
+/-- Multiplication by a quaternion $`a + bi + cj + dk` of norm {forward_lean}`2#A - 1` is a
+bijection of $`A^4` which negates $`q(x_1) + \cdots + q(x_4)`. Its composite with multiplication by
+the conjugate quaternion is multiplication by {forward_lean}`2#A - 1`, which is $`-1` on {lean}`A`.
+-/
 private theorem exists_bijective_sum_quadratic_eq_neg :
     ∃ Φ : (Fin 4 → A) → (Fin 4 → A), Function.Bijective Φ ∧
       ∀ y, ∑ i, A.quadratic (Φ y i) = -∑ i, A.quadratic (y i) := by
@@ -459,7 +471,7 @@ private theorem exists_bijective_sum_quadratic_eq_neg :
   rw [QuadraticMap.euler_four_squares, smul_add, smul_add, smul_add, hnegq, hnegq, hnegq, hnegq]
   abel
 
-/-- **The fourth power of the Gauss sum is real**, for every finite quadratic module. -/
+/-- *The fourth power of the Gauss sum is real*, for every finite quadratic module. -/
 theorem conj_gaussSum_pow_four : conj (A.gaussSum ^ 4) = A.gaussSum ^ 4 := by
   obtain ⟨_⟩ := nonempty_fintype A
   obtain ⟨Φ, hΦ, hq⟩ := A.exists_bijective_sum_quadratic_eq_neg
@@ -476,20 +488,20 @@ theorem conj_gaussSum_pow_four : conj (A.gaussSum ^ 4) = A.gaussSum ^ 4 := by
         simp only [Fin.sum_univ_four, Fin.prod_univ_four, AddChar.map_add_eq_mul]
 
 variable {A} in
-/-- **The eighth power of the Gauss sum of a nondegenerate module is `#A⁴`**, so the normalized
-Gauss sum `G(q) / √#A` is an eighth root of unity. -/
+/-- *The eighth power of the Gauss sum of a nondegenerate module is $`\#A^4`*, so the normalized
+Gauss sum $`G(q) / \sqrt{\#A}` is an eighth root of unity. -/
 theorem IsNondegenerate.gaussSum_pow_eight (hA : A.IsNondegenerate) :
     A.gaussSum ^ 8 = (Nat.card A : ℂ) ^ 4 := by
   rw [← hA.gaussSum_mul_conj, mul_pow, ← map_pow, conj_gaussSum_pow_four, ← pow_two, ← pow_mul]
 
 /-! ## The Gauss-sum invariant -/
 
-/-- `√#A` is a nonzero complex number. -/
+/-- $`\sqrt{\#A}` is a nonzero complex number. -/
 private theorem sqrt_natCard_ne_zero : (√(Nat.card A) : ℂ) ≠ 0 :=
   ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (Nat.cast_pos.2 Nat.card_pos))
 
 variable {A} in
-/-- The normalized Gauss sum of a nondegenerate module is a power of `e^{2πi/8}`. -/
+/-- The normalized Gauss sum of a nondegenerate module is a power of $`e^{2\pi i/8}`. -/
 private theorem IsNondegenerate.exists_gaussSum_eq (hA : A.IsNondegenerate) :
     ∃ k : ZMod 8, A.gaussSum = √(Nat.card A) * expCircle (ZMod.toRatAddCircle 8 k) := by
   have hpow : (A.gaussSum / √(Nat.card A)) ^ 8 = 1 := by
@@ -503,18 +515,20 @@ private theorem IsNondegenerate.exists_gaussSum_eq (hA : A.IsNondegenerate) :
     mul_div_cancel₀ _ (sqrt_natCard_ne_zero A)]
 
 open Classical in
-/-- **The Gauss-sum invariant** `sign q ∈ ℤ/8` of a finite quadratic module: the class `k` with
-`G(q) = √#A · e^{2πi k/8}`. Such a class is always unique (`gaussSign_eq_of_gaussSum_eq`), and it
-exists for a nondegenerate module (`IsNondegenerate.gaussSum_eq`). When there is none, which can
-only happen for a degenerate module, the value is `0`. -/
+/-- *The Gauss-sum invariant* $`\operatorname{sign}(q) \in \mathbb{Z}/8` of a finite quadratic
+module: the class $`k` with $`G(q) = \sqrt{\#A} \cdot e^{2\pi i k/8}`. Such a class is always unique
+({forward}`gaussSign_eq_of_gaussSum_eq`), and it exists for a nondegenerate module
+({forward}`IsNondegenerate.gaussSum_eq`). When there is none, which can only happen for a degenerate
+module, the value is $`0`. -/
 noncomputable def gaussSign : ZMod 8 :=
   if h : ∃ k : ZMod 8, A.gaussSum = √(Nat.card A) * expCircle (ZMod.toRatAddCircle 8 k) then
     h.choose
   else 0
 
-/-- **The Gauss-sum invariant is determined by the Gauss sum**: if `G(q) = √#A · e^{2πi k/8}`,
-then `sign q = k`. No nondegeneracy is needed, since `√#A ≠ 0` and `k ↦ e^{2πi k/8}` is
-injective on `ℤ/8`. -/
+/-- *The Gauss-sum invariant is determined by the Gauss sum*: if
+$`G(q) = \sqrt{\#A} \cdot e^{2\pi i k/8}`, then $`\operatorname{sign}(q) = k`. No nondegeneracy is
+needed, since $`\sqrt{\#A} \ne 0` and $`k \mapsto e^{2\pi i k/8}` is injective on $`\mathbb{Z}/8`.
+-/
 theorem gaussSign_eq_of_gaussSum_eq {k : ZMod 8}
     (h : A.gaussSum = √(Nat.card A) * expCircle (ZMod.toRatAddCircle 8 k)) :
     A.gaussSign = k := by
@@ -528,16 +542,19 @@ theorem gaussSign_eq_of_gaussSum_eq {k : ZMod 8}
   exact mul_left_cancel₀ (sqrt_natCard_ne_zero A) (hspec.symm.trans h)
 
 variable {A} in
-/-- **The Gauss sum of a nondegenerate module** is `√#A · e^{2πi sign(q)/8}`. -/
+/-- *The Gauss sum of a nondegenerate module* is
+$`\sqrt{\#A} \cdot e^{2\pi i \operatorname{sign}(q)/8}`. -/
 theorem IsNondegenerate.gaussSum_eq (hA : A.IsNondegenerate) :
     A.gaussSum = √(Nat.card A) * expCircle (ZMod.toRatAddCircle 8 A.gaussSign) := by
   obtain ⟨k, hk⟩ := hA.exists_gaussSum_eq
   rwa [gaussSign_eq_of_gaussSum_eq A hk]
 
 variable {A} in
-/-- **Gauss sums that differ by a nonnegative real factor have the same invariant.** If
-`G(A) = c · G(B)` for a real `c ≥ 0` and both modules are nondegenerate, then `sign A = sign B`:
-comparing absolute values gives `c √#B = √#A`. -/
+/-- *Gauss sums that differ by a nonnegative real factor have the same invariant.* If
+$`G(A) = c \cdot G(B)` for a real $`c \ge 0` and both modules are nondegenerate, then
+$`\operatorname{sign}(A) = \operatorname{sign}(B)`: comparing absolute values gives
+$`c \sqrt{\#B} = \sqrt{\#A}`.
+-/
 theorem gaussSign_eq_of_gaussSum_eq_mul {B : FiniteQuadraticModule} (hA : A.IsNondegenerate)
     (hB : B.IsNondegenerate) {c : ℝ} (hc : 0 ≤ c) (h : A.gaussSum = c * B.gaussSum) :
     A.gaussSign = B.gaussSign := by
@@ -559,7 +576,7 @@ theorem Isometry.gaussSign_eq {B : FiniteQuadraticModule} (f : Isometry A B) :
   simp only [gaussSign, f.gaussSum_eq, Nat.card_congr f.toLinearEquiv.toEquiv]
 
 variable {A} in
-/-- **The Gauss-sum invariant is additive** over orthogonal sums of nondegenerate modules. -/
+/-- *The Gauss-sum invariant is additive* over orthogonal sums of nondegenerate modules. -/
 theorem gaussSign_prod {B : FiniteQuadraticModule} (hA : A.IsNondegenerate)
     (hB : B.IsNondegenerate) : (A.prod B).gaussSign = A.gaussSign + B.gaussSign := by
   refine gaussSign_eq_of_gaussSum_eq _ ?_
@@ -567,7 +584,7 @@ theorem gaussSign_prod {B : FiniteQuadraticModule} (hA : A.IsNondegenerate)
     Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg _), ofReal_mul]
   ring
 
-/-- **The Gauss-sum invariant is additive** over orthogonal sums of finite families of
+/-- *The Gauss-sum invariant is additive* over orthogonal sums of finite families of
 nondegenerate modules. -/
 theorem gaussSign_pi {ι : Type*} [Fintype ι] (B : ι → FiniteQuadraticModule)
     (hB : ∀ i, (B i).IsNondegenerate) : (pi B).gaussSign = ∑ i, (B i).gaussSign := by
@@ -601,7 +618,7 @@ theorem gaussSign_neg : A.neg.gaussSign = -A.gaussSign := by
       rw [hk', map_mul, conj_ofReal, ← expCircle_neg, ← map_neg, hcard]
     rw [gaussSign, gaussSign, dite_eq_right h, dite_eq_right h', neg_zero]
 
-/-- The zero module has Gauss sum `1 = √1` and hence Gauss-sum invariant `0`. -/
+/-- The zero module has Gauss sum $`1 = \sqrt{1}` and hence Gauss-sum invariant $`0`. -/
 @[simp]
 theorem gaussSign_eq_zero_of_subsingleton [Subsingleton A] : A.gaussSign = 0 := by
   refine gaussSign_eq_of_gaussSum_eq A ?_
@@ -610,9 +627,9 @@ theorem gaussSign_eq_zero_of_subsingleton [Subsingleton A] : A.gaussSign = 0 := 
   simp
 
 variable {A} in
-/-- **The Gauss-sum invariant of a metabolic module vanishes.** The Gauss sum of a module with a
-Lagrangian `H` is the positive real `#H`, so if it is `√#A` times a phase the phase is trivial;
-otherwise the invariant is `0` by definition. -/
+/-- *The Gauss-sum invariant of a metabolic module vanishes.* The Gauss sum of a module with a
+Lagrangian $`H` is the positive real $`\#H`, so if it is $`\sqrt{\#A}` times a phase the phase is
+trivial; otherwise the invariant is $`0` by definition. -/
 theorem gaussSign_eq_zero_of_isMetabolic (h : A.IsMetabolic) : A.gaussSign = 0 := by
   obtain ⟨H, hH⟩ := (isMetabolic_def A).1 h
   have hG := gaussSum_eq_natCard_of_isLagrangian hH
@@ -625,8 +642,8 @@ theorem gaussSign_eq_zero_of_isMetabolic (h : A.IsMetabolic) : A.gaussSign = 0 :
     rw [map_zero, AddChar.map_zero_eq_one, mul_one, hG, ← ofReal_natCast, hn]
   · rw [gaussSign, dite_eq_right hex]
 
-/-- The discriminant form of `A₁`, the quadratic form `q(x) = x² / 4` on `ℤ/2`, has Gauss-sum
-invariant `1`, since `1 + i = √2 · e^{2πi/8}`. -/
+/-- The discriminant form of $`A_1`, the quadratic form $`q(x) = x^2 / 4` on $`\mathbb{Z}/2`, has
+Gauss-sum invariant $`1`, since $`1 + i = \sqrt{2} \cdot e^{2\pi i/8}`. -/
 @[simp]
 theorem gaussSign_zmodStandard_two : (zmodStandard 2 even_two).gaussSign = 1 := by
   refine gaussSign_eq_of_gaussSum_eq _ ?_

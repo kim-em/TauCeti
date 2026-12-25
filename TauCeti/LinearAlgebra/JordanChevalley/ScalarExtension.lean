@@ -7,24 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.End.ScalarExtension
 public import TauCeti.LinearAlgebra.JordanChevalley.Multiplicative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of multiplicative Jordan decomposition
 
-Let `R` be a commutative semiring, let `K` and `L` be `R`-algebras that are fields, and let
-`f : K →ₐ[R] L`. An automorphism of `K ⊗[R] V` extends canonically to an automorphism of
-`L ⊗[R] V`. If `K` is perfect, scalar extension preserves semisimplicity: the squarefree
-minimal polynomial of the original endomorphism maps to a squarefree annihilating polynomial over
-`L`. Scalar extension also preserves unipotence directly, so uniqueness of the multiplicative
+Let $`R` be a commutative semiring, let $`K` and $`L` be $`R`-algebras that are fields, and let
+$`f \colon K \to L` be an $`R`-algebra homomorphism. An automorphism of $`K \otimes_{R} V`
+extends canonically to an automorphism of $`L \otimes_{R} V`. If $`K` is perfect, scalar extension
+preserves semisimplicity: the squarefree minimal polynomial of the original endomorphism maps to
+a squarefree annihilating polynomial over
+$`L`. Scalar extension also preserves unipotence directly, so uniqueness of the multiplicative
 Jordan–Chevalley decomposition identifies the extended factors.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.IsSemisimple.mapValue`: scalar extension preserves semisimple
-  automorphisms when the source field is perfect.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.mapValue`: scalar extension preserves unipotent
+* {forward}`LinearMap.GeneralLinearGroup.IsSemisimple.mapValue`: scalar extension preserves
+  semisimple automorphisms when the source field is perfect.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.mapValue`: scalar extension preserves unipotent
   automorphisms, for an arbitrary source value ring and a commutative target value ring.
-* `LinearMap.GeneralLinearGroup.jordanDecomposition_mapValue`: multiplicative Jordan
+* {forward}`LinearMap.GeneralLinearGroup.jordanDecomposition_mapValue`: multiplicative Jordan
   decomposition commutes with scalar extension between perfect fields.
 
 This is the linear-algebra input for value-field naturality of the Jordan decomposition of
@@ -32,8 +36,8 @@ algebraic-group points.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* `Mathlib.LinearAlgebra.Semisimple` for the squarefree-minimal-polynomial criterion.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* {module}`Mathlib.LinearAlgebra.Semisimple` for the squarefree-minimal-polynomial criterion.
 -/
 
 public section

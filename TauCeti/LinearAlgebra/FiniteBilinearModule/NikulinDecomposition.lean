@@ -14,75 +14,85 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Primary.Component
 import TauCeti.Algebra.Group.Primary.Basic
 import TauCeti.Algebra.Group.Primary.Generators
 import TauCeti.GroupTheory.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generator decompositions of finite quadratic modules
 
 Nikulin's Proposition 1.8.1 writes every nondegenerate finite quadratic module as an orthogonal sum
-of his generators: the odd cyclic modules `q_θ^{(p)}(p^k)`, the dyadic cyclic modules
-`q_θ^{(2)}(2^k)`, and the rank-two modules `u^{(2)}(2^k)` and `v^{(2)}(2^k)`. This file records
-such a decomposition as data: a list of generator labels together with an isometry onto the
+of his generators: the odd cyclic modules $`q_{\theta}^{(p)}(p^k)`, the dyadic cyclic modules
+$`q_{\theta}^{(2)}(2^k)`, and the rank-two modules $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)`. This file
+records such a decomposition as data: a list of generator labels together with an isometry onto the
 orthogonal sum of their modules.
 
-The labels are the terms of `TauCeti.FiniteQuadraticModule.NikulinGenerator`. Each label names its
-prime, rank, standard minimal-rank realization determinant `realizationDet` (and unit part
-`realizationUnit`), and module, and the admissible labels, those with positive exponent and a unit
-parameter, are exactly the labels whose module is nondegenerate and nontrivial. Labels are not
-invariants: the same module has many decompositions, since `q_1^{(2)}(2) ≅ q_5^{(2)}(2)` and
-`u^{(2)}(2) ⊕ u^{(2)}(2) ≅ v^{(2)}(2) ⊕ v^{(2)}(2)` (Nikulin's Proposition 1.8.2).
+The labels are the terms of {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator`. Each label
+names its prime, rank, standard minimal-rank realization determinant
+{forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet` (and unit part
+{forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationUnit`), and module, and the
+admissible labels, those with positive exponent and a unit parameter, are exactly the labels whose
+module is nondegenerate and nontrivial. Labels are not invariants: the same module has many
+decompositions, since $`q_1^{(2)}(2) \cong q_5^{(2)}(2)` and
+$`u^{(2)}(2) \oplus u^{(2)}(2) \cong v^{(2)}(2) \oplus v^{(2)}(2)` (Nikulin's Proposition 1.8.2).
 
-A decomposition `D` recovers the module invariants—order, Gauss-sum invariant, and generator rank
-(`AddGroup.rank`)—of the module and of its `p`-primary components, together with the product of
-`realizationDet` over the `p`-primary generators of `D`, which depends on the decomposition (see
-the non-uniqueness witnesses below). It restricts to the `p`-primary component: the generators with
-prime `p` decompose the `p`-primary component, which is how quantities attached to the `p`-adic part
-of a discriminant form, such as the determinant of a `p`-adic lattice realizing it, are read off a
+A decomposition $`D` recovers the module invariants—order, Gauss-sum invariant, and generator rank
+({name}`AddGroup.rank`)—of the module and of its $`p`-primary components, together with the
+product of {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet` over the
+$`p`-primary generators of $`D`, which depends on the decomposition (see the non-uniqueness
+witnesses below). It restricts to the $`p`-primary component: the generators with prime $`p`
+decompose the $`p`-primary component, which is how quantities attached to the $`p`-adic part of a
+discriminant form, such as the determinant of a $`p`-adic lattice realizing it, are read off a
 decomposition.
 
 ## Main definitions
 
-* `TauCeti.FiniteQuadraticModule.NikulinGenerator`: the labels of Nikulin's generators, with
-  their primes `NikulinGenerator.prime`, ranks `NikulinGenerator.rank`, realization determinants
-  `NikulinGenerator.realizationDet` and unit parts `NikulinGenerator.realizationUnit`, modules
-  `NikulinGenerator.toFiniteQuadraticModule` and the admissibility predicate
-  `NikulinGenerator.IsAdmissible`.
-* `TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGenerators`: the orthogonal sum of the modules
-  of a list of labels.
-* `TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGeneratorsAppendIsometry`,
-  `TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGeneratorsOfFnIsometry` and
-  `TauCeti.FiniteQuadraticModule.primaryComponentOrthogonalSumNikulinGeneratorsIsometry`:
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator`: the labels of Nikulin's generators,
+  with their primes {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.prime`, ranks
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.rank`, realization determinants
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet` and unit parts
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationUnit`, modules
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.toFiniteQuadraticModule` and the
+  admissibility predicate {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.IsAdmissible`.
+* {forward}`TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGenerators`: the orthogonal sum of
+  the modules of a list of labels.
+* {forward}`TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGeneratorsAppendIsometry`,
+  {forward}`TauCeti.FiniteQuadraticModule.orthogonalSumNikulinGeneratorsOfFnIsometry` and
+  {forward}`TauCeti.FiniteQuadraticModule.primaryComponentOrthogonalSumNikulinGeneratorsIsometry`:
   the isometries splitting the orthogonal sum over a concatenation, identifying the sum over
-  `List.ofFn f` with the orthogonal sum `pi`, and identifying the `p`-primary component of the sum
-  with the sum of the generators of prime `p`.
-* `TauCeti.FiniteQuadraticModule.NikulinDecomposition`: a list of admissible labels together with
-  an isometry onto the orthogonal sum of their modules.
-* `TauCeti.FiniteQuadraticModule.NikulinDecomposition.primaryComponent`: the decomposition of the
-  `p`-primary component by the generators with prime `p`.
+  {forward_lean (ns := TauCeti.FiniteQuadraticModule)}`List.ofFn (f : Fin n → NikulinGenerator)`
+  with the orthogonal sum {name}`TauCeti.FiniteQuadraticModule.pi`, and identifying the
+  $`p`-primary component of the sum with the sum of the generators of prime $`p`.
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition`: a list of admissible labels
+  together with an isometry onto the orthogonal sum of their modules.
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.primaryComponent`: the
+  decomposition of the $`p`-primary component by the generators with prime $`p`.
 
 ## Main results
 
-* `TauCeti.FiniteQuadraticModule.NikulinGenerator.isAdmissible_iff`: a label is admissible exactly
-  when its module is nondegenerate and nontrivial.
-* `TauCeti.FiniteQuadraticModule.nonempty_nikulinDecomposition_iff`: a finite quadratic module has
-  a generator decomposition exactly when it is nondegenerate.
-* `TauCeti.FiniteQuadraticModule.NikulinDecomposition.natCard_eq`,
-  `TauCeti.FiniteQuadraticModule.NikulinDecomposition.gaussSign_eq`,
-  `TauCeti.FiniteQuadraticModule.NikulinDecomposition.rank_primaryComponent` and
-  `TauCeti.FiniteQuadraticModule.NikulinDecomposition.rank_eq`: the order, Gauss-sum invariant, and
-  generator ranks of a decomposed module.
-* `TauCeti.FiniteQuadraticModule.NikulinDecomposition.exists_isometry_pi_oddCyclic_primaryComponent`
-  : at an odd prime `p`, the generators with prime `p` present the `p`-primary component as an
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinGenerator.isAdmissible_iff`: a label is
+  admissible exactly when its module is nondegenerate and nontrivial.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_nikulinDecomposition_iff`: a finite quadratic
+  module has a generator decomposition exactly when it is nondegenerate.
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.natCard_eq`,
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.gaussSign_eq`,
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.rank_primaryComponent` and
+  {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.rank_eq`: the order, Gauss-sum
+  invariant, and generator ranks of a decomposed module.
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.exists_isometry_pi_oddCyclic_primaryComponent`:
+  at an odd prime $`p`, the generators with prime $`p` present the $`p`-primary component as an
   orthogonal sum of odd cyclic generators.
-* `TauCeti.FiniteQuadraticModule.NikulinDecomposition.hasCyclicTwoSummand_of_mem`: a
-  decomposition containing `q_θ^{(2)}(2)` witnesses `HasCyclicTwoSummand`.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_orthogonalSumNikulinGenerators_of_perm`: the
-  orthogonal sum does not depend on the order of the labels.
+* {forward}`TauCeti.FiniteQuadraticModule.NikulinDecomposition.hasCyclicTwoSummand_of_mem`: a
+  decomposition containing $`q_{\theta}^{(2)}(2)` witnesses
+  {name}`TauCeti.FiniteQuadraticModule.HasCyclicTwoSummand`.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_orthogonalSumNikulinGenerators_of_perm`:
+  the orthogonal sum does not depend on the order of the labels.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Propositions 1.8.1 and 1.8.2.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -94,25 +104,28 @@ universe u v
 
 /-! ## Generator labels -/
 
-/-- **Labels of Nikulin's generators** (Nikulin, Proposition 1.8.1): the odd cyclic module
-`q_θ^{(p)}(p^k)` for an odd prime `p`, the dyadic cyclic module `q_θ^{(2)}(2^k)` for `k ≥ 1`, and
-the two dyadic rank-two modules `u^{(2)}(2^k)` and `v^{(2)}(2^k)`. A label is admissible
-(`NikulinGenerator.IsAdmissible`) when its exponent is positive and its parameter `θ` is a unit at
-its prime. -/
+/-- *Labels of Nikulin's generators* (Nikulin, Proposition 1.8.1): the odd cyclic module
+$`q_{\theta}^{(p)}(p^k)` for an odd prime $`p`, the dyadic cyclic module $`q_{\theta}^{(2)}(2^k)`
+for $`k \ge 1`, and the two dyadic rank-two modules $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)`. A label is
+admissible ({forward}`NikulinGenerator.IsAdmissible`) when its exponent is positive and its
+parameter $`\theta` is a unit at its prime. -/
 inductive NikulinGenerator where
-  /-- The odd cyclic generator `q_θ^{(p)}(p^k)` on `ℤ/p^k`, with `b(x, y) = θxy/p^k`. -/
+  /-- The odd cyclic generator $`q_{\theta}^{(p)}(p^k)` on $`\mathbb{Z}/p^k`, with
+  $`b(x, y) = \theta x y / p^k`. -/
   | oddCyclic (p k : ℕ) (hp : p.Prime) (hodd : Odd p) (θ : ℤ)
-  /-- The dyadic cyclic generator `q_θ^{(2)}(2^k)` on `ℤ/2^k`, with `q(x) = θx²/2^{k+1}`. -/
+  /-- The dyadic cyclic generator $`q_{\theta}^{(2)}(2^k)` on $`\mathbb{Z}/2^k`, with
+  $`q(x) = \theta x^2 / 2^{k+1}`. -/
   | dyadicCyclic (k : ℕ) (hk : 0 < k) (θ : ℤ)
-  /-- The rank-two generator `u^{(2)}(2^k)` on `(ℤ/2^k)²`, with `q(x) = x₁x₂/2^k`. -/
+  /-- The rank-two generator $`u^{(2)}(2^k)` on $`(\mathbb{Z}/2^k)^2`, with $`q(x) = x_1x_2/2^k`. -/
   | dyadicU (k : ℕ)
-  /-- The rank-two generator `v^{(2)}(2^k)` on `(ℤ/2^k)²`, with `q(x) = (x₁² + x₁x₂ + x₂²)/2^k`. -/
+  /-- The rank-two generator $`v^{(2)}(2^k)` on $`(\mathbb{Z}/2^k)^2`, with
+  $`q(x) = (x_1^2 + x_1x_2 + x_2^2)/2^k`. -/
   | dyadicV (k : ℕ)
 
 namespace NikulinGenerator
 
-/-- The prime at which a generator is primary: `p` for `q_θ^{(p)}(p^k)` and `2` for the dyadic
-generators. -/
+/-- The prime at which a generator is primary: $`p` for $`q_{\theta}^{(p)}(p^k)` and $`2` for the
+dyadic generators. -/
 def prime : NikulinGenerator → ℕ
   | oddCyclic p _ _ _ _ => p
   | dyadicCyclic _ _ _ => 2
@@ -138,8 +151,8 @@ theorem prime_prime (g : NikulinGenerator) : g.prime.Prime := by
   | oddCyclic p k hp hodd θ => exact hp
   | _ => exact Nat.prime_two
 
-/-- A label is **admissible** when its exponent is positive and its parameter is a unit at its
-prime; by `NikulinGenerator.isAdmissible_iff` these are exactly the labels whose module is
+/-- A label is *admissible* when its exponent is positive and its parameter is a unit at its
+prime; by {forward}`NikulinGenerator.isAdmissible_iff` these are exactly the labels whose module is
 nondegenerate and nontrivial. -/
 def IsAdmissible : NikulinGenerator → Prop
   | oddCyclic p k _ _ θ => 0 < k ∧ ¬ (p : ℤ) ∣ θ
@@ -161,8 +174,8 @@ theorem isAdmissible_dyadicU_iff (k : ℕ) : (dyadicU k).IsAdmissible ↔ 0 < k 
 @[simp]
 theorem isAdmissible_dyadicV_iff (k : ℕ) : (dyadicV k).IsAdmissible ↔ 0 < k := Iff.rfl
 
-/-- The finite quadratic module of a generator label: `oddCyclic (p^k)`, `dyadicCyclic k`,
-`dyadicU k` or `dyadicV k`. -/
+/-- The finite quadratic module of a generator label: {forward_lean}`oddCyclic (p^k)`,
+{forward_lean}`dyadicCyclic k`, {forward_lean}`dyadicU k` or {forward_lean}`dyadicV k`. -/
 @[expose] noncomputable def toFiniteQuadraticModule : NikulinGenerator → FiniteQuadraticModule.{0}
   | oddCyclic p k _ hodd θ => FiniteQuadraticModule.oddCyclic (p ^ k) hodd.pow θ
   | dyadicCyclic k hk θ =>
@@ -190,28 +203,28 @@ theorem toFiniteQuadraticModule_dyadicU (k : ℕ) :
 theorem toFiniteQuadraticModule_dyadicV (k : ℕ) :
     (dyadicV k).toFiniteQuadraticModule = FiniteQuadraticModule.dyadicV k := (rfl)
 
-/-- The order of the module of `q_θ^{(p)}(p^k)` is `p^k`. -/
+/-- The order of the module of $`q_{\theta}^{(p)}(p^k)` is $`p^k`. -/
 theorem natCard_toFiniteQuadraticModule_oddCyclic (p k : ℕ) (hp : p.Prime) (hodd : Odd p)
     (θ : ℤ) : Nat.card (oddCyclic p k hp hodd θ).toFiniteQuadraticModule = p ^ k :=
   natCard_oddCyclic _ hodd.pow θ
 
-/-- The order of the module of `q_θ^{(2)}(2^k)` is `2^k`. -/
+/-- The order of the module of $`q_{\theta}^{(2)}(2^k)` is $`2^k`. -/
 theorem natCard_toFiniteQuadraticModule_dyadicCyclic (k : ℕ) (hk : 0 < k) (θ : ℤ) :
     Nat.card (dyadicCyclic k hk θ).toFiniteQuadraticModule = 2 ^ k :=
   haveI : NeZero k := ⟨hk.ne'⟩
   natCard_dyadicCyclic k θ
 
-/-- The order of the module of `u^{(2)}(2^k)` is `2^k · 2^k`. -/
+/-- The order of the module of $`u^{(2)}(2^k)` is $`2^k \cdot 2^k`. -/
 theorem natCard_toFiniteQuadraticModule_dyadicU (k : ℕ) :
     Nat.card (dyadicU k).toFiniteQuadraticModule = 2 ^ k * 2 ^ k :=
   natCard_dyadicU k
 
-/-- The order of the module of `v^{(2)}(2^k)` is `2^k · 2^k`. -/
+/-- The order of the module of $`v^{(2)}(2^k)` is $`2^k \cdot 2^k`. -/
 theorem natCard_toFiniteQuadraticModule_dyadicV (k : ℕ) :
     Nat.card (dyadicV k).toFiniteQuadraticModule = 2 ^ k * 2 ^ k :=
   natCard_dyadicV k
 
-/-- The module of a generator is a `p`-group for its prime `p`: its order is a power of `p`. -/
+/-- The module of a generator is a $`p`-group for its prime $`p`: its order is a power of $`p`. -/
 theorem isAddPGroup_toFiniteQuadraticModule (g : NikulinGenerator) :
     IsAddPGroup g.prime g.toFiniteQuadraticModule := by
   cases g with
@@ -226,7 +239,7 @@ theorem isAddPGroup_toFiniteQuadraticModule (g : NikulinGenerator) :
     exact IsAddPGroup.of_card
       ((natCard_toFiniteQuadraticModule_dyadicV k).trans (pow_add 2 k k).symm)
 
-/-- **Admissible labels are exactly the nondegenerate nontrivial generators.** -/
+/-- *Admissible labels are exactly the nondegenerate nontrivial generators.* -/
 theorem isAdmissible_iff (g : NikulinGenerator) :
     g.IsAdmissible ↔
       g.toFiniteQuadraticModule.IsNondegenerate ∧ Nontrivial g.toFiniteQuadraticModule := by
@@ -276,10 +289,10 @@ theorem primaryComponent_toFiniteQuadraticModule_eq_bot (g : NikulinGenerator) {
   g.isAddPGroup_toFiniteQuadraticModule.primaryComponent_eq_bot
     ((Nat.coprime_primes g.prime_prime hp).2 hgp)
 
-/-- The minimal lattice rank (`1` for cyclic generators, `2` for `u` and `v`). For an admissible
-generator (`IsAdmissible`), this is both the rank of the standard minimal-rank `p`-adic lattice
-attached to the label `g` and `AddGroup.rank g.toFiniteQuadraticModule`
-(`NikulinGenerator.IsAdmissible.rank_toFiniteQuadraticModule`). -/
+/-- The minimal lattice rank ($`1` for cyclic generators, $`2` for $`u` and $`v`). For an admissible
+generator ({name}`IsAdmissible`), this is both the rank of the standard minimal-rank $`p`-adic
+lattice attached to the label $`g` and {forward_lean}`AddGroup.rank (toFiniteQuadraticModule g)`
+({forward}`NikulinGenerator.IsAdmissible.rank_toFiniteQuadraticModule`). -/
 def rank : NikulinGenerator → ℕ
   | .oddCyclic _ _ _ _ _ => 1
   | .dyadicCyclic _ _ _ => 1
@@ -306,11 +319,13 @@ theorem rank_pos : ∀ g : NikulinGenerator, 0 < g.rank
   | .dyadicU _ => Nat.zero_lt_two
   | .dyadicV _ => Nat.zero_lt_two
 
-/-- The formal realization determinant expression assigned to a generator label: `θ · p^k` for
-`oddCyclic`, `θ · 2^k` for `dyadicCyclic`, `-4^k` for `dyadicU`, and `3 · 4^k` for `dyadicV`.
-When the label is admissible (`IsAdmissible`), this is the Gram determinant of the standard
-minimal-rank `p`-adic lattice attached to the label `g` (`⟨θ · p^k⟩` for `oddCyclic`, `⟨θ · 2^k⟩`
-for `dyadicCyclic`, `2^k · U` for `dyadicU`, and `2^k · !![2, 1; 1, 2]` for `dyadicV`). -/
+/-- The formal realization determinant expression assigned to a generator label: $`\theta \cdot p^k`
+for {name}`oddCyclic`, $`\theta \cdot 2^k` for {name}`dyadicCyclic`, $`-4^k` for {name}`dyadicU`,
+and $`3 \cdot 4^k` for {name}`dyadicV`. When the label is admissible ({name}`IsAdmissible`), this is
+the Gram determinant of the standard minimal-rank $`p`-adic lattice attached to the label $`g`
+($`\langle\theta \cdot p^k\rangle` for {name}`oddCyclic`, $`\langle\theta \cdot 2^k\rangle` for
+{name}`dyadicCyclic`, $`2^k \cdot U` for {name}`dyadicU`, and
+$`2^k \cdot \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}` for {name}`dyadicV`). -/
 def realizationDet : NikulinGenerator → ℤ
   | .oddCyclic p k _ _ θ => θ * (p : ℤ) ^ k
   | .dyadicCyclic k _ θ => θ * 2 ^ k
@@ -331,10 +346,12 @@ theorem realizationDet_dyadicU (k : ℕ) : (dyadicU k).realizationDet = -(4 ^ k)
 @[simp]
 theorem realizationDet_dyadicV (k : ℕ) : (dyadicV k).realizationDet = 3 * 4 ^ k := (rfl)
 
-/-- The formal cofactor of the group order in `realizationDet`: `θ` for cyclic labels, `-1` for
-`dyadicU`, and `3` for `dyadicV`. When the label is admissible (`IsAdmissible`), this integer is
-coprime to `g.prime` (`NikulinGenerator.IsAdmissible.isCoprime_prime_realizationUnit`), giving the
-`p`-adic unit part of the standard label-dependent minimal realization determinant. -/
+/-- The formal cofactor of the group order in {name}`realizationDet`: $`\theta` for cyclic labels,
+$`-1` for {name}`dyadicU`, and $`3` for {name}`dyadicV`. When the label is admissible
+({name}`IsAdmissible`), this integer is coprime to
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.prime)}`prime` of $`g`
+({forward}`NikulinGenerator.IsAdmissible.isCoprime_prime_realizationUnit`), giving the $`p`-adic
+unit part of the standard label-dependent minimal realization determinant. -/
 def realizationUnit : NikulinGenerator → ℤ
   | .oddCyclic _ _ _ _ θ => θ
   | .dyadicCyclic _ _ θ => θ
@@ -359,8 +376,8 @@ private theorem two_pow_mul_two_pow (k : ℕ) : 2 ^ k * 2 ^ k = 4 ^ k := by
   rw [← mul_pow]
   norm_num
 
-/-- The formal determinant expression `g.realizationDet` factors as `g.realizationUnit` times the
-order of `g.toFiniteQuadraticModule`. -/
+/-- The formal determinant expression {lean}`g.realizationDet` factors as {lean}`g.realizationUnit`
+times the order of {lean}`g.toFiniteQuadraticModule`. -/
 theorem realizationDet_eq_realizationUnit_mul_natCard (g : NikulinGenerator) :
     g.realizationDet = g.realizationUnit * (Nat.card g.toFiniteQuadraticModule : ℤ) := by
   cases g with
@@ -369,7 +386,8 @@ theorem realizationDet_eq_realizationUnit_mul_natCard (g : NikulinGenerator) :
   | dyadicU k => simp [two_pow_mul_two_pow]
   | dyadicV k => simp [two_pow_mul_two_pow]
 
-/-- For an admissible generator, `realizationUnit` is coprime to `g.prime` in `ℤ`. -/
+/-- For an admissible generator, {name}`realizationUnit` is coprime to {lean}`g.prime` in
+$`\mathbb{Z}`. -/
 theorem IsAdmissible.isCoprime_prime_realizationUnit {g : NikulinGenerator} (hg : g.IsAdmissible) :
     IsCoprime (g.prime : ℤ) g.realizationUnit := by
   cases g with
@@ -384,8 +402,8 @@ theorem IsAdmissible.isCoprime_prime_realizationUnit {g : NikulinGenerator} (hg 
   | dyadicV _ =>
       exact ⟨-1, 1, by norm_num [prime_dyadicV, realizationUnit_dyadicV]⟩
 
-/-- For any list of admissible generators of prime `p`, the product of their `realizationUnit`s
-is coprime to `p` in `ℤ`. -/
+/-- For any list of admissible generators of prime {lean}`p`, the product of their
+{name}`realizationUnit`s is coprime to {lean}`p` in $`\mathbb{Z}`. -/
 theorem isCoprime_prod_realizationUnit_of_forall {p : ℕ} {gs : List NikulinGenerator}
     (hadm : ∀ g ∈ gs, g.IsAdmissible) (hprime : ∀ g ∈ gs, g.prime = p) :
     IsCoprime (p : ℤ) (gs.map NikulinGenerator.realizationUnit).prod := by
@@ -409,8 +427,9 @@ theorem IsAdmissible.realizationDet_ne_zero {g : NikulinGenerator} (hg : g.IsAdm
   rw [h0, isCoprime_zero_right] at hcop
   exact (Nat.prime_iff_prime_int.mp g.prime_prime).not_isUnit hcop
 
-/-- For an admissible generator, the minimal number of generators `AddGroup.rank` of its finite
-quadratic module equals `g.rank` (`1` for cyclic generators, `2` for `u` and `v`). -/
+/-- For an admissible generator, the minimal number of generators {name}`AddGroup.rank` of its
+finite quadratic module equals {lean}`g.rank` ($`1` for cyclic generators, $`2` for $`u` and $`v`).
+-/
 theorem IsAdmissible.rank_toFiniteQuadraticModule {g : NikulinGenerator} (hg : g.IsAdmissible) :
     AddGroup.rank g.toFiniteQuadraticModule = g.rank := by
   have hrank_prod (k : ℕ) (hk : 0 < k) : AddGroup.rank (ZMod (2 ^ k) × ZMod (2 ^ k)) = 2 := by
@@ -447,7 +466,7 @@ end NikulinGenerator
 
 /-! ## Orthogonal sums of generators -/
 
-/-- **The orthogonal sum of the modules of a list of generator labels**, the head summand first;
+/-- *The orthogonal sum of the modules of a list of generator labels*, the head summand first;
 the empty list gives the zero module. -/
 @[expose] noncomputable def orthogonalSumNikulinGenerators :
     List NikulinGenerator → FiniteQuadraticModule.{0}
@@ -506,7 +525,7 @@ theorem gaussSign_orthogonalSumNikulinGenerators {gs : List NikulinGenerator}
       gaussSign_prod h.1 ((isNondegenerate_orthogonalSumNikulinGenerators_iff gs).mpr h.2),
       ih h.2, List.map_cons, List.sum_cons]
 
-/-- **The orthogonal sum over a concatenation of lists** is the orthogonal product of the two
+/-- *The orthogonal sum over a concatenation of lists* is the orthogonal product of the two
 orthogonal sums, by reassociating the summands of the first list. -/
 noncomputable def orthogonalSumNikulinGeneratorsAppendIsometry :
     (gs hs : List NikulinGenerator) → Isometry (orthogonalSumNikulinGenerators (gs ++ hs))
@@ -518,15 +537,15 @@ noncomputable def orthogonalSumNikulinGeneratorsAppendIsometry :
       (orthogonalSumNikulinGeneratorsAppendIsometry gs hs)).trans
         (QuadraticMap.IsometryEquiv.prodAssoc _ _ _).symm
 
-/-- `orthogonalSumNikulinGeneratorsAppendIsometry` puts an empty first list in front as the zero
-module. Not a simp lemma: simp first rewrites `[] ++ hs` in the type of the isometry. -/
+/-- {name}`orthogonalSumNikulinGeneratorsAppendIsometry` puts an empty first list in front as the
+zero module. Not a simp lemma: simp first rewrites {lean}`[] ++ hs` in the type of the isometry. -/
 theorem orthogonalSumNikulinGeneratorsAppendIsometry_nil_apply (hs : List NikulinGenerator)
     (x : orthogonalSumNikulinGenerators hs) :
     orthogonalSumNikulinGeneratorsAppendIsometry [] hs x = (default, x) :=
   QuadraticMap.IsometryEquiv.uniqueProd_symm_apply _ _ x
 
-/-- `orthogonalSumNikulinGeneratorsAppendIsometry` keeps the head summand of the first list in
-front. Not a simp lemma: simp first rewrites `g :: gs ++ hs` in the type of the isometry. -/
+/-- {name}`orthogonalSumNikulinGeneratorsAppendIsometry` keeps the head summand of the first list in
+front. Not a simp lemma: simp first rewrites {lean}`g :: gs ++ hs` in the type of the isometry. -/
 theorem orthogonalSumNikulinGeneratorsAppendIsometry_cons_apply (g : NikulinGenerator)
     (gs hs : List NikulinGenerator) (x : orthogonalSumNikulinGenerators (g :: gs ++ hs)) :
     orthogonalSumNikulinGeneratorsAppendIsometry (g :: gs) hs x =
@@ -537,8 +556,8 @@ theorem orthogonalSumNikulinGeneratorsAppendIsometry_cons_apply (g : NikulinGene
     (x.1, orthogonalSumNikulinGeneratorsAppendIsometry gs hs x.2) = _
   exact QuadraticMap.IsometryEquiv.prodAssoc_symm_apply _ _ _ _
 
-/-- **The orthogonal sum of the labels `f 0, …, f (n - 1)`** is the orthogonal sum `pi` of the
-family of their modules, by moving the head summand into the coordinate `0`. -/
+/-- *The orthogonal sum of the labels $`f 0, \ldots, f (n - 1)`* is the orthogonal sum {name}`pi` of
+the family of their modules, by moving the head summand into the coordinate $`0`. -/
 noncomputable def orthogonalSumNikulinGeneratorsOfFnIsometry :
     {n : ℕ} → (f : Fin n → NikulinGenerator) →
       Isometry (orthogonalSumNikulinGenerators (List.ofFn f))
@@ -561,7 +580,7 @@ theorem orthogonalSumNikulinGeneratorsOfFnIsometry_succ {n : ℕ}
         (QuadraticMap.IsometryEquiv.consPi fun i ↦ (f i).toFiniteQuadraticModule.quadratic)) :=
   (rfl)
 
-/-- **The orthogonal sum of generators does not depend on their order.** -/
+/-- *The orthogonal sum of generators does not depend on their order.* -/
 theorem nonempty_isometry_orthogonalSumNikulinGenerators_of_perm {gs hs : List NikulinGenerator}
     (h : gs.Perm hs) :
     Nonempty
@@ -577,9 +596,9 @@ theorem nonempty_isometry_orthogonalSumNikulinGenerators_of_perm {gs hs : List N
     obtain ⟨e₂⟩ := ih₂
     exact ⟨e₁.trans e₂⟩
 
-/-- **The `p`-primary component of an orthogonal sum of generators** is the orthogonal sum of the
-generators whose prime is `p`: split the primary component of `g ⊕ S` into those of `g` and of
-`S`, and keep `g` exactly when its prime is `p`. -/
+/-- *The {lean}`p`-primary component of an orthogonal sum of generators* is the orthogonal sum of
+the generators whose prime is {lean}`p`: split the primary component of $`g \oplus S` into those of
+$`g` and of $`S`, and keep $`g` exactly when its prime is {lean}`p`. -/
 noncomputable def primaryComponentOrthogonalSumNikulinGeneratorsIsometry {p : ℕ}
     (hp : p.Prime) :
     (gs : List NikulinGenerator) →
@@ -615,8 +634,9 @@ noncomputable def primaryComponentOrthogonalSumNikulinGeneratorsIsometry {p : �
         (Isometry.ofEq (congrArg orthogonalSumNikulinGenerators
           (List.filter_cons_of_neg (by simpa using hg))).symm)
 
-/-- On a generator of prime `p`, `primaryComponentOrthogonalSumNikulinGeneratorsIsometry`
-keeps the generator as its own `p`-primary component. -/
+/-- On a generator of prime {lean}`p`,
+{name}`primaryComponentOrthogonalSumNikulinGeneratorsIsometry` keeps the generator as its own
+{lean}`p`-primary component. -/
 theorem primaryComponentOrthogonalSumNikulinGeneratorsIsometry_cons_of_prime_eq {p : ℕ}
     (hp : p.Prime) {g : NikulinGenerator} (gs : List NikulinGenerator) (hg : g.prime = p) :
     primaryComponentOrthogonalSumNikulinGeneratorsIsometry hp (g :: gs) =
@@ -632,8 +652,8 @@ theorem primaryComponentOrthogonalSumNikulinGeneratorsIsometry_cons_of_prime_eq 
   exact dite_eq_left_of_eq_true (eq_true hg)
 
 /-- On a generator of another prime,
-`primaryComponentOrthogonalSumNikulinGeneratorsIsometry` drops the generator, whose
-`p`-primary component is trivial. -/
+{name}`primaryComponentOrthogonalSumNikulinGeneratorsIsometry` drops the generator, whose
+{lean}`p`-primary component is trivial. -/
 theorem primaryComponentOrthogonalSumNikulinGeneratorsIsometry_cons_of_prime_ne {p : ℕ}
     (hp : p.Prime) {g : NikulinGenerator} (gs : List NikulinGenerator) (hg : g.prime ≠ p) :
     haveI : Unique (g.toFiniteQuadraticModule.restrict ⊥) :=
@@ -656,7 +676,8 @@ noncomputable def singletonNikulinGeneratorIsometry (g : NikulinGenerator) :
   (QuadraticMap.IsometryEquiv.prodUnique g.toFiniteQuadraticModule.quadratic
     (orthogonalSumNikulinGenerators []).quadratic).symm
 
-/-- If every generator in `gs` has prime `p`, their orthogonal sum is an additive `p`-group. -/
+/-- If every generator in {lean}`gs` has prime {lean}`p`, their orthogonal sum is an additive
+{lean}`p`-group. -/
 theorem isAddPGroup_orthogonalSumNikulinGenerators {p : ℕ} {gs : List NikulinGenerator}
     (h : ∀ g ∈ gs, g.prime = p) :
     IsAddPGroup p (orthogonalSumNikulinGenerators gs) := by
@@ -669,8 +690,9 @@ theorem isAddPGroup_orthogonalSumNikulinGenerators {p : ℕ} {gs : List NikulinG
         h g List.mem_cons_self ▸ g.isAddPGroup_toFiniteQuadraticModule
       exact IsAddPGroup.prod hg (ih fun g' hg' ↦ h g' (List.mem_cons_of_mem g hg'))
 
-/-- For a list of admissible `p`-primary generators, the generator rank `AddGroup.rank` of their
-orthogonal sum is the sum of their individual ranks (`1` for cyclic, `2` for `u` and `v`). -/
+/-- For a list of admissible {lean}`p`-primary generators, the generator rank {name}`AddGroup.rank`
+of their orthogonal sum is the sum of their individual ranks ($`1` for cyclic, $`2` for $`u` and
+$`v`). -/
 theorem rank_orthogonalSumNikulinGenerators_of_prime {p : ℕ}
     {gs : List NikulinGenerator} (hadm : ∀ g ∈ gs, g.IsAdmissible)
     (hprime : ∀ g ∈ gs, g.prime = p) :
@@ -693,10 +715,10 @@ theorem rank_orthogonalSumNikulinGenerators_of_prime {p : ℕ}
 
 /-! ## Generator decompositions -/
 
-/-- **A generator decomposition** of a finite quadratic module (Nikulin, Proposition 1.8.1): a list
-of admissible generator labels together with an isometry onto the orthogonal sum of their modules.
-A module has one exactly when it is nondegenerate (`nonempty_nikulinDecomposition_iff`); it is not
-unique, not even up to reordering the labels. -/
+/-- *A generator decomposition* of a finite quadratic module (Nikulin, Proposition 1.8.1): a list of
+admissible generator labels together with an isometry onto the orthogonal sum of their modules. A
+module has one exactly when it is nondegenerate ({forward}`nonempty_nikulinDecomposition_iff`); it
+is not unique, not even up to reordering the labels. -/
 structure NikulinDecomposition (A : FiniteQuadraticModule.{u}) where
   /-- The generator labels. -/
   generators : List NikulinGenerator
@@ -739,8 +761,8 @@ noncomputable def map {B : FiniteQuadraticModule.{v}} (D : NikulinDecomposition 
 theorem map_generators {B : FiniteQuadraticModule.{v}} (D : NikulinDecomposition A)
     (e : Isometry A B) : (D.map e).generators = D.generators := (rfl)
 
-/-- **The decomposition of a primary component.** The generators of a decomposition of `A` whose
-prime is `p` decompose the `p`-primary component of `A`. -/
+/-- *The decomposition of a primary component.* The generators of a decomposition of {lean}`A` whose
+prime is {lean}`p` decompose the {lean}`p`-primary component of {lean}`A`. -/
 @[expose] noncomputable def primaryComponent (D : NikulinDecomposition A) {p : ℕ} (hp : p.Prime) :
     NikulinDecomposition (A.primaryComponent p) where
   generators := D.generators.filter fun g ↦ g.prime = p
@@ -752,8 +774,8 @@ prime is `p` decompose the `p`-primary component of `A`. -/
 theorem primaryComponent_generators (D : NikulinDecomposition A) {p : ℕ} (hp : p.Prime) :
     (D.primaryComponent hp).generators = D.generators.filter fun g ↦ g.prime = p := (rfl)
 
-/-- The isometry of the decomposition of a primary component restricts the isometry of `D` to the
-primary component and then splits off the generators of prime `p`. -/
+/-- The isometry of the decomposition of a primary component restricts the isometry of {lean}`D` to
+the primary component and then splits off the generators of prime {lean}`p`. -/
 @[simp]
 theorem primaryComponent_isometry_apply (D : NikulinDecomposition A) {p : ℕ} (hp : p.Prime)
     (x : A.primaryComponent p) :
@@ -783,7 +805,7 @@ noncomputable def singleton (g : NikulinGenerator) (hg : g.IsAdmissible) :
     exact hg
   isometry := singletonNikulinGeneratorIsometry g
 
-/-- The singleton Nikulin decomposition has generator list `[g]`. -/
+/-- The singleton Nikulin decomposition has generator list $`[g]`. -/
 @[simp]
 theorem singleton_generators (g : NikulinGenerator) (hg : g.IsAdmissible) :
     (singleton g hg).generators = [g] := (rfl)
@@ -806,8 +828,8 @@ theorem prod_generators {B : FiniteQuadraticModule.{v}}
     (DA : NikulinDecomposition A) (DB : NikulinDecomposition B) :
     (DA.prod DB).generators = DA.generators ++ DB.generators := (rfl)
 
-/-- Bundle a `Fin n`-indexed orthogonal sum of admissible `NikulinGenerator`s as a
-`NikulinDecomposition`. -/
+/-- Bundle a {lean}`Fin n`-indexed orthogonal sum of admissible {name}`NikulinGenerator`s as a
+{name}`NikulinDecomposition`. -/
 noncomputable def ofPi {n : ℕ} (g : Fin n → NikulinGenerator)
     (hg : ∀ i, (g i).IsAdmissible) :
     NikulinDecomposition (pi fun i ↦ (g i).toFiniteQuadraticModule) where
@@ -817,14 +839,17 @@ noncomputable def ofPi {n : ℕ} (g : Fin n → NikulinGenerator)
     exact hg i
   isometry := (orthogonalSumNikulinGeneratorsOfFnIsometry g).symm
 
-/-- The generator list of `NikulinDecomposition.ofPi` is `List.ofFn g`. -/
+/-- The generator list of {name}`NikulinDecomposition.ofPi` is {lean}`List.ofFn g`. -/
 @[simp]
 theorem ofPi_generators {n : ℕ} (g : Fin n → NikulinGenerator)
     (hg : ∀ i, (g i).IsAdmissible) :
     (ofPi g hg).generators = List.ofFn g := (rfl)
 
-/-- At any prime `p`, the product of `realizationDet` across the `p`-primary generators of `D`
-equals the product of their `realizationUnit`s times `Nat.card (A.primaryComponent p)`. -/
+/-- At any prime {lean}`p`, the product of
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet)}`realizationDet`
+across the {lean}`p`-primary generators of {lean}`D` equals the product of their
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationUnit)}`realizationUnit`s
+times {lean}`Nat.card (A.primaryComponent p)`. -/
 theorem prod_realizationDet_filter_eq (D : NikulinDecomposition A) {p : ℕ} (hp : p.Prime) :
     ((D.generators.filter fun g ↦ g.prime = p).map NikulinGenerator.realizationDet).prod =
       ((D.generators.filter fun g ↦ g.prime = p).map NikulinGenerator.realizationUnit).prod *
@@ -834,7 +859,9 @@ theorem prod_realizationDet_filter_eq (D : NikulinDecomposition A) {p : ℕ} (hp
   congr 1
   exact List.map_congr_left fun g _ ↦ g.realizationDet_eq_realizationUnit_mul_natCard
 
-/-- The product of `realizationUnit` across the `p`-primary generators of `D` is coprime to `p`. -/
+/-- The product of
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationUnit)}`realizationUnit`
+across the {lean}`p`-primary generators of {lean}`D` is coprime to {lean}`p`. -/
 theorem isCoprime_prod_realizationUnit_filter (D : NikulinDecomposition A) (p : ℕ) :
     IsCoprime (p : ℤ)
       ((D.generators.filter fun g ↦ g.prime = p).map NikulinGenerator.realizationUnit).prod :=
@@ -842,7 +869,9 @@ theorem isCoprime_prod_realizationUnit_filter (D : NikulinDecomposition A) (p : 
     (fun g hg ↦ D.isAdmissible g (List.mem_of_mem_filter hg))
     (fun _ hg ↦ of_decide_eq_true (List.mem_filter.mp hg).2)
 
-/-- The product of `realizationDet` across the `p`-primary generators of `D` is nonzero. -/
+/-- The product of
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet)}`realizationDet`
+across the {lean}`p`-primary generators of {lean}`D` is nonzero. -/
 theorem prod_realizationDet_filter_ne_zero (D : NikulinDecomposition A) (p : ℕ) :
     ((D.generators.filter fun g ↦ g.prime = p).map NikulinGenerator.realizationDet).prod ≠ 0 := by
   refine List.prod_ne_zero ?_
@@ -850,10 +879,12 @@ theorem prod_realizationDet_filter_ne_zero (D : NikulinDecomposition A) (p : ℕ
   obtain ⟨g, hg, hg0⟩ := List.mem_map.mp h0
   exact (D.isAdmissible g (List.mem_of_mem_filter hg)).realizationDet_ne_zero hg0
 
-/-- **Primary generator rank from a Nikulin decomposition**: for prime `p`, the minimal number of
-generators `AddGroup.rank (A.primaryComponent p)` equals the sum of `g.rank` (`1` on cyclic
-generators, `2` on `u` and `v`) over the `p`-primary generators of `D`. In particular this weighted
-count depends only on `A` and `p`, not on the choice of decomposition `D`. -/
+/-- *Primary generator rank from a Nikulin decomposition*: for prime {lean}`p`, the minimal number
+of generators {lean}`AddGroup.rank (A.primaryComponent p)` equals the sum of
+{name}`NikulinGenerator.rank` ($`1` on cyclic generators, $`2` on $`u` and $`v`) over the
+{lean}`p`-primary generators of {lean}`D`. In
+particular this weighted count depends only on {lean}`A` and {lean}`p`, not on the choice of
+decomposition {lean}`D`. -/
 theorem rank_primaryComponent (D : NikulinDecomposition A) {p : ℕ} (hp : p.Prime) :
     AddGroup.rank (A.primaryComponent p) =
       ((D.generators.filter fun g ↦ g.prime = p).map NikulinGenerator.rank).sum := by
@@ -861,9 +892,9 @@ theorem rank_primaryComponent (D : NikulinDecomposition A) {p : ℕ} (hp : p.Pri
   exact rank_orthogonalSumNikulinGenerators_of_prime (D.primaryComponent hp).isAdmissible
     fun g hg ↦ of_decide_eq_true (List.mem_filter.mp hg).2
 
-/-- **Total length `l(A)` from a Nikulin decomposition**: the minimal number of generators
-`AddGroup.rank A` is the supremum over prime factors of `Nat.card A` of the `p`-primary generator
-rank sums read off `D`. -/
+/-- *Total length $`l(A)` from a Nikulin decomposition*: the minimal number of generators
+{lean}`AddGroup.rank A` is the supremum over prime factors of {lean}`Nat.card A` of the $`p`-primary
+generator rank sums read off {lean}`D`. -/
 theorem rank_eq (D : NikulinDecomposition A) :
     AddGroup.rank A =
       (Nat.card A).primeFactors.sup fun p ↦
@@ -872,10 +903,12 @@ theorem rank_eq (D : NikulinDecomposition A) :
   refine Finset.sup_congr rfl fun p hp ↦ ?_
   exact D.rank_primaryComponent (Nat.prime_of_mem_primeFactors hp)
 
-/-- **The generators at an odd prime.** At an odd prime `p`, the generators of a decomposition `D`
-with prime `p` are odd cyclic generators `q_{ηⱼ}^{(p)}(p^{lⱼ})`, with `lⱼ ≥ 1` and `ηⱼ` prime to
-`p`. They present the `p`-primary component of `A` as their orthogonal sum, their number is
-`l(A_p)`, and the product of their `realizationDet`s is `∏ ηⱼ p^{lⱼ}`. -/
+/-- *The generators at an odd prime.* At an odd prime {lean}`p`, the generators of a decomposition
+{lean}`D` with prime {lean}`p` are odd cyclic generators $`q_{\eta_j}^{(p)}(p^{l_j})`, with
+$`l_j \ge 1` and $`\eta_j` prime to {lean}`p`. They present the {lean}`p`-primary component of
+{lean}`A` as their orthogonal sum, their number is $`l(A_p)`, and the product of their
+{name (full := TauCeti.FiniteQuadraticModule.NikulinGenerator.realizationDet)}`realizationDet`s is
+$`\prod_j \eta_j p^{l_j}`. -/
 theorem exists_isometry_pi_oddCyclic_primaryComponent (D : NikulinDecomposition A) {p : ℕ}
     (hp : p.Prime) (hodd : Odd p) :
     ∃ (n : ℕ) (l : Fin n → ℕ) (η : Fin n → ℤ), (∀ j, 0 < l j ∧ IsCoprime (p : ℤ) (η j)) ∧
@@ -921,7 +954,7 @@ theorem exists_isometry_pi_oddCyclic_primaryComponent (D : NikulinDecomposition 
 
 end NikulinDecomposition
 
-/-- **Nikulin's generator decomposition** (Proposition 1.8.1): a finite quadratic module has a
+/-- *Nikulin's generator decomposition* (Proposition 1.8.1): a finite quadratic module has a
 generator decomposition exactly when it is nondegenerate. -/
 theorem nonempty_nikulinDecomposition_iff {A : FiniteQuadraticModule.{u}} :
     Nonempty (NikulinDecomposition A) ↔ A.IsNondegenerate := by
@@ -972,7 +1005,7 @@ theorem nonempty_nikulinDecomposition_iff {A : FiniteQuadraticModule.{u}} :
     ((QuadraticMap.IsometryEquiv.pi eodd).prod (QuadraticMap.IsometryEquiv.refl _)).trans <|
       (e₁.trans (o₁.prod (e₂.trans (o₂.prod (e₃.trans (o₃.prod o₄)))))).symm⟩⟩
 
-/-- **Choose a Nikulin generator decomposition** for any nondegenerate finite quadratic module
+/-- *Choose a Nikulin generator decomposition* for any nondegenerate finite quadratic module
 (Nikulin, Proposition 1.8.1). -/
 noncomputable def NikulinDecomposition.ofIsNondegenerate {A : FiniteQuadraticModule.{u}}
     (hA : A.IsNondegenerate) : NikulinDecomposition A :=
@@ -980,8 +1013,8 @@ noncomputable def NikulinDecomposition.ofIsNondegenerate {A : FiniteQuadraticMod
 
 /-! ## Cyclic order-two dyadic summands -/
 
-/-- If a `NikulinDecomposition` of `A` contains `.dyadicCyclic 1 hk θ`, then `A` has a cyclic
-order-two dyadic summand. -/
+/-- If a {name}`NikulinDecomposition` of {lean}`A` contains {name}`TauCeti.FiniteQuadraticModule`,
+then {lean}`A` has a cyclic order-two dyadic summand. -/
 theorem NikulinDecomposition.hasCyclicTwoSummand_of_mem {A : FiniteQuadraticModule.{u}}
     (D : NikulinDecomposition A) {hk : 0 < 1} {θ : ℤ}
     (hmem : NikulinGenerator.dyadicCyclic 1 hk θ ∈ D.generators) :
@@ -1003,37 +1036,39 @@ theorem NikulinDecomposition.hasCyclicTwoSummand_of_mem {A : FiniteQuadraticModu
 
 /-! ## Non-uniqueness of decompositions -/
 
-/-- Standard single-generator decomposition `[q_θ^{(2)}(2)]` of `dyadicCyclic 1 θ` (`θ` odd). -/
+/-- Standard single-generator decomposition $`[q_{\theta}^{(2)}(2)]` of {lean}`dyadicCyclic 1 θ`
+({lean}`θ` odd). -/
 noncomputable def nikulinDecompositionDyadicCyclicOne {θ : ℤ} (hθ : Odd θ) :
     NikulinDecomposition (dyadicCyclic 1 θ) :=
   (NikulinDecomposition.singleton (.dyadicCyclic 1 Nat.one_pos θ)
       ((NikulinGenerator.isAdmissible_dyadicCyclic_iff 1 Nat.one_pos θ).mpr hθ)).map
     (Isometry.ofEq (NikulinGenerator.toFiniteQuadraticModule_dyadicCyclic 1 Nat.one_pos θ))
 
-/-- The generator list of `nikulinDecompositionDyadicCyclicOne` is
-`[.dyadicCyclic 1 Nat.one_pos θ]`. -/
+/-- The generator list of {name}`nikulinDecompositionDyadicCyclicOne` is
+{lean}`([.dyadicCyclic 1 Nat.one_pos θ] : List NikulinGenerator)`. -/
 @[simp]
 theorem nikulinDecompositionDyadicCyclicOne_generators {θ : ℤ} (hθ : Odd θ) :
     (nikulinDecompositionDyadicCyclicOne hθ).generators = [.dyadicCyclic 1 Nat.one_pos θ] := by
   simp [nikulinDecompositionDyadicCyclicOne]
 
-/-- Alternative single-generator decomposition `[q_{5θ}^{(2)}(2)]` of `dyadicCyclic 1 θ` (`θ` odd)
-via Nikulin's relation `q_θ^{(2)}(2) ≅ q_{5θ}^{(2)}(2)` (`dyadicCyclicOneIsometryFiveMul`). -/
+/-- Alternative single-generator decomposition $`[q_{5\theta}^{(2)}(2)]` of {lean}`dyadicCyclic 1 θ`
+({lean}`θ` odd) via Nikulin's relation $`q_{\theta}^{(2)}(2) \cong q_{5\theta}^{(2)}(2)`
+({name}`dyadicCyclicOneIsometryFiveMul`). -/
 noncomputable def nikulinDecompositionDyadicCyclicOneFive {θ : ℤ} (hθ : Odd θ) :
     NikulinDecomposition (dyadicCyclic 1 θ) :=
   have h5 : Odd (5 : ℤ) := by norm_num [Int.odd_iff]
   (nikulinDecompositionDyadicCyclicOne (h5.mul hθ)).map (dyadicCyclicOneIsometryFiveMul θ).symm
 
-/-- The generator list of `nikulinDecompositionDyadicCyclicOneFive` is
-`[.dyadicCyclic 1 Nat.one_pos (5 * θ)]`. -/
+/-- The generator list of {name}`nikulinDecompositionDyadicCyclicOneFive` is
+{lean}`([.dyadicCyclic 1 Nat.one_pos (5 * θ)] : List NikulinGenerator)`. -/
 @[simp]
 theorem nikulinDecompositionDyadicCyclicOneFive_generators {θ : ℤ} (hθ : Odd θ) :
     (nikulinDecompositionDyadicCyclicOneFive hθ).generators =
       [.dyadicCyclic 1 Nat.one_pos (5 * θ)] := by
   simp [nikulinDecompositionDyadicCyclicOneFive]
 
-/-- Standard two-generator decomposition `[u^{(2)}(2^k), u^{(2)}(2^k)]` of
-`(dyadicU k).prod (dyadicU k)` (`k > 0`). -/
+/-- Standard two-generator decomposition $`[u^{(2)}(2^k), u^{(2)}(2^k)]` of
+{lean}`(dyadicU k).prod (dyadicU k)` ($`k > 0`). -/
 noncomputable def nikulinDecompositionDyadicUProdSelf {k : ℕ} (hk : 0 < k) :
     NikulinDecomposition ((dyadicU k).prod (dyadicU k)) :=
   let U : NikulinDecomposition (dyadicU k) :=
@@ -1042,15 +1077,17 @@ noncomputable def nikulinDecompositionDyadicUProdSelf {k : ℕ} (hk : 0 < k) :
       (Isometry.ofEq (NikulinGenerator.toFiniteQuadraticModule_dyadicU k))
   U.prod U
 
-/-- The generator list of `nikulinDecompositionDyadicUProdSelf` is `[.dyadicU k, .dyadicU k]`. -/
+/-- The generator list of {name}`nikulinDecompositionDyadicUProdSelf` is
+{lean}`([.dyadicU k, .dyadicU k] : List NikulinGenerator)`.
+-/
 @[simp]
 theorem nikulinDecompositionDyadicUProdSelf_generators {k : ℕ} (hk : 0 < k) :
     (nikulinDecompositionDyadicUProdSelf hk).generators = [.dyadicU k, .dyadicU k] := by
   simp [nikulinDecompositionDyadicUProdSelf]
 
-/-- Alternative two-generator decomposition `[v^{(2)}(2^k), v^{(2)}(2^k)]` of
-`(dyadicU k).prod (dyadicU k)` (`k > 0`) via `u^{(2)}(2^k)^2 ≅ v^{(2)}(2^k)^2`
-(`dyadicUProdSelfIsometryDyadicVProdSelf`). -/
+/-- Alternative two-generator decomposition $`[v^{(2)}(2^k), v^{(2)}(2^k)]` of
+{lean}`(dyadicU k).prod (dyadicU k)` ($`k > 0`) via $`u^{(2)}(2^k)^2 \cong v^{(2)}(2^k)^2`
+({name}`dyadicUProdSelfIsometryDyadicVProdSelf`). -/
 noncomputable def nikulinDecompositionDyadicUProdSelfAsV {k : ℕ} (hk : 0 < k) :
     NikulinDecomposition ((dyadicU k).prod (dyadicU k)) :=
   let V : NikulinDecomposition (dyadicV k) :=
@@ -1059,8 +1096,8 @@ noncomputable def nikulinDecompositionDyadicUProdSelfAsV {k : ℕ} (hk : 0 < k) 
       (Isometry.ofEq (NikulinGenerator.toFiniteQuadraticModule_dyadicV k))
   (V.prod V).map (dyadicUProdSelfIsometryDyadicVProdSelf k).symm
 
-/-- The generator list of `nikulinDecompositionDyadicUProdSelfAsV` is
-`[.dyadicV k, .dyadicV k]`. -/
+/-- The generator list of {name}`nikulinDecompositionDyadicUProdSelfAsV` is
+{lean}`([.dyadicV k, .dyadicV k] : List NikulinGenerator)`. -/
 @[simp]
 theorem nikulinDecompositionDyadicUProdSelfAsV_generators {k : ℕ} (hk : 0 < k) :
     (nikulinDecompositionDyadicUProdSelfAsV hk).generators = [.dyadicV k, .dyadicV k] := by

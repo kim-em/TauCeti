@@ -7,13 +7,15 @@ module
 
 public import TauCeti.LinearAlgebra.GradedCorrespondence.Basic
 
+set_option doc.verso true
+
 /-!
 # Terminal resolutions for graph correspondences
 
 An incoming coefficient of negative normal degree approaches a face from the
 negative side; positive normal degree approaches from the positive side. At the
-face, negative inputs have chamber values `(a, e a)`, positive inputs have values
-`(e⁻¹ a, a)`, and tangent inputs have `(a, a)`. If the linear equivalence `e` fixes
+face, negative inputs have chamber values $`(a, e(a))`, positive inputs have values
+$`(e^{-1} a, a)`, and tangent inputs have $`(a, a)`. If the linear equivalence $`e` fixes
 tangent coefficients, these finite homogeneous sums have a unique common lift
 through the graph correspondence, linear in the incoming coefficient.
 
@@ -30,17 +32,20 @@ degrees; only their finite homogeneous sums are used.
 The totals preserve chosen additive positive monoids when the transports used
 in their respective normal-sign branches do so.
 
-We use `GradedCorrespondence.graph` and Mathlib's internal direct-sum universal
-property. The terminal-face convention is that of Gross–Hacking–Siebert,
-*Theta functions on varieties with effective anti-canonical class*, §3.2
+We use {name (full := TauCeti.GradedCorrespondence.graph)}`GradedCorrespondence.graph` and Mathlib's
+internal direct-sum universal property. The terminal-face convention is that of
+Gross–Hacking–Siebert, _Theta functions on varieties with effective anti-canonical class_, §3.2
 (arXiv:1601.07081v4).
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/Terminal.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/Terminal.lean][Terminal] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
 Original copyright and author credit are retained.
+
+[Terminal]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/Terminal.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public noncomputable section

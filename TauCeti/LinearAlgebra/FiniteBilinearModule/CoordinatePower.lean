@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate powers of finite bilinear and quadratic modules
 
-A finite bilinear module `A` determines a bilinear module on words `ι → A` by summing its
+A finite bilinear module $`A` determines a bilinear module on words $`\iota \to A` by summing its
 pairing coordinatewise.  Thus the orthogonal complement of an additive subgroup of words is its
 standard dual additive code.  Nondegeneracy of the alphabet pairing passes to every finite
 coordinate power, so the existing orthogonal-complement cardinality and double-complement
@@ -23,23 +26,24 @@ discriminant-module coordinates.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.coordinatePower`: the summed pairing on `ι → A`.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate.coordinatePower`: nondegeneracy of a coordinate
-  power.
-* `TauCeti.FiniteBilinearModule.mem_orthogonalComplement_coordinatePower_iff`: membership in the
-  dual additive code.
-* `TauCeti.FiniteBilinearModule.Isometry.coordinatePower`: the coordinatewise isometry induced by
-  an alphabet isometry.
-* `TauCeti.FiniteQuadraticModule.coordinatePower`: the summed quadratic map on `ι → A`.
-* `TauCeti.FiniteQuadraticModule.isIsotropic_coordinatePower_iff`: the coordinate-sum criterion
-  for quadratic isotropy.
-* `TauCeti.FiniteQuadraticModule.Isometry.coordinatePowerSigned`: the isometry of coordinate
-  powers given by signs and a relabelling of coordinates.
+* {forward}`TauCeti.FiniteBilinearModule.coordinatePower`: the summed pairing on $`\iota \to A`.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate.coordinatePower`: nondegeneracy of a
+  coordinate power.
+* {forward}`TauCeti.FiniteBilinearModule.mem_orthogonalComplement_coordinatePower_iff`: membership
+  in the dual additive code.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.coordinatePower`: the coordinatewise isometry
+  induced by an alphabet isometry.
+* {forward}`TauCeti.FiniteQuadraticModule.coordinatePower`: the summed quadratic map on
+  $`\iota \to A`.
+* {forward}`TauCeti.FiniteQuadraticModule.isIsotropic_coordinatePower_iff`: the coordinate-sum
+  criterion for quadratic isotropy.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry.coordinatePowerSigned`: the isometry of
+  coordinate powers given by signs and a relabelling of coordinates.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, §§1.2–1.4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, §§1.2–1.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
 -/
 
 public section
@@ -52,11 +56,11 @@ namespace FiniteBilinearModule
 
 variable (A : FiniteBilinearModule.{u})
 
-/-- The finite bilinear module on words `ι → A`, with pairing obtained by summing the
+/-- The finite bilinear module on words $`\iota \to A`, with pairing obtained by summing the
 coordinate pairings.
 
-This is reducible, as `FiniteBilinearModule.prod` is, so that additive codes in the raw function
-type are directly subgroups of the coordinate power. -/
+This is reducible, as {name}`FiniteBilinearModule.prod` is, so that additive codes in the raw
+function type are directly subgroups of the coordinate power. -/
 abbrev coordinatePower (ι : Type v) [Fintype ι] : FiniteBilinearModule where
   carrier := ι → A
   pairing :=
@@ -167,7 +171,7 @@ namespace FiniteQuadraticModule
 
 variable (A : FiniteQuadraticModule.{u})
 
-/-- The finite quadratic module on words `ι → A`, with quadratic value obtained by summing
+/-- The finite quadratic module on words $`\iota \to A`, with quadratic value obtained by summing
 the coordinate values.
 
 This is reducible so that its carrier is literally the raw function type and its polar module is
@@ -269,9 +273,10 @@ theorem Isometry.coordinatePower_toFiniteBilinearModule (f : Isometry A B)
       (FiniteBilinearModule.Isometry.coordinatePower_apply f.toFiniteBilinearModule ι x i).symm
     _ = ((f.toFiniteBilinearModule.coordinatePower ι).toAddEquiv x) i := (rfl)
 
-/-- **Signed coordinate changes are isometries.**  For signs `u : ι → ℤˣ` and a relabelling
-`e : ι ≃ κ` of coordinates, multiplying the `i`-th coordinate of a word by `u i` and placing it in
-coordinate `e i` is an isometry of coordinate powers, because `q(-x) = q(x)`. -/
+/-- *Signed coordinate changes are isometries.* For signs $`u : \iota \to \mathbb{Z}^x` and a
+relabelling $`e : \iota \simeq \kappa` of coordinates, multiplying the $`i`-th coordinate of a word
+by $`u(i)` and placing it in coordinate $`e(i)` is an isometry of coordinate powers, because
+$`q(-x) = q(x)`. -/
 def Isometry.coordinatePowerSigned (A : FiniteQuadraticModule.{u}) {ι : Type v} {κ : Type w}
     [Fintype ι] [Fintype κ] (u : ι → ℤˣ) (e : ι ≃ κ) :
     Isometry (A.coordinatePower ι) (A.coordinatePower κ) where

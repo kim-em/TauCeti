@@ -18,40 +18,53 @@ import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Isometry
 import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Isotropic.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Saturation
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The isotropic quotient `δ^⊥ / ℤδ` of an integral lattice
+# The isotropic quotient $`\delta^\perp / \mathbb{Z}\delta` of an integral lattice
 
-Given an integral lattice `L` and a vector `δ : L`, the radical quotient of the restriction
-`L.restrict (L.integralForm.orthogonal (ℤ ∙ δ))` is an integral lattice `L.isotropicQuotient δ`
-with nondegenerate bilinear form. When `L` is nondegenerate and `δ` is nonzero and isotropic
-(`L.integralForm δ δ = 0`), `rank (L.isotropicQuotient δ) + 2 = rank L`.
-If `L` is unimodular and `δ` is isotropic, then `L.isotropicQuotient δ` is unimodular.
-When `L` is nondegenerate and `δ` is primitive and isotropic:
+Given an integral lattice $`L` and a vector $`\delta : L`, the radical quotient of the restriction
+$`L|_{(\mathbb{Z}\delta)^\perp}` is an integral lattice
+$`\operatorname{isotropicQuotient}(L, \delta)` with nondegenerate bilinear form. When $`L` is
+nondegenerate and $`\delta` is nonzero and isotropic
+($`\operatorname{integralForm}_L(\delta, \delta) = 0`),
+$`\operatorname{rank}(\operatorname{isotropicQuotient}(L, \delta)) + 2 = \operatorname{rank} L`. If
+$`L` is unimodular and $`\delta` is isotropic, then $`\operatorname{isotropicQuotient}(L, \delta)`
+is unimodular. When $`L` is nondegenerate and $`\delta` is primitive and isotropic:
 
-* the kernel of `L.isotropicQuotientMap δ : δ^⊥ → L.isotropicQuotient δ` is `ℤ δ`, so
-  `L.isotropicQuotient δ` identifies with `δ^⊥ / ℤδ`;
-* for any sublattice `M` with `δ ∈ M ≤ δ^⊥`, the torsion subgroup of `L / M` has the same
-  cardinality as the torsion subgroup of `(L.isotropicQuotient δ) / Mbar`, where `Mbar` is the
-  image of `M` in `L.isotropicQuotient δ`.
+* the kernel of
+  $`\operatorname{isotropicQuotientMap}(L, \delta) : \delta^\perp \to \operatorname{isotropicQuotient}(L, \delta)`
+  is $`\mathbb{Z} \delta`, so $`\operatorname{isotropicQuotient}(L, \delta)` identifies with
+  $`\delta^\perp / \mathbb{Z}\delta`;
+* for any sublattice $`M` with $`\delta \in M \le \delta^\perp`, the torsion subgroup of $`L / M`
+  has the same cardinality as the torsion subgroup of
+  $`\operatorname{isotropicQuotient}(L, \delta) / \bar{M}`, where $`\bar{M}` is the image of $`M` in
+  $`\operatorname{isotropicQuotient}(L, \delta)`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.isotropicQuotient`: the radical quotient of `δ^⊥`, which identifies
-  with `δ^⊥ / ℤδ` when `L` is nondegenerate and `δ` is primitive and isotropic.
-* `TauCeti.IntegralLattice.isotropicQuotientMap`: the canonical projection `δ^⊥ →ₗ[ℤ] E`.
-* `TauCeti.IntegralLattice.ker_isotropicQuotientMap`: under nondegeneracy and primitivity, the
-  kernel is `δ^⊥ ∩ ℤδ`, which is `ℤδ` when `δ` is isotropic.
-* `TauCeti.IntegralLattice.finrank_isotropicQuotient_add_two`: `rank E + 2 = rank L`.
-* `TauCeti.IntegralLattice.isUnimodular_isotropicQuotient`: unimodularity passes to `E`.
-* `TauCeti.IntegralLattice.isotropicQuotientQuotEquiv` and
-  `TauCeti.IntegralLattice.natCard_torsion_quotient_isotropicQuotient`: identifying `#Tor(L / M)`
-  with `#Tor(E / Mbar)` for `δ ∈ M ≤ δ^⊥`.
+* {forward}`TauCeti.IntegralLattice.isotropicQuotient`: the radical quotient of $`\delta^\perp`,
+  which identifies with $`\delta^\perp / \mathbb{Z}\delta` when $`L` is nondegenerate and $`\delta`
+  is primitive and isotropic.
+* {forward}`TauCeti.IntegralLattice.isotropicQuotientMap`: the canonical projection
+  ($`\mathbb{Z}`-linear) from $`\delta^\perp` to $`E`.
+* {forward}`TauCeti.IntegralLattice.ker_isotropicQuotientMap`: under nondegeneracy and primitivity,
+  the kernel is $`\delta^\perp \cap \mathbb{Z}\delta`, which is $`\mathbb{Z}\delta` when $`\delta`
+  is isotropic.
+* {forward}`TauCeti.IntegralLattice.finrank_isotropicQuotient_add_two`:
+  $`\operatorname{rank} E + 2 = \operatorname{rank} L`.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_isotropicQuotient`: unimodularity passes to $`E`.
+* {forward}`TauCeti.IntegralLattice.isotropicQuotientQuotEquiv` and
+  {forward}`TauCeti.IntegralLattice.natCard_torsion_quotient_isotropicQuotient`: identifying
+  $`\#\operatorname{Tor}(L / M)` with $`\#\operatorname{Tor}(E / \bar{M})` for
+  $`\delta \in M \le \delta^\perp`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -64,15 +77,16 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- The radical quotient of `L.restrict (L.integralForm.orthogonal (ℤ ∙ δ))`. When `L` is
-nondegenerate and `δ` is primitive and isotropic, this identifies with
-`δ^⊥ / ℤδ`. -/
+/-- The radical quotient of {lean}`L.restrict (L.integralForm.orthogonal (ℤ ∙ δ))`. When {lean}`L`
+is nondegenerate and {lean}`δ` is primitive and isotropic, this identifies with
+$`\delta^\perp / \mathbb{Z}\delta`. -/
 noncomputable abbrev isotropicQuotient (L : IntegralLattice V) (δ : L) :
     IntegralLattice ((ℚ ⊗[ℤ] L.integralForm.orthogonal (ℤ ∙ δ)) ⧸
       (L.restrict (L.integralForm.orthogonal (ℤ ∙ δ))).radical) :=
   (L.restrict (L.integralForm.orthogonal (ℤ ∙ δ))).radicalQuotient
 
-/-- The canonical projection `δ^⊥ →ₗ[ℤ] L.isotropicQuotient δ`. -/
+/-- The canonical projection ($`\mathbb{Z}`-linear) from $`\delta^\perp` to
+{lean}`L.isotropicQuotient δ`. -/
 noncomputable abbrev isotropicQuotientMap (L : IntegralLattice V) (δ : L) :
     L.integralForm.orthogonal (ℤ ∙ δ) →ₗ[ℤ] L.isotropicQuotient δ :=
   L.restrictRadicalQuotientMap (L.integralForm.orthogonal (ℤ ∙ δ))
@@ -83,15 +97,18 @@ noncomputable abbrev isotropicQuotientMap (L : IntegralLattice V) (δ : L) :
   (L.restrictRadicalQuotientMap_eq_zero_iff_forall _ _).mpr fun y ↦
     (LinearMap.BilinForm.mem_orthogonal_iff.mp y.property) δ (mem_span_singleton_self δ)
 
-/-- If every vector in `δ^⊥` has even norm in `L`, then `L.isotropicQuotient δ` is even. -/
+/-- If every vector in $`\delta^\perp` has even norm in {lean}`L`, then
+{lean}`L.isotropicQuotient δ` is even.
+-/
 theorem isEven_isotropicQuotient (L : IntegralLattice V) (δ : L)
     (heven : ∀ x ∈ L.integralForm.orthogonal (ℤ ∙ δ), Even (L.integralNorm x)) :
     (L.isotropicQuotient δ).IsEven :=
   ((L.isEven_restrict_iff (L.integralForm.orthogonal (ℤ ∙ δ))).mpr
     fun x ↦ heven x x.property).radicalQuotient
 
-/-- When `L` is nondegenerate and `δ` is primitive, the kernel of `isotropicQuotientMap` is
-`δ^⊥ ∩ ℤδ`, viewed as a submodule of `δ^⊥`. For isotropic `δ`, this is the whole line `ℤδ`. -/
+/-- When {lean}`L` is nondegenerate and {lean}`δ` is primitive, the kernel of
+{name}`isotropicQuotientMap` is $`\delta^\perp \cap \mathbb{Z}\delta`, viewed as a submodule of
+$`\delta^\perp`. For isotropic {lean}`δ`, this is the whole line $`\mathbb{Z}\delta`. -/
 theorem ker_isotropicQuotientMap (L : IntegralLattice V) [L.IsNondegenerate] {δ : L}
     (hδ : IsPrimitive δ) :
     LinearMap.ker (L.isotropicQuotientMap δ) =
@@ -111,8 +128,8 @@ theorem ker_isotropicQuotientMap (L : IntegralLattice V) [L.IsNondegenerate] {δ
     rw [Subtype.coe_mk, ← hk, map_zsmul, LinearMap.smul_apply,
       hy, smul_zero]
 
-/-- In a nondegenerate lattice, a vector of `δ^⊥` maps to zero in `L.isotropicQuotient δ` if and
-only if it is an integer multiple of primitive `δ`. -/
+/-- In a nondegenerate lattice, a vector of $`\delta^\perp` maps to zero in
+{lean}`L.isotropicQuotient δ` if and only if it is an integer multiple of primitive {lean}`δ`. -/
 theorem isotropicQuotientMap_eq_zero_iff (L : IntegralLattice V) [L.IsNondegenerate] {δ : L}
     (hδ : IsPrimitive δ) (x : L.integralForm.orthogonal (ℤ ∙ δ)) :
     L.isotropicQuotientMap δ x = 0 ↔ (x : L) ∈ ℤ ∙ δ := by
@@ -154,8 +171,8 @@ theorem map_restrictMap_radical_orthogonal_span_singleton (L : IntegralLattice V
       rw [← L.form_restrictMap, L.isSymm.eq]
       exact hv _ ⟨y, rfl⟩, rfl⟩
 
-/-- When `L` is nondegenerate and `δ` is nonzero and isotropic,
-`rank (L.isotropicQuotient δ) + 2 = rank L`. -/
+/-- When {lean}`L` is nondegenerate and {lean}`δ` is nonzero and isotropic,
+$`\operatorname{rank}(\operatorname{isotropicQuotient}(L, \delta)) + 2 = \operatorname{rank} L`. -/
 theorem finrank_isotropicQuotient_add_two (L : IntegralLattice V) [L.IsNondegenerate] {δ : L}
     (hδ : δ ≠ 0) (h0 : L.integralForm δ δ = 0) :
     Module.finrank ℤ (L.isotropicQuotient δ) + 2 = Module.finrank ℤ L := by
@@ -208,9 +225,9 @@ private theorem injective_isotropicQuotientMap_perp (L : IntegralLattice V) [L.I
       simp [he]
     by simpa [hx_pair] using hrad ⟨_, hy'⟩
 
-/-- In a nondegenerate lattice, an isotropic vector `δ` and a partner `e` with `δ · e = 1`
-give a linear equivalence
-`⟨δ, e⟩^⊥ ≃ₗ[ℤ] L.isotropicQuotient δ`. -/
+/-- In a nondegenerate lattice, an isotropic vector {lean}`δ` and a partner {lean}`e` with
+$`\delta \cdot e = 1` give a linear equivalence over $`\mathbb{Z}` from
+$`\langle \delta, e \rangle^\perp` to {lean}`L.isotropicQuotient δ`. -/
 noncomputable def orthogonalSpanPairEquivIsotropicQuotient (L : IntegralLattice V)
     [L.IsNondegenerate]
     {δ e : L} (h0 : L.integralForm δ δ = 0) (he : L.integralForm δ e = 1) :
@@ -229,7 +246,8 @@ noncomputable def orthogonalSpanPairEquivIsotropicQuotient (L : IntegralLattice 
           L.isotropicQuotientMap δ ⟨x, hx⟩
       simp only [map_sub, map_zsmul, L.isotropicQuotientMap_self h0, smul_zero, sub_zero]⟩
 
-/-- The equivalence on `⟨δ, e⟩^⊥` applies the quotient map to the included vector. -/
+/-- The equivalence on $`\langle \delta, e \rangle^\perp` applies the quotient map to the included
+vector. -/
 @[simp]
 theorem orthogonalSpanPairEquivIsotropicQuotient_apply (L : IntegralLattice V) [L.IsNondegenerate]
     {δ e : L} (h0 : L.integralForm δ δ = 0) (he : L.integralForm δ e = 1)
@@ -242,8 +260,9 @@ theorem orthogonalSpanPairEquivIsotropicQuotient_apply (L : IntegralLattice V) [
   refine (LinearEquiv.ofBijective_apply _ x).trans ?_
   exact congrArg (L.isotropicQuotientMap δ) (Subtype.ext (Submodule.coe_inclusion _ _))
 
-/-- In a nondegenerate lattice, an isotropic vector `δ` and a partner `e` with `δ · e = 1`
-give an isometry from the rationalized restriction of `⟨δ, e⟩^⊥` onto `L.isotropicQuotient δ`. -/
+/-- In a nondegenerate lattice, an isotropic vector {lean}`δ` and a partner {lean}`e` with
+$`\delta \cdot e = 1` give an isometry from the rationalized restriction of
+$`\langle \delta, e \rangle^\perp` onto {lean}`L.isotropicQuotient δ`. -/
 noncomputable def orthogonalSpanPairIsometryIsotropicQuotient (L : IntegralLattice V)
     [L.IsNondegenerate]
     {δ e : L} (h0 : L.integralForm δ δ = 0) (he : L.integralForm δ e = 1) :
@@ -263,7 +282,7 @@ noncomputable def orthogonalSpanPairIsometryIsotropicQuotient (L : IntegralLatti
     orthogonalSpanPairEquivIsotropicQuotient_apply, integralForm_restrictRadicalQuotientMap]
 
 /-- On the lattice carrier, the isometry identifies the rationalized restriction with
-`⟨δ, e⟩^⊥` and then applies the quotient equivalence. -/
+$`\langle \delta, e \rangle^\perp` and then applies the quotient equivalence. -/
 @[simp] theorem carrierEquiv_orthogonalSpanPairIsometryIsotropicQuotient (L : IntegralLattice V)
     [L.IsNondegenerate] {δ e : L} (h0 : L.integralForm δ δ = 0)
     (he : L.integralForm δ e = 1) :
@@ -320,8 +339,9 @@ theorem isUnimodular_isotropicQuotient (L : IntegralLattice V) (hL : L.IsUnimodu
   exact (L.orthogonalSpanPairIsometryIsotropicQuotient hp0 he).isUnimodular_iff.mp
     ((isUnimodular_orthogonalSum_iff _ _).mp (hsplit.isUnimodular_iff.mpr hL)).2
 
-/-- For a primitive `δ` in a nondegenerate lattice and any submodule `M` with `δ ∈ M`,
-`δ^⊥ / (M ∩ δ^⊥)` is linearly equivalent to `(L.isotropicQuotient δ) / Mbar`. -/
+/-- For a primitive {lean}`δ` in a nondegenerate lattice and any submodule {lean}`M` with
+$`\delta \in M`, $`\delta^\perp / (M \cap \delta^\perp)` is linearly equivalent to
+$`\operatorname{isotropicQuotient}(L, \delta) / \bar{M}`. -/
 noncomputable def isotropicQuotientQuotEquiv (L : IntegralLattice V) [L.IsNondegenerate]
     {δ : L} (hδ : IsPrimitive δ) (M : Submodule ℤ L) (hδM : δ ∈ M) :
     (L.integralForm.orthogonal (ℤ ∙ δ) ⧸ M.submoduleOf (L.integralForm.orthogonal (ℤ ∙ δ))) ≃ₗ[ℤ]
@@ -338,7 +358,7 @@ noncomputable def isotropicQuotientQuotEquiv (L : IntegralLattice V) [L.IsNondeg
       rw [LinearMap.range_eq_top.mpr (L.restrictRadicalQuotientMap_surjective _), top_sup_eq]))
 
 /-- The equivalence on the further quotient sends a class to the class of its image under
-`isotropicQuotientMap`. -/
+{name}`isotropicQuotientMap`. -/
 @[simp] theorem isotropicQuotientQuotEquiv_mk (L : IntegralLattice V) [L.IsNondegenerate]
     {δ : L} (hδ : IsPrimitive δ) (M : Submodule ℤ L) (hδM : δ ∈ M)
     (x : L.integralForm.orthogonal (ℤ ∙ δ)) :
@@ -347,8 +367,10 @@ noncomputable def isotropicQuotientQuotEquiv (L : IntegralLattice V) [L.IsNondeg
   simp only [isotropicQuotientQuotEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotientComapEquivOfSupEqTop_mk]
 
-/-- For a primitive `δ` in a nondegenerate lattice and any submodule `M` with `δ ∈ M ≤ δ^⊥`,
-`#Tor((L.isotropicQuotient δ) / Mbar) = #Tor(L / M)`. -/
+/-- For a primitive {lean}`δ` in a nondegenerate lattice and any submodule {lean}`M` with
+$`\delta \in M \le \delta^\perp`,
+$`\#\operatorname{Tor}(\operatorname{isotropicQuotient}(L, \delta) / \bar{M}) = \#\operatorname{Tor}(L / M)`.
+-/
 theorem natCard_torsion_quotient_isotropicQuotient (L : IntegralLattice V) [L.IsNondegenerate]
     {δ : L} (hδ : IsPrimitive δ) (M : Submodule ℤ L) (hδM : δ ∈ M)
     (hM : M ≤ L.integralForm.orthogonal (ℤ ∙ δ)) :

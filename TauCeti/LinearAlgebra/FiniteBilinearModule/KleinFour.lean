@@ -8,51 +8,56 @@ module
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quadratic modules on the Klein four-group
 
-A `ℚ/ℤ`-valued quadratic map on `(ℤ/2)²` is determined by its three values on the nonzero
-elements, and conversely any three values admissible for the two-torsion of the group occur.
-This file makes that presentation available as a construction: given `α β γ : ℚ/ℤ` with
-`4α = 4β = 2γ = 0`, `TauCeti.FiniteQuadraticModule.kleinFour` is the finite quadratic module on
-`ZMod 2 × ZMod 2` with
+A $`\mathbb{Q}/\mathbb{Z}`-valued quadratic map on $`(\mathbb{Z}/2)^2` is determined by its three
+values on the nonzero elements, and conversely any three values admissible for the two-torsion of
+the group occur. This file makes that presentation available as a construction: given
+$`\alpha \beta \gamma : \mathbb{Q}/\mathbb{Z}` with $`4\alpha = 4\beta = 2\gamma = 0`,
+{forward}`TauCeti.FiniteQuadraticModule.kleinFour` is the finite quadratic module on
+{lean}`ZMod 2 × ZMod 2` with
 
-```text
+```
 q(1, 0) = α,   q(0, 1) = β,   q(1, 1) = α + β + γ,   b((1, 0), (0, 1)) = γ.
 ```
 
-The construction is a quotient, not a formula in `ZMod.val`: the parameters define an honest
-`ℤ`-bilinear map on `ℤ × ℤ`, its associated quadratic map `(m, k) ↦ m²α + k²β + mkγ` has the
-kernel of the reduction `ℤ × ℤ → (ℤ/2)²` inside its radical exactly under the three torsion
-hypotheses, and `QuadraticMap.liftOfSurjective` descends it.  The torsion hypotheses are
-therefore not technical: `4α = 0` is the statement that `q` is well defined on a two-torsion
-generator, and `2γ = 0` the corresponding statement for the pairing.
+The construction is a quotient, not a formula in {name}`ZMod.val`: the parameters define an honest
+$`\mathbb{Z}`-bilinear map on $`\mathbb{Z} \times \mathbb{Z}`, its associated quadratic map
+$`(m, k) \mapsto m^2\alpha + k^2\beta + mk\gamma` has the kernel of the reduction
+$`\mathbb{Z} \times \mathbb{Z} \to (\mathbb{Z}/2)^2` inside its radical exactly under the three
+torsion hypotheses, and {name}`QuadraticMap.liftOfSurjective` descends it. The torsion hypotheses
+are therefore not technical: $`4\alpha = 0` is the statement that $`q` is well defined on a
+two-torsion generator, and $`2\gamma = 0` the corresponding statement for the pairing.
 
-The companion `TauCeti.FiniteQuadraticModule.kleinFourIsometryOfGenerators` turns an additive
-equivalence `(ℤ/2)² ≃+ A` matching the three displayed values into an isometry onto `A`, which is
-how a discriminant form of order four and exponent two is identified.
+The companion {forward}`TauCeti.FiniteQuadraticModule.kleinFourIsometryOfGenerators` turns an
+additive equivalence $`(\mathbb{Z}/2)^2 \simeq_{+} A` matching the three displayed values into an
+isometry onto $`A`, which is how a discriminant form of order four and exponent two is identified.
 
 The quotient construction is the rank-two adaptation of the cyclic one in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic`, which presents a form on `ℤ/m` by the single
-value of its generator.
+{module -checked}`TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic`, which presents a form on
+$`\mathbb{Z}/m` by the single value of its generator.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.kleinFourMap`: the quadratic map on `ZMod 2 × ZMod 2` with the
-  displayed generator values.
-* `TauCeti.FiniteQuadraticModule.kleinFour`: the resulting finite quadratic module.
-* `TauCeti.FiniteQuadraticModule.kleinFourIsometryOfGenerators`: an additive equivalence matching
-  the three generator values is an isometry.
-* `TauCeti.FiniteBilinearModule.pairing_eq_half_of_addEquiv`: in a nondegenerate alternating
-  module identified with `(ℤ/2)²`, the two generators pair to `1/2`.
+* {forward}`TauCeti.FiniteQuadraticModule.kleinFourMap`: the quadratic map on
+  {lean}`ZMod 2 × ZMod 2` with the displayed generator values.
+* {forward}`TauCeti.FiniteQuadraticModule.kleinFour`: the resulting finite quadratic module.
+* {forward}`TauCeti.FiniteQuadraticModule.kleinFourIsometryOfGenerators`: an additive equivalence
+  matching the three generator values is an isometry.
+* {forward}`TauCeti.FiniteBilinearModule.pairing_eq_half_of_addEquiv`: in a nondegenerate
+  alternating module identified with $`(\mathbb{Z}/2)^2`, the two generators pair to $`1/2`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1 for
-  discriminant forms and §1.8, Proposition 1.8.1 for the forms written `u₁` and `v₁` in the
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1 for
+  discriminant forms and §1.8, Proposition 1.8.1 for the forms written $`u_1` and $`v_1` in the
   full-norm convention.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -92,7 +97,7 @@ theorem pairing_ne_zero_of_addEquiv (A : FiniteBilinearModule) (hA : A.IsNondege
     (hxpair.trans (map_zero _).symm))
 
 /-- In a nondegenerate alternating Klein four module, the two generators of an additive
-identification pair to `1/2`. -/
+identification pair to $`1/2`. -/
 theorem pairing_eq_half_of_addEquiv (A : FiniteBilinearModule)
     (hA : A.IsNondegenerate)
     (hAlt : ∀ x, A.pairing x x = 0) (e : ZMod 2 × ZMod 2 ≃+ A) :
@@ -114,10 +119,10 @@ namespace FiniteQuadraticModule
 
 variable (α β γ : AddCircle (1 : ℚ))
 
-/-! ## The presenting quadratic map on `ℤ × ℤ` -/
+/-! ## The presenting quadratic map on $`\mathbb{Z} \times \mathbb{Z}` -/
 
-/-- The bilinear map `((m, k), (m', k')) ↦ mm'α + kk'β + mk'γ` on `ℤ × ℤ`.  It is not symmetric;
-only its associated quadratic map is used. -/
+/-- The bilinear map $`((m, k), (m', k')) \mapsto mm'\alpha + kk'\beta + mk'\gamma` on
+$`\mathbb{Z} \times \mathbb{Z}`. It is not symmetric; only its associated quadratic map is used. -/
 private def kleinFourBilin : LinearMap.BilinMap ℤ (ℤ × ℤ) (AddCircle (1 : ℚ)) :=
   LinearMap.mk₂ ℤ (fun u v ↦ (u.1 * v.1) • α + (u.2 * v.2) • β + (u.1 * v.2) • γ)
     (fun u u' v ↦ by
@@ -136,7 +141,8 @@ private theorem kleinFourBilin_apply (u v : ℤ × ℤ) :
       (u.1 * v.1) • α + (u.2 * v.2) • β + (u.1 * v.2) • γ := by
   rw [kleinFourBilin, LinearMap.mk₂_apply]
 
-/-- The quadratic map `(m, k) ↦ m²α + k²β + mkγ` on `ℤ × ℤ`. -/
+/-- The quadratic map $`(m, k) \mapsto m^2\alpha + k^2\beta + mk\gamma` on
+$`\mathbb{Z} \times \mathbb{Z}`. -/
 private def kleinFourAux : QuadraticMap ℤ (ℤ × ℤ) (AddCircle (1 : ℚ)) :=
   (kleinFourBilin α β γ).toQuadraticMap
 
@@ -157,7 +163,7 @@ private theorem polar_kleinFourAux (u v : ℤ × ℤ) :
 
 /-! ## Reduction modulo two -/
 
-/-- Coordinatewise reduction `ℤ × ℤ → (ℤ/2)²`. -/
+/-- Coordinatewise reduction $`\mathbb{Z} \times \mathbb{Z} \to (\mathbb{Z}/2)^2`. -/
 private def zmodTwoPairProj : (ℤ × ℤ) →ₗ[ℤ] ZMod 2 × ZMod 2 :=
   LinearMap.prodMap (Int.castAddHom (ZMod 2)).toIntLinearMap
     (Int.castAddHom (ZMod 2)).toIntLinearMap
@@ -208,13 +214,13 @@ variable (h₄α : (4 : ℤ) • α = 0) (h₄β : (4 : ℤ) • β = 0) (h₂γ
 
 include h₄α h₄β h₂γ
 
-/-- The quadratic map on `(ℤ/2)²` sending `(1, 0)` to `α`, `(0, 1)` to `β`, and `(1, 1)` to
-`α + β + γ`. -/
+/-- The quadratic map on $`(\mathbb{Z}/2)^2` sending $`(1, 0)` to {lean}`α`, $`(0, 1)` to {lean}`β`,
+and $`(1, 1)` to $`\alpha + \beta + \gamma`. -/
 noncomputable def kleinFourMap : QuadraticMap ℤ (ZMod 2 × ZMod 2) (AddCircle (1 : ℚ)) :=
   QuadraticMap.liftOfSurjective (kleinFourAux α β γ) zmodTwoPairProj zmodTwoPairProj_surjective
     (ker_zmodTwoPairProj_le_radical α β γ h₄α h₄β h₂γ)
 
-/-- The value of `kleinFourMap` on the reduction of a pair of integers. -/
+/-- The value of {name}`kleinFourMap` on the reduction of a pair of integers. -/
 theorem kleinFourMap_intCast (m k : ℤ) :
     kleinFourMap α β γ h₄α h₄β h₂γ ((m : ZMod 2), (k : ZMod 2)) =
       (m * m) • α + (k * k) • β + (m * k) • γ := by
@@ -234,7 +240,7 @@ theorem kleinFourMap_apply_one_one :
     kleinFourMap α β γ h₄α h₄β h₂γ (1, 1) = α + β + γ := by
   simpa using kleinFourMap_intCast α β γ h₄α h₄β h₂γ 1 1
 
-/-- The two standard generators of `(ℤ/2)²` pair to `γ`. -/
+/-- The two standard generators of $`(\mathbb{Z}/2)^2` pair to {lean}`γ`. -/
 @[simp]
 theorem polar_kleinFourMap_one_zero_zero_one :
     QuadraticMap.polar (kleinFourMap α β γ h₄α h₄β h₂γ) (1, 0) (0, 1) = γ := by
@@ -242,7 +248,8 @@ theorem polar_kleinFourMap_one_zero_zero_one :
   rw [Prod.mk_add_mk, add_zero, zero_add, kleinFourMap_apply_one_one]
   abel
 
-/-- **The finite quadratic module on `(ℤ/2)²` with generator values `α`, `β` and `α + β + γ`.** -/
+/-- *The finite quadratic module on $`(\mathbb{Z}/2)^2` with generator values {lean}`α`, {lean}`β`
+and $`\alpha + \beta + \gamma`.* -/
 @[expose] noncomputable def kleinFour : FiniteQuadraticModule :=
   ofQuadraticMap (kleinFourMap α β γ h₄α h₄β h₂γ)
 
@@ -256,7 +263,8 @@ theorem kleinFour_pairing (x y : ZMod 2 × ZMod 2) :
       QuadraticMap.polar (kleinFourMap α β γ h₄α h₄β h₂γ) x y := (rfl)
 
 omit h₄α h₄β h₂γ in
-/-- **An additive equivalence from `(ℤ/2)²` matching all three nonzero values is an isometry.**
+/-- *An additive equivalence from $`(\mathbb{Z}/2)^2` matching all three nonzero values is an
+isometry.*
 
 No hypothesis beyond the three displayed values is needed.  Both forms are stated as bare quadratic
 maps so that the construction applies before either is packaged as a finite quadratic module. -/

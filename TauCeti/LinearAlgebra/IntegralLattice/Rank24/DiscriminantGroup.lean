@@ -7,29 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.RootSystems
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.CyclicFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant groups of the rootful rank-24 root systems
 
 Conway--Sloane's rank-24 table displays, for each of the 23 rootful rows, the discriminant group
-`A_R` of the root lattice `R` of the row as a product of cyclic groups, such as `ℤ/18 × ℤ/2` for
-`A₁₇ E₇` or `(ℤ/10)² × (ℤ/2)²` for `A₉² D₆`.  This file transcribes these presentations as the
-lists of factor orders `TauCeti.RootfulNiemeierType.discriminantFactors`, independently of the
-component lists, and proves that the discriminant group of the orthogonal sum of the component
-root lattices of every row is additively equivalent to the displayed product
-(`TauCeti.RootfulNiemeierType.nonempty_addEquiv_discriminantGroup`).
+$`A_R` of the root lattice $`R` of the row as a product of cyclic groups, such as
+$`\mathbb{Z}/18 \times \mathbb{Z}/2` for $`A_{17} E_7` or
+$`(\mathbb{Z}/10)^2 \times (\mathbb{Z}/2)^2` for $`A_9^2 D_6`. This file transcribes these
+presentations as the lists of factor orders
+{forward}`TauCeti.RootfulNiemeierType.discriminantFactors`, independently of the component lists,
+and proves that the discriminant group of the orthogonal sum of the component root lattices of every
+row is additively equivalent to the displayed product
+({forward}`TauCeti.RootfulNiemeierType.nonempty_addEquiv_discriminantGroup`).
 
 The transcription is checked by evaluation against the cyclic factors of the ordered components
-(`TauCeti.RootfulNiemeierType.discriminantFactors_eq`), so a displayed presentation that
-disagreed with the components, for instance one treating an even-rank `Dₙ` alphabet as `ℤ/4`, is
-rejected by this check.  The products are group structures: `(ℤ/2)⁴` is the list `[2, 2, 2, 2]`,
-and is not identified with any other group of order sixteen.
+({forward}`TauCeti.RootfulNiemeierType.discriminantFactors_eq`), so a displayed presentation that
+disagreed with the components, for instance one treating an even-rank $`D_n` alphabet as
+$`\mathbb{Z}/4`, is rejected by this check. The products are group structures: $`(\mathbb{Z}/2)^4`
+is the list $`[2, 2, 2, 2]`, and is not identified with any other group of order sixteen.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed.,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed.,
   Chapter 16, Table 16.1.
-* J. H. Conway and N. J. A. Sloane, *On the enumeration of lattices of determinant one*,
+* J. H. Conway and N. J. A. Sloane, _On the enumeration of lattices of determinant one_,
   Journal of Number Theory 15 (1982), Table V.
 -/
 
@@ -40,7 +45,7 @@ namespace TauCeti.RootfulNiemeierType
 open IntegralLattice
 
 /-- The displayed presentation of the discriminant group of a row's root system, as the orders
-of its cyclic factors in the source's order; `[]` is the trivial group of `E₈³`. -/
+of its cyclic factors in the source's order; {lean}`[]` is the trivial group of $`E_8^3`. -/
 @[expose] def discriminantFactors : RootfulNiemeierType → List ℕ
   | .d24 => [2, 2]
   | .d16e8 => [2, 2]
@@ -74,9 +79,10 @@ theorem discriminantFactors_eq (r : RootfulNiemeierType) :
         r.components[i].val.glueCyclicFactors).flatten := by
   cases r <;> decide
 
-/-- **The displayed discriminant groups.**  For every rootful row, the discriminant group of the
+/-- *The displayed discriminant groups.* For every rootful row, the discriminant group of the
 orthogonal sum of the root lattices of its ordered components is additively equivalent to the
-displayed product of cyclic groups `∏ ℤ/dₖ`, where `d = r.discriminantFactors`. -/
+displayed product of cyclic groups $`\prod_k \mathbb{Z}/d_k`, where $`d` =
+{lean}`r.discriminantFactors`. -/
 theorem nonempty_addEquiv_discriminantGroup (r : RootfulNiemeierType) :
     Nonempty ((pi fun i : Fin r.components.length ↦
         r.components[i].val.rootLattice r.components[i].property.2).DiscriminantGroup ≃+

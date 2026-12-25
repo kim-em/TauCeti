@@ -7,12 +7,14 @@ module
 
 public import TauCeti.LinearAlgebra.Contraction
 
+set_option doc.verso true
+
 /-!
 # Subspaces of linear maps stable under composition
 
-A subspace of `Hom(V, W)` stable under composition with every endomorphism of the source and
-of the target is either zero or the whole space, when `V` is finite-dimensional. This is the
-linear-algebra input to irreducibility of two-sided Hom representations.
+A subspace of $`\operatorname{Hom}(V, W)` stable under composition with every endomorphism of the
+source and of the target is either zero or the whole space, when $`V` is finite-dimensional. This is
+the linear-algebra input to irreducibility of two-sided Hom representations.
 -/
 
 public section

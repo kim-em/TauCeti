@@ -12,13 +12,16 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signature and definiteness of integral lattices
 
-This file defines the radical and signature `(n₊, n₀, n₋)` of an integral symmetric lattice and
-the standard definiteness predicates. The indices of inertia are Mathlib's `sigPos`
-and `sigNeg`; the null index is the dimension of the kernel of the bilinear form.
+This file defines the radical and signature $`(n_+, n_0, n_-)` of an integral symmetric lattice and
+the standard definiteness predicates. The indices of inertia are Mathlib's {name}`sigPos`
+and {name}`sigNeg`; the null index is the dimension of the kernel of the bilinear form.
 
 Positive- and negative-semidefiniteness are expressed using Mathlib's bilinear-form predicates.
 The characteristic theorems relate every predicate both to the signature and to the usual
@@ -30,26 +33,29 @@ preserves every definiteness predicate.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.radical`: the kernel of the rational bilinear form.
-* `TauCeti.IntegralLattice.signature`: the positive, null, and negative indices.
-* `TauCeti.IntegralLattice.IsPosSemidef` and related definiteness predicates.
-* `TauCeti.IntegralLattice.isPosDef_ofGramMatrix_iff`: a lattice presented by a Gram matrix is
-  positive definite exactly when the matrix is, read over `ℚ`.
-* `TauCeti.IntegralLattice.determinant_eq_neg_one_pow_sigNeg_mul_discriminant`: the sign of the
-  determinant is `(-1) ^ n₋`.
-* `TauCeti.IntegralLattice.finrank_eq_of_signature_eq`: equal signatures force equal ranks, and
-  `TauCeti.IntegralLattice.IsPosDef.signature_eq`: a positive definite lattice of rank `n` has
-  signature `(n, 0, 0)`.
-* `TauCeti.IntegralLattice.IsIndefinite.exists_carrier_pos_and_neg`: an indefinite lattice has
-  lattice vectors of positive and of negative norm.
-* `TauCeti.IntegralLattice.signature_eq_of_equivalent`: lattices with isometric rational forms
-  have the same signature.
-* `TauCeti.IntegralLattice.Isometry.map_radical` and the `Isometry.sigPos_eq`, `sigNull_eq`, and
-  `sigNeg_eq` theorems: isometry invariance of the signature.
+* {forward}`TauCeti.IntegralLattice.radical`: the kernel of the rational bilinear form.
+* {forward}`TauCeti.IntegralLattice.signature`: the positive, null, and negative indices.
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef` and related definiteness predicates.
+* {forward}`TauCeti.IntegralLattice.isPosDef_ofGramMatrix_iff`: a lattice presented by a Gram matrix
+  is positive definite exactly when the matrix is, read over $`\mathbb{Q}`.
+* {forward}`TauCeti.IntegralLattice.determinant_eq_neg_one_pow_sigNeg_mul_discriminant`: the sign of
+  the determinant is $`(-1)^n_-`.
+* {forward}`TauCeti.IntegralLattice.finrank_eq_of_signature_eq`: equal signatures force equal ranks,
+  and {forward}`TauCeti.IntegralLattice.IsPosDef.signature_eq`: a positive definite lattice of rank
+  $`n` has signature $`(n, 0, 0)`.
+* {forward}`TauCeti.IntegralLattice.IsIndefinite.exists_carrier_pos_and_neg`: an indefinite lattice
+  has lattice vectors of positive and of negative norm.
+* {forward}`TauCeti.IntegralLattice.signature_eq_of_equivalent`: lattices with isometric rational
+  forms have the same signature.
+* {forward}`TauCeti.IntegralLattice.Isometry.map_radical` and the
+  {forward (full := TauCeti.IntegralLattice.Isometry.sigPos_eq)}`Isometry.sigPos_eq`,
+  {forward (full := TauCeti.IntegralLattice.Isometry.sigNull_eq)}`sigNull_eq`, and
+  {forward (full := TauCeti.IntegralLattice.Isometry.sigNeg_eq)}`sigNeg_eq` theorems: isometry
+  invariance of the signature.
 -/
 
 public section
@@ -96,7 +102,7 @@ noncomputable abbrev sigNull : ℕ := Module.finrank ℚ L.radical
 /-- The negative index of inertia of an integral lattice. -/
 noncomputable abbrev sigNeg : ℕ := _root_.sigNeg L.form.toQuadraticMap
 
-/-- The signature `(n₊, n₀, n₋)` of an integral lattice. -/
+/-- The signature $`(n_+, n_0, n_-)` of an integral lattice. -/
 noncomputable abbrev signature : ℕ × ℕ × ℕ := (L.sigPos, L.sigNull, L.sigNeg)
 
 /-- The positive, null, and negative indices exhaust the rank of the lattice. -/
@@ -115,10 +121,11 @@ theorem finrank_eq_of_signature_eq {M : IntegralLattice W} (h : L.signature = M.
     ← M.signature_sum_eq_finrank]
   exact congrArg (fun s : ℕ × ℕ × ℕ ↦ s.1 + s.2.1 + s.2.2) h
 
-/-- **The sign of the determinant is `(-1) ^ n₋`.** The signed determinant of an integral lattice
-is its discriminant times `(-1)` to the negative index of inertia. This is the sign of the Gram
-determinant of the rational form, `LinearMap.BilinForm.sign_det_toMatrix_eq_neg_one_pow_sigNeg`,
-read in an extended carrier basis. A degenerate lattice has determinant and discriminant `0`. -/
+/-- *The sign of the determinant is $`(-1)^n_-`.* The signed determinant of an integral lattice is
+its discriminant times $`(-1)` to the negative index of inertia. This is the sign of the Gram
+determinant of the rational form,
+{name}`LinearMap.BilinForm.sign_det_toMatrix_eq_neg_one_pow_sigNeg`, read in an extended carrier
+basis. A degenerate lattice has determinant and discriminant $`0`. -/
 theorem determinant_eq_neg_one_pow_sigNeg_mul_discriminant :
     L.determinant = (-1) ^ L.sigNeg * L.discriminant := by
   classical
@@ -170,10 +177,10 @@ theorem isPosDef_iff :
   simp only [IsPosDef, QuadraticMap.PosDef, LinearMap.BilinMap.toQuadraticMap_apply]
 
 open Classical in
-/-- **A lattice presented by a Gram matrix is positive definite exactly when the matrix is**,
-read over `ℚ`. The form of `ofGramMatrix b G hG` is the bilinear form of `G` in the coordinates
-of `b`, so this is Mathlib's comparison of a quadratic map with the matrix of its bilinear form
-in a basis. -/
+/-- *A lattice presented by a Gram matrix is positive definite exactly when the matrix is*, read
+over $`\mathbb{Q}`. The form of {lean}`ofGramMatrix b G hG` is the bilinear form of {lean}`G` in the
+coordinates of {lean}`b`, so this is Mathlib's comparison of a quadratic map with the matrix of its
+bilinear form in a basis. -/
 theorem isPosDef_ofGramMatrix_iff {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ V)
     (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
     (ofGramMatrix b G hG).IsPosDef ↔ (G.map (Int.cast : ℤ → ℚ)).PosDef := by
@@ -238,7 +245,7 @@ theorem isPosDef_iff_sigNull_eq_zero_and_sigNeg_eq_zero :
   exact LinearMap.BilinForm.posDef_toQuadraticMap_iff_finrank_ker_eq_zero_and_sigNeg_eq_zero
     L.form L.isSymm
 
-/-- A positive definite lattice has signature `(n, 0, 0)`, where `n` is its rank. -/
+/-- A positive definite lattice has signature $`(n, 0, 0)`, where $`n` is its rank. -/
 theorem IsPosDef.signature_eq (hLp : L.IsPosDef) : L.signature = (Module.finrank ℤ L, 0, 0) := by
   obtain ⟨h0, hneg⟩ := L.isPosDef_iff_sigNull_eq_zero_and_sigNeg_eq_zero.mp hLp
   have hsum := L.signature_sum_eq_finrank
@@ -325,7 +332,7 @@ section Equivalent
 
 /-! ### Invariance under isometry of the rational forms
 
-The signature only depends on the rational quadratic space `(V, B)`, not on the carrier: an
+The signature only depends on the rational quadratic space $`(V, B)`, not on the carrier: an
 isometry of the rational forms, which need not carry one carrier onto the other, already preserves
 the radical and all three indices. -/
 
@@ -351,7 +358,7 @@ theorem sigNull_eq_of_equivalent (h : L.form.Equivalent M.form) : L.sigNull = M.
 theorem sigNeg_eq_of_equivalent (h : L.form.Equivalent M.form) : L.sigNeg = M.sigNeg :=
   h.toQuadraticMap.sigNeg_eq
 
-/-- **Lattices with isometric rational forms have the same signature.** -/
+/-- *Lattices with isometric rational forms have the same signature.* -/
 theorem signature_eq_of_equivalent (h : L.form.Equivalent M.form) :
     L.signature = M.signature := by
   rw [signature, signature, sigPos_eq_of_equivalent h, sigNull_eq_of_equivalent h,

@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.LinearPMap.Basic
 public import TauCeti.LinearAlgebra.LinearPMap.Restrict
 public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered words of partial linear maps
 
-For a family of partial endomorphisms, `LinearPMap.applyWord` evaluates a finite
-word with its rightmost letter acting first. It returns `none` if any required
+For a family of partial endomorphisms, {forward}`LinearPMap.applyWord` evaluates a finite
+word with its rightmost letter acting first. It returns {name}`none` if any required
 domain admission fails; an undefined value is distinct from the zero vector.
-The vectors admitting a word form the submodule `LinearPMap.wordDomain`.
-The bundled partial linear map `LinearPMap.wordPMap` has that domain and action.
-For a repeated-letter word, the word domain is exactly `LinearPMap.domainPow`.
+The vectors admitting a word form the submodule {forward}`LinearPMap.wordDomain`.
+The bundled partial linear map {forward}`LinearPMap.wordPMap` has that domain and action.
+For a repeated-letter word, the word domain is exactly {name}`LinearPMap.domainPow`.
 
 A common invariant submodule contains every successfully evaluated word value.
 Restriction to that submodule commutes with bundled word formation, including actual domains.
 If it is also contained in all generator domains, every word is defined on the submodule.
 No density, topology,
 or everywhere-defined extension of the generators is assumed. Invariance uses
-the `LinearPMap.IsInvariant` predicate.
+the {name}`LinearPMap.IsInvariant` predicate.
 -/
 
 public section
@@ -36,7 +39,7 @@ variable {R E I : Type*} [Ring R] [AddCommGroup E] [Module R E]
 
 open Classical in
 /-- Evaluate a word of partial endomorphisms, with the rightmost letter acting
-first and `none` recording any failed domain admission. -/
+first and {name}`none` recording any failed domain admission. -/
 def applyWord (S : I → E →ₗ.[R] E) (w : List I) (x : E) : Option E :=
   w.foldrM (fun i y ↦
     if hy : y ∈ (S i).domain then some (S i ⟨y, hy⟩) else none) x
@@ -142,7 +145,7 @@ theorem wordDomain_singleton (S : I → E →ₗ.[R] E) (i : I) :
   by_cases hx : x ∈ (S i).domain <;> simp [mem_wordDomain, applyWord_singleton, hx]
 
 /-- Concatenation acts by first evaluating the suffix, then the prefix,
-with a failed domain admission propagating as `none`. -/
+with a failed domain admission propagating as {name}`none`. -/
 theorem applyWord_append (S : I → E →ₗ.[R] E) (u v : List I) (x : E) :
     applyWord S (u ++ v) x = (applyWord S v x).bind (applyWord S u) := by
   classical

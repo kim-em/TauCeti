@@ -11,36 +11,39 @@ public import TauCeti.InformationTheory.Coding.EuclideanDual
 public import Mathlib.Algebra.Module.ZMod
 
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Construction A and its dual lattice
 
-For an additive code `C ≤ (ZMod m)^ι`, `ConstructionA.lattice m C` is the submodule of
-`ℚ^ι` consisting of integer vectors whose reductions lie in `C`. The ambient form is
-`ConstructionA.form m x y = (∑ i, x i * y i) / m`. This rational model becomes the usual
-Construction A lattice after scaling real coordinates by `1 / √m`.
+For an additive code $`C \le (\operatorname{ZMod}(m))^{\iota}`,
+{forward_lean (ns := TauCeti.ConstructionA)}`ConstructionA.lattice m C` is the submodule of
+$`\mathbb{Q}^{\iota}` consisting of integer vectors whose reductions lie in $`C`. The ambient form
+{forward}`TauCeti.ConstructionA.form` is $`(x, y) \mapsto (\sum_i x_i y_i) / m`. This rational
+model becomes the usual Construction A lattice after scaling real coordinates by $`1 / \sqrt{m}`.
 
-When the coordinate type is finite and `m ≠ 0`, the carrier is a full lattice for every code.
-Its dual carrier is literally the carrier
-constructed from the dual code, so integrality is equivalent to self-orthogonality of the code,
-and the resulting integral lattice is unimodular exactly when the code is self-dual.
-Additive codes over `ZMod m` are canonically submodules through `AddSubgroup.toZModSubmodule`;
-their dual here is the existing `Submodule.euclideanDual`, transported back to an additive
-subgroup. The carrier and the form are defined for every modulus `m : ℕ` (at `m = 0` the form
-is zero); the results that divide by the modulus assume `[NeZero m]`, and no primality hypothesis
-is needed. For `m ≠ 0` the normalized form is positive definite, so every Construction A
-lattice is definite.
-At `m = 1`, the construction is the integer coordinate lattice with the ordinary dot product, and
-the same results apply.
+When the coordinate type is finite and $`m \ne 0`, the carrier is a full lattice for every code. Its
+dual carrier is literally the carrier constructed from the dual code, so integrality is equivalent
+to self-orthogonality of the code, and the resulting integral lattice is unimodular exactly when the
+code is self-dual. Additive codes over {forward_lean}`ZMod m` are canonically submodules through
+{name}`AddSubgroup.toZModSubmodule`; their dual here is the existing
+{name}`Submodule.euclideanDual`, transported back to an additive subgroup. The carrier and the form
+are defined for every modulus $`m : \mathbb{N}` (at $`m = 0` the form is zero); the results that
+divide by the modulus assume {forward_lean}`NeZero (m : ℕ)`, and no primality hypothesis is needed.
+For $`m \ne 0` the normalized form is positive definite, so every Construction A lattice is
+definite. At $`m = 1`, the construction is the integer coordinate lattice with the ordinary dot
+product, and the same results apply.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §1.3, for binary Construction A.
+* W. Ebeling, _Lattices and Codes_, §1.3, for binary Construction A.
 * M. Harada, A. Munemasa, and B. Venkov, *Classification of ternary extremal self-dual codes of
   length 28*, §2, for the general positive-modulus normalization and the self-dual-to-unimodular
   implication.
-* A. Munemasa and H. Tamura, *The codes and the lattices of Hadamard matrices*, §4, for the
-  integrality criterion over `ZMod m`.
+* A. Munemasa and H. Tamura, _The codes and the lattices of Hadamard matrices_, §4, for the
+  integrality criterion over {forward_lean}`ZMod m`.
 -/
 
 public section
@@ -52,7 +55,7 @@ open Matrix
 variable (m : ℕ) {ι : Type*}
 
 /-- The rational carrier of Construction A: the integer vectors reducing to the additive code
-`C` modulo `m`. -/
+{lean}`C` modulo {lean}`m`. -/
 def lattice (m : ℕ) (C : AddSubgroup (ι → ZMod m)) : Submodule ℤ (ι → ℚ) :=
   (C.toIntSubmodule.comap ((Int.castAddHom (ZMod m)).toIntLinearMap.compLeft ι)).map
     ((Int.castAddHom ℚ).toIntLinearMap.compLeft ι)
@@ -76,8 +79,8 @@ theorem intCast_mem_lattice {C : AddSubgroup (ι → ZMod m)} (z : ι → ℤ) :
     simpa [this] using hw
   · exact fun h ↦ ⟨z, h, rfl⟩
 
-/-- For a nonzero modulus, every Construction A vector is `c + m z`, where `c` is the lift of a
-codeword with coordinates in `[0, m)`. -/
+/-- For a nonzero modulus, every Construction A vector is $`c + m z`, where $`c` is the lift of a
+codeword with coordinates in $`[0, m)`. -/
 theorem exists_eq_val_add_mul [NeZero m] {C : AddSubgroup (ι → ZMod m)} {x : ι → ℚ}
     (hx : x ∈ lattice m C) :
     ∃ c ∈ C, ∃ z : ι → ℤ, x = fun i ↦ ((c i).val : ℚ) + m * z i := by
@@ -100,7 +103,7 @@ theorem lattice_le_lattice_iff {C D : AddSubgroup (ι → ZMod m)} :
       (Function.Surjective.piMap fun _ ↦ ZMod.intCast_surjective)]
   exact AddSubgroup.toIntSubmodule.le_iff_le
 
-/-- The scaled coordinate vectors `m eᵢ` belong to every Construction A carrier. -/
+/-- The scaled coordinate vectors $`m e_i` belong to every Construction A carrier. -/
 theorem single_mem_lattice [DecidableEq ι] (C : AddSubgroup (ι → ZMod m)) (i : ι) :
     Pi.single i (m : ℚ) ∈ lattice m C := by
   have hcast (R : Type) [Ring R] :
@@ -158,14 +161,14 @@ theorem form_posDef : (form m (ι := ι)).toQuadraticMap.PosDef := by
   exact div_pos (by simpa using (dotProduct_self_star_pos_iff (v := x)).mpr hx)
     (by exact_mod_cast NeZero.pos m)
 
-/-- Pairing with `m eᵢ` reads off the `i`th coordinate. -/
+/-- Pairing with $`m e_i` reads off the {lean}`i`th coordinate. -/
 @[simp↓]
 theorem form_single_right [DecidableEq ι] (x : ι → ℚ) (i : ι) :
     form m x (Pi.single i (m : ℚ)) = x i := by
   simp [form_apply, dotProduct_single, NeZero.ne (m : ℚ)]
 
 /-- Integrality of the Construction A pairing on integer vectors is precisely orthogonality
-of their reductions modulo `m`. -/
+of their reductions modulo {lean}`m`. -/
 theorem form_intCast_mem_one_iff (x y : ι → ℤ) :
     form m (fun i ↦ (x i : ℚ)) (fun i ↦ (y i : ℚ)) ∈ (1 : Submodule ℤ ℚ) ↔
       (fun i ↦ (x i : ZMod m)) ⬝ᵥ (fun i ↦ (y i : ZMod m)) = 0 := by
@@ -209,7 +212,7 @@ theorem dualSubmodule_lattice (C : AddSubgroup (ι → ZMod m)) :
     exact Submodule.mem_euclideanDual'.mp hz _ hw
 
 /-- The Construction A form is integral on its carrier exactly when the additive code is
-self-orthogonal for the dot product modulo `m`. -/
+self-orthogonal for the dot product modulo {lean}`m`. -/
 @[simp↓]
 theorem lattice_le_dualSubmodule_iff (C : AddSubgroup (ι → ZMod m)) :
     lattice m C ≤ (form m).dualSubmodule (lattice m C) ↔
@@ -290,14 +293,14 @@ theorem isUnimodular_integralLattice_iff (C : AddSubgroup (ι → ZMod m))
 /-! ### Linear codes -/
 
 omit [NeZero m] in
-/-- For a linear code over `ZMod m`, the integrality hypothesis of Construction A is
+/-- For a linear code over {lean}`ZMod m`, the integrality hypothesis of Construction A is
 self-orthogonality of the code. -/
 theorem toZModSubmodule_toAddSubgroup_le_euclideanDual_iff (C : Submodule (ZMod m) (ι → ZMod m)) :
     AddSubgroup.toZModSubmodule m C.toAddSubgroup ≤
         (AddSubgroup.toZModSubmodule m C.toAddSubgroup).euclideanDual ↔ C.IsSelfOrthogonal := by
   rw [Submodule.toAddSubgroup_toZModSubmodule, Submodule.isSelfOrthogonal_iff_le]
 
-/-- The Construction A lattice of a self-orthogonal linear code over `ZMod m` is unimodular
+/-- The Construction A lattice of a self-orthogonal linear code over {lean}`ZMod m` is unimodular
 exactly when the code is self-dual. -/
 theorem isUnimodular_integralLattice_toAddSubgroup_iff (C : Submodule (ZMod m) (ι → ZMod m))
     (hC : C.IsSelfOrthogonal) :
@@ -307,7 +310,7 @@ theorem isUnimodular_integralLattice_toAddSubgroup_iff (C : Submodule (ZMod m) (
   rw [isUnimodular_integralLattice_iff, Submodule.toAddSubgroup_toZModSubmodule,
     Submodule.isSelfDual_iff]
 
-/-- The Construction A lattice of a self-dual linear code over `ZMod m` is unimodular. -/
+/-- The Construction A lattice of a self-dual linear code over {lean}`ZMod m` is unimodular. -/
 theorem isUnimodular_integralLattice_toAddSubgroup_of_isSelfDual
     {C : Submodule (ZMod m) (ι → ZMod m)} (hC : C.IsSelfDual) :
     (integralLattice m C.toAddSubgroup

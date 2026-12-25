@@ -18,58 +18,64 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Relations
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.NumberTheory.LegendreSymbol.SquareClass
 import Mathlib.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of orthogonal sums of odd cyclic generators
 
-For an odd prime `p`, Nikulin's decomposition writes every nondegenerate finite quadratic module of
-`p`-power order as an orthogonal sum of odd cyclic generators `q_θ^{(p)}(p^k)`
-(`TauCeti.FiniteQuadraticModule.exists_isometry_pi_oddCyclic`). Such a decomposition is not
-unique, and this file decides when two orthogonal sums of these generators are isometric. For
-exponents `k_i`, `l_j` and coefficients `θ_i`, `η_j` prime to `p`,
+For an odd prime $`p`, Nikulin's decomposition writes every nondegenerate finite quadratic module of
+$`p`-power order as an orthogonal sum of odd cyclic generators $`q_{\theta}^{(p)}(p^k)`
+({name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Decomposition")}`TauCeti.FiniteQuadraticModule.exists_isometry_pi_oddCyclic`).
+Such a decomposition is not unique, and this file decides when two orthogonal sums of these
+generators are isometric. For exponents $`k_i`, $`l_j` and coefficients $`\theta_i`, $`\eta_j` prime
+to $`p`,
 
-```text
+```
 ⊕ᵢ q_{θ_i}^{(p)}(p^{k_i}) ≅ ⊕ⱼ q_{η_j}^{(p)}(p^{l_j})
   ↔  #{i | k_i = m} = #{j | l_j = m}  and  ∏_{k_i = m} (θ_i/p) = ∏_{l_j = m} (η_j/p)
      for every m ≥ 1.
 ```
 
-So the isometry class of the sum only depends on the number of summands of each order `p^m` and
-on the product of the Legendre symbols of their coefficients; summands of order `p^0 = 1` are
+So the isometry class of the sum only depends on the number of summands of each order $`p^m` and
+on the product of the Legendre symbols of their coefficients; summands of order $`p^0 = 1` are
 trivial and impose nothing. Together with Nikulin's decomposition, this classifies the
 nondegenerate finite quadratic modules of odd prime-power order up to isometry.
 
 The numbers of summands of each order are invariants of the underlying group
-(`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`). Once they agree, deleting the
+({name}`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`). Once they agree, deleting the
 trivial summands and matching the others by their orders reduces the classification to two sums
 with the same exponents.
 
-The invariance of the level products is a Gauss-sum computation. For `j ≥ 0` the scaled Gauss sum
-`∑_x e^{2πi p^j q(x)}` (`TauCeti.FiniteQuadraticModule.scaledGaussSum`) is an isometry invariant
-and is multiplicative over orthogonal sums. On `q_θ^{(p)}(p^k)` it is `(θ/p)^{k - j}` times its
-value at `θ = 1`, by Nikulin's values of the Gauss-sum invariant on the generators
-(`TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic`), so an isometry gives
-`∏ᵢ ((θ_i/p)(η_i/p))^{k_i - j} = 1` for every `j`. Comparing `j = m - 1` with `j = m` isolates the
-product over the summands with `k_i ≥ m`, and hence over those with `k_i = m`.
+The invariance of the level products is a Gauss-sum computation. For $`j \ge 0` the scaled Gauss sum
+$`\sum_x e^{2\pi i p^j q(x)}` ({name}`TauCeti.FiniteQuadraticModule.scaledGaussSum`) is an isometry
+invariant and is multiplicative over orthogonal sums. On $`q_{\theta}^{(p)}(p^k)` it is
+$`(\theta/p)^{k - j}` times its value at $`\theta = 1`, by Nikulin's values of the Gauss-sum
+invariant on the generators ({name}`TauCeti.FiniteQuadraticModule.gaussSign_oddCyclic`), so an
+isometry gives $`\prod_i ((\theta_i/p)(\eta_i/p))^{k_i - j} = 1` for every $`j`. Comparing
+$`j = m - 1` with $`j = m` isolates the product over the summands with $`k_i \ge m`, and hence over
+those with $`k_i = m`.
 
-Conversely, two odd cyclic generators of the same order with the same Legendre symbol are
-isometric (`TauCeti.FiniteQuadraticModule.nonempty_isometry_oddCyclic_of_legendreSym_eq`), and
-Nikulin's doubled relation `q_θ ⊕ q_θ ≅ q_η ⊕ q_η` shows that `q_a ⊕ q_b ≅ q_c ⊕ q_d` whenever
-`(a/p)(b/p) = (c/p)(d/p)` (`TauCeti.FiniteQuadraticModule.nonempty_isometry_oddCyclic_prod`).
-Equal level products therefore allow the coefficients to be matched one summand at a time, moving
-a mismatched Legendre symbol onto another summand of the same order.
+Conversely, two odd cyclic generators of the same order with the same Legendre symbol are isometric
+({name}`TauCeti.FiniteQuadraticModule.nonempty_isometry_oddCyclic_of_legendreSym_eq`), and Nikulin's
+doubled relation $`q_{\theta} \oplus q_{\theta} \cong q_{\eta} \oplus q_{\eta}` shows that
+$`q_a \oplus q_b \cong q_c \oplus q_d` whenever $`(a/p)(b/p) = (c/p)(d/p)`
+({name}`TauCeti.FiniteQuadraticModule.nonempty_isometry_oddCyclic_prod`). Equal level products
+therefore allow the coefficients to be matched one summand at a time, moving a mismatched Legendre
+symbol onto another summand of the same order.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_pi_oddCyclic_iff`: two orthogonal sums of odd
-  cyclic generators at `p` are isometric exactly when they have the same number of summands of
-  each order `p^m`, `m ≥ 1`, and the same level products of Legendre symbols.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_pi_oddCyclic_iff`: two orthogonal sums
+  of odd cyclic generators at $`p` are isometric exactly when they have the same number of summands
+  of each order $`p^m`, $`m \ge 1`, and the same level products of Legendre symbols.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Propositions 1.8.1, 1.8.2 and 1.11.2.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -83,7 +89,7 @@ variable {p : ℕ}
 
 variable {ι : Type*} [Fintype ι] [Fact p.Prime]
 
-/-- The scaled Gauss sums of an orthogonal sum of odd cyclic generators at `p`. -/
+/-- The scaled Gauss sums of an orthogonal sum of odd cyclic generators at {lean}`p`. -/
 private theorem scaledGaussSum_pi_oddCyclic (hp : Odd p) (k : ι → ℕ) {θ : ι → ℤ}
     (hθ : ∀ i, IsCoprime (p : ℤ) (θ i)) (j : ℕ) :
     scaledGaussSum (pi fun i ↦ oddCyclic (p ^ k i) hp.pow (θ i)) (p ^ j) =
@@ -94,10 +100,11 @@ private theorem scaledGaussSum_pi_oddCyclic (hp : Odd p) (k : ι → ℕ) {θ : 
   push_cast
   exact Finset.prod_mul_distrib
 
-/-- **The level products are isometry invariants.** If two orthogonal sums of odd cyclic
-generators `q_{θ_i}^{(p)}(p^{k_i})` and `q_{η_i}^{(p)}(p^{k_i})` with the same exponents are
-isometric, then for every `m ≥ 1` the Legendre symbols of the coefficients of the summands of order
-`p^m` have the same product. The proof compares the Gauss sums of the forms scaled by `p^j`. -/
+/-- *The level products are isometry invariants.* If two orthogonal sums of odd cyclic generators
+$`q_{\theta_i}^{(p)}(p^{k_i})` and $`q_{\eta_i}^{(p)}(p^{k_i})` with the same exponents are
+isometric, then for every $`m \ge 1` the Legendre symbols of the coefficients of the summands of
+order $`p^m` have the same product. The proof compares the Gauss sums of the forms scaled by $`p^j`.
+-/
 private theorem prod_legendreSym_eq_of_isometry_pi_oddCyclic (hp : Odd p) (k : ι → ℕ) {θ η : ι → ℤ}
     (hθ : ∀ i, IsCoprime (p : ℤ) (θ i)) (hη : ∀ i, IsCoprime (p : ℤ) (η i))
     (f : Isometry (pi fun i ↦ oddCyclic (p ^ k i) hp.pow (θ i))
@@ -125,8 +132,8 @@ private theorem prod_legendreSym_eq_of_isometry_pi_oddCyclic (hp : Odd p) (k : �
 /-! ### Isometries from the relations -/
 
 omit [Fact p.Prime] in
-/-- An orthogonal sum indexed by `Fin (n + 1)` with coefficients `Fin.cons x θ` is the
-orthogonal product of `q_x^{(p)}(p^{k_0})` with the sum of the remaining summands. -/
+/-- An orthogonal sum indexed by {lean}`Fin (n + 1)` with coefficients {forward_lean}`Fin.cons x θ`
+is the orthogonal product of $`q_x^{(p)}(p^{k_0})` with the sum of the remaining summands. -/
 private theorem nonempty_isometry_prod_pi_oddCyclic_cons (hp : Odd p) {n : ℕ}
     (k : Fin (n + 1) → ℕ) (x : ℤ) (θ : Fin n → ℤ) :
     Nonempty (Isometry
@@ -140,9 +147,11 @@ private theorem nonempty_isometry_prod_pi_oddCyclic_cons (hp : Odd p) {n : ℕ}
     (QuadraticMap.IsometryEquiv.consPi fun i ↦
       (oddCyclic (p ^ k i) hp.pow ((Fin.cons x θ : Fin (n + 1) → ℤ) i)).quadratic)⟩
 
-/-- **Transferring a Legendre symbol into the tail.** If some summand of `⊕ q_{θ_i}^{(p)}(p^{k_i})`
-has order `p^e`, then `q_a^{(p)}(p^e) ⊕ (⊕ q_{θ_i})` is isometric to `q_b^{(p)}(p^e) ⊕ (⊕ q_{θ'_i})`
-for some coefficients `θ'` prime to `p`: apply the binary relation to `q_a` and that summand. -/
+/-- *Transferring a Legendre symbol into the tail.* If some summand of
+$`\oplus q_{\theta_i}^{(p)}(p^{k_i})` has order $`p^e`, then
+$`q_a^{(p)}(p^e) \oplus (\oplus q_{\theta_i})` is isometric to
+$`q_b^{(p)}(p^e) \oplus (\oplus q_{\theta'_i})` for some coefficients $`\theta'` prime to {lean}`p`:
+apply the binary relation to $`q_a` and that summand. -/
 private theorem exists_isometry_oddCyclic_prod_pi (hp : Odd p) {n : ℕ} (k : Fin n → ℕ)
     {θ : Fin n → ℤ} (hθ : ∀ i, IsCoprime (p : ℤ) (θ i)) {e : ℕ} {a b : ℤ}
     (ha : IsCoprime (p : ℤ) a) (hb : IsCoprime (p : ℤ) b) (hk : ∃ i, k i = e) :
@@ -187,12 +196,13 @@ private theorem exists_isometry_oddCyclic_prod_pi (hp : Odd p) {n : ℕ} (k : Fi
             ((QuadraticMap.IsometryEquiv.prodLeftComm _ _ _).trans
               ((QuadraticMap.IsometryEquiv.refl _).prod u))))⟩
 
-/-- **Matching first summands, and the classification of the tails, give isometric sums.** Let
-`⊕ q_{θ'_i}^{(p)}(p^{k_i})` and `⊕ q_{η_i}^{(p)}(p^{k_i})` have `n + 1` summands, with the same
-product of Legendre symbols of the coefficients over the summands of order `p^m`, for every
-`m ≥ 1`. If the two sums of the last `n` summands are isometric whenever these products agree
-(`ih`), then the two sums are isometric as soon as the first exponent `k 0` is zero or the first
-coefficient `θ' 0` is coprime to `p` and has the same Legendre symbol as `η 0`. -/
+/-- *Matching first summands, and the classification of the tails, give isometric sums.* Let
+$`\oplus q_{\theta'_i}^{(p)}(p^{k_i})` and $`\oplus q_{\eta_i}^{(p)}(p^{k_i})` have $`n + 1`
+summands, with the same product of Legendre symbols of the coefficients over the summands of order
+$`p^m`, for every $`m \ge 1`. If the two sums of the last {lean}`n` summands are isometric whenever
+these products agree ({lean}`ih`), then the two sums are isometric as soon as the first exponent
+{lean}`k 0` is zero or the first coefficient {lean}`θ' 0` is coprime to {lean}`p` and has the same
+Legendre symbol as {lean}`η 0`. -/
 private theorem nonempty_isometry_pi_oddCyclic_of_head_eq_zero_or_legendreSym_eq (hp : Odd p)
     {n : ℕ} (k : Fin (n + 1) → ℕ) {θ' η : Fin (n + 1) → ℤ}
     (ih : (∀ m, 0 < m → ∏ i : Fin n with k i.succ = m, legendreSym p (θ' i.succ) =
@@ -217,9 +227,9 @@ private theorem nonempty_isometry_pi_oddCyclic_of_head_eq_zero_or_legendreSym_eq
     ((g.prod g').trans (QuadraticMap.IsometryEquiv.consPi fun i ↦
       (oddCyclic (p ^ k i) hp.pow (η i)).quadratic))⟩
 
-/-- **Equal level products give isometric sums.** If for every `m ≥ 1` the Legendre symbols of
-the coefficients of the summands of order `p^m` have the same product, then the orthogonal sums
-`⊕ q_{θ_i}^{(p)}(p^{k_i})` and `⊕ q_{η_i}^{(p)}(p^{k_i})` are isometric. -/
+/-- *Equal level products give isometric sums.* If for every $`m \ge 1` the Legendre symbols of
+the coefficients of the summands of order $`p^m` have the same product, then the orthogonal sums
+$`\oplus q_{\theta_i}^{(p)}(p^{k_i})` and $`\oplus q_{\eta_i}^{(p)}(p^{k_i})` are isometric. -/
 private theorem nonempty_isometry_pi_oddCyclic_of_prod_legendreSym_eq_fin (hp : Odd p) {n : ℕ}
     (k : Fin n → ℕ) {θ η : Fin n → ℤ} (hθ : ∀ i, IsCoprime (p : ℤ) (θ i))
     (h : ∀ m, 0 < m →
@@ -264,9 +274,9 @@ private theorem nonempty_isometry_pi_oddCyclic_of_prod_legendreSym_eq_fin (hp : 
       (Or.inr ⟨hθ'' 0, by rw [Fin.cons_zero]⟩)
     exact ⟨f.trans f'⟩
 
-/-- **Equal level products give isometric sums.** If for every `m ≥ 1` the Legendre symbols of
-the coefficients of the summands of order `p^m` have the same product, then the orthogonal sums
-`⊕ q_{θ_i}^{(p)}(p^{k_i})` and `⊕ q_{η_i}^{(p)}(p^{k_i})` are isometric. -/
+/-- *Equal level products give isometric sums.* If for every $`m \ge 1` the Legendre symbols of
+the coefficients of the summands of order $`p^m` have the same product, then the orthogonal sums
+$`\oplus q_{\theta_i}^{(p)}(p^{k_i})` and $`\oplus q_{\eta_i}^{(p)}(p^{k_i})` are isometric. -/
 private theorem nonempty_isometry_pi_oddCyclic_of_prod_legendreSym_eq (hp : Odd p) (k : ι → ℕ)
     {θ η : ι → ℤ} (hθ : ∀ i, IsCoprime (p : ℤ) (θ i))
     (h : ∀ m, 0 < m →
@@ -293,7 +303,7 @@ open Finset Function
 variable {κ : Type*} [Fintype κ]
 
 omit [Fact p.Prime] in
-/-- The summands of order `p^0 = 1` of an orthogonal sum of odd cyclic generators are trivial, so
+/-- The summands of order $`p^0 = 1` of an orthogonal sum of odd cyclic generators are trivial, so
 deleting them is isometric. -/
 private noncomputable def isometryPiOddCyclicNeZero (hp : Odd p) (k : ι → ℕ) (θ : ι → ℤ) :
     Isometry (pi fun i ↦ oddCyclic (p ^ k i) hp.pow (θ i))
@@ -304,8 +314,8 @@ private noncomputable def isometryPiOddCyclicNeZero (hp : Odd p) (k : ι → ℕ
     exact (Nat.card_eq_one_iff_unique.mp h).1
 
 omit [Fact p.Prime] in
-/-- Matching the nontrivial summands of `⊕ⱼ q_{η_j}^{(p)}(p^{l_j})` with those of an exponent
-family `k` along `σ` rewrites the sum with the exponents `k`. -/
+/-- Matching the nontrivial summands of $`\bigoplus_j q_{\eta_j}^{(p)}(p^{l_j})` with those of an
+exponent family {lean}`k` along {lean}`σ` rewrites the sum with the exponents {lean}`k`. -/
 private noncomputable def isometryPiOddCyclicOfEquiv (hp : Odd p) (k : ι → ℕ) (l : κ → ℕ)
     (η : κ → ℤ) (σ : {i // k i ≠ 0} ≃ {j // l j ≠ 0}) (hσ : ∀ i, l (σ i) = k i) :
     Isometry (pi fun j ↦ oddCyclic (p ^ l j) hp.pow (η j))
@@ -315,12 +325,12 @@ private noncomputable def isometryPiOddCyclicOfEquiv (hp : Odd p) (k : ι → �
       (fun j : {j // l j ≠ 0} ↦ (oddCyclic (p ^ l j) hp.pow (η j)).quadratic) σ).symm.trans <|
     QuadraticMap.IsometryEquiv.pi fun i ↦ Isometry.ofEq (by rw [hσ i])
 
-/-- **Classification of orthogonal sums of odd cyclic generators at an odd prime.** For an odd
-prime `p`, exponents `k_i`, `l_j` and coefficients `θ_i`, `η_j` prime to `p`, the orthogonal sums
-`⊕ᵢ q_{θ_i}^{(p)}(p^{k_i})` and `⊕ⱼ q_{η_j}^{(p)}(p^{l_j})` are isometric exactly when, for every
-`m ≥ 1`, they have the same number of summands of order `p^m`, and the Legendre symbols of the
-coefficients of these summands have the same product. Summands of order `p^0 = 1` are trivial and
-impose nothing. -/
+/-- *Classification of orthogonal sums of odd cyclic generators at an odd prime.* For an odd prime
+{lean}`p`, exponents $`k_i`, $`l_j` and coefficients $`\theta_i`, $`\eta_j` prime to {lean}`p`, the
+orthogonal sums $`\bigoplus_i q_{\theta_i}^{(p)}(p^{k_i})` and
+$`\bigoplus_j q_{\eta_j}^{(p)}(p^{l_j})` are isometric exactly when, for every $`m \ge 1`, they have
+the same number of summands of order $`p^m`, and the Legendre symbols of the coefficients of these
+summands have the same product. Summands of order $`p^0 = 1` are trivial and impose nothing. -/
 theorem nonempty_isometry_pi_oddCyclic_iff (hp : Odd p) (k : ι → ℕ) (l : κ → ℕ) {θ : ι → ℤ}
     {η : κ → ℤ} (hθ : ∀ i, IsCoprime (p : ℤ) (θ i)) (hη : ∀ j, IsCoprime (p : ℤ) (η j)) :
     Nonempty (Isometry (pi fun i ↦ oddCyclic (p ^ k i) hp.pow (θ i))

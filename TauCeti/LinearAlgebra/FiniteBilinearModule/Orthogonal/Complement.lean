@@ -6,54 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.RadicalQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements in finite bilinear modules
 
 This file develops the cardinality and double-complement theory of subgroups of a finite
-bilinear module.  For a subgroup `H` of a possibly degenerate module `A`, the radical is the
-only obstruction to recovering `H` from its orthogonal complement:
+bilinear module.  For a subgroup $`H` of a possibly degenerate module $`A`, the radical is the
+only obstruction to recovering $`H` from its orthogonal complement:
 
-```text
+```
 H⊥⊥ = H + rad(A).
 ```
 
-For a nondegenerate `A` the file also has the cardinality identity `|H| |H⊥| = |A|`, which is
+For a nondegenerate $`A` the file also has the cardinality identity $`|H| |H\bot| = |A|`, which is
 unavailable without nondegeneracy, together with its two consequences: double orthogonal
 complementation is the identity, and a Lagrangian subgroup has order whose square is the order of
-the ambient group. Since multiplication by an integer `n` is self-adjoint, the same identity shows
-that the orthogonal complement of the `n`-torsion `A[n]` is `nA`.
+the ambient group. Since multiplication by an integer $`n` is self-adjoint, the same identity shows
+that the orthogonal complement of the $`n`-torsion $`A[n]` is $`nA`.
 
 The file closes with the degeneracy of a restricted pairing.  Restricting the pairing to a
-subgroup `S` makes exactly the vectors of `S ∩ S⊥` degenerate:
+subgroup $`S` makes exactly the vectors of $`S \cap S\bot` degenerate:
 
-```text
+```
 rad(A|_S) = S⊥ ∩ S.
 ```
 
-Read at `S = H⊥` and combined with the double-complement formula, this says that the pairing
-restricted to `H⊥` has radical `(H + rad(A)) ∩ H⊥`, so in particular it kills the copy of `H`
-sitting inside `H⊥` when `H` is isotropic.  In general it kills `H ∩ H⊥`, which makes the
-orthogonal quotient `H⊥ / (H ∩ H⊥)` of
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient` well defined.
+Read at $`S = H\bot` and combined with the double-complement formula, this says that the pairing
+restricted to $`H\bot` has radical $`(H + \operatorname{rad}(A)) \cap H\bot`, so in particular it
+kills the copy of $`H` sitting inside $`H\bot` when $`H` is isotropic. In general it kills
+$`H \cap H\bot`, which makes the orthogonal quotient $`H\bot / (H \cap H\bot)` of
+{module -checked}`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient` well defined.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.orthogonalComplement_orthogonalComplement`: the formula
-  `H⊥⊥ = H ⊔ rad(A)`.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement`: the
-  cardinality identity `|H| |H⊥| = |A|` for a nondegenerate module.
-* `TauCeti.FiniteBilinearModule.IsLagrangian.card_sq`: a Lagrangian subgroup of a nondegenerate
-  module has squared order `|A|`.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate.orthogonalComplement_ker_zsmul`: in a
-  nondegenerate module, `A[n]⊥ = nA`.
-* `TauCeti.FiniteBilinearModule.addSubgroupOf_orthogonalComplement_le_radical_restrict`: the
-  part of `H` lying in `H⊥` is degenerate for the restricted pairing.
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalComplement_orthogonalComplement`: the formula
+  $`H\bot\bot = H \sqcup \operatorname{rad}(A)`.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement`: the
+  cardinality identity $`|H| |H\bot| = |A|` for a nondegenerate module.
+* {forward}`TauCeti.FiniteBilinearModule.IsLagrangian.card_sq`: a Lagrangian subgroup of a
+  nondegenerate module has squared order $`|A|`.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate.orthogonalComplement_ker_zsmul`: in a
+  nondegenerate module, $`A[n]\bot = nA`.
+* {forward}`TauCeti.FiniteBilinearModule.addSubgroupOf_orthogonalComplement_le_radical_restrict`:
+  the part of $`H` lying in $`H\bot` is degenerate for the restricted pairing.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -66,7 +69,8 @@ variable (A : FiniteBilinearModule.{u})
 
 /-! ## Character restriction and cardinality -/
 
-/-- Pair an element of `A` against a subgroup `H`, regarded as a character of `H`. -/
+/-- Pair an element of {lean}`A` against a subgroup {lean}`H`, regarded as a character of {lean}`H`.
+-/
 def pairingRestrict (H : AddSubgroup A) : A →+ CharacterModule H where
   toFun x :=
     { toFun := fun y ↦ A.pairing x y
@@ -149,9 +153,9 @@ theorem IsNondegenerate.orthogonalComplement_orthogonalComplement
   exact hcard.symm.le
 
 variable {A} in
-/-- **The orthogonal complement of the `n`-torsion is `nA`** in a nondegenerate finite bilinear
-module. Multiplication by `n` is self-adjoint, so `nA` pairs trivially with the `n`-torsion `A[n]`,
-and the orders agree because `|A[n]| |nA| = |A| = |A[n]| |A[n]⊥|`. -/
+/-- *The orthogonal complement of the {lean}`n`-torsion is $`nA`* in a nondegenerate finite bilinear
+module. Multiplication by {lean}`n` is self-adjoint, so $`nA` pairs trivially with the
+{lean}`n`-torsion $`A[n]`, and the orders agree because $`|A[n]| |nA| = |A| = |A[n]| |A[n]\bot|`. -/
 theorem IsNondegenerate.orthogonalComplement_ker_zsmul (hA : A.IsNondegenerate) (n : ℤ) :
     A.orthogonalComplement (zsmulAddGroupHom (α := A) n).ker =
       (zsmulAddGroupHom (α := A) n).range := by
@@ -232,7 +236,8 @@ theorem IsLagrangian.card_sq (hH : A.IsLagrangian H) (hA : A.IsNondegenerate) :
 
 /-! ## The radical of a pairing restricted to an orthogonal complement -/
 
-/-- The radical of the pairing restricted to `H⊥` is the part of `H + rad(A)` lying in `H⊥`.
+/-- The radical of the pairing restricted to $`H\bot` is the part of $`H + \operatorname{rad}(A)`
+lying in $`H\bot`.
 
 It identifies the residual degeneracy that is removed when forming the orthogonal quotient. -/
 theorem radical_restrict_orthogonalComplement (H : AddSubgroup A) :
@@ -240,9 +245,9 @@ theorem radical_restrict_orthogonalComplement (H : AddSubgroup A) :
       (H ⊔ A.radical).addSubgroupOf (A.orthogonalComplement H) := by
   rw [A.radical_restrict, A.orthogonalComplement_orthogonalComplement]
 
-/-- The part of `H` lying in `H⊥` is degenerate for the pairing restricted to `H⊥`.
+/-- The part of {lean}`H` lying in $`H\bot` is degenerate for the pairing restricted to $`H\bot`.
 
-This is the inclusion which lets the restricted pairing descend to `H⊥ / (H ∩ H⊥)`. -/
+This is the inclusion which lets the restricted pairing descend to $`H\bot / (H \cap H\bot)`. -/
 theorem addSubgroupOf_orthogonalComplement_le_radical_restrict (H : AddSubgroup A) :
     H.addSubgroupOf (A.orthogonalComplement H) ≤
       (A.restrict (A.orthogonalComplement H)).radical := by

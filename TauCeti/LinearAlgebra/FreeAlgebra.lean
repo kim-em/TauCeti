@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Word basis vectors of a free algebra
 

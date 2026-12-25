@@ -12,11 +12,13 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Relations
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+
 /-!
 # Plane normal forms for equal-exponent dyadic cyclic sums
 
 An orthogonal sum of odd cyclic dyadic generators at one exponent can be reduced to at most
-two cyclic generators and a family of standard `u` or `v` dyadic planes. This separates the
+two cyclic generators and a family of standard $`u` or $`v` dyadic planes. This separates the
 cyclic part from the even binary part when comparing decompositions of finite quadratic modules.
 It does not classify the resulting plane families or compare decompositions at different scales.
 
@@ -27,9 +29,9 @@ congruent modulo eight to the sum of the original coefficients.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2, including the finite-form transfer clause (k).
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -205,9 +207,9 @@ private theorem exists_isometry_pi_dyadicCyclic_plane_normal_form_fin (k : ℕ) 
           (pack.prod (QuadraticMap.IsometryEquiv.refl _))))⟩
 
 /-- An orthogonal sum of odd cyclic generators at a fixed positive exponent is isometric to an
-orthogonal sum of dyadic planes and at most two odd cyclic generators. If there are `m` planes and
-`r` cyclic generators in the result, then the original number of cyclic generators is `2m + r`.
-The Boolean value `true` selects `v(2^k)` and `false` selects `u(2^k)`. -/
+orthogonal sum of dyadic planes and at most two odd cyclic generators. If there are $`m` planes and
+$`r` cyclic generators in the result, then the original number of cyclic generators is $`2m + r`.
+The Boolean value {name}`true` selects $`v(2^k)` and {name}`false` selects $`u(2^k)`. -/
 theorem exists_isometry_pi_dyadicCyclic_plane_normal_form {ι : Type*} [Fintype ι]
     (k : ℕ) [NeZero k] (θ : ι → ℤ) (hθ : ∀ i, Odd (θ i)) :
     ∃ (m r : ℕ) (δ : Fin m → Bool) (η : Fin r → ℤ),

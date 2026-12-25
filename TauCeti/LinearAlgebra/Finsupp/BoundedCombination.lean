@@ -9,56 +9,86 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 import TauCeti.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded integral linear combinations
 
-Let `R` be a ring with a subring `S : Subring R` and a family `ν : ι → RingSeminorm R` of ring
-seminorms (an empty index type `ι` drops the size condition and keeps only the integrality
-condition). A finitely supported family `r : α →₀ R` has **bounded integral coefficients** on
-`A : Set α` with denominator `d : R` and bound `B : ℝ` (`TauCeti.HasBoundedCoeffs S ν A d B r`)
-when `r` is supported in `A`, every scaled coefficient `d * r x` lies in `S`, and
-`∑ x ∈ r.support, ν i (r x) ≤ B` for all `i : ι`. A vector `z` in an `R`-module `Z` is a **bounded
-integral linear combination** of `v : α → Z` (`TauCeti.IsBoundedCombination S ν v A d B z`) when it
-equals `Finsupp.linearCombination R v r` for such an `r`.
+Let $`R` be a ring with a subring $`S : \operatorname{Subring}(R)` and a family
+$`\nu : \iota \to \operatorname{RingSeminorm}(R)` of ring seminorms (an empty index type $`\iota`
+drops the size condition and keeps only the integrality condition). A finitely supported family
+$`r : \alpha \to_0 R` has *bounded integral coefficients* on $`A : \operatorname{Set}(\alpha)` with
+denominator $`d : R` and bound $`B : \mathbb{R}`
+({forward_lean}`TauCeti.HasBoundedCoeffs S ν A d B r`) when $`r` is supported in $`A`, every
+scaled coefficient $`d \cdot r(x)` lies in $`S`, and
+$`\sum_{x \in \operatorname{support}(r)} \nu(i)(r(x)) \le B` for all $`i : \iota`. A vector $`z` in
+an $`R`-module $`Z` is a *bounded integral linear combination* of $`v : \alpha \to Z`
+({forward_lean}`TauCeti.IsBoundedCombination S ν v A d B z`) when it equals
+{name}`Finsupp.linearCombination` applied to $`R`, $`v` and $`r` for such an $`r`.
 
 This packages the denominator-and-size calculus for linear combinations:
-- zero, addition and finite sums (`HasBoundedCoeffs.zero`, `HasBoundedCoeffs.add`,
-  `HasBoundedCoeffs.sum`, `IsBoundedCombination.zero`, `IsBoundedCombination.add`,
-  `IsBoundedCombination.sum`), explicit finite sums (`IsBoundedCombination.sum_smul`), reindexing
-  the seminorm family (`HasBoundedCoeffs.comp`, `IsBoundedCombination.comp`), singletons
-  (`IsBoundedCombination.smul_of_mem`, `IsBoundedCombination.of_mem`), monotonicity
-  (`HasBoundedCoeffs.mono`, `IsBoundedCombination.mono`), linear maps (`IsBoundedCombination.map`),
-  submodule membership after clearing `d` (`IsBoundedCombination.smul_mem`), denominator clearing
-  (`IsBoundedCombination.denominator_smul`), and, with no seminorms and denominator `1`, span
-  membership (`TauCeti.isBoundedCombination_one_iff_mem_span`);
-- over a commutative ring `R`, substitution (`IsBoundedCombination.subst`,
-  `IsBoundedCombination.subst_one`), scalar multiplication (`IsBoundedCombination.smul`,
-  `IsBoundedCombination.of_eq_smul`), bilinear maps (`IsBoundedCombination.map₂`), and
-  multilinear maps (`MultilinearMap.isBoundedCombination`).
+- zero, addition and finite sums
+  ({forward (full := TauCeti.HasBoundedCoeffs.zero)}`HasBoundedCoeffs.zero`,
+  {forward (full := TauCeti.HasBoundedCoeffs.add)}`HasBoundedCoeffs.add`,
+  {forward (full := TauCeti.HasBoundedCoeffs.sum)}`HasBoundedCoeffs.sum`,
+  {forward (full := TauCeti.IsBoundedCombination.zero)}`IsBoundedCombination.zero`,
+  {forward (full := TauCeti.IsBoundedCombination.add)}`IsBoundedCombination.add`,
+  {forward (full := TauCeti.IsBoundedCombination.sum)}`IsBoundedCombination.sum`), explicit finite
+  sums ({forward (full := TauCeti.IsBoundedCombination.sum_smul)}`IsBoundedCombination.sum_smul`),
+  reindexing the seminorm family
+  ({forward (full := TauCeti.HasBoundedCoeffs.comp)}`HasBoundedCoeffs.comp`,
+  {forward (full := TauCeti.IsBoundedCombination.comp)}`IsBoundedCombination.comp`), singletons
+  ({forward (full := TauCeti.IsBoundedCombination.smul_of_mem)}`IsBoundedCombination.smul_of_mem`,
+  {forward (full := TauCeti.IsBoundedCombination.of_mem)}`IsBoundedCombination.of_mem`),
+  monotonicity ({forward (full := TauCeti.HasBoundedCoeffs.mono)}`HasBoundedCoeffs.mono`,
+  {forward (full := TauCeti.IsBoundedCombination.mono)}`IsBoundedCombination.mono`), linear maps
+  ({forward (full := TauCeti.IsBoundedCombination.map)}`IsBoundedCombination.map`), submodule
+  membership after clearing $`d`
+  ({forward (full := TauCeti.IsBoundedCombination.smul_mem)}`IsBoundedCombination.smul_mem`),
+  denominator clearing
+  ({forward (full := TauCeti.IsBoundedCombination.denominator_smul)}`IsBoundedCombination.denominator_smul`),
+  and, with no seminorms and denominator $`1`, span membership
+  ({forward}`TauCeti.isBoundedCombination_one_iff_mem_span`);
+- over a commutative ring $`R`, substitution
+  ({forward (full := TauCeti.IsBoundedCombination.subst)}`IsBoundedCombination.subst`,
+  {forward (full := TauCeti.IsBoundedCombination.subst_one)}`IsBoundedCombination.subst_one`),
+  scalar multiplication
+  ({forward (full := TauCeti.IsBoundedCombination.smul)}`IsBoundedCombination.smul`,
+  {forward (full := TauCeti.IsBoundedCombination.of_eq_smul)}`IsBoundedCombination.of_eq_smul`),
+  bilinear maps ({forward (full := TauCeti.IsBoundedCombination.map₂)}`IsBoundedCombination.map₂`),
+  and multilinear maps ({forward}`MultilinearMap.isBoundedCombination`).
 
 ## Main definitions and results
 
-* `TauCeti.HasBoundedCoeffs`: finitely supported coefficients supported in `A` with denominator `d`
-  into `S` and `ν`-sum at most `B` (with `HasBoundedCoeffs.zero` and `HasBoundedCoeffs.add`).
-* `TauCeti.IsBoundedCombination` and `TauCeti.isBoundedCombination_iff`: vectors expressible as
-  `Finsupp.linearCombination R v r` with `HasBoundedCoeffs S ν A d B r`.
-* `TauCeti.IsBoundedCombination.subst`: substitution of bounded combinations multiplies denominators
-  and bounds.
-* `TauCeti.IsBoundedCombination.map₂`, `MultilinearMap.isBoundedCombination`:
+* {forward}`TauCeti.HasBoundedCoeffs`: finitely supported coefficients supported in $`A` with
+  denominator $`d` into $`S` and $`\nu`-sum at most $`B` (with
+  {forward (full := TauCeti.HasBoundedCoeffs.zero)}`HasBoundedCoeffs.zero` and
+  {forward (full := TauCeti.HasBoundedCoeffs.add)}`HasBoundedCoeffs.add`).
+* {forward}`TauCeti.IsBoundedCombination` and {forward}`TauCeti.isBoundedCombination_iff`: vectors
+  expressible as {name}`Finsupp.linearCombination` applied to $`R`, $`v` and $`r` with
+  {forward_lean (ns := TauCeti)}`HasBoundedCoeffs S ν A d B r`.
+* {forward}`TauCeti.IsBoundedCombination.subst`: substitution of bounded combinations multiplies
+  denominators and bounds.
+* {forward}`TauCeti.IsBoundedCombination.map₂`, {forward}`MultilinearMap.isBoundedCombination`:
   bilinear and multilinear maps send bounded combinations to bounded combinations with multiplied
   denominators and bounds.
-* `TauCeti.IsBoundedCombination.smul_mem`: clearing `d` lands in any `S`-submodule containing `v`
-  on `A`.
+* {forward}`TauCeti.IsBoundedCombination.smul_mem`: clearing $`d` lands in any $`S`-submodule
+  containing $`v` on $`A`.
 
 ## References
 
-* Adapted from `New.Seesaw.IsAdmissibleCoeffs` and `New.Seesaw.IsAdmissibleCombination` in
-  `src/New/UpperBound/Seesaw/AdmissibleCombinations.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized from
-  `ℂ` with `integralAway n`, natural denominators `d : ℕ`, and `ℂ`-automorphism norms to an
-  arbitrary ring `R`, subring `S : Subring R`, family of `RingSeminorm R`, denominator `d : R`,
-  and arbitrary bilinear and multilinear maps.
+* Adapted from the source's admissible-coefficients predicate and the source's
+  admissible-combination predicate in
+  [src/New/UpperBound/Seesaw/AdmissibleCombinations.lean][AdmissibleCombinations] of grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized from $`\mathbb{C}` with $`\operatorname{integralAway}(n)`, natural denominators
+  $`d : \mathbb{N}`, and $`\mathbb{C}`-automorphism norms to an arbitrary ring $`R`, subring
+  $`S : \operatorname{Subring}(R)`, family of {name}`RingSeminorm` $`R`, denominator $`d : R`, and
+  arbitrary bilinear and multilinear maps.
+
+[AdmissibleCombinations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean
 -/
 
 public section
@@ -70,26 +100,29 @@ section Ring
 variable {R ι α Z Z' : Type*} [Ring R] [AddCommMonoid Z] [Module R Z]
   [AddCommMonoid Z'] [Module R Z']
 
-/-- Finitely supported coefficients `r : α →₀ R` supported in `A`, with `d * r x ∈ S` for all `x`,
-and `∑ x ∈ r.support, ν i (r x) ≤ B` for every ring seminorm `ν i`. -/
+/-- Finitely supported coefficients {lean}`r : α →₀ R` supported in {lean}`A`, with
+$`d \cdot r(x) \in S` for all $`x`, and $`\sum_{x \in \operatorname{support}(r)} \nu(i)(r(x)) \le B`
+for every ring seminorm $`\nu i`. -/
 structure HasBoundedCoeffs (S : Subring R) (ν : ι → RingSeminorm R) (A : Set α) (d : R) (B : ℝ)
     (r : α →₀ R) : Prop where
-  /-- Every point with a nonzero coefficient lies in `A`. -/
+  /-- Every point with a nonzero coefficient lies in {lean}`A`. -/
   support_subset : (r.support : Set α) ⊆ A
-  /-- Scaling every coefficient on the left by `d` lands in `S`. -/
+  /-- Scaling every coefficient on the left by {lean}`d` lands in {lean}`S`. -/
   mul_mem (x : α) : d * r x ∈ S
-  /-- For every seminorm `ν i`, the sum of `ν i (r x)` is at most `B`. -/
+  /-- For every seminorm {lean}`ν i`, the sum of $`\nu(i)(r(x))` is at most {lean}`B`. -/
   sum_le (i : ι) : r.sum (fun _ c ↦ ν i c) ≤ B
 
-/-- A vector `z : Z` is a bounded integral linear combination of `v : α → Z` over `A` with
-denominator `d` into `S` and `ν`-bound `B` if `z = Finsupp.linearCombination R v r` for some
-`r : α →₀ R` satisfying `HasBoundedCoeffs S ν A d B r`. -/
+/-- A vector $`z : Z` is a bounded integral linear combination of $`v : \alpha \to Z` over {lean}`A`
+with denominator {lean}`d` into {lean}`S` and {lean}`ν`-bound {lean}`B` if $`z =`
+{name}`Finsupp.linearCombination` applied to $`R`, $`v` and $`r` for some $`r : \alpha \to_0 R`
+satisfying {name}`HasBoundedCoeffs` for {lean}`S`, {lean}`ν`, {lean}`A`, {lean}`d`, {lean}`B`
+and $`r`. -/
 def IsBoundedCombination (S : Subring R) (ν : ι → RingSeminorm R) (v : α → Z) (A : Set α)
     (d : R) (B : ℝ) (z : Z) : Prop :=
   ∃ r : α →₀ R, HasBoundedCoeffs S ν A d B r ∧ z = Finsupp.linearCombination R v r
 
-/-- Characterization of `IsBoundedCombination` in terms of `HasBoundedCoeffs` and
-`Finsupp.linearCombination`. -/
+/-- Characterization of {name}`IsBoundedCombination` in terms of {name}`HasBoundedCoeffs` and
+{name}`Finsupp.linearCombination`. -/
 theorem isBoundedCombination_iff {S : Subring R} {ν : ι → RingSeminorm R} {v : α → Z}
     {A : Set α} {d : R} {B : ℝ} {z : Z} :
     IsBoundedCombination S ν v A d B z ↔
@@ -100,7 +133,8 @@ namespace HasBoundedCoeffs
 
 variable {S : Subring R} {ν : ι → RingSeminorm R} {A : Set α} {d : R} {B B' : ℝ} {r r' : α →₀ R}
 
-/-- Zero coefficients are bounded for every `B` that is nonnegative whenever `ι` is nonempty. -/
+/-- Zero coefficients are bounded for every {lean}`B` that is nonnegative whenever {lean}`ι` is
+nonempty. -/
 theorem zero (hB : ι → 0 ≤ B) : HasBoundedCoeffs S ν A d B (0 : α →₀ R) where
   support_subset := by simp
   mul_mem _ := by simp
@@ -134,14 +168,14 @@ theorem sum {β : Type*} {s : Finset β} {f : β → α →₀ R} {C : β → �
     exact (hf j (Finset.mem_insert_self j s)).add
       (ih fun k hk ↦ hf k (Finset.mem_insert_of_mem hk))
 
-/-- Reindexing the seminorm family along `e : κ → ι` (for instance restricting it to a subfamily)
-preserves bounded coefficients. -/
+/-- Reindexing the seminorm family along $`e : \kappa \to \iota` (for instance restricting it to a
+subfamily) preserves bounded coefficients. -/
 theorem comp (hr : HasBoundedCoeffs S ν A d B r) {κ : Type*} (e : κ → ι) :
     HasBoundedCoeffs S (ν ∘ e) A d B r :=
   ⟨hr.support_subset, hr.mul_mem, fun k ↦ hr.sum_le (e k)⟩
 
-/-- Monotonicity in the support set `A`, the denominator `d` (multiplied on the left by `k ∈ S`),
-and the bound `B`. -/
+/-- Monotonicity in the support set {lean}`A`, the denominator {lean}`d` (multiplied on the left by
+$`k \in S`), and the bound {lean}`B`. -/
 theorem mono (hr : HasBoundedCoeffs S ν A d B r) {A' : Set α} (hA : A ⊆ A')
     {k : R} (hk : k ∈ S) (hB : B ≤ B') :
     HasBoundedCoeffs S ν A' (k * d) B' r where
@@ -157,8 +191,8 @@ namespace IsBoundedCombination
 
 variable {S : Subring R} {ν : ι → RingSeminorm R} {v : α → Z} {A : Set α} {d : R} {B : ℝ} {z : Z}
 
-/-- Zero is a bounded integral combination for every `B` that is nonnegative whenever `ι` is
-nonempty. -/
+/-- Zero is a bounded integral combination for every {lean}`B` that is nonnegative whenever
+{lean}`ι` is nonempty. -/
 theorem zero (hB : ι → 0 ≤ B) : IsBoundedCombination S ν v A d B (0 : Z) :=
   ⟨0, .zero hB, by simp⟩
 
@@ -179,15 +213,17 @@ theorem sum {β : Type*} {s : Finset β} {f : β → Z} {C : β → ℝ}
   choose! r hr hf_eq using hf
   exact ⟨∑ j ∈ s, r j, .sum hr, by rw [map_sum]; exact Finset.sum_congr rfl hf_eq⟩
 
-/-- Reindexing the seminorm family along `e : κ → ι` (for instance restricting it to a subfamily)
-preserves bounded integral combinations. -/
+/-- Reindexing the seminorm family along $`e : \kappa \to \iota` (for instance restricting it to a
+subfamily) preserves bounded integral combinations. -/
 theorem comp (hz : IsBoundedCombination S ν v A d B z) {κ : Type*} (e : κ → ι) :
     IsBoundedCombination S (ν ∘ e) v A d B z :=
   let ⟨r, hr, hz⟩ := hz
   ⟨r, hr.comp e, hz⟩
 
-/-- A finite sum `∑ x ∈ s, c x • v x` is a bounded integral combination over `(s : Set α)` whenever
-each `d * c x ∈ S` and `∑ x ∈ s, ν i (c x) ≤ B` for every `i`. -/
+/-- A finite sum {lean}`∑ x ∈ s, c x • v x` is a bounded integral combination over
+{lean}`(s : Set α)` whenever each $`d \cdot c(x) \in S` and $`\sum_{x \in s} \nu(i)(c(x)) \le B` for
+every $`i`.
+-/
 theorem sum_smul {s : Finset α} {c : α → R} (hc : ∀ x ∈ s, d * c x ∈ S)
     (hB : ∀ i : ι, ∑ x ∈ s, ν i (c x) ≤ B) :
     IsBoundedCombination S ν v s d B (∑ x ∈ s, c x • v x) := by
@@ -200,8 +236,8 @@ theorem sum_smul {s : Finset α} {c : α → R} (hc : ∀ x ∈ s, d * c x ∈ S
   · exact (Finsupp.sum_indicator_index _ (by simp)).trans_le (hB i)
   · rw [Finsupp.linearCombination_apply, Finsupp.sum_indicator_index _ (by simp)]
 
-/-- A single scaled vector `c • v x` with `x ∈ A` is a bounded integral combination when
-`d * c ∈ S` and `ν i c ≤ B` for every `i`. -/
+/-- A single scaled vector {lean}`c • v x` with $`x \in A` is a bounded integral combination when
+$`d \cdot c \in S` and $`\nu i c \le B` for every $`i`. -/
 theorem smul_of_mem {c : R} {x : α} (hx : x ∈ A) (hc : d * c ∈ S) (hB : ∀ i : ι, ν i c ≤ B) :
     IsBoundedCombination S ν v A d B (c • v x) := by
   classical
@@ -210,28 +246,29 @@ theorem smul_of_mem {c : R} {x : α} (hx : x ∈ A) (hc : d * c ∈ S) (hB : ∀
   · by_cases hy : x = y <;> simp [hy, hc]
   · simpa using hB i
 
-/-- Each vector `v x` with `x ∈ A` is a bounded integral combination of bound `1` for any
-denominator `d ∈ S`, provided `ν i 1 ≤ 1` for every `i`. -/
+/-- Each vector {lean}`v x` with $`x \in A` is a bounded integral combination of bound $`1` for any
+denominator $`d \in S`, provided $`\nu i 1 \le 1` for every $`i`. -/
 theorem of_mem {x : α} (hx : x ∈ A) (hd : d ∈ S) (h1 : ∀ i : ι, ν i 1 ≤ 1) :
     IsBoundedCombination S ν v A d 1 (v x) := by
   simpa using smul_of_mem (S := S) (ν := ν) (v := v) (c := 1) hx (by simpa using hd) h1
 
-/-- Monotonicity in the support set `A`, the denominator `d` (multiplied on the left by `k ∈ S`),
-and the bound `B`. -/
+/-- Monotonicity in the support set {lean}`A`, the denominator {lean}`d` (multiplied on the left by
+$`k \in S`), and the bound {lean}`B`. -/
 theorem mono (hz : IsBoundedCombination S ν v A d B z) {A' : Set α} (hA : A ⊆ A')
     {k : R} (hk : k ∈ S) {B' : ℝ} (hB : B ≤ B') :
     IsBoundedCombination S ν v A' (k * d) B' z :=
   let ⟨r, hr, hz⟩ := hz
   ⟨r, hr.mono hA hk hB, hz⟩
 
-/-- A linear map `L : Z →ₗ[R] Z'` sends a bounded integral combination of `v` to one of `L ∘ v`
-with the same support set, denominator, and bound. -/
+/-- A linear map {lean}`L : Z →ₗ[R] Z'` sends a bounded integral combination of {lean}`v` to one of
+$`L \circ v` with the same support set, denominator, and bound. -/
 theorem map (hz : IsBoundedCombination S ν v A d B z) (L : Z →ₗ[R] Z') :
     IsBoundedCombination S ν (L ∘ v) A d B (L z) := by
   obtain ⟨r, hr, rfl⟩ := hz
   exact ⟨r, hr, Finsupp.apply_linearCombination R L v r⟩
 
-/-- Clearing the denominator `d` lands in every `S`-submodule `M` containing `v x` for `x ∈ A`. -/
+/-- Clearing the denominator {lean}`d` lands in every {lean}`S`-submodule {lean}`M` containing
+$`v(x)` for $`x \in A`. -/
 theorem smul_mem (hz : IsBoundedCombination S ν v A d B z) {M : Submodule S Z}
     (hv : ∀ x ∈ A, v x ∈ M) : d • z ∈ M := by
   obtain ⟨r, hr, rfl⟩ := hz
@@ -242,8 +279,8 @@ theorem smul_mem (hz : IsBoundedCombination S ν v A d B z) {M : Submodule S Z}
   have h := M.smul_mem (⟨d * r x, hr.mul_mem x⟩ : S) (hv x (hr.support_subset hx))
   rwa [Subring.smul_def] at h
 
-/-- Clearing the denominator `d`: if `ν i d ≤ C` for all `i`, then `d • z` is a bounded integral
-combination with denominator `1` and bound `C * B`. -/
+/-- Clearing the denominator {lean}`d`: if $`\nu i d \le C` for all $`i`, then $`d \cdot z` is a
+bounded integral combination with denominator $`1` and bound $`C \cdot B`. -/
 theorem denominator_smul (hz : IsBoundedCombination S ν v A d B z) {C : ℝ}
     (hC : ∀ i : ι, ν i d ≤ C) :
     IsBoundedCombination S ν v A 1 (C * B) (d • z) := by
@@ -257,8 +294,8 @@ theorem denominator_smul (hz : IsBoundedCombination S ν v A d B z) {C : ℝ}
 
 end IsBoundedCombination
 
-/-- With no seminorms and denominator `1`, the bounded integral combinations of `v` over `A` (for
-any bound `B`) are exactly the elements of the `S`-span of `v '' A`. -/
+/-- With no seminorms and denominator $`1`, the bounded integral combinations of {lean}`v` over
+{lean}`A` (for any bound {lean}`B`) are exactly the elements of the {lean}`S`-span of $`v '' A`. -/
 theorem isBoundedCombination_one_iff_mem_span [IsEmpty ι] {S : Subring R}
     {ν : ι → RingSeminorm R} {v : α → Z} {A : Set α} {B : ℝ} {z : Z} :
     IsBoundedCombination S ν v A 1 B z ↔ z ∈ Submodule.span S (v '' A) := by
@@ -295,10 +332,11 @@ namespace IsBoundedCombination
 
 variable {S : Subring R} {ν : ι → RingSeminorm R} {v : α → Z} {A : Set α} {d : R} {B : ℝ} {z : Z}
 
-/-- **Substitution.** If `z` is a bounded integral combination of `v` over `A` with denominator `d`
-and bound `B`, and each `v x` (`x ∈ A`) is a bounded integral combination of `v'` over `A'` with
-denominator `d'` and bound `B'`, then `z` is a bounded integral combination of `v'` over `A'` with
-denominator `k * (d * d')` (for any `k ∈ S`) and any bound `C ≥ B * max B' 0`. -/
+/-- *Substitution.* If {lean}`z` is a bounded integral combination of {lean}`v` over {lean}`A` with
+denominator {lean}`d` and bound {lean}`B`, and each $`v(x)` ($`x \in A`) is a bounded integral
+combination of {lean}`v'` over {lean}`A'` with denominator {lean}`d'` and bound {lean}`B'`, then
+{lean}`z` is a bounded integral combination of {lean}`v'` over {lean}`A'` with denominator
+$`k \cdot (d \cdot d')` (for any $`k \in S`) and any bound {lean}`C ≥ B * max B' 0`. -/
 theorem subst {v' : α' → Z} {A' : Set α'} {d' k : R} {B' C : ℝ}
     (hz : IsBoundedCombination S ν v A d B z)
     (hv : ∀ x ∈ A, IsBoundedCombination S ν v' A' d' B' (v x))
@@ -335,15 +373,16 @@ theorem subst {v' : α' → Z} {A' : Set α'} {d' k : R} {B' C : ℝ}
       Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.sum]
     exact Finset.sum_congr rfl fun x hx ↦ by rw [hv_eq x hx]
 
-/-- Substitution without loss: if each `v x` (`x ∈ A`) is a bounded integral combination of `v'`
-over `A'` with denominator `1` and bound `1`, then a bounded integral combination of `v` is one of
-`v'` with the same denominator and bound. -/
+/-- Substitution without loss: if each $`v(x)` ($`x \in A`) is a bounded integral combination of
+{lean}`v'` over {lean}`A'` with denominator $`1` and bound $`1`, then a bounded integral combination
+of {lean}`v` is one of {lean}`v'` with the same denominator and bound. -/
 theorem subst_one {v' : α' → Z} {A' : Set α'} (hz : IsBoundedCombination S ν v A d B z)
     (hv : ∀ x ∈ A, IsBoundedCombination S ν v' A' 1 1 (v x)) :
     IsBoundedCombination S ν v' A' d B z := by
   simpa using hz.subst hv S.one_mem (by simp)
 
-/-- Scaling by `c ∈ S` with `ν i c ≤ 1` for all `i` preserves bounded integral combinations. -/
+/-- Scaling by $`c \in S` with $`\nu i c \le 1` for all $`i` preserves bounded integral
+combinations. -/
 theorem smul (hz : IsBoundedCombination S ν v A d B z) {c : R} (hc : c ∈ S)
     (hν : ∀ i : ι, ν i c ≤ 1) :
     IsBoundedCombination S ν v A d B (c • z) :=
@@ -351,8 +390,9 @@ theorem smul (hz : IsBoundedCombination S ν v A d B z) {c : R} (hc : c ∈ S)
     rw [Function.comp_apply, LinearMap.lsmul_apply]
     exact smul_of_mem hx (by simpa using hc) hν
 
-/-- If each `v x` (`x ∈ A`) equals `c • v' y` for some `c ∈ S` with `∀ i, ν i c ≤ 1` and `y ∈ A'`,
-then a bounded integral combination of `v` is one of `v'` with the same denominator and bound. -/
+/-- If each $`v(x)` ($`x \in A`) equals $`c \cdot v' y` for some $`c \in S` with
+$`\forall i,\ \nu(i)(c) \le 1` and $`y \in A'`, then a bounded integral combination of {lean}`v` is
+one of {lean}`v'` with the same denominator and bound. -/
 theorem of_eq_smul {v' : α' → Z} {A' : Set α'} (hz : IsBoundedCombination S ν v A d B z)
     (hv : ∀ x ∈ A, ∃ c : R, c ∈ S ∧ (∀ i : ι, ν i c ≤ 1) ∧ ∃ y ∈ A', v x = c • v' y) :
     IsBoundedCombination S ν v' A' d B z := by
@@ -361,9 +401,9 @@ theorem of_eq_smul {v' : α' → Z} {A' : Set α'} (hz : IsBoundedCombination S 
   rw [hxy]
   exact smul_of_mem hy (by simpa using hc) hν
 
-/-- **Bilinear maps.** A bilinear map `b : Z →ₗ[R] Z' →ₗ[R] W` sends bounded integral combinations
-with denominators `d`, `d'` and bounds `B`, `B'` to a bounded integral combination over `A ×ˢ A'`
-with denominator `d * d'` and bound `B * B'`. -/
+/-- *Bilinear maps.* A bilinear map {lean}`b : Z →ₗ[R] Z' →ₗ[R] W` sends bounded integral
+combinations with denominators {lean}`d`, {lean}`d'` and bounds {lean}`B`, {lean}`B'` to a bounded
+integral combination over {lean}`A ×ˢ A'` with denominator $`d \cdot d'` and bound $`B \cdot B'`. -/
 theorem map₂ {v' : α' → Z'} {A' : Set α'} {d' : R} {B' : ℝ} {z' : Z'}
     (hz : IsBoundedCombination S ν v A d B z) (b : Z →ₗ[R] Z' →ₗ[R] W)
     (hz' : IsBoundedCombination S ν v' A' d' B' z') :
@@ -403,10 +443,10 @@ theorem map₂ {v' : α' → Z'} {A' : Set α'} {d' : R} {B' : ℝ} {z' : Z'}
 
 end IsBoundedCombination
 
-/-- **Multilinear maps.** A multilinear map `M : (Π k, F k) →ₘₗ[R] W` sends a finite family of
-bounded integral combinations with denominators `d k` and bounds `B k` to a bounded integral
-combination over `Set.univ.pi A` with denominator `∏ k, d k` and bound `∏ k, B k`, provided
-`ν i 1 ≤ 1` for every `i`. -/
+/-- *Multilinear maps.* A multilinear map {lean}`M : (Π k, F k) →ₘₗ[R] W` sends a finite family of
+bounded integral combinations with denominators $`d(k)` and bounds $`B(k)` to a bounded integral
+combination over {lean}`Set.univ.pi A` with denominator {lean}`∏ k, d k` and bound {lean}`∏ k, B k`,
+provided $`\nu i 1 \le 1` for every $`i`. -/
 theorem _root_.MultilinearMap.isBoundedCombination {S : Subring R} {ν : ι → RingSeminorm R}
     {κ : Type*} [Fintype κ]
     {α : κ → Type*} {F : κ → Type*} [∀ k, AddCommMonoid (F k)] [∀ k, Module R (F k)]

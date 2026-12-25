@@ -10,25 +10,28 @@ public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 public import TauCeti.RingTheory.LaurentSeries.Multiplication
 public import Mathlib.LinearAlgebra.DirectSum.Basis
 public import Mathlib.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent-series graded dimension
 
 For a bounded-below family of finite free modules over a ring satisfying the strong rank condition,
-`TauCeti.gradedDimensionSeries` records the ranks of its pieces as the coefficients of an
+{forward}`TauCeti.gradedDimensionSeries` records the ranks of its pieces as the coefficients of an
 integer Laurent series. Unlike Laurent-polynomial graded dimension, this allows infinitely
 many nonzero pieces, as occur in polynomial representations of quiver Hecke algebras.
 
-Raising degrees by `s` means replacing the piece at `d` by the old piece at `d - s`;
-it multiplies the series by the monomial of exponent `s`. The series is invariant under
+Raising degrees by $`s` means replacing the piece at $`d` by the old piece at $`d - s`;
+it multiplies the series by the monomial of exponent $`s`. The series is invariant under
 pointwise linear equivalences, additive on degreewise short exact sequences, and multiplicative
 for the ordinary total-degree tensor product over a commutative ring. Over a division ring
-with finite degree support it agrees with `TauCeti.gradedDimension`
+with finite degree support it agrees with {name}`TauCeti.gradedDimension`
 under the inclusion of Laurent polynomials into Laurent series.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2, for graded dimensions of polynomial and quiver Hecke modules.
 -/
 
@@ -83,7 +86,7 @@ theorem of_equiv (h : HasLaurentSeriesSupport R V) (e : ∀ d, V d ≃ₗ[R] W d
     let _ := hb d hd
     exact (e d).symm.injective.subsingleton
 
-/-- Raising every degree by `s` preserves Laurent-series support. -/
+/-- Raising every degree by {lean}`s` preserves Laurent-series support. -/
 theorem reindex_sub (h : HasLaurentSeriesSupport R V) (s : ℤ) :
     HasLaurentSeriesSupport R (fun d ↦ V (d - s)) := by
   obtain ⟨b, hb⟩ := h.boundedBelow
@@ -180,8 +183,8 @@ variable [Ring R] [∀ d, AddCommGroup (V d)] [∀ d, Module R (V d)]
 
 variable [Nontrivial R]
 
-/-- The integer Laurent series whose coefficient in degree `d` is the rank of `V d`.
-When the coefficient ring satisfies `StrongRankCondition`, these are the actual finite ranks
+/-- The integer Laurent series whose coefficient in degree $`d` is the rank of $`V(d)`.
+When the coefficient ring satisfies {name}`StrongRankCondition`, these are the actual finite ranks
 of the free pieces. -/
 noncomputable def gradedDimensionSeries (h : HasLaurentSeriesSupport R V) : LaurentSeries ℤ :=
   HahnSeries.ofSuppBddBelow (fun d ↦ (Module.finrank R (V d) : ℤ))
@@ -225,7 +228,7 @@ theorem gradedDimensionSeries_equiv (h : HasLaurentSeriesSupport R V)
   ext d
   simp only [coeff_gradedDimensionSeries, (e d).finrank_eq]
 
-/-- Raising all degrees by `s` multiplies graded dimension by the Laurent monomial `q^s`. -/
+/-- Raising all degrees by {lean}`s` multiplies graded dimension by the Laurent monomial $`q^s`. -/
 theorem gradedDimensionSeries_reindex_sub (h : HasLaurentSeriesSupport R V) (s : ℤ) :
     gradedDimensionSeries R (fun d ↦ V (d - s)) (h.reindex_sub s) =
       HahnSeries.single s 1 * gradedDimensionSeries R V h := by
@@ -284,7 +287,7 @@ variable [∀ d, AddCommGroup (V d)] [∀ d, Module R (V d)]
 variable {W : ℤ → Type w} [∀ d, AddCommGroup (W d)] [∀ d, Module R (W d)]
 
 /-- The graded dimension of the ordinary total-degree tensor product is the product of
-the graded dimensions. Its degree-`d` piece is `⨁ p, V p ⊗ W (d - p)`. -/
+the graded dimensions. Its degree-$`d` piece is $`\bigoplus p, V p \otimes W (d - p)`. -/
 theorem gradedDimensionSeries_tensorProduct (hV : HasLaurentSeriesSupport R V)
     (hW : HasLaurentSeriesSupport R W) :
     gradedDimensionSeries R (fun d ↦ ⨁ p : ℤ, V p ⊗[R] W (d - p)) (hV.tensorProduct hW) =

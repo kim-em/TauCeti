@@ -9,47 +9,55 @@ public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import TauCeti.LinearAlgebra.IntegralLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rationalizing an integral lattice form
 
-Let `L` be a full integral lattice in a rational vector space `V`. The carrier's canonical
-base-change equivalence identifies `V` with the scalar extension `ℚ ⊗[ℤ] L`. This file proves
-that this equivalence identifies the scalar extension of `L.integralForm` with the ambient rational
-form `L.form`.
+Let $`L` be a full integral lattice in a rational vector space $`V`. The carrier's canonical
+base-change equivalence identifies $`V` with the scalar extension
+$`\mathbb{Q} \otimes_{\mathbb{Z}} L`. This file proves that this equivalence identifies the scalar
+extension of the integral form $`\operatorname{integralForm}(L)` with the ambient rational form
+{name}`TauCeti.IntegralLattice.form` of $`L`.
 
-Conversely, an integral symmetric form on a finite free `ℤ`-module `M` defines an integral lattice
-in `ℚ ⊗[ℤ] M`. Its carrier consists exactly of the unit pure tensors `1 ⊗ₜ m`, so that
-`TensorProduct.unitTmulEquiv` identifies `M` with it, and its restricted integral form
-recovers the original form. Base-changing that carrier equivalence and then rationalizing is the
-identity on `ℚ ⊗[ℤ] M`; at the level of forms the two models are related by the isometries
-`rationalizationIsometry` and `carrierIsometry`.
+Conversely, an integral symmetric form on a finite free $`\mathbb{Z}`-module $`M` defines an
+integral lattice in $`\mathbb{Q} \otimes_{\mathbb{Z}} M`. Its carrier consists exactly of the unit
+pure tensors $`1 \otimes m`, so that {name}`TensorProduct.unitTmulEquiv` identifies $`M` with it,
+and its restricted integral form recovers the original form. Base-changing that carrier equivalence
+and then rationalizing is the identity on $`\mathbb{Q} \otimes_{\mathbb{Z}} M`; at the level of
+forms the two models are related by the isometries
+{forward (full := TauCeti.IntegralLattice.rationalizationIsometry)}`rationalizationIsometry` and
+{forward (full := TauCeti.IntegralLattice.ofIntegralForm.carrierIsometry)}`carrierIsometry`.
 
-Mathlib already supplies `LinearMap.BilinForm.baseChange`; the point here is to connect that
-abstract tensor-product construction to the embedded-carrier model used by integral lattices.
-The lattice `ofIntegralForm` is built from an arbitrary chosen basis of `M`, but no choice of basis
-appears in the resulting equivalences or in the equations characterizing them.
+Mathlib already supplies {name}`LinearMap.BilinForm.baseChange`; the point here is to connect that
+abstract tensor-product construction to the embedded-carrier model used by integral lattices. The
+lattice {forward (full := TauCeti.IntegralLattice.ofIntegralForm)}`ofIntegralForm` is built from an
+arbitrary chosen basis of $`M`, but no choice of basis appears in the resulting equivalences or in
+the equations characterizing them.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.form_rationalizationEquiv`: the base-changed integral form equals
-  the ambient form under the equivalence.
-* `TauCeti.IntegralLattice.rationalizationIsometry`: this equivalence is an isometry from
-  `L.integralForm.baseChange ℚ` to `L.form`.
-* `TauCeti.IntegralLattice.ofIntegralForm`: the integral lattice obtained by rationalizing an
-  abstract finite free integral form.
-* `TauCeti.IntegralLattice.mem_ofIntegralForm_carrier_iff`: its carrier consists exactly of the
-  unit pure tensors.
-* `TauCeti.IntegralLattice.ofIntegralForm.carrierEquiv`: the original module identified with the
-  embedded carrier.
-* `TauCeti.IntegralLattice.ofIntegralForm.carrierIsometry`: that equivalence as an isometry of
-  integral forms.
-* `TauCeti.IntegralLattice.ofIntegralForm.carrierEquiv_baseChange_trans_rationalizationEquiv`:
+* {forward}`TauCeti.IntegralLattice.form_rationalizationEquiv`: the base-changed integral form
+  equals the ambient form under the equivalence.
+* {forward}`TauCeti.IntegralLattice.rationalizationIsometry`: this equivalence is an isometry from
+  $`\operatorname{baseChange}_{\mathbb{Q}}(\operatorname{integralForm}(L))` to
+  {name}`TauCeti.IntegralLattice.form` of $`L`.
+* {forward}`TauCeti.IntegralLattice.ofIntegralForm`: the integral lattice obtained by rationalizing
+  an abstract finite free integral form.
+* {forward}`TauCeti.IntegralLattice.mem_ofIntegralForm_carrier_iff`: its carrier consists exactly of
+  the unit pure tensors.
+* {forward}`TauCeti.IntegralLattice.ofIntegralForm.carrierEquiv`: the original module identified
+  with the embedded carrier.
+* {forward}`TauCeti.IntegralLattice.ofIntegralForm.carrierIsometry`: that equivalence as an isometry
+  of integral forms.
+* {forward}`TauCeti.IntegralLattice.ofIntegralForm.carrierEquiv_baseChange_trans_rationalizationEquiv`:
   base-changing the carrier equivalence and then rationalizing is the identity.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -104,8 +112,8 @@ section AbstractIntegralForm
 
 variable {M : Type u} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M]
 
-/-- Rationalizing an integral symmetric form on a finite free `ℤ`-module produces an integral
-lattice in its scalar extension to `ℚ`. -/
+/-- Rationalizing an integral symmetric form on a finite free $`\mathbb{Z}`-module produces an
+integral lattice in its scalar extension to $`\mathbb{Q}`. -/
 noncomputable def ofIntegralForm (B : LinearMap.BilinForm ℤ M) (hB : B.IsSymm) :
     IntegralLattice (ℚ ⊗[ℤ] M) :=
   ofBasis ((Module.Free.chooseBasis ℤ M).baseChange ℚ) (B.baseChange ℚ)
@@ -117,7 +125,8 @@ noncomputable def ofIntegralForm (B : LinearMap.BilinForm ℤ M) (hB : B.IsSymm)
       simp only [one_mul, Int.smul_one_eq_cast, Submodule.mem_one]
       exact ⟨B (Module.Free.chooseBasis ℤ M i) (Module.Free.chooseBasis ℤ M j), by simp⟩
 
-/-- The ambient rational form of a rationalized integral form is the base change to `ℚ`. -/
+/-- The ambient rational form of a rationalized integral form is the base change to $`\mathbb{Q}`.
+-/
 @[simp]
 theorem ofIntegralForm_form (B : LinearMap.BilinForm ℤ M) (hB : B.IsSymm) :
     (ofIntegralForm B hB).form = B.baseChange ℚ :=
@@ -139,8 +148,8 @@ theorem mem_ofIntegralForm_carrier_iff (B : LinearMap.BilinForm ℤ M) (hB : B.I
 namespace ofIntegralForm
 
 /-- The abstract integral module is canonically equivalent to the carrier of its rationalized
-integral lattice: this is `TensorProduct.unitTmulEquiv` read through
-`ofIntegralForm_carrier`. -/
+integral lattice: this is {name}`TensorProduct.unitTmulEquiv` read through
+{name}`ofIntegralForm_carrier`. -/
 noncomputable def carrierEquiv (B : LinearMap.BilinForm ℤ M) (hB : B.IsSymm) :
     M ≃ₗ[ℤ] ofIntegralForm B hB :=
   (TensorProduct.unitTmulEquiv ℤ ℚ M).trans
@@ -208,8 +217,8 @@ theorem rationalizationEquiv_baseChange_carrierEquiv
       coe_carrierEquiv_apply]
     exact (tmul_eq_smul_one_tmul q m).symm
 
-/-- The bundled form of `rationalizationEquiv_baseChange_carrierEquiv`: base-changing the carrier
-equivalence and then rationalizing is the identity on the original rationalization. -/
+/-- The bundled form of {name}`rationalizationEquiv_baseChange_carrierEquiv`: base-changing the
+carrier equivalence and then rationalizing is the identity on the original rationalization. -/
 theorem carrierEquiv_baseChange_trans_rationalizationEquiv
     (B : LinearMap.BilinForm ℤ M) (hB : B.IsSymm) :
     (LinearEquiv.baseChange ℤ ℚ M (ofIntegralForm B hB) (carrierEquiv B hB)).trans

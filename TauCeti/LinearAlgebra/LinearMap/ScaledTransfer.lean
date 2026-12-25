@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Transferring endomorphisms up to scalar multiples
 
@@ -23,9 +25,10 @@ open Submodule
 
 namespace LinearMap
 
-/-- If `F` transfers `T` to the span of the operators in `S` up to `c`, and `G` transfers each
-operator in `S` to the span of the operators in `U` up to `d`, then `G ∘ F` transfers `T` up to
-`d * c`. The operators in either set need not commute. -/
+/-- If {lean}`F` transfers {lean}`T` to the span of the operators in {lean}`S` up to {lean}`c`, and
+{lean}`G` transfers each operator in {lean}`S` to the span of the operators in {lean}`U` up to
+{lean}`d`, then $`G \circ F` transfers {lean}`T` up to $`d \cdot c`. The operators in either set
+need not commute. -/
 theorem mul_smul_comp_mem_span_of_smul_comp_mem_span
     {R V W X : Type*} [CommSemiring R] [AddCommMonoid V] [AddCommMonoid W] [AddCommMonoid X]
     [Module R V] [Module R W] [Module R X]
@@ -47,9 +50,10 @@ theorem mul_smul_comp_mem_span_of_smul_comp_mem_span
   simpa only [P, LinearMap.smul_apply, compRight_apply, comp_smul, smul_smul, comp_assoc] using
     hm (mem_map_of_mem (f := P) hF)
 
-/-- Transfer a distinguished operator through a succession of linear maps, clearing one scalar
-at each step. `C j` is the composite of the first `j` maps; only the maps up to `C n` matter.
-Each step can have its own family of available endomorphisms and its own scalar. -/
+/-- Transfer a distinguished operator through a succession of linear maps, clearing one scalar at
+each step. {lean}`C` applied to $`j` is the composite of the first $`j` maps; only the maps up to
+{lean}`C n` matter. Each step can have its own family of available endomorphisms and its own scalar.
+-/
 theorem prod_smul_comp_mem_span_of_smul_comp_mem_span
     {R : Type*} [CommSemiring R] {V : ℕ → Type*} [∀ j, AddCommMonoid (V j)]
     [∀ j, Module R (V j)] {n : ℕ}

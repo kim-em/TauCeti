@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational form invariants of an integral lattice
@@ -23,16 +26,17 @@ the regular-form invariants used in local and global classification.
 
 ## Main definition
 
-* `TauCeti.IntegralLattice.rationalFormClass`: the regular-form class of the ambient norm form.
+* {forward}`TauCeti.IntegralLattice.rationalFormClass`: the regular-form class of the ambient norm
+  form.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.discr_rationalFormClass`: the discriminant of the rational form is the
-  square class of the lattice determinant.
-* `TauCeti.IntegralLattice.signedDiscr_rationalFormClass`: the signed discriminant includes the
-  standard rank-dependent sign.
-* `TauCeti.IntegralLattice.Isometry.rationalFormClass_eq`: integral-lattice isometries preserve
-  the rational form class.
+* {forward}`TauCeti.IntegralLattice.discr_rationalFormClass`: the discriminant of the rational form
+  is the square class of the lattice determinant.
+* {forward}`TauCeti.IntegralLattice.signedDiscr_rationalFormClass`: the signed discriminant includes
+  the standard rank-dependent sign.
+* {forward}`TauCeti.IntegralLattice.Isometry.rationalFormClass_eq`: integral-lattice isometries
+  preserve the rational form class.
 -/
 
 public section

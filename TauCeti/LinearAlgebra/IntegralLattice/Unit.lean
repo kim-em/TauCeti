@@ -10,39 +10,44 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Level
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard unit integral lattice
 
-For a finite index type `ι`, the lattice `unitLattice ι` is the standard lattice
-`I_ι = ℤ^ι` in `ℚ^ι`, with the dot-product form.  Its Gram matrix in the standard basis
-is the identity matrix.  Consequently it is positive definite, unimodular, and has determinant
-and discriminant one.  It is odd whenever `ι` is nonempty, and its signature is
-`(#ι, 0, 0)`.
+For a finite index type $`\iota`, the lattice $`\operatorname{unitLattice}(\iota)` is the standard
+lattice $`I_{\iota} = \mathbb{Z}^{\iota}` in $`\mathbb{Q}^{\iota}`, with the dot-product form. Its
+Gram matrix in the standard basis is the identity matrix. Consequently it is positive definite,
+unimodular, and has determinant and discriminant one. It is odd whenever $`\iota` is nonempty, and
+its signature is $`(\#\iota, 0, 0)`.
 
-The lattices `I_n` are the basic odd unimodular lattices: they serve as the standard comparison
+The lattices $`I_n` are the basic odd unimodular lattices: they serve as the standard comparison
 objects in integral-lattice calculations, for instance as the odd positive definite unimodular
-lattices against which even lattices such as `E_8` are contrasted.
+lattices against which even lattices such as $`E_8` are contrasted.
 
-The empty-index case is retained: `I_∅` is the rank-zero even unimodular lattice.  This is why
-the parity and level results below separate empty and nonempty index types.
+The empty-index case is retained: $`I_{\emptyset}` is the rank-zero even unimodular lattice. This is
+why the parity and level results below separate empty and nonempty index types.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.unitLattice`: the standard lattice `ℤ^ι` with identity Gram matrix.
-* `TauCeti.IntegralLattice.unitLatticeBasis`: its standard integral basis.
-* `TauCeti.IntegralLattice.unitLattice_signature`: its signature is `(#ι, 0, 0)`.
-* `TauCeti.IntegralLattice.isUnimodular_unitLattice`: `I_ι` is unimodular.
-* `TauCeti.IntegralLattice.isEven_unitLattice_iff`: `I_ι` is even exactly in rank zero.
-* `TauCeti.IntegralLattice.level_unitLattice`: a nonzero-rank `I_ι` has level two.
-* `TauCeti.IntegralLattice.isCharacteristicVector_sum_unitLatticeBasis`: the all-ones vector is a
-  characteristic vector of `I_ι`.
-* `TauCeti.IntegralLattice.integralNorm_sum_unitLatticeBasis`: the all-ones vector of `I_ι` has
-  norm `#ι`.
+* {forward}`TauCeti.IntegralLattice.unitLattice`: the standard lattice $`\mathbb{Z}^{\iota}` with
+  identity Gram matrix.
+* {forward}`TauCeti.IntegralLattice.unitLatticeBasis`: its standard integral basis.
+* {forward}`TauCeti.IntegralLattice.unitLattice_signature`: its signature is $`(\#\iota, 0, 0)`.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_unitLattice`: $`I_{\iota}` is unimodular.
+* {forward}`TauCeti.IntegralLattice.isEven_unitLattice_iff`: $`I_{\iota}` is even exactly in rank
+  zero.
+* {forward}`TauCeti.IntegralLattice.level_unitLattice`: a nonzero-rank $`I_{\iota}` has level two.
+* {forward}`TauCeti.IntegralLattice.isCharacteristicVector_sum_unitLatticeBasis`: the all-ones
+  vector is a characteristic vector of $`I_{\iota}`.
+* {forward}`TauCeti.IntegralLattice.integralNorm_sum_unitLatticeBasis`: the all-ones vector of
+  $`I_{\iota}` has norm $`\#\iota`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -60,8 +65,8 @@ variable (ι : Type u)
 variable [Fintype ι]
 
 open Classical in
-/-- The standard unit lattice `I_ι`: the integer coordinate lattice `ℤ^ι` inside `ℚ^ι`,
-with the dot-product form and identity Gram matrix. -/
+/-- The standard unit lattice $`I_{\iota}`: the integer coordinate lattice $`\mathbb{Z}^{\iota}`
+inside $`\mathbb{Q}^{\iota}`, with the dot-product form and identity Gram matrix. -/
 noncomputable def unitLattice : IntegralLattice (ι → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ ι) 1 Matrix.isSymm_one
 
@@ -118,17 +123,18 @@ theorem unitLattice_norm_apply (x : ι → ℚ) :
   ring
 
 open Classical in
-/-- The coordinate vectors form the standard integral basis of `I_ι`. -/
+/-- The coordinate vectors form the standard integral basis of $`I_{\iota}`. -/
 noncomputable def unitLatticeBasis : Basis ι ℤ (unitLattice ι) :=
   ofGramMatrix.basis (Pi.basisFun ℚ ι) 1 Matrix.isSymm_one
 
-/-- The standard integral basis vector has the corresponding unit coordinate vector in `ℚ^ι`. -/
+/-- The standard integral basis vector has the corresponding unit coordinate vector in
+$`\mathbb{Q}^{\iota}`. -/
 @[simp]
 theorem coe_unitLatticeBasis_apply (i : ι) :
     (unitLatticeBasis ι i : ι → ℚ) = Pi.basisFun ℚ ι i :=
   ofGramMatrix.coe_basis _ _ _ i
 
-/-- The coordinate vector `eᵢ` lies in the standard unit lattice. -/
+/-- The coordinate vector $`e_i` lies in the standard unit lattice. -/
 theorem single_one_mem_unitLattice_carrier [DecidableEq ι] (i : ι) :
     Pi.single i (1 : ℚ) ∈ (unitLattice ι).carrier :=
   (mem_unitLattice_carrier_iff ι _).2 fun j ↦ ⟨(Pi.single i 1 : ι → ℤ) j, by simp [Pi.single_apply]⟩
@@ -140,14 +146,14 @@ theorem gramMatrix_unitLatticeBasis [DecidableEq ι] :
   unfold unitLattice unitLatticeBasis
   convert gramMatrix_ofGramMatrix (Pi.basisFun ℚ ι) 1 Matrix.isSymm_one
 
-/-- The standard integral basis of `I_ι` is orthonormal. -/
+/-- The standard integral basis of $`I_{\iota}` is orthonormal. -/
 @[simp]
 theorem integralForm_unitLatticeBasis [DecidableEq ι] (i j : ι) :
     (unitLattice ι).integralForm (unitLatticeBasis ι i) (unitLatticeBasis ι j) =
       if i = j then 1 else 0 := by
   rw [← gramMatrix_apply, gramMatrix_unitLatticeBasis, Matrix.one_apply]
 
-/-- The rank of `I_ι` is the cardinality of its index type. -/
+/-- The rank of $`I_{\iota}` is the cardinality of its index type. -/
 @[simp]
 theorem finrank_unitLattice : Module.finrank ℤ (unitLattice ι) = Fintype.card ι := by
   rw [(unitLattice ι).finrank_carrier]
@@ -177,7 +183,7 @@ theorem isPosDef_unitLattice : (unitLattice ι).IsPosDef := by
   rw [Matrix.map_one Int.cast Int.cast_zero Int.cast_one]
   exact Matrix.PosDef.one
 
-/-- The standard unit lattice has signature `(#ι, 0, 0)`. -/
+/-- The standard unit lattice has signature $`(\#\iota, 0, 0)`. -/
 @[simp]
 theorem unitLattice_signature :
     (unitLattice ι).signature = (Fintype.card ι, 0, 0) := by
@@ -240,8 +246,8 @@ theorem level_unitLattice [Nonempty ι] : (unitLattice ι).level = 2 := by
   rw [(isUnimodular_unitLattice ι).level_eq_two_iff]
   exact not_isEven_unitLattice ι
 
-/-- **The all-ones vector is characteristic for `I_ι`:** `∑ i, unitLatticeBasis ι i` pairs with
-every vector of `I_ι` to its norm modulo `2`. -/
+/-- *The all-ones vector is characteristic for $`I_{\iota}`:* {lean}`∑ i, unitLatticeBasis ι i`
+pairs with every vector of $`I_{\iota}` to its norm modulo $`2`. -/
 theorem isCharacteristicVector_sum_unitLatticeBasis :
     (unitLattice ι).IsCharacteristicVector (∑ i, unitLatticeBasis ι i) := by
   classical
@@ -250,7 +256,7 @@ theorem isCharacteristicVector_sum_unitLatticeBasis :
       (unitLatticeBasis ι)]
   simp
 
-/-- The all-ones vector of `I_ι` has norm `#ι`. -/
+/-- The all-ones vector of $`I_{\iota}` has norm $`\#\iota`. -/
 @[simp]
 theorem integralNorm_sum_unitLatticeBasis :
     (unitLattice ι).integralNorm (∑ i, unitLatticeBasis ι i) = Fintype.card ι := by

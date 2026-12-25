@@ -10,33 +10,37 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's method for Gram matrices over an adically complete ring
 
-Let `R` be `π`-adically complete and let `G` be a symmetric matrix over `R` admitting a matrix
-`H = H₀ + H₀ᵀ` with `G * H = π ^ j • 1`. This file proves that a matrix `A` with
-`G - A = π ^ (j + 1) • (D + Dᵀ)` is congruent to `G` by a matrix `U ≡ 1` modulo `π`, that is
-`Uᵀ * A * U = G` (`Matrix.exists_transpose_mul_mul_eq_of_sub_eq`). This is the matrix form of the
-statement that an approximate isometry out of a bilinear form is congruent modulo `π` to an exact
-one (`LinearMap.BilinForm.IsSymm.exists_isometry_of_dvd_sub`).
+Let $`R` be $`\pi`-adically complete and let $`G` be a symmetric matrix over $`R` admitting a matrix
+$`H = H_0 + H_0^T` with $`G \cdot H = \pi^j \cdot 1`. This file proves that a matrix $`A` with
+$`G - A = \pi^{j + 1} \cdot (D + D^T)` is congruent to $`G` by a matrix $`U \equiv 1` modulo $`\pi`,
+that is $`U^T \cdot A \cdot U = G` ({forward}`Matrix.exists_transpose_mul_mul_eq_of_sub_eq`). This
+is the matrix form of the statement that an approximate isometry out of a bilinear form is congruent
+modulo $`\pi` to an exact one
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.AdicComplete")}`LinearMap.BilinForm.IsSymm.exists_isometry_of_dvd_sub`).
 
 ## Main results
 
-* `Matrix.exists_transpose_mul_mul_eq_of_sub_eq`: Newton's method for Gram matrices.
+* {forward}`Matrix.exists_transpose_mul_mul_eq_of_sub_eq`: Newton's method for Gram matrices.
 
 ## Implementation notes
 
-If `G - Uᵀ A U = π ^ (j + k) • (D + Dᵀ)` with `k ≥ 1`, then replacing `U` by
-`U * (1 + π ^ k • (H * D))` cancels the error to first order, and the new error has the same shape
-with `k + 1` in place of `k`. The corrections converge `π`-adically. Recording the error as
-`D + Dᵀ`, rather than as a symmetric matrix, is what makes the iteration work when `2` is not a
-unit.
+If $`G - U^T A U = \pi^{j + k} \cdot (D + D^T)` with $`k \ge 1`, then replacing $`U` by
+$`U \cdot (1 + \pi^k \cdot (H \cdot D))` cancels the error to first order, and the new error has the
+same shape with $`k + 1` in place of $`k`. The corrections converge $`\pi`-adically. Recording the
+error as $`D + D^T`, rather than as a symmetric matrix, is what makes the iteration work when $`2`
+is not a unit.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
 -/
 
 public section
@@ -47,9 +51,10 @@ namespace Matrix
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- **The Newton step.** Let `G` be symmetric with `G * H = π ^ j • 1`, where `H = H₀ + H₀ᵀ`. If a
-matrix differs from `G` by `π ^ (j + k) • (D + Dᵀ)`, then its congruence by
-`1 + π ^ k • (H * D)` differs from `G` by `π ^ (j + 2 * k) • (P + Pᵀ)` for an explicit `P`. -/
+/-- *The Newton step.* Let {lean}`G` be symmetric with $`G \cdot H = \pi^j \cdot 1`, where
+$`H = H_0 + H_0^T`. If a matrix differs from {lean}`G` by $`\pi^{j + k} \cdot (D + D^T)`, then its
+congruence by $`1 + \pi^k \cdot (H \cdot D)` differs from {lean}`G` by
+$`\pi^{j + 2 \cdot k} \cdot (P + P^T)` for an explicit $`P`. -/
 private theorem sub_transpose_one_add_mul_mul_one_add_eq (π : R) (j k : ℕ) {G H₀ D : Matrix n n R}
     (hG : G.IsSymm) (hGH : G * (H₀ + H₀ᵀ) = π ^ j • 1) :
     G - (1 + π ^ k • ((H₀ + H₀ᵀ) * D))ᵀ * (G - π ^ (j + k) • (D + Dᵀ)) *
@@ -76,9 +81,9 @@ private theorem sub_transpose_one_add_mul_mul_one_add_eq (π : R) (j k : ℕ) {G
   module
 
 omit [DecidableEq n] in
-/-- **Limit of the Newton iterates.** If `U` agrees with `X m` modulo `π ^ m` for every `m`, and
-the error `G - (X m)ᵀ A (X m)` is `π ^ (j + m + 1) • (Y m + (Y m)ᵀ)`, then `Uᵀ * A * U = G` in a
-`π`-adically separated ring. -/
+/-- *Limit of the Newton iterates.* If {lean}`U` agrees with $`X(m)` modulo $`\pi^m` for every $`m`,
+and the error $`G - (X m)^T A (X m)` is $`\pi^{j + m + 1} \cdot (Y m + (Y m)^T)`, then
+$`U^T \cdot A \cdot U = G` in a {lean}`π`-adically separated ring. -/
 private theorem transpose_mul_mul_eq_of_forall_pow_dvd_sub (π : R) [IsHausdorff (Ideal.span {π}) R]
     {j : ℕ} {G A U : Matrix n n R} {X Y : ℕ → Matrix n n R}
     (hU : ∀ m i i', π ^ m ∣ U i i' - X m i i')
@@ -103,9 +108,10 @@ private theorem transpose_mul_mul_eq_of_forall_pow_dvd_sub (π : R) [IsHausdorff
   rw [hdiff]
   exact ⟨_, rfl⟩
 
-/-- **Newton's method for Gram matrices.** Let `R` be `π`-adically complete, let `G` be symmetric,
-and let `H₀` satisfy `G * (H₀ + H₀ᵀ) = π ^ j • 1`. If `G - A = π ^ (j + 1) • (D + Dᵀ)`, then
-`Uᵀ * A * U = G` for some `U ≡ 1` modulo `π`. -/
+/-- *Newton's method for Gram matrices.* Let {lean}`R` be {lean}`π`-adically complete, let {lean}`G`
+be symmetric, and let {lean}`H₀` satisfy $`G \cdot (H_0 + H_0^T) = \pi^j \cdot 1`. If
+$`G - A = \pi^{j + 1} \cdot (D + D^T)`, then $`U^T \cdot A \cdot U = G` for some $`U \equiv 1`
+modulo {lean}`π`. -/
 theorem exists_transpose_mul_mul_eq_of_sub_eq (π : R) [IsAdicComplete (Ideal.span {π}) R]
     {j : ℕ} {G A H₀ D : Matrix n n R} (hG : G.IsSymm) (hGH : G * (H₀ + H₀ᵀ) = π ^ j • 1)
     (hA : G - A = π ^ (j + 1) • (D + Dᵀ)) :

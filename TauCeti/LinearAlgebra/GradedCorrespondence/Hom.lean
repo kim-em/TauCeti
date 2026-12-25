@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.GradedCorrespondence.Basic
 public import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Morphisms of homogeneous correspondences
 
@@ -23,13 +25,16 @@ Total lifts and total transfers, which vanish on inadmissible pieces, are natura
 comparison kills the images of inadmissible source pieces, in particular when it reflects
 admissible degrees.
 
-The component formulas use `DirectSum.decompose_map_eq_sum` and Tau Ceti's
-`DirectSum.map_decompose_shift` for arbitrary and injective regradings, respectively.
+The component formulas use {name}`DirectSum.decompose_map_eq_sum` and Tau Ceti's
+{name}`DirectSum.map_decompose_shift` for arbitrary and injective regradings, respectively.
 No additive structure on the degree types is needed for these linear constructions.
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/Hom.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/Hom.lean][Hom] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Hom]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/Hom.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -63,9 +68,9 @@ structure Hom (C : GradedCorrespondence (B := B) 𝒰 𝒱 I J)
   left_comm : left.comp C.left = D.left.comp middle
   /-- The right square commutes. -/
   right_comm : right.comp C.right = D.right.comp middle
-  /-- The left map preserves homogeneous pieces along `σ`. -/
+  /-- The left map preserves homogeneous pieces along {lean}`σ`. -/
   left_mem : ∀ i x, x ∈ 𝒰 i → left x ∈ 𝒰' (σ i)
-  /-- The right map preserves homogeneous pieces along `τ`. -/
+  /-- The right map preserves homogeneous pieces along {lean}`τ`. -/
   right_mem : ∀ j x, x ∈ 𝒱 j → right x ∈ 𝒱' (τ j)
   /-- Left admissible degrees remain admissible. -/
   admissible_left : Set.MapsTo σ I I'
@@ -226,7 +231,7 @@ theorem middle_liftLeftTotal (f : Hom C D σ τ)
 
 /-- Reflecting admissible degrees is sufficient for naturality of total lifts.
 No injectivity of either degree map or coefficient map is required. Applying this
-to `f.symm` gives the right-lift comparison. -/
+to {lean}`f.symm` gives the right-lift comparison. -/
 theorem middle_comp_liftLeftTotal_of_reflects_admissible (f : Hom C D σ τ)
     (hI : ∀ i, σ i ∈ I' → i ∈ I) :
     f.middle.comp C.liftLeftTotal = D.liftLeftTotal.comp f.left := by
@@ -268,7 +273,7 @@ variable [DecidableEq κ] [DecidableEq κ']
   [DirectSum.Decomposition 𝒱] [DirectSum.Decomposition 𝒱']
 
 open Classical in
-/-- Transfer naturality under regrading. Every source output degree mapping to `j'`
+/-- Transfer naturality under regrading. Every source output degree mapping to {lean}`j'`
 contributes, including when several degrees merge. Only the input's finite output
 support is summed; no finiteness of a degree fiber is required. -/
 theorem transfer_map_eq_sum (f : Hom C D σ τ) (i : I) (a : 𝒰 i) (j' : κ') :

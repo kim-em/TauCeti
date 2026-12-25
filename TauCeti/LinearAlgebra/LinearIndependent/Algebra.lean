@@ -10,14 +10,16 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Lifting linear independence by expanding coefficients
 
-Suppose the image of a scalar semiring `S` in an algebra `A` lies in the `R`-span of a family `γ`,
-and let `β` be a family in an `A`-module `M`. If the products `γ m • β i` are linearly independent
-over `R`, then `β` is linearly independent over `S`, provided `S` acts faithfully on `A`. This
-reduces independence over `S` to independence over `R` by expanding the coefficients in the
-spanning family.
+Suppose the image of a scalar semiring $`S` in an algebra $`A` lies in the $`R`-span of a family
+$`\gamma`, and let $`\beta` be a family in an $`A`-module $`M`. If the products
+$`\gamma m \cdot \beta i` are linearly independent over $`R`, then $`\beta` is linearly independent
+over $`S`, provided $`S` acts faithfully on $`A`. This reduces independence over $`S` to
+independence over $`R` by expanding the coefficients in the spanning family.
 -/
 
 public section
@@ -26,9 +28,10 @@ namespace LinearIndependent
 
 open Finsupp
 
-/-- If every element of `S` is an `R`-linear combination of a family `γ` in `A`, and the
-products `γ m • β i` are linearly independent over `R`, then `β` is linearly independent over `S`.
-The scalar map from `S` to `A` must be injective. -/
+/-- If every element of {lean}`S` is an {lean}`R`-linear combination of a family {lean}`γ` in
+{lean}`A`, and the products $`\gamma m \cdot \beta i` are linearly independent over {lean}`R`, then
+{lean}`β` is linearly independent over {lean}`S`. The scalar map from {lean}`S` to {lean}`A` must be
+injective. -/
 theorem of_smul_of_algebraMap_mem_span {R S A M : Type*} [Semiring R] [CommSemiring S]
     [Semiring A] [Algebra S A] [FaithfulSMul S A] [AddCommMonoid M] [Module A M] [Module S M]
     [IsScalarTower S A M] [Module R A] [Module R M] [IsScalarTower R A M]

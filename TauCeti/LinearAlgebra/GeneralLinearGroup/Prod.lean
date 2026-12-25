@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in the general linear group
@@ -16,8 +19,10 @@ compatibility with the group operations.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.prodMap`: the componentwise product of two linear automorphisms.
-* `LinearMap.GeneralLinearGroup.prodMap_apply`: the product automorphism acts componentwise.
+* {forward}`LinearMap.GeneralLinearGroup.prodMap`: the componentwise product of two linear
+  automorphisms.
+* {forward}`LinearMap.GeneralLinearGroup.prodMap_apply`: the product automorphism acts
+  componentwise.
 -/
 
 public section
@@ -34,7 +39,7 @@ def prodMap (g : GeneralLinearGroup K V) (h : GeneralLinearGroup K W) :
     GeneralLinearGroup K (V × W) :=
   LinearMap.GeneralLinearGroup.ofLinearEquiv (g.toLinearEquiv.prodCongr h.toLinearEquiv)
 
-/-- The endomorphism underlying a product-map automorphism is `LinearMap.prodMap`. -/
+/-- The endomorphism underlying a product-map automorphism is {name}`LinearMap.prodMap`. -/
 theorem coe_prodMap (g : GeneralLinearGroup K V) (h : GeneralLinearGroup K W) :
     (prodMap g h : Module.End K (V × W)) =
       (g : Module.End K V).prodMap (h : Module.End K W) :=

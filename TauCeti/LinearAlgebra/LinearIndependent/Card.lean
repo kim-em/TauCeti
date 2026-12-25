@@ -9,13 +9,16 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting linearly independent families in finite vector spaces
 
-`TauCeti.natCard_linearIndependent` extends Mathlib's `card_linearIndependent` to arbitrary finite
-index types and all family lengths. This counts independent rows even when a matrix has too many
-rows to have full row rank.
+{forward}`TauCeti.natCard_linearIndependent` extends Mathlib's {name}`card_linearIndependent` to
+arbitrary finite index types and all family lengths. This counts independent rows even when a matrix
+has too many rows to have full row rank.
 -/
 
 public section
@@ -24,9 +27,9 @@ namespace TauCeti
 
 open Module
 
-/-- The number of independent families indexed by a finite type of size `k` in a finite
-`n`-dimensional vector space over a division ring of order `q` is `∏_{i<k} (q^n - q^i)`,
-including zero for `n < k`. -/
+/-- The number of independent families indexed by a finite type of size $`k` in a finite
+$`n`-dimensional vector space over a division ring of order $`q` is $`\prod_{i<k} (q^n - q^i)`,
+including zero for $`n < k`. -/
 theorem natCard_linearIndependent (K V : Type*) [DivisionRing K] [Finite K]
     [AddCommGroup V] [Module K V] [Finite V] (ι : Type*) [Finite ι] :
     Nat.card {s : ι → V // LinearIndependent K s} =

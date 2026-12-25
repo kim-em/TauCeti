@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence in products
 
-Over a domain `R`, the vectors `(1, c)` and `v` of `R × R` are linearly independent exactly when
-the determinant `v.2 - c * v.1` is nonzero (`TauCeti.linearIndependent_pair_mk_one_iff`).
+Over a domain $`R`, the vectors $`(1, c)` and $`v` of $`R \times R` are linearly independent exactly
+when the determinant $`v_2 - c \cdot v_1` is nonzero
+({forward}`TauCeti.linearIndependent_pair_mk_one_iff`).
 
-Over a semiring `K`, a family `u : Option J → V × W`, with `V` a cancellative semimodule, is
-linearly independent when its values at `some i` are `(eᵢ, 0)` for a linearly independent
-family `e`, and scalar multiplication on the second coordinate of its value at `none` is injective
-(`LinearIndependent.option_prod`): adjoining a vector with a new coordinate keeps a family
-independent.
+Over a semiring $`K`, a family $`u` of type {forward_lean}`Option J → V × W`, with $`V` a
+cancellative semimodule, is linearly independent when its values at {forward_lean}`some i` are
+$`(e_i, 0)` for a linearly independent family $`e`, and scalar multiplication on the second
+coordinate of its value at {name}`none` is injective ({forward}`LinearIndependent.option_prod`):
+adjoining a vector with a new coordinate keeps a family independent.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Over a domain `R`, the vectors `(1, c)` and `v` of `R × R` are linearly independent exactly
-when the determinant `v.2 - c * v.1` is nonzero: the case of
-`LinearIndependent.pair_add_smul_add_smul_iff` for the standard basis. -/
+/-- Over a domain {lean}`R`, the vectors $`(1, c)` and {lean}`v` of $`R \times R` are linearly
+independent exactly when the determinant {lean}`v.2 - c * v.1` is nonzero: the case of
+{name}`LinearIndependent.pair_add_smul_add_smul_iff` for the standard basis. -/
 theorem linearIndependent_pair_mk_one_iff {R : Type*} [CommRing R] [IsDomain R] {c : R}
     {v : R × R} : LinearIndependent R ![((1 : R), c), v] ↔ v.2 - c * v.1 ≠ 0 := by
   have hbasis : LinearIndependent R ![((1 : R), (0 : R)), ((0 : R), (1 : R))] :=
@@ -40,10 +44,10 @@ theorem linearIndependent_pair_mk_one_iff {R : Type*} [CommRing R] [IsDomain R] 
 
 end TauCeti
 
-/-- Over a semiring `K`, a family `u : Option J → V × W`, with `V` a cancellative semimodule, is
-linearly independent when its values at `some i` are `(eᵢ, 0)` for a linearly independent
-family `e`, and scalar multiplication on the second coordinate of its value at `none` is
-injective. -/
+/-- Over a semiring {lean}`K`, a family {lean}`u : Option J → V × W`, with {lean}`V` a cancellative
+semimodule, is linearly independent when its values at {forward_lean}`some i` are $`(e_i, 0)` for a
+linearly independent family {lean}`e`, and scalar multiplication on the second coordinate of its
+value at {name}`none` is injective. -/
 theorem LinearIndependent.option_prod {K V W J : Type*} [Semiring K] [AddCancelCommMonoid V]
     [Module K V] [AddCommMonoid W] [Module K W] {e : J → V} (he : LinearIndependent K e)
     {u : Option J → V × W} (hsome : ∀ i, u (some i) = (e i, 0))

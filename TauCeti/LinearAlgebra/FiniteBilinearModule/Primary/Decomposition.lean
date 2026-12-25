@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Group.Primary.Decomposition
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Primary.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary decomposition of finite bilinear and quadratic modules
@@ -19,25 +22,25 @@ quadratic maps.
 
 The canonical additive equivalence is an isometry in both settings. This follows from the
 orthogonality and finite-sum identities proved in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Primary.Component`.
+{module}`TauCeti.LinearAlgebra.FiniteBilinearModule.Primary.Component`.
 
 ## Main results
 
-* `TauCeti.FiniteBilinearModule.primaryDecomposition`: the canonical primary decomposition as a
-  bilinear isometry.
-* `TauCeti.FiniteQuadraticModule.primaryDecomposition`: the canonical primary decomposition as a
-  quadratic isometry.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_primaryComponents` and
-  `TauCeti.FiniteQuadraticModule.isNondegenerate_primaryComponents`: nondegeneracy is equivalent
-  to nondegeneracy of the orthogonal product.
-* `TauCeti.FiniteBilinearModule.nonempty_isometry_of_forall_primaryComponent` and
-  `TauCeti.FiniteQuadraticModule.nonempty_isometry_of_forall_primaryComponent`: two modules are
-  isometric when their primary components are isometric at every prime.
+* {forward}`TauCeti.FiniteBilinearModule.primaryDecomposition`: the canonical primary decomposition
+  as a bilinear isometry.
+* {forward}`TauCeti.FiniteQuadraticModule.primaryDecomposition`: the canonical primary decomposition
+  as a quadratic isometry.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_primaryComponents` and
+  {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_primaryComponents`: nondegeneracy is
+  equivalent to nondegeneracy of the orthogonal product.
+* {forward}`TauCeti.FiniteBilinearModule.nonempty_isometry_of_forall_primaryComponent` and
+  {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_of_forall_primaryComponent`: two modules
+  are isometric when their primary components are isometric at every prime.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -123,7 +126,7 @@ private def primeFactorsEquiv {A B : FiniteBilinearModule} (hcard : Nat.card A =
 
 /-- Additive equivalences of the primary components of two finite abelian groups of the same order
 assemble to an additive equivalence of the products of their primary components: reindex along
-`primeFactorsEquiv`, then apply the given equivalence componentwise. -/
+{name}`primeFactorsEquiv`, then apply the given equivalence componentwise. -/
 private noncomputable def primaryComponentsAddEquiv {A B : FiniteBilinearModule}
     (hcard : Nat.card A = Nat.card B)
     (f : ∀ p : ℕ, p.Prime →
@@ -134,9 +137,10 @@ private noncomputable def primaryComponentsAddEquiv {A B : FiniteBilinearModule}
     (primeFactorsEquiv hcard)).toAddEquiv.trans
     (AddEquiv.piCongrRight fun q ↦ f q.val (Nat.prime_of_mem_primeFactors q.property))
 
-/-- `primaryComponentsAddEquiv` applies the given equivalence to the reindexed component. This is
-`LinearEquiv.piCongrLeft'_apply` followed by `AddEquiv.piCongrRight_apply`, stated for the bundled
-carrier `primaryComponents` so that it rewrites in the isometry proofs below. -/
+/-- {name}`primaryComponentsAddEquiv` applies the given equivalence to the reindexed component. This
+is {name}`LinearEquiv.piCongrLeft'_apply` followed by {name}`AddEquiv.piCongrRight_apply`, stated
+for the bundled carrier {name}`primaryComponents` so that it rewrites in the isometry proofs below.
+-/
 private theorem primaryComponentsAddEquiv_apply {A B : FiniteBilinearModule}
     (hcard : Nat.card A = Nat.card B)
     (f : ∀ p : ℕ, p.Prime →
@@ -146,8 +150,8 @@ private theorem primaryComponentsAddEquiv_apply {A B : FiniteBilinearModule}
       f q.val (Nat.prime_of_mem_primeFactors q.property) (x ((primeFactorsEquiv hcard).symm q)) :=
   rfl
 
-/-- **Primary components decide isometry.** Two finite bilinear modules are isometric as soon as,
-at every prime `p`, their `p`-primary components are isometric. -/
+/-- *Primary components decide isometry.* Two finite bilinear modules are isometric as soon as,
+at every prime $`p`, their $`p`-primary components are isometric. -/
 theorem nonempty_isometry_of_forall_primaryComponent {A B : FiniteBilinearModule}
     (h : ∀ p : ℕ, p.Prime →
       Nonempty (Isometry (A.primaryComponent p) (B.primaryComponent p))) :
@@ -225,8 +229,8 @@ theorem isNondegenerate_primaryComponents :
     A.primaryComponents.IsNondegenerate ↔ A.IsNondegenerate :=
   A.primaryDecomposition.isNondegenerate_iff
 
-/-- **Primary components decide isometry.** Two finite quadratic modules are isometric as soon as,
-at every prime `p`, their `p`-primary components are isometric. -/
+/-- *Primary components decide isometry.* Two finite quadratic modules are isometric as soon as,
+at every prime $`p`, their $`p`-primary components are isometric. -/
 theorem nonempty_isometry_of_forall_primaryComponent {A B : FiniteQuadraticModule}
     (h : ∀ p : ℕ, p.Prime →
       Nonempty (Isometry (A.primaryComponent p) (B.primaryComponent p))) :

@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dyadic cyclic generators `q_θ^{(2)}(2^k)`
+# The dyadic cyclic generators $`q_{\theta}^{(2)}(2^k)`
 
-For `k ≥ 1` and an integer `θ`, this file constructs the cyclic group `ℤ/2^k` with
+For $`k \ge 1` and an integer $`\theta`, this file constructs the cyclic group $`\mathbb{Z}/2^k`
+with
 
-```text
+```
 q(x) = θx² / 2^{k+1},   b(x, y) = θxy / 2^k.
 ```
 
-For odd `θ`, this is Nikulin's dyadic cyclic generator `q_θ^{(2)}(2^k)`. In the half-norm
-convention it is the discriminant form of the `2`-adic lattice of rank one with Gram matrix
-`(θ·2^k)`, and it is one of the generators of Nikulin's classification of nondegenerate finite
-quadratic modules, alongside the odd-primary cyclic forms and the two forms `u^{(2)}(2^k)`,
-`v^{(2)}(2^k)` on `(ℤ/2^k)²`. For even `θ`, it is the degenerate extension of the same formula.
+For odd $`\theta`, this is Nikulin's dyadic cyclic generator $`q_{\theta}^{(2)}(2^k)`. In the
+half-norm convention it is the discriminant form of the $`2`-adic lattice of rank one with Gram
+matrix $`(\theta\cdot2^k)`, and it is one of the generators of Nikulin's classification of
+nondegenerate finite quadratic modules, alongside the odd-primary cyclic forms and the two forms
+$`u^{(2)}(2^k)`, $`v^{(2)}(2^k)` on $`(\mathbb{Z}/2^k)^2`. For even $`\theta`, it is the degenerate
+extension of the same formula.
 
-This file constructs it from the cyclic presentation `TauCeti.FiniteQuadraticModule.cyclic`
-and proves it nondegenerate exactly for odd `θ` (Nikulin, Proposition 1.8.1).
+This file constructs it from the cyclic presentation {name}`TauCeti.FiniteQuadraticModule.cyclic`
+and proves it nondegenerate exactly for odd $`\theta` (Nikulin, Proposition 1.8.1).
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.dyadicCyclic`: the finite quadratic module `q_θ^{(2)}(2^k)`.
-* `TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicCyclic_iff`: it is nondegenerate exactly
-  when `θ` is odd.
-* `TauCeti.FiniteQuadraticModule.dyadicCyclicBilinearIsometryOfModEq`: coefficient congruence
-  modulo `2^k` gives a bilinear isometry.
-* `TauCeti.FiniteQuadraticModule.dyadicCyclicOneBilinearIsometry`: all odd coefficients at
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicCyclic`: the finite quadratic module
+  $`q_{\theta}^{(2)}(2^k)`.
+* {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicCyclic_iff`: it is nondegenerate
+  exactly when $`\theta` is odd.
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicCyclicBilinearIsometryOfModEq`: coefficient
+  congruence modulo $`2^k` gives a bilinear isometry.
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicCyclicOneBilinearIsometry`: all odd coefficients at
   exponent one give the same bilinear form.
-* `TauCeti.FiniteQuadraticModule.dyadicCyclicTwoBilinearIsometryFiveMul`: multiplication by
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicCyclicTwoBilinearIsometryFiveMul`: multiplication by
   five preserves the bilinear form at exponent two.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.8 for the
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.8 for the
   generators, in particular Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -56,11 +62,11 @@ section
 
 variable (k : ℕ) [NeZero k] (θ : ℤ)
 
-/-- The cyclic group `ℤ/2^k`, for `k ≥ 1`, with quadratic form `q(x) = θx² / 2^{k+1}` and
-pairing `b(x, y) = θxy / 2^k`. For odd `θ`, this is **Nikulin's dyadic cyclic generator**
-`q_θ^{(2)}(2^k)`, the discriminant form of the rank-one `2`-adic lattice with Gram matrix
-`(θ·2^k)`. For even `θ`, it is the degenerate extension of the same formula. It is nondegenerate
-exactly when `θ` is odd. -/
+/-- The cyclic group $`\mathbb{Z}/2^k`, for $`k \ge 1`, with quadratic form
+$`q(x) = \theta x^2 / 2^{k+1}` and pairing $`b(x, y) = \theta x y / 2^k`. For odd {lean}`θ`, this is
+*Nikulin's dyadic cyclic generator* $`q_{\theta}^{(2)}(2^k)`, the discriminant form of the rank-one
+$`2`-adic lattice with Gram matrix $`(\theta\cdot2^k)`. For even {lean}`θ`, it is the degenerate
+extension of the same formula. It is nondegenerate exactly when {lean}`θ` is odd. -/
 @[expose] noncomputable def dyadicCyclic : FiniteQuadraticModule :=
   cyclic (2 ^ k) (((θ / 2 ^ (k + 1) : ℚ)) : AddCircle (1 : ℚ))
     (by
@@ -76,8 +82,8 @@ exactly when `θ` is odd. -/
       field_simp
       ring)
 
-/-- The quadratic form of `q_θ^{(2)}(2^k)` on the reduction of an integer `j` is
-`θj² / 2^{k+1}`. -/
+/-- The quadratic form of $`q_{\theta}^{(2)}(2^k)` on the reduction of an integer {lean}`j` is
+$`\theta j^2 / 2^{k+1}`. -/
 @[simp]
 theorem dyadicCyclic_quadratic_intCast (j : ℤ) :
     (dyadicCyclic k θ).quadratic (j : ZMod (2 ^ k)) =
@@ -87,8 +93,8 @@ theorem dyadicCyclic_quadratic_intCast (j : ℤ) :
   push_cast
   ring_nf
 
-/-- The pairing of `q_θ^{(2)}(2^k)` on the reductions of integers `i` and `j` is
-`θij / 2^k`. -/
+/-- The pairing of $`q_{\theta}^{(2)}(2^k)` on the reductions of integers {lean}`i` and {lean}`j` is
+$`\theta i j / 2^k`. -/
 theorem dyadicCyclic_pairing_intCast (i j : ℤ) :
     (dyadicCyclic k θ).toFiniteBilinearModule.pairing (i : ZMod (2 ^ k)) (j : ZMod (2 ^ k)) =
       ((θ * i * j / 2 ^ k : ℚ) : AddCircle (1 : ℚ)) := by
@@ -99,8 +105,8 @@ theorem dyadicCyclic_pairing_intCast (i j : ℤ) :
   field_simp
   ring
 
-/-- The cyclic dyadic pairing is multiplication by the coefficient, read in `ℚ/ℤ`
-through the canonical embedding of `ℤ/2^k`. -/
+/-- The cyclic dyadic pairing is multiplication by the coefficient, read in $`\mathbb{Q}/\mathbb{Z}`
+through the canonical embedding of $`\mathbb{Z}/2^k`. -/
 @[simp]
 theorem dyadicCyclic_pairing (x y : ZMod (2 ^ k)) :
     (dyadicCyclic k θ).toFiniteBilinearModule.pairing x y =
@@ -112,14 +118,15 @@ theorem dyadicCyclic_pairing (x y : ZMod (2 ^ k)) :
   rw [ZMod.toRatAddCircle_intCast]
   simp only [Int.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- `q_θ^{(2)}(2^k)` has `2^k` elements. Its carrier is `ℤ/2^k` by definition. -/
+/-- $`q_{\theta}^{(2)}(2^k)` has $`2^k` elements. Its carrier is $`\mathbb{Z}/2^k` by definition. -/
 @[simp]
 theorem natCard_dyadicCyclic : Nat.card (dyadicCyclic k θ) = 2 ^ k :=
   Nat.card_zmod (2 ^ k)
 
 variable {θ} in
-/-- For odd `θ`, the quadratic form of `q_θ^{(2)}(2)` does not take values in `½ℤ/ℤ`: on the
-generator it is `θ/4`, so `q(1) + q(1) = θ/2 ≠ 0`. -/
+/-- For odd {lean}`θ`, the quadratic form of $`q_{\theta}^{(2)}(2)` does not take values in
+$`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`: on the generator it is $`\theta/4`, so
+$`q(1) + q(1) = \theta/2 \ne 0`. -/
 theorem dyadicCyclic_one_quadratic_add_self_ne_zero (hθ : Odd θ) :
     (dyadicCyclic 1 θ).quadratic (1 : ZMod (2 ^ 1)) +
       (dyadicCyclic 1 θ).quadratic (1 : ZMod (2 ^ 1)) ≠ 0 := by
@@ -136,8 +143,8 @@ theorem dyadicCyclic_one_quadratic_add_self_ne_zero (hθ : Odd θ) :
   have := Int.cast_injective hn'
   omega
 
-/-- **`q_θ^{(2)}(2^k)` is nondegenerate exactly when `θ` is odd.** For even `θ` the nonzero
-element `2^{k-1}` lies in the radical. -/
+/-- *$`q_{\theta}^{(2)}(2^k)` is nondegenerate exactly when {lean}`θ` is odd.* For even {lean}`θ`
+the nonzero element $`2^{k-1}` lies in the radical. -/
 @[simp]
 theorem isNondegenerate_dyadicCyclic_iff : (dyadicCyclic k θ).IsNondegenerate ↔ Odd θ := by
   refine ⟨fun h ↦ ?_, fun hθ ↦ ?_⟩
@@ -183,9 +190,9 @@ theorem isNondegenerate_dyadicCyclic_iff : (dyadicCyclic k θ).IsNondegenerate �
 
 end
 
-/-- Congruent coefficients modulo `2^k` give cyclic bilinear forms related by the
+/-- Congruent coefficients modulo $`2^k` give cyclic bilinear forms related by the
 identity on their cyclic group. The quadratic coefficient need only agree modulo
-`2^k`, since this statement concerns the polar pairing. -/
+$`2^k`, since this statement concerns the polar pairing. -/
 noncomputable def dyadicCyclicBilinearIsometryOfModEq {k : ℕ} [NeZero k] {θ η : ℤ}
     (h : θ ≡ η [ZMOD (2 ^ k : ℕ)]) :
     FiniteBilinearModule.Isometry (dyadicCyclic k θ).toFiniteBilinearModule

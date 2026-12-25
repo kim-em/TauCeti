@@ -8,22 +8,30 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.ComponentList
 public import TauCeti.LinearAlgebra.RootSystem.NumberOfRoots
 import Mathlib.Tactic.DeriveFintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 23 rootful rank-24 component lists
 
-This file records the ordered ADE component lists, displayed Coxeter numbers and root counts
-of Conway--Sloane's rootful rank-24 table. The order fixes the coordinate positions for glue
-words. Each list uses `DynkinType.Component`, so it can be passed directly to
-`DynkinType.componentAlphabet` and `DynkinType.componentSumLattice`. The same components, indexed
-by their positions, form the family `RootfulNiemeierType.componentType` of Dynkin types.
+This file records the ordered ADE component lists, displayed Coxeter numbers and root counts of
+Conway--Sloane's rootful rank-24 table. The order fixes the coordinate positions for glue words.
+Each list uses {name (full := TauCeti.DynkinType.Component)}`DynkinType.Component`, so it can be
+passed directly to
+{name (full := TauCeti.DynkinType.componentAlphabet)}`DynkinType.componentAlphabet` and
+{name (full := TauCeti.DynkinType.componentSumLattice)}`DynkinType.componentSumLattice`. The same
+components, indexed by their positions, form the family
+{forward (full := TauCeti.RootfulNiemeierType.componentType)}`RootfulNiemeierType.componentType` of
+Dynkin types.
 
 The uniform checks establish total rank 24, the displayed root counts from the existing
-`DynkinType.numRoots`, and the numerical identity `numRoots = rank * h` for every component.
-The displayed component multisets are pairwise distinct. These are facts about the finite
-root-system descriptions; no overlattices or classification of lattices are asserted here.
-The finite eliminator `RootfulNiemeierType.forall` splits a statement over the table into its 23
-rows.
+{name (full := TauCeti.DynkinType.numRoots)}`DynkinType.numRoots`, and the numerical identity
+$`\operatorname{numRoots} = \operatorname{rank} \cdot h` for every component. The displayed
+component multisets are pairwise distinct. These are facts about the finite root-system
+descriptions; no overlattices or classification of lattices are asserted here. The finite eliminator
+{forward (full := TauCeti.RootfulNiemeierType.forall)}`RootfulNiemeierType.forall` splits a
+statement over the table into its 23 rows.
 
 The data definitions are exposed to support proof-producing finite computation. In particular,
 the ordered lists must compute when used in the dependent carriers of the component alphabets
@@ -31,9 +39,9 @@ and orthogonal sums.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed.,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed.,
   Chapter 16, Table 16.1.
-* J. H. Conway and N. J. A. Sloane, *On the enumeration of lattices of determinant one*,
+* J. H. Conway and N. J. A. Sloane, _On the enumeration of lattices of determinant one_,
   Journal of Number Theory 15 (1982), Table V.
 -/
 
@@ -43,51 +51,51 @@ namespace TauCeti
 
 /-- The rootful rows of the Conway--Sloane rank-24 table, in descending root-count order. -/
 inductive RootfulNiemeierType where
-  /-- `D₂₄`. -/
+  /-- $`D_{24}`. -/
   | d24
-  /-- `D₁₆ E₈`. -/
+  /-- $`D_{16} E_8`. -/
   | d16e8
-  /-- `E₈³`. -/
+  /-- $`E_8^3`. -/
   | e8Cubed
-  /-- `A₂₄`. -/
+  /-- $`A_{24}`. -/
   | a24
-  /-- `D₁₂²`. -/
+  /-- $`D_{12}^2`. -/
   | d12Squared
-  /-- `A₁₇ E₇`. -/
+  /-- $`A_{17} E_7`. -/
   | a17e7
-  /-- `D₁₀ E₇²`. -/
+  /-- $`D_{10} E_7^2`. -/
   | d10e7Squared
-  /-- `A₁₅ D₉`. -/
+  /-- $`A_{15} D_9`. -/
   | a15d9
-  /-- `D₈³`. -/
+  /-- $`D_8^3`. -/
   | d8Cubed
-  /-- `A₁₂²`. -/
+  /-- $`A_{12}^2`. -/
   | a12Squared
-  /-- `A₁₁ D₇ E₆`. -/
+  /-- $`A_{11} D_7 E_6`. -/
   | a11d7e6
-  /-- `E₆⁴`. -/
+  /-- $`E_6^4`. -/
   | e6Fourth
-  /-- `A₉² D₆`. -/
+  /-- $`A_9^2 D_6`. -/
   | a9SquaredD6
-  /-- `D₆⁴`. -/
+  /-- $`D_6^4`. -/
   | d6Fourth
-  /-- `A₈³`. -/
+  /-- $`A_8^3`. -/
   | a8Cubed
-  /-- `A₇² D₅²`. -/
+  /-- $`A_7^2 D_5^2`. -/
   | a7SquaredD5Squared
-  /-- `A₆⁴`. -/
+  /-- $`A_6^4`. -/
   | a6Fourth
-  /-- `A₅⁴ D₄`. -/
+  /-- $`A_5^4 D_4`. -/
   | a5FourthD4
-  /-- `D₄⁶`. -/
+  /-- $`D_4^6`. -/
   | d4Sixth
-  /-- `A₄⁶`. -/
+  /-- $`A_4^6`. -/
   | a4Sixth
-  /-- `A₃⁸`. -/
+  /-- $`A_3^8`. -/
   | a3Eighth
-  /-- `A₂¹²`. -/
+  /-- $`A_2^{12}`. -/
   | a2Twelfth
-  /-- `A₁²⁴`. -/
+  /-- $`A_1^{24}`. -/
   | a1TwentyFourth
   deriving DecidableEq
 
@@ -96,7 +104,7 @@ instance : Fintype RootfulNiemeierType := derive_fintype% _
 
 namespace RootfulNiemeierType
 
-/-- **Finite elimination over the table**: a statement holds for every row exactly when it holds
+/-- *Finite elimination over the table*: a statement holds for every row exactly when it holds
 for each of the 23 rows, in source order.  This specializes a theorem stated uniformly over the
 table to all rows at once, and conversely assembles a uniform theorem from row-by-row proofs. -/
 protected theorem «forall» {P : RootfulNiemeierType → Prop} :
@@ -175,7 +183,7 @@ instance (r : RootfulNiemeierType) : NeZero r.components.length :=
   ⟨by cases r <;> decide⟩
 
 /-- The common Coxeter number displayed in the source. The numerical relation with component
-ranks and root counts is checked by `numRoots_eq_rank_mul_coxeterNumber`. -/
+ranks and root counts is checked by {forward}`numRoots_eq_rank_mul_coxeterNumber`. -/
 @[expose] def coxeterNumber : RootfulNiemeierType → ℕ
   | .d24 => 46
   | .d16e8 | .e8Cubed => 30

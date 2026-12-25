@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Metabolic
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 
+set_option doc.verso true
+
 /-!
 # Metabolic discriminant forms and unimodular overlattices
 
@@ -17,7 +19,7 @@ its discriminant subgroup is quadratic-isotropic. It is unimodular precisely whe
 subgroup equals its orthogonal complement. Together these identify metabolic discriminant
 forms with lattices admitting an even unimodular overlattice.
 
-See Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
+See Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
 -/
 
 public section

@@ -8,17 +8,18 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 public import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
 import TauCeti.Algebra.Module.Submodule.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smith decomposition of an integral lattice's discriminant group
 
-Let `L` be a nondegenerate integral lattice and choose a basis `b` of its carrier. Smith
-normalization of the Gram matrix gives positive invariant factors `dᵢ` in divisibility order and
+Let $`L` be a nondegenerate integral lattice and choose a basis $`b` of its carrier. Smith
+normalization of the Gram matrix gives positive invariant factors $`d_i` in divisibility order and
 an additive equivalence
 
-```text
-L.DiscriminantGroup ≃+ ∏ i, ZMod dᵢ.
-```
+$$`\operatorname{DiscriminantGroup}(L) \simeq_{+} \prod_i \mathbb{Z}/d_i\mathbb{Z}.`
 
 This file exposes that decomposition at the integral-lattice interface. It records the diagonal
 inclusion matrix in the chosen Smith bases, proves independence of the initial carrier basis, and
@@ -26,22 +27,22 @@ shows that the product of the cyclic-factor orders is the lattice discriminant.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.gramSmithInvariantFactors`: normalized positive Smith factors for a
-  nondegenerate Gram matrix.
-* `TauCeti.IntegralLattice.gramSmithInvariantFactors_eq`: the factors do not depend on the carrier
-  basis.
-* `TauCeti.IntegralLattice.gramSmithInvariantFactors_dvd`: successive invariant factors divide one
-  another.
-* `TauCeti.IntegralLattice.exists_gramSmithInvariantFactors_smith_normal_form`: the normalized
-  invariant factors are a Smith normal form of the Gram matrix.
-* `TauCeti.IntegralLattice.discriminantGroupInvariantFactorsEquiv`: the discriminant group as a
-  product of cyclic groups of the normalized invariant-factor orders.
+* {forward}`TauCeti.IntegralLattice.gramSmithInvariantFactors`: normalized positive Smith factors
+  for a nondegenerate Gram matrix.
+* {forward}`TauCeti.IntegralLattice.gramSmithInvariantFactors_eq`: the factors do not depend on the
+  carrier basis.
+* {forward}`TauCeti.IntegralLattice.gramSmithInvariantFactors_dvd`: successive invariant factors
+  divide one another.
+* {forward}`TauCeti.IntegralLattice.exists_gramSmithInvariantFactors_smith_normal_form`: the
+  normalized invariant factors are a Smith normal form of the Gram matrix.
+* {forward}`TauCeti.IntegralLattice.discriminantGroupInvariantFactorsEquiv`: the discriminant group
+  as a product of cyclic groups of the normalized invariant-factor orders.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
-* `Mathlib.LinearAlgebra.FreeModule.Finite.Quotient`, especially
-  `Submodule.quotientEquivPiZMod`.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
+* {module}`Mathlib.LinearAlgebra.FreeModule.Finite.Quotient`, especially
+  {name}`Submodule.quotientEquivPiZMod`.
 -/
 
 public section
@@ -183,7 +184,7 @@ noncomputable def gramSmithDualBasis (L : IntegralLattice V) [L.IsNondegenerate]
     (b₀.equivFun.trans (Matrix.GeneralLinearGroup.toLin (L.gramSmithLeftMatrix b)).toLinearEquiv)
 
 open Classical in
-/-- The basis of the embedded carrier paired diagonally with `gramSmithDualBasis`. -/
+/-- The basis of the embedded carrier paired diagonally with {name}`gramSmithDualBasis`. -/
 noncomputable def gramSmithCarrierBasis (L : IntegralLattice V) [L.IsNondegenerate]
     {ι : Type v} [Fintype ι] (b : Basis ι ℤ L) :
     Basis (Fin (Fintype.card ι)) ℤ L.carrierInDual :=

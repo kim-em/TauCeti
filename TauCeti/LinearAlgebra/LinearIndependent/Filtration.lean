@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Independent generating subfamilies adapted to a filtration
 

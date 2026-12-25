@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
 import Mathlib.Algebra.BigOperators.Field
 
+set_option doc.verso true
+
 /-!
 # Discriminant classes from numerical relations
 
 Suppose an integral symmetric pairing on a module gives a family of vectors Gram matrix
-`G`. If a nonzero multiple of another vector belongs to their span modulo the radical,
+$`G`. If a nonzero multiple of another vector belongs to their span modulo the radical,
 its rational coordinates give a vector of the dual Gram lattice. This lets one apply
 discriminant calculations directly to intersection numbers, even when the original pairing
 on divisors has a radical.

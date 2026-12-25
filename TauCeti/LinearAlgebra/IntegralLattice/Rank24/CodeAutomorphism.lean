@@ -7,39 +7,53 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.A1TwentyFour
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.A2Twelfth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Golay code automorphisms act on the Niemeier lattices `A₁²⁴` and `A₂¹²`
+# Golay code automorphisms act on the Niemeier lattices $`A_1^{24}` and $`A_2^{12}`
 
-The Niemeier lattices `A₁²⁴` and `A₂¹²` are glued along subgroups of glue words identified, after
-explicit coordinate changes, with the extended binary and ternary Golay codes.  This file shows
-that a symmetry of the code induces an isometry of the lattice, through that identification.
+The Niemeier lattices $`A_1^{24}` and $`A_2^{12}` are glued along subgroups of glue words
+identified, after explicit coordinate changes, with the extended binary and ternary Golay codes.
+This file shows that a symmetry of the code induces an isometry of the lattice, through that
+identification.
 
-* A coordinate permutation `e` of `Fin 24` preserving `BinaryGolay.code` moves Golay coordinate `i`
-  to `e i`.  The table coordinate read by Golay coordinate `i` is `p i`, for the permutation
-  `p = a1TableToGolayPerm`, so in table coordinates the code automorphism is the permutation
-  `p * e * p⁻¹`.  It preserves the glue subgroup, and permuting the twenty-four `A₁` components
-  accordingly is an isometry `a1TwentyFourthGolayAutIsometry` of `a1TwentyFourthLattice`.
-* A signed permutation `signedEquiv v e` of `Fin 12` preserving `TernaryGolay.code` scales
-  coordinate `i` by `v i` and moves it to `e i`; since the units of `ℤ/3` are `±1`, these are all
-  the monomial automorphisms of the code.  The comparison `a2TwelfthGolayIsometry` is itself a
-  signed permutation, with signs `s = a2TwelfthSign`, so conjugating by it gives a signed
-  permutation of the table coordinates: for `p = a2TwelfthDestinationToSource`, table coordinate
-  `p a` is multiplied by the sign `a2TwelfthGolayAutSign v e (p a) = s (e a) * v a * s a` and
-  moved to `p (e a)`.  Negating and permuting the twelve `A₂` components accordingly is an
-  isometry `a2TwelfthGolayAutIsometry` of `a2TwelfthLattice`.
+* A coordinate permutation $`e` of {lean}`Fin 24` preserving
+  {name (full := TauCeti.BinaryGolay.code)}`BinaryGolay.code` moves Golay coordinate $`i` to
+  $`e(i)`. The table coordinate read by Golay coordinate $`i` is $`p(i)`, for the permutation
+  {forward_lean (ns := TauCeti)}`p = a1TableToGolayPerm`, so in table coordinates the code
+  automorphism is the permutation $`p \cdot e \cdot p^{-1}`. It preserves the glue subgroup, and
+  permuting the twenty-four $`A_1` components accordingly is an isometry
+  {forward (full := TauCeti.a1TwentyFourthGolayAutIsometry)}`a1TwentyFourthGolayAutIsometry` of
+  {forward_lean (ns := TauCeti)}`a1TwentyFourthLattice`.
+* A signed permutation $`\operatorname{signedEquiv}(v, e)` of {lean}`Fin 12` preserving
+  {name (full := TauCeti.TernaryGolay.code)}`TernaryGolay.code` scales coordinate $`i` by $`v(i)`
+  and moves it to $`e(i)`; since the units of $`\mathbb{Z}/3` are $`\pm1`, these are all the
+  monomial automorphisms of the code. The comparison
+  {forward_lean (ns := TauCeti)}`a2TwelfthGolayIsometry` is itself a signed permutation, with signs
+  {forward_lean (ns := TauCeti)}`s = a2TwelfthSign`, so conjugating by it gives a signed permutation
+  of the table coordinates: for {forward_lean (ns := TauCeti)}`p = a2TwelfthDestinationToSource`,
+  table coordinate $`p(a)` is multiplied by the sign
+  $`\operatorname{a2TwelfthGolayAutSign}(v, e, p(a)) = s(e(a)) \cdot v(a) \cdot s(a)` and moved to
+  $`p(e(a))`. Negating and permuting the twelve $`A_2` components accordingly is an isometry
+  {forward (full := TauCeti.a2TwelfthGolayAutIsometry)}`a2TwelfthGolayAutIsometry` of
+  {forward_lean (ns := TauCeti)}`a2TwelfthLattice`.
 
 Both isometries come from the general mechanism
-`TauCeti.DynkinType.gluedLatticeSignedPermIsometry`: a signed permutation of identical components
-which preserves the glue subgroup restricts to an isometry of the glued lattice.  The code
+{name}`TauCeti.DynkinType.gluedLatticeSignedPermIsometry`: a signed permutation of identical
+components which preserves the glue subgroup restricts to an isometry of the glued lattice. The code
 automorphisms, the coordinate changes of glue words and the lattice isometries are kept distinct,
-and the evaluation lemmas record how they are related.  The preservation of the glue subgroups is
-`mem_a1TwentyFourGlueSubgroup_golayAut_iff` and `mem_a2TwelfthGlueSubgroup_golayAut_iff`; the
-ternary case rests on the conjugation identity `signedEquiv_a2TwelfthSign_conj`.
+and the evaluation lemmas record how they are related. The preservation of the glue subgroups is
+{forward (full := TauCeti.mem_a1TwentyFourGlueSubgroup_golayAut_iff)}`mem_a1TwentyFourGlueSubgroup_golayAut_iff`
+and
+{forward (full := TauCeti.mem_a2TwelfthGlueSubgroup_golayAut_iff)}`mem_a2TwelfthGlueSubgroup_golayAut_iff`;
+the ternary case rests on the conjugation identity
+{forward (full := TauCeti.signedEquiv_a2TwelfthSign_conj)}`signedEquiv_a2TwelfthSign_conj`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §3, Chapter 7, §§6 and 8, and Chapter 16, §1.
 -/
 
@@ -49,12 +63,12 @@ namespace TauCeti
 
 open DynkinType IntegralLattice
 
-/-! ### `A₁²⁴` and the binary Golay code -/
+/-! ### $`A_1^{24}` and the binary Golay code -/
 
-/-- **A permutation automorphism of the binary Golay code preserves the glue subgroup of
-`A₁²⁴`.**  For a coordinate permutation `e` of the Golay coordinates preserving
-`BinaryGolay.code`, permuting the labels of a glue word by `p * e * p⁻¹`, with
-`p = a1TableToGolayPerm`, maps `a1TwentyFourGlueSubgroup` onto itself. -/
+/-- *A permutation automorphism of the binary Golay code preserves the glue subgroup of
+$`A_1^{24}`.*  For a coordinate permutation {lean}`e` of the Golay coordinates preserving
+{name}`BinaryGolay.code`, permuting the labels of a glue word by $`p \cdot e \cdot p^{-1}`, with
+{forward_lean}`p = a1TableToGolayPerm`, maps {name}`a1TwentyFourGlueSubgroup` onto itself. -/
 theorem mem_a1TwentyFourGlueSubgroup_golayAut_iff (e : Equiv.Perm (Fin 24))
     (he : LinearEquiv.funCongrLeft (ZMod 2) (ZMod 2) e.symm ∈ permutationAut BinaryGolay.code)
     (w : a1TwentyFourGlueModule) :
@@ -69,10 +83,11 @@ theorem mem_a1TwentyFourGlueSubgroup_golayAut_iff (e : Equiv.Perm (Fin 24))
   exact congrArg (fun k ↦ typeA1GlueAlphabetZModStandardIsometry (w k))
     (by simp [Equiv.Perm.mul_def, Equiv.Perm.inv_def])
 
-/-- **A permutation automorphism of the binary Golay code induces an isometry of `A₁²⁴`.**  For a
-coordinate permutation `e` of the Golay coordinates preserving `BinaryGolay.code`, the
-permutation `p * e * p⁻¹` of the twenty-four `A₁` components, with `p = a1TableToGolayPerm`,
-restricts to a self-isometry of the Niemeier lattice `A₁²⁴`. -/
+/-- *A permutation automorphism of the binary Golay code induces an isometry of $`A_1^{24}`.* For a
+coordinate permutation {lean}`e` of the Golay coordinates preserving {name}`BinaryGolay.code`, the
+permutation $`p \cdot e \cdot p^{-1}` of the twenty-four $`A_1` components, with
+{forward_lean}`p = a1TableToGolayPerm`, restricts to a self-isometry of the Niemeier lattice
+$`A_1^{24}`. -/
 noncomputable def a1TwentyFourthGolayAutIsometry (e : Equiv.Perm (Fin 24))
     (he : LinearEquiv.funCongrLeft (ZMod 2) (ZMod 2) e.symm ∈ permutationAut BinaryGolay.code) :
     Isometry a1TwentyFourthLattice a1TwentyFourthLattice :=
@@ -83,8 +98,9 @@ noncomputable def a1TwentyFourthGolayAutIsometry (e : Equiv.Perm (Fin 24))
           mem_a1TwentyFourGlueSubgroup_golayAut_iff e he w).trans
       (Isometry.ofEq a1TwentyFourthLattice_def.symm)
 
-/-- The isometry of `A₁²⁴` induced by a Golay code automorphism `e` moves the component in table
-position `p i` to table position `p (e i)`, for `p = a1TableToGolayPerm`. -/
+/-- The isometry of $`A_1^{24}` induced by a Golay code automorphism {lean}`e` moves the component
+in table position $`p(i)` to table position $`p(e(i))`, for {forward_lean}`p = a1TableToGolayPerm`.
+-/
 -- Not `@[simp]`: `simp` rewrites `(A 1).rank` inside the left-hand side by `rank_A`.
 theorem a1TwentyFourthGolayAutIsometry_apply (e : Equiv.Perm (Fin 24))
     (he : LinearEquiv.funCongrLeft (ZMod 2) (ZMod 2) e.symm ∈ permutationAut BinaryGolay.code)
@@ -96,18 +112,20 @@ theorem a1TwentyFourthGolayAutIsometry_apply (e : Equiv.Perm (Fin 24))
     one_smul]
   exact congrArg x (by simp [Equiv.Perm.mul_def, Equiv.Perm.inv_def])
 
-/-! ### `A₂¹²` and the ternary Golay code -/
+/-! ### $`A_2^{12}` and the ternary Golay code -/
 
-/-- **The table-coordinate signs of a ternary Golay code automorphism.**  For the signed
-permutation `signedEquiv v e` of the Golay coordinates, write `p = a2TwelfthDestinationToSource`
-and `s = a2TwelfthSign`.  The sign attached to table coordinate `p a` is `s (e a) * v a * s a`:
-conjugating by the coordinate change of `a2TwelfthGolayIsometry` turns `signedEquiv v e` into
-the signed permutation of table coordinates with these signs and the permutation `p * e * p⁻¹`. -/
+/-- *The table-coordinate signs of a ternary Golay code automorphism.* For the signed permutation
+$`\operatorname{signedEquiv}(v, e)` of the Golay coordinates, write
+{forward_lean}`p = a2TwelfthDestinationToSource` and {forward_lean}`s = a2TwelfthSign`. The sign
+attached to table coordinate $`p(a)` is $`s(e(a)) \cdot v(a) \cdot s(a)`: conjugating by the
+coordinate change of {name}`a2TwelfthGolayIsometry` turns $`\operatorname{signedEquiv}(v, e)` into
+the signed permutation of table coordinates with these signs and the permutation
+$`p \cdot e \cdot p^{-1}`. -/
 def a2TwelfthGolayAutSign (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12)) : Fin 12 → ℤˣ :=
   fun k ↦ a2TwelfthSign (e (a2TwelfthDestinationToSource.symm k)) *
     v (a2TwelfthDestinationToSource.symm k) * a2TwelfthSign (a2TwelfthDestinationToSource.symm k)
 
-/-- The sign `a2TwelfthGolayAutSign v e` attaches to table coordinate `k`. -/
+/-- The sign {lean}`a2TwelfthGolayAutSign v e` attaches to table coordinate {lean}`k`. -/
 @[simp]
 theorem a2TwelfthGolayAutSign_apply (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12)) (k : Fin 12) :
     a2TwelfthGolayAutSign v e k =
@@ -116,12 +134,12 @@ theorem a2TwelfthGolayAutSign_apply (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 
           a2TwelfthSign (a2TwelfthDestinationToSource.symm k) := by
   rw [a2TwelfthGolayAutSign]
 
-/-- **The ternary comparison conjugates a Golay code automorphism to a signed permutation of the
-table coordinates.**  Write `p = a2TwelfthDestinationToSource`, `s = a2TwelfthSign`, and
-`signedEquiv (s ∘ p.symm) p.symm` for the coordinate change of `a2TwelfthGolayIsometry` on
-ternary words.  Multiplying table coordinate `p a` by `s (e a) * v a * s a` and moving it to
-`p (e a)`, followed by the coordinate change, agrees with the coordinate change followed by
-`signedEquiv v e`. -/
+/-- *The ternary comparison conjugates a Golay code automorphism to a signed permutation of the
+table coordinates.* Write {forward_lean}`p = a2TwelfthDestinationToSource`,
+{forward_lean}`s = a2TwelfthSign`, and $`\operatorname{signedEquiv}(s \circ p^{-1}, p^{-1})` for the
+coordinate change of {name}`a2TwelfthGolayIsometry` on ternary words. Multiplying table coordinate
+$`p(a)` by $`s(e(a)) \cdot v(a) \cdot s(a)` and moving it to $`p(e(a))`, followed by the coordinate
+change, agrees with the coordinate change followed by $`\operatorname{signedEquiv}(v, e)`. -/
 theorem signedEquiv_a2TwelfthSign_conj (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12))
     (x : Fin 12 → ZMod 3) :
     signedEquiv (fun i ↦ a2TwelfthSign (a2TwelfthDestinationToSource.symm i))
@@ -141,11 +159,11 @@ theorem signedEquiv_a2TwelfthSign_conj (v : Fin 12 → ℤˣ) (e : Equiv.Perm (F
     rcases Int.units_eq_one_or (a2TwelfthSign (e a)) with h | h <;> simp [h]
   linear_combination ((v a : ℤ) * (a2TwelfthSign a : ℤ) * x (p a) : ZMod 3) * hsq
 
-/-- **A monomial automorphism of the ternary Golay code preserves the glue subgroup of
-`A₂¹²`.**  If the signed permutation `signedEquiv v e` preserves `TernaryGolay.code`, then, for
-`p = a2TwelfthDestinationToSource` and `s = a2TwelfthSign`, multiplying the label in table
-position `p a` by `s (e a) * v a * s a` and moving it to table position `p (e a)` maps
-`a2TwelfthGlueSubgroup` onto itself. -/
+/-- *A monomial automorphism of the ternary Golay code preserves the glue subgroup of $`A_2^{12}`.*
+If the signed permutation $`\operatorname{signedEquiv}(v, e)` preserves {name}`TernaryGolay.code`,
+then, for {forward_lean}`p = a2TwelfthDestinationToSource` and {forward_lean}`s = a2TwelfthSign`,
+multiplying the label in table position $`p(a)` by $`s(e(a)) \cdot v(a) \cdot s(a)` and moving it to
+table position $`p(e(a))` maps {name}`a2TwelfthGlueSubgroup` onto itself. -/
 theorem mem_a2TwelfthGlueSubgroup_golayAut_iff (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12))
     (he : signedEquiv (R := ZMod 3) v e ∈ monomialAut TernaryGolay.code)
     (w : a2TwelfthGlueModule) :
@@ -170,12 +188,13 @@ theorem mem_a2TwelfthGlueSubgroup_golayAut_iff (v : Fin 12 → ℤˣ) (e : Equiv
   exact iff_of_eq (congrArg (· ∈ TernaryGolay.code)
     (a2TwelfthGolayIsometry_eq_signedEquiv w).symm)
 
-/-- **A monomial automorphism of the ternary Golay code induces an isometry of `A₂¹²`.**  Let the
-signed permutation `signedEquiv v e`, scaling Golay coordinate `a` by `v a` and moving it to
-`e a`, preserve `TernaryGolay.code`.  Write `p = a2TwelfthDestinationToSource` and
-`s = a2TwelfthSign` for the coordinate change of `a2TwelfthGolayIsometry`.  Then multiplying the
-`A₂` component in table position `p a` by the sign `s (e a) * v a * s a` and moving it to table
-position `p (e a)` restricts to a self-isometry of the Niemeier lattice `A₂¹²`. -/
+/-- *A monomial automorphism of the ternary Golay code induces an isometry of $`A_2^{12}`.* Let the
+signed permutation $`\operatorname{signedEquiv}(v, e)`, scaling Golay coordinate $`a` by $`v(a)` and
+moving it to $`e(a)`, preserve {name}`TernaryGolay.code`. Write
+{forward_lean}`p = a2TwelfthDestinationToSource` and {forward_lean}`s = a2TwelfthSign` for the
+coordinate change of {name}`a2TwelfthGolayIsometry`. Then multiplying the $`A_2` component in table
+position $`p(a)` by the sign $`s(e(a)) \cdot v(a) \cdot s(a)` and moving it to table position
+$`p(e(a))` restricts to a self-isometry of the Niemeier lattice $`A_2^{12}`. -/
 noncomputable def a2TwelfthGolayAutIsometry (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12))
     (he : signedEquiv (R := ZMod 3) v e ∈ monomialAut TernaryGolay.code) :
     Isometry a2TwelfthLattice a2TwelfthLattice :=
@@ -185,11 +204,12 @@ noncomputable def a2TwelfthGolayAutIsometry (v : Fin 12 → ℤˣ) (e : Equiv.Pe
       (mem_a2TwelfthGlueSubgroup_golayAut_iff v e he)).trans
       (Isometry.ofEq a2TwelfthLattice_def.symm)
 
-/-- The isometry of `A₂¹²` induced by a ternary Golay code automorphism `signedEquiv v e` moves
-the component in table position `p a` to table position `p (e a)`, multiplied by the sign
-`s (e a) * v a * s a`, for `p = a2TwelfthDestinationToSource` and `s = a2TwelfthSign`.  At table
-position `j` this is stated with `a = e.symm (p.symm j)`, so that `j = p (e a)` and
-`s (e a) = s (p.symm j)`. -/
+/-- The isometry of $`A_2^{12}` induced by a ternary Golay code automorphism
+$`\operatorname{signedEquiv}(v, e)` moves the component in table position $`p(a)` to table position
+$`p(e(a))`, multiplied by the sign $`s(e(a)) \cdot v(a) \cdot s(a)`, for
+{forward_lean}`p = a2TwelfthDestinationToSource` and {forward_lean}`s = a2TwelfthSign`. At table
+position {lean}`j` this is stated with $`a = e^{-1}(p^{-1}(j))`, so that $`j = p(e(a))` and
+$`s(e(a)) = s(p^{-1}(j))`. -/
 -- Not `@[simp]`: `simp` rewrites `(A 2).rank` inside the left-hand side by `rank_A`.
 theorem a2TwelfthGolayAutIsometry_apply (v : Fin 12 → ℤˣ) (e : Equiv.Perm (Fin 12))
     (he : signedEquiv (R := ZMod 3) v e ∈ monomialAut TernaryGolay.code)

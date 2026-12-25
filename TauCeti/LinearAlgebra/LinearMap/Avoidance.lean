@@ -10,10 +10,12 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # Avoiding finitely many linear equations
 
-Over an infinite domain, finitely many linear equations `f i x = w i` with torsion-free
+Over an infinite domain, finitely many linear equations $`f(i, x) = w(i)` with torsion-free
 targets can be avoided simultaneously, provided that none of them holds identically. Applied
 to linear maps precomposed with multiplication by a scalar, this allows one to perturb an
 element while preserving a congruence, and simultaneously keep its images under finitely many
@@ -24,7 +26,8 @@ equation that is not constant on the line excludes at most one scalar. It works 
 infinite domain, without requiring the source to be a vector space.
 
 This is an affine analogue over a domain of Mathlib's
-`Submodule.exists_forall_notMem_of_forall_ne_top`, which treats submodules over an infinite field.
+{name (scope := "Mathlib.Algebra.Module.Submodule.Union")}`Submodule.exists_forall_notMem_of_forall_ne_top`,
+which treats submodules over an infinite field.
 -/
 public section
 
@@ -35,7 +38,7 @@ variable {R M ι : Type*} [Ring R] [IsDomain R] [Infinite R]
   {N : ι → Type*} [∀ i, AddCommGroup (N i)] [∀ i, Module R (N i)]
   [∀ i, Module.IsTorsionFree R (N i)]
 
-/-- Over an infinite domain, finitely many linear equations `f i x = w i` with torsion-free
+/-- Over an infinite domain, finitely many linear equations $`f(i, x) = w(i)` with torsion-free
 targets can be avoided simultaneously, provided that each of them fails somewhere. -/
 theorem exists_forall_apply_ne [Finite ι] (f : ∀ i, M →ₗ[R] N i) (w : ∀ i, N i)
     (h : ∀ i, ∃ y, f i y ≠ w i) : ∃ x, ∀ i, f i x ≠ w i := by

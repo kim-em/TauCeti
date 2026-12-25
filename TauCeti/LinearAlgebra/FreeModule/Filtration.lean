@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.LinearAlgebra.DirectSum.Basis
 public import TauCeti.LinearAlgebra.DirectSum.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free modules with an exhaustive filtration by free subquotients
 
-Let `N 0 ≤ N 1 ≤ ⋯` be an increasing sequence of submodules of `M`, with `N 0` free and
-supremum `⊤`. If every subquotient `N (j + 1) ⧸ N j` is free, then `M` is free. Splitting each
-subquotient off `N (j + 1)` identifies `M` with the direct sum of `N 0` and the subquotients.
+Let $`N 0 \le N 1 \le \cdots` be an increasing sequence of submodules of $`M`, with $`N 0` free and
+supremum $`\top`. If every subquotient $`N (j + 1) / N j` is free, then $`M` is free. Splitting each
+subquotient off $`N(j + 1)` identifies $`M` with the direct sum of $`N 0` and the subquotients.
 
 No finiteness is assumed: this is the form needed when a module that is not finitely generated
 over the base, such as a polynomial ring, is filtered by degree.
 
 ## Main declarations
 
-* `Module.Free.of_filtration`: a module with an exhaustive filtration by free subquotients is
-  free.
+* {forward}`Module.Free.of_filtration`: a module with an exhaustive filtration by free subquotients
+  is free.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace Module.Free
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- A module with an exhaustive increasing filtration `⊥ = N 0 ≤ N 1 ≤ ⋯`, all of whose
-subquotients `N (j + 1) ⧸ N j` are free, is free. -/
+/-- A module with an exhaustive increasing filtration $`\bot = N 0 \le N 1 \le \cdots`, all of whose
+subquotients $`N (j + 1) / N j` are free, is free. -/
 private theorem of_filtration_of_bot (N : ℕ → Submodule R M) (hN : Monotone N) (h0 : N 0 = ⊥)
     (htop : ⨆ j, N j = ⊤)
     (hfree : ∀ j, Module.Free R (N (j + 1) ⧸ (N j).submoduleOf (N (j + 1)))) :
@@ -64,8 +67,8 @@ private theorem of_filtration_of_bot (N : ℕ → Submodule R M) (hN : Monotone 
       simpa [f] using Submodule.mem_comap.mp hmem
   exact Module.Free.of_equiv (LinearEquiv.ofBijective _ ⟨hψinj, hψsurj⟩)
 
-/-- A module with an exhaustive increasing filtration `N 0 ≤ N 1 ≤ ⋯`, whose initial term
-and successive subquotients `N (j + 1) ⧸ N j` are free, is free. -/
+/-- A module with an exhaustive increasing filtration $`N 0 \le N 1 \le \cdots`, whose initial term
+and successive subquotients $`N (j + 1) / N j` are free, is free. -/
 theorem of_filtration (N : ℕ → Submodule R M) (hN : Monotone N)
     (h0 : Module.Free R (N 0)) (htop : ⨆ j, N j = ⊤)
     (hfree : ∀ j, Module.Free R (N (j + 1) ⧸ (N j).submoduleOf (N (j + 1)))) :

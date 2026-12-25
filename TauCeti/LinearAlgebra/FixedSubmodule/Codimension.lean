@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.FixedSubmodule.FiniteOrder
 import TauCeti.LinearAlgebra.Dimension.Intersection
 
+set_option doc.verso true
+
 /-!
 # Codimension bounds for cyclic norm conditions
 
@@ -15,10 +17,13 @@ The codimension imposed by requiring several cyclic norm sums to vanish is at mo
 sum of the dimensions of their fixed spaces. For this bound the operators need not commute,
 and their periods need not be invertible in the coefficient field.
 
-The dimension estimate is used in `New.Data.le_finrank_ramifiedSourceForms` in
-`grh/src/New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean (`72fead1`).
-The half-dimension comparison generalizes `New.Data.finrank_sourceForm_le_two_mul` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of the same revision.
+The dimension estimate is used in the source's lower bound on the dimension of the ramified source
+forms in
+[grh/src/New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ShortColumns.lean)
+of lsernau/grh-lean at commit 72fead1. The half-dimension comparison generalizes the source's lemma
+bounding the dimension of a source form by twice a dimension in
+[grh/src/New/Reduction/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/ShortAndEnough.lean)
+of the same revision.
 -/
 
 public section
@@ -47,9 +52,9 @@ theorem finrank_le_finrank_iInf_ker_sum_pow_add (f : ι → Module.End K V) {n :
   · rw [Module.finrank_of_not_finite hV]
     exact Nat.zero_le _
 
-/-- If each fixed-space dimension is at most `dim V / n`, the common kernel of the cyclic
-norms has dimension at least `(1 - Fintype.card ι / n) * dim V` for positive `n`. The
-cross-multiplied form holds also at `n = 0`. -/
+/-- If each fixed-space dimension is at most $`\dim V / n`, the common kernel of the cyclic norms
+has dimension at least $`(1 - \operatorname{card}(\iota) / n) \cdot \dim V` for positive {lean}`n`.
+The cross-multiplied form holds also at $`n = 0`. -/
 theorem mul_finrank_iInf_ker_sum_pow_ge (f : ι → Module.End K V) {n : ℕ}
     (hn : ∀ i, f i ^ n = 1) (hfix : ∀ i, n * finrank K (f i).fixedSubmodule ≤ finrank K V) :
     (n - Fintype.card ι) * finrank K V ≤
@@ -61,9 +66,10 @@ theorem mul_finrank_iInf_ker_sum_pow_ge (f : ι → Module.End K V) {n : ℕ}
   rw [Nat.sub_mul]
   exact Nat.sub_le_of_le_add (h.trans (Nat.add_le_add_left hsum _))
 
-/-- The common kernel of the cyclic norms retains at least half the dimension of `V` when
-`n` is at least twice the number of conditions and each fixed-space dimension satisfies the
-indicated bound. The operators need not commute, and `n` need not be invertible in `K`. -/
+/-- The common kernel of the cyclic norms retains at least half the dimension of {lean}`V` when
+{lean}`n` is at least twice the number of conditions and each fixed-space dimension satisfies the
+indicated bound. The operators need not commute, and {lean}`n` need not be invertible in {lean}`K`.
+-/
 theorem finrank_le_two_mul_finrank_iInf_ker_sum_pow (f : ι → Module.End K V) {n : ℕ}
     (hcard : 2 * Fintype.card ι ≤ n) (hn : ∀ i, f i ^ n = 1)
     (hfix : ∀ i, n * finrank K (f i).fixedSubmodule ≤ finrank K V) :

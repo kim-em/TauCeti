@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The odd cyclic generators `q_θ^{(p)}(p^k)`
+# The odd cyclic generators $`q_{\theta}^{(p)}(p^k)`
 
-For an odd natural number `m` and an integer `θ`, this file constructs the cyclic group `ℤ/m`
-with pairing and quadratic form
+For an odd natural number $`m` and an integer $`\theta`, this file constructs the cyclic group
+$`\mathbb{Z}/m` with pairing and quadratic form
 
-```text
+```
 b(x, y) = θxy / m,   q(x) = θ(m + 1)x² / (2m).
 ```
 
-Since `m` is odd, `(m + 1) / 2` is an integer inverse of `2` modulo `m`, so `2q(x) = b(x, x)` and
-`q` takes values in the `m`-torsion of `ℚ/ℤ`. It is the only quadratic form on `ℤ/m` with polar
-form `b`, because two such forms differ by an additive map `d` with `2d = 0`, and `2` is invertible
-on a group of odd order. The naive half-norm `θx² / (2m)` is not well defined modulo `m` when `θ` is
-odd, and the factor `m + 1` repairs it without changing the pairing.
+Since $`m` is odd, $`(m + 1) / 2` is an integer inverse of $`2` modulo $`m`, so $`2q(x) = b(x, x)`
+and $`q` takes values in the $`m`-torsion of $`\mathbb{Q}/\mathbb{Z}`. It is the only quadratic form
+on $`\mathbb{Z}/m` with polar form $`b`, because two such forms differ by an additive map $`d` with
+$`2d = 0`, and $`2` is invertible on a group of odd order. The naive half-norm $`\theta x^2 / (2m)`
+is not well defined modulo $`m` when $`\theta` is odd, and the factor $`m + 1` repairs it without
+changing the pairing.
 
-For an odd prime `p`, `k ≥ 1` and `θ` prime to `p`, the module on `ℤ/p^k` is **Nikulin's odd
-cyclic generator** `q_θ^{(p)}(p^k)`, the discriminant form of the rank-one `p`-adic lattice with
-Gram matrix `(θ·p^k)`. (The natural generator of that discriminant group has pairing value
-`θ⁻¹/p^k`, and `θ⁻¹ = θ·(θ⁻¹)²` lies in the square class of `θ`.) Nikulin's classification of
-nondegenerate finite quadratic modules writes the odd-primary part of every such module as an
-orthogonal sum of these. The form is nondegenerate exactly when `θ` is prime to `m`.
+For an odd prime $`p`, $`k \ge 1` and $`\theta` prime to $`p`, the module on $`\mathbb{Z}/p^k` is
+*Nikulin's odd cyclic generator* $`q_{\theta}^{(p)}(p^k)`, the discriminant form of the rank-one
+$`p`-adic lattice with Gram matrix $`(\theta\cdot p^k)`. (The natural generator of that discriminant
+group has pairing value $`\theta^{-1}/p^k`, and $`\theta^{-1} = \theta\cdot(\theta^{-1})^2` lies in
+the square class of $`\theta`.) Nikulin's classification of nondegenerate finite quadratic modules
+writes the odd-primary part of every such module as an orthogonal sum of these. The form is
+nondegenerate exactly when $`\theta` is prime to $`m`.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.oddCyclic`: the finite quadratic module on `ℤ/m`, `m` odd, with
-  pairing `θxy / m`.
-* `TauCeti.FiniteQuadraticModule.oddCyclic_quadratic_intCast` and
-  `TauCeti.FiniteQuadraticModule.oddCyclic_pairing_intCast`: its values on integers.
-* `TauCeti.FiniteQuadraticModule.pow_nsmul_oddCyclic_quadratic`: scaling the form of
-  `q_θ^{(p)}(p^{j+e})` by `p^j` is the form of `q_θ^{(p)}(p^e)` read through reduction modulo
-  `p^e`.
-* `TauCeti.FiniteQuadraticModule.isNondegenerate_oddCyclic_iff`: it is nondegenerate exactly when
-  `m` and `θ` are coprime.
+* {forward}`TauCeti.FiniteQuadraticModule.oddCyclic`: the finite quadratic module on
+  $`\mathbb{Z}/m`, $`m` odd, with pairing $`\theta x y / m`.
+* {forward}`TauCeti.FiniteQuadraticModule.oddCyclic_quadratic_intCast` and
+  {forward}`TauCeti.FiniteQuadraticModule.oddCyclic_pairing_intCast`: its values on integers.
+* {forward}`TauCeti.FiniteQuadraticModule.pow_nsmul_oddCyclic_quadratic`: scaling the form of
+  $`q_{\theta}^{(p)}(p^{j+e})` by $`p^j` is the form of $`q_{\theta}^{(p)}(p^e)` read through
+  reduction modulo $`p^e`.
+* {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_oddCyclic_iff`: it is nondegenerate
+  exactly when $`m` and $`\theta` are coprime.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.8 for the
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.8 for the
   generators, in particular Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -57,11 +62,12 @@ namespace TauCeti.FiniteQuadraticModule
 
 variable (m : ℕ) (hm : Odd m) (θ : ℤ)
 
-/-- The cyclic group `ℤ/m`, for odd `m`, with pairing `b(x, y) = θxy / m` and quadratic form
-`q(x) = θ(m + 1)x² / (2m)`, the unique quadratic form with polar `b`. For `m = p^k` with `p` an odd
-prime, `k ≥ 1` and `θ` prime to `p`, this is **Nikulin's odd cyclic generator**
-`q_θ^{(p)}(p^k)`, the discriminant form of the rank-one `p`-adic lattice with Gram matrix
-`(θ·p^k)`. It is nondegenerate exactly when `θ` is prime to `m`. -/
+/-- The cyclic group $`\mathbb{Z}/m`, for odd {lean}`m`, with pairing $`b(x, y) = \theta x y / m`
+and quadratic form $`q(x) = \theta(m + 1)x^2 / (2m)`, the unique quadratic form with polar $`b`. For
+$`m = p^k` with $`p` an odd prime, $`k \ge 1` and {lean}`θ` prime to $`p`, this is *Nikulin's odd
+cyclic generator* $`q_{\theta}^{(p)}(p^k)`, the discriminant form of the rank-one $`p`-adic lattice
+with Gram matrix $`(\theta\cdot p^k)`. It is nondegenerate exactly when {lean}`θ` is prime to
+{lean}`m`. -/
 @[expose] noncomputable def oddCyclic : FiniteQuadraticModule :=
   haveI : NeZero m := ⟨hm.pos.ne'⟩
   cyclic m (((θ * (m + 1) / (2 * m) : ℚ)) : AddCircle (1 : ℚ))
@@ -78,13 +84,14 @@ prime, `k ≥ 1` and `θ` prime to `p`, this is **Nikulin's odd cyclic generator
       push_cast
       field_simp)
 
-/-- The order of `oddCyclic m hm θ` is `m`: its carrier is `ZMod m` by definition. -/
+/-- The order of {lean}`oddCyclic m hm θ` is {lean}`m`: its carrier is {lean}`ZMod m` by definition.
+-/
 @[simp]
 theorem natCard_oddCyclic : Nat.card (oddCyclic m hm θ) = m :=
   Nat.card_zmod m
 
-/-- The quadratic form of `oddCyclic m hm θ` on the reduction of an integer `j` is
-`θ(m + 1)j² / (2m)`. -/
+/-- The quadratic form of {lean}`oddCyclic m hm θ` on the reduction of an integer {lean}`j` is
+$`\theta(m + 1)j^2 / (2m)`. -/
 @[simp]
 theorem oddCyclic_quadratic_intCast (j : ℤ) :
     (oddCyclic m hm θ).quadratic (j : ZMod m) =
@@ -94,7 +101,8 @@ theorem oddCyclic_quadratic_intCast (j : ℤ) :
   push_cast
   ring_nf
 
-/-- The pairing of `oddCyclic m hm θ` on the reductions of integers `i` and `j` is `θij / m`. -/
+/-- The pairing of {lean}`oddCyclic m hm θ` on the reductions of integers {lean}`i` and {lean}`j` is
+$`\theta i j / m`. -/
 @[simp]
 theorem oddCyclic_pairing_intCast (i j : ℤ) :
     (oddCyclic m hm θ).toFiniteBilinearModule.pairing (i : ZMod m) (j : ZMod m) =
@@ -117,8 +125,8 @@ theorem oddCyclic_pairing (x y : ZMod m) :
   rw [oddCyclic_pairing_intCast]
   simpa only [Int.cast_mul] using (ZMod.toRatAddCircle_intCast m (θ * i * j)).symm
 
-/-- The odd cyclic quadratic form is the rational-circle character of `θx²/2`, with division
-by `2` performed using its integer inverse `(m + 1) / 2` modulo `m`. -/
+/-- The odd cyclic quadratic form is the rational-circle character of $`\theta x^2/2`, with division
+by $`2` performed using its integer inverse $`(m + 1) / 2` modulo {lean}`m`. -/
 @[simp low]
 theorem oddCyclic_quadratic (x : ZMod m) :
     (oddCyclic m hm θ).quadratic x =
@@ -138,8 +146,8 @@ theorem oddCyclic_quadratic (x : ZMod m) :
   rw [← hhalfq]
   ring
 
-/-- Scaling the form of `q_θ^{(p)}(p^{j+e})` by `p^j` is the form of `q_θ^{(p)}(p^e)` read
-through the reduction modulo `p^e`. -/
+/-- Scaling the form of $`q_{\theta}^{(p)}(p^{j+e})` by $`p^j` is the form of
+$`q_{\theta}^{(p)}(p^e)` read through the reduction modulo $`p^e`. -/
 theorem pow_nsmul_oddCyclic_quadratic {p : ℕ} (hp : Odd p) (j e : ℕ) (θ : ℤ)
     (x : ZMod (p ^ (j + e))) :
     p ^ j • (oddCyclic (p ^ (j + e)) hp.pow θ).quadratic x =
@@ -159,8 +167,8 @@ theorem pow_nsmul_oddCyclic_quadratic {p : ℕ} (hp : Odd p) (j e : ℕ) (θ : �
   field_simp
   ring
 
-/-- **`oddCyclic m hm θ` is nondegenerate exactly when `θ` is prime to `m`.** If `d > 1` divides
-both, the nonzero element `m / d` lies in the radical. -/
+/-- *{lean}`oddCyclic m hm θ` is nondegenerate exactly when {lean}`θ` is prime to {lean}`m`.* If
+$`d > 1` divides both, the nonzero element $`m / d` lies in the radical. -/
 @[simp]
 theorem isNondegenerate_oddCyclic_iff :
     (oddCyclic m hm θ).IsNondegenerate ↔ IsCoprime (m : ℤ) θ := by

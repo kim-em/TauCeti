@@ -8,44 +8,49 @@ module
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Scaling
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.ModTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discriminant form of `M(2)` for an even unimodular lattice `M`
+# The discriminant form of $`M(2)` for an even unimodular lattice $`M`
 
-Let `M` be an even unimodular lattice and `M(2) = 2 • M` its rescaling by two. Multiplication by
-two identifies the discriminant group of `M(2)` with `M / 2M`
-(`TauCeti.IntegralLattice.IsUnimodular.discriminantGroupScaleEquiv`), and under this
-identification the discriminant quadratic form of `M(2)`, valued in `ℚ/ℤ`, is half of the
-quadratic form `Q₂(x mod 2) = B(x, x) / 2 mod 2` over `ZMod 2`:
+Let $`M` be an even unimodular lattice and $`M(2) = 2 \cdot M` its rescaling by two. Multiplication
+by two identifies the discriminant group of $`M(2)` with $`M / 2M`
+({name}`TauCeti.IntegralLattice.IsUnimodular.discriminantGroupScaleEquiv`), and under this
+identification the discriminant quadratic form of $`M(2)`, valued in $`\mathbb{Q}/\mathbb{Z}`, is
+half of the quadratic form $`Q_2(x \bmod 2) = B(x, x) / 2 \bmod 2` over {lean}`ZMod 2`:
 
-```text
+```
 q_{M(2)}(x / 2 mod M) = Q₂(x mod 2) / 2 mod ℤ.
 ```
 
-Since `ZMod 2 → ℚ/ℤ`, `t ↦ t / 2`, is injective, a transformation of `M / 2M` preserves `Q₂` exactly
-when the corresponding transformation of the discriminant group preserves `q_{M(2)}`. So the
-orthogonal group `O(q_{M(2)})` of the discriminant form is the orthogonal group `O(Q₂)` of the
-nonsingular quadratic space `M / 2M` over `ZMod 2`, and the action of `O(M) = O(M(2))` on the
-discriminant form is its action on `M / 2M` by reduction modulo two.
+Since $`\mathbb{Z}/2\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}`, $`t \mapsto t / 2`, is injective, a
+transformation of $`M / 2M` preserves $`Q_2` exactly when the corresponding transformation of the
+discriminant group preserves $`q_{M(2)}`. So the orthogonal group $`O(q_{M(2)})` of the discriminant
+form is the orthogonal group $`O(Q_2)` of the nonsingular quadratic space $`M / 2M` over
+{lean}`ZMod 2`, and the action of $`O(M) = O(M(2))` on the discriminant form is its action on
+$`M / 2M` by reduction modulo two.
 
-This turns the image of `O(M(2)) → O(q_{M(2)})` into a subgroup of `O(Q₂)` containing the
-reductions of all isometries of `M`, in particular the orthogonal transvections coming from
-reflections in roots of `M`. For `M = U ⊕ E₈(-1)` the rescaling `U(2) ⊕ E₈(-2)` is the invariant
-lattice of an Enriques involution on the K3 lattice.
+This turns the image of $`O(M(2)) \to O(q_{M(2)})` into a subgroup of $`O(Q_2)` containing the
+reductions of all isometries of $`M`, in particular the orthogonal transvections coming from
+reflections in roots of $`M`. For $`M = U \oplus E_8(-1)` the rescaling $`U(2) \oplus E_8(-2)` is
+the invariant lattice of an Enriques involution on the K3 lattice.
 
 ## Main declarations
 
-* `q_{M(2)} = Q₂ / 2` under `A_{M(2)} ≃ M / 2M`:
-  `TauCeti.IntegralLattice.IsUnimodular.discriminantQuadraticMap_discriminantGroupScaleEquiv_symm`.
-* `TauCeti.IntegralLattice.IsUnimodular.discriminantOrthogonalGroupEquivModTwo`: the group
-  isomorphism `O(q_{M(2)}) ≃* O(Q₂)` induced by `A_{M(2)} ≃ M / 2M`.
-* `discriminantOrthogonalGroupEquivModTwo_discriminantOrthogonalHom_smul`: it carries the
-  discriminant action of an isometry of `M`, viewed in `O(M(2))`, to its reduction modulo two.
+* $`q_{M(2)} = Q_2 / 2` under $`A_{M(2)} \simeq M / 2M`:
+  {forward}`TauCeti.IntegralLattice.IsUnimodular.discriminantQuadraticMap_discriminantGroupScaleEquiv_symm`.
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.discriminantOrthogonalGroupEquivModTwo`: the group
+  isomorphism $`O(q_{M(2)}) \simeq_{*} O(Q_2)` induced by $`A_{M(2)} \simeq M / 2M`.
+* {forward (full := TauCeti.IntegralLattice.IsUnimodular.discriminantOrthogonalGroupEquivModTwo_discriminantOrthogonalHom_smul)}`discriminantOrthogonalGroupEquivModTwo_discriminantOrthogonalHom_smul`:
+  it carries the discriminant action of an isometry of $`M`, viewed in $`O(M(2))`, to its reduction
+  modulo two.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2.
 -/
 
 public section
@@ -56,10 +61,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
 namespace IsUnimodular
 
-/-- **The discriminant form of `M(2)` is half the quadratic form of `M / 2M`.** For an even
-unimodular lattice `L`, under the identification `A_{L(2)} ≃ L / 2L` given by multiplication by two,
-the discriminant quadratic form of `L(2)` is `Q₂ / 2 mod ℤ`, where `Q₂` is the quadratic form
-`B(x, x) / 2 mod 2` on `L / 2L`. -/
+/-- *The discriminant form of $`M(2)` is half the quadratic form of $`M / 2M`.* For an even
+unimodular lattice {lean}`L`, under the identification $`A_{L(2)} \simeq L / 2L` given by
+multiplication by two, the discriminant quadratic form of $`L(2)` is $`Q_2 / 2 \bmod \mathbb{Z}`,
+where $`Q_2` is the quadratic form $`B(x, x) / 2 \bmod 2` on $`L / 2L`. -/
 theorem discriminantQuadraticMap_discriminantGroupScaleEquiv_symm (hu : L.IsUnimodular)
     (hL : L.IsEven) (c : QuotSMulTop (2 : ℤ) L) :
     ((2 : ℤ) • L).discriminantQuadraticMap (hL.smul 2)
@@ -79,7 +84,8 @@ theorem discriminantQuadraticMap_discriminantGroupScaleEquiv_symm (hu : L.IsUnim
     push_cast
     ring
 
-/-- The discriminant form of `L(2)` at a class `a`, read off from `Q₂` at its image in `L / 2L`. -/
+/-- The discriminant form of $`L(2)` at a class {lean}`a`, read off from $`Q_2` at its image in
+$`L / 2L`. -/
 private theorem discriminantQuadraticMap_eq (hu : L.IsUnimodular) (hL : L.IsEven)
     (a : ((2 : ℤ) • L).DiscriminantGroup) :
     ((2 : ℤ) • L).discriminantQuadraticMap (hL.smul 2) a =
@@ -90,7 +96,8 @@ private theorem discriminantQuadraticMap_eq (hu : L.IsUnimodular) (hL : L.IsEven
 
 variable [((2 : ℤ) • L).IsNondegenerate]
 
-/-- The identification `A_{L(2)} ≃ L / 2L`, on the carrier of the discriminant quadratic module. -/
+/-- The identification $`A_{L(2)} \simeq L / 2L`, on the carrier of the discriminant quadratic
+module. -/
 private noncomputable def moduleEquivModTwo (hu : L.IsUnimodular) (hL : L.IsEven) :
     ((2 : ℤ) • L).discriminantQuadraticModule (hL.smul 2) ≃ₗ[ℤ] QuotSMulTop (2 : ℤ) L :=
   hu.discriminantGroupScaleEquiv two_ne_zero
@@ -101,8 +108,8 @@ private theorem quadratic_eq (hu : L.IsUnimodular) (hL : L.IsEven)
       ZMod.toRatAddCircle 2 ((L.quadraticForm hL).reduceModTwo (moduleEquivModTwo hu hL a)) :=
   (discriminantQuadraticModule_quadratic _ _ a).trans (discriminantQuadraticMap_eq hu hL a)
 
-/-- The `ZMod 2`-linear automorphism of `L / 2L` corresponding to an automorphism of the
-discriminant group of `L(2)`. -/
+/-- The {lean}`ZMod 2`-linear automorphism of $`L / 2L` corresponding to an automorphism of the
+discriminant group of $`L(2)`. -/
 private noncomputable def conjModTwo (hu : L.IsUnimodular) (hL : L.IsEven)
     (σ : ((2 : ℤ) • L).discriminantQuadraticModule (hL.smul 2) ≃ₗ[ℤ]
       ((2 : ℤ) • L).discriminantQuadraticModule (hL.smul 2)) :
@@ -117,10 +124,10 @@ private theorem conjModTwo_apply (hu : L.IsUnimodular) (hL : L.IsEven)
     conjModTwo hu hL σ c = moduleEquivModTwo hu hL (σ ((moduleEquivModTwo hu hL).symm c)) :=
   (rfl)
 
-/-- **The orthogonal group of the discriminant form of `M(2)`.** For an even unimodular lattice
-`L`, the identification `A_{L(2)} ≃ L / 2L` given by multiplication by two identifies the
-orthogonal group of the discriminant quadratic form of `L(2)` with the orthogonal group of the
-quadratic form `B(x, x) / 2 mod 2` over `ZMod 2` on `L / 2L`. -/
+/-- *The orthogonal group of the discriminant form of $`M(2)`.* For an even unimodular lattice
+{lean}`L`, the identification $`A_{L(2)} \simeq L / 2L` given by multiplication by two identifies
+the orthogonal group of the discriminant quadratic form of $`L(2)` with the orthogonal group of the
+quadratic form $`B(x, x) / 2 \bmod 2` over {lean}`ZMod 2` on $`L / 2L`. -/
 noncomputable def discriminantOrthogonalGroupEquivModTwo (hu : L.IsUnimodular) (hL : L.IsEven) :
     FiniteQuadraticModule.orthogonalGroup (((2 : ℤ) • L).discriminantQuadraticModule (hL.smul 2))
       ≃* QuadraticMap.orthogonalGroup (L.quadraticForm hL).reduceModTwo where
@@ -141,8 +148,8 @@ noncomputable def discriminantOrthogonalGroupEquivModTwo (hu : L.IsUnimodular) (
   map_mul' σ σ' := Subtype.ext <| LinearEquiv.ext fun c ↦ by
     simp [conjModTwo_apply]
 
-/-- The orthogonal transformation of `L / 2L` corresponding to `σ ∈ O(q_{L(2)})` is `σ`
-conjugated by the identification `A_{L(2)} ≃ L / 2L`. -/
+/-- The orthogonal transformation of $`L / 2L` corresponding to $`\sigma \in O(q_{L(2)})` is
+{lean}`σ` conjugated by the identification $`A_{L(2)} \simeq L / 2L`. -/
 @[simp]
 theorem coe_discriminantOrthogonalGroupEquivModTwo_apply (hu : L.IsUnimodular) (hL : L.IsEven)
     (σ : FiniteQuadraticModule.orthogonalGroup
@@ -154,8 +161,8 @@ theorem coe_discriminantOrthogonalGroupEquivModTwo_apply (hu : L.IsUnimodular) (
         (σ.val ((hu.discriminantGroupScaleEquiv two_ne_zero).symm c)) :=
   (rfl)
 
-/-- The automorphism of the discriminant group of `L(2)` corresponding to `τ ∈ O(Q₂)` is `τ`
-conjugated by the identification `A_{L(2)} ≃ L / 2L`. -/
+/-- The automorphism of the discriminant group of $`L(2)` corresponding to $`\tau \in O(Q_2)` is
+{lean}`τ` conjugated by the identification $`A_{L(2)} \simeq L / 2L`. -/
 @[simp]
 theorem coe_discriminantOrthogonalGroupEquivModTwo_symm_apply (hu : L.IsUnimodular)
     (hL : L.IsEven) (τ : QuadraticMap.orthogonalGroup (L.quadraticForm hL).reduceModTwo)
@@ -166,10 +173,10 @@ theorem coe_discriminantOrthogonalGroupEquivModTwo_symm_apply (hu : L.IsUnimodul
           (hu.discriminantGroupScaleEquiv two_ne_zero a)) :=
   (rfl)
 
-/-- **The discriminant action of `O(M)` on `M(2)` is reduction modulo two.** For an even
-unimodular lattice `L` and an isometry `g` of `L`, viewed as an isometry of `L(2)`, the
-isomorphism `O(q_{L(2)}) ≃* O(Q₂)` carries the action of `g` on the discriminant form of `L(2)` to
-the reduction of `g` modulo two. -/
+/-- *The discriminant action of $`O(M)` on $`M(2)` is reduction modulo two.* For an even unimodular
+lattice {lean}`L` and an isometry {lean}`g` of {lean}`L`, viewed as an isometry of $`L(2)`, the
+isomorphism $`O(q_{L(2)}) \simeq_{*} O(Q_2)` carries the action of {lean}`g` on the discriminant
+form of $`L(2)` to the reduction of {lean}`g` modulo two. -/
 theorem discriminantOrthogonalGroupEquivModTwo_discriminantOrthogonalHom_smul
     (hu : L.IsUnimodular) (hL : L.IsEven) (g : Isometry L L) :
     hu.discriminantOrthogonalGroupEquivModTwo hL

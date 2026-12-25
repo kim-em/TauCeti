@@ -12,55 +12,64 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Comparison
 import TauCeti.LinearAlgebra.FiniteBilinearModule.ZMod.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Classification
 import Mathlib.FieldTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-elementary finite quadratic modules
 
-A finite quadratic module is *`2`-elementary* when its group is killed by `2`, so that it is
-`(ℤ/2)^a` for some `a`. This file shows that a nondegenerate `2`-elementary module is an orthogonal
-sum of Nikulin's generators of exponent one: the cyclic modules `q_θ^{(2)}(2)` on `ℤ/2` with `θ`
-odd, whose quadratic form takes the value `θ/4` on the generator, and the rank-two modules
-`u^{(2)}(2)` and `v^{(2)}(2)` on `(ℤ/2)²`, whose quadratic forms take values in `½ℤ/ℤ`.
+A finite quadratic module is _$`2`-elementary_ when its group is killed by $`2`, so that it is
+$`(\mathbb{Z}/2)^a` for some $`a`. This file shows that a nondegenerate $`2`-elementary module is an
+orthogonal sum of Nikulin's generators of exponent one: the cyclic modules $`q_{\theta}^{(2)}(2)` on
+$`\mathbb{Z}/2` with $`\theta` odd, whose quadratic form takes the value $`\theta/4` on the
+generator, and the rank-two modules $`u^{(2)}(2)` and $`v^{(2)}(2)` on $`(\mathbb{Z}/2)^2`, whose
+quadratic forms take values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`.
 
-Reading off the Gauss-sum invariants of the summands, `±1` for each `q_θ^{(2)}(2)`, `0` for
-`u^{(2)}(2)` and `4` for `v^{(2)}(2)`, constrains the Gauss-sum invariant `sign q ∈ ℤ/8` of a
-nondegenerate `2`-elementary module of order `2^a`:
+Reading off the Gauss-sum invariants of the summands, $`\pm1` for each $`q_{\theta}^{(2)}(2)`, $`0`
+for $`u^{(2)}(2)` and $`4` for $`v^{(2)}(2)`, constrains the Gauss-sum invariant
+$`\operatorname{sign}(q) \in \mathbb{Z}/8` of a nondegenerate $`2`-elementary module of order
+$`2^a`:
 
-* `sign q ≡ a (mod 2)`;
-* if `q` takes values in `½ℤ/ℤ`, that is, no `q_θ^{(2)}(2)` occurs, then `sign q ∈ {0, 4}`;
-* if `a = 1`, then `sign q = ±1`;
-* if `a = 2` and `sign q = 4`, then `q` takes values in `½ℤ/ℤ`.
+* $`\operatorname{sign}(q) \equiv a(\operatorname{mod}(2))`;
+* if $`q` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`, that is, no $`q_{\theta}^{(2)}(2)`
+  occurs, then $`\operatorname{sign}(q) \in \{0, 4\}`;
+* if $`a = 1`, then $`\operatorname{sign}(q) = \pm1`;
+* if $`a = 2` and $`\operatorname{sign}(q) = 4`, then $`q` takes values in
+  $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`.
 
 Through Milgram's theorem these become conditions on the signatures of even lattices with
-`2`-elementary discriminant group, the arithmetic half of Nikulin's Theorem 3.6.2.
+$`2`-elementary discriminant group, the arithmetic half of Nikulin's Theorem 3.6.2.
 
-These three invariants are also complete: two nondegenerate `2`-elementary modules are
-isometric exactly when their orders, Gauss signs and `½ℤ/ℤ`-valuedness agree. Indeed their
-polar pairings, read over `𝔽₂`, are classified by dimension and alternation. Nikulin's
-comparison theorem then recovers the quadratic form from the pairing and the Gauss sign.
+These three invariants are also complete: two nondegenerate $`2`-elementary modules are isometric
+exactly when their orders, Gauss signs and $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`-valuedness agree.
+Indeed their polar pairings, read over $`\mathbb{F}_2`, are classified by dimension and alternation.
+Nikulin's comparison theorem then recovers the quadratic form from the pairing and the Gauss sign.
 
 ## Main results
 
-* `TauCeti.FiniteBilinearModule.nonempty_isometry_iff_of_two_nsmul_eq_zero`: elementary
+* {forward}`TauCeti.FiniteBilinearModule.nonempty_isometry_iff_of_two_nsmul_eq_zero`: elementary
   two-group pairings are classified by their order and alternation type.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_of_two_nsmul_eq_zero`: complete
-  classification by order, Gauss sign and `½ℤ/ℤ`-valuedness.
-* `TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_of_two_nsmul_eq_zero`: a nondegenerate
-  `2`-elementary module is an orthogonal sum of copies of `q_θ^{(2)}(2)`, `u^{(2)}(2)` and
-  `v^{(2)}(2)`.
-* `TauCeti.FiniteQuadraticModule.exists_gaussSign_eq_add_two_mul_of_two_nsmul_eq_zero`: the parity
-  of the Gauss-sum invariant.
-* `TauCeti.FiniteQuadraticModule.exists_gaussSign_eq_four_mul_of_quadratic_add_self_eq_zero`: the
-  Gauss-sum invariant of a nondegenerate module with values in `½ℤ/ℤ` is `0` or `4`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_eq_one_or_eq_neg_one_of_natCard_eq_two`: the
-  Gauss-sum invariant of a nondegenerate module of order two is `±1`.
-* `TauCeti.FiniteQuadraticModule.quadratic_add_self_eq_zero_of_gaussSign_eq_four`: a
-  nondegenerate `2`-elementary module of order four with invariant `4` takes values in `½ℤ/ℤ`.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_of_two_nsmul_eq_zero`: complete
+  classification by order, Gauss sign and $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`-valuedness.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_of_two_nsmul_eq_zero`: a
+  nondegenerate $`2`-elementary module is an orthogonal sum of copies of $`q_{\theta}^{(2)}(2)`,
+  $`u^{(2)}(2)` and $`v^{(2)}(2)`.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_gaussSign_eq_add_two_mul_of_two_nsmul_eq_zero`: the
+  parity of the Gauss-sum invariant.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_gaussSign_eq_four_mul_of_quadratic_add_self_eq_zero`:
+  the Gauss-sum invariant of a nondegenerate module with values in
+  $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}` is $`0` or $`4`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_eq_one_or_eq_neg_one_of_natCard_eq_two`: the
+  Gauss-sum invariant of a nondegenerate module of order two is $`\pm1`.
+* {forward}`TauCeti.FiniteQuadraticModule.quadratic_add_self_eq_zero_of_gaussSign_eq_four`: a
+  nondegenerate $`2`-elementary module of order four with invariant $`4` takes values in
+  $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
-  Propositions 1.8.1 and 1.11.2, Theorem 1.11.3, and §3.6 for `2`-elementary forms.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
+  Propositions 1.8.1 and 1.11.2, Theorem 1.11.3, and §3.6 for $`2`-elementary forms.
 -/
 
 public section
@@ -106,22 +115,22 @@ universe u
 
 /-! ## The decomposition -/
 
-/-- A module isometric to a module killed by `2` is killed by `2`. -/
+/-- A module isometric to a module killed by $`2` is killed by $`2`. -/
 private theorem two_nsmul_eq_zero_of_isometry {B C : FiniteQuadraticModule} (f : Isometry B C)
     (h2 : ∀ x : C, 2 • x = 0) (x : B) : 2 • x = 0 :=
   f.toLinearEquiv.injective (by rw [map_nsmul, map_zero]; exact h2 _)
 
-/-- The first summand of an orthogonal sum killed by `2` is killed by `2`. -/
+/-- The first summand of an orthogonal sum killed by $`2` is killed by $`2`. -/
 private theorem two_nsmul_eq_zero_fst {B C : FiniteQuadraticModule}
     (h2 : ∀ x : B.prod C, 2 • x = 0) (y : B) : 2 • y = 0 := by
   simpa using congrArg Prod.fst (h2 (y, 0))
 
-/-- The second summand of an orthogonal sum killed by `2` is killed by `2`. -/
+/-- The second summand of an orthogonal sum killed by $`2` is killed by $`2`. -/
 private theorem two_nsmul_eq_zero_snd {B C : FiniteQuadraticModule}
     (h2 : ∀ x : B.prod C, 2 • x = 0) (y : C) : 2 • y = 0 := by
   simpa using congrArg Prod.snd (h2 (0, y))
 
-/-- Each summand of an orthogonal sum of a family killed by `2` is killed by `2`. -/
+/-- Each summand of an orthogonal sum of a family killed by $`2` is killed by $`2`. -/
 private theorem two_nsmul_eq_zero_pi {ι : Type*} [Fintype ι] {B : ι → FiniteQuadraticModule}
     (h2 : ∀ x : pi B, 2 • x = 0) (i : ι) (y : B i) : 2 • y = 0 := by
   classical
@@ -129,10 +138,10 @@ private theorem two_nsmul_eq_zero_pi {ι : Type*} [Fintype ι] {B : ι → Finit
   simp only [Pi.smul_apply, Pi.single_eq_same] at h
   exact h
 
-/-- **A nondegenerate `2`-elementary module is an orthogonal sum of generators of exponent one**:
-of cyclic modules `q_θ^{(2)}(2)` with `θ` odd, and of copies of `u^{(2)}(2)` and `v^{(2)}(2)`.
-This is the generator decomposition `exists_isometry_prod_pi_generators` in which `2` kills every
-summand. -/
+/-- *A nondegenerate $`2`-elementary module is an orthogonal sum of generators of exponent one*: of
+cyclic modules $`q_{\theta}^{(2)}(2)` with $`\theta` odd, and of copies of $`u^{(2)}(2)` and
+$`v^{(2)}(2)`. This is the generator decomposition {name}`exists_isometry_prod_pi_generators` in
+which $`2` kills every summand. -/
 theorem exists_isometry_prod_pi_of_two_nsmul_eq_zero (A : FiniteQuadraticModule.{u})
     (hA : A.IsNondegenerate) (h2 : ∀ x : A, 2 • x = 0) :
     ∃ (b : ℕ) (η : Fin b → ℤ) (c d : ℕ), (∀ i, Odd (η i)) ∧
@@ -177,8 +186,9 @@ theorem exists_isometry_prod_pi_of_two_nsmul_eq_zero (A : FiniteQuadraticModule.
 
 /-! ## Numerical invariants -/
 
-/-- The order, Gauss-sum invariant and `½ℤ/ℤ`-valuedness of an orthogonal sum of `b` cyclic
-generators `q_θ^{(2)}(2)`, `c` copies of `u^{(2)}(2)` and `d` copies of `v^{(2)}(2)`. -/
+/-- The order, Gauss-sum invariant and $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`-valuedness of an
+orthogonal sum of $`b` cyclic generators $`q_{\theta}^{(2)}(2)`, $`c` copies of $`u^{(2)}(2)` and
+$`d` copies of $`v^{(2)}(2)`. -/
 private theorem exists_invariants_of_two_nsmul_eq_zero {A : FiniteQuadraticModule.{u}}
     (hA : A.IsNondegenerate) (h2 : ∀ x : A, 2 • x = 0) :
     ∃ (b c d : ℕ) (s : Fin b → ZMod 8), (∀ i, s i = 1 ∨ s i = -1) ∧
@@ -211,9 +221,9 @@ private theorem exists_invariants_of_two_nsmul_eq_zero {A : FiniteQuadraticModul
     let i : Fin b := ⟨0, Nat.pos_of_ne_zero hb⟩
     exact dyadicCyclic_one_quadratic_add_self_ne_zero (hη i) (h.1 i _)
 
-/-- **The Gauss-sum invariant of a nondegenerate `2`-elementary module of order `2^a` has the
-parity of `a`**: each cyclic summand `q_θ^{(2)}(2)` contributes `±1`, and each rank-two summand
-contributes `0` or `4` while adding `2` to `a`. -/
+/-- *The Gauss-sum invariant of a nondegenerate $`2`-elementary module of order $`2^a` has the
+parity of {lean}`a`*: each cyclic summand $`q_{\theta}^{(2)}(2)` contributes $`\pm1`, and each
+rank-two summand contributes $`0` or $`4` while adding $`2` to {lean}`a`. -/
 theorem exists_gaussSign_eq_add_two_mul_of_two_nsmul_eq_zero {A : FiniteQuadraticModule.{u}}
     (hA : A.IsNondegenerate) (h2 : ∀ x : A, 2 • x = 0) {a : ℕ} (ha : Nat.card A = 2 ^ a) :
     ∃ k : ZMod 8, A.gaussSign = a + 2 * k := by
@@ -230,8 +240,9 @@ theorem exists_gaussSign_eq_add_two_mul_of_two_nsmul_eq_zero {A : FiniteQuadrati
   push_cast
   ring
 
-/-- **A nondegenerate module whose quadratic form takes values in `½ℤ/ℤ` has Gauss-sum invariant
-`0` or `4`**: it is an orthogonal sum of copies of `u^{(2)}(2)` and `v^{(2)}(2)`. -/
+/-- *A nondegenerate module whose quadratic form takes values in
+$`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}` has Gauss-sum invariant $`0` or $`4`*: it is an orthogonal sum
+of copies of $`u^{(2)}(2)` and $`v^{(2)}(2)`. -/
 theorem exists_gaussSign_eq_four_mul_of_quadratic_add_self_eq_zero
     {A : FiniteQuadraticModule.{u}} (hA : A.IsNondegenerate)
     (hq : ∀ x : A, A.quadratic x + A.quadratic x = 0) : ∃ k : ZMod 8, A.gaussSign = 4 * k := by
@@ -240,8 +251,8 @@ theorem exists_gaussSign_eq_four_mul_of_quadratic_add_self_eq_zero
   obtain rfl := hb.1 hq
   exact ⟨d, by simp [hsign]⟩
 
-/-- **A nondegenerate module of order two has Gauss-sum invariant `±1`**: it is `q_θ^{(2)}(2)` for
-an odd `θ`. -/
+/-- *A nondegenerate module of order two has Gauss-sum invariant $`\pm1`*: it is
+$`q_{\theta}^{(2)}(2)` for an odd $`\theta`. -/
 theorem gaussSign_eq_one_or_eq_neg_one_of_natCard_eq_two {A : FiniteQuadraticModule.{u}}
     (hA : A.IsNondegenerate) (hcard : Nat.card A = 2) :
     A.gaussSign = 1 ∨ A.gaussSign = -1 := by
@@ -252,9 +263,9 @@ theorem gaussSign_eq_one_or_eq_neg_one_of_natCard_eq_two {A : FiniteQuadraticMod
   obtain ⟨rfl, hd⟩ : b = 1 ∧ d = 0 := by omega
   simpa [hsign, hd] using hs 0
 
-/-- **A nondegenerate `2`-elementary module of order four with Gauss-sum invariant `4` takes values
-in `½ℤ/ℤ`**: two cyclic summands `q_θ^{(2)}(2)` would give an invariant in `{-2, 0, 2}`, so it is
-`v^{(2)}(2)`. -/
+/-- *A nondegenerate $`2`-elementary module of order four with Gauss-sum invariant $`4` takes values
+in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`*: two cyclic summands $`q_{\theta}^{(2)}(2)` would give an
+invariant in $`\{-2, 0, 2\}`, so it is $`v^{(2)}(2)`. -/
 theorem quadratic_add_self_eq_zero_of_gaussSign_eq_four {A : FiniteQuadraticModule.{u}}
     (hA : A.IsNondegenerate) (h2 : ∀ x : A, 2 • x = 0) (hcard : Nat.card A = 4)
     (hsign : A.gaussSign = 4) (x : A) : A.quadratic x + A.quadratic x = 0 := by
@@ -270,9 +281,9 @@ theorem quadratic_add_self_eq_zero_of_gaussSign_eq_four {A : FiniteQuadraticModu
 
 /-! ## Complete isometry invariants -/
 
-/-- Nondegenerate `2`-elementary finite quadratic modules are classified by their order,
-their Gauss-sum invariant, and whether the quadratic form takes values in `½ℤ/ℤ`.
-The last invariant is Nikulin's `δ = 0` condition. -/
+/-- Nondegenerate $`2`-elementary finite quadratic modules are classified by their order, their
+Gauss-sum invariant, and whether the quadratic form takes values in
+$`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. The last invariant is Nikulin's $`\delta = 0` condition. -/
 theorem nonempty_isometry_iff_of_two_nsmul_eq_zero {A B : FiniteQuadraticModule}
     (hA : A.IsNondegenerate) (hB : B.IsNondegenerate)
     (h2A : ∀ x : A, 2 • x = 0) (h2B : ∀ x : B, 2 • x = 0) :

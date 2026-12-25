@@ -8,27 +8,29 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 public import Mathlib.Algebra.Group.Graph
 
+set_option doc.verso true
+
 /-!
 # Graphs of opposite-form isometries
 
-An isometry from a finite quadratic module `A` to the negative of `B` has a
-quadratic-isotropic graph in `A ⊥ B`. When `A` is nondegenerate, this graph equals its
+An isometry from a finite quadratic module $`A` to the negative of $`B` has a
+quadratic-isotropic graph in $`A \bot B`. When $`A` is nondegenerate, this graph equals its
 orthogonal complement and is therefore Lagrangian. These graphs are the glue subgroups
 used to place two even lattices with opposite discriminant forms in a unimodular overlattice.
 
-The subgroup is Mathlib's `AddMonoidHom.graph`; no separate graph carrier is introduced.
+The subgroup is Mathlib's {name}`AddMonoidHom.graph`; no separate graph carrier is introduced.
 Quadratic isotropy is characterized for arbitrary additive homomorphisms, including
 degenerate modules, before the nondegenerate Lagrangian theorem.
 
-Conversely, a quadratic Lagrangian of `A ⊥ B` meeting both factors only in zero is such a graph:
+Conversely, a quadratic Lagrangian of $`A \bot B` meeting both factors only in zero is such a graph:
 both factors are then nondegenerate, its two coordinate projections are injective, the order of a
 Lagrangian forces them to be bijective, and Mathlib's Goursat lemma
-`AddSubgroup.exists_addEquiv_eq_graph` then produces the isometry. This identifies the glue
+{name}`AddSubgroup.exists_addEquiv_eq_graph` then produces the isometry. This identifies the glue
 subgroup of an even unimodular overlattice in which both summands are primitive.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.6.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.6.
 -/
 
 public section
@@ -95,10 +97,11 @@ theorem isLagrangian_graph_iff (e : A ≃+ B) (hA : A.IsNondegenerate) :
       ((A.prod B).toFiniteBilinearModule.isLagrangian_def _).mpr
         (A.orthogonalComplement_graph B e he hA).symm⟩
 
-/-- **A Lagrangian meeting both factors trivially is a graph.** If a quadratic Lagrangian `H` of
-`A ⊥ B` meets `A ⊥ 0` and `0 ⊥ B` only in zero, then `H` is the graph of an isometry from `A` to
-the negative of `B`. Both factors are then nondegenerate, since `H` is its own orthogonal
-complement. This is the converse of `TauCeti.FiniteQuadraticModule.isLagrangian_graph_iff`. -/
+/-- *A Lagrangian meeting both factors trivially is a graph.* If a quadratic Lagrangian {lean}`H` of
+$`A \bot B` meets $`A \bot 0` and $`0 \bot B` only in zero, then {lean}`H` is the graph of an
+isometry from {lean}`A` to the negative of {lean}`B`. Both factors are then nondegenerate, since
+{lean}`H` is its own orthogonal complement. This is the converse of
+{name}`TauCeti.FiniteQuadraticModule.isLagrangian_graph_iff`. -/
 theorem exists_isometry_neg_mem_iff_of_isLagrangian {H : AddSubgroup (A × B)}
     (hH : (A.prod B).IsLagrangian H)
     (hleft : ∀ x : A, (x, 0) ∈ H → x = 0) (hright : ∀ y : B, (0, y) ∈ H → y = 0) :

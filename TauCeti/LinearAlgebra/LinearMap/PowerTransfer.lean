@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.End
 
+set_option doc.verso true
+
 /-!
 # Distributing a power over a chain of linear maps
 
-If `C (j + 1) ∘ Y = B j ∘ C j`, a power of `Y` before a chain can be moved into the
-successive steps: one copy at each step, starting at the last. The maps `B j` have
+If $`C (j + 1) \circ Y = B j \circ C j`, a power of $`Y` before a chain can be moved into the
+successive steps: one copy at each step, starting at the last. The maps $`B(j)` have
 varying domains and codomains and need not be endomorphisms.
 -/
 
@@ -19,9 +21,9 @@ public section
 
 namespace LinearMap
 
-/-- Suppose that inserting `Y` before the `(j + 1)`-st prefix `C (j + 1)` is the same as applying
-`B j` after `C j`. If `D` is the chain formed from the `B j`, then `C n` after `Y ^ n` agrees with
-`D n`. No commutation or invertibility of `Y` is required. -/
+/-- Suppose that inserting {lean}`Y` before the $`(j + 1)`-st prefix $`C(j + 1)` is the same as
+applying $`B(j)` after $`C(j)`. If {lean}`D` is the chain formed from the $`B(j)`, then {lean}`C n`
+after $`Y^n` agrees with {lean}`D n`. No commutation or invertibility of {lean}`Y` is required. -/
 theorem comp_pow_eq_of_succ_comp_eq {R : Type*} [Semiring R] {V : ℕ → Type*}
     [∀ j, AddCommMonoid (V j)] [∀ j, Module R (V j)]
     (C D : ∀ j, V 0 →ₗ[R] V j) (Y : Module.End R (V 0))

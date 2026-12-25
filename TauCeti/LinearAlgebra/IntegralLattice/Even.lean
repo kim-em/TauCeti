@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.Ring.Parity
 public import TauCeti.LinearAlgebra.IntegralLattice.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even integral lattices
 
-An integral lattice is **even** when the integral norm of every lattice vector is an even integer.
+An integral lattice is *even* when the integral norm of every lattice vector is an even integer.
 This file characterizes evenness on generating sets, integral bases, and Gram matrices, and
 establishes non-existence results for odd or non-even norm vectors in even lattices. It also proves
 that evenness is invariant under integral-lattice isometry.
@@ -22,29 +25,34 @@ condition, because they occur twice in the norm of an integral linear combinatio
 
 ## Main definitions and results
 
-* `TauCeti.IntegralLattice.IsEven`: every lattice-vector norm is even.
-* `TauCeti.IntegralLattice.even_integralNorm_iff`: rational characterization of pointwise evenness.
-* `TauCeti.IntegralLattice.isEven_iff_forall_norm`: rational characterization of lattice evenness.
-* `TauCeti.IntegralLattice.isEven_of_span`: evenness can be checked on any generating set.
-* `TauCeti.IntegralLattice.isEven_iff_basis`: evenness can be checked on any integral basis.
-* `TauCeti.IntegralLattice.isEven_ofBasis_iff`: an `ofBasis` lattice is even iff basis norms are
+* {forward}`TauCeti.IntegralLattice.IsEven`: every lattice-vector norm is even.
+* {forward}`TauCeti.IntegralLattice.even_integralNorm_iff`: rational characterization of pointwise
+  evenness.
+* {forward}`TauCeti.IntegralLattice.isEven_iff_forall_norm`: rational characterization of lattice
+  evenness.
+* {forward}`TauCeti.IntegralLattice.isEven_of_span`: evenness can be checked on any generating set.
+* {forward}`TauCeti.IntegralLattice.isEven_iff_basis`: evenness can be checked on any integral
+  basis.
+* {forward}`TauCeti.IntegralLattice.isEven_ofBasis_iff`: an
+  {name (full := TauCeti.IntegralLattice.ofBasis)}`ofBasis` lattice is even iff basis norms are
   even.
-* `TauCeti.IntegralLattice.isEven_ofGramMatrix_iff`: a Gram lattice is even exactly when its
-  diagonal entries are even.
-* `TauCeti.IntegralLattice.isEven_iff_of_integralForm_equiv`: an equivalence preserving
+* {forward}`TauCeti.IntegralLattice.isEven_ofGramMatrix_iff`: a Gram lattice is even exactly when
+  its diagonal entries are even.
+* {forward}`TauCeti.IntegralLattice.isEven_iff_of_integralForm_equiv`: an equivalence preserving
   self-pairings identifies lattice evenness with even self-pairings in the source module.
-* `TauCeti.IntegralLattice.Isometry.isEven_iff`: evenness is invariant under lattice isometry.
-* `TauCeti.IntegralLattice.IsEven.exists_eq_two_mul_of_mem_vectorsOfNorm`: a norm represented by an
-  even lattice is twice an integer.
-* `TauCeti.IntegralLattice.IsEven.vectorsOfNorm_eq_empty_of_not_even`: an even lattice has no
-  vector of odd integer norm.
-* `TauCeti.IntegralLattice.IsEven.vectorsOfNorm_eq_empty_of_not_exists_two_mul`: an even lattice has
-  no vector of non-even rational norm.
+* {forward}`TauCeti.IntegralLattice.Isometry.isEven_iff`: evenness is invariant under lattice
+  isometry.
+* {forward}`TauCeti.IntegralLattice.IsEven.exists_eq_two_mul_of_mem_vectorsOfNorm`: a norm
+  represented by an even lattice is twice an integer.
+* {forward}`TauCeti.IntegralLattice.IsEven.vectorsOfNorm_eq_empty_of_not_even`: an even lattice has
+  no vector of odd integer norm.
+* {forward}`TauCeti.IntegralLattice.IsEven.vectorsOfNorm_eq_empty_of_not_exists_two_mul`: an even
+  lattice has no vector of non-even rational norm.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -65,7 +73,7 @@ namespace IntegralLattice
 def IsEven (L : IntegralLattice V) : Prop := ∀ x : L, Even (L.integralNorm x)
 
 /-- Pointwise equivalence between evenness of the integral norm and two-divisibility of the
-rational norm in `ℚ`. -/
+rational norm in $`\mathbb{Q}`. -/
 theorem even_integralNorm_iff (L : IntegralLattice V) (x : L) :
     Even (L.integralNorm x) ↔ ∃ z : ℤ, L.norm x = 2 * z := by
   constructor
@@ -86,7 +94,7 @@ theorem isEven_iff_forall_norm (L : IntegralLattice V) :
     L.IsEven ↔ ∀ x : L, ∃ z : ℤ, L.norm x = 2 * z := by
   simp only [IsEven, even_integralNorm_iff]
 
-/-- The norm of a vector in an even lattice is twice an integer, as an equality in `ℚ`. -/
+/-- The norm of a vector in an even lattice is twice an integer, as an equality in $`\mathbb{Q}`. -/
 theorem IsEven.exists_norm_eq_two_mul {L : IntegralLattice V} (hL : L.IsEven) (x : L) :
     ∃ z : ℤ, L.norm x = 2 * z :=
   (L.even_integralNorm_iff x).mp (hL x)
@@ -104,7 +112,7 @@ theorem even_integralNorm_zsmul (L : IntegralLattice V) {x : L}
   rw [L.integralNorm_zsmul]
   exact hx.mul_left _
 
-/-- It is enough to check evenness on any `ℤ`-spanning subset of lattice vectors. -/
+/-- It is enough to check evenness on any $`\mathbb{Z}`-spanning subset of lattice vectors. -/
 theorem isEven_of_span (L : IntegralLattice V) {s : Set L} (hs : Submodule.span ℤ s = ⊤)
     (h : ∀ x ∈ s, Even (L.integralNorm x)) : L.IsEven := by
   intro x
@@ -123,7 +131,7 @@ theorem isEven_iff_basis {ι : Type*} (L : IntegralLattice V) (b : Basis ι ℤ 
   · intro h
     exact L.isEven_of_span b.span_eq (by rintro x ⟨i, rfl⟩; exact h i)
 
-/-- An `ofBasis` lattice is even exactly when every basis vector has an even self-pairing. -/
+/-- An {name}`ofBasis` lattice is even exactly when every basis vector has an even self-pairing. -/
 theorem isEven_ofBasis_iff {ι : Type*} [Finite ι] (b : Basis ι ℚ V)
     (B : LinearMap.BilinForm ℚ V) (hB : B.IsSymm)
     (hint : ∀ i j, B (b i) (b j) ∈ (1 : Submodule ℤ ℚ)) :

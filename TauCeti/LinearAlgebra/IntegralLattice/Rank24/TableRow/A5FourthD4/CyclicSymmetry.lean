@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.TableRow.A5FourthD4.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coupled triality symmetry of the table row `A₅⁴ D₄`
+# The coupled triality symmetry of the table row $`A_5^4 D_4`
 
-In the rootful rank-24 table, `TauCeti.RootfulNiemeierType.a5FourthD4` is the unique row whose
+In the rootful rank-24 table, {name}`TauCeti.RootfulNiemeierType.a5FourthD4` is the unique row whose
 parenthesized pattern symmetry is not a pure coordinate glue symmetry: rotating the three marked
-`A₅` positions `1, 2, 3` (`TauCeti.RootfulNiemeierType.a5FourthD4BlockRotation`) while leaving the
-`D₄` label in position `4` unchanged sends `[33001]` outside the glue subgroup
-(`TauCeti.RootfulNiemeierType.a5FourthD4BlockRotation_notMem_glueSymmetries`).
+$`A_5` positions $`1, 2, 3` ({name}`TauCeti.RootfulNiemeierType.a5FourthD4BlockRotation`) while
+leaving the $`D_4` label in position $`4` unchanged sends $`[33001]` outside the glue subgroup
+({name}`TauCeti.RootfulNiemeierType.a5FourthD4BlockRotation_notMem_glueSymmetries`).
 
-Coupling the block rotation with `D₄` triality (`TauCeti.DynkinType.typeD4Triality`) on the `D₄`
-component preserves `a5FourthD4.glueSubgroup`
-(`TauCeti.RootfulNiemeierType.a5FourthD4TrialityGlueIsometry_mem_glueSubgroup_iff`), yielding the
-order-three self-isometry `TauCeti.RootfulNiemeierType.a5FourthD4TrialityIsometry`
-of `TauCeti.niemeierA5FourthD4`.  This yields a faithful action
-`TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom` of the cyclic pattern's symmetry group on
-`niemeierA5FourthD4`.
+Coupling the block rotation with $`D_4` triality ({name}`TauCeti.DynkinType.typeD4Triality`) on the
+$`D_4` component preserves
+{forward_lean (ns := TauCeti.RootfulNiemeierType)}`a5FourthD4.glueSubgroup`
+({name}`TauCeti.RootfulNiemeierType.a5FourthD4TrialityGlueIsometry_mem_glueSubgroup_iff`), yielding
+the order-three self-isometry {name}`TauCeti.RootfulNiemeierType.a5FourthD4TrialityIsometry` of
+{name}`TauCeti.niemeierA5FourthD4`. This yields a faithful action
+{forward}`TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom` of the cyclic pattern's symmetry
+group on {forward_lean (ns := TauCeti.RootfulNiemeierType)}`niemeierA5FourthD4`.
 
 ## Main declarations
 
-* `TauCeti.RootfulNiemeierType.mem_symmetries_cyclic_a5FourthD4_iff`,
-  `TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom`,
-  `TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom_injective`: membership characterization
-  and faithful action of `(GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries` on
-  `niemeierA5FourthD4`.
+* {forward}`TauCeti.RootfulNiemeierType.mem_symmetries_cyclic_a5FourthD4_iff`,
+  {forward}`TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom`,
+  {forward}`TauCeti.RootfulNiemeierType.a5FourthD4CyclicSymmetryHom_injective`: membership
+  characterization and faithful action of
+  {forward_lean (ns := TauCeti.RootfulNiemeierType)}`(GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries`
+  on {forward_lean (ns := TauCeti.RootfulNiemeierType)}`niemeierA5FourthD4`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4
   §§3 and 7, and Chapter 16 §1, Table 16.1.
 -/
 
@@ -46,7 +51,8 @@ namespace RootfulNiemeierType
 
 open DynkinType IntegralLattice
 
-/-! ### Faithful action of `[2(024)0].symmetries` on `niemeierA5FourthD4` -/
+/-! ### Faithful action of {lean}`(GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries` on
+{name}`niemeierA5FourthD4` -/
 
 private noncomputable def a5FourthD4BlockRotationFin :
     Equiv.Perm (Fin (GluePattern.cyclic [2] [0, 2, 4] [0]).length) :=
@@ -95,8 +101,8 @@ private theorem a5FourthD4BlockRotationFin_mem_symmetries :
     a5FourthD4BlockRotationFin ∈ (GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries :=
   (mem_symmetries_cyclic_a5FourthD4_iff_mem_zpowers _).mpr (Subgroup.mem_zpowers _)
 
-/-- **The symmetries of the cyclic pattern `[2(024)0]` of `A₅⁴ D₄`** are `1`,
-`a5FourthD4BlockRotation`, and `a5FourthD4BlockRotation ^ 2`. -/
+/-- *The symmetries of the cyclic pattern $`[2(024)0]` of $`A_5^4 D_4`* are $`1`,
+{name}`a5FourthD4BlockRotation`, and {lean}`a5FourthD4BlockRotation ^ 2`. -/
 theorem mem_symmetries_cyclic_a5FourthD4_iff (g : Equiv.Perm (Fin 5)) :
     g ∈ (GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries ↔
       g = 1 ∨ g = (a5FourthD4BlockRotation : Equiv.Perm (Fin 5)) ∨
@@ -106,7 +112,9 @@ theorem mem_symmetries_cyclic_a5FourthD4_iff (g : Equiv.Perm (Fin 5)) :
   rw [← a5FourthD4BlockRotationFin_eq]
   exact mem_symmetries_cyclic_a5FourthD4_iff_fin g
 
-/-- `a5FourthD4BlockRotation` belongs to the symmetry group of the cyclic pattern `[2(024)0]`. -/
+/-- {name}`a5FourthD4BlockRotation` belongs to the symmetry group of the cyclic pattern
+$`[2(024)0]`.
+-/
 theorem a5FourthD4BlockRotation_mem_symmetries :
     (a5FourthD4BlockRotation : Equiv.Perm (Fin 5)) ∈
       (GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries := by
@@ -130,8 +138,8 @@ private theorem orderOf_a5FourthD4BlockRotation_mk_eq_orderOf_a5FourthD4Triality
   rw [Subgroup.orderOf_mk, orderOf_a5FourthD4BlockRotationFin,
     ← orderOf_a5FourthD4TrialityIsometry, Subgroup.orderOf_mk]
 
-/-- **The indicated symmetry group of `[2(024)0]` acts on `niemeierA5FourthD4`** by powers of
-`a5FourthD4TrialityIsometry`. -/
+/-- *The indicated symmetry group of $`[2(024)0]` acts on {name}`niemeierA5FourthD4`* by powers of
+{name}`a5FourthD4TrialityIsometry`. -/
 noncomputable def a5FourthD4CyclicSymmetryHom :
     (GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries →*
       Isometry niemeierA5FourthD4 niemeierA5FourthD4 :=
@@ -140,8 +148,9 @@ noncomputable def a5FourthD4CyclicSymmetryHom :
       (Subgroup.forall_zpowers.mpr fun m ↦ ⟨m, rfl⟩)
       orderOf_a5FourthD4BlockRotation_mk_eq_orderOf_a5FourthD4TrialityIsometry_mk).toMonoidHom
 
-/-- The generator `a5FourthD4BlockRotation` of `[2(024)0].symmetries` acts as
-`a5FourthD4TrialityIsometry`. -/
+/-- The generator {name}`a5FourthD4BlockRotation` of
+{lean}`(GluePattern.cyclic [2] [0, 2, 4] [0]).symmetries` acts as
+{name}`a5FourthD4TrialityIsometry`. -/
 @[simp]
 theorem a5FourthD4CyclicSymmetryHom_blockRotation :
     a5FourthD4CyclicSymmetryHom
@@ -157,7 +166,7 @@ theorem a5FourthD4CyclicSymmetryHom_blockRotation :
   rw [hgen]
   simp [a5FourthD4CyclicSymmetryHom, mulEquivOfOrderOfEq_apply_gen]
 
-/-- **The cyclic pattern `[2(024)0]` acts faithfully on `niemeierA5FourthD4`.** -/
+/-- *The cyclic pattern $`[2(024)0]` acts faithfully on {name}`niemeierA5FourthD4`.* -/
 theorem a5FourthD4CyclicSymmetryHom_injective :
     Function.Injective a5FourthD4CyclicSymmetryHom :=
   (Subgroup.subtype_injective _).comp (MulEquiv.injective _)

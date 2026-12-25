@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.BilinearForm.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of integral lattices
@@ -25,38 +28,44 @@ the integral norm on the carrier.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.norm`: the rational quadratic form on ambient vectors.
-* `TauCeti.IntegralLattice.integralNorm`: the induced integer quadratic form on lattice vectors.
-* `TauCeti.IntegralLattice.normParity`: the integral norm modulo two as an additive character.
-* `TauCeti.IntegralLattice.vectorsOfNorm`: the lattice vectors of a specified rational norm.
+* {forward}`TauCeti.IntegralLattice.norm`: the rational quadratic form on ambient vectors.
+* {forward}`TauCeti.IntegralLattice.integralNorm`: the induced integer quadratic form on lattice
+  vectors.
+* {forward}`TauCeti.IntegralLattice.normParity`: the integral norm modulo two as an additive
+  character.
+* {forward}`TauCeti.IntegralLattice.vectorsOfNorm`: the lattice vectors of a specified rational
+  norm.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.norm_apply`: evaluating the rational norm yields self-pairing.
-* `TauCeti.IntegralLattice.nondegenerate_norm`: the rational norm of a nondegenerate lattice is
-  nondegenerate.
-* `TauCeti.IntegralLattice.isNondegenerate_of_anisotropic`: a lattice with anisotropic rational
-  norm form is nondegenerate.
-* `TauCeti.IntegralLattice.integralNorm_apply`: evaluating the integral norm yields
+* {forward}`TauCeti.IntegralLattice.norm_apply`: evaluating the rational norm yields self-pairing.
+* {forward}`TauCeti.IntegralLattice.nondegenerate_norm`: the rational norm of a nondegenerate
+  lattice is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_of_anisotropic`: a lattice with anisotropic
+  rational norm form is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.integralNorm_apply`: evaluating the integral norm yields
   integral self-pairing.
-* `TauCeti.IntegralLattice.integralNorm_cast`: the integral norm recovers the rational norm in `ℚ`.
-* `TauCeti.IntegralLattice.exists_integralNorm_ne_zero`: a nondegenerate lattice in a nonzero
-  space has a vector of nonzero norm.
-* `TauCeti.IntegralLattice.Isometry.normIsometryEquiv`: the norm-form isometry induced by a lattice
-  isometry.
-* `TauCeti.IntegralLattice.norm_add`: polarization identity for the rational norm.
-* `TauCeti.IntegralLattice.norm_sub`: subtractive polarization identity for the rational norm.
-* `TauCeti.IntegralLattice.integralNorm_add`: polarization identity for the integral norm.
-* `TauCeti.IntegralLattice.integralNorm_sub`: subtractive polarization identity for the integral
+* {forward}`TauCeti.IntegralLattice.integralNorm_cast`: the integral norm recovers the rational norm
+  in $`\mathbb{Q}`.
+* {forward}`TauCeti.IntegralLattice.exists_integralNorm_ne_zero`: a nondegenerate lattice in a
+  nonzero space has a vector of nonzero norm.
+* {forward}`TauCeti.IntegralLattice.Isometry.normIsometryEquiv`: the norm-form isometry induced by a
+  lattice isometry.
+* {forward}`TauCeti.IntegralLattice.norm_add`: polarization identity for the rational norm.
+* {forward}`TauCeti.IntegralLattice.norm_sub`: subtractive polarization identity for the rational
   norm.
-* `TauCeti.IntegralLattice.mem_vectorsOfNorm_intCast`,
-  `TauCeti.IntegralLattice.mem_vectorsOfNorm_natCast`, and
-  `TauCeti.IntegralLattice.mem_vectorsOfNorm_one_iff`: characterization of integer-norm vectors.
+* {forward}`TauCeti.IntegralLattice.integralNorm_add`: polarization identity for the integral norm.
+* {forward}`TauCeti.IntegralLattice.integralNorm_sub`: subtractive polarization identity for the
+  integral norm.
+* {forward}`TauCeti.IntegralLattice.mem_vectorsOfNorm_intCast`,
+  {forward}`TauCeti.IntegralLattice.mem_vectorsOfNorm_natCast`, and
+  {forward}`TauCeti.IntegralLattice.mem_vectorsOfNorm_one_iff`: characterization of integer-norm
+  vectors.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -137,7 +146,7 @@ theorem integralNorm_carrierEquiv (e : Isometry L M) (x : L) :
 
 end Isometry
 
-/-- The integral norm recovers the rational norm after coercion to `ℚ`. -/
+/-- The integral norm recovers the rational norm after coercion to $`\mathbb{Q}`. -/
 @[simp]
 theorem integralNorm_cast (L : IntegralLattice V) (x : L) :
     (L.integralNorm x : ℚ) = L.norm x := by
@@ -225,21 +234,22 @@ theorem integralNorm_add_two_smul (L : IntegralLattice V) (x w : L) :
 /-- The lattice vectors having the prescribed rational norm. -/
 def vectorsOfNorm (L : IntegralLattice V) (n : ℚ) : Set L := {x | L.norm x = n}
 
-/-- Membership condition for `vectorsOfNorm`. -/
+/-- Membership condition for {name}`vectorsOfNorm`. -/
 @[simp]
 theorem mem_vectorsOfNorm {L : IntegralLattice V} {n : ℚ} {x : L} :
     x ∈ L.vectorsOfNorm n ↔ L.norm x = n := Iff.rfl
 
-/-- Membership in `vectorsOfNorm (n : ℚ)` for an integer `n` is equivalent to having integral norm
-equal to `n`.  This remains an explicit rewrite lemma because `mem_vectorsOfNorm` already
-simplifies its left-hand side, so tagging both lemmas would violate `simpNF`. -/
+/-- Membership in {lean}`L.vectorsOfNorm (n : ℚ)` for an integer {lean}`n` is equivalent to having
+integral norm equal to {lean}`n`. This remains an explicit rewrite lemma because
+{name}`mem_vectorsOfNorm` already simplifies its left-hand side, so tagging both lemmas would
+violate {name}`Batteries.Linter.simpNF`. -/
 theorem mem_vectorsOfNorm_intCast (L : IntegralLattice V) {n : ℤ} {x : L} :
     x ∈ L.vectorsOfNorm (n : ℚ) ↔ L.integralNorm x = n := by
   rw [mem_vectorsOfNorm, ← L.integralNorm_cast x]
   exact Int.cast_inj
 
-/-- Membership in `vectorsOfNorm (n : ℚ)` for a natural number `n` is equivalent to having integral
-norm equal to `n`. -/
+/-- Membership in {lean}`L.vectorsOfNorm (n : ℚ)` for a natural number {lean}`n` is equivalent to
+having integral norm equal to {lean}`n`. -/
 theorem mem_vectorsOfNorm_natCast (L : IntegralLattice V) {n : ℕ} {x : L} :
     x ∈ L.vectorsOfNorm (n : ℚ) ↔ L.integralNorm x = n := by
   rw [← Int.cast_natCast, L.mem_vectorsOfNorm_intCast]
@@ -253,7 +263,7 @@ theorem mem_vectorsOfNorm_one_iff (L : IntegralLattice V) {x : L} :
 theorem zero_mem_vectorsOfNorm (L : IntegralLattice V) : (0 : L) ∈ L.vectorsOfNorm 0 := by
   simp
 
-/-- A lattice vector has norm `n` if and only if its negation does. -/
+/-- A lattice vector has norm {lean}`n` if and only if its negation does. -/
 theorem neg_mem_vectorsOfNorm_iff {L : IntegralLattice V} {n : ℚ} (x : L) :
     -x ∈ L.vectorsOfNorm n ↔ x ∈ L.vectorsOfNorm n := by
   simp [mem_vectorsOfNorm]
@@ -289,7 +299,7 @@ theorem vectorsOfNorm_eq_empty_of_forall_ne_intCast (L : IntegralLattice V) {n :
   intro hx
   exact hn (L.integralNorm x) (hx.symm.trans (L.integralNorm_cast x).symm)
 
-/-- **A nondegenerate lattice in a nonzero space has a vector of nonzero norm.** -/
+/-- *A nondegenerate lattice in a nonzero space has a vector of nonzero norm.* -/
 theorem exists_integralNorm_ne_zero (L : IntegralLattice V) [L.IsNondegenerate] [Nontrivial V] :
     ∃ x : L, L.integralNorm x ≠ 0 := by
   by_contra! h

@@ -8,41 +8,48 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import TauCeti.LinearAlgebra.BilinearForm.PeriodDomain
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of lattice isometries on period domains
 
-An integral lattice `L` on a rational vector space `V` has the real form `B_ℝ` on `ℝ ⊗[ℚ] V`, and
-so a period domain `Ω_L` of lines in `ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V)`
-(`LinearMap.BilinForm.periodDomain`). Each lattice vector `δ` cuts out its period hyperplane `H_δ`,
-the periods orthogonal to `δ` (`LinearMap.BilinForm.periodHyperplane`). This file lets an isometry
-of lattices `e : L → M` act on lines of the complexification, through the complexification of its
-real scalar extension (`TauCeti.IntegralLattice.Isometry.mapProjectivization`), and shows that the
-action is functorial, carries `Ω_L` onto `Ω_M`, and carries `H_δ` onto `H_{e δ}`.
+An integral lattice $`L` on a rational vector space $`V` has the real form $`B_{\mathbb{R}}` on
+$`\mathbb{R} \otimes_{\mathbb{Q}} V`, and so a period domain $`\Omega_L` of lines in
+$`\mathbb{C} \otimes_{\mathbb{R}} (\mathbb{R} \otimes_{\mathbb{Q}} V)`
+({name}`LinearMap.BilinForm.periodDomain`). Each lattice vector $`\delta` cuts out its period
+hyperplane $`H_{\delta}`, the periods orthogonal to $`\delta`
+({name}`LinearMap.BilinForm.periodHyperplane`). This file lets an isometry of lattices
+$`e : L \to M` act on lines of the complexification, through the complexification of its real scalar
+extension ({forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization`), and shows that the
+action is functorial, carries $`\Omega_L` onto $`\Omega_M`, and carries $`H_{\delta}` onto
+$`H_{e \delta}`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization`: the action of an isometry of lattices on
-  lines of the complexification.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization`: the action of an isometry of
+  lattices on lines of the complexification.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization_mk`: the action on the line of a vector.
-* `TauCeti.IntegralLattice.Isometry.baseChange_map_app_tmul_tmul`: the complexified real scalar
-  extension of an isometry preserves the forms against pure tensors.
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization_refl`,
-  `TauCeti.IntegralLattice.Isometry.mapProjectivization_mapProjectivization`,
-  `TauCeti.IntegralLattice.Isometry.mapProjectivization_trans` and
-  `TauCeti.IntegralLattice.Isometry.mapProjectivization_symm`: isometries act functorially.
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_periodDomain_iff`: isometries carry
-  `Ω_L` onto `Ω_M`.
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_periodHyperplane_iff`: isometries carry
-  `H_δ` to `H_{e δ}`.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mk`: the action on the line of a
+  vector.
+* {forward}`TauCeti.IntegralLattice.Isometry.baseChange_map_app_tmul_tmul`: the complexified real
+  scalar extension of an isometry preserves the forms against pure tensors.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_refl`,
+  {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mapProjectivization`,
+  {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_trans` and
+  {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_symm`: isometries act functorially.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_periodDomain_iff`: isometries
+  carry $`\Omega_L` onto $`\Omega_M`.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_periodHyperplane_iff`:
+  isometries carry $`H_{\delta}` to $`H_{e \delta}`.
 
 ## References
 
-* D. Huybrechts, *Lectures on K3 surfaces*, Cambridge University Press (2016), Chapter 6, §1.
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2.
+* D. Huybrechts, _Lectures on K3 surfaces_, Cambridge University Press (2016), Chapter 6, §1.
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2.
 -/
 
 public section
@@ -60,7 +67,7 @@ variable {L : IntegralLattice V} {M : IntegralLattice W} {N : IntegralLattice U}
 
 namespace Isometry
 
-/-- **The action of an isometry of lattices on lines of the complexification**: the projective map
+/-- *The action of an isometry of lattices on lines of the complexification*: the projective map
 induced by the complexification of its real scalar extension. -/
 noncomputable def mapProjectivization (e : Isometry L M) :
     ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V)) ≃ ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] W)) :=
@@ -74,7 +81,7 @@ theorem mapProjectivization_def (e : Isometry L M) :
         ).mapProjectivization :=
   (rfl)
 
-/-- The action of an isometry sends the line of `z` to the line of its image under the
+/-- The action of an isometry sends the line of {lean}`z` to the line of its image under the
 complexification of the real scalar extension. -/
 @[simp]
 theorem mapProjectivization_mk (e : Isometry L M) (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V)) (hz : z ≠ 0) :
@@ -105,8 +112,8 @@ theorem mapProjectivization_refl :
     LinearEquiv.baseChange_one]
   exact LinearEquiv.mapProjectivization_refl
 
-/-- **The action is compatible with composition**: acting by `e` and then by `f` is acting by
-`e.trans f`. -/
+/-- *The action is compatible with composition*: acting by {lean}`e` and then by {lean}`f` is acting
+by {lean}`e.trans f`. -/
 @[simp]
 theorem mapProjectivization_mapProjectivization (e : Isometry L M) (f : Isometry M N)
     (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :
@@ -130,7 +137,7 @@ theorem mapProjectivization_symm (e : Isometry L M) :
   rw [Equiv.eq_symm_apply, mapProjectivization_mapProjectivization, Isometry.symm_trans_self,
     mapProjectivization_refl, Equiv.refl_apply]
 
-/-- **Isometries act on period domains.** -/
+/-- *Isometries act on period domains.* -/
 @[simp]
 theorem mapProjectivization_mem_periodDomain_iff (e : Isometry L M)
     (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :
@@ -138,8 +145,8 @@ theorem mapProjectivization_mem_periodDomain_iff (e : Isometry L M)
       p ∈ (L.form.baseChange ℝ).periodDomain :=
   (e.toIsometryEquiv.baseChange ℝ).mapProjectivization_baseChange_mem_periodDomain_iff p
 
-/-- **Isometries carry period hyperplanes to period hyperplanes**: `e` carries `H_δ` onto
-`H_{e δ}`. -/
+/-- *Isometries carry period hyperplanes to period hyperplanes*: {lean}`e` carries $`H_{\delta}`
+onto $`H_{e \delta}`. -/
 @[simp]
 theorem mapProjectivization_mem_periodHyperplane_iff (e : Isometry L M)
     (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) (δ : V) :

@@ -9,83 +9,93 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Minimum
 import TauCeti.Algebra.Ring.Int.Units
 import TauCeti.InformationTheory.Coding.Binary.Subword
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal vectors of the Leech lattice
 
-The Leech lattice `Λ ⊆ ℚ^(Fin 24)` has minimum `4`. This file lists all of its vectors of norm `4`
-and counts them. In the congruence coordinates `x = a / 2` of
-`TauCeti.mem_leechLattice_carrier_iff_exists`, where the norm is `∑ aᵢ² / 8`, a minimal vector
-is an integer vector `a` with `∑ aᵢ² = 32`, and there are three exhaustive, pairwise disjoint
-families of them:
+The Leech lattice $`\Lambda \subseteq \mathbb{Q}^{\operatorname{Fin} 24}` has minimum $`4`. This
+file lists all of its vectors of norm $`4` and counts them. In the congruence coordinates
+$`x = a / 2` of {name}`TauCeti.mem_leechLattice_carrier_iff_exists`, where the norm is
+$`\sum a_i^2 / 8`, a minimal vector is an integer vector $`a` with $`\sum a_i^2 = 32`, and there are
+three exhaustive, pairwise disjoint families of them:
 
-* `TauCeti.leechPairVector`: two coordinates `±4`, the others `0`. There are
-  `(24 choose 2) · 2² = 1104` of them.
-* `TauCeti.leechOctadVector`: the coordinates `±2` on an octad, a Golay codeword of weight eight,
-  with an even number of minus signs, and `0` off it. There are `759 · 2⁷ = 97152` of them.
-* `TauCeti.leechOddVector`: one coordinate `±3` and the others `±1`. Such a vector is determined
-  by an arbitrary Golay codeword `c` and the distinguished coordinate `j`: off `j`, the
-  coordinate is `-1` on the support of `c` and `1` off it, while the coordinate at `j` is `3` if
-  `j` lies in the support and `-3` otherwise. There are `4096 · 24 = 98304` of them.
+* {forward}`TauCeti.leechPairVector`: two coordinates $`\pm4`, the others $`0`. There are
+  $`\binom{24}{2} \cdot 2^2 = 1104` of them.
+* {forward}`TauCeti.leechOctadVector`: the coordinates $`\pm2` on an octad, a Golay codeword of
+  weight eight, with an even number of minus signs, and $`0` off it. There are
+  $`759 \cdot 2^7 = 97152` of them.
+* {forward}`TauCeti.leechOddVector`: one coordinate $`\pm3` and the others $`\pm1`. Such a vector is
+  determined by an arbitrary Golay codeword $`c` and the distinguished coordinate $`j`: off $`j`,
+  the coordinate is $`-1` on the support of $`c` and $`1` off it, while the coordinate at $`j` is
+  $`3` if $`j` lies in the support and $`-3` otherwise. There are $`4096 \cdot 24 = 98304` of them.
 
-Together the Leech lattice has `1104 + 97152 + 98304 = 196560` minimal vectors, which is its
+Together the Leech lattice has $`1104 + 97152 + 98304 = 196560` minimal vectors, which is its
 kissing number. The first family alone spans the rational ambient space: adding two vectors
 with opposite signs at the second coordinate isolates a nonzero multiple of any coordinate vector.
 
-The classification reads the congruence model coordinatewise. A vector `a = 2b` of the even class
-has `∑ bᵢ² = 8`. If `b` reduces to the zero codeword then `b = 2w` with `∑ wᵢ² = 2`, giving the
-first family. Otherwise `b` reduces to a codeword of weight at least eight, each of whose odd
-coordinates contributes at least one to `∑ bᵢ²`; equality forces the codeword to be an octad
-and `b` to be `±1` on it and `0` off it, and the sum congruence becomes the parity of the minus
-signs. A vector `a = 2b + 𝟙` of the odd class has `∑ (aᵢ² - 1) = 8` with every
-`aᵢ² - 1 = 4 bᵢ (bᵢ + 1)` divisible by eight, so exactly one coordinate is `±3`. Here the sum
-congruence holds automatically, because Golay weights are divisible by four. The counts use the
-`759` octads and `4096` codewords of the Golay code, from
-`TauCeti.BinaryGolay.weightDistribution_code` and `TauCeti.BinaryGolay.natCard_code`.
+The classification reads the congruence model coordinatewise. A vector $`a = 2b` of the even class
+has $`\sum b_i^2 = 8`. If $`b` reduces to the zero codeword then $`b = 2w` with $`\sum w_i^2 = 2`,
+giving the first family. Otherwise $`b` reduces to a codeword of weight at least eight, each of
+whose odd coordinates contributes at least one to $`\sum b_i^2`; equality forces the codeword to be
+an octad and $`b` to be $`\pm1` on it and $`0` off it, and the sum congruence becomes the parity of
+the minus signs. A vector $`a = 2b + 𝟙` of the odd class has $`\sum (a_i^2 - 1) = 8` with every
+$`a_i^2 - 1 = 4 b_i (b_i + 1)` divisible by eight, so exactly one coordinate is $`\pm3`. Here the
+sum congruence holds automatically, because Golay weights are divisible by four. The counts use the
+$`759` octads and $`4096` codewords of the Golay code, from
+{name}`TauCeti.BinaryGolay.weightDistribution_code` and {name}`TauCeti.BinaryGolay.natCard_code`.
 
 ## Main definitions
 
-* `TauCeti.leechPairVector`, `TauCeti.leechOctadVector`, `TauCeti.leechOddVector`: the three
-  shapes of minimal vectors, in congruence coordinates.
-* `TauCeti.leechPairVectors`, `TauCeti.leechOctadVectors`, `TauCeti.leechOddVectors`: the three
-  families, as sets of integer vectors.
+* {forward}`TauCeti.leechPairVector`, {forward}`TauCeti.leechOctadVector`,
+  {forward}`TauCeti.leechOddVector`: the three shapes of minimal vectors, in congruence coordinates.
+* {forward}`TauCeti.leechPairVectors`, {forward}`TauCeti.leechOctadVectors`,
+  {forward}`TauCeti.leechOddVectors`: the three families, as sets of integer vectors.
 
 ## Main results
 
-* `TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_leechOctadVector_add` and
-  `TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_one_add_four_mul`: the
-  vectors `leechOctadVector c d + 4w` of the even class and `(1 + 4uₖ) (1 - 2cₖ)` of the odd
-  class lie in the Leech lattice, with their sums of squares.
-* `TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_iff`: the classification of the
-  minimal vectors in congruence coordinates.
-* `TauCeti.mem_vectorsOfNorm_four_leechLattice_iff`: the same classification for vectors of the
-  lattice.
-* `TauCeti.leechPairVector_inj`, `TauCeti.leechOctadVector_add_inj`: a vector of the first shape
-  determines its coordinates and signs, and a vector `leechOctadVector c d + e` with `e` divisible
-  by four and vanishing on the support of `c` determines `c`, `d` and `e`.
-* `TauCeti.ncard_leechPairVectors`, `TauCeti.ncard_leechOctadVectors`,
-  `TauCeti.ncard_leechOddVectors`: the three counts `1104`, `97152` and `98304`.
-* `TauCeti.ncard_vectorsOfNorm_leechLattice_eq`: a norm shell of the Leech lattice whose vectors
-  are the halves of the integer vectors of a set `S` has as many vectors as `S` has elements.
-* `TauCeti.ncard_vectorsOfNorm_four_leechLattice` and `TauCeti.kissingNumber_leechLattice`: the
-  Leech lattice has `196560` minimal vectors.
-* `TauCeti.span_vectorsOfNorm_four_leechLattice`: the minimal vectors span the rational space.
-* `TauCeti.leechLattice_form_leechPairVector_div_two` and `TauCeti.eq_leechPairVector_div_two`:
-  the pairing of a vector with the minimal vector `2s eᵢ + 2t eⱼ` is `s vᵢ + t vⱼ`, and a vector
-  of norm `4` with the coordinates `2s` at `i` and `2t` at `j` is this minimal vector.
-* `TauCeti.leechPairVector_eq_zero_or`, `TauCeti.leechOctadVector_eq_zero_or`,
-  `TauCeti.exists_units_leechOctadVector_eq`, `TauCeti.exists_units_leechOddVector_eq` and
-  `TauCeti.exists_units_leechOddVector_self_eq`: the values of the coordinates of the three
+* {forward}`TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_leechOctadVector_add`
+  and
+  {forward}`TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_one_add_four_mul`:
+  the vectors {forward_lean (ns := TauCeti)}`leechOctadVector c d + 4 * w` of the even class and
+  $`(1 + 4u_k) (1 - 2c_k)` of the odd class lie in the Leech lattice, with their sums of squares.
+* {forward}`TauCeti.intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_iff`: the classification
+  of the minimal vectors in congruence coordinates.
+* {forward}`TauCeti.mem_vectorsOfNorm_four_leechLattice_iff`: the same classification for vectors of
+  the lattice.
+* {forward}`TauCeti.leechPairVector_inj`, {forward}`TauCeti.leechOctadVector_add_inj`: a vector of
+  the first shape determines its coordinates and signs, and a vector
+  {forward_lean (ns := TauCeti)}`leechOctadVector c d + e` with $`e` divisible by four and vanishing
+  on the support of $`c` determines $`c`, $`d` and $`e`.
+* {forward}`TauCeti.ncard_leechPairVectors`, {forward}`TauCeti.ncard_leechOctadVectors`,
+  {forward}`TauCeti.ncard_leechOddVectors`: the three counts $`1104`, $`97152` and $`98304`.
+* {forward}`TauCeti.ncard_vectorsOfNorm_leechLattice_eq`: a norm shell of the Leech lattice whose
+  vectors are the halves of the integer vectors of a set $`S` has as many vectors as $`S` has
+  elements.
+* {forward}`TauCeti.ncard_vectorsOfNorm_four_leechLattice` and
+  {forward}`TauCeti.kissingNumber_leechLattice`: the Leech lattice has $`196560` minimal vectors.
+* {forward}`TauCeti.span_vectorsOfNorm_four_leechLattice`: the minimal vectors span the rational
+  space.
+* {forward}`TauCeti.leechLattice_form_leechPairVector_div_two` and
+  {forward}`TauCeti.eq_leechPairVector_div_two`: the pairing of a vector with the minimal vector
+  $`2s e_i + 2t e_j` is $`s v_i + t v_j`, and a vector of norm $`4` with the coordinates $`2s` at
+  $`i` and $`2t` at $`j` is this minimal vector.
+* {forward}`TauCeti.leechPairVector_eq_zero_or`, {forward}`TauCeti.leechOctadVector_eq_zero_or`,
+  {forward}`TauCeti.exists_units_leechOctadVector_eq`,
+  {forward}`TauCeti.exists_units_leechOddVector_eq` and
+  {forward}`TauCeti.exists_units_leechOddVector_self_eq`: the values of the coordinates of the three
   shapes.
-* `TauCeti.mem_leechOddVectors_of_odd`,
-  `TauCeti.mem_leechOctadVectors_of_even_of_not_four_dvd` and
-  `TauCeti.mem_leechPairVectors_of_four_dvd_of_ne_zero`: the shape of a minimal vector can be
-  read off from the residue modulo four of a single nonzero coordinate.
+* {forward}`TauCeti.mem_leechOddVectors_of_odd`,
+  {forward}`TauCeti.mem_leechOctadVectors_of_even_of_not_four_dvd` and
+  {forward}`TauCeti.mem_leechPairVectors_of_four_dvd_of_ne_zero`: the shape of a minimal vector can
+  be read off from the residue modulo four of a single nonzero coordinate.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -98,10 +108,10 @@ open BinaryGolay IntegralLattice
 
 /-! ### The three shapes -/
 
-/-- **The first shape of Leech minimal vectors**, in congruence coordinates: the integer vector
-equal to `4s` at `i`, to `4t` at `j` (unless `j = i`) and to `0` elsewhere, for signs
-`s t : ℤˣ`. For `i ≠ j`, halved, it is the Leech lattice vector `2s eᵢ + 2t eⱼ` of norm `4`
-(`TauCeti.leechPairVector_mem`). -/
+/-- *The first shape of Leech minimal vectors*, in congruence coordinates: the integer vector equal
+to $`4s` at {lean}`i`, to $`4t` at {lean}`j` (unless $`j = i`) and to $`0` elsewhere, for signs
+$`s t : \mathbb{Z}^x`. For $`i \ne j`, halved, it is the Leech lattice vector $`2s e_i + 2t e_j` of
+norm $`4` ({forward}`TauCeti.leechPairVector_mem`). -/
 def leechPairVector (i j : Fin 24) (s t : ℤˣ) : Fin 24 → ℤ :=
   fun k ↦ if k = i then 4 * (s : ℤ) else if k = j then 4 * (t : ℤ) else 0
 
@@ -111,10 +121,11 @@ theorem leechPairVector_apply (i j : Fin 24) (s t : ℤˣ) (k : Fin 24) :
     leechPairVector i j s t k = if k = i then 4 * (s : ℤ) else if k = j then 4 * (t : ℤ) else 0 :=
   (rfl)
 
-/-- **The second shape of Leech minimal vectors**, in congruence coordinates: for binary words
-`c` and `d`, the integer vector equal to `2` where `c` is `1` and `d` is `0`, to `-2` where both
-are `1`, and to `0` where `c` is `0`. For `c` an octad and `d` an even subword of `c`, this is the
-vector `±2` on the octad with minus signs on `d`. -/
+/-- *The second shape of Leech minimal vectors*, in congruence coordinates: for binary words
+{lean}`c` and {lean}`d`, the integer vector equal to $`2` where {lean}`c` is $`1` and {lean}`d` is
+$`0`, to $`-2` where both are $`1`, and to $`0` where {lean}`c` is $`0`. For {lean}`c` an octad and
+{lean}`d` an even subword of {lean}`c`, this is the vector $`\pm2` on the octad with minus signs on
+{lean}`d`. -/
 def leechOctadVector (c d : Fin 24 → ZMod 2) : Fin 24 → ℤ :=
   fun k ↦ 2 * (c k).val * (1 - 2 * (d k).val)
 
@@ -124,8 +135,8 @@ theorem leechOctadVector_apply (c d : Fin 24 → ZMod 2) (k : Fin 24) :
     leechOctadVector c d k = 2 * (c k).val * (1 - 2 * (d k).val) :=
   (rfl)
 
-/-- The coordinates of a vector of the second shape have absolute value `2` where `c` is `1` and
-vanish where `c` is `0`. -/
+/-- The coordinates of a vector of the second shape have absolute value $`2` where {lean}`c` is $`1`
+and vanish where {lean}`c` is $`0`. -/
 theorem abs_leechOctadVector (c d : Fin 24 → ZMod 2) (k : Fin 24) :
     |leechOctadVector c d k| = 2 * ((c k).val : ℤ) := by
   rw [leechOctadVector_apply]
@@ -133,7 +144,7 @@ theorem abs_leechOctadVector (c d : Fin 24 → ZMod 2) (k : Fin 24) :
   revert x y
   decide
 
-/-- A coordinate of a vector of the second shape vanishes exactly where `c` is `0`. -/
+/-- A coordinate of a vector of the second shape vanishes exactly where {lean}`c` is $`0`. -/
 theorem leechOctadVector_eq_zero_iff {c d : Fin 24 → ZMod 2} {k : Fin 24} :
     leechOctadVector c d k = 0 ↔ c k = 0 := by
   rw [leechOctadVector_apply]
@@ -141,8 +152,8 @@ theorem leechOctadVector_eq_zero_iff {c d : Fin 24 → ZMod 2} {k : Fin 24} :
   revert x y
   decide
 
-/-- The coordinates of a vector of the second shape have absolute value `2` where `c` is not
-`0`. -/
+/-- The coordinates of a vector of the second shape have absolute value $`2` where {lean}`c` is not
+$`0`. -/
 theorem abs_leechOctadVector_of_ne_zero {c : Fin 24 → ZMod 2} (d : Fin 24 → ZMod 2) {k : Fin 24}
     (h : c k ≠ 0) : |leechOctadVector c d k| = 2 := by
   rw [leechOctadVector_apply]
@@ -150,11 +161,11 @@ theorem abs_leechOctadVector_of_ne_zero {c : Fin 24 → ZMod 2} (d : Fin 24 → 
   revert x y
   decide
 
-/-- **The third shape of Leech minimal vectors**, in congruence coordinates: for a binary word `c`
-and a coordinate `j`, the integer vector whose coordinate `k ≠ j` is `-1` where `c` is `1` and
-`1` where `c` is `0`, and whose coordinate `j` is `3` where `c` is `1` and `-3` where `c` is
-`0`. For `c` a Golay codeword, halved, it is a Leech lattice vector of norm `4`
-(`TauCeti.leechOddVector_mem`). -/
+/-- *The third shape of Leech minimal vectors*, in congruence coordinates: for a binary word
+{lean}`c` and a coordinate {lean}`j`, the integer vector whose coordinate $`k \ne j` is $`-1` where
+{lean}`c` is $`1` and $`1` where {lean}`c` is $`0`, and whose coordinate {lean}`j` is $`3` where
+{lean}`c` is $`1` and $`-3` where {lean}`c` is $`0`. For {lean}`c` a Golay codeword, halved, it is a
+Leech lattice vector of norm $`4` ({forward}`TauCeti.leechOddVector_mem`). -/
 def leechOddVector (c : Fin 24 → ZMod 2) (j : Fin 24) : Fin 24 → ℤ :=
   fun k ↦ (if k = j then -3 else 1) * (1 - 2 * (c k).val)
 
@@ -164,18 +175,19 @@ theorem leechOddVector_apply (c : Fin 24 → ZMod 2) (j k : Fin 24) :
     leechOddVector c j k = (if k = j then -3 else 1) * (1 - 2 * (c k).val) :=
   (rfl)
 
-/-- The Leech minimal vectors of the first shape, `(±4², 0²²)`, in congruence coordinates. -/
+/-- The Leech minimal vectors of the first shape, $`(\pm4^2, 0^{22})`, in congruence coordinates. -/
 def leechPairVectors : Set (Fin 24 → ℤ) :=
   {a | ∃ i j, i < j ∧ ∃ s t, leechPairVector i j s t = a}
 
-/-- The Leech minimal vectors of the second shape, `(±2⁸, 0¹⁶)` on an octad with an even number
-of minus signs, in congruence coordinates. -/
+/-- The Leech minimal vectors of the second shape, $`(\pm2^8, 0^{16})` on an octad with an even
+number of minus signs, in congruence coordinates. -/
 def leechOctadVectors : Set (Fin 24 → ℤ) :=
   {a | ∃ c ∈ TauCeti.BinaryGolay.code, hammingNorm c = 8 ∧
     ∃ d : Fin 24 → ZMod 2, (∀ k, c k = 0 → d k = 0) ∧
     Even (hammingNorm d) ∧ leechOctadVector c d = a}
 
-/-- The Leech minimal vectors of the third shape, `(∓3, ±1²³)`, in congruence coordinates. -/
+/-- The Leech minimal vectors of the third shape, $`(\mp3, \pm1^{23})`, in congruence coordinates.
+-/
 def leechOddVectors : Set (Fin 24 → ℤ) :=
   {a | ∃ c ∈ TauCeti.BinaryGolay.code, ∃ j, leechOddVector c j = a}
 
@@ -201,10 +213,12 @@ theorem mem_leechOddVectors {a : Fin 24 → ℤ} :
 
 /-! ### The two classes of the congruence model -/
 
-/-- **The even class of the congruence model.** Let `c` be a Golay codeword, `d` a binary word
-vanishing off the support of `c`, and `w` an integer vector whose coordinate sum has the parity of
-the weight of `d`. Then an integer vector `a = leechOctadVector c d + 4w` halves into the Leech
-lattice, and `∑ aᵢ² = 4 wt(c) + 8 ∑ wₖ (leechOctadVector c d k + 2wₖ)`. -/
+/-- *The even class of the congruence model.* Let {lean}`c` be a Golay codeword, {lean}`d` a binary
+word vanishing off the support of {lean}`c`, and {lean}`w` an integer vector whose coordinate sum
+has the parity of the weight of {lean}`d`. Then an integer vector
+$`a = \operatorname{leechOctadVector}(c, d) + 4w` halves into the Leech lattice, and
+$`\sum a_i^2 = 4 \operatorname{wt}(c) + 8 \sum w_k (\operatorname{leechOctadVector}(c, d, k) + 2w_k)`.
+-/
 theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_leechOctadVector_add
     {c d : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.BinaryGolay.code) (hdc : ∀ k, c k = 0 → d k = 0)
     {a w : Fin 24 → ℤ} (ha : ∀ k, a k = leechOctadVector c d k + 4 * w k)
@@ -252,9 +266,10 @@ theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_leechOctadV
       _ = _ := by
           rw [sum_add_distrib, ← mul_sum, ← mul_sum, ← Nat.cast_sum, sum_val_eq_hammingNorm]
 
-/-- **The odd class of the congruence model.** Let `c` be a Golay codeword and `u` an integer
-vector of odd coordinate sum. Then an integer vector `a` with coordinates
-`(1 + 4uₖ) (1 - 2cₖ)` halves into the Leech lattice, and `∑ aᵢ² = 24 + 8 ∑ uₖ (2uₖ + 1)`. -/
+/-- *The odd class of the congruence model.* Let {lean}`c` be a Golay codeword and {lean}`u` an
+integer vector of odd coordinate sum. Then an integer vector {lean}`a` with coordinates
+$`(1 + 4u_k) (1 - 2c_k)` halves into the Leech lattice, and
+$`\sum a_i^2 = 24 + 8 \sum u_k (2u_k + 1)`. -/
 theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_one_add_four_mul
     {c : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.BinaryGolay.code) {a u : Fin 24 → ℤ}
     (ha : ∀ k, a k = (1 + 4 * u k) * (1 - 2 * ((c k).val : ℤ))) (hpar : Odd (∑ k, u k)) :
@@ -297,8 +312,8 @@ theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_of_eq_one_add_fou
 
 /-! ### The three shapes are minimal vectors -/
 
-/-- A vector of the first shape, with `i ≠ j`, halves into the Leech lattice and has
-`∑ aᵢ² = 32`. -/
+/-- A vector of the first shape, with $`i \ne j`, halves into the Leech lattice and has
+$`\sum a_i^2 = 32`. -/
 theorem leechPairVector_mem {i j : Fin 24} (hij : i ≠ j) (s t : ℤˣ) :
     (fun k ↦ (leechPairVector i j s t k : ℚ) / 2) ∈ leechLattice.carrier ∧
       ∑ k, leechPairVector i j s t k ^ 2 = 32 := by
@@ -333,8 +348,9 @@ theorem leechPairVector_mem_image_vectorsOfNorm {i j : Fin 24} (hij : i ≠ j) (
   rw [mem_vectorsOfNorm, leechLattice_norm_intCast_div_two, hnorm]
   norm_num
 
-/-- **The pairing with a minimal vector of the first shape**: the Leech lattice form of
-`2s eᵢ + 2t eⱼ`, the half of `leechPairVector i j s t`, and a vector `v` is `s vᵢ + t vⱼ`. -/
+/-- *The pairing with a minimal vector of the first shape*: the Leech lattice form of
+$`2s e_i + 2t e_j`, the half of {lean}`leechPairVector i j s t`, and a vector {lean}`v` is
+$`s v_i + t v_j`. -/
 theorem leechLattice_form_leechPairVector_div_two {i j : Fin 24} (hij : i ≠ j) (s t : ℤˣ)
     (v : Fin 24 → ℚ) :
     leechLattice.form (fun k ↦ (leechPairVector i j s t k : ℚ) / 2) v =
@@ -345,7 +361,7 @@ theorem leechLattice_form_leechPairVector_div_two {i j : Fin 24} (hij : i ≠ j)
   push_cast
   ring
 
-/-- The squared coordinates of a vector of norm `4` sum to `8`; here two of them are split
+/-- The squared coordinates of a vector of norm $`4` sum to $`8`; here two of them are split
 off. -/
 private theorem mul_self_add_mul_self_add_sum_eq {v : Fin 24 → ℚ}
     (hv : leechLattice.norm v = 4) {i j : Fin 24} (hij : i ≠ j) :
@@ -356,8 +372,8 @@ private theorem mul_self_add_mul_self_add_sum_eq {v : Fin 24 → ℚ}
     (mem_erase.mpr ⟨hij.symm, mem_univ j⟩)
   linarith
 
-/-- **A vector of norm `4` with the coordinates `2s` at `i` and `2t` at `j` is
-`2s eᵢ + 2t eⱼ`**, the half of `leechPairVector i j s t`: these two coordinates exhaust the
+/-- *A vector of norm $`4` with the coordinates $`2s` at {lean}`i` and $`2t` at {lean}`j` is
+$`2s e_i + 2t e_j`*, the half of {lean}`leechPairVector i j s t`: these two coordinates exhaust the
 norm, so the remaining ones vanish. -/
 theorem eq_leechPairVector_div_two {v : Fin 24 → ℚ} (hv : leechLattice.norm v = 4)
     {i j : Fin 24} (hij : i ≠ j) {s t : ℤˣ} (hi : v i = 2 * ((s : ℤ) : ℚ))
@@ -415,8 +431,8 @@ theorem span_vectorsOfNorm_four_leechLattice :
   rw [pi_eq_sum_univ' x]
   exact S.sum_mem fun i _ ↦ S.smul_mem (x i) (hsingle i)
 
-/-- A vector of the second shape, on an octad `c` with signs `d` of even weight inside it,
-halves into the Leech lattice and has `∑ aᵢ² = 32`. -/
+/-- A vector of the second shape, on an octad {lean}`c` with signs {lean}`d` of even weight inside
+it, halves into the Leech lattice and has $`\sum a_i^2 = 32`. -/
 theorem leechOctadVector_mem {c d : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.BinaryGolay.code)
     (hc8 : hammingNorm c = 8) (hdc : ∀ k, c k = 0 → d k = 0) (hd : Even (hammingNorm d)) :
     (fun k ↦ (leechOctadVector c d k : ℚ) / 2) ∈ leechLattice.carrier ∧
@@ -427,8 +443,8 @@ theorem leechOctadVector_mem {c d : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.Binar
   refine ⟨hmem, hsq.trans ?_⟩
   simp [hc8]
 
-/-- A vector of the third shape, attached to a Golay codeword `c` and a coordinate `j`, halves
-into the Leech lattice and has `∑ aᵢ² = 32`. -/
+/-- A vector of the third shape, attached to a Golay codeword {lean}`c` and a coordinate {lean}`j`,
+halves into the Leech lattice and has $`\sum a_i^2 = 32`. -/
 theorem leechOddVector_mem {c : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.BinaryGolay.code) (j : Fin 24) :
     (fun k ↦ (leechOddVector c j k : ℚ) / 2) ∈ leechLattice.carrier ∧
       ∑ k, leechOddVector c j k ^ 2 = 32 := by
@@ -444,8 +460,8 @@ theorem leechOddVector_mem {c : Fin 24 → ZMod 2} (hc : c ∈ TauCeti.BinaryGol
 
 /-! ### Every minimal vector has one of the three shapes -/
 
-/-- **The even class with zero reduction**: if `b = 2w` has `∑ bᵢ² = 8`, then `2b` is a vector of
-the first shape. -/
+/-- *The even class with zero reduction*: if $`b = 2w` has $`\sum b_i^2 = 8`, then $`2b` is a vector
+of the first shape. -/
 private theorem two_mul_mem_leechPairVectors {b : Fin 24 → ℤ}
     (hc : (fun i ↦ (b i : ZMod 2)) = 0) (hsq : ∑ i, b i ^ 2 = 8) :
     (fun i ↦ 2 * b i) ∈ leechPairVectors := by
@@ -499,8 +515,9 @@ private theorem two_mul_mem_leechPairVectors {b : Fin 24 → ℤ}
     split_ifs <;> simp_all
   · exact ⟨i, j, hlt, s, t, funext fun k ↦ (hval k).symm⟩
 
-/-- **The even class with nonzero reduction**: if `b` reduces to a nonzero Golay codeword, has
-`∑ bᵢ² = 8`, and `∑ 2bᵢ ≡ 0 (mod 8)`, then `2b` is a vector of the second shape. -/
+/-- *The even class with nonzero reduction*: if {lean}`b` reduces to a nonzero Golay codeword, has
+$`\sum b_i^2 = 8`, and $`\sum 2b_i \equiv 0 \pmod{8}`, then $`2b` is a vector of the second shape.
+-/
 private theorem two_mul_mem_leechOctadVectors {b : Fin 24 → ℤ}
     (hb : (fun i ↦ (b i : ZMod 2)) ∈ TauCeti.BinaryGolay.code) (hc : (fun i ↦ (b i : ZMod 2)) ≠ 0)
     (hsq : ∑ i, b i ^ 2 = 8) (hsum : ∑ i, 2 * b i ≡ 0 [ZMOD 8]) :
@@ -548,8 +565,8 @@ private theorem two_mul_mem_leechOctadVectors {b : Fin 24 → ℤ}
   rw [Nat.even_iff]
   omega
 
-/-- **The odd class**: if `b` reduces to a Golay codeword and `∑ (2bᵢ + 1)² = 32`, then `2b + 𝟙`
-is a vector of the third shape. -/
+/-- *The odd class*: if {lean}`b` reduces to a Golay codeword and $`\sum (2b_i + 1)^2 = 32`, then
+$`2b + 𝟙` is a vector of the third shape. -/
 private theorem two_mul_add_one_mem_leechOddVectors {b : Fin 24 → ℤ}
     (hb : (fun i ↦ (b i : ZMod 2)) ∈ TauCeti.BinaryGolay.code) (hsq : ∑ i, (2 * b i + 1) ^ 2 = 32) :
     (fun i ↦ 2 * b i + 1) ∈ leechOddVectors := by
@@ -586,9 +603,9 @@ private theorem two_mul_add_one_mem_leechOddVectors {b : Fin 24 → ℤ}
     rcases hon with h | h <;> simp only [↓reduceIte, h] <;> decide
   · rcases hoff k hk with h | h <;> simp only [hk, ↓reduceIte, h] <;> decide
 
-/-- **The classification of the minimal vectors of the Leech lattice**, in congruence coordinates:
-an integer vector `a` halves into a Leech lattice vector of norm `4`, that is with `∑ aᵢ² = 32`,
-exactly when it has one of the three shapes. -/
+/-- *The classification of the minimal vectors of the Leech lattice*, in congruence coordinates: an
+integer vector {lean}`a` halves into a Leech lattice vector of norm $`4`, that is with
+$`\sum a_i^2 = 32`, exactly when it has one of the three shapes. -/
 theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_iff (a : Fin 24 → ℤ) :
     (fun i ↦ (a i : ℚ) / 2) ∈ leechLattice.carrier ∧ ∑ i, a i ^ 2 = 32 ↔
       a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors := by
@@ -609,7 +626,7 @@ theorem intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_iff (a : Fin 24 �
     · exact leechOctadVector_mem hc hc8 hdc hd
     · exact leechOddVector_mem hc j
 
-/-- An integer vector of one of the three shapes, halved, has norm `4`. -/
+/-- An integer vector of one of the three shapes, halved, has norm $`4`. -/
 theorem leechLattice_norm_intCast_div_two_eq_four {a : Fin 24 → ℤ}
     (ha : a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) :
     leechLattice.norm (fun i ↦ (a i : ℚ) / 2) = 4 := by
@@ -617,7 +634,7 @@ theorem leechLattice_norm_intCast_div_two_eq_four {a : Fin 24 → ℤ}
     ((intCast_div_two_mem_leechLattice_carrier_and_sum_sq_eq_iff a).mpr ha).2]
   norm_num
 
-/-- **The minimal vectors of the Leech lattice**: a lattice vector has norm `4` exactly when it is
+/-- *The minimal vectors of the Leech lattice*: a lattice vector has norm $`4` exactly when it is
 half of an integer vector of one of the three shapes. -/
 theorem mem_vectorsOfNorm_four_leechLattice_iff (x : leechLattice) :
     x ∈ leechLattice.vectorsOfNorm 4 ↔
@@ -632,7 +649,7 @@ theorem mem_vectorsOfNorm_four_leechLattice_iff (x : leechLattice) :
 
 /-! ### Coordinates of the shapes -/
 
-/-- The support of a vector of the first shape is `{i, j}`. -/
+/-- The support of a vector of the first shape is $`\{i, j\}`. -/
 theorem leechPairVector_ne_zero_iff (i j : Fin 24) (s t : ℤˣ) (k : Fin 24) :
     leechPairVector i j s t k ≠ 0 ↔ k = i ∨ k = j := by
   rw [leechPairVector_apply]
@@ -641,7 +658,7 @@ theorem leechPairVector_ne_zero_iff (i j : Fin 24) (s t : ℤˣ) (k : Fin 24) :
   · simp [hkj, t.ne_zero]
   · simp [hki, hkj]
 
-/-- The coordinates of a vector of the first shape are `0` or `±4`. -/
+/-- The coordinates of a vector of the first shape are $`0` or $`\pm4`. -/
 theorem leechPairVector_eq_zero_or (i j : Fin 24) (s t : ℤˣ) (k : Fin 24) :
     leechPairVector i j s t k = 0 ∨ leechPairVector i j s t k = 4 ∨
       leechPairVector i j s t k = -4 := by
@@ -650,7 +667,7 @@ theorem leechPairVector_eq_zero_or (i j : Fin 24) (s t : ℤˣ) (k : Fin 24) :
   rw [leechPairVector_apply]
   split_ifs <;> omega
 
-/-- **A vector of the first shape determines its coordinates and signs**, once the two
+/-- *A vector of the first shape determines its coordinates and signs*, once the two
 coordinates are listed in increasing order. -/
 theorem leechPairVector_inj {i j i' j' : Fin 24} {s t s' t' : ℤˣ} (hij : i < j) (hij' : i' < j') :
     leechPairVector i j s t = leechPairVector i' j' s' t' ↔ i = i' ∧ j = j' ∧ s = s' ∧ t = t' := by
@@ -670,8 +687,8 @@ theorem leechPairVector_inj {i j i' j' : Fin 24} {s t s' t' : ℤˣ} (hij : i < 
   simp only [leechPairVector_apply, hij.ne', ↓reduceIte] at hs ht
   exact ⟨rfl, rfl, Units.ext (by omega), Units.ext (by omega)⟩
 
-/-- A coordinate of `leechOctadVector c d` is divisible by four exactly off the support of `c`:
-on the support it is `±2`. -/
+/-- A coordinate of {lean}`leechOctadVector c d` is divisible by four exactly off the support of
+{lean}`c`: on the support it is $`\pm2`. -/
 theorem four_dvd_leechOctadVector_iff (c d : Fin 24 → ZMod 2) (k : Fin 24) :
     4 ∣ leechOctadVector c d k ↔ c k = 0 := by
   rw [leechOctadVector_apply]
@@ -680,8 +697,8 @@ theorem four_dvd_leechOctadVector_iff (c d : Fin 24 → ZMod 2) (k : Fin 24) :
   revert x y
   decide
 
-/-- The squared coordinates of `leechOctadVector c d`: `4` on the support of `c` and `0` off
-it. -/
+/-- The squared coordinates of {lean}`leechOctadVector c d`: $`4` on the support of {lean}`c` and
+$`0` off it. -/
 theorem leechOctadVector_sq (c d : Fin 24 → ZMod 2) (k : Fin 24) :
     leechOctadVector c d k ^ 2 = 4 * ((c k).val : ℤ) := by
   rw [leechOctadVector_apply]
@@ -690,7 +707,7 @@ theorem leechOctadVector_sq (c d : Fin 24 → ZMod 2) (k : Fin 24) :
   revert x y
   decide
 
-/-- The coordinates of a vector of the second shape are `0` or `±2`. -/
+/-- The coordinates of a vector of the second shape are $`0` or $`\pm2`. -/
 theorem leechOctadVector_eq_zero_or (c d : Fin 24 → ZMod 2) (k : Fin 24) :
     leechOctadVector c d k = 0 ∨ leechOctadVector c d k = 2 ∨ leechOctadVector c d k = -2 := by
   have h := abs_leechOctadVector c d k
@@ -698,14 +715,14 @@ theorem leechOctadVector_eq_zero_or (c d : Fin 24 → ZMod 2) (k : Fin 24) :
   rw [Int.abs_eq_natAbs] at h
   omega
 
-/-- A vector of the second shape has the coordinates `±2` on the support of its octad. -/
+/-- A vector of the second shape has the coordinates $`\pm2` on the support of its octad. -/
 theorem exists_units_leechOctadVector_eq {c : Fin 24 → ZMod 2} (d : Fin 24 → ZMod 2)
     {k : Fin 24} (hk : c k ≠ 0) : ∃ ε : ℤˣ, leechOctadVector c d k = 2 * (ε : ℤ) := by
   rcases (abs_eq zero_le_two).mp (abs_leechOctadVector_of_ne_zero d hk) with h | h
   · exact ⟨1, by simpa using h⟩
   · exact ⟨-1, by simpa using h⟩
 
-/-- A vector of the third shape has the coordinates `±1` away from its distinguished
+/-- A vector of the third shape has the coordinates $`\pm1` away from its distinguished
 coordinate. -/
 theorem exists_units_leechOddVector_eq (c : Fin 24 → ZMod 2) {j k : Fin 24} (hk : k ≠ j) :
     ∃ ε : ℤˣ, leechOddVector c j k = (ε : ℤ) := by
@@ -713,17 +730,17 @@ theorem exists_units_leechOddVector_eq (c : Fin 24 → ZMod 2) {j k : Fin 24} (h
   · exact ⟨1, by simp [hk, h]⟩
   · exact ⟨-1, by simp [hk, h, ZMod.val_one]⟩
 
-/-- A vector of the third shape has the coordinate `±3` at its distinguished coordinate. -/
+/-- A vector of the third shape has the coordinate $`\pm3` at its distinguished coordinate. -/
 theorem exists_units_leechOddVector_self_eq (c : Fin 24 → ZMod 2) (j : Fin 24) :
     ∃ ε : ℤˣ, leechOddVector c j j = 3 * (ε : ℤ) := by
   rcases (c j).eq_zero_or_eq_one with h | h
   · exact ⟨-1, by simp [h]⟩
   · exact ⟨1, by simp [h, ZMod.val_one]⟩
 
-/-- **A vector `leechOctadVector c d + e` determines `c`, `d` and `e`**, when `d` is a subword of
-`c` and `e` is divisible by four and vanishes on the support of `c`. The support of `c` is the set
-of coordinates not divisible by four; on it the vector is `leechOctadVector c d`, and off it the
-vector is `e`. -/
+/-- *A vector {lean}`leechOctadVector c d + e` determines {lean}`c`, {lean}`d` and {lean}`e`*, when
+{lean}`d` is a subword of {lean}`c` and {lean}`e` is divisible by four and vanishes on the support
+of {lean}`c`. The support of {lean}`c` is the set of coordinates not divisible by four; on it the
+vector is {lean}`leechOctadVector c d`, and off it the vector is {lean}`e`. -/
 theorem leechOctadVector_add_inj {c d c' d' : Fin 24 → ZMod 2} {e e' : Fin 24 → ℤ}
     (hd : ∀ k, c k = 0 → d k = 0) (hd' : ∀ k, c' k = 0 → d' k = 0)
     (he : ∀ k, 4 ∣ e k) (he' : ∀ k, 4 ∣ e' k)
@@ -755,7 +772,8 @@ theorem leechOctadVector_add_inj {c d c' d' : Fin 24 → ZMod 2} {e e' : Fin 24 
       exact ⟨key _ _ _ hck hk, (hce k hck).trans (hce' k hck).symm⟩
   exact ⟨rfl, funext fun k ↦ (hk k).1, funext fun k ↦ (hk k).2⟩
 
-/-- **A vector of the second shape determines its two words**, when `d` is a subword of `c`. -/
+/-- *A vector of the second shape determines its two words*, when {lean}`d` is a subword of
+{lean}`c`. -/
 theorem leechOctadVector_inj {c d c' d' : Fin 24 → ZMod 2} (hd : ∀ k, c k = 0 → d k = 0)
     (hd' : ∀ k, c' k = 0 → d' k = 0) :
     leechOctadVector c d = leechOctadVector c' d' ↔ c = c' ∧ d = d' := by
@@ -785,7 +803,7 @@ private theorem card_lt_pairs : Fintype.card {p : Fin 24 × Fin 24 // p.1 < p.2}
   rw [Fintype.card_subtype, Fintype.card_product_filter_lt, Fintype.card_fin]
   rfl
 
-/-- **There are `1104` minimal vectors of the first shape**: `(24 choose 2) = 276` pairs of
+/-- *There are $`1104` minimal vectors of the first shape*: $`\binom{24}{2} = 276` pairs of
 coordinates, each with four choices of signs. -/
 theorem ncard_leechPairVectors : leechPairVectors.ncard = 1104 := by
   rw [leechPairVectors_eq_range, Set.ncard_range_of_injective pairParam_injective, Nat.card_prod,
@@ -814,7 +832,7 @@ private theorem leechOctadVectors_eq_range : leechOctadVectors = Set.range octad
   · rintro ⟨⟨⟨c, hc, hc8⟩, ⟨d, hdc, hd⟩⟩, rfl⟩
     exact ⟨c, hc, hc8, d, hdc, hd, rfl⟩
 
-/-- **There are `97152` minimal vectors of the second shape**: `759` octads, each with `2⁷`
+/-- *There are $`97152` minimal vectors of the second shape*: $`759` octads, each with $`2^7`
 sign patterns having an even number of minus signs. -/
 theorem ncard_leechOctadVectors : leechOctadVectors.ncard = 97152 := by
   rw [leechOctadVectors_eq_range, Set.ncard_range_of_injective octadParam_injective,
@@ -827,8 +845,8 @@ theorem ncard_leechOctadVectors : leechOctadVectors.ncard = 97152 := by
 private def oddParam : TauCeti.BinaryGolay.code × Fin 24 → Fin 24 → ℤ :=
   fun p ↦ leechOddVector p.1 p.2
 
-/-- The squared coordinates of a vector of the third shape: `9` at the distinguished coordinate
-and `1` elsewhere. -/
+/-- The squared coordinates of a vector of the third shape: $`9` at the distinguished coordinate
+and $`1` elsewhere. -/
 theorem leechOddVector_sq (c : Fin 24 → ZMod 2) (j k : Fin 24) :
     leechOddVector c j k ^ 2 = if k = j then 9 else 1 := by
   by_cases hk : k = j
@@ -867,16 +885,16 @@ private theorem leechOddVectors_eq_range : leechOddVectors = Set.range oddParam 
   · rintro ⟨⟨⟨c, hc⟩, j⟩, rfl⟩
     exact ⟨c, hc, j, rfl⟩
 
-/-- **There are `98304` minimal vectors of the third shape**: one for each of the `4096` Golay
-codewords and each of the `24` coordinates. -/
+/-- *There are $`98304` minimal vectors of the third shape*: one for each of the $`4096` Golay
+codewords and each of the $`24` coordinates. -/
 theorem ncard_leechOddVectors : leechOddVectors.ncard = 98304 := by
   rw [leechOddVectors_eq_range, Set.ncard_range_of_injective oddParam_injective, Nat.card_prod,
     natCard_code, Nat.card_eq_fintype_card, Fintype.card_fin]
 
 /-! ### The three families are disjoint -/
 
-/-- No vector has both of the first two shapes: the second has a coordinate `±2`, while the
-coordinates of the first are `0` and `±4`. -/
+/-- No vector has both of the first two shapes: the second has a coordinate $`\pm2`, while the
+coordinates of the first are $`0` and $`\pm4`. -/
 theorem disjoint_leechPairVectors_leechOctadVectors :
     Disjoint leechPairVectors leechOctadVectors := by
   rw [Set.disjoint_left]
@@ -918,7 +936,7 @@ theorem even_leechOctadVector (c d : Fin 24 → ZMod 2) (k : Fin 24) :
   rw [leechOctadVector_apply, mul_assoc]
   exact even_two_mul _
 
-/-- **A minimal vector with an odd coordinate has the third shape**, in congruence coordinates:
+/-- *A minimal vector with an odd coordinate has the third shape*, in congruence coordinates:
 the coordinates of the other two shapes are even. -/
 theorem mem_leechOddVectors_of_odd {a : Fin 24 → ℤ}
     (ha : a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) {k : Fin 24}
@@ -930,7 +948,7 @@ theorem mem_leechOddVectors_of_odd {a : Fin 24 → ℤ}
   · exact absurd (even_leechOctadVector c d k) (Int.not_even_iff_odd.mpr hk)
   · exact ha
 
-/-- **A minimal vector with an even coordinate not divisible by four has the second shape**, in
+/-- *A minimal vector with an even coordinate not divisible by four has the second shape*, in
 congruence coordinates: the coordinates of the first shape are divisible by four, and those of the
 third are odd. -/
 theorem mem_leechOctadVectors_of_even_of_not_four_dvd {a : Fin 24 → ℤ}
@@ -941,8 +959,8 @@ theorem mem_leechOctadVectors_of_even_of_not_four_dvd {a : Fin 24 → ℤ}
   · exact ha
   · exact absurd hk (Int.not_even_iff_odd.mpr (odd_leechOddVector c j k))
 
-/-- **A minimal vector with a nonzero coordinate divisible by four has the first shape**, in
-congruence coordinates: the coordinates of the second shape are `0` and `±2`, and those of the
+/-- *A minimal vector with a nonzero coordinate divisible by four has the first shape*, in
+congruence coordinates: the coordinates of the second shape are $`0` and $`\pm2`, and those of the
 third are odd. -/
 theorem mem_leechPairVectors_of_four_dvd_of_ne_zero {a : Fin 24 → ℤ}
     (ha : a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) {k : Fin 24}
@@ -975,7 +993,7 @@ theorem disjoint_leechOctadVectors_leechOddVectors :
 
 /-! ### The kissing number -/
 
-/-- The three families of minimal vectors have `196560` members altogether. -/
+/-- The three families of minimal vectors have $`196560` members altogether. -/
 private theorem ncard_union_leechVectors :
     (leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors).ncard = 196560 := by
   have hP : leechPairVectors.Finite := leechPairVectors_eq_range ▸ Set.finite_range _
@@ -987,9 +1005,9 @@ private theorem ncard_union_leechVectors :
   · exact Disjoint.union_left disjoint_leechPairVectors_leechOddVectors
       disjoint_leechOctadVectors_leechOddVectors
 
-/-- **Counting a norm shell of the Leech lattice in congruence coordinates.** If the lattice
-vectors of norm `n` are exactly the halves `a / 2` of the integer vectors `a` of a set `S`, then
-there are as many of them as elements of `S`, because halving is injective. -/
+/-- *Counting a norm shell of the Leech lattice in congruence coordinates.* If the lattice vectors
+of norm {lean}`n` are exactly the halves $`a / 2` of the integer vectors $`a` of a set {lean}`S`,
+then there are as many of them as elements of {lean}`S`, because halving is injective. -/
 theorem ncard_vectorsOfNorm_leechLattice_eq {n : ℚ} {S : Set (Fin 24 → ℤ)}
     (hS : ∀ a ∈ S, (fun i ↦ (a i : ℚ) / 2) ∈ leechLattice.carrier)
     (h : ∀ x : leechLattice, x ∈ leechLattice.vectorsOfNorm n ↔
@@ -1006,7 +1024,7 @@ theorem ncard_vectorsOfNorm_leechLattice_eq {n : ℚ} {S : Set (Fin 24 → ℤ)}
   · obtain ⟨a, ha, hxa⟩ := (h x).1 hx
     exact ⟨a, ha, Subtype.ext hxa.symm⟩
 
-/-- **The Leech lattice has `196560` vectors of norm four.** -/
+/-- *The Leech lattice has $`196560` vectors of norm four.* -/
 theorem ncard_vectorsOfNorm_four_leechLattice :
     (leechLattice.vectorsOfNorm 4).ncard = 196560 := by
   rw [ncard_vectorsOfNorm_leechLattice_eq
@@ -1017,7 +1035,7 @@ theorem ncard_vectorsOfNorm_four_leechLattice :
 instance instFiniteVectorsOfNormFourLeechLattice : Finite (leechLattice.vectorsOfNorm 4) :=
   (isPosDef_leechLattice.finite_vectorsOfNorm 4).to_subtype
 
-/-- **The kissing number of the Leech lattice is `196560`.** -/
+/-- *The kissing number of the Leech lattice is $`196560`.* -/
 @[simp]
 theorem kissingNumber_leechLattice : leechLattice.kissingNumber = 196560 := by
   rw [kissingNumber_eq_representationNumber (by simp), representationNumber_def,

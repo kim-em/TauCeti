@@ -12,13 +12,15 @@ import Mathlib.Algebra.BigOperators.Pi
 import TauCeti.Algebra.Module.LinearMap.Iterate
 import TauCeti.GroupTheory.GroupAction.Hom
 
+set_option doc.verso true
+
 /-!
 # Cyclic vectors for semilinear automorphisms
 
-A semilinear automorphism of an `n`-dimensional vector space has a basis consisting of
-the first `n` iterates of one vector if the first `n` powers of the scalar automorphism
+A semilinear automorphism of an $`n`-dimensional vector space has a basis consisting of
+the first $`n` iterates of one vector if the first $`n` powers of the scalar automorphism
 are distinct. In particular this holds when the scalar automorphism has infinite order.
-Such a basis turns a finite-dimensional difference module into a scalar equation of order `n`.
+Such a basis turns a finite-dimensional difference module into a scalar equation of order $`n`.
 
 The proof expands the determinant of the iterates of a linear combination of vectors.
 Dedekind's independence of multiplicative characters isolates a coefficient equal to one.
@@ -121,7 +123,7 @@ private theorem exists_det_iterate_ne_zero (Φ : V ≃ₛₗ[(σ : K →+* K)] V
   exact one_ne_zero hz
 
 /-- A semilinear automorphism of a finite-dimensional vector space has an iterate basis
-if the first `finrank K V` powers of the scalar automorphism are distinct. -/
+if the first {lean}`finrank K V` powers of the scalar automorphism are distinct. -/
 public theorem exists_cyclicVector_of_injective_pow (Φ : V ≃ₛₗ[(σ : K →+* K)] V)
     [FiniteDimensional K V] (hσ : Injective fun i : Fin (finrank K V) ↦ σ ^ (i : ℕ)) :
     ∃ v : V, IsCyclicVector K Φ.toLinearMap.toAddMonoidHom (finrank K V) v := by
@@ -144,8 +146,8 @@ public theorem exists_cyclicVector (Φ : V ≃ₛₗ[(σ : K →+* K)] V) [Finit
 /-- In a nonempty iterate basis, the coefficient of the cyclic vector in the first
 iterate beyond the basis is nonzero. Over a ring, its negative is the constant
 coefficient of the monic scalar equation satisfied by that vector. Over a commutative
-ring, `TauCeti.IsCyclicVector.of_basis` turns such a basis into a cyclicity witness,
-and `TauCeti.IsCyclicVector.coe_basis` describes the basis recovered from a witness. -/
+ring, {name}`TauCeti.IsCyclicVector.of_basis` turns such a basis into a cyclicity witness,
+and {name}`TauCeti.IsCyclicVector.coe_basis` describes the basis recovered from a witness. -/
 public theorem repr_iterate_zero_ne_zero {R M : Type*} [Semiring R] [Nontrivial R]
     [AddCommMonoid M] [Module R M] {σ : R ≃+* R} (Φ : M ≃ₛₗ[(σ : R →+* R)] M)
     {n : ℕ} [NeZero n] (b : Basis (Fin n) R M) {v : M} (hb : ∀ i, b i = Φ^[i.val] v) :

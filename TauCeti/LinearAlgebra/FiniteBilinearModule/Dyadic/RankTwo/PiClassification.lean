@@ -11,23 +11,25 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Relations
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.GaussSum
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+
 /-!
 # Classification of sums of dyadic planes at one exponent
 
-An orthogonal sum of `a` copies of `u(2^k)` and `b` copies of `v(2^k)` has a normal form
-with at most one `v` summand, obtained from `u ⊥ u ≅ v ⊥ v`. For positive `k`, two such
-sums are isometric exactly when their numbers of planes and their parities of `v` summands
+An orthogonal sum of $`a` copies of $`u(2^k)` and $`b` copies of $`v(2^k)` has a normal form
+with at most one $`v` summand, obtained from $`u \bot u \cong v \bot v`. For positive $`k`, two such
+sums are isometric exactly when their numbers of planes and their parities of $`v` summands
 agree. This classifies sums of the two even dyadic generators at a fixed exponent; it does
 not classify forms containing cyclic generators or summands at different exponents.
 
-The parity is detected by the Gauss sum scaled by `2^(k-1)`. Ordinary Gauss sums alone
-would lose this information when `k` is even.
+The parity is detected by the Gauss sum scaled by $`2^{k-1}`. Ordinary Gauss sums alone
+would lose this information when $`k` is even.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(b), and (k) for passage from lattices to finite quadratic forms.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298, for the quadratic Gauss-sum invariants.
 -/
 
@@ -57,7 +59,7 @@ private noncomputable def replaceTwoV (k a b : ℕ) :
           ((prodAssoc _ _ _).symm.trans (su.symm.prod (QuadraticMap.IsometryEquiv.refl _)))))
 
 /-- Every fixed-exponent sum of dyadic planes is isometric to a sum with at most one
-`v` summand. Each removed pair of `v` summands becomes a pair of `u` summands. This also
+$`v` summand. Each removed pair of $`v` summands becomes a pair of $`u` summands. This also
 holds at exponent zero, where all the summands are trivial. -/
 theorem nonempty_isometry_pi_dyadicU_prod_pi_dyadicV_normal_form (k a b : ℕ) :
     Nonempty (Isometry
@@ -96,8 +98,8 @@ private theorem scaledGaussSum_planeSum (j a b : ℕ) :
   rw [neg_pow, pow_add]
   ring
 
-/-- Two fixed-exponent orthogonal sums of `u` and `v` are isometric exactly when they
-have the same number of planes and the same parity of `v` summands. The positive exponent
+/-- Two fixed-exponent orthogonal sums of $`u` and $`v` are isometric exactly when they
+have the same number of planes and the same parity of $`v` summands. The positive exponent
 hypothesis is essential: all generators at exponent zero are trivial. -/
 theorem nonempty_isometry_pi_dyadicU_prod_pi_dyadicV_iff (k : ℕ) [NeZero k]
     (a b c d : ℕ) :

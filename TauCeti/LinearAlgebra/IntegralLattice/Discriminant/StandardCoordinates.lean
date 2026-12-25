@@ -7,28 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant classes of standard-coordinate Gram-matrix lattices
 
-Let `G` be an integral symmetric matrix presenting the lattice
-`ofGramMatrix (Pi.basisFun ℚ ι) G hG` on `ι → ℚ`, and let `M` be an integer matrix with
-`G M = d • 1` for some `d ≠ 0`. Then the columns of `M / d` are the dual basis vectors
-(`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one`). This file
-computes their discriminant classes from `M` alone: two such classes agree exactly when the
-corresponding columns of `M` are congruent modulo `d`, and the discriminant quadratic value of the
-`i`-th class is `M i i / (2 d)` modulo `1`. It also shows that the whole discriminant group is
-killed by `n` when `G M = n • 1`.
+Let $`G` be an integral symmetric matrix presenting the lattice
+{name (full := TauCeti.IntegralLattice.ofGramMatrix)}`ofGramMatrix` on $`\iota \to \mathbb{Q}` in
+the standard basis {name}`Pi.basisFun`, and let $`M` be an integer matrix with
+$`G M = d \cdot 1` for some $`d \ne 0`. Then the columns of $`M / d` are the dual basis vectors
+({name}`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one`). This
+file computes their discriminant classes from $`M` alone: two such classes agree exactly when the
+corresponding columns of $`M` are congruent modulo $`d`, and the discriminant quadratic value of the
+$`i`-th class is $`M(i, i) / (2 d)` modulo $`1`. It also shows that the whole discriminant group is
+killed by $`n` when $`G M = n \cdot 1`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.discriminantGroup_mk_eq_mk_iff_of_mul_eq_smul_one` and
-  `TauCeti.IntegralLattice.discriminantGroup_mk_eq_zero_iff_of_mul_eq_smul_one`: equality of the
-  classes of columns of `M / d` is congruence of the columns of `M` modulo `d`.
-* `TauCeti.IntegralLattice.discriminantQuadraticMap_mk_of_mul_eq_smul_one`: the discriminant
-  quadratic value of the class of the `i`-th column of `M / d` is `M i i / (2 d)`.
-* `TauCeti.IntegralLattice.nsmul_discriminantGroup_ofGramMatrix_basisFun_eq_zero`: if
-  `G M = n • 1`, the discriminant group is killed by `n`.
+* {forward}`TauCeti.IntegralLattice.discriminantGroup_mk_eq_mk_iff_of_mul_eq_smul_one` and
+  {forward}`TauCeti.IntegralLattice.discriminantGroup_mk_eq_zero_iff_of_mul_eq_smul_one`: equality
+  of the classes of columns of $`M / d` is congruence of the columns of $`M` modulo $`d`.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticMap_mk_of_mul_eq_smul_one`: the
+  discriminant quadratic value of the class of the $`i`-th column of $`M / d` is $`M(i, i) / (2 d)`.
+* {forward}`TauCeti.IntegralLattice.nsmul_discriminantGroup_ofGramMatrix_basisFun_eq_zero`: if
+  $`G M = n \cdot 1`, the discriminant group is killed by $`n`.
 -/
 
 public section
@@ -37,8 +41,9 @@ namespace TauCeti.IntegralLattice
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι ι ℤ) (hG : G.IsSymm)
 
-/-- If `G M = n • 1` over `ℤ`, the discriminant group of the lattice presented by `G` is killed
-by `n`: every dual vector is `M w / n` for the integer vector `w = G x`. -/
+/-- If $`G M = n \cdot 1` over $`\mathbb{Z}`, the discriminant group of the lattice presented by
+{lean}`G` is killed by {lean}`n`: every dual vector is $`M w / n` for the integer vector $`w = G x`.
+-/
 theorem nsmul_discriminantGroup_ofGramMatrix_basisFun_eq_zero {M : Matrix ι ι ℤ} {n : ℕ}
     (hM : G * M = (n : ℤ) • 1) (a : (ofGramMatrix (Pi.basisFun ℚ ι) G hG).DiscriminantGroup) :
     n • a = 0 := by
@@ -63,8 +68,8 @@ section Column
 variable {M : Matrix ι ι ℤ} {d : ℤ} (hM : G * M = d • 1) (hd : d ≠ 0)
 include hM hd
 
-/-- The discriminant class of a dual vector with integral pairings `w` is the linear combination
-of the classes of the columns of `M / d` with coefficients `w`. -/
+/-- The discriminant class of a dual vector with integral pairings {lean}`w` is the linear
+combination of the classes of the columns of $`M / d` with coefficients {lean}`w`. -/
 theorem discriminantGroup_mk_eq_sum_smul_of_mul_eq_smul_one
     (x : (ofGramMatrix (Pi.basisFun ℚ ι) G hG).dualCarrier) (w : ι → ℤ)
     (hw : ∀ i, (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form x (Pi.single i 1) = w i) :
@@ -83,8 +88,8 @@ theorem discriminantGroup_mk_eq_sum_smul_of_mul_eq_smul_one
   simpa only [map_sum, map_smul, Submodule.mkQ_apply] using
     congrArg (ofGramMatrix (Pi.basisFun ℚ ι) G hG).carrierInDual.mkQ hx
 
-/-- The classes of the `i`-th and `i'`-th columns of `M / d` agree exactly when the two columns of
-`M` are congruent modulo `d`. -/
+/-- The classes of the {lean}`i`-th and {lean}`i'`-th columns of $`M / d` agree exactly when the two
+columns of {lean}`M` are congruent modulo {lean}`d`. -/
 theorem discriminantGroup_mk_eq_mk_iff_of_mul_eq_smul_one (i i' : ι) :
     (Submodule.Quotient.mk
         ⟨_, mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one G hG hM hd i⟩ :
@@ -98,8 +103,8 @@ theorem discriminantGroup_mk_eq_mk_iff_of_mul_eq_smul_one (i i' : ι) :
     sub_div]
   exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ Rat.den_intCast z, fun h ↦ ⟨_, (Rat.den_eq_one_iff _).mp h⟩⟩
 
-/-- The class of the `i`-th column of `M / d` vanishes exactly when that column of `M` is
-divisible by `d`. -/
+/-- The class of the {lean}`i`-th column of $`M / d` vanishes exactly when that column of {lean}`M`
+is divisible by {lean}`d`. -/
 theorem discriminantGroup_mk_eq_zero_iff_of_mul_eq_smul_one (i : ι) :
     (Submodule.Quotient.mk
         ⟨_, mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one G hG hM hd i⟩ :
@@ -110,8 +115,8 @@ theorem discriminantGroup_mk_eq_zero_iff_of_mul_eq_smul_one (i : ι) :
   rw [Submodule.coe_mk, ← Rat.den_div_intCast_eq_one_iff _ _ hd]
   exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ Rat.den_intCast z, fun h ↦ ⟨_, (Rat.den_eq_one_iff _).mp h⟩⟩
 
-/-- The discriminant quadratic value of the class of the `i`-th column of `M / d` is
-`M i i / (2 d)` modulo `1`. -/
+/-- The discriminant quadratic value of the class of the {lean}`i`-th column of $`M / d` is
+$`M(i, i) / (2 d)` modulo $`1`. -/
 theorem discriminantQuadraticMap_mk_of_mul_eq_smul_one
     (hL : (ofGramMatrix (Pi.basisFun ℚ ι) G hG).IsEven) (i : ι) :
     (ofGramMatrix (Pi.basisFun ℚ ι) G hG).discriminantQuadraticMap hL

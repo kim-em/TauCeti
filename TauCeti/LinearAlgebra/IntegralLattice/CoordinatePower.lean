@@ -6,38 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate powers of integral lattices
 
-For an integral lattice `L` in `V` and a finite type `ι`, the coordinate power `L^ι` is the
-orthogonal sum of `ι` copies of `L`: its carrier consists of the functions `ι → V` all of whose
-values lie in `L`, and its form is the sum of the coordinate pairings,
+For an integral lattice $`L` in $`V` and a finite type $`\iota`, the coordinate power $`L^{\iota}`
+is the orthogonal sum of $`\iota` copies of $`L`: its carrier consists of the functions
+$`\iota \to V` all of whose values lie in $`L`, and its form is the sum of the coordinate pairings,
 
-```text
+```
 B(x, y) = ∑ i, L(x i, y i).
 ```
 
-It is the orthogonal sum `TauCeti.IntegralLattice.pi` of the constant family at `L`, and is
-reducible to it, so the carrier, form, norm, nondegeneracy and evenness lemmas for `pi` apply
-directly.
+It is the orthogonal sum {name}`TauCeti.IntegralLattice.pi` of the constant family at $`L`, and is
+reducible to it, so the carrier, form, norm, nondegeneracy and evenness lemmas for
+{name (full := TauCeti.IntegralLattice.pi)}`pi` apply directly.
 
 This is the lattice-level counterpart of the coordinate powers of finite bilinear and quadratic
-modules: codes over the discriminant alphabet of `L` are glue subgroups for `L^ι`, as in the
-constructions of lattices from copies of `A₂` or `D₄`. The coordinate power is
-nondegenerate when `L` is, and even exactly when `L` is (for nonempty `ι`).
+modules: codes over the discriminant alphabet of $`L` are glue subgroups for $`L^{\iota}`, as in the
+constructions of lattices from copies of $`A_2` or $`D_4`. The coordinate power is
+nondegenerate when $`L` is, and even exactly when $`L` is (for nonempty $`\iota`).
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.coordinatePower`: the coordinate power lattice.
-* `TauCeti.IntegralLattice.nondegenerate_coordinatePower_iff`: nondegeneracy is inherited from
-  and, for nonempty `ι`, detected by the factor.
-* `TauCeti.IntegralLattice.isEven_coordinatePower_iff`: the same for evenness.
+* {forward}`TauCeti.IntegralLattice.coordinatePower`: the coordinate power lattice.
+* {forward}`TauCeti.IntegralLattice.nondegenerate_coordinatePower_iff`: nondegeneracy is inherited
+  from and, for nonempty $`\iota`, detected by the factor.
+* {forward}`TauCeti.IntegralLattice.isEven_coordinatePower_iff`: the same for evenness.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -49,10 +52,11 @@ universe u v
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 variable (L : IntegralLattice V) (ι : Type v) [Fintype ι]
 
-/-- The coordinate power `L^ι` of an integral lattice: the orthogonal sum of `ι` copies of `L`,
-with carrier the functions `ι → V` whose values all lie in `L`.
+/-- The coordinate power $`L^{\iota}` of an integral lattice: the orthogonal sum of {lean}`ι` copies
+of {lean}`L`, with carrier the functions $`\iota \to V` whose values all lie in {lean}`L`.
 
-Reducible, so that the API of the orthogonal sum `TauCeti.IntegralLattice.pi` applies to it. -/
+Reducible, so that the API of the orthogonal sum {name}`TauCeti.IntegralLattice.pi` applies to it.
+-/
 abbrev coordinatePower : IntegralLattice (ι → V) :=
   pi fun _ : ι ↦ L
 

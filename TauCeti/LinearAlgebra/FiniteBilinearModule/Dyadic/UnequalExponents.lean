@@ -14,6 +14,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+
 /-!
 # Relations between cyclic dyadic generators of unequal exponents
 
@@ -22,13 +24,13 @@ odd coefficients by five preserves the quadratic form. Multiplication by four fr
 smaller cyclic group to the larger one and reduction in the reverse direction make the
 coordinate rotation well defined.
 
-For adjacent exponents, a triangular coordinate change first gives coefficients
-`θ + 2η` and `θη(θ + 2η)`. The second coefficient is congruent to `5(η - 2θ)` modulo
-eight, so the cyclic coefficient-change isometry puts it into the standard form.
+For adjacent exponents, a triangular coordinate change first gives coefficients $`\theta + 2\eta`
+and $`\theta\eta(\theta + 2\eta)`. The second coefficient is congruent to $`5(\eta - 2\theta)`
+modulo eight, so the cyclic coefficient-change isometry puts it into the standard form.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(g), (h), (k).
 -/
 
@@ -213,8 +215,8 @@ private theorem dyadic_adjacent_coefficient_modEq {θ η : ℤ} (hθ : Odd θ) (
   linear_combination 4 * hd - η * ha - 2 * θ * hb
 
 /-- The adjacent-exponent cyclic dyadic relation of Nikulin 1.8.2(g):
-`q_θ(2^k) ⊕ q_η(2^{k+1})` is isometric to
-`q_{θ+2η}(2^k) ⊕ q_{5(η-2θ)}(2^{k+1})` for odd coefficients. -/
+$`q_{\theta}(2^k) \oplus q_{\eta}(2^{k+1})` is isometric to
+$`q_{\theta+2\eta}(2^k) \oplus q_{5(\eta-2\theta)}(2^{k+1})` for odd coefficients. -/
 noncomputable def dyadicCyclicProdAdjacentIsometry (k : ℕ) [NeZero k] {θ η : ℤ}
     (hθ : Odd θ) (hη : Odd η) :
     Isometry ((dyadicCyclic k θ).prod (dyadicCyclic (k + 1) η))

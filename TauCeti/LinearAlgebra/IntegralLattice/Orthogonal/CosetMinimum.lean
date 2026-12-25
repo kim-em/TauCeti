@@ -9,31 +9,35 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Pi
 public import Mathlib.Order.Bounds.Image
 
+set_option doc.verso true
+
 /-!
 # Discriminant coset minima of orthogonal sums
 
-Under the canonical identification `A_(L ⊥ M) ≃ A_L × A_M`, the norms in a discriminant
-coset are exactly the sums of norms in its two component cosets. Consequently, attained
-component minima add, and a vector attains their sum exactly when both components attain
-their minima. Iterating this result combines shortest-coset calculations for root lattices
-without losing attainment in the orthogonal sum.
+Under the canonical identification $`A_{L \bot M} \simeq A_L \times A_M`, the norms in a
+discriminant coset are exactly the sums of norms in its two component cosets. Consequently, attained
+component minima add, and a vector attains their sum exactly when both components attain their
+minima. Iterating this result combines shortest-coset calculations for root lattices without losing
+attainment in the orthogonal sum.
 
-The same holds for the orthogonal sum `⊥ i, L i` of a finite family: under
-`A_(⊥ i, L i) ≃ Π i, A_(L i)`, attained least norms `r i` of the component cosets sum to the
-attained least norm `∑ i, r i` of the coset of the orthogonal sum, and a vector of that coset
-attains `∑ i, r i` exactly when each of its coordinates attains `r i`.  This is the form in which
-the shortest norm of a glue word is the sum of the shortest norms of its labels.
+The same holds for the orthogonal sum $`\bot i, L i` of a finite family: under
+$`A_{\bot i, L i} \simeq \Pi i, A_{L i}`, attained least norms $`r(i)` of the component cosets sum
+to the attained least norm $`\sum_i r(i)` of the coset of the orthogonal sum, and a vector of that
+coset attains $`\sum_i r(i)` exactly when each of its coordinates attains $`r(i)`. This is the form
+in which the shortest norm of a glue word is the sum of the shortest norms of its labels.
 
 No positivity, evenness, or nondegeneracy assumption is required: the statements apply
 whenever the specified component cosets have least norms.
 
-The construction uses `discriminantGroupOrthogonalSumEquiv` and
-`orthogonalSumDualCarrierEquiv`, respectively `discriminantGroupPiEquiv` and `piDualCarrierEquiv`,
-to keep the classes tied to the actual dual carriers.
+The construction uses {forward}`TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv` and
+{forward}`TauCeti.IntegralLattice.orthogonalSumDualCarrierEquiv`, respectively
+{forward}`TauCeti.IntegralLattice.discriminantGroupPiEquiv` and
+{forward}`TauCeti.IntegralLattice.piDualCarrierEquiv`, to keep the classes tied to the actual dual
+carriers.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 4, §6 and Chapter 16, §1.
 -/
 
@@ -123,8 +127,8 @@ section Pi
 variable {ι : Type v} [Fintype ι] {U : ι → Type u} [∀ i, AddCommGroup (U i)]
   [∀ i, Module ℚ (U i)] (N : ∀ i, IntegralLattice (U i))
 
-/-- Attained least norms `r i` in the discriminant cosets `a i` of a finite family of lattices
-sum to the attained least norm of the corresponding coset of the orthogonal sum `⊥ i, N i`. -/
+/-- Attained least norms $`r(i)` in the discriminant cosets $`a(i)` of a finite family of lattices
+sum to the attained least norm of the corresponding coset of the orthogonal sum $`\bot i, N i`. -/
 theorem isLeast_form_self_pi {a : ∀ i, (N i).DiscriminantGroup} {r : ι → ℚ}
     (h : ∀ i, IsLeast {q : ℚ | ∃ x : (N i).dualCarrier,
       Submodule.Quotient.mk x = a i ∧ (N i).form x x = q} (r i)) :
@@ -143,7 +147,7 @@ theorem isLeast_form_self_pi {a : ∀ i, (N i).DiscriminantGroup} {r : ι → �
     exact Finset.sum_le_sum fun i _ ↦ (h i).2
       ⟨piDualCarrierEquiv N x i, congrFun hclass i, by rw [coe_piDualCarrierEquiv_apply]⟩
 
-/-- A vector in a fixed discriminant coset of the orthogonal sum `⊥ i, N i` attains the sum of
+/-- A vector in a fixed discriminant coset of the orthogonal sum $`\bot i, N i` attains the sum of
 component lower bounds exactly when each of its coordinates attains its bound. -/
 theorem form_self_pi_eq_sum_iff {a : ∀ i, (N i).DiscriminantGroup} {r : ι → ℚ}
     (h : ∀ i, r i ∈ lowerBounds {q : ℚ | ∃ x : (N i).dualCarrier,

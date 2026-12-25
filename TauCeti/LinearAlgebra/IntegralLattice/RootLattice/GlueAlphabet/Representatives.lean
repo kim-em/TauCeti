@@ -9,53 +9,76 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Cos
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Glued
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Weights
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Weights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit shortest dual-lattice representatives of ADE glue labels and glue words
 
-`TauCeti.DynkinType.glueAlphabetIsometry` identifies `t.glueAlphabet ht` of a valid simply-laced
-Dynkin type `t` with the discriminant quadratic module of `t.rootLattice ht`, while
-`TauCeti.DynkinType.isLeast_glueMinimum` shows existentially that every coset attains its shortest
-norm `t.glueMinimum ht a`.
+{name}`TauCeti.DynkinType.glueAlphabetIsometry` identifies $`\operatorname{glueAlphabet}(t, ht)` of
+a valid simply-laced Dynkin type $`t` with the discriminant quadratic module of
+$`\operatorname{rootLattice}(t, ht)`, while {name}`TauCeti.DynkinType.isLeast_glueMinimum` shows
+existentially that every coset attains its shortest norm {name}`TauCeti.DynkinType.glueMinimum` of
+$`t` and $`ht` at $`a`.
 
-This file defines a canonical **computable** rational vector `t.glueRepresentativeVector ht a` in
-simple-root coordinates `Fin t.rank → ℚ` for every glue label `a : t.glueAlphabet ht` (and
-`t.glueLabelVector d` for digits `d : ℕ`): `typeACosetRepresentative n a.val` on `Aₙ`; `0`,
-`typeDSpinorWeight n`, `typeDVectorWeight n`, `typeDCospinorWeight n` on `Dₙ`; `0`,
-`±typeE₆MinusculeWeight` on `E₆`; `0`, `typeE₇MinusculeWeight` on `E₇`; and `0` on `E₈`. Bundled
-in `(t.rootLattice ht).dualCarrier` as `t.glueRepresentative hv ht a`, it represents
-`t.glueAlphabetIsometry hv ht a`, attains `t.glueMinimum ht a`, separates distinct labels modulo
+This file defines a canonical *computable* rational vector
+{forward}`TauCeti.DynkinType.glueRepresentativeVector` of $`t` and $`ht` at $`a` in simple-root
+coordinates {forward_lean (ns := TauCeti.DynkinType)}`Fin (t : DynkinType).rank → ℚ` for every glue
+label $`a \in \operatorname{glueAlphabet}(t, ht)` (and {forward}`TauCeti.DynkinType.glueLabelVector`
+of $`t` at $`d` for digits $`d : \mathbb{N}`):
+{name}`TauCeti.IntegralLattice.typeACosetRepresentative` applied to $`n` and
+$`\operatorname{val}(a)` on $`A_n`; $`0`, $`\operatorname{typeDSpinorWeight}(n)`,
+$`\operatorname{typeDVectorWeight}(n)`, $`\operatorname{typeDCospinorWeight}(n)` on $`D_n`; $`0`,
+$`\pm` {name}`TauCeti.IntegralLattice.typeE₆MinusculeWeight` on $`E_6`; $`0`,
+{name}`TauCeti.IntegralLattice.typeE₇MinusculeWeight` on $`E_7`; and $`0` on $`E_8`. Bundled in the
+dual carrier of {name}`TauCeti.DynkinType.rootLattice` of $`t` and $`ht` as
+{forward}`TauCeti.DynkinType.glueRepresentative` of $`t`, $`hv` and $`ht` at $`a`, it represents
+{name}`TauCeti.DynkinType.glueAlphabetIsometry` of $`t`, $`hv` and $`ht` applied to $`a`, attains
+{name}`TauCeti.DynkinType.glueMinimum` of $`t` and $`ht` at $`a`, separates distinct labels modulo
 the root lattice, and realizes the quadratic half-norm, polar pairing, and additive order of
-`t.glueAlphabet`. Componentwise, `glueWordRepresentativeVector` gives choice-free generators and
-coset-membership criteria for `TauCeti.DynkinType.gluedLattice`.
+$`\operatorname{glueAlphabet}(t)`. Componentwise,
+{forward (full := TauCeti.DynkinType.glueWordRepresentativeVector)}`glueWordRepresentativeVector`
+gives choice-free generators and coset-membership criteria for
+{name}`TauCeti.DynkinType.gluedLattice`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.glueLabelVector`, `TauCeti.DynkinType.glueRepresentativeVector`,
-  `TauCeti.DynkinType.glueRepresentative`: computable simple-root coordinates and bundled
-  dual-carrier representatives of glue digits and labels, with `mk_glueRepresentative`,
-  `form_glueRepresentativeVector_self`, `glueRepresentativeVector_injective`, and
-  `glueRepresentativeVector_sub_mem_carrier_iff`.
-* `TauCeti.DynkinType.glueLabelVector_D_one_apply`, `TauCeti.DynkinType.glueLabelVector_E6_one`,
-  `TauCeti.DynkinType.glueLabelVector_E6_two`, `TauCeti.DynkinType.glueLabelVector_E7_one`, and
-  the other `Dₙ` coordinate formulas for the printed label vectors.
-* `TauCeti.DynkinType.pairing_glueAlphabet_eq_form_glueRepresentative` and
-  `TauCeti.DynkinType.zsmul_eq_zero_iff_zsmul_glueRepresentativeVector_mem_carrier`: bilinear
-  pairings and torsion conditions in `glueAlphabet` read off `glueRepresentativeVector`.
-* `TauCeti.DynkinType.glueWordRepresentativeVector`, `TauCeti.DynkinType.glueWordRepresentative`,
-  `TauCeti.DynkinType.gluedLattice_carrier_eq_sup_span_glueWordRepresentativeVector`,
-  `TauCeti.DynkinType.glueWordRepresentativeVector_mem_gluedLattice_carrier_iff`, and
-  `TauCeti.DynkinType.mem_gluedLattice_carrier_iff_exists_int`: componentwise glue-word
-  representatives and explicit generator and membership formulas for `gluedLattice`.
-* `TauCeti.DynkinType.zsmul_glueWordRepresentativeVector_mem_carrier_iff`,
-  `TauCeti.DynkinType.gluedLatticeIsometryOfEq_glueWordRepresentativeVector`, and
-  `TauCeti.DynkinType.mem_gluedLattice_carrier_iff_exists_nsmul`: torsion, naturality under
+* {forward}`TauCeti.DynkinType.glueLabelVector`,
+  {forward}`TauCeti.DynkinType.glueRepresentativeVector`,
+  {forward}`TauCeti.DynkinType.glueRepresentative`: computable simple-root coordinates and bundled
+  dual-carrier representatives of glue digits and labels, with
+  {forward (full := TauCeti.DynkinType.mk_glueRepresentative)}`mk_glueRepresentative`,
+  {forward (full := TauCeti.DynkinType.form_glueRepresentativeVector_self)}`form_glueRepresentativeVector_self`,
+  {forward (full := TauCeti.DynkinType.glueRepresentativeVector_injective)}`glueRepresentativeVector_injective`,
+  and
+  {forward (full := TauCeti.DynkinType.glueRepresentativeVector_sub_mem_carrier_iff)}`glueRepresentativeVector_sub_mem_carrier_iff`.
+* {forward}`TauCeti.DynkinType.glueLabelVector_D_one_apply`,
+  {forward}`TauCeti.DynkinType.glueLabelVector_E6_one`,
+  {forward}`TauCeti.DynkinType.glueLabelVector_E6_two`,
+  {forward}`TauCeti.DynkinType.glueLabelVector_E7_one`, and the other $`D_n` coordinate formulas for
+  the printed label vectors.
+* {forward}`TauCeti.DynkinType.pairing_glueAlphabet_eq_form_glueRepresentative` and
+  {forward}`TauCeti.DynkinType.zsmul_eq_zero_iff_zsmul_glueRepresentativeVector_mem_carrier`:
+  bilinear pairings and torsion conditions in
+  {forward_lean (ns := TauCeti.DynkinType)}`glueAlphabet` read off
+  {forward (full := TauCeti.DynkinType.glueRepresentativeVector)}`glueRepresentativeVector`.
+* {forward}`TauCeti.DynkinType.glueWordRepresentativeVector`,
+  {forward}`TauCeti.DynkinType.glueWordRepresentative`,
+  {forward}`TauCeti.DynkinType.gluedLattice_carrier_eq_sup_span_glueWordRepresentativeVector`,
+  {forward}`TauCeti.DynkinType.glueWordRepresentativeVector_mem_gluedLattice_carrier_iff`, and
+  {forward}`TauCeti.DynkinType.mem_gluedLattice_carrier_iff_exists_int`: componentwise glue-word
+  representatives and explicit generator and membership formulas for
+  {name}`TauCeti.DynkinType.gluedLattice`.
+* {forward}`TauCeti.DynkinType.zsmul_glueWordRepresentativeVector_mem_carrier_iff`,
+  {forward}`TauCeti.DynkinType.gluedLatticeIsometryOfEq_glueWordRepresentativeVector`, and
+  {forward}`TauCeti.DynkinType.mem_gluedLattice_carrier_iff_exists_nsmul`: torsion, naturality under
   reindexing, and the cyclic coset decomposition of glued lattices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates I, IV, V, VI.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates I, IV, V, VI.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4
   §§3, 6--8 and Chapter 16 §1.
 -/
 
@@ -87,12 +110,14 @@ private theorem form_of_eq {V : Type*} [AddCommGroup V] [Module ℚ V]
 
 /-! ## Computable representatives of Conway--Sloane glue digits -/
 
-/-- **Computable dual-lattice vector of a glue digit** `d` of `t` in the simple-root
-coordinates `Fin t.rank → ℚ`.  When `t` is valid and simply laced and `d < t.glueLabelCount`, this
-is the canonical shortest representative of the discriminant coset named by digit `d`
-(`mk_glueLabelVector`, `form_glueLabelVector_self`).  Digits `d ≥ t.glueLabelCount` evaluate to `0`,
-except on `Aₙ` where `typeACosetRepresentative n d` gives a dual-carrier representative of `d • ω₁`
-for all `d : ℕ` (guaranteed shortest for `d ≤ n + 1`). -/
+/-- *Computable dual-lattice vector of a glue digit* $`d` of {lean}`t` in the simple-root
+coordinates {lean}`Fin t.rank → ℚ`. When {lean}`t` is valid and simply laced and
+$`d < \operatorname{glueLabelCount}(t)`, this is the canonical shortest representative of the
+discriminant coset named by digit $`d` ({forward}`mk_glueLabelVector`,
+{forward}`form_glueLabelVector_self`). Digits $`d \ge \operatorname{glueLabelCount}(t)` evaluate to
+$`0`, except on $`A_n` where {forward_lean}`typeACosetRepresentative n d` gives a dual-carrier
+representative of $`d \cdot \omega_1` for all $`d : \mathbb{N}` (guaranteed shortest for
+$`d \le n + 1`). -/
 def glueLabelVector : (t : DynkinType) → ℕ → Fin t.rank → ℚ
   | A n, d => typeACosetRepresentative n d
   | D n, d =>
@@ -104,56 +129,56 @@ def glueLabelVector : (t : DynkinType) → ℕ → Fin t.rank → ℚ
   | E7, d => if d = 1 then typeE₇MinusculeWeight else 0
   | _, _ => 0
 
-/-- On `Aₙ`, `glueLabelVector` is `typeACosetRepresentative n d`. -/
+/-- On $`A_n`, {name}`glueLabelVector` is {lean}`typeACosetRepresentative n d`. -/
 @[simp] theorem glueLabelVector_A (n d : ℕ) :
     (A n).glueLabelVector d = typeACosetRepresentative n d := (rfl)
 
-/-- On `Dₙ`, digits `1, 2, 3` map to spinor, vector, and cospinor weights, and others to `0`. -/
+/-- On $`D_n`, digits $`1, 2, 3` map to spinor, vector, and cospinor weights, and others to $`0`. -/
 @[simp] theorem glueLabelVector_D (n d : ℕ) :
     (D n).glueLabelVector d =
       if d = 1 then typeDSpinorWeight n
       else if d = 2 then typeDVectorWeight n
       else if d = 3 then typeDCospinorWeight n else 0 := (rfl)
 
-/-- On `E₆`, digits `1, 2` map to `ϖ₁` and `-ϖ₁`, and other digits to `0`. -/
+/-- On $`E_6`, digits $`1, 2` map to $`\varpi_1` and $`-\varpi_1`, and other digits to $`0`. -/
 @[simp] theorem glueLabelVector_E6 (d : ℕ) :
     E6.glueLabelVector d =
       if d = 1 then typeE₆MinusculeWeight else if d = 2 then -typeE₆MinusculeWeight else 0 := (rfl)
 
-/-- On `E₇`, digit `1` maps to `ϖ₇`, and other digits to `0`. -/
+/-- On $`E_7`, digit $`1` maps to $`\varpi_7`, and other digits to $`0`. -/
 @[simp] theorem glueLabelVector_E7 (d : ℕ) :
     E7.glueLabelVector d = if d = 1 then typeE₇MinusculeWeight else 0 := (rfl)
 
-/-- On `E₈`, `glueLabelVector` is identically `0`. -/
+/-- On $`E_8`, {name}`glueLabelVector` is identically $`0`. -/
 @[simp] theorem glueLabelVector_E8 (d : ℕ) : E8.glueLabelVector d = 0 := (rfl)
 
-/-- Digit `0` maps to the zero vector for every Dynkin type. -/
+/-- Digit $`0` maps to the zero vector for every Dynkin type. -/
 @[simp] theorem glueLabelVector_zero (t : DynkinType) : t.glueLabelVector 0 = 0 := by
   cases t with
   | A n => exact typeACosetRepresentative_zero n
   | D _ | E6 | E7 | E8 | B _ | C _ | F4 | G2 => rfl
 
-/-- `rootLatticeIsometryOfEq` preserves `glueLabelVector`. -/
+/-- {name}`rootLatticeIsometryOfEq` preserves {name}`glueLabelVector`. -/
 @[simp] theorem rootLatticeIsometryOfEq_glueLabelVector {t s : DynkinType} (h : t = s)
     (ht : t.IsSimplyLaced) (hs : s.IsSimplyLaced) (d : ℕ) :
     t.rootLatticeIsometryOfEq ht h hs (t.glueLabelVector d) = s.glueLabelVector d := by
   subst h; rw [rootLatticeIsometryOfEq_rfl, Isometry.refl_apply]
 
-/-- The `j`-th simple-root coordinate of the spinor label `1` of `Dₙ`. -/
+/-- The {lean}`j`-th simple-root coordinate of the spinor label $`1` of $`D_n`. -/
 @[simp] theorem glueLabelVector_D_one_apply (n : ℕ) (j : Fin n) :
     (D n).glueLabelVector 1 j =
       if 2 ≤ j.val then ((n : ℚ) - j.val) / 2
       else if j.val = 1 then ((n : ℚ) - 2) / 4 else (n : ℚ) / 4 := by
   simp only [glueLabelVector_D, ↓reduceIte, typeDSpinorWeight_apply]
 
-/-- The `j`-th simple-root coordinate of the vector label `2` of `Dₙ`. -/
+/-- The {lean}`j`-th simple-root coordinate of the vector label $`2` of $`D_n`. -/
 @[simp] theorem glueLabelVector_D_two_apply (n : ℕ) (j : Fin n) :
     (D n).glueLabelVector 2 j =
       if j.val = 1 then -(1 / 2) else if j.val = 0 then 1 / 2 else 0 := by
   simp only [glueLabelVector_D, OfNat.ofNat_ne_one, ↓reduceIte, typeDVectorWeight_apply]
   split_ifs <;> first | omega | rfl
 
-/-- The `j`-th simple-root coordinate of the cospinor label `3` of `Dₙ`. -/
+/-- The {lean}`j`-th simple-root coordinate of the cospinor label $`3` of $`D_n`. -/
 @[simp] theorem glueLabelVector_D_three_apply (n : ℕ) (j : Fin n) :
     (D n).glueLabelVector 3 j =
       if 2 ≤ j.val then ((n : ℚ) - j.val) / 2
@@ -161,35 +186,35 @@ def glueLabelVector : (t : DynkinType) → ℕ → Fin t.rank → ℚ
   simp only [glueLabelVector_D, OfNat.ofNat_ne_one, ↓reduceIte, typeDCospinorWeight_apply,
     Nat.reduceEqDiff]
 
-/-- Label `1` of `E₆` is the minuscule weight `ϖ₁`. -/
+/-- Label $`1` of $`E_6` is the minuscule weight $`\varpi_1`. -/
 theorem glueLabelVector_E6_one : E6.glueLabelVector 1 = typeE₆MinusculeWeight := (rfl)
 
-/-- Label `2` of `E₆` is `-ϖ₁`. -/
+/-- Label $`2` of $`E_6` is $`-\varpi_1`. -/
 theorem glueLabelVector_E6_two : E6.glueLabelVector 2 = -typeE₆MinusculeWeight := (rfl)
 
-/-- Label `1` of `E₇` is the minuscule weight `ϖ₇`. -/
+/-- Label $`1` of $`E_7` is the minuscule weight $`\varpi_7`. -/
 theorem glueLabelVector_E7_one : E7.glueLabelVector 1 = typeE₇MinusculeWeight := (rfl)
 
-/-- Out-of-range labels `4 ≤ a` of `Dₙ` evaluate to `0`. -/
+/-- Out-of-range labels $`4 \le a` of $`D_n` evaluate to $`0`. -/
 theorem glueLabelVector_D_of_ge (n : ℕ) {a : ℕ} (ha : 4 ≤ a) :
     (D n).glueLabelVector a = 0 := by
   match a with | 0 | 1 | 2 | 3 => omega | _ + 4 => rfl
 
-/-- Out-of-range labels `3 ≤ a` of `E₆` evaluate to `0`. -/
+/-- Out-of-range labels $`3 \le a` of $`E_6` evaluate to $`0`. -/
 theorem glueLabelVector_E6_of_ge {a : ℕ} (ha : 3 ≤ a) : E6.glueLabelVector a = 0 := by
   match a with | 0 | 1 | 2 => omega | _ + 3 => rfl
 
-/-- Out-of-range labels `2 ≤ a` of `E₇` evaluate to `0`. -/
+/-- Out-of-range labels $`2 \le a` of $`E_7` evaluate to $`0`. -/
 theorem glueLabelVector_E7_of_ge {a : ℕ} (ha : 2 ≤ a) : E7.glueLabelVector a = 0 := by
   match a with | 0 | 1 => omega | _ + 2 => rfl
 
-/-- Every label of `Cₙ` evaluates to `0`. -/
+/-- Every label of $`C_n` evaluates to $`0`. -/
 @[simp] theorem glueLabelVector_C (n a : ℕ) : (C n).glueLabelVector a = 0 := (rfl)
 
-/-- Every label of `F₄` evaluates to `0`. -/
+/-- Every label of $`F_4` evaluates to $`0`. -/
 @[simp] theorem glueLabelVector_F4 (a : ℕ) : F4.glueLabelVector a = 0 := (rfl)
 
-/-- In type `Dₙ`, the cospinor representative is the spinor representative minus the vector
+/-- In type $`D_n`, the cospinor representative is the spinor representative minus the vector
 representative at every rank. -/
 theorem glueLabelVector_D_three_eq_sub (n : ℕ) :
     (D n).glueLabelVector 3 = (D n).glueLabelVector 1 - (D n).glueLabelVector 2 := by
@@ -199,8 +224,8 @@ theorem glueLabelVector_D_three_eq_sub (n : ℕ) :
   rw [glueLabelVector_D_three_apply, glueLabelVector_D_one_apply, glueLabelVector_D_two_apply]
   split_ifs <;> first | omega | ring
 
-/-- Every `glueLabelVector` of a valid simply-laced Dynkin type lies in the dual carrier of its
-root lattice. -/
+/-- Every {name}`glueLabelVector` of a valid simply-laced Dynkin type lies in the dual carrier of
+its root lattice. -/
 theorem glueLabelVector_mem_dualCarrier (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (d : ℕ) : t.glueLabelVector d ∈ (t.rootLattice ht).dualCarrier := by
   cases t with
@@ -358,8 +383,8 @@ private theorem mk_glueLabelVector_E7 (hv : E7.Valid) (ht : E7.IsSimplyLaced)
     exact ((Isometry.ofEq (rootLattice_E7 ht).symm).discriminantGroupEquiv_mk_eq_mk_of_apply_eq <|
       (Isometry.ofEq_apply _ _).trans coe_typeE₇MinusculeWeightDual).symm
 
-/-- For every valid digit `d : Fin t.glueLabelCount`, `t.glueLabelVector d.val` represents the
-discriminant class of `t.glueLabelEquiv ht d`. -/
+/-- For every valid digit {lean}`d : Fin t.glueLabelCount`, {lean}`t.glueLabelVector d.val`
+represents the discriminant class of {lean}`t.glueLabelEquiv ht d`. -/
 theorem mk_glueLabelVector (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (d : Fin t.glueLabelCount) :
     (Submodule.Quotient.mk ⟨t.glueLabelVector d.val,
@@ -379,8 +404,9 @@ theorem mk_glueLabelVector (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced
   | F4 => exact absurd ht not_isSimplyLaced_F4
   | G2 => exact absurd ht not_isSimplyLaced_G2
 
-/-- **Squared norm of `glueLabelVector`.**  For every valid digit `d : Fin t.glueLabelCount`,
-`t.glueLabelVector d.val` has squared norm `t.glueLabelMinimum d.val`. -/
+/-- *Squared norm of {name}`glueLabelVector`.* For every valid digit
+{lean}`d : Fin t.glueLabelCount`, {lean}`t.glueLabelVector d.val` has squared norm
+{lean}`t.glueLabelMinimum d.val`. -/
 @[simp] theorem form_glueLabelVector_self (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (d : Fin t.glueLabelCount) :
     (t.rootLattice ht).form (t.glueLabelVector d.val) (t.glueLabelVector d.val) =
@@ -417,20 +443,21 @@ theorem mk_glueLabelVector (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced
 
 /-! ## Shortest dual-lattice representatives of glue-alphabet labels -/
 
-/-- **Computable shortest dual-lattice representative of a glue label** `a : t.glueAlphabet ht`, in
-simple-root coordinates `Fin t.rank → ℚ` of `t.cartanMatrix`. -/
+/-- *Computable shortest dual-lattice representative of a glue label* {lean}`a : t.glueAlphabet ht`,
+in simple-root coordinates {lean}`Fin t.rank → ℚ` of {lean}`t.cartanMatrix`. -/
 def glueRepresentativeVector (t : DynkinType) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) : Fin t.rank → ℚ :=
   t.glueLabelVector ((t.glueLabelEquiv ht).symm a).val
 
-/-- `glueRepresentativeVector` applies `glueLabelVector` to the canonical digit of `a`. -/
+/-- {name}`glueRepresentativeVector` applies {name}`glueLabelVector` to the canonical digit of
+{lean}`a`. -/
 theorem glueRepresentativeVector_def (t : DynkinType) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) :
     t.glueRepresentativeVector ht a = t.glueLabelVector ((t.glueLabelEquiv ht).symm a).val :=
   (rfl)
 
-/-- On a digit `d : Fin t.glueLabelCount`, `glueRepresentativeVector` agrees with
-`glueLabelVector d.val`. -/
+/-- On a digit {lean}`d : Fin t.glueLabelCount`, {name}`glueRepresentativeVector` agrees with
+{lean}`t.glueLabelVector d.val`. -/
 @[simp] theorem glueRepresentativeVector_glueLabelEquiv (t : DynkinType) (ht : t.IsSimplyLaced)
     (d : Fin t.glueLabelCount) :
     t.glueRepresentativeVector ht (t.glueLabelEquiv ht d) = t.glueLabelVector d.val := by
@@ -441,15 +468,15 @@ theorem glueRepresentativeVector_def (t : DynkinType) (ht : t.IsSimplyLaced)
     t.glueRepresentativeVector ht 0 = 0 := by
   rw [glueRepresentativeVector_def, glueLabelEquiv_symm_zero, glueLabelVector_zero]
 
-/-- On `Aₙ`, `glueRepresentativeVector` is `typeACosetRepresentative n a.val`. -/
+/-- On $`A_n`, {name}`glueRepresentativeVector` is {lean}`typeACosetRepresentative n a.val`. -/
 @[simp] theorem glueRepresentativeVector_A (n : ℕ) (ht : (A n).IsSimplyLaced) (a : ZMod (n + 1)) :
     (A n).glueRepresentativeVector ht a = typeACosetRepresentative n a.val :=
   ((A n).glueRepresentativeVector_def ht a).trans
     (congrArg (A n).glueLabelVector (congrArg Fin.val (glueLabelEquiv_A_symm_apply n ht a)))
 
-/-- For even `n`, `glueRepresentativeVector` on `Dₙ` sends `(0, 1)`, `(1, 0)`, `(1, 1)` in
-`ℤ/2 × ℤ/2` to `typeDSpinorWeight n`, `typeDVectorWeight n`, `typeDCospinorWeight n`, and `0` to
-`0`. -/
+/-- For even {lean}`n`, {name}`glueRepresentativeVector` on $`D_n` sends $`(0, 1)`, $`(1, 0)`,
+$`(1, 1)` in $`\mathbb{Z}/2 \times \mathbb{Z}/2` to {lean}`typeDSpinorWeight n`,
+{lean}`typeDVectorWeight n`, {lean}`typeDCospinorWeight n`, and $`0` to $`0`. -/
 theorem glueRepresentativeVector_D_of_even (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Even n)
     (a : (D n).glueAlphabet ht) (b : ZMod 2 × ZMod 2)
     (hb : FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_even n ht hn) a = b) :
@@ -469,8 +496,9 @@ theorem glueRepresentativeVector_D_of_even (n : ℕ) (ht : (D n).IsSimplyLaced) 
     -- `(0 : Fin (D n).rank → ℚ)` and `(0 : Fin n → ℚ)` are definitionally equal (`d = 0`).
     rfl
 
-/-- For odd `n`, `glueRepresentativeVector` on `Dₙ` sends `1, 2, 3 ∈ ℤ/4` to
-`typeDSpinorWeight n`, `typeDVectorWeight n`, `typeDCospinorWeight n`, and `0` to `0`. -/
+/-- For odd {lean}`n`, {name}`glueRepresentativeVector` on $`D_n` sends $`1, 2, 3 \in \mathbb{Z}/4`
+to {lean}`typeDSpinorWeight n`, {lean}`typeDVectorWeight n`, {lean}`typeDCospinorWeight n`, and $`0`
+to $`0`. -/
 theorem glueRepresentativeVector_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Odd n)
     (a : (D n).glueAlphabet ht) (b : ZMod 4)
     (hb : FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_odd n ht hn) a = b) :
@@ -490,7 +518,8 @@ theorem glueRepresentativeVector_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (
     -- `(0 : Fin (D n).rank → ℚ)` and `(0 : Fin n → ℚ)` are definitionally equal (`d = 0`).
     rfl
 
-/-- On `E₆`, `glueRepresentativeVector` sends `0, 1, 2 ∈ ℤ/3` to `0`, `ϖ₁`, `-ϖ₁`. -/
+/-- On $`E_6`, {name}`glueRepresentativeVector` sends $`0, 1, 2 \in \mathbb{Z}/3` to $`0`,
+$`\varpi_1`, $`-\varpi_1`. -/
 @[simp] theorem glueRepresentativeVector_E6 (ht : E6.IsSimplyLaced) (a : ZMod 3) :
     E6.glueRepresentativeVector ht a =
       if a = 1 then typeE₆MinusculeWeight else if a = 2 then -typeE₆MinusculeWeight else 0 := by
@@ -505,7 +534,8 @@ theorem glueRepresentativeVector_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (
     -- `(0 : Fin E6.rank → ℚ)` and `(0 : Fin 6 → ℚ)` are definitionally equal (`d = 0`).
     rfl
 
-/-- On `E₇`, `glueRepresentativeVector` sends `0, 1 ∈ ℤ/2` to `0`, `ϖ₇`. -/
+/-- On $`E_7`, {name}`glueRepresentativeVector` sends $`0, 1 \in \mathbb{Z}/2` to $`0`, $`\varpi_7`.
+-/
 @[simp] theorem glueRepresentativeVector_E7 (ht : E7.IsSimplyLaced) (a : ZMod 2) :
     E7.glueRepresentativeVector ht a = if a = 1 then typeE₇MinusculeWeight else 0 := by
   obtain ⟨⟨d, hd⟩, rfl⟩ := (E7.glueLabelEquiv ht).surjective a
@@ -517,13 +547,13 @@ theorem glueRepresentativeVector_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (
     rfl
   · simp
 
-/-- On `E₈`, `glueRepresentativeVector` is identically `0`. -/
+/-- On $`E_8`, {name}`glueRepresentativeVector` is identically $`0`. -/
 @[simp] theorem glueRepresentativeVector_E8 (ht : E8.IsSimplyLaced) (a : E8.glueAlphabet ht) :
     E8.glueRepresentativeVector ht a = 0 := by
   rw [Subsingleton.elim a 0, glueRepresentativeVector_zero]
 
-/-- **Naturality along equal Dynkin types**: `rootLatticeIsometryOfEq` intertwines
-`glueRepresentativeVector` with `glueAlphabet_congr`. -/
+/-- *Naturality along equal Dynkin types*: {name}`rootLatticeIsometryOfEq` intertwines
+{name}`glueRepresentativeVector` with {name}`glueAlphabet_congr`. -/
 theorem rootLatticeIsometryOfEq_glueRepresentativeVector {t s : DynkinType} (h : t = s)
     (ht : t.IsSimplyLaced) (hs : s.IsSimplyLaced) (a : t.glueAlphabet ht) :
     t.rootLatticeIsometryOfEq ht h hs (t.glueRepresentativeVector ht a) =
@@ -532,28 +562,29 @@ theorem rootLatticeIsometryOfEq_glueRepresentativeVector {t s : DynkinType} (h :
   rw [glueRepresentativeVector_def, glueRepresentativeVector_def,
     val_glueLabelEquiv_symm_ofEq h ht hs a, rootLatticeIsometryOfEq_glueLabelVector]
 
-/-- `glueRepresentativeVector` lies in `(t.rootLattice ht).dualCarrier` when `t` is valid. -/
+/-- {name}`glueRepresentativeVector` lies in {lean}`(t.rootLattice ht).dualCarrier` when {lean}`t`
+is valid. -/
 theorem glueRepresentativeVector_mem_dualCarrier (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     t.glueRepresentativeVector ht a ∈ (t.rootLattice ht).dualCarrier :=
   t.glueLabelVector_mem_dualCarrier hv ht _
 
-/-- **Bundled shortest dual-lattice representative of a glue label** `a : t.glueAlphabet ht`. -/
+/-- *Bundled shortest dual-lattice representative of a glue label* {lean}`a : t.glueAlphabet ht`. -/
 noncomputable def glueRepresentative (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) : (t.rootLattice ht).dualCarrier :=
   ⟨t.glueRepresentativeVector ht a, t.glueRepresentativeVector_mem_dualCarrier hv ht a⟩
 
-/-- The underlying vector of `glueRepresentative` is `glueRepresentativeVector`. -/
+/-- The underlying vector of {name}`glueRepresentative` is {name}`glueRepresentativeVector`. -/
 @[simp] theorem coe_glueRepresentative (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) :
     (t.glueRepresentative hv ht a : Fin t.rank → ℚ) = t.glueRepresentativeVector ht a := (rfl)
 
-/-- The zero glue label has bundled representative `0`. -/
+/-- The zero glue label has bundled representative $`0`. -/
 @[simp] theorem glueRepresentative_zero (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced) :
     t.glueRepresentative hv ht 0 = 0 :=
   Subtype.ext (t.glueRepresentativeVector_zero ht)
 
-/-- **`glueRepresentative` represents the discriminant coset `glueAlphabetIsometry`.** -/
+/-- *{name}`glueRepresentative` represents the discriminant coset {name}`glueAlphabetIsometry`.* -/
 @[simp] theorem mk_glueRepresentative (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) :
     (Submodule.Quotient.mk (t.glueRepresentative hv ht a) :
@@ -579,13 +610,13 @@ theorem glueRepresentativeVector_injective (t : DynkinType) (hv : t.Valid) (ht :
   t.glueRepresentative_injective hv ht <| Subtype.ext <| by
     rw [coe_glueRepresentative, coe_glueRepresentative, hab]
 
-/-- `glueRepresentative` vanishes if and only if the glue label is `0`. -/
+/-- {name}`glueRepresentative` vanishes if and only if the glue label is $`0`. -/
 @[simp] theorem glueRepresentative_eq_zero_iff (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     t.glueRepresentative hv ht a = 0 ↔ a = 0 := by
   rw [← t.glueRepresentative_zero hv ht]; exact (t.glueRepresentative_injective hv ht).eq_iff
 
-/-- `glueRepresentativeVector` vanishes if and only if the glue label is `0`. -/
+/-- {name}`glueRepresentativeVector` vanishes if and only if the glue label is $`0`. -/
 @[simp] theorem glueRepresentativeVector_eq_zero_iff (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     t.glueRepresentativeVector ht a = 0 ↔ a = 0 := by
@@ -601,15 +632,16 @@ theorem glueRepresentativeVector_sub_mem_carrier_iff (t : DynkinType) (hv : t.Va
     ← discriminantGroup_mk_eq_iff, mk_glueRepresentative, mk_glueRepresentative]
   exact (t.glueAlphabetIsometry hv ht).injective.eq_iff
 
-/-- `glueRepresentativeVector` belongs to the root-lattice carrier iff the glue label is `0`. -/
+/-- {name}`glueRepresentativeVector` belongs to the root-lattice carrier iff the glue label is $`0`.
+-/
 theorem glueRepresentativeVector_mem_carrier_iff (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     t.glueRepresentativeVector ht a ∈ (t.rootLattice ht).carrier ↔ a = 0 := by
   simpa only [glueRepresentativeVector_zero, sub_zero] using
     t.glueRepresentativeVector_sub_mem_carrier_iff hv ht a 0
 
-/-- A dual vector `y` lies in the discriminant coset named by `a` iff
-`y - glueRepresentativeVector a` lies in the root lattice. -/
+/-- A dual vector {lean}`y` lies in the discriminant coset named by {lean}`a` iff
+$`y - \operatorname{glueRepresentativeVector}(a)` lies in the root lattice. -/
 theorem sub_glueRepresentativeVector_mem_carrier_iff (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (y : (t.rootLattice ht).dualCarrier) (a : t.glueAlphabet ht) :
     (y : Fin t.rank → ℚ) - t.glueRepresentativeVector ht a ∈ (t.rootLattice ht).carrier ↔
@@ -617,8 +649,10 @@ theorem sub_glueRepresentativeVector_mem_carrier_iff (t : DynkinType) (hv : t.Va
   rw [← t.mk_glueRepresentative hv ht a, discriminantGroup_mk_eq_iff, Submodule.coe_sub,
     coe_glueRepresentative]
 
-/-- Representatives are additive modulo the root lattice: `glueRepresentativeVector (a + b)`
-differs from `glueRepresentativeVector a + glueRepresentativeVector b` by a root-lattice vector. -/
+/-- Representatives are additive modulo the root lattice:
+$`\operatorname{glueRepresentativeVector}(a + b)` differs from
+$`\operatorname{glueRepresentativeVector}(a) + \operatorname{glueRepresentativeVector}(b)` by a
+root-lattice vector. -/
 theorem glueRepresentativeVector_add_sub_mem_carrier (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a b : t.glueAlphabet ht) :
     t.glueRepresentativeVector ht (a + b) -
@@ -633,7 +667,7 @@ theorem glueRepresentativeVector_add_sub_mem_carrier (t : DynkinType) (hv : t.Va
   simpa only [discriminantGroup_mk_eq_iff, Submodule.coe_sub, Submodule.coe_add,
     coe_glueRepresentative] using h
 
-/-- **`glueRepresentativeVector` attains the shortest norm `t.glueMinimum ht a`.** -/
+/-- *{name}`glueRepresentativeVector` attains the shortest norm {lean}`t.glueMinimum ht a`.* -/
 @[simp] theorem form_glueRepresentativeVector_self (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     (t.rootLattice ht).form (t.glueRepresentativeVector ht a) (t.glueRepresentativeVector ht a) =
@@ -642,8 +676,9 @@ theorem glueRepresentativeVector_add_sub_mem_carrier (t : DynkinType) (hv : t.Va
   rw [glueRepresentativeVector_glueLabelEquiv, form_glueLabelVector_self t hv ht d,
     glueMinimum_glueLabelEquiv]
 
-/-- **Minimality of `glueRepresentative`**: no dual vector in the coset `t.glueAlphabetIsometry hv
-ht a` has strictly smaller squared norm than `t.glueRepresentative hv ht a`. -/
+/-- *Minimality of {name}`glueRepresentative`*: no dual vector in the coset
+{lean}`t.glueAlphabetIsometry hv ht a` has strictly smaller squared norm than
+{lean}`t.glueRepresentative hv ht a`. -/
 theorem form_glueRepresentative_self_le (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) (x : (t.rootLattice ht).dualCarrier)
     (hx : (Submodule.Quotient.mk x : (t.rootLattice ht).DiscriminantGroup) =
@@ -653,7 +688,8 @@ theorem form_glueRepresentative_self_le (t : DynkinType) (hv : t.Valid) (ht : t.
   rw [coe_glueRepresentative, form_glueRepresentativeVector_self t hv ht a]
   exact (t.isLeast_glueMinimum hv ht a).2 ⟨x, hx, rfl⟩
 
-/-- **Quadratic half-norm of a glue label**: `q(a) = ⟨v_a, v_a⟩ / 2 mod ℤ`. -/
+/-- *Quadratic half-norm of a glue label*: $`q(a) = \langle v_a, v_a \rangle / 2 \bmod \mathbb{Z}`.
+-/
 theorem quadratic_glueAlphabet_eq_form_glueRepresentative_self_div_two (t : DynkinType)
     (hv : t.Valid) (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     (t.glueAlphabet ht).quadratic a =
@@ -662,7 +698,8 @@ theorem quadratic_glueAlphabet_eq_form_glueRepresentative_self_div_two (t : Dynk
   rw [form_glueRepresentativeVector_self t hv ht a]
   exact quadratic_glueAlphabet_eq_glueMinimum_div_two t ht a
 
-/-- **Polar bilinear pairing of two glue labels**: `b(a, b) = ⟨v_a, v_b⟩ mod ℤ`. -/
+/-- *Polar bilinear pairing of two glue labels*:
+$`b(a, b) = \langle v_a, v_b \rangle \bmod \mathbb{Z}`. -/
 theorem pairing_glueAlphabet_eq_form_glueRepresentative (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a b : t.glueAlphabet ht) :
     (t.glueAlphabet ht).toFiniteBilinearModule.pairing a b =
@@ -674,8 +711,8 @@ theorem pairing_glueAlphabet_eq_form_glueRepresentative (t : DynkinType) (hv : t
   rw [← mk_glueRepresentative t hv ht a, ← mk_glueRepresentative t hv ht b,
     discriminantPairing_mk, coe_glueRepresentative, coe_glueRepresentative]
 
-/-- **Torsion of a glue label**: `k • a = 0` in `t.glueAlphabet ht` iff `k • v_a` belongs to the
-root-lattice carrier. -/
+/-- *Torsion of a glue label*: $`k \cdot a = 0` in {lean}`t.glueAlphabet ht` iff $`k \cdot v_a`
+belongs to the root-lattice carrier. -/
 theorem zsmul_eq_zero_iff_zsmul_glueRepresentativeVector_mem_carrier (t : DynkinType)
     (hv : t.Valid) (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) (k : ℤ) :
     k • a = 0 ↔ k • t.glueRepresentativeVector ht a ∈ (t.rootLattice ht).carrier := by
@@ -693,8 +730,8 @@ theorem zsmul_eq_zero_iff_zsmul_glueRepresentativeVector_mem_carrier (t : Dynkin
     (t.glueAlphabetIsometry hv ht).injective).symm.trans
     ((Iff.of_eq (congrArg (· = 0) hsmul)).trans h0)
 
-/-- **Additive order of a glue label**: the order of `a` in `t.glueAlphabet ht` equals the order of
-the coset of `t.glueRepresentative hv ht a` in the discriminant group. -/
+/-- *Additive order of a glue label*: the order of {lean}`a` in {lean}`t.glueAlphabet ht` equals the
+order of the coset of {lean}`t.glueRepresentative hv ht a` in the discriminant group. -/
 theorem addOrderOf_eq_addOrderOf_mk_glueRepresentative (t : DynkinType) (hv : t.Valid)
     (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     addOrderOf a =
@@ -710,19 +747,20 @@ section GlueWord
 
 universe v
 
-/-- **Computable shortest dual-lattice representative of a glue word**
-`w : ∀ i, (t i).glueAlphabet (ht i)` in `∀ i, Fin (t i).rank → ℚ`. -/
+/-- *Computable shortest dual-lattice representative of a glue word*
+{lean}`w : ∀ i, (t i).glueAlphabet (ht i)` in {lean}`∀ i, Fin (t i).rank → ℚ`. -/
 def glueWordRepresentativeVector {ι : Type v} (t : ι → DynkinType) (ht : ∀ i, (t i).IsSimplyLaced)
     (w : ∀ i, (t i).glueAlphabet (ht i)) : ∀ i, Fin (t i).rank → ℚ :=
   fun i ↦ (t i).glueRepresentativeVector (ht i) (w i)
 
-/-- `glueWordRepresentativeVector` acts componentwise by `glueRepresentativeVector`. -/
+/-- {name}`glueWordRepresentativeVector` acts componentwise by {name}`glueRepresentativeVector`. -/
 theorem glueWordRepresentativeVector_def {ι : Type v} (t : ι → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) (w : ∀ i, (t i).glueAlphabet (ht i)) :
     glueWordRepresentativeVector t ht w = fun i ↦ (t i).glueRepresentativeVector (ht i) (w i) :=
   (rfl)
 
-/-- Evaluating `glueWordRepresentativeVector` at `i` gives `(t i).glueRepresentativeVector`. -/
+/-- Evaluating {name}`glueWordRepresentativeVector` at {lean}`i` gives
+{lean}`(t i).glueRepresentativeVector`. -/
 @[simp] theorem glueWordRepresentativeVector_apply {ι : Type v} (t : ι → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) (w : ∀ i, (t i).glueAlphabet (ht i)) (i : ι) :
     glueWordRepresentativeVector t ht w i = (t i).glueRepresentativeVector (ht i) (w i) := (rfl)
@@ -739,7 +777,7 @@ theorem glueWordRepresentativeVector_injective {ι : Type v} (t : ι → DynkinT
     Function.Injective (glueWordRepresentativeVector t ht) := fun _ _ h ↦
   funext fun i ↦ (t i).glueRepresentativeVector_injective (hv i) (ht i) (congrFun h i)
 
-/-- `glueWordRepresentativeVector` vanishes if and only if the glue word is `0`. -/
+/-- {name}`glueWordRepresentativeVector` vanishes if and only if the glue word is $`0`. -/
 @[simp] theorem glueWordRepresentativeVector_eq_zero_iff {ι : Type v} (t : ι → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -749,7 +787,7 @@ theorem glueWordRepresentativeVector_injective {ι : Type v} (t : ι → DynkinT
 
 variable {ι : Type v} [Fintype ι] (t : ι → DynkinType) (ht : ∀ i, (t i).IsSimplyLaced)
 
-/-- `glueWordRepresentativeVector` belongs to the dual carrier of the orthogonal sum of root
+/-- {name}`glueWordRepresentativeVector` belongs to the dual carrier of the orthogonal sum of root
 lattices when all components are valid. -/
 theorem glueWordRepresentativeVector_mem_dualCarrier (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -757,23 +795,24 @@ theorem glueWordRepresentativeVector_mem_dualCarrier (hv : ∀ i, (t i).Valid)
   (mem_dualCarrier_pi_iff _ _).mpr fun i ↦
     (t i).glueRepresentativeVector_mem_dualCarrier (hv i) (ht i) (w i)
 
-/-- **Bundled shortest dual-lattice representative of a glue word.** -/
+/-- *Bundled shortest dual-lattice representative of a glue word.* -/
 noncomputable def glueWordRepresentative (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) : (pi fun i ↦ (t i).rootLattice (ht i)).dualCarrier :=
   ⟨glueWordRepresentativeVector t ht w, glueWordRepresentativeVector_mem_dualCarrier t ht hv w⟩
 
-/-- The underlying vector of `glueWordRepresentative` is `glueWordRepresentativeVector`. -/
+/-- The underlying vector of {name}`glueWordRepresentative` is {name}`glueWordRepresentativeVector`.
+-/
 @[simp] theorem coe_glueWordRepresentative (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     (glueWordRepresentative t ht hv w : ∀ i, Fin (t i).rank → ℚ) =
       glueWordRepresentativeVector t ht w := (rfl)
 
-/-- The zero glue word has bundled representative `0`. -/
+/-- The zero glue word has bundled representative $`0`. -/
 @[simp] theorem glueWordRepresentative_zero (hv : ∀ i, (t i).Valid) :
     glueWordRepresentative t ht hv 0 = 0 :=
   Subtype.ext (glueWordRepresentativeVector_zero t ht)
 
-/-- **`glueWordRepresentative` represents the discriminant coset `glueWordIsometry`.** -/
+/-- *{name}`glueWordRepresentative` represents the discriminant coset {name}`glueWordIsometry`.* -/
 @[simp] theorem mk_glueWordRepresentative (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     (Submodule.Quotient.mk (glueWordRepresentative t ht hv w) :
@@ -791,7 +830,7 @@ theorem glueWordRepresentative_injective (hv : ∀ i, (t i).Valid) :
   glueWordRepresentativeVector_injective t ht hv <| by
     rw [← coe_glueWordRepresentative t ht hv w₁, ← coe_glueWordRepresentative t ht hv w₂, h]
 
-/-- `glueWordRepresentative` vanishes if and only if the glue word is `0`. -/
+/-- {name}`glueWordRepresentative` vanishes if and only if the glue word is $`0`. -/
 @[simp] theorem glueWordRepresentative_eq_zero_iff (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     glueWordRepresentative t ht hv w = 0 ↔ w = 0 := by
@@ -808,15 +847,16 @@ theorem glueWordRepresentativeVector_sub_mem_carrier_iff (hv : ∀ i, (t i).Vali
     mk_glueWordRepresentative]
   exact (glueWordIsometry t ht hv).injective.eq_iff
 
-/-- `glueWordRepresentativeVector` belongs to the orthogonal sum of root lattices iff `w = 0`. -/
+/-- {name}`glueWordRepresentativeVector` belongs to the orthogonal sum of root lattices iff
+$`w = 0`. -/
 theorem glueWordRepresentativeVector_mem_carrier_iff (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     glueWordRepresentativeVector t ht w ∈ (pi fun i ↦ (t i).rootLattice (ht i)).carrier ↔ w = 0 :=
   by simpa only [glueWordRepresentativeVector_zero, sub_zero] using
     glueWordRepresentativeVector_sub_mem_carrier_iff t ht hv w 0
 
-/-- **`glueWordRepresentativeVector` attains the shortest norm
-`∑ i, (t i).glueMinimum (ht i) (w i)`.** -/
+/-- *{name}`glueWordRepresentativeVector` attains the shortest norm
+{lean}`∑ i, (t i).glueMinimum (ht i) (w i)`.* -/
 theorem form_glueWordRepresentativeVector_self (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     (pi fun i ↦ (t i).rootLattice (ht i)).form (glueWordRepresentativeVector t ht w)
@@ -824,8 +864,8 @@ theorem form_glueWordRepresentativeVector_self (hv : ∀ i, (t i).Valid)
   rw [pi_form, LinearMap.BilinForm.pi_apply]
   exact Finset.sum_congr rfl fun i _ ↦ (t i).form_glueRepresentativeVector_self (hv i) (ht i) (w i)
 
-/-- **Minimality of `glueWordRepresentative`**: no dual vector in the coset `glueWordIsometry t ht
-hv w` has smaller squared norm. -/
+/-- *Minimality of {name}`glueWordRepresentative`*: no dual vector in the coset
+{lean}`glueWordIsometry t ht hv w` has smaller squared norm. -/
 theorem form_glueWordRepresentative_self_le (hv : ∀ i, (t i).Valid)
     (w : ∀ i, (t i).glueAlphabet (ht i)) (x : (pi fun i ↦ (t i).rootLattice (ht i)).dualCarrier)
     (hx : (Submodule.Quotient.mk x : (pi fun i ↦ (t i).rootLattice (ht i)).DiscriminantGroup) =
@@ -835,7 +875,7 @@ theorem form_glueWordRepresentative_self_le (hv : ∀ i, (t i).Valid)
   rw [coe_glueWordRepresentative, form_glueWordRepresentativeVector_self t ht hv w]
   exact (isLeast_sum_glueMinimum t hv ht w).2 ⟨x, hx, rfl⟩
 
-/-- **Polar bilinear pairing of two glue words from their explicit representatives.** -/
+/-- *Polar bilinear pairing of two glue words from their explicit representatives.* -/
 theorem pairing_pi_glueAlphabet_eq_form_glueWordRepresentative (hv : ∀ i, (t i).Valid)
     (w₁ w₂ : ∀ i, (t i).glueAlphabet (ht i)) :
     (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).toFiniteBilinearModule.pairing
@@ -848,9 +888,9 @@ theorem pairing_pi_glueAlphabet_eq_form_glueWordRepresentative (hv : ∀ i, (t i
   rw [← mk_glueWordRepresentative t ht hv w₁, ← mk_glueWordRepresentative t ht hv w₂,
     discriminantPairing_mk, coe_glueWordRepresentative, coe_glueWordRepresentative]
 
-/-- **Explicit generators of a glued lattice**: if `G` generates `H`, then `(gluedLattice t ht hv
-H hH).carrier` is spanned over `ℤ` by the root-lattice carrier and
-`glueWordRepresentativeVector t ht '' G`. -/
+/-- *Explicit generators of a glued lattice*: if {lean}`G` generates {lean}`H`, then
+{lean}`(gluedLattice t ht hv H hH).carrier` is spanned over $`\mathbb{Z}` by the root-lattice
+carrier and {lean}`glueWordRepresentativeVector t ht '' G`. -/
 theorem gluedLattice_carrier_eq_sup_span_glueWordRepresentativeVector (hv : ∀ i, (t i).Valid)
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
@@ -863,8 +903,9 @@ theorem gluedLattice_carrier_eq_sup_span_glueWordRepresentativeVector (hv : ∀ 
     gluedLattice_carrier_eq_sup_span t ht hv H hH hG (glueWordRepresentative t ht hv)
       fun w _ ↦ mk_glueWordRepresentative t ht hv w
 
-/-- **Coset decomposition of a glued lattice**: `x` lies in `gluedLattice` iff it differs from
-`glueWordRepresentativeVector t ht w`, for some `w ∈ H`, by a root-lattice vector. -/
+/-- *Coset decomposition of a glued lattice*: {lean}`x` lies in {name}`gluedLattice` iff it differs
+from {lean}`glueWordRepresentativeVector t ht` applied to $`w`, for some $`w \in H`, by a
+root-lattice vector. -/
 theorem mem_gluedLattice_carrier_iff_exists_sub_mem (hv : ∀ i, (t i).Valid)
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
@@ -895,8 +936,8 @@ theorem mem_gluedLattice_carrier_iff_exists_sub_mem (hv : ∀ i, (t i).Valid)
         (mk_glueWordRepresentative t ht hv w)
     rwa [hmk, AddEquiv.symm_apply_apply]
 
-/-- `glueWordRepresentativeVector t ht w` belongs to `(gluedLattice t ht hv H hH).carrier` iff
-`w ∈ H`. -/
+/-- {lean}`glueWordRepresentativeVector t ht w` belongs to
+{lean}`(gluedLattice t ht hv H hH).carrier` iff $`w \in H`. -/
 @[simp] theorem glueWordRepresentativeVector_mem_gluedLattice_carrier_iff (hv : ∀ i, (t i).Valid)
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
@@ -908,9 +949,9 @@ theorem mem_gluedLattice_carrier_iff_exists_sub_mem (hv : ∀ i, (t i).Valid)
     fun hw ↦ ⟨w, hw, sub_self (glueWordRepresentativeVector t ht w) ▸
       (pi fun i ↦ (t i).rootLattice (ht i)).carrier.zero_mem⟩⟩
 
-/-- **Coordinatewise membership criterion for a glued lattice**: `x` belongs to `gluedLattice` iff
-there is `w ∈ H` such that every coordinate `x i j` differs from
-`(t i).glueRepresentativeVector (ht i) (w i) j` by an integer. -/
+/-- *Coordinatewise membership criterion for a glued lattice*: {lean}`x` belongs to
+{name}`gluedLattice` iff there is $`w \in H` such that every coordinate $`x(i, j)` differs from
+$`\operatorname{glueRepresentativeVector}(t(i), ht(i), w(i), j)` by an integer. -/
 theorem mem_gluedLattice_carrier_iff_exists_int (hv : ∀ i, (t i).Valid)
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
@@ -924,8 +965,8 @@ theorem mem_gluedLattice_carrier_iff_exists_int (hv : ∀ i, (t i).Valid)
   rw [mem_rootLattice_carrier_iff]; refine forall_congr' fun j ↦ exists_congr fun z ↦ ?_
   rw [Pi.sub_apply, Pi.sub_apply, glueWordRepresentativeVector_apply]
 
-/-- **Naturality of `glueWordRepresentativeVector` along reindexing to an equal family of
-components.** -/
+/-- *Naturality of {name}`glueWordRepresentativeVector` along reindexing to an equal family of
+components.* -/
 theorem glueWordRepresentativeVector_piGlueAlphabetCongr {κ : Type*} [Fintype κ]
     {s : κ → DynkinType} (hs : ∀ k, (s k).IsSimplyLaced) (σ : κ ≃ ι) (h : ∀ k, t (σ k) = s k)
     (w : ∀ i, (t i).glueAlphabet (ht i)) (k : κ) :
@@ -935,9 +976,9 @@ theorem glueWordRepresentativeVector_piGlueAlphabetCongr {κ : Type*} [Fintype �
   rw [glueWordRepresentativeVector_apply, piGlueAlphabetCongr_apply,
     glueWordRepresentativeVector_apply, rootLatticeIsometryOfEq_glueRepresentativeVector]
 
-/-- A dual vector `x` of the orthogonal sum of root lattices lies in the coset named by the glue
-word `w` iff `x - glueWordRepresentativeVector t ht w` lies in the orthogonal sum of root
-lattices. -/
+/-- A dual vector {lean}`x` of the orthogonal sum of root lattices lies in the coset named by the
+glue word {lean}`w` iff {lean}`x - glueWordRepresentativeVector t ht w` lies in the orthogonal sum
+of root lattices. -/
 theorem sub_glueWordRepresentativeVector_mem_carrier_iff (hv : ∀ i, (t i).Valid)
     (x : (pi fun i ↦ (t i).rootLattice (ht i)).dualCarrier)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -958,8 +999,8 @@ theorem glueWordRepresentativeVector_add_sub_mem_carrier (hv : ∀ i, (t i).Vali
   simp only [Pi.sub_apply, Pi.add_apply, glueWordRepresentativeVector_apply]
   exact (t i).glueRepresentativeVector_add_sub_mem_carrier (hv i) (ht i) (v i) (w i)
 
-/-- An integer multiple `k • glueWordRepresentativeVector t ht w` lies in the orthogonal sum of
-root lattices iff `k • w = 0`. -/
+/-- An integer multiple {lean}`k • glueWordRepresentativeVector t ht w` lies in the orthogonal sum
+of root lattices iff $`k \cdot w = 0`. -/
 theorem zsmul_glueWordRepresentativeVector_mem_carrier_iff (hv : ∀ i, (t i).Valid)
     (k : ℤ) (w : ∀ i, (t i).glueAlphabet (ht i)) :
     k • glueWordRepresentativeVector t ht w ∈ (pi fun i ↦ (t i).rootLattice (ht i)).carrier ↔
@@ -974,17 +1015,18 @@ theorem zsmul_glueWordRepresentativeVector_mem_carrier_iff (hv : ∀ i, (t i).Va
     ← discriminantGroup_mk_eq_zero_iff, hmk]
   exact map_eq_zero_iff (glueWordIsometry t ht hv) (EquivLike.injective _)
 
-/-- A natural multiple `k • glueWordRepresentativeVector t ht w` lies in the orthogonal sum of
-root lattices iff `k • w = 0`. -/
+/-- A natural multiple {lean}`k • glueWordRepresentativeVector t ht w` lies in the orthogonal sum of
+root lattices iff $`k \cdot w = 0`. -/
 theorem nsmul_glueWordRepresentativeVector_mem_carrier_iff (hv : ∀ i, (t i).Valid)
     (k : ℕ) (w : ∀ i, (t i).glueAlphabet (ht i)) :
     k • glueWordRepresentativeVector t ht w ∈ (pi fun i ↦ (t i).rootLattice (ht i)).carrier ↔
       k • w = 0 := by
   rw [← natCast_zsmul, zsmul_glueWordRepresentativeVector_mem_carrier_iff t ht hv, natCast_zsmul]
 
-/-- **Naturality of `glueWordRepresentativeVector` under `gluedLatticeIsometryOfEq`**: the
+/-- *Naturality of {name}`glueWordRepresentativeVector` under {name}`gluedLatticeIsometryOfEq`*: the
 coordinate-preserving isometry between glued lattices of equal families of components maps
-`glueWordRepresentativeVector t ht w` to the representative of `piGlueAlphabetCongr t ht σ h w`. -/
+{lean}`glueWordRepresentativeVector t ht w` to the representative of
+{lean}`piGlueAlphabetCongr t ht σ h w`. -/
 @[simp] theorem gluedLatticeIsometryOfEq_glueWordRepresentativeVector (hv : ∀ i, (t i).Valid)
     {H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i))}
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
@@ -1001,10 +1043,10 @@ coordinate-preserving isometry between glued lattices of equal families of compo
   rw [gluedLatticeIsometryOfEq_apply, glueWordRepresentativeVector_piGlueAlphabetCongr,
     rootLatticeIsometryOfEq_apply]
 
-/-- **Coset decomposition of a cyclic glued lattice**: if the glue subgroup `H` is generated by a
-single glue word `w` with `m • w = 0` (`0 < m`), then `x` lies in `gluedLattice` iff
-`x - k • glueWordRepresentativeVector t ht w` lies in the orthogonal sum of root lattices for some
-`k < m`. -/
+/-- *Coset decomposition of a cyclic glued lattice*: if the glue subgroup {lean}`H` is generated by
+a single glue word {lean}`w` with $`m \cdot w = 0` ($`0 < m`), then {lean}`x` lies in
+{name}`gluedLattice` iff $`x - k \cdot \operatorname{glueWordRepresentativeVector}(t, ht, w)` lies
+in the orthogonal sum of root lattices for some $`k < m`. -/
 theorem mem_gluedLattice_carrier_iff_exists_nsmul (hv : ∀ i, (t i).Valid)
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)

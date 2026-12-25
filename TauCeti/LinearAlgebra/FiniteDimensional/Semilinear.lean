@@ -8,20 +8,24 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear endomorphisms of finite-dimensional spaces
 
 An injective linear endomorphism of a finite-dimensional vector space is surjective
-(`LinearMap.surjective_of_injective`). The same holds for an endomorphism semilinear with respect
-to a surjective ring endomorphism `σ` of the scalars (`LinearMap.surjective_of_injectiveₛₗ`),
-and consequently an injective linear map `f : M →ₗ[K] N` from a finite-dimensional space is
-bijective whenever there is an injective `σ`-semilinear map `g : N →ₛₗ[σ] M`
-(`LinearMap.bijective_of_injective_of_injectiveₛₗ`). The main example is the Frobenius of an
-isocrystal, which is semilinear with respect to an automorphism of the coefficient field.
+({name}`LinearMap.surjective_of_injective`). The same holds for an endomorphism semilinear with
+respect to a surjective ring endomorphism $`\sigma` of the scalars
+({forward}`LinearMap.surjective_of_injectiveₛₗ`), and consequently an injective $`K`-linear
+map $`f` from a finite-dimensional space $`M` to $`N` is bijective whenever there is an injective
+$`\sigma`-semilinear map $`g` from $`N` to $`M`
+({forward}`LinearMap.bijective_of_injective_of_injectiveₛₗ`). The main example is the Frobenius of
+an isocrystal, which is semilinear with respect to an automorphism of the coefficient field.
 
 If every scalar difference polynomial with at least one nonzero coefficient acts surjectively,
-a linear dependence among iterates transfers this solvability to the equation `Φ x - x = v`
+a linear dependence among iterates transfers this solvability to the equation $`\Phi x - x = v`
 for semilinear endomorphisms.
 -/
 
@@ -45,9 +49,9 @@ theorem surjective_of_injectiveₛₗ {f : V →ₛₗ[σ] V} (hf : Function.Inj
   rw [← range_eq_top]
   exact Submodule.eq_top_of_finrank_eq (congrArg Cardinal.toNat hrank).symm
 
-/-- Over a division ring `K`, an injective linear map `f : M →ₗ[K] N` from a finite-dimensional
-module `M` is bijective if there is an injective `σ`-semilinear map `g : N →ₛₗ[σ] M`
-for a surjective ring endomorphism `σ : K →+* K`. -/
+/-- Over a division ring {lean}`K`, an injective linear map {lean}`f : M →ₗ[K] N` from a
+finite-dimensional module {lean}`M` is bijective if there is an injective {lean}`σ`-semilinear map
+{lean}`g : N →ₛₗ[σ] M` for a surjective ring endomorphism {lean}`σ : K →+* K`. -/
 theorem bijective_of_injective_of_injectiveₛₗ {K M N : Type*} [DivisionRing K]
     [AddCommGroup M] [Module K M] [Module.Finite K M] [AddCommGroup N] [Module K N]
     {σ : K →+* K} [RingHomSurjective σ] (f : M →ₗ[K] N) (hf : Function.Injective f)
@@ -59,8 +63,9 @@ theorem bijective_of_injective_of_injectiveₛₗ {K M N : Type*} [DivisionRing 
 
 open Finset Function
 
-/-- If every scalar difference polynomial in `σ` with at least one nonzero coefficient acts
-surjectively, then `Φ - 1` is surjective for each finite-dimensional `σ`-semilinear endomorphism. -/
+/-- If every scalar difference polynomial in {lean}`σ` with at least one nonzero coefficient acts
+surjectively, then $`\Phi - 1` is surjective for each finite-dimensional {lean}`σ`-semilinear
+endomorphism. -/
 theorem surjective_sub_id_of_surjective_sum_mul_iterate {K V : Type*} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] (σ : K ≃+* K)
     (hσ : ∀ (s : Finset ℕ) (a : ℕ → K), (∃ i ∈ s, a i ≠ 0) →

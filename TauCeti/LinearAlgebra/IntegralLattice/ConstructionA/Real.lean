@@ -11,28 +11,34 @@ public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real normalization of Construction A
 
-The rational Construction A form divides the dot product by the modulus `m`.
-Multiplying real coordinates by `1 / √m` instead gives the ordinary dot product.
-This file identifies the scalar extension `ℝ ⊗[ℚ] (ι → ℚ)` with `ι → ℝ` by a bilinear
-isometry and identifies the image of the rational lattice with the usual real Construction A
-carrier: the vectors `z / √m` whose integer coordinates reduce to a codeword.
+The rational Construction A form divides the dot product by the modulus $`m`. Multiplying real
+coordinates by $`1 / \sqrt{m}` instead gives the ordinary dot product. This file identifies the
+scalar extension $`\mathbb{R} \otimes_{\mathbb{Q}} (\iota \to \mathbb{Q})` with
+$`\iota \to \mathbb{R}` by a bilinear isometry and identifies the image of the rational lattice with
+the usual real Construction A carrier: the vectors $`z / \sqrt{m}` whose integer coordinates reduce
+to a codeword.
 
 The comparison applies to every additive code, without self-orthogonality. When the code is
-self-orthogonal it also identifies the carrier and form of the bundled integral lattice.
-The embedding `realEmbedding` and the carrier `realLattice` are defined for every modulus
-`m : ℕ`; at `m = 0` the embedding is zero (`(√0)⁻¹ = 0`), so `realLattice 0 C` is the zero
-submodule. Injectivity, the full-lattice instance, the scalar-extension isometry, and the
-comparison with the integral lattice assume `[NeZero m]`. The coordinate type is arbitrary,
-and finite for the full-lattice instance, scalar extension, and bilinear forms.
+self-orthogonal it also identifies the carrier and form of the bundled integral lattice. The
+embedding {forward (full := TauCeti.ConstructionA.realEmbedding)}`realEmbedding` and the carrier
+{forward (full := TauCeti.ConstructionA.realLattice)}`realLattice` are defined for every modulus
+$`m : \mathbb{N}`; at $`m = 0` the embedding is zero ($`(\sqrt{0})^{-1} = 0`), so
+{forward_lean (ns := TauCeti.ConstructionA)}`realLattice 0 C` is the zero submodule. Injectivity,
+the full-lattice instance, the scalar-extension isometry, and the comparison with the integral
+lattice assume {name}`NeZero` for $`m`. The coordinate type is arbitrary, and finite for the
+full-lattice instance, scalar extension, and bilinear forms.
 
 The normalization follows Harada–Munemasa–Venkov, *Classification of ternary extremal
 self-dual codes of length 28*, §2, and Munemasa–Tamura, *The codes and the lattices of
 Hadamard matrices*, §4. The scalar-extension equivalence uses Mathlib's
-`TensorProduct.piScalarRight`.
+{name}`TensorProduct.piScalarRight`.
 -/
 
 public section
@@ -47,11 +53,11 @@ open Matrix
 
 variable (m : ℕ) {ι : Type*}
 
-/-- The rational-linear embedding into real coordinates scaled by `1 / √m`. -/
+/-- The rational-linear embedding into real coordinates scaled by $`1 / \sqrt{m}`. -/
 def realEmbedding : (ι → ℚ) →ₗ[ℚ] (ι → ℝ) :=
   (Real.sqrt (m : ℝ))⁻¹ • (Algebra.linearMap ℚ ℝ).compLeft ι
 
-/-- The normalized real embedding divides every coordinate by `√m`. -/
+/-- The normalized real embedding divides every coordinate by $`\sqrt{m}`. -/
 @[simp]
 theorem realEmbedding_apply (x : ι → ℚ) (i : ι) :
     realEmbedding m x i = (x i : ℝ) / Real.sqrt (m : ℝ) := by
@@ -71,7 +77,7 @@ def realLattice (C : AddSubgroup (ι → ZMod m)) : Submodule ℤ (ι → ℝ) :
   (lattice m C).map ((realEmbedding m).restrictScalars ℤ)
 
 /-- A real vector belongs to Construction A exactly when it is an integer lift of a codeword,
-divided coordinatewise by `√m`. -/
+divided coordinatewise by $`\sqrt{m}`. -/
 theorem mem_realLattice {C : AddSubgroup (ι → ZMod m)} {x : ι → ℝ} :
     x ∈ realLattice m C ↔
       ∃ z : ι → ℤ, (fun i ↦ (z i : ZMod m)) ∈ C ∧
@@ -100,7 +106,7 @@ theorem intCast_div_sqrt_mem_realLattice [NeZero m] {C : AddSubgroup (ι → ZMo
   · exact fun hz ↦ ⟨z, hz, rfl⟩
 
 /-- For a nonzero modulus and finite coordinates, the real Construction A carrier is a full,
-finitely generated lattice in `ι → ℝ`. -/
+finitely generated lattice in $`\iota \to \mathbb{R}`. -/
 instance isFullLattice_realLattice [NeZero m] [Finite ι] (C : AddSubgroup (ι → ZMod m)) :
     (realLattice m C).IsFullLattice ℝ :=
   have hspan : Submodule.span ℝ (realLattice m C : Set (ι → ℝ)) = ⊤ := by
@@ -141,7 +147,7 @@ theorem dotProduct_realEmbedding (x y : ι → ℚ) :
 
 variable [NeZero m]
 
-/-- Real scalar extension followed by the normalization `1 / √m`. -/
+/-- Real scalar extension followed by the normalization $`1 / \sqrt{m}`. -/
 private def realScalarExtensionEquiv : ℝ ⊗[ℚ] (ι → ℚ) ≃ₗ[ℝ] (ι → ℝ) := by
   classical
   exact (TensorProduct.piScalarRight ℚ ℝ ℝ ι).trans
@@ -156,7 +162,8 @@ private theorem realScalarExtensionEquiv_tmul (r : ℝ) (x : ι → ℚ) (i : ι
     Algebra.smul_def, mul_comm, mul_assoc]
 
 omit [Fintype ι] in
-/-- The normalized real embedding realizes extension of scalars from `ℚ` to `ℝ`. -/
+/-- The normalized real embedding realizes extension of scalars from $`\mathbb{Q}` to $`\mathbb{R}`.
+-/
 theorem isBaseChange_realEmbedding [Finite ι] : IsBaseChange ℝ (realEmbedding m (ι := ι)) := by
   classical
   let _ : Fintype ι := .ofFinite ι

@@ -8,61 +8,67 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral and even overlattices via isotropic subgroups
 
-Let `L` be an integral lattice. This file refines the intermediate-carrier correspondence of
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic` by the two properties an intermediate
-carrier `L ≤ M ≤ Lᵛ` can enjoy: `M` is *integral* when it lies in its own dual submodule, so the
-rational form pairs its vectors integrally, and `M` is *even* when the norm of each of its
-vectors is twice an integer. Evenness implies integrality by polarization, mirroring the
+Let $`L` be an integral lattice. This file refines the intermediate-carrier correspondence of
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic` by the two properties an
+intermediate carrier $`L \le M \le L^v` can enjoy: $`M` is _integral_ when it lies in its own dual
+submodule, so the rational form pairs its vectors integrally, and $`M` is _even_ when the norm of
+each of its vectors is twice an integer. Evenness implies integrality by polarization, mirroring the
 classical fact that even lattices are integral.
 
 The characteristic results locate both classes inside the discriminant group, in two stages. For
-any integral lattice, `M` is integral exactly when the discriminant pairing vanishes on the
-subgroup `M / L` of `A_L = Lᵛ / L`, and, when `L` is even, `M` is even exactly when the
-discriminant quadratic map vanishes on `M / L`. When `L` is moreover nondegenerate — so that the
+any integral lattice, $`M` is integral exactly when the discriminant pairing vanishes on the
+subgroup $`M / L` of $`A_L = L^v / L`, and, when $`L` is even, $`M` is even exactly when the
+discriminant quadratic map vanishes on $`M / L`. When $`L` is moreover nondegenerate — so that the
 discriminant group packages as a finite bilinear or quadratic module — these become isotropy of
-`M / L`, and restricting the intermediate-carrier order isomorphism accordingly packages the two
+$`M / L`, and restricting the intermediate-carrier order isomorphism accordingly packages the two
 gluing correspondences: integral carriers correspond to bilinear-isotropic subgroups, and even
 carriers of an even lattice correspond to quadratic-isotropic subgroups.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral`: integrality of an intermediate
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral`: integrality of an intermediate
   carrier.
-* `TauCeti.IntegralLattice.IntermediateCarrier.IsEven`: evenness of an intermediate carrier.
-* `TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.toIntegralLattice`: an integral
-  intermediate carrier, as an integral lattice for the same ambient form. It inherits
-  nondegeneracy and positive definiteness from the lattice it lies over; evenness is not
-  inherited, and is instead supplied by `IsEven` of the carrier itself.
-* `TauCeti.IntegralLattice.toIntegralLattice_toIntermediateCarrier`: conversely, an integral lattice
-  for the same form containing `L` is recovered from its intermediate carrier
-  `TauCeti.IntegralLattice.toIntermediateCarrier`, which is even when the lattice is.
-* `TauCeti.IntegralLattice.IntermediateCarrier.isIntegral_iff_forall_discriminantPairing_eq_zero`:
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.IsEven`: evenness of an intermediate
+  carrier.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.toIntegralLattice`: an integral
+  intermediate carrier, as an integral lattice for the same ambient form. It inherits nondegeneracy
+  and positive definiteness from the lattice it lies over; evenness is not inherited, and is instead
+  supplied by {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.IsEven)}`IsEven` of the
+  carrier itself.
+* {forward}`TauCeti.IntegralLattice.toIntegralLattice_toIntermediateCarrier`: conversely, an
+  integral lattice for the same form containing $`L` is recovered from its intermediate carrier
+  {name}`TauCeti.IntegralLattice.toIntermediateCarrier`, which is even when the lattice is.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.isIntegral_iff_forall_discriminantPairing_eq_zero`:
   integral carriers are cut out by vanishing of the discriminant pairing.
-* `TauCeti.IntegralLattice.IntermediateCarrier.isEven_iff_forall_discriminantQuadraticMap_eq_zero`:
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.isEven_iff_forall_discriminantQuadraticMap_eq_zero`:
   even carriers of an even lattice are cut out by vanishing of the discriminant quadratic map.
-* `TauCeti.IntegralLattice.IntermediateCarrier.isIntegral_iff_isIsotropic_discriminantSubgroup`,
-  `TauCeti.IntegralLattice.IntermediateCarrier.isEven_iff_isIsotropic_discriminantSubgroup`: the
-  isotropy forms of the two criteria, for a nondegenerate lattice.
-* `TauCeti.IntegralLattice.integralIntermediateCarrierOrderIsoIsotropicSubgroup`: the restriction
-  of the intermediate-carrier order isomorphism to integral carriers.
-* `TauCeti.IntegralLattice.evenIntermediateCarrierOrderIsoIsotropicSubgroup`: the restriction of
-  the intermediate-carrier order isomorphism to even carriers of an even lattice.
-* `TauCeti.IntegralLattice.ofIsotropicSubgroup`: the even overlattice glued along a
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.isIntegral_iff_isIsotropic_discriminantSubgroup`,
+  {forward}`TauCeti.IntegralLattice.IntermediateCarrier.isEven_iff_isIsotropic_discriminantSubgroup`:
+  the isotropy forms of the two criteria, for a nondegenerate lattice.
+* {forward}`TauCeti.IntegralLattice.integralIntermediateCarrierOrderIsoIsotropicSubgroup`: the
+  restriction of the intermediate-carrier order isomorphism to integral carriers.
+* {forward}`TauCeti.IntegralLattice.evenIntermediateCarrierOrderIsoIsotropicSubgroup`: the
+  restriction of the intermediate-carrier order isomorphism to even carriers of an even lattice.
+* {forward}`TauCeti.IntegralLattice.ofIsotropicSubgroup`: the even overlattice glued along a
   quadratic-isotropic subgroup of the discriminant group, as an integral lattice, with
-  `TauCeti.IntegralLattice.ofIsotropicSubgroup_inj` and
-  `TauCeti.IntegralLattice.ofIsotropicSubgroup_eq_self_iff`. It keeps the ambient form, so it
-  inherits nondegeneracy and positive definiteness, and the isotropy hypothesis makes it even.
+  {forward}`TauCeti.IntegralLattice.ofIsotropicSubgroup_inj` and
+  {forward}`TauCeti.IntegralLattice.ofIsotropicSubgroup_eq_self_iff`. It keeps the ambient form, so
+  it inherits nondegeneracy and positive definiteness, and the isotropy hypothesis makes it even.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4,
-  Proposition 1.4.1. The quadratic statement here is that proposition in the half-norm `ℚ/ℤ`
-  convention; the bilinear statement is its elementary intermediate-lattice analogue.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4,
+  Proposition 1.4.1. The quadratic statement here is that proposition in the half-norm
+  $`\mathbb{Q}/\mathbb{Z}` convention; the bilinear statement is its elementary intermediate-lattice
+  analogue.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -78,7 +84,7 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 namespace IntermediateCarrier
 
 /-- An intermediate carrier is integral when it lies in its own dual submodule, the shape of
-`IntegralLattice.le_dual`. -/
+{name}`IntegralLattice.le_dual`. -/
 def IsIntegral (M : L.IntermediateCarrier) : Prop :=
   M.val ≤ L.form.dualSubmodule M.val
 
@@ -88,7 +94,7 @@ theorem isIntegral_def {M : L.IntermediateCarrier} :
   Iff.rfl
 
 /-- An intermediate carrier is even when every norm of its vectors is twice an integer, the
-normal form of `IntegralLattice.isEven_iff_forall_norm`. -/
+normal form of {name}`IntegralLattice.isEven_iff_forall_norm`. -/
 def IsEven (M : L.IntermediateCarrier) : Prop :=
   ∀ x ∈ M.val, ∃ n : ℤ, L.norm x = 2 * n
 
@@ -143,9 +149,9 @@ section IsLattice
 
 variable {M : L.IntermediateCarrier} [M.val.IsFullLattice ℚ]
 
-/-- An integral intermediate carrier which is itself a full `ℤ`-lattice is an integral lattice,
-for the same ambient rational form. Over a nondegenerate lattice every intermediate carrier is
-such a lattice, by `TauCeti.IntegralLattice.instIsFullLatticeIntermediateCarrier`. -/
+/-- An integral intermediate carrier which is itself a full $`\mathbb{Z}`-lattice is an integral
+lattice, for the same ambient rational form. Over a nondegenerate lattice every intermediate carrier
+is such a lattice, by {name}`TauCeti.IntegralLattice.instIsFullLatticeIntermediateCarrier`. -/
 def IsIntegral.toIntegralLattice (hM : IsIntegral M) : IntegralLattice V :=
   IntegralLattice.ofSubmodule M.val L.form L.isSymm fun _ hx ↦
     L.form.mem_dualSubmodule.mpr fun _ hy ↦ isIntegral_def.mp hM _ hx _ hy
@@ -194,7 +200,7 @@ instance IsIntegral.instIsNondegenerate [L.IsNondegenerate] {M : L.IntermediateC
     (hM : IsIntegral M) : hM.toIntegralLattice.IsNondegenerate :=
   ⟨by rw [hM.toIntegralLattice_form]; exact L.form_nondegenerate⟩
 
-/-- **Integrality is vanishing of the discriminant pairing.** An intermediate carrier is
+/-- *Integrality is vanishing of the discriminant pairing.* An intermediate carrier is
 integral exactly when the discriminant pairing vanishes on its subgroup of the discriminant
 group. No nondegeneracy is required. -/
 theorem isIntegral_iff_forall_discriminantPairing_eq_zero (M : L.IntermediateCarrier) :
@@ -215,7 +221,7 @@ theorem isIntegral_iff_forall_discriminantPairing_eq_zero (M : L.IntermediateCar
       (hH _ ((L.mk_mem_discriminantSubgroup_iff M ⟨x, hxd⟩).mpr hx)
         _ ((L.mk_mem_discriminantSubgroup_iff M ⟨y, hyd⟩).mpr hy))
 
-/-- **Evenness is vanishing of the discriminant quadratic map.** For an even lattice, an
+/-- *Evenness is vanishing of the discriminant quadratic map.* For an even lattice, an
 intermediate carrier is even exactly when the discriminant quadratic map vanishes on its
 subgroup of the discriminant group. No nondegeneracy is required. -/
 theorem isEven_iff_forall_discriminantQuadraticMap_eq_zero (hL : L.IsEven)
@@ -239,7 +245,7 @@ theorem isEven_iff_forall_discriminantQuadraticMap_eq_zero (hL : L.IsEven)
 
 variable [L.IsNondegenerate]
 
-/-- **Integrality is bilinear isotropy.** For a nondegenerate lattice, an intermediate carrier
+/-- *Integrality is bilinear isotropy.* For a nondegenerate lattice, an intermediate carrier
 is integral exactly when its subgroup of the discriminant group is isotropic in the discriminant
 bilinear module. -/
 theorem isIntegral_iff_isIsotropic_discriminantSubgroup (M : L.IntermediateCarrier) :
@@ -253,7 +259,7 @@ theorem isIntegral_iff_isIsotropic_discriminantSubgroup (M : L.IntermediateCarri
     exact (L.discriminantBilinearModule_pairing x y).symm.trans
       (L.discriminantBilinearModule.isIsotropic_def.mp h x hx y hy)
 
-/-- **Evenness is quadratic isotropy.** For an even nondegenerate lattice, an intermediate
+/-- *Evenness is quadratic isotropy.* For an even nondegenerate lattice, an intermediate
 carrier is even exactly when its subgroup of the discriminant group is isotropic in the
 discriminant quadratic module. -/
 theorem isEven_iff_isIsotropic_discriminantSubgroup (hL : L.IsEven) (M : L.IntermediateCarrier) :
@@ -345,7 +351,7 @@ theorem isEven_intermediateCarrierOfDiscriminantSubgroup_iff (hL : L.IsEven)
   rw [isEven_iff_isIsotropic_discriminantSubgroup hL,
     L.discriminantSubgroup_intermediateCarrierOfDiscriminantSubgroup]
 
-/-- **Integral overlattices correspond to bilinear-isotropic subgroups.** The intermediate-carrier
+/-- *Integral overlattices correspond to bilinear-isotropic subgroups.* The intermediate-carrier
 order isomorphism restricts to the integral carriers on one side and the bilinear-isotropic
 subgroups of the discriminant group on the other. -/
 def integralIntermediateCarrierOrderIsoIsotropicSubgroup :
@@ -373,7 +379,7 @@ theorem integralIntermediateCarrierOrderIsoIsotropicSubgroup_symm_apply_coe
   simp only [integralIntermediateCarrierOrderIsoIsotropicSubgroup, restrictOrderIso,
     OrderIso.symm_mk, RelIso.coe_fn_mk, Equiv.coe_fn_symm_mk]
 
-/-- **Even overlattices correspond to quadratic-isotropic subgroups.** For an even lattice, the
+/-- *Even overlattices correspond to quadratic-isotropic subgroups.* For an even lattice, the
 intermediate-carrier order isomorphism restricts to the even carriers on one side and the
 quadratic-isotropic subgroups of the discriminant group on the other. -/
 def evenIntermediateCarrierOrderIsoIsotropicSubgroup (hL : L.IsEven) :
@@ -403,17 +409,17 @@ theorem evenIntermediateCarrierOrderIsoIsotropicSubgroup_symm_apply_coe (hL : L.
   simp only [evenIntermediateCarrierOrderIsoIsotropicSubgroup, restrictOrderIso,
     OrderIso.symm_mk, RelIso.coe_fn_mk, Equiv.coe_fn_symm_mk]
 
-/-- **The even overlattice glued along a quadratic-isotropic subgroup of the discriminant
-group.** This names the composite the gluing correspondence produces: the inverse-image carrier
-of `H`, which is even because `H` is quadratic-isotropic, regarded as an integral lattice for the
-same ambient form. It is the gluing operation in the form its consumers use, where the datum in
-hand is the subgroup rather than the carrier. -/
+/-- *The even overlattice glued along a quadratic-isotropic subgroup of the discriminant group.*
+This names the composite the gluing correspondence produces: the inverse-image carrier of {lean}`H`,
+which is even because {lean}`H` is quadratic-isotropic, regarded as an integral lattice for the same
+ambient form. It is the gluing operation in the form its consumers use, where the datum in hand is
+the subgroup rather than the carrier. -/
 noncomputable def ofIsotropicSubgroup (hL : L.IsEven) (H : AddSubgroup L.DiscriminantGroup)
     (hH : (L.discriminantQuadraticModule hL).IsIsotropic H) : IntegralLattice V :=
   IntermediateCarrier.IsIntegral.toIntegralLattice
     ((L.isEven_intermediateCarrierOfDiscriminantSubgroup_iff hL H).mpr hH).isIntegral
 
-/-- The glued lattice is carried by the inverse image of `H` in the dual. -/
+/-- The glued lattice is carried by the inverse image of {lean}`H` in the dual. -/
 @[simp]
 theorem ofIsotropicSubgroup_carrier (hL : L.IsEven) (H : AddSubgroup L.DiscriminantGroup)
     (hH : (L.discriminantQuadraticModule hL).IsIsotropic H) :
@@ -436,7 +442,7 @@ theorem isEven_ofIsotropicSubgroup (hL : L.IsEven) (H : AddSubgroup L.Discrimina
     ((L.isEven_intermediateCarrierOfDiscriminantSubgroup_iff hL H).mpr hH)
 
 /-- A lattice glued over a nondegenerate lattice is nondegenerate: it carries the same ambient
-form. Stated for `ofIsotropicSubgroup` itself, since instance search does not unfold it. -/
+form. Stated for {name}`ofIsotropicSubgroup` itself, since instance search does not unfold it. -/
 instance instIsNondegenerateOfIsotropicSubgroup (hL : L.IsEven)
     (H : AddSubgroup L.DiscriminantGroup)
     (hH : (L.discriminantQuadraticModule hL).IsIsotropic H) :
@@ -495,7 +501,7 @@ theorem ofIsotropicSubgroup_eq_self_iff (hL : L.IsEven)
   rintro rfl
   exact L.ofIsotropicSubgroup_bot hL
 
-/-- Gluing agrees with the even gluing correspondence: `ofIsotropicSubgroup` is the lattice
+/-- Gluing agrees with the even gluing correspondence: {name}`ofIsotropicSubgroup` is the lattice
 carried by the correspondence's inverse image. -/
 theorem ofIsotropicSubgroup_eq_toIntegralLattice (hL : L.IsEven)
     (H : {H : AddSubgroup L.DiscriminantGroup //

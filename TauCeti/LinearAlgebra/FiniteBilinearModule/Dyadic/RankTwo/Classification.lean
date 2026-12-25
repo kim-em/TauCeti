@@ -10,57 +10,62 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.RankTwo.Basic
 import TauCeti.Data.ZMod.BinaryQuadraticForm
 import TauCeti.Data.ZMod.MonoidHomEquiv
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rank-two dyadic blocks are `u^{(2)}(2^k)` or `v^{(2)}(2^k)`
+# Rank-two dyadic blocks are $`u^{(2)}(2^k)` or $`v^{(2)}(2^k)`
 
-Let `A` be a finite quadratic module and `K ≥ 1`. Suppose `x, y ∈ A` are killed by `2^K`, their
-quadratic values `q(x)` and `q(y)` are killed by `2^K`, and their pairing `b(x, y)` has exact order
-`2^K`. Then the subgroup `⟨x, y⟩` they generate, with the restricted form, is isometric to one of
-Nikulin's rank-two dyadic generators `u^{(2)}(2^K)` or `v^{(2)}(2^K)`. In particular it is
-nondegenerate, so it splits off orthogonally from `A`. This is the rank-two summand in Nikulin's
-decomposition of a nondegenerate `2`-primary finite quadratic module: an element `x` of maximal
-order `2^K` either generates a nondegenerate cyclic summand `q_θ^{(2)}(2^K)`, or `2^{K-1} b(x, x)`
-vanishes, and then an element `y` of `2`-power order with `2^{K-1} b(x, y) ≠ 0` either generates
-a cyclic summand or, together with `x`, satisfies the hypotheses above.
+Let $`A` be a finite quadratic module and $`K \ge 1`. Suppose $`x, y \in A` are killed by $`2^K`,
+their quadratic values $`q(x)` and $`q(y)` are killed by $`2^K`, and their pairing $`b(x, y)` has
+exact order $`2^K`. Then the subgroup $`\langle x, y\rangle` they generate, with the restricted
+form, is isometric to one of Nikulin's rank-two dyadic generators $`u^{(2)}(2^K)` or
+$`v^{(2)}(2^K)`. In particular it is nondegenerate, so it splits off orthogonally from $`A`. This is
+the rank-two summand in Nikulin's decomposition of a nondegenerate $`2`-primary finite quadratic
+module: an element $`x` of maximal order $`2^K` either generates a nondegenerate cyclic summand
+$`q_{\theta}^{(2)}(2^K)`, or $`2^{K-1} b(x, x)` vanishes, and then an element $`y` of $`2`-power
+order with $`2^{K-1} b(x, y) \ne 0` either generates a cyclic summand or, together with $`x`,
+satisfies the hypotheses above.
 
-Write `q(x) = a / 2^K`, `q(y) = b / 2^K` and `b(x, y) = u / 2^K` with `a, b, u ∈ ℤ/2^K` and `u` odd,
-so that
+Write $`q(x) = a / 2^K`, $`q(y) = b / 2^K` and $`b(x, y) = u / 2^K` with
+$`a, b, u \in \mathbb{Z}/2^K` and $`u` odd, so that
 
-```text
+```
 q(m x + n y) = (a m² + u m n + b n²) / 2^K.
 ```
 
-The classification is then the normal form of the binary form `a m² + u m n + b n²` over
-`ℤ/2^K`, and it is decided by the parities of `a` and `b`.
+The classification is then the normal form of the binary form $`a m^2 + u m n + b n^2` over
+$`\mathbb{Z}/2^K`, and it is decided by the parities of $`a` and $`b`.
 
-* If `a` is even, the form has an isotropic vector `(m₀, 1)`, and completing it to a hyperbolic
-  pair gives `u^{(2)}(2^K)`, where `q(m, n) = mn / 2^K`. The case of even `b` is symmetric.
-* If `a` and `b` are both odd, the form represents `1` at a vector `(2j, 1)`, and a second vector
-  can be adjusted to value `1` and pairing `1` with it, giving `v^{(2)}(2^K)`, where
-  `q(m, n) = (m² + mn + n²) / 2^K`.
+* If $`a` is even, the form has an isotropic vector $`(m_0, 1)`, and completing it to a hyperbolic
+  pair gives $`u^{(2)}(2^K)`, where $`q(m, n) = mn / 2^K`. The case of even $`b` is symmetric.
+* If $`a` and $`b` are both odd, the form represents $`1` at a vector $`(2j, 1)`, and a second
+  vector can be adjusted to value $`1` and pairing $`1` with it, giving $`v^{(2)}(2^K)`, where
+  $`q(m, n) = (m^2 + mn + n^2) / 2^K`.
 
-Each equation to be solved is reduced to a value of `s ↦ 2cs² + us` with `u` odd. That map is a
-bijection of `ℤ/2^K`, because `(2cs² + us) - (2ct² + ut) = (s - t)(2c(s + t) + u)` and
-`2c(s + t) + u` is a unit, `2` being nilpotent in `ℤ/2^K`; this replaces Hensel's lemma.
+Each equation to be solved is reduced to a value of $`s \mapsto 2cs^2 + us` with $`u` odd. That map
+is a bijection of $`\mathbb{Z}/2^K`, because $`(2cs^2 + us) - (2ct^2 + ut) = (s - t)(2c(s + t) + u)`
+and $`2c(s + t) + u` is a unit, $`2` being nilpotent in $`\mathbb{Z}/2^K`; this replaces Hensel's
+lemma.
 
-For `K = 1` the hypotheses say that `x` and `y` are `2`-torsion with `b(x, x) = b(y, y) = 0` and
-`b(x, y) = 1/2`, and the conclusion recovers, for the subgroup `⟨x, y⟩`, the classification of
-nondegenerate alternating forms on a Klein four-group in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.KleinFour`.
+For $`K = 1` the hypotheses say that $`x` and $`y` are $`2`-torsion with $`b(x, x) = b(y, y) = 0`
+and $`b(x, y) = 1/2`, and the conclusion recovers, for the subgroup $`\langle x, y\rangle`, the
+classification of nondegenerate alternating forms on a Klein four-group in
+{module -checked}`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.KleinFour`.
 
 ## Main results
 
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup`:
-  the subgroup generated by such `x` and `y` is isometric to `u^{(2)}(2^K)` or `v^{(2)}(2^K)`.
-* `TauCeti.FiniteQuadraticModule.isNondegenerate_restrict_zmultiples_sup`: that subgroup is
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup`:
+  the subgroup generated by such $`x` and $`y` is isometric to $`u^{(2)}(2^K)` or $`v^{(2)}(2^K)`.
+* {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_restrict_zmultiples_sup`: that subgroup is
   nondegenerate.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -76,8 +81,8 @@ variable {k : ℕ}
 
 variable {A : FiniteQuadraticModule}
 
-/-- With `q(x) = a / 2^{k+1}`, `q(y) = b / 2^{k+1}` and `b(x, y) = u / 2^{k+1}`, the value of `q`
-at `mx + ny` is `(am² + umn + bn²) / 2^{k+1}`. -/
+/-- With $`q(x) = a / 2^{k+1}`, $`q(y) = b / 2^{k+1}` and $`b(x, y) = u / 2^{k+1}`, the value of
+$`q` at $`mx + ny` is $`(am^2 + umn + bn^2) / 2^{k+1}`. -/
 private theorem quadratic_liftOfNsmulEqZero_add {x y : A} (hx : 2 ^ (k + 1) • x = 0)
     (hy : 2 ^ (k + 1) • y = 0) {a b u : ZMod (2 ^ (k + 1))}
     (ha : A.quadratic x = ZMod.toRatAddCircle _ a) (hb : A.quadratic y = ZMod.toRatAddCircle _ b)
@@ -94,9 +99,11 @@ private theorem quadratic_liftOfNsmulEqZero_add {x y : A} (hx : 2 ^ (k + 1) • 
   push_cast
   ring
 
-/-- A nondegenerate quadratic map `P` on `(ℤ/2^{k+1})²` is isometric to the restriction of `A` to
-`⟨x, y⟩` as soon as `(m, n) ↦ (me₁ + nf₁)x + (me₂ + nf₂)y` carries `P` to `q`: that map is then
-injective, because `P` is nondegenerate, and `⟨x, y⟩` has at most `2^{2(k+1)}` elements. -/
+/-- A nondegenerate quadratic map {lean}`P` on $`(\mathbb{Z}/2^{k+1})^2` is isometric to the
+restriction of {lean}`A` to $`\langle x, y\rangle` as soon as
+$`(m, n) \mapsto (me_1 + nf_1)x + (me_2 + nf_2)y` carries {lean}`P` to $`q`: that map is then
+injective, because {lean}`P` is nondegenerate, and $`\langle x, y\rangle` has at most $`2^{2(k+1)}`
+elements. -/
 private theorem nonempty_isometry_ofQuadraticMap_restrict_zmultiples_sup
     (P : QuadraticMap ℤ (ZMod (2 ^ (k + 1)) × ZMod (2 ^ (k + 1))) (AddCircle (1 : ℚ)))
     (hP : (ofQuadraticMap P).IsNondegenerate) {x y : A} (hx : 2 ^ (k + 1) • x = 0)
@@ -136,9 +143,9 @@ private theorem nonempty_isometry_ofQuadraticMap_restrict_zmultiples_sup
 
 /-! ## The classification -/
 
-/-- **Rank-two dyadic blocks.** If `x`, `y`, `q(x)`, and `q(y)` are all killed by `2^{k+1}`, and
-`2^k b(x, y) ≠ 0`, then the subgroup generated by `x` and `y`, with the restricted form, is
-isometric to `u^{(2)}(2^{k+1})` or to `v^{(2)}(2^{k+1})`. -/
+/-- *Rank-two dyadic blocks.* If {lean}`x`, {lean}`y`, $`q(x)`, and $`q(y)` are all killed by
+$`2^{k+1}`, and $`2^k b(x, y) \ne 0`, then the subgroup generated by {lean}`x` and {lean}`y`, with
+the restricted form, is isometric to $`u^{(2)}(2^{k+1})` or to $`v^{(2)}(2^{k+1})`. -/
 theorem nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup {x y : A}
     (hx : 2 ^ (k + 1) • x = 0) (hy : 2 ^ (k + 1) • y = 0)
     (hqx : 2 ^ (k + 1) • A.quadratic x = 0) (hqy : 2 ^ (k + 1) • A.quadratic y = 0)
@@ -171,9 +178,10 @@ theorem nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup {x y : A}
     exact (dyadicV_quadratic _ (m, n)).symm
 
 /-- Under the hypotheses of
-`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup`, the
-subgroup generated by `x` and `y` is nondegenerate, so
-`TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry` splits it off `A`. -/
+{name}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_restrict_zmultiples_sup`,
+the subgroup generated by {lean}`x` and {lean}`y` is nondegenerate, so
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Splitting")}`TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry`
+splits it off {lean}`A`. -/
 theorem isNondegenerate_restrict_zmultiples_sup {x y : A}
     (hx : 2 ^ (k + 1) • x = 0) (hy : 2 ^ (k + 1) • y = 0)
     (hqx : 2 ^ (k + 1) • A.quadratic x = 0) (hqy : 2 ^ (k + 1) • A.quadratic y = 0)

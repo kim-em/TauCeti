@@ -9,30 +9,33 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.SquareZeroCycle.CyclicShift
 import TauCeti.Data.ZMod.Two
 
+set_option doc.verso true
+
 /-!
 # Square-zero cycles in hyperbolic planes
 
 The hyperbolic plane and its orthogonal sum with itself admit square-zero cycles of lengths
-one and two, respectively. The length-two cycle in `U ⊕ U` has an explicit splitting
-`e = (f₁, 0)` and its cyclic shift acts nontrivially.
+one and two, respectively. The length-two cycle in $`U \oplus U` has an explicit splitting
+$`e = (f_1, 0)` and its cyclic shift acts nontrivially.
 -/
 
 public section
 
 namespace TauCeti.IntegralLattice
 
-/-- A single vector `e₁` in `U` forms a square-zero cycle of length `1` (`D_0² = 0`). -/
+/-- A single vector $`e_1` in $`U` forms a square-zero cycle of length $`1` ($`D_0^2 = 0`). -/
 noncomputable def hyperbolicPlaneCycle : SquareZeroCycle hyperbolicPlane 1 where
   comp _ := hyperbolicPlaneBasis 0
   integralForm_comp i j := by
     fin_cases i; fin_cases j; rw [integralForm_hyperbolicPlaneBasis_apply]; decide
   isPrimitive_sum := by simpa using (hyperbolicPlaneBasis.isPrimitive 0)
 
-/-- The sole component of the cycle in `U` is the first hyperbolic basis vector. -/
+/-- The sole component of the cycle in $`U` is the first hyperbolic basis vector. -/
 @[simp] theorem hyperbolicPlaneCycle_comp (i : ZMod 1) :
     hyperbolicPlaneCycle.comp i = hyperbolicPlaneBasis 0 := (rfl)
 
-/-- In `U ⊕ U`, `(0, e₂ - f₂)` and `(e₁, f₂ - e₂)` form a square-zero cycle of length `2`. -/
+/-- In $`U \oplus U`, $`(0, e_2 - f_2)` and $`(e_1, f_2 - e_2)` form a square-zero cycle of length
+$`2`. -/
 noncomputable def doubleHyperbolicPlaneCycle :
     SquareZeroCycle (hyperbolicPlane.orthogonalSum hyperbolicPlane) 2 :=
   let e := hyperbolicPlaneBasis 0; let f := hyperbolicPlaneBasis 1
@@ -54,14 +57,14 @@ noncomputable def doubleHyperbolicPlaneCycle :
         ⟨(hyperbolicPlaneBasis.coord 0).comp (orthogonalSumFst hyperbolicPlane hyperbolicPlane), by
           simp [e, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same]⟩ }
 
-/-- The first component of the cycle in `U ⊕ U` is `(0, e₂ - f₂)`. -/
+/-- The first component of the cycle in $`U \oplus U` is $`(0, e_2 - f_2)`. -/
 @[simp] theorem doubleHyperbolicPlaneCycle_comp_zero :
     doubleHyperbolicPlaneCycle.comp 0 =
       orthogonalSumInr hyperbolicPlane hyperbolicPlane
         (hyperbolicPlaneBasis 0 - hyperbolicPlaneBasis 1) := by
   simp [doubleHyperbolicPlaneCycle]
 
-/-- The second component of the cycle in `U ⊕ U` is `(e₁, f₂ - e₂)`. -/
+/-- The second component of the cycle in $`U \oplus U` is $`(e_1, f_2 - e_2)`. -/
 @[simp] theorem doubleHyperbolicPlaneCycle_comp_one :
     doubleHyperbolicPlaneCycle.comp 1 =
       orthogonalSumInl hyperbolicPlane hyperbolicPlane (hyperbolicPlaneBasis 0) +
@@ -70,8 +73,8 @@ noncomputable def doubleHyperbolicPlaneCycle :
   have h : (1 : ZMod 2) ≠ 0 := by decide
   simp [doubleHyperbolicPlaneCycle, h]
 
-/-- The splitting vector `(f₁, 0) ∈ U ⊕ U` for `doubleHyperbolicPlaneCycle`, satisfying
-`δ · (f₁, 0) = 1`. -/
+/-- The splitting vector $`(f_1, 0) \in U \oplus U` for {name}`doubleHyperbolicPlaneCycle`,
+satisfying $`\delta \cdot (f_1, 0) = 1`. -/
 noncomputable def doubleHyperbolicPlaneCycleSplitting :
     doubleHyperbolicPlaneCycle.Splitting where
   e := orthogonalSumInl hyperbolicPlane hyperbolicPlane (hyperbolicPlaneBasis 1)
@@ -95,14 +98,14 @@ theorem doubleHyperbolicPlaneCycleSplitting_compCoeff_zero :
   simp +decide [SquareZeroCycle.Splitting.compCoeff_def, doubleHyperbolicPlaneCycleSplitting,
     doubleHyperbolicPlaneCycle_comp_zero, integralForm_orthogonalSum]
 
-/-- The splitting coefficient of component `1` in `doubleHyperbolicPlaneCycle` is `1`. -/
+/-- The splitting coefficient of component $`1` in {name}`doubleHyperbolicPlaneCycle` is $`1`. -/
 @[simp]
 theorem doubleHyperbolicPlaneCycleSplitting_compCoeff_one :
     doubleHyperbolicPlaneCycleSplitting.compCoeff 1 = 1 := by
   simp +decide [SquareZeroCycle.Splitting.compCoeff_def, doubleHyperbolicPlaneCycleSplitting,
     doubleHyperbolicPlaneCycle_comp_one, integralForm_orthogonalSum]
 
-/-- The cyclic shift attached to `doubleHyperbolicPlaneCycleSplitting` is nontrivial. -/
+/-- The cyclic shift attached to {name}`doubleHyperbolicPlaneCycleSplitting` is nontrivial. -/
 theorem doubleHyperbolicPlaneCycleSplitting_cyclicShift_ne_one :
     doubleHyperbolicPlaneCycleSplitting.cyclicShift ≠ 1 := by
   intro h

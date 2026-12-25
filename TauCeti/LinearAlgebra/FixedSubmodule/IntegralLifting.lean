@@ -14,15 +14,18 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Flat.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral lifting of weak semisimplicity
 
-`Module.End.isWeaklySemisimple_and_finrank_eq_of_residueField` lifts the invariants–coinvariants
-decomposition from the residue field of a discrete valuation ring when the fixed-space dimension
-does not jump.
-`Module.End.isWeaklySemisimple_of_residueField_injective` gives the integral splitting
-from injectivity of the reduction of the restriction of `σ - 1` to its image.
+{forward}`Module.End.isWeaklySemisimple_and_finrank_eq_of_residueField` lifts the
+invariants–coinvariants decomposition from the residue field of a discrete valuation ring when the
+fixed-space dimension does not jump.
+{forward}`Module.End.isWeaklySemisimple_of_residueField_injective` gives the integral splitting from
+injectivity of the reduction of the restriction of $`\sigma - 1` to its image.
 
 ## References
 
@@ -38,8 +41,8 @@ namespace Module.End
 
 open LinearMap
 
-/-- Over a local ring, an endomorphism `σ` of a finite module is weakly
-semisimple if `σ - 1` on its image is injective after reduction into the ambient module. -/
+/-- Over a local ring, an endomorphism {lean}`σ` of a finite module is weakly
+semisimple if $`\sigma - 1` on its image is injective after reduction into the ambient module. -/
 theorem isWeaklySemisimple_of_residueField_injective
     {R N : Type*} [CommRing R] [IsLocalRing R]
     [AddCommGroup N] [Module R N] [Module.Finite R N]
@@ -74,7 +77,7 @@ variable {O K M : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [Field K] [Algebra O K] [IsFractionRing O K] [AddCommGroup M] [Module O M]
   [Free O M] [Module.Finite O M]
 
-/-- For an endomorphism `σ` of a finite free module over a DVR, residual weak
+/-- For an endomorphism {lean}`σ` of a finite free module over a DVR, residual weak
 semisimplicity and the lower bound on the generic fixed-space dimension give weak
 semisimplicity both integrally and generically, and equality of fixed-space dimensions. -/
 theorem isWeaklySemisimple_and_finrank_eq_of_residueField (σ : Module.End O M)

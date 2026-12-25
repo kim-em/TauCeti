@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear maps that are pointwise proportional
 
-Let `f : V →ₛₗ[σ] W` and `g : V →ₛₗ[σ'] W` be semilinear maps between vector spaces over division
-rings, such that `g` sends every vector to a scalar multiple of its image under `f`. This file
-shows that one scalar then works for every vector, under the hypotheses of the uniqueness half of
-the fundamental theorem of projective geometry (Artin, *Geometric Algebra*, Chapter II).
+Let $`f` a $`\sigma`-semilinear map from $`V` to $`W` and $`g` a $`\sigma'`-semilinear map from $`V`
+to $`W` be semilinear maps between vector spaces over division rings, such that $`g` sends every
+vector to a scalar multiple of its image under $`f`. This file shows that one scalar then works for
+every vector, under the hypotheses of the uniqueness half of the fundamental theorem of projective
+geometry (Artin, _Geometric Algebra_, Chapter II).
 
-* `LinearMap.apply_eq_smul_of_linearIndependent`: if `f` keeps the pair `v, w` linearly
-  independent, a scalar relating `g v` to `f v` also relates `g w` to `f w`.
-* `LinearMap.apply_eq_smul_of_forall_exists_smul`: if `f` is injective, `σ` is surjective and
-  `1 < Module.rank K V`, a scalar relating `g` to `f` at one nonzero vector relates them at
-  every vector.
-* `LinearMap.exists_smul_eq_of_forall_exists_smul`: under the same hypotheses, a single scalar
-  `c` satisfies `g v = c • f v` for every `v`.
+* {forward}`LinearMap.apply_eq_smul_of_linearIndependent`: if $`f` keeps the pair $`v, w` linearly
+  independent, a scalar relating $`g(v)` to $`f(v)` also relates $`g(w)` to $`f(w)`.
+* {forward}`LinearMap.apply_eq_smul_of_forall_exists_smul`: if $`f` is injective, $`\sigma` is
+  surjective and $`1 < \operatorname{rank}_K(V)`, a scalar relating $`g` to $`f` at one nonzero
+  vector relates them at every vector.
+* {forward}`LinearMap.exists_smul_eq_of_forall_exists_smul`: under the same hypotheses, a single
+  scalar $`c` satisfies $`g v = c \cdot f v` for every $`v`.
 
-Compare Mathlib's `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`, which treats
-endomorphisms of free modules over a commutative domain, in any rank.
+Compare Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Center")}`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`,
+which treats endomorphisms of free modules over a commutative domain, in any rank.
 -/
 
 public section
@@ -34,9 +39,9 @@ namespace LinearMap
 variable {K L V W : Type*} [DivisionRing K] [DivisionRing L]
   [AddCommGroup V] [Module K V] [AddCommGroup W] [Module L W] {σ σ' : K →+* L}
 
-/-- If `g` sends every vector to a scalar multiple of its image under `f`, and `f` keeps the
-linearly independent pair `v, w` independent, then a scalar relating `g v` to `f v` also
-relates `g w` to `f w`. -/
+/-- If {lean}`g` sends every vector to a scalar multiple of its image under {lean}`f`, and {lean}`f`
+keeps the linearly independent pair $`v, w` independent, then a scalar relating {lean}`g v` to
+{lean}`f v` also relates {lean}`g w` to {lean}`f w`. -/
 theorem apply_eq_smul_of_linearIndependent {f : V →ₛₗ[σ] W} {g : V →ₛₗ[σ'] W}
     (hfg : ∀ x, ∃ d : L, g x = d • f x) {v w : V} (hvw : LinearIndependent L ![f v, f w])
     {c : L} (hc : g v = c • f v) : g w = c • f w := by
@@ -47,9 +52,10 @@ theorem apply_eq_smul_of_linearIndependent {f : V →ₛₗ[σ] W} {g : V →ₛ
   obtain ⟨hcd, hbd⟩ := hvw.eq_of_pair h
   rw [hb, hbd, ← hcd]
 
-/-- Let `f` be injective over a surjective `σ`, on a space of rank at least two, and let `g` send
-every vector to a scalar multiple of its image under `f`. Then a scalar relating `g v₀` to `f v₀`
-at one nonzero vector `v₀` relates `g v` to `f v` for every `v`. -/
+/-- Let {lean}`f` be injective over a surjective {lean}`σ`, on a space of rank at least two, and let
+{lean}`g` send every vector to a scalar multiple of its image under {lean}`f`. Then a scalar
+relating {lean}`g v₀` to {lean}`f v₀` at one nonzero vector {lean}`v₀` relates {lean}`g v` to
+{lean}`f v` for every {lean}`v`. -/
 theorem apply_eq_smul_of_forall_exists_smul [RingHomSurjective σ] (hV : 1 < Module.rank K V)
     {f : V →ₛₗ[σ] W} {g : V →ₛₗ[σ'] W} (hf : Function.Injective f)
     (hfg : ∀ x, ∃ d : L, g x = d • f x) {v₀ : V} (hv₀ : v₀ ≠ 0) {c : L}
@@ -79,9 +85,9 @@ theorem apply_eq_smul_of_forall_exists_smul [RingHomSurjective σ] (hV : 1 < Mod
       (LinearIndependent.pair_symm_iff.1 hu)
   exact apply_eq_smul_of_linearIndependent hfg (hfind huv) hgu
 
-/-- Let `f` be injective over a surjective `σ`, on a space of rank at least two, and let `g` send
-every vector to a scalar multiple of its image under `f`. Then a single scalar `c` satisfies
-`g v = c • f v` for every `v`. -/
+/-- Let {lean}`f` be injective over a surjective {lean}`σ`, on a space of rank at least two, and let
+{lean}`g` send every vector to a scalar multiple of its image under {lean}`f`. Then a single scalar
+$`c` satisfies $`g v = c \cdot f v` for every $`v`. -/
 theorem exists_smul_eq_of_forall_exists_smul [RingHomSurjective σ] (hV : 1 < Module.rank K V)
     {f : V →ₛₗ[σ] W} {g : V →ₛₗ[σ'] W} (hf : Function.Injective f)
     (hfg : ∀ x, ∃ d : L, g x = d • f x) : ∃ c : L, ∀ v, g v = c • f v := by

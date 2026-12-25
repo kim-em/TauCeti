@@ -6,58 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.CosetMinimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders and pairings of Conway--Sloane glue labels
 
-A printed glue label `a` of a simply-laced Dynkin type `t` names the class
-`t.glueLabelEquiv ht a` of the glue alphabet `t.glueAlphabet ht`, which is the discriminant
-quadratic module of the root lattice of `t` (`TauCeti.DynkinType.glueAlphabetIsometry`).  The
-shortest norm and half-norm of each label are computed in
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.CosetMinimum`.  This file records
-the two remaining invariants of the labels, as computable functions of the printed labels, and
-checks them against the glue alphabet.
+A printed glue label $`a` of a simply-laced Dynkin type $`t` names the class
+{name (full := TauCeti.DynkinType.glueLabelEquiv)}`glueLabelEquiv` of $`t`, ht and $`a` in the glue
+alphabet {name}`TauCeti.DynkinType.glueAlphabet` of $`t` and the hypothesis ht, which is
+the discriminant quadratic module of the root lattice of $`t`
+({name}`TauCeti.DynkinType.glueAlphabetIsometry`). The shortest norm and half-norm of each label are
+computed in {module}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.CosetMinimum`.
+This file records the two remaining invariants of the labels, as computable functions of the printed
+labels, and checks them against the glue alphabet.
 
-The **additive order** of the class of a label is `glueLabelOrder`:
+The *additive order* of the class of a label is
+{forward (full := TauCeti.DynkinType.glueLabelOrder)}`glueLabelOrder`:
 
-| type | label `a` | order |
+```table
+| type | label $`a` | order |
 | --- | --- | --- |
-| `Aₙ` | `0 ≤ a ≤ n` | `(n + 1) / gcd(n + 1, a)` |
-| `Dₙ` | `0`, spinor `1`, vector `2`, cospinor `3` | `1`, `2` or `4`, `2`, `2` or `4` |
-| `E₆` | `0`, `1`, `2` | `1`, `3`, `3` |
-| `E₇` | `0`, `1` | `1`, `2` |
-| `E₈` | `0` | `1` |
+| $`A_n` | $`0 \le a \le n` | $`(n + 1) / \gcd(n + 1, a)` |
+| $`D_n` | $`0`, spinor $`1`, vector $`2`, cospinor $`3` | $`1`, $`2` or $`4`, $`2`, $`2` or $`4` |
+| $`E_6` | $`0`, $`1`, $`2` | $`1`, $`3`, $`3` |
+| $`E_7` | $`0`, $`1` | $`1`, $`2` |
+| $`E_8` | $`0` | $`1` |
+```
 
-where the spinor classes of `Dₙ` have order `2` for even `n` and `4` for odd `n`.
+where the spinor classes of $`D_n` have order $`2` for even $`n` and $`4` for odd $`n`.
 
-The **discriminant pairing** of the classes of two labels is the reduction modulo `ℤ` of the
-Conway--Sloane value `glueLabelPairing`:
+The *discriminant pairing* of the classes of two labels is the reduction modulo $`\mathbb{Z}` of the
+Conway--Sloane value {forward (full := TauCeti.DynkinType.glueLabelPairing)}`glueLabelPairing`:
 
-| type | labels `a`, `b` | value |
+```table
+| type | labels $`a`, $`b` | value |
 | --- | --- | --- |
-| `Aₙ` | `0 ≤ a ≤ b ≤ n` | `a (n + 1 - b) / (n + 1)` |
-| `Dₙ` | `1·1`, `3·3`; `2·2`; `1·2`, `2·3`; `1·3` | `n/4`; `1`; `1/2`; `(n - 2)/4` |
-| `E₆` | `1·1`, `2·2`; `1·2` | `4/3`; `2/3` |
-| `E₇` | `1·1` | `3/2` |
+| $`A_n` | $`0 \le a \le b \le n` | $`a(n + 1 - b) / (n + 1)` |
+| $`D_n` | $`1\cdot1`, $`3\cdot3`; $`2\cdot2`; $`1\cdot2`, $`2\cdot3`; $`1\cdot3` | $`n/4`; $`1`; $`1/2`; $`(n - 2)/4` |
+| $`E_6` | $`1\cdot1`, $`2\cdot2`; $`1\cdot2` | $`4/3`; $`2/3` |
+| $`E_7` | $`1\cdot1` | $`3/2` |
+```
 
-with value `0` whenever one of the labels is `0`.  On the diagonal the value is the shortest
-norm `glueLabelMinimum` of the label (`glueLabelPairing_self`), consistently with the half-norm
-computation `TauCeti.DynkinType.quadratic_glueAlphabet_eq_glueMinimum_div_two`.
+with value $`0` whenever one of the labels is $`0`. On the diagonal the value is the shortest norm
+{forward_lean (ns := TauCeti.DynkinType)}`glueLabelMinimum` of the label
+({forward (full := TauCeti.DynkinType.glueLabelPairing_self)}`glueLabelPairing_self`), consistently
+with the half-norm computation
+{name}`TauCeti.DynkinType.quadratic_glueAlphabet_eq_glueMinimum_div_two`.
 
-The pairing is derived from the polar identity `b(x, y) = q(x + y) - q(x) - q(y)`, the label
-addition `TauCeti.DynkinType.glueLabelAdd` and the half-norms `q(a) = μ(a)/2`; what remains is a
-finite rational computation for each family, with the rank of `Dₙ` kept symbolic.
+The pairing is derived from the polar identity $`b(x, y) = q(x + y) - q(x) - q(y)`, the label
+addition {name}`TauCeti.DynkinType.glueLabelAdd` and the half-norms $`q(a) = \mu(a)/2`; what remains
+is a finite rational computation for each family, with the rank of $`D_n` kept symbolic.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.glueLabelOrder`, `TauCeti.DynkinType.addOrderOf_glueLabelEquiv`: the
-  additive order of the class of a printed label.
-* `TauCeti.DynkinType.glueLabelPairing`, `TauCeti.DynkinType.pairing_glueLabelEquiv`: the
-  discriminant pairing of the classes of two printed labels.
+* {forward}`TauCeti.DynkinType.glueLabelOrder`,
+  {forward}`TauCeti.DynkinType.addOrderOf_glueLabelEquiv`: the additive order of the class of a
+  printed label.
+* {forward}`TauCeti.DynkinType.glueLabelPairing`,
+  {forward}`TauCeti.DynkinType.pairing_glueLabelEquiv`: the discriminant pairing of the classes of
+  two printed labels.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §§6--8,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §§6--8,
   and Chapter 16, §1.
 -/
 
@@ -67,12 +80,12 @@ namespace TauCeti.DynkinType
 
 /-! ## Orders of labels -/
 
-/-- **The additive order of the class of the Conway--Sloane label** `a` of a simply-laced Dynkin
-type (`addOrderOf_glueLabelEquiv`): `(n + 1) / gcd(n + 1, a)` for `Aₙ`; for `Dₙ`, `1` for the
-label `0`, `2` for the vector label `2` and for the spinor labels `1`, `3` when `n` is even, and
-`4` for the spinor labels when `n` is odd; `3` and `2` for the nonzero labels of `E₆` and `E₇`;
-`1` for the only label of `E₈`.  The non-simply-laced types, which have no labels, are sent to
-`1`. -/
+/-- *The additive order of the class of the Conway--Sloane label* $`a` of a simply-laced Dynkin type
+({forward}`addOrderOf_glueLabelEquiv`): $`(n + 1) / \gcd(n + 1, a)` for $`A_n`; for $`D_n`, $`1` for
+the label $`0`, $`2` for the vector label $`2` and for the spinor labels $`1`, $`3` when $`n` is
+even, and $`4` for the spinor labels when $`n` is odd; $`3` and $`2` for the nonzero labels of
+$`E_6` and $`E_7`; $`1` for the only label of $`E_8`. The non-simply-laced types, which have no
+labels, are sent to $`1`. -/
 @[expose] def glueLabelOrder : DynkinType → ℕ → ℕ
   | A n, a => (n + 1) / (n + 1).gcd a
   | D n, a => if a = 0 then 1 else if a = 2 ∨ Even n then 2 else 4
@@ -80,34 +93,34 @@ label `0`, `2` for the vector label `2` and for the spinor labels `1`, `3` when 
   | E7, a => if a = 0 then 1 else 2
   | _, _ => 1
 
-/-- The label `a` of `Aₙ` has order `(n + 1) / gcd(n + 1, a)`. -/
+/-- The label {lean}`a` of $`A_n` has order $`(n + 1) / \gcd(n + 1, a)`. -/
 @[simp]
 theorem glueLabelOrder_A (n a : ℕ) : (A n).glueLabelOrder a = (n + 1) / (n + 1).gcd a :=
   (rfl)
 
-/-- The vector label of `Dₙ` has order `2`; the spinor labels have order `2` for even `n` and `4`
-for odd `n`. -/
+/-- The vector label of $`D_n` has order $`2`; the spinor labels have order $`2` for even {lean}`n`
+and $`4` for odd {lean}`n`. -/
 @[simp]
 theorem glueLabelOrder_D (n a : ℕ) :
     (D n).glueLabelOrder a = if a = 0 then 1 else if a = 2 ∨ Even n then 2 else 4 :=
   (rfl)
 
-/-- The nonzero labels of `E₆` have order `3`. -/
+/-- The nonzero labels of $`E_6` have order $`3`. -/
 @[simp]
 theorem glueLabelOrder_E6 (a : ℕ) : E6.glueLabelOrder a = if a = 0 then 1 else 3 :=
   (rfl)
 
-/-- The nonzero label of `E₇` has order `2`. -/
+/-- The nonzero label of $`E_7` has order $`2`. -/
 @[simp]
 theorem glueLabelOrder_E7 (a : ℕ) : E7.glueLabelOrder a = if a = 0 then 1 else 2 :=
   (rfl)
 
-/-- The only label of `E₈` has order `1`. -/
+/-- The only label of $`E_8` has order $`1`. -/
 @[simp]
 theorem glueLabelOrder_E8 (a : ℕ) : E8.glueLabelOrder a = 1 :=
   (rfl)
 
-/-- **The order of the class of a label is the order read off the printed label.** -/
+/-- *The order of the class of a label is the order read off the printed label.* -/
 @[simp]
 theorem addOrderOf_glueLabelEquiv (t : DynkinType) (ht : t.IsSimplyLaced)
     (a : Fin t.glueLabelCount) :
@@ -153,13 +166,13 @@ theorem addOrderOf_glueLabelEquiv (t : DynkinType) (ht : t.IsSimplyLaced)
 
 /-! ## Pairings of labels -/
 
-/-- **The Conway--Sloane pairing value of the labels** `a` and `b` of a simply-laced Dynkin type,
-whose reduction modulo `ℤ` is the discriminant pairing of their classes
-(`pairing_glueLabelEquiv`): `min(a, b) (n + 1 - max(a, b)) / (n + 1)` for `Aₙ`; for `Dₙ`, `n/4`
-for two equal spinor labels, `1` for two vector labels, `1/2` for a vector and a spinor label and
-`(n - 2)/4` for the two different spinor labels; `4/3` and `2/3` for equal and different nonzero
-labels of `E₆`; `3/2` for the nonzero label of `E₇`; and `0` whenever a label is `0`, for `E₈`, and
-for the non-simply-laced types, which have no labels. -/
+/-- *The Conway--Sloane pairing value of the labels* $`a` and $`b` of a simply-laced Dynkin type,
+whose reduction modulo $`\mathbb{Z}` is the discriminant pairing of their classes
+({forward}`pairing_glueLabelEquiv`): $`\min(a, b)(n + 1 - \max(a, b)) / (n + 1)` for $`A_n`; for
+$`D_n`, $`n/4` for two equal spinor labels, $`1` for two vector labels, $`1/2` for a vector and a
+spinor label and $`(n - 2)/4` for the two different spinor labels; $`4/3` and $`2/3` for equal and
+different nonzero labels of $`E_6`; $`3/2` for the nonzero label of $`E_7`; and $`0` whenever a
+label is $`0`, for $`E_8`, and for the non-simply-laced types, which have no labels. -/
 @[expose] def glueLabelPairing : DynkinType → ℕ → ℕ → ℚ
   | A n, a, b => (min a b : ℕ) * (n + 1 - (max a b : ℕ)) / (n + 1)
   | D n, a, b =>
@@ -169,13 +182,15 @@ for the non-simply-laced types, which have no labels. -/
   | E7, a, b => if a = 0 ∨ b = 0 then 0 else 3 / 2
   | _, _, _ => 0
 
-/-- The labels `a` and `b` of `Aₙ` pair to `min(a, b) (n + 1 - max(a, b)) / (n + 1)`. -/
+/-- The labels {lean}`a` and {lean}`b` of $`A_n` pair to
+$`\min(a, b)(n + 1 - \max(a, b)) / (n + 1)`.
+-/
 @[simp]
 theorem glueLabelPairing_A (n a b : ℕ) :
     (A n).glueLabelPairing a b = (min a b : ℕ) * (n + 1 - (max a b : ℕ)) / (n + 1) :=
   (rfl)
 
-/-- The pairing values of the labels `0`, spinor `1`, vector `2`, cospinor `3` of `Dₙ`. -/
+/-- The pairing values of the labels $`0`, spinor $`1`, vector $`2`, cospinor $`3` of $`D_n`. -/
 @[simp]
 theorem glueLabelPairing_D (n a b : ℕ) :
     (D n).glueLabelPairing a b =
@@ -183,19 +198,19 @@ theorem glueLabelPairing_D (n a b : ℕ) :
       else if a = b then (n : ℚ) / 4 else ((n : ℚ) - 2) / 4 :=
   (rfl)
 
-/-- The nonzero labels of `E₆` pair to `4/3` when equal and to `2/3` when different. -/
+/-- The nonzero labels of $`E_6` pair to $`4/3` when equal and to $`2/3` when different. -/
 @[simp]
 theorem glueLabelPairing_E6 (a b : ℕ) :
     E6.glueLabelPairing a b = if a = 0 ∨ b = 0 then 0 else if a = b then 4 / 3 else 2 / 3 :=
   (rfl)
 
-/-- The nonzero label of `E₇` pairs with itself to `3/2`. -/
+/-- The nonzero label of $`E_7` pairs with itself to $`3/2`. -/
 @[simp]
 theorem glueLabelPairing_E7 (a b : ℕ) :
     E7.glueLabelPairing a b = if a = 0 ∨ b = 0 then 0 else 3 / 2 :=
   (rfl)
 
-/-- The only label of `E₈` pairs to `0`. -/
+/-- The only label of $`E_8` pairs to $`0`. -/
 @[simp]
 theorem glueLabelPairing_E8 (a b : ℕ) : E8.glueLabelPairing a b = 0 :=
   (rfl)
@@ -214,7 +229,7 @@ theorem glueLabelPairing_comm (t : DynkinType) (a b : ℕ) :
   | E7 => simp only [glueLabelPairing_E7, or_comm]
   | E8 | B _ | C _ | F4 | G2 => rfl
 
-/-- **The pairing value of a label with itself is its shortest norm.** -/
+/-- *The pairing value of a label with itself is its shortest norm.* -/
 @[simp]
 theorem glueLabelPairing_self (t : DynkinType) (a : ℕ) :
     t.glueLabelPairing a a = t.glueLabelMinimum a := by
@@ -224,8 +239,8 @@ theorem glueLabelPairing_self (t : DynkinType) (a : ℕ) :
   | E6 | E7 => simp
   | E8 | B _ | C _ | F4 | G2 => rfl
 
-/-- In `Aₙ`, the pairing value of two labels differs by an integer from half the defect
-`μ(a + b) - μ(a) - μ(b)` of their shortest norms. -/
+/-- In $`A_n`, the pairing value of two labels differs by an integer from half the defect
+$`\mu(a + b) - \mu(a) - \mu(b)` of their shortest norms. -/
 private theorem exists_intCast_eq_glueLabelPairing_sub_A (n : ℕ) {a b : ℕ} (ha : a < n + 1)
     (hb : b < n + 1) :
     ∃ k : ℤ, (k : ℚ) = (A n).glueLabelPairing a b - ((A n).glueLabelMinimum
@@ -252,8 +267,8 @@ private theorem exists_intCast_eq_glueLabelPairing_sub_A (n : ℕ) {a b : ℕ} (
     field_simp
     ring
 
-/-- In `Dₙ`, the pairing value of two labels differs by an integer from half the defect
-`μ(a + b) - μ(a) - μ(b)` of their shortest norms. -/
+/-- In $`D_n`, the pairing value of two labels differs by an integer from half the defect
+$`\mu(a + b) - \mu(a) - \mu(b)` of their shortest norms. -/
 private theorem exists_intCast_eq_glueLabelPairing_sub_D (n : ℕ) {a b : ℕ} (ha : a < 4)
     (hb : b < 4) :
     ∃ k : ℤ, (k : ℚ) = (D n).glueLabelPairing a b - ((D n).glueLabelMinimum
@@ -282,7 +297,7 @@ private theorem exists_intCast_eq_glueLabelPairing_sub_D (n : ℕ) {a b : ℕ} (
       | (refine ⟨m, ?_⟩; push_cast; ring1)
 
 /-- The pairing value of two labels differs by an integer from half the defect
-`μ(a + b) - μ(a) - μ(b)` of their shortest norms, where `a + b` is the label sum. -/
+$`\mu(a + b) - \mu(a) - \mu(b)` of their shortest norms, where $`a + b` is the label sum. -/
 private theorem exists_intCast_eq_glueLabelPairing_sub (t : DynkinType) {a b : ℕ}
     (ha : a < t.glueLabelCount) (hb : b < t.glueLabelCount) :
     ∃ k : ℤ, (k : ℚ) = t.glueLabelPairing a b - (t.glueLabelMinimum (t.glueLabelAdd a b) -
@@ -302,8 +317,8 @@ private theorem exists_intCast_eq_glueLabelPairing_sub (t : DynkinType) {a b : �
     exact ⟨3, by norm_num⟩
   | E8 | B _ | C _ | F4 | G2 => exact ⟨0, by simp [glueLabelPairing, glueLabelMinimum]⟩
 
-/-- **The discriminant pairing of the classes of two labels is the Conway--Sloane value**
-`glueLabelPairing a b`, reduced modulo `ℤ`. -/
+/-- *The discriminant pairing of the classes of two labels is the Conway--Sloane value*
+{forward_lean}`glueLabelPairing a b`, reduced modulo $`\mathbb{Z}`. -/
 @[simp]
 theorem pairing_glueLabelEquiv (t : DynkinType) (ht : t.IsSimplyLaced)
     (a b : Fin t.glueLabelCount) :

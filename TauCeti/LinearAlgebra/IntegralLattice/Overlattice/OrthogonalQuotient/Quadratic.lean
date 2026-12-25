@@ -8,70 +8,73 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant form of an even overlattice
 
-Let `L` be an even nondegenerate integral lattice and let `L ≤ M ≤ Lᵛ` be an even intermediate
-carrier, that is an even overlattice of `L` inside the common rational ambient space. The
-correspondence of `TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic` attaches to `M`
-the subgroup `H = M / L` of the discriminant group `A_L = Lᵛ / L`, and evenness of `M` is exactly
-isotropy of `H` for the discriminant quadratic form. This file computes the discriminant quadratic
-module of `M` itself:
+Let $`L` be an even nondegenerate integral lattice and let $`L \le M \le L^v` be an even
+intermediate carrier, that is an even overlattice of $`L` inside the common rational ambient space.
+The correspondence of {module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic` attaches
+to $`M` the subgroup $`H = M / L` of the discriminant group $`A_L = L^v / L`, and evenness of $`M`
+is exactly isotropy of $`H` for the discriminant quadratic form. This file computes the discriminant
+quadratic module of $`M` itself:
 
-```text
+```
 A_M ≅ H⊥ / H,   H = M / L ≤ A_L.
 ```
 
 This is the last step of Nikulin's gluing recipe, and it is what identifies the discriminant form
 of a glued lattice without recomputing a dual lattice from scratch. The proof is the composite
 
-```text
+```
 Mᵛ ↪ Lᵛ ↠ A_L,
 ```
 
-which lands in `H⊥` because the dual of an intermediate carrier corresponds to the orthogonal
-complement of its subgroup, is surjective onto `H⊥` for the same reason, and whose fibre over `H`
-is exactly `M`. The composite therefore descends to an additive bijection `A_M ≃ H⊥ / H`, and it
-preserves the half-norm quadratic form because both sides are represented by `B(x, x) / 2` modulo
-`ℤ` at the same ambient vector `x`.
+which lands in $`H\bot` because the dual of an intermediate carrier corresponds to the orthogonal
+complement of its subgroup, is surjective onto $`H\bot` for the same reason, and whose fibre over
+$`H` is exactly $`M`. The composite therefore descends to an additive bijection
+$`A_M \simeq H\bot / H`, and it preserves the half-norm quadratic form because both sides are
+represented by $`B(x, x) / 2` modulo $`\mathbb{Z}` at the same ambient vector $`x`.
 
-Two consequences are recorded. The order of `H⊥ / H` is the discriminant of `M`, and `M` is
-unimodular exactly when `H⊥ / H` is trivial — the quotient-side reading of the Lagrangian
-criterion of `TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`. The isometry is also
-restated for the overlattice `L_H` glued along a quadratic-isotropic subgroup `H ≤ A_L`, which is
-the form in which the ADE glue calculations use it.
+Two consequences are recorded. The order of $`H\bot / H` is the discriminant of $`M`, and $`M` is
+unimodular exactly when $`H\bot / H` is trivial — the quotient-side reading of the Lagrangian
+criterion of {module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`. The isometry is also
+restated for the overlattice $`L_H` glued along a quadratic-isotropic subgroup $`H \le A_L`, which
+is the form in which the ADE glue calculations use it.
 
-The comparison is natural. An isometry `e : L ≅ L'` transports the intermediate carrier `M`, and
-also restricts to an isometry of the overlattices themselves; the discriminant subgroups and their
-orthogonal complements correspond under the induced isometry of discriminant modules, and the
+The comparison is natural. An isometry $`e : L \cong L'` transports the intermediate carrier $`M`,
+and also restricts to an isometry of the overlattices themselves; the discriminant subgroups and
+their orthogonal complements correspond under the induced isometry of discriminant modules, and the
 square built from the two comparison isometries commutes.
 
 The bilinear analogue, for a merely integral overlattice of a lattice that need not be even, is
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear`; the discriminant
-class of a dual vector of `M`, which both comparisons are built from, is defined in
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`.
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear`;
+the discriminant class of a dual vector of $`M`, which both comparisons are built from, is defined
+in {module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IntermediateCarrier.discriminantOrthogonalQuotientIsometry`: the
-  isometry `A_M ≅ H⊥ / H` of finite quadratic modules.
-* `TauCeti.IntegralLattice.IntermediateCarrier.discriminantOrthogonalQuotientIsometry_mk`: its
-  value on the class of a vector of `Mᵛ`.
-* `TauCeti.IntegralLattice.IntermediateCarrier.natCard_orthogonalQuotient`: the order of
-  `H⊥ / H` is the discriminant of `M`.
-* `TauCeti.IntegralLattice.IntermediateCarrier.subsingleton_orthogonalQuotient_iff_isUnimodular`:
-  `M` is unimodular exactly when `H⊥ / H` is trivial.
-* `TauCeti.IntegralLattice.Isometry.discriminantOrthogonalQuotientIsometry_naturality`: the
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.discriminantOrthogonalQuotientIsometry`: the
+  isometry $`A_M \cong H\bot / H` of finite quadratic modules.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.discriminantOrthogonalQuotientIsometry_mk`:
+  its value on the class of a vector of $`M^v`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.natCard_orthogonalQuotient`: the order of
+  $`H\bot / H` is the discriminant of $`M`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.subsingleton_orthogonalQuotient_iff_isUnimodular`:
+  $`M` is unimodular exactly when $`H\bot / H` is trivial.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantOrthogonalQuotientIsometry_naturality`: the
   comparison isometry is natural under a lattice isometry.
-* `TauCeti.IntegralLattice.discriminantOrthogonalQuotientIsometryOfSubgroup`: the same isometry
-  read as `A_(L_H) ≅ H⊥ / H` for a quadratic-isotropic subgroup `H` of `A_L`.
+* {forward}`TauCeti.IntegralLattice.discriminantOrthogonalQuotientIsometryOfSubgroup`: the same
+  isometry read as $`A_{L_H} \cong H\bot / H` for a quadratic-isotropic subgroup $`H` of $`A_L`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4,
-  Proposition 1.4.1, stated there in the full-norm `ℚ/2ℤ` convention.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4,
+  Proposition 1.4.1, stated there in the full-norm $`\mathbb{Q}/2\mathbb{Z}` convention.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -91,8 +94,8 @@ namespace IntermediateCarrier
 
 variable (hL : L.IsEven) (hM : IsEven M)
 
-/-- The homomorphism `Mᵛ → H⊥ / H` sending a dual vector of `M` to the class of its discriminant
-class in `A_L`. -/
+/-- The homomorphism $`M^v \to H\bot / H` sending a dual vector of {lean}`M` to the class of its
+discriminant class in $`A_L`. -/
 private noncomputable def dualCarrierToOrthogonalQuotient :
     hM.isIntegral.toIntegralLattice.dualCarrier →+
       (L.discriminantQuadraticModule hL).orthogonalQuotient (L.discriminantSubgroup M)
@@ -103,7 +106,7 @@ private noncomputable def dualCarrierToOrthogonalQuotient :
       (L.discriminantBilinearModule.orthogonalComplement (L.discriminantSubgroup M))
       hM.isIntegral.dualClassHom_mem_orthogonalComplement)
 
-/-- The homomorphism `Mᵛ → H⊥ / H` unfolded on a vector of `Mᵛ`. -/
+/-- The homomorphism $`M^v \to H\bot / H` unfolded on a vector of $`M^v`. -/
 private theorem dualCarrierToOrthogonalQuotient_apply
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
     dualCarrierToOrthogonalQuotient hL hM y =
@@ -112,7 +115,8 @@ private theorem dualCarrierToOrthogonalQuotient_apply
         ⟨hM.isIntegral.dualClassHom y,
           hM.isIntegral.dualClassHom_mem_orthogonalComplement y⟩ := (rfl)
 
-/-- A dual vector of `M` has trivial class in `H⊥ / H` exactly when it already lies in `M`. -/
+/-- A dual vector of {lean}`M` has trivial class in $`H\bot / H` exactly when it already lies in
+{lean}`M`. -/
 private theorem dualCarrierToOrthogonalQuotient_eq_zero_iff
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
     dualCarrierToOrthogonalQuotient hL hM y = 0 ↔ (y : V) ∈ M.val :=
@@ -125,7 +129,7 @@ private theorem dualCarrierToOrthogonalQuotient_eq_zero_iff
     rw [hM.isIntegral.dualClassHom_apply]
     exact L.mk_mem_discriminantSubgroup_iff M _)
 
-/-- The induced homomorphism `A_M → H⊥ / H` on the discriminant group of the overlattice. -/
+/-- The induced homomorphism $`A_M \to H\bot / H` on the discriminant group of the overlattice. -/
 private noncomputable def discriminantOrthogonalQuotientHom :
     hM.isIntegral.toIntegralLattice.DiscriminantGroup →ₗ[ℤ]
       (L.discriminantQuadraticModule hL).orthogonalQuotient (L.discriminantSubgroup M)
@@ -137,14 +141,14 @@ private noncomputable def discriminantOrthogonalQuotientHom :
     rw [← hM.isIntegral.toIntegralLattice_carrier]
     exact (hM.isIntegral.toIntegralLattice.mem_carrierInDual_iff y).mp hy)
 
-/-- The induced homomorphism on `A_M` is computed by its representative homomorphism. -/
+/-- The induced homomorphism on $`A_M` is computed by its representative homomorphism. -/
 private theorem discriminantOrthogonalQuotientHom_mk
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
     discriminantOrthogonalQuotientHom hL hM (Submodule.Quotient.mk y) =
       dualCarrierToOrthogonalQuotient hL hM y := (rfl)
 
-/-- A vector of `Mᵛ` whose discriminant class lies in `H` already lies in `M`, so the induced
-homomorphism is injective. -/
+/-- A vector of $`M^v` whose discriminant class lies in $`H` already lies in {lean}`M`, so the
+induced homomorphism is injective. -/
 private theorem discriminantOrthogonalQuotientHom_injective :
     Function.Injective (discriminantOrthogonalQuotientHom hL hM) := by
   refine (injective_iff_map_eq_zero _).mpr fun a ha ↦ ?_
@@ -156,7 +160,7 @@ private theorem discriminantOrthogonalQuotientHom_injective :
       hM.isIntegral.toIntegralLattice_carrier]
     exact ha
 
-/-- Every class of `H⊥` is the discriminant class of a vector of `Mᵛ`, so the induced
+/-- Every class of $`H\bot` is the discriminant class of a vector of $`M^v`, so the induced
 homomorphism is surjective. -/
 private theorem discriminantOrthogonalQuotientHom_surjective :
     Function.Surjective (discriminantOrthogonalQuotientHom hL hM) := by
@@ -178,7 +182,7 @@ private theorem discriminantOrthogonalQuotientHom_surjective :
   rw [discriminantOrthogonalQuotientHom_mk, dualCarrierToOrthogonalQuotient_apply]
   exact congrArg _ (Subtype.ext hclass)
 
-/-- The quadratic value in `H⊥ / H` of the class of a dual vector of `M` is the ambient
+/-- The quadratic value in $`H\bot / H` of the class of a dual vector of {lean}`M` is the ambient
 half-norm. -/
 private theorem quadratic_dualCarrierToOrthogonalQuotient
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
@@ -197,7 +201,7 @@ private theorem quadratic_dualCarrierToOrthogonalQuotient
   exact L.discriminantQuadraticMap_mk hL
     ⟨(y : V), hM.isIntegral.dualCarrier_le y.property⟩
 
-/-- The quadratic value in `A_M` of the class of a dual vector of `M` is the ambient
+/-- The quadratic value in $`A_M` of the class of a dual vector of {lean}`M` is the ambient
 half-norm. -/
 theorem quadratic_discriminantQuadraticModule_toIntegralLattice_mk
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
@@ -207,11 +211,11 @@ theorem quadratic_discriminantQuadraticModule_toIntegralLattice_mk
   rw [discriminantQuadraticModule_quadratic, discriminantQuadraticMap_mk,
     hM.isIntegral.toIntegralLattice_form]
 
-/-- **The discriminant form of an even overlattice.** For an even overlattice `L ≤ M ≤ Lᵛ` with
-subgroup `H = M / L` of the discriminant group of `L`, the discriminant quadratic module of `M`
-is `H⊥ / H`.
+/-- *The discriminant form of an even overlattice.* For an even overlattice $`L \le M \le L^v` with
+subgroup $`H = M / L` of the discriminant group of {lean}`L`, the discriminant quadratic module of
+{lean}`M` is $`H\bot / H`.
 
-This is Nikulin's Proposition 1.4.1, in the half-norm `ℚ/ℤ` convention. -/
+This is Nikulin's Proposition 1.4.1, in the half-norm $`\mathbb{Q}/\mathbb{Z}` convention. -/
 noncomputable def discriminantOrthogonalQuotientIsometry :
     FiniteQuadraticModule.Isometry
       (hM.isIntegral.toIntegralLattice.discriminantQuadraticModule
@@ -228,8 +232,8 @@ noncomputable def discriminantOrthogonalQuotientIsometry :
       exact (quadratic_dualCarrierToOrthogonalQuotient hL hM y).trans
         (quadratic_discriminantQuadraticModule_toIntegralLattice_mk hM y).symm
 
-/-- **The representative formula.** The comparison isometry sends the class in `A_M` of a dual
-vector of `M` to the class in `H⊥ / H` of its discriminant class in `A_L`. -/
+/-- *The representative formula.* The comparison isometry sends the class in $`A_M` of a dual
+vector of {lean}`M` to the class in $`H\bot / H` of its discriminant class in $`A_L`. -/
 @[simp]
 theorem discriminantOrthogonalQuotientIsometry_mk
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
@@ -239,8 +243,8 @@ theorem discriminantOrthogonalQuotientIsometry_mk
         ⟨hM.isIntegral.dualClassHom y,
           hM.isIntegral.dualClassHom_mem_orthogonalComplement y⟩ := (rfl)
 
-/-- The quadratic value in `H⊥ / H` of the image of the class of a dual vector of `M` is the
-ambient half-norm. -/
+/-- The quadratic value in $`H\bot / H` of the image of the class of a dual vector of {lean}`M` is
+the ambient half-norm. -/
 theorem quadratic_discriminantOrthogonalQuotientIsometry_mk
     (y : hM.isIntegral.toIntegralLattice.dualCarrier) :
     ((L.discriminantQuadraticModule hL).orthogonalQuotient (L.discriminantSubgroup M)
@@ -249,8 +253,8 @@ theorem quadratic_discriminantOrthogonalQuotientIsometry_mk
       ((L.form y y / 2 : ℚ) : AddCircle (1 : ℚ)) :=
   quadratic_dualCarrierToOrthogonalQuotient hL hM y
 
-/-- The pairing in `H⊥ / H` of the images of the classes of two dual vectors of `M` is the
-ambient form modulo `ℤ`. -/
+/-- The pairing in $`H\bot / H` of the images of the classes of two dual vectors of {lean}`M` is the
+ambient form modulo $`\mathbb{Z}`. -/
 theorem pairing_discriminantOrthogonalQuotientIsometry_mk
     (y z : hM.isIntegral.toIntegralLattice.dualCarrier) :
     ((L.discriminantQuadraticModule hL).orthogonalQuotient (L.discriminantSubgroup M)
@@ -271,7 +275,7 @@ theorem pairing_discriminantOrthogonalQuotientIsometry_mk
 
 /-! ## Numerical consequences -/
 
-/-- **The order of `H⊥ / H` is the discriminant of the overlattice.** -/
+/-- *The order of $`H\bot / H` is the discriminant of the overlattice.* -/
 theorem natCard_orthogonalQuotient :
     Nat.card ((L.discriminantQuadraticModule hL).orthogonalQuotient (L.discriminantSubgroup M)
         ((isEven_iff_isIsotropic_discriminantSubgroup hL M).mp hM)) =
@@ -280,7 +284,7 @@ theorem natCard_orthogonalQuotient :
       (discriminantOrthogonalQuotientIsometry hL hM).toLinearEquiv.toEquiv).symm.trans
     hM.isIntegral.toIntegralLattice.natCard_discriminantGroup
 
-/-- **An even overlattice is unimodular exactly when `H⊥ / H` is trivial.** -/
+/-- *An even overlattice is unimodular exactly when $`H\bot / H` is trivial.* -/
 theorem subsingleton_orthogonalQuotient_iff_isUnimodular :
     Subsingleton ((L.discriminantQuadraticModule hL).orthogonalQuotient
         (L.discriminantSubgroup M) ((isEven_iff_isIsotropic_discriminantSubgroup hL M).mp hM)) ↔
@@ -297,8 +301,8 @@ open IntermediateCarrier
 
 variable (L)
 
-/-- **The discriminant form of a glued even overlattice:** `A_(L_H) ≅ H⊥ / H` for a
-quadratic-isotropic subgroup `H` of the discriminant group of an even nondegenerate lattice.
+/-- *The discriminant form of a glued even overlattice:* $`A_{L_H} \cong H\bot / H` for a
+quadratic-isotropic subgroup {lean}`H` of the discriminant group of an even nondegenerate lattice.
 
 This is the form in which the ADE glue calculations use the comparison isometry. -/
 noncomputable def discriminantOrthogonalQuotientIsometryOfSubgroup (hL : L.IsEven)
@@ -316,7 +320,7 @@ noncomputable def discriminantOrthogonalQuotientIsometryOfSubgroup (hL : L.IsEve
       (L.discriminantSubgroup_intermediateCarrierOfDiscriminantSubgroup H))
 
 /-- The subgroup-level comparison isometry sends a representative to its discriminant class in
-`H⊥ / H`. -/
+$`H\bot / H`. -/
 @[simp]
 theorem discriminantOrthogonalQuotientIsometryOfSubgroup_mk (hL : L.IsEven)
     {H : AddSubgroup L.DiscriminantGroup}
@@ -342,7 +346,7 @@ theorem discriminantOrthogonalQuotientIsometryOfSubgroup_mk (hL : L.IsEven)
     ⟨hM.isIntegral.dualClassHom y,
       hM.isIntegral.dualClassHom_mem_orthogonalComplement y⟩
 
-/-- **The order of `H⊥ / H` is the discriminant of the overlattice glued along `H`.** -/
+/-- *The order of $`H\bot / H` is the discriminant of the overlattice glued along {lean}`H`.* -/
 theorem natCard_orthogonalQuotient_of_subgroup (hL : L.IsEven)
     {H : AddSubgroup L.DiscriminantGroup}
     (hH : (L.discriminantQuadraticModule hL).IsIsotropic H) :
@@ -364,8 +368,8 @@ variable {W : Type*} [AddCommGroup W] [Module ℚ W] {L' : IntegralLattice W} [L
 
 namespace Isometry
 
-/-- **Naturality of the comparison isometry `A_M ≅ H⊥ / H`, on a discriminant class.** The
-equation identifies comparison after transport on `A_M` with transport after comparison. -/
+/-- *Naturality of the comparison isometry $`A_M \cong H\bot / H`, on a discriminant class.* The
+equation identifies comparison after transport on $`A_M` with transport after comparison. -/
 theorem discriminantOrthogonalQuotientIsometry_naturality_apply (e : Isometry L L')
     (hL : L.IsEven) {P : L.IntermediateCarrier} (hP : IntermediateCarrier.IsEven P)
     (q : hP.isIntegral.toIntegralLattice.DiscriminantGroup) :
@@ -395,10 +399,11 @@ theorem discriminantOrthogonalQuotientIsometry_naturality_apply (e : Isometry L 
       exact congrArg _ (Subtype.ext (by simp))
     exact congrArg _ (Subtype.ext hclass)
 
-/-- **Naturality of the comparison isometry `A_M ≅ H⊥ / H`.** An isometry `e : L ≅ L'` of even
-nondegenerate lattices transports an even intermediate carrier `P` of `L` to one of `L'`, and the
-square built from the two comparison isometries, the induced isometry of the discriminant
-quadratic modules of the two overlattices, and the transported orthogonal quotient commutes. -/
+/-- *Naturality of the comparison isometry $`A_M \cong H\bot / H`.* An isometry $`e : L \cong L'` of
+even nondegenerate lattices transports an even intermediate carrier {lean}`P` of {lean}`L` to one of
+{lean}`L'`, and the square built from the two comparison isometries, the induced isometry of the
+discriminant quadratic modules of the two overlattices, and the transported orthogonal quotient
+commutes. -/
 theorem discriminantOrthogonalQuotientIsometry_naturality (e : Isometry L L') (hL : L.IsEven)
     {P : L.IntermediateCarrier} (hP : IntermediateCarrier.IsEven P) :
     ((e.toIntegralLatticeIsometry hP.isIntegral).discriminantQuadraticIsometry

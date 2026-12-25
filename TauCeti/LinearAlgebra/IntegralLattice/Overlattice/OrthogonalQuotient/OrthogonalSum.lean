@@ -8,53 +8,58 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Prod
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The comparison `A_(P ⊕ Q) ≅ (H⊥ / H) ⊥ (K⊥ / K)` for an orthogonal direct sum
+# The comparison $`A_{P \oplus Q} \cong (H\bot / H) \bot (K\bot / K)` for an orthogonal direct sum
 
-Let `L` and `M` be nondegenerate integral lattices in rational spaces `V` and `W`, and let
-`L ≤ P ≤ Lᵛ` and `M ≤ Q ≤ Mᵛ` be integral overlattices with subgroups `H = P / L ≤ A_L` and
-`K = Q / M ≤ A_M`. The assembled carrier `P ⊕ Q` is an integral overlattice of `L ⊥ M`, its
-subgroup is `H × K` under the canonical equivalence `A_(L ⊥ M) ≅ A_L ⊥ A_M`, and its discriminant
-bilinear module is therefore computed twice over:
+Let $`L` and $`M` be nondegenerate integral lattices in rational spaces $`V` and $`W`, and let
+$`L \le P \le L^v` and $`M \le Q \le M^v` be integral overlattices with subgroups
+$`H = P / L \le A_L` and $`K = Q / M \le A_M`. The assembled carrier $`P \oplus Q` is an integral
+overlattice of $`L \bot M`, its subgroup is $`H \times K` under the canonical equivalence
+$`A_{L \bot M} \cong A_L \bot A_M`, and its discriminant bilinear module is therefore computed twice
+over:
 
-```text
+```
 A_(P ⊕ Q) ≅ (H × K)⊥ / (H × K) ≅ (H⊥ / H) ⊥ (K⊥ / K).
 ```
 
-This file proves that the resulting comparison is componentwise: the composite isometry sends
-the class of a dual vector `y` of `P ⊕ Q` to the pair of the classes of its two components under
-the comparison isometries of `P` and of `Q`. Together with the naturality of that comparison
-under a lattice isometry, proved in
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear`, this is the
+This file proves that the resulting comparison is componentwise: the composite isometry sends the
+class of a dual vector $`y` of $`P \oplus Q` to the pair of the classes of its two components under
+the comparison isometries of $`P` and of $`Q`. Together with the naturality of that comparison under
+a lattice isometry, proved in
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear`, this is the
 functoriality package the gluing theory asks of the comparison isometry attached to an integral
 overlattice.
 
 For even lattices and even overlattices, the same construction and representative formula are
 also given for the discriminant quadratic modules.
 
-The two ingredients are the splitting of an orthogonal quotient of finite bilinear modules along
-a product subgroup, from
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Prod`, and the componentwise description
-of the intermediate-carrier correspondence, from
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Naturality` and
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`.
+The two ingredients are the splitting of an orthogonal quotient of finite bilinear modules along a
+product subgroup, from {module}`TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Prod`, and the
+componentwise description of the intermediate-carrier correspondence, from
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Naturality` and
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual`.
 
 ## Main declarations
 
-* `IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum`: the
-  isometry `A_(P ⊕ Q) ≅ (H⊥ / H) ⊥ (K⊥ / K)` obtained from the comparison of `P ⊕ Q` and the
-  splitting of the orthogonal quotient.
-* `IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum_mk`: it is
-  componentwise, that is, it agrees with the pair of the comparison isometries of `P` and
-  of `Q`.
-* `IntermediateCarrier.discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum` and its
-  `_mk` theorem: the corresponding componentwise comparison of discriminant quadratic modules.
+* {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum)}`IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum`:
+  the isometry $`A_{P \oplus Q} \cong (H\bot / H) \bot (K\bot / K)` obtained from the comparison of
+  $`P \oplus Q` and the splitting of the orthogonal quotient.
+* {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum_mk)}`IntermediateCarrier.discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum_mk`:
+  it is componentwise, that is, it agrees with the pair of the comparison isometries of $`P` and of
+  $`Q`.
+* {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum)}`IntermediateCarrier.discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum`
+  and its theorem
+  {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum_mk)}`IntermediateCarrier.discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum_mk`:
+  the corresponding componentwise comparison of discriminant quadratic modules.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -70,8 +75,8 @@ variable {P : L.IntermediateCarrier} {Q : M.IntermediateCarrier}
 
 namespace IntermediateCarrier
 
-/-- **The orthogonal-sum isometry of discriminant bilinear modules on a dual class.** The
-discriminant class in `A_(L ⊥ M)` of a dual vector of the assembled overlattice is the pair of the
+/-- *The orthogonal-sum isometry of discriminant bilinear modules on a dual class.* The discriminant
+class in $`A_{L \bot M}` of a dual vector of the assembled overlattice is the pair of the
 discriminant classes of its two components. -/
 theorem discriminantBilinearIsometryOrthogonalSum_dualClassHom (hP : IsIntegral P)
     (hQ : IsIntegral Q) (y : (hP.orthogonalSum hQ).toIntegralLattice.dualCarrier) :
@@ -126,12 +131,13 @@ private theorem discriminantBilinearOrthogonalQuotientProdStep_mk (hP : IsIntegr
   exact FiniteBilinearModule.Isometry.orthogonalQuotientEquiv_orthogonalQuotientMk
     (L.discriminantBilinearIsometryOrthogonalSum M) _ _
 
-/-- **The discriminant bilinear module of an assembled overlattice as an orthogonal direct sum of
-orthogonal quotients.** For integral overlattices `P` of `L` and `Q` of `M` with subgroups
-`H = P / L` and `K = Q / M`, the comparison isometry of the assembled overlattice, transported
-along `A_(L ⊥ M) ≅ A_L ⊥ A_M` and split along the product subgroup, is an isometry
+/-- *The discriminant bilinear module of an assembled overlattice as an orthogonal direct sum of
+orthogonal quotients.* For integral overlattices {lean}`P` of {lean}`L` and {lean}`Q` of {lean}`M`
+with subgroups $`H = P / L` and $`K = Q / M`, the comparison isometry of the assembled overlattice,
+transported along $`A_{L \bot M} \cong A_L \bot A_M` and split along the product subgroup, is an
+isometry
 
-```text
+```
 A_(P ⊕ Q) ≅ (H⊥ / H) ⊥ (K⊥ / K).
 ```
 -/
@@ -146,10 +152,10 @@ noncomputable def discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum
       (A := L.discriminantBilinearModule) (B := M.discriminantBilinearModule)
       (L.discriminantSubgroup P) (M.discriminantSubgroup Q))
 
-/-- **The comparison isometry `A_(P ⊕ Q) ≅ (H⊥ / H) ⊥ (K⊥ / K)` is componentwise.** The isometry
-attached to the assembled overlattice sends the class of a dual vector to the pair of the classes
-of its two components under the comparison isometries `A_P ≅ H⊥ / H` of `P` and
-`A_Q ≅ K⊥ / K` of `Q`. -/
+/-- *The comparison isometry $`A_{P \oplus Q} \cong (H\bot / H) \bot (K\bot / K)` is componentwise.*
+The isometry attached to the assembled overlattice sends the class of a dual vector to the pair of
+the classes of its two components under the comparison isometries $`A_P \cong H\bot / H` of
+{lean}`P` and $`A_Q \cong K\bot / K` of {lean}`Q`. -/
 theorem discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum_mk
     (hP : IsIntegral P) (hQ : IsIntegral Q)
     (y : (hP.orthogonalSum hQ).toIntegralLattice.dualCarrier) :
@@ -178,9 +184,9 @@ theorem discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum_mk
 
 /-! ## The quadratic comparison for even overlattices -/
 
-/-- **The discriminant quadratic module of an assembled even overlattice as an orthogonal direct
-sum of orthogonal quotients.** This is the even refinement of
-`discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum`. -/
+/-- *The discriminant quadratic module of an assembled even overlattice as an orthogonal direct
+sum of orthogonal quotients.* This is the even refinement of
+{name}`discriminantBilinearOrthogonalQuotientIsometryOrthogonalSum`. -/
 noncomputable def discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum
     (hL : L.IsEven) (hM : M.IsEven) (hP : IsEven P) (hQ : IsEven Q) :
     FiniteQuadraticModule.Isometry
@@ -208,7 +214,7 @@ noncomputable def discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum
       ((isEven_iff_isIsotropic_discriminantSubgroup hL P).mp hP)
       ((isEven_iff_isIsotropic_discriminantSubgroup hM Q).mp hQ))
 
-/-- **The quadratic comparison for an assembled even overlattice is componentwise.** It sends a
+/-- *The quadratic comparison for an assembled even overlattice is componentwise.* It sends a
 dual-vector class to the pair of its component classes under the two quadratic comparison
 isometries. -/
 theorem discriminantQuadraticOrthogonalQuotientIsometryOrthogonalSum_mk

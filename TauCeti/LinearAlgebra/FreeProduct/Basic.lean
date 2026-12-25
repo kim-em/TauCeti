@@ -7,29 +7,35 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.LinearAlgebra.FreeProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic universal-property API for algebraic free products
 
-This file supplements Mathlib's `LinearAlgebra.FreeProduct` with pointwise evaluation,
-extensionality, factor-generation, induction, and empty-index lemmas for unital `R`-algebras.
+This file supplements Mathlib's {name}`LinearAlgebra.FreeProduct` with pointwise evaluation,
+extensionality, factor-generation, induction, and empty-index lemmas for unital $`R`-algebras.
 
 ## Main definitions
 
-* `LinearAlgebra.FreeProduct.isEmptyAlgEquiv`: the unital algebraic free product over an empty index
-  type is canonically `R`-algebra isomorphic to `R`.
+* {forward}`LinearAlgebra.FreeProduct.isEmptyAlgEquiv`: the unital algebraic free product over an
+  empty index type is canonically $`R`-algebra isomorphic to $`R`.
 
 ## Main results
 
-* `LinearAlgebra.FreeProduct.algHom_ext`: algebra homomorphisms out of `FreeProduct R A` are
-  determined by their values on the canonical factor embeddings `LinearAlgebra.FreeProduct.ι`.
-* `LinearAlgebra.FreeProduct.lift_ι_apply`, `LinearAlgebra.FreeProduct.lift_comp`, and
-  `LinearAlgebra.FreeProduct.lift_ι`: pointwise evaluation and functoriality of
-  `LinearAlgebra.FreeProduct.lift`.
-* `LinearAlgebra.FreeProduct.iSup_range_ι` and `LinearAlgebra.FreeProduct.adjoin_iUnion_range_ι`:
-  the images of the canonical factor maps generate `FreeProduct R A` as a unital `R`-subalgebra.
-* `LinearAlgebra.FreeProduct.induction_on`: structural induction on `FreeProduct R A` from scalars
-  and factor images under addition and multiplication.
+* {forward}`LinearAlgebra.FreeProduct.algHom_ext`: algebra homomorphisms out of
+  $`\operatorname{FreeProduct}(R, A)` are determined by their values on the canonical factor
+  embeddings {name}`LinearAlgebra.FreeProduct.ι`.
+* {forward}`LinearAlgebra.FreeProduct.lift_ι_apply`, {forward}`LinearAlgebra.FreeProduct.lift_comp`,
+  and {forward}`LinearAlgebra.FreeProduct.lift_ι`: pointwise evaluation and functoriality of
+  {name}`LinearAlgebra.FreeProduct.lift`.
+* {forward}`LinearAlgebra.FreeProduct.iSup_range_ι` and
+  {forward}`LinearAlgebra.FreeProduct.adjoin_iUnion_range_ι`: the images of the canonical factor
+  maps generate {name}`LinearAlgebra.FreeProduct` of $`R` and $`A` as a unital $`R`-subalgebra.
+* {forward}`LinearAlgebra.FreeProduct.induction_on`: structural induction on
+  {name}`LinearAlgebra.FreeProduct` of $`R` and $`A` from scalars and factor images under addition
+  and multiplication.
 -/
 
 public section
@@ -39,8 +45,8 @@ namespace LinearAlgebra.FreeProduct
 variable {I : Type*} [DecidableEq I] (R : Type*) [CommSemiring R]
   (A : I → Type*) [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
 
-/-- Evaluating a lifted algebra homomorphism on an element of the `i`-th factor recovers the `i`-th
-prescribed map. -/
+/-- Evaluating a lifted algebra homomorphism on an element of the {lean}`i`-th factor recovers the
+{lean}`i`-th prescribed map. -/
 @[simp↓]
 theorem lift_ι_apply {B : Type*} [Semiring B] [Algebra R B]
     (maps : {i : I} → A i →ₐ[R] B) (i : I) (a : A i) :
@@ -51,7 +57,7 @@ section Ext
 
 variable {R A} {B : Type*} [Semiring B] [Algebra R B]
 
-/-- Algebra homomorphisms out of `FreeProduct R A` are determined by their restrictions to the
+/-- Algebra homomorphisms out of {lean}`FreeProduct R A` are determined by their restrictions to the
 factors. -/
 @[ext]
 theorem algHom_ext {f g : FreeProduct R A →ₐ[R] B}
@@ -91,7 +97,7 @@ theorem iSup_range_ι : (⨆ i, (ι R A i).range) = (⊤ : Subalgebra R (FreePro
   have hx : S.val (s x) = x := AlgHom.congr_fun hs x
   exact hx ▸ (s x).property
 
-/-- The union of the ranges of the factor maps generates `FreeProduct R A` over `R`. -/
+/-- The union of the ranges of the factor maps generates {lean}`FreeProduct R A` over {lean}`R`. -/
 theorem adjoin_iUnion_range_ι :
     Algebra.adjoin R (⋃ i, Set.range (ι R A i)) = (⊤ : Subalgebra R (FreeProduct R A)) := by
   rw [Algebra.adjoin_iUnion]
@@ -101,8 +107,9 @@ section Induction
 
 variable {R A}
 
-/-- Induction principle for `FreeProduct R A`: a property holding on scalars and on every factor
-image, and closed under addition and multiplication, holds everywhere on `FreeProduct R A`. -/
+/-- Induction principle for {lean}`FreeProduct R A`: a property holding on scalars and on every
+factor image, and closed under addition and multiplication, holds everywhere on
+{lean}`FreeProduct R A`. -/
 @[elab_as_elim]
 theorem induction_on {motive : FreeProduct R A → Prop} (x : FreeProduct R A)
     (algebraMap : ∀ r : R, motive (algebraMap R (FreeProduct R A) r))
@@ -124,7 +131,7 @@ theorem induction_on {motive : FreeProduct R A → Prop} (x : FreeProduct R A)
 end Induction
 
 /-- The unital algebraic free product over an empty index type is canonically isomorphic to the base
-semiring `R`. -/
+semiring {lean}`R`. -/
 noncomputable def isEmptyAlgEquiv [IsEmpty I] : FreeProduct R A ≃ₐ[R] R :=
   AlgEquiv.ofAlgHom
     (lift R A fun {i} ↦ isEmptyElim i)

@@ -8,29 +8,32 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.CosetMinimum
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight
 
+set_option doc.verso true
+
 /-!
 # The E₇ minuscule orbit in the literal dual lattice
 
 Pairing with the Bourbaki simple roots identifies the dual E₇ lattice with the integral weight
 lattice in fundamental-weight coordinates. Under this identification the existing 56-entry
-minuscule weight table gives distinct dual vectors, all in the discriminant class of `ϖ₇`, of
-squared norm `3/2`. They are therefore shortest representatives of the nonzero class.
+minuscule weight table gives distinct dual vectors, all in the discriminant class of $`\varpi_7`, of
+squared norm $`3/2`. They are therefore shortest representatives of the nonzero class.
 
 The realization commutes with simple reflections. The norm and discriminant-class equations
 follow along the reflection paths of the existing weight table, rather than a second enumeration.
-Negation preserves the realized family. Conversely every dual vector of squared norm `3/2`
-belongs to this family: positivity bounds its integral simple-root pairings by `-1` and `1`,
+Negation preserves the realized family. Conversely every dual vector of squared norm $`3/2`
+belongs to this family: positivity bounds its integral simple-root pairings by $`-1` and $`1`,
 and the inverse Cartan matrix reduces exhaustiveness to a checked finite calculation.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate VI.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate VI.
 
-The weight table and reflection paths are `TauCeti.DynkinType.e7MinusculeWeight` and
-`TauCeti.DynkinType.exists_e7MinusculeReflections_eq`. The dual-coordinate construction uses
-`IntegralLattice.dualPairingEquiv` and adapts the parallel E₆ realization by the Tau Ceti
-contributors in https://github.com/TauCetiProject/TauCeti/pull/30723.
+The weight table and reflection paths are {name}`TauCeti.DynkinType.e7MinusculeWeight` and
+{name}`TauCeti.DynkinType.exists_e7MinusculeReflections_eq`. The dual-coordinate construction uses
+{name (full := TauCeti.IntegralLattice.dualPairingEquiv)}`IntegralLattice.dualPairingEquiv` and
+adapts the parallel E₆ realization by the Tau Ceti contributors in
+https://github.com/TauCetiProject/TauCeti/pull/30723.
 -/
 
 public section
@@ -78,7 +81,7 @@ theorem typeE₇MinusculeDual_injective : Function.Injective typeE₇MinusculeDu
   apply e7MinusculeWeight_injective
   simpa only [typeE₇DualWeightEquiv_typeE₇MinusculeDual] using congrArg typeE₇DualWeightEquiv h
 
-/-- The highest table weight is the previously chosen dual representative `ϖ₇`. -/
+/-- The highest table weight is the previously chosen dual representative $`\varpi_7`. -/
 @[simp]
 theorem typeE₇MinusculeDual_zero : typeE₇MinusculeDual 0 = typeE₇MinusculeWeightDual := by
   apply typeE₇DualWeightEquiv.injective
@@ -149,7 +152,7 @@ private theorem minusculeDual_norm_and_class (a : Fin 56) :
       simpa only [List.foldl_append, List.foldl_cons, List.foldl_nil,
         norm_minusculeDual_reflection, mk_minusculeDual_reflection] using ih
 
-/-- Every realized minuscule weight has squared norm `3/2`. -/
+/-- Every realized minuscule weight has squared norm $`3/2`. -/
 @[simp]
 theorem form_typeE₇MinusculeDual_self (a : Fin 56) :
     typeE₇RootLattice.form (typeE₇MinusculeDual a) (typeE₇MinusculeDual a) = 3 / 2 :=
@@ -246,7 +249,7 @@ private theorem two_mul_norm_eq (x : typeE₇RootLattice.dualCarrier) :
   rw [e7Coordinates]
   ring
 
-/-- The 56 realized minuscule weights exhaust the dual vectors of squared norm `3/2`. -/
+/-- The 56 realized minuscule weights exhaust the dual vectors of squared norm $`3/2`. -/
 theorem form_self_eq_three_halves_iff_mem_range_typeE₇MinusculeDual
     (x : typeE₇RootLattice.dualCarrier) :
     typeE₇RootLattice.form x x = 3 / 2 ↔ x ∈ Set.range typeE₇MinusculeDual := by
@@ -264,7 +267,7 @@ theorem form_self_eq_three_halves_iff_mem_range_typeE₇MinusculeDual
   · rintro ⟨a, rfl⟩
     exact form_typeE₇MinusculeDual_self a
 
-/-- There are exactly 56 dual vectors of squared norm `3/2`, not just 56 known examples. -/
+/-- There are exactly 56 dual vectors of squared norm $`3/2`, not just 56 known examples. -/
 theorem ncard_form_self_eq_three_halves_typeE₇RootLattice :
     {x : typeE₇RootLattice.dualCarrier | typeE₇RootLattice.form x x = 3 / 2}.ncard = 56 := by
   simp only [form_self_eq_three_halves_iff_mem_range_typeE₇MinusculeDual, Set.ofPred_mem_eq]

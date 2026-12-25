@@ -15,48 +15,61 @@ import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.LinearAlgebra.Basis.Diagonal
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel integral lattices for ordered bilinear forms
 
-Given a finite linearly ordered sequence `v : ι → N` of vectors in a `ℤ`-module `N` equipped
-with an alternating bilinear form `ω`, the ordered form `ω.orderedForm v` restricts to a
-symmetric integral bilinear form on `ker V`, where `V = Fintype.linearCombination ℤ v`. Its
-rationalization `ω.orderedFormLattice hω v` is an integral lattice in `ℚ ⊗[ℤ] ker V`.
+Given a finite linearly ordered sequence $`v : \iota \to N` of vectors in a $`\mathbb{Z}`-module
+$`N` equipped with an alternating bilinear form $`\omega`, the ordered form
+{name}`LinearMap.BilinForm.orderedForm` of $`\omega` and $`v` restricts to a symmetric integral
+bilinear form on $`\ker V`, where $`V` is
+{name}`Fintype.linearCombination` over $`\mathbb{Z}` applied to $`v`. Its rationalization the
+lattice {name}`LinearMap.BilinForm.orderedFormLattice` built from $`\omega`, its alternation
+hypothesis hω, and $`v` is an integral lattice in $`\mathbb{Q} \otimes_{\mathbb{Z}} \ker V`.
 
 This file characterizes the ambient rational form, carrier, and carrier equivalence of
-`ω.orderedFormLattice hω v` and shows that its `ℤ`-rank equals that of `ker V`. Combining this
-equality with `Fintype.finrank_ker_linearCombination_of_span_baseChange` in
-`TauCeti.LinearAlgebra.Finsupp.LinearCombination.Ker` gives rank `#ι - 2` when `N` has rank two
-and the image of `v` spans `ℚ ⊗[ℤ] N` over `ℚ`.
+{name}`LinearMap.BilinForm.orderedFormLattice` and shows that its $`\mathbb{Z}`-rank equals that of
+$`\ker V`. Combining this equality with
+{name (scope := "TauCeti.LinearAlgebra.Finsupp.LinearCombination.Ker")}`Fintype.finrank_ker_linearCombination_of_span_baseChange`
+in {module -checked}`TauCeti.LinearAlgebra.Finsupp.LinearCombination.Ker` gives rank $`\#\iota - 2`
+when $`N` has rank two and the image of $`v` spans $`\mathbb{Q} \otimes_{\mathbb{Z}} N` over
+$`\mathbb{Q}`.
 
-Order-compatible index equivalences and cyclic rotations (`finRotate`) induce lattice isometries.
-The lattice is even whenever `N` has rank two, `ω` takes an odd value on a basis pair, and no
-`v i` is divisible by `2`.
+Order-compatible index equivalences and cyclic rotations ({name}`finRotate`) induce lattice
+isometries. The lattice is even whenever $`N` has rank two, $`\omega` takes an odd value on a basis
+pair, and no $`v(i)` is divisible by $`2`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.orderedFormLattice`: the integral lattice on `ker V` equipped with the
-  restricted ordered form.
-* `LinearMap.BilinForm.orderedFormLatticeCarrierEquiv`: the canonical identification of `ker V`
-  with the carrier of `orderedFormLattice`.
-* `LinearMap.BilinForm.orderedFormLatticeIsometryOfEquiv` and
-  `LinearMap.BilinForm.orderedFormLatticeIsometryOfFinRotate`: lattice isometries induced by
-  order-compatible index equivalences and cyclic rotations.
+* {forward}`LinearMap.BilinForm.orderedFormLattice`: the integral lattice on $`\ker V` equipped with
+  the restricted ordered form.
+* {forward}`LinearMap.BilinForm.orderedFormLatticeCarrierEquiv`: the canonical identification of
+  $`\ker V` with the carrier of
+  {forward (full := LinearMap.BilinForm.orderedFormLattice)}`orderedFormLattice`.
+* {forward}`LinearMap.BilinForm.orderedFormLatticeIsometryOfEquiv` and
+  {forward}`LinearMap.BilinForm.orderedFormLatticeIsometryOfFinRotate`: lattice isometries induced
+  by order-compatible index equivalences and cyclic rotations.
 
 ## Main results
 
-* `LinearMap.BilinForm.orderedFormLattice_form`, `LinearMap.BilinForm.orderedFormLattice_carrier`,
-  and `LinearMap.BilinForm.mem_orderedFormLattice_carrier_iff`: ambient rational form and carrier
-  characterization of `orderedFormLattice`.
-* `LinearMap.BilinForm.finrank_orderedFormLattice`: `ℤ`-rank of `orderedFormLattice`.
-* `LinearMap.BilinForm.even_orderedForm_self_of_mem_ker` and
-  `LinearMap.BilinForm.isEven_orderedFormLattice`: evenness of `orderedFormLattice` in rank two
-  for non-2-divisible rays.
+* {forward}`LinearMap.BilinForm.orderedFormLattice_form`,
+  {forward}`LinearMap.BilinForm.orderedFormLattice_carrier`, and
+  {forward}`LinearMap.BilinForm.mem_orderedFormLattice_carrier_iff`: ambient rational form and
+  carrier characterization of
+  {forward (full := LinearMap.BilinForm.orderedFormLattice)}`orderedFormLattice`.
+* {forward}`LinearMap.BilinForm.finrank_orderedFormLattice`: $`\mathbb{Z}`-rank of
+  {forward (full := LinearMap.BilinForm.orderedFormLattice)}`orderedFormLattice`.
+* {forward}`LinearMap.BilinForm.even_orderedForm_self_of_mem_ker` and
+  {forward}`LinearMap.BilinForm.isEven_orderedFormLattice`: evenness of
+  {forward (full := LinearMap.BilinForm.orderedFormLattice)}`orderedFormLattice` in rank two for
+  non-2-divisible rays.
 
 ## References
 
-* Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
+* Y. Mizuno, _q-Painlevé equations on cluster Poisson varieties via toric geometry_, Selecta Math.
   (N.S.) 30 (2024), article 19, Proposition 3.8.
 -/
 
@@ -68,30 +81,31 @@ namespace LinearMap.BilinForm
 
 variable {N : Type*} [AddCommGroup N] {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- The integral lattice on `ker (Fintype.linearCombination ℤ v)` equipped with the restricted
-ordered form, living in `ℚ ⊗[ℤ] ker V`. -/
+/-- The integral lattice on {lean}`ker (Fintype.linearCombination ℤ v)` equipped with the restricted
+ordered form, living in $`\mathbb{Q} \otimes_{\mathbb{Z}} \ker V`. -/
 noncomputable def orderedFormLattice (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt)
     (v : ι → N) :
     TauCeti.IntegralLattice (ℚ ⊗[ℤ] LinearMap.ker (Fintype.linearCombination ℤ v)) :=
   ofIntegralForm ((ω.orderedForm v).restrict (LinearMap.ker (Fintype.linearCombination ℤ v)))
     (isSymm_orderedForm_restrict_ker hω v)
 
-/-- The ambient rational form of `orderedFormLattice` is the base change to `ℚ` of the
-restricted ordered form. -/
+/-- The ambient rational form of {name}`orderedFormLattice` is the base change to $`\mathbb{Q}` of
+the restricted ordered form. -/
 @[simp]
 theorem orderedFormLattice_form (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt) (v : ι → N) :
     (ω.orderedFormLattice hω v).form =
       ((ω.orderedForm v).restrict (LinearMap.ker (Fintype.linearCombination ℤ v))).baseChange ℚ :=
   ofIntegralForm_form _ _
 
-/-- The carrier of `orderedFormLattice` is the range of the unit pure tensor map. -/
+/-- The carrier of {name}`orderedFormLattice` is the range of the unit pure tensor map. -/
 -- Leave membership normalization to the simp lemma `mem_orderedFormLattice_carrier_iff`.
 theorem orderedFormLattice_carrier (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt) (v : ι → N) :
     (ω.orderedFormLattice hω v).carrier =
       LinearMap.range (TensorProduct.mk ℤ ℚ (LinearMap.ker (Fintype.linearCombination ℤ v)) 1) :=
   ofIntegralForm_carrier _ _
 
-/-- The carrier of `orderedFormLattice` consists exactly of the unit pure tensors of `ker V`. -/
+/-- The carrier of {name}`orderedFormLattice` consists exactly of the unit pure tensors of
+$`\ker V`. -/
 @[simp]
 theorem mem_orderedFormLattice_carrier_iff (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt)
     (v : ι → N) (x : ℚ ⊗[ℤ] LinearMap.ker (Fintype.linearCombination ℤ v)) :
@@ -99,8 +113,8 @@ theorem mem_orderedFormLattice_carrier_iff (ω : LinearMap.BilinForm ℤ N) (hω
       ∃ m : LinearMap.ker (Fintype.linearCombination ℤ v), 1 ⊗ₜ[ℤ] m = x :=
   mem_ofIntegralForm_carrier_iff _ _ x
 
-/-- Canonical `ℤ`-linear equivalence identifying `ker V` with the carrier of
-`orderedFormLattice`. -/
+/-- Canonical $`\mathbb{Z}`-linear equivalence identifying $`\ker V` with the carrier of
+{name}`orderedFormLattice`. -/
 noncomputable def orderedFormLatticeCarrierEquiv (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt)
     (v : ι → N) :
     LinearMap.ker (Fintype.linearCombination ℤ v) ≃ₗ[ℤ] ω.orderedFormLattice hω v :=
@@ -137,7 +151,7 @@ theorem integralNorm_orderedFormLatticeCarrierEquiv (ω : LinearMap.BilinForm �
       ω.orderedForm v x.val x.val := by
   rw [integralNorm_apply, integralForm_orderedFormLatticeCarrierEquiv]
 
-/-- The `ℤ`-rank of `ω.orderedFormLattice hω v` equals the rank of `ker V`. -/
+/-- The $`\mathbb{Z}`-rank of {lean}`ω.orderedFormLattice hω v` equals the rank of $`\ker V`. -/
 theorem finrank_orderedFormLattice (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt) (v : ι → N) :
     Module.finrank ℤ (ω.orderedFormLattice hω v) =
       Module.finrank ℤ (LinearMap.ker (Fintype.linearCombination ℤ v)) :=
@@ -197,7 +211,7 @@ private theorem orderedFormLatticeIsometryAux_symm_apply {κ : Type*} [Fintype �
   apply EquivLike.injective (orderedFormLatticeIsometryAux ω hω v e hform)
   rw [Isometry.apply_symm_apply, orderedFormLatticeIsometryAux_apply, LinearEquiv.apply_symm_apply]
 
-/-- An index equivalence preserving the order of pairs with nonzero `ω`-pairing induces a
+/-- An index equivalence preserving the order of pairs with nonzero {lean}`ω`-pairing induces a
 lattice isometry between the corresponding ordered-form lattices. -/
 noncomputable def orderedFormLatticeIsometryOfEquiv {κ : Type*} [Fintype κ] [LinearOrder κ]
     (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt) (v : ι → N) (e : κ ≃ ι)
@@ -207,8 +221,8 @@ noncomputable def orderedFormLatticeIsometryOfEquiv {κ : Type*} [Fintype κ] [L
   orderedFormLatticeIsometryAux ω hω v e
     fun x y _ _ ↦ ω.orderedForm_comp_equiv v e he x y
 
-/-- A cyclic rotation `finRotate m ^ k` induces a lattice isometry between the ordered-form
-lattices on `Fin m`. -/
+/-- A cyclic rotation {lean}`finRotate m ^ k` induces a lattice isometry between the ordered-form
+lattices on {lean}`Fin m`. -/
 noncomputable def orderedFormLatticeIsometryOfFinRotate {m : ℕ} (ω : LinearMap.BilinForm ℤ N)
     (hω : ω.IsAlt) (v : Fin m → N) (k : ℕ) :
     TauCeti.IntegralLattice.Isometry (ω.orderedFormLattice hω (v ∘ ⇑(finRotate m ^ k)))
@@ -281,8 +295,9 @@ theorem orderedFormLatticeCarrierEquiv_symm_orderedFormLatticeIsometryOfFinRotat
       x.val ∘ ⇑(finRotate m ^ k).symm := by
   simp [orderedFormLatticeIsometryOfFinRotate, orderedFormLatticeIsometryAux]
 
-/-- On a rank-2 lattice `N` with an alternating form `ω` taking an odd value on a basis pair,
-if no `v i` is divisible by `2`, then `ω.orderedForm v x x` is even for every `x ∈ ker V`. -/
+/-- On a rank-2 lattice {lean}`N` with an alternating form {lean}`ω` taking an odd value on a basis
+pair, if no $`v(i)` is divisible by $`2`, then {lean}`ω.orderedForm v x x` is even for every
+$`x \in \ker V`. -/
 theorem even_orderedForm_self_of_mem_ker (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt)
     (e : Basis (Fin 2) ℤ N) (hodd : Odd (ω (e 0) (e 1))) {v : ι → N}
     (hv : ∀ i, ¬ ∃ w : N, 2 • w = v i) {x : ι → ℤ}
@@ -334,8 +349,8 @@ theorem even_orderedForm_self_of_mem_ker (ω : LinearMap.BilinForm ℤ N) (hω :
   simp_rw [Finset.sum_filter]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ by split_ifs <;> ring
 
-/-- Under the hypotheses of `even_orderedForm_self_of_mem_ker`, `ω.orderedFormLattice hω v` is
-an even integral lattice. -/
+/-- Under the hypotheses of {name}`even_orderedForm_self_of_mem_ker`,
+{lean}`ω.orderedFormLattice hω v` is an even integral lattice. -/
 theorem isEven_orderedFormLattice (ω : LinearMap.BilinForm ℤ N) (hω : ω.IsAlt)
     (e : Basis (Fin 2) ℤ N) (hodd : Odd (ω (e 0) (e 1))) {v : ι → N}
     (hv : ∀ i, ¬ ∃ w : N, 2 • w = v i) :

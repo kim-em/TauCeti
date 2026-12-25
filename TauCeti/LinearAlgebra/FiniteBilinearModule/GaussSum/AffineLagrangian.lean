@@ -7,20 +7,22 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
 
+set_option doc.verso true
+
 /-!
 # Gauss sums on a translate of a bilinear Lagrangian
 
-Let `H` be a Lagrangian for the polar pairing of a finite quadratic module. If the quadratic
-form is constant on `a + H`, its Gauss sum is `#H · expCircle (q(a))`. The subgroup need not
-be isotropic for the quadratic form. The phase on its translate records the characteristic
+Let $`H` be a Lagrangian for the polar pairing of a finite quadratic module. If the quadratic form
+is constant on $`a + H`, its Gauss sum is $`\#H \cdot \operatorname{expCircle}(q(a))`. The subgroup
+need not be isotropic for the quadratic form. The phase on its translate records the characteristic
 norm in the discriminant form of the even sublattice of an odd unimodular lattice.
 
 The character-averaging argument follows
-`TauCeti.FiniteQuadraticModule.gaussSum_restrict_orthogonalComplement`.
+{name}`TauCeti.FiniteQuadraticModule.gaussSum_restrict_orthogonalComplement`.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public section

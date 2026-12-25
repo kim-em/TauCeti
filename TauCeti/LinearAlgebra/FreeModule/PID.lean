@@ -14,31 +14,37 @@ import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.SetTheory.Cardinal.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules of free modules over principal ideal rings without zero divisors
 
 Every submodule of a free module over a principal ideal ring without zero divisors is free,
 without a finiteness hypothesis on the ambient module. The ring need not be commutative: as in
-`IsPrincipalIdealRing`, it suffices that every left ideal is principal. The construction
+{name}`IsPrincipalIdealRing`, it suffices that every left ideal is principal. The construction
 well-orders an ambient basis and chooses a pivot for each nonzero left ideal of possible leading
 coordinates. The pivots form a basis of the submodule by elimination of the greatest coordinate in
 the finite support of each vector.
 
-This is the arbitrary-rank form of Lang, *Algebra*, Chapter III, Theorem 7.1.  Mathlib's
-`Submodule.nonempty_basis_of_pid` is the finite-rank form.  A projective module embeds in a free
-module, so every submodule of a projective module is free as well
-(`Submodule.free_of_projective_of_isPrincipalIdealRing`), as is every module that injects into a
-projective module (`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`), and any
-middle term of an exact sequence `0 → M → N → P` with `M` free and `P` projective
-(`Function.Exact.free_of_injective_of_projective_of_isPrincipalIdealRing`). Over `ℤ`, every
-subgroup of a free abelian group is free (the instance `AddSubgroup.free_of_free`).
+This is the arbitrary-rank form of Lang, _Algebra_, Chapter III, Theorem 7.1. Mathlib's
+{name}`Submodule.nonempty_basis_of_pid` is the finite-rank form. A projective module embeds in a
+free module, so every submodule of a projective module is free as well
+({forward}`Submodule.free_of_projective_of_isPrincipalIdealRing`), as is every module that injects
+into a projective module
+({forward}`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`), and any middle term of
+an exact sequence $`0 \to M \to N \to P` with $`M` free and $`P` projective
+({forward}`Function.Exact.free_of_injective_of_projective_of_isPrincipalIdealRing`). Over
+$`\mathbb{Z}`, every subgroup of a free abelian group is free (the instance
+{forward}`AddSubgroup.free_of_free`).
 
-Over a commutative principal ideal ring, every submodule `N` of any module `M` also admits a
-linear functional `ϕ : M →ₗ[R] R` whose image `N.map ϕ` is greatest among all functional images
-`N.map ψ` (`Submodule.exists_forall_map_le`): any maximal functional image automatically contains
-every other functional image (`Submodule.map_le_of_maximal_map`). In particular, a generator of
-`N.map ϕ` is attained by `ϕ` on `N` and divides `ψ x` for every functional `ψ` and every `x ∈ N`.
+Over a commutative principal ideal ring, every submodule $`N` of any module $`M` also admits a
+linear functional $`\phi` from $`M` to $`R` whose image $`\phi(N)` is greatest among all functional
+images $`\psi(N)` ({forward}`Submodule.exists_forall_map_le`): any maximal functional image
+automatically contains every other functional image ({forward}`Submodule.map_le_of_maximal_map`). In
+particular, a generator of $`\phi(N)` is attained by $`\phi` on $`N` and divides $`\psi x` for every
+functional $`\psi` and every $`x \in N`.
 -/
 
 public section
@@ -148,9 +154,10 @@ end Module.Free
     (H : AddSubgroup G) : Module.Free ℤ H :=
   H.toIntSubmodule.free_of_isPrincipalIdealRing
 
-/-- Over a principal ideal ring without zero divisors, if `0 → M → N → P` is exact with `M` free
-and `P` projective, then `N` is free: the image of `N → P` is a submodule of `P`, hence free and
-projective, so the surjection `N → range g` splits and `N ≃ M × range g`. -/
+/-- Over a principal ideal ring without zero divisors, if $`0 \to M \to N \to P` is exact with
+{lean}`M` free and {lean}`P` projective, then {lean}`N` is free: the image of $`N \to P` is a
+submodule of {lean}`P`, hence free and projective, so the surjection {lean}`N → range g` splits and
+{lean}`N ≃ M × range g`. -/
 theorem Function.Exact.free_of_injective_of_projective_of_isPrincipalIdealRing
     {R M N P : Type*} [Ring R] [NoZeroDivisors R] [IsPrincipalIdealRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
@@ -169,9 +176,9 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [IsPrincipalIdealRing R] [AddCommGroup M] [Module R M]
 
-/-- Over a commutative principal ideal ring, a linear functional `ϕ : M →ₗ[R] R` whose image
-`N.map ϕ` is maximal among all functional images of `N` in fact attains the greatest such image:
-`N.map ψ ≤ N.map ϕ` for every `ψ : M →ₗ[R] R`. -/
+/-- Over a commutative principal ideal ring, a linear functional {lean}`ϕ : M →ₗ[R] R` whose image
+{lean}`N.map ϕ` is maximal among all functional images of {lean}`N` in fact attains the greatest
+such image: {lean}`N.map ψ ≤ N.map ϕ` for every {lean}`ψ : M →ₗ[R] R`. -/
 theorem map_le_of_maximal_map (N : Submodule R M) {ϕ : M →ₗ[R] R}
     (hϕ : ∀ ψ : M →ₗ[R] R, ¬N.map ϕ < N.map ψ) (ψ : M →ₗ[R] R) :
     N.map ψ ≤ N.map ϕ := by
@@ -208,8 +215,9 @@ theorem map_le_of_maximal_map (N : Submodule R M) {ϕ : M →ₗ[R] R}
     dvd_add hdvd_sub (dvd_mul_of_dvd_right hdvd_y q)
   rwa [sub_add_cancel] at hsum
 
-/-- Over a commutative principal ideal ring, every submodule `N` of a module `M` admits a linear
-functional `ϕ : M →ₗ[R] R` whose image `N.map ϕ` contains `N.map ψ` for every `ψ : M →ₗ[R] R`. -/
+/-- Over a commutative principal ideal ring, every submodule {lean}`N` of a module {lean}`M` admits
+a linear functional $`\phi` from $`M` to $`R` whose image $`\phi(N)` contains $`\psi(N)` for every
+$`R`-linear map $`\psi` from $`M` to $`R`. -/
 theorem exists_forall_map_le (N : Submodule R M) :
     ∃ ϕ : M →ₗ[R] R, ∀ ψ : M →ₗ[R] R, N.map ψ ≤ N.map ϕ := by
   obtain ⟨I, hI, hmax⟩ :=

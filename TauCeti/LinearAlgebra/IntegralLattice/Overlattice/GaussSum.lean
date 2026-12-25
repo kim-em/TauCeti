@@ -10,25 +10,27 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotie
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
 public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
 
+set_option doc.verso true
+
 /-!
 # Gauss sums of even overlattices
 
-For even nondegenerate lattices `L ≤ M` in the same rational quadratic space, the Gauss
-sums of their discriminant forms satisfy `G(q_L) = [M : L] G(q_M)`. Their Gauss-sum
-invariants are consequently equal. The discriminant form of `M` is the orthogonal
-quotient along the quadratic-isotropic subgroup `M / L`, so these are applications of
+For even nondegenerate lattices $`L \le M` in the same rational quadratic space, the Gauss
+sums of their discriminant forms satisfy $`G(q_L) = [M : L] G(q_M)`. Their Gauss-sum
+invariants are consequently equal. The discriminant form of $`M` is the orthogonal
+quotient along the quadratic-isotropic subgroup $`M / L`, so these are applications of
 isotropic reduction to the canonical discriminant modules.
 
 The invariance permits comparisons of discriminant Gauss sums through even overlattices
 without changing the rational quadratic space, as needed when comparing them to signature.
 Read from the other side, it says that restricting an even lattice to a full sublattice
-(`TauCeti.IntegralLattice.restrictFull`) does not change the Gauss-sum invariant.
+({name}`TauCeti.IntegralLattice.restrictFull`) does not change the Gauss-sum invariant.
 No definiteness hypothesis is required.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public section

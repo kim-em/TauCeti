@@ -12,53 +12,57 @@ import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.LinearAlgebra.End.LocallyNilpotent
 import TauCeti.LinearAlgebra.Semisimple
 import TauCeti.LinearAlgebra.Submodule.DirectedUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan–Chevalley decomposition of locally finite endomorphisms
 
-An endomorphism `f` of a vector space `V`, not assumed finite-dimensional, is *locally finite* when
-every vector lies in a finite-dimensional `f`-stable subspace; this is
-`Module.End.IsLocallyFinite f ⊥`. Translations of the coordinate ring of an affine group, and more
-generally the action of a point on any comodule, are of this kind.
+An endomorphism $`f` of a vector space $`V`, not assumed finite-dimensional, is _locally finite_
+when every vector lies in a finite-dimensional $`f`-stable subspace; this is
+{name}`Module.End.IsLocallyFinite` applied to $`f` and $`\bot`. Translations of the coordinate ring
+of an affine group, and more generally the action of a point on any comodule, are of this kind.
 
-Over a perfect field, a locally finite endomorphism is uniquely the sum `f = n + s` of a locally
-nilpotent endomorphism `n` and a semisimple endomorphism `s` that commute, and a locally finite
-automorphism is uniquely the product `g = s * u` of a semisimple automorphism `s` and a locally
-unipotent automorphism `u` that commute. Here `n` is *locally nilpotent* when every vector is
-killed by a power of `n`, and `u` is *locally unipotent* when `u - 1` is locally nilpotent; these
-are written out as `∀ v, ∃ k, (n ^ k) v = 0`. Semisimplicity is Mathlib's
-`Module.End.IsSemisimple`, which makes sense in any dimension: a semisimple endomorphism of a
+Over a perfect field, a locally finite endomorphism is uniquely the sum $`f = n + s` of a locally
+nilpotent endomorphism $`n` and a semisimple endomorphism $`s` that commute, and a locally finite
+automorphism is uniquely the product $`g = s \cdot u` of a semisimple automorphism $`s` and a
+locally unipotent automorphism $`u` that commute. Here $`n` is _locally nilpotent_ when every vector
+is killed by a power of $`n`, and $`u` is _locally unipotent_ when $`u - 1` is locally nilpotent;
+these are written out as $`\forall v, \exists k, n^k(v) = 0`. Semisimplicity is Mathlib's
+{name}`Module.End.IsSemisimple`, which makes sense in any dimension: a semisimple endomorphism of a
 vector space is automatically locally finite, and a locally finite endomorphism is semisimple
 exactly when it is semisimple on every finite-dimensional stable subspace
-(`Module.End.isSemisimple_iff_isLocallyFinite_and_isFinitelySemisimple`).
+({name}`Module.End.isSemisimple_iff_isLocallyFinite_and_isFinitelySemisimple`).
 
 The two parts are built by gluing the finite-dimensional decompositions. On a finite-dimensional
-stable subspace `W` the semisimple part of `f` is a polynomial in `f`, and the polynomials attached
-to two such subspaces define the same map on their intersection. Consequently every `f`-stable
-subspace is stable under both parts, and on a finite-dimensional stable subspace the parts restrict
-to the Jordan–Chevalley parts of the restriction of `f`.
+stable subspace $`W` the semisimple part of $`f` is a polynomial in $`f`, and the polynomials
+attached to two such subspaces define the same map on their intersection. Consequently every
+$`f`-stable subspace is stable under both parts, and on a finite-dimensional stable subspace the
+parts restrict to the Jordan–Chevalley parts of the restriction of $`f`.
 
 ## Main results
 
-* `Module.End.IsLocallyFinite.exists_locallyNilpotent_isSemisimple`,
-  `Module.End.locallyNilpotent_isSemisimple_unique`: existence and uniqueness of the additive
-  decomposition of a locally finite endomorphism over a perfect field.
-* `Module.End.IsSemisimple.mem_invtSubmodule_of_mem_add`,
-  `Module.End.mem_invtSubmodule_of_mem_add_isSemisimple`: every subspace stable under `n + s` is
-  stable under `s` and under `n`.
-* `LinearMap.GeneralLinearGroup.exists_isSemisimple_locallyUnipotent`,
-  `LinearMap.GeneralLinearGroup.isSemisimple_locallyUnipotent_unique`: existence and uniqueness of
-  the multiplicative decomposition of a locally finite automorphism over a perfect field.
-* `LinearMap.GeneralLinearGroup.coe_semisimplePart_apply_of_eq_mul`,
-  `LinearMap.GeneralLinearGroup.coe_unipotentPart_apply_of_eq_mul`: on a finite-dimensional stable
-  subspace, the two factors restrict to the multiplicative Jordan–Chevalley parts of the
+* {forward}`Module.End.IsLocallyFinite.exists_locallyNilpotent_isSemisimple`,
+  {forward}`Module.End.locallyNilpotent_isSemisimple_unique`: existence and uniqueness of the
+  additive decomposition of a locally finite endomorphism over a perfect field.
+* {forward}`Module.End.IsSemisimple.mem_invtSubmodule_of_mem_add`,
+  {forward}`Module.End.mem_invtSubmodule_of_mem_add_isSemisimple`: every subspace stable under
+  $`n + s` is stable under $`s` and under $`n`.
+* {forward}`LinearMap.GeneralLinearGroup.exists_isSemisimple_locallyUnipotent`,
+  {forward}`LinearMap.GeneralLinearGroup.isSemisimple_locallyUnipotent_unique`: existence and
+  uniqueness of the multiplicative decomposition of a locally finite automorphism over a perfect
+  field.
+* {forward}`LinearMap.GeneralLinearGroup.coe_semisimplePart_apply_of_eq_mul`,
+  {forward}`LinearMap.GeneralLinearGroup.coe_unipotentPart_apply_of_eq_mul`: on a finite-dimensional
+  stable subspace, the two factors restrict to the multiplicative Jordan–Chevalley parts of the
   restricted automorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 9.17 and the discussion preceding it.
-* A. Borel, *Linear Algebraic Groups* (1991), §4.3.
-* `Mathlib.LinearAlgebra.JordanChevalley`, whose finite-dimensional existence and uniqueness
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 9.17 and the discussion preceding it.
+* A. Borel, _Linear Algebraic Groups_ (1991), §4.3.
+* {module}`Mathlib.LinearAlgebra.JordanChevalley`, whose finite-dimensional existence and uniqueness
   theorems are glued here.
 -/
 
@@ -72,8 +76,9 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {f : End K V}
 
 /-! ### Polynomials computing the semisimple part on a stable subspace -/
 
-/-- The polynomial `p` computes the semisimple part of `f` on the subspace `W`: on `W`, the
-endomorphism `p(f)` is killed by a squarefree polynomial and `f - p(f)` is nilpotent. -/
+/-- The polynomial {lean}`p` computes the semisimple part of {lean}`f` on the subspace {lean}`W`: on
+{lean}`W`, the endomorphism $`p(f)` is killed by a squarefree polynomial and $`f - p(f)` is
+nilpotent. -/
 private def IsJordanPolynomialOn (f : End K V) (W : Submodule K V) (p : K[X]) : Prop :=
   (∃ q : K[X], Squarefree q ∧ ∀ w ∈ W, aeval f (q.comp p) w = 0) ∧
     ∃ k : ℕ, ∀ w ∈ W, aeval f ((X - p) ^ k) w = 0
@@ -92,7 +97,7 @@ private theorem IsJordanPolynomialOn.isSemisimple_restrict {W : Submodule K V} {
   rw [← aeval_comp, coe_aeval_restrict_apply, hqW w w.property, LinearMap.zero_apply,
     Submodule.coe_zero]
 
-/-- On a stable subspace, a Jordan polynomial differs from `f` by a nilpotent endomorphism. -/
+/-- On a stable subspace, a Jordan polynomial differs from {lean}`f` by a nilpotent endomorphism. -/
 private theorem IsJordanPolynomialOn.isNilpotent_restrict {W : Submodule K V} {p : K[X]}
     (h : IsJordanPolynomialOn f W p) (hW : ∀ x ∈ W, f x ∈ W) :
     IsNilpotent (f.restrict hW - aeval (f.restrict hW) p) := by
@@ -122,7 +127,7 @@ private theorem exists_isJordanPolynomialOn [PerfectField K] {W : Submodule K V}
       Submodule.coe_zero]
 
 /-- On a finite-dimensional stable subspace, the semisimple part of any Jordan–Chevalley
-decomposition of the restriction of `f` is the value of a Jordan polynomial. -/
+decomposition of the restriction of {lean}`f` is the value of a Jordan polynomial. -/
 private theorem IsJordanPolynomialOn.eq_aeval_restrict [PerfectField K] {W : Submodule K V}
     {p : K[X]} (h : IsJordanPolynomialOn f W p) (hW : ∀ x ∈ W, f x ∈ W) [FiniteDimensional K W]
     {n s : End K W} (hn : IsNilpotent n) (hs : s.IsSemisimple) (hc : Commute n s)
@@ -162,8 +167,9 @@ private theorem IsLocallyFinite.exists_isJordanPolynomialOn [PerfectField K]
   obtain ⟨p, hp⟩ := Module.End.exists_isJordanPolynomialOn hW'
   exact ⟨W, p, hW', hWfg, hNW, hp⟩
 
-/-- The endomorphism `s` is computed by the Jordan polynomial of `f` on every finite-dimensional
-`f`-stable subspace. This characterises the semisimple part of a locally finite `f`. -/
+/-- The endomorphism {lean}`s` is computed by the Jordan polynomial of {lean}`f` on every
+finite-dimensional {lean}`f`-stable subspace. This characterises the semisimple part of a locally
+finite {lean}`f`. -/
 private def IsGluedSemisimplePart (f s : End K V) : Prop :=
   ∀ (W : Submodule K V) (p : K[X]), (∀ x ∈ W, f x ∈ W) → W.FG → IsJordanPolynomialOn f W p →
     ∀ w ∈ W, s w = aeval f p w
@@ -208,7 +214,7 @@ private theorem IsGluedSemisimplePart.exists_aeval_apply_eq (hs : IsGluedSemisim
   obtain ⟨W, p, hW, hWfg, hNW, hp⟩ := hf.exists_isJordanPolynomialOn hN
   exact ⟨W, p, hW, hNW, hp, hs W p hW hWfg hp⟩
 
-/-- A glued semisimple part preserves every `f`-stable subspace. -/
+/-- A glued semisimple part preserves every {lean}`f`-stable subspace. -/
 private theorem IsGluedSemisimplePart.apply_mem (hs : IsGluedSemisimplePart f s)
     (hf : f.IsLocallyFinite ⊥) {U : Submodule K V} (hU : ∀ x ∈ U, f x ∈ U) {u : V}
     (hu : u ∈ U) : s u ∈ U := by
@@ -216,7 +222,7 @@ private theorem IsGluedSemisimplePart.apply_mem (hs : IsGluedSemisimplePart f s)
   rw [hsW u (hNW (Submodule.mem_span_singleton_self u))]
   exact aeval_apply_smul_mem_of_le_comap hu p f hU
 
-/-- A glued semisimple part commutes with `f`. -/
+/-- A glued semisimple part commutes with {lean}`f`. -/
 private theorem IsGluedSemisimplePart.commute (hs : IsGluedSemisimplePart f s)
     (hf : f.IsLocallyFinite ⊥) : Commute f s := LinearMap.ext fun v ↦ by
   obtain ⟨W, p, hW, hNW, -, hsW⟩ := hs.exists_aeval_apply_eq hf (Submodule.fg_span_singleton v)
@@ -227,7 +233,7 @@ private theorem IsGluedSemisimplePart.commute (hs : IsGluedSemisimplePart f s)
     ← mul_apply_eq_comp, ← mul_apply_eq_comp, hXp.eq]
 
 /-- A glued semisimple part is semisimple: it is semisimple on the finite-dimensional
-`f`-stable subspaces, which cover the space. -/
+{lean}`f`-stable subspaces, which cover the space. -/
 private theorem IsGluedSemisimplePart.isSemisimple (hs : IsGluedSemisimplePart f s)
     (hf : f.IsLocallyFinite ⊥) : s.IsSemisimple :=
   isSemisimple_of_forall_exists_isSemisimple_restrict fun v ↦ by
@@ -240,7 +246,7 @@ private theorem IsGluedSemisimplePart.isSemisimple (hs : IsGluedSemisimplePart f
       hNW (Submodule.mem_span_singleton_self v), ?_⟩
     exact hres ▸ hp.isSemisimple_restrict hW
 
-/-- The difference of `f` and a glued semisimple part is locally nilpotent. -/
+/-- The difference of {lean}`f` and a glued semisimple part is locally nilpotent. -/
 private theorem IsGluedSemisimplePart.exists_pow_sub_apply_eq_zero
     (hs : IsGluedSemisimplePart f s) (hf : f.IsLocallyFinite ⊥) (v : V) :
     ∃ k : ℕ, ((f - s) ^ k) v = 0 := by
@@ -259,7 +265,7 @@ private theorem IsGluedSemisimplePart.exists_pow_sub_apply_eq_zero
 
 /-! ### The additive decomposition -/
 
-/-- **Jordan–Chevalley decomposition of a locally finite endomorphism.** Over a perfect field, a
+/-- *Jordan–Chevalley decomposition of a locally finite endomorphism.* Over a perfect field, a
 locally finite endomorphism of a vector space, not necessarily finite-dimensional, is the sum of a
 locally nilpotent endomorphism and a semisimple endomorphism which commute. -/
 theorem IsLocallyFinite.exists_locallyNilpotent_isSemisimple (hf : f.IsLocallyFinite ⊥) :
@@ -276,9 +282,9 @@ theorem isLocallyFinite_add_of_locallyNilpotent_of_isSemisimple {n s : End K V}
     (n + s).IsLocallyFinite ⊥ :=
   (isLocallyFinite_of_forall_exists_pow_apply_eq_zero hn).add hc hs.isLocallyFinite
 
-/-- On a finite-dimensional subspace stable under a locally nilpotent endomorphism `n` and a
-semisimple endomorphism `s` which commute, the restriction of `s` is the semisimple part of any
-Jordan–Chevalley decomposition of the restriction of `n + s`. -/
+/-- On a finite-dimensional subspace stable under a locally nilpotent endomorphism {lean}`n` and a
+semisimple endomorphism {lean}`s` which commute, the restriction of {lean}`s` is the semisimple part
+of any Jordan–Chevalley decomposition of the restriction of $`n + s`. -/
 private theorem restrict_eq_of_add_eq_restrict {n s : End K V}
     (hn : ∀ v, ∃ k : ℕ, (n ^ k) v = 0) (hs : s.IsSemisimple) (hc : Commute n s)
     {W : Submodule K V} [FiniteDimensional K W] (hWn : ∀ x ∈ W, n x ∈ W)
@@ -319,9 +325,9 @@ private theorem isGluedSemisimplePart_of_add {n s : End K V}
   rw [hsw]
   exact hp'.aeval_apply_eq hp hU hW (hWU hw) hw
 
-/-- **Uniqueness of the Jordan–Chevalley decomposition of a locally finite endomorphism.** If
-`n₁ + s₁ = n₂ + s₂` with `nᵢ` locally nilpotent, `sᵢ` semisimple, and `nᵢ`, `sᵢ` commuting, then
-`n₁ = n₂` and `s₁ = s₂`. -/
+/-- *Uniqueness of the Jordan–Chevalley decomposition of a locally finite endomorphism.* If
+$`n_1 + s_1 = n_2 + s_2` with $`n_i` locally nilpotent, $`s_i` semisimple, and $`n_i`, $`s_i`
+commuting, then $`n_1 = n_2` and $`s_1 = s_2`. -/
 theorem locallyNilpotent_isSemisimple_unique {n₁ s₁ n₂ s₂ : End K V}
     (hn₁ : ∀ v, ∃ k : ℕ, (n₁ ^ k) v = 0) (hs₁ : s₁.IsSemisimple)
     (hn₂ : ∀ v, ∃ k : ℕ, (n₂ ^ k) v = 0) (hs₂ : s₂.IsSemisimple)
@@ -339,8 +345,8 @@ theorem locallyNilpotent_isSemisimple_unique {n₁ s₁ n₂ s₂ : End K V}
   subst hs
   exact ⟨add_right_cancel h, rfl⟩
 
-/-- A subspace stable under the sum of a locally nilpotent endomorphism `n` and a semisimple
-endomorphism `s` which commute is stable under `s`. -/
+/-- A subspace stable under the sum of a locally nilpotent endomorphism {lean}`n` and a semisimple
+endomorphism {lean}`s` which commute is stable under {lean}`s`. -/
 theorem IsSemisimple.mem_invtSubmodule_of_mem_add {n s : End K V} (hs : s.IsSemisimple)
     (hn : ∀ v, ∃ k : ℕ, (n ^ k) v = 0) (hc : Commute n s) {W : Submodule K V}
     (hW : W ∈ (n + s).invtSubmodule) : W ∈ s.invtSubmodule :=
@@ -349,8 +355,8 @@ theorem IsSemisimple.mem_invtSubmodule_of_mem_add {n s : End K V} (hs : s.IsSemi
       (isLocallyFinite_add_of_locallyNilpotent_of_isSemisimple hn hs hc)
       ((mem_invtSubmodule_iff_forall_mem_of_mem _).1 hW) hx
 
-/-- A subspace stable under the sum of a locally nilpotent endomorphism `n` and a semisimple
-endomorphism `s` which commute is stable under `n`. -/
+/-- A subspace stable under the sum of a locally nilpotent endomorphism {lean}`n` and a semisimple
+endomorphism {lean}`s` which commute is stable under {lean}`n`. -/
 theorem mem_invtSubmodule_of_mem_add_isSemisimple {n s : End K V}
     (hn : ∀ v, ∃ k : ℕ, (n ^ k) v = 0) (hs : s.IsSemisimple) (hc : Commute n s)
     {W : Submodule K V} (hW : W ∈ (n + s).invtSubmodule) : W ∈ n.invtSubmodule := by
@@ -368,8 +374,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 /-! ### The multiplicative decomposition -/
 
-/-- For commuting automorphisms `s` and `u` with `u` locally unipotent, the additive nilpotent
-part `s * (u - 1)` of the product `s * u` is locally nilpotent. -/
+/-- For commuting automorphisms {lean}`s` and {lean}`u` with {lean}`u` locally unipotent, the
+additive nilpotent part $`s \cdot (u - 1)` of the product $`s \cdot u` is locally nilpotent. -/
 private theorem exists_pow_additiveNilpotentPart_apply_eq_zero {s u : GeneralLinearGroup K V}
     (hu : ∀ v, ∃ k : ℕ, (((u : End K V) - 1) ^ k) v = 0) (hc : Commute s u) (v : V) :
     ∃ k : ℕ, ((additiveNilpotentPart s u) ^ k) v = 0 :=
@@ -377,7 +383,7 @@ private theorem exists_pow_additiveNilpotentPart_apply_eq_zero {s u : GeneralLin
 
 variable [PerfectField K]
 
-/-- **Multiplicative Jordan–Chevalley decomposition of a locally finite automorphism.** Over a
+/-- *Multiplicative Jordan–Chevalley decomposition of a locally finite automorphism.* Over a
 perfect field, a locally finite automorphism of a vector space, not necessarily
 finite-dimensional, is the product of a semisimple automorphism and a locally unipotent
 automorphism which commute. -/
@@ -404,8 +410,8 @@ theorem exists_isSemisimple_locallyUnipotent (g : GeneralLinearGroup K V)
   rw [hu]
   exact exists_pow_mul_apply_eq_zero_of_commute hc.symm.units_inv_left hn v
 
-/-- **Uniqueness of the multiplicative Jordan–Chevalley decomposition of a locally finite
-automorphism.** Two commuting factorizations of the same automorphism into a semisimple and a
+/-- *Uniqueness of the multiplicative Jordan–Chevalley decomposition of a locally finite
+automorphism.* Two commuting factorizations of the same automorphism into a semisimple and a
 locally unipotent automorphism have the same factors. -/
 theorem isSemisimple_locallyUnipotent_unique {s₁ u₁ s₂ u₂ : GeneralLinearGroup K V}
     (hs₁ : IsSemisimple s₁) (hu₁ : ∀ v, ∃ k : ℕ, (((u₁ : End K V) - 1) ^ k) v = 0)
@@ -420,10 +426,11 @@ theorem isSemisimple_locallyUnipotent_unique {s₁ u₁ s₂ u₂ : GeneralLinea
   subst hs
   exact ⟨rfl, mul_left_cancel h⟩
 
-/-- **The Jordan–Chevalley decomposition is compatible with finite-dimensional stable
-subspaces.** Let `s` and `u` be commuting automorphisms, `s` semisimple and `u` locally
-unipotent, and let `gW` be the automorphism induced by `s * u` on a finite-dimensional stable
-subspace `W`. Then the semisimple part of `gW` is the restriction of `s`. -/
+/-- *The Jordan–Chevalley decomposition is compatible with finite-dimensional stable subspaces.* Let
+{lean}`s` and {lean}`u` be commuting automorphisms, {lean}`s` semisimple and {lean}`u` locally
+unipotent, and let {lean}`gW` be the automorphism induced by $`s \cdot u` on a finite-dimensional
+stable subspace {lean}`W`. Then the semisimple part of {lean}`gW` is the restriction of {lean}`s`.
+-/
 theorem coe_semisimplePart_apply_of_eq_mul {s u : GeneralLinearGroup K V} (hs : IsSemisimple s)
     (hu : ∀ v, ∃ k : ℕ, (((u : End K V) - 1) ^ k) v = 0) (hc : Commute s u)
     {W : Submodule K V} [FiniteDimensional K W] (gW : GeneralLinearGroup K W)
@@ -454,10 +461,10 @@ theorem coe_semisimplePart_apply_of_eq_mul {s u : GeneralLinearGroup K V} (hs : 
   simpa only [LinearMap.coe_restrict_apply] using
     (congrArg (fun g : End K W ↦ (g w : V)) key).symm
 
-/-- **The Jordan–Chevalley decomposition is compatible with finite-dimensional stable
-subspaces.** Let `s` and `u` be commuting automorphisms, `s` semisimple and `u` locally
-unipotent, and let `gW` be the automorphism induced by `s * u` on a finite-dimensional stable
-subspace `W`. Then the unipotent part of `gW` is the restriction of `u`. -/
+/-- *The Jordan–Chevalley decomposition is compatible with finite-dimensional stable subspaces.* Let
+{lean}`s` and {lean}`u` be commuting automorphisms, {lean}`s` semisimple and {lean}`u` locally
+unipotent, and let {lean}`gW` be the automorphism induced by $`s \cdot u` on a finite-dimensional
+stable subspace {lean}`W`. Then the unipotent part of {lean}`gW` is the restriction of {lean}`u`. -/
 theorem coe_unipotentPart_apply_of_eq_mul {s u : GeneralLinearGroup K V} (hs : IsSemisimple s)
     (hu : ∀ v, ∃ k : ℕ, (((u : End K V) - 1) ^ k) v = 0) (hc : Commute s u)
     {W : Submodule K V} [FiniteDimensional K W] (gW : GeneralLinearGroup K W)

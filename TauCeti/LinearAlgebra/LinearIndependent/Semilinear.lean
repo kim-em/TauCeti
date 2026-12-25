@@ -11,52 +11,61 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence over a fixed field
 
-Let `σ` be an endomorphism of a field `E` whose fixed elements all come from a field `F`
-(for instance the fixed field of a field automorphism). Suppose a family `v` in an `E`-module
-`M` lies in the equalizer of a `σ`-semilinear map `P : M → N` and an injective `E`-linear map
-`Q : M → N`. Then `v` is linearly independent over `E` as soon as it is linearly independent
-over `F`: `LinearIndependent.extend_scalars_of_semilinear_eq`.
+Let $`\sigma` be an endomorphism of a field $`E` whose fixed elements all come from a field $`F`
+(for instance the fixed field of a field automorphism). Suppose a family $`v` in an $`E`-module $`M`
+lies in the equalizer of a $`\sigma`-semilinear map $`P : M \to N` and an injective $`E`-linear map
+$`Q : M \to N`. Then $`v` is linearly independent over $`E` as soon as it is linearly independent
+over $`F`: {forward}`LinearIndependent.extend_scalars_of_semilinear_eq`.
 
-Taking `P` to be a `σ`-semilinear endomorphism of `M` and `Q` the identity recovers the
-injectivity half of Galois descent for vector spaces (Speiser's lemma): vectors fixed by `P`
-that are linearly independent over `F` stay linearly independent over `E`. The equalizer
-form also covers `E`-linear maps `f : V → W` intertwining a surjective `σ`-semilinear map `φ`
-of `V` with a `σ`-semilinear map `ψ` of `W` (`f ∘ φ = ψ ∘ f`), taking `P g = ψ ∘ g` and
-`Q g = g ∘ φ`: `TauCeti.linearIndependent_of_intertwining`. Hence an `F`-subspace of such
-intertwiners has dimension at most `dim_E V · dim_E W` (`TauCeti.rank_le_of_intertwining`).
-These two results generalize the argument of Lawrence–Venkatesh, Lemma 2.1, from endomorphisms
-commuting with a Frobenius to intertwiners between two semilinear maps.
+Taking $`P` to be a $`\sigma`-semilinear endomorphism of $`M` and $`Q` the identity recovers the
+injectivity half of Galois descent for vector spaces (Speiser's lemma): vectors fixed by $`P` that
+are linearly independent over $`F` stay linearly independent over $`E`. The equalizer form also
+covers $`E`-linear maps $`f : V \to W` intertwining a surjective $`\sigma`-semilinear map $`\varphi`
+of $`V` with a $`\sigma`-semilinear map $`\psi` of $`W` ($`f \circ \varphi = \psi \circ f`), taking
+$`P g = \psi \circ g` and $`Q g = g \circ \varphi`:
+{forward}`TauCeti.linearIndependent_of_intertwining`. Hence an $`F`-subspace of such intertwiners
+has dimension at most $`\dim_E V \cdot \dim_E W` ({forward}`TauCeti.rank_le_of_intertwining`). These
+two results generalize the argument of Lawrence–Venkatesh, Lemma 2.1, from endomorphisms commuting
+with a Frobenius to intertwiners between two semilinear maps.
 
-The proof is the minimal-relation argument of Artin's proof of Dedekind's independence of
-characters (Mathlib's `linearIndependent_monoidHom`), also used by Mathlib for
-`FixedPoints.linearIndependent_smul_of_linearIndependent`. We also show that if a finite
-`C`-linearly independent family of semilinear maps `v : ι → (T →ₛₗ[σ] C)` and a linear
-combination `u = ∑ k, a k • v k` both transform equivariantly under a surjective map `ρ` and
-a ring endomorphism `σC` with the same twist `χ`, then every coefficient `a k` is fixed by
-`σC` (`LinearIndependent.map_coeff_eq_of_equivariant`).
+The proof is the minimal-relation argument of Artin's proof of Dedekind's independence of characters
+(Mathlib's {name}`linearIndependent_monoidHom`), also used by Mathlib for
+{name (scope := "Mathlib.FieldTheory.Fixed")}`FixedPoints.linearIndependent_smul_of_linearIndependent`.
+We also show that if a finite $`C`-linearly independent family of semilinear maps $`v` indexed by
+$`\iota`, each $`v(i)` a $`\sigma`-semilinear map from $`T` to $`C` and a linear combination
+$`u = \sum_k a(k) \cdot v(k)` both transform equivariantly under a surjective map $`\rho` and a ring
+endomorphism $`\sigma_C` with the same twist $`\chi`, then every coefficient $`a(k)` is fixed by
+$`\sigma_C` ({forward}`LinearIndependent.map_coeff_eq_of_equivariant`).
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §2.1, Lemma 2.1.
-* `LinearIndependent.map_coeff_eq_of_equivariant` is adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/PadicHodge/Kisin/Modules.lean`
-  (`exists_span_formsOfType_mod_pred`).
+* {forward}`LinearIndependent.map_coeff_eq_of_equivariant` is adapted from grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Kisin/Modules.lean][Modules] (the source's auxiliary lemma).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Modules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Modules.lean
 -/
 
 public section
 
 open Finsupp
 
-/-- **Descent of linear independence.** Let `σ` be an endomorphism of `E` whose fixed elements lie
-in `F`, `P` a `σ`-semilinear map and `Q` an injective `E`-linear map with the same domain and
-codomain. A family on which `P` and `Q` agree is linearly independent over `E` as soon as it is
-linearly independent over `F`. -/
+/-- *Descent of linear independence.* Let {lean}`σ` be an endomorphism of {lean}`E` whose fixed
+elements lie in {lean}`F`, {lean}`P` a {lean}`σ`-semilinear map and {lean}`Q` an injective
+{lean}`E`-linear map with the same domain and codomain. A family on which {lean}`P` and {lean}`Q`
+agree is linearly independent over {lean}`E` as soon as it is linearly independent over {lean}`F`.
+-/
 theorem LinearIndependent.extend_scalars_of_semilinear_eq {F E M N ι : Type*} [CommRing F]
     [Field E] [Algebra F E] [AddCommGroup M] [Module F M] [Module E M] [IsScalarTower F E M]
     [AddCommGroup N] [Module E N] {σ : E →+* E}
@@ -108,10 +117,11 @@ section Descent
 variable {F E V W : Type*} [CommRing F] [Field E] [Algebra F E] [AddCommGroup V] [Module E V]
   [AddCommGroup W] [Module E W] [Module F W] [IsScalarTower F E W] {σ : E →+* E} {φ : V →ₛₗ[σ] V}
 
-/-- **Descent for semilinear intertwiners** (after Lawrence–Venkatesh, Lemma 2.1). If every
-element of `E` fixed by `σ` comes from `F` and `φ` is surjective, a family of `E`-linear maps
-`f i : V → W` intertwining `φ` with a `σ`-semilinear map `ψ` (`f i ∘ φ = ψ ∘ f i`) that is linearly
-independent over `F` is linearly independent over `E`. -/
+/-- *Descent for semilinear intertwiners* (after Lawrence–Venkatesh, Lemma 2.1). If every element of
+{lean}`E` fixed by {lean}`σ` comes from {lean}`F` and {lean}`φ` is surjective, a family of
+{lean}`E`-linear maps $`f i : V \to W` intertwining {lean}`φ` with a {lean}`σ`-semilinear map
+{lean}`ψ` ($`f i \circ \varphi = \psi \circ f i`) that is linearly independent over {lean}`F` is
+linearly independent over {lean}`E`. -/
 theorem linearIndependent_of_intertwining
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ)
     {ψ : W →ₛₗ[σ] W} {ι : Type*} {f : ι → V →ₗ[E] W} (hf : ∀ i v, f i (φ v) = ψ (f i v))
@@ -133,10 +143,11 @@ theorem linearIndependent_of_intertwining
   exact LinearIndependent.extend_scalars_of_semilinear_eq hfix P Q hQ
     (fun i ↦ funext fun v ↦ (hf i v).symm) hli
 
-/-- **Dimension of a space of semilinear intertwiners** (after Lawrence–Venkatesh, Lemma 2.1).
-If every element of `E` fixed by `σ` comes from `F` and `φ` is surjective, an `F`-subspace `S` of
-`V →ₗ[E] W` whose members intertwine `φ` with a `σ`-semilinear map `ψ` has
-`dim_F S ≤ dim_E V · dim_E W`, as a bound on the rank. -/
+/-- *Dimension of a space of semilinear intertwiners* (after Lawrence–Venkatesh, Lemma 2.1). If
+every element of {lean}`E` fixed by {lean}`σ` comes from {lean}`F` and {lean}`φ` is surjective, an
+{lean}`F`-subspace {lean}`S` of {lean}`V →ₗ[E] W` whose members intertwine {lean}`φ` with a
+{lean}`σ`-semilinear map {lean}`ψ` has $`\dim_F S \le \dim_E V \cdot \dim_E W`, as a bound on the
+rank. -/
 theorem rank_le_of_intertwining [FiniteDimensional E V] [FiniteDimensional E W]
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ)
     {ψ : W →ₛₗ[σ] W} {S : Submodule F (V →ₗ[E] W)}
@@ -152,10 +163,10 @@ end Descent
 
 end TauCeti
 
-/-- If a finite family `v : ι → (T →ₛₗ[σ] C)` is `C`-linearly independent and both `v` and
-`u = ∑ k, a k • v k` transform equivariantly under a surjective map `ρ : T → T` and a ring
-endomorphism `σC : C →+* C` with the same twist `χ : C`, then every coefficient `a k` is fixed by
-`σC`. -/
+/-- If a finite family {lean}`v : ι → (T →ₛₗ[σ] C)` is {lean}`C`-linearly independent and both
+{lean}`v` and {lean}`u = ∑ k, a k • v k` transform equivariantly under a surjective map
+$`\rho : T \to T` and a ring endomorphism {lean}`σC : C →+* C` with the same twist $`\chi : C`, then
+every coefficient {lean}`a k` is fixed by {lean}`σC`. -/
 theorem LinearIndependent.map_coeff_eq_of_equivariant {R₀ C T ι : Type*} [CommSemiring R₀]
     [CommRing C] [AddCommMonoid T] [Module R₀ T] {σ : R₀ →+* C} [Fintype ι]
     {v : ι → (T →ₛₗ[σ] C)} (hv : LinearIndependent C v) {u : T →ₛₗ[σ] C} {a : ι → C}

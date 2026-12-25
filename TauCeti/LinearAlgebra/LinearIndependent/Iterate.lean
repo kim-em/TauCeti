@@ -8,19 +8,22 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent initial segments of an orbit
 
-For any map `F : V → V` on a finite-dimensional vector space and a nonzero vector `v`, the orbit
-`v, F v, F² v, …` cannot stay linearly independent forever. Its longest independent initial
-segment `v, F v, …, Fⁿ v` therefore spans the next iterate `Fⁿ⁺¹ v`. No linearity of `F` is
-assumed, so this applies to semilinear maps, such as Frobenius-semilinear ones.
+For any map $`F : V \to V` on a finite-dimensional vector space and a nonzero vector $`v`, the orbit
+$`v, F v, F^2 v, \ldots` cannot stay linearly independent forever. Its longest independent initial
+segment $`v, F v, \ldots, F^n v` therefore spans the next iterate $`F^{n+1} v`. No linearity of $`F`
+is assumed, so this applies to semilinear maps, such as Frobenius-semilinear ones.
 
 ## Main results
 
-* `Function.exists_linearIndependent_iterate_mem_span`: some initial segment `v, …, Fⁿ v` of the
-  orbit is linearly independent and spans `Fⁿ⁺¹ v`.
+* {forward}`Function.exists_linearIndependent_iterate_mem_span`: some initial segment
+  $`v, \ldots, F^n v` of the orbit is linearly independent and spans $`F^{n+1} v`.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace Function
 
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- For a map `F` and a nonzero vector `v` of a finite-dimensional space, some initial segment
-`v, F v, …, Fⁿ v` of the orbit is linearly independent and spans `Fⁿ⁺¹ v`. -/
+/-- For a map {lean}`F` and a nonzero vector {lean}`v` of a finite-dimensional space, some initial
+segment $`v, F v, \ldots, F^n v` of the orbit is linearly independent and spans $`F^{n+1} v`. -/
 theorem exists_linearIndependent_iterate_mem_span [FiniteDimensional K V] (F : V → V) {v : V}
     (hv : v ≠ 0) :
     ∃ n, LinearIndependent K (fun i : Fin (n + 1) ↦ F^[i] v) ∧

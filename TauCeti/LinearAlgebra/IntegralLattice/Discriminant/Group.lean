@@ -8,41 +8,47 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Dual.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant groups of integral lattices
 
-For a nondegenerate integral lattice `L`, its discriminant group is the finite quotient
+For a nondegenerate integral lattice $`L`, its discriminant group is the finite quotient
 
-```text
+```
 A_L = Lᵛ / L.
 ```
 
-Both lattices in this expression are submodules of the same rational ambient vector space.  To
-form the quotient, `carrierInDual` realizes `L.carrier` as a submodule of the subtype
-`L.dualCarrier`.  The quotient is defined without a nondegeneracy hypothesis, while its finiteness
-uses nondegeneracy through the fact that the dual carrier is a full lattice of the same rank.
+Both lattices in this expression are submodules of the same rational ambient vector space. To form
+the quotient, {forward (full := TauCeti.IntegralLattice.carrierInDual)}`carrierInDual` realizes
+{name}`TauCeti.IntegralLattice.carrier` of $`L` as a submodule of the subtype
+{name}`TauCeti.IntegralLattice.dualCarrier` of $`L`. The quotient is defined without a nondegeneracy
+hypothesis, while its finiteness uses nondegeneracy through the fact that the dual carrier is a full
+lattice of the same rank.
 
 An isometry of integral lattices restricts to an equivalence of dual carriers and hence induces an
 equivalence of discriminant groups.  The construction respects identity, inverse, and composition.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.carrierInDual`: the original carrier inside its dual carrier.
-* `TauCeti.IntegralLattice.carrierInDualBasis`: a carrier basis, regarded as a basis of its copy
-  inside the dual carrier.
-* `TauCeti.IntegralLattice.DiscriminantGroup`: the quotient `Lᵛ / L`.
-* `TauCeti.IntegralLattice.instFiniteDiscriminantGroup`: finiteness in the nondegenerate case.
-* `TauCeti.IntegralLattice.finite_discriminantGroup_iff_nondegenerate`: finiteness holds exactly
-  in the nondegenerate case.
-* `TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv`: the induced equivalence of
+* {forward}`TauCeti.IntegralLattice.carrierInDual`: the original carrier inside its dual carrier.
+* {forward}`TauCeti.IntegralLattice.carrierInDualBasis`: a carrier basis, regarded as a basis of its
+  copy inside the dual carrier.
+* {forward}`TauCeti.IntegralLattice.DiscriminantGroup`: the quotient $`L^v / L`.
+* {forward}`TauCeti.IntegralLattice.instFiniteDiscriminantGroup`: finiteness in the nondegenerate
+  case.
+* {forward}`TauCeti.IntegralLattice.finite_discriminantGroup_iff_nondegenerate`: finiteness holds
+  exactly in the nondegenerate case.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv`: the induced equivalence of
   discriminant groups, with representative-transport lemma
-  `TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_mk_eq_mk_of_apply_eq`.
+  {forward}`TauCeti.IntegralLattice.Isometry.discriminantGroupEquiv_mk_eq_mk_of_apply_eq`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -57,12 +63,12 @@ namespace IntegralLattice
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- The original carrier, regarded as a submodule of the subtype `L.dualCarrier`. -/
+/-- The original carrier, regarded as a submodule of the subtype {lean}`L.dualCarrier`. -/
 def carrierInDual (L : IntegralLattice V) : Submodule ℤ L.dualCarrier :=
   L.carrier.submoduleOf L.dualCarrier
 
-/-- Membership in `carrierInDual` is membership of the underlying ambient vector in the original
-carrier. -/
+/-- Membership in {name}`carrierInDual` is membership of the underlying ambient vector in the
+original carrier. -/
 @[simp]
 theorem mem_carrierInDual_iff (L : IntegralLattice V) (x : L.dualCarrier) :
     x ∈ L.carrierInDual ↔ (x : V) ∈ L.carrier := Iff.rfl
@@ -92,7 +98,8 @@ noncomputable def carrierInDualBasis (L : IntegralLattice V) {ι : Type v}
   b.map (Submodule.submoduleOfEquivOfLe L.le_dualCarrier).symm
 
 open Classical in
-/-- The vector of `carrierInDualBasis` indexed by `i` has underlying carrier vector `b i`. -/
+/-- The vector of {name}`carrierInDualBasis` indexed by {lean}`i` has underlying carrier vector
+{lean}`b i`. -/
 @[simp]
 theorem coe_carrierInDualBasis_apply (L : IntegralLattice V) {ι : Type v}
     (b : Basis ι ℤ L) (i : ι) :
@@ -103,7 +110,7 @@ theorem coe_carrierInDualBasis_apply (L : IntegralLattice V) {ι : Type v}
   rw [Basis.map_apply]
   rfl
 
-/-- The discriminant group `A_L = Lᵛ / L`, as an actual quotient of the dual-carrier subtype by
+/-- The discriminant group $`A_L = L^v / L`, as an actual quotient of the dual-carrier subtype by
 the inverse image of the original carrier. -/
 abbrev DiscriminantGroup (L : IntegralLattice V) : Type u :=
   L.dualCarrier ⧸ L.carrierInDual
@@ -176,8 +183,9 @@ theorem discriminantGroupEquiv_mk (e : Isometry L M) (x : L.dualCarrier) :
       Submodule.Quotient.mk (e.dualCarrierEquiv x) := by
   simp [discriminantGroupEquiv]
 
-/-- If an isometry maps the ambient vector of a dual-carrier representative `x` to that of `y`,
-then the induced discriminant-group equivalence maps the class of `x` to the class of `y`. -/
+/-- If an isometry maps the ambient vector of a dual-carrier representative {lean}`x` to that of
+{lean}`y`, then the induced discriminant-group equivalence maps the class of {lean}`x` to the class
+of {lean}`y`. -/
 theorem discriminantGroupEquiv_mk_eq_mk_of_apply_eq (e : Isometry L M)
     {x : L.dualCarrier} {y : M.dualCarrier} (h : e (x : V) = (y : W)) :
     e.discriminantGroupEquiv (Submodule.Quotient.mk x) = Submodule.Quotient.mk y := by

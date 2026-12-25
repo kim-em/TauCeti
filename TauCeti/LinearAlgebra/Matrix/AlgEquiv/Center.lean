@@ -10,12 +10,14 @@ public import Mathlib.LinearAlgebra.Matrix.DualNumber
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DualNumber
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 
+set_option doc.verso true
+
 /-!
 # Detecting trivial matrix-algebra automorphisms
 
 An automorphism of a matrix algebra which commutes with every inner derivation is the
 identity. This detects universally central automorphisms: commuting with conjugation by
-`1 + εX` over dual numbers implies commuting with the derivation `Y ↦ XY - YX`.
+$`1 + \varepsilon X` over dual numbers implies commuting with the derivation $`Y \mapsto XY - YX`.
 The argument works over arbitrary commutative rings, including rings with nilpotents.
 -/
 

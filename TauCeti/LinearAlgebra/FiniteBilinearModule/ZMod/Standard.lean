@@ -7,50 +7,54 @@ module
 
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard finite bilinear and quadratic modules on `ℤ/m`
+# The standard finite bilinear and quadratic modules on $`\mathbb{Z}/m`
 
-The cyclic group `ℤ/m` carries a canonical `ℚ/ℤ`-valued pairing
+The cyclic group $`\mathbb{Z}/m` carries a canonical $`\mathbb{Q}/\mathbb{Z}`-valued pairing
 
-```text
+```
 b(x, y) = xy / m,
 ```
 
-obtained from the injection `ZMod.toRatAddCircle` of `ℤ/m` onto the `m`-torsion of `ℚ/ℤ`.  It is
-symmetric and nondegenerate, and it is the discriminant pairing of the rank-one lattice whose
-Gram matrix is `(m)`.
+obtained from the injection {name}`ZMod.toRatAddCircle` of $`\mathbb{Z}/m` onto the $`m`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`. It is symmetric and nondegenerate, and it is the discriminant pairing of
+the rank-one lattice whose Gram matrix is $`(m)`.
 
-When `m` is even this pairing is the polar form of the quadratic map
+When $`m` is even this pairing is the polar form of the quadratic map
 
-```text
+```
 q(x) = x² / (2m),
 ```
 
-the half-norm of the same rank-one lattice.  Evenness is exactly the condition for `q` to be
-well defined: replacing an integer lift `a` by `a + km` changes `a²` by `2akm + k²m²`, which
-divided by `2m` is `ak + k²m/2`, an integer for all `a` and `k` precisely when `m` is even.  The
-quadratic map is therefore constructed from the
-cyclic presentation `TauCeti.FiniteQuadraticModule.cyclic`, whose two torsion hypotheses hold
-for the generator value `1 / (2m)` exactly when `m` is even and `m ≠ 0`.
+the half-norm of the same rank-one lattice. Evenness is exactly the condition for $`q` to be well
+defined: replacing an integer lift $`a` by $`a + km` changes $`a^2` by $`2akm + k^2m^2`, which
+divided by $`2m` is $`ak + k^2m/2`, an integer for all $`a` and $`k` precisely when $`m` is even.
+The quadratic map is therefore constructed from the cyclic presentation
+{name}`TauCeti.FiniteQuadraticModule.cyclic`, whose two torsion hypotheses hold for the generator
+value $`1 / (2m)` exactly when $`m` is even and $`m \ne 0`.
 
-These are the alphabets in which a code over `ℤ/m` becomes a subgroup of a discriminant module:
-the pairing of two words is the dot product of the words divided by `m`, and the quadratic value
-of a word is the sum of the squares of its coordinate lifts divided by `2m`.
+These are the alphabets in which a code over $`\mathbb{Z}/m` becomes a subgroup of a discriminant
+module: the pairing of two words is the dot product of the words divided by $`m`, and the quadratic
+value of a word is the sum of the squares of its coordinate lifts divided by $`2m`.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.zmodStandard`: the pairing `xy / m` on `ℤ/m`.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_zmodStandard`: that pairing is nondegenerate.
-* `TauCeti.FiniteQuadraticModule.zmodStandard`: for even `m`, the quadratic map `x² / (2m)`
-  on `ℤ/m`, whose polar pairing is the standard one.
+* {forward}`TauCeti.FiniteBilinearModule.zmodStandard`: the pairing $`xy / m` on $`\mathbb{Z}/m`.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_zmodStandard`: that pairing is
+  nondegenerate.
+* {forward}`TauCeti.FiniteQuadraticModule.zmodStandard`: for even $`m`, the quadratic map
+  $`x^2 / (2m)` on $`\mathbb{Z}/m`, whose polar pairing is the standard one.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1 and
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1 and
   §1.8, where these are the cyclic discriminant forms of the rank-one lattices.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
-* W. Ebeling, *Lattices and Codes*, §§1.2–1.3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
+* W. Ebeling, _Lattices and Codes_, §§1.2–1.3.
 -/
 
 public section
@@ -61,13 +65,15 @@ namespace FiniteBilinearModule
 
 variable (m : ℕ) [NeZero m]
 
-/-- **The standard finite bilinear module on `ℤ/m`**, with pairing `b(x, y) = xy / m`.
+/-- *The standard finite bilinear module on $`\mathbb{Z}/m`*, with pairing $`b(x, y) = xy / m`.
 
-It is the discriminant form of the rank-one lattice with Gram matrix `(m)`, and the alphabet in
-which an additive code over `ℤ/m` is a subgroup of a discriminant module.
+It is the discriminant form of the rank-one lattice with Gram matrix $`(m)`, and the alphabet in
+which an additive code over $`\mathbb{Z}/m` is a subgroup of a discriminant module.
 
-Reducible, as `TauCeti.FiniteBilinearModule.coordinatePower` is, so that its carrier is the type
-`ℤ/m` itself and additive codes are directly subgroups of its coordinate powers. -/
+Reducible, as
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower")}`TauCeti.FiniteBilinearModule.coordinatePower`
+is, so that its carrier is the type $`\mathbb{Z}/m` itself and additive codes are directly subgroups
+of its coordinate powers. -/
 abbrev zmodStandard : FiniteBilinearModule where
   carrier := ZMod m
   pairing := LinearMap.toAddMonoidHom'.comp
@@ -75,7 +81,7 @@ abbrev zmodStandard : FiniteBilinearModule where
   pairing_comm x y := congrArg (ZMod.toRatAddCircle m) (mul_comm x y)
 
 /-- The standard pairing of two residues is the image of their product under the injection of
-`ℤ/m` into `ℚ/ℤ`. -/
+$`\mathbb{Z}/m` into $`\mathbb{Q}/\mathbb{Z}`. -/
 @[simp]
 theorem zmodStandard_pairing (x y : ZMod m) :
     (zmodStandard m).pairing x y = ZMod.toRatAddCircle m (x * y) := (rfl)
@@ -101,8 +107,8 @@ theorem zmodStandard_pairing_eq_zero_iff (x y : ZMod m) :
     (zmodStandard m).pairing x y = 0 ↔ x * y = 0 := by
   rw [zmodStandard_pairing, ZMod.toRatAddCircle_eq_zero]
 
-/-- The standard pairing on `ℤ/m` is nondegenerate: pairing with the generator `1` recovers the
-residue. -/
+/-- The standard pairing on $`\mathbb{Z}/m` is nondegenerate: pairing with the generator $`1`
+recovers the residue. -/
 theorem isNondegenerate_zmodStandard : (zmodStandard m).IsNondegenerate := by
   -- Pairing with the generator `1` is, by construction, the injection `ZMod.toRatAddCircle`.
   -- The auxiliary statement is phrased on `ZMod m`, which is the carrier of `zmodStandard m`.
@@ -119,10 +125,10 @@ namespace FiniteQuadraticModule
 
 variable (m : ℕ) [NeZero m] (hm : Even m)
 
-/-- The quadratic map `x ↦ x² / (2m)` on `ℤ/m`, defined for even `m`.
+/-- The quadratic map $`x \mapsto x^2 / (2m)` on $`\mathbb{Z}/m`, defined for even {lean}`m`.
 
-Evenness is exactly what makes the value of the generator well defined modulo `m`: the two
-torsion conditions of the cyclic presentation ask that `m²/(2m) = m/2` and `2m/(2m) = 1` be
+Evenness is exactly what makes the value of the generator well defined modulo {lean}`m`: the two
+torsion conditions of the cyclic presentation ask that $`m^2/(2m) = m/2` and $`2m/(2m) = 1` be
 integers. -/
 noncomputable def zmodStandardMap : QuadraticMap ℤ (ZMod m) (AddCircle (1 : ℚ)) :=
   cyclicMap m (((1 / (2 * m) : ℚ)) : AddCircle (1 : ℚ))
@@ -163,7 +169,7 @@ theorem zmodStandardMap_val (x : ZMod m) :
   conv_lhs => rw [← ZMod.natCast_rightInverse x, hcast]
   rw [zmodStandardMap_intCast, h]
 
-/-- The polar form of `x² / (2m)` is the standard pairing `xy / m`. -/
+/-- The polar form of $`x^2 / (2m)` is the standard pairing $`xy / m`. -/
 theorem polar_zmodStandardMap (x y : ZMod m) :
     QuadraticMap.polar (zmodStandardMap m hm) x y =
       (FiniteBilinearModule.zmodStandard m).pairing x y := by
@@ -178,21 +184,21 @@ theorem polar_zmodStandardMap (x y : ZMod m) :
   push_cast
   field_simp
 
-/-- **The standard finite quadratic module on `ℤ/m` for even `m`**, with quadratic map
-`q(x) = x² / (2m)`.
+/-- *The standard finite quadratic module on $`\mathbb{Z}/m` for even {lean}`m`*, with quadratic map
+$`q(x) = x^2 / (2m)`.
 
-Its underlying bilinear module is the standard one, so the pairing of residues is `xy / m`
-whether or not `m` is even.  It is the discriminant form of the rank-one lattice with Gram
-matrix `(m)` in the half-norm convention `q(x) = b(x, x) / 2`.
+Its underlying bilinear module is the standard one, so the pairing of residues is $`xy / m`
+whether or not {lean}`m` is even.  It is the discriminant form of the rank-one lattice with Gram
+matrix $`(m)` in the half-norm convention $`q(x) = b(x, x) / 2`.
 
 Reducible, as the bilinear alphabet and the coordinate powers are, so that its carrier is the
-type `ℤ/m` itself. -/
+type $`\mathbb{Z}/m` itself. -/
 noncomputable abbrev zmodStandard : FiniteQuadraticModule where
   toFiniteBilinearModule := FiniteBilinearModule.zmodStandard m
   quadratic := zmodStandardMap m hm
   polar_eq_pairing' := polar_zmodStandardMap m hm
 
-/-- The quadratic map of the standard quadratic module is `x ↦ x² / (2m)`. -/
+/-- The quadratic map of the standard quadratic module is $`x \mapsto x^2 / (2m)`. -/
 @[simp]
 theorem zmodStandard_quadratic (x : ZMod m) :
     (zmodStandard m hm).quadratic x = zmodStandardMap m hm x := (rfl)
@@ -203,7 +209,7 @@ module. -/
 theorem zmodStandard_toFiniteBilinearModule :
     (zmodStandard m hm).toFiniteBilinearModule = FiniteBilinearModule.zmodStandard m := (rfl)
 
-/-- The standard quadratic module on `ℤ/m` is nondegenerate. -/
+/-- The standard quadratic module on $`\mathbb{Z}/m` is nondegenerate. -/
 theorem isNondegenerate_zmodStandard : (zmodStandard m hm).IsNondegenerate :=
   FiniteBilinearModule.isNondegenerate_zmodStandard m
 

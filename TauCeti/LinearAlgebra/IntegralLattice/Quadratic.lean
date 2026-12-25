@@ -8,15 +8,18 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Even
 public import TauCeti.LinearAlgebra.QuadraticForm.Even
 
+set_option doc.verso true
+
 /-!
 # The quadratic form of an even integral lattice
 
 An even symmetric integral bilinear form has a unique integer quadratic form whose polar form
-is the original bilinear form. Its value at `x` is half the self-pairing at `x`. This provides
+is the original bilinear form. Its value at $`x` is half the self-pairing at $`x`. This provides
 the quadratic description of an even lattice without inverting two in the coefficient ring.
 
-The general construction for any `ℤ`-module is in `TauCeti.LinearAlgebra.QuadraticForm.Even`.
-This file applies it to the integral restriction of an even lattice.
+The general construction for any $`\mathbb{Z}`-module is in
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Even`. This file applies it to the integral restriction
+of an even lattice.
 
 The half-norm convention agrees with Nikulin, *Integral symmetric bilinear forms and some of
 their applications*, §1.1.

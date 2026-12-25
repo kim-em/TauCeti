@@ -9,18 +9,23 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 import Mathlib.Algebra.CharP.Invertible
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Polar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal group of an integral lattice
 
-The orthogonal group `O(V)` of the rational quadratic space of an integral lattice `L` is that of
-its norm form `L.norm`. Since `L.norm` is the quadratic form `x ↦ B x x` of the symmetric rational
-form `B` of `L`, and `2` is invertible in `ℚ`, this is the isometry group of `B` itself.
+The orthogonal group $`O(V)` of the rational quadratic space of an integral lattice $`L` is that of
+its norm form {name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Norm")}`IntegralLattice.norm`
+of $`L`. Since {name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Norm")}`IntegralLattice.norm`
+of $`L` is the quadratic form $`x \mapsto B x x` of the symmetric rational form $`B` of $`L`, and
+$`2` is invertible in $`\mathbb{Q}`, this is the isometry group of $`B` itself.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.orthogonalGroup_norm`: the orthogonal group of the rational norm form
-  is the isometry group of the rational form.
+* {forward}`TauCeti.IntegralLattice.orthogonalGroup_norm`: the orthogonal group of the rational norm
+  form is the isometry group of the rational form.
 -/
 
 public section
@@ -31,7 +36,8 @@ namespace IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- The orthogonal group of the norm form of `L` is the isometry group of its rational form. -/
+/-- The orthogonal group of the norm form of {lean}`L` is the isometry group of its rational form.
+-/
 theorem orthogonalGroup_norm (L : IntegralLattice V) :
     QuadraticMap.orthogonalGroup L.norm = L.form.isometryGroup := by
   rw [norm_def]

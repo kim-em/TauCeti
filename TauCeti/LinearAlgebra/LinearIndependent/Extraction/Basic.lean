@@ -11,24 +11,29 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 import Mathlib.Algebra.Algebra.IsSimpleRing
 
+set_option doc.verso true
+
 /-!
 # Extracting independent vectors through field towers
 
-An independent family after an `F`-linear map can lose independence over an extension `K/F`.
-The degree of `K/F` bounds this loss: the number of independent images is at most
-`[K : F]` times the dimension of the `K`-span of the original vectors. The images may take
-values in a module over any nontrivial `F`-algebra; no division on its scalars is needed.
+An independent family after an $`F`-linear map can lose independence over an extension $`K/F`.
+The degree of $`K/F` bounds this loss: the number of independent images is at most
+$`[K : F]` times the dimension of the $`K`-span of the original vectors. The images may take
+values in a module over any nontrivial $`F`-algebra; no division on its scalars is needed.
 
 We also select independent vectors from prescribed prefixes of a finite family. Combining
-the two statements selects `k` independent original vectors from `[K : F] * k` independent
-images, with the vector at position `j` selected by position `[K : F] * j`. These index bounds
+the two statements selects $`k` independent original vectors from $`[K : F] \cdot k` independent
+images, with the vector at position $`j` selected by position $`[K : F] \cdot j`. These index bounds
 allow estimates on an ordered family, such as a family of lattice minima, to survive extraction.
 
 The statements follow Ralf Stephan's CC0 development in
 [rwst/lean-code](https://github.com/rwst/lean-code), file
-`ForMathlib/LinearAlgebra/LinearIndependentRestrictScalars.lean`
-at commit `2eadabb0e181b894a4c49fb38b7e45daf6214b25`.
+[ForMathlib/LinearAlgebra/LinearIndependentRestrictScalars.lean][LinearIndependentRestrictScalars]
+at commit [2eadabb0e181b894a4c49fb38b7e45daf6214b25][leancode-2eadabb].
 The proofs here use Mathlib's restriction of scalars, tower law, and finite-span API.
+
+[LinearIndependentRestrictScalars]: https://github.com/rwst/lean-code/blob/2eadabb0e181b894a4c49fb38b7e45daf6214b25/ForMathlib/LinearAlgebra/LinearIndependentRestrictScalars.lean
+[leancode-2eadabb]: https://github.com/rwst/lean-code/tree/2eadabb0e181b894a4c49fb38b7e45daf6214b25
 -/
 
 public section
@@ -43,9 +48,9 @@ variable {F K E V W ι : Type*} [Field F] [DivisionRing K] [Semiring E] [Nontriv
   [AddCommGroup W] [Module E W] [Module F W] [IsScalarTower F E W]
   [Fintype ι] {f : V →ₗ[F] W} {u : ι → V}
 
-/-- Independence of the images under an `F`-linear map bounds the size of a finite family
-by the extension degree times the dimension of its `K`-span. Neither ambient vector space
-is required to be finite-dimensional. The image scalars can be any nontrivial `F`-algebra. -/
+/-- Independence of the images under an {lean}`F`-linear map bounds the size of a finite family
+by the extension degree times the dimension of its {lean}`K`-span. Neither ambient vector space
+is required to be finite-dimensional. The image scalars can be any nontrivial {lean}`F`-algebra. -/
 theorem card_le_finrank_mul (h : LinearIndependent E (f ∘ u)) :
     Fintype.card ι ≤ finrank F K * finrank K (span K (Set.range u)) := by
   let U := span K (Set.range u)
@@ -63,7 +68,7 @@ namespace TauCeti
 
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- If the prefix available at stage `j` spans more than `j` dimensions, one can select
+/-- If the prefix available at stage $`j` spans more than $`j` dimensions, one can select
 an independent family within all the prescribed prefix bounds. The bounds need not be monotone. -/
 theorem exists_linearIndependent_comp_of_lt_finrank_span {n k : ℕ} {u : Fin n → V}
     {m : Fin k → ℕ}
@@ -100,9 +105,9 @@ variable {F E W : Type*} [Field F] [Semiring E] [Nontrivial E] [Algebra F K] [Al
   [Module.Finite F K] [Module F V] [IsScalarTower F K V]
   [AddCommGroup W] [Module E W] [Module F W] [IsScalarTower F E W]
 
-/-- From `[K : F] * k` vectors with independent images under an `F`-linear map, select
-`k` vectors independent over `K`. With zero-based indices, the `j`-th selected vector
-occurs no later than `[K : F] * j` in the original family. -/
+/-- From $`[K : F] \cdot k` vectors with independent images under an {lean}`F`-linear map, select
+{lean}`k` vectors independent over {lean}`K`. With zero-based indices, the $`j`-th selected vector
+occurs no later than $`[K : F] \cdot j` in the original family. -/
 theorem exists_linearIndependent_comp_finrank_mul {k : ℕ}
     {f : V →ₗ[F] W} {u : Fin (finrank F K * k) → V}
     (h : LinearIndependent E (f ∘ u)) :

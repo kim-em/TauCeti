@@ -8,29 +8,33 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of finite quadratic modules
 
 The quadratic map descends modulo any subgroup of its radical. Restricting to the orthogonal
-complement of a quadratic-isotropic subgroup `H` gives the induced quadratic form on `H^⊥ / H`.
-The underlying bilinear module is its bilinear orthogonal quotient.
+complement of a quadratic-isotropic subgroup $`H` gives the induced quadratic form on
+$`H^\perp / H`. The underlying bilinear module is its bilinear orthogonal quotient.
 
 ## Main definitions
 
-* `TauCeti.FiniteQuadraticModule.quotientOfLeQuadraticRadical`: descent of the quadratic map.
-* `TauCeti.FiniteQuadraticModule.orthogonalQuotient`: the quadratic module induced on
-  `H^⊥ / H` by a quadratic-isotropic subgroup `H`.  Its underlying bilinear module is
-  `TauCeti.FiniteBilinearModule.orthogonalQuotient`, as recorded by
-  `TauCeti.FiniteQuadraticModule.orthogonalQuotient_toFiniteBilinearModule`.
-* `TauCeti.FiniteQuadraticModule.orthogonalQuotientCongr`: the canonical isometry between the
-  orthogonal quotients along equal subgroups.
-* `TauCeti.FiniteQuadraticModule.Isometry.orthogonalQuotientEquiv`: transport of an orthogonal
-  quotient along an isometry carrying one isotropic subgroup onto another.
+* {forward}`TauCeti.FiniteQuadraticModule.quotientOfLeQuadraticRadical`: descent of the quadratic
+  map.
+* {forward}`TauCeti.FiniteQuadraticModule.orthogonalQuotient`: the quadratic module induced on
+  $`H^\perp / H` by a quadratic-isotropic subgroup $`H`.  Its underlying bilinear module is
+  {name}`TauCeti.FiniteBilinearModule.orthogonalQuotient`, as recorded by
+  {forward}`TauCeti.FiniteQuadraticModule.orthogonalQuotient_toFiniteBilinearModule`.
+* {forward}`TauCeti.FiniteQuadraticModule.orthogonalQuotientCongr`: the canonical isometry between
+  the orthogonal quotients along equal subgroups.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry.orthogonalQuotientEquiv`: transport of an
+  orthogonal quotient along an isometry carrying one isotropic subgroup onto another.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4,
   Proposition 1.4.1.
 -/
 
@@ -78,10 +82,10 @@ the quadratic map. That radical consists of the isotropic elements of the radica
 pairing, so this is exactly the condition making the quadratic map descend.
 
 The underlying bilinear module is the corresponding quotient of the polar pairing, while the
-quadratic map is Mathlib's `QuadraticMap.lift`.
+quadratic map is Mathlib's {name}`QuadraticMap.lift`.
 
-Exposed for the same reason as `FiniteBilinearModule.quotientOfLeRadical`: so that its carrier
-reduces to the `Submodule` quotient and maps out of it are definable. -/
+Exposed for the same reason as {name}`FiniteBilinearModule.quotientOfLeRadical`: so that its carrier
+reduces to the {name}`Submodule` quotient and maps out of it are definable. -/
 @[expose] noncomputable def quotientOfLeQuadraticRadical (K : AddSubgroup A)
     (hK : K.toIntSubmodule ≤ A.quadratic.radical) :
     FiniteQuadraticModule where
@@ -196,7 +200,7 @@ theorem card_quotientOfLeQuadraticRadical (K : AddSubgroup A)
   A.toFiniteBilinearModule.card_quotientOfLeRadical K
     (A.le_radical_of_toIntSubmodule_le_quadraticRadical hK)
 
-/-! ### The induced quadratic form on `H^⊥ / H` -/
+/-! ### The induced quadratic form on $`H^\perp / H` -/
 
 /-- The copy of a quadratic-isotropic subgroup in its orthogonal complement lies in the radical of
 the quadratic map restricted to that complement. -/
@@ -207,22 +211,23 @@ theorem addSubgroupOf_orthogonalComplement_le_quadraticRadical {H : AddSubgroup 
   IsIsotropic.toIntSubmodule_le_quadraticRadical (hH.addSubgroupOf _)
     (A.toFiniteBilinearModule.addSubgroupOf_orthogonalComplement_le_radical_restrict H)
 
-/-- The finite quadratic module induced on `H^⊥ / H` by a quadratic-isotropic subgroup `H`.
+/-- The finite quadratic module induced on $`H^\perp / H` by a quadratic-isotropic subgroup
+{lean}`H`.
 
-The form is first restricted to `H^⊥`; the copy of `H` there lies in the radical of the restricted
-quadratic map, so the restricted form descends to the quotient.
+The form is first restricted to $`H^\perp`; the copy of {lean}`H` there lies in the radical of the
+restricted quadratic map, so the restricted form descends to the quotient.
 
-Exposed for the same reason as `quotientOfLeQuadraticRadical`: so that its carrier reduces to the
-`Submodule` quotient and maps out of it are definable. -/
+Exposed for the same reason as {name}`quotientOfLeQuadraticRadical`: so that its carrier reduces to
+the {name}`Submodule` quotient and maps out of it are definable. -/
 @[expose] noncomputable def orthogonalQuotient (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     FiniteQuadraticModule :=
   (A.restrict (A.toFiniteBilinearModule.orthogonalComplement H)).quotientOfLeQuadraticRadical
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH)
 
-/-- **The underlying bilinear module of a quadratic orthogonal quotient** is the bilinear
-orthogonal quotient.  Both are the restriction of the form to `H^⊥` divided by the copy of `H`
-inside it, so the two constructions agree. -/
+/-- *The underlying bilinear module of a quadratic orthogonal quotient* is the bilinear orthogonal
+quotient. Both are the restriction of the form to $`H^\perp` divided by the copy of {lean}`H` inside
+it, so the two constructions agree. -/
 @[simp]
 theorem orthogonalQuotient_toFiniteBilinearModule (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     (A.orthogonalQuotient H hH).toFiniteBilinearModule =
@@ -230,13 +235,13 @@ theorem orthogonalQuotient_toFiniteBilinearModule (H : AddSubgroup A) (hH : A.Is
 
 /-- The additive equivalence from a quadratic orthogonal quotient to its underlying bilinear
 orthogonal quotient. The carriers coincide definitionally by
-`orthogonalQuotient_toFiniteBilinearModule`, so both directions act by the identity. -/
+{name}`orthogonalQuotient_toFiniteBilinearModule`, so both directions act by the identity. -/
 noncomputable def orthogonalQuotientUnderlyingEquiv (A : FiniteQuadraticModule.{u})
     (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     A.orthogonalQuotient H hH ≃+ A.toFiniteBilinearModule.orthogonalQuotient H :=
   AddEquiv.refl _
 
-/-- The quotient map from `H^⊥` onto its induced quadratic quotient. -/
+/-- The quotient map from $`H^\perp` onto its induced quadratic quotient. -/
 noncomputable def orthogonalQuotientMk (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     A.toFiniteBilinearModule.orthogonalComplement H →+
       A.orthogonalQuotient H hH :=
@@ -245,7 +250,7 @@ noncomputable def orthogonalQuotientMk (H : AddSubgroup A) (hH : A.IsIsotropic H
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH)
 
-/-- The orthogonal-quotient map sends an element of `H^⊥` to its quotient class. -/
+/-- The orthogonal-quotient map sends an element of $`H^\perp` to its quotient class. -/
 theorem orthogonalQuotientMk_apply (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (x : A.toFiniteBilinearModule.orthogonalComplement H) :
     A.orthogonalQuotientMk H hH x = Submodule.Quotient.mk x := by
@@ -276,7 +281,7 @@ theorem orthogonalQuotientUnderlyingEquiv_symm_orthogonalQuotientMk (H : AddSubg
   rw [orthogonalQuotientMk_apply, FiniteBilinearModule.orthogonalQuotientMk_apply]
   exact AddEquiv.refl_apply _
 
-/-- The quadratic form on `H^⊥ / H` is represented by the original quadratic form. -/
+/-- The quadratic form on $`H^\perp / H` is represented by the original quadratic form. -/
 @[simp]
 theorem orthogonalQuotient_quadratic_mk (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (x : A.toFiniteBilinearModule.orthogonalComplement H) :
@@ -287,7 +292,7 @@ theorem orthogonalQuotient_quadratic_mk (H : AddSubgroup A) (hH : A.IsIsotropic 
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH) x
 
-/-- The pairing on `H^⊥ / H` is represented by the original polar pairing. -/
+/-- The pairing on $`H^\perp / H` is represented by the original polar pairing. -/
 @[simp]
 theorem orthogonalQuotient_pairing_mk (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (x y : A.toFiniteBilinearModule.orthogonalComplement H) :
@@ -299,7 +304,7 @@ theorem orthogonalQuotient_pairing_mk (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH) x y
 
-/-- The quotient map from `H^⊥` is surjective. -/
+/-- The quotient map from $`H^\perp` is surjective. -/
 theorem orthogonalQuotientMk_surjective (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     Function.Surjective (A.orthogonalQuotientMk H hH) :=
   quotientOfLeQuadraticRadicalMk_surjective
@@ -307,7 +312,7 @@ theorem orthogonalQuotientMk_surjective (H : AddSubgroup A) (hH : A.IsIsotropic 
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH)
 
-/-- Every element of `H^⊥ / H` is the class of an element of `H^⊥`. -/
+/-- Every element of $`H^\perp / H` is the class of an element of $`H^\perp`. -/
 @[elab_as_elim]
 theorem orthogonalQuotient_induction_on (H : AddSubgroup A) (hH : A.IsIsotropic H)
     {motive : A.orthogonalQuotient H hH → Prop} (q : A.orthogonalQuotient H hH)
@@ -316,7 +321,7 @@ theorem orthogonalQuotient_induction_on (H : AddSubgroup A) (hH : A.IsIsotropic 
   obtain ⟨x, rfl⟩ := A.orthogonalQuotientMk_surjective H hH q
   exact mk x
 
-/-- An element of `H^⊥` has zero class in `H^⊥ / H` exactly when it lies in `H`. -/
+/-- An element of $`H^\perp` has zero class in $`H^\perp / H` exactly when it lies in {lean}`H`. -/
 @[simp]
 theorem orthogonalQuotientMk_eq_zero_iff (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (x : A.toFiniteBilinearModule.orthogonalComplement H) :
@@ -326,8 +331,8 @@ theorem orthogonalQuotientMk_eq_zero_iff (H : AddSubgroup A) (hH : A.IsIsotropic
     (H.addSubgroupOf (A.toFiniteBilinearModule.orthogonalComplement H))
     (A.addSubgroupOf_orthogonalComplement_le_quadraticRadical hH) x
 
-/-- Two elements of `H^⊥` have the same class in `H^⊥ / H` exactly when they differ by an element
-of `H`. -/
+/-- Two elements of $`H^\perp` have the same class in $`H^\perp / H` exactly when they differ by an
+element of {lean}`H`. -/
 @[simp]
 theorem orthogonalQuotientMk_eq_iff (H : AddSubgroup A) (hH : A.IsIsotropic H)
     (x y : A.toFiniteBilinearModule.orthogonalComplement H) :
@@ -356,22 +361,24 @@ theorem orthogonalQuotientCongr_orthogonalQuotientMk {H K : AddSubgroup A} (hH :
   subst h
   rfl
 
-/-- **Nondegeneracy of the orthogonal quotient.** The quadratic module induced on `H^⊥ / H` is
-nondegenerate exactly when `H` contains the radical of the polar bilinear module of `A`. -/
+/-- *Nondegeneracy of the orthogonal quotient.* The quadratic module induced on $`H^\perp / H` is
+nondegenerate exactly when {lean}`H` contains the radical of the polar bilinear module of {lean}`A`.
+-/
 theorem isNondegenerate_orthogonalQuotient_iff (H : AddSubgroup A) (hH : A.IsIsotropic H) :
     (A.orthogonalQuotient H hH).IsNondegenerate ↔ A.toFiniteBilinearModule.radical ≤ H := by
   rw [FiniteQuadraticModule.IsNondegenerate, A.orthogonalQuotient_toFiniteBilinearModule H hH]
   exact A.toFiniteBilinearModule.isNondegenerate_orthogonalQuotient_iff H
 
 variable {A} in
-/-- If `A` is nondegenerate, the quadratic module induced on `H^⊥ / H` is nondegenerate. -/
+/-- If {lean}`A` is nondegenerate, the quadratic module induced on $`H^\perp / H` is nondegenerate.
+-/
 theorem IsNondegenerate.isNondegenerate_orthogonalQuotient (hA : A.IsNondegenerate)
     {H : AddSubgroup A} (hH : A.IsIsotropic H) :
     (A.orthogonalQuotient H hH).IsNondegenerate :=
   (A.isNondegenerate_orthogonalQuotient_iff H hH).mpr (hA.radical_eq_bot ▸ bot_le)
 
 variable {A} in
-/-- For nondegenerate `A`, the order of `H^⊥ / H` multiplied by `|H|²` is `|A|`. -/
+/-- For nondegenerate {lean}`A`, the order of $`H^\perp / H` multiplied by $`|H|^2` is $`|A|`. -/
 theorem IsNondegenerate.card_orthogonalQuotient_mul_card_sq (hA : A.IsNondegenerate)
     {H : AddSubgroup A} (hH : A.IsIsotropic H) :
     Nat.card (A.orthogonalQuotient H hH) * Nat.card H ^ 2 = Nat.card A := by
@@ -404,9 +411,9 @@ private theorem orthogonalQuotientAddEquiv_mk (f : Isometry A B)
     AddEquiv.congr_fun f.toFiniteBilinearModule_toAddEquiv x.val
   simp [orthogonalQuotientAddEquiv, hx]
 
-/-- **Transport of an orthogonal quotient along an isometry.** An isometry `f : A ≅ B` of finite
-quadratic modules carrying a quadratic-isotropic subgroup `H` of `A` onto `K` induces an isometry
-`H⊥ / H ≅ K⊥ / K`. -/
+/-- *Transport of an orthogonal quotient along an isometry.* An isometry $`f : A \cong B` of finite
+quadratic modules carrying a quadratic-isotropic subgroup {lean}`H` of {lean}`A` onto {lean}`K`
+induces an isometry $`H\bot / H \cong K\bot / K`. -/
 noncomputable def orthogonalQuotientEquiv (f : Isometry A B) {H : AddSubgroup A}
     {K : AddSubgroup B} (hH : A.IsIsotropic H) (h : H.map f.toAddEquiv = K) :
     Isometry (A.orthogonalQuotient H hH)
@@ -417,8 +424,8 @@ noncomputable def orthogonalQuotientEquiv (f : Isometry A B) {H : AddSubgroup A}
     | mk x =>
       simp [orthogonalQuotientAddEquiv_mk, f.map_app]
 
-/-- **The representative formula for a transported orthogonal quotient.** The transported
-isometry sends the class of `x ∈ H⊥` to the class of `f x ∈ K⊥`. -/
+/-- *The representative formula for a transported orthogonal quotient.* The transported
+isometry sends the class of $`x \in H\bot` to the class of $`f x \in K\bot`. -/
 @[simp]
 theorem orthogonalQuotientEquiv_orthogonalQuotientMk (f : Isometry A B)
     {H : AddSubgroup A} {K : AddSubgroup B} (hH : A.IsIsotropic H)
@@ -430,8 +437,8 @@ theorem orthogonalQuotientEquiv_orthogonalQuotientMk (f : Isometry A B)
   simpa only [← QuadraticMap.IsometryEquiv.coe_toLinearEquiv, orthogonalQuotientEquiv,
     AddEquiv.coe_toIntLinearEquiv] using f.orthogonalQuotientAddEquiv_mk hH h x
 
-/-- **The inverse representative formula for a transported orthogonal quotient.** The inverse
-transport sends the class of `y ∈ K⊥` to the class of `f.symm y ∈ H⊥`. -/
+/-- *The inverse representative formula for a transported orthogonal quotient.* The inverse
+transport sends the class of $`y \in K\bot` to the class of {lean}`f.symm y` $`\in H^\perp`. -/
 @[simp]
 theorem orthogonalQuotientEquiv_symm_orthogonalQuotientMk (f : Isometry A B)
     {H : AddSubgroup A} {K : AddSubgroup B} (hH : A.IsIsotropic H)

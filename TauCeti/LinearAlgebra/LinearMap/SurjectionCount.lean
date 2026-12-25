@@ -9,15 +9,18 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.LittleWedderburn
 import TauCeti.LinearAlgebra.LinearIndependent.Card
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting surjective linear maps over finite fields
 
-`TauCeti.natCard_linearMap_surjective` counts surjective `LinearMap`s between finite-dimensional
-vector spaces. Taking the target to be a prescribed column space gives the
-number of matrices with that image. Mathlib's `littleWedderburn` supplies commutativity,
-`Matrix.toLin_surjective_iff_linearIndependent_row` identifies the surjectivity condition in
-coordinates, and `TauCeti.natCard_linearIndependent` gives the independent-row count.
+{forward}`TauCeti.natCard_linearMap_surjective` counts surjective {name}`LinearMap`s between
+finite-dimensional vector spaces. Taking the target to be a prescribed column space gives the number
+of matrices with that image. Mathlib's {name}`littleWedderburn` supplies commutativity,
+{name}`Matrix.toLin_surjective_iff_linearIndependent_row` identifies the surjectivity condition in
+coordinates, and {name}`TauCeti.natCard_linearIndependent` gives the independent-row count.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace TauCeti
 
 open Module
 
-/-- Over a finite division ring of order `q`, the number of surjections from dimension `n` to
-dimension `r` is `∏_{i<r} (q^n - q^i)`, with subtraction in `ℕ`. -/
+/-- Over a finite division ring of order $`q`, the number of surjections from dimension $`n` to
+dimension $`r` is $`\prod_{i<r} (q^n - q^i)`, with subtraction in $`\mathbb{N}`. -/
 theorem natCard_linearMap_surjective (K V W : Type*) [DivisionRing K] [Finite K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     [AddCommGroup W] [Module K W] [FiniteDimensional K W] :

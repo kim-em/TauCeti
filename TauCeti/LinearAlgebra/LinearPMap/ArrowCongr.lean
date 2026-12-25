@@ -7,39 +7,50 @@ module
 
 public import Mathlib.LinearAlgebra.LinearPMap
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a partial linear map along linear equivalences
 
-For a partial linear map `T : E →ₗ.[R] F` and linear equivalences `a : E ≃ₗ[R] E'` and
-`c : F ≃ₗ[R] F'`, the transport `T.arrowCongr a c` is the partial linear map `c T a⁻¹` from `E'` to
-`F'`: its domain is the image `a (dom T)` and it sends `a x` to `c (T x)`. This is the partial-map
-counterpart of Mathlib's `LinearEquiv.arrowCongr`, and conjugation `LinearPMap.conj` (in
-`TauCeti.LinearAlgebra.LinearPMap.Conj`) is defined as the case `a = c`. It is the form in which
-an operator between two spaces is read in other models of its source and target, for instance an
-operator on completed tensor products of `L²` spaces read on `L²` sections of external tensor
-products.
+For a partial linear map $`T` from $`E` to $`F` and linear equivalences $`a`, an $`R`-linear
+equivalence from $`E` to $`E'`, and $`c`, an $`R`-linear equivalence from $`F` to $`F'`, the
+transport {forward}`LinearPMap.arrowCongr` applied to $`T`, $`a` and $`c` is the partial linear map
+$`c T a^{-1}` from $`E'` to $`F'`: its domain is the image $`a(\operatorname{dom}(T))` and it sends
+$`a(x)` to $`c(T(x))`. This is the partial-map counterpart of Mathlib's
+{name}`LinearEquiv.arrowCongr`, and conjugation
+{name (scope := "TauCeti.LinearAlgebra.LinearPMap.Conj")}`LinearPMap.conj` (in
+{module -checked}`TauCeti.LinearAlgebra.LinearPMap.Conj`) is defined as the case $`a = c`. It is the
+form in which an operator between two spaces is read in other models of its source and target, for
+instance an operator on completed tensor products of $`L^2` spaces read on $`L^2` sections of
+external tensor products.
 
-Its graph is the image of the graph of `T` under `a × c`, so the transport is functorial in `a` and
-`c`, preserves the extension order and carries the kernel of `T` to its image under `a`.
+Its graph is the image of the graph of $`T` under $`a \times c`, so the transport is functorial in
+$`a` and $`c`, preserves the extension order and carries the kernel of $`T` to its image under $`a`.
 
 ## Main definitions
 
-* `LinearPMap.arrowCongr T a c`: the transport `c T a⁻¹` of a partial linear map.
+* {forward}`LinearPMap.arrowCongr` applied to $`T`, $`a` and $`c`: the transport $`c T a^{-1}` of a
+  partial linear map.
 
 ## Main results
 
-* `LinearPMap.mem_arrowCongr_domain_iff`, `LinearPMap.arrowCongr_apply` and
-  `LinearPMap.arrowCongr_apply_map`: the domain and the action.
-* `LinearPMap.mem_graph_arrowCongr_iff`: a pair lies on the graph of the transport exactly when its
-  image under `a⁻¹ × c⁻¹` lies on the graph of `T`.
-* `LinearPMap.arrowCongr_arrowCongr` and `LinearPMap.arrowCongr_arrowCongr_symm`: functoriality.
-* `LinearPMap.arrowCongr_injective` and `LinearPMap.arrowCongr_eq_iff_eq_arrowCongr_symm`:
-  transport is injective, with inverse the transport along `a⁻¹` and `c⁻¹`.
-* `LinearPMap.arrowCongr_le_arrowCongr_iff`: the transport preserves and reflects extensions.
-* `LinearPMap.ker_arrowCongr`: the kernel of the transport is the image of the kernel under `a`.
-* `LinearPMap.ker_arrowCongr_eq_bot_iff`: the transport is injective exactly when `T` is.
-* `LinearPMap.domRestrict_arrowCongr`: transport commutes with restricting the domain.
+* {forward}`LinearPMap.mem_arrowCongr_domain_iff`, {forward}`LinearPMap.arrowCongr_apply` and
+  {forward}`LinearPMap.arrowCongr_apply_map`: the domain and the action.
+* {forward}`LinearPMap.mem_graph_arrowCongr_iff`: a pair lies on the graph of the transport exactly
+  when its image under $`a^{-1} \times c^{-1}` lies on the graph of $`T`.
+* {forward}`LinearPMap.arrowCongr_arrowCongr` and {forward}`LinearPMap.arrowCongr_arrowCongr_symm`:
+  functoriality.
+* {forward}`LinearPMap.arrowCongr_injective` and
+  {forward}`LinearPMap.arrowCongr_eq_iff_eq_arrowCongr_symm`: transport is injective, with inverse
+  the transport along $`a^{-1}` and $`c^{-1}`.
+* {forward}`LinearPMap.arrowCongr_le_arrowCongr_iff`: the transport preserves and reflects
+  extensions.
+* {forward}`LinearPMap.ker_arrowCongr`: the kernel of the transport is the image of the kernel under
+  $`a`.
+* {forward}`LinearPMap.ker_arrowCongr_eq_bot_iff`: the transport is injective exactly when $`T` is.
+* {forward}`LinearPMap.domRestrict_arrowCongr`: transport commutes with restricting the domain.
 -/
 
 public section
@@ -50,53 +61,54 @@ variable {R E F E' F' E'' F'' : Type*} [Ring R] [AddCommGroup E] [Module R E] [A
   [Module R F] [AddCommGroup E'] [Module R E'] [AddCommGroup F'] [Module R F'] [AddCommGroup E'']
   [Module R E''] [AddCommGroup F''] [Module R F'']
 
-/-- The transport `c T a⁻¹` of a partial linear map `T : E →ₗ.[R] F` along linear equivalences
-`a : E ≃ₗ[R] E'` and `c : F ≃ₗ[R] F'`: the partial linear map from `E'` to `F'` with domain
-`a (dom T)` sending `a x` to `c (T x)`. -/
+/-- The transport $`c T a^{-1}` of a partial linear map {lean}`T : E →ₗ.[R] F` along linear
+equivalences {lean}`a : E ≃ₗ[R] E'` and {lean}`c : F ≃ₗ[R] F'`: the partial linear map from
+{lean}`E'` to {lean}`F'` with domain $`a(\operatorname{dom}(T))` sending $`a(x)` to $`c(T(x))`. -/
 def arrowCongr (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') : E' →ₗ.[R] F' where
   domain := T.domain.map (a : E →ₗ[R] E')
   toFun := (c : F →ₗ[R] F') ∘ₗ T.toFun ∘ₗ ((a.submoduleMap T.domain).symm : _ →ₗ[R] T.domain)
 
 variable {T T' : E →ₗ.[R] F} {a : E ≃ₗ[R] E'} {c : F ≃ₗ[R] F'}
 
-/-- The domain of the transport is the image of the domain under `a`. -/
+/-- The domain of the transport is the image of the domain under {lean}`a`. -/
 theorem arrowCongr_domain (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     (T.arrowCongr a c).domain = T.domain.map (a : E →ₗ[R] E') :=
   (rfl)
 
-/-- A vector lies in the domain of `c T a⁻¹` exactly when its preimage under `a` lies in the domain
-of `T`. -/
+/-- A vector lies in the domain of $`c T a^{-1}` exactly when its preimage under {lean}`a` lies in
+the domain of {lean}`T`. -/
 @[simp]
 theorem mem_arrowCongr_domain_iff {x : E'} :
     x ∈ (T.arrowCongr a c).domain ↔ a.symm x ∈ T.domain := by
   rw [arrowCongr_domain, Submodule.mem_map_equiv]
 
-/-- `a` maps the domain of `T` into the domain of `c T a⁻¹`. -/
+/-- {lean}`a` maps the domain of {lean}`T` into the domain of $`c T a^{-1}`. -/
 theorem map_mem_arrowCongr_domain (x : T.domain) : a x ∈ (T.arrowCongr a c).domain := by
   simp
 
-/-- The transport acts as `x ↦ c (T (a⁻¹ x))`. -/
+/-- The transport acts as $`x \mapsto c(T(a^{-1}(x)))`. -/
 @[simp]
 theorem arrowCongr_apply (x : (T.arrowCongr a c).domain) :
     T.arrowCongr a c x = c (T ⟨a.symm x, mem_arrowCongr_domain_iff.1 x.property⟩) :=
   (rfl)
 
-/-- The transport sends `a x` to `c (T x)`. -/
+/-- The transport sends {lean}`a x` to {lean}`c (T x)`. -/
 theorem arrowCongr_apply_map (x : T.domain) {h : a x ∈ (T.arrowCongr a c).domain} :
     T.arrowCongr a c ⟨a x, h⟩ = c (T x) := by
   rw [arrowCongr_apply]
   congr 2
   exact Subtype.ext (a.symm_apply_apply _)
 
-/-- A pair lies on the graph of `c T a⁻¹` exactly when its image under `a⁻¹ × c⁻¹` lies on the
-graph of `T`. -/
+/-- A pair lies on the graph of $`c T a^{-1}` exactly when its image under $`a^{-1} \times c^{-1}`
+lies on the graph of {lean}`T`. -/
 theorem mem_graph_arrowCongr_iff {p : E' × F'} :
     p ∈ (T.arrowCongr a c).graph ↔ (a.symm p.1, c.symm p.2) ∈ T.graph := by
   simp only [mem_graph_iff, Subtype.exists, mem_arrowCongr_domain_iff, arrowCongr_apply,
     exists_and_left, exists_eq_left]
   exact exists_congr fun _ ↦ c.eq_symm_apply.symm
 
-/-- The graph of `c T a⁻¹` is the preimage of the graph of `T` under `a⁻¹ × c⁻¹`. -/
+/-- The graph of $`c T a^{-1}` is the preimage of the graph of {lean}`T` under
+$`a^{-1} \times c^{-1}`. -/
 theorem graph_arrowCongr (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     (T.arrowCongr a c).graph =
       T.graph.comap ((a.symm : E' →ₗ[R] E).prodMap (c.symm : F' →ₗ[R] F)) := by
@@ -118,20 +130,22 @@ theorem arrowCongr_arrowCongr (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F �
     rw [mem_graph_arrowCongr_iff, mem_graph_arrowCongr_iff, mem_graph_arrowCongr_iff]
     simp
 
-/-- Transporting along `a`, `c` and then along `a⁻¹`, `c⁻¹` recovers the original partial map. -/
+/-- Transporting along {lean}`a`, {lean}`c` and then along $`a^{-1}`, $`c^{-1}` recovers the
+original partial map. -/
 @[simp]
 theorem arrowCongr_arrowCongr_symm (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     (T.arrowCongr a c).arrowCongr a.symm c.symm = T := by
   rw [arrowCongr_arrowCongr, LinearEquiv.self_trans_symm, LinearEquiv.self_trans_symm,
     arrowCongr_refl]
 
-/-- Transporting along `a⁻¹`, `c⁻¹` and then along `a`, `c` recovers the original partial map. -/
+/-- Transporting along $`a^{-1}`, $`c^{-1}` and then along {lean}`a`, {lean}`c` recovers the
+original partial map. -/
 @[simp]
 theorem arrowCongr_symm_arrowCongr (S : E' →ₗ.[R] F') (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     (S.arrowCongr a.symm c.symm).arrowCongr a c = S := by
   simpa using arrowCongr_arrowCongr_symm S a.symm c.symm
 
-/-- Transport along `a` and `c` is injective. -/
+/-- Transport along {lean}`a` and {lean}`c` is injective. -/
 theorem arrowCongr_injective (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     Function.Injective fun T : E →ₗ.[R] F ↦ T.arrowCongr a c :=
   Function.LeftInverse.injective (g := fun S ↦ S.arrowCongr a.symm c.symm)
@@ -142,7 +156,8 @@ theorem arrowCongr_injective (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
 theorem arrowCongr_inj : T.arrowCongr a c = T'.arrowCongr a c ↔ T = T' :=
   (arrowCongr_injective a c).eq_iff
 
-/-- A transport of `T` equals `S` exactly when `T` is the transport of `S` along the inverses. -/
+/-- A transport of {lean}`T` equals {lean}`S` exactly when {lean}`T` is the transport of {lean}`S`
+along the inverses. -/
 theorem arrowCongr_eq_iff_eq_arrowCongr_symm {S : E' →ₗ.[R] F'} :
     T.arrowCongr a c = S ↔ T = S.arrowCongr a.symm c.symm := by
   rw [← arrowCongr_inj (a := a) (c := c), arrowCongr_symm_arrowCongr]
@@ -154,7 +169,7 @@ theorem arrowCongr_le_arrowCongr_iff : T.arrowCongr a c ≤ T'.arrowCongr a c �
     Submodule.comap_le_comap_iff_of_surjective, le_graph_iff]
   exact a.symm.surjective.prodMap c.symm.surjective
 
-/-- The kernel of `c T a⁻¹` is the image of the kernel of `T` under `a`. -/
+/-- The kernel of $`c T a^{-1}` is the image of the kernel of {lean}`T` under {lean}`a`. -/
 theorem ker_arrowCongr (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F') :
     (T.arrowCongr a c).ker = T.ker.map (a : E →ₗ[R] E') := by
   ext y
@@ -162,7 +177,7 @@ theorem ker_arrowCongr (T : E →ₗ.[R] F) (a : E ≃ₗ[R] E') (c : F ≃ₗ[R
     mem_graph_arrowCongr_iff]
   simp
 
-/-- A transport `c T a⁻¹` is injective exactly when `T` is. -/
+/-- A transport $`c T a^{-1}` is injective exactly when {lean}`T` is. -/
 @[simp]
 theorem ker_arrowCongr_eq_bot_iff : (T.arrowCongr a c).ker = ⊥ ↔ T.ker = ⊥ := by
   rw [ker_arrowCongr, Submodule.map_eq_bot_iff]

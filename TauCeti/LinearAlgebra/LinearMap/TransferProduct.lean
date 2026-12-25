@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 public import Mathlib.Algebra.Module.LinearMap.End
 
+set_option doc.verso true
+
 /-!
 # Ordered products of scaled transfers
 
-If `F ∘ Tᵢ`, multiplied by `cᵢ`, equals `Aᵢ ∘ F` for each index, the ordered product of
-all the `Aᵢ` transfers the ordered product of the `Tᵢ` with clearing scalar `∏ᵢ cᵢ`.
+If $`F \circ T_i`, multiplied by $`c_i`, equals $`A_i \circ F` for each index, the ordered product
+of all the $`A_i` transfers the ordered product of the $`T_i` with clearing scalar $`\prod_i c_i`.
 The order is retained, so no commuting hypotheses on the operators are needed.
 -/
 

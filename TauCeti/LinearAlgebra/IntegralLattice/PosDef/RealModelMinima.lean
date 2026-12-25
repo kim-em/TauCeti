@@ -8,34 +8,41 @@ module
 public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.SuccessiveMinima
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared-norm successive minima and the minima of the real model
 
-A positive definite integral lattice `M` in a rational vector space `V` has two kinds of
-successive minima. The squared-norm minima `M.successiveMinimum i` are natural numbers: the least
-bound `N` on the integral norms `B(x, x)` of `i + 1` vectors of `M` independent over `ℤ`. The
-real model `M.realModel hM`, the image `1 ⊗ M` of the carrier in the Euclidean space
-`ℝ ⊗[ℚ] V`, is a full lattice there, and has the successive minima
-`ZLattice.successiveMin (M.realModel hM) (ConvexBody.closedUnitBall _) i` for the closed unit
-ball: the least radius of a closed ball containing `i + 1` of its vectors independent over `ℝ`.
+A positive definite integral lattice $`M` in a rational vector space $`V` has two kinds of
+successive minima. The squared-norm minima {name}`TauCeti.IntegralLattice.successiveMinimum` of $`M`
+at index $`i` are natural numbers: the least bound $`N` on the integral norms $`B(x, x)` of $`i + 1`
+vectors of $`M` independent over $`\mathbb{Z}`. The real model $`\operatorname{realModel}(M, hM)`,
+the image $`1 \otimes M` of the carrier in the Euclidean space $`\mathbb{R} \otimes_{\mathbb{Q}} V`,
+is a full lattice there, and has the successive minima
+$`\operatorname{successiveMin}(\operatorname{realModel}(M, hM), \operatorname{closedUnitBall}, i)`
+for the closed unit ball: the least radius of a closed ball containing $`i + 1` of its vectors
+independent over $`\mathbb{R}`.
 
-The two agree up to a square: the `i`-th squared-norm minimum is the square of the `i`-th real
-minimum (`TauCeti.IntegralLattice.IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq`).
-Thus Minkowski-type estimates proved for the real minima of a full lattice in a Euclidean space
-apply to the natural-valued minima of rational lattices, and conversely. The ranks are matched
-by `TauCeti.IntegralLattice.RealModelSpace.finrank_eq`, along which the index is transported.
+The two agree up to a square: the $`i`-th squared-norm minimum is the square of the $`i`-th real
+minimum
+({forward}`TauCeti.IntegralLattice.IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq`). Thus
+Minkowski-type estimates proved for the real minima of a full lattice in a Euclidean space apply to
+the natural-valued minima of rational lattices, and conversely. The ranks are matched by
+{name}`TauCeti.IntegralLattice.RealModelSpace.finrank_eq`, along which the index is transported.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq`: the
-  squared-norm minimum `λᵢ^sq(M)` equals `λᵢ(1 ⊗ M, closed unit ball) ^ 2`.
-* `TauCeti.IntegralLattice.IsPosDef.successiveMin_realModel_eq_sqrt`: the real minimum is the
-  square root of the squared-norm minimum.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq`: the
+  squared-norm minimum $`\lambda_i^{\mathrm{sq}}(M)` equals
+  $`\lambda_i(1 \otimes M, \text{closed unit ball})^2`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.successiveMin_realModel_eq_sqrt`: the real minimum is
+  the square root of the squared-norm minimum.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes, Chapter 2: *Geometry of Numbers*,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes, Chapter 2: _Geometry of Numbers_,
   §2.3, the definition of the successive minima and Lemma 2.8.
 -/
 
@@ -47,10 +54,13 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {M : IntegralLattice V}
 
-/-- **Squared-norm and real successive minima.** For a positive definite integral lattice `M`,
-the `i`-th squared-norm successive minimum, a natural number, is the square of the `i`-th
-successive minimum of the real model `1 ⊗ M ⊆ ℝ ⊗[ℚ] V` for the closed unit ball. The index is
-transported along `finrank ℝ (ℝ ⊗[ℚ] V) = finrank ℤ M`. -/
+/-- *Squared-norm and real successive minima.* For a positive definite integral lattice {lean}`M`,
+the {lean}`i`-th squared-norm successive minimum, a natural number, is the square of the
+{lean}`i`-th successive minimum of the real model
+$`1 \otimes M \subseteq \mathbb{R} \otimes_{\mathbb{Q}} V` for the closed unit ball. The index is
+transported along
+$`\operatorname{finrank}(\mathbb{R}, \mathbb{R} \otimes_{\mathbb{Q}} V) = \operatorname{finrank}(\mathbb{Z}, M)`.
+-/
 theorem IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq (hM : M.IsPosDef)
     (i : Fin (finrank ℤ M)) :
     (M.successiveMinimum i : ℝ) = ZLattice.successiveMin (M.realModel hM)
@@ -89,9 +99,9 @@ theorem IsPosDef.successiveMinimum_eq_successiveMin_realModel_sq (hM : M.IsPosDe
           exact_mod_cast hxN k
     exact (Real.le_sqrt hlam (Nat.cast_nonneg _)).1 hle
 
-/-- The `i`-th successive minimum of the real model of a positive definite integral lattice `M`
-for the closed unit ball is the square root of the `i`-th squared-norm successive minimum
-of `M`. -/
+/-- The {lean}`i`-th successive minimum of the real model of a positive definite integral lattice
+{lean}`M` for the closed unit ball is the square root of the {lean}`i`-th squared-norm successive
+minimum of {lean}`M`. -/
 theorem IsPosDef.successiveMin_realModel_eq_sqrt (hM : M.IsPosDef) (i : Fin (finrank ℤ M)) :
     ZLattice.successiveMin (M.realModel hM) (ConvexBody.closedUnitBall _)
       (Fin.cast RealModelSpace.finrank_eq.symm i) = √(M.successiveMinimum i : ℝ) := by

@@ -7,31 +7,35 @@ module
 
 public import Mathlib.LinearAlgebra.LinearPMap
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for partial linear maps
 
-A partial linear map `A : E →ₗ.[R] F` over a ring `R` is in particular linear over any ring `S`
-acting compatibly through `R`, with the same domain and the same values.  This file records that
-restriction, `LinearPMap.restrictScalars S A`, the partial-map analogue of
-`Submodule.restrictScalars` and `LinearMap.restrictScalars`.  Its purpose is to let operator
-properties defined over a smaller scalar ring be applied to operators over a larger one; the
-motivating case is `S = ℝ`, `R = ℂ`, where the real-Banach-first semigroup development of Tau Ceti
-(dissipativity, generation of C₀-semigroups) is applied to operators on a complex Hilbert space.
-Since domain and action are preserved, membership and evaluation transport back and forth without
-change, and negation commutes with the restriction.
+A partial linear map $`A` from $`E` to $`F` over a ring $`R` is in particular linear over any ring
+$`S` acting compatibly through $`R`, with the same domain and the same values. This file records
+that restriction, {forward}`LinearPMap.restrictScalars` applied to $`S` and $`A`, the partial-map
+analogue of {name}`Submodule.restrictScalars` and {name}`LinearMap.restrictScalars`. Its purpose is
+to let operator properties defined over a smaller scalar ring be applied to operators over a larger
+one; the motivating case is $`S = \mathbb{R}`, $`R = \mathbb{C}`, where the real-Banach-first
+semigroup development of Tau Ceti (dissipativity, generation of C₀-semigroups) is applied to
+operators on a complex Hilbert space. Since domain and action are preserved, membership and
+evaluation transport back and forth without change, and negation commutes with the restriction.
 
 ## Main declarations
 
-* `LinearPMap.restrictScalars`: the restriction of a partial linear map to a smaller scalar ring.
-* `LinearPMap.mem_restrictScalars_domain` and `LinearPMap.restrictScalars_apply`: domain
-  membership and evaluation agree with those of the original map.
-* `LinearPMap.restrictScalars_neg` and `LinearPMap.restrictScalars_smul`: restriction of scalars
-  commutes with negation and with scalar multiplication of the map.
-* `LinearPMap.restrictScalars_injective`: a map is determined by its restriction.
-* `LinearPMap.restrictScalars_graph` and `LinearPMap.congr_fun_restrictScalars`: the graph is the
-  restriction of scalars of the graph, and a map equal to a restriction takes the restricted map's
-  values.
+* {forward}`LinearPMap.restrictScalars`: the restriction of a partial linear map to a smaller scalar
+  ring.
+* {forward}`LinearPMap.mem_restrictScalars_domain` and {forward}`LinearPMap.restrictScalars_apply`:
+  domain membership and evaluation agree with those of the original map.
+* {forward}`LinearPMap.restrictScalars_neg` and {forward}`LinearPMap.restrictScalars_smul`:
+  restriction of scalars commutes with negation and with scalar multiplication of the map.
+* {forward}`LinearPMap.restrictScalars_injective`: a map is determined by its restriction.
+* {forward}`LinearPMap.restrictScalars_graph` and {forward}`LinearPMap.congr_fun_restrictScalars`:
+  the graph is the restriction of scalars of the graph, and a map equal to a restriction takes the
+  restricted map's values.
 -/
 
 public section
@@ -44,8 +48,8 @@ variable (S : Type*) {R E F : Type*} [Ring R] [Ring S] [AddCommGroup E] [AddComm
   [Module R E] [Module R F] [Module S E] [Module S F] [SMul S R] [IsScalarTower S R E]
   [IsScalarTower S R F]
 
-/-- A partial linear map over `R`, regarded as a partial linear map over the smaller scalar ring
-`S`, with the same domain and values. -/
+/-- A partial linear map over {lean}`R`, regarded as a partial linear map over the smaller scalar
+ring {lean}`S`, with the same domain and values. -/
 def restrictScalars (A : E →ₗ.[R] F) : E →ₗ.[S] F where
   domain := A.domain.restrictScalars S
   toFun := A.toFun.restrictScalars S
@@ -55,13 +59,13 @@ theorem restrictScalars_domain (A : E →ₗ.[R] F) :
     (A.restrictScalars S).domain = A.domain.restrictScalars S :=
   (rfl)
 
-/-- Membership in the domain of the restriction is membership in the domain of `A`.  This is
-what `simp` proves from `restrictScalars_domain`, packaged for use in proof terms. -/
+/-- Membership in the domain of the restriction is membership in the domain of {lean}`A`.  This is
+what {tactic}`simp` proves from {name}`restrictScalars_domain`, packaged for use in proof terms. -/
 theorem mem_restrictScalars_domain (A : E →ₗ.[R] F) {x : E} :
     x ∈ (A.restrictScalars S).domain ↔ x ∈ A.domain := by
   rw [restrictScalars_domain, Submodule.restrictScalars_mem]
 
-/-- The restriction takes the values of `A`. -/
+/-- The restriction takes the values of {lean}`A`. -/
 @[simp]
 theorem restrictScalars_apply (A : E →ₗ.[R] F) (x : (A.restrictScalars S).domain) :
     A.restrictScalars S x = A ⟨x, (A.mem_restrictScalars_domain S).mp x.property⟩ :=

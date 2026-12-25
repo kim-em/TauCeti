@@ -8,20 +8,24 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TauCeti.Data.Fin.Sum
 public import TauCeti.Topology.Algebra.Module.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interleaving finite coordinate spaces
 
-Embed two finite coordinate spaces in one by placing the first in the even positions and the
-second in the odd positions, filling unused positions with zero. The ambient dimension is
-`2 * max a b`, so this convention is compatible with enlarging either input space. This is the
-coordinate injection used for block sums of finite Grassmannians; see the references in
-`TauCeti.Topology.Grassmannian.WhitneySum` for the classical disjoint-coordinate construction.
+Embed two finite coordinate spaces in one by placing the first in the even positions and the second
+in the odd positions, filling unused positions with zero. The ambient dimension is
+{forward_lean}`2 * max a b`, so this convention is compatible with enlarging either input space.
+This is the coordinate injection used for block sums of finite Grassmannians; see the references in
+{module -checked}`TauCeti.Topology.Grassmannian.WhitneySum` for the classical disjoint-coordinate
+construction.
 
-The index embedding is `TauCeti.interleaveIndex` from `TauCeti.Data.Fin.Sum`. The linear
-construction uses Mathlib's `Function.ExtendByZero.linearMap` and
-`LinearEquiv.sumArrowLequivProdArrow`. Continuity uses
-`Function.ExtendByZero.continuousLinearMap`.
+The index embedding is {name}`TauCeti.interleaveIndex` from {module}`TauCeti.Data.Fin.Sum`. The
+linear construction uses Mathlib's {name}`Function.ExtendByZero.linearMap` and
+{name}`LinearEquiv.sumArrowLequivProdArrow`. Continuity uses
+{name}`Function.ExtendByZero.continuousLinearMap`.
 -/
 
 public section

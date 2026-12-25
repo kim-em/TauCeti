@@ -6,36 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Niemeier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computable rational generators and coset decompositions for glued rootful rank-24 lattices
 
-`TauCeti.LinearAlgebra.IntegralLattice.Rank24.Niemeier` constructs each of the 23 rootful Niemeier
-lattices `N_r = r.lattice` by gluing `R_r = r.rootLattice` along its decoded glue subgroup
-`H_r = r.glueSubgroup`. Combining `TauCeti.DynkinType.piSimpleRootVectors` with
-`TauCeti.DynkinType.glueWordRepresentativeVector` and `TauCeti.glueWordVector`, this file makes both
-the `24` simple-root generators and the shortest glue-word generators computable in rational
-simple-root coordinates `∀ i, Fin (r.componentType i).rank → ℚ` for all 23 rows (and their named
-abbreviations `niemeierD24`, …, `niemeierA1TwentyFourth`).
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Rank24.Niemeier` constructs each of the 23 rootful
+Niemeier lattices $`N_r` = {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).lattice` by
+gluing $`R_r` = {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).rootLattice` along its
+decoded glue subgroup $`H_r` =
+{forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).glueSubgroup`. Combining
+{name}`TauCeti.DynkinType.piSimpleRootVectors` with
+{name}`TauCeti.DynkinType.glueWordRepresentativeVector` and {name}`TauCeti.glueWordVector`, this
+file makes both the $`24` simple-root generators and the shortest glue-word generators computable in
+rational simple-root coordinates
+{forward_lean (ns := TauCeti)}`∀ i, Fin ((r : RootfulNiemeierType).componentType i).rank → ℚ` for
+all 23 rows (and their named abbreviations
+{forward_lean (ns := TauCeti.RootfulNiemeierType)}`niemeierD24`, …,
+{forward_lean (ns := TauCeti.RootfulNiemeierType)}`niemeierA1TwentyFourth`).
 
 ## Main declarations
 
-* `TauCeti.RootfulNiemeierType.simpleRootVectors` and `span_simpleRootVectors`: the `24` norm-`2`
-  simple-root vectors spanning `r.rootLattice.carrier`.
-* `TauCeti.RootfulNiemeierType.glueGeneratorVectors` and
-  `lattice_carrier_eq_sup_span_glueGeneratorVectors`: computable shortest glue-generator vectors
-  from the row's digit glue words `r.glueWords`.
-* `TauCeti.RootfulNiemeierType.generatorVectors` and `span_generatorVectors`: computable finite
-  `ℤ`-generating set `r.simpleRootVectors ∪ r.glueGeneratorVectors` of `r.lattice.carrier`.
-* `TauCeti.RootfulNiemeierType.glueWordRepresentativeVector_mem_lattice_carrier_iff`,
-  `mem_lattice_carrier_iff_exists_sub_mem`, and `mem_lattice_carrier_iff_exists_int`: explicit
-  coset-membership criteria for `r.lattice.carrier`.
+* {forward}`TauCeti.RootfulNiemeierType.simpleRootVectors` and
+  {forward (full := TauCeti.RootfulNiemeierType.span_simpleRootVectors)}`span_simpleRootVectors`:
+  the $`24` norm-$`2` simple-root vectors spanning
+  {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).rootLattice.carrier`.
+* {forward}`TauCeti.RootfulNiemeierType.glueGeneratorVectors` and
+  {forward (full := TauCeti.RootfulNiemeierType.lattice_carrier_eq_sup_span_glueGeneratorVectors)}`lattice_carrier_eq_sup_span_glueGeneratorVectors`:
+  computable shortest glue-generator vectors from the row's digit glue words
+  {name}`TauCeti.RootfulNiemeierType.glueWords` of $`r`.
+* {forward}`TauCeti.RootfulNiemeierType.generatorVectors` and
+  {forward (full := TauCeti.RootfulNiemeierType.span_generatorVectors)}`span_generatorVectors`:
+  computable finite $`\mathbb{Z}`-generating set
+  {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).simpleRootVectors ∪ r.glueGeneratorVectors`
+  of {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).lattice.carrier`.
+* {forward}`TauCeti.RootfulNiemeierType.glueWordRepresentativeVector_mem_lattice_carrier_iff`,
+  {forward (full := TauCeti.RootfulNiemeierType.mem_lattice_carrier_iff_exists_sub_mem)}`mem_lattice_carrier_iff_exists_sub_mem`,
+  and
+  {forward (full := TauCeti.RootfulNiemeierType.mem_lattice_carrier_iff_exists_int)}`mem_lattice_carrier_iff_exists_int`:
+  explicit coset-membership criteria for
+  {forward_lean (ns := TauCeti)}`(r : RootfulNiemeierType).lattice.carrier`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4
   §§6--8 and Chapter 16 §1, Table 16.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates I--VII.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates I--VII.
 -/
 
 public section
@@ -44,39 +62,40 @@ namespace TauCeti.RootfulNiemeierType
 
 open IntegralLattice
 
-/-- **Computable finite set of simple-root vectors** of a row `r`, in componentwise Bourbaki
-simple-root coordinates `∀ i, Fin (r.componentType i).rank → ℚ`. -/
+/-- *Computable finite set of simple-root vectors* of a row {lean}`r`, in componentwise Bourbaki
+simple-root coordinates {lean}`∀ i, Fin (r.componentType i).rank → ℚ`. -/
 def simpleRootVectors (r : RootfulNiemeierType) :
     Finset (∀ i, Fin (r.componentType i).rank → ℚ) :=
   DynkinType.piSimpleRootVectors r.componentType
 
-/-- `r.simpleRootVectors` is `DynkinType.piSimpleRootVectors r.componentType`. -/
+/-- {lean}`r.simpleRootVectors` is {lean}`DynkinType.piSimpleRootVectors r.componentType`. -/
 theorem simpleRootVectors_def (r : RootfulNiemeierType) :
     r.simpleRootVectors = DynkinType.piSimpleRootVectors r.componentType := (rfl)
 
-/-- Membership in `r.simpleRootVectors` as an image of `DynkinType.piSimpleRootVector`. -/
+/-- Membership in {lean}`r.simpleRootVectors` as an image of {name}`DynkinType.piSimpleRootVector`.
+-/
 @[simp] theorem mem_simpleRootVectors_iff {r : RootfulNiemeierType}
     {v : ∀ i, Fin (r.componentType i).rank → ℚ} :
     v ∈ r.simpleRootVectors ↔ ∃ p, DynkinType.piSimpleRootVector r.componentType p = v := by
   rw [simpleRootVectors_def, DynkinType.mem_piSimpleRootVectors_iff]
 
-/-- Every row has `24` simple-root vectors. -/
+/-- Every row has $`24` simple-root vectors. -/
 @[simp] theorem card_simpleRootVectors (r : RootfulNiemeierType) :
     r.simpleRootVectors.card = 24 := by
   rw [simpleRootVectors_def, DynkinType.card_piSimpleRootVectors]; cases r <;> decide
 
-/-- Every simple-root vector of `r` lies in `r.rootLattice.carrier`. -/
+/-- Every simple-root vector of {lean}`r` lies in {lean}`r.rootLattice.carrier`. -/
 theorem simpleRootVectors_subset_rootLattice_carrier (r : RootfulNiemeierType) :
     (r.simpleRootVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) ⊆
       r.rootLattice.carrier :=
   DynkinType.piSimpleRootVectors_subset_carrier r.componentType r.isSimplyLaced_componentType
 
-/-- Every simple-root vector of `r` lies in `r.lattice.carrier`. -/
+/-- Every simple-root vector of {lean}`r` lies in {lean}`r.lattice.carrier`. -/
 theorem simpleRootVectors_subset_lattice_carrier (r : RootfulNiemeierType) :
     (r.simpleRootVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) ⊆ r.lattice.carrier :=
   r.simpleRootVectors_subset_rootLattice_carrier.trans r.rootLattice_carrier_le_lattice_carrier
 
-/-- Every simple-root vector of `r` has squared norm `2` in `r.lattice`. -/
+/-- Every simple-root vector of {lean}`r` has squared norm $`2` in {lean}`r.lattice`. -/
 theorem form_self_of_mem_simpleRootVectors (r : RootfulNiemeierType)
     {v : ∀ i, Fin (r.componentType i).rank → ℚ} (hv : v ∈ r.simpleRootVectors) :
     r.lattice.form v v = 2 := by
@@ -84,31 +103,33 @@ theorem form_self_of_mem_simpleRootVectors (r : RootfulNiemeierType)
   rw [r.lattice_form]
   exact DynkinType.form_piSimpleRootVector_self r.componentType r.isSimplyLaced_componentType p
 
-/-- **The `24` simple-root vectors of `r` span `r.rootLattice.carrier` over `ℤ`.** -/
+/-- *The $`24` simple-root vectors of {lean}`r` span {lean}`r.rootLattice.carrier` over
+$`\mathbb{Z}`.* -/
 @[simp] theorem span_simpleRootVectors (r : RootfulNiemeierType) :
     Submodule.span ℤ (r.simpleRootVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) =
       r.rootLattice.carrier :=
   DynkinType.span_piSimpleRootVectors r.componentType r.isSimplyLaced_componentType
 
-/-- **Computable finite set of shortest glue-generator vectors** of a row `r`, obtained from the
-row's digit glue words `r.glueWords` (expanded from its patterns and span mode) via
-`glueWordVector`. -/
+/-- *Computable finite set of shortest glue-generator vectors* of a row {lean}`r`, obtained from the
+row's digit glue words {lean}`r.glueWords` (expanded from its patterns and span mode) via
+{name}`glueWordVector`. -/
 def glueGeneratorVectors (r : RootfulNiemeierType) :
     Finset (∀ i, Fin (r.componentType i).rank → ℚ) :=
   r.glueWords.image (glueWordVector r.componentType)
 
-/-- `r.glueGeneratorVectors` is the image of `r.glueWords` under `glueWordVector`. -/
+/-- {lean}`r.glueGeneratorVectors` is the image of {lean}`r.glueWords` under {name}`glueWordVector`.
+-/
 theorem glueGeneratorVectors_def (r : RootfulNiemeierType) :
     r.glueGeneratorVectors = r.glueWords.image (glueWordVector r.componentType) := (rfl)
 
-/-- Membership in `r.glueGeneratorVectors` as an image of `r.glueWords`. -/
+/-- Membership in {lean}`r.glueGeneratorVectors` as an image of {lean}`r.glueWords`. -/
 @[simp] theorem mem_glueGeneratorVectors_iff {r : RootfulNiemeierType}
     {v : ∀ i, Fin (r.componentType i).rank → ℚ} :
     v ∈ r.glueGeneratorVectors ↔ ∃ l ∈ r.glueWords, glueWordVector r.componentType l = v := by
   simp [glueGeneratorVectors_def]
 
-/-- Distinct digit glue words in `r.glueWords` produce distinct vectors in
-`r.glueGeneratorVectors`. -/
+/-- Distinct digit glue words in {lean}`r.glueWords` produce distinct vectors in
+{lean}`r.glueGeneratorVectors`. -/
 @[simp] theorem card_glueGeneratorVectors (r : RootfulNiemeierType) :
     r.glueGeneratorVectors.card = r.glueWords.card := by
   rw [glueGeneratorVectors_def]
@@ -122,8 +143,8 @@ theorem glueGeneratorVectors_def (r : RootfulNiemeierType) :
   exact ((decodeGlueWord_eq_some_iff _ _ _ _).mp hd₁).trans
     ((decodeGlueWord_eq_some_iff _ _ _ _).mp hd₂).symm
 
-/-- `r.glueGeneratorVectors` is the image of `r.glueGenerators` under
-`DynkinType.glueWordRepresentativeVector`. -/
+/-- {lean}`r.glueGeneratorVectors` is the image of {lean}`r.glueGenerators` under
+{name}`DynkinType.glueWordRepresentativeVector`. -/
 theorem coe_glueGeneratorVectors_eq_image_glueGenerators (r : RootfulNiemeierType) :
     (r.glueGeneratorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) =
       DynkinType.glueWordRepresentativeVector r.componentType r.isSimplyLaced_componentType ''
@@ -136,7 +157,7 @@ theorem coe_glueGeneratorVectors_eq_image_glueGenerators (r : RootfulNiemeierTyp
     exact ⟨encodeGlueWord r.componentType r.isSimplyLaced_componentType w,
       mem_glueGenerators_iff.mp hw, glueWordVector_encodeGlueWord _ _ w⟩
 
-/-- Every glue-generator vector of `r` lies in `r.rootLattice.dualCarrier`. -/
+/-- Every glue-generator vector of {lean}`r` lies in {lean}`r.rootLattice.dualCarrier`. -/
 theorem glueGeneratorVectors_subset_dualCarrier (r : RootfulNiemeierType) :
     (r.glueGeneratorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) ⊆
       r.rootLattice.dualCarrier := by
@@ -145,8 +166,8 @@ theorem glueGeneratorVectors_subset_dualCarrier (r : RootfulNiemeierType) :
   exact glueWordVector_mem_dualCarrier r.componentType r.valid_componentType
     r.isSimplyLaced_componentType l
 
-/-- **Explicit shortest-representative span formula for `N_r`**: `r.lattice.carrier` is spanned by
-`r.rootLattice.carrier` and `r.glueGeneratorVectors`. -/
+/-- *Explicit shortest-representative span formula for $`N_r`*: {lean}`r.lattice.carrier` is spanned
+by {lean}`r.rootLattice.carrier` and {lean}`r.glueGeneratorVectors`. -/
 theorem lattice_carrier_eq_sup_span_glueGeneratorVectors (r : RootfulNiemeierType) :
     r.lattice.carrier = r.rootLattice.carrier ⊔
       Submodule.span ℤ (r.glueGeneratorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) := by
@@ -155,15 +176,16 @@ theorem lattice_carrier_eq_sup_span_glueGeneratorVectors (r : RootfulNiemeierTyp
     r.componentType r.isSimplyLaced_componentType r.valid_componentType
     r.glueSubgroup r.isIsotropic_glueSubgroup (glueSubgroup_def r).symm
 
-/-- Every glue-generator vector of `r` lies in `r.lattice.carrier`. -/
+/-- Every glue-generator vector of {lean}`r` lies in {lean}`r.lattice.carrier`. -/
 theorem glueGeneratorVectors_subset_lattice_carrier (r : RootfulNiemeierType) :
     (r.glueGeneratorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) ⊆
       r.lattice.carrier := by
   rw [lattice_carrier_eq_sup_span_glueGeneratorVectors]
   exact Submodule.subset_span.trans (SetLike.coe_subset_coe.mpr le_sup_right)
 
-/-- For every digit glue word `l ∈ r.glueWords` of the row, `glueWordVector r.componentType l` has
-squared norm `glueWordMinimum r.componentType l` in `r.lattice`. -/
+/-- For every digit glue word {lean}`l ∈ r.glueWords` of the row,
+{lean}`glueWordVector r.componentType l` has squared norm {lean}`glueWordMinimum r.componentType l`
+in {lean}`r.lattice`. -/
 theorem form_glueWordVector_self_of_mem_glueWords (r : RootfulNiemeierType) {l : List ℕ}
     (hl : l ∈ r.glueWords) :
     r.lattice.form (glueWordVector r.componentType l) (glueWordVector r.componentType l) =
@@ -172,8 +194,8 @@ theorem form_glueWordVector_self_of_mem_glueWords (r : RootfulNiemeierType) {l :
   exact form_glueWordVector_self r.componentType r.valid_componentType
     r.isSimplyLaced_componentType (isValidGlueWord_of_mem_glueWords hl)
 
-/-- Every non-zero digit glue word `l ∈ r.glueWords` of the row yields a glue-generator vector of
-squared norm at least `4`. -/
+/-- Every non-zero digit glue word {lean}`l ∈ r.glueWords` of the row yields a glue-generator vector
+of squared norm at least $`4`. -/
 theorem four_le_form_glueWordVector_self_of_mem_glueWords (r : RootfulNiemeierType) {l : List ℕ}
     (hl : l ∈ r.glueWords) (hne : l ≠ List.replicate r.components.length 0) :
     4 ≤ r.lattice.form (glueWordVector r.componentType l) (glueWordVector r.componentType l) := by
@@ -185,7 +207,7 @@ theorem four_le_form_glueWordVector_self_of_mem_glueWords (r : RootfulNiemeierTy
   rw [(decodeGlueWord_eq_some_iff _ _ _ _).mp hdec, glueWordMinimum_encodeGlueWord]
   exact four_le_sum_glueMinimum_of_mem_glueSubgroup r hwmem hw0
 
-/-- Every nonzero vector `v ∈ r.glueGeneratorVectors` has squared norm at least `4`. -/
+/-- Every nonzero vector {lean}`v ∈ r.glueGeneratorVectors` has squared norm at least $`4`. -/
 theorem four_le_form_self_of_mem_glueGeneratorVectors (r : RootfulNiemeierType)
     {v : ∀ i, Fin (r.componentType i).rank → ℚ} (hv : v ∈ r.glueGeneratorVectors) (hv0 : v ≠ 0) :
     4 ≤ r.lattice.form v v := by
@@ -193,35 +215,37 @@ theorem four_le_form_self_of_mem_glueGeneratorVectors (r : RootfulNiemeierType)
   exact r.four_le_form_glueWordVector_self_of_mem_glueWords hl fun h ↦
     hv0 (h ▸ glueWordVector_replicate_zero r.componentType r.components.length)
 
-/-- **Computable finite `ℤ`-generating set of `N_r`**: `r.simpleRootVectors ∪
-r.glueGeneratorVectors`. -/
+/-- *Computable finite $`\mathbb{Z}`-generating set of $`N_r`*:
+{lean}`r.simpleRootVectors ∪ r.glueGeneratorVectors`. -/
 def generatorVectors (r : RootfulNiemeierType) :
     Finset (∀ i, Fin (r.componentType i).rank → ℚ) :=
   r.simpleRootVectors ∪ r.glueGeneratorVectors
 
-/-- `r.generatorVectors` is `r.simpleRootVectors ∪ r.glueGeneratorVectors`. -/
+/-- {lean}`r.generatorVectors` is {lean}`r.simpleRootVectors ∪ r.glueGeneratorVectors`. -/
 theorem generatorVectors_def (r : RootfulNiemeierType) :
     r.generatorVectors = r.simpleRootVectors ∪ r.glueGeneratorVectors := (rfl)
 
-/-- Membership in `r.generatorVectors` splits across simple roots and glue generators. -/
+/-- Membership in {lean}`r.generatorVectors` splits across simple roots and glue generators. -/
 @[simp] theorem mem_generatorVectors_iff {r : RootfulNiemeierType}
     {v : ∀ i, Fin (r.componentType i).rank → ℚ} :
     v ∈ r.generatorVectors ↔ v ∈ r.simpleRootVectors ∨ v ∈ r.glueGeneratorVectors := by
   rw [generatorVectors_def, Finset.mem_union]
 
-/-- **The computable finite set `r.generatorVectors` spans `r.lattice.carrier` over `ℤ`.** -/
+/-- *The computable finite set {lean}`r.generatorVectors` spans {lean}`r.lattice.carrier` over
+$`\mathbb{Z}`.* -/
 @[simp] theorem span_generatorVectors (r : RootfulNiemeierType) :
     Submodule.span ℤ (r.generatorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) =
       r.lattice.carrier := by
   rw [generatorVectors_def, Finset.coe_union, Submodule.span_union,
     span_simpleRootVectors, ← lattice_carrier_eq_sup_span_glueGeneratorVectors]
 
-/-- Every vector in `r.generatorVectors` lies in `r.lattice.carrier`. -/
+/-- Every vector in {lean}`r.generatorVectors` lies in {lean}`r.lattice.carrier`. -/
 theorem generatorVectors_subset_lattice_carrier (r : RootfulNiemeierType) :
     (r.generatorVectors : Set (∀ i, Fin (r.componentType i).rank → ℚ)) ⊆ r.lattice.carrier := by
   rw [← r.span_generatorVectors]; exact Submodule.subset_span
 
-/-- `glueWordRepresentativeVector` of `w` lies in `r.lattice.carrier` iff `w ∈ r.glueSubgroup`. -/
+/-- {name}`TauCeti.DynkinType.glueWordRepresentativeVector` of {lean}`w` lies in
+{lean}`r.lattice.carrier` iff {lean}`w ∈ r.glueSubgroup`. -/
 @[simp] theorem glueWordRepresentativeVector_mem_lattice_carrier_iff (r : RootfulNiemeierType)
     (w : r.glueModule) :
     DynkinType.glueWordRepresentativeVector r.componentType r.isSimplyLaced_componentType w ∈
@@ -231,7 +255,7 @@ theorem generatorVectors_subset_lattice_carrier (r : RootfulNiemeierType) :
     r.componentType r.isSimplyLaced_componentType r.valid_componentType
     r.glueSubgroup r.isIsotropic_glueSubgroup w
 
-/-- **Every glue-word representative attains the coset minimum norm `μ(w)` in `N_r`.** -/
+/-- *Every glue-word representative attains the coset minimum norm $`\mu(w)` in $`N_r`.* -/
 theorem lattice_form_glueWordRepresentativeVector_self (r : RootfulNiemeierType)
     (w : r.glueModule) :
     r.lattice.form
@@ -241,7 +265,7 @@ theorem lattice_form_glueWordRepresentativeVector_self (r : RootfulNiemeierType)
   rw [r.lattice_form]
   exact DynkinType.form_glueWordRepresentativeVector_self _ _ r.valid_componentType w
 
-/-- **Every nonzero glue word in `H_r` has canonical representative of norm at least `4`.** -/
+/-- *Every nonzero glue word in $`H_r` has canonical representative of norm at least $`4`.* -/
 theorem four_le_lattice_form_glueWordRepresentativeVector_self (r : RootfulNiemeierType)
     {w : r.glueModule} (hw : w ∈ r.glueSubgroup) (hw0 : w ≠ 0) :
     4 ≤ r.lattice.form
@@ -251,9 +275,9 @@ theorem four_le_lattice_form_glueWordRepresentativeVector_self (r : RootfulNieme
   rw [lattice_form_glueWordRepresentativeVector_self]
   exact r.four_le_sum_glueMinimum_of_mem_glueSubgroup hw hw0
 
-/-- **Explicit coset decomposition of `N_r`**: `x ∈ r.lattice.carrier` iff `x` differs from
-`glueWordRepresentativeVector _ _ w`, for some `w ∈ r.glueSubgroup`, by a vector in
-`r.rootLattice.carrier`. -/
+/-- *Explicit coset decomposition of $`N_r`*: {lean}`x ∈ r.lattice.carrier` iff {lean}`x` differs
+from the representative {name}`DynkinType.glueWordRepresentativeVector` of some $`w` in
+{lean}`r.glueSubgroup` by a vector in {lean}`r.rootLattice.carrier`. -/
 theorem mem_lattice_carrier_iff_exists_sub_mem (r : RootfulNiemeierType)
     (x : ∀ i, Fin (r.componentType i).rank → ℚ) :
     x ∈ r.lattice.carrier ↔ ∃ w ∈ r.glueSubgroup,
@@ -264,9 +288,9 @@ theorem mem_lattice_carrier_iff_exists_sub_mem (r : RootfulNiemeierType)
     r.isSimplyLaced_componentType r.valid_componentType r.glueSubgroup
     r.isIsotropic_glueSubgroup x
 
-/-- **Coordinatewise integer membership criterion for `N_r`**: `x ∈ r.lattice.carrier` iff there is
-`w ∈ r.glueSubgroup` such that every coordinate `x i j` differs from the corresponding coordinate of
-`glueRepresentativeVector` by an integer. -/
+/-- *Coordinatewise integer membership criterion for $`N_r`*: {lean}`x ∈ r.lattice.carrier` iff
+there is $`w` in {lean}`r.glueSubgroup` such that every coordinate $`x(i, j)` differs from the
+corresponding coordinate of {name}`TauCeti.DynkinType.glueRepresentativeVector` by an integer. -/
 theorem mem_lattice_carrier_iff_exists_int (r : RootfulNiemeierType)
     (x : ∀ i, Fin (r.componentType i).rank → ℚ) :
     x ∈ r.lattice.carrier ↔ ∃ w ∈ r.glueSubgroup, ∀ i j, ∃ z : ℤ,

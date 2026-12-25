@@ -8,14 +8,17 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly independent sequences in modules that are not finite
 
-A free module that is not finitely generated contains a linearly independent sequence, taken from
-a basis (`Module.exists_linearIndependent_nat_of_not_finite`). Over a ring with the strong rank
-condition this characterizes the free modules that are not finitely generated
-(`Module.not_finite_iff_exists_linearIndependent_nat`). In particular, a vector space is
+A free module that is not finitely generated contains a linearly independent sequence, taken from a
+basis ({forward}`Module.exists_linearIndependent_nat_of_not_finite`). Over a ring with the strong
+rank condition this characterizes the free modules that are not finitely generated
+({forward}`Module.not_finite_iff_exists_linearIndependent_nat`). In particular, a vector space is
 infinite-dimensional exactly when it contains a linearly independent sequence.
 -/
 

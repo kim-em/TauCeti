@@ -6,38 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IdealEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices alternating modulo an ideal
 
-A square matrix `N` over a commutative semiring is *alternating modulo an ideal* `I`
-(`Matrix.IsAltMod`) when its diagonal entries and its symmetric sums `N i j + N j i` lie in `I`.
-Then the quadratic expression `xᵀ N x` lies in `I` for every vector `x`
-(`Matrix.IsAltMod.dotProduct_mulVec_mem`), and `Pᵀ N P` is again alternating modulo `I` for every
-matrix `P`, square or not (`Matrix.IsAltMod.transpose_mul_mul`). Over a commutative ring the
-converse holds (`Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`), and modulo `⊥` it says
-exactly that the quadratic form `x ↦ xᵀ N x` vanishes (`Matrix.isAltMod_bot_iff`).
+A square matrix $`N` over a commutative semiring is _alternating modulo an ideal_ $`I`
+({forward}`Matrix.IsAltMod`) when its diagonal entries and its symmetric sums $`N(i, j) + N(j, i)`
+lie in $`I`. Then the quadratic expression $`x^T N x` lies in $`I` for every vector $`x`
+({forward}`Matrix.IsAltMod.dotProduct_mulVec_mem`), and $`P^T N P` is again alternating modulo $`I`
+for every matrix $`P`, square or not ({forward}`Matrix.IsAltMod.transpose_mul_mul`). Over a
+commutative ring the converse holds ({forward}`Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`),
+and modulo $`\bot` it says exactly that the quadratic form $`x \mapsto x^T N x` vanishes
+({forward}`Matrix.isAltMod_bot_iff`).
 
-This is the condition that cuts the orthogonal group scheme of a quadratic form out of `GLₙ` in
-every characteristic: `g` preserves the form with coefficient matrix `M` exactly when
-`gᵀ M g - M` is alternating, which is weaker than `gᵀ M g = M` when `M` is not symmetric.
+This is the condition that cuts the orthogonal group scheme of a quadratic form out of
+$`\operatorname{GL}_n` in every characteristic: $`g` preserves the form with coefficient matrix $`M`
+exactly when $`g^T M g - M` is alternating, which is weaker than $`g^T M g = M` when $`M` is not
+symmetric.
 
 ## Main declarations
 
-* `Matrix.IsAltMod`: alternating modulo an ideal, with `Matrix.isAltMod_iff`,
-  `Matrix.IsAltMod.of_mem`, `Matrix.IsAltMod.diag_mem` and `Matrix.IsAltMod.add_transpose_mem`.
-* `Matrix.IsAltMod.sum_mul_mul_mem` and `Matrix.IsAltMod.dotProduct_mulVec_mem`: the quadratic
-  expression of such a matrix lies in the ideal.
-* `Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`: the converse, over a commutative ring.
-* `Matrix.IsAltMod.transpose_mul_mul`: stability under framing `N ↦ Pᵀ N P`.
-* `Matrix.IsAltMod.map`: stability under a ring morphism carrying the ideal into another.
-* `Matrix.altRelationSet`: the diagonal entries and symmetric sums, which generate the smallest
-  ideal modulo which the matrix is alternating (`Matrix.span_altRelationSet_le_iff`), with
-  `Matrix.mem_altRelationSet_iff`, `Matrix.image_altRelationSet` and
-  `Matrix.IsAltMod.apply_mem_of_map`.
-* `Matrix.isAltMod_bot_iff`: alternating modulo `⊥` means the quadratic form vanishes.
-* `Matrix.mul_mul_transpose_apply_self`: congruence `x ↦ h * x * hᵀ` by any matrix `h` keeps the
-  diagonal of an alternating matrix (`xᵀ = -x` with zero diagonal) zero.
+* {forward}`Matrix.IsAltMod`: alternating modulo an ideal, with {forward}`Matrix.isAltMod_iff`,
+  {forward}`Matrix.IsAltMod.of_mem`, {forward}`Matrix.IsAltMod.diag_mem` and
+  {forward}`Matrix.IsAltMod.add_transpose_mem`.
+* {forward}`Matrix.IsAltMod.sum_mul_mul_mem` and {forward}`Matrix.IsAltMod.dotProduct_mulVec_mem`:
+  the quadratic expression of such a matrix lies in the ideal.
+* {forward}`Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`: the converse, over a commutative
+  ring.
+* {forward}`Matrix.IsAltMod.transpose_mul_mul`: stability under framing $`N \mapsto P^T N P`.
+* {forward}`Matrix.IsAltMod.map`: stability under a ring morphism carrying the ideal into another.
+* {forward}`Matrix.altRelationSet`: the diagonal entries and symmetric sums, which generate the
+  smallest ideal modulo which the matrix is alternating
+  ({forward}`Matrix.span_altRelationSet_le_iff`), with {forward}`Matrix.mem_altRelationSet_iff`,
+  {forward}`Matrix.image_altRelationSet` and {forward}`Matrix.IsAltMod.apply_mem_of_map`.
+* {forward}`Matrix.isAltMod_bot_iff`: alternating modulo $`\bot` means the quadratic form vanishes.
+* {forward}`Matrix.mul_mul_transpose_apply_self`: congruence $`x \mapsto h \cdot x \cdot h^T` by any
+  matrix $`h` keeps the diagonal of an alternating matrix ($`x^T = -x` with zero diagonal) zero.
 -/
 
 public section
@@ -52,13 +59,15 @@ section CommSemiring
 
 variable [CommSemiring S]
 
-/-- A square matrix is **alternating modulo an ideal** `I` when its diagonal entries and its
-symmetric sums `N i j + N j i` lie in `I`. For finite `ι` over a commutative ring this says that
-`xᵀ N x ∈ I` for every vector `x` (`Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`). -/
+/-- A square matrix is *alternating modulo an ideal* {lean}`I` when its diagonal entries and its
+symmetric sums $`N(i, j) + N(j, i)` lie in {lean}`I`. For finite {lean}`ι` over a commutative ring
+this says that $`x^T N x \in I` for every vector $`x`
+({forward}`Matrix.isAltMod_iff_forall_dotProduct_mulVec_mem`). -/
 def IsAltMod (I : Ideal S) (N : Matrix ι ι S) : Prop :=
   (∀ i, N i i ∈ I) ∧ ∀ i j, N i j + N j i ∈ I
 
-/-- Unfolding `Matrix.IsAltMod`: the diagonal entries and the symmetric sums lie in the ideal. -/
+/-- Unfolding {name}`Matrix.IsAltMod`: the diagonal entries and the symmetric sums lie in the ideal.
+-/
 theorem isAltMod_iff {I : Ideal S} {N : Matrix ι ι S} :
     IsAltMod I N ↔ (∀ i, N i i ∈ I) ∧ ∀ i j, N i j + N j i ∈ I :=
   Iff.rfl
@@ -67,15 +76,17 @@ namespace IsAltMod
 
 variable {I J : Ideal S} {N N' : Matrix ι ι S}
 
-/-- A matrix whose diagonal entries and symmetric sums lie in `I` is alternating modulo `I`. -/
+/-- A matrix whose diagonal entries and symmetric sums lie in {lean}`I` is alternating modulo
+{lean}`I`. -/
 theorem of_mem (hdiag : ∀ i, N i i ∈ I) (hsum : ∀ i j, N i j + N j i ∈ I) : IsAltMod I N :=
   ⟨hdiag, hsum⟩
 
-/-- The diagonal entries of a matrix alternating modulo `I` lie in `I`. -/
+/-- The diagonal entries of a matrix alternating modulo {lean}`I` lie in {lean}`I`. -/
 theorem diag_mem (hN : IsAltMod I N) (i : ι) : N i i ∈ I :=
   hN.1 i
 
-/-- The symmetric sums `N i j + N j i` of a matrix alternating modulo `I` lie in `I`. -/
+/-- The symmetric sums {lean}`N i j + N j i` of a matrix alternating modulo {lean}`I` lie in
+{lean}`I`. -/
 theorem add_transpose_mem (hN : IsAltMod I N) (i j : ι) : N i j + N j i ∈ I :=
   hN.2 i j
 
@@ -83,7 +94,8 @@ theorem add_transpose_mem (hN : IsAltMod I N) (i j : ι) : N i j + N j i ∈ I :
 theorem zero : IsAltMod I (0 : Matrix ι ι S) :=
   of_mem (fun _ => by simp) fun _ _ => by simp
 
-/-- The quadratic expression `Σᵢ Σⱼ aᵢ aⱼ Nᵢⱼ` of a matrix alternating modulo `I` lies in `I`. -/
+/-- The quadratic expression $`\Sigma_i \Sigma_j a_i a_j N_{ij}` of a matrix alternating modulo
+{lean}`I` lies in {lean}`I`. -/
 theorem sum_mul_mul_mem [Fintype ι] (hN : IsAltMod I N) (a : ι → S) :
     ∑ i, ∑ j, a i * a j * N i j ∈ I := by
   classical
@@ -105,7 +117,8 @@ theorem sum_mul_mul_mem [Fintype ι] (hN : IsAltMod I N) (a : ι → S) :
     exact add_mem (add_mem (I.mul_mem_left _ (hN.diag_mem k))
       (Ideal.sum_mem _ fun j _ => I.mul_mem_left _ (hN.add_transpose_mem k j))) ih
 
-/-- The quadratic expression `xᵀ N x` of a matrix alternating modulo `I` lies in `I`. -/
+/-- The quadratic expression $`x^T N x` of a matrix alternating modulo {lean}`I` lies in {lean}`I`.
+-/
 theorem dotProduct_mulVec_mem [Fintype ι] (hN : IsAltMod I N) (x : ι → S) :
     x ⬝ᵥ (N *ᵥ x) ∈ I := by
   have hform : x ⬝ᵥ (N *ᵥ x) = ∑ i, ∑ j, x i * x j * N i j := by
@@ -114,8 +127,8 @@ theorem dotProduct_mulVec_mem [Fintype ι] (hN : IsAltMod I N) (x : ι → S) :
     ring
   exact hform ▸ hN.sum_mul_mul_mem x
 
-/-- A matrix alternating modulo `I` stays so when framed by any matrix, square or not:
-`Pᵀ N P`. -/
+/-- A matrix alternating modulo {lean}`I` stays so when framed by any matrix, square or not:
+$`P^T N P`. -/
 theorem transpose_mul_mul [Fintype ι] (hN : IsAltMod I N) (P : Matrix ι κ S) :
     IsAltMod I (Pᵀ * N * P) := by
   refine of_mem (fun k => ?_) fun k l => ?_
@@ -133,14 +146,15 @@ theorem transpose_mul_mul [Fintype ι] (hN : IsAltMod I N) (P : Matrix ι κ S) 
     rw [hsum]
     exact Matrix.mul_mul_apply_mem (fun i j => hN.add_transpose_mem i j) _ _ k l
 
-/-- The sum of two matrices alternating modulo `I` is alternating modulo `I`. -/
+/-- The sum of two matrices alternating modulo {lean}`I` is alternating modulo {lean}`I`. -/
 theorem add (hN : IsAltMod I N) (hN' : IsAltMod I N') : IsAltMod I (N + N') :=
   of_mem (fun i => by simpa using add_mem (hN.diag_mem i) (hN'.diag_mem i))
     fun i j => by
       rw [Matrix.add_apply, Matrix.add_apply, add_add_add_comm]
       exact add_mem (hN.add_transpose_mem i j) (hN'.add_transpose_mem i j)
 
-/-- A multiple `c • N` of a matrix alternating modulo `I` is alternating modulo `I`. -/
+/-- A multiple $`c \cdot N` of a matrix alternating modulo {lean}`I` is alternating modulo
+{lean}`I`. -/
 theorem smul (hN : IsAltMod I N) (c : S) : IsAltMod I (c • N) :=
   of_mem (fun i => by simpa using I.mul_mem_left c (hN.diag_mem i))
     fun i j => by
@@ -151,8 +165,8 @@ theorem smul (hN : IsAltMod I N) (c : S) : IsAltMod I (c • N) :=
 theorem mono (hIJ : I ≤ J) (hN : IsAltMod I N) : IsAltMod J N :=
   of_mem (fun i => hIJ (hN.diag_mem i)) fun i j => hIJ (hN.add_transpose_mem i j)
 
-/-- A ring morphism carrying `I` into `J` carries matrices alternating modulo `I` to matrices
-alternating modulo `J`. -/
+/-- A ring morphism carrying {lean}`I` into {lean}`J` carries matrices alternating modulo {lean}`I`
+to matrices alternating modulo {lean}`J`. -/
 theorem map {T F : Type*} [CommSemiring T] [FunLike F S T] [RingHomClass F S T] {J : Ideal T}
     (hN : IsAltMod I N) (f : F) (hIJ : I.map (f : S →+* T) ≤ J) : IsAltMod J (N.map f) :=
   of_mem (fun i => hIJ (Ideal.mem_map_of_mem (f : S →+* T) (hN.diag_mem i)))
@@ -162,9 +176,9 @@ theorem map {T F : Type*} [CommSemiring T] [FunLike F S T] [RingHomClass F S T] 
 
 end IsAltMod
 
-/-- **The alternating relations** of a square matrix `N`: its diagonal entries `N i i` and its
-symmetric sums `N i j + N j i`. They generate the smallest ideal modulo which `N` is alternating
-(`Matrix.span_altRelationSet_le_iff`). -/
+/-- *The alternating relations* of a square matrix {lean}`N`: its diagonal entries $`N(i, i)` and
+its symmetric sums $`N(i, j) + N(j, i)`. They generate the smallest ideal modulo which {lean}`N` is
+alternating ({forward}`Matrix.span_altRelationSet_le_iff`). -/
 def altRelationSet (N : Matrix ι ι S) : Set S :=
   Set.range (fun i => N i i) ∪ Set.range fun ij : ι × ι => N ij.1 ij.2 + N ij.2 ij.1
 
@@ -174,15 +188,15 @@ theorem altRelationSet_def (N : Matrix ι ι S) :
       Set.range (fun i => N i i) ∪ Set.range fun ij : ι × ι => N ij.1 ij.2 + N ij.2 ij.1 := by
   rw [altRelationSet]
 
-/-- An alternating relation of `N` is a diagonal entry `N i i` or a symmetric sum
-`N i j + N j i`. -/
+/-- An alternating relation of {lean}`N` is a diagonal entry $`N(i, i)` or a symmetric sum
+$`N(i, j) + N(j, i)`. -/
 @[simp]
 theorem mem_altRelationSet_iff {N : Matrix ι ι S} {x : S} :
     x ∈ N.altRelationSet ↔ (∃ i, N i i = x) ∨ ∃ i j, N i j + N j i = x := by
   rw [altRelationSet_def, Set.mem_union, Set.mem_range, Set.mem_range, Prod.exists]
 
-/-- The image of the alternating relations of `N` under a ring morphism `f` is the set of
-alternating relations of `N.map f`. -/
+/-- The image of the alternating relations of {lean}`N` under a ring morphism {lean}`f` is the set
+of alternating relations of {lean}`N.map f`. -/
 theorem image_altRelationSet {T F : Type*} [CommSemiring T] [FunLike F S T]
     [RingHomClass F S T] (f : F) (N : Matrix ι ι S) :
     f '' N.altRelationSet = (N.map f).altRelationSet := by
@@ -191,8 +205,8 @@ theorem image_altRelationSet {T F : Type*} [CommSemiring T] [FunLike F S T]
   congr 1
   exact congrArg Set.range (funext fun ij => map_add f _ _)
 
-/-- An ideal contains the alternating relations of `N` exactly when `N` is alternating modulo
-it. -/
+/-- An ideal contains the alternating relations of {lean}`N` exactly when {lean}`N` is alternating
+modulo it. -/
 theorem span_altRelationSet_le_iff {I : Ideal S} {N : Matrix ι ι S} :
     Ideal.span N.altRelationSet ≤ I ↔ IsAltMod I N := by
   rw [Ideal.span_le]
@@ -207,8 +221,8 @@ theorem isAltMod_span_altRelationSet (N : Matrix ι ι S) :
     IsAltMod (Ideal.span N.altRelationSet) N :=
   span_altRelationSet_le_iff.mp le_rfl
 
-/-- If a ring morphism makes the image of `N` alternating modulo `J`, it carries every
-alternating relation of `N` into `J`. -/
+/-- If a ring morphism makes the image of {lean}`N` alternating modulo {lean}`J`, it carries every
+alternating relation of {lean}`N` into {lean}`J`. -/
 theorem IsAltMod.apply_mem_of_map {T F : Type*} [CommSemiring T] [FunLike F S T]
     [RingHomClass F S T] {f : F} {J : Ideal T} {N : Matrix ι ι S} (h : IsAltMod J (N.map f))
     {x : S} (hx : x ∈ N.altRelationSet) : f x ∈ J := by
@@ -225,15 +239,15 @@ section CommRing
 
 variable [CommRing S]
 
-/-- The negative of a matrix alternating modulo `I` is alternating modulo `I`. -/
+/-- The negative of a matrix alternating modulo {lean}`I` is alternating modulo {lean}`I`. -/
 theorem IsAltMod.neg {I : Ideal S} {N : Matrix ι ι S} (hN : IsAltMod I N) : IsAltMod I (-N) :=
   IsAltMod.of_mem (fun i => by simpa using neg_mem (hN.diag_mem i))
     fun i j => by
       rw [Matrix.neg_apply, Matrix.neg_apply, ← neg_add]
       exact neg_mem (hN.add_transpose_mem i j)
 
-/-- A matrix is alternating modulo `I` exactly when its quadratic expression `xᵀ N x` lies in `I`
-for every vector `x`. -/
+/-- A matrix is alternating modulo {lean}`I` exactly when its quadratic expression $`x^T N x` lies
+in {lean}`I` for every vector $`x`. -/
 theorem isAltMod_iff_forall_dotProduct_mulVec_mem [Fintype ι] {I : Ideal S}
     (N : Matrix ι ι S) : IsAltMod I N ↔ ∀ x : ι → S, x ⬝ᵥ (N *ᵥ x) ∈ I := by
   classical
@@ -248,14 +262,15 @@ theorem isAltMod_iff_forall_dotProduct_mulVec_mem [Fintype ι] {I : Ideal S}
   rw [hsum]
   exact sub_mem (sub_mem hij (hsingle i i ▸ h _)) (hsingle j j ▸ h _)
 
-/-- A matrix is alternating modulo `⊥` exactly when its quadratic form `x ↦ xᵀ N x` vanishes. -/
+/-- A matrix is alternating modulo {lean}`(⊥ : Ideal S)` exactly when its quadratic form
+$`x \mapsto x^T N x` vanishes. -/
 theorem isAltMod_bot_iff [Fintype ι] (N : Matrix ι ι S) :
     IsAltMod ⊥ N ↔ ∀ x : ι → S, x ⬝ᵥ (N *ᵥ x) = 0 := by
   simp only [isAltMod_iff_forall_dotProduct_mulVec_mem, Ideal.mem_bot]
 
-/-- **Congruence preserves alternating matrices**: if `xᵀ = -x` and `x` has zero diagonal, then
-`h * x * hᵀ` has zero diagonal, for any matrix `h`, square or not. This is the case `⊥` of
-`Matrix.IsAltMod.transpose_mul_mul`. -/
+/-- *Congruence preserves alternating matrices*: if $`x^T = -x` and {lean}`x` has zero diagonal,
+then $`h \cdot x \cdot h^T` has zero diagonal, for any matrix {lean}`h`, square or not. This is the
+case {lean}`(⊥ : Ideal S)` of {name}`Matrix.IsAltMod.transpose_mul_mul`. -/
 theorem mul_mul_transpose_apply_self [Fintype ι] (h : Matrix κ ι S) {x : Matrix ι ι S}
     (hx : xᵀ = -x) (hx₀ : ∀ i, x i i = 0) (k : κ) : (h * x * hᵀ) k k = 0 := by
   have hx' : IsAltMod ⊥ x := isAltMod_iff.mpr ⟨fun i ↦ by simp [hx₀], fun i j ↦ by

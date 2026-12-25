@@ -13,58 +13,66 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Pi
 
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant forms of orthogonal sums of finite families
 
-The dual carrier of the orthogonal sum `⊥ i, L i` of a finite family of integral lattices consists
-of the families whose values lie in the dual carriers of the summands.  Passing to quotients
+The dual carrier of the orthogonal sum $`\bot i, L i` of a finite family of integral lattices
+consists of the families whose values lie in the dual carriers of the summands. Passing to quotients
 coordinatewise gives the canonical equivalence
 
-```text
+```
 A_(⊥ i, L i) ≃ Π i, A_(L i),
 ```
 
-which sends the class of `x` to the family of classes of its coordinates.  When every summand is
+which sends the class of $`x` to the family of classes of its coordinates.  When every summand is
 even and nondegenerate, this file proves that it is an isometry from the half-norm discriminant
 quadratic module of the orthogonal sum to the orthogonal sum
-`TauCeti.FiniteQuadraticModule.pi` of the discriminant quadratic modules of the summands.
+{name}`TauCeti.FiniteQuadraticModule.pi` of the discriminant quadratic modules of the summands.
 
-Composing with summandwise alphabet isometries `A_i ≅ A_(L i)` gives the interface through which
-glue words enter lattice constructions: an isometry from the coordinate module `Π i, A_i` to the
-actual discriminant module of the orthogonal sum
-(`TauCeti.IntegralLattice.discriminantQuadraticIsometryPiOfIsometry`).  That isometry is natural
-for coordinatewise isometries of the summands and for reindexing of the family, so glue words of a
-reducible root system transform as expected under componentwise isometries of the root lattices
-and permutations of the components.
+Composing with summandwise alphabet isometries $`A_i \cong A_{L i}` gives the interface through
+which glue words enter lattice constructions: an isometry from the coordinate module $`\Pi i, A_i`
+to the actual discriminant module of the orthogonal sum
+({forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryPiOfIsometry`). That isometry is
+natural for coordinatewise isometries of the summands and for reindexing of the family, so glue
+words of a reducible root system transform as expected under componentwise isometries of the root
+lattices and permutations of the components.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.dualCarrier_pi`: the dual carrier of an orthogonal sum is the product
-  of the dual carriers.
-* `TauCeti.IntegralLattice.discriminantGroupPiEquiv`: `A_(⊥ i, L i) ≃ Π i, A_(L i)`.
-* `TauCeti.IntegralLattice.discriminant_pi`: the discriminant of an orthogonal sum is the product
-  of the discriminants of the summands.
-* `TauCeti.IntegralLattice.discriminantQuadraticIsometryPi`: for even nondegenerate summands, this
-  equivalence is an isometry of finite quadratic modules.
-* `TauCeti.IntegralLattice.discriminantQuadraticIsometryPiOfIsometry`: the isometry
-  `Π i, A_i ≅ A_(⊥ i, L i)` induced by summandwise isometries `A_i ≅ A_(L i)`, with coordinates
-  `TauCeti.IntegralLattice.discriminantGroupPiEquiv_discriminantQuadraticIsometryPiOfIsometry`.
-* `discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsometry`,
-  `discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryPiOfIsometry`,
-  `discriminantQuadraticIsometry_piCongr_discriminantQuadraticIsometryPiOfIsometry`, and
-  `discriminantQuadraticIsometry_piCongr'_discriminantQuadraticIsometryPiOfIsometry`
-  in `TauCeti.IntegralLattice`: naturality of that isometry under coordinatewise isometries
-  (`TauCeti.IntegralLattice.Isometry.pi`), reindexing
-  (`TauCeti.IntegralLattice.Isometry.piCongrLeft`), and their composites
-  (`TauCeti.IntegralLattice.Isometry.piCongr`, `TauCeti.IntegralLattice.Isometry.piCongr'`).
+* {forward}`TauCeti.IntegralLattice.dualCarrier_pi`: the dual carrier of an orthogonal sum is the
+  product of the dual carriers.
+* {forward}`TauCeti.IntegralLattice.discriminantGroupPiEquiv`:
+  $`A_{\bot i, L i} \simeq \Pi i, A_{L i}`.
+* {forward}`TauCeti.IntegralLattice.discriminant_pi`: the discriminant of an orthogonal sum is the
+  product of the discriminants of the summands.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryPi`: for even nondegenerate
+  summands, this equivalence is an isometry of finite quadratic modules.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryPiOfIsometry`: the isometry
+  $`\Pi i, A_i \cong A_{\bot i, L i}` induced by summandwise isometries $`A_i \cong A_{L i}`, with
+  coordinates
+  {forward}`TauCeti.IntegralLattice.discriminantGroupPiEquiv_discriminantQuadraticIsometryPiOfIsometry`.
+* {forward (full := TauCeti.IntegralLattice.discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsometry)}`discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsometry`,
+  {forward (full := TauCeti.IntegralLattice.discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryPiOfIsometry)}`discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryPiOfIsometry`,
+  {forward (full := TauCeti.IntegralLattice.discriminantQuadraticIsometry_piCongr_discriminantQuadraticIsometryPiOfIsometry)}`discriminantQuadraticIsometry_piCongr_discriminantQuadraticIsometryPiOfIsometry`,
+  and
+  {forward (full := TauCeti.IntegralLattice.discriminantQuadraticIsometry_piCongr'_discriminantQuadraticIsometryPiOfIsometry)}`discriminantQuadraticIsometry_piCongr'_discriminantQuadraticIsometryPiOfIsometry`
+  in {name}`TauCeti.IntegralLattice`: naturality of that isometry under coordinatewise isometries
+  ({name}`TauCeti.IntegralLattice.Isometry.pi`), reindexing
+  ({name}`TauCeti.IntegralLattice.Isometry.piCongrLeft`), and their composites
+  ({name}`TauCeti.IntegralLattice.Isometry.piCongr`,
+  {name}`TauCeti.IntegralLattice.Isometry.piCongr'`).
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
-* `TauCeti/LinearAlgebra/IntegralLattice/Discriminant/CoordinatePower.lean`: the coordinate-power
-  isometries `A_(L^ι) ≃ (A_L)^ι`, obtained as the constant-family case of the isometries here.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
+* {module -checked}`TauCeti.LinearAlgebra.IntegralLattice.Discriminant.CoordinatePower`: the
+  coordinate-power isometries $`A_{L^{\iota}} \simeq (A_L)^{\iota}`, obtained as the constant-family
+  case of the isometries here.
 -/
 
 public section
@@ -160,8 +168,8 @@ theorem discriminantGroupPiEquiv_symm_mk (x : ∀ i, (L i).dualCarrier) :
       Submodule.Quotient.mk ((piDualCarrierEquiv L).symm x) := by
   rw [LinearEquiv.symm_apply_eq, discriminantGroupPiEquiv_mk, LinearEquiv.apply_symm_apply]
 
-/-- **The discriminant of an orthogonal sum is the product of the discriminants** of its summands.
-When some summand is degenerate, both sides are `0`. -/
+/-- *The discriminant of an orthogonal sum is the product of the discriminants* of its summands.
+When some summand is degenerate, both sides are $`0`. -/
 @[simp]
 theorem discriminant_pi : (pi L).discriminant = ∏ i, (L i).discriminant := by
   rw [← natCard_discriminantGroup, Nat.card_congr (discriminantGroupPiEquiv L).toEquiv,
@@ -171,7 +179,7 @@ theorem discriminant_pi : (pi L).discriminant = ∏ i, (L i).discriminant := by
 /-! ## The discriminant quadratic module -/
 
 /-- For even nondegenerate summands, the orthogonal-sum equivalence of discriminant groups is an
-isometry from the half-norm discriminant quadratic module of `⊥ i, L i` to the orthogonal sum of
+isometry from the half-norm discriminant quadratic module of $`\bot i, L i` to the orthogonal sum of
 the discriminant quadratic modules of the summands. -/
 noncomputable def discriminantQuadraticIsometryPi [∀ i, (L i).IsNondegenerate]
     (hL : ∀ i, (L i).IsEven) :
@@ -211,9 +219,9 @@ theorem discriminantQuadraticIsometryPi_symm_apply [∀ i, (L i).IsNondegenerate
 
 /-! ## Summandwise alphabets -/
 
-/-- Summandwise isometries `A_i ≅ A_(L i)` from finite quadratic alphabets to the discriminant
-modules of even nondegenerate lattices induce an isometry from the orthogonal sum `Π i, A_i` to
-the discriminant module of the orthogonal sum `⊥ i, L i`. -/
+/-- Summandwise isometries $`A_i \cong A_{L i}` from finite quadratic alphabets to the discriminant
+modules of even nondegenerate lattices induce an isometry from the orthogonal sum $`\Pi i, A_i` to
+the discriminant module of the orthogonal sum $`\bot i, L i`. -/
 noncomputable def discriminantQuadraticIsometryPiOfIsometry [∀ i, (L i).IsNondegenerate]
     {hL : ∀ i, (L i).IsEven} {A : ι → FiniteQuadraticModule.{a}}
     (f : ∀ i, FiniteQuadraticModule.Isometry (A i) ((L i).discriminantQuadraticModule (hL i))) :
@@ -222,7 +230,7 @@ noncomputable def discriminantQuadraticIsometryPiOfIsometry [∀ i, (L i).IsNond
   (QuadraticMap.IsometryEquiv.pi f).trans (discriminantQuadraticIsometryPi L hL).symm
 
 /-- The isometry induced by summandwise alphabet isometries applies them coordinatewise and then
-identifies `Π i, A_(L i)` with `A_(⊥ i, L i)`. -/
+identifies $`\Pi i, A_{L i}` with $`A_{\bot i, L i}`. -/
 @[simp]
 theorem discriminantQuadraticIsometryPiOfIsometry_apply [∀ i, (L i).IsNondegenerate]
     {hL : ∀ i, (L i).IsEven} {A : ι → FiniteQuadraticModule.{a}}
@@ -259,10 +267,10 @@ theorem discriminantQuadraticIsometryPiOfIsometry_symm_apply [∀ i, (L i).IsNon
 
 /-! ## Naturality
 
-The identification `A_(⊥ i, L i) ≃ Π i, A_(L i)` is natural for the two kinds of isometries of
-orthogonal sums: coordinatewise isometries of the summands, and reindexing of the family by an
-equivalence of index types.  For glue words of a reducible root system these are a componentwise
-isometry of the root lattices and a permutation of the components. -/
+The identification $`A_{\bot i, L i} \simeq \Pi i, A_{L i}` is natural for the two kinds of
+isometries of orthogonal sums: coordinatewise isometries of the summands, and reindexing of the
+family by an equivalence of index types. For glue words of a reducible root system these are a
+componentwise isometry of the root lattices and a permutation of the components. -/
 
 section Naturality
 
@@ -271,8 +279,8 @@ variable {κ : Type x} [Fintype κ]
 variable {W' : κ → Type w} [∀ k, AddCommGroup (W' k)] [∀ k, Module ℚ (W' k)]
   {M' : ∀ k, IntegralLattice (W' k)}
 
-/-- `Isometry.piCongr` acts on discriminant-group coordinates by moving coordinate `i` to `σ i`
-through `(f i).discriminantGroupEquiv`. -/
+/-- {name}`Isometry.piCongr` acts on discriminant-group coordinates by moving coordinate {lean}`i`
+to {lean}`σ i` through {lean}`(f i).discriminantGroupEquiv`. -/
 @[simp]
 theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr (σ : ι ≃ κ)
     (f : ∀ i, Isometry (L i) (M' (σ i))) (c : (pi L).DiscriminantGroup) (i : ι) :
@@ -283,10 +291,11 @@ theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr (σ : ι ≃ κ)
     simp only [Isometry.discriminantGroupEquiv_mk, discriminantGroupPiEquiv_mk]
     exact congrArg Submodule.Quotient.mk (Subtype.ext (by simp))
 
-/-- **Naturality of the summandwise alphabet isometry under `Isometry.piCongr`.**  Given
-`σ : ι ≃ κ`, summandwise lattice isometries `f i : L i ≅ M' (σ i)`, and compatible alphabet maps
-`g i : A i → B (σ i)`, `Isometry.piCongr σ f` transports the class of an alphabet family `x` to the
-class of `Equiv.piCongrLeft B σ (fun i ↦ g i (x i))`. -/
+/-- *Naturality of the summandwise alphabet isometry under {name}`Isometry.piCongr`.* Given
+$`\sigma : \iota \simeq \kappa`, summandwise lattice isometries $`f(i) : L(i) \cong M'(\sigma(i))`,
+and compatible alphabet maps $`g(i) : A(i) \to B(\sigma(i))`, {lean}`Isometry.piCongr σ f`
+transports the class of an alphabet family {lean}`x` to the class of
+{lean}`Equiv.piCongrLeft (fun k ↦ B k) σ (fun i ↦ g i (x i))`. -/
 theorem discriminantQuadraticIsometry_piCongr_discriminantQuadraticIsometryPiOfIsometry
     [∀ i, (L i).IsNondegenerate] [∀ k, (M' k).IsNondegenerate]
     {hL : ∀ i, (L i).IsEven} {hM' : ∀ k, (M' k).IsEven}
@@ -326,10 +335,12 @@ theorem discriminantGroupPiEquiv_discriminantGroupEquiv_pi (f : ∀ i, Isometry 
   rw [Isometry.pi_eq_piCongr]
   exact discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr (Equiv.refl ι) f c i
 
-/-- **Naturality of the summandwise alphabet isometry under coordinatewise isometries.**  Let
-`a i : A_i ≅ A_(L i)` and `b i : B_i ≅ A_(M i)` be alphabet isometries, and `g i : A_i → B_i`
-maps compatible with isometries `f i : L i ≅ M i`.  Then the orthogonal sum of the `f i`
-transports the class of an alphabet family `x` to the class of `i ↦ g i (x i)`. -/
+/-- *Naturality of the summandwise alphabet isometry under coordinatewise isometries.* Let
+$`a i : A_i \cong A_{L i}` and $`b i : B_i \cong A_{M i}` be alphabet isometries, and
+$`g i : A_i \to B_i` maps compatible with isometries $`f i : L i \cong M i`. Then the orthogonal sum
+of the $`f(i)` transports the class of an alphabet family {lean}`x` to the class of
+{lean}`fun i ↦ g i (x i)`.
+-/
 theorem discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsometry
     [∀ i, (L i).IsNondegenerate] [∀ i, (M i).IsNondegenerate]
     {hL : ∀ i, (L i).IsEven} {hM : ∀ i, (M i).IsEven}
@@ -351,8 +362,8 @@ theorem discriminantQuadraticIsometry_pi_discriminantQuadraticIsometryPiOfIsomet
 
 variable (L)
 
-/-- Reindexing an orthogonal sum by `σ : κ ≃ ι` moves the coordinate in position `k` of a
-discriminant class to position `σ k`. -/
+/-- Reindexing an orthogonal sum by $`\sigma : \kappa \simeq \iota` moves the coordinate in position
+{lean}`k` of a discriminant class to position {lean}`σ k`. -/
 @[simp]
 theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongrLeft (σ : κ ≃ ι)
     (c : (pi fun k ↦ L (σ k)).DiscriminantGroup) (k : κ) :
@@ -362,8 +373,8 @@ theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongrLeft (σ : κ ≃
   exact (discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr σ
     (fun k ↦ Isometry.refl (L (σ k))) c k).trans (by simp)
 
-/-- The inverse of reindexing an orthogonal sum by `σ : κ ≃ ι` reads the coordinate in position
-`k` of a discriminant class from position `σ k`. -/
+/-- The inverse of reindexing an orthogonal sum by $`\sigma : \kappa \simeq \iota` reads the
+coordinate in position {lean}`k` of a discriminant class from position {lean}`σ k`. -/
 @[simp]
 theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongrLeft_symm (σ : κ ≃ ι)
     (c : (pi L).DiscriminantGroup) (k : κ) :
@@ -387,9 +398,10 @@ theorem Isometry.discriminantGroupEquiv_piUnique [Unique ι]
     simpa only [Isometry.coe_dualCarrierEquiv_apply, coe_piDualCarrierEquiv_apply] using
       Isometry.piUnique_apply L x
 
-/-- **Naturality of the summandwise alphabet isometry under reindexing.**  Reindexing the
-orthogonal sum by `σ : κ ≃ ι` transports the class of an alphabet family `x` over `κ` to the class
-of the reindexed family `Equiv.piCongrLeft A σ x` over `ι`. -/
+/-- *Naturality of the summandwise alphabet isometry under reindexing.* Reindexing the orthogonal
+sum by $`\sigma : \kappa \simeq \iota` transports the class of an alphabet family {lean}`x` over
+{lean}`κ` to the class of the reindexed family {forward_lean}`Equiv.piCongrLeft A σ x` over
+{lean}`ι`. -/
 theorem discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryPiOfIsometry
     [∀ i, (L i).IsNondegenerate] {hL : ∀ i, (L i).IsEven} {A : ι → FiniteQuadraticModule.{a}}
     (a : ∀ i, FiniteQuadraticModule.Isometry (A i) ((L i).discriminantQuadraticModule (hL i)))
@@ -406,8 +418,8 @@ theorem discriminantQuadraticIsometry_piCongrLeft_discriminantQuadraticIsometryP
 
 variable {L}
 
-/-- `Isometry.piCongr'` acts on discriminant-group coordinates by reading coordinate `k` from
-`σ.symm k` through `(f k).discriminantGroupEquiv`. -/
+/-- {name}`Isometry.piCongr'` acts on discriminant-group coordinates by reading coordinate {lean}`k`
+from {lean}`σ.symm k` through {lean}`(f k).discriminantGroupEquiv`. -/
 @[simp]
 theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr' (σ : ι ≃ κ)
     (f : ∀ k, Isometry (L (σ.symm k)) (M' k)) (c : (pi L).DiscriminantGroup) (k : κ) :
@@ -424,10 +436,11 @@ theorem discriminantGroupPiEquiv_discriminantGroupEquiv_piCongr' (σ : ι ≃ κ
   rw [LinearEquiv.symm_apply_apply, ← Isometry.discriminantGroupEquiv_symm]
   exact hcoord.symm
 
-/-- **Naturality of the summandwise alphabet isometry under `Isometry.piCongr'`.**  Given
-`σ : ι ≃ κ`, summandwise lattice isometries `f k : L (σ.symm k) ≅ M' k`, and compatible alphabet
-maps `g k : A (σ.symm k) → B k`, `Isometry.piCongr' σ f` transports the class of an alphabet family
-`x` to the class of `fun k ↦ g k (x (σ.symm k))`. -/
+/-- *Naturality of the summandwise alphabet isometry under {name}`Isometry.piCongr'`.* Given
+$`\sigma : \iota \simeq \kappa`, summandwise lattice isometries
+$`f(k) : L(\sigma^{-1}(k)) \cong M'(k)`, and compatible alphabet maps
+$`g(k) : A(\sigma^{-1}(k)) \to B(k)`, {lean}`Isometry.piCongr' σ f` transports the class of an
+alphabet family {lean}`x` to the class of {lean}`fun k ↦ g k (x (σ.symm k))`. -/
 theorem discriminantQuadraticIsometry_piCongr'_discriminantQuadraticIsometryPiOfIsometry
     [∀ i, (L i).IsNondegenerate] [∀ k, (M' k).IsNondegenerate]
     {hL : ∀ i, (L i).IsEven} {hM' : ∀ k, (M' k).IsEven}

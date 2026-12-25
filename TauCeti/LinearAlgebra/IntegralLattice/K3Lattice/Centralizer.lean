@@ -7,56 +7,65 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.K3Lattice.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Surjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of the K3 lattice commuting with the Enriques involution
 
-Let `Λ = U ⊕ M ⊕ M` be the K3 lattice, `M = U ⊕ E₈(-1)`, with the Enriques involution
-`ι(u, m, m') = (-u, m', m)`, its invariant lattice `S = M(2) = U(2) ⊕ E₈(-2)` and its
-anti-invariant lattice `T = U ⊕ M(2)` (`TauCeti.IntegralLattice.k3Lattice`,
-`TauCeti.IntegralLattice.k3EnriquesInvolution`). Over `ℚ`, `Λ` splits as `S_ℚ × T_ℚ`
-(`TauCeti.IntegralLattice.k3EnriquesEigenEquiv`), and `ι` acts there by `(m, t) ↦ (m, -t)`.
+Let $`\Lambda = U \oplus M \oplus M` be the K3 lattice, $`M = U \oplus E_8(-1)`, with the Enriques
+involution $`\iota(u, m, m') = (-u, m', m)`, its invariant lattice $`S = M(2) = U(2) \oplus E_8(-2)`
+and its anti-invariant lattice $`T = U \oplus M(2)` ({name}`TauCeti.IntegralLattice.k3Lattice`,
+{name}`TauCeti.IntegralLattice.k3EnriquesInvolution`). Over $`\mathbb{Q}`, $`\Lambda` splits as
+$`S_{\mathbb{Q}} \times T_{\mathbb{Q}}` ({name}`TauCeti.IntegralLattice.k3EnriquesEigenEquiv`), and
+$`\iota` acts there by $`(m, t) \mapsto (m, -t)`.
 
-This file describes the isometries of `Λ` commuting with `ι`. Such an isometry preserves both
-eigenspaces, so it is `(m, t) ↦ (g m, h t)` for a pair of integral isometries `g ∈ O(S)` and
-`h ∈ O(T)`, and conversely every isometry of this form commutes with `ι`
-(`TauCeti.IntegralLattice.commute_k3EnriquesInvolution_iff`). Since `Λ` is glued from `S` and `T`
-along an isometry `γ` from the discriminant form of `S` to the negative of that of `T`, the pairs
-that occur are exactly those with `γ ∘ g_A = h_A ∘ γ` on the discriminant groups
-(`TauCeti.IntegralLattice.exists_forall_exists_isometry_k3Lattice_iff`).
+This file describes the isometries of $`\Lambda` commuting with $`\iota`. Such an isometry preserves
+both eigenspaces, so it is $`(m, t) \mapsto (g m, h t)` for a pair of integral isometries
+$`g \in O(S)` and $`h \in O(T)`, and conversely every isometry of this form commutes with $`\iota`
+({forward}`TauCeti.IntegralLattice.commute_k3EnriquesInvolution_iff`). Since $`\Lambda` is glued
+from $`S` and $`T` along an isometry $`\gamma` from the discriminant form of $`S` to the negative of
+that of $`T`, the pairs that occur are exactly those with $`\gamma \circ g_A = h_A \circ \gamma` on
+the discriminant groups
+({forward}`TauCeti.IntegralLattice.exists_forall_exists_isometry_k3Lattice_iff`).
 
-Both `O(S) → O(q_S)` and `O(T) → O(q_T)` are surjective
-(`TauCeti.IntegralLattice.discriminantOrthogonalHom_surjective_of_isometry_scale_two` and
-`discriminantOrthogonalHom_surjective_of_isometry_hyperbolicPlane_orthogonalSum_scale_two`),
-so every isometry of `T`, and every isometry of `S`, is the restriction of an isometry of `Λ`
-commuting with `ι`. An isometry of `T` extends by the identity on `S` exactly when it acts trivially
-on the discriminant group of `T`, that is, lies in its discriminant kernel; symmetrically for `S`.
+Both $`O(S) \to O(q_S)` and $`O(T) \to O(q_T)` are surjective
+({name}`TauCeti.IntegralLattice.discriminantOrthogonalHom_surjective_of_isometry_scale_two` and
+{name (full := TauCeti.IntegralLattice.discriminantOrthogonalHom_surjective_of_isometry_hyperbolicPlane_orthogonalSum_scale_two)}`discriminantOrthogonalHom_surjective_of_isometry_hyperbolicPlane_orthogonalSum_scale_two`),
+so every isometry of $`T`, and every isometry of $`S`, is the restriction of an isometry of
+$`\Lambda` commuting with $`\iota`. An isometry of $`T` extends by the identity on $`S` exactly when
+it acts trivially on the discriminant group of $`T`, that is, lies in its discriminant kernel;
+symmetrically for $`S`.
 
 For a K3 surface with an involution whose quotient is an Enriques surface, these are the changes
 of marking compatible with the involution: every isometry of the anti-invariant lattice is
 realised by one, and those fixing the invariant lattice pointwise realise exactly the discriminant
-kernel of `T`.
+kernel of $`T`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.commute_k3EnriquesInvolution_iff`: the isometries of `Λ` commuting with
-  `ι` are those acting by a pair `(g, h) ∈ O(S) × O(T)` on `S_ℚ × T_ℚ`.
-* `TauCeti.IntegralLattice.exists_forall_exists_isometry_k3Lattice_iff`: the extension criterion
-  `γ ∘ g_A = h_A ∘ γ` for such pairs.
-* `TauCeti.IntegralLattice.exists_commute_k3EnriquesInvolution_apply_k3EnriquesAntiInvariantMap`
-  and `TauCeti.IntegralLattice.exists_commute_k3EnriquesInvolution_apply_k3EnriquesInvariantMap`:
-  every isometry of `T`, and every isometry of `S`, extends to an isometry of `Λ` commuting with
-  `ι`.
-* `TauCeti.IntegralLattice.mem_discriminantKernel_antiInvariant_iff_exists_isometry_k3Lattice` and
-  `TauCeti.IntegralLattice.mem_discriminantKernel_invariant_iff_exists_isometry_k3Lattice`: an
-  isometry of `T` (of `S`) extends by the identity on the other eigenlattice exactly when it lies
-  in the discriminant kernel.
+* {forward}`TauCeti.IntegralLattice.commute_k3EnriquesInvolution_iff`: the isometries of $`\Lambda`
+  commuting with $`\iota` are those acting by a pair $`(g, h) \in O(S) \times O(T)` on
+  $`S_{\mathbb{Q}} \times T_{\mathbb{Q}}`.
+* {forward}`TauCeti.IntegralLattice.exists_forall_exists_isometry_k3Lattice_iff`: the extension
+  criterion $`\gamma \circ g_A = h_A \circ \gamma` for such pairs.
+* {forward}`TauCeti.IntegralLattice.exists_commute_k3EnriquesInvolution_apply_k3EnriquesAntiInvariantMap`
+  and
+  {forward}`TauCeti.IntegralLattice.exists_commute_k3EnriquesInvolution_apply_k3EnriquesInvariantMap`:
+  every isometry of $`T`, and every isometry of $`S`, extends to an isometry of $`\Lambda` commuting
+  with $`\iota`.
+* {forward}`TauCeti.IntegralLattice.mem_discriminantKernel_antiInvariant_iff_exists_isometry_k3Lattice`
+  and
+  {forward}`TauCeti.IntegralLattice.mem_discriminantKernel_invariant_iff_exists_isometry_k3Lattice`:
+  an isometry of $`T` (of $`S`) extends by the identity on the other eigenlattice exactly when it
+  lies in the discriminant kernel.
 
 ## References
 
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2.
-* D. Huybrechts, *Lectures on K3 surfaces*, Chapter 14, §2.2.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.6 and
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2.
+* D. Huybrechts, _Lectures on K3 surfaces_, Chapter 14, §2.2.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.6 and
   Theorem 3.6.3.
 -/
 
@@ -64,8 +73,9 @@ public section
 
 namespace TauCeti.IntegralLattice
 
-/-- An isometry of `Λ` acts by `(m, t) ↦ (g m, h t)` on the rational splitting `S_ℚ × T_ℚ` exactly
-when it acts by `g` on the invariant embedding and by `h` on the anti-invariant embedding. -/
+/-- An isometry of $`\Lambda` acts by $`(m, t) \mapsto (g m, h t)` on the rational splitting
+$`S_{\mathbb{Q}} \times T_{\mathbb{Q}}` exactly when it acts by {lean}`g` on the invariant embedding
+and by {lean}`h` on the anti-invariant embedding. -/
 theorem forall_apply_k3EnriquesEigenEquiv_iff (F : Isometry k3Lattice k3Lattice)
     (g : Isometry ((2 : ℤ) • enriquesNumericalLattice) ((2 : ℤ) • enriquesNumericalLattice))
     (h : Isometry (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))
@@ -79,7 +89,7 @@ theorem forall_apply_k3EnriquesEigenEquiv_iff (F : Isometry k3Lattice k3Lattice)
   · rw [k3EnriquesEigenEquiv_eq_add, k3EnriquesEigenEquiv_eq_add, map_add, hF.1, hF.2]
 
 /-- The K3 lattice is isometric, through the inverse of the rational splitting, to the lattice
-glued from `S` and `T` along some discriminant anti-isometry; the inverse isometry is then the
+glued from $`S` and $`T` along some discriminant anti-isometry; the inverse isometry is then the
 rational splitting itself. -/
 private theorem exists_isometry_glueAlongDiscriminant_k3Lattice :
     ∃ (γ : FiniteQuadraticModule.Isometry
@@ -99,10 +109,10 @@ private theorem exists_isometry_glueAlongDiscriminant_k3Lattice :
   refine ⟨γ, Φ, hΦ, fun y ↦ ?_⟩
   rw [← Φ.symm_apply_apply (k3EnriquesEigenEquiv y), hΦ, LinearEquiv.symm_apply_apply]
 
-/-- **Isometries commuting with the Enriques involution.** An isometry `F` of the K3 lattice
-commutes with `ι` exactly when it acts on the rational splitting `S_ℚ × T_ℚ` by
-`(m, t) ↦ (g m, h t)` for integral isometries `g` of `S = U(2) ⊕ E₈(-2)` and `h` of
-`T = U ⊕ U(2) ⊕ E₈(-2)`. -/
+/-- *Isometries commuting with the Enriques involution.* An isometry {lean}`F` of the K3 lattice
+commutes with $`\iota` exactly when it acts on the rational splitting
+$`S_{\mathbb{Q}} \times T_{\mathbb{Q}}` by $`(m, t) \mapsto (g m, h t)` for integral isometries $`g`
+of $`S = U(2) \oplus E_8(-2)` and $`h` of $`T = U \oplus U(2) \oplus E_8(-2)`. -/
 theorem commute_k3EnriquesInvolution_iff (F : Isometry k3Lattice k3Lattice) :
     Commute F k3EnriquesInvolution ↔
       ∃ (g : Isometry ((2 : ℤ) • enriquesNumericalLattice) ((2 : ℤ) • enriquesNumericalLattice))
@@ -138,11 +148,12 @@ theorem commute_k3EnriquesInvolution_iff (F : Isometry k3Lattice k3Lattice) :
     rw [Isometry.mul_apply, Isometry.mul_apply, k3EnriquesInvolution_k3EnriquesEigenEquiv, hgh,
       hgh, k3EnriquesInvolution_k3EnriquesEigenEquiv, map_neg]
 
-/-- **The extension criterion on the K3 lattice.** There is an isometry `γ` from the discriminant
-form of `S = U(2) ⊕ E₈(-2)` to the negative of that of `T = U ⊕ U(2) ⊕ E₈(-2)` such that a pair of
-integral isometries `g` of `S` and `h` of `T` is induced by an isometry `F` of the K3 lattice,
-acting by `(m, t) ↦ (g m, h t)` on the rational splitting `S_ℚ × T_ℚ`, exactly when
-`γ ∘ g_A = h_A ∘ γ` on the discriminant group of `S`. -/
+/-- *The extension criterion on the K3 lattice.* There is an isometry $`\gamma` from the
+discriminant form of $`S = U(2) \oplus E_8(-2)` to the negative of that of
+$`T = U \oplus U(2) \oplus E_8(-2)` such that a pair of integral isometries $`g` of $`S` and $`h` of
+$`T` is induced by an isometry $`F` of the K3 lattice, acting by $`(m, t) \mapsto (g m, h t)` on the
+rational splitting $`S_{\mathbb{Q}} \times T_{\mathbb{Q}}`, exactly when
+$`\gamma \circ g_A = h_A \circ \gamma` on the discriminant group of $`S`. -/
 theorem exists_forall_exists_isometry_k3Lattice_iff :
     ∃ γ : FiniteQuadraticModule.Isometry
         (((2 : ℤ) • enriquesNumericalLattice).discriminantQuadraticModule
@@ -170,10 +181,10 @@ theorem exists_forall_exists_isometry_k3Lattice_iff :
     rw [Isometry.conjMulEquiv_symm_apply, hΦ, LinearEquiv.symm_apply_apply,
       Isometry.glueAlongDiscriminant_apply, hΦs]
 
-/-- **Isometries of the anti-invariant lattice extend.** Every integral isometry `h` of
-`T = U ⊕ U(2) ⊕ E₈(-2)` is the restriction of an isometry of the K3 lattice commuting with the
-Enriques involution. The extension acts on `S` by an isometry whose discriminant action matches
-that of `h`, which exists because `O(S) → O(q_S)` is surjective. -/
+/-- *Isometries of the anti-invariant lattice extend.* Every integral isometry {lean}`h` of
+$`T = U \oplus U(2) \oplus E_8(-2)` is the restriction of an isometry of the K3 lattice commuting
+with the Enriques involution. The extension acts on $`S` by an isometry whose discriminant action
+matches that of {lean}`h`, which exists because $`O(S) \to O(q_S)` is surjective. -/
 theorem exists_commute_k3EnriquesInvolution_apply_k3EnriquesAntiInvariantMap
     (h : Isometry (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))
       (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))) :
@@ -187,10 +198,10 @@ theorem exists_commute_k3EnriquesInvolution_apply_k3EnriquesAntiInvariantMap
   exact ⟨F, (commute_k3EnriquesInvolution_iff F).mpr ⟨g, h, hF⟩,
     ((forall_apply_k3EnriquesEigenEquiv_iff F g h).mp hF).2⟩
 
-/-- **Isometries of the invariant lattice extend.** Every integral isometry `g` of
-`S = U(2) ⊕ E₈(-2)` is the restriction of an isometry of the K3 lattice commuting with the
-Enriques involution. The extension acts on `T` by an isometry whose discriminant action matches
-that of `g`, which exists because `O(T) → O(q_T)` is surjective. -/
+/-- *Isometries of the invariant lattice extend.* Every integral isometry {lean}`g` of
+$`S = U(2) \oplus E_8(-2)` is the restriction of an isometry of the K3 lattice commuting with the
+Enriques involution. The extension acts on $`T` by an isometry whose discriminant action matches
+that of {lean}`g`, which exists because $`O(T) \to O(q_T)` is surjective. -/
 theorem exists_commute_k3EnriquesInvolution_apply_k3EnriquesInvariantMap
     (g : Isometry ((2 : ℤ) • enriquesNumericalLattice) ((2 : ℤ) • enriquesNumericalLattice)) :
     ∃ F : Isometry k3Lattice k3Lattice, Commute F k3EnriquesInvolution ∧
@@ -203,9 +214,9 @@ theorem exists_commute_k3EnriquesInvolution_apply_k3EnriquesInvariantMap
   exact ⟨F, (commute_k3EnriquesInvolution_iff F).mpr ⟨g, h, hF⟩,
     ((forall_apply_k3EnriquesEigenEquiv_iff F g h).mp hF).1⟩
 
-/-- **The discriminant kernel of the anti-invariant lattice.** An integral isometry `h` of
-`T = U ⊕ U(2) ⊕ E₈(-2)` extends to an isometry of the K3 lattice fixing the invariant lattice
-pointwise exactly when `h` acts trivially on the discriminant group of `T`. -/
+/-- *The discriminant kernel of the anti-invariant lattice.* An integral isometry {lean}`h` of
+$`T = U \oplus U(2) \oplus E_8(-2)` extends to an isometry of the K3 lattice fixing the invariant
+lattice pointwise exactly when {lean}`h` acts trivially on the discriminant group of $`T`. -/
 theorem mem_discriminantKernel_antiInvariant_iff_exists_isometry_k3Lattice
     (h : Isometry (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))
       (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))) :
@@ -219,9 +230,9 @@ theorem mem_discriminantKernel_antiInvariant_iff_exists_isometry_k3Lattice
   exact exists_congr fun F ↦ by
     simpa only [Isometry.refl_apply] using forall_apply_k3EnriquesEigenEquiv_iff F (.refl _) h
 
-/-- **The discriminant kernel of the invariant lattice.** An integral isometry `g` of
-`S = U(2) ⊕ E₈(-2)` extends to an isometry of the K3 lattice fixing the anti-invariant lattice
-pointwise exactly when `g` acts trivially on the discriminant group of `S`. -/
+/-- *The discriminant kernel of the invariant lattice.* An integral isometry {lean}`g` of
+$`S = U(2) \oplus E_8(-2)` extends to an isometry of the K3 lattice fixing the anti-invariant
+lattice pointwise exactly when {lean}`g` acts trivially on the discriminant group of $`S`. -/
 theorem mem_discriminantKernel_invariant_iff_exists_isometry_k3Lattice
     (g : Isometry ((2 : ℤ) • enriquesNumericalLattice) ((2 : ℤ) • enriquesNumericalLattice)) :
     g ∈ Isometry.discriminantKernel ((2 : ℤ) • enriquesNumericalLattice) ↔

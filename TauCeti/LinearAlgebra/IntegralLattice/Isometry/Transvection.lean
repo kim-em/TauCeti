@@ -12,64 +12,75 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Isotropic.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eichler transvections of integral lattices
 
-Let `L` be an integral lattice with rational form `B`, and let `u ∈ L` be isotropic. For a
-lattice vector `w` with `B(u, w) = 0`, the Eichler transvection of the rational half-norm
-`x ↦ B(x, x) / 2` is
+Let $`L` be an integral lattice with rational form $`B`, and let $`u \in L` be isotropic. For a
+lattice vector $`w` with $`B(u, w) = 0`, the Eichler transvection of the rational half-norm
+$`x \mapsto B(x, x) / 2` is
 
-`E_{u,w}(x) = x + B(x, u) • w - B(x, w) • u - (B(w, w) / 2 * B(x, u)) • u`.
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (B(w, w) / 2 \cdot B(x, u)) \cdot u`.
 
-Every coefficient is an integer on lattice vectors as soon as `B(w, w)` is even, so these `w`
-form a sublattice `L.evenOrthogonal u` of `L`, the intersection of `u^⊥` with the even-norm
-submodule. Since `E_{u,w + k • u} = E_{u,w}`, the map `w ↦ E_{u,w}` descends to a homomorphism
-from `L.evenOrthogonal u ⧸ ℤ ∙ u` into the special isometry group `SO(L)`. When `u` is not in the
-radical of the form, `E_{u,w}` is trivial exactly when `w ∈ ℚ ∙ u`; if moreover `u` is primitive,
-the homomorphism is injective.
+Every coefficient is an integer on lattice vectors as soon as $`B(w, w)` is even, so these $`w` form
+a sublattice {forward}`TauCeti.IntegralLattice.evenOrthogonal` $`(L, u)` of $`L`, the intersection
+of $`u^{\perp}` with the even-norm submodule. Since $`E_{u,w + k \cdot u} = E_{u,w}`, the map
+$`w \mapsto E_{u,w}` descends to a homomorphism from
+$`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u` into the special isometry group
+$`\operatorname{SO}(L)`. When $`u` is not in the radical of the form, $`E_{u,w}` is trivial exactly
+when $`w \in \mathbb{Q} \cdot u`; if moreover $`u` is primitive, the homomorphism is injective.
 
-If `L` is nondegenerate of rank at least three and its rational space has a nonzero isotropic
-vector, then `L ∩ u^⊥` contains a vector outside `ℚ ∙ u`, whose Eichler transvection has infinite
-order. Hence `SO(L)`, and with it the isometry group `O(L)`, is infinite. This is the isotropic
-half of the infiniteness of `O(L)` for indefinite lattices of rank at least three; it contrasts
-with the finiteness of `O(L)` for definite lattices. In rank two every Eichler transvection whose
-isotropic vector is outside the radical of the form is trivial
-(`QuadraticMap.transvection_eq_one_of_finrank_eq_two`), and the argument gives nothing.
+If $`L` is nondegenerate of rank at least three and its rational space has a nonzero isotropic
+vector, then $`L \cap u^{\perp}` contains a vector outside $`\mathbb{Q} \cdot u`, whose Eichler
+transvection has infinite order. Hence $`\operatorname{SO}(L)`, and with it the isometry group
+$`O(L)`, is infinite. This is the isotropic half of the infiniteness of $`O(L)` for indefinite
+lattices of rank at least three; it contrasts with the finiteness of $`O(L)` for definite lattices.
+In rank two every Eichler transvection whose isotropic vector is outside the radical of the form is
+trivial ({name}`QuadraticMap.transvection_eq_one_of_finrank_eq_two`), and the argument gives
+nothing.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.evenOrthogonal`: the lattice vectors `w` with `B(u, w) = 0` and
-  `B(w, w)` even.
-* `TauCeti.IntegralLattice.eichlerTransvection`: the Eichler transvection `E_{u,w}` as a
-  self-isometry of `L`.
-* `TauCeti.IntegralLattice.eichlerTransvectionHom`: the homomorphism `w ↦ E_{u,w}` from
-  `L.evenOrthogonal u ⧸ ℤ ∙ u` into `SO(L)`.
+* {forward}`TauCeti.IntegralLattice.evenOrthogonal`: the lattice vectors $`w` with $`B(u, w) = 0`
+  and $`B(w, w)` even.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection`: the Eichler transvection $`E_{u,w}` as a
+  self-isometry of $`L`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvectionHom`: the homomorphism $`w \mapsto E_{u,w}`
+  from $`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u` into $`\operatorname{SO}(L)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.eichlerTransvection_apply`: the defining formula.
-* `TauCeti.IntegralLattice.eichlerTransvection_mem_specialOrthogonalGroup`: `E_{u,w} ∈ SO(L)`.
-* `TauCeti.IntegralLattice.eichlerTransvection_add`: `E_{u,w + w'} = E_{u,w} * E_{u,w'}`.
-* `TauCeti.IntegralLattice.eichlerTransvection_add_zsmul`: `E_{u,w + k • u} = E_{u,w}`.
-* `TauCeti.IntegralLattice.eichlerTransvection_eq_one_iff`: if `u` is not in the radical of the
-  form, `E_{u,w} = 1` exactly when `w ∈ ℚ ∙ u`.
-* `TauCeti.IntegralLattice.eichlerTransvectionHom_injective`: if `u` is primitive and not in the
-  radical of the form, `w ↦ E_{u,w}` is injective on `L.evenOrthogonal u ⧸ ℤ ∙ u`.
-* `TauCeti.IntegralLattice.not_isOfFinOrder_eichlerTransvection`: if `u` is not in the radical of
-  the form and `w ∉ ℚ ∙ u`, then `E_{u,w}` has infinite order.
-* `TauCeti.IntegralLattice.exists_eichlerTransvection_eq_iff_of_integralForm_eq_one` and
-  `TauCeti.IntegralLattice.exists_eichlerTransvection_eq_iff`: given `e` with `B(u,e) = 1` (e.g.
-  when `L` is unimodular and `u` primitive), an isometry fixing the isotropic vector `u` and acting
-  trivially on `u^⊥ / ℤu` is an Eichler transvection `E_{u,w}`.
-* `TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_not_anisotropic` and
-  `TauCeti.IntegralLattice.infinite_isometry_of_not_anisotropic`: a nondegenerate lattice of rank
-  at least three whose rational norm form is isotropic has infinite `SO(L)` and `O(L)`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection_apply`: the defining formula.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection_mem_specialOrthogonalGroup`:
+  $`E_{u,w} \in \operatorname{SO}(L)`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection_add`:
+  $`E_{u,w + w'} = E_{u,w} \cdot E_{u,w'}`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection_add_zsmul`:
+  $`E_{u,w + k \cdot u} = E_{u,w}`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvection_eq_one_iff`: if $`u` is not in the radical
+  of the form, $`E_{u,w} = 1` exactly when $`w \in \mathbb{Q} \cdot u`.
+* {forward}`TauCeti.IntegralLattice.eichlerTransvectionHom_injective`: if $`u` is primitive and not
+  in the radical of the form, $`w \mapsto E_{u,w}` is injective on
+  $`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u`.
+* {forward}`TauCeti.IntegralLattice.not_isOfFinOrder_eichlerTransvection`: if $`u` is not in the
+  radical of the form and $`w \notin \mathbb{Q} \cdot u`, then $`E_{u,w}` has infinite order.
+* {forward}`TauCeti.IntegralLattice.exists_eichlerTransvection_eq_iff_of_integralForm_eq_one` and
+  {forward}`TauCeti.IntegralLattice.exists_eichlerTransvection_eq_iff`: given $`e` with
+  $`B(u,e) = 1` (e.g. when $`L` is unimodular and $`u` primitive), an isometry fixing the isotropic
+  vector $`u` and acting trivially on $`u^{\perp} / \mathbb{Z}u` is an Eichler transvection
+  $`E_{u,w}`.
+* {forward}`TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_not_anisotropic` and
+  {forward}`TauCeti.IntegralLattice.infinite_isometry_of_not_anisotropic`: a nondegenerate lattice
+  of rank at least three whose rational norm form is isotropic has infinite $`\operatorname{SO}(L)`
+  and $`O(L)`.
 
 ## References
 
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
-* `QuadraticMap.transvection`, the Eichler transvection of a quadratic form, which this file
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
+* {name}`QuadraticMap.transvection`, the Eichler transvection of a quadratic form, which this file
   restricts to the lattice.
 -/
 
@@ -83,7 +94,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
 /-! ## The rational half-norm -/
 
-/-- The rational half-norm `x ↦ B(x, x) / 2`, whose polar form is the lattice form. -/
+/-- The rational half-norm $`x \mapsto B(x, x) / 2`, whose polar form is the lattice form. -/
 private noncomputable def halfNorm (L : IntegralLattice V) : QuadraticForm ℚ V :=
   (2 : ℚ)⁻¹ • L.norm
 
@@ -104,9 +115,9 @@ private theorem polarBilin_halfNorm (L : IntegralLattice V) : L.halfNorm.polarBi
 
 /-! ## Even vectors orthogonal to a lattice vector -/
 
-/-- The even vectors of `L` orthogonal to `u`: the `w ∈ L` with `B(u, w) = 0` and `B(w, w)` even,
-that is, the kernel of `B(u, -)` intersected with the even-norm submodule. For isotropic `u` these
-are the parameters of the integral Eichler transvections `E_{u,w}`. -/
+/-- The even vectors of {lean}`L` orthogonal to {lean}`u`: the $`w \in L` with $`B(u, w) = 0` and
+$`B(w, w)` even, that is, the kernel of $`B(u, -)` intersected with the even-norm submodule. For
+isotropic {lean}`u` these are the parameters of the integral Eichler transvections $`E_{u,w}`. -/
 noncomputable def evenOrthogonal (L : IntegralLattice V) (u : L) : Submodule ℤ L :=
   LinearMap.ker (L.integralForm u) ⊓ L.evenSubmodule
 
@@ -115,7 +126,7 @@ theorem mem_evenOrthogonal_iff {u w : L} :
     w ∈ L.evenOrthogonal u ↔ L.integralForm u w = 0 ∧ Even (L.integralNorm w) := by
   rw [evenOrthogonal, Submodule.mem_inf, LinearMap.mem_ker, mem_evenSubmodule_iff]
 
-/-- Every multiple of an isotropic vector `u` is an even vector orthogonal to `u`. -/
+/-- Every multiple of an isotropic vector {lean}`u` is an even vector orthogonal to {lean}`u`. -/
 theorem zsmul_mem_evenOrthogonal {u : L} (hu : L.integralNorm u = 0) (k : ℤ) :
     k • u ∈ L.evenOrthogonal u := by
   have huu : L.integralForm u u = 0 := by rwa [← integralNorm_apply]
@@ -137,12 +148,12 @@ private theorem polar_halfNorm_eq_zero (w : L.evenOrthogonal u) :
     polar L.halfNorm (u : V) ((w : L) : V) = 0 := by
   rw [polar_halfNorm, ← integralForm_cast, (mem_evenOrthogonal_iff.mp w.property).1, Int.cast_zero]
 
-/-- The ambient Eichler transvection of the rational half-norm, before restriction to `L`. -/
+/-- The ambient Eichler transvection of the rational half-norm, before restriction to {lean}`L`. -/
 private noncomputable abbrev ambientTransvection (hu : L.integralNorm u = 0)
     (w : L.evenOrthogonal u) : V ≃ₗ[ℚ] V :=
   QuadraticMap.transvection L.halfNorm (halfNorm_eq_zero hu) (polar_halfNorm_eq_zero w)
 
-/-- The half-norm of a parameter is the integer `B(w, w) / 2`. -/
+/-- The half-norm of a parameter is the integer $`B(w, w) / 2`. -/
 private theorem halfNorm_parameter (w : L.evenOrthogonal u) :
     L.halfNorm ((w : L) : V) = ((L.integralNorm w / 2 : ℤ) : ℚ) := by
   rw [halfNorm_apply, ← integralForm_cast, ← integralNorm_apply,
@@ -175,9 +186,9 @@ private theorem ambientTransvection_neg (hu : L.integralNorm u = 0) (w : L.evenO
     ambientTransvection hu (-w) = (ambientTransvection hu w)⁻¹ :=
   transvection_neg _ _
 
-/-- The **Eichler transvection** `E_{u,w}` of an integral lattice, for an isotropic lattice vector
-`u` and an even lattice vector `w` orthogonal to it:
-`E_{u,w}(x) = x + B(x, u) • w - B(x, w) • u - (B(w, w) / 2 * B(x, u)) • u`. -/
+/-- The *Eichler transvection* $`E_{u,w}` of an integral lattice, for an isotropic lattice vector
+{lean}`u` and an even lattice vector {lean}`w` orthogonal to it:
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (B(w, w) / 2 \cdot B(x, u)) \cdot u`. -/
 noncomputable def eichlerTransvection (hu : L.integralNorm u = 0) (w : L.evenOrthogonal u) :
     Isometry L L where
   toLinearEquiv := ambientTransvection hu w
@@ -199,7 +210,7 @@ private theorem eichlerTransvection_apply_eq (hu : L.integralNorm u = 0)
     eichlerTransvection hu w x = ambientTransvection hu w x := (rfl)
 
 /-- The Eichler transvection acts by
-`E_{u,w}(x) = x + B(x, u) • w - B(x, w) • u - (B(w, w) / 2 * B(x, u)) • u`. -/
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (B(w, w) / 2 \cdot B(x, u)) \cdot u`. -/
 theorem eichlerTransvection_apply (hu : L.integralNorm u = 0) (w : L.evenOrthogonal u) (x : V) :
     eichlerTransvection hu w x = x + L.form x u • ((w : L) : V) - L.form x w • (u : V) -
       (L.form w w / 2 * L.form x u) • (u : V) :=
@@ -225,7 +236,8 @@ theorem eichlerTransvection_carrierEquiv_self (hu : L.integralNorm u = 0) (w : L
     (eichlerTransvection hu w).carrierEquiv u = u :=
   Subtype.ext ((Isometry.coe_carrierEquiv_apply _ u).trans (eichlerTransvection_apply_self hu w))
 
-/-- On `u^⊥`, the Eichler transvection `E_{u,w}` acts as `x ↦ x - B(x, w) • u`. -/
+/-- On $`u^{\perp}`, the Eichler transvection $`E_{u,w}` acts as $`x \mapsto x - B(x, w) \cdot u`.
+-/
 theorem eichlerTransvection_carrierEquiv_of_mem_orthogonal (hu : L.integralNorm u = 0)
     (w : L.evenOrthogonal u) {x : L} (hx : x ∈ L.integralForm.orthogonal (ℤ ∙ u)) :
     (eichlerTransvection hu w).carrierEquiv x = x - L.integralForm x w • u := by
@@ -234,7 +246,7 @@ theorem eichlerTransvection_carrierEquiv_of_mem_orthogonal (hu : L.integralNorm 
     exact LinearMap.BilinForm.mem_orthogonal_span_singleton_iff.mp hx
   simp only [eichlerTransvection_carrierEquiv_apply, hxu, zero_smul, add_zero, mul_zero, sub_zero]
 
-/-- On `u^⊥`, `E_{u,w}(x) - x` is an integer multiple of `u`. -/
+/-- On $`u^{\perp}`, $`E_{u,w}(x) - x` is an integer multiple of {lean}`u`. -/
 theorem eichlerTransvection_sub_mem_span_of_mem_orthogonal (hu : L.integralNorm u = 0)
     (w : L.evenOrthogonal u) {x : L} (hx : x ∈ L.integralForm.orthogonal (ℤ ∙ u)) :
     (eichlerTransvection hu w).carrierEquiv x - x ∈ ℤ ∙ u := by
@@ -309,9 +321,9 @@ private theorem exists_eichlerTransvection_eq_of_eq_self_of_sub_mem_span
     · exact eq_eichlerTransvection_of_mem_orthogonal hu hue w hge hg_orth
         (L.orthogonal_span_pair_le_orthogonal_span_singleton_left u e hx)
 
-/-- Given a dual partner `e ∈ L` with `B(u, e) = 1` for an isotropic vector `u`, an isometry `g` of
-`L` is an Eichler transvection `E_{u,w}` if and only if it fixes `u` and acts trivially on
-`u^⊥ / ℤu`. -/
+/-- Given a dual partner $`e \in L` with $`B(u, e) = 1` for an isotropic vector {lean}`u`, an
+isometry {lean}`g` of {lean}`L` is an Eichler transvection $`E_{u,w}` if and only if it fixes
+{lean}`u` and acts trivially on $`u^{\perp} / \mathbb{Z}u`. -/
 theorem exists_eichlerTransvection_eq_iff_of_integralForm_eq_one (hu : L.integralNorm u = 0)
     {e : L} (hue : L.integralForm u e = 1) (g : Isometry L L) :
     (∃ w : L.evenOrthogonal u, g = eichlerTransvection hu w) ↔
@@ -324,8 +336,9 @@ theorem exists_eichlerTransvection_eq_iff_of_integralForm_eq_one (hu : L.integra
   · rintro ⟨hgu, hg_orth⟩
     exact exists_eichlerTransvection_eq_of_eq_self_of_sub_mem_span hu hue g hgu hg_orth
 
-/-- For a primitive isotropic vector `u` in a unimodular lattice `L`, an isometry `g` of `L` is an
-Eichler transvection `E_{u,w}` if and only if it fixes `u` and acts trivially on `u^⊥ / ℤu`. -/
+/-- For a primitive isotropic vector {lean}`u` in a unimodular lattice {lean}`L`, an isometry
+{lean}`g` of {lean}`L` is an Eichler transvection $`E_{u,w}` if and only if it fixes {lean}`u` and
+acts trivially on $`u^{\perp} / \mathbb{Z}u`. -/
 theorem exists_eichlerTransvection_eq_iff (hL : L.IsUnimodular) (hu : L.integralNorm u = 0)
     (hprim : IsPrimitive u) (g : Isometry L L) :
     (∃ w : L.evenOrthogonal u, g = eichlerTransvection hu w) ↔
@@ -334,7 +347,7 @@ theorem exists_eichlerTransvection_eq_iff (hL : L.IsUnimodular) (hu : L.integral
   obtain ⟨e, hue⟩ := hL.exists_integralForm_eq_one hprim
   exact exists_eichlerTransvection_eq_iff_of_integralForm_eq_one hu hue g
 
-/-- An Eichler transvection fixes every vector orthogonal to both `u` and `w`. -/
+/-- An Eichler transvection fixes every vector orthogonal to both {lean}`u` and {lean}`w`. -/
 @[simp]
 theorem eichlerTransvection_apply_of_form_eq_zero (hu : L.integralNorm u = 0)
     (w : L.evenOrthogonal u) {x : V} (hxu : L.form x u = 0) (hxw : L.form x w = 0) :
@@ -369,12 +382,13 @@ theorem eichlerTransvection_mem_specialOrthogonalGroup (hu : L.integralNorm u = 
     (w : L.evenOrthogonal u) : eichlerTransvection hu w ∈ specialOrthogonalGroup L :=
   mem_specialOrthogonalGroup_iff.mpr (det_eichlerTransvection hu w)
 
-/-- The Eichler transvection with parameter `0` is the identity. -/
+/-- The Eichler transvection with parameter $`0` is the identity. -/
 theorem eichlerTransvection_zero (hu : L.integralNorm u = 0) : eichlerTransvection hu 0 = 1 := by
   ext x
   simp [eichlerTransvection_apply]
 
-/-- The Eichler transvections with a fixed isotropic vector `u` compose additively in `w`. -/
+/-- The Eichler transvections with a fixed isotropic vector {lean}`u` compose additively in
+{lean}`w`. -/
 @[simp]
 theorem eichlerTransvection_add (hu : L.integralNorm u = 0) (w w' : L.evenOrthogonal u) :
     eichlerTransvection hu (w + w') = eichlerTransvection hu w * eichlerTransvection hu w' := by
@@ -384,9 +398,9 @@ theorem eichlerTransvection_add (hu : L.integralNorm u = 0) (w w' : L.evenOrthog
   exact LinearEquiv.congr_fun (transvection_add (halfNorm_eq_zero hu)
     (polar_halfNorm_eq_zero w) (polar_halfNorm_eq_zero w')) x
 
-/-- The Eichler transvections with isotropic vector `u`, as a homomorphism out of the even
-vectors orthogonal to `u`. It descends to `L.evenOrthogonal u ⧸ ℤ ∙ u` as
-`eichlerTransvectionHom`. -/
+/-- The Eichler transvections with isotropic vector {lean}`u`, as a homomorphism out of the even
+vectors orthogonal to {lean}`u`. It descends to
+$`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u` as {forward}`eichlerTransvectionHom`. -/
 private noncomputable def eichlerTransvectionAddHom (hu : L.integralNorm u = 0) :
     L.evenOrthogonal u →+ Additive (specialOrthogonalGroup L) :=
   AddMonoidHom.mk' (fun w ↦ Additive.ofMul
@@ -400,7 +414,7 @@ private theorem coe_toMul_eichlerTransvectionAddHom (hu : L.integralNorm u = 0)
     ((Additive.toMul (eichlerTransvectionAddHom hu w) : specialOrthogonalGroup L) :
       Isometry L L) = eichlerTransvection hu w := (rfl)
 
-/-- The inverse of an Eichler transvection is the Eichler transvection of `-w`. -/
+/-- The inverse of an Eichler transvection is the Eichler transvection of $`-w`. -/
 @[simp]
 theorem eichlerTransvection_neg (hu : L.integralNorm u = 0) (w : L.evenOrthogonal u) :
     eichlerTransvection hu (-w) = (eichlerTransvection hu w)⁻¹ := by
@@ -415,7 +429,7 @@ theorem eichlerTransvection_zsmul (hu : L.integralNorm u = 0) (w : L.evenOrthogo
     (map_zsmul (eichlerTransvectionAddHom hu) n w)
   simpa only [toMul_zsmul, Subgroup.coe_zpow, coe_toMul_eichlerTransvectionAddHom] using h
 
-/-- An Eichler transvection whose parameter is a rational multiple of `u` is the identity. -/
+/-- An Eichler transvection whose parameter is a rational multiple of {lean}`u` is the identity. -/
 @[simp]
 theorem eichlerTransvection_eq_one_of_mem_span (hu : L.integralNorm u = 0)
     {w : L.evenOrthogonal u} (hw : ((w : L) : V) ∈ ℚ ∙ (u : V)) : eichlerTransvection hu w = 1 := by
@@ -423,8 +437,8 @@ theorem eichlerTransvection_eq_one_of_mem_span (hu : L.integralNorm u = 0)
   rw [Isometry.one_apply, eichlerTransvection_apply_eq]
   exact LinearEquiv.congr_fun (transvection_eq_one_of_mem_span _ _ hw) x
 
-/-- An Eichler transvection depends on its parameter only modulo `ℤ ∙ u`:
-`E_{u,w + k • u} = E_{u,w}`. -/
+/-- An Eichler transvection depends on its parameter only modulo $`\mathbb{Z} \cdot u`:
+$`E_{u,w + k \cdot u} = E_{u,w}`. -/
 theorem eichlerTransvection_add_zsmul (hu : L.integralNorm u = 0) (w : L.evenOrthogonal u)
     (k : ℤ) :
     eichlerTransvection hu (w + ⟨k • u, zsmul_mem_evenOrthogonal hu k⟩) =
@@ -433,10 +447,10 @@ theorem eichlerTransvection_add_zsmul (hu : L.integralNorm u = 0) (w : L.evenOrt
     (w := ⟨k • u, zsmul_mem_evenOrthogonal hu k⟩)
     (zsmul_mem (Submodule.mem_span_singleton_self (u : V)) k), mul_one]
 
-/-- **The Eichler transvections with isotropic vector `u`**, as a homomorphism from the parameter
-group `L.evenOrthogonal u ⧸ ℤ ∙ u` into the special isometry group, sending the class of `w` to
-`E_{u,w}`. It is injective when `u` is primitive and not in the radical of the form
-(`eichlerTransvectionHom_injective`). -/
+/-- *The Eichler transvections with isotropic vector {lean}`u`*, as a homomorphism from the
+parameter group $`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u` into the special
+isometry group, sending the class of $`w` to $`E_{u,w}`. It is injective when {lean}`u` is primitive
+and not in the radical of the form ({forward}`eichlerTransvectionHom_injective`). -/
 noncomputable def eichlerTransvectionHom (hu : L.integralNorm u = 0) :
     (L.evenOrthogonal u ⧸ (ℤ ∙ u).comap (L.evenOrthogonal u).subtype) →+
       Additive (specialOrthogonalGroup L) :=
@@ -450,23 +464,23 @@ noncomputable def eichlerTransvectionHom (hu : L.integralNorm u = 0) :
     rw [← hk]
     exact zsmul_mem (Submodule.mem_span_singleton_self (u : V)) k
 
-/-- The homomorphism sends the class of `w` to the Eichler transvection `E_{u,w}`, as an element
-of `specialOrthogonalGroup L`. -/
+/-- The homomorphism sends the class of {lean}`w` to the Eichler transvection $`E_{u,w}`, as an
+element of {lean}`specialOrthogonalGroup L`. -/
 @[simp]
 theorem toMul_eichlerTransvectionHom_mk (hu : L.integralNorm u = 0) (w : L.evenOrthogonal u) :
     Additive.toMul (eichlerTransvectionHom hu (Submodule.Quotient.mk w)) =
       ⟨eichlerTransvection hu w, eichlerTransvection_mem_specialOrthogonalGroup hu w⟩ := (rfl)
 
-/-- The homomorphism sends the class of `w` to the Eichler transvection `E_{u,w}`, as an isometry
-of `L`. -/
+/-- The homomorphism sends the class of {lean}`w` to the Eichler transvection $`E_{u,w}`, as an
+isometry of {lean}`L`. -/
 theorem coe_toMul_eichlerTransvectionHom_mk (hu : L.integralNorm u = 0)
     (w : L.evenOrthogonal u) :
     ((Additive.toMul (eichlerTransvectionHom hu (Submodule.Quotient.mk w)) :
       specialOrthogonalGroup L) : Isometry L L) = eichlerTransvection hu w := (rfl)
 
-/-- If `u` is not in the radical of the form (for instance, `u ≠ 0` and `L` is nondegenerate),
-then the Eichler transvection `E_{u,w}` is the identity exactly when `w` is a rational multiple
-of `u`. -/
+/-- If {lean}`u` is not in the radical of the form (for instance, $`u \ne 0` and {lean}`L` is
+nondegenerate), then the Eichler transvection $`E_{u,w}` is the identity exactly when {lean}`w` is a
+rational multiple of {lean}`u`. -/
 theorem eichlerTransvection_eq_one_iff (hu : L.integralNorm u = 0) (hu₀ : L.form u ≠ 0)
     (w : L.evenOrthogonal u) :
     eichlerTransvection hu w = 1 ↔ ((w : L) : V) ∈ ℚ ∙ (u : V) := by
@@ -483,9 +497,9 @@ theorem eichlerTransvection_eq_one_iff (hu : L.integralNorm u = 0) (hu₀ : L.fo
     rw [Isometry.one_apply, eichlerTransvection_apply_eq]
     exact LinearEquiv.congr_fun h x
 
-/-- If `u` is primitive and not in the radical of the form, the Eichler transvections with
-isotropic vector `u` form a copy of the parameter group `L.evenOrthogonal u ⧸ ℤ ∙ u` inside
-`SO(L)`. -/
+/-- If {lean}`u` is primitive and not in the radical of the form, the Eichler transvections with
+isotropic vector {lean}`u` form a copy of the parameter group
+$`\operatorname{evenOrthogonal}(L, u) / \mathbb{Z} \cdot u` inside $`\operatorname{SO}(L)`. -/
 theorem eichlerTransvectionHom_injective (hu : L.integralNorm u = 0) (hu₀ : L.form u ≠ 0)
     (hprim : IsPrimitive u) : Function.Injective (eichlerTransvectionHom hu) := by
   refine (injective_iff_map_eq_zero _).mpr fun q hq ↦ ?_
@@ -509,8 +523,8 @@ theorem eichlerTransvectionHom_injective (hu : L.integralNorm u = 0) (hu₀ : L.
   refine ⟨f w, Subtype.ext ?_⟩
   rw [Submodule.coe_smul_of_tower, ← Int.cast_smul_eq_zsmul ℚ, ← hcf, hc]
 
-/-- If `u` is not in the radical of the form, an Eichler transvection whose parameter is not a
-rational multiple of `u` has infinite order. -/
+/-- If {lean}`u` is not in the radical of the form, an Eichler transvection whose parameter is not a
+rational multiple of {lean}`u` has infinite order. -/
 theorem not_isOfFinOrder_eichlerTransvection (hu : L.integralNorm u = 0)
     (hu₀ : L.form u ≠ 0) {w : L.evenOrthogonal u} (hw : ((w : L) : V) ∉ ℚ ∙ (u : V)) :
     ¬ IsOfFinOrder (eichlerTransvection hu w) := by
@@ -527,8 +541,8 @@ end Transvection
 
 /-! ## Infinite isometry groups -/
 
-/-- If `L` has rank at least three and `u` is not in the radical of the form, then some even
-lattice vector orthogonal to `u` is not a rational multiple of `u`. -/
+/-- If {lean}`L` has rank at least three and {lean}`u` is not in the radical of the form, then some
+even lattice vector orthogonal to {lean}`u` is not a rational multiple of {lean}`u`. -/
 theorem exists_mem_evenOrthogonal_notMem_span (hrank : 3 ≤ Module.finrank ℤ L) {u : L}
     (hu₀ : L.form u ≠ 0) : ∃ w ∈ L.evenOrthogonal u, (w : V) ∉ ℚ ∙ (u : V) := by
   have := L.finiteDimensional
@@ -549,9 +563,9 @@ theorem exists_mem_evenOrthogonal_notMem_span (hrank : 3 ≤ Module.finrank ℤ 
       rfl
     rwa [heq, Submodule.smul_mem_iff _ h2s]
 
-/-- **The isotropic case of the infiniteness of `SO(L)`.** A nondegenerate integral lattice of
-rank at least three whose rational norm form represents zero nontrivially has infinitely many
-proper isometries, already among its Eichler transvections. -/
+/-- *The isotropic case of the infiniteness of $`\operatorname{SO}(L)`.* A nondegenerate integral
+lattice of rank at least three whose rational norm form represents zero nontrivially has infinitely
+many proper isometries, already among its Eichler transvections. -/
 theorem infinite_specialOrthogonalGroup_of_not_anisotropic [L.IsNondegenerate]
     (hrank : 3 ≤ Module.finrank ℤ L) (hiso : ¬ L.norm.Anisotropic) :
     Infinite (specialOrthogonalGroup L) := by
@@ -576,7 +590,7 @@ theorem infinite_specialOrthogonalGroup_of_not_anisotropic [L.IsNondegenerate]
   exact (specialOrthogonalGroup L).subtype.isOfFinOrder (isOfFinOrder_of_finite
     (⟨_, eichlerTransvection_mem_specialOrthogonalGroup hu ⟨w, hw⟩⟩ : specialOrthogonalGroup L))
 
-/-- **The isotropic case of the infiniteness of `O(L)`.** A nondegenerate integral lattice of
+/-- *The isotropic case of the infiniteness of $`O(L)`.* A nondegenerate integral lattice of
 rank at least three whose rational norm form represents zero nontrivially has infinitely many
 isometries. -/
 theorem infinite_isometry_of_not_anisotropic [L.IsNondegenerate]

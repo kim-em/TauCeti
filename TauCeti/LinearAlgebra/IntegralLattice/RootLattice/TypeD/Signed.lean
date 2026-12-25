@@ -7,27 +7,31 @@ module
 
 public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed permutations preserve the checkerboard lattice
 
-Changing the signs of some coordinates of `ℚⁿ` maps the checkerboard carrier `Dₙ` onto itself:
-it keeps a vector integral, and changes its coordinate sum by twice the sum of the negated
-coordinates. Together with `TauCeti.dotProduct_signedEquiv`, this makes every such sign change a
-symmetry of the checkerboard lattice. Permuting the coordinates also preserves `Dₙ`, so every
-signed permutation in `WreathProduct ℤˣ (Fin n)` does.
+Changing the signs of some coordinates of $`\mathbb{Q}^n` maps the checkerboard carrier $`D_n` onto
+itself: it keeps a vector integral, and changes its coordinate sum by twice the sum of the negated
+coordinates. Together with {name}`TauCeti.dotProduct_signedEquiv`, this makes every such sign change
+a symmetry of the checkerboard lattice. Permuting the coordinates also preserves $`D_n`, so every
+signed permutation in {forward_lean (ns := TauCeti.IntegralLattice)}`WreathProduct ℤˣ (Fin n)` does.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.signedEquiv_mem_checkerboardCarrier_iff`: a sign change of
-  coordinates preserves membership in `Dₙ`.
-* `TauCeti.IntegralLattice.comp_perm_mem_checkerboardCarrier_iff`: a permutation of coordinates
-  preserves membership in `Dₙ`.
-* `TauCeti.IntegralLattice.smul_mem_checkerboardCarrier_iff`: signed permutations preserve `Dₙ`.
+* {forward}`TauCeti.IntegralLattice.signedEquiv_mem_checkerboardCarrier_iff`: a sign change of
+  coordinates preserves membership in $`D_n`.
+* {forward}`TauCeti.IntegralLattice.comp_perm_mem_checkerboardCarrier_iff`: a permutation of
+  coordinates preserves membership in $`D_n`.
+* {forward}`TauCeti.IntegralLattice.smul_mem_checkerboardCarrier_iff`: signed permutations preserve
+  $`D_n`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, §4.7.1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, §4.7.1.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace TauCeti.IntegralLattice
 
 variable {n : ℕ}
 
-/-- A sign change of coordinates maps `Dₙ` into itself: it changes the coordinate sum by an even
+/-- A sign change of coordinates maps $`D_n` into itself: it changes the coordinate sum by an even
 integer. -/
 theorem signedEquiv_mem_checkerboardCarrier (u : Fin n → ℤˣ) {x : Fin n → ℚ}
     (hx : x ∈ checkerboardCarrier n) : signedEquiv u (Equiv.refl _) x ∈ checkerboardCarrier n := by
@@ -56,7 +60,7 @@ theorem signedEquiv_mem_checkerboardCarrier (u : Fin n → ℤˣ) {x : Fin n →
   refine (even_two_mul m).add (Finset.even_sum _ fun i _ ↦ (Even.mul_right ?_ _))
   rcases Int.units_eq_one_or (u i) with hu | hu <;> simp [hu]
 
-/-- A sign change of coordinates preserves membership in `Dₙ`. -/
+/-- A sign change of coordinates preserves membership in $`D_n`. -/
 theorem signedEquiv_mem_checkerboardCarrier_iff (u : Fin n → ℤˣ) (x : Fin n → ℚ) :
     signedEquiv u (Equiv.refl _) x ∈ checkerboardCarrier n ↔ x ∈ checkerboardCarrier n :=
   ⟨fun hx ↦ signedEquiv_signedEquiv u x ▸ signedEquiv_mem_checkerboardCarrier u hx,
@@ -68,7 +72,7 @@ theorem comp_perm_mem_checkerboardCarrier_iff (σ : Equiv.Perm (Fin n))
   simp only [mem_checkerboardCarrier_iff, Equiv.sum_comp σ x]
   rw [σ.forall_congr_right (q := fun k ↦ ∃ z : ℤ, x k = z)]
 
-/-- **Signed permutations preserve the checkerboard lattice `Dₙ`**: they keep a vector integral,
+/-- *Signed permutations preserve the checkerboard lattice $`D_n`*: they keep a vector integral,
 and they change its coordinate sum by an even integer. -/
 theorem smul_mem_checkerboardCarrier_iff (w : WreathProduct ℤˣ (Fin n)) (x : Fin n → ℚ) :
     w • x ∈ checkerboardCarrier n ↔ x ∈ checkerboardCarrier n := by

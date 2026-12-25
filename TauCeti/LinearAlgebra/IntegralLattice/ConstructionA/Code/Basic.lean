@@ -10,23 +10,25 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic
 public import TauCeti.InformationTheory.Coding.Discriminant
 
+set_option doc.verso true
+
 /-!
 # Additive codes in the Construction A discriminant group
 
 The discriminant group of the zero-code Construction A lattice is canonically the coordinate
-alphabet `(ℤ/m)^ι`. This file transports an additive code through that canonical isometry, so the
-code becomes an actual subgroup of the discriminant group. The transport identifies bilinear
-orthogonal complements, bilinear isotropy, and the Lagrangian condition, and its inverse-image
-carrier is exactly the Construction A carrier of the original code. Gluing along a
+alphabet $`(\mathbb{Z}/m)^{\iota}`. This file transports an additive code through that canonical
+isometry, so the code becomes an actual subgroup of the discriminant group. The transport identifies
+bilinear orthogonal complements, bilinear isotropy, and the Lagrangian condition, and its
+inverse-image carrier is exactly the Construction A carrier of the original code. Gluing along a
 self-orthogonal code gives the Construction A integral lattice. The orthogonal-complement and
-isotropy statements use the finite bilinear-module presentation, while the carrier statement and
-the Lagrangian criterion use the quotient discriminant-group presentation required by the
-corresponding APIs. Quadratic isotropy is not treated here.
+isotropy statements use the finite bilinear-module presentation, while the carrier statement and the
+Lagrangian criterion use the quotient discriminant-group presentation required by the corresponding
+APIs. Quadratic isotropy is not treated here.
 
 References:
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, §§1.3 and 3.3.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, §§1.3 and 3.3.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable (m : ℕ) [NeZero m] (ι : Type*) [Fintype ι]
 
 /-! ## Transport to the discriminant module -/
 
-/-- The additive code `C` as the inverse image under the canonical isometry from the zero-lattice
-discriminant group to the coordinate alphabet. -/
+/-- The additive code {lean}`C` as the inverse image under the canonical isometry from the
+zero-lattice discriminant group to the coordinate alphabet. -/
 noncomputable def codeInZeroLatticeDiscriminantBilinearModule (C : AdditiveCode (ZMod m) ι) :
     AddSubgroup (zeroLattice m ι).discriminantBilinearModule :=
   C.comap (discriminantIsometry m ι).toAddEquiv
@@ -195,9 +197,9 @@ theorem coe_intermediateCarrierOfDiscriminantSubgroup_codeInZeroLatticeDiscrimin
   ext x
   exact mem_intermediateCarrier_codeInZeroLatticeDiscriminantGroup_iff m ι C x
 
-/-- **Gluing the zero-code lattice along a self-orthogonal code gives Construction A.** The
-integral overlattice of `m ℤ^ι` glued along the discriminant subgroup of `C` has the literal
-Construction A carrier and the same normalized dot-product form. -/
+/-- *Gluing the zero-code lattice along a self-orthogonal code gives Construction A.* The integral
+overlattice of $`m \mathbb{Z}^{\iota}` glued along the discriminant subgroup of {lean}`C` has the
+literal Construction A carrier and the same normalized dot-product form. -/
 theorem toIntegralLattice_codeInZeroLatticeDiscriminantGroup_eq_integralLattice
     (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :

@@ -18,53 +18,69 @@ import TauCeti.Algebra.Module.Primitive.Rational
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.Periodic
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle sublattices of square zero in integral lattices
 
-Let `L` be an integral lattice and `D : ZMod n → L` (`n ≥ 1`) be a cycle of classes
-satisfying `D_i · D_j = -2[i = j] + [j = i + 1] + [j = i - 1]` with `δ = ∑ i, D_i` primitive in
-`L`. Write `M = span ℤ (range D)` for the cycle sublattice, `δ^⊥` and `K = M^⊥` for the
-orthogonal complements in `L`, `M^sat` for the saturation of `M` in `L`, `Mbar = M / ℤδ` and
-`Mbar^sat = M^sat / ℤδ` for their radical quotients, and `s = #(torsion ℤ (L / M))` for the
-saturation index.
+Let $`L` be an integral lattice and $`D \colon \operatorname{ZMod}(n) \to L` ($`n \ge 1`) be a cycle
+of classes satisfying $`D_i \cdot D_j = -2[i = j] + [j = i + 1] + [j = i - 1]` with
+$`\delta = \sum_i D_i` primitive in $`L`. Write
+$`M = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(D))` for the cycle sublattice,
+$`\delta^\perp` and $`K = M^\perp` for the orthogonal complements in $`L`, $`M^{\mathrm{sat}}` for
+the saturation of $`M` in $`L`, $`\overline{M} = M / \mathbb{Z}\delta` and
+$`\overline{M}^{\mathrm{sat}} = M^{\mathrm{sat}} / \mathbb{Z}\delta` for their radical quotients,
+and $`s = \#(\operatorname{torsion}_{\mathbb{Z}}(L / M))` for the saturation index.
 
-Without any unimodularity assumption on `L`, the classes `D_i` are `ℤ`-linearly independent,
-`Mbar` is isometric to the negated root lattice `A_{n-1}` (negative definite of rank `n - 1` and
-discriminant `n`), `disc(Mbar^sat) * s ^ 2 = n`, and hence `s ^ 2 ∣ n`.
-For two or more components, the isometry uses the radical quotient of the negated affine
-root lattice via `TauCeti.AffineDynkinType.negRadicalQuotientIsometry`.
+Without any unimodularity assumption on $`L`, the classes $`D_i` are $`\mathbb{Z}`-linearly
+independent, $`\overline{M}` is isometric to the negated root lattice $`A_{n-1}` (negative definite
+of rank $`n - 1` and discriminant $`n`),
+$`\operatorname{disc}(\overline{M}^{\mathrm{sat}}) \cdot s^2 = n`, and hence $`s^2 \mid n`. For two
+or more components, the isometry uses the radical quotient of the negated affine root lattice via
+{name}`TauCeti.AffineDynkinType.negRadicalQuotientIsometry`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.SquareZeroCycle`: a cycle of classes `D : ZMod n → L` with intersection
-  matrix `-2[i = j] + [j = i + 1] + [j = i - 1]` and primitive sum `δ = ∑ i, D_i`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.ofForallIsUnit`: constructor from the rational pairing
-  and the divisibility criterion for primitivity of `δ`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.nullClass`, `spanSubmodule`, `nullOrthogonal`,
-  `cycleOrthogonal`, `saturationSubmodule`, `saturationIndex`: `δ`, `M`, `δ^⊥`, `K`, `M^sat`, and
-  `s`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.cycleQuotientLattice`, `toCycleQuotient`,
-  `saturatedCycleQuotientLattice`, `toSaturatedCycleQuotient`: the radical quotients `Mbar` and
-  `Mbar^sat` and their canonical surjections from `M` and `M^sat`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.cycleQuotientIsometryNegZeroSum`: the explicit
-  isometry `Mbar ≅ -zeroSumLattice (n - 1)`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle`: a cycle of classes
+  $`D \colon \operatorname{ZMod}(n) \to L` with intersection matrix
+  $`-2[i = j] + [j = i + 1] + [j = i - 1]` and primitive sum $`\delta = \sum_i D_i`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.ofForallIsUnit`: constructor from the rational
+  pairing and the divisibility criterion for primitivity of $`\delta`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.nullClass`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.spanSubmodule)}`spanSubmodule`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.nullOrthogonal)}`nullOrthogonal`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.cycleOrthogonal)}`cycleOrthogonal`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.saturationSubmodule)}`saturationSubmodule`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.saturationIndex)}`saturationIndex`:
+  $`\delta`, $`M`, $`\delta^\perp`, $`K`, $`M^{\mathrm{sat}}`, and $`s`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.cycleQuotientLattice`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.toCycleQuotient)}`toCycleQuotient`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.saturatedCycleQuotientLattice)}`saturatedCycleQuotientLattice`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.toSaturatedCycleQuotient)}`toSaturatedCycleQuotient`:
+  the radical quotients $`\overline{M}` and $`\overline{M}^{\mathrm{sat}}` and their canonical
+  surjections from $`M` and $`M^{\mathrm{sat}}`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.cycleQuotientIsometryNegZeroSum`: the explicit
+  isometry $`\overline{M} \cong -\operatorname{zeroSumLattice}(n - 1)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SquareZeroCycle.linearIndependent`: the classes `D_i` are `ℤ`-linearly
-  independent.
-* `TauCeti.IntegralLattice.SquareZeroCycle.saturationIndex_eq_relIndex`: `s = [M^sat : M]`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.isNegDef_cycleQuotientLattice`,
-  `finrank_cycleQuotientLattice`, `discriminant_cycleQuotientLattice`: `Mbar` is negative definite
-  of rank `n - 1` and discriminant `n`.
-* `SquareZeroCycle.discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq`:
-  `disc(Mbar^sat) * s ^ 2 = n`.
-* `TauCeti.IntegralLattice.SquareZeroCycle.saturationIndex_sq_dvd`: `s ^ 2 ∣ n`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.linearIndependent`: the classes $`D_i` are
+  $`\mathbb{Z}`-linearly independent.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.saturationIndex_eq_relIndex`:
+  $`s = [M^{\mathrm{sat}} : M]`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.isNegDef_cycleQuotientLattice`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.finrank_cycleQuotientLattice)}`finrank_cycleQuotientLattice`,
+  {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.discriminant_cycleQuotientLattice)}`discriminant_cycleQuotientLattice`:
+  $`\overline{M}` is negative definite of rank $`n - 1` and discriminant $`n`.
+* {forward (full := TauCeti.IntegralLattice.SquareZeroCycle.discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq)}`SquareZeroCycle.discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq`:
+  $`\operatorname{disc}(\overline{M}^{\mathrm{sat}}) \cdot s^2 = n`.
+* {forward}`TauCeti.IntegralLattice.SquareZeroCycle.saturationIndex_sq_dvd`: $`s^2 \mid n`.
 
 ## References
 
-* E. Looijenga, *Rational surfaces with an anti-canonical cycle*, Ann. of Math. 114 (1981),
+* E. Looijenga, _Rational surfaces with an anti-canonical cycle_, Ann. of Math. 114 (1981),
   Chapter I, Proposition (5.2).
 -/
 
@@ -80,26 +96,26 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 /-! ## Cycle data and sublattices -/
 
-/-- A cycle of classes `D : ZMod n → L` (`n ≥ 1`) in an integral lattice `L` with cyclic
-intersection pairing `D_i · D_j = -2[i = j] + [j = i + 1] + [j = i - 1]` and primitive sum
-`δ = ∑ i, D_i`. -/
+/-- A cycle of classes $`D \colon \operatorname{ZMod}(n) \to L` ($`n \ge 1`) in an integral lattice
+{lean}`L` with cyclic intersection pairing $`D_i \cdot D_j = -2[i = j] + [j = i + 1] + [j = i - 1]`
+and primitive sum $`\delta = \sum_i D_i`. -/
 @[ext]
 structure SquareZeroCycle (L : IntegralLattice V) (n : ℕ) [NeZero n] where
-  /-- The `n` cycle classes indexed cyclically by `ZMod n`. -/
+  /-- The {lean}`n` cycle classes indexed cyclically by {lean}`ZMod n`. -/
   comp : ZMod n → L
-  /-- The cyclic intersection pairing `D_i · D_j = -2[i = j] + [j = i + 1] + [j = i - 1]`. -/
+  /-- The cyclic intersection pairing $`D_i \cdot D_j = -2[i = j] + [j = i + 1] + [j = i - 1]`. -/
   integralForm_comp : ∀ i j : ZMod n, L.integralForm (comp i) (comp j) =
     -2 * (if i = j then 1 else 0) + (if j = i + 1 then 1 else 0) +
       (if j = i - 1 then 1 else 0)
-  /-- Primitivity of the sum `δ = ∑ i, D_i` in `L`. -/
+  /-- Primitivity of the sum $`\delta = \sum_i D_i` in {lean}`L`. -/
   isPrimitive_sum : IsPrimitive (∑ i, comp i)
 
 namespace SquareZeroCycle
 
 variable {L : IntegralLattice V} {n : ℕ} [NeZero n]
 
-/-- Construct a `SquareZeroCycle` from the rational pairing `L (D i) (D j)` and the divisibility
-form of primitivity `∀ k y, ∑ i, D i = k • y → IsUnit k`. -/
+/-- Construct a {name}`SquareZeroCycle` from the rational pairing $`L(D(i), D(j))` and the
+divisibility form of primitivity {lean}`∀ (k : ℤ) (y : L), (∑ i, D i) = k • y → IsUnit k`. -/
 noncomputable def ofForallIsUnit (D : ZMod n → L)
     (hD : ∀ i j, L (D i) (D j) = (-2 : ℚ) * (if i = j then 1 else 0) +
       (if j = i + 1 then 1 else 0) + (if j = i - 1 then 1 else 0))
@@ -118,7 +134,7 @@ noncomputable def ofForallIsUnit (D : ZMod n → L)
       rcases Int.isUnit_iff.mp (hprim d w hdw) with rfl | rfl <;> omega
     rwa [hdw, hd1, one_smul]
 
-/-- The components of `ofForallIsUnit D hD hprim` are `D`. -/
+/-- The components of {lean}`ofForallIsUnit D hD hprim` are {lean}`D`. -/
 @[simp]
 theorem ofForallIsUnit_comp (D : ZMod n → L)
     (hD : ∀ i j, L (D i) (D j) = (-2 : ℚ) * (if i = j then 1 else 0) +
@@ -131,7 +147,7 @@ section Basic
 
 variable (C : SquareZeroCycle L n)
 
-/-- The null class `δ = ∑ i, D_i` of the cycle. -/
+/-- The null class $`\delta = \sum_i D_i` of the cycle. -/
 def nullClass : L :=
   ∑ i, C.comp i
 
@@ -139,7 +155,7 @@ def nullClass : L :=
 theorem nullClass_def : C.nullClass = ∑ i, C.comp i :=
   (rfl)
 
-/-- The null class is primitive in `L`. -/
+/-- The null class is primitive in {lean}`L`. -/
 theorem isPrimitive_nullClass : IsPrimitive C.nullClass :=
   C.isPrimitive_sum
 
@@ -178,7 +194,7 @@ theorem integralNorm_nullClass : L.integralNorm C.nullClass = 0 := by
   rw [integralNorm_apply, C.integralForm_nullClass_self]
 
 /-- The self-pairing of a rational linear combination of the cycle components is
-`-∑ k, (x k - x (k - 1)) ^ 2`. -/
+{lean}`-∑ k, (x k - x (k - 1)) ^ 2`. -/
 theorem form_sum_smul_comp_self (x : ZMod n → ℚ) :
     L.form (∑ i, x i • (C.comp i : V)) (∑ i, x i • (C.comp i : V)) =
       -∑ k : ZMod n, (x k - x (k - 1)) ^ 2 := by
@@ -217,7 +233,7 @@ theorem form_sum_smul_comp_self (x : ZMod n → ℚ) :
   linarith [hcomm_sum]
 
 /-- The self-pairing of an integral linear combination of the cycle components is
-`-∑ k, (x k - x (k - 1)) ^ 2`. -/
+{lean}`-∑ k, (x k - x (k - 1)) ^ 2`. -/
 theorem integralForm_sum_smul_comp_self (x : ZMod n → ℤ) :
     L.integralForm (∑ i, x i • C.comp i) (∑ i, x i • C.comp i) =
       -∑ k : ZMod n, (x k - x (k - 1)) ^ 2 := by
@@ -227,7 +243,7 @@ theorem integralForm_sum_smul_comp_self (x : ZMod n → ℤ) :
     Int.cast_neg, Int.cast_sum, Int.cast_pow, Int.cast_sub] using
     C.form_sum_smul_comp_self (fun i ↦ (x i : ℚ))
 
-/-- **The cycle classes are `ℤ`-linearly independent.** -/
+/-- *The cycle classes are $`\mathbb{Z}`-linearly independent.* -/
 theorem linearIndependent : LinearIndependent ℤ C.comp := by
   rw [Fintype.linearIndependent_iff]
   intro x hx
@@ -251,7 +267,8 @@ theorem linearIndependent : LinearIndependent ℤ C.comp := by
   intro i
   rw [hconst i, hx0]
 
-/-- The cycle sublattice `M = span ℤ (range D)` inside `L`. -/
+/-- The cycle sublattice $`M = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(D))` inside
+{lean}`L`. -/
 def spanSubmodule : Submodule ℤ L :=
   Submodule.span ℤ (Set.range C.comp)
 
@@ -265,15 +282,15 @@ theorem spanSubmodule_le_iff {N : Submodule ℤ L} :
   rw [spanSubmodule_def, Submodule.span_le, Set.range_subset_iff]
   rfl
 
-/-- The orthogonal complement `δ^⊥` of the null class inside `L`. -/
+/-- The orthogonal complement $`\delta^\perp` of the null class inside {lean}`L`. -/
 noncomputable def nullOrthogonal : Submodule ℤ L :=
   L.integralForm.orthogonal (ℤ ∙ C.nullClass)
 
-/-- The orthogonal complement `K = M^⊥` of the cycle sublattice inside `L`. -/
+/-- The orthogonal complement $`K = M^\perp` of the cycle sublattice inside {lean}`L`. -/
 noncomputable def cycleOrthogonal : Submodule ℤ L :=
   L.integralForm.orthogonal C.spanSubmodule
 
-/-- The saturation `M^sat` of the cycle sublattice `M` inside `L`. -/
+/-- The saturation $`M^{\mathrm{sat}}` of the cycle sublattice $`M` inside {lean}`L`. -/
 def saturationSubmodule : Submodule ℤ L :=
   Submodule.saturation (nonZeroDivisors ℤ) C.spanSubmodule
 
@@ -286,7 +303,8 @@ theorem cycleOrthogonal_def :
 theorem saturationSubmodule_def :
     C.saturationSubmodule = Submodule.saturation (nonZeroDivisors ℤ) C.spanSubmodule := (rfl)
 
-/-- The saturation index `s = #(torsion ℤ (L / M))` of `M` in `L`. -/
+/-- The saturation index $`s = \#(\operatorname{torsion}_{\mathbb{Z}}(L / M))` of $`M` in {lean}`L`.
+-/
 noncomputable def saturationIndex : ℕ :=
   Nat.card (Submodule.torsion ℤ (L ⧸ C.spanSubmodule))
 
@@ -295,14 +313,14 @@ theorem saturationIndex_def :
     C.saturationIndex = Nat.card (Submodule.torsion ℤ (L ⧸ C.spanSubmodule)) :=
   (rfl)
 
-/-- A vector lies in `δ^⊥` iff it pairs to zero with `δ`. -/
+/-- A vector lies in $`\delta^\perp` iff it pairs to zero with $`\delta`. -/
 @[simp]
 theorem mem_nullOrthogonal_iff (x : L) :
     x ∈ C.nullOrthogonal ↔ L.integralForm x C.nullClass = 0 := by
   rw [nullOrthogonal, LinearMap.BilinForm.orthogonal, Submodule.orthogonalBilin_span_singleton,
     LinearMap.mem_ker, L.isSymm_integralForm.eq]
 
-/-- A vector lies in `K = M^⊥` iff it pairs to zero with every cycle component `D_i`. -/
+/-- A vector lies in $`K = M^\perp` iff it pairs to zero with every cycle component $`D_i`. -/
 @[simp]
 theorem mem_cycleOrthogonal_iff (x : L) :
     x ∈ C.cycleOrthogonal ↔ ∀ i : ZMod n, L.integralForm (C.comp i) x = 0 := by
@@ -310,33 +328,33 @@ theorem mem_cycleOrthogonal_iff (x : L) :
     Submodule.mem_orthogonalBilin_span]
   simp only [Set.forall_mem_range]
 
-/-- A vector lies in `M^sat` iff some nonzero integer multiple of it lies in `M`. -/
+/-- A vector lies in $`M^{\mathrm{sat}}` iff some nonzero integer multiple of it lies in $`M`. -/
 @[simp]
 theorem mem_saturationSubmodule_iff (x : L) :
     x ∈ C.saturationSubmodule ↔ ∃ k : ℤ, k ≠ 0 ∧ k • x ∈ C.spanSubmodule := by
   simp only [saturationSubmodule, Submodule.mem_saturation_iff, mem_nonZeroDivisors_iff_ne_zero]
 
-/-- Each cycle component lies in `M`. -/
+/-- Each cycle component lies in $`M`. -/
 theorem comp_mem_spanSubmodule (i : ZMod n) : C.comp i ∈ C.spanSubmodule :=
   Submodule.subset_span (Set.mem_range_self i)
 
-/-- The null class lies in `M`. -/
+/-- The null class lies in $`M`. -/
 theorem nullClass_mem_spanSubmodule : C.nullClass ∈ C.spanSubmodule :=
   Submodule.sum_mem _ fun i _ ↦ C.comp_mem_spanSubmodule i
 
-/-- Each cycle component lies in `δ^⊥`. -/
+/-- Each cycle component lies in $`\delta^\perp`. -/
 theorem comp_mem_nullOrthogonal (i : ZMod n) : C.comp i ∈ C.nullOrthogonal :=
   (C.mem_nullOrthogonal_iff _).mpr (C.integralForm_comp_nullClass i)
 
-/-- The cycle sublattice `M` lies in `δ^⊥`. -/
+/-- The cycle sublattice $`M` lies in $`\delta^\perp`. -/
 theorem spanSubmodule_le_nullOrthogonal : C.spanSubmodule ≤ C.nullOrthogonal :=
   C.spanSubmodule_le_iff.mpr C.comp_mem_nullOrthogonal
 
-/-- `M ≤ M^sat`. -/
+/-- $`M \le M^{\mathrm{sat}}`. -/
 theorem spanSubmodule_le_saturationSubmodule : C.spanSubmodule ≤ C.saturationSubmodule :=
   (Submodule.saturation (nonZeroDivisors ℤ)).le_closure C.spanSubmodule
 
-/-- `M^sat ≤ δ^⊥`. -/
+/-- $`M^{\mathrm{sat}} \le \delta^\perp`. -/
 theorem saturationSubmodule_le_nullOrthogonal : C.saturationSubmodule ≤ C.nullOrthogonal := by
   intro x hx
   obtain ⟨k, hk, hkx⟩ := (C.mem_saturationSubmodule_iff x).mp hx
@@ -345,16 +363,16 @@ theorem saturationSubmodule_le_nullOrthogonal : C.saturationSubmodule ≤ C.null
   rw [map_zsmul, LinearMap.smul_apply, smul_eq_mul, mul_eq_zero] at horth
   exact (C.mem_nullOrthogonal_iff x).mpr (horth.resolve_left hk)
 
-/-- `K ≤ δ^⊥`. -/
+/-- $`K \le \delta^\perp`. -/
 theorem cycleOrthogonal_le_nullOrthogonal : C.cycleOrthogonal ≤ C.nullOrthogonal :=
   L.integralForm.orthogonal_le ((Submodule.span_singleton_le_iff_mem _ _).mpr
     C.nullClass_mem_spanSubmodule)
 
-/-- The null class lies in `K = M^⊥`. -/
+/-- The null class lies in $`K = M^\perp`. -/
 theorem nullClass_mem_cycleOrthogonal : C.nullClass ∈ C.cycleOrthogonal :=
   (C.mem_cycleOrthogonal_iff _).mpr C.integralForm_comp_nullClass
 
-/-- The saturation index `s` equals `[M^sat : M]`. -/
+/-- The saturation index $`s` equals $`[M^{\mathrm{sat}} : M]`. -/
 theorem saturationIndex_eq_relIndex :
     C.saturationIndex =
       C.spanSubmodule.toAddSubgroup.relIndex C.saturationSubmodule.toAddSubgroup :=
@@ -362,27 +380,29 @@ theorem saturationIndex_eq_relIndex :
 
 end Basic
 
-/-! ## The cycle quotient `Mbar ≅ -A_{n-1}` and `s ^ 2 ∣ n` -/
+/-! ## The cycle quotient $`\overline{M} \cong -A_{n-1}` and $`s^2 \mid n` -/
 
 section CycleQuotient
 
-/-- The radical quotient `Mbar` of the cycle sublattice `M`. -/
+/-- The radical quotient $`\overline{M}` of the cycle sublattice $`M`. -/
 noncomputable abbrev cycleQuotientLattice (C : SquareZeroCycle L n) :
     IntegralLattice ((ℚ ⊗[ℤ] C.spanSubmodule) ⧸ (L.restrict C.spanSubmodule).radical) :=
   (L.restrict C.spanSubmodule).radicalQuotient
 
-/-- The radical quotient `Mbar^sat` of the saturated cycle sublattice `M^sat`. -/
+/-- The radical quotient $`\overline{M}^{\mathrm{sat}}` of the saturated cycle sublattice
+$`M^{\mathrm{sat}}`. -/
 noncomputable abbrev saturatedCycleQuotientLattice (C : SquareZeroCycle L n) :
     IntegralLattice ((ℚ ⊗[ℤ] C.saturationSubmodule) ⧸
       (L.restrict C.saturationSubmodule).radical) :=
   (L.restrict C.saturationSubmodule).radicalQuotient
 
-/-- The canonical surjection `M →ₗ[ℤ] Mbar`. -/
+/-- The canonical surjection of $`\mathbb{Z}`-modules from $`M` to $`\overline{M}`. -/
 noncomputable abbrev toCycleQuotient (C : SquareZeroCycle L n) :
     C.spanSubmodule →ₗ[ℤ] C.cycleQuotientLattice :=
   L.restrictRadicalQuotientMap C.spanSubmodule
 
-/-- The canonical surjection `M^sat →ₗ[ℤ] Mbar^sat`. -/
+/-- The canonical surjection of $`\mathbb{Z}`-modules from $`M^{\mathrm{sat}}` to
+$`\overline{M}^{\mathrm{sat}}`. -/
 noncomputable abbrev toSaturatedCycleQuotient (C : SquareZeroCycle L n) :
     C.saturationSubmodule →ₗ[ℤ] C.saturatedCycleQuotientLattice :=
   L.restrictRadicalQuotientMap C.saturationSubmodule
@@ -499,7 +519,7 @@ private theorem radical_restrict_spanSubmodule :
     simp only [AffineDynkinType.marks_A_apply, Int.cast_one]
   rw [hmarks]
 
-/-- The null class maps to zero in `Mbar`. -/
+/-- The null class maps to zero in $`\overline{M}`. -/
 @[simp]
 theorem toCycleQuotient_nullClass :
     C.toCycleQuotient ⟨C.nullClass, C.nullClass_mem_spanSubmodule⟩ = 0 :=
@@ -514,7 +534,7 @@ private noncomputable def cycleQuotientIsometryNegZeroSumOne (C : SquareZeroCycl
   exact Isometry.ofGramMatrixEq (Basis.empty (ι := Fin 0) _) (zeroSumSimpleRootBasis 0)
     (Subsingleton.elim _ _)
 
-/-- **The radical quotient `Mbar` is isometric to the negated `A_{n-1}` root lattice.** -/
+/-- *The radical quotient $`\overline{M}` is isometric to the negated $`A_{n-1}` root lattice.* -/
 noncomputable def cycleQuotientIsometryNegZeroSum :
     Isometry C.cycleQuotientLattice (-zeroSumLattice (n - 1)) := by
   cases n with
@@ -528,8 +548,8 @@ noncomputable def cycleQuotientIsometryNegZeroSum :
           (AffineDynkinType.valid_A.mpr (by omega))).trans
           ((AffineDynkinType.finiteTypeAIsometryZeroSum (k + 1)).smul (-1)))
 
-/-- The cycle quotient isometry sends component `i < n - 1` to the simple root
-`eᵢ - eᵢ₊₁`. -/
+/-- The cycle quotient isometry sends component $`i < n - 1` to the simple root
+$`e_i - e_{i+1}`. -/
 -- Not `@[simp]`: `coe_restrictRadicalQuotientMap_apply` simplifies the coerced argument on the LHS.
 theorem cycleQuotientIsometryNegZeroSum_apply_comp (i : Fin (n - 1)) :
     C.cycleQuotientIsometryNegZeroSum
@@ -551,18 +571,18 @@ theorem cycleQuotientIsometryNegZeroSum_apply_comp (i : Fin (n - 1)) :
       exact AffineDynkinType.negRadicalQuotientIsometry_trans_finiteTypeAIsometryZeroSum_mk_single
         (AffineDynkinType.valid_A.mpr (by omega)) i
 
-/-- `Mbar` is negative definite. -/
+/-- $`\overline{M}` is negative definite. -/
 theorem isNegDef_cycleQuotientLattice : C.cycleQuotientLattice.IsNegDef :=
   C.cycleQuotientIsometryNegZeroSum.isNegDef_iff.mpr
     ((isNegDef_neg_iff _).mpr (isPosDef_zeroSumLattice (n - 1)))
 
-/-- `Mbar` has rank `n - 1`. -/
+/-- $`\overline{M}` has rank $`n - 1`. -/
 theorem finrank_cycleQuotientLattice :
     Module.finrank ℤ C.cycleQuotientLattice = n - 1 := by
   rw [C.cycleQuotientIsometryNegZeroSum.finrank_carrier_eq, finrank_neg,
     Module.finrank_eq_card_basis (zeroSumSimpleRootBasis (n - 1)), Fintype.card_fin]
 
-/-- `Mbar` has discriminant `n`. -/
+/-- $`\overline{M}` has discriminant {lean}`n`. -/
 @[simp]
 theorem discriminant_cycleQuotientLattice : C.cycleQuotientLattice.discriminant = n := by
   rw [C.cycleQuotientIsometryNegZeroSum.discriminant_eq, discriminant_neg,
@@ -577,7 +597,8 @@ private theorem span_nullClass_submoduleOf_le_ker {W : Type*} [AddCommGroup W] [
     LinearMap.mem_ker]
   exact hf
 
-/-- The kernel of `toCycleQuotient : M →ₗ[ℤ] Mbar` is the `ℤ`-span of `δ`. -/
+/-- The kernel of the $`\mathbb{Z}`-linear map {name}`toCycleQuotient` from $`M` to $`\overline{M}`
+is the $`\mathbb{Z}`-span of $`\delta`. -/
 theorem ker_toCycleQuotient :
     LinearMap.ker C.toCycleQuotient = (ℤ ∙ C.nullClass).comap C.spanSubmodule.subtype := by
   refine le_antisymm ?_ (C.span_nullClass_submoduleOf_le_ker C.nullClass_mem_spanSubmodule
@@ -610,7 +631,7 @@ private theorem cycleToSaturatedIsometry_apply_toCycleQuotient (x : C.spanSubmod
   exact congrArg Submodule.Quotient.mk
     (L.restrictIsometryEquivOfLeSaturation_tmul C.spanSubmodule_le_saturationSubmodule le_rfl 1 x)
 
-/-- The null class maps to zero in `Mbar^sat`. -/
+/-- The null class maps to zero in $`\overline{M}^{\mathrm{sat}}`. -/
 @[simp]
 theorem toSaturatedCycleQuotient_nullClass :
     C.toSaturatedCycleQuotient
@@ -621,7 +642,8 @@ theorem toSaturatedCycleQuotient_nullClass :
     map_zero] at h
   exact Subtype.ext h
 
-/-- The kernel of `toSaturatedCycleQuotient : M^sat →ₗ[ℤ] Mbar^sat` is the `ℤ`-span of `δ`. -/
+/-- The kernel of the $`\mathbb{Z}`-linear map {name}`toSaturatedCycleQuotient` from
+$`M^{\mathrm{sat}}` to $`\overline{M}^{\mathrm{sat}}` is the $`\mathbb{Z}`-span of $`\delta`. -/
 theorem ker_toSaturatedCycleQuotient :
     LinearMap.ker C.toSaturatedCycleQuotient =
       (ℤ ∙ C.nullClass).comap C.saturationSubmodule.subtype := by
@@ -691,7 +713,8 @@ private theorem relIndex_cycleQuotient_eq_saturationIndex :
       rw [← LinearMap.ker_toAddSubgroup]
       exact hkerle)
 
-/-- **Product formula for the discriminant of `Mbar^sat`:** `disc(Mbar^sat) * s^2 = n`. -/
+/-- *Product formula for the discriminant of $`\overline{M}^{\mathrm{sat}}`:*
+$`\operatorname{disc}(\overline{M}^{\mathrm{sat}}) \cdot s^2 = n`. -/
 theorem discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq :
     C.saturatedCycleQuotientLattice.discriminant * C.saturationIndex ^ 2 = n := by
   let M_sat := C.saturatedCycleQuotientLattice
@@ -712,16 +735,16 @@ theorem discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq :
     C.discriminant_cycleQuotientLattice] at hdisc
   exact hdisc.symm
 
-/-- **`s ^ 2` divides `n`.** -/
+/-- *$`s^2` divides {lean}`n`.* -/
 theorem saturationIndex_sq_dvd : C.saturationIndex ^ 2 ∣ n :=
   ⟨C.saturatedCycleQuotientLattice.discriminant, by
     rw [mul_comm, C.discriminant_saturatedCycleQuotientLattice_mul_saturationIndex_sq]⟩
 
-/-- `s` divides `n`. -/
+/-- $`s` divides {lean}`n`. -/
 theorem saturationIndex_dvd : C.saturationIndex ∣ n :=
   dvd_trans (dvd_pow_self _ (by norm_num)) C.saturationIndex_sq_dvd
 
-/-- `0 < s`. -/
+/-- $`0 < s`. -/
 theorem saturationIndex_pos : 0 < C.saturationIndex :=
   Nat.pos_of_dvd_of_pos C.saturationIndex_dvd (NeZero.pos n)
 

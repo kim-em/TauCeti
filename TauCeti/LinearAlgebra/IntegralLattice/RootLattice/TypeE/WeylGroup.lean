@@ -12,59 +12,65 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Automorphism
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of the E₈ lattice is its Weyl group, of order 696729600
 
-Every isometry of the integral E₈ lattice `typeE₈RootLattice` is a product of reflections in its
-240 roots: `TauCeti.IntegralLattice.weylGroup_typeE₈RootLattice_eq_top` says that the Weyl group
-of the lattice is its whole isometry group `O(E₈)`. In particular `-1` is a product of root
+Every isometry of the integral E₈ lattice
+{forward_lean (ns := TauCeti.IntegralLattice)}`typeE₈RootLattice` is a product of reflections in its
+240 roots: {forward}`TauCeti.IntegralLattice.weylGroup_typeE₈RootLattice_eq_top` says that the Weyl
+group of the lattice is its whole isometry group $`O(E_8)`. In particular $`-1` is a product of root
 reflections.
 
-The proof passes through the pinned E₈ root datum `TauCeti.DynkinType.e8SimplyConnectedRootDatum`.
-Since the E₈ lattice is unimodular, the map sending a lattice vector to its pairings with the
-simple roots identifies the lattice with the weight lattice of the datum, carrying the
-enumerated lattice roots `TauCeti.IntegralLattice.typeE₈RootVector` to the roots of the datum.
-Transport along this identification is a group isomorphism
-`TauCeti.IntegralLattice.typeE₈IsometryEquivAut` from `O(E₈)` onto the automorphism group of the
-datum, sending the reflection in a lattice root to the reflection of the datum in the same root.
-Its surjectivity and the equality of the two Weyl groups with the full groups both come from the
-rigidity of the E₈ diagram: every automorphism of a root system of type E₈ lies in its Weyl group
-(`TauCeti.weylGroup_eq_top_of_hasCartanType_E8`).
+The proof passes through the pinned E₈ root datum
+{name}`TauCeti.DynkinType.e8SimplyConnectedRootDatum`. Since the E₈ lattice is unimodular, the map
+sending a lattice vector to its pairings with the simple roots identifies the lattice with the
+weight lattice of the datum, carrying the enumerated lattice roots
+{name}`TauCeti.IntegralLattice.typeE₈RootVector` to the roots of the datum. Transport along this
+identification is a group isomorphism {forward}`TauCeti.IntegralLattice.typeE₈IsometryEquivAut` from
+$`O(E_8)` onto the automorphism group of the datum, sending the reflection in a lattice root to the
+reflection of the datum in the same root. Its surjectivity and the equality of the two Weyl groups
+with the full groups both come from the rigidity of the E₈ diagram: every automorphism of a root
+system of type E₈ lies in its Weyl group ({name}`TauCeti.weylGroup_eq_top_of_hasCartanType_E8`).
 
 The same isomorphism transports the order of the automorphism group of the datum,
-`TauCeti.DynkinType.card_aut_e8SimplyConnectedRootDatum`, and its transitivity on the roots, so
-`|O(E₈)| = |W(E₈)| = 240 · 126 · 23040 = 696729600`.
+{name}`TauCeti.DynkinType.card_aut_e8SimplyConnectedRootDatum`, and its transitivity on the roots,
+so $`|O(E_8)| = |W(E_8)| = 240 \cdot 126 \cdot 23040 = 696729600`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.typeE₈WeightEquiv`: the identification of the E₈ lattice with the
-  weight lattice of the pinned E₈ root datum, by pairing with the simple roots.
-* `TauCeti.IntegralLattice.typeE₈IsometryEquivAut`: the isomorphism from the isometry group of the
-  E₈ lattice onto the automorphism group of the pinned E₈ root datum.
+* {forward}`TauCeti.IntegralLattice.typeE₈WeightEquiv`: the identification of the E₈ lattice with
+  the weight lattice of the pinned E₈ root datum, by pairing with the simple roots.
+* {forward}`TauCeti.IntegralLattice.typeE₈IsometryEquivAut`: the isomorphism from the isometry group
+  of the E₈ lattice onto the automorphism group of the pinned E₈ root datum.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.typeE₈IsometryEquivAut_weightMap`: the isomorphism acts on weights as
-  the isometry acts on the lattice, through `typeE₈WeightEquiv`.
-* `TauCeti.IntegralLattice.typeE₈RootVector_typeE₈IsometryEquivAut_indexEquiv`: the isomorphism
-  permutes the root indices as the isometry permutes the lattice roots.
-* `TauCeti.IntegralLattice.typeE₈IsometryEquivAut_rootReflection`: it sends root reflections to
-  root reflections.
-* `TauCeti.IntegralLattice.weylGroup_typeE₈RootLattice_eq_top`: **the root reflections generate the
-  isometry group of the E₈ lattice.**
-* `TauCeti.IntegralLattice.neg_mem_weylGroup_typeE₈RootLattice`: `-1` lies in the Weyl group of
-  the E₈ lattice.
-* `TauCeti.IntegralLattice.exists_carrierEquiv_typeE₈RootVector_eq`: the isometry group acts
-  transitively on the 240 roots.
-* `TauCeti.IntegralLattice.card_isometry_typeE₈RootLattice` and
-  `TauCeti.IntegralLattice.card_weylGroup_typeE₈RootLattice`: **`|O(E₈)| = |W(E₈)| = 696729600`.**
+* {forward}`TauCeti.IntegralLattice.typeE₈IsometryEquivAut_weightMap`: the isomorphism acts on
+  weights as the isometry acts on the lattice, through
+  {forward (full := TauCeti.IntegralLattice.typeE₈WeightEquiv)}`typeE₈WeightEquiv`.
+* {forward}`TauCeti.IntegralLattice.typeE₈RootVector_typeE₈IsometryEquivAut_indexEquiv`: the
+  isomorphism permutes the root indices as the isometry permutes the lattice roots.
+* {forward}`TauCeti.IntegralLattice.typeE₈IsometryEquivAut_rootReflection`: it sends root
+  reflections to root reflections.
+* {forward}`TauCeti.IntegralLattice.weylGroup_typeE₈RootLattice_eq_top`: *the root reflections
+  generate the isometry group of the E₈ lattice.*
+* {forward}`TauCeti.IntegralLattice.neg_mem_weylGroup_typeE₈RootLattice`: $`-1` lies in the Weyl
+  group of the E₈ lattice.
+* {forward}`TauCeti.IntegralLattice.exists_carrierEquiv_typeE₈RootVector_eq`: the isometry group
+  acts transitively on the 240 roots.
+* {forward}`TauCeti.IntegralLattice.card_isometry_typeE₈RootLattice` and
+  {forward}`TauCeti.IntegralLattice.card_weylGroup_typeE₈RootLattice`:
+  *$`|O(E_8)| = |W(E_8)| = 696729600`.*
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.10 and Plate VII.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1, §1.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.10 and Plate VII.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1, §1.4.
 -/
 
 public section
@@ -81,7 +87,7 @@ private theorem typeE₈CoordinateEquiv_e8Coroot (i : Fin 240) :
   Subtype.ext (funext fun j ↦ by rw [coe_typeE₈CoordinateEquiv_apply, typeE₈RootVector_apply])
 
 /-- Multiplication of row vectors by the E₈ Cartan matrix, a linear equivalence because the
-Cartan matrix has determinant `1`. -/
+Cartan matrix has determinant $`1`. -/
 private noncomputable def cartanVecMulEquiv : (Fin 8 → ℤ) ≃ₗ[ℤ] (Fin 8 → ℤ) :=
   have hu : IsUnit (CartanMatrix.E 8) := by
     rw [Matrix.isUnit_iff_isUnit_det, CartanMatrix.E₈_det]
@@ -91,7 +97,7 @@ private noncomputable def cartanVecMulEquiv : (Fin 8 → ℤ) ≃ₗ[ℤ] (Fin 8
 
 /-- The identification of the E₈ lattice with the weight lattice of the pinned E₈ datum, written
 in the basis of fundamental weights: a lattice vector goes to its pairings with the simple roots
-(`typeE₈WeightEquiv_apply`). It is a bijection because the E₈ lattice is unimodular. -/
+({forward}`typeE₈WeightEquiv_apply`). It is a bijection because the E₈ lattice is unimodular. -/
 noncomputable def typeE₈WeightEquiv : typeE₈RootLattice ≃ₗ[ℤ] (Fin 8 → ℤ) :=
   typeE₈CoordinateEquiv.symm ≪≫ₗ cartanVecMulEquiv
 
@@ -119,15 +125,16 @@ theorem dotProduct_typeE₈WeightEquiv_e8Coroot (y : typeE₈RootLattice) (i : F
   rw [← dotProduct_typeE₈WeightEquiv, ← typeE₈CoordinateEquiv_e8Coroot,
     LinearEquiv.symm_apply_apply]
 
-/-- **A lattice vector goes to its pairings with the simple roots**: the `j`-th coordinate of the
-weight of `x` is the lattice form of `x` with the `j`-th simple root. -/
+/-- *A lattice vector goes to its pairings with the simple roots*: the {lean}`j`-th coordinate of
+the weight of {lean}`x` is the lattice form of {lean}`x` with the {lean}`j`-th simple root. -/
 @[simp]
 theorem typeE₈WeightEquiv_apply (x : typeE₈RootLattice) (j : Fin 8) :
     typeE₈WeightEquiv x j =
       typeE₈RootLattice.integralForm x (typeE₈RootVector (e8SimpleIndex j)) := by
   rw [← dotProduct_typeE₈WeightEquiv_e8Coroot, coroot_e8SimpleIndex, dotProduct_single, mul_one]
 
-/-- The lattice vector with weight `m` pairs with the `j`-th simple root to `m j`. -/
+/-- The lattice vector with weight {lean}`m` pairs with the {lean}`j`-th simple root to {lean}`m j`.
+-/
 @[simp]
 theorem integralForm_typeE₈WeightEquiv_symm (m : Fin 8 → ℤ) (j : Fin 8) :
     typeE₈RootLattice.integralForm (typeE₈WeightEquiv.symm m)
@@ -193,7 +200,7 @@ private theorem typeE₈IsometryToAut_rootReflection (i : Fin 240) :
     RootPairing.reflection_apply, dotProduct_typeE₈WeightEquiv_e8Coroot,
     typeE₈RootLattice.isSymm_integralForm.eq]
 
-/-- `typeE₈IsometryToAut`, bundled as a monoid homomorphism. -/
+/-- {name}`typeE₈IsometryToAut`, bundled as a monoid homomorphism. -/
 private noncomputable def typeE₈IsometryToAutHom :
     Isometry typeE₈RootLattice typeE₈RootLattice →* e8SimplyConnectedRootDatum.Aut :=
   MonoidHom.mk' typeE₈IsometryToAut typeE₈IsometryToAut_mul
@@ -206,10 +213,10 @@ private theorem typeE₈IsometryToAutHom_surjective : Function.Surjective typeE�
   rintro _ ⟨i, rfl⟩
   exact ⟨_, typeE₈IsometryToAut_rootReflection i⟩
 
-/-- **The isometry group of the E₈ lattice is the automorphism group of the pinned E₈ root
-datum.** An isometry acts on the weight lattice of the datum through the identification
-`typeE₈WeightEquiv` of the lattice with the weight lattice by pairing with the simple roots
-(`typeE₈IsometryEquivAut_weightMap`). -/
+/-- *The isometry group of the E₈ lattice is the automorphism group of the pinned E₈ root
+datum.* An isometry acts on the weight lattice of the datum through the identification
+{name}`typeE₈WeightEquiv` of the lattice with the weight lattice by pairing with the simple roots
+({forward}`typeE₈IsometryEquivAut_weightMap`). -/
 noncomputable def typeE₈IsometryEquivAut :
     Isometry typeE₈RootLattice typeE₈RootLattice ≃* e8SimplyConnectedRootDatum.Aut :=
   MulEquiv.ofBijective typeE₈IsometryToAutHom
@@ -219,8 +226,8 @@ private theorem typeE₈IsometryEquivAut_apply (g : Isometry typeE₈RootLattice
     typeE₈IsometryEquivAut g = typeE₈IsometryToAut g :=
   rfl
 
-/-- **The isomorphism acts on weights as the isometry acts on the lattice**: the weight map of the
-induced automorphism of the datum is the isometry, transported along `typeE₈WeightEquiv`. -/
+/-- *The isomorphism acts on weights as the isometry acts on the lattice*: the weight map of the
+induced automorphism of the datum is the isometry, transported along {name}`typeE₈WeightEquiv`. -/
 @[simp]
 theorem typeE₈IsometryEquivAut_weightMap (g : Isometry typeE₈RootLattice typeE₈RootLattice) :
     (typeE₈IsometryEquivAut g).weightMap =
@@ -231,22 +238,23 @@ theorem typeE₈IsometryEquivAut_weightMap (g : Isometry typeE₈RootLattice typ
     simp
 
 /-- The weight equivalence of the induced automorphism of the datum is the isometry, transported
-along `typeE₈WeightEquiv`. -/
+along {name}`typeE₈WeightEquiv`. -/
 @[simp]
 theorem typeE₈IsometryEquivAut_weightEquiv (g : Isometry typeE₈RootLattice typeE₈RootLattice) :
     (typeE₈IsometryEquivAut g).weightEquiv =
       typeE₈WeightEquiv.symm ≪≫ₗ g.carrierEquiv ≪≫ₗ typeE₈WeightEquiv :=
   LinearEquiv.toLinearMap_inj.mp (typeE₈IsometryEquivAut_weightMap g)
 
-/-- The induced automorphism of the datum sends the weight of `x` to the weight of `g x`. -/
+/-- The induced automorphism of the datum sends the weight of {lean}`x` to the weight of
+{lean}`g x`. -/
 theorem typeE₈IsometryEquivAut_weightMap_typeE₈WeightEquiv
     (g : Isometry typeE₈RootLattice typeE₈RootLattice) (x : typeE₈RootLattice) :
     (typeE₈IsometryEquivAut g).weightMap (typeE₈WeightEquiv x) =
       typeE₈WeightEquiv (g.carrierEquiv x) := by
   simp
 
-/-- The isometry corresponding to an automorphism `u` of the datum is its weight equivalence,
-transported back along `typeE₈WeightEquiv`. -/
+/-- The isometry corresponding to an automorphism {lean}`u` of the datum is its weight equivalence,
+transported back along {name}`typeE₈WeightEquiv`. -/
 @[simp]
 theorem typeE₈IsometryEquivAut_symm_carrierEquiv (u : e8SimplyConnectedRootDatum.Aut) :
     (typeE₈IsometryEquivAut.symm u).carrierEquiv =
@@ -255,7 +263,7 @@ theorem typeE₈IsometryEquivAut_symm_carrierEquiv (u : e8SimplyConnectedRootDat
   ext x
   simp
 
-/-- **The isomorphism permutes the root indices as the isometry permutes the lattice roots.** This
+/-- *The isomorphism permutes the root indices as the isometry permutes the lattice roots.* This
 characterizes it, since an automorphism of a root system is determined by its permutation of the
 roots. -/
 @[simp]
@@ -266,8 +274,8 @@ theorem typeE₈RootVector_typeE₈IsometryEquivAut_indexEquiv
   rw [typeE₈IsometryEquivAut_apply, typeE₈IsometryToAut_indexEquiv,
     typeE₈RootVector_typeE₈RootPerm]
 
-/-- **The isomorphism sends the reflection in a lattice root to the reflection of the datum in the
-same root.** -/
+/-- *The isomorphism sends the reflection in a lattice root to the reflection of the datum in the
+same root.* -/
 @[simp]
 theorem typeE₈IsometryEquivAut_rootReflection (i : Fin 240) :
     typeE₈IsometryEquivAut (rootReflection _ (integralNorm_typeE₈RootVector i)) =
@@ -276,8 +284,8 @@ theorem typeE₈IsometryEquivAut_rootReflection (i : Fin 240) :
 
 /-! ## The isometry group is generated by root reflections -/
 
-/-- **The reflections in the 240 roots generate the isometry group of the E₈ lattice**: its Weyl
-group is the whole of `O(E₈)`. -/
+/-- *The reflections in the 240 roots generate the isometry group of the E₈ lattice*: its Weyl
+group is the whole of $`O(E_8)`. -/
 @[simp]
 theorem weylGroup_typeE₈RootLattice_eq_top : typeE₈RootLattice.weylGroup = ⊤ := by
   -- The isomorphism carries the root reflections of the lattice onto the generators of the Weyl
@@ -291,14 +299,14 @@ theorem weylGroup_typeE₈RootLattice_eq_top : typeE₈RootLattice.weylGroup = �
   rintro _ ⟨i, rfl⟩
   exact ⟨_, rootReflection_mem_weylGroup _ _, typeE₈IsometryEquivAut_rootReflection i⟩
 
-/-- **`-1` is a product of reflections in roots of the E₈ lattice.** -/
+/-- *$`-1` is a product of reflections in roots of the E₈ lattice.* -/
 theorem neg_mem_weylGroup_typeE₈RootLattice :
     Isometry.neg typeE₈RootLattice ∈ typeE₈RootLattice.weylGroup := by
   simp
 
 /-! ## The order of the isometry group -/
 
-/-- **The isometry group of the E₈ lattice acts transitively on its 240 roots.** -/
+/-- *The isometry group of the E₈ lattice acts transitively on its 240 roots.* -/
 theorem exists_carrierEquiv_typeE₈RootVector_eq (i j : Fin 240) :
     ∃ g : Isometry typeE₈RootLattice typeE₈RootLattice,
       g.carrierEquiv (typeE₈RootVector i) = typeE₈RootVector j := by
@@ -307,12 +315,12 @@ theorem exists_carrierEquiv_typeE₈RootVector_eq (i j : Fin 240) :
   rw [← typeE₈RootVector_typeE₈IsometryEquivAut_indexEquiv, MulEquiv.apply_symm_apply]
   exact congrArg typeE₈RootVector hu
 
-/-- **The isometry group of the E₈ lattice has order `240 · 126 · 23040 = 696729600`.** -/
+/-- *The isometry group of the E₈ lattice has order $`240 \cdot 126 \cdot 23040 = 696729600`.* -/
 theorem card_isometry_typeE₈RootLattice :
     Nat.card (Isometry typeE₈RootLattice typeE₈RootLattice) = 696729600 := by
   rw [Nat.card_congr typeE₈IsometryEquivAut.toEquiv, card_aut_e8SimplyConnectedRootDatum]
 
-/-- **The Weyl group of the E₈ lattice has order `696729600`.** -/
+/-- *The Weyl group of the E₈ lattice has order $`696729600`.* -/
 theorem card_weylGroup_typeE₈RootLattice :
     Nat.card typeE₈RootLattice.weylGroup = 696729600 := by
   rw [weylGroup_typeE₈RootLattice_eq_top, Subgroup.card_top, card_isometry_typeE₈RootLattice]

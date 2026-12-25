@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometry classes of integral lattices
 
-The isometry classes of integral lattices in a rational vector space `V` form the quotient
-`IsometryQuotient V` of `IntegralLattice V` by isometry. Transport along a rational linear
-equivalence `V ≃ W` identifies the isometry classes in `V` with those in `W`.
+The isometry classes of integral lattices in a rational vector space $`V` form the quotient
+{forward (full := TauCeti.IntegralLattice.IsometryQuotient)}`IsometryQuotient` $`V` of
+{name (full := TauCeti.IntegralLattice)}`IntegralLattice` $`V` by isometry. Transport along a
+rational linear equivalence $`V \simeq W` identifies the isometry classes in $`V` with those in
+$`W`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.isometrySetoid`: isometry of integral lattices in `V`.
-* `TauCeti.IntegralLattice.IsometryQuotient`: the isometry classes of integral lattices in `V`.
-* `TauCeti.IntegralLattice.isometryClass`: the class `cls L` of a lattice.
-* `TauCeti.IntegralLattice.isometryQuotientEquiv`: transport of classes along an ambient linear
-  equivalence.
+* {forward}`TauCeti.IntegralLattice.isometrySetoid`: isometry of integral lattices in $`V`.
+* {forward}`TauCeti.IntegralLattice.IsometryQuotient`: the isometry classes of integral lattices in
+  $`V`.
+* {forward}`TauCeti.IntegralLattice.isometryClass`: the class $`\operatorname{cls}(L)` of a lattice.
+* {forward}`TauCeti.IntegralLattice.isometryQuotientEquiv`: transport of classes along an ambient
+  linear equivalence.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102A, for classes of lattices.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102A, for classes of lattices.
 -/
 
 public section
@@ -43,16 +49,16 @@ def isometrySetoid : Setoid (IntegralLattice V) where
   r L M := Nonempty (Isometry L M)
   iseqv := ⟨fun L ↦ ⟨Isometry.refl L⟩, fun ⟨e⟩ ↦ ⟨e.symm⟩, fun ⟨e⟩ ⟨f⟩ ↦ ⟨e.trans f⟩⟩
 
-/-- Two lattices are related by `isometrySetoid` exactly when they are isometric. -/
+/-- Two lattices are related by {name}`isometrySetoid` exactly when they are isometric. -/
 theorem isometrySetoid_apply {L M : IntegralLattice V} :
     isometrySetoid V L M ↔ Nonempty (Isometry L M) :=
   Iff.rfl
 
 variable (V) in
-/-- The isometry classes of integral lattices in a rational space `V`. -/
+/-- The isometry classes of integral lattices in a rational space {lean}`V`. -/
 abbrev IsometryQuotient : Type u := Quotient (isometrySetoid V)
 
-/-- The isometry class `cls L` of an integral lattice. -/
+/-- The isometry class $`\operatorname{cls}(L)` of an integral lattice. -/
 def isometryClass (L : IntegralLattice V) : IsometryQuotient V :=
   Quotient.mk _ L
 
@@ -84,8 +90,8 @@ theorem IsometryQuotient.eq_of_isometry_out {c d : IsometryQuotient V} (e : Isom
   rw [← isometryClass_out c, ← isometryClass_out d]
   exact e.isometryClass_eq
 
-/-- Transport along a rational linear equivalence `V ≃ W` identifies the isometry classes of
-integral lattices in `V` with those in `W`. -/
+/-- Transport along a rational linear equivalence $`V \simeq W` identifies the isometry classes of
+integral lattices in {lean}`V` with those in {lean}`W`. -/
 noncomputable def isometryQuotientEquiv (f : V ≃ₗ[ℚ] W) :
     IsometryQuotient V ≃ IsometryQuotient W where
   toFun := Quotient.map (·.transport f) fun M N ⟨e⟩ ↦
@@ -101,21 +107,22 @@ noncomputable def isometryQuotientEquiv (f : V ≃ₗ[ℚ] W) :
     exact (((M.transportIsometry f.symm).trans
       ((M.transport f.symm).transportIsometry f)).isometryClass_eq).symm
 
-/-- `isometryQuotientEquiv f` sends the class of `M` to the class of its transport along `f`. -/
+/-- {lean}`isometryQuotientEquiv f` sends the class of {lean}`M` to the class of its transport along
+{lean}`f`. -/
 @[simp]
 theorem isometryQuotientEquiv_isometryClass (f : V ≃ₗ[ℚ] W) (M : IntegralLattice V) :
     isometryQuotientEquiv f M.isometryClass = (M.transport f).isometryClass :=
   (rfl)
 
-/-- The inverse of `isometryQuotientEquiv f` sends the class of `M` to the class of its transport
-along `f.symm`. -/
+/-- The inverse of {lean}`isometryQuotientEquiv f` sends the class of {lean}`M` to the class of its
+transport along {lean}`f.symm`. -/
 @[simp]
 theorem isometryQuotientEquiv_symm_isometryClass (f : V ≃ₗ[ℚ] W) (M : IntegralLattice W) :
     (isometryQuotientEquiv f).symm M.isometryClass = (M.transport f.symm).isometryClass :=
   (rfl)
 
-/-- The transport along `f` of the representative of a class is isometric to the representative
-of the transported class. -/
+/-- The transport along {lean}`f` of the representative of a class is isometric to the
+representative of the transported class. -/
 theorem IsometryQuotient.nonempty_isometry_transport_out (c : IsometryQuotient V)
     (f : V ≃ₗ[ℚ] W) : Nonempty (Isometry (c.out.transport f) (isometryQuotientEquiv f c).out) := by
   rw [← isometryClass_eq_isometryClass_iff, isometryClass_out,

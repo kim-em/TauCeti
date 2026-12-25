@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off one column with the adjugate
 
-Let `A` be a square matrix over a commutative ring and `i` an index. Write `A'` for `A` with
-column `i` replaced by the standard basis vector `eᵢ`, and `W` for the identity matrix with
-column `i` replaced by column `i` of `adj A`. Then
+Let $`A` be a square matrix over a commutative ring and $`i` an index. Write $`A'` for $`A` with
+column $`i` replaced by the standard basis vector $`e_i`, and $`W` for the identity matrix with
+column $`i` replaced by column $`i` of $`\operatorname{adj}(A)`. Then
 
-`A * W = A' * diag(1, …, det A, …, 1)`,
+$`A \cdot W = A' \cdot \operatorname{diag}(1, \ldots, \det A, \ldots, 1)`,
 
-with `det A` in position `i`, and `det A' = det W = adj A i i` is the principal cofactor. So
-wherever that cofactor is invertible, `A` is a product of two invertible matrices and one
-diagonal matrix with a single entry different from `1`, and that entry is the determinant: the
-only obstruction to inverting `A` is concentrated in one coordinate of a diagonal torus.
+with $`\det A` in position $`i`, and $`\det A' = \det W = \operatorname{adj}(A, i, i)` is the
+principal cofactor. So wherever that cofactor is invertible, $`A` is a product of two invertible
+matrices and one diagonal matrix with a single entry different from $`1`, and that entry is the
+determinant: the only obstruction to inverting $`A` is concentrated in one coordinate of a diagonal
+torus.
 
 ## Main results
 
-* `Matrix.det_updateCol_single_one`: replacing column `j` by `eᵢ` has determinant `adj A j i`.
-* `Matrix.det_eq_neg_one_pow_mul_det_submatrix_of_col_eq_single`: a matrix indexed by
-  `Fin (k + 1)` whose column `j` is `eᵣ` has determinant `(-1) ^ (r + j)` times the minor without
-  row `r` and column `j`.
-* `Matrix.mul_updateCol_one_adjugate`: the factorisation `A * W = A' * diag(1, …, det A, …, 1)`.
+* {forward}`Matrix.det_updateCol_single_one`: replacing column $`j` by $`e_i` has determinant
+  $`\operatorname{adj}(A, j, i)`.
+* {forward}`Matrix.det_eq_neg_one_pow_mul_det_submatrix_of_col_eq_single`: a matrix indexed by
+  {forward_lean}`Fin (k + 1)` whose column $`j` is $`e_r` has determinant $`(-1)^{r + j}` times the
+  minor without row $`r` and column $`j`.
+* {forward}`Matrix.mul_updateCol_one_adjugate`: the factorisation
+  $`A \cdot W = A' \cdot \operatorname{diag}(1, \ldots, \det A, \ldots, 1)`.
 -/
 
 public section
@@ -36,14 +42,14 @@ namespace Matrix
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- Replacing column `j` of `A` by the `i`-th standard basis vector has determinant `adj A j i`.
-The row form is `Matrix.adjugate_apply`. -/
+/-- Replacing column {lean}`j` of {lean}`A` by the {lean}`i`-th standard basis vector has
+determinant $`\operatorname{adj}(A, j, i)`. The row form is {name}`Matrix.adjugate_apply`. -/
 theorem det_updateCol_single_one (A : Matrix n n R) (i j : n) :
     (A.updateCol j (Pi.single i 1)).det = A.adjugate j i := by
   rw [← cramer_apply, cramer_eq_adjugate_mulVec, mulVec_single_one, col_apply]
 
-/-- **Cofactor expansion along a standard basis column.** If column `j` of `C` is the `r`-th
-standard basis vector, then `det C` is the cofactor of `C` at `(r, j)`. -/
+/-- *Cofactor expansion along a standard basis column.* If column {lean}`j` of {lean}`C` is the
+{lean}`r`-th standard basis vector, then {lean}`det C` is the cofactor of {lean}`C` at $`(r, j)`. -/
 theorem det_eq_neg_one_pow_mul_det_submatrix_of_col_eq_single {k : ℕ}
     (C : Matrix (Fin (k + 1)) (Fin (k + 1)) R) (r j : Fin (k + 1))
     (h : C.col j = Pi.single r 1) :
@@ -54,9 +60,10 @@ theorem det_eq_neg_one_pow_mul_det_submatrix_of_col_eq_single {k : ℕ}
   conv_lhs => rw [← hC]
   rw [det_updateCol_single_one, adjugate_fin_succ_eq_det_submatrix]
 
-/-- **Splitting off one column.** Multiplying `A` by the identity matrix with column `i` replaced
-by column `i` of `adj A` gives `A` with column `i` replaced by the `i`-th standard basis vector,
-times the diagonal matrix with `det A` in position `i` and `1` elsewhere. -/
+/-- *Splitting off one column.* Multiplying {lean}`A` by the identity matrix with column {lean}`i`
+replaced by column {lean}`i` of $`\operatorname{adj}(A)` gives {lean}`A` with column {lean}`i`
+replaced by the {lean}`i`-th standard basis vector, times the diagonal matrix with {lean}`det A` in
+position {lean}`i` and $`1` elsewhere. -/
 theorem mul_updateCol_one_adjugate (A : Matrix n n R) (i : n) :
     A * (1 : Matrix n n R).updateCol i (fun j ↦ A.adjugate j i) =
       A.updateCol i (Pi.single i 1) * diagonal (Function.update 1 i A.det) := by

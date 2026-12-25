@@ -8,25 +8,29 @@ module
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.Data.Finsupp.NeLocus
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence under a unitriangular change
 
-Let `x` be a family indexed by a preorder, and let every `z j` be `x j` plus a combination of the
-earlier `x l`. If `x` is linearly independent, then so is `z`. The family `x` need not span the
-ambient module, the index type is any preorder, and no subtraction is needed: over a semiring with
-cancellative addition, write `z j = x j + ∑ l, d j l • x l` with `d j` supported below `j`. Two
-combinations of the `z l` with equal values give, by independence of `x`, equal coefficient
-families `f + ∑ l, f l • d l` and `g + ∑ l, g l • d l`. At a maximal index `j` where `f` and `g`
-differ, the two sums have the same coefficient at `j`, so cancelling it gives `f j = g j`.
+Let $`x` be a family indexed by a preorder, and let every $`z(j)` be $`x(j)` plus a combination of
+the earlier $`x(l)`. If $`x` is linearly independent, then so is $`z`. The family $`x` need not span
+the ambient module, the index type is any preorder, and no subtraction is needed: over a semiring
+with cancellative addition, write $`z(j) = x(j) + \sum_l d(j, l) \cdot x(l)` with $`d(j)` supported
+below $`j`. Two combinations of the $`z(l)` with equal values give, by independence of $`x`, equal
+coefficient families $`f + \sum_l f(l) \cdot d(l)` and $`g + \sum_l g(l) \cdot d(l)`. At a maximal
+index $`j` where $`f` and $`g` differ, the two sums have the same coefficient at $`j`, so cancelling
+it gives $`f(j) = g(j)`.
 
-These corrections occur in Evertse's lemma. Over a ring and a well-founded order they also
-preserve the span over every lower set of indices, in particular of the whole family
-(`TauCeti.Submodule.span_image_eq_span_image_of_isLowerSet`).
+These corrections occur in Evertse's lemma. Over a ring and a well-founded order they also preserve
+the span over every lower set of indices, in particular of the whole family
+({name (scope := "TauCeti.LinearAlgebra.Span.Basic")}`TauCeti.Submodule.span_image_eq_span_image_of_isLowerSet`).
 
 ## Main results
 
-* `LinearIndependent.of_eq_add_mem_span_image_Iio`: a unitriangular change of a linearly
+* {forward}`LinearIndependent.of_eq_add_mem_span_image_Iio`: a unitriangular change of a linearly
   independent family is linearly independent.
 
 ## Attribution
@@ -42,9 +46,9 @@ open Submodule
 variable {R M ι : Type*} [Semiring R] [IsCancelAdd R] [AddCommMonoid M] [Module R M]
   [Preorder ι]
 
-/-- **A unitriangular change of a linearly independent family is linearly independent.** Let `x`
-be a family indexed by a preorder and let every `z j` be `x j` plus a combination of the earlier
-`x l`. If `x` is linearly independent, then so is `z`. -/
+/-- *A unitriangular change of a linearly independent family is linearly independent.* Let {lean}`x`
+be a family indexed by a preorder and let every $`z(j)` be $`x(j)` plus a combination of the earlier
+$`x(l)`. If {lean}`x` is linearly independent, then so is {lean}`z`. -/
 theorem LinearIndependent.of_eq_add_mem_span_image_Iio {x z : ι → M}
     (hx : LinearIndependent R x) (h : ∀ j, ∃ u ∈ span R (x '' Set.Iio j), z j = x j + u) :
     LinearIndependent R z := by

@@ -7,35 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.LinearAlgebra.Pi.Blocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted product gradings
 
-Given gradings `G i : Γ → Submodule R (M i)` of a family of modules and weights `w : ι → Γ`, the
-product `Π i, M i` is graded by `TauCeti.Graded.piShift G w`, whose degree-`k` piece consists of
-the families `x` with `x i` of degree `k + w i` for every `i`. So an element of degree `p` in the
-factor `M i` has degree `p - w i` in the product: the piece of `M i` in degree `k + w i` sits in
-product degree `k`. Total complexes of hypercubes of chain complexes, where an element of degree
-`p` at the vertex `S` has total degree `p - |S| • e` for a fixed step `e`, are graded this way.
+Given gradings $`G(i) : \Gamma \to \operatorname{Submodule}(R, M(i))` of a family of modules and
+weights $`w : \iota \to \Gamma`, the product $`\Pi i, M i` is graded by
+{forward}`TauCeti.Graded.piShift` applied to $`G` and $`w`, whose degree-$`k` piece consists of the
+families $`x` with $`x(i)` of degree $`k + w(i)` for every $`i`. So an element of degree $`p` in the
+factor $`M(i)` has degree $`p - w(i)` in the product: the piece of $`M(i)` in degree $`k + w(i)`
+sits in product degree $`k`. Total complexes of hypercubes of chain complexes, where an element of
+degree $`p` at the vertex $`S` has total degree $`p - |S| \cdot e` for a fixed step $`e`, are graded
+this way.
 
-A linear map between products assembled from blocks `f i j : M i → N j` has degree `q` for such
-gradings exactly when every block `f i j` has degree `q + (w' j - w i)`
-(`LinearMap.isHomogeneous_ofBlocks_piShift_iff`), and the same holds for any linear map between
-finite products, read off its blocks (`LinearMap.isHomogeneous_piShift_iff`).
+A linear map between products assembled from blocks $`f i j : M i \to N j` has degree $`q` for such
+gradings exactly when every block $`f(i, j)` has degree $`q + (w'(j) - w(i))`
+({forward}`LinearMap.isHomogeneous_ofBlocks_piShift_iff`), and the same holds for any linear map
+between finite products, read off its blocks ({forward}`LinearMap.isHomogeneous_piShift_iff`).
 
 ## Main definitions
 
-* `TauCeti.Graded.piShift`: the grading of a product by shifted gradings of its factors.
+* {forward}`TauCeti.Graded.piShift`: the grading of a product by shifted gradings of its factors.
 
 ## Main results
 
-* `TauCeti.Graded.single_mem_piShift`: an element of degree `p` in the factor `M i` has degree
-  `p - w i` in the product.
-* `LinearMap.isHomogeneous_ofBlocks_piShift_iff`: the degree of a block map, read off its
+* {forward}`TauCeti.Graded.single_mem_piShift`: an element of degree $`p` in the factor $`M(i)` has
+  degree $`p - w(i)` in the product.
+* {forward}`LinearMap.isHomogeneous_ofBlocks_piShift_iff`: the degree of a block map, read off its
   blocks.
-* `LinearMap.isHomogeneous_piShift_iff`: the degree of a linear map between finite products, read
-  off its blocks.
-* `LinearMap.isHomogeneous_piMap_piShift`: a coordinatewise map of degree `q` has degree `q`.
+* {forward}`LinearMap.isHomogeneous_piShift_iff`: the degree of a linear map between finite
+  products, read off its blocks.
+* {forward}`LinearMap.isHomogeneous_piMap_piShift`: a coordinatewise map of degree $`q` has degree
+  $`q`.
 -/
 
 public section
@@ -45,9 +51,9 @@ namespace TauCeti.Graded
 variable {R ι Γ : Type*} [Semiring R] [AddCommGroup Γ] {M : ι → Type*}
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The grading of the product `Π i, M i` by the gradings `G i` of the factors weighted by
-`w i`: its degree-`k` piece consists of the families `x` with `x i` of degree `k + w i` for every
-`i`, so an element of degree `p` in `M i` has degree `p - w i` in the product. -/
+/-- The grading of the product {lean}`Π i, M i` by the gradings $`G(i)` of the factors weighted by
+$`w(i)`: its degree-{lean}`k` piece consists of the families $`x` with $`x(i)` of degree $`k + w(i)`
+for every $`i`, so an element of degree $`p` in $`M(i)` has degree $`p - w(i)` in the product. -/
 def piShift (G : ∀ i, Γ → Submodule R (M i)) (w : ι → Γ) (k : Γ) : Submodule R ((i : ι) → M i) :=
   Submodule.pi Set.univ fun i ↦ G i (k + w i)
 
@@ -56,7 +62,8 @@ theorem mem_piShift {G : ∀ i, Γ → Submodule R (M i)} {w : ι → Γ} {k : �
     x ∈ piShift G w k ↔ ∀ i, x i ∈ G i (k + w i) := by
   simp [piShift, Submodule.mem_pi]
 
-/-- An element of degree `p` in the factor `M i` has degree `p - w i` in the product. -/
+/-- An element of degree {lean}`p` in the factor {lean}`M i` has degree {lean}`p - w i` in the
+product. -/
 theorem single_mem_piShift [DecidableEq ι] {G : ∀ i, Γ → Submodule R (M i)} {w : ι → Γ} {i : ι}
     {p : Γ} {x : M i} (hx : x ∈ G i p) : Pi.single i x ∈ piShift G w (p - w i) := by
   refine mem_piShift.2 fun j ↦ ?_
@@ -75,9 +82,9 @@ variable {R ι κ Γ : Type*} [Semiring R] [AddCommGroup Γ] {M : ι → Type*} 
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [∀ j, AddCommMonoid (N j)]
   [∀ j, Module R (N j)] {G : ∀ i, Γ → Submodule R (M i)} {G' : ∀ j, Γ → Submodule R (N j)}
 
-/-- **The degree of a block map for weighted product gradings.** The map `Π i, M i → Π j, N j`
-assembled from blocks `f i j : M i → N j` has degree `q` for the gradings shifted by `w` and `w'`
-exactly when every block `f i j` has degree `q + (w' j - w i)`. -/
+/-- *The degree of a block map for weighted product gradings.* The map {lean}`Π i, M i → Π j, N j`
+assembled from blocks $`f i j : M i \to N j` has degree {lean}`q` for the gradings shifted by
+{lean}`w` and {lean}`w'` exactly when every block $`f(i, j)` has degree $`q + (w'(j) - w(i))`. -/
 theorem isHomogeneous_ofBlocks_piShift_iff [Fintype ι] {w : ι → Γ} {w' : κ → Γ}
     {f : ∀ i j, M i →ₗ[R] N j} {q : Γ} :
     (ofBlocks f).IsHomogeneous (piShift G w) (piShift G' w') q ↔
@@ -101,8 +108,8 @@ theorem isHomogeneous_ofBlocks_piShift_iff [Fintype ι] {w : ι → Γ} {w' : κ
     have h := (hf i j).map_mem (mem_piShift.1 hx i)
     rwa [show k + w i + (q + (w' j - w i)) = k + q + w' j by abel] at h
 
-/-- **The degree of a linear map between finite products** for weighted product gradings, read off
-its blocks `proj j ∘ g ∘ single i`. -/
+/-- *The degree of a linear map between finite products* for weighted product gradings, read off
+its blocks $`\operatorname{proj}(j) \circ g \circ \operatorname{single}(i)`. -/
 theorem isHomogeneous_piShift_iff [Finite ι] [DecidableEq ι] {w : ι → Γ} {w' : κ → Γ}
     {g : ((i : ι) → M i) →ₗ[R] ((j : κ) → N j)} {q : Γ} :
     g.IsHomogeneous (piShift G w) (piShift G' w') q ↔
@@ -111,8 +118,8 @@ theorem isHomogeneous_piShift_iff [Finite ι] [DecidableEq ι] {w : ι → Γ} {
   conv_lhs => rw [← ofBlocks_proj_comp_comp_single g]
   exact isHomogeneous_ofBlocks_piShift_iff
 
-/-- A coordinatewise map of degree `q` in every factor has degree `q` for weighted product
-gradings. -/
+/-- A coordinatewise map of degree {lean}`q` in every factor has degree {lean}`q` for weighted
+product gradings. -/
 theorem isHomogeneous_piMap_piShift {P : ι → Type*} [∀ i, AddCommMonoid (P i)]
     [∀ i, Module R (P i)] {H : ∀ i, Γ → Submodule R (P i)} {w : ι → Γ} {f : ∀ i, M i →ₗ[R] P i}
     {q : Γ} (hf : ∀ i, (f i).IsHomogeneous (G i) (H i) q) :

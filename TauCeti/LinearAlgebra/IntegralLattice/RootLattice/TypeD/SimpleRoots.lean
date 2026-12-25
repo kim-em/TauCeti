@@ -7,61 +7,65 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
 public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple-root basis of the checkerboard lattice
 
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic` builds the checkerboard lattice
-`Dₙ = {x ∈ ℤⁿ | ∑ xᵢ even}` in the Conway--Sloane coordinate model and computes its discriminant
-group.  That model is the one the glue calculations need, but it does not by itself exhibit the
-lattice as the root lattice of type `Dₙ`: nothing so far relates it to the simple roots of type
-`Dₙ` or to the Cartan matrix `CartanMatrix.D n`.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic` builds the checkerboard
+lattice $`D_n = \{x \in \mathbb{Z}^n \mid \sum x_i \text{ even}\}` in the Conway--Sloane coordinate
+model and computes its discriminant group. That model is the one the glue calculations need, but it
+does not by itself exhibit the lattice as the root lattice of type $`D_n`: nothing so far relates it
+to the simple roots of type $`D_n` or to the Cartan matrix {forward_lean}`CartanMatrix.D n`.
 
-This file relates the two, for `4 ≤ n`.  The simple roots, numbered as in `CartanMatrix.D`,
+This file relates the two, for $`4 \le n`.  The simple roots, numbered as in {name}`CartanMatrix.D`,
 
-```text
+```
 α₀ = e_{n-2} + e_{n-1},      αᵢ = e_{n-1-i} - e_{n-i}   (0 < i),
 ```
 
 are already pinned in classical orthogonal coordinates by
-`TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic`, together with their Gram matrix and their
-linear independence.  Read in the rational ambient space `ℚⁿ` they lie in the checkerboard
-carrier, and they are proved here to be a `ℤ`-basis of it.  Consequently the Gram matrix of the
-checkerboard lattice in that basis is exactly `CartanMatrix.D n`, which is what makes the name
-"type `Dₙ` root lattice" a theorem rather than a convention.
+{module}`TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic`, together with their Gram matrix and
+their linear independence. Read in the rational ambient space $`\mathbb{Q}^n` they lie in the
+checkerboard carrier, and they are proved here to be a $`\mathbb{Z}`-basis of it. Consequently the
+Gram matrix of the checkerboard lattice in that basis is exactly {forward_lean}`CartanMatrix.D n`,
+which is what makes the name "type $`D_n` root lattice" a theorem rather than a convention.
 
 Spanning comes from the classical expansion: the integral span of the simple roots is exactly the
 lattice of integer vectors of even coordinate sum
-(`TauCeti.DynkinType.mem_span_range_typeDSimpleRoot_iff`).
+({name}`TauCeti.DynkinType.mem_span_range_typeDSimpleRoot_iff`).
 
-Two numerical consequences close the loop with the discriminant computation of the base file.  The
+Two numerical consequences close the loop with the discriminant computation of the base file. The
 basis-free signed determinant of the checkerboard lattice is the determinant of the Cartan matrix,
 and, since the discriminant group has order four and the Cartan matrix is a Gram matrix of a
-positive form, `(CartanMatrix.D n).det = 4`.  This derives the determinant of `CartanMatrix.D` from
-the lattice.
+positive form, {forward_lean}`(CartanMatrix.D n).det = 4`. This derives the determinant of
+{name}`CartanMatrix.D` from the lattice.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.checkerboardSimpleRoot`: the simple roots of type `Dₙ`, numbered as in
-  `CartanMatrix.D`, as vectors of the rational ambient space of the checkerboard lattice.
-* `TauCeti.IntegralLattice.checkerboardLattice_form_checkerboardSimpleRoot_checkerboardSimpleRoot`:
-  **their Gram matrix is `CartanMatrix.D n`.**
-* `TauCeti.IntegralLattice.span_range_checkerboardSimpleRoot` and
-  `TauCeti.IntegralLattice.linearIndependent_checkerboardSimpleRoot`: they span the checkerboard
-  carrier over `ℤ`, and are `ℤ`-linearly independent.
-* `TauCeti.IntegralLattice.checkerboardSimpleRootBasis`: **the simple roots are a `ℤ`-basis of the
-  checkerboard lattice.**
-* `TauCeti.IntegralLattice.gramMatrix_checkerboardSimpleRootBasis`: the Gram matrix of that basis
-  is `CartanMatrix.D n`.
-* `TauCeti.IntegralLattice.determinant_checkerboardLattice`: the signed determinant of the
-  checkerboard lattice is `4`.
-* `CartanMatrix.D_det`: `(CartanMatrix.D n).det = 4` for `2 ≤ n`.
+* {forward}`TauCeti.IntegralLattice.checkerboardSimpleRoot`: the simple roots of type $`D_n`,
+  numbered as in {name}`CartanMatrix.D`, as vectors of the rational ambient space of the
+  checkerboard lattice.
+* {forward}`TauCeti.IntegralLattice.checkerboardLattice_form_checkerboardSimpleRoot_checkerboardSimpleRoot`:
+  *their Gram matrix is {forward_lean}`CartanMatrix.D n`.*
+* {forward}`TauCeti.IntegralLattice.span_range_checkerboardSimpleRoot` and
+  {forward}`TauCeti.IntegralLattice.linearIndependent_checkerboardSimpleRoot`: they span the
+  checkerboard carrier over $`\mathbb{Z}`, and are $`\mathbb{Z}`-linearly independent.
+* {forward}`TauCeti.IntegralLattice.checkerboardSimpleRootBasis`: *the simple roots are a
+  $`\mathbb{Z}`-basis of the checkerboard lattice.*
+* {forward}`TauCeti.IntegralLattice.gramMatrix_checkerboardSimpleRootBasis`: the Gram matrix of that
+  basis is {forward_lean}`CartanMatrix.D n`.
+* {forward}`TauCeti.IntegralLattice.determinant_checkerboardLattice`: the signed determinant of the
+  checkerboard lattice is $`4`.
+* {forward}`CartanMatrix.D_det`: {forward_lean}`(CartanMatrix.D n).det = 4` for $`2 \le n`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, §4.7.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, §4.7.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -76,9 +80,9 @@ variable {n : ℕ}
 
 /-! ## The simple roots in the rational ambient space -/
 
-/-- The `i`-th simple root of type `Dₙ`, numbered as in `CartanMatrix.D`, read in the rational
-ambient space of the checkerboard lattice: the root at index `0` is `e_{n-2} + e_{n-1}` and the
-root at a nonzero index `i` is `e_{n-1-i} - e_{n-i}`. -/
+/-- The {lean}`i`-th simple root of type $`D_n`, numbered as in {name}`CartanMatrix.D`, read in the
+rational ambient space of the checkerboard lattice: the root at index $`0` is $`e_{n-2} + e_{n-1}`
+and the root at a nonzero index {lean}`i` is $`e_{n-1-i} - e_{n-i}`. -/
 def checkerboardSimpleRoot (n : ℕ) (hn : 4 ≤ n) (i : Fin n) : Fin n → ℚ :=
   fun j ↦ (DynkinType.typeDSimpleRoot n (by omega) i j : ℚ)
 
@@ -88,8 +92,9 @@ theorem checkerboardSimpleRoot_apply (hn : 4 ≤ n) (i j : Fin n) :
   (rfl)
 
 /-- The coordinatewise cast of an integer vector into the rational ambient space, as a
-`ℤ`-linear map.  It is the comparison used to transport the classical root-system statements of
-`TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic` into the ambient space of the lattice. -/
+$`\mathbb{Z}`-linear map. It is the comparison used to transport the classical root-system
+statements of {module}`TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic` into the ambient space
+of the lattice. -/
 private def ratOfIntVec (n : ℕ) : (Fin n → ℤ) →ₗ[ℤ] Fin n → ℚ :=
   (Algebra.linearMap ℤ ℚ).compLeft (Fin n)
 
@@ -108,7 +113,7 @@ private theorem ratOfIntVec_injective : Function.Injective (ratOfIntVec n) := by
   exact Int.cast_injective (congrFun huv j)
 
 /-- Every simple root lies in the checkerboard carrier: its coordinates are integers and their
-sum is `0` or `2`. -/
+sum is $`0` or $`2`. -/
 theorem checkerboardSimpleRoot_mem_checkerboardCarrier (hn : 4 ≤ n) (i : Fin n) :
     checkerboardSimpleRoot n hn i ∈ checkerboardCarrier n :=
   mem_checkerboardCarrier_of_even_sum (DynkinType.typeDSimpleRoot n (by omega) i)
@@ -116,8 +121,8 @@ theorem checkerboardSimpleRoot_mem_checkerboardCarrier (hn : 4 ≤ n) (i : Fin n
 
 /-! ## The Gram matrix -/
 
-/-- **The Gram matrix of the simple roots in the checkerboard lattice is the Cartan
-matrix of type `Dₙ`.** -/
+/-- *The Gram matrix of the simple roots in the checkerboard lattice is the Cartan
+matrix of type $`D_n`.* -/
 theorem checkerboardLattice_form_checkerboardSimpleRoot_checkerboardSimpleRoot
     (hn : 4 ≤ n) (i j : Fin n) :
     (checkerboardLattice n).form (checkerboardSimpleRoot n hn i) (checkerboardSimpleRoot n hn j) =
@@ -139,7 +144,7 @@ private theorem map_span_typeDSimpleRoot (hn : 4 ≤ n) :
     funext (ratOfIntVec_typeDSimpleRoot hn)
   rw [Submodule.map_span, ← Set.range_comp, hcomp]
 
-/-- **The simple roots of type `Dₙ` span the checkerboard carrier over `ℤ`.** -/
+/-- *The simple roots of type $`D_n` span the checkerboard carrier over $`\mathbb{Z}`.* -/
 theorem span_range_checkerboardSimpleRoot (hn : 4 ≤ n) :
     Submodule.span ℤ (Set.range (checkerboardSimpleRoot n hn)) = checkerboardCarrier n := by
   refine le_antisymm (Submodule.span_le.mpr ?_) fun x hx ↦ ?_
@@ -162,7 +167,7 @@ theorem span_range_checkerboardSimpleRoot (hn : 4 ≤ n) :
     rw [map_span_typeDSimpleRoot hn] at hmem
     rwa [hxw]
 
-/-- **The simple roots of type `Dₙ` are `ℤ`-linearly independent** in the rational
+/-- *The simple roots of type $`D_n` are $`\mathbb{Z}`-linearly independent* in the rational
 ambient space of the checkerboard lattice. -/
 theorem linearIndependent_checkerboardSimpleRoot (hn : 4 ≤ n) :
     LinearIndependent ℤ (checkerboardSimpleRoot n hn) := by
@@ -170,8 +175,8 @@ theorem linearIndependent_checkerboardSimpleRoot (hn : 4 ≤ n) :
   exact (DynkinType.linearIndependent_typeDSimpleRoot (by omega)).map' _
     (LinearMap.ker_eq_bot.mpr ratOfIntVec_injective)
 
-/-- **The simple roots of type `Dₙ` are a `ℤ`-basis of the checkerboard lattice.**  This
-is what identifies the Conway--Sloane checkerboard model with the root lattice of type `Dₙ`. -/
+/-- *The simple roots of type $`D_n` are a $`\mathbb{Z}`-basis of the checkerboard lattice.*  This
+is what identifies the Conway--Sloane checkerboard model with the root lattice of type $`D_n`. -/
 noncomputable def checkerboardSimpleRootBasis (n : ℕ) (hn : 4 ≤ n) :
     Basis (Fin n) ℤ (checkerboardLattice n) :=
   (Basis.span (linearIndependent_checkerboardSimpleRoot hn)).map
@@ -185,8 +190,8 @@ theorem coe_checkerboardSimpleRootBasis_apply (hn : 4 ≤ n) (i : Fin n) :
 
 /-! ## The Gram matrix and the determinant -/
 
-/-- **The Gram matrix of the checkerboard lattice in the simple-root basis is the Cartan matrix
-of type `Dₙ`.** -/
+/-- *The Gram matrix of the checkerboard lattice in the simple-root basis is the Cartan matrix
+of type $`D_n`.* -/
 @[simp]
 theorem gramMatrix_checkerboardSimpleRootBasis (hn : 4 ≤ n) :
     (checkerboardLattice n).gramMatrix (checkerboardSimpleRootBasis n hn) = CartanMatrix.D n := by
@@ -197,8 +202,8 @@ theorem gramMatrix_checkerboardSimpleRootBasis (hn : 4 ≤ n) :
     checkerboardLattice_form_checkerboardSimpleRoot_checkerboardSimpleRoot hn] at h
   exact_mod_cast h
 
-/-- **The signed determinant of the checkerboard lattice is the determinant of the Cartan matrix
-of type `Dₙ`.** -/
+/-- *The signed determinant of the checkerboard lattice is the determinant of the Cartan matrix
+of type $`D_n`.* -/
 theorem determinant_checkerboardLattice_eq_det_cartanMatrixD (hn : 4 ≤ n) :
     (checkerboardLattice n).determinant = (CartanMatrix.D n).det := by
   rw [determinant_eq_gramDet _ (checkerboardSimpleRootBasis n hn), gramDet_def,
@@ -210,10 +215,10 @@ end TauCeti
 
 namespace CartanMatrix
 
-/-- **The determinant of the Cartan matrix of type `Dₙ` is `4`.**
+/-- *The determinant of the Cartan matrix of type $`D_n` is $`4`.*
 
-For `4 ≤ n` the argument is lattice-theoretic rather than a direct expansion: the Cartan matrix is
-the Gram matrix of the checkerboard lattice in its simple-root basis, so its determinant is a
+For $`4 \le n` the argument is lattice-theoretic rather than a direct expansion: the Cartan matrix
+is the Gram matrix of the checkerboard lattice in its simple-root basis, so its determinant is a
 square, and its absolute value is the order of the checkerboard discriminant group, which is four.
 The two smaller ranks follow from Mathlib's explicit matrices. -/
 theorem D_det (hn : 2 ≤ n) : (D n).det = 4 := by
@@ -243,7 +248,7 @@ namespace TauCeti
 
 namespace IntegralLattice
 
-/-- **The signed determinant of the checkerboard lattice is `4`.** -/
+/-- *The signed determinant of the checkerboard lattice is $`4`.* -/
 @[simp]
 theorem determinant_checkerboardLattice (hn : 4 ≤ n) :
     (checkerboardLattice n).determinant = 4 := by

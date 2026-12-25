@@ -10,18 +10,23 @@ public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import TauCeti.Algebra.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue-ring forms of finite bilinear modules
 
-On a finite bilinear module killed by `n`, the pairing takes values in the `n`-torsion of
-`ℚ/ℤ`. Reading those values through `ZMod.toRatAddCircle` gives a symmetric bilinear form
-with values in `ZMod n`. For prime `n` this lets finite-field linear algebra classify the
-original pairing. The scalar action is any `ZMod n`-module structure on the given group;
-additive maps are automatically linear for this action.
+On a finite bilinear module killed by $`n`, the pairing takes values in the $`n`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`. Reading those values through {name}`ZMod.toRatAddCircle` gives a symmetric
+bilinear form with values in {forward_lean}`ZMod n`. For prime $`n` this lets finite-field linear
+algebra classify the original pairing. The scalar action is any {forward_lean}`ZMod n`-module
+structure on the given group; additive maps are automatically linear for this action.
 
-`zmodForm` is characterized by `toRatAddCircle_zmodForm`. Nondegeneracy, alternation and
-isometry are preserved and reflected by this passage to the residue ring.
+{forward (full := TauCeti.FiniteBilinearModule.zmodForm)}`zmodForm` is characterized by
+{forward (full := TauCeti.FiniteBilinearModule.toRatAddCircle_zmodForm)}`toRatAddCircle_zmodForm`.
+Nondegeneracy, alternation and isometry are preserved and reflected by this passage to the residue
+ring.
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace TauCeti.FiniteBilinearModule
 
 variable (A : FiniteBilinearModule) (n : ℕ) [NeZero n] [Module (ZMod n) A]
 
-/-- The pairing of a module killed by `n`, read as a `ZMod n`-valued bilinear form. -/
+/-- The pairing of a module killed by {lean}`n`, read as a {lean}`ZMod n`-valued bilinear form. -/
 noncomputable def zmodForm : LinearMap.BilinForm (ZMod n) A := by
   classical
   have h (x y : A) : ∃ a : ZMod n, ZMod.toRatAddCircle n a = A.pairing x y :=
@@ -65,7 +70,8 @@ noncomputable def zmodForm : LinearMap.BilinForm (ZMod n) A := by
     (fun x y z ↦ (g x).map_add y z)
     (fun c x y ↦ by rw [ZMod.map_smul, smul_eq_mul])
 
-/-- Reading a residue-ring pairing back in `ℚ/ℤ` recovers the original pairing. -/
+/-- Reading a residue-ring pairing back in $`\mathbb{Q}/\mathbb{Z}` recovers the original pairing.
+-/
 @[simp] theorem toRatAddCircle_zmodForm (x y : A) :
     ZMod.toRatAddCircle n (A.zmodForm n x y) = A.pairing x y := by
   dsimp [zmodForm]

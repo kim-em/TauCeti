@@ -14,89 +14,101 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Classical
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The root lattice of type `Aₙ` and its discriminant form
+# The root lattice of type $`A_n` and its discriminant form
 
-The positive root lattice of type `Aₙ` is the rank-`n` integral lattice whose Gram matrix in the
-simple-root basis is the Cartan matrix `CartanMatrix.A n`.  This file constructs it inside
-`Fin n → ℚ`, proves it even and nondegenerate, with minimum `2` when `n ≥ 1`, and computes its
-discriminant form:
+The positive root lattice of type $`A_n` is the rank-$`n` integral lattice whose Gram matrix in the
+simple-root basis is the Cartan matrix {forward_lean}`CartanMatrix.A n`. This file constructs it
+inside {forward_lean}`Fin n → ℚ`, proves it even and nondegenerate, with minimum $`2` when
+$`n \ge 1`, and computes its discriminant form:
 
-```text
+```
 det Aₙ = n + 1,   A_{Aₙ} ≃+ ℤ/(n+1),   q(ω₁) = n / (2 (n + 1)),   b(ω₁, ω₁) = n / (n + 1).
 ```
 
-The generator is the class of the first fundamental weight `ω₁`, written in the simple-root
-coordinates `ω₁ = ∑ⱼ ((n - j) / (n + 1)) αⱼ` that the inverse Cartan matrix dictates.  Those
-coordinates are verified against the lattice, not assumed:
-`form_typeAFundamentalWeight_simpleRoot` proves `⟨ω₁, αᵢ⟩ = δ_{i,0}` directly from the row
-combinations of `CartanMatrix.A n`, which then gives `⟨ω₁, ω₁⟩ = n / (n + 1)` and hence the
-displayed half-norm value.  When `n > 0`, the class of `ω₁` has additive order exactly `n + 1`
-because its last simple-root coordinate is `1 / (n + 1)`; at rank zero, the order statement is
-trivial.  The discriminant group has that same order, so `ω₁` generates.
+The generator is the class of the first fundamental weight $`\omega_1`, written in the simple-root
+coordinates $`\omega_1 = \sum_j \frac{n - j}{n + 1} \alpha_j` that the inverse Cartan matrix
+dictates. Those coordinates are verified against the lattice, not assumed:
+{forward (full := TauCeti.IntegralLattice.form_typeAFundamentalWeight_simpleRoot)}`form_typeAFundamentalWeight_simpleRoot`
+proves $`\langle\omega_1, \alpha_i\rangle = \delta_{i,0}` directly from the row combinations of
+{forward_lean}`CartanMatrix.A n`, which then gives $`\langle\omega_1, \omega_1\rangle = n / (n + 1)`
+and hence the displayed half-norm value. When $`n > 0`, the class of $`\omega_1` has additive order
+exactly $`n + 1` because its last simple-root coordinate is $`1 / (n + 1)`; at rank zero, the order
+statement is trivial. The discriminant group has that same order, so $`\omega_1` generates.
 
-The half-norm convention used here is `q_L(x) = ⟨x,x⟩ / 2` in `ℚ/ℤ`.
-Nikulin's full-norm value for this row is `n / (n + 1)`.
+The half-norm convention used here is $`q_L(x) = \langle x,x\rangle / 2` in
+$`\mathbb{Q}/\mathbb{Z}`. Nikulin's full-norm value for this row is $`n / (n + 1)`.
 
-Those values determine the finite quadratic module, not merely the group: since `ω₁` generates,
-the quadratic value `k² n / (2 (n + 1))` of `k • ω₁` and the pairing `j k n / (n + 1)` of `j • ω₁`
-with `k • ω₁` are recorded for every integer multiple, and the resulting form is identified with
-the cyclic model `TauCeti.IntegralLattice.typeAStandardQuadraticModule` on `ℤ/(n+1)` whose
-generator carries `n / (2 (n + 1))`.  That identification is an isometry of finite quadratic
-modules, so it also transports nondegeneracy from the discriminant form of the nondegenerate
-lattice to the model.
+Those values determine the finite quadratic module, not merely the group: since $`\omega_1`
+generates, the quadratic value $`k^2 n / (2 (n + 1))` of $`k \cdot \omega_1` and the pairing
+$`j k n / (n + 1)` of $`j \cdot \omega_1` with $`k \cdot \omega_1` are recorded for every integer
+multiple, and the resulting form is identified with the cyclic model
+{forward}`TauCeti.IntegralLattice.typeAStandardQuadraticModule` on $`\mathbb{Z}/(n+1)` whose
+generator carries $`n / (2 (n + 1))`. That identification is an isometry of finite quadratic
+modules, so it also transports nondegeneracy from the discriminant form of the nondegenerate lattice
+to the model.
 
 The identification of this simple-root model with the classical coordinate model
-`{x ∈ ℤ^{n+1} | ∑ xᵢ = 0}` is in `TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.ZeroSum`.
+$`\{x \in \mathbb{Z}^{n+1} \mid \sum_i x_i = 0\}` is in
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.ZeroSum`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.typeARootLattice`: the lattice, with Gram matrix `CartanMatrix.A n`.
-* `TauCeti.IntegralLattice.form_typeASimpleRoot_typeASimpleRoot`: its simple-root Gram matrix is
-  `CartanMatrix.A n`.
-* `TauCeti.IntegralLattice.sum_smul_typeASimpleRoot`: every vector is the combination of the
-  simple roots with its own coordinates.
-* `TauCeti.IntegralLattice.typeASimpleRootBasis`: the simple roots as a `ℤ`-basis of the lattice.
-* `TauCeti.IntegralLattice.isEven_typeARootLattice`: it is even.
-* `TauCeti.IntegralLattice.isPosDef_typeARootLattice`: it is positive definite.
-* `TauCeti.IntegralLattice.determinant_typeARootLattice`: its determinant is `n + 1`.
-* `TauCeti.IntegralLattice.minimum_typeARootLattice`: for `n ≥ 1` its minimum is `2`.
-* `TauCeti.IntegralLattice.typeAFundamentalWeight`: the first fundamental weight `ω₁`.
-* `TauCeti.IntegralLattice.typeAFundamentalWeightClass`: its class in the discriminant group.
-* `TauCeti.IntegralLattice.mk_eq_zsmul_typeAFundamentalWeightClass_iff`: a dual vector lies in
-  the class `k ω₁` exactly when it differs from `k ω₁` by a lattice vector.
-* `TauCeti.IntegralLattice.form_typeAFundamentalWeight_self`: `⟨ω₁, ω₁⟩ = n / (n + 1)`.
-* `TauCeti.IntegralLattice.addOrderOf_typeAFundamentalWeightClass`: the class of `ω₁` has order
-  `n + 1`.
-* `TauCeti.IntegralLattice.zmultiples_typeAFundamentalWeightClass`: that class generates the
-  discriminant group.
-* `TauCeti.IntegralLattice.typeADiscriminantGroupEquiv`: the resulting isomorphism
-  `ZMod (n + 1) ≃+ A_{Aₙ}`.
-* `TauCeti.IntegralLattice.typeADiscriminantGroupEquiv_apply`: it carries the label `a` to the
-  class `a.val • ω₁`.
-* `TauCeti.IntegralLattice.discriminantQuadraticMap_typeAFundamentalWeightClass`:
-  `q(ω₁) = n / (2 (n + 1))`.
-* `TauCeti.IntegralLattice.discriminantPairing_typeAFundamentalWeightClass`:
-  `b(ω₁, ω₁) = n / (n + 1)`.
-* `TauCeti.IntegralLattice.discriminantQuadraticMap_zsmul_typeAFundamentalWeightClass`: the
-  quadratic value on every multiple of `ω₁`.
-* `TauCeti.IntegralLattice.discriminantPairing_zsmul_typeAFundamentalWeightClass`: the pairing on
-  every pair of multiples of `ω₁`.
-* `TauCeti.IntegralLattice.typeAStandardQuadraticModule`: the cyclic model on `ℤ/(n+1)`.
-* `TauCeti.IntegralLattice.typeAOneZModStandardIsometry`: the identity comparison between the
-  `A₁` alphabet and the standard binary quadratic alphabet.
-* `TauCeti.IntegralLattice.typeAStandardQuadraticModule_one_quadratic`: the `A₁` quadratic value
-  on each binary residue.
-* `TauCeti.IntegralLattice.typeADiscriminantQuadraticIsometry`: the model is the discriminant
-  quadratic module of the `Aₙ` root lattice.
-* `TauCeti.IntegralLattice.isNondegenerate_typeAStandardQuadraticModule`: the model is
+* {forward}`TauCeti.IntegralLattice.typeARootLattice`: the lattice, with Gram matrix
+  {forward_lean}`CartanMatrix.A n`.
+* {forward}`TauCeti.IntegralLattice.form_typeASimpleRoot_typeASimpleRoot`: its simple-root Gram
+  matrix is {forward_lean}`CartanMatrix.A n`.
+* {forward}`TauCeti.IntegralLattice.sum_smul_typeASimpleRoot`: every vector is the combination of
+  the simple roots with its own coordinates.
+* {forward}`TauCeti.IntegralLattice.typeASimpleRootBasis`: the simple roots as a $`\mathbb{Z}`-basis
+  of the lattice.
+* {forward}`TauCeti.IntegralLattice.isEven_typeARootLattice`: it is even.
+* {forward}`TauCeti.IntegralLattice.isPosDef_typeARootLattice`: it is positive definite.
+* {forward}`TauCeti.IntegralLattice.determinant_typeARootLattice`: its determinant is $`n + 1`.
+* {forward}`TauCeti.IntegralLattice.minimum_typeARootLattice`: for $`n \ge 1` its minimum is $`2`.
+* {forward}`TauCeti.IntegralLattice.typeAFundamentalWeight`: the first fundamental weight
+  $`\omega_1`.
+* {forward}`TauCeti.IntegralLattice.typeAFundamentalWeightClass`: its class in the discriminant
+  group.
+* {forward}`TauCeti.IntegralLattice.mk_eq_zsmul_typeAFundamentalWeightClass_iff`: a dual vector lies
+  in the class $`k \omega_1` exactly when it differs from $`k \omega_1` by a lattice vector.
+* {forward}`TauCeti.IntegralLattice.form_typeAFundamentalWeight_self`:
+  $`\langle\omega_1, \omega_1\rangle = n / (n + 1)`.
+* {forward}`TauCeti.IntegralLattice.addOrderOf_typeAFundamentalWeightClass`: the class of
+  $`\omega_1` has order $`n + 1`.
+* {forward}`TauCeti.IntegralLattice.zmultiples_typeAFundamentalWeightClass`: that class generates
+  the discriminant group.
+* {forward}`TauCeti.IntegralLattice.typeADiscriminantGroupEquiv`: the resulting isomorphism
+  $`\operatorname{ZMod}(n + 1) \simeq_{+} A_{A_n}`.
+* {forward}`TauCeti.IntegralLattice.typeADiscriminantGroupEquiv_apply`: it carries the label $`a` to
+  the class $`\operatorname{val}(a) \cdot \omega_1`.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticMap_typeAFundamentalWeightClass`:
+  $`q(\omega_1) = n / (2 (n + 1))`.
+* {forward}`TauCeti.IntegralLattice.discriminantPairing_typeAFundamentalWeightClass`:
+  $`b(\omega_1, \omega_1) = n / (n + 1)`.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticMap_zsmul_typeAFundamentalWeightClass`: the
+  quadratic value on every multiple of $`\omega_1`.
+* {forward}`TauCeti.IntegralLattice.discriminantPairing_zsmul_typeAFundamentalWeightClass`: the
+  pairing on every pair of multiples of $`\omega_1`.
+* {forward}`TauCeti.IntegralLattice.typeAStandardQuadraticModule`: the cyclic model on
+  $`\mathbb{Z}/(n+1)`.
+* {forward}`TauCeti.IntegralLattice.typeAOneZModStandardIsometry`: the identity comparison between
+  the $`A_1` alphabet and the standard binary quadratic alphabet.
+* {forward}`TauCeti.IntegralLattice.typeAStandardQuadraticModule_one_quadratic`: the $`A_1`
+  quadratic value on each binary residue.
+* {forward}`TauCeti.IntegralLattice.typeADiscriminantQuadraticIsometry`: the model is the
+  discriminant quadratic module of the $`A_n` root lattice.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_typeAStandardQuadraticModule`: the model is
   nondegenerate.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §6.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §6.1.
 -/
 
 public section
@@ -111,23 +123,25 @@ variable (n : ℕ)
 
 /-! ## The lattice -/
 
-/-- The positive root lattice of type `Aₙ`: the rank-`n` integral lattice on `Fin n → ℚ` whose
-Gram matrix in the standard basis of simple roots is `CartanMatrix.A n`. -/
+/-- The positive root lattice of type $`A_n`: the rank-{lean}`n` integral lattice on
+{lean}`Fin n → ℚ` whose Gram matrix in the standard basis of simple roots is
+{lean}`CartanMatrix.A n`. -/
 noncomputable def typeARootLattice : IntegralLattice (Fin n → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ (Fin n)) (CartanMatrix.A n) (CartanMatrix.A_isSymm n)
 
-/-- **The type `Aₙ` root lattice is positive definite**, its Gram matrix being the positive
+/-- *The type $`A_n` root lattice is positive definite*, its Gram matrix being the positive
 definite Cartan matrix of the type. -/
 theorem isPosDef_typeARootLattice : (typeARootLattice n).IsPosDef :=
   (isPosDef_ofGramMatrix_iff _ _ _).mpr (posDef_map_intCast_cartanMatrix_A n)
 
-/-- The `i`-th simple root of the type `Aₙ` root lattice, as a vector of the ambient space.
+/-- The {lean}`i`-th simple root of the type $`A_n` root lattice, as a vector of the ambient space.
 
-This is sealed rather than an `abbrev`: reducibility would let `Pi.basisFun_apply` rewrite
-underneath it, taking the Gram-matrix and pairing lemmas below out of `simp` normal form. -/
+This is sealed rather than an abbreviation (a {attr}`reducible` definition): reducibility would
+let {name}`Pi.basisFun_apply` rewrite underneath it, taking the Gram-matrix and pairing lemmas
+below out of {tactic}`simp` normal form. -/
 noncomputable def typeASimpleRoot (i : Fin n) : Fin n → ℚ := Pi.basisFun ℚ (Fin n) i
 
-/-- The `i`-th simple root is the `i`-th standard coordinate vector. -/
+/-- The {lean}`i`-th simple root is the {lean}`i`-th standard coordinate vector. -/
 @[simp]
 theorem typeASimpleRoot_apply (i j : Fin n) :
     typeASimpleRoot n i j = if j = i then 1 else 0 := by
@@ -143,7 +157,7 @@ theorem sum_smul_typeASimpleRoot (x : Fin n → ℚ) : ∑ j, x j • typeASimpl
   ext k
   simp [Finset.sum_apply]
 
-/-- The form of the type `Aₙ` root lattice, expanded in the standard coordinates. -/
+/-- The form of the type $`A_n` root lattice, expanded in the standard coordinates. -/
 theorem typeARootLattice_form_apply (x y : Fin n → ℚ) :
     (typeARootLattice n).form x y =
       ∑ i, ∑ j, x i * ((CartanMatrix.A n i j : ℤ) : ℚ) * y j := by
@@ -162,8 +176,8 @@ theorem typeARootLattice_form_simpleRoot (x : Fin n → ℚ) (i : Fin n) :
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   simp [typeASimpleRoot_apply]
 
-/-- **The Gram matrix of the type `Aₙ` root lattice in its simple-root basis is the Cartan
-matrix `CartanMatrix.A n`.** -/
+/-- *The Gram matrix of the type $`A_n` root lattice in its simple-root basis is the Cartan
+matrix {lean}`CartanMatrix.A n`.* -/
 @[simp]
 theorem form_typeASimpleRoot_typeASimpleRoot (i j : Fin n) :
     (typeARootLattice n).form (typeASimpleRoot n i) (typeASimpleRoot n j) =
@@ -174,7 +188,7 @@ theorem form_typeASimpleRoot_typeASimpleRoot (i j : Fin n) :
   simpa only [integralForm_cast, ofGramMatrix.coe_basis, typeARootLattice,
     typeASimpleRoot_eq_basisFun] using h
 
-/-- A vector belongs to the type `Aₙ` root lattice exactly when all of its simple-root
+/-- A vector belongs to the type $`A_n` root lattice exactly when all of its simple-root
 coordinates are integers. -/
 @[simp]
 theorem mem_typeARootLattice_carrier_iff (x : Fin n → ℚ) :
@@ -183,7 +197,7 @@ theorem mem_typeARootLattice_carrier_iff (x : Fin n → ℚ) :
   rw [typeARootLattice, ofGramMatrix_carrier, Module.Basis.mem_span_iff_repr_mem]
   simp [Pi.basisFun_repr]
 
-/-- The simple roots, as a `ℤ`-basis of the type `Aₙ` root lattice. -/
+/-- The simple roots, as a $`\mathbb{Z}`-basis of the type $`A_n` root lattice. -/
 noncomputable def typeASimpleRootBasis : Module.Basis (Fin n) ℤ (typeARootLattice n) :=
   ofGramMatrix.basis (Pi.basisFun ℚ (Fin n)) (CartanMatrix.A n) (CartanMatrix.A_isSymm n)
 
@@ -192,8 +206,8 @@ theorem coe_typeASimpleRootBasis_apply (i : Fin n) :
     (typeASimpleRootBasis n i : Fin n → ℚ) = typeASimpleRoot n i :=
   ofGramMatrix.coe_basis _ _ _ i
 
-/-- The Gram matrix of the type `Aₙ` root lattice in its simple-root basis is
-`CartanMatrix.A n`. -/
+/-- The Gram matrix of the type $`A_n` root lattice in its simple-root basis is
+{lean}`CartanMatrix.A n`. -/
 @[simp]
 theorem gramMatrix_typeASimpleRootBasis :
     (typeARootLattice n).gramMatrix (typeASimpleRootBasis n) = CartanMatrix.A n :=
@@ -204,33 +218,33 @@ noncomputable instance instIsNondegenerateTypeARootLattice :
   refine isNondegenerate_ofGramMatrix _ _ _ ?_
   convert (isFiniteType_cartanMatrix_A n).det_ne_zero
 
-/-- The type `Aₙ` root lattice is even: every diagonal Cartan entry is `2`. -/
+/-- The type $`A_n` root lattice is even: every diagonal Cartan entry is $`2`. -/
 theorem isEven_typeARootLattice : (typeARootLattice n).IsEven := by
   rw [typeARootLattice, isEven_ofGramMatrix_iff]
   intro i
   rw [← chainEntry_eq_cartanMatrix_A, chainEntry_self]
   exact even_two
 
-/-- **The determinant of the type `Aₙ` root lattice is `n + 1`.** -/
+/-- *The determinant of the type $`A_n` root lattice is $`n + 1`.* -/
 @[simp]
 theorem determinant_typeARootLattice : (typeARootLattice n).determinant = (n : ℤ) + 1 := by
   rw [typeARootLattice, determinant_ofGramMatrix]
   convert CartanMatrix.A_det n
 
-/-- The discriminant of the type `Aₙ` root lattice is `n + 1`. -/
+/-- The discriminant of the type $`A_n` root lattice is $`n + 1`. -/
 @[simp]
 theorem discriminant_typeARootLattice : (typeARootLattice n).discriminant = n + 1 := by
   rw [discriminant_def, determinant_typeARootLattice]
   omega
 
-/-- **The discriminant group of the type `Aₙ` root lattice has order `n + 1`.** -/
+/-- *The discriminant group of the type $`A_n` root lattice has order $`n + 1`.* -/
 @[simp]
 theorem natCard_discriminantGroup_typeARootLattice :
     Nat.card (typeARootLattice n).DiscriminantGroup = n + 1 := by
   rw [natCard_discriminantGroup, discriminant_typeARootLattice]
 
-/-- For `n ≥ 1` the minimum of the type `Aₙ` root lattice is `2`: the lattice is even, and a
-simple root has norm `2`. -/
+/-- For $`n \ge 1` the minimum of the type $`A_n` root lattice is $`2`: the lattice is even, and a
+simple root has norm $`2`. -/
 @[simp]
 theorem minimum_typeARootLattice (hn : n ≠ 0) : (typeARootLattice n).minimum = 2 :=
   (isPosDef_typeARootLattice n).minimum_eq_two (isEven_typeARootLattice n)
@@ -240,8 +254,8 @@ theorem minimum_typeARootLattice (hn : n ≠ 0) : (typeARootLattice n).minimum =
 
 /-! ## The first fundamental weight -/
 
-/-- The first fundamental weight of type `Aₙ`, in simple-root coordinates:
-`ω₁ = ∑ⱼ ((n - j) / (n + 1)) αⱼ`. -/
+/-- The first fundamental weight of type $`A_n`, in simple-root coordinates:
+$`\omega_1 = \sum_j \frac{n - j}{n + 1} \alpha_j`. -/
 noncomputable def typeAFundamentalWeight : Fin n → ℚ :=
   fun j ↦ ((n : ℚ) - j.val) / ((n : ℚ) + 1)
 
@@ -253,7 +267,7 @@ variable {n}
 
 private theorem natCast_add_one_ne_zero : ((n : ℚ) + 1) ≠ 0 := by positivity
 
-/-- The row combination of `CartanMatrix.A n` against the fundamental-weight coordinates. -/
+/-- The row combination of {lean}`CartanMatrix.A n` against the fundamental-weight coordinates. -/
 private theorem sum_chainEntry_mul_weight (i : ℕ) (hin : i < n) :
     ∑ k ∈ range n, ((chainEntry i k : ℤ) : ℚ) * (((n : ℚ) - k) / ((n : ℚ) + 1)) =
       if i = 0 then 1 else 0 := by
@@ -284,8 +298,8 @@ private theorem sum_chainEntry_mul_weight (i : ℕ) (hin : i < n) :
 
 variable (n)
 
-/-- **The first fundamental weight pairs to `1` with the first simple root and to `0` with the
-others.** -/
+/-- *The first fundamental weight pairs to $`1` with the first simple root and to $`0` with the
+others.* -/
 @[simp]
 theorem form_typeAFundamentalWeight_simpleRoot (i : Fin n) :
     (typeARootLattice n).form (typeAFundamentalWeight n) (typeASimpleRoot n i) =
@@ -304,7 +318,7 @@ theorem form_typeAFundamentalWeight_simpleRoot (i : Fin n) :
   rw [hconv]
   exact sum_chainEntry_mul_weight i.val i.isLt
 
-/-- **The self-pairing of the first fundamental weight is `n / (n + 1)`.** -/
+/-- *The self-pairing of the first fundamental weight is $`n / (n + 1)`.* -/
 @[simp]
 theorem form_typeAFundamentalWeight_self :
     (typeARootLattice n).form (typeAFundamentalWeight n) (typeAFundamentalWeight n) =
@@ -366,8 +380,8 @@ theorem mk_typeAFundamentalWeightDual :
   (rfl)
 
 variable {n} in
-/-- A dual vector lies in the class `k ω₁` exactly when it differs from `k ω₁` by a vector of the
-root lattice. -/
+/-- A dual vector lies in the class $`k \omega_1` exactly when it differs from $`k \omega_1` by a
+vector of the root lattice. -/
 theorem mk_eq_zsmul_typeAFundamentalWeightClass_iff (x : (typeARootLattice n).dualCarrier)
     (k : ℤ) :
     (Submodule.Quotient.mk x : (typeARootLattice n).DiscriminantGroup) =
@@ -376,9 +390,9 @@ theorem mk_eq_zsmul_typeAFundamentalWeightClass_iff (x : (typeARootLattice n).du
   rw [typeAFundamentalWeightClass, ← Submodule.Quotient.mk_smul, discriminantGroup_mk_eq_iff,
     Submodule.coe_sub, Submodule.coe_smul, coe_typeAFundamentalWeightDual]
 
-/-- **An integer multiple of the first fundamental weight lies in the root lattice exactly when
-`n + 1` divides it**.  For `n > 0`, this is forced by the last simple-root coordinate
-`1 / (n + 1)` of `ω₁`; at rank zero, the result is trivial. -/
+/-- *An integer multiple of the first fundamental weight lies in the root lattice exactly when
+$`n + 1` divides it*.  For $`n > 0`, this is forced by the last simple-root coordinate
+$`1 / (n + 1)` of $`\omega_1`; at rank zero, the result is trivial. -/
 theorem zsmul_typeAFundamentalWeightClass_eq_zero_iff (k : ℤ) :
     k • typeAFundamentalWeightClass n = 0 ↔ ((n : ℤ) + 1) ∣ k := by
   classical
@@ -407,7 +421,7 @@ theorem zsmul_typeAFundamentalWeightClass_eq_zero_iff (k : ℤ) :
     push_cast
     field_simp
 
-/-- **The class of the first fundamental weight has additive order `n + 1`.** -/
+/-- *The class of the first fundamental weight has additive order $`n + 1`.* -/
 @[simp]
 theorem addOrderOf_typeAFundamentalWeightClass :
     addOrderOf (typeAFundamentalWeightClass n) = n + 1 := by
@@ -424,15 +438,15 @@ theorem addOrderOf_typeAFundamentalWeightClass :
     Int.dvd_antisymm (Int.natCast_nonneg _) (by positivity) h₁ h₂
   exact_mod_cast this
 
-/-- **The class of the first fundamental weight generates the discriminant group.** -/
+/-- *The class of the first fundamental weight generates the discriminant group.* -/
 theorem zmultiples_typeAFundamentalWeightClass :
     AddSubgroup.zmultiples (typeAFundamentalWeightClass n) = ⊤ := by
   apply AddSubgroup.eq_top_of_card_eq
   rw [Nat.card_zmultiples, addOrderOf_typeAFundamentalWeightClass,
     natCard_discriminantGroup_typeARootLattice]
 
-/-- **The discriminant group of the type `Aₙ` root lattice is cyclic of order `n + 1`**, with the
-class of the first fundamental weight as the image of `1`. -/
+/-- *The discriminant group of the type $`A_n` root lattice is cyclic of order $`n + 1`*, with the
+class of the first fundamental weight as the image of $`1`. -/
 noncomputable def typeADiscriminantGroupEquiv :
     ZMod (n + 1) ≃+ (typeARootLattice n).DiscriminantGroup :=
   zmodAddEquivOfGenerator
@@ -444,18 +458,18 @@ theorem typeADiscriminantGroupEquiv_apply_one :
     typeADiscriminantGroupEquiv n 1 = typeAFundamentalWeightClass n :=
   zmodAddEquivOfGenerator_apply_one _ _
 
-/-- The label `a : ZMod (n + 1)` names the class `a.val • ω₁`. -/
+/-- The label {lean}`a : ZMod (n + 1)` names the class $`\operatorname{val}(a) \cdot \omega_1`. -/
 theorem typeADiscriminantGroupEquiv_apply (a : ZMod (n + 1)) :
     typeADiscriminantGroupEquiv n a = a.val • typeAFundamentalWeightClass n := by
   rw [← typeADiscriminantGroupEquiv_apply_one, ← map_nsmul, nsmul_one, ZMod.natCast_zmod_val]
 
 /-! ## The discriminant form on every class
 
-The class of `ω₁` generates, so the two computations below give the discriminant form on the whole
-of `A_{Aₙ}` rather than only on the generator. -/
+The class of $`\omega_1` generates, so the two computations below give the discriminant form on the
+whole of $`A_{A_n}` rather than only on the generator. -/
 
-/-- **The discriminant quadratic value of the `k`-th multiple of the class of `ω₁` is
-`k² n / (2 (n + 1))`.** -/
+/-- *The discriminant quadratic value of the {lean}`k`-th multiple of the class of $`\omega_1` is
+$`k^2 n / (2 (n + 1))`.* -/
 @[simp]
 theorem discriminantQuadraticMap_zsmul_typeAFundamentalWeightClass (k : ℤ) :
     (typeARootLattice n).discriminantQuadraticMap (isEven_typeARootLattice n)
@@ -476,8 +490,8 @@ theorem discriminantQuadraticMap_zsmul_typeAFundamentalWeightClass (k : ℤ) :
   push_cast
   ring
 
-/-- **The discriminant pairing of the `j`-th and `k`-th multiples of the class of `ω₁` is
-`j k n / (n + 1)`.** -/
+/-- *The discriminant pairing of the {lean}`j`-th and {lean}`k`-th multiples of the class of
+$`\omega_1` is $`j k n / (n + 1)`.* -/
 -- This is not a simp lemma: its left-hand side reduces further by bilinearity and the generator
 -- value, so the simp-normal-form linter rejects the attribute.
 theorem discriminantPairing_zsmul_typeAFundamentalWeightClass (j k : ℤ) :
@@ -496,7 +510,7 @@ theorem discriminantPairing_zsmul_typeAFundamentalWeightClass (j k : ℤ) :
   rw [zsmul_eq_mul, zsmul_eq_mul]
   ring
 
-/-- **The discriminant quadratic value of the first fundamental weight is `n / (2 (n + 1))`**, in
+/-- *The discriminant quadratic value of the first fundamental weight is $`n / (2 (n + 1))`*, in
 the half-norm convention. -/
 @[simp]
 theorem discriminantQuadraticMap_typeAFundamentalWeightClass :
@@ -505,7 +519,7 @@ theorem discriminantQuadraticMap_typeAFundamentalWeightClass :
       (((n : ℚ) / (2 * ((n : ℚ) + 1)) : ℚ) : AddCircle (1 : ℚ)) := by
   simpa using discriminantQuadraticMap_zsmul_typeAFundamentalWeightClass n 1
 
-/-- **The discriminant bilinear value of the first fundamental weight is `n / (n + 1)`**, which is
+/-- *The discriminant bilinear value of the first fundamental weight is $`n / (n + 1)`*, which is
 twice the half-norm value, as the polar identity demands. -/
 @[simp]
 theorem discriminantPairing_typeAFundamentalWeightClass :
@@ -516,8 +530,8 @@ theorem discriminantPairing_typeAFundamentalWeightClass :
 
 /-! ## The cyclic model of the discriminant quadratic module -/
 
-/-- **The cyclic `ℤ/(n+1)` model of the type `Aₙ` discriminant form**: the generator carries the
-half-norm value `n / (2 (n + 1))` of the first fundamental weight. -/
+/-- *The cyclic $`\mathbb{Z}/(n+1)` model of the type $`A_n` discriminant form*: the generator
+carries the half-norm value $`n / (2 (n + 1))` of the first fundamental weight. -/
 -- Exposing the body makes the model's carrier definitionally `ZMod (n + 1)`, as required by its
 -- evaluation and isometry API; the analogous standard models for the other ADE rows do the same.
 @[expose] noncomputable def typeAStandardQuadraticModule : FiniteQuadraticModule :=
@@ -568,8 +582,8 @@ theorem typeAStandardQuadraticModule_pairing_intCast (j k : ℤ) :
   push_cast
   field_simp
 
-/-- The standard `A₁` discriminant module is the binary standard quadratic alphabet, by the
-identity on its carrier `ZMod 2`. Both use the half-norm convention `q(a) = a² / 4`. -/
+/-- The standard $`A_1` discriminant module is the binary standard quadratic alphabet, by the
+identity on its carrier {lean}`ZMod 2`. Both use the half-norm convention $`q(a) = a^2 / 4`. -/
 noncomputable def typeAOneZModStandardIsometry :
     FiniteQuadraticModule.Isometry (typeAStandardQuadraticModule 1)
       (FiniteQuadraticModule.zmodStandard 2 even_two) where
@@ -601,7 +615,7 @@ noncomputable def typeAOneZModStandardIsometry :
 theorem typeAOneZModStandardIsometry_toAddEquiv :
     typeAOneZModStandardIsometry.toAddEquiv = AddEquiv.refl (ZMod 2) := by rfl
 
-/-- In the standard `A₁` discriminant alphabet, a residue has quadratic value one quarter of
+/-- In the standard $`A_1` discriminant alphabet, a residue has quadratic value one quarter of
 its canonical representative. -/
 theorem typeAStandardQuadraticModule_one_quadratic (a : ZMod 2) :
     (typeAStandardQuadraticModule 1).quadratic a =
@@ -612,8 +626,8 @@ theorem typeAStandardQuadraticModule_one_quadratic (a : ZMod 2) :
   have hlt : a.val < 2 := a.isLt
   interval_cases _ : a.val <;> norm_num
 
-/-- In the standard `A₂` discriminant module, the quadratic value of a symbol is `0` at zero
-and `1/3` at either nonzero symbol. -/
+/-- In the standard $`A_2` discriminant module, the quadratic value of a symbol is $`0` at zero
+and $`1/3` at either nonzero symbol. -/
 @[simp]
 theorem typeAStandardQuadraticModule_two_quadratic (a : ZMod 3) :
     (typeAStandardQuadraticModule 2).quadratic a =
@@ -641,8 +655,8 @@ theorem typeAStandardQuadraticModule_two_quadratic (a : ZMod 3) :
     rw [show (4 / 3 : ℚ) = 1 + 1 / 3 by norm_num, AddCircle.coe_add]
     norm_num
 
-/-- The polar pairing of arbitrary symbols in the `A₂` discriminant form is `2ab/3`, using
-their canonical representatives in `{0, 1, 2}`. -/
+/-- The polar pairing of arbitrary symbols in the $`A_2` discriminant form is $`2ab/3`, using
+their canonical representatives in $`\{0, 1, 2\}`. -/
 @[simp]
 theorem typeAStandardQuadraticModule_two_pairing (a b : ZMod 3) :
     (typeAStandardQuadraticModule 2).toFiniteBilinearModule.pairing a b =
@@ -656,14 +670,14 @@ theorem typeAStandardQuadraticModule_two_pairing (a b : ZMod 3) :
   norm_num
   ring_nf
 
-/-- The generator of the cyclic model has quadratic value `n / (2 (n + 1))`. -/
+/-- The generator of the cyclic model has quadratic value $`n / (2 (n + 1))`. -/
 @[simp]
 theorem typeAStandardQuadraticModule_quadratic_one :
     (typeAStandardQuadraticModule n).quadratic (1 : ZMod (n + 1)) =
       (((n : ℚ) / (2 * ((n : ℚ) + 1)) : ℚ) : AddCircle (1 : ℚ)) := by
   simpa using typeAStandardQuadraticModule_quadratic_intCast n 1
 
-/-- The generator of the cyclic model has self-pairing `n / (n + 1)`. -/
+/-- The generator of the cyclic model has self-pairing $`n / (n + 1)`. -/
 @[simp]
 theorem typeAStandardQuadraticModule_pairing_one_one :
     (typeAStandardQuadraticModule n).toFiniteBilinearModule.pairing
@@ -671,12 +685,12 @@ theorem typeAStandardQuadraticModule_pairing_one_one :
       (((n : ℚ) / ((n : ℚ) + 1) : ℚ) : AddCircle (1 : ℚ)) := by
   simpa using typeAStandardQuadraticModule_pairing_intCast n 1 1
 
-/-- **The cyclic model is isometric to the discriminant quadratic module of the type `Aₙ` root
-lattice**, by the identification carrying `1` to the class of the first fundamental weight.
+/-- *The cyclic model is isometric to the discriminant quadratic module of the type $`A_n` root
+lattice*, by the identification carrying $`1` to the class of the first fundamental weight.
 
-This is the `Aₙ` row of the ADE table: not only is the discriminant group cyclic of order `n + 1`,
-its quadratic form is the displayed one.  A single generator value suffices, because an additive
-equivalence out of a cyclic group is determined by the image of its generator. -/
+This is the $`A_n` row of the ADE table: not only is the discriminant group cyclic of order
+$`n + 1`, its quadratic form is the displayed one. A single generator value suffices, because an
+additive equivalence out of a cyclic group is determined by the image of its generator. -/
 noncomputable def typeADiscriminantQuadraticIsometry :
     FiniteQuadraticModule.Isometry (typeAStandardQuadraticModule n)
       ((typeARootLattice n).discriminantQuadraticModule (isEven_typeARootLattice n)) :=
@@ -689,25 +703,25 @@ noncomputable def typeADiscriminantQuadraticIsometry :
         discriminantQuadraticMap_typeAFundamentalWeightClass,
         FiniteQuadraticModule.cyclicMap_one])
 
-/-- The underlying additive equivalence of the type-`Aₙ` quadratic isometry. -/
+/-- The underlying additive equivalence of the type-$`A_n` quadratic isometry. -/
 @[simp]
 theorem typeADiscriminantQuadraticIsometry_toAddEquiv :
     (typeADiscriminantQuadraticIsometry n).toAddEquiv = typeADiscriminantGroupEquiv n :=
   FiniteQuadraticModule.cyclicIsometryOfGenerator_toAddEquiv (n + 1) _ _ _ _
 
-/-- The type-`Aₙ` quadratic isometry acts through the discriminant-group equivalence. -/
+/-- The type-$`A_n` quadratic isometry acts through the discriminant-group equivalence. -/
 @[simp]
 theorem typeADiscriminantQuadraticIsometry_apply (x : ZMod (n + 1)) :
     typeADiscriminantQuadraticIsometry n x = typeADiscriminantGroupEquiv n x :=
   FiniteQuadraticModule.cyclicIsometryOfGenerator_apply (n + 1) _ _ _ _ x
 
-/-- The type-`Aₙ` quadratic isometry carries the generator of `ℤ/(n+1)` to the class of the first
-fundamental weight. -/
+/-- The type-$`A_n` quadratic isometry carries the generator of $`\mathbb{Z}/(n+1)` to the class of
+the first fundamental weight. -/
 theorem typeADiscriminantQuadraticIsometry_one :
     typeADiscriminantQuadraticIsometry n (1 : ZMod (n + 1)) = typeAFundamentalWeightClass n := by
   rw [typeADiscriminantQuadraticIsometry_apply, typeADiscriminantGroupEquiv_apply_one]
 
-/-- **The cyclic `ℤ/(n+1)` model is nondegenerate.** -/
+/-- *The cyclic $`\mathbb{Z}/(n+1)` model is nondegenerate.* -/
 theorem isNondegenerate_typeAStandardQuadraticModule :
     (typeAStandardQuadraticModule n).IsNondegenerate :=
   ((typeADiscriminantQuadraticIsometry n).isNondegenerate_iff).mpr

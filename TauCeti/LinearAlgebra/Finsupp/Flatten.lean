@@ -7,15 +7,21 @@ module
 
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.LinearAlgebra.Finsupp.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening finitely supported sequences of finite tuples
 
-`TauCeti.flattenFinsupp 𝕜 k` embeds `ℕ →₀ (Fin k → 𝕜)` linearly into `ℕ →₀ 𝕜` via Mathlib's
-square-shell pairing function `(n, i) ↦ Nat.pair n i.1`, sending sequences supported in
-`Finset.range N` into `Finset.range (max N k ^ 2)`. This flattens countable families of finite-rank
-block coordinates on vector bundles into `ℕ →₀ 𝕜`-valued classifying coordinates while preserving
-uniform initial-segment support bounds.
+{forward}`TauCeti.flattenFinsupp` applied to 𝕜 and k embeds the finitely supported functions from
+$`\mathbb{N}` to $`\operatorname{Fin}(k) \to \Bbbk` linearly into
+finitely-supported-$`\mathbb{N} \to \Bbbk` via Mathlib's square-shell pairing function
+{forward_lean}`fun ((n, i) : ℕ × Fin k) ↦ Nat.pair n i.1`, sending sequences supported in
+{forward_lean}`Finset.range N` into {forward_lean}`Finset.range (max N k ^ 2)`. This flattens
+countable families of finite-rank block coordinates on vector bundles into
+finitely-supported-$`\mathbb{N} \to \Bbbk`-valued classifying coordinates while preserving uniform
+initial-segment support bounds.
 -/
 
 public noncomputable section
@@ -26,8 +32,9 @@ private theorem pair_fin_injective (k : ℕ) :
   have h := congrArg Nat.unpair hpq; rw [Nat.unpair_pair, Nat.unpair_pair, Prod.mk.injEq] at h
   exact Prod.ext h.1 (Fin.ext h.2)
 
-/-- The `𝕜`-linear injection sending `f : ℕ →₀ (Fin k → 𝕜)` to the finitely supported sequence
-with value `f n i` at `Nat.pair n i.1` and `0` outside `{Nat.pair n i.1 | n : ℕ, i : Fin k}`. -/
+/-- The {lean}`𝕜`-linear injection sending $`f` of type {lean}`ℕ →₀ (Fin k → 𝕜)` to the finitely
+supported sequence with value $`f(n)(i)` at $`\operatorname{Nat.pair}(n, i)` and $`0` outside
+{lean}`{Nat.pair n i.1 | (n : ℕ) (i : Fin k)}`. -/
 def flattenFinsupp (𝕜 : Type*) [Semiring 𝕜] (k : ℕ) : (ℕ →₀ (Fin k → 𝕜)) →ₗ[𝕜] (ℕ →₀ 𝕜) :=
   (Finsupp.lmapDomain 𝕜 𝕜 fun p : ℕ × Fin k ↦ Nat.pair p.1 p.2.val).comp <|
     (Finsupp.curryLinearEquiv 𝕜).symm.toLinearMap.comp
@@ -47,13 +54,15 @@ theorem flattenFinsupp_apply_pair {𝕜 : Type*} [Semiring 𝕜] (k : ℕ) (f : 
       Finsupp.lmapDomain_apply]
     refine Finsupp.mapDomain_of_notMem_range _ _ fun ⟨⟨_, i⟩, hm⟩ ↦ hk ?_
     simpa only [← hm, Nat.unpair_pair] using i.isLt
-/-- Flattening `ℕ →₀ (Fin k → 𝕜)` into `ℕ →₀ 𝕜` is injective for every `k : ℕ`. -/
+/-- Flattening {lean}`ℕ →₀ (Fin k → 𝕜)` into {lean}`ℕ →₀ 𝕜` is injective for every
+$`k : \mathbb{N}`. -/
 theorem flattenFinsupp_injective (𝕜 : Type*) [Semiring 𝕜] (k : ℕ) :
     Function.Injective (flattenFinsupp 𝕜 k) :=
   (Finsupp.mapDomain_injective (pair_fin_injective k)).comp <|
     (Finsupp.curryLinearEquiv 𝕜).symm.injective.comp
       (Finsupp.mapRange.linearEquiv (Finsupp.linearEquivFunOnFinite 𝕜 𝕜 (Fin k)).symm).injective
-/-- Sequences supported in `Finset.range N` flatten into `Finset.range (max N k ^ 2)`. -/
+/-- Sequences supported in {lean}`Finset.range N` flatten into {lean}`Finset.range (max N k ^ 2)`.
+-/
 theorem support_flattenFinsupp_subset_range {𝕜 : Type*} [Semiring 𝕜] {k N : ℕ}
     {f : ℕ →₀ (Fin k → 𝕜)} (hf : f.support ⊆ Finset.range N) :
     (flattenFinsupp 𝕜 k f).support ⊆ Finset.range (max N k ^ 2) := fun m hm ↦ by

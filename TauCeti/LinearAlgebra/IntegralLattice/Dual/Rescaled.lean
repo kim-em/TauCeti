@@ -8,42 +8,50 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Milgram
 public import TauCeti.LinearAlgebra.IntegralLattice.Level
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rescaled dual of an integral lattice
 
-Let `L` be a nondegenerate integral lattice whose discriminant group `A_L = Lᵛ / L` is killed by
-an integer `n`, so that `nLᵛ ⊆ L`. Then the dual carrier `Lᵛ` with the rescaled form `n · B` is
-again an integral lattice, the *rescaled dual* `Lᵛ(n)`. It is the lattice through which the
-boundary case `L = nLᵛ` of an `n`-elementary lattice reduces to a unimodular one:
+Let $`L` be a nondegenerate integral lattice whose discriminant group $`A_L = L^v / L` is killed by
+an integer $`n`, so that $`n L^v \subseteq L`. Then the dual carrier $`L^v` with the rescaled form
+$`n \cdot B` is again an integral lattice, the _rescaled dual_ $`L^v(n)`. It is the lattice through
+which the boundary case $`L = n L^v` of an $`n`-elementary lattice reduces to a unimodular one:
 
-* `Lᵛ(n)` is even exactly when the level of `L` divides `n`;
-* if `#A_L = n^r`, `r` the rank, then `L = nLᵛ` and `Lᵛ(n)` is unimodular;
-* for `n ≠ 0` it has the signature of `L`.
+* $`L^v(n)` is even exactly when the level of $`L` divides $`n`;
+* if $`\#A_L = n^r`, $`r` the rank, then $`L = n L^v` and $`L^v(n)` is unimodular;
+* for $`n \ne 0` it has the signature of $`L`.
 
 Together with Milgram's theorem for even unimodular lattices this gives the congruence
-`t₊ − t₋ ≡ 0 (mod 8)` for every lattice of level dividing `n` whose discriminant group has order
-`n^r`. For odd `n`, an even lattice whose discriminant group is killed by `n` automatically has
-level dividing `n` (`TauCeti.IntegralLattice.IsEven.level_dvd_of_odd`), so that hypothesis is a
-genuine restriction only for even `n` (among primes, only at `p = 2`). These are the
-boundary clauses of Nikulin's existence conditions for `p`-elementary lattices, and they are the
-lattice-theoretic step behind the bound on the Artin invariant of a supersingular K3 surface.
+$`t_+ - t_- \equiv 0 (\operatorname{mod}(8))` for every lattice of level dividing $`n` whose
+discriminant group has order $`n^r`. For odd $`n`, an even lattice whose discriminant group is
+killed by $`n` automatically has level dividing $`n`
+({name}`TauCeti.IntegralLattice.IsEven.level_dvd_of_odd`), so that hypothesis is a genuine
+restriction only for even $`n` (among primes, only at $`p = 2`). These are the boundary clauses of
+Nikulin's existence conditions for $`p`-elementary lattices, and they are the lattice-theoretic step
+behind the bound on the Artin invariant of a supersingular K3 surface.
 
 ## Main definitions and results
 
-* `TauCeti.IntegralLattice.rescaledDual`: the rescaled dual `Lᵛ(n)`.
-* `TauCeti.IntegralLattice.isEven_rescaledDual_iff`: `Lᵛ(n)` is even exactly when the level of
-  `L` divides `n`.
-* `TauCeti.IntegralLattice.isUnimodular_rescaledDual`: if `#A_L = n^r`, then `Lᵛ(n)` is
+* {forward}`TauCeti.IntegralLattice.rescaledDual`: the rescaled dual $`L^v(n)`.
+* {forward}`TauCeti.IntegralLattice.isEven_rescaledDual_iff`: $`L^v(n)` is even exactly when the
+  level of $`L` divides $`n`.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_rescaledDual`: if $`\#A_L = n^r`, then $`L^v(n)` is
   unimodular.
-* `TauCeti.IntegralLattice.signature_rescaledDual`: for `n ≠ 0`, `Lᵛ(n)` has the signature of
-  `L`; `sigPos_rescaledDual`, `sigNull_rescaledDual` and `sigNeg_rescaledDual` give its parts.
-* `TauCeti.IntegralLattice.eight_dvd_sigPos_sub_sigNeg_of_natCard_eq_pow_finrank`: if the level
-  of `L` divides `n` and `#A_L = n^r`, then `8 ∣ t₊ − t₋`.
+* {forward}`TauCeti.IntegralLattice.signature_rescaledDual`: for $`n \ne 0`, $`L^v(n)` has the
+  signature of $`L`;
+  {forward (full := TauCeti.IntegralLattice.sigPos_rescaledDual)}`sigPos_rescaledDual`,
+  {forward (full := TauCeti.IntegralLattice.sigNull_rescaledDual)}`sigNull_rescaledDual` and
+  {forward (full := TauCeti.IntegralLattice.sigNeg_rescaledDual)}`sigNeg_rescaledDual` give its
+  parts.
+* {forward}`TauCeti.IntegralLattice.eight_dvd_sigPos_sub_sigNeg_of_natCard_eq_pow_finrank`: if the
+  level of $`L` divides $`n` and $`\#A_L = n^r`, then $`8 \mid t_+ - t_-`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.3 and
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.3 and
   Theorem 3.6.2.
 * A. N. Rudakov and I. R. Shafarevich, *Surfaces of type K3 over fields of finite
   characteristic*, §1.
@@ -63,9 +71,9 @@ section RescaledDual
 
 variable (L : IntegralLattice V) [L.IsNondegenerate] (n : ℕ)
 
-/-- **The rescaled dual `Lᵛ(n)`**: the dual carrier `Lᵛ` with the form `n · B`. It is an integral
-lattice when `n` kills the discriminant group, since then `nLᵛ ⊆ L` and
-`n · B(x, y) = B(x, n y) ∈ ℤ` for `x, y ∈ Lᵛ`. -/
+/-- *The rescaled dual $`L^v(n)`*: the dual carrier $`L^v` with the form $`n \cdot B`. It is an
+integral lattice when {lean}`n` kills the discriminant group, since then $`n L^v \subseteq L` and
+$`n \cdot B(x, y) = B(x, n y) \in \mathbb{Z}` for $`x, y \in L^v`. -/
 noncomputable def rescaledDual (hn : ∀ x : L.DiscriminantGroup, n • x = 0) : IntegralLattice V :=
   ofSubmodule L.dualCarrier ((n : ℚ) • L.form) (L.isSymm.smul _) fun x hx ↦ by
     rw [LinearMap.BilinForm.mem_dualSubmodule]
@@ -79,23 +87,23 @@ noncomputable def rescaledDual (hn : ∀ x : L.DiscriminantGroup, n • x = 0) :
 
 variable (hn : ∀ x : L.DiscriminantGroup, n • x = 0)
 
-/-- The carrier of `Lᵛ(n)` is the dual carrier of `L`. -/
+/-- The carrier of $`L^v(n)` is the dual carrier of {lean}`L`. -/
 @[simp]
 theorem rescaledDual_carrier : (L.rescaledDual n hn).carrier = L.dualCarrier :=
   ofSubmodule_carrier ..
 
-/-- The form of `Lᵛ(n)` is `n · B`. -/
+/-- The form of $`L^v(n)` is $`n \cdot B`. -/
 @[simp]
 theorem rescaledDual_form : (L.rescaledDual n hn).form = (n : ℚ) • L.form :=
   ofSubmodule_form ..
 
-/-- The norm of `Lᵛ(n)` is `n` times the norm of `L`. -/
+/-- The norm of $`L^v(n)` is {lean}`n` times the norm of {lean}`L`. -/
 @[simp]
 theorem rescaledDual_norm (x : V) : (L.rescaledDual n hn).norm x = n * L.norm x := by
   simp [norm_apply]
 
-/-- **`Lᵛ(n)` is even exactly when the level of `L` divides `n`**: both say that
-`n · B(x, x) ∈ 2ℤ` for every `x ∈ Lᵛ`. -/
+/-- *$`L^v(n)` is even exactly when the level of {lean}`L` divides {lean}`n`*: both say that
+$`n \cdot B(x, x) \in 2\mathbb{Z}` for every $`x \in L^v`. -/
 theorem isEven_rescaledDual_iff : (L.rescaledDual n hn).IsEven ↔ L.level ∣ n := by
   rw [isEven_iff_forall_norm, ← Int.natCast_dvd_natCast, level_dvd_iff]
   constructor
@@ -106,8 +114,10 @@ theorem isEven_rescaledDual_iff : (L.rescaledDual n hn).IsEven ↔ L.level ∣ n
     obtain ⟨z, hz⟩ := h x (by simpa using x.property)
     exact ⟨z, by rwa [rescaledDual_norm, ← Int.cast_natCast]⟩
 
-/-- **If `#A_L = n^r`, `r` the rank, then `Lᵛ(n)` is unimodular.** In that case `L = nLᵛ`, so a
-vector pairing integrally with `Lᵛ` under `n · B` pairs integrally with `L` under `B`. -/
+/-- *If $`\#A_L = n^r`, $`r` the rank, then $`L^v(n)` is unimodular.* In that case $`L = n L^v`, so
+a vector pairing integrally with $`L^v` under $`n \cdot B` pairs integrally with {lean}`L` under
+$`B`.
+-/
 theorem isUnimodular_rescaledDual (hcard : Nat.card L.DiscriminantGroup = n ^ finrank ℚ V) :
     (L.rescaledDual n hn).IsUnimodular := by
   rw [isUnimodular_iff_dualCarrier_le, rescaledDual_carrier]
@@ -120,33 +130,34 @@ theorem isUnimodular_rescaledDual (hcard : Nat.card L.DiscriminantGroup = n ^ fi
   rw [rescaledDual_form, LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul] at h
   rwa [map_nsmul, nsmul_eq_mul]
 
-/-- For `n ≠ 0`, the rescaled dual `Lᵛ(n)` has the positive index of inertia of `L`. -/
+/-- For $`n \ne 0`, the rescaled dual $`L^v(n)` has the positive index of inertia of {lean}`L`. -/
 theorem sigPos_rescaledDual (hn0 : n ≠ 0) : (L.rescaledDual n hn).sigPos = L.sigPos := by
   rw [← sigPos_smul_of_pos (Int.natCast_pos.mpr (Nat.pos_of_ne_zero hn0)) L]
   simp only [IntegralLattice.sigPos, rescaledDual_form, smul_form, Int.cast_natCast]
 
-/-- For `n ≠ 0`, the rescaled dual `Lᵛ(n)` has the negative index of inertia of `L`. -/
+/-- For $`n \ne 0`, the rescaled dual $`L^v(n)` has the negative index of inertia of {lean}`L`. -/
 theorem sigNeg_rescaledDual (hn0 : n ≠ 0) : (L.rescaledDual n hn).sigNeg = L.sigNeg := by
   rw [← sigNeg_smul_of_pos (Int.natCast_pos.mpr (Nat.pos_of_ne_zero hn0)) L]
   simp only [IntegralLattice.sigNeg, rescaledDual_form, smul_form, Int.cast_natCast]
 
-/-- For `n ≠ 0`, the rescaled dual `Lᵛ(n)` has the null index of `L`. -/
+/-- For $`n \ne 0`, the rescaled dual $`L^v(n)` has the null index of {lean}`L`. -/
 theorem sigNull_rescaledDual (hn0 : n ≠ 0) : (L.rescaledDual n hn).sigNull = L.sigNull := by
   have h : (L.rescaledDual n hn).radical = ((n : ℤ) • L).radical := by
     ext x
     simp only [mem_radical_iff, rescaledDual_form, smul_form, Int.cast_natCast]
   rw [sigNull, h, ← sigNull, sigNull_smul (Int.natCast_ne_zero.mpr hn0)]
 
-/-- For `n ≠ 0`, the rescaled dual `Lᵛ(n)` has the signature of `L`. -/
+/-- For $`n \ne 0`, the rescaled dual $`L^v(n)` has the signature of {lean}`L`. -/
 theorem signature_rescaledDual (hn0 : n ≠ 0) :
     (L.rescaledDual n hn).signature = L.signature := by
   rw [signature, sigPos_rescaledDual L n hn hn0, sigNull_rescaledDual L n hn hn0,
     sigNeg_rescaledDual L n hn hn0, signature]
 
 omit hn in
-/-- **Milgram's congruence at the boundary `L = nLᵛ`.** If the level of `L` divides `n` and the
-discriminant group has order `n^r`, `r` the rank, then `t₊ − t₋ ≡ 0 (mod 8)`: the rescaled dual
-`Lᵛ(n)` is an even unimodular lattice with the signature of `L`. -/
+/-- *Milgram's congruence at the boundary $`L = n L^v`.* If the level of {lean}`L` divides {lean}`n`
+and the discriminant group has order $`n^r`, $`r` the rank, then
+$`t_+ - t_- \equiv 0 (\operatorname{mod}(8))`: the rescaled dual $`L^v(n)` is an even unimodular
+lattice with the signature of {lean}`L`. -/
 theorem eight_dvd_sigPos_sub_sigNeg_of_natCard_eq_pow_finrank (hlev : L.level ∣ n)
     (hcard : Nat.card L.DiscriminantGroup = n ^ finrank ℚ V) :
     (8 : ℤ) ∣ L.sigPos - L.sigNeg := by

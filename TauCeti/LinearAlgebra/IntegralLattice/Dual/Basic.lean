@@ -8,52 +8,61 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of integral lattices
 
-For an integral lattice `L` in a rational vector space with nondegenerate form, its dual carrier
+For an integral lattice $`L` in a rational vector space with nondegenerate form, its dual carrier
 is the submodule
 
-```text
+```
 Lᵛ = {x | B(x, y) ∈ ℤ for every y ∈ L}.
 ```
 
-This file keeps the dual as a submodule of the same rational ambient space.  It is not packaged as
-an `IntegralLattice`: the restriction of the form to `Lᵛ` need not be integral.  For example,
-the dual of the rank-one lattice of Gram matrix `(2)` has Gram matrix `(1 / 2)`.
+This file keeps the dual as a submodule of the same rational ambient space. It is not packaged as an
+{forward_lean (ns := TauCeti.IntegralLattice.Isometry)}`IntegralLattice`: the restriction of the
+form to $`L^v` need not be integral. For example, the dual of the rank-one lattice of Gram matrix
+$`(2)` has Gram matrix $`(1 / 2)`.
 
 Mathlib proves that the dual of the integral span of a rational basis is the integral span of the
-bilinear dual basis.  Applying that result to the basis supplied by `Submodule.IsLattice` proves
-that `Lᵛ` is again a full lattice.  It also identifies the natural pairing map
-`Lᵛ → Module.Dual ℤ L` as an equivalence and proves reflexivity `(Lᵛ)ᵛ = L`.
+bilinear dual basis. Applying that result to the basis supplied by {name}`Submodule.IsLattice`
+proves that $`L^v` is again a full lattice. It also identifies the natural pairing map
+{forward_lean (ns := TauCeti.IntegralLattice)}`∀ {V : Type} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V), L.dualCarrier →ₗ[ℤ] Module.Dual ℤ L`
+as an equivalence and proves reflexivity $`(L^v)^v = L`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.dualCarrier`: the dual lattice as a submodule of the common ambient
-  rational vector space.
-* `TauCeti.IntegralLattice.le_dualCarrier`: the inclusion `L.carrier ≤ L.dualCarrier`.
-* `TauCeti.IntegralLattice.instIsFullLatticeDualCarrier`: the dual carrier is a full lattice.
-* `TauCeti.IntegralLattice.finrank_dualCarrier`: the dual carrier has the same rank as the ambient
-  rational space.
-* `TauCeti.IntegralLattice.dualPairing`: the pairing of a dual-lattice vector with a lattice vector,
-  valued in `ℤ`.
-* `TauCeti.IntegralLattice.dualPairingEquiv`: the perfect integral pairing
-  `Lᵛ ≃ Module.Dual ℤ L`.
-* `TauCeti.IntegralLattice.dualBasisElem`: embedding of a bilinear dual-basis vector into the dual
-  carrier.
-* `TauCeti.IntegralLattice.dualCarrierBasis`: the dual basis of `L.dualCarrier` corresponding to a
-  chosen basis of `L.carrier`.
-* `TauCeti.IntegralLattice.dualSubmodule_flip_dualCarrier`: double duality with `form.flip`.
-* `TauCeti.IntegralLattice.dualSubmodule_dualCarrier`: dualizing twice recovers `L`.
-* `TauCeti.IntegralLattice.Isometry.map_dualCarrier_ambientEquiv`: an isometry maps the dual
-  carrier onto the dual carrier.
-* `TauCeti.IntegralLattice.Isometry.dualCarrierEquiv`: transport of dual carriers by an isometry.
+* {forward}`TauCeti.IntegralLattice.dualCarrier`: the dual lattice as a submodule of the common
+  ambient rational vector space.
+* {forward}`TauCeti.IntegralLattice.le_dualCarrier`: the inclusion
+  {forward_lean (ns := TauCeti.IntegralLattice)}`∀ {V : Type} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V), L.carrier ≤ L.dualCarrier`.
+* {forward}`TauCeti.IntegralLattice.instIsFullLatticeDualCarrier`: the dual carrier is a full
+  lattice.
+* {forward}`TauCeti.IntegralLattice.finrank_dualCarrier`: the dual carrier has the same rank as the
+  ambient rational space.
+* {forward}`TauCeti.IntegralLattice.dualPairing`: the pairing of a dual-lattice vector with a
+  lattice vector, valued in $`\mathbb{Z}`.
+* {forward}`TauCeti.IntegralLattice.dualPairingEquiv`: the perfect integral pairing
+  {forward_lean (ns := TauCeti.IntegralLattice)}`∀ {V : Type} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V) [L.IsNondegenerate], L.dualCarrier ≃ₗ[ℤ] Module.Dual ℤ L`.
+* {forward}`TauCeti.IntegralLattice.dualBasisElem`: embedding of a bilinear dual-basis vector into
+  the dual carrier.
+* {forward}`TauCeti.IntegralLattice.dualCarrierBasis`: the dual basis of $`L^v`
+  corresponding to a chosen basis of $`L`.
+* {forward}`TauCeti.IntegralLattice.dualSubmodule_flip_dualCarrier`: double duality with
+  {name}`LinearMap.flip` of {name}`TauCeti.IntegralLattice.form`.
+* {forward}`TauCeti.IntegralLattice.dualSubmodule_dualCarrier`: dualizing twice recovers $`L`.
+* {forward}`TauCeti.IntegralLattice.Isometry.map_dualCarrier_ambientEquiv`: an isometry maps the
+  dual carrier onto the dual carrier.
+* {forward}`TauCeti.IntegralLattice.Isometry.dualCarrierEquiv`: transport of dual carriers by an
+  isometry.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -68,8 +77,8 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 namespace IntegralLattice
 
-/-- The dual carrier of an integral lattice:
-`x` belongs to it exactly when `L.form x y` is integral for every `y ∈ L`. -/
+/-- The dual carrier of an integral lattice: $`x` belongs to it exactly when {lean}`L.form` applied
+to $`x` and $`y` is integral for every $`y \in L`. -/
 abbrev dualCarrier (L : IntegralLattice V) : Submodule ℤ V :=
   L.form.dualSubmodule L.carrier
 
@@ -79,7 +88,7 @@ theorem le_dualCarrier (L : IntegralLattice V) : L.carrier ≤ L.dualCarrier :=
 
 open Classical in
 /-- The dual carrier is the integral span of the bilinear dual basis to the rational basis
-extending any `ℤ`-basis of the carrier. -/
+extending any $`\mathbb{Z}`-basis of the carrier. -/
 theorem dualCarrier_eq_span_dualBasis (L : IntegralLattice V) [L.IsNondegenerate]
     {ι : Type*} [Finite ι] (b : Basis ι ℤ L.carrier) :
     L.dualCarrier = Submodule.span ℤ
@@ -107,25 +116,25 @@ theorem finrank_dualCarrier (L : IntegralLattice V) [L.IsNondegenerate] :
     Module.finrank ℤ L.dualCarrier = Module.finrank ℚ V :=
   Submodule.finrank_eq_finrank ℚ L.dualCarrier Submodule.IsFullLattice.span_eq_top
 
-/-- The pairing of a dual-lattice vector with a lattice vector, valued in `ℤ`. -/
+/-- The pairing of a dual-lattice vector with a lattice vector, valued in $`\mathbb{Z}`. -/
 noncomputable def dualPairing (L : IntegralLattice V) :
     L.dualCarrier →ₗ[ℤ] Module.Dual ℤ L :=
   L.form.dualSubmoduleToDual L.carrier
 
-/-- The integral dual pairing becomes the ambient rational form after casting to `ℚ`. -/
+/-- The integral dual pairing becomes the ambient rational form after casting to $`\mathbb{Q}`. -/
 @[simp]
 theorem dualPairing_cast (L : IntegralLattice V) (x : L.dualCarrier) (y : L) :
     (L.dualPairing x y : ℚ) = L.form x y := by
   rw [dualPairing, LinearMap.BilinForm.dualSubmoduleToDual_apply_apply]
   simpa using L.form.dualSubmodulePairing_spec x y
 
-/-- The pairing with the carrier is perfect: every integral functional on `L` is represented by a
-unique vector of `Lᵛ`. -/
+/-- The pairing with the carrier is perfect: every integral functional on {lean}`L` is represented
+by a unique vector of $`L^v`. -/
 noncomputable def dualPairingEquiv (L : IntegralLattice V) [L.IsNondegenerate] :
     L.dualCarrier ≃ₗ[ℤ] Module.Dual ℤ L :=
   LinearMap.BilinForm.dualSubmoduleEquivDual L.form L.form_nondegenerate L.carrier
 
-/-- The perfect pairing equivalence has `dualPairing` as its underlying linear map. -/
+/-- The perfect pairing equivalence has {name}`dualPairing` as its underlying linear map. -/
 @[simp]
 theorem dualPairingEquiv_toLinearMap (L : IntegralLattice V) [L.IsNondegenerate] :
     L.dualPairingEquiv.toLinearMap = L.dualPairing := by
@@ -133,7 +142,8 @@ theorem dualPairingEquiv_toLinearMap (L : IntegralLattice V) [L.IsNondegenerate]
   intro x
   exact LinearMap.BilinForm.dualSubmoduleEquivDual_apply L.form L.form_nondegenerate L.carrier x
 
-/-- The perfect pairing equivalence agrees with the ambient rational form after casting to `ℚ`. -/
+/-- The perfect pairing equivalence agrees with the ambient rational form after casting to
+$`\mathbb{Q}`. -/
 @[simp]
 theorem dualPairingEquiv_cast (L : IntegralLattice V) [L.IsNondegenerate]
     (x : L.dualCarrier) (y : L) :
@@ -153,7 +163,7 @@ noncomputable def dualBasisElem (L : IntegralLattice V) [L.IsNondegenerate]
     exact Submodule.subset_span (Set.mem_range_self i)⟩
 
 open Classical in
-/-- The underlying rational vector of `dualBasisElem` is the corresponding vector of the
+/-- The underlying rational vector of {name}`dualBasisElem` is the corresponding vector of the
 bilinear dual basis. -/
 @[simp]
 theorem coe_dualBasisElem (L : IntegralLattice V) [L.IsNondegenerate]
@@ -185,15 +195,15 @@ theorem dualPairingEquiv_dualBasisElem (L : IntegralLattice V) [L.IsNondegenerat
       split_ifs <;> simp_all
 
 open Classical in
-/-- The basis of the dual carrier corresponding to a `ℤ`-basis of `L.carrier`. -/
+/-- The basis of the dual carrier corresponding to a $`\mathbb{Z}`-basis of {lean}`L.carrier`. -/
 noncomputable def dualCarrierBasis (L : IntegralLattice V) [L.IsNondegenerate]
     {ι : Type*} [Finite ι] (b : Basis ι ℤ L.carrier) :
     Basis ι ℤ L.dualCarrier :=
   b.dualBasis.map L.dualPairingEquiv.symm
 
 open Classical in
-/-- The basis of the dual carrier corresponding to a `ℤ`-basis `b` consists of the ambient
-bilinear dual-basis vectors. -/
+/-- The basis of the dual carrier corresponding to a $`\mathbb{Z}`-basis {lean}`b` consists of the
+ambient bilinear dual-basis vectors. -/
 @[simp]
 theorem dualCarrierBasis_apply (L : IntegralLattice V) [L.IsNondegenerate]
     {ι : Type*} [Finite ι] (b : Basis ι ℤ L.carrier) (i : ι) :

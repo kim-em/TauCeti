@@ -6,35 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.ZeroSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fundamental weights and shortest coset representatives of `Aₙ`
+# Fundamental weights and shortest coset representatives of $`A_n`
 
-For `0 ≤ k ≤ n + 1`, the discriminant class `[k] = k ω₁` of `typeARootLattice n` has minimum
-squared norm `k (n + 1 - k) / (n + 1)`, attained in the zero-sum hyperplane by the vector with
-`1 - k / (n + 1)` in the first `k` positions and `-k / (n + 1)` in the remaining positions. Reading
-its partial sums expands that vector in the Bourbaki simple roots `αⱼ = eⱼ - eⱼ₊₁` with `j`-th
-coordinate `min (j + 1) k - k (j + 1) / (n + 1)`.
+For $`0 \le k \le n + 1`, the discriminant class $`[k] = k \omega_1` of
+{forward_lean (ns := TauCeti.IntegralLattice)}`typeARootLattice n` has minimum squared norm
+$`k(n + 1 - k) / (n + 1)`, attained in the zero-sum hyperplane by the vector with $`1 - k / (n + 1)`
+in the first $`k` positions and $`-k / (n + 1)` in the remaining positions. Reading its partial sums
+expands that vector in the Bourbaki simple roots $`\alpha_j = e_j - e_{j+1}` with $`j`-th coordinate
+$`\min(j + 1, k) - k(j + 1) / (n + 1)`.
 
-This file defines the computable vector `TauCeti.IntegralLattice.typeACosetRepresentative` on
-`Fin n → ℚ`. For arbitrary `k : ℕ` it lies in the dual carrier and represents `k ω₁`; for
-`k ≤ n + 1` it is the shortest representative of `[k]` (the Bourbaki fundamental weight `ϖₖ` for
-`1 ≤ k ≤ n`, and `0` for `k = 0` and `k = n + 1`), with inner products `min j k - j k / (n + 1)`.
+This file defines the computable vector {forward}`TauCeti.IntegralLattice.typeACosetRepresentative`
+on {forward_lean}`Fin n → ℚ`. For arbitrary $`k : \mathbb{N}` it lies in the dual carrier and
+represents $`k \omega_1`; for $`k \le n + 1` it is the shortest representative of $`[k]` (the
+Bourbaki fundamental weight $`\varpi_k` for $`1 \le k \le n`, and $`0` for $`k = 0` and
+$`k = n + 1`), with inner products $`\min(j, k) - j k / (n + 1)`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.typeACosetRepresentative` and `typeACosetRepresentativeDual`: computable
-  simple-root coordinates and bundled dual-carrier representative of `[k] = k ω₁`, with
-  `mk_typeACosetRepresentativeDual` and classical zero-sum coordinate formula
-  `typeAIsometryZeroSumLattice_typeACosetRepresentative_apply`.
-* `TauCeti.IntegralLattice.form_typeACosetRepresentative_typeASimpleRoot`,
-  `form_typeACosetRepresentative`, and `form_typeACosetRepresentative_self`: simple-root pairings,
-  inner products, and squared norms for `k ≤ n + 1`.
+* {forward}`TauCeti.IntegralLattice.typeACosetRepresentative` and
+  {forward (full := TauCeti.IntegralLattice.typeACosetRepresentativeDual)}`typeACosetRepresentativeDual`:
+  computable simple-root coordinates and bundled dual-carrier representative of $`[k] = k \omega_1`,
+  with
+  {forward (full := TauCeti.IntegralLattice.mk_typeACosetRepresentativeDual)}`mk_typeACosetRepresentativeDual`
+  and classical zero-sum coordinate formula
+  {forward (full := TauCeti.IntegralLattice.typeAIsometryZeroSumLattice_typeACosetRepresentative_apply)}`typeAIsometryZeroSumLattice_typeACosetRepresentative_apply`.
+* {forward}`TauCeti.IntegralLattice.form_typeACosetRepresentative_typeASimpleRoot`,
+  {forward (full := TauCeti.IntegralLattice.form_typeACosetRepresentative)}`form_typeACosetRepresentative`,
+  and
+  {forward (full := TauCeti.IntegralLattice.form_typeACosetRepresentative_self)}`form_typeACosetRepresentative_self`:
+  simple-root pairings, inner products, and squared norms for $`k \le n + 1`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4
   §6.1 and Chapter 16 §1.
 -/
 
@@ -46,24 +56,25 @@ open Finset Matrix
 
 variable {n : ℕ}
 
-/-- **The canonical coset representative of `[k] = k ω₁` in `Aₙ`** in Bourbaki simple-root
-coordinates.  For arbitrary `k : ℕ` it lies in the dual carrier and represents `k ω₁`; for
-`k ≤ n + 1` it is the shortest representative of `[k]` (the `k`-th Bourbaki fundamental weight `ϖₖ`
-for `1 ≤ k ≤ n`, and `0` for `k = 0` and `k = n + 1`). -/
+/-- *The canonical coset representative of $`[k] = k \omega_1` in $`A_n`* in Bourbaki simple-root
+coordinates. For arbitrary $`k : \mathbb{N}` it lies in the dual carrier and represents
+$`k \omega_1`; for $`k \le n + 1` it is the shortest representative of $`[k]` (the {lean}`k`-th
+Bourbaki fundamental weight $`\varpi_k` for $`1 \le k \le n`, and $`0` for $`k = 0` and
+$`k = n + 1`). -/
 def typeACosetRepresentative (n k : ℕ) : Fin n → ℚ :=
   fun j ↦ ((min (j.val + 1) k : ℕ) : ℚ) - (k : ℚ) * (j.val + 1) / (n + 1)
 
-/-- Each simple-root coordinate of `typeACosetRepresentative n k` is
-`min (j + 1) k - k (j + 1) / (n + 1)`. -/
+/-- Each simple-root coordinate of {lean}`typeACosetRepresentative n k` is
+$`\min(j + 1, k) - k(j + 1) / (n + 1)`. -/
 @[simp] theorem typeACosetRepresentative_apply (n k : ℕ) (j : Fin n) :
     typeACosetRepresentative n k j =
       ((min (j.val + 1) k : ℕ) : ℚ) - (k : ℚ) * (j.val + 1) / (n + 1) := (rfl)
 
-/-- At `k = 0` the coset representative is the zero vector. -/
+/-- At $`k = 0` the coset representative is the zero vector. -/
 @[simp] theorem typeACosetRepresentative_zero (n : ℕ) : typeACosetRepresentative n 0 = 0 := by
   ext j; simp [typeACosetRepresentative_apply]
 
-/-- At `k = 1` the coset representative is the first fundamental weight `ω₁`. -/
+/-- At $`k = 1` the coset representative is the first fundamental weight $`\omega_1`. -/
 theorem typeACosetRepresentative_one (n : ℕ) :
     typeACosetRepresentative n 1 = typeAFundamentalWeight n := by
   have hn : (n : ℚ) + 1 ≠ 0 := by positivity
@@ -72,7 +83,7 @@ theorem typeACosetRepresentative_one (n : ℕ) :
     Nat.min_eq_right (Nat.succ_le_succ (Nat.zero_le _))]
   push_cast; field_simp; ring
 
-/-- At `k = n + 1` the coset representative returns to the zero vector. -/
+/-- At $`k = n + 1` the coset representative returns to the zero vector. -/
 @[simp] theorem typeACosetRepresentative_add_one (n : ℕ) :
     typeACosetRepresentative n (n + 1) = 0 := by
   have hn : (n : ℚ) + 1 ≠ 0 := by positivity
@@ -80,7 +91,8 @@ theorem typeACosetRepresentative_one (n : ℕ) :
   rw [typeACosetRepresentative_apply, Pi.zero_apply, Nat.min_eq_left (Nat.le_succ_of_le j.isLt)]
   push_cast; field_simp; ring
 
-/-- **Every `typeACosetRepresentative n k` differs from `k ω₁` by a root-lattice vector.** -/
+/-- *Every {lean}`typeACosetRepresentative n k` differs from $`k \omega_1` by a root-lattice
+vector.* -/
 theorem typeACosetRepresentative_sub_nsmul_mem_carrier (n k : ℕ) :
     typeACosetRepresentative n k - k • typeAFundamentalWeight n ∈ (typeARootLattice n).carrier := by
   have hn : (n : ℚ) + 1 ≠ 0 := by positivity
@@ -90,21 +102,23 @@ theorem typeACosetRepresentative_sub_nsmul_mem_carrier (n k : ℕ) :
     typeAFundamentalWeight_apply]
   push_cast; field_simp; ring
 
-/-- Every `typeACosetRepresentative n k` belongs to the dual carrier of `typeARootLattice n`. -/
+/-- Every {lean}`typeACosetRepresentative n k` belongs to the dual carrier of
+{lean}`typeARootLattice n`. -/
 theorem typeACosetRepresentative_mem_dualCarrier (n k : ℕ) :
     typeACosetRepresentative n k ∈ (typeARootLattice n).dualCarrier := by
   simpa only [sub_add_cancel] using (typeARootLattice n).dualCarrier.add_mem
     ((typeARootLattice n).le_dualCarrier (typeACosetRepresentative_sub_nsmul_mem_carrier n k))
     ((typeARootLattice n).dualCarrier.nsmul_mem (typeAFundamentalWeight_mem_dualCarrier n) k)
 
-/-- `typeACosetRepresentative n k` bundled as an element of `(typeARootLattice n).dualCarrier`. -/
+/-- {lean}`typeACosetRepresentative n k` bundled as an element of
+{lean}`(typeARootLattice n).dualCarrier`. -/
 noncomputable def typeACosetRepresentativeDual (n k : ℕ) : (typeARootLattice n).dualCarrier :=
   ⟨typeACosetRepresentative n k, typeACosetRepresentative_mem_dualCarrier n k⟩
 
 @[simp] theorem coe_typeACosetRepresentativeDual (n k : ℕ) :
     (typeACosetRepresentativeDual n k : Fin n → ℚ) = typeACosetRepresentative n k := (rfl)
 
-/-- **`typeACosetRepresentativeDual n k` represents the discriminant class `k ω₁`.** -/
+/-- *{lean}`typeACosetRepresentativeDual n k` represents the discriminant class $`k \omega_1`.* -/
 @[simp] theorem mk_typeACosetRepresentativeDual (n k : ℕ) :
     (Submodule.Quotient.mk (typeACosetRepresentativeDual n k) :
         (typeARootLattice n).DiscriminantGroup) = k • typeAFundamentalWeightClass n := by
@@ -112,15 +126,16 @@ noncomputable def typeACosetRepresentativeDual (n k : ℕ) : (typeARootLattice n
     coe_typeACosetRepresentativeDual, natCast_zsmul]
   exact typeACosetRepresentative_sub_nsmul_mem_carrier n k
 
-/-- For `a : ZMod (n + 1)`, `typeACosetRepresentativeDual n a.val` represents
-`typeADiscriminantGroupEquiv n a`. -/
+/-- For {lean}`a : ZMod (n + 1)`, {lean}`typeACosetRepresentativeDual n a.val` represents
+{lean}`typeADiscriminantGroupEquiv n a`. -/
 theorem mk_typeACosetRepresentativeDual_val (a : ZMod (n + 1)) :
     (Submodule.Quotient.mk (typeACosetRepresentativeDual n a.val) :
         (typeARootLattice n).DiscriminantGroup) = typeADiscriminantGroupEquiv n a := by
   rw [typeADiscriminantGroupEquiv_apply, mk_typeACosetRepresentativeDual]
 
-/-- **Classical zero-sum coordinates of `typeACosetRepresentative`.**  For `k ≤ n + 1`,
-`typeAIsometryZeroSumLattice` carries `typeACosetRepresentative n k` to `[r < k] - k / (n + 1)`. -/
+/-- *Classical zero-sum coordinates of {name}`typeACosetRepresentative`.* For $`k \le n + 1`,
+{name}`typeAIsometryZeroSumLattice` carries {lean}`typeACosetRepresentative n k` to
+$`[r < k] - k / (n + 1)`. -/
 @[simp] theorem typeAIsometryZeroSumLattice_typeACosetRepresentative_apply {k : ℕ} (hk : k ≤ n + 1)
     (r : Fin (n + 1)) :
     (typeAIsometryZeroSumLattice n (typeACosetRepresentative n k) : Fin (n + 1) → ℚ) r =
@@ -151,8 +166,9 @@ theorem mk_typeACosetRepresentativeDual_val (a : ZMod (n + 1)) :
     ring
   exact congrFun key r
 
-/-- **Pairings with the Bourbaki simple roots.**  For `k ≤ n + 1`, `typeACosetRepresentative n k`
-pairs to `1` with `α_{k-1}` (when `1 ≤ k ≤ n`) and to `0` with every other simple root. -/
+/-- *Pairings with the Bourbaki simple roots.* For $`k \le n + 1`,
+{lean}`typeACosetRepresentative n k` pairs to $`1` with $`\alpha_{k-1}` (when $`1 \le k \le n`) and
+to $`0` with every other simple root. -/
 @[simp] theorem form_typeACosetRepresentative_typeASimpleRoot {k : ℕ} (hk : k ≤ n + 1) (i : Fin n) :
     (typeARootLattice n).form (typeACosetRepresentative n k) (typeASimpleRoot n i) =
       if i.val + 1 = k then 1 else 0 := by
@@ -165,8 +181,8 @@ pairs to `1` with `α_{k-1}` (when `1 ≤ k ≤ n`) and to `0` with every other 
     typeAIsometryZeroSumLattice_typeACosetRepresentative_apply hk, Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> first | (exfalso; omega) | ring
 
-/-- **Inner products of the `Aₙ` coset representatives**: `min j k - j k / (n + 1)` for
-`j, k ≤ n + 1`. -/
+/-- *Inner products of the $`A_n` coset representatives*: $`\min(j, k) - j k / (n + 1)` for
+$`j, k \le n + 1`. -/
 theorem form_typeACosetRepresentative {j k : ℕ} (hj : j ≤ n + 1) (hk : k ≤ n + 1) :
     (typeARootLattice n).form (typeACosetRepresentative n j) (typeACosetRepresentative n k) =
       ((min j k : ℕ) : ℚ) - (j : ℚ) * k / (n + 1) := by
@@ -189,7 +205,8 @@ theorem form_typeACosetRepresentative {j k : ℕ} (hj : j ≤ n + 1) (hk : k ≤
     Nat.cast_add, Nat.cast_one]
   field_simp; ring
 
-/-- **Squared norm of `typeACosetRepresentative`**: `k (n + 1 - k) / (n + 1)` for `k ≤ n + 1`. -/
+/-- *Squared norm of {name}`typeACosetRepresentative`*: $`k(n + 1 - k) / (n + 1)` for
+$`k \le n + 1`. -/
 @[simp] theorem form_typeACosetRepresentative_self {k : ℕ} (hk : k ≤ n + 1) :
     (typeARootLattice n).form (typeACosetRepresentative n k) (typeACosetRepresentative n k) =
       (k : ℚ) * (n + 1 - k) / (n + 1) := by

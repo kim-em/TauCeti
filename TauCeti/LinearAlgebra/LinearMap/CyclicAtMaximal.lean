@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso true
+
 /-!
 # Nonzero linear maps from modules cyclic at every maximal ideal
 

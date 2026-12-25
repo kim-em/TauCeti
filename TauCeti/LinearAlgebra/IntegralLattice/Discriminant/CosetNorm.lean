@@ -7,37 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of the vectors in a discriminant class
 
-A discriminant class `c ∈ A_L = Lᵛ / L` is a coset of `L` inside the dual lattice, and its norms
-are the values `⟨y, y⟩` for `y ∈ Lᵛ` with `y + L = c`.  For an even lattice these norms all agree
-modulo `2`: translating `y` by `l ∈ L` adds `2⟨y, l⟩ + ⟨l, l⟩`, and both terms are even integers.
-Equivalently, the half-norm `q_L(c) = ⟨y, y⟩ / 2 mod ℤ` is well defined.
+A discriminant class $`c \in A_L = L^v / L` is a coset of $`L` inside the dual lattice, and its
+norms are the values $`\langle y, y\rangle` for $`y \in L^v` with $`y + L = c`. For an even lattice
+these norms all agree modulo $`2`: translating $`y` by $`l \in L` adds
+$`2\langle y, l\rangle + \langle l, l\rangle`, and both terms are even integers. Equivalently, the
+half-norm $`q_L(c) = \langle y, y\rangle / 2 \bmod \mathbb{Z}` is well defined.
 
 When the form is moreover positive semidefinite, the norms of a class are nonnegative, so a
-representative of norm less than `2` is already shortest in its class: every other norm differs
-from it by an even integer and cannot drop below zero.  This determines the minimum norms `4/3`
-and `3/2` of the minuscule classes of `E₆` and `E₇`.
+representative of norm less than $`2` is already shortest in its class: every other norm differs
+from it by an even integer and cannot drop below zero.  This determines the minimum norms $`4/3`
+and $`3/2` of the minuscule classes of $`E_6` and $`E_7`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IsEven.exists_form_self_eq_add_two_mul`: two dual vectors in one
+* {forward}`TauCeti.IntegralLattice.IsEven.exists_form_self_eq_add_two_mul`: two dual vectors in one
   discriminant class of an even lattice have norms differing by an even integer.
-* `TauCeti.IntegralLattice.IsPosSemidef.isLeast_form_self_zero`: the zero class of a positive
-  semidefinite lattice has minimum norm `0`.
-* `TauCeti.IntegralLattice.IsPosSemidef.isLeast_form_self_of_form_self_lt_two`: in an even
-  positive semidefinite lattice, a dual vector of norm less than `2` has the least norm in its
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.isLeast_form_self_zero`: the zero class of a
+  positive semidefinite lattice has minimum norm $`0`.
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.isLeast_form_self_of_form_self_lt_two`: in an even
+  positive semidefinite lattice, a dual vector of norm less than $`2` has the least norm in its
   discriminant class.
-* `TauCeti.IntegralLattice.Isometry.setOf_form_self_discriminantGroupEquiv`: an isometry of
+* {forward}`TauCeti.IntegralLattice.Isometry.setOf_form_self_discriminantGroupEquiv`: an isometry of
   lattices carries each discriminant class to a class with the same norms, so coset minima
   computed in one model of a lattice transfer to every isometric model
-  (`TauCeti.IntegralLattice.Isometry.isLeast_form_self_iff_of_discriminantGroupEquiv_eq`).
+  ({forward}`TauCeti.IntegralLattice.Isometry.isLeast_form_self_iff_of_discriminantGroupEquiv_eq`).
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §§6--8.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §§6--8.
 -/
 
 public section
@@ -50,8 +54,9 @@ namespace IntegralLattice
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
-/-- **The norms in a discriminant class of an even lattice agree modulo `2`**: if two dual vectors
-`x` and `y` have the same discriminant class, then `⟨y, y⟩ = ⟨x, x⟩ + 2k` for an integer `k`. -/
+/-- *The norms in a discriminant class of an even lattice agree modulo $`2`*: if two dual vectors
+{lean}`x` and {lean}`y` have the same discriminant class, then
+$`\langle y, y\rangle = \langle x, x\rangle + 2k` for an integer $`k`. -/
 theorem IsEven.exists_form_self_eq_add_two_mul (hL : L.IsEven) {x y : L.dualCarrier}
     (h : (Submodule.Quotient.mk x : L.DiscriminantGroup) = Submodule.Quotient.mk y) :
     ∃ k : ℤ, L.form y y = L.form x x + 2 * k := by
@@ -62,7 +67,7 @@ theorem IsEven.exists_form_self_eq_add_two_mul (hL : L.IsEven) {x y : L.dualCarr
   rw [zsmul_eq_mul, mul_one] at hk
   exact ⟨-k, by push_cast; linarith⟩
 
-/-- **The zero discriminant class of a positive semidefinite lattice has minimum norm `0`**,
+/-- *The zero discriminant class of a positive semidefinite lattice has minimum norm $`0`*,
 attained by the zero vector. -/
 theorem IsPosSemidef.isLeast_form_self_zero (hP : L.IsPosSemidef) :
     IsLeast {q : ℚ | ∃ y : L.dualCarrier,
@@ -71,10 +76,10 @@ theorem IsPosSemidef.isLeast_form_self_zero (hP : L.IsPosSemidef) :
   rintro q ⟨y, -, rfl⟩
   exact L.isPosSemidef_iff.mp hP y
 
-/-- **A dual vector of norm less than `2` is shortest in its discriminant class.**  In an even
-positive semidefinite lattice the norms of the class `c = x + L` are the numbers
-`⟨x, x⟩ + 2k ≥ 0` with `k : ℤ`; when `⟨x, x⟩ < 2` this forces `k ≥ 0`, so `⟨x, x⟩` is the least
-norm of a dual vector in `c`. -/
+/-- *A dual vector of norm less than $`2` is shortest in its discriminant class.* In an even
+positive semidefinite lattice the norms of the class $`c = x + L` are the numbers
+$`\langle x, x\rangle + 2k \ge 0` with $`k : \mathbb{Z}`; when $`\langle x, x\rangle < 2` this
+forces $`k \ge 0`, so $`\langle x, x\rangle` is the least norm of a dual vector in {lean}`c`. -/
 theorem IsPosSemidef.isLeast_form_self_of_form_self_lt_two (hP : L.IsPosSemidef)
     (hL : L.IsEven) {x : L.dualCarrier} {c : L.DiscriminantGroup}
     (hx : Submodule.Quotient.mk x = c) (hlt : L.form x x < 2) :
@@ -90,8 +95,8 @@ theorem IsPosSemidef.isLeast_form_self_of_form_self_lt_two (hP : L.IsPosSemidef)
   have hk0 : (0 : ℚ) ≤ k := by exact_mod_cast (show (0 : ℤ) ≤ k by omega)
   linarith
 
-/-- **Isometries preserve the norms of a discriminant class**: the dual vectors in the class
-`e.discriminantGroupEquiv c` have exactly the norms of the dual vectors in `c`. -/
+/-- *Isometries preserve the norms of a discriminant class*: the dual vectors in the class
+{lean}`e.discriminantGroupEquiv c` have exactly the norms of the dual vectors in {lean}`c`. -/
 theorem Isometry.setOf_form_self_discriminantGroupEquiv {W : Type v} [AddCommGroup W]
     [Module ℚ W] {M : IntegralLattice W} (e : Isometry L M) (c : L.DiscriminantGroup) :
     {q : ℚ | ∃ y : M.dualCarrier,
@@ -107,8 +112,9 @@ theorem Isometry.setOf_form_self_discriminantGroupEquiv {W : Type v} [AddCommGro
     exact ⟨e.dualCarrierEquiv x, (discriminantGroupEquiv_mk e x).symm,
       by rw [coe_dualCarrierEquiv_apply, e.map_app]⟩
 
-/-- **Coset minima transfer along isometries**: if an isometry `e` carries the class `c` to `d`,
-then `r` is the least norm of a dual vector in `d` exactly when it is the least norm in `c`. -/
+/-- *Coset minima transfer along isometries*: if an isometry {lean}`e` carries the class {lean}`c`
+to {lean}`d`, then {lean}`r` is the least norm of a dual vector in {lean}`d` exactly when it is the
+least norm in {lean}`c`. -/
 theorem Isometry.isLeast_form_self_iff_of_discriminantGroupEquiv_eq {W : Type v}
     [AddCommGroup W] [Module ℚ W] {M : IntegralLattice W} (e : Isometry L M)
     {c : L.DiscriminantGroup} {d : M.DiscriminantGroup} (h : e.discriminantGroupEquiv c = d)

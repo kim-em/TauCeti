@@ -7,34 +7,38 @@ module
 
 public import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-inverses of linear maps of semisimple modules
 
-A **pseudo-inverse** of a linear map `f` is a linear map `g` in the opposite direction with
-`f ∘ g ∘ f = f`. Every linear map between semisimple modules has one, in particular every linear
-map of vector spaces over a division ring: the corestriction of `f` to its range splits because
-`ker f` has a complement, and a section of it extends to the whole target because the range of
-`f` has a complement.
+A *pseudo-inverse* of a linear map $`f` is a linear map $`g` in the opposite direction with
+$`f \circ g \circ f = f`. Every linear map between semisimple modules has one, in particular every
+linear map of vector spaces over a division ring: the corestriction of $`f` to its range splits
+because $`\ker f` has a complement, and a section of it extends to the whole target because the
+range of $`f` has a complement.
 
-A pseudo-inverse concretely splits the exact sequence from `ker f` through the range of `f`:
-`1 - g ∘ f` takes values in `ker f` and fixes it. Additive functors preserve split exact
+A pseudo-inverse concretely splits the exact sequence from $`\ker f` through the range of $`f`:
+$`1 - g \circ f` takes values in $`\ker f` and fixes it. Additive functors preserve split exact
 sequences; in particular, extension of scalars carries this splitting along.
 
-The first splitting alone lifts any linear map `ι : V → N` through a linear map `f : M → N` whose
-kernel has a complement, such as any linear map out of a semisimple module, on the subspace of the
-vectors that `ι` sends into the range of `f` (`LinearMap.exists_comp_eq_comp_subtype_comap_range`).
+The first splitting alone lifts any linear map $`\iota : V \to N` through a linear map
+$`f : M \to N` whose kernel has a complement, such as any linear map out of a semisimple module, on
+the subspace of the vectors that $`\iota` sends into the range of $`f`
+({forward}`LinearMap.exists_comp_eq_comp_subtype_comap_range`).
 
-The second splitting alone factors a linear map `g : M → P` through a linear map `f : M → N` into
-a semisimple module as soon as `g` vanishes on the kernel of `f`
-(`LinearMap.exists_comp_eq_iff_ker_le_of_isSemisimpleModule`).
+The second splitting alone factors a linear map $`g : M \to P` through a linear map $`f : M \to N`
+into a semisimple module as soon as $`g` vanishes on the kernel of $`f`
+({forward}`LinearMap.exists_comp_eq_iff_ker_le_of_isSemisimpleModule`).
 -/
 
 public section
 
-/-- **Every linear map of semisimple modules has a pseudo-inverse**: a linear map `g` in the
-opposite direction with `f ∘ g ∘ f = f`. This applies in particular to linear maps of vector
-spaces over a division ring. -/
+/-- *Every linear map of semisimple modules has a pseudo-inverse*: a linear map $`g` in the opposite
+direction with $`f \circ g \circ f = f`. This applies in particular to linear maps of vector spaces
+over a division ring. -/
 theorem LinearMap.exists_comp_comp_eq_self {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [IsSemisimpleModule R M] [IsSemisimpleModule R N]
     (f : M →ₗ[R] N) : ∃ g : N →ₗ[R] M, f ∘ₗ g ∘ₗ f = f := by
@@ -47,18 +51,20 @@ theorem LinearMap.exists_comp_comp_eq_self {R M N : Type*} [Ring R] [AddCommGrou
     simpa using LinearMap.congr_fun hg (f.rangeRestrict x)
   simpa [hgx] using congrArg Subtype.val (LinearMap.congr_fun hs (f.rangeRestrict x))
 
-/-- A linear map `ι : V → N` lifts through a linear map `f : M → N` whose kernel has a complement,
-on the subspace `(range f).comap ι` of the vectors that `ι` sends into the range of `f`. Every
-submodule of a semisimple module has a complement (`exists_isCompl`), so this applies to every
-linear map out of a semisimple module, in particular out of a vector space over a division ring.
+/-- A linear map $`\iota : V \to N` lifts through a linear map $`f : M \to N` whose kernel has a
+complement, on the subspace {lean}`(LinearMap.range f).comap ι` of the vectors that {lean}`ι` sends
+into the range of {lean}`f`. Every submodule of a semisimple module has a complement
+({name}`exists_isCompl`), so this applies to every linear map out of a semisimple module, in
+particular out of a vector space over a division ring.
 
-As in the proof of Mathlib's `IsSemisimpleModule.lifting_property`, `f` maps a complement `C` of
-`ker f` isomorphically onto `range f`; the lift is the inverse of this isomorphism after
-`ι.submoduleComap (range f)`, the corestriction of `ι` to `range f` on that subspace. Mathlib's
-`LinearMap.kerComplementEquivRange` is this isomorphism over a ring, for an additive group `N`.
-Here the scalars need only form a semiring and `N` and `V` only additive monoids, so `V` may be,
-say, a cone over `ℝ≥0`: since `M` is an additive group, `C` is closed under negation, which makes
-`f` injective on `C`. -/
+As in the proof of Mathlib's {name}`IsSemisimpleModule.lifting_property`, {lean}`f` maps a
+complement $`C` of $`\ker f` isomorphically onto {lean}`LinearMap.range f`; the lift is the inverse
+of this isomorphism after {lean}`ι.submoduleComap (LinearMap.range f)`, the corestriction of
+{lean}`ι` to {lean}`LinearMap.range f` on that subspace. Mathlib's
+{name}`LinearMap.kerComplementEquivRange` is this isomorphism over a ring, for an additive group
+{lean}`N`. Here the scalars need only form a semiring and {lean}`N` and {lean}`V` only additive
+monoids, so {lean}`V` may be, say, a cone over $`\mathbb{R}\ge0`: since {lean}`M` is an additive
+group, $`C` is closed under negation, which makes {lean}`f` injective on $`C`. -/
 theorem LinearMap.exists_comp_eq_comp_subtype_comap_range {R M N V : Type*} [Semiring R]
     [AddCommGroup M] [Module R M] [AddCommMonoid N] [Module R N] [AddCommMonoid V] [Module R V]
     (f : M →ₗ[R] N) (hf : IsComplemented (ker f)) (ι : V →ₗ[R] N) :
@@ -98,11 +104,13 @@ theorem LinearMap.exists_comp_eq_comp_subtype_comap_range {R M N V : Type*} [Sem
       = (e (e.symm (ι.submoduleComap (range f) φ)) : N) := (he _).symm
     _ = ι φ := by rw [e.apply_symm_apply, submoduleComap_apply_coe]
 
-/-- A linear map `g : M → P` factors through a linear map `f : M → N` into a semisimple module, as
-`g = g' ∘ f`, exactly when it vanishes on the kernel of `f`: then `g` induces a linear map on the
-range of `f`, which extends to `N` because the range has a complement. This applies to all linear
-maps of vector spaces over a division ring. Nothing is asked of `M` or of `P`; the version
-`LinearMap.exists_comp_eq_iff_ker_le` asks instead that `P` be an injective module. -/
+/-- A linear map $`g : M \to P` factors through a linear map $`f : M \to N` into a semisimple
+module, as $`g = g' \circ f`, exactly when it vanishes on the kernel of {lean}`f`: then {lean}`g`
+induces a linear map on the range of {lean}`f`, which extends to {lean}`N` because the range has a
+complement. This applies to all linear maps of vector spaces over a division ring. Nothing is asked
+of {lean}`M` or of {lean}`P`; the version
+{name (scope := "TauCeti.Algebra.Module.Injective.Hom")}`LinearMap.exists_comp_eq_iff_ker_le` asks
+instead that {lean}`P` be an injective module. -/
 theorem LinearMap.exists_comp_eq_iff_ker_le_of_isSemisimpleModule {R M N P : Type*} [Ring R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
     [IsSemisimpleModule R N] (f : M →ₗ[R] N) (g : M →ₗ[R] P) :

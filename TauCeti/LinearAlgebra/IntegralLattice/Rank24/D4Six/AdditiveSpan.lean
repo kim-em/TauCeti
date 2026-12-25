@@ -8,33 +8,37 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.D4Six.Glue
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Glue.Decode
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Glue.Table
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The additive span of the printed `D₄⁶` glue words
+# The additive span of the printed $`D_4^6` glue words
 
-Conway and Sloane print the glue code of `D₄⁶` as `[111111]` and `[0(02332)]`, to be read
-`𝔽₄`-linearly. This file shows that the `𝔽₄`-linear reading is forced: the ordinary additive
-closure of the six printed words is a subgroup of order `32`, of index two in the glue subgroup
-`TauCeti.d4SixGlueSubgroup` of order `64`, and so it is not the glue code of the row.
+Conway and Sloane print the glue code of $`D_4^6` as $`[111111]` and $`[0(02332)]`, to be read
+$`\mathbb{F}_4`-linearly. This file shows that the $`\mathbb{F}_4`-linear reading is forced: the
+ordinary additive closure of the six printed words is a subgroup of order $`32`, of index two in the
+glue subgroup {name}`TauCeti.d4SixGlueSubgroup` of order $`64`, and so it is not the glue code of
+the row.
 
-The missing direction is detected by the first coordinate. The `D₄` glue alphabet is the Klein
-four-group with labels `0`, `1 = s`, `2 = v`, `3 = c`, and the labels `0` and `1` form a
-subgroup of index two. Every printed word has first label `0` or `1`, while `[222222]`, the
-`ω²`-multiple of `[111111]`, has first label `2`.
+The missing direction is detected by the first coordinate. The $`D_4` glue alphabet is the Klein
+four-group with labels $`0`, $`1 = s`, $`2 = v`, $`3 = c`, and the labels $`0` and $`1` form a
+subgroup of index two. Every printed word has first label $`0` or $`1`, while $`[222222]`, the
+$`\omega^2`-multiple of $`[111111]`, has first label $`2`.
 
-* `TauCeti.mem_closure_d4SixPrintedDigits_iff`: the additive closure of the printed words
-  consists of the words of the glue subgroup whose first label is `0` or `1`.
-* `TauCeti.natCard_closure_d4SixPrintedDigits`: it has order `32`.
-* `TauCeti.closure_d4SixPrintedDigits_lt_d4SixGlueSubgroup`: it is a proper subgroup of the
+* {forward}`TauCeti.mem_closure_d4SixPrintedDigits_iff`: the additive closure of the printed words
+  consists of the words of the glue subgroup whose first label is $`0` or $`1`.
+* {forward}`TauCeti.natCard_closure_d4SixPrintedDigits`: it has order $`32`.
+* {forward}`TauCeti.closure_d4SixPrintedDigits_lt_d4SixGlueSubgroup`: it is a proper subgroup of the
   glue subgroup.
-* `TauCeti.RootfulNiemeierType.closure_decodedWords_lt_glueSubgroup_d4Sixth`: in the table
-  `TauCeti.RootfulNiemeierType`, the additive closure of the decoded expanded patterns of the
-  row `D₄⁶` is a proper subgroup of its glue subgroup, which is generated with the `𝔽₄`-linear
-  span mode `TauCeti.GlueSpanMode.f4Linear`.
+* {forward}`TauCeti.RootfulNiemeierType.closure_decodedWords_lt_glueSubgroup_d4Sixth`: in the table
+  {name}`TauCeti.RootfulNiemeierType`, the additive closure of the decoded expanded patterns of the
+  row $`D_4^6` is a proper subgroup of its glue subgroup, which is generated with the
+  $`\mathbb{F}_4`-linear span mode {name}`TauCeti.GlueSpanMode.f4Linear`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §7, and Chapter 16, §1, Table 16.1.
 -/
 
@@ -44,9 +48,10 @@ namespace TauCeti
 
 open DynkinType
 
-/-! ### The vector bit of a `D₄` glue label -/
+/-! ### The vector bit of a $`D_4` glue label -/
 
-/-- The vector bit of a `D₄` glue class: `0` on the labels `0, 1` and `1` on the labels `2, 3`. -/
+/-- The vector bit of a $`D_4` glue class: $`0` on the labels $`0, 1` and $`1` on the labels
+$`2, 3`. -/
 private noncomputable def d4VectorBit : (D 4).glueAlphabet (isSimplyLaced_D 4) →+ ZMod 2 :=
   (AddMonoidHom.fst (ZMod 2) (ZMod 2)).comp
     (FiniteQuadraticModule.Isometry.ofEq
@@ -64,11 +69,11 @@ private theorem d4VectorBit_eq_zero_iff (x : (D 4).glueAlphabet (isSimplyLaced_D
 
 /-! ### The additive span of the printed words -/
 
-/-- The decoding of a digit word of `D₄⁶`. -/
+/-- The decoding of a digit word of $`D_4^6`. -/
 private abbrev d4SixDecode (d : Fin 6 → Fin 4) : d4SixGlueModule :=
   fun j ↦ (D 4).glueLabelEquiv (isSimplyLaced_D 4) (d j)
 
-/-- The vector bit of the first coordinate of a glue word of `D₄⁶`. -/
+/-- The vector bit of the first coordinate of a glue word of $`D_4^6`. -/
 private noncomputable def d4SixFirstVectorBit : d4SixGlueModule →+ ZMod 2 :=
   d4VectorBit.comp (Pi.evalAddMonoidHom _ 0)
 
@@ -80,7 +85,7 @@ private theorem d4SixFirstVectorBit_decode (d : Fin 6 → Fin 4) :
     d4SixFirstVectorBit (d4SixDecode d) = (((d 0).val / 2 : ℕ) : ZMod 2) :=
   d4VectorBit_glueLabelEquiv (d 0)
 
-/-- The word `[222222]`. -/
+/-- The word $`[222222]`. -/
 private abbrev d4SixAllVector : d4SixGlueModule := d4SixDecode ![2, 2, 2, 2, 2, 2]
 
 private theorem d4SixAllVector_add_self : d4SixAllVector + d4SixAllVector = 0 := by
@@ -107,9 +112,9 @@ private theorem d4SixGlueSubgroup_eq_sup :
   rw [d4SixGlueSubgroup_def, Set.image_insert_eq, Set.insert_eq, AddSubgroup.closure_union,
     ← AddSubgroup.zmultiples_eq_closure]
 
-/-- **The additive span of the printed `D₄⁶` glue words**: a glue word lies in the additive closure
-of `[111111]` and the five rotations of `[0(02332)]` exactly when it lies in the glue subgroup and
-its first label is `0` or `1`. -/
+/-- *The additive span of the printed $`D_4^6` glue words*: a glue word lies in the additive closure
+of $`[111111]` and the five rotations of $`[0(02332)]` exactly when it lies in the glue subgroup and
+its first label is $`0` or $`1`. -/
 theorem mem_closure_d4SixPrintedDigits_iff {w : d4SixGlueModule} :
     w ∈ AddSubgroup.closure
         ((fun d j ↦ (D 4).glueLabelEquiv (isSimplyLaced_D 4) (d j)) '' d4SixPrintedDigits) ↔
@@ -129,8 +134,8 @@ theorem mem_closure_d4SixPrintedDigits_iff {w : d4SixGlueModule} :
     beta_reduce
     rwa [Nat.cast_ofNat, mul_zsmul', two_zsmul, d4SixAllVector_add_self, zsmul_zero, zero_add]
 
-/-- **The additive span of the printed `D₄⁶` glue words has order `32`.** It has index two in the
-glue subgroup of order `64`, so the printed words must be read `𝔽₄`-linearly. -/
+/-- *The additive span of the printed $`D_4^6` glue words has order $`32`.* It has index two in the
+glue subgroup of order $`64`, so the printed words must be read $`\mathbb{F}_4`-linearly. -/
 theorem natCard_closure_d4SixPrintedDigits :
     Nat.card (AddSubgroup.closure
       ((fun d j ↦ (D 4).glueLabelEquiv (isSimplyLaced_D 4) (d j)) '' d4SixPrintedDigits)) = 32 := by
@@ -156,8 +161,8 @@ theorem natCard_closure_d4SixPrintedDigits :
     Nat.card_zmod] at hcard
   exact Nat.eq_of_mul_eq_mul_right two_pos hcard
 
-/-- **The additive span of the printed `D₄⁶` glue words is a proper subgroup of the glue
-subgroup.** -/
+/-- *The additive span of the printed $`D_4^6` glue words is a proper subgroup of the glue
+subgroup.* -/
 theorem closure_d4SixPrintedDigits_lt_d4SixGlueSubgroup :
     AddSubgroup.closure
         ((fun d j ↦ (D 4).glueLabelEquiv (isSimplyLaced_D 4) (d j)) '' d4SixPrintedDigits) <
@@ -167,14 +172,14 @@ theorem closure_d4SixPrintedDigits_lt_d4SixGlueSubgroup :
   rw [h, natCard_d4SixGlueSubgroup] at this
   omega
 
-/-! ### The span mode of the table row `D₄⁶` -/
+/-! ### The span mode of the table row $`D_4^6` -/
 
 namespace RootfulNiemeierType
 
-/-- The first component of the row `D₄⁶`. -/
+/-- The first component of the row $`D_4^6`. -/
 private abbrev d4SixthFirst : Fin d4Sixth.components.length := ⟨0, by decide⟩
 
-/-- The vector bit of the first coordinate of a glue word of the table row `D₄⁶`. -/
+/-- The vector bit of the first coordinate of a glue word of the table row $`D_4^6`. -/
 -- The first component type of the row computes to `D 4` from the exposed table data, so the
 -- `D₄` vector bit applies to the first coordinate.
 private noncomputable def d4SixthFirstVectorBit : d4Sixth.glueModule →+ ZMod 2 :=
@@ -185,7 +190,7 @@ private theorem d4SixthFirstVectorBit_apply (w : d4Sixth.glueModule) :
     d4SixthFirstVectorBit w = d4VectorBit (w d4SixthFirst) :=
   (rfl)
 
-/-- The first label of a glue word of the row `D₄⁶` is the first digit of its encoding. -/
+/-- The first label of a glue word of the row $`D_4^6` is the first digit of its encoding. -/
 private theorem val_glueLabelEquiv_symm_first (w : d4Sixth.glueModule) :
     (((D 4).glueLabelEquiv (isSimplyLaced_D 4)).symm (w d4SixthFirst)).val =
       (encodeGlueWord d4Sixth.componentType d4Sixth.isSimplyLaced_componentType w)[0]'
@@ -193,9 +198,9 @@ private theorem val_glueLabelEquiv_symm_first (w : d4Sixth.glueModule) :
   (getElem_encodeGlueWord d4Sixth.componentType d4Sixth.isSimplyLaced_componentType w
     d4SixthFirst).symm
 
-/-- **The row `D₄⁶` needs its `𝔽₄`-linear span mode**: the additive closure of the decoded
-expanded patterns `[111111]` and `[0(02332)]` is a proper subgroup of the glue subgroup of the
-row. -/
+/-- *The row $`D_4^6` needs its $`\mathbb{F}_4`-linear span mode*: the additive closure of the
+decoded expanded patterns $`[111111]` and $`[0(02332)]` is a proper subgroup of the glue subgroup of
+the row. -/
 theorem closure_decodedWords_lt_glueSubgroup_d4Sixth :
     AddSubgroup.closure (⋃ p ∈ d4Sixth.gluePatterns,
         p.decodedWords d4Sixth.componentType d4Sixth.isSimplyLaced_componentType) <

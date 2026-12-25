@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 public import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous splittings of surjective linear maps
@@ -28,8 +31,8 @@ contract a complex of vector spaces onto its cohomology.
 
 ## Main result
 
-* `LinearMap.IsHomogeneous.exists_rightInverse`: a surjective homogeneous map of degree
-  `r` onto a projective module has a homogeneous right inverse of degree `-r`.
+* {forward}`LinearMap.IsHomogeneous.exists_rightInverse`: a surjective homogeneous map of degree
+  $`r` onto a projective module has a homogeneous right inverse of degree $`-r`.
 -/
 
 public section
@@ -45,8 +48,8 @@ variable {ι : Type uι} [AddCommGroup ι] [DecidableEq ι] {R : Type uR} {M : T
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
   {G : InternalGrading R M ι} {H : InternalGrading R N ι} {f : M →ₗ[R] N} {r : ι}
 
-/-- A surjective homogeneous linear map of degree `r` between internally graded modules has a
-homogeneous right inverse of degree `-r` if its target is projective. -/
+/-- A surjective homogeneous linear map of degree {lean}`r` between internally graded modules has a
+homogeneous right inverse of degree $`-r` if its target is projective. -/
 theorem exists_rightInverse [Module.Projective R N] (hf : IsHomogeneous f G.piece H.piece r)
     (hsurj : Function.Surjective f) :
     ∃ g : N →ₗ[R] M, f ∘ₗ g = LinearMap.id ∧ IsHomogeneous g H.piece G.piece (-r) := by

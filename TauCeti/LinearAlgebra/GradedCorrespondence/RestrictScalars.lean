@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.GradedCorrespondence.Basic
 public import TauCeti.Algebra.DirectSum.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restricting scalars in homogeneous correspondences
 
@@ -15,12 +17,15 @@ Restricting scalars preserves the span, its admissible lifts and its homogeneous
 transfers. This allows coefficient maps between algebras over different rings
 to be compared as linear morphisms over their common scalar ring.
 
-We use `LinearMap.restrictScalars` and the existing scalar restriction of internal
+We use {name}`LinearMap.restrictScalars` and the existing scalar restriction of internal
 decompositions; no new choice of homogeneous projection or lift is made.
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/RestrictScalars.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/RestrictScalars.lean][RestrictScalars] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/RestrictScalars.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

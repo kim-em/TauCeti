@@ -8,31 +8,34 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.RankTwo.Basic
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.KleinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating quadratic modules on the Klein four-group
 
 A nondegenerate finite quadratic module on a Klein four-group whose polar pairing is alternating
 is isometric to one of the two rank-two dyadic generators of exponent two:
-`u¹ = u⁽²⁾(2)` or `v¹ = v⁽²⁾(2)`.  This is the first rank-two case in the
+$`u^1 = u^{(2)}(2)` or $`v^1 = v^{(2)}(2)`.  This is the first rank-two case in the
 dyadic generator decomposition.  It is also the point at which the two rank-two families become
 necessary: neither alternating form has a nondegenerate cyclic subgroup.
 
-Choose any two distinct nonzero generators `x, y`.  Nondegeneracy and alternation force
-`b(x, y) = 1/2`.  Each of `q(x)` and `q(y)` is either `0` or `1/2`.  If both are `1/2`, all three
-nonzero vectors have value `1/2`, giving `v¹`.  Otherwise a shear of the chosen basis makes both
-basis vectors isotropic, giving `u¹`.
+Choose any two distinct nonzero generators $`x, y`. Nondegeneracy and alternation force
+$`b(x, y) = 1/2`. Each of $`q(x)` and $`q(y)` is either $`0` or $`1/2`. If both are $`1/2`, all
+three nonzero vectors have value $`1/2`, giving $`v^1`. Otherwise a shear of the chosen basis makes
+both basis vectors isotropic, giving $`u^1`.
 
 ## Main declaration
 
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_of_isAddKleinFour`:
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicU_or_dyadicV_of_isAddKleinFour`:
   classification of the nondegenerate alternating quadratic modules on a Klein four-group.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -57,7 +60,7 @@ private theorem two_eq_zero_zmod_two : (2 : ZMod 2) = 0 := by
   change ((2 : ℕ) : ZMod 2) = 0
   exact ZMod.natCast_self 2
 
-/-- The shear `(a, b) ↦ (a + b, b)` of the Klein four-group. -/
+/-- The shear $`(a, b) \mapsto (a + b, b)` of the Klein four-group. -/
 private def shearFirst : ZMod 2 × ZMod 2 ≃+ ZMod 2 × ZMod 2 where
   toFun x := (x.1 + x.2, x.2)
   invFun x := (x.1 + x.2, x.2)
@@ -72,7 +75,7 @@ private def shearFirst : ZMod 2 × ZMod 2 ≃+ ZMod 2 × ZMod 2 where
     all_goals dsimp
     ring
 
-/-- The shear `(a, b) ↦ (a, a + b)` of the Klein four-group. -/
+/-- The shear $`(a, b) \mapsto (a, a + b)` of the Klein four-group. -/
 private def shearSecond : ZMod 2 × ZMod 2 ≃+ ZMod 2 × ZMod 2 where
   toFun x := (x.1, x.1 + x.2)
   invFun x := (x.1, x.1 + x.2)
@@ -87,8 +90,8 @@ private def shearSecond : ZMod 2 × ZMod 2 ≃+ ZMod 2 × ZMod 2 where
     all_goals dsimp
     ring
 
-/-- An additive equivalence matching the three nonzero values of `u⁽²⁾(2)` gives an
-isometry from `u⁽²⁾(2)`. -/
+/-- An additive equivalence matching the three nonzero values of $`u^{(2)}(2)` gives an
+isometry from $`u^{(2)}(2)`. -/
 private noncomputable def dyadicUOneIsometryOfGenerators (A : FiniteQuadraticModule)
     (e : ZMod 2 × ZMod 2 ≃+ A) (h₁ : A.quadratic (e (1, 0)) = 0)
     (h₂ : A.quadratic (e (0, 1)) = 0)
@@ -105,8 +108,8 @@ private noncomputable def dyadicUOneIsometryOfGenerators (A : FiniteQuadraticMod
   · exact h₂.trans hu₀₁.symm
   · exact h₃.trans hu₁₁.symm
 
-/-- An additive equivalence taking every nonzero vector to quadratic value `1/2` gives an
-isometry from `v⁽²⁾(2)`. -/
+/-- An additive equivalence taking every nonzero vector to quadratic value $`1/2` gives an
+isometry from $`v^{(2)}(2)`. -/
 private noncomputable def dyadicVOneIsometryOfGenerators (A : FiniteQuadraticModule)
     (e : ZMod 2 × ZMod 2 ≃+ A)
     (h₁ : A.quadratic (e (1, 0)) = ((1 / 2 : ℚ) : AddCircle (1 : ℚ)))
@@ -131,10 +134,10 @@ private noncomputable def dyadicVOneIsometryOfGenerators (A : FiniteQuadraticMod
   · exact h₂.trans hv₀₁.symm
   · exact h₃.trans hv₁₁.symm
 
-/-- **The alternating quadratic modules on the Klein four-group are `u¹` and `v¹`.**
+/-- *The alternating quadratic modules on the Klein four-group are $`u^1` and $`v^1`.*
 
-If `A` is nondegenerate, has underlying additive group a Klein four-group, and satisfies
-`b(x, x) = 0` for every `x`, then `A` is isometric to `u⁽²⁾(2)` or to `v⁽²⁾(2)`. -/
+If {lean}`A` is nondegenerate, has underlying additive group a Klein four-group, and satisfies
+$`b(x, x) = 0` for every $`x`, then {lean}`A` is isometric to $`u^{(2)}(2)` or to $`v^{(2)}(2)`. -/
 theorem nonempty_isometry_dyadicU_or_dyadicV_of_isAddKleinFour
     (A : FiniteQuadraticModule) [IsAddKleinFour A] (hA : A.IsNondegenerate)
     (hAlt : ∀ x, A.toFiniteBilinearModule.pairing x x = 0) :

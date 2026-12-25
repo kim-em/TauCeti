@@ -13,48 +13,59 @@ public import TauCeti.LinearAlgebra.LatticePairing.Basic
 import TauCeti.Algebra.AddCircle
 import TauCeti.Algebra.Module.CharacterModule
 import TauCeti.LinearAlgebra.Dual.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant pairing of a nondegenerate lattice pairing
 
-Let `u : Y × X → ℤ` be a nondegenerate lattice pairing: its adjoint `u♯ : Y → Hom(X, ℤ)` is
-injective with finite cokernel `componentGroup u`. No symmetry is assumed and `X`, `Y` may differ.
-This file constructs the *discriminant pairing*
+Let $`u : Y \times X \to \mathbb{Z}` be a nondegenerate lattice pairing: its adjoint
+$`u^\sharp : Y \to \operatorname{Hom}(X, \mathbb{Z})` is injective with finite cokernel
+$`\operatorname{componentGroup}(u)`. No symmetry is assumed and $`X`, $`Y` may differ. This file
+constructs the _discriminant pairing_
 
-```text
+```
 componentGroup u × componentGroup u.flip → ℚ / ℤ,   ([a], [b]) ↦ b(y) / m,
 ```
 
-for any `m ≠ 0` and `y ∈ Y` with `u♯ y = m a`. Such a pair exists because the cokernel is finite,
-and `b(y) / m` does not depend on it because `u♯` is injective. Changing `a` by `u♯ y'` changes
-the value by the integer `b(y')`; changing `b` by `u x` (the transpose adjoint) changes it by
-`u(y, x) / m = a(x)`. Over `ℚ` this is the inverse of the pairing `u`, read modulo `ℤ`.
+for any $`m \ne 0` and $`y \in Y` with $`u^\sharp(y) = m a`. Such a pair exists because the cokernel
+is finite, and $`b(y) / m` does not depend on it because $`u^\sharp` is injective. Changing $`a` by
+$`u^\sharp(y')` changes the value by the integer $`b(y')`; changing $`b` by $`u(x)` (the transpose
+adjoint) changes it by $`u(y, x) / m = a(x)`. Over $`\mathbb{Q}` this is the inverse of the pairing
+$`u`, read modulo $`\mathbb{Z}`.
 
-When `X` and `Y` are reflexive (for instance free of finite rank), the transpose `u.flip` is again
-nondegenerate, and the discriminant pairing is perfect: both of its adjoints are bijective onto
-the `ℚ / ℤ`-duals `Hom(componentGroup u.flip, ℚ / ℤ)` and `Hom(componentGroup u, ℚ / ℤ)`.
+When $`X` and $`Y` are reflexive (for instance free of finite rank), the transpose
+$`\operatorname{flip}(u)` is again nondegenerate, and the discriminant pairing is perfect: both of
+its adjoints are bijective onto the $`\mathbb{Q} / \mathbb{Z}`-duals
+$`\operatorname{Hom}(\operatorname{componentGroup}(\operatorname{flip}(u)), \mathbb{Q} / \mathbb{Z})`
+and $`\operatorname{Hom}(\operatorname{componentGroup}(u), \mathbb{Q} / \mathbb{Z})`.
 
-For the rank-one pairing `rankOne n`, `n ≠ 0`, the pairing of the rank-one classes of `r` and `s`
-is `r s / n`, with the positive sign: at `n = 5` the classes of `1, 1` pair to `1/5` and those of
-`1, 2` to `2/5`. This is the normalisation of Grothendieck's pairing on the component groups of a
-Tate curve with parameter of valuation `n` (Werner, §4).
+For the rank-one pairing {forward_lean (ns := TauCeti.LatticePairing)}`rankOne n`, $`n \ne 0`, the
+pairing of the rank-one classes of $`r` and $`s` is $`r s / n`, with the positive sign: at $`n = 5`
+the classes of $`1, 1` pair to $`1/5` and those of $`1, 2` to $`2/5`. This is the normalisation of
+Grothendieck's pairing on the component groups of a Tate curve with parameter of valuation $`n`
+(Werner, §4).
 
 ## Main declarations
 
-* `TauCeti.LatticePairing.discriminantPairing`: the pairing of the two cokernels into `ℚ / ℤ`.
-* `TauCeti.LatticePairing.discriminantPairing_mk`: its value `b(y) / m` on representatives.
-* `TauCeti.LatticePairing.instIsNondegenerateFlip`: the transpose of a nondegenerate pairing of
-  reflexive modules is nondegenerate.
-* `TauCeti.LatticePairing.bijective_discriminantPairing` and
-  `TauCeti.LatticePairing.bijective_discriminantPairing_flip`: perfectness.
-* `TauCeti.LatticePairing.natCard_componentGroup_flip`: the two cokernels have the same order.
-* `TauCeti.LatticePairing.discriminantPairing_rankOne`: the rank-one value `r s / n`.
+* {forward}`TauCeti.LatticePairing.discriminantPairing`: the pairing of the two cokernels into
+  $`\mathbb{Q} / \mathbb{Z}`.
+* {forward}`TauCeti.LatticePairing.discriminantPairing_mk`: its value $`b(y) / m` on
+  representatives.
+* {forward}`TauCeti.LatticePairing.instIsNondegenerateFlip`: the transpose of a nondegenerate
+  pairing of reflexive modules is nondegenerate.
+* {forward}`TauCeti.LatticePairing.bijective_discriminantPairing` and
+  {forward}`TauCeti.LatticePairing.bijective_discriminantPairing_flip`: perfectness.
+* {forward}`TauCeti.LatticePairing.natCard_componentGroup_flip`: the two cokernels have the same
+  order.
+* {forward}`TauCeti.LatticePairing.discriminantPairing_rankOne`: the rank-one value $`r s / n`.
 
 ## References
 
-* A. Grothendieck, *Modèles de Néron et monodromie*, SGA 7 I, Exposé IX, §11.4 and
+* A. Grothendieck, _Modèles de Néron et monodromie_, SGA 7 I, Exposé IX, §11.4 and
   Theorem 11.5.
-* A. Werner, *On Grothendieck's pairing of component groups in the semistable reduction case*,
+* A. Werner, _On Grothendieck's pairing of component groups in the semistable reduction case_,
   J. reine angew. Math. 486 (1997), §4.
 -/
 
@@ -67,8 +78,8 @@ namespace LatticePairing
 variable {X : Type*} {Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 variable (u : LatticePairing X Y) [u.IsNondegenerate]
 
-/-- The vector `u♯⁻¹(n a)` of `Y`, for `n = |componentGroup u|`, as a linear function of the
-functional `a` on `X`. -/
+/-- The vector $`(u^\sharp)^{-1}(n a)` of {lean}`Y`, for $`n = |\operatorname{componentGroup}(u)|`,
+as a linear function of the functional $`a` on {lean}`X`. -/
 private noncomputable def adjointPreimage : (X →ₗ[ℤ] ℤ) →ₗ[ℤ] Y :=
   (LinearEquiv.ofInjective u IsNondegenerate.injective).symm.toLinearMap ∘ₗ
     (Nat.card u.componentGroup • LinearMap.id).codRestrict (LinearMap.range u)
@@ -78,7 +89,7 @@ private theorem apply_adjointPreimage (a : X →ₗ[ℤ] ℤ) :
     u (adjointPreimage u a) = Nat.card u.componentGroup • a := by
   simp [adjointPreimage, ← LinearEquiv.ofInjective_apply (h := IsNondegenerate.injective)]
 
-/-- On the adjoint of `y`, the preimage is `n y`. -/
+/-- On the adjoint of {lean}`y`, the preimage is $`n y`. -/
 private theorem adjointPreimage_apply_self (y : Y) :
     adjointPreimage u (u y) = (Nat.card u.componentGroup : ℤ) • y :=
   IsNondegenerate.injective (u := u) (by rw [apply_adjointPreimage, map_zsmul, natCast_zsmul])
@@ -86,13 +97,15 @@ private theorem adjointPreimage_apply_self (y : Y) :
 private theorem natCard_componentGroup_ne_zero : Nat.card u.componentGroup ≠ 0 :=
   Nat.card_pos.ne'
 
-/-- The rational inverse form `Hom(X, ℤ) × Hom(Y, ℤ) → ℚ`, `(a, b) ↦ b(u♯⁻¹(n a)) / n`. -/
+/-- The rational inverse form
+$`\operatorname{Hom}(X, \mathbb{Z}) \times \operatorname{Hom}(Y, \mathbb{Z}) \to \mathbb{Q}`,
+$`(a, b) \mapsto b((u^\sharp)^{-1}(n a)) / n`. -/
 private noncomputable def inverseForm : (X →ₗ[ℤ] ℤ) →ₗ[ℤ] (Y →ₗ[ℤ] ℤ) →ₗ[ℤ] ℚ :=
   LinearMap.mk₂ ℤ (fun a b ↦ (b (adjointPreimage u a) : ℚ) / Nat.card u.componentGroup)
     (fun a a' b ↦ by simp [add_div]) (fun k a b ↦ by simp [mul_div_assoc])
     (fun a b b' ↦ by simp [add_div]) (fun k a b ↦ by simp [mul_div_assoc])
 
-/-- The inverse form is `b(y) / m` for any `m ≠ 0` and `y` with `u♯ y = m a`. -/
+/-- The inverse form is $`b(y) / m` for any $`m \ne 0` and {lean}`y` with $`u^\sharp(y) = m a`. -/
 private theorem inverseForm_apply_of_eq {m : ℤ} (hm : m ≠ 0) {y : Y} {a : X →ₗ[ℤ] ℤ}
     (h : u y = m • a) (b : Y →ₗ[ℤ] ℤ) : inverseForm u a b = (b y : ℚ) / m := by
   set n := Nat.card u.componentGroup
@@ -106,12 +119,12 @@ private theorem inverseForm_apply_of_eq {m : ℤ} (hm : m ≠ 0) {y : Y} {a : X 
       (Int.cast_ne_zero.mpr hm)]
   exact_mod_cast (by linarith : b (adjointPreimage u a) * m = b y * (n : ℤ))
 
-/-- The inverse form on the adjoint of `y` is evaluation at `y`. -/
+/-- The inverse form on the adjoint of {lean}`y` is evaluation at {lean}`y`. -/
 private theorem inverseForm_apply_self (y : Y) (b : Y →ₗ[ℤ] ℤ) :
     inverseForm u (u y) b = b y := by
   rw [inverseForm_apply_of_eq u one_ne_zero (one_smul ℤ (u y)).symm, Int.cast_one, div_one]
 
-/-- The inverse form on the transpose adjoint of `x` is evaluation at `x`. -/
+/-- The inverse form on the transpose adjoint of {lean}`x` is evaluation at {lean}`x`. -/
 private theorem inverseForm_apply_flip (a : X →ₗ[ℤ] ℤ) (x : X) :
     inverseForm u a (u.flip x) = a x := by
   have hn : (Nat.card u.componentGroup : ℤ) ≠ 0 :=
@@ -121,7 +134,7 @@ private theorem inverseForm_apply_flip (a : X →ₗ[ℤ] ℤ) (x : X) :
   rw [inverseForm_apply_of_eq u hn h]
   simp [h, natCard_componentGroup_ne_zero u]
 
-/-- The inverse form reduced modulo `ℤ`. -/
+/-- The inverse form reduced modulo $`\mathbb{Z}`. -/
 private noncomputable def inverseFormModOne :
     (X →ₗ[ℤ] ℤ) →ₗ[ℤ] (Y →ₗ[ℤ] ℤ) →ₗ[ℤ] AddCircle (1 : ℚ) :=
   (inverseForm u).compr₂
@@ -146,9 +159,11 @@ private theorem range_flip_le_ker_flip_inverseFormModOne :
   rw [LinearMap.zero_apply, LinearMap.flip_apply, inverseFormModOne_apply,
     inverseForm_apply_flip, AddCircle.coe_intCast_eq_zero]
 
-/-- The discriminant pairing `componentGroup u × componentGroup u.flip → ℚ / ℤ` of a
-nondegenerate lattice pairing: on classes `[a]` and `[b]` it is `b(y) / m` modulo `ℤ` for any
-`m ≠ 0` and `y` with `u♯ y = m a` (`discriminantPairing_mk`). -/
+/-- The discriminant pairing
+$`\operatorname{componentGroup}(u) \times \operatorname{componentGroup}(\operatorname{flip}(u)) \to \mathbb{Q} / \mathbb{Z}`
+of a nondegenerate lattice pairing: on classes $`[a]` and $`[b]` it is $`b(y) / m` modulo
+$`\mathbb{Z}` for any $`m \ne 0` and $`y` with $`u^\sharp(y) = m a`
+({forward}`discriminantPairing_mk`). -/
 noncomputable def discriminantPairing :
     u.componentGroup →+ (componentGroup u.flip →+ AddCircle (1 : ℚ)) :=
   LinearMap.toAddMonoidHom'.comp <| LinearMap.toAddMonoidHom <|
@@ -160,8 +175,8 @@ private theorem discriminantPairing_mk_mk (a : X →ₗ[ℤ] ℤ) (b : Y →ₗ[
       (inverseForm u a b : AddCircle (1 : ℚ)) := by
   simp [discriminantPairing, inverseFormModOne_apply]
 
-/-- **Evaluation of the discriminant pairing.** If `u♯ y = m a` with `m ≠ 0`, the pairing of the
-classes of `a` and `b` is `b(y) / m` modulo `ℤ`. -/
+/-- *Evaluation of the discriminant pairing.* If $`u^\sharp(y) = m a` with $`m \ne 0`, the pairing
+of the classes of {lean}`a` and {lean}`b` is $`b(y) / m` modulo $`\mathbb{Z}`. -/
 theorem discriminantPairing_mk {m : ℤ} (hm : m ≠ 0) {y : Y} {a : X →ₗ[ℤ] ℤ}
     (h : u y = m • a) (b : Y →ₗ[ℤ] ℤ) :
     u.discriminantPairing (Submodule.Quotient.mk a) (Submodule.Quotient.mk b) =
@@ -170,8 +185,8 @@ theorem discriminantPairing_mk {m : ℤ} (hm : m ≠ 0) {y : Y} {a : X →ₗ[�
 
 /-! ### Perfectness -/
 
-/-- The pairing of the classes of `a` and `b` vanishes exactly when `n` divides
-`b(u♯⁻¹(n a))`, for `n = |componentGroup u|`. -/
+/-- The pairing of the classes of {lean}`a` and {lean}`b` vanishes exactly when $`n` divides
+$`b((u^\sharp)^{-1}(n a))`, for $`n = |\operatorname{componentGroup}(u)|`. -/
 private theorem discriminantPairing_mk_mk_eq_zero_iff (a : X →ₗ[ℤ] ℤ) (b : Y →ₗ[ℤ] ℤ) :
     u.discriminantPairing (Submodule.Quotient.mk a) (Submodule.Quotient.mk b) = 0 ↔
       (Nat.card u.componentGroup : ℤ) ∣ b (adjointPreimage u a) := by
@@ -183,8 +198,8 @@ private theorem isLeftRegular_natCard_componentGroup :
   IsLeftCancelMulZero.mul_left_cancel_of_ne_zero
     (Nat.cast_ne_zero.mpr (natCard_componentGroup_ne_zero u))
 
-/-- A class of `componentGroup u` pairing to zero with every class of the transpose cokernel is
-zero, when `Y` is reflexive. -/
+/-- A class of {lean}`componentGroup u` pairing to zero with every class of the transpose cokernel
+is zero, when {lean}`Y` is reflexive. -/
 theorem injective_discriminantPairing [Module.IsReflexive ℤ Y] :
     Function.Injective u.discriminantPairing := by
   rw [injective_iff_map_eq_zero]
@@ -207,8 +222,8 @@ theorem injective_discriminantPairing [Module.IsReflexive ℤ Y] :
   simp only [hy', map_zsmul, LinearMap.smul_apply, smul_eq_mul, nsmul_eq_mul] at hx
   exact hx
 
-/-- A class of the transpose cokernel pairing to zero with every class of `componentGroup u` is
-zero, when `X` is reflexive. -/
+/-- A class of the transpose cokernel pairing to zero with every class of {lean}`componentGroup u`
+is zero, when {lean}`X` is reflexive. -/
 theorem injective_discriminantPairing_flip [Module.IsReflexive ℤ X] :
     Function.Injective u.discriminantPairing.flip := by
   rw [injective_iff_map_eq_zero]
@@ -228,7 +243,8 @@ theorem injective_discriminantPairing_flip [Module.IsReflexive ℤ X] :
   rw [LinearMap.flip_apply, Module.apply_evalEquiv_symm_apply]
   exact isLeftRegular_natCard_componentGroup u hy
 
-/-- The transpose of a nondegenerate lattice pairing is nondegenerate, when `X` is reflexive. -/
+/-- The transpose of a nondegenerate lattice pairing is nondegenerate, when {lean}`X` is reflexive.
+-/
 instance instIsNondegenerateFlip [Module.IsReflexive ℤ X] : IsNondegenerate u.flip where
   injective x x' h := by
     apply (Module.bijective_dual_eval ℤ X).1
@@ -252,17 +268,17 @@ theorem natCard_componentGroup_flip [Module.IsReflexive ℤ X] [Module.IsReflexi
     ((Nat.card_le_card_of_injective _ u.injective_discriminantPairing).trans_eq
       (natCard_characterModule (componentGroup u.flip)))
 
-/-- **Perfectness of the discriminant pairing.** For reflexive `X` and `Y` (for instance free of
-finite rank), every character of the transpose cokernel is the pairing with a unique class of
-`componentGroup u`. -/
+/-- *Perfectness of the discriminant pairing.* For reflexive {lean}`X` and {lean}`Y` (for instance
+free of finite rank), every character of the transpose cokernel is the pairing with a unique class
+of {lean}`componentGroup u`. -/
 theorem bijective_discriminantPairing [Module.IsReflexive ℤ X] [Module.IsReflexive ℤ Y] :
     Function.Bijective u.discriminantPairing :=
   u.injective_discriminantPairing.bijective_of_nat_card_le
     ((natCard_characterModule (componentGroup u.flip)).trans_le u.natCard_componentGroup_flip.le)
 
-/-- **Perfectness of the discriminant pairing**, in the other variable: for reflexive `X` and
-`Y`, every character of `componentGroup u` is the pairing with a unique class of the transpose
-cokernel. -/
+/-- *Perfectness of the discriminant pairing*, in the other variable: for reflexive {lean}`X` and
+{lean}`Y`, every character of {lean}`componentGroup u` is the pairing with a unique class of the
+transpose cokernel. -/
 theorem bijective_discriminantPairing_flip [Module.IsReflexive ℤ X] [Module.IsReflexive ℤ Y] :
     Function.Bijective u.discriminantPairing.flip :=
   u.injective_discriminantPairing_flip.bijective_of_nat_card_le
@@ -270,8 +286,8 @@ theorem bijective_discriminantPairing_flip [Module.IsReflexive ℤ X] [Module.Is
 
 /-! ### The rank-one pairings -/
 
-/-- For `n ≠ 0`, the discriminant pairing of `rankOne n` takes the rank-one classes of `r` and
-`s` to `r s / n` modulo `ℤ`. -/
+/-- For $`n \ne 0`, the discriminant pairing of {lean}`rankOne n` takes the rank-one classes of
+{lean}`r` and {lean}`s` to $`r s / n` modulo $`\mathbb{Z}`. -/
 @[simp]
 theorem discriminantPairing_rankOne (n : ℤ) [NeZero n] (r s : ℤ) :
     (rankOne n).discriminantPairing (rankOneClass n r) (rankOneDualClass n s) =

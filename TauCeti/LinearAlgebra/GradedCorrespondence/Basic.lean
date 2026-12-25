@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.DirectSum.HomogeneousExtend
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # Homogeneous lifts and graph correspondences
 
@@ -21,17 +23,21 @@ transfers are exactly the homogeneous components of the equivalence and its inve
 This models propagation of homogeneous coefficients across an invertible identification,
 without requiring that identification to preserve degrees.
 
-The admissible left lifts extend linearly to the whole source by zero on every
-inadmissible piece. This extension is a section on inputs supported in admissible
-degrees; its opposite homogeneous components are the existing transfers. Following it by
-the right leg gives the total transfer, which for a graph correspondence is its
-equivalence. Applying the construction to `C.symm` gives the extension from the right.
+The admissible left lifts extend linearly to the whole source by zero on every inadmissible piece.
+This extension is a section on inputs supported in admissible degrees; its opposite homogeneous
+components are the existing transfers. Following it by the right leg gives the total transfer, which
+for a graph correspondence is its equivalence. Applying the construction to
+{name}`TauCeti.GradedCorrespondence.symm` of $`C` gives the extension from the right.
 
-The constructions use Mathlib's `DirectSum.decomposeLinearEquiv` and `DirectSum.component`.
+The constructions use Mathlib's {name}`DirectSum.decomposeLinearEquiv` and
+{name}`DirectSum.component`.
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/Basic.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/Basic.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -43,8 +49,8 @@ variable {R B U V ι κ : Type*} [Semiring R]
   [AddCommMonoid V] [Module R V]
 
 /-- A linear span with chosen lifts of the admissible homogeneous pieces on both sides.
-The admissible sets `I` and `J` determine the domains of the lifts. Decompositions of
-`𝒰` and `𝒱` are supplied when forming homogeneous transfers. -/
+The admissible sets {lean}`I` and {lean}`J` determine the domains of the lifts. Decompositions of
+{lean}`𝒰` and {lean}`𝒱` are supplied when forming homogeneous transfers. -/
 @[ext]
 structure GradedCorrespondence (𝒰 : ι → Submodule R U) (𝒱 : κ → Submodule R V)
     (I : Set ι) (J : Set κ) where
@@ -209,8 +215,9 @@ section Transfer
 
 variable [DecidableEq κ] [DirectSum.Decomposition 𝒱]
 
-/-- Transfer from an admissible left piece to a right homogeneous piece.
-The target degree need not be admissible. Right-to-left transfer is `C.symm.transfer`. -/
+/-- Transfer from an admissible left piece to a right homogeneous piece. The target degree need not
+be admissible. Right-to-left transfer is {name}`TauCeti.GradedCorrespondence.transfer` applied to
+{name}`TauCeti.GradedCorrespondence.symm` of $`C`. -/
 noncomputable def transfer (C : GradedCorrespondence (B := B) 𝒰 𝒱 I J)
     (i : I) (j : κ) : 𝒰 i →ₗ[R] 𝒱 j :=
   (DirectSum.component R κ (fun j => 𝒱 j) j).comp
@@ -254,7 +261,7 @@ theorem decompose_right_liftLeftTotal_of_mem
 
 
 /-- The graph of a linear equivalence, with all degrees admissible on both sides.
-The middle module is `U`; the right lift uses the inverse equivalence. -/
+The middle module is {lean}`U`; the right lift uses the inverse equivalence. -/
 def graph (𝒰 : ι → Submodule R U) (𝒱 : κ → Submodule R V) (e : U ≃ₗ[R] V) :
     GradedCorrespondence (B := U) 𝒰 𝒱 Set.univ Set.univ where
   left := LinearMap.id

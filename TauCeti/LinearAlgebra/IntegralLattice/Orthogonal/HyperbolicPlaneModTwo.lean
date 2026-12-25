@@ -9,46 +9,50 @@ public import TauCeti.LinearAlgebra.IntegralLattice.AntipodalPairs.ModTwo
 public import TauCeti.LinearAlgebra.IntegralLattice.Characteristic.Unimodular
 public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.ModTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms in the classes modulo two of `U ⊕ N`
+# Norms in the classes modulo two of $`U \oplus N`
 
-Let `U` be the hyperbolic plane and `N` an even unimodular lattice, and put `M = U ⊕ N`. For every
-integral lattice the norm modulo four is constant on each class of `M / 2M`
-(`TauCeti.IntegralLattice.integralNorm_modEq_of_mk_eq`). For `M` this is the only restriction:
-every nonzero class of `M / 2M` contains vectors of every norm `t` congruent modulo four to the
-norms of its members. In particular, every class whose norms are `2` modulo four, that is, every
-class on which the mod-two quadratic form `Q(x mod 2M) = B(x, x) / 2 mod 2` takes the value `1`,
-is the class of a vector of norm `-2`, a root of `M` when `N` is negative definite.
+Let $`U` be the hyperbolic plane and $`N` an even unimodular lattice, and put $`M = U \oplus N`. For
+every integral lattice the norm modulo four is constant on each class of $`M / 2M`
+({name}`TauCeti.IntegralLattice.integralNorm_modEq_of_mk_eq`). For $`M` this is the only
+restriction: every nonzero class of $`M / 2M` contains vectors of every norm $`t` congruent modulo
+four to the norms of its members. In particular, every class whose norms are $`2` modulo four, that
+is, every class on which the mod-two quadratic form $`Q(x \bmod 2M) = B(x, x) / 2 \bmod 2` takes the
+value $`1`, is the class of a vector of norm $`-2`, a root of $`M` when $`N` is negative definite.
 
 The proof only adjusts the vector inside its class. Write a class representative as
-`x = α e + β f + y` with `e`, `f` the isotropic basis of `U` and `y ∈ N`. Translating by twice
-`w = a e + b f + z` changes the norm by `4 (B(x, w) + B(w, w))`, and the integer
-`B(x, w) + B(w, w) = α b + β a + 2 a b + B(y, z) + B(z, z)` takes every value: if `α` or `β` is
-odd this is already so for `z = 0`, by solving a linear equation in `b` or `a`. If both are even,
-after normalizing `a` it remains to control the parity of `B(y, z) + B(z, z)`, which is the parity
-of `B(y, z)` because `B(z, z)` is even, `N` being even. If every `B(y, z)` were even, then `y`
-would be a characteristic vector of the even unimodular lattice `N`, hence lie in `2N`, and the
-class of `x` would be zero.
+$`x = \alpha e + \beta f + y` with $`e`, $`f` the isotropic basis of $`U` and $`y \in N`.
+Translating by twice $`w = a e + b f + z` changes the norm by $`4 (B(x, w) + B(w, w))`, and the
+integer $`B(x, w) + B(w, w) = \alpha b + \beta a + 2 a b + B(y, z) + B(z, z)` takes every value: if
+$`\alpha` or $`\beta` is odd this is already so for $`z = 0`, by solving a linear equation in $`b`
+or $`a`. If both are even, after normalizing $`a` it remains to control the parity of
+$`B(y, z) + B(z, z)`, which is the parity of $`B(y, z)` because $`B(z, z)` is even, $`N` being even.
+If every $`B(y, z)` were even, then $`y` would be a characteristic vector of the even unimodular
+lattice $`N`, hence lie in $`2N`, and the class of $`x` would be zero.
 
-For `M = U ⊕ E₈(-1)` this is the statement that every class of `M / 2M` with `Q = 1` contains a
-root of `M`. Since the orthogonal transvections of the quadratic space `M / 2M` over `𝔽₂` are
-indexed by the classes with `Q = 1`, this is what lets the reflections in the roots of `M` reach
-every orthogonal transvection of `M / 2M`.
+For $`M = U \oplus E_8(-1)` this is the statement that every class of $`M / 2M` with $`Q = 1`
+contains a root of $`M`. Since the orthogonal transvections of the quadratic space $`M / 2M` over
+$`\mathbb{F}_2` are indexed by the classes with $`Q = 1`, this is what lets the reflections in the
+roots of $`M` reach every orthogonal transvection of $`M / 2M`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.mk_mem_normClassesModTwo_hyperbolicPlane_orthogonalSum_iff`: a
-  nonzero class of `(U ⊕ N) / 2(U ⊕ N)` contains a vector of norm `t` if and only if `t` is
-  congruent modulo four to the norms of its members.
-* `TauCeti.IntegralLattice.mk_mem_normClassesModTwo_neg_two_hyperbolicPlane_orthogonalSum_iff`:
-  a class contains a vector of norm `-2` if and only if the mod-two reduction
-  `QuadraticForm.reduceModTwo` of the quadratic form `B(x, x) / 2` is `1` on it.
+* {forward}`TauCeti.IntegralLattice.mk_mem_normClassesModTwo_hyperbolicPlane_orthogonalSum_iff`: a
+  nonzero class of $`(U \oplus N) / 2(U \oplus N)` contains a vector of norm $`t` if and only if
+  $`t` is congruent modulo four to the norms of its members.
+* {forward}`TauCeti.IntegralLattice.mk_mem_normClassesModTwo_neg_two_hyperbolicPlane_orthogonalSum_iff`:
+  a class contains a vector of norm $`-2` if and only if the mod-two reduction
+  {name}`QuadraticForm.reduceModTwo` of the quadratic form $`B(x, x) / 2` is $`1` on it.
 
 ## References
 
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2, for the roots of
-  `U ⊕ E₈(-1)` modulo two and the orthogonal group of the discriminant form of `U(2) ⊕ E₈(-2)`.
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2, for the roots of
+  $`U \oplus E_8(-1)` modulo two and the orthogonal group of the discriminant form of
+  $`U(2) \oplus E_8(-2)`.
 -/
 
 public section
@@ -57,7 +61,8 @@ namespace TauCeti.IntegralLattice
 
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] {N : IntegralLattice W}
 
-/-- Every vector of `U ⊕ N` is `α e + β f + y` with integer coordinates `α` and `β` and `y ∈ N`. -/
+/-- Every vector of $`U \oplus N` is $`\alpha e + \beta f + y` with integer coordinates $`\alpha`
+and $`\beta` and $`y \in N`. -/
 private theorem exists_eq_inl_add_inr (x : hyperbolicPlane.orthogonalSum N) :
     ∃ (α β : ℤ) (y : N), x = orthogonalSumInl hyperbolicPlane N
       (α • hyperbolicPlaneBasis 0 + β • hyperbolicPlaneBasis 1) +
@@ -69,7 +74,7 @@ private theorem exists_eq_inl_add_inr (x : hyperbolicPlane.orthogonalSum N) :
       hyperbolicPlaneBasis.repr (orthogonalSumFst hyperbolicPlane N x) i • hyperbolicPlaneBasis i),
     hyperbolicPlaneBasis.sum_repr, orthogonalSumInl_fst_add_inr_snd_eq]
 
-/-- The integer `B(x, w) + B(w, w)` for `x = α e + β f + y` and `w = a e + b f + z`. -/
+/-- The integer $`B(x, w) + B(w, w)` for $`x = \alpha e + \beta f + y` and $`w = a e + b f + z`. -/
 private theorem integralForm_add_integralNorm_inl_add_inr (α β a b : ℤ) (y z : N) :
     (hyperbolicPlane.orthogonalSum N).integralForm
         (orthogonalSumInl hyperbolicPlane N
@@ -90,8 +95,8 @@ private theorem integralForm_add_integralNorm_inl_add_inr (α β a b : ℤ) (y z
   rw [integralForm_hyperbolicPlaneBasis, integralForm_hyperbolicPlaneBasis]
   ring
 
-/-- For a vector `x` of `U ⊕ N` outside `2(U ⊕ N)`, the integer `B(x, w) + B(w, w)` takes every
-value as `w` runs over `U ⊕ N`. -/
+/-- For a vector {lean}`x` of $`U \oplus N` outside $`2(U \oplus N)`, the integer
+$`B(x, w) + B(w, w)` takes every value as $`w` runs over $`U \oplus N`. -/
 private theorem exists_integralForm_add_integralNorm_eq (hN : N.IsEven) (hNu : N.IsUnimodular)
     {x : hyperbolicPlane.orthogonalSum N}
     (hx : (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) (hyperbolicPlane.orthogonalSum N)) ≠ 0)
@@ -137,9 +142,10 @@ private theorem exists_integralForm_add_integralNorm_eq (hN : N.IsEven) (hNu : N
     · exact ⟨d - (k + k) * -m, -m, 0, by simp only [map_zero, add_zero]; ring⟩
   · exact ⟨-k, d + β * k, 0, by simp only [map_zero, add_zero]; ring⟩
 
-/-- **Norms in a nonzero class modulo two of `U ⊕ N`.** For an even unimodular lattice `N`, a
-nonzero class of `(U ⊕ N) / 2(U ⊕ N)` contains a vector of norm `t` if and only if `t` is
-congruent modulo four to the norm of one, hence every, member of the class. -/
+/-- *Norms in a nonzero class modulo two of $`U \oplus N`.* For an even unimodular lattice
+{lean}`N`, a nonzero class of $`(U \oplus N) / 2(U \oplus N)` contains a vector of norm {lean}`t` if
+and only if {lean}`t` is congruent modulo four to the norm of one, hence every, member of the class.
+-/
 theorem mk_mem_normClassesModTwo_hyperbolicPlane_orthogonalSum_iff (hN : N.IsEven)
     (hNu : N.IsUnimodular) {x : hyperbolicPlane.orthogonalSum N}
     (hx : (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) (hyperbolicPlane.orthogonalSum N)) ≠ 0)
@@ -157,9 +163,9 @@ theorem mk_mem_normClassesModTwo_hyperbolicPlane_orthogonalSum_iff (hN : N.IsEve
   · rw [Submodule.Quotient.eq, add_sub_cancel_left]
     exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
 
-/-- **Roots in the classes modulo two of `U ⊕ N`.** For an even unimodular lattice `N`, a class of
-`(U ⊕ N) / 2(U ⊕ N)` contains a vector of norm `-2` if and only if the mod-two reduction `Q₂` of
-the quadratic form `B(x, x) / 2` is `1` on it. -/
+/-- *Roots in the classes modulo two of $`U \oplus N`.* For an even unimodular lattice {lean}`N`, a
+class of $`(U \oplus N) / 2(U \oplus N)` contains a vector of norm $`-2` if and only if the mod-two
+reduction $`Q_2` of the quadratic form $`B(x, x) / 2` is $`1` on it. -/
 theorem mk_mem_normClassesModTwo_neg_two_hyperbolicPlane_orthogonalSum_iff (hN : N.IsEven)
     (hNu : N.IsUnimodular) (x : hyperbolicPlane.orthogonalSum N) :
     (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) (hyperbolicPlane.orthogonalSum N)) ∈

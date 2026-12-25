@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a full sublattice
@@ -14,28 +17,28 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 Whenever two integral lattices share their ambient rational form and the carrier of one lies
 inside the carrier of the other, their invariants differ by the square of the index:
 
-```text
+```
 det(L) = det(M) · [M : L]²,      disc(L) = disc(M) · [M : L]².
 ```
 
 Nondegeneracy is not needed: in the degenerate case both determinants vanish and the equalities
-are `0 = 0`.
+are $`0 = 0`.
 
 Extending carrier bases of the two lattices to bases of the ambient rational space, the index is
-the absolute determinant of the change-of-basis matrix by `AddSubgroup.relIndex_eq_abs_det`,
+the absolute determinant of the change-of-basis matrix by {name}`AddSubgroup.relIndex_eq_abs_det`,
 while the Gram determinants differ by the square of that same determinant because a bilinear
 form's matrix transforms by congruence.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.determinant_eq_mul_relIndex_sq` and
-  `TauCeti.IntegralLattice.discriminant_eq_mul_relIndex_sq`: the determinant and the discriminant
-  of a full sublattice scale by the square of the index.
+* {forward}`TauCeti.IntegralLattice.determinant_eq_mul_relIndex_sq` and
+  {forward}`TauCeti.IntegralLattice.discriminant_eq_mul_relIndex_sq`: the determinant and the
+  discriminant of a full sublattice scale by the square of the index.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -51,10 +54,10 @@ namespace IntegralLattice
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 open Classical in
-/-- **The signed determinant of a full sublattice scales by the square of the index.** If two
+/-- *The signed determinant of a full sublattice scales by the square of the index.* If two
 integral lattices share their ambient rational form and one carrier lies inside the other, the
-determinant of the smaller carrier `L.carrier` is the determinant of the larger carrier
-`M.carrier` times the square of the index `[M : L]`. -/
+determinant of the smaller carrier {lean}`L.carrier` is the determinant of the larger carrier
+{lean}`M.carrier` times the square of the index $`[M : L]`. -/
 theorem determinant_eq_mul_relIndex_sq (L M : IntegralLattice V) (hform : L.form = M.form)
     (hle : L.carrier ≤ M.carrier) :
     L.determinant =
@@ -85,7 +88,7 @@ theorem determinant_eq_mul_relIndex_sq (L M : IntegralLattice V) (hform : L.form
   rw [sq_abs]
   ring
 
-/-- **The discriminant of a full sublattice scales by the square of the index.** -/
+/-- *The discriminant of a full sublattice scales by the square of the index.* -/
 theorem discriminant_eq_mul_relIndex_sq (L M : IntegralLattice V) (hform : L.form = M.form)
     (hle : L.carrier ≤ M.carrier) :
     L.discriminant =

@@ -12,57 +12,66 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 
 import TauCeti.Algebra.Module.ZLattice.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covolume of an integral lattice realized in Euclidean space
 
-A *realization* of an integral lattice `L` in a real inner product space `E` is a `ℤ`-linear map
-`φ : L → E` carrying the integral form to the inner product,
-`⟪φ x, φ y⟫ = β(x, y)`, whose image spans `E` over `ℝ`. When `L` is nondegenerate, this file
-proves that the image `φ(L)` is a `ℤ`-lattice in `E` (discrete and of full rank) and that its
-covolume, for the volume measure of the inner product, satisfies
+A _realization_ of an integral lattice $`L` in a real inner product space $`E` is a
+$`\mathbb{Z}`-linear map $`\varphi : L \to E` carrying the integral form to the inner product,
+$`\langle \varphi(x), \varphi(y) \rangle = \beta(x, y)`, whose image spans $`E` over $`\mathbb{R}`.
+When $`L` is nondegenerate, this file proves that the image $`\varphi(L)` is a $`\mathbb{Z}`-lattice
+in $`E` (discrete and of full rank) and that its covolume, for the volume measure of the inner
+product, satisfies
 
-`covolume(φ(L))² = det L`, equivalently `covolume(φ(L)) = √(disc L)`.
+$`\operatorname{covolume}(\varphi(L))^2 = \det L`, equivalently
+$`\operatorname{covolume}(\varphi(L)) = \sqrt{\operatorname{disc}(L)}`.
 
-This reconciles the analytic covolume of Mathlib's `ZLattice` with the algebraic determinant of
-the lattice. The form of a realized lattice is the pullback of an inner product, so only positive
-semidefinite lattices have realizations, and nondegeneracy is the hypothesis that rules out a
-collapsing `φ`: the zero form on `ℤ`, realized by the zero map into the zero space, has
-determinant `0` but covolume `1`.
+This reconciles the analytic covolume {name}`ZLattice.covolume` of Mathlib's $`\mathbb{Z}`-lattices
+with the algebraic determinant of the lattice. The form of a realized lattice is the pullback of an
+inner product, so only positive semidefinite lattices have realizations, and nondegeneracy is the
+hypothesis that rules out a collapsing $`\varphi`: the zero form on $`\mathbb{Z}`, realized by the
+zero map into the zero space, has determinant $`0` but covolume $`1`.
 
-Conversely every positive semidefinite lattice of rank `n` has a map to Euclidean space
-`ℝⁿ` carrying its form to the inner product: diagonalize the rational form in an orthogonal
-basis and rescale the coordinates by the square roots of its nonnegative diagonal values. For a
-positive definite lattice the image spans, so every positive definite lattice has a realization;
-this is what lets geometry-of-numbers arguments in `ℝⁿ` be applied to an abstract positive
-definite lattice. In particular the determinant of a positive definite lattice is the square of a
-covolume, hence positive, and a positive definite unimodular lattice has determinant `1`.
+Conversely every positive semidefinite lattice of rank $`n` has a map to Euclidean space
+$`\mathbb{R}^n` carrying its form to the inner product: diagonalize the rational form in an
+orthogonal basis and rescale the coordinates by the square roots of its nonnegative diagonal values.
+For a positive definite lattice the image spans, so every positive definite lattice has a
+realization; this is what lets geometry-of-numbers arguments in $`\mathbb{R}^n` be applied to an
+abstract positive definite lattice. In particular the determinant of a positive definite lattice is
+the square of a covolume, hence positive, and a positive definite unimodular lattice has determinant
+$`1`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.gram_comp_eq_map_gramMatrix`: the Gram matrix of the image of a carrier
-  basis is the integral Gram matrix of the lattice.
-* `TauCeti.IntegralLattice.injective_of_inner_eq`: a realization of a nondegenerate lattice is
-  injective.
-* `TauCeti.IntegralLattice.linearIndependent_comp_basis`: it carries carrier bases to
-  `ℝ`-linearly independent families.
-* `TauCeti.IntegralLattice.discreteTopology_range`: the image of a map carrying the integral form
-  to the inner product is discrete; for a full realization it is a `ℤ`-lattice in `E`.
-* `TauCeti.IntegralLattice.covolume_range_sq_eq_determinant`: `covolume(φ(L))² = det L`.
-* `TauCeti.IntegralLattice.covolume_range_eq_sqrt_discriminant`: `covolume(φ(L)) = √(disc L)`.
-* `TauCeti.IntegralLattice.IsPosSemidef.exists_inner_eq`: a positive semidefinite lattice maps to
-  `ℝⁿ` with its form carried to the inner product.
-* `TauCeti.IntegralLattice.IsPosDef.exists_realization`: a positive definite lattice has a
-  realization in `ℝⁿ`.
-* `TauCeti.IntegralLattice.IsPosDef.determinant_pos`: a positive definite lattice has positive
-  determinant.
-* `TauCeti.IntegralLattice.IsPosDef.determinant_eq_one_of_isUnimodular`: a positive definite
-  unimodular lattice has determinant `1`.
+* {forward}`TauCeti.IntegralLattice.gram_comp_eq_map_gramMatrix`: the Gram matrix of the image of a
+  carrier basis is the integral Gram matrix of the lattice.
+* {forward}`TauCeti.IntegralLattice.injective_of_inner_eq`: a realization of a nondegenerate lattice
+  is injective.
+* {forward}`TauCeti.IntegralLattice.linearIndependent_comp_basis`: it carries carrier bases to
+  $`\mathbb{R}`-linearly independent families.
+* {forward}`TauCeti.IntegralLattice.discreteTopology_range`: the image of a map carrying the
+  integral form to the inner product is discrete; for a full realization it is a
+  $`\mathbb{Z}`-lattice in $`E`.
+* {forward}`TauCeti.IntegralLattice.covolume_range_sq_eq_determinant`:
+  $`\operatorname{covolume}(\varphi(L))^2 = \det L`.
+* {forward}`TauCeti.IntegralLattice.covolume_range_eq_sqrt_discriminant`:
+  $`\operatorname{covolume}(\varphi(L)) = \sqrt{\operatorname{disc}(L)}`.
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.exists_inner_eq`: a positive semidefinite lattice
+  maps to $`\mathbb{R}^n` with its form carried to the inner product.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.exists_realization`: a positive definite lattice has a
+  realization in $`\mathbb{R}^n`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.determinant_pos`: a positive definite lattice has
+  positive determinant.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.determinant_eq_one_of_isUnimodular`: a positive
+  definite unimodular lattice has determinant $`1`.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Chapter I, §2.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 1, §1.
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Chapter I, §2.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 1, §1.
 -/
 
 public section
@@ -114,7 +123,7 @@ theorem injective_of_inner_eq : Function.Injective φ := by
   exact_mod_cast h.symm
 
 /-- A map carrying the form of a nondegenerate lattice to the inner product carries every carrier
-basis to an `ℝ`-linearly independent family. -/
+basis to an $`\mathbb{R}`-linearly independent family. -/
 theorem linearIndependent_comp_basis {ι : Type*} (e : Basis ι ℤ L) :
     LinearIndependent ℝ (fun i ↦ φ (e i)) := by
   classical
@@ -128,7 +137,7 @@ include hspan
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The covolume identity.** The square of the covolume of a nondegenerate integral lattice,
+/-- *The covolume identity.* The square of the covolume of a nondegenerate integral lattice,
 realized in a real inner product space, is its determinant. -/
 theorem covolume_range_sq_eq_determinant :
     ZLattice.covolume (LinearMap.range φ) ^ 2 = L.determinant := by
@@ -154,10 +163,10 @@ end Gram
 
 /-! ### Existence of realizations -/
 
-/-- **A positive semidefinite lattice maps to Euclidean space by its form.** A positive
-semidefinite integral lattice of rank `n` has a `ℤ`-linear map to `ℝⁿ` carrying its integral form
-to the inner product. In an orthogonal basis of the rational form the map sends a vector to its
-coordinates, rescaled by the square roots of the nonnegative diagonal values. -/
+/-- *A positive semidefinite lattice maps to Euclidean space by its form.* A positive semidefinite
+integral lattice of rank $`n` has a $`\mathbb{Z}`-linear map to $`\mathbb{R}^n` carrying its
+integral form to the inner product. In an orthogonal basis of the rational form the map sends a
+vector to its coordinates, rescaled by the square roots of the nonnegative diagonal values. -/
 theorem IsPosSemidef.exists_inner_eq (hL : L.IsPosSemidef) :
     ∃ φ : L →ₗ[ℤ] EuclideanSpace ℝ (Fin (finrank ℤ L)),
       ∀ x y : L, ⟪φ x, φ y⟫_ℝ = L.integralForm x y := by
@@ -192,9 +201,9 @@ theorem IsPosSemidef.exists_inner_eq (hL : L.IsPosSemidef) :
   rw [← hd i]
   ring
 
-/-- **A positive definite lattice has a realization.** A positive definite integral lattice of
-rank `n` has a `ℤ`-linear map to `ℝⁿ` carrying its integral form to the inner product, whose
-image spans `ℝⁿ`. -/
+/-- *A positive definite lattice has a realization.* A positive definite integral lattice of rank
+$`n` has a $`\mathbb{Z}`-linear map to $`\mathbb{R}^n` carrying its integral form to the inner
+product, whose image spans $`\mathbb{R}^n`. -/
 theorem IsPosDef.exists_realization (hL : L.IsPosDef) :
     ∃ φ : L →ₗ[ℤ] EuclideanSpace ℝ (Fin (finrank ℤ L)),
       (∀ x y : L, ⟪φ x, φ y⟫_ℝ = L.integralForm x y) ∧
@@ -206,7 +215,7 @@ theorem IsPosDef.exists_realization (hL : L.IsPosDef) :
     (by simp)]
   exact Submodule.span_mono (Set.range_comp_subset_range _ _)
 
-/-- **A positive definite lattice has positive determinant**, the square of the covolume of any
+/-- *A positive definite lattice has positive determinant*, the square of the covolume of any
 of its realizations. -/
 theorem IsPosDef.determinant_pos (hL : L.IsPosDef) : 0 < L.determinant := by
   have : L.IsNondegenerate := ⟨(L.isPosDef_iff_isPosSemidef_and_nondegenerate.mp hL).2⟩
@@ -216,7 +225,7 @@ theorem IsPosDef.determinant_pos (hL : L.IsPosDef) : 0 < L.determinant := by
   have h := covolume_range_sq_eq_determinant hφ hspan
   exact_mod_cast h ▸ pow_pos (ZLattice.covolume_pos _ _) 2
 
-/-- A positive definite unimodular lattice has determinant `1`. -/
+/-- A positive definite unimodular lattice has determinant $`1`. -/
 theorem IsPosDef.determinant_eq_one_of_isUnimodular (hLp : L.IsPosDef) (hLu : L.IsUnimodular) :
     L.determinant = 1 := by
   have : L.IsNondegenerate := ⟨hLu.nondegenerate⟩

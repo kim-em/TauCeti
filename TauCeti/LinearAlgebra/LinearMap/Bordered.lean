@@ -10,36 +10,44 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bordering a map with a one-dimensional kernel and cokernel
 
-Let `D : M →ₗ[R] N` have kernel the line through `v` and range the kernel of a linear form `φ`.
-Choosing `ℓ` with `ℓ v = 1` and `c` with `φ c = 1`, the rank-one correction
-`D + ℓ ⊗ c : h ↦ D h + ℓ h • c` is bijective: `φ` recovers `ℓ h` from `D h + ℓ h • c`, which kills
-the kernel, and `c` spans a complement of the range. This is the derivative of the chart in a
-Lyapunov–Schmidt reduction at a point where the linearization has one-dimensional kernel and
-cokernel.
+Let $`D`, an $`R`-linear map from $`M` to $`N`, have kernel the line through $`v` and range the
+kernel of a linear form $`\varphi`. Choosing $`\mathcal{l}` with $`\mathcal{l} v = 1` and $`c` with
+$`\varphi c = 1`, the rank-one correction
+$`D + \mathcal{l} \otimes c : h \mapsto D h + \mathcal{l} h \cdot c` is bijective: $`\varphi`
+recovers $`\mathcal{l} h` from $`D h + \mathcal{l} h \cdot c`, which kills the kernel, and $`c`
+spans a complement of the range. This is the derivative of the chart in a Lyapunov–Schmidt reduction
+at a point where the linearization has one-dimensional kernel and cokernel.
 
-The same data border `D` to the block map `(h, r) ↦ (D h + r • c, ℓ h)` from `M × R` to `N × R`,
-which is bijective as well. It stabilizes `D` by the line through `c` and reads the solutions of
-`D h + r • c = 0` through the coordinate `ℓ`; for an operator between Banach spaces it is a kernel
-chart of the Fredholm determinant line. Conversely, if the block map of some `T` is bijective and
-`T u = a • c` with `ℓ u = 1` and `a` a unit, then `T` itself is bijective.
+The same data border $`D` to the block map $`(h, r) \mapsto (D h + r \cdot c, \mathcal{l} h)` from
+$`M \times R` to $`N \times R`, which is bijective as well. It stabilizes $`D` by the line through
+$`c` and reads the solutions of $`D h + r \cdot c = 0` through the coordinate $`\mathcal{l}`; for an
+operator between Banach spaces it is a kernel chart of the Fredholm determinant line. Conversely, if
+the block map of some $`T` is bijective and $`T u = a \cdot c` with $`\mathcal{l} u = 1` and $`a` a
+unit, then $`T` itself is bijective.
 
 ## Main results
 
-* `LinearMap.injective_add_smulRight`: `D + ℓ ⊗ c` is injective when `ker D` is the line through
-  `v`, `φ ∘ D = 0`, `ℓ v = 1` and `φ c = 1`.
-* `LinearMap.surjective_add_smulRight`: `D + ℓ ⊗ c` is onto when `D v = 0`, `range D = ker φ`,
-  `ℓ v = 1` and `φ c = 1`.
-* `LinearMap.bijective_add_smulRight`: both together.
-* `LinearMap.bijective_coprod_smulRight_prod`: the block map `(h, r) ↦ (D h + r • c, ℓ h)` is
-  bijective under the same hypotheses.
-* `LinearMap.eq_neg_mul_of_injective_coprod_smulRight_prod`: if the block map of `T` is injective
-  and `T u = a • c` with `ℓ u = 1`, then every solution of `T h + r • c = 0` has `r = -(ℓ h * a)`.
-* `LinearMap.bijective_of_bijective_coprod_smulRight_prod`: a map whose block map is bijective
-  and which sends a vector `u` with `ℓ u = 1` to a unit multiple of `c` is bijective.
+* {forward}`LinearMap.injective_add_smulRight`: $`D + \mathcal{l} \otimes c` is injective when
+  $`\ker D` is the line through $`v`, $`\varphi \circ D = 0`, $`\mathcal{l} v = 1` and
+  $`\varphi c = 1`.
+* {forward}`LinearMap.surjective_add_smulRight`: $`D + \mathcal{l} \otimes c` is onto when
+  $`D v = 0`, $`\operatorname{range} D = \ker \varphi`, $`\mathcal{l} v = 1` and $`\varphi c = 1`.
+* {forward}`LinearMap.bijective_add_smulRight`: both together.
+* {forward}`LinearMap.bijective_coprod_smulRight_prod`: the block map
+  $`(h, r) \mapsto (D h + r \cdot c, \mathcal{l} h)` is bijective under the same hypotheses.
+* {forward}`LinearMap.eq_neg_mul_of_injective_coprod_smulRight_prod`: if the block map of $`T` is
+  injective and $`T u = a \cdot c` with $`\mathcal{l} u = 1`, then every solution of
+  $`T h + r \cdot c = 0` has $`r = -(\mathcal{l}(h) \cdot a)`.
+* {forward}`LinearMap.bijective_of_bijective_coprod_smulRight_prod`: a map whose block map is
+  bijective and which sends a vector $`u` with $`\mathcal{l} u = 1` to a unit multiple of $`c` is
+  bijective.
 -/
 
 public section
@@ -51,8 +59,9 @@ open Function
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {D : M →ₗ[R] N} {v : M} {φ : N →ₗ[R] R} {ℓ : M →ₗ[R] R} {c : N}
 
-/-- If the kernel of `D` is the line through `v`, `φ` vanishes on the range of `D`, `ℓ v = 1` and
-`φ c = 1`, then `h ↦ D h + ℓ h • c` is injective. -/
+/-- If the kernel of {lean}`D` is the line through {lean}`v`, {lean}`φ` vanishes on the range of
+{lean}`D`, {lean}`ℓ v = 1` and {lean}`φ c = 1`, then $`h \mapsto D h + \mathcal{l} h \cdot c` is
+injective. -/
 theorem injective_add_smulRight (hker : ker D = R ∙ v) (hφ : ∀ y, φ (D y) = 0) (hℓ : ℓ v = 1)
     (hc : φ c = 1) : Injective (D + ℓ.smulRight c) := by
   refine (injective_iff_map_eq_zero _).2 fun h hz ↦ ?_
@@ -63,8 +72,8 @@ theorem injective_add_smulRight (hker : ker D = R ∙ v) (hφ : ∀ y, φ (D y) 
   obtain ⟨r, rfl⟩ := hDh
   simp_all
 
-/-- If the range of `D` is the kernel of `φ`, `D v = 0`, `ℓ v = 1` and `φ c = 1`, then
-`h ↦ D h + ℓ h • c` is onto. -/
+/-- If the range of {lean}`D` is the kernel of {lean}`φ`, {lean}`D v = 0`, {lean}`ℓ v = 1` and
+{lean}`φ c = 1`, then $`h \mapsto D h + \mathcal{l} h \cdot c` is onto. -/
 theorem surjective_add_smulRight (hv : D v = 0) (hrange : range D = ker φ) (hℓ : ℓ v = 1)
     (hc : φ c = 1) : Surjective (D + ℓ.smulRight c) := by
   intro z
@@ -76,18 +85,19 @@ theorem surjective_add_smulRight (hv : D v = 0) (hrange : range D = ker φ) (h�
   simp only [map_add, map_smul, hv, smul_zero, add_zero, hh₀, hℓ,
     smul_eq_mul, mul_one, add_sub_cancel, sub_add_cancel]
 
-/-- **Bordering a map with one-dimensional kernel and cokernel.** If the kernel of `D` is the line
-through `v`, the range of `D` is the kernel of `φ`, `ℓ v = 1` and `φ c = 1`, then
-`h ↦ D h + ℓ h • c` is bijective. -/
+/-- *Bordering a map with one-dimensional kernel and cokernel.* If the kernel of {lean}`D` is the
+line through {lean}`v`, the range of {lean}`D` is the kernel of {lean}`φ`, {lean}`ℓ v = 1` and
+{lean}`φ c = 1`, then $`h \mapsto D h + \mathcal{l} h \cdot c` is bijective. -/
 theorem bijective_add_smulRight (hker : ker D = R ∙ v) (hrange : range D = ker φ)
     (hℓ : ℓ v = 1) (hc : φ c = 1) : Bijective (D + ℓ.smulRight c) :=
   ⟨injective_add_smulRight hker (fun y ↦ mem_ker.1 (hrange ▸ mem_range_self D y)) hℓ hc,
     surjective_add_smulRight (mem_ker.1 (hker ▸ Submodule.mem_span_singleton_self v)) hrange hℓ
       hc⟩
 
-/-- **The block bordering of a map with one-dimensional kernel and cokernel.** If the kernel of
-`D` is the line through `v`, the range of `D` is the kernel of `φ`, `ℓ v = 1` and `φ c = 1`, then
-`(h, r) ↦ (D h + r • c, ℓ h)` is bijective. -/
+/-- *The block bordering of a map with one-dimensional kernel and cokernel.* If the kernel of
+{lean}`D` is the line through {lean}`v`, the range of {lean}`D` is the kernel of {lean}`φ`,
+{lean}`ℓ v = 1` and {lean}`φ c = 1`, then $`(h, r) \mapsto (D h + r \cdot c, \mathcal{l} h)` is
+bijective. -/
 theorem bijective_coprod_smulRight_prod (hker : ker D = R ∙ v) (hrange : range D = ker φ)
     (hℓ : ℓ v = 1) (hc : φ c = 1) :
     Bijective ((D.coprod ((LinearMap.id : R →ₗ[R] R).smulRight c)).prod (ℓ ∘ₗ fst R M R)) := by
@@ -111,9 +121,10 @@ theorem bijective_coprod_smulRight_prod (hker : ker D = R ∙ v) (hrange : range
     · simp [hDv, hh₀]
     · simp [hℓ]
 
-/-- **Solutions read through the block bordering.** If `(h, r) ↦ (T h + r • c, ℓ h)` is injective
-and `T u = a • c` for some `u` with `ℓ u = 1`, then every solution of `T h + r • c = 0` has
-`r = -(ℓ h * a)`: right multiplication by `a` reduces `T`. -/
+/-- *Solutions read through the block bordering.* If
+$`(h, r) \mapsto (T h + r \cdot c, \mathcal{l} h)` is injective and {lean}`T u = a • c` for some
+{lean}`u` with {lean}`ℓ u = 1`, then every solution of {lean}`T h + r • c = 0` has
+{lean}`r = -(ℓ h * a)`: right multiplication by {lean}`a` reduces {lean}`T`. -/
 theorem eq_neg_mul_of_injective_coprod_smulRight_prod {T : M →ₗ[R] N}
     (hT : Injective ((T.coprod ((LinearMap.id : R →ₗ[R] R).smulRight c)).prod (ℓ ∘ₗ fst R M R)))
     {u : M} {a : R} (hu : T u = a • c) (hℓu : ℓ u = 1) {h : M} {r : R} (hhr : T h + r • c = 0) :
@@ -122,8 +133,9 @@ theorem eq_neg_mul_of_injective_coprod_smulRight_prod {T : M →ₗ[R] N}
   have h₁ := hT (a₁ := (h, r)) (a₂ := (ℓ h • u, -(ℓ h * a))) (by simp [hu, hhr, hℓu, smul_smul])
   exact congrArg Prod.snd h₁
 
-/-- **Bijectivity from the block bordering.** If `(h, r) ↦ (T h + r • c, ℓ h)` is bijective and
-`T u = a • c` for some `u` with `ℓ u = 1` and a unit `a`, then `T` is bijective. -/
+/-- *Bijectivity from the block bordering.* If $`(h, r) \mapsto (T h + r \cdot c, \mathcal{l} h)` is
+bijective and {lean}`T u = a • c` for some {lean}`u` with {lean}`ℓ u = 1` and a unit {lean}`a`, then
+{lean}`T` is bijective. -/
 theorem bijective_of_bijective_coprod_smulRight_prod {T : M →ₗ[R] N}
     (hT : Bijective ((T.coprod ((LinearMap.id : R →ₗ[R] R).smulRight c)).prod (ℓ ∘ₗ fst R M R)))
     {u : M} {a : R} (hu : T u = a • c) (hℓu : ℓ u = 1) (ha : IsUnit a) : Bijective T := by

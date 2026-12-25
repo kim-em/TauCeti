@@ -7,33 +7,45 @@ module
 
 public import TauCeti.LinearAlgebra.GradedCorrespondence.Path
 public import TauCeti.LinearAlgebra.Graded.History.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component expansions of zero-extended transfers
 
-The *total transfer* of a graded correspondence is its total left lift followed by
+The _total transfer_ of a graded correspondence is its total left lift followed by
 the right leg. On an admissible homogeneous piece it is the lift across the span,
 whose homogeneous components are the transfers; it vanishes on inadmissible pieces.
 It is linear on mixed inputs, so graded correspondences on the arrows of a quiver,
 between the decomposed modules at their endpoints, give linear arrow maps between
 differently graded chamber modules.
 
-The path histories of total transfers are the finite component expansion of
-transfer compositions. Each step selects one transfer component of the whole previous
-decoration, and the step is zero when that decoration has inadmissible degree
-(`homogeneousHistory_totalTransfer_cons_apply`). For a fixed input the nonzero histories
-are finite and sum to the composite of total transfers, by the general
-`Quiver.Path.sum_homogeneousHistory` applied to the arrow maps `(C e).totalTransfer`.
+The path histories of total transfers are the finite component expansion of transfer compositions.
+Each step selects one transfer component of the whole previous decoration, and the step is zero when
+that decoration has inadmissible degree
+({forward (full := TauCeti.GradedCorrespondence.homogeneousHistory_totalTransfer_cons_apply)}`homogeneousHistory_totalTransfer_cons_apply`).
+For a fixed input the nonzero histories are finite and sum to the composite of total transfers, by
+the general
+{name (scope := "TauCeti.LinearAlgebra.Graded.History.Expansion")}`Quiver.Path.sum_homogeneousHistory`
+applied to the arrow maps {name}`TauCeti.GradedCorrespondence.totalTransfer` of $`C(e)` (for each
+arrow $`e`).
 
-The single-step formula is `decompose_right_liftLeftTotal_of_mem`. Selecting the
-same admissible degree at every vertex, the history of a path on the incoming
-homogeneous piece is the selected-transfer functor `GradedCorrespondence.transferFunctor`
-(`transferFunctor_map_hom_eq_homogeneousHistory`).
+The single-step formula is
+{name (full := TauCeti.GradedCorrespondence.decompose_right_liftLeftTotal_of_mem)}`decompose_right_liftLeftTotal_of_mem`.
+Selecting the same admissible degree at every vertex, the history of a path on the incoming
+homogeneous piece is the selected-transfer functor
+{name (full := TauCeti.GradedCorrespondence.transferFunctor)}`GradedCorrespondence.transferFunctor`
+({forward (full := TauCeti.GradedCorrespondence.transferFunctor_map_hom_eq_homogeneousHistory)}`transferFunctor_map_hom_eq_homogeneousHistory`).
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/History.lean` and
-`Mei/LinearAlgebra/GradedCorrespondence/History/Regrouping.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/History.lean][History] and
+[Mei/LinearAlgebra/GradedCorrespondence/History/Regrouping.lean][Regrouping] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[History]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/History.lean
+[Regrouping]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/History/Regrouping.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public noncomputable section

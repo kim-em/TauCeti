@@ -9,13 +9,15 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.Norm
 public import TauCeti.GroupTheory.Perm.Partition
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+
 /-!
 # The lattice of orbit averages
 
 Averaging coordinates in a characteristic-zero field along the cycles of a finite permutation
-projects onto its fixed space. The image of the integral coordinate lattice is generally larger
-than the integral fixed lattice: on a cycle of length `n`, its constant coordinate may be any
-element of `n⁻¹ ℤ`. We characterize this image and compute the index of the integral fixed lattice
+projects onto its fixed space. The image of the integral coordinate lattice is generally larger than
+the integral fixed lattice: on a cycle of length $`n`, its constant coordinate may be any element of
+$`n^{-1} \mathbb{Z}`. We characterize this image and compute the index of the integral fixed lattice
 in it as the product of the cycle lengths. In particular, averaging need not be an integral
 retraction: it is one exactly when every cycle has length one.
 
@@ -24,10 +26,10 @@ folding. It does not identify either lattice with a character or cocharacter lat
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 
-The averaging map is the normalized full cyclic sum `Equiv.Perm.permutationNorm`.
-The fixed-coordinate parametrization is `Equiv.Perm.permutationFixedEquiv`.
+The averaging map is the normalized full cyclic sum {name}`Equiv.Perm.permutationNorm`.
+The fixed-coordinate parametrization is {name}`Equiv.Perm.permutationFixedEquiv`.
 -/
 
 public noncomputable section
@@ -58,8 +60,8 @@ private theorem averageCoordinates_apply (a : Cycles σ → K) (c : Cycles σ) :
   simp [averageCoordinates, div_eq_mul_inv, mul_comm]
 
 open Classical in
-/-- Average each coordinate over its permutation cycle. This is a linear projection over `K`,
-not the section-dependent integral retraction `permutationFixedProjection`. -/
+/-- Average each coordinate over its permutation cycle. This is a linear projection over {lean}`K`,
+not the section-dependent integral retraction {name}`permutationFixedProjection`. -/
 def permutationAverage : (I → K) →ₗ[K]
     (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule :=
   letI := Fintype.ofFinite I
@@ -103,7 +105,7 @@ theorem permutationAverage_apply (v : I → K) (i : I) :
       simpa only [c, div_eq_mul_inv, mul_comm] using
         congrArg ((minimalPeriod σ c.out : K)⁻¹ * ·) hsum.symm
 
-/-- Averaging fixes every fixed vector over `K`. -/
+/-- Averaging fixes every fixed vector over {lean}`K`. -/
 @[simp]
 theorem permutationAverage_fixed
     (v : (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule) :
@@ -165,13 +167,13 @@ private theorem projectedCoordinates_injective :
   simp only [projectedCoordinates_apply, Quotient.out_eq] at h
   exact Int.cast_injective ((div_left_inj₀ (minimalPeriod_cast_ne_zero σ c)).mp h)
 
-/-- The integral vectors in the permutation-fixed space over `K`. -/
+/-- The integral vectors in the permutation-fixed space over {lean}`K`. -/
 def permutationIntegralLattice : Submodule ℤ
     (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule :=
   LinearMap.range (integralCoordinates σ)
 
 /-- The lattice of cycle averages of integral coordinate vectors. Its coordinate on a cycle
-of length `n` lies in `n⁻¹ ℤ`. -/
+of length $`n` lies in $`n^{-1} \mathbb{Z}`. -/
 def permutationProjectedLattice : Submodule ℤ
     (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule :=
   LinearMap.range (projectedCoordinates σ)
@@ -195,7 +197,7 @@ theorem mem_permutationIntegralLattice_iff
     exact permutationFixed_apply_eq_of_quotient_eq σ v (Quotient.out_eq _)
 
 /-- A fixed vector belongs to the projected integral lattice exactly when its coordinate on
-each cycle of length `n` is an integer divided by `n`. -/
+each cycle of length $`n` is an integer divided by $`n`. -/
 @[simp]
 theorem mem_permutationProjectedLattice_iff
     (v : (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule) :
@@ -217,7 +219,7 @@ theorem mem_permutationProjectedLattice_iff
     exact hc.symm.trans (permutationFixed_apply_eq_of_quotient_eq σ v (Quotient.out_eq _))
 
 /-- The lattice described by cycle denominators is precisely the image of the integral
-coordinate lattice under averaging over `K`. -/
+coordinate lattice under averaging over {lean}`K`. -/
 theorem mem_permutationProjectedLattice_iff_exists_average
     (v : (LinearEquiv.funCongrLeft K K σ).toLinearMap.fixedSubmodule) :
     v ∈ permutationProjectedLattice (K := K) σ ↔

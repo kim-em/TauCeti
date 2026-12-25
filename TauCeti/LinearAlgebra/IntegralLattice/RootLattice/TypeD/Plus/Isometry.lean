@@ -10,55 +10,60 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Signed
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.TypeD.Basic
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The isometry group of `Dₙ⁺` beyond rank eight
+# The isometry group of $`D_n^+` beyond rank eight
 
-For `8 ∣ n` the spinor glue lattice `Dₙ⁺ = Dₙ ∪ (s + Dₙ)`, `s = (1/2, …, 1/2)`, is even and
-unimodular (`TauCeti.IntegralLattice.checkerboardPlusLattice`). This file computes its full
-isometry group when `n > 8`: it is the group `W(Dₙ)` of signed permutations of the coordinates
-with an even number of sign changes (`TauCeti.DynkinType.typeDWeylSubgroup`), of order
-`2ⁿ⁻¹ · n!`. In particular `|O(D₁₆⁺)| = 2¹⁵ · 16! = 685597979049984000`.
+For $`8 \mid n` the spinor glue lattice $`D_n^+ = D_n \cup (s + D_n)`, $`s = (1/2, \ldots, 1/2)`, is
+even and unimodular ({name}`TauCeti.IntegralLattice.checkerboardPlusLattice`). This file computes
+its full isometry group when $`n > 8`: it is the group $`W(D_n)` of signed permutations of the
+coordinates with an even number of sign changes ({name}`TauCeti.DynkinType.typeDWeylSubgroup`), of
+order $`2^{n-1} \cdot n!`. In particular $`|O(D_{16}^+)| = 2^{15} \cdot 16! = 685597979049984000`.
 
 The proof follows the roots and the glue.
 
-* Every signed permutation `w` preserves the dot product and the checkerboard lattice `Dₙ`.
-  It moves the spinor vector to `w • s`, whose coordinates are `±1/2`, and `w • s - s` lies in
-  `Dₙ` exactly when the number of sign changes is even. So the signed permutations stabilizing
-  the spinor class are the even-sign subgroup, and these are the isometries of `Dₙ⁺` they give.
-* Conversely let `e` be an isometry of `Dₙ⁺`. Beyond rank eight the roots of `Dₙ⁺` lie in `Dₙ`
-  (`TauCeti.IntegralLattice.mem_checkerboardLattice_carrier_of_mem_vectorsOfNorm_two`), so `e`
-  sends `eᵢ ± eⱼ` to integral vectors. Hence the image `e eᵢ` of a standard basis vector has
-  half-integral coordinates, and all `e eⱼ` have the same coordinates modulo `ℤ`. A coordinate
-  `k` in which they are not integral would give `∑ⱼ (e eⱼ)ₖ² ≥ n / 4 > 1`, while this sum is
-  `‖e⁻¹ eₖ‖² = 1`. So each `e eᵢ` is an integral vector of norm one, that is `±e_{σ i}`, and
-  orthogonality makes `σ` a permutation. Thus `e` acts by a signed permutation, which stabilizes
-  the spinor class because `e s ∈ Dₙ⁺` and `e s ∉ Dₙ`.
+* Every signed permutation $`w` preserves the dot product and the checkerboard lattice $`D_n`. It
+  moves the spinor vector to $`w \cdot s`, whose coordinates are $`\pm1/2`, and $`w \cdot s - s`
+  lies in $`D_n` exactly when the number of sign changes is even. So the signed permutations
+  stabilizing the spinor class are the even-sign subgroup, and these are the isometries of $`D_n^+`
+  they give.
+* Conversely let $`e` be an isometry of $`D_n^+`. Beyond rank eight the roots of $`D_n^+` lie in
+  $`D_n` ({name}`TauCeti.IntegralLattice.mem_checkerboardLattice_carrier_of_mem_vectorsOfNorm_two`),
+  so $`e` sends $`e_i \pm e_j` to integral vectors. Hence the image $`e e_i` of a standard basis
+  vector has half-integral coordinates, and all $`e e_j` have the same coordinates modulo
+  $`\mathbb{Z}`. A coordinate $`k` in which they are not integral would give
+  $`\sum_j (e e_j)_k^2 \ge n / 4 > 1`, while this sum is $`\|e^{-1} e_k\|^2 = 1`. So each $`e e_i`
+  is an integral vector of norm one, that is $`\pm e_{\sigma i}`, and orthogonality makes $`\sigma`
+  a permutation. Thus $`e` acts by a signed permutation, which stabilizes the spinor class because
+  $`e s \in D_n^+` and $`e s \notin D_n`.
 
-At `n = 8` the spinor coset contains roots, `D₈⁺` is the `E₈` root lattice, and the even-sign
-subgroup is a proper subgroup of its isometry group: the hypothesis `8 < n` cannot be dropped.
+At $`n = 8` the spinor coset contains roots, $`D_8^+` is the $`E_8` root lattice, and the even-sign
+subgroup is a proper subgroup of its isometry group: the hypothesis $`8 < n` cannot be dropped.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.checkerboardPlusSignedIsometry`: the even-sign signed permutations
-  act on `Dₙ⁺` by isometries.
-* `TauCeti.IntegralLattice.checkerboardPlusIsometryEquiv`: for `n > 8` this action is an
-  isomorphism `W(Dₙ) ≃* O(Dₙ⁺)`.
+* {forward}`TauCeti.IntegralLattice.checkerboardPlusSignedIsometry`: the even-sign signed
+  permutations act on $`D_n^+` by isometries.
+* {forward}`TauCeti.IntegralLattice.checkerboardPlusIsometryEquiv`: for $`n > 8` this action is an
+  isomorphism $`W(D_n) \simeq_{*} O(D_n^+)`.
 
 ## Main results
 
-* `smul_checkerboardSpinor_sub_checkerboardSpinor_mem_checkerboardCarrier_iff`: a signed
-  permutation fixes the spinor class exactly when it changes an even number of signs.
-* `TauCeti.IntegralLattice.natCard_isometry_checkerboardPlusLattice`: for `8 ∣ n` and `n > 8`,
-  `|O(Dₙ⁺)| = 2ⁿ⁻¹ · n!`.
-* `TauCeti.IntegralLattice.natCard_isometry_checkerboardPlusLattice_sixteen`:
-  `|O(D₁₆⁺)| = 2¹⁵ · 16!`.
+* {forward (full := TauCeti.IntegralLattice.smul_checkerboardSpinor_sub_checkerboardSpinor_mem_checkerboardCarrier_iff)}`smul_checkerboardSpinor_sub_checkerboardSpinor_mem_checkerboardCarrier_iff`:
+  a signed permutation fixes the spinor class exactly when it changes an even number of signs.
+* {forward}`TauCeti.IntegralLattice.natCard_isometry_checkerboardPlusLattice`: for $`8 \mid n` and
+  $`n > 8`, $`|O(D_n^+)| = 2^{n-1} \cdot n!`.
+* {forward}`TauCeti.IntegralLattice.natCard_isometry_checkerboardPlusLattice_sixteen`:
+  $`|O(D_{16}^+)| = 2^{15} \cdot 16!`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §§7.1 and 8.1, and Chapter 16, Table 16.7.
-* W. Ebeling, *Lattices and Codes*, Chapter 1, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1, §1.4.
 -/
 
 public section
@@ -71,9 +76,9 @@ variable {n : ℕ}
 
 /-! ### Signed permutations of the coordinates -/
 
-/-- **The stabilizer of the spinor class is the even-sign subgroup.** A signed permutation `w`
-moves the spinor vector `s` by an element of `Dₙ` exactly when it changes an even number of
-signs: `w • s - s` has a coordinate `-1` for each sign change and `0` elsewhere. -/
+/-- *The stabilizer of the spinor class is the even-sign subgroup.* A signed permutation {lean}`w`
+moves the spinor vector $`s` by an element of $`D_n` exactly when it changes an even number of
+signs: $`w \cdot s - s` has a coordinate $`-1` for each sign change and $`0` elsewhere. -/
 theorem smul_checkerboardSpinor_sub_checkerboardSpinor_mem_checkerboardCarrier_iff
     (w : WreathProduct ℤˣ (Fin n)) :
     w • checkerboardSpinor n - checkerboardSpinor n ∈ checkerboardCarrier n ↔
@@ -94,7 +99,7 @@ theorem smul_checkerboardSpinor_sub_checkerboardSpinor_mem_checkerboardCarrier_i
     neg_one_pow_eq_one_iff_even (by decide), Finset.sum_neg_distrib, even_neg, ← Nat.cast_sum,
     Int.even_natCast]
 
-/-- **Even-sign permutations preserve `Dₙ⁺`**, in even rank: they preserve `Dₙ` and the spinor
+/-- *Even-sign permutations preserve $`D_n^+`*, in even rank: they preserve $`D_n` and the spinor
 class. -/
 theorem smul_mem_checkerboardPlusCarrier_iff (hn : Even n) {w : WreathProduct ℤˣ (Fin n)}
     (hw : w ∈ typeDWeylSubgroup n) (x : Fin n → ℚ) :
@@ -108,9 +113,10 @@ theorem smul_mem_checkerboardPlusCarrier_iff (hn : Even n) {w : WreathProduct �
     simp [smul_sub]
   rw [hsub, smul_mem_checkerboardCarrier_iff]
 
-/-! ### The even-sign subgroup acts on `Dₙ⁺` -/
+/-! ### The even-sign subgroup acts on $`D_n^+` -/
 
-/-- The signed permutation `w`, an element of the even-sign subgroup, as an isometry of `Dₙ⁺`. -/
+/-- The signed permutation {lean}`w`, an element of the even-sign subgroup, as an isometry of
+$`D_n^+`. -/
 private noncomputable def signedIsometry (hn : 8 ∣ n) (w : typeDWeylSubgroup n) :
     Isometry (checkerboardPlusLattice n hn) (checkerboardPlusLattice n hn) where
   toIsometryEquiv :=
@@ -133,14 +139,15 @@ private noncomputable def signedIsometry (hn : 8 ∣ n) (w : typeDWeylSubgroup n
       exact (hmem y).mpr hy
     · rwa [f.apply_symm_apply]
 
-/-- The isometry of `Dₙ⁺` attached to an even-sign permutation acts by that signed permutation. -/
+/-- The isometry of $`D_n^+` attached to an even-sign permutation acts by that signed permutation.
+-/
 private theorem signedIsometry_apply (hn : 8 ∣ n) (w : typeDWeylSubgroup n) (x : Fin n → ℚ) :
     signedIsometry hn w x = (w : WreathProduct ℤˣ (Fin n)) • x :=
   (WreathProduct.smul_eq_signedEquiv _ x).symm
 
-/-- **The even-sign subgroup acts on `Dₙ⁺` by isometries**: for `8 ∣ n`, a signed permutation of
-the coordinates with an even number of sign changes preserves the dot product, `Dₙ` and the
-spinor class, hence `Dₙ⁺`. -/
+/-- *The even-sign subgroup acts on $`D_n^+` by isometries*: for $`8 \mid n`, a signed permutation
+of the coordinates with an even number of sign changes preserves the dot product, $`D_n` and the
+spinor class, hence $`D_n^+`. -/
 noncomputable def checkerboardPlusSignedIsometry (hn : 8 ∣ n) :
     typeDWeylSubgroup n →* Isometry (checkerboardPlusLattice n hn) (checkerboardPlusLattice n hn)
     where
@@ -151,7 +158,7 @@ noncomputable def checkerboardPlusSignedIsometry (hn : 8 ∣ n) :
     rw [Isometry.mul_apply, signedIsometry_apply, signedIsometry_apply, signedIsometry_apply,
       Subgroup.coe_mul, mul_smul]
 
-/-- The isometry of `Dₙ⁺` attached to an even-sign permutation acts by that signed
+/-- The isometry of $`D_n^+` attached to an even-sign permutation acts by that signed
 permutation of the coordinates. -/
 @[simp]
 theorem checkerboardPlusSignedIsometry_apply (hn : 8 ∣ n) (w : typeDWeylSubgroup n)
@@ -159,15 +166,15 @@ theorem checkerboardPlusSignedIsometry_apply (hn : 8 ∣ n) (w : typeDWeylSubgro
     checkerboardPlusSignedIsometry hn w x = (w : WreathProduct ℤˣ (Fin n)) • x :=
   signedIsometry_apply hn w x
 
-/-- Distinct even-sign permutations give distinct isometries of `Dₙ⁺`, since signed permutations
-act faithfully on `ℚⁿ`. -/
+/-- Distinct even-sign permutations give distinct isometries of $`D_n^+`, since signed permutations
+act faithfully on $`\mathbb{Q}^n`. -/
 theorem checkerboardPlusSignedIsometry_injective (hn : 8 ∣ n) :
     Function.Injective (checkerboardPlusSignedIsometry hn) := by
   refine (injective_iff_map_eq_one _).mpr fun w hw ↦ Subtype.ext <| eq_of_smul_eq_smul
     (α := Fin n → ℚ) fun x ↦ by
       simpa using congrArg (fun e ↦ e x) hw
 
-/-! ### Every isometry of `Dₙ⁺` is a signed permutation beyond rank eight -/
+/-! ### Every isometry of $`D_n^+` is a signed permutation beyond rank eight -/
 
 section Surjective
 
@@ -175,7 +182,7 @@ variable (hn : 8 ∣ n) (hn8 : 8 < n) (e : Isometry (checkerboardPlusLattice n h
   (checkerboardPlusLattice n hn))
 
 include hn8 in
-/-- An isometry of `Dₙ⁺` maps `Dₙ` vectors of norm two into `Dₙ`, beyond rank eight. -/
+/-- An isometry of $`D_n^+` maps $`D_n` vectors of norm two into $`D_n`, beyond rank eight. -/
 private theorem apply_mem_checkerboardCarrier_of_dotProduct_self_eq_two {x : Fin n → ℚ}
     (hx : x ∈ checkerboardCarrier n) (h2 : x ⬝ᵥ x = 2) : e x ∈ checkerboardCarrier n := by
   have heven : Even n := hn.even (by decide)
@@ -189,8 +196,8 @@ private theorem apply_mem_checkerboardCarrier_of_dotProduct_self_eq_two {x : Fin
   rwa [checkerboardLattice_carrier] at hroot
 
 include hn8 in
-/-- The images under an isometry of `Dₙ⁺` of two standard basis vectors differ by an integral
-vector, the image of the root `eᵢ - eⱼ`. -/
+/-- The images under an isometry of $`D_n^+` of two standard basis vectors differ by an integral
+vector, the image of the root $`e_i - e_j`. -/
 private theorem apply_single_sub_apply_single_integral (i j k : Fin n) :
     ∃ z : ℤ, e (Pi.single i 1) k - e (Pi.single j 1) k = z := by
   rcases eq_or_ne i j with rfl | hij
@@ -204,8 +211,8 @@ private theorem apply_single_sub_apply_single_integral (i j k : Fin n) :
   simp [sub_eq_add_neg]
 
 include hn8 in
-/-- Twice the image of a standard basis vector under an isometry of `Dₙ⁺` is integral, the sum of
-the images of the roots `eᵢ + eⱼ` and `eᵢ - eⱼ`. -/
+/-- Twice the image of a standard basis vector under an isometry of $`D_n^+` is integral, the sum of
+the images of the roots $`e_i + e_j` and $`e_i - e_j`. -/
 private theorem two_mul_apply_single_integral (i k : Fin n) :
     ∃ z : ℤ, 2 * e (Pi.single i 1) k = z := by
   have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
@@ -221,13 +228,13 @@ private theorem two_mul_apply_single_integral (i k : Fin n) :
   push_cast
   linarith
 
-/-- An isometry of `Dₙ⁺` preserves the dot product. -/
+/-- An isometry of $`D_n^+` preserves the dot product. -/
 private theorem dotProduct_apply_apply (x y : Fin n → ℚ) : e x ⬝ᵥ e y = x ⬝ᵥ y := by
   rw [← checkerboardPlusLattice_form_apply n hn, ← checkerboardPlusLattice_form_apply n hn,
     e.map_app]
 
-/-- The `k`-th coordinates of the images of the standard basis vectors have squares summing to
-one: they are the coordinates of `e⁻¹ eₖ`. -/
+/-- The {lean}`k`-th coordinates of the images of the standard basis vectors have squares summing to
+one: they are the coordinates of $`e^{-1} e_k`. -/
 private theorem sum_apply_single_sq (k : Fin n) :
     ∑ j, e (Pi.single j 1) k * e (Pi.single j 1) k = 1 := by
   have hcoord (j : Fin n) : e (Pi.single j 1) k = e.symm (Pi.single k 1) j := by
@@ -239,9 +246,9 @@ private theorem sum_apply_single_sq (k : Fin n) :
   exact h.symm
 
 include hn8 in
-/-- **Beyond rank eight, an isometry of `Dₙ⁺` maps standard basis vectors to integral
-vectors.** A non-integral coordinate `k` would be half-integral in every image `e eⱼ`, so that
-`∑ⱼ (e eⱼ)ₖ² ≥ n / 4 > 1`. -/
+/-- *Beyond rank eight, an isometry of $`D_n^+` maps standard basis vectors to integral vectors.* A
+non-integral coordinate {lean}`k` would be half-integral in every image $`e e_j`, so that
+$`\sum_j (e e_j)_k^2 \ge n / 4 > 1`. -/
 private theorem apply_single_integral (i k : Fin n) : ∃ z : ℤ, e (Pi.single i 1) k = z := by
   obtain ⟨t, ht⟩ := two_mul_apply_single_integral hn hn8 e i k
   by_contra hnot
@@ -269,7 +276,7 @@ private theorem apply_single_integral (i k : Fin n) : ∃ z : ℤ, e (Pi.single 
   linarith
 
 include hn8 in
-/-- **Beyond rank eight, every isometry of `Dₙ⁺` is an even-sign signed permutation.** -/
+/-- *Beyond rank eight, every isometry of $`D_n^+` is an even-sign signed permutation.* -/
 private theorem exists_eq_smul :
     ∃ w ∈ typeDWeylSubgroup n, ∀ x, e x = w • x := by
   have hnorm (i : Fin n) : e (Pi.single i 1) ⬝ᵥ e (Pi.single i 1) = 1 := by
@@ -313,8 +320,8 @@ private theorem exists_eq_smul :
 
 end Surjective
 
-/-- **Beyond rank eight, every isometry of `Dₙ⁺` is an even-sign permutation.** Its roots lie in
-`Dₙ`, which forces it to permute the lines of the coordinate axes, and it must fix the spinor
+/-- *Beyond rank eight, every isometry of $`D_n^+` is an even-sign permutation.* Its roots lie in
+$`D_n`, which forces it to permute the lines of the coordinate axes, and it must fix the spinor
 class. -/
 theorem checkerboardPlusSignedIsometry_surjective (hn : 8 ∣ n) (hn8 : 8 < n) :
     Function.Surjective (checkerboardPlusSignedIsometry hn) := fun e ↦ by
@@ -322,15 +329,15 @@ theorem checkerboardPlusSignedIsometry_surjective (hn : 8 ∣ n) (hn8 : 8 < n) :
   exact ⟨⟨w, hw⟩, Isometry.ext fun x ↦
     (checkerboardPlusSignedIsometry_apply hn _ x).trans (he x).symm⟩
 
-/-- **The isometry group of `Dₙ⁺` is `W(Dₙ)` beyond rank eight.** For `8 ∣ n` with `n > 8`, the
-isometries of `Dₙ⁺` are exactly the signed permutations of the coordinates with an even number
-of sign changes. -/
+/-- *The isometry group of $`D_n^+` is $`W(D_n)` beyond rank eight.* For $`8 \mid n` with $`n > 8`,
+the isometries of $`D_n^+` are exactly the signed permutations of the coordinates with an even
+number of sign changes. -/
 noncomputable def checkerboardPlusIsometryEquiv (hn : 8 ∣ n) (hn8 : 8 < n) :
     typeDWeylSubgroup n ≃* Isometry (checkerboardPlusLattice n hn) (checkerboardPlusLattice n hn) :=
   MulEquiv.ofBijective (checkerboardPlusSignedIsometry hn)
     ⟨checkerboardPlusSignedIsometry_injective hn, checkerboardPlusSignedIsometry_surjective hn hn8⟩
 
-/-- The isometry of `Dₙ⁺` attached to an even-sign permutation acts by that signed
+/-- The isometry of $`D_n^+` attached to an even-sign permutation acts by that signed
 permutation of the coordinates. -/
 @[simp]
 theorem checkerboardPlusIsometryEquiv_apply (hn : 8 ∣ n) (hn8 : 8 < n) (w : typeDWeylSubgroup n)
@@ -338,15 +345,15 @@ theorem checkerboardPlusIsometryEquiv_apply (hn : 8 ∣ n) (hn8 : 8 < n) (w : ty
     checkerboardPlusIsometryEquiv hn hn8 w x = (w : WreathProduct ℤˣ (Fin n)) • x :=
   checkerboardPlusSignedIsometry_apply hn w x
 
-/-- **The order of the isometry group of `Dₙ⁺`.** For `8 ∣ n` with `n > 8`,
-`|O(Dₙ⁺)| = 2ⁿ⁻¹ · n!`. -/
+/-- *The order of the isometry group of $`D_n^+`.* For $`8 \mid n` with $`n > 8`,
+$`|O(D_n^+)| = 2^{n-1} \cdot n!`. -/
 theorem natCard_isometry_checkerboardPlusLattice (hn : 8 ∣ n) (hn8 : 8 < n) :
     Nat.card (Isometry (checkerboardPlusLattice n hn) (checkerboardPlusLattice n hn)) =
       2 ^ (n - 1) * n.factorial := by
   rw [← Nat.card_congr (checkerboardPlusIsometryEquiv hn hn8).toEquiv,
     card_typeDWeylSubgroup (by omega)]
 
-/-- **The order of the isometry group of `D₁₆⁺`** is `2¹⁵ · 16! = 685597979049984000`. -/
+/-- *The order of the isometry group of $`D_{16}^+`* is $`2^{15} \cdot 16! = 685597979049984000`. -/
 theorem natCard_isometry_checkerboardPlusLattice_sixteen :
     Nat.card (Isometry (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2))
       (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2))) = 2 ^ 15 * Nat.factorial 16 :=

@@ -7,61 +7,68 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.TwoElementary
 public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Rescaled
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even two-elementary lattices
 
-An even nondegenerate integral lattice `L` is *`2`-elementary* when its discriminant group
-`A_L = Lᵛ/L` is `(ℤ/2)^a`. Nikulin attaches to it the invariants `(δ; t₊, t₋, a)`, where
-`(t₊, t₋)` is the signature and `δ = 0` exactly when the half-norm discriminant form `q_L` takes
-values in `½ℤ/ℤ`. His Theorem 3.6.2 says that an even `2`-elementary lattice with invariants
-`(δ; t₊, t₋, a)` exists exactly when seven arithmetic conditions hold:
+An even nondegenerate integral lattice $`L` is _$`2`-elementary_ when its discriminant group
+$`A_L = L^v/L` is $`(\mathbb{Z}/2)^a`. Nikulin attaches to it the invariants
+$`(\delta; t_+, t_-, a)`, where $`(t_+, t_-)` is the signature and $`\delta = 0` exactly when the
+half-norm discriminant form $`q_L` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. His Theorem
+3.6.2 says that an even $`2`-elementary lattice with invariants $`(\delta; t_+, t_-, a)` exists
+exactly when seven arithmetic conditions hold:
 
-1. `a ≤ t₊ + t₋`;
-2. `t₊ + t₋ + a ≡ 0 (mod 2)`;
-3. `t₊ − t₋ ≡ 0 (mod 4)` when `δ = 0`;
-4. `δ = 0` and `t₊ − t₋ ≡ 0 (mod 8)` when `a = 0`;
-5. `t₊ − t₋ ≡ ±1 (mod 8)` when `a = 1`;
-6. `δ = 0` when `a = 2` and `t₊ − t₋ ≡ 4 (mod 8)`;
-7. `t₊ − t₋ ≡ 0 (mod 8)` when `δ = 0` and `a = t₊ + t₋`.
+1. $`a \le t_+ + t_-`;
+2. $`t_+ + t_- + a \equiv 0 (\operatorname{mod}(2))`;
+3. $`t_+ - t_- \equiv 0 (\operatorname{mod}(4))` when $`\delta = 0`;
+4. $`\delta = 0` and $`t_+ - t_- \equiv 0 (\operatorname{mod}(8))` when $`a = 0`;
+5. $`t_+ - t_- \equiv \pm1 (\operatorname{mod}(8))` when $`a = 1`;
+6. $`\delta = 0` when $`a = 2` and $`t_+ - t_- \equiv 4 (\operatorname{mod}(8))`;
+7. $`t_+ - t_- \equiv 0 (\operatorname{mod}(8))` when $`\delta = 0` and $`a = t_+ + t_-`.
 
-This file records the conditions as the structure `TwoElementaryAdmissible`, with one field per
-clause, and proves that they are necessary. Conditions 2 to 6 follow from Milgram's theorem
-`sign q_L ≡ t₊ − t₋ (mod 8)` together with the decomposition of a nondegenerate `2`-elementary
-finite quadratic module into the generators `q_θ^{(2)}(2)`, `u^{(2)}(2)` and `v^{(2)}(2)`.
-Conditions 1 and 7 come from the lattice: since `2Lᵛ ⊆ L`, the order `2^a` of `A_L` divides the
-index `2^{t₊ + t₋}` of `2Lᵛ` in `Lᵛ`, and if they are equal then `L = 2Lᵛ`, so that `Lᵛ` with the
-doubled form is an integral unimodular lattice of the same signature, even when `δ = 0`.
+This file records the conditions as the structure
+{forward (full := TauCeti.IntegralLattice.TwoElementaryAdmissible)}`TwoElementaryAdmissible`, with
+one field per clause, and proves that they are necessary. Conditions 2 to 6 follow from Milgram's
+theorem $`\operatorname{sign}(q_L) \equiv t_+ - t_-(\operatorname{mod}(8))` together with the
+decomposition of a nondegenerate $`2`-elementary finite quadratic module into the generators
+$`q_{\theta}^{(2)}(2)`, $`u^{(2)}(2)` and $`v^{(2)}(2)`. Conditions 1 and 7 come from the lattice:
+since $`2L^v \subseteq L`, the order $`2^a` of $`A_L` divides the index $`2^{t_+ + t_-}` of $`2L^v`
+in $`L^v`, and if they are equal then $`L = 2L^v`, so that $`L^v` with the doubled form is an
+integral unimodular lattice of the same signature, even when $`\delta = 0`.
 
-The boundary clauses 4 to 7 cannot be dropped: the tuples `(0; 4, 0, 0)`, `(1; 3, 0, 1)`,
-`(1; 4, 0, 2)` and `(0; 4, 0, 4)` satisfy every condition before clause 4, 5, 6 and 7
-respectively, and `TauCeti.IntegralLattice.not_twoElementaryAdmissible_boundary_witnesses`
+The boundary clauses 4 to 7 cannot be dropped: the tuples $`(0; 4, 0, 0)`, $`(1; 3, 0, 1)`,
+$`(1; 4, 0, 2)` and $`(0; 4, 0, 4)` satisfy every condition before clause 4, 5, 6 and 7
+respectively, and {forward}`TauCeti.IntegralLattice.not_twoElementaryAdmissible_boundary_witnesses`
 records that none of them is admissible.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.TwoElementaryAdmissible`: Nikulin's seven conditions on
-  `(δ; t₊, t₋, a)`.
-* `TauCeti.IntegralLattice.TwoElementaryLatticeWithInvariants`: an even `2`-elementary lattice
-  with invariants `(δ; t₊, t₋, a)` exists.
+* {forward}`TauCeti.IntegralLattice.TwoElementaryAdmissible`: Nikulin's seven conditions on
+  $`(\delta; t_+, t_-, a)`.
+* {forward}`TauCeti.IntegralLattice.TwoElementaryLatticeWithInvariants`: an even $`2`-elementary
+  lattice with invariants $`(\delta; t_+, t_-, a)` exists.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.four_dvd_sigPos_sub_sigNeg_of_level_dvd_two`: an even lattice whose
-  level divides `2`, that is, whose `q_L` takes values in `½ℤ/ℤ`, has `t₊ − t₋ ≡ 0 (mod 4)`.
-  Condition 3 is its `2`-elementary case.
-* `TauCeti.IntegralLattice.four_dvd_finrank_of_level_dvd_two`: in particular a positive definite
-  even lattice of level dividing `2` has rank divisible by `4`.
-* `TauCeti.IntegralLattice.twoElementaryLatticeWithInvariants_iff`: the defining characterization
-  of the existence predicate.
-* `TauCeti.IntegralLattice.twoElementaryAdmissible_sigPos_sigNeg`: the invariants of an even
-  `2`-elementary lattice satisfy Nikulin's conditions.
-* `TauCeti.IntegralLattice.TwoElementaryLatticeWithInvariants.twoElementaryAdmissible`: the
+* {forward}`TauCeti.IntegralLattice.four_dvd_sigPos_sub_sigNeg_of_level_dvd_two`: an even lattice
+  whose level divides $`2`, that is, whose $`q_L` takes values in
+  $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`, has $`t_+ - t_- \equiv 0 (\operatorname{mod}(4))`. Condition
+  3 is its $`2`-elementary case.
+* {forward}`TauCeti.IntegralLattice.four_dvd_finrank_of_level_dvd_two`: in particular a positive
+  definite even lattice of level dividing $`2` has rank divisible by $`4`.
+* {forward}`TauCeti.IntegralLattice.twoElementaryLatticeWithInvariants_iff`: the defining
+  characterization of the existence predicate.
+* {forward}`TauCeti.IntegralLattice.twoElementaryAdmissible_sigPos_sigNeg`: the invariants of an
+  even $`2`-elementary lattice satisfy Nikulin's conditions.
+* {forward}`TauCeti.IntegralLattice.TwoElementaryLatticeWithInvariants.twoElementaryAdmissible`: the
   necessity half of Nikulin's Theorem 3.6.2.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, Theorem 3.6.2.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, Theorem 3.6.2.
 -/
 
 public section
@@ -76,27 +83,28 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 /-! ## Nikulin's conditions -/
 
-/-- **Nikulin's seven conditions** on the invariants `(δ; t₊, t₋, a)` of an even `2`-elementary
-lattice. Conditions 4 to 7 are boundary clauses at `a = 0`, `a = 1`, `a = 2` and `a = t₊ + t₋`. -/
+/-- *Nikulin's seven conditions* on the invariants $`(\delta; t_+, t_-, a)` of an even
+$`2`-elementary lattice. Conditions 4 to 7 are boundary clauses at $`a = 0`, $`a = 1`, $`a = 2` and
+$`a = t_+ + t_-`. -/
 structure TwoElementaryAdmissible (δ : ZMod 2) (tp tm a : ℕ) : Prop where
-  /-- (1) `a ≤ t₊ + t₋`. -/
+  /-- (1) $`a \le t_+ + t_-`. -/
   le_rank : a ≤ tp + tm
-  /-- (2) `t₊ + t₋ + a ≡ 0 (mod 2)`. -/
+  /-- (2) $`t_+ + t_- + a \equiv 0 (\operatorname{mod}(2))`. -/
   parity : ((tp + tm + a : ℕ) : ZMod 2) = 0
-  /-- (3) `t₊ − t₋ ≡ 0 (mod 4)` when `δ = 0`. -/
+  /-- (3) $`t_+ - t_- \equiv 0 (\operatorname{mod}(4))` when $`\delta = 0`. -/
   four_of_delta_zero : δ = 0 → (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 4) = 0
-  /-- (4) `δ = 0` and `t₊ − t₋ ≡ 0 (mod 8)` when `a = 0`. -/
+  /-- (4) $`\delta = 0` and $`t_+ - t_- \equiv 0 (\operatorname{mod}(8))` when $`a = 0`. -/
   unimodular_of_a_zero : a = 0 → δ = 0 ∧ (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 8) = 0
-  /-- (5) `t₊ − t₋ ≡ ±1 (mod 8)` when `a = 1`. -/
+  /-- (5) $`t_+ - t_- \equiv \pm1 (\operatorname{mod}(8))` when $`a = 1`. -/
   pm_one_of_a_one : a = 1 →
     (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 8) = 1 ∨ (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 8) = -1
-  /-- (6) `δ = 0` when `a = 2` and `t₊ − t₋ ≡ 4 (mod 8)`. -/
+  /-- (6) $`\delta = 0` when $`a = 2` and $`t_+ - t_- \equiv 4 (\operatorname{mod}(8))`. -/
   delta_zero_of_a_two : a = 2 → (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 8) = 4 → δ = 0
-  /-- (7) `t₊ − t₋ ≡ 0 (mod 8)` when `δ = 0` and `a = t₊ + t₋`. -/
+  /-- (7) $`t_+ - t_- \equiv 0 (\operatorname{mod}(8))` when $`\delta = 0` and $`a = t_+ + t_-`. -/
   eight_of_a_eq_rank : δ = 0 → a = tp + tm → (((tp : ℤ) - (tm : ℤ) : ℤ) : ZMod 8) = 0
 
-/-- **The four boundary witnesses are not admissible**: `(0; 4, 0, 0)`, `(1; 3, 0, 1)`,
-`(1; 4, 0, 2)` and `(0; 4, 0, 4)` fail conditions 4, 5, 6 and 7 respectively. -/
+/-- *The four boundary witnesses are not admissible*: $`(0; 4, 0, 0)`, $`(1; 3, 0, 1)`,
+$`(1; 4, 0, 2)` and $`(0; 4, 0, 4)` fail conditions 4, 5, 6 and 7 respectively. -/
 theorem not_twoElementaryAdmissible_boundary_witnesses :
     ¬ TwoElementaryAdmissible 0 4 0 0 ∧ ¬ TwoElementaryAdmissible 1 3 0 1 ∧
       ¬ TwoElementaryAdmissible 1 4 0 2 ∧ ¬ TwoElementaryAdmissible 0 4 0 4 := by
@@ -112,9 +120,9 @@ section LevelDvdTwo
 
 variable (L : IntegralLattice V)
 
-/-- **An even lattice of level dividing `2` has signature divisible by `4`.** The level divides
-`2` exactly when `q_L` takes values in `½ℤ/ℤ`, so the Gauss-sum invariant of `q_L` is `0` or `4`,
-and by Milgram's theorem it is `t₊ − t₋` modulo `8`. -/
+/-- *An even lattice of level dividing $`2` has signature divisible by $`4`.* The level divides $`2`
+exactly when $`q_L` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`, so the Gauss-sum invariant
+of $`q_L` is $`0` or $`4`, and by Milgram's theorem it is $`t_+ - t_-` modulo $`8`. -/
 theorem four_dvd_sigPos_sub_sigNeg_of_level_dvd_two [L.IsNondegenerate] (hL : L.IsEven)
     (h2 : L.level ∣ 2) : (4 : ℤ) ∣ L.sigPos - L.sigNeg := by
   have hq (x : L.DiscriminantGroup) :
@@ -132,7 +140,7 @@ theorem four_dvd_sigPos_sub_sigNeg_of_level_dvd_two [L.IsNondegenerate] (hL : L.
   push_cast
   linear_combination h + ZMod.castHom (by norm_num : 4 ∣ 8) (ZMod 4) k * h4
 
-/-- The rank of a positive definite even lattice of level dividing `2` is divisible by `4`. -/
+/-- The rank of a positive definite even lattice of level dividing $`2` is divisible by $`4`. -/
 theorem four_dvd_finrank_of_level_dvd_two (hL : L.IsEven) (h2 : L.level ∣ 2)
     (hP : L.IsPosDef) : 4 ∣ Module.finrank ℚ V := by
   have : L.IsNondegenerate := ⟨(L.isPosDef_iff_isPosSemidef_and_nondegenerate.mp hP).2⟩
@@ -167,7 +175,7 @@ private theorem delta_eq_zero_and_eight_dvd_of_natCard_eq_one {δ : ZMod 2}
   exact hmil.symm
 
 include hL in
-/-- Nikulin's condition 5: a nondegenerate module of order two has invariant `±1`. -/
+/-- Nikulin's condition 5: a nondegenerate module of order two has invariant $`\pm1`. -/
 private theorem sigPos_sub_sigNeg_eq_one_or_neg_one_of_natCard_eq_two
     (hcard : Nat.card L.DiscriminantGroup = 2 ^ 1) :
     (((L.sigPos : ℤ) - (L.sigNeg : ℤ) : ℤ) : ZMod 8) = 1 ∨
@@ -178,7 +186,8 @@ private theorem sigPos_sub_sigNeg_eq_one_or_neg_one_of_natCard_eq_two
   exact FiniteQuadraticModule.gaussSign_eq_one_or_eq_neg_one_of_natCard_eq_two
     (L.isNondegenerate_discriminantQuadraticModule hL) (hcard.trans (pow_one 2))
 
-/-- Nikulin's condition 6: a module of order four with invariant `4` takes values in `½ℤ/ℤ`. -/
+/-- Nikulin's condition 6: a module of order four with invariant $`4` takes values in
+$`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. -/
 private theorem delta_eq_zero_of_natCard_eq_four {δ : ZMod 2}
     (hδ : δ = 0 ↔ ∀ x : L.DiscriminantGroup,
       L.discriminantQuadraticMap hL x + L.discriminantQuadraticMap hL x = 0)
@@ -190,9 +199,10 @@ private theorem delta_eq_zero_of_natCard_eq_four {δ : ZMod 2}
     (L.isNondegenerate_discriminantQuadraticModule hL) h2 (hcard.trans (by norm_num))
     (hmil.trans hs))
 
-/-- **The invariants of an even `2`-elementary lattice satisfy Nikulin's conditions.** If the
-discriminant group of an even nondegenerate lattice `L` is `(ℤ/2)^a`, and `δ = 0` exactly when
-`q_L` takes values in `½ℤ/ℤ`, then `(δ; t₊, t₋, a)` satisfies `TwoElementaryAdmissible`. -/
+/-- *The invariants of an even $`2`-elementary lattice satisfy Nikulin's conditions.* If the
+discriminant group of an even nondegenerate lattice {lean}`L` is $`(\mathbb{Z}/2)^a`, and
+$`\delta = 0` exactly when $`q_L` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`, then
+$`(\delta; t_+, t_-, a)` satisfies {name}`TwoElementaryAdmissible`. -/
 theorem twoElementaryAdmissible_sigPos_sigNeg {a : ℕ}
     (e : L.DiscriminantGroup ≃+ (Fin a → ZMod 2)) {δ : ZMod 2}
     (hδ : δ = 0 ↔ ∀ x : L.DiscriminantGroup,
@@ -253,16 +263,17 @@ theorem twoElementaryAdmissible_sigPos_sigNeg {a : ℕ}
 
 end Necessity
 
-/-- **An even `2`-elementary lattice with invariants `(δ; t₊, t₋, a)` exists.** It is a
-nondegenerate even lattice in `ℚ^{t₊ + t₋}` of signature `(t₊, 0, t₋)` whose discriminant group is
-`(ℤ/2)^a`, and `δ = 0` exactly when its half-norm discriminant form takes values in `½ℤ/ℤ`. -/
+/-- *An even $`2`-elementary lattice with invariants $`(\delta; t_+, t_-, a)` exists.* It is a
+nondegenerate even lattice in $`\mathbb{Q}^{t_+ + t_-}` of signature $`(t_+, 0, t_-)` whose
+discriminant group is $`(\mathbb{Z}/2)^a`, and $`\delta = 0` exactly when its half-norm discriminant
+form takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. -/
 def TwoElementaryLatticeWithInvariants (δ : ZMod 2) (tp tm a : ℕ) : Prop :=
   ∃ (L : IntegralLattice (Fin (tp + tm) → ℚ)) (_ : L.IsNondegenerate) (hev : L.IsEven),
     L.signature = (tp, 0, tm) ∧ Nonempty (L.DiscriminantGroup ≃+ (Fin a → ZMod 2)) ∧
       (δ = 0 ↔ ∀ x : L.DiscriminantGroup,
         L.discriminantQuadraticMap hev x + L.discriminantQuadraticMap hev x = 0)
 
-/-- The defining characterization of `TwoElementaryLatticeWithInvariants`: introduce and
+/-- The defining characterization of {name}`TwoElementaryLatticeWithInvariants`: introduce and
 eliminate the existence predicate through its lattice witness. -/
 theorem twoElementaryLatticeWithInvariants_iff {δ : ZMod 2} {tp tm a : ℕ} :
     TwoElementaryLatticeWithInvariants δ tp tm a ↔
@@ -272,7 +283,7 @@ theorem twoElementaryLatticeWithInvariants_iff {δ : ZMod 2} {tp tm a : ℕ} :
             L.discriminantQuadraticMap hev x + L.discriminantQuadraticMap hev x = 0) :=
   Iff.rfl
 
-/-- **The necessity half of Nikulin's Theorem 3.6.2**: the invariants of an even `2`-elementary
+/-- *The necessity half of Nikulin's Theorem 3.6.2*: the invariants of an even $`2`-elementary
 lattice satisfy his seven conditions. -/
 theorem TwoElementaryLatticeWithInvariants.twoElementaryAdmissible {δ : ZMod 2} {tp tm a : ℕ}
     (h : TwoElementaryLatticeWithInvariants δ tp tm a) : TwoElementaryAdmissible δ tp tm a := by

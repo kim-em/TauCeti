@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Module.Submodule.Ker
 
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of linear maps
@@ -17,8 +20,8 @@ criterion for a realizable target to have a unique preimage.
 
 ## Main results
 
-* `LinearMap.existsUnique_preimage_iff_ker_eq_bot`: a realizable target has a unique preimage
-  exactly when the kernel is trivial.
+* {forward}`LinearMap.existsUnique_preimage_iff_ker_eq_bot`: a realizable target has a unique
+  preimage exactly when the kernel is trivial.
 -/
 
 public section

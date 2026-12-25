@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product densities on word spaces
 
-Given weights `p : ι → R` on an alphabet, the product density `TauCeti.productDensity p` is the
-diagonal operator on the word space `(Fin n → ι) →₀ R` multiplying the basis word `w` by the
-product `∏ i, p (w i)` of the weights of its letters. These are the tensor powers of the diagonal
-operator with eigenvalues `p`, written in the canonical word basis, so no tensor products or
-choice of basis are needed. They serve as the enhancements and densities of weighted traces of
-braid and Hecke algebra representations on word spaces.
+Given weights $`p : \iota \to R` on an alphabet, the product density
+{forward}`TauCeti.productDensity` applied to $`p` is the diagonal operator on the word space
+$`(\operatorname{Fin}(n) \to \iota) \to_0 R` of finitely supported functions multiplying the basis
+word $`w` by the product $`\prod_i p(w(i))` of the weights of its letters. These are the tensor
+powers of the diagonal operator with eigenvalues $`p`, written in the canonical word basis, so no
+tensor products or choice of basis are needed. They serve as the enhancements and densities of
+weighted traces of braid and Hecke algebra representations on word spaces.
 
 ## Main definitions
 
-* `TauCeti.productDensity`: the product density of a weight function on the word space.
+* {forward}`TauCeti.productDensity`: the product density of a weight function on the word space.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommSemiring R] {ι : Type*} {n : ℕ}
 
-/-- The product density of the weights `p` on the word space: the basis word `w` is multiplied by
-`∏ i, p (w i)`. -/
+/-- The product density of the weights {lean}`p` on the word space: the basis word $`w` is
+multiplied by $`\prod_i p(w(i))`. -/
 noncomputable def productDensity (p : ι → R) : Module.End R ((Fin n → ι) →₀ R) :=
   linearCombination R fun w ↦ (∏ i, p (w i)) • single w 1
 

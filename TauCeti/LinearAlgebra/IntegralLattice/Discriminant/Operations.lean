@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant forms under orthogonal sums and negation
@@ -17,36 +20,36 @@ The dual carrier of an orthogonal sum is the product of the two dual carriers.  
 embedded original carriers through this equivalence and then quotienting gives the canonical
 equivalence
 
-```text
+```
 A_(L ⊥ M) ≃ A_L × A_M.
 ```
 
 This file proves that the equivalence is an isometry for both discriminant pairings and, when the
 lattices are even, their half-norm quadratic forms, and that this isometry is natural in its two
-arguments.  It also identifies the discriminant form of the form-negated lattice `-L`: the quotient
+arguments.  It also identifies the discriminant form of the form-negated lattice $`-L`: the quotient
 group is unchanged, while both its bilinear and quadratic forms are negated.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv`: the discriminant group of an
-  orthogonal sum is the product of the discriminant groups.
-* `TauCeti.IntegralLattice.discriminantBilinearIsometryOrthogonalSum`: the preceding equivalence
-  preserves the product discriminant pairing.
-* `TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum`: the corresponding
+* {forward}`TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv`: the discriminant group of
+  an orthogonal sum is the product of the discriminant groups.
+* {forward}`TauCeti.IntegralLattice.discriminantBilinearIsometryOrthogonalSum`: the preceding
+  equivalence preserves the product discriminant pairing.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum`: the corresponding
   isometry of half-norm discriminant quadratic modules.
-* `TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv_orthogonalSum`: the
+* {forward}`TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv_orthogonalSum`: the
   orthogonal-sum discriminant-group equivalence is natural in its two arguments.
-* `TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum_orthogonalSum`: the
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum_orthogonalSum`: the
   orthogonal-sum discriminant isometry is natural in its two arguments, with the inverse form
-  `TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum_symm_apply`.
-* `TauCeti.IntegralLattice.discriminantBilinearIsometryNeg` and
-  `TauCeti.IntegralLattice.discriminantQuadraticIsometryNeg`: form negation negates the
+  {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum_symm_apply`.
+* {forward}`TauCeti.IntegralLattice.discriminantBilinearIsometryNeg` and
+  {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryNeg`: form negation negates the
   discriminant pairing and quadratic map.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -312,9 +315,9 @@ theorem discriminantQuadraticIsometryOrthogonalSum_toFiniteBilinearModule
 /-! ## Naturality in the two arguments
 
 The discriminant isometry of an orthogonal sum is natural in both summands: transporting a
-discriminant class of `L ⊥ M` along the orthogonal sum of two isometries agrees with transporting
-its two component classes along the two isometries.  The representative-level statement below, and
-its inverse form, are what an induction over a nested orthogonal sum consumes. -/
+discriminant class of $`L \bot M` along the orthogonal sum of two isometries agrees with
+transporting its two component classes along the two isometries. The representative-level statement
+below, and its inverse form, are what an induction over a nested orthogonal sum consumes. -/
 
 /-- The dual-carrier equivalence of an orthogonal sum of two isometries splits into the two
 component equivalences of the isometries, through the product equivalence of the dual carriers. -/
@@ -329,8 +332,8 @@ theorem orthogonalSumDualCarrierEquiv_orthogonalSum
     simp only [orthogonalSumDualCarrierEquiv_apply, Isometry.coe_dualCarrierEquiv_apply,
       Isometry.orthogonalSum_apply]
 
-/-- **The orthogonal-sum discriminant-group equivalence is natural in its two arguments.**
-Transporting a discriminant class of the orthogonal sum `L ⊥ M` along the orthogonal sum of two
+/-- *The orthogonal-sum discriminant-group equivalence is natural in its two arguments.*
+Transporting a discriminant class of the orthogonal sum $`L \bot M` along the orthogonal sum of two
 isometries is the same as transporting its two component classes along the two isometries. No
 nondegeneracy or evenness is needed at the level of discriminant groups. -/
 theorem discriminantGroupOrthogonalSumEquiv_orthogonalSum
@@ -345,9 +348,9 @@ theorem discriminantGroupOrthogonalSumEquiv_orthogonalSum
     simp only [Isometry.discriminantGroupEquiv_mk, discriminantGroupOrthogonalSumEquiv_mk,
       orthogonalSumDualCarrierEquiv_orthogonalSum]
 
-/-- **The orthogonal-sum discriminant isometry is natural in its two arguments.**  Transporting a
-discriminant class of the orthogonal sum `L ⊥ M` along the orthogonal sum of two isometries is the
-same as transporting its two component classes along the two isometries. -/
+/-- *The orthogonal-sum discriminant isometry is natural in its two arguments.* Transporting a
+discriminant class of the orthogonal sum $`L \bot M` along the orthogonal sum of two isometries is
+the same as transporting its two component classes along the two isometries. -/
 theorem discriminantQuadraticIsometryOrthogonalSum_orthogonalSum
     {L : IntegralLattice V} {M : IntegralLattice W}
     {L' : IntegralLattice X} {M' : IntegralLattice Y}
@@ -369,7 +372,7 @@ theorem discriminantQuadraticIsometryOrthogonalSum_orthogonalSum
       orthogonalSumDualCarrierEquiv_orthogonalSum]
     rfl
 
-/-- **The inverse form of the orthogonal-sum naturality.**  Splitting a pair of component classes
+/-- *The inverse form of the orthogonal-sum naturality.*  Splitting a pair of component classes
 into the orthogonal sum commutes with transporting the class along the orthogonal sum of the two
 isometries. -/
 theorem discriminantQuadraticIsometryOrthogonalSum_symm_apply

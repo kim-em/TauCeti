@@ -9,14 +9,17 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.BilinearMap.GramCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrices of dual carriers
 
-The dual carrier of an integral lattice need not have an integral form. Its Gram matrix is
-therefore taken over `ℚ`, in the rational extension of an integral basis of the dual carrier.
-In the basis dual to a carrier basis, this matrix is the inverse of the original integral
-Gram matrix, with its entries cast to `ℚ`.
+The dual carrier of an integral lattice need not have an integral form. Its Gram matrix is therefore
+taken over $`\mathbb{Q}`, in the rational extension of an integral basis of the dual carrier. In the
+basis dual to a carrier basis, this matrix is the inverse of the original integral Gram matrix, with
+its entries cast to $`\mathbb{Q}`.
 
 The signed determinant of the dual Gram matrix is the reciprocal of the signed determinant
 of the original lattice. This holds for every integral basis of the dual carrier, including
@@ -25,18 +28,18 @@ the integral basis hypothesis is what makes the change-of-basis determinant have
 
 ## Main results
 
-* `TauCeti.IntegralLattice.extendOfIsFullLattice_dualCarrierBasis`: the extended dual-carrier basis
-  is the bilinear dual of the extended carrier basis.
-* `TauCeti.IntegralLattice.toMatrix_dualCarrierBasis`: the inverse Gram matrix identity.
-* `TauCeti.IntegralLattice.det_toMatrix_dualCarrier`: the reciprocal determinant in any
+* {forward}`TauCeti.IntegralLattice.extendOfIsFullLattice_dualCarrierBasis`: the extended
+  dual-carrier basis is the bilinear dual of the extended carrier basis.
+* {forward}`TauCeti.IntegralLattice.toMatrix_dualCarrierBasis`: the inverse Gram matrix identity.
+* {forward}`TauCeti.IntegralLattice.det_toMatrix_dualCarrier`: the reciprocal determinant in any
   integral basis of the actual dual carrier.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 
-The proofs use `LinearMap.BilinForm.toMatrix_dualBasis` and the integral change-of-basis
-theorem `LinearMap.det_toMatrix₂Aux_eq_det_toMatrix₂Aux`.
+The proofs use {name}`LinearMap.BilinForm.toMatrix_dualBasis` and the integral change-of-basis
+theorem {name}`LinearMap.det_toMatrix₂Aux_eq_det_toMatrix₂Aux`.
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem extendOfIsFullLattice_dualCarrierBasis {ι : Type*} [Finite ι]
   simp only [Basis.extendOfIsFullLattice_apply, dualCarrierBasis_apply, coe_dualBasisElem]
 
 /-- The rational Gram matrix in the actual dual-carrier basis is the inverse of the
-integral Gram matrix, with its entries cast to `ℚ`. -/
+integral Gram matrix, with its entries cast to $`\mathbb{Q}`. -/
 theorem toMatrix_dualCarrierBasis {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℤ L) :
     LinearMap.BilinForm.toMatrix ((L.dualCarrierBasis b).extendOfIsFullLattice ℚ) L.form =

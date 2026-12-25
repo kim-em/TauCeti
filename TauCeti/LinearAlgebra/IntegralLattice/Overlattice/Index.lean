@@ -10,67 +10,74 @@ import TauCeti.LinearAlgebra.IntegralLattice.Dual.Finiteness
 public import TauCeti.LinearAlgebra.IntegralLattice.Index
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and the discriminant of an overlattice
 
-Let `L` be an integral lattice and let `L ≤ M ≤ Lᵛ` be an intermediate carrier. This file
+Let $`L` be an integral lattice and let $`L \le M \le L^v` be an intermediate carrier. This file
 computes the two numerical invariants of the gluing correspondence:
 
-```text
+```
 [M : L] = #(M / L) = |M / L ≤ A_L|,      disc(M) · [M : L]² = disc(L)  (for `M` integral).
 ```
 
 The first equality is the index in the group-theoretic sense and holds for every intermediate
-carrier. The second needs `M` to be integral, so that `M` is itself an integral lattice and has a
+carrier. The second needs $`M` to be integral, so that $`M` is itself an integral lattice and has a
 discriminant of its own; it says that enlarging a lattice by a subgroup of its discriminant group
 divides the discriminant by the square of the order of that subgroup. By the correspondence of
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic`, integrality of the carrier glued
-along a subgroup `H` of `A_L` is the vanishing of the discriminant pairing on `H`, that is the
-isotropy of `H` when `L` is nondegenerate. So this is the numerical half of Nikulin's gluing
-theory: an even lattice glued along an isotropic subgroup `H` has discriminant `disc(L) / |H|²`,
-and is unimodular exactly when `|H|² = disc(L)`.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic`, integrality of the carrier
+glued along a subgroup $`H` of $`A_L` is the vanishing of the discriminant pairing on $`H`, that is
+the isotropy of $`H` when $`L` is nondegenerate. So this is the numerical half of Nikulin's gluing
+theory: an even lattice glued along an isotropic subgroup $`H` has discriminant
+$`\operatorname{disc}(L) / |H|^2`, and is unimodular exactly when $`|H|^2 = \operatorname{disc}(L)`.
 
 The scaling law itself is not proved here: it is the general statement
-`TauCeti.IntegralLattice.discriminant_eq_mul_relIndex_sq` about an arbitrary pair of nested
+{name}`TauCeti.IntegralLattice.discriminant_eq_mul_relIndex_sq` about an arbitrary pair of nested
 integral lattices sharing their ambient rational form, from
-`TauCeti.LinearAlgebra.IntegralLattice.Index`. What this file supplies is the identification of
-the index of an intermediate carrier with the order of the subgroup it cuts out in `A_L`.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Index`. What this file supplies is the identification
+of the index of an intermediate carrier with the order of the subgroup it cuts out in $`A_L`.
 
-The earlier overlattice theory packages a full integral intermediate carrier as an integral
-lattice in its own right through `IntermediateCarrier.IsIntegral.toIntegralLattice`, which keeps
-the ambient form and therefore preserves nondegeneracy; evenness of the carrier makes it an even
-lattice.
+The earlier overlattice theory packages a full integral intermediate carrier as an integral lattice
+in its own right through
+{name (full := TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.toIntegralLattice)}`IntermediateCarrier.IsIntegral.toIntegralLattice`,
+which keeps the ambient form and therefore preserves nondegeneracy; evenness of the carrier makes it
+an even lattice.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.IntermediateCarrier.relIndex`: the relative index of two intermediate
-  carriers `M N`, that is the index of `M ⊓ N` in `N`; it is `[N : M]` when `M ≤ N`.
-* `TauCeti.IntegralLattice.IntermediateCarrier.index`: the index `[M : L]`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.relIndex`: the relative index of two
+  intermediate carriers $`M` and $`N`, that is the index of $`M \sqcap N` in $`N`; it is $`[N : M]`
+  when $`M \le N`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.index`: the index $`[M : L]`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IntermediateCarrier.index_eq_natCard_discriminantSubgroup`: the index
-  of an intermediate carrier is the order of the subgroup it cuts out in `A_L`.
-* `TauCeti.IntegralLattice.IntermediateCarrier.index_intermediateCarrierOfDiscriminantSubgroup`:
-  `[L_H : L] = |H|`.
-* `TauCeti.IntegralLattice.IntermediateCarrier.relIndex_mul_relIndex`: multiplicativity of the
-  index along a chain of intermediate carriers.
-* `TauCeti.IntegralLattice.IntermediateCarrier.relIndex_eq_relIndex_discriminantSubgroup`: relative
-  index is preserved by the intermediate-carrier/discriminant-subgroup correspondence.
-* `TauCeti.IntegralLattice.IntermediateCarrier.relIndex_intermediateCarrierOfDiscriminantSubgroup`:
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.index_eq_natCard_discriminantSubgroup`: the
+  index of an intermediate carrier is the order of the subgroup it cuts out in $`A_L`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.index_intermediateCarrierOfDiscriminantSubgroup`:
+  $`[L_H : L] = |H|`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.relIndex_mul_relIndex`: multiplicativity of
+  the index along a chain of intermediate carriers.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.relIndex_eq_relIndex_discriminantSubgroup`:
+  relative index is preserved by the intermediate-carrier/discriminant-subgroup correspondence.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.relIndex_intermediateCarrierOfDiscriminantSubgroup`:
   the relative index of two glued carriers is the relative index of the two subgroups.
-* `TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.discriminant_mul_index_sq` and
-  `TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.discriminant_mul_natCard_sq`:
-  `disc(M) · [M : L]² = disc(L)` for an integral carrier `M`, and its form
-  `disc(L_H) · |H|² = disc(L)` when the carrier glued along `H` is integral.
-* `IntermediateCarrier.IsIntegral.isUnimodular_iff_natCard_sq_eq_discriminant`:
-  the integral overlattice glued along `H` is unimodular exactly when `|H|² = disc(L)`.
+* {forward}`TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.discriminant_mul_index_sq` and
+  {forward}`TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.discriminant_mul_natCard_sq`:
+  $`\operatorname{disc}(M) \cdot [M : L]^2 = \operatorname{disc}(L)` for an integral carrier $`M`,
+  and its form $`\operatorname{disc}(L_H) \cdot |H|^2 = \operatorname{disc}(L)` when the carrier
+  glued along $`H` is integral.
+* {forward (full := TauCeti.IntegralLattice.IntermediateCarrier.IsIntegral.isUnimodular_iff_natCard_sq_eq_discriminant)}`IntermediateCarrier.IsIntegral.isUnimodular_iff_natCard_sq_eq_discriminant`:
+  the integral overlattice glued along $`H` is unimodular exactly when
+  $`|H|^2 = \operatorname{disc}(L)`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -89,14 +96,14 @@ variable {L : IntegralLattice V}
 
 /-! ## The index of an intermediate carrier -/
 
-/-- The relative index of two intermediate carriers `M N`: the index of `M ⊓ N` in `N`, that is
-the order of the quotient group `N / (M ⊓ N)`. When `M ≤ N` this is the index `[N : M]`, the
-order of `N / M`. -/
+/-- The relative index of two intermediate carriers $`M` and $`N`: the index of $`M \sqcap N` in
+{lean}`N`, that is the order of the quotient group $`N / (M \sqcap N)`. When $`M \le N` this is the
+index $`[N : M]`, the order of $`N / M`. -/
 noncomputable def relIndex (M N : L.IntermediateCarrier) : ℕ :=
   M.val.toAddSubgroup.relIndex N.val.toAddSubgroup
 
-/-- The index `[M : L]` of the lattice in an intermediate carrier, that is the order of the
-quotient group `M / L`. -/
+/-- The index $`[M : L]` of the lattice in an intermediate carrier, that is the order of the
+quotient group $`M / L`. -/
 noncomputable def index (M : L.IntermediateCarrier) : ℕ :=
   relIndex ⊥ M
 
@@ -113,15 +120,15 @@ theorem index_def (M : L.IntermediateCarrier) :
 @[simp]
 theorem relIndex_bot_left (M : L.IntermediateCarrier) : relIndex ⊥ M = index M := (rfl)
 
-/-- The relative index of two intermediate carriers `M N` is the order of the quotient
-`N / (M ⊓ N)`; when `M ≤ N` this is the order of `N / M`. -/
+/-- The relative index of two intermediate carriers $`M` and $`N` is the order of the quotient
+$`N / (M \sqcap N)`; when $`M \le N` this is the order of $`N / M`. -/
 theorem relIndex_eq_natCard_quotient (M N : L.IntermediateCarrier) :
     relIndex M N = Nat.card (↥N.val ⧸ M.val.submoduleOf N.val) := by
   rw [relIndex_def, AddSubgroup.relIndex, AddSubgroup.index_eq_card]
   exact Nat.card_congr (AddSubgroup.quotientEquivOfEq
     (Submodule.toAddSubgroup_submoduleOf M.val N.val).symm)
 
-/-- The index of an intermediate carrier is the order of the quotient module `M / L`. -/
+/-- The index of an intermediate carrier is the order of the quotient module $`M / L`. -/
 theorem index_eq_natCard_quotient (M : L.IntermediateCarrier) :
     index M = Nat.card (↥M.val ⧸ L.carrier.submoduleOf M.val) := by
   simpa using relIndex_eq_natCard_quotient (⊥ : L.IntermediateCarrier) M
@@ -131,7 +138,7 @@ theorem index_eq_natCard_quotient (M : L.IntermediateCarrier) :
 theorem relIndex_self (M : L.IntermediateCarrier) : relIndex M M = 1 := by
   rw [relIndex_def, AddSubgroup.relIndex_self]
 
-/-- **The index is multiplicative in towers of intermediate carriers.** -/
+/-- *The index is multiplicative in towers of intermediate carriers.* -/
 theorem relIndex_mul_relIndex {M N P : L.IntermediateCarrier} (hMN : M ≤ N) (hNP : N ≤ P) :
     relIndex M N * relIndex N P = relIndex M P := by
   rw [relIndex_def, relIndex_def, relIndex_def]
@@ -151,8 +158,8 @@ theorem index_bot : index (⊥ : L.IntermediateCarrier) = 1 := by
     index (⊥ : L.IntermediateCarrier) = relIndex ⊥ ⊥ := (relIndex_bot_left ⊥).symm
     _ = 1 := relIndex_self ⊥
 
-/-- The carrier glued along `H`, pulled back to the dual carrier, is the inverse image of `H`
-under the quotient map. -/
+/-- The carrier glued along {lean}`H`, pulled back to the dual carrier, is the inverse image of
+{lean}`H` under the quotient map. -/
 private theorem comap_subtype_intermediateCarrierOfDiscriminantSubgroup
     (H : AddSubgroup L.DiscriminantGroup) :
     (L.intermediateCarrierOfDiscriminantSubgroup H).val.toAddSubgroup.comap
@@ -167,9 +174,9 @@ private theorem range_dualCarrier_subtype :
   ext x
   simp
 
-/-- **The relative index of two glued intermediate carriers is the relative index of the two
-subgroups of the discriminant group.** Both sides are read off the same quotient of the dual
-carrier, so no finiteness and no containment of `H` in `K` is needed. -/
+/-- *The relative index of two glued intermediate carriers is the relative index of the two
+subgroups of the discriminant group.* Both sides are read off the same quotient of the dual
+carrier, so no finiteness and no containment of {lean}`H` in {lean}`K` is needed. -/
 @[simp]
 theorem relIndex_intermediateCarrierOfDiscriminantSubgroup
     (H K : AddSubgroup L.DiscriminantGroup) :
@@ -201,8 +208,8 @@ theorem relIndex_eq_relIndex_discriminantSubgroup (M N : L.IntermediateCarrier) 
     _ = (L.discriminantSubgroup M).relIndex (L.discriminantSubgroup N) :=
       relIndex_intermediateCarrierOfDiscriminantSubgroup _ _
 
-/-- **The index of an intermediate carrier is the order of the subgroup it cuts out in the
-discriminant group.** -/
+/-- *The index of an intermediate carrier is the order of the subgroup it cuts out in the
+discriminant group.* -/
 theorem index_eq_natCard_discriminantSubgroup (M : L.IntermediateCarrier) :
     index M = Nat.card (L.discriminantSubgroup M) := by
   calc
@@ -212,8 +219,8 @@ theorem index_eq_natCard_discriminantSubgroup (M : L.IntermediateCarrier) :
     _ = Nat.card (L.discriminantSubgroup M) := by
       rw [L.discriminantSubgroup_bot, AddSubgroup.relIndex_bot_left]
 
-/-- **The index of the overlattice attached to a subgroup of the discriminant group is the order
-of that subgroup.** -/
+/-- *The index of the overlattice attached to a subgroup of the discriminant group is the order
+of that subgroup.* -/
 @[simp]
 theorem index_intermediateCarrierOfDiscriminantSubgroup (H : AddSubgroup L.DiscriminantGroup) :
     index (L.intermediateCarrierOfDiscriminantSubgroup H) = Nat.card H := by
@@ -254,7 +261,7 @@ private theorem carrier_relIndex_toIntegralLattice_eq_index (hM : IsIntegral M) 
     L.carrier.toAddSubgroup.relIndex hM.toIntegralLattice.carrier.toAddSubgroup = index M := by
   rw [index_def, hM.toIntegralLattice_carrier]
 
-/-- **The signed determinant of an integral overlattice scales by the square of the index.** -/
+/-- *The signed determinant of an integral overlattice scales by the square of the index.* -/
 theorem IsIntegral.determinant_mul_index_sq (hM : IsIntegral M) :
     hM.toIntegralLattice.determinant * (index M : ℤ) ^ 2 = L.determinant := by
   rw [← carrier_relIndex_toIntegralLattice_eq_index hM]
@@ -262,8 +269,8 @@ theorem IsIntegral.determinant_mul_index_sq (hM : IsIntegral M) :
     (by rw [hM.toIntegralLattice_form])
     (by rw [hM.toIntegralLattice_carrier]; exact M.property.1)).symm
 
-/-- **The discriminant of an integral overlattice scales by the square of the index:**
-`disc(M) · [M : L]² = disc(L)`. -/
+/-- *The discriminant of an integral overlattice scales by the square of the index:*
+$`\operatorname{disc}(M) \cdot [M : L]^2 = \operatorname{disc}(L)`. -/
 theorem IsIntegral.discriminant_mul_index_sq (hM : IsIntegral M) :
     hM.toIntegralLattice.discriminant * index M ^ 2 = L.discriminant := by
   rw [← carrier_relIndex_toIntegralLattice_eq_index hM]
@@ -282,13 +289,14 @@ theorem IsIntegral.index_sq_dvd_discriminant (hM : IsIntegral M) :
   · rw [(L.discriminant_eq_zero_iff).mpr h]
     exact dvd_zero _
 
-/-- The discriminant of an integral overlattice is the exact quotient `disc(L) / [M : L]²`. -/
+/-- The discriminant of an integral overlattice is the exact quotient
+$`\operatorname{disc}(L) / [M : L]^2`. -/
 theorem IsIntegral.discriminant_eq_discriminant_div_index_sq (hM : IsIntegral M) :
     hM.toIntegralLattice.discriminant = L.discriminant / index M ^ 2 := by
   rw [← hM.discriminant_mul_index_sq, Nat.mul_div_cancel _ (pow_pos (index_pos M) 2)]
 
-/-- **An integral overlattice is unimodular exactly when the square of its index exhausts the
-discriminant of the lattice.** -/
+/-- *An integral overlattice is unimodular exactly when the square of its index exhausts the
+discriminant of the lattice.* -/
 theorem IsIntegral.isUnimodular_iff_index_sq_eq_discriminant (hM : IsIntegral M) :
     hM.toIntegralLattice.IsUnimodular ↔ index M ^ 2 = L.discriminant := by
   constructor
@@ -308,8 +316,8 @@ theorem IsIntegral.isUnimodular_iff_index_sq_eq_discriminant (hM : IsIntegral M)
     apply Nat.eq_of_mul_eq_mul_right (pow_pos (index_pos M) 2)
     rw [hM.discriminant_mul_index_sq, one_mul, h]
 
-/-- **The discriminant of the integral overlattice glued along a subgroup of the discriminant
-group:** `disc(L_H) · |H|² = disc(L)`. -/
+/-- *The discriminant of the integral overlattice glued along a subgroup of the discriminant
+group:* $`\operatorname{disc}(L_H) \cdot |H|^2 = \operatorname{disc}(L)`. -/
 theorem IsIntegral.discriminant_mul_natCard_sq {H : AddSubgroup L.DiscriminantGroup}
     [(L.intermediateCarrierOfDiscriminantSubgroup H).val.IsFullLattice ℚ]
     (hH : IsIntegral (L.intermediateCarrierOfDiscriminantSubgroup H)) :
@@ -317,8 +325,8 @@ theorem IsIntegral.discriminant_mul_natCard_sq {H : AddSubgroup L.DiscriminantGr
   rw [← index_intermediateCarrierOfDiscriminantSubgroup H]
   exact hH.discriminant_mul_index_sq
 
-/-- **The overlattice glued along a subgroup of the discriminant group is unimodular exactly when
-the square of the order of that subgroup is the discriminant.** -/
+/-- *The overlattice glued along a subgroup of the discriminant group is unimodular exactly when
+the square of the order of that subgroup is the discriminant.* -/
 theorem IsIntegral.isUnimodular_iff_natCard_sq_eq_discriminant
     {H : AddSubgroup L.DiscriminantGroup}
     [(L.intermediateCarrierOfDiscriminantSubgroup H).val.IsFullLattice ℚ]

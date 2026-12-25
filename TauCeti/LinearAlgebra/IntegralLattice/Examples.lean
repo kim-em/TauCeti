@@ -9,34 +9,41 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Even
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic examples of integral lattices
 
-The hyperbolic plane is even, unimodular, and indefinite of signature `(1, 0, 1)`, and the
-negative rank-one root lattice has signature `(0, 0, 1)`. The degenerate affine `A₁` lattice is the
-case `A 1` of the affine root lattice `TauCeti.AffineDynkinType.rootLattice`.
+The hyperbolic plane is even, unimodular, and indefinite of signature $`(1, 0, 1)`, and the negative
+rank-one root lattice has signature $`(0, 0, 1)`. The degenerate affine $`A_1` lattice is the case
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Affine")}`TauCeti.AffineDynkinType.A`
+applied to $`1` of the affine root lattice
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Affine")}`TauCeti.AffineDynkinType.rootLattice`.
 
-All three lattices are constructed with `TauCeti.IntegralLattice.ofGramMatrix`, so their carriers
-are genuine full `ℤ`-lattices in their displayed rational ambient spaces.
+All three lattices are constructed with {name}`TauCeti.IntegralLattice.ofGramMatrix`, so their
+carriers are genuine full $`\mathbb{Z}`-lattices in their displayed rational ambient spaces.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.a1`: the positive rank-one lattice with Gram matrix `[2]`.
-* `TauCeti.IntegralLattice.negativeA1`: the negative rank-one lattice with Gram matrix `[-2]`.
-* `TauCeti.IntegralLattice.negativeA1Basis`: its integral basis vector `1`, of norm `-2`.
-* `TauCeti.IntegralLattice.hyperbolicPlane`: the hyperbolic plane with Gram matrix
-  `!![0, 1; 1, 0]`.
-* `TauCeti.IntegralLattice.instIsNondegenerateHyperbolicPlane`: the hyperbolic plane is
+* {forward}`TauCeti.IntegralLattice.a1`: the positive rank-one lattice with Gram matrix $`[2]`.
+* {forward}`TauCeti.IntegralLattice.negativeA1`: the negative rank-one lattice with Gram matrix
+  $`[-2]`.
+* {forward}`TauCeti.IntegralLattice.negativeA1Basis`: its integral basis vector $`1`, of norm $`-2`.
+* {forward}`TauCeti.IntegralLattice.hyperbolicPlane`: the hyperbolic plane with Gram matrix
+  {lean}`!![0, 1; 1, 0]`.
+* {forward}`TauCeti.IntegralLattice.instIsNondegenerateHyperbolicPlane`: the hyperbolic plane is
   nondegenerate.
-* `TauCeti.IntegralLattice.integralForm_hyperbolicPlaneBasis`: the form of the hyperbolic plane in
-  its isotropic basis, `B(α e + β f, a e + b f) = α b + β a`.
-* `TauCeti.IntegralLattice.infinite_vectorsOfNorm_zero_hyperbolicPlane`: the hyperbolic plane
-  has infinitely many vectors of norm zero, so shells of an indefinite lattice need not be finite.
+* {forward}`TauCeti.IntegralLattice.integralForm_hyperbolicPlaneBasis`: the form of the hyperbolic
+  plane in its isotropic basis, $`B(\alpha e + \beta f, a e + b f) = \alpha b + \beta a`.
+* {forward}`TauCeti.IntegralLattice.infinite_vectorsOfNorm_zero_hyperbolicPlane`: the hyperbolic
+  plane has infinitely many vectors of norm zero, so shells of an indefinite lattice need not be
+  finite.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -64,7 +71,7 @@ private theorem hyperbolicPlaneMatrix_isSymm : hyperbolicPlaneMatrix.IsSymm := b
 private theorem negativeA1Matrix_isSymm : negativeA1Matrix.IsSymm :=
   Matrix.IsSymm.ext fun _ _ ↦ rfl
 
-/-- The positive rank-one root lattice `A₁`, with Gram matrix `[2]`. -/
+/-- The positive rank-one root lattice $`A_1`, with Gram matrix $`[2]`. -/
 noncomputable def a1 : IntegralLattice ℚ := by
   exact
   ofGramMatrix (Basis.singleton (Fin 1) ℚ) a1Matrix (by
@@ -72,27 +79,27 @@ noncomputable def a1 : IntegralLattice ℚ := by
     intro i j
     rfl)
 
-/-- The negative rank-one root lattice `⟨-2⟩`. -/
+/-- The negative rank-one root lattice $`\langle-2\rangle`. -/
 noncomputable def negativeA1 : IntegralLattice ℚ := by
   exact
   ofGramMatrix (Basis.singleton (Fin 1) ℚ) negativeA1Matrix negativeA1Matrix_isSymm
 
-/-- The hyperbolic plane, with Gram matrix `!![0, 1; 1, 0]`. -/
+/-- The hyperbolic plane, with Gram matrix {lean}`!![0, 1; 1, 0]`. -/
 noncomputable def hyperbolicPlane : IntegralLattice (Fin 2 → ℚ) := by
   exact
   ofGramMatrix (Pi.basisFun ℚ (Fin 2)) hyperbolicPlaneMatrix hyperbolicPlaneMatrix_isSymm
 
-/-- The integral basis `1` of the negative rank-one root lattice. -/
+/-- The integral basis $`1` of the negative rank-one root lattice. -/
 noncomputable def negativeA1Basis : Basis (Fin 1) ℤ negativeA1 :=
   ofGramMatrix.basis (Basis.singleton (Fin 1) ℚ) negativeA1Matrix negativeA1Matrix_isSymm
 
-/-- The basis vector of the negative rank-one root lattice is `1`. -/
+/-- The basis vector of the negative rank-one root lattice is $`1`. -/
 @[simp] theorem coe_negativeA1Basis (i : Fin 1) : (negativeA1Basis i : ℚ) = 1 := by
   have h := ofGramMatrix.coe_basis (Basis.singleton (Fin 1) ℚ) negativeA1Matrix
     negativeA1Matrix_isSymm i
   exact h.trans (Basis.singleton_apply (Fin 1) ℚ i)
 
-/-- The basis vector of the negative rank-one root lattice has norm `-2`. -/
+/-- The basis vector of the negative rank-one root lattice has norm $`-2`. -/
 @[simp] theorem gramMatrix_negativeA1Basis : negativeA1.gramMatrix negativeA1Basis = !![-2] := by
   have h := gramMatrix_ofGramMatrix (Basis.singleton (Fin 1) ℚ) negativeA1Matrix
     negativeA1Matrix_isSymm
@@ -131,8 +138,8 @@ noncomputable def hyperbolicPlaneBasis : Basis (Fin 2) ℤ hyperbolicPlane :=
       !![0, 1; 1, 0] a b := by
   rw [← gramMatrix_apply, gramMatrix_hyperbolicPlaneBasis]
 
-/-- The form of the hyperbolic plane in its isotropic basis `e`, `f`:
-`B(α e + β f, a e + b f) = α b + β a`. -/
+/-- The form of the hyperbolic plane in its isotropic basis $`e`, $`f`:
+$`B(\alpha e + \beta f, a e + b f) = \alpha b + \beta a`. -/
 theorem integralForm_hyperbolicPlaneBasis (α β a b : ℤ) :
     hyperbolicPlane.integralForm (α • hyperbolicPlaneBasis 0 + β • hyperbolicPlaneBasis 1)
       (a • hyperbolicPlaneBasis 0 + b • hyperbolicPlaneBasis 1) = α * b + β * a := by
@@ -143,7 +150,7 @@ theorem integralForm_hyperbolicPlaneBasis (α β a b : ℤ) :
     Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 
-/-- Membership in the `A₁` carrier means being an integer inside `ℚ`. -/
+/-- Membership in the $`A_1` carrier means being an integer inside $`\mathbb{Q}`. -/
 @[simp]
 theorem mem_a1_carrier_iff (x : ℚ) :
     x ∈ a1.carrier ↔ ∃ z : ℤ, (z : ℚ) = x := by
@@ -151,7 +158,7 @@ theorem mem_a1_carrier_iff (x : ℚ) :
   rw [a1, ofGramMatrix_carrier, Module.Basis.mem_span_iff_repr_mem]
   simp [Basis.singleton_repr]
 
-/-- Membership in the negative `A₁` carrier means being an integer inside `ℚ`. -/
+/-- Membership in the negative $`A_1` carrier means being an integer inside $`\mathbb{Q}`. -/
 @[simp]
 theorem mem_negativeA1_carrier_iff (x : ℚ) :
     x ∈ negativeA1.carrier ↔ ∃ z : ℤ, (z : ℚ) = x := by
@@ -167,7 +174,7 @@ theorem mem_hyperbolicPlane_carrier_iff (x : Fin 2 → ℚ) :
   rw [hyperbolicPlane, ofGramMatrix_carrier, Module.Basis.mem_span_iff_repr_mem]
   simp [Pi.basisFun_repr]
 
-/-- The `A₁` form evaluates as twice the product of its two inputs. -/
+/-- The $`A_1` form evaluates as twice the product of its two inputs. -/
 @[simp]
 theorem a1_form_apply (x y : ℚ) : a1.form x y = 2 * x * y := by
   let _ : DecidableEq (Fin 1) := Classical.decEq _
@@ -178,7 +185,7 @@ theorem a1_form_apply (x y : ℚ) : a1.form x y = 2 * x * y := by
   simp only [a1Matrix, map_ofNat]
   simp [mul_comm]
 
-/-- The negative `A₁` form evaluates as negative twice the product of its two inputs. -/
+/-- The negative $`A_1` form evaluates as negative twice the product of its two inputs. -/
 @[simp]
 theorem negativeA1_form_apply (x y : ℚ) : negativeA1.form x y = -2 * x * y := by
   let _ : DecidableEq (Fin 1) := Classical.decEq _
@@ -238,7 +245,7 @@ theorem isEven_hyperbolicPlane : hyperbolicPlane.IsEven := by
   intro i
   exact ⟨0, by simp [hyperbolicPlaneMatrix]⟩
 
-/-- The signed determinant of the hyperbolic plane is `-1`. -/
+/-- The signed determinant of the hyperbolic plane is $`-1`. -/
 @[simp]
 theorem hyperbolicPlane_determinant : hyperbolicPlane.determinant = -1 := by
   rw [hyperbolicPlane, determinant_ofGramMatrix]
@@ -265,7 +272,7 @@ theorem isIndefinite_hyperbolicPlane : hyperbolicPlane.IsIndefinite := by
   · refine ⟨![1, -1], ?_⟩
     norm_num
 
-/-- **The hyperbolic plane has an infinite shell of norm zero.** It is nondegenerate, but every
+/-- *The hyperbolic plane has an infinite shell of norm zero.* It is nondegenerate, but every
 integer multiple of the first coordinate vector is isotropic, so the finiteness of shells of a
 positive definite lattice cannot be weakened to nondegeneracy. -/
 theorem infinite_vectorsOfNorm_zero_hyperbolicPlane :
@@ -278,7 +285,7 @@ theorem infinite_vectorsOfNorm_zero_hyperbolicPlane :
     simpa [f] using this
   · simp [f, mem_vectorsOfNorm]
 
-/-- The hyperbolic plane has signature `(1, 0, 1)`. -/
+/-- The hyperbolic plane has signature $`(1, 0, 1)`. -/
 @[simp]
 theorem hyperbolicPlane_signature : hyperbolicPlane.signature = (1, 0, 1) := by
   have hnull : hyperbolicPlane.sigNull = 0 := by
@@ -306,7 +313,7 @@ theorem isNegDef_negativeA1 : negativeA1.IsNegDef := by
   rw [negativeA1_form_apply]
   nlinarith [sq_pos_of_ne_zero hx]
 
-/-- The negative rank-one root lattice has signature `(0, 0, 1)`. -/
+/-- The negative rank-one root lattice has signature $`(0, 0, 1)`. -/
 @[simp]
 theorem negativeA1_signature : negativeA1.signature = (0, 0, 1) := by
   have hvanish := negativeA1.isNegDef_iff_sigPos_eq_zero_and_sigNull_eq_zero.mp

@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.JordanChevalley.Multiplicative
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Prod
 public import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of multiplicative Jordan decompositions
@@ -20,12 +23,12 @@ These identities describe the Jordan decomposition on a direct sum of two repres
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.jordanDecomposition_prodMap`: Jordan decomposition is componentwise
-  on product modules.
+* {forward}`LinearMap.GeneralLinearGroup.jordanDecomposition_prodMap`: Jordan decomposition is
+  componentwise on product modules.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

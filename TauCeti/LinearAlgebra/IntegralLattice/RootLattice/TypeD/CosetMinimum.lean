@@ -10,45 +10,51 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
 import TauCeti.Algebra.Order.Field.HalfInteger
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.CosetNorm
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shortest vectors in the discriminant cosets of `Dₙ`
+# Shortest vectors in the discriminant cosets of $`D_n`
 
-The discriminant group of the checkerboard lattice `Dₙ` consists of the classes of `0`, of the
-vector representative `v = eₙ`, of the spinor representative `s = (1/2, …, 1/2)` and of the
-cospinor representative `c = s - eₙ`.  This file computes the minimum norm of each nonzero
+The discriminant group of the checkerboard lattice $`D_n` consists of the classes of $`0`, of the
+vector representative $`v = e_n`, of the spinor representative $`s = (1/2, \ldots, 1/2)` and of the
+cospinor representative $`c = s - e_n`.  This file computes the minimum norm of each nonzero
 coset, together with the vectors attaining it:
 
-* the vector coset `v + Dₙ` consists of the integer vectors with odd coordinate sum; its minimum
-  norm is `1`, attained exactly by the `2n` vectors `±eᵢ`;
-* the spinor and cospinor cosets consist of the vectors with all coordinates in `ℤ + 1/2`, split
-  by the parity of the coordinate sum of `x - s`; their minimum norm is `n / 4`, attained exactly
-  by the vectors with all coordinates `±1/2` whose number of negative coordinates is even (for
-  `s`) or odd (for `c`).
+* the vector coset $`v + D_n` consists of the integer vectors with odd coordinate sum; its minimum
+  norm is $`1`, attained exactly by the $`2n` vectors $`\pm e_i`;
+* the spinor and cospinor cosets consist of the vectors with all coordinates in $`\mathbb{Z} + 1/2`,
+  split by the parity of the coordinate sum of $`x - s`; their minimum norm is $`n / 4`, attained
+  exactly by the vectors with all coordinates $`\pm1/2` whose number of negative coordinates is even
+  (for $`s`) or odd (for $`c`).
 
-These are the shortest-norm values attached to the Conway–Sloane glue labels `[2] = v`,
-`[1] = s` and `[3] = c` of a `Dₙ` component, the input for bounding the norm of a glue vector
-in an orthogonal sum of root lattices.  The minima are stated as `IsLeast` over the norms of the
+These are the shortest-norm values attached to the Conway–Sloane glue labels $`[2] = v`, $`[1] = s`
+and $`[3] = c` of a $`D_n` component, the input for bounding the norm of a glue vector in an
+orthogonal sum of root lattices. The minima are stated as {name}`IsLeast` over the norms of the
 actual dual-lattice vectors in each discriminant class, so they record attainment as well as the
 lower bound.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.div_four_le_checkerboardLattice_form_self`: vectors with all
-  coordinates in `ℤ + 1/2` have norm at least `n / 4`.
-* `TauCeti.IntegralLattice.isLeast_form_self_checkerboardVectorClass`,
-  `isLeast_form_self_checkerboardSpinorClass`, `isLeast_form_self_checkerboardCospinorClass`:
-  the minimum norms `1`, `n / 4` and `n / 4` of the three nonzero cosets.
-* `TauCeti.IntegralLattice.isLeast_form_self_zmodTwoProdAddEquivCheckerboardDiscriminantGroup`,
-  `isLeast_form_self_zmodFourAddEquivCheckerboardDiscriminantGroup`: the same minima, indexed by
-  the label of the class in `ℤ/2 × ℤ/2` (even `n`) or `ℤ/4` (odd `n`).
-* `TauCeti.IntegralLattice.sub_checkerboardVector_mem_and_form_self_eq_one_iff`,
-  `sub_checkerboardSpinor_mem_and_form_self_eq_iff`,
-  `sub_checkerboardCospinor_mem_and_form_self_eq_iff`: the minimal vectors of each coset.
+* {forward}`TauCeti.IntegralLattice.div_four_le_checkerboardLattice_form_self`: vectors with all
+  coordinates in $`\mathbb{Z} + 1/2` have norm at least $`n / 4`.
+* {forward}`TauCeti.IntegralLattice.isLeast_form_self_checkerboardVectorClass`,
+  {forward (full := TauCeti.IntegralLattice.isLeast_form_self_checkerboardSpinorClass)}`isLeast_form_self_checkerboardSpinorClass`,
+  {forward (full := TauCeti.IntegralLattice.isLeast_form_self_checkerboardCospinorClass)}`isLeast_form_self_checkerboardCospinorClass`:
+  the minimum norms $`1`, $`n / 4` and $`n / 4` of the three nonzero cosets.
+* {forward}`TauCeti.IntegralLattice.isLeast_form_self_zmodTwoProdAddEquivCheckerboardDiscriminantGroup`,
+  {forward (full := TauCeti.IntegralLattice.isLeast_form_self_zmodFourAddEquivCheckerboardDiscriminantGroup)}`isLeast_form_self_zmodFourAddEquivCheckerboardDiscriminantGroup`:
+  the same minima, indexed by the label of the class in $`\mathbb{Z}/2 \times \mathbb{Z}/2` (even
+  $`n`) or $`\mathbb{Z}/4` (odd $`n`).
+* {forward}`TauCeti.IntegralLattice.sub_checkerboardVector_mem_and_form_self_eq_one_iff`,
+  {forward (full := TauCeti.IntegralLattice.sub_checkerboardSpinor_mem_and_form_self_eq_iff)}`sub_checkerboardSpinor_mem_and_form_self_eq_iff`,
+  {forward (full := TauCeti.IntegralLattice.sub_checkerboardCospinor_mem_and_form_self_eq_iff)}`sub_checkerboardCospinor_mem_and_form_self_eq_iff`:
+  the minimal vectors of each coset.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, §4.7.1 and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, §4.7.1 and
   Chapter 16, §1.
 -/
 
@@ -73,8 +79,8 @@ private theorem exists_int_of_sub_checkerboardVector_mem [NeZero n] {x : Fin n �
   push_cast
   split_ifs at this ⊢ <;> linarith
 
-/-- **The minimal vectors of the vector coset.**  A vector `x` with `x - v ∈ Dₙ` has norm one
-exactly when it is one of the `2n` vectors `±eᵢ`. -/
+/-- *The minimal vectors of the vector coset.* A vector {lean}`x` with $`x - v \in D_n` has norm one
+exactly when it is one of the $`2n` vectors $`\pm e_i`. -/
 theorem sub_checkerboardVector_mem_and_form_self_eq_one_iff [NeZero n] (x : Fin n → ℚ) :
     x - checkerboardVector n ∈ checkerboardCarrier n ∧ (checkerboardLattice n).form x x = 1 ↔
       ∃ i, x = Pi.single i 1 ∨ x = -Pi.single i 1 := by
@@ -101,7 +107,7 @@ theorem sub_checkerboardVector_mem_and_form_self_eq_one_iff [NeZero n] (x : Fin 
       · simp [Finset.sum_sub_distrib]
       · simp [Pi.single_apply]
 
-/-- **The minimum norm of the vector coset of `Dₙ` is `1`**: it is attained by `v = eₙ` and
+/-- *The minimum norm of the vector coset of $`D_n` is $`1`*: it is attained by $`v = e_n` and
 bounds the norm of every dual vector in the vector class. -/
 theorem isLeast_form_self_checkerboardVectorClass [NeZero n] :
     IsLeast {q : ℚ | ∃ x : (checkerboardLattice n).dualCarrier,
@@ -116,8 +122,8 @@ theorem isLeast_form_self_checkerboardVectorClass [NeZero n] :
 
 /-! ## The spinor and cospinor cosets -/
 
-/-- **Vectors with all coordinates in `ℤ + 1/2` have norm at least `n / 4`**, since each
-coordinate has square at least `1 / 4`. -/
+/-- *Vectors with all coordinates in $`\mathbb{Z} + 1/2` have norm at least $`n / 4`*, since each
+coordinate has square at least $`1 / 4`. -/
 theorem div_four_le_checkerboardLattice_form_self {x : Fin n → ℚ}
     (hx : ∀ i, ∃ z : ℤ, x i = z + 1 / 2) : (n : ℚ) / 4 ≤ (checkerboardLattice n).form x x := by
   have hsum : ∑ _i : Fin n, (1 / 4 : ℚ) ≤ ∑ i, x i * x i := Finset.sum_le_sum fun i _ ↦ by
@@ -127,14 +133,14 @@ theorem div_four_le_checkerboardLattice_form_self {x : Fin n → ℚ}
   rw [checkerboardLattice_form_apply]
   linarith
 
-/-- A vector of the spinor coset has all coordinates in `ℤ + 1/2`. -/
+/-- A vector of the spinor coset has all coordinates in $`\mathbb{Z} + 1/2`. -/
 private theorem exists_int_add_half_of_sub_checkerboardSpinor_mem {x : Fin n → ℚ}
     (hx : x - checkerboardSpinor n ∈ checkerboardCarrier n) (i : Fin n) :
     ∃ z : ℤ, x i = z + 1 / 2 := by
   obtain ⟨z, hz⟩ := ((mem_checkerboardCarrier_iff _).mp hx).1 i
   exact ⟨z, by rw [← hz, Pi.sub_apply, checkerboardSpinor_apply]; ring⟩
 
-/-- A vector of the cospinor coset has all coordinates in `ℤ + 1/2`. -/
+/-- A vector of the cospinor coset has all coordinates in $`\mathbb{Z} + 1/2`. -/
 private theorem exists_int_add_half_of_sub_checkerboardCospinor_mem [NeZero n] {x : Fin n → ℚ}
     (hx : x - checkerboardCospinor n ∈ checkerboardCarrier n) (i : Fin n) :
     ∃ z : ℤ, x i = z + 1 / 2 := by
@@ -144,8 +150,8 @@ private theorem exists_int_add_half_of_sub_checkerboardCospinor_mem [NeZero n] {
   push_cast
   linarith
 
-/-- A vector with coordinates in `ℤ + 1/2` has norm `n / 4` exactly when all of its coordinates
-are `±1/2`. -/
+/-- A vector with coordinates in $`\mathbb{Z} + 1/2` has norm $`n / 4` exactly when all of its
+coordinates are $`\pm1/2`. -/
 private theorem form_self_eq_div_four_iff {x : Fin n → ℚ}
     (hx : ∀ i, ∃ z : ℤ, x i = z + 1 / 2) :
     (checkerboardLattice n).form x x = n / 4 ↔ ∀ i, x i = 1 / 2 ∨ x i = -(1 / 2) := by
@@ -160,7 +166,7 @@ private theorem form_self_eq_div_four_iff {x : Fin n → ℚ}
   refine forall_congr' fun i ↦ ?_
   rw [imp_iff_right (Finset.mem_univ i), eq_comm, hquarter, mul_self_eq_mul_self_iff]
 
-/-- For a vector with all coordinates `±1/2`, the coordinates of `x - s` are `0` or `-1`, and
+/-- For a vector with all coordinates $`\pm1/2`, the coordinates of $`x - s` are $`0` or $`-1`, and
 their sum is minus the number of negative coordinates. -/
 private theorem sub_checkerboardSpinor_eq {x : Fin n → ℚ}
     (hx : ∀ i, x i = 1 / 2 ∨ x i = -(1 / 2)) (i : Fin n) :
@@ -168,7 +174,7 @@ private theorem sub_checkerboardSpinor_eq {x : Fin n → ℚ}
   rw [Pi.sub_apply, checkerboardSpinor_apply]
   rcases hx i with h | h <;> rw [h] <;> norm_num
 
-/-- A `±1/2` vector lies in the spinor coset exactly when it has an even number of negative
+/-- A $`\pm1/2` vector lies in the spinor coset exactly when it has an even number of negative
 coordinates. -/
 private theorem sub_checkerboardSpinor_mem_iff {x : Fin n → ℚ}
     (hx : ∀ i, x i = 1 / 2 ∨ x i = -(1 / 2)) :
@@ -176,7 +182,7 @@ private theorem sub_checkerboardSpinor_mem_iff {x : Fin n → ℚ}
   rw [mem_checkerboardCarrier_iff_even_sum _ (sub_checkerboardSpinor_eq hx), Finset.sum_neg_distrib,
     even_neg, Finset.sum_boole, Int.even_natCast]
 
-/-- A `±1/2` vector lies in the cospinor coset exactly when it has an odd number of negative
+/-- A $`\pm1/2` vector lies in the cospinor coset exactly when it has an odd number of negative
 coordinates. -/
 private theorem sub_checkerboardCospinor_mem_iff [NeZero n] {x : Fin n → ℚ}
     (hx : ∀ i, x i = 1 / 2 ∨ x i = -(1 / 2)) :
@@ -192,21 +198,22 @@ private theorem sub_checkerboardCospinor_mem_iff [NeZero n] {x : Fin n → ℚ}
     Finset.sum_neg_distrib, Fintype.sum_ite_eq',
     Finset.sum_boole, even_add_one, odd_neg, Int.odd_natCast]
 
-/-- **Vectors of the spinor coset have norm at least `n / 4`.** -/
+/-- *Vectors of the spinor coset have norm at least $`n / 4`.* -/
 theorem div_four_le_checkerboardLattice_form_self_of_sub_checkerboardSpinor_mem
     {x : Fin n → ℚ} (hx : x - checkerboardSpinor n ∈ checkerboardCarrier n) :
     (n : ℚ) / 4 ≤ (checkerboardLattice n).form x x :=
   div_four_le_checkerboardLattice_form_self (exists_int_add_half_of_sub_checkerboardSpinor_mem hx)
 
-/-- **Vectors of the cospinor coset have norm at least `n / 4`.** -/
+/-- *Vectors of the cospinor coset have norm at least $`n / 4`.* -/
 theorem div_four_le_checkerboardLattice_form_self_of_sub_checkerboardCospinor_mem [NeZero n]
     {x : Fin n → ℚ} (hx : x - checkerboardCospinor n ∈ checkerboardCarrier n) :
     (n : ℚ) / 4 ≤ (checkerboardLattice n).form x x :=
   div_four_le_checkerboardLattice_form_self
     (exists_int_add_half_of_sub_checkerboardCospinor_mem hx)
 
-/-- **The minimal vectors of the spinor coset.**  A vector `x` with `x - s ∈ Dₙ` has norm `n / 4`
-exactly when all of its coordinates are `±1/2` and an even number of them are negative. -/
+/-- *The minimal vectors of the spinor coset.* A vector {lean}`x` with $`x - s \in D_n` has norm
+$`n / 4` exactly when all of its coordinates are $`\pm1/2` and an even number of them are negative.
+-/
 theorem sub_checkerboardSpinor_mem_and_form_self_eq_iff (x : Fin n → ℚ) :
     x - checkerboardSpinor n ∈ checkerboardCarrier n ∧
         (checkerboardLattice n).form x x = n / 4 ↔
@@ -221,8 +228,8 @@ theorem sub_checkerboardSpinor_mem_and_form_self_eq_iff (x : Fin n → ℚ) :
     exact ⟨hx, (form_self_eq_div_four_iff
       (exists_int_add_half_of_sub_checkerboardSpinor_mem hx)).mpr hhalf⟩
 
-/-- **The minimal vectors of the cospinor coset.**  A vector `x` with `x - c ∈ Dₙ` has norm
-`n / 4` exactly when all of its coordinates are `±1/2` and an odd number of them are
+/-- *The minimal vectors of the cospinor coset.*  A vector {lean}`x` with $`x - c \in D_n` has norm
+$`n / 4` exactly when all of its coordinates are $`\pm1/2` and an odd number of them are
 negative. -/
 theorem sub_checkerboardCospinor_mem_and_form_self_eq_iff [NeZero n] (x : Fin n → ℚ) :
     x - checkerboardCospinor n ∈ checkerboardCarrier n ∧
@@ -239,8 +246,8 @@ theorem sub_checkerboardCospinor_mem_and_form_self_eq_iff [NeZero n] (x : Fin n 
     exact ⟨hx, (form_self_eq_div_four_iff
       (exists_int_add_half_of_sub_checkerboardCospinor_mem hx)).mpr hhalf⟩
 
-/-- **The minimum norm of the spinor coset of `Dₙ` is `n / 4`**: it is attained by
-`s = (1/2, …, 1/2)` and bounds the norm of every dual vector in the spinor class. -/
+/-- *The minimum norm of the spinor coset of $`D_n` is $`n / 4`*: it is attained by
+$`s = (1/2, \ldots, 1/2)` and bounds the norm of every dual vector in the spinor class. -/
 theorem isLeast_form_self_checkerboardSpinorClass :
     IsLeast {q : ℚ | ∃ x : (checkerboardLattice n).dualCarrier,
       Submodule.Quotient.mk x = checkerboardSpinorClass n ∧
@@ -252,8 +259,8 @@ theorem isLeast_form_self_checkerboardSpinorClass :
   exact div_four_le_checkerboardLattice_form_self_of_sub_checkerboardSpinor_mem
     ((mk_eq_checkerboardSpinorClass_iff x).mp hx)
 
-/-- **The minimum norm of the cospinor coset of `Dₙ` is `n / 4`**: it is attained by
-`c = (1/2, …, 1/2, -1/2)` and bounds the norm of every dual vector in the cospinor class. -/
+/-- *The minimum norm of the cospinor coset of $`D_n` is $`n / 4`*: it is attained by
+$`c = (1/2, \ldots, 1/2, -1/2)` and bounds the norm of every dual vector in the cospinor class. -/
 theorem isLeast_form_self_checkerboardCospinorClass [NeZero n] :
     IsLeast {q : ℚ | ∃ x : (checkerboardLattice n).dualCarrier,
       Submodule.Quotient.mk x = checkerboardCospinorClass n ∧
@@ -267,10 +274,10 @@ theorem isLeast_form_self_checkerboardCospinorClass [NeZero n] :
 
 /-! ## Minima indexed by labels -/
 
-/-- **The minimum norm of each discriminant class of `Dₙ`, `n` even.**  The class labelled
-`b : ZMod 2 × ZMod 2` by `zmodTwoProdAddEquivCheckerboardDiscriminantGroup` has minimum norm `0`
-for `b = 0`, `1` for the vector label `(1, 0)`, and `n / 4` for the spinor and cospinor labels
-`(0, 1)` and `(1, 1)`. -/
+/-- *The minimum norm of each discriminant class of $`D_n`, {lean}`n` even.* The class labelled
+{lean}`b : ZMod 2 × ZMod 2` by {name}`zmodTwoProdAddEquivCheckerboardDiscriminantGroup` has minimum
+norm $`0` for $`b = 0`, $`1` for the vector label $`(1, 0)`, and $`n / 4` for the spinor and
+cospinor labels $`(0, 1)` and $`(1, 1)`. -/
 theorem isLeast_form_self_zmodTwoProdAddEquivCheckerboardDiscriminantGroup [NeZero n]
     (hn : Even n) (b : ZMod 2 × ZMod 2) :
     IsLeast {q : ℚ | ∃ x : (checkerboardLattice n).dualCarrier,
@@ -291,9 +298,10 @@ theorem isLeast_form_self_zmodTwoProdAddEquivCheckerboardDiscriminantGroup [NeZe
       zmodTwoProdAddEquivCheckerboardDiscriminantGroup_apply_one_one]
     exact isLeast_form_self_checkerboardCospinorClass
 
-/-- **The minimum norm of each discriminant class of `Dₙ`, `n` odd.**  The class labelled
-`b : ZMod 4` by `zmodFourAddEquivCheckerboardDiscriminantGroup` has minimum norm `0` for `b = 0`,
-`1` for the vector label `2`, and `n / 4` for the spinor and cospinor labels `1` and `3`. -/
+/-- *The minimum norm of each discriminant class of $`D_n`, {lean}`n` odd.* The class labelled
+{lean}`b : ZMod 4` by {name}`zmodFourAddEquivCheckerboardDiscriminantGroup` has minimum norm $`0`
+for $`b = 0`, $`1` for the vector label $`2`, and $`n / 4` for the spinor and cospinor labels $`1`
+and $`3`. -/
 theorem isLeast_form_self_zmodFourAddEquivCheckerboardDiscriminantGroup (hn : Odd n)
     (b : ZMod 4) :
     IsLeast {q : ℚ | ∃ x : (checkerboardLattice n).dualCarrier,

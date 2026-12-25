@@ -9,41 +9,46 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.RankTwo.Classification
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Splitting
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic summands of finite quadratic modules
 
-Let `A` be a nondegenerate finite quadratic module of even order. This file finds a nonzero
-subgroup `H ≤ A` whose restricted form is one of Nikulin's dyadic generators: a cyclic module
-`q_θ^{(2)}(2^{k+1})` with `θ` odd, or one of the rank-two modules `u^{(2)}(2^{k+1})` and
-`v^{(2)}(2^{k+1})`. Each of these is nondegenerate, so `H` splits off `A` orthogonally through
-`TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry`.
+Let $`A` be a nondegenerate finite quadratic module of even order. This file finds a nonzero
+subgroup $`H \le A` whose restricted form is one of Nikulin's dyadic generators: a cyclic module
+$`q_{\theta}^{(2)}(2^{k+1})` with $`\theta` odd, or one of the rank-two modules $`u^{(2)}(2^{k+1})`
+and $`v^{(2)}(2^{k+1})`. Each of these is nondegenerate, so $`H` splits off $`A` orthogonally
+through {name}`TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry`.
 
-Take `x` and `y`, both killed by `2^{k+1}`, with `2^k b(x, y) ≠ 0`; they exist by
-`TauCeti.FiniteBilinearModule.exists_nsmul_pairing_ne_zero_of_dvd_card`. If `2^k b(x, x) ≠ 0`,
-then `b(x, x)` has the same order `2^{k+1}` as `x`, so `⟨x⟩` is a nondegenerate cyclic summand,
-and likewise for `y`. Otherwise both self-pairings are killed by `2^k`, so `q(x)` and `q(y)` are
-killed by `2^{k+1}` because `2q(w) = b(w, w)`, and `⟨x, y⟩` is a rank-two block `u` or `v`. Unlike
-at an odd prime, `x + y` does not help in the last case: `b(x + y, x + y)` differs from
-`b(x, x) + b(y, y)` by `2b(x, y)`, which `2^k` kills.
+Take $`x` and $`y`, both killed by $`2^{k+1}`, with $`2^k b(x, y) \ne 0`; they exist by
+{name}`TauCeti.FiniteBilinearModule.exists_nsmul_pairing_ne_zero_of_dvd_card`. If
+$`2^k b(x, x) \ne 0`, then $`b(x, x)` has the same order $`2^{k+1}` as $`x`, so $`\langle x\rangle`
+is a nondegenerate cyclic summand, and likewise for $`y`. Otherwise both self-pairings are killed by
+$`2^k`, so $`q(x)` and $`q(y)` are killed by $`2^{k+1}` because $`2q(w) = b(w, w)`, and
+$`\langle x, y\rangle` is a rank-two block $`u` or $`v`. Unlike at an odd prime, $`x + y` does not
+help in the last case: $`b(x + y, x + y)` differs from $`b(x, x) + b(y, y)` by $`2b(x, y)`, which
+$`2^k` kills.
 
-The file also defines and characterizes `TauCeti.FiniteQuadraticModule.HasCyclicTwoSummand`, the
-existence of an orthogonal summand `q_θ^{(2)}(2)` (`θ` odd): a module has such a summand exactly
-when it contains an element `x` with `2 • x = 0` and `q(x) + q(x) ≠ 0`.
+The file also defines and characterizes
+{forward}`TauCeti.FiniteQuadraticModule.HasCyclicTwoSummand`, the existence of an orthogonal summand
+$`q_{\theta}^{(2)}(2)` ($`\theta` odd): a module has such a summand exactly when it contains an
+element $`x` with $`2 \cdot x = 0` and $`q(x) + q(x) \ne 0`.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.exists_dyadic_summand`: a nondegenerate finite quadratic module
-  of even order has a nonzero subgroup isometric to `q_θ^{(2)}(2^{k+1})` with `θ` odd, to
-  `u^{(2)}(2^{k+1})`, or to `v^{(2)}(2^{k+1})`.
-* `TauCeti.FiniteQuadraticModule.HasCyclicTwoSummand`: existence of an orthogonal summand
-  `q_θ^{(2)}(2)` (`θ` odd).
+* {forward}`TauCeti.FiniteQuadraticModule.exists_dyadic_summand`: a nondegenerate finite quadratic
+  module of even order has a nonzero subgroup isometric to $`q_{\theta}^{(2)}(2^{k+1})` with
+  $`\theta` odd, to $`u^{(2)}(2^{k+1})`, or to $`v^{(2)}(2^{k+1})`.
+* {forward}`TauCeti.FiniteQuadraticModule.HasCyclicTwoSummand`: existence of an orthogonal summand
+  $`q_{\theta}^{(2)}(2)` ($`\theta` odd).
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.1 and Theorems 1.9.1, 1.10.1(4).
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -57,8 +62,8 @@ universe u v
 
 variable {A : FiniteQuadraticModule}
 
-/-- If `2^{k+1}` kills `z` but not `2^k b(z, z)`, then `⟨z⟩` is a nonzero subgroup isometric to
-`q_θ^{(2)}(2^{k+1})` for an odd `θ`. -/
+/-- If $`2^{k+1}` kills {lean}`z` but not $`2^k b(z, z)`, then $`\langle z\rangle` is a nonzero
+subgroup isometric to $`q_{\theta}^{(2)}(2^{k+1})` for an odd $`\theta`. -/
 private theorem exists_dyadicCyclic_isometry_restrict_zmultiples {k : ℕ} {z : A}
     (hz : 2 ^ (k + 1) • z = 0) (hzz : 2 ^ k • A.toFiniteBilinearModule.pairing z z ≠ 0) :
     zmultiples z ≠ ⊥ ∧ ∃ θ : ℤ, Odd θ ∧
@@ -74,16 +79,16 @@ private theorem exists_dyadicCyclic_isometry_restrict_zmultiples {k : ℕ} {z : 
   rw [addOrderOf_zero] at horder
   exact (Nat.one_lt_two_pow k.succ_ne_zero).ne horder
 
-/-- If `2^k b(w, w) = 0`, then `2^{k+1} q(w) = 0`, since `2q(w) = b(w, w)`. -/
+/-- If $`2^k b(w, w) = 0`, then $`2^{k+1} q(w) = 0`, since $`2q(w) = b(w, w)`. -/
 private theorem two_pow_succ_nsmul_quadratic_eq_zero {k : ℕ} {w : A}
     (hw : 2 ^ k • A.toFiniteBilinearModule.pairing w w = 0) :
     2 ^ (k + 1) • A.quadratic w = 0 := by
   rw [pow_succ, mul_nsmul', ← QuadraticMap.polar_self, polar_eq_pairing, hw]
 
-/-- **A dyadic generator splits off.** A nondegenerate finite quadratic module of even order has a
-nonzero subgroup `H` whose restricted form is isometric to one of Nikulin's dyadic generators:
-`q_θ^{(2)}(2^{k+1})` with `θ` odd, `u^{(2)}(2^{k+1})`, or `v^{(2)}(2^{k+1})`. All three are
-nondegenerate, so `H` is an orthogonal summand of `A`. -/
+/-- *A dyadic generator splits off.* A nondegenerate finite quadratic module of even order has a
+nonzero subgroup $`H` whose restricted form is isometric to one of Nikulin's dyadic generators:
+$`q_{\theta}^{(2)}(2^{k+1})` with $`\theta` odd, $`u^{(2)}(2^{k+1})`, or $`v^{(2)}(2^{k+1})`. All
+three are nondegenerate, so $`H` is an orthogonal summand of {lean}`A`. -/
 theorem exists_dyadic_summand (hA : A.IsNondegenerate) (h2 : 2 ∣ Nat.card A) :
     ∃ (H : AddSubgroup A) (k : ℕ), H ≠ ⊥ ∧
       ((∃ θ : ℤ, Odd θ ∧ Nonempty (Isometry (dyadicCyclic (k + 1) θ) (A.restrict H))) ∨
@@ -110,22 +115,22 @@ theorem exists_dyadic_summand (hA : A.IsNondegenerate) (h2 : 2 ∣ Nat.card A) :
 
 /-! ## Cyclic order-two dyadic summands -/
 
-/-- Existence of a cyclic order-two dyadic orthogonal summand `q_θ^{(2)}(2)` (`θ` odd): this is
-the dyadic alternative in Nikulin, Theorem 1.10.1(4), and the obstruction to uniqueness of the
-minimal `2`-adic lattice realization in Nikulin, Theorem 1.9.1. -/
+/-- Existence of a cyclic order-two dyadic orthogonal summand $`q_{\theta}^{(2)}(2)` ($`\theta`
+odd): this is the dyadic alternative in Nikulin, Theorem 1.10.1(4), and the obstruction to
+uniqueness of the minimal $`2`-adic lattice realization in Nikulin, Theorem 1.9.1. -/
 def HasCyclicTwoSummand (A : FiniteQuadraticModule.{u}) : Prop :=
   ∃ (θ : ℤ) (A' : FiniteQuadraticModule.{0}),
     Odd θ ∧ Nonempty (A.Isometry ((dyadicCyclic 1 θ).prod A'))
 
-/-- Unfolding lemma for `HasCyclicTwoSummand`: `A` splits off a cyclic dyadic summand
-`q_θ^{(2)}(2)` for some odd integer `θ`. -/
+/-- Unfolding lemma for {name}`HasCyclicTwoSummand`: {lean}`A` splits off a cyclic dyadic summand
+$`q_{\theta}^{(2)}(2)` for some odd integer $`\theta`. -/
 theorem hasCyclicTwoSummand_def (A : FiniteQuadraticModule.{u}) :
     HasCyclicTwoSummand A ↔
       ∃ (θ : ℤ) (A' : FiniteQuadraticModule.{0}),
         Odd θ ∧ Nonempty (A.Isometry ((dyadicCyclic 1 θ).prod A')) :=
   Iff.rfl
 
-/-- `HasCyclicTwoSummand` is invariant under quadratic isometry. -/
+/-- {name}`HasCyclicTwoSummand` is invariant under quadratic isometry. -/
 theorem Isometry.hasCyclicTwoSummand_iff {A : FiniteQuadraticModule.{u}}
     {B : FiniteQuadraticModule.{v}} (f : A.Isometry B) :
     HasCyclicTwoSummand A ↔ HasCyclicTwoSummand B :=
@@ -133,7 +138,7 @@ theorem Isometry.hasCyclicTwoSummand_iff {A : FiniteQuadraticModule.{u}}
     fun ⟨θ, A', hθ, ⟨g⟩⟩ ↦ ⟨θ, A', hθ, ⟨f.trans g⟩⟩⟩
 
 /-- A finite quadratic module has a cyclic order-two dyadic summand if and only if it contains an
-element `x` with `2 • x = 0` and `q(x) + q(x) ≠ 0`. -/
+element $`x` with $`2 \cdot x = 0` and $`q(x) + q(x) \ne 0`. -/
 theorem hasCyclicTwoSummand_iff_exists_two_nsmul_eq_zero_and_quadratic_add_self_ne_zero
     (A : FiniteQuadraticModule.{u}) :
     HasCyclicTwoSummand A ↔ ∃ x : A, 2 • x = 0 ∧ A.quadratic x + A.quadratic x ≠ 0 := by
@@ -177,8 +182,8 @@ theorem hasCyclicTwoSummand_iff_exists_two_nsmul_eq_zero_and_quadratic_add_self_
     exact ⟨θ, B.shrink, hθ,
       ⟨((fH.prod B.shrinkIsometry).trans (A.restrictProdOrthogonalComplementIsometry hHnd)).symm⟩⟩
 
-/-- A module with a cyclic order-two dyadic summand has an element `x` with `2 • x = 0` and
-`q(x) + q(x) ≠ 0`. -/
+/-- A module with a cyclic order-two dyadic summand has an element $`x` with $`2 \cdot x = 0` and
+$`q(x) + q(x) \ne 0`. -/
 theorem HasCyclicTwoSummand.exists_two_nsmul_eq_zero_and_quadratic_add_self_ne_zero
     {A : FiniteQuadraticModule.{u}} (hA : HasCyclicTwoSummand A) :
     ∃ x : A, 2 • x = 0 ∧ A.quadratic x + A.quadratic x ≠ 0 :=
@@ -205,7 +210,8 @@ theorem hasCyclicTwoSummand_prod (A : FiniteQuadraticModule.{u})
     · refine ⟨(0, b), Prod.ext (nsmul_zero 2) hb2, ?_⟩
       simpa [prod_quadratic] using hbq
 
-/-- Every nondegenerate `q_θ^{(2)}(2)` (`θ` odd) has a cyclic order-two dyadic summand. -/
+/-- Every nondegenerate $`q_{\theta}^{(2)}(2)` ({lean}`θ` odd) has a cyclic order-two dyadic
+summand. -/
 @[simp]
 theorem hasCyclicTwoSummand_dyadicCyclic_one {θ : ℤ} (hθ : Odd θ) :
     HasCyclicTwoSummand (dyadicCyclic 1 θ) :=
@@ -213,7 +219,7 @@ theorem hasCyclicTwoSummand_dyadicCyclic_one {θ : ℤ} (hθ : Odd θ) :
     ⟨(QuadraticMap.IsometryEquiv.prodUnique (dyadicCyclic 1 θ).quadratic
       (0 : QuadraticMap ℤ PUnit.{1} (AddCircle (1 : ℚ)))).symm⟩⟩
 
-/-- For every `k`, `u^{(2)}(2^k)` has no cyclic order-two dyadic summand. -/
+/-- For every {lean}`k`, $`u^{(2)}(2^k)` has no cyclic order-two dyadic summand. -/
 @[simp]
 theorem not_hasCyclicTwoSummand_dyadicU (k : ℕ) : ¬ HasCyclicTwoSummand (dyadicU k) := by
   intro h
@@ -222,7 +228,7 @@ theorem not_hasCyclicTwoSummand_dyadicU (k : ℕ) : ¬ HasCyclicTwoSummand (dyad
   have ha : a + a = 0 := congrArg Prod.fst ((two_nsmul _).symm.trans (hx2 : (2 : ℕ) • (a, b) = 0))
   exact hq (by rw [dyadicU_quadratic (k := k) (a, b), ← map_add, ← add_mul, ha, zero_mul, map_zero])
 
-/-- For every `k`, `v^{(2)}(2^k)` has no cyclic order-two dyadic summand. -/
+/-- For every {lean}`k`, $`v^{(2)}(2^k)` has no cyclic order-two dyadic summand. -/
 @[simp]
 theorem not_hasCyclicTwoSummand_dyadicV (k : ℕ) : ¬ HasCyclicTwoSummand (dyadicV k) := by
   intro h

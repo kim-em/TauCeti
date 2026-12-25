@@ -7,22 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Quotient
 public import TauCeti.LinearAlgebra.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements and quotients of an orthogonal direct sum
 
-Let `A` and `B` be finite bilinear modules and let `H ≤ A`, `K ≤ B` be additive subgroups. The
-pairing of the orthogonal direct sum `A ⊥ B` has no cross terms, so orthogonality of a vector
-against the product subgroup `H × K` is orthogonality of each component against its own factor:
+Let $`A` and $`B` be finite bilinear modules and let $`H \le A`, $`K \le B` be additive subgroups.
+The pairing of the orthogonal direct sum $`A \bot B` has no cross terms, so orthogonality of a
+vector against the product subgroup $`H \times K` is orthogonality of each component against its own
+factor:
 
-```text
+```
 (H × K)⊥ = H⊥ × K⊥.
 ```
 
 The Lagrangian condition is componentwise for the same reason — as is isotropy, proved in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Basic` — and the orthogonal quotient splits:
+{module}`TauCeti.LinearAlgebra.FiniteBilinearModule.Basic` — and the orthogonal quotient splits:
 
-```text
+```
 (H × K)⊥ / ((H × K) ∩ (H × K)⊥) ≅
   (H⊥ / (H ∩ H⊥)) ⊥ (K⊥ / (K ∩ K⊥)).
 ```
@@ -40,20 +44,21 @@ sum of the two glued overlattices, so its discriminant module must split the sam
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.orthogonalComplement_prod`: `(H × K)⊥ = H⊥ × K⊥`.
-* `TauCeti.FiniteBilinearModule.isLagrangian_prod_iff`: the Lagrangian condition is componentwise.
-* `TauCeti.FiniteBilinearModule.orthogonalQuotientProdIsometry`: the isometry
-  `(H × K)⊥ / ((H × K) ∩ (H × K)⊥) ≅
-    (H⊥ / (H ∩ H⊥)) ⊥ (K⊥ / (K ∩ K⊥))`.
-* `TauCeti.FiniteQuadraticModule.isLagrangian_prod_iff` and
-  `TauCeti.FiniteQuadraticModule.orthogonalQuotientProdIsometry`: the quadratic counterparts.
-  An orthogonal direct sum of quadratic isometries is Mathlib's
-  `QuadraticMap.IsometryEquiv.prod`.
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalComplement_prod`:
+  $`(H \times K)\bot = H\bot \times K\bot`.
+* {forward}`TauCeti.FiniteBilinearModule.isLagrangian_prod_iff`: the Lagrangian condition is
+  componentwise.
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalQuotientProdIsometry`: the isometry
+  $`(H \times K)^\perp / ((H \times K) \cap (H \times K)^\perp) \cong (H^\perp / (H \cap H^\perp)) \perp (K^\perp / (K \cap K^\perp))`.
+* {forward}`TauCeti.FiniteQuadraticModule.isLagrangian_prod_iff` and
+  {forward}`TauCeti.FiniteQuadraticModule.orthogonalQuotientProdIsometry`: the quadratic
+  counterparts. An orthogonal direct sum of quadratic isometries is Mathlib's
+  {name}`QuadraticMap.IsometryEquiv.prod`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -68,7 +73,7 @@ variable (A : FiniteBilinearModule.{u}) (B : FiniteBilinearModule.{v})
 
 /-! ## Orthogonal complements of a product subgroup -/
 
-/-- A vector of `A ⊥ B` is orthogonal to `H × K` exactly when each of its components is
+/-- A vector of $`A \bot B` is orthogonal to $`H \times K` exactly when each of its components is
 orthogonal to the corresponding factor. -/
 theorem mem_orthogonalComplement_prod_iff (H : AddSubgroup A) (K : AddSubgroup B)
     (x : A.carrier × B.carrier) :
@@ -87,7 +92,7 @@ theorem mem_orthogonalComplement_prod_iff (H : AddSubgroup A) (K : AddSubgroup B
     rw [AddSubgroup.mem_prod] at hy
     rw [A.prod_pairing B, hxA y.1 hy.1, hxB y.2 hy.2, add_zero]
 
-/-- **The orthogonal complement of a product subgroup is the product of the complements.** -/
+/-- *The orthogonal complement of a product subgroup is the product of the complements.* -/
 @[simp]
 theorem orthogonalComplement_prod (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).orthogonalComplement (H.prod K) =
@@ -96,7 +101,7 @@ theorem orthogonalComplement_prod (H : AddSubgroup A) (K : AddSubgroup B) :
   rw [AddSubgroup.mem_prod]
   exact A.mem_orthogonalComplement_prod_iff B H K x
 
-/-- **The Lagrangian condition on a product subgroup is componentwise.** -/
+/-- *The Lagrangian condition on a product subgroup is componentwise.* -/
 @[simp]
 theorem isLagrangian_prod_iff (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).IsLagrangian (H.prod K) ↔ A.IsLagrangian H ∧ B.IsLagrangian K := by
@@ -124,8 +129,8 @@ theorem isLagrangian_prod_iff (H : AddSubgroup A) (K : AddSubgroup B) :
 
 variable {A B}
 
-/-- The first component of a vector of `A ⊥ B` orthogonal to `H × K`, as a vector of `A`
-orthogonal to `H`. -/
+/-- The first component of a vector of $`A \bot B` orthogonal to $`H \times K`, as a vector of
+{lean}`A` orthogonal to {lean}`H`. -/
 def orthogonalComplementProdFst (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).orthogonalComplement (H.prod K) →+ A.orthogonalComplement H where
   toFun x := ⟨(x : A.carrier × B.carrier).1,
@@ -133,8 +138,8 @@ def orthogonalComplementProdFst (H : AddSubgroup A) (K : AddSubgroup B) :
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The second component of a vector of `A ⊥ B` orthogonal to `H × K`, as a vector of `B`
-orthogonal to `K`. -/
+/-- The second component of a vector of $`A \bot B` orthogonal to $`H \times K`, as a vector of
+{lean}`B` orthogonal to {lean}`K`. -/
 def orthogonalComplementProdSnd (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).orthogonalComplement (H.prod K) →+ B.orthogonalComplement K where
   toFun x := ⟨(x : A.carrier × B.carrier).2,
@@ -142,21 +147,22 @@ def orthogonalComplementProdSnd (H : AddSubgroup A) (K : AddSubgroup B) :
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- Taking the first component of a vector of `(H × K)⊥` and then forgetting that it lies in `H⊥`
-is taking the first component in `A ⊥ B`. -/
+/-- Taking the first component of a vector of $`(H \times K)\bot` and then forgetting that it lies
+in $`H\bot` is taking the first component in $`A \bot B`. -/
 @[simp]
 theorem coe_orthogonalComplementProdFst (H : AddSubgroup A) (K : AddSubgroup B)
     (x : (A.prod B).orthogonalComplement (H.prod K)) :
     (orthogonalComplementProdFst H K x : A) = (x : A.carrier × B.carrier).1 := (rfl)
 
-/-- Taking the second component of a vector of `(H × K)⊥` and then forgetting that it lies in `K⊥`
-is taking the second component in `A ⊥ B`. -/
+/-- Taking the second component of a vector of $`(H \times K)\bot` and then forgetting that it lies
+in $`K\bot` is taking the second component in $`A \bot B`. -/
 @[simp]
 theorem coe_orthogonalComplementProdSnd (H : AddSubgroup A) (K : AddSubgroup B)
     (x : (A.prod B).orthogonalComplement (H.prod K)) :
     (orthogonalComplementProdSnd H K x : B) = (x : A.carrier × B.carrier).2 := (rfl)
 
-/-- The identification `(H × K)⊥ ≃ H⊥ × K⊥` underlying the quotient splitting. -/
+/-- The identification $`(H \times K)\bot \simeq H\bot \times K\bot` underlying the quotient
+splitting. -/
 private def orthogonalComplementProdEquiv (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).orthogonalComplement (H.prod K) ≃ₗ[ℤ]
       A.orthogonalComplement H × B.orthogonalComplement K where
@@ -168,7 +174,7 @@ private def orthogonalComplementProdEquiv (H : AddSubgroup A) (K : AddSubgroup B
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- Under `(H × K)⊥ ≃ H⊥ × K⊥`, the denominator is the product of the two
+/-- Under $`(H \times K)\bot \simeq H\bot \times K\bot`, the denominator is the product of the two
 denominators. -/
 private theorem map_addSubgroupOf_orthogonalComplement_prod (H : AddSubgroup A)
     (K : AddSubgroup B) :
@@ -216,11 +222,11 @@ private theorem orthogonalQuotientProdLinearEquiv_orthogonalQuotientMk
     B.orthogonalQuotientMk_apply]
   rfl
 
-/-- **The orthogonal quotient of an orthogonal direct sum splits.** For subgroups `H ≤ A` and
-`K ≤ B`, the orthogonal quotient of `A ⊥ B` by `H × K` is the orthogonal direct sum of the two
-orthogonal quotients:
+/-- *The orthogonal quotient of an orthogonal direct sum splits.* For subgroups $`H \le A` and
+$`K \le B`, the orthogonal quotient of $`A \bot B` by $`H \times K` is the orthogonal direct sum of
+the two orthogonal quotients:
 
-```text
+```
 (H × K)⊥ / ((H × K) ∩ (H × K)⊥) ≅
   (H⊥ / (H ∩ H⊥)) ⊥ (K⊥ / (K ∩ K⊥)).
 ```
@@ -246,7 +252,7 @@ noncomputable def orthogonalQuotientProdIsometry (H : AddSubgroup A) (K : AddSub
           coe_orthogonalComplementProdFst, coe_orthogonalComplementProdFst,
           coe_orthogonalComplementProdSnd, coe_orthogonalComplementProdSnd]
 
-/-- **The splitting of an orthogonal quotient on representatives.** -/
+/-- *The splitting of an orthogonal quotient on representatives.* -/
 @[simp]
 theorem orthogonalQuotientProdIsometry_orthogonalQuotientMk (H : AddSubgroup A)
     (K : AddSubgroup B) (x : (A.prod B).orthogonalComplement (H.prod K)) :
@@ -263,7 +269,7 @@ variable (A : FiniteQuadraticModule.{u}) (B : FiniteQuadraticModule.{v})
 
 /-! ## The quadratic Lagrangian condition on a product subgroup -/
 
-/-- **The quadratic Lagrangian condition on a product subgroup is componentwise.** -/
+/-- *The quadratic Lagrangian condition on a product subgroup is componentwise.* -/
 @[simp]
 theorem isLagrangian_prod_iff (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).IsLagrangian (H.prod K) ↔ A.IsLagrangian H ∧ B.IsLagrangian K := by
@@ -287,10 +293,11 @@ theorem isLagrangian_prod_iff (H : AddSubgroup A) (K : AddSubgroup B) :
 
 variable {A B}
 
-/-- The additive equivalence splitting a quadratic orthogonal quotient of `A ⊥ B` along a product
-subgroup. It *is* the bilinear splitting: the underlying bilinear module of a quadratic orthogonal
-quotient is the bilinear orthogonal quotient, and an orthogonal direct sum of quadratic modules
-has the orthogonal direct sum of the polar pairings, so the two source and target modules agree. -/
+/-- The additive equivalence splitting a quadratic orthogonal quotient of $`A \bot B` along a
+product subgroup. It _is_ the bilinear splitting: the underlying bilinear module of a quadratic
+orthogonal quotient is the bilinear orthogonal quotient, and an orthogonal direct sum of quadratic
+modules has the orthogonal direct sum of the polar pairings, so the two source and target modules
+agree. -/
 private noncomputable def orthogonalQuotientProdAddEquiv {H : AddSubgroup A} {K : AddSubgroup B}
     (hH : A.IsIsotropic H) (hK : B.IsIsotropic K) :
     (A.prod B).orthogonalQuotient (H.prod K) ((A.isIsotropic_prod_iff B H K).mpr ⟨hH, hK⟩) ≃+
@@ -346,16 +353,16 @@ private theorem orthogonalQuotientProdAddEquiv_orthogonalQuotientMk {H : AddSubg
     B.orthogonalQuotientUnderlyingEquiv_symm_orthogonalQuotientMk]
   rfl
 
-/-- **The quadratic orthogonal quotient of an orthogonal direct sum splits.** For
-quadratic-isotropic subgroups `H ≤ A` and `K ≤ B`, the orthogonal quotient of `A ⊥ B` by the
-quadratic-isotropic subgroup `H × K` is the orthogonal direct sum of the two orthogonal
+/-- *The quadratic orthogonal quotient of an orthogonal direct sum splits.* For quadratic-isotropic
+subgroups $`H \le A` and $`K \le B`, the orthogonal quotient of $`A \bot B` by the
+quadratic-isotropic subgroup $`H \times K` is the orthogonal direct sum of the two orthogonal
 quotients:
 
-```text
+```
 (H × K)⊥ / (H × K) ≅ (H⊥ / H) ⊥ (K⊥ / K).
 ```
 
-The underlying additive equivalence is `TauCeti.FiniteBilinearModule`'s splitting of the same
+The underlying additive equivalence is {name}`TauCeti.FiniteBilinearModule`'s splitting of the same
 quotient; only the preservation of quadratic values is new. -/
 noncomputable def orthogonalQuotientProdIsometry {H : AddSubgroup A} {K : AddSubgroup B}
     (hH : A.IsIsotropic H) (hK : B.IsIsotropic K) :
@@ -375,7 +382,7 @@ noncomputable def orthogonalQuotientProdIsometry {H : AddSubgroup A} {K : AddSub
         FiniteBilinearModule.coe_orthogonalComplementProdFst,
         FiniteBilinearModule.coe_orthogonalComplementProdSnd, prod_quadratic]
 
-/-- **The splitting of a quadratic orthogonal quotient on representatives.** -/
+/-- *The splitting of a quadratic orthogonal quotient on representatives.* -/
 @[simp]
 theorem orthogonalQuotientProdIsometry_orthogonalQuotientMk {H : AddSubgroup A}
     {K : AddSubgroup B} (hH : A.IsIsotropic H) (hK : B.IsIsotropic K)

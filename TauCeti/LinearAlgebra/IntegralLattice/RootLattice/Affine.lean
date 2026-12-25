@@ -11,83 +11,94 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.ZeroSum
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Deletion
 import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.PositiveSemidefinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine root lattice and its radical quotient
 
-For an affine simply-laced Dynkin diagram `t` (the affine diagrams `Aₙ`, `Dₙ`, `E₆`, `E₇`,
-`E₈` of `TauCeti.AffineDynkinType`), the generalized Cartan matrix `t.cartanMatrix` is
-symmetric, so it is the Gram matrix of an integral lattice
+For an affine simply-laced Dynkin diagram $`t` (the affine diagrams $`A_n`, $`D_n`, $`E_6`, $`E_7`,
+$`E_8` of {name}`TauCeti.AffineDynkinType`), the generalized Cartan matrix
+{name}`TauCeti.AffineDynkinType.cartanMatrix` of $`t` is symmetric, so it is the Gram matrix of an
+integral lattice
 
-```text
+```
 t.rootLattice = ℤ^{nodes t} ⊆ ℚ^{nodes t},   ⟨x, y⟩ = xᵀ (cartanMatrix t) y,
 ```
 
 the affine root lattice, whose standard coordinate vectors are the simple roots. Unlike a finite
 root lattice it is degenerate: its form is positive semidefinite, and its radical is the line
-spanned by the marks `δ` of the diagram, the null root. The marks equal `1` at the affine node, so
-`δ` is primitive and the vectors of the radical lying in the lattice are exactly the integer
-multiples of `δ`. Deleting the affine node leaves the finite diagram `t.finiteType`, and the
-radical quotient of the affine root lattice is the finite root lattice of that type:
+spanned by the marks $`\delta` of the diagram, the null root. The marks equal $`1` at the affine
+node, so $`\delta` is primitive and the vectors of the radical lying in the lattice are exactly the
+integer multiples of $`\delta`. Deleting the affine node leaves the finite diagram
+{name}`TauCeti.AffineDynkinType.finiteType` of $`t`, and the radical quotient of the affine root
+lattice is the finite root lattice of that type:
 
-```text
-t.rootLattice ⧸ radical ≅ t.finiteType.rootLattice.
-```
+$$`\operatorname{rootLattice}(t) \,/\, \operatorname{radical} \cong \operatorname{rootLattice}(\operatorname{finiteType}(t)).`
 
-The isometry sends the class of `v` to the vector `i ↦ v (b i) - v (a) δ (b i)`, where `a` is the
-affine node and `b` the Bourbaki relabelling `t.bourbakiNode` of the remaining nodes, that is, it
-first moves `v` to the representative of its class vanishing at the affine node. Its inverse
-extends a vector of the finite root lattice by zero at the affine node.
+The isometry sends the class of $`v` to the vector $`i \mapsto v(b(i)) - v(a)\,\delta(b(i))`, where
+$`a` is the affine node and $`b` the Bourbaki relabelling
+{name}`TauCeti.AffineDynkinType.bourbakiNode` of $`t` on the remaining nodes,
+that is, it first moves $`v` to the representative of its class vanishing at the affine node. Its
+inverse extends a vector of the finite root lattice by zero at the affine node.
 
 Negating the form gives the same statements for the negative semidefinite lattice
-`-t.rootLattice`, whose radical quotient is the negative definite lattice
-`-t.finiteType.rootLattice`. This is the form in which the lattice arises in geometry: the
-intersection matrix of the components of a reducible fibre of a genus-one fibration on a surface
-is `-cartanMatrix t` for the affine type `t` of the fibre, its radical is spanned by the
-multiplicity vector of the fibre, and the quotient by this radical is the negative definite root
-lattice of the finite type `t.finiteType`. On a K3 surface these quotients make up the root
-lattice of the fibration, whose determinant enters the comparison of the Mordell–Weil group with
-the Picard lattice.
+{forward_lean (ns := TauCeti.AffineDynkinType)}`-rootLattice t`, whose radical quotient is the
+negative definite lattice
+{forward_lean (ns := TauCeti.AffineDynkinType)}`-(finiteType t).rootLattice t.isSimplyLaced_finiteType`.
+This is the form in which the lattice arises in geometry: the intersection matrix of the components
+of a reducible fibre of a genus-one fibration on a surface is
+{forward_lean (ns := TauCeti.AffineDynkinType)}`-cartanMatrix t` for the affine type $`t` of the
+fibre, its radical is spanned by the multiplicity vector of the fibre, and the quotient by this
+radical is the negative definite root lattice of the finite type
+{name}`TauCeti.AffineDynkinType.finiteType` of $`t`. On a K3 surface these quotients make up the
+root lattice of the fibration, whose determinant enters the comparison of the Mordell–Weil group
+with the Picard lattice.
 
 ## Main definitions and results
 
-* `TauCeti.AffineDynkinType.rootLattice`: the affine root lattice, with Gram matrix the
+* {forward}`TauCeti.AffineDynkinType.rootLattice`: the affine root lattice, with Gram matrix the
   generalized Cartan matrix.
-* `TauCeti.AffineDynkinType.simpleRootBasis` and
-  `TauCeti.AffineDynkinType.gramMatrix_simpleRootBasis`: its simple-root `ℤ`-basis, with Gram
-  matrix the generalized Cartan matrix.
-* `TauCeti.AffineDynkinType.eq_rootLattice`: a lattice with integral coordinates and generalized
-  Cartan Gram matrix is the affine root lattice.
-* `TauCeti.AffineDynkinType.radical_rootLattice`: its radical is the line spanned by the marks.
-* `TauCeti.AffineDynkinType.mem_rootLattice_carrier_and_mem_radical_iff`: the lattice vectors of
-  the radical are the integer multiples of the marks.
-* `TauCeti.AffineDynkinType.finrank_rootLattice`: its rank is the number of nodes.
-* `TauCeti.AffineDynkinType.signature_rootLattice` and
-  `TauCeti.AffineDynkinType.isPosSemidef_rootLattice`: the lattice is positive semidefinite of
-  signature `(rank, 1, 0)`, with `rank` the rank of the finite type.
-* `TauCeti.AffineDynkinType.isDegenerate_rootLattice` and
-  `TauCeti.AffineDynkinType.determinant_rootLattice`: it is degenerate, with determinant `0`.
-* `TauCeti.AffineDynkinType.radicalQuotientIsometry`: the radical quotient is isometric to the
-  finite root lattice.
-* `TauCeti.AffineDynkinType.radicalQuotientIsometry_mk_single_bourbakiNode`,
-  `TauCeti.AffineDynkinType.negRadicalQuotientIsometry_mk_single_bourbakiNode`: image of the
-  `bourbakiNode i`-th affine simple root under the radical-quotient isometries.
-* `TauCeti.AffineDynkinType.determinant_radicalQuotient_rootLattice`: the determinant of the
-  radical quotient is the determinant of the finite Cartan matrix.
-* `TauCeti.AffineDynkinType.negRadicalQuotientIsometry`,
-  `TauCeti.AffineDynkinType.isNegDef_radicalQuotient_neg_rootLattice` and
-  `TauCeti.AffineDynkinType.discriminant_radicalQuotient_neg_rootLattice`: the negated lattice
-  has the negative definite finite root lattice as radical quotient, with discriminant the
+* {forward}`TauCeti.AffineDynkinType.simpleRootBasis` and
+  {forward}`TauCeti.AffineDynkinType.gramMatrix_simpleRootBasis`: its simple-root
+  $`\mathbb{Z}`-basis, with Gram matrix the generalized Cartan matrix.
+* {forward}`TauCeti.AffineDynkinType.eq_rootLattice`: a lattice with integral coordinates and
+  generalized Cartan Gram matrix is the affine root lattice.
+* {forward}`TauCeti.AffineDynkinType.radical_rootLattice`: its radical is the line spanned by the
+  marks.
+* {forward}`TauCeti.AffineDynkinType.mem_rootLattice_carrier_and_mem_radical_iff`: the lattice
+  vectors of the radical are the integer multiples of the marks.
+* {forward}`TauCeti.AffineDynkinType.finrank_rootLattice`: its rank is the number of nodes.
+* {forward}`TauCeti.AffineDynkinType.signature_rootLattice` and
+  {forward}`TauCeti.AffineDynkinType.isPosSemidef_rootLattice`: the lattice is positive semidefinite
+  of signature $`(\operatorname{rank}, 1, 0)`, with $`\operatorname{rank}` the rank of the finite
+  type.
+* {forward}`TauCeti.AffineDynkinType.isDegenerate_rootLattice` and
+  {forward}`TauCeti.AffineDynkinType.determinant_rootLattice`: it is degenerate, with determinant
+  $`0`.
+* {forward}`TauCeti.AffineDynkinType.radicalQuotientIsometry`: the radical quotient is isometric to
+  the finite root lattice.
+* {forward}`TauCeti.AffineDynkinType.radicalQuotientIsometry_mk_single_bourbakiNode`,
+  {forward}`TauCeti.AffineDynkinType.negRadicalQuotientIsometry_mk_single_bourbakiNode`: image of
+  the {forward_lean (ns := TauCeti.AffineDynkinType)}`bourbakiNode i`-th affine simple root under
+  the radical-quotient isometries.
+* {forward}`TauCeti.AffineDynkinType.determinant_radicalQuotient_rootLattice`: the determinant of
+  the radical quotient is the determinant of the finite Cartan matrix.
+* {forward}`TauCeti.AffineDynkinType.negRadicalQuotientIsometry`,
+  {forward}`TauCeti.AffineDynkinType.isNegDef_radicalQuotient_neg_rootLattice` and
+  {forward}`TauCeti.AffineDynkinType.discriminant_radicalQuotient_neg_rootLattice`: the negated
+  lattice has the negative definite finite root lattice as radical quotient, with discriminant the
   absolute value of the determinant of the finite Cartan matrix.
-* `TauCeti.AffineDynkinType.finiteTypeAIsometryZeroSum`: the finite root lattice underlying
-  affine `Aₘ` is isometric to `zeroSumLattice m`.
+* {forward}`TauCeti.AffineDynkinType.finiteTypeAIsometryZeroSum`: the finite root lattice underlying
+  affine $`A_m` is isometric to $`\operatorname{zeroSumLattice}(m)`.
 
 ## References
 
-* V. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 6, for the affine root lattice,
-  the null root `δ` and the finite root lattice it extends.
-* W. Barth, K. Hulek, C. Peters and A. Van de Ven, *Compact complex surfaces*, 2nd ed.,
-  Chapter V, §7, and F. Cossec, I. Dolgachev and C. Liedtke, *Enriques surfaces I*, Theorem 4.1.4,
+* V. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 6, for the affine root lattice,
+  the null root $`\delta` and the finite root lattice it extends.
+* W. Barth, K. Hulek, C. Peters and A. Van de Ven, _Compact complex surfaces_, 2nd ed.,
+  Chapter V, §7, and F. Cossec, I. Dolgachev and C. Liedtke, _Enriques surfaces I_, Theorem 4.1.4,
   for the fibre components of a genus-one fibration and their root lattices.
 -/
 
@@ -101,34 +112,35 @@ namespace AffineDynkinType
 
 variable (t : AffineDynkinType)
 
-/-- **The affine root lattice** of an affine simply-laced Dynkin diagram `t`: the integral lattice
-on `Fin t.nodes → ℚ` whose Gram matrix in the standard basis is the generalized Cartan matrix
-`t.cartanMatrix`. The standard coordinate vectors are the simple roots, including the affine one.
-For a valid diagram the lattice is degenerate: its radical is spanned by the marks
-(`TauCeti.AffineDynkinType.radical_rootLattice`). -/
+/-- *The affine root lattice* of an affine simply-laced Dynkin diagram {lean}`t`: the integral
+lattice on {lean}`Fin t.nodes → ℚ` whose Gram matrix in the standard basis is the generalized Cartan
+matrix {lean}`t.cartanMatrix`. The standard coordinate vectors are the simple roots, including the
+affine one. For a valid diagram the lattice is degenerate: its radical is spanned by the marks
+({forward}`TauCeti.AffineDynkinType.radical_rootLattice`). -/
 noncomputable def rootLattice : IntegralLattice (Fin t.nodes → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ (Fin t.nodes)) t.cartanMatrix t.isSymm_cartanMatrix
 
-/-- The simple roots, including the affine one, as a `ℤ`-basis of the affine root lattice. -/
+/-- The simple roots, including the affine one, as a $`\mathbb{Z}`-basis of the affine root lattice.
+-/
 noncomputable def simpleRootBasis : Module.Basis (Fin t.nodes) ℤ t.rootLattice :=
   ofGramMatrix.basis _ _ _
 
 variable {t}
 
-/-- The carrier of the affine root lattice is the `ℤ`-span of the standard coordinate vectors, the
-simple roots. -/
+/-- The carrier of the affine root lattice is the $`\mathbb{Z}`-span of the standard coordinate
+vectors, the simple roots. -/
 theorem rootLattice_carrier :
     t.rootLattice.carrier = Submodule.span ℤ (Set.range fun i : Fin t.nodes ↦ Pi.single i 1) :=
   funext (Pi.basisFun_apply ℚ (Fin t.nodes)) ▸ ofGramMatrix_carrier _ _ _
 
-/-- The `i`-th simple root is the `i`-th standard coordinate vector. -/
+/-- The {lean}`i`-th simple root is the {lean}`i`-th standard coordinate vector. -/
 @[simp]
 theorem coe_simpleRootBasis (i : Fin t.nodes) :
     (t.simpleRootBasis i : Fin t.nodes → ℚ) = Pi.single i 1 :=
   (ofGramMatrix.coe_basis _ _ _ i).trans (Pi.basisFun_apply ℚ _ i)
 
-/-- **The Gram matrix of the affine root lattice in its simple-root basis is the generalized
-Cartan matrix.** -/
+/-- *The Gram matrix of the affine root lattice in its simple-root basis is the generalized
+Cartan matrix.* -/
 @[simp]
 theorem gramMatrix_simpleRootBasis : t.rootLattice.gramMatrix t.simpleRootBasis = t.cartanMatrix :=
   gramMatrix_ofGramMatrix _ _ _
@@ -145,23 +157,24 @@ theorem rootLattice_form_apply (x y : Fin t.nodes → ℚ) :
     t.rootLattice.form x y = ∑ i, x i * ∑ j, ((t.cartanMatrix i j : ℤ) : ℚ) * y j :=
   form_ofGramMatrix_basisFun_apply _ _ x y
 
-/-- The form pairs the `i`-th and `j`-th simple roots to the `(i, j)` entry of the generalized
-Cartan matrix. -/
+/-- The form pairs the {lean}`i`-th and {lean}`j`-th simple roots to the $`(i, j)` entry of the
+generalized Cartan matrix. -/
 @[simp]
 theorem rootLattice_form_single_single (i j : Fin t.nodes) :
     t.rootLattice.form (Pi.single i 1) (Pi.single j 1) = t.cartanMatrix i j := by
   have h := form_ofGramMatrix_basisFun_basisFun t.cartanMatrix t.isSymm_cartanMatrix i j
   rwa [Pi.basisFun_apply, Pi.basisFun_apply] at h
 
-/-- Every simple root, including the affine one, has norm `2`. -/
+/-- Every simple root, including the affine one, has norm $`2`. -/
 @[simp]
 theorem rootLattice_norm_single (i : Fin t.nodes) : t.rootLattice.norm (Pi.single i 1) = 2 := by
   rw [norm_apply, rootLattice_form_single_single, cartanMatrix_apply_same]
   norm_num
 
-/-- **Characterization of the affine root lattice**: an integral lattice on `Fin t.nodes → ℚ` whose
-carrier is the standard integral lattice `ℤ^{nodes t}`, and whose form pairs the standard basis
-vectors by the entries of the generalized Cartan matrix, is the affine root lattice of `t`. -/
+/-- *Characterization of the affine root lattice*: an integral lattice on {lean}`Fin t.nodes → ℚ`
+whose carrier is the standard integral lattice $`\mathbb{Z}^{\operatorname{nodes}(t)}`, and whose
+form pairs the standard basis vectors by the entries of the generalized Cartan matrix, is the affine
+root lattice of {lean}`t`. -/
 theorem eq_rootLattice {L : IntegralLattice (Fin t.nodes → ℚ)}
     (hcarrier : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ z : ℤ, (z : ℚ) = x i)
     (hform : ∀ i j, L.form (Pi.single i 1) (Pi.single j 1) = ((t.cartanMatrix i j : ℤ) : ℚ)) :
@@ -173,7 +186,7 @@ theorem eq_rootLattice {L : IntegralLattice (Fin t.nodes → ℚ)}
 theorem finrank_rootLattice : Module.finrank ℤ t.rootLattice = t.nodes := by
   rw [finrank_carrier, Module.finrank_fin_fun]
 
-/-- The affine root lattice is even: every simple root has norm `2`. -/
+/-- The affine root lattice is even: every simple root has norm $`2`. -/
 theorem isEven_rootLattice : t.rootLattice.IsEven :=
   (isEven_ofGramMatrix_iff _ _ _).2 fun i ↦ by rw [cartanMatrix_apply_same]; exact even_two
 
@@ -206,8 +219,8 @@ private lemma map_mulVec_comp {S R : Type*} [Ring S] [Ring R] (f : S →+* R)
 
 /-- A rational vector killed by the generalized Cartan matrix of a valid diagram is its value at
 the affine node times the marks. This is the rational form of
-`TauCeti.AffineDynkinType.ker_mulVecLin_realCartanMatrix`, normalized by
-`TauCeti.AffineDynkinType.marks_affineNode`. -/
+{name}`TauCeti.AffineDynkinType.ker_mulVecLin_realCartanMatrix`, normalized by
+{name}`TauCeti.AffineDynkinType.marks_affineNode`. -/
 private lemma smul_marks_eq_of_mulVec_eq_zero (ht : t.Valid) {x : Fin t.nodes → ℚ}
     (hx : t.cartanMatrix.map ((↑) : ℤ → ℚ) *ᵥ x = 0) :
     x t.affineNode • (fun i ↦ (t.marks i : ℚ)) = x := by
@@ -230,8 +243,8 @@ private lemma mulVec_marks_eq_zero (ht : t.Valid) :
     cartanMatrix_mulVec_marks_eq_zero ht] at h
   simpa [Pi.zero_def] using h
 
-/-- **The radical of the affine root lattice is the line spanned by the marks**, the null root
-`δ`. -/
+/-- *The radical of the affine root lattice is the line spanned by the marks*, the null root
+$`\delta`. -/
 theorem radical_rootLattice (ht : t.Valid) :
     t.rootLattice.radical = ℚ ∙ (fun i ↦ (t.marks i : ℚ)) := by
   ext x
@@ -240,9 +253,9 @@ theorem radical_rootLattice (ht : t.Valid) :
   rintro ⟨c, rfl⟩
   rw [mulVec_smul, mulVec_marks_eq_zero ht, smul_zero]
 
-/-- **The marks generate the radical integrally**: the vectors of the affine root lattice lying in
+/-- *The marks generate the radical integrally*: the vectors of the affine root lattice lying in
 its radical are exactly the integer multiples of the marks. Since the mark at the affine node is
-`1`, a rational multiple of the marks is a lattice vector only when the multiple is an integer. -/
+$`1`, a rational multiple of the marks is a lattice vector only when the multiple is an integer. -/
 theorem mem_rootLattice_carrier_and_mem_radical_iff (ht : t.Valid) (x : Fin t.nodes → ℚ) :
     x ∈ t.rootLattice.carrier ∧ x ∈ t.rootLattice.radical ↔
       ∃ n : ℤ, (n : ℚ) • (fun i ↦ (t.marks i : ℚ)) = x := by
@@ -283,7 +296,7 @@ private lemma deleteAffineNode_extend (ht : t.Valid) (x : Fin t.finiteType.rank 
   rw [deleteAffineNode_apply, extend_bourbakiNode_affineNode ht, zero_mul, sub_zero,
     (bourbakiNode_injective ht).extend_apply]
 
-/-- Every vector differs from the extension by zero of its image under `deleteAffineNode` by a
+/-- Every vector differs from the extension by zero of its image under {name}`deleteAffineNode` by a
 multiple of the marks. -/
 private lemma extend_deleteAffineNode (ht : t.Valid) (v : Fin t.nodes → ℚ) :
     Function.extend t.bourbakiNode (deleteAffineNode t v) 0 =
@@ -314,7 +327,7 @@ private lemma ker_deleteAffineNode (ht : t.Valid) :
     funext i
     simp [deleteAffineNode_apply]
 
-/-- `deleteAffineNode` sends lattice vectors to lattice vectors. -/
+/-- {name}`deleteAffineNode` sends lattice vectors to lattice vectors. -/
 private lemma deleteAffineNode_mem {v : Fin t.nodes → ℚ} (hv : ∀ k, ∃ z : ℤ, (z : ℚ) = v k)
     (i : Fin t.finiteType.rank) : ∃ z : ℤ, (z : ℚ) = deleteAffineNode t v i := by
   obtain ⟨z, hz⟩ := hv (t.bourbakiNode i)
@@ -335,8 +348,8 @@ private lemma extend_mem {x : Fin t.finiteType.rank → ℚ} (hx : ∀ i, ∃ z 
 
 /-! ### The radical quotient -/
 
-/-- The rational quotient by the line of the marks, identified with `Fin t.finiteType.rank → ℚ`
-through `deleteAffineNode`. -/
+/-- The rational quotient by the line of the marks, identified with
+{lean}`Fin t.finiteType.rank → ℚ` through {name}`deleteAffineNode`. -/
 private noncomputable def quotientEquiv (ht : t.Valid) (L : IntegralLattice (Fin t.nodes → ℚ))
     (hrad : L.radical = ℚ ∙ (fun i ↦ (t.marks i : ℚ))) :
     ((Fin t.nodes → ℚ) ⧸ L.radical) ≃ₗ[ℚ] (Fin t.finiteType.rank → ℚ) :=
@@ -349,7 +362,7 @@ private lemma quotientEquiv_mk (ht : t.Valid) (L : IntegralLattice (Fin t.nodes 
   simp [quotientEquiv]
 
 /-- Each class modulo the line of the marks is represented by the extension by zero of its image
-under `deleteAffineNode`. -/
+under {name}`deleteAffineNode`. -/
 private lemma mk_eq_mk_extend_deleteAffineNode (ht : t.Valid)
     (L : IntegralLattice (Fin t.nodes → ℚ))
     (hrad : L.radical = ℚ ∙ (fun i ↦ (t.marks i : ℚ))) (v : Fin t.nodes → ℚ) :
@@ -358,10 +371,10 @@ private lemma mk_eq_mk_extend_deleteAffineNode (ht : t.Valid)
   rw [extend_deleteAffineNode ht, Submodule.Quotient.eq, sub_sub_cancel, hrad]
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
-/-- The isometry identifying the radical quotient of a lattice `L` on `Fin t.nodes → ℚ` with a
-lattice `M` on `Fin t.finiteType.rank → ℚ`, when both are the standard integer lattices, the
-radical of `L` is spanned by the marks, and the forms agree on vectors extended by zero at the
-affine node. It serves the affine root lattice and its negation alike. -/
+/-- The isometry identifying the radical quotient of a lattice {lean}`L` on {lean}`Fin t.nodes → ℚ`
+with a lattice {lean}`M` on {lean}`Fin t.finiteType.rank → ℚ`, when both are the standard integer
+lattices, the radical of {lean}`L` is spanned by the marks, and the forms agree on vectors extended
+by zero at the affine node. It serves the affine root lattice and its negation alike. -/
 private noncomputable def radicalQuotientIsometryAux (ht : t.Valid)
     (L : IntegralLattice (Fin t.nodes → ℚ)) (M : IntegralLattice (Fin t.finiteType.rank → ℚ))
     (hrad : L.radical = ℚ ∙ (fun i ↦ (t.marks i : ℚ)))
@@ -431,11 +444,11 @@ private lemma rootLattice_form_extend (ht : t.Valid) (x y : Fin t.finiteType.ran
   rw [Finset.sum_congr rfl fun k _ ↦ mul_comm _ _, h]
   exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- **The radical quotient of the affine root lattice is the finite root lattice** of the type it
-extends. The class of `v` goes to the vector `i ↦ v (b i) - v (a) δ (b i)` of
-`TauCeti.AffineDynkinType.radicalQuotientIsometry_mk`, where `a` is the affine node, `b` the
-Bourbaki relabelling and `δ` the marks; its inverse extends by zero at the affine node
-(`TauCeti.AffineDynkinType.radicalQuotientIsometry_symm_apply`). -/
+/-- *The radical quotient of the affine root lattice is the finite root lattice* of the type it
+extends. The class of $`v` goes to the vector $`i \mapsto v(b(i)) - v(a)\,\delta(b(i))` of
+{forward}`TauCeti.AffineDynkinType.radicalQuotientIsometry_mk`, where $`a` is the affine node, $`b`
+the Bourbaki relabelling and $`\delta` the marks; its inverse extends by zero at the affine node
+({forward}`TauCeti.AffineDynkinType.radicalQuotientIsometry_symm_apply`). -/
 noncomputable def radicalQuotientIsometry (ht : t.Valid) :
     Isometry t.rootLattice.radicalQuotient (t.finiteType.rootLattice t.isSimplyLaced_finiteType) :=
   radicalQuotientIsometryAux ht _ _ (radical_rootLattice ht) mem_rootLattice_carrier_iff
@@ -456,8 +469,8 @@ theorem radicalQuotientIsometry_symm_apply (ht : t.Valid) (x : Fin t.finiteType.
       Submodule.Quotient.mk (Function.extend t.bourbakiNode x 0) :=
   radicalQuotientIsometryAux_symm_apply ht _ _ _ _ _ _ x
 
-/-- The radical-quotient isometry sends the `bourbakiNode i`-th affine simple root to the `i`-th
-finite simple root. -/
+/-- The radical-quotient isometry sends the {forward_lean}`bourbakiNode i`-th affine simple root to
+the {lean}`i`-th finite simple root. -/
 theorem radicalQuotientIsometry_mk_single_bourbakiNode (ht : t.Valid)
     (i : Fin t.finiteType.rank) :
     radicalQuotientIsometry ht (Submodule.Quotient.mk (Pi.single (t.bourbakiNode i) 1)) =
@@ -478,8 +491,9 @@ theorem isPosDef_radicalQuotient_rootLattice (ht : t.Valid) :
     t.rootLattice.radicalQuotient.IsPosDef :=
   (radicalQuotientIsometry ht).isPosDef_iff.2 (DynkinType.isPosDef_rootLattice _ _)
 
-/-- **The affine root lattice has signature `(rank, 1, 0)`**, where `rank` is the rank of the
-finite type it extends: it is positive semidefinite with a one-dimensional radical. -/
+/-- *The affine root lattice has signature $`(\operatorname{rank}, 1, 0)`*, where {name}`rank` is
+the rank of the finite type it extends: it is positive semidefinite with a one-dimensional radical.
+-/
 theorem signature_rootLattice (ht : t.Valid) :
     t.rootLattice.signature = (t.finiteType.rank, 1, 0) := by
   have hq := (radicalQuotientIsometry ht).signature_eq
@@ -510,10 +524,10 @@ theorem determinant_rootLattice (ht : t.Valid) : t.rootLattice.determinant = 0 :
 
 /-! ### The negated lattice -/
 
-/-- **The radical quotient of the negated affine root lattice is the negated finite root lattice**,
-a negative definite lattice. This is the lattice of a fibre: the components of a reducible fibre of
-affine type `t` have intersection matrix `-cartanMatrix t`. The isometry acts on representatives as
-`TauCeti.AffineDynkinType.radicalQuotientIsometry` does. -/
+/-- *The radical quotient of the negated affine root lattice is the negated finite root lattice*, a
+negative definite lattice. This is the lattice of a fibre: the components of a reducible fibre of
+affine type {lean}`t` have intersection matrix {lean}`-cartanMatrix t`. The isometry acts on
+representatives as {name}`TauCeti.AffineDynkinType.radicalQuotientIsometry` does. -/
 noncomputable def negRadicalQuotientIsometry (ht : t.Valid) :
     Isometry (-t.rootLattice).radicalQuotient
       (-t.finiteType.rootLattice t.isSimplyLaced_finiteType) :=
@@ -538,8 +552,8 @@ theorem negRadicalQuotientIsometry_symm_apply (ht : t.Valid) (x : Fin t.finiteTy
       Submodule.Quotient.mk (Function.extend t.bourbakiNode x 0) :=
   radicalQuotientIsometryAux_symm_apply ht _ _ _ _ _ _ x
 
-/-- The negated radical-quotient isometry sends the `bourbakiNode i`-th affine simple root to the
-`i`-th finite simple root. -/
+/-- The negated radical-quotient isometry sends the {forward_lean}`bourbakiNode i`-th affine simple
+root to the {lean}`i`-th finite simple root. -/
 theorem negRadicalQuotientIsometry_mk_single_bourbakiNode (ht : t.Valid)
     (i : Fin t.finiteType.rank) :
     negRadicalQuotientIsometry ht (Submodule.Quotient.mk (Pi.single (t.bourbakiNode i) 1)) =
@@ -560,16 +574,16 @@ theorem discriminant_radicalQuotient_neg_rootLattice (ht : t.Valid) :
   rw [(negRadicalQuotientIsometry ht).discriminant_eq, discriminant_neg, discriminant_def,
     DynkinType.determinant_rootLattice]
 
-/-- The finite root lattice underlying affine `Aₘ` is isometric to the zero-sum coordinate
-lattice `Aₘ`. -/
+/-- The finite root lattice underlying affine $`A_m` is isometric to the zero-sum coordinate
+lattice $`A_m`. -/
 noncomputable def finiteTypeAIsometryZeroSum (m : ℕ) :
     Isometry ((A m).finiteType.rootLattice (A m).isSimplyLaced_finiteType)
       (zeroSumLattice m) :=
   (Isometry.ofEq (DynkinType.rootLattice_A m (A m).isSimplyLaced_finiteType)).trans
     (typeAIsometryZeroSumLattice m)
 
-/-- The isometry from the finite root lattice of affine `Aₘ` to the zero-sum coordinate model
-acts by `typeAIsometryZeroSumLattice`. -/
+/-- The isometry from the finite root lattice of affine $`A_m` to the zero-sum coordinate model
+acts by {name}`typeAIsometryZeroSumLattice`. -/
 @[simp]
 theorem finiteTypeAIsometryZeroSum_apply (m : ℕ) (x : Fin m → ℚ) :
     finiteTypeAIsometryZeroSum m x = typeAIsometryZeroSumLattice m x :=
@@ -580,7 +594,7 @@ theorem finiteTypeAIsometryZeroSum_apply (m : ℕ) (x : Fin m → ℚ) :
       (congrArg (typeAIsometryZeroSumLattice m) (Isometry.ofEq_apply h x))
 
 /-- The negated affine type-A quotient followed by the zero-sum isometry sends affine node
-`i.succ` to the simple root `eᵢ - eᵢ₊₁`. -/
+{lean}`i.succ` to the simple root $`e_i - e_{i+1}`. -/
 theorem negRadicalQuotientIsometry_trans_finiteTypeAIsometryZeroSum_mk_single {m : ℕ}
     (ht : (A m).Valid) (i : Fin m) :
     ((negRadicalQuotientIsometry ht).trans ((finiteTypeAIsometryZeroSum m).smul (-1)))
@@ -595,9 +609,9 @@ theorem negRadicalQuotientIsometry_trans_finiteTypeAIsometryZeroSum_mk_single {m
 
 /-! ### Examples
 
-The fibre types `Iₙ₊₁` have the affine type `A n` (with `III` also of type `A 1` and `IV` of
-type `A 2`), and `Iₙ₋₄*` has the affine type `D n`. Their root lattices have discriminants `n + 1`
-and `4`. -/
+The fibre types $`I_{n+1}` have the affine type {forward_lean}`A n` (with $`\mathrm{III}` also of
+type {lean}`A 1` and $`\mathrm{IV}` of type {lean}`A 2`), and $`I_{n-4}^*` has the affine type
+{forward_lean}`D n`. Their root lattices have discriminants $`n + 1` and $`4`. -/
 
 example {n : ℕ} (hn : 1 ≤ n) : (-(A n).rootLattice).radicalQuotient.discriminant = n + 1 := by
   rw [(negRadicalQuotientIsometry (valid_A.2 hn)).discriminant_eq, discriminant_neg]

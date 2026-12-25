@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.GradedCorrespondence.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Multiplication of homogeneous transfers
 
@@ -17,11 +19,14 @@ sum uses the two actual output supports, so no finiteness assumption on the fibe
 of addition in the grading monoid is needed. Joint injectivity of the span and
 multiplication on the middle module are not needed.
 
-The proof uses Mathlib's `DirectSum.decompose_mul` and `DirectSum.coe_mul_apply`.
+The proof uses Mathlib's {name}`DirectSum.decompose_mul` and {name}`DirectSum.coe_mul_apply`.
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/Multiplication.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/Multiplication.lean][Multiplication] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Multiplication]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/Multiplication.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -39,7 +44,7 @@ variable {R B U V ι κ : Type*} [Semiring R]
 Only the indicated product of lifts and its image need to be multiplicative. In particular,
 these hypotheses hold for multiplicative admissible lifts and an algebra-homomorphism leg.
 The admissible set need not be closed under addition: admissibility of the sum is explicit.
-The reverse-crossing formula is this theorem applied to `C.symm`. -/
+The reverse-crossing formula is this theorem applied to {lean}`C.symm`. -/
 theorem transfer_mul (C : TauCeti.GradedCorrespondence (B := B) 𝒰 𝒱 I J)
     (i j : I) (hij : (i : ι) + (j : ι) ∈ I) (a : 𝒰 i) (b : 𝒰 j)
     (hmul : C.right (C.liftLeft ⟨(i : ι) + (j : ι), hij⟩

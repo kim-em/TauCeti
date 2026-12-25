@@ -347,7 +347,8 @@ running over $`i = 0, \ldots, n`. It is the degree-{lean}`n` part of Mathlib's
 bidegree-$`(i, n - i)` component of the image of $`x` under
 {name}`ExteriorAlgebra.prodEquivTensor` ({forward}`prodEquivTensor_apply`). The inverse sends
 $`a \otimes b` in the $`i`th summand to the wedge product $`a \land b`
-in $`\bigwedge^n (M \times N)`, the factor from {lean}`M` first ({forward}`coe_prodEquivTensor_symm_lof_tmul`, {forward}`prodEquivTensor_symm_lof_tmul_ιMulti`). -/
+in $`\bigwedge^n (M \times N)`, the factor from {lean}`M` first
+({forward}`coe_prodEquivTensor_symm_lof_tmul`, {forward}`prodEquivTensor_symm_lof_tmul_ιMulti`). -/
 def prodEquivTensor (n : ℕ) :
     ⋀[R]^n (M × N) ≃ₗ[R] ⨁ i : Fin (n + 1), ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N :=
   .ofLinearMap (toDirectSum R M N n) (ofDirectSum R M N n)

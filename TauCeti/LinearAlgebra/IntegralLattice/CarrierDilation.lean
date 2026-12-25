@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 
+set_option doc.verso true
+
 /-!
 # Dilating the carrier of an integral lattice
 
@@ -26,7 +28,7 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- Multiply the carrier of `L` by a nonzero integer, without changing its rational form. -/
+/-- Multiply the carrier of {lean}`L` by a nonzero integer, without changing its rational form. -/
 noncomputable def carrierDilation (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 0) :
     IntegralLattice V := by
   let e := LinearEquiv.smulOfNeZero ℚ V (n : ℚ) (Int.cast_ne_zero.mpr hn)
@@ -43,7 +45,8 @@ noncomputable def carrierDilation (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 
   have h := (1 : Submodule ℤ ℚ).smul_mem (n * n) hxy
   convert h using 1; ring
 
-/-- The carrier of the dilation is the image of the old carrier under multiplication by `n`. -/
+/-- The carrier of the dilation is the image of the old carrier under multiplication by {lean}`n`.
+-/
 @[simp]
 theorem carrierDilation_carrier (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 0) :
     (L.carrierDilation n hn).carrier =
@@ -57,13 +60,13 @@ theorem carrierDilation_form (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 0) :
     (L.carrierDilation n hn).form = L.form := by
   simp [carrierDilation]
 
-/-- Multiplication by `n` identifies the original carrier with the dilated carrier. -/
+/-- Multiplication by {lean}`n` identifies the original carrier with the dilated carrier. -/
 noncomputable def carrierDilationEquiv (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 0) :
     L ≃ₗ[ℤ] L.carrierDilation n hn :=
   ((LinearEquiv.smulOfNeZero ℚ V (n : ℚ) (Int.cast_ne_zero.mpr hn)).restrictScalars ℤ).ofSubmodules
     L.carrier (L.carrierDilation n hn).carrier (L.carrierDilation_carrier n hn).symm
 
-/-- The carrier equivalence acts by multiplication by `n` in the rational ambient space. -/
+/-- The carrier equivalence acts by multiplication by {lean}`n` in the rational ambient space. -/
 @[simp]
 theorem coe_carrierDilationEquiv_apply (L : IntegralLattice V) (n : ℤ) (hn : n ≠ 0)
     (x : L) :

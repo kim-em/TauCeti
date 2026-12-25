@@ -12,24 +12,27 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.MatrixPolynomialAlgebra
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence survives generic perturbations
 
-Let `x` be a finite linearly independent family in a vector space over a field `K`, and let `y`
-be any family with the same index type. Then `x + c • y` is linearly independent for all but
-finitely many scalars `c`. In coordinates dual to `x`, the family `x + c • y` has the matrix
-`1 + c • B`, whose determinant is a polynomial in `c` with constant term `1`; it therefore
-vanishes at only finitely many `c`.
+Let $`x` be a finite linearly independent family in a vector space over a field $`K`, and let $`y`
+be any family with the same index type. Then $`x + c \cdot y` is linearly independent for all but
+finitely many scalars $`c`. In coordinates dual to $`x`, the family $`x + c \cdot y` has the matrix
+$`1 + c \cdot B`, whose determinant is a polynomial in $`c` with constant term $`1`; it therefore
+vanishes at only finitely many $`c`.
 
-Over an infinite field this produces a perturbation of a prescribed shape, for instance with `c`
+Over an infinite field this produces a perturbation of a prescribed shape, for instance with $`c`
 a nonzero natural number in characteristic zero, that keeps the family independent. This is how
 an independent family of iterates is enlarged in the proof of the cyclic-vector theorem.
 
 ## Main results
 
-* `LinearIndependent.eventually_cofinite_add_smul`: `x + c • y` is linearly independent for all
-  but finitely many `c`.
+* {forward}`LinearIndependent.eventually_cofinite_add_smul`: $`x + c \cdot y` is linearly
+  independent for all but finitely many $`c`.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace LinearIndependent
 
 variable {ι K V : Type*} [Finite ι] [Field K] [AddCommGroup V] [Module K V]
 
-/-- A finite linearly independent family `x` stays linearly independent when perturbed to
-`x + c • y`, for all but finitely many scalars `c`. -/
+/-- A finite linearly independent family {lean}`x` stays linearly independent when perturbed to
+$`x + c \cdot y`, for all but finitely many scalars $`c`. -/
 theorem eventually_cofinite_add_smul {x : ι → V} (hx : LinearIndependent K x) (y : ι → V) :
     ∀ᶠ c : K in Filter.cofinite, LinearIndependent K (x + c • y) := by
   classical

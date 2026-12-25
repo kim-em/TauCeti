@@ -9,53 +9,60 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
 public import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix form of the isometry group of an integral lattice
 
-Let `L` be an integral lattice with a finite carrier basis `b` and Gram matrix
-`G = L.gramMatrix b`. The matrix in `b` of a self-isometry of `L` is an integral matrix `A` with
-`Aᵀ * G * A = G`, that is, an element of the submonoid `Matrix.isometryMatrices G`. This file
-shows that taking matrices identifies the isometry group `O(L)` with the group of units of that
-submonoid, and uses it to compute the order of `O(L)` as a number of integral matrices.
+Let $`L` be an integral lattice with a finite carrier basis $`b` and Gram matrix
+$`G = \operatorname{gramMatrix}(L, b)`. The matrix in $`b` of a self-isometry of $`L` is an integral
+matrix $`A` with $`A^T \cdot G \cdot A = G`, that is, an element of the submonoid
+{name}`Matrix.isometryMatrices` of $`G`. This file shows that taking matrices identifies the
+isometry group $`O(L)` with the group of units of that submonoid, and uses it to compute the order
+of $`O(L)` as a number of integral matrices.
 
-* Taking matrices in `b` is a group isomorphism from `O(L)` onto the units of
-  `Matrix.isometryMatrices G`. No hypothesis on `L` is needed for this: a unit of the submonoid
-  is an integral matrix with an integral inverse, so it represents an automorphism of the carrier
-  preserving the integral form.
-* The determinant of the matrix of an isometry is its determinant `±1`, so the proper isometries
-  `SO(L)` correspond to the solutions of `Aᵀ * G * A = G` of determinant `1`, and the
-  correspondence restricts on `SO(L)` to `TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`.
-* When `L` is nondegenerate, `det G ≠ 0` need not be a unit, but `(det A) ^ 2 * det G = det G`
-  forces `det A = ±1`, so every solution of `Aᵀ * G * A = G` is invertible in the submonoid.
-  Hence `|O(L)|` is the number of integral solutions of `Aᵀ * G * A = G`, in every basis.
-  Nondegeneracy cannot be dropped here: for `G = [0]` every integer solves `a * 0 * a = 0`,
-  while the lattice presented by `[0]` has only the two isometries `±1`.
-* A second basis `b'` conjugates the matrices by the change-of-basis matrices of `b` and `b'`.
+* Taking matrices in $`b` is a group isomorphism from $`O(L)` onto the units of
+  $`\operatorname{isometryMatrices}(G)`. No hypothesis on $`L` is needed for this: a unit of the
+  submonoid is an integral matrix with an integral inverse, so it represents an automorphism of the
+  carrier preserving the integral form.
+* The determinant of the matrix of an isometry is its determinant $`\pm1`, so the proper isometries
+  $`\operatorname{SO}(L)` correspond to the solutions of $`A^T \cdot G \cdot A = G` of determinant
+  $`1`, and the correspondence restricts on $`\operatorname{SO}(L)` to
+  {name}`TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`.
+* When $`L` is nondegenerate, $`\det G \ne 0` need not be a unit, but
+  $`(\det A)^2 \cdot \det G = \det G` forces $`\det A = \pm1`, so every solution of
+  $`A^T \cdot G \cdot A = G` is invertible in the submonoid. Hence $`|O(L)|` is the number of
+  integral solutions of $`A^T \cdot G \cdot A = G`, in every basis. Nondegeneracy cannot be dropped
+  here: for $`G = [0]` every integer solves $`a \cdot 0 \cdot a = 0`, while the lattice presented by
+  $`[0]` has only the two isometries $`\pm1`.
+* A second basis $`b'` conjugates the matrices by the change-of-basis matrices of $`b` and $`b'`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.Isometry.toIsometryMatrices`: the matrix of a self-isometry in a
-  finite carrier basis, as a monoid homomorphism into `Matrix.isometryMatrices (L.gramMatrix b)`.
-* `TauCeti.IntegralLattice.Isometry.toUnitsIsometryMatrices`: the group isomorphism from `O(L)`
-  onto the units of `Matrix.isometryMatrices (L.gramMatrix b)`.
+* {forward}`TauCeti.IntegralLattice.Isometry.toIsometryMatrices`: the matrix of a self-isometry in a
+  finite carrier basis, as a monoid homomorphism into
+  $`\operatorname{isometryMatrices}(\operatorname{gramMatrix}(L, b))`.
+* {forward}`TauCeti.IntegralLattice.Isometry.toUnitsIsometryMatrices`: the group isomorphism from
+  $`O(L)` onto the units of $`\operatorname{isometryMatrices}(\operatorname{gramMatrix}(L, b))`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.Isometry.det_coe_toIsometryMatrices`: the determinant of the matrix of
-  an isometry is its determinant.
-* `TauCeti.IntegralLattice.Isometry.coe_toIsometryMatrices_coe`: on `SO(L)` the matrix is the one
-  given by `TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`.
-* `TauCeti.IntegralLattice.Isometry.coe_toIsometryMatrices_basis_change`: the matrices in two
-  bases are conjugate by the change-of-basis matrices.
-* `TauCeti.IntegralLattice.natCard_isometry_eq_natCard_isometryMatrices`: for a
-  nondegenerate lattice, `|O(L)|` is the number of integral `A` with `Aᵀ * G * A = G`.
-* `TauCeti.IntegralLattice.natCard_specialOrthogonalGroup_eq_natCard_isometryMatrices_det_eq_one`:
-  `|SO(L)|` is the number of those solutions of determinant `1`.
+* {forward}`TauCeti.IntegralLattice.Isometry.det_coe_toIsometryMatrices`: the determinant of the
+  matrix of an isometry is its determinant.
+* {forward}`TauCeti.IntegralLattice.Isometry.coe_toIsometryMatrices_coe`: on $`\operatorname{SO}(L)`
+  the matrix is the one given by {name}`TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`.
+* {forward}`TauCeti.IntegralLattice.Isometry.coe_toIsometryMatrices_basis_change`: the matrices in
+  two bases are conjugate by the change-of-basis matrices.
+* {forward}`TauCeti.IntegralLattice.natCard_isometry_eq_natCard_isometryMatrices`: for a
+  nondegenerate lattice, $`|O(L)|` is the number of integral $`A` with $`A^T \cdot G \cdot A = G`.
+* {forward}`TauCeti.IntegralLattice.natCard_specialOrthogonalGroup_eq_natCard_isometryMatrices_det_eq_one`:
+  $`|\operatorname{SO}(L)|` is the number of those solutions of determinant $`1`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1
+* W. Ebeling, _Lattices and Codes_, Chapter 1
 -/
 
 public section
@@ -69,14 +76,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 namespace Isometry
 
-/-- The matrix of a self-isometry in a carrier basis `b` preserves the Gram matrix of `b`. -/
+/-- The matrix of a self-isometry in a carrier basis {lean}`b` preserves the Gram matrix of
+{lean}`b`. -/
 theorem toMatrix_carrierEquiv_mem_isometryMatrices (b : Basis ι ℤ L) (e : Isometry L L) :
     LinearMap.toMatrix b b (e.carrierEquiv : L →ₗ[ℤ] L) ∈ isometryMatrices (L.gramMatrix b) :=
   mem_isometryMatrices.mpr (L.gramMatrix_eq_transpose_mul_gramMatrix_mul _
     (fun x y ↦ (e.carrierEquiv_map_integralForm x y).symm) b b).symm
 
-/-- The matrix of a self-isometry in a finite carrier basis `b`, as a monoid homomorphism from
-`O(L)` into the submonoid of integral matrices preserving the Gram matrix of `b`. -/
+/-- The matrix of a self-isometry in a finite carrier basis {lean}`b`, as a monoid homomorphism from
+$`O(L)` into the submonoid of integral matrices preserving the Gram matrix of {lean}`b`. -/
 noncomputable def toIsometryMatrices (b : Basis ι ℤ L) :
     Isometry L L →* isometryMatrices (L.gramMatrix b) where
   toFun e := ⟨LinearMap.toMatrix b b e.carrierEquiv, toMatrix_carrierEquiv_mem_isometryMatrices b e⟩
@@ -103,21 +111,21 @@ theorem det_coe_toIsometryMatrices (b : Basis ι ℤ L) (e : Isometry L L) :
   rw [coe_toIsometryMatrices_apply, LinearMap.det_toMatrix, coe_det]
 
 /-- A self-isometry is proper exactly when its matrix in a finite carrier basis has
-determinant `1`. -/
+determinant $`1`. -/
 theorem mem_specialOrthogonalGroup_iff_det_toIsometryMatrices (b : Basis ι ℤ L)
     {e : Isometry L L} :
     e ∈ specialOrthogonalGroup L ↔ (toIsometryMatrices b e : Matrix ι ι ℤ).det = 1 := by
   rw [mem_specialOrthogonalGroup_iff, det_coe_toIsometryMatrices, Units.val_eq_one]
 
-/-- On a proper isometry, the matrix of `toIsometryMatrices` is the matrix given by
-`TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`. -/
+/-- On a proper isometry, the matrix of {name}`toIsometryMatrices` is the matrix given by
+{name}`TauCeti.IntegralLattice.specialOrthogonalGroup.toMatrix`. -/
 theorem coe_toIsometryMatrices_coe (b : Basis ι ℤ L) (g : specialOrthogonalGroup L) :
     (toIsometryMatrices b (g : Isometry L L) : Matrix ι ι ℤ) =
       (specialOrthogonalGroup.toMatrix b g : Matrix ι ι ℤ) := by
   rw [coe_toIsometryMatrices_apply, specialOrthogonalGroup.coe_toMatrix_apply]
 
-/-- **Change of basis.** The matrices of a self-isometry in two finite carrier bases `b` and `b'`
-are conjugate by the change-of-basis matrices between them. -/
+/-- *Change of basis.* The matrices of a self-isometry in two finite carrier bases {lean}`b` and
+{lean}`b'` are conjugate by the change-of-basis matrices between them. -/
 theorem coe_toIsometryMatrices_basis_change {κ : Type*} [Fintype κ] [DecidableEq κ]
     (b : Basis ι ℤ L) (b' : Basis κ ℤ L) (e : Isometry L L) :
     (toIsometryMatrices b' e : Matrix κ κ ℤ) =
@@ -125,8 +133,8 @@ theorem coe_toIsometryMatrices_basis_change {κ : Type*} [Fintype κ] [Decidable
   rw [coe_toIsometryMatrices_apply, coe_toIsometryMatrices_apply,
     basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix]
 
-/-- The automorphism of the carrier represented in a basis `b` by a matrix of unit determinant
-preserving the Gram matrix of `b` preserves the integral form. -/
+/-- The automorphism of the carrier represented in a basis {lean}`b` by a matrix of unit determinant
+preserving the Gram matrix of {lean}`b` preserves the integral form. -/
 private theorem integralForm_toLinearEquiv (b : Basis ι ℤ L) {X : Matrix ι ι ℤ}
     (hX : X ∈ isometryMatrices (L.gramMatrix b)) (hdet : IsUnit X.det) (x y : L) :
     L.integralForm (Matrix.toLinearEquiv b X hdet x) (Matrix.toLinearEquiv b X hdet y) =
@@ -136,10 +144,10 @@ private theorem integralForm_toLinearEquiv (b : Basis ι ℤ L) {X : Matrix ι �
   exact BilinForm.isIsometry_iff.mp
     ((BilinForm.isIsometry_toLin_iff_mem_isometryMatrices b).mpr hX) x y
 
-/-- **The matrix form of the isometry group.** Taking matrices in a finite carrier basis `b` is
-a group isomorphism from `O(L)` onto the group of units of the submonoid of integral matrices
-`A` with `Aᵀ * G * A = G`, for `G` the Gram matrix of `b`. The inverse sends a unit to the
-isometry acting on the carrier by the matrix in `b`. -/
+/-- *The matrix form of the isometry group.* Taking matrices in a finite carrier basis {lean}`b` is
+a group isomorphism from $`O(L)` onto the group of units of the submonoid of integral matrices $`A`
+with $`A^T \cdot G \cdot A = G`, for $`G` the Gram matrix of {lean}`b`. The inverse sends a unit to
+the isometry acting on the carrier by the matrix in {lean}`b`. -/
 noncomputable def toUnitsIsometryMatrices (b : Basis ι ℤ L) :
     Isometry L L ≃* (isometryMatrices (L.gramMatrix b))ˣ where
   toFun := (toIsometryMatrices b).toHomUnits
@@ -159,8 +167,8 @@ theorem coe_toUnitsIsometryMatrices_apply (b : Basis ι ℤ L) (e : Isometry L L
     (toUnitsIsometryMatrices b e : isometryMatrices (L.gramMatrix b)) = toIsometryMatrices b e :=
   (rfl)
 
-/-- The isometry attached to a unit `u` by the inverse of `toUnitsIsometryMatrices` acts on the
-carrier by the matrix of `u` in `b`. -/
+/-- The isometry attached to a unit {lean}`u` by the inverse of {name}`toUnitsIsometryMatrices` acts
+on the carrier by the matrix of {lean}`u` in {lean}`b`. -/
 @[simp]
 theorem coe_carrierEquiv_toUnitsIsometryMatrices_symm_apply (b : Basis ι ℤ L)
     (u : (isometryMatrices (L.gramMatrix b))ˣ) :
@@ -168,7 +176,7 @@ theorem coe_carrierEquiv_toUnitsIsometryMatrices_symm_apply (b : Basis ι ℤ L)
       Matrix.toLin b b (u : Matrix ι ι ℤ) :=
   LinearMap.ext fun x ↦ by simp [toUnitsIsometryMatrices]
 
-/-- Every matrix of unit determinant preserving the Gram matrix of `b` is the matrix of a
+/-- Every matrix of unit determinant preserving the Gram matrix of {lean}`b` is the matrix of a
 self-isometry. -/
 theorem exists_toIsometryMatrices_eq (b : Basis ι ℤ L) {X : isometryMatrices (L.gramMatrix b)}
     (hX : IsUnit (X : Matrix ι ι ℤ).det) : ∃ e, toIsometryMatrices b e = X :=
@@ -177,10 +185,10 @@ theorem exists_toIsometryMatrices_eq (b : Basis ι ℤ L) {X : isometryMatrices 
 
 end Isometry
 
-/-- **The order of the isometry group of a nondegenerate lattice is a number of integral
-matrices.** For a finite carrier basis `b` with Gram matrix `G`, `|O(L)|` is the number of
-integral matrices `A` with `Aᵀ * G * A = G`: although `det G` need not be `±1`, every such `A`
-has determinant `±1`. -/
+/-- *The order of the isometry group of a nondegenerate lattice is a number of integral matrices.*
+For a finite carrier basis {lean}`b` with Gram matrix $`G`, $`|O(L)|` is the number of integral
+matrices $`A` with $`A^T \cdot G \cdot A = G`: although $`\det G` need not be $`\pm1`, every such
+$`A` has determinant $`\pm1`. -/
 theorem natCard_isometry_eq_natCard_isometryMatrices [L.IsNondegenerate] (b : Basis ι ℤ L) :
     Nat.card (Isometry L L) = Nat.card (isometryMatrices (L.gramMatrix b)) := by
   have hdet : (L.gramMatrix b).det ≠ 0 := by
@@ -189,10 +197,10 @@ theorem natCard_isometry_eq_natCard_isometryMatrices [L.IsNondegenerate] (b : Ba
   rw [Nat.card_congr (Isometry.toUnitsIsometryMatrices b).toEquiv,
     natCard_units_isometryMatrices (IsRegular.of_ne_zero hdet)]
 
-/-- **The order of the special isometry group is a number of integral matrices.** For a finite
-carrier basis `b` with Gram matrix `G`, `|SO(L)|` is the number of integral matrices `A` of
-determinant `1` with `Aᵀ * G * A = G`. No nondegeneracy is needed, since such an `A` is
-invertible. -/
+/-- *The order of the special isometry group is a number of integral matrices.* For a finite carrier
+basis {lean}`b` with Gram matrix $`G`, $`|\operatorname{SO}(L)|` is the number of integral matrices
+$`A` of determinant $`1` with $`A^T \cdot G \cdot A = G`. No nondegeneracy is needed, since such an
+$`A` is invertible. -/
 theorem natCard_specialOrthogonalGroup_eq_natCard_isometryMatrices_det_eq_one (b : Basis ι ℤ L) :
     Nat.card (specialOrthogonalGroup L) =
       Nat.card {X : Matrix ι ι ℤ // X ∈ isometryMatrices (L.gramMatrix b) ∧ X.det = 1} := by

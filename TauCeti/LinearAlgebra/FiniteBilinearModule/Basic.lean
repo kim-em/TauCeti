@@ -7,13 +7,16 @@ module
 
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import TauCeti.Algebra.Module.CharacterModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bilinear modules
 
-A finite abelian group equipped with a symmetric biadditive pairing into `ℚ/ℤ`.  The pairing
-is stored as its adjoint into Mathlib's `CharacterModule`; nondegeneracy asserts that this
-adjoint is bijective.
+A finite abelian group equipped with a symmetric biadditive pairing into $`\mathbb{Q}/\mathbb{Z}`.
+The pairing is stored as its adjoint into Mathlib's {name}`CharacterModule`; nondegeneracy asserts
+that this adjoint is bijective.
 
 This file provides the basic constructions needed for discriminant forms: morphisms, isometries,
 restriction, form negation, orthogonal direct sums, radicals, orthogonal complements, isotropic
@@ -22,49 +25,54 @@ restriction to a subgroup can be degenerate.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.2.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.2.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 
 ## Main definitions
 
-* `TauCeti.FiniteBilinearModule`: a finite abelian group with a symmetric `ℚ/ℤ`-valued pairing.
-* `TauCeti.FiniteBilinearModule.toBilin`: the pairing as a `ℤ`-bilinear map.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate`: bijectivity of the adjoint pairing.
-* `TauCeti.FiniteBilinearModule.Hom`: a pairing-preserving additive homomorphism.
-* `TauCeti.FiniteBilinearModule.Isometry`: a pairing-preserving additive equivalence.
-* `TauCeti.FiniteBilinearModule.adjointEquiv`: the adjoint pairing of a nondegenerate module as an
-  additive equivalence with its character module.
-* `TauCeti.FiniteBilinearModule.restrict`: the restriction of the pairing to a subgroup, with
-  `TauCeti.FiniteBilinearModule.restrictHom` the inclusion into the ambient module.
-* `TauCeti.FiniteBilinearModule.neg`: the module with the negated pairing.
-* `TauCeti.FiniteBilinearModule.prod`: the orthogonal direct sum of two modules.
-* `TauCeti.FiniteBilinearModule.radical`: the kernel of the adjoint pairing.
-* `TauCeti.FiniteBilinearModule.Isometry.restrict`: an isometry carrying one subgroup onto another
-  restricts to an isometry of the restrictions.
-* `TauCeti.FiniteBilinearModule.Isometry.prod`: the orthogonal direct sum of two isometries.
-* `TauCeti.FiniteBilinearModule.orthogonalComplement`: the orthogonal complement of a subgroup.
-* `TauCeti.FiniteBilinearModule.IsIsotropicElem`: vanishing of the self-pairing on an element.
-* `TauCeti.FiniteBilinearModule.IsIsotropic`: vanishing of the pairing on a subgroup.
-* `TauCeti.FiniteBilinearModule.IsLagrangian`: equality with the orthogonal complement.
+* {forward}`TauCeti.FiniteBilinearModule`: a finite abelian group with a symmetric
+  $`\mathbb{Q}/\mathbb{Z}`-valued pairing.
+* {forward}`TauCeti.FiniteBilinearModule.toBilin`: the pairing as a $`\mathbb{Z}`-bilinear map.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate`: bijectivity of the adjoint pairing.
+* {forward}`TauCeti.FiniteBilinearModule.Hom`: a pairing-preserving additive homomorphism.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry`: a pairing-preserving additive equivalence.
+* {forward}`TauCeti.FiniteBilinearModule.adjointEquiv`: the adjoint pairing of a nondegenerate
+  module as an additive equivalence with its character module.
+* {forward}`TauCeti.FiniteBilinearModule.restrict`: the restriction of the pairing to a subgroup,
+  with {forward}`TauCeti.FiniteBilinearModule.restrictHom` the inclusion into the ambient module.
+* {forward}`TauCeti.FiniteBilinearModule.neg`: the module with the negated pairing.
+* {forward}`TauCeti.FiniteBilinearModule.prod`: the orthogonal direct sum of two modules.
+* {forward}`TauCeti.FiniteBilinearModule.radical`: the kernel of the adjoint pairing.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.restrict`: an isometry carrying one subgroup onto
+  another restricts to an isometry of the restrictions.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.prod`: the orthogonal direct sum of two
+  isometries.
+* {forward}`TauCeti.FiniteBilinearModule.orthogonalComplement`: the orthogonal complement of a
+  subgroup.
+* {forward}`TauCeti.FiniteBilinearModule.IsIsotropicElem`: vanishing of the self-pairing on an
+  element.
+* {forward}`TauCeti.FiniteBilinearModule.IsIsotropic`: vanishing of the pairing on a subgroup.
+* {forward}`TauCeti.FiniteBilinearModule.IsLagrangian`: equality with the orthogonal complement.
 
 ## Main results
 
-* `TauCeti.FiniteBilinearModule.radical_restrict`: the radical of a restricted pairing is
+* {forward}`TauCeti.FiniteBilinearModule.radical_restrict`: the radical of a restricted pairing is
   the part of the orthogonal complement lying in the subgroup.
-* `TauCeti.FiniteBilinearModule.Isometry.map_orthogonalComplement`: an isometry carries
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.map_orthogonalComplement`: an isometry carries
   orthogonal complements to orthogonal complements.
-* `TauCeti.FiniteBilinearModule.Isometry.orthogonalComplement_comap`: the inverse image of an
-  orthogonal complement under an isometry is the orthogonal complement of the inverse image.
-* `TauCeti.FiniteBilinearModule.Isometry.orthogonalComplementEquiv`: the induced equivalence
-  between corresponding orthogonal complements.
-* `TauCeti.FiniteBilinearModule.Hom.isIsotropic_map_iff`: the image of a subgroup under a
-  morphism is isotropic exactly when the subgroup is; `Isometry.isIsotropic_map_iff` is the form
-  for an isometry's additive equivalence.
-* `TauCeti.FiniteBilinearModule.Isometry.isIsotropic_comap_iff`: an isometry transports
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.orthogonalComplement_comap`: the inverse image of
+  an orthogonal complement under an isometry is the orthogonal complement of the inverse image.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.orthogonalComplementEquiv`: the induced
+  equivalence between corresponding orthogonal complements.
+* {forward}`TauCeti.FiniteBilinearModule.Hom.isIsotropic_map_iff`: the image of a subgroup under a
+  morphism is isotropic exactly when the subgroup is;
+  {forward (full := TauCeti.FiniteBilinearModule.Isometry.isIsotropic_map_iff)}`Isometry.isIsotropic_map_iff`
+  is the form for an isometry's additive equivalence.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.isIsotropic_comap_iff`: an isometry transports
   isotropic subgroups by inverse image.
-* `TauCeti.FiniteBilinearModule.Isometry.isLagrangian_map_iff`: an isometry transports Lagrangian
-  subgroups.
-* `TauCeti.FiniteBilinearModule.isIsotropic_prod_iff`: isotropy of a product subgroup in an
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.isLagrangian_map_iff`: an isometry transports
+  Lagrangian subgroups.
+* {forward}`TauCeti.FiniteBilinearModule.isIsotropic_prod_iff`: isotropy of a product subgroup in an
   orthogonal direct sum is isotropy of each factor subgroup.
 -/
 
@@ -74,10 +82,11 @@ namespace TauCeti
 
 universe u v w x
 
-/-- A finite abelian group equipped with a symmetric biadditive pairing into `ℚ/ℤ`.
+/-- A finite abelian group equipped with a symmetric biadditive pairing into
+$`\mathbb{Q}/\mathbb{Z}`.
 
-The pairing is stored as its adjoint `A →+ CharacterModule A`, so biadditivity is part of its
-type. -/
+The pairing is stored as its adjoint {lean}`∀ (A : Type) [AddCommGroup A], A →+ CharacterModule A`,
+so biadditivity is part of its type. -/
 structure FiniteBilinearModule where
   /-- The underlying finite abelian group. -/
   carrier : Type u
@@ -97,10 +106,10 @@ instance : CoeSort FiniteBilinearModule (Type u) := ⟨FiniteBilinearModule.carr
 
 variable (A : FiniteBilinearModule)
 
-/-- The pairing of `0` with any element is zero. -/
+/-- The pairing of $`0` with any element is zero. -/
 theorem pairing_zero_left (x : A) : A.pairing 0 x = 0 := by simp
 
-/-- The pairing of any element with `0` is zero. -/
+/-- The pairing of any element with $`0` is zero. -/
 @[simp]
 theorem pairing_zero_right (x : A) : A.pairing x 0 = 0 := map_zero _
 
@@ -122,11 +131,12 @@ theorem pairing_neg_left (x y : A) : A.pairing (-x) y = -A.pairing x y :=
 theorem pairing_neg_right (x y : A) : A.pairing x (-y) = -A.pairing x y :=
   map_neg (A.pairing x) y
 
-/-- The pairing is `ℕ`-linear in its first argument. -/
+/-- The pairing is $`\mathbb{N}`-linear in its first argument. -/
 theorem pairing_nsmul_left (n : ℕ) (x y : A) : A.pairing (n • x) y = n • A.pairing x y := by
   rw [A.pairing_comm, map_nsmul, A.pairing_comm]
 
-/-- The bilinear pairing associated to a finite bilinear module, viewed as a `ℤ`-bilinear map. -/
+/-- The bilinear pairing associated to a finite bilinear module, viewed as a $`\mathbb{Z}`-bilinear
+map. -/
 def toBilin : A →ₗ[ℤ] A →ₗ[ℤ] AddCircle (1 : ℚ) :=
   LinearMap.mk₂' ℤ ℤ (fun x y ↦ A.pairing x y)
     (fun x y z ↦ A.pairing_add_left x y z)
@@ -134,13 +144,13 @@ def toBilin : A →ₗ[ℤ] A →ₗ[ℤ] AddCircle (1 : ℚ) :=
     (fun x y z ↦ A.pairing_add_right x y z)
     (fun r x y ↦ map_zsmul (A.pairing x) r y)
 
-/-- The `ℤ`-bilinear map `toBilin` evaluates to the pairing. -/
+/-- The $`\mathbb{Z}`-bilinear map {name}`toBilin` evaluates to the pairing. -/
 @[simp]
 theorem toBilin_apply (x y : A) : A.toBilin x y = A.pairing x y := by
   rfl
 
-/-- The bilinear map `toBilin` is reflexive: a pairing that vanishes in one order vanishes in the
-other. -/
+/-- The bilinear map {name}`toBilin` is reflexive: a pairing that vanishes in one order vanishes in
+the other. -/
 theorem isRefl_toBilin : A.toBilin.IsRefl := fun x y h ↦ by
   rw [toBilin_apply, A.pairing_comm, ← toBilin_apply]
   exact h
@@ -175,7 +185,7 @@ theorem IsNondegenerate.bijective (hA : A.IsNondegenerate) : Function.Bijective 
 noncomputable def adjointEquiv (hA : A.IsNondegenerate) : A ≃+ CharacterModule A :=
   AddEquiv.ofBijective A.pairing hA.bijective
 
-/-- The adjoint equivalence sends `x` to its character `A.pairing x`. -/
+/-- The adjoint equivalence sends {lean}`x` to its character {lean}`A.pairing x`. -/
 @[simp]
 theorem adjointEquiv_apply (hA : A.IsNondegenerate) (x : A) : A.adjointEquiv hA x = A.pairing x :=
   (rfl)
@@ -319,7 +329,8 @@ def toHom (f : Isometry A B) : Hom A B where
 @[simp]
 theorem toHom_apply (f : Isometry A B) (x : A) : f.toHom x = f x := (rfl)
 
-/-- The additive homomorphism underlying `f.toHom` is that of the additive equivalence of `f`. -/
+/-- The additive homomorphism underlying {lean}`f.toHom` is that of the additive equivalence of
+{lean}`f`. -/
 @[simp]
 theorem toHom_toAddMonoidHom (f : Isometry A B) :
     f.toHom.toAddMonoidHom = (f.toAddEquiv : A →+ B) := (rfl)
@@ -474,9 +485,9 @@ def restrictHom (H : AddSubgroup A) : Hom (restrict A H) A where
 theorem restrictHom_apply (H : AddSubgroup A) (x : H) : A.restrictHom H x = x := (rfl)
 
 variable {A} in
-/-- **Restriction of an isometry.** An isometry `f : A ≃ B` carrying the subgroup `H` onto the
-subgroup `K`, in the sense that `f x ∈ K ↔ x ∈ H`, restricts to an isometry of the restrictions to
-`H` and `K`. -/
+/-- *Restriction of an isometry.* An isometry $`f : A \simeq B` carrying the subgroup {lean}`H` onto
+the subgroup {lean}`K`, in the sense that $`f x \in K \leftrightarrow x \in H`, restricts to an
+isometry of the restrictions to {lean}`H` and {lean}`K`. -/
 def Isometry.restrict {B : FiniteBilinearModule.{v}} (f : Isometry A B) {H : AddSubgroup A}
     {K : AddSubgroup B} (h : ∀ x, f x ∈ K ↔ x ∈ H) : Isometry (A.restrict H) (B.restrict K) where
   toAddEquiv :=
@@ -531,7 +542,7 @@ section IsometryProd
 variable {A : FiniteBilinearModule.{u}} {B : FiniteBilinearModule.{v}}
   {C : FiniteBilinearModule.{w}} {D : FiniteBilinearModule.{x}}
 
-/-- **The orthogonal direct sum of two isometries.** -/
+/-- *The orthogonal direct sum of two isometries.* -/
 def Isometry.prod (f : Isometry A C) (g : Isometry B D) :
     Isometry (A.prod B) (C.prod D) where
   toAddEquiv := f.toAddEquiv.prodCongr g.toAddEquiv
@@ -601,8 +612,8 @@ theorem isNondegenerate_of_radical_eq_bot (h : A.radical = ⊥) : A.IsNondegener
 def orthogonalComplement (H : AddSubgroup A) : AddSubgroup A :=
   (H.toIntSubmodule.orthogonalBilin A.toBilin).toAddSubgroup
 
-/-- An element lies in the orthogonal complement of `H` exactly when it pairs trivially with every
-element of `H`. -/
+/-- An element lies in the orthogonal complement of {lean}`H` exactly when it pairs trivially with
+every element of {lean}`H`. -/
 @[simp]
 theorem mem_orthogonalComplement_iff (H : AddSubgroup A) (x : A) :
     x ∈ A.orthogonalComplement H ↔ ∀ y ∈ H, A.pairing x y = 0 := by
@@ -610,8 +621,9 @@ theorem mem_orthogonalComplement_iff (H : AddSubgroup A) (x : A) :
   simp_rw [toBilin_apply, A.pairing_comm]
   exact ⟨fun h y hy ↦ h y hy, fun h y hy ↦ h y hy⟩
 
-/-- **The radical of a restricted pairing.** Restricting the pairing of `A` to a subgroup `S`
-makes degenerate exactly the vectors of `S` which are orthogonal to all of `S`. -/
+/-- *The radical of a restricted pairing.* Restricting the pairing of {lean}`A` to a subgroup
+{lean}`S` makes degenerate exactly the vectors of {lean}`S` which are orthogonal to all of
+{lean}`S`. -/
 @[simp]
 theorem radical_restrict (S : AddSubgroup A) :
     (A.restrict S).radical = (A.orthogonalComplement S).addSubgroupOf S := by
@@ -712,8 +724,8 @@ theorem isIsotropic_iff_le_orthogonalComplement (H : AddSubgroup A) :
     A.IsIsotropic H ↔ H ≤ A.orthogonalComplement H := by
   simp only [IsIsotropic, IsMemLE.le_iff_mem_imp_mem, mem_orthogonalComplement_iff]
 
-/-- **The subgroup generated by a set is isotropic if and only if the pairing vanishes on pairs
-of generators.** -/
+/-- *The subgroup generated by a set is isotropic if and only if the pairing vanishes on pairs
+of generators.* -/
 theorem isIsotropic_closure_iff {S : Set A} :
     A.IsIsotropic (AddSubgroup.closure S) ↔ ∀ x ∈ S, ∀ y ∈ S, A.pairing x y = 0 := by
   refine ⟨fun h x hx y hy ↦
@@ -725,7 +737,8 @@ theorem isIsotropic_closure_iff {S : Set A} :
   exact AddMonoidHom.mem_ker.mp <| (AddSubgroup.closure_le (AddMonoidHom.ker (A.pairing x))).mpr
     (fun y hy ↦ AddMonoidHom.mem_ker.mpr (h x hx y hy)) hy
 
-/-- The cyclic subgroup generated by `x` is isotropic if and only if `x` is isotropic. -/
+/-- The cyclic subgroup generated by {lean}`x` is isotropic if and only if {lean}`x` is isotropic.
+-/
 theorem isIsotropic_zmultiples_iff (x : A) :
     A.IsIsotropic (AddSubgroup.zmultiples x) ↔ A.IsIsotropicElem x := by
   rw [AddSubgroup.zmultiples_eq_closure, A.isIsotropic_closure_iff]
@@ -742,7 +755,7 @@ theorem IsIsotropic.mono {H K : AddSubgroup A} (hK : A.IsIsotropic K) (h : H ≤
 @[simp]
 theorem isIsotropic_bot : A.IsIsotropic ⊥ := by simp [IsIsotropic]
 
-/-- **Isotropy of a product subgroup is componentwise.** -/
+/-- *Isotropy of a product subgroup is componentwise.* -/
 @[simp]
 theorem isIsotropic_prod_iff (B : FiniteBilinearModule) (H : AddSubgroup A) (K : AddSubgroup B) :
     (A.prod B).IsIsotropic (H.prod K) ↔ A.IsIsotropic H ∧ B.IsIsotropic K := by
@@ -774,7 +787,8 @@ theorem IsLagrangian.isIsotropic {H : AddSubgroup A} (hH : A.IsLagrangian H) :
   rw [A.isIsotropic_iff_le_orthogonalComplement, ← hH]
 
 variable {A} in
-/-- A morphism whose image of `H` contains `K` carries every element of `H^⊥` into `K^⊥`. -/
+/-- A morphism whose image of {lean}`H` contains {lean}`K` carries every element of $`H^\perp` into
+$`K^\perp`. -/
 theorem Hom.map_mem_orthogonalComplement_of_le_map {B : FiniteBilinearModule}
     (f : Hom A B) {H : AddSubgroup A} {K : AddSubgroup B}
     (h : K ≤ H.map f.toAddMonoidHom) {x : A} (hx : x ∈ A.orthogonalComplement H) :
@@ -849,8 +863,8 @@ theorem Isometry.coe_orthogonalComplementEquiv_symm_apply {B : FiniteBilinearMod
     Subtype.coe_mk, AddEquiv.addSubgroupCongr_symm_apply, ← symm_toAddEquiv, coe_toAddEquiv]
 
 variable {A} in
-/-- An isometry carries an element of the orthogonal complement of `H` into the orthogonal
-complement of `K` whenever the preimage of `K` is contained in `H`. -/
+/-- An isometry carries an element of the orthogonal complement of {lean}`H` into the orthogonal
+complement of {lean}`K` whenever the preimage of {lean}`K` is contained in {lean}`H`. -/
 theorem Isometry.map_mem_orthogonalComplement_of_forall_mem {B : FiniteBilinearModule}
     (f : Isometry A B) {H : AddSubgroup A} {K : AddSubgroup B}
     (h : ∀ x : A, f x ∈ K → x ∈ H) {x : A} (hx : x ∈ A.orthogonalComplement H) :
@@ -860,7 +874,8 @@ theorem Isometry.map_mem_orthogonalComplement_of_forall_mem {B : FiniteBilinearM
   rwa [f.orthogonalComplement_comap, AddSubgroup.mem_comap] at hx'
 
 variable {A} in
-/-- An isometry carrying `H` onto `K` carries every element of `H^⊥` into `K^⊥`. -/
+/-- An isometry carrying {lean}`H` onto {lean}`K` carries every element of $`H^\perp` into
+$`K^\perp`. -/
 theorem Isometry.map_mem_orthogonalComplement_of_map_eq {B : FiniteBilinearModule}
     (f : Isometry A B) {H : AddSubgroup A} {K : AddSubgroup B}
     (h : H.map f.toAddEquiv = K) {x : A} (hx : x ∈ A.orthogonalComplement H) :

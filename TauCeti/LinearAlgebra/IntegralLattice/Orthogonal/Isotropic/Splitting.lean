@@ -10,22 +10,28 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RadicalQuotient
 import TauCeti.Algebra.Module.Primitive.Rational
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the orthogonal complement of an isotropic vector
 
-* `TauCeti.IntegralLattice.isCompl_span_pair_orthogonal`,
-  `TauCeti.IntegralLattice.coe_projectionOnto_orthogonal_span_pair`,
-  `TauCeti.IntegralLattice.isUnimodular_restrict_orthogonal_span_pair`: orthogonal splitting and
-  descent of unimodularity from a unimodular `L` to `(ℤv + ℤw)^⊥` when `v² = 0` and `v · w = 1`.
-* `TauCeti.IntegralLattice.restrictRadicalQuotientMap_orthogonal_eq_zero_iff`: for a primitive
-  vector `v` in a nondegenerate lattice, the kernel of `v^⊥ → (v^⊥).radicalQuotient` is
-  `v^⊥ ∩ ℤv`, which is `ℤv` when `v` is isotropic.
-* `TauCeti.IntegralLattice.orthogonal_span_pair_le_orthogonal_span_singleton_left`,
-  `TauCeti.IntegralLattice.isotropicRadicalQuotientIsometry`, and
-  `TauCeti.IntegralLattice.isUnimodular_radicalQuotient_restrict_orthogonal`: identification of
-  `(v^⊥).radicalQuotient` with `(ℤv + ℤw)^⊥` for nondegenerate `L`. The quotient is unimodular
-  when `L` is unimodular.
+* {forward}`TauCeti.IntegralLattice.isCompl_span_pair_orthogonal`,
+  {forward}`TauCeti.IntegralLattice.coe_projectionOnto_orthogonal_span_pair`,
+  {forward}`TauCeti.IntegralLattice.isUnimodular_restrict_orthogonal_span_pair`: orthogonal
+  splitting and descent of unimodularity from a unimodular $`L` to
+  $`(\mathbb{Z}v + \mathbb{Z}w)^\perp` when $`v^2 = 0` and $`v \cdot w = 1`.
+* {forward}`TauCeti.IntegralLattice.restrictRadicalQuotientMap_orthogonal_eq_zero_iff`: for a
+  primitive vector $`v` in a nondegenerate lattice, the kernel of
+  $`v^\perp \to \operatorname{radicalQuotient}(v^\perp)` is $`v^\perp \cap \mathbb{Z}v`, which is
+  $`\mathbb{Z}v` when $`v` is isotropic.
+* {forward}`TauCeti.IntegralLattice.orthogonal_span_pair_le_orthogonal_span_singleton_left`,
+  {forward}`TauCeti.IntegralLattice.isotropicRadicalQuotientIsometry`, and
+  {forward}`TauCeti.IntegralLattice.isUnimodular_radicalQuotient_restrict_orthogonal`:
+  identification of $`\operatorname{radicalQuotient}(v^\perp)` with
+  $`(\mathbb{Z}v + \mathbb{Z}w)^\perp` for nondegenerate $`L`. The quotient is unimodular when $`L`
+  is unimodular.
 -/
 
 public section
@@ -47,15 +53,15 @@ private theorem integralForm_eq_one_symm {v w : L} (h : L.integralForm v w = 1) 
 variable {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1)
 include hv hvw
 
-/-- The plane spanned by an isotropic vector and a partner pairing to `1` with it is
+/-- The plane spanned by an isotropic vector and a partner pairing to $`1` with it is
 complementary to its orthogonal complement. -/
 theorem isCompl_span_pair_orthogonal :
     IsCompl (span ℤ {v, w}) (L.integralForm.orthogonal (span ℤ {v, w})) := by
   rw [← Matrix.range_cons_cons_empty v w ![]]
   exact L.isCompl_orthogonal_of_restrict_bijective _ (L.bijective_restrict_span_pair hv hvw)
 
-/-- Explicit formula for the projection onto `(ℤv + ℤw)^⊥` along `ℤv + ℤw` when `v² = 0` and
-`v · w = 1`. -/
+/-- Explicit formula for the projection onto $`(\mathbb{Z}v + \mathbb{Z}w)^\perp` along
+$`\mathbb{Z}v + \mathbb{Z}w` when $`v^2 = 0` and $`v \cdot w = 1`. -/
 theorem coe_projectionOnto_orthogonal_span_pair (x : L) :
     ((L.integralForm.orthogonal (span ℤ {v, w})).projectionOnto (span ℤ {v, w})
         (L.isCompl_span_pair_orthogonal hv hvw).symm x : L) =
@@ -80,8 +86,8 @@ theorem coe_projectionOnto_orthogonal_span_pair (x : L) :
   exact Submodule.projection_apply_eq_of_mem_of_sub_mem
     (L.isCompl_span_pair_orthogonal hv hvw).symm hrhs hdiff
 
-/-- When `L` is unimodular and `v² = 0`, `v · w = 1`, the restriction of `L` to `(ℤv + ℤw)^⊥` is
-unimodular. -/
+/-- When {lean}`L` is unimodular and $`v^2 = 0`, $`v \cdot w = 1`, the restriction of {lean}`L` to
+$`(\mathbb{Z}v + \mathbb{Z}w)^\perp` is unimodular. -/
 theorem isUnimodular_restrict_orthogonal_span_pair (hL : L.IsUnimodular) :
     (L.restrict (L.integralForm.orthogonal (span ℤ {v, w}))).IsUnimodular := by
   rw [← Matrix.range_cons_cons_empty v w ![]]
@@ -90,12 +96,13 @@ theorem isUnimodular_restrict_orthogonal_span_pair (hL : L.IsUnimodular) :
 
 end IsotropicPair
 
-/-! ### Radical quotient of `v^⊥` for an isotropic vector -/
+/-! ## Radical quotient of $`v^\perp` for an isotropic vector -/
 
 section RadicalQuotient
 
-/-- For a primitive vector `v` in a nondegenerate integral lattice `L`, the kernel of the
-radical-quotient projection on `v^⊥` is `v^⊥ ∩ ℤv`. If `v` is isotropic, the kernel is `ℤv`. -/
+/-- For a primitive vector {lean}`v` in a nondegenerate integral lattice {lean}`L`, the kernel of
+the radical-quotient projection on $`v^\perp` is $`v^\perp \cap \mathbb{Z}v`. If {lean}`v` is
+isotropic, the kernel is $`\mathbb{Z}v`. -/
 theorem restrictRadicalQuotientMap_orthogonal_eq_zero_iff [L.IsNondegenerate]
     {v : L} (hprim : IsPrimitive v) (x : L.integralForm.orthogonal (ℤ ∙ v)) :
     L.restrictRadicalQuotientMap (L.integralForm.orthogonal (ℤ ∙ v)) x = 0 ↔ (x : L) ∈ ℤ ∙ v := by
@@ -119,14 +126,15 @@ theorem restrictRadicalQuotientMap_orthogonal_eq_zero_iff [L.IsNondegenerate]
     rw [← hk, map_zsmul, LinearMap.smul_apply, smul_eq_mul,
       LinearMap.BilinForm.mem_orthogonal_span_singleton_iff.mp y.property, mul_zero]
 
-/-- The orthogonal complement of `ℤv + ℤw` lies inside the orthogonal complement of `ℤv`. -/
+/-- The orthogonal complement of $`\mathbb{Z}v + \mathbb{Z}w` lies inside the orthogonal complement
+of $`\mathbb{Z}v`. -/
 theorem orthogonal_span_pair_le_orthogonal_span_singleton_left (v w : L) :
     L.integralForm.orthogonal (span ℤ {v, w}) ≤ L.integralForm.orthogonal (ℤ ∙ v) :=
   LinearMap.BilinForm.orthogonal_le
     (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr (subset_span (by simp))))
 
-/-- Inside `v^⊥`, the complement `(ℤv + ℤw)^⊥` of the plane is a complement of the kernel `ℤv` of
-the radical-quotient projection. -/
+/-- Inside $`v^\perp`, the complement $`(\mathbb{Z}v + \mathbb{Z}w)^\perp` of the plane is a
+complement of the kernel $`\mathbb{Z}v` of the radical-quotient projection. -/
 private theorem isCompl_comap_orthogonal_span_pair_ker [L.IsNondegenerate]
     {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1) :
     IsCompl ((L.integralForm.orthogonal (span ℤ {v, w})).comap
@@ -145,8 +153,9 @@ private theorem isCompl_comap_orthogonal_span_pair_ker [L.IsNondegenerate]
     have hx := LinearMap.BilinForm.mem_orthogonal_span_singleton_iff.mp x.property
     simp [map_sub, hx, hv, L.isSymm_integralForm.eq w v, hvw]
 
-/-- For an isotropic vector `v` and partner `w` (`v² = 0`, `v · w = 1`) in a nondegenerate
-integral lattice, the radical quotient of `v^⊥` is canonically isometric to `(ℤv + ℤw)^⊥`. -/
+/-- For an isotropic vector {lean}`v` and partner {lean}`w` ($`v^2 = 0`, $`v \cdot w = 1`) in a
+nondegenerate integral lattice, the radical quotient of $`v^\perp` is canonically isometric to
+$`(\mathbb{Z}v + \mathbb{Z}w)^\perp`. -/
 noncomputable def isotropicRadicalQuotientIsometry [L.IsNondegenerate]
     {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1) :
     Isometry (L.restrict (L.integralForm.orthogonal (ℤ ∙ v))).radicalQuotient
@@ -154,8 +163,8 @@ noncomputable def isotropicRadicalQuotientIsometry [L.IsNondegenerate]
   restrictRadicalQuotientIsometry (L.orthogonal_span_pair_le_orthogonal_span_singleton_left v w)
     (L.isCompl_comap_orthogonal_span_pair_ker hv hvw)
 
-/-- The inverse carrier equivalence of `isotropicRadicalQuotientIsometry` sends a vector in
-`(ℤv + ℤw)^⊥` to its class in the radical quotient of `v^⊥`. -/
+/-- The inverse carrier equivalence of {name}`isotropicRadicalQuotientIsometry` sends a vector in
+$`(\mathbb{Z}v + \mathbb{Z}w)^\perp` to its class in the radical quotient of $`v^\perp`. -/
 @[simp]
 theorem isotropicRadicalQuotientIsometry_carrierEquiv_symm_apply [L.IsNondegenerate]
     {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1)
@@ -165,8 +174,8 @@ theorem isotropicRadicalQuotientIsometry_carrierEquiv_symm_apply [L.IsNondegener
         (Submodule.inclusion (L.orthogonal_span_pair_le_orthogonal_span_singleton_left v w) y) :=
   restrictRadicalQuotientIsometry_carrierEquiv_symm_apply _ _ y
 
-/-- The carrier equivalence of `isotropicRadicalQuotientIsometry` sends the class of `x ∈ v^⊥` to
-its projection onto `(ℤv + ℤw)^⊥`. -/
+/-- The carrier equivalence of {name}`isotropicRadicalQuotientIsometry` sends the class of
+$`x \in v^\perp` to its projection onto $`(\mathbb{Z}v + \mathbb{Z}w)^\perp`. -/
 @[simp]
 theorem isotropicRadicalQuotientIsometry_carrierEquiv_apply [L.IsNondegenerate]
     {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1)
@@ -191,8 +200,8 @@ theorem isotropicRadicalQuotientIsometry_carrierEquiv_apply [L.IsNondegenerate]
   intro y
   simp [LinearMap.BilinForm.mem_orthogonal_span_singleton_iff.mp y.property]
 
-/-- If `L` is unimodular and `v ∈ L` is primitive and isotropic, then the radical quotient of
-`v^⊥` is unimodular. -/
+/-- If {lean}`L` is unimodular and $`v \in L` is primitive and isotropic, then the radical quotient
+of $`v^\perp` is unimodular. -/
 theorem isUnimodular_radicalQuotient_restrict_orthogonal (hL : L.IsUnimodular)
     {v : L} (hv : L.integralForm v v = 0) (hprim : IsPrimitive v) :
     (L.restrict (L.integralForm.orthogonal (ℤ ∙ v))).radicalQuotient.IsUnimodular := by

@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Minimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner products of minimal vectors of the Leech lattice
 
-The Leech lattice has no vector of norm `2`, so the sum and the difference of two of its minimal
-vectors, which are vectors of norm `4`, are zero or have norm at least `4`. This bounds the inner
-product of two minimal vectors: it is `4` or `-4`, when the vectors are equal or opposite, or an
-integer between `-2` and `2`.
+The Leech lattice has no vector of norm $`2`, so the sum and the difference of two of its minimal
+vectors, which are vectors of norm $`4`, are zero or have norm at least $`4`. This bounds the inner
+product of two minimal vectors: it is $`4` or $`-4`, when the vectors are equal or opposite, or an
+integer between $`-2` and $`2`.
 
 ## Main results
 
-* `TauCeti.leechLattice_integralForm_eq_or_of_mem_vectorsOfNorm_four`: the inner product of two
-  minimal vectors of the Leech lattice is `4`, `-4`, or between `-2` and `2`.
+* {forward}`TauCeti.leechLattice_integralForm_eq_or_of_mem_vectorsOfNorm_four`: the inner product of
+  two minimal vectors of the Leech lattice is $`4`, $`-4`, or between $`-2` and $`2`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace TauCeti
 
 open IntegralLattice
 
-/-- **The inner product of two minimal vectors of the Leech lattice** is `4`, `-4`, or an integer
-between `-2` and `2`: the vectors `x - y` and `x + y` are zero or have norm at least `4`. -/
+/-- *The inner product of two minimal vectors of the Leech lattice* is $`4`, $`-4`, or an integer
+between $`-2` and $`2`: the vectors $`x - y` and $`x + y` are zero or have norm at least $`4`. -/
 theorem leechLattice_integralForm_eq_or_of_mem_vectorsOfNorm_four {x y : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 4) (hy : y ∈ leechLattice.vectorsOfNorm 4) :
     leechLattice.integralForm x y = 4 ∨ leechLattice.integralForm x y = -4 ∨

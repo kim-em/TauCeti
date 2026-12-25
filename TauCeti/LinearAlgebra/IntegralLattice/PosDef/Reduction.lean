@@ -9,58 +9,61 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.SuccessiveMinima
 import Mathlib.LinearAlgebra.Transvection.Basic
 import TauCeti.Algebra.Module.Primitive.Basic
 import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski-reduced bases of integral lattices
 
-An ordered basis `b 0, …, b (n - 1)` of an integral lattice `L` is **Minkowski reduced** if, for
-every index `i`, the vector `b i` has least norm among all vectors `x` such that
-`b 0, …, b (i - 1), x` extends to a basis of `L`. We phrase this as a comparison with every basis
-that agrees with `b` before `i` (`TauCeti.IntegralLattice.IsMinkowskiReduced`).
+An ordered basis $`b 0, \ldots, b (n - 1)` of an integral lattice $`L` is *Minkowski reduced* if,
+for every index $`i`, the vector $`b i` has least norm among all vectors $`x` such that
+$`b 0, \ldots, b (i - 1), x` extends to a basis of $`L`. We phrase this as a comparison with every
+basis that agrees with $`b` before $`i` ({forward}`TauCeti.IntegralLattice.IsMinkowskiReduced`).
 
-Every positive semidefinite lattice has a Minkowski-reduced basis: norms of lattice vectors are
-then natural numbers, so the vectors can be chosen greedily, one index at a time. Comparing a
-reduced basis with the bases obtained by exchanging two of its vectors, or by adding to `b j` a
-vector in the span of the others, gives the elementary reduction inequalities: the norms
-`β(b i, b i)` are nondecreasing, and `2 |β(b i, b j)| ≤ β(b i, b i)` for `i ≠ j`. The first
-vector of a reduced basis is a minimal vector, and the `i`-th vector has norm at least the
-`i`-th successive minimum.
+Every positive semidefinite lattice has a Minkowski-reduced basis: norms of lattice vectors are then
+natural numbers, so the vectors can be chosen greedily, one index at a time. Comparing a reduced
+basis with the bases obtained by exchanging two of its vectors, or by adding to $`b j` a vector in
+the span of the others, gives the elementary reduction inequalities: the norms $`\beta(b i, b i)`
+are nondecreasing, and $`2 |\beta(b i, b j)| \le \beta(b i, b i)` for $`i \ne j`. The first vector
+of a reduced basis is a minimal vector, and the $`i`-th vector has norm at least the $`i`-th
+successive minimum.
 
-In terms of the Gram matrix `L.gramMatrix b` of a reduced basis, the diagonal is nondecreasing
-and each off-diagonal entry is at most half of the smaller of the two corresponding diagonal
-entries in absolute value. These are the inequalities from which, together with a bound on the
-product of the diagonal entries by the determinant, reduction theory bounds every entry of a
+In terms of the Gram matrix $`\operatorname{gramMatrix}(L, b)` of a reduced basis, the diagonal is
+nondecreasing and each off-diagonal entry is at most half of the smaller of the two corresponding
+diagonal entries in absolute value. These are the inequalities from which, together with a bound on
+the product of the diagonal entries by the determinant, reduction theory bounds every entry of a
 reduced Gram matrix of a positive definite lattice in terms of its rank and determinant.
 
-The norms of a reduced basis are comparable to the successive minima `λᵢ` of a positive
-semidefinite lattice: `λᵢ ≤ β(b i, b i) ≤ (i!)² λᵢ`. For the upper bound, take a vector `y` of norm
-at most `λᵢ` outside the span of `b 0, …, b (i - 1)`. Its component along the remaining basis
-vectors is `d • z` with `z` primitive; rounding the other coordinates of `y / d` gives a vector
-`v` such that `b 0, …, b (i - 1), v` extends to a basis, so `β(b i, b i) ≤ β(v, v)`. If `d = 1`
-then `v = y`, and otherwise `d ≥ 2` and `β(v, v)` is bounded by `λᵢ` and the norms of the earlier
-basis vectors.
+The norms of a reduced basis are comparable to the successive minima $`\lambda_i` of a positive
+semidefinite lattice: $`\lambda_i \le \beta(b i, b i) \le (i!)^2 \lambda_i`. For the upper bound,
+take a vector $`y` of norm at most $`\lambda_i` outside the span of $`b 0, \ldots, b (i - 1)`. Its
+component along the remaining basis vectors is $`d \cdot z` with $`z` primitive; rounding the other
+coordinates of $`y / d` gives a vector $`v` such that $`b 0, \ldots, b (i - 1), v` extends to a
+basis, so $`\beta(b i, b i) \le \beta(v, v)`. If $`d = 1` then $`v = y`, and otherwise $`d \ge 2`
+and $`\beta(v, v)` is bounded by $`\lambda_i` and the norms of the earlier basis vectors.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IsMinkowskiReduced`: Minkowski-reduced bases, unfolded by
-  `TauCeti.IntegralLattice.isMinkowskiReduced_def`.
-* `TauCeti.IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced`: existence.
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_integralNorm_add`: the norm of `b j`
-  does not decrease when a vector in the span of the other basis vectors is added to it.
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.monotone_integralNorm` and
-  `TauCeti.IntegralLattice.IsMinkowskiReduced.two_mul_abs_integralForm_le`: the elementary
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced`: Minkowski-reduced bases, unfolded by
+  {forward}`TauCeti.IntegralLattice.isMinkowskiReduced_def`.
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced`: existence.
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_integralNorm_add`: the norm
+  of $`b j` does not decrease when a vector in the span of the other basis vectors is added to it.
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.monotone_integralNorm` and
+  {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.two_mul_abs_integralForm_le`: the elementary
   reduction inequalities.
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_of_apply_eq_one`: `b i` has norm at
-  most that of every `v` such that `b 0, …, b (i - 1), v` extends to a basis.
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_zero_eq_minimum`,
-  `TauCeti.IntegralLattice.IsMinkowskiReduced.successiveMinimum_le_integralNorm` and
-  `TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_factorial_sq_mul_successiveMinimum`:
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_of_apply_eq_one`: $`b i` has
+  norm at most that of every $`v` such that $`b 0, \ldots, b (i - 1), v` extends to a basis.
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_zero_eq_minimum`,
+  {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.successiveMinimum_le_integralNorm` and
+  {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_factorial_sq_mul_successiveMinimum`:
   comparison with the minimum and the successive minima.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 12, §1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §10.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 12, §1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §10.
 -/
 
 public section
@@ -73,15 +76,15 @@ namespace TauCeti.IntegralLattice
 universe u
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
-/-- A basis `b` of an integral lattice is **Minkowski reduced** if for every index `i`, the norm
-of `b i` is at most the norm of the `i`-th vector of every basis that agrees with `b` before `i`.
-Equivalently, `b i` has least norm among the vectors `x` such that `b 0, …, b (i - 1), x` extends
-to a basis. -/
+/-- A basis {lean}`b` of an integral lattice is *Minkowski reduced* if for every index $`i`, the
+norm of $`b i` is at most the norm of the $`i`-th vector of every basis that agrees with {lean}`b`
+before $`i`. Equivalently, $`b i` has least norm among the vectors $`x` such that
+$`b 0, \ldots, b (i - 1), x` extends to a basis. -/
 def IsMinkowskiReduced (L : IntegralLattice V) {n : ℕ} (b : Basis (Fin n) ℤ L) : Prop :=
   ∀ (i : Fin n) (e : Basis (Fin n) ℤ L), (∀ j < i, e j = b j) →
     L.integralNorm (b i) ≤ L.integralNorm (e i)
 
-/-- Unfolding `IsMinkowskiReduced` into its defining condition. -/
+/-- Unfolding {name}`IsMinkowskiReduced` into its defining condition. -/
 theorem isMinkowskiReduced_def {n : ℕ} {b : Basis (Fin n) ℤ L} :
     L.IsMinkowskiReduced b ↔ ∀ (i : Fin n) (e : Basis (Fin n) ℤ L), (∀ j < i, e j = b j) →
       L.integralNorm (b i) ≤ L.integralNorm (e i) :=
@@ -96,8 +99,8 @@ theorem integralNorm_le (hb : L.IsMinkowskiReduced b) {i : Fin n} (e : Basis (Fi
     (he : ∀ j < i, e j = b j) : L.integralNorm (b i) ≤ L.integralNorm (e i) :=
   hb i e he
 
-/-- Adding to `b j` a vector in the span of the other vectors of a Minkowski-reduced basis does
-not decrease its norm. -/
+/-- Adding to {lean}`b j` a vector in the span of the other vectors of a Minkowski-reduced basis
+does not decrease its norm. -/
 theorem integralNorm_le_integralNorm_add (hb : L.IsMinkowskiReduced b) (j : Fin n) {v : L}
     (hv : b.coord j v = 0) : L.integralNorm (b j) ≤ L.integralNorm (b j + v) := by
   have happly (k : Fin n) :
@@ -119,7 +122,7 @@ theorem monotone_integralNorm (hb : L.IsMinkowskiReduced b) :
     rw [Basis.reindex_apply, Equiv.symm_swap,
       Equiv.swap_apply_of_ne_of_ne hk.ne (hk.trans hij).ne]
 
-/-- The reduction inequality `2 |β(b i, b j)| ≤ β(b i, b i)` for distinct vectors of a
+/-- The reduction inequality $`2 |\beta(b i, b j)| \le \beta(b i, b i)` for distinct vectors of a
 Minkowski-reduced basis. -/
 theorem two_mul_abs_integralForm_le (hb : L.IsMinkowskiReduced b) {i j : Fin n} (hij : i ≠ j) :
     2 * |L.integralForm (b i) (b j)| ≤ L.integralNorm (b i) := by
@@ -133,9 +136,9 @@ theorem two_mul_abs_integralForm_le (hb : L.IsMinkowskiReduced b) {i j : Fin n} 
   rw [← abs_two, ← abs_mul, abs_le]
   constructor <;> linarith
 
-/-- In a Minkowski-reduced basis, `b i` has norm at most that of every vector `v` such that
-`b 0, …, b (i - 1), v` extends to a basis, which is the case when some integer-valued linear
-functional vanishes on `b 0, …, b (i - 1)` and takes the value one on `v`. -/
+/-- In a Minkowski-reduced basis, {lean}`b i` has norm at most that of every vector {lean}`v` such
+that $`b 0, \ldots, b (i - 1), v` extends to a basis, which is the case when some integer-valued
+linear functional vanishes on $`b 0, \ldots, b (i - 1)` and takes the value one on {lean}`v`. -/
 theorem integralNorm_le_of_apply_eq_one (hb : L.IsMinkowskiReduced b) {i : Fin n}
     {f : L →ₗ[ℤ] ℤ} (hf : ∀ j < i, f (b j) = 0) {v : L} (hv : f v = 1) :
     L.integralNorm (b i) ≤ L.integralNorm v := by
@@ -199,8 +202,9 @@ vector. -/
     _ ≤ c ^ 2 * L.integralNorm (e k) :=
         le_mul_of_one_le_left (hL.integralNorm_nonneg (e k)) hc2
 
-/-- The `i`-th vector of a Minkowski-reduced basis has norm at least the `i`-th successive minimum,
-provided this norm is nonnegative (as it is when the lattice is positive semidefinite). -/
+/-- The {lean}`i`-th vector of a Minkowski-reduced basis has norm at least the {lean}`i`-th
+successive minimum, provided this norm is nonnegative (as it is when the lattice is positive
+semidefinite). -/
 theorem successiveMinimum_le_integralNorm {b : Basis (Fin (finrank ℤ L)) ℤ L}
     (hb : L.IsMinkowskiReduced b) {i : Fin (finrank ℤ L)} (hi : 0 ≤ L.integralNorm (b i)) :
     (L.successiveMinimum i : ℤ) ≤ L.integralNorm (b i) := by
@@ -214,10 +218,10 @@ theorem successiveMinimum_le_integralNorm {b : Basis (Fin (finrank ℤ L)) ℤ L
 
 end IsMinkowskiReduced
 
-/-- The rounding step of reduction theory. Let `y` have a nonzero coordinate in the basis `b` at
-some index `j ≥ i`. Then some `v` such that `b 0, …, b (i - 1), v` extends to a basis (as witnessed
-by a functional) satisfies `d • v = y - ∑_{j < i} σⱼ • b j` for some `d > 0` and coefficients with
-`|2 σⱼ| ≤ d`. -/
+/-- The rounding step of reduction theory. Let {lean}`y` have a nonzero coordinate in the basis
+{lean}`b` at some index $`j \ge i`. Then some $`v` such that $`b 0, \ldots, b (i - 1), v` extends to
+a basis (as witnessed by a functional) satisfies $`d \cdot v = y - \sum_{j < i} \sigma_j \cdot b j`
+for some $`d > 0` and coefficients with $`|2 \sigma_j| \le d`. -/
 private theorem exists_zsmul_eq_sub_sum {n : ℕ} (b : Basis (Fin n) ℤ L) (i : Fin n) {y : L}
     (hy : y - ∑ j ∈ Finset.Iio i, b.coord j y • b j ≠ 0) :
     ∃ (d : ℤ) (v : L) (σ : Fin n → ℤ), 0 < d ∧
@@ -256,8 +260,9 @@ private theorem exists_zsmul_eq_sub_sum {n : ℕ} (b : Basis (Fin n) ℤ L) (i :
 
 namespace IsMinkowskiReduced
 
-/-- One step of the comparison with the successive minima: if `K` bounds the norms of the
-vectors of a reduced basis before `i`, then `2 β(b i, b i) ≤ λᵢ + max λᵢ (i² K)`. -/
+/-- One step of the comparison with the successive minima: if {lean}`K` bounds the norms of the
+vectors of a reduced basis before {lean}`i`, then
+$`2 \beta(b i, b i) \le \lambda_i + \max(\lambda_i, i^2 K)`. -/
 private theorem two_mul_integralNorm_le (hL : L.IsPosSemidef)
     {b : Basis (Fin (finrank ℤ L)) ℤ L} (hb : L.IsMinkowskiReduced b) (i : Fin (finrank ℤ L))
     {K : ℤ} (hK : ∀ j < i, L.integralNorm (b j) ≤ K) :
@@ -317,11 +322,11 @@ private theorem two_mul_integralNorm_le (hL : L.IsPosSemidef)
   have := le_of_mul_le_mul_left hkey (by positivity)
   linarith [le_max_right (L.successiveMinimum i : ℤ) (i ^ 2 * K)]
 
-/-- **Reduced bases and successive minima.** The `i`-th vector of a Minkowski-reduced basis of a
-positive semidefinite lattice has norm at most `(i!)²` times the `i`-th successive minimum `λᵢ`.
-Since it also has norm at least `λᵢ` (`IsMinkowskiReduced.successiveMinimum_le_integralNorm`), the
-norms of a reduced basis agree with the successive minima up to factors depending only on the
-rank. -/
+/-- *Reduced bases and successive minima.* The {lean}`i`-th vector of a Minkowski-reduced basis of a
+positive semidefinite lattice has norm at most $`(i!)^2` times the {lean}`i`-th successive minimum
+$`\lambda_i`. Since it also has norm at least $`\lambda_i`
+({name}`IsMinkowskiReduced.successiveMinimum_le_integralNorm`), the norms of a reduced basis agree
+with the successive minima up to factors depending only on the rank. -/
 theorem integralNorm_le_factorial_sq_mul_successiveMinimum (hL : L.IsPosSemidef)
     {b : Basis (Fin (finrank ℤ L)) ℤ L} (hb : L.IsMinkowskiReduced b) (i : Fin (finrank ℤ L)) :
     L.integralNorm (b i) ≤ (i : ℕ)! ^ 2 * L.successiveMinimum i := by

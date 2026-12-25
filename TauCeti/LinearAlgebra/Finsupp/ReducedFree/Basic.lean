@@ -8,55 +8,78 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced free modules on pointed types
 
-For a type `α` with a chosen point `a`, the reduced free `R`-module `ReducedFreeModule R a` is the
-free module `α →₀ R` modulo the line spanned by the generator of `a`. It is spanned by the
-generators `ReducedFreeModule.mk R x` of the points `x : α`, and the generator of the basepoint
-is zero (`ReducedFreeModule.mk_self`). Applied degreewise to a pointed simplicial set `X`, it gives
-the simplicial module `Ã[X]` whose underlying pointed simplicial set is the reduced free
-construction used to build Eilenberg–MacLane spectra.
+For a type $`\alpha` with a chosen point $`a`, the reduced free $`R`-module
+{forward}`TauCeti.ReducedFreeModule` R a is the free module $`\alpha \to_0 R` modulo the line
+spanned by the generator of $`a`. It is spanned by the generators
+{forward}`TauCeti.ReducedFreeModule.mk` R x of
+the points $`x : \alpha`, and the generator of the basepoint is zero
+({forward (full := TauCeti.ReducedFreeModule.mk_self)}`ReducedFreeModule.mk_self`). Applied
+degreewise to a pointed simplicial set $`X`, it gives the simplicial module $`\tilde{A}[X]` whose
+underlying pointed simplicial set is the reduced free construction used to build Eilenberg–MacLane
+spectra.
 
-A based map `f : α → β` induces the linear map `ReducedFreeModule.map R f`, sending generators to
-generators, and a ring homomorphism `φ : R →+* S` induces the `φ`-semilinear map
-`ReducedFreeModule.mapRing φ`, changing coefficients on generators. For a commutative ring `R` and
-a function `p : α → β → γ` sending the two axes `{a} × β` and `α × {b}` to the basepoint `c`, such
-as the quotient map onto a smash product, `ReducedFreeModule.map₂ R p` is the bilinear map sending
-the generators of `x` and `y` to the generator of `p x y`. This is the external product of reduced
-free modules.
+A based map $`f : \alpha \to \beta` induces the linear map {forward}`TauCeti.ReducedFreeModule.map`
+R f, sending generators to generators, and a ring homomorphism $`\varphi` from $`R` to $`S` induces
+the $`\varphi`-semilinear map {forward}`TauCeti.ReducedFreeModule.mapRing` φ, changing coefficients
+on generators. For a commutative ring $`R` and a function $`p : \alpha \to \beta \to \gamma` sending
+the two axes $`\{a\} \times \beta` and $`\alpha \times \{b\}` to the basepoint $`c`, such as the
+quotient map onto a smash product, {forward}`TauCeti.ReducedFreeModule.map₂` R p is the bilinear map
+sending the generators of $`x` and $`y` to the generator of $`p(x, y)`. This is the external product
+of reduced free modules.
 
 ## Main definitions
 
-* `ReducedFreeModule R a`: the reduced free module on the pointed type `(α, a)`.
-* `ReducedFreeModule.mk R x`: the generator of a point `x`.
-* `ReducedFreeModule.lift R`: the additive equivalence between functions vanishing at the
-  basepoint and linear maps out of the reduced free module.
-* `ReducedFreeModule.map R f`: the linear map induced by a based map `f`.
-* `ReducedFreeModule.mapRing φ`: the `φ`-semilinear change-of-rings map along `φ : R →+* S`.
-* `ReducedFreeModule.map₂ R p`: the bilinear map induced by a function `p` of two variables sending
-  the axes to the basepoint.
+* {forward}`TauCeti.ReducedFreeModule` R a: the reduced free module on the pointed type
+  $`(\alpha, a)`.
+* {forward}`TauCeti.ReducedFreeModule.mk` R x: the generator of a point $`x`.
+* {forward}`TauCeti.ReducedFreeModule.lift` R: the additive equivalence between functions vanishing
+  at the basepoint and linear maps out of the reduced free module.
+* {forward}`TauCeti.ReducedFreeModule.map` R f: the linear map induced by a based map $`f`.
+* {forward}`TauCeti.ReducedFreeModule.mapRing` φ: the $`\varphi`-semilinear change-of-rings map
+  along $`\varphi` from $`R` to $`S`.
+* {forward}`TauCeti.ReducedFreeModule.map₂` R p: the bilinear map induced by a function $`p` of two
+  variables sending the axes to the basepoint.
 
 ## Main statements
 
-* `ReducedFreeModule.induction_on`: induction on elements through sums of multiples of
-  generators, `ReducedFreeModule.linearMap_ext`: semilinear maps out of a reduced free module are
-  determined by their values on generators, and `ReducedFreeModule.linearMap_ext₂`: likewise for
-  curried semilinear maps out of two reduced free modules.
-* `ReducedFreeModule.lift_mk`, `ReducedFreeModule.lift_apply_mk`,
-  `ReducedFreeModule.lift_symm_apply`: the universal property of the reduced free module.
-* `ReducedFreeModule.span_range_mk`: the point generators span the whole module.
-* `ReducedFreeModule.range_map`: the range of a based map is spanned by the generators of its
-  image. `ReducedFreeModule.map_injective` and `ReducedFreeModule.map_surjective` show that
-  based injections and surjections induce injections and surjections, respectively.
-* `ReducedFreeModule.mapRing_map`, `ReducedFreeModule.mapRing_map₂`: compatibility of `mapRing`
-  with based maps and external products.
-* `ReducedFreeModule.map_map₂`, `ReducedFreeModule.map₂_map_left`,
-  `ReducedFreeModule.map₂_map_right`: naturality of `map₂`.
-* `ReducedFreeModule.map₂_assoc`, `ReducedFreeModule.map₂_swap`, `ReducedFreeModule.map₂_mk_left`,
-  `ReducedFreeModule.map₂_mk_right`: associativity, symmetry and unitality of `map₂`, for functions
-  of two variables satisfying the corresponding laws.
+* {forward (full := TauCeti.ReducedFreeModule.induction_on)}`ReducedFreeModule.induction_on`:
+  induction on elements through sums of multiples of generators,
+  {forward (full := TauCeti.ReducedFreeModule.linearMap_ext)}`ReducedFreeModule.linearMap_ext`:
+  semilinear maps out of a reduced free module are determined by their values on generators, and
+  {forward (full := TauCeti.ReducedFreeModule.linearMap_ext₂)}`ReducedFreeModule.linearMap_ext₂`:
+  likewise for curried semilinear maps out of two reduced free modules.
+* {forward (full := TauCeti.ReducedFreeModule.lift_mk)}`ReducedFreeModule.lift_mk`,
+  {forward (full := TauCeti.ReducedFreeModule.lift_apply_mk)}`ReducedFreeModule.lift_apply_mk`,
+  {forward (full := TauCeti.ReducedFreeModule.lift_symm_apply)}`ReducedFreeModule.lift_symm_apply`:
+  the universal property of the reduced free module.
+* {forward (full := TauCeti.ReducedFreeModule.span_range_mk)}`ReducedFreeModule.span_range_mk`: the
+  point generators span the whole module.
+* {forward (full := TauCeti.ReducedFreeModule.range_map)}`ReducedFreeModule.range_map`: the range of
+  a based map is spanned by the generators of its image.
+  {forward (full := TauCeti.ReducedFreeModule.map_injective)}`ReducedFreeModule.map_injective` and
+  {forward (full := TauCeti.ReducedFreeModule.map_surjective)}`ReducedFreeModule.map_surjective`
+  show that based injections and surjections induce injections and surjections, respectively.
+* {forward (full := TauCeti.ReducedFreeModule.mapRing_map)}`ReducedFreeModule.mapRing_map`,
+  {forward (full := TauCeti.ReducedFreeModule.mapRing_map₂)}`ReducedFreeModule.mapRing_map₂`:
+  compatibility of {forward (full := TauCeti.ReducedFreeModule.mapRing)}`mapRing` with based maps
+  and external products.
+* {forward (full := TauCeti.ReducedFreeModule.map_map₂)}`ReducedFreeModule.map_map₂`,
+  {forward (full := TauCeti.ReducedFreeModule.map₂_map_left)}`ReducedFreeModule.map₂_map_left`,
+  {forward (full := TauCeti.ReducedFreeModule.map₂_map_right)}`ReducedFreeModule.map₂_map_right`:
+  naturality of {forward (full := TauCeti.ReducedFreeModule.map₂)}`map₂`.
+* {forward (full := TauCeti.ReducedFreeModule.map₂_assoc)}`ReducedFreeModule.map₂_assoc`,
+  {forward (full := TauCeti.ReducedFreeModule.map₂_swap)}`ReducedFreeModule.map₂_swap`,
+  {forward (full := TauCeti.ReducedFreeModule.map₂_mk_left)}`ReducedFreeModule.map₂_mk_left`,
+  {forward (full := TauCeti.ReducedFreeModule.map₂_mk_right)}`ReducedFreeModule.map₂_mk_right`:
+  associativity, symmetry and unitality of {forward (full := TauCeti.ReducedFreeModule.map₂)}`map₂`,
+  for functions of two variables satisfying the corresponding laws.
 -/
 
 public section
@@ -69,8 +92,8 @@ namespace TauCeti
 
 noncomputable section
 
-/-- The reduced free `R`-module on a type `α` with a chosen point `a`: the free module `α →₀ R`
-modulo the submodule spanned by the generator of `a`. -/
+/-- The reduced free {lean}`R`-module on a type {lean}`α` with a chosen point {lean}`a`: the free
+module {lean}`α →₀ R` modulo the submodule spanned by the generator of {lean}`a`. -/
 abbrev ReducedFreeModule (R : Type*) [Ring R] {α : Type*} (a : α) : Type _ :=
   (α →₀ R) ⧸ R ∙ Finsupp.single a (1 : R)
 
@@ -80,7 +103,7 @@ section Ring
 
 variable (R : Type*) [Ring R] {α : Type u} {β : Type v} {γ : Type w} {a : α} {b : β} {c : γ}
 
-/-- The generator of a point `x` in the reduced free module. -/
+/-- The generator of a point {lean}`x` in the reduced free module. -/
 def mk (x : α) : ReducedFreeModule R a :=
   Submodule.Quotient.mk (Finsupp.single x 1)
 
@@ -137,9 +160,10 @@ lemma linearMap_ext₂ {R₂ S₁ S₂ : Type*} [Ring R₂] [Semiring S₁] [Sem
 variable (R)
 
 /-- The universal property of the reduced free module: functions vanishing at the basepoint
-correspond to linear maps out of the reduced free module, the function `f` corresponding to the
-linear map sending the generator of `x` to `f x`. This is the pointed analogue of `Finsupp.lift`,
-which identifies functions `α → M` with linear maps `(α →₀ R) →ₗ[R] M`. -/
+correspond to linear maps out of the reduced free module, the function $`f` corresponding to the
+linear map sending the generator of $`x` to $`f(x)`. This is the pointed analogue of
+{name}`Finsupp.lift`, which identifies functions $`\alpha \to M` with linear maps
+{lean}`(α →₀ R) →ₗ[R] M`. -/
 def lift {M : Type*} [AddCommGroup M] [Module R M] :
     LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : α ↦ M) a) ≃+
       (ReducedFreeModule R a →ₗ[R] M) where
@@ -153,32 +177,33 @@ def lift {M : Type*} [AddCommGroup M] [Module R M] :
   right_inv g := linearMap_ext fun x ↦ by simp [mk]
   map_add' f g := linearMap_ext fun x ↦ by simp [mk]
 
-/-- The linear map lifting a function `f` that vanishes at the basepoint sends the class of a
-finitely supported function `v` to the linear combination of the values of `f` with
-coefficients `v`. -/
+/-- The linear map lifting a function {lean}`f` that vanishes at the basepoint sends the class of a
+finitely supported function {lean}`v` to the linear combination of the values of {lean}`f` with
+coefficients {lean}`v`. -/
 @[simp]
 lemma lift_apply_mk {M : Type*} [AddCommGroup M] [Module R M]
     (f : LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : α ↦ M) a)) (v : α →₀ R) :
     lift R f (Submodule.Quotient.mk v) = Finsupp.linearCombination R (f : α → M) v :=
   (rfl)
 
-/-- The linear map lifting a function `f` that vanishes at the basepoint sends the generator
-`mk R x` to `f x`. -/
+/-- The linear map lifting a function {lean}`f` that vanishes at the basepoint sends the generator
+{lean}`mk R x` to $`f(x)`. -/
 @[simp]
 lemma lift_mk {M : Type*} [AddCommGroup M] [Module R M]
     (f : LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : α ↦ M) a)) (x : α) :
     lift R f (mk R x) = (f : α → M) x := by
   simp [mk]
 
-/-- The inverse of `lift R` sends a linear map `g` to the function `x ↦ g (mk R x)`. -/
+/-- The inverse of {forward_lean (ns := TauCeti)}`lift R` sends a linear map {lean}`g` to the
+function {lean}`fun x ↦ g (mk R x)`. -/
 @[simp]
 lemma lift_symm_apply {M : Type*} [AddCommGroup M] [Module R M]
     (g : ReducedFreeModule R a →ₗ[R] M) (x : α) :
     ((lift R).symm g : α → M) x = g (mk R x) :=
   (rfl)
 
-/-- The linear map of reduced free modules induced by a based map `f`, sending the generator of
-`x` to the generator of `f x`. -/
+/-- The linear map of reduced free modules induced by a based map {lean}`f`, sending the generator
+of $`x` to the generator of $`f(x)`. -/
 def map (f : α → β) (hf : f a = b) : ReducedFreeModule R a →ₗ[R] ReducedFreeModule R b :=
   Submodule.mapQ _ _ (Finsupp.lmapDomain R R f) <| (Submodule.span_singleton_le_iff_mem _ _).2 <|
     Submodule.mem_comap.2 <| by simp [hf]
@@ -226,8 +251,9 @@ section MapRing
 
 variable {R} {S T : Type*} [Ring S] [Ring T]
 
-/-- The `φ`-semilinear map of reduced free modules induced by a ring homomorphism `φ : R →+* S`,
-sending the generator of `x` over `R` to the generator of `x` over `S`. -/
+/-- The {lean}`φ`-semilinear map of reduced free modules induced by a ring homomorphism
+{lean}`φ : R →+* S`, sending the generator of $`x` over {lean}`R` to the generator of $`x` over
+{lean}`S`. -/
 def mapRing (φ : R →+* S) : ReducedFreeModule R a →ₛₗ[φ] ReducedFreeModule S a :=
   Submodule.mapQ _ _ (Finsupp.mapRange.linearMap φ.toSemilinearMap) <|
     (Submodule.span_singleton_le_iff_mem _ _).2 <| Submodule.mem_comap.2 <| by
@@ -266,8 +292,8 @@ section CommRing
 
 variable (R : Type*) [CommRing R] {α : Type u} {β : Type v} {γ : Type w} {a : α} {b : β} {c : γ}
 
-/-- The bilinear map out of the free modules on `α` and `β` sending the pair of generators of `x`
-and `y` to the generator of `p x y`. -/
+/-- The bilinear map out of the free modules on {lean}`α` and {lean}`β` sending the pair of
+generators of $`x` and $`y` to the generator of $`p(x, y)`. -/
 private def map₂Aux (p : α → β → γ) :
     (α →₀ R) →ₗ[R] (β →₀ R) →ₗ[R] ReducedFreeModule R c :=
   Finsupp.linearCombination R fun x ↦ Finsupp.linearCombination R fun y ↦ mk R (p x y)
@@ -277,9 +303,9 @@ private lemma map₂Aux_single_single (p : α → β → γ) (x : α) (y : β) :
     map₂Aux R (c := c) p (Finsupp.single x 1) (Finsupp.single y 1) = mk R (p x y) := by
   simp [map₂Aux]
 
-/-- The bilinear map of reduced free modules induced by a function `p` of two variables sending
-the axes `{a} × β` and `α × {b}` to the basepoint `c`: it sends the generators of `x` and `y` to
-the generator of `p x y`. -/
+/-- The bilinear map of reduced free modules induced by a function {lean}`p` of two variables
+sending the axes $`\{a\} \times \beta` and $`\alpha \times \{b\}` to the basepoint {lean}`c`: it
+sends the generators of $`x` and $`y` to the generator of $`p(x, y)`. -/
 def map₂ (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c) :
     ReducedFreeModule R a →ₗ[R] ReducedFreeModule R b →ₗ[R] ReducedFreeModule R c :=
   LinearMap.liftQ₂ _ _ (map₂Aux R p)
@@ -292,7 +318,7 @@ lemma map₂_mk_mk (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p
     map₂ R p hl hr (mk R x) (mk R y) = mk R (p x y) := by
   simp [map₂, mk]
 
-/-- The external product with a generator in the first variable is the based map `p x`. -/
+/-- The external product with a generator in the first variable is the based map {lean}`p x`. -/
 @[simp]
 lemma map₂_mk_left (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c) (x : α)
     (w : ReducedFreeModule R b) :
@@ -302,7 +328,7 @@ lemma map₂_mk_left (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x,
   | add w w' hw hw' => simp_all
   | smul_mk s y => simp [map₂_mk_mk]
 
-/-- The external product with a generator in the second variable is the based map `(p · y)`. -/
+/-- The external product with a generator in the second variable is the based map $`(p \cdot y)`. -/
 @[simp]
 lemma map₂_mk_right (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c)
     (v : ReducedFreeModule R a) (y : β) :
@@ -312,8 +338,8 @@ lemma map₂_mk_right (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x
   | add v v' hv hv' => simp_all
   | smul_mk r x => simp
 
-/-- Applying a based map after the external product `map₂` composes it into the function of two
-variables. -/
+/-- Applying a based map after the external product {name}`map₂` composes it into the function of
+two variables. -/
 lemma map_map₂ {δ : Type*} {d : δ} (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c)
     (f : γ → δ) (hf : f c = d) (v : ReducedFreeModule R a) (w : ReducedFreeModule R b) :
     map R f hf (map₂ R p hl hr v w) =
@@ -321,8 +347,8 @@ lemma map_map₂ {δ : Type*} {d : δ} (p : α → β → γ) (hl : ∀ y, p a y
   LinearMap.congr_fun₂ (f := (map₂ R p hl hr).compr₂ (map R f hf))
     (linearMap_ext₂ fun x y ↦ by simp) v w
 
-/-- Applying a based map to the first variable of the external product `map₂` composes it into the
-function of two variables. -/
+/-- Applying a based map to the first variable of the external product {name}`map₂` composes it into
+the function of two variables. -/
 lemma map₂_map_left {α' : Type*} {a' : α'} (p : α → β → γ) (hl : ∀ y, p a y = c)
     (hr : ∀ x, p x b = c) (f : α' → α) (hf : f a' = a) (v : ReducedFreeModule R a')
     (w : ReducedFreeModule R b) :
@@ -331,8 +357,8 @@ lemma map₂_map_left {α' : Type*} {a' : α'} (p : α → β → γ) (hl : ∀ 
   LinearMap.congr_fun₂ (f := (map₂ R p hl hr).comp (map R f hf))
     (linearMap_ext₂ fun x y ↦ by simp) v w
 
-/-- Applying a based map to the second variable of the external product `map₂` composes it into
-the function of two variables. -/
+/-- Applying a based map to the second variable of the external product {name}`map₂` composes it
+into the function of two variables. -/
 lemma map₂_map_right {β' : Type*} {b' : β'} (p : α → β → γ) (hl : ∀ y, p a y = c)
     (hr : ∀ x, p x b = c) (g : β' → β) (hg : g b' = b) (v : ReducedFreeModule R a)
     (w : ReducedFreeModule R b') :
@@ -341,8 +367,8 @@ lemma map₂_map_right {β' : Type*} {b' : β'} (p : α → β → γ) (hl : ∀
   LinearMap.congr_fun₂ (f := (map₂ R p hl hr).compl₂ (map R g hg))
     (linearMap_ext₂ fun x y ↦ by simp) v w
 
-/-- Associativity of the external product `map₂`, for functions of two variables satisfying the
-corresponding associativity law. -/
+/-- Associativity of the external product {name}`map₂`, for functions of two variables satisfying
+the corresponding associativity law. -/
 lemma map₂_assoc {δ ε ζ : Type*} {d : δ} {e : ε} {z : ζ} (p : α → β → γ) (hpl : ∀ y, p a y = c)
     (hpr : ∀ x, p x b = c) (q : γ → δ → ε) (hql : ∀ w, q c w = e) (hqr : ∀ v, q v d = e)
     (p' : β → δ → ζ) (hpl' : ∀ w, p' b w = z) (hpr' : ∀ y, p' y d = z) (q' : α → ζ → ε)
@@ -360,7 +386,7 @@ lemma map₂_assoc {δ ε ζ : Type*} {d : δ} {e : ε} {z : ζ} (p : α → β 
   ext t
   simp [h]
 
-/-- Exchanging the two variables of the external product `map₂`. -/
+/-- Exchanging the two variables of the external product {name}`map₂`. -/
 lemma map₂_swap (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c)
     (v : ReducedFreeModule R a) (w : ReducedFreeModule R b) :
     map₂ R p hl hr v w = map₂ R (fun y x ↦ p x y) hr hl w v :=
@@ -368,7 +394,8 @@ lemma map₂_swap (p : α → β → γ) (hl : ∀ y, p a y = c) (hr : ∀ x, p 
     (linearMap_ext₂ fun x y ↦ by simp) v w
 
 variable {R} in
-/-- Changing coefficients along `φ : R →+* S` commutes with the external product `map₂`. -/
+/-- Changing coefficients along {lean}`φ : R →+* S` commutes with the external product {name}`map₂`.
+-/
 lemma mapRing_map₂ {S : Type*} [CommRing S] (φ : R →+* S) (p : α → β → γ)
     (hl : ∀ y, p a y = c) (hr : ∀ x, p x b = c)
     (v : ReducedFreeModule R a) (w : ReducedFreeModule R b) :

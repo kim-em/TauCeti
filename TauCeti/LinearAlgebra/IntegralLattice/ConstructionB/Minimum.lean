@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionB.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short vectors of Construction B and of its odd shifted coset
 
-Let `C` be a binary linear code with coordinates `ι`. This file proves the two elementary norm
+Let $`C` be a binary linear code with coordinates $`\iota`. This file proves the two elementary norm
 bounds behind the absence of roots in the Construction B model of the Leech lattice. They are
 stated for integer vectors, in the coordinates in which the congruence conditions are read off.
 
-* **The Construction B vectors.** If every nonzero codeword of `C` has weight at least eight,
-  then every nonzero integer vector `z` reducing into `C` modulo two, with `4 ∣ ∑ zᵢ`, satisfies
-  `∑ zᵢ² ≥ 8`. If `z` reduces to a nonzero codeword, at least eight coordinates are odd. If it
-  reduces to zero, then `z = 2w` with `∑ wᵢ` even. Since `wᵢ² ≡ wᵢ (mod 2)`, the positive
-  integer `∑ wᵢ²` is even, so it is at least two.
-* **The odd shifted coset.** If `C` is doubly even and `8 ∣ #ι`, then every vector
-  `a = 2z + 𝟙` with `z` reducing into `C` modulo two and `∑ aᵢ ≡ 4 (mod 8)` satisfies
-  `∑ aᵢ² ≥ #ι + 8`. Each `aᵢ² - 1 = 4 zᵢ (zᵢ + 1)` is a nonnegative multiple of eight. If all of
-  them vanish, then every `aᵢ` is `±1`, and the coordinates equal to `-1` are the support of the
-  reduction `c` of `z`. Then `∑ aᵢ = #ι - 2 wt(c) ≡ 0 (mod 8)`, since `4 ∣ wt(c)`. This
+* *The Construction B vectors.* If every nonzero codeword of $`C` has weight at least eight, then
+  every nonzero integer vector $`z` reducing into $`C` modulo two, with $`4 \mid \sum_i z_i`,
+  satisfies $`\sum_i z_i^2 \ge 8`. If $`z` reduces to a nonzero codeword, at least eight coordinates
+  are odd. If it reduces to zero, then $`z = 2w` with $`\sum_i w_i` even. Since
+  $`w_i^2 \equiv w_i(\operatorname{mod}(2))`, the positive integer $`\sum_i w_i^2` is even, so it is
+  at least two.
+* *The odd shifted coset.* If $`C` is doubly even and $`8 \mid \#\iota`, then every vector
+  $`a = 2z + 𝟙` with $`z` reducing into $`C` modulo two and $`\sum_i a_i \equiv 4 \pmod{8}`
+  satisfies $`\sum_i a_i^2 \ge \#\iota + 8`. Each $`a_i^2 - 1 = 4 z_i (z_i + 1)` is a nonnegative
+  multiple of eight. If all of them vanish, then every $`a_i` is $`\pm1`, and the coordinates equal
+  to $`-1` are the support of the reduction $`c` of $`z`. Then
+  $`\sum_i a_i = \#\iota - 2 \operatorname{wt}(c) \equiv 0 \pmod{8}`, since $`4 \mid wt(c)`. This
   contradicts the sum congruence.
 
 In the Construction A form, the dot product halved, the first bound says that a nonzero vector of
-the Construction B carrier has norm at least `4` (`four_le_form_self`).
+the Construction B carrier has norm at least $`4`
+({forward (full := TauCeti.ConstructionB.four_le_form_self)}`four_le_form_self`).
 
 ## Main declarations
 
-* `TauCeti.ConstructionB.eight_le_sum_sq`: the bound for Construction B vectors.
-* `TauCeti.ConstructionB.four_le_form_self`: the same bound for the halved dot product.
-* `TauCeti.ConstructionB.sum_two_mul_add_one_sq`: the squared length of an odd vector `2z + 𝟙`.
-* `TauCeti.ConstructionB.card_add_eight_le_sum_sq`: the bound for the odd shifted coset.
+* {forward}`TauCeti.ConstructionB.eight_le_sum_sq`: the bound for Construction B vectors.
+* {forward}`TauCeti.ConstructionB.four_le_form_self`: the same bound for the halved dot product.
+* {forward}`TauCeti.ConstructionB.sum_two_mul_add_one_sq`: the squared length of an odd vector
+  $`2z + 𝟙`.
+* {forward}`TauCeti.ConstructionB.card_add_eight_le_sum_sq`: the bound for the odd shifted coset.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11, and
   Chapter 10, §1.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -51,9 +58,9 @@ open Finset
 
 variable {ι : Type*} [Fintype ι] {C : LinearCode (ZMod 2) ι}
 
-/-- **Construction B vectors are not short.** If every nonzero codeword of `C` has weight at least
-eight, a nonzero integer vector reducing into `C` modulo two whose coordinate sum is divisible by
-four has squared length at least eight. -/
+/-- *Construction B vectors are not short.* If every nonzero codeword of {lean}`C` has weight at
+least eight, a nonzero integer vector reducing into {lean}`C` modulo two whose coordinate sum is
+divisible by four has squared length at least eight. -/
 theorem eight_le_sum_sq (hC : ∀ c ∈ C, c ≠ 0 → 8 ≤ hammingNorm c) {z : ι → ℤ}
     (hz : (fun i ↦ (z i : ZMod 2)) ∈ C) (hsum : 4 ∣ ∑ i, z i) (hne : z ≠ 0) :
     8 ≤ ∑ i, z i ^ 2 := by
@@ -84,9 +91,9 @@ theorem eight_le_sum_sq (hC : ∀ c ∈ C, c ≠ 0 → 8 ≤ hammingNorm c) {z :
     have := hammingNorm_intCast_le_sum_sq (ZMod 2) z
     omega
 
-/-- **Construction B vectors have norm at least four.** If every nonzero codeword of `C` has
+/-- *Construction B vectors have norm at least four.* If every nonzero codeword of {lean}`C` has
 weight at least eight, every nonzero vector of the Construction B carrier has Construction A norm,
-the dot product halved, at least `4`. -/
+the dot product halved, at least $`4`. -/
 theorem four_le_form_self (hC : ∀ c ∈ C, c ≠ 0 → 8 ≤ hammingNorm c) {x : ι → ℚ}
     (hx : x ∈ lattice C) (hne : x ≠ 0) : 4 ≤ ConstructionA.form 2 x x := by
   obtain ⟨z, -, rfl⟩ := (ConstructionA.mem_lattice 2).mp (lattice_le C hx)
@@ -101,17 +108,17 @@ theorem four_le_form_self (hC : ∀ c ∈ C, c ≠ 0 → 8 ≤ hammingNorm c) {x
   simp_rw [← sq]
   linarith
 
-/-- **The squared length of an odd vector.** An odd integer vector `a = 2z + 𝟙` has squared
-length `∑ aᵢ² = #ι + 4 ∑ zᵢ (zᵢ + 1)`, the length plus four times a sum of products of
+/-- *The squared length of an odd vector.* An odd integer vector $`a = 2z + 𝟙` has squared length
+$`\sum_i a_i^2 = \#\iota + 4 \sum_i z_i (z_i + 1)`, the length plus four times a sum of products of
 consecutive integers. -/
 theorem sum_two_mul_add_one_sq (z : ι → ℤ) :
     ∑ i, (2 * z i + 1) ^ 2 = Fintype.card ι + 4 * ∑ i, z i * (z i + 1) := by
   have h (i : ι) : (2 * z i + 1) ^ 2 = 1 + 4 * (z i * (z i + 1)) := by ring
   simp_rw [h, sum_add_distrib, ← mul_sum, sum_const, card_univ, nsmul_eq_mul, mul_one]
 
-/-- **The odd shifted coset of Construction B is not short.** If `C` is doubly even and the
-length is divisible by eight, every odd vector `a = 2z + 𝟙` with `z` reducing into `C` modulo two
-and `∑ aᵢ ≡ 4 (mod 8)` has squared length at least the length plus eight. -/
+/-- *The odd shifted coset of Construction B is not short.* If {lean}`C` is doubly even and the
+length is divisible by eight, every odd vector $`a = 2z + 𝟙` with {lean}`z` reducing into {lean}`C`
+modulo two and $`\sum_i a_i \equiv 4 \pmod{8}` has squared length at least the length plus eight. -/
 theorem card_add_eight_le_sum_sq (hC : BinaryCode.IsDoublyEven C) (hι : 8 ∣ Fintype.card ι)
     {z : ι → ℤ} (hz : (fun i ↦ (z i : ZMod 2)) ∈ C)
     (hsum : ∑ i, (2 * z i + 1) ≡ 4 [ZMOD 8]) :

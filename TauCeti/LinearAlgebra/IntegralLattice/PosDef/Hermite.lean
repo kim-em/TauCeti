@@ -10,39 +10,41 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.LinearAlgebra.BilinearForm.Hermite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite's inequality for the minimum of a positive definite lattice
 
-Let `L` be a positive definite integral lattice of rank `n`. Hermite's inequality bounds its
-minimum `min L`, the least norm `B(x, x)` of a nonzero lattice vector, by its determinant:
+Let $`L` be a positive definite integral lattice of rank $`n`. Hermite's inequality bounds its
+minimum $`\min L`, the least norm $`B(x, x)` of a nonzero lattice vector, by its determinant:
 
-```text
-min L ≤ (4 / 3) ^ ((n - 1) / 2) · (det L) ^ (1 / n).
-```
+$$`\min L \le (4 / 3)^{(n - 1) / 2} \cdot (\det L)^{1 / n}.`
 
-It is the specialization to the integral form of `L` of
-`LinearMap.BilinForm.exists_ne_zero_three_pow_mul_pow_le_four_pow_mul_det`, and it is stated twice:
-once as the inequality of integers `3 ^ (n choose 2) · (min L)ⁿ ≤ 4 ^ (n choose 2) · det L`, and
-once in the root form displayed above. Neither needs a rank hypothesis: in rank zero the minimum is
-`0`, the determinant is `1`, and both statements hold trivially.
+It is the specialization to the integral form of $`L` of
+{name}`LinearMap.BilinForm.exists_ne_zero_three_pow_mul_pow_le_four_pow_mul_det`, and it is stated
+twice: once as the inequality of integers
+$`3^{\binom{n}{2}} \cdot (\min L)^n \le 4^{\binom{n}{2}} \cdot \det L`, and once in the root form
+displayed above. Neither needs a rank hypothesis: in rank zero the minimum is $`0`, the determinant
+is $`1`, and both statements hold trivially.
 
-The constant is sharp in rank `2`: the root lattice `A₂` has minimum `2` and determinant `3`, and
-`2 = (4 / 3) ^ (1 / 2) · 3 ^ (1 / 2)`; this is recorded in
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Hermite`.
+The constant is sharp in rank $`2`: the root lattice $`A_2` has minimum $`2` and determinant $`3`,
+and $`2 = (4 / 3)^{1 / 2} \cdot 3^{1 / 2}`; this is recorded in
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Hermite`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IsPosDef.three_pow_mul_minimum_pow_le`:
-  `3 ^ (n choose 2) · (min L)ⁿ ≤ 4 ^ (n choose 2) · det L`.
-* `TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`:
-  `min L ≤ (4 / 3) ^ ((n - 1) / 2) · (det L) ^ (1 / n)`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.three_pow_mul_minimum_pow_le`:
+  $`3^{\binom{n}{2}} \cdot (\min L)^n \le 4^{\binom{n}{2}} \cdot \det L`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`:
+  $`\min L \le (4 / 3)^{(n - 1) / 2} \cdot (\det L)^{1 / n}`.
 
 ## References
 
 * C. Hermite, *Extraits de lettres de M. Ch. Hermite à M. Jacobi sur différents objets de la
   théorie des nombres*, J. Reine Angew. Math. 40 (1850), 261–315.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 1, §1.5.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 1, §1.5.
 -/
 
 public section
@@ -55,8 +57,8 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
-/-- **Hermite's inequality for the minimum, without roots.** A positive definite integral lattice
-of rank `n` satisfies `3 ^ (n choose 2) · (min L)ⁿ ≤ 4 ^ (n choose 2) · det L`. -/
+/-- *Hermite's inequality for the minimum, without roots.* A positive definite integral lattice
+of rank $`n` satisfies $`3^{\binom{n}{2}} \cdot (\min L)^n \le 4^{\binom{n}{2}} \cdot \det L`. -/
 theorem IsPosDef.three_pow_mul_minimum_pow_le (hL : L.IsPosDef) :
     3 ^ (finrank ℤ L).choose 2 * (L.minimum : ℤ) ^ finrank ℤ L ≤
       4 ^ (finrank ℤ L).choose 2 * L.determinant := by
@@ -76,8 +78,8 @@ theorem IsPosDef.three_pow_mul_minimum_pow_le (hL : L.IsPosDef) :
   rw [← integralNorm_apply]
   exact hL.isPosSemidef.minimum_le_integralNorm hx
 
-/-- **Hermite's inequality for the minimum.** A positive definite integral lattice of rank `n`
-satisfies `min L ≤ (4 / 3) ^ ((n - 1) / 2) · (det L) ^ (1 / n)`. -/
+/-- *Hermite's inequality for the minimum.* A positive definite integral lattice of rank $`n`
+satisfies $`\min L \le (4 / 3)^{(n - 1) / 2} \cdot (\det L)^{1 / n}`. -/
 theorem IsPosDef.minimum_le_rpow_mul_determinant_rpow (hL : L.IsPosDef) :
     (L.minimum : ℝ) ≤ (4 / 3 : ℝ) ^ (((finrank ℤ L : ℝ) - 1) / 2) *
       (L.determinant : ℝ) ^ (1 / (finrank ℤ L : ℝ)) := by

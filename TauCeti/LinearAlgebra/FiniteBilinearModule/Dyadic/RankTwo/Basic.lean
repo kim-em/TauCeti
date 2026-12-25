@@ -8,48 +8,52 @@ module
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Metabolic
 import Mathlib.Tactic.ReduceModChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank-two dyadic generators `u^{(2)}(2^k)` and `v^{(2)}(2^k)`
+# The rank-two dyadic generators $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)`
 
-On `(ℤ/2^k)²` this file constructs the two finite quadratic modules
+On $`(\mathbb{Z}/2^k)^2` this file constructs the two finite quadratic modules
 
-```text
+```
 u:  q(x) = x₁x₂ / 2^k,            b(x, y) = (x₁y₂ + y₁x₂) / 2^k,
 v:  q(x) = (x₁² + x₁x₂ + x₂²) / 2^k,  b(x, y) = (2x₁y₁ + x₁y₂ + y₁x₂ + 2x₂y₂) / 2^k.
 ```
 
-For `k ≥ 1` these are **Nikulin's rank-two dyadic generators** `u^{(2)}(2^k)` and `v^{(2)}(2^k)`.
-In the half-norm convention they are, up to isometry, the discriminant forms of the `2`-adic
-lattices with Gram matrices `2^k·A` for `A = !![0,1;1,0]` and `A = !![2,1;1,2]`. The modules
-constructed here have pairing matrix `A / 2^k` in the coordinate basis, whereas the discriminant
-form of `2^k·A` has pairing matrix `A⁻¹ / 2^k` in the dual basis. For `A = !![0,1;1,0]` these
-coincide. For `A = !![2,1;1,2]` they differ, but `A⁻¹` is congruent to `A` over `ℤ₂` (since
-`det A = 3` is a `2`-adic unit), so a change of basis is an isometry between them.
-Together with the cyclic generators `q_θ^{(p)}(p^k)` they generate every nondegenerate finite
-quadratic module under orthogonal sum; at `p = 2` the two rank-two forms are needed because a
-`2`-adic lattice of type II need not be diagonalizable.
+For $`k \ge 1` these are *Nikulin's rank-two dyadic generators* $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)`.
+In the half-norm convention they are, up to isometry, the discriminant forms of the $`2`-adic
+lattices with Gram matrices $`2^k\cdot A` for {forward_lean}`A = !![0,1;1,0]` and
+{forward_lean}`A = !![2,1;1,2]`. The modules constructed here have pairing matrix $`A / 2^k` in the
+coordinate basis, whereas the discriminant form of $`2^k\cdot A` has pairing matrix $`A^{-1} / 2^k`
+in the dual basis. For {forward_lean}`A = !![0,1;1,0]` these coincide. For
+{forward_lean}`A = !![2,1;1,2]` they differ, but $`A^{-1}` is congruent to $`A` over $`\mathbb{Z}_2`
+(since $`\det A = 3` is a $`2`-adic unit), so a change of basis is an isometry between them.
+Together with the cyclic generators $`q_{\theta}^{(p)}(p^k)` they generate every nondegenerate
+finite quadratic module under orthogonal sum; at $`p = 2` the two rank-two forms are needed because
+a $`2`-adic lattice of type II need not be diagonalizable.
 
-The first coordinate axis of `u` is a quadratic Lagrangian, so `u` is metabolic.
+The first coordinate axis of $`u` is a quadratic Lagrangian, so $`u` is metabolic.
 
-Both forms are presented as compositions of a `ℤ/2^k`-valued quadratic map with the injection
-`ZMod.toRatAddCircle` of `ℤ/2^k` into `ℚ/ℤ`, so their values are honest residues and no lifting
-argument is needed. Both are nondegenerate for every `k`: for `u` pairing with the two coordinate
-vectors recovers the coordinates, and for `v` it recovers `2x₁ + x₂` and `x₁ + 2x₂`, which
-determine `x` because `3` is a unit modulo `2^k`.
+Both forms are presented as compositions of a $`\mathbb{Z}/2^k`-valued quadratic map with the
+injection {name}`ZMod.toRatAddCircle` of $`\mathbb{Z}/2^k` into $`\mathbb{Q}/\mathbb{Z}`, so their
+values are honest residues and no lifting argument is needed. Both are nondegenerate for every $`k`:
+for $`u` pairing with the two coordinate vectors recovers the coordinates, and for $`v` it recovers
+$`2x_1 + x_2` and $`x_1 + 2x_2`, which determine $`x` because $`3` is a unit modulo $`2^k`.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.dyadicU`: the finite quadratic module `u^{(2)}(2^k)`.
-* `TauCeti.FiniteQuadraticModule.dyadicV`: the finite quadratic module `v^{(2)}(2^k)`.
-* `TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicU` and
-  `TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicV`: both are nondegenerate.
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicU`: the finite quadratic module $`u^{(2)}(2^k)`.
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicV`: the finite quadratic module $`v^{(2)}(2^k)`.
+* {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicU` and
+  {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_dyadicV`: both are nondegenerate.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.8 for the
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.8 for the
   generators, in particular Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -59,24 +63,24 @@ namespace TauCeti.FiniteQuadraticModule
 
 variable (k : ℕ)
 
-/-! ## `u^{(2)}(2^k)` -/
+/-! ## $`u^{(2)}(2^k)` -/
 
-/-- The group `(ℤ/2^k)²` with quadratic form `q(x) = x₁x₂ / 2^k` and pairing
-`b(x, y) = (x₁y₂ + y₁x₂) / 2^k`. For `k ≥ 1` this is **Nikulin's dyadic generator**
-`u^{(2)}(2^k)`, the discriminant form of the `2`-adic lattice with Gram matrix
-`2^k·!![0,1;1,0]`, the hyperbolic plane scaled by `2^k`. -/
+/-- The group $`(\mathbb{Z}/2^k)^2` with quadratic form $`q(x) = x_1x_2 / 2^k` and pairing
+$`b(x, y) = (x_1y_2 + y_1x_2) / 2^k`. For $`k \ge 1` this is *Nikulin's dyadic generator*
+$`u^{(2)}(2^k)`, the discriminant form of the $`2`-adic lattice with Gram matrix
+{lean}`(2 ^ k : ℤ) • !![(0 : ℤ), 1; 1, 0]`, the hyperbolic plane scaled by $`2^k`. -/
 @[expose] noncomputable def dyadicU : FiniteQuadraticModule :=
   ofQuadraticMap <| (ZMod.toRatAddCircle (2 ^ k)).toIntLinearMap.compQuadraticMap
     (QuadraticMap.linMulLin
       (AddMonoidHom.fst (ZMod (2 ^ k)) (ZMod (2 ^ k))).toIntLinearMap
       (AddMonoidHom.snd (ZMod (2 ^ k)) (ZMod (2 ^ k))).toIntLinearMap)
 
-/-- The quadratic form of `u^{(2)}(2^k)` is `x ↦ x₁x₂ / 2^k`. -/
+/-- The quadratic form of $`u^{(2)}(2^k)` is $`x \mapsto x_1x_2 / 2^k`. -/
 @[simp]
 theorem dyadicU_quadratic (x : ZMod (2 ^ k) × ZMod (2 ^ k)) :
     (dyadicU k).quadratic x = ZMod.toRatAddCircle (2 ^ k) (x.1 * x.2) := (rfl)
 
-/-- The pairing of `u^{(2)}(2^k)` is `(x, y) ↦ (x₁y₂ + y₁x₂) / 2^k`. -/
+/-- The pairing of $`u^{(2)}(2^k)` is $`(x, y) \mapsto (x_1y_2 + y_1x_2) / 2^k`. -/
 @[simp]
 theorem dyadicU_pairing (x y : ZMod (2 ^ k) × ZMod (2 ^ k)) :
     (dyadicU k).toFiniteBilinearModule.pairing x y =
@@ -89,20 +93,21 @@ theorem dyadicU_pairing (x y : ZMod (2 ^ k) × ZMod (2 ^ k)) :
   congr 1
   ring
 
-/-- `u^{(2)}(2^k)` has `2^k · 2^k` elements. Its carrier is `(ℤ/2^k)²` by definition. -/
+/-- $`u^{(2)}(2^k)` has $`2^k \cdot 2^k` elements. Its carrier is $`(\mathbb{Z}/2^k)^2` by
+definition. -/
 @[simp]
 theorem natCard_dyadicU : Nat.card (dyadicU k) = 2 ^ k * 2 ^ k := by
   rw [show Nat.card (dyadicU k) = Nat.card (ZMod (2 ^ k) × ZMod (2 ^ k)) from rfl, Nat.card_prod,
     Nat.card_zmod]
 
-/-- The quadratic form of `u^{(2)}(2)` takes values in `½ℤ/ℤ`. -/
+/-- The quadratic form of $`u^{(2)}(2)` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. -/
 theorem dyadicU_one_quadratic_add_self_eq_zero (x : ZMod (2 ^ 1) × ZMod (2 ^ 1)) :
     (dyadicU 1).quadratic x + (dyadicU 1).quadratic x = 0 := by
   rw [dyadicU_quadratic, ← map_add, ← two_mul]
   reduce_mod_char
   rw [map_zero]
 
-/-- **`u^{(2)}(2^k)` is nondegenerate**: pairing with the two coordinate vectors recovers the
+/-- *$`u^{(2)}(2^k)` is nondegenerate*: pairing with the two coordinate vectors recovers the
 two coordinates. -/
 @[simp]
 theorem isNondegenerate_dyadicU : (dyadicU k).IsNondegenerate := by
@@ -119,7 +124,7 @@ theorem isNondegenerate_dyadicU : (dyadicU k).IsNondegenerate := by
   exact (FiniteBilinearModule.isNondegenerate_iff_injective _).2
     ((injective_iff_map_eq_zero _).2 key)
 
-/-- The first coordinate axis of `u^{(2)}(2^k)` is a quadratic Lagrangian. -/
+/-- The first coordinate axis of $`u^{(2)}(2^k)` is a quadratic Lagrangian. -/
 @[simp]
 theorem isLagrangian_dyadicU_top_prod_bot :
     (dyadicU k).IsLagrangian
@@ -138,19 +143,19 @@ theorem isLagrangian_dyadicU_top_prod_bot :
   exact IsIsotropic.isLagrangian_of_card_sq_eq ((isIsotropic_def _).2 hi)
     (isNondegenerate_dyadicU k) hc
 
-/-- **The dyadic hyperbolic generators are metabolic**, including the trivial module at
-`k = 0`. -/
+/-- *The dyadic hyperbolic generators are metabolic*, including the trivial module at
+$`k = 0`. -/
 @[simp high] -- Apply before `isMetabolic_def` unfolds the predicate.
 theorem isMetabolic_dyadicU : (dyadicU k).IsMetabolic := by
   rw [isMetabolic_def]
   exact ⟨_, isLagrangian_dyadicU_top_prod_bot k⟩
 
-/-! ## `v^{(2)}(2^k)` -/
+/-! ## $`v^{(2)}(2^k)` -/
 
-/-- The group `(ℤ/2^k)²` with quadratic form `q(x) = (x₁² + x₁x₂ + x₂²) / 2^k` and pairing
-`b(x, y) = (2x₁y₁ + x₁y₂ + y₁x₂ + 2x₂y₂) / 2^k`. For `k ≥ 1` this is **Nikulin's dyadic
-generator** `v^{(2)}(2^k)`, the discriminant form of the `2`-adic lattice with Gram matrix
-`2^k·!![2,1;1,2]`. -/
+/-- The group $`(\mathbb{Z}/2^k)^2` with quadratic form $`q(x) = (x_1^2 + x_1x_2 + x_2^2) / 2^k` and
+pairing $`b(x, y) = (2x_1y_1 + x_1y_2 + y_1x_2 + 2x_2y_2) / 2^k`. For $`k \ge 1` this is *Nikulin's
+dyadic generator* $`v^{(2)}(2^k)`, the discriminant form of the $`2`-adic lattice with Gram matrix
+{lean}`(2 ^ k : ℤ) • !![(2 : ℤ), 1; 1, 2]`. -/
 @[expose] noncomputable def dyadicV : FiniteQuadraticModule :=
   ofQuadraticMap <| (ZMod.toRatAddCircle (2 ^ k)).toIntLinearMap.compQuadraticMap
     (QuadraticMap.linMulLin
@@ -163,7 +168,7 @@ generator** `v^{(2)}(2^k)`, the discriminant form of the `2`-adic lattice with G
         (AddMonoidHom.snd (ZMod (2 ^ k)) (ZMod (2 ^ k))).toIntLinearMap
         (AddMonoidHom.snd (ZMod (2 ^ k)) (ZMod (2 ^ k))).toIntLinearMap)
 
-/-- The quadratic form of `v^{(2)}(2^k)` is `x ↦ (x₁² + x₁x₂ + x₂²) / 2^k`. -/
+/-- The quadratic form of $`v^{(2)}(2^k)` is $`x \mapsto (x_1^2 + x_1x_2 + x_2^2) / 2^k`. -/
 @[simp]
 theorem dyadicV_quadratic (x : ZMod (2 ^ k) × ZMod (2 ^ k)) :
     (dyadicV k).quadratic x = ZMod.toRatAddCircle (2 ^ k) (x.1 ^ 2 + x.1 * x.2 + x.2 ^ 2) := by
@@ -172,7 +177,8 @@ theorem dyadicV_quadratic (x : ZMod (2 ^ k) × ZMod (2 ^ k)) :
   simp only [LinearMap.compQuadraticMap_apply, add_apply, QuadraticMap.linMulLin_apply,
     AddMonoidHom.coe_toIntLinearMap, AddMonoidHom.coe_fst, AddMonoidHom.coe_snd, sq]
 
-/-- The pairing of `v^{(2)}(2^k)` is `(x, y) ↦ (2x₁y₁ + x₁y₂ + y₁x₂ + 2x₂y₂) / 2^k`. -/
+/-- The pairing of $`v^{(2)}(2^k)` is $`(x, y) \mapsto (2x_1y_1 + x_1y_2 + y_1x_2 + 2x_2y_2) / 2^k`.
+-/
 @[simp]
 theorem dyadicV_pairing (x y : ZMod (2 ^ k) × ZMod (2 ^ k)) :
     (dyadicV k).toFiniteBilinearModule.pairing x y =
@@ -185,21 +191,22 @@ theorem dyadicV_pairing (x y : ZMod (2 ^ k) × ZMod (2 ^ k)) :
   congr 1
   ring
 
-/-- `v^{(2)}(2^k)` has `2^k · 2^k` elements. Its carrier is `(ℤ/2^k)²` by definition. -/
+/-- $`v^{(2)}(2^k)` has $`2^k \cdot 2^k` elements. Its carrier is $`(\mathbb{Z}/2^k)^2` by
+definition. -/
 @[simp]
 theorem natCard_dyadicV : Nat.card (dyadicV k) = 2 ^ k * 2 ^ k := by
   rw [show Nat.card (dyadicV k) = Nat.card (ZMod (2 ^ k) × ZMod (2 ^ k)) from rfl, Nat.card_prod,
     Nat.card_zmod]
 
-/-- The quadratic form of `v^{(2)}(2)` takes values in `½ℤ/ℤ`. -/
+/-- The quadratic form of $`v^{(2)}(2)` takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`. -/
 theorem dyadicV_one_quadratic_add_self_eq_zero (x : ZMod (2 ^ 1) × ZMod (2 ^ 1)) :
     (dyadicV 1).quadratic x + (dyadicV 1).quadratic x = 0 := by
   rw [dyadicV_quadratic, ← map_add, ← two_mul]
   reduce_mod_char
   rw [map_zero]
 
-/-- **`v^{(2)}(2^k)` is nondegenerate**: pairing with the two coordinate vectors recovers
-`2x₁ + x₂` and `x₁ + 2x₂`, which determine `x` because `3` is a unit modulo `2^k`. -/
+/-- *$`v^{(2)}(2^k)` is nondegenerate*: pairing with the two coordinate vectors recovers
+$`2x_1 + x_2` and $`x_1 + 2x_2`, which determine $`x` because $`3` is a unit modulo $`2^k`. -/
 @[simp]
 theorem isNondegenerate_dyadicV : (dyadicV k).IsNondegenerate := by
   -- The carrier of `dyadicV k` is `(ℤ/2^k)²` only after unfolding, so the radical is computed on

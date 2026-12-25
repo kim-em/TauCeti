@@ -21,58 +21,64 @@ import TauCeti.LinearAlgebra.Charpoly.Pairing
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.PerfectPairing.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Frobenius duality
 
-The cohomology `H^i = H^i(X, ℚ_ℓ)` of a smooth proper variety `X₀` of pure dimension `d` over a
-finite field `𝔽_q` carries the geometric Frobenius `F_i`, and Poincaré duality pairs `H^i`
-perfectly with `H^(2d - i)`. Frobenius multiplies the pairing by `q ^ d`, and graded commutativity
-of the cup product gives it the Koszul sign `(-1) ^ i`. This file isolates that linear algebra
-(Deligne, *Weil I*, (2.3)–(2.6)): a *graded Frobenius duality datum of weight `(2d, q ^ d)`*
-(`TauCeti.GradedFrobeniusDuality`) is a `ℤ`-indexed family of vector spaces `H i` over a field
-`E` with automorphisms `frob i` and perfect pairings `H i × H j → E` for `i + j = 2d`, subject to
-these two laws. No semisimplicity of Frobenius is assumed, and finite-dimensionality is not
-assumed either: it follows from perfectness.
+The cohomology $`H^i = H^i(X, \mathbb{Q}_{\mathcal{l}})` of a smooth proper variety $`X_0` of pure
+dimension $`d` over a finite field $`\mathbb{F}_q` carries the geometric Frobenius $`F_i`, and
+Poincaré duality pairs $`H^i` perfectly with $`H^{2d - i}`. Frobenius multiplies the pairing by
+$`q^d`, and graded commutativity of the cup product gives it the Koszul sign $`(-1)^i`. This file
+isolates that linear algebra (Deligne, _Weil I_, (2.3)–(2.6)): a _graded Frobenius duality datum of
+weight $`(2d, q^d)`_ ({forward}`TauCeti.GradedFrobeniusDuality`) is a $`\mathbb{Z}`-indexed family
+of vector spaces $`H(i)` over a field $`E` with automorphisms $`\operatorname{frob}(i)` and perfect
+pairings $`H i \times H j \to E` for $`i + j = 2d`, subject to these two laws. No semisimplicity of
+Frobenius is assumed, and finite-dimensionality is not assumed either: it follows from perfectness.
 
-The numerical invariants read the degrees `0 ≤ i ≤ 2d`: the Euler characteristic
-`TauCeti.gradedEulerChar d b = ∑ (-1) ^ i b i` of the Betti numbers `b i`, and the alternating
-product `TauCeti.gradedDelta H d F = ∏ det (F i) ^ (-1) ^ i` of the Frobenius determinants. For
-the cohomology of a variety, `H i` vanishes outside these degrees, so these are the Euler
-characteristic and the determinant of Frobenius on all of the cohomology; none of the statements
-below needs the vanishing.
+The numerical invariants read the degrees $`0 \le i \le 2d`: the Euler characteristic
+{forward}`TauCeti.gradedEulerChar` $`(d, b) = \sum (-1)^i b(i)` of the Betti numbers $`b(i)`, and
+the alternating product {forward}`TauCeti.gradedDelta` $`(H, d, F) = \prod \det(F(i))^{(-1)^i}` of
+the Frobenius determinants. For the cohomology of a variety, $`H(i)` vanishes outside these degrees,
+so these are the Euler characteristic and the determinant of Frobenius on all of the cohomology;
+none of the statements below needs the vanishing.
 
 ## Main results
 
-For a datum `D` of weight `(2d, q ^ d)` and complementary degrees `i + j = 2d`:
+For a datum $`D` of weight $`(2d, q^d)` and complementary degrees $`i + j = 2d`:
 
-* `TauCeti.GradedFrobeniusDuality.finrank_eq`: `b i = b j`.
-* `TauCeti.GradedFrobeniusDuality.C_det_mul_reverse_charpoly`: reciprocity of the Frobenius
-  polynomials `P_i(t) = det (1 - t F_i)`, as the polynomial identity
-  `det F_i * P_j(t) = (-1) ^ (b i) * det (q ^ d t - F_i)`. In the field of rational functions
-  it reads `P_j(t) * det F_i = (-q ^ d t) ^ (b i) * P_i (1 / (q ^ d t))`
-  (`TauCeti.GradedFrobeniusDuality.algebraMap_reverse_charpoly_mul_C_det`).
-* `TauCeti.GradedFrobeniusDuality.det_mul_det`: `det F_i * det F_j = q ^ (d * b i)`.
-* `TauCeti.GradedFrobeniusDuality.isSymm_pairing_self`,
-  `TauCeti.GradedFrobeniusDuality.isAlt_pairing_self`: the middle form on `H d` is symmetric for
-  even `d` and alternating for odd `d` (in characteristic not `2`), so for odd `d` the middle
-  Betti number is even (`TauCeti.GradedFrobeniusDuality.even_finrank_self`).
-* The middle determinant: for odd `d`, in characteristic not `2`, `det F_d = q ^ (d b_d / 2)`
-  (`TauCeti.GradedFrobeniusDuality.det_frob_self_eq_pow_of_odd`). For even `d`,
-  `det F_d = (-1) ^ m₋ * q ^ ((d / 2) b_d) = (-1) ^ (b_d - m₊) * q ^ ((d / 2) b_d)`, where `m₊`
-  and `m₋` are the algebraic multiplicities of `q ^ (d / 2)` and `-q ^ (d / 2)` as eigenvalues of
-  `F_d` (`TauCeti.GradedFrobeniusDuality.det_frob_self_eq_neg_one_pow_mul_pow_of_even`,
-  `TauCeti.GradedFrobeniusDuality.det_frob_self_eq_neg_one_pow_finrank_sub_mul_pow_of_even`).
-  The sign is not determined by the Betti numbers: Frobenius on `H²` of a smooth quadric surface
-  has `m₋ = 0` when the two rulings are defined over `𝔽_q` and `m₋ = 1` when it exchanges them.
-* `TauCeti.GradedFrobeniusDuality.gradedDelta_sq`: `Δ ^ 2 = q ^ (d χ)`.
-* `TauCeti.GradedFrobeniusDuality.even_mul_gradedEulerChar`: `d χ` is even, in characteristic
-  not `2`.
+* {forward}`TauCeti.GradedFrobeniusDuality.finrank_eq`: $`b(i) = b(j)`.
+* {forward}`TauCeti.GradedFrobeniusDuality.C_det_mul_reverse_charpoly`: reciprocity of the Frobenius
+  polynomials $`P_i(t) = \det(1 - t(F_i))`, as the polynomial identity
+  $`\det F_i \cdot P_j(t) = (-1)^{b(i)} \cdot \det(q^d t - F_i)`. In the field of rational functions
+  it reads $`P_j(t) \cdot \det F_i = (-q^d t)^{b(i)} \cdot P_i(1 / (q^d t))`
+  ({forward}`TauCeti.GradedFrobeniusDuality.algebraMap_reverse_charpoly_mul_C_det`).
+* {forward}`TauCeti.GradedFrobeniusDuality.det_mul_det`:
+  $`\det F_i \cdot \det F_j = q^{d \cdot b(i)}`.
+* {forward}`TauCeti.GradedFrobeniusDuality.isSymm_pairing_self`,
+  {forward}`TauCeti.GradedFrobeniusDuality.isAlt_pairing_self`: the middle form on $`H(d)` is
+  symmetric for even $`d` and alternating for odd $`d` (in characteristic not $`2`), so for odd $`d`
+  the middle Betti number is even ({forward}`TauCeti.GradedFrobeniusDuality.even_finrank_self`).
+* The middle determinant: for odd $`d`, in characteristic not $`2`, $`\det F_d = q^{d b_d / 2}`
+  ({forward}`TauCeti.GradedFrobeniusDuality.det_frob_self_eq_pow_of_odd`). For even $`d`,
+  $`\det F_d = (-1)^m_- \cdot q^{(d / 2) b_d} = (-1)^{b_d - m_+} \cdot q^{(d / 2) b_d}`, where
+  $`m_+` and $`m_-` are the algebraic multiplicities of $`q^{d / 2}` and $`-q^{d / 2}` as
+  eigenvalues of $`F_d`
+  ({forward}`TauCeti.GradedFrobeniusDuality.det_frob_self_eq_neg_one_pow_mul_pow_of_even`,
+  {forward}`TauCeti.GradedFrobeniusDuality.det_frob_self_eq_neg_one_pow_finrank_sub_mul_pow_of_even`).
+  The sign is not determined by the Betti numbers: Frobenius on $`H^2` of a smooth quadric surface
+  has $`m_- = 0` when the two rulings are defined over $`\mathbb{F}_q` and $`m_- = 1` when it
+  exchanges them.
+* {forward}`TauCeti.GradedFrobeniusDuality.gradedDelta_sq`: $`\Delta^2 = q^{d \chi}`.
+* {forward}`TauCeti.GradedFrobeniusDuality.even_mul_gradedEulerChar`: $`d \chi` is even, in
+  characteristic not $`2`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (2.3)–(2.6).
-* J. S. Milne, *Lectures on Étale Cohomology*, Remark 27.13 and Summary 27.14.
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (2.3)–(2.6).
+* J. S. Milne, _Lectures on Étale Cohomology_, Remark 27.13 and Summary 27.14.
 -/
 
 public section
@@ -83,8 +89,8 @@ namespace TauCeti
 
 section Invariants
 
-/-- The **Euler characteristic** `∑_{0 ≤ i ≤ 2d} (-1) ^ i b i` of the Betti numbers `b` in the
-degrees `0` to `2d`. -/
+/-- The *Euler characteristic* $`\sum_{0 \le i \le 2d} (-1)^i b i` of the Betti numbers {lean}`b` in
+the degrees $`0` to $`2d`. -/
 def gradedEulerChar (d : ℕ) (b : ℤ → ℕ) : ℤ :=
   ∑ i ∈ Finset.Icc 0 (2 * (d : ℤ)), (i.negOnePow : ℤ) * b i
 
@@ -101,8 +107,8 @@ theorem gradedEulerChar_add (d : ℕ) (b b' : ℤ → ℕ) :
 
 variable {R : Type*} [CommRing R] (H : ℤ → Type*) [∀ i, AddCommGroup (H i)] [∀ i, Module R (H i)]
 
-/-- The **alternating determinant** `∏_{0 ≤ i ≤ 2d} det (F i) ^ (-1) ^ i` of a family of
-automorphisms `F i` in the degrees `0` to `2d`, a unit of the coefficient ring. -/
+/-- The *alternating determinant* $`\prod_{0 \le i \le 2d} \det(F(i))^{(-1)^i}` of a family of
+automorphisms $`F(i)` in the degrees $`0` to $`2d`, a unit of the coefficient ring. -/
 noncomputable def gradedDelta (d : ℕ) (F : ∀ i, H i ≃ₗ[R] H i) : Rˣ :=
   ∏ i ∈ Finset.Icc 0 (2 * (d : ℤ)), LinearEquiv.det (F i) ^ (i.negOnePow : ℤ)
 
@@ -112,7 +118,7 @@ theorem gradedDelta_def (d : ℕ) (F : ∀ i, H i ≃ₗ[R] H i) :
       ∏ i ∈ Finset.Icc 0 (2 * (d : ℤ)), LinearEquiv.det (F i) ^ (i.negOnePow : ℤ) :=
   (rfl)
 
-/-- The alternating determinant of the identity automorphisms is `1`. -/
+/-- The alternating determinant of the identity automorphisms is $`1`. -/
 @[simp]
 theorem gradedDelta_refl (d : ℕ) : gradedDelta H d (fun i ↦ LinearEquiv.refl R (H i)) = 1 := by
   simp [gradedDelta_def]
@@ -139,24 +145,25 @@ theorem gradedDelta_prodCongr {H' : ℤ → Type*} [∀ i, AddCommGroup (H' i)]
 
 end Invariants
 
-/-- A **graded Frobenius duality datum of weight `(2d, q ^ d)`** on a `ℤ`-indexed family `H` of
-vector spaces over `E`: automorphisms `frob i` of `H i` and pairings `pairing i j` of `H i` with
-`H j` for `i + j = 2d`, which are perfect, are multiplied by `q ^ d` under Frobenius, and satisfy
-the Koszul sign rule `⟨x, y⟩ = (-1) ^ i ⟨y, x⟩` for `x ∈ H i`.
+/-- A *graded Frobenius duality datum of weight $`(2d, q^d)`* on a $`\mathbb{Z}`-indexed family
+{lean}`H` of vector spaces over {lean}`E`: automorphisms $`\operatorname{frob}(i)` of $`H(i)` and
+pairings $`\operatorname{pairing}(i, j)` of $`H(i)` with $`H(j)` for $`i + j = 2d`, which are
+perfect, are multiplied by $`q^d` under Frobenius, and satisfy the Koszul sign rule
+$`\langle x, y\rangle = (-1)^i \langle y, x\rangle` for $`x \in H i`.
 
-The motivating example is the `ℓ`-adic cohomology of a smooth proper variety of pure dimension `d`
-over `𝔽_q`, with the geometric Frobenius and the cup-product pairing. Each `H i` is
-finite-dimensional (`TauCeti.GradedFrobeniusDuality.finiteDimensional`). -/
+The motivating example is the $`\mathcal{l}`-adic cohomology of a smooth proper variety of pure
+dimension {lean}`d` over $`\mathbb{F}_q`, with the geometric Frobenius and the cup-product pairing.
+Each $`H(i)` is finite-dimensional ({forward}`TauCeti.GradedFrobeniusDuality.finiteDimensional`). -/
 @[ext]
 structure GradedFrobeniusDuality (E : Type*) [Field E] (H : ℤ → Type*) [∀ i, AddCommGroup (H i)]
     [∀ i, Module E (H i)] (d : ℕ) (q : Eˣ) where
   /-- The Frobenius automorphism in each degree. -/
   frob : ∀ i, H i ≃ₗ[E] H i
-  /-- The pairing of complementary degrees `i + j = 2d`. -/
+  /-- The pairing of complementary degrees $`i + j = 2d`. -/
   pairing : ∀ i j, i + j = 2 * (d : ℤ) → H i →ₗ[E] H j →ₗ[E] E
   /-- The pairings are perfect. -/
   isPerfPair : ∀ i j (hij : i + j = 2 * (d : ℤ)), (pairing i j hij).IsPerfPair
-  /-- Frobenius multiplies the pairing by `q ^ d`. -/
+  /-- Frobenius multiplies the pairing by $`q^d`. -/
   pairing_frob_frob : ∀ i j (hij : i + j = 2 * (d : ℤ)) (x : H i) (y : H j),
     pairing i j hij (frob i x) (frob j y) = (q : E) ^ d * pairing i j hij x y
   /-- The Koszul sign rule. -/
@@ -174,7 +181,7 @@ paired with another. -/
 theorem finiteDimensional (i : ℤ) : FiniteDimensional E (H i) :=
   (D.isPerfPair i (2 * d - i) (by ring)).finiteDimensional_left
 
-/-- Frobenius multiplies the pairing by `q ^ d`, as an identity of bilinear maps. -/
+/-- Frobenius multiplies the pairing by $`q^d`, as an identity of bilinear maps. -/
 theorem compl₁₂_pairing_frob_frob {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) :
     (D.pairing i j hij).compl₁₂ (D.frob i).toLinearMap (D.frob j).toLinearMap =
       ((q : E) ^ d) • D.pairing i j hij := by
@@ -182,14 +189,14 @@ theorem compl₁₂_pairing_frob_frob {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) 
   simp [D.pairing_frob_frob]
 
 include D in
-/-- **Poincaré duality of Betti numbers**: complementary degrees have the same dimension. -/
+/-- *Poincaré duality of Betti numbers*: complementary degrees have the same dimension. -/
 theorem finrank_eq {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) :
     finrank E (H i) = finrank E (H j) :=
   have := D.finiteDimensional i
   have := D.isPerfPair i j hij
   finrank_of_isPerfPair (D.pairing i j hij)
 
-/-- **Determinants of Frobenius in complementary degrees**: `det F_i * det F_j = q ^ (d b_i)`. -/
+/-- *Determinants of Frobenius in complementary degrees*: $`\det F_i \cdot \det F_j = q^{d b_i}`. -/
 theorem det_mul_det {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) :
     LinearEquiv.det (D.frob i) * LinearEquiv.det (D.frob j) = q ^ (d * finrank E (H i)) := by
   have := D.finiteDimensional i
@@ -198,10 +205,10 @@ theorem det_mul_det {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) :
     LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul _ (D.isPerfPair i j hij).bijective_right
       (D.compl₁₂_pairing_frob_frob hij)
 
-/-- **Reciprocity of Frobenius polynomials.** In complementary degrees `i + j = 2d`,
-`det F_i * det (1 - X F_j) = (-1) ^ b_i * det (q ^ d X - F_i)`. Since `q` is a
-unit, this is the identity `P_j(t) * det F_i = (-q ^ d t) ^ b_i * P_i (1 / (q ^ d t))` of rational
-functions for `P_i(t) = det (1 - t F_i)`. -/
+/-- *Reciprocity of Frobenius polynomials.* In complementary degrees $`i + j = 2d`,
+$`\det F_i \cdot \det(1 - X F_j) = (-1)^{b_i} \cdot \det(q^d X - F_i)`. Since {lean}`q` is a unit,
+this is the identity $`P_j(t) \cdot \det F_i = (-q^d t)^{b_i} \cdot P_i(1 / (q^d t))` of rational
+functions for $`P_i(t) = \det(1 - t(F_i))`. -/
 theorem C_det_mul_reverse_charpoly {i j : ℤ} [FiniteDimensional E (H i)]
     [FiniteDimensional E (H j)] (hij : i + j = 2 * (d : ℤ)) :
     C (LinearEquiv.det (D.frob i) : E) * (D.frob j).toLinearMap.charpoly.reverse =
@@ -210,10 +217,10 @@ theorem C_det_mul_reverse_charpoly {i j : ℤ} [FiniteDimensional E (H i)]
   exact LinearMap.C_det_mul_reverse_charpoly_of_compl₁₂_eq_smul _
     (D.isPerfPair i j hij).bijective_right (D.compl₁₂_pairing_frob_frob hij)
 
-/-- **Reciprocity of Frobenius polynomials, as rational functions.** In complementary degrees
-`i + j = 2d`, the Frobenius polynomials `P_i(t) = det (1 - t F_i)` satisfy
-`P_j(t) * det F_i = (-q ^ d t) ^ b_i * P_i (1 / (q ^ d t))` in the field of rational functions
-`RatFunc E`. -/
+/-- *Reciprocity of Frobenius polynomials, as rational functions.* In complementary degrees
+$`i + j = 2d`, the Frobenius polynomials $`P_i(t) = \det(1 - t(F_i))` satisfy
+$`P_j(t) \cdot \det F_i = (-q^d t)^{b_i} \cdot P_i(1 / (q^d t))` in the field of rational functions
+{lean}`RatFunc E`. -/
 theorem algebraMap_reverse_charpoly_mul_C_det {i j : ℤ} [FiniteDimensional E (H i)]
     [FiniteDimensional E (H j)] (hij : i + j = 2 * (d : ℤ)) :
     algebraMap E[X] (RatFunc E) (D.frob j).toLinearMap.charpoly.reverse *
@@ -238,18 +245,18 @@ theorem algebraMap_reverse_charpoly_mul_C_det {i j : ℤ} [FiniteDimensional E (
   rw [mul_comm, h]
   ring
 
-/-- The middle form on `H d` is `(-1) ^ d`-symmetric. -/
+/-- The middle form on {lean}`H d` is $`(-1)^d`-symmetric. -/
 theorem pairing_self_comm (x y : H d) :
     D.pairing d d (two_mul (d : ℤ)).symm x y =
       (-1) ^ d * D.pairing d d (two_mul (d : ℤ)).symm y x := by
   rw [D.pairing_comm, zpow_natCast]
 
-/-- For even `d`, the middle form on `H d` is symmetric. -/
+/-- For even {lean}`d`, the middle form on {lean}`H d` is symmetric. -/
 theorem isSymm_pairing_self (hd : Even d) :
     LinearMap.BilinForm.IsSymm (D.pairing d d (two_mul (d : ℤ)).symm) :=
   ⟨fun x y ↦ by rw [D.pairing_self_comm, hd.neg_one_pow, one_mul]⟩
 
-/-- For odd `d`, in characteristic not `2`, the middle form on `H d` is alternating. -/
+/-- For odd {lean}`d`, in characteristic not $`2`, the middle form on {lean}`H d` is alternating. -/
 theorem isAlt_pairing_self (h2 : (2 : E) ≠ 0) (hd : Odd d) :
     LinearMap.BilinForm.IsAlt (D.pairing d d (two_mul (d : ℤ)).symm) := fun x ↦ by
   have h := D.pairing_self_comm x x
@@ -257,16 +264,16 @@ theorem isAlt_pairing_self (h2 : (2 : E) ≠ 0) (hd : Odd d) :
   exact (mul_eq_zero.1 h).resolve_left h2
 
 include D in
-/-- For odd `d`, in characteristic not `2`, the middle Betti number `b_d` is even, since the
+/-- For odd {lean}`d`, in characteristic not $`2`, the middle Betti number $`b_d` is even, since the
 middle form is alternating and perfect. -/
 theorem even_finrank_self (h2 : (2 : E) ≠ 0) (hd : Odd d) : Even (finrank E (H d)) :=
   have := D.finiteDimensional d
   LinearMap.BilinForm.IsAlt.even_finrank (D.isAlt_pairing_self h2 hd)
     (D.isPerfPair d d _).nondegenerate
 
-/-- **The middle determinant in odd weight.** For odd `d`, in characteristic not `2`, the middle
-form is alternating, so `det F_d = q ^ (d b_d / 2)`. The exponent is exact, since `b_d` is
-even (`TauCeti.GradedFrobeniusDuality.even_finrank_self`). -/
+/-- *The middle determinant in odd weight.* For odd {lean}`d`, in characteristic not $`2`, the
+middle form is alternating, so $`\det F_d = q^{d b_d / 2}`. The exponent is exact, since $`b_d` is
+even ({name}`TauCeti.GradedFrobeniusDuality.even_finrank_self`). -/
 theorem det_frob_self_eq_pow_of_odd (h2 : (2 : E) ≠ 0) (hd : Odd d) :
     LinearEquiv.det (D.frob d) = q ^ (d * finrank E (H d) / 2) := by
   have := D.finiteDimensional d
@@ -277,14 +284,14 @@ theorem det_frob_self_eq_pow_of_odd (h2 : (2 : E) ≠ 0) (hd : Odd d) :
     ← Nat.mul_div_assoc _ (even_iff_two_dvd.1 (D.even_finrank_self h2 hd)),
     Units.val_pow_eq_pow_val]
 
-/-- For even `d`, `q ^ (d / 2)` is a square root of the multiplier `q ^ d`. -/
+/-- For even {lean}`d`, $`q^{d / 2}` is a square root of the multiplier $`q^d`. -/
 private theorem pow_div_two_mul_pow_div_two (q : Eˣ) (hd : Even d) :
     (q : E) ^ (d / 2) * (q : E) ^ (d / 2) = (q : E) ^ d := by
   rw [← pow_add, ← two_mul, Nat.two_mul_div_two_of_even hd]
 
-/-- **The middle determinant in even weight.** For even `d`, put `s = q ^ (d / 2)`, a square root
-of the multiplier `q ^ d`. Then `det F_d = (-1) ^ m₋ * q ^ ((d / 2) b_d)`, where `m₋` is the
-algebraic multiplicity of `-s` as an eigenvalue of `F_d`. Frobenius need not be semisimple. -/
+/-- *The middle determinant in even weight.* For even {lean}`d`, put $`s = q^{d / 2}`, a square root
+of the multiplier $`q^d`. Then $`\det F_d = (-1)^m_- \cdot q^{(d / 2) b_d}`, where $`m_-` is the
+algebraic multiplicity of $`-s` as an eigenvalue of $`F_d`. Frobenius need not be semisimple. -/
 theorem det_frob_self_eq_neg_one_pow_mul_pow_of_even (hd : Even d) :
     LinearMap.det (D.frob d).toLinearMap =
       (-1) ^ finrank E (End.maxGenEigenspace (D.frob d).toLinearMap (-((q : E) ^ (d / 2)))) *
@@ -295,9 +302,9 @@ theorem det_frob_self_eq_neg_one_pow_mul_pow_of_even (hd : Even d) :
     (D.compl₁₂_pairing_frob_frob _) (s := (q : E) ^ (d / 2))
     (pow_div_two_mul_pow_div_two q hd), pow_mul]
 
-/-- **The middle determinant in even weight, through the multiplicity of `q ^ (d / 2)`.** For
-even `d`, `det F_d = (-1) ^ (b_d - m₊) * q ^ ((d / 2) b_d)`, where `m₊` is the algebraic
-multiplicity of `q ^ (d / 2)` as an eigenvalue of `F_d`. -/
+/-- *The middle determinant in even weight, through the multiplicity of $`q^{d / 2}`.* For
+even {lean}`d`, $`\det F_d = (-1)^{b_d - m_+} \cdot q^{(d / 2) b_d}`, where $`m_+` is the algebraic
+multiplicity of $`q^{d / 2}` as an eigenvalue of $`F_d`. -/
 theorem det_frob_self_eq_neg_one_pow_finrank_sub_mul_pow_of_even (hd : Even d) :
     LinearMap.det (D.frob d).toLinearMap =
       (-1) ^ (finrank E (H d) -
@@ -309,9 +316,9 @@ theorem det_frob_self_eq_neg_one_pow_finrank_sub_mul_pow_of_even (hd : Even d) :
     (D.compl₁₂_pairing_frob_frob _) (s := (q : E) ^ (d / 2))
     (pow_div_two_mul_pow_div_two q hd), pow_mul]
 
-/-- **The determinant relation** `Δ ^ 2 = q ^ (d χ)`: pairing the degrees `i` and `2d - i`, which
-have the same sign, each pair contributes `(det F_i * det F_(2d - i)) ^ (-1) ^ i`, that is,
-`q ^ (d * (-1) ^ i * b_i)`. -/
+/-- *The determinant relation* $`\Delta^2 = q^{d \chi}`: pairing the degrees $`i` and $`2d - i`,
+which have the same sign, each pair contributes $`(\det F_i \cdot \det F_{2d - i})^{-1^i}`, that is,
+$`q^{d \cdot (-1)^i \cdot b_i}`. -/
 theorem gradedDelta_sq :
     gradedDelta H d D.frob ^ 2 = q ^ ((d : ℤ) * gradedEulerChar d (fun i ↦ finrank E (H i))) := by
   have hrefl : gradedDelta H d D.frob =
@@ -331,8 +338,9 @@ theorem gradedDelta_sq :
   ring_nf
 
 include D in
-/-- In characteristic not `2`, `d χ` is even. For odd `d`, the degrees other than `d` pair off
-with equal Betti numbers, and the middle Betti number is even (`even_finrank_self`). -/
+/-- In characteristic not $`2`, $`d \chi` is even. For odd {lean}`d`, the degrees other than
+{lean}`d` pair off with equal Betti numbers, and the middle Betti number is even
+({name}`even_finrank_self`). -/
 theorem even_mul_gradedEulerChar (h2 : (2 : E) ≠ 0) :
     Even ((d : ℤ) * gradedEulerChar d (fun i ↦ finrank E (H i))) := by
   rcases Nat.even_or_odd d with hd | hd

@@ -9,31 +9,34 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Data.Fin.LastNeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear dependence of infinite families
 
-Over an integral domain `R`, an infinite family of vectors each of which has a nonzero multiple
-in the span of one finite set `s` is linearly dependent: a single nonzero scalar `r` carries
-`s.card + 1` of the vectors into that span, and multiplying by `r` keeps them independent if
-they were, which the rank bound for the span of `s` forbids. This is the linear algebra behind
+Over an integral domain $`R`, an infinite family of vectors each of which has a nonzero multiple
+in the span of one finite set $`s` is linearly dependent: a single nonzero scalar $`r` carries
+$`|s| + 1` of the vectors into that span, and multiplying by $`r` keeps them independent if
+they were, which the rank bound for the span of $`s` forbids. This is the linear algebra behind
 finite-rank characterizations of power series, such as D-finite and Mahler series, whose
 derivatives or iterated expansions span a finite-dimensional space over the rational functions.
 
 The definitions of D-finite and Mahler series ask instead for a single relation
-`∑ i ≤ n, pᵢ • vᵢ = 0` with nonzero last coefficient `pₙ`. A sequence `v` satisfies such a relation
-exactly when it is linearly dependent, since a nontrivial relation can be truncated after its last
-nonzero coefficient.
+$`\sum_{i \le n} p_i \cdot v_i = 0` with nonzero last coefficient $`p_n`. A sequence $`v` satisfies
+such a relation exactly when it is linearly dependent, since a nontrivial relation can be truncated
+after its last nonzero coefficient.
 
 ## Main results
 
-* `TauCeti.exists_sum_smul_eq_zero_of_smul_mem_span`: a common nonzero multiplier for the first
-  `s.card + 1` terms gives a relation of order at most `s.card` when the multiples lie in the
-  span of `s`.
-* `TauCeti.not_linearIndependent_iff_exists_last_ne_zero`: a sequence is linearly dependent iff it
-  satisfies a relation with nonzero last coefficient.
-* `TauCeti.not_linearIndependent_of_forall_exists_smul_mem_span`: an infinite family whose members
-  have nonzero multiples in the span of a finite set is not linearly independent.
+* {forward}`TauCeti.exists_sum_smul_eq_zero_of_smul_mem_span`: a common nonzero multiplier for the
+  first $`|s| + 1` terms gives a relation of order at most $`|s|` when the multiples lie in the
+  span of $`s`.
+* {forward}`TauCeti.not_linearIndependent_iff_exists_last_ne_zero`: a sequence is linearly dependent
+  iff it satisfies a relation with nonzero last coefficient.
+* {forward}`TauCeti.not_linearIndependent_of_forall_exists_smul_mem_span`: an infinite family whose
+  members have nonzero multiples in the span of a finite set is not linearly independent.
 -/
 
 public section
@@ -61,8 +64,8 @@ theorem not_linearIndependent_of_forall_exists_smul_mem_span {ι R M : Type*} [I
   -- This reads `s.card + 1 ≤ s.card`.
   simp at this
 
-/-- A sequence is linearly dependent exactly when it satisfies a relation `∑ i ≤ n, pᵢ • vᵢ = 0`
-with nonzero last coefficient `pₙ`. -/
+/-- A sequence is linearly dependent exactly when it satisfies a relation
+$`\sum_{i \le n} p_i \cdot v_i = 0` with nonzero last coefficient $`p_n`. -/
 theorem not_linearIndependent_iff_exists_last_ne_zero {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] {v : ℕ → M} :
     ¬LinearIndependent R v ↔
@@ -85,9 +88,9 @@ theorem not_linearIndependent_iff_exists_last_ne_zero {R M : Type*} [Ring R] [Ad
   · rintro ⟨n, p, hp, h⟩ hli
     exact hp (Fintype.linearIndependent_iff.mp (hli.comp _ Fin.val_injective) p h (Fin.last n))
 
-/-- Over an integral domain, if a nonzero scalar carries the first `#s + 1` vectors of a sequence
-into the span of a finite set `s`, then the sequence satisfies a relation
-`∑ i ≤ n, pᵢ • vᵢ = 0` with `n ≤ #s` and nonzero last coefficient. -/
+/-- Over an integral domain, if a nonzero scalar carries the first {lean}`s.card + 1` vectors of a
+sequence into the span of a finite set {lean}`s`, then the sequence satisfies a relation
+$`\sum_{i \le n} p_i \cdot v_i = 0` with $`n \le \#s` and nonzero last coefficient. -/
 theorem exists_sum_smul_eq_zero_of_smul_mem_span {R M : Type*} [CommRing R] [IsDomain R]
     [AddCommGroup M] [Module R M] (s : Finset M) {v : ℕ → M} {c : R} (hc : c ≠ 0)
     (h : ∀ i ≤ s.card, c • v i ∈ Submodule.span R (s : Set M)) :

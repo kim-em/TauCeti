@@ -13,79 +13,94 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.OrthogonalSum
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.CosetMinimum
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.CosetMinimum
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.CosetMinimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shortest norm of a glue label
 
-A glue label `a` of a simply-laced Dynkin type `t` names a coset of the root lattice
-`Q = t.rootLattice ht` in its dual, through the isometry `t.glueAlphabetIsometry`.  This file
-defines the least norm `μ_t(a)` of a dual vector in that coset, uniformly in `t`, by the
-Conway--Sloane formulas
+A glue label $`a` of a simply-laced Dynkin type $`t` names a coset of the root lattice
+$`Q = \operatorname{rootLattice}(t, ht)` in its dual, through the isometry
+{name}`TauCeti.DynkinType.glueAlphabetIsometry` of $`t`. This file defines the least norm
+$`\mu_t(a)` of a dual vector in that coset, uniformly in $`t`, by the Conway--Sloane formulas
 
-| type | label | `μ` |
+```table
+| type | label | $`\mu` |
 | --- | --- | --- |
-| `Aₙ` | `i ∈ ℤ/(n+1)`, `0 ≤ i ≤ n` | `i (n + 1 - i) / (n + 1)` |
-| `Dₙ` | `0`, vector `v`, spinors `s` and `c` | `0`, `1`, `n/4`, `n/4` |
-| `E₆` | `0`, `±1` | `0`, `4/3` |
-| `E₇` | `0`, `1` | `0`, `3/2` |
-| `E₈` | `0` | `0` |
+| $`A_n` | $`i \in \mathbb{Z}/(n+1)`, $`0 \le i \le n` | $`i(n + 1 - i) / (n + 1)` |
+| $`D_n` | $`0`, vector $`v`, spinors $`s` and $`c` | $`0`, $`1`, $`n/4`, $`n/4` |
+| $`E_6` | $`0`, $`\pm1` | $`0`, $`4/3` |
+| $`E_7` | $`0`, $`1` | $`0`, $`3/2` |
+| $`E_8` | $`0` | $`0` |
+```
 
 and proves that it is the least norm of the coset, attained by a dual vector
-(`TauCeti.DynkinType.isLeast_glueMinimum`).  The minima are the family-specific computations of
-`TauCeti.IntegralLattice.isLeast_form_self_typeADiscriminantGroupEquiv`,
-`isLeast_form_self_checkerboardVectorClass`, `isLeast_form_self_checkerboardSpinorClass`,
-`isLeast_form_self_checkerboardCospinorClass` and their `E₆`, `E₇`, `E₈` analogues, transported to
-the uniform root lattice by
-`TauCeti.IntegralLattice.Isometry.isLeast_form_self_iff_of_discriminantGroupEquiv_eq`.
-For `Dₙ` the labels are those of the glue alphabet: `(1, 0)`, `(0, 1)`, `(1, 1)` in `ℤ/2 × ℤ/2`
-for even `n`, and `2`, `1`, `3` in `ℤ/4` for odd `n`, name `v`, `s` and `c`.
+({forward}`TauCeti.DynkinType.isLeast_glueMinimum`). The minima are the family-specific computations
+of {name}`TauCeti.IntegralLattice.isLeast_form_self_typeADiscriminantGroupEquiv`,
+{name (full := TauCeti.IntegralLattice.isLeast_form_self_checkerboardVectorClass)}`isLeast_form_self_checkerboardVectorClass`,
+{name (full := TauCeti.IntegralLattice.isLeast_form_self_checkerboardSpinorClass)}`isLeast_form_self_checkerboardSpinorClass`,
+{name (full := TauCeti.IntegralLattice.isLeast_form_self_checkerboardCospinorClass)}`isLeast_form_self_checkerboardCospinorClass`
+and their $`E_6`, $`E_7`, $`E_8` analogues, transported to the uniform root lattice by
+{name}`TauCeti.IntegralLattice.Isometry.isLeast_form_self_iff_of_discriminantGroupEquiv_eq`. For
+$`D_n` the labels are those of the glue alphabet: $`(1, 0)`, $`(0, 1)`, $`(1, 1)` in
+$`\mathbb{Z}/2 \times \mathbb{Z}/2` for even $`n`, and $`2`, $`1`, $`3` in $`\mathbb{Z}/4` for odd
+$`n`, name $`v`, $`s` and $`c`.
 
-Two consequences hold uniformly.  Half the shortest norm is the quadratic value of the label
-(`quadratic_glueAlphabet_eq_glueMinimum_div_two`), so a label is isotropic exactly when its
-shortest norm is an even integer; this is a direct computation in the standard models of the
-glue alphabet, for every simply-laced type.  Only the zero label has shortest norm zero
-(`glueMinimum_eq_zero_iff`), which follows from attainment and so needs `Valid`.  As a function
+Two consequences hold uniformly. Half the shortest norm is the quadratic value of the label
+({forward (full := TauCeti.DynkinType.quadratic_glueAlphabet_eq_glueMinimum_div_two)}`quadratic_glueAlphabet_eq_glueMinimum_div_two`),
+so a label is isotropic exactly when its shortest norm is an even integer; this is a direct
+computation in the standard models of the glue alphabet, for every simply-laced type. Only the zero
+label has shortest norm zero
+({forward (full := TauCeti.DynkinType.glueMinimum_eq_zero_iff)}`glueMinimum_eq_zero_iff`), which
+follows from attainment and so needs {forward_lean (ns := TauCeti.DynkinType)}`Valid`. As a function
 of the printed Conway--Sloane label rather than of its class, the shortest norm is the computable
-`glueLabelMinimum` (`glueMinimum_glueLabelEquiv`).
+{forward (full := TauCeti.DynkinType.glueLabelMinimum)}`glueLabelMinimum`
+({forward (full := TauCeti.DynkinType.glueMinimum_glueLabelEquiv)}`glueMinimum_glueLabelEquiv`).
 
-For a glue word `w = (w_i)` of a finite family `t` of components, the coset of the orthogonal sum
-`⊥ i, (t i).rootLattice` named by `w` through `TauCeti.DynkinType.glueWordIsometry` has least norm
-`μ(w) = ∑ i, μ_(t i)(w_i)`, again attained (`TauCeti.DynkinType.isLeast_sum_glueMinimum`): a
-shortest vector of the word's coset is a family of shortest vectors of the label cosets, by
-`TauCeti.IntegralLattice.isLeast_form_self_pi`.  The two label-level consequences pass to words:
-half of `μ(w)` is the quadratic value of `w`, and `μ(w) = 0` only for the zero word.  For words
-over the `A₂` alphabet `ℤ/3`, every nonzero label has shortest norm `2/3`, so `μ(w)` is two
-thirds of the Hamming weight of `w` (`sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm`).
+For a glue word $`w = (w_i)` of a finite family $`t` of components, the coset of the orthogonal sum
+$`\mathop{\perp}_i \operatorname{rootLattice}(t(i))` named by $`w` through
+{name}`TauCeti.DynkinType.glueWordIsometry` has least norm $`\mu(w) = \sum_i \mu_{t(i)}(w_i)`, again
+attained ({forward}`TauCeti.DynkinType.isLeast_sum_glueMinimum`): a shortest vector of the word's
+coset is a family of shortest vectors of the label cosets, by
+{name}`TauCeti.IntegralLattice.isLeast_form_self_pi`. The two label-level consequences pass to
+words: half of $`\mu(w)` is the quadratic value of $`w`, and $`\mu(w) = 0` only for the zero word.
+For words over the $`A_2` alphabet $`\mathbb{Z}/3`, every nonzero label has shortest norm $`2/3`, so
+$`\mu(w)` is two thirds of the Hamming weight of $`w`
+({forward (full := TauCeti.DynkinType.sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm)}`sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm`).
 Reindexing the components along an equivalence to an equal family, through
-`TauCeti.DynkinType.piGlueAlphabetCongr`, does not change `μ(w)`
-(`sum_glueMinimum_piGlueAlphabetCongr`).
+{name}`TauCeti.DynkinType.piGlueAlphabetCongr`, does not change $`\mu(w)`
+({forward (full := TauCeti.DynkinType.sum_glueMinimum_piGlueAlphabetCongr)}`sum_glueMinimum_piGlueAlphabetCongr`).
 
 ## Main declarations
 
-* `TauCeti.DynkinType.glueMinimum`: the shortest norm `μ_t(a)` of the coset labelled `a`.
-* `TauCeti.DynkinType.isLeast_glueMinimum`: `μ_t(a)` is the least norm of a dual vector in the
-  coset `t.glueAlphabetIsometry hv ht a`, and it is attained.
-* `TauCeti.DynkinType.quadratic_glueAlphabet_eq_glueMinimum_div_two`: `q(a) = μ_t(a) / 2 mod ℤ`.
-* `TauCeti.DynkinType.glueMinimum_eq_zero_iff`: `μ_t(a) = 0` exactly when `a = 0`.
-* `TauCeti.DynkinType.glueLabelMinimum`: the shortest norm of a printed label.
-* `TauCeti.DynkinType.isLeast_sum_glueMinimum`: `μ(w) = ∑ i, μ_(t i)(w_i)` is the least norm of a
-  dual vector of the orthogonal sum of root lattices in the coset named by the glue word `w`, and
-  it is attained.
-* `TauCeti.DynkinType.quadratic_pi_glueAlphabet_eq_sum_glueMinimum_div_two`:
-  `q(w) = μ(w) / 2 mod ℤ`.
-* `TauCeti.DynkinType.sum_glueMinimum_eq_zero_iff`: `μ(w) = 0` exactly when `w = 0`.
-* `TauCeti.DynkinType.sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm`: over `A₂`, `μ(w)`
-  is two thirds of the Hamming weight of `w`.
-* `TauCeti.DynkinType.sum_glueMinimum_A_one_eq_hammingNorm_div_two`: for a word in copies of the
-  `A₁` glue alphabet, `μ(w)` is half its Hamming weight.
-* `TauCeti.DynkinType.glueMinimum_ofEq`: identifying the glue alphabets of equal types preserves
-  shortest norms.
-* `TauCeti.DynkinType.sum_glueMinimum_piGlueAlphabetCongr`: `μ(w)` is unchanged by reindexing
-  the components along an equivalence to an equal family.
+* {forward}`TauCeti.DynkinType.glueMinimum`: the shortest norm $`\mu_t(a)` of the coset labelled
+  $`a`.
+* {forward}`TauCeti.DynkinType.isLeast_glueMinimum`: $`\mu_t(a)` is the least norm of a dual vector
+  in the coset that {name}`TauCeti.DynkinType.glueAlphabetIsometry` assigns to $`a`, and it is
+  attained.
+* {forward}`TauCeti.DynkinType.quadratic_glueAlphabet_eq_glueMinimum_div_two`:
+  $`q(a) = \mu_t(a) / 2 \bmod \mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.glueMinimum_eq_zero_iff`: $`\mu_t(a) = 0` exactly when $`a = 0`.
+* {forward}`TauCeti.DynkinType.glueLabelMinimum`: the shortest norm of a printed label.
+* {forward}`TauCeti.DynkinType.isLeast_sum_glueMinimum`: $`\mu(w) = \sum_i \mu_{t(i)}(w_i)` is the
+  least norm of a dual vector of the orthogonal sum of root lattices in the coset named by the glue
+  word $`w`, and it is attained.
+* {forward}`TauCeti.DynkinType.quadratic_pi_glueAlphabet_eq_sum_glueMinimum_div_two`:
+  $`q(w) = \mu(w) / 2 \bmod \mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.sum_glueMinimum_eq_zero_iff`: $`\mu(w) = 0` exactly when $`w = 0`.
+* {forward}`TauCeti.DynkinType.sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm`: over $`A_2`,
+  $`\mu(w)` is two thirds of the Hamming weight of $`w`.
+* {forward}`TauCeti.DynkinType.sum_glueMinimum_A_one_eq_hammingNorm_div_two`: for a word in copies
+  of the $`A_1` glue alphabet, $`\mu(w)` is half its Hamming weight.
+* {forward}`TauCeti.DynkinType.glueMinimum_ofEq`: identifying the glue alphabets of equal types
+  preserves shortest norms.
+* {forward}`TauCeti.DynkinType.sum_glueMinimum_piGlueAlphabetCongr`: $`\mu(w)` is unchanged by
+  reindexing the components along an equivalence to an equal family.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §§6--8,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §§6--8,
   and Chapter 16, §1.
 -/
 
@@ -95,11 +110,11 @@ namespace TauCeti.DynkinType
 
 open IntegralLattice
 
-/-- **The shortest norm of a glue label** `a` of a simply-laced Dynkin type `t`: the least norm of
-a dual vector in the coset of the root lattice labelled `a`, when `t` is valid
-(`isLeast_glueMinimum`).  It is
-`i (n + 1 - i) / (n + 1)` for the label `i` of `Aₙ`; `0`, `1`, `n/4`, `n/4` for the zero, vector,
-spinor and cospinor labels of `Dₙ`; and `4/3` and `3/2` for the nonzero labels of `E₆` and `E₇`. -/
+/-- *The shortest norm of a glue label* $`a` of a simply-laced Dynkin type {lean}`t`: the least norm
+of a dual vector in the coset of the root lattice labelled $`a`, when {lean}`t` is valid
+({forward}`isLeast_glueMinimum`). It is $`i(n + 1 - i) / (n + 1)` for the label $`i` of $`A_n`;
+$`0`, $`1`, $`n/4`, $`n/4` for the zero, vector, spinor and cospinor labels of $`D_n`; and $`4/3`
+and $`3/2` for the nonzero labels of $`E_6` and $`E_7`. -/
 noncomputable def glueMinimum :
     (t : DynkinType) → (ht : t.IsSimplyLaced) → t.glueAlphabet ht → ℚ
   | A n, _ => fun a : ZMod (n + 1) ↦ (a.val : ℚ) * (n + 1 - a.val) / (n + 1)
@@ -120,14 +135,14 @@ noncomputable def glueMinimum :
   | F4, h => absurd h not_isSimplyLaced_F4
   | G2, h => absurd h not_isSimplyLaced_G2
 
-/-- The shortest norm of the label `i` of `Aₙ` is `i (n + 1 - i) / (n + 1)`. -/
+/-- The shortest norm of the label $`i` of $`A_n` is $`i(n + 1 - i) / (n + 1)`. -/
 @[simp]
 theorem glueMinimum_A (n : ℕ) (ht : (A n).IsSimplyLaced) (a : ZMod (n + 1)) :
     (A n).glueMinimum ht a = (a.val : ℚ) * (n + 1 - a.val) / (n + 1) :=
   (rfl)
 
-/-- For even `n`, the labels `0`, `(1, 0)`, `(0, 1)`, `(1, 1)` of `Dₙ` have shortest norms `0`,
-`1`, `n/4`, `n/4`. -/
+/-- For even {lean}`n`, the labels $`0`, $`(1, 0)`, $`(0, 1)`, $`(1, 1)` of $`D_n` have shortest
+norms $`0`, $`1`, $`n/4`, $`n/4`. -/
 theorem glueMinimum_D_of_even (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Even n)
     (a : (D n).glueAlphabet ht) (b : ZMod 2 × ZMod 2)
     (hb : FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_even n ht hn) a = b) :
@@ -135,8 +150,8 @@ theorem glueMinimum_D_of_even (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Even n)
   subst hb
   simp only [glueMinimum, dite_eq_left hn]
 
-/-- For odd `n`, the labels `0`, `2`, `1`, `3` of `Dₙ` have shortest norms `0`, `1`, `n/4`,
-`n/4`. -/
+/-- For odd {lean}`n`, the labels $`0`, $`2`, $`1`, $`3` of $`D_n` have shortest norms $`0`, $`1`,
+$`n/4`, $`n/4`. -/
 theorem glueMinimum_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Odd n)
     (a : (D n).glueAlphabet ht) (b : ZMod 4)
     (hb : FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_odd n ht hn) a = b) :
@@ -144,8 +159,8 @@ theorem glueMinimum_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Odd n)
   subst hb
   simp only [glueMinimum, dite_eq_right (Nat.not_even_iff_odd.mpr hn)]
 
-/-- Every nonzero label of `D₄` has shortest norm `1`: the vector class has norm `1`, and the two
-spinor classes have norm `4/4`. -/
+/-- Every nonzero label of $`D_4` has shortest norm $`1`: the vector class has norm $`1`, and the
+two spinor classes have norm $`4/4`. -/
 theorem glueMinimum_D_four_of_ne_zero {a : (D 4).glueAlphabet (isSimplyLaced_D 4)} (ha : a ≠ 0) :
     (D 4).glueMinimum (isSimplyLaced_D 4) a = 1 := by
   obtain ⟨b, hb⟩ : ∃ b : ZMod 2 × ZMod 2,
@@ -158,28 +173,28 @@ theorem glueMinimum_D_four_of_ne_zero {a : (D 4).glueAlphabet (isSimplyLaced_D 4
   simp only [hb0, ↓reduceIte]
   split_ifs <;> norm_num
 
-/-- The nonzero labels of `E₆` have shortest norm `4/3`. -/
+/-- The nonzero labels of $`E_6` have shortest norm $`4/3`. -/
 @[simp]
 theorem glueMinimum_E6 (ht : E6.IsSimplyLaced) (a : ZMod 3) :
     E6.glueMinimum ht a = if a = 0 then 0 else 4 / 3 :=
   (rfl)
 
-/-- The nonzero label of `E₇` has shortest norm `3/2`. -/
+/-- The nonzero label of $`E_7` has shortest norm $`3/2`. -/
 @[simp]
 theorem glueMinimum_E7 (ht : E7.IsSimplyLaced) (a : ZMod 2) :
     E7.glueMinimum ht a = if a = 0 then 0 else 3 / 2 :=
   (rfl)
 
-/-- The only label of `E₈` has shortest norm `0`. -/
+/-- The only label of $`E_8` has shortest norm $`0`. -/
 @[simp]
 theorem glueMinimum_E8 (ht : E8.IsSimplyLaced) (a : E8.glueAlphabet ht) :
     E8.glueMinimum ht a = 0 :=
   (rfl)
 
-/-- **The shortest norm of a glue label is attained and minimal.**  For a valid simply-laced
-Dynkin type `t`, `t.glueMinimum ht a` is the least norm of a dual vector of the root lattice in
-the coset `t.glueAlphabetIsometry hv ht a` labelled `a`, and some dual vector of that coset has
-this norm. -/
+/-- *The shortest norm of a glue label is attained and minimal.* For a valid simply-laced Dynkin
+type {lean}`t`, {lean}`t.glueMinimum ht a` is the least norm of a dual vector of the root lattice in
+the coset {lean}`t.glueAlphabetIsometry hv ht a` labelled {lean}`a`, and some dual vector of that
+coset has this norm. -/
 theorem isLeast_glueMinimum (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) :
     IsLeast {q : ℚ | ∃ x : (t.rootLattice ht).dualCarrier,
@@ -219,7 +234,7 @@ theorem isLeast_glueMinimum (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLace
   | F4 => exact absurd ht not_isSimplyLaced_F4
   | G2 => exact absurd ht not_isSimplyLaced_G2
 
-/-- **Shortest norms are nonnegative.** -/
+/-- *Shortest norms are nonnegative.* -/
 theorem glueMinimum_nonneg (t : DynkinType) (ht : t.IsSimplyLaced) (a : t.glueAlphabet ht) :
     0 ≤ t.glueMinimum ht a := by
   cases t with
@@ -245,7 +260,7 @@ theorem glueMinimum_nonneg (t : DynkinType) (ht : t.IsSimplyLaced) (a : t.glueAl
   | F4 => exact absurd ht not_isSimplyLaced_F4
   | G2 => exact absurd ht not_isSimplyLaced_G2
 
-/-- On `Aₙ`, `q(i) = i (n + 1 - i) / (2 (n + 1))` modulo `ℤ`. -/
+/-- On $`A_n`, $`q(i) = i(n + 1 - i) / (2(n + 1))` modulo $`\mathbb{Z}`. -/
 private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_A (n : ℕ)
     (ht : (A n).IsSimplyLaced) (a : (A n).glueAlphabet ht) :
     ((A n).glueAlphabet ht).quadratic a =
@@ -268,8 +283,8 @@ private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_A (n : ℕ)
   field_simp
   linear_combination (-(n : ℚ) - 1) * hc'
 
-/-- On `Dₙ` with `n` even, `q(a) = μ(a) / 2` modulo `ℤ`: the quadratic values of the four classes
-of the Klein four model are `0`, `1/2`, `n/8`, `n/8`. -/
+/-- On $`D_n` with {lean}`n` even, $`q(a) = \mu(a) / 2` modulo $`\mathbb{Z}`: the quadratic values
+of the four classes of the Klein four model are $`0`, $`1/2`, $`n/8`, $`n/8`. -/
 private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_D_of_even (n : ℕ)
     (ht : (D n).IsSimplyLaced) (hn : Even n)
     (a : (D n).glueAlphabet ht) :
@@ -293,8 +308,8 @@ private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_D_of_even (n : ℕ
     congr 1
     ring
 
-/-- On `Dₙ` with `n` odd, `q(a) = μ(a) / 2` modulo `ℤ`: the quadratic values of the four classes
-of the cyclic model are `0`, `n/8`, `1/2`, `n/8`. -/
+/-- On $`D_n` with {lean}`n` odd, $`q(a) = \mu(a) / 2` modulo $`\mathbb{Z}`: the quadratic values of
+the four classes of the cyclic model are $`0`, $`n/8`, $`1/2`, $`n/8`. -/
 private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_D_of_odd (n : ℕ)
     (ht : (D n).IsSimplyLaced) (hn : Odd n)
     (a : (D n).glueAlphabet ht) :
@@ -321,7 +336,7 @@ private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_D_of_odd (n : ℕ)
     congr 1
     ring
 
-/-- On `E₆`, `q(a) = μ(a) / 2` modulo `ℤ`. -/
+/-- On $`E_6`, $`q(a) = \mu(a) / 2` modulo $`\mathbb{Z}`. -/
 private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_E6
     (ht : E6.IsSimplyLaced) (a : E6.glueAlphabet ht) :
     (E6.glueAlphabet ht).quadratic a =
@@ -345,7 +360,7 @@ private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_E6
     congr 1
     norm_num
 
-/-- On `E₇`, `q(a) = μ(a) / 2` modulo `ℤ`. -/
+/-- On $`E_7`, $`q(a) = \mu(a) / 2` modulo $`\mathbb{Z}`. -/
 private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_E7
     (ht : E7.IsSimplyLaced) (a : E7.glueAlphabet ht) :
     (E7.glueAlphabet ht).quadratic a =
@@ -361,10 +376,11 @@ private theorem quadratic_glueAlphabet_eq_glueMinimum_div_two_E7
     congr 1
     norm_num
 
-/-- **Half the shortest norm of a label is its quadratic value**: `q(a) = μ_t(a) / 2 mod ℤ`, for
-every simply-laced type `t`.  In particular a label is quadratically isotropic exactly when its
-shortest norm is an even integer.  When `t` is valid, `μ_t(a)` is the shortest norm of the coset
-named by `a` (`isLeast_glueMinimum`). -/
+/-- *Half the shortest norm of a label is its quadratic value*:
+$`q(a) = \mu_t(a) / 2 \bmod \mathbb{Z}`, for every simply-laced type {lean}`t`. In particular a
+label is quadratically isotropic exactly when its shortest norm is an even integer. When {lean}`t`
+is valid, $`\mu_t(a)` is the shortest norm of the coset named by {lean}`a`
+({name}`isLeast_glueMinimum`). -/
 theorem quadratic_glueAlphabet_eq_glueMinimum_div_two (t : DynkinType) (ht : t.IsSimplyLaced)
     (a : t.glueAlphabet ht) :
     (t.glueAlphabet ht).quadratic a = ((t.glueMinimum ht a / 2 : ℚ) : AddCircle (1 : ℚ)) := by
@@ -386,7 +402,7 @@ theorem quadratic_glueAlphabet_eq_glueMinimum_div_two (t : DynkinType) (ht : t.I
   | F4 => exact absurd ht not_isSimplyLaced_F4
   | G2 => exact absurd ht not_isSimplyLaced_G2
 
-/-- The zero label has shortest norm `0`. -/
+/-- The zero label has shortest norm $`0`. -/
 @[simp]
 theorem glueMinimum_zero (t : DynkinType) (ht : t.IsSimplyLaced) : t.glueMinimum ht 0 = 0 := by
   cases t with
@@ -403,8 +419,8 @@ theorem glueMinimum_zero (t : DynkinType) (ht : t.IsSimplyLaced) : t.glueMinimum
   | F4 => exact absurd ht not_isSimplyLaced_F4
   | G2 => exact absurd ht not_isSimplyLaced_G2
 
-/-- **Only the zero label has shortest norm zero**: the root lattice is positive definite, so the
-only dual vector of norm zero is `0`, which lies in the zero coset. -/
+/-- *Only the zero label has shortest norm zero*: the root lattice is positive definite, so the
+only dual vector of norm zero is $`0`, which lies in the zero coset. -/
 @[simp]
 theorem glueMinimum_eq_zero_iff (t : DynkinType) (hv : t.Valid) (ht : t.IsSimplyLaced)
     {a : t.glueAlphabet ht} : t.glueMinimum ht a = 0 ↔ a = 0 := by
@@ -423,11 +439,12 @@ theorem glueMinimum_eq_zero_iff (t : DynkinType) (hv : t.Valid) (ht : t.IsSimply
 
 /-! ## Shortest norms of printed labels -/
 
-/-- **The shortest norm of the Conway--Sloane label** `a` of a simply-laced Dynkin type, read off
-the printed label: `a (n + 1 - a) / (n + 1)` for `Aₙ`; `0`, `n/4`, `1`, `n/4` for the labels `0`,
-spinor, vector, cospinor of `Dₙ`; and `4/3`, `3/2` for the nonzero labels of `E₆`, `E₇`.  It is
-`glueMinimum` of the class labelled `a` (`glueMinimum_glueLabelEquiv`), as a function of the label
-rather than of the class, so that finite checks on printed glue words evaluate by `decide`. -/
+/-- *The shortest norm of the Conway--Sloane label* $`a` of a simply-laced Dynkin type, read off the
+printed label: $`a(n + 1 - a) / (n + 1)` for $`A_n`; $`0`, $`n/4`, $`1`, $`n/4` for the labels $`0`,
+spinor, vector, cospinor of $`D_n`; and $`4/3`, $`3/2` for the nonzero labels of $`E_6`, $`E_7`. It
+is {name}`glueMinimum` of the class labelled $`a` ({forward}`glueMinimum_glueLabelEquiv`), as a
+function of the label rather than of the class, so that finite checks on printed glue words evaluate
+by {name}`decide`. -/
 @[expose] def glueLabelMinimum : DynkinType → ℕ → ℚ
   | A n, a => (a : ℚ) * (n + 1 - a) / (n + 1)
   | D n, a => if a = 0 then 0 else if a = 2 then 1 else (n : ℚ) / 4
@@ -435,34 +452,34 @@ rather than of the class, so that finite checks on printed glue words evaluate b
   | E7, a => if a = 0 then 0 else 3 / 2
   | _, _ => 0
 
-/-- The label `a` of `Aₙ` has shortest norm `a (n + 1 - a) / (n + 1)`. -/
+/-- The label {lean}`a` of $`A_n` has shortest norm $`a(n + 1 - a) / (n + 1)`. -/
 @[simp]
 theorem glueLabelMinimum_A (n a : ℕ) :
     (A n).glueLabelMinimum a = (a : ℚ) * (n + 1 - a) / (n + 1) :=
   (rfl)
 
-/-- The vector label `2` of `Dₙ` has shortest norm `1`, and the spinor labels `n / 4`. -/
+/-- The vector label $`2` of $`D_n` has shortest norm $`1`, and the spinor labels $`n / 4`. -/
 @[simp]
 theorem glueLabelMinimum_D (n a : ℕ) :
     (D n).glueLabelMinimum a = if a = 0 then 0 else if a = 2 then 1 else (n : ℚ) / 4 :=
   (rfl)
 
-/-- The nonzero labels of `E₆` have shortest norm `4/3`. -/
+/-- The nonzero labels of $`E_6` have shortest norm $`4/3`. -/
 @[simp]
 theorem glueLabelMinimum_E6 (a : ℕ) : E6.glueLabelMinimum a = if a = 0 then 0 else 4 / 3 :=
   (rfl)
 
-/-- The nonzero label of `E₇` has shortest norm `3/2`. -/
+/-- The nonzero label of $`E_7` has shortest norm $`3/2`. -/
 @[simp]
 theorem glueLabelMinimum_E7 (a : ℕ) : E7.glueLabelMinimum a = if a = 0 then 0 else 3 / 2 :=
   (rfl)
 
-/-- The only label of `E₈` has shortest norm `0`. -/
+/-- The only label of $`E_8` has shortest norm $`0`. -/
 @[simp]
 theorem glueLabelMinimum_E8 (a : ℕ) : E8.glueLabelMinimum a = 0 :=
   (rfl)
 
-/-- **The shortest norm of the class of a label is the shortest norm of the printed label.** -/
+/-- *The shortest norm of the class of a label is the shortest norm of the printed label.* -/
 @[simp]
 theorem glueMinimum_glueLabelEquiv (t : DynkinType) (ht : t.IsSimplyLaced)
     (a : Fin t.glueLabelCount) :
@@ -501,11 +518,11 @@ universe v
 variable {ι : Type v} [Fintype ι] (t : ι → DynkinType) (hv : ∀ i, (t i).Valid)
   (ht : ∀ i, (t i).IsSimplyLaced)
 
-/-- **The shortest norm of a glue word is the sum of the shortest norms of its labels.**  For a
-finite family `t` of valid simply-laced components and a glue word `w`,
-`μ(w) = ∑ i, μ_(t i)(w_i)` is the least norm of a dual vector of the orthogonal sum of the root
-lattices in the coset `glueWordIsometry t ht hv w` named by `w`, and some dual vector of that coset
-has this norm. -/
+/-- *The shortest norm of a glue word is the sum of the shortest norms of its labels.* For a finite
+family {lean}`t` of valid simply-laced components and a glue word {lean}`w`,
+$`\mu(w) = \sum_i \mu_{t(i)}(w_i)` is the least norm of a dual vector of the orthogonal sum of the
+root lattices in the coset {lean}`glueWordIsometry t ht hv w` named by {lean}`w`, and some dual
+vector of that coset has this norm. -/
 theorem isLeast_sum_glueMinimum (w : ∀ i, (t i).glueAlphabet (ht i)) :
     IsLeast {q : ℚ | ∃ x : (pi fun i ↦ (t i).rootLattice (ht i)).dualCarrier,
       Submodule.Quotient.mk x = glueWordIsometry t ht hv w ∧
@@ -517,11 +534,11 @@ theorem isLeast_sum_glueMinimum (w : ∀ i, (t i).glueAlphabet (ht i)) :
   rw [hw]
   exact isLeast_form_self_pi _ fun i ↦ (t i).isLeast_glueMinimum (hv i) (ht i) (w i)
 
-/-- **Half the shortest norm of a glue word is its quadratic value**:
-`q(w) = μ(w) / 2 mod ℤ`, for every family of simply-laced types.  In particular a glue word is
-quadratically isotropic exactly when the sum of the shortest norms of its labels is an even
-integer.  When the types are valid, `μ(w)` is the shortest norm of the coset named by `w`
-(`isLeast_sum_glueMinimum`). -/
+/-- *Half the shortest norm of a glue word is its quadratic value*:
+$`q(w) = \mu(w) / 2 \bmod \mathbb{Z}`, for every family of simply-laced types. In particular a glue
+word is quadratically isotropic exactly when the sum of the shortest norms of its labels is an even
+integer. When the types are valid, $`\mu(w)` is the shortest norm of the coset named by {lean}`w`
+({name}`isLeast_sum_glueMinimum`). -/
 theorem quadratic_pi_glueAlphabet_eq_sum_glueMinimum_div_two
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
     (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).quadratic w =
@@ -534,15 +551,15 @@ theorem quadratic_pi_glueAlphabet_eq_sum_glueMinimum_div_two
     quadratic_glueAlphabet_eq_glueMinimum_div_two (t i) (ht i) (w i)
 
 include hv in
-/-- **Only the zero glue word has shortest norm zero.** -/
+/-- *Only the zero glue word has shortest norm zero.* -/
 @[simp]
 theorem sum_glueMinimum_eq_zero_iff {w : ∀ i, (t i).glueAlphabet (ht i)} :
     ∑ i, (t i).glueMinimum (ht i) (w i) = 0 ↔ w = 0 := by
   rw [Finset.sum_eq_zero_iff_of_nonneg fun i _ ↦ (t i).glueMinimum_nonneg (ht i) (w i), funext_iff]
   simp only [Finset.mem_univ, true_imp_iff, glueMinimum_eq_zero_iff _ (hv _), Pi.zero_apply]
 
-/-- **The shortest norm of an `A₂` glue word is two thirds of its Hamming weight**: the coset of
-a nonzero label of the `A₂` alphabet `ℤ/3` has shortest norm `2/3`. -/
+/-- *The shortest norm of an $`A_2` glue word is two thirds of its Hamming weight*: the coset of
+a nonzero label of the $`A_2` alphabet $`\mathbb{Z}/3` has shortest norm $`2/3`. -/
 theorem sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm (ht : (A 2).IsSimplyLaced)
     (w : ι → ZMod 3) :
     ∑ i, (A 2).glueMinimum ht (w i) = 2 / 3 * hammingNorm w := by
@@ -559,8 +576,8 @@ theorem sum_glueMinimum_A_two_eq_two_div_three_mul_hammingNorm (ht : (A 2).IsSim
 
 end GlueWord
 
-/-- **The shortest norm of a word in copies of the `A₁` glue alphabet is half its Hamming
-weight**: the nonzero label of `A₁` has shortest norm `1/2`. -/
+/-- *The shortest norm of a word in copies of the $`A_1` glue alphabet is half its Hamming
+weight*: the nonzero label of $`A_1` has shortest norm $`1/2`. -/
 theorem sum_glueMinimum_A_one_eq_hammingNorm_div_two {ι : Type*} [Fintype ι]
     (w : ι → (A 1).glueAlphabet (isSimplyLaced_A 1)) :
     ∑ j, (A 1).glueMinimum (isSimplyLaced_A 1) (w j) =
@@ -582,9 +599,9 @@ theorem glueMinimum_ofEq {t s : DynkinType} (h : t = s) (ht : t.IsSimplyLaced)
   subst h
   simp
 
-/-- **Shortest norms are unchanged by passing to an equal family of components**: if the
-components `s k` are the components `t (σ k)` for an equivalence `σ : κ ≃ ι`, a glue word and its
-image under `piGlueAlphabetCongr` have the same shortest norm `μ(w)`. -/
+/-- *Shortest norms are unchanged by passing to an equal family of components*: if the components
+$`s(k)` are the components $`t(\sigma(k))` for an equivalence $`\sigma : \kappa \simeq \iota`, a
+glue word and its image under {name}`piGlueAlphabetCongr` have the same shortest norm $`\mu(w)`. -/
 theorem sum_glueMinimum_piGlueAlphabetCongr {ι κ : Type*} [Fintype ι] [Fintype κ]
     (t : ι → DynkinType) (ht : ∀ i, (t i).IsSimplyLaced) {s : κ → DynkinType}
     (hs : ∀ k, (s k).IsSimplyLaced) (σ : κ ≃ ι) (h : ∀ k, t (σ k) = s k)

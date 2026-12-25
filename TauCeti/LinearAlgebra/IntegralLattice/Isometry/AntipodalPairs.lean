@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.IntegralLattice.AntipodalPairs.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
 import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # The isometry action on antipodal pairs
 

@@ -10,25 +10,27 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Height in a freely generated additive cone
 
-For a family `v` independent over `ℕ`, its `ℕ`-span is a free additive cone. Its height is the
-sum of its unique nonnegative coordinates. Height is additive, vanishes only at zero, and
-has finite sublevel sets when the family is finite. In an additive group the cone is pointed,
-and translating its bounded-height pieces gives finite lower intervals.
+For a family $`v` independent over $`\mathbb{N}`, its $`\mathbb{N}`-span is a free additive cone.
+Its height is the sum of its unique nonnegative coordinates. Height is additive, vanishes only at
+zero, and has finite sublevel sets when the family is finite. In an additive group the cone is
+pointed, and translating its bounded-height pieces gives finite lower intervals.
 
 The final result proves finiteness of the pairs of weights in two translated negative cones
 with a prescribed sum. This is the local finiteness needed to convolve cone-supported series.
 No positive-definite form or nonsingular Cartan matrix is needed: for simple roots one uses
 independence in the full weight space, not independence after restriction to the coroot span.
 
-The construction uses `LinearIndependent.repr` and `Finsupp.degree`; bounded-height finiteness
-is transported from `Finsupp.finite_of_degree_le`.
+The construction uses {name}`LinearIndependent.repr` and {name}`Finsupp.degree`; bounded-height
+finiteness is transported from {name}`Finsupp.finite_of_degree_le`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§1.1 and 9.1,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§1.1 and 9.1,
   for the positive root cone and the order on weights.
 -/
 
@@ -109,8 +111,8 @@ section Group
 
 variable [AddCommGroup M] {v : ι → M}
 
-/-- The nonnegative span of an independent family is pointed: if both `x` and `-x` belong
-to it, then `x = 0`. -/
+/-- The nonnegative span of an independent family is pointed: if both {lean}`x` and $`-x` belong
+to it, then $`x = 0`. -/
 theorem eq_zero_of_mem_natSpan_of_neg_mem (hv : LinearIndependent ℕ v) {x : M}
     (hx : x ∈ Submodule.span ℕ (Set.range v))
     (hnx : -x ∈ Submodule.span ℕ (Set.range v)) : x = 0 := by

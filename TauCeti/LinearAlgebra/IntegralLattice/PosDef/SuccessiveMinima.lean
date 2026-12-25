@@ -9,29 +9,33 @@ public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Localization.Module
 import Mathlib.Order.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima of integral lattices
 
 The successive minima are squared norms, rather than lengths. With indices starting at zero,
-`L.successiveMinimum i` is the least natural bound containing `i + 1` linearly independent
-lattice vectors. Indices lie in `Fin (Module.finrank ℤ L)`, so there are no successive minima
-in rank zero. Linear independence is over `ℤ`, equivalently over `ℚ` after embedding in the
-ambient rational space.
+{forward}`TauCeti.IntegralLattice.successiveMinimum` of $`L` at index $`i` is the least natural
+bound containing $`i + 1` linearly independent lattice vectors. Indices lie in
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{Z}}(L))`, so there are no successive minima in
+rank zero. Linear independence is over $`\mathbb{Z}`, equivalently over $`\mathbb{Q}` after
+embedding in the ambient rational space.
 
 The construction is defined for every integral lattice. For positive semidefinite lattices each
 successive minimum is represented by a nonzero vector, the first is the ordinary minimum,
 and an independent family attains all values simultaneously. The sequence is nondecreasing.
 For positive definite lattices the values are positive. The characterization by independent bounded
 vectors is intended for estimates and reduction theory;
-it does not assert that those vectors form an integral basis. A vector independent of `i` vectors
-whose norms are bounded by the first `i` successive minima has norm at least the next one; this is
+it does not assert that those vectors form an integral basis. A vector independent of $`i` vectors
+whose norms are bounded by the first $`i` successive minima has norm at least the next one; this is
 the lattice-theoretic input to Minkowski's second theorem.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Chapter VIII.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 2.
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Chapter VIII.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 2.
 -/
 
 public section
@@ -42,8 +46,8 @@ universe u v
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 variable {W : Type v} [AddCommGroup W] [Module ℚ W]
 
-/-- The `(i + 1)`-st successive minimum, measured as an integral squared norm. It is the least
-natural bound containing `i + 1` independent lattice vectors. -/
+/-- The $`(i + 1)`-st successive minimum, measured as an integral squared norm. It is the least
+natural bound containing $`i + 1` independent lattice vectors. -/
 noncomputable def successiveMinimum (L : IntegralLattice V)
     (i : Fin (Module.finrank ℤ L)) : ℕ :=
   sInf {c : ℕ | ∃ x : Fin (i.val + 1) → L,
@@ -140,10 +144,11 @@ theorem exists_integralNorm_le_successiveMinimum_not_mem_span (L : IntegralLatti
   simp only [Fintype.card_fin] at hlo
   omega
 
-/-- In a positive semidefinite lattice, let `x₀, …, x_{i-1}` be lattice vectors of norms at most
-the corresponding successive minima. Every vector `z` for which `x₀, …, x_{i-1}, z` are linearly
-independent has norm at least the next successive minimum `λᵢ`. For a family attaining the
-successive minima, this bounds below every vector outside the span of its first `i` members. -/
+/-- In a positive semidefinite lattice, let $`x_0, \ldots, x_{i-1}` be lattice vectors of norms at
+most the corresponding successive minima. Every vector {lean}`z` for which
+$`x_0, \ldots, x_{i-1}, z` are linearly independent has norm at least the next successive minimum
+$`\lambda_i`. For a family attaining the successive minima, this bounds below every vector outside
+the span of its first {lean}`i` members. -/
 theorem IsPosSemidef.successiveMinimum_le_integralNorm_of_linearIndependent (hL : L.IsPosSemidef)
     (i : Fin (Module.finrank ℤ L)) {x : Fin i.val → L}
     (hx : ∀ j, L.integralNorm (x j) ≤ L.successiveMinimum (Fin.castLE i.isLt.le j)) {z : L}
@@ -181,10 +186,10 @@ theorem IsPosSemidef.successiveMinimum_le_integralNorm_of_linearIndependent (hL 
   have := Int.toNat_of_nonneg (hL.integralNorm_nonneg z)
   omega
 
-/-- Greedy step: if `x` is a family of `m` independent lattice vectors, each of norm at most that
-of every vector outside their rational span, then some `w` extends it so that `Fin.snoc x w` is
-independent, `w` attains the `m`-th successive minimum, and the extended family keeps the same
-invariant. -/
+/-- Greedy step: if {lean}`x` is a family of {lean}`m` independent lattice vectors, each of norm at
+most that of every vector outside their rational span, then some $`w` extends it so that
+{forward_lean}`Fin.snoc x w` is independent, $`w` attains the {lean}`m`-th successive minimum, and
+the extended family keeps the same invariant. -/
 private theorem IsPosSemidef.exists_snoc_integralNorm_eq_successiveMinimum
     (hL : L.IsPosSemidef) {m : ℕ} (hm : m < Module.finrank ℤ L) (x : Fin m → L)
     (hx : LinearIndependent ℤ x)
@@ -229,8 +234,8 @@ private theorem IsPosSemidef.exists_snoc_integralNorm_eq_successiveMinimum
   have hyS : (y : V) ∉ S := fun h ↦ hy (hsub h)
   exact Fin.lastCases (by simpa using hleast y hyS) (fun k ↦ by simpa using hmin y hyS k) j
 
-/-- Greedy construction of `m` independent vectors realising the first `m` successive minima,
-each at most every vector outside the span of the chosen ones. -/
+/-- Greedy construction of {lean}`m` independent vectors realising the first {lean}`m` successive
+minima, each at most every vector outside the span of the chosen ones. -/
 theorem IsPosSemidef.exists_linearIndependent_fin_integralNorm_eq_successiveMinimum_of_le
     (hL : L.IsPosSemidef) (m : ℕ)
     (hm : m ≤ Module.finrank ℤ L) :

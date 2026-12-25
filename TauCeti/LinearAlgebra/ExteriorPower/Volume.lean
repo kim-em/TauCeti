@@ -15,19 +15,22 @@ set_option doc.verso true
 /-!
 # The volume of a sesquilinear form
 
-Let $`M` be a module over a commutative ring $`R`, `σ : R →+* R` a ring endomorphism and
-`B : M →ₛₗ[σ] M →ₗ[R] R` a $`\sigma`-sesquilinear form, conjugate-linear in its first argument. A
-trivialisation `d : ⋀[R]^n M ≃ₗ[R] R` of the degree-$`n` exterior power singles out the vector
-`w = d.symm 1`, and the _volume_ of $`B` relative to $`d` is the value of the induced Gram form
-`B.sesqExteriorPower n` at $`(w, w)`:
+Let $`M` be a module over a commutative ring $`R`, $`\sigma` a ring endomorphism and $`B` a
+$`\sigma`-sesquilinear form, conjugate-linear in its first argument. A trivialisation
+$`d \colon {\bigwedge}^n_R M \simeq_R R` (an $`R`-linear equivalence) of the degree-$`n` exterior
+power singles out the vector $`w = d^{-1}(1)`, and the _volume_ of $`B` relative to $`d` is the
+value of the induced Gram form {name}`LinearMap.sesqExteriorPower` of $`B` in degree $`n` at
+$`(w, w)`:
 
-  `B.sesqVolume d = B.sesqExteriorPower n w w`.
+  {forward_lean (ns := LinearMap)}`∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {σ : R →+* R} {n : ℕ} (B : M →ₛₗ[σ] M →ₗ[R] R) (d : ⋀[R]^n M ≃ₗ[R] R), let w := d.symm 1; B.sesqVolume d = B.sesqExteriorPower n w w`.
 
-Since every vector of `⋀[R]^n M` is the multiple $`d x \cdot w`, the volume determines the induced
-form on that line: `B.sesqExteriorPower n x y = σ (d x) * d y * B.sesqVolume d`. Evaluated on
-exterior products of families this gives, for every pair of families $`v, v'` of $`n` vectors,
+Since every vector of $`{\bigwedge}^n_R M` is the multiple $`d x \cdot w`, the volume determines the
+induced form on that line:
+{forward_lean (ns := LinearMap)}`∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {σ : R →+* R} {n : ℕ} (B : M →ₛₗ[σ] M →ₗ[R] R) (d : ⋀[R]^n M ≃ₗ[R] R) (x y : ⋀[R]^n M), B.sesqExteriorPower n x y = σ (d x) * d y * B.sesqVolume d`.
+Evaluated on exterior products of families this gives, for every pair of families $`v, v'` of $`n`
+vectors,
 
-  `σ (d (v₀ ∧ ⋯)) * d (v'₀ ∧ ⋯) * B.sesqVolume d = det (B (v i) (v' j))`,
+  $`\sigma(d(v_0 \wedge \cdots)) \cdot d(v'_0 \wedge \cdots) \cdot \operatorname{vol}(B, d) = \det(B(v_i, v'_j))`,
 
 so for a basis $`b` indexed by {forward_lean}`Fin n`, with
 $`c = d (b_0 \land \cdots \land b_{n-1})`, the volume is the Gram determinant divided by the norm
@@ -38,8 +41,8 @@ Hermitian form has a volume fixed by $`\sigma`.
 
 This is the volume $`\operatorname{vol}(H, d_U)` of Ichino–Prasanna. For a Hermitian form on a
 four-dimensional space over a quadratic extension $`E`, it is the parameter $`J` of the quaternion
-algebra `E ⊕ Ej`, $`j^2 = J`, that acts on the second exterior power through the conjugate-linear
-exterior operator.
+algebra $`E \oplus Ej`, $`j^2 = J`, that acts on the second exterior power through the
+conjugate-linear exterior operator.
 
 ## Main definitions
 
@@ -65,7 +68,8 @@ exterior operator.
   form by $`c` multiplies it by $`c^n`.
 * {forward}`LinearMap.apply_det_mul_det_of_similitude`: *the determinant norm identity*: a
   similitude $`g` with multiplier $`\nu` of a form whose volume is right regular has
-  `σ (det g) * det g = ν ^ finrank R M • 1`. The multiplier may come from any monoid acting on $`R`.
+  $`\sigma(\det g) \cdot \det g = \nu^{\operatorname{finrank}_R M} \cdot 1`. The multiplier may come
+  from any monoid acting on $`R`.
 * {forward}`LinearMap.isUnit_sesqVolume_iff`, {forward}`LinearMap.sesqVolume_ne_zero_iff`: the
   volume is invertible exactly when the Gram matrix of a basis is.
 * {forward}`LinearMap.IsSymm.apply_sesqVolume`: the volume of a Hermitian form is fixed by
@@ -153,7 +157,7 @@ theorem mul_sesqVolume_of_apply_eq_mul (B : M →ₛₗ[σ] M →ₗ[R] R) {d d'
 
 /-- *The diagonal formula.* For a basis {lean}`b` indexed by {lean}`Fin n` and orthogonal for
 {lean}`B`, with $`c = d (b_0 \land \cdots \land b_{n-1})`, the product of the diagonal values is
-`σ c * c * B.sesqVolume d`. -/
+$`\sigma(c) \cdot c \cdot \operatorname{vol}(B, d)`. -/
 theorem mul_sesqVolume_eq_prod (B : M →ₛₗ[σ] M →ₗ[R] R) (d : ⋀[R]^n M ≃ₗ[R] R)
     {b : Module.Basis (Fin n) R M} (hb : B.IsOrthoᵢ b) :
     σ (d (ιMulti R n b)) * d (ιMulti R n b) * B.sesqVolume d = ∏ i, B (b i) (b i) := by
@@ -204,8 +208,8 @@ theorem sesqVolume_smul (c : R) (B : M →ₛₗ[σ] M →ₗ[R] R) (d : ⋀[R]^
 
 /-- *The determinant of a similitude times the volume.* If an endomorphism {lean}`g` of a finite
 free module scales {lean}`B` by {lean}`ν`, that is $`B(g(x), g(y)) = \nu \cdot B(x, y)`, then
-`σ (det g) * det g * vol(B) = ν ^ finrank R M * vol(B)` for every trivialisation of the top exterior
-power. No nondegeneracy of {lean}`B` is needed. -/
+$`\sigma(\det g) \cdot \det g \cdot \operatorname{vol}(B) = \nu^{\operatorname{finrank}_R M} \cdot \operatorname{vol}(B)`
+for every trivialisation of the top exterior power. No nondegeneracy of {lean}`B` is needed. -/
 theorem apply_det_mul_det_mul_sesqVolume_of_apply_eq_mul [Module.Free R M]
     {B : M →ₛₗ[σ] M →ₗ[R] R} {g : M →ₗ[R] M} {ν : R} (hg : ∀ x y, B (g x) (g y) = ν * B x y)
     (d : ⋀[R]^(Module.finrank R M) M ≃ₗ[R] R) :
@@ -218,12 +222,13 @@ theorem apply_det_mul_det_mul_sesqVolume_of_apply_eq_mul [Module.Free R M]
   ring
 
 /-- *The determinant norm identity for similitudes.* If an endomorphism {lean}`f` of a finite free
-module scales {lean}`H` by {lean}`ν`, that is `H (f x) (f y) = ν • H x y`, and the volume of
-{lean}`H` is right regular, then `σ (det f) * det f = ν ^ finrank R M • 1`. Over a field the
+module scales {lean}`H` by {lean}`ν`, that is {lean}`∀ x y, H (f x) (f y) = ν • H x y`, and the
+volume of {lean}`H` is right regular, then
+{lean}`σ (LinearMap.det f) * LinearMap.det f = ν ^ Module.finrank R M • (1 : R)`. Over a field the
 hypothesis says that the Gram matrix of {lean}`H` in a basis is invertible
 ({name}`LinearMap.sesqVolume_ne_zero_iff`); for a Hermitian form over a quadratic extension $`E/F`
-with Galois involution {lean}`σ`, this is `N_{E/F} (det f) = ν ^ finrank E M`. The multiplier may
-come from any monoid acting on {lean}`R`. -/
+with Galois involution {lean}`σ`, this is $`N_{E/F}(\det f) = \nu^{\operatorname{finrank}_E M}`. The
+multiplier may come from any monoid acting on {lean}`R`. -/
 theorem apply_det_mul_det_of_similitude [Module.Free R M] {H : M →ₛₗ[σ] M →ₗ[R] R}
     {vol : ⋀[R]^(Module.finrank R M) M ≃ₗ[R] R} (hvol : IsRightRegular (H.sesqVolume vol))
     {S : Type*} [Monoid S] [DistribMulAction S R] [IsScalarTower S R R]
@@ -252,8 +257,8 @@ theorem sesqVolume_eq_det_div (B : V →ₛₗ[σ] V →ₗ[K] K) (d : ⋀[K]^n 
     mul_div_cancel_left₀ _ (mul_ne_zero ((map_ne_zero σ).mpr hc) hc)]
 
 /-- *The diagonal formula over a field.* For a basis {lean}`b` indexed by {lean}`Fin n` and
-orthogonal for {lean}`B`, the volume is `(∏ i, B (b i) (b i)) / (σ c * c)` with
-$`c = d (b_0 \land \cdots \land b_{n-1})`. -/
+orthogonal for {lean}`B`, the volume is $`\left(\prod_i B(b(i), b(i))\right) / (\sigma(c) \cdot c)`
+with $`c = d (b_0 \land \cdots \land b_{n-1})`. -/
 theorem sesqVolume_eq_prod_div (B : V →ₛₗ[σ] V →ₗ[K] K) (d : ⋀[K]^n V ≃ₗ[K] K)
     {b : Module.Basis (Fin n) K V} (hb : B.IsOrthoᵢ b) :
     B.sesqVolume d = (∏ i, B (b i) (b i)) / (σ (d (ιMulti K n b)) * d (ιMulti K n b)) := by

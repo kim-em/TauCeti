@@ -10,19 +10,24 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.Polynomial.Module.AEval
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar restriction of polynomial evaluation modules of square matrices
 
-For a finite field extension `k₀ ⊆ k'` and a square matrix `M : Matrix n n k₀`, restricting scalars
-of the `k'[X]`-module `Module.AEval' (M.map (algebraMap k₀ k')).mulVecLin` to `k₀[X]` yields
-`Module.finrank k₀ k'` copies of `Module.AEval' M.mulVecLin`
-(`Matrix.nonempty_aeval_map_linearEquiv_fun`).
+For a finite field extension $`k_0 \subseteq k'` and a square matrix $`M` over $`k_0` (indexed by
+$`n`), restricting scalars of the $`k'[X]`-module {name}`Module.AEval'` of the
+{name}`Matrix.mulVecLin` of the {name}`Matrix.map` of $`M` along {name}`algebraMap` $`k_0 \to k'`
+to $`k_0[X]` yields $`[k' : k_0]` ({name}`Module.finrank`) copies of
+{name}`Module.AEval'` of the {name}`Matrix.mulVecLin` of $`M`
+({forward}`Matrix.nonempty_aeval_map_linearEquiv_fun`).
 
 ## Main results
 
-* `Matrix.nonempty_aeval_map_linearEquiv_fun`: scalar restriction of `Module.AEval'` of a mapped
-  square matrix decomposes into `[k' : k₀]` copies of the base evaluation module.
+* {forward}`Matrix.nonempty_aeval_map_linearEquiv_fun`: scalar restriction of {name}`Module.AEval'`
+  of a mapped square matrix decomposes into $`[k' : k_0]` copies of the base evaluation module.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace Matrix
 variable {k₀ k' n : Type*} [Field k₀] [Field k'] [Algebra k₀ k'] [Module.Finite k₀ k']
   [Fintype n]
 
-/-- Restricting scalars of the polynomial evaluation module of `M.map (algebraMap k₀ k')` from
-`k'[X]` to `k₀[X]` yields `Module.finrank k₀ k'` copies of `AEval' M.mulVecLin`. -/
+/-- Restricting scalars of the polynomial evaluation module of {lean}`M.map (algebraMap k₀ k')` from
+$`k'[X]` to $`k_0[X]` yields {lean}`Module.finrank k₀ k'` copies of {lean}`AEval' M.mulVecLin`. -/
 theorem nonempty_aeval_map_linearEquiv_fun (M : Matrix n n k₀) :
     Nonempty (AEval' ((M.map (algebraMap k₀ k')).mulVecLin.restrictScalars k₀)
       ≃ₗ[k₀[X]] (Fin (Module.finrank k₀ k') → AEval' M.mulVecLin)) := by

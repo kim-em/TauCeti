@@ -12,17 +12,20 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Refinement
 import TauCeti.LinearAlgebra.FiniteBilinearModule.UnitSquare
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
 import TauCeti.NumberTheory.LegendreSymbol.SquareClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of odd cyclic quadratic modules
 
-Every finite quadratic module whose underlying group is cyclic of odd order is isometric to
-an `oddCyclic` module. For a nondegenerate module, the coefficient is prime to its order.
-Two such cyclic forms are isometric exactly when their coefficients differ by a unit square
-modulo the order. Both the presentation and the coefficient criterion apply to degenerate
-forms and to the trivial group.
-At an odd prime power `p^e`, coefficients prime to `p` with the same Legendre symbol therefore
-give isometric generators, since their product is then a square modulo `p^e`.
+Every finite quadratic module whose underlying group is cyclic of odd order is isometric to an
+{forward_lean (ns := TauCeti.FiniteQuadraticModule)}`oddCyclic` module. For a nondegenerate module,
+the coefficient is prime to its order. Two such cyclic forms are isometric exactly when their
+coefficients differ by a unit square modulo the order. Both the presentation and the coefficient
+criterion apply to degenerate forms and to the trivial group. At an odd prime power $`p^e`,
+coefficients prime to $`p` with the same Legendre symbol therefore give isometric generators, since
+their product is then a square modulo $`p^e`.
 
 These results identify the cyclic constituents of odd-primary discriminant forms and their
 change-of-generator relation. They do not assert an orthogonal decomposition of a general
@@ -30,9 +33,9 @@ odd-primary module.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Propositions 1.8.1 and 1.8.2.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -79,7 +82,7 @@ theorem exists_oddCyclic_isometry (A : FiniteQuadraticModule) [IsAddCyclic A]
 
 /-- Two odd cyclic quadratic modules of the same order are isometric exactly when their
 coefficients differ by a unit square modulo that order. No nondegeneracy hypothesis is needed;
-the criterion includes the trivial group `ZMod 1`. -/
+the criterion includes the trivial group {lean}`ZMod 1`. -/
 @[simp]
 theorem nonempty_isometry_oddCyclic_iff (m : ℕ) (hm : Odd m) (θ η : ℤ) :
     Nonempty (Isometry (oddCyclic m hm θ) (oddCyclic m hm η)) ↔
@@ -89,15 +92,15 @@ theorem nonempty_isometry_oddCyclic_iff (m : ℕ) (hm : Odd m) (θ η : ℤ) :
       (AddEquiv.refl _) (AddEquiv.refl _) _ _
       (oddCyclic_pairing m hm θ) (oddCyclic_pairing m hm η))
 
-/-- Two odd cyclic generators of order `p^0 = 1` are isometric: both are trivial. -/
+/-- Two odd cyclic generators of order $`p^0 = 1` are isometric: both are trivial. -/
 theorem nonempty_isometry_oddCyclic_of_eq_zero {p : ℕ} (hp : Odd p) {e : ℕ} (he : e = 0)
     (a b : ℤ) : Nonempty (Isometry (oddCyclic (p ^ e) hp.pow a) (oddCyclic (p ^ e) hp.pow b)) := by
   subst he
   have : Subsingleton (ZMod (p ^ 0)) := by rw [pow_zero]; infer_instance
   exact (nonempty_isometry_oddCyclic_iff _ _ a b).2 ⟨1, Subsingleton.elim _ _⟩
 
-/-- Odd cyclic generators `q_a^{(p)}(p^e)` and `q_b^{(p)}(p^e)` with the same Legendre symbol are
-isometric: `ab` is then a square modulo `p^e`. -/
+/-- Odd cyclic generators $`q_a^{(p)}(p^e)` and $`q_b^{(p)}(p^e)` with the same Legendre symbol are
+isometric: $`ab` is then a square modulo $`p^e`. -/
 theorem nonempty_isometry_oddCyclic_of_legendreSym_eq {p : ℕ} [Fact p.Prime] (hp : Odd p) (e : ℕ)
     {a b : ℤ} (ha : IsCoprime (p : ℤ) a) (h : legendreSym p a = legendreSym p b) :
     Nonempty (Isometry (oddCyclic (p ^ e) hp.pow a) (oddCyclic (p ^ e) hp.pow b)) := by

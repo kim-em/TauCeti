@@ -6,54 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearPMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on partial linear maps
 
-General lemmas on `LinearPMap` that Mathlib does not provide.
+General lemmas on {name}`LinearPMap` that Mathlib does not provide.
 
 ## Main results
 
-* `LinearPMap.comp_domain` and `LinearPMap.comp_apply`: the source domain and action of
-  admitted semilinear composition.
+* {forward}`LinearPMap.comp_domain` and {forward}`LinearPMap.comp_apply`: the source domain and
+  action of admitted semilinear composition.
 
-* `LinearPMap.apply_smul_sub`: a partial semilinear map is semilinear on its domain.
+* {forward}`LinearPMap.apply_smul_sub`: a partial semilinear map is semilinear on its domain.
 
-* `LinearPMap.congr_fun`: the value-level part of `LinearPMap.ext_iff`, with the two domain
-  memberships as explicit arguments.
-* `LinearPMap.neg_smul` and `LinearPMap.smul_neg`: a negation moves through a scalar multiple.
-* `LinearPMap.apply_eq_neg_smul_of_anticommute`: a linear map preserving `A.domain` and
-  anticommuting with `A` negates eigenvalues on eigenvectors.
-* `LinearPMap.eq_of_le_of_smul_sub_surjective_of_injective`: an extension `B` of `A` equals `A`
-  when `lambda • I - A` is surjective and `lambda • I - B` is injective.
-* `LinearPMap.vadd_eq_add_toPMap_top`: `T +ᵥ A` is the sum `A + T.toPMap ⊤`.
-* `LinearPMap.exists_eq_add_smul_supSpanSingleton`: every vector of the domain of
-  `f.supSpanSingleton x y hx` is `s + c • x` with `s` in the domain of `f`, sent to `f s + σ c • y`.
-* `LinearPMap.supSpanSingleton_injective`: extending an injective partial map by `x ↦ y` with `y`
-  outside its range keeps it injective.
-* `LinearPMap.mem_ker_iff_mem_graph`: the kernel consists of the vectors `x` with `(x, 0)` in the
-  graph.
-* `Submodule.toLinearPMap_apply_eq_zero_of_not_forall`: a submodule that fails the graph
+* {forward}`LinearPMap.congr_fun`: the value-level part of {name}`LinearPMap.ext_iff`, with the two
+  domain memberships as explicit arguments.
+* {forward}`LinearPMap.neg_smul` and {forward}`LinearPMap.smul_neg`: a negation moves through a
+  scalar multiple.
+* {forward}`LinearPMap.apply_eq_neg_smul_of_anticommute`: a linear map preserving the domain of $`A`
+  and anticommuting with $`A` negates eigenvalues on eigenvectors.
+* {forward}`LinearPMap.eq_of_le_of_smul_sub_surjective_of_injective`: an extension $`B` of $`A`
+  equals $`A` when $`\lambda \cdot I - A` is surjective and $`\lambda \cdot I - B` is injective.
+* {forward}`LinearPMap.vadd_eq_add_toPMap_top`: $`T +_v A` is the sum $`A` plus
+  {name}`LinearMap.toPMap` applied to $`T` and $`\top`.
+* {forward}`LinearPMap.exists_eq_add_smul_supSpanSingleton`: every vector of the domain of
+  {name}`LinearPMap.supSpanSingleton` applied to $`f`, $`x`, $`y` and $`hx` (written
+  f.supSpanSingleton x y hx) is $`s + c \cdot x` with $`s` in the domain of $`f`, sent to
+  $`f s + \sigma c \cdot y`.
+* {forward}`LinearPMap.supSpanSingleton_injective`: extending an injective partial map by
+  $`x \mapsto y` with $`y` outside its range keeps it injective.
+* {forward}`LinearPMap.mem_ker_iff_mem_graph`: the kernel consists of the vectors $`x` with
+  $`(x, 0)` in the graph.
+* {forward}`Submodule.toLinearPMap_apply_eq_zero_of_not_forall`: a submodule that fails the graph
   criterion yields the zero map on its first projection.
-* `LinearPMap.inverse_apply_eq_zero_of_ker_ne_bot`: for a noninjective map, the graph inverse
-  is zero on its domain.
-* `LinearPMap.exists_apply_eq_iff_mem_graph`: `x` lies in the domain with value `y` exactly when
-  `(x, y)` lies in the graph.
-* `LinearPMap.exists_apply_eq_of_sub_mem_ker`: a vector differing from a vector of the domain by an
-  element of the kernel lies in the domain, with the same value.
-* `LinearPMap.mem_graph_add_iff`: the graph of a sum `f + g`, defined on the intersection of the
-  domains.
-* `LinearPMap.apply_mem_domain_of_anticommute`, `LinearPMap.apply_apply_eq_neg_apply_apply` and
-  `LinearPMap.apply_mem_ker_of_anticommute`: an operator anticommuting with `Γ` has `Γ`-invariant
-  domain and kernel, and `D (Γ x) = -Γ (D x)`.
-* `LinearPMap.map_mem_ker_of_intertwines`: a zero-preserving map `J`, possibly between modules
-  over different rings, with `A (J v) = J (T v)` on the domain of `T` sends `ker T` into `ker A`.
+* {forward}`LinearPMap.inverse_apply_eq_zero_of_ker_ne_bot`: for a noninjective map, the graph
+  inverse is zero on its domain.
+* {forward}`LinearPMap.exists_apply_eq_iff_mem_graph`: $`x` lies in the domain with value $`y`
+  exactly when $`(x, y)` lies in the graph.
+* {forward}`LinearPMap.exists_apply_eq_of_sub_mem_ker`: a vector differing from a vector of the
+  domain by an element of the kernel lies in the domain, with the same value.
+* {forward}`LinearPMap.mem_graph_add_iff`: the graph of a sum $`f + g`, defined on the intersection
+  of the domains.
+* {forward}`LinearPMap.apply_mem_domain_of_anticommute`,
+  {forward}`LinearPMap.apply_apply_eq_neg_apply_apply` and
+  {forward}`LinearPMap.apply_mem_ker_of_anticommute`: an operator anticommuting with $`\Gamma` has
+  $`\Gamma`-invariant domain and kernel, and $`D(\Gamma(x)) = -\Gamma(D(x))`.
+* {forward}`LinearPMap.map_mem_ker_of_intertwines`: a zero-preserving map $`J`, possibly between
+  modules over different rings, with $`A(J(v)) = J(T(v))` on the domain of $`T` sends $`\ker T` into
+  $`\ker A`.
 -/
 
 public section
 
 /-- If a submodule contains a nonzero vector with zero first coordinate, it cannot be the
-graph of a partial map. In this case `Submodule.toLinearPMap` acts as zero on its domain. -/
+graph of a partial map. In this case {name}`Submodule.toLinearPMap` acts as zero on its domain. -/
 theorem Submodule.toLinearPMap_apply_eq_zero_of_not_forall {R E F : Type*} [Ring R]
     [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F] {g : Submodule R (E × F)}
     (hg : ¬ ∀ z ∈ g, z.1 = 0 → z.2 = 0) (x : g.toLinearPMap.domain) :
@@ -68,14 +77,15 @@ namespace LinearPMap
 variable {R S E F : Type*} [Ring R] [Ring S] {σ : R →+* S} [AddCommGroup E] [Module R E]
   [AddCommGroup F] [Module S F]
 
-/-- Equal partial linear maps take equal values: the value-level part of `LinearPMap.ext_iff`,
+/-- Equal partial linear maps take equal values: the value-level part of {name}`LinearPMap.ext_iff`,
 with the two domain memberships as explicit arguments. -/
 protected theorem congr_fun {f g : E →ₛₗ.[σ] F} (h : f = g) {x : E} (hf : x ∈ f.domain)
     (hg : x ∈ g.domain) : f ⟨x, hf⟩ = g ⟨x, hg⟩ :=
   (LinearPMap.ext_iff.mp h).2 (x := x) (hf := hf) (hg := hg)
 
-/-- A partial semilinear map is semilinear on its domain: `T (c • x - y) = σ c • T x - T y`
-whenever `x`, `y` and `c • x - y` lie in the domain. -/
+/-- A partial semilinear map is semilinear on its domain:
+$`T (c \cdot x - y) = \sigma c \cdot T x - T y` whenever {lean}`x`, {lean}`y` and $`c \cdot x - y`
+lie in the domain. -/
 theorem apply_smul_sub (T : E →ₛₗ.[σ] F) (c : R) {x y : E} (hx : x ∈ T.domain)
     (hy : y ∈ T.domain) (hxy : c • x - y ∈ T.domain) :
     T ⟨c • x - y, hxy⟩ = σ c • T ⟨x, hx⟩ - T ⟨y, hy⟩ := by
@@ -102,8 +112,8 @@ variable {T G : Type*} [Ring T] [AddCommGroup G] [Module T G]
 
 end Composition
 
-/-- Negating the scalar negates the scalar multiple of a partial linear map (`LinearPMap` is not a
-module, so this is not an instance of `neg_smul`). -/
+/-- Negating the scalar negates the scalar multiple of a partial linear map ({name}`LinearPMap` is
+not a module, so this is not an instance of {name}`neg_smul`). -/
 @[simp]
 theorem neg_smul {M : Type*} [Ring M] [Module M F] [SMulCommClass S M F] (c : M)
     (A : E →ₛₗ.[σ] F) : (-c) • A = -(c • A) :=
@@ -115,8 +125,9 @@ theorem smul_neg {M : Type*} [Monoid M] [DistribMulAction M F] [SMulCommClass S 
     (A : E →ₛₗ.[σ] F) : c • (-A) = -(c • A) :=
   LinearPMap.ext rfl fun _ _ _ => _root_.smul_neg _ _
 
-/-- If a linear map `γ` preserves the domain of `A` and anticommutes with `A` on `D(A)`, then `γ`
-sends an eigenvector of `A` with eigenvalue `r` to one with eigenvalue `-r`. -/
+/-- If a linear map {lean}`γ` preserves the domain of {lean}`A` and anticommutes with {lean}`A` on
+$`D(A)`, then {lean}`γ` sends an eigenvector of {lean}`A` with eigenvalue {lean}`r` to one with
+eigenvalue $`-r`. -/
 theorem apply_eq_neg_smul_of_anticommute {𝕜 E G : Type*} [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [FunLike G E E] [LinearMapClass G 𝕜 E E] {A : E →ₗ.[𝕜] E} {γ : G}
     (hγdom : ∀ x ∈ A.domain, γ x ∈ A.domain)
@@ -125,12 +136,14 @@ theorem apply_eq_neg_smul_of_anticommute {𝕜 E G : Type*} [Ring 𝕜] [AddComm
     A ⟨γ x, hγdom x x.property⟩ = (-r) • γ x := by
   rw [← neg_neg (A ⟨γ x, hγdom x x.property⟩), ← hγA x, hx, _root_.map_smul, _root_.neg_smul]
 
-/-- **An operator has no proper extension on which a shift stays injective.** If `A ≤ B`,
-`lambda • I - A` maps `D(A)` onto `E` and `lambda • I - B` is injective on `D(B)`, then `A = B`.
+/-- *An operator has no proper extension on which a shift stays injective.* If $`A \le B`,
+$`\lambda \cdot I - A` maps $`D(A)` onto {lean}`E` and $`\lambda \cdot I - B` is injective on
+$`D(B)`, then $`A = B`.
 
-Unlike `LinearPMap.eq_of_le_of_mem_continuousResolventSet`, no continuity or bounded inverse is
-required, so it applies when injectivity of `lambda • I - B` is all that is known about the
-extension. -/
+Unlike
+{name (scope := "TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic")}`LinearPMap.eq_of_le_of_mem_continuousResolventSet`,
+no continuity or bounded inverse is required, so it applies when injectivity of
+$`\lambda \cdot I - B` is all that is known about the extension. -/
 theorem eq_of_le_of_smul_sub_surjective_of_injective {A B : E →ₗ.[R] E} {lambda : R}
     (hAB : A ≤ B) (hA : Function.Surjective fun x : A.domain => lambda • (x : E) - A x)
     (hB : Function.Injective fun x : B.domain => lambda • (x : E) - B x) : A = B := by
@@ -147,8 +160,9 @@ theorem eq_of_le_of_smul_sub_surjective_of_injective {A B : E →ₗ.[R] E} {lam
   rw [← hcoe]
   exact x.property
 
-/-- Adding an everywhere defined linear map `T` to a partial linear map `A` by `T +ᵥ A` is the sum
-`A + T` with `T` read as a partial map on `⊤`. -/
+/-- Adding an everywhere defined linear map {lean}`T` to a partial linear map {lean}`A` by
+{lean}`T +ᵥ A` is the sum $`A + T` with {lean}`T` read as a partial map on
+{lean}`(⊤ : Submodule R E)`. -/
 theorem vadd_eq_add_toPMap_top (T : E →ₛₗ[σ] F) (A : E →ₛₗ.[σ] F) :
     T +ᵥ A = A + T.toPMap ⊤ :=
   ext (inf_top_eq _).symm fun _ _ _ ↦ by simp [add_apply, add_comm]
@@ -157,8 +171,8 @@ section supSpanSingleton
 
 variable {K L : Type*} [DivisionRing K] [DivisionRing L] {σ : K →+* L} [Module K E] [Module L F]
 
-/-- Every vector of the domain of `f.supSpanSingleton x y hx` is `s + c • x` with `s` in the domain
-of `f`, and the extension sends it to `f s + σ c • y`. -/
+/-- Every vector of the domain of {lean}`f.supSpanSingleton x y hx` is $`s + c \cdot x` with $`s` in
+the domain of {lean}`f`, and the extension sends it to $`f s + \sigma c \cdot y`. -/
 theorem exists_eq_add_smul_supSpanSingleton (f : E →ₛₗ.[σ] F) {x : E} (y : F)
     (hx : x ∉ f.domain) (z : (f.supSpanSingleton x y hx).domain) :
     ∃ (s : f.domain) (c : K),
@@ -168,7 +182,8 @@ theorem exists_eq_add_smul_supSpanSingleton (f : E →ₛₗ.[σ] F) {x : E} (y 
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hw
   exact ⟨⟨s, hs⟩, c, rfl, supSpanSingleton_apply_mk f x y hx s hs c⟩
 
-/-- Extending an injective partial map by `x ↦ y` with `y` outside its range keeps it injective. -/
+/-- Extending an injective partial map by $`x \mapsto y` with {lean}`y` outside its range keeps it
+injective. -/
 theorem supSpanSingleton_injective {f : E →ₛₗ.[σ] F} (hf : Function.Injective f) {x : E} {y : F}
     (hx : x ∉ f.domain) (hy : y ∉ Set.range f) :
     Function.Injective (f.supSpanSingleton x y hx) := by
@@ -187,13 +202,13 @@ theorem supSpanSingleton_injective {f : E →ₛₗ.[σ] F} (hf : Function.Injec
 
 end supSpanSingleton
 
-/-- A vector lies in the kernel of a partial linear map exactly when `(x, 0)` lies in its graph. -/
+/-- A vector lies in the kernel of a partial linear map exactly when $`(x, 0)` lies in its graph. -/
 theorem mem_ker_iff_mem_graph {M : Type*} [AddCommGroup M] [Module R M] (f : E →ₗ.[R] M) {x : E} :
     x ∈ f.ker ↔ (x, 0) ∈ f.graph := by
   simp [mem_ker_iff, eq_comm]
 
-/-- When `f` has nontrivial kernel, swapping its graph does not give a function.
-In this case `LinearPMap.inverse` is zero on its domain, the range of `f`. -/
+/-- When {lean}`f` has nontrivial kernel, swapping its graph does not give a function.
+In this case {name}`LinearPMap.inverse` is zero on its domain, the range of {lean}`f`. -/
 theorem inverse_apply_eq_zero_of_ker_ne_bot {M : Type*} [AddCommGroup M] [Module R M]
     {f : E →ₗ.[R] M} (hf : f.ker ≠ ⊥) (y : f.inverse.domain) : f.inverse y = 0 := by
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hf
@@ -205,22 +220,22 @@ theorem inverse_apply_eq_zero_of_ker_ne_bot {M : Type*} [AddCommGroup M] [Module
   unfold inverse at y ⊢
   exact Submodule.toLinearPMap_apply_eq_zero_of_not_forall hbad y
 
-/-- A vector `x` lies in the domain of a partial linear map with value `y` exactly when `(x, y)`
-lies in its graph. -/
+/-- A vector {lean}`x` lies in the domain of a partial linear map with value {lean}`y` exactly when
+$`(x, y)` lies in its graph. -/
 theorem exists_apply_eq_iff_mem_graph {M : Type*} [AddCommGroup M] [Module R M] (f : E →ₗ.[R] M)
     {x : E} {y : M} : (∃ hx : x ∈ f.domain, f ⟨x, hx⟩ = y) ↔ (x, y) ∈ f.graph := by
   simp only [mem_graph_iff, Subtype.exists, exists_and_left, exists_eq_left]
 
-/-- A vector `q` differing from a vector `p` of the domain of a partial linear map `f` by an element
-of `ker f` lies in the domain, with the same value. -/
+/-- A vector {lean}`q` differing from a vector {lean}`p` of the domain of a partial linear map
+{lean}`f` by an element of {lean}`ker f` lies in the domain, with the same value. -/
 theorem exists_apply_eq_of_sub_mem_ker {M : Type*} [AddCommGroup M] [Module R M]
     {f : E →ₗ.[R] M} {p q : E} (hp : p ∈ f.domain) (h : p - q ∈ f.ker) :
     ∃ hq : q ∈ f.domain, f ⟨q, hq⟩ = f ⟨p, hp⟩ := by
   have hq : q ∈ f.domain := by simpa using f.domain.sub_mem hp (f.ker_le_domain h)
   exact ⟨hq, ((sub_mem_ker_iff (x := ⟨p, hp⟩) (y := ⟨q, hq⟩)).1 h).symm⟩
 
-/-- `(x, z)` lies on the graph of a sum `f + g` exactly when `z = a + b` for points `(x, a)` of
-the graph of `f` and `(x, b)` of the graph of `g`. -/
+/-- $`(x, z)` lies on the graph of a sum $`f + g` exactly when $`z = a + b` for points $`(x, a)` of
+the graph of {lean}`f` and $`(x, b)` of the graph of {lean}`g`. -/
 theorem mem_graph_add_iff {M : Type*} [AddCommGroup M] [Module R M] (f g : E →ₗ.[R] M) {x : E}
     {z : M} : (x, z) ∈ (f + g).graph ↔
       ∃ a b, (x, a) ∈ f.graph ∧ (x, b) ∈ g.graph ∧ a + b = z := by
@@ -231,30 +246,32 @@ theorem mem_graph_add_iff {M : Type*} [AddCommGroup M] [Module R M] (f g : E →
   · rintro ⟨_, _, ⟨hf, rfl⟩, ⟨hg, rfl⟩, rfl⟩
     exact ⟨⟨hf, hg⟩, add_apply f g ⟨x, _⟩⟩
 
-/-- An operator `D` anticommuting with `Γ`, in the sense that `(Γ x, -Γ y)` lies on the graph of
-`D` whenever `(x, y)` does, has `Γ`-invariant domain. -/
+/-- An operator {lean}`D` anticommuting with {lean}`Γ`, in the sense that $`(\Gamma x, -\Gamma y)`
+lies on the graph of {lean}`D` whenever $`(x, y)` does, has {lean}`Γ`-invariant domain. -/
 theorem apply_mem_domain_of_anticommute {G : Type*} [FunLike G E E] {D : E →ₗ.[R] E} {Γ : G}
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) {x : E} (hx : x ∈ D.domain) :
     Γ x ∈ D.domain :=
   mem_domain_of_mem_graph (hΓ x (D ⟨x, hx⟩) (D.mem_graph ⟨x, hx⟩))
 
-/-- An operator `D` anticommuting with `Γ`, in the sense that `(Γ x, -Γ y)` lies on the graph of
-`D` whenever `(x, y)` does, satisfies `D (Γ x) = -Γ (D x)` on its domain. -/
+/-- An operator {lean}`D` anticommuting with {lean}`Γ`, in the sense that $`(\Gamma x, -\Gamma y)`
+lies on the graph of {lean}`D` whenever $`(x, y)` does, satisfies $`D(\Gamma(x)) = -\Gamma(D(x))` on
+its domain. -/
 theorem apply_apply_eq_neg_apply_apply {G : Type*} [FunLike G E E]
     {D : E →ₗ.[R] E} {Γ : G} (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph)
     (x : D.domain) : D ⟨Γ x, apply_mem_domain_of_anticommute hΓ x.property⟩ = -Γ (D x) :=
   ((image_iff _).2 (hΓ x (D x) (D.mem_graph x))).symm
 
-/-- An operator `D` anticommuting with `Γ`, in the sense that `(Γ x, -Γ y)` lies on the graph of
-`D` whenever `(x, y)` does, has `Γ`-invariant kernel. -/
+/-- An operator {lean}`D` anticommuting with {lean}`Γ`, in the sense that $`(\Gamma x, -\Gamma y)`
+lies on the graph of {lean}`D` whenever $`(x, y)` does, has {lean}`Γ`-invariant kernel. -/
 theorem apply_mem_ker_of_anticommute {G : Type*} [FunLike G E E] [LinearMapClass G R E E]
     {D : E →ₗ.[R] E} {Γ : G} (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) {x : E}
     (hx : x ∈ D.ker) : Γ x ∈ D.ker := by
   rw [mem_ker_iff_mem_graph] at hx ⊢
   simpa using hΓ x 0 hx
 
-/-- A zero-preserving map `J`, possibly between modules over different rings, sending the domain of
-`T` into that of `A` with `A (J v) = J (T v)` sends the kernel of `T` into the kernel of `A`. -/
+/-- A zero-preserving map {lean}`J`, possibly between modules over different rings, sending the
+domain of {lean}`T` into that of {lean}`A` with $`A(J(v)) = J(T(v))` sends the kernel of {lean}`T`
+into the kernel of {lean}`A`. -/
 theorem map_mem_ker_of_intertwines {G : Type*} [FunLike G E F] [ZeroHomClass G E F]
     {T : E →ₗ.[R] E} {A : F →ₗ.[S] F} {J : G}
     (hJ : ∀ v : T.domain, ∃ h : J v ∈ A.domain, A ⟨J v, h⟩ = J (T v)) {u : E} (hu : u ∈ T.ker) :

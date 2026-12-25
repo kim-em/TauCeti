@@ -7,24 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.TableRow.A1TwentyFour.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.CodeAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary Golay permutations on the table lattice `A₁²⁴`
+# Binary Golay permutations on the table lattice $`A_1^{24}`
 
 A permutation preserving the extended binary Golay code acts on the canonical table lattice
-`RootfulNiemeierType.a1TwentyFourth.lattice`. Transport the isometry
-`TauCeti.a1TwentyFourthGolayAutIsometry` through the coordinate-preserving identification with
-`TauCeti.a1TwentyFourthLattice`.
+{forward_lean (ns := TauCeti.RootfulNiemeierType)}`RootfulNiemeierType.a1TwentyFourth.lattice`.
+Transport the isometry {name}`TauCeti.a1TwentyFourthGolayAutIsometry` through the
+coordinate-preserving identification with {name}`TauCeti.a1TwentyFourthLattice`.
 
 The table coordinates are not the systematic Golay coordinates. The intertwining theorem
-`a1TwentyFourthLatticeConstructionAIsometry_golayAut_apply` shows that the explicit isometry
-onto Golay Construction A cancels this coordinate change: in Construction-A coordinates the
-induced lattice isometry is precisely the original permutation. Thus the code action and the
-table-lattice action are related by the specified coordinate map, not an abstract equivalence.
+{forward (full := TauCeti.RootfulNiemeierType.a1TwentyFourthLatticeConstructionAIsometry_golayAut_apply)}`a1TwentyFourthLatticeConstructionAIsometry_golayAut_apply`
+shows that the explicit isometry onto Golay Construction A cancels this coordinate change: in
+Construction-A coordinates the induced lattice isometry is precisely the original permutation. Thus
+the code action and the table-lattice action are related by the specified coordinate map, not an
+abstract equivalence.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed.,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed.,
   Chapter 4 §3, Chapter 7 §6, and Chapter 16 §1, Table 16.1.
 -/
 
@@ -37,7 +41,7 @@ open IntegralLattice
 variable (e : Equiv.Perm (Fin 24))
   (he : LinearEquiv.funCongrLeft (ZMod 2) (ZMod 2) e.symm ∈ permutationAut BinaryGolay.code)
 
-/-- A binary Golay coordinate permutation acts on the canonical `A₁²⁴` table lattice,
+/-- A binary Golay coordinate permutation acts on the canonical $`A_1^{24}` table lattice,
 through its identification with the lattice glued along the binary Golay subgroup. -/
 noncomputable def a1TwentyFourthLatticeGolayAutIsometry :
     Isometry a1TwentyFourth.lattice a1TwentyFourth.lattice :=
@@ -52,8 +56,8 @@ theorem a1TwentyFourthLatticeIsometry_golayAut_apply
   rw [a1TwentyFourthLatticeGolayAutIsometry, Isometry.conjMulEquiv_symm_apply,
     Isometry.apply_symm_apply]
 
-/-- In Golay Construction-A coordinates the table-lattice action moves coordinate `i` to
-`e i`: the table-to-Golay coordinate change cancels the conjugating permutation. -/
+/-- In Golay Construction-A coordinates the table-lattice action moves coordinate $`i` to
+$`e(i)`: the table-to-Golay coordinate change cancels the conjugating permutation. -/
 @[simp]
 theorem a1TwentyFourthLatticeConstructionAIsometry_golayAut_apply
     (x : ∀ i, Fin (a1TwentyFourth.componentType i).rank → ℚ) (j : Fin 24) :

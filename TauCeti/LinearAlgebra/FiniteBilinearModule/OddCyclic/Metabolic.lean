@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.GaussSum
 import Mathlib.Tactic.NormNum.IsSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing Gauss sign does not imply metabolicity
@@ -19,13 +22,14 @@ More generally, a nondegenerate odd cyclic module whose order is not a square is
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.not_isMetabolic_oddCyclic`: the nonsquare-order obstruction.
-* `isNondegenerate_and_gaussSign_eq_zero_and_not_isMetabolic_oddCyclic_five`:
+* {forward}`TauCeti.FiniteQuadraticModule.not_isMetabolic_oddCyclic`: the nonsquare-order
+  obstruction.
+* {forward (full := TauCeti.FiniteQuadraticModule.isNondegenerate_and_gaussSign_eq_zero_and_not_isMetabolic_oddCyclic_five)}`isNondegenerate_and_gaussSign_eq_zero_and_not_isMetabolic_oddCyclic_five`:
   the concrete order-five counterexample with coefficient two.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.11.2 for the odd-generator Gauss-sign formula.
 -/
 

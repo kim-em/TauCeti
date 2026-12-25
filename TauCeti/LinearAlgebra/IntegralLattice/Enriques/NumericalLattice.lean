@@ -13,87 +13,97 @@ import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.CoveringRadius
 import TauCeti.LinearAlgebra.IntegralLattice.Isometry.HyperbolicPlane
 import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Transvection
 import TauCeti.LinearAlgebra.IntegralLattice.LightCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Enriques lattice `U ⊕ E₈(-1)` and its positive-cone decomposition
+# The Enriques lattice $`U \oplus E_8(-1)` and its positive-cone decomposition
 
-The numerical lattice `Num(Y)` of an Enriques surface `Y` over an algebraically closed field is
-isometric to the even unimodular lattice `U ⊕ E₈(-1)` of signature `(1, 9)`: the orthogonal sum
-of the hyperbolic plane `U`, with Gram matrix `!![0, 1; 1, 0]`, and the `E₈` root lattice with
-its form negated. This file defines that lattice,
-`TauCeti.IntegralLattice.enriquesNumericalLattice`, on the ambient space `ℚ² × ℚ⁸`, and proves
-Lang's decomposition of positive-square classes.
+The numerical lattice $`\operatorname{Num}(Y)` of an Enriques surface $`Y` over an algebraically
+closed field is isometric to the even unimodular lattice $`U \oplus E_8(-1)` of signature $`(1, 9)`:
+the orthogonal sum of the hyperbolic plane $`U`, with Gram matrix {lean}`!![0, 1; 1, 0]`, and the
+$`E_8` root lattice with its form negated. This file defines that lattice,
+{forward}`TauCeti.IntegralLattice.enriquesNumericalLattice`, on the ambient space
+$`\mathbb{Q}^2 \times \mathbb{Q}^8`, and proves Lang's decomposition of positive-square classes.
 
-**Theorem** (Lang). Let `h` and `d` be vectors of `U ⊕ E₈(-1)` with `h² > 0`, `d² > 0` and
-`d · h > 0`. Then `d = d₁ + d₂` with `d₁, d₂` nonzero, `dᵢ² ≥ 0` and `dᵢ · h > 0`.
+*Theorem* (Lang). Let $`h` and $`d` be vectors of $`U \oplus E_8(-1)` with $`h^2 > 0`, $`d^2 > 0`
+and $`d \cdot h > 0`. Then $`d = d_1 + d_2` with $`d_1, d_2` nonzero, $`d_i^2 \ge 0` and
+$`d_i \cdot h > 0`.
 
-So every class in the positive cone through `h` is a sum of two nonzero classes of its closure.
+So every class in the positive cone through $`h` is a sum of two nonzero classes of its closure.
 This is the lattice-theoretic input to the reducibility of effective divisors of positive square on
 an Enriques surface.
 
 ## Proof
 
-Write a vector as `x = (p, q, u)` with `(p, q)` its hyperbolic coordinates and `u ∈ E₈`, so that
-`x² = 2pq - ⟨u, u⟩`. The proof finds an isotropic lattice vector `x` with `0 < x · d ≤ d² / 2`;
-then `d₁ = x` and `d₂ = d - x` work, since `(d - x)² = d² - 2 x · d ≥ 0`.
+Write a vector as $`x = (p, q, u)` with $`(p, q)` its hyperbolic coordinates and $`u \in E_8`, so
+that $`x^2 = 2pq - \langle u, u\rangle`. The proof finds an isotropic lattice vector $`x` with
+$`0 < x \cdot d \le d^2 / 2`; then $`d_1 = x` and $`d_2 = d - x` work, since
+$`(d - x)^2 = d^2 - 2 x \cdot d \ge 0`.
 
-* **Descent.** Pairing with the isotropic vector `e = (1, 0, 0)` reads off `q`. If `2q ≤ d²`, take
-  `x = e`. Otherwise use that the covering radius of `E₈` is at most one to choose `w ∈ E₈` with
-  `⟨u - q w, u - q w⟩ ≤ q²`. The lattice isometry
-  `(p, q, u) ↦ (q, p + q ⟨w, w⟩ / 2 - ⟨u, w⟩, u - q w)`, an Eichler transvection followed by the
-  swap of `U`, sends `d` to a vector whose `q`-coordinate `q'` satisfies
-  `2 q q' = d² + ⟨u - q w, u - q w⟩`. As `d²` is even and `2q > d²`, this gives `0 < q' < q`, and
-  one concludes by induction on `q`.
-* **Light cone.** The signatures `(1, 0, 1)` of `U` and `(8, 0, 0)` of `E₈` give the lattice
-  signature `(1, 0, 9)`, so its positive index is one. By the light-cone lemma
-  `TauCeti.IntegralLattice.form_pos_of_form_pos_of_sigPos_le_one`, for a nonzero `x` with
-  `x² ≥ 0` the sign of `x · y` is the same for all `y` in one component of the positive cone;
-  applied to `y = d` and `y = h`, the positivity of `d₁ · d` and `d₂ · d` gives that of `d₁ · h`
-  and `d₂ · h`.
+* *Descent.* Pairing with the isotropic vector $`e = (1, 0, 0)` reads off $`q`. If $`2q \le d^2`,
+  take $`x = e`. Otherwise use that the covering radius of $`E_8` is at most one to choose
+  $`w \in E_8` with $`\langle u - q w, u - q w\rangle \le q^2`. The lattice isometry
+  $`(p, q, u) \mapsto (q, p + q \langle w, w\rangle / 2 - \langle u, w\rangle, u - q w)`, an Eichler
+  transvection followed by the swap of $`U`, sends $`d` to a vector whose $`q`-coordinate $`q'`
+  satisfies $`2 q q' = d^2 + \langle u - q w, u - q w\rangle`. As $`d^2` is even and $`2q > d^2`,
+  this gives $`0 < q' < q`, and one concludes by induction on $`q`.
+* *Light cone.* The signatures $`(1, 0, 1)` of $`U` and $`(8, 0, 0)` of $`E_8` give the lattice
+  signature $`(1, 0, 9)`, so its positive index is one. By the light-cone lemma
+  {name}`TauCeti.IntegralLattice.form_pos_of_form_pos_of_sigPos_le_one`, for a nonzero $`x` with
+  $`x^2 \ge 0` the sign of $`x \cdot y` is the same for all $`y` in one component of the positive
+  cone; applied to $`y = d` and $`y = h`, the positivity of $`d_1 \cdot d` and $`d_2 \cdot d` gives
+  that of $`d_1 \cdot h` and $`d_2 \cdot h`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.enriquesNumericalLattice`: the lattice `U ⊕ E₈(-1)` on `ℚ² × ℚ⁸`.
-* `TauCeti.IntegralLattice.enriquesHyperbolicVector`: the isotropic basis vectors `e`, `f` of `U`.
+* {forward}`TauCeti.IntegralLattice.enriquesNumericalLattice`: the lattice $`U \oplus E_8(-1)` on
+  $`\mathbb{Q}^2 \times \mathbb{Q}^8`.
+* {forward}`TauCeti.IntegralLattice.enriquesHyperbolicVector`: the isotropic basis vectors $`e`,
+  $`f` of $`U`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.enriquesNumericalLattice_form_apply`: the form in coordinates,
-  `x · y = x₀ y₁ + x₁ y₀ - ⟨x_{E₈}, y_{E₈}⟩`.
-* `TauCeti.IntegralLattice.mem_enriquesNumericalLattice_carrier_iff`: the carrier is `ℤ² × E₈`.
-* `TauCeti.IntegralLattice.integralForm_enriquesHyperbolicVector`: `e² = f² = 0` and `e · f = 1`.
-* `TauCeti.IntegralLattice.isEven_enriquesNumericalLattice`,
-  `TauCeti.IntegralLattice.isUnimodular_enriquesNumericalLattice`,
-  `TauCeti.IntegralLattice.signature_enriquesNumericalLattice`: the lattice is even, unimodular and
-  of signature `(1, 0, 9)`.
-* `TauCeti.IntegralLattice.exists_eq_add_enriquesNumericalLattice`: **Lang's positive-cone
-  decomposition**.
+* {forward}`TauCeti.IntegralLattice.enriquesNumericalLattice_form_apply`: the form in coordinates,
+  $`x \cdot y = x_0 y_1 + x_1 y_0 - \langle x_{E_8}, y_{E_8}\rangle`.
+* {forward}`TauCeti.IntegralLattice.mem_enriquesNumericalLattice_carrier_iff`: the carrier is
+  $`\mathbb{Z}^2 \times E_8`.
+* {forward}`TauCeti.IntegralLattice.integralForm_enriquesHyperbolicVector`: $`e^2 = f^2 = 0` and
+  $`e \cdot f = 1`.
+* {forward}`TauCeti.IntegralLattice.isEven_enriquesNumericalLattice`,
+  {forward}`TauCeti.IntegralLattice.isUnimodular_enriquesNumericalLattice`,
+  {forward}`TauCeti.IntegralLattice.signature_enriquesNumericalLattice`: the lattice is even,
+  unimodular and of signature $`(1, 0, 9)`.
+* {forward}`TauCeti.IntegralLattice.exists_eq_add_enriquesNumericalLattice`: *Lang's positive-cone
+  decomposition*.
 
 ## References
 
-* W. E. Lang, *On Enriques surfaces in characteristic p. I*, Math. Ann. 265 (1983), 45–65,
+* W. E. Lang, _On Enriques surfaces in characteristic p. I_, Math. Ann. 265 (1983), 45–65,
   Theorem 4.2.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1 (the
-  covering radius of `E₈`).
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1 (the
+  covering radius of $`E_8`).
 -/
 
 public section
 
 namespace TauCeti.IntegralLattice
 
-/-- **The Enriques lattice `U ⊕ E₈(-1)`**: the orthogonal sum of the hyperbolic plane and the
-`E₈` root lattice with its form negated, on the ambient space `ℚ² × ℚ⁸`. It is even and
-unimodular; the numerical lattice of an Enriques surface is isometric to it. -/
+/-- *The Enriques lattice $`U \oplus E_8(-1)`*: the orthogonal sum of the hyperbolic plane and the
+$`E_8` root lattice with its form negated, on the ambient space $`\mathbb{Q}^2 \times \mathbb{Q}^8`.
+It is even and unimodular; the numerical lattice of an Enriques surface is isometric to it. -/
 noncomputable def enriquesNumericalLattice : IntegralLattice ((Fin 2 → ℚ) × (Fin 8 → ℚ)) :=
   hyperbolicPlane.orthogonalSum (-typeE₈RootLattice)
 
-/-- `U ⊕ E₈(-1)` is the orthogonal sum of the hyperbolic plane and the negated `E₈` lattice. -/
+/-- $`U \oplus E_8(-1)` is the orthogonal sum of the hyperbolic plane and the negated $`E_8`
+lattice. -/
 theorem enriquesNumericalLattice_def :
     enriquesNumericalLattice = hyperbolicPlane.orthogonalSum (-typeE₈RootLattice) :=
   (rfl)
 
-/-- The form of `U ⊕ E₈(-1)` in coordinates: the hyperbolic pairing of the first two coordinates
-minus the `E₈` pairing of the last eight. -/
+/-- The form of $`U \oplus E_8(-1)` in coordinates: the hyperbolic pairing of the first two
+coordinates minus the $`E_8` pairing of the last eight. -/
 @[simp]
 theorem enriquesNumericalLattice_form_apply (x y : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     enriquesNumericalLattice.form x y =
@@ -101,7 +111,7 @@ theorem enriquesNumericalLattice_form_apply (x y : (Fin 2 → ℚ) × (Fin 8 →
   rw [enriquesNumericalLattice, orthogonalSum_form, LinearMap.BilinForm.prod_apply, neg_form,
     hyperbolicPlane_form_apply, LinearMap.neg_apply, LinearMap.neg_apply, sub_eq_add_neg]
 
-/-- The carrier of `U ⊕ E₈(-1)` is `ℤ² × E₈`. -/
+/-- The carrier of $`U \oplus E_8(-1)` is $`\mathbb{Z}^2 \times E_8`. -/
 @[simp]
 theorem mem_enriquesNumericalLattice_carrier_iff (x : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     x ∈ enriquesNumericalLattice.carrier ↔
@@ -109,23 +119,23 @@ theorem mem_enriquesNumericalLattice_carrier_iff (x : (Fin 2 → ℚ) × (Fin 8 
   rw [enriquesNumericalLattice, orthogonalSum_carrier, Submodule.mem_prod, neg_carrier,
     mem_hyperbolicPlane_carrier_iff]
 
-/-- The lattice `U ⊕ E₈(-1)` is even. -/
+/-- The lattice $`U \oplus E_8(-1)` is even. -/
 theorem isEven_enriquesNumericalLattice : enriquesNumericalLattice.IsEven := by
   rw [enriquesNumericalLattice, isEven_orthogonalSum_iff, isEven_neg_iff]
   exact ⟨isEven_hyperbolicPlane, isEven_typeE₈RootLattice⟩
 
-/-- The lattice `U ⊕ E₈(-1)` is unimodular. -/
+/-- The lattice $`U \oplus E_8(-1)` is unimodular. -/
 theorem isUnimodular_enriquesNumericalLattice : enriquesNumericalLattice.IsUnimodular := by
   rw [enriquesNumericalLattice, isUnimodular_orthogonalSum_iff, isUnimodular_neg_iff]
   exact ⟨isUnimodular_hyperbolicPlane, isUnimodular_typeE₈RootLattice⟩
 
-/-- The lattice `U ⊕ E₈(-1)` is nondegenerate. -/
+/-- The lattice $`U \oplus E_8(-1)` is nondegenerate. -/
 instance instIsNondegenerateEnriquesNumericalLattice : enriquesNumericalLattice.IsNondegenerate :=
   ⟨isUnimodular_enriquesNumericalLattice.nondegenerate⟩
 
 /-! ## The signature and the light cone -/
 
-/-- The lattice `U ⊕ E₈(-1)` has signature `(1, 0, 9)`. -/
+/-- The lattice $`U \oplus E_8(-1)` has signature $`(1, 0, 9)`. -/
 theorem signature_enriquesNumericalLattice : enriquesNumericalLattice.signature = (1, 0, 9) := by
   have hU := hyperbolicPlane_signature
   have hE := isPosDef_typeE₈RootLattice.signature_eq
@@ -133,8 +143,8 @@ theorem signature_enriquesNumericalLattice : enriquesNumericalLattice.signature 
   simp only [signature, Prod.mk.injEq] at hU hE
   simp [enriquesNumericalLattice, signature_orthogonalSum, hU, hE]
 
-/-- The light-cone lemma `form_pos_of_form_pos_of_sigPos_le_one` for `U ⊕ E₈(-1)`, which is
-unimodular of positive index one. -/
+/-- The light-cone lemma {name}`form_pos_of_form_pos_of_sigPos_le_one` for $`U \oplus E_8(-1)`,
+which is unimodular of positive index one. -/
 private theorem form_pos_of_form_pos {x z h : (Fin 2 → ℚ) × (Fin 8 → ℚ)}
     (hh : 0 < enriquesNumericalLattice.form h h)
     (hx : 0 ≤ enriquesNumericalLattice.form x x) (hx' : x ≠ 0)
@@ -148,20 +158,20 @@ private theorem form_neg_neg (x y : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     enriquesNumericalLattice.form (-x) (-y) = enriquesNumericalLattice.form x y := by
   simp only [map_neg, LinearMap.neg_apply, neg_neg]
 
-/-! ## The isotropic basis of `U` -/
+/-! ## The isotropic basis of $`U` -/
 
-/-- The isotropic basis vectors `e = (1, 0, 0)` and `f = (0, 1, 0)` of the hyperbolic plane `U`
-inside `U ⊕ E₈(-1)`, indexed by `Fin 2`. -/
+/-- The isotropic basis vectors $`e = (1, 0, 0)` and $`f = (0, 1, 0)` of the hyperbolic plane $`U`
+inside $`U \oplus E_8(-1)`, indexed by {lean}`Fin 2`. -/
 noncomputable def enriquesHyperbolicVector (i : Fin 2) : enriquesNumericalLattice :=
   orthogonalSumInl _ _ (hyperbolicPlaneBasis i)
 
-/-- In coordinates, `e = (1, 0, 0)` and `f = (0, 1, 0)`. -/
+/-- In coordinates, $`e = (1, 0, 0)` and $`f = (0, 1, 0)`. -/
 @[simp]
 theorem coe_enriquesHyperbolicVector (i : Fin 2) :
     (enriquesHyperbolicVector i : (Fin 2 → ℚ) × (Fin 8 → ℚ)) = (Pi.single i 1, 0) := by
   rw [enriquesHyperbolicVector, orthogonalSumInl_apply, coe_hyperbolicPlaneBasis]
 
-/-- The basis vectors `e` and `f` of `U` are isotropic and `e · f = 1`. -/
+/-- The basis vectors $`e` and $`f` of $`U` are isotropic and $`e \cdot f = 1`. -/
 @[simp]
 theorem integralForm_enriquesHyperbolicVector (i j : Fin 2) :
     enriquesNumericalLattice.integralForm (enriquesHyperbolicVector i)
@@ -177,7 +187,7 @@ private theorem integralNorm_enriquesHyperbolicVector_zero :
     enriquesNumericalLattice.integralNorm (enriquesHyperbolicVector 0) = 0 := by
   simp [integralNorm_apply]
 
-/-- The swap `(p, q, u) ↦ (q, p, u)` of `U`, as an isometry of `U ⊕ E₈(-1)`. -/
+/-- The swap $`(p, q, u) \mapsto (q, p, u)` of $`U`, as an isometry of $`U \oplus E_8(-1)`. -/
 private noncomputable def hyperbolicSwap :
     Isometry enriquesNumericalLattice enriquesNumericalLattice :=
   hyperbolicPlaneSwap.orthogonalSum (Isometry.refl _)
@@ -187,8 +197,10 @@ private theorem hyperbolicSwap_apply (x : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
   (Isometry.orthogonalSum_apply _ _ x).trans
     (by rw [hyperbolicPlaneSwap_apply, Isometry.refl_apply])
 
-/-- The isometry `(p, q, u) ↦ (q, p + q ⟨w, w⟩ / 2 - ⟨u, w⟩, u - q w)` of `U ⊕ E₈(-1)`: the
-Eichler transvection along `e` with parameter `(0, -w)`, followed by the swap of `U`. -/
+/-- The isometry
+$`(p, q, u) \mapsto (q, p + q \langle w, w\rangle / 2 - \langle u, w\rangle, u - q w)` of
+$`U \oplus E_8(-1)`: the Eichler transvection along $`e` with parameter $`(0, -w)`, followed by the
+swap of $`U`. -/
 private noncomputable def eichlerIsometry (w : typeE₈RootLattice) :
     Isometry enriquesNumericalLattice enriquesNumericalLattice :=
   (eichlerTransvection integralNorm_enriquesHyperbolicVector_zero
@@ -197,7 +209,7 @@ private noncomputable def eichlerIsometry (w : typeE₈RootLattice) :
         (even_integralNorm_iff _ _).2
           (isEven_enriquesNumericalLattice.exists_norm_eq_two_mul _)⟩⟩).trans hyperbolicSwap
 
-/-- The `q`-coordinate of the image: `2 q q' = d² + ⟨u - q w, u - q w⟩`. -/
+/-- The $`q`-coordinate of the image: $`2 q q' = d^2 + \langle u - q w, u - q w\rangle`. -/
 private theorem two_mul_mul_eichlerIsometry_one (w : typeE₈RootLattice)
     (x : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     2 * x.1 1 * (eichlerIsometry w x).1 1 = enriquesNumericalLattice.form x x +
@@ -206,8 +218,9 @@ private theorem two_mul_mul_eichlerIsometry_one (w : typeE₈RootLattice)
   simp [enriquesNumericalLattice_form_apply, typeE₈RootLattice.isSymm.eq (w : Fin 8 → ℚ) x.2]
   ring
 
-/-- One step of the descent: if `d` has `q`-coordinate `b > 0` and `d² < 2b`, then for a suitable
-`w ∈ E₈` the image `eichlerIsometry w d` has `q`-coordinate strictly between `0` and `b`. -/
+/-- One step of the descent: if {lean}`d` has $`q`-coordinate $`b > 0` and $`d^2 < 2b`, then for a
+suitable $`w \in E_8` the image {name}`TauCeti.IntegralLattice.eichlerIsometry` applied to $`w` and
+{lean}`d` has $`q`-coordinate strictly between $`0` and {lean}`b`. -/
 private theorem exists_eichlerIsometry_one_lt {d : (Fin 2 → ℚ) × (Fin 8 → ℚ)}
     (hd : d ∈ enriquesNumericalLattice.carrier) (hdd : 0 < enriquesNumericalLattice.form d d)
     {b : ℤ} (hb : d.1 1 = b) (hb0 : (0 : ℚ) < b) (hle : enriquesNumericalLattice.form d d < 2 * b) :
@@ -234,7 +247,7 @@ private theorem exists_eichlerIsometry_one_lt {d : (Fin 2 → ℚ) × (Fin 8 →
     exact_mod_cast Int.add_one_le_iff.2 this
   exact ⟨⟨w, hw⟩, by nlinarith, by nlinarith⟩
 
-/-- The descent, by strong induction on the nonnegative `q`-coordinate `b` of `d`. -/
+/-- The descent, by strong induction on the nonnegative $`q`-coordinate {lean}`b` of {lean}`d`. -/
 private theorem exists_isotropic_of_eq_intCast (b : ℤ) (hb : 0 ≤ b) :
     ∀ d ∈ enriquesNumericalLattice.carrier, 0 < enriquesNumericalLattice.form d d →
       d.1 1 = b → ∃ x ∈ enriquesNumericalLattice.carrier,
@@ -272,8 +285,8 @@ private theorem exists_isotropic_of_eq_intCast (b : ℤ) (hb : 0 ≤ b) :
   · rw [hpair, ← hd'd']
     exact hx'le
 
-/-- Every lattice vector `d` of positive square pairs with some isotropic lattice vector `x` with
-`0 < x · d ≤ d² / 2`. -/
+/-- Every lattice vector {lean}`d` of positive square pairs with some isotropic lattice vector $`x`
+with $`0 < x \cdot d \le d^2 / 2`. -/
 private theorem exists_isotropic_of_form_self_pos {d : (Fin 2 → ℚ) × (Fin 8 → ℚ)}
     (hd : d ∈ enriquesNumericalLattice.carrier) (hdd : 0 < enriquesNumericalLattice.form d d) :
     ∃ x ∈ enriquesNumericalLattice.carrier,
@@ -292,9 +305,10 @@ private theorem exists_isotropic_of_form_self_pos {d : (Fin 2 → ℚ) × (Fin 8
 
 /-! ## Lang's decomposition -/
 
-/-- **Lang's positive-cone decomposition in `U ⊕ E₈(-1)`.** If `h` and `d` have positive square and
-`d · h > 0`, then `d = d₁ + d₂` with `d₁` and `d₂` nonzero, of nonnegative square, and pairing
-positively with `h`: both summands lie in the closure of the positive cone of `h`. -/
+/-- *Lang's positive-cone decomposition in $`U \oplus E_8(-1)`.* If {lean}`h` and {lean}`d` have
+positive square and $`d \cdot h > 0`, then $`d = d_1 + d_2` with $`d_1` and $`d_2` nonzero, of
+nonnegative square, and pairing positively with {lean}`h`: both summands lie in the closure of the
+positive cone of {lean}`h`. -/
 theorem exists_eq_add_enriquesNumericalLattice (h d : enriquesNumericalLattice)
     (hh : 0 < enriquesNumericalLattice.integralForm h h)
     (hd : 0 < enriquesNumericalLattice.integralForm d d)

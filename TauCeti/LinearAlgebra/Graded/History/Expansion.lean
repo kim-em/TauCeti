@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Graded.History.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 
+set_option doc.verso true
+
 /-!
 # Finite expansion into homogeneous histories
 
@@ -18,9 +20,9 @@ after final homogeneous projection or any linear output map. Finite generation o
 the input range supplies such a uniform support. Selected sums are independent of
 the chosen uniform support, so later incidence conditions may select histories.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0),
-`Mei/LinearAlgebra/GradedModule/History/Path.lean`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+bac6f02d25746bc1c2ec808601d4e9284911c475 (Apache 2.0),
+[Mei/LinearAlgebra/GradedModule/History/Path.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/LinearAlgebra/GradedModule/History/Path.lean).
 -/
 
 public noncomputable section
@@ -195,7 +197,7 @@ theorem sum_comp_homogeneousHistory_comp_eq {O : Type*} [AddCommMonoid O] [Modul
 
 open Classical in
 /-- Within a uniformly supported expansion along a nonempty path, selecting the
-histories with last degree `η` isolates the final `η`-component of the composite.
+histories with last degree {lean}`η` isolates the final {lean}`η`-component of the composite.
 The ambient gradings and the intermediate degree types need not be finite. -/
 theorem sum_homogeneousHistory_cons_terminal_comp_eq {b c : Q} (p : Path a b)
     (e : b ⟶ c) (η : ι c) (S : Finset ((p.cons e).Degrees ι))

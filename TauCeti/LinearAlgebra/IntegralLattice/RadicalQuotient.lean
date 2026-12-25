@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Even
 public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotienting an integral lattice by its radical
@@ -18,48 +21,59 @@ lattice, and the descended form is nondegenerate. This lets later discriminant-g
 which require nondegeneracy, be applied after discarding exactly the null directions.
 
 The quotient map preserves the rational and integral forms. Evenness descends, and the quotient
-has signature `(n₊, 0, n₋)`: its positive and negative indices agree with those of the original
+has signature $`(n_+, 0, n_-)`: its positive and negative indices agree with those of the original
 lattice, while its null index vanishes.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 
 ## Main definitions and results
 
-* `TauCeti.IntegralLattice.radicalQuotientForm`: the descended rational bilinear form.
-* `TauCeti.IntegralLattice.radicalQuotientForm_mk`: evaluation of the descended form on classes.
-* `TauCeti.IntegralLattice.radicalQuotientCarrier`: the image of the integral carrier.
-* `TauCeti.IntegralLattice.mem_radicalQuotientCarrier_iff`: representatives of carrier elements.
-* `TauCeti.IntegralLattice.radicalQuotient`: the image lattice in the quotient ambient space.
-* `TauCeti.IntegralLattice.radicalQuotientMap`: the quotient map on integral carriers.
-* `TauCeti.IntegralLattice.radicalQuotientMap_surjective`: the quotient map on carriers
+* {forward}`TauCeti.IntegralLattice.radicalQuotientForm`: the descended rational bilinear form.
+* {forward}`TauCeti.IntegralLattice.radicalQuotientForm_mk`: evaluation of the descended form on
+  classes.
+* {forward}`TauCeti.IntegralLattice.radicalQuotientCarrier`: the image of the integral carrier.
+* {forward}`TauCeti.IntegralLattice.mem_radicalQuotientCarrier_iff`: representatives of carrier
+  elements.
+* {forward}`TauCeti.IntegralLattice.radicalQuotient`: the image lattice in the quotient ambient
+  space.
+* {forward}`TauCeti.IntegralLattice.radicalQuotientMap`: the quotient map on integral carriers.
+* {forward}`TauCeti.IntegralLattice.radicalQuotientMap_surjective`: the quotient map on carriers
   is surjective.
-* `TauCeti.IntegralLattice.radicalQuotientMap_eq_zero_iff`: the map discards exactly the radical.
-* `TauCeti.IntegralLattice.radicalQuotientIsometryEquiv`: an isometry of rational forms
+* {forward}`TauCeti.IntegralLattice.radicalQuotientMap_eq_zero_iff`: the map discards exactly the
+  radical.
+* {forward}`TauCeti.IntegralLattice.radicalQuotientIsometryEquiv`: an isometry of rational forms
   descends to an isometry of radical quotients.
-* `TauCeti.IntegralLattice.Isometry.radicalQuotient`: an integral-lattice isometry descends to
-  an integral-lattice isometry of radical quotients, with `Isometry.radicalQuotient_mk`.
-* `TauCeti.IntegralLattice.form_radicalQuotientMap`: preservation of the rational form.
-* `TauCeti.IntegralLattice.integralForm_radicalQuotientMap`: preservation of the integral form.
-* `TauCeti.IntegralLattice.radicalQuotient_norm_mk`: preservation of the rational norm.
-* `TauCeti.IntegralLattice.integralNorm_radicalQuotientMap`: preservation of the integral norm.
-* `TauCeti.IntegralLattice.nondegenerate_radicalQuotientForm`: the descended form is
+* {forward}`TauCeti.IntegralLattice.Isometry.radicalQuotient`: an integral-lattice isometry descends
+  to an integral-lattice isometry of radical quotients, with
+  {forward (full := TauCeti.IntegralLattice.Isometry.radicalQuotient_mk)}`Isometry.radicalQuotient_mk`.
+* {forward}`TauCeti.IntegralLattice.form_radicalQuotientMap`: preservation of the rational form.
+* {forward}`TauCeti.IntegralLattice.integralForm_radicalQuotientMap`: preservation of the integral
+  form.
+* {forward}`TauCeti.IntegralLattice.radicalQuotient_norm_mk`: preservation of the rational norm.
+* {forward}`TauCeti.IntegralLattice.integralNorm_radicalQuotientMap`: preservation of the integral
+  norm.
+* {forward}`TauCeti.IntegralLattice.nondegenerate_radicalQuotientForm`: the descended form is
   nondegenerate.
-* `TauCeti.IntegralLattice.nondegenerate_radicalQuotient`: the bilinear form of the
+* {forward}`TauCeti.IntegralLattice.nondegenerate_radicalQuotient`: the bilinear form of the
   radical quotient is nondegenerate.
-* `TauCeti.IntegralLattice.radical_radicalQuotient_eq_bot`: the quotient radical is trivial.
-* `TauCeti.IntegralLattice.IsEven.radicalQuotient`: evenness descends to the quotient.
-* `TauCeti.IntegralLattice.sigPos_radicalQuotient`: preservation of the positive index.
-* `TauCeti.IntegralLattice.sigNeg_radicalQuotient`: preservation of the negative index.
-* `TauCeti.IntegralLattice.signature_radicalQuotient`: the quotient signature is
-  `(n₊, 0, n₋)`.
-* `TauCeti.IntegralLattice.restrictRadicalQuotientMap`: the canonical surjection from a
-  restricted submodule to its radical quotient, with `coe_restrictRadicalQuotientMap_apply`,
-  `restrictRadicalQuotientMap_eq_zero_iff`, `restrictRadicalQuotientMap_surjective`, and
-  `integralForm_restrictRadicalQuotientMap`.
-* `TauCeti.IntegralLattice.restrictRadicalQuotientIsometry`: the quotient is isometric to the
-  restriction to a complement of the radical in the submodule.
+* {forward}`TauCeti.IntegralLattice.radical_radicalQuotient_eq_bot`: the quotient radical is
+  trivial.
+* {forward}`TauCeti.IntegralLattice.IsEven.radicalQuotient`: evenness descends to the quotient.
+* {forward}`TauCeti.IntegralLattice.sigPos_radicalQuotient`: preservation of the positive index.
+* {forward}`TauCeti.IntegralLattice.sigNeg_radicalQuotient`: preservation of the negative index.
+* {forward}`TauCeti.IntegralLattice.signature_radicalQuotient`: the quotient signature is
+  $`(n_+, 0, n_-)`.
+* {forward}`TauCeti.IntegralLattice.restrictRadicalQuotientMap`: the canonical surjection from a
+  restricted submodule to its radical quotient, with
+  {forward (full := TauCeti.IntegralLattice.coe_restrictRadicalQuotientMap_apply)}`coe_restrictRadicalQuotientMap_apply`,
+  {forward (full := TauCeti.IntegralLattice.restrictRadicalQuotientMap_eq_zero_iff)}`restrictRadicalQuotientMap_eq_zero_iff`,
+  {forward (full := TauCeti.IntegralLattice.restrictRadicalQuotientMap_surjective)}`restrictRadicalQuotientMap_surjective`,
+  and
+  {forward (full := TauCeti.IntegralLattice.integralForm_restrictRadicalQuotientMap)}`integralForm_restrictRadicalQuotientMap`.
+* {forward}`TauCeti.IntegralLattice.restrictRadicalQuotientIsometry`: the quotient is isometric to
+  the restriction to a complement of the radical in the submodule.
 -/
 
 public section
@@ -359,7 +373,7 @@ noncomputable def restrictRadicalQuotientMap (L : IntegralLattice V) (S : Submod
     S →ₗ[ℤ] (L.restrict S).radicalQuotient :=
   (L.restrict S).radicalQuotientMap.comp (L.restrictCarrierEquiv S).toLinearMap
 
-/-- Evaluation rule for `restrictRadicalQuotientMap`. -/
+/-- Evaluation rule for {name}`restrictRadicalQuotientMap`. -/
 @[simp]
 theorem coe_restrictRadicalQuotientMap_apply (L : IntegralLattice V) (S : Submodule ℤ L)
     (x : S) :
@@ -402,8 +416,9 @@ theorem integralForm_restrictRadicalQuotientMap (L : IntegralLattice V) (S : Sub
 variable {L S} {P : Submodule ℤ L} (hle : P ≤ S)
   (hP : IsCompl (P.comap S.subtype) (LinearMap.ker (L.restrictRadicalQuotientMap S)))
 
-/-- If `P ≤ S` and `P` is a complement, inside `S`, of the kernel of the projection
-`S → (L.restrict S).radicalQuotient`, then this radical quotient is isometric to `L.restrict P`. -/
+/-- If $`P \le S` and {lean}`P` is a complement, inside {lean}`S`, of the kernel of the projection
+{lean}`S → (L.restrict S).radicalQuotient`, then this radical quotient is isometric to
+{lean}`L.restrict P`. -/
 noncomputable def restrictRadicalQuotientIsometry :
     Isometry (L.restrict S).radicalQuotient (L.restrict P) :=
   (Isometry.ofCarrierEquiv
@@ -416,8 +431,8 @@ noncomputable def restrictRadicalQuotientIsometry :
     obtain ⟨y', rfl⟩ := (L.restrictCarrierEquiv P).surjective y
     simp [integralForm_restrictRadicalQuotientMap, integralForm_restrictCarrierEquiv]).symm
 
-/-- The inverse carrier equivalence of `restrictRadicalQuotientIsometry` sends a vector of `P`
-to its class in the radical quotient of `L.restrict S`. -/
+/-- The inverse carrier equivalence of {name}`restrictRadicalQuotientIsometry` sends a vector of
+{lean}`P` to its class in the radical quotient of {lean}`L.restrict S`. -/
 @[simp]
 theorem restrictRadicalQuotientIsometry_carrierEquiv_symm_apply (y : P) :
     (restrictRadicalQuotientIsometry hle hP).carrierEquiv.symm (L.restrictCarrierEquiv P y) =

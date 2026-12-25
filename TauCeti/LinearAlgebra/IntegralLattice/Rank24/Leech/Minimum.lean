@@ -7,41 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The congruence model of the Leech lattice and its minimum
 
-The Leech lattice `Λ ⊆ ℚ^(Fin 24)`, glued from the Golay Construction B lattice `K` along the odd
-shift `s = (-3/2, 1/2, …, 1/2)`, has the following integral description. A vector `x` lies in `Λ`
-exactly when `x = a / 2` for an integer vector `a = 2b + m 𝟙` with `m ∈ {0, 1}`, the reduction of
-`b` modulo two a Golay codeword, and `∑ aᵢ ≡ 4m (mod 8)`. The case `m = 0` is the half-lattice `K`
-itself; the case `m = 1` is the coset `s + K`, since `a / 2 - s` is the integer vector `b + 2 e₀`.
+The Leech lattice $`\Lambda \subseteq \mathbb{Q}^{\operatorname{Fin}(24)}`, glued from the Golay
+Construction B lattice $`K` along the odd shift $`s = (-3/2, 1/2, \ldots, 1/2)`, has the following
+integral description. A vector $`x` lies in $`\Lambda` exactly when $`x = a / 2` for an integer
+vector $`a = 2b + m \mathbb{1}` with $`m \in \{0, 1\}`, the reduction of $`b` modulo two a Golay
+codeword, and $`\sum a_i \equiv 4m \pmod{8}`. The case $`m = 0` is the half-lattice $`K` itself; the
+case $`m = 1` is the coset $`s + K`, since $`a / 2 - s` is the integer vector $`b + 2 e_0`.
 
-In these coordinates the norm, the dot product halved, is `B(x, x) = ∑ aᵢ² / 8`. The four-case
-bound `∑ aᵢ² ≥ 32` for nonzero admissible `a`, which uses only the minimum distance `8` and the
-divisibility by four of the Golay weights, then shows that every nonzero vector of `Λ` has norm
-at least `4`. The shift `s` has norm exactly `4`, so the minimum of the Leech lattice is `4`. In
-particular the Leech lattice has no roots: it has no vector of norm `2`, and its root sublattice
-is zero. No theta series, sphere-packing bound, or uniqueness theorem is used.
+In these coordinates the norm, the dot product halved, is $`B(x, x) = \sum a_i^2 / 8`. The four-case
+bound $`\sum a_i^2 \ge 32` for nonzero admissible $`a`, which uses only the minimum distance $`8`
+and the divisibility by four of the Golay weights, then shows that every nonzero vector of
+$`\Lambda` has norm at least $`4`. The shift $`s` has norm exactly $`4`, so the minimum of the Leech
+lattice is $`4`. In particular the Leech lattice has no roots: it has no vector of norm $`2`, and
+its root sublattice is zero. No theta series, sphere-packing bound, or uniqueness theorem is used.
 
 ## Main declarations
 
-* `TauCeti.mem_leechLattice_carrier_iff_exists`: the congruence model of the Leech lattice.
-* `TauCeti.intCast_div_two_mem_leechLattice_carrier_iff`: the congruence model, for the half of an
-  integer vector.
-* `TauCeti.leechLattice_norm_intCast_div_two`: the norm `∑ aᵢ² / 8` in congruence coordinates.
-* `TauCeti.mem_vectorsOfNorm_leechLattice_iff`: the vectors of norm `n / 8` are the `a / 2` with
-  `∑ aᵢ² = n`.
-* `TauCeti.four_le_norm_leechLattice`: every nonzero vector of the Leech lattice has norm `≥ 4`.
-* `TauCeti.minimum_leechLattice`: the minimum of the Leech lattice is `4`.
-* `TauCeti.vectorsOfNorm_two_leechLattice` and `TauCeti.span_vectorsOfNorm_two_leechLattice`:
-  the Leech lattice has no roots, and its root sublattice is zero.
+* {forward}`TauCeti.mem_leechLattice_carrier_iff_exists`: the congruence model of the Leech lattice.
+* {forward}`TauCeti.intCast_div_two_mem_leechLattice_carrier_iff`: the congruence model, for the
+  half of an integer vector.
+* {forward}`TauCeti.leechLattice_norm_intCast_div_two`: the norm $`\sum a_i^2 / 8` in congruence
+  coordinates.
+* {forward}`TauCeti.mem_vectorsOfNorm_leechLattice_iff`: the vectors of norm $`n / 8` are the
+  $`a / 2` with $`\sum a_i^2 = n`.
+* {forward}`TauCeti.four_le_norm_leechLattice`: every nonzero vector of the Leech lattice has norm
+  $`\ge 4`.
+* {forward}`TauCeti.minimum_leechLattice`: the minimum of the Leech lattice is $`4`.
+* {forward}`TauCeti.vectorsOfNorm_two_leechLattice` and
+  {forward}`TauCeti.span_vectorsOfNorm_two_leechLattice`: the Leech lattice has no roots, and its
+  root sublattice is zero.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11, and
   Chapter 10, §1.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -50,8 +57,8 @@ namespace TauCeti
 
 open BinaryGolay IntegralLattice
 
-/-- A vector `b` of the even congruence class: `2b / 2 = b` lies in the Golay Construction B
-lattice exactly when `b` reduces to a Golay codeword and `∑ 2bᵢ ≡ 0 (mod 8)`. -/
+/-- A vector {lean}`b` of the even congruence class: $`2b / 2 = b` lies in the Golay Construction B
+lattice exactly when {lean}`b` reduces to a Golay codeword and $`\sum 2b_i \equiv 0 \pmod{8}`. -/
 private theorem even_mem_constructionBLattice_carrier_iff (b : Fin 24 → ℤ) :
     (fun i ↦ ((2 * b i + 0 : ℤ) : ℚ) / 2) ∈ constructionBLattice.carrier ↔
       (fun i ↦ (b i : ZMod 2)) ∈ TauCeti.BinaryGolay.code ∧ ∑ i,
@@ -65,9 +72,9 @@ private theorem even_mem_constructionBLattice_carrier_iff (b : Fin 24 → ℤ) :
   simp only [add_zero, mul_zero, ← Finset.mul_sum, Int.ModEq]
   omega
 
-/-- A vector `b` of the odd congruence class: `(2b + 𝟙) / 2` differs from the Leech shift by an
-element of the Golay Construction B lattice exactly when `b` reduces to a Golay codeword and
-`∑ (2bᵢ + 1) ≡ 4 (mod 8)`. The difference is the integer vector `b + 2 e₀`. -/
+/-- A vector {lean}`b` of the odd congruence class: $`(2b + 𝟙) / 2` differs from the Leech shift by
+an element of the Golay Construction B lattice exactly when {lean}`b` reduces to a Golay codeword
+and $`\sum (2b_i + 1) \equiv 4 \pmod{8}`. The difference is the integer vector $`b + 2 e_0`. -/
 private theorem odd_sub_leechShift_mem_constructionBLattice_carrier_iff (b : Fin 24 → ℤ) :
     (fun i ↦ ((2 * b i + 1 : ℤ) : ℚ) / 2) - leechShift ∈ constructionBLattice.carrier ↔
       (fun i ↦ (b i : ZMod 2)) ∈ TauCeti.BinaryGolay.code ∧ ∑ i,
@@ -96,9 +103,9 @@ private theorem odd_sub_leechShift_mem_constructionBLattice_carrier_iff (b : Fin
     Int.ModEq]
   omega
 
-/-- **The congruence model of the Leech lattice.** A vector `x` lies in the Leech lattice exactly
-when `x = a / 2` for an integer vector `a = 2b + m 𝟙` with `m ∈ {0, 1}`, `b` reducing to a Golay
-codeword modulo two, and `∑ aᵢ ≡ 4m (mod 8)`. -/
+/-- *The congruence model of the Leech lattice.* A vector {lean}`x` lies in the Leech lattice
+exactly when $`x = a / 2` for an integer vector $`a = 2b + m \mathbb{1}` with $`m \in \{0, 1\}`,
+$`b` reducing to a Golay codeword modulo two, and $`\sum a_i \equiv 4m \pmod{8}`. -/
 theorem mem_leechLattice_carrier_iff_exists (x : Fin 24 → ℚ) :
     x ∈ leechLattice.carrier ↔
       ∃ m : ℤ, (m = 0 ∨ m = 1) ∧ ∃ b : Fin 24 → ℤ,
@@ -141,9 +148,9 @@ theorem mem_leechLattice_carrier_iff_exists (x : Fin 24 → ℚ) :
     · exact Or.inl ((even_mem_constructionBLattice_carrier_iff b).mpr ⟨hb, hsum⟩)
     · exact Or.inr ((odd_sub_leechShift_mem_constructionBLattice_carrier_iff b).mpr ⟨hb, hsum⟩)
 
-/-- **The congruence model for integer vectors**: the half `a / 2` of an integer vector `a` lies
-in the Leech lattice exactly when `a = 2b + m 𝟙` with `m ∈ {0, 1}`, `b` reducing to a Golay
-codeword modulo two, and `∑ aᵢ ≡ 4m (mod 8)`. -/
+/-- *The congruence model for integer vectors*: the half $`a / 2` of an integer vector {lean}`a`
+lies in the Leech lattice exactly when $`a = 2b + m \mathbb{1}` with $`m \in \{0, 1\}`, $`b`
+reducing to a Golay codeword modulo two, and $`\sum a_i \equiv 4m \pmod{8}`. -/
 theorem intCast_div_two_mem_leechLattice_carrier_iff (a : Fin 24 → ℤ) :
     (fun i ↦ (a i : ℚ) / 2) ∈ leechLattice.carrier ↔
       ∃ m : ℤ, (m = 0 ∨ m = 1) ∧ ∃ b : Fin 24 → ℤ,
@@ -157,8 +164,8 @@ theorem intCast_div_two_mem_leechLattice_carrier_iff (a : Fin 24 → ℤ) :
   rw [div_left_inj₀ two_ne_zero]
   exact Int.cast_inj
 
-/-- **The form in congruence coordinates**: the Leech lattice pairing of `a / 2` and `b / 2` is
-`∑ aᵢ bᵢ / 8`. -/
+/-- *The form in congruence coordinates*: the Leech lattice pairing of $`a / 2` and $`b / 2` is
+$`\sum a_i b_i / 8`. -/
 theorem leechLattice_form_intCast_div_two (a b : Fin 24 → ℤ) :
     leechLattice.form (fun i ↦ (a i : ℚ) / 2) (fun i ↦ (b i : ℚ) / 2) =
       ((∑ i, a i * b i : ℤ) : ℚ) / 8 := by
@@ -168,13 +175,14 @@ theorem leechLattice_form_intCast_div_two (a b : Fin 24 → ℤ) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- **The norm in congruence coordinates**: the Leech lattice norm of `a / 2` is `∑ aᵢ² / 8`. -/
+/-- *The norm in congruence coordinates*: the Leech lattice norm of $`a / 2` is $`\sum a_i^2 / 8`.
+-/
 theorem leechLattice_norm_intCast_div_two (a : Fin 24 → ℤ) :
     leechLattice.norm (fun i ↦ (a i : ℚ) / 2) = ((∑ i, a i ^ 2 : ℤ) : ℚ) / 8 := by
   simp only [norm_apply, leechLattice_form_intCast_div_two, sq]
 
-/-- **The norm shells in congruence coordinates**: a vector `x` of the Leech lattice has norm
-`n / 8` exactly when `x = a / 2` for an integer vector `a` with `∑ aᵢ² = n`. -/
+/-- *The norm shells in congruence coordinates*: a vector {lean}`x` of the Leech lattice has norm
+$`n / 8` exactly when $`x = a / 2` for an integer vector $`a` with $`\sum a_i^2 = n`. -/
 theorem mem_vectorsOfNorm_leechLattice_iff (x : leechLattice) (n : ℤ) :
     x ∈ leechLattice.vectorsOfNorm ((n : ℚ) / 8) ↔
       ∃ a : Fin 24 → ℤ, ∑ i, a i ^ 2 = n ∧ (x : Fin 24 → ℚ) = fun i ↦ (a i : ℚ) / 2 := by
@@ -188,8 +196,8 @@ theorem mem_vectorsOfNorm_leechLattice_iff (x : leechLattice) (n : ℤ) :
   · rintro ⟨a, ha, hxa⟩
     rw [hxa, leechLattice_norm_intCast_div_two, ha]
 
-/-- **Every nonzero vector of the Leech lattice has norm at least four.** In congruence
-coordinates `x = a / 2` this is the four-case bound `∑ aᵢ² ≥ 32`. -/
+/-- *Every nonzero vector of the Leech lattice has norm at least four.* In congruence
+coordinates $`x = a / 2` this is the four-case bound $`\sum a_i^2 \ge 32`. -/
 theorem four_le_norm_leechLattice {x : Fin 24 → ℚ} (hx : x ∈ leechLattice.carrier)
     (hne : x ≠ 0) : 4 ≤ leechLattice.norm x := by
   obtain ⟨m, hm, b, hb, hsum, rfl⟩ := (mem_leechLattice_carrier_iff_exists x).mp hx
@@ -209,8 +217,8 @@ instance instNontrivialLeechLattice : Nontrivial leechLattice :=
   nontrivial_of_ne ⟨leechShift, leechShift_mem_leechLattice_carrier⟩ 0
     fun h ↦ leechShift_ne_zero (congrArg Subtype.val h)
 
-/-- **The minimum of the Leech lattice is four**: every nonzero vector has norm at least `4`, and
-the odd shift has norm exactly `4`. -/
+/-- *The minimum of the Leech lattice is four*: every nonzero vector has norm at least $`4`, and
+the odd shift has norm exactly $`4`. -/
 @[simp]
 theorem minimum_leechLattice : leechLattice.minimum = 4 := by
   have hleast :
@@ -226,13 +234,13 @@ theorem minimum_leechLattice : leechLattice.minimum = 4 := by
       exact_mod_cast h
   exact_mod_cast isPosDef_leechLattice.isPosSemidef.isLeast_minimum.unique hleast
 
-/-- **The Leech lattice has no roots**: it has no vector of norm `2`. -/
+/-- *The Leech lattice has no roots*: it has no vector of norm $`2`. -/
 @[simp]
 theorem vectorsOfNorm_two_leechLattice : leechLattice.vectorsOfNorm 2 = ∅ :=
   isPosDef_leechLattice.isPosSemidef.vectorsOfNorm_eq_empty_of_lt_minimum two_ne_zero
     (by rw [minimum_leechLattice]; norm_num)
 
-/-- **The root sublattice of the Leech lattice is zero**: the span of its norm-`2` vectors in the
+/-- *The root sublattice of the Leech lattice is zero*: the span of its norm-$`2` vectors in the
 ambient space is trivial. -/
 theorem span_vectorsOfNorm_two_leechLattice :
     Submodule.span ℤ

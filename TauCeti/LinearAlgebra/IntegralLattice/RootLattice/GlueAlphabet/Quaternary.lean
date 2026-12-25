@@ -8,28 +8,32 @@ module
 public import TauCeti.InformationTheory.Coding.D4
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.CosetMinimum
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Labels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `D₄` glue labels as a field of four elements
+# The $`D_4` glue labels as a field of four elements
 
-The glue alphabet of `D₄` is the Klein four-group with Conway--Sloane labels `0`, `1 = s`,
-`2 = v`, `3 = c`. Given a root `ω` of `X² + X + 1` in a field `F₄` of four elements, these labels
-are identified with `0, ω, 1, ω²`, as an isometry onto the quaternary `D₄` alphabet of
-`TauCeti.typeD4QuaternaryQuadraticModule`, whose nonzero elements have quadratic value `1 / 2`.
+The glue alphabet of $`D_4` is the Klein four-group with Conway--Sloane labels $`0`, $`1 = s`,
+$`2 = v`, $`3 = c`. Given a root $`\omega` of $`X^2 + X + 1` in a field $`F_4` of four elements,
+these labels are identified with $`0, \omega, 1, \omega^2`, as an isometry onto the quaternary
+$`D_4` alphabet of {name}`TauCeti.typeD4QuaternaryQuadraticModule`, whose nonzero elements have
+quadratic value $`1 / 2`.
 
 ## Main declarations
 
-* `TauCeti.typeD4GlueAlphabetQuaternaryIsometry`: the label identification above.
-* `TauCeti.glueAlphabetIsometry_D_four_apply`: the glue isometry of `D₄` factors through these
-  quaternary coordinates.
-* `TauCeti.typeD4GlueAlphabetQuaternaryIsometry_glueLabelEquiv`: the labels `0, 1, 2, 3`
-  correspond to `0, ω, 1, ω²`.
-* `TauCeti.sum_glueMinimum_eq_hammingNorm`: the shortest norm of a word in copies of the `D₄`
-  glue alphabet is the Hamming weight of its image in `F₄`.
+* {forward}`TauCeti.typeD4GlueAlphabetQuaternaryIsometry`: the label identification above.
+* {forward}`TauCeti.glueAlphabetIsometry_D_four_apply`: the glue isometry of $`D_4` factors through
+  these quaternary coordinates.
+* {forward}`TauCeti.typeD4GlueAlphabetQuaternaryIsometry_glueLabelEquiv`: the labels $`0, 1, 2, 3`
+  correspond to $`0, \omega, 1, \omega^2`.
+* {forward}`TauCeti.sum_glueMinimum_eq_hammingNorm`: the shortest norm of a word in copies of the
+  $`D_4` glue alphabet is the Hamming weight of its image in $`F_4`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §§3 and 7, and Chapter 7, §§8–9.
 -/
 
@@ -41,10 +45,10 @@ open DynkinType IntegralLattice
 
 variable {F : Type*} [Field F] [Finite F] (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
 
-/-- **The `D₄` glue alphabet as a field of four elements**: the isometry onto the quaternary `D₄`
-alphabet sending the vector label `[2] = v` to `1`, the spinor label `[1] = s` to `ω` and the
-cospinor label `[3] = c` to `ω²`. It is the composite of the identifications of both sides with the
-discriminant module of the checkerboard lattice `D₄`. -/
+/-- *The $`D_4` glue alphabet as a field of four elements*: the isometry onto the quaternary $`D_4`
+alphabet sending the vector label $`[2] = v` to $`1`, the spinor label $`[1] = s` to {lean}`ω` and
+the cospinor label $`[3] = c` to $`\omega^2`. It is the composite of the identifications of both
+sides with the discriminant module of the checkerboard lattice $`D_4`. -/
 noncomputable def typeD4GlueAlphabetQuaternaryIsometry :
     FiniteQuadraticModule.Isometry ((D 4).glueAlphabet (isSimplyLaced_D 4))
       (typeD4QuaternaryQuadraticModule hF) :=
@@ -53,7 +57,8 @@ noncomputable def typeD4GlueAlphabetQuaternaryIsometry :
     (checkerboardDiscriminantQuadraticIsometry 4 (by decide)).trans
       (typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).symm
 
-/-- The label identification sends the Klein four model `(a, b)` of a `D₄` label to `a + bω`. -/
+/-- The label identification sends the Klein four model $`(a, b)` of a $`D_4` label to
+$`a + b\omega`. -/
 theorem typeD4GlueAlphabetQuaternaryIsometry_apply
     (x : (D 4).glueAlphabet (isSimplyLaced_D 4)) :
     typeD4GlueAlphabetQuaternaryIsometry hF hω x =
@@ -66,10 +71,10 @@ theorem typeD4GlueAlphabetQuaternaryIsometry_apply
   exact (checkerboardDiscriminantQuadraticIsometry_apply 4 _ _).trans
     (congrArg _ (AddEquiv.symm_apply_apply _ _).symm)
 
-/-- **The `D₄` glue identification factors through the quaternary coordinates**: the glue isometry
-of `D₄` is the label identification `typeD4GlueAlphabetQuaternaryIsometry`, followed by the
-quaternary coordinates `typeD4QuaternaryDiscriminantQuadraticIsometry` of the checkerboard
-discriminant group and the transport along `rootLatticeIsometryCheckerboard`. -/
+/-- *The $`D_4` glue identification factors through the quaternary coordinates*: the glue isometry
+of $`D_4` is the label identification {name}`typeD4GlueAlphabetQuaternaryIsometry`, followed by the
+quaternary coordinates {name}`typeD4QuaternaryDiscriminantQuadraticIsometry` of the checkerboard
+discriminant group and the transport along {name}`rootLatticeIsometryCheckerboard`. -/
 theorem glueAlphabetIsometry_D_four_apply (hv : (D 4).Valid) (ht : (D 4).IsSimplyLaced)
     (x : (D 4).glueAlphabet ht) :
     (D 4).glueAlphabetIsometry hv ht x =
@@ -82,7 +87,7 @@ theorem glueAlphabetIsometry_D_four_apply (hv : (D 4).Valid) (ht : (D 4).IsSimpl
   -- `ZMod 2 × ZMod 2` only up to unfolding, so the cancellation is applied in term mode.
   exact congrArg _ (congrArg _ (AddEquiv.symm_apply_apply _ _).symm)
 
-/-- **The Conway--Sloane labels `0, 1, 2, 3` of `D₄` correspond to `0, ω, 1, ω²`.** -/
+/-- *The Conway--Sloane labels $`0, 1, 2, 3` of $`D_4` correspond to $`0, \omega, 1, \omega^2`.* -/
 @[simp]
 theorem typeD4GlueAlphabetQuaternaryIsometry_glueLabelEquiv (i : Fin 4) :
     typeD4GlueAlphabetQuaternaryIsometry hF hω ((D 4).glueLabelEquiv (isSimplyLaced_D 4) i) =
@@ -90,8 +95,8 @@ theorem typeD4GlueAlphabetQuaternaryIsometry_glueLabelEquiv (i : Fin 4) :
   rw [typeD4GlueAlphabetQuaternaryIsometry_apply, glueLabelEquiv_D_of_even]
   fin_cases i <;> simp
 
-/-- **The shortest norm of a word in copies of the `D₄` glue alphabet is its Hamming weight**:
-every nonzero `D₄` label has shortest norm `1`. -/
+/-- *The shortest norm of a word in copies of the $`D_4` glue alphabet is its Hamming weight*:
+every nonzero $`D_4` label has shortest norm $`1`. -/
 theorem sum_glueMinimum_eq_hammingNorm [DecidableEq F] {ι : Type*} [Fintype ι]
     (w : ι → (D 4).glueAlphabet (isSimplyLaced_D 4)) :
     ∑ j, (D 4).glueMinimum (isSimplyLaced_D 4) (w j) =

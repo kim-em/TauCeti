@@ -18,54 +18,60 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.SimpleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of linear independence of coordinate vectors
 
-A family of vectors in a finite coordinate space over a field `K` is linearly independent
-exactly when its image under `algebraMap K S` is linearly independent over `S`, for any
-nontrivial commutative semiring `S`. More generally this holds whenever `S` is a flat and
-faithful algebra over a commutative semiring `K`. Mathlib's `linearIndependent_algebraMap_comp_iff`
+A family of vectors in a finite coordinate space over a field $`K` is linearly independent exactly
+when its image under {name}`algebraMap` from $`K` to $`S` is linearly independent over $`S`, for any
+nontrivial commutative semiring $`S`. More generally this holds whenever $`S` is a flat and faithful
+algebra over a commutative semiring $`K`. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.LinearIndependent.BaseChange")}`linearIndependent_algebraMap_comp_iff`
 proves this for a faithful algebra between commutative rings whose target is a domain; a field
 source removes every hypothesis on the target beyond nontriviality.
 
-Without flatness, a family `v` of coordinate vectors `ι → R` that admits a dual family of linear
-forms, `φ x (v y)` being `1` for `x = y` and `0` otherwise, is linearly independent
-(`LinearIndependent.of_pairwise_dual_eq_zero_one`). Applying any ring homomorphism `f : R →+* A`
-to every coordinate keeps it linearly independent over `A`, since the linear forms can be written
-as row vectors and mapped along `f` as well. For instance, a basis over `R` of a direct summand of
-`ι → R` stays linearly independent over every `R`-algebra.
+Without flatness, a family $`v` of coordinate vectors $`\iota \to R` that admits a dual family of
+linear forms, $`\varphi(x)(v(y))` being $`1` for $`x = y` and $`0` otherwise, is linearly
+independent ({name}`LinearIndependent.of_pairwise_dual_eq_zero_one`). Applying any ring homomorphism
+$`f \colon R \to_{+*} A` to every coordinate keeps it linearly independent over $`A`, since the
+linear forms can be written as row vectors and mapped along $`f` as well. For instance, a basis
+over $`R` of a direct summand of $`\iota \to R` stays linearly independent over every $`R`-algebra.
 
 Spanning passes in the other direction, from any field to a faithful one. If the images in a field
-`k` of a family of coordinate vectors over a commutative ring `A` span `ι → k`, then their images
-span `ι → K` for every field `K` into which `A` embeds: some `ι` of the vectors form a square matrix
-whose determinant is nonzero in `k`, hence nonzero in `A` and in `K`. Taking `k` a residue field of
-`A` and `K` its fraction field, spanning at one closed point gives spanning at the generic point.
+$`k` of a family of coordinate vectors over a commutative ring $`A` span $`\iota \to k`, then their
+images span $`\iota \to K` for every field $`K` into which $`A` embeds: some $`\iota` of the vectors
+form a square matrix whose determinant is nonzero in $`k`, hence nonzero in $`A` and in $`K`. Taking
+$`k` a residue field of $`A` and $`K` its fraction field, spanning at one closed point gives
+spanning at the generic point.
 
 ## Main results
 
-* `TauCeti.linearIndependent_algebraMap_comp_iff_of_flat`,
-  `TauCeti.linearIndependent_algebraMap_comp_iff_of_field`: base change of linear independence
-  along a flat and faithful algebra, or from a field.
-* `TauCeti.span_range_algebraMap_comp_eq_top_of_span_eq_top`: coordinate vectors over `A` whose
-  images span over one field `k` have images spanning over every field `K` containing `A`.
-* `LinearIndependent.map_of_pairwise_dual_eq_zero_one`: the coordinatewise images `f ∘ v x` of a
-  family with a dual family are linearly independent over `A`.
+* {forward}`TauCeti.linearIndependent_algebraMap_comp_iff_of_flat`,
+  {forward}`TauCeti.linearIndependent_algebraMap_comp_iff_of_field`: base change of linear
+  independence along a flat and faithful algebra, or from a field.
+* {forward}`TauCeti.span_range_algebraMap_comp_eq_top_of_span_eq_top`: coordinate vectors over $`A`
+  whose images span over one field $`k` have images spanning over every field $`K` containing $`A`.
+* {forward}`LinearIndependent.map_of_pairwise_dual_eq_zero_one`: the coordinatewise images
+  $`f \circ v x` of a family with a dual family are linearly independent over $`A`.
 
 ## References
 
 * The reflecting direction adapts the converse direction of Oliver Nash's Mathlib lemma
-  `linearIndependent_algebraMap_comp_iff` in
-  `Mathlib/LinearAlgebra/LinearIndependent/BaseChange.lean`. The preserving direction uses
-  flatness of `S` over `K`, through Mathlib's `Module.Flat.linearIndependent_one_tmul`.
+  {name (scope := "Mathlib.LinearAlgebra.LinearIndependent.BaseChange")}`linearIndependent_algebraMap_comp_iff`
+  in {module -checked}`Mathlib.LinearAlgebra.LinearIndependent.BaseChange`. The preserving direction
+  uses flatness of $`S` over $`K`, through Mathlib's {name}`Module.Flat.linearIndependent_one_tmul`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- For a flat and faithful algebra `S` over `K`, applying `algebraMap K S` to every coordinate
-preserves and reflects linear independence of a family in a finite coordinate space. -/
+/-- For a flat and faithful algebra {lean}`S` over {lean}`K`, applying {lean}`algebraMap K S` to
+every coordinate preserves and reflects linear independence of a family in a finite coordinate
+space. -/
 theorem linearIndependent_algebraMap_comp_iff_of_flat {K S ι ι' : Type*} [CommSemiring K]
     [CommSemiring S] [Algebra K S] [Module.Flat K S] [FaithfulSMul K S] [Finite ι']
     {v : ι → ι' → K} :
@@ -88,9 +94,9 @@ theorem linearIndependent_algebraMap_comp_iff_of_flat {K S ι ι' : Type*} [Comm
     exact (e.toLinearMap.linearIndependent_iff_of_injOn e.injective.injOn).2
       (Module.Flat.linearIndependent_one_tmul h)
 
-/-- Over a field source, applying `algebraMap K S` to every coordinate preserves and reflects
+/-- Over a field source, applying {lean}`algebraMap K S` to every coordinate preserves and reflects
 linear independence of a family in a finite coordinate space, for any nontrivial commutative
-semiring `S`. -/
+semiring {lean}`S`. -/
 @[simp]
 theorem linearIndependent_algebraMap_comp_iff_of_field {K S ι ι' : Type*} [Field K]
     [CommSemiring S] [Nontrivial S] [Algebra K S] [Finite ι'] {v : ι → ι' → K} :
@@ -104,9 +110,9 @@ theorem linearIndependent_algebraMap_comp_iff_of_field {K S ι ι' : Type*} [Fie
     infer_instance
   exact linearIndependent_algebraMap_comp_iff_of_flat
 
-/-- **Spanning passes from any field to a faithful one.** If the images in a field `k` of a
-family `v` of coordinate vectors over a commutative ring `A` span `ι → k`, then their images span
-`ι → K` for every field `K` into which `A` embeds. -/
+/-- *Spanning passes from any field to a faithful one.* If the images in a field {lean}`k` of a
+family {lean}`v` of coordinate vectors over a commutative ring {lean}`A` span $`\iota \to k`, then
+their images span $`\iota \to K` for every field {lean}`K` into which {lean}`A` embeds. -/
 theorem span_range_algebraMap_comp_eq_top_of_span_eq_top {A k K X ι : Type*} [CommRing A]
     [Field k] [Field K] [Algebra A k] [Algebra A K] [FaithfulSMul A K] [Finite ι]
     {v : X → ι → A} (h : Submodule.span k (Set.range fun x ↦ algebraMap A k ∘ v x) = ⊤) :
@@ -136,9 +142,10 @@ end TauCeti
 
 variable {X ι R A : Type*} [Finite ι] [CommSemiring R] [CommRing A]
 
-/-- If a family `v` of coordinate vectors over `R` admits linear forms `φ` with `φ x (v y)` equal
-to `1` for `x = y` and to `0` otherwise, then its coordinatewise images `f ∘ v x` under a ring
-homomorphism `f : R →+* A` are linearly independent over `A`. -/
+/-- If a family {lean}`v` of coordinate vectors over {lean}`R` admits linear forms {lean}`φ` with
+$`\varphi(x)(v(y))` equal to $`1` for $`x = y` and to $`0` otherwise, then its coordinatewise images
+$`f \circ v x` under a ring homomorphism {lean}`f : R →+* A` are linearly independent over
+{lean}`A`. -/
 theorem LinearIndependent.map_of_pairwise_dual_eq_zero_one (f : R →+* A) (v : X → ι → R)
     (φ : X → Module.Dual R (ι → R)) (h1 : Pairwise fun x y ↦ φ x (v y) = 0)
     (h2 : ∀ x, φ x (v x) = 1) : LinearIndependent A fun x ↦ f ∘ v x := by

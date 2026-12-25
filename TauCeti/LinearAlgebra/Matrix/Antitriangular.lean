@@ -9,35 +9,38 @@ public import TauCeti.LinearAlgebra.Matrix.Signature
 import TauCeti.LinearAlgebra.Matrix.Determinant.Antitriangular
 import TauCeti.LinearAlgebra.Pi.Coordinates
 import TauCeti.LinearAlgebra.QuadraticForm.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antitriangular matrices: inertia and signature
 
-A square matrix `A` indexed by `Fin n` is *antitriangular* when its entries strictly below the
-antidiagonal vanish: `A i j = 0` whenever `n ≤ i + j`. Its determinant is computed in
-`TauCeti.LinearAlgebra.Matrix.Determinant.Antitriangular`.
+A square matrix $`A` indexed by {forward_lean}`Fin n` is _antitriangular_ when its entries strictly
+below the antidiagonal vanish: $`A(i, j) = 0` whenever $`n \le i + j`. Its determinant is computed
+in {module}`TauCeti.LinearAlgebra.Matrix.Determinant.Antitriangular`.
 
-When moreover every antidiagonal entry of `A` is positive, over a linearly ordered field, the
-quadratic form `x ↦ xᵀ A x` has inertia indices determined by `n` alone, whatever the entries
-above the antidiagonal are: the positive index is `n - ⌊n / 2⌋` and the negative index is
-`⌊n / 2⌋`. Hence, when every antidiagonal entry is the same nonzero `c`, the signature of `A` is
-`0` when `n` is even and `sign c` when `n` is odd (Basu–Pollack–Roy, Lemma 9.5). The proof is by
-inertia bounds: the form is nondegenerate, it vanishes on the vectors supported on the last
-`⌊n / 2⌋` coordinates, and it is nonnegative on the vectors supported on the last `n - ⌊n / 2⌋`
-coordinates.
+When moreover every antidiagonal entry of $`A` is positive, over a linearly ordered field, the
+quadratic form $`x \mapsto x^T A x` has inertia indices determined by $`n` alone, whatever the
+entries above the antidiagonal are: the positive index is $`n - \lfloor n / 2\rfloor` and the
+negative index is $`\lfloor n / 2\rfloor`. Hence, when every antidiagonal entry is the same nonzero
+$`c`, the signature of $`A` is $`0` when $`n` is even and $`\operatorname{sign}(c)` when $`n` is odd
+(Basu–Pollack–Roy, Lemma 9.5). The proof is by inertia bounds: the form is nondegenerate, it
+vanishes on the vectors supported on the last $`\lfloor n / 2\rfloor` coordinates, and it is
+nonnegative on the vectors supported on the last $`n - \lfloor n / 2\rfloor` coordinates.
 
 ## Main results
 
-* `Matrix.nondegenerate_toQuadraticForm'_of_antitriangular`: an antitriangular matrix with
+* {forward}`Matrix.nondegenerate_toQuadraticForm'_of_antitriangular`: an antitriangular matrix with
   positive antidiagonal has a nondegenerate quadratic form.
-* `Matrix.sigPos_toQuadraticForm'_of_antitriangular` and
-  `Matrix.sigNeg_toQuadraticForm'_of_antitriangular`: the indices of inertia of an antitriangular
-  matrix with positive antidiagonal.
-* `Matrix.signature_of_antitriangular`: its signature for a constant nonzero antidiagonal.
+* {forward}`Matrix.sigPos_toQuadraticForm'_of_antitriangular` and
+  {forward}`Matrix.sigNeg_toQuadraticForm'_of_antitriangular`: the indices of inertia of an
+  antitriangular matrix with positive antidiagonal.
+* {forward}`Matrix.signature_of_antitriangular`: its signature for a constant nonzero antidiagonal.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer
   (2006), Lemma 9.5.
 -/
 
@@ -51,7 +54,7 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
   {A : Matrix (Fin n) (Fin n) 𝕜}
 
 /-- An antitriangular matrix with positive antidiagonal has a nondegenerate quadratic form: the
-full polar matrix `A + Aᵀ` is antitriangular with positive antidiagonal. -/
+full polar matrix $`A + A^T` is antitriangular with positive antidiagonal. -/
 theorem nondegenerate_toQuadraticForm'_of_antitriangular
     (hA : ∀ i j : Fin n, n ≤ (i : ℕ) + j → A i j = 0)
     (hc : ∀ i j : Fin n, (i : ℕ) + j + 1 = n → 0 < A i j) :
@@ -66,9 +69,9 @@ theorem nondegenerate_toQuadraticForm'_of_antitriangular
   rw [Matrix.add_apply, transpose_apply]
   exact (add_pos (hc _ _ (hdiag i)) (hc _ _ (by have := hdiag i; omega))).ne'
 
-/-- **The positive index of an antitriangular matrix.** If the entries of `A` strictly below the
-antidiagonal vanish and its antidiagonal entries are positive, the quadratic form of `A` has
-positive index of inertia `n - n / 2`. -/
+/-- *The positive index of an antitriangular matrix.* If the entries of {lean}`A` strictly below the
+antidiagonal vanish and its antidiagonal entries are positive, the quadratic form of {lean}`A` has
+positive index of inertia $`n - n / 2`. -/
 theorem sigPos_toQuadraticForm'_of_antitriangular
     (hA : ∀ i j : Fin n, n ≤ (i : ℕ) + j → A i j = 0)
     (hc : ∀ i j : Fin n, (i : ℕ) + j + 1 = n → 0 < A i j) :
@@ -115,9 +118,9 @@ theorem sigPos_toQuadraticForm'_of_antitriangular
   · simp [hx j hj]
   simp [hA i j (by omega)]
 
-/-- **The negative index of an antitriangular matrix.** If the entries of `A` strictly below the
-antidiagonal vanish and its antidiagonal entries are positive, the quadratic form of `A` has
-negative index of inertia `n / 2`. -/
+/-- *The negative index of an antitriangular matrix.* If the entries of {lean}`A` strictly below the
+antidiagonal vanish and its antidiagonal entries are positive, the quadratic form of {lean}`A` has
+negative index of inertia $`n / 2`. -/
 theorem sigNeg_toQuadraticForm'_of_antitriangular
     (hA : ∀ i j : Fin n, n ≤ (i : ℕ) + j → A i j = 0)
     (hc : ∀ i j : Fin n, (i : ℕ) + j + 1 = n → 0 < A i j) :
@@ -127,9 +130,10 @@ theorem sigNeg_toQuadraticForm'_of_antitriangular
   rw [Module.finrank_fin_fun, sigPos_toQuadraticForm'_of_antitriangular hA hc] at hsum
   omega
 
-/-- **The signature of an antitriangular matrix** (Basu–Pollack–Roy, Lemma 9.5). If the entries
-of `A` strictly below the antidiagonal vanish and its antidiagonal entries are all equal to
-`c ≠ 0`, the signature of `A` is `0` when `n` is even and `sign c` when `n` is odd. -/
+/-- *The signature of an antitriangular matrix* (Basu–Pollack–Roy, Lemma 9.5). If the entries of
+{lean}`A` strictly below the antidiagonal vanish and its antidiagonal entries are all equal to
+$`c \ne 0`, the signature of {lean}`A` is $`0` when {lean}`n` is even and $`\operatorname{sign}(c)`
+when {lean}`n` is odd. -/
 theorem signature_of_antitriangular {c : 𝕜} (hA : ∀ i j : Fin n, n ≤ (i : ℕ) + j → A i j = 0)
     (hc : ∀ i j : Fin n, (i : ℕ) + j + 1 = n → A i j = c) (hc0 : c ≠ 0) :
     signature A = if Even n then 0 else (SignType.sign c : ℤ) := by

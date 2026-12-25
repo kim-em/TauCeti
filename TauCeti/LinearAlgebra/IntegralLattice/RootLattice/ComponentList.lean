@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations
 -- The discriminant quadratic module of an orthogonal sum is the orthogonal product of the
 -- component discriminant quadratic modules, the induction step of the list construction.
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 -- Each component's glue alphabet, with its isometry to the discriminant form of the component's
 -- root lattice.
 
@@ -20,48 +23,63 @@ displayed component order, and report the discriminant form of the component sum
 coordinates.  This file builds that coordinate language for an arbitrary ordered list of ADE
 components, uniformly in the components and without a case split on the individual types.
 
-An ADE component is `TauCeti.DynkinType.Component`, a valid simply-laced Dynkin type.  For a list
-`l` of components:
+An ADE component is {forward}`TauCeti.DynkinType.Component`, a valid simply-laced Dynkin type. For a
+list $`l` of components:
 
-* `TauCeti.DynkinType.componentAlphabet l` is the dependent coordinate product of the component
-  glue alphabets `TauCeti.DynkinType.Component.glueAlphabet`, so that a glue word carries one label
-  per component, each drawn from that component's own alphabet.  In particular the `Dₙ` factor is
-  the parity-dependent alphabet of `TauCeti.DynkinType.glueAlphabet`, not a single cyclic group.
-* `TauCeti.DynkinType.componentSumLattice l` is the orthogonal sum of the component root lattices,
-  nested to the right, with the zero lattice for the empty list.  It is even and nondegenerate.
-* `TauCeti.DynkinType.componentDiscriminantIsometry l` is the induced isometry from the glue
-  alphabet of `l` to the discriminant quadratic module of `componentSumLattice l`.  It is built by
-  induction out of the component isometries and the orthogonal-sum discriminant equivalence, and
-  its value on a glue word is recorded by `componentDiscriminantIsometry_cons`.
+* {forward_lean}`TauCeti.DynkinType.componentAlphabet l` is the dependent coordinate product of the
+  component glue alphabets {forward}`TauCeti.DynkinType.Component.glueAlphabet`, so that a glue word
+  carries one label per component, each drawn from that component's own alphabet. In particular the
+  $`D_n` factor is the parity-dependent alphabet of {name}`TauCeti.DynkinType.glueAlphabet`, not a
+  single cyclic group.
+* {forward_lean}`TauCeti.DynkinType.componentSumLattice l` is the orthogonal sum of the component
+  root lattices, nested to the right, with the zero lattice for the empty list. It is even and
+  nondegenerate.
+* {forward_lean}`TauCeti.DynkinType.componentDiscriminantIsometry l` is the induced isometry from
+  the glue alphabet of $`l` to the discriminant quadratic module of
+  {forward_lean (ns := TauCeti.DynkinType.Component)}`componentSumLattice l`. It is built by
+  induction out of the component isometries and the orthogonal-sum discriminant equivalence, and its
+  value on a glue word is recorded by
+  {forward (full := TauCeti.DynkinType.componentDiscriminantIsometry_cons)}`componentDiscriminantIsometry_cons`.
 * A componentwise isometry of the component lists induces an isometry of the glue alphabets and an
   isometry of the component sums, and the component-list discriminant isometry intertwines them
-  (`componentDiscriminantIsometry_natural`).
+  ({forward (full := TauCeti.DynkinType.componentDiscriminantIsometry_natural)}`componentDiscriminantIsometry_natural`).
 
 ## Main declarations
 
-* `TauCeti.DynkinType.Component`: an ADE component, with its root lattice and glue alphabet.
-* `TauCeti.DynkinType.componentAlphabet`: the glue alphabet of an ordered component list.
-* `TauCeti.DynkinType.componentSumLattice`: the orthogonal sum of the component root lattices.
-* `TauCeti.DynkinType.componentSumLattice_nil`, `componentSumLattice_cons`,
-  `TauCeti.DynkinType.Component.rootLattice_eq`, `emptyComponentSum_eq`, `componentAlphabet_nil`,
-  `componentAlphabet_cons`: the defining equations of these constructions, which record their values
-  on the underlying lattices and alphabets.
-* `TauCeti.DynkinType.componentDiscriminantIsometry`: the induced isometry of discriminant forms.
-* `TauCeti.DynkinType.ComponentIsometry`, `componentSumIsometry`, `componentAlphabetIsometry`:
+* {forward}`TauCeti.DynkinType.Component`: an ADE component, with its root lattice and glue
+  alphabet.
+* {forward}`TauCeti.DynkinType.componentAlphabet`: the glue alphabet of an ordered component list.
+* {forward}`TauCeti.DynkinType.componentSumLattice`: the orthogonal sum of the component root
+  lattices.
+* {forward}`TauCeti.DynkinType.componentSumLattice_nil`,
+  {forward (full := TauCeti.DynkinType.componentSumLattice_cons)}`componentSumLattice_cons`,
+  {forward}`TauCeti.DynkinType.Component.rootLattice_eq`,
+  {forward (full := TauCeti.DynkinType.emptyComponentSum_eq)}`emptyComponentSum_eq`,
+  {forward (full := TauCeti.DynkinType.componentAlphabet_nil)}`componentAlphabet_nil`,
+  {forward (full := TauCeti.DynkinType.componentAlphabet_cons)}`componentAlphabet_cons`: the
+  defining equations of these constructions, which record their values on the underlying lattices
+  and alphabets.
+* {forward}`TauCeti.DynkinType.componentDiscriminantIsometry`: the induced isometry of discriminant
+  forms.
+* {forward}`TauCeti.DynkinType.ComponentIsometry`,
+  {forward (full := TauCeti.DynkinType.componentSumIsometry)}`componentSumIsometry`,
+  {forward (full := TauCeti.DynkinType.componentAlphabetIsometry)}`componentAlphabetIsometry`:
   componentwise isometries of two component lists and their two induced isometries.
-* `TauCeti.DynkinType.Component.glueAlphabetIsometry_apply`, `componentSumIsometry_nil`,
-  `componentSumIsometry_cons`, `componentAlphabetIsometry_cons`,
-  `glueAlphabetIsometry_componentGlueAlphabetIsometry`: the evaluation laws that characterise these
-  isometries on glue labels and on component vectors, so that downstream proofs do not unfold their
-  constructions.
-* `TauCeti.DynkinType.componentDiscriminantIsometry_natural`: naturality of the component-list
-  discriminant isometry under those componentwise isometries.
+* {forward}`TauCeti.DynkinType.Component.glueAlphabetIsometry_apply`,
+  {forward (full := TauCeti.DynkinType.componentSumIsometry_nil)}`componentSumIsometry_nil`,
+  {forward (full := TauCeti.DynkinType.componentSumIsometry_cons)}`componentSumIsometry_cons`,
+  {forward (full := TauCeti.DynkinType.componentAlphabetIsometry_cons)}`componentAlphabetIsometry_cons`,
+  {forward (full := TauCeti.DynkinType.glueAlphabetIsometry_componentGlueAlphabetIsometry)}`glueAlphabetIsometry_componentGlueAlphabetIsometry`:
+  the evaluation laws that characterise these isometries on glue labels and on component vectors, so
+  that downstream proofs do not unfold their constructions.
+* {forward}`TauCeti.DynkinType.componentDiscriminantIsometry_natural`: naturality of the
+  component-list discriminant isometry under those componentwise isometries.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3, and
   Chapter 16, §1.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
 -/
 
 public section
@@ -159,8 +177,8 @@ root lattices, with the zero lattice for the empty list. -/
 theorem componentSumLattice_nil : componentSumLattice [] = emptyComponentSum :=
   (rfl)
 
-/-- The orthogonal sum of a component list starting with `c` is the orthogonal sum of the root
-lattice of `c` with the orthogonal sum of the rest of the list. -/
+/-- The orthogonal sum of a component list starting with {lean}`c` is the orthogonal sum of the root
+lattice of {lean}`c` with the orthogonal sum of the rest of the list. -/
 theorem componentSumLattice_cons (c : Component) (cs : List Component) :
     componentSumLattice (c :: cs) = c.rootLattice.orthogonalSum (componentSumLattice cs) :=
   (rfl)
@@ -197,8 +215,8 @@ theorem componentAlphabet_nil :
 instance subsingleton_componentAlphabet_nil : Subsingleton (componentAlphabet []) :=
   inferInstanceAs (Subsingleton (ZMod 1))
 
-/-- The glue alphabet of a component list starting with `c` is the product of the alphabet of `c`
-and the glue alphabet of the rest of the list. -/
+/-- The glue alphabet of a component list starting with {lean}`c` is the product of the alphabet of
+{lean}`c` and the glue alphabet of the rest of the list. -/
 theorem componentAlphabet_cons (c : Component) (cs : List Component) :
     componentAlphabet (c :: cs) = c.glueAlphabet.prod (componentAlphabet cs) :=
   (rfl)
@@ -215,7 +233,7 @@ instance subsingleton_discriminantQuadraticModule_empty :
       (isEven_componentSumLattice [])).carrier :=
   inferInstanceAs (Subsingleton (componentSumLattice []).DiscriminantGroup)
 
-/-- **The discriminant form of an ordered component list in glue coordinates.**  The discriminant
+/-- *The discriminant form of an ordered component list in glue coordinates.*  The discriminant
 quadratic module of the orthogonal sum of the component root lattices is isometric to the
 dependent product of the component glue alphabets. -/
 noncomputable def componentDiscriminantIsometry :
@@ -252,7 +270,7 @@ end TauCeti.DynkinType
 The list-level naturality statements below are pointwise, so their induction step needs the
 orthogonal-sum discriminant isometry to be natural in its two arguments.  That naturality is
 general integral-lattice infrastructure and is proved with the orthogonal-sum operations, in
-`TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations`.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations`.
 -/
 
 namespace TauCeti.DynkinType
@@ -263,8 +281,8 @@ noncomputable def componentGlueAlphabetIsometry {c d : Component}
     FiniteQuadraticModule.Isometry c.glueAlphabet d.glueAlphabet :=
   glueAlphabetIsometryOfIsometry c.property.1 d.property.1 f
 
-/-- `componentGlueAlphabetIsometry` is `glueAlphabetIsometryOfIsometry` on the underlying Dynkin
-types of the two components. -/
+/-- {name}`componentGlueAlphabetIsometry` is {name}`glueAlphabetIsometryOfIsometry` on the
+underlying Dynkin types of the two components. -/
 theorem componentGlueAlphabetIsometry_def {c d : Component}
     (f : IntegralLattice.Isometry c.rootLattice d.rootLattice) :
     componentGlueAlphabetIsometry f = glueAlphabetIsometryOfIsometry c.property.1 d.property.1 f :=
@@ -289,8 +307,8 @@ theorem glueAlphabetIsometry_componentGlueAlphabetIsometry {c d : Component}
 /-- A componentwise isometry of two ordered component lists: an isometry of the root lattice of each
 component of the first list onto the root lattice of the corresponding component of the second.
 
-This is data rather than a `List.Perm` of isometries, because `List.Perm` is a proposition, and the
-induced isometries of the glue alphabets and of the component sums are data. -/
+This is data rather than a {name}`List.Perm` of isometries, because {name}`List.Perm` is a
+proposition, and the induced isometries of the glue alphabets and of the component sums are data. -/
 inductive ComponentIsometry : List Component → List Component → Type
   | /-- The empty lists are componentwise isometric. -/
     nil : ComponentIsometry [] []
@@ -342,12 +360,12 @@ theorem componentAlphabetIsometry_cons {c d : Component} {cs ds : List Component
       (componentGlueAlphabetIsometry f x₁, componentAlphabetIsometry rest x₂) :=
   (rfl)
 
-/-- **Naturality of the component-list discriminant isometry passes to an adjoined component.**  If
-the component-list discriminant isometry is natural for the tails `cs` and `ds`, then it is natural
-for the lists obtained by adjoining components `c` and `d` that are related by a root-lattice
-isometry: a glue word `(x₁, x₂)` of `c :: cs` is transported by the component glue isometry on the
-leading label and the tail isometry on the remaining word.  This is the induction step of
-`componentDiscriminantIsometry_natural`. -/
+/-- *Naturality of the component-list discriminant isometry passes to an adjoined component.* If the
+component-list discriminant isometry is natural for the tails {lean}`cs` and {lean}`ds`, then it is
+natural for the lists obtained by adjoining components {lean}`c` and {lean}`d` that are related by a
+root-lattice isometry: a glue word $`(x_1, x_2)` of {lean}`c :: cs` is transported by the component
+glue isometry on the leading label and the tail isometry on the remaining word. This is the
+induction step of {forward}`componentDiscriminantIsometry_natural`. -/
 private theorem componentDiscriminantIsometry_natural_cons {c d : Component}
     {cs ds : List Component}
     (f : IntegralLattice.Isometry c.rootLattice d.rootLattice) (rest : ComponentIsometry cs ds)
@@ -376,7 +394,7 @@ private theorem componentDiscriminantIsometry_natural_cons {c d : Component}
     (c.glueAlphabetIsometry x₁) (componentDiscriminantIsometry cs x₂)
   rw [key, ← glueAlphabetIsometry_componentGlueAlphabetIsometry, ih x₂]
 
-/-- **Naturality of the component-list discriminant isometry under componentwise isometries.**  A
+/-- *Naturality of the component-list discriminant isometry under componentwise isometries.*  A
 componentwise isometry of the component lists transports discriminant classes of the component sums
 compatibly with the transport of the glue words: applying the component-list isometry and then the
 induced sum isometry agrees with transporting the word and then applying the component-list

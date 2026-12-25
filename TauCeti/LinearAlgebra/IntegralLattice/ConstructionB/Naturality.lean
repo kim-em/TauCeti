@@ -7,27 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionB.Basic
 public import TauCeti.InformationTheory.Coding.Additive.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed coordinate changes in Construction B
 
-Construction B of a binary code `C` is preserved by the coordinate permutations preserving `C`,
-and by the sign changes whose sign word lies in the Euclidean dual of `C`, for instance a
-codeword when `C` is self-orthogonal. Both are
-signed coordinate changes `TauCeti.signedEquiv`, so these are the Construction B counterparts of
-the naturality of Construction A in
-`TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Naturality`.
+Construction B of a binary code $`C` is preserved by the coordinate permutations preserving $`C`,
+and by the sign changes whose sign word lies in the Euclidean dual of $`C`, for instance a codeword
+when $`C` is self-orthogonal. Both are signed coordinate changes {name}`TauCeti.signedEquiv`, so
+these are the Construction B counterparts of the naturality of Construction A in
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Naturality`.
 
 ## Main statements
 
-* `TauCeti.ConstructionB.signedEquiv_one_mem_lattice`: a permutation automorphism of `C`
+* {forward}`TauCeti.ConstructionB.signedEquiv_one_mem_lattice`: a permutation automorphism of $`C`
   preserves Construction B.
-* `TauCeti.ConstructionB.signedEquiv_refl_mem_lattice`: a sign change whose sign word lies in the
-  Euclidean dual of `C` preserves Construction B.
+* {forward}`TauCeti.ConstructionB.signedEquiv_refl_mem_lattice`: a sign change whose sign word lies
+  in the Euclidean dual of $`C` preserves Construction B.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.
 -/
 
 public section
@@ -52,8 +54,8 @@ theorem signedEquiv_one_mem_lattice {σ : Equiv.Perm ι}
   rw [heq, intCast_mem_lattice, Equiv.sum_comp σ.symm z]
   exact ⟨AdditiveCode.comp_symm_mem_of_mem_permutationAut hσ hz, hsum⟩
 
-/-- Construction B of a binary code is preserved by a sign change whose sign word, `1` at the
-negated coordinates and `0` elsewhere, lies in the Euclidean dual of the code: the change in the
+/-- Construction B of a binary code is preserved by a sign change whose sign word, $`1` at the
+negated coordinates and $`0` elsewhere, lies in the Euclidean dual of the code: the change in the
 coordinate sum is twice the sum over the negated coordinates, which is even because the sign word
 is orthogonal to the reduction of the vector modulo two. -/
 theorem signedEquiv_refl_mem_lattice {u : ι → ℤˣ}

@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratically isotropic codes in the Construction A discriminant group
@@ -22,21 +25,21 @@ says that the glued lattice is unimodular exactly when the code is Lagrangian, t
 its own orthogonal complement in the coordinate alphabet.
 
 This supplies the quadratic refinement of the bilinear code transport in
-`TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Basic`.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Basic`.
 
 ## Main declarations
 
-* `TauCeti.ConstructionA.isIsotropic_codeInZeroLatticeDiscriminantQuadraticModule_iff` transports
-  quadratic isotropy through the coordinate discriminant isometry.
-* `TauCeti.ConstructionA.ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_eq_integralLattice`
+* {forward}`TauCeti.ConstructionA.isIsotropic_codeInZeroLatticeDiscriminantQuadraticModule_iff`
+  transports quadratic isotropy through the coordinate discriminant isometry.
+* {forward}`TauCeti.ConstructionA.ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_eq_integralLattice`
   identifies quadratic gluing with the Construction A integral lattice.
-* `TauCeti.ConstructionA.isUnimodular_ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_iff`:
+* {forward}`TauCeti.ConstructionA.isUnimodular_ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_iff`:
   the glued lattice is unimodular exactly when the code is Lagrangian.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, §§1.3 and 3.3.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, §§1.3 and 3.3.
 -/
 
 public section
@@ -92,7 +95,7 @@ theorem isIsotropic_codeInZeroLatticeDiscriminantQuadraticModule_two_iff_isDoubl
 
 /-- Gluing the zero-code lattice along the discriminant subgroup of a quadratically isotropic
 code gives its Construction A integral lattice.  Both lattices have the literal Construction A
-carrier inside `ι → ℚ` and the same normalized dot-product form. -/
+carrier inside $`\iota \to \mathbb{Q}` and the same normalized dot-product form. -/
 theorem ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_eq_integralLattice
     (hm : Even m) (C : AdditiveCode (ZMod m) ι)
     (hC : ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C) :
@@ -113,10 +116,11 @@ theorem ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_eq_integralLattic
       IntegralLattice.IntermediateCarrier.IsIntegral.toIntegralLattice_form] using
       congrArg IntegralLattice.form h
 
-/-- **Gluing along a code gives a unimodular lattice exactly when the code is Lagrangian.** For an
-even modulus and a quadratically isotropic code `C`, the overlattice of the zero-code lattice
-`m ℤ^ι` glued along the discriminant subgroup of `C` is unimodular exactly when `C` equals its
-orthogonal complement in the coordinate alphabet `(ℤ/m)^ι`. -/
+/-- *Gluing along a code gives a unimodular lattice exactly when the code is Lagrangian.* For an
+even modulus and a quadratically isotropic code {lean}`C`, the overlattice of the zero-code lattice
+$`m \mathbb{Z}^{\iota}` glued along the discriminant subgroup of {lean}`C` is unimodular exactly
+when {lean}`C` equals its orthogonal complement in the coordinate alphabet
+$`(\mathbb{Z}/m)^{\iota}`. -/
 theorem isUnimodular_ofIsotropicSubgroup_codeInZeroLatticeDiscriminantGroup_iff
     (hm : Even m) (C : AdditiveCode (ZMod m) ι)
     (hC : ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C) :

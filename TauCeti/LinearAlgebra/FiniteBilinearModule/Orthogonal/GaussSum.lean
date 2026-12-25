@@ -7,44 +7,47 @@ module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums under isotropic reduction
 
-For a quadratic-isotropic subgroup `H` of a finite quadratic module `A`, the Gauss sum
-satisfies `G(A) = |H| G(H⊥ / H)`. Averaging translations by `H` cancels the contributions
-outside `H⊥`, and each class in the quotient has `|H|` representatives. This identity
+For a quadratic-isotropic subgroup $`H` of a finite quadratic module $`A`, the Gauss sum
+satisfies $`G(A) = |H| G(H\bot / H)`. Averaging translations by $`H` cancels the contributions
+outside $`H\bot`, and each class in the quotient has $`|H|` representatives. This identity
 requires isotropy for the quadratic form itself, rather than just for its polar pairing.
 It holds for degenerate modules too.
 
-For nondegenerate `A`, the order identity `|H⊥ / H| |H|² = |A|` shows that the normalized
+For nondegenerate $`A`, the order identity $`|H\bot / H| \, |H|^2 = |A|` shows that the normalized
 Gauss sums agree, so isotropic reduction preserves the Gauss-sum invariant. This permits
 recursive calculations of Gauss sums of finite quadratic forms by reducing their exponents.
 
-The reduction is most often applied to the `n`-torsion `A[n]`, whose orthogonal complement in a
-nondegenerate module is `nA`. When `A[n]` is quadratic-isotropic this gives
-`|A[n]| G(A) = ∑_y e^{2πi q(n y)}`, with no quotient module to identify: if moreover
-`q_A(n y) = q_B(r y)` for a surjective homomorphism `r : A → B` onto a nondegenerate module `B`,
-then `A` and `B` have the same Gauss-sum invariant. For Nikulin's cyclic generators on
-`ℤ/p^{k+2}`, with `k ≥ 1` when `p = 2`, taking `n = p` and `r` the reduction to `ℤ/p^k` lowers the
-exponent by two.
+The reduction is most often applied to the $`n`-torsion $`A[n]`, whose orthogonal complement in a
+nondegenerate module is $`nA`. When $`A[n]` is quadratic-isotropic this gives
+$`|A[n]| \, G(A) = \sum_y e^{2\pi i q(n y)}`, with no quotient module to identify: if moreover
+$`q_A(n y) = q_B(r y)` for a surjective homomorphism $`r : A \to B` onto a nondegenerate module
+$`B`, then $`A` and $`B` have the same Gauss-sum invariant. For Nikulin's cyclic generators on
+$`\mathbb{Z}/p^{k+2}`, with $`k \ge 1` when $`p = 2`, taking $`n = p` and $`r` the reduction to
+$`\mathbb{Z}/p^k` lowers the exponent by two.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.gaussSum_eq_card_mul_gaussSum_orthogonalQuotient`:
-  `G(A) = |H| G(H⊥ / H)` for a quadratic-isotropic `H`.
-* `TauCeti.FiniteQuadraticModule.gaussSign_orthogonalQuotient`: isotropic reduction preserves the
-  Gauss-sum invariant.
-* `TauCeti.FiniteQuadraticModule.IsNondegenerate.natCard_ker_zsmul_mul_gaussSum`:
-  `|A[n]| G(A) = ∑_y e^{2πi q(n y)}` when `A[n]` is quadratic-isotropic.
-* `TauCeti.FiniteQuadraticModule.gaussSign_eq_of_quadratic_zsmul_eq`: the Gauss-sum invariant is
-  unchanged along multiplication by `n` followed by a reduction.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSum_eq_card_mul_gaussSum_orthogonalQuotient`:
+  $`G(A) = |H| G(H\bot / H)` for a quadratic-isotropic $`H`.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_orthogonalQuotient`: isotropic reduction
+  preserves the Gauss-sum invariant.
+* {forward}`TauCeti.FiniteQuadraticModule.IsNondegenerate.natCard_ker_zsmul_mul_gaussSum`:
+  $`|A[n]| \, G(A) = \sum_y e^{2\pi i q(n y)}` when $`A[n]` is quadratic-isotropic.
+* {forward}`TauCeti.FiniteQuadraticModule.gaussSign_eq_of_quadratic_zsmul_eq`: the Gauss-sum
+  invariant is unchanged along multiplication by $`n` followed by a reduction.
 
 ## References
 
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public noncomputable section
@@ -55,8 +58,8 @@ namespace TauCeti.FiniteQuadraticModule
 
 variable (A : FiniteQuadraticModule) {H : AddSubgroup A}
 
-/-- **Gauss sums under isotropic reduction.** For a quadratic-isotropic subgroup `H`,
-`G(A) = |H| G(H⊥ / H)`. Nondegeneracy is unnecessary. -/
+/-- *Gauss sums under isotropic reduction.* For a quadratic-isotropic subgroup {lean}`H`,
+$`G(A) = |H| G(H\bot / H)`. Nondegeneracy is unnecessary. -/
 theorem gaussSum_eq_card_mul_gaussSum_orthogonalQuotient (hH : A.IsIsotropic H) :
     A.gaussSum = Nat.card H * (A.orthogonalQuotient H hH).gaussSum := by
   rw [← A.gaussSum_restrict_orthogonalComplement hH]
@@ -70,7 +73,7 @@ theorem gaussSum_eq_card_mul_gaussSum_orthogonalQuotient (hH : A.IsIsotropic H) 
   congr 1
   exact_mod_cast hc.symm
 
-/-- **Isotropic reduction preserves the Gauss-sum invariant** of a nondegenerate finite
+/-- *Isotropic reduction preserves the Gauss-sum invariant* of a nondegenerate finite
 quadratic module. -/
 @[simp]
 theorem gaussSign_orthogonalQuotient (hA : A.IsNondegenerate) (hH : A.IsIsotropic H) :
@@ -90,10 +93,10 @@ theorem gaussSign_orthogonalQuotient (hA : A.IsNondegenerate) (hH : A.IsIsotropi
   exact this.symm
 
 variable {A} in
-/-- **Gauss sums under multiplication by `n`.** If the `n`-torsion `A[n]` of a nondegenerate
-module is quadratic-isotropic, then `|A[n]| G(A) = ∑_y e^{2πi q(n y)}`. The orthogonal complement
-of `A[n]` is `nA`, so `G(A)` is the sum over `nA`, and `y ↦ n y` covers `nA` exactly `|A[n]|`
-times. -/
+/-- *Gauss sums under multiplication by {lean}`n`.* If the {lean}`n`-torsion $`A[n]` of a
+nondegenerate module is quadratic-isotropic, then $`|A[n]| \, G(A) = \sum_y e^{2\pi i q(n y)}`. The
+orthogonal complement of $`A[n]` is $`nA`, so $`G(A)` is the sum over $`nA`, and $`y \mapsto n y`
+covers $`nA` exactly $`|A[n]|` times. -/
 theorem IsNondegenerate.natCard_ker_zsmul_mul_gaussSum [Fintype A] (hA : A.IsNondegenerate)
     (n : ℤ) (hH : A.IsIsotropic (zsmulAddGroupHom (α := A) n).ker) :
     Nat.card (zsmulAddGroupHom (α := A) n).ker * A.gaussSum =
@@ -112,13 +115,14 @@ theorem IsNondegenerate.natCard_ker_zsmul_mul_gaussSum [Fintype A] (hA : A.IsNon
   simp [f]
 
 variable {A} in
-/-- **The Gauss-sum invariant along multiplication by `n`.** Let `A` and `B` be nondegenerate,
-let the `n`-torsion of `A` be quadratic-isotropic, and let `r : A → B` be a surjective
-homomorphism with `q_A(n y) = q_B(r y)`. Then `sign A = sign B`, because both
-`|A[n]| G(A)` and `|ker r| G(B)` equal `∑_y e^{2πi q_A(n y)}`.
+/-- *The Gauss-sum invariant along multiplication by {lean}`n`.* Let {lean}`A` and {lean}`B` be
+nondegenerate, let the {lean}`n`-torsion of {lean}`A` be quadratic-isotropic, and let $`r : A \to B`
+be a surjective homomorphism with $`q_A(n y) = q_B(r y)`. Then
+$`\operatorname{sign}(A) = \operatorname{sign}(B)`, because both $`|A[n]| G(A)` and $`|\ker r| G(B)`
+equal $`\sum_y e^{2\pi i q_A(n y)}`.
 
-For Nikulin's cyclic generators on `A = ℤ/p^{k+2}`, with `k ≥ 1` when `p = 2`, taking `n = p` and
-`r` the reduction to `B = ℤ/p^k` lowers the exponent by two. -/
+For Nikulin's cyclic generators on $`A = \mathbb{Z}/p^{k+2}`, with $`k \ge 1` when $`p = 2`, taking
+$`n = p` and {lean}`r` the reduction to $`B = \mathbb{Z}/p^k` lowers the exponent by two. -/
 theorem gaussSign_eq_of_quadratic_zsmul_eq {B : FiniteQuadraticModule} (hA : A.IsNondegenerate)
     (hB : B.IsNondegenerate) (n : ℤ) (hH : A.IsIsotropic (zsmulAddGroupHom (α := A) n).ker)
     (r : A →+ B) (hr : Function.Surjective r) (hq : ∀ y, A.quadratic (n • y) = B.quadratic (r y)) :

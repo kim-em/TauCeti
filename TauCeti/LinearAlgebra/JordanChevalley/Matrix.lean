@@ -15,41 +15,48 @@ import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.LinearAlgebra.JordanChevalley.Functoriality
 import TauCeti.LinearAlgebra.JordanChevalley.TensorProduct
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unipotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative Jordan–Chevalley decomposition of invertible matrices
 
-For an invertible matrix `C : GL n K` over a perfect field `K`, this file transports the
-multiplicative Jordan–Chevalley decomposition `LinearMap.GeneralLinearGroup.semisimplePart` /
-`LinearMap.GeneralLinearGroup.unipotentPart` of `Matrix.GeneralLinearGroup.toLin C` back to
-matrices, giving the commuting factorization `C = Cₛ Cᵤ` with `Cₛ` semisimple and `Cᵤ - 1`
-nilpotent.
+For an invertible matrix $`C : \operatorname{GL}(n, K)` over a perfect field $`K`, this file
+transports the multiplicative Jordan–Chevalley decomposition
+{name}`LinearMap.GeneralLinearGroup.semisimplePart` /
+{name}`LinearMap.GeneralLinearGroup.unipotentPart` of {name}`Matrix.GeneralLinearGroup.toLin`
+applied to $`C` back to matrices, giving the commuting factorization $`C = C_s C_u` with $`C_s`
+semisimple and $`C_u - 1` nilpotent.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.semisimplePart`: the semisimple factor `Cₛ`.
-* `Matrix.GeneralLinearGroup.unipotentPart`: the unipotent factor `Cᵤ`.
+* {forward}`Matrix.GeneralLinearGroup.semisimplePart`: the semisimple factor $`C_s`.
+* {forward}`Matrix.GeneralLinearGroup.unipotentPart`: the unipotent factor $`C_u`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.semisimplePart_mul_unipotentPart`,
-  `Matrix.GeneralLinearGroup.commute_semisimplePart_unipotentPart`,
-  `Matrix.GeneralLinearGroup.isSemisimple_semisimplePart`,
-  `Matrix.GeneralLinearGroup.isNilpotent_unipotentPart_sub_one`: the defining properties, and
-  `Matrix.GeneralLinearGroup.eq_semisimplePart_and_eq_unipotentPart`: their uniqueness.
-* `Matrix.GeneralLinearGroup.maxGenEigenspace_semisimplePart`: `Cₛ` and `C` have the same
-  maximal generalized eigenspaces.
-* `Matrix.GeneralLinearGroup.semisimplePart_conj`, `semisimplePart_fromBlocksGL`,
-  `semisimplePart_kroneckerHom`, `semisimplePart_inverseTranspose` and their unipotent
-  counterparts: compatibility with conjugation, block-diagonal sums, Kronecker products and
-  inverse transposes.
+* {forward}`Matrix.GeneralLinearGroup.semisimplePart_mul_unipotentPart`,
+  {forward}`Matrix.GeneralLinearGroup.commute_semisimplePart_unipotentPart`,
+  {forward}`Matrix.GeneralLinearGroup.isSemisimple_semisimplePart`,
+  {forward}`Matrix.GeneralLinearGroup.isNilpotent_unipotentPart_sub_one`: the defining properties,
+  and {forward}`Matrix.GeneralLinearGroup.eq_semisimplePart_and_eq_unipotentPart`: their uniqueness.
+* {forward}`Matrix.GeneralLinearGroup.maxGenEigenspace_semisimplePart`: $`C_s` and $`C` have the
+  same maximal generalized eigenspaces.
+* {forward}`Matrix.GeneralLinearGroup.semisimplePart_conj`,
+  {forward (full := Matrix.GeneralLinearGroup.semisimplePart_fromBlocksGL)}`semisimplePart_fromBlocksGL`,
+  {forward (full := Matrix.GeneralLinearGroup.semisimplePart_kroneckerHom)}`semisimplePart_kroneckerHom`,
+  {forward (full := Matrix.GeneralLinearGroup.semisimplePart_inverseTranspose)}`semisimplePart_inverseTranspose`
+  and their unipotent counterparts: compatibility with conjugation, block-diagonal sums, Kronecker
+  products and inverse transposes.
 
 The block-diagonal and Kronecker compatibilities go through the transport lemmas
-`Matrix.GeneralLinearGroup.toLin_fromBlocksGL` and `Matrix.GeneralLinearGroup.toLin_kroneckerHom`.
+{name}`Matrix.GeneralLinearGroup.toLin_fromBlocksGL` and
+{name}`Matrix.GeneralLinearGroup.toLin_kroneckerHom`.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -65,23 +72,24 @@ variable {K : Type*} [Field K] {n m : Type*} [Fintype n] [DecidableEq n]
 
 variable [PerfectField K]
 
-/-- The semisimple factor `Cₛ` of the multiplicative Jordan–Chevalley decomposition `C = Cₛ Cᵤ`
+/-- The semisimple factor $`C_s` of the multiplicative Jordan–Chevalley decomposition $`C = C_s C_u`
 of an invertible matrix. -/
 noncomputable def semisimplePart (C : GL n K) : GL n K :=
   toLin.symm (LinearMap.GeneralLinearGroup.semisimplePart (toLin C))
 
-/-- The unipotent factor `Cᵤ` of the multiplicative Jordan–Chevalley decomposition `C = Cₛ Cᵤ`
+/-- The unipotent factor $`C_u` of the multiplicative Jordan–Chevalley decomposition $`C = C_s C_u`
 of an invertible matrix. -/
 noncomputable def unipotentPart (C : GL n K) : GL n K :=
   toLin.symm (LinearMap.GeneralLinearGroup.unipotentPart (toLin C))
 
-/-- `toLin` carries the matrix semisimple factor to the semisimple factor of `toLin C`. -/
+/-- {name}`toLin` carries the matrix semisimple factor to the semisimple factor of {lean}`toLin C`.
+-/
 @[simp]
 theorem toLin_semisimplePart (C : GL n K) :
     toLin (semisimplePart C) = LinearMap.GeneralLinearGroup.semisimplePart (toLin C) :=
   toLin.apply_symm_apply _
 
-/-- `toLin` carries the matrix unipotent factor to the unipotent factor of `toLin C`. -/
+/-- {name}`toLin` carries the matrix unipotent factor to the unipotent factor of {lean}`toLin C`. -/
 @[simp]
 theorem toLin_unipotentPart (C : GL n K) :
     toLin (unipotentPart C) = LinearMap.GeneralLinearGroup.unipotentPart (toLin C) :=
@@ -113,7 +121,7 @@ theorem commute_semisimplePart_unipotentPart (C : GL n K) :
   exact LinearMap.GeneralLinearGroup.isUnipotent_unipotentPart _
 
 /-- Uniqueness of the multiplicative Jordan–Chevalley decomposition: a commuting factorization
-`C = s u` with `s` semisimple and `u - 1` nilpotent is `C = Cₛ Cᵤ`. -/
+{lean}`C = s * u` with {lean}`s` semisimple and $`u - 1` nilpotent is $`C = C_s C_u`. -/
 theorem eq_semisimplePart_and_eq_unipotentPart {C s u : GL n K}
     (hs : Module.End.IsSemisimple (s : Matrix n n K).mulVecLin)
     (hu : IsNilpotent ((u : Matrix n n K) - 1)) (hc : Commute s u) (hmul : s * u = C) :

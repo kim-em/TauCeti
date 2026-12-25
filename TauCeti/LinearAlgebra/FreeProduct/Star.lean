@@ -10,27 +10,30 @@ public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.Module
 import Mathlib.Algebra.Algebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The involution on an algebraic free product
 
-The algebraic free product of unital star algebras is itself a star algebra: its involution
-extends those of the factors, conjugates scalars, and reverses the order of products.
-`LinearAlgebra.FreeProduct.ιStar` and `LinearAlgebra.FreeProduct.liftStar` express its
-universal property for unital star algebra homomorphisms,
-`LinearAlgebra.FreeProduct.iSup_range_ιStar` records that the factor images generate the free
-product as a star subalgebra, and `LinearAlgebra.FreeProduct.isEmptyStarAlgEquiv` identifies the
-empty star free product with `R`. Forgetting star recovers Mathlib's algebraic coproduct and its
-universal maps, not a different quotient.
+The algebraic free product of unital star algebras is itself a star algebra: its involution extends
+those of the factors, conjugates scalars, and reverses the order of products.
+{forward}`LinearAlgebra.FreeProduct.ιStar` and {forward}`LinearAlgebra.FreeProduct.liftStar` express
+its universal property for unital star algebra homomorphisms,
+{forward}`LinearAlgebra.FreeProduct.iSup_range_ιStar` records that the factor images generate the
+free product as a star subalgebra, and {forward}`LinearAlgebra.FreeProduct.isEmptyStarAlgEquiv`
+identifies the empty star free product with $`R`. Forgetting star recovers Mathlib's algebraic
+coproduct and its universal maps, not a different quotient.
 
 This is an algebraic construction. No positivity, norm, completion or faithfulness of the
 factor maps is asserted. The index type can be empty.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §1.4.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §1.4.
 
-The construction uses Mathlib's `LinearAlgebra.FreeProduct.lift`, applied to the opposite
+The construction uses Mathlib's {name}`LinearAlgebra.FreeProduct.lift`, applied to the opposite
 algebra with its scalar action twisted by conjugation.
 -/
 
@@ -197,7 +200,7 @@ section GenerationAndEmpty
 
 variable (R A)
 
-/-- The star-subalgebra images of the factor embeddings generate `FreeProduct R A`. -/
+/-- The star-subalgebra images of the factor embeddings generate {lean}`FreeProduct R A`. -/
 theorem iSup_range_ιStar :
     (⨆ i, (ιStar R A i).range) = (⊤ : StarSubalgebra R (FreeProduct R A)) := by
   rw [← StarSubalgebra.toSubalgebra_eq_top, eq_top_iff, ← iSup_range_ι R A, iSup_le_iff]
@@ -205,7 +208,7 @@ theorem iSup_range_ιStar :
   exact le_iSup (fun j ↦ (ιStar R A j).range) i ⟨a, rfl⟩
 
 /-- The unital star-algebraic free product over an empty index type is canonically star-isomorphic
-to the base star semiring `R`. -/
+to the base star semiring {lean}`R`. -/
 def isEmptyStarAlgEquiv [IsEmpty I] : FreeProduct R A ≃⋆ₐ[R] R :=
   StarAlgEquiv.ofStarAlgHom
     (liftStar fun {i} ↦ isEmptyElim i)

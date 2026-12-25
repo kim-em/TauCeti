@@ -10,20 +10,22 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Isotropic.Quotien
 import TauCeti.LinearAlgebra.IntegralLattice.Gram
 import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Saturation
 
+set_option doc.verso true
+
 /-!
 # The ambient isotropic quotient of a square-zero cycle
 
-For a cycle with span `M` and null class `δ`, project the cycle into the radical quotient
-`E` of `δ^⊥`. The image of `M^⊥` is the orthogonal complement of the projected cycle in `E`.
-Both restrictions are nondegenerate. For a nondegenerate ambient lattice, the saturation
+For a cycle with span $`M` and null class $`\delta`, project the cycle into the radical quotient
+$`E` of $`\delta^\perp`. The image of $`M^\perp` is the orthogonal complement of the projected cycle
+in $`E`. Both restrictions are nondegenerate. For a nondegenerate ambient lattice, the saturation
 index of the projection equals the original saturation index of the cycle.
 
 ## References
 
-* E. Looijenga, *Rational surfaces with an anti-canonical cycle*, Ann. of Math. (2) 114 (1981),
+* E. Looijenga, _Rational surfaces with an anti-canonical cycle_, Ann. of Math. (2) 114 (1981),
   267–322.
-* R. Friedman, *On the geometry of anticanonical pairs*, arXiv:1502.02560 (2015).
-* M. Gross, P. Hacking, and S. Keel, *Moduli of surfaces with an anti-canonical cycle*,
+* R. Friedman, _On the geometry of anticanonical pairs_, arXiv:1502.02560 (2015).
+* M. Gross, P. Hacking, and S. Keel, _Moduli of surfaces with an anti-canonical cycle_,
   Compos. Math. 151 (2015), 265–291.
 -/
 
@@ -56,9 +58,9 @@ noncomputable def nullOrthogonalNullClass : P :=
 
 @[simp] theorem coe_nullOrthogonalNullClass : (C.nullOrthogonalNullClass : L) = C.nullClass := (rfl)
 
-/-! ## The images `Mbar` of `M` and `R` of `K = M^⊥` in `E` -/
+/-! ## The images $`\bar{M}` of $`M` and $`R` of $`K = M^\perp` in $`E` -/
 
-/-- The image `Dbar_i` of the `i`-th cycle component in `E`. -/
+/-- The image $`\bar{D}_i` of the {lean}`i`-th cycle component in $`E`. -/
 noncomputable def isotropicQuotientComp (i : ZMod n) : E :=
   L.isotropicQuotientMap C.nullClass (C.nullOrthogonalComp i)
 
@@ -81,7 +83,7 @@ theorem isotropicQuotientComp_def (i : ZMod n) :
       L.integralForm (C.comp i) (C.comp j) :=
   L.integralForm_restrictRadicalQuotientMap P _ _
 
-/-- The sublattice `Mbar = ∑ ℤ Dbar_i` inside `E`. -/
+/-- The sublattice $`\bar{M} = \sum \mathbb{Z} \bar{D}_i` inside $`E`. -/
 noncomputable def isotropicQuotientCycle : Submodule ℤ E :=
   Submodule.span ℤ (Set.range C.isotropicQuotientComp)
 
@@ -93,7 +95,7 @@ theorem isotropicQuotientCycle_eq_span :
     C.isotropicQuotientComp i ∈ C.isotropicQuotientCycle :=
   Submodule.subset_span ⟨i, rfl⟩
 
-/-- `Mbar` is the image of `M` under `isotropicQuotientMap`. -/
+/-- $`\bar{M}` is the image of $`M` under {name}`isotropicQuotientMap`. -/
 theorem isotropicQuotientCycle_eq_map :
     C.isotropicQuotientCycle =
       (C.spanSubmodule.comap (P).subtype).map (L.isotropicQuotientMap C.nullClass) := by
@@ -148,16 +150,18 @@ instance instIsNondegenerateRestrictIsotropicQuotientCycle :
   rw [← he, L.integralForm_restrictRadicalQuotientMap P] at hw
   exact he.symm.trans (C.isotropicQuotientMap_eq_zero_of_self_pairing hx hw)
 
-/-- The image `R` of `K = M^⊥` in `E`. -/
+/-- The image $`R` of $`K = M^\perp` in $`E`. -/
 noncomputable def isotropicQuotientOrthogonal : Submodule ℤ E :=
   (C.cycleOrthogonal.comap (P).subtype).map (L.isotropicQuotientMap C.nullClass)
 
-/-- `R` is the image of `K` under the projection from `δ^⊥` to `E`. -/
+/-- $`R` is the image of $`K` under the projection from $`\delta^\perp` to $`E`. -/
 theorem isotropicQuotientOrthogonal_eq_map :
     C.isotropicQuotientOrthogonal =
       (C.cycleOrthogonal.comap (P).subtype).map (L.isotropicQuotientMap C.nullClass) := (rfl)
 
-/-- The image `R` of `K = M^⊥` in `E` equals the orthogonal complement `Mbar^⊥` of `Mbar` in `E`. -/
+/-- The image $`R` of $`K = M^\perp` in $`E` equals the orthogonal complement $`\bar{M}^\perp` of
+$`\bar{M}` in $`E`.
+-/
 theorem isotropicQuotientOrthogonal_eq_orthogonal :
     C.isotropicQuotientOrthogonal =
       (E).integralForm.orthogonal C.isotropicQuotientCycle := by
@@ -184,14 +188,14 @@ theorem isotropicQuotientOrthogonal_eq_orthogonal :
   rw [C.isotropicQuotientOrthogonal_eq_orthogonal, isotropicQuotientCycle]
   exact LinearMap.BilinForm.mem_orthogonal_span_range_iff
 
-/-- `Mbar` and `R = Mbar^⊥` are disjoint in `E`. -/
+/-- $`\bar{M}` and $`R = \bar{M}^\perp` are disjoint in $`E`. -/
 theorem disjoint_isotropicQuotientCycle_isotropicQuotientOrthogonal :
     Disjoint C.isotropicQuotientCycle C.isotropicQuotientOrthogonal := by
   rw [C.isotropicQuotientOrthogonal_eq_orthogonal]
   exact (E).disjoint_orthogonal_of_restrict_isNondegenerate
     C.isotropicQuotientCycle
 
-/-- `R = Mbar^⊥` is nondegenerate. -/
+/-- $`R = \bar{M}^\perp` is nondegenerate. -/
 instance instIsNondegenerateRestrictIsotropicQuotientOrthogonal :
     ((E).restrict C.isotropicQuotientOrthogonal).IsNondegenerate := by
   rw [C.isotropicQuotientOrthogonal_eq_orthogonal]

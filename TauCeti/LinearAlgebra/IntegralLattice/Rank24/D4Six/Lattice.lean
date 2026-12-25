@@ -9,31 +9,36 @@ public import TauCeti.InformationTheory.Coding.RootDiscriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.D4Six.Glue
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Roots
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Triality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Niemeier lattice with root system `D₄⁶`
+# The Niemeier lattice with root system $`D_4^6`
 
-`TauCeti.d4SixLattice` is the even overlattice of six orthogonal `D₄` root lattices obtained
-by gluing along the hexacode in the Conway--Sloane label coordinates. It is positive definite,
-unimodular and of rank `24`. Its carrier is the inverse image of the actual hexacode under the
-dual-class map and the previously constructed discriminant isometry.
+{forward}`TauCeti.d4SixLattice` is the even overlattice of six orthogonal $`D_4` root lattices
+obtained by gluing along the hexacode in the Conway--Sloane label coordinates. It is positive
+definite, unimodular and of rank $`24`. Its carrier is the inverse image of the actual hexacode
+under the dual-class map and the previously constructed discriminant isometry.
 
-Every nonzero glue word has coset minimum at least `4`. Consequently gluing preserves all
-norm shells below `4`, and the integral span of the norm-`2` vectors is literally the original
-orthogonal sum of six `D₄` root lattices. This identifies the root sublattice rather than merely
+Every nonzero glue word has coset minimum at least $`4`. Consequently gluing preserves all
+norm shells below $`4`, and the integral span of the norm-$`2` vectors is literally the original
+orthogonal sum of six $`D_4` root lattices. This identifies the root sublattice rather than merely
 counting roots. The named construction also provides the lattice on which hexacode symmetries
 can act through component isometries.
 
-Identifying each `D₄` component with the checkerboard lattice `D₄ ⊂ ℚ⁴` and applying the power of
-triality realizing the hexacode coordinate scaling `[ω, ω, 1, ω², ω², 1]` gives the root-lattice
-comparison `TauCeti.d4SixRootIsometry` onto `(D₄)⁶`. On discriminant groups it acts by
-`TauCeti.d4SixHexacodeIsometry`, so it restricts to `TauCeti.d4SixHexacodeOverlatticeIsometry`,
-identifying `d4SixLattice` with the overlattice of `(D₄)⁶` glued directly along the hexacode via
-`TauCeti.codeInTypeD4CoordinatePowerDiscriminant`.
+Identifying each $`D_4` component with the checkerboard lattice $`D_4 \subset \mathbb{Q}^4` and
+applying the power of triality realizing the hexacode coordinate scaling
+$`[\omega, \omega, 1, \omega^2, \omega^2, 1]` gives the root-lattice comparison
+{forward}`TauCeti.d4SixRootIsometry` onto $`(D_4)^6`. On discriminant groups it acts by
+{name}`TauCeti.d4SixHexacodeIsometry`, so it restricts to
+{forward}`TauCeti.d4SixHexacodeOverlatticeIsometry`, identifying
+{forward (full := TauCeti.d4SixLattice)}`d4SixLattice` with the overlattice of $`(D_4)^6` glued
+directly along the hexacode via {name}`TauCeti.codeInTypeD4CoordinatePowerDiscriminant`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed.,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed.,
   Chapter 4 §§3 and 6, Chapter 7 §§8--9, and Chapter 16 §1, Table 16.1.
 -/
 
@@ -43,24 +48,24 @@ namespace TauCeti
 
 open DynkinType IntegralLattice
 
-/-- The orthogonal sum of six `D₄` root lattices, in Bourbaki simple-root coordinates. -/
+/-- The orthogonal sum of six $`D_4` root lattices, in Bourbaki simple-root coordinates. -/
 noncomputable abbrev d4SixRootLattice : IntegralLattice (Fin 6 → Fin (D 4).rank → ℚ) :=
   pi fun _ : Fin 6 ↦ (D 4).rootLattice (isSimplyLaced_D 4)
 
-/-- The Niemeier lattice with root system `D₄⁶`, glued along the hexacode subgroup generated
-`F₄`-linearly by the Conway--Sloane words `[111111]` and `[0(02332)]`. -/
+/-- The Niemeier lattice with root system $`D_4^6`, glued along the hexacode subgroup generated
+$`F_4`-linearly by the Conway--Sloane words $`[111111]` and $`[0(02332)]`. -/
 noncomputable def d4SixLattice : IntegralLattice (Fin 6 → Fin (D 4).rank → ℚ) :=
   gluedLattice (fun _ : Fin 6 ↦ D 4) (fun _ ↦ isSimplyLaced_D 4) (fun _ ↦ valid_D.mpr le_rfl)
     d4SixGlueSubgroup isLagrangian_d4SixGlueSubgroup.isIsotropic
 
-/-- The defining presentation of `D₄⁶` by the general isotropic gluing construction. -/
+/-- The defining presentation of $`D_4^6` by the general isotropic gluing construction. -/
 theorem d4SixLattice_def :
     d4SixLattice = gluedLattice (fun _ : Fin 6 ↦ D 4) (fun _ ↦ isSimplyLaced_D 4)
       (fun _ ↦ valid_D.mpr le_rfl) d4SixGlueSubgroup
       isLagrangian_d4SixGlueSubgroup.isIsotropic :=
   (rfl)
 
-/-- A vector lies in `D₄⁶` exactly when it lies in the dual of the orthogonal root lattice
+/-- A vector lies in $`D_4^6` exactly when it lies in the dual of the orthogonal root lattice
 and its discriminant class, read in glue-word coordinates, lies in the hexacode glue subgroup. -/
 theorem mem_d4SixLattice_carrier_iff (x : Fin 6 → Fin (D 4).rank → ℚ) :
     x ∈ d4SixLattice.carrier ↔ ∃ hx : x ∈ d4SixRootLattice.dualCarrier,
@@ -70,8 +75,8 @@ theorem mem_d4SixLattice_carrier_iff (x : Fin 6 → Fin (D 4).rank → ℚ) :
   mem_gluedLattice_carrier_iff _ _ _ _ _ x
 
 /-- The carrier condition in the coordinates of the actual hexacode over any field of four
-elements with chosen primitive cube root `ω`. The coordinate scalings are those of
-`d4SixHexacodeIsometry`. -/
+elements with chosen primitive cube root {lean}`ω`. The coordinate scalings are those of
+{name}`d4SixHexacodeIsometry`. -/
 theorem mem_d4SixLattice_carrier_iff_hexacode {F : Type*} [Field F] [Finite F]
     (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (x : Fin 6 → Fin (D 4).rank → ℚ) :
@@ -83,17 +88,17 @@ theorem mem_d4SixLattice_carrier_iff_hexacode {F : Type*} [Field F] [Finite F]
   (mem_d4SixLattice_carrier_iff x).trans
     (exists_congr fun _ ↦ mem_d4SixGlueSubgroup_iff hF hω)
 
-/-- The root lattice `D₄⁶` is a sublattice of its hexacode overlattice. -/
+/-- The root lattice $`D_4^6` is a sublattice of its hexacode overlattice. -/
 theorem d4SixRootLattice_carrier_le_d4SixLattice_carrier :
     d4SixRootLattice.carrier ≤ d4SixLattice.carrier :=
   carrier_le_gluedLattice_carrier _ _ _ _ _
 
-/-- The root lattice has index `64` in the hexacode overlattice. -/
+/-- The root lattice has index $`64` in the hexacode overlattice. -/
 theorem relIndex_d4SixRootLattice_d4SixLattice :
     d4SixRootLattice.carrier.toAddSubgroup.relIndex d4SixLattice.carrier.toAddSubgroup = 64 :=
   (relIndex_gluedLattice _ _ _ _ _).trans natCard_d4SixGlueSubgroup
 
-/-- Gluing keeps the rational bilinear form of the orthogonal sum of six `D₄` root lattices. -/
+/-- Gluing keeps the rational bilinear form of the orthogonal sum of six $`D_4` root lattices. -/
 @[simp]
 theorem d4SixLattice_form : d4SixLattice.form = d4SixRootLattice.form :=
   gluedLattice_form _ _ _ _ _
@@ -114,14 +119,14 @@ theorem isUnimodular_d4SixLattice : d4SixLattice.IsUnimodular :=
 theorem isPosDef_d4SixLattice : d4SixLattice.IsPosDef :=
   isPosDef_gluedLattice _ _ _ _ _
 
-/-- The hexacode overlattice has rank `24`. -/
+/-- The hexacode overlattice has rank $`24`. -/
 -- Not a simp lemma: `rank_D` rewrites the ambient type in its left-hand side.
 theorem finrank_d4SixLattice : Module.finrank ℤ d4SixLattice = 24 := by
   rw [d4SixLattice_def, finrank_gluedLattice]
   simp
 
-/-- Gluing along the hexacode adds no vectors of norm less than `4`, compared in the common
-rational ambient space. In particular the norm-`2` vectors are exactly the old roots. -/
+/-- Gluing along the hexacode adds no vectors of norm less than $`4`, compared in the common
+rational ambient space. In particular the norm-$`2` vectors are exactly the old roots. -/
 theorem image_vectorsOfNorm_d4SixLattice_eq {n : ℚ} (hn : n < 4) :
     (fun x : d4SixLattice ↦ (x : Fin 6 → Fin (D 4).rank → ℚ)) ''
         d4SixLattice.vectorsOfNorm n =
@@ -131,33 +136,34 @@ theorem image_vectorsOfNorm_d4SixLattice_eq {n : ℚ} (hn : n < 4) :
     (fun _ hw hw0 ↦ four_le_sum_glueMinimum_of_mem_d4SixGlueSubgroup hw hw0) hn
 
 /-- The root sublattice of the hexacode overlattice is exactly the embedded orthogonal sum
-of six `D₄` root lattices: its roots span that carrier, and gluing introduces no new roots. -/
+of six $`D_4` root lattices: its roots span that carrier, and gluing introduces no new roots. -/
 theorem span_vectorsOfNorm_two_d4SixLattice :
     Submodule.span ℤ ((fun x : d4SixLattice ↦ (x : Fin 6 → Fin (D 4).rank → ℚ)) ''
       d4SixLattice.vectorsOfNorm 2) = d4SixRootLattice.carrier := by
   rw [image_vectorsOfNorm_d4SixLattice_eq (by norm_num : (2 : ℚ) < 4)]
   exact span_vectorsOfNorm_two_pi_rootLattice _ _
 
-/-! ### Comparison with the hexacode gluing of `(D₄)⁶` -/
+/-! ### Comparison with the hexacode gluing of $`(D_4)^6` -/
 
 section HexacodeOverlattice
 
 variable {F : Type*} [Field F] [Finite F] (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
 
-/-- **The `D₄⁶` comparison on root lattices.** The isometry from the orthogonal sum of six `D₄`
-root lattices in the simple-root coordinates of `CartanMatrix.D 4` to the coordinate power `(D₄)⁶`
-of the checkerboard lattice `D₄ ⊂ ℚ⁴` that identifies each component with `D₄` and applies the
-power of triality realizing the hexacode coordinate scaling `d4SixHexacodeScaling hω j` from
-`[ω, ω, 1, ω², ω², 1]`. -/
+/-- *The $`D_4^6` comparison on root lattices.* The isometry from the orthogonal sum of six $`D_4`
+root lattices in the simple-root coordinates of {lean}`CartanMatrix.D 4` to the coordinate power
+$`(D_4)^6` of the checkerboard lattice $`D_4 \subset \mathbb{Q}^4` that identifies each component
+with $`D_4` and applies the power of triality realizing the hexacode coordinate scaling
+{lean}`d4SixHexacodeScaling hω` evaluated at $`j` from
+$`[\omega, \omega, 1, \omega^2, \omega^2, 1]`. -/
 noncomputable def d4SixRootIsometry :
     Isometry d4SixRootLattice ((checkerboardLattice 4).coordinatePower (Fin 6)) :=
   Isometry.pi fun j ↦
     (rootLatticeIsometryCheckerboard 4 le_rfl (isSimplyLaced_D 4)).trans
       (checkerboardScalarIsometry hF hω (d4SixHexacodeScaling hω j))
 
-/-- The `j`-th coordinate of the image of `x` under `d4SixRootIsometry` is obtained by passing to
-checkerboard coordinates and applying `checkerboardScalarIsometry` for the `j`-th hexacode
-scaling. -/
+/-- The {lean}`j`-th coordinate of the image of {lean}`x` under {name}`d4SixRootIsometry` is
+obtained by passing to checkerboard coordinates and applying {name}`checkerboardScalarIsometry` for
+the {lean}`j`-th hexacode scaling. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the left-hand side by `rank_D`.
 theorem d4SixRootIsometry_apply (x : Fin 6 → Fin (D 4).rank → ℚ) (j : Fin 6) :
     d4SixRootIsometry hF hω x j =
@@ -165,8 +171,9 @@ theorem d4SixRootIsometry_apply (x : Fin 6 → Fin (D 4).rank → ℚ) (j : Fin 
         (rootLatticeIsometryCheckerboard 4 le_rfl (isSimplyLaced_D 4) (x j)) := by
   rw [d4SixRootIsometry, Isometry.pi_apply, Isometry.trans_apply]
 
-/-- The inverse of `d4SixRootIsometry` undoes the `j`-th hexacode triality scaling in checkerboard
-coordinates and passes back to the simple-root coordinates of `CartanMatrix.D 4`. -/
+/-- The inverse of {name}`d4SixRootIsometry` undoes the {lean}`j`-th hexacode triality scaling in
+checkerboard coordinates and passes back to the simple-root coordinates of {lean}`CartanMatrix.D 4`.
+-/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the ambient codomain type on the left-hand
 -- side by `rank_D`.
 theorem d4SixRootIsometry_symm_apply (y : Fin 6 → Fin 4 → ℚ) (j : Fin 6) :
@@ -176,9 +183,9 @@ theorem d4SixRootIsometry_symm_apply (y : Fin 6 → Fin 4 → ℚ) (j : Fin 6) :
   rw [d4SixRootIsometry, Isometry.pi_symm, Isometry.pi_apply, Isometry.symm_trans,
     Isometry.trans_apply, ← Isometry.inv_apply, ← checkerboardScalarIsometry_inv]
 
-/-- On the discriminant class of a `D₄` glue label `x`, passing to the checkerboard lattice and
-applying the `j`-th hexacode triality scaling multiplies its quaternary coordinate by the `j`-th
-hexacode scaling. -/
+/-- On the discriminant class of a $`D_4` glue label {lean}`x`, passing to the checkerboard lattice
+and applying the {lean}`j`-th hexacode triality scaling multiplies its quaternary coordinate by the
+{lean}`j`-th hexacode scaling. -/
 private theorem discriminantGroupEquiv_rootLatticeIsometryCheckerboard_trans_d4SixHexacodeScaling
     (j : Fin 6) (x : (D 4).glueAlphabet (isSimplyLaced_D 4)) :
     ((rootLatticeIsometryCheckerboard 4 le_rfl (isSimplyLaced_D 4)).trans
@@ -192,9 +199,9 @@ private theorem discriminantGroupEquiv_rootLatticeIsometryCheckerboard_trans_d4S
     (discriminantGroupEquiv_checkerboardScalarIsometry_typeD4QuaternaryDiscriminantQuadraticIsometry
       hF hω (d4SixHexacodeScaling hω j) _))
 
-/-- **The root-lattice comparison acts on glue words by the hexacode comparison.** It carries the
-discriminant class of a `D₄⁶` glue word `w` to the class of the quaternary word
-`d4SixHexacodeIsometry hF hω w` in the discriminant group of `(D₄)⁶`. -/
+/-- *The root-lattice comparison acts on glue words by the hexacode comparison.* It carries the
+discriminant class of a $`D_4^6` glue word {lean}`w` to the class of the quaternary word
+{lean}`d4SixHexacodeIsometry hF hω w` in the discriminant group of $`(D_4)^6`. -/
 theorem discriminantGroupEquiv_d4SixRootIsometry_glueWordIsometry (w : d4SixGlueModule) :
     (d4SixRootIsometry hF hω).discriminantGroupEquiv
         (glueWordIsometry (fun _ : Fin 6 ↦ D 4) (fun _ ↦ isSimplyLaced_D 4)
@@ -219,8 +226,8 @@ theorem discriminantGroupEquiv_d4SixRootIsometry_glueWordIsometry (w : d4SixGlue
         (typeD4QuaternaryDiscriminantQuadraticIsometry hF hω) (d4SixHexacodeIsometry hF hω w)
         j).symm)
 
-/-- The root-lattice comparison carries the `D₄⁶` glue subgroup, read in the discriminant group of
-`d4SixRootLattice`, onto the hexacode in the discriminant group of `(D₄)⁶`. -/
+/-- The root-lattice comparison carries the $`D_4^6` glue subgroup, read in the discriminant group
+of {name}`d4SixRootLattice`, onto the hexacode in the discriminant group of $`(D_4)^6`. -/
 private theorem map_discriminantGroupEquiv_d4SixRootIsometry :
     (d4SixGlueSubgroup.map (glueWordIsometry (fun _ : Fin 6 ↦ D 4)
         (fun _ ↦ isSimplyLaced_D 4) (fun _ ↦ valid_D.mpr le_rfl)).toAddEquiv.toAddMonoidHom).map
@@ -238,10 +245,10 @@ private theorem map_discriminantGroupEquiv_d4SixRootIsometry :
         (AddSubgroup.map_map _ _ _).symm).trans
       (congrArg (AddSubgroup.map _) (map_d4SixGlueSubgroup_d4SixHexacodeIsometry hF hω))
 
-/-- **`D₄⁶` is the hexacode gluing of `(D₄)⁶`.** The root-lattice comparison `d4SixRootIsometry`
-restricts to an isometry from the Niemeier lattice `d4SixLattice` onto the overlattice of the
-coordinate power `(D₄)⁶` glued along the hexacode, placed in its discriminant group by
-`TauCeti.codeInTypeD4CoordinatePowerDiscriminant`. -/
+/-- *$`D_4^6` is the hexacode gluing of $`(D_4)^6`.* The root-lattice comparison
+{name}`d4SixRootIsometry` restricts to an isometry from the Niemeier lattice {name}`d4SixLattice`
+onto the overlattice of the coordinate power $`(D_4)^6` glued along the hexacode, placed in its
+discriminant group by {name}`TauCeti.codeInTypeD4CoordinatePowerDiscriminant`. -/
 noncomputable def d4SixHexacodeOverlatticeIsometry :
     Isometry d4SixLattice
       (((checkerboardLattice 4).coordinatePower (Fin 6)).ofIsotropicSubgroup
@@ -253,7 +260,7 @@ noncomputable def d4SixHexacodeOverlatticeIsometry :
       (map_discriminantGroupEquiv_d4SixRootIsometry hF hω))
 
 /-- The isometry onto the hexacode gluing acts by the root-lattice comparison
-`d4SixRootIsometry`. -/
+{name}`d4SixRootIsometry`. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the left-hand side by `rank_D`.
 theorem d4SixHexacodeOverlatticeIsometry_apply (x : Fin 6 → Fin (D 4).rank → ℚ) (j : Fin 6) :
     d4SixHexacodeOverlatticeIsometry hF hω x j =
@@ -264,7 +271,8 @@ theorem d4SixHexacodeOverlatticeIsometry_apply (x : Fin 6 → Fin (D 4).rank →
       (congrFun (congrArg (d4SixRootIsometry hF hω) (Isometry.ofEq_apply _ x)) j).trans
         (d4SixRootIsometry_apply hF hω x j)
 
-/-- The inverse of `d4SixHexacodeOverlatticeIsometry` acts by the inverse of `d4SixRootIsometry`. -/
+/-- The inverse of {name}`d4SixHexacodeOverlatticeIsometry` acts by the inverse of
+{name}`d4SixRootIsometry`. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the ambient codomain type on the left-hand
 -- side by `rank_D`.
 theorem d4SixHexacodeOverlatticeIsometry_symm_apply (y : Fin 6 → Fin 4 → ℚ) (j : Fin 6) :

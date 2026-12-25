@@ -6,60 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal splitting along a nondegenerate subgroup
 
-Let `H` be a subgroup of a finite bilinear module `A` on which the restricted pairing is
-nondegenerate. Then `H` meets its orthogonal complement trivially, since `H ∩ H⊥` is the radical of
-the restriction, and every `x : A` is the sum of an element of `H` and an element of `H⊥`: the
-character `b(x, ·)` on `H` is `b(h, ·)` for some `h ∈ H`, and then `x - h ∈ H⊥`. So
+Let $`H` be a subgroup of a finite bilinear module $`A` on which the restricted pairing is
+nondegenerate. Then $`H` meets its orthogonal complement trivially, since $`H \cap H\bot` is the
+radical of the restriction, and every $`x : A` is the sum of an element of $`H` and an element of
+$`H\bot`: the character $`b(x, \cdot)` on $`H` is $`b(h, \cdot)` for some $`h \in H`, and then
+$`x - h \in H\bot`. So
 
-```text
+```
 A = H ⊕ H⊥,
 ```
 
-an orthogonal direct sum. No nondegeneracy of `A` is needed for this. If `A` is nondegenerate as
-well, then so is the pairing restricted to `H⊥`. Mathlib's
-`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate` is the analogue for a bilinear
-form on a finite-dimensional vector space, where nondegeneracy is injectivity and a dimension count
-replaces the character argument; it does not apply to `ℚ/ℤ`-valued pairings on finite groups.
+an orthogonal direct sum. No nondegeneracy of $`A` is needed for this. If $`A` is nondegenerate as
+well, then so is the pairing restricted to $`H\bot`. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.BilinearForm.Orthogonal")}`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate`
+is the analogue for a bilinear form on a finite-dimensional vector space, where nondegeneracy is
+injectivity and a dimension count replaces the character argument; it does not apply to
+$`\mathbb{Q}/\mathbb{Z}`-valued pairings on finite groups.
 
-A cyclic subgroup `⟨z⟩` is nondegenerate exactly when `b(z, z)` has the same order as `z`. This
-is the criterion for splitting off a cyclic orthogonal summand.
+A cyclic subgroup $`\langle z\rangle` is nondegenerate exactly when $`b(z, z)` has the same order as
+$`z`. This is the criterion for splitting off a cyclic orthogonal summand.
 
-Summands are found at the top exponent of a primary part. If a prime `p` divides `#A` and `A` is
-nondegenerate, take `x` of the largest `p`-power order `p^{k+1}`. The character `b(x, ·)` then has
-order `p^{k+1}` too, so `p^k b(x, y) ≠ 0` for some `y`, which can be replaced by its `p`-primary
-part. Whether `x`, `y` and their combinations generate a cyclic or a rank-two summand depends on
-`p` and on the self-pairings.
+Summands are found at the top exponent of a primary part. If a prime $`p` divides $`\#A` and $`A` is
+nondegenerate, take $`x` of the largest $`p`-power order $`p^{k+1}`. The character $`b(x, \cdot)`
+then has order $`p^{k+1}` too, so $`p^k b(x, y) \ne 0` for some $`y`, which can be replaced by its
+$`p`-primary part. Whether $`x`, $`y` and their combinations generate a cyclic or a rank-two summand
+depends on $`p` and on the self-pairings.
 
-For a finite quadratic module the quadratic map is additive across the splitting, because the
-polar pairing of `H` with `H⊥` vanishes, so the splitting is an isometry from the orthogonal
-product `H ⊥ H⊥` onto `A`. This is the analogue, for `ℚ/ℤ`-valued quadratic maps, of
-`QuadraticMap.IsometryEquiv.prodRestrictOrthogonal`, which is stated for quadratic forms valued in
-the scalar ring. Splitting off nondegenerate summands one at a time is how a nondegenerate finite
-quadratic module is decomposed into cyclic and rank-two pieces.
+For a finite quadratic module the quadratic map is additive across the splitting, because the polar
+pairing of $`H` with $`H\bot` vanishes, so the splitting is an isometry from the orthogonal product
+$`H \bot H\bot` onto $`A`. This is the analogue, for $`\mathbb{Q}/\mathbb{Z}`-valued quadratic maps,
+of
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Prod")}`QuadraticMap.IsometryEquiv.prodRestrictOrthogonal`,
+which is stated for quadratic forms valued in the scalar ring. Splitting off nondegenerate summands
+one at a time is how a nondegenerate finite quadratic module is decomposed into cyclic and rank-two
+pieces.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.isCompl_orthogonalComplement`: a subgroup with nondegenerate
-  restricted pairing is complementary to its orthogonal complement.
-* `TauCeti.FiniteBilinearModule.IsNondegenerate.isNondegenerate_restrict_orthogonalComplement`:
+* {forward}`TauCeti.FiniteBilinearModule.isCompl_orthogonalComplement`: a subgroup with
+  nondegenerate restricted pairing is complementary to its orthogonal complement.
+* {forward}`TauCeti.FiniteBilinearModule.IsNondegenerate.isNondegenerate_restrict_orthogonalComplement`:
   in a nondegenerate module, the orthogonal complement of such a subgroup is nondegenerate too.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_restrict_zmultiples_iff`: the cyclic subgroup
-  generated by `z` is nondegenerate exactly when `b(z, z)` and `z` have the same order.
-* `TauCeti.FiniteBilinearModule.addOrderOf_eq_and_isNondegenerate_of_pairing`: if `p^{k+1}` kills
-  `z` but not `p^k b(z, z)`, then `⟨z⟩` is a nondegenerate cyclic subgroup of order `p^{k+1}`.
-* `TauCeti.FiniteBilinearModule.exists_nsmul_pairing_ne_zero_of_dvd_card`: a pair `x, y` killed by
-  `p^{k+1}` with `p^k b(x, y) ≠ 0`, for a prime `p` dividing the order of a nondegenerate module.
-* `TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry`: the isometry
-  `H ⊥ H⊥ ≅ A` of finite quadratic modules.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_restrict_zmultiples_iff`: the cyclic
+  subgroup generated by $`z` is nondegenerate exactly when $`b(z, z)` and $`z` have the same order.
+* {forward}`TauCeti.FiniteBilinearModule.addOrderOf_eq_and_isNondegenerate_of_pairing`: if
+  $`p^{k+1}` kills $`z` but not $`p^k b(z, z)`, then $`\langle z\rangle` is a nondegenerate cyclic
+  subgroup of order $`p^{k+1}`.
+* {forward}`TauCeti.FiniteBilinearModule.exists_nsmul_pairing_ne_zero_of_dvd_card`: a pair $`x, y`
+  killed by $`p^{k+1}` with $`p^k b(x, y) \ne 0`, for a prime $`p` dividing the order of a
+  nondegenerate module.
+* {forward}`TauCeti.FiniteQuadraticModule.restrictProdOrthogonalComplementIsometry`: the isometry
+  $`H \bot H\bot \cong A` of finite quadratic modules.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -73,8 +82,8 @@ namespace FiniteBilinearModule
 
 variable (A : FiniteBilinearModule.{u})
 
-/-- **Orthogonal splitting.** If the pairing restricted to `H` is nondegenerate, then `H` and its
-orthogonal complement are complementary subgroups. -/
+/-- *Orthogonal splitting.* If the pairing restricted to {lean}`H` is nondegenerate, then {lean}`H`
+and its orthogonal complement are complementary subgroups. -/
 theorem isCompl_orthogonalComplement {H : AddSubgroup A} (hH : (A.restrict H).IsNondegenerate) :
     IsCompl H (A.orthogonalComplement H) := by
   constructor
@@ -116,9 +125,10 @@ theorem IsNondegenerate.isNondegenerate_restrict_orthogonalComplement
   rw [pairing_add_right, (A.mem_orthogonalComplement_iff H x).1 x.property a ha, zero_add]
   exact (A.restrict_pairing _ x ⟨b, hb⟩).symm.trans (hx ⟨b, hb⟩)
 
-/-- **The cyclic subgroup generated by `z` is nondegenerate exactly when `b(z, z)` has the same
-order as `z`.** The order of `b(z, z)` always divides that of `z`; equality says that `j • b(z, z)`
-vanishes only when `j • z` does, and `b(j • z, i • z) = ij • b(z, z)`. -/
+/-- *The cyclic subgroup generated by {lean}`z` is nondegenerate exactly when $`b(z, z)` has the
+same order as {lean}`z`.* The order of $`b(z, z)` always divides that of {lean}`z`; equality says
+that $`j \cdot b(z, z)` vanishes only when $`j \cdot z` does, and
+$`b(j \cdot z, i \cdot z) = ij \cdot b(z, z)`. -/
 theorem isNondegenerate_restrict_zmultiples_iff (z : A) :
     (A.restrict (AddSubgroup.zmultiples z)).IsNondegenerate ↔
       addOrderOf (A.pairing z z) = addOrderOf z := by
@@ -144,8 +154,8 @@ theorem isNondegenerate_restrict_zmultiples_iff (z : A) :
       hj] at hjz
     exact Subtype.ext hjz
 
-/-- If `p^{k+1}` kills `z` but not `p^k b(z, z)`, then `z` has order `p^{k+1}` and generates a
-nondegenerate cyclic subgroup. -/
+/-- If $`p^{k+1}` kills {lean}`z` but not $`p^k b(z, z)`, then {lean}`z` has order $`p^{k+1}` and
+generates a nondegenerate cyclic subgroup. -/
 theorem addOrderOf_eq_and_isNondegenerate_of_pairing {p k : ℕ} [Fact p.Prime] {z : A}
     (hz : p ^ (k + 1) • z = 0) (hzz : p ^ k • A.pairing z z ≠ 0) :
     addOrderOf z = p ^ (k + 1) ∧ (A.restrict (AddSubgroup.zmultiples z)).IsNondegenerate := by
@@ -155,9 +165,9 @@ theorem addOrderOf_eq_and_isNondegenerate_of_pairing {p k : ℕ} [Fact p.Prime] 
   rw [horder]
   exact addOrderOf_eq_prime_pow hzz (by rw [← map_nsmul, hz, map_zero])
 
-/-- An element `y` can be replaced by an element of `p`-power order with the same pairing against
-a given `x` killed by `p^k`: write `#⟨y⟩ = p^e r` with `p ∤ r` and take the multiple of `y` by an
-inverse of `r` modulo `p^k`. -/
+/-- An element {lean}`y` can be replaced by an element of {lean}`p`-power order with the same
+pairing against a given {lean}`x` killed by $`p^k`: write $`\#\langle y \rangle = p^e r` with
+$`p \nmid r` and take the multiple of {lean}`y` by an inverse of $`r` modulo $`p^k`. -/
 private theorem exists_pairing_eq_of_addOrderOf_eq_prime_pow {p k : ℕ} [hp : Fact p.Prime]
     {x : A} (hx : p ^ k • x = 0) (y : A) :
     ∃ y' : A, (∃ e, addOrderOf y' = p ^ e) ∧ A.pairing x y' = A.pairing x y := by
@@ -179,9 +189,9 @@ private theorem exists_pairing_eq_of_addOrderOf_eq_prime_pow {p k : ℕ} [hp : F
     rw [map_zsmul, show s * r = 1 - t * ((p ^ k : ℕ) : ℤ) by rw [← hst]; ring, sub_smul,
       one_smul, mul_smul, hpk, smul_zero, sub_zero]
 
-/-- **A pair detecting a nonzero primary pairing.** In a nondegenerate finite bilinear
-module whose order is divisible by a prime `p`, there are `x` and `y`, both killed by `p^{k+1}`,
-with `p^k b(x, y) ≠ 0`. In particular `x` and `y` both have order exactly `p^{k+1}`. -/
+/-- *A pair detecting a nonzero primary pairing.* In a nondegenerate finite bilinear module whose
+order is divisible by a prime {lean}`p`, there are $`x` and $`y`, both killed by $`p^{k+1}`, with
+$`p^k b(x, y) \ne 0`. In particular $`x` and $`y` both have order exactly $`p^{k+1}`. -/
 theorem exists_nsmul_pairing_ne_zero_of_dvd_card {p : ℕ} [hp : Fact p.Prime]
     (hA : A.IsNondegenerate) (hpA : p ∣ Nat.card A) :
     ∃ (x y : A) (k : ℕ), p ^ (k + 1) • x = 0 ∧ p ^ (k + 1) • y = 0 ∧
@@ -223,9 +233,9 @@ namespace FiniteQuadraticModule
 
 variable (A : FiniteQuadraticModule.{u})
 
-/-- **The orthogonal splitting of a finite quadratic module** along a subgroup `H` with
-nondegenerate restricted pairing: addition `(h, k) ↦ h + k` is an isometry from the orthogonal
-product of the restrictions to `H` and to `H⊥` onto `A`. -/
+/-- *The orthogonal splitting of a finite quadratic module* along a subgroup {lean}`H` with
+nondegenerate restricted pairing: addition $`(h, k) \mapsto h + k` is an isometry from the
+orthogonal product of the restrictions to {lean}`H` and to $`H\bot` onto {lean}`A`. -/
 noncomputable def restrictProdOrthogonalComplementIsometry {H : AddSubgroup A}
     (hH : (A.restrict H).IsNondegenerate) :
     Isometry ((A.restrict H).prod (A.restrict (A.toFiniteBilinearModule.orthogonalComplement H)))

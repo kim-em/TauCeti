@@ -9,59 +9,63 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.Algebra.Group.Pow
 import Mathlib.GroupTheory.FiniteAbelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic refinements of symmetric pairings
 
-Every symmetric pairing `b : A × A → ℚ/ℤ` on a finite abelian group `A` has a quadratic
-refinement: a quadratic map `q : A → ℚ/ℤ`, homogeneous in the sense `q(m x) = m² q(x)`, whose polar
-form is `b`. Write `A ≅ ∏ ℤ/nᵢ` and let `gᵢ` be the image of the `i`-th basis vector of `ℤ^ι`.
-Order the indices, and choose `cᵢ` with `2cᵢ = b(gᵢ, gᵢ)` and `nᵢ²cᵢ = 0`; this is possible
-because `nᵢ b(gᵢ, gᵢ) = 0`. The upper-triangular quadratic map
+Every symmetric pairing $`b : A \times A \to \mathbb{Q}/\mathbb{Z}` on a finite abelian group $`A`
+has a quadratic refinement: a quadratic map $`q : A \to \mathbb{Q}/\mathbb{Z}`, homogeneous in the
+sense $`q(m x) = m^2 q(x)`, whose polar form is $`b`. Write $`A \cong \prod \mathbb{Z}/n_i` and let
+$`g_i` be the image of the $`i`-th basis vector of $`\mathbb{Z}^{\iota}`. Order the indices, and
+choose $`c_i` with $`2c_i = b(g_i, g_i)` and $`n_i^2c_i = 0`; this is possible because
+$`n_i b(g_i, g_i) = 0`. The upper-triangular quadratic map
 
-```text
+```
 Q(k) = ∑ᵢ kᵢ² cᵢ + ∑_{i < j} kᵢ kⱼ b(gᵢ, gⱼ)
 ```
 
-on `ℤ^ι` has polar form `b(∑ kᵢ gᵢ, ∑ lⱼ gⱼ)` and vanishes on the kernel `∏ nᵢℤ` of
-`k ↦ ∑ kᵢ gᵢ`, so it descends to `A`. Through such a refinement, statements about finite quadratic
-modules, such as Nikulin's generator decomposition, pass to symmetric pairings. The refinement is
-not unique in general: on `ℤ/2` with `b(1, 1) = 1/2` the values `q(1) = 1/4` and `q(1) = 3/4` both
-refine `b`.
+on $`\mathbb{Z}^{\iota}` has polar form $`b(\sum k_i g_i, \sum l_j g_j)` and vanishes on the kernel
+$`\prod n_i\mathbb{Z}` of $`k \mapsto \sum k_i g_i`, so it descends to $`A`. Through such a
+refinement, statements about finite quadratic modules, such as Nikulin's generator decomposition,
+pass to symmetric pairings. The refinement is not unique in general: on $`\mathbb{Z}/2` with
+$`b(1, 1) = 1/2` the values $`q(1) = 1/4` and $`q(1) = 3/4` both refine $`b`.
 
-In odd order the refinement is unique. On a finite abelian group `A` of odd order `n`, a symmetric
-pairing `b` has exactly one quadratic refinement, the map
+In odd order the refinement is unique. On a finite abelian group $`A` of odd order $`n`, a symmetric
+pairing $`b` has exactly one quadratic refinement, the map
 
-```text
+```
 q(x) = ((n + 1) / 2) · b(x, x).
 ```
 
-Indeed every quadratic map `q` with polar form `b` satisfies `2q(x) = b(x, x)` and `n q(x) = 0`,
-so `q(x) = (n + 1) q(x) = ((n + 1) / 2) · b(x, x)`. Consequently a bilinear isometry between finite
-quadratic modules of odd order preserves the quadratic maps, and finite quadratic modules of odd
-order are classified by their bilinear modules alone.
+Indeed every quadratic map $`q` with polar form $`b` satisfies $`2q(x) = b(x, x)` and $`n q(x) = 0`,
+so $`q(x) = (n + 1) q(x) = ((n + 1) / 2) \cdot b(x, x)`. Consequently a bilinear isometry between
+finite quadratic modules of odd order preserves the quadratic maps, and finite quadratic modules of
+odd order are classified by their bilinear modules alone.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.exists_quadraticMap_polar_eq_pairing`: every symmetric pairing on a
-  finite abelian group is the polar form of a quadratic map.
-* `TauCeti.FiniteQuadraticModule.toFiniteBilinearModule_surjective`: every finite bilinear module
-  is the bilinear module of a finite quadratic module.
-* `TauCeti.FiniteBilinearModule.quadraticRefinement`: the quadratic refinement
-  `x ↦ ((n + 1) / 2) · b(x, x)` of a finite bilinear module of odd order `n`.
-* `TauCeti.FiniteQuadraticModule.quadratic_eq_nsmul_pairing_self_of_odd` and
-  `TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`: every finite quadratic module of odd
-  order is the quadratic refinement of its bilinear module.
-* `TauCeti.FiniteQuadraticModule.map_quadratic_of_odd` and
-  `TauCeti.FiniteQuadraticModule.isometryOfBilinearIsometryOfOdd`: a bilinear isometry between
-  finite quadratic modules of odd order is a quadratic isometry.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_of_odd`: finite quadratic
-  modules of odd order are isometric exactly when their bilinear modules are.
+* {forward}`TauCeti.FiniteBilinearModule.exists_quadraticMap_polar_eq_pairing`: every symmetric
+  pairing on a finite abelian group is the polar form of a quadratic map.
+* {forward}`TauCeti.FiniteQuadraticModule.toFiniteBilinearModule_surjective`: every finite bilinear
+  module is the bilinear module of a finite quadratic module.
+* {forward}`TauCeti.FiniteBilinearModule.quadraticRefinement`: the quadratic refinement
+  $`x \mapsto ((n + 1) / 2) \cdot b(x, x)` of a finite bilinear module of odd order $`n`.
+* {forward}`TauCeti.FiniteQuadraticModule.quadratic_eq_nsmul_pairing_self_of_odd` and
+  {forward}`TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`: every finite quadratic module of
+  odd order is the quadratic refinement of its bilinear module.
+* {forward}`TauCeti.FiniteQuadraticModule.map_quadratic_of_odd` and
+  {forward}`TauCeti.FiniteQuadraticModule.isometryOfBilinearIsometryOfOdd`: a bilinear isometry
+  between finite quadratic modules of odd order is a quadratic isometry.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_of_odd`: finite
+  quadratic modules of odd order are isometric exactly when their bilinear modules are.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.8.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.8.
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -75,13 +79,13 @@ namespace FiniteBilinearModule
 
 variable (A : FiniteBilinearModule.{u})
 
-/-- **The quadratic refinement of a symmetric pairing of odd order.** On a finite abelian group
-of odd order `n`, the quadratic map `x ↦ ((n + 1) / 2) • b(x, x)` has polar form `b`, since
-`(n + 1) • b(x, y) = b(x, y)`. It is the only finite quadratic module structure with pairing `b`
-(`TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`).
+/-- *The quadratic refinement of a symmetric pairing of odd order.* On a finite abelian group of odd
+order $`n`, the quadratic map $`x \mapsto ((n + 1) / 2) \cdot b(x, x)` has polar form $`b`, since
+$`(n + 1) \cdot b(x, y) = b(x, y)`. It is the only finite quadratic module structure with pairing
+$`b` ({forward}`TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`).
 
-Exposed so that its bilinear module is `A` by definition, and bilinear isometries into or out of
-`A` are bilinear isometries of the refinement. -/
+Exposed so that its bilinear module is {lean}`A` by definition, and bilinear isometries into or out
+of {lean}`A` are bilinear isometries of the refinement. -/
 @[expose] noncomputable def quadraticRefinement (hA : Odd (Nat.card A)) :
     FiniteQuadraticModule where
   toFiniteBilinearModule := A
@@ -93,14 +97,14 @@ Exposed so that its bilinear module is `A` by definition, and bilinear isometrie
     simp only [LinearMap.smul_apply, toBilin_apply]
     rw [A.pairing_comm y x, ← smul_add, ← two_nsmul, nsmul_two_nsmul_of_odd hA hn]
 
-/-- The bilinear module of the quadratic refinement of `A` is `A`. -/
+/-- The bilinear module of the quadratic refinement of {lean}`A` is {lean}`A`. -/
 @[simp]
 theorem quadraticRefinement_toFiniteBilinearModule (hA : Odd (Nat.card A)) :
     (A.quadraticRefinement hA).toFiniteBilinearModule = A :=
   (rfl)
 
-/-- The quadratic refinement of a pairing `b` on a group of odd order `n` is
-`x ↦ ((n + 1) / 2) • b(x, x)`. -/
+/-- The quadratic refinement of a pairing $`b` on a group of odd order $`n` is
+$`x \mapsto ((n + 1) / 2) \cdot b(x, x)`. -/
 @[simp]
 theorem quadraticRefinement_quadratic (hA : Odd (Nat.card A)) (x : A) :
     (A.quadraticRefinement hA).quadratic x = ((Nat.card A + 1) / 2) • A.pairing x x :=
@@ -109,8 +113,8 @@ theorem quadraticRefinement_quadratic (hA : Odd (Nat.card A)) (x : A) :
 
 /-! ### Existence of quadratic refinements -/
 
-/-- A half `c` of the self-pairing `b(x, x)` with `n² c = 0`, for `x` killed by `n`. For odd `n`
-it is `((n + 1) / 2) b(x, x)`; for even `n` any half works. -/
+/-- A half $`c` of the self-pairing $`b(x, x)` with $`n^2 c = 0`, for {lean}`x` killed by {lean}`n`.
+For odd {lean}`n` it is $`((n + 1) / 2) b(x, x)`; for even {lean}`n` any half works. -/
 private theorem exists_two_nsmul_eq_pairing_self {n : ℕ} {x : A} (hx : n • x = 0) :
     ∃ c : AddCircle (1 : ℚ), 2 • c = A.pairing x x ∧ n • n • c = 0 := by
   have hn : n • A.pairing x x = 0 := by rw [← pairing_nsmul_left, hx, pairing_zero_left]
@@ -122,11 +126,12 @@ private theorem exists_two_nsmul_eq_pairing_self {n : ℕ} {x : A} (hx : n • x
   · exact ⟨((n + 1) / 2) • A.pairing x x, by rw [smul_comm, nsmul_two_nsmul_of_odd hodd hn],
       by rw [smul_comm n ((n + 1) / 2), hn, smul_zero, smul_zero]⟩
 
-/-- **The upper-triangular quadratic map.** Let `g` be a finite family in `A`, indexed by a linearly
-ordered type, with `nᵢ gᵢ = 0`. There is a quadratic map `Q` on `ℤ^ι` whose polar form is the
-pairing of `A` read through `k ↦ ∑ kᵢ gᵢ`, and which vanishes on every `k` with `nᵢ ∣ kᵢ` for all
-`i`. It is `Q(k) = ∑ᵢ kᵢ² cᵢ + ∑_{i < j} kᵢ kⱼ b(gᵢ, gⱼ)` for suitable halves `cᵢ` of
-`b(gᵢ, gᵢ)`. -/
+/-- *The upper-triangular quadratic map.* Let {lean}`g` be a finite family in {lean}`A`, indexed by
+a linearly ordered type, with $`n_i g_i = 0`. There is a quadratic map $`Q` on $`\mathbb{Z}^{\iota}`
+whose polar form is the pairing of {lean}`A` read through $`k \mapsto \sum k_i g_i`, and which
+vanishes on every $`k` with $`n_i \mid k_i` for all $`i`. It is
+$`Q(k) = \sum_i k_i^2 c_i + \sum_{i < j} k_i k_j b(g_i, g_j)` for suitable halves $`c_i` of
+$`b(g_i, g_i)`. -/
 private theorem exists_quadraticMap_polar_eq_pairing_sum {ι : Type*} [Fintype ι] [LinearOrder ι]
     (g : ι → A) (n : ι → ℕ) (hg : ∀ i, n i • g i = 0) :
     ∃ Q : QuadraticMap ℤ (ι → ℤ) (AddCircle (1 : ℚ)),
@@ -172,10 +177,10 @@ private theorem exists_quadraticMap_polar_eq_pairing_sum {ι : Type*} [Fintype �
       simp [smul_comm (n i : ℤ) (m i), hcn]
     · simp
 
-/-- **Existence of quadratic refinements.** Every symmetric pairing `b` on a finite abelian group
-is the polar form of a quadratic map `q : A → ℚ/ℤ`, that is, `q(x + y) - q(x) - q(y) = b(x, y)` and
-`q(m x) = m² q(x)`. The refinement is unique in odd order
-(`TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`) but not in general. -/
+/-- *Existence of quadratic refinements.* Every symmetric pairing $`b` on a finite abelian group is
+the polar form of a quadratic map $`q : A \to \mathbb{Q}/\mathbb{Z}`, that is,
+$`q(x + y) - q(x) - q(y) = b(x, y)` and $`q(m x) = m^2 q(x)`. The refinement is unique in odd order
+({forward}`TauCeti.FiniteQuadraticModule.eq_quadraticRefinement`) but not in general. -/
 theorem exists_quadraticMap_polar_eq_pairing :
     ∃ q : QuadraticMap ℤ A (AddCircle (1 : ℚ)),
       ∀ x y, QuadraticMap.polar q x y = A.pairing x y := by
@@ -231,14 +236,14 @@ namespace FiniteQuadraticModule
 
 variable {A : FiniteQuadraticModule.{u}} {B : FiniteQuadraticModule.{v}}
 
-/-- On a finite quadratic module of odd order `n`, the quadratic map is determined by the pairing:
-`q(x) = ((n + 1) / 2) • b(x, x)`. -/
+/-- On a finite quadratic module of odd order $`n`, the quadratic map is determined by the pairing:
+$`q(x) = ((n + 1) / 2) \cdot b(x, x)`. -/
 theorem quadratic_eq_nsmul_pairing_self_of_odd (hA : Odd (Nat.card A)) (x : A) :
     A.quadratic x = ((Nat.card A + 1) / 2) • A.toFiniteBilinearModule.pairing x x := by
   rw [← polar_eq_pairing, QuadraticMap.polar_self,
     nsmul_two_nsmul_of_odd hA (A.natCard_nsmul_quadratic_of_odd hA x)]
 
-/-- **Uniqueness of the quadratic refinement in odd order.** A finite quadratic module of odd
+/-- *Uniqueness of the quadratic refinement in odd order.* A finite quadratic module of odd
 order is the quadratic refinement of its bilinear module. -/
 theorem eq_quadraticRefinement (A : FiniteQuadraticModule.{u}) (hA : Odd (Nat.card A)) :
     A = A.toFiniteBilinearModule.quadraticRefinement hA := by
@@ -264,14 +269,15 @@ def isometryOfBilinearIsometryOfOdd (hA : Odd (Nat.card A))
   toLinearEquiv := f.toAddEquiv.toIntLinearEquiv
   map_app' := map_quadratic_of_odd hA f
 
-/-- The quadratic isometry `isometryOfBilinearIsometryOfOdd hA f` acts as `f`. -/
+/-- The quadratic isometry {lean}`isometryOfBilinearIsometryOfOdd hA f` acts as {lean}`f`. -/
 @[simp]
 theorem isometryOfBilinearIsometryOfOdd_apply (hA : Odd (Nat.card A))
     (f : FiniteBilinearModule.Isometry A.toFiniteBilinearModule B.toFiniteBilinearModule)
     (x : A) : isometryOfBilinearIsometryOfOdd hA f x = f x :=
   (rfl)
 
-/-- Forgetting the quadratic maps of `isometryOfBilinearIsometryOfOdd hA f` recovers `f`. -/
+/-- Forgetting the quadratic maps of {lean}`isometryOfBilinearIsometryOfOdd hA f` recovers
+{lean}`f`. -/
 @[simp]
 theorem toFiniteBilinearModule_isometryOfBilinearIsometryOfOdd (hA : Odd (Nat.card A))
     (f : FiniteBilinearModule.Isometry A.toFiniteBilinearModule B.toFiniteBilinearModule) :
@@ -280,17 +286,18 @@ theorem toFiniteBilinearModule_isometryOfBilinearIsometryOfOdd (hA : Odd (Nat.ca
   FiniteBilinearModule.Isometry.toAddEquiv_injective
     (Isometry.toFiniteBilinearModule_toAddEquiv _)
 
-/-- Finite quadratic modules of odd order are isometric exactly when their bilinear modules are.
-In odd order no Gauss-sum condition is needed, unlike Nikulin's comparison theorem
-`TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`. -/
+/-- Finite quadratic modules of odd order are isometric exactly when their bilinear modules are. In
+odd order no Gauss-sum condition is needed, unlike Nikulin's comparison theorem
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Comparison")}`TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`.
+-/
 theorem nonempty_isometry_iff_bilinear_isometry_of_odd (hA : Odd (Nat.card A)) :
     Nonempty (Isometry A B) ↔
       Nonempty (FiniteBilinearModule.Isometry A.toFiniteBilinearModule B.toFiniteBilinearModule) :=
   ⟨fun ⟨f⟩ ↦ ⟨f.toFiniteBilinearModule⟩, fun ⟨f⟩ ↦ ⟨isometryOfBilinearIsometryOfOdd hA f⟩⟩
 
-/-- **Every symmetric pairing has a quadratic refinement**: every finite bilinear module is the
+/-- *Every symmetric pairing has a quadratic refinement*: every finite bilinear module is the
 bilinear module of a finite quadratic module
-(`TauCeti.FiniteBilinearModule.exists_quadraticMap_polar_eq_pairing`). -/
+({name}`TauCeti.FiniteBilinearModule.exists_quadraticMap_polar_eq_pairing`). -/
 theorem toFiniteBilinearModule_surjective :
     Function.Surjective toFiniteBilinearModule.{u} := fun A ↦
   let ⟨q, hq⟩ := A.exists_quadraticMap_polar_eq_pairing

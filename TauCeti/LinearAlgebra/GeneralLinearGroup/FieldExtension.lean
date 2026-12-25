@@ -10,27 +10,34 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalizer of `Eˣ` in `GL_F(E)`
+# The normalizer of $`E^x` in $`\operatorname{GL}_F(E)`
 
-Let `E/F` be a field extension. The units of `E` act on the `F`-vector space `E` by left
-multiplication, giving a subgroup `TauCeti.lmulUnitsRange F E` of the general linear group
-`GL_F(E)`. Its normalizer consists of the `F`-linear automorphisms `v ↦ c τ(v)` of `E` with
-`c ∈ Eˣ` and `τ` an `F`-algebra automorphism of `E` (`TauCeti.mulGalois`), and the pair `(c, τ)`
-is unique, so the normalizer is in bijection with `Eˣ × Gal(E/F)`.
+Let $`E/F` be a field extension. The units of $`E` act on the $`F`-vector space $`E` by left
+multiplication, giving a subgroup {forward}`TauCeti.lmulUnitsRange` (for $`F` and $`E`) of the
+general linear group $`\operatorname{GL}_F(E)`. Its normalizer consists of the $`F`-linear
+automorphisms $`v \mapsto c \tau(v)` of $`E` with $`c \in E^x` and $`\tau` an $`F`-algebra
+automorphism of $`E` ({forward}`TauCeti.mulGalois`), and the pair $`(c, \tau)` is unique, so the
+normalizer is in bijection with $`E^x \times \operatorname{Gal}(E/F)`.
 
-An automorphism `φ` normalizing `Eˣ` satisfies `φ ∘ (x ·) = (τ x ·) ∘ φ` for a map `τ`, and
-evaluating at `1` gives `φ x = τ(x) φ(1)`, so `τ = φ(1)⁻¹ φ` is multiplicative
-(`LinearMap.GeneralLinearGroup.algEquivOfMulLmul`).
+An automorphism $`\varphi` normalizing $`E^x` satisfies
+$`\varphi \circ (x \cdot) = (\tau x \cdot) \circ \varphi` for a map $`\tau`, and evaluating at $`1`
+gives $`\varphi x = \tau(x) \varphi(1)`, so $`\tau = \varphi(1)^{-1} \varphi` is multiplicative
+({forward}`LinearMap.GeneralLinearGroup.algEquivOfMulLmul`).
 
 ## Main declarations
 
-* `TauCeti.lmulUnitsRange`: the units of `E` acting by multiplication, in `GL_F(E)`.
-* `TauCeti.mulGalois`: the automorphism `v ↦ c τ(v)`.
-* `TauCeti.mem_normalizer_lmulUnitsRange_iff`: the normalizer of `Eˣ` in `GL_F(E)` consists of
-  the maps `v ↦ c τ(v)`.
-* `TauCeti.normalizerLmulUnitsRangeEquiv`: the bijection with `Eˣ × Gal(E/F)`.
+* {forward}`TauCeti.lmulUnitsRange`: the units of $`E` acting by multiplication, in
+  $`\operatorname{GL}_F(E)`.
+* {forward}`TauCeti.mulGalois`: the automorphism $`v \mapsto c \tau(v)`.
+* {forward}`TauCeti.mem_normalizer_lmulUnitsRange_iff`: the normalizer of $`E^x` in
+  $`\operatorname{GL}_F(E)` consists of the maps $`v \mapsto c \tau(v)`.
+* {forward}`TauCeti.normalizerLmulUnitsRangeEquiv`: the bijection with
+  $`E^x \times \operatorname{Gal}(E/F)`.
 -/
 
 public section
@@ -40,33 +47,36 @@ namespace TauCeti
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
 
 variable (F E) in
-/-- The units of `E` acting on `E` by left multiplication, as a subgroup of `GL_F(E)`. -/
+/-- The units of {lean}`E` acting on {lean}`E` by left multiplication, as a subgroup of
+$`\operatorname{GL}_F(E)`. -/
 noncomputable def lmulUnitsRange : Subgroup (LinearMap.GeneralLinearGroup F E) :=
   (Units.map (Algebra.lmul F E : E →* Module.End F E)).range
 
-/-- The members of `TauCeti.lmulUnitsRange F E` are the multiplications by units of `E`. -/
+/-- The members of {lean}`TauCeti.lmulUnitsRange F E` are the multiplications by units of {lean}`E`.
+-/
 theorem mem_lmulUnitsRange_iff {u : LinearMap.GeneralLinearGroup F E} :
     u ∈ lmulUnitsRange F E ↔ ∃ x : Eˣ, Units.map (Algebra.lmul F E : E →* Module.End F E) x = u :=
   Iff.rfl
 
-/-- Multiplication by a unit of `E` lies in `TauCeti.lmulUnitsRange F E`. -/
+/-- Multiplication by a unit of {lean}`E` lies in {lean}`TauCeti.lmulUnitsRange F E`. -/
 @[simp]
 theorem units_map_lmul_mem_lmulUnitsRange (x : Eˣ) :
     Units.map (Algebra.lmul F E : E →* Module.End F E) x ∈ lmulUnitsRange F E :=
   ⟨x, rfl⟩
 
-/-- The automorphism `v ↦ c τ(v)` of `E` as an element of `GL_F(E)`, for `c ∈ Eˣ` and
-`τ ∈ Gal(E/F)`. -/
+/-- The automorphism $`v \mapsto c \tau(v)` of {lean}`E` as an element of $`\operatorname{GL}_F(E)`,
+for $`c \in E^x` and $`\tau \in \operatorname{Gal}(E/F)`. -/
 noncomputable def mulGalois (c : Eˣ) (τ : E ≃ₐ[F] E) : LinearMap.GeneralLinearGroup F E :=
   LinearMap.GeneralLinearGroup.ofLinearEquiv (τ.toLinearEquiv.trans (c.mulLeftLinearEquiv F E))
 
-/-- The value of `v ↦ c τ(v)` at `v`. -/
+/-- The value of $`v \mapsto c \tau(v)` at {lean}`v`. -/
 @[simp]
 theorem mulGalois_apply (c : Eˣ) (τ : E ≃ₐ[F] E) (v : E) :
     (mulGalois c τ : E →ₗ[F] E) v = c * τ v :=
   (rfl)
 
-/-- `v ↦ c τ(v)` conjugates multiplication by `x` to multiplication by `τ x`. -/
+/-- $`v \mapsto c \tau(v)` conjugates multiplication by {lean}`x` to multiplication by {lean}`τ x`.
+-/
 theorem mulGalois_mul_lmul (c : Eˣ) (τ : E ≃ₐ[F] E) (x : E) :
     (mulGalois c τ : E →ₗ[F] E) * Algebra.lmul F E x =
       Algebra.lmul F E (τ x) * (mulGalois c τ : E →ₗ[F] E) := by
@@ -75,26 +85,28 @@ theorem mulGalois_mul_lmul (c : Eˣ) (τ : E ≃ₐ[F] E) (x : E) :
     LinearMap.mul_apply', map_mul]
   ring
 
-/-- The inverse of `v ↦ c τ(v)` is `w ↦ τ⁻¹(c⁻¹) τ⁻¹(w)`. -/
+/-- The inverse of $`v \mapsto c \tau(v)` is $`w \mapsto \tau^{-1}(c^{-1}) \tau^{-1}(w)`. -/
 @[simp]
 theorem mulGalois_inv (c : Eˣ) (τ : E ≃ₐ[F] E) :
     (mulGalois c τ)⁻¹ = mulGalois (Units.map (τ.symm : E →* E) c⁻¹) τ.symm := by
   refine inv_eq_of_mul_eq_one_right (Units.ext (LinearMap.ext fun v ↦ ?_))
   simp
 
-/-- `v ↦ c τ(v)` multiplies as in `Eˣ ⋊ Gal(E/F)`: `(c, τ) (c', τ') = (c τ(c'), τ τ')`. -/
+/-- $`v \mapsto c \tau(v)` multiplies as in $`E^x \rtimes \operatorname{Gal}(E/F)`:
+$`(c, \tau) (c', \tau') = (c \tau(c'), \tau \tau')`. -/
 @[simp]
 theorem mulGalois_mul (c c' : Eˣ) (τ τ' : E ≃ₐ[F] E) :
     mulGalois c τ * mulGalois c' τ' = mulGalois (c * Units.map (τ : E →* E) c') (τ * τ') :=
   Units.ext (LinearMap.ext fun v ↦ by simp [mul_assoc])
 
-/-- `v ↦ c id(v)` is multiplication by `c`. -/
+/-- $`v \mapsto c id(v)` is multiplication by {lean}`c`. -/
 @[simp]
 theorem mulGalois_one_right (c : Eˣ) :
     mulGalois c (1 : E ≃ₐ[F] E) = Units.map (Algebra.lmul F E : E →* Module.End F E) c :=
   Units.ext (LinearMap.ext fun v ↦ by simp [Algebra.coe_lmul_eq_mul])
 
-/-- Conjugation by `v ↦ c τ(v)` maps the units of `E` acting by multiplication into themselves. -/
+/-- Conjugation by $`v \mapsto c \tau(v)` maps the units of {lean}`E` acting by multiplication into
+themselves. -/
 theorem mulGalois_conj_mem_lmulUnitsRange (c : Eˣ) (τ : E ≃ₐ[F] E)
     {u : LinearMap.GeneralLinearGroup F E} (hu : u ∈ lmulUnitsRange F E) :
     mulGalois c τ * u * (mulGalois c τ)⁻¹ ∈ lmulUnitsRange F E := by
@@ -103,8 +115,8 @@ theorem mulGalois_conj_mem_lmulUnitsRange (c : Eˣ) (τ : E ≃ₐ[F] E)
   simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass]
   rw [mulGalois_mul_lmul, mul_assoc, Units.mul_inv, mul_one]
 
-/-- A linear map `φ` with `φ ∘ (x ·) = (τ x ·) ∘ φ` for some `τ` and every `x` satisfies
-`φ v = τ(v) φ(1)`. -/
+/-- A linear map {lean}`φ` with $`\varphi \circ (x \cdot) = (\tau x \cdot) \circ \varphi` for some
+{lean}`τ` and every $`x` satisfies $`\varphi v = \tau(v) \varphi(1)`. -/
 theorem apply_eq_of_mul_lmul {φ : E →ₗ[F] E} {τ : E → E}
     (h : ∀ x, φ * Algebra.lmul F E x = Algebra.lmul F E (τ x) * φ) (v : E) :
     φ v = τ v * φ 1 := by
@@ -121,8 +133,9 @@ private theorem apply_one_ne_zero (φ : LinearMap.GeneralLinearGroup F E) :
     (φ : E →ₗ[F] E) 1 ≠ 0 :=
   (LinearMap.GeneralLinearGroup.toLinearEquiv φ).map_ne_zero_iff.2 one_ne_zero
 
-/-- A linear automorphism `φ` with `φ ∘ (x ·) = (τ x ·) ∘ φ` for some `τ` and every `x` makes `τ`
-an `F`-algebra automorphism of `E`, namely `v ↦ φ(v) φ(1)⁻¹`. -/
+/-- A linear automorphism {lean}`φ` with $`\varphi \circ (x \cdot) = (\tau x \cdot) \circ \varphi`
+for some {lean}`τ` and every $`x` makes {lean}`τ` an {lean}`F`-algebra automorphism of {lean}`E`,
+namely $`v \mapsto \varphi(v) \varphi(1)^{-1}`. -/
 noncomputable def algEquivOfMulLmul (φ : LinearMap.GeneralLinearGroup F E) {τ : E → E}
     (h : ∀ x, (φ : E →ₗ[F] E) * Algebra.lmul F E x = Algebra.lmul F E (τ x) * φ) :
     E ≃ₐ[F] E :=
@@ -137,7 +150,7 @@ noncomputable def algEquivOfMulLmul (φ : LinearMap.GeneralLinearGroup F E) {τ 
     ((Units.mk0 _ (inv_ne_zero (apply_one_ne_zero φ))).mulRight_bijective.comp
       (LinearMap.GeneralLinearGroup.toLinearEquiv φ).bijective)
 
-/-- `LinearMap.GeneralLinearGroup.algEquivOfMulLmul` is `τ`. -/
+/-- {name}`LinearMap.GeneralLinearGroup.algEquivOfMulLmul` is {lean}`τ`. -/
 @[simp]
 theorem algEquivOfMulLmul_apply (φ : LinearMap.GeneralLinearGroup F E) {τ : E → E}
     (h : ∀ x, (φ : E →ₗ[F] E) * Algebra.lmul F E x = Algebra.lmul F E (τ x) * φ) (v : E) :
@@ -151,8 +164,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
 
-/-- **The normalizer of `Eˣ` in `GL_F(E)`** consists of the maps `v ↦ c τ(v)` with `c ∈ Eˣ` and
-`τ ∈ Gal(E/F)`. -/
+/-- *The normalizer of $`E^x` in $`\operatorname{GL}_F(E)`* consists of the maps
+$`v \mapsto c \tau(v)` with $`c \in E^x` and $`\tau \in \operatorname{Gal}(E/F)`. -/
 theorem mem_normalizer_lmulUnitsRange_iff {φ : LinearMap.GeneralLinearGroup F E} :
     φ ∈ Subgroup.normalizer (lmulUnitsRange F E : Set (LinearMap.GeneralLinearGroup F E)) ↔
       ∃ c : Eˣ, ∃ τ : E ≃ₐ[F] E, φ = mulGalois c τ := by
@@ -184,7 +197,7 @@ theorem mem_normalizer_lmulUnitsRange_iff {φ : LinearMap.GeneralLinearGroup F E
     rw [← mulGalois_inv, inv_inv] at h
     simpa only [mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left] using h
 
-/-- The factorization `v ↦ c τ(v)` is unique. -/
+/-- The factorization $`v \mapsto c \tau(v)` is unique. -/
 theorem mulGalois_injective :
     Function.Injective fun p : Eˣ × (E ≃ₐ[F] E) ↦ mulGalois p.1 p.2 := by
   rintro ⟨c, τ⟩ ⟨c', τ'⟩ h
@@ -194,7 +207,7 @@ theorem mulGalois_injective :
   subst hc
   exact Prod.ext rfl (AlgEquiv.ext fun v ↦ mul_left_cancel₀ c.ne_zero (h' v))
 
-/-- `v ↦ c τ(v)` determines `c` and `τ`. -/
+/-- $`v \mapsto c \tau(v)` determines {lean}`c` and {lean}`τ`. -/
 @[simp]
 theorem mulGalois_inj {c c' : Eˣ} {τ τ' : E ≃ₐ[F] E} :
     mulGalois c τ = mulGalois c' τ' ↔ c = c' ∧ τ = τ' := by
@@ -202,7 +215,8 @@ theorem mulGalois_inj {c c' : Eˣ} {τ τ' : E ≃ₐ[F] E} :
   rintro ⟨rfl, rfl⟩
   rfl
 
-/-- `v ↦ c τ(v)` is a multiplication by a unit of `E` exactly when `τ` is the identity. -/
+/-- $`v \mapsto c \tau(v)` is a multiplication by a unit of {lean}`E` exactly when {lean}`τ` is the
+identity. -/
 @[simp]
 theorem mulGalois_mem_lmulUnitsRange_iff {c : Eˣ} {τ : E ≃ₐ[F] E} :
     mulGalois c τ ∈ lmulUnitsRange F E ↔ τ = 1 := by
@@ -211,8 +225,8 @@ theorem mulGalois_mem_lmulUnitsRange_iff {c : Eˣ} {τ : E ≃ₐ[F] E} :
   rw [← mulGalois_one_right] at hx
   exact (mulGalois_inj.1 hx).2.symm
 
-/-- **The normalizer of `Eˣ` in `GL_F(E)` is in bijection with `Eˣ × Gal(E/F)`**, by
-`(c, τ) ↦ (v ↦ c τ(v))`. -/
+/-- *The normalizer of $`E^x` in $`\operatorname{GL}_F(E)` is in bijection with
+$`E^x \times \operatorname{Gal}(E/F)`*, by $`(c, \tau) \mapsto (v \mapsto c \tau(v))`. -/
 noncomputable def normalizerLmulUnitsRangeEquiv :
     Eˣ × (E ≃ₐ[F] E) ≃
       Subgroup.normalizer (lmulUnitsRange F E : Set (LinearMap.GeneralLinearGroup F E)) :=
@@ -222,7 +236,7 @@ noncomputable def normalizerLmulUnitsRangeEquiv :
       obtain ⟨c, τ, rfl⟩ := mem_normalizer_lmulUnitsRange_iff.1 hφ
       exact ⟨(c, τ), rfl⟩⟩
 
-/-- The bijection sends `(c, τ)` to `v ↦ c τ(v)`. -/
+/-- The bijection sends $`(c, \tau)` to $`v \mapsto c \tau(v)`. -/
 @[simp]
 theorem coe_normalizerLmulUnitsRangeEquiv_apply (p : Eˣ × (E ≃ₐ[F] E)) :
     (normalizerLmulUnitsRangeEquiv p : LinearMap.GeneralLinearGroup F E) = mulGalois p.1 p.2 :=

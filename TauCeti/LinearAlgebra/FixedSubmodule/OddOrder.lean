@@ -13,36 +13,40 @@ public import TauCeti.LinearAlgebra.FixedSubmodule
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Order.Ring.Ordering.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of endomorphisms of odd order over a real closed field
 
-Let `K` be a real closed field, such as `ℝ`, and `f` an endomorphism of a
-finite-dimensional `K`-vector space `V` with `f ^ n = 1` for an odd `n`. Then the fixed submodule
-of `f` has the dimension of `V` modulo `2`
-(`LinearMap.finrank_fixedSubmodule_modEq_of_pow_eq_one`).
+Let $`K` be a real closed field, such as $`\mathbb{R}`, and $`f` an endomorphism of a
+finite-dimensional $`K`-vector space $`V` with $`f^n = 1` for an odd $`n`. Then the fixed submodule
+of $`f` has the dimension of $`V` modulo $`2`
+({forward}`LinearMap.finrank_fixedSubmodule_modEq_of_pow_eq_one`).
 
-An eigenvalue `x ∈ K` of `f` satisfies `x ^ n = 1`, so `x = 1` since `n` is odd and `K` admits
-an ordering. If `f` fixes no nonzero vector, `f` has no eigenvalue in `K`. Its characteristic
-polynomial, of degree `dim V`, then has no root in `K`, so `dim V` is even, since odd-degree
+An eigenvalue $`x \in K` of $`f` satisfies $`x^n = 1`, so $`x = 1` since $`n` is odd and $`K` admits
+an ordering. If $`f` fixes no nonzero vector, $`f` has no eigenvalue in $`K`. Its characteristic
+polynomial, of degree $`\dim V`, then has no root in $`K`, so $`\dim V` is even, since odd-degree
 polynomials over a real closed field have roots
-(`LinearMap.even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot`). In general `f` induces an
-endomorphism of `V ⧸ fixedSubmodule f` of the same order without nonzero fixed vectors, because
-the order `n` is invertible in `K`.
+({forward}`LinearMap.even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot`). In general $`f` induces
+an endomorphism of $`V / \operatorname{fixedSubmodule}(f)` of the same order without nonzero fixed
+vectors, because the order $`n` is invertible in $`K`.
 
-Over `ℂ` the conclusion fails: multiplication by a primitive cube root of unity is an
-endomorphism of order `3` of the line `ℂ` without nonzero fixed vectors. For covers of odd degree
-of a torus, this replaces the complex structure that a translation of order `4` gives on the
-twisted maps of a double cover (`TauCeti.even_finrank_signTwisted_domRestrict_ker_inf`).
+Over $`\mathbb{C}` the conclusion fails: multiplication by a primitive cube root of unity is an
+endomorphism of order $`3` of the line $`\mathbb{C}` without nonzero fixed vectors. For covers of
+odd degree of a torus, this replaces the complex structure that a translation of order $`4` gives on
+the twisted maps of a double cover
+({name (scope := "TauCeti.Algebra.Module.SignTwisted")}`TauCeti.even_finrank_signTwisted_domRestrict_ker_inf`).
 
 ## Main results
 
-* `LinearMap.even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot`: an endomorphism of odd order
-  with no nonzero fixed vector lives on a space of even dimension.
-* `LinearMap.fixedSubmodule_mapQ_fixedSubmodule_eq_bot`: an endomorphism whose order is invertible
-  in the field fixes no nonzero vector modulo its fixed submodule.
-* `LinearMap.finrank_fixedSubmodule_modEq_of_pow_eq_one`: the fixed submodule of an endomorphism
-  of odd order has the dimension of the space modulo `2`.
+* {forward}`LinearMap.even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot`: an endomorphism of odd
+  order with no nonzero fixed vector lives on a space of even dimension.
+* {forward}`LinearMap.fixedSubmodule_mapQ_fixedSubmodule_eq_bot`: an endomorphism whose order is
+  invertible in the field fixes no nonzero vector modulo its fixed submodule.
+* {forward}`LinearMap.finrank_fixedSubmodule_modEq_of_pow_eq_one`: the fixed submodule of an
+  endomorphism of odd order has the dimension of the space modulo $`2`.
 -/
 
 public section
@@ -53,9 +57,10 @@ namespace LinearMap
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {f : V →ₗ[K] V} {n : ℕ}
 
-/-- **Odd order without fixed vectors forces even dimension.** Over a real closed field such as
-`ℝ`, an endomorphism `f` with `f ^ n = 1` for an odd `n` and no nonzero fixed vector acts
-on a space of even dimension. (An infinite-dimensional space has `finrank` zero.) -/
+/-- *Odd order without fixed vectors forces even dimension.* Over a real closed field such as
+$`\mathbb{R}`, an endomorphism {lean}`f` with $`f^n = 1` for an odd {lean}`n` and no nonzero fixed
+vector acts on a space of even dimension. (An infinite-dimensional space has {name}`finrank` zero.)
+-/
 theorem even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot [IsRealClosed K] (hn : Odd n)
     (hf : f ^ n = 1) (hfix : f.fixedSubmodule = ⊥) : Even (finrank K V) := by
   by_cases hV : FiniteDimensional K V
@@ -83,9 +88,9 @@ theorem even_finrank_of_pow_eq_one_of_fixedSubmodule_eq_bot [IsRealClosed K] (hn
   rw [hfix] at hmem
   exact hv.2 ((Submodule.mem_bot K).1 hmem)
 
-/-- An endomorphism with `f ^ n = 1`, where `n` is invertible in `K`, induces on
-`V ⧸ fixedSubmodule f` an endomorphism without nonzero fixed vectors: if `f v - v` is fixed, the
-powers `f ^ k v = v + k (f v - v)` return to `v` at `k = n` only when `f v = v`. -/
+/-- An endomorphism with $`f^n = 1`, where {lean}`n` is invertible in {lean}`K`, induces on
+{lean}`V ⧸ fixedSubmodule f` an endomorphism without nonzero fixed vectors: if $`f(v) - v` is fixed,
+the powers $`f^k(v) = v + k(f(v) - v)` return to $`v` at $`k = n` only when $`f(v) = v`. -/
 theorem fixedSubmodule_mapQ_fixedSubmodule_eq_bot (hn : (n : K) ≠ 0) (hf : f ^ n = 1) :
     (f.fixedSubmodule.mapQ f.fixedSubmodule f
       f.fixedSubmodule_le_comap_fixedSubmodule).fixedSubmodule = ⊥ := by
@@ -107,8 +112,9 @@ theorem fixedSubmodule_mapQ_fixedSubmodule_eq_bot (hn : (n : K) ≠ 0) (hf : f ^
   have hfix : f v = v := sub_eq_zero.1 ((smul_eq_zero.1 h₀).resolve_left hn)
   exact (Submodule.Quotient.mk_eq_zero _).2 (mem_fixedSubmodule_iff.2 hfix)
 
-/-- **Fixed vectors of an endomorphism of odd order.** Over a real closed field such as `ℝ`, if
-`f ^ n = 1` for an odd `n`, the fixed submodule of `f` has the dimension of `V` modulo `2`. -/
+/-- *Fixed vectors of an endomorphism of odd order.* Over a real closed field such as $`\mathbb{R}`,
+if $`f^n = 1` for an odd {lean}`n`, the fixed submodule of {lean}`f` has the dimension of {lean}`V`
+modulo $`2`. -/
 theorem finrank_fixedSubmodule_modEq_of_pow_eq_one [IsRealClosed K] [FiniteDimensional K V]
     (hn : Odd n) (hf : f ^ n = 1) :
     finrank K f.fixedSubmodule ≡ finrank K V [MOD 2] := by

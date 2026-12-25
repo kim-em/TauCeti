@@ -11,58 +11,64 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 import Mathlib.Algebra.Group.Shrink
 import Mathlib.Data.Fintype.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quadratic modules
 
-A finite quadratic module is a finite abelian group equipped with a quadratic map to `ℚ/ℤ`.
-It extends the finite bilinear module of its symmetric pairing, and the field `polar_eq_pairing'`
+A finite quadratic module is a finite abelian group equipped with a quadratic map to
+$`\mathbb{Q}/\mathbb{Z}`. It extends the finite bilinear module of its symmetric pairing, and the
+field {forward (full := TauCeti.FiniteQuadraticModule.polar_eq_pairing')}`polar_eq_pairing'`
 requires that stored pairing to be the polar form of the quadratic map, so the quadratic map
 determines it. This file develops restriction, form negation, orthogonal products, morphisms,
 isometries, quadratic-isotropic subgroups, and quadratic Lagrangians.
 
-The convention is the half-norm convention used for discriminant forms: for an even integral
-lattice the quadratic value of a dual class represented by `x` is `B(x, x) / 2` modulo `ℤ`, and
-the polar pairing is therefore `B(x, y)` modulo `ℤ`.
+The convention is the half-norm convention used for discriminant forms: for an even integral lattice
+the quadratic value of a dual class represented by $`x` is $`B(x, x) / 2` modulo $`\mathbb{Z}`, and
+the polar pairing is therefore $`B(x, y)` modulo $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.FiniteQuadraticModule`: a finite abelian group with an `AddCircle (1 : ℚ)`-valued
-  quadratic map.
-* `TauCeti.FiniteQuadraticModule.ofQuadraticMap`: the finite quadratic module presented by a
-  quadratic map on a finite abelian group.
-* `TauCeti.FiniteQuadraticModule.toFiniteBilinearModule`: the canonical polar bilinear module.
-* `TauCeti.FiniteQuadraticModule.Hom`: a quadratic-map-preserving additive homomorphism.
-* `TauCeti.FiniteQuadraticModule.Isometry`: a quadratic-map isometric equivalence.
-* `TauCeti.FiniteQuadraticModule.Isometry.ofEq`: the identity isometry between equal finite
-  quadratic modules.
-* `TauCeti.FiniteQuadraticModule.Isometry.ofSubsingleton`: the unique isometry between two trivial
-  finite quadratic modules.
-* `TauCeti.FiniteQuadraticModule.shrink` and `TauCeti.FiniteQuadraticModule.shrinkIsometry`:
-  universe shrinking for finite quadratic modules and the canonical isometry back to the original
+* {forward}`TauCeti.FiniteQuadraticModule`: a finite abelian group with an
+  {lean}`AddCircle (1 : ℚ)`-valued quadratic map.
+* {forward}`TauCeti.FiniteQuadraticModule.ofQuadraticMap`: the finite quadratic module presented by
+  a quadratic map on a finite abelian group.
+* {forward}`TauCeti.FiniteQuadraticModule.toFiniteBilinearModule`: the canonical polar bilinear
   module.
-* `TauCeti.FiniteQuadraticModule.restrictTopIsometry`,
-  `TauCeti.FiniteQuadraticModule.restrictCongr`,
-  `TauCeti.FiniteQuadraticModule.restrictProdIsometry` and
-  `TauCeti.FiniteQuadraticModule.Isometry.restrict`: the restriction to the whole group,
+* {forward}`TauCeti.FiniteQuadraticModule.Hom`: a quadratic-map-preserving additive homomorphism.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry`: a quadratic-map isometric equivalence.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry.ofEq`: the identity isometry between equal finite
+  quadratic modules.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry.ofSubsingleton`: the unique isometry between two
+  trivial finite quadratic modules.
+* {forward}`TauCeti.FiniteQuadraticModule.shrink` and
+  {forward}`TauCeti.FiniteQuadraticModule.shrinkIsometry`: universe shrinking for finite quadratic
+  modules and the canonical isometry back to the original module.
+* {forward}`TauCeti.FiniteQuadraticModule.restrictTopIsometry`,
+  {forward}`TauCeti.FiniteQuadraticModule.restrictCongr`,
+  {forward}`TauCeti.FiniteQuadraticModule.restrictProdIsometry` and
+  {forward}`TauCeti.FiniteQuadraticModule.Isometry.restrict`: the restriction to the whole group,
   restrictions to equal subgroups, the restriction of an orthogonal product to a product subgroup,
   and the restriction of an isometry to subgroups it carries onto each other.
-* `TauCeti.FiniteQuadraticModule.Hom.toIsometryOfNondegenerate`: a morphism from a
+* {forward}`TauCeti.FiniteQuadraticModule.Hom.toIsometryOfNondegenerate`: a morphism from a
   nondegenerate source of the same finite cardinality, packaged as an isometry.
-* `TauCeti.FiniteQuadraticModule.two_nsmul_eq_zero_of_quadratic_add_self_eq_zero`: a
-  nondegenerate module whose quadratic form takes values in `½ℤ/ℤ` is killed by `2`.
-* `TauCeti.FiniteQuadraticModule.IsIsotropic`: quadratic isotropy of an additive subgroup.
-* `TauCeti.FiniteQuadraticModule.isIsotropic_prod_iff`: quadratic isotropy of a product subgroup
-  in an orthogonal direct sum is quadratic isotropy of each factor subgroup.
-* `TauCeti.FiniteQuadraticModule.isIsotropic_zmultiples_iff`: a cyclic subgroup is quadratically
-  isotropic exactly when its generator is.
-* `TauCeti.FiniteQuadraticModule.IsLagrangian`: a quadratic-isotropic subgroup equal to its
+* {forward}`TauCeti.FiniteQuadraticModule.two_nsmul_eq_zero_of_quadratic_add_self_eq_zero`: a
+  nondegenerate module whose quadratic form takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}` is
+  killed by $`2`.
+* {forward}`TauCeti.FiniteQuadraticModule.IsIsotropic`: quadratic isotropy of an additive subgroup.
+* {forward}`TauCeti.FiniteQuadraticModule.isIsotropic_prod_iff`: quadratic isotropy of a product
+  subgroup in an orthogonal direct sum is quadratic isotropy of each factor subgroup.
+* {forward}`TauCeti.FiniteQuadraticModule.isIsotropic_zmultiples_iff`: a cyclic subgroup is
+  quadratically isotropic exactly when its generator is.
+* {forward}`TauCeti.FiniteQuadraticModule.IsLagrangian`: a quadratic-isotropic subgroup equal to its
   bilinear orthogonal complement.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -71,12 +77,12 @@ universe u v
 
 namespace TauCeti
 
-/-- A finite abelian group equipped with a quadratic map to `ℚ/ℤ`.
+/-- A finite abelian group equipped with a quadratic map to $`\mathbb{Q}/\mathbb{Z}`.
 
 The associated bilinear pairing is required to be the polar form, so the quadratic map determines
 all pairing values. -/
 structure FiniteQuadraticModule extends toFiniteBilinearModule : FiniteBilinearModule where
-  /-- The `ℚ/ℤ`-valued quadratic map. -/
+  /-- The $`\mathbb{Q}/\mathbb{Z}`-valued quadratic map. -/
   quadratic : QuadraticMap ℤ toFiniteBilinearModule.carrier (AddCircle (1 : ℚ))
   /-- The polar form is the stored bilinear pairing. -/
   polar_eq_pairing' : ∀ x y,
@@ -88,7 +94,7 @@ namespace FiniteQuadraticModule
 instance : CoeSort FiniteQuadraticModule (Type u) :=
   ⟨fun A ↦ A.toFiniteBilinearModule.carrier⟩
 
-/-- **The finite quadratic module presented by a quadratic map** on a finite abelian group.  The
+/-- *The finite quadratic module presented by a quadratic map* on a finite abelian group.  The
 pairing is the polar form, which is what the structure demands anyway, so no data beyond the
 quadratic map is needed.
 
@@ -120,8 +126,8 @@ theorem polar_eq_pairing (x y : A) :
     QuadraticMap.polar A.quadratic x y = A.toFiniteBilinearModule.pairing x y :=
   A.polar_eq_pairing' x y
 
-/-- The quadratic value of an integral combination `m • x + n • y`, expanded in terms of the
-quadratic values of `x` and `y` and their pairing. -/
+/-- The quadratic value of an integral combination $`m \cdot x + n \cdot y`, expanded in terms of
+the quadratic values of {lean}`x` and {lean}`y` and their pairing. -/
 theorem quadratic_zsmul_add_zsmul (x y : A) (m n : ℤ) :
     A.quadratic (m • x + n • y) = (m * m) • A.quadratic x +
       (m * n) • A.toFiniteBilinearModule.pairing x y + (n * n) • A.quadratic y := by
@@ -129,7 +135,7 @@ theorem quadratic_zsmul_add_zsmul (x y : A) (m n : ℤ) :
     QuadraticMap.polar_smul_left, QuadraticMap.polar_smul_right, polar_eq_pairing, smul_smul]
   abel
 
-/-- If `n` kills an element, then `2 * n` kills its quadratic value. -/
+/-- If {lean}`n` kills an element, then $`2 \cdot n` kills its quadratic value. -/
 theorem two_mul_nsmul_quadratic_of_nsmul_eq_zero {n : ℕ} (x : A) (hx : n • x = 0) :
     (2 * n) • A.quadratic x = 0 := by
   rw [mul_nsmul, ← QuadraticMap.polar_self, polar_eq_pairing, ← map_nsmul, hx, map_zero]
@@ -180,7 +186,7 @@ theorem IsNondegenerate.quadratic_radical_eq_bot (hA : A.IsNondegenerate) :
 /-- A morphism of finite quadratic modules is an additive homomorphism preserving the quadratic
 map.
 
-This is Mathlib's `QuadraticMap.Isometry` applied to the stored quadratic maps. -/
+This is Mathlib's {name}`QuadraticMap.Isometry` applied to the stored quadratic maps. -/
 abbrev Hom (A : FiniteQuadraticModule.{u}) (B : FiniteQuadraticModule.{v}) : Type (max u v) :=
   A.quadratic.Isometry B.quadratic
 
@@ -338,7 +344,8 @@ def toHom (f : Isometry A B) : Hom A B :=
 @[simp]
 theorem toHom_apply (f : Isometry A B) (x : A) : f.toHom x = f x := (rfl)
 
-/-- The additive homomorphism underlying `f.toHom` is that of the additive equivalence of `f`. -/
+/-- The additive homomorphism underlying {lean}`f.toHom` is that of the additive equivalence of
+{lean}`f`. -/
 @[simp]
 theorem toHom_toAddMonoidHom (f : Isometry A B) :
     ((f.toHom : Hom A B) : A →+ B) = (f.toAddEquiv : A →+ B) := (rfl)
@@ -458,13 +465,13 @@ end Isometry
 
 /-! ## Canonical constructions -/
 
-/-- **Universe shrinking for finite quadratic modules.** Every finite quadratic module is finite
-and therefore `Small` in any universe `v`, so its group and quadratic form transfer to
-`Shrink.{v} A` in `Type v`. -/
+/-- *Universe shrinking for finite quadratic modules.* Every finite quadratic module is finite
+and therefore {name}`Small` in any universe $`v`, so its group and quadratic form transfer to
+{lean}`Shrink.{v} A` in {lean}`Type v`. -/
 noncomputable def shrink (A : FiniteQuadraticModule.{u}) : FiniteQuadraticModule.{v} :=
   ofQuadraticMap (A.quadratic.comp (Shrink.addEquiv.{v} (α := A)).toIntLinearEquiv.toLinearMap)
 
-/-- The canonical isometry between the universe-shrunk module `A.shrink` and `A`. -/
+/-- The canonical isometry between the universe-shrunk module {lean}`A.shrink` and {lean}`A`. -/
 noncomputable def shrinkIsometry (A : FiniteQuadraticModule.{u}) :
     Isometry (A.shrink : FiniteQuadraticModule.{v}) A where
   toLinearEquiv := Shrink.addEquiv.toIntLinearEquiv
@@ -520,7 +527,7 @@ theorem restrictHom_toFiniteBilinearModule (H : AddSubgroup A) :
       (FiniteBilinearModule.restrictHom_apply _ H x).symm
 
 /-- The restriction of a finite quadratic module to the whole group is isometric to the module,
-through Mathlib's `AddSubgroup.topEquiv`. -/
+through Mathlib's {name}`AddSubgroup.topEquiv`. -/
 def restrictTopIsometry : Isometry (A.restrict ⊤) A where
   toLinearEquiv := AddSubgroup.topEquiv.toIntLinearEquiv
   map_app' _ := rfl
@@ -530,7 +537,7 @@ theorem restrictTopIsometry_apply (x : A.restrict ⊤) :
     A.restrictTopIsometry x = A.restrictHom ⊤ x := (rfl)
 
 /-- Restrictions of a finite quadratic module to equal subgroups are isometric, through Mathlib's
-`AddEquiv.addSubgroupCongr`. -/
+{name}`AddEquiv.addSubgroupCongr`. -/
 def restrictCongr {H K : AddSubgroup A} (h : H = K) : Isometry (A.restrict H) (A.restrict K) where
   toLinearEquiv := (AddEquiv.addSubgroupCongr h).toIntLinearEquiv
   map_app' _ := rfl
@@ -540,9 +547,9 @@ theorem restrictHom_restrictCongr_apply {H K : AddSubgroup A} (h : H = K) (x : A
     A.restrictHom K (A.restrictCongr h x) = A.restrictHom H x := (rfl)
 
 variable {A} in
-/-- **Restriction of an isometry.** An isometry `f : A ≃ B` carrying the subgroup `H` onto the
-subgroup `K`, in the sense that `f x ∈ K ↔ x ∈ H`, restricts to an isometry of the restrictions to
-`H` and `K`. -/
+/-- *Restriction of an isometry.* An isometry $`f : A \simeq B` carrying the subgroup {lean}`H` onto
+the subgroup {lean}`K`, in the sense that $`f x \in K \leftrightarrow x \in H`, restricts to an
+isometry of the restrictions to {lean}`H` and {lean}`K`. -/
 def Isometry.restrict {B : FiniteQuadraticModule.{v}} (f : Isometry A B) {H : AddSubgroup A}
     {K : AddSubgroup B} (h : ∀ x, f x ∈ K ↔ x ∈ H) : Isometry (A.restrict H) (B.restrict K) where
   toLinearEquiv :=
@@ -593,9 +600,9 @@ theorem isNondegenerate_neg : A.neg.IsNondegenerate ↔ A.IsNondegenerate :=
 
 /-- The orthogonal product of two finite quadratic modules.
 
-Reducible, exactly as `TauCeti.FiniteBilinearModule.prod` is, so that the carrier of an orthogonal
-product reduces to the product of the carriers and a subgroup of that product is a subgroup of the
-orthogonal product without further coercion. -/
+Reducible, exactly as {name}`TauCeti.FiniteBilinearModule.prod` is, so that the carrier of an
+orthogonal product reduces to the product of the carriers and a subgroup of that product is a
+subgroup of the orthogonal product without further coercion. -/
 abbrev prod (B : FiniteQuadraticModule) : FiniteQuadraticModule where
   toFiniteBilinearModule := A.toFiniteBilinearModule.prod B.toFiniteBilinearModule
   quadratic := A.quadratic.prod B.quadratic
@@ -626,33 +633,33 @@ theorem isNondegenerate_prod (B : FiniteQuadraticModule) :
     (A.prod B).IsNondegenerate ↔ A.IsNondegenerate ∧ B.IsNondegenerate :=
   A.toFiniteBilinearModule.isNondegenerate_prod B.toFiniteBilinearModule
 
-/-- **Restriction of an orthogonal product to a product subgroup.** The restriction of `A ⊕ B` to
-`H × K` is the orthogonal product of the restrictions to `H` and to `K`, through Mathlib's
-`AddSubgroup.prodEquiv`. -/
+/-- *Restriction of an orthogonal product to a product subgroup.* The restriction of $`A \oplus B`
+to $`H \times K` is the orthogonal product of the restrictions to {lean}`H` and to {lean}`K`,
+through Mathlib's {name}`AddSubgroup.prodEquiv`. -/
 def restrictProdIsometry {B : FiniteQuadraticModule} (H : AddSubgroup A) (K : AddSubgroup B) :
     Isometry ((A.prod B).restrict (H.prod K)) ((A.restrict H).prod (B.restrict K)) where
   toLinearEquiv := (AddSubgroup.prodEquiv H K).toIntLinearEquiv
   map_app' _ := rfl
 
-/-- The first component of `restrictProdIsometry` is the first coordinate. -/
+/-- The first component of {name}`restrictProdIsometry` is the first coordinate. -/
 @[simp]
 theorem restrictHom_restrictProdIsometry_apply_fst {B : FiniteQuadraticModule} (H : AddSubgroup A)
     (K : AddSubgroup B) (x : (A.prod B).restrict (H.prod K)) :
     A.restrictHom H (A.restrictProdIsometry H K x).1 = ((A.prod B).restrictHom (H.prod K) x).1 :=
   (rfl)
 
-/-- The second component of `restrictProdIsometry` is the second coordinate. -/
+/-- The second component of {name}`restrictProdIsometry` is the second coordinate. -/
 @[simp]
 theorem restrictHom_restrictProdIsometry_apply_snd {B : FiniteQuadraticModule} (H : AddSubgroup A)
     (K : AddSubgroup B) (x : (A.prod B).restrict (H.prod K)) :
     B.restrictHom K (A.restrictProdIsometry H K x).2 = ((A.prod B).restrictHom (H.prod K) x).2 :=
   (rfl)
 
-/-! ## Quadratic forms with values in `½ℤ/ℤ` -/
+/-! ## Quadratic forms with values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}` -/
 
 variable {A} in
-/-- A nondegenerate module whose quadratic form takes values in `½ℤ/ℤ` is killed by `2`: the
-pairing `q(x + y) - q(x) - q(y)` is then killed by `2`. -/
+/-- A nondegenerate module whose quadratic form takes values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`
+is killed by $`2`: the pairing $`q(x + y) - q(x) - q(y)` is then killed by $`2`. -/
 theorem two_nsmul_eq_zero_of_quadratic_add_self_eq_zero (hA : A.IsNondegenerate)
     (hq : ∀ x : A, A.quadratic x + A.quadratic x = 0) (x : A) : 2 • x = 0 := by
   refine FiniteBilinearModule.IsNondegenerate.eq_zero_of_forall_pairing_eq_zero hA fun y ↦ ?_
@@ -662,7 +669,8 @@ theorem two_nsmul_eq_zero_of_quadratic_add_self_eq_zero (hA : A.IsNondegenerate)
     _ = 0 := by rw [hq, hq, hq, sub_zero, sub_zero]
 
 variable {A} in
-/-- Isometric modules have quadratic forms with values in `½ℤ/ℤ` together. -/
+/-- Isometric modules have quadratic forms with values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`
+together. -/
 theorem Isometry.forall_quadratic_add_self_eq_zero_iff {B : FiniteQuadraticModule}
     (f : Isometry A B) :
     (∀ x : A, A.quadratic x + A.quadratic x = 0) ↔
@@ -673,8 +681,8 @@ theorem Isometry.forall_quadratic_add_self_eq_zero_iff {B : FiniteQuadraticModul
   · rw [← f.map_app]
     exact h _
 
-/-- An orthogonal product has quadratic form with values in `½ℤ/ℤ` exactly when both factors
-do. -/
+/-- An orthogonal product has quadratic form with values in $`\tfrac{1}{2}\mathbb{Z}/\mathbb{Z}`
+exactly when both factors do. -/
 theorem forall_quadratic_add_self_eq_zero_prod_iff (B : FiniteQuadraticModule) :
     (∀ z : A.prod B, (A.prod B).quadratic z + (A.prod B).quadratic z = 0) ↔
       (∀ x : A, A.quadratic x + A.quadratic x = 0) ∧
@@ -764,7 +772,8 @@ theorem Isometry.isIsotropic_map_iff {B : FiniteQuadraticModule} (f : Isometry A
   exact f.toHom.isIsotropic_map_iff H
 
 variable {A} in
-/-- A quadratic isometry carrying `H` onto `K` transports quadratic isotropy from `H` to `K`. -/
+/-- A quadratic isometry carrying {lean}`H` onto {lean}`K` transports quadratic isotropy from
+{lean}`H` to {lean}`K`. -/
 theorem Isometry.isIsotropic_of_map_eq {B : FiniteQuadraticModule} (f : Isometry A B)
     {H : AddSubgroup A} {K : AddSubgroup B} (hH : A.IsIsotropic H) (h : H.map f.toAddEquiv = K) :
     B.IsIsotropic K := by
@@ -794,15 +803,15 @@ theorem IsIsotropic.addSubgroupOf {H : AddSubgroup A} (hH : A.IsIsotropic H) (K 
 theorem isIsotropic_bot : A.IsIsotropic ⊥ := by
   simp [IsIsotropic]
 
-/-- **The cyclic subgroup generated by `x` is quadratically isotropic if and only if `x` is**,
-since `q(m • x) = m² q(x)`. -/
+/-- *The cyclic subgroup generated by {lean}`x` is quadratically isotropic if and only if {lean}`x`
+is*, since $`q(m \cdot x) = m^2 q(x)`. -/
 theorem isIsotropic_zmultiples_iff (x : A) :
     A.IsIsotropic (AddSubgroup.zmultiples x) ↔ A.IsIsotropicElem x := by
   refine ⟨fun h ↦ h x (AddSubgroup.mem_zmultiples x), fun h y hy ↦ ?_⟩
   obtain ⟨m, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hy
   rw [QuadraticMap.map_smul, (isIsotropicElem_def A x).mp h, smul_zero]
 
-/-- **Quadratic isotropy of a product subgroup is componentwise.** -/
+/-- *Quadratic isotropy of a product subgroup is componentwise.* -/
 @[simp]
 theorem isIsotropic_prod_iff (B : FiniteQuadraticModule) (H : AddSubgroup A)
     (K : AddSubgroup B) :
@@ -849,8 +858,8 @@ theorem IsIsotropic.le_orthogonalComplement {H : AddSubgroup A} (hH : A.IsIsotro
   A.toFiniteBilinearModule.isIsotropic_iff_le_orthogonalComplement H |>.mp
     hH.toFiniteBilinearModule
 
-/-- **The subgroup generated by a set is quadratically isotropic if and only if the generators
-are isotropic and pairwise orthogonal**, since `q(x + y) = q(x) + q(y) + b(x, y)`. -/
+/-- *The subgroup generated by a set is quadratically isotropic if and only if the generators
+are isotropic and pairwise orthogonal*, since $`q(x + y) = q(x) + q(y) + b(x, y)`. -/
 theorem isIsotropic_closure_iff {S : Set A} :
     A.IsIsotropic (AddSubgroup.closure S) ↔
       (∀ x ∈ S, A.quadratic x = 0) ∧

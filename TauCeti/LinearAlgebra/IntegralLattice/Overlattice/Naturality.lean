@@ -7,71 +7,74 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the overlattice correspondence
 
 The intermediate-carrier correspondence of
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic` attaches to an integral lattice `L` the
-order isomorphism between carriers `L ≤ P ≤ Lᵛ` and subgroups of `A_L = Lᵛ / L`, and
-`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic` cuts out the integral and even
-carriers inside it. This file proves that the whole package is natural, in the two directions the
-theory uses it.
+{module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Basic` attaches to an integral lattice
+$`L` the order isomorphism between carriers $`L \le P \le L^v` and subgroups of $`A_L = L^v / L`,
+and {module}`TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic` cuts out the integral and
+even carriers inside it. This file proves that the whole package is natural, in the two directions
+the theory uses it.
 
-An isometry `e : L ≃ M` transports intermediate carriers along its ambient equivalence, and the
-resulting order isomorphism commutes with the discriminant-subgroup correspondence: the subgroup
-of `A_M` attached to `e(P)` is the image of the subgroup of `A_L` attached to `P` under the
-induced equivalence `A_L ≃ A_M`. Integrality and evenness of an intermediate carrier are
+An isometry $`e : L \simeq M` transports intermediate carriers along its ambient equivalence, and
+the resulting order isomorphism commutes with the discriminant-subgroup correspondence: the subgroup
+of $`A_M` attached to $`e(P)` is the image of the subgroup of $`A_L` attached to $`P` under the
+induced equivalence $`A_L \simeq A_M`. Integrality and evenness of an intermediate carrier are
 invariants of the transport, so the two refined correspondences are natural as well. For
-nondegenerate lattices, orthogonal complements and isotropy transport directly through the
-generic finite-bilinear-module API applied to the induced discriminant bilinear isometry.
+nondegenerate lattices, orthogonal complements and isotropy transport directly through the generic
+finite-bilinear-module API applied to the induced discriminant bilinear isometry.
 
 The ambient equivalence also restricts to an isometry between the lattice carried by an integral
 intermediate carrier and the lattice carried by its transport, which is what lets the discriminant
 constructions of the overlattices themselves be compared. In particular, isotropic gluing is
-natural: an isometry whose discriminant equivalence carries an isotropic subgroup `H` onto `H'`
-restricts to an isometry between the lattices glued along `H` and along `H'`.
+natural: an isometry whose discriminant equivalence carries an isotropic subgroup $`H` onto $`H'`
+restricts to an isometry between the lattices glued along $`H` and along $`H'`.
 
 For an orthogonal direct sum, a pair of intermediate carriers assembles into the intermediate
-carrier `P₁ ⊕ P₂` of `L ⊥ M`, order-embedding the pairs into the carriers of the sum. Its
-subgroup of `A_(L ⊥ M) ≃ A_L × A_M` is the product subgroup, and it is integral, respectively
-even, exactly when both components are.
+carrier $`P_1 \oplus P_2` of $`L \bot M`, order-embedding the pairs into the carriers of the sum.
+Its subgroup of $`A_{L \bot M} \simeq A_L \times A_M` is the product subgroup, and it is integral,
+respectively even, exactly when both components are.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.Isometry.intermediateCarrierEquiv`: transport of intermediate carriers
-  along a lattice isometry.
-* `TauCeti.IntegralLattice.Isometry.discriminantSubgroup_intermediateCarrierEquiv` and
-  `IntegralLattice.Isometry.intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup`:
+* {forward}`TauCeti.IntegralLattice.Isometry.intermediateCarrierEquiv`: transport of intermediate
+  carriers along a lattice isometry.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantSubgroup_intermediateCarrierEquiv` and
+  {forward (full := TauCeti.IntegralLattice.Isometry.intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup)}`IntegralLattice.Isometry.intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup`:
   the transport commutes with the discriminant-subgroup correspondence and with its inverse-image
   construction.
-* `Isometry.orthogonalComplement_discriminantSubgroup_intermediateCarrierEquiv`:
+* {forward (full := TauCeti.IntegralLattice.Isometry.orthogonalComplement_discriminantSubgroup_intermediateCarrierEquiv)}`Isometry.orthogonalComplement_discriminantSubgroup_intermediateCarrierEquiv`:
   transport carries the orthogonal complements of corresponding discriminant subgroups to one
   another.
-* `TauCeti.IntegralLattice.Isometry.isIntegral_intermediateCarrierEquiv_iff` and
-  `TauCeti.IntegralLattice.Isometry.isEven_intermediateCarrierEquiv_iff`: integrality and evenness
-  of an intermediate carrier are isometry invariants.
-* `TauCeti.IntegralLattice.Isometry.integralIntermediateCarrierEquiv` and
-  `TauCeti.IntegralLattice.Isometry.evenIntermediateCarrierEquiv`: the corresponding transports
-  restricted to integral and even intermediate carriers.
-* `TauCeti.IntegralLattice.Isometry.toIntegralLatticeIsometry`: the induced isometry between
-  the integral lattices carried by an integral intermediate carrier and by its transport.
-* `TauCeti.IntegralLattice.Isometry.ofIsotropicSubgroups`: an isometry carrying one isotropic
-  discriminant subgroup onto another induces an isometry of the glued lattices
-  `TauCeti.IntegralLattice.ofIsotropicSubgroup`.
-* `TauCeti.IntegralLattice.orthogonalSumIntermediateCarrier`: the intermediate carrier of an
-  orthogonal sum assembled from a pair of intermediate carriers.
-* `TauCeti.IntegralLattice.map_discriminantSubgroup_orthogonalSumIntermediateCarrier` and
-  `IntegralLattice.orthogonalSumIntermediateCarrier_intermediateCarrierOfDiscriminantSubgroup`:
+* {forward}`TauCeti.IntegralLattice.Isometry.isIntegral_intermediateCarrierEquiv_iff` and
+  {forward}`TauCeti.IntegralLattice.Isometry.isEven_intermediateCarrierEquiv_iff`: integrality and
+  evenness of an intermediate carrier are isometry invariants.
+* {forward}`TauCeti.IntegralLattice.Isometry.integralIntermediateCarrierEquiv` and
+  {forward}`TauCeti.IntegralLattice.Isometry.evenIntermediateCarrierEquiv`: the corresponding
+  transports restricted to integral and even intermediate carriers.
+* {forward}`TauCeti.IntegralLattice.Isometry.toIntegralLatticeIsometry`: the induced isometry
+  between the integral lattices carried by an integral intermediate carrier and by its transport.
+* {forward}`TauCeti.IntegralLattice.Isometry.ofIsotropicSubgroups`: an isometry carrying one
+  isotropic discriminant subgroup onto another induces an isometry of the glued lattices
+  {name}`TauCeti.IntegralLattice.ofIsotropicSubgroup`.
+* {forward}`TauCeti.IntegralLattice.orthogonalSumIntermediateCarrier`: the intermediate carrier of
+  an orthogonal sum assembled from a pair of intermediate carriers.
+* {forward}`TauCeti.IntegralLattice.map_discriminantSubgroup_orthogonalSumIntermediateCarrier` and
+  {forward (full := TauCeti.IntegralLattice.orthogonalSumIntermediateCarrier_intermediateCarrierOfDiscriminantSubgroup)}`IntegralLattice.orthogonalSumIntermediateCarrier_intermediateCarrierOfDiscriminantSubgroup`:
   its subgroup of the discriminant group is the product subgroup, in both directions.
-* `TauCeti.IntegralLattice.isIntegral_orthogonalSumIntermediateCarrier_iff` and
-  `TauCeti.IntegralLattice.isEven_orthogonalSumIntermediateCarrier_iff`: integrality and evenness
-  of an assembled carrier are componentwise.
+* {forward}`TauCeti.IntegralLattice.isIntegral_orthogonalSumIntermediateCarrier_iff` and
+  {forward}`TauCeti.IntegralLattice.isEven_orthogonalSumIntermediateCarrier_iff`: integrality and
+  evenness of an assembled carrier are componentwise.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -92,7 +95,7 @@ namespace Isometry
 
 variable {L : IntegralLattice V} {M : IntegralLattice W} {N : IntegralLattice U}
 
-/-- **An isometry transports intermediate carriers.** The ambient equivalence of a lattice
+/-- *An isometry transports intermediate carriers.* The ambient equivalence of a lattice
 isometry maps the carrier onto the carrier and the dual carrier onto the dual carrier, so it
 restricts to an order isomorphism between the intervals of intermediate carriers. -/
 def intermediateCarrierEquiv (e : Isometry L M) :
@@ -187,9 +190,9 @@ theorem discriminantGroupEquiv_mem_discriminantSubgroup_iff (e : Isometry L M)
     (e.discriminantGroupEquiv x)
   rwa [LinearEquiv.symm_apply_apply] at h
 
-/-- **The transport commutes with the discriminant-subgroup correspondence.** The subgroup of
-`A_M` attached to a transported intermediate carrier is the image, under the induced equivalence
-of discriminant groups, of the subgroup of `A_L` attached to the original carrier. -/
+/-- *The transport commutes with the discriminant-subgroup correspondence.* The subgroup of
+$`A_M` attached to a transported intermediate carrier is the image, under the induced equivalence
+of discriminant groups, of the subgroup of $`A_L` attached to the original carrier. -/
 @[simp]
 theorem discriminantSubgroup_intermediateCarrierEquiv (e : Isometry L M)
     (P : L.IntermediateCarrier) :
@@ -208,8 +211,8 @@ section Nondegenerate
 
 variable [L.IsNondegenerate] [M.IsNondegenerate]
 
-/-- **An isometry carries the orthogonal complements of corresponding discriminant subgroups to
-one another.** -/
+/-- *An isometry carries the orthogonal complements of corresponding discriminant subgroups to
+one another.* -/
 @[simp]
 theorem orthogonalComplement_discriminantSubgroup_intermediateCarrierEquiv
     (e : Isometry L M) (P : L.IntermediateCarrier) :
@@ -235,9 +238,9 @@ theorem discriminantGroupEquiv_mem_orthogonalComplement_iff
 
 end Nondegenerate
 
-/-- **The transport commutes with the inverse-image construction.** Transporting the carrier
-`L_H` attached to a subgroup `H ≤ A_L` gives the carrier attached to the image of `H` in
-`A_M`. -/
+/-- *The transport commutes with the inverse-image construction.* Transporting the carrier
+$`L_H` attached to a subgroup $`H \le A_L` gives the carrier attached to the image of {lean}`H` in
+$`A_M`. -/
 theorem intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup (e : Isometry L M)
     (H : AddSubgroup L.DiscriminantGroup) :
     e.intermediateCarrierEquiv (L.intermediateCarrierOfDiscriminantSubgroup H) =
@@ -252,7 +255,7 @@ theorem intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup (e : 
 
 /-! ## Invariance of integrality and evenness -/
 
-/-- **Integrality of an intermediate carrier is an isometry invariant.** -/
+/-- *Integrality of an intermediate carrier is an isometry invariant.* -/
 @[simp]
 theorem isIntegral_intermediateCarrierEquiv_iff (e : Isometry L M) (P : L.IntermediateCarrier) :
     IntermediateCarrier.IsIntegral (e.intermediateCarrierEquiv P) ↔
@@ -268,7 +271,7 @@ theorem isIntegral_intermediateCarrierEquiv_iff (e : Isometry L M) (P : L.Interm
       (e.symm y) ((e.mem_intermediateCarrierEquiv_iff P y).mp hy)
     rwa [← e.map_app (e.symm x) (e.symm y), apply_symm_apply, apply_symm_apply] at hxy
 
-/-- **Evenness of an intermediate carrier is an isometry invariant.** -/
+/-- *Evenness of an intermediate carrier is an isometry invariant.* -/
 @[simp]
 theorem isEven_intermediateCarrierEquiv_iff (e : Isometry L M) (P : L.IntermediateCarrier) :
     IntermediateCarrier.IsEven (e.intermediateCarrierEquiv P) ↔
@@ -291,7 +294,7 @@ private def intermediateCarrierEquivSubtype (e : Isometry L M)
   toEquiv := e.intermediateCarrierEquiv.toEquiv.subtypeEquiv h
   map_rel_iff' := e.intermediateCarrierEquiv.le_iff_le
 
-/-- A restricted transport acts through `intermediateCarrierEquiv` on underlying intermediate
+/-- A restricted transport acts through {name}`intermediateCarrierEquiv` on underlying intermediate
 carriers. -/
 @[simp]
 private theorem intermediateCarrierEquivSubtype_apply_coe (e : Isometry L M)
@@ -311,14 +314,14 @@ private theorem intermediateCarrierEquivSubtype_symm_apply_coe (e : Isometry L M
       e.intermediateCarrierEquiv.symm Q.val :=
   (rfl)
 
-/-- **An isometry transports integral intermediate carriers.** This is the restriction of
-`intermediateCarrierEquiv` to the integral carriers on both sides. -/
+/-- *An isometry transports integral intermediate carriers.* This is the restriction of
+{name}`intermediateCarrierEquiv` to the integral carriers on both sides. -/
 def integralIntermediateCarrierEquiv (e : Isometry L M) :
     {P : L.IntermediateCarrier // IntermediateCarrier.IsIntegral P} ≃o
       {Q : M.IntermediateCarrier // IntermediateCarrier.IsIntegral Q} :=
   e.intermediateCarrierEquivSubtype fun P ↦ (e.isIntegral_intermediateCarrierEquiv_iff P).symm
 
-/-- The integral-carrier transport acts through `intermediateCarrierEquiv` on underlying
+/-- The integral-carrier transport acts through {name}`intermediateCarrierEquiv` on underlying
 intermediate carriers. -/
 @[simp]
 theorem integralIntermediateCarrierEquiv_apply_coe (e : Isometry L M)
@@ -356,15 +359,15 @@ theorem integralIntermediateCarrierEquiv_trans (e : Isometry L M) (f : Isometry 
       e.integralIntermediateCarrierEquiv.trans f.integralIntermediateCarrierEquiv :=
   RelIso.ext fun P ↦ Subtype.ext (by simp)
 
-/-- **An isometry transports even intermediate carriers.** This is the restriction of
-`intermediateCarrierEquiv` to the even carriers on both sides. -/
+/-- *An isometry transports even intermediate carriers.* This is the restriction of
+{name}`intermediateCarrierEquiv` to the even carriers on both sides. -/
 def evenIntermediateCarrierEquiv (e : Isometry L M) :
     {P : L.IntermediateCarrier // IntermediateCarrier.IsEven P} ≃o
       {Q : M.IntermediateCarrier // IntermediateCarrier.IsEven Q} :=
   e.intermediateCarrierEquivSubtype fun P ↦ (e.isEven_intermediateCarrierEquiv_iff P).symm
 
-/-- The even-carrier transport acts through `intermediateCarrierEquiv` on underlying intermediate
-carriers. -/
+/-- The even-carrier transport acts through {name}`intermediateCarrierEquiv` on underlying
+intermediate carriers. -/
 @[simp]
 theorem evenIntermediateCarrierEquiv_apply_coe (e : Isometry L M)
     (P : {P : L.IntermediateCarrier // IntermediateCarrier.IsEven P}) :
@@ -406,7 +409,7 @@ section Nondegenerate
 
 variable [L.IsNondegenerate] [M.IsNondegenerate]
 
-/-- **An isometry restricts to an isometry of integral overlattices.** The lattice carried by an
+/-- *An isometry restricts to an isometry of integral overlattices.* The lattice carried by an
 integral intermediate carrier and the lattice carried by its transport are isometric through the
 same ambient rational equivalence. -/
 def toIntegralLatticeIsometry (e : Isometry L M) {P : L.IntermediateCarrier}
@@ -444,10 +447,10 @@ theorem toIntegralLatticeIsometry_symm_apply (e : Isometry L M) {P : L.Intermedi
       rw [toIntegralLatticeIsometry_apply]
     _ = e.symm y := by rw [Isometry.apply_symm_apply]
 
-/-- **Isotropic gluing is natural under isometries.** An isometry `e : L ≃ M` of even
+/-- *Isotropic gluing is natural under isometries.* An isometry $`e : L \simeq M` of even
 nondegenerate lattices whose induced discriminant equivalence carries the isotropic subgroup
-`H ≤ A_L` onto `H' ≤ A_M` restricts to an isometry between the lattices glued along `H` and
-along `H'`, acting by the same ambient equivalence. -/
+$`H \le A_L` onto $`H' \le A_M` restricts to an isometry between the lattices glued along {lean}`H`
+and along {lean}`H'`, acting by the same ambient equivalence. -/
 noncomputable def ofIsotropicSubgroups (e : Isometry L M) (hL : L.IsEven) (hM : M.IsEven)
     {H : AddSubgroup L.DiscriminantGroup} (hH : (L.discriminantQuadraticModule hL).IsIsotropic H)
     {H' : AddSubgroup M.DiscriminantGroup}
@@ -462,7 +465,7 @@ noncomputable def ofIsotropicSubgroups (e : Isometry L M) (hL : L.IsEven) (hM : 
         intermediateCarrierEquiv_intermediateCarrierOfDiscriminantSubgroup, h])
       (by simp))))
 
-/-- The isometry of glued lattices induced by `e` acts by `e`. -/
+/-- The isometry of glued lattices induced by {lean}`e` acts by {lean}`e`. -/
 @[simp]
 theorem ofIsotropicSubgroups_apply (e : Isometry L M) (hL : L.IsEven) (hM : M.IsEven)
     {H : AddSubgroup L.DiscriminantGroup} (hH : (L.discriminantQuadraticModule hL).IsIsotropic H)
@@ -472,7 +475,8 @@ theorem ofIsotropicSubgroups_apply (e : Isometry L M) (hL : L.IsEven) (hM : M.Is
     e.ofIsotropicSubgroups hL hM hH hH' h x = e x := by
   simp [ofIsotropicSubgroups]
 
-/-- The inverse of the isometry of glued lattices induced by `e` acts by the inverse of `e`. -/
+/-- The inverse of the isometry of glued lattices induced by {lean}`e` acts by the inverse of
+{lean}`e`. -/
 @[simp]
 theorem ofIsotropicSubgroups_symm_apply (e : Isometry L M) (hL : L.IsEven) (hM : M.IsEven)
     {H : AddSubgroup L.DiscriminantGroup} (hH : (L.discriminantQuadraticModule hL).IsIsotropic H)
@@ -529,7 +533,7 @@ theorem orthogonalSumIntermediateCarrier_top :
   rw [mem_orthogonalSumIntermediateCarrier_iff, Set.Icc.coe_top, Set.Icc.coe_top,
     Set.Icc.coe_top, L.dualCarrier_orthogonalSum M, Submodule.mem_prod]
 
-/-- **Assembling intermediate carriers is an order embedding.** One assembled carrier is
+/-- *Assembling intermediate carriers is an order embedding.* One assembled carrier is
 contained in another exactly when both components are. -/
 @[simp]
 theorem orthogonalSumIntermediateCarrier_le_iff (P P' : L.IntermediateCarrier)
@@ -548,10 +552,9 @@ theorem orthogonalSumIntermediateCarrier_le_iff (P P' : L.IntermediateCarrier)
     rw [mem_orthogonalSumIntermediateCarrier_iff] at hp ⊢
     exact ⟨hP hp.1, hQ hp.2⟩
 
-/-- **The discriminant subgroup of an assembled carrier is the product subgroup.** Under the
-canonical equivalence `A_(L ⊥ M) ≃ A_L × A_M`, a class lies in the subgroup of the assembled
-carrier exactly when each component lies in the subgroup of the corresponding component
-carrier. -/
+/-- *The discriminant subgroup of an assembled carrier is the product subgroup.* Under the canonical
+equivalence $`A_{L \bot M} \simeq A_L \times A_M`, a class lies in the subgroup of the assembled
+carrier exactly when each component lies in the subgroup of the corresponding component carrier. -/
 @[simp]
 theorem mem_discriminantSubgroup_orthogonalSumIntermediateCarrier_iff
     (P : L.IntermediateCarrier) (Q : M.IntermediateCarrier)
@@ -566,8 +569,8 @@ theorem mem_discriminantSubgroup_orthogonalSumIntermediateCarrier_iff
       L.mk_mem_discriminantSubgroup_iff, M.mk_mem_discriminantSubgroup_iff]
     simp only [orthogonalSumDualCarrierEquiv_apply]
 
-/-- **The discriminant subgroup of an assembled carrier is the product subgroup**, as an equality
-of subgroups of `A_L × A_M`. -/
+/-- *The discriminant subgroup of an assembled carrier is the product subgroup*, as an equality
+of subgroups of $`A_L \times A_M`. -/
 @[simp]
 theorem map_discriminantSubgroup_orthogonalSumIntermediateCarrier (P : L.IntermediateCarrier)
     (Q : M.IntermediateCarrier) :
@@ -586,9 +589,9 @@ theorem map_discriminantSubgroup_orthogonalSumIntermediateCarrier (P : L.Interme
       (L.discriminantGroupOrthogonalSumEquiv M).apply_symm_apply]
     exact hz
 
-/-- **Assembling commutes with the inverse-image construction.** The carrier of `L ⊥ M` attached
-to the preimage of a product subgroup `H × K ≤ A_L × A_M` is assembled from the carriers attached
-to `H` and to `K`. -/
+/-- *Assembling commutes with the inverse-image construction.* The carrier of $`L \bot M` attached
+to the preimage of a product subgroup $`H \times K \le A_L \times A_M` is assembled from the
+carriers attached to {lean}`H` and to {lean}`K`. -/
 theorem orthogonalSumIntermediateCarrier_intermediateCarrierOfDiscriminantSubgroup
     (H : AddSubgroup L.DiscriminantGroup) (K : AddSubgroup M.DiscriminantGroup) :
     orthogonalSumIntermediateCarrier L M (L.intermediateCarrierOfDiscriminantSubgroup H)
@@ -606,7 +609,7 @@ theorem orthogonalSumIntermediateCarrier_intermediateCarrierOfDiscriminantSubgro
     AddSubgroup.comap_map_eq_self_of_injective
       (L.discriminantGroupOrthogonalSumEquiv M).toAddEquiv.injective]
 
-/-- **Integrality of an assembled carrier is componentwise.** -/
+/-- *Integrality of an assembled carrier is componentwise.* -/
 @[simp]
 theorem isIntegral_orthogonalSumIntermediateCarrier_iff (P : L.IntermediateCarrier)
     (Q : M.IntermediateCarrier) :
@@ -630,14 +633,14 @@ theorem isIntegral_orthogonalSumIntermediateCarrier_iff (P : L.IntermediateCarri
     rw [orthogonalSum_form, LinearMap.BilinForm.prod_apply]
     exact Submodule.add_mem _ (hP p.1 hp.1 q.1 hq.1) (hQ p.2 hp.2 q.2 hq.2)
 
-/-- The assembled carrier `P ⊕ Q` of two integral intermediate carriers is integral. -/
+/-- The assembled carrier $`P \oplus Q` of two integral intermediate carriers is integral. -/
 theorem IntermediateCarrier.IsIntegral.orthogonalSum {P : L.IntermediateCarrier}
     {Q : M.IntermediateCarrier} (hP : IntermediateCarrier.IsIntegral P)
     (hQ : IntermediateCarrier.IsIntegral Q) :
     IntermediateCarrier.IsIntegral (orthogonalSumIntermediateCarrier L M P Q) :=
   (isIntegral_orthogonalSumIntermediateCarrier_iff P Q).mpr ⟨hP, hQ⟩
 
-/-- **Evenness of an assembled carrier is componentwise.** -/
+/-- *Evenness of an assembled carrier is componentwise.* -/
 @[simp]
 theorem isEven_orthogonalSumIntermediateCarrier_iff (P : L.IntermediateCarrier)
     (Q : M.IntermediateCarrier) :

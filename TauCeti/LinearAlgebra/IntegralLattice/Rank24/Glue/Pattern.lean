@@ -10,15 +10,19 @@ public import Mathlib.Data.List.FinRange
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conway--Sloane glue-generator patterns
 
-The compact notation for glue generators uses literal words, rotations of one marked block,
-and even permutations of positions. `GluePattern` records those three operations as data;
-`GluePattern.expand` produces the finite set of digit words they denote. Only the marked
-block rotates, so a prefix or suffix stays fixed. Even permutations act on positions, including
-when digits repeat. Expansion removes duplicate words, not generators from their additive span.
+The compact notation for glue generators uses literal words, rotations of one marked block, and even
+permutations of positions. {forward (full := TauCeti.GluePattern)}`GluePattern` records those three
+operations as data; {forward (full := TauCeti.GluePattern.expand)}`GluePattern.expand` produces the
+finite set of digit words they denote. Only the marked block rotates, so a prefix or suffix stays
+fixed. Even permutations act on positions, including when digits repeat. Expansion removes duplicate
+words, not generators from their additive span.
 
 Every expanded word has the declared length. Rotating the marked seed or evenly permuting an
 even-permutation seed leaves the expanded set unchanged. These equalities let a subsequent
@@ -26,19 +30,22 @@ checked decoder and additive closure use any such seed without changing the glue
 Digits remain natural numbers here: their admissibility depends on the ordered component
 alphabets and must be checked when decoding, rather than assumed by pattern expansion.
 
-Each pattern also records its seed `GluePattern.seed` as a function of the positions, and the
-subgroup `GluePattern.symmetries` of coordinate permutations it indicates: the identity for a
-literal word, the rotations of the marked block (fixing the prefix and suffix) for a cyclic
-pattern, and the alternating group for an even-permutation pattern. The expansion is exactly the
-orbit of the seed under these permutations (`GluePattern.mem_expand_iff_exists_mem_symmetries`),
-so it is invariant under them (`GluePattern.ofFn_comp_mem_expand_iff`).
+Each pattern also records its seed {forward (full := TauCeti.GluePattern.seed)}`GluePattern.seed` as
+a function of the positions, and the subgroup
+{forward (full := TauCeti.GluePattern.symmetries)}`GluePattern.symmetries` of coordinate
+permutations it indicates: the identity for a literal word, the rotations of the marked block
+(fixing the prefix and suffix) for a cyclic pattern, and the alternating group for an
+even-permutation pattern. The expansion is exactly the orbit of the seed under these permutations
+({forward (full := TauCeti.GluePattern.mem_expand_iff_exists_mem_symmetries)}`GluePattern.mem_expand_iff_exists_mem_symmetries`),
+so it is invariant under them
+({forward (full := TauCeti.GluePattern.ofFn_comp_mem_expand_iff)}`GluePattern.ofFn_comp_mem_expand_iff`).
 
-The examples include the three rotations of the `D₈³` seed, the fixed-prefix `E₆⁴` pattern,
-and all twelve even permutations of the `D₆⁴` seed.
+The examples include the three rotations of the $`D_8^3` seed, the fixed-prefix $`E_6^4` pattern,
+and all twelve even permutations of the $`D_6^4` seed.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   3rd edition, Chapter 4 §3 and Chapter 16 §1, Table 16.1.
 -/
 
@@ -51,9 +58,9 @@ all even permutations of its positions. The prefix and suffix of a cyclic block 
 inductive GluePattern where
   /-- A single digit word. -/
   | literal (word : List ℕ)
-  /-- Rotate `block` while keeping `pre` and `post` fixed. -/
+  /-- Rotate {lean}`block` while keeping {lean}`pre` and {lean}`post` fixed. -/
   | cyclic (pre block post : List ℕ)
-  /-- Apply every even permutation of the positions of `word`. -/
+  /-- Apply every even permutation of the positions of {lean}`word`. -/
   | evenPermutations {n : ℕ} (word : Fin n → ℕ)
 
 namespace GluePattern
@@ -192,17 +199,17 @@ theorem perm_of_mem_expand_evenPermutations {n : ℕ} {seed : Fin n → ℕ} {wo
   obtain ⟨σ, rfl⟩ := (mem_expand_evenPermutations_iff _ _).mp h
   exact Equiv.Perm.ofFn_comp_perm σ.val seed
 
-/-- The `D₈³` pattern rotates the entire block `(122)`. -/
+/-- The $`D_8^3` pattern rotates the entire block $`(122)`. -/
 theorem expand_d8_cubed :
     (cyclic [] [1, 2, 2] []).expand = {[1, 2, 2], [2, 2, 1], [2, 1, 2]} := by
   decide
 
-/-- The `E₆⁴` pattern keeps its leading `1` fixed while rotating `(012)`. -/
+/-- The $`E_6^4` pattern keeps its leading $`1` fixed while rotating $`(012)`. -/
 theorem expand_e6_fourth :
     (cyclic [1] [0, 1, 2] []).expand = {[1, 0, 1, 2], [1, 1, 2, 0], [1, 2, 0, 1]} := by
   decide
 
-/-- The even-permutation pattern `(0123)` for `D₆⁴` gives twelve distinct words. -/
+/-- The even-permutation pattern $`(0123)` for $`D_6^4` gives twelve distinct words. -/
 theorem card_expand_d6_fourth :
     (evenPermutations (fun i : Fin 4 ↦ i.val)).expand.card = 12 := by
   rw [expand_evenPermutations, Finset.card_image_of_injective]
@@ -273,7 +280,8 @@ theorem symmetries_evenPermutations {n : ℕ} (word : Fin n → ℕ) :
     (evenPermutations word).symmetries = alternatingGroup (Fin n) :=
   (rfl)
 
-/-- Rotating the marked block of a cyclic seed `k` times rotates the block of the listed word. -/
+/-- Rotating the marked block of a cyclic seed {lean}`k` times rotates the block of the listed word.
+-/
 theorem ofFn_seed_cyclic_comp_pow (pre block post : List ℕ) (k : ℕ) :
     List.ofFn ((cyclic pre block post).seed ∘
         ⇑(Equiv.Perm.finSumPerm (Equiv.Perm.finSumPerm 1 (finRotate block.length)) 1 ^ k)) =
@@ -288,7 +296,7 @@ theorem ofFn_seed_cyclic_comp_pow (pre block post : List ℕ) (k : ℕ) :
       List.ofFn_comp_finRotate_pow]
   exact h
 
-/-- **A pattern expands to the orbit of its seed** under its indicated coordinate
+/-- *A pattern expands to the orbit of its seed* under its indicated coordinate
 permutations. -/
 theorem mem_expand_iff_exists_mem_symmetries (p : GluePattern) (word : List ℕ) :
     word ∈ p.expand ↔ ∃ g ∈ p.symmetries, List.ofFn (p.seed ∘ g) = word := by
@@ -311,7 +319,7 @@ theorem mem_expand_iff_exists_mem_symmetries (p : GluePattern) (word : List ℕ)
     rw [mem_expand_evenPermutations_iff, symmetries_evenPermutations]
     exact ⟨fun ⟨σ, h⟩ ↦ ⟨σ.val, σ.property, h⟩, fun ⟨g, hg, h⟩ ↦ ⟨⟨g, hg⟩, h⟩⟩
 
-/-- **The expansion of a pattern is invariant under its indicated coordinate permutations**:
+/-- *The expansion of a pattern is invariant under its indicated coordinate permutations*:
 permuting the positions of a word by a symmetry of the pattern does not change whether the word
 is an expansion. -/
 theorem ofFn_comp_mem_expand_iff (p : GluePattern) (f : Fin p.length → ℕ)
@@ -326,8 +334,8 @@ theorem ofFn_comp_mem_expand_iff (p : GluePattern) (f : Fin p.length → ℕ)
   · rintro ⟨h, hh, rfl⟩
     exact ⟨h * g, mul_mem hh hg, rfl⟩
 
-/-- **The expansion of a pattern is invariant under its indicated permutations**, read on words
-indexed by `Fin n` for `n` the length of the pattern. -/
+/-- *The expansion of a pattern is invariant under its indicated permutations*, read on words
+indexed by {lean}`Fin n` for {lean}`n` the length of the pattern. -/
 theorem ofFn_comp_permCongr_mem_expand_iff (p : GluePattern) {n : ℕ} (h : p.length = n)
     {g : Equiv.Perm (Fin p.length)} (hg : g ∈ p.symmetries) (d : Fin n → ℕ) :
     List.ofFn (d ∘ (finCongr h).permCongr g) ∈ p.expand ↔ List.ofFn d ∈ p.expand := by

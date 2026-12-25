@@ -7,23 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Hermite
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The root lattice `A₂` attains equality in Hermite's inequality
+# The root lattice $`A_2` attains equality in Hermite's inequality
 
-Hermite's inequality `min L ≤ (4 / 3) ^ ((n - 1) / 2) · (det L) ^ (1 / n)`
-(`TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`) is sharp in rank `2`:
-the root lattice `A₂` has minimum `2` and determinant `3`, and
-`2 = (4 / 3) ^ (1 / 2) · 3 ^ (1 / 2)`.
+Hermite's inequality $`\min L \le (4 / 3)^{(n - 1) / 2} \cdot (\det L)^{1 / n}`
+({name}`TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`) is sharp in rank
+$`2`: the root lattice $`A_2` has minimum $`2` and determinant $`3`, and
+$`2 = (4 / 3)^{1 / 2} \cdot 3^{1 / 2}`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.minimum_typeARootLattice_two_eq_rpow_mul_determinant_rpow`: `A₂`
-  attains equality in Hermite's inequality.
+* {forward}`TauCeti.IntegralLattice.minimum_typeARootLattice_two_eq_rpow_mul_determinant_rpow`:
+  $`A_2` attains equality in Hermite's inequality.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 1, §1.5.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 1, §1.5.
 -/
 
 public section
@@ -32,8 +35,8 @@ open Module
 
 namespace TauCeti.IntegralLattice
 
-/-- **`A₂` attains equality in Hermite's inequality.** The root lattice of type `A₂` has rank `2`,
-minimum `2` and determinant `3`, and `2 = (4 / 3) ^ (1 / 2) · 3 ^ (1 / 2)`. -/
+/-- *$`A_2` attains equality in Hermite's inequality.* The root lattice of type $`A_2` has rank
+$`2`, minimum $`2` and determinant $`3`, and $`2 = (4 / 3)^{1 / 2} \cdot 3^{1 / 2}`. -/
 theorem minimum_typeARootLattice_two_eq_rpow_mul_determinant_rpow :
     ((typeARootLattice 2).minimum : ℝ) =
       (4 / 3 : ℝ) ^ (((finrank ℤ (typeARootLattice 2) : ℝ) - 1) / 2) *

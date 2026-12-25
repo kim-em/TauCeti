@@ -7,56 +7,62 @@ module
 
 public import TauCeti.LinearAlgebra.End.GroupInverse
 import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic Hodge decomposition of a complex with a Laplacian
 
-Let `M₁ --P--> M₂ --Q--> M₃` be linear maps, with maps `P' : M₂ → M₁` and `Q' : M₃ → M₂` going
-back, and let `Δ = P P' + Q' Q` be the Laplacian at `M₂`. This file isolates the linear algebra
-behind the Hodge theory of an elliptic complex, where `P'` and `Q'` are formal adjoints of `P` and
-`Q`: the analytic input is that every element of `M₂` is `Δ w + h` for some `w` and some harmonic
-`h ∈ ker P' ⊓ ker Q`, that the range of `P` meets `ker P'` trivially and that the range of `Q'`
-meets `ker Q` trivially.
+Let $`M_1 --P-\to M_2 --Q-\to M_3` be linear maps, with maps $`P' : M_2 \to M_1` and
+$`Q' : M_3 \to M_2` going back, and let $`\Delta = P P' + Q' Q` be the Laplacian at $`M_2`. This
+file isolates the linear algebra behind the Hodge theory of an elliptic complex, where $`P'` and
+$`Q'` are formal adjoints of $`P` and $`Q`: the analytic input is that every element of $`M_2` is
+$`\Delta w + h` for some $`w` and some harmonic $`h \in \ker P' \sqcap \ker Q`, that the range of
+$`P` meets $`\ker P'` trivially and that the range of $`Q'` meets $`\ker Q` trivially.
 
-From the first assumption alone, expanding `Δ w = P (P' w) + Q' (Q w)` gives the Hodge splitting
-`M₂ = range P + (ker P' ⊓ ker Q) + range Q'`
-(`LinearMap.range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint`). When moreover `Q ∘ P = 0`,
-the summand `Q' (Q w)` of an element killed by `Q` lies in `range Q' ⊓ ker Q`, so it vanishes:
-`ker Q = range P ⊔ (ker P' ⊓ ker Q)`
-(`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`), and inside `ker Q` this sum is direct
-(`LinearMap.isCompl_comap_range_comap_ker_inf_ker_of_codisjoint`). Hence the cohomology
-`ker Q ⧸ range P` is isomorphic to the space of harmonic elements
-(`LinearMap.kerQuotientRangeEquivOfCodisjoint`).
+From the first assumption alone, expanding $`\Delta(w) = P(P'(w)) + Q'(Q(w))` gives the Hodge
+splitting $`M_2 = \operatorname{range} P + (\ker P' \sqcap \ker Q) + \operatorname{range} Q'`
+({forward}`LinearMap.range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint`). When moreover
+$`Q \circ P = 0`, the summand $`Q'(Q(w))` of an element killed by $`Q` lies in
+$`\operatorname{range} Q' \sqcap \ker Q`, so it vanishes:
+$`\ker Q = \operatorname{range} P \sqcup (\ker P' \sqcap \ker Q)`
+({forward}`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`), and inside $`\ker Q` this sum is
+direct ({forward}`LinearMap.isCompl_comap_range_comap_ker_inf_ker_of_codisjoint`). Hence the
+cohomology $`\ker Q / \operatorname{range} P` is isomorphic to the space of harmonic elements
+({forward}`LinearMap.kerQuotientRangeEquivOfCodisjoint`).
 
-If the range and the kernel of `Δ` are complementary, its group inverse `G = Δ^#`
-(`LinearMap.groupInverse`) chooses primitives. Write `Π` for the projection onto `ker Δ` along
-`range Δ`. When `Q ∘ P = 0`, the range of `Q'` meets `ker Q` trivially and `ker Δ ≤ ker Q`, every
-`x ∈ ker Q` satisfies `P (P' (G x)) = x - Π x`
-(`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`). If moreover the range of `P` meets
-`ker P'` trivially and `ker Δ ≤ ker P'`, then `Π` vanishes on the range of `P`, so `P' (G x)` is a
-primitive of every `x` in the range of `P`
-(`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`); when also the range of `P'`
-meets `ker P` trivially, it is the only primitive in the range of `P'`
-(`LinearMap.apply_groupInverse_comp_add_comp_apply_of_mem_range`).
+If the range and the kernel of $`\Delta` are complementary, its group inverse $`G = \Delta^{\#}`
+({name}`LinearMap.groupInverse`) chooses primitives. Write $`\Pi` for the projection onto
+$`\ker \Delta` along $`\operatorname{range} \Delta`. When $`Q \circ P = 0`, the range of $`Q'` meets
+$`\ker Q` trivially and $`\ker \Delta \le \ker Q`, every $`x \in \ker Q` satisfies
+$`P(P'(G(x))) = x - \Pi(x)`
+({forward}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`). If moreover the range of
+$`P` meets $`\ker P'` trivially and $`\ker \Delta \le \ker P'`, then $`\Pi` vanishes on the range of
+$`P`, so $`P'(G(x))` is a primitive of every $`x` in the range of $`P`
+({forward}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`); when also the range of
+$`P'` meets $`\ker P` trivially, it is the only primitive in the range of $`P'`
+({forward}`LinearMap.apply_groupInverse_comp_add_comp_apply_of_mem_range`).
 
 ## Main results
 
-* `LinearMap.range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint`: the Hodge splitting.
-* `LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`: closed elements are exact up to harmonic
-  ones.
-* `LinearMap.kerQuotientRangeEquivOfCodisjoint`: the cohomology `ker Q ⧸ range P` is isomorphic to
-  the space of harmonic elements, with `LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply`
-  and `LinearMap.sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range`.
-* `LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`,
-  `LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`,
-  `LinearMap.apply_groupInverse_comp_add_comp_apply_of_mem_range`: the primitives chosen by the
-  group inverse of the Laplacian.
+* {forward}`LinearMap.range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint`: the Hodge splitting.
+* {forward}`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`: closed elements are exact up to
+  harmonic ones.
+* {forward}`LinearMap.kerQuotientRangeEquivOfCodisjoint`: the cohomology
+  $`\ker Q / \operatorname{range} P` is isomorphic to the space of harmonic elements, with
+  {forward}`LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply` and
+  {forward}`LinearMap.sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range`.
+* {forward}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`,
+  {forward}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`,
+  {forward}`LinearMap.apply_groupInverse_comp_add_comp_apply_of_mem_range`: the primitives chosen by
+  the group inverse of the Laplacian.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §7, pp. 520–522 (elliptic complexes, their Laplacians and finite cohomology).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94, §6.10
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94, §6.10
   (the Green operator).
 -/
 
@@ -68,8 +74,8 @@ variable {R M₁ M₂ M₃ : Type*} [Ring R] [AddCommGroup M₁] [Module R M₁]
   [Module R M₂] [AddCommGroup M₃] [Module R M₃] {P : M₁ →ₗ[R] M₂} {P' : M₂ →ₗ[R] M₁}
   {Q : M₂ →ₗ[R] M₃} {Q' : M₃ →ₗ[R] M₂}
 
-/-- **The Hodge splitting.** If every element of `M₂` is `(P P' + Q' Q) w + h` with
-`h ∈ ker P' ⊓ ker Q`, then `M₂ = range P + (ker P' ⊓ ker Q) + range Q'`. -/
+/-- *The Hodge splitting.* If every element of {lean}`M₂` is $`(P P' + Q' Q)(w) + h` with
+$`h \in \ker P' \sqcap \ker Q`, then {lean}`M₂ = range P + (ker P' ⊓ ker Q) + range Q'`. -/
 theorem range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q)) :
     range P ⊔ (ker P' ⊓ ker Q) ⊔ range Q' = ⊤ := by
@@ -81,9 +87,9 @@ theorem range_sup_ker_inf_ker_sup_range_eq_top_of_codisjoint
   exact add_mem (Submodule.mem_sup_left (Submodule.add_mem_sup ⟨_, rfl⟩ hh))
     (Submodule.mem_sup_right ⟨_, rfl⟩)
 
-/-- **Closed elements are exact up to harmonic ones.** If every element of `M₂` is
-`(P P' + Q' Q) w + h` with `h ∈ ker P' ⊓ ker Q`, the range of `Q'` meets `ker Q` trivially and
-`Q ∘ P = 0`, then `ker Q = range P ⊔ (ker P' ⊓ ker Q)`. -/
+/-- *Closed elements are exact up to harmonic ones.* If every element of {lean}`M₂` is
+$`(P P' + Q' Q)(w) + h` with $`h \in \ker P' \sqcap \ker Q`, the range of {lean}`Q'` meets
+{lean}`ker Q` trivially and $`Q \circ P = 0`, then {lean}`ker Q = range P ⊔ (ker P' ⊓ ker Q)`. -/
 theorem ker_eq_range_sup_ker_inf_ker_of_codisjoint
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q))
     (hQ : Disjoint (range Q') (ker Q)) (hQP : Q ∘ₗ P = 0) :
@@ -101,9 +107,9 @@ theorem ker_eq_range_sup_ker_inf_ker_of_codisjoint
   rw [← hwh, LinearMap.add_apply, comp_apply, comp_apply, hQw, add_zero]
   exact Submodule.add_mem_sup ⟨_, rfl⟩ hh
 
-/-- Under the hypotheses of `LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`, if moreover
-the range of `P` meets `ker P'` trivially, then inside `ker Q` the range of `P` and the harmonic
-elements `ker P' ⊓ ker Q` are complementary. -/
+/-- Under the hypotheses of {name}`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`, if
+moreover the range of {lean}`P` meets {lean}`ker P'` trivially, then inside {lean}`ker Q` the range
+of {lean}`P` and the harmonic elements {lean}`ker P' ⊓ ker Q` are complementary. -/
 theorem isCompl_comap_range_comap_ker_inf_ker_of_codisjoint
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q))
     (hP : Disjoint (range P) (ker P')) (hQ : Disjoint (range Q') (ker Q)) (hQP : Q ∘ₗ P = 0) :
@@ -113,10 +119,11 @@ theorem isCompl_comap_range_comap_ker_inf_ker_of_codisjoint
   rw [inf_eq_right.2 (range_le_ker_iff.2 hQP), inf_eq_right.2 inf_le_right]
   exact (ker_eq_range_sup_ker_inf_ker_of_codisjoint hΔ hQ hQP).le
 
-/-- **The cohomology is represented by harmonic elements.** Under the hypotheses of
-`LinearMap.isCompl_comap_range_comap_ker_inf_ker_of_codisjoint`, the cohomology `ker Q ⧸ range P`
-is isomorphic to the space `ker P' ⊓ ker Q` of harmonic elements. The inverse sends a harmonic
-element to its class (`LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply`). -/
+/-- *The cohomology is represented by harmonic elements.* Under the hypotheses of
+{name}`LinearMap.isCompl_comap_range_comap_ker_inf_ker_of_codisjoint`, the cohomology
+$`\ker Q / \operatorname{range} P` is isomorphic to the space {lean}`ker P' ⊓ ker Q` of harmonic
+elements. The inverse sends a harmonic element to its class
+({forward}`LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply`). -/
 noncomputable def kerQuotientRangeEquivOfCodisjoint
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q))
     (hP : Disjoint (range P) (ker P')) (hQ : Disjoint (range Q') (ker Q)) (hQP : Q ∘ₗ P = 0) :
@@ -125,9 +132,9 @@ noncomputable def kerQuotientRangeEquivOfCodisjoint
     (isCompl_comap_range_comap_ker_inf_ker_of_codisjoint hΔ hP hQ hQP)).trans
     (Submodule.comapSubtypeEquivOfLe inf_le_right)
 
-/-- The isomorphism `LinearMap.kerQuotientRangeEquivOfCodisjoint` sends the class of a harmonic
-element to itself: its inverse sends `h ∈ ker P' ⊓ ker Q` to the class of `h` in
-`ker Q ⧸ range P`. -/
+/-- The isomorphism {name}`LinearMap.kerQuotientRangeEquivOfCodisjoint` sends the class of a
+harmonic element to itself: its inverse sends $`h \in \ker P' \sqcap \ker Q` to the class of
+{lean}`h` in $`\ker Q / \operatorname{range} P`. -/
 @[simp]
 theorem kerQuotientRangeEquivOfCodisjoint_symm_apply
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q))
@@ -138,9 +145,9 @@ theorem kerQuotientRangeEquivOfCodisjoint_symm_apply
   rw [kerQuotientRangeEquivOfCodisjoint, LinearEquiv.symm_trans_apply,
     Submodule.quotientEquivOfIsCompl_symm_apply, Submodule.comapSubtypeEquivOfLe_symm_apply]
 
-/-- **The harmonic representative of a cohomology class.** The isomorphism
-`LinearMap.kerQuotientRangeEquivOfCodisjoint` sends the class of `f ∈ ker Q` to a harmonic element
-differing from `f` by an element of the range of `P`. -/
+/-- *The harmonic representative of a cohomology class.* The isomorphism
+{name}`LinearMap.kerQuotientRangeEquivOfCodisjoint` sends the class of $`f \in \ker Q` to a harmonic
+element differing from {lean}`f` by an element of the range of {lean}`P`. -/
 theorem sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range
     (hΔ : Codisjoint (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker P' ⊓ ker Q))
     (hP : Disjoint (range P) (ker P')) (hQ : Disjoint (range Q') (ker Q)) (hQP : Q ∘ₗ P = 0)
@@ -155,11 +162,13 @@ theorem sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range
 
 /-! ### The group inverse of the Laplacian -/
 
-/-- **The group inverse of the Laplacian of a complex chooses primitives.** Let the range and the
-kernel of the Laplacian `Δ = P P' + Q' Q` be complementary, and let `Q ∘ P = 0`. If the range of
-`Q'` meets the kernel of `Q` trivially and the kernel of `Δ` is killed by `Q`, then every `x` with
-`Q x = 0` satisfies `P (P' (Δ^# x)) = x - Π x`, for the group inverse `Δ^#`
-(`LinearMap.groupInverse`) and the projection `Π` onto `ker Δ` along `range Δ`. -/
+/-- *The group inverse of the Laplacian of a complex chooses primitives.* Let the range and the
+kernel of the Laplacian $`\Delta = P P' + Q' Q` be complementary, and let $`Q \circ P = 0`. If the
+range of {lean}`Q'` meets the kernel of {lean}`Q` trivially and the kernel of $`\Delta` is killed by
+{lean}`Q`, then every {lean}`x` with {lean}`Q x = 0` satisfies
+$`P(P'(\Delta^{\#}(x))) = x - \Pi(x)`, for the group inverse $`\Delta^{\#}`
+({name}`LinearMap.groupInverse`) and the projection $`\Pi` onto $`\ker \Delta` along
+$`\operatorname{range} \Delta`. -/
 theorem apply_apply_groupInverse_comp_add_comp_of_mem_ker
     (h : IsCompl (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker (P ∘ₗ P' + Q' ∘ₗ Q))) (hQP : Q ∘ₗ P = 0)
     (hQ' : Disjoint (range Q') (ker Q)) (hker : ker (P ∘ₗ P' + Q' ∘ₗ Q) ≤ ker Q) {x : M₂}
@@ -177,11 +186,11 @@ theorem apply_apply_groupInverse_comp_add_comp_of_mem_ker
       LinearMap.zero_apply, sub_self, sub_zero]
   rw [← hy, hQy, add_zero]
 
-/-- **The group inverse of the Laplacian chooses primitives of exact elements.** Under the
-hypotheses of `LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`, if moreover the range
-of `P` meets the kernel of `P'` trivially and the kernel of `Δ = P P' + Q' Q` is killed by `P'`,
-then every `x` in the range of `P` satisfies `P (P' (Δ^# x)) = x`: `P' (Δ^# x)` is a primitive of
-`x`. -/
+/-- *The group inverse of the Laplacian chooses primitives of exact elements.* Under the hypotheses
+of {name}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_ker`, if moreover the range of
+{lean}`P` meets the kernel of {lean}`P'` trivially and the kernel of $`\Delta = P P' + Q' Q` is
+killed by {lean}`P'`, then every {lean}`x` in the range of {lean}`P` satisfies
+$`P(P'(\Delta^{\#}(x))) = x`: $`P'(\Delta^{\#}(x))` is a primitive of {lean}`x`. -/
 theorem apply_apply_groupInverse_comp_add_comp_of_mem_range
     (h : IsCompl (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker (P ∘ₗ P' + Q' ∘ₗ Q))) (hQP : Q ∘ₗ P = 0)
     (hP : Disjoint (range P) (ker P')) (hQ' : Disjoint (range Q') (ker Q))
@@ -199,10 +208,11 @@ theorem apply_apply_groupInverse_comp_add_comp_of_mem_range
     rw [map_sub, hprim, sub_sub_cancel]
   rw [hprim, hharm, sub_zero]
 
-/-- **Uniqueness of the primitive.** Under the hypotheses of
-`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`, if moreover the range of `P'`
-meets the kernel of `P` trivially, then `P' (Δ^# (P u))` is the only primitive of `P u` in the
-range of `P'`: every `u` in the range of `P'` satisfies `P' (Δ^# (P u)) = u`. -/
+/-- *Uniqueness of the primitive.* Under the hypotheses of
+{name}`LinearMap.apply_apply_groupInverse_comp_add_comp_of_mem_range`, if moreover the range of
+{lean}`P'` meets the kernel of {lean}`P` trivially, then $`P'(\Delta^{\#}(P(u)))` is the only
+primitive of {lean}`P u` in the range of {lean}`P'`: every {lean}`u` in the range of {lean}`P'`
+satisfies $`P'(\Delta^{\#}(P(u))) = u`. -/
 theorem apply_groupInverse_comp_add_comp_apply_of_mem_range
     (h : IsCompl (range (P ∘ₗ P' + Q' ∘ₗ Q)) (ker (P ∘ₗ P' + Q' ∘ₗ Q))) (hQP : Q ∘ₗ P = 0)
     (hP : Disjoint (range P) (ker P')) (hP' : Disjoint (range P') (ker P))

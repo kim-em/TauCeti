@@ -7,43 +7,52 @@ module
 
 public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.D4Six.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hexacode automorphisms act on the Niemeier lattice `D₄⁶`
+# Hexacode automorphisms act on the Niemeier lattice $`D_4^6`
 
-The Niemeier lattice `D₄⁶ = TauCeti.d4SixLattice` is glued from six copies of the root lattice
-`D₄` along a subgroup of glue words which, read in a field `F = F₄` of four elements and scaled
-by `[ω, ω, 1, ω², ω², 1]`, is the hexacode (`TauCeti.mem_d4SixGlueSubgroup_iff`). This file shows
-that every monomial automorphism of the hexacode induces an isometry of `D₄⁶` through that
-identification.
+The Niemeier lattice $`D_4^6` ({name}`TauCeti.d4SixLattice`) is glued from six copies of the root
+lattice $`D_4` along a subgroup of glue words which, read in a field $`F = F_4` of four elements and
+scaled by $`[\omega, \omega, 1, \omega^2, \omega^2, 1]`, is the hexacode
+({name}`TauCeti.mem_d4SixGlueSubgroup_iff`). This file shows that every monomial automorphism of the
+hexacode induces an isometry of $`D_4^6` through that identification.
 
-The permutation part of a monomial transformation permutes the six `D₄` components. Its scalar
-part is a nonzero element of `F₄` in each coordinate, and the nonzero scalars act on the `D₄`
-glue alphabet through powers of the triality isometry of `D₄`
-(`TauCeti.DynkinType.typeD4ScalarIsometry`). Thus:
+The permutation part of a monomial transformation permutes the six $`D_4` components. Its scalar
+part is a nonzero element of $`F_4` in each coordinate, and the nonzero scalars act on the $`D_4`
+glue alphabet through powers of the triality isometry of $`D_4`
+({name}`TauCeti.DynkinType.typeD4ScalarIsometry`). Thus:
 
-* `TauCeti.d4SixMonomialIsometry u σ` applies the triality power realizing `u a` to the `D₄`
-  component in position `a` and moves it to position `σ a`. On glue words, read in `F₄` through
-  `TauCeti.typeD4GlueAlphabetQuaternaryIsometry`, it multiplies the label in position `a` by
-  `u a` and moves it to position `σ a`. If that transformation preserves the glue subgroup, the
-  isometry of the orthogonal sum of root lattices restricts to a self-isometry of `D₄⁶`.
-* A monomial automorphism `monomialEquiv u σ` of `Hexacode.code ω` acts on hexacode
-  coordinates. The scalings `c = [ω, ω, 1, ω², ω², 1]` of `TauCeti.d4SixHexacodeIsometry`
-  conjugate it to the monomial transformation of label coordinates with scalars
-  `c (σ a)⁻¹ * u a * c a` and the same permutation
-  (`TauCeti.d4SixHexacodeIsometry_conj_monomialEquiv`). It therefore preserves the glue subgroup,
-  and `TauCeti.d4SixHexacodeAutIsometry` is the induced self-isometry of `D₄⁶`.
-* Transporting `d4SixHexacodeAutIsometry` across `TauCeti.d4SixHexacodeOverlatticeIsometry` to the
-  hexacode gluing of `(D₄)⁶` cancels the coordinate scalings `c`: the conjugated self-isometry
-  `TauCeti.d4SixCheckerboardHexacodeAutIsometry` acts directly by `checkerboardScalarIsometry` for
-  `u` and the component permutation `σ` (`TauCeti.d4SixCheckerboardHexacodeAutIsometry_apply`).
+* $`\operatorname{d4SixMonomialIsometry}(u, \sigma)` applies the triality power realizing $`u(a)` to
+  the $`D_4` component in position $`a` and moves it to position $`\sigma a`. On glue words, read in
+  $`F_4` through {name}`TauCeti.typeD4GlueAlphabetQuaternaryIsometry`, it multiplies the label in
+  position $`a` by $`u(a)` and moves it to position $`\sigma a`. If that transformation preserves
+  the glue subgroup, the isometry of the orthogonal sum of root lattices restricts to a
+  self-isometry of $`D_4^6`.
+* A monomial automorphism $`\operatorname{monomialEquiv}(u, \sigma)` of the hexacode
+  {name (full := TauCeti.Hexacode.code)}`Hexacode.code` for $`\omega` acts on hexacode
+  coordinates. The scalings $`c = [\omega, \omega, 1, \omega^2, \omega^2, 1]` of
+  {name}`TauCeti.d4SixHexacodeIsometry` conjugate it to the monomial transformation of label
+  coordinates with scalars $`c(\sigma(a))^{-1} \cdot u(a) \cdot c(a)` and the same permutation
+  ({forward}`TauCeti.d4SixHexacodeIsometry_conj_monomialEquiv`). It therefore preserves the glue
+  subgroup, and {forward}`TauCeti.d4SixHexacodeAutIsometry` is the induced self-isometry of
+  $`D_4^6`.
+* Transporting {forward (full := TauCeti.d4SixHexacodeAutIsometry)}`d4SixHexacodeAutIsometry` across
+  {name}`TauCeti.d4SixHexacodeOverlatticeIsometry` to the hexacode gluing of $`(D_4)^6` cancels the
+  coordinate scalings $`c`: the conjugated self-isometry
+  {forward}`TauCeti.d4SixCheckerboardHexacodeAutIsometry` acts directly by
+  {name (full := TauCeti.IntegralLattice.checkerboardScalarIsometry)}`checkerboardScalarIsometry`
+  for $`u` and the component permutation $`\sigma`
+  ({forward}`TauCeti.d4SixCheckerboardHexacodeAutIsometry_apply`).
 
 The code automorphisms, the transformations of glue words and the lattice isometries are kept
 distinct; the evaluation lemmas record how they are related.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §§3 and 7.1, Chapter 7, §§8–9, and Chapter 16, §1.
 -/
 
@@ -57,12 +66,13 @@ variable {F : Type*} [Field F] [Finite F] (hF : Nat.card F = 4) {ω : F} (hω : 
 
 /-! ### Triality-scaled permutations of the components -/
 
-/-- **Triality-scaled permutations of the components preserving the glue subgroup are isometries
-of `D₄⁶`.** For units `u : Fin 6 → Fˣ` and a permutation `σ`, apply to the `D₄` component in
-position `a` the power `typeD4ScalarIsometry (u a)` of triality and move it to position `σ a`. On
-glue words, read in `F₄` through `typeD4GlueAlphabetQuaternaryIsometry`, this multiplies the
-label in position `a` by `u a` and moves it to position `σ a`. If that transformation maps the
-glue subgroup of `D₄⁶` onto itself, the isometry restricts to a self-isometry of `D₄⁶`. -/
+/-- *Triality-scaled permutations of the components preserving the glue subgroup are isometries of
+$`D_4^6`.* For units {lean}`u : Fin 6 → Fˣ` and a permutation {lean}`σ`, apply to the $`D_4`
+component in position $`a` the power $`\operatorname{typeD4ScalarIsometry}(u(a))` of triality and
+move it to position $`\sigma a`. On glue words, read in $`F_4` through
+{name}`typeD4GlueAlphabetQuaternaryIsometry`, this multiplies the label in position $`a` by $`u(a)`
+and moves it to position $`\sigma a`. If that transformation maps the glue subgroup of $`D_4^6` onto
+itself, the isometry restricts to a self-isometry of $`D_4^6`. -/
 noncomputable def d4SixMonomialIsometry (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (hσ : ∀ w : d4SixGlueModule,
       (fun j ↦ (typeD4GlueAlphabetQuaternaryIsometry hF hω).symm
@@ -81,8 +91,9 @@ noncomputable def d4SixMonomialIsometry (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fi
       hσ).trans
       (Isometry.ofEq d4SixLattice_def.symm)
 
-/-- The isometry `d4SixMonomialIsometry u σ` applies `typeD4ScalarIsometry (u a)` to the
-component in position `a` and moves it to position `σ a`. -/
+/-- The isometry {lean}`d4SixMonomialIsometry hF hω u σ hσ` applies
+$`\operatorname{typeD4ScalarIsometry}(u(a))` to the component in position $`a` and moves it to
+position $`\sigma a`. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the left-hand side by `rank_D`.
 theorem d4SixMonomialIsometry_apply (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (hσ : ∀ w : d4SixGlueModule,
@@ -97,11 +108,12 @@ theorem d4SixMonomialIsometry_apply (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6)
 
 /-! ### Monomial automorphisms of the hexacode -/
 
-/-- **A monomial automorphism of the hexacode, read in the label coordinates of `D₄⁶`.** If
-`monomialEquiv u σ` multiplies hexacode coordinate `a` by `u a` and moves it to `σ a`, then the
-corresponding transformation of label coordinates multiplies the label in position `a` by
-`c (σ a)⁻¹ * u a * c a` and moves it to `σ a`, for the scalings `c = d4SixHexacodeScaling`: in
-hexacode coordinates, the transformed glue word is `monomialEquiv u σ` of the original one. -/
+/-- *A monomial automorphism of the hexacode, read in the label coordinates of $`D_4^6`.* If
+{lean}`monomialEquiv u σ` multiplies hexacode coordinate $`a` by $`u(a)` and moves it to
+$`\sigma a`, then the corresponding transformation of label coordinates multiplies the label in
+position $`a` by $`c(\sigma(a))^{-1} \cdot u(a) \cdot c(a)` and moves it to $`\sigma a`, for the
+scalings $`c` = {name}`d4SixHexacodeScaling`: in hexacode coordinates, the transformed glue word is
+{lean}`monomialEquiv u σ` of the original one. -/
 theorem d4SixHexacodeIsometry_conj_monomialEquiv (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (w : d4SixGlueModule) :
     d4SixHexacodeIsometry hF hω (fun j ↦ (typeD4GlueAlphabetQuaternaryIsometry hF hω).symm
@@ -120,10 +132,11 @@ theorem d4SixHexacodeIsometry_conj_monomialEquiv (u : Fin 6 → Fˣ) (σ : Equiv
   linear_combination (u (σ.symm j) * ![ω, ω, 1, ω ^ 2, ω ^ 2, 1] (σ.symm j) *
     typeD4GlueAlphabetQuaternaryIsometry hF hω (w (σ.symm j)) : F) * hc
 
-/-- **A monomial automorphism of the hexacode preserves the glue subgroup of `D₄⁶`.** If
-`monomialEquiv u σ` maps `Hexacode.code ω` onto itself, then multiplying the label in position `a`
-by `c (σ a)⁻¹ * u a * c a`, for the scalings `c = d4SixHexacodeScaling`, and moving it to position
-`σ a` maps the glue subgroup onto itself. -/
+/-- *A monomial automorphism of the hexacode preserves the glue subgroup of $`D_4^6`.* If
+{lean}`monomialEquiv u σ` maps {lean}`Hexacode.code ω` onto itself, then multiplying the label in
+position $`a` by $`c(\sigma(a))^{-1} \cdot u(a) \cdot c(a)`, for the scalings $`c` =
+{name}`d4SixHexacodeScaling`, and moving it to position $`\sigma a` maps the glue subgroup onto
+itself. -/
 theorem mem_d4SixGlueSubgroup_hexacodeAut_iff (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (he : monomialEquiv u σ ∈ monomialAut (Hexacode.code ω)) (w : d4SixGlueModule) :
     (fun j ↦ (typeD4GlueAlphabetQuaternaryIsometry hF hω).symm
@@ -136,13 +149,13 @@ theorem mem_d4SixGlueSubgroup_hexacodeAut_iff (u : Fin 6 → Fˣ) (σ : Equiv.Pe
   conv_lhs => rw [← (mem_monomialAut.mp he).2, Submodule.mem_map_equiv,
     LinearEquiv.symm_apply_apply]
 
-/-- **A monomial automorphism of the hexacode induces an isometry of `D₄⁶`.** Let
-`monomialEquiv u σ`, multiplying hexacode coordinate `a` by `u a` and moving it to `σ a`, map
-`Hexacode.code ω` onto itself. Then applying to the `D₄` component in position `a` the power of
-triality realizing `c (σ a)⁻¹ * u a * c a`, for the hexacode scalings
-`c = d4SixHexacodeScaling`, and moving it to position `σ a` is a self-isometry of the Niemeier
-lattice `D₄⁶`. On glue words, read in hexacode coordinates, it acts as `monomialEquiv u σ`
-(`d4SixHexacodeIsometry_conj_monomialEquiv`). -/
+/-- *A monomial automorphism of the hexacode induces an isometry of $`D_4^6`.* Let
+{lean}`monomialEquiv u σ`, multiplying hexacode coordinate $`a` by $`u(a)` and moving it to
+$`\sigma a`, map {lean}`Hexacode.code ω` onto itself. Then applying to the $`D_4` component in
+position $`a` the power of triality realizing $`c(\sigma(a))^{-1} \cdot u(a) \cdot c(a)`, for the
+hexacode scalings $`c` = {name}`d4SixHexacodeScaling`, and moving it to position $`\sigma a` is a
+self-isometry of the Niemeier lattice $`D_4^6`. On glue words, read in hexacode coordinates, it acts
+as {lean}`monomialEquiv u σ` ({name}`d4SixHexacodeIsometry_conj_monomialEquiv`). -/
 noncomputable def d4SixHexacodeAutIsometry (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (he : monomialEquiv u σ ∈ monomialAut (Hexacode.code ω)) :
     Isometry d4SixLattice d4SixLattice :=
@@ -150,9 +163,10 @@ noncomputable def d4SixHexacodeAutIsometry (u : Fin 6 → Fˣ) (σ : Equiv.Perm 
     (fun a ↦ (d4SixHexacodeScaling hω (σ a))⁻¹ * u a * d4SixHexacodeScaling hω a) σ
     (mem_d4SixGlueSubgroup_hexacodeAut_iff hF hω u σ he)
 
-/-- The isometry of `D₄⁶` induced by a hexacode automorphism `monomialEquiv u σ` moves the
-component in position `σ.symm j` to position `j`, after applying the power of triality realizing
-`c j⁻¹ * u (σ.symm j) * c (σ.symm j)`, for the hexacode scalings `c = d4SixHexacodeScaling`. -/
+/-- The isometry of $`D_4^6` induced by a hexacode automorphism {lean}`monomialEquiv u σ` moves the
+component in position {lean}`σ.symm j` to position {lean}`j`, after applying the power of triality
+realizing $`c(j)^{-1} \cdot u(\sigma^{-1}(j)) \cdot c(\sigma^{-1}(j))`, for the hexacode scalings
+$`c` = {name}`d4SixHexacodeScaling`. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the left-hand side by `rank_D`.
 theorem d4SixHexacodeAutIsometry_apply (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (he : monomialEquiv u σ ∈ monomialAut (Hexacode.code ω))
@@ -163,10 +177,11 @@ theorem d4SixHexacodeAutIsometry_apply (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin
         (x (σ.symm j)) := by
   rw [d4SixHexacodeAutIsometry, d4SixMonomialIsometry_apply, Equiv.apply_symm_apply]
 
-/-- **A monomial automorphism of the hexacode acts directly on the hexacode gluing of `(D₄)⁶`.**
-Conjugating `d4SixHexacodeAutIsometry` across `d4SixHexacodeOverlatticeIsometry` cancels the
-coordinate scalings `[ω, ω, 1, ω², ω², 1]`, giving a self-isometry of the hexacode overlattice of
-`(D₄)⁶` that applies `checkerboardScalarIsometry` for `u` and moves coordinate `a` to `σ a`. -/
+/-- *A monomial automorphism of the hexacode acts directly on the hexacode gluing of $`(D_4)^6`.*
+Conjugating {name}`d4SixHexacodeAutIsometry` across {name}`d4SixHexacodeOverlatticeIsometry` cancels
+the coordinate scalings $`[\omega, \omega, 1, \omega^2, \omega^2, 1]`, giving a self-isometry of the
+hexacode overlattice of $`(D_4)^6` that applies {name}`checkerboardScalarIsometry` for {lean}`u` and
+moves coordinate $`a` to $`\sigma a`. -/
 noncomputable def d4SixCheckerboardHexacodeAutIsometry (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (he : monomialEquiv u σ ∈ monomialAut (Hexacode.code ω)) :
     Isometry
@@ -180,9 +195,9 @@ noncomputable def d4SixCheckerboardHexacodeAutIsometry (u : Fin 6 → Fˣ) (σ :
         (Hexacode.isLagrangian_codeInTypeD4CoordinatePowerDiscriminant hF hω hω).isIsotropic) :=
   (d4SixHexacodeOverlatticeIsometry hF hω).conjMulEquiv (d4SixHexacodeAutIsometry hF hω u σ he)
 
-/-- **On the hexacode gluing of `(D₄)⁶`, a monomial automorphism `monomialEquiv u σ` acts without
-conjugation scalings**: coordinate `j` of the image is obtained by applying the power of
-`checkerboardTriality` realizing `u (σ.symm j)` to coordinate `σ.symm j`. -/
+/-- *On the hexacode gluing of $`(D_4)^6`, a monomial automorphism {lean}`monomialEquiv u σ` acts
+without conjugation scalings*: coordinate {lean}`j` of the image is obtained by applying the power
+of {name}`checkerboardTriality` realizing {lean}`u (σ.symm j)` to coordinate {lean}`σ.symm j`. -/
 @[simp]
 theorem d4SixCheckerboardHexacodeAutIsometry_apply (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))
     (he : monomialEquiv u σ ∈ monomialAut (Hexacode.code ω))
@@ -200,8 +215,8 @@ theorem d4SixCheckerboardHexacodeAutIsometry_apply (u : Fin 6 → Fˣ) (σ : Equ
     simp [mul_assoc]
   rw [hunit]
 
-/-- **`d4SixHexacodeOverlatticeIsometry` intertwines the hexacode automorphism actions** on
-`d4SixLattice` and on the hexacode gluing of `(D₄)⁶`. -/
+/-- *{name}`d4SixHexacodeOverlatticeIsometry` intertwines the hexacode automorphism actions* on
+{name}`d4SixLattice` and on the hexacode gluing of $`(D_4)^6`. -/
 -- Not `@[simp]`: `simp` rewrites `(D 4).rank` inside the argument `x` by `rank_D`.
 theorem d4SixHexacodeOverlatticeIsometry_d4SixHexacodeAutIsometry_apply
     (u : Fin 6 → Fˣ) (σ : Equiv.Perm (Fin 6))

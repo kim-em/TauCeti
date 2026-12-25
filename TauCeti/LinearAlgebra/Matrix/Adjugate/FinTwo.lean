@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjugation of two-by-two matrices
@@ -18,12 +21,13 @@ The adjugate of a two-by-two matrix is linear over any commutative ring, includi
 characteristic two. It is the unique function reversing products for which every matrix plus its
 image is scalar; linearity is not needed for this characterization. These facts identify Clifford
 reversal with adjugation in the two-by-two matrix models of Spin(3) and Spin(4).
-The product characterization also identifies adjugation in each factor of `M₂ × M₂`.
+The product characterization also identifies adjugation in each factor of $`M_2 \times M_2`.
 
-Taking traces of `adj M * N` gives `tr (adj M * N) = tr M * tr N - tr (M * N)`, from which
-`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo` derives the rank-two trace identity in `GL₂`. Since
-`adj (adj A) = A` in size two, the adjugate of a nonzero matrix is nonzero
-(`Matrix.adjugate_ne_zero_of_fin_two`).
+Taking traces of $`\operatorname{adj}(M) \cdot N` gives
+$`\operatorname{tr}(\operatorname{adj}(M) \cdot N) = \operatorname{tr} M \cdot \operatorname{tr} N - \operatorname{tr}(M \cdot N)`,
+from which {module -checked}`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo` derives the rank-two trace
+identity in $`\operatorname{GL}_2`. Since $`\operatorname{adj}(\operatorname{adj}(A)) = A` in size
+two, the adjugate of a nonzero matrix is nonzero ({forward}`Matrix.adjugate_ne_zero_of_fin_two`).
 
 For complex matrices, composing adjugation with conjugate transpose gives a real-algebra
 endomorphism. This packages the multiplicative map used by real low-rank matrix models.
@@ -43,30 +47,33 @@ theorem adjugate_fin_two_eq_trace_smul_one_sub (A : Matrix (Fin 2) (Fin 2) K) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- For `2 × 2` matrices, `tr (adj M * N) = tr M * tr N - tr (M * N)`, as `adj M = tr M • 1 - M`. -/
+/-- For $`2 \times 2` matrices,
+$`\operatorname{tr}(\operatorname{adj}(M) \cdot N) = \operatorname{tr} M \cdot \operatorname{tr} N - \operatorname{tr}(M \cdot N)`,
+as $`\operatorname{adj}(M) = tr M \cdot 1 - M`. -/
 theorem trace_adjugate_mul_fin_two (M N : Matrix (Fin 2) (Fin 2) K) :
     (adjugate M * N).trace = M.trace * N.trace - (M * N).trace := by
   rw [adjugate_fin_two_eq_trace_smul_one_sub, sub_mul, smul_mul_assoc, one_mul, trace_sub,
     trace_smul, smul_eq_mul]
 
-/-- The adjugate of a nonzero two-by-two matrix is nonzero, since `adj (adj A) = A`. -/
+/-- The adjugate of a nonzero two-by-two matrix is nonzero, since
+$`\operatorname{adj}(\operatorname{adj}(A)) = A`. -/
 theorem adjugate_ne_zero_of_fin_two {A : Matrix (Fin 2) (Fin 2) K} (h0 : A ≠ 0) :
     adjugate A ≠ 0 :=
   fun h ↦ h0 (by simpa [h] using (adjugate_adjugate' A).symm)
 
-/-- The adjugate as a linear map on `2 × 2` matrices over a commutative ring. -/
+/-- The adjugate as a linear map on $`2 \times 2` matrices over a commutative ring. -/
 noncomputable def adjugateFinTwoLinearMap :
     Matrix (Fin 2) (Fin 2) K →ₗ[K] Matrix (Fin 2) (Fin 2) K :=
   (traceLinearMap (Fin 2) K K).smulRight (1 : Matrix (Fin 2) (Fin 2) K) -
     LinearMap.id
 
-/-- Applying `adjugateFinTwoLinearMap` computes the ordinary matrix adjugate. -/
+/-- Applying {name}`adjugateFinTwoLinearMap` computes the ordinary matrix adjugate. -/
 @[simp] theorem adjugateFinTwoLinearMap_apply (A : Matrix (Fin 2) (Fin 2) K) :
     adjugateFinTwoLinearMap A = adjugate A := by
   simp [adjugateFinTwoLinearMap, adjugate_fin_two_eq_trace_smul_one_sub]
 
 /-- Adjugation followed by conjugate transpose, as a real-algebra endomorphism of complex
-`2 × 2` matrices. -/
+$`2 \times 2` matrices. -/
 noncomputable def starAdjugateFinTwoAlgHom :
     Matrix (Fin 2) (Fin 2) ℂ →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ where
   toFun A := star (adjugate A)
@@ -82,7 +89,7 @@ noncomputable def starAdjugateFinTwoAlgHom :
     fin_cases i <;> fin_cases j <;>
       simp [Algebra.algebraMap_eq_smul_one] <;> ring
 
-/-- Applying `starAdjugateFinTwoAlgHom` computes the conjugate transpose of the adjugate. -/
+/-- Applying {name}`starAdjugateFinTwoAlgHom` computes the conjugate transpose of the adjugate. -/
 theorem starAdjugateFinTwoAlgHom_apply (A : Matrix (Fin 2) (Fin 2) ℂ) :
     starAdjugateFinTwoAlgHom A = star (adjugate A) := by rfl
 

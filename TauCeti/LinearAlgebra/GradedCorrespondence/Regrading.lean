@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.GradedCorrespondence.History
 
+set_option doc.verso true
+
 /-!
 # Regrading admissible transfer histories
 
@@ -23,15 +25,19 @@ terminal chamber map on the selected output piece reflects vanishing. Applying
 the same theorem to prefixes retains all nonzero intermediate decorations, as
 needed when lifting coefficient histories.
 
-The proof uses `GradedCorrespondence.transferFunctor_naturality_apply` and the identification
-`GradedCorrespondence.transferFunctor_map_hom_eq_homogeneousHistory`. The
-whole-component interpretation follows Gross–Hacking–Siebert, *Theta functions
-on varieties with effective anti-canonical class*, Definitions 3.1–3.3
-(arXiv:1601.07081v4).
+The proof uses
+{name (full := TauCeti.GradedCorrespondence.transferFunctor_naturality_apply)}`GradedCorrespondence.transferFunctor_naturality_apply`
+and the identification
+{name (full := TauCeti.GradedCorrespondence.transferFunctor_map_hom_eq_homogeneousHistory)}`GradedCorrespondence.transferFunctor_map_hom_eq_homogeneousHistory`.
+The whole-component interpretation follows Gross–Hacking–Siebert, *Theta functions on varieties with
+effective anti-canonical class*, Definitions 3.1–3.3 (arXiv:1601.07081v4).
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/History/Regrading.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/History/Regrading.lean][Regrading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Regrading]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/History/Regrading.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public noncomputable section

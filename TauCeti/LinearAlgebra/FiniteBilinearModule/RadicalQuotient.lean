@@ -7,43 +7,48 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of a finite bilinear module by a subgroup of its radical
 
-A subgroup `K` of the radical of a finite bilinear module `A` pairs trivially with everything, so
-the pairing descends to the quotient `A / K`:
+A subgroup $`K` of the radical of a finite bilinear module $`A` pairs trivially with everything, so
+the pairing descends to the quotient $`A / K`:
 
-```text
-b (x + K) (y + K) = b x y.
-```
+$$`b(x + K, y + K) = b(x, y).`
 
-The resulting module is nondegenerate exactly when `K` is the whole radical, since the radical of
-the quotient is the image of `rad(A)`. Taking `K = rad(A)` therefore gives the canonical
-nondegenerate quotient, and other choices of `K` arise when a specific subgroup is being divided
-out.
+The resulting module is nondegenerate exactly when $`K` is the whole radical, since the radical of
+the quotient is the image of $`\operatorname{rad}(A)`. Taking $`K = \operatorname{rad}(A)` therefore
+gives the canonical nondegenerate quotient, and other choices of $`K` arise when a specific subgroup
+is being divided out.
 
-Both `quotientOfLeRadical` and `radicalQuotient` are exposed, so their carriers reduce to the
-`Submodule` quotient and a map out of either can be built directly with `Submodule.liftQ` or
-`QuadraticMap.lift`.
+Both {forward (full := TauCeti.FiniteBilinearModule.quotientOfLeRadical)}`quotientOfLeRadical` and
+{forward (full := TauCeti.FiniteBilinearModule.radicalQuotient)}`radicalQuotient` are exposed, so
+their carriers reduce to the {name}`Submodule` quotient and a map out of either can be built
+directly with {name}`Submodule.liftQ` or
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Radical")}`QuadraticMap.lift`.
 
 ## Main declarations
 
-* `TauCeti.FiniteBilinearModule.quotientOfLeRadical`: the quotient by a subgroup of the radical.
-* `TauCeti.FiniteBilinearModule.radical_quotientOfLeRadical`: the radical of the quotient is the
-  image of the radical.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_quotientOfLeRadical_iff`: nondegeneracy holds
-  exactly when the subgroup exhausts the radical.
-* `TauCeti.FiniteBilinearModule.card_quotientOfLeRadical`: the order of the quotient is the index
-  of the subgroup.
-* `TauCeti.FiniteBilinearModule.quotientOfLeRadicalMk_eq_iff`: two elements have the same class
-  exactly when they differ by an element of the subgroup.
-* `TauCeti.FiniteBilinearModule.radicalQuotient`: the nondegenerate quotient by the radical.
+* {forward}`TauCeti.FiniteBilinearModule.quotientOfLeRadical`: the quotient by a subgroup of the
+  radical.
+* {forward}`TauCeti.FiniteBilinearModule.radical_quotientOfLeRadical`: the radical of the quotient
+  is the image of the radical.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_quotientOfLeRadical_iff`: nondegeneracy
+  holds exactly when the subgroup exhausts the radical.
+* {forward}`TauCeti.FiniteBilinearModule.card_quotientOfLeRadical`: the order of the quotient is the
+  index of the subgroup.
+* {forward}`TauCeti.FiniteBilinearModule.quotientOfLeRadicalMk_eq_iff`: two elements have the same
+  class exactly when they differ by an element of the subgroup.
+* {forward}`TauCeti.FiniteBilinearModule.radicalQuotient`: the nondegenerate quotient by the
+  radical.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -58,11 +63,13 @@ variable (A : FiniteBilinearModule.{u})
 
 /-- The underlying additive quotient of a finite bilinear module by a subgroup.
 
-This is a `Submodule` quotient, so `Submodule.liftQ` and `QuadraticMap.lift` apply to it. It is
-the carrier of `quotientOfLeRadical` when the subgroup lies in the radical. -/
+This is a {name}`Submodule` quotient, so {name}`Submodule.liftQ` and
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Radical")}`QuadraticMap.lift` apply to it. It
+is the carrier of {forward}`quotientOfLeRadical` when the subgroup lies in the radical. -/
 abbrev QuotientByAddSubgroup (K : AddSubgroup A) := A.carrier ⧸ K.toIntSubmodule
 
-/-- A subgroup of the radical, read as a `ℤ`-submodule, lies in the kernel of the pairing. -/
+/-- A subgroup of the radical, read as a $`\mathbb{Z}`-submodule, lies in the kernel of the pairing.
+-/
 theorem toIntSubmodule_le_ker_toBilin {K : AddSubgroup A} (hK : K ≤ A.radical) :
     K.toIntSubmodule ≤ A.toBilin.ker := by
   intro x hx
@@ -73,7 +80,7 @@ theorem toIntSubmodule_le_ker_toBilin {K : AddSubgroup A} (hK : K ≤ A.radical)
 
 /-- The pairing of a finite bilinear module, descended through a subgroup of its radical.
 
-This is the underlying `ℤ`-bilinear map of `quotientOfLeRadical`. -/
+This is the underlying $`\mathbb{Z}`-bilinear map of {forward}`quotientOfLeRadical`. -/
 noncomputable def quotientOfLeRadicalBilin (K : AddSubgroup A) (hK : K ≤ A.radical) :
     A.QuotientByAddSubgroup K →ₗ[ℤ] A.QuotientByAddSubgroup K →ₗ[ℤ] AddCircle (1 : ℚ) :=
   LinearMap.IsRefl.liftQ₂ A.toBilin K.toIntSubmodule A.isRefl_toBilin
@@ -88,8 +95,8 @@ theorem quotientOfLeRadicalBilin_mk (K : AddSubgroup A) (hK : K ≤ A.radical) (
 
 /-- The finite bilinear module obtained by quotienting by a subgroup of the radical.
 
-The package is exposed so that its carrier projection reduces to the `Submodule` quotient
-`QuotientByAddSubgroup`, which is what a map out of the quotient needs. -/
+The package is exposed so that its carrier projection reduces to the {name}`Submodule` quotient
+{name}`QuotientByAddSubgroup`, which is what a map out of the quotient needs. -/
 @[expose] noncomputable def quotientOfLeRadical (K : AddSubgroup A) (hK : K ≤ A.radical) :
     FiniteBilinearModule where
   carrier := A.QuotientByAddSubgroup K
@@ -158,7 +165,7 @@ theorem quotientOfLeRadicalMk_eq_iff (K : AddSubgroup A) (hK : K ≤ A.radical) 
     A.quotientOfLeRadicalMk K hK x = A.quotientOfLeRadicalMk K hK y ↔ x - y ∈ K := by
   rw [← sub_eq_zero, ← map_sub, A.quotientOfLeRadicalMk_eq_zero_iff K hK]
 
-/-- **The radical of the quotient** is the image of the radical: quotienting by a subgroup of the
+/-- *The radical of the quotient* is the image of the radical: quotienting by a subgroup of the
 radical does not create new degeneracy. -/
 theorem radical_quotientOfLeRadical (K : AddSubgroup A) (hK : K ≤ A.radical) :
     (A.quotientOfLeRadical K hK).radical = A.radical.map (A.quotientOfLeRadicalMk K hK) := by
@@ -176,7 +183,7 @@ theorem radical_quotientOfLeRadical (K : AddSubgroup A) (hK : K ≤ A.radical) :
     rw [← hzx, A.quotientOfLeRadical_pairing_mk K hK]
     exact (A.mem_radical_iff z).mp hz y
 
-/-- **Nondegeneracy of the quotient.** Quotienting by a subgroup of the radical leaves a
+/-- *Nondegeneracy of the quotient.* Quotienting by a subgroup of the radical leaves a
 nondegenerate module exactly when that subgroup exhausts the radical. -/
 theorem isNondegenerate_quotientOfLeRadical_iff (K : AddSubgroup A) (hK : K ≤ A.radical) :
     (A.quotientOfLeRadical K hK).IsNondegenerate ↔ A.radical ≤ K := by
@@ -200,8 +207,8 @@ theorem card_quotientOfLeRadical (K : AddSubgroup A) (hK : K ≤ A.radical) :
 
 /-- The finite bilinear module obtained by quotienting by the radical.
 
-Exposed for the same reason as `quotientOfLeRadical`: so that its carrier reduces to the
-`Submodule` quotient and maps out of it are definable. -/
+Exposed for the same reason as {name}`quotientOfLeRadical`: so that its carrier reduces to the
+{name}`Submodule` quotient and maps out of it are definable. -/
 @[expose] noncomputable def radicalQuotient : FiniteBilinearModule :=
   A.quotientOfLeRadical A.radical le_rfl
 

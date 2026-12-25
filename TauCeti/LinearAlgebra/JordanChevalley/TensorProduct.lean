@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.End.TensorProduct
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.TensorProduct
 public import TauCeti.LinearAlgebra.JordanChevalley.Multiplicative
 public import Mathlib.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of multiplicative Jordan decompositions
@@ -19,23 +22,23 @@ semisimple factors and their unipotent factors. Preservation of unipotence holds
 over any commutative semiring acting on additive commutative groups.
 
 This is the tensor-product compatibility needed to assemble the componentwise Jordan factors of
-point actions on finite comodules into tensor automorphisms.  Together with the intertwining
-results in `TauCeti.LinearAlgebra.JordanChevalley.Functoriality`, it is the linear-algebraic bridge
-from Jordan decomposition in general linear groups to Jordan decomposition in an affine group via
-Tannakian reconstruction.
+point actions on finite comodules into tensor automorphisms. Together with the intertwining results
+in {module -checked}`TauCeti.LinearAlgebra.JordanChevalley.Functoriality`, it is the
+linear-algebraic bridge from Jordan decomposition in general linear groups to Jordan decomposition
+in an affine group via Tannakian reconstruction.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.IsSemisimple.tensorProduct`: tensor products of semisimple
+* {forward}`LinearMap.GeneralLinearGroup.IsSemisimple.tensorProduct`: tensor products of semisimple
   automorphisms are semisimple.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.tensorProduct`: tensor products of unipotent
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.tensorProduct`: tensor products of unipotent
   automorphisms are unipotent.
-* `LinearMap.GeneralLinearGroup.jordanDecomposition_tensorProduct`: the canonical decomposition is
-  factorwise on tensor products.
+* {forward}`LinearMap.GeneralLinearGroup.jordanDecomposition_tensorProduct`: the canonical
+  decomposition is factorwise on tensor products.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

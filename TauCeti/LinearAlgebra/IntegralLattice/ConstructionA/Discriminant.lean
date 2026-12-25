@@ -11,18 +11,22 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Unit
 public import Mathlib.Algebra.Field.ZMod
 
 import TauCeti.LinearAlgebra.IntegralLattice.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a Construction A lattice
 
-This file computes the index and discriminant of the rational Construction A lattice attached to
-an additive code over `ZMod m`.  Reduction modulo `m` identifies the quotient of the carrier of a
-code `C` by the zero-code carrier with `C` itself.  Thus adjoining the codewords enlarges the
-zero-code lattice by index `#C`, while the zero-code lattice has diagonal Gram matrix `m I`.
+This file computes the index and discriminant of the rational Construction A lattice attached to an
+additive code over {forward_lean}`ZMod m`. Reduction modulo $`m` identifies the quotient of the
+carrier of a code $`C` by the zero-code carrier with $`C` itself. Thus adjoining the codewords
+enlarges the zero-code lattice by index $`\#C`, while the zero-code lattice has diagonal Gram matrix
+$`m I`.
 
-Consequently, whenever `C` is self-orthogonal so that Construction A is integral,
+Consequently, whenever $`C` is self-orthogonal so that Construction A is integral,
 
-```text
+```
 disc(P_m(C)) * (#C)^2 = m^(#ι).
 ```
 
@@ -31,8 +35,8 @@ valid without introducing truncated natural-number division.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §1.3.
-* A. Munemasa and H. Tamura, *The codes and the lattices of Hadamard matrices*, §4.
+* W. Ebeling, _Lattices and Codes_, §1.3.
+* A. Munemasa and H. Tamura, _The codes and the lattices of Hadamard matrices_, §4.
 -/
 
 public section
@@ -51,8 +55,8 @@ private theorem lattice_toAddSubgroup (C : AddSubgroup (ι → ZMod m)) :
   simp only [AddSubgroup.mem_map, AddSubgroup.mem_comap]
   constructor <;> rintro ⟨z, hz, hzx⟩ <;> exact ⟨z, hz, hzx⟩
 
-/-- Construction A preserves relative indices: the relative index of the carrier of `C` in the
-carrier of `D` is the relative index of `C` in `D`. -/
+/-- Construction A preserves relative indices: the relative index of the carrier of {lean}`C` in the
+carrier of {lean}`D` is the relative index of {lean}`C` in {lean}`D`. -/
 @[simp]
 theorem relIndex_lattice (C D : AddSubgroup (ι → ZMod m)) :
     (lattice m C).toAddSubgroup.relIndex (lattice m D).toAddSubgroup = C.relIndex D := by
@@ -96,9 +100,10 @@ private theorem map_unitLattice_carrier :
     push_cast
     field_simp
 
-/-- Multiplying every coordinate by `m` is an isometry from the standard coordinate lattice `ℤ^ι`,
-with its dot product scaled by `m`, onto the Construction A lattice of the zero code.  It exhibits
-the zero-code lattice as `m ℤ^ι` carrying the normalized form. -/
+/-- Multiplying every coordinate by {lean}`m` is an isometry from the standard coordinate lattice
+$`\mathbb{Z}^{\iota}`, with its dot product scaled by {lean}`m`, onto the Construction A lattice of
+the zero code. It exhibits the zero-code lattice as $`m \mathbb{Z}^{\iota}` carrying the normalized
+form. -/
 noncomputable def scaledStandardIsometry :
     IntegralLattice.Isometry ((m : ℤ) • IntegralLattice.unitLattice ι)
       (integralLattice m (⊥ : AddSubgroup (ι → ZMod m)) (by simp)) where
@@ -116,15 +121,15 @@ noncomputable def scaledStandardIsometry :
     rw [IntegralLattice.smul_carrier, integralLattice_carrier]
     exact map_unitLattice_carrier (m := m)
 
-/-- The scaled-standard isometry acts by multiplying every coordinate by `m`. -/
+/-- The scaled-standard isometry acts by multiplying every coordinate by {lean}`m`. -/
 @[simp]
 theorem scaledStandardIsometry_apply (x : ι → ℚ) :
     scaledStandardIsometry m x = (m : ℚ) • x := by
   rw [scaledStandardIsometry]
   rfl
 
-/-- The zero-code Construction A lattice has diagonal Gram matrix `m I`, hence discriminant
-`m ^ #ι`. -/
+/-- The zero-code Construction A lattice has diagonal Gram matrix $`m I`, hence discriminant
+$`m^{\#\iota}`. -/
 theorem integralLattice_discriminant_bot :
     (integralLattice m (⊥ : AddSubgroup (ι → ZMod m))
       (by simp)).discriminant = m ^ Fintype.card ι := by
@@ -133,8 +138,8 @@ theorem integralLattice_discriminant_bot :
     IntegralLattice.unitLattice_discriminant]
   simp
 
-/-- **The discriminant formula for Construction A, with its divisibility visible:** the
-discriminant times the square of the number of codewords is `m ^ #ι`. -/
+/-- *The discriminant formula for Construction A, with its divisibility visible:* the
+discriminant times the square of the number of codewords is $`m^{\#\iota}`. -/
 theorem integralLattice_discriminant_mul_natCard_sq (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤
       (AddSubgroup.toZModSubmodule m C).euclideanDual) :
@@ -154,7 +159,7 @@ theorem integralLattice_discriminant_mul_natCard_sq (C : AddSubgroup (ι → ZMo
   rw [← integralLattice_discriminant_bot m]
   exact hdisc.symm
 
-/-- The square of the number of codewords divides `m ^ #ι`, as required for the Construction A
+/-- The square of the number of codewords divides $`m^{\#\iota}`, as required for the Construction A
 discriminant quotient. -/
 theorem natCard_sq_dvd_modulus_pow_card (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤
@@ -164,7 +169,7 @@ theorem natCard_sq_dvd_modulus_pow_card (C : AddSubgroup (ι → ZMod m))
     simpa [mul_comm] using (integralLattice_discriminant_mul_natCard_sq m C hC).symm⟩
 
 /-- The discriminant of an integral Construction A lattice is the exact natural-number quotient
-`m ^ #ι / (#C)^2`. -/
+$`m^{\#\iota} / (\#C)^2`. -/
 @[simp]
 theorem integralLattice_discriminant (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤
@@ -175,8 +180,8 @@ theorem integralLattice_discriminant (C : AddSubgroup (ι → ZMod m))
   · exact pow_ne_zero 2 (Nat.card_pos.ne')
   · simpa [mul_comm] using integralLattice_discriminant_mul_natCard_sq m C hC
 
-/-- For a self-orthogonal linear code of dimension `k` over the prime field `ZMod p`, the
-Construction A discriminant is `p ^ (n - 2k)`. -/
+/-- For a self-orthogonal linear code of dimension $`k` over the prime field {lean}`ZMod p`, the
+Construction A discriminant is $`p^{n - 2k}`. -/
 @[simp]
 theorem integralLattice_discriminant_of_prime {p : ℕ} [hp : Fact p.Prime]
     (C : Submodule (ZMod p) (ι → ZMod p)) (hC : C ≤ C.euclideanDual) :

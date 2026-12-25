@@ -8,22 +8,27 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensionality of a space of linear maps
 
-For vector spaces `M` and `N` over a field, `M →ₗ[K] N` is finite-dimensional when `M` and `N`
-are (Mathlib's instance `Module.Finite.linearMap`). Conversely, if `M` and `N` are nonzero and
-`M →ₗ[K] N` is finite-dimensional, then so are `M` and `N`: a nonzero functional `φ` on `M`
-embeds `N` into `M →ₗ[K] N` by `y ↦ φ(·) y`, and a nonzero vector `y₀` of `N` embeds the dual of
-`M` by `ψ ↦ ψ(·) y₀`, whose finiteness gives that of `M` (`Module.finite_dual_iff`).
+For vector spaces $`M` and $`N` over a field, the space of $`K`-linear maps from $`M` to $`N` is
+finite-dimensional when $`M` and $`N` are (Mathlib's instance {name}`Module.Finite.linearMap`).
+Conversely, if $`M` and $`N` are nonzero and the space of $`K`-linear maps from $`M` to $`N` is
+finite-dimensional, then so are $`M` and $`N`: a nonzero functional $`\varphi` on $`M` embeds $`N`
+into the space of $`K`-linear maps from $`M` to $`N` by $`y \mapsto \varphi(\cdot) y`, and a nonzero
+vector $`y_0` of $`N` embeds the dual of $`M` by $`\psi \mapsto \psi(\cdot) y_0`, whose finiteness
+gives that of $`M` ({name}`Module.finite_dual_iff`).
 
 ## Main results
 
-* `Module.finite_linearMap_of_finrank_ne_zero_imp_finite`: a finite source and target finiteness
-  conditional on nonzero source finrank make the space of linear maps finite-dimensional.
-* `Module.finite_linearMap_iff`: for nonzero `M` and `N`, `M →ₗ[K] N` is finite-dimensional if
-  and only if `M` and `N` are.
+* {forward}`Module.finite_linearMap_of_finrank_ne_zero_imp_finite`: a finite source and target
+  finiteness conditional on nonzero source finrank make the space of linear maps finite-dimensional.
+* {forward}`Module.finite_linearMap_iff`: for nonzero $`M` and $`N`, the space of $`K`-linear maps
+  from $`M` to $`N` is finite-dimensional if and only if $`M` and $`N` are.
 -/
 
 public section
@@ -42,9 +47,10 @@ theorem finite_linearMap_of_finrank_ne_zero_imp_finite [Module.Finite K M]
   · have := hN hM
     infer_instance
 
-/-- **A space of linear maps between nonzero spaces is finite-dimensional exactly when both
-spaces are.** The nontriviality hypotheses are needed: `M →ₗ[K] 0` and `0 →ₗ[K] N` are zero
-whatever `M` and `N` are. -/
+/-- *A space of linear maps between nonzero spaces is finite-dimensional exactly when both spaces
+are.* The nontriviality hypotheses are needed: the space of $`K`-linear maps from $`M` to the zero
+space and the space of $`K`-linear maps from the zero space to $`N` are zero whatever {lean}`M` and
+{lean}`N` are. -/
 theorem finite_linearMap_iff [Nontrivial M] [Nontrivial N] :
     Module.Finite K (M →ₗ[K] N) ↔ Module.Finite K M ∧ Module.Finite K N := by
   refine ⟨fun _ => ?_, fun ⟨_, _⟩ => inferInstance⟩

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Glue.Pattern
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.GlueWord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decoding Conway--Sloane glue-generator patterns
 
-A glue-generator pattern denotes a finite set of digit words (`TauCeti.GluePattern.expand`), and a
-digit word that passes the length and label-range checks decodes to a glue word in the component
-alphabets of an ordered family of ADE components (`TauCeti.decodeGlueWord`). This file combines the
-two: `TauCeti.GluePattern.decodedWords` is the set of glue words whose labels form an expanded
-word of the pattern.
+A glue-generator pattern denotes a finite set of digit words ({name}`TauCeti.GluePattern.expand`),
+and a digit word that passes the length and label-range checks decodes to a glue word in the
+component alphabets of an ordered family of ADE components ({name}`TauCeti.decodeGlueWord`). This
+file combines the two: {forward}`TauCeti.GluePattern.decodedWords` is the set of glue words whose
+labels form an expanded word of the pattern.
 
 Since the expansion of a pattern is the orbit of its seed under the coordinate permutations the
-pattern indicates (`TauCeti.GluePattern.mem_expand_iff_exists_mem_symmetries`), permuting the
-components by an indicated symmetry `g` reindexes the decoded words
-(`TauCeti.GluePattern.decodedWords_comp`): the decoded words for the components `k ↦ t (g k)`
-are exactly the words `k ↦ w (g k)` for `w` decoded for `t`. When `g` permutes components of
-equal type, as the rotations of a marked block and the even permutations in the table do, the
-decoded set is therefore stable under the corresponding coordinate permutation of glue words.
+pattern indicates ({name}`TauCeti.GluePattern.mem_expand_iff_exists_mem_symmetries`), permuting the
+components by an indicated symmetry $`g` reindexes the decoded words
+({forward}`TauCeti.GluePattern.decodedWords_comp`): the decoded words for the components
+$`k \mapsto t(g(k))` are exactly the words $`k \mapsto w(g(k))` for $`w` decoded for $`t`. When $`g`
+permutes components of equal type, as the rotations of a marked block and the even permutations in
+the table do, the decoded set is therefore stable under the corresponding coordinate permutation of
+glue words.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   3rd edition, Chapter 4 §3 and Chapter 16 §1, Table 16.1.
 -/
 
@@ -63,9 +67,9 @@ theorem mem_decodedWords_of_decodeGlueWord_eq_some {p : GluePattern} {l : List �
     (hw : decodeGlueWord t ht l = some w) : w ∈ p.decodedWords t ht :=
   (mem_decodedWords_iff_exists_decodeGlueWord t ht p w).mpr ⟨l, hl, hw⟩
 
-/-- **Decoded patterns are natural under their indicated coordinate permutations.** For a
-symmetry `g` of the pattern, the glue words denoted for the reindexed components `k ↦ t (g k)`
-are the reindexings `k ↦ w (g k)` of the glue words `w` denoted for `t`. -/
+/-- *Decoded patterns are natural under their indicated coordinate permutations.* For a symmetry
+{lean}`g` of the pattern, the glue words denoted for the reindexed components $`k \mapsto t(g(k))`
+are the reindexings $`k \mapsto w(g(k))` of the glue words $`w` denoted for {lean}`t`. -/
 theorem decodedWords_comp (p : GluePattern) (t : Fin p.length → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) {g : Equiv.Perm (Fin p.length)} (hg : g ∈ p.symmetries) :
     p.decodedWords (fun k ↦ t (g k)) (fun k ↦ ht (g k)) =

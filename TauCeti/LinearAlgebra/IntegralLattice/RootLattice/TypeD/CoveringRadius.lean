@@ -8,37 +8,41 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus.Basic
 import Mathlib.Algebra.Order.Round
 import TauCeti.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A covering bound for the spinor glue lattices `Dₙ⁺`
+# A covering bound for the spinor glue lattices $`D_n^+`
 
-For `n` divisible by eight, every rational vector `y ∈ ℚⁿ` lies within squared distance
-`n / 8` of the spinor glue lattice `Dₙ⁺ = Dₙ ∪ (s + Dₙ)`. At rank eight, where `D₈⁺` is the `E₈`
-root lattice, this is the classical fact that the covering radius of `E₈` is at most `1`.
+For $`n` divisible by eight, every rational vector $`y \in \mathbb{Q}^n` lies within squared
+distance $`n / 8` of the spinor glue lattice $`D_n^+ = D_n \cup (s + D_n)`. At rank eight, where
+$`D_8^+` is the $`E_8` root lattice, this is the classical fact that the covering radius of $`E_8`
+is at most $`1`.
 
-The proof is the decoding argument of Conway and Sloane. Write `tᵢ = |yᵢ - round yᵢ|`, so
-`0 ≤ tᵢ ≤ 1/2`, and let `M` and `m` be the largest and smallest of the `tᵢ`.
+The proof is the decoding argument of Conway and Sloane. Write {forward_lean}`tᵢ = |yᵢ - round yᵢ|`,
+so $`0 \le t_i \le 1/2`, and let $`M` and $`m` be the largest and smallest of the $`t_i`.
 
-* Rounding every coordinate gives an integer vector at squared distance `A = ∑ tᵢ²`. Pushing the
-  coordinate with `tᵢ = M` to its other integer neighbour changes the parity of the coordinate sum
-  and gives squared distance `A + 1 - 2M`. One of the two lies in `Dₙ`.
+* Rounding every coordinate gives an integer vector at squared distance $`A = \sum_i t_i^2`. Pushing
+  the coordinate with $`t_i = M` to its other integer neighbour changes the parity of the coordinate
+  sum and gives squared distance $`A + 1 - 2M`. One of the two lies in $`D_n`.
 * Rounding every coordinate to the nearest half-integer instead gives squared distance
-  `B = ∑ (1/2 - tᵢ)²`; pushing the coordinate with `tᵢ = m` to its other half-integer neighbour
-  gives `B + 2m`. One of the two lies in `s + Dₙ`.
+  $`B = \sum_i (1/2 - t_i)^2`; pushing the coordinate with $`t_i = m` to its other half-integer
+  neighbour gives $`B + 2m`. One of the two lies in $`s + D_n`.
 
-Since `tᵢ² ≤ M tᵢ` and `(1/2 - tᵢ)² ≤ (1/2 - m)(1/2 - tᵢ)`, with `S = ∑ tᵢ` one has
-`A ≤ M S` and `B ≤ (1/2 - m)(n/2 - S)`. If `S ≤ n/4` the first bound gives
-`A + 1 - 2M ≤ n/8`, and otherwise the second gives `B + 2m ≤ n/8`.
+Since $`t_i^2 \le M t_i` and $`(1/2 - t_i)^2 \le (1/2 - m)(1/2 - t_i)`, with $`S = \sum_i t_i` one
+has $`A \le M S` and $`B \le (1/2 - m)(n/2 - S)`. If $`S \le n/4` the first bound gives
+$`A + 1 - 2M \le n/8`, and otherwise the second gives $`B + 2m \le n/8`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_norm_sub_le_checkerboardPlusLattice`: every `y ∈ ℚⁿ` is within
-  squared distance `n / 8` of a vector of `Dₙ⁺`.
+* {forward}`TauCeti.IntegralLattice.exists_norm_sub_le_checkerboardPlusLattice`: every
+  $`y \in \mathbb{Q}^n` is within squared distance $`n / 8` of a vector of $`D_n^+`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1, and
-  Chapter 20, §2 (decoding `Dₙ` and `E₈`).
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1, and
+  Chapter 20, §2 (decoding $`D_n` and $`E_8`).
 -/
 
 public section
@@ -49,8 +53,8 @@ variable {n : ℕ}
 
 open Finset
 
-/-- An integer vector lies in the checkerboard lattice `Dₙ` after possibly moving one coordinate
-by `±1`, since such a move flips the parity of the coordinate sum. -/
+/-- An integer vector lies in the checkerboard lattice $`D_n` after possibly moving one coordinate
+by $`\pm1`, since such a move flips the parity of the coordinate sum. -/
 private theorem mem_checkerboardCarrier_or_add_single_mem (v : Fin n → ℚ)
     (hv : ∀ i, ∃ z : ℤ, v i = z) (j : Fin n) {s : ℚ} (hs : s = 1 ∨ s = -1) :
     v ∈ checkerboardCarrier n ∨ v + Pi.single j s ∈ checkerboardCarrier n := by
@@ -71,8 +75,9 @@ private theorem mem_checkerboardCarrier_or_add_single_mem (v : Fin n → ℚ)
         simp [sum_add_distrib]
       exact hsum ▸ ho.add_odd hσ
 
-/-- The numerical heart of the decoding argument: for `0 ≤ tᵢ ≤ 1/2` with largest entry `t j`
-and smallest entry `t k`, either `∑ tᵢ² + 1 - 2 t j ≤ n/8` or `∑ (tᵢ - 1/2)² + 2 t k ≤ n/8`. -/
+/-- The numerical heart of the decoding argument: for $`0 \le t_i \le 1/2` with largest entry
+{lean}`t j` and smallest entry {lean}`t k`, either $`\sum_i t_i^2 + 1 - 2 t_j \le n/8` or
+$`\sum_i (t_i - 1/2)^2 + 2 t_k \le n/8`. -/
 private theorem sum_sq_add_le_or_sum_sq_add_le (hn : 8 ≤ n) (t : Fin n → ℚ)
     (h0 : ∀ i, 0 ≤ t i) (h1 : ∀ i, t i ≤ 1 / 2) {j k : Fin n} (hj : ∀ i, t i ≤ t j)
     (hk : ∀ i, t k ≤ t i) :
@@ -93,7 +98,8 @@ private theorem sum_sq_add_le_or_sum_sq_add_le (hn : 8 ≤ n) (t : Fin n → ℚ
   · right
     nlinarith [h0 k, h1 k]
 
-/-- The side of the nearest integer on which `x` lies: `1` if `round x ≤ x` and `-1` otherwise. -/
+/-- The side of the nearest integer on which {lean}`x` lies: $`1` if {lean}`round x ≤ x` and $`-1`
+otherwise. -/
 private noncomputable def roundSide (x : ℚ) : ℚ := if 0 ≤ x - round x then 1 else -1
 
 private theorem roundSide_eq_one_or_eq_neg_one (x : ℚ) : roundSide x = 1 ∨ roundSide x = -1 := by
@@ -107,8 +113,8 @@ private theorem sub_round_eq_roundSide_mul (x : ℚ) : x - round x = roundSide x
   · rw [abs_of_neg (not_le.mp h)]
     ring
 
-/-- Moving each coordinate from its nearest integer by `c i` towards `y i`: the squared distance
-from `y` is `∑ (tᵢ - cᵢ)²`, with `tᵢ = |yᵢ - round yᵢ|`. -/
+/-- Moving each coordinate from its nearest integer by $`c_i` towards $`y_i`: the squared distance
+from {lean}`y` is $`\sum_i (t_i - c_i)^2`, with {forward_lean}`tᵢ = |yᵢ - round yᵢ|`. -/
 private theorem sum_sq_sub_round_add_roundSide_mul (y c : Fin n → ℚ) :
     ∑ i, (y i - (round (y i) + roundSide (y i) * c i)) ^ 2 =
       ∑ i, (|y i - round (y i)| - c i) ^ 2 := by
@@ -119,8 +125,8 @@ private theorem sum_sq_sub_round_add_roundSide_mul (y c : Fin n → ℚ) :
   linear_combination (y i - round (y i) - roundSide (y i) * c i +
     roundSide (y i) * (|y i - round (y i)| - c i)) * h + (|y i - round (y i)| - c i) ^ 2 * hs
 
-/-- The integer step of the decoding: some vector of `Dₙ` is within squared distance
-`∑ tᵢ² + 1 - 2 tⱼ` of `y`, for any coordinate `j`. -/
+/-- The integer step of the decoding: some vector of $`D_n` is within squared distance
+$`\sum_i t_i^2 + 1 - 2 t_j` of {lean}`y`, for any coordinate {lean}`j`. -/
 private theorem exists_mem_checkerboardCarrier_sum_sq_le (y : Fin n → ℚ) (j : Fin n) :
     ∃ z ∈ checkerboardCarrier n, ∑ i, (y i - z i) ^ 2 ≤
       ∑ i, |y i - round (y i)| ^ 2 + (1 - 2 * |y j - round (y j)|) := by
@@ -145,8 +151,8 @@ private theorem exists_mem_checkerboardCarrier_sum_sq_le (y : Fin n → ℚ) (j 
     simp only [hneg, Fintype.sum_add_pi_single_sq]
     linarith
 
-/-- The half-integer step of the decoding: some vector of the spinor coset `s + Dₙ` is within
-squared distance `∑ (tᵢ - 1/2)² + 2 tₖ` of `y`, for any coordinate `k`. -/
+/-- The half-integer step of the decoding: some vector of the spinor coset $`s + D_n` is within
+squared distance $`\sum_i (t_i - 1/2)^2 + 2 t_k` of {lean}`y`, for any coordinate {lean}`k`. -/
 private theorem exists_sub_mem_checkerboardCarrier_sum_sq_le (y : Fin n → ℚ) (k : Fin n) :
     ∃ z, z - checkerboardSpinor n ∈ checkerboardCarrier n ∧ ∑ i, (y i - z i) ^ 2 ≤
       ∑ i, (|y i - round (y i)| - 1 / 2) ^ 2 + 2 * |y k - round (y k)| := by
@@ -181,9 +187,10 @@ private theorem exists_sub_mem_checkerboardCarrier_sum_sq_le (y : Fin n → ℚ)
     rw [Fintype.sum_add_pi_single_sq (fun i ↦ |y i - round (y i)| - 1 / 2) k 1]
     linarith
 
-/-- **A covering bound for `Dₙ⁺`.** For `n` divisible by eight, every rational vector `y ∈ ℚⁿ`
-lies within squared distance `n / 8` of the spinor glue lattice `Dₙ⁺`. At rank eight this says
-that every point of `ℚ⁸` is within distance `1` of `E₈ = D₈⁺`. -/
+/-- *A covering bound for $`D_n^+`.* For {lean}`n` divisible by eight, every rational vector
+$`y \in \mathbb{Q}^n` lies within squared distance $`n / 8` of the spinor glue lattice $`D_n^+`. At
+rank eight this says that every point of $`\mathbb{Q}^8` is within distance $`1` of $`E_8 = D_8^+`.
+-/
 theorem exists_norm_sub_le_checkerboardPlusLattice (hn : 8 ∣ n) (y : Fin n → ℚ) :
     ∃ z ∈ (checkerboardPlusLattice n hn).carrier,
       (checkerboardPlusLattice n hn).norm (y - z) ≤ n / 8 := by

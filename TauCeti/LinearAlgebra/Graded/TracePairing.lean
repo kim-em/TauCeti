@@ -8,64 +8,68 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace pairing on homogeneous endomorphisms
 
-Let `V = ⨁ᵢ 𝒜 i` be a finite-dimensional vector space with an internal grading. The trace form
-`(X, L) ↦ tr (X ∘ L)` pairs endomorphisms of degree `q` with endomorphisms of degree `p`, and when
-`p + q = 0` this pairing is perfect: blockwise it is the perfect pairing between
-`Hom(𝒜 i, 𝒜 (i + q))` and `Hom(𝒜 (i + q), 𝒜 i)`. In particular the spaces of endomorphisms of
-degrees `q` and `p` have the same dimension.
+Let $`V = \bigoplus_i \mathcal{A}(i)` be a finite-dimensional vector space with an internal grading.
+The trace form $`(X, L) \mapsto tr (X \circ L)` pairs endomorphisms of degree $`q` with
+endomorphisms of degree $`p`, and when $`p + q = 0` this pairing is perfect: blockwise it is the
+perfect pairing between $`\operatorname{Hom}(\mathcal{A} i, \mathcal{A} (i + q))` and
+$`\operatorname{Hom}(\mathcal{A} (i + q), \mathcal{A} i)`. In particular the spaces of endomorphisms
+of degrees $`q` and $`p` have the same dimension.
 
-Fix `N` homogeneous of degree `q`. Its commutator `X ↦ N ∘ X - X ∘ N` maps endomorphisms of
-degree `p` to endomorphisms of degree `p + q`. For `X` of degree zero the commutators
-`X ∘ N - N ∘ X` are the derivatives at the identity of the conjugation action of the
-degree-preserving automorphisms on `N`. Under the trace pairing their range is annihilated
-exactly by the endomorphisms of the opposite degree `p` commuting with `N`, because
-`tr ((X ∘ N - N ∘ X) ∘ L) = tr (X ∘ (N ∘ L - L ∘ N))`. Consequently these commuting
-endomorphisms and the commutator range have complementary dimensions in the space of endomorphisms
-of degree `q`.
+Fix $`N` homogeneous of degree $`q`. Its commutator $`X \mapsto N \circ X - X \circ N` maps
+endomorphisms of degree $`p` to endomorphisms of degree $`p + q`. For $`X` of degree zero the
+commutators $`X \circ N - N \circ X` are the derivatives at the identity of the conjugation action
+of the degree-preserving automorphisms on $`N`. Under the trace pairing their range is annihilated
+exactly by the endomorphisms of the opposite degree $`p` commuting with $`N`, because
+$`tr ((X \circ N - N \circ X) \circ L) = tr (X \circ (N \circ L - L \circ N))`. Consequently these
+commuting endomorphisms and the commutator range have complementary dimensions in the space of
+endomorphisms of degree $`q`.
 
 Identifying the commutator range with the orbit tangent space is a separate geometric input.
 Once that identification is established, these results give the conormal interpretation below.
 
-For the grading of a finite-dimensional complex space by the integers and `q = 1`, these are the
-fibrewise statements behind Zelevinsky's description of the variety of commuting pairs of a
-raising operator `N` and a lowering operator `L`: over the orbit `O` of `N`, the commuting `L` form
-the conormal fibre, of dimension `dim E₊ - dim O`, where `E₊` is the space of raising operators.
+For the grading of a finite-dimensional complex space by the integers and $`q = 1`, these are the
+fibrewise statements behind Zelevinsky's description of the variety of commuting pairs of a raising
+operator $`N` and a lowering operator $`L`: over the orbit $`O` of $`N`, the commuting $`L` form the
+conormal fibre, of dimension $`\dim E_+ - \dim O`, where $`E_+` is the space of raising operators.
 
 ## Main definitions
 
-* `LinearMap.homogeneousTracePairing`: the trace pairing between homogeneous endomorphisms of two
-  given degrees.
-* `LinearMap.IsHomogeneous.ad`: the commutator with a homogeneous endomorphism, as a linear map
-  between spaces of homogeneous endomorphisms.
+* {forward}`LinearMap.homogeneousTracePairing`: the trace pairing between homogeneous endomorphisms
+  of two given degrees.
+* {name}`LinearMap.IsHomogeneous.ad`: the commutator with a homogeneous endomorphism, as a linear
+  map between spaces of homogeneous endomorphisms.
 
 ## Main results
 
-* `LinearMap.IsHomogeneous.eq_zero_of_forall_trace_comp_eq_zero`: an endomorphism of degree `p`
-  pairing trivially with every endomorphism of degree `q`, where `p + q = 0`, vanishes.
-* `LinearMap.isPerfPair_homogeneousTracePairing`: the trace pairing between opposite degrees is
-  perfect.
-* `LinearMap.finrank_homogeneousSubmodule_eq_of_add_eq_zero`: endomorphisms of opposite degrees
-  form spaces of equal dimension.
-* `LinearMap.IsHomogeneous.commute_iff_forall_trace_comp_eq_zero`: an endomorphism of the degree
-  opposite to that of `N` commutes with `N` exactly when it annihilates every `X ∘ N - N ∘ X`
-  with `X` of degree zero.
-* `LinearMap.IsHomogeneous.ker_ad_eq_dualAnnihilator_comap`: the commuting fibre is the
+* {forward}`LinearMap.IsHomogeneous.eq_zero_of_forall_trace_comp_eq_zero`: an endomorphism of degree
+  $`p` pairing trivially with every endomorphism of degree $`q`, where $`p + q = 0`, vanishes.
+* {forward}`LinearMap.isPerfPair_homogeneousTracePairing`: the trace pairing between opposite
+  degrees is perfect.
+* {forward}`LinearMap.finrank_homogeneousSubmodule_eq_of_add_eq_zero`: endomorphisms of opposite
+  degrees form spaces of equal dimension.
+* {forward}`LinearMap.IsHomogeneous.commute_iff_forall_trace_comp_eq_zero`: an endomorphism of the
+  degree opposite to that of $`N` commutes with $`N` exactly when it annihilates every
+  $`X \circ N - N \circ X` with $`X` of degree zero.
+* {forward}`LinearMap.IsHomogeneous.ker_ad_eq_dualAnnihilator_comap`: the commuting fibre is the
   annihilator of the degree-zero commutator range under the trace pairing.
-* `LinearMap.IsHomogeneous.finrank_range_ad_add_finrank_ker_ad`: the dimensions of the commutator
-  range and of the centralizer of `N` in the opposite degree add up to the dimension of the space
-  of endomorphisms of the degree of `N`.
-* `LinearMap.IsHomogeneous.finrank_ker_ad_add_finrank_homogeneousSubmodule`: the same count,
-  rewritten with the degree-zero centralizer of `N` in place of the commutator range.
+* {forward}`LinearMap.IsHomogeneous.finrank_range_ad_add_finrank_ker_ad`: the dimensions of the
+  commutator range and of the centralizer of $`N` in the opposite degree add up to the dimension of
+  the space of endomorphisms of the degree of $`N`.
+* {forward}`LinearMap.IsHomogeneous.finrank_ker_ad_add_finrank_homogeneousSubmodule`: the same
+  count, rewritten with the degree-zero centralizer of $`N` in place of the commutator range.
 
 ## References
 
-* A. V. Zelevinskii, *p-adic analog of the Kazhdan–Lusztig hypothesis*, Funktsional. Anal. i
+* A. V. Zelevinskii, _p-adic analog of the Kazhdan–Lusztig hypothesis_, Funktsional. Anal. i
   Prilozhen. 15:2 (1981), 9–21, §4.3 and Proposition 4.4.
-* C. Mœglin, J.-L. Waldspurger, *Sur l'involution de Zelevinski*, J. reine angew. Math. 372
+* C. Mœglin, J.-L. Waldspurger, _Sur l'involution de Zelevinski_, J. reine angew. Math. 372
   (1986), 136–177, §II.6.
 -/
 
@@ -81,8 +85,9 @@ variable {K V ι : Type*} [CommSemiring K] [AddCommMonoid V] [Module K V] [Add �
   {𝒜 : ι → Submodule K V}
 
 variable (𝒜) in
-/-- The trace pairing `(X, L) ↦ tr (X ∘ L)` between the endomorphisms of degree `q` and those of
-degree `p`. This construction also applies to modules over commutative semirings. -/
+/-- The trace pairing $`(X, L) \mapsto tr (X \circ L)` between the endomorphisms of degree {lean}`q`
+and those of degree {lean}`p`. This construction also applies to modules over commutative semirings.
+-/
 noncomputable def homogeneousTracePairing (q p : ι) :
     homogeneousSubmodule (R := K) (S := K) 𝒜 𝒜 q →ₗ[K]
       homogeneousSubmodule (R := K) (S := K) 𝒜 𝒜 p →ₗ[K] K :=
@@ -101,8 +106,9 @@ end TracePairing
 variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommMonoid ι]
   {𝒜 : ι → Submodule K V}
 
-/-- An endomorphism `L` of degree `p` of an internally graded finite-dimensional vector space with
-`tr (X ∘ L) = 0` for every endomorphism `X` of the opposite degree `q` is zero. -/
+/-- An endomorphism {lean}`L` of degree {lean}`p` of an internally graded finite-dimensional vector
+space with $`tr (X \circ L) = 0` for every endomorphism $`X` of the opposite degree {lean}`q` is
+zero. -/
 theorem IsHomogeneous.eq_zero_of_forall_trace_comp_eq_zero [FiniteDimensional K V] [DecidableEq ι]
     (h𝒜 : DirectSum.IsInternal 𝒜) {L : Module.End K V} {p q : ι} (hpq : p + q = 0)
     (hL : IsHomogeneous L 𝒜 𝒜 p)
@@ -156,9 +162,9 @@ theorem finrank_homogeneousSubmodule_eq_of_add_eq_zero [FiniteDimensional K V] [
   have := isPerfPair_homogeneousTracePairing h𝒜 hpq
   finrank_of_isPerfPair (homogeneousTracePairing 𝒜 q p)
 
-/-- The commutator-range annihilator is the commuting fibre: an endomorphism `L` of degree `p`,
-opposite to the degree `q` of `N`, commutes with `N` exactly when
-`tr ((X ∘ N - N ∘ X) ∘ L) = 0` for every endomorphism `X` of degree zero. -/
+/-- The commutator-range annihilator is the commuting fibre: an endomorphism {lean}`L` of degree
+{lean}`p`, opposite to the degree {lean}`q` of {lean}`N`, commutes with {lean}`N` exactly when
+$`tr ((X \circ N - N \circ X) \circ L) = 0` for every endomorphism $`X` of degree zero. -/
 theorem IsHomogeneous.commute_iff_forall_trace_comp_eq_zero [FiniteDimensional K V]
     [DecidableEq ι] (h𝒜 : DirectSum.IsInternal 𝒜) {N L : Module.End K V} {p q : ι}
     (hpq : p + q = 0) (hN : IsHomogeneous N 𝒜 𝒜 q) (hL : IsHomogeneous L 𝒜 𝒜 p) :
@@ -172,7 +178,7 @@ theorem IsHomogeneous.commute_iff_forall_trace_comp_eq_zero [FiniteDimensional K
   refine ⟨fun h X _ ↦ by rw [h, comp_zero, map_zero], fun h ↦ ?_⟩
   exact (hpq ▸ hN.comp_sub_comp hL).eq_zero_of_forall_trace_comp_eq_zero h𝒜 (add_zero 0) h
 
-/-- Under the trace pairing, the endomorphisms of opposite degree commuting with `N` are
+/-- Under the trace pairing, the endomorphisms of opposite degree commuting with {lean}`N` are
 exactly the annihilator of the degree-zero commutator range. -/
 theorem IsHomogeneous.ker_ad_eq_dualAnnihilator_comap [FiniteDimensional K V]
     [DecidableEq ι] (h𝒜 : DirectSum.IsInternal 𝒜) {N : Module.End K V} {p q : ι}
@@ -192,9 +198,10 @@ theorem IsHomogeneous.ker_ad_eq_dualAnnihilator_comap [FiniteDimensional K V]
     simp only [flip_apply, homogeneousTracePairing_apply, coe_ad_apply] at this
     rwa [← neg_sub, neg_comp, map_neg, neg_eq_zero]
 
-/-- For `N` of degree `q` and `p + q = 0`, the commutator range
-`{N ∘ X - X ∘ N | X of degree 0}` and the space of endomorphisms of degree `p` commuting with `N`
-have complementary dimensions in the space of endomorphisms of degree `q`. -/
+/-- For {lean}`N` of degree {lean}`q` and $`p + q = 0`, the commutator range
+$`\{N \circ X - X \circ N \mid X \text{ of degree } 0\}` and the space of endomorphisms of degree
+{lean}`p` commuting with {lean}`N` have complementary dimensions in the space of endomorphisms of
+degree {lean}`q`. -/
 theorem IsHomogeneous.finrank_range_ad_add_finrank_ker_ad [FiniteDimensional K V]
     [DecidableEq ι] (h𝒜 : DirectSum.IsInternal 𝒜) {N : Module.End K V} {p q : ι}
     (hpq : p + q = 0) (hN : IsHomogeneous N 𝒜 𝒜 q) :
@@ -209,9 +216,9 @@ theorem IsHomogeneous.finrank_range_ad_add_finrank_ker_ad [FiniteDimensional K V
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq,
     Subspace.finrank_add_finrank_dualAnnihilator_eq]
 
-/-- For `N` of degree `q` and `p + q = 0`, write `E_r` for the space of endomorphisms of degree `r`
-and `Z_r` for its subspace of endomorphisms commuting with `N`. Then
-`dim Z₀ + dim E_q = dim E₀ + dim Z_p`. -/
+/-- For {lean}`N` of degree {lean}`q` and $`p + q = 0`, write $`E_r` for the space of endomorphisms
+of degree $`r` and $`Z_r` for its subspace of endomorphisms commuting with {lean}`N`. Then
+$`\dim Z_0 + \dim E_q = \dim E_0 + \dim Z_p`. -/
 theorem IsHomogeneous.finrank_ker_ad_add_finrank_homogeneousSubmodule [FiniteDimensional K V]
     [DecidableEq ι] (h𝒜 : DirectSum.IsInternal 𝒜) {N : Module.End K V} {p q : ι}
     (hpq : p + q = 0) (hN : IsHomogeneous N 𝒜 𝒜 q) :

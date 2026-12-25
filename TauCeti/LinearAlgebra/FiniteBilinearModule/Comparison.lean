@@ -6,6 +6,9 @@ Authors: Wentao Li
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing quadratic refinements of finite bilinear modules
@@ -13,25 +16,25 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
 Two nondegenerate finite quadratic modules are isometric exactly when their polar bilinear
 modules are isometric and their Gauss-sum invariants agree. This is Nikulin's Theorem 1.11.3.
 
-Given a bilinear isometry `f`, the discrepancy `q_B(f x) - q_A(x)` is an additive character
-killed by two. Nondegeneracy represents it as `b_A(a, x)` for a vector `a` killed by two.
-Translation by `a` compares the Gauss sums, so equality of their invariants forces `q_A(a) = 0`.
-The additive involution that fixes `x` when `b_A(a, x) = 0` and sends it to `x + a` otherwise
-then corrects `f` to a quadratic isometry. The given bilinear isometry need not itself preserve
+Given a bilinear isometry $`f`, the discrepancy $`q_B(f x) - q_A(x)` is an additive character
+killed by two. Nondegeneracy represents it as $`b_A(a, x)` for a vector $`a` killed by two.
+Translation by $`a` compares the Gauss sums, so equality of their invariants forces $`q_A(a) = 0`.
+The additive involution that fixes $`x` when $`b_A(a, x) = 0` and sends it to $`x + a` otherwise
+then corrects $`f` to a quadratic isometry. The given bilinear isometry need not itself preserve
 the quadratic maps.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.isometryOfBilinearIsometry`: correct a bilinear isometry
+* {forward}`TauCeti.FiniteQuadraticModule.isometryOfBilinearIsometry`: correct a bilinear isometry
   between nondegenerate quadratic modules with equal Gauss-sum invariants.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`:
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`:
   the classification comparison theorem.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Theorem 1.11.3.
-* F. Deloup and G. Massuyeau, *Quadratic functions on torsion groups*, Journal of Pure and
+* F. Deloup and G. Massuyeau, _Quadratic functions on torsion groups_, Journal of Pure and
   Applied Algebra 198 (2005), 105–121, Corollary 4.2 and Lemma 4.3. The proof here follows
   their isotropic two-torsion correction, in the homogeneous case.
 -/
@@ -66,7 +69,7 @@ private theorem two_zsmul_discrepancy (f : FiniteBilinearModule.Isometry
   rw [ofNat_zsmul, nsmul_sub, ← QuadraticMap.polar_self, ← QuadraticMap.polar_self,
     A.polar_eq_pairing, B.polar_eq_pairing, f.map_pairing, sub_self]
 
-/-- The character with values `0` and `1/2` acts on a vector killed by two. -/
+/-- The character with values $`0` and $`1/2` acts on a vector killed by two. -/
 private noncomputable def correction (d : CharacterModule A)
     (hd : ∀ x, (2 : ℤ) • d x = 0) (a : A) (ha : 2 • a = 0) : A →+ A where
   toFun x := if d x = 0 then 0 else a
@@ -121,7 +124,7 @@ private theorem quadratic_eq_zero_of_discrepancy (hA : A.IsNondegenerate)
   apply mul_right_cancel₀ hne
   simpa only [← hsum, one_mul] using gaussSum_discrepancy f a ha
 
-/-- **Correct a bilinear isometry to a quadratic isometry.** For a nondegenerate source, equal
+/-- *Correct a bilinear isometry to a quadratic isometry.* For a nondegenerate source, equal
 Gauss-sum invariants ensure that an isotropic two-torsion involution corrects the discrepancy.
 The target is nondegenerate because its polar form is isometric to the source's. -/
 noncomputable def isometryOfBilinearIsometry (hA : A.IsNondegenerate)
@@ -170,7 +173,7 @@ noncomputable def isometryOfBilinearIsometry (hA : A.IsNondegenerate)
     simp only [add_zero]
     rw [add_assoc, hd, add_zero]
 
-/-- **Nikulin's comparison theorem.** Two nondegenerate finite quadratic modules are isometric
+/-- *Nikulin's comparison theorem.* Two nondegenerate finite quadratic modules are isometric
 exactly when their polar bilinear modules are isometric and their Gauss-sum invariants agree. -/
 theorem nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq
     (hA : A.IsNondegenerate) :

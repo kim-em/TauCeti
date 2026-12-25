@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.BilinearForm.Characteristic
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 
+set_option doc.verso true
+
 /-!
 # Characteristic vectors of integral lattices
 
@@ -18,13 +20,13 @@ with the latter's norm. This parity condition is the input to the characteristic
 for unimodular lattices. The results here give its behavior under evenness, isometries,
 translation by twice a vector, and orthogonal sums.
 
-The congruences are in `ℤ`, using the integral restriction of the rational bilinear form, so the
-characteristic vectors of a lattice are those of that integral form in the sense of
-`LinearMap.BilinForm.IsCharacteristic`.
+The congruences are in $`\mathbb{Z}`, using the integral restriction of the rational bilinear form,
+so the characteristic vectors of a lattice are those of that integral form in the sense of
+{name}`LinearMap.BilinForm.IsCharacteristic`.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem isCharacteristicVector_iff_forall_integralForm_eq_normParity
     apply (ZMod.intCast_eq_intCast_iff _ _ 2).mp
     simpa only [L.normParity_apply] using hw x
 
-/-- The characteristic vectors of `L` are the characteristic vectors of its integral bilinear
+/-- The characteristic vectors of {lean}`L` are the characteristic vectors of its integral bilinear
 form. -/
 theorem isCharacteristicVector_iff_isCharacteristic (L : IntegralLattice V) (w : L) :
     L.IsCharacteristicVector w ↔ L.integralForm.IsCharacteristic w := by

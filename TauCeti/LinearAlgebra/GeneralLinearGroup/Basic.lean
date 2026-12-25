@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic API for the general linear group
 
-Supplements to `Mathlib.LinearAlgebra.GeneralLinearGroup.Basic`.
+Supplements to {module}`Mathlib.LinearAlgebra.GeneralLinearGroup.Basic`.
 
 ## Main statements
 
-* `LinearMap.GeneralLinearGroup.val_ofLinearEquiv`: the endomorphism underlying
-  `ofLinearEquiv f` is `f`.
-* `LinearMap.GeneralLinearGroup.ofLinearEquiv_one`: `ofLinearEquiv` sends the identity equivalence
-  to the identity.
-* `LinearMap.GeneralLinearGroup.ofLinearEquiv_pow`: `ofLinearEquiv` sends powers to powers.
-* `LinearMap.GeneralLinearGroup.congrLinearEquiv_toLinearEquiv`: transporting along the linear
-  equivalence underlying `h` is conjugation by `h`.
-* `Module.End.units_inv_apply_apply`, `Module.End.units_apply_inv_apply`: a unit of `Module.End R M`
-  and its inverse undo each other on vectors.
+* {forward}`LinearMap.GeneralLinearGroup.val_ofLinearEquiv`: the endomorphism underlying
+  $`\operatorname{ofLinearEquiv}(f)` is $`f`.
+* {forward}`LinearMap.GeneralLinearGroup.ofLinearEquiv_one`:
+  {name (full := LinearMap.GeneralLinearGroup.ofLinearEquiv)}`ofLinearEquiv` sends the identity
+  equivalence to the identity.
+* {forward}`LinearMap.GeneralLinearGroup.ofLinearEquiv_pow`:
+  {name (full := LinearMap.GeneralLinearGroup.ofLinearEquiv)}`ofLinearEquiv` sends powers to powers.
+* {forward}`LinearMap.GeneralLinearGroup.congrLinearEquiv_toLinearEquiv`: transporting along the
+  linear equivalence underlying $`h` is conjugation by $`h`.
+* {forward}`Module.End.units_inv_apply_apply`, {forward}`Module.End.units_apply_inv_apply`: a unit
+  of $`\operatorname{End}_R(M)` and its inverse undo each other on vectors.
 -/
 
 public section
@@ -32,7 +37,7 @@ namespace LinearMap.GeneralLinearGroup
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 /-- The endomorphism underlying the general-linear-group element of a linear equivalence is that
-equivalence. Mathlib's `coe_ofLinearEquiv` records this only for the underlying function. -/
+equivalence. Mathlib's {name}`coe_ofLinearEquiv` records this only for the underlying function. -/
 @[simp]
 theorem val_ofLinearEquiv (f : M ≃ₗ[R] M) :
     ((ofLinearEquiv f : GeneralLinearGroup R M) : Module.End R M) = f.toLinearMap :=
@@ -43,15 +48,15 @@ theorem val_ofLinearEquiv (f : M ≃ₗ[R] M) :
 theorem ofLinearEquiv_one : ofLinearEquiv (1 : M ≃ₗ[R] M) = (1 : GeneralLinearGroup R M) :=
   Units.ext (LinearMap.ext fun _ ↦ rfl)
 
-/-- `ofLinearEquiv` sends powers to powers. -/
+/-- {name}`ofLinearEquiv` sends powers to powers. -/
 theorem ofLinearEquiv_pow (f : M ≃ₗ[R] M) (n : ℕ) :
     ofLinearEquiv (f ^ n) = (ofLinearEquiv f : GeneralLinearGroup R M) ^ n := by
   induction n with
   | zero => rw [pow_zero, pow_zero, ofLinearEquiv_one]
   | succ n ih => rw [pow_succ, pow_succ, ofLinearEquiv_mul, ih]
 
-/-- Transporting an automorphism along the linear equivalence underlying `h` is conjugation by
-`h`. -/
+/-- Transporting an automorphism along the linear equivalence underlying {lean}`h` is conjugation by
+{lean}`h`. -/
 theorem congrLinearEquiv_toLinearEquiv (h g : GeneralLinearGroup R M) :
     congrLinearEquiv h.toLinearEquiv g = h * g * h⁻¹ := by
   refine Units.ext <| LinearMap.ext fun v ↦ ?_
@@ -65,13 +70,13 @@ namespace Module.End
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- The inverse of a unit `a` of `Module.End R M` undoes `a`. -/
+/-- The inverse of a unit {lean}`a` of {lean}`Module.End R M` undoes {lean}`a`. -/
 @[simp]
 theorem units_inv_apply_apply (a : (Module.End R M)ˣ) (m : M) :
     (↑a⁻¹ : Module.End R M) ((a : Module.End R M) m) = m := by
   rw [← _root_.mul_apply_eq_comp, Units.inv_mul, _root_.one_apply_eq_self]
 
-/-- A unit `a` of `Module.End R M` undoes its inverse. -/
+/-- A unit {lean}`a` of {lean}`Module.End R M` undoes its inverse. -/
 @[simp]
 theorem units_apply_inv_apply (a : (Module.End R M)ˣ) (m : M) :
     (a : Module.End R M) ((↑a⁻¹ : Module.End R M) m) = m := by

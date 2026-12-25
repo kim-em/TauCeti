@@ -8,20 +8,24 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Level
 
+set_option doc.verso true
+
 /-!
 # Levels of the type A root lattices
 
-The level of `Aₙ` is `2 (n + 1) / gcd(n, 2)`: it is `n + 1` for even `n` and
-`2 (n + 1)` for odd `n`. The formula includes the rank-zero lattice, of level one.
+The level of $`A_n` is $`2 (n + 1) / \gcd(n, 2)`: it is $`n + 1` for even $`n` and
+$`2 (n + 1)` for odd $`n`. The formula includes the rank-zero lattice, of level one.
 These are levels of the even bilinear lattices, so they annihilate the half-norm
 discriminant quadratic form, not merely its polar pairing.
 
-The calculation uses `IntegralLattice.IsEven.level_eq_den` and the first
-fundamental weight's quadratic value computed in `TypeA.Basic`.
+The calculation uses
+{name (full := TauCeti.IntegralLattice.IsEven.level_eq_den)}`IntegralLattice.IsEven.level_eq_den`
+and the first fundamental weight's quadratic value computed in
+{module}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapters 1 and 3.
+* W. Ebeling, _Lattices and Codes_, Chapters 1 and 3.
 -/
 
 public section
@@ -29,7 +33,7 @@ public section
 namespace TauCeti
 namespace IntegralLattice
 
-/-- The level of `Aₙ` is `2 (n + 1) / gcd(n, 2)`, including `A₀`. -/
+/-- The level of $`A_n` is $`2 (n + 1) / \gcd(n, 2)`, including $`A_0`. -/
 @[simp]
 theorem level_typeARootLattice (n : ℕ) :
     (typeARootLattice n).level = 2 * (n + 1) / n.gcd 2 := by
@@ -46,13 +50,13 @@ theorem level_typeARootLattice (n : ℕ) :
     Nat.gcd_comm (2 * (n + 1)) n, hgcd] using
     _root_.Rat.den_divInt (n : ℤ) ((2 * (n + 1) : ℕ) : ℤ)
 
-/-- In even rank, the level of `Aₙ` is `n + 1`, including rank zero. -/
+/-- In even rank, the level of $`A_n` is $`n + 1`, including rank zero. -/
 theorem level_typeARootLattice_of_even {n : ℕ} (hn : Even n) :
     (typeARootLattice n).level = n + 1 := by
   rw [level_typeARootLattice, Nat.gcd_eq_right_iff_dvd.mpr (even_iff_two_dvd.mp hn)]
   exact Nat.mul_div_cancel_left _ (by decide)
 
-/-- In odd rank, the level of `Aₙ` is `2 (n + 1)`. -/
+/-- In odd rank, the level of $`A_n` is $`2 (n + 1)`. -/
 theorem level_typeARootLattice_of_odd {n : ℕ} (hn : Odd n) :
     (typeARootLattice n).level = 2 * (n + 1) := by
   rw [level_typeARootLattice, (Nat.coprime_two_right.mpr hn).gcd_eq_one, Nat.div_one]

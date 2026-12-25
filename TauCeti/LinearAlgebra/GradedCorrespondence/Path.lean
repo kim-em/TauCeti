@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.GradedCorrespondence.Hom
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous transfer along admissible paths
 
@@ -33,13 +35,18 @@ so its selected degree may lie outside the admissible set. The prefunctor and fu
 bodies are exposed to compute their object types; value calculations use the public
 object, edge, and path lemmas below.
 
-The construction uses Mathlib's `Paths.lift`; its one-step naturality is
-`GradedCorrespondence.Hom.transfer_map_of_injective`. Only the source degree
-selected at each arrow must be admissible; admissibility need not be reflected.
+The construction uses Mathlib's {name (full := CategoryTheory.Paths.lift)}`Paths.lift`; its one-step
+naturality is
+{name (full := TauCeti.GradedCorrespondence.Hom.transfer_map_of_injective)}`GradedCorrespondence.Hom.transfer_map_of_injective`.
+Only the source degree selected at each arrow must be admissible; admissibility need not be
+reflected.
 
-Adapted from `Mei/LinearAlgebra/GradedCorrespondence/Path.lean` in
+Adapted from [Mei/LinearAlgebra/GradedCorrespondence/Path.lean][Path] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/GradedCorrespondence/Path.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

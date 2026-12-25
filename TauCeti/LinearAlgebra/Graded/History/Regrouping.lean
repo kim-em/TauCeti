@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Graded.History.Expansion
 import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform regrouping along paths of graded modules
 
@@ -22,12 +24,12 @@ Finite generation of the input range supplies a rectangular support with this
 stronger property. Consequently any incidence-selected expansion of a concatenated
 path is a nested sum on the two blocks, simultaneously for all incoming parameters
 and after any linear output map. No global finiteness of the gradings is assumed.
-The construction reuses `Quiver.Path.exists_uniform_historySupport` and
-`Quiver.Path.homogeneousHistory_comp`.
+The construction reuses {name}`Quiver.Path.exists_uniform_historySupport` and
+{name}`Quiver.Path.homogeneousHistory_comp`.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0),
-`Mei/LinearAlgebra/GradedModule/History/Path/Regrouping.lean`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bac6f02d25746bc1c2ec808601d4e9284911c475](https://github.com/yuma-mizuno-lean/Mei/commit/bac6f02d25746bc1c2ec808601d4e9284911c475) (Apache 2.0),
+[Mei/LinearAlgebra/GradedModule/History/Path/Regrouping.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/LinearAlgebra/GradedModule/History/Path/Regrouping.lean).
 -/
 
 public noncomputable section

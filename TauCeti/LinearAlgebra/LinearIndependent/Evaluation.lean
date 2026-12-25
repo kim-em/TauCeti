@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation determinants and linear independence of functions
@@ -16,23 +19,28 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 A finite family of functions on an arbitrary set is linearly independent exactly when some
 square evaluation matrix is invertible. The domain need not be finite.
 
-Consequently linear independence of functions passes between fields through a common ring of
-values: if `v i : X → R` and `f : R →+* k`, `f' : R →+* L` are ring homomorphisms to fields with
-`ker f' ≤ ker f`, then independence of the `f ∘ v i` over `k` gives independence of the `f' ∘ v i`
-over `L` (`LinearIndependent.map_of_ker_le`). This is how linear independence of characters in
-positive characteristic lifts to linear independence of Brauer characters in characteristic zero.
+Consequently linear independence of functions passes between fields through a common ring of values:
+if $`v i : X \to R` and $`f` from $`R` to $`k`, $`f'` from $`R` to $`L` are ring homomorphisms to
+fields with $`\ker f' \le \ker f`, then independence of the $`f \circ v i` over $`k` gives
+independence of the $`f' \circ v i` over $`L` ({forward}`LinearIndependent.map_of_ker_le`). This is
+how linear independence of characters in positive characteristic lifts to linear independence of
+Brauer characters in characteristic zero.
 
 ## Provenance
 
-`TauCeti.det_eval_eq_zero_iff_not_linearIndependent` adapts
-`New.det_eval_eq_zero_iff_not_linearIndependent` in
-`src/Lib/General/LinearAlgebra/MatrixPolynomials.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
+{forward}`TauCeti.det_eval_eq_zero_iff_not_linearIndependent` adapts
+[`New.det_eval_eq_zero_iff_not_linearIndependent`][MatrixPolynomials-81] in
+[src/Lib/General/LinearAlgebra/MatrixPolynomials.lean][MatrixPolynomials] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
 Copyright 2026 Anthropic, PBC).
 
 ## References
 
 This is the usual dual spanning criterion, applied to the determinant.
+
+[MatrixPolynomials]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatrixPolynomials.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[MatrixPolynomials-81]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatrixPolynomials.lean#L81
 -/
 
 public section
@@ -41,9 +49,9 @@ open Matrix Function
 
 variable {k n : Type*} [Field k] [Fintype n] [DecidableEq n]
 
-/-- Functions `v j : X → k` to a field, indexed by the finite type `n`, are linearly dependent if
-and only if, for every family of points `x : n → X`, the determinant of the square evaluation
-matrix `of (flip v ∘ x)`, with entries `v j (x i)`, is zero. -/
+/-- Functions $`v j : X \to k` to a field, indexed by the finite type {lean}`n`, are linearly
+dependent if and only if, for every family of points $`x : n \to X`, the determinant of the square
+evaluation matrix {forward_lean}`of (flip v ∘ x)`, with entries $`v j(x(i))`, is zero. -/
 theorem TauCeti.det_eval_eq_zero_iff_not_linearIndependent {X : Type*} {v : n → X → k} :
     (∀ x : n → X, det (of (flip v ∘ x)) = 0) ↔ ¬LinearIndependent k v := by
   refine ⟨fun h_det h_indep ↦ ?_, fun h_dep x ↦ ?_⟩
@@ -59,11 +67,11 @@ theorem TauCeti.det_eval_eq_zero_iff_not_linearIndependent {X : Type*} {v : n �
     exact det_eq_zero_of_not_linearIndependent_cols fun h_cols ↦
       h_dep (.of_comp (LinearMap.funLeft k k x) h_cols)
 
-/-- **Linear independence descends along ring homomorphisms with nested kernels.** Let
-`v i : X → R` be functions to a commutative ring and `f : R →+* k`, `f' : R →+* L` ring
-homomorphisms to fields, with every element killed by `f'` also killed by `f`. If the reductions
-`f ∘ v i` are linearly independent over `k`, then the images `f' ∘ v i` are linearly independent
-over `L`. -/
+/-- *Linear independence descends along ring homomorphisms with nested kernels.* Let
+$`v i : X \to R` be functions to a commutative ring and {lean}`f : R →+* k`, {lean}`f' : R →+* L`
+ring homomorphisms to fields, with every element killed by {lean}`f'` also killed by {lean}`f`. If
+the reductions $`f \circ v i` are linearly independent over {lean}`k`, then the images
+$`f' \circ v i` are linearly independent over {lean}`L`. -/
 theorem LinearIndependent.map_of_ker_le {R L ι X : Type*} [CommRing R] [Field L]
     {f : R →+* k} {f' : R →+* L} (hker : RingHom.ker f' ≤ RingHom.ker f) {v : ι → X → R}
     (hv : LinearIndependent k fun i x ↦ f (v i x)) :

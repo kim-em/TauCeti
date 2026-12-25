@@ -9,22 +9,24 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenating independent finite families
 
-These are the finite-tuple versions of the sum-type span and independence
-criteria. They allow bases with a common initial block to be used with
-Plücker coordinates, whose row indices are `Fin` types. In a product `Πⱼ U j`, a family of the
-`a`th factor followed by an independent family vanishing at `a` is independent
-(`TauCeti.linearIndependent_fin_append_single`).
+These are the finite-tuple versions of the sum-type span and independence criteria. They allow bases
+with a common initial block to be used with Plücker coordinates, whose row indices are {name}`Fin`
+types. In a product $`\Pi_j U j`, a family of the $`a`th factor followed by an independent family
+vanishing at $`a` is independent ({forward}`TauCeti.linearIndependent_fin_append_single`).
 
-Over a semiring, a linear map `p` admits a family indexed by `Fin (finrank K (range p))`
-whose images under `p` are independent
-(`LinearMap.exists_linearIndependent_comp`, and
-`LinearMap.exists_linearIndependent_comp_of_surjective` for a surjective `p`). Together with
-`LinearIndependent.fin_append_of_linearIndependent_comp`, this builds independent concatenations
-adapted to a linear map.
+Over a semiring, a linear map $`p` admits a family indexed by
+$`\operatorname{Fin}(\operatorname{finrank}(K, \operatorname{range}(p)))` whose images under $`p`
+are independent ({forward}`LinearMap.exists_linearIndependent_comp`, and
+{forward}`LinearMap.exists_linearIndependent_comp_of_surjective` for a surjective $`p`). Together
+with {forward}`LinearIndependent.fin_append_of_linearIndependent_comp`, this builds independent
+concatenations adapted to a linear map.
 -/
 
 public section
@@ -58,9 +60,10 @@ theorem linearIndependent_fin_append [Ring R] [AddCommMonoid V] [Module R V]
   erw [Fin.append_comp_sumElim]
   simp only [linearIndependent_sum, Sum.elim_comp_inl, Sum.elim_comp_inr]
 
-/-- A linearly independent family `u` of `U a`, pushed into `Πⱼ U j` by the inclusion of the `a`th
-factor and followed by a linearly independent family `v` of `Πⱼ U j` vanishing at `a`, is linearly
-independent: the two families lie in complementary factors. -/
+/-- A linearly independent family {lean}`u` of {lean}`U a`, pushed into $`\Pi_j U j` by the
+inclusion of the {lean}`a`th factor and followed by a linearly independent family {lean}`v` of
+$`\Pi_j U j` vanishing at {lean}`a`, is linearly independent: the two families lie in complementary
+factors. -/
 theorem linearIndependent_fin_append_single [Ring R] {ι : Type*} [DecidableEq ι] {U : ι → Type*}
     [∀ i, AddCommGroup (U i)] [∀ i, Module R (U i)] {a : ι} {m N : ℕ} {u : Fin m → U a}
     (hu : LinearIndependent R u) {v : Fin N → ((i : ι) → U i)} (hv : LinearIndependent R v)
@@ -128,7 +131,7 @@ theorem fin_append_right_append [Semiring R] [AddCommMonoid V] [Module R V] {r :
   simpa [Function.comp_def] using h.fin_append_comp_right (Fin.natAdd_injective r q)
 
 /-- A concatenation is independent when its first block is an independent family in the kernel of
-a linear map `f` and the image of its second block under `f` is independent. -/
+a linear map {lean}`f` and the image of its second block under {lean}`f` is independent. -/
 theorem fin_append_of_linearIndependent_comp [Ring R] [AddCommGroup V] [Module R V] {W : Type*}
     [AddCommGroup W] [Module R W] {x : Fin p → V} {y : Fin q → V} (hx : LinearIndependent R x)
     (f : V →ₗ[R] W) (hfx : ∀ i, f (x i) = 0) (hy : LinearIndependent R (f ∘ y)) :
@@ -149,8 +152,8 @@ open Module
 
 variable {K W : Type*} [Semiring K] [AddCommMonoid V] [Module K V] [AddCommMonoid W] [Module K W]
 
-/-- A surjection onto `W` lifts a linearly independent family of size `finrank K W`.
-When `W` has infinite rank, this family is empty. -/
+/-- A surjection onto {lean}`W` lifts a linearly independent family of size {lean}`finrank K W`.
+When {lean}`W` has infinite rank, this family is empty. -/
 theorem exists_linearIndependent_comp_of_surjective {p : V →ₗ[K] W}
     (hp : Function.Surjective p) :
     ∃ a : Fin (finrank K W) → V, LinearIndependent K (p ∘ a) := by
@@ -158,8 +161,8 @@ theorem exists_linearIndependent_comp_of_surjective {p : V →ₗ[K] W}
   obtain ⟨a, rfl⟩ := hp.comp_left b
   exact ⟨a, hb⟩
 
-/-- A linear map `p` admits a family of size `finrank K (range p)` with linearly independent
-images. When the range has infinite rank, this family is empty. -/
+/-- A linear map {lean}`p` admits a family of size {lean}`finrank K (range p)` with linearly
+independent images. When the range has infinite rank, this family is empty. -/
 theorem exists_linearIndependent_comp (p : V →ₗ[K] W) :
     ∃ a : Fin (finrank K (range p)) → V, LinearIndependent K (p ∘ a) := by
   obtain ⟨a, ha⟩ := exists_linearIndependent_comp_of_surjective p.surjective_rangeRestrict

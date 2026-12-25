@@ -7,60 +7,63 @@ module
 
 public import Mathlib.Data.Set.Card
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shells and representation numbers of an integral lattice
 
-The shell of norm `n` of an integral lattice `L` is the set `S_n(L)` of lattice vectors of norm
-`n`, and the representation number `r_L(n)` is its cardinality:
+The shell of norm $`n` of an integral lattice $`L` is the set $`S_n(L)` of lattice vectors of norm
+$`n`, and the representation number $`r_L(n)` is its cardinality:
 
-```text
+```
 r_L(n) = #S_n(L) = #{x ∈ L | B(x, x) = n}.
 ```
 
-The shells are the sets `TauCeti.IntegralLattice.vectorsOfNorm`, defined for every lattice and
-every rational `n`. For a positive definite lattice every shell is finite, so its representation
+The shells are the sets {name}`TauCeti.IntegralLattice.vectorsOfNorm`, defined for every lattice and
+every rational $`n`. For a positive definite lattice every shell is finite, so its representation
 numbers are genuine counts; the representation number is defined for every lattice, and takes the
-value `0` on an infinite shell.
+value $`0` on an infinite shell.
 
-This file records the basic behaviour of these counts: the zero shell of an anisotropic lattice,
-in particular of a positive definite one, is `{0}`, so `r_L(0) = 1`; negative norms are not
-represented by a positive semidefinite lattice; in rank zero the zero shell is `{0}` and every
-other shell is empty, so `r_L(0) = 1` and `r_L(n) = 0` for `n ≠ 0`; and an isometry carries shells
-onto shells, so representation numbers are isometry invariants, and so is the sublattice spanned
-by a shell.
+This file records the basic behaviour of these counts: the zero shell of an anisotropic lattice, in
+particular of a positive definite one, is $`\{0\}`, so $`r_L(0) = 1`; negative norms are not
+represented by a positive semidefinite lattice; in rank zero the zero shell is $`\{0\}` and every
+other shell is empty, so $`r_L(0) = 1` and $`r_L(n) = 0` for $`n \ne 0`; and an isometry carries
+shells onto shells, so representation numbers are isometry invariants, and so is the sublattice
+spanned by a shell.
 
 Representation numbers are the counts that the theta series of a positive definite lattice
 expands; that identification is not made here.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.representationNumber`: the number `r_L(n)` of lattice vectors of
-  norm `n`.
-* `TauCeti.IntegralLattice.vectorsOfNorm_zero_of_anisotropic` and
-  `TauCeti.IntegralLattice.representationNumber_zero_of_anisotropic`: the zero shell of an
-  anisotropic lattice is `{0}`, so `r_L(0) = 1`.
-* `TauCeti.IntegralLattice.IsPosDef.representationNumber_eq_zero_iff`: for a positive definite
-  lattice, `r_L(n) = 0` exactly when the shell of norm `n` is empty.
-* `TauCeti.IntegralLattice.IsPosSemidef.vectorsOfNorm_eq_empty_of_neg`: a positive semidefinite
-  lattice represents no negative number.
-* `TauCeti.IntegralLattice.representationNumber_zero_of_subsingleton` and
-  `TauCeti.IntegralLattice.representationNumber_eq_zero_of_subsingleton`: in rank zero,
-  `r_L(0) = 1` and `r_L(n) = 0` for `n ≠ 0`.
-* `TauCeti.IntegralLattice.Isometry.carrierEquiv_image_vectorsOfNorm` and
-  `TauCeti.IntegralLattice.Isometry.representationNumber_eq`: isometries carry shells onto shells
-  and preserve representation numbers.
-* `TauCeti.IntegralLattice.Isometry.map_span_vectorsOfNorm` and
-  `TauCeti.IntegralLattice.Isometry.span_vectorsOfNorm_eq_top_iff`: isometries carry the span of a
-  shell onto the span of the corresponding shell, so whether a shell spans the lattice is an
-  isometry invariant.
-* `TauCeti.IntegralLattice.Isometry.index_span_vectorsOfNorm_eq`: the index of the span of a shell
-  is an isometry invariant.
+* {forward}`TauCeti.IntegralLattice.representationNumber`: the number $`r_L(n)` of lattice vectors
+  of norm $`n`.
+* {forward}`TauCeti.IntegralLattice.vectorsOfNorm_zero_of_anisotropic` and
+  {forward}`TauCeti.IntegralLattice.representationNumber_zero_of_anisotropic`: the zero shell of an
+  anisotropic lattice is $`\{0\}`, so $`r_L(0) = 1`.
+* {forward}`TauCeti.IntegralLattice.IsPosDef.representationNumber_eq_zero_iff`: for a positive
+  definite lattice, $`r_L(n) = 0` exactly when the shell of norm $`n` is empty.
+* {forward}`TauCeti.IntegralLattice.IsPosSemidef.vectorsOfNorm_eq_empty_of_neg`: a positive
+  semidefinite lattice represents no negative number.
+* {forward}`TauCeti.IntegralLattice.representationNumber_zero_of_subsingleton` and
+  {forward}`TauCeti.IntegralLattice.representationNumber_eq_zero_of_subsingleton`: in rank zero,
+  $`r_L(0) = 1` and $`r_L(n) = 0` for $`n \ne 0`.
+* {forward}`TauCeti.IntegralLattice.Isometry.carrierEquiv_image_vectorsOfNorm` and
+  {forward}`TauCeti.IntegralLattice.Isometry.representationNumber_eq`: isometries carry shells onto
+  shells and preserve representation numbers.
+* {forward}`TauCeti.IntegralLattice.Isometry.map_span_vectorsOfNorm` and
+  {forward}`TauCeti.IntegralLattice.Isometry.span_vectorsOfNorm_eq_top_iff`: isometries carry the
+  span of a shell onto the span of the corresponding shell, so whether a shell spans the lattice is
+  an isometry invariant.
+* {forward}`TauCeti.IntegralLattice.Isometry.index_span_vectorsOfNorm_eq`: the index of the span of
+  a shell is an isometry invariant.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 2, §2.3.
-* W. Ebeling, *Lattices and Codes*, Chapter 2.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 2, §2.3.
+* W. Ebeling, _Lattices and Codes_, Chapter 2.
 -/
 
 public section
@@ -74,9 +77,9 @@ variable {W : Type v} [AddCommGroup W] [Module ℚ W]
 
 namespace IntegralLattice
 
-/-- The representation number `r_L(n)` of an integral lattice: the number of lattice vectors of
-norm `n`. For a positive definite lattice every shell is finite, so this is a genuine count; on an
-infinite shell it is `0`. -/
+/-- The representation number $`r_L(n)` of an integral lattice: the number of lattice vectors of
+norm {lean}`n`. For a positive definite lattice every shell is finite, so this is a genuine count;
+on an infinite shell it is $`0`. -/
 noncomputable def representationNumber (L : IntegralLattice V) (n : ℚ) : ℕ :=
   (L.vectorsOfNorm n).ncard
 
@@ -90,7 +93,7 @@ theorem representationNumber_def (L : IntegralLattice V) (n : ℚ) :
 variable {L : IntegralLattice V}
 
 /-- The norm-zero shell of an anisotropic lattice consists of the zero vector alone. For a positive
-definite lattice `hL`, the hypothesis is `hL.anisotropic`. -/
+definite lattice {lean}`hL`, the hypothesis is the anisotropy that hL provides. -/
 theorem vectorsOfNorm_zero_of_anisotropic (hL : L.norm.Anisotropic) :
     L.vectorsOfNorm 0 = {0} := by
   ext x
@@ -101,13 +104,13 @@ theorem vectorsOfNorm_zero_of_anisotropic (hL : L.norm.Anisotropic) :
   · rintro rfl
     simp
 
-/-- An anisotropic lattice represents `0` exactly once: `r_L(0) = 1`. -/
+/-- An anisotropic lattice represents $`0` exactly once: $`r_L(0) = 1`. -/
 theorem representationNumber_zero_of_anisotropic (hL : L.norm.Anisotropic) :
     L.representationNumber 0 = 1 := by
   rw [representationNumber_def, vectorsOfNorm_zero_of_anisotropic hL, Set.ncard_singleton]
 
-/-- For a positive definite lattice, whose shells are finite, the representation number of `n`
-vanishes exactly when no lattice vector has norm `n`. -/
+/-- For a positive definite lattice, whose shells are finite, the representation number of {lean}`n`
+vanishes exactly when no lattice vector has norm {lean}`n`. -/
 theorem IsPosDef.representationNumber_eq_zero_iff (hL : L.IsPosDef) {n : ℚ} :
     L.representationNumber n = 0 ↔ L.vectorsOfNorm n = ∅ := by
   rw [representationNumber_def, Set.ncard_eq_zero (hL.finite_vectorsOfNorm n)]
@@ -126,7 +129,7 @@ theorem IsPosSemidef.representationNumber_eq_zero_of_neg (hL : L.IsPosSemidef) {
 
 /-! ## Shells in rank zero -/
 
-/-- In rank zero the norm-zero shell is `{0}`. -/
+/-- In rank zero the norm-zero shell is $`\{0\}`. -/
 @[simp]
 theorem vectorsOfNorm_zero_of_subsingleton [Subsingleton L] : L.vectorsOfNorm 0 = {0} := by
   ext x
@@ -146,13 +149,13 @@ theorem vectorsOfNorm_eq_empty_of_subsingleton [Subsingleton L] {n : ℚ} (hn : 
   rw [← hx, Subsingleton.elim x 0]
   simp
 
-/-- In rank zero `0` is represented exactly once: `r_L(0) = 1`. -/
+/-- In rank zero $`0` is represented exactly once: $`r_L(0) = 1`. -/
 @[simp]
 theorem representationNumber_zero_of_subsingleton [Subsingleton L] :
     L.representationNumber 0 = 1 := by
   rw [representationNumber_def, vectorsOfNorm_zero_of_subsingleton, Set.ncard_singleton]
 
-/-- In rank zero no nonzero number is represented: `r_L(n) = 0` for `n ≠ 0`. -/
+/-- In rank zero no nonzero number is represented: $`r_L(n) = 0` for $`n \ne 0`. -/
 @[simp]
 theorem representationNumber_eq_zero_of_subsingleton [Subsingleton L] {n : ℚ} (hn : n ≠ 0) :
     L.representationNumber n = 0 := by

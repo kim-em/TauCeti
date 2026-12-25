@@ -10,17 +10,20 @@ import TauCeti.Data.Int.Cast.Pi
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Representative
 import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 
+set_option doc.verso true
+
 /-!
 # The square of a two-section in the first ten-curve lattice
 
-For the first configuration of Schröer, *There is no Enriques surface over the integers*,
+For the first configuration of Schröer, _There is no Enriques surface over the integers_,
 §12, Proposition 12.2, a generating two-section of even square meets opposite forks of
-the affine `D₈` fibre. After exchanging tips its class is `C₈* + n R* + F*`, where `n`
-is its intersection with `R`. Its square is `2n`.
+the affine $`D_8` fibre. After exchanging tips its class is $`C_8^* + n R^* + F^*`, where $`n`
+is its intersection with $`R`. Its square is $`2n`.
 
-The discriminant class alone does not determine the square. We use the actual component
-pairings and transport the vector by the integral basis change of `exists_matrix_tipSwap`.
-The resulting square formula applies in the original numbering.
+The discriminant class alone does not determine the square. We use the actual component pairings and
+transport the vector by the integral basis change of
+{name (full := TauCeti.EnriquesTenCurve.exists_matrix_tipSwap)}`exists_matrix_tipSwap`. The
+resulting square formula applies in the original numbering.
 -/
 
 public section
@@ -36,9 +39,9 @@ theorem sum_marks_smul_componentVector :
   simp only [componentVector_def, marks_D_apply]
   decide +kernel
 
-/-- In the labelling where the two-section meets `C₀` and `C₈`, its only nonzero
-component pairing in the Gram basis is with `C₈`. Together with degree one against `F`
-this determines the vector up to the coefficient of `R*`. -/
+/-- In the labelling where the two-section meets $`C_0` and $`C_8`, its only nonzero
+component pairing in the Gram basis is with $`C_8`. Together with degree one against $`F`
+this determines the vector up to the coefficient of $`R^*`. -/
 theorem eq_firstDualVector_add_of_normalized_incidence {x : Fin 10 → ℚ}
     (hx : ∀ i : Fin 8, firstLattice.form x (Pi.single (i.castAdd 2) 1) =
       if i = 7 then 1 else 0)
@@ -57,7 +60,7 @@ theorem eq_firstDualVector_add_of_normalized_incidence {x : Fin 10 → ℚ}
   · intro j
     fin_cases j <;> norm_num [Pi.single_apply, hF]
 
-/-- The full square of `C₈* + n R* + F*` in the first lattice, using matrix (14). -/
+/-- The full square of $`C_8^* + n R^* + F^*` in the first lattice, using matrix (14). -/
 @[simp] theorem norm_firstDualVector_add_smul_add (n : ℚ) :
     firstLattice.norm (firstDualVector 7 + n • firstDualVector 8 + firstDualVector 9) =
       2 * n := by
@@ -117,9 +120,9 @@ private theorem exists_norm_eq_of_tipSwap (x : Fin 10 → ℚ) (l r : Bool) :
   · simpa [hF] using hpair (Pi.single 9 1)
   · rw [hpair, hc]
 
-/-- **The two-section square formula.** For any nonzero isotropic discriminant class in
+/-- *The two-section square formula.* For any nonzero isotropic discriminant class in
 the first lattice, a representative with nonnegative component pairings and half-fibre
-degree one has square twice its pairing with `R`. No choice of fork labelling is needed. -/
+degree one has square twice its pairing with $`R`. No choice of fork labelling is needed. -/
 theorem norm_eq_two_mul_form_of_incidence_firstLattice (x : firstLattice.dualCarrier)
     (hx : ∀ i, firstLattice.form x (fun j ↦ (componentVector i j : ℚ)) = a i)
     (hF : firstLattice.form x (Pi.single 9 1) = 1)
@@ -148,10 +151,10 @@ theorem norm_eq_two_mul_form_of_incidence_firstLattice (x : firstLattice.dualCar
   conv_lhs => rw [eq_firstDualVector_add_of_normalized_incidence hnorm (hF'.trans hF)]
   exact norm_firstDualVector_add_smul_add _
 
-/-- **Square formula modulo numerical equivalence.** Suppose ten classes have Gram matrix
-`N₁` for a symmetric integral pairing `B`. Let `x` represent a nonzero torsion class modulo
-their span and the radical of `B`. If `x` has even square, pairs to one with `F` and
-meets all nine components nonnegatively, its square is twice its intersection with `R`. -/
+/-- *Square formula modulo numerical equivalence.* Suppose ten classes have Gram matrix $`N_1` for a
+symmetric integral pairing {lean}`B`. Let {lean}`x` represent a nonzero torsion class modulo their
+span and the radical of {lean}`B`. If {lean}`x` has even square, pairs to one with $`F` and meets
+all nine components nonnegatively, its square is twice its intersection with $`R`. -/
 theorem apply_self_eq_two_mul_of_firstGram {M : Type*} [AddCommGroup M] [Module ℤ M]
     {B : LinearMap.BilinForm ℤ M} (hB : B.IsSymm)
     {b : Fin 10 → M} (hb : ∀ i j, B (b i) (b j) = firstGram i j)

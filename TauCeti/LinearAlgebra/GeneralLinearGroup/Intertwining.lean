@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Algebra.Group.Commute.Hom
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwiners of linear automorphisms
 
-A linear map `f : V →ₗ[K] W` **intertwines** automorphisms `a` of `V` and `b` of `W` when
-`f ∘ a = b ∘ f`. This is the heterogeneous form of `SemiconjBy`: source and target live in
-different modules, so the relation is not a statement inside one monoid and Mathlib's
-`SemiconjBy` API does not apply to it.
+A linear map $`f` from $`V` to $`W` over $`K` *intertwines* automorphisms $`a` of $`V` and $`b` of
+$`W` when $`f \circ a = b \circ f`. This is the heterogeneous form of {name}`SemiconjBy`: source and
+target live in different modules, so the relation is not a statement inside one monoid and Mathlib's
+{name}`SemiconjBy` API does not apply to it.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.commute_ofLinearEquiv_iff`: conversion from linear equivalences
-  to the general linear group preserves and reflects commutation.
-* `LinearMap.GeneralLinearGroup.comp_inv_eq_inv_comp_iff`: a linear map intertwines two
+* {forward}`LinearMap.GeneralLinearGroup.commute_ofLinearEquiv_iff`: conversion from linear
+  equivalences to the general linear group preserves and reflects commutation.
+* {forward}`LinearMap.GeneralLinearGroup.comp_inv_eq_inv_comp_iff`: a linear map intertwines two
   automorphisms if and only if it intertwines their inverses.
 -/
 
@@ -39,8 +42,8 @@ theorem commute_ofLinearEquiv_iff (f g : V ≃ₗ[K] V) :
     Commute (ofLinearEquiv f) (ofLinearEquiv g) ↔ Commute f g :=
   commute_map_iff (generalLinearEquiv K V).symm.injective
 
-/-- **Intertwining passes to inverses.** A linear map `f` intertwines the automorphisms `a⁻¹`
-and `b⁻¹` if and only if it intertwines `a` and `b`. -/
+/-- *Intertwining passes to inverses.* A linear map {lean}`f` intertwines the automorphisms
+$`a^{-1}` and $`b^{-1}` if and only if it intertwines {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem comp_inv_eq_inv_comp_iff {f : V →ₗ[K] W} {a : GeneralLinearGroup K V}
     {b : GeneralLinearGroup K W} : f ∘ₗ ↑a⁻¹ = ↑b⁻¹ ∘ₗ f ↔ f ∘ₗ a = b ∘ₗ f := by

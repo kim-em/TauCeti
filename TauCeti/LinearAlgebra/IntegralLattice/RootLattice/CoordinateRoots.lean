@@ -14,62 +14,71 @@ import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.CosetMinimum
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate root systems `Aₙ`, `Dₙ` and `E₈`
+# The coordinate root systems $`A_n`, $`D_n` and $`E_8`
 
 This file defines the three simply laced root systems as explicit sets of rational coordinate
 vectors with the standard dot product:
 
-* `TauCeti.rootsA n ⊆ ℚ^{n+1}`: the vectors `eᵢ - eⱼ`, `i ≠ j`;
-* `TauCeti.rootsD n ⊆ ℚⁿ`: the vectors `±eᵢ ± eⱼ`, `i ≠ j`;
-* `TauCeti.rootsE8 ⊆ ℚ⁸`: `rootsD 8` together with the vectors `½(±1, …, ±1)` with an even
-  number of minus signs.
+* {forward_lean (ns := TauCeti)}`rootsA n` $`\subseteq \mathbb{Q}^{n+1}`:
+  the vectors $`e_i - e_j`, $`i \ne j`;
+* {forward_lean (ns := TauCeti)}`rootsD n` $`\subseteq \mathbb{Q}^n`:
+  the vectors $`\pm e_i \pm e_j`, $`i \ne j`;
+* {forward}`TauCeti.rootsE8` $`\subseteq \mathbb{Q}^8`:
+  {forward_lean (ns := TauCeti)}`rootsD 8` together with the vectors
+  $`\tfrac{1}{2}(\pm 1, \ldots, \pm 1)` with an even number of minus signs.
 
-These are the coordinate models in which a graph with least eigenvalue at least `-2` is
-represented, by the theorem of Cameron, Goethals, Seidel and Shult; a representation in `rootsA n`
-or `rootsD n` is read off as a (generalized) line graph from the supports of the vectors.
+These are the coordinate models in which a graph with least eigenvalue at least $`-2` is
+represented, by the theorem of Cameron, Goethals, Seidel and Shult; a representation in
+{forward_lean (ns := TauCeti)}`rootsA n` or {forward_lean (ns := TauCeti)}`rootsD n` is read off as
+a (generalized) line graph from the supports of the vectors.
 
 Each set is identified with the norm-two vectors of the corresponding coordinate lattice: the
-zero-sum lattice `TauCeti.IntegralLattice.zeroSumLattice n` for `Aₙ`, the checkerboard lattice
-`TauCeti.IntegralLattice.checkerboardLattice n` for `Dₙ`, and the spinor glue lattice
-`TauCeti.IntegralLattice.checkerboardPlusLattice 8` for `E₈`. The proofs rest on the classification
-of the integral vectors of squared length two (`TauCeti.DynkinType.TypeDRoot`) and of the minimal
-vectors of the spinor coset of `D₈`
-(`TauCeti.IntegralLattice.sub_checkerboardSpinor_mem_and_form_self_eq_iff`). Since these lattices
-are isometric to the root lattices of types `Aₙ` and `E₈`, the counts `|Aₙ| = n (n + 1)` and
-`|E₈| = 240` are their representation numbers of `2`; the count `|Dₙ| = 2 n (n - 1)` holds in every
-rank, including the degenerate ranks `n ≤ 3`.
+zero-sum lattice {forward_lean}`TauCeti.IntegralLattice.zeroSumLattice n` for $`A_n`, the
+checkerboard lattice {forward_lean}`TauCeti.IntegralLattice.checkerboardLattice n` for $`D_n`, and
+the spinor glue lattice {lean}`TauCeti.IntegralLattice.checkerboardPlusLattice 8` for $`E_8`. The
+proofs rest on the classification of the integral vectors of squared length two
+({name}`TauCeti.DynkinType.TypeDRoot`) and of the minimal vectors of the spinor coset of $`D_8`
+({name}`TauCeti.IntegralLattice.sub_checkerboardSpinor_mem_and_form_self_eq_iff`). Since these
+lattices are isometric to the root lattices of types $`A_n` and $`E_8`, the counts
+$`|A_n| = n (n + 1)` and $`|E_8| = 240` are their representation numbers of $`2`; the count
+$`|D_n| = 2 n (n - 1)` holds in every rank, including the degenerate ranks $`n \le 3`.
 
-The sets are closed under negation and under the reflections `v ↦ v - (v ⬝ᵥ r) • r` in their own
-elements, and two of their vectors that are neither equal nor opposite have dot product `-1`, `0`
-or `1`.
+The sets are closed under negation and under the reflections $`v \mapsto v - (v \cdot r) r` in their
+own elements, and two of their vectors that are neither equal nor opposite have dot product $`-1`,
+$`0` or $`1`.
 
 ## Main declarations
 
-* `TauCeti.rootsA`, `TauCeti.rootsD`, `TauCeti.rootsE8`: the coordinate root systems.
-* `TauCeti.mem_rootsD_iff`: `Dₙ` consists of the integral vectors of squared length two.
-* `TauCeti.mem_rootsA_iff_mem_rootsD`: `Aₙ` consists of the vectors of `Dₙ₊₁` with coordinate sum
-  zero.
-* `TauCeti.mem_rootsE8_iff`: `E₈` consists of the vectors of `D₈⁺` of squared length two.
-* `TauCeti.image_vectorsOfNorm_two_zeroSumLattice`,
-  `TauCeti.image_vectorsOfNorm_two_checkerboardLattice`,
-  `TauCeti.image_vectorsOfNorm_two_checkerboardPlusLattice`: the norm-two vectors of the coordinate
-  lattices are exactly the three sets.
-* `TauCeti.ncard_rootsA`, `TauCeti.ncard_rootsD`, `TauCeti.ncard_rootsE8`: the root counts
-  `n (n + 1)`, `2 n (n - 1)` and `240`.
-* `TauCeti.sub_smul_mem_rootsA`, `TauCeti.sub_smul_mem_rootsD`, `TauCeti.sub_smul_mem_rootsE8`:
-  closure under reflections.
-* `TauCeti.dotProduct_mem_neg_one_zero_one_of_mem_rootsA` and its `D`, `E₈` analogues: the dot
-  products of distinct non-opposite roots.
+* {forward}`TauCeti.rootsA`, {forward}`TauCeti.rootsD`, {forward}`TauCeti.rootsE8`: the coordinate
+  root systems.
+* {forward}`TauCeti.mem_rootsD_iff`: $`D_n` consists of the integral vectors of squared length two.
+* {forward}`TauCeti.mem_rootsA_iff_mem_rootsD`: $`A_n` consists of the vectors of $`D_{n+1}` with
+  coordinate sum zero.
+* {forward}`TauCeti.mem_rootsE8_iff`: $`E_8` consists of the vectors of $`D_8^+` of squared length
+  two.
+* {forward}`TauCeti.image_vectorsOfNorm_two_zeroSumLattice`,
+  {forward}`TauCeti.image_vectorsOfNorm_two_checkerboardLattice`,
+  {forward}`TauCeti.image_vectorsOfNorm_two_checkerboardPlusLattice`: the norm-two vectors of the
+  coordinate lattices are exactly the three sets.
+* {forward}`TauCeti.ncard_rootsA`, {forward}`TauCeti.ncard_rootsD`,
+  {forward}`TauCeti.ncard_rootsE8`: the root counts $`n(n + 1)`, $`2n(n - 1)` and $`240`.
+* {forward}`TauCeti.sub_smul_mem_rootsA`, {forward}`TauCeti.sub_smul_mem_rootsD`,
+  {forward}`TauCeti.sub_smul_mem_rootsE8`: closure under reflections.
+* {forward}`TauCeti.dotProduct_mem_neg_one_zero_one_of_mem_rootsA` and its $`D`, $`E_8` analogues:
+  the dot products of distinct non-opposite roots.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §8.3.3,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §8.3.3,
   pp. 109–110.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4,
   §§6.1, 7.1 and 8.1.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   Cambridge University Press, 2010, §3.4.
 -/
 
@@ -81,9 +90,9 @@ namespace TauCeti
 
 open IntegralLattice
 
-/-! ## The root system `Dₙ` -/
+/-! ## The root system $`D_n` -/
 
-/-- The coordinate root system `Dₙ = {±eᵢ ± eⱼ : i ≠ j}` in `ℚⁿ`. -/
+/-- The coordinate root system $`D_n = \{\pm e_i \pm e_j : i \ne j\}` in $`\mathbb{Q}^n`. -/
 def rootsD (n : ℕ) : Set (Fin n → ℚ) :=
   {v | ∃ i j, i ≠ j ∧ ∃ s t : ℚ, (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧
     v = Pi.single i s + Pi.single j t}
@@ -92,13 +101,13 @@ section D
 
 variable {n : ℕ} {v w r : Fin n → ℚ}
 
-/-- Membership in `Dₙ`, unfolded. -/
+/-- Membership in $`D_n`, unfolded. -/
 theorem mem_rootsD :
     v ∈ rootsD n ↔ ∃ i j, i ≠ j ∧ ∃ s t : ℚ, (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧
       v = Pi.single i s + Pi.single j t :=
   Iff.rfl
 
-/-- **`Dₙ` is the set of integral vectors of squared length two**, cast to `ℚⁿ`. -/
+/-- *$`D_n` is the set of integral vectors of squared length two*, cast to $`\mathbb{Q}^n`. -/
 theorem rootsD_eq_range :
     rootsD n = Set.range fun x : DynkinType.TypeDRoot n ↦ fun i ↦ (x.val i : ℚ) := by
   ext v
@@ -123,7 +132,7 @@ theorem rootsD_eq_range :
         refine ⟨i, j, hij, -1, -1, .inr rfl, .inr rfl, funext fun k ↦ ?_⟩] <;>
       rcases eq_or_ne k i with rfl | hki <;> rcases eq_or_ne k j with rfl | hkj <;> simp_all
 
-/-- **`Dₙ` consists of the integral vectors of squared length two.** -/
+/-- *$`D_n` consists of the integral vectors of squared length two.* -/
 theorem mem_rootsD_iff : v ∈ rootsD n ↔ (∀ i, ∃ z : ℤ, v i = z) ∧ v ⬝ᵥ v = 2 := by
   rw [rootsD_eq_range]
   constructor
@@ -136,18 +145,18 @@ theorem mem_rootsD_iff : v ∈ rootsD n ↔ (∀ i, ∃ z : ℤ, v i = z) ∧ v 
     rw [intCast_dotProduct] at hv
     exact ⟨⟨z, by exact_mod_cast hv⟩, rfl⟩
 
-/-- Every vector of `Dₙ` has squared length two. -/
+/-- Every vector of $`D_n` has squared length two. -/
 theorem dotProduct_self_of_mem_rootsD (hv : v ∈ rootsD n) : v ⬝ᵥ v = 2 :=
   (mem_rootsD_iff.mp hv).2
 
-/-- `Dₙ` is closed under negation. -/
+/-- $`D_n` is closed under negation. -/
 @[simp]
 theorem neg_mem_rootsD : -v ∈ rootsD n ↔ v ∈ rootsD n := by
   simp only [mem_rootsD_iff, Pi.neg_apply, neg_dotProduct, dotProduct_neg, neg_neg]
   refine and_congr_left' (forall_congr' fun i ↦
     ⟨fun ⟨z, hz⟩ ↦ ⟨-z, by rw [Int.cast_neg, ← hz, neg_neg]⟩, fun ⟨z, hz⟩ ↦ ⟨-z, by simp [hz]⟩⟩)
 
-/-- The dot product of two vectors of `Dₙ` is an integer. -/
+/-- The dot product of two vectors of $`D_n` is an integer. -/
 theorem exists_dotProduct_eq_intCast_of_mem_rootsD (hv : v ∈ rootsD n) (hw : w ∈ rootsD n) :
     ∃ z : ℤ, v ⬝ᵥ w = z := by
   choose a ha using (mem_rootsD_iff.mp hv).1
@@ -156,7 +165,8 @@ theorem exists_dotProduct_eq_intCast_of_mem_rootsD (hv : v ∈ rootsD n) (hw : w
   obtain rfl : w = fun i ↦ (b i : ℚ) := funext hb
   exact ⟨a ⬝ᵥ b, intCast_dotProduct a b⟩
 
-/-- **`Dₙ` is closed under the reflection `v ↦ v - (v ⬝ᵥ r) • r` in each of its vectors.** -/
+/-- *$`D_n` is closed under the reflection $`v \mapsto v - (v \cdot r) r` in each of its vectors.*
+-/
 theorem sub_smul_mem_rootsD (hv : v ∈ rootsD n) (hr : r ∈ rootsD n) :
     v - (v ⬝ᵥ r) • r ∈ rootsD n := by
   rw [rootsD_eq_range] at hv hr ⊢
@@ -165,14 +175,15 @@ theorem sub_smul_mem_rootsD (hv : v ∈ rootsD n) (hr : r ∈ rootsD n) :
   exact ⟨DynkinType.typeDRootReflection y x, funext fun i ↦ by
     simp [DynkinType.typeDRootReflection_val, intCast_dotProduct]⟩
 
-/-- Two vectors of `Dₙ` that are neither equal nor opposite have dot product `-1`, `0` or `1`. -/
+/-- Two vectors of $`D_n` that are neither equal nor opposite have dot product $`-1`, $`0` or $`1`.
+-/
 theorem dotProduct_mem_neg_one_zero_one_of_mem_rootsD (hv : v ∈ rootsD n) (hw : w ∈ rootsD n)
     (hne : v ≠ w) (hneg : v ≠ -w) : v ⬝ᵥ w ∈ ({-1, 0, 1} : Set ℚ) :=
   dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two (dotProduct_self_of_mem_rootsD hv)
     (dotProduct_self_of_mem_rootsD hw) (exists_dotProduct_eq_intCast_of_mem_rootsD hv hw) hne hneg
 
-/-- **The coordinate model of `Dₙ`**: the norm-two vectors of the checkerboard lattice are exactly
-the vectors of `Dₙ`. -/
+/-- *The coordinate model of $`D_n`*: the norm-two vectors of the checkerboard lattice are exactly
+the vectors of $`D_n`. -/
 theorem image_vectorsOfNorm_two_checkerboardLattice :
     (↑) '' (checkerboardLattice n).vectorsOfNorm 2 = rootsD n := by
   ext v
@@ -190,7 +201,7 @@ theorem image_vectorsOfNorm_two_checkerboardLattice :
     obtain ⟨m, hm⟩ := DynkinType.even_sum_typeDRoot x
     exact ⟨m, by rw [← Int.cast_sum, hm]; push_cast; ring⟩
 
-/-- **There are `2 n (n - 1)` vectors in `Dₙ`.** -/
+/-- *There are $`2n(n - 1)` vectors in $`D_n`.* -/
 theorem ncard_rootsD : (rootsD n).ncard = 2 * n * (n - 1) := by
   rw [rootsD_eq_range, Set.ncard_range_of_injective, DynkinType.natCard_typeDRoot]
   intro x y h
@@ -199,16 +210,16 @@ theorem ncard_rootsD : (rootsD n).ncard = 2 * n * (n - 1) := by
   simp only at hi
   exact_mod_cast hi
 
-/-- `Dₙ` is finite. -/
+/-- $`D_n` is finite. -/
 theorem finite_rootsD : (rootsD n).Finite := by
   rw [rootsD_eq_range]
   exact Set.finite_range _
 
 end D
 
-/-! ## The root system `Aₙ` -/
+/-! ## The root system $`A_n` -/
 
-/-- The coordinate root system `Aₙ = {eᵢ - eⱼ : i ≠ j}` in `ℚ^{n+1}`. -/
+/-- The coordinate root system $`A_n = \{e_i - e_j : i \ne j\}` in $`\mathbb{Q}^{n+1}`. -/
 def rootsA (n : ℕ) : Set (Fin (n + 1) → ℚ) :=
   {v | ∃ i j, i ≠ j ∧ v = Pi.single i 1 - Pi.single j 1}
 
@@ -216,11 +227,11 @@ section A
 
 variable {n : ℕ} {v w r : Fin (n + 1) → ℚ}
 
-/-- Membership in `Aₙ`, unfolded. -/
+/-- Membership in $`A_n`, unfolded. -/
 theorem mem_rootsA : v ∈ rootsA n ↔ ∃ i j, i ≠ j ∧ v = Pi.single i 1 - Pi.single j 1 :=
   Iff.rfl
 
-/-- **`Aₙ` consists of the vectors of `Dₙ₊₁` with coordinate sum zero.** -/
+/-- *$`A_n` consists of the vectors of $`D_{n+1}` with coordinate sum zero.* -/
 theorem mem_rootsA_iff_mem_rootsD : v ∈ rootsA n ↔ v ∈ rootsD (n + 1) ∧ ∑ i, v i = 0 := by
   constructor
   · rintro ⟨i, j, hij, rfl⟩
@@ -235,34 +246,36 @@ theorem mem_rootsA_iff_mem_rootsD : v ∈ rootsA n ↔ v ∈ rootsD (n + 1) ∧ 
     · exact ⟨j, i, hij.symm, by rw [Pi.single_neg]; abel⟩
     · norm_num at hsum
 
-/-- `Aₙ ⊆ Dₙ₊₁`. -/
+/-- $`A_n \subseteq D_{n+1}`. -/
 theorem rootsA_subset_rootsD : rootsA n ⊆ rootsD (n + 1) :=
   fun _ hv ↦ (mem_rootsA_iff_mem_rootsD.mp hv).1
 
-/-- Every vector of `Aₙ` has squared length two. -/
+/-- Every vector of $`A_n` has squared length two. -/
 theorem dotProduct_self_of_mem_rootsA (hv : v ∈ rootsA n) : v ⬝ᵥ v = 2 :=
   dotProduct_self_of_mem_rootsD (rootsA_subset_rootsD hv)
 
-/-- `Aₙ` is closed under negation. -/
+/-- $`A_n` is closed under negation. -/
 @[simp]
 theorem neg_mem_rootsA : -v ∈ rootsA n ↔ v ∈ rootsA n := by
   simp [mem_rootsA_iff_mem_rootsD, Finset.sum_neg_distrib]
 
-/-- **`Aₙ` is closed under the reflection `v ↦ v - (v ⬝ᵥ r) • r` in each of its vectors.** -/
+/-- *$`A_n` is closed under the reflection $`v \mapsto v - (v \cdot r) r` in each of its vectors.*
+-/
 theorem sub_smul_mem_rootsA (hv : v ∈ rootsA n) (hr : r ∈ rootsA n) :
     v - (v ⬝ᵥ r) • r ∈ rootsA n := by
   rw [mem_rootsA_iff_mem_rootsD] at hv hr ⊢
   refine ⟨sub_smul_mem_rootsD hv.1 hr.1, ?_⟩
   simp [Finset.sum_sub_distrib, ← Finset.mul_sum, hv.2, hr.2]
 
-/-- Two vectors of `Aₙ` that are neither equal nor opposite have dot product `-1`, `0` or `1`. -/
+/-- Two vectors of $`A_n` that are neither equal nor opposite have dot product $`-1`, $`0` or $`1`.
+-/
 theorem dotProduct_mem_neg_one_zero_one_of_mem_rootsA (hv : v ∈ rootsA n) (hw : w ∈ rootsA n)
     (hne : v ≠ w) (hneg : v ≠ -w) : v ⬝ᵥ w ∈ ({-1, 0, 1} : Set ℚ) :=
   dotProduct_mem_neg_one_zero_one_of_mem_rootsD (rootsA_subset_rootsD hv)
     (rootsA_subset_rootsD hw) hne hneg
 
-/-- **The coordinate model of `Aₙ`**: the norm-two vectors of the zero-sum lattice are exactly the
-vectors of `Aₙ`. -/
+/-- *The coordinate model of $`A_n`*: the norm-two vectors of the zero-sum lattice are exactly the
+vectors of $`A_n`. -/
 theorem image_vectorsOfNorm_two_zeroSumLattice :
     (fun x : zeroSumLattice n ↦ ((x : singleParityCheckCode ℚ (Fin (n + 1))) :
       Fin (n + 1) → ℚ)) '' (zeroSumLattice n).vectorsOfNorm 2 = rootsA n := by
@@ -280,24 +293,24 @@ theorem image_vectorsOfNorm_two_zeroSumLattice :
     rw [mem_vectorsOfNorm, norm_apply, zeroSumLattice_form, zeroSumForm_apply]
     exact hnorm
 
-/-- **There are `n (n + 1)` vectors in `Aₙ`**, the representation number of `2` of the root
-lattice of type `Aₙ`. -/
+/-- *There are $`n(n + 1)` vectors in $`A_n`*, the representation number of $`2` of the root
+lattice of type $`A_n`. -/
 theorem ncard_rootsA : (rootsA n).ncard = n * (n + 1) := by
   rw [← image_vectorsOfNorm_two_zeroSumLattice,
     Set.ncard_image_of_injective _ fun _ _ h ↦ Subtype.val_injective (Subtype.val_injective h),
     ← representationNumber_def, ← (typeAIsometryZeroSumLattice n).representationNumber_eq,
     representationNumber_typeARootLattice_two]
 
-/-- `Aₙ` is finite. -/
+/-- $`A_n` is finite. -/
 theorem finite_rootsA : (rootsA n).Finite :=
   finite_rootsD.subset rootsA_subset_rootsD
 
 end A
 
-/-! ## The root system `E₈` -/
+/-! ## The root system $`E_8` -/
 
-/-- The coordinate root system `E₈`: `D₈` together with the vectors `½(±1, …, ±1)` with an even
-number of minus signs. -/
+/-- The coordinate root system $`E_8`: $`D_8` together with the vectors
+$`\tfrac{1}{2}(\pm 1, \ldots, \pm 1)` with an even number of minus signs. -/
 def rootsE8 : Set (Fin 8 → ℚ) :=
   rootsD 8 ∪ {v | (∀ i, v i = 1 / 2 ∨ v i = -(1 / 2)) ∧ Even #{i | v i = -(1 / 2)}}
 
@@ -305,17 +318,17 @@ section E8
 
 variable {v w r : Fin 8 → ℚ}
 
-/-- Membership in `E₈`, unfolded. -/
+/-- Membership in $`E_8`, unfolded. -/
 theorem mem_rootsE8 :
     v ∈ rootsE8 ↔
       v ∈ rootsD 8 ∨ (∀ i, v i = 1 / 2 ∨ v i = -(1 / 2)) ∧ Even #{i | v i = -(1 / 2)} :=
   Iff.rfl
 
-/-- `D₈ ⊆ E₈`. -/
+/-- $`D_8 \subseteq E_8`. -/
 theorem rootsD_subset_rootsE8 : rootsD 8 ⊆ rootsE8 :=
   Set.subset_union_left
 
-/-- **`E₈` consists of the vectors of squared length two of the spinor glue lattice `D₈⁺`.** -/
+/-- *$`E_8` consists of the vectors of squared length two of the spinor glue lattice $`D_8^+`.* -/
 theorem mem_rootsE8_iff :
     v ∈ rootsE8 ↔ v ∈ (checkerboardPlusLattice 8 (by decide)).carrier ∧ v ⬝ᵥ v = 2 := by
   have hD : v ∈ rootsD 8 ↔ v ∈ checkerboardCarrier 8 ∧ ∑ i, v i * v i = 2 := by
@@ -328,16 +341,16 @@ theorem mem_rootsE8_iff :
     checkerboardLattice_carrier, hD, ← hS, dotProduct]
   tauto
 
-/-- Every vector of `E₈` has squared length two. -/
+/-- Every vector of $`E_8` has squared length two. -/
 theorem dotProduct_self_of_mem_rootsE8 (hv : v ∈ rootsE8) : v ⬝ᵥ v = 2 :=
   (mem_rootsE8_iff.mp hv).2
 
-/-- `E₈` is closed under negation. -/
+/-- $`E_8` is closed under negation. -/
 @[simp]
 theorem neg_mem_rootsE8 : -v ∈ rootsE8 ↔ v ∈ rootsE8 := by
   simp [mem_rootsE8_iff]
 
-/-- The dot product of two vectors of `E₈` is an integer, `D₈⁺` being an integral lattice. -/
+/-- The dot product of two vectors of $`E_8` is an integer, $`D_8^+` being an integral lattice. -/
 theorem exists_dotProduct_eq_intCast_of_mem_rootsE8 (hv : v ∈ rootsE8) (hw : w ∈ rootsE8) :
     ∃ z : ℤ, v ⬝ᵥ w = z := by
   obtain ⟨z, hz⟩ := Submodule.mem_one.mp <| (checkerboardPlusLattice 8 (by decide)).form_mem_one
@@ -346,7 +359,8 @@ theorem exists_dotProduct_eq_intCast_of_mem_rootsE8 (hv : v ∈ rootsE8) (hw : w
   rw [checkerboardPlusLattice_form, checkerboardLattice_form_apply] at hz
   exact hz.symm
 
-/-- **`E₈` is closed under the reflection `v ↦ v - (v ⬝ᵥ r) • r` in each of its vectors.** -/
+/-- *$`E_8` is closed under the reflection $`v \mapsto v - (v \cdot r) r` in each of its vectors.*
+-/
 theorem sub_smul_mem_rootsE8 (hv : v ∈ rootsE8) (hr : r ∈ rootsE8) :
     v - (v ⬝ᵥ r) • r ∈ rootsE8 := by
   obtain ⟨c, hc⟩ := exists_dotProduct_eq_intCast_of_mem_rootsE8 hv hr
@@ -356,15 +370,16 @@ theorem sub_smul_mem_rootsE8 (hv : v ∈ rootsE8) (hr : r ∈ rootsE8) :
     exact sub_mem hv.1 (Submodule.smul_mem _ c hr.1)
   · exact (reflect_dotProduct_self hr.2 v).trans hv.2
 
-/-- Two vectors of `E₈` that are neither equal nor opposite have dot product `-1`, `0` or `1`. -/
+/-- Two vectors of $`E_8` that are neither equal nor opposite have dot product $`-1`, $`0` or $`1`.
+-/
 theorem dotProduct_mem_neg_one_zero_one_of_mem_rootsE8 (hv : v ∈ rootsE8) (hw : w ∈ rootsE8)
     (hne : v ≠ w) (hneg : v ≠ -w) : v ⬝ᵥ w ∈ ({-1, 0, 1} : Set ℚ) :=
   dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two (dotProduct_self_of_mem_rootsE8 hv)
     (dotProduct_self_of_mem_rootsE8 hw) (exists_dotProduct_eq_intCast_of_mem_rootsE8 hv hw) hne
     hneg
 
-/-- **The coordinate model of `E₈`**: the norm-two vectors of the spinor glue lattice `D₈⁺` are
-exactly the vectors of `E₈`. -/
+/-- *The coordinate model of $`E_8`*: the norm-two vectors of the spinor glue lattice $`D_8^+` are
+exactly the vectors of $`E_8`. -/
 theorem image_vectorsOfNorm_two_checkerboardPlusLattice :
     (↑) '' (checkerboardPlusLattice 8 (by decide)).vectorsOfNorm 2 = rootsE8 := by
   ext v
@@ -372,14 +387,14 @@ theorem image_vectorsOfNorm_two_checkerboardPlusLattice :
     checkerboardLattice_form_apply, Subtype.exists, exists_and_right, exists_eq_right,
     mem_rootsE8_iff, exists_prop, dotProduct]
 
-/-- **There are `240` vectors in `E₈`**, the representation number of `2` of the root lattice of
-type `E₈`. -/
+/-- *There are $`240` vectors in $`E_8`*, the representation number of $`2` of the root lattice of
+type $`E_8`. -/
 theorem ncard_rootsE8 : rootsE8.ncard = 240 := by
   rw [← image_vectorsOfNorm_two_checkerboardPlusLattice,
     Set.ncard_image_of_injective _ Subtype.val_injective, ← representationNumber_def,
     ← typeE₈IsometryD8Plus.representationNumber_eq, representationNumber_typeE₈RootLattice_two]
 
-/-- `E₈` is finite. -/
+/-- $`E_8` is finite. -/
 theorem finite_rootsE8 : rootsE8.Finite := by
   rw [← image_vectorsOfNorm_two_checkerboardPlusLattice]
   exact ((isPosDef_checkerboardPlusLattice 8 (by decide)).finite_vectorsOfNorm 2).image _

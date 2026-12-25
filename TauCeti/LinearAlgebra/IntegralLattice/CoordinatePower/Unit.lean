@@ -10,12 +10,14 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.IntegralLattice.Unit
 
+set_option doc.verso true
+
 /-!
 # Coordinate powers of the rank-one root lattice
 
-The coordinate power of `A₁` over a finite index type has the same integral carrier as the
+The coordinate power of $`A_1` over a finite index type has the same integral carrier as the
 standard unit lattice, with twice its dot-product form. The resulting lattice equality also
-covers the empty index type and identifies orthogonal sums of copies of `A₁` with scaled
+covers the empty index type and identifies orthogonal sums of copies of $`A_1` with scaled
 standard coordinates.
 -/
 
@@ -23,7 +25,7 @@ public section
 
 namespace TauCeti.IntegralLattice
 
-/-- An orthogonal sum of copies of `A₁` is the standard integer-coordinate lattice with
+/-- An orthogonal sum of copies of $`A_1` is the standard integer-coordinate lattice with
 its form scaled by two. -/
 theorem coordinatePower_a1_eq_smul_unitLattice (ι : Type*) [Fintype ι] :
     a1.coordinatePower ι = (2 : ℤ) • unitLattice ι := by

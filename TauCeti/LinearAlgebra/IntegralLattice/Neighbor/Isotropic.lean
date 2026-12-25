@@ -13,46 +13,54 @@ import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 
 import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kneser neighbors from isotropic vectors
 
-Let `L` be an integral lattice, `p` a positive integer and `v ∈ L` a vector whose norm is
-divisible by `p²`. Keep the vectors of `L` whose pairing with `v` is divisible by `p`, and adjoin
-`v / p`. The result `L.neighbor p v` is again an integral lattice on the same rational quadratic
-space. The kept vectors are exactly `L ∩ L.neighbor p v`; when some lattice vector pairs with `v`
-coprimely to `p`, they have index `p` in both lattices, so `L.neighbor p v` is a Kneser
-`p`-neighbor of `L`. It is even when `L` is even and the norm of `v` is divisible by `2p²`.
+Let $`L` be an integral lattice, $`p` a positive integer and $`v \in L` a vector whose norm is
+divisible by $`p^2`. Keep the vectors of $`L` whose pairing with $`v` is divisible by $`p`, and
+adjoin $`v / p`. The result {forward}`TauCeti.IntegralLattice.neighbor` of $`L`, $`p` and $`v` is
+again an integral lattice on the same rational quadratic space. The kept vectors are exactly
+$`L \cap \operatorname{neighbor}(L, p, v)`; when some lattice vector pairs with $`v` coprimely to
+$`p`, they have index $`p` in both lattices, so {forward}`TauCeti.IntegralLattice.neighbor` of $`L`,
+$`p` and $`v` is a Kneser $`p`-neighbor of $`L`. It is even when $`L` is even and the norm of $`v`
+is divisible by $`2p^2`.
 
-A vector which is only isotropic modulo an odd `p` can be corrected: if `w ∈ L` pairs with `v`
-coprimely to `p`, then adding a suitable multiple of `p w` to `v` makes the norm divisible by
-`p²` without changing the kept vectors. So every vector of `L` that is isotropic modulo an odd `p`
-and pairs coprimely to `p` with some lattice vector produces a `p`-neighbor of `L`.
+A vector which is only isotropic modulo an odd $`p` can be corrected: if $`w \in L` pairs with $`v`
+coprimely to $`p`, then adding a suitable multiple of $`p w` to $`v` makes the norm divisible by
+$`p^2` without changing the kept vectors. So every vector of $`L` that is isotropic modulo an odd
+$`p` and pairs coprimely to $`p` with some lattice vector produces a $`p`-neighbor of $`L`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.neighborKernel`: the vectors of `L` whose pairing with `v` lies in
-  `pℤ`.
-* `TauCeti.IntegralLattice.neighbor`: the lattice spanned by `neighborKernel` and `v / p`.
+* {forward}`TauCeti.IntegralLattice.neighborKernel`: the vectors of $`L` whose pairing with $`v`
+  lies in $`p\mathbb{Z}`.
+* {forward}`TauCeti.IntegralLattice.neighbor`: the lattice spanned by
+  {forward (full := TauCeti.IntegralLattice.neighborKernel)}`neighborKernel` and $`v / p`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.isNeighbor_neighbor`: `L.neighbor p v` is a `p`-neighbor of `L` when
-  `p²` divides the norm of `v` and some `w ∈ L` pairs with `v` coprimely to `p`.
-* `TauCeti.IntegralLattice.isEven_neighbor`: the neighbor of an even lattice is even when the
-  norm of `v` is divisible by `2p²`.
-* `TauCeti.IntegralLattice.exists_dvd_integralNorm_add_smul`: for odd `p`, a vector isotropic
-  modulo `p` and pairing coprimely to `p` with some `w ∈ L` lifts to one isotropic modulo `p²`.
-* `TauCeti.IntegralLattice.exists_isNeighbor_of_dvd_integralNorm`: for odd `p`, a vector isotropic
-  modulo `p` and pairing coprimely to `p` with some `w ∈ L` gives a `p`-neighbor meeting `L` in
-  `neighborKernel`.
-* `TauCeti.IntegralLattice.exists_isNeighbor_of_not_dvd_discriminant`: for an odd prime `p ∤ det L`,
-  every `v ∈ L ∖ p L` isotropic modulo `p` gives a `p`-neighbor.
+* {forward}`TauCeti.IntegralLattice.isNeighbor_neighbor`:
+  {forward}`TauCeti.IntegralLattice.neighbor` of $`L`, $`p` and $`v` is a $`p`-neighbor of $`L` when
+  $`p^2` divides the norm of $`v` and some $`w \in L` pairs with $`v` coprimely to $`p`.
+* {forward}`TauCeti.IntegralLattice.isEven_neighbor`: the neighbor of an even lattice is even when
+  the norm of $`v` is divisible by $`2p^2`.
+* {forward}`TauCeti.IntegralLattice.exists_dvd_integralNorm_add_smul`: for odd $`p`, a vector
+  isotropic modulo $`p` and pairing coprimely to $`p` with some $`w \in L` lifts to one isotropic
+  modulo $`p^2`.
+* {forward}`TauCeti.IntegralLattice.exists_isNeighbor_of_dvd_integralNorm`: for odd $`p`, a vector
+  isotropic modulo $`p` and pairing coprimely to $`p` with some $`w \in L` gives a $`p`-neighbor
+  meeting $`L` in {forward (full := TauCeti.IntegralLattice.neighborKernel)}`neighborKernel`.
+* {forward}`TauCeti.IntegralLattice.exists_isNeighbor_of_not_dvd_discriminant`: for an odd prime
+  $`p \nmid \det L`, every $`v \in L \setminus p L` isotropic modulo $`p` gives a $`p`-neighbor.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241--250.
-* J. Voight, *Kneser's method of neighbors*, arXiv:2308.11566, §3.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241--250.
+* J. Voight, _Kneser's method of neighbors_, arXiv:2308.11566, §3.
 -/
 
 public section
@@ -61,22 +69,23 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V) (p : ℕ)
 
-/-- Pairing with `v`, reduced modulo `p`, as an additive character of the lattice. -/
+/-- Pairing with {lean}`v`, reduced modulo {lean}`p`, as an additive character of the lattice. -/
 noncomputable def neighborCharacter (v : L) : L →ₗ[ℤ] ZMod p :=
   (Int.castAddHom (ZMod p)).toIntLinearMap.comp (L.integralForm v)
 
-/-- The neighbor character is the pairing with `v` modulo `p`. -/
+/-- The neighbor character is the pairing with {lean}`v` modulo {lean}`p`. -/
 @[simp]
 theorem neighborCharacter_apply (v x : L) :
     L.neighborCharacter p v x = (L.integralForm v x : ZMod p) :=
   (rfl)
 
-/-- The vectors of `L` whose pairing with `v` is divisible by `p`, as a submodule of the ambient
-space. -/
+/-- The vectors of {lean}`L` whose pairing with {lean}`v` is divisible by {lean}`p`, as a submodule
+of the ambient space. -/
 noncomputable def neighborKernel (v : L) : Submodule ℤ V :=
   (LinearMap.ker (L.neighborCharacter p v)).map L.carrier.subtype
 
-/-- A lattice vector lies in the neighbor kernel exactly when `p` divides its pairing with `v`. -/
+/-- A lattice vector lies in the neighbor kernel exactly when {lean}`p` divides its pairing with
+{lean}`v`. -/
 @[simp]
 theorem coe_mem_neighborKernel_iff (v x : L) :
     (x : V) ∈ L.neighborKernel p v ↔ (p : ℤ) ∣ L.integralForm v x := by
@@ -88,8 +97,8 @@ theorem neighborKernel_le (v : L) : L.neighborKernel p v ≤ L.carrier := by
   rintro _ ⟨y, -, rfl⟩
   exact y.property
 
-/-- **Membership in the neighbor kernel**: its vectors are the lattice vectors whose pairing with
-`v` is divisible by `p`. -/
+/-- *Membership in the neighbor kernel*: its vectors are the lattice vectors whose pairing with
+{lean}`v` is divisible by {lean}`p`. -/
 theorem mem_neighborKernel_iff (v : L) (x : V) :
     x ∈ L.neighborKernel p v ↔ ∃ y : L, (y : V) = x ∧ (p : ℤ) ∣ L.integralForm v y := by
   constructor
@@ -99,31 +108,33 @@ theorem mem_neighborKernel_iff (v : L) (x : V) :
   · rintro ⟨y, rfl, hy⟩
     exact (L.coe_mem_neighborKernel_iff p v y).mpr hy
 
-/-- Pairing with `v + p t w` differs from pairing with `v` by a multiple of `p`. -/
+/-- Pairing with {lean}`v + ((p : ℤ) * t) • w` differs from pairing with {lean}`v` by a multiple of
+{lean}`p`. -/
 private theorem integralForm_add_smul_apply (v w y : L) (t : ℤ) :
     L.integralForm (v + ((p : ℤ) * t) • w) y =
       L.integralForm v y + p * (t * L.integralForm w y) := by
   rw [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, mul_assoc]
 
-/-- The kernels of two vectors agree when the vectors agree modulo `p L`. -/
+/-- The kernels of two vectors agree when the vectors agree modulo $`p L`. -/
 theorem neighborKernel_add_smul (v w : L) (t : ℤ) :
     L.neighborKernel p (v + ((p : ℤ) * t) • w) = L.neighborKernel p v := by
   ext x
   simp only [mem_neighborKernel_iff, integralForm_add_smul_apply,
     dvd_add_left (dvd_mul_right _ _)]
 
-/-- The neighbor kernel contains `p L`. -/
+/-- The neighbor kernel contains $`p L`. -/
 theorem smul_mem_neighborKernel (v x : L) : (p : ℤ) • (x : V) ∈ L.neighborKernel p v := by
   have h := (L.coe_mem_neighborKernel_iff p v ((p : ℤ) • x)).mpr
     (by rw [map_smul, smul_eq_mul]; exact dvd_mul_right _ _)
   rwa [Submodule.coe_smul] at h
 
-/-- `v` lies in its own neighbor kernel when `p` divides its norm. -/
+/-- {lean}`v` lies in its own neighbor kernel when {lean}`p` divides its norm. -/
 theorem coe_mem_neighborKernel_self {v : L} (hv : (p : ℤ) ∣ L.integralNorm v) :
     (v : V) ∈ L.neighborKernel p v := by
   rwa [coe_mem_neighborKernel_iff, ← integralNorm_apply]
 
-/-- An integer coprime to `p` among the pairings with `v` makes the neighbor character onto. -/
+/-- An integer coprime to {lean}`p` among the pairings with {lean}`v` makes the neighbor character
+onto. -/
 theorem neighborCharacter_surjective {v w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     Function.Surjective (L.neighborCharacter p v) := by
   obtain ⟨a, b, hab⟩ := hvw
@@ -137,8 +148,8 @@ theorem neighborCharacter_surjective {v w : L} (hvw : IsCoprime (L.integralForm 
   rw [neighborCharacter_apply, map_smul, smul_eq_mul, Int.cast_mul, Int.cast_mul, mul_assoc,
     mul_comm (a : ZMod p), h, mul_one]
 
-/-- The neighbor kernel has index `p` in `L` when some lattice vector pairs with `v` coprimely
-to `p`. -/
+/-- The neighbor kernel has index {lean}`p` in {lean}`L` when some lattice vector pairs with
+{lean}`v` coprimely to {lean}`p`. -/
 theorem relIndex_neighborKernel {v w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     (L.neighborKernel p v).toAddSubgroup.relIndex L.carrier.toAddSubgroup = p := by
   have htop : (⊤ : AddSubgroup L).map L.carrier.subtype.toAddMonoidHom =
@@ -154,7 +165,7 @@ theorem relIndex_neighborKernel {v w : L} (hvw : IsCoprime (L.integralForm v w) 
     AddMonoidHom.range_eq_top.mpr (L.neighborCharacter_surjective p hvw)]
   simp
 
-/-- The neighbor kernel is a full lattice in the ambient space, since it contains `p L`. -/
+/-- The neighbor kernel is a full lattice in the ambient space, since it contains $`p L`. -/
 instance isFullLattice_neighborKernel [NeZero p] (v : L) :
     (L.neighborKernel p v).IsFullLattice ℚ where
   toIsLattice := Submodule.IsLattice.of_fg ℚ (M := L.neighborKernel p v) (by
@@ -178,7 +189,7 @@ attribute [local instance] isFullLattice_neighborCarrier
 
 variable {L p}
 
-/-- The vector `v / p` pairs integrally with the neighbor kernel. -/
+/-- The vector $`v / p` pairs integrally with the neighbor kernel. -/
 private theorem exists_form_inv_smul_eq [NeZero p] {v : L} {x : V}
     (hx : x ∈ L.neighborKernel p v) : ∃ k : ℤ, L.form ((p : ℚ)⁻¹ • (v : V)) x = k := by
   obtain ⟨y, rfl, k, hk⟩ := (L.mem_neighborKernel_iff p v x).mp hx
@@ -188,7 +199,7 @@ private theorem exists_form_inv_smul_eq [NeZero p] {v : L} {x : V}
   push_cast
   field_simp
 
-/-- The vector `v / p` has integral norm when `p²` divides the norm of `v`. -/
+/-- The vector $`v / p` has integral norm when $`p^2` divides the norm of {lean}`v`. -/
 private theorem exists_form_inv_smul_self_eq [NeZero p] {v : L}
     (hv : (p : ℤ) ^ 2 ∣ L.integralNorm v) :
     ∃ k : ℤ, L.form ((p : ℚ)⁻¹ • (v : V)) ((p : ℚ)⁻¹ • (v : V)) = k := by
@@ -200,7 +211,7 @@ private theorem exists_form_inv_smul_self_eq [NeZero p] {v : L}
   push_cast
   field_simp
 
-/-- Pairings of vectors of `neighborKernel ⊔ ℤ (v / p)` are integral. -/
+/-- Pairings of vectors of {lean}`L.neighborKernel p v ⊔ ℤ ∙ ((p : ℚ)⁻¹ • (v : V))` are integral. -/
 private theorem neighborCarrier_le_dualSubmodule [NeZero p] {v : L}
     (hv : (p : ℤ) ^ 2 ∣ L.integralNorm v) :
     L.neighborKernel p v ⊔ ℤ ∙ ((p : ℚ)⁻¹ • (v : V)) ≤
@@ -225,10 +236,11 @@ private theorem neighborCarrier_le_dualSubmodule [NeZero p] {v : L}
   push_cast
   ring
 
-/-- **The neighbor of `L` along `v`.** For `p ≠ 0` and `p²` dividing the norm of `v`, the lattice
-spanned by the vectors of `L` whose pairing with `v` is divisible by `p`, together with `v / p`,
-with the form of `L`. It is a `p`-neighbor of `L` when some lattice vector pairs with `v`
-coprimely to `p`, by `isNeighbor_neighbor`. -/
+/-- *The neighbor of {lean}`L` along {lean}`v`.* For $`p \ne 0` and $`p^2` dividing the norm of
+{lean}`v`, the lattice spanned by the vectors of {lean}`L` whose pairing with {lean}`v` is divisible
+by {lean}`p`, together with $`v / p`, with the form of {lean}`L`. It is a {lean}`p`-neighbor of
+{lean}`L` when some lattice vector pairs with {lean}`v` coprimely to {lean}`p`, by
+{forward}`isNeighbor_neighbor`. -/
 noncomputable def neighbor (p : ℕ) [NeZero p] (v : L) (hv : (p : ℤ) ^ 2 ∣ L.integralNorm v) :
     IntegralLattice V :=
   ofSubmodule (L.neighborKernel p v ⊔ ℤ ∙ ((p : ℚ)⁻¹ • (v : V))) L.form L.isSymm
@@ -237,18 +249,18 @@ noncomputable def neighbor (p : ℕ) [NeZero p] (v : L) (hv : (p : ℤ) ^ 2 ∣ 
 variable [NeZero p] {v : L} (hv : (p : ℤ) ^ 2 ∣ L.integralNorm v)
 include hv
 
-/-- The carrier of the neighbor is spanned by the neighbor kernel and `v / p`. -/
+/-- The carrier of the neighbor is spanned by the neighbor kernel and $`v / p`. -/
 theorem neighbor_carrier :
     (L.neighbor p v hv).carrier = L.neighborKernel p v ⊔ ℤ ∙ ((p : ℚ)⁻¹ • (v : V)) :=
   ofSubmodule_carrier ..
 
-/-- The neighbor carries the form of `L`. -/
+/-- The neighbor carries the form of {lean}`L`. -/
 @[simp]
 theorem neighbor_form : (L.neighbor p v hv).form = L.form :=
   ofSubmodule_form ..
 
-/-- **Membership in the neighbor**: it consists of the vectors of the neighbor kernel plus
-integer multiples of `v / p`. -/
+/-- *Membership in the neighbor*: it consists of the vectors of the neighbor kernel plus
+integer multiples of $`v / p`. -/
 theorem mem_neighbor_carrier_iff (x : V) :
     x ∈ (L.neighbor p v hv).carrier ↔
       ∃ y ∈ L.neighborKernel p v, ∃ n : ℤ, y + n • ((p : ℚ)⁻¹ • (v : V)) = x := by
@@ -265,7 +277,7 @@ theorem neighborKernel_le_neighbor_carrier :
   rw [neighbor_carrier]
   exact le_sup_left
 
-/-- The vector `v / p` belongs to the neighbor. -/
+/-- The vector $`v / p` belongs to the neighbor. -/
 theorem inv_smul_mem_neighbor_carrier : (p : ℚ)⁻¹ • (v : V) ∈ (L.neighbor p v hv).carrier := by
   rw [neighbor_carrier]
   exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
@@ -274,11 +286,11 @@ theorem inv_smul_mem_neighbor_carrier : (p : ℚ)⁻¹ • (v : V) ∈ (L.neighb
 instance instIsNondegenerateNeighbor [L.IsNondegenerate] : (L.neighbor p v hv).IsNondegenerate :=
   ⟨by rw [neighbor_form]; exact L.form_nondegenerate⟩
 
-/-- The neighbor is positive definite exactly when `L` is. -/
+/-- The neighbor is positive definite exactly when {lean}`L` is. -/
 theorem isPosDef_neighbor_iff : (L.neighbor p v hv).IsPosDef ↔ L.IsPosDef := by
   simp only [IsPosDef, neighbor_form]
 
-/-- **Neighbors of even lattices are even** when the norm of `v` is divisible by `2p²`. -/
+/-- *Neighbors of even lattices are even* when the norm of {lean}`v` is divisible by $`2p^2`. -/
 theorem isEven_neighbor (hL : L.IsEven) (hv₂ : 2 * (p : ℤ) ^ 2 ∣ L.integralNorm v) :
     (L.neighbor p v hv).IsEven := by
   rw [isEven_iff_forall_norm]
@@ -300,8 +312,8 @@ theorem isEven_neighbor (hL : L.IsEven) (hv₂ : 2 * (p : ℤ) ^ 2 ∣ L.integra
   ring
 
 omit hv in
-/-- A multiple of `v / p` lies in `L` exactly when `p` divides the multiplier, as soon as some
-lattice vector pairs with `v` coprimely to `p`. -/
+/-- A multiple of $`v / p` lies in {lean}`L` exactly when {lean}`p` divides the multiplier, as soon
+as some lattice vector pairs with {lean}`v` coprimely to {lean}`p`. -/
 theorem zsmul_inv_smul_mem_carrier_iff {w : L} (hvw : IsCoprime (L.integralForm v w) p)
     (k : ℤ) : k • ((p : ℚ)⁻¹ • (v : V)) ∈ L.carrier ↔ (p : ℤ) ∣ k := by
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
@@ -321,7 +333,7 @@ theorem zsmul_inv_smul_mem_carrier_iff {w : L} (hvw : IsCoprime (L.integralForm 
     rw [mul_comm, mul_smul, natCast_zsmul, ← Nat.cast_smul_eq_nsmul ℚ, smul_inv_smul₀ hp]
     exact L.carrier.smul_mem m v.property
 
-/-- The multiples of `p (v / p)` lie in the neighbor kernel. -/
+/-- The multiples of $`p(v / p)` lie in the neighbor kernel. -/
 private theorem zsmul_inv_smul_mem_neighborKernel (m : ℤ) :
     ((p : ℤ) * m) • ((p : ℚ)⁻¹ • (v : V)) ∈ L.neighborKernel p v := by
   rw [mul_comm, mul_smul, natCast_zsmul, ← Nat.cast_smul_eq_nsmul ℚ,
@@ -329,7 +341,7 @@ private theorem zsmul_inv_smul_mem_neighborKernel (m : ℤ) :
   exact Submodule.smul_mem _ m
     (L.coe_mem_neighborKernel_self p (dvd_trans (dvd_pow_self _ two_ne_zero) hv))
 
-/-- The neighbor meets `L` exactly in the neighbor kernel. -/
+/-- The neighbor meets {lean}`L` exactly in the neighbor kernel. -/
 theorem carrier_inf_neighbor_carrier :
     L.carrier ⊓ (L.neighbor p v hv).carrier = L.neighborKernel p v := by
   refine le_antisymm ?_ (le_inf (L.neighborKernel_le p v) (L.neighborKernel_le_neighbor_carrier hv))
@@ -352,7 +364,7 @@ theorem carrier_inf_neighbor_carrier :
   push_cast
   field_simp
 
-/-- With a pairing coprime to `p`, the neighbor kernel has index `p` in the neighbor. -/
+/-- With a pairing coprime to {lean}`p`, the neighbor kernel has index {lean}`p` in the neighbor. -/
 theorem relIndex_neighborKernel_neighbor {w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     (L.neighborKernel p v).toAddSubgroup.relIndex (L.neighbor p v hv).carrier.toAddSubgroup =
       p := by
@@ -374,8 +386,9 @@ theorem relIndex_neighborKernel_neighbor {w : L} (hvw : IsCoprime (L.integralFor
   rw [hsup, AddSubgroup.relIndex_sup_left, ← AddSubgroup.range_zmultiplesHom,
     ← AddSubgroup.index_comap, hcomap, Int.index_zmultiples, Int.natAbs_natCast]
 
-/-- **The neighbor is a Kneser neighbor.** If `p²` divides the norm of `v` and some lattice
-vector pairs with `v` coprimely to `p`, then `L.neighbor p v` is a `p`-neighbor of `L`. -/
+/-- *The neighbor is a Kneser neighbor.* If $`p^2` divides the norm of {lean}`v` and some lattice
+vector pairs with {lean}`v` coprimely to {lean}`p`, then {lean}`L.neighbor p v` is a
+{lean}`p`-neighbor of {lean}`L`. -/
 theorem isNeighbor_neighbor {w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     L.IsNeighbor (L.neighbor p v hv) p where
   form_eq := (L.neighbor_form hv).symm
@@ -387,8 +400,9 @@ theorem isNeighbor_neighbor {w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     exact L.relIndex_neighborKernel_neighbor hv hvw
 
 omit [NeZero p] hv in
-/-- **Lifting isotropic vectors from `p` to `p²`.** For odd `p`, if `p` divides the norm of `v`
-and `w` pairs with `v` coprimely to `p`, then some `v + p t w` has norm divisible by `p²`. -/
+/-- *Lifting isotropic vectors from {lean}`p` to $`p^2`.* For odd {lean}`p`, if {lean}`p` divides
+the norm of {lean}`v` and {lean}`w` pairs with {lean}`v` coprimely to {lean}`p`, then some
+$`v + p t w` has norm divisible by $`p^2`. -/
 theorem exists_dvd_integralNorm_add_smul (hp : Odd p) {v w : L}
     (hv : (p : ℤ) ∣ L.integralNorm v) (hvw : IsCoprime (L.integralForm v w) p) :
     ∃ t : ℤ, (p : ℤ) ^ 2 ∣ L.integralNorm (v + ((p : ℤ) * t) • w) := by
@@ -401,9 +415,10 @@ theorem exists_dvd_integralNorm_add_smul (hp : Odd p) {v w : L}
   linear_combination -((p : ℤ) * a) * hsr
 
 omit [NeZero p] hv in
-/-- **Kneser neighbors from isotropic vectors.** For odd `p`, if `p` divides the norm of `v` and
-some lattice vector `w` pairs with `v` coprimely to `p`, then `L` has a `p`-neighbor `M` meeting
-`L` in the vectors whose pairing with `v` is divisible by `p`. If `L` is even, so is `M`. -/
+/-- *Kneser neighbors from isotropic vectors.* For odd {lean}`p`, if {lean}`p` divides the norm of
+{lean}`v` and some lattice vector {lean}`w` pairs with {lean}`v` coprimely to {lean}`p`, then
+{lean}`L` has a {lean}`p`-neighbor $`M` meeting {lean}`L` in the vectors whose pairing with
+{lean}`v` is divisible by {lean}`p`. If {lean}`L` is even, so is $`M`. -/
 theorem exists_isNeighbor_of_dvd_integralNorm (hp : Odd p) {v w : L}
     (hv : (p : ℤ) ∣ L.integralNorm v) (hvw : IsCoprime (L.integralForm v w) p) :
     ∃ M : IntegralLattice V, L.IsNeighbor M p ∧ L.carrier ⊓ M.carrier = L.neighborKernel p v ∧
@@ -422,10 +437,11 @@ theorem exists_isNeighbor_of_dvd_integralNorm (hp : Odd p) {v w : L}
     exact (Odd.isCoprime_two (by exact_mod_cast hp.natCast.pow)).symm.mul_dvd h2 ht
 
 omit [NeZero p] hv in
-/-- **Kneser neighbors at a prime not dividing the discriminant.** Let `p` be an odd prime not
-dividing the discriminant of a lattice `L` (which makes `L` nondegenerate), and let `v ∈ L ∖ p L`
-be isotropic modulo `p`. Then `L` has a `p`-neighbor `M` meeting `L` in the vectors whose pairing
-with `v` is divisible by `p`. If `L` is even, so is `M`. -/
+/-- *Kneser neighbors at a prime not dividing the discriminant.* Let {lean}`p` be an odd prime not
+dividing the discriminant of a lattice {lean}`L` (which makes {lean}`L` nondegenerate), and let
+$`v \in L \setminus p L` be isotropic modulo {lean}`p`. Then {lean}`L` has a {lean}`p`-neighbor $`M`
+meeting {lean}`L` in the vectors whose pairing with {lean}`v` is divisible by {lean}`p`. If
+{lean}`L` is even, so is $`M`. -/
 theorem exists_isNeighbor_of_not_dvd_discriminant (hp : p.Prime) (hp₂ : p ≠ 2)
     (hdisc : ¬p ∣ L.discriminant) {v : L} (hv : (p : ℤ) ∣ L.integralNorm v)
     (hv₀ : (p : ℚ)⁻¹ • (v : V) ∉ L.carrier) :

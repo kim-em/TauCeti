@@ -8,42 +8,47 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.AntipodalPairs.ModTwo
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Minimum
 import TauCeti.LinearAlgebra.IntegralLattice.Isometry.ModTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate frame of the Leech lattice
 
-The Leech lattice `Λ ⊆ ℚ^(Fin 24)` contains the forty-eight vectors `±4 eᵢ`, of norm `8` for the
-halved dot product. They are pairwise congruent modulo `2Λ`, because `2 eᵢ - 2 eⱼ` lies in `Λ`,
-so they share one class of `Λ / 2Λ`, the *frame class* `TauCeti.leechFrameClass`. Conversely a
-vector of norm `8` in that class is one of them: the minimum of `Λ` is `4`, so by
-`TauCeti.IntegralLattice.eq_or_eq_neg_or_form_eq_zero_of_mk_eq` two congruent vectors of norm `8`
-are equal, opposite or orthogonal, and a vector orthogonal to every `4 eᵢ` is zero. The
-forty-eight vectors are the *coordinate frame* of `Λ`.
+The Leech lattice $`\Lambda \subseteq \mathbb{Q}^{\operatorname{Fin}(24)}` contains the forty-eight
+vectors $`\pm4 e_i`, of norm $`8` for the halved dot product. They are pairwise congruent modulo
+$`2\Lambda`, because $`2 e_i - 2 e_j` lies in $`\Lambda`, so they share one class of
+$`\Lambda / 2\Lambda`, the _frame class_ {forward}`TauCeti.leechFrameClass`. Conversely a vector of
+norm $`8` in that class is one of them: the minimum of $`\Lambda` is $`4`, so by
+{name}`TauCeti.IntegralLattice.eq_or_eq_neg_or_form_eq_zero_of_mk_eq` two congruent vectors of norm
+$`8` are equal, opposite or orthogonal, and a vector orthogonal to every $`4 e_i` is zero. The
+forty-eight vectors are the _coordinate frame_ of $`\Lambda`.
 
-The frame class is also the only nonzero class of `Λ / 2Λ` orthogonal to the Golay Construction B
-lattice `K`, the sublattice of index two of integer vectors of `Λ`: the image of `K` in the
-nonsingular space `Λ / 2Λ` is a hyperplane, and the frame vectors pair evenly with `K`.
+The frame class is also the only nonzero class of $`\Lambda / 2\Lambda` orthogonal to the Golay
+Construction B lattice $`K`, the sublattice of index two of integer vectors of $`\Lambda`: the image
+of $`K` in the nonsingular space $`\Lambda / 2\Lambda` is a hyperplane, and the frame vectors pair
+evenly with $`K`.
 
-The isometries of `Λ` fixing the frame class are determined in
-`TauCeti.Sporadic.Co0.reductionHom_apply_leechFrameClass_eq_iff`.
+The isometries of $`\Lambda` fixing the frame class are determined in
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Frame")}`TauCeti.Sporadic.Co0.reductionHom_apply_leechFrameClass_eq_iff`.
 
 ## Main declarations
 
-* `TauCeti.leechFrameVector`: the vectors `4 eᵢ` of the Leech lattice.
-* `TauCeti.leechFrameClass`: their common class in `Λ / 2Λ`.
-* `TauCeti.mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff`: the vectors of norm `8` in the frame
-  class are exactly the vectors `±4 eᵢ`.
-* `TauCeti.exists_eq_leechFrameVector_or_eq_neg_of_forall_apply_eq_zero`: a vector of norm `8`
-  with at most two nonzero coordinates is some `±4 eᵢ`.
-* `TauCeti.mk_eq_zero_or_eq_leechFrameClass_iff`: the vectors pairing evenly with the Golay
+* {forward}`TauCeti.leechFrameVector`: the vectors $`4 e_i` of the Leech lattice.
+* {forward}`TauCeti.leechFrameClass`: their common class in $`\Lambda / 2\Lambda`.
+* {forward}`TauCeti.mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff`: the vectors of norm $`8` in
+  the frame class are exactly the vectors $`\pm4 e_i`.
+* {forward}`TauCeti.exists_eq_leechFrameVector_or_eq_neg_of_forall_apply_eq_zero`: a vector of norm
+  $`8` with at most two nonzero coordinates is some $`\pm4 e_i`.
+* {forward}`TauCeti.mk_eq_zero_or_eq_leechFrameClass_iff`: the vectors pairing evenly with the Golay
   Construction B lattice are those representing the zero class or the frame class.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -65,22 +70,22 @@ private theorem two_mul_intCast_mem_leechLattice {b : Fin 24 → ℤ} (hb : Even
   · obtain ⟨k, hk⟩ := hb
     exact ⟨k, by rw [hk]; ring⟩
 
-/-- The vector `4 eᵢ` lies in the Leech lattice. -/
+/-- The vector $`4 e_i` lies in the Leech lattice. -/
 private theorem single_four_mem_leechLattice (i : Fin 24) :
     (Pi.single i 4 : Fin 24 → ℚ) ∈ leechLattice.carrier := by
   convert two_mul_intCast_mem_leechLattice (b := Pi.single i 2) (by simp) using 1
   funext k
   by_cases hk : k = i <;> simp [hk]
 
-/-- **The coordinate frame vectors.** The vector `4 eᵢ` of the Leech lattice, of norm `8`. -/
+/-- *The coordinate frame vectors.* The vector $`4 e_i` of the Leech lattice, of norm $`8`. -/
 noncomputable def leechFrameVector (i : Fin 24) : leechLattice :=
   ⟨Pi.single i 4, single_four_mem_leechLattice i⟩
 
-/-- The frame vector `leechFrameVector i` is `4 eᵢ`. -/
+/-- The frame vector {lean}`leechFrameVector i` is $`4 e_i`. -/
 theorem coe_leechFrameVector (i : Fin 24) :
     (leechFrameVector i : Fin 24 → ℚ) = Pi.single i 4 := (rfl)
 
-/-- The frame vectors have norm `8`. -/
+/-- The frame vectors have norm $`8`. -/
 @[simp]
 theorem norm_leechFrameVector (i : Fin 24) :
     leechLattice.norm (leechFrameVector i : Fin 24 → ℚ) = 8 := by
@@ -88,22 +93,23 @@ theorem norm_leechFrameVector (i : Fin 24) :
     single_dotProduct, Pi.single_eq_same]
   norm_num
 
-/-- Pairing with the frame vector `4 eᵢ` reads off twice the coordinate `i`. -/
+/-- Pairing with the frame vector $`4 e_i` reads off twice the coordinate {lean}`i`. -/
 theorem leechLattice_form_leechFrameVector_right (x : Fin 24 → ℚ) (i : Fin 24) :
     leechLattice.form x (leechFrameVector i) = 2 * x i := by
   rw [coe_leechFrameVector, leechLattice_form, ConstructionA.form_apply, dotProduct_single]
   ring
 
-/-- **The frame class**: the class of the coordinate frame vectors `±4 eᵢ` in `Λ / 2Λ`. -/
+/-- *The frame class*: the class of the coordinate frame vectors $`\pm4 e_i` in
+$`\Lambda / 2\Lambda`. -/
 noncomputable def leechFrameClass : QuotSMulTop (2 : ℤ) leechLattice :=
   Submodule.Quotient.mk (leechFrameVector 0)
 
-/-- The frame class is the class of `4 e₀`. -/
+/-- The frame class is the class of $`4 e_0`. -/
 theorem leechFrameClass_def : leechFrameClass = Submodule.Quotient.mk (leechFrameVector 0) :=
   (rfl)
 
-/-- Every frame vector `4 eᵢ` represents the frame class, because `2 eᵢ - 2 e₀` lies in the Leech
-lattice. -/
+/-- Every frame vector $`4 e_i` represents the frame class, because $`2 e_i - 2 e_0` lies in the
+Leech lattice. -/
 @[simp]
 theorem mk_leechFrameVector (i : Fin 24) :
     (Submodule.Quotient.mk (leechFrameVector i) : QuotSMulTop (2 : ℤ) leechLattice) =
@@ -115,14 +121,14 @@ theorem mk_leechFrameVector (i : Fin 24) :
     Pi.sub_apply, Pi.single_apply]
   split_ifs <;> norm_num
 
-/-- The frame class is represented by vectors of norm `8`. -/
+/-- The frame class is represented by vectors of norm $`8`. -/
 @[simp]
 theorem leechFrameClass_mem_normClassesModTwo :
     leechFrameClass ∈ leechLattice.normClassesModTwo 8 :=
   leechLattice.mk_mem_normClassesModTwo (mem_vectorsOfNorm.mpr (norm_leechFrameVector 0))
 
-/-- **The coordinate frame.** The vectors of norm `8` of the Leech lattice that represent the
-frame class are exactly the forty-eight vectors `±4 eᵢ`. -/
+/-- *The coordinate frame.* The vectors of norm $`8` of the Leech lattice that represent the
+frame class are exactly the forty-eight vectors $`\pm4 e_i`. -/
 theorem mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff {x : leechLattice} :
     x ∈ leechLattice.vectorsOfNorm 8 ∧
         (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) leechLattice) = leechFrameClass ↔
@@ -152,15 +158,15 @@ theorem mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff {x : leechLattice} :
           norm_leechFrameVector],
         by rw [Submodule.Quotient.mk_neg, QuotSMulTop.neg_eq_self, mk_leechFrameVector]⟩
 
-/-- Pairing with the frame vector `4 eᵢ` in the integral form reads off twice the coordinate
-`i`. -/
+/-- Pairing with the frame vector $`4 e_i` in the integral form reads off twice the coordinate
+{lean}`i`. -/
 theorem intCast_integralForm_leechFrameVector (i : Fin 24) (y : leechLattice) :
     ((leechLattice.integralForm (leechFrameVector i) y : ℤ) : ℚ) = 2 * (y : Fin 24 → ℚ) i := by
   rw [integralForm_cast, ← leechLattice.isSymm.eq, leechLattice_form_leechFrameVector_right]
 
-/-- **A vector of norm `8` with at most two nonzero coordinates is a frame vector up to sign.**
-Twice a coordinate of a vector of the Leech lattice is an integer, and `64` is a sum of two
-integer squares only as `8² + 0²`. -/
+/-- *A vector of norm $`8` with at most two nonzero coordinates is a frame vector up to sign.*
+Twice a coordinate of a vector of the Leech lattice is an integer, and $`64` is a sum of two
+integer squares only as $`8^2 + 0^2`. -/
 theorem exists_eq_leechFrameVector_or_eq_neg_of_forall_apply_eq_zero {x : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 8) {i j : Fin 24}
     (h : ∀ k, k ≠ i → k ≠ j → (x : Fin 24 → ℚ) k = 0) :
@@ -206,8 +212,9 @@ theorem even_integralForm_leechFrameVector (i : Fin 24) {y : leechLattice}
   refine even_iff_two_dvd.mpr ⟨z i, Int.cast_injective (α := ℚ) ?_⟩
   rw [intCast_integralForm_leechFrameVector, hz, Int.cast_mul, Int.cast_ofNat]
 
-/-- A vector of the Leech lattice `Λ` that pairs evenly with the Golay Construction B lattice and
-with the Leech shift pairs evenly with all of `Λ`, so it lies in `2Λ` by unimodularity. -/
+/-- A vector of the Leech lattice $`\Lambda` that pairs evenly with the Golay Construction B lattice
+and with the Leech shift pairs evenly with all of $`\Lambda`, so it lies in $`2\Lambda` by
+unimodularity. -/
 private theorem mk_eq_zero_of_forall_even {u : leechLattice}
     (hu : ∀ y : leechLattice, (y : Fin 24 → ℚ) ∈ constructionBLattice.carrier →
       Even (leechLattice.integralForm u y))
@@ -224,10 +231,10 @@ private theorem mk_eq_zero_of_forall_even {u : leechLattice}
     · rw [← sub_add_cancel y ⟨leechShift, leechShift_mem_leechLattice_carrier⟩, map_add]
       exact (hu _ hy).add hus
 
-/-- **The frame class is the only nonzero class orthogonal to the Golay Construction B lattice.**
-The class modulo `2Λ` of a vector `x` of the Leech lattice `Λ` is `0` or the frame class, the
-class of the vectors `4 eᵢ`, exactly when the pairings of `x` with the vectors of the Golay
-Construction B lattice, the integer vectors of `Λ`, are all even. -/
+/-- *The frame class is the only nonzero class orthogonal to the Golay Construction B lattice.* The
+class modulo $`2\Lambda` of a vector {lean}`x` of the Leech lattice $`\Lambda` is $`0` or the frame
+class, the class of the vectors $`4 e_i`, exactly when the pairings of {lean}`x` with the vectors of
+the Golay Construction B lattice, the integer vectors of $`\Lambda`, are all even. -/
 theorem mk_eq_zero_or_eq_leechFrameClass_iff {x : leechLattice} :
     (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) leechLattice) = 0 ∨
         (Submodule.Quotient.mk x : QuotSMulTop (2 : ℤ) leechLattice) = leechFrameClass ↔

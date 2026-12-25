@@ -7,23 +7,30 @@ module
 
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antitranspose of a square matrix
 
-The antitranspose of a square matrix `A` indexed by `Fin m` is its reflection in the
-antidiagonal, `Aᴬ i j = A (rev j) (rev i)`; for `2 × 2` matrices it sends `(a b; c d)` to
-`(d b; c a)`. Over a commutative ring it reverses products and preserves determinants, so it
-is an anti-involution of the matrix ring and of the special linear group.
+The antitranspose of a square matrix $`A` indexed by {forward_lean}`Fin m` is its reflection in the
+antidiagonal, $`A^{\mathsf{A}}(i, j) = A(\operatorname{rev}(j), \operatorname{rev}(i))`; for
+$`2 \times 2` matrices it sends $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` to
+$`\begin{pmatrix} d & b \\ c & a \end{pmatrix}`. Over a commutative ring it reverses products and
+preserves determinants, so it is an anti-involution of the matrix ring and of the special linear
+group.
 
 ## Main declarations
 
-* `Matrix.antitranspose`: the reflection of a square matrix in its antidiagonal.
-* `Matrix.antitranspose_one`, `Matrix.antitranspose_add`: the antitranspose fixes `1` and is
-  additive.
-* `Matrix.antitranspose_mul`: the antitranspose reverses products.
-* `Matrix.det_antitranspose`: the antitranspose preserves determinants.
-* `Matrix.antitranspose_fin_two`: the antitranspose of `(a b; c d)` is `(d b; c a)`.
+* {forward}`Matrix.antitranspose`: the reflection of a square matrix in its antidiagonal.
+* {forward}`Matrix.antitranspose_one`, {forward}`Matrix.antitranspose_add`: the antitranspose fixes
+  $`1` and is additive.
+* {forward}`Matrix.antitranspose_mul`: the antitranspose reverses products.
+* {forward}`Matrix.det_antitranspose`: the antitranspose preserves determinants.
+* {forward}`Matrix.antitranspose_fin_two`: the antitranspose of
+  $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` is
+  $`\begin{pmatrix} d & b \\ c & a \end{pmatrix}`.
 -/
 
 public section
@@ -33,7 +40,7 @@ namespace Matrix
 variable {α : Type*} {m : ℕ}
 
 /-- The antitranspose of a square matrix: its reflection in the antidiagonal,
-`A.antitranspose i j = A (rev j) (rev i)`. -/
+$`\operatorname{antitranspose}(A)(i, j) = A(\operatorname{rev}(j), \operatorname{rev}(i))`. -/
 def antitranspose (A : Matrix (Fin m) (Fin m) α) : Matrix (Fin m) (Fin m) α :=
   Aᵀ.submatrix Fin.rev Fin.rev
 
@@ -96,7 +103,8 @@ theorem det_antitranspose {R : Type*} [CommRing R] (A : Matrix (Fin m) (Fin m) R
     A.antitranspose.det = A.det :=
   (det_submatrix_equiv_self Fin.revPerm Aᵀ).trans (det_transpose A)
 
-/-- The antitranspose of `(a b; c d)` is `(d b; c a)`. -/
+/-- The antitranspose of $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` is
+$`\begin{pmatrix} d & b \\ c & a \end{pmatrix}`. -/
 theorem antitranspose_fin_two (A : Matrix (Fin 2) (Fin 2) α) :
     A.antitranspose = !![A 1 1, A 0 1; A 1 0, A 0 0] := by
   ext i j

@@ -13,26 +13,30 @@ import TauCeti.RingTheory.Finiteness.Nakayama.SMul
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Dual.RowRank
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Few generators from an approximate inverse over a valuation ring
 
-Suppose a matrix admits a right inverse up to a scalar and a sufficiently small error, and that
-the images of the approximate inverse and of a split summand lie in a common submodule `C`. Let
-`S` be a residue subspace containing the reduction of every `v` with `u • v ∈ C`, where `u` is
-the error scalar. Then `dim S` bounds how many generators must be added to the image of the
-summand to capture the scalar multiple of the target.
+Suppose a matrix admits a right inverse up to a scalar and a sufficiently small error, and that the
+images of the approximate inverse and of a split summand lie in a common submodule $`C`. Let $`S` be
+a residue subspace containing the reduction of every $`v` with $`u \cdot v \in C`, where $`u` is the
+error scalar. Then $`\dim S` bounds how many generators must be added to the image of the summand to
+capture the scalar multiple of the target.
 
 The error here is measured by divisibility in a valuation ring; for norm-error forms of
-approximate inverses see `TauCeti.Analysis.Matrix.ApproximateInverse`.
+approximate inverses see {module -checked}`TauCeti.Analysis.Matrix.ApproximateInverse`.
 
 ## Main results
 
-* `Matrix.exists_finset_card_add_card_le_finrank_and_smul_top_le_sup_span`: the generator bound.
+* {forward}`Matrix.exists_finset_card_add_card_le_finrank_and_smul_top_le_sup_span`: the generator
+  bound.
 
 This is the generator bound used for the edge pairing in lsernau/grh-lean,
-`grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`,
-`New.exists_finset_card_le_smul_top_le_sup_span` (revision `72fead1`; Copyright 2026 Anthropic,
+the source file on elementary divisors,
+the source's lemma New.exists\_finset\_card\_le\_smul\_top\_le\_sup\_span (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); Copyright 2026 Anthropic,
 PBC; Apache 2.0).
 Adapted from Tau Ceti PR #50400 by sqrt-of-2.
 -/
@@ -48,8 +52,9 @@ variable {O ι κ : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
   [Fintype ι] [Fintype κ] [DecidableEq ι]
 
 omit [IsDomain O] [ValuationRing O] in
-/-- If `A * B ≡ a • 1` modulo `a * z` with `z` in the maximal ideal, and the image of `A * B`
-lies in `G ⊔ (a * z) • ⊤`, then `a • ⊤ ≤ G`, by Nakayama's lemma. -/
+/-- If $`A \cdot B \equiv a \cdot 1` modulo $`a \cdot z` with {lean}`z` in the maximal ideal, and
+the image of $`A \cdot B` lies in $`G \sqcup (a \cdot z) \cdot \top`, then $`a \cdot \top \le G`, by
+Nakayama's lemma. -/
 private theorem smul_top_le_of_range_mul_le [IsLocalRing O] (A : Matrix ι κ O)
     {B : Matrix κ ι O} {a z : O} (hz : z ∈ maximalIdeal O) {G : Submodule O (ι → O)}
     (hAB : ∀ i j, a * z ∣ (A * B - a • (1 : Matrix ι ι O)) i j)
@@ -75,10 +80,11 @@ private theorem smul_top_le_of_range_mul_le [IsLocalRing O] (A : Matrix ι κ O)
   rw [← sub_sub_cancel (A *ᵥ (B *ᵥ v)) (a • v), hEq]
   exact sub_mem hABv (mem_sup_right (smul_mem_pointwise_smul _ _ _ trivial))
 
-/-- If `A * B` agrees with `a • 1` modulo `u`, where `u` is `a` times an element of the
-maximal ideal, the image of `A * Q` can be enlarged to contain `a • ⊤` with at most
-`dim S - card ι` further generators. Here `Q` is split, its image and the image of `B` lie
-in `C`, and `S` contains the reductions of all vectors carried into `C` by `u`. -/
+/-- If $`A \cdot B` agrees with $`a \cdot 1` modulo {lean}`u`, where {lean}`u` is {lean}`a` times an
+element of the maximal ideal, the image of $`A \cdot Q` can be enlarged to contain $`a \cdot \top`
+with at most $`\dim S - \operatorname{card} \iota` further generators. Here {lean}`Q` is split, its
+image and the image of {lean}`B` lie in {lean}`C`, and {lean}`S` contains the reductions of all
+vectors carried into {lean}`C` by {lean}`u`. -/
 theorem exists_finset_card_add_card_le_finrank_and_smul_top_le_sup_span (A : Matrix ι κ O)
     {L : Matrix ι κ O} {Q B : Matrix κ ι O}
     {a u : O} {C : Submodule O (κ → O)} {S : Submodule (ResidueField O) (κ → ResidueField O)}

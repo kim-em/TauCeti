@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.AntipodalPairs.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.MinimalVectors
 
+set_option doc.verso true
+
 /-!
 # The 98280 antipodal pairs of Leech minimal vectors
 
@@ -18,8 +20,8 @@ The pairs are actual unordered pairs in the existing lattice carrier, with no ch
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section

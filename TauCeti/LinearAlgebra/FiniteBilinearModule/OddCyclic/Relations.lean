@@ -12,6 +12,8 @@ import TauCeti.Data.ZMod.SumSquares
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Relations between odd cyclic generators
 
@@ -23,13 +25,13 @@ of the coefficient ratio gives the rotation between them.
 The rotation preserves the half-norm quadratic form, and canonical conversion
 to a bilinear isometry gives the corresponding discriminant relation.
 
-Combined with the isometry of generators with the same Legendre symbol, the doubled
-relation shows that orthogonal sums `q_a ⊕ q_b` and `q_c ⊕ q_d` of generators of the same
-order, with coefficients prime to `p`, are isometric whenever `(a/p)(b/p) = (c/p)(d/p)`.
+Combined with the isometry of generators with the same Legendre symbol, the doubled relation shows
+that orthogonal sums $`q_a \oplus q_b` and $`q_c \oplus q_d` of generators of the same order, with
+coefficients prime to $`p`, are isometric whenever $`(a/p)(b/p) = (c/p)(d/p)`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(a), (k).
 -/
 
@@ -88,9 +90,10 @@ noncomputable def oddCyclicProdSelfIsometry (p k : ℕ) [Fact p.Prime] (hp : Odd
           (isNondegenerate_oddCyclic_iff _ _ _).mpr hη⟩
     exact ⟨(g.toIsometryOfNondegenerate hsource rfl).symm⟩
 
-/-- **The binary relation at an odd prime.** Orthogonal sums `q_a ⊕ q_b` and `q_c ⊕ q_d` of odd
-cyclic generators of the same order `p^e` are isometric as soon as `(a/p)(b/p) = (c/p)(d/p)`.
-It follows from Nikulin's doubled relation `q_θ ⊕ q_θ ≅ q_η ⊕ q_η`. -/
+/-- *The binary relation at an odd prime.* Orthogonal sums $`q_a \oplus q_b` and $`q_c \oplus q_d`
+of odd cyclic generators of the same order $`p^e` are isometric as soon as
+$`(a/p)(b/p) = (c/p)(d/p)`. It follows from Nikulin's doubled relation
+$`q_{\theta} \oplus q_{\theta} \cong q_{\eta} \oplus q_{\eta}`. -/
 theorem nonempty_isometry_oddCyclic_prod {p : ℕ} [Fact p.Prime] (hp : Odd p) (e : ℕ)
     {a b c d : ℤ} (ha : IsCoprime (p : ℤ) a) (hb : IsCoprime (p : ℤ) b)
     (hc : IsCoprime (p : ℤ) c) (hd : IsCoprime (p : ℤ) d)

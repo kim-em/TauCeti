@@ -9,48 +9,51 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 public import Mathlib.GroupTheory.Torsion
 import Mathlib.Data.Nat.Factorization.Basic
 import TauCeti.Algebra.Group.Primary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary components of finite bilinear and quadratic modules
 
 The primary components of a finite abelian group are already defined by Mathlib as
-`AddCommGroup.primaryComponent`. This file proves the form-theoretic fact needed to decompose
+{name}`AddCommGroup.primaryComponent`. This file proves the form-theoretic fact needed to decompose
 finite bilinear and quadratic modules: components belonging to distinct primes are orthogonal.
 
-For a bilinear module, orthogonality follows because the value of the pairing on a `p`-primary and
-a `q`-primary element is annihilated by powers of both `p` and `q`.  Those powers are coprime when
-the primes are distinct.  The quadratic statements then follow from the polar identity.  Finite-sum
-versions record that both raw forms split as sums of their restrictions whenever the summands lie
-in pairwise distinct primary components. Primary components are also functorial: an isometry
-restricts to them, and the `p`-primary component of an orthogonal product is the orthogonal product
-of the `p`-primary components.
+For a bilinear module, orthogonality follows because the value of the pairing on a $`p`-primary and
+a $`q`-primary element is annihilated by powers of both $`p` and $`q`. Those powers are coprime when
+the primes are distinct. The quadratic statements then follow from the polar identity. Finite-sum
+versions record that both raw forms split as sums of their restrictions whenever the summands lie in
+pairwise distinct primary components. Primary components are also functorial: an isometry restricts
+to them, and the $`p`-primary component of an orthogonal product is the orthogonal product of the
+$`p`-primary components.
 
 ## Main results
 
-* `TauCeti.FiniteBilinearModule.primaryComponent` and
-  `TauCeti.FiniteQuadraticModule.primaryComponent`: the `p`-primary component of a finite
+* {forward}`TauCeti.FiniteBilinearModule.primaryComponent` and
+  {forward}`TauCeti.FiniteQuadraticModule.primaryComponent`: the $`p`-primary component of a finite
   bilinear or quadratic module.
-* `TauCeti.FiniteBilinearModule.pairing_eq_zero_of_mem_primaryComponent`: distinct primary
+* {forward}`TauCeti.FiniteBilinearModule.pairing_eq_zero_of_mem_primaryComponent`: distinct primary
   components are orthogonal elementwise.
-* `TauCeti.FiniteBilinearModule.primaryComponent_le_orthogonalComplement_primaryComponent`: the
-  corresponding inclusion of additive subgroups.
-* `TauCeti.FiniteBilinearModule.isNondegenerate_primaryComponent` and
-  `TauCeti.FiniteQuadraticModule.isNondegenerate_primaryComponent`: a nondegenerate pairing
+* {forward}`TauCeti.FiniteBilinearModule.primaryComponent_le_orthogonalComplement_primaryComponent`:
+  the corresponding inclusion of additive subgroups.
+* {forward}`TauCeti.FiniteBilinearModule.isNondegenerate_primaryComponent` and
+  {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_primaryComponent`: a nondegenerate pairing
   restricts nondegenerately to each prime-primary component.
-* `TauCeti.FiniteBilinearModule.pairing_sum_eq_sum_pairing_of_mem_primaryComponent`: a bilinear
-  pairing of primary decompositions is the sum of the component pairings.
-* `TauCeti.FiniteQuadraticModule.quadratic_sum_of_mem_primaryComponent`: a quadratic value on a
-  sum of primary components is the sum of the component values.
-* `TauCeti.FiniteBilinearModule.Isometry.restrictPrimaryComponent` and
-  `TauCeti.FiniteQuadraticModule.Isometry.restrictPrimaryComponent`: an isometry restricts to an
-  isometry of `p`-primary components.
-* `TauCeti.FiniteQuadraticModule.primaryComponentProdIsometry`: the `p`-primary component
-  of an orthogonal product is the orthogonal product of the `p`-primary components.
+* {forward}`TauCeti.FiniteBilinearModule.pairing_sum_eq_sum_pairing_of_mem_primaryComponent`: a
+  bilinear pairing of primary decompositions is the sum of the component pairings.
+* {forward}`TauCeti.FiniteQuadraticModule.quadratic_sum_of_mem_primaryComponent`: a quadratic value
+  on a sum of primary components is the sum of the component values.
+* {forward}`TauCeti.FiniteBilinearModule.Isometry.restrictPrimaryComponent` and
+  {forward}`TauCeti.FiniteQuadraticModule.Isometry.restrictPrimaryComponent`: an isometry restricts
+  to an isometry of $`p`-primary components.
+* {forward}`TauCeti.FiniteQuadraticModule.primaryComponentProdIsometry`: the $`p`-primary component
+  of an orthogonal product is the orthogonal product of the $`p`-primary components.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -72,8 +75,8 @@ namespace FiniteBilinearModule
 
 variable (A : FiniteBilinearModule)
 
-/-- The `p`-primary component of a finite bilinear module, obtained by restricting the pairing to
-`AddCommGroup.primaryComponent A p`. -/
+/-- The {lean}`p`-primary component of a finite bilinear module, obtained by restricting the pairing
+to {lean}`AddCommGroup.primaryComponent A p`. -/
 abbrev primaryComponent (p : ℕ) : FiniteBilinearModule :=
   A.restrict (AddCommGroup.primaryComponent A p)
 
@@ -90,8 +93,8 @@ theorem pairing_eq_zero_of_mem_primaryComponent {p q : ℕ} (hp : p.Prime) (hq :
   · rw [A.pairing_comm x y, ← map_nsmul (A.pairing y) (p ^ m) x, hm, map_zero]
   · rw [← map_nsmul (A.pairing x) (q ^ n) y, hn, map_zero]
 
-/-- The `p`-primary component is contained in the orthogonal complement of the `q`-primary
-component when `p` and `q` are distinct primes. -/
+/-- The {lean}`p`-primary component is contained in the orthogonal complement of the
+{lean}`q`-primary component when {lean}`p` and {lean}`q` are distinct primes. -/
 theorem primaryComponent_le_orthogonalComplement_primaryComponent {p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     AddCommGroup.primaryComponent A p ≤
@@ -103,8 +106,8 @@ theorem primaryComponent_le_orthogonalComplement_primaryComponent {p q : ℕ}
 
 /-! ## Nondegeneracy of the restricted pairing -/
 
-/-- Multiplication by the prime-to-`p` part of the group cardinality sends every element into the
-`p`-primary component.
+/-- Multiplication by the prime-to-{lean}`p` part of the group cardinality sends every element into
+the {lean}`p`-primary component.
 
 This is the elementary projection onto the primary part needed to detect the radical of the
 restricted pairing. It is stated for the underlying group because it is independent of the form. -/
@@ -177,8 +180,8 @@ theorem pairing_sum_eq_sum_pairing_of_mem_primaryComponent {ι : Type*}
 /-! ## Primary components under isometries -/
 
 variable {A} in
-/-- An isometry carries `p`-primary components onto `p`-primary components, so it restricts to an
-isometry between them. -/
+/-- An isometry carries {lean}`p`-primary components onto {lean}`p`-primary components, so it
+restricts to an isometry between them. -/
 def Isometry.restrictPrimaryComponent {B : FiniteBilinearModule} (f : Isometry A B) (p : ℕ) :
     Isometry (A.restrict (AddCommGroup.primaryComponent A p))
       (B.restrict (AddCommGroup.primaryComponent B p)) :=
@@ -199,13 +202,13 @@ namespace FiniteQuadraticModule
 
 variable (A : FiniteQuadraticModule)
 
-/-- The `p`-primary component of a finite quadratic module, obtained by restricting the quadratic
-map to `AddCommGroup.primaryComponent A p`. -/
+/-- The {lean}`p`-primary component of a finite quadratic module, obtained by restricting the
+quadratic map to {lean}`AddCommGroup.primaryComponent A p`. -/
 abbrev primaryComponent (p : ℕ) : FiniteQuadraticModule :=
   A.restrict (AddCommGroup.primaryComponent A p)
 
-/-- The polar bilinear module of the `p`-primary component is the `p`-primary component of the
-polar bilinear module. -/
+/-- The polar bilinear module of the {lean}`p`-primary component is the {lean}`p`-primary component
+of the polar bilinear module. -/
 theorem primaryComponent_toFiniteBilinearModule (p : ℕ) :
     (A.primaryComponent p).toFiniteBilinearModule = A.toFiniteBilinearModule.primaryComponent p :=
   rfl
@@ -261,8 +264,8 @@ theorem quadratic_sum_of_mem_primaryComponent {ι : Type*}
 /-! ## Primary components under isometries and orthogonal products -/
 
 variable {A} in
-/-- An isometry carries `p`-primary components onto `p`-primary components, so it restricts to an
-isometry between them. -/
+/-- An isometry carries {lean}`p`-primary components onto {lean}`p`-primary components, so it
+restricts to an isometry between them. -/
 def Isometry.restrictPrimaryComponent {B : FiniteQuadraticModule} (f : Isometry A B) (p : ℕ) :
     Isometry (A.primaryComponent p) (B.primaryComponent p) :=
   f.restrict fun x ↦ by
@@ -277,15 +280,15 @@ theorem Isometry.restrictHom_restrictPrimaryComponent_apply {B : FiniteQuadratic
       f (A.restrictHom (AddCommGroup.primaryComponent A p) x) :=
   f.restrictHom_restrict_apply _ x
 
-/-- **The `p`-primary component of an orthogonal product** is the orthogonal product of the
-`p`-primary components (`AddCommGroup.primaryComponent_prod`). -/
+/-- *The {lean}`p`-primary component of an orthogonal product* is the orthogonal product of the
+{lean}`p`-primary components ({name}`AddCommGroup.primaryComponent_prod`). -/
 def primaryComponentProdIsometry (B : FiniteQuadraticModule) (p : ℕ) :
     Isometry ((A.prod B).primaryComponent p)
       ((A.primaryComponent p).prod (B.primaryComponent p)) :=
   ((A.prod B).restrictCongr (AddCommGroup.primaryComponent_prod A B p)).trans
     (A.restrictProdIsometry _ _)
 
-/-- The first component of `primaryComponentProdIsometry` is the first coordinate. -/
+/-- The first component of {name}`primaryComponentProdIsometry` is the first coordinate. -/
 @[simp]
 theorem restrictHom_primaryComponentProdIsometry_apply_fst (B : FiniteQuadraticModule)
     (p : ℕ) (x : (A.prod B).primaryComponent p) :
@@ -295,7 +298,7 @@ theorem restrictHom_primaryComponentProdIsometry_apply_fst (B : FiniteQuadraticM
   rw [primaryComponentProdIsometry, Isometry.trans_apply,
     restrictHom_restrictProdIsometry_apply_fst, restrictHom_restrictCongr_apply]
 
-/-- The second component of `primaryComponentProdIsometry` is the second coordinate. -/
+/-- The second component of {name}`primaryComponentProdIsometry` is the second coordinate. -/
 @[simp]
 theorem restrictHom_primaryComponentProdIsometry_apply_snd (B : FiniteQuadraticModule)
     (p : ℕ) (x : (A.prod B).primaryComponent p) :

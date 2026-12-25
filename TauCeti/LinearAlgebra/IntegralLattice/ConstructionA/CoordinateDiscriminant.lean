@@ -10,39 +10,45 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 
 import Mathlib.Algebra.BigOperators.Field
 
-/-!
-# The coordinate alphabet as the discriminant module of `m ℤ^ι`
+set_option doc.verso true
 
-Construction A applied to the zero code produces the lattice `L₀` with carrier `m ℤ^ι` inside
-`ℚ^ι` and form `B_m (x, y) = (∑ i, xᵢ yᵢ) / m`.  Its dual carrier is the full integer coordinate
-lattice `ℤ^ι`, so its discriminant group is `ℤ^ι / m ℤ^ι`, which reduction modulo `m` identifies
-with the word space `(ℤ/m)^ι`.
+/-!
+# The coordinate alphabet as the discriminant module of $`m \mathbb{Z}^{\iota}`
+
+Construction A applied to the zero code produces the lattice $`L_0` with carrier
+$`m \mathbb{Z}^{\iota}` inside $`\mathbb{Q}^{\iota}` and form
+$`B_m(x, y) = \left(\sum_i x_i y_i\right) / m`. Its dual carrier is the full integer coordinate
+lattice $`\mathbb{Z}^{\iota}`, so its discriminant group is
+$`\mathbb{Z}^{\iota} / m \mathbb{Z}^{\iota}`, which reduction modulo $`m` identifies with the word
+space $`(\mathbb{Z}/m)^{\iota}`.
 
 This file exhibits that identification as an isometry of finite bilinear modules
 
-```text
+```
 A_{L₀} ≅ (ℤ/m)^ι,
 ```
 
 where the right-hand side is the coordinate power of the standard alphabet
-`TauCeti.FiniteBilinearModule.zmodStandard`, whose pairing is `xy / m`.  The class of an integer
-vector `z` goes to its coordinatewise reduction, and the discriminant pairing of two such classes
-is `(∑ i, zᵢ wᵢ) / m` modulo `ℤ`.  When `m` is even, `L₀` is an even lattice and the same map is
-an isometry of finite quadratic modules for the half-norm convention: the discriminant quadratic
-value of the class of `z` is `(∑ i, zᵢ²) / (2m)` modulo `ℤ`.
+{name}`TauCeti.FiniteBilinearModule.zmodStandard`, whose pairing is $`xy / m`. The class of an
+integer vector $`z` goes to its coordinatewise reduction, and the discriminant pairing of two such
+classes is $`\left(\sum_i z_i w_i\right) / m` modulo $`\mathbb{Z}`. When $`m` is even, $`L_0` is an
+even lattice and the same map is an isometry of finite quadratic modules for the half-norm
+convention: the discriminant quadratic value of the class of $`z` is
+$`\left(\sum_i z_i^2\right) / (2m)` modulo $`\mathbb{Z}`.
 
-Through this identification an additive code over `ℤ/m` is literally a subgroup of the
+Through this identification an additive code over $`\mathbb{Z}/m` is literally a subgroup of the
 discriminant module of an integral lattice, which is the form in which codes feed the
 isotropic-subgroup and gluing constructions for lattices.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3, and
   Chapter 7, §§8–9, for codes in discriminant-glue coordinates.
-* W. Ebeling, *Lattices and Codes*, §§1.3 and 3.3.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* `TauCeti.IntegralLattice.rankOne`, the formal rank-one analogue adapted here to coordinate
-  powers with the Construction A normalization.
+* W. Ebeling, _Lattices and Codes_, §§1.3 and 3.3.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* {name (scope := "TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic")}`TauCeti.IntegralLattice.rankOne`,
+  the formal rank-one analogue adapted here to coordinate powers with the Construction A
+  normalization.
 -/
 
 public section
@@ -55,11 +61,11 @@ variable (m : ℕ) [NeZero m] (ι : Type*) [Fintype ι]
 
 /-! ## The zero-code lattice and its dual carrier -/
 
-/-- **The Construction A lattice of the zero code**: the lattice `L₀` with carrier `m ℤ^ι` in
-`ℚ^ι`, carrying the normalized form `B_m`.
+/-- *The Construction A lattice of the zero code*: the lattice $`L_0` with carrier
+$`m \mathbb{Z}^{\iota}` in $`\mathbb{Q}^{\iota}`, carrying the normalized form $`B_m`.
 
 Its dual carrier is the full integer coordinate lattice, and its discriminant module is the
-coordinate alphabet in which codes over `ℤ/m` live. -/
+coordinate alphabet in which codes over $`\mathbb{Z}/m` live. -/
 def zeroLattice : IntegralLattice (ι → ℚ) :=
   integralLattice m (⊥ : AddSubgroup (ι → ZMod m)) (by simp)
 
@@ -75,16 +81,16 @@ instance : (zeroLattice m ι).IsNondegenerate := by
   rw [zeroLattice]
   infer_instance
 
-/-- **The carrier of the zero-code lattice is `m ℤ^ι`**: an integer vector lies in it exactly
-when `m` divides each of its coordinates. -/
+/-- *The carrier of the zero-code lattice is $`m \mathbb{Z}^{\iota}`*: an integer vector lies in it
+exactly when {lean}`m` divides each of its coordinates. -/
 @[simp]
 theorem intCast_mem_zeroLattice_carrier_iff (z : ι → ℤ) :
     (fun i ↦ (z i : ℚ)) ∈ (zeroLattice m ι).carrier ↔ ∀ i, (m : ℤ) ∣ z i := by
   rw [zeroLattice_carrier, intCast_mem_lattice]
   simp [funext_iff, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- **The dual carrier of the zero-code lattice is `ℤ^ι`**, the Construction A carrier of the
-whole word space. -/
+/-- *The dual carrier of the zero-code lattice is $`\mathbb{Z}^{\iota}`*, the Construction A carrier
+of the whole word space. -/
 @[simp]
 theorem zeroLattice_dualCarrier :
     (zeroLattice m ι).dualCarrier = lattice m (⊤ : AddSubgroup (ι → ZMod m)) := by
@@ -95,8 +101,8 @@ theorem zeroLattice_dualCarrier :
     hbot, Submodule.euclideanDual_bot_eq_top]
   exact congrArg (lattice m) (Submodule.toAddSubgroup_eq_top.mpr rfl)
 
-/-- **A rational vector is dual to the zero-code lattice exactly when it has integer
-coordinates.** -/
+/-- *A rational vector is dual to the zero-code lattice exactly when it has integer
+coordinates.* -/
 theorem mem_zeroLattice_dualCarrier_iff {x : ι → ℚ} :
     x ∈ (zeroLattice m ι).dualCarrier ↔ ∃ z : ι → ℤ, (fun i ↦ (z i : ℚ)) = x := by
   rw [zeroLattice_dualCarrier, mem_lattice]
@@ -106,8 +112,9 @@ private theorem intCastPi_mem_dualCarrier (z : ι → ℤ) :
     (Int.castAddHom ℚ).toIntLinearMap.compLeft ι z ∈ (zeroLattice m ι).dualCarrier :=
   (mem_zeroLattice_dualCarrier_iff m ι).mpr ⟨z, rfl⟩
 
-/-- **The dual carrier of the zero-code lattice is the integer coordinate lattice**, presented as
-a `ℤ`-linear equivalence with `ℤ^ι` given by the coordinatewise integer cast. -/
+/-- *The dual carrier of the zero-code lattice is the integer coordinate lattice*, presented as a
+$`\mathbb{Z}`-linear equivalence with $`\mathbb{Z}^{\iota}` given by the coordinatewise integer
+cast. -/
 noncomputable def dualCarrierIntEquiv : (ι → ℤ) ≃ₗ[ℤ] (zeroLattice m ι).dualCarrier :=
   LinearEquiv.ofBijective
     (((Int.castAddHom ℚ).toIntLinearMap.compLeft ι).codRestrict _
@@ -122,9 +129,9 @@ theorem coe_dualCarrierIntEquiv_apply (z : ι → ℤ) :
     ((dualCarrierIntEquiv m ι z : (zeroLattice m ι).dualCarrier) : ι → ℚ) =
       fun i ↦ (z i : ℚ) := (rfl)
 
-/-! ## The discriminant group as the word space over `ℤ/m` -/
+/-! ## The discriminant group as the word space over $`\mathbb{Z}/m` -/
 
-/-- Reduction of a dual vector modulo `m`, read off its integer coordinates. -/
+/-- Reduction of a dual vector modulo {lean}`m`, read off its integer coordinates. -/
 private noncomputable def toCoordinate :
     (zeroLattice m ι).dualCarrier →ₗ[ℤ] (ι → ZMod m) :=
   ((Int.castAddHom (ZMod m)).toIntLinearMap.compLeft ι).comp
@@ -149,8 +156,8 @@ private theorem ker_toCoordinate :
     intCast_mem_zeroLattice_carrier_iff]
   simp [funext_iff, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- **Reduction modulo `m` identifies the discriminant group of the zero-code lattice with the
-word space `(ℤ/m)^ι`.** -/
+/-- *Reduction modulo {lean}`m` identifies the discriminant group of the zero-code lattice with the
+word space $`(\mathbb{Z}/m)^{\iota}`.* -/
 noncomputable def discriminantEquiv :
     (zeroLattice m ι).DiscriminantGroup ≃ₗ[ℤ] (ι → ZMod m) :=
   (Submodule.quotEquivOfEq _ _ (ker_toCoordinate m ι).symm).trans
@@ -162,7 +169,7 @@ private theorem discriminantEquiv_mk (x : (zeroLattice m ι).dualCarrier) :
     LinearMap.quotKerEquivOfSurjective_apply_mk]
 
 /-- The discriminant class of an integer vector goes to its coordinatewise reduction modulo
-`m`. -/
+{lean}`m`. -/
 @[simp]
 theorem discriminantEquiv_mk_intCast (z : ι → ℤ) :
     discriminantEquiv m ι (Submodule.Quotient.mk (dualCarrierIntEquiv m ι z)) =
@@ -190,8 +197,8 @@ theorem discriminantEquiv_symm_intCast (z : ι → ℤ) :
       Submodule.Quotient.mk (dualCarrierIntEquiv m ι z) :=
   (discriminantEquiv m ι).symm_apply_eq.mpr (discriminantEquiv_mk_intCast m ι z).symm
 
-/-- **The discriminant pairing of the zero-code lattice is the normalized dot product of integer
-lifts**, `(∑ i, zᵢ wᵢ) / m` modulo `ℤ`. -/
+/-- *The discriminant pairing of the zero-code lattice is the normalized dot product of integer
+lifts*, $`\left(\sum_i z_i w_i\right) / m` modulo $`\mathbb{Z}`. -/
 theorem zeroLattice_discriminantPairing_mk_intCast (z w : ι → ℤ) :
     (zeroLattice m ι).discriminantPairing
         (Submodule.Quotient.mk (dualCarrierIntEquiv m ι z))
@@ -214,9 +221,10 @@ private theorem pairing_discriminantEquiv (x y : (zeroLattice m ι).Discriminant
         zeroLattice_discriminantPairing_mk_intCast, discriminantEquiv_mk_intCast,
         discriminantEquiv_mk_intCast, coordinatePower_zmodStandard_pairing_intCast]
 
-/-- **The discriminant module of the zero-code lattice is the coordinate alphabet over `ℤ/m`.**
+/-- *The discriminant module of the zero-code lattice is the coordinate alphabet over
+$`\mathbb{Z}/m`.*
 
-The underlying equivalence is reduction modulo `m` of integer coordinates. -/
+The underlying equivalence is reduction modulo {lean}`m` of integer coordinates. -/
 noncomputable def discriminantIsometry :
     FiniteBilinearModule.Isometry (zeroLattice m ι).discriminantBilinearModule
       ((FiniteBilinearModule.zmodStandard m).coordinatePower ι) where
@@ -229,7 +237,7 @@ theorem discriminantIsometry_apply (x : (zeroLattice m ι).DiscriminantGroup) :
 
 /-! ## The quadratic refinement for an even modulus -/
 
-/-- **Over an even modulus the zero-code lattice is even**: the code `⊥` is quadratically
+/-- *Over an even modulus the zero-code lattice is even*: the code $`\bot` is quadratically
 isotropic for the coordinate alphabet. -/
 theorem isEven_zeroLattice (hm : Even m) : (zeroLattice m ι).IsEven := by
   rw [zeroLattice, isEven_integralLattice_iff m hm]
@@ -237,8 +245,8 @@ theorem isEven_zeroLattice (hm : Even m) : (zeroLattice m ι).IsEven := by
   rw [AddSubgroup.mem_bot.mp hx]
   simp
 
-/-- **The discriminant quadratic value of the zero-code lattice is the normalized sum of squares
-of an integer lift**, `(∑ i, zᵢ²) / (2m)` modulo `ℤ`. -/
+/-- *The discriminant quadratic value of the zero-code lattice is the normalized sum of squares
+of an integer lift*, $`\left(\sum_i z_i^2\right) / (2m)` modulo $`\mathbb{Z}`. -/
 theorem zeroLattice_discriminantQuadraticMap_mk_intCast (hm : Even m) (z : ι → ℤ) :
     (zeroLattice m ι).discriminantQuadraticMap (isEven_zeroLattice m ι hm)
         (Submodule.Quotient.mk (dualCarrierIntEquiv m ι z)) =
@@ -261,8 +269,8 @@ private theorem quadratic_discriminantEquiv (hm : Even m)
       zeroLattice_discriminantQuadraticMap_mk_intCast m ι hm, discriminantEquiv_mk_intCast,
       coordinatePower_zmodStandard_quadratic_intCast m hm]
 
-/-- **Over an even modulus the discriminant quadratic module of the zero-code lattice is the
-quadratic coordinate alphabet over `ℤ/m`**, in the half-norm convention. -/
+/-- *Over an even modulus the discriminant quadratic module of the zero-code lattice is the
+quadratic coordinate alphabet over $`\mathbb{Z}/m`*, in the half-norm convention. -/
 noncomputable def discriminantQuadraticIsometry (hm : Even m) :
     FiniteQuadraticModule.Isometry
       ((zeroLattice m ι).discriminantQuadraticModule (isEven_zeroLattice m ι hm))

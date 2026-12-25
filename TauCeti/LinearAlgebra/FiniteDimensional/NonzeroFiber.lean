@@ -10,13 +10,15 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # Nonzero fibers and covers by lines
 
 A fiber of a linear map over a nonzero value meets each line through the origin in at most one
 point. A set in such a fiber is therefore finite if it is covered by finitely many subspaces of
 dimension at most one. In a plane this converts a finite proper-subspace cover into finiteness
-of solutions of an equation such as `x + y = 1`.
+of solutions of an equation such as $`x + y = 1`.
 -/
 
 public section

@@ -8,34 +8,38 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import Mathlib.Algebra.Module.Submodule.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual lattices under form scaling
 
-Scaling the form of an integral lattice `L` by a nonzero integer `n` scales its dual carrier by
-`n⁻¹` in the common rational ambient space:
+Scaling the form of an integral lattice $`L` by a nonzero integer $`n` scales its dual carrier by
+$`n^{-1}` in the common rational ambient space:
 
-```text
+```
 (nL)ᵛ = n⁻¹ Lᵛ.
 ```
 
-Equivalently, multiplication by `n` is an integral-linear equivalence from `(nL)ᵛ` to `Lᵛ`.
-The carrier of `L` itself is unchanged by form scaling; it is only the integrality condition on
+Equivalently, multiplication by $`n` is an integral-linear equivalence from $`(nL)^v` to $`L^v`.
+The carrier of $`L` itself is unchanged by form scaling; it is only the integrality condition on
 pairings that changes.  The final theorem records that the integral dual pairing is compatible
 with this equivalence.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.mem_dualCarrier_smul_iff`: membership in the scaled dual carrier.
-* `TauCeti.IntegralLattice.dualCarrier_smul`: `(nL)ᵛ = n⁻¹ Lᵛ` as submodules of the ambient
-  rational vector space.
-* `TauCeti.IntegralLattice.dualCarrierScaleEquiv`: multiplication by `n` as an equivalence
-  `(nL)ᵛ ≃ Lᵛ`.
-* `TauCeti.IntegralLattice.dualPairing_smul`: compatibility with the integral dual pairing.
+* {forward}`TauCeti.IntegralLattice.mem_dualCarrier_smul_iff`: membership in the scaled dual
+  carrier.
+* {forward}`TauCeti.IntegralLattice.dualCarrier_smul`: $`(nL)^v = n^{-1} L^v` as submodules of the
+  ambient rational vector space.
+* {forward}`TauCeti.IntegralLattice.dualCarrierScaleEquiv`: multiplication by $`n` as an equivalence
+  $`(nL)^v \simeq L^v`.
+* {forward}`TauCeti.IntegralLattice.dualPairing_smul`: compatibility with the integral dual pairing.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -48,8 +52,8 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- A vector belongs to the dual carrier for the form scaled by `n` exactly when its multiple by
-`n` belongs to the original dual carrier. -/
+/-- A vector belongs to the dual carrier for the form scaled by {lean}`n` exactly when its multiple
+by {lean}`n` belongs to the original dual carrier. -/
 @[simp]
 theorem mem_dualCarrier_smul_iff (n : ℤ) (L : IntegralLattice V) (x : V) :
     x ∈ (n • L).dualCarrier ↔ (n : ℚ) • x ∈ L.dualCarrier := by
@@ -62,10 +66,10 @@ theorem mem_dualCarrier_smul_iff (n : ℤ) (L : IntegralLattice V) (x : V) :
     simpa only [smul_carrier, smul_form, LinearMap.smul_apply, smul_eq_mul,
       LinearMap.BilinForm.smul_left] using hx y hy
 
-/-- **Scaling a form by `n` scales its dual carrier by `n⁻¹`.**
+/-- *Scaling a form by {lean}`n` scales its dual carrier by $`n^{-1}`.*
 
-The scalar on the right is a rational unit, and its action on the `ℤ`-submodule is Mathlib's
-pointwise scalar action.  The equality itself does not require nondegeneracy. -/
+The scalar on the right is a rational unit, and its action on the $`\mathbb{Z}`-submodule is
+Mathlib's pointwise scalar action. The equality itself does not require nondegeneracy. -/
 theorem dualCarrier_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     (n • L).dualCarrier =
       (Units.mk0 (n : ℚ) (Int.cast_ne_zero.mpr hn))⁻¹ • L.dualCarrier := by
@@ -103,7 +107,7 @@ def dualCarrierScaleEquiv {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     apply Subtype.ext
     exact smul_comm (n : ℚ) k (x : V)
 
-/-- The dual-carrier scaling equivalence acts by multiplication by `n` in the ambient rational
+/-- The dual-carrier scaling equivalence acts by multiplication by {lean}`n` in the ambient rational
 vector space. -/
 @[simp]
 theorem coe_dualCarrierScaleEquiv_apply {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V)
@@ -111,7 +115,7 @@ theorem coe_dualCarrierScaleEquiv_apply {n : ℤ} (hn : n ≠ 0) (L : IntegralLa
     (L.dualCarrierScaleEquiv hn x : V) = (n : ℚ) • (x : V) :=
   (rfl)
 
-/-- The inverse dual-carrier scaling equivalence acts by multiplication by `n⁻¹`. -/
+/-- The inverse dual-carrier scaling equivalence acts by multiplication by $`n^{-1}`. -/
 @[simp]
 theorem coe_dualCarrierScaleEquiv_symm_apply {n : ℤ} (hn : n ≠ 0)
     (L : IntegralLattice V) (x : L.dualCarrier) :

@@ -6,18 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of a family from a rescaled family
 
-If the rescaled family `w • v` is linearly independent over a semiring `R`, then so is `v`
-(`LinearIndependent.of_smul`). The rescaling may use any scalars whose action on the module
-commutes with that of `R` and agrees with their action on coefficients. This includes
+If the rescaled family $`w \cdot v` is linearly independent over a semiring $`R`, then so is $`v`
+({forward}`LinearIndependent.of_smul`). The rescaling may use any scalars whose action on the module
+commutes with that of $`R` and agrees with their action on coefficients. This includes
 rescaling by elements of a commutative semiring itself and by integers over any ring.
 
-Mathlib has the converse directions, `LinearIndependent.smul_of_isRightRegular` and
-`LinearIndependent.units_smul`, and the equivalence `LinearIndependent.units_smul_iff` for unit
-scalars.
+Mathlib has the converse directions,
+{name (scope := "Mathlib.LinearAlgebra.LinearIndependent.Basic")}`LinearIndependent.smul_of_isRightRegular`
+and {name (scope := "Mathlib.LinearAlgebra.LinearIndependent.Basic")}`LinearIndependent.units_smul`,
+and the equivalence
+{name (scope := "Mathlib.LinearAlgebra.LinearIndependent.Basic")}`LinearIndependent.units_smul_iff`
+for unit scalars.
 -/
 
 public section

@@ -10,20 +10,25 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Even.Basic
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.BilinearForm.Modular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a unimodular lattice at an isotropic vector
 
-Let `L` be a unimodular integral lattice whose rational form is isotropic. Clearing denominators
-and dividing by the content gives a primitive isotropic vector `v ∈ L`, and unimodularity gives a
-partner `w ∈ L` with `B(v, w) = 1`. The plane spanned by `v` and `w` has Gram matrix
-`!![0, 1; 1, B(w, w)]` of determinant `-1`, so it splits off orthogonally. From this:
+Let $`L` be a unimodular integral lattice whose rational form is isotropic. Clearing denominators
+and dividing by the content gives a primitive isotropic vector $`v \in L`, and unimodularity gives a
+partner $`w \in L` with $`B(v, w) = 1`. The plane spanned by $`v` and $`w` has Gram matrix
+$`\begin{pmatrix} 0 & 1 \\ 1 & B(w, w) \end{pmatrix}` of determinant $`-1`, so it splits off
+orthogonally. From this:
 
-* if `L` is even, `w` can be corrected to an isotropic vector, the plane is the hyperbolic plane
-  `U`, and `L ≅ U ⊕ Y` with `Y` even and unimodular;
-* if `L` is odd, then for either sign `ε = ±1` there are orthogonal vectors `u, y ∈ L` with
-  `u² = ε` and `y² = -ε`, so `L ≅ ⟨ε⟩ ⊕ Y` with `Y` unimodular and containing a vector of norm
-  `-ε`; in particular `Y` is odd again.
+* if $`L` is even, $`w` can be corrected to an isotropic vector, the plane is the hyperbolic plane
+  $`U`, and $`L \cong U \oplus Y` with $`Y` even and unimodular;
+* if $`L` is odd, then for either sign $`\varepsilon = \pm1` there are orthogonal vectors
+  $`u, y \in L` with $`u^2 = \varepsilon` and $`y^2 = -\varepsilon`, so
+  $`L \cong \langle\varepsilon\rangle \oplus Y` with $`Y` unimodular and containing a vector of norm
+  $`-\varepsilon`; in particular $`Y` is odd again.
 
 These are the integral steps of the classification of indefinite unimodular lattices: the
 isotropic vector itself comes from the Hasse–Minkowski theorem, which is not used here. Neither
@@ -31,22 +36,22 @@ nondegeneracy beyond unimodularity nor any definiteness is assumed.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_isPrimitive_integralNorm_eq_zero`: an isotropic rational form
-  has a primitive isotropic lattice vector.
-* `TauCeti.IntegralLattice.bijective_restrict_span_pair`: perfectness on the plane spanned
-  by an isotropic vector and a partner pairing to `1`.
-* `TauCeti.IntegralLattice.hyperbolicPlaneSplittingIsometry`: a hyperbolic pair `v, w` splits
-  off a copy of `U`, with its orthogonal complement as the second summand.
-* `TauCeti.IntegralLattice.IsUnimodular.exists_isometry_hyperbolicPlane_orthogonalSum`: an
-  even unimodular lattice with isotropic rational form is `U ⊕ Y` with `Y` even unimodular.
-* `TauCeti.IntegralLattice.IsUnimodular.exists_isometry_rankOne_orthogonalSum`: an odd
-  unimodular lattice with isotropic rational form is `⟨ε⟩ ⊕ Y`, for either `ε = ±1`, with `Y`
-  unimodular and representing `-ε`.
+* {forward}`TauCeti.IntegralLattice.exists_isPrimitive_integralNorm_eq_zero`: an isotropic rational
+  form has a primitive isotropic lattice vector.
+* {forward}`TauCeti.IntegralLattice.bijective_restrict_span_pair`: perfectness on the plane spanned
+  by an isotropic vector and a partner pairing to $`1`.
+* {forward}`TauCeti.IntegralLattice.hyperbolicPlaneSplittingIsometry`: a hyperbolic pair $`v, w`
+  splits off a copy of $`U`, with its orthogonal complement as the second summand.
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.exists_isometry_hyperbolicPlane_orthogonalSum`: an
+  even unimodular lattice with isotropic rational form is $`U \oplus Y` with $`Y` even unimodular.
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.exists_isometry_rankOne_orthogonalSum`: an odd
+  unimodular lattice with isotropic rational form is $`\langle\varepsilon\rangle \oplus Y`, for
+  either $`\varepsilon = \pm1`, with $`Y` unimodular and representing $`-\varepsilon`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter V, §2.2.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter II.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter V, §2.2.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter II.
 -/
 
 public section
@@ -63,7 +68,8 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 variable (L : IntegralLattice V)
 
-/-- If the rational form of `L` is isotropic, then `L` contains a primitive isotropic vector. -/
+/-- If the rational form of {lean}`L` is isotropic, then {lean}`L` contains a primitive isotropic
+vector. -/
 theorem exists_isPrimitive_integralNorm_eq_zero (hiso : ¬ L.norm.Anisotropic) :
     ∃ v : L, IsPrimitive v ∧ L.integralNorm v = 0 := by
   obtain ⟨x, hx, hx₀⟩ : ∃ x : V, L.norm x = 0 ∧ x ≠ 0 := by
@@ -93,7 +99,8 @@ section IsotropicPair
 variable {v w : L} (hv : L.integralForm v v = 0) (hvw : L.integralForm v w = 1)
 include hv hvw
 
-/-- The Gram matrix of `v, w` is `!![0, 1; 1, w²]`, of determinant `-1`. -/
+/-- The Gram matrix of $`v, w` is $`\begin{pmatrix} 0 & 1 \\ 1 & w^2 \end{pmatrix}`, of determinant
+$`-1`. -/
 private theorem integralForm_pair (i j : Fin 2) :
     L.integralForm (![v, w] i) (![v, w] j) = 1 * !![0, 1; 1, L.integralForm w w] i j := by
   have hwv : L.integralForm w v = 1 := by rw [L.isSymm_integralForm.eq w v]; exact hvw
@@ -103,13 +110,13 @@ omit hv hvw in
 private theorem isUnit_det_pair : IsUnit !![(0 : ℤ), 1; 1, L.integralForm w w].det := by
   simp [Matrix.det_fin_two_of]
 
-/-- An isotropic vector and a partner pairing to `1` with it are linearly independent. -/
+/-- An isotropic vector and a partner pairing to $`1` with it are linearly independent. -/
 private theorem linearIndependent_pair : LinearIndependent ℤ ![v, w] :=
   LinearMap.BilinForm.linearIndependent_of_isUnit_det (one_mem _) (L.integralForm_pair hv hvw)
     L.isUnit_det_pair
 
 /-- The integral form restricted to the plane spanned by an isotropic vector and a partner is
-bijective onto the dual, since its Gram matrix is invertible over `ℤ`. -/
+bijective onto the dual, since its Gram matrix is invertible over $`\mathbb{Z}`. -/
 theorem bijective_restrict_span_pair :
     Function.Bijective (L.integralForm.restrict (span ℤ (Set.range ![v, w]))) :=
   (LinearMap.BilinForm.isModular_one_iff.mp (LinearMap.BilinForm.isModular_restrict_span_range
@@ -124,7 +131,7 @@ section HyperbolicPair
 variable {v w : L} (hv : L.integralForm v v = 0) (hw : L.integralForm w w = 0)
   (hvw : L.integralForm v w = 1)
 
-/-- The integral basis `v, w` of the rationalized span of a hyperbolic pair. -/
+/-- The integral basis $`v, w` of the rationalized span of a hyperbolic pair. -/
 private noncomputable def spanPairBasis :
     Basis (Fin 2) ℤ
       (ofIntegralForm (L.integralForm.restrict (span ℤ (Set.range ![v, w])))
@@ -151,7 +158,7 @@ private theorem gramMatrix_spanPairBasis :
 
 include hw in
 /-- The hyperbolic plane is carried onto the rationalized span of a hyperbolic pair, sending the
-standard basis to `v, w`. -/
+standard basis to $`v, w`. -/
 private noncomputable def spanPairIsometry :
     Isometry hyperbolicPlane
       (ofIntegralForm (L.integralForm.restrict (span ℤ (Set.range ![v, w])))
@@ -171,10 +178,10 @@ private theorem spanPairIsometry_apply (x : Fin 2 → ℚ) :
   simp [-coe_hyperbolicPlaneBasis, spanPairIsometry, Isometry.ofGramMatrixEq_apply_basis,
     coe_spanPairBasis, TensorProduct.smul_tmul']
 
-/-- **Splitting off a hyperbolic plane.** A hyperbolic pair `v, w` of `L`, that is
-`v² = w² = 0` and `v · w = 1`, spans a copy of the hyperbolic plane `U`, and `L` is the orthogonal
-sum of that copy and the orthogonal complement of the pair, rationalized in its own ambient
-space. -/
+/-- *Splitting off a hyperbolic plane.* A hyperbolic pair $`v, w` of {lean}`L`, that is
+$`v^2 = w^2 = 0` and $`v \cdot w = 1`, spans a copy of the hyperbolic plane $`U`, and {lean}`L` is
+the orthogonal sum of that copy and the orthogonal complement of the pair, rationalized in its own
+ambient space. -/
 noncomputable def hyperbolicPlaneSplittingIsometry :
     Isometry
       (hyperbolicPlane.orthogonalSum
@@ -185,7 +192,7 @@ noncomputable def hyperbolicPlaneSplittingIsometry :
   ((spanPairIsometry L hv hw hvw).orthogonalSum (Isometry.refl _)).trans
     (L.orthogonalSplittingIsometry _ (L.bijective_restrict_span_pair hv hvw))
 
-/-- The hyperbolic splitting sends the standard basis of `U` to `v, w`, and a pure tensor of the
+/-- The hyperbolic splitting sends the standard basis of $`U` to $`v, w`, and a pure tensor of the
 orthogonal complement to its underlying scalar multiple. -/
 @[simp]
 theorem hyperbolicPlaneSplittingIsometry_apply_tmul (x : Fin 2 → ℚ) (r : ℚ)
@@ -202,7 +209,7 @@ theorem hyperbolicPlaneSplittingIsometry_apply_tmul (x : Fin 2 → ℚ) (r : ℚ
   simp only [orthogonalSplittingIsometry_apply_tmul, zero_smul, add_zero]
   abel
 
-/-- The inverse hyperbolic splitting sends `v` to the first standard basis vector of `U`. -/
+/-- The inverse hyperbolic splitting sends {lean}`v` to the first standard basis vector of $`U`. -/
 @[simp]
 theorem hyperbolicPlaneSplittingIsometry_symm_apply_left :
     (L.hyperbolicPlaneSplittingIsometry hv hw hvw).symm (v : V) = (![1, 0], 0) := by
@@ -211,7 +218,7 @@ theorem hyperbolicPlaneSplittingIsometry_symm_apply_left :
     one_smul, zero_smul, add_zero] at h
   rw [← h, Isometry.symm_apply_apply]
 
-/-- The inverse hyperbolic splitting sends `w` to the second standard basis vector of `U`. -/
+/-- The inverse hyperbolic splitting sends {lean}`w` to the second standard basis vector of $`U`. -/
 @[simp]
 theorem hyperbolicPlaneSplittingIsometry_symm_apply_right :
     (L.hyperbolicPlaneSplittingIsometry hv hw hvw).symm (w : V) = (![0, 1], 0) := by
@@ -234,9 +241,9 @@ end HyperbolicPair
 
 /-! ### The even case -/
 
-/-- **An even unimodular lattice with isotropic rational form splits off a hyperbolic plane.**
-It is isometric to `U ⊕ Y`, where `Y` is the rationalized restriction of `L` to some sublattice
-`S` and is again even and unimodular. -/
+/-- *An even unimodular lattice with isotropic rational form splits off a hyperbolic plane.* It is
+isometric to $`U \oplus Y`, where $`Y` is the rationalized restriction of {lean}`L` to some
+sublattice $`S` and is again even and unimodular. -/
 theorem IsUnimodular.exists_isometry_hyperbolicPlane_orthogonalSum {L : IntegralLattice V}
     (hL : L.IsUnimodular) (hE : L.IsEven) (hiso : ¬ L.norm.Anisotropic) :
     ∃ S : Submodule ℤ L,
@@ -259,9 +266,10 @@ theorem IsUnimodular.exists_isometry_hyperbolicPlane_orthogonalSum {L : Integral
 
 /-! ### The odd case -/
 
-/-- In an odd lattice, a partner `w` of an isotropic vector `v`, with `v · w = 1`, can be replaced
-by one of odd norm: if `w` has even norm, so has the plane spanned by `v` and `w`, and adding to
-`w` the component of a vector of odd norm in the orthogonal complement of that plane gives one. -/
+/-- In an odd lattice, a partner {lean}`w` of an isotropic vector {lean}`v`, with $`v \cdot w = 1`,
+can be replaced by one of odd norm: if {lean}`w` has even norm, so has the plane spanned by
+{lean}`v` and {lean}`w`, and adding to {lean}`w` the component of a vector of odd norm in the
+orthogonal complement of that plane gives one. -/
 private theorem exists_odd_partner (hodd : ¬ L.IsEven) {v w : L} (hvv : L.integralForm v v = 0)
     (hvw : L.integralForm v w = 1) :
     ∃ w' : L, Odd (L.integralForm w' w') ∧ L.integralForm v w' = 1 := by
@@ -298,8 +306,8 @@ private theorem exists_odd_partner (hodd : ¬ L.IsEven) {v w : L} (hvv : L.integ
   rw [hwzwz]
   exact (even_two_mul k).add_odd ((Int.odd_add'.mp hx).mpr (even_two_mul _))
 
-/-- In an odd unimodular lattice with isotropic rational form, for either sign `ε = ±1` there are
-orthogonal vectors `u, y` with `u² = ε` and `y² = -ε`. -/
+/-- In an odd unimodular lattice with isotropic rational form, for either sign $`\varepsilon = \pm1`
+there are orthogonal vectors $`u, y` with $`u^2 = \varepsilon` and $`y^2 = -\varepsilon`. -/
 theorem IsUnimodular.exists_integralForm_eq_and_eq_neg {L : IntegralLattice V}
     (hL : L.IsUnimodular) (hodd : ¬ L.IsEven) (hiso : ¬ L.norm.Anisotropic) {ε : ℤ}
     (hε : IsUnit ε) :
@@ -330,10 +338,10 @@ theorem IsUnimodular.exists_integralForm_eq_and_eq_neg {L : IntegralLattice V}
   · simp only [map_sub, map_smul, smul_eq_mul, huv, huu]
     linear_combination -hεε
 
-/-- **An odd unimodular lattice with isotropic rational form splits off `⟨ε⟩` with odd
-complement.** For either sign `ε = ±1` it is isometric to `⟨ε⟩ ⊕ Y`, where `Y` is the
-rationalized restriction of `L` to some sublattice `S`, is unimodular, and contains a vector of
-norm `-ε`. -/
+/-- *An odd unimodular lattice with isotropic rational form splits off $`\langle\varepsilon\rangle`
+with odd complement.* For either sign $`\varepsilon = \pm1` it is isometric to
+$`\langle\varepsilon\rangle \oplus Y`, where $`Y` is the rationalized restriction of {lean}`L` to
+some sublattice $`S`, is unimodular, and contains a vector of norm $`-\varepsilon`. -/
 theorem IsUnimodular.exists_isometry_rankOne_orthogonalSum {L : IntegralLattice V}
     (hL : L.IsUnimodular) (hodd : ¬ L.IsEven) (hiso : ¬ L.norm.Anisotropic) {ε : ℤ}
     (hε : IsUnit ε) :

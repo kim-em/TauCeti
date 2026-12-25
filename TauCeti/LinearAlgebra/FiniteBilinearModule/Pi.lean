@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of finite families of finite quadratic modules
 
-For a finite family `A : ι → FiniteQuadraticModule`, the group `Π i, A i` carries the quadratic map
+For a finite family $`A : \iota \to` {name}`TauCeti.FiniteQuadraticModule`, the group $`\Pi i, A i`
+carries the quadratic map
 
-```text
+```
 q(x) = ∑ i, q_i(x_i),
 ```
 
-Mathlib's `QuadraticMap.pi`, whose polar pairing is the sum of the coordinate pairings. This is
-the orthogonal sum of the family; the binary case is `TauCeti.FiniteQuadraticModule.prod`.
+Mathlib's {name}`QuadraticMap.pi`, whose polar pairing is the sum of the coordinate pairings. This
+is the orthogonal sum of the family; the binary case is {name}`TauCeti.FiniteQuadraticModule.prod`.
 Classification results for finite quadratic modules are stated with it, as an isometry from an
 orthogonal sum of standard generators.
 
-Since the quadratic map of `pi A` is literally `QuadraticMap.pi`, isometries between orthogonal sums
-come from the general theory of quadratic maps: an orthogonal sum of coordinatewise isometries is
-Mathlib's `QuadraticMap.IsometryEquiv.pi`, and over `Fin (n + 1)` splitting off the first summand
-is `QuadraticMap.IsometryEquiv.consPi`.
+Since the quadratic map of $`\operatorname{pi}(A)` is literally {name}`QuadraticMap.pi`, isometries
+between orthogonal sums come from the general theory of quadratic maps: an orthogonal sum of
+coordinatewise isometries is Mathlib's {name}`QuadraticMap.IsometryEquiv.pi`, and over
+{forward_lean}`Fin (n + 1)` splitting off the first summand is
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Prod")}`QuadraticMap.IsometryEquiv.consPi`.
 
-For a constant family, the quadratic map and pairing of `pi` agree with those of
-`TauCeti.FiniteQuadraticModule.coordinatePower`, which carries the additional coordinatewise API
-used for codes.
+For a constant family, the quadratic map and pairing of
+{forward (full := TauCeti.FiniteQuadraticModule.pi)}`pi` agree with those of
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower")}`TauCeti.FiniteQuadraticModule.coordinatePower`,
+which carries the additional coordinatewise API used for codes.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.pi`: the orthogonal sum of a finite family.
-* `TauCeti.FiniteQuadraticModule.pi_quadratic` and `TauCeti.FiniteQuadraticModule.pi_pairing`: its
-  quadratic map and pairing are the sums of the coordinate ones.
-* `TauCeti.FiniteQuadraticModule.isNondegenerate_pi_iff`: the orthogonal sum is nondegenerate
-  exactly when every summand is.
+* {forward}`TauCeti.FiniteQuadraticModule.pi`: the orthogonal sum of a finite family.
+* {forward}`TauCeti.FiniteQuadraticModule.pi_quadratic` and
+  {forward}`TauCeti.FiniteQuadraticModule.pi_pairing`: its quadratic map and pairing are the sums of
+  the coordinate ones.
+* {forward}`TauCeti.FiniteQuadraticModule.isNondegenerate_pi_iff`: the orthogonal sum is
+  nondegenerate exactly when every summand is.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
 -/
 
 public section
@@ -53,11 +60,12 @@ section Pi
 
 variable {ι : Type v} [Fintype ι] (A : ι → FiniteQuadraticModule.{u})
 
-/-- **The orthogonal sum of a finite family of finite quadratic modules**: the group `Π i, A i`
-with the quadratic map `x ↦ ∑ i, q_i(x_i)`, Mathlib's `QuadraticMap.pi`, and its polar pairing.
+/-- *The orthogonal sum of a finite family of finite quadratic modules*: the group {lean}`Π i, A i`
+with the quadratic map $`x \mapsto \sum_i q_i(x_i)`, Mathlib's {name}`QuadraticMap.pi`, and its
+polar pairing.
 
-Reducible, exactly as `TauCeti.FiniteQuadraticModule.prod` is, so that the carrier of an orthogonal
-sum reduces to the product of the carriers. -/
+Reducible, exactly as {name}`TauCeti.FiniteQuadraticModule.prod` is, so that the carrier of an
+orthogonal sum reduces to the product of the carriers. -/
 abbrev pi : FiniteQuadraticModule.{max u v} where
   carrier := ∀ i, A i
   pairing := LinearMap.toAddMonoidHom'.comp
@@ -77,7 +85,7 @@ theorem pi_pairing (x y : pi A) :
   simp only [← polar_eq_pairing]
   exact QuadraticMap.Ring.polar_pi _ x y
 
-/-- **An orthogonal sum is nondegenerate exactly when every summand is.** -/
+/-- *An orthogonal sum is nondegenerate exactly when every summand is.* -/
 @[simp]
 theorem isNondegenerate_pi_iff :
     (pi A).IsNondegenerate ↔ ∀ i, (A i).IsNondegenerate := by
@@ -108,8 +116,8 @@ theorem isNondegenerate_pi_iff :
       rw [Pi.single_eq_of_ne hj, FiniteBilinearModule.pairing_zero_right]) (by simp),
       Pi.single_eq_same] at hxy
 
-/-- An orthogonal sum has quadratic form with values in `½ℤ/ℤ` exactly when every summand
-does. -/
+/-- An orthogonal sum has quadratic form with values in $`\frac{1}{2}\mathbb{Z}/\mathbb{Z}` exactly
+when every summand does. -/
 theorem forall_quadratic_add_self_eq_zero_pi_iff :
     (∀ x : pi A, (pi A).quadratic x + (pi A).quadratic x = 0) ↔
       ∀ i (y : A i), (A i).quadratic y + (A i).quadratic y = 0 := by

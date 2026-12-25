@@ -8,50 +8,67 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Representatives
 public import Mathlib.Data.List.GetD
 import Mathlib.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checked decoding of glue words
 
-A glue word has one Conway--Sloane label per component of an ordered ADE family. The
-function `decodeGlueWord` accepts a list of natural-number labels precisely when its
-length and every label range are correct. It returns an element of the dependent product
-of the existing component glue alphabets, so mixed cyclic and Klein four components use
-their actual addition laws. Out-of-range labels are rejected rather than reduced modulo
-the alphabet size.
+A glue word has one Conway--Sloane label per component of an ordered ADE family. The function
+{forward (full := TauCeti.decodeGlueWord)}`decodeGlueWord` accepts a list of natural-number labels
+precisely when its length and every label range are correct. It returns an element of the dependent
+product of the existing component glue alphabets, so mixed cyclic and Klein four components use
+their actual addition laws. Out-of-range labels are rejected rather than reduced modulo the alphabet
+size.
 
-The decidable predicate `IsValidGlueWord` records the length and label-range checks;
-`decodeGlueWord_isSome_iff` characterizes acceptance using this predicate. The encoder and
-decoder are inverse on accepted words. `decodeGlueWord_eq_some_iff`
-characterizes successful decoding without unfolding either function, while
-`decodeGlueWord_eq_none_iff` characterizes both ways a word can fail validation. An ordered
-list of components is represented by its `List.get` family on `Fin length`.
+The decidable predicate {forward (full := TauCeti.IsValidGlueWord)}`IsValidGlueWord` records the
+length and label-range checks;
+{forward (full := TauCeti.decodeGlueWord_isSome_iff)}`decodeGlueWord_isSome_iff` characterizes
+acceptance using this predicate. The encoder and decoder are inverse on accepted words.
+{forward (full := TauCeti.decodeGlueWord_eq_some_iff)}`decodeGlueWord_eq_some_iff` characterizes
+successful decoding without unfolding either function, while
+{forward (full := TauCeti.decodeGlueWord_eq_none_iff)}`decodeGlueWord_eq_none_iff` characterizes
+both ways a word can fail validation. An ordered list of components is represented by its
+{name}`List.get` family on {name}`Fin` of the list's length.
 
-For a word given by its labels `List.ofFn d`, validity is the range condition on each label
-(`isValidGlueWord_ofFn_iff`), and decoding is natural under permutations of the components
-(`decodeGlueWord_ofFn_comp`): permuting the labels and the components together reindexes the
-decoded word through `Equiv.piCongrLeft`, the reindexing along which the glue-word isometry is
-natural.  Replacing the components by an equal family reindexed along `σ` reindexes the digit
-list along `σ` (`encodeGlueWord_piGlueAlphabetCongr_eq_ofFn`,
-`encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD`); in particular, reading the
-positions of a list of components as an explicitly given family does not change digit lists
-(`encodeGlueWord_piGlueAlphabetCongr`).
+For a word given by its labels {forward_lean}`List.ofFn d`, validity is the range condition on each
+label ({forward (full := TauCeti.isValidGlueWord_ofFn_iff)}`isValidGlueWord_ofFn_iff`), and decoding
+is natural under permutations of the components
+({forward (full := TauCeti.decodeGlueWord_ofFn_comp)}`decodeGlueWord_ofFn_comp`): permuting the
+labels and the components together reindexes the decoded word through {name}`Equiv.piCongrLeft`, the
+reindexing along which the glue-word isometry is natural. Replacing the components by an equal
+family reindexed along $`\sigma` reindexes the digit list along $`\sigma`
+({forward (full := TauCeti.encodeGlueWord_piGlueAlphabetCongr_eq_ofFn)}`encodeGlueWord_piGlueAlphabetCongr_eq_ofFn`,
+{forward (full := TauCeti.encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD)}`encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD`);
+in particular, reading the positions of a list of components as an explicitly given family does not
+change digit lists
+({forward (full := TauCeti.encodeGlueWord_piGlueAlphabetCongr)}`encodeGlueWord_piGlueAlphabetCongr`).
 
 Sums, shortest norms, and canonical rational dual-lattice representatives of glue words can be
-computed directly on their digit words: `glueWordAdd` adds two digit words label by label
-(`encodeGlueWord_add`), `glueWordMinimum` sums the shortest norms of the printed labels, giving the
-shortest norm `μ(w)` of the coset named by the word (`glueWordMinimum_encodeGlueWord`), and
-`glueWordVector` evaluates `TauCeti.DynkinType.glueLabelVector` on each coordinate, giving the
-shortest dual-lattice vector of any valid digit word (`glueWordVector_encodeGlueWord`,
-`form_glueWordVector_self`). Finite checks on printed glue words therefore evaluate by `decide`.
-Like digit lists, shortest norms are unchanged by passing to an equal family of components
-(`TauCeti.DynkinType.sum_glueMinimum_piGlueAlphabetCongr`).
+computed directly on their digit words: {forward (full := TauCeti.glueWordAdd)}`glueWordAdd` adds
+two digit words label by label ({forward (full := TauCeti.encodeGlueWord_add)}`encodeGlueWord_add`),
+{forward (full := TauCeti.glueWordMinimum)}`glueWordMinimum` sums the shortest norms of the printed
+labels, giving the shortest norm $`\mu(w)` of the coset named by the word
+({forward (full := TauCeti.glueWordMinimum_encodeGlueWord)}`glueWordMinimum_encodeGlueWord`), and
+{forward (full := TauCeti.glueWordVector)}`glueWordVector` evaluates
+{name}`TauCeti.DynkinType.glueLabelVector` on each coordinate, giving the shortest dual-lattice
+vector of any valid digit word
+({forward (full := TauCeti.glueWordVector_encodeGlueWord)}`glueWordVector_encodeGlueWord`,
+{forward (full := TauCeti.form_glueWordVector_self)}`form_glueWordVector_self`). Finite checks on
+printed glue words therefore evaluate by {name}`decide`. Like digit lists, shortest norms are
+unchanged by passing to an equal family of components
+({name}`TauCeti.DynkinType.sum_glueMinimum_piGlueAlphabetCongr`).
 
-For a constant type-`A` family, `typeAGlueWordOfDigits` reads digits modulo the alphabet size.
-`encodeGlueWord_typeA_eq` gives the encoder's residue formula, and
-`decoded_typeA_eq_image_ofDigits` identifies a set of checked decoded words with the image of
-this reader when the lists have the correct length and canonical digits.
+For a constant type-$`A` family,
+{forward (full := TauCeti.typeAGlueWordOfDigits)}`typeAGlueWordOfDigits` reads digits modulo the
+alphabet size. {forward (full := TauCeti.encodeGlueWord_typeA_eq)}`encodeGlueWord_typeA_eq` gives
+the encoder's residue formula, and
+{forward (full := TauCeti.decoded_typeA_eq_image_ofDigits)}`decoded_typeA_eq_image_ofDigits`
+identifies a set of checked decoded words with the image of this reader when the lists have the
+correct length and canonical digits.
 
-Reference: Conway and Sloane, *Sphere Packings, Lattices and Groups*, Chapter 16 §1.
+Reference: Conway and Sloane, _Sphere Packings, Lattices and Groups_, Chapter 16 §1.
 -/
 
 public section
@@ -146,10 +163,10 @@ theorem encodeGlueWord_injective : Function.Injective (encodeGlueWord t ht) := b
   have h := congrArg (decodeGlueWord t ht) h
   simpa only [decodeGlueWord_encodeGlueWord, Option.some.injEq] using h
 
-/-- **Digits of a reindexed glue word**: if the components `s k` over `Fin m` are the components
-`t (σ k)` for `σ : Fin m ≃ Fin n`, the image of a glue word `w` under
-`TauCeti.DynkinType.piGlueAlphabetCongr` has in position `k` the digit of `w` in position
-`σ k`. -/
+/-- *Digits of a reindexed glue word*: if the components $`s(k)` over {lean}`Fin m` are the
+components $`t(\sigma(k))` for {lean}`σ : Fin m ≃ Fin n`, the image of a glue word {lean}`w` under
+{name}`TauCeti.DynkinType.piGlueAlphabetCongr` has in position $`k` the digit of {lean}`w` in
+position $`\sigma k`. -/
 theorem encodeGlueWord_piGlueAlphabetCongr_eq_ofFn {m : ℕ} {s : Fin m → DynkinType}
     (hs : ∀ k, (s k).IsSimplyLaced) (σ : Fin m ≃ Fin n) (h : ∀ k, t (σ k) = s k)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -160,15 +177,15 @@ theorem encodeGlueWord_piGlueAlphabetCongr_eq_ofFn {m : ℕ} {s : Fin m → Dynk
     rw [DynkinType.piGlueAlphabetCongr_apply]
     exact DynkinType.val_glueLabelEquiv_symm_ofEq (h k) _ _ _)
 
-/-- Reading entry `i` of an encoded glue word with default `0` recovers the Conway--Sloane label
-of coordinate `i`. -/
+/-- Reading entry {lean}`i` of an encoded glue word with default $`0` recovers the Conway--Sloane
+label of coordinate {lean}`i`. -/
 theorem getD_encodeGlueWord (w : ∀ i, (t i).glueAlphabet (ht i)) (i : Fin n) :
     (encodeGlueWord t ht w).getD i 0 = (((t i).glueLabelEquiv (ht i)).symm (w i)).val := by
   rw [List.getD_eq_getElem _ _ (by simp), getElem_encodeGlueWord]
 
-/-- **Digits of a reindexed glue word, read off its digit list**: the image of a glue word `w`
-under `TauCeti.DynkinType.piGlueAlphabetCongr` along `σ : Fin m ≃ Fin n` has in position `k` the
-entry of the digit list of `w` in position `σ k`. -/
+/-- *Digits of a reindexed glue word, read off its digit list*: the image of a glue word {lean}`w`
+under {name}`TauCeti.DynkinType.piGlueAlphabetCongr` along {lean}`σ : Fin m ≃ Fin n` has in position
+$`k` the entry of the digit list of {lean}`w` in position $`\sigma k`. -/
 theorem encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD {m : ℕ} {s : Fin m → DynkinType}
     (hs : ∀ k, (s k).IsSimplyLaced) (σ : Fin m ≃ Fin n) (h : ∀ k, t (σ k) = s k)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -179,8 +196,8 @@ theorem encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD {m : ℕ} {s : Fin m →
   funext k
   exact (getD_encodeGlueWord t ht w (σ k)).symm
 
-/-- The Conway--Sloane digit label in coordinate `k` of a glue word reindexed along `σ` is the
-digit of the original word in position `σ k`. -/
+/-- The Conway--Sloane digit label in coordinate {lean}`k` of a glue word reindexed along {lean}`σ`
+is the digit of the original word in position {lean}`σ k`. -/
 theorem val_glueLabelEquiv_symm_piGlueAlphabetCongr {m : ℕ} {s : Fin m → DynkinType}
     (hs : ∀ k, (s k).IsSimplyLaced) (σ : Fin m ≃ Fin n) (h : ∀ k, t (σ k) = s k)
     (w : ∀ i, (t i).glueAlphabet (ht i)) (k : Fin m) :
@@ -190,9 +207,9 @@ theorem val_glueLabelEquiv_symm_piGlueAlphabetCongr {m : ℕ} {s : Fin m → Dyn
   rw [← getD_encodeGlueWord, encodeGlueWord_piGlueAlphabetCongr_eq_ofFn_getD,
     List.getD_eq_getElem _ _ (by simp), List.getElem_ofFn]
 
-/-- **Digits are unchanged by passing to an equal family of components**: if the components
-`s k` over `Fin m` are the components `t k` over `Fin n` read along `m = n`, then a glue word and
-its image under `TauCeti.DynkinType.piGlueAlphabetCongr` have the same digit list. -/
+/-- *Digits are unchanged by passing to an equal family of components*: if the components $`s(k)`
+over {lean}`Fin m` are the components $`t(k)` over {lean}`Fin n` read along $`m = n`, then a glue
+word and its image under {name}`TauCeti.DynkinType.piGlueAlphabetCongr` have the same digit list. -/
 theorem encodeGlueWord_piGlueAlphabetCongr {m : ℕ} {s : Fin m → DynkinType}
     (hs : ∀ k, (s k).IsSimplyLaced) (hmn : m = n) (h : ∀ k, t (finCongr hmn k) = s k)
     (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -231,7 +248,7 @@ theorem encodeGlueWord_piGlueAlphabetCongr {m : ℕ} {s : Fin m → DynkinType}
   simp only [decodeGlueWord]
   split_ifs <;> simp_all
 
-/-! ### Words given by their labels, and permutations of the components -/
+/-! ## Words given by their labels, and permutations of the components -/
 
 /-- A word given by its labels is valid exactly when each label lies in the alphabet of its
 component. -/
@@ -245,10 +262,10 @@ theorem decodeGlueWord_ofFn (d : Fin n → ℕ) (hd : ∀ i, d i < (t i).glueLab
       some fun i ↦ (t i).glueLabelEquiv (ht i) ⟨d i, hd i⟩ := by
   rw [decodeGlueWord_eq_some_iff, encodeGlueWord_glueLabelEquiv]
 
-/-- **Decoding is natural under permutations of the components.** Reindexing the labels of a
-word along `σ : Fin m ≃ Fin n` and decoding against the reindexed components `k ↦ t (σ k)`
-reindexes the decoded word; in particular the reindexed word is valid exactly when the original
-one is. -/
+/-- *Decoding is natural under permutations of the components.* Reindexing the labels of a word
+along {lean}`σ : Fin m ≃ Fin n` and decoding against the reindexed components
+{lean}`fun k ↦ t (σ k)` reindexes the decoded word; in particular the reindexed word is valid
+exactly when the original one is. -/
 theorem decodeGlueWord_ofFn_comp {m : ℕ} (σ : Fin m ≃ Fin n) (d : Fin n → ℕ) :
     decodeGlueWord (fun k ↦ t (σ k)) (fun k ↦ ht (σ k)) (List.ofFn (d ∘ σ)) =
       (decodeGlueWord t ht (List.ofFn d)).map
@@ -267,14 +284,15 @@ theorem decodeGlueWord_ofFn_comp {m : ℕ} (σ : Fin m ≃ Fin n) (d : Fin n →
 
 /-! ### Digit arithmetic of glue words -/
 
-/-- The digit word of the sum of two glue words, computed label by label from their digit words
-with `TauCeti.DynkinType.glueLabelAdd` (`encodeGlueWord_add`); a missing label reads as `0`. -/
+/-- The digit word of the sum of two glue words, computed label by label from their digit words with
+{name}`TauCeti.DynkinType.glueLabelAdd` ({forward}`encodeGlueWord_add`); a missing label reads as
+$`0`. -/
 @[expose] def glueWordAdd (l l' : List ℕ) : List ℕ :=
   List.ofFn fun i : Fin n ↦ (t i).glueLabelAdd (l.getD i 0) (l'.getD i 0)
 
-/-- The shortest norm `μ(w)` of a glue word, computed from its digit word as the sum of the
-shortest norms `TauCeti.DynkinType.glueLabelMinimum` of its labels
-(`glueWordMinimum_encodeGlueWord`); a missing label reads as `0`. -/
+/-- The shortest norm $`\mu(w)` of a glue word, computed from its digit word as the sum of the
+shortest norms {name}`TauCeti.DynkinType.glueLabelMinimum` of its labels
+({forward}`glueWordMinimum_encodeGlueWord`); a missing label reads as $`0`. -/
 @[expose] def glueWordMinimum (l : List ℕ) : ℚ :=
   ∑ i : Fin n, (t i).glueLabelMinimum (l.getD i 0)
 
@@ -298,7 +316,7 @@ theorem glueWordMinimum_def (l : List ℕ) :
     glueWordMinimum t l = ∑ i : Fin n, (t i).glueLabelMinimum (l.getD i 0) :=
   (rfl)
 
-/-- **The digit word of a sum of glue words is the label-wise sum of their digit words.** -/
+/-- *The digit word of a sum of glue words is the label-wise sum of their digit words.* -/
 @[simp]
 theorem encodeGlueWord_add (w w' : ∀ i, (t i).glueAlphabet (ht i)) :
     encodeGlueWord t ht (w + w') =
@@ -309,8 +327,8 @@ theorem encodeGlueWord_add (w w' : ∀ i, (t i).glueAlphabet (ht i)) :
   rw [getD_encodeGlueWord, getD_encodeGlueWord, Pi.add_apply,
     DynkinType.val_glueLabelEquiv_symm_add]
 
-/-- **The shortest norm of a glue word is read off its digit word**:
-`glueWordMinimum` of the digits of `w` is `μ(w) = ∑ i, μ_(t i)(w_i)`. -/
+/-- *The shortest norm of a glue word is read off its digit word*:
+{name}`glueWordMinimum` of the digits of {lean}`w` is $`\mu(w) = \sum_i \mu_{t(i)}(w_i)`. -/
 @[simp]
 theorem glueWordMinimum_encodeGlueWord (w : ∀ i, (t i).glueAlphabet (ht i)) :
     glueWordMinimum t (encodeGlueWord t ht w) = ∑ i, (t i).glueMinimum (ht i) (w i) := by
@@ -323,24 +341,28 @@ section GlueWordVector
 
 open IntegralLattice
 
-/-- **Computable dual-lattice vector of a digit glue word** `l : List ℕ` for an ordered family
-`t : Fin n → DynkinType`, in componentwise Bourbaki simple-root coordinates
-`∀ i, Fin (t i).rank → ℚ`.  When every component of `t` is valid and simply laced and
-`IsValidGlueWord t l` holds, this is the canonical shortest representative of the discriminant
-coset named by `l` (`mk_glueWordVector_of_decodeGlueWord_eq_some`, `form_glueWordVector_self`).
-Missing entries default to digit `0` (hence `0`), while out-of-range digits follow
-`TauCeti.DynkinType.glueLabelVector` (`0`, except on `Aₘ` where digit `d` gives a dual-carrier
-representative of `d • ω₁`, guaranteed shortest for `d ≤ m + 1`). -/
+/-- *Computable dual-lattice vector of a digit glue word* {lean}`l : List ℕ` for an ordered family
+{lean}`t : Fin n → DynkinType`, in componentwise Bourbaki simple-root coordinates
+{lean}`∀ i, Fin (t i).rank → ℚ`. When every component of {lean}`t` is valid and simply laced and
+{lean}`IsValidGlueWord t l` holds, this is the canonical shortest representative of the discriminant
+coset named by {lean}`l` ({forward}`mk_glueWordVector_of_decodeGlueWord_eq_some`,
+{forward}`form_glueWordVector_self`). Missing entries default to digit $`0` (hence $`0`), while
+out-of-range digits follow {name}`TauCeti.DynkinType.glueLabelVector` ($`0`, except on $`A_m` where
+digit $`d` gives a dual-carrier representative of $`d \cdot \omega_1`, guaranteed shortest for
+$`d \le m + 1`). -/
 def glueWordVector {n : ℕ} (t : Fin n → DynkinType) (l : List ℕ) :
     ∀ i, Fin (t i).rank → ℚ :=
   fun i ↦ (t i).glueLabelVector (l.getD i 0)
 
-/-- `glueWordVector` applies `glueLabelVector` coordinatewise with default digit `0`. -/
+/-- {name}`glueWordVector` applies
+{name (full := TauCeti.DynkinType.glueLabelVector)}`glueLabelVector` coordinatewise with default
+digit $`0`. -/
 theorem glueWordVector_def {n : ℕ} (t : Fin n → DynkinType) (l : List ℕ) :
     glueWordVector t l = fun i ↦ (t i).glueLabelVector (l.getD i 0) :=
   (rfl)
 
-/-- Evaluating `glueWordVector` at component `i` gives `(t i).glueLabelVector (l.getD i 0)`. -/
+/-- Evaluating {name}`glueWordVector` at component {lean}`i` gives
+{lean}`(t i).glueLabelVector (l.getD i 0)`. -/
 @[simp]
 theorem glueWordVector_apply {n : ℕ} (t : Fin n → DynkinType) (l : List ℕ) (i : Fin n) :
     glueWordVector t l i = (t i).glueLabelVector (l.getD i 0) :=
@@ -360,15 +382,17 @@ theorem glueWordVector_replicate_zero {n : ℕ} (t : Fin n → DynkinType) (m : 
   funext i
   simp [List.getD_eq_getElem?_getD]
 
-/-- On `List.ofFn d`, the `i`-th component of `glueWordVector` is `(t i).glueLabelVector (d i)`. -/
+/-- On {lean}`List.ofFn d`, the $`i`-th component of {name}`glueWordVector` is
+{name (full := TauCeti.DynkinType.glueLabelVector)}`glueLabelVector` of $`t(i)` at the digit
+$`d(i)`. -/
 @[simp]
 theorem glueWordVector_ofFn {n : ℕ} (t : Fin n → DynkinType) (d : Fin n → ℕ) :
     glueWordVector t (List.ofFn d) = fun i ↦ (t i).glueLabelVector (d i) := by
   funext i
   rw [glueWordVector_apply, List.getD_eq_getElem _ _ (by simp), List.getElem_ofFn]
 
-/-- **Compatibility with `encodeGlueWord`**: evaluating `glueWordVector` on the digit list of a
-glue word `w` recovers `DynkinType.glueWordRepresentativeVector t ht w`. -/
+/-- *Compatibility with {name}`encodeGlueWord`*: evaluating {name}`glueWordVector` on the digit list
+of a glue word {lean}`w` recovers {lean}`DynkinType.glueWordRepresentativeVector t ht w`. -/
 @[simp]
 theorem glueWordVector_encodeGlueWord {n : ℕ} (t : Fin n → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) (w : ∀ i, (t i).glueAlphabet (ht i)) :
@@ -378,15 +402,15 @@ theorem glueWordVector_encodeGlueWord {n : ℕ} (t : Fin n → DynkinType)
   rw [glueWordVector_apply, List.getD_eq_getElem _ _ (by simp), getElem_encodeGlueWord,
     DynkinType.glueWordRepresentativeVector_apply, DynkinType.glueRepresentativeVector_def]
 
-/-- If `l` decodes to `w`, then `glueWordVector t l` equals
-`glueWordRepresentativeVector t ht w`. -/
+/-- If {lean}`l` decodes to {lean}`w`, then {lean}`glueWordVector t l` equals
+{lean}`DynkinType.glueWordRepresentativeVector t ht w`. -/
 theorem glueWordVector_eq_of_decodeGlueWord_eq_some {n : ℕ} (t : Fin n → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) {l : List ℕ} {w : ∀ i, (t i).glueAlphabet (ht i)}
     (hw : decodeGlueWord t ht l = some w) :
     glueWordVector t l = DynkinType.glueWordRepresentativeVector t ht w := by
   rw [(decodeGlueWord_eq_some_iff t ht l w).mp hw, glueWordVector_encodeGlueWord]
 
-/-- Every `glueWordVector` lies in the dual carrier of the orthogonal sum of component root
+/-- Every {name}`glueWordVector` lies in the dual carrier of the orthogonal sum of component root
 lattices when all components are valid and simply laced. -/
 theorem glueWordVector_mem_dualCarrier {n : ℕ} (t : Fin n → DynkinType)
     (hv : ∀ i, (t i).Valid) (ht : ∀ i, (t i).IsSimplyLaced) (l : List ℕ) :
@@ -394,8 +418,8 @@ theorem glueWordVector_mem_dualCarrier {n : ℕ} (t : Fin n → DynkinType)
   (mem_dualCarrier_pi_iff _ _).mpr fun i ↦
     (t i).glueLabelVector_mem_dualCarrier (hv i) (ht i) (l.getD i 0)
 
-/-- If `l` decodes to `w`, then `glueWordVector t l` represents the discriminant coset
-`glueWordIsometry t ht hv w`. -/
+/-- If {lean}`l` decodes to {lean}`w`, then {lean}`glueWordVector t l` represents the discriminant
+coset {lean}`DynkinType.glueWordIsometry t ht hv w`. -/
 theorem mk_glueWordVector_of_decodeGlueWord_eq_some {n : ℕ} (t : Fin n → DynkinType)
     (hv : ∀ i, (t i).Valid) (ht : ∀ i, (t i).IsSimplyLaced) {l : List ℕ}
     {w : ∀ i, (t i).glueAlphabet (ht i)} (hw : decodeGlueWord t ht l = some w) :
@@ -409,8 +433,9 @@ theorem mk_glueWordVector_of_decodeGlueWord_eq_some {n : ℕ} (t : Fin n → Dyn
       (DynkinType.coe_glueWordRepresentative t ht hv w).symm)
   rw [heq, DynkinType.mk_glueWordRepresentative]
 
-/-- **Squared norm of `glueWordVector`**: for every valid digit word `l`, the squared norm of
-`glueWordVector t l` equals `glueWordMinimum t l`, the shortest norm of the coset named by `l`. -/
+/-- *Squared norm of {name}`glueWordVector`*: for every valid digit word {lean}`l`, the squared norm
+of {lean}`glueWordVector t l` equals {lean}`glueWordMinimum t l`, the shortest norm of the coset
+named by {lean}`l`. -/
 theorem form_glueWordVector_self {n : ℕ} (t : Fin n → DynkinType)
     (hv : ∀ i, (t i).Valid) (ht : ∀ i, (t i).IsSimplyLaced) {l : List ℕ}
     (hl : IsValidGlueWord t l) :
@@ -421,9 +446,10 @@ theorem form_glueWordVector_self {n : ℕ} (t : Fin n → DynkinType)
     DynkinType.form_glueWordRepresentativeVector_self t ht hv w,
     (decodeGlueWord_eq_some_iff t ht l w).mp hw, glueWordMinimum_encodeGlueWord]
 
-/-- **Squared norm of `glueWordVector` from componentwise label bounds**: if every one of the `n`
-component labels `l.getD i 0` lies in range, the squared norm of `glueWordVector t l` is
-`glueWordMinimum t l`; unlike `form_glueWordVector_self`, the list `l` may be longer than `n`. -/
+/-- *Squared norm of {name}`glueWordVector` from componentwise label bounds*: if every one of the
+{lean}`n` component labels {name}`List.getD` of $`l` at $`i` with default $`0` lies in range, the
+squared norm of {lean}`glueWordVector t l` is {lean}`glueWordMinimum t l`; unlike
+{name}`form_glueWordVector_self`, the list {lean}`l` may be longer than {lean}`n`. -/
 theorem form_glueWordVector_self_of_getD_lt {n : ℕ} (t : Fin n → DynkinType)
     (hv : ∀ i, (t i).Valid) (ht : ∀ i, (t i).IsSimplyLaced) {l : List ℕ}
     (hl : ∀ i : Fin n, l.getD i 0 < (t i).glueLabelCount) :
@@ -433,8 +459,10 @@ theorem form_glueWordVector_self_of_getD_lt {n : ℕ} (t : Fin n → DynkinType)
   exact Finset.sum_congr rfl fun i _ ↦
     (t i).form_glueLabelVector_self (hv i) (ht i) ⟨_, hl i⟩
 
-/-- **Naturality of `glueWordVector` under `gluedLatticeIsometryOfEq`**: identifying two equal
-families of components on `Fin n` and `Fin m` (`m = n`) preserves `glueWordVector`. -/
+/-- *Naturality of {name}`glueWordVector` under
+{name (full := TauCeti.DynkinType.gluedLatticeIsometryOfEq)}`gluedLatticeIsometryOfEq`*: identifying
+two equal families of components on {lean}`Fin n` and {lean}`Fin m` ($`m = n`) preserves
+{name}`glueWordVector`. -/
 @[simp]
 theorem gluedLatticeIsometryOfEq_glueWordVector {n : ℕ} (t : Fin n → DynkinType)
     (ht : ∀ i, (t i).IsSimplyLaced) (hv : ∀ i, (t i).Valid)
@@ -458,22 +486,22 @@ theorem gluedLatticeIsometryOfEq_glueWordVector {n : ℕ} (t : Fin n → DynkinT
 
 end GlueWordVector
 
-/-! ### Constant type-`A` families -/
+/-! ### Constant type-$`A` families -/
 
-/-- Read a digit list as a word in `m` copies of the type-`Aₙ` glue alphabet, reducing its
-entries modulo `n + 1` and using zero for any missing entries. Unlike `decodeGlueWord`, this
+/-- Read a digit list as a word in {lean}`m` copies of the type-$`A_n` glue alphabet, reducing its
+entries modulo $`n + 1` and using zero for any missing entries. Unlike {name}`decodeGlueWord`, this
 construction does not check the digit ranges or the length. -/
 def typeAGlueWordOfDigits (n m : ℕ) (l : List ℕ) :
     Fin m → (DynkinType.A n).glueAlphabet (DynkinType.isSimplyLaced_A n) :=
   fun i ↦ ((l.getD i 0 : ℕ) : ZMod (n + 1))
 
-/-- Each coordinate of a type-`A` digit word is the corresponding digit reduced modulo the
+/-- Each coordinate of a type-$`A` digit word is the corresponding digit reduced modulo the
 alphabet size. -/
 @[simp] theorem typeAGlueWordOfDigits_apply (n m : ℕ) (l : List ℕ) (i : Fin m) :
     typeAGlueWordOfDigits n m l i = ((l.getD i 0 : ℕ) : ZMod (n + 1)) :=
   (rfl)
 
-/-- Encoding a word in a constant type-`A` family lists its least nonnegative residues. -/
+/-- Encoding a word in a constant type-$`A` family lists its least nonnegative residues. -/
 theorem encodeGlueWord_typeA_eq (n m : ℕ)
     (w : Fin m → (DynkinType.A n).glueAlphabet (DynkinType.isSimplyLaced_A n)) :
     encodeGlueWord (fun _ : Fin m ↦ DynkinType.A n)
@@ -486,7 +514,7 @@ theorem encodeGlueWord_typeA_eq (n m : ℕ)
   exact congrArg Fin.val (DynkinType.glueLabelEquiv_A_symm_apply n
     (DynkinType.isSimplyLaced_A n) (w i))
 
-/-- Reading the encoded digits of a type-`A` word recovers the word. -/
+/-- Reading the encoded digits of a type-$`A` word recovers the word. -/
 @[simp] theorem typeAGlueWordOfDigits_encodeGlueWord (n m : ℕ)
     (w : Fin m → (DynkinType.A n).glueAlphabet (DynkinType.isSimplyLaced_A n)) :
     typeAGlueWordOfDigits n m (encodeGlueWord (fun _ : Fin m ↦ DynkinType.A n)
@@ -496,7 +524,7 @@ theorem encodeGlueWord_typeA_eq (n m : ℕ)
     List.getD_eq_getElem _ _ (by simp), List.getElem_ofFn]
   exact ZMod.natCast_zmod_val (n := n + 1) (w i)
 
-/-- On a set of correctly sized lists of canonical type-`A` digits, checked decoding gives
+/-- On a set of correctly sized lists of canonical type-$`A` digits, checked decoding gives
 exactly the image of the digit-word construction. The hypothesis can be verified by finite
 computation for an explicit table of glue generators. -/
 theorem decoded_typeA_eq_image_ofDigits (n m : ℕ) (s : Set (List ℕ))

@@ -15,28 +15,31 @@ public import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An order-three Cartan action and specialization of its fixed module
 
-The integral matrix `[[0,-1],[1,-1]]` acts with order three on a rank-two free
+The integral matrix $`[[0,-1],[1,-1]]` acts with order three on a rank-two free
 cocharacter lattice. Such an action is permitted on the Cartan part of a root-free
 reductive datum: there are no root vectors to constrain it. Its fixed lattice is zero,
-but after reduction modulo three the vector `(-1,1)` is fixed and nonzero.
+but after reduction modulo three the vector $`(-1,1)` is fixed and nonzero.
 
-`TauCeti.OrderThreeCartan.fixedSubmoduleEquiv` identifies the fixed module over every
-commutative ring with the annihilator of three. The explicit unimodular diagonalization
-of the automorphism minus the identity has coefficients `1,3`.
-`TauCeti.OrderThreeCartan.not_surjective_fixedSubmoduleBaseChange` proves that the canonical
-map from scalar-extended integral fixed vectors to fixed vectors after extension is not
-surjective over `ZMod 3`. More generally, `surjective_fixedSubmoduleBaseChange_iff`
-characterizes surjectivity over any commutative ring by the absence of three-torsion.
-Thus absence of 2-torsion does not suffice for fixed modules
-to commute with scalar extension.
+{forward}`TauCeti.OrderThreeCartan.fixedSubmoduleEquiv` identifies the fixed module over every
+commutative ring with the annihilator of three. The explicit unimodular diagonalization of the
+automorphism minus the identity has coefficients $`1,3`.
+{forward}`TauCeti.OrderThreeCartan.not_surjective_fixedSubmoduleBaseChange` proves that the
+canonical map from scalar-extended integral fixed vectors to fixed vectors after extension is not
+surjective over {lean}`ZMod 3`. More generally,
+{forward (full := TauCeti.OrderThreeCartan.surjective_fixedSubmoduleBaseChange_iff)}`surjective_fixedSubmoduleBaseChange_iff`
+characterizes surjectivity over any commutative ring by the absence of three-torsion. Thus absence
+of 2-torsion does not suffice for fixed modules to commute with scalar extension.
 
-The construction uses Mathlib's `LinearMap.fixedSubmodule`, `Matrix.toLinearEquiv` and
-`TensorProduct.piScalarRight`, together with the canonical comparison
-`LinearMap.fixedSubmoduleBaseChange`.
+The construction uses Mathlib's {name}`LinearMap.fixedSubmodule`, {name}`Matrix.toLinearEquiv` and
+{name}`TensorProduct.piScalarRight`, together with the canonical comparison
+{name}`LinearMap.fixedSubmoduleBaseChange`.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace TauCeti.OrderThreeCartan
 
 variable (R : Type*) [CommRing R]
 
-/-- The matrix `[[0,-1],[1,-1]]` of the order-three automorphism of the rank-two
-cocharacter lattice, with entries in `R`. -/
+/-- The matrix $`[[0,-1],[1,-1]]` of the order-three automorphism of the rank-two
+cocharacter lattice, with entries in {lean}`R`. -/
 abbrev matrix : Matrix (Fin 2) (Fin 2) R := !![0, -1; 1, -1]
 
 /-- The specialization of the integral order-three Cartan automorphism. -/
@@ -88,7 +91,7 @@ theorem orderOf_automorphism [Nontrivial R] : orderOf (automorphism R) = 3 := by
     norm_num at hx
 
 /-- An explicit unimodular diagonalization of the automorphism minus the identity.
-Both change-of-basis matrices have determinant one; the diagonal factors are `1,3`. -/
+Both change-of-basis matrices have determinant one; the diagonal factors are $`1,3`. -/
 theorem mul_matrix_sub_one_mul_eq_diagonal :
     !![-1, 0; -1, -1] * (matrix R - 1) * !![1, -1; 0, 1] =
       Matrix.diagonal ![(1 : R), 3] := by
@@ -160,7 +163,7 @@ theorem fixedSubmodule_int_eq_bot :
   intro a ha
   omega
 
-/-- Reduction modulo three creates the fixed vector `(-1,1)`. -/
+/-- Reduction modulo three creates the fixed vector $`(-1,1)`. -/
 theorem neg_one_one_mem_fixedSubmodule_zmod_three :
     ![-1, 1] ∈ (automorphism (ZMod 3)).toLinearMap.fixedSubmodule := by
   rw [mem_fixedSubmodule_iff]

@@ -10,45 +10,48 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality of an integral lattice's discriminant group
 
-For a nondegenerate integral lattice `L`, the order of its discriminant group is the absolute
+For a nondegenerate integral lattice $`L`, the order of its discriminant group is the absolute
 value of any Gram determinant:
 
-```text
+```
 #(Lᵛ / L) = |det Gram(L)|.
 ```
 
-This is the symmetric case of `LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det`, which
-computes the index `[Lᵛ : L]` as a Gram determinant for any nondegenerate rational form.  Given a
-carrier basis `b`, the corresponding bilinear dual basis is a basis of `Lᵛ`, while `b` itself
-gives a basis of the copy of `L` inside `Lᵛ`; the change-of-basis matrix between them is the Gram
-matrix of `b`: the coefficient of `b j` along the dual vector indexed by `i` is `B(b j, b i)`,
-which equals `B(b i, b j)` by symmetry.
+This is the symmetric case of {name}`LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det`,
+which computes the index $`[L^v : L]` as a Gram determinant for any nondegenerate rational form.
+Given a carrier basis $`b`, the corresponding bilinear dual basis is a basis of $`L^v`, while $`b`
+itself gives a basis of the copy of $`L` inside $`L^v`; the change-of-basis matrix between them is
+the Gram matrix of $`b`: the coefficient of $`b_j` along the dual vector indexed by $`i` is
+$`B(b_j, b_i)`, which equals $`B(b_i, b_j)` by symmetry.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.dualCarrierBasis_toMatrix_carrierInDualBasis`: the associated
+* {forward}`TauCeti.IntegralLattice.dualCarrierBasis_toMatrix_carrierInDualBasis`: the associated
   change-of-basis matrix is the Gram matrix.
-* `TauCeti.IntegralLattice.natCard_discriminantGroup_eq_natAbs_gramDet`: the basis-relative
+* {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup_eq_natAbs_gramDet`: the basis-relative
   cardinality formula.
-* `TauCeti.IntegralLattice.natCard_discriminantGroup`: the discriminant-group cardinality is the
-  lattice discriminant.
-* `TauCeti.IntegralLattice.natCard_discriminantGroup_ofGramMatrix`: the formula for a lattice
-  constructed from an integral symmetric matrix.
-* `TauCeti.IntegralLattice.inv_smul_mem_carrier_of_forall_dvd`: for `p` prime to `det L`, a vector
-  pairing into `pℤ` with all of `L` lies in `p L`.
-* `TauCeti.IntegralLattice.exists_isCoprime_integralForm`: for a prime `p` prime to `det L`, a
-  vector outside `p L` pairs with some lattice vector coprimely to `p`.
-* `TauCeti.IntegralLattice.natCard_discriminantGroup_dvd_pow_finrank` and
-  `TauCeti.IntegralLattice.exists_mem_dualCarrier_eq_nsmul`: a discriminant group killed by `n`
-  has order dividing `n^r`, `r` the rank, and if the order is `n^r` then `L = nLᵛ`.
+* {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup`: the discriminant-group cardinality
+  is the lattice discriminant.
+* {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup_ofGramMatrix`: the formula for a
+  lattice constructed from an integral symmetric matrix.
+* {forward}`TauCeti.IntegralLattice.inv_smul_mem_carrier_of_forall_dvd`: for $`p` prime to
+  $`\det L`, a vector pairing into $`p\mathbb{Z}` with all of $`L` lies in $`pL`.
+* {forward}`TauCeti.IntegralLattice.exists_isCoprime_integralForm`: for a prime $`p` prime to
+  $`\det L`, a vector outside $`pL` pairs with some lattice vector coprimely to $`p`.
+* {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup_dvd_pow_finrank` and
+  {forward}`TauCeti.IntegralLattice.exists_mem_dualCarrier_eq_nsmul`: a discriminant group killed by
+  $`n` has order dividing $`n^r`, $`r` the rank, and if the order is $`n^r` then $`L = nL^v`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -79,8 +82,8 @@ theorem dualCarrierBasis_toMatrix_carrierInDualBasis (L : IntegralLattice V)
 
 open Classical in
 /-- The discriminant group has cardinality equal to the absolute value of the Gram determinant in
-any carrier basis. For a degenerate lattice both sides are `0`: the discriminant group is
-infinite, so its cardinality is `0`. -/
+any carrier basis. For a degenerate lattice both sides are $`0`: the discriminant group is
+infinite, so its cardinality is $`0`. -/
 theorem natCard_discriminantGroup_eq_natAbs_gramDet (L : IntegralLattice V)
     {ι : Type v} [Fintype ι] (b : Basis ι ℤ L) :
     Nat.card L.DiscriminantGroup = (L.gramDet b).natAbs := by
@@ -98,16 +101,17 @@ theorem natCard_discriminantGroup_eq_natAbs_gramDet (L : IntegralLattice V)
     rw [Nat.card_eq_zero_of_infinite, ← L.discriminant_eq_natAbs_gramDet b,
       (L.discriminant_eq_zero_iff).mpr h]
 
-/-- **The order of the discriminant group is the lattice discriminant.** For a degenerate lattice
-both sides are `0`: the discriminant group is infinite, so its cardinality is `0`. -/
+/-- *The order of the discriminant group is the lattice discriminant.* For a degenerate lattice
+both sides are $`0`: the discriminant group is infinite, so its cardinality is $`0`. -/
 theorem natCard_discriminantGroup (L : IntegralLattice V) :
     Nat.card L.DiscriminantGroup = L.discriminant := by
   classical
   rw [L.natCard_discriminantGroup_eq_natAbs_gramDet (Module.Free.chooseBasis ℤ L),
     L.discriminant_eq_natAbs_gramDet (Module.Free.chooseBasis ℤ L)]
 
-/-- **Vectors pairing into `pℤ` are divisible by `p`** when `p` is prime to the discriminant: if
-`p` divides the pairing of `v` with every lattice vector, then `v / p` lies in `L`. -/
+/-- *Vectors pairing into $`p\mathbb{Z}` are divisible by {lean}`p`* when {lean}`p` is prime to the
+discriminant: if {lean}`p` divides the pairing of {lean}`v` with every lattice vector, then $`v / p`
+lies in {lean}`L`. -/
 theorem inv_smul_mem_carrier_of_forall_dvd (L : IntegralLattice V) {p : ℕ}
     [NeZero p] (hp : p.Coprime L.discriminant) {v : L}
     (hv : ∀ w : L, (p : ℤ) ∣ L.integralForm v w) :
@@ -134,8 +138,8 @@ theorem inv_smul_mem_carrier_of_forall_dvd (L : IntegralLattice V) {p : ℕ}
     ((addOrderOf_dvd_natCard x).trans (L.natCard_discriminantGroup).dvd)
   exact (L.discriminantGroup_mk_eq_zero_iff _).mp (AddMonoid.addOrderOf_eq_one_iff.mp horder)
 
-/-- **A vector outside `p L` pairs with some lattice vector coprimely to `p`** when the prime `p`
-is prime to the discriminant. -/
+/-- *A vector outside $`pL` pairs with some lattice vector coprimely to {lean}`p`* when the prime
+{lean}`p` is prime to the discriminant. -/
 theorem exists_isCoprime_integralForm (L : IntegralLattice V) {p : ℕ}
     (hp : p.Prime) (hd : p.Coprime L.discriminant) {v : L} (hv : ∀ y : L, v ≠ (p : ℤ) • y) :
     ∃ w : L, IsCoprime (L.integralForm v w) p := by
@@ -148,22 +152,22 @@ theorem exists_isCoprime_integralForm (L : IntegralLattice V) {p : ℕ}
 open Classical in
 /-- The discriminant group of a lattice constructed from an integral symmetric matrix has
 cardinality equal to the absolute value of that matrix's determinant; for a singular matrix both
-sides are `0`, the discriminant group being infinite. -/
+sides are $`0`, the discriminant group being infinite. -/
 @[simp]
 theorem natCard_discriminantGroup_ofGramMatrix {ι : Type v} [Fintype ι]
     (b : Basis ι ℚ V) (G : Matrix ι ι ℤ) (hG : G.IsSymm) :
     Nat.card (ofGramMatrix b G hG).DiscriminantGroup = G.det.natAbs := by
   rw [natCard_discriminantGroup, discriminant_ofGramMatrix]
 
-/-! ## Discriminant groups killed by `n` -/
+/-! ## Discriminant groups killed by $`n` -/
 
 section Torsion
 
 variable (L : IntegralLattice V) [L.IsNondegenerate] (n : ℕ)
 
 omit [L.IsNondegenerate] in
-/-- A dual vector whose discriminant class is killed by `n` has its `n`-th multiple in the
-lattice. -/
+/-- A dual vector whose discriminant class is killed by {lean}`n` has its {lean}`n`-th multiple in
+the lattice. -/
 theorem nsmul_mem_carrier (hn : ∀ x : L.DiscriminantGroup, n • x = 0)
     (y : L.dualCarrier) : n • (y : V) ∈ L.carrier := by
   have h := hn (L.carrierInDual.mkQ y)
@@ -171,7 +175,8 @@ theorem nsmul_mem_carrier (hn : ∀ x : L.DiscriminantGroup, n • x = 0)
     Submodule.coe_smul_of_tower] at h
 
 omit [L.IsNondegenerate] in
-/-- When `nA_L = 0`, the image `nLᵛ` of multiplication by `n` lies in `L`, viewed inside `Lᵛ`. -/
+/-- When $`nA_L = 0`, the image $`nL^v` of multiplication by {lean}`n` lies in {lean}`L`, viewed
+inside $`L^v`. -/
 private theorem range_nsmul_le_carrierInDual (hn : ∀ x : L.DiscriminantGroup, n • x = 0) :
     (nsmulAddMonoidHom (α := L.dualCarrier) n).range ≤ L.carrierInDual.toAddSubgroup := by
   rintro _ ⟨y, rfl⟩
@@ -180,26 +185,26 @@ private theorem range_nsmul_le_carrierInDual (hn : ∀ x : L.DiscriminantGroup, 
   exact L.nsmul_mem_carrier n hn y
 
 omit [L.IsNondegenerate] in
-/-- The index of `L` in `Lᵛ` is the order of the discriminant group. -/
+/-- The index of {lean}`L` in $`L^v` is the order of the discriminant group. -/
 private theorem index_carrierInDual :
     L.carrierInDual.toAddSubgroup.index = Nat.card L.DiscriminantGroup :=
   AddSubgroup.index_eq_card _
 
-/-- The index of `nLᵛ` in `Lᵛ` is `n^r`, `r` the rank. -/
+/-- The index of $`nL^v` in $`L^v` is $`n^r`, $`r` the rank. -/
 private theorem index_range_nsmul :
     (nsmulAddMonoidHom (α := L.dualCarrier) n).range.index = n ^ finrank ℚ V := by
   rw [AddSubgroup.index_range_nsmul, finrank_dualCarrier]
 
-/-- **A discriminant group killed by `n` has order dividing `n^r`**, `r` the rank: it is a
-quotient of `Lᵛ/nLᵛ ≅ (ℤ/n)^r`. -/
+/-- *A discriminant group killed by {lean}`n` has order dividing $`n^r`*, $`r` the rank: it is a
+quotient of $`L^v/nL^v \cong (\mathbb{Z}/n)^r`. -/
 theorem natCard_discriminantGroup_dvd_pow_finrank
     (hn : ∀ x : L.DiscriminantGroup, n • x = 0) :
     Nat.card L.DiscriminantGroup ∣ n ^ finrank ℚ V := by
   rw [← L.index_carrierInDual, ← L.index_range_nsmul]
   exact AddSubgroup.index_dvd_of_le (L.range_nsmul_le_carrierInDual n hn)
 
-/-- **If the discriminant group is killed by `n` and has order `n^r`, `r` the rank, then
-`L = nLᵛ`**: every lattice vector is `n` times a dual vector. -/
+/-- *If the discriminant group is killed by {lean}`n` and has order $`n^r`, $`r` the rank, then
+$`L = nL^v`*: every lattice vector is {lean}`n` times a dual vector. -/
 theorem exists_mem_dualCarrier_eq_nsmul (hn : ∀ x : L.DiscriminantGroup, n • x = 0)
     (hcard : Nat.card L.DiscriminantGroup = n ^ finrank ℚ V) {x : V} (hx : x ∈ L.carrier) :
     ∃ y ∈ L.dualCarrier, x = n • y := by

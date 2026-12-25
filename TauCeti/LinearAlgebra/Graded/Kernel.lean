@@ -10,33 +10,37 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Order.ModularLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of perturbations by terms of higher degree
 
-Let `V = ⨁ₙ Vₙ` be a finite-dimensional vector space graded by the integers, let `T` be an
-endomorphism homogeneous of degree `d`, and let `S` be an endomorphism raising degrees by more
-than `d`: it maps `Vₙ` into `⨁_{m > n + d} Vₘ`. Then the kernel of `T + S` is no larger than the
-kernel of `T` (`LinearMap.IsHomogeneous.finrank_ker_add_le`).
+Let $`V = \bigoplus_n V_n` be a finite-dimensional vector space graded by the integers, let $`T` be
+an endomorphism homogeneous of degree $`d`, and let $`S` be an endomorphism raising degrees by more
+than $`d`: it maps $`V_n` into $`\bigoplus_{m > n + d} V_m`. Then the kernel of $`T + S` is no
+larger than the kernel of $`T` ({forward}`LinearMap.IsHomogeneous.finrank_ker_add_le`).
 
-The kernel of `T + S` is filtered by the subspaces `F n = ⨁_{m ≥ n} Vₘ`, and the leading
-component in `Vₙ` of an element of `ker (T + S) ∩ F n` lies in `ker T`. So each graded piece of
-this filtration of `ker (T + S)` embeds into `ker T ∩ Vₙ`, and the pieces `ker T ∩ Vₙ` are
-independent. Equivalently, `T` is the leading term of `T + S` for the filtration, and the rank of
-a filtered map is at least the rank of its leading term.
+The kernel of $`T + S` is filtered by the subspaces $`F(n) = \bigoplus_{m \ge n} V_m`, and the
+leading component in $`V_n` of an element of $`\ker (T + S) \cap F n` lies in $`\ker T`. So each
+graded piece of this filtration of $`\ker (T + S)` embeds into $`\ker T \cap V_n`, and the pieces
+$`\ker T \cap V_n` are independent. Equivalently, $`T` is the leading term of $`T + S` for the
+filtration, and the rank of a filtered map is at least the rank of its leading term.
 
-This is the linear algebra behind the semicontinuity of centralizer dimensions along a grading:
-for a Lie algebra graded by the eigenvalues of `ad h`, an element `e + y` with `e` homogeneous and
-`y` of strictly higher degree has a centralizer no larger than that of `e`.
+This is the linear algebra behind the semicontinuity of centralizer dimensions along a grading: for
+a Lie algebra graded by the eigenvalues of $`\operatorname{ad}(h)`, an element $`e + y` with $`e`
+homogeneous and $`y` of strictly higher degree has a centralizer no larger than that of $`e`.
 
 ## Main results
 
-* `LinearMap.IsHomogeneous.finrank_ker_add_le`: `dim ker (T + S) ≤ dim ker T`.
-* `Submodule.finrank_inf_le_finrank_inf_of_sup_eq_of_disjoint`: the inductive step, comparing the
-  dimensions of `A ⊓ F` and `B ⊓ F` along one step `F₀ = V₀ ⊕ F₁` of a filtration.
-* `iSupIndep.exists_biSup_ge_eq_top_and_biSup_ge_eq_bot`: the filtration `⨆ m ≥ n, 𝒜 m` of a
-  finite-dimensional space by an independent spanning family is everything for small `n` and zero
-  for large `n`.
+* {forward}`LinearMap.IsHomogeneous.finrank_ker_add_le`: $`\dim \ker (T + S) \le \dim \ker T`.
+* {forward}`Submodule.finrank_inf_le_finrank_inf_of_sup_eq_of_disjoint`: the inductive step,
+  comparing the dimensions of $`A \sqcap F` and $`B \sqcap F` along one step $`F_0 = V_0 \oplus F_1`
+  of a filtration.
+* {forward}`iSupIndep.exists_biSup_ge_eq_top_and_biSup_ge_eq_bot`: the filtration
+  $`\bigsqcup_{m \ge n} \mathcal{A}(m)` of a finite-dimensional space by an independent spanning
+  family is everything for small $`n` and zero for large $`n`.
 -/
 
 public section
@@ -47,9 +51,9 @@ variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
 /-! ### The filtration by degree -/
 
-/-- An independent family `𝒜` spanning a finite-dimensional space has finitely many nonzero
-members, so its part `⨆ m ≥ n, 𝒜 m` of degree at least `n` is everything for small `n` and zero
-for large `n`. -/
+/-- An independent family {lean}`𝒜` spanning a finite-dimensional space has finitely many nonzero
+members, so its part $`\bigsqcup_{m \ge n} \mathcal{A}(m)` of degree at least $`n` is everything for
+small $`n` and zero for large $`n`. -/
 theorem iSupIndep.exists_biSup_ge_eq_top_and_biSup_ge_eq_bot [FiniteDimensional K V]
     {𝒜 : ℤ → Submodule K V} (h𝒜 : iSupIndep 𝒜) (h𝒜top : ⨆ n, 𝒜 n = ⊤) :
     ∃ lo hi : ℤ, lo ≤ hi ∧ ⨆ m ≥ lo, 𝒜 m = ⊤ ∧ ⨆ m ≥ hi, 𝒜 m = ⊥ := by
@@ -71,10 +75,11 @@ theorem iSupIndep.exists_biSup_ge_eq_top_and_biSup_ge_eq_bot [FiniteDimensional 
 
 namespace Submodule
 
-/-- **Comparing dimensions along one step of a filtration.** Let `F₀ = V₀ ⊕ F₁` be an internal
-direct sum, and let `A` and `B` be subspaces such that the component in `V₀` of every element of
-`A ⊓ F₀` modulo `F₁` lies in `B`, that is `V₀ ⊓ (A ⊓ F₀ ⊔ F₁) ≤ B`. If `A ⊓ F₁` has dimension at
-most that of `B ⊓ F₁`, then `A ⊓ F₀` has dimension at most that of `B ⊓ F₀`. -/
+/-- *Comparing dimensions along one step of a filtration.* Let $`F_0 = V_0 \oplus F_1` be an
+internal direct sum, and let {lean}`A` and {lean}`B` be subspaces such that the component in
+{lean}`V₀` of every element of $`A \sqcap F_0` modulo {lean}`F₁` lies in {lean}`B`, that is
+$`V_0 \sqcap (A \sqcap F_0 \sqcup F_1) \le B`. If $`A \sqcap F_1` has dimension at most that of
+$`B \sqcap F_1`, then $`A \sqcap F_0` has dimension at most that of $`B \sqcap F_0`. -/
 theorem finrank_inf_le_finrank_inf_of_sup_eq_of_disjoint [FiniteDimensional K V]
     {A B V₀ F₀ F₁ : Submodule K V}
     (hF : V₀ ⊔ F₁ = F₀) (hdisj : Disjoint V₀ F₁) (hB : V₀ ⊓ (A ⊓ F₀ ⊔ F₁) ≤ B)
@@ -108,10 +113,11 @@ variable [FiniteDimensional K V] {𝒜 : ℤ → Submodule K V}
 
 /-! ### Perturbations of homogeneous maps -/
 
-/-- **A perturbation by terms of higher degree does not enlarge the kernel.** Let `𝒜` be an
+/-- *A perturbation by terms of higher degree does not enlarge the kernel.* Let {lean}`𝒜` be an
 independent family of subspaces indexed by the integers which spans the finite-dimensional space
-`V`, let `T` be homogeneous of degree `d`, and let `S` map `𝒜 n` into the span of the `𝒜 m` with
-`m > n + d`. Then `ker (T + S)` has dimension at most that of `ker T`. -/
+{lean}`V`, let {lean}`T` be homogeneous of degree {lean}`d`, and let {lean}`S` map $`\mathcal{A} n`
+into the span of the $`\mathcal{A} m` with $`m > n + d`. Then {lean}`ker (T + S)` has dimension at
+most that of {lean}`ker T`. -/
 theorem IsHomogeneous.finrank_ker_add_le (h𝒜 : iSupIndep 𝒜) (h𝒜top : ⨆ n, 𝒜 n = ⊤)
     {T S : V →ₗ[K] V} {d : ℤ} (hT : IsHomogeneous T 𝒜 𝒜 d)
     (hS : ∀ ⦃n : ℤ⦄ ⦃v : V⦄, v ∈ 𝒜 n → S v ∈ ⨆ (m : ℤ) (_ : n + d < m), 𝒜 m) :

@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Primary.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups and primary decomposition of finite modules
 
 This file proves that the subgroup calculations used with finite bilinear and quadratic modules
-can be performed one prime at a time.  The `p`-primary part of a subgroup is its intersection with
-the ambient `p`-primary component, regarded as a subgroup of that component.  Bilinear and
+can be performed one prime at a time.  The $`p`-primary part of a subgroup is its intersection with
+the ambient $`p`-primary component, regarded as a subgroup of that component.  Bilinear and
 quadratic isotropy are equivalent to isotropy of all these primary parts.
 
-Orthogonal complementation is componentwise as well: inside the restricted `p`-primary module, the
-orthogonal complement of the `p`-primary part of `H` is the `p`-primary part of the orthogonal
-complement of `H`.  The reverse inclusion uses the primary decomposition of `H`; components at
-primes different from `p` are automatically orthogonal.
+Orthogonal complementation is componentwise as well: inside the restricted $`p`-primary module, the
+orthogonal complement of the $`p`-primary part of $`H` is the $`p`-primary part of the orthogonal
+complement of $`H`.  The reverse inclusion uses the primary decomposition of $`H`; components at
+primes different from $`p` are automatically orthogonal.
 
 ## Main results
 
-* `AddSubgroup.primaryPart`: the part of a subgroup in one primary component.
-* `TauCeti.FiniteBilinearModule.isIsotropic_iff_primaryPart`: bilinear isotropy can be checked on
-  every primary part.
-* `TauCeti.FiniteQuadraticModule.isIsotropic_iff_primaryPart`: quadratic isotropy can be checked on
-  every primary part.
-* `TauCeti.FiniteBilinearModule.primaryPart_orthogonalComplement`: orthogonal complementation
-  commutes with passage to a primary component.
+* {name}`AddSubgroup.primaryPart`: the part of a subgroup in one primary component.
+* {forward}`TauCeti.FiniteBilinearModule.isIsotropic_iff_primaryPart`: bilinear isotropy can be
+  checked on every primary part.
+* {forward}`TauCeti.FiniteQuadraticModule.isIsotropic_iff_primaryPart`: quadratic isotropy can be
+  checked on every primary part.
+* {forward}`TauCeti.FiniteBilinearModule.primaryPart_orthogonalComplement`: orthogonal
+  complementation commutes with passage to a primary component.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section

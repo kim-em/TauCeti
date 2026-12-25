@@ -9,15 +9,18 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.WeaklySemisimple
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.End.RangePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of fixed vectors
 
 Extending the inclusion of a fixed submodule gives a canonical map into the fixed
-submodule after scalar extension. `LinearMap.fixedSubmodule_baseChange_eq_ker`
-identifies the latter with the kernel of the scalar extension of `f - 1`.
+submodule after scalar extension. {forward}`LinearMap.fixedSubmodule_baseChange_eq_ker`
+identifies the latter with the kernel of the scalar extension of $`f - 1`.
 The comparison map and
-`Module.End.IsWeaklySemisimple.baseChange` require no flatness assumption.
+{forward}`Module.End.IsWeaklySemisimple.baseChange` require no flatness assumption.
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem subtype_comp_fixedSubmoduleBaseChange :
 
 end Semiring
 
-/-- After scalar extension, the fixed submodule is the kernel of the extension of `f - 1`. -/
+/-- After scalar extension, the fixed submodule is the kernel of the extension of $`f - 1`. -/
 theorem fixedSubmodule_baseChange_eq_ker {R M : Type*} [CommSemiring R] [AddCommGroup M]
     [Module R M] (f : M →ₗ[R] M) (A : Type*) [Semiring A] [Algebra R A] :
     (f.baseChange A).fixedSubmodule = ker ((f - 1).baseChange A) := by

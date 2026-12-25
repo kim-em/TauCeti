@@ -10,34 +10,40 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Milgram
 public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 import TauCeti.LinearAlgebra.Matrix.PosDef.Kronecker
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks of positive definite even unimodular lattices
 
-An even unimodular positive definite integral lattice exists in rank `n` precisely when eight
-divides `n`. The obstruction is Milgram's signature congruence
-(`TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`). For existence, the
-Gram matrix of `k` orthogonal copies of the `E₈` root lattice is the Kronecker product of the
-identity matrix of size `k` with the `E₈` Cartan matrix. This construction includes the rank-zero
+An even unimodular positive definite integral lattice exists in rank $`n` precisely when eight
+divides $`n`. The obstruction is Milgram's signature congruence
+({name}`TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`). For existence,
+the Gram matrix of $`k` orthogonal copies of the $`E_8` root lattice is the Kronecker product of the
+identity matrix of size $`k` with the $`E_8` Cartan matrix. This construction includes the rank-zero
 lattice.
 
-The coordinates on `Fin (8 * k)` are reindexed by `finProdFinEquiv`, so the `E₈` blocks are
-explicitly indexed by `Fin k × Fin 8`. The resulting lattice is a concrete witness on `Fin n → ℚ`.
+The coordinates on {forward_lean}`Fin (8 * k)` are reindexed by {name}`finProdFinEquiv`, so the
+$`E_8` blocks are explicitly indexed by {forward_lean}`Fin k × Fin 8`. The resulting lattice is a
+concrete witness on {forward_lean}`Fin n → ℚ`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.e8PowLattice`: the lattice `E₈^k` of `k` orthogonal `E₈` blocks, with
-  its block Gram matrix and standard integral carrier; it is even, unimodular and positive definite.
-* `TauCeti.IntegralLattice.span_vectorsOfNorm_two_e8PowLattice`: the roots of `E₈^k` span it.
-* `TauCeti.IntegralLattice.exists_isEven_isUnimodular_isPosDef_iff`: a positive definite even
-  unimodular lattice on `Fin n → ℚ` exists exactly when `8 ∣ n`.
-* `TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`: the rank of any
+* {forward}`TauCeti.IntegralLattice.e8PowLattice`: the lattice $`E_8^k` of $`k` orthogonal $`E_8`
+  blocks, with its block Gram matrix and standard integral carrier; it is even, unimodular and
+  positive definite.
+* {forward}`TauCeti.IntegralLattice.span_vectorsOfNorm_two_e8PowLattice`: the roots of $`E_8^k` span
+  it.
+* {forward}`TauCeti.IntegralLattice.exists_isEven_isUnimodular_isPosDef_iff`: a positive definite
+  even unimodular lattice on {forward_lean}`Fin n → ℚ` exists exactly when $`8 \mid n`.
+* {name}`TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`: the rank of any
   positive definite even unimodular integral lattice is divisible by eight.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4.
 -/
 
 public section
@@ -47,11 +53,13 @@ open scoped Kronecker
 
 namespace TauCeti.IntegralLattice
 
-/-- The coordinate equivalence identifying `Fin (8 * k)` with `k` blocks of eight coordinates. -/
+/-- The coordinate equivalence identifying {lean}`Fin (8 * k)` with {lean}`k` blocks of eight
+coordinates. -/
 def e8PowIndexEquiv (k : ℕ) : Fin (8 * k) ≃ Fin k × Fin 8 :=
   (finCongr (Nat.mul_comm 8 k)).trans finProdFinEquiv.symm
 
-/-- The Gram matrix of `k` orthogonal copies of the `E₈` root lattice, indexed by `Fin (8*k)`. -/
+/-- The Gram matrix of {lean}`k` orthogonal copies of the $`E_8` root lattice, indexed by
+{lean}`Fin (8*k)`. -/
 private noncomputable def e8PowGram (k : ℕ) : Matrix (Fin (8 * k)) (Fin (8 * k)) ℤ :=
   ((1 : Matrix (Fin k) (Fin k) ℤ) ⊗ₖ CartanMatrix.E 8).submatrix
     (e8PowIndexEquiv k) (e8PowIndexEquiv k)
@@ -79,19 +87,20 @@ private theorem e8PowGram_posDef (k : ℕ) :
   rw [e8PowGram, ← Matrix.submatrix_map, hcast]
   exact posDef_map_intCast_cartanMatrix_E8.one_kronecker.submatrix (e8PowIndexEquiv k).injective
 
-/-- The lattice `E₈^k`: `k` orthogonal copies of the `E₈` root lattice, as an integral lattice of
-rank `8 * k` on `Fin (8 * k) → ℚ`. Its Gram matrix is `1 ⊗ₖ E₈` up to reindexing. -/
+/-- The lattice $`E_8^k`: {lean}`k` orthogonal copies of the $`E_8` root lattice, as an integral
+lattice of rank $`8 \cdot k` on {lean}`Fin (8 * k) → ℚ`. Its Gram matrix is $`1 \otimes_k E_8` up to
+reindexing. -/
 noncomputable def e8PowLattice (k : ℕ) : IntegralLattice (Fin (8 * k) → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ (Fin (8 * k))) (e8PowGram k) (e8PowGram_isSymm k)
 
-/-- The lattice `E₈^k` is even. -/
+/-- The lattice $`E_8^k` is even. -/
 theorem isEven_e8PowLattice (k : ℕ) : (e8PowLattice k).IsEven := by
   rw [e8PowLattice, isEven_ofGramMatrix_iff]
   intro i
   rw [e8PowGram_diag]
   exact even_two
 
-/-- The lattice `E₈^k` is unimodular. -/
+/-- The lattice $`E_8^k` is unimodular. -/
 theorem isUnimodular_e8PowLattice (k : ℕ) : (e8PowLattice k).IsUnimodular := by
   have hdet : (e8PowLattice k).determinant = 1 := by
     rw [e8PowLattice, determinant_ofGramMatrix, e8PowGram_det]
@@ -101,17 +110,17 @@ theorem isUnimodular_e8PowLattice (k : ℕ) : (e8PowLattice k).IsUnimodular := b
   rw [isUnimodular_iff_isUnit_determinant, hdet]
   exact isUnit_one
 
-/-- The lattice `E₈^k` is positive definite. -/
+/-- The lattice $`E_8^k` is positive definite. -/
 theorem isPosDef_e8PowLattice (k : ℕ) : (e8PowLattice k).IsPosDef :=
   (isPosDef_ofGramMatrix_iff _ _ _).mpr (e8PowGram_posDef k)
 
-/-- The rank of `E₈^k` is `8k`. -/
+/-- The rank of $`E_8^k` is $`8k`. -/
 @[simp]
 theorem finrank_e8PowLattice (k : ℕ) : Module.finrank ℤ (e8PowLattice k) = 8 * k := by
   rw [finrank_carrier, Module.finrank_fin_fun]
 
-/-- The Gram matrix of `E₈^k` on the basis indexed by `Fin k × Fin 8` is block diagonal, with
-each diagonal block the `E₈` Cartan matrix. -/
+/-- The Gram matrix of $`E_8^k` on the basis indexed by {lean}`Fin k × Fin 8` is block diagonal,
+with each diagonal block the $`E_8` Cartan matrix. -/
 @[simp]
 theorem form_e8PowLattice_basisFun (k : ℕ) (a b : Fin k) (i j : Fin 8) :
     (e8PowLattice k).form
@@ -122,21 +131,21 @@ theorem form_e8PowLattice_basisFun (k : ℕ) (a b : Fin k) (i j : Fin 8) :
   rw [e8PowLattice, form_ofGramMatrix_basisFun_basisFun]
   simp [e8PowGram, Matrix.one_apply]
 
-/-- The carrier of `E₈^k` is the integral span of its standard basis. -/
+/-- The carrier of $`E_8^k` is the integral span of its standard basis. -/
 theorem e8PowLattice_carrier (k : ℕ) :
     (e8PowLattice k).carrier =
       Submodule.span ℤ (Set.range (Pi.basisFun ℚ (Fin (8 * k)))) := by
   rw [e8PowLattice]
   exact ofGramMatrix_carrier _ _ _
 
-/-- A vector belongs to `E₈^k` exactly when all its standard coordinates are integers. -/
+/-- A vector belongs to $`E_8^k` exactly when all its standard coordinates are integers. -/
 @[simp]
 theorem mem_e8PowLattice_carrier_iff (k : ℕ) (x : Fin (8 * k) → ℚ) :
     x ∈ (e8PowLattice k).carrier ↔ ∀ i, ∃ z : ℤ, (z : ℚ) = x i := by
   rw [e8PowLattice]
   exact mem_ofGramMatrix_basisFun_carrier_iff _ _ x
 
-/-- **The roots of `E₈^k` span it.** The standard basis vectors are the simple roots of the `E₈`
+/-- *The roots of $`E_8^k` span it.* The standard basis vectors are the simple roots of the $`E_8`
 blocks, of norm two, and they span the carrier. -/
 theorem span_vectorsOfNorm_two_e8PowLattice (k : ℕ) :
     Submodule.span ℤ ((e8PowLattice k).vectorsOfNorm 2) = ⊤ := by
@@ -158,8 +167,8 @@ theorem span_vectorsOfNorm_two_e8PowLattice (k : ℕ) :
   obtain ⟨y, hy, hyx⟩ := hle x.property
   rwa [← Subtype.ext hyx]
 
-/-- **Positive definite even unimodular lattices exist exactly in ranks divisible by eight.**
-The witness at rank `8 * k` is `e8PowLattice k`. -/
+/-- *Positive definite even unimodular lattices exist exactly in ranks divisible by eight.*
+The witness at rank $`8 \cdot k` is {forward_lean}`e8PowLattice k`. -/
 theorem exists_isEven_isUnimodular_isPosDef_iff (n : ℕ) :
     (∃ L : IntegralLattice (Fin n → ℚ), L.IsEven ∧ L.IsUnimodular ∧ L.IsPosDef) ↔
       8 ∣ n := by

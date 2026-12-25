@@ -7,25 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conway--Sloane labels for component glue alphabets
 
-The printed labels of a glue alphabet are bounded natural numbers. For `Aₙ`, `E₆`, `E₇`,
-and `E₈` they enumerate the cyclic alphabet in its usual order. For `Dₙ` the labels are
-`0`, spinor, vector, cospinor, in that order. In even rank this means `0`, `(0,1)`,
-`(1,0)`, `(1,1)` in the existing Klein four model, whose first generator is the vector
+The printed labels of a glue alphabet are bounded natural numbers. For $`A_n`, $`E_6`, $`E_7`,
+and $`E_8` they enumerate the cyclic alphabet in its usual order. For $`D_n` the labels are
+$`0`, spinor, vector, cospinor, in that order. In even rank this means $`0`, $`(0,1)`,
+$`(1,0)`, $`(1,1)` in the existing Klein four model, whose first generator is the vector
 class. In odd rank the labels enumerate the cyclic group of order four.
 
-`glueLabelEquiv` identifies these bounded labels with the existing finite quadratic module;
-it is an equivalence of types, not an assertion that digit addition is cyclic in even rank.
-These labels allow finite glue words to be checked before using them in discriminant groups.
+{forward (full := TauCeti.DynkinType.glueLabelEquiv)}`glueLabelEquiv` identifies these bounded
+labels with the existing finite quadratic module; it is an equivalence of types, not an assertion
+that digit addition is cyclic in even rank. These labels allow finite glue words to be checked
+before using them in discriminant groups.
 
-`glueLabelAdd` is the addition of labels induced by the group law of the alphabet
-(`glueLabelEquiv_glueLabelAdd`): addition modulo the order of a cyclic alphabet, and the bitwise
-exclusive or of the labels for even `Dₙ`.
+{forward (full := TauCeti.DynkinType.glueLabelAdd)}`glueLabelAdd` is the addition of labels induced
+by the group law of the alphabet
+({forward (full := TauCeti.DynkinType.glueLabelEquiv_glueLabelAdd)}`glueLabelEquiv_glueLabelAdd`):
+addition modulo the order of a cyclic alphabet, and the bitwise exclusive or of the labels for even
+$`D_n`.
 
-Reference: Conway and Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4 §3
+Reference: Conway and Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4 §3
 and Chapter 16 §1.
 -/
 
@@ -43,7 +49,7 @@ namespace TauCeti.DynkinType
   | _ => 0
 
 /-- The Conway--Sloane digit labels identify the elements of the component glue alphabet.
-For even `Dₙ`, the digits `1`, `2`, `3` denote spinor, vector, cospinor, respectively. -/
+For even $`D_n`, the digits $`1`, $`2`, $`3` denote spinor, vector, cospinor, respectively. -/
 -- Carrier-only casts keep the equivalence computable; bundled isometries retain the
 -- noncomputable quadratic-module data.
 def glueLabelEquiv : (t : DynkinType) → (ht : t.IsSimplyLaced) →
@@ -67,13 +73,13 @@ def glueLabelEquiv : (t : DynkinType) → (ht : t.IsSimplyLaced) →
   | F4, h => absurd h not_isSimplyLaced_F4
   | G2, h => absurd h not_isSimplyLaced_G2
 
-/-- In a cyclic type-`A` alphabet the label is its natural-number residue. -/
+/-- In a cyclic type-{name}`A` alphabet the label is its natural-number residue. -/
 @[simp] theorem glueLabelEquiv_A (n : ℕ) (ht : (A n).IsSimplyLaced)
     (i : Fin (n + 1)) : (A n).glueLabelEquiv ht i = (i.val : ZMod (n + 1)) := by
   simp only [glueLabelEquiv]
   exact (Fin.cast_val_eq_self i).symm
 
-/-- In a cyclic type-`A` alphabet the label of a class is its canonical residue. -/
+/-- In a cyclic type-{name}`A` alphabet the label of a class is its canonical residue. -/
 @[simp] theorem glueLabelEquiv_A_symm_apply (n : ℕ) (ht : (A n).IsSimplyLaced)
     (x : ZMod (n + 1)) : ((A n).glueLabelEquiv ht).symm x = ⟨x.val, ZMod.val_lt x⟩ :=
   ((A n).glueLabelEquiv ht).symm_apply_eq.mpr
@@ -93,8 +99,8 @@ def glueLabelEquiv : (t : DynkinType) → (ht : t.IsSimplyLaced) →
     (Fin.cast_val_eq_self (i.modNat (m := 2) (n := 2))).symm
 
 open IntegralLattice in
-/-- In even positive rank, the Conway--Sloane labels `0, 1, 2, 3` map under
-`zmodTwoProdAddEquivCheckerboardDiscriminantGroup` to `0`, spinor, vector, and cospinor. -/
+/-- In even positive rank, the Conway--Sloane labels $`0, 1, 2, 3` map under
+{name}`zmodTwoProdAddEquivCheckerboardDiscriminantGroup` to $`0`, spinor, vector, and cospinor. -/
 theorem zmodTwoProdAddEquivCheckerboardDiscriminantGroup_glueLabelEquiv_D_of_even (n : ℕ)
     [NeZero n] (ht : (D n).IsSimplyLaced) (hn : Even n) (i : Fin 4) :
     zmodTwoProdAddEquivCheckerboardDiscriminantGroup n hn
@@ -108,7 +114,7 @@ theorem zmodTwoProdAddEquivCheckerboardDiscriminantGroup_glueLabelEquiv_D_of_eve
   interval_cases k <;> exact hi.trans (by simp)
 
 open IntegralLattice in
-/-- For even `Dₙ`, label `1` represents the checkerboard spinor class in simple-root
+/-- For even $`D_n`, label $`1` represents the checkerboard spinor class in simple-root
 coordinates. -/
 theorem glueAlphabetIsometry_glueLabelEquiv_one_D_of_even (n : ℕ) (hv : (D n).Valid)
     (ht : (D n).IsSimplyLaced) (hn : Even n) :
@@ -120,7 +126,7 @@ theorem glueAlphabetIsometry_glueLabelEquiv_one_D_of_even (n : ℕ) (hv : (D n).
     zmodTwoProdAddEquivCheckerboardDiscriminantGroup_glueLabelEquiv_D_of_even n ht hn 1,
     Matrix.cons_val_one, Matrix.cons_val_zero, Isometry.discriminantGroupEquiv_symm]
 
-/-- In odd rank, type-`D` labels enumerate the cyclic group of order four. -/
+/-- In odd rank, type-{name}`D` labels enumerate the cyclic group of order four. -/
 @[simp] theorem glueLabelEquiv_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced) (hn : Odd n)
     (i : Fin 4) :
     FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_odd n ht hn)
@@ -137,18 +143,18 @@ theorem glueAlphabetIsometry_glueLabelEquiv_one_D_of_even (n : ℕ) (hv : (D n).
   simp only [glueLabelEquiv]
   exact (Fin.cast_val_eq_self i).symm
 
-/-- The two labels of `E₇` are the natural residues modulo two. -/
+/-- The two labels of $`E_7` are the natural residues modulo two. -/
 @[simp] theorem glueLabelEquiv_E7 (ht : E7.IsSimplyLaced) (i : Fin 2) :
     E7.glueLabelEquiv ht i = (i.val : ZMod 2) := by
   simp only [glueLabelEquiv]
   exact (Fin.cast_val_eq_self i).symm
 
-/-- The only label of `E₈` is the zero class. -/
+/-- The only label of $`E_8` is the zero class. -/
 @[simp] theorem glueLabelEquiv_E8 (ht : E8.IsSimplyLaced) (i : Fin 1) :
     E8.glueLabelEquiv ht i = 0 := Subsingleton.elim _ _
 
-/-- **Labels are unchanged by identifying the glue alphabets of equal types**: a class and its
-image under `TauCeti.DynkinType.glueAlphabet_congr` carry the same Conway--Sloane label. -/
+/-- *Labels are unchanged by identifying the glue alphabets of equal types*: a class and its
+image under {name}`TauCeti.DynkinType.glueAlphabet_congr` carry the same Conway--Sloane label. -/
 theorem val_glueLabelEquiv_symm_ofEq {t s : DynkinType} (h : t = s) (ht : t.IsSimplyLaced)
     (hs : s.IsSimplyLaced) (x : t.glueAlphabet ht) :
     ((s.glueLabelEquiv hs).symm
@@ -200,7 +206,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
 
 -- Specify the concrete finite codomains so simp indexes the inverse rules without the
 -- unreduced matcher of `glueLabelCount` in their implicit type arguments.
-/-- The inverse type-`A` label is the least natural residue. -/
+/-- The inverse type-{name}`A` label is the least natural residue. -/
 @[simp] theorem glueLabelEquiv_symm_A (n : ℕ) (ht : (A n).IsSimplyLaced)
     (x : (A n).glueAlphabet ht) :
     let y : ZMod (n + 1) := x
@@ -210,7 +216,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   let y : ZMod (n + 1) := x
   exact (Fin.eta y y.val_lt).symm
 
-/-- In even type `D`, recover the digit from the vector and spinor bits. -/
+/-- In even type {name}`D`, recover the digit from the vector and spinor bits. -/
 @[simp] theorem glueLabelEquiv_symm_D_of_even (n : ℕ) (ht : (D n).IsSimplyLaced)
     (hn : Even n) (x : (D n).glueAlphabet ht) :
     let y : ZMod 2 × ZMod 2 :=
@@ -227,7 +233,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   -- Both casts use the same equality; `finProdFinEquiv` computes the displayed digit.
   rfl
 
-/-- In odd type `D`, the inverse label is the least residue in the cyclic model. -/
+/-- In odd type {name}`D`, the inverse label is the least residue in the cyclic model. -/
 @[simp] theorem glueLabelEquiv_symm_D_of_odd (n : ℕ) (ht : (D n).IsSimplyLaced)
     (hn : Odd n) (x : (D n).glueAlphabet ht) :
     let y : ZMod 4 := FiniteQuadraticModule.Isometry.ofEq (glueAlphabet_D_of_odd n ht hn) x
@@ -240,7 +246,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   -- Both casts use the same equality, and the cyclic label is the residue itself.
   rfl
 
-/-- The inverse `E₆` label is the least residue modulo three. -/
+/-- The inverse $`E_6` label is the least residue modulo three. -/
 @[simp] theorem glueLabelEquiv_symm_E6 (ht : E6.IsSimplyLaced) (x : E6.glueAlphabet ht) :
     let y : ZMod 3 := x
     @Equiv.symm (Fin 3) (E6.glueAlphabet ht)
@@ -249,7 +255,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   let y : ZMod 3 := x
   exact (Fin.eta y y.val_lt).symm
 
-/-- The inverse `E₇` label is the least residue modulo two. -/
+/-- The inverse $`E_7` label is the least residue modulo two. -/
 @[simp] theorem glueLabelEquiv_symm_E7 (ht : E7.IsSimplyLaced) (x : E7.glueAlphabet ht) :
     let y : ZMod 2 := x
     @Equiv.symm (Fin 2) (E7.glueAlphabet ht)
@@ -258,7 +264,7 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   let y : ZMod 2 := x
   exact (Fin.eta y y.val_lt).symm
 
-/-- The only inverse label for `E₈` is zero. -/
+/-- The only inverse label for $`E_8` is zero. -/
 @[simp] theorem glueLabelEquiv_symm_E8 (ht : E8.IsSimplyLaced) (x : E8.glueAlphabet ht) :
     (E8.glueLabelEquiv ht).symm x = ⟨0, E8.glueLabelCount_pos ht⟩ :=
   Subsingleton.elim _ _
@@ -269,12 +275,12 @@ theorem glueLabelCount_pos (t : DynkinType) (ht : t.IsSimplyLaced) :
   apply (t.glueLabelEquiv ht).symm_apply_eq.mpr
   exact (glueLabelEquiv_zero t ht).symm
 
-/-! ### Addition of labels -/
+/-! ## Addition of labels -/
 
-/-- **Addition of Conway--Sloane glue labels**: the label of the sum of the classes labelled `a`
-and `b` (`glueLabelEquiv_glueLabelAdd`).  It is addition modulo the order of the cyclic alphabets,
-and for `Dₙ` with `n` even it is the bitwise exclusive or of the labels `0`, spinor, vector,
-cospinor, so that spinor plus vector is cospinor.  It is `0` for the other types. -/
+/-- *Addition of Conway--Sloane glue labels*: the label of the sum of the classes labelled $`a` and
+$`b` ({forward}`glueLabelEquiv_glueLabelAdd`). It is addition modulo the order of the cyclic
+alphabets, and for $`D_n` with $`n` even it is the bitwise exclusive or of the labels $`0`, spinor,
+vector, cospinor, so that spinor plus vector is cospinor. It is $`0` for the other types. -/
 @[expose] def glueLabelAdd : DynkinType → ℕ → ℕ → ℕ
   | A n, a, b => (a + b) % (n + 1)
   | D n, a, b => if Even n then a ^^^ b else (a + b) % 4
@@ -282,28 +288,29 @@ cospinor, so that spinor plus vector is cospinor.  It is `0` for the other types
   | E7, a, b => (a + b) % 2
   | _, _, _ => 0
 
-/-- Labels of `Aₙ` add modulo `n + 1`. -/
+/-- Labels of $`A_n` add modulo $`n + 1`. -/
 @[simp]
 theorem glueLabelAdd_A (n a b : ℕ) : (A n).glueLabelAdd a b = (a + b) % (n + 1) :=
   (rfl)
 
-/-- Labels of `Dₙ` add by bitwise exclusive or for even `n`, and modulo `4` for odd `n`. -/
+/-- Labels of $`D_n` add by bitwise exclusive or for even {lean}`n`, and modulo $`4` for odd
+{lean}`n`. -/
 @[simp]
 theorem glueLabelAdd_D (n a b : ℕ) :
     (D n).glueLabelAdd a b = if Even n then a ^^^ b else (a + b) % 4 :=
   (rfl)
 
-/-- Labels of `E₆` add modulo `3`. -/
+/-- Labels of $`E_6` add modulo $`3`. -/
 @[simp]
 theorem glueLabelAdd_E6 (a b : ℕ) : E6.glueLabelAdd a b = (a + b) % 3 :=
   (rfl)
 
-/-- Labels of `E₇` add modulo `2`. -/
+/-- Labels of $`E_7` add modulo $`2`. -/
 @[simp]
 theorem glueLabelAdd_E7 (a b : ℕ) : E7.glueLabelAdd a b = (a + b) % 2 :=
   (rfl)
 
-/-- The only label of `E₈` is `0`. -/
+/-- The only label of $`E_8` is $`0`. -/
 @[simp]
 theorem glueLabelAdd_E8 (a b : ℕ) : E8.glueLabelAdd a b = 0 :=
   (rfl)
@@ -324,7 +331,7 @@ theorem glueLabelAdd_lt (t : DynkinType) {a b : ℕ}
   | E8 => exact Nat.zero_lt_one
   | B _ | C _ | F4 | G2 => exact absurd ha (Nat.not_lt_zero a)
 
-/-- **The class of the sum of two labels is the sum of their classes.** -/
+/-- *The class of the sum of two labels is the sum of their classes.* -/
 theorem glueLabelEquiv_glueLabelAdd (t : DynkinType) (ht : t.IsSimplyLaced)
     (a b : Fin t.glueLabelCount) :
     t.glueLabelEquiv ht ⟨t.glueLabelAdd a b, t.glueLabelAdd_lt a.isLt b.isLt⟩ =

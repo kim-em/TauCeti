@@ -8,53 +8,61 @@ module
 public import TauCeti.Algebra.Module.Primitive.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Divisibility
 public import TauCeti.LinearAlgebra.IntegralLattice.PeriodDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free and nodal period loci of an integral lattice
 
-An integral lattice `L` on a rational vector space `V` has the real form `B_ℝ` on `ℝ ⊗[ℚ] V`, and
-so a period domain `Ω_L` of lines in `ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V)`
-(`LinearMap.BilinForm.periodDomain`). Each lattice vector `δ` cuts out its period hyperplane `H_δ`,
-the periods orthogonal to `δ`. This file defines the two loci
+An integral lattice $`L` on a rational vector space $`V` has the real form $`B_{\mathbb{R}}` on
+$`\mathbb{R} \otimes_{\mathbb{Q}} V`, and so a period domain $`\Omega_L` of lines in
+$`\mathbb{C} \otimes_{\mathbb{R}} (\mathbb{R} \otimes_{\mathbb{Q}} V)`
+({name}`LinearMap.BilinForm.periodDomain`). Each lattice vector $`\delta` cuts out its period
+hyperplane $`H_{\delta}`, the periods orthogonal to $`\delta`. This file defines the two loci
 
-```text
+```
 Ω_free  = Ω_L ∖ ⋃ { H_δ : δ ∈ L, δ² = -2 },
 Ω_nodal = Ω_free ∩ ⋃ { H_δ : δ ∈ L primitive, δ² = -4, div_L (δ) = 2 },
 ```
 
-(`TauCeti.IntegralLattice.freePeriodLocus` and `TauCeti.IntegralLattice.nodalPeriodLocus`), where
-`div_L` is the divisibility of `TauCeti.IntegralLattice.divisibility`, and shows that every
-isometry of lattices `L → M` carries them onto those of `M`
-(`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_freePeriodLocus_iff` and
-`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_nodalPeriodLocus_iff`).
+({forward}`TauCeti.IntegralLattice.freePeriodLocus` and
+{forward}`TauCeti.IntegralLattice.nodalPeriodLocus`), where $`\operatorname{div}_L` is the
+divisibility of {name}`TauCeti.IntegralLattice.divisibility`, and shows that every isometry of
+lattices $`L \to M` carries them onto those of $`M`
+({forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_freePeriodLocus_iff` and
+{forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_nodalPeriodLocus_iff`).
 
-For the anti-invariant lattice `T = U ⊕ U(2) ⊕ E₈(-2)` of the Enriques involution on the K3
-lattice (`TauCeti.IntegralLattice.k3EnriquesAntiInvariantMap`), of signature `(2, 10)`, `Ω_free`
-is the locus of periods of K3 surfaces with a fixed-point-free involution: a vector of square `-2`
-of `T` orthogonal to such a period would be, up to sign, the class of an effective divisor that the
-involution sends to minus an effective one. The sublocus `Ω_nodal` consists of the periods whose
-Enriques quotient contains a smooth rational curve, whose two preimages `C`, `j C` give the vector
-`C - j C` of square `-4` and divisibility `2`. The two components of the type IV domain `Ω_T` are
-not separated here; intersecting both loci with one component gives the loci of that component.
+For the anti-invariant lattice $`T = U \oplus U(2) \oplus E_8(-2)` of the Enriques involution on the
+K3 lattice
+({name (scope := "TauCeti.LinearAlgebra.IntegralLattice.K3Lattice.Basic")}`TauCeti.IntegralLattice.k3EnriquesAntiInvariantMap`),
+of signature $`(2, 10)`, $`\Omega_{\mathrm{free}}` is the locus of periods of K3 surfaces with a
+fixed-point-free involution: a vector of square $`-2` of $`T` orthogonal to such a period would be,
+up to sign, the class of an effective divisor that the involution sends to minus an effective one.
+The sublocus $`\Omega_{\mathrm{nodal}}` consists of the periods whose Enriques quotient contains a
+smooth rational curve, whose two preimages $`C`, $`j(C)` give the vector $`C - j(C)` of square $`-4`
+and divisibility $`2`. The two components of the type IV domain $`\Omega_T` are not separated here;
+intersecting both loci with one component gives the loci of that component.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.freePeriodLocus`: the periods orthogonal to no vector of square `-2`.
-* `TauCeti.IntegralLattice.nodalPeriodLocus`: the free periods orthogonal to a primitive vector of
-  square `-4` and divisibility `2`.
+* {forward}`TauCeti.IntegralLattice.freePeriodLocus`: the periods orthogonal to no vector of square
+  $`-2`.
+* {forward}`TauCeti.IntegralLattice.nodalPeriodLocus`: the free periods orthogonal to a primitive
+  vector of square $`-4` and divisibility $`2`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.mem_freePeriodLocus_iff` and
-  `TauCeti.IntegralLattice.mem_nodalPeriodLocus_iff`: membership in the two loci.
-* `TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_freePeriodLocus_iff` and
-  `TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_nodalPeriodLocus_iff`: isometries
-  preserve both loci.
+* {forward}`TauCeti.IntegralLattice.mem_freePeriodLocus_iff` and
+  {forward}`TauCeti.IntegralLattice.mem_nodalPeriodLocus_iff`: membership in the two loci.
+* {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_freePeriodLocus_iff` and
+  {forward}`TauCeti.IntegralLattice.Isometry.mapProjectivization_mem_nodalPeriodLocus_iff`:
+  isometries preserve both loci.
 
 ## References
 
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2, Theorem 2.1, and §3.
-* I. Dolgachev, *A brief introduction to Enriques surfaces*, §5.
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2, Theorem 2.1, and §3.
+* I. Dolgachev, _A brief introduction to Enriques surfaces_, §5.
 -/
 
 public section
@@ -69,27 +77,27 @@ variable (L : IntegralLattice V) {M : IntegralLattice W}
 
 /-! ### The two loci -/
 
-/-- **The free period locus** of an integral lattice: the periods of its real form orthogonal to
-no lattice vector of square `-2`. -/
+/-- *The free period locus* of an integral lattice: the periods of its real form orthogonal to
+no lattice vector of square $`-2`. -/
 noncomputable def freePeriodLocus : Set (ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :=
   (L.form.baseChange ℝ).periodDomain \
     ⋃ (δ : L) (_ : L.form δ δ = -2), (L.form.baseChange ℝ).periodHyperplane (1 ⊗ₜ[ℚ] (δ : V))
 
-/-- **The nodal period locus** of an integral lattice: the free periods orthogonal to some primitive
-lattice vector of square `-4` and divisibility `2`. -/
+/-- *The nodal period locus* of an integral lattice: the free periods orthogonal to some primitive
+lattice vector of square $`-4` and divisibility $`2`. -/
 noncomputable def nodalPeriodLocus : Set (ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :=
   L.freePeriodLocus ∩
     ⋃ (δ : L) (_ : IsPrimitive δ ∧ L.form δ δ = -4 ∧ L.divisibility δ = 2),
       (L.form.baseChange ℝ).periodHyperplane (1 ⊗ₜ[ℚ] (δ : V))
 
-/-- A period is free exactly when it is orthogonal to no lattice vector of square `-2`. -/
+/-- A period is free exactly when it is orthogonal to no lattice vector of square $`-2`. -/
 theorem mem_freePeriodLocus_iff (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :
     p ∈ L.freePeriodLocus ↔ p ∈ (L.form.baseChange ℝ).periodDomain ∧
       ∀ δ : L, L.form δ δ = -2 → p ∉ (L.form.baseChange ℝ).periodHyperplane (1 ⊗ₜ[ℚ] (δ : V)) := by
   simp only [freePeriodLocus, Set.mem_sdiff, Set.mem_iUnion, exists_prop, not_exists, not_and]
 
 /-- A period is nodal exactly when it is free and orthogonal to a primitive lattice vector of square
-`-4` and divisibility `2`. -/
+$`-4` and divisibility $`2`. -/
 theorem mem_nodalPeriodLocus_iff (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :
     p ∈ L.nodalPeriodLocus ↔ p ∈ L.freePeriodLocus ∧
       ∃ δ : L, IsPrimitive δ ∧ L.form δ δ = -4 ∧ L.divisibility δ = 2 ∧
@@ -109,7 +117,7 @@ namespace Isometry
 
 variable {L}
 
-/-- **Isometries preserve the free period locus.** -/
+/-- *Isometries preserve the free period locus.* -/
 @[simp]
 theorem mapProjectivization_mem_freePeriodLocus_iff (e : Isometry L M)
     (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :
@@ -120,7 +128,7 @@ theorem mapProjectivization_mem_freePeriodLocus_iff (e : Isometry L M)
   rw [Isometry.coe_carrierEquiv_apply, Isometry.map_app,
     mapProjectivization_mem_periodHyperplane_iff]
 
-/-- **Isometries preserve the nodal period locus.** -/
+/-- *Isometries preserve the nodal period locus.* -/
 @[simp]
 theorem mapProjectivization_mem_nodalPeriodLocus_iff (e : Isometry L M)
     (p : ℙ ℂ (ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V))) :

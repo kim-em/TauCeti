@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Level
 
+set_option doc.verso true
+
 /-!
 # Levels of the checkerboard lattices
 
-For positive `n`, the checkerboard lattice `Dₙ` has level `8 / gcd(n, 4)`.
-Thus its level is `8` in odd rank, `4` in rank congruent to `2` modulo `4`, and
-`2` in rank divisible by `4`. For `n ≥ 4` this is the type D root lattice,
-whose simple-root Gram matrix is identified in `TypeD.SimpleRoots`.
+For positive $`n`, the checkerboard lattice $`D_n` has level $`8 / \gcd(n, 4)`.
+Thus its level is $`8` in odd rank, $`4` in rank congruent to $`2` modulo $`4`, and
+$`2` in rank divisible by $`4`. For $`n \ge 4` this is the type D root lattice,
+whose simple-root Gram matrix is identified in the sibling module TypeD.SimpleRoots.
 
-The four discriminant classes computed in `TypeD.Basic` have quadratic values
-`0`, `1/2`, `n/8`, and `n/8`. The level must annihilate all four values, not
-merely the discriminant group. This gives the least common multiple of their
-reduced denominators using `IntegralLattice.IsEven.level_dvd_iff`.
+The four discriminant classes computed in
+{module}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic` have quadratic values $`0`,
+$`1/2`, $`n/8`, and $`n/8`. The level must annihilate all four values, not merely the discriminant
+group. This gives the least common multiple of their reduced denominators using
+{name (full := TauCeti.IntegralLattice.IsEven.level_dvd_iff)}`IntegralLattice.IsEven.level_dvd_iff`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapters 1 and 3.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, §4.7.1.
+* W. Ebeling, _Lattices and Codes_, Chapters 1 and 3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, §4.7.1.
 -/
 
 public section
@@ -32,7 +35,7 @@ public section
 namespace TauCeti
 namespace IntegralLattice
 
-/-- The level of a positive-rank checkerboard lattice is `8 / gcd(n, 4)`. -/
+/-- The level of a positive-rank checkerboard lattice is $`8 / \gcd(n, 4)`. -/
 @[simp]
 theorem level_checkerboardLattice (n : ℕ) [NeZero n] :
     (checkerboardLattice n).level = 8 / n.gcd 4 := by
@@ -73,7 +76,7 @@ theorem level_checkerboardLattice (n : ℕ) [NeZero n] :
       rw [← Nat.gcd_assoc, Nat.gcd_comm 4 n, Nat.gcd_assoc]
       norm_num
 
-/-- An odd-rank checkerboard lattice has level `8`. -/
+/-- An odd-rank checkerboard lattice has level $`8`. -/
 theorem level_checkerboardLattice_of_odd {n : ℕ} (hn : Odd n) :
     (checkerboardLattice n).level = 8 := by
   have : NeZero n := ⟨by obtain ⟨k, hk⟩ := hn; omega⟩
@@ -81,7 +84,7 @@ theorem level_checkerboardLattice_of_odd {n : ℕ} (hn : Odd n) :
     simpa using (Nat.coprime_two_right.mpr hn).pow_right 2
   rw [level_checkerboardLattice, hgcd, Nat.div_one]
 
-/-- A checkerboard lattice of rank congruent to `2` modulo `4` has level `4`. -/
+/-- A checkerboard lattice of rank congruent to $`2` modulo $`4` has level $`4`. -/
 theorem level_checkerboardLattice_of_mod_four_eq_two {n : ℕ}
     (hn : n % 4 = 2) : (checkerboardLattice n).level = 4 := by
   have : NeZero n := ⟨by omega⟩
@@ -90,7 +93,7 @@ theorem level_checkerboardLattice_of_mod_four_eq_two {n : ℕ}
     norm_num
   rw [level_checkerboardLattice, hgcd]
 
-/-- A positive-rank checkerboard lattice with rank divisible by `4` has level `2`. -/
+/-- A positive-rank checkerboard lattice with rank divisible by $`4` has level $`2`. -/
 theorem level_checkerboardLattice_of_four_dvd {n : ℕ} [NeZero n] (hn : 4 ∣ n) :
     (checkerboardLattice n).level = 2 := by
   rw [level_checkerboardLattice, Nat.gcd_eq_right_iff_dvd.mpr hn]

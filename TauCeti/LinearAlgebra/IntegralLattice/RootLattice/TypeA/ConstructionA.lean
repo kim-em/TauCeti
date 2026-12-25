@@ -8,18 +8,20 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.OrthogonalSum
 
+set_option doc.verso true
+
 /-!
 # Binary Construction A in simple-root coordinates
 
-The orthogonal sum of copies of `A₁` has form `2 ∑ xᵢ yᵢ` in simple-root
-coordinates. Multiplying each coordinate by two identifies it with the zero-code
-Construction A lattice, whose carrier is `2 ℤ^ι` and whose form is the halved dot product.
-The induced discriminant map identifies the `A₁` glue labels with binary coordinates.
-This comparison lets binary code gluing be read in either lattice model.
+The orthogonal sum of copies of $`A_1` has form $`2 \sum_i x_i y_i` in simple-root coordinates.
+Multiplying each coordinate by two identifies it with the zero-code Construction A lattice, whose
+carrier is $`2 \mathbb{Z}^{\iota}` and whose form is the halved dot product. The induced
+discriminant map identifies the $`A_1` glue labels with binary coordinates. This comparison lets
+binary code gluing be read in either lattice model.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 4 §3 and Chapter 7 §6.
 -/
 
@@ -88,7 +90,7 @@ private noncomputable def a1SimpleZeroIsometry :
 private theorem a1SimpleZeroIsometry_apply (x : ι → Fin 1 → ℚ) (i : ι) :
     a1SimpleZeroIsometry ι x i = 2 * x i 0 := rfl
 
-/-- Doubling simple-root coordinates identifies an orthogonal sum of `A₁` root lattices
+/-- Doubling simple-root coordinates identifies an orthogonal sum of $`A_1` root lattices
 with the zero-code binary Construction A lattice. -/
 noncomputable def a1ZeroLatticeIsometry :
     IntegralLattice.Isometry (pi fun _ : ι ↦ (A 1).rootLattice (isSimplyLaced_A 1))
@@ -96,7 +98,7 @@ noncomputable def a1ZeroLatticeIsometry :
   (Isometry.pi fun _ ↦ Isometry.ofEq (rootLattice_A 1 (isSimplyLaced_A 1))).trans
     (a1SimpleZeroIsometry ι)
 
-/-- The base-lattice comparison doubles the unique coordinate of each `A₁` component. -/
+/-- The base-lattice comparison doubles the unique coordinate of each $`A_1` component. -/
 -- Use the root-lattice index type here so rewriting needs no transport along `rank_A`.
 -- Not a simp lemma: `rank_A` normalizes its index type before matching.
 theorem a1ZeroLatticeIsometry_apply (x : ι → Fin (A 1).rank → ℚ) (i : ι) :
@@ -151,7 +153,7 @@ private theorem a1ZeroLatticeIsometry_a1WordRepresentative
   have hv := congrArg (fun z : Fin 1 → ℚ ↦ 2 * z 0) hc'
   exact hv.trans (by simp [typeAFundamentalWeight_apply]; ring)
 
-/-- In discriminant coordinates, doubling sends each `A₁` glue label to the same
+/-- In discriminant coordinates, doubling sends each $`A_1` glue label to the same
 binary residue. This is the compatibility between root-lattice gluing and Construction A. -/
 -- Not a simp lemma: `rank_A` simplifies the type of the discriminant-group map.
 theorem discriminantEquiv_a1ZeroLatticeIsometry_glueWordIsometry

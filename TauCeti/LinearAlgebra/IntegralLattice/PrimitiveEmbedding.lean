@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Submodule.Primitive
 
 import TauCeti.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive embeddings of integral lattices
 
@@ -21,7 +23,7 @@ integral-module complement, not necessarily an orthogonal complement.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1, 5°.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1, 5°.
 -/
 
 public section

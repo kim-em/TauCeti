@@ -19,21 +19,25 @@ set_option doc.verso true
 
 For bases $`b` and $`c` of finite free modules,
 {forward}`Module.Basis.toMatrix_exteriorPower_symmMap₂` expresses the matrix entries of
-`exteriorPower.symmMap₂ f g` in the exterior-square bases `b.exteriorPower 2` and
-`c.exteriorPower 2` as symmetrized $`2 \times 2` minors. Summing the diagonal entries gives
+{name}`exteriorPower.symmMap₂` applied to $`f` and $`g` in the exterior-square bases
+{name}`Module.Basis.exteriorPower` of $`b` in degree $`2` and {name}`Module.Basis.exteriorPower` of
+$`c` in degree $`2` as symmetrized $`2 \times 2` minors. Summing the diagonal entries gives
 {forward}`exteriorPower.trace_symmMap₂`: for every free module $`M` over a commutative ring with
-$`2` invertible, `tr(symmMap₂ f g) = ⅟2 * (tr f · tr g - tr(f ∘ₗ g))`, and in particular
-`tr(symmMap₂ f id) = ((finrank R M - 1) * ⅟2) * tr f`
+$`2` invertible,
+$`\operatorname{tr}(\operatorname{symmMap}_2(f, g)) = \tfrac{1}{2} \cdot (\operatorname{tr}(f) \cdot \operatorname{tr}(g) - \operatorname{tr}(f \circ g))`,
+and in particular
+$`\operatorname{tr}(\operatorname{symmMap}_2(f, \operatorname{id})) = ((\operatorname{finrank}(R, M) - 1) \cdot \tfrac{1}{2}) \cdot \operatorname{tr}(f)`
 ({forward}`exteriorPower.trace_symmMap₂_id_right`).
 
 ## Main results
 
 * {forward}`Module.Basis.toMatrix_exteriorPower_symmMap₂`: matrix entries of
-  `exteriorPower.symmMap₂ f g` in exterior-square bases.
-* {forward}`exteriorPower.trace_symmMap₂`: trace formula `⅟2 * (tr f * tr g - tr(f ∘ₗ g))` on free
-  modules.
+  {name}`exteriorPower.symmMap₂` applied to $`f` and $`g` in exterior-square bases.
+* {forward}`exteriorPower.trace_symmMap₂`: trace formula
+  $`\tfrac{1}{2} \cdot (\operatorname{tr}(f) \cdot \operatorname{tr}(g) - \operatorname{tr}(f \circ g))`
+  on free modules.
 * {forward}`exteriorPower.trace_symmMap₂_id_right`: trace specialization for
-  `symmMap₂ f LinearMap.id`.
+  {name}`exteriorPower.symmMap₂` applied to $`f` and {name}`LinearMap.id`.
 -/
 
 public section
@@ -87,7 +91,8 @@ section Trace
 variable {R M : Type*} [CommRing R] [Invertible (2 : R)]
   [AddCommGroup M] [Module R M] [Module.Free R M]
 
-/-- The trace of {lean}`symmMap₂ f g` on {lean}`⋀[R]^2 M` is `⅟2 * (tr f * tr g - tr(f ∘ₗ g))`.
+/-- The trace of {lean}`symmMap₂ f g` on {lean}`⋀[R]^2 M` is
+$`\tfrac{1}{2} \cdot (\operatorname{tr}(f) \cdot \operatorname{tr}(g) - \operatorname{tr}(f \circ g))`.
 Neither {lean}`f` nor {lean}`g` need be symmetric, and {lean}`M` need not be finite. -/
 theorem trace_symmMap₂ (f g : Module.End R M) :
     LinearMap.trace R (⋀[R]^2 M) (symmMap₂ f g) =
@@ -135,7 +140,8 @@ theorem trace_symmMap₂ (f g : Module.End R M) :
       TauCeti.LinearMap.trace_eq_zero_of_not_finite hfin]
     simp
 
-/-- The trace of `symmMap₂ f id` on {lean}`⋀[R]^2 M` is `((finrank R M - 1) * ⅟2) * tr f`. -/
+/-- The trace of {lean}`symmMap₂ f LinearMap.id` on {lean}`⋀[R]^2 M` is
+$`((\operatorname{finrank}(R, M) - 1) \cdot \tfrac{1}{2}) \cdot \operatorname{tr}(f)`. -/
 theorem trace_symmMap₂_id_right (f : Module.End R M) :
     LinearMap.trace R (⋀[R]^2 M) (symmMap₂ f LinearMap.id) =
       ((Module.finrank R M : R) - 1) * ⅟(2 : R) * LinearMap.trace R M f := by

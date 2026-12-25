@@ -9,12 +9,14 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.Permutation
 public import TauCeti.GroupTheory.Perm.Cycle.Enumeration
 public import Mathlib.Data.ZMod.QuotientGroup
 
+set_option doc.verso true
+
 /-!
 # Integral cyclic sums of coordinate permutations
 
-For a permutation `σ` and an exponent `k` with `σ ^ k = 1`, summing the first `k`
-coordinate permutations gives a map to the fixed lattice. On a cycle of length `l`
-its coordinate is `k / l` times the sum of the input coordinates on that cycle.
+For a permutation $`\sigma` and an exponent $`k` with $`\sigma^k = 1`, summing the first $`k`
+coordinate permutations gives a map to the fixed lattice. On a cycle of length $`l`
+its coordinate is $`k / l` times the sum of the input coordinates on that cycle.
 Consequently its integral image consists exactly of the fixed vectors whose cycle
 coordinates are divisible by these multiplicities. Its index is their product.
 
@@ -23,11 +25,11 @@ the fixed lattice has an orbit-indicator basis, full sums need not generate it.
 No characteristic-zero or connectedness assumption on the diagram is involved.
 
 The fixed coordinates and orbit basis are those of
-`Equiv.Perm.permutationFixedEquiv` and `Equiv.Perm.permutationFixedBasis`.
+{name}`Equiv.Perm.permutationFixedEquiv` and {name}`Equiv.Perm.permutationFixedBasis`.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public noncomputable section
@@ -63,7 +65,7 @@ def permutationNorm (k : ℕ) (hk : σ ^ k = 1) :
       simp
 
 omit [Fintype I] in
-/-- The ambient coordinates of the full cyclic sum are the literal sums over `k` iterates. -/
+/-- The ambient coordinates of the full cyclic sum are the literal sums over {lean}`k` iterates. -/
 @[simp]
 theorem permutationNorm_apply (k : ℕ) (hk : σ ^ k = 1) (v : I → M) (i : I) :
     (σ.permutationNorm (R := R) k hk v).val i = ∑ r ∈ range k, v ((σ ^ r) i) := by

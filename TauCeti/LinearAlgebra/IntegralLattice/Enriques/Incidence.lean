@@ -8,26 +8,30 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Enriques.TenCurve
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.WeightedDegree
 import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-section incidences in the Enriques ten-curve lattices
 
-A two-section of a simple `I₄*` fibre has nonnegative incidences of weighted degree two.
-If it generates an even index-two extension of one of the ten-curve lattices, its discriminant
-class must be nonzero and isotropic. We compute this class from the incidences and identify
-exactly which of the fifteen vectors of `AffineDynkinType.weightedDegreeVectors_D8_two` give
-each spinor. These are numerical tests, not geometric existence statements.
+A two-section of a simple $`I_4^*` fibre has nonnegative incidences of weighted degree two. If it
+generates an even index-two extension of one of the ten-curve lattices, its discriminant class must
+be nonzero and isotropic. We compute this class from the incidences and identify exactly which of
+the fifteen vectors of
+{name (full := TauCeti.AffineDynkinType.weightedDegreeVectors_D8_two)}`AffineDynkinType.weightedDegreeVectors_D8_two`
+give each spinor. These are numerical tests, not geometric existence statements.
 
-We use the node order of `AffineDynkinType.D 8`: the nodes for Schröer's `C₀, …, C₈` are
-`0, 7, 1, 2, 3, 4, 5, 6, 8`. The Gram bases omit `C₀`, so their first eight slots read
-`7, 1, 2, 3, 4, 5, 6, 8`. In both lattices the final two dual basis vectors are integral;
-their coefficients do not affect the class. Thus the pairing hypotheses only concern the eight
-basis components. For the degree-two test, the weighted sum determines the remaining entry
-`a 0`; no hypothesis on the square of the two-section is needed.
+We use the node order of {forward_lean (ns := TauCeti.EnriquesTenCurve)}`AffineDynkinType.D 8`: the
+nodes for Schröer's $`C_0, \ldots, C_8` are $`0, 7, 1, 2, 3, 4, 5, 6, 8`. The Gram bases omit
+$`C_0`, so their first eight slots read $`7, 1, 2, 3, 4, 5, 6, 8`. In both lattices the final two
+dual basis vectors are integral; their coefficients do not affect the class. Thus the pairing
+hypotheses only concern the eight basis components. For the degree-two test, the weighted sum
+determines the remaining entry $`a(0)`; no hypothesis on the square of the two-section is needed.
 
 ## References
 
-* S. Schröer, *There is no Enriques surface over the integers*, §12, proofs of Propositions
+* S. Schröer, _There is no Enriques surface over the integers_, §12, proofs of Propositions
   12.2 and 12.3, matrices (14) and (16).
 -/
 
@@ -78,8 +82,8 @@ private theorem mk_eq_of_incidence {G M : Matrix (Fin 10) (Fin 10) ℤ} {hG : G.
   simp [Fin.sum_univ_succ, h1, h2, h3, h4, h5, h8, h9, hw₀, hw₂, hw₄, hw₆, hw₇,
     add_smul, add_assoc]
 
-/-- The discriminant class in `N₁` from the incidences with `C₁, …, C₈`, independent of the
-pairings with `R` and `F`. -/
+/-- The discriminant class in $`N_1` from the incidences with $`C_1, \ldots, C_8`, independent of
+the pairings with $`R` and $`F`. -/
 theorem mk_firstLattice_eq_of_incidence (x : firstLattice.dualCarrier)
     (hx : ∀ i : Fin 8, firstLattice.form x (Pi.single (i.castAdd 2) 1) =
       a (![7, 1, 2, 3, 4, 5, 6, 8] i)) :
@@ -89,8 +93,8 @@ theorem mk_firstLattice_eq_of_incidence (x : firstLattice.dualCarrier)
     (fun i ↦ ⟨⟨_, firstDualVector_mem_dualCarrier i⟩, firstDualVector_apply i,
       mk_firstDualVector i⟩) (by simp) (by simp) x hx
 
-/-- The discriminant class in `N₂` from the incidences with `C₁, …, C₈`, independent of the
-pairings with `F'` and `F`. -/
+/-- The discriminant class in $`N_2` from the incidences with $`C_1, \ldots, C_8`, independent of
+the pairings with $`F'` and $`F`. -/
 theorem mk_secondLattice_eq_of_incidence (x : secondLattice.dualCarrier)
     (hx : ∀ i : Fin 8, secondLattice.form x (Pi.single (i.castAdd 2) 1) =
       a (![7, 1, 2, 3, 4, 5, 6, 8] i)) :
@@ -127,8 +131,8 @@ private theorem spinor_iff {A : Type*} [AddGroup A] {v s t : A}
   rw [weightedDegreeVectors_D8_two]
   decide +kernel
 
-/-- In the first lattice the spinor `C₇*` occurs exactly for `{C₀,C₇}` and `{C₁,C₈}`;
-`C₈*` occurs exactly for `{C₀,C₈}` and `{C₁,C₇}`. -/
+/-- In the first lattice the spinor $`C_7^*` occurs exactly for $`\{C_0, C_7\}` and $`\{C_1, C_8\}`;
+$`C_8^*` occurs exactly for $`\{C_0, C_8\}` and $`\{C_1, C_7\}`. -/
 theorem mk_eq_firstDualClass_spinor_iff (x : firstLattice.dualCarrier)
     (ha : a ∈ (D 8).weightedDegreeVectors 2)
     (hx : ∀ i : Fin 8, firstLattice.form x (Pi.single (i.castAdd 2) 1) =
@@ -158,7 +162,7 @@ theorem mk_eq_secondDualClass_spinor_iff (x : secondLattice.dualCarrier)
 open _root_.Matrix
 
 /-- The fibre components in either ten-curve basis, indexed by the affine diagram.
-The omitted component is `C₀ = 2F - C₁ - 2(C₂ + ⋯ + C₆) - C₇ - C₈`. -/
+The omitted component is $`C_0 = 2F - C_1 - 2(C_2 + \cdots + C_6) - C_7 - C_8`. -/
 def componentVector : Fin (D 8).nodes → Fin 10 → ℤ :=
   ![![-1, -2, -2, -2, -2, -2, -1, -1, 0, 2], Pi.single 1 1, Pi.single 2 1, Pi.single 3 1,
     Pi.single 4 1, Pi.single 5 1, Pi.single 6 1, Pi.single 0 1, Pi.single 7 1]
@@ -179,7 +183,7 @@ theorem componentVector_def :
   revert i
   decide
 
-/-- Independent exchanges of `C₀,C₁` (left) and `C₇,C₈` (right) in diagram numbering. -/
+/-- Independent exchanges of $`C_0,C_1` (left) and $`C_7,C_8` (right) in diagram numbering. -/
 def tipSwap (l r : Bool) : (D 8).graph ≃g (D 8).graph :=
   (if l then swapLeavesD8Left else .refl).comp (if r then swapLeavesD8Right else .refl)
 
@@ -191,8 +195,8 @@ def tipSwap (l r : Bool) : (D 8).graph ≃g (D 8).graph :=
   cases l <;> cases r <;> simp [-nodes_D] <;> rfl
 
 /-- Both tip exchanges lift to integral involutions preserving the first Gram matrix and
-fixing `R,F`. The same basis change preserves the second Gram matrix exactly when the left
-fork is untouched: `F'` pairs differently with `C₀` and `C₁`. -/
+fixing $`R,F`. The same basis change preserves the second Gram matrix exactly when the left
+fork is untouched: $`F'` pairs differently with $`C_0` and $`C_1`. -/
 theorem exists_matrix_tipSwap (l r : Bool) :
     ∃ P : Matrix (Fin 10) (Fin 10) ℤ, P * P = 1 ∧
       (∀ i, P *ᵥ componentVector i = componentVector (tipSwap l r i)) ∧
@@ -218,8 +222,8 @@ private theorem nonzero_isotropic_iff_pairs {L : IntegralLattice (Fin 10 → ℚ
   rw [← h.1, ← h.2, hz]
   grind
 
-/-- A degree-two incidence vector represents a nonzero isotropic class in `N₁` precisely
-when independent tip swaps reduce it to `{C₀,C₈}`. -/
+/-- A degree-two incidence vector represents a nonzero isotropic class in $`N_1` precisely
+when independent tip swaps reduce it to $`\{C_0, C_8\}`. -/
 theorem nonzero_isotropic_firstLattice_iff (x : firstLattice.dualCarrier)
     (ha : a ∈ (D 8).weightedDegreeVectors 2)
     (hx : ∀ i : Fin 8, firstLattice.form x (Pi.single (i.castAdd 2) 1) =
@@ -235,8 +239,8 @@ theorem nonzero_isotropic_firstLattice_iff (x : firstLattice.dualCarrier)
   simp only [weightedDegreeVectors_D8_two, coe_tipSwap]
   decide +kernel
 
-/-- In `N₂` only the right swap is needed, leaving the two alternatives `{C₀,C₈}`
-and `{C₁,C₈}` distinguished by their incidence with the marked left fork. -/
+/-- In $`N_2` only the right swap is needed, leaving the two alternatives $`\{C_0, C_8\}`
+and $`\{C_1, C_8\}` distinguished by their incidence with the marked left fork. -/
 theorem nonzero_isotropic_secondLattice_iff (x : secondLattice.dualCarrier)
     (ha : a ∈ (D 8).weightedDegreeVectors 2)
     (hx : ∀ i : Fin 8, secondLattice.form x (Pi.single (i.castAdd 2) 1) =

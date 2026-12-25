@@ -9,39 +9,43 @@ public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant bilinear modules of integral lattices
 
-For a nondegenerate integral lattice `L`, this file equips its finite discriminant group
-`Lᵛ / L` with the pairing
+For a nondegenerate integral lattice $`L`, this file equips its finite discriminant group
+$`L^v / L` with the pairing
 
-```text
-b_L (x + L) (y + L) = L.form x y mod ℤ.
-```
+$$`b_L(x + L, y + L) = \operatorname{form}_L(x, y) \bmod \mathbb{Z}.`
 
-Membership in `Lᵛ` makes the form change by an integer when either argument is translated by a
-vector of `L`; integrality embeds `L` in `Lᵛ` so that the quotient can be formed. Double duality
+Membership in $`L^v` makes the form change by an integer when either argument is translated by a
+vector of $`L`; integrality embeds $`L` in $`L^v` so that the quotient can be formed. Double duality
 for the embedded carrier proves that the resulting finite bilinear module is nondegenerate: a dual
-vector pairing integrally with every dual vector already lies in `L`. Integral-lattice isometries
+vector pairing integrally with every dual vector already lies in $`L`. Integral-lattice isometries
 induce isometries of these discriminant bilinear modules.
 
-The pairing `b_L` is `B(x, y) mod ℤ`; the even-lattice refinement
-`q_L(x) = B(x, x) / 2 mod ℤ` (the half-norm convention) will have this pairing as its polar form.
+The pairing $`b_L` is $`B(x, y) \bmod \mathbb{Z}`; the even-lattice refinement
+$`q_L(x) = B(x, x) / 2 \bmod \mathbb{Z}` (the half-norm convention) will have this pairing as its
+polar form.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.discriminantPairing`: the descended `ℚ/ℤ`-valued pairing.
-* `TauCeti.IntegralLattice.discriminantBilinearModule`: the packaged finite bilinear module.
-* `TauCeti.IntegralLattice.isNondegenerate_discriminantBilinearModule`: nondegeneracy of the
-  discriminant pairing.
-* `TauCeti.IntegralLattice.Isometry.discriminantBilinearIsometry`: functoriality under lattice
-  isometry.
+* {forward}`TauCeti.IntegralLattice.discriminantPairing`: the descended
+  $`\mathbb{Q}/\mathbb{Z}`-valued pairing.
+* {forward}`TauCeti.IntegralLattice.discriminantBilinearModule`: the packaged finite bilinear
+  module.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_discriminantBilinearModule`: nondegeneracy of
+  the discriminant pairing.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantBilinearIsometry`: functoriality under
+  lattice isometry.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -54,7 +58,7 @@ namespace IntegralLattice
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- The ambient form on two dual-carrier vectors, reduced modulo `ℤ`.
+/-- The ambient form on two dual-carrier vectors, reduced modulo $`\mathbb{Z}`.
 
 This is the pairing before quotienting either input by the original carrier. -/
 private def dualCarrierFormModOne (L : IntegralLattice V) :
@@ -69,7 +73,7 @@ private theorem dualCarrierFormModOne_apply (L : IntegralLattice V) (x y : L.dua
     L.dualCarrierFormModOne x y = (L.form x y : AddCircle (1 : ℚ)) :=
   (rfl)
 
-/-- The pairing modulo `ℤ` is symmetric, hence reflexive in the sense needed to descend a
+/-- The pairing modulo $`\mathbb{Z}` is symmetric, hence reflexive in the sense needed to descend a
 bilinear map through the same quotient in both variables. -/
 private theorem dualCarrierFormModOne_isRefl (L : IntegralLattice V) :
     L.dualCarrierFormModOne.IsRefl := by
@@ -78,7 +82,7 @@ private theorem dualCarrierFormModOne_isRefl (L : IntegralLattice V) :
   rw [L.isSymm.eq]
   exact hxy
 
-/-- Every original-lattice vector lies in the kernel of the pairing modulo `ℤ`. -/
+/-- Every original-lattice vector lies in the kernel of the pairing modulo $`\mathbb{Z}`. -/
 private theorem carrierInDual_le_ker_dualCarrierFormModOne (L : IntegralLattice V) :
     L.carrierInDual ≤ L.dualCarrierFormModOne.ker := by
   intro x hx
@@ -91,13 +95,15 @@ private theorem carrierInDual_le_ker_dualCarrierFormModOne (L : IntegralLattice 
   rw [L.isSymm.eq]
   exact hyx
 
-/-- The discriminant pairing `b_L : A_L × A_L → ℚ/ℤ` of an integral lattice. -/
+/-- The discriminant pairing $`b_L : A_L \times A_L \to \mathbb{Q}/\mathbb{Z}` of an integral
+lattice. -/
 noncomputable def discriminantPairing (L : IntegralLattice V) :
     L.DiscriminantGroup →ₗ[ℤ] L.DiscriminantGroup →ₗ[ℤ] AddCircle (1 : ℚ) :=
   LinearMap.IsRefl.liftQ₂ L.dualCarrierFormModOne L.carrierInDual
     L.dualCarrierFormModOne_isRefl L.carrierInDual_le_ker_dualCarrierFormModOne
 
-/-- On representatives, the discriminant pairing is the ambient rational form modulo `ℤ`. -/
+/-- On representatives, the discriminant pairing is the ambient rational form modulo $`\mathbb{Z}`.
+-/
 @[simp]
 theorem discriminantPairing_mk (L : IntegralLattice V) (x y : L.dualCarrier) :
     L.discriminantPairing (Submodule.Quotient.mk x) (Submodule.Quotient.mk y) =
@@ -123,7 +129,7 @@ theorem discriminantPairing_comm (L : IntegralLattice V) (x y : L.DiscriminantGr
 /-- The finite discriminant group equipped with its canonical symmetric bilinear pairing.
 
 The package is exposed so its dependent carrier and group-instance projections reduce to those of
-`DiscriminantGroup`; its pairing should be used through the characteristic theorem below. -/
+{name}`DiscriminantGroup`; its pairing should be used through the characteristic theorem below. -/
 @[expose] noncomputable def discriminantBilinearModule (L : IntegralLattice V)
     [L.IsNondegenerate] :
     FiniteBilinearModule where
@@ -196,7 +202,7 @@ noncomputable def discriminantBilinearIsometry (e : Isometry L M)
   map_pairing' := e.map_discriminantPairing
 
 /-- The underlying additive equivalence of the induced discriminant isometry is the one already
-carried by `discriminantGroupEquiv`. -/
+carried by {name}`discriminantGroupEquiv`. -/
 @[simp]
 theorem discriminantBilinearIsometry_toAddEquiv (e : Isometry L M)
     [L.IsNondegenerate] [M.IsNondegenerate] :

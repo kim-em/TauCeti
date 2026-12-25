@@ -15,6 +15,9 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.RingTheory.TensorProduct.Maps
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced-word linear decomposition of an algebraic free product
@@ -24,7 +27,7 @@ Given unital `R`-algebras `A i` over a commutative ring `R` and normalized `R`-l
 centered letters along alternating index sequences `w = [i₁, …, iₙ]` (`iₖ ≠ iₖ₊₁`) yields an
 `R`-linear equivalence (`LinearAlgebra.FreeProduct.equivReducedWords`)
 
-```text
+```
 FreeProduct R A ≃ₗ[R] ⨁ w : ReducedWord I, ⨂[R] k : Fin w.toList.length, ker (φ w.toList[k]),
 ```
 
@@ -36,7 +39,7 @@ internal direct-sum decomposition of `FreeProduct R A`
 Instead of analysing confluence of word reductions directly, the proof constructs for each `i` the
 splitting equivalence
 
-```text
+```
 A i ⊗[R] (⨁ u : { w // w.toList.head? ≠ some i }, WordTensor φ u.1) ≃ₗ[R]
   ⨁ w : ReducedWord I, WordTensor φ w
 ```
@@ -73,9 +76,9 @@ reduction by cancellation of adjacent equal letters (`ReducedWord.reduce`).
 
 ## References
 
-* B. L. van der Waerden, *Free products of groups*, Amer. J. Math. **70** (1948).
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §§1.1–1.2, 1.4.
-* D. Avitzour, *Free products of C*-algebras*, Trans. Amer. Math. Soc. **271** (1982), 423–435.
+* B. L. van der Waerden, _Free products of groups_, Amer. J. Math. *70* (1948).
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §§1.1–1.2, 1.4.
+* D. Avitzour, _Free products of C\*-algebras_, Trans. Amer. Math. Soc. *271* (1982), 423–435.
 
 The splitting-and-left-action argument (`factorTensorComplEquiv`, `factorEndAlgHom`,
 `leftActionAlgHom`, `toReducedWords`) is a linear analogue of the van der Waerden trick as
@@ -91,10 +94,10 @@ open scoped DirectSum TensorProduct
 
 namespace LinearAlgebra.FreeProduct
 
-/-! ### Reduced words of factor indices -/
+/-! # Reduced words of factor indices -/
 
-/-- An alternating word of factor indices in `I`: a list in which consecutive entries are distinct.
-The empty word indexes the scalar summand of `FreeProduct R A`. -/
+/-- An alternating word of factor indices in {lean}`I`: a list in which consecutive entries are
+distinct. The empty word indexes the scalar summand of $`\operatorname{FreeProduct}(R, A)`. -/
 @[ext]
 structure ReducedWord (I : Type*) where
   /-- The underlying sequence of factor indices. -/
@@ -107,7 +110,7 @@ namespace ReducedWord
 
 variable {I : Type*}
 
-/-- The empty reduced word, indexing the scalar summand `R`. -/
+/-- The empty reduced word, indexing the scalar summand $`R`. -/
 abbrev nil : ReducedWord I := ⟨[], List.isChain_nil⟩
 
 instance : Inhabited (ReducedWord I) := ⟨.nil⟩
@@ -119,7 +122,7 @@ theorem toList_nil : (nil : ReducedWord I).toList = [] := (rfl)
 theorem toList_eq_nil_iff {w : ReducedWord I} : w.toList = [] ↔ w = .nil :=
   ⟨fun h ↦ ReducedWord.ext h, fun h ↦ by simp [h]⟩
 
-/-- A single-letter reduced word `[i]`. -/
+/-- A single-letter reduced word $`[i]`. -/
 abbrev singleton (i : I) : ReducedWord I := ⟨[i], List.isChain_singleton _⟩
 
 @[simp]
@@ -133,7 +136,8 @@ theorem singleton_ne_nil (i : I) : singleton i ≠ .nil :=
 theorem nil_ne_singleton (i : I) : (.nil : ReducedWord I) ≠ singleton i :=
   (singleton_ne_nil i).symm
 
-/-- Prepending an index `i` to a reduced word `w` whose initial index is not `i`. -/
+/-- Prepending an index {lean}`i` to a reduced word {lean}`w` whose initial index is not {lean}`i`.
+-/
 abbrev cons {i : I} (w : ReducedWord I) (hw : w.toList.head? ≠ some i) : ReducedWord I :=
   ⟨i :: w.toList,
     List.isChain_cons.2 ⟨fun _j hj hij ↦ hw (hij ▸ Option.mem_def.1 hj), w.isChain⟩⟩
@@ -177,11 +181,14 @@ theorem reverse_reverse (w : ReducedWord I) : w.reverse.reverse = w :=
 theorem reverse_injective : Function.Injective (reverse : ReducedWord I → ReducedWord I) :=
   Function.Involutive.injective reverse_reverse
 
-/-- Reversing a reduced word gives `.nil` if and only if the word is `.nil`. -/
+/-- Reversing a reduced word gives {name}`ReducedWord.nil` if and only if the word is
+{name}`ReducedWord.nil`. -/
 theorem reverse_eq_nil_iff {w : ReducedWord I} : w.reverse = .nil ↔ w = .nil :=
   ⟨fun h ↦ reverse_injective (by simpa using h), fun h ↦ by simp [h]⟩
 
-/-- Structural induction on a `ReducedWord I` built from `.nil` and `ReducedWord.cons`. -/
+/-- Structural induction on a {lean}`ReducedWord I` built from {name}`ReducedWord.nil` and
+{name}`ReducedWord.cons`.
+-/
 @[elab_as_elim]
 theorem cons_induction_on {motive : ReducedWord I → Prop} (w : ReducedWord I)
     (nil : motive .nil)
@@ -206,8 +213,8 @@ instance [IsEmpty K] : Unique (ReducedWord K) where
 
 variable [DecidableEq K]
 
-/-- Mutation of reduced words in direction `k`: a final letter `k` is cancelled, and otherwise
-`k` is appended. -/
+/-- Mutation of reduced words in direction {lean}`k`: a final letter {lean}`k` is cancelled, and
+otherwise {lean}`k` is appended. -/
 def step (k : K) (w : ReducedWord K) : ReducedWord K :=
   if h : w.toList.getLast? = some k then ⟨w.toList.dropLast, w.isChain.dropLast⟩
   else ⟨w.toList ++ [k],
@@ -229,8 +236,8 @@ theorem step_nil (k : K) : step k nil = singleton k := by
   apply ReducedWord.ext
   exact toList_step_of_getLast?_ne (by simp)
 
-/-- The two cases of a step: either `w` is the step extended by `k`, or the step is `w` extended
-by `k`. -/
+/-- The two cases of a step: either {lean}`w` is the step extended by {lean}`k`, or the step is
+{lean}`w` extended by {lean}`k`. -/
 theorem toList_step_cases (k : K) (w : ReducedWord K) :
     w.toList = (step k w).toList ++ [k] ∨ (step k w).toList = w.toList ++ [k] := by
   by_cases h : w.toList.getLast? = some k
@@ -293,7 +300,7 @@ def reduce (w : List K) : ReducedWord K :=
 @[simp]
 theorem reduce_nil : reduce ([] : List K) = nil := (rfl)
 
-/-- Reducing a word ending in `k` performs the step `k` after reducing the rest. -/
+/-- Reducing a word ending in {lean}`k` performs the step {lean}`k` after reducing the rest. -/
 @[simp]
 theorem reduce_append_singleton (w : List K) (k : K) :
     reduce (w ++ [k]) = step k (reduce w) := by
@@ -318,25 +325,26 @@ end Reduction
 
 end ReducedWord
 
-/-! ### Tensor products of centered subspaces along reduced words -/
+/-! # Tensor products of centered subspaces along reduced words -/
 
 section WordTensor
 
 variable {I : Type*} {R : Type*} [CommSemiring R]
   {A : I → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
 
-/-- The centered subspace `ker (φ wₖ)` at position `k` of a reduced word `w`. -/
+/-- The centered subspace $`\ker(\varphi(w_k))` at position {lean}`k` of a reduced word {lean}`w`.
+-/
 abbrev WordTensorFactor (φ : ∀ i, A i →ₗ[R] R) (w : ReducedWord I)
     (k : Fin w.toList.length) : Type _ :=
   LinearMap.ker (φ w.toList[k])
 
-/-- The tensor product `ker (φ i₁) ⊗[R] ⋯ ⊗[R] ker (φ iₙ)` of the centered subspaces along a
-reduced word `w = [i₁, …, iₙ]`. For `w = .nil` this is the empty tensor product, isomorphic to
-`R`. -/
+/-- The tensor product $`\ker(\varphi(i_1)) \otimes_{R} \cdots \otimes_{R} \ker(\varphi(i_n))` of
+the centered subspaces along a reduced word $`w = [i_1, \ldots, i_n]`. For {lean}`w = .nil` this is
+the empty tensor product, isomorphic to {lean}`R`. -/
 abbrev WordTensor (φ : ∀ i, A i →ₗ[R] R) (w : ReducedWord I) : Type _ :=
   ⨂[R] k : Fin w.toList.length, WordTensorFactor φ w k
 
-/-- The empty-word tensor product is canonically isomorphic to the base semiring `R`. -/
+/-- The empty-word tensor product is canonically isomorphic to the base semiring {lean}`R`. -/
 noncomputable def wordTensorNilEquiv (φ : ∀ i, A i →ₗ[R] R) :
     WordTensor φ (.nil : ReducedWord I) ≃ₗ[R] R :=
   PiTensorProduct.isEmptyEquiv (Fin 0)
@@ -347,7 +355,7 @@ theorem wordTensorNilEquiv_tprod (φ : ∀ i, A i →ₗ[R] R)
     wordTensorNilEquiv φ (PiTensorProduct.tprod R m) = 1 :=
   PiTensorProduct.isEmptyEquiv_apply_tprod (Fin 0) m
 
-/-- Under `wordTensorNilEquiv`, `1 : R` corresponds to the empty pure tensor. -/
+/-- Under {name}`wordTensorNilEquiv`, $`1 : R` corresponds to the empty pure tensor. -/
 theorem wordTensorNilEquiv_symm_one (φ : ∀ i, A i →ₗ[R] R) :
     (wordTensorNilEquiv φ).symm 1 =
       PiTensorProduct.tprod R (s := WordTensorFactor φ (.nil : ReducedWord I))
@@ -355,7 +363,7 @@ theorem wordTensorNilEquiv_symm_one (φ : ∀ i, A i →ₗ[R] R) :
   (wordTensorNilEquiv φ).injective <| by
     rw [LinearEquiv.apply_symm_apply, wordTensorNilEquiv_tprod]
 
-/-- A single-letter word tensor is canonically isomorphic to `ker (φ i)`. -/
+/-- A single-letter word tensor is canonically isomorphic to $`\ker(\varphi(i))`. -/
 noncomputable def wordTensorSingletonEquiv (φ : ∀ i, A i →ₗ[R] R) (i : I) :
     WordTensor φ (.singleton i) ≃ₗ[R] LinearMap.ker (φ i) :=
   PiTensorProduct.subsingletonEquiv (0 : Fin 1)
@@ -366,8 +374,8 @@ theorem wordTensorSingletonEquiv_tprod (φ : ∀ i, A i →ₗ[R] R) (i : I)
     wordTensorSingletonEquiv φ i (PiTensorProduct.tprod R m) = m 0 :=
   PiTensorProduct.subsingletonEquiv_apply_tprod (0 : Fin 1) m
 
-/-- Under `wordTensorSingletonEquiv`, an element `x ∈ ker (φ i)` corresponds to the one-factor
-pure tensor with entry `x`. -/
+/-- Under {name}`wordTensorSingletonEquiv`, an element $`x \in \ker(\varphi(i))` corresponds to the
+one-factor pure tensor with entry {lean}`x`. -/
 theorem wordTensorSingletonEquiv_symm_apply (φ : ∀ i, A i →ₗ[R] R) (i : I)
     (x : LinearMap.ker (φ i)) :
     (wordTensorSingletonEquiv φ i).symm x =
@@ -378,8 +386,8 @@ theorem wordTensorSingletonEquiv_symm_apply (φ : ∀ i, A i →ₗ[R] R) (i : I
     -- `WordTensorFactor φ (.singleton i) 0` unfolds `[i][0]` (`List.getElem`) to `i`.
     exact (Fin.cons_zero (α := WordTensorFactor φ (.singleton i)) x (fun k ↦ k.elim0)).symm
 
-/-- Prepending a leading centered factor in `ker (φ i)` to `WordTensor φ w` gives
-`WordTensor φ (w.cons hw)`. -/
+/-- Prepending a leading centered factor in $`\ker(\varphi(i))` to {lean}`WordTensor φ w` gives
+{lean}`WordTensor φ (w.cons hw)`. -/
 noncomputable def wordTensorConsEquiv (φ : ∀ i, A i →ₗ[R] R) {i : I} (w : ReducedWord I)
     (hw : w.toList.head? ≠ some i) :
     LinearMap.ker (φ i) ⊗[R] WordTensor φ w ≃ₗ[R] WordTensor φ (w.cons hw) :=
@@ -404,8 +412,8 @@ section DecidableEq
 
 variable [DecidableEq I]
 
-/-- Ordered multiplication of centered tensor factors into `FreeProduct R A` along a reduced word
-`w`. -/
+/-- Ordered multiplication of centered tensor factors into {lean}`FreeProduct R A` along a reduced
+word {lean}`w`. -/
 noncomputable def wordMul (φ : ∀ i, A i →ₗ[R] R) (w : ReducedWord I) :
     WordTensor φ w →ₗ[R] FreeProduct R A :=
   PiTensorProduct.lift <|
@@ -473,9 +481,9 @@ theorem wordMul_wordTensorConsEquiv_tmul (φ : ∀ i, A i →ₗ[R] R) {i : I} (
   | add y₁ y₂ hy₁ hy₂ =>
     simp [TensorProduct.tmul_add, map_add, mul_add, hy₁, hy₂]
 
-/-- The `R`-linear map assembling all reduced-word tensor summands into `FreeProduct R A`. Over a
-commutative ring with normalized functionals `φ i 1 = 1`, this is the inverse of
-`equivReducedWords`. -/
+/-- The {lean}`R`-linear map assembling all reduced-word tensor summands into
+{lean}`FreeProduct R A`. Over a commutative ring with normalized functionals $`\varphi i 1 = 1`,
+this is the inverse of {forward}`equivReducedWords`. -/
 noncomputable def reducedWordsToFreeProduct (φ : ∀ i, A i →ₗ[R] R) :
     (⨁ w : ReducedWord I, WordTensor φ w) →ₗ[R] FreeProduct R A :=
   DirectSum.toModule R (ReducedWord I) (FreeProduct R A) (wordMul φ)
@@ -487,26 +495,26 @@ theorem reducedWordsToFreeProduct_lof (φ : ∀ i, A i →ₗ[R] R) (w : Reduced
       wordMul φ w z :=
   DirectSum.toModule_lof R w z
 
-/-- The `R`-submodule of `FreeProduct R A` spanned by products of centered letters with reduced
-index sequence `w`. -/
+/-- The {lean}`R`-submodule of {lean}`FreeProduct R A` spanned by products of centered letters with
+reduced index sequence {lean}`w`. -/
 noncomputable def reducedWordSubmodule (φ : ∀ i, A i →ₗ[R] R) (w : ReducedWord I) :
     Submodule R (FreeProduct R A) :=
   LinearMap.range (wordMul φ w)
 
-/-- An element belongs to `reducedWordSubmodule φ w` if and only if it lies in the range of
-`wordMul φ w`. -/
+/-- An element belongs to {lean}`reducedWordSubmodule φ w` if and only if it lies in the range of
+{lean}`wordMul φ w`. -/
 theorem mem_reducedWordSubmodule {φ : ∀ i, A i →ₗ[R] R} {w : ReducedWord I}
     {x : FreeProduct R A} :
     x ∈ reducedWordSubmodule φ w ↔ ∃ z : WordTensor φ w, wordMul φ w z = x :=
   LinearMap.mem_range
 
-/-- Every image of `wordMul φ w` lies in `reducedWordSubmodule φ w`. -/
+/-- Every image of {lean}`wordMul φ w` lies in {lean}`reducedWordSubmodule φ w`. -/
 theorem wordMul_mem_reducedWordSubmodule (φ : ∀ i, A i →ₗ[R] R) (w : ReducedWord I)
     (z : WordTensor φ w) : wordMul φ w z ∈ reducedWordSubmodule φ w :=
   LinearMap.mem_range_self _ z
 
-/-- Any alternating product of `φ`-centered factor elements belongs to the corresponding
-`reducedWordSubmodule`. -/
+/-- Any alternating product of {lean}`φ`-centered factor elements belongs to the corresponding
+{name}`reducedWordSubmodule`. -/
 theorem list_prod_mem_reducedWordSubmodule (φ : ∀ i, A i →ₗ[R] R) (l : List (Σ i, A i))
     (halt : (l.map Sigma.fst).IsChain (· ≠ ·))
     (hker : ∀ x ∈ l, x.2 ∈ LinearMap.ker (φ x.1)) :
@@ -527,15 +535,15 @@ end DecidableEq
 
 end WordTensor
 
-/-! ### Splitting by normalized functionals and the reduced-word equivalence -/
+/-! # Splitting by normalized functionals and the reduced-word equivalence -/
 
 section Ring
 
 variable {I : Type*} {R : Type*} [CommRing R]
   {A : I → Type*} [∀ i, Ring (A i)] [∀ i, Algebra R (A i)]
 
-/-- Centering an element of `A i` with respect to a normalized functional `φ i`:
-`a ↦ a - algebraMap R (A i) (φ i a)`. -/
+/-- Centering an element of {lean}`A i` with respect to a normalized functional {lean}`φ i`:
+{lean}`fun (a : A i) ↦ a - algebraMap R (A i) (φ i a)`. -/
 def centerLinearMap (φ : ∀ i, A i →ₗ[R] R) {i : I} (hφi : φ i 1 = 1) :
     A i →ₗ[R] LinearMap.ker (φ i) :=
   (LinearMap.id - (Algebra.linearMap R (A i)).comp (φ i)).codRestrict (LinearMap.ker (φ i))
@@ -719,8 +727,9 @@ private theorem factorTensorComplBwd_comp_fwd (φ : ∀ k, A k →ₗ[R] R) {i :
     factorTensorComplBwd_lof_of_head_ne φ i u.val u.property, ← TensorProduct.tmul_smul,
     ← TensorProduct.smul_tmul, ← TensorProduct.add_tmul, ← Algebra.algebraMap_eq_smul_one]
 
-/-- Splitting `A i = R · 1 ⊕ ker (φ i)` identifies the tensor product of `A i` with reduced words
-not starting with `i` with the full direct sum of reduced-word tensors. -/
+/-- Splitting $`A(i) = R \cdot 1 \oplus \ker(\varphi(i))` identifies the tensor product of
+{lean}`A i` with reduced words not starting with {lean}`i` with the full direct sum of reduced-word
+tensors. -/
 noncomputable def factorTensorComplEquiv (φ : ∀ k, A k →ₗ[R] R) {i : I} (hφi : φ i 1 = 1) :
     A i ⊗[R] (⨁ u : { w : ReducedWord I // w.toList.head? ≠ some i }, WordTensor φ u.val) ≃ₗ[R]
       ⨁ w : ReducedWord I, WordTensor φ w :=
@@ -741,8 +750,8 @@ theorem factorTensorComplEquiv_tmul_lof (φ : ∀ k, A k →ₗ[R] R) {i : I} (h
           (wordTensorConsEquiv φ u.val u.property (centerLinearMap φ hφi a ⊗ₜ[R] z)) := by
   simp [factorTensorComplEquiv, factorTensorComplFwd, complInclusion, consFromKer]
 
-/-- Evaluating `(factorTensorComplEquiv φ hφi).symm` on a reduced-word summand whose initial index
-is not `i` places `1` in the `A i` factor. -/
+/-- Evaluating {lean}`(factorTensorComplEquiv φ hφi).symm` on a reduced-word summand whose initial
+index is not {lean}`i` places $`1` in the {lean}`A i` factor. -/
 theorem factorTensorComplEquiv_symm_lof_of_head_ne (φ : ∀ k, A k →ₗ[R] R) {i : I}
     (hφi : φ i 1 = 1) (w : ReducedWord I) (hw : w.toList.head? ≠ some i)
     (z : WordTensor φ w) :
@@ -753,8 +762,8 @@ theorem factorTensorComplEquiv_symm_lof_of_head_ne (φ : ∀ k, A k →ₗ[R] R)
         ⟨w, hw⟩ z :=
   factorTensorComplBwd_lof_of_head_ne φ i w hw z
 
-/-- Evaluating `(factorTensorComplEquiv φ hφi).symm` on a reduced-word summand `w.cons hw` starting
-with `i` splits off the leading centered factor in `A i`. -/
+/-- Evaluating {lean}`(factorTensorComplEquiv φ hφi).symm` on a reduced-word summand
+{lean}`w.cons hw` starting with {lean}`i` splits off the leading centered factor in {lean}`A i`. -/
 @[simp]
 theorem factorTensorComplEquiv_symm_lof_cons (φ : ∀ k, A k →ₗ[R] R) {i : I}
     (hφi : φ i 1 = 1) (w : ReducedWord I) (hw : w.toList.head? ≠ some i)
@@ -857,10 +866,11 @@ private theorem toReducedWords_wordMul (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ 
     | add s t hs ht =>
       simp [map_add, hs, ht]
 
-/-- **Reduced-word linear decomposition of `FreeProduct R A`.** Given normalized `R`-linear
-functionals `φ i : A i →ₗ[R] R` (`φ i 1 = 1`), `FreeProduct R A` is canonically `R`-linearly
-equivalent to the direct sum of the centered tensor products `WordTensor φ w` over all reduced
-words `w`, with `ReducedWord.nil` corresponding to the scalar summand `R`. -/
+/-- *Reduced-word linear decomposition of {lean}`FreeProduct R A`.* Given normalized
+{lean}`R`-linear functionals {lean}`(φ : ∀ i, A i →ₗ[R] R)` ($`\varphi i 1 = 1`),
+{lean}`FreeProduct R A` is canonically {lean}`R`-linearly equivalent to the direct sum of the
+centered tensor products {lean}`WordTensor φ` $`w` over all reduced words $`w`, with
+{name}`ReducedWord.nil` corresponding to the scalar summand {lean}`R`. -/
 noncomputable def equivReducedWords (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) :
     FreeProduct R A ≃ₗ[R] ⨁ w : ReducedWord I, WordTensor φ w :=
   LinearEquiv.ofLinearMap
@@ -903,8 +913,8 @@ theorem equivReducedWords_one (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1
       DirectSum.lof R (ReducedWord I) (WordTensor φ) .nil ((wordTensorNilEquiv φ).symm 1) := by
   simpa using equivReducedWords_algebraMap φ hφ 1
 
-/-- Under `equivReducedWords`, a centered element of `A i` maps into the single-letter summand
-`ReducedWord.singleton i`. -/
+/-- Under {name}`equivReducedWords`, a centered element of {lean}`A i` maps into the single-letter
+summand {lean}`ReducedWord.singleton i`. -/
 theorem equivReducedWords_ι_of_mem_ker (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     {i : I} {a : A i} (ha : a ∈ LinearMap.ker (φ i)) :
     equivReducedWords φ hφ (ι R A i a) =
@@ -913,8 +923,8 @@ theorem equivReducedWords_ι_of_mem_ker (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀
   rw [← LinearEquiv.eq_symm_apply, equivReducedWords_symm_apply, reducedWordsToFreeProduct_lof,
     wordMul_singleton, LinearEquiv.apply_symm_apply]
 
-/-- Decomposition of a factor element `ι R A i a` into its scalar `.nil` part `φ i a` and its
-centered single-letter `.singleton i` part. -/
+/-- Decomposition of a factor element {lean}`ι R A i a` into its scalar {name}`ReducedWord.nil` part
+{lean}`φ i a` and its centered single-letter {lean}`(.singleton i : ReducedWord I)` part. -/
 theorem equivReducedWords_ι (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) (i : I) (a : A i) :
     equivReducedWords φ hφ (ι R A i a) =
       DirectSum.lof R (ReducedWord I) (WordTensor φ) .nil
@@ -927,8 +937,8 @@ theorem equivReducedWords_ι (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 
   rw [ha, map_add, equivReducedWords_algebraMap,
     equivReducedWords_ι_of_mem_ker φ hφ (centerLinearMap φ (hφ i) a).property]
 
-/-- Each reduced-word multiplication map `wordMul φ w` is injective when the functionals `φ i` are
-normalized. -/
+/-- Each reduced-word multiplication map {lean}`wordMul φ w` is injective when the functionals
+$`\varphi i` are normalized. -/
 theorem wordMul_injective (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) (w : ReducedWord I) :
     Function.Injective (wordMul φ w) := by
   intro x y hxy
@@ -936,8 +946,8 @@ theorem wordMul_injective (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1
   rw [equivReducedWords_wordMul, equivReducedWords_wordMul] at this
   exact DirectSum.of_injective w this
 
-/-- The linear equivalence between the abstract reduced-word tensor product `WordTensor φ w` and
-its image submodule `reducedWordSubmodule φ w` inside `FreeProduct R A`. -/
+/-- The linear equivalence between the abstract reduced-word tensor product {lean}`WordTensor φ w`
+and its image submodule {lean}`reducedWordSubmodule φ w` inside {lean}`FreeProduct R A`. -/
 noncomputable def wordTensorEquivSubmodule (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     (w : ReducedWord I) :
     WordTensor φ w ≃ₗ[R] reducedWordSubmodule φ w :=
@@ -949,18 +959,18 @@ theorem coe_wordTensorEquivSubmodule (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i,
     (wordTensorEquivSubmodule φ hφ w z : FreeProduct R A) = wordMul φ w z :=
   (rfl)
 
-/-- The submodules `reducedWordSubmodule φ w` form an internal direct-sum decomposition of
-`FreeProduct R A`. -/
+/-- The submodules {lean}`reducedWordSubmodule φ` $`w` form an internal direct-sum decomposition of
+{lean}`FreeProduct R A`. -/
 theorem isInternal_reducedWordSubmodule (φ : ∀ k, A k →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) :
     DirectSum.IsInternal (reducedWordSubmodule φ) :=
   TauCeti.DirectSum.isInternal_of_lof (wordTensorEquivSubmodule φ hφ)
     (equivReducedWords φ hφ).symm fun w z ↦ by
       rw [equivReducedWords_symm_apply, reducedWordsToFreeProduct_lof, coe_wordTensorEquivSubmodule]
 
-/-! ### Injectivity of factor maps and nontriviality -/
+/-! # Injectivity of factor maps and nontriviality -/
 
-/-- When each factor admits a normalized `R`-linear functional, `algebraMap R (FreeProduct R A)` is
-injective. -/
+/-- When each factor admits a normalized {lean}`R`-linear functional,
+{lean}`algebraMap R (FreeProduct R A)` is injective. -/
 theorem algebraMap_injective_of_apply_one_eq_one {φ : ∀ k, A k →ₗ[R] R}
     (hφ : ∀ i, φ i 1 = 1) :
     Function.Injective (algebraMap R (FreeProduct R A)) := by
@@ -969,15 +979,15 @@ theorem algebraMap_injective_of_apply_one_eq_one {φ : ∀ k, A k →ₗ[R] R}
     (DirectSum.component R (ReducedWord I) (WordTensor φ) .nil ∘ equivReducedWords φ hφ) hrs
   simpa [DirectSum.component.of] using h
 
-/-- When `R` is nontrivial and each factor admits a normalized `R`-linear functional,
-`FreeProduct R A` is nontrivial. -/
+/-- When {lean}`R` is nontrivial and each factor admits a normalized {lean}`R`-linear functional,
+{lean}`FreeProduct R A` is nontrivial. -/
 theorem nontrivial_of_apply_one_eq_one [Nontrivial R] {φ : ∀ k, A k →ₗ[R] R}
     (hφ : ∀ i, φ i 1 = 1) :
     Nontrivial (FreeProduct R A) :=
   (algebraMap_injective_of_apply_one_eq_one hφ).nontrivial
 
-/-- **Injectivity of factor embeddings.** Whenever every factor admits a normalized `R`-linear
-functional `φ j 1 = 1`, every canonical factor homomorphism `ι R A i` is injective. -/
+/-- *Injectivity of factor embeddings.* Whenever every factor admits a normalized {lean}`R`-linear
+functional $`\varphi j 1 = 1`, every canonical factor homomorphism {lean}`ι R A i` is injective. -/
 theorem ι_injective_of_apply_one_eq_one {φ : ∀ k, A k →ₗ[R] R}
     (hφ : ∀ j, φ j 1 = 1) (i : I) :
     Function.Injective (ι R A i) := by
@@ -996,21 +1006,21 @@ theorem ι_injective_of_apply_one_eq_one {φ : ∀ k, A k →ₗ[R] R}
 
 end Decomposition
 
-/-! ### Field corollaries -/
+/-! # Field corollaries -/
 
 section Field
 
 variable {K : Type*} [Field K] [DecidableEq I]
   (B : I → Type*) [∀ i, Ring (B i)] [∀ i, Algebra K (B i)] [∀ i, Nontrivial (B i)]
 
-/-- Over a field `K`, every canonical factor map into the unital free product of nontrivial
-`K`-algebras is injective. -/
+/-- Over a field {lean}`K`, every canonical factor map into the unital free product of nontrivial
+{lean}`K`-algebras is injective. -/
 theorem ι_injective (i : I) : Function.Injective (ι K B i) := by
   choose φ hφ using fun j ↦ Module.Projective.exists_dual_eq_one K (one_ne_zero (α := B j))
   exact ι_injective_of_apply_one_eq_one hφ i
 
-/-- Over a field `K`, the unital free product of any family of nontrivial `K`-algebras (including
-the empty family) is nontrivial. -/
+/-- Over a field {lean}`K`, the unital free product of any family of nontrivial {lean}`K`-algebras
+(including the empty family) is nontrivial. -/
 theorem nontrivial : Nontrivial (FreeProduct K B) := by
   choose φ hφ using fun j ↦ Module.Projective.exists_dual_eq_one K (one_ne_zero (α := B j))
   exact nontrivial_of_apply_one_eq_one hφ
@@ -1019,7 +1029,7 @@ end Field
 
 end Ring
 
-/-! ### Compatibility with the star structure -/
+/-! # Compatibility with the star structure -/
 
 section Star
 
@@ -1027,8 +1037,9 @@ variable {I : Type*} {R : Type*} [CommSemiring R]
   {A : I → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
   [DecidableEq I] [StarRing R] [∀ i, StarRing (A i)] [∀ i, StarModule R (A i)]
 
-/-- When each functional `φ i` commutes with `star`, the involution on `FreeProduct R A` carries
-`reducedWordSubmodule φ w` into `reducedWordSubmodule φ w.reverse`. -/
+/-- When each functional $`\varphi i` commutes with {name}`star`, the involution on
+{lean}`FreeProduct R A` carries {lean}`reducedWordSubmodule φ w` into
+{lean}`reducedWordSubmodule φ w.reverse`. -/
 theorem star_mem_reducedWordSubmodule {φ : ∀ i, A i →ₗ[R] R}
     (hstar : ∀ i (a : A i), φ i (star a) = star (φ i a)) {w : ReducedWord I}
     {x : FreeProduct R A} (hx : x ∈ reducedWordSubmodule φ w) :

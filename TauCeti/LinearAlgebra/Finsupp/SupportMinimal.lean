@@ -7,64 +7,70 @@ module
 
 public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support-minimal vectors of a submodule of finitely supported functions
 
-Let `S` be a submodule of `ι →₀ R`. A vector `v` of `S` is *support-minimal* in `S`
-(`Submodule.IsSupportMinimal`) if it is nonzero and no nonzero vector of `S` has support strictly
-contained in the support of `v`; these are the *elementary vectors* of `S` in the sense of
-Rockafellar.
+Let $`S` be a submodule of $`\iota \to_0 R`. A vector $`v` of $`S` is _support-minimal_ in $`S`
+({forward}`Submodule.IsSupportMinimal`) if it is nonzero and no nonzero vector of $`S` has support
+strictly contained in the support of $`v`; these are the _elementary vectors_ of $`S` in the sense
+of Rockafellar.
 
-Over a division ring `K` the support-minimal vectors are rigid. A vector of `S` whose support lies
-in that of a support-minimal `v` is a scalar multiple of `v`
-(`Submodule.IsSupportMinimal.eq_smul_of_support_subset`), and this characterizes support
-minimality (`Submodule.isSupportMinimal_iff_forall_exists_eq_smul`). Consequently, if rescaling
-the coordinates of `v` by a function `f : ι → K` keeps it in `S`, then `f` is constant on the
-support of `v` (`Submodule.IsSupportMinimal.apply_eq_apply_of_smul_mem`).
+Over a division ring $`K` the support-minimal vectors are rigid. A vector of $`S` whose support lies
+in that of a support-minimal $`v` is a scalar multiple of $`v`
+({forward}`Submodule.IsSupportMinimal.eq_smul_of_support_subset`), and this characterizes support
+minimality ({forward}`Submodule.isSupportMinimal_iff_forall_exists_eq_smul`). Consequently, if
+rescaling the coordinates of $`v` by a function $`f : \iota \to K` keeps it in $`S`, then $`f` is
+constant on the support of $`v` ({forward}`Submodule.IsSupportMinimal.apply_eq_apply_of_smul_mem`).
 
 This is the linear algebra behind atomically stable virtual characters. Expanding a virtual
 character in the basis of irreducible characters identifies it with a finitely supported coefficient
-vector, and the stable virtual characters with a submodule `S`. A virtual character is atomically
-stable when its coefficient vector is support-minimal in `S`. An operator acting on each irreducible
-character by a scalar, such as an element of the Bernstein centre, rescales the coordinates, so when
-it preserves stability the rigidity statement says that it has one eigenvalue on all constituents of
-an atomically stable character.
+vector, and the stable virtual characters with a submodule $`S`. A virtual character is atomically
+stable when its coefficient vector is support-minimal in $`S`. An operator acting on each
+irreducible character by a scalar, such as an element of the Bernstein centre, rescales the
+coordinates, so when it preserves stability the rigidity statement says that it has one eigenvalue
+on all constituents of an atomically stable character.
 
-Every nonzero vector of `S` has a support-minimal vector of `S` supported inside its support
-(`Submodule.exists_isSupportMinimal_support_subset`), and over a division ring the support-minimal
-vectors span `S` (`Submodule.span_setOf_isSupportMinimal`).
+Every nonzero vector of $`S` has a support-minimal vector of $`S` supported inside its support
+({forward}`Submodule.exists_isSupportMinimal_support_subset`), and over a division ring the
+support-minimal vectors span $`S` ({forward}`Submodule.span_setOf_isSupportMinimal`).
 
 ## Main definitions
 
-* `Submodule.IsSupportMinimal S v`: `v` is a nonzero vector of `S` and every nonzero vector of `S`
-  with support contained in that of `v` has the same support.
+* {forward}`Submodule.IsSupportMinimal` applied to $`S` and $`v`: $`v` is a nonzero vector of $`S`
+  and every nonzero vector of $`S` with support contained in that of $`v` has the same support.
 
 ## Main results
 
-* `Submodule.isSupportMinimal_iff_forall_support_ssubset`: support minimality as the absence of a
-  nonzero vector of `S` with strictly smaller support.
-* `Submodule.isSupportMinimal_iff_minimal`: support minimality as minimality of the support among
-  the supports of nonzero vectors of `S`, in the sense of Mathlib's `Minimal`.
-* `Submodule.IsSupportMinimal.eq_smul_of_support_subset`: a vector of `S` supported inside the
-  support of a support-minimal `v` is a multiple of `v`.
-* `Submodule.isSupportMinimal_iff_forall_exists_eq_smul`: the corresponding characterization.
-* `Submodule.IsSupportMinimal.apply_eq_apply_of_smul_mem`: **scalar rigidity**, a coordinate
-  rescaling `f` with `f • v ∈ S` is constant on the support of a support-minimal `v`.
-* `Submodule.isSupportMinimal_smul_iff`: support minimality is invariant under nonzero scalars.
-* `Submodule.isSupportMinimal_single_iff`: a single-coordinate vector is support-minimal exactly
-  when it is a nonzero vector of `S`.
-* `Submodule.isSupportMinimal_span_singleton_iff`, `Submodule.isSupportMinimal_top_iff`: the
-  support-minimal vectors of a line are its nonzero vectors, and those of the whole space are the
-  nonzero multiples of the basis vectors.
-* `Submodule.exists_isSupportMinimal_support_subset`, `Submodule.span_setOf_isSupportMinimal`:
-  existence of support-minimal vectors, and that they span `S`.
+* {forward}`Submodule.isSupportMinimal_iff_forall_support_ssubset`: support minimality as the
+  absence of a nonzero vector of $`S` with strictly smaller support.
+* {forward}`Submodule.isSupportMinimal_iff_minimal`: support minimality as minimality of the support
+  among the supports of nonzero vectors of $`S`, in the sense of Mathlib's {name}`Minimal`.
+* {forward}`Submodule.IsSupportMinimal.eq_smul_of_support_subset`: a vector of $`S` supported inside
+  the support of a support-minimal $`v` is a multiple of $`v`.
+* {forward}`Submodule.isSupportMinimal_iff_forall_exists_eq_smul`: the corresponding
+  characterization.
+* {forward}`Submodule.IsSupportMinimal.apply_eq_apply_of_smul_mem`: *scalar rigidity*, a coordinate
+  rescaling $`f` with $`f \cdot v \in S` is constant on the support of a support-minimal $`v`.
+* {forward}`Submodule.isSupportMinimal_smul_iff`: support minimality is invariant under nonzero
+  scalars.
+* {forward}`Submodule.isSupportMinimal_single_iff`: a single-coordinate vector is support-minimal
+  exactly when it is a nonzero vector of $`S`.
+* {forward}`Submodule.isSupportMinimal_span_singleton_iff`,
+  {forward}`Submodule.isSupportMinimal_top_iff`: the support-minimal vectors of a line are its
+  nonzero vectors, and those of the whole space are the nonzero multiples of the basis vectors.
+* {forward}`Submodule.exists_isSupportMinimal_support_subset`,
+  {forward}`Submodule.span_setOf_isSupportMinimal`: existence of support-minimal vectors, and that
+  they span $`S`.
 
 ## References
 
-* R. T. Rockafellar, *The elementary vectors of a subspace of `R^N`*, in Combinatorial Mathematics
+* R. T. Rockafellar, _The elementary vectors of a subspace of $`R^N`_, in Combinatorial Mathematics
   and its Applications (1969), 104–127.
-* D. Hansen, *Excursion operators and the stable Bernstein center*, Forum Math. Pi 14 (2026),
+* D. Hansen, _Excursion operators and the stable Bernstein center_, Forum Math. Pi 14 (2026),
   §1.1, the definition of atomic stability and Corollary 1.2.
 -/
 
@@ -76,8 +82,9 @@ namespace Finsupp
 
 variable {ι K : Type*} [DivisionRing K]
 
-/-- Subtracting from `w` the multiple of `v` that agrees with `w` at a coordinate `i` where `v`
-does not vanish leaves a vector supported on the union of the supports, with `i` removed. -/
+/-- Subtracting from {lean}`w` the multiple of {lean}`v` that agrees with {lean}`w` at a coordinate
+{lean}`i` where {lean}`v` does not vanish leaves a vector supported on the union of the supports,
+with {lean}`i` removed. -/
 theorem support_sub_mul_inv_smul_subset_erase [DecidableEq ι] (v w : ι →₀ K) {i : ι}
     (hi : v i ≠ 0) :
     (w - (w i * (v i)⁻¹) • v).support ⊆ (w.support ∪ v.support).erase i := by
@@ -96,20 +103,21 @@ section Semiring
 
 variable [Semiring R] {S : Submodule R (ι →₀ R)} {v w : ι →₀ R}
 
-/-- A vector `v` is *support-minimal* in a submodule `S` of `ι →₀ R` if `v` is a nonzero vector of
-`S` and every nonzero vector of `S` whose support is contained in the support of `v` has the same
-support. -/
+/-- A vector {lean}`v` is _support-minimal_ in a submodule {lean}`S` of {lean}`ι →₀ R` if {lean}`v`
+is a nonzero vector of {lean}`S` and every nonzero vector of {lean}`S` whose support is contained in
+the support of {lean}`v` has the same support. -/
 structure IsSupportMinimal (S : Submodule R (ι →₀ R)) (v : ι →₀ R) : Prop where
-  /-- A support-minimal vector of `S` lies in `S`. -/
+  /-- A support-minimal vector of {lean}`S` lies in {lean}`S`. -/
   mem : v ∈ S
   /-- A support-minimal vector is nonzero. -/
   ne_zero : v ≠ 0
-  /-- A nonzero vector of `S` supported inside the support of `v` has the support of `v`. -/
+  /-- A nonzero vector of {lean}`S` supported inside the support of {lean}`v` has the support of
+  {lean}`v`. -/
   support_eq_of_support_subset ⦃w : ι →₀ R⦄ :
     w ∈ S → w ≠ 0 → w.support ⊆ v.support → w.support = v.support
 
-/-- Support minimality is the absence of a nonzero vector of `S` whose support is strictly
-contained in that of `v`. -/
+/-- Support minimality is the absence of a nonzero vector of {lean}`S` whose support is strictly
+contained in that of {lean}`v`. -/
 theorem isSupportMinimal_iff_forall_support_ssubset :
     S.IsSupportMinimal v ↔ v ∈ S ∧ v ≠ 0 ∧ ∀ w ∈ S, w.support ⊂ v.support → w = 0 := by
   refine ⟨fun h ↦ ⟨h.mem, h.ne_zero, fun w hw hwv ↦ ?_⟩, fun ⟨hv, hv0, h⟩ ↦ ⟨hv, hv0, ?_⟩⟩
@@ -119,14 +127,14 @@ theorem isSupportMinimal_iff_forall_support_ssubset :
     by_contra hne
     exact hw0 (h w hw (hwv.ssubset_of_ne hne))
 
-/-- A vector of `S` whose support is strictly contained in that of a support-minimal vector is
+/-- A vector of {lean}`S` whose support is strictly contained in that of a support-minimal vector is
 zero. -/
 theorem IsSupportMinimal.eq_zero_of_support_ssubset (hv : S.IsSupportMinimal v) (hw : w ∈ S)
     (hwv : w.support ⊂ v.support) : w = 0 :=
   (isSupportMinimal_iff_forall_support_ssubset.mp hv).2.2 w hw hwv
 
 /-- Support minimality is minimality of the support among the supports of the nonzero vectors
-of `S`. -/
+of {lean}`S`. -/
 theorem isSupportMinimal_iff_minimal :
     S.IsSupportMinimal v ↔
       v ∈ S ∧ Minimal (fun s : Finset ι ↦ ∃ w ∈ S, w ≠ 0 ∧ w.support = s) v.support := by
@@ -143,8 +151,8 @@ theorem isSupportMinimal_iff_minimal :
 @[simp]
 theorem not_isSupportMinimal_zero : ¬ S.IsSupportMinimal 0 := fun h ↦ h.ne_zero rfl
 
-/-- A single-coordinate vector is support-minimal in `S` exactly when it is a nonzero vector
-of `S`. -/
+/-- A single-coordinate vector is support-minimal in {lean}`S` exactly when it is a nonzero vector
+of {lean}`S`. -/
 @[simp]
 theorem isSupportMinimal_single_iff {i : ι} {c : R} :
     S.IsSupportMinimal (Finsupp.single i c) ↔ Finsupp.single i c ∈ S ∧ c ≠ 0 := by
@@ -158,14 +166,14 @@ theorem isSupportMinimal_single_iff {i : ι} {c : R} :
 theorem IsSupportMinimal.support_nonempty (hv : S.IsSupportMinimal v) : v.support.Nonempty :=
   Finsupp.support_nonempty_iff.mpr hv.ne_zero
 
-/-- A nonzero vector of `S` supported inside the support of a support-minimal vector is itself
+/-- A nonzero vector of {lean}`S` supported inside the support of a support-minimal vector is itself
 support-minimal. -/
 theorem IsSupportMinimal.of_support_subset (hv : S.IsSupportMinimal v) (hw : w ∈ S) (hw0 : w ≠ 0)
     (hwv : w.support ⊆ v.support) : S.IsSupportMinimal w := by
   have heq := hv.support_eq_of_support_subset hw hw0 hwv
   exact ⟨hw, hw0, fun u hu hu0 huw ↦ heq ▸ hv.support_eq_of_support_subset hu hu0 (heq ▸ huw)⟩
 
-/-- Every nonzero vector of `S` has a support-minimal vector of `S` supported inside its
+/-- Every nonzero vector of {lean}`S` has a support-minimal vector of {lean}`S` supported inside its
 support. -/
 theorem exists_isSupportMinimal_support_subset (hv : v ∈ S) (hv0 : v ≠ 0) :
     ∃ w, S.IsSupportMinimal w ∧ w.support ⊆ v.support := by
@@ -182,8 +190,9 @@ section DivisionRing
 
 variable [DivisionRing K] {S : Submodule K (ι →₀ K)} {v w : ι →₀ K}
 
-/-- A vector of `S` supported inside the support of a support-minimal vector `v` is a multiple of
-`v`; the scalar is read off at any coordinate `i` where `v` does not vanish. -/
+/-- A vector of {lean}`S` supported inside the support of a support-minimal vector {lean}`v` is a
+multiple of {lean}`v`; the scalar is read off at any coordinate {lean}`i` where {lean}`v` does not
+vanish. -/
 theorem IsSupportMinimal.eq_smul_of_support_subset (hv : S.IsSupportMinimal v) (hw : w ∈ S)
     (hwv : w.support ⊆ v.support) {i : ι} (hi : i ∈ v.support) :
     w = (w i * (v i)⁻¹) • v := by
@@ -194,8 +203,8 @@ theorem IsSupportMinimal.eq_smul_of_support_subset (hv : S.IsSupportMinimal v) (
     (erase_ssubset hi)
   rw [union_eq_right.mpr hwv]
 
-/-- A vector `v` is support-minimal in `S` exactly when it is a nonzero vector of `S` and every
-vector of `S` supported inside its support is a multiple of `v`. -/
+/-- A vector {lean}`v` is support-minimal in {lean}`S` exactly when it is a nonzero vector of
+{lean}`S` and every vector of {lean}`S` supported inside its support is a multiple of {lean}`v`. -/
 theorem isSupportMinimal_iff_forall_exists_eq_smul :
     S.IsSupportMinimal v ↔
       v ∈ S ∧ v ≠ 0 ∧ ∀ w ∈ S, w.support ⊆ v.support → ∃ c : K, w = c • v := by
@@ -206,9 +215,9 @@ theorem isSupportMinimal_iff_forall_exists_eq_smul :
     obtain ⟨c, rfl⟩ := h w hw hwv
     exact Finsupp.support_smul_eq (left_ne_zero_of_smul hw0)
 
-/-- **Scalar rigidity.** If rescaling the coordinates of a support-minimal vector `v` by
-`f : ι → K` gives a vector of `S`, then `f` takes the same value at all points of the support
-of `v`. -/
+/-- *Scalar rigidity.* If rescaling the coordinates of a support-minimal vector {lean}`v` by
+$`f : \iota \to K` gives a vector of {lean}`S`, then {lean}`f` takes the same value at all points of
+the support of {lean}`v`. -/
 theorem IsSupportMinimal.apply_eq_apply_of_smul_mem (hv : S.IsSupportMinimal v) {f : ι → K}
     (hf : f • v ∈ S) {i j : ι} (hi : i ∈ v.support) (hj : j ∈ v.support) : f i = f j := by
   have hsupp : (f • v).support ⊆ v.support := fun k hk ↦ by
@@ -243,7 +252,7 @@ theorem isSupportMinimal_span_singleton_iff {u : ι →₀ K} :
   obtain ⟨b, rfl⟩ := mem_span_singleton.mp hw
   exact ⟨b * a⁻¹, by rw [smul_smul, inv_mul_cancel_right₀ (left_ne_zero_of_smul hv0)]⟩
 
-/-- In the whole space `ι →₀ K`, the support-minimal vectors are the nonzero multiples of the
+/-- In the whole space {lean}`ι →₀ K`, the support-minimal vectors are the nonzero multiples of the
 basis vectors. -/
 theorem isSupportMinimal_top_iff :
     (⊤ : Submodule K (ι →₀ K)).IsSupportMinimal v ↔ ∃ i, ∃ c ≠ 0, v = Finsupp.single i c := by
@@ -259,7 +268,7 @@ theorem isSupportMinimal_top_iff :
   · rintro ⟨i, c, hc, rfl⟩
     exact isSupportMinimal_single_iff.mpr ⟨mem_top, hc⟩
 
-/-- The support-minimal vectors of `S` span `S`. -/
+/-- The support-minimal vectors of {lean}`S` span {lean}`S`. -/
 theorem span_setOf_isSupportMinimal (S : Submodule K (ι →₀ K)) :
     span K {v | S.IsSupportMinimal v} = S := by
   classical

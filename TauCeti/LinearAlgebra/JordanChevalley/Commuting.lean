@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.JordanChevalley.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan decomposition of commuting products
 
-The multiplicative Jordan decomposition respects products of commuting linear automorphisms.
-More precisely, if `g` and `h` commute, then every Jordan factor of `g` commutes with every
-Jordan factor of `h`, and the semisimple and unipotent parts of `g * h` are the products of the
+The multiplicative Jordan decomposition respects products of commuting linear automorphisms. More
+precisely, if $`g` and $`h` commute, then every Jordan factor of $`g` commutes with every Jordan
+factor of $`h`, and the semisimple and unipotent parts of $`g \cdot h` are the products of the
 corresponding parts.
 
 The key input is that the semisimple part is a polynomial in the original automorphism. The
@@ -21,27 +24,27 @@ Jordan decomposition.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.commute_coe_semisimplePart_left_of_commute` and
-  `LinearMap.GeneralLinearGroup.commute_coe_unipotentPart_left_of_commute`: each Jordan factor
-  commutes with every endomorphism commuting with the original automorphism.
-* `LinearMap.GeneralLinearGroup.commute_semisimplePart_left_of_commute` and
-  `LinearMap.GeneralLinearGroup.commute_unipotentPart_left_of_commute`: the automorphism-level
-  centralizer statements.
-* `LinearMap.GeneralLinearGroup.commute_semisimplePart_semisimplePart_of_commute`: semisimple
-  parts of commuting automorphisms commute.
-* `LinearMap.GeneralLinearGroup.commute_semisimplePart_unipotentPart_of_commute` and
-  `LinearMap.GeneralLinearGroup.commute_unipotentPart_semisimplePart_of_commute`: the two
+* {forward}`LinearMap.GeneralLinearGroup.commute_coe_semisimplePart_left_of_commute` and
+  {forward}`LinearMap.GeneralLinearGroup.commute_coe_unipotentPart_left_of_commute`: each Jordan
+  factor commutes with every endomorphism commuting with the original automorphism.
+* {forward}`LinearMap.GeneralLinearGroup.commute_semisimplePart_left_of_commute` and
+  {forward}`LinearMap.GeneralLinearGroup.commute_unipotentPart_left_of_commute`: the
+  automorphism-level centralizer statements.
+* {forward}`LinearMap.GeneralLinearGroup.commute_semisimplePart_semisimplePart_of_commute`:
+  semisimple parts of commuting automorphisms commute.
+* {forward}`LinearMap.GeneralLinearGroup.commute_semisimplePart_unipotentPart_of_commute` and
+  {forward}`LinearMap.GeneralLinearGroup.commute_unipotentPart_semisimplePart_of_commute`: the two
   cross-commutation statements.
-* `LinearMap.GeneralLinearGroup.commute_unipotentPart_unipotentPart_of_commute`: unipotent parts
-  of commuting automorphisms commute.
-* `LinearMap.GeneralLinearGroup.jordanDecomposition_mul_of_commute`: the ordered decomposition
-  of a commuting product is the componentwise product.
-* `LinearMap.GeneralLinearGroup.semisimplePart_mul_of_commute` and
-  `LinearMap.GeneralLinearGroup.unipotentPart_mul_of_commute`: the two factor formulas.
+* {forward}`LinearMap.GeneralLinearGroup.commute_unipotentPart_unipotentPart_of_commute`: unipotent
+  parts of commuting automorphisms commute.
+* {forward}`LinearMap.GeneralLinearGroup.jordanDecomposition_mul_of_commute`: the ordered
+  decomposition of a commuting product is the componentwise product.
+* {forward}`LinearMap.GeneralLinearGroup.semisimplePart_mul_of_commute` and
+  {forward}`LinearMap.GeneralLinearGroup.unipotentPart_mul_of_commute`: the two factor formulas.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

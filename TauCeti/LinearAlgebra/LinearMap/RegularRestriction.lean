@@ -8,30 +8,38 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.LinearAlgebra.LinearMap.Ker
 public import TauCeti.LinearAlgebra.LinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of regular restrictions
 
-Let `f : M → N` and `g : M' → N'` be linear maps and `e : M → M'`, `e' : N → N'` injective linear
-maps with `e' ∘ f = g ∘ e`. Think of `f` as the restriction of `g` to subspaces of more regular
-elements, for instance a differential operator acting on `C¹` maps and on Sobolev maps. Then `e`
-sends the kernel of `f` into the kernel of `g`, and `e'` induces a map of cokernels
-`N ⧸ range f → N' ⧸ range g`. Call `g` *regular* with respect to the square when `g x ∈ range e'`
-implies `x ∈ range e`, as elliptic regularity says for elliptic operators. This file shows:
+Let $`f : M \to N` and $`g : M' \to N'` be linear maps and $`e : M \to M'`, $`e' : N \to N'`
+injective linear maps with $`e' \circ f = g \circ e`. Think of $`f` as the restriction of $`g` to
+subspaces of more regular elements, for instance a differential operator acting on $`C^1` maps and
+on Sobolev maps. Then $`e` sends the kernel of $`f` into the kernel of $`g`, and $`e'` induces a map
+of cokernels $`N / \operatorname{range}(f) \to N' / \operatorname{range}(g)`. Call $`g` _regular_
+with respect to the square when $`g(x) \in \operatorname{range}(e')` implies
+$`x \in \operatorname{range}(e)`, as elliptic regularity says for elliptic operators. This file
+shows:
 
-* for regular `g`, `e` restricts to an isomorphism of kernels (`LinearMap.kerEquivOfRegular`) and
-  the map of cokernels is injective (`LinearMap.injective_mapQ_of_regular`);
-* the map of cokernels is onto exactly when `range e' ⊔ range g = ⊤`
-  (`LinearMap.surjective_mapQ_iff_sup_range_eq_top`), and then it is an isomorphism
-  (`LinearMap.cokerEquivOfRegular`). Over a division ring this holds as soon as the cokernel of
-  `g` is finite-dimensional, of dimension at most that of the cokernel of `f`
-  (`LinearMap.sup_range_eq_top_of_finrank_le`), since an injective map into a finite-dimensional
-  space of no larger dimension is onto. For Fredholm operators this dimension condition comes from
-  an index computation.
+* for regular $`g`, $`e` restricts to an isomorphism of kernels
+  ({forward}`LinearMap.kerEquivOfRegular`) and the map of cokernels is injective
+  ({forward}`LinearMap.injective_mapQ_of_regular`);
+* the map of cokernels is onto exactly when
+  $`\operatorname{range}(e') \sqcup \operatorname{range}(g) = \top`
+  ({forward}`LinearMap.surjective_mapQ_iff_sup_range_eq_top`), and then it is an isomorphism
+  ({forward}`LinearMap.cokerEquivOfRegular`). Over a division ring this holds as soon as the
+  cokernel of $`g` is finite-dimensional, of dimension at most that of the cokernel of $`f`
+  ({forward}`LinearMap.sup_range_eq_top_of_finrank_le`), since an injective map into a
+  finite-dimensional space of no larger dimension is onto. For Fredholm operators this dimension
+  condition comes from an index computation.
 
-So kernels and cokernels, and hence determinant lines, computed in different function spaces
-agree. When `e` and `e'` are linear isomorphisms the square is regular and these are the
-isomorphisms `LinearMap.kerEquivOfComp` and `LinearMap.cokerEquivOfComp`.
+So kernels and cokernels, and hence determinant lines, computed in different function spaces agree.
+When $`e` and $`e'` are linear isomorphisms the square is regular and these are the isomorphisms
+{name (scope := "TauCeti.LinearAlgebra.LinearEquiv.Basic")}`LinearMap.kerEquivOfComp` and
+{name (scope := "TauCeti.LinearAlgebra.LinearEquiv.Basic")}`LinearMap.cokerEquivOfComp`.
 -/
 
 public section
@@ -42,9 +50,10 @@ variable {R : Type*} [Ring R] {M N M' N' : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
   {f : M →ₗ[R] N} {g : M' →ₗ[R] N'} {e : M →ₗ[R] M'} {e' : N →ₗ[R] N'}
 
-/-- **Kernels of a regular restriction.** Let `e' ∘ f = g ∘ e` with `e` and `e'` injective, and
-let `g` be regular: `g x ∈ range e'` implies `x ∈ range e`. Then `e` restricts to a linear
-equivalence from the kernel of `f` onto the kernel of `g`. -/
+/-- *Kernels of a regular restriction.* Let $`e' \circ f = g \circ e` with {lean}`e` and {lean}`e'`
+injective, and let {lean}`g` be regular: $`g(x) \in \operatorname{range}(e')` implies
+$`x \in \operatorname{range}(e)`. Then {lean}`e` restricts to a linear equivalence from the kernel
+of {lean}`f` onto the kernel of {lean}`g`. -/
 noncomputable def kerEquivOfRegular (h : e' ∘ₗ f = g ∘ₗ e) (he : Function.Injective e)
     (he' : Function.Injective e') (hreg : ∀ x, g x ∈ range e' → x ∈ range e) :
     ker f ≃ₗ[R] ker g :=
@@ -67,8 +76,9 @@ theorem apply_coe_kerEquivOfRegular_symm_apply (h : e' ∘ₗ f = g ∘ₗ e)
     e ((kerEquivOfRegular h he he' hreg).symm x : M) = x := by
   rw [← coe_kerEquivOfRegular_apply h he he' hreg, LinearEquiv.apply_symm_apply]
 
-/-- The map of cokernels induced by `e'` in a commuting square `e' ∘ f = g ∘ e` is injective when
-`e'` is injective and `g` is regular: `g x ∈ range e'` implies `x ∈ range e`. -/
+/-- The map of cokernels induced by {lean}`e'` in a commuting square $`e' \circ f = g \circ e` is
+injective when {lean}`e'` is injective and {lean}`g` is regular:
+$`g(x) \in \operatorname{range}(e')` implies $`x \in \operatorname{range}(e)`. -/
 theorem injective_mapQ_of_regular (h : e' ∘ₗ f = g ∘ₗ e) (he' : Function.Injective e')
     (hreg : ∀ x, g x ∈ range e' → x ∈ range e) :
     Function.Injective ((range f).mapQ (range g) e' (range_le_comap_range_of_comp_eq h)) := by
@@ -82,16 +92,18 @@ theorem injective_mapQ_of_regular (h : e' ∘ₗ f = g ∘ₗ e) (he' : Function
   refine ⟨x', he' ?_⟩
   rw [← comp_apply, h, comp_apply, hx]
 
-/-- The map of cokernels induced by `e'` in a commuting square `e' ∘ f = g ∘ e` is onto exactly
-when the ranges of `e'` and `g` span the target of `g`. -/
+/-- The map of cokernels induced by {lean}`e'` in a commuting square $`e' \circ f = g \circ e` is
+onto exactly when the ranges of {lean}`e'` and {lean}`g` span the target of {lean}`g`. -/
 theorem surjective_mapQ_iff_sup_range_eq_top (h : e' ∘ₗ f = g ∘ₗ e) :
     Function.Surjective ((range f).mapQ (range g) e' (range_le_comap_range_of_comp_eq h)) ↔
       range e' ⊔ range g = ⊤ := by
   rw [← range_eq_top, Submodule.range_mapQ, Submodule.map_mkQ_eq_top, sup_comm]
 
-/-- **Cokernels of a regular restriction.** Let `e' ∘ f = g ∘ e` with `e'` injective, let `g` be
-regular: `g x ∈ range e'` implies `x ∈ range e`, and let the ranges of `e'` and `g` span the target
-of `g`. Then `e'` induces a linear equivalence from the cokernel of `f` onto the cokernel of `g`. -/
+/-- *Cokernels of a regular restriction.* Let $`e' \circ f = g \circ e` with {lean}`e'` injective,
+let {lean}`g` be regular: $`g(x) \in \operatorname{range}(e')` implies
+$`x \in \operatorname{range}(e)`, and let the ranges of {lean}`e'` and {lean}`g` span the target of
+{lean}`g`. Then {lean}`e'` induces a linear equivalence from the cokernel of {lean}`f` onto the
+cokernel of {lean}`g`. -/
 noncomputable def cokerEquivOfRegular (h : e' ∘ₗ f = g ∘ₗ e) (he' : Function.Injective e')
     (hreg : ∀ x, g x ∈ range e' → x ∈ range e) (hsup : range e' ⊔ range g = ⊤) :
     (N ⧸ range f) ≃ₗ[R] N' ⧸ range g :=
@@ -112,11 +124,12 @@ theorem cokerEquivOfRegular_symm_mk (h : e' ∘ₗ f = g ∘ₗ e) (he' : Functi
       Submodule.Quotient.mk y := by
   rw [LinearEquiv.symm_apply_eq, cokerEquivOfRegular_mk]
 
-/-- **The dimension criterion.** Over a division ring, let `e' ∘ f = g ∘ e` with `e'` injective
-and `g` regular: `g x ∈ range e'` implies `x ∈ range e`. If the cokernel of `g` is
-finite-dimensional, of dimension at most that of the cokernel of `f`, then the ranges of `e'` and
-`g` span the target of `g`, so the cokernels of `f` and `g` are isomorphic
-(`LinearMap.cokerEquivOfRegular`). -/
+/-- *The dimension criterion.* Over a division ring, let $`e' \circ f = g \circ e` with {lean}`e'`
+injective and {lean}`g` regular: $`g(x) \in \operatorname{range}(e')` implies
+$`x \in \operatorname{range}(e)`. If the cokernel of {lean}`g` is finite-dimensional, of dimension
+at most that of the cokernel of {lean}`f`, then the ranges of {lean}`e'` and {lean}`g` span the
+target of {lean}`g`, so the cokernels of {lean}`f` and {lean}`g` are isomorphic
+({name}`LinearMap.cokerEquivOfRegular`). -/
 theorem sup_range_eq_top_of_finrank_le {K : Type*} [DivisionRing K] [Module K M] [Module K N]
     [Module K M'] [Module K N'] {f : M →ₗ[K] N} {g : M' →ₗ[K] N'} {e : M →ₗ[K] M'}
     {e' : N →ₗ[K] N'} (h : e' ∘ₗ f = g ∘ₗ e) (he' : Function.Injective e')

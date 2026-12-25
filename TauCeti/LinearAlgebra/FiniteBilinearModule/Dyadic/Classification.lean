@@ -10,57 +10,61 @@ import TauCeti.Data.ZMod.UnitSquare
 import TauCeti.Data.Int.LinearCongruence
 import Mathlib.Data.ZMod.Units
 import Mathlib.Algebra.Ring.Int.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of cyclic dyadic quadratic modules
 
-Every finite quadratic module whose underlying group is cyclic of order `2^k`, with `k ≥ 1`,
-is isometric to a dyadic cyclic module `q_θ^{(2)}(2^k)`.  If the module is nondegenerate,
-the coefficient `θ` is odd.  This identifies the cyclic constituents in the dyadic part of
+Every finite quadratic module whose underlying group is cyclic of order $`2^k`, with $`k \ge 1`,
+is isometric to a dyadic cyclic module $`q_{\theta}^{(2)}(2^k)`.  If the module is nondegenerate,
+the coefficient $`\theta` is odd.  This identifies the cyclic constituents in the dyadic part of
 Nikulin's generator decomposition; unlike the odd-primary case, general dyadic modules also
-require the rank-two generators `u^{(2)}(2^k)` and `v^{(2)}(2^k)`.
+require the rank-two generators $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)`.
 
-The change-of-generator criterion is also explicit.  An additive automorphism of `ℤ/2^k` is
-multiplication by a unit `u`, and it identifies the coefficients `θ` and `η` exactly when
+The change-of-generator criterion is also explicit. An additive automorphism of $`\mathbb{Z}/2^k` is
+multiplication by a unit $`u`, and it identifies the coefficients $`\theta` and $`\eta` exactly when
 
-```text
+```
 θ / 2^{k+1} = η u² / 2^{k+1}  in ℚ/ℤ.
 ```
 
-The representative `u.val.val` in the theorem below is the canonical natural representative of
-the unit modulo `2^k`.  Changing that representative by a multiple of `2^k` does not change its
-square modulo `2^{k+1}`.
+The representative {name}`ZMod.val` of {name}`Units.val` of $`u` in the theorem below is the
+canonical natural representative of the unit modulo $`2^k`. Changing that representative by a
+multiple of $`2^k` does not change its square modulo $`2^{k+1}`.
 
 For odd coefficients, the criterion reduces to congruence modulo four at order two and
 modulo eight at every higher order. Thus the nondegenerate cyclic classes have unique
-coefficient representatives `1, 3` at order two and `1, 3, 5, 7` at order `2^k` for `k ≥ 2`.
+coefficient representatives $`1, 3` at order two and $`1, 3, 5, 7` at order $`2^k` for $`k \ge 2`.
 The uniqueness concerns the isometry class, not the isometry itself. The modulus four
-exception is essential: coefficients `1` and `5` agree at order two but not at order four.
+exception is essential: coefficients $`1` and $`5` agree at order two but not at order four.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.exists_dyadicCyclic_isometry_of_card_eq_two_pow`: every
-  quadratic module on a cyclic group of order `2^k` has a dyadic cyclic presentation.
-* `TauCeti.FiniteQuadraticModule.exists_dyadicCyclic_isometry`: in the nondegenerate case the
-  coefficient can be taken odd.
-* `TauCeti.FiniteQuadraticModule.dyadicCyclicIsometryOfModEqEight`: odd coefficients
+* {forward}`TauCeti.FiniteQuadraticModule.exists_dyadicCyclic_isometry_of_card_eq_two_pow`: every
+  quadratic module on a cyclic group of order $`2^k` has a dyadic cyclic presentation.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_dyadicCyclic_isometry`: in the nondegenerate case
+  the coefficient can be taken odd.
+* {forward}`TauCeti.FiniteQuadraticModule.dyadicCyclicIsometryOfModEqEight`: odd coefficients
   congruent modulo eight yield isometric cyclic modules at every positive exponent.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff`: the unit-square
-  coefficient criterion modulo `2^{k+1}`.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_one_iff`: the coefficient
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff`: the unit-square
+  coefficient criterion modulo $`2^{k+1}`.
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_one_iff`: the coefficient
   criterion modulo four at order two, including even coefficients.
-* `TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff_modEq_eight`: the
+* {forward}`TauCeti.FiniteQuadraticModule.nonempty_isometry_dyadicCyclic_iff_modEq_eight`: the
   coefficient criterion modulo eight at higher orders, for an odd source coefficient.
-* `TauCeti.FiniteQuadraticModule.existsUnique_dyadicCyclic_one_isometry`: unique coefficient
-  representatives `1, 3` for nondegenerate modules of order two, which are automatically cyclic.
-* `TauCeti.FiniteQuadraticModule.existsUnique_dyadicCyclic_isometry_of_two_le`: unique
-  coefficient representatives `1, 3, 5, 7` for nondegenerate cyclic modules of higher order.
+* {forward}`TauCeti.FiniteQuadraticModule.existsUnique_dyadicCyclic_one_isometry`: unique
+  coefficient representatives $`1, 3` for nondegenerate modules of order two, which are
+  automatically cyclic.
+* {forward}`TauCeti.FiniteQuadraticModule.existsUnique_dyadicCyclic_isometry_of_two_le`: unique
+  coefficient representatives $`1, 3, 5, 7` for nondegenerate cyclic modules of higher order.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Propositions 1.8.1 and 1.8.2.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
 -/
 
@@ -70,7 +74,7 @@ open AddSubgroup
 
 namespace TauCeti.FiniteQuadraticModule
 
-/-- Every quadratic module on a cyclic group of order `2^k`, for `k ≥ 1`, has a dyadic cyclic
+/-- Every quadratic module on a cyclic group of order $`2^k`, for $`k \ge 1`, has a dyadic cyclic
 presentation.  No nondegeneracy hypothesis is needed. -/
 theorem exists_dyadicCyclic_isometry_of_card_eq_two_pow (A : FiniteQuadraticModule)
     [IsAddCyclic A] {k : ℕ} [NeZero k] (hcard : Nat.card A = 2 ^ k) :
@@ -89,8 +93,8 @@ theorem exists_dyadicCyclic_isometry_of_card_eq_two_pow (A : FiniteQuadraticModu
     ring
   exact ⟨θ, ⟨cyclicIsometryOfGenerator (2 ^ k) _ _ e hgen⟩⟩
 
-/-- Every nondegenerate quadratic module on a cyclic group of order `2^k`, for `k ≥ 1`, is
-isometric to `q_θ^{(2)}(2^k)` for an odd coefficient `θ`. -/
+/-- Every nondegenerate quadratic module on a cyclic group of order $`2^k`, for $`k \ge 1`, is
+isometric to $`q_{\theta}^{(2)}(2^k)` for an odd coefficient $`\theta`. -/
 theorem exists_dyadicCyclic_isometry (A : FiniteQuadraticModule) [IsAddCyclic A]
     {k : ℕ} [NeZero k] (hcard : Nat.card A = 2 ^ k) (hA : A.IsNondegenerate) :
     ∃ θ : ℤ, Odd θ ∧ Nonempty (Isometry (dyadicCyclic k θ) A) := by
@@ -133,11 +137,11 @@ private theorem nonempty_isometry_dyadicCyclic_iff_addCircle {k : ℕ} [NeZero k
       simpa [Int.cast_mul, Int.cast_pow] using hu.symm
     exact ⟨cyclicIsometryOfGenerator (2 ^ k) _ _ e hgen⟩
 
-/-- The dyadic cyclic isometry criterion: `q_θ^{(2)}(2^k)` and
-`q_η^{(2)}(2^k)` are isometric exactly when `θ` and `ηu²` agree modulo `2^{k+1}` for
-some unit `u` modulo `2^k`.  The unit is represented by its canonical natural representative
-`u.val.val`; changing that representative by a multiple of `2^k` leaves its square unchanged
-modulo `2^{k+1}`. -/
+/-- The dyadic cyclic isometry criterion: $`q_{\theta}^{(2)}(2^k)` and $`q_{\eta}^{(2)}(2^k)` are
+isometric exactly when {lean}`θ` and $`\eta u^2` agree modulo $`2^{k+1}` for some unit $`u` modulo
+$`2^k`. The unit is represented by its canonical natural representative {name}`ZMod.val` of
+{name}`Units.val` of $`u`; changing that representative by a multiple of $`2^k` leaves its square
+unchanged modulo $`2^{k+1}`. -/
 @[simp]
 theorem nonempty_isometry_dyadicCyclic_iff {k : ℕ} [NeZero k] (θ η : ℤ) :
     Nonempty (Isometry (dyadicCyclic k θ) (dyadicCyclic k η)) ↔
@@ -231,7 +235,7 @@ private theorem existsUnique_dyadicCyclic_isometry_of_modEq (A : FiniteQuadratic
     (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt) hi).unique hij (Int.ModEq.refl _)
 
 /-- Every nondegenerate quadratic module of order two, necessarily cyclic, has exactly one of the
-coefficient representatives `1, 3`. The unique index selects the coefficient `2i + 1`. -/
+coefficient representatives $`1, 3`. The unique index selects the coefficient $`2i + 1`. -/
 theorem existsUnique_dyadicCyclic_one_isometry (A : FiniteQuadraticModule)
     (hcard : Nat.card A = 2) (hA : A.IsNondegenerate) :
     ∃! i : Fin 2, Nonempty (Isometry (dyadicCyclic 1 (2 * (i : ℤ) + 1)) A) := by
@@ -243,8 +247,8 @@ theorem existsUnique_dyadicCyclic_one_isometry (A : FiniteQuadraticModule)
   exact existsUnique_dyadicCyclic_isometry_of_modEq A
     (fun θ η _ ↦ nonempty_isometry_dyadicCyclic_one_iff θ η) i (f.trans e)
 
-/-- At each order `2^k ≥ 4`, every nondegenerate cyclic quadratic module has exactly one
-of the coefficient representatives `1, 3, 5, 7`. The unique index selects `2i + 1`. -/
+/-- At each order $`2^k \ge 4`, every nondegenerate cyclic quadratic module has exactly one
+of the coefficient representatives $`1, 3, 5, 7`. The unique index selects $`2i + 1`. -/
 theorem existsUnique_dyadicCyclic_isometry_of_two_le (A : FiniteQuadraticModule)
     [IsAddCyclic A] {k : ℕ} [NeZero k] (hk : 2 ≤ k) (hcard : Nat.card A = 2 ^ k)
     (hA : A.IsNondegenerate) :

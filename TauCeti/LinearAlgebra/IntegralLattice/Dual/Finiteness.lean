@@ -8,13 +8,16 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.Data.Int.CongrAllPrimes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of dual integral lattices
 
-The dual carrier of an integral lattice always spans the ambient rational vector space: it
-contains the original full carrier. Its finite generation is subtler. It is finitely generated
-over `ℤ`, and hence a full lattice, exactly when the ambient bilinear form is nondegenerate.
+The dual carrier of an integral lattice always spans the ambient rational vector space: it contains
+the original full carrier. Its finite generation is subtler. It is finitely generated over
+$`\mathbb{Z}`, and hence a full lattice, exactly when the ambient bilinear form is nondegenerate.
 
 The converse is the load-bearing direction. Every vector in the left radical, together with all
 of its rational multiples, lies in the dual carrier. If that carrier were finitely generated, a
@@ -24,19 +27,19 @@ gives nondegeneracy on both sides.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.span_dualCarrier_eq_top`: the dual carrier always spans the ambient
-  rational vector space.
-* `TauCeti.IntegralLattice.moduleFinite_dualCarrier_iff_nondegenerate`: the dual carrier is a
-  finite `ℤ`-module exactly when the form is nondegenerate.
-* `TauCeti.IntegralLattice.fg_dualCarrier_iff_nondegenerate`: the equivalent finite-generation
-  formulation.
-* `TauCeti.IntegralLattice.isFullLattice_dualCarrier_iff_nondegenerate`: the dual carrier is a full
-  lattice exactly when the form is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.span_dualCarrier_eq_top`: the dual carrier always spans the
+  ambient rational vector space.
+* {forward}`TauCeti.IntegralLattice.moduleFinite_dualCarrier_iff_nondegenerate`: the dual carrier is
+  a finite $`\mathbb{Z}`-module exactly when the form is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.fg_dualCarrier_iff_nondegenerate`: the equivalent
+  finite-generation formulation.
+* {forward}`TauCeti.IntegralLattice.isFullLattice_dualCarrier_iff_nondegenerate`: the dual carrier
+  is a full lattice exactly when the form is nondegenerate.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -102,7 +105,8 @@ private theorem eq_zero_of_forall_form_eq_zero_of_moduleFinite_dualCarrier
   have hxd : xd = 0 := b.repr.injective (by simpa using hrepr)
   exact Subtype.ext_iff.mp hxd
 
-/-- If the dual carrier is finite as a `ℤ`-module, then the lattice form is nondegenerate. -/
+/-- If the dual carrier is finite as a $`\mathbb{Z}`-module, then the lattice form is nondegenerate.
+-/
 theorem nondegenerate_of_moduleFinite_dualCarrier
     (L : IntegralLattice V) [Module.Finite ℤ L.dualCarrier] : L.form.Nondegenerate := by
   have hleft : L.form.SeparatingLeft := by
@@ -110,7 +114,7 @@ theorem nondegenerate_of_moduleFinite_dualCarrier
     exact eq_zero_of_forall_form_eq_zero_of_moduleFinite_dualCarrier L x hx
   exact ⟨hleft, fun x hx ↦ hleft x fun y ↦ by rw [L.isSymm.eq]; exact hx y⟩
 
-/-- The dual carrier is finite as a `ℤ`-module exactly when the lattice form is
+/-- The dual carrier is finite as a $`\mathbb{Z}`-module exactly when the lattice form is
 nondegenerate. -/
 theorem moduleFinite_dualCarrier_iff_nondegenerate (L : IntegralLattice V) :
     Module.Finite ℤ L.dualCarrier ↔ L.form.Nondegenerate := by
@@ -122,7 +126,7 @@ theorem moduleFinite_dualCarrier_iff_nondegenerate (L : IntegralLattice V) :
     let hnondegenerate : L.IsNondegenerate := ⟨h⟩
     exact Submodule.IsLattice.finite ℚ L.dualCarrier
 
-/-- The dual carrier is finitely generated over `ℤ` exactly when the lattice form is
+/-- The dual carrier is finitely generated over $`\mathbb{Z}` exactly when the lattice form is
 nondegenerate. -/
 theorem fg_dualCarrier_iff_nondegenerate (L : IntegralLattice V) :
     L.dualCarrier.FG ↔ L.form.Nondegenerate := by

@@ -13,56 +13,63 @@ public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.SupIndep
 import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous linear maps
 
 This file records the degree of a linear map between modules equipped with families of graded
-subobjects. A linear map has degree `q` when it maps everything in the degree-`p` piece of the
-source into the degree-`p + q` piece of the target. This is a containment condition, so no
+subobjects. A linear map has degree $`q` when it maps everything in the degree-$`p` piece of the
+source into the degree-$`p + q` piece of the target. This is a containment condition, so no
 direct-sum hypothesis is imposed and a map can be homogeneous of several degrees at once. The
-families are indexed by an arbitrary `SetLike` type, so the homogeneity predicate and the additive
-closure lemmas cover gradings by submodules, additive subgroups and additive submonoids alike.
-`LinearMap.IsHomogeneous.smul` additionally needs the target pieces to be closed under a
-distributive scalar action, and `LinearMap.homogeneousSubmodule` needs them to be additive
-submonoids closed under a module action, i.e. a submodule-valued grading.
+families are indexed by an arbitrary {name}`SetLike` type, so the homogeneity predicate and the
+additive closure lemmas cover gradings by submodules, additive subgroups and additive submonoids
+alike. {forward}`LinearMap.IsHomogeneous.smul` additionally needs the target pieces to be closed
+under a distributive scalar action, and {forward}`LinearMap.homogeneousSubmodule` needs them to be
+additive submonoids closed under a module action, i.e. a submodule-valued grading.
 
 The degree index only needs an addition for the homogeneity predicate itself; the identity and
-restriction lemmas also use a zero (`AddZeroClass`), composition uses associativity
-(`AddSemigroup`), powers of endomorphisms use `AddMonoid`, and reindexing uses commutativity
-(`AddCommSemigroup`).
+restriction lemmas also use a zero ({name}`AddZeroClass`), composition uses associativity
+({name}`AddSemigroup`), powers of endomorphisms use {name}`AddMonoid`, and reindexing uses
+commutativity ({name}`AddCommSemigroup`).
 
 The multilinear counterpart, and the degree calculus for substitution, are in
-`TauCeti.LinearAlgebra.Graded.Multilinear`.
+{module -checked}`TauCeti.LinearAlgebra.Graded.Multilinear`.
 
 ## Main definitions
 
-* `LinearMap.IsHomogeneous`: a linear map shifts homogeneous degree by a fixed amount.
-* `LinearMap.IsHomogeneous.restrict`: restriction of a degree-zero homogeneous map to each piece.
-* `LinearMap.homogeneousSubmodule`: the submodule of linear maps of a fixed degree.
-* `LinearMap.IsHomogeneous.ad`: commutation with a homogeneous endomorphism as a linear map
+* {forward}`LinearMap.IsHomogeneous`: a linear map shifts homogeneous degree by a fixed amount.
+* {forward}`LinearMap.IsHomogeneous.restrict`: restriction of a degree-zero homogeneous map to each
+  piece.
+* {forward}`LinearMap.homogeneousSubmodule`: the submodule of linear maps of a fixed degree.
+* {forward}`LinearMap.IsHomogeneous.ad`: commutation with a homogeneous endomorphism as a linear map
   between homogeneous submodules.
 
 ## Main results
 
-* `LinearMap.IsHomogeneous.comp`: degrees add under composition of linear maps.
-* `LinearMap.IsHomogeneous.comp_sub_comp`: the degree of a commutator is the sum of the degrees.
-* `LinearMap.IsHomogeneous.mem_ker_ad_iff`: the kernel of the graded adjoint map consists of the
-  endomorphisms commuting with the fixed endomorphism.
-* `LinearMap.IsHomogeneous.pow`: the `k`-th power of an endomorphism of degree `q` has degree
-  `k • q`.
-* `LinearMap.isHomogeneous_span_iff`: a linear map out of a module whose pieces are spanned by
-  given sets is homogeneous exactly when it moves the spanning vectors to the right degree.
-* `LinearMap.IsHomogeneous.iSup_range_inf_eq`: the range of a homogeneous map out of a module
-  spanned by its pieces is spanned by its intersections with the target pieces.
-* `LinearMap.IsHomogeneous.range_inf_eq_map`: if moreover the target pieces are independent, the
-  degree-`p + q` part of the range of a map of degree `q` is the image of the degree-`p` piece.
-* `LinearMap.IsHomogeneous.restrict_zero`, `LinearMap.IsHomogeneous.restrict_id`, and
-  `LinearMap.IsHomogeneous.restrict_comp`: functoriality of `IsHomogeneous.restrict`.
+* {forward}`LinearMap.IsHomogeneous.comp`: degrees add under composition of linear maps.
+* {forward}`LinearMap.IsHomogeneous.comp_sub_comp`: the degree of a commutator is the sum of the
+  degrees.
+* {forward}`LinearMap.IsHomogeneous.mem_ker_ad_iff`: the kernel of the graded adjoint map consists
+  of the endomorphisms commuting with the fixed endomorphism.
+* {forward}`LinearMap.IsHomogeneous.pow`: the $`k`-th power of an endomorphism of degree $`q` has
+  degree $`k \cdot q`.
+* {forward}`LinearMap.isHomogeneous_span_iff`: a linear map out of a module whose pieces are spanned
+  by given sets is homogeneous exactly when it moves the spanning vectors to the right degree.
+* {forward}`LinearMap.IsHomogeneous.iSup_range_inf_eq`: the range of a homogeneous map out of a
+  module spanned by its pieces is spanned by its intersections with the target pieces.
+* {forward}`LinearMap.IsHomogeneous.range_inf_eq_map`: if moreover the target pieces are
+  independent, the degree-$`p + q` part of the range of a map of degree $`q` is the image of the
+  degree-$`p` piece.
+* {forward}`LinearMap.IsHomogeneous.restrict_zero`, {forward}`LinearMap.IsHomogeneous.restrict_id`,
+  and {forward}`LinearMap.IsHomogeneous.restrict_comp`: functoriality of
+  {forward (full := LinearMap.IsHomogeneous.restrict)}`IsHomogeneous.restrict`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -90,13 +97,14 @@ section Add
 
 variable [Add ι]
 
-/-- A linear map is homogeneous of degree `q` if it maps the degree-`p` piece of `𝒜` into the
-degree-`p + q` piece of `ℬ`. No direct-sum hypothesis on the families is needed. -/
+/-- A linear map is homogeneous of degree {lean}`q` if it maps the degree-$`p` piece of {lean}`𝒜`
+into the degree-$`p + q` piece of {lean}`ℬ`. No direct-sum hypothesis on the families is needed. -/
 def IsHomogeneous (f : M →ₗ[R] N) (𝒜 : ι → σM) (ℬ : ι → σN) (q : ι) : Prop :=
   ∀ ⦃p : ι⦄ ⦃x : M⦄, x ∈ 𝒜 p → f x ∈ ℬ (p + q)
 
-/-- Homogeneity of degree `q` is exactly the mapping condition on homogeneous elements. This is a
-convenient introduction rule, and `IsHomogeneous.map_mem` is the corresponding elimination rule. -/
+/-- Homogeneity of degree {lean}`q` is exactly the mapping condition on homogeneous elements. This
+is a convenient introduction rule, and {forward}`IsHomogeneous.map_mem` is the corresponding
+elimination rule. -/
 theorem isHomogeneous_def {f : M →ₗ[R] N} {𝒜 : ι → σM} {ℬ : ι → σN} {q : ι} :
     IsHomogeneous f 𝒜 ℬ q ↔ ∀ (p : ι) (x : M), x ∈ 𝒜 p → f x ∈ ℬ (p + q) :=
   ⟨fun hf _ _ hx ↦ hf hx, fun hf _ _ hx ↦ hf _ _ hx⟩
@@ -158,7 +166,7 @@ theorem IsHomogeneous.comp [AddSemigroup ι] {P : Type uP} {σP : Type*} [AddCom
   intro p x hx
   simpa only [_root_.LinearMap.comp_apply, add_assoc] using hg (hf hx)
 
-/-- The `k`-th power of an endomorphism of degree `q` has degree `k • q`. -/
+/-- The {lean}`k`-th power of an endomorphism of degree {lean}`q` has degree $`k \cdot q`. -/
 theorem IsHomogeneous.pow [AddMonoid ι] {f : Module.End R M} {𝒜 : ι → σM} {q : ι}
     (hf : IsHomogeneous f 𝒜 𝒜 q) (k : ℕ) : IsHomogeneous (f ^ k) 𝒜 𝒜 (k • q) := by
   induction k with
@@ -174,7 +182,7 @@ def IsHomogeneous.restrict {g : M →ₗ[R] N} {ℳ : ι → Submodule R M} {�
     (hg : IsHomogeneous g ℳ 𝒩 0) (k : ι) : ℳ k →ₗ[R] 𝒩 k :=
   g.restrict fun _ hx ↦ by simpa only [add_zero] using hg.map_mem hx
 
-/-- Coercing `IsHomogeneous.restrict` back to the ambient module applies the original map. -/
+/-- Coercing {name}`IsHomogeneous.restrict` back to the ambient module applies the original map. -/
 @[simp]
 theorem IsHomogeneous.coe_restrict_apply {g : M →ₗ[R] N} {ℳ : ι → Submodule R M}
     {𝒩 : ι → Submodule R N} (hg : IsHomogeneous g ℳ 𝒩 0) (k : ι) (x : ℳ k) :
@@ -219,9 +227,10 @@ variable {R : Type uR} {S : Type*} {ι : Type uι} {M : Type uM} {N : Type uN}
   [Semiring R] [Semiring S] [Add ι] [AddCommMonoid M] [AddCommMonoid N]
   [Module R M] [Module R N] [Module S M] [Module S N] [CompatibleSMul M N R S]
 
-/-- A linear map out of a module whose degree-`p` piece is spanned by a set `s p` has degree `q`
-exactly when it maps each vector of each `s p` into the degree-`p + q` piece of the target. The
-map may be linear over a larger semiring `S` than the semiring `R` of the pieces. -/
+/-- A linear map out of a module whose degree-$`p` piece is spanned by a set $`s(p)` has degree
+{lean}`q` exactly when it maps each vector of each $`s(p)` into the degree-$`p + q` piece of the
+target. The map may be linear over a larger semiring {lean}`S` than the semiring {lean}`R` of the
+pieces. -/
 theorem isHomogeneous_span_iff {f : M →ₗ[S] N} {s : ι → Set M} {ℬ : ι → Submodule R N}
     {q : ι} :
     IsHomogeneous f (fun p ↦ Submodule.span R (s p)) ℬ q ↔ ∀ p, ∀ x ∈ s p, f x ∈ ℬ (p + q) :=
@@ -259,9 +268,9 @@ section Ring
 variable {R : Type uR} {ι : Type uι} {M : Type uM} {N : Type uN}
   [Ring R] [Add ι] [IsRightCancelAdd ι] [AddCommMonoid M] [AddCommGroup N] [Module R M] [Module R N]
 
-/-- For a linear map of degree `q` out of a module spanned by its pieces into a module whose
-pieces are independent, the intersection of the range with the degree-`p + q` piece is the image
-of the degree-`p` piece. -/
+/-- For a linear map of degree {lean}`q` out of a module spanned by its pieces into a module whose
+pieces are independent, the intersection of the range with the degree-$`p + q` piece is the image
+of the degree-{lean}`p` piece. -/
 theorem IsHomogeneous.range_inf_eq_map {f : M →ₗ[R] N}
     {ℳ : ι → Submodule R M} {𝒩 : ι → Submodule R N} {q : ι} (hf : IsHomogeneous f ℳ 𝒩 q)
     (hℳ : ⨆ p, ℳ p = ⊤) (h𝒩 : iSupIndep 𝒩) (p : ι) :
@@ -314,7 +323,7 @@ def homogeneousSubmodule [Semiring S] [Module S N] [SMulCommClass R S N]
   add_mem' hf hg := hf.add hg
   smul_mem' s _ hf := hf.smul s
 
-/-- Membership in `homogeneousSubmodule` is homogeneity of the given degree. -/
+/-- Membership in {name}`homogeneousSubmodule` is homogeneity of the given degree. -/
 @[simp, grind =]
 theorem mem_homogeneousSubmodule [Semiring S] [Module S N] [SMulCommClass R S N]
     [AddSubmonoidClass σN N] [SMulMemClass σN S N]
@@ -352,7 +361,8 @@ section Commutator
 variable {R M ι σ : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommSemigroup ι]
   [SetLike σ M] [AddSubgroupClass σ M]
 
-/-- The commutator `N ∘ X - X ∘ N` of endomorphisms of degrees `q` and `p` has degree `p + q`. -/
+/-- The commutator $`N \circ X - X \circ N` of endomorphisms of degrees {lean}`q` and {lean}`p` has
+degree $`p + q`. -/
 theorem IsHomogeneous.comp_sub_comp {𝒜 : ι → σ} {N X : Module.End R M} {p q : ι}
     (hN : IsHomogeneous N 𝒜 𝒜 q) (hX : IsHomogeneous X 𝒜 𝒜 p) :
     IsHomogeneous (N ∘ₗ X - X ∘ₗ N) 𝒜 𝒜 (p + q) :=
@@ -367,8 +377,8 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {K V ι : Type*} [CommRing K] [AddCommGroup V] [Module K V]
   [AddCommSemigroup ι] {𝒜 : ι → Submodule K V}
 
-/-- For `N` of degree `q`, the commutator `X ↦ N ∘ X - X ∘ N` as a linear map from the
-endomorphisms of degree `p` to those of degree `r = p + q`. -/
+/-- For {lean}`N` of degree {lean}`q`, the commutator $`X \mapsto N \circ X - X \circ N` as a linear
+map from the endomorphisms of degree {lean}`p` to those of degree $`r = p + q`. -/
 def IsHomogeneous.ad {N : Module.End K V} {q : ι} (hN : IsHomogeneous N 𝒜 𝒜 q)
     {p r : ι} (hr : p + q = r) :
     homogeneousSubmodule (R := K) (S := K) 𝒜 𝒜 p →ₗ[K]
@@ -382,8 +392,8 @@ theorem IsHomogeneous.coe_ad_apply {N : Module.End K V} {q : ι} (hN : IsHomogen
     (hN.ad hr X : Module.End K V) = N ∘ₗ X - X ∘ₗ N :=
   (rfl)
 
-/-- An endomorphism lies in the kernel of `IsHomogeneous.ad` for `N` exactly when it commutes
-with `N`. -/
+/-- An endomorphism lies in the kernel of {name}`IsHomogeneous.ad` for {lean}`N` exactly when it
+commutes with {lean}`N`. -/
 -- Prefer the commutation predicate to the generic kernel equation.
 @[simp high]
 theorem IsHomogeneous.mem_ker_ad_iff {N : Module.End K V} {q : ι} (hN : IsHomogeneous N 𝒜 𝒜 q)

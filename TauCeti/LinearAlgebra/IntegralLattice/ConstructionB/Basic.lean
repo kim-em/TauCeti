@@ -9,24 +9,28 @@ public import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
 public import TauCeti.LinearAlgebra.IntegralLattice.Index
 public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Construction B
 
-For a binary linear code `C` with coordinates `ι`, Construction B is the sublattice of the
-Construction A carrier `{x ∈ ℤ^ι : x mod 2 ∈ C}` cut out by the congruence `∑ xᵢ ≡ 0 (mod 4)`.
-It carries the Construction A form, the dot product halved, and is an integral lattice whenever
-`C` is self-orthogonal.
+For a binary linear code $`C` with coordinates $`\iota`, Construction B is the sublattice of the
+Construction A carrier $`\{x \in \mathbb{Z}^\iota : x \bmod 2 \in C\}` cut out by the congruence
+$`\sum_i x_i \equiv 0 \pmod{4}`. It carries the Construction A form, the dot product halved, and is
+an integral lattice whenever $`C` is self-orthogonal.
 
-When `C` is even, every Construction A vector has an even coordinate sum, so half the coordinate
-sum reduced modulo two is an additive character `ConstructionB.sumHalf` of the Construction A
+When $`C` is even, every Construction A vector has an even coordinate sum, so half the coordinate
+sum reduced modulo two is an additive character
+{forward (full := TauCeti.ConstructionB.sumHalf)}`ConstructionB.sumHalf` of the Construction A
 carrier. Its kernel is the Construction B carrier, and it is surjective as soon as there is a
-coordinate. Hence Construction B has index two in Construction A, and its discriminant is four
-times the discriminant of Construction A.
+coordinate. Hence Construction B has index two in Construction A, and its discriminant is four times
+the discriminant of Construction A.
 
-When `C` is doubly even, write a Construction A vector as `c + 2z`, where `c` is the `0`/`1`
-lift of its reduction modulo two. It lies in Construction B exactly when `∑ zᵢ` is even, because
-the weight of `c` is divisible by four. Construction B then inherits evenness from
+When $`C` is doubly even, write a Construction A vector as $`c + 2z`, where $`c` is the $`0`/$`1`
+lift of its reduction modulo two. It lies in Construction B exactly when $`\sum_i z_i` is even,
+because the weight of $`c` is divisible by four. Construction B then inherits evenness from
 Construction A.
 
 Applied to the extended binary Golay code, Construction B is the index-two sublattice of the
@@ -34,23 +38,28 @@ Golay Construction A lattice from which the Leech lattice is obtained by gluing 
 
 ## Main declarations
 
-* `TauCeti.ConstructionB.lattice`: the Construction B carrier, characterized by `mem_lattice`
-  and `intCast_mem_lattice`; its vectors are integral by `exists_intCast_eq_of_mem`.
-* `TauCeti.ConstructionB.val_add_two_mul_mem_lattice_iff`: the parity description of membership
-  for doubly even codes.
-* `TauCeti.ConstructionB.sumHalf`: half the coordinate sum modulo two, with kernel
-  `ker_sumHalf` and surjectivity `sumHalf_surjective`.
-* `TauCeti.ConstructionB.relIndex_lattice`: Construction B has index two in Construction A.
-* `TauCeti.ConstructionB.mem_constructionALattice_iff`: Construction A is the union of
-  Construction B and its translate by `2 eᵢ`.
-* `TauCeti.ConstructionB.integralLattice`: Construction B as an integral lattice, with
-  `discriminant_integralLattice` and `isEven_integralLattice`.
+* {forward}`TauCeti.ConstructionB.lattice`: the Construction B carrier, characterized by
+  {forward (full := TauCeti.ConstructionB.mem_lattice)}`mem_lattice` and
+  {forward (full := TauCeti.ConstructionB.intCast_mem_lattice)}`intCast_mem_lattice`; its vectors
+  are integral by
+  {forward (full := TauCeti.ConstructionB.exists_intCast_eq_of_mem)}`exists_intCast_eq_of_mem`.
+* {forward}`TauCeti.ConstructionB.val_add_two_mul_mem_lattice_iff`: the parity description of
+  membership for doubly even codes.
+* {forward}`TauCeti.ConstructionB.sumHalf`: half the coordinate sum modulo two, with kernel
+  {forward (full := TauCeti.ConstructionB.ker_sumHalf)}`ker_sumHalf` and surjectivity
+  {forward (full := TauCeti.ConstructionB.sumHalf_surjective)}`sumHalf_surjective`.
+* {forward}`TauCeti.ConstructionB.relIndex_lattice`: Construction B has index two in Construction A.
+* {forward}`TauCeti.ConstructionB.mem_constructionALattice_iff`: Construction A is the union of
+  Construction B and its translate by $`2 e_i`.
+* {forward}`TauCeti.ConstructionB.integralLattice`: Construction B as an integral lattice, with
+  {forward (full := TauCeti.ConstructionB.discriminant_integralLattice)}`discriminant_integralLattice`
+  and {forward (full := TauCeti.ConstructionB.isEven_integralLattice)}`isEven_integralLattice`.
 
 ## References
 
-* J. Leech and N. J. A. Sloane, *Sphere Packings and Error-Correcting Codes*, Canadian Journal of
+* J. Leech and N. J. A. Sloane, _Sphere Packings and Error-Correcting Codes_, Canadian Journal of
   Mathematics 23 (1971), no. 4, 718-745, reprinted as Chapter 5 of J. H. Conway and N. J. A.
-  Sloane, *Sphere Packings, Lattices and Groups*.
+  Sloane, _Sphere Packings, Lattices and Groups_.
 -/
 
 public section
@@ -61,7 +70,7 @@ open Matrix
 
 variable {ι : Type*} [Fintype ι] (C : LinearCode (ZMod 2) ι)
 
-/-- The rational carrier of Construction B: the Construction A vectors of the binary code `C`
+/-- The rational carrier of Construction B: the Construction A vectors of the binary code {lean}`C`
 whose coordinate sum is divisible by four. -/
 def lattice : Submodule ℤ (ι → ℚ) where
   carrier := {x | x ∈ ConstructionA.lattice 2 C.toAddSubgroup ∧ ∃ k : ℤ, ∑ i, x i = 4 * k}
@@ -110,10 +119,10 @@ theorem exists_intCast_eq_of_mem {x : ι → ℚ} (hx : x ∈ lattice C) :
   obtain ⟨z, -, rfl⟩ := (ConstructionA.mem_lattice 2).mp (lattice_le C hx)
   exact ⟨z, rfl⟩
 
-/-- **The parity form of Construction B.** For a doubly even code, the Construction A vector
-`c + 2z`, with `c` the `0`/`1` lift of a codeword, lies in Construction B exactly when `∑ zᵢ` is
-even. Together with `ConstructionA.exists_eq_val_add_mul` this describes every Construction B
-vector. -/
+/-- *The parity form of Construction B.* For a doubly even code, the Construction A vector
+$`c + 2z`, with {lean}`c` the $`0`/$`1` lift of a codeword, lies in Construction B exactly when
+$`\sum_i z_i` is even. Together with {name}`ConstructionA.exists_eq_val_add_mul` this describes
+every Construction B vector. -/
 theorem val_add_two_mul_mem_lattice_iff (hC : BinaryCode.IsDoublyEven C) {c : ι → ZMod 2}
     (hc : c ∈ C) (z : ι → ℤ) :
     (fun i ↦ ((c i).val : ℚ) + 2 * z i) ∈ lattice C ↔ Even (∑ i, z i) := by
@@ -159,8 +168,8 @@ instance isFullLattice : (lattice C).IsFullLattice ℚ := by
 
 /-! ### Half the coordinate sum -/
 
-/-- **Half the coordinate sum modulo two**, an additive character of the Construction A carrier
-of an even binary code. Its kernel is the Construction B carrier, by `ker_sumHalf`. -/
+/-- *Half the coordinate sum modulo two*, an additive character of the Construction A carrier
+of an even binary code. Its kernel is the Construction B carrier, by {forward}`ker_sumHalf`. -/
 noncomputable def sumHalf (hC : BinaryCode.IsEven C) :
     ConstructionA.lattice 2 C.toAddSubgroup →+ ZMod 2 where
   toFun x := ⌊(∑ i, (x : ι → ℚ) i) / 2⌋
@@ -173,14 +182,14 @@ noncomputable def sumHalf (hC : BinaryCode.IsEven C) :
       show (2 : ℚ) * k / 2 = k by ring, show (2 : ℚ) * l / 2 = l by ring]
     rw [Int.floor_intCast, Int.floor_intCast, Int.floor_intCast, Int.cast_add]
 
-/-- `sumHalf` sends a vector of coordinate sum `2k` to `k` modulo two. -/
+/-- {name}`sumHalf` sends a vector of coordinate sum $`2k` to {lean}`k` modulo two. -/
 theorem sumHalf_apply_of_sum_eq (hC : BinaryCode.IsEven C)
     {x : ConstructionA.lattice 2 C.toAddSubgroup} {k : ℤ}
     (hk : ∑ i, (x : ι → ℚ) i = 2 * k) : sumHalf C hC x = k := by
   rw [sumHalf, AddMonoidHom.coe_mk, ZeroHom.coe_mk, hk, show (2 : ℚ) * k / 2 = k by ring,
     Int.floor_intCast]
 
-/-- `sumHalf` vanishes exactly on the Construction B carrier. -/
+/-- {name}`sumHalf` vanishes exactly on the Construction B carrier. -/
 theorem sumHalf_eq_zero_iff (hC : BinaryCode.IsEven C)
     (x : ConstructionA.lattice 2 C.toAddSubgroup) :
     sumHalf C hC x = 0 ↔ (x : ι → ℚ) ∈ lattice C := by
@@ -194,7 +203,7 @@ theorem sumHalf_eq_zero_iff (hC : BinaryCode.IsEven C)
     have : (k : ℚ) = 2 * l := by linarith
     exact_mod_cast this
 
-/-- The kernel of `sumHalf` is the Construction B carrier. -/
+/-- The kernel of {name}`sumHalf` is the Construction B carrier. -/
 theorem ker_sumHalf (hC : BinaryCode.IsEven C) :
     (sumHalf C hC).ker = (lattice C).toAddSubgroup.addSubgroupOf
       (ConstructionA.lattice 2 C.toAddSubgroup).toAddSubgroup := by
@@ -202,7 +211,7 @@ theorem ker_sumHalf (hC : BinaryCode.IsEven C) :
   rw [AddMonoidHom.mem_ker, sumHalf_eq_zero_iff, AddSubgroup.mem_addSubgroupOf,
     Submodule.mem_toAddSubgroup]
 
-/-- `sumHalf` is surjective once there is a coordinate: it sends `2eᵢ` to `1`. -/
+/-- {name}`sumHalf` is surjective once there is a coordinate: it sends $`2e_i` to $`1`. -/
 theorem sumHalf_surjective [Nonempty ι] (hC : BinaryCode.IsEven C) :
     Function.Surjective (sumHalf C hC) := by
   classical
@@ -212,7 +221,7 @@ theorem sumHalf_surjective [Nonempty ι] (hC : BinaryCode.IsEven C) :
   rw [map_nsmul, sumHalf_apply_of_sum_eq C hC (k := 1) (by simp), Int.cast_one, nsmul_eq_mul,
     mul_one, ZMod.natCast_zmod_val]
 
-/-- **Construction B has index two in Construction A**, for an even binary code with at least one
+/-- *Construction B has index two in Construction A*, for an even binary code with at least one
 coordinate. -/
 theorem relIndex_lattice [Nonempty ι] (hC : BinaryCode.IsEven C) :
     (lattice C).toAddSubgroup.relIndex (ConstructionA.lattice 2 C.toAddSubgroup).toAddSubgroup =
@@ -221,9 +230,9 @@ theorem relIndex_lattice [Nonempty ι] (hC : BinaryCode.IsEven C) :
     AddMonoidHom.range_eq_top.mpr (sumHalf_surjective C hC), AddSubgroup.card_top,
     Nat.card_zmod]
 
-/-- **Construction A is the union of Construction B and its translate by `2 eᵢ`**, for an even
-binary code and any coordinate `i`: a Construction A vector either lies in Construction B or
-differs from a Construction B vector by `2 eᵢ`. -/
+/-- *Construction A is the union of Construction B and its translate by $`2 e_i`*, for an even
+binary code and any coordinate {lean}`i`: a Construction A vector either lies in Construction B or
+differs from a Construction B vector by $`2 e_i`. -/
 theorem mem_constructionALattice_iff [DecidableEq ι] (hC : BinaryCode.IsEven C) (i : ι)
     (x : ι → ℚ) :
     x ∈ ConstructionA.lattice 2 C.toAddSubgroup ↔
@@ -248,7 +257,7 @@ theorem mem_constructionALattice_iff [DecidableEq ι] (hC : BinaryCode.IsEven C)
 
 /-! ### The integral lattice -/
 
-/-- **Construction B** of a self-orthogonal binary linear code, as an integral lattice: the
+/-- *Construction B* of a self-orthogonal binary linear code, as an integral lattice: the
 Construction A vectors whose coordinate sum is divisible by four, with the halved dot product. -/
 noncomputable def integralLattice (hC : C.IsSelfOrthogonal) : IntegralLattice (ι → ℚ) :=
   (ConstructionA.integralLattice 2 C.toAddSubgroup
@@ -285,7 +294,7 @@ theorem finrank_integralLattice (hC : C.IsSelfOrthogonal) :
     Module.finrank ℤ (integralLattice C hC) = Fintype.card ι := by
   rw [IntegralLattice.finrank_carrier, Module.finrank_fintype_fun_eq_card]
 
-/-- **The discriminant of Construction B is four times that of Construction A**, for a
+/-- *The discriminant of Construction B is four times that of Construction A*, for a
 self-orthogonal binary code with at least one coordinate. -/
 theorem discriminant_integralLattice [Nonempty ι] (hC : C.IsSelfOrthogonal) :
     (integralLattice C hC).discriminant = 4 * (ConstructionA.integralLattice 2 C.toAddSubgroup
@@ -300,7 +309,7 @@ theorem discriminant_integralLattice [Nonempty ι] (hC : C.IsSelfOrthogonal) :
     relIndex_lattice C (BinaryCode.isEven_of_isSelfOrthogonal hC)]
   ring
 
-/-- **Construction B of a doubly even code is even**, as a sublattice of the even Construction A
+/-- *Construction B of a doubly even code is even*, as a sublattice of the even Construction A
 lattice. -/
 theorem isEven_integralLattice {C : LinearCode (ZMod 2) ι} (hC : BinaryCode.IsDoublyEven C) :
     (integralLattice C hC.isSelfOrthogonal).IsEven :=

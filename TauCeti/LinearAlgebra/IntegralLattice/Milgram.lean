@@ -11,54 +11,60 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.GaussSum
 public import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Discriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milgram's theorem
 
-For an even nondegenerate integral lattice `L` with signature `(t₊, t₀, t₋)`, the Gauss-sum
-invariant `sign q_L ∈ ℤ/8` of its discriminant quadratic form, defined by
-`∑_{a ∈ A_L} e^{2πi q_L(a)} = √#A_L · e^{2πi·sign(q_L)/8}`, is
+For an even nondegenerate integral lattice $`L` with signature $`(t_+, t_0, t_-)`, the Gauss-sum
+invariant $`\operatorname{sign}(q_L) \in \mathbb{Z}/8` of its discriminant quadratic form, defined
+by
+$`\sum_{a \in A_L} e^{2\pi i q_L(a)} = \sqrt{\#A_L} \cdot e^{2\pi i \cdot \operatorname{sign}(q_L)/8}`,
+is
 
-```text
+```
 sign q_L ≡ t₊ - t₋ (mod 8).
 ```
 
 This is Milgram's theorem (Nikulin, Theorem 1.3.3). In particular an even unimodular lattice,
-whose discriminant form is zero, has `8 ∣ t₊ - t₋`.
+whose discriminant form is zero, has $`8 \mid t_+ - t_-`.
 
 ## The proof
 
 Both sides are additive over orthogonal sums and invariant under isometry, and the left side is
 unchanged under passing to a full sublattice
-(`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_restrictFull`). A nondegenerate
-lattice of positive rank has a vector `x` of nonzero norm `2m`, and the sublattice
-`ℤx + (x^⊥ ∩ L)` has finite index in `L` and is isometric to `⟨2m⟩ ⊥ (x^⊥ ∩ L)`. Induction on
-the rank therefore reduces the theorem to the rank-one lattices `⟨2m⟩`. For those the Gauss sum
-is half of a classical quadratic Gauss sum of modulus `4|m|`,
+({name}`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_restrictFull`). A
+nondegenerate lattice of positive rank has a vector $`x` of nonzero norm $`2m`, and the sublattice
+$`\mathbb{Z}x + (x^\perp \cap L)` has finite index in $`L` and is isometric to
+$`\langle 2m\rangle \perp (x^\perp \cap L)`. Induction on the rank therefore reduces the theorem to
+the rank-one lattices $`\langle2m\rangle`. For those the Gauss sum is half of a classical quadratic
+Gauss sum of modulus $`4|m|`,
 
-```text
+```
 ∑_{k < 2m} e^{2πi k² / (4m)} = (1 + i) √m = √(2m) · e^{2πi/8}     (m > 0),
 ```
 
-by Gauss's evaluation (`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`), and `⟨2m⟩`
-for `m < 0` is the negative of `⟨-2m⟩`.
+by Gauss's evaluation ({name}`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`), and
+$`\langle2m\rangle` for $`m < 0` is the negative of $`\langle-2m\rangle`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_rankOne`: the Gauss-sum invariant
-  of `⟨2m⟩` is the sign of `m`.
-* `TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`:
+* {forward}`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_rankOne`: the Gauss-sum
+  invariant of $`\langle2m\rangle` is the sign of $`m`.
+* {forward}`TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`:
   Milgram's theorem.
-* `TauCeti.IntegralLattice.eight_dvd_sigPos_sub_sigNeg_of_isUnimodular`: the signature of an
-  even unimodular lattice is divisible by `8`.
-* `TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`: the rank of a
-  positive definite even unimodular lattice is divisible by `8`.
+* {forward}`TauCeti.IntegralLattice.eight_dvd_sigPos_sub_sigNeg_of_isUnimodular`: the signature of
+  an even unimodular lattice is divisible by $`8`.
+* {forward}`TauCeti.IntegralLattice.eight_dvd_finrank_of_isEven_isUnimodular_isPosDef`: the rank of
+  a positive definite even unimodular lattice is divisible by $`8`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, Theorem 1.3.3.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Appendix 4.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter V, §2.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, Theorem 1.3.3.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Appendix 4.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter V, §2.
 -/
 
 public section
@@ -68,11 +74,12 @@ open scoped Pointwise Real TensorProduct
 
 namespace TauCeti.IntegralLattice
 
-/-! ## The rank-one lattices `⟨2m⟩` -/
+/-! ## The rank-one lattices $`\langle2m\rangle` -/
 
 variable (m : ℤ) [NeZero m]
 
-/-- For `0 < m`, the Gauss sum of the discriminant form of `⟨2m⟩` is `(1 + i) √m`. -/
+/-- For $`0 < m`, the Gauss sum of the discriminant form of $`\langle2m\rangle` is
+$`(1 + i) \sqrt{m}`. -/
 private theorem gaussSum_rankOne_of_pos (hm : 0 < m) :
     ((rankOne (2 * m)).discriminantQuadraticModule (isEven_rankOne_two_mul m)).gaussSum =
       (1 + I) * √(m : ℝ) := by
@@ -102,7 +109,7 @@ private theorem gaussSum_rankOne_of_pos (hm : 0 < m) :
   ring_nf
 
 omit [NeZero m] in
-/-- `√2 · e^{2πi/8} = 1 + i`. -/
+/-- $`\sqrt{2} \cdot e^{2\pi i/8} = 1 + i`. -/
 private theorem sqrt_two_mul_expCircle_toRatAddCircle_eight_one :
     ((√2 : ℝ) : ℂ) * expCircle (ZMod.toRatAddCircle 8 1) = 1 + I := by
   have h8 : ZMod.toRatAddCircle 8 1 = ((1 / 8 : ℚ) : AddCircle (1 : ℚ)) := by
@@ -117,8 +124,8 @@ private theorem sqrt_two_mul_expCircle_toRatAddCircle_eight_one :
   push_cast
   linear_combination (1 + I) / 2 * h2
 
-/-- For `0 < m`, the discriminant form of `⟨2m⟩` has Gauss-sum invariant `1`:
-`(1 + i) √m = √(2m) · e^{2πi/8}`. -/
+/-- For $`0 < m`, the discriminant form of $`\langle2m\rangle` has Gauss-sum invariant $`1`:
+$`(1 + i) \sqrt{m} = \sqrt{2m} \cdot e^{2\pi i/8}`. -/
 private theorem gaussSign_rankOne_of_pos (hm : 0 < m) :
     ((rankOne (2 * m)).discriminantQuadraticModule (isEven_rankOne_two_mul m)).gaussSign = 1 := by
   refine FiniteQuadraticModule.gaussSign_eq_of_gaussSum_eq _ ?_
@@ -132,8 +139,8 @@ private theorem gaussSign_rankOne_of_pos (hm : 0 < m) :
   push_cast
   ring
 
-/-- **Milgram's theorem for `⟨2m⟩`**: the discriminant form of the rank-one lattice `⟨2m⟩` has
-Gauss-sum invariant the sign of `m`. -/
+/-- *Milgram's theorem for $`\langle2m\rangle`*: the discriminant form of the rank-one lattice
+$`\langle2m\rangle` has Gauss-sum invariant the sign of {lean}`m`. -/
 theorem gaussSign_discriminantQuadraticModule_rankOne :
     ((rankOne (2 * m)).discriminantQuadraticModule (isEven_rankOne_two_mul m)).gaussSign =
       Int.sign m := by
@@ -150,7 +157,7 @@ theorem gaussSign_discriminantQuadraticModule_rankOne :
   · rw [gaussSign_rankOne_of_pos m hm, Int.sign_eq_one_of_pos hm, Int.cast_one]
 
 omit [NeZero m] in
-/-- The signature difference of `⟨2m⟩` is the sign of `m`. -/
+/-- The signature difference of $`\langle2m\rangle` is the sign of {lean}`m`. -/
 private theorem sigPos_sub_sigNeg_rankOne (hm : m ≠ 0) :
     ((rankOne (2 * m)).sigPos : ZMod 8) - (rankOne (2 * m)).sigNeg = Int.sign m := by
   rcases hm.lt_or_gt with hm | hm
@@ -169,16 +176,17 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V) (x : L)
 
-/-- The sublattice `ℤx + (x^⊥ ∩ L)` of `L`, for a lattice vector `x`. -/
+/-- The sublattice $`\mathbb{Z}x + (x^\perp \cap L)` of {lean}`L`, for a lattice vector {lean}`x`.
+-/
 private def splitCarrier : Submodule ℤ V :=
   ℤ ∙ (x : V) ⊔ L.carrier ⊓ LinearMap.ker ((L.form x).restrictScalars ℤ)
 
 private theorem splitCarrier_le : splitCarrier L x ≤ L.carrier :=
   sup_le ((Submodule.span_singleton_le_iff_mem _ _).mpr x.property) inf_le_left
 
-/-- If `x` has nonzero norm `d`, then `ℤx + (x^⊥ ∩ L)` contains `dL`: every `y ∈ L` satisfies
-`d • y = (x, y) • x + (d • y - (x, y) • x)` with the second summand orthogonal to `x`. Hence it
-is a full sublattice. -/
+/-- If {lean}`x` has nonzero norm $`d`, then $`\mathbb{Z}x + (x^\perp \cap L)` contains $`dL`: every
+$`y \in L` satisfies $`d \cdot y = (x, y) \cdot x + (d \cdot y - (x, y) \cdot x)` with the second
+summand orthogonal to {lean}`x`. Hence it is a full sublattice. -/
 private theorem isFullLattice_splitCarrier (hx : L.integralNorm x ≠ 0) :
     (splitCarrier L x).IsFullLattice ℚ := by
   have hd : ((L.integralNorm x : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hx
@@ -199,7 +207,8 @@ private theorem isFullLattice_splitCarrier (hx : L.integralNorm x ≠ 0) :
     map_zsmul, hc, hxx, zsmul_eq_mul]
   ring
 
-/-- The full sublattice `ℤx + (x^⊥ ∩ L)` of `L`, for a vector `x` of nonzero norm. -/
+/-- The full sublattice $`\mathbb{Z}x + (x^\perp \cap L)` of {lean}`L`, for a vector {lean}`x` of
+nonzero norm. -/
 private noncomputable def splitLattice (hx : L.integralNorm x ≠ 0) : IntegralLattice V :=
   haveI := isFullLattice_splitCarrier L x hx
   L.restrictFull (splitCarrier L x) (splitCarrier_le L x)
@@ -217,18 +226,20 @@ private theorem splitLattice_form : (splitLattice L x hx).form = L.form :=
 private instance [L.IsNondegenerate] : (splitLattice L x hx).IsNondegenerate :=
   ⟨by rw [splitLattice_form]; exact L.form_nondegenerate⟩
 
-/-- The integral form of the sublattice is the form of `L`. -/
+/-- The integral form of the sublattice is the form of {lean}`L`. -/
 private theorem integralForm_splitLattice_cast (a b : splitLattice L x hx) :
     ((splitLattice L x hx).integralForm a b : ℚ) = L.form a b := by
   rw [integralForm_cast, splitLattice_form]
 
-/-- The vector `x`, as an element of the sublattice `ℤx + (x^⊥ ∩ L)`. -/
+/-- The vector {lean}`x`, as an element of the sublattice $`\mathbb{Z}x + (x^\perp \cap L)`. -/
 private def splitVector : splitLattice L x hx :=
   ⟨x, by
     rw [splitLattice_carrier]
     exact Submodule.mem_sup_left (Submodule.mem_span_singleton_self _)⟩
 
-/-- In `ℤx + (x^⊥ ∩ L)`, the line through `x` and its orthogonal complement are complementary. -/
+/-- In $`\mathbb{Z}x + (x^\perp \cap L)`, the line through {lean}`x` and its orthogonal complement
+are complementary.
+-/
 private theorem isCompl_splitLattice :
     IsCompl (ℤ ∙ splitVector L x hx)
       ((splitLattice L x hx).integralForm.orthogonal (ℤ ∙ splitVector L x hx)) := by
@@ -280,8 +291,8 @@ private theorem gaussSign_splitLattice [L.IsNondegenerate] (hL : L.IsEven) :
   haveI := isFullLattice_splitCarrier L x hx
   gaussSign_discriminantQuadraticModule_restrictFull L hL _ _
 
-/-- The orthogonal complement of `x` in `ℤx + (x^⊥ ∩ L)`, as a lattice in its own rational
-span. -/
+/-- The orthogonal complement of {lean}`x` in $`\mathbb{Z}x + (x^\perp \cap L)`, as a lattice in its
+own rational span. -/
 private noncomputable abbrev splitComplement :=
   ofIntegralForm
     ((splitLattice L x hx).integralForm.restrict
@@ -295,7 +306,9 @@ private theorem integralForm_splitVector {m : ℤ} (hm : L.norm x = 2 * m) :
   push_cast
   exact hm
 
-/-- For `x` of norm `2m`, the sublattice `ℤx + (x^⊥ ∩ L)` is isometric to `⟨2m⟩ ⊥ (x^⊥ ∩ L)`. -/
+/-- For {lean}`x` of norm $`2m`, the sublattice $`\mathbb{Z}x + (x^\perp \cap L)` is isometric to
+$`\langle 2m\rangle \perp (x^\perp \cap L)`.
+-/
 private noncomputable def splitIsometry (m : ℤ) [NeZero m] (hm : L.norm x = 2 * m) :
     Isometry ((rankOne (2 * m)).orthogonalSum (splitComplement L x hx)) (splitLattice L x hx) :=
   (((Isometry.ofEq (ofGramMatrix_singleton_eq_rankOne (2 * m) (integralForm_splitVector L x hx hm)
@@ -308,8 +321,8 @@ private noncomputable def splitIsometry (m : ℤ) [NeZero m] (hm : L.norm x = 2 
 
 /-! ## Milgram's theorem -/
 
-/-- **Milgram's theorem.** The Gauss-sum invariant of the discriminant form of an even
-nondegenerate lattice is its signature `t₊ - t₋` modulo `8`. -/
+/-- *Milgram's theorem.* The Gauss-sum invariant of the discriminant form of an even
+nondegenerate lattice is its signature $`t_+ - t_-` modulo $`8`. -/
 theorem gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg [L.IsNondegenerate]
     (hL : L.IsEven) :
     (L.discriminantQuadraticModule hL).gaussSign = (L.sigPos : ZMod 8) - L.sigNeg := by
@@ -364,8 +377,8 @@ theorem gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg [L.IsNondegen
     push_cast
     ring
 
-/-- **The signature of an even unimodular lattice is divisible by `8`.** Its discriminant form
-is zero, so Milgram's theorem gives `t₊ - t₋ ≡ 0 (mod 8)`. -/
+/-- *The signature of an even unimodular lattice is divisible by $`8`.* Its discriminant form
+is zero, so Milgram's theorem gives $`t_+ - t_- \equiv 0 (\operatorname{mod}(8))`. -/
 theorem eight_dvd_sigPos_sub_sigNeg_of_isUnimodular (hL : L.IsEven) (hU : L.IsUnimodular) :
     (8 : ℤ) ∣ L.sigPos - L.sigNeg := by
   have : L.IsNondegenerate := ⟨hU.nondegenerate⟩

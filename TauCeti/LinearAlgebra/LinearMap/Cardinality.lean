@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+
 /-!
 # Counting a module along the range and the kernel of a linear map
 
-For a (semi)linear map `f : M →ₛₗ[τ₁₂] M₂` between additive groups, the fibres of `f` over its
-range are the cosets of the kernel, so the cardinality of `M` is the product of the cardinalities
-of the range and of the kernel. Both sides are `Nat.card`, which is `0` on an infinite type, so no
-finiteness hypothesis is needed: the statement also says that `M` is infinite exactly when the
-range or the kernel is.
+For a map $`f \colon M \to M_2` between additive groups that is semilinear along a ring
+homomorphism $`\tau_{12}`, the fibres of $`f` over its range are the cosets of the kernel, so the
+cardinality of $`M` is the product of the cardinalities of the range and of the kernel. Both
+sides are {name}`Nat.card`, which is $`0` on an infinite type, so no finiteness
+hypothesis is needed: the statement also says that $`M` is infinite exactly when the range or the
+kernel is.
 
 This is a counting step of an exact-sequence argument, where a term is compared with the image of
-the map leaving it and the image of the map entering it. The companion step, comparing the ranges
-of maps intertwined by a surjection on the source and an injection on the target, does not use
-linearity and is `Nat.card_range_eq_card_range_of_comp_eq`.
+the map leaving it and the image of the map entering it. The companion step, comparing the ranges of
+maps intertwined by a surjection on the source and an injection on the target, does not use
+linearity and is
+{name (scope := "TauCeti.SetTheory.Cardinal.Finite")}`Nat.card_range_eq_card_range_of_comp_eq`.
 -/
 
 public section

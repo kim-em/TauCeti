@@ -9,70 +9,84 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Dual
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing an orthogonal sum of ADE root lattices along glue words
 
-Let `t : ι → DynkinType` be a finite family of valid simply-laced components, `R` the orthogonal
-sum of their root lattices, and `H` a quadratically isotropic subgroup of the module of glue words
-`⊕ i, (t i).glueAlphabet`.  Conway--Sloane describe an overlattice of `R` by such a subgroup,
-written in the component labels.  This file transports `H` to the discriminant group of `R`
-through `TauCeti.DynkinType.glueWordIsometry` and applies the isotropic gluing construction
-`TauCeti.IntegralLattice.ofIsotropicSubgroup`, uniformly in the components.
+Let $`t : \iota \to \operatorname{DynkinType}` be a finite family of valid simply-laced components,
+$`R` the orthogonal sum of their root lattices, and $`H` a quadratically isotropic subgroup of the
+module of glue words $`\bigoplus_i \operatorname{glueAlphabet}(t(i))`. Conway--Sloane describe an
+overlattice of $`R` by such a subgroup, written in the component labels. This file transports $`H`
+to the discriminant group of $`R` through {name}`TauCeti.DynkinType.glueWordIsometry` and applies
+the isotropic gluing construction {name}`TauCeti.IntegralLattice.ofIsotropicSubgroup`, uniformly in
+the components.
 
-The resulting lattice `R_H = TauCeti.DynkinType.gluedLattice t ht hv H hH` lives in the same
-ambient space as `R` and carries the same form.  Its carrier is the inverse image of `H` in the
-dual of `R` (`mem_gluedLattice_carrier_iff`), and it is spanned by `R` and one dual representative
-of each generator of `H` (`gluedLattice_carrier_eq_sup_span`).  It contains `R` with index `|H|`,
-it is even and positive definite of rank `∑ i, rank (t i)`, and it is unimodular exactly when `H`
-is Lagrangian, equivalently when `|H|² = |⊕ i, (t i).glueAlphabet|`.  Its discriminant quadratic
-module is identified with `H⊥ / H` in glue-word coordinates (`gluedLatticeDiscriminantIsometry`).
-Gluing along the zero subgroup gives `R` back.
+The resulting lattice $`R_H` = {forward}`TauCeti.DynkinType.gluedLattice` applied to $`t`, $`ht`,
+$`hv`, $`H`, $`hH` lives in the same ambient space as $`R` and carries the same form. Its carrier is
+the inverse image of $`H` in the dual of $`R`
+({forward (full := TauCeti.DynkinType.mem_gluedLattice_carrier_iff)}`mem_gluedLattice_carrier_iff`),
+and it is spanned by $`R` and one dual representative of each generator of $`H`
+({forward (full := TauCeti.DynkinType.gluedLattice_carrier_eq_sup_span)}`gluedLattice_carrier_eq_sup_span`).
+It contains $`R` with index $`|H|`, it is even and positive definite of rank
+$`\sum_i \operatorname{rank}(t(i))`, and it is unimodular exactly when $`H` is Lagrangian,
+equivalently when $`|H|^2 = |\bigoplus_i \operatorname{glueAlphabet}(t(i))|`. Its discriminant
+quadratic module is identified with $`H\bot / H` in glue-word coordinates
+({forward (full := TauCeti.DynkinType.gluedLatticeDiscriminantIsometry)}`gluedLatticeDiscriminantIsometry`).
+Gluing along the zero subgroup gives $`R` back.
 
-Glued lattices are natural in their glue data.  An isometry of orthogonal sums of root lattices
-that carries the glue subgroup `H` onto `H'`, read in glue-word coordinates, restricts to an
-isometry of the glued lattices.  This applies in particular to componentwise isometries of the root
-lattices, to permutations of the components, and to their composites
-(`gluedLatticePiCongrIsometry'`), so componentwise automorphisms may
-be combined with permutations even when not all components have the same type.  When all components
-have the same type, specializing to scalar sign changes gives the isometry induced by a signed
-permutation of the components which preserves the glue subgroup, the form in which automorphisms of
-a glue code act on the glued lattice.
+Glued lattices are natural in their glue data. An isometry of orthogonal sums of root lattices that
+carries the glue subgroup $`H` onto $`H'`, read in glue-word coordinates, restricts to an isometry
+of the glued lattices. This applies in particular to componentwise isometries of the root lattices,
+to permutations of the components, and to their composites
+({forward (full := TauCeti.DynkinType.gluedLatticePiCongrIsometry')}`gluedLatticePiCongrIsometry'`),
+so componentwise automorphisms may be combined with permutations even when not all components have
+the same type. When all components have the same type, specializing to scalar sign changes gives the
+isometry induced by a signed permutation of the components which preserves the glue subgroup, the
+form in which automorphisms of a glue code act on the glued lattice.
 
 The root sublattice of a glued lattice is computed from the coset minima of the glue words in
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Roots`.
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.GlueAlphabet.Roots`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.gluedLattice`: the overlattice of the orthogonal sum of root lattices glued
-  along an isotropic subgroup of glue words.
-* `TauCeti.DynkinType.mem_gluedLattice_carrier_iff`: the carrier is the set of dual vectors whose
-  glue word lies in `H`.
-* `TauCeti.DynkinType.gluedLattice_carrier_eq_sup_span`: the carrier is spanned by `R` and
-  representatives of generators of `H`.
-* `TauCeti.DynkinType.relIndex_gluedLattice`: the root lattice has index `|H|`.
-* `TauCeti.DynkinType.isEven_gluedLattice`, `isPosDef_gluedLattice`, `finrank_gluedLattice`.
-* `TauCeti.DynkinType.isUnimodular_gluedLattice_iff`,
-  `TauCeti.DynkinType.isUnimodular_gluedLattice_iff_natCard_sq_eq`: the unimodularity criteria.
-* `TauCeti.DynkinType.gluedLatticeDiscriminantIsometry`: the isometry `A_(R_H) ≅ H⊥ / H` of
-  finite quadratic modules, in glue-word coordinates.
-* `TauCeti.DynkinType.gluedLatticeIsometry`: an isometry of the root lattices carrying one glue
-  subgroup onto another induces an isometry of the glued lattices.
-* `TauCeti.DynkinType.gluedLatticePiIsometry`, `TauCeti.DynkinType.gluedLatticePiCongrLeftIsometry`,
-  `TauCeti.DynkinType.gluedLatticePiCongrIsometry'`: the isometries of glued lattices induced by
-  componentwise isometries of the root lattices, by permutations of the components, and by their
-  composites.
-* `TauCeti.DynkinType.gluedLatticeSignedPermIsometry`: for identical components, the isometry of
-  the glued lattice induced by a signed permutation of the components preserving the glue subgroup.
-* `TauCeti.DynkinType.gluedLatticeIsometryOfEq`, `TauCeti.DynkinType.gluedLatticePiOfEqIsometry`:
-  the isometries between the lattices glued from two families of components that agree after
-  reindexing, with optional componentwise root-lattice self-isometries.
+* {forward}`TauCeti.DynkinType.gluedLattice`: the overlattice of the orthogonal sum of root lattices
+  glued along an isotropic subgroup of glue words.
+* {forward}`TauCeti.DynkinType.mem_gluedLattice_carrier_iff`: the carrier is the set of dual vectors
+  whose glue word lies in $`H`.
+* {forward}`TauCeti.DynkinType.gluedLattice_carrier_eq_sup_span`: the carrier is spanned by $`R` and
+  representatives of generators of $`H`.
+* {forward}`TauCeti.DynkinType.relIndex_gluedLattice`: the root lattice has index $`|H|`.
+* {forward}`TauCeti.DynkinType.isEven_gluedLattice`,
+  {forward (full := TauCeti.DynkinType.isPosDef_gluedLattice)}`isPosDef_gluedLattice`,
+  {forward (full := TauCeti.DynkinType.finrank_gluedLattice)}`finrank_gluedLattice`.
+* {forward}`TauCeti.DynkinType.isUnimodular_gluedLattice_iff`,
+  {forward}`TauCeti.DynkinType.isUnimodular_gluedLattice_iff_natCard_sq_eq`: the unimodularity
+  criteria.
+* {forward}`TauCeti.DynkinType.gluedLatticeDiscriminantIsometry`: the isometry
+  $`A_{R_H} \cong H\bot / H` of finite quadratic modules, in glue-word coordinates.
+* {forward}`TauCeti.DynkinType.gluedLatticeIsometry`: an isometry of the root lattices carrying one
+  glue subgroup onto another induces an isometry of the glued lattices.
+* {forward}`TauCeti.DynkinType.gluedLatticePiIsometry`,
+  {forward}`TauCeti.DynkinType.gluedLatticePiCongrLeftIsometry`,
+  {forward}`TauCeti.DynkinType.gluedLatticePiCongrIsometry'`: the isometries of glued lattices
+  induced by componentwise isometries of the root lattices, by permutations of the components, and
+  by their composites.
+* {forward}`TauCeti.DynkinType.gluedLatticeSignedPermIsometry`: for identical components, the
+  isometry of the glued lattice induced by a signed permutation of the components preserving the
+  glue subgroup.
+* {forward}`TauCeti.DynkinType.gluedLatticeIsometryOfEq`,
+  {forward}`TauCeti.DynkinType.gluedLatticePiOfEqIsometry`: the isometries between the lattices
+  glued from two families of components that agree after reindexing, with optional componentwise
+  root-lattice self-isometries.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Chapter 4
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Chapter 4
   §3 and Chapter 16 §1.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4.
 -/
 
 public section
@@ -86,10 +100,10 @@ universe v
 variable {ι : Type v} [Fintype ι] (t : ι → DynkinType) (ht : ∀ i, (t i).IsSimplyLaced)
   (hv : ∀ i, (t i).Valid)
 
-/-- **The overlattice of an orthogonal sum of ADE root lattices glued along glue words.**  For a
-quadratically isotropic subgroup `H` of the glue words of the components `t`, this is the even
-overlattice of `⊥ i, (t i).rootLattice` cut out by the image of `H` in its discriminant group
-under `TauCeti.DynkinType.glueWordIsometry`. -/
+/-- *The overlattice of an orthogonal sum of ADE root lattices glued along glue words.* For a
+quadratically isotropic subgroup {lean}`H` of the glue words of the components {lean}`t`, this is
+the even overlattice of $`\bot_i \operatorname{rootLattice}(t(i))` cut out by the image of {lean}`H`
+in its discriminant group under {name}`TauCeti.DynkinType.glueWordIsometry`. -/
 noncomputable def gluedLattice
     (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)))
     (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H) :
@@ -102,7 +116,7 @@ variable (H : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet
   (hH : (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsIsotropic H)
 
 /-- The glued lattice is the isotropic gluing of the orthogonal sum of root lattices along the
-image of `H` in its discriminant group. -/
+image of {lean}`H` in its discriminant group. -/
 theorem gluedLattice_def :
     gluedLattice t ht hv H hH =
       (pi fun i ↦ (t i).rootLattice (ht i)).ofIsotropicSubgroup (isEven_pi_rootLattice t ht)
@@ -116,8 +130,8 @@ theorem gluedLattice_form :
     (gluedLattice t ht hv H hH).form = (pi fun i ↦ (t i).rootLattice (ht i)).form :=
   ofIsotropicSubgroup_form _ _ _ _
 
-/-- **The carrier of a glued lattice**: a vector lies in it exactly when it lies in the dual of
-the orthogonal sum of root lattices and the glue word of its discriminant class lies in `H`. -/
+/-- *The carrier of a glued lattice*: a vector lies in it exactly when it lies in the dual of the
+orthogonal sum of root lattices and the glue word of its discriminant class lies in {lean}`H`. -/
 theorem mem_gluedLattice_carrier_iff (x : ∀ i, Fin (t i).rank → ℚ) :
     x ∈ (gluedLattice t ht hv H hH).carrier ↔
       ∃ hx : x ∈ (pi fun i ↦ (t i).rootLattice (ht i)).dualCarrier,
@@ -133,9 +147,10 @@ theorem carrier_le_gluedLattice_carrier :
     (((pi fun i ↦ (t i).rootLattice (ht i)).intermediateCarrierOfDiscriminantSubgroup _).property.1
         hx)
 
-/-- **Generators of a glued lattice**: if `H` is generated by a set `G` of glue words and, for each
-`w ∈ G`, `rep w` is a dual vector of the orthogonal sum of root lattices in the coset named by `w`,
-then the glued lattice is spanned by the root lattices and the vectors `rep w`. -/
+/-- *Generators of a glued lattice*: if {lean}`H` is generated by a set {lean}`G` of glue words and,
+for each $`w \in G`, $`\operatorname{rep}(w)` is a dual vector of the orthogonal sum of root
+lattices in the coset named by $`w`, then the glued lattice is spanned by the root lattices and the
+vectors $`\operatorname{rep}(w)`. -/
 theorem gluedLattice_carrier_eq_sup_span
     {G : Set (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i))}
     (hG : AddSubgroup.closure G = H)
@@ -157,7 +172,7 @@ theorem gluedLattice_carrier_eq_sup_span
   exact congrArg (fun K ↦
     ((pi fun i ↦ (t i).rootLattice (ht i)).intermediateCarrierOfDiscriminantSubgroup K).val) hmap
 
-/-- **The orthogonal sum of root lattices has index `|H|` in the lattice glued along `H`.** -/
+/-- *The orthogonal sum of root lattices has index $`|H|` in the lattice glued along {lean}`H`.* -/
 theorem relIndex_gluedLattice :
     (pi fun i ↦ (t i).rootLattice (ht i)).carrier.toAddSubgroup.relIndex
         (gluedLattice t ht hv H hH).carrier.toAddSubgroup = Nat.card H := by
@@ -170,15 +185,15 @@ theorem relIndex_gluedLattice :
 instance isNondegenerate_gluedLattice : (gluedLattice t ht hv H hH).IsNondegenerate :=
   instIsNondegenerateOfIsotropicSubgroup _ _ _ _
 
-/-- **A glued lattice is even.** -/
+/-- *A glued lattice is even.* -/
 theorem isEven_gluedLattice : (gluedLattice t ht hv H hH).IsEven :=
   isEven_ofIsotropicSubgroup _ _ _ _
 
-/-- **A glued lattice is positive definite.** -/
+/-- *A glued lattice is positive definite.* -/
 theorem isPosDef_gluedLattice : (gluedLattice t ht hv H hH).IsPosDef :=
   (isPosDef_ofIsotropicSubgroup_iff _ _ _ _).mpr (isPosDef_pi_rootLattice t ht)
 
-/-- **A glued lattice has rank `∑ i, rank (t i)`**, the rank of the orthogonal sum of the root
+/-- *A glued lattice has rank {lean}`∑ i, rank (t i)`*, the rank of the orthogonal sum of the root
 lattices. -/
 @[simp]
 theorem finrank_gluedLattice :
@@ -186,7 +201,7 @@ theorem finrank_gluedLattice :
   rw [finrank_carrier, ← finrank_carrier (pi fun i ↦ (t i).rootLattice (ht i)),
     finrank_pi_rootLattice]
 
-/-- **A glued lattice is unimodular exactly when its glue subgroup is Lagrangian.** -/
+/-- *A glued lattice is unimodular exactly when its glue subgroup is Lagrangian.* -/
 theorem isUnimodular_gluedLattice_iff :
     (gluedLattice t ht hv H hH).IsUnimodular ↔
       (FiniteQuadraticModule.pi fun i ↦ (t i).glueAlphabet (ht i)).IsLagrangian H := by
@@ -196,7 +211,7 @@ theorem isUnimodular_gluedLattice_iff :
       ⟨((glueWordIsometry t ht hv).isIsotropic_map_iff H).mpr hH, h⟩,
     fun h ↦ h.toFiniteBilinearModule⟩
 
-/-- **A glued lattice is unimodular exactly when `|H|²` is the number of glue words**, the
+/-- *A glued lattice is unimodular exactly when $`|H|^2` is the number of glue words*, the
 discriminant of the orthogonal sum of root lattices. -/
 theorem isUnimodular_gluedLattice_iff_natCard_sq_eq :
     (gluedLattice t ht hv H hH).IsUnimodular ↔
@@ -221,10 +236,10 @@ theorem gluedLattice_bot :
 
 /-! ## The discriminant form -/
 
-/-- The glued lattice is the lattice carried by the even intermediate carrier attached to
-the image of `H`.  This is `IntegralLattice.ofIsotropicSubgroup_eq_toIntegralLattice` with the
+/-- The glued lattice is the lattice carried by the even intermediate carrier attached to the image
+of {lean}`H`. This is {name}`IntegralLattice.ofIsotropicSubgroup_eq_toIntegralLattice` with the
 inverse-image carrier written out, the form that
-`IntegralLattice.discriminantOrthogonalQuotientIsometryOfSubgroup` uses. -/
+{name}`IntegralLattice.discriminantOrthogonalQuotientIsometryOfSubgroup` uses. -/
 private theorem gluedLattice_eq_toIntegralLattice :
     gluedLattice t ht hv H hH =
       (((pi fun i ↦ (t i).rootLattice (ht i)).isEven_intermediateCarrierOfDiscriminantSubgroup_iff
@@ -257,9 +272,9 @@ private theorem mk_dualCarrierEquiv_ofEq_gluedLattice
   congrArg Submodule.Quotient.mk (Subtype.ext (by
     rw [Isometry.coe_dualCarrierEquiv_apply, Isometry.ofEq_apply]))
 
-/-- **The discriminant form of a glued lattice in glue-word coordinates**: the isometry
-`A_(R_H) ≅ H⊥ / H` of finite quadratic modules, where `H⊥` is the orthogonal complement of `H`
-in the module of glue words. -/
+/-- *The discriminant form of a glued lattice in glue-word coordinates*: the isometry
+$`A_{R_H} \cong H\bot / H` of finite quadratic modules, where $`H\bot` is the orthogonal complement
+of {lean}`H` in the module of glue words. -/
 noncomputable def gluedLatticeDiscriminantIsometry :
     FiniteQuadraticModule.Isometry
       ((gluedLattice t ht hv H hH).discriminantQuadraticModule
@@ -273,9 +288,9 @@ noncomputable def gluedLatticeDiscriminantIsometry :
       (((glueWordIsometry t ht hv).isIsotropic_map_iff H).mpr hH))).trans
     ((glueWordIsometry t ht hv).orthogonalQuotientEquiv hH rfl).symm
 
-/-- **The glue word of a dual vector of a glued lattice is orthogonal to the glue code.**
-A dual vector `y` of `R_H` is a dual vector of `R`, and the glue word of its class lies in the
-orthogonal complement `H⊥` for the polar pairing on glue words. -/
+/-- *The glue word of a dual vector of a glued lattice is orthogonal to the glue code.* A dual
+vector {lean}`y` of $`R_H` is a dual vector of $`R`, and the glue word of its class lies in the
+orthogonal complement $`H\bot` for the polar pairing on glue words. -/
 theorem glueWordIsometry_symm_mk_mem_orthogonalComplement
     (y : (gluedLattice t ht hv H hH).dualCarrier) :
     (glueWordIsometry t ht hv).symm
@@ -295,8 +310,8 @@ theorem glueWordIsometry_symm_mk_mem_orthogonalComplement
   simp only [FiniteQuadraticModule.Isometry.toFiniteBilinearModule_toAddEquiv] at h
   exact h
 
-/-- The discriminant isometry of a glued lattice sends the class of a dual vector `y` to
-the class in `H⊥ / H` of the glue word of `y`. -/
+/-- The discriminant isometry of a glued lattice sends the class of a dual vector {lean}`y` to
+the class in $`H\bot / H` of the glue word of {lean}`y`. -/
 @[simp]
 theorem gluedLatticeDiscriminantIsometry_mk
     (y : (gluedLattice t ht hv H hH).dualCarrier) :
@@ -335,11 +350,11 @@ variable {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).Is
   {H' : AddSubgroup (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k))}
   (hH' : (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k)).IsIsotropic H')
 
-/-- **Glued lattices are natural under isometries of the root lattices.**  Let `e` be an isometry
-between orthogonal sums of root lattices acting on glue words by `φ`, in the sense that it carries
-the discriminant class of each glue word `w` to the class of `φ w`.  If `φ w ∈ H'` exactly when
-`w ∈ H`, then `e` restricts to an isometry from the lattice glued along `H` to the lattice glued
-along `H'`. -/
+/-- *Glued lattices are natural under isometries of the root lattices.* Let {lean}`e` be an isometry
+between orthogonal sums of root lattices acting on glue words by {lean}`φ`, in the sense that it
+carries the discriminant class of each glue word $`w` to the class of $`\varphi w`. If
+$`\varphi w \in H'` exactly when $`w \in H`, then {lean}`e` restricts to an isometry from the
+lattice glued along {lean}`H` to the lattice glued along {lean}`H'`. -/
 noncomputable def gluedLatticeIsometry
     (e : IntegralLattice.Isometry (pi fun i ↦ (t i).rootLattice (ht i))
       (pi fun k ↦ (s k).rootLattice (hs k)))
@@ -386,11 +401,11 @@ variable {s : ι → DynkinType} {hs : ∀ i, (s i).IsSimplyLaced} (hvs : ∀ i,
   {H' : AddSubgroup (FiniteQuadraticModule.pi fun i ↦ (s i).glueAlphabet (hs i))}
   (hH' : (FiniteQuadraticModule.pi fun i ↦ (s i).glueAlphabet (hs i)).IsIsotropic H')
 
-/-- **Componentwise isometries of root lattices induce isometries of glued lattices.**  Let
-`f i` be isometries from the root lattices of `t i` to those of `s i`, acting on glue labels by
-`g i`.  If the word `i ↦ g i (w i)` lies in `H'` exactly when `w` lies in `H`, the orthogonal sum
-of the `f i` restricts to an isometry from the lattice glued along `H` to the lattice glued along
-`H'`. -/
+/-- *Componentwise isometries of root lattices induce isometries of glued lattices.* Let $`f(i)` be
+isometries from the root lattices of $`t(i)` to those of $`s(i)`, acting on glue labels by $`g(i)`.
+If the word $`i \mapsto g(i, w(i))` lies in {lean}`H'` exactly when $`w` lies in {lean}`H`, the
+orthogonal sum of the $`f(i)` restricts to an isometry from the lattice glued along {lean}`H` to the
+lattice glued along {lean}`H'`. -/
 noncomputable def gluedLatticePiIsometry
     (f : ∀ i, IntegralLattice.Isometry ((t i).rootLattice (ht i)) ((s i).rootLattice (hs i)))
     (g : ∀ i, (t i).glueAlphabet (ht i) → (s i).glueAlphabet (hs i))
@@ -423,11 +438,12 @@ variable {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).Is
   {H' : AddSubgroup (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k))}
   (hH' : (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k)).IsIsotropic H')
 
-/-- **Componentwise root-lattice isometries combined with a permutation of components induce an
-isometry of glued lattices.**  For an equivalence `σ : ι ≃ κ`, let `f k` be isometries from the
-root lattices of `t (σ.symm k)` to those of `s k`, acting on glue labels by `g k`.  If the word
-`k ↦ g k (w (σ.symm k))` lies in `H'` exactly when `w` lies in `H`, reindexing the components along
-`σ` and applying `f` componentwise restricts to an isometry `R_H ≅ R'_(H')`. -/
+/-- *Componentwise root-lattice isometries combined with a permutation of components induce an
+isometry of glued lattices.* For an equivalence $`\sigma : \iota \simeq \kappa`, let $`f(k)` be
+isometries from the root lattices of $`t(\sigma^{-1}(k))` to those of $`s(k)`, acting on glue labels
+by $`g(k)`. If the word $`k \mapsto g(k, w(\sigma^{-1}(k)))` lies in {lean}`H'` exactly when $`w`
+lies in {lean}`H`, reindexing the components along {lean}`σ` and applying {lean}`f` componentwise
+restricts to an isometry $`R_H \cong R'_{H'}`. -/
 noncomputable def gluedLatticePiCongrIsometry' (σ : ι ≃ κ)
     (f : ∀ k, IntegralLattice.Isometry
       ((t (σ.symm k)).rootLattice (ht (σ.symm k))) ((s k).rootLattice (hs k)))
@@ -442,8 +458,9 @@ noncomputable def gluedLatticePiCongrIsometry' (σ : ι ≃ κ)
     (fun w k ↦ g k (w (σ.symm k)))
     (discriminantQuadraticIsometry_piCongr'_glueWordIsometry t ht hv hvs σ f g hfg) hgH
 
-/-- The isometry of glued lattices induced by componentwise isometries and a reindexing `σ` reads
-the coordinates of component `k` by applying `f k` to component `σ.symm k`. -/
+/-- The isometry of glued lattices induced by componentwise isometries and a reindexing {lean}`σ`
+reads the coordinates of component {lean}`k` by applying {lean}`f k` to component {lean}`σ.symm k`.
+-/
 @[simp]
 theorem gluedLatticePiCongrIsometry'_apply (σ : ι ≃ κ)
     (f : ∀ k, IntegralLattice.Isometry
@@ -468,11 +485,12 @@ variable {κ : Type*} [Fintype κ] {s : κ → DynkinType} {hs : ∀ k, (s k).Is
   (hH' : (FiniteQuadraticModule.pi fun k ↦ (s k).glueAlphabet (hs k)).IsIsotropic H')
   (σ : κ ≃ ι) (h : ∀ k, t (σ k) = s k)
 
-/-- **Componentwise root-lattice self-isometries and a permutation of equal-type components induce
-an isometry of glued lattices.**  If `t (σ k) = s k` for an equivalence `σ : κ ≃ ι`, and `f k` are
-self-isometries of the root lattices of `s k` acting on glue labels by `g k`, then reindexing
-components along `σ` and applying `f k` in position `k` restricts to an isometry `R_H ≅ R'_(H')`
-whenever `k ↦ g k (piGlueAlphabetCongr t ht σ h w k)` carries `H` onto `H'`. -/
+/-- *Componentwise root-lattice self-isometries and a permutation of equal-type components induce an
+isometry of glued lattices.* If $`t(\sigma(k)) = s(k)` for an equivalence
+$`\sigma : \kappa \simeq \iota`, and $`f(k)` are self-isometries of the root lattices of $`s(k)`
+acting on glue labels by $`g(k)`, then reindexing components along {lean}`σ` and applying $`f(k)` in
+position $`k` restricts to an isometry $`R_H \cong R'_{H'}` whenever
+{lean}`fun w k ↦ g k (piGlueAlphabetCongr t ht σ h w k)` carries {lean}`H` onto {lean}`H'`. -/
 noncomputable def gluedLatticePiOfEqIsometry
     (f : ∀ k, IntegralLattice.Isometry ((s k).rootLattice (hs k)) ((s k).rootLattice (hs k)))
     (g : ∀ k, (s k).glueAlphabet (hs k) → (s k).glueAlphabet (hs k))
@@ -502,8 +520,8 @@ noncomputable def gluedLatticePiOfEqIsometry
         funext fun k ↦ congrArg (g k) (piGlueAlphabetCongr_apply t ht σ h w k).symm
       exact (congrArg (· ∈ H') hw).to_iff.trans (hHH' w)
 
-/-- `gluedLatticePiOfEqIsometry` reads component `k` from position `σ k` across the equality
-`t (σ k) = s k` and applies `f k`. -/
+/-- {name}`gluedLatticePiOfEqIsometry` reads component {lean}`k` from position {lean}`σ k` across
+the equality {lean}`t (σ k) = s k` and applies {lean}`f k`. -/
 @[simp]
 theorem gluedLatticePiOfEqIsometry_apply
     (f : ∀ k, IntegralLattice.Isometry ((s k).rootLattice (hs k)) ((s k).rootLattice (hs k)))
@@ -518,12 +536,13 @@ theorem gluedLatticePiOfEqIsometry_apply
   simp only [gluedLatticePiOfEqIsometry, gluedLatticePiCongrIsometry'_apply, Isometry.trans_apply,
     Equiv.symm_symm]
 
-/-- **Glued lattices of equal families of components.**  If the components `s k` are the
-components `t (σ k)` for an equivalence `σ : κ ≃ ι`, and the glue word
-`TauCeti.DynkinType.piGlueAlphabetCongr t ht σ h w` lies in `H'` exactly when `w` lies in `H`,
-then the lattice glued from `t` along `H` is isometric to the lattice glued from `s` along `H'`,
-by the isometry moving the coordinates of component `σ k` to component `k`.  This compares a
-family of components read off by position from a list with an explicitly given family. -/
+/-- *Glued lattices of equal families of components.* If the components $`s(k)` are the components
+$`t(\sigma(k))` for an equivalence $`\sigma : \kappa \simeq \iota`, and the glue word
+{lean}`TauCeti.DynkinType.piGlueAlphabetCongr t ht σ h` applied to $`w` lies in {lean}`H'` exactly
+when $`w` lies in {lean}`H`, then the lattice glued from {lean}`t` along {lean}`H` is isometric to
+the lattice glued from {lean}`s` along {lean}`H'`, by the isometry moving the coordinates of
+component $`\sigma k` to component $`k`. This compares a family of components read off by position
+from a list with an explicitly given family. -/
 noncomputable def gluedLatticeIsometryOfEq
     (hHH' : ∀ w, piGlueAlphabetCongr t ht σ h w ∈ H' ↔ w ∈ H) :
     IntegralLattice.Isometry (gluedLattice t ht hv H hH) (gluedLattice s hs hvs H' hH') :=
@@ -537,7 +556,7 @@ noncomputable def gluedLatticeIsometryOfEq
     hHH'
 
 /-- The isometry of glued lattices of equal families of components reads the coordinates of
-component `k` from those of component `σ k`. -/
+component {lean}`k` from those of component {lean}`σ k`. -/
 @[simp]
 theorem gluedLatticeIsometryOfEq_apply
     (hHH' : ∀ w, piGlueAlphabetCongr t ht σ h w ∈ H' ↔ w ∈ H)
@@ -555,11 +574,11 @@ variable {κ : Type*} [Fintype κ] (σ : κ ≃ ι)
   {K : AddSubgroup (FiniteQuadraticModule.pi fun k ↦ (t (σ k)).glueAlphabet (ht (σ k)))}
   (hK : (FiniteQuadraticModule.pi fun k ↦ (t (σ k)).glueAlphabet (ht (σ k))).IsIsotropic K)
 
-/-- **Permuting the components induces an isometry of glued lattices.**  For an equivalence
-`σ : κ ≃ ι`, if moving the label in position `k` to position `σ k` carries the glue subgroup `K`
-of the reindexed components `k ↦ t (σ k)` exactly onto `H`, reindexing the orthogonal sum of root
-lattices restricts to an isometry from the lattice glued along `K` to the lattice glued along
-`H`. -/
+/-- *Permuting the components induces an isometry of glued lattices.* For an equivalence
+$`\sigma : \kappa \simeq \iota`, if moving the label in position $`k` to position $`\sigma k`
+carries the glue subgroup {lean}`K` of the reindexed components {lean}`fun k ↦ t (σ k)` exactly onto
+{lean}`H`, reindexing the orthogonal sum of root lattices restricts to an isometry from the lattice
+glued along {lean}`K` to the lattice glued along {lean}`H`. -/
 noncomputable def gluedLatticePiCongrLeftIsometry
     (hσ : ∀ w, Equiv.piCongrLeft (fun i ↦ (t i).glueAlphabet (ht i)) σ w ∈ H ↔ w ∈ K) :
     IntegralLattice.Isometry (gluedLattice (fun k ↦ t (σ k)) (fun k ↦ ht (σ k))
@@ -570,7 +589,7 @@ noncomputable def gluedLatticePiCongrLeftIsometry
     (discriminantQuadraticIsometry_piCongrLeft_glueWordIsometry t ht hv σ) hσ
 
 /-- The isometry of glued lattices induced by a permutation of the components moves the
-coordinates in position `k` to position `σ k`. -/
+coordinates in position {lean}`k` to position {lean}`σ k`. -/
 @[simp]
 theorem gluedLatticePiCongrLeftIsometry_apply
     (hσ : ∀ w, Equiv.piCongrLeft (fun i ↦ (t i).glueAlphabet (ht i)) σ w ∈ H ↔ w ∈ K)
@@ -587,11 +606,12 @@ variable {T : DynkinType} {hT : T.IsSimplyLaced} (hvT : T.Valid)
   {K : AddSubgroup (FiniteQuadraticModule.pi fun _ : ι ↦ T.glueAlphabet hT)}
   (hK : (FiniteQuadraticModule.pi fun _ : ι ↦ T.glueAlphabet hT).IsIsotropic K)
 
-/-- **Signed permutations of identical components induce isometries of glued lattices.**  Let all
-components have the same type `T`.  For signs `u : ι → ℤˣ` and a permutation `σ` of the
-components, the signed coordinate change moving `u i • x i` to position `σ i` is an isometry of the
-orthogonal sum of root lattices.  If the same signed permutation of glue words maps `K` onto
-itself, it restricts to a self-isometry of the lattice glued along `K`. -/
+/-- *Signed permutations of identical components induce isometries of glued lattices.* Let all
+components have the same type {lean}`T`. For signs $`u : \iota \to \mathbb{Z}^x` and a permutation
+{lean}`σ` of the components, the signed coordinate change moving $`u i \cdot x i` to position
+$`\sigma i` is an isometry of the orthogonal sum of root lattices. If the same signed permutation of
+glue words maps {lean}`K` onto itself, it restricts to a self-isometry of the lattice glued along
+{lean}`K`. -/
 noncomputable def gluedLatticeSignedPermIsometry (u : ι → ℤˣ) (σ : Equiv.Perm ι)
     (hσ : ∀ w : ∀ _ : ι, T.glueAlphabet hT,
       (fun j ↦ u (σ.symm j) • w (σ.symm j)) ∈ K ↔ w ∈ K) :
@@ -603,7 +623,7 @@ noncomputable def gluedLatticeSignedPermIsometry (u : ι → ℤˣ) (σ : Equiv.
     (fun j x ↦ glueAlphabetIsometry_unitsSMul hvT (u (σ.symm j)) x) hσ
 
 /-- The isometry of a glued lattice induced by a signed permutation of identical components moves
-the coordinates in position `σ.symm j`, multiplied by their sign, to position `j`. -/
+the coordinates in position {lean}`σ.symm j`, multiplied by their sign, to position {lean}`j`. -/
 @[simp]
 theorem gluedLatticeSignedPermIsometry_apply (u : ι → ℤˣ) (σ : Equiv.Perm ι)
     (hσ : ∀ w : ∀ _ : ι, T.glueAlphabet hT,

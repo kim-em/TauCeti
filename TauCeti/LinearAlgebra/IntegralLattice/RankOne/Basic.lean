@@ -8,23 +8,27 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one integral lattices
 
-The lattice `rankOne a` is `ℤ ⊂ ℚ` with bilinear form `B(x,y) = axy`, for any integer `a`.
-Integer representatives evaluate the integral form as `akl` and the integral norm as `ak²`.
-Its rank is one, its signed determinant is `a`, and it is even exactly when `a` is even.
-It is unimodular exactly when `a` is a unit. The sign of `a` determines definiteness and
-signature, including the degenerate zero form.
+The lattice {forward_lean (ns := TauCeti.IntegralLattice)}`rankOne a` is
+$`\mathbb{Z} \subset \mathbb{Q}` with bilinear form $`B(x,y) = axy`, for any integer $`a`. Integer
+representatives evaluate the integral form as $`akl` and the integral norm as $`ak^2`. Its rank is
+one, its signed determinant is $`a`, and it is even exactly when $`a` is even. It is unimodular
+exactly when $`a` is a unit. The sign of $`a` determines definiteness and signature, including the
+degenerate zero form.
 
-This family includes odd lattices as well as the root lattices `A₁ = ⟨2⟩` and `⟨-2⟩`.
-Duality, the cyclic discriminant group, and the level are computed in
-`TauCeti.LinearAlgebra.IntegralLattice.RankOne.Discriminant`.
+This family includes odd lattices as well as the root lattices $`A_1 = \langle2\rangle` and
+$`\langle-2\rangle`. Duality, the cyclic discriminant group, and the level are computed in
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RankOne.Discriminant`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -40,12 +44,12 @@ private theorem isSymm_rankOneMatrix (a : ℤ) : (rankOneMatrix a).IsSymm := by
   intro i j
   rfl
 
-/-- The integral lattice `⟨a⟩`: the integers in `ℚ`, with `B(1,1) = a`.
+/-- The integral lattice $`\langle a\rangle`: the integers in $`\mathbb{Q}`, with $`B(1,1) = a`.
 The parameter may vanish, giving a degenerate lattice of rank one. -/
 noncomputable def rankOne (a : ℤ) : IntegralLattice ℚ :=
   ofGramMatrix (Basis.singleton (Fin 1) ℚ) (rankOneMatrix a) (isSymm_rankOneMatrix a)
 
-/-- The carrier of `⟨a⟩` consists of the integers. -/
+/-- The carrier of $`\langle a\rangle` consists of the integers. -/
 @[simp]
 theorem mem_rankOne_carrier_iff (a : ℤ) (x : ℚ) :
     x ∈ (rankOne a).carrier ↔ ∃ z : ℤ, (z : ℚ) = x := by
@@ -53,7 +57,7 @@ theorem mem_rankOne_carrier_iff (a : ℤ) (x : ℚ) :
   rw [rankOne, ofGramMatrix_carrier, Module.Basis.mem_span_iff_repr_mem]
   simp [Basis.singleton_repr]
 
-/-- The bilinear form of `⟨a⟩` is `axy`. -/
+/-- The bilinear form of $`\langle a\rangle` is $`axy`. -/
 @[simp]
 theorem rankOne_form_apply (a : ℤ) (x y : ℚ) : (rankOne a).form x y = a * x * y := by
   let _ : DecidableEq (Fin 1) := Classical.decEq _
@@ -62,7 +66,7 @@ theorem rankOne_form_apply (a : ℤ) (x y : ℚ) : (rankOne a).form x y = a * x 
     eq_intCast]
   ring
 
-/-- The norm of `⟨a⟩` is `ax²`. -/
+/-- The norm of $`\langle a\rangle` is $`ax^2`. -/
 @[simp]
 theorem rankOne_norm_apply (a : ℤ) (x : ℚ) : (rankOne a).norm x = a * x ^ 2 := by
   rw [norm_apply, rankOne_form_apply]
@@ -83,13 +87,15 @@ theorem integralNorm_rankOne_eq {a : ℤ} (w : rankOne a) {k : ℤ}
     (hw : (w : ℚ) = k) : (rankOne a).integralNorm w = a * k ^ 2 := by
   rw [integralNorm_apply, integralForm_rankOne_eq w w hw hw, pow_two, mul_assoc]
 
-/-- The identification of `ℤ` with the carrier of the rank-one lattice `⟨a⟩`. -/
+/-- The identification of $`\mathbb{Z}` with the carrier of the rank-one lattice
+$`\langle a\rangle`. -/
 noncomputable def rankOneCarrierEquiv (a : ℤ) : ℤ ≃ₗ[ℤ] rankOne a :=
   (LinearEquiv.funUnique (Fin 1) ℤ ℤ).symm.trans
     (ofGramMatrix.basis (Basis.singleton (Fin 1) ℚ) (rankOneMatrix a)
       (isSymm_rankOneMatrix a)).equivFun.symm
 
-/-- An integer viewed in `⟨a⟩` through `rankOneCarrierEquiv` is its rational cast. -/
+/-- An integer viewed in $`\langle a\rangle` through {name}`rankOneCarrierEquiv` is its rational
+cast. -/
 @[simp]
 theorem coe_rankOneCarrierEquiv_apply (a x : ℤ) :
     ((rankOneCarrierEquiv a x : rankOne a) : ℚ) = (x : ℚ) := by
@@ -97,14 +103,15 @@ theorem coe_rankOneCarrierEquiv_apply (a x : ℤ) :
   rw [LinearEquiv.trans_apply, Basis.equivFun_symm_apply]
   simp
 
-/-- The inverse of `rankOneCarrierEquiv` recovers the integer coordinate of a carrier vector. -/
+/-- The inverse of {name}`rankOneCarrierEquiv` recovers the integer coordinate of a carrier vector.
+-/
 @[simp]
 theorem coe_rankOneCarrierEquiv_symm_apply (a : ℤ) (w : rankOne a) :
     (((rankOneCarrierEquiv a).symm w : ℤ) : ℚ) = (w : ℚ) := by
   simpa only [coe_rankOneCarrierEquiv_apply] using
     congrArg (fun u : rankOne a ↦ (u : ℚ)) ((rankOneCarrierEquiv a).apply_symm_apply w)
 
-/-- The integral form of `⟨a⟩` in integer coordinates is `a * x * y`. -/
+/-- The integral form of $`\langle a\rangle` in integer coordinates is $`a \cdot x \cdot y`. -/
 @[simp]
 theorem integralForm_rankOneCarrierEquiv (a x y : ℤ) :
     (rankOne a).integralForm (rankOneCarrierEquiv a x) (rankOneCarrierEquiv a y) = a * x * y :=
@@ -117,23 +124,23 @@ theorem finrank_rankOne (a : ℤ) : finrank ℤ (rankOne a) = 1 := by
   rw [(rankOne a).finrank_carrier]
   exact Module.finrank_self ℚ
 
-/-- The lattice `⟨a⟩` is even exactly when `a` is even. -/
+/-- The lattice $`\langle a\rangle` is even exactly when {lean}`a` is even. -/
 @[simp]
 theorem isEven_rankOne_iff (a : ℤ) : (rankOne a).IsEven ↔ Even a := by
   rw [rankOne, isEven_ofGramMatrix_iff]
   simp [rankOneMatrix]
 
-/-- The rank-one lattice `⟨2m⟩` is even for every integer `m`. -/
+/-- The rank-one lattice $`\langle2m\rangle` is even for every integer {lean}`m`. -/
 theorem isEven_rankOne_two_mul (m : ℤ) : (rankOne (2 * m)).IsEven :=
   (isEven_rankOne_iff _).mpr (even_two_mul m)
 
-/-- The signed determinant of `⟨a⟩` is `a`. -/
+/-- The signed determinant of $`\langle a\rangle` is {lean}`a`. -/
 @[simp]
 theorem rankOne_determinant (a : ℤ) : (rankOne a).determinant = a := by
   rw [rankOne, determinant_ofGramMatrix]
   simp [rankOneMatrix]
 
-/-- The nonnegative discriminant of `⟨a⟩` is `|a|`. -/
+/-- The nonnegative discriminant of $`\langle a\rangle` is $`|a|`. -/
 @[simp]
 theorem rankOne_discriminant (a : ℤ) : (rankOne a).discriminant = a.natAbs := by
   rw [discriminant_def, rankOne_determinant]
@@ -142,7 +149,8 @@ theorem rankOne_discriminant (a : ℤ) : (rankOne a).discriminant = a.natAbs := 
 instance instIsNondegenerateRankOne (a : ℤ) [NeZero a] : (rankOne a).IsNondegenerate := by
   exact ⟨(rankOne a).determinant_ne_zero_iff.mp (by simpa using NeZero.ne a)⟩
 
-/-- The rank-one Gram-matrix lattice on the standard basis of `ℚ` with entry `a` is `⟨a⟩`. -/
+/-- The rank-one Gram-matrix lattice on the standard basis of $`\mathbb{Q}` with entry {lean}`a` is
+$`\langle a\rangle`. -/
 theorem ofGramMatrix_singleton_eq_rankOne (a : ℤ) {c : ℤ} (hc : c = a)
     (h : (Matrix.of fun (_ _ : Fin 1) ↦ c).IsSymm) :
     ofGramMatrix (Basis.singleton (Fin 1) ℚ) (Matrix.of fun _ _ ↦ c) h = rankOne a := by
@@ -152,7 +160,7 @@ theorem ofGramMatrix_singleton_eq_rankOne (a : ℤ) {c : ℤ} (hc : c = a)
     simp only [Matrix.of_apply, rankOneMatrix]
   simp only [rankOne, hmatrix]
 
-/-- `⟨a⟩` is the negative of `⟨-a⟩`. -/
+/-- $`\langle a\rangle` is the negative of $`\langle-a\rangle`. -/
 theorem rankOne_eq_neg_rankOne_neg (a : ℤ) : rankOne a = -rankOne (-a) := by
   refine IntegralLattice.ext ?_ ?_
   · ext x
@@ -162,7 +170,8 @@ theorem rankOne_eq_neg_rankOne_neg (a : ℤ) : rankOne a = -rankOne (-a) := by
     push_cast
     ring
 
-/-- The lattice `⟨a⟩` is unimodular exactly when `a` is a unit of `ℤ`. -/
+/-- The lattice $`\langle a\rangle` is unimodular exactly when {lean}`a` is a unit of $`\mathbb{Z}`.
+-/
 @[simp high]
 theorem isUnimodular_rankOne_iff (a : ℤ) : (rankOne a).IsUnimodular ↔ IsUnit a := by
   by_cases ha : a = 0
@@ -175,13 +184,13 @@ theorem isUnimodular_rankOne_iff (a : ℤ) : (rankOne a).IsUnimodular ↔ IsUnit
   · let : NeZero a := ⟨ha⟩
     rw [(rankOne a).isUnimodular_iff_isUnit_determinant, rankOne_determinant]
 
-/-- The positive rank-one root lattice is `⟨2⟩`. -/
+/-- The positive rank-one root lattice is $`\langle2\rangle`. -/
 theorem rankOne_two : rankOne 2 = a1 := by
   refine IntegralLattice.ext (Submodule.ext fun x ↦ ?_) (LinearMap.ext₂ fun x y ↦ ?_)
   · rw [mem_rankOne_carrier_iff, mem_a1_carrier_iff]
   · simp only [rankOne_form_apply, a1_form_apply, Int.cast_ofNat]
 
-/-- The negative rank-one root lattice is `⟨-2⟩`. -/
+/-- The negative rank-one root lattice is $`\langle-2\rangle`. -/
 theorem rankOne_neg_two : rankOne (-2) = negativeA1 := by
   refine IntegralLattice.ext (Submodule.ext fun x ↦ ?_) (LinearMap.ext₂ fun x y ↦ ?_)
   · rw [mem_rankOne_carrier_iff, mem_negativeA1_carrier_iff]
@@ -203,7 +212,7 @@ theorem isNegDef_rankOne {a : ℤ} (ha : a < 0) : (rankOne a).IsNegDef := by
   have haq : (a : ℚ) < 0 := by exact_mod_cast ha
   nlinarith [sq_pos_of_ne_zero hx]
 
-/-- Positive rank-one lattices have signature `(1,0,0)`. -/
+/-- Positive rank-one lattices have signature $`(1,0,0)`. -/
 theorem rankOne_signature_of_pos {a : ℤ} (ha : 0 < a) : (rankOne a).signature = (1, 0, 0) := by
   have hvanish := (rankOne a).isPosDef_iff_sigNull_eq_zero_and_sigNeg_eq_zero.mp
     (isPosDef_rankOne ha)
@@ -212,7 +221,7 @@ theorem rankOne_signature_of_pos {a : ℤ} (ha : 0 < a) : (rankOne a).signature 
   simp only [signature, Prod.mk.injEq]
   omega
 
-/-- Negative rank-one lattices have signature `(0,0,1)`. -/
+/-- Negative rank-one lattices have signature $`(0,0,1)`. -/
 theorem rankOne_signature_of_neg {a : ℤ} (ha : a < 0) : (rankOne a).signature = (0, 0, 1) := by
   have hvanish := (rankOne a).isNegDef_iff_sigPos_eq_zero_and_sigNull_eq_zero.mp
     (isNegDef_rankOne ha)
@@ -243,7 +252,7 @@ theorem isDegenerate_rankOne_zero : (rankOne 0).IsDegenerate := by
   intro h
   exact (rankOne 0).determinant_ne_zero_iff.mpr h (by simp)
 
-/-- The zero rank-one form has signature `(0,1,0)`. -/
+/-- The zero rank-one form has signature $`(0,1,0)`. -/
 @[simp]
 theorem rankOne_zero_signature : (rankOne 0).signature = (0, 1, 0) := by
   have hsigNeg : (rankOne 0).sigNeg = 0 :=

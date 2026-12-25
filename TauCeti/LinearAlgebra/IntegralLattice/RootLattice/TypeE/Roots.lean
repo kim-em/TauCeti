@@ -7,25 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots and kissing number of the integral E₈ lattice
 
-The norm-two shell of `typeE₈RootLattice` consists of exactly 240 vectors, and its kissing
-number is 240. The equivalence `typeE₈RootEquiv` identifies this actual lattice shell with
-the indices of the existing Bourbaki root enumeration. It supplies both explicit vectors
-and exhaustion, so computations on the roots can use finite indices without replacing the
+The norm-two shell of {forward_lean (ns := TauCeti.IntegralLattice)}`typeE₈RootLattice` consists of
+exactly 240 vectors, and its kissing number is 240. The equivalence
+{forward (full := TauCeti.IntegralLattice.typeE₈RootEquiv)}`typeE₈RootEquiv` identifies this actual
+lattice shell with the indices of the existing Bourbaki root enumeration. It supplies both explicit
+vectors and exhaustion, so computations on the roots can use finite indices without replacing the
 lattice by a separate coordinate model.
 
-The enumeration `DynkinType.e8Coroot` is expressed in the simple-coroot basis. In the
-simply laced type E₈ these are also simple-root coordinates, and the integral Cartan norm
-agrees with the rational norm of the lattice. We reuse `DynkinType.exists_e8Coroot_eq` for
+The enumeration {name (full := TauCeti.DynkinType.e8Coroot)}`DynkinType.e8Coroot` is expressed in
+the simple-coroot basis. In the simply laced type E₈ these are also simple-root coordinates, and the
+integral Cartan norm agrees with the rational norm of the lattice. We reuse
+{name (full := TauCeti.DynkinType.exists_e8Coroot_eq)}`DynkinType.exists_e8Coroot_eq` for
 completeness rather than recounting the Euclidean roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VII.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VII.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.
 -/
 
 public section
@@ -34,7 +39,7 @@ namespace TauCeti.IntegralLattice
 
 open _root_.Matrix
 
-/-- The `i`-th root of the integral E₈ lattice, in the existing Bourbaki enumeration. -/
+/-- The {lean}`i`-th root of the integral E₈ lattice, in the existing Bourbaki enumeration. -/
 noncomputable def typeE₈RootVector (i : Fin 240) : typeE₈RootLattice :=
   ⟨fun j ↦ (DynkinType.e8Coroot i j : ℚ),
     (mem_typeE₈RootLattice_carrier_iff _).mpr fun j ↦ ⟨DynkinType.e8Coroot i j, rfl⟩⟩

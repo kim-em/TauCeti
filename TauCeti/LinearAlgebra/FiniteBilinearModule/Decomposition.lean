@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Summand
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Decomposition
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nikulin's generators decompose every nondegenerate finite quadratic module and pairing
@@ -15,55 +18,56 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Refinement
 Every nondegenerate finite quadratic module is isometric to an orthogonal sum of Nikulin's
 generators:
 
-* the odd cyclic modules `q_θ^{(p)}(p^k)` on `ℤ/p^k`, for an odd prime `p`, `k ≥ 1` and `θ` prime
-  to `p`, with `b(x, y) = θxy / p^k`;
-* the dyadic cyclic modules `q_θ^{(2)}(2^k)` on `ℤ/2^k`, for `k ≥ 1` and `θ` odd, with
-  `q(x) = θx² / 2^{k+1}`;
-* the rank-two modules `u^{(2)}(2^k)` and `v^{(2)}(2^k)` on `(ℤ/2^k)²`, for `k ≥ 1`, with
-  `q(x) = x₁x₂ / 2^k` and `q(x) = (x₁² + x₁x₂ + x₂²) / 2^k`.
+* the odd cyclic modules $`q_{\theta}^{(p)}(p^k)` on $`\mathbb{Z}/p^k`, for an odd prime $`p`,
+  $`k \ge 1` and $`\theta` prime to $`p`, with $`b(x, y) = \theta x y / p^k`;
+* the dyadic cyclic modules $`q_{\theta}^{(2)}(2^k)` on $`\mathbb{Z}/2^k`, for $`k \ge 1` and
+  $`\theta` odd, with $`q(x) = \theta x^2 / 2^{k+1}`;
+* the rank-two modules $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)` on $`(\mathbb{Z}/2^k)^2`, for $`k \ge 1`,
+  with $`q(x) = x_1x_2 / 2^k` and $`q(x) = (x_1^2 + x_1x_2 + x_2^2) / 2^k`.
 
 This is the generator half of Nikulin's Proposition 1.8.1. The orthogonal sum is written as a
-product of four orthogonal sums, one for each family, each indexed by `Fin n`.
+product of four orthogonal sums, one for each family, each indexed by {forward_lean}`Fin n`.
 
-The proof splits off one generator at a time. A nontrivial nondegenerate module `A` has a prime
-`p` dividing its order. For odd `p` some cyclic subgroup of `p`-power order is nondegenerate
-(`TauCeti.FiniteBilinearModule.exists_isNondegenerate_restrict_zmultiples`), and it is an odd
-cyclic generator; for `p = 2` some nonzero subgroup is a dyadic generator
-(`TauCeti.FiniteQuadraticModule.exists_dyadic_summand`). Such a summand `H` is nondegenerate, so
-`A ≅ H ⊥ H⊥` with `H⊥` nondegenerate of smaller order, and induction on the order applies to
-`H⊥`.
+The proof splits off one generator at a time. A nontrivial nondegenerate module $`A` has a prime
+$`p` dividing its order. For odd $`p` some cyclic subgroup of $`p`-power order is nondegenerate
+({name}`TauCeti.FiniteBilinearModule.exists_isNondegenerate_restrict_zmultiples`), and it is an odd
+cyclic generator; for $`p = 2` some nonzero subgroup is a dyadic generator
+({name}`TauCeti.FiniteQuadraticModule.exists_dyadic_summand`). Such a summand $`H` is nondegenerate,
+so $`A \cong H \bot H\bot` with $`H\bot` nondegenerate of smaller order, and induction on the order
+applies to $`H\bot`.
 
-In order `2^N` no odd cyclic generator occurs, since its order is odd and greater than `1`.
+In order $`2^N` no odd cyclic generator occurs, since its order is odd and greater than $`1`.
 
 Every symmetric pairing on a finite abelian group is the polar form of a quadratic map
-(`TauCeti.FiniteQuadraticModule.toFiniteBilinearModule_surjective`), so the same decompositions
-hold for nondegenerate finite bilinear modules, with the generators replaced by their pairings. On a
-finite `2`-group these are the cyclic pairings `ηxy / 2^k` on `ℤ/2^k` with `η` odd and the pairings
-of `u^{(2)}(2^k)` and `v^{(2)}(2^k)` on `(ℤ/2^k)²`, with matrices `2^{-k} [[0, 1], [1, 0]]` and
-`2^{-k} [[2, 1], [1, 2]]`: the pairings `A^k(η)`, `E_0^k` and `E_1^k` of Kawauchi and Kojima. This
-is the decomposition half of their classification of linking pairings on finite `2`-groups.
+({name}`TauCeti.FiniteQuadraticModule.toFiniteBilinearModule_surjective`), so the same
+decompositions hold for nondegenerate finite bilinear modules, with the generators replaced by their
+pairings. On a finite $`2`-group these are the cyclic pairings $`\eta x y / 2^k` on
+$`\mathbb{Z}/2^k` with $`\eta` odd and the pairings of $`u^{(2)}(2^k)` and $`v^{(2)}(2^k)` on
+$`(\mathbb{Z}/2^k)^2`, with matrices $`2^{-k} [[0, 1], [1, 0]]` and $`2^{-k} [[2, 1], [1, 2]]`: the
+pairings $`A^k(\eta)`, $`E_0^k` and $`E_1^k` of Kawauchi and Kojima. This is the decomposition half
+of their classification of linking pairings on finite $`2`-groups.
 
 The decomposition is not unique: Nikulin's Proposition 1.8.2 lists the relations among the
 generators, and they are not treated here.
 
 ## Main declarations
 
-* `TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_generators`: a nondegenerate finite
-  quadratic module is isometric to an orthogonal sum of odd cyclic, dyadic cyclic, `u` and `v`
-  generators.
-* `TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow`: in order
-  `2^N`, only the dyadic generators occur.
-* `TauCeti.FiniteBilinearModule.exists_isometry_prod_pi_generators` and
-  `TauCeti.FiniteBilinearModule.exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow`: the same
-  decompositions for nondegenerate symmetric pairings.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_generators`: a nondegenerate
+  finite quadratic module is isometric to an orthogonal sum of odd cyclic, dyadic cyclic, $`u` and
+  $`v` generators.
+* {forward}`TauCeti.FiniteQuadraticModule.exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow`: in
+  order $`2^N`, only the dyadic generators occur.
+* {forward}`TauCeti.FiniteBilinearModule.exists_isometry_prod_pi_generators` and
+  {forward}`TauCeti.FiniteBilinearModule.exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow`: the
+  same decompositions for nondegenerate symmetric pairings.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.1.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*, Topology 2 (1963),
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_, Topology 2 (1963),
   281–298.
-* A. Kawauchi and S. Kojima, *Algebraic classification of linking pairings on 3-manifolds*,
+* A. Kawauchi and S. Kojima, _Algebraic classification of linking pairings on 3-manifolds_,
   Math. Ann. 253 (1980), 29–42.
 -/
 
@@ -116,10 +120,11 @@ private theorem exists_generator_summand {A : FiniteQuadraticModule.{u}} (hA : A
     rw [addOrderOf_zero] at hz
     exact (Nat.one_lt_pow hk.ne' hp.one_lt).ne hz
 
-/-- **Nikulin's generator decomposition.** A nondegenerate finite quadratic module is isometric to
-an orthogonal sum of Nikulin's generators: odd cyclic modules `q_θ^{(p)}(p^k)` of odd prime-power
-order `m = p^k` with `θ` prime to `m`, dyadic cyclic modules `q_η^{(2)}(2^{k+1})` with `η` odd, and
-rank-two modules `u^{(2)}(2^{k+1})` and `v^{(2)}(2^{k+1})`. -/
+/-- *Nikulin's generator decomposition.* A nondegenerate finite quadratic module is isometric to an
+orthogonal sum of Nikulin's generators: odd cyclic modules $`q_{\theta}^{(p)}(p^k)` of odd
+prime-power order $`m = p^k` with $`\theta` prime to $`m`, dyadic cyclic modules
+$`q_{\eta}^{(2)}(2^{k+1})` with $`\eta` odd, and rank-two modules $`u^{(2)}(2^{k+1})` and
+$`v^{(2)}(2^{k+1})`. -/
 theorem exists_isometry_prod_pi_generators (A : FiniteQuadraticModule.{u})
     (hA : A.IsNondegenerate) :
     ∃ (a : ℕ) (m : Fin a → ℕ) (hm : ∀ i, Odd (m i)) (θ : Fin a → ℤ)
@@ -172,10 +177,10 @@ theorem exists_isometry_prod_pi_generators (A : FiniteQuadraticModule.{u})
         (((QuadraticMap.IsometryEquiv.refl _).prod (prodLeftComm _ _ _)).trans
           ((prodLeftComm _ _ _).trans ((g.prod f).trans e))))
 
-/-- **Nikulin's decomposition at the prime `2`.** A nondegenerate finite quadratic module of order
-`2^N` is isometric to an orthogonal sum of dyadic generators: cyclic modules
-`q_η^{(2)}(2^{k+1})` with `η` odd, and rank-two modules `u^{(2)}(2^{k+1})` and
-`v^{(2)}(2^{k+1})`. -/
+/-- *Nikulin's decomposition at the prime $`2`.* A nondegenerate finite quadratic module of order
+$`2^N` is isometric to an orthogonal sum of dyadic generators: cyclic modules
+$`q_{\eta}^{(2)}(2^{k+1})` with $`\eta` odd, and rank-two modules $`u^{(2)}(2^{k+1})` and
+$`v^{(2)}(2^{k+1})`. -/
 theorem exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow (A : FiniteQuadraticModule.{u})
     (hA : A.IsNondegenerate) {N : ℕ} (hN : Nat.card A = 2 ^ N) :
     ∃ (b : ℕ) (k : Fin b → ℕ) (η : Fin b → ℤ) (c : ℕ) (ku : Fin c → ℕ) (d : ℕ) (kv : Fin d → ℕ),
@@ -208,12 +213,12 @@ namespace FiniteBilinearModule
 
 open FiniteQuadraticModule (oddCyclic dyadicCyclic dyadicU dyadicV pi)
 
-/-- **Nikulin's generator decomposition for symmetric pairings.** A nondegenerate finite bilinear
+/-- *Nikulin's generator decomposition for symmetric pairings.* A nondegenerate finite bilinear
 module is isometric to an orthogonal sum of the pairings of Nikulin's generators: the pairings
-`θxy / p^k` of the odd cyclic modules `q_θ^{(p)}(p^k)` with `θ` prime to `p`, the pairings
-`ηxy / 2^{k+1}` of the dyadic cyclic modules `q_η^{(2)}(2^{k+1})` with `η` odd, and the pairings
-of `u^{(2)}(2^{k+1})` and `v^{(2)}(2^{k+1})`, with matrices `2^{-(k+1)} [[0, 1], [1, 0]]` and
-`2^{-(k+1)} [[2, 1], [1, 2]]`. -/
+$`\theta x y / p^k` of the odd cyclic modules $`q_{\theta}^{(p)}(p^k)` with $`\theta` prime to $`p`,
+the pairings $`\eta x y / 2^{k+1}` of the dyadic cyclic modules $`q_{\eta}^{(2)}(2^{k+1})` with
+$`\eta` odd, and the pairings of $`u^{(2)}(2^{k+1})` and $`v^{(2)}(2^{k+1})`, with matrices
+$`2^{-(k+1)} [[0, 1], [1, 0]]` and $`2^{-(k+1)} [[2, 1], [1, 2]]`. -/
 theorem exists_isometry_prod_pi_generators (A : FiniteBilinearModule.{u})
     (hA : A.IsNondegenerate) :
     ∃ (a : ℕ) (m : Fin a → ℕ) (hm : ∀ i, Odd (m i)) (θ : Fin a → ℤ)
@@ -229,12 +234,12 @@ theorem exists_isometry_prod_pi_generators (A : FiniteBilinearModule.{u})
     Q.exists_isometry_prod_pi_generators hA
   exact ⟨a, m, hm, θ, b, k, η, c, ku, d, kv, hmθ, hη, ⟨f.toFiniteBilinearModule⟩⟩
 
-/-- **Decomposition of symmetric pairings on finite `2`-groups.** A nondegenerate finite bilinear
-module of order `2^N` is isometric to an orthogonal sum of the pairings of the dyadic generators:
-the cyclic pairings `ηxy / 2^{k+1}` on `ℤ/2^{k+1}` with `η` odd, and the pairings of
-`u^{(2)}(2^{k+1})` and `v^{(2)}(2^{k+1})` on `(ℤ/2^{k+1})²`, with matrices
-`2^{-(k+1)} [[0, 1], [1, 0]]` and `2^{-(k+1)} [[2, 1], [1, 2]]`. These are the pairings
-`A^{k+1}(η)`, `E_0^{k+1}` and `E_1^{k+1}` of Kawauchi and Kojima. -/
+/-- *Decomposition of symmetric pairings on finite $`2`-groups.* A nondegenerate finite bilinear
+module of order $`2^N` is isometric to an orthogonal sum of the pairings of the dyadic generators:
+the cyclic pairings $`\eta x y / 2^{k+1}` on $`\mathbb{Z}/2^{k+1}` with $`\eta` odd, and the
+pairings of $`u^{(2)}(2^{k+1})` and $`v^{(2)}(2^{k+1})` on $`(\mathbb{Z}/2^{k+1})^2`, with matrices
+$`2^{-(k+1)} [[0, 1], [1, 0]]` and $`2^{-(k+1)} [[2, 1], [1, 2]]`. These are the pairings
+$`A^{k+1}(\eta)`, $`E_0^{k+1}` and $`E_1^{k+1}` of Kawauchi and Kojima. -/
 theorem exists_isometry_prod_pi_dyadic_of_natCard_eq_two_pow (A : FiniteBilinearModule.{u})
     (hA : A.IsNondegenerate) {N : ℕ} (hN : Nat.card A = 2 ^ N) :
     ∃ (b : ℕ) (k : Fin b → ℕ) (η : Fin b → ℤ) (c : ℕ) (ku : Fin c → ℕ) (d : ℕ) (kv : Fin d → ℕ),

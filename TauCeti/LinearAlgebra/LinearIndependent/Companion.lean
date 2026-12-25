@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
+set_option doc.verso true
+
 /-!
 # A common independent companion
 

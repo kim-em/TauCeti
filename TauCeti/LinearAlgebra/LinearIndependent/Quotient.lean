@@ -8,28 +8,34 @@ module
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent families modulo the span of a subfamily
 
-Let `v : ι → M` be linearly independent on a set `A` of indices and let `s ⊆ A`. A linear map
-`φ : M → M'` whose kernel lies in the span of `v '' s`, for instance the quotient map
-`M → M ⧸ span (v '' s)`, sends the remaining vectors `v j`, `j ∈ A \ s`, to a linearly independent
-family (`LinearIndepOn.comp_sdiff_of_ker_le_span`). If moreover `v '' A` spans `M` and `φ` is
-onto, their images span `M'` (`Submodule.span_image_comp_sdiff_eq_top`). So the images of the
-vectors of a basis outside a subfamily form a basis of the quotient by the span of that subfamily.
+Let $`v : \iota \to M` be linearly independent on a set $`A` of indices and let $`s \subseteq A`. A
+linear map $`\varphi : M \to M'` whose kernel lies in the span of $`v '' s`, for instance the
+quotient map $`M \to M / \operatorname{span}(v '' s)`, sends the remaining vectors $`v(j)`,
+$`j \in A \setminus s`, to a linearly independent family
+({forward}`LinearIndepOn.comp_sdiff_of_ker_le_span`). If moreover $`v '' A` spans $`M` and
+$`\varphi` is onto, their images span $`M'` ({forward}`Submodule.span_image_comp_sdiff_eq_top`). So
+the images of the vectors of a basis outside a subfamily form a basis of the quotient by the span of
+that subfamily.
 
-Over `ℤ` this is how a sublattice spanned by part of a lattice basis has a free quotient lattice,
-with an explicit basis. For a basis indexed by `Fin (n + 1)` and the line spanned by its first
-vector, the images of the other vectors form a basis indexed by `Fin n`
-(`Module.Basis.exists_basis_apply_eq_apply_succ`).
+Over $`\mathbb{Z}` this is how a sublattice spanned by part of a lattice basis has a free quotient
+lattice, with an explicit basis. For a basis indexed by {forward_lean}`Fin (n + 1)` and the line
+spanned by its first vector, the images of the other vectors form a basis indexed by
+{forward_lean}`Fin n` ({forward}`Module.Basis.exists_basis_apply_eq_apply_succ`).
 
 ## Main results
 
-* `LinearIndepOn.comp_sdiff_of_ker_le_span`: the images of the remaining vectors are independent.
-* `Submodule.span_image_comp_sdiff_eq_top`: the images of the remaining vectors span.
-* `Module.Basis.exists_basis_apply_eq_apply_succ`: modulo the line of the first vector of a basis,
-  the images of the other vectors form a basis.
+* {forward}`LinearIndepOn.comp_sdiff_of_ker_le_span`: the images of the remaining vectors are
+  independent.
+* {forward}`Submodule.span_image_comp_sdiff_eq_top`: the images of the remaining vectors span.
+* {forward}`Module.Basis.exists_basis_apply_eq_apply_succ`: modulo the line of the first vector of a
+  basis, the images of the other vectors form a basis.
 -/
 
 public section
@@ -42,9 +48,9 @@ section Ring
 
 variable [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] {φ : M →ₗ[R] M'}
 
-/-- Let `v` be linearly independent on `A` and `s ⊆ A`. A linear map whose kernel lies in the span
-of `v '' s` is injective on the span of the remaining vectors: their images `φ (v j)`,
-`j ∈ A \ s`, are linearly independent. -/
+/-- Let {lean}`v` be linearly independent on {lean}`A` and $`s \subseteq A`. A linear map whose
+kernel lies in the span of $`v '' s` is injective on the span of the remaining vectors: their images
+$`\varphi(v(j))`, $`j \in A \setminus s`, are linearly independent. -/
 theorem LinearIndepOn.comp_sdiff_of_ker_le_span (hv : LinearIndepOn R v A) (hsA : s ⊆ A)
     (hφ : LinearMap.ker φ ≤ span R (v '' s)) : LinearIndepOn R (φ ∘ v) (A \ s) := by
   -- The remaining vectors are independent, and their span meets the span of `v '' s`, which
@@ -60,8 +66,8 @@ section Semiring
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
   {φ : M →ₗ[R] M'}
 
-/-- If `v '' A` spans `M` and the onto linear map `φ` kills `v j` for `j ∈ s`, the images of the
-remaining vectors `φ (v j)`, `j ∈ A \ s`, span `M'`. -/
+/-- If $`v '' A` spans {lean}`M` and the onto linear map {lean}`φ` kills $`v(j)` for $`j \in s`, the
+images of the remaining vectors $`\varphi(v(j))`, $`j \in A \setminus s`, span {lean}`M'`. -/
 theorem Submodule.span_image_comp_sdiff_eq_top (hA : span R (v '' A) = ⊤)
     (hφ : Function.Surjective φ) (hφs : ∀ j ∈ s, φ (v j) = 0) :
     span R ((φ ∘ v) '' (A \ s)) = ⊤ := by
@@ -75,9 +81,10 @@ theorem Submodule.span_image_comp_sdiff_eq_top (hA : span R (v '' A) = ⊤)
 
 end Semiring
 
-/-- **A basis modulo the line of its first vector.** Let `b` be a basis of `M` indexed by
-`Fin (n + 1)` and `φ : M →ₗ[R] M'` an onto linear map whose kernel is the line spanned by `b 0`,
-for instance the quotient map by that line. Then the images `φ (b (k + 1))` form a basis of `M'`. -/
+/-- *A basis modulo the line of its first vector.* Let {lean}`b` be a basis of {lean}`M` indexed by
+{lean}`Fin (n + 1)` and {lean}`φ : M →ₗ[R] M'` an onto linear map whose kernel is the line spanned
+by {lean}`b 0`, for instance the quotient map by that line. Then the images $`\varphi (b (k + 1))`
+form a basis of {lean}`M'`. -/
 theorem Module.Basis.exists_basis_apply_eq_apply_succ {R M M' : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] {n : ℕ} (b : Basis (Fin (n + 1)) R M)
     {φ : M →ₗ[R] M'} (hφ : LinearMap.ker φ = R ∙ b 0) (hφs : Function.Surjective φ) :

@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Graph
 public import TauCeti.LinearAlgebra.IntegralLattice.PrimitiveEmbedding
 
+set_option doc.verso true
+
 /-!
 # Primitive embeddings from discriminant gluing
 
-Two even nondegenerate lattices have opposite discriminant forms if and only if they occur
-as primitive coordinate sublattices of an even unimodular overlattice of their rational
-orthogonal sum. The forward construction is `glueAlongDiscriminant`; the converse reads its
-graph from the overlattice. Primitivity is expressed by the native `IsPrimitiveEmbedding`,
-not by an assumption about a discriminant subgroup.
+Two even nondegenerate lattices have opposite discriminant forms if and only if they occur as
+primitive coordinate sublattices of an even unimodular overlattice of their rational orthogonal sum.
+The forward construction is {name}`TauCeti.IntegralLattice.Isometry.glueAlongDiscriminant`; the
+converse reads its graph from the overlattice. Primitivity is expressed by the native
+{name}`TauCeti.IntegralLattice.IsPrimitiveEmbedding`, not by an assumption about a discriminant
+subgroup.
 
-In particular, a lattice realizing the negative discriminant form of `L` supplies a primitive
-embedding of `L` into an even unimodular lattice. The signature of the ambient lattice is
+In particular, a lattice realizing the negative discriminant form of $`L` supplies a primitive
+embedding of $`L` into an even unimodular lattice. The signature of the ambient lattice is
 the sum of the two signatures. This is the gluing direction of the primitive embedding
 criterion; it does not assert that a lattice with a prescribed discriminant form exists.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.6.1 and Theorem 1.12.2.
 -/
 

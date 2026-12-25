@@ -7,21 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Order.Filter.TendstoCofinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback and pushforward along maps with finite fibres
 
-For a map `f : α → β` with finite fibres (`Filter.TendstoCofinite f`), precomposition with `f`
-sends finitely supported functions on `β` to finitely supported functions on `α`; this is the
-linear map `Filter.TendstoCofinite.lcomapDomain`. In the other direction Mathlib's
-`Filter.TendstoCofinite.mapDomain` sums an arbitrary function on `α` over the fibres of `f`;
-`Filter.TendstoCofinite.lmapDomain` is that pushforward as a linear map.
+For a map $`f : \alpha \to \beta` with finite fibres ({forward_lean}`Filter.TendstoCofinite f`),
+precomposition with $`f` sends finitely supported functions on $`\beta` to finitely supported
+functions on $`\alpha`; this is the linear map {forward}`Filter.TendstoCofinite.lcomapDomain`. In
+the other direction Mathlib's {name}`Filter.TendstoCofinite.mapDomain` sums an arbitrary function on
+$`\alpha` over the fibres of $`f`; {forward}`Filter.TendstoCofinite.lmapDomain` is that pushforward
+as a linear map.
 
-The two are transposes of each other for the pairing `Finsupp.linearCombination`
-(`Filter.TendstoCofinite.linearCombination_mapDomain`). Precomposition is functorial in `f`
-(`Filter.TendstoCofinite.lcomapDomain_id`, `Filter.TendstoCofinite.lcomapDomain_comp`); the
-functoriality of `mapDomain` is `Filter.TendstoCofinite.mapDomain_id` and
-`Filter.TendstoCofinite.mapDomain_comp` in `TauCeti.Order.Filter.TendstoCofinite`.
+The two are transposes of each other for the pairing {name}`Finsupp.linearCombination`
+({forward}`Filter.TendstoCofinite.linearCombination_mapDomain`). Precomposition is functorial in
+$`f` ({forward}`Filter.TendstoCofinite.lcomapDomain_id`,
+{forward}`Filter.TendstoCofinite.lcomapDomain_comp`); the functoriality of
+{forward_lean (ns := Filter.TendstoCofinite)}`mapDomain` is
+{name}`Filter.TendstoCofinite.mapDomain_id` and {name}`Filter.TendstoCofinite.mapDomain_comp` in
+{module}`TauCeti.Order.Filter.TendstoCofinite`.
 -/
 
 public section
@@ -34,8 +40,8 @@ section lcomapDomain
 
 variable (f : α → β) [TendstoCofinite f]
 
-/-- Precomposition with a map `f` with finite fibres, as a linear map from finitely supported
-functions on `β` to finitely supported functions on `α`. -/
+/-- Precomposition with a map {lean}`f` with finite fibres, as a linear map from finitely supported
+functions on {lean}`β` to finitely supported functions on {lean}`α`. -/
 noncomputable def lcomapDomain : (β →₀ M) →ₗ[R] α →₀ M where
   toFun c := Finsupp.ofSupportFinite (c ∘ f) <| by
     rw [Function.support_comp_eq_preimage]
@@ -49,7 +55,7 @@ noncomputable def lcomapDomain : (β →₀ M) →ₗ[R] α →₀ M where
 
 variable {M}
 
-/-- The pullback of `c` along `f` takes the value `c (f a)` at `a`. -/
+/-- The pullback of {lean}`c` along {lean}`f` takes the value {lean}`c (f a)` at {lean}`a`. -/
 @[simp]
 theorem lcomapDomain_apply (c : β →₀ M) (a : α) : lcomapDomain R M f c a = c (f a) := by
   simp [lcomapDomain]
@@ -60,7 +66,7 @@ theorem lcomapDomain_id : lcomapDomain R M (_root_.id : α → α) = LinearMap.i
   ext c a
   simp
 
-/-- Pulling back along `g ∘ f` is pulling back along `g`, then along `f`. -/
+/-- Pulling back along $`g \circ f` is pulling back along {lean}`g`, then along {lean}`f`. -/
 theorem lcomapDomain_comp (g : β → γ) [TendstoCofinite g] :
     lcomapDomain R M (g ∘ f) = lcomapDomain R M f ∘ₗ lcomapDomain R M g := by
   ext c a
@@ -73,7 +79,7 @@ section mapDomain
 variable {R M}
 
 variable (R M) in
-/-- `Filter.TendstoCofinite.mapDomain`, the sum over the fibres of a map with finite fibres,
+/-- {name}`Filter.TendstoCofinite.mapDomain`, the sum over the fibres of a map with finite fibres,
 as a linear map. -/
 noncomputable def lmapDomain (f : α → β) [TendstoCofinite f] : (α → M) →ₗ[R] β → M where
   toFun := mapDomain f
@@ -85,8 +91,9 @@ theorem lmapDomain_apply (f : α → β) [TendstoCofinite f] (v : α → M) :
     lmapDomain R M f v = mapDomain f v := by
   rfl
 
-/-- Summing over the fibres of `f` is the transpose of precomposition with `f`: pairing the
-pushforward of `v` with a finitely supported `c` is pairing `v` with `c ∘ f`. -/
+/-- Summing over the fibres of {lean}`f` is the transpose of precomposition with {lean}`f`: pairing
+the pushforward of {lean}`v` with a finitely supported {lean}`c` is pairing {lean}`v` with
+$`c \circ f`. -/
 theorem linearCombination_mapDomain (f : α → β) [TendstoCofinite f] (v : α → M) (c : β →₀ R) :
     Finsupp.linearCombination R (mapDomain f v) c =
       Finsupp.linearCombination R v (lcomapDomain R R f c) := by

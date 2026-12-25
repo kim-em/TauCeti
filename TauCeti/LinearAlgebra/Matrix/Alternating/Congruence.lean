@@ -12,24 +12,28 @@ import Mathlib.Algebra.Module.BigOperators
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-forms under a linear change of generators
 
-Let `ν` be anticommuting elements of square zero in an algebra, such as the generators of an
-exterior algebra, and let `μₖ = ∑ᵢ Bᵢₖ νᵢ` for a matrix `B`, square or not. The two-form with
-alternating coefficient matrix `M` in the `μₖ` is the two-form with coefficient matrix `B M Bᵀ` in
-the `νᵢ`: a linear change of generators acts on coefficient matrices of two-forms by congruence.
-This is how the Pfaffian transforms under congruence, in
-`TauCeti.LinearAlgebra.Matrix.Pfaffian.Congruence`.
+Let $`\nu` be anticommuting elements of square zero in an algebra, such as the generators of an
+exterior algebra, and let $`\mu_k = \sum_i B_{ik} \nu_i` for a matrix $`B`, square or not. The two-form with
+alternating coefficient matrix $`M` in the $`\mu_k` is the two-form with coefficient matrix
+$`B M B^T` in the $`\nu_i`: a linear change of generators acts on coefficient matrices of two-forms
+by congruence. This is how the Pfaffian transforms under congruence, in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Pfaffian.Congruence`.
 
 ## Main results
 
-* `Matrix.sum_apply_smul_mul_eq_sum_lt_sub_transpose`: a two-form given by an arbitrary coefficient
-  matrix `C` over all pairs has the coefficients `C - Cᵀ` over the increasing pairs.
-* `Matrix.sum_sub_transpose_apply_smul_mul`: replacing `C` by `C - Cᵀ` doubles the two-form.
-* `Matrix.sum_lt_mul_mul_transpose_apply_smul_mul`: a linear change of anticommuting generators
-  transforms the coefficient matrix of a two-form by congruence.
+* {forward}`Matrix.sum_apply_smul_mul_eq_sum_lt_sub_transpose`: a two-form given by an arbitrary
+  coefficient matrix $`C` over all pairs has the coefficients $`C - C^T` over the increasing pairs.
+* {forward}`Matrix.sum_sub_transpose_apply_smul_mul`: replacing $`C` by $`C - C^T` doubles the
+  two-form.
+* {forward}`Matrix.sum_lt_mul_mul_transpose_apply_smul_mul`: a linear change of anticommuting
+  generators transforms the coefficient matrix of a two-form by congruence.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace Matrix
 
 variable {α β R : Type*} [CommRing R]
 
-/-- Let `ν` be anticommuting elements of square zero in an `R`-algebra. The two-form
-`∑ i j, C i j • (ν i * ν j)` over all pairs of indices, for an arbitrary square matrix `C`, is the
-two-form over the pairs `i < j` with the antisymmetrized coefficients `C - Cᵀ`. -/
+/-- Let {lean}`ν` be anticommuting elements of square zero in an {lean}`R`-algebra. The two-form
+{lean}`∑ i, ∑ j, C i j • (ν i * ν j)` over all pairs of indices, for an arbitrary square matrix {lean}`C`, is
+the two-form over the pairs $`i < j` with the antisymmetrized coefficients $`C - C^T`. -/
 theorem sum_apply_smul_mul_eq_sum_lt_sub_transpose [Fintype β] [LinearOrder β] {A : Type*} [Ring A]
     [Algebra R A] (C : Matrix β β R) {ν : β → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) :
@@ -53,8 +57,8 @@ theorem sum_apply_smul_mul_eq_sum_lt_sub_transpose [Fintype β] [LinearOrder β]
   rw [Prod.fst_swap, Prod.snd_swap, eq_neg_of_add_eq_zero_left (hν p.2 p.1), smul_neg,
     ← sub_eq_add_neg, ← sub_smul, Matrix.sub_apply, Matrix.transpose_apply]
 
-/-- Let `ν` be anticommuting elements of an `R`-algebra. Antisymmetrizing the coefficient matrix of
-the two-form `∑ i j, C i j • (ν i * ν j)` doubles it. -/
+/-- Let {lean}`ν` be anticommuting elements of an {lean}`R`-algebra. Antisymmetrizing the
+coefficient matrix of the two-form {lean}`∑ i, ∑ j, C i j • (ν i * ν j)` doubles it. -/
 theorem sum_sub_transpose_apply_smul_mul [Fintype β] {A : Type*} [Ring A] [Algebra R A]
     (C : Matrix β β R) {ν : β → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0) :
     ∑ p : β × β, (C - Cᵀ) p.1 p.2 • (ν p.1 * ν p.2) =
@@ -67,10 +71,11 @@ theorem sum_sub_transpose_apply_smul_mul [Fintype β] {A : Type*} [Ring A] [Alge
       eq_neg_of_add_eq_zero_left (hν p.2 p.1), smul_neg]
   simp only [Matrix.sub_apply, sub_smul, sum_sub_distrib, h, sub_neg_eq_add, two_smul]
 
-/-- **Two-forms under a linear change of generators.** Let `ν` be anticommuting elements of
-square zero in an `R`-algebra, such as the generators of an exterior algebra. The two-form with
-alternating coefficient matrix `M` in the combinations `μₖ = ∑ᵢ Bᵢₖ νᵢ` is the two-form with
-coefficient matrix `B * M * Bᵀ` in the `νᵢ`. The matrix `B` need not be square. -/
+/-- *Two-forms under a linear change of generators.* Let {lean}`ν` be anticommuting elements of
+square zero in an {lean}`R`-algebra, such as the generators of an exterior algebra. The two-form
+with alternating coefficient matrix {lean}`M` in the combinations $`\mu_k = \sum_i B_{ik} \nu_i` is the two-form
+with coefficient matrix $`B \cdot M \cdot B^T` in the $`\nu_i`. The matrix {lean}`B` need not be
+square. -/
 theorem sum_lt_mul_mul_transpose_apply_smul_mul [Fintype α] [LinearOrder α] [Fintype β]
     [LinearOrder β] {A : Type*} [Ring A] [Algebra R A] (B : Matrix β α R) (M : Matrix α α R)
     (hM : Mᵀ = -M) (hM₀ : ∀ i, M i i = 0) {ν : β → A}

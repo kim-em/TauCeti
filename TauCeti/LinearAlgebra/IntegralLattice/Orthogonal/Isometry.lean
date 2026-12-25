@@ -11,26 +11,30 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.Rationalization
 public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric orthogonal splitting of integral lattices
 
-Orthogonally complementary submodules of an integral carrier give a decomposition of the
-entire lattice, including its rational ambient form. Each summand is realized by rationalizing
-the restricted integral form with `IntegralLattice.ofIntegralForm`; it need not span the
-original ambient space. The resulting isometry sends unit pure tensors to the sum of their
+Orthogonally complementary submodules of an integral carrier give a decomposition of the entire
+lattice, including its rational ambient form. Each summand is realized by rationalizing the
+restricted integral form with
+{name (full := TauCeti.IntegralLattice.ofIntegralForm)}`IntegralLattice.ofIntegralForm`; it need not
+span the original ambient space. The resulting isometry sends unit pure tensors to the sum of their
 underlying vectors, so the decomposition identifies the actual integral carriers.
 
 A submodule whose restricted pairing is bijective is complementary to its orthogonal
 complement. Combining this with the isometry construction gives the unimodular splitting
 theorem without assuming nondegeneracy of the whole lattice, and shows that the orthogonal
 complement of a unimodular summand in a unimodular lattice is again unimodular
-(`TauCeti.IntegralLattice.isUnimodular_restrict_orthogonal_of_bijective`).
+({forward}`TauCeti.IntegralLattice.isUnimodular_restrict_orthogonal_of_bijective`).
 
 Finally, an isometry of integral lattices carries orthogonal complements of sublattices to
-orthogonal complements of their images (`TauCeti.IntegralLattice.Isometry.map_orthogonal`).
+orthogonal complements of their images ({forward}`TauCeti.IntegralLattice.Isometry.map_orthogonal`).
 
-The mathematical source is O. T. O'Meara, *Introduction to Quadratic Forms*, §82.
+The mathematical source is O. T. O'Meara, _Introduction to Quadratic Forms_, §82.
 -/
 
 public section
@@ -188,8 +192,8 @@ theorem orthogonalSplittingIsometry_symm_apply_smul_add_smul (S : Submodule ℤ 
   L.orthogonalSumIsometryOfIsCompl_symm_apply_smul_add_smul S _ _ _ q r s t
 
 omit T in
-/-- When `L` is unimodular and `S` has perfect restricted integral pairing, the restriction of
-`L` to `S^⊥` is unimodular. -/
+/-- When {lean}`L` is unimodular and {lean}`S` has perfect restricted integral pairing, the
+restriction of {lean}`L` to $`S^\perp` is unimodular. -/
 theorem isUnimodular_restrict_orthogonal_of_bijective
     (h : Function.Bijective (L.integralForm.restrict S)) (hL : L.IsUnimodular) :
     (L.restrict (L.integralForm.orthogonal S)).IsUnimodular := by

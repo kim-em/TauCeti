@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Range
 
+set_option doc.verso true
+
 /-!
 # Extending intertwiners from images
 
@@ -22,9 +24,9 @@ namespace LinearMap
 variable {R V W : Type*} [Semiring R] [AddCommMonoid V] [Module R V] [AddCommGroup W] [Module R W]
   {f : Module.End R V} {g : Module.End R W}
 
-/-- Given a retraction onto the image of `f` and a section of `g` onto its image, a linear
-map between the images intertwining the restricted operators extends to a linear map
-intertwining `f` and `g`. -/
+/-- Given a retraction onto the image of {lean}`f` and a section of {lean}`g` onto its image, a
+linear map between the images intertwining the restricted operators extends to a linear map
+intertwining {lean}`f` and {lean}`g`. -/
 theorem exists_intertwiner_extension
     (p : V →ₗ[R] f.range) (hp : p ∘ₗ f.range.subtype = LinearMap.id)
     (s : g.range →ₗ[R] W) (hs : g.rangeRestrict ∘ₗ s = LinearMap.id)

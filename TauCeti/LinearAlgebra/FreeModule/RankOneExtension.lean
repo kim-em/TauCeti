@@ -11,26 +11,30 @@ import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a submodule across a saturated step of rank one
 
-Let `R` be a principal ideal domain and `N ≤ N'` submodules of an `R`-module, with `N'` finitely
-generated. Suppose `N` is saturated in `N'` (a nonzero multiple `c • z` of `z ∈ N'` lies in `N`
-only if `z` does) and `finrank R N' = finrank R N + 1`. Then `N' ⧸ N` is torsion-free of rank one,
-hence free on a single generator, and any lift `y` of that generator extends `N` to `N'`: no
-nonzero multiple of `y` lies in `N`, and `N'` is spanned by `N` and `y`. The lift matters only
-modulo `N`, so every translate `y'` of `y` by `N` extends `N` as well.
+Let $`R` be a principal ideal domain and $`N \le N'` submodules of an $`R`-module, with $`N'`
+finitely generated. Suppose $`N` is saturated in $`N'` (a nonzero multiple $`c \cdot z` of
+$`z \in N'` lies in $`N` only if $`z` does) and
+$`\operatorname{finrank}(R, N') = \operatorname{finrank}(R, N) + 1`. Then $`N' / N` is torsion-free
+of rank one, hence free on a single generator, and any lift $`y` of that generator extends $`N` to
+$`N'`: no nonzero multiple of $`y` lies in $`N`, and $`N'` is spanned by $`N` and $`y`. The lift
+matters only modulo $`N`, so every translate $`y'` of $`y` by $`N` extends $`N` as well.
 
-The two extension clauses are the hypotheses of `Module.Basis.mkFinSnocOfLE`, so a basis of `N`
-extends to a basis of `N'` by any such `y'`. This is the inductive step in building a basis
-adapted to a saturated flag, as in Cassels, *An Introduction to the Geometry of Numbers*,
-Chapter I, Theorem I.
+The two extension clauses are the hypotheses of {name}`Module.Basis.mkFinSnocOfLE`, so a basis of
+$`N` extends to a basis of $`N'` by any such $`y'`. This is the inductive step in building a basis
+adapted to a saturated flag, as in Cassels, _An Introduction to the Geometry of Numbers_, Chapter I,
+Theorem I.
 
 ## Main results
 
-* `Submodule.exists_extending_of_finrank_eq_add_one`: across a saturated step of rank one, some
-  `y ∈ N'` extends `N` to `N'`, and so does every translate of `y` by `N`.
+* {forward}`Submodule.exists_extending_of_finrank_eq_add_one`: across a saturated step of rank one,
+  some $`y \in N'` extends $`N` to $`N'`, and so does every translate of $`y` by $`N`.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace Submodule
 variable {R M : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [AddCommGroup M]
   [Module R M]
 
-/-- Across a saturated step of rank one, `N ≤ N'` with `finrank R N' = finrank R N + 1`, some
-`y ∈ N'` extends `N` to `N'`, and so does every translate of `y` by an element of `N`. The two
-extension clauses are the hypotheses of `Module.Basis.mkFinSnocOfLE`. -/
+/-- Across a saturated step of rank one, $`N \le N'` with {lean}`finrank R N' = finrank R N + 1`,
+some $`y \in N'` extends {lean}`N` to {lean}`N'`, and so does every translate of $`y` by an element
+of {lean}`N`. The two extension clauses are the hypotheses of {name}`Module.Basis.mkFinSnocOfLE`. -/
 theorem exists_extending_of_finrank_eq_add_one {N N' : Submodule R M} (hle : N ≤ N')
     [Module.Finite R N'] (hsat : ∀ c : R, c ≠ 0 → ∀ z ∈ N', c • z ∈ N → z ∈ N)
     (hrank : finrank R N' = finrank R N + 1) :

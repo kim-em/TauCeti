@@ -7,23 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence from a family of separating linear forms
 
-A family `v` is linearly independent when there are linear forms `f i` with `f i (v i) ≠ 0` and
-`f i (v j) = 0` for `i ≠ j` whenever `¬ κ j < κ i` for a ranking `κ` into a preorder, over a ring
-without zero divisors (`LinearIndependent.of_dual_eq_zero_of_not_lt`). Specializing to a constant
-ranking gives the diagonal criterion `LinearIndependent.of_pairwise_dual_eq_zero_ne_zero`, which
-relaxes the normalization `f i (v i) = 1` of Mathlib's
-`LinearIndependent.of_pairwise_dual_eq_zero_one`.
+A family $`v` is linearly independent when there are linear forms $`f(i)` with $`f(i)(v(i)) \ne 0`
+and $`f(i)(v(j)) = 0` for $`i \ne j` whenever $`\neg \kappa j < \kappa i` for a ranking $`\kappa`
+into a preorder, over a ring without zero divisors
+({forward}`LinearIndependent.of_dual_eq_zero_of_not_lt`). Specializing to a constant ranking gives
+the diagonal criterion {forward}`LinearIndependent.of_pairwise_dual_eq_zero_ne_zero`, which relaxes
+the normalization $`f(i)(v(i)) = 1` of Mathlib's
+{name}`LinearIndependent.of_pairwise_dual_eq_zero_one`.
 
 ## Main results
 
-* `LinearIndependent.of_dual_eq_zero_of_not_lt`: linear independence from linear forms nonzero on
-  the diagonal and vanishing whenever `i ≠ j` and `¬ κ j < κ i` for a ranking `κ` into a preorder.
-* `LinearIndependent.of_pairwise_dual_eq_zero_ne_zero`: the diagonal specialization for pairwise
-  vanishing linear forms.
+* {forward}`LinearIndependent.of_dual_eq_zero_of_not_lt`: linear independence from linear forms
+  nonzero on the diagonal and vanishing whenever $`i \ne j` and $`\neg \kappa j < \kappa i` for a
+  ranking $`\kappa` into a preorder.
+* {forward}`LinearIndependent.of_pairwise_dual_eq_zero_ne_zero`: the diagonal specialization for
+  pairwise vanishing linear forms.
 -/
 
 public section
@@ -32,9 +37,10 @@ open Module
 
 variable {ι R M : Type*} [Ring R] [NoZeroDivisors R] [AddCommGroup M] [Module R M]
 
-/-- If `v : ι → M` is a family of vectors, `f : ι → Dual R M` is a family of linear forms, and
-`κ : ι → α` ranks the indices in a preorder such that `f i (v i) ≠ 0` and `f i (v j) = 0`
-whenever `i ≠ j` and `¬ κ j < κ i`, then `v` is linearly independent. -/
+/-- If $`v : \iota \to M` is a family of vectors, {lean}`f : ι → Dual R M` is a family of linear
+forms, and $`\kappa : \iota \to \alpha` ranks the indices in a preorder such that
+$`f(i)(v(i)) \ne 0` and $`f(i)(v(j)) = 0` whenever $`i \ne j` and $`\neg \kappa j < \kappa i`, then
+{lean}`v` is linearly independent. -/
 theorem LinearIndependent.of_dual_eq_zero_of_not_lt {α : Type*} [Preorder α]
     (v : ι → M) (f : ι → Dual R M) (κ : ι → α)
     (h₀ : ∀ i j, i ≠ j → ¬ κ j < κ i → f i (v j) = 0)
@@ -59,9 +65,9 @@ theorem LinearIndependent.of_dual_eq_zero_of_not_lt {α : Type*} [Preorder α]
       have hnotlt : ¬ κ j < κ i := fun hlt ↦ hlt.not_ge (himin hjt hlt.le)
       rw [map_smul, h₀ i j hji.symm hnotlt, smul_zero]
 
-/-- If `v : ι → M` is a family of vectors and there exists a family of linear forms
-`f : ι → Dual R M` such that `f i (v j)` is `0` for `i ≠ j` and nonzero for `i = j`, then `v` is
-linearly independent. -/
+/-- If $`v : \iota \to M` is a family of vectors and there exists a family of linear forms
+{lean}`f : ι → Dual R M` such that $`f(i)(v(j))` is $`0` for $`i \ne j` and nonzero for $`i = j`,
+then {lean}`v` is linearly independent. -/
 theorem LinearIndependent.of_pairwise_dual_eq_zero_ne_zero (v : ι → M) (f : ι → Dual R M)
     (h₀ : Pairwise fun i j ↦ f i (v j) = 0) (h₁ : ∀ i, f i (v i) ≠ 0) :
     LinearIndependent R v :=

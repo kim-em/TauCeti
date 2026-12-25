@@ -9,52 +9,60 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram-matrix lattices on the standard rational coordinate space
 
-An integral symmetric matrix `G` indexed by a finite type `ι` presents an integral lattice on
-`ι → ℚ`, namely `ofGramMatrix (Pi.basisFun ℚ ι) G hG`, whose carrier is the standard integral
-lattice `ι → ℤ`
-and whose form is `⟨x, y⟩ = ∑ᵢⱼ xᵢ Gᵢⱼ yⱼ`.  This is how a Cartan matrix presents a root lattice,
-the standard coordinate vectors playing the role of the simple roots.
+An integral symmetric matrix $`G` indexed by a finite type $`\iota` presents an integral lattice on
+$`\iota \to \mathbb{Q}`, namely {name}`TauCeti.IntegralLattice.ofGramMatrix` applied to the standard
+basis {name}`Pi.basisFun` of $`\iota \to \mathbb{Q}` (over ℚ, indexed by ι), $`G` and the symmetry
+proof hG, whose carrier is the standard integral lattice $`\iota \to \mathbb{Z}` and whose form is
+$`\langle x, y \rangle = \sum_{i, j} x_i G_{ij} y_j`. This is how a Cartan matrix presents a root
+lattice, the standard coordinate vectors playing the role of the simple roots.
 
 This file expands the form, the carrier and the dual carrier of such a lattice in coordinates.  The
-dual carrier is described by the row combinations of `G`: a vector is dual-integral exactly when
-`G *ᵥ x` is an integer vector, which is what makes the discriminant group of a lattice given by a
+dual carrier is described by the row combinations of $`G`: a vector is dual-integral exactly when
+$`G x` is an integer vector, which is what makes the discriminant group of a lattice given by a
 Cartan matrix computable from that matrix alone.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_apply`: the form in coordinates.
-* `TauCeti.IntegralLattice.norm_ofGramMatrix_basisFun_intCast`: the rational norm of an integer
-  vector is its integral Gram-matrix norm.
-* `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_intCast`: the rational form of two integer
-  vectors is their integral Gram-matrix form.
-* `TauCeti.IntegralLattice.ofGramMatrixBasisFunEquiv`: the identification of `ι → ℤ` with the
-  lattice.
-* `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_right`: pairing against a standard
-  coordinate vector is the corresponding row combination of `G`.
-* `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_basisFun`: the Gram matrix of the standard
-  coordinate basis is `G`.
-* `TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_carrier_iff`: the carrier is `ℤⁿ`.
-* `TauCeti.IntegralLattice.eq_ofGramMatrix_basisFun`: a lattice with carrier `ℤⁿ` whose form pairs
-  the standard coordinate vectors by `G` is the lattice presented by `G`.
-* `TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_iff`: the dual carrier consists of
-  the vectors whose row combinations against `G` are integers.
-* `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_of_sum_eq_ite` and
-  `TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_sum_eq_ite`: if the row
-  combinations of `G` against a rational vector `x` are `δ_{i, i₀}`, then `y` pairs with `x` to
-  `y i₀` for every `y`, and `x` is dual-integral. The hypothesis holds for `x = c / d` when
-  `G c = d • e_{i₀}` over `ℤ` (`Matrix.sum_mul_div_eq_ite`).
-* `TauCeti.IntegralLattice.apply_eq_sum_mul_form_ofGramMatrix_basisFun_div` and
-  `TauCeti.IntegralLattice.intCast_mul_form_ofGramMatrix_basisFun_self`: if `G M = d • 1` over
-  `ℤ`, a vector is recovered from its pairings `w` with the coordinate vectors as `M w / d`, and
-  `d` times its norm is the value of the integral quadratic form `M` on `w`. For a Cartan matrix
-  this computes in the weight lattice with an integral multiple of the inverse Cartan matrix.
-* `TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one` and
-  `TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_of_mul_eq_smul_one`: if `G M = d • 1` over
-  `ℤ` with `d ≠ 0`, the columns of `M / d` are the dual basis vectors.
+* {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_apply`: the form in coordinates.
+* {forward}`TauCeti.IntegralLattice.norm_ofGramMatrix_basisFun_intCast`: the rational norm of an
+  integer vector is its integral Gram-matrix norm.
+* {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_intCast`: the rational form of two
+  integer vectors is their integral Gram-matrix form.
+* {forward}`TauCeti.IntegralLattice.ofGramMatrixBasisFunEquiv`: the identification of
+  $`\iota \to \mathbb{Z}` with the lattice.
+* {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_right`: pairing against a standard
+  coordinate vector is the corresponding row combination of $`G`.
+* {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_basisFun`: the Gram matrix of the
+  standard coordinate basis is $`G`.
+* {forward}`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_carrier_iff`: the carrier is
+  $`\mathbb{Z}^n`.
+* {forward}`TauCeti.IntegralLattice.eq_ofGramMatrix_basisFun`: a lattice with carrier
+  $`\mathbb{Z}^n` whose form pairs the standard coordinate vectors by $`G` is the lattice presented
+  by $`G`.
+* {forward}`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_iff`: the dual carrier
+  consists of the vectors whose row combinations against $`G` are integers.
+* {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_of_sum_eq_ite` and
+  {forward}`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_sum_eq_ite`: if the row
+  combinations of $`G` against a rational vector $`x` are $`\delta_{i, i_0}`, then $`y` pairs with
+  $`x` to $`y i_0` for every $`y`, and $`x` is dual-integral. The hypothesis holds for $`x = c / d`
+  when $`G c = d \cdot e_{i_0}` over $`\mathbb{Z}` ({forward}`Matrix.sum_mul_div_eq_ite`).
+* {forward}`TauCeti.IntegralLattice.apply_eq_sum_mul_form_ofGramMatrix_basisFun_div` and
+  {forward}`TauCeti.IntegralLattice.intCast_mul_form_ofGramMatrix_basisFun_self`: if
+  $`G M = d \cdot 1` over $`\mathbb{Z}`, a vector is recovered from its pairings $`w` with the
+  coordinate vectors as $`M w / d`, and $`d` times its norm is the value of the integral quadratic
+  form $`M` on $`w`. For a Cartan matrix this computes in the weight lattice with an integral
+  multiple of the inverse Cartan matrix.
+* {forward}`TauCeti.IntegralLattice.mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one` and
+  {forward}`TauCeti.IntegralLattice.form_ofGramMatrix_basisFun_of_mul_eq_smul_one`: if
+  $`G M = d \cdot 1` over $`\mathbb{Z}` with $`d \ne 0`, the columns of $`M / d` are the dual basis
+  vectors.
 -/
 
 public section
@@ -65,8 +73,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι ι ℤ) (c : 
   (hd : d ≠ 0) (i₀ : ι)
 include hd
 
-/-- If `G c = d • e_{i₀}` over `ℤ`, the rational vector `c / d` has row combinations
-`δ_{i, i₀}` against `G`. -/
+/-- If $`G c = d \cdot e_{i_0}` over $`\mathbb{Z}`, the rational vector $`c / d` has row
+combinations $`\delta_{i, i_0}` against {lean}`G`. -/
 theorem sum_mul_div_eq_ite (h : ∀ i, ∑ j, G i j * c j = if i = i₀ then d else 0) (i : ι) :
     ∑ j, ((G i j : ℤ) : ℚ) * ((c j : ℚ) / d) = if i = i₀ then 1 else 0 := by
   have hcast := congrArg (fun z : ℤ => (z : ℚ)) (h i)
@@ -79,8 +87,8 @@ theorem sum_mul_div_eq_ite (h : ∀ i, ∑ j, G i j * c j = if i = i₀ then d e
   rw [hsum, hcast]
   split_ifs <;> simp [hd']
 
-/-- If `G M = d • 1` over `ℤ` with `d ≠ 0`, the rational `i`-th column of `M / d` has row
-combinations `δ_{k, i}` against `G`. -/
+/-- If $`G M = d \cdot 1` over $`\mathbb{Z}` with $`d \ne 0`, the rational {lean}`i`-th column of
+$`M / d` has row combinations $`\delta_{k, i}` against {lean}`G`. -/
 theorem sum_mul_apply_div_eq_ite_of_mul_eq_smul_one {M : Matrix ι ι ℤ} (hM : G * M = d • 1)
     (i k : ι) : ∑ j, ((G k j : ℤ) : ℚ) * ((M j i : ℚ) / d) = if k = i then 1 else 0 :=
   sum_mul_div_eq_ite G (fun j ↦ M j i) d hd i
@@ -98,7 +106,8 @@ section StandardCoordinates
 
 variable {ι : Type*} [Fintype ι] (G : Matrix ι ι ℤ) (hG : G.IsSymm)
 
-/-- The form of the lattice presented by `G` on `ι → ℚ`, expanded in coordinates. -/
+/-- The form of the lattice presented by {lean}`G` on $`\iota \to \mathbb{Q}`, expanded in
+coordinates. -/
 theorem form_ofGramMatrix_basisFun_apply (x y : ι → ℚ) :
     (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form x y =
       ∑ i, x i * ∑ j, ((G i j : ℤ) : ℚ) * y j := by
@@ -146,8 +155,8 @@ theorem coe_ofGramMatrixBasisFunEquiv_apply (v : ι → ℤ) :
   funext j
   simp [ofGramMatrixBasisFunEquiv, Module.Basis.equivFun_symm_apply, Pi.single_apply]
 
-/-- Pairing an arbitrary vector against the `i`-th standard coordinate vector collapses the double
-sum to the `i`-th row combination of the Gram matrix. -/
+/-- Pairing an arbitrary vector against the {lean}`i`-th standard coordinate vector collapses the
+double sum to the {lean}`i`-th row combination of the Gram matrix. -/
 theorem form_ofGramMatrix_basisFun_right (x : ι → ℚ) (i : ι) :
     (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form x (Pi.basisFun ℚ ι i) =
       ∑ j, ((G i j : ℤ) : ℚ) * x j := by
@@ -189,9 +198,10 @@ theorem mem_ofGramMatrix_basisFun_carrier_iff (x : ι → ℚ) :
   rw [ofGramMatrix_carrier, Module.Basis.mem_span_iff_repr_mem]
   simp [Pi.basisFun_repr]
 
-/-- **Characterization of a standard-coordinate Gram-matrix lattice**: an integral lattice on
-`ι → ℚ` whose carrier is the standard integral lattice `ι → ℤ`, and whose form pairs the standard
-coordinate vectors by the entries of `G`, is the lattice presented by `G`. -/
+/-- *Characterization of a standard-coordinate Gram-matrix lattice*: an integral lattice on
+$`\iota \to \mathbb{Q}` whose carrier is the standard integral lattice $`\iota \to \mathbb{Z}`, and
+whose form pairs the standard coordinate vectors by the entries of {lean}`G`, is the lattice
+presented by {lean}`G`. -/
 theorem eq_ofGramMatrix_basisFun [DecidableEq ι] {L : IntegralLattice (ι → ℚ)}
     (hcarrier : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ z : ℤ, (z : ℚ) = x i)
     (hform : ∀ i j, L.form (Pi.single i 1) (Pi.single j 1) = ((G i j : ℤ) : ℚ)) :
@@ -236,16 +246,16 @@ variable [DecidableEq ι] (x : ι → ℚ) (i₀ : ι)
   (hx : ∀ i, ∑ j, ((G i j : ℤ) : ℚ) * x j = if i = i₀ then 1 else 0)
 include hx
 
-/-- If the row combinations of `G` against `x` are `δ_{i, i₀}`, then `x` is the dual vector of the
-`i₀`-th coordinate: `y` pairs with `x` to `y i₀`. -/
+/-- If the row combinations of {lean}`G` against {lean}`x` are $`\delta_{i, i_0}`, then {lean}`x` is
+the dual vector of the {lean}`i₀`-th coordinate: {lean}`y` pairs with {lean}`x` to {lean}`y i₀`. -/
 theorem form_ofGramMatrix_basisFun_of_sum_eq_ite (y : ι → ℚ) :
     (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form y x = y i₀ := by
   rw [form_ofGramMatrix_basisFun_apply]
   simp_rw [hx]
   simp
 
-/-- If the row combinations of `G` against `x` are `δ_{i, i₀}`, then `x` lies in the dual of the
-Gram-matrix lattice. -/
+/-- If the row combinations of {lean}`G` against {lean}`x` are $`\delta_{i, i_0}`, then {lean}`x`
+lies in the dual of the Gram-matrix lattice. -/
 theorem mem_ofGramMatrix_basisFun_dualCarrier_of_sum_eq_ite :
     x ∈ (ofGramMatrix (Pi.basisFun ℚ ι) G hG).dualCarrier := by
   rw [mem_ofGramMatrix_basisFun_dualCarrier_iff]
@@ -260,8 +270,8 @@ section Inverse
 variable [DecidableEq ι] {M : Matrix ι ι ℤ} {d : ℤ} (hM : G * M = d • 1)
 include hM
 
-/-- If `G M = d • 1` over `ℤ` with `d ≠ 0`, a vector is recovered from its pairings with the
-standard coordinate vectors by applying `M / d`. -/
+/-- If $`G M = d \cdot 1` over $`\mathbb{Z}` with $`d \ne 0`, a vector is recovered from its
+pairings with the standard coordinate vectors by applying $`M / d`. -/
 theorem apply_eq_sum_mul_form_ofGramMatrix_basisFun_div (hd : d ≠ 0) (x : ι → ℚ) (j : ι) :
     x j = (∑ i, (M j i : ℚ) *
       (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form x (Pi.basisFun ℚ ι i)) / d := by
@@ -281,23 +291,23 @@ theorem apply_eq_sum_mul_form_ofGramMatrix_basisFun_div (hd : d ≠ 0) (x : ι �
     ite_true]
   field_simp
 
-/-- If `G M = d • 1` over `ℤ` with `d ≠ 0`, the `i`-th column of `M / d` lies in the dual of the
-Gram-matrix lattice. -/
+/-- If $`G M = d \cdot 1` over $`\mathbb{Z}` with $`d \ne 0`, the {lean}`i`-th column of $`M / d`
+lies in the dual of the Gram-matrix lattice. -/
 theorem mem_ofGramMatrix_basisFun_dualCarrier_of_mul_eq_smul_one (hd : d ≠ 0) (i : ι) :
     (fun j ↦ (M j i : ℚ) / d) ∈ (ofGramMatrix (Pi.basisFun ℚ ι) G hG).dualCarrier :=
   mem_ofGramMatrix_basisFun_dualCarrier_of_sum_eq_ite G hG _ i
     (Matrix.sum_mul_apply_div_eq_ite_of_mul_eq_smul_one G d hd hM i)
 
-/-- If `G M = d • 1` over `ℤ` with `d ≠ 0`, the `i`-th column of `M / d` is the dual vector of the
-`i`-th coordinate: `y` pairs with it to `y i`. -/
+/-- If $`G M = d \cdot 1` over $`\mathbb{Z}` with $`d \ne 0`, the {lean}`i`-th column of $`M / d` is
+the dual vector of the {lean}`i`-th coordinate: {lean}`y` pairs with it to {lean}`y i`. -/
 theorem form_ofGramMatrix_basisFun_of_mul_eq_smul_one (hd : d ≠ 0) (y : ι → ℚ) (i : ι) :
     (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form y (fun j ↦ (M j i : ℚ) / d) = y i :=
   form_ofGramMatrix_basisFun_of_sum_eq_ite G hG _ i
     (Matrix.sum_mul_apply_div_eq_ite_of_mul_eq_smul_one G d hd hM i) y
 
 open _root_.Matrix in
-/-- If `G M = d • 1` over `ℤ`, then `d` times the norm of a vector is the value of the
-quadratic form `M` on its pairings with the standard coordinate vectors. -/
+/-- If $`G M = d \cdot 1` over $`\mathbb{Z}`, then {lean}`d` times the norm of a vector is the value
+of the quadratic form {lean}`M` on its pairings with the standard coordinate vectors. -/
 theorem intCast_mul_form_ofGramMatrix_basisFun_self (x : ι → ℚ) :
     d * (ofGramMatrix (Pi.basisFun ℚ ι) G hG).form x x =
       ∑ i, (∑ j, (M i j : ℚ) *

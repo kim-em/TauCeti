@@ -16,51 +16,55 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import TauCeti.Algebra.Order.Group.Pointwise.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of a rank-one subgroup of `ℤ^m` in a box
+# Points of a rank-one subgroup of $`\mathbb{Z}^m` in a box
 
-A subgroup `H ≤ ℤ^m` of rank at most one is contained in `ℤ h` for a single vector `h`. A nonzero
-multiple `k h` with all coordinates of absolute value at most `R` has `|k| ≤ R`, since some
-coordinate of `h` has absolute value at least one. So `H` has at most `2R + 1` points in the box
-`‖s‖∞ ≤ R`.
+A subgroup $`H \le \mathbb{Z}^m` of rank at most one is contained in $`\mathbb{Z} h` for a single
+vector $`h`. A nonzero multiple $`k h` with all coordinates of absolute value at most $`R` has
+$`|k| \le R`, since some coordinate of $`h` has absolute value at least one. So $`H` has at most
+$`2R + 1` points in the box $`\|s\|\infty \le R`.
 
-By rank-nullity, a `ℤ`-linear map `φ` out of `ℤ^m` whose image has rank at least `m - 1` has a
-kernel of rank at most one. For `φ s = ∏ α_j ^ s_j` into the multiplicative group of a field,
-viewed additively, the rank of the image is the multiplicative rank of `α₁, …, α_m`. So when the
-`α_j` generate a group of rank at least `m - 1`, at most `2R + 1` exponent vectors in the box
-`‖s‖∞ ≤ R` satisfy `∏ α_j ^ s_j = 1`.
+By rank-nullity, a $`\mathbb{Z}`-linear map $`\varphi` out of $`\mathbb{Z}^m` whose image has rank
+at least $`m - 1` has a kernel of rank at most one. For $`\varphi(s) = \prod \alpha_j^{s_j}` into
+the multiplicative group of a field, viewed additively, the rank of the image is the multiplicative
+rank of $`\alpha_1, \ldots, \alpha_m`. So when the $`\alpha_j` generate a group of rank at least
+$`m - 1`, at most $`2R + 1` exponent vectors in the box $`\|s\|\infty \le R` satisfy
+$`\prod \alpha_j^{s_j} = 1`.
 
-Two points of a set `S ⊆ ℤ^m` with the same image under `s ↦ ∏ α_j ^ s_j` differ by a vector of
-the kernel, a multiple `k h` of a single vector `h`. So if the differences of `S` lie in the box
-`‖s‖∞ ≤ R`, the points of a fibre of this map on `S`, and more generally of any map `g` whose
-fibres on `S` lie in its fibres, have distinct coordinates within `R` of each other in a direction
-where `h` does not vanish. Each fibre therefore has at most `R + 1` points, and
-`#S ≤ (R + 1) · #g(S)`. This is the count by which the multiplicative rank enters the subgroup
-obstruction of Waldschmidt's rank argument (Proposition 9.16): comparing differences rather than
-points saves a factor `2` over the box count `2R + 1`, which the obstruction with trivial torus
-part needs.
+Two points of a set $`S \subseteq \mathbb{Z}^m` with the same image under
+$`s \mapsto \prod \alpha_j^{s_j}` differ by a vector of the kernel, a multiple $`k h` of a single
+vector $`h`. So if the differences of $`S` lie in the box $`\|s\|\infty \le R`, the points of a
+fibre of this map on $`S`, and more generally of any map $`g` whose fibres on $`S` lie in its
+fibres, have distinct coordinates within $`R` of each other in a direction where $`h` does not
+vanish. Each fibre therefore has at most $`R + 1` points, and $`\#S \le (R + 1) \cdot \#g(S)`. This
+is the count by which the multiplicative rank enters the subgroup obstruction of Waldschmidt's rank
+argument (Proposition 9.16): comparing differences rather than points saves a factor $`2` over the
+box count $`2R + 1`, which the obstruction with trivial torus part needs.
 
 ## Main results
 
-* `Submodule.ncard_setOf_mem_abs_le_le_of_finrank_le_one`: a rank-at-most-one subgroup of `ℤ^m`
-  has at most `2R + 1` points in the box `‖s‖∞ ≤ R`.
-* `LinearMap.ncard_setOf_apply_eq_zero_abs_le_le`: a map out of `ℤ^m` with image of rank at
-  least `m - 1` vanishes at most at `2R + 1` points of the box `‖s‖∞ ≤ R`.
-* `LinearMap.ncard_le_ncard_image_mul_add_one`: a set `S ⊆ ℤ^m` whose differences lie in
-  the box `‖s‖∞ ≤ R` has at most `(R + 1) · #g(S)` elements, for every map `g` whose fibres on
-  `S` lie in the fibres of such a map.
-* `TauCeti.ncard_setOf_prod_zpow_eq_one_abs_le_le` and
-  `TauCeti.ncard_le_ncard_image_mul_add_one_of_prod_zpow`: the same two counts for
-  `s ↦ α₁ ^ s₁ ⋯ αₘ ^ sₘ`, when `α₁, …, αₘ` generate a subgroup of rank at least `m - 1` of a
-  commutative group.
-* `TauCeti.ncard_nsmul_le_ncard_image_mul_add_one_of_prod_zpow`: the second count for the
-  `k`-fold sumset `k • A` of a set `A` in the box `‖s‖∞ ≤ R`, the form in which it applies
-  to the columns `((S - S) ∩ V)[m + 1]` of Waldschmidt's rank argument.
+* {forward}`Submodule.ncard_setOf_mem_abs_le_le_of_finrank_le_one`: a rank-at-most-one subgroup of
+  $`\mathbb{Z}^m` has at most $`2R + 1` points in the box $`\|s\|\infty \le R`.
+* {forward}`LinearMap.ncard_setOf_apply_eq_zero_abs_le_le`: a map out of $`\mathbb{Z}^m` with image
+  of rank at least $`m - 1` vanishes at most at $`2R + 1` points of the box $`\|s\|\infty \le R`.
+* {forward}`LinearMap.ncard_le_ncard_image_mul_add_one`: a set $`S \subseteq \mathbb{Z}^m` whose
+  differences lie in the box $`\|s\|\infty \le R` has at most $`(R + 1) \cdot \#g(S)` elements, for
+  every map $`g` whose fibres on $`S` lie in the fibres of such a map.
+* {forward}`TauCeti.ncard_setOf_prod_zpow_eq_one_abs_le_le` and
+  {forward}`TauCeti.ncard_le_ncard_image_mul_add_one_of_prod_zpow`: the same two counts for
+  $`s \mapsto \alpha_1^{s_1} \cdots \alpha_m^{s_m}`, when $`\alpha_1, \ldots, \alpha_m` generate a
+  subgroup of rank at least $`m - 1` of a commutative group.
+* {forward}`TauCeti.ncard_nsmul_le_ncard_image_mul_add_one_of_prod_zpow`: the second count for the
+  $`k`-fold sumset $`k \cdot A` of a set $`A` in the box $`\|s\|\infty \le R`, the form in which it
+  applies to the columns $`((S - S) \cap V)[m + 1]` of Waldschmidt's rank argument.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.3, Proposition 9.16.
 -/
 
@@ -71,8 +75,8 @@ open scoped Pointwise
 
 namespace Submodule
 
-/-- A subgroup of `ℤ^m` of rank at most one has at most `2R + 1` points whose coordinates all
-have absolute value at most `R`. -/
+/-- A subgroup of $`\mathbb{Z}^m` of rank at most one has at most $`2R + 1` points whose coordinates
+all have absolute value at most {lean}`R`. -/
 theorem ncard_setOf_mem_abs_le_le_of_finrank_le_one {m : ℕ} {H : Submodule ℤ (Fin m → ℤ)}
     (hH : finrank ℤ H ≤ 1) (R : ℕ) :
     {s : Fin m → ℤ | s ∈ H ∧ ∀ i, |s i| ≤ R}.ncard ≤ 2 * R + 1 := by
@@ -102,9 +106,9 @@ namespace LinearMap
 
 variable {m : ℕ} {M : Type*} [AddCommGroup M]
 
-/-- A `ℤ`-linear map out of `ℤ^m` whose image has rank at least `m - 1` vanishes at no more than
-`2R + 1` points whose coordinates all have absolute value at most `R`: by rank-nullity, its kernel
-has rank at most one. -/
+/-- A $`\mathbb{Z}`-linear map out of $`\mathbb{Z}^m` whose image has rank at least $`m - 1`
+vanishes at no more than $`2R + 1` points whose coordinates all have absolute value at most
+{lean}`R`: by rank-nullity, its kernel has rank at most one. -/
 theorem ncard_setOf_apply_eq_zero_abs_le_le (φ : (Fin m → ℤ) →ₗ[ℤ] M)
     (hφ : m ≤ finrank ℤ (range φ) + 1) (R : ℕ) :
     {s : Fin m → ℤ | φ s = 0 ∧ ∀ i, |s i| ≤ R}.ncard ≤ 2 * R + 1 := by
@@ -112,12 +116,14 @@ theorem ncard_setOf_apply_eq_zero_abs_le_le (φ : (Fin m → ℤ) →ₗ[ℤ] M)
   rw [finrank_fin_fun] at h
   exact Submodule.ncard_setOf_mem_abs_le_le_of_finrank_le_one (H := ker φ) (by omega) R
 
-/-- Let `φ` be a `ℤ`-linear map out of `ℤ^m` whose image has rank at least `m - 1`, and let `g` be
-a map such that any two points of a set `S ⊆ ℤ^m` with the same image under `g` have the same image
-under `φ`. If the differences of `S` all have coordinates of absolute value at most `R`, each fibre
-of `g` on `S` has at most `R + 1` points, so `#S ≤ (R + 1) · #g(S)`: the kernel of `φ` lies on a
-line `ℤ h`, two points of a fibre differ by a multiple `k h`, and the coordinates of the points of a
-fibre in a direction where `h` does not vanish are distinct integers within `R` of each other. -/
+/-- Let {lean}`φ` be a $`\mathbb{Z}`-linear map out of $`\mathbb{Z}^m` whose image has rank at least
+$`m - 1`, and let {lean}`g` be a map such that any two points of a set $`S \subseteq \mathbb{Z}^m`
+with the same image under {lean}`g` have the same image under {lean}`φ`. If the differences of
+{lean}`S` all have coordinates of absolute value at most {lean}`R`, each fibre of {lean}`g` on
+{lean}`S` has at most $`R + 1` points, so $`\#S \le (R + 1) \cdot \#g(S)`: the kernel of {lean}`φ`
+lies on a line $`\mathbb{Z} h`, two points of a fibre differ by a multiple $`k h`, and the
+coordinates of the points of a fibre in a direction where $`h` does not vanish are distinct integers
+within {lean}`R` of each other. -/
 theorem ncard_le_ncard_image_mul_add_one (φ : (Fin m → ℤ) →ₗ[ℤ] M)
     (hφ : m ≤ finrank ℤ (range φ) + 1) {C : Type*} (g : (Fin m → ℤ) → C) {S : Set (Fin m → ℤ)}
     {R : ℕ} (hg : ∀ s ∈ S, ∀ t ∈ S, g s = g t → φ s = φ t)
@@ -169,9 +175,9 @@ namespace TauCeti
 
 variable {m : ℕ} {G : Type*} [CommGroup G]
 
-/-- If `α₁, …, αₘ` generate a subgroup of rank at least `m - 1` of a commutative group, then at
-most `2R + 1` exponent vectors `s` with all coordinates of absolute value at most `R` satisfy
-`α₁ ^ s₁ ⋯ αₘ ^ sₘ = 1`. -/
+/-- If $`\alpha_1, \ldots, \alpha_m` generate a subgroup of rank at least $`m - 1` of a commutative
+group, then at most $`2R + 1` exponent vectors $`s` with all coordinates of absolute value at most
+{lean}`R` satisfy $`\alpha_1^{s_1} \cdots \alpha_m^{s_m} = 1`. -/
 theorem ncard_setOf_prod_zpow_eq_one_abs_le_le (α : Fin m → G)
     (hα : m ≤ finrank ℤ (Submodule.span ℤ (range fun j ↦ Additive.ofMul (α j))) + 1) (R : ℕ) :
     {s : Fin m → ℤ | ∏ j, α j ^ s j = 1 ∧ ∀ i, |s i| ≤ R}.ncard ≤ 2 * R + 1 := by
@@ -181,12 +187,13 @@ theorem ncard_setOf_prod_zpow_eq_one_abs_le_le (α : Fin m → G)
   simpa only [Fintype.linearCombination_apply, ← ofMul_zpow, ← ofMul_prod, ofMul_eq_zero]
     using h
 
-/-- Let `α₁, …, αₘ` generate a subgroup of rank at least `m - 1` of a commutative group, and let
-`g` be a map such that any two points of a set `S ⊆ ℤ^m` with the same image under `g` have the
-same image under `s ↦ α₁ ^ s₁ ⋯ αₘ ^ sₘ`. If the differences of `S` all have coordinates of
-absolute value at most `R`, then `S` has at most `(R + 1) · #g(S)` elements. This is the subgroup
-obstruction's count in Waldschmidt's rank argument, for `g` the quotient map of an obstruction
-subgroup with trivial torus part. -/
+/-- Let $`\alpha_1, \ldots, \alpha_m` generate a subgroup of rank at least $`m - 1` of a commutative
+group, and let {lean}`g` be a map such that any two points of a set $`S \subseteq \mathbb{Z}^m` with
+the same image under {lean}`g` have the same image under
+$`s \mapsto \alpha_1^{s_1} \cdots \alpha_m^{s_m}`. If the differences of {lean}`S` all have
+coordinates of absolute value at most {lean}`R`, then {lean}`S` has at most $`(R + 1) \cdot \#g(S)`
+elements. This is the subgroup obstruction's count in Waldschmidt's rank argument, for {lean}`g` the
+quotient map of an obstruction subgroup with trivial torus part. -/
 theorem ncard_le_ncard_image_mul_add_one_of_prod_zpow {C : Type*} (α : Fin m → G)
     (hα : m ≤ finrank ℤ (Submodule.span ℤ (range fun j ↦ Additive.ofMul (α j))) + 1)
     (g : (Fin m → ℤ) → C) {S : Set (Fin m → ℤ)} {R : ℕ}
@@ -199,11 +206,13 @@ theorem ncard_le_ncard_image_mul_add_one_of_prod_zpow {C : Type*} (α : Fin m �
       simp only [Fintype.linearCombination_apply, ← ofMul_zpow, ← ofMul_prod, hg s hs t ht hst])
     hR
 
-/-- Let `α₁, …, αₘ` generate a subgroup of rank at least `m - 1` of a commutative group, and let
-`g` be a map such that any two points of the `k`-fold sumset `k • A` with the same image under `g`
-have the same image under `s ↦ α₁ ^ s₁ ⋯ αₘ ^ sₘ`. If every point of `A ⊆ ℤ^m` has coordinates of
-absolute value at most `R`, then `k • A` has at most `(2kR + 1) · #g(k • A)` points.
-In Waldschmidt's rank argument, `A = (S - S) ∩ V` and `k = m + 1`. -/
+/-- Let $`\alpha_1, \ldots, \alpha_m` generate a subgroup of rank at least $`m - 1` of a commutative
+group, and let {lean}`g` be a map such that any two points of the {lean}`k`-fold sumset $`k \cdot A`
+with the same image under {lean}`g` have the same image under
+$`s \mapsto \alpha_1^{s_1} \cdots \alpha_m^{s_m}`. If every point of $`A \subseteq \mathbb{Z}^m` has
+coordinates of absolute value at most {lean}`R`, then $`k \cdot A` has at most
+$`(2kR + 1) \cdot \#g(k \cdot A)` points. In Waldschmidt's rank argument, $`A = (S - S) \cap V` and
+$`k = m + 1`. -/
 theorem ncard_nsmul_le_ncard_image_mul_add_one_of_prod_zpow {C : Type*} (α : Fin m → G)
     (hα : m ≤ finrank ℤ (Submodule.span ℤ (range fun j ↦ Additive.ofMul (α j))) + 1)
     (g : (Fin m → ℤ) → C) {A : Set (Fin m → ℤ)} {k : ℕ}

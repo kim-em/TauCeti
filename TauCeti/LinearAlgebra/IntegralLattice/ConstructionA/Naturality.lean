@@ -8,21 +8,24 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
 public import TauCeti.InformationTheory.Coding.Additive.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate changes in Construction A
 
 Construction A is natural for relabellings of the coordinates and for changing signs of
 coordinates.  This file packages these changes using units of the integers, whose only values are
-`1` and `-1`.  The same signed coordinate change is used over the residue alphabet and over the
+$`1` and $`-1`.  The same signed coordinate change is used over the residue alphabet and over the
 rational ambient space, so the isometry of lattices has an explicit coordinate formula.
 
-The restriction to signs is essential: an arbitrary unit of `ZMod m` preserves Hamming data but
-need not preserve the Euclidean form defining Construction A.
+The restriction to signs is essential: an arbitrary unit of {forward_lean}`ZMod m` preserves Hamming
+data but need not preserve the Euclidean form defining Construction A.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §1.3.
+* W. Ebeling, _Lattices and Codes_, §1.3.
 * M. Harada, A. Munemasa, and B. Venkov, “Classification of ternary extremal self-dual codes of
   length 28”, §2.
 -/
@@ -91,7 +94,8 @@ section
 
 variable [Fintype ι] [Fintype κ]
 
-/-- A signed coordinate change preserves self-orthogonality of an additive code over `ZMod m`. -/
+/-- A signed coordinate change preserves self-orthogonality of an additive code over {lean}`ZMod m`.
+-/
 theorem map_signedEquiv_le_euclideanDual (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual)
     (u : ι → ℤˣ) (e : ι ≃ κ) :
@@ -109,7 +113,7 @@ theorem map_signedEquiv_le_euclideanDual (C : AdditiveCode (ZMod m) ι)
   obtain ⟨b, hb, rfl⟩ := hy
   simpa only [signedEquiv_toAddMonoidHom_apply, dotProduct_signedEquiv] using hC a ha b hb
 
-/-- Relabelling coordinates preserves self-orthogonality of an additive code over `ZMod m`. -/
+/-- Relabelling coordinates preserves self-orthogonality of an additive code over {lean}`ZMod m`. -/
 theorem reindex_le_euclideanDual (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual)
     (e : κ ≃ ι) :

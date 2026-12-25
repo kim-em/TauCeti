@@ -8,84 +8,95 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Enriques.NumericalLattice
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Graph
 public import TauCeti.LinearAlgebra.IntegralLattice.PrimitiveEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The K3 lattice and its Enriques involution
 
 The second integral cohomology of a K3 surface, with its cup product, is the even unimodular
-lattice `Λ = U³ ⊕ E₈(-1)²` of signature `(3, 19)`. This file builds the model
+lattice $`\Lambda = U^3 \oplus E_8(-1)^2` of signature $`(3, 19)`. This file builds the model
 
-```text
+```
 Λ = U₀ ⊕ (U₁ ⊕ E₈(-1)) ⊕ (U₂ ⊕ E₈(-1)) = U ⊕ M ⊕ M,    M = U ⊕ E₈(-1),
 ```
 
-(`TauCeti.IntegralLattice.k3Lattice`), where `M` is the Enriques lattice
-`TauCeti.IntegralLattice.enriquesNumericalLattice`, together with the integral involution
+({forward}`TauCeti.IntegralLattice.k3Lattice`), where $`M` is the Enriques lattice
+{name}`TauCeti.IntegralLattice.enriquesNumericalLattice`, together with the integral involution
 
-```text
+```
 ι(u, m, m') = (-u, m', m)
 ```
 
-(`TauCeti.IntegralLattice.k3EnriquesInvolution`). An involution of a K3 surface whose quotient is
-an Enriques surface acts on `H²(X, ℤ)` in this way for a suitable marking.
+({forward}`TauCeti.IntegralLattice.k3EnriquesInvolution`). An involution of a K3 surface whose
+quotient is an Enriques surface acts on $`H^2(X, \mathbb{Z})` in this way for a suitable marking.
 
-The invariant vectors of `ι` are the `(0, m, m)` and the anti-invariant ones the `(u, m, -m)`.
-Since `(m, m)² = 2 m²`, the invariant sublattice is the rescaling `S = M(2) = U(2) ⊕ E₈(-2)`, of
-signature `(1, 9)`, and the anti-invariant sublattice is `T = U ⊕ M(2)`, of signature `(2, 10)`.
-Both embeddings are primitive (`TauCeti.IntegralLattice.IsPrimitiveEmbedding`): a lattice vector
-of the form `(0, m, m)` or `(u, m, -m)` already has `u` and `m` integral. Their discriminant groups
-have order `2¹⁰`.
+The invariant vectors of $`\iota` are the $`(0, m, m)` and the anti-invariant ones the
+$`(u, m, -m)`. Since $`(m, m)^2 = 2 m^2`, the invariant sublattice is the rescaling
+$`S = M(2) = U(2) \oplus E_8(-2)`, of signature $`(1, 9)`, and the anti-invariant sublattice is
+$`T = U \oplus M(2)`, of signature $`(2, 10)`. Both embeddings are primitive
+({name}`TauCeti.IntegralLattice.IsPrimitiveEmbedding`): a lattice vector of the form $`(0, m, m)` or
+$`(u, m, -m)` already has $`u` and $`m` integral. Their discriminant groups have order $`2^{10}`.
 
-Over `ℚ` the two eigenspaces split `Λ`: `x = (x + ι x) / 2 + (x - ι x) / 2`
-(`TauCeti.IntegralLattice.k3EnriquesEigenEquiv`), and this rational splitting is an isometry from
-the orthogonal sum `S ⊕ T`. Integrally `S ⊕ T` is a proper sublattice of `Λ`
-(`TauCeti.IntegralLattice.orthogonalSum_carrier_lt_transport_k3Lattice_carrier`): `(0, m, 0)` has
-invariant part `(0, m/2, m/2)`. Transported along the splitting, `Λ` is an even unimodular
-overlattice of `S ⊕ T` meeting each factor exactly in `S` and in `T`, so it is the lattice glued
-from `S` and `T` along an anti-isometry of their discriminant forms
-(`TauCeti.IntegralLattice.exists_transport_k3Lattice_eq_glueAlongDiscriminant`). In this form the
-extension criterion `TauCeti.IntegralLattice.Isometry.existsUnique_glueAlongDiscriminant_iff`
-applies to pairs of isometries of `S` and `T`, deciding which of them extend to `Λ`.
+Over $`\mathbb{Q}` the two eigenspaces split $`\Lambda`:
+$`x = (x + \iota x) / 2 + (x - \iota x) / 2`
+({forward}`TauCeti.IntegralLattice.k3EnriquesEigenEquiv`), and this rational splitting is an
+isometry from the orthogonal sum $`S \oplus T`. Integrally $`S \oplus T` is a proper sublattice of
+$`\Lambda`
+({forward}`TauCeti.IntegralLattice.orthogonalSum_carrier_lt_transport_k3Lattice_carrier`):
+$`(0, m, 0)` has invariant part $`(0, m/2, m/2)`. Transported along the splitting, $`\Lambda` is an
+even unimodular overlattice of $`S \oplus T` meeting each factor exactly in $`S` and in $`T`, so it
+is the lattice glued from $`S` and $`T` along an anti-isometry of their discriminant forms
+({forward}`TauCeti.IntegralLattice.exists_transport_k3Lattice_eq_glueAlongDiscriminant`). In this
+form the extension criterion
+{name}`TauCeti.IntegralLattice.Isometry.existsUnique_glueAlongDiscriminant_iff` applies to pairs of
+isometries of $`S` and $`T`, deciding which of them extend to $`\Lambda`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.k3Lattice`: the K3 lattice `U ⊕ M ⊕ M` with `M = U ⊕ E₈(-1)`.
-* `TauCeti.IntegralLattice.k3EnriquesInvolution`: the integral involution `ι`.
-* `TauCeti.IntegralLattice.k3EnriquesInvariantMap`: the embedding `m ↦ (0, m, m)` of `S = M(2)`.
-* `TauCeti.IntegralLattice.k3EnriquesAntiInvariantMap`: the embedding `(u, m) ↦ (u, m, -m)` of
-  `T = U ⊕ M(2)`.
-* `TauCeti.IntegralLattice.k3EnriquesEigenEquiv`: the rational splitting `S_ℚ × T_ℚ ≃ Λ_ℚ`.
+* {forward}`TauCeti.IntegralLattice.k3Lattice`: the K3 lattice $`U \oplus M \oplus M` with
+  $`M = U \oplus E_8(-1)`.
+* {forward}`TauCeti.IntegralLattice.k3EnriquesInvolution`: the integral involution $`\iota`.
+* {forward}`TauCeti.IntegralLattice.k3EnriquesInvariantMap`: the embedding $`m \mapsto (0, m, m)` of
+  $`S = M(2)`.
+* {forward}`TauCeti.IntegralLattice.k3EnriquesAntiInvariantMap`: the embedding
+  $`(u, m) \mapsto (u, m, -m)` of $`T = U \oplus M(2)`.
+* {forward}`TauCeti.IntegralLattice.k3EnriquesEigenEquiv`: the rational splitting
+  $`S_{\mathbb{Q}} \times T_{\mathbb{Q}} \simeq \Lambda_{\mathbb{Q}}`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.isEven_k3Lattice`, `TauCeti.IntegralLattice.isUnimodular_k3Lattice`,
-  `TauCeti.IntegralLattice.signature_k3Lattice`: `Λ` is even, unimodular, of signature `(3, 19)`.
-* `TauCeti.IntegralLattice.orderOf_k3EnriquesInvolution`: `ι` has order two.
-* `TauCeti.IntegralLattice.isPrimitiveEmbedding_k3EnriquesInvariantMap` and
-  `TauCeti.IntegralLattice.isPrimitiveEmbedding_k3EnriquesAntiInvariantMap`: both eigenlattice
-  embeddings are primitive.
-* `TauCeti.IntegralLattice.k3EnriquesInvolution_apply_eq_self_iff` and
-  `TauCeti.IntegralLattice.k3EnriquesInvolution_apply_eq_neg_iff`: their images are exactly the
-  rational eigenspaces of `ι`, and
-  `TauCeti.IntegralLattice.mem_carrier_and_k3EnriquesInvolution_apply_eq_self_iff` and
-  `TauCeti.IntegralLattice.mem_carrier_and_k3EnriquesInvolution_apply_eq_neg_iff` identify the
-  integral eigenlattices with `S` and `T`.
-* `TauCeti.IntegralLattice.two_smul_k3EnriquesInvariantMap_k3EnriquesEigenEquiv_symm` and
-  `TauCeti.IntegralLattice.two_smul_k3EnriquesAntiInvariantMap_k3EnriquesEigenEquiv_symm`: the
-  eigenspace projections are `(1 + ι) / 2` and `(1 - ι) / 2`.
-* `TauCeti.IntegralLattice.signature_smul_two_enriquesNumericalLattice` and
-  `TauCeti.IntegralLattice.natCard_discriminantGroup_smul_two_enriquesNumericalLattice`, with
-  their analogues for `T`: `S` and `T` have signatures `(1, 9)` and `(2, 10)` and discriminant
-  groups of order `2¹⁰`.
-* `TauCeti.IntegralLattice.orthogonalSum_carrier_lt_transport_k3Lattice_carrier`: `S ⊕ T` is a
-  proper sublattice of `Λ`.
-* `TauCeti.IntegralLattice.exists_transport_k3Lattice_eq_glueAlongDiscriminant`: `Λ` is the
-  lattice glued from `S` and `T`.
+* {forward}`TauCeti.IntegralLattice.isEven_k3Lattice`,
+  {forward}`TauCeti.IntegralLattice.isUnimodular_k3Lattice`,
+  {forward}`TauCeti.IntegralLattice.signature_k3Lattice`: $`\Lambda` is even, unimodular, of
+  signature $`(3, 19)`.
+* {forward}`TauCeti.IntegralLattice.orderOf_k3EnriquesInvolution`: $`\iota` has order two.
+* {forward}`TauCeti.IntegralLattice.isPrimitiveEmbedding_k3EnriquesInvariantMap` and
+  {forward}`TauCeti.IntegralLattice.isPrimitiveEmbedding_k3EnriquesAntiInvariantMap`: both
+  eigenlattice embeddings are primitive.
+* {forward}`TauCeti.IntegralLattice.k3EnriquesInvolution_apply_eq_self_iff` and
+  {forward}`TauCeti.IntegralLattice.k3EnriquesInvolution_apply_eq_neg_iff`: their images are exactly
+  the rational eigenspaces of $`\iota`, and
+  {forward}`TauCeti.IntegralLattice.mem_carrier_and_k3EnriquesInvolution_apply_eq_self_iff` and
+  {forward}`TauCeti.IntegralLattice.mem_carrier_and_k3EnriquesInvolution_apply_eq_neg_iff` identify
+  the integral eigenlattices with $`S` and $`T`.
+* {forward}`TauCeti.IntegralLattice.two_smul_k3EnriquesInvariantMap_k3EnriquesEigenEquiv_symm` and
+  {forward}`TauCeti.IntegralLattice.two_smul_k3EnriquesAntiInvariantMap_k3EnriquesEigenEquiv_symm`:
+  the eigenspace projections are $`(1 + \iota) / 2` and $`(1 - \iota) / 2`.
+* {forward}`TauCeti.IntegralLattice.signature_smul_two_enriquesNumericalLattice` and
+  {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup_smul_two_enriquesNumericalLattice`,
+  with their analogues for $`T`: $`S` and $`T` have signatures $`(1, 9)` and $`(2, 10)` and
+  discriminant groups of order $`2^{10}`.
+* {forward}`TauCeti.IntegralLattice.orthogonalSum_carrier_lt_transport_k3Lattice_carrier`:
+  $`S \oplus T` is a proper sublattice of $`\Lambda`.
+* {forward}`TauCeti.IntegralLattice.exists_transport_k3Lattice_eq_glueAlongDiscriminant`: $`\Lambda`
+  is the lattice glued from $`S` and $`T`.
 
 ## References
 
-* D. Huybrechts, *Lectures on K3 surfaces*, Chapter 14, §0.3(vii) and §2.2.
-* V. Gritsenko and K. Hulek, *Moduli of polarized Enriques surfaces*, §2.
+* D. Huybrechts, _Lectures on K3 surfaces_, Chapter 14, §0.3(vii) and §2.2.
+* V. Gritsenko and K. Hulek, _Moduli of polarized Enriques surfaces_, §2.
 -/
 
 public section
@@ -96,21 +107,22 @@ namespace TauCeti.IntegralLattice
 
 /-! ## The K3 lattice -/
 
-/-- **The K3 lattice** `Λ = U ⊕ (U ⊕ E₈(-1)) ⊕ (U ⊕ E₈(-1))`, isometric to `U³ ⊕ E₈(-1)²`: the
-orthogonal sum of the hyperbolic plane and two copies of the Enriques lattice
-`enriquesNumericalLattice = U ⊕ E₈(-1)`. It is even, unimodular and of signature `(3, 19)`. -/
+/-- *The K3 lattice* $`\Lambda = U \oplus (U \oplus E_8(-1)) \oplus (U \oplus E_8(-1))`, isometric
+to $`U^3 \oplus E_8(-1)^2`: the orthogonal sum of the hyperbolic plane and two copies of the
+Enriques lattice {name}`enriquesNumericalLattice`, which is $`U \oplus E_8(-1)`. It is even,
+unimodular and of signature $`(3, 19)`. -/
 noncomputable def k3Lattice : IntegralLattice
     ((Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :=
   hyperbolicPlane.orthogonalSum (enriquesNumericalLattice.orthogonalSum enriquesNumericalLattice)
 
-/-- The K3 lattice is the orthogonal sum `U ⊕ M ⊕ M` of the hyperbolic plane and two copies of
-`M = U ⊕ E₈(-1)`. -/
+/-- The K3 lattice is the orthogonal sum $`U \oplus M \oplus M` of the hyperbolic plane and two
+copies of $`M = U \oplus E_8(-1)`. -/
 theorem k3Lattice_def :
     k3Lattice = hyperbolicPlane.orthogonalSum
       (enriquesNumericalLattice.orthogonalSum enriquesNumericalLattice) :=
   (rfl)
 
-/-- The carrier of the K3 lattice is `U ⊕ M ⊕ M`, coordinatewise. -/
+/-- The carrier of the K3 lattice is $`U \oplus M \oplus M`, coordinatewise. -/
 @[simp]
 theorem mem_k3Lattice_carrier_iff
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
@@ -143,7 +155,7 @@ theorem isUnimodular_k3Lattice : k3Lattice.IsUnimodular := by
 instance instIsNondegenerateK3Lattice : k3Lattice.IsNondegenerate :=
   ⟨isUnimodular_k3Lattice.nondegenerate⟩
 
-/-- The K3 lattice has signature `(3, 0, 19)`: positive index three and negative index
+/-- The K3 lattice has signature $`(3, 0, 19)`: positive index three and negative index
 nineteen. -/
 theorem signature_k3Lattice : k3Lattice.signature = (3, 0, 19) := by
   have hU := hyperbolicPlane_signature
@@ -151,15 +163,15 @@ theorem signature_k3Lattice : k3Lattice.signature = (3, 0, 19) := by
   simp only [signature, Prod.mk.injEq] at hU hM
   simp [k3Lattice_def, signature_orthogonalSum, hU, hM]
 
-/-- The K3 lattice has rank `22`. -/
+/-- The K3 lattice has rank $`22`. -/
 theorem finrank_k3Lattice : finrank ℤ k3Lattice = 22 := by
   simp [finrank_carrier]
 
 /-! ## The Enriques involution -/
 
-/-- **The Enriques involution** `ι(u, m, m') = (-u, m', m)` of the K3 lattice `U ⊕ M ⊕ M`: minus
-the identity on the first hyperbolic plane, and the exchange of the two copies of
-`M = U ⊕ E₈(-1)`. -/
+/-- *The Enriques involution* $`\iota(u, m, m') = (-u, m', m)` of the K3 lattice
+$`U \oplus M \oplus M`: minus the identity on the first hyperbolic plane, and the exchange of the
+two copies of $`M = U \oplus E_8(-1)`. -/
 noncomputable def k3EnriquesInvolution : Isometry k3Lattice k3Lattice :=
   (Isometry.neg hyperbolicPlane).orthogonalSum (Isometry.orthogonalSumComm _ _)
 
@@ -177,7 +189,7 @@ theorem k3EnriquesInvolution_k3EnriquesInvolution
     k3EnriquesInvolution (k3EnriquesInvolution x) = x := by
   simp
 
-/-- The Enriques involution squares to the identity in the orthogonal group of `Λ`. -/
+/-- The Enriques involution squares to the identity in the orthogonal group of $`\Lambda`. -/
 @[simp]
 theorem k3EnriquesInvolution_mul_self : k3EnriquesInvolution * k3EnriquesInvolution = 1 :=
   Isometry.ext fun x ↦ by rw [Isometry.mul_apply, Isometry.one_apply,
@@ -191,27 +203,27 @@ theorem orderOf_k3EnriquesInvolution : orderOf k3EnriquesInvolution = 2 := by
 
 /-! ## The invariant and anti-invariant lattices -/
 
-/-- The embedding `m ↦ (0, m, m)` of the invariant lattice `S = M(2) = U(2) ⊕ E₈(-2)` into the
-K3 lattice, onto the diagonal of `M ⊕ M`. -/
+/-- The embedding $`m \mapsto (0, m, m)` of the invariant lattice $`S = M(2) = U(2) \oplus E_8(-2)`
+into the K3 lattice, onto the diagonal of $`M \oplus M`. -/
 noncomputable def k3EnriquesInvariantMap : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) →ₗ[ℚ]
     (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) :=
   (0 : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) →ₗ[ℚ] Fin 2 → ℚ).prod (LinearMap.id.prod LinearMap.id)
 
-/-- The invariant embedding is `m ↦ (0, m, m)`. -/
+/-- The invariant embedding is $`m \mapsto (0, m, m)`. -/
 @[simp]
 theorem k3EnriquesInvariantMap_apply (m : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     k3EnriquesInvariantMap m = (0, m, m) :=
   (rfl)
 
-/-- The embedding `(u, m) ↦ (u, m, -m)` of the anti-invariant lattice
-`T = U ⊕ M(2) = U ⊕ U(2) ⊕ E₈(-2)` into the K3 lattice, onto the first hyperbolic plane plus the
-antidiagonal of `M ⊕ M`. -/
+/-- The embedding $`(u, m) \mapsto (u, m, -m)` of the anti-invariant lattice
+$`T = U \oplus M(2) = U \oplus U(2) \oplus E_8(-2)` into the K3 lattice, onto the first hyperbolic
+plane plus the antidiagonal of $`M \oplus M`. -/
 noncomputable def k3EnriquesAntiInvariantMap :
     ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) →ₗ[ℚ]
       (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) :=
   (LinearMap.fst ℚ _ _).prod ((LinearMap.snd ℚ _ _).prod (-LinearMap.snd ℚ _ _))
 
-/-- The anti-invariant embedding is `(u, m) ↦ (u, m, -m)`. -/
+/-- The anti-invariant embedding is $`(u, m) \mapsto (u, m, -m)`. -/
 @[simp]
 theorem k3EnriquesAntiInvariantMap_apply (t : (Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) :
     k3EnriquesAntiInvariantMap t = (t.1, t.2, -t.2) :=
@@ -264,8 +276,8 @@ theorem k3Lattice_form_k3EnriquesInvariantMap_k3EnriquesAntiInvariantMap
   simp only [k3EnriquesInvariantMap_apply, k3EnriquesAntiInvariantMap_apply, k3Lattice_form_apply,
     map_zero, LinearMap.zero_apply, map_neg, add_neg_cancel, zero_add]
 
-/-- The invariant embedding `m ↦ (0, m, m)` is a primitive embedding of
-`S = M(2) = 2 • (U ⊕ E₈(-1))` into the K3 lattice. -/
+/-- The invariant embedding $`m \mapsto (0, m, m)` is a primitive embedding of
+$`S = M(2) = 2 \cdot (U \oplus E_8(-1))` into the K3 lattice. -/
 theorem isPrimitiveEmbedding_k3EnriquesInvariantMap :
     IsPrimitiveEmbedding ((2 : ℤ) • enriquesNumericalLattice) k3Lattice k3EnriquesInvariantMap := by
   refine (isPrimitiveEmbedding_iff_forall_apply_mem_carrier_iff _ ?_ ?_).mpr fun m ↦ ?_
@@ -277,8 +289,8 @@ theorem isPrimitiveEmbedding_k3EnriquesInvariantMap :
     norm_num [two_mul]
   · simp [smul_carrier]
 
-/-- The anti-invariant embedding `(u, m) ↦ (u, m, -m)` is a primitive embedding of
-`T = U ⊕ M(2)` into the K3 lattice. -/
+/-- The anti-invariant embedding $`(u, m) \mapsto (u, m, -m)` is a primitive embedding of
+$`T = U \oplus M(2)` into the K3 lattice. -/
 theorem isPrimitiveEmbedding_k3EnriquesAntiInvariantMap :
     IsPrimitiveEmbedding (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))
       k3Lattice k3EnriquesAntiInvariantMap := by
@@ -292,9 +304,9 @@ theorem isPrimitiveEmbedding_k3EnriquesAntiInvariantMap :
     norm_num [two_mul]
   · simp [smul_carrier]
 
-/-- **The invariant lattice of the Enriques involution is `U(2) ⊕ E₈(-2)`.** The lattice vectors
-fixed by the Enriques involution are exactly the `(0, m, m)` with `m` in `M = U ⊕ E₈(-1)`, the
-image of `S = M(2)` under the invariant embedding. -/
+/-- *The invariant lattice of the Enriques involution is $`U(2) \oplus E_8(-2)`.* The lattice
+vectors fixed by the Enriques involution are exactly the $`(0, m, m)` with $`m` in
+$`M = U \oplus E_8(-1)`, the image of $`S = M(2)` under the invariant embedding. -/
 theorem mem_carrier_and_k3EnriquesInvolution_apply_eq_self_iff
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     x ∈ k3Lattice.carrier ∧ k3EnriquesInvolution x = x ↔
@@ -306,9 +318,10 @@ theorem mem_carrier_and_k3EnriquesInvolution_apply_eq_self_iff
   · rintro ⟨m, hm, rfl⟩
     exact ⟨(isPrimitiveEmbedding_k3EnriquesInvariantMap.apply_mem_carrier_iff m).mpr hm, m, rfl⟩
 
-/-- **The anti-invariant lattice of the Enriques involution is `U ⊕ U(2) ⊕ E₈(-2)`.** The lattice
-vectors negated by the Enriques involution are exactly the `(u, m, -m)` with `u` in `U` and `m` in
-`M = U ⊕ E₈(-1)`, the image of `T = U ⊕ M(2)` under the anti-invariant embedding. -/
+/-- *The anti-invariant lattice of the Enriques involution is $`U \oplus U(2) \oplus E_8(-2)`.* The
+lattice vectors negated by the Enriques involution are exactly the $`(u, m, -m)` with $`u` in $`U`
+and $`m` in $`M = U \oplus E_8(-1)`, the image of $`T = U \oplus M(2)` under the anti-invariant
+embedding. -/
 theorem mem_carrier_and_k3EnriquesInvolution_apply_eq_neg_iff
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     x ∈ k3Lattice.carrier ∧ k3EnriquesInvolution x = -x ↔
@@ -323,12 +336,12 @@ theorem mem_carrier_and_k3EnriquesInvolution_apply_eq_neg_iff
   · rintro ⟨t, ht, rfl⟩
     exact ⟨(h t).mpr ht, t, rfl⟩
 
-/-- The invariant lattice `S = U(2) ⊕ E₈(-2)` has signature `(1, 0, 9)`. -/
+/-- The invariant lattice $`S = U(2) \oplus E_8(-2)` has signature $`(1, 0, 9)`. -/
 theorem signature_smul_two_enriquesNumericalLattice :
     ((2 : ℤ) • enriquesNumericalLattice).signature = (1, 0, 9) := by
   rw [signature_smul_of_pos two_pos, signature_enriquesNumericalLattice]
 
-/-- The anti-invariant lattice `T = U ⊕ U(2) ⊕ E₈(-2)` has signature `(2, 0, 10)`. -/
+/-- The anti-invariant lattice $`T = U \oplus U(2) \oplus E_8(-2)` has signature $`(2, 0, 10)`. -/
 theorem signature_hyperbolicPlane_orthogonalSum_smul_two_enriquesNumericalLattice :
     (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice)).signature =
       (2, 0, 10) := by
@@ -337,15 +350,16 @@ theorem signature_hyperbolicPlane_orthogonalSum_smul_two_enriquesNumericalLattic
   simp only [signature, Prod.mk.injEq] at hU hS
   simp [signature_orthogonalSum, hU, hS]
 
-/-- The discriminant group of the invariant lattice `S = U(2) ⊕ E₈(-2)` has order `2¹⁰`. -/
+/-- The discriminant group of the invariant lattice $`S = U(2) \oplus E_8(-2)` has order $`2^{10}`.
+-/
 theorem natCard_discriminantGroup_smul_two_enriquesNumericalLattice :
     Nat.card ((2 : ℤ) • enriquesNumericalLattice).DiscriminantGroup = 2 ^ 10 := by
   rw [natCard_discriminantGroup, discriminant_smul,
     (isUnimodular_iff_discriminant_eq_one _).mp isUnimodular_enriquesNumericalLattice]
   simp [finrank_carrier]
 
-/-- The discriminant group of the anti-invariant lattice `T = U ⊕ U(2) ⊕ E₈(-2)` has order
-`2¹⁰`. -/
+/-- The discriminant group of the anti-invariant lattice $`T = U \oplus U(2) \oplus E_8(-2)` has
+order $`2^{10}`. -/
 theorem natCard_discriminantGroup_hyperbolicPlane_orthogonalSum_smul_two_enriquesNumericalLattice :
     Nat.card (hyperbolicPlane.orthogonalSum
       ((2 : ℤ) • enriquesNumericalLattice)).DiscriminantGroup = 2 ^ 10 := by
@@ -355,9 +369,10 @@ theorem natCard_discriminantGroup_hyperbolicPlane_orthogonalSum_smul_two_enrique
 
 /-! ## The rational eigenspace splitting -/
 
-/-- **The rational eigenspace splitting** `S_ℚ × T_ℚ ≃ Λ_ℚ`, `(m, (u, m')) ↦ (u, m + m', m - m')`,
-the sum of the invariant and anti-invariant embeddings. Its inverse sends `x` to its two
-eigencomponents `(x + ι x) / 2` and `(x - ι x) / 2`. -/
+/-- *The rational eigenspace splitting*
+$`S_{\mathbb{Q}} \times T_{\mathbb{Q}} \simeq \Lambda_{\mathbb{Q}}`,
+$`(m, (u, m')) \mapsto (u, m + m', m - m')`, the sum of the invariant and anti-invariant embeddings.
+Its inverse sends $`x` to its two eigencomponents $`(x + \iota x) / 2` and $`(x - \iota x) / 2`. -/
 noncomputable def k3EnriquesEigenEquiv :
     (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) ≃ₗ[ℚ]
       (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) where
@@ -368,7 +383,7 @@ noncomputable def k3EnriquesEigenEquiv :
   left_inv p := Prod.ext (by dsimp only; module) (Prod.ext rfl (by dsimp only; module))
   right_inv x := Prod.ext rfl (Prod.ext (by dsimp only; module) (by dsimp only; module))
 
-/-- The splitting sends `(m, (u, m'))` to `(u, m + m', m - m')`. -/
+/-- The splitting sends $`(m, (u, m'))` to $`(u, m + m', m - m')`. -/
 @[simp]
 theorem k3EnriquesEigenEquiv_apply
     (p : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
@@ -381,7 +396,7 @@ theorem k3EnriquesEigenEquiv_eq_add
     k3EnriquesEigenEquiv p = k3EnriquesInvariantMap p.1 + k3EnriquesAntiInvariantMap p.2 := by
   simp [sub_eq_add_neg]
 
-/-- The inverse splitting: `(u, m, m') ↦ ((m + m') / 2, (u, (m - m') / 2))`. -/
+/-- The inverse splitting: $`(u, m, m') \mapsto ((m + m') / 2, (u, (m - m') / 2))`. -/
 @[simp]
 theorem k3EnriquesEigenEquiv_symm_apply
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
@@ -396,29 +411,29 @@ theorem k3EnriquesInvariantMap_add_k3EnriquesAntiInvariantMap_k3EnriquesEigenEqu
       k3EnriquesAntiInvariantMap (k3EnriquesEigenEquiv.symm x).2 = x := by
   rw [← k3EnriquesEigenEquiv_eq_add, LinearEquiv.apply_symm_apply]
 
-/-- The inverse splitting sends an invariant vector `(0, m, m)` to `(m, 0)`. -/
+/-- The inverse splitting sends an invariant vector $`(0, m, m)` to $`(m, 0)`. -/
 theorem k3EnriquesEigenEquiv_symm_k3EnriquesInvariantMap (m : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     k3EnriquesEigenEquiv.symm (k3EnriquesInvariantMap m) = (m, 0) := by
   rw [LinearEquiv.symm_apply_eq, k3EnriquesEigenEquiv_eq_add, map_zero, add_zero]
 
-/-- The inverse splitting sends an anti-invariant vector `(u, m, -m)` to `(0, (u, m))`. -/
+/-- The inverse splitting sends an anti-invariant vector $`(u, m, -m)` to $`(0, (u, m))`. -/
 theorem k3EnriquesEigenEquiv_symm_k3EnriquesAntiInvariantMap
     (t : (Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) :
     k3EnriquesEigenEquiv.symm (k3EnriquesAntiInvariantMap t) = (0, t) := by
   rw [LinearEquiv.symm_apply_eq, k3EnriquesEigenEquiv_eq_add, map_zero, zero_add]
 
-/-- The splitting sends `(m, 0)` to the invariant vector `(0, m, m)`. -/
+/-- The splitting sends $`(m, 0)` to the invariant vector $`(0, m, m)`. -/
 theorem k3EnriquesEigenEquiv_mk_zero (m : (Fin 2 → ℚ) × (Fin 8 → ℚ)) :
     k3EnriquesEigenEquiv (m, 0) = k3EnriquesInvariantMap m := by
   rw [k3EnriquesEigenEquiv_eq_add, map_zero, add_zero]
 
-/-- The splitting sends `(0, t)` to the anti-invariant vector `(u, m, -m)`, `t = (u, m)`. -/
+/-- The splitting sends $`(0, t)` to the anti-invariant vector $`(u, m, -m)`, $`t = (u, m)`. -/
 theorem k3EnriquesEigenEquiv_zero_mk (t : (Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ))) :
     k3EnriquesEigenEquiv (0, t) = k3EnriquesAntiInvariantMap t := by
   rw [k3EnriquesEigenEquiv_eq_add, map_zero, zero_add]
 
-/-- In the rational splitting the Enriques involution is `(m, t) ↦ (m, -t)`: the identity on the
-invariant eigenspace and minus the identity on the anti-invariant one. -/
+/-- In the rational splitting the Enriques involution is $`(m, t) \mapsto (m, -t)`: the identity on
+the invariant eigenspace and minus the identity on the anti-invariant one. -/
 theorem k3EnriquesInvolution_k3EnriquesEigenEquiv
     (p : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     k3EnriquesInvolution (k3EnriquesEigenEquiv p) = k3EnriquesEigenEquiv (p.1, -p.2) := by
@@ -426,7 +441,7 @@ theorem k3EnriquesInvolution_k3EnriquesEigenEquiv
     k3EnriquesInvolution_k3EnriquesInvariantMap, k3EnriquesInvolution_k3EnriquesAntiInvariantMap,
     map_neg]
 
-/-- The invariant projection is `(1 + ι) / 2`. -/
+/-- The invariant projection is $`(1 + \iota) / 2`. -/
 theorem two_smul_k3EnriquesInvariantMap_k3EnriquesEigenEquiv_symm
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     (2 : ℚ) • k3EnriquesInvariantMap (k3EnriquesEigenEquiv.symm x).1 =
@@ -436,7 +451,7 @@ theorem two_smul_k3EnriquesInvariantMap_k3EnriquesEigenEquiv_symm
     k3EnriquesInvolution_apply, Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_neg_cancel]
   exact Prod.ext rfl (Prod.ext (by module) (by module))
 
-/-- The anti-invariant projection is `(1 - ι) / 2`. -/
+/-- The anti-invariant projection is $`(1 - \iota) / 2`. -/
 theorem two_smul_k3EnriquesAntiInvariantMap_k3EnriquesEigenEquiv_symm
     (x : (Fin 2 → ℚ) × (((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     (2 : ℚ) • k3EnriquesAntiInvariantMap (k3EnriquesEigenEquiv.symm x).2 =
@@ -446,10 +461,11 @@ theorem two_smul_k3EnriquesAntiInvariantMap_k3EnriquesEigenEquiv_symm
     k3EnriquesInvolution_apply, Prod.smul_mk, Prod.mk_sub_mk]
   exact Prod.ext (by module) (Prod.ext (by module) (by module))
 
-/-- The rational splitting carries the rational form of the orthogonal sum `S ⊕ T` of the
+/-- The rational splitting carries the rational form of the orthogonal sum $`S \oplus T` of the
 invariant and anti-invariant lattices to the rational form of the K3 lattice:
-`Λ_ℚ = S_ℚ ⊥ T_ℚ`. It is not a lattice isometry, since `S ⊕ T` is a proper sublattice of the
-transported K3 lattice (`orthogonalSum_carrier_lt_transport_k3Lattice_carrier`). -/
+$`\Lambda_{\mathbb{Q}} = S_{\mathbb{Q}} \bot T_{\mathbb{Q}}`. It is not a lattice isometry, since
+$`S \oplus T` is a proper sublattice of the transported K3 lattice
+({forward}`orthogonalSum_carrier_lt_transport_k3Lattice_carrier`). -/
 theorem k3Lattice_form_k3EnriquesEigenEquiv
     (p q : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     k3Lattice.form (k3EnriquesEigenEquiv p) (k3EnriquesEigenEquiv q) =
@@ -464,8 +480,8 @@ theorem k3Lattice_form_k3EnriquesEigenEquiv
 
 /-! ## The K3 lattice as a glued lattice -/
 
-/-- A vector of `S_ℚ × T_ℚ` lies in the K3 lattice transported along the rational splitting
-exactly when its image under the splitting lies in the K3 lattice. -/
+/-- A vector of $`S_{\mathbb{Q}} \times T_{\mathbb{Q}}` lies in the K3 lattice transported along the
+rational splitting exactly when its image under the splitting lies in the K3 lattice. -/
 theorem mem_transport_k3Lattice_carrier_iff
     (p : ((Fin 2 → ℚ) × (Fin 8 → ℚ)) × ((Fin 2 → ℚ) × ((Fin 2 → ℚ) × (Fin 8 → ℚ)))) :
     p ∈ (k3Lattice.transport k3EnriquesEigenEquiv.symm).carrier ↔
@@ -473,10 +489,10 @@ theorem mem_transport_k3Lattice_carrier_iff
   rw [← (k3Lattice.transportIsometry _).symm.apply_mem_carrier_iff, transportIsometry_symm_apply,
     LinearEquiv.symm_symm]
 
-/-- **`S ⊕ T` is a proper sublattice of `Λ`.** Transported along the rational splitting, the K3
-lattice contains the orthogonal sum of its invariant lattice `S = M(2)` and anti-invariant lattice
-`T = U ⊕ M(2)`, and strictly: the lattice vector `(0, (e, 0), 0)`, with `e` the first basis vector
-of `U`, has invariant component `((e, 0) / 2)`, which does not lie in `S`. -/
+/-- *$`S \oplus T` is a proper sublattice of $`\Lambda`.* Transported along the rational splitting,
+the K3 lattice contains the orthogonal sum of its invariant lattice $`S = M(2)` and anti-invariant
+lattice $`T = U \oplus M(2)`, and strictly: the lattice vector $`(0, (e, 0), 0)`, with $`e` the
+first basis vector of $`U`, has invariant component $`((e, 0) / 2)`, which does not lie in $`S`. -/
 theorem orthogonalSum_carrier_lt_transport_k3Lattice_carrier :
     (((2 : ℤ) • enriquesNumericalLattice).orthogonalSum
       (hyperbolicPlane.orthogonalSum ((2 : ℤ) • enriquesNumericalLattice))).carrier <
@@ -502,10 +518,10 @@ theorem orthogonalSum_carrier_lt_transport_k3Lattice_carrier :
       norm_num
     omega
 
-/-- **The K3 lattice is glued from its two eigenlattices.** Transported along the rational
-splitting `Λ_ℚ ≃ S_ℚ × T_ℚ`, the K3 lattice is the lattice glued from `S = U(2) ⊕ E₈(-2)` and
-`T = U ⊕ U(2) ⊕ E₈(-2)` along an isometry `γ` from the discriminant form of `S` to the negative of
-that of `T`. -/
+/-- *The K3 lattice is glued from its two eigenlattices.* Transported along the rational splitting
+$`\Lambda_{\mathbb{Q}} \simeq S_{\mathbb{Q}} \times T_{\mathbb{Q}}`, the K3 lattice is the lattice
+glued from $`S = U(2) \oplus E_8(-2)` and $`T = U \oplus U(2) \oplus E_8(-2)` along an isometry
+$`\gamma` from the discriminant form of $`S` to the negative of that of $`T`. -/
 theorem exists_transport_k3Lattice_eq_glueAlongDiscriminant :
     ∃ γ : FiniteQuadraticModule.Isometry
       (((2 : ℤ) • enriquesNumericalLattice).discriminantQuadraticModule

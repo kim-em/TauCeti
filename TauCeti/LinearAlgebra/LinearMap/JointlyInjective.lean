@@ -8,34 +8,37 @@ module
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jointly injective finite subfamilies of a detecting family of linear maps
 
-Let `H` be a finite-dimensional vector space over a division ring `k` and `f i : H →ₗ[k] M i` a
-family of linear maps. Call a set `P` of indices *detecting* if every nonzero `c : H` satisfies
-`f i c ≠ 0` for infinitely many `i ∈ P`. Then, for every finite set `B` of indices to avoid and
-every `q ≥ dim H`, there is a set `Q ⊆ P` of exactly `q` indices outside `B` on which the joint map
-`c ↦ (f i c)_{i ∈ Q}` is injective, provided `P` is infinite (which detection only forces when
-`H ≠ 0`).
+Let $`H` be a finite-dimensional vector space over a division ring $`k` and $`f(i)`, $`k`-linear
+from $`H` to $`M(i)`, a family of linear maps. Call a set $`P` of indices _detecting_ if every
+nonzero $`c : H` satisfies $`f i c \ne 0` for infinitely many $`i \in P`. Then, for every finite set
+$`B` of indices to avoid and every $`q \ge \dim H`, there is a set $`Q \subseteq P` of exactly $`q`
+indices outside $`B` on which the joint map $`c \mapsto (f i c)_{i \in Q}` is injective, provided
+$`P` is infinite (which detection only forces when $`H \ne 0`).
 
 The indices are chosen one at a time: a nonzero vector of the current joint kernel is detected by
 an index that has not been used or excluded, and adding that index cuts the kernel down strictly,
-so at most `dim H` indices are needed; the rest of `Q` is padding from `P`.
+so at most $`\dim H` indices are needed; the rest of $`Q` is padding from $`P`.
 
-This is the linear algebra in the selection of Taylor–Wiles auxiliary primes, where `H` is a dual
-Selmer group, the indices are the primes of a number field, `f` are the localization maps and
+This is the linear algebra in the selection of Taylor–Wiles auxiliary primes, where $`H` is a dual
+Selmer group, the indices are the primes of a number field, $`f` are the localization maps and
 detection comes from the Chebotarev density theorem.
 
 ## Main results
 
-* `LinearMap.exists_finset_card_eq_injective`: a detecting infinite set of indices contains, outside
-  any finite set, exactly `q ≥ dim H` indices whose joint map is injective.
+* {forward}`LinearMap.exists_finset_card_eq_injective`: a detecting infinite set of indices
+  contains, outside any finite set, exactly $`q \ge \dim H` indices whose joint map is injective.
 
 ## References
 
 * P. B. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. V. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. A. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor and J. A. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   897–1113, proof of Lemma 6.2.32.
 -/
 
@@ -46,8 +49,9 @@ namespace LinearMap
 variable {k H ι : Type*} [DivisionRing k] [AddCommGroup H] [Module k H] [FiniteDimensional k H]
   {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module k (M i)]
 
-/-- Starting from `Q₀ ⊆ P` disjoint from `B` whose joint kernel has dimension at most `n`, at most
-`n` further detecting indices from `P` outside `B` make the joint kernel zero. -/
+/-- Starting from $`Q_0 \subseteq P` disjoint from {lean}`B` whose joint kernel has dimension at
+most {lean}`n`, at most {lean}`n` further detecting indices from {lean}`P` outside {lean}`B` make
+the joint kernel zero. -/
 private theorem exists_finset_superset_iInf_ker_eq_bot (f : ∀ i, H →ₗ[k] M i) {P : Set ι}
     (hP : ∀ c : H, c ≠ 0 → {i ∈ P | f i c ≠ 0}.Infinite) (B : Finset ι) (n : ℕ) :
     ∀ Q₀ : Finset ι, ↑Q₀ ⊆ P → Disjoint Q₀ B →
@@ -79,11 +83,11 @@ private theorem exists_finset_superset_iInf_ker_eq_bot (f : ∀ i, H →ₗ[k] M
     rw [Finset.card_insert_of_notMem hiBQ.2] at hcard
     exact ⟨Q, by omega, hQP', hQB', hQ⟩
 
-/-- **Jointly injective subfamilies of a detecting family.** Let `f i : H →ₗ[k] M i` be linear maps
-out of a finite-dimensional space and `P` an infinite set of indices such that every nonzero
-`c : H` has `f i c ≠ 0` for infinitely many `i ∈ P`. Then for every finite set `B` and every
-`q ≥ dim H` there are exactly `q` indices in `P` outside `B` whose joint map
-`c ↦ (f i c)_{i ∈ Q}` is injective. -/
+/-- *Jointly injective subfamilies of a detecting family.* Let $`f(i)`, $`k`-linear from $`H` to
+$`M(i)`, be linear maps out of a finite-dimensional space and {lean}`P` an infinite set of indices
+such that every nonzero $`c : H` has $`f i c \ne 0` for infinitely many $`i \in P`. Then for every
+finite set {lean}`B` and every $`q \ge \dim H` there are exactly {lean}`q` indices in {lean}`P`
+outside {lean}`B` whose joint map $`c \mapsto (f i c)_{i \in Q}` is injective. -/
 theorem exists_finset_card_eq_injective (f : ∀ i, H →ₗ[k] M i) {P : Set ι} (hP : P.Infinite)
     (hdetect : ∀ c : H, c ≠ 0 → {i ∈ P | f i c ≠ 0}.Infinite) (B : Finset ι) {q : ℕ}
     (hq : Module.finrank k H ≤ q) :

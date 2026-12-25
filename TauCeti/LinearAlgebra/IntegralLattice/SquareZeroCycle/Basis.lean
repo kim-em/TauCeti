@@ -7,10 +7,12 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.SquareZeroCycle.Basic
 
+set_option doc.verso true
+
 /-!
 # A basis of the quotient of a square-zero cycle
 
-The first `n - 1` cycle components form an integral basis modulo the null class.
+The first $`n - 1` cycle components form an integral basis modulo the null class.
 Their Gram matrix is the negative Cartan matrix of type A.
 -/
 
@@ -23,13 +25,13 @@ namespace TauCeti.IntegralLattice.SquareZeroCycle
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
   {n : ℕ} [NeZero n] (C : SquareZeroCycle L n)
 
-/-- The integral basis of `M/ℤδ` formed by the classes of the first `n - 1` cycle components
-`D₀, …, D_{n-2}`. -/
+/-- The integral basis of $`M/\mathbb{Z}\delta` formed by the classes of the first $`n - 1` cycle
+components $`D_0, \ldots, D_{n-2}`. -/
 noncomputable def cycleQuotientBasis : Basis (Fin (n - 1)) ℤ C.cycleQuotientLattice :=
   C.cycleQuotientIsometryNegZeroSum.symm.carrierBasisEquiv (Fin (n - 1))
     (zeroSumSimpleRootBasis (n - 1))
 
-/-- The basis vector indexed by `k` is the class of `C.comp k`. -/
+/-- The basis vector indexed by {lean}`k` is the class of {lean}`C.comp k`. -/
 @[simp]
 theorem cycleQuotientBasis_apply (k : Fin (n - 1)) :
     C.cycleQuotientBasis k = C.toCycleQuotient ⟨C.comp (k : ℕ), C.comp_mem_spanSubmodule _⟩ := by

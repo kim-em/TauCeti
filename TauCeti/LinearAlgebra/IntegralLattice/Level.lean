@@ -8,60 +8,64 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level of an integral lattice
 
-The **level** of a nondegenerate integral lattice `L` with Gram matrix `G` is classically the
-least positive integer `N` for which `N • G⁻¹` is an integral matrix with even diagonal. Since
-`G⁻¹` is the Gram matrix of the dual basis, this says that the form `N • B` is integral and even
-on the dual lattice `Lᵛ`. Evenness alone already forces integrality, by polarization, so this file
-defines the level intrinsically as the nonnegative generator of the ideal of integers `N` with
+The *level* of a nondegenerate integral lattice $`L` with Gram matrix $`G` is classically the least
+positive integer $`N` for which $`N \cdot G^{-1}` is an integral matrix with even diagonal. Since
+$`G^{-1}` is the Gram matrix of the dual basis, this says that the form $`N \cdot B` is integral and
+even on the dual lattice $`L^v`. Evenness alone already forces integrality, by polarization, so this
+file defines the level intrinsically as the nonnegative generator of the ideal of integers $`N` with
 
-```text
+```
 N · B(x, x) ∈ 2ℤ   for every x ∈ Lᵛ,
 ```
 
 and then proves the classical description in every carrier basis.
 
-For an even lattice, `N · B(x, x) ∈ 2ℤ` says that `N` kills the half-norm `q_L(x) = B(x, x) / 2`
-modulo `ℤ`, so the level is the least `N` with `N • q_L = 0` on the discriminant group. In general
-the level divides `2 · det L`, and for a nondegenerate lattice it kills the discriminant group
-`A_L = Lᵛ / L`.
+For an even lattice, $`N \cdot B(x, x) \in 2\mathbb{Z}` says that $`N` kills the half-norm
+$`q_L(x) = B(x, x) / 2` modulo $`\mathbb{Z}`, so the level is the least $`N` with $`N \cdot q_L = 0`
+on the discriminant group. In general the level divides $`2 \cdot \det L`, and for a nondegenerate
+lattice it kills the discriminant group $`A_L = L^v / L`.
 
 ## Main definitions and results
 
-* `TauCeti.IntegralLattice.level`: the level of an integral lattice.
-* `TauCeti.IntegralLattice.level_dvd_iff`: the level divides `N` exactly when `N · B(x, x)` is an
-  even integer for every dual vector `x`.
-* `TauCeti.IntegralLattice.mul_form_mem_one_of_level_dvd`: a multiple `N` of the level makes
-  `N · B` integral on the dual lattice.
-* `TauCeti.IntegralLattice.level_dvd_iff_gramMatrix` and `TauCeti.IntegralLattice.isLeast_level`:
-  in every carrier basis with Gram matrix `G`, the level is the least positive `N` for which
-  `N • G⁻¹` is integral with even diagonal.
-* `TauCeti.IntegralLattice.IsEven.level_dvd_iff`: for an even lattice, the level divides `N`
-  exactly when `N` kills the discriminant quadratic form.
-* `TauCeti.IntegralLattice.IsEven.level_dvd_of_odd`: for odd `n`, an even lattice whose
-  discriminant group is killed by `n` has level dividing `n`.
-* `TauCeti.IntegralLattice.IsEven.level_eq_addOrderOf`: when the discriminant group is cyclic,
-  the level is the additive order of the quadratic value of a generator.
-* `TauCeti.IntegralLattice.IsEven.level_eq_den`: when that quadratic value is the class of a
-  rational number, the level is its denominator.
-* `TauCeti.IntegralLattice.level_nsmul_mem_carrier` and
-  `TauCeti.IntegralLattice.exponent_discriminantGroup_dvd_level`: the level of a nondegenerate
-  lattice kills `A_L`.
-* `TauCeti.IntegralLattice.level_dvd_two_mul_determinant`: the level divides `2 · det L`.
-* `TauCeti.IntegralLattice.level_pos`: a nondegenerate lattice has positive level.
-* `TauCeti.IntegralLattice.level_eq_one_iff`: a nondegenerate lattice has level one exactly when
-  it is even and unimodular.
-* `TauCeti.IntegralLattice.IsUnimodular.level_eq_two_iff`: a unimodular lattice has level two
-  exactly when it is odd.
-* `TauCeti.IntegralLattice.Isometry.level_eq`: the level is an isometry invariant.
+* {forward}`TauCeti.IntegralLattice.level`: the level of an integral lattice.
+* {forward}`TauCeti.IntegralLattice.level_dvd_iff`: the level divides $`N` exactly when
+  $`N \cdot B(x, x)` is an even integer for every dual vector $`x`.
+* {forward}`TauCeti.IntegralLattice.mul_form_mem_one_of_level_dvd`: a multiple $`N` of the level
+  makes $`N \cdot B` integral on the dual lattice.
+* {forward}`TauCeti.IntegralLattice.level_dvd_iff_gramMatrix` and
+  {forward}`TauCeti.IntegralLattice.isLeast_level`: in every carrier basis with Gram matrix $`G`,
+  the level is the least positive $`N` for which $`N \cdot G^{-1}` is integral with even diagonal.
+* {forward}`TauCeti.IntegralLattice.IsEven.level_dvd_iff`: for an even lattice, the level divides
+  $`N` exactly when $`N` kills the discriminant quadratic form.
+* {forward}`TauCeti.IntegralLattice.IsEven.level_dvd_of_odd`: for odd $`n`, an even lattice whose
+  discriminant group is killed by $`n` has level dividing $`n`.
+* {forward}`TauCeti.IntegralLattice.IsEven.level_eq_addOrderOf`: when the discriminant group is
+  cyclic, the level is the additive order of the quadratic value of a generator.
+* {forward}`TauCeti.IntegralLattice.IsEven.level_eq_den`: when that quadratic value is the class of
+  a rational number, the level is its denominator.
+* {forward}`TauCeti.IntegralLattice.level_nsmul_mem_carrier` and
+  {forward}`TauCeti.IntegralLattice.exponent_discriminantGroup_dvd_level`: the level of a
+  nondegenerate lattice kills $`A_L`.
+* {forward}`TauCeti.IntegralLattice.level_dvd_two_mul_determinant`: the level divides
+  $`2 \cdot \det L`.
+* {forward}`TauCeti.IntegralLattice.level_pos`: a nondegenerate lattice has positive level.
+* {forward}`TauCeti.IntegralLattice.level_eq_one_iff`: a nondegenerate lattice has level one exactly
+  when it is even and unimodular.
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.level_eq_two_iff`: a unimodular lattice has level
+  two exactly when it is odd.
+* {forward}`TauCeti.IntegralLattice.Isometry.level_eq`: the level is an isometry invariant.
 
 ## References
 
-* T. Miyake, *Modular Forms*, §4.9.
-* W. Ebeling, *Lattices and Codes*, Chapter 3.
+* T. Miyake, _Modular Forms_, §4.9.
+* W. Ebeling, _Lattices and Codes_, Chapter 3.
 -/
 
 public section
@@ -76,8 +80,8 @@ namespace IntegralLattice
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- The ideal of integers `N` such that `N · B(x, x)` is an even integer for every dual vector
-`x`. Its nonnegative generator is the level. -/
+/-- The ideal of integers $`N` such that $`N \cdot B(x, x)` is an even integer for every dual vector
+$`x`. Its nonnegative generator is the level. -/
 private def levelIdeal (L : IntegralLattice V) : Ideal ℤ where
   carrier := {N | ∀ x ∈ L.dualCarrier, ∃ k : ℤ, (N : ℚ) * L.norm x = 2 * k}
   zero_mem' _ _ := ⟨0, by simp⟩
@@ -93,22 +97,23 @@ private theorem mem_levelIdeal_iff (L : IntegralLattice V) (N : ℤ) :
     N ∈ L.levelIdeal ↔ ∀ x ∈ L.dualCarrier, ∃ k : ℤ, (N : ℚ) * L.norm x = 2 * k :=
   Iff.rfl
 
-/-- The **level** of an integral lattice: the nonnegative generator of the ideal of integers `N`
-such that `N · B(x, x)` is an even integer for every vector `x` of the dual lattice `Lᵛ`
-(`level_dvd_iff`). It is positive when `L` is nondegenerate (`level_pos`).
+/-- The *level* of an integral lattice: the nonnegative generator of the ideal of integers $`N`
+such that $`N \cdot B(x, x)` is an even integer for every vector $`x` of the dual lattice $`L^v`
+({forward}`level_dvd_iff`). It is positive when {lean}`L` is nondegenerate ({forward}`level_pos`).
 
-For a nondegenerate lattice this is the least positive `N` for which `N • G⁻¹` is an integral
-matrix with even diagonal, `G` being a Gram matrix of `L` (`isLeast_level`). -/
+For a nondegenerate lattice this is the least positive $`N` for which $`N \cdot G^{-1}` is an
+integral matrix with even diagonal, $`G` being a Gram matrix of {lean}`L`
+({forward}`isLeast_level`). -/
 noncomputable def level (L : IntegralLattice V) : ℕ :=
   (Submodule.IsPrincipal.generator L.levelIdeal).natAbs
 
-/-- **The defining property of the level**: it divides `N` exactly when `N · B(x, x)` is an even
-integer for every dual vector `x`. -/
+/-- *The defining property of the level*: it divides {lean}`N` exactly when $`N \cdot B(x, x)` is an
+even integer for every dual vector $`x`. -/
 theorem level_dvd_iff (L : IntegralLattice V) (N : ℤ) :
     (L.level : ℤ) ∣ N ↔ ∀ x ∈ L.dualCarrier, ∃ k : ℤ, (N : ℚ) * L.norm x = 2 * k := by
   rw [level, Int.natAbs_dvd, ← Submodule.IsPrincipal.mem_iff_generator_dvd, mem_levelIdeal_iff]
 
-/-- For a multiple `N` of the level, the form `N · B` is integral on the dual lattice. -/
+/-- For a multiple {lean}`N` of the level, the form $`N \cdot B` is integral on the dual lattice. -/
 theorem mul_form_mem_one_of_level_dvd {L : IntegralLattice V} {N : ℤ} (hN : (L.level : ℤ) ∣ N)
     {x y : V} (hx : x ∈ L.dualCarrier) (hy : y ∈ L.dualCarrier) :
     (N : ℚ) * L.form x y ∈ (1 : Submodule ℤ ℚ) := by
@@ -124,7 +129,8 @@ theorem mul_form_mem_one_of_level_dvd {L : IntegralLattice V} {N : ℤ} (hN : (L
 
 /-! ## The level kills the discriminant group -/
 
-/-- A multiple of the level by a dual vector lies in the lattice, when `L` is nondegenerate. -/
+/-- A multiple of the level by a dual vector lies in the lattice, when {lean}`L` is nondegenerate.
+-/
 theorem level_nsmul_mem_carrier {L : IntegralLattice V} [L.IsNondegenerate] {x : V}
     (hx : x ∈ L.dualCarrier) :
     L.level • x ∈ L.carrier := by
@@ -142,7 +148,7 @@ theorem exponent_discriminantGroup_dvd_level (L : IntegralLattice V) [L.IsNondeg
     rw [← Submodule.Quotient.mk_smul, discriminantGroup_mk_eq_zero_iff]
     exact level_nsmul_mem_carrier x.property
 
-/-- **The level divides twice the determinant.** -/
+/-- *The level divides twice the determinant.* -/
 theorem level_dvd_two_mul_determinant (L : IntegralLattice V) :
     (L.level : ℤ) ∣ 2 * L.determinant := by
   by_cases hdet : L.determinant = 0
@@ -180,8 +186,9 @@ open scoped Matrix
 
 variable (L : IntegralLattice V)
 
-/-- The level can be checked on any rational basis `f` whose integral span is the dual lattice:
-the level divides `N` exactly when `N · B` is integral on `f` with even values on its diagonal. -/
+/-- The level can be checked on any rational basis {lean}`f` whose integral span is the dual
+lattice: the level divides {lean}`N` exactly when $`N \cdot B` is integral on {lean}`f` with even
+values on its diagonal. -/
 private theorem level_dvd_iff_of_dualCarrier_eq_span {ι : Type*} [Finite ι] (f : Basis ι ℚ V)
     (hspan : L.dualCarrier = Submodule.span ℤ (Set.range f)) (N : ℤ) :
     (L.level : ℤ) ∣ N ↔ (∀ i j, (N : ℚ) * L.form (f i) (f j) ∈ (1 : Submodule ℤ ℚ)) ∧
@@ -202,9 +209,9 @@ private theorem level_dvd_iff_of_dualCarrier_eq_span {ι : Type*} [Finite ι] (f
 
 variable [L.IsNondegenerate]
 
-/-- **Basis independence of the level.** In any carrier basis with Gram matrix `G`, the level of
-a nondegenerate lattice divides `N` exactly when `N • G⁻¹` is an integral matrix with even
-diagonal. -/
+/-- *Basis independence of the level.* In any carrier basis with Gram matrix $`G`, the level of a
+nondegenerate lattice divides {lean}`N` exactly when $`N \cdot G^{-1}` is an integral matrix with
+even diagonal. -/
 theorem level_dvd_iff_gramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ L)
     (N : ℤ) :
     (L.level : ℤ) ∣ N ↔ ∃ M : Matrix ι ι ℤ, (∀ i, Even (M i i)) ∧
@@ -243,9 +250,9 @@ theorem level_dvd_iff_gramMatrix {ι : Type v} [Fintype ι] [DecidableEq ι] (b 
     obtain ⟨z, hz⟩ := heven i
     exact ⟨z, by rw [hentry, hz]; push_cast; ring⟩
 
-/-- **The level as a least element.** In any carrier basis with Gram matrix `G`, the level of a
-nondegenerate lattice is the least positive `N` for which `N • G⁻¹` is an integral matrix with
-even diagonal. -/
+/-- *The level as a least element.* In any carrier basis with Gram matrix $`G`, the level of a
+nondegenerate lattice is the least positive $`N` for which $`N \cdot G^{-1}` is an integral matrix
+with even diagonal. -/
 theorem isLeast_level {ι : Type v} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ L) :
     IsLeast {N : ℕ | 0 < N ∧ ∃ M : Matrix ι ι ℤ, (∀ i, Even (M i i)) ∧
       M.map (Int.cast : ℤ → ℚ) = (N : ℚ) • ((L.gramMatrix b).map (Int.cast : ℤ → ℚ))⁻¹}
@@ -258,8 +265,8 @@ end Gram
 
 /-! ## Even lattices: the level annihilates the discriminant form -/
 
-/-- **The level of an even lattice is the annihilator of its discriminant form**: the level
-divides `N` exactly when `N • q_L = 0` on the discriminant group. -/
+/-- *The level of an even lattice is the annihilator of its discriminant form*: the level
+divides {lean}`N` exactly when $`N \cdot q_L = 0` on the discriminant group. -/
 theorem IsEven.level_dvd_iff {L : IntegralLattice V} (hL : L.IsEven) (N : ℤ) :
     (L.level : ℤ) ∣ N ↔ ∀ a : L.DiscriminantGroup, N • L.discriminantQuadraticMap hL a = 0 := by
   rw [L.level_dvd_iff]
@@ -282,10 +289,10 @@ theorem IsEven.level_dvd_iff {L : IntegralLattice V} (hL : L.IsEven) (N : ℤ) :
     rw [norm_apply]
     linear_combination -2 * hk
 
-/-- **For odd `n`, an even lattice whose discriminant group is killed by `n` has level dividing
-`n`.** For `x ∈ Lᵛ` the integer `m = n · B(x, x) = B(x, n x)` satisfies `n m = B(n x, n x) ∈ 2ℤ`,
-so `m` is even when `n` is odd. At `n = 2` this fails: `⟨2⟩` has discriminant group `ℤ/2` and
-level `4`. -/
+/-- *For odd {lean}`n`, an even lattice whose discriminant group is killed by {lean}`n` has level
+dividing {lean}`n`.* For $`x \in L^v` the integer $`m = n \cdot B(x, x) = B(x, n x)` satisfies
+$`n m = B(n x, n x) \in 2\mathbb{Z}`, so $`m` is even when {lean}`n` is odd. At $`n = 2` this fails:
+$`\langle2\rangle` has discriminant group $`\mathbb{Z}/2` and level $`4`. -/
 theorem IsEven.level_dvd_of_odd {L : IntegralLattice V} (hL : L.IsEven) {n : ℕ} (hodd : Odd n)
     (hn : ∀ x : L.DiscriminantGroup, n • x = 0) : L.level ∣ n := by
   rw [← Int.natCast_dvd_natCast, L.level_dvd_iff]
@@ -323,7 +330,7 @@ theorem IsEven.level_eq_addOrderOf {L : IntegralLattice V} (hL : L.IsEven)
       (addOrderOf_dvd_iff_zsmul_eq_zero.mpr ((h _).mp dvd_rfl))
 
 /-- If a class generates the discriminant group of an even lattice and its quadratic value is the
-class of the rational number `r`, the level is the denominator of `r`. -/
+class of the rational number {lean}`r`, the level is the denominator of {lean}`r`. -/
 theorem IsEven.level_eq_den {L : IntegralLattice V} (hL : L.IsEven)
     (a : L.DiscriminantGroup) (ha : AddSubgroup.zmultiples a = ⊤) {r : ℚ}
     (hr : L.discriminantQuadraticMap hL a = (r : AddCircle (1 : ℚ))) :
@@ -335,8 +342,8 @@ theorem IsEven.level_eq_den {L : IntegralLattice V} (hL : L.IsEven)
 
 /-- A nondegenerate lattice has level one exactly when it is even and unimodular.
 
-Nondegeneracy is needed: the zero form on `ℤ` has the whole rational line as its dual lattice, on
-which every norm vanishes, so its level is one although it is not unimodular. -/
+Nondegeneracy is needed: the zero form on $`\mathbb{Z}` has the whole rational line as its dual
+lattice, on which every norm vanishes, so its level is one although it is not unimodular. -/
 theorem level_eq_one_iff (L : IntegralLattice V) [L.IsNondegenerate] :
     L.level = 1 ↔ L.IsEven ∧ L.IsUnimodular := by
   constructor
@@ -380,7 +387,7 @@ namespace Isometry
 variable {W : Type v} [AddCommGroup W] [Module ℚ W] {L : IntegralLattice V}
   {M : IntegralLattice W}
 
-/-- **The level is an isometry invariant.** -/
+/-- *The level is an isometry invariant.* -/
 theorem level_eq (e : Isometry L M) : L.level = M.level := by
   have h (N : ℤ) : (L.level : ℤ) ∣ N ↔ (M.level : ℤ) ∣ N := by
     rw [L.level_dvd_iff, M.level_dvd_iff]

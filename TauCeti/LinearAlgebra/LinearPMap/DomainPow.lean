@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.LinearPMap.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domains of the iterates of a partially defined linear map
 
-A partially defined linear map `A : E →ₗ.[R] E` cannot in general be composed with itself:
-`LinearPMap.comp` asks for `A x ∈ D(A)` at every `x ∈ D(A)`, which is exactly what fails for an
-unbounded operator. What always makes sense is the *domain* of the `n`-th iterate,
+A partially defined linear map $`A` from $`E` to itself over $`R` cannot in general be composed with
+itself: {name}`LinearPMap.comp` asks for $`A x \in D(A)` at every $`x \in D(A)`, which is exactly
+what fails for an unbounded operator. What always makes sense is the _domain_ of the $`n`-th
+iterate,
 
-`D(A⁰) = E`,  `D(Aⁿ⁺¹) = {x ∈ D(A) | A x ∈ D(Aⁿ)}`,
+$`D(A^0) = E`,  $`D(A^{n+1}) = \{x \in D(A) \mid A x \in D(A^n)\}`,
 
-the largest submodule on which `A` may be applied `n` times in succession. This file defines it
-and develops its elementary structure: it shrinks as `n` grows, `D(A¹)` is `D(A)`, and `A` maps
-`D(Aⁿ⁺¹)` into `D(Aⁿ)`.
+the largest submodule on which $`A` may be applied $`n` times in succession. This file defines it
+and develops its elementary structure: it shrinks as $`n` grows, $`D(A^1)` is $`D(A)`, and $`A` maps
+$`D(A^{n+1})` into $`D(A^n)`.
 
-The intended consumer is the theory of strongly continuous semigroups, where `D(Aⁿ)` for the
-infinitesimal generator `A` is the space of vectors whose orbit is `n` times continuously
-differentiable, and where the density of every `D(Aⁿ)` is the standard regularisation statement.
+The intended consumer is the theory of strongly continuous semigroups, where $`D(A^n)` for the
+infinitesimal generator $`A` is the space of vectors whose orbit is $`n` times continuously
+differentiable, and where the density of every $`D(A^n)` is the standard regularisation statement.
 
 ## Main declarations
 
-* `LinearPMap.domainPow`: the submodule `D(Aⁿ)`, written `A.domainPow n`.
-* `LinearPMap.mem_domainPow_succ`: the recursive membership criterion defining it.
-* `LinearPMap.domainPow_antitone`: `D(Aⁿ)` decreases with `n`.
-* `LinearPMap.apply_mem_domainPow`: `A` maps `D(Aⁿ⁺¹)` into `D(Aⁿ)`.
-* `LinearPMap.map_mem_domainPow_of_intertwines`: transport along arbitrary intertwiners.
-* `LinearPMap.isInvariant_iInf_domainPow`: invariance of the intersection of all iterated domains.
+* {forward}`LinearPMap.domainPow`: the submodule $`D(A^n)`, written
+  {forward_lean (ns := LinearPMap)}`fun {R E : Type} [Ring R] [AddCommGroup E] [Module R E] (A : E →ₗ.[R] E) (n : ℕ) => A.domainPow n`.
+* {forward}`LinearPMap.mem_domainPow_succ`: the recursive membership criterion defining it.
+* {forward}`LinearPMap.domainPow_antitone`: $`D(A^n)` decreases with $`n`.
+* {forward}`LinearPMap.apply_mem_domainPow`: $`A` maps $`D(A^{n+1})` into $`D(A^n)`.
+* {forward}`LinearPMap.map_mem_domainPow_of_intertwines`: transport along arbitrary intertwiners.
+* {forward}`LinearPMap.isInvariant_iInf_domainPow`: invariance of the intersection of all iterated
+  domains.
 -/
 
 public section
@@ -40,8 +46,8 @@ namespace LinearPMap
 
 variable {R E : Type*} [Ring R] [AddCommGroup E] [Module R E]
 
-/-- The domain `D(Aⁿ)` of the `n`-th iterate of a partially defined linear map `A`: the
-submodule of vectors to which `A` may be applied `n` times in succession. -/
+/-- The domain $`D(A^n)` of the $`n`-th iterate of a partially defined linear map {lean}`A`: the
+submodule of vectors to which {lean}`A` may be applied $`n` times in succession. -/
 def domainPow (A : E →ₗ.[R] E) : ℕ → Submodule R E
   | 0 => ⊤
   | n + 1 => Submodule.map A.domain.subtype ((domainPow A n).comap A.toFun)
@@ -53,7 +59,8 @@ theorem domainPow_succ (A : E →ₗ.[R] E) (n : ℕ) :
     domainPow A (n + 1) = Submodule.map A.domain.subtype ((domainPow A n).comap A.toFun) :=
   (rfl)
 
-/-- Membership in `D(Aⁿ⁺¹)`: a vector of `D(A)` whose image under `A` lies in `D(Aⁿ)`. -/
+/-- Membership in $`D(A^{n+1})`: a vector of $`D(A)` whose image under {lean}`A` lies in $`D(A^n)`.
+-/
 @[simp]
 theorem mem_domainPow_succ {A : E →ₗ.[R] E} {n : ℕ} {x : E} :
     x ∈ domainPow A (n + 1) ↔ ∃ hx : x ∈ A.domain, A ⟨x, hx⟩ ∈ domainPow A n := by
@@ -77,7 +84,7 @@ theorem domainPow_succ_le (A : E →ₗ.[R] E) (n : ℕ) : domainPow A (n + 1) �
       obtain ⟨hxd, hAx⟩ := mem_domainPow_succ.mp hx
       exact mem_domainPow_succ.mpr ⟨hxd, ih hAx⟩
 
-/-- The iterated domains `D(Aⁿ)` decrease as the iteration count increases. -/
+/-- The iterated domains $`D(A^n)` decrease as the iteration count increases. -/
 theorem domainPow_antitone (A : E →ₗ.[R] E) : Antitone (domainPow A) :=
   antitone_nat_of_succ_le (domainPow_succ_le A)
 
@@ -85,7 +92,7 @@ theorem domainPow_succ_le_domain (A : E →ₗ.[R] E) (n : ℕ) : domainPow A (n
   rw [← domainPow_one A]
   exact domainPow_antitone A (Nat.succ_le_succ (Nat.zero_le n))
 
-/-- `A` maps `D(Aⁿ⁺¹)` into `D(Aⁿ)`. -/
+/-- {lean}`A` maps $`D(A^{n+1})` into $`D(A^n)`. -/
 theorem apply_mem_domainPow {A : E →ₗ.[R] E} {n : ℕ} {x : E} (hx : x ∈ domainPow A (n + 1)) :
     A ⟨x, domainPow_succ_le_domain A n hx⟩ ∈ domainPow A n :=
   (mem_domainPow_succ.mp hx).choose_spec

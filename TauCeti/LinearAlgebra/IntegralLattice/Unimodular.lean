@@ -13,6 +13,9 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular integral lattices
@@ -29,28 +32,31 @@ than reproving Smith normal form.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.IsUnimodular`: equality of the carrier and dual carrier.
-* `TauCeti.IntegralLattice.natCard_discriminantGroup`: the formula
-  `#A_L = |det Gram(L)|`.
-* `TauCeti.IntegralLattice.isUnimodular_iff_subsingleton_discriminantGroup`: the quotient
+* {forward}`TauCeti.IntegralLattice.IsUnimodular`: equality of the carrier and dual carrier.
+* {name}`TauCeti.IntegralLattice.natCard_discriminantGroup`: the formula
+  $`\#A_L = |\det \operatorname{Gram}(L)|`.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_iff_subsingleton_discriminantGroup`: the quotient
   criterion.
-* `TauCeti.IntegralLattice.isUnimodular_iff_integralForm_bijective`: the perfect-pairing
+* {forward}`TauCeti.IntegralLattice.isUnimodular_iff_integralForm_bijective`: the perfect-pairing
   criterion.
-* `TauCeti.IntegralLattice.IsUnimodular.isPerfPair_integralForm`: the integral form of a
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.isPerfPair_integralForm`: the integral form of a
   unimodular lattice is a perfect pairing.
-* `TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one`: in a unimodular lattice
-  every primitive vector pairs to `1` with some lattice vector.
-* `TauCeti.IntegralLattice.isUnimodular_iff_discriminant_eq_one`: the determinant criterion.
-* `TauCeti.IntegralLattice.integralPairingEquiv`: the restricted pairing as a linear equivalence.
-* `TauCeti.IntegralLattice.isUnimodular_neg_iff`: form negation preserves unimodularity.
-* `TauCeti.IntegralLattice.isUnimodular_orthogonalSum_iff`: an orthogonal sum is unimodular
+* {forward}`TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one`: in a unimodular
+  lattice every primitive vector pairs to $`1` with some lattice vector.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_iff_discriminant_eq_one`: the determinant
+  criterion.
+* {forward}`TauCeti.IntegralLattice.integralPairingEquiv`: the restricted pairing as a linear
+  equivalence.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_neg_iff`: form negation preserves unimodularity.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_orthogonalSum_iff`: an orthogonal sum is unimodular
   exactly when both summands are.
-* `TauCeti.IntegralLattice.isUnimodular_hyperbolicPlane`: the hyperbolic plane is unimodular.
+* {forward}`TauCeti.IntegralLattice.isUnimodular_hyperbolicPlane`: the hyperbolic plane is
+  unimodular.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -173,7 +179,7 @@ noncomputable def integralPairingEquiv (hL : L.IsUnimodular) :
   LinearEquiv.ofBijective L.integralForm
     (L.isUnimodular_iff_integralForm_bijective.mp hL)
 
-/-- The underlying linear map of `integralPairingEquiv` is the restricted integral form. -/
+/-- The underlying linear map of {name}`integralPairingEquiv` is the restricted integral form. -/
 @[simp]
 theorem integralPairingEquiv_toLinearMap (hL : L.IsUnimodular) :
     (L.integralPairingEquiv hL).toLinearMap = L.integralForm := by
@@ -189,7 +195,7 @@ theorem IsUnimodular.isPerfPair_integralForm {L : IntegralLattice V} (hL : L.IsU
   let _ : L.IsNondegenerate := ⟨hL.nondegenerate⟩
   .of_bijective _ (L.isUnimodular_iff_integralForm_bijective.mp hL)
 
-/-- In a unimodular lattice every primitive vector pairs to `1` with some lattice vector. -/
+/-- In a unimodular lattice every primitive vector pairs to $`1` with some lattice vector. -/
 theorem IsUnimodular.exists_integralForm_eq_one {L : IntegralLattice V} (hL : L.IsUnimodular)
     {v : L} (hv : IsPrimitive v) : ∃ w : L, L.integralForm v w = 1 := by
   obtain ⟨f, hf⟩ := isPrimitive_def.1 hv
@@ -213,7 +219,8 @@ theorem isUnimodular_iff_discriminant_eq_one :
   · exact iff_of_false (fun h ↦ hL ⟨h.nondegenerate⟩) fun h ↦
       hL ⟨(L.discriminant_pos_iff).mp (by omega)⟩
 
-/-- An integral lattice is unimodular exactly when its signed determinant is a unit of `ℤ`. -/
+/-- An integral lattice is unimodular exactly when its signed determinant is a unit of
+$`\mathbb{Z}`. -/
 theorem isUnimodular_iff_isUnit_determinant :
     L.IsUnimodular ↔ IsUnit L.determinant := by
   rw [L.isUnimodular_iff_discriminant_eq_one, L.discriminant_def,
@@ -237,7 +244,7 @@ theorem isUnimodular_iff_natAbs_gramDet_eq_one {ι : Type v} [Fintype ι] [Decid
   rw [L.isUnimodular_iff_discriminant_eq_one, L.discriminant_eq_natAbs_gramDet e]
 
 /-- In every carrier basis, unimodularity is equivalent to the signed Gram determinant being a
-unit of `ℤ`; in particular, determinant `-1` is allowed. -/
+unit of $`\mathbb{Z}`; in particular, determinant $`-1` is allowed. -/
 theorem isUnimodular_iff_isUnit_gramDet {ι : Type v} [Fintype ι] [DecidableEq ι]
     (e : Basis ι ℤ L) :
     L.IsUnimodular ↔ IsUnit (L.gramDet e) := by

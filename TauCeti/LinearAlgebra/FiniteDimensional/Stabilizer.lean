@@ -7,28 +7,34 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Pointwise
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of finite-dimensional subspaces
 
-Let a group `α` act on a vector space `V` over a division ring `K` by `K`-linear maps. Under
-Mathlib's pointwise action of `α` on `Submodule K V`, the stabilizer of a subspace `S` consists of
-the `g` with `g • S = S`. When `S` is finite-dimensional, the inclusion `g • S ≤ S` already forces
-equality, since `g` acts by a linear automorphism and so `g • S` has the same dimension as `S`.
-Thus `g` stabilizes `S` exactly when it maps every vector of `S` into `S`.
+Let a group $`\alpha` act on a vector space $`V` over a division ring $`K` by $`K`-linear maps.
+Under Mathlib's pointwise action of $`\alpha` on the {name}`Submodule`s of $`V`, the stabilizer
+of a subspace $`S` consists of the $`g` with $`g \cdot S = S`. When $`S` is finite-dimensional,
+the inclusion
+$`g \cdot S \le S` already forces equality, since $`g` acts by a linear automorphism and so
+$`g \cdot S` has the same dimension as $`S`. Thus $`g` stabilizes $`S` exactly when it maps every
+vector of $`S` into $`S`.
 
-This is the criterion that makes the normalizer `{g | g S g⁻¹ ⊆ S}` of a finite-dimensional
-subspace `S` of an algebra a subgroup of its units, through the conjugation action
-`ConjAct Aˣ`; an infinite-dimensional subspace can be mapped strictly into itself, as the shift
-`eᵢ ↦ eᵢ₊₁` maps the span of `{eᵢ : i ≥ 0}` in a space with basis `(eᵢ)_{i ∈ ℤ}`.
+This is the criterion that makes the normalizer $`\{g \mid g S g^{-1} \subseteq S\}` of a
+finite-dimensional subspace $`S` of an algebra a subgroup of its units, through the conjugation
+action $`\operatorname{ConjAct}(A^\times)`; an infinite-dimensional subspace can be mapped strictly
+into itself, as the shift $`e_i \mapsto e_{i+1}` maps the span of $`\{e_i : i \ge 0\}` in a space
+with basis $`(e_i)_{i \in \mathbb{Z}}`.
 
 ## Main results
 
-* `Submodule.pointwise_smul_eq_of_le`: if `g • S ≤ S` for finite-dimensional `S`, then
-  `g • S = S`.
-* `Submodule.mem_stabilizer_iff_pointwise_smul_le`,
-  `Submodule.mem_stabilizer_iff_forall_smul_mem`: `g` stabilizes a finite-dimensional `S` exactly
-  when `g • S ≤ S`, that is, when `g • x ∈ S` for every `x ∈ S`.
+* {forward}`Submodule.pointwise_smul_eq_of_le`: if $`g \cdot S \le S` for finite-dimensional $`S`,
+  then $`g \cdot S = S`.
+* {forward}`Submodule.mem_stabilizer_iff_pointwise_smul_le`,
+  {forward}`Submodule.mem_stabilizer_iff_forall_smul_mem`: $`g` stabilizes a finite-dimensional $`S`
+  exactly when $`g \cdot S \le S`, that is, when $`g \cdot x \in S` for every $`x \in S`.
 -/
 
 public section

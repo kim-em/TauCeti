@@ -9,12 +9,14 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Norm
 public import Mathlib.Data.Sym.Sym2
 import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Antipodal pairs in a lattice norm shell
 
-The antipodal pairs of norm `n` are the unordered pairs `s(x, -x)` of lattice vectors of
-norm `n`. They are represented in Mathlib's `Sym2`, so the choice of sign is forgotten.
-For nonzero `n`, negation has no fixed point in the shell and each pair has exactly two
+The antipodal pairs of norm $`n` are the unordered pairs $`s(x, -x)` of lattice vectors of
+norm $`n`. They are represented in Mathlib's {name}`Sym2`, so the choice of sign is forgotten.
+For nonzero $`n`, negation has no fixed point in the shell and each pair has exactly two
 representatives. Consequently a finite shell has twice as many vectors as antipodal pairs.
 
 An integral-lattice isometry transports these pairs by applying its carrier equivalence to
@@ -22,7 +24,7 @@ both entries. Such pairs provide the domain for a projective lattice-isometry ac
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11.
 -/
 
 public section
@@ -34,11 +36,11 @@ universe u v
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 variable {W : Type v} [AddCommGroup W] [Module ℚ W]
 
-/-- Unordered antipodal pairs of lattice vectors of norm `n`. -/
+/-- Unordered antipodal pairs of lattice vectors of norm {lean}`n`. -/
 def antipodalPairs (L : IntegralLattice V) (n : ℚ) : Set (Sym2 L) :=
   (fun x : L ↦ s(x, -x)) '' L.vectorsOfNorm n
 
-/-- A pair belongs to the antipodal shell exactly when it has a representative of norm `n`. -/
+/-- A pair belongs to the antipodal shell exactly when it has a representative of norm {lean}`n`. -/
 theorem mem_antipodalPairs {L : IntegralLattice V} {n : ℚ} {p : Sym2 L} :
     p ∈ L.antipodalPairs n ↔ ∃ x ∈ L.vectorsOfNorm n, s(x, -x) = p :=
   Iff.rfl

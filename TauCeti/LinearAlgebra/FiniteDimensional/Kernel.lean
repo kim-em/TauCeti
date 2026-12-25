@@ -7,42 +7,46 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension bounds for kernels of linear maps
 
 ## A common zero of fewer linear functionals than the dimension
 
-Let `F` be a ring with the strong rank condition, for example a division ring or a nontrivial
-commutative ring. Let `V` be an `F`-module, and let `φ i : V → F` be linear functionals indexed
-by a finite type `ι`. If `ι` has fewer elements than `Module.finrank F V`, then some nonzero
-`v ∈ V` satisfies `φ i v = 0` for every `i`
-(`TauCeti.exists_ne_zero_forall_apply_eq_zero_of_card_lt_finrank`). If the map
-`v ↦ (φ i v)_i` into `ι → F` were injective, then Mathlib's
-`LinearMap.finrank_le_finrank_of_injective` would give `Module.finrank F V ≤ Nat.card ι`.
+Let $`F` be a ring with the strong rank condition, for example a division ring or a nontrivial
+commutative ring. Let $`V` be an $`F`-module, and let $`\varphi i : V \to F` be linear functionals
+indexed by a finite type $`\iota`. If $`\iota` has fewer elements than {name}`Module.finrank` of
+$`V` over $`F`, then some nonzero $`v \in V` satisfies $`\varphi i v = 0` for every $`i`
+({forward}`TauCeti.exists_ne_zero_forall_apply_eq_zero_of_card_lt_finrank`). If the map
+$`v \mapsto (\varphi i v)_i` into $`\iota \to F` were injective, then Mathlib's
+{name}`LinearMap.finrank_le_finrank_of_injective` would give
+$`\operatorname{finrank}_F V \le \operatorname{card} \iota`.
 
 Auxiliary polynomial constructions use it: the coefficients of the polynomial are the unknowns,
 and each prescribed vanishing condition is one functional.
 
 ## Bounding a kernel by cutting
 
-Let `A`, `A₁` and `A₂` be linear maps over a division ring, `A₁` and `A₂` with linear right
-inverses `Q₁` and `Q₂` and finite-dimensional kernels, and let `c₁` and `c₂` cut the domain of `A`
-into the domains of `A₁` and `A₂`. If projecting the cut pieces to the kernels of `A₁` and `A₂`
-along the ranges of `Q₁` and `Q₂` is injective on the kernel of `A`, then
-`dim ker A ≤ dim ker A₁ + dim ker A₂`
-(`LinearMap.finiteDimensional_and_finrank_ker_le_of_cut`). Gluing arguments for Fredholm operators
-use it, with `A` the glued operator and `A₁`, `A₂` the operators on the pieces.
+Let $`A`, $`A_1` and $`A_2` be linear maps over a division ring, $`A_1` and $`A_2` with linear right
+inverses $`Q_1` and $`Q_2` and finite-dimensional kernels, and let $`c_1` and $`c_2` cut the domain
+of $`A` into the domains of $`A_1` and $`A_2`. If projecting the cut pieces to the kernels of $`A_1`
+and $`A_2` along the ranges of $`Q_1` and $`Q_2` is injective on the kernel of $`A`, then
+$`\dim \ker A \le \dim \ker A_1 + \dim \ker A_2`
+({forward}`LinearMap.finiteDimensional_and_finrank_ker_le_of_cut`). Gluing arguments for Fredholm
+operators use it, with $`A` the glued operator and $`A_1`, $`A_2` the operators on the pieces.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Fewer linear functionals than the dimension have a common nonzero zero.** If the finite
-family `φ` has fewer members than `Module.finrank F V`, then some `v ≠ 0` satisfies `φ i v = 0`
-for every `i`. The ring `F` has the strong rank condition, so the map `v ↦ (φ i v)_i` into
-`ι → F` cannot be injective. -/
+/-- *Fewer linear functionals than the dimension have a common nonzero zero.* If the finite family
+{lean}`φ` has fewer members than {lean}`Module.finrank F V`, then some $`v \ne 0` satisfies
+$`\varphi i v = 0` for every $`i`. The ring {lean}`F` has the strong rank condition, so the map
+$`v \mapsto (\varphi i v)_i` into $`\iota \to F` cannot be injective. -/
 theorem exists_ne_zero_forall_apply_eq_zero_of_card_lt_finrank {F V ι : Type*} [Ring F]
     [StrongRankCondition F] [AddCommGroup V] [Module F V] [Finite ι] (φ : ι → V →ₗ[F] F)
     (h : Nat.card ι < Module.finrank F V) : ∃ v : V, v ≠ 0 ∧ ∀ i, φ i v = 0 := by
@@ -61,13 +65,15 @@ theorem exists_ne_zero_forall_apply_eq_zero_of_card_lt_finrank {F V ι : Type*} 
 
 end TauCeti
 
-/-- **A dimension bound from cutting.** Let `A`, `A₁` and `A₂` be linear maps, `A₁` and `A₂` with
-linear right inverses `Q₁` and `Q₂` and finite-dimensional kernels, and let `c₁` and `c₂` be linear
-maps cutting the domain of `A` into the domains of `A₁` and `A₂`. If the only element of the kernel
-of `A` whose two cut pieces are killed by the projections `ξ ↦ ξ - Qᵢ (Aᵢ ξ)` onto the kernels of
-`A₁` and `A₂` is `0`, then the kernel of `A` is finite-dimensional, of dimension at most
-`dim ker A₁ + dim ker A₂`: projecting the cut pieces to the kernels of `A₁` and `A₂` along the
-ranges of `Q₁` and `Q₂` is injective on it. -/
+/-- *A dimension bound from cutting.* Let {lean}`A`, {lean}`A₁` and {lean}`A₂` be linear maps,
+{lean}`A₁` and {lean}`A₂` with linear right inverses {lean}`Q₁` and {lean}`Q₂` and
+finite-dimensional kernels, and let {lean}`c₁` and {lean}`c₂` be linear maps cutting the domain of
+{lean}`A` into the domains of {lean}`A₁` and {lean}`A₂`. If the only element of the kernel of
+{lean}`A` whose two cut pieces are killed by the projections $`\xi \mapsto \xi - Q_i(A_i(\xi))` onto
+the kernels of {lean}`A₁` and {lean}`A₂` is $`0`, then the kernel of {lean}`A` is
+finite-dimensional, of dimension at most $`\dim \ker A_1 + \dim \ker A_2`: projecting the cut pieces
+to the kernels of {lean}`A₁` and {lean}`A₂` along the ranges of {lean}`Q₁` and {lean}`Q₂` is
+injective on it. -/
 theorem LinearMap.finiteDimensional_and_finrank_ker_le_of_cut {K X X₁ X₂ Y Y₁ Y₂ : Type*}
     [DivisionRing K] [AddCommGroup X] [Module K X] [AddCommGroup X₁] [Module K X₁]
     [AddCommGroup X₂] [Module K X₂] [AddCommGroup Y] [Module K Y] [AddCommGroup Y₁] [Module K Y₁]

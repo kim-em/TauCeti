@@ -13,31 +13,37 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 
 import TauCeti.Algebra.Module.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements and saturation of integral sublattices
 
-For an integral lattice `L` and a submodule `S ≤ L`, the rational span of the orthogonal
-complement `S^⊥` inside `L` equals the rational orthogonal complement of `ℚ ⊗ S`.
-When `L` is nondegenerate:
+For an integral lattice $`L` and a submodule $`S \le L`, the rational span of the orthogonal
+complement $`S^\perp` inside $`L` equals the rational orthogonal complement of
+$`\mathbb{Q} \otimes S`. When $`L` is nondegenerate:
 
-* `L.restrict S^⊥` is nondegenerate if and only if `L.restrict S` is nondegenerate;
-* the double orthogonal `S^⊥⊥` is the saturation of `S` in `L`, i.e., the set of vectors
-  `w ∈ L` such that `k • w ∈ S` for some nonzero integer `k`.
+* the restriction of $`L` to $`S^\perp` is nondegenerate if and only if the restriction of $`L` to
+  $`S` is nondegenerate;
+* the double orthogonal $`S^{\perp\perp}` is the saturation of $`S` in $`L`, i.e., the set of
+  vectors $`w \in L` such that $`k \cdot w \in S` for some nonzero integer $`k`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.range_restrictMap_orthogonal`: rational span of `S^⊥` equals `(ℚ ⊗ S)^⊥`.
-* `TauCeti.IntegralLattice.isNondegenerate_restrict_orthogonal_iff`: `S^⊥` is nondegenerate iff
-  `S` is nondegenerate.
-* `TauCeti.IntegralLattice.disjoint_orthogonal_of_restrict_isNondegenerate`: a nondegenerate
-  sublattice is disjoint from its orthogonal complement.
-* `TauCeti.IntegralLattice.mem_orthogonal_orthogonal_iff`: `w ∈ S^⊥⊥ ↔ ∃ k ≠ 0, k • w ∈ S`.
+* {forward}`TauCeti.IntegralLattice.range_restrictMap_orthogonal`: rational span of $`S^\perp`
+  equals $`(\mathbb{Q} \otimes S)^\perp`.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_restrict_orthogonal_iff`: $`S^\perp` is
+  nondegenerate iff $`S` is nondegenerate.
+* {forward}`TauCeti.IntegralLattice.disjoint_orthogonal_of_restrict_isNondegenerate`: a
+  nondegenerate sublattice is disjoint from its orthogonal complement.
+* {forward}`TauCeti.IntegralLattice.mem_orthogonal_orthogonal_iff`:
+  $`w \in S^{\perp\perp} \iff \exists k \ne 0,\ k \cdot w \in S`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4–1.5.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4–1.5.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -50,7 +56,9 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- The rational image of `S^⊥` equals the orthogonal complement of the rational image of `S`. -/
+/-- The rational image of $`S^\perp` equals the orthogonal complement of the rational image of
+{lean}`S`.
+-/
 theorem range_restrictMap_orthogonal (L : IntegralLattice V) (S : Submodule ℤ L) :
     LinearMap.range (L.restrictMap (L.integralForm.orthogonal S)) =
       L.form.orthogonal (LinearMap.range (L.restrictMap S)) := by
@@ -78,7 +86,8 @@ theorem range_restrictMap_orthogonal (L : IntegralLattice V) (S : Submodule ℤ 
     rw [restrictMap_tmul, Submodule.coe_mk, ← Int.cast_smul_eq_zsmul ℚ,
       inv_smul_smul₀ (Int.cast_ne_zero.mpr hk)]
 
-/-- When `L` is nondegenerate, `S^⊥` has nondegenerate restriction if and only if `S` does. -/
+/-- When {lean}`L` is nondegenerate, $`S^\perp` has nondegenerate restriction if and only if
+{lean}`S` does. -/
 theorem isNondegenerate_restrict_orthogonal_iff (L : IntegralLattice V) [L.IsNondegenerate]
     (S : Submodule ℤ L) :
     (L.restrict (L.integralForm.orthogonal S)).IsNondegenerate ↔
@@ -104,8 +113,9 @@ theorem disjoint_orthogonal_of_restrict_isNondegenerate (L : IntegralLattice V)
   rw [integralForm_restrictCarrierEquiv]
   exact hx z
 
-/-- In a nondegenerate lattice, the double orthogonal `S^⊥⊥` is the saturation of `S`: a vector
-`w ∈ L` lies in `S^⊥⊥` if and only if some nonzero integer multiple of `w` lies in `S`. -/
+/-- In a nondegenerate lattice, the double orthogonal $`S^{\perp\perp}` is the saturation of
+{lean}`S`: a vector $`w \in L` lies in $`S^{\perp\perp}` if and only if some nonzero integer
+multiple of {lean}`w` lies in {lean}`S`. -/
 theorem mem_orthogonal_orthogonal_iff (L : IntegralLattice V) [L.IsNondegenerate]
     (S : Submodule ℤ L) (w : L) :
     w ∈ L.integralForm.orthogonal (L.integralForm.orthogonal S) ↔

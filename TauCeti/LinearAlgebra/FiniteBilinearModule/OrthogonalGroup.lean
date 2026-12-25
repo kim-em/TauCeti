@@ -9,34 +9,39 @@ public import Mathlib.Algebra.GroupWithZero.Subgroup
 public import Mathlib.Data.FunLike.Fintype
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal groups of finite quadratic modules
 
-The orthogonal group `O(A)` of a finite quadratic module consists of its additive automorphisms
+The orthogonal group $`O(A)` of a finite quadratic module consists of its additive automorphisms
 preserving the quadratic map. This file specializes the general quadratic-map orthogonal group to
 finite quadratic modules and records its action on the underlying module and its isotropic and
 Lagrangian subgroups. The imported generic orthogonal-group API transports this group across
-isometries of finite quadratic modules, and `QuadraticMap.orthogonalGroupEquivIsometryEquiv`
-identifies its underlying type with the type `Isometry A A` of self-isometries of `A`.
+isometries of finite quadratic modules, and
+{name (full := TauCeti.QuadraticMap.orthogonalGroupEquivIsometryEquiv)}`QuadraticMap.orthogonalGroupEquivIsometryEquiv`
+identifies its underlying type with the type
+{forward_lean (ns := TauCeti.FiniteQuadraticModule)}`Isometry A A` of self-isometries of $`A`.
 
 These actions are the group-theoretic interface used when discriminant-form automorphisms act on
 gluing data and primitive embeddings.
 
 ## Main definitions
 
-* `TauCeti.FiniteQuadraticModule.orthogonalGroup`: the group `O(A)`.
+* {forward}`TauCeti.FiniteQuadraticModule.orthogonalGroup`: the group $`O(A)`.
 
 ## Main results
 
-* `TauCeti.FiniteQuadraticModule.finite_orthogonalGroup`: `O(A)` is finite.
-* `TauCeti.FiniteQuadraticModule.isIsotropic_smul_iff` and
-  `TauCeti.FiniteQuadraticModule.isLagrangian_smul_iff`: `O(A)` preserves the two classes of
-  subgroups used in gluing theory.
+* {forward}`TauCeti.FiniteQuadraticModule.finite_orthogonalGroup`: $`O(A)` is finite.
+* {forward}`TauCeti.FiniteQuadraticModule.isIsotropic_smul_iff` and
+  {forward}`TauCeti.FiniteQuadraticModule.isLagrangian_smul_iff`: $`O(A)` preserves the two classes
+  of subgroups used in gluing theory.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
 -/
 
 public section
@@ -45,7 +50,7 @@ namespace TauCeti.FiniteQuadraticModule
 
 open scoped Pointwise
 
-/-- The orthogonal group `O(A)` of a finite quadratic module `A`. -/
+/-- The orthogonal group $`O(A)` of a finite quadratic module {lean}`A`. -/
 abbrev orthogonalGroup (A : FiniteQuadraticModule) : Subgroup (A ≃ₗ[ℤ] A) :=
   QuadraticMap.orthogonalGroup A.quadratic
 
@@ -56,19 +61,20 @@ instance finite_orthogonalGroup (A : FiniteQuadraticModule) : Finite (orthogonal
   have : Finite (A ≃ₗ[ℤ] A) := FunLike.finite _
   infer_instance
 
-/-- Negating the quadratic map of `A` does not change its orthogonal group: `O(-q) = O(q)`. -/
+/-- Negating the quadratic map of {lean}`A` does not change its orthogonal group: $`O(-q) = O(q)`.
+-/
 @[simp]
 theorem orthogonalGroup_neg (A : FiniteQuadraticModule) :
     orthogonalGroup A.neg = orthogonalGroup A :=
   TauCeti.orthogonalGroup_neg
 
-/-- The action of `O(A)` on `A` preserves the quadratic map. -/
+/-- The action of $`O(A)` on {lean}`A` preserves the quadratic map. -/
 @[simp]
 theorem quadratic_smul (g : orthogonalGroup A) (x : A) :
     A.quadratic (g • x) = A.quadratic x :=
   QuadraticMap.map_app_of_mem_orthogonalGroup g.property x
 
-/-- Pointwise transport of an additive subgroup by an element of `O(A)` is its image under the
+/-- Pointwise transport of an additive subgroup by an element of $`O(A)` is its image under the
 corresponding self-isometry. -/
 theorem smul_eq_map_toAddEquiv (g : orthogonalGroup A) (H : AddSubgroup A) :
     g • H = H.map (QuadraticMap.orthogonalGroupEquivIsometryEquiv A.quadratic g).toAddEquiv := by

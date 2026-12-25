@@ -16,20 +16,25 @@ set_option doc.verso true
 /-!
 # Symmetric exterior product of linear maps on the second exterior power
 
-When $`2` is invertible in a commutative ring $`R`, any two linear maps `f, g : M →ₗ[R] N` induce
-`exteriorPower.symmMap₂ f g : ⋀[R]^2 M →ₗ[R] ⋀[R]^2 N` given on pure wedges by
-`(f ∧ g)(u ∧ v) = ⅟2 • (f u ∧ g v + g u ∧ f v)`. On the diagonal `symmMap₂ f f = map 2 f`, and
-pairing an endomorphism with {name}`id` gives half the derivation action `exteriorPower.lieMap 2`.
-Polarizing `map 2` yields `symmMap₂ f g = ⅟2 • (map 2 (f + g) - map 2 f - map 2 g)`.
+When $`2` is invertible in a commutative ring $`R`, any two linear maps $`f, g` from $`M` to $`N`
+(linear over $`R`) induce an $`R`-linear map {forward}`exteriorPower.symmMap₂`
+$`\operatorname{symmMap}_2(f, g) : \bigwedge^2_R M \to \bigwedge^2_R N` given on pure wedges by
+$`(f \wedge g)(u \wedge v) = \frac{1}{2}(f(u) \wedge g(v) + g(u) \wedge f(v))`. On the diagonal
+$`\operatorname{symmMap}_2(f, f) = \operatorname{map}(2, f)`, and pairing an endomorphism with
+{name}`id` gives half the derivation action {name}`exteriorPower.lieMap` in degree $`2`.
+Polarizing {name (full := exteriorPower.map)}`map` in degree $`2` yields
+$`\operatorname{symmMap}_2(f, g) = \frac{1}{2}(\operatorname{map}(2, f + g) - \operatorname{map}(2, f) - \operatorname{map}(2, g))`.
 
-In Riemannian geometry (`Böhm–Wilking, Section 2`; cf. `Besse, Section 1.G` for the unnormalized
-bilinear-form Kulkarni–Nomizu product $`h \odot k`), this `⅟2`-normalized operator wedge product is
-the operator-side counterpart of the Kulkarni–Nomizu product, expressing the scalar curvature
-operator via $`id \land id = id` and the traceless-Ricci operator via `Ric₀ ∧ id`.
+In Riemannian geometry (Böhm–Wilking, Section 2; cf. Besse, Section 1.G for the unnormalized
+bilinear-form Kulkarni–Nomizu product $`h \odot k`), this $`\frac{1}{2}`-normalized operator wedge
+product is the operator-side counterpart of the Kulkarni–Nomizu product, expressing the scalar
+curvature operator via $`id \land id = id` and the traceless-Ricci operator via
+$`\operatorname{Ric}_0 \land \operatorname{id}`.
 
 ## Main definitions
 
-* {forward}`exteriorPower.symmMap₂`: `(f, g) ↦ (u ∧ v ↦ ⅟2 • (f u ∧ g v + g u ∧ f v))`.
+* {forward}`exteriorPower.symmMap₂`:
+  $`(f, g) \mapsto (u \wedge v \mapsto \frac{1}{2}(f(u) \wedge g(v) + g(u) \wedge f(v)))`.
 
 ## Main results
 
@@ -65,8 +70,9 @@ private noncomputable def symmWedgeBilin (f g : M →ₗ[R] N) : M →ₗ[R] M �
 private theorem isAlt_symmWedgeBilin (f g : M →ₗ[R] N) : (symmWedgeBilin f g).IsAlt := fun x ↦ by
   simp [symmWedgeBilin, ιMulti_two_swap (f x) (g x)]
 
-/-- The symmetric exterior product of two linear maps `f, g : M →ₗ[R] N` on the second exterior
-power, characterized by `symmMap₂ f g (u ∧ v) = ⅟2 • (f u ∧ g v + g u ∧ f v)`. -/
+/-- The symmetric exterior product of two linear maps $`f, g` from $`M` to $`N` (linear over $`R`)
+on the second exterior power, characterized by
+$`\operatorname{symmMap}_2(f, g)(u \wedge v) = \frac{1}{2}(f(u) \wedge g(v) + g(u) \wedge f(v))`. -/
 noncomputable def symmMap₂ :
     (M →ₗ[R] N) →ₗ[R] (M →ₗ[R] N) →ₗ[R] (⋀[R]^2 M →ₗ[R] ⋀[R]^2 N) := by
   refine LinearMap.mk₂ R (fun f g ↦ alternatingMapLinearEquiv
@@ -77,7 +83,8 @@ noncomputable def symmMap₂ :
     LinearMap.mk₂_apply, Matrix.cons_val_zero, Matrix.cons_val_one, ιMulti_two_add_left,
     ιMulti_two_add_right, ιMulti_two_smul_left, ιMulti_two_smul_right] <;> module
 
-/-- On $`u \land v`, {lean}`symmMap₂ f g` evaluates to `⅟2 • (f u ∧ g v + g u ∧ f v)`. -/
+/-- On $`u \land v`, {lean}`symmMap₂ f g` evaluates to
+$`\frac{1}{2}(f(u) \wedge g(v) + g(u) \wedge f(v))`. -/
 @[simp] theorem symmMap₂_apply_ιMulti (f g : M →ₗ[R] N) (u v : M) :
     symmMap₂ f g (ιMulti R 2 ![u, v]) =
       ⅟(2 : R) • (ιMulti R 2 ![f u, g v] + ιMulti R 2 ![g u, f v]) := by
@@ -98,7 +105,8 @@ theorem symmMap₂_comm (f g : M →ₗ[R] N) : symmMap₂ f g = symmMap₂ g f 
   linearMap_ext_ιMulti_two fun _ _ ↦ by simp only [symmMap₂_apply_ιMulti, map_apply_ιMulti_two,
     ← two_smul R, smul_smul, invOf_mul_self, one_smul]
 
-/-- Polarization identity expressing {lean}`symmMap₂ f g` in terms of `exteriorPower.map 2`. -/
+/-- Polarization identity expressing {lean}`symmMap₂ f g` in terms of {name}`exteriorPower.map` in
+degree $`2`. -/
 theorem symmMap₂_eq_invOf_two_smul_map_add_sub (f g : M →ₗ[R] N) :
     symmMap₂ f g = ⅟(2 : R) • (map 2 (f + g) - map 2 f - map 2 g) := by
   have h : map 2 (f + g) - map 2 f - map 2 g = (2 : R) • symmMap₂ f g := by
@@ -122,7 +130,8 @@ theorem symmMap₂_id_left (f : Module.End R M) :
 variable {P : Type*} [AddCommGroup P] [Module R P]
 
 /-- Composition law for {name}`symmMap₂`:
-`(f₁ ∧ g₁) ∘ (f₂ ∧ g₂) = ⅟2 • ((f₁ ∘ f₂) ∧ (g₁ ∘ g₂) + (f₁ ∘ g₂) ∧ (g₁ ∘ f₂))`. -/
+$`(f_1 \wedge g_1) \circ (f_2 \wedge g_2) = \frac{1}{2}((f_1 \circ f_2) \wedge (g_1 \circ g_2) + (f_1 \circ g_2) \wedge (g_1 \circ f_2))`.
+-/
 theorem symmMap₂_comp_symmMap₂ (f₁ g₁ : N →ₗ[R] P) (f₂ g₂ : M →ₗ[R] N) :
     (symmMap₂ f₁ g₁).comp (symmMap₂ f₂ g₂) =
       ⅟(2 : R) • (symmMap₂ (f₁.comp f₂) (g₁.comp g₂) + symmMap₂ (f₁.comp g₂) (g₁.comp f₂)) :=
@@ -149,7 +158,8 @@ variable {R M N M' N' : Type*} [CommRing R] [Invertible (2 : R)]
   [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
 
 /-- Transporting {lean}`exteriorPower.symmMap₂ f g` along domain and codomain equivalences
-{lean}`e₁` and {lean}`e₂` transports each factor via `e₁.arrowCongr e₂`. -/
+{lean}`e₁` and {lean}`e₂` transports each factor via {name}`LinearEquiv.arrowCongr` of {lean}`e₁`
+and {lean}`e₂`. -/
 theorem exteriorPower_arrowCongr_symmMap₂ (e₁ : M ≃ₗ[R] M') (e₂ : N ≃ₗ[R] N')
     (f g : M →ₗ[R] N) :
     ((e₁.exteriorPower 2).arrowCongr (e₂.exteriorPower 2)) (exteriorPower.symmMap₂ f g) =

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a linearly independent family by members of a spanning family
 
-Over a division ring, a linearly independent family `f` can be completed to a linearly independent
-spanning family by adding members of any spanning family `e`, keeping track of which members were
-added: `LinearIndependent.exists_linearIndependent_sumElim` gives a set `u` of indices of `e` such
-that `Sum.elim f (e ∘ (↑) : u → V)` is linearly independent and spans. This is the indexed form of
-Mathlib's `Basis.extendLe`, which works with sets of vectors and so cannot tell a member of `f`
-from an equal member of `e`. It is Mathlib's `exists_linearIndepOn_extension` applied to the family
-`Sum.elim f e`.
+Over a division ring, a linearly independent family $`f` can be completed to a linearly independent
+spanning family by adding members of any spanning family $`e`, keeping track of which members were
+added: {forward}`LinearIndependent.exists_linearIndependent_sumElim` gives a set $`u` of indices of
+$`e` such that {forward_lean}`Sum.elim f (e ∘ Subtype.val : ↥(u : Set ι) → V)` is linearly
+independent and spans. This is the indexed form of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Basis.VectorSpace")}`Module.Basis.extendLe`, which works with
+sets of vectors and so cannot tell a member of $`f` from an equal member of $`e`. It is Mathlib's
+{name}`exists_linearIndepOn_extension` applied to the family {forward_lean}`Sum.elim f e`.
 
-The typical use completes a linearly independent family of linear forms on `ι → K` by coordinate
-forms, whose values at a point are bounded by its coordinates.
+The typical use completes a linearly independent family of linear forms on $`\iota \to K` by
+coordinate forms, whose values at a point are bounded by its coordinates.
 
-Extending the empty family instead gives `TauCeti.exists_linearIndepOn_span_image_eq`: every family
-`v` has a linearly independent subfamily, indexed by a set `s`, spanning the same subspace as `v`.
-This is Mathlib's `exists_linearIndependent'` with the subfamily indexed by a set of the original
-indices rather than by a new type.
+Extending the empty family instead gives {forward}`TauCeti.exists_linearIndepOn_span_image_eq`:
+every family $`v` has a linearly independent subfamily, indexed by a set $`s`, spanning the same
+subspace as $`v`. This is Mathlib's {name}`exists_linearIndependent'` with the subfamily indexed by
+a set of the original indices rather than by a new type.
 -/
 
 public section
@@ -35,8 +39,9 @@ namespace LinearIndependent
 
 variable {K V τ ι : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- A linearly independent family `f` extends, by members of a spanning family `e`, to a linearly
-independent spanning family `Sum.elim f (e ∘ (↑) : u → V)`. -/
+/-- A linearly independent family {lean}`f` extends, by members of a spanning family {lean}`e`, to a
+linearly independent spanning family
+{forward_lean}`Sum.elim f (e ∘ Subtype.val : ↥(u : Set ι) → V)`. -/
 theorem exists_linearIndependent_sumElim {f : τ → V} (hf : LinearIndependent K f) {e : ι → V}
     (he : span K (range e) = ⊤) :
     ∃ u : Set ι, LinearIndependent K (Sum.elim f fun j : u ↦ e j) ∧
@@ -68,8 +73,8 @@ namespace TauCeti
 
 variable {K V ι : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- Every family `v` has a linearly independent subfamily, indexed by a set `s`, that spans the same
-subspace as the whole family. -/
+/-- Every family {lean}`v` has a linearly independent subfamily, indexed by a set $`s`, that spans
+the same subspace as the whole family. -/
 theorem exists_linearIndepOn_span_image_eq (v : ι → V) :
     ∃ s : Set ι, LinearIndepOn K v s ∧ span K (v '' s) = span K (range v) := by
   have h0 := linearIndepOn_empty K v

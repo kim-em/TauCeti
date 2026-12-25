@@ -12,44 +12,49 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Bilinear
 public import TauCeti.LinearAlgebra.IntegralLattice.Even
 
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant quadratic modules of even integral lattices
 
-For an even nondegenerate integral lattice `L`, the half-norm of a dual vector descends to its
+For an even nondegenerate integral lattice $`L`, the half-norm of a dual vector descends to its
 discriminant group:
 
-```text
-q_L (x + L) = L.form x x / 2 mod Z.
-```
+$$`q_L(x + L) = \operatorname{form}_L(x, x) / 2 \bmod Z.`
 
-Evenness is exactly what makes this independent of the representative.  Indeed, translating `x`
-by a lattice vector `l` changes the half-norm by `L.form x l + L.form l l / 2`; the first term is
-integral because `x` lies in the dual lattice, and the second is integral because `L` is even.
-The polar of the descended quadratic map is the discriminant pairing
-`b_L (x + L) (y + L) = L.form x y mod Z`.
+Evenness is exactly what makes this independent of the representative. Indeed, translating $`x` by a
+lattice vector $`l` changes the half-norm by
+$`\operatorname{form}_L(x, l) + \operatorname{form}_L(l, l) / 2`; the first term is integral because
+$`x` lies in the dual lattice, and the second is integral because $`L` is even. The polar of the
+descended quadratic map is the discriminant pairing
+$`b_L(x + L, y + L) = \operatorname{form}_L(x, y) \bmod Z`.
 
-The construction uses Mathlib's `QuadraticMap.lift`: the half-norm first defines a quadratic map
-on the dual carrier, and evenness puts the original carrier in its quadratic radical.  The final
-package reuses `discriminantBilinearModule` as its underlying finite bilinear module, so its
-nondegeneracy and its functoriality under lattice isometries are inherited from the bilinear
-construction.
+The construction uses Mathlib's {name}`QuadraticMap.lift`: the half-norm first defines a quadratic
+map on the dual carrier, and evenness puts the original carrier in its quadratic radical. The final
+package reuses {name}`TauCeti.IntegralLattice.discriminantBilinearModule` as its underlying finite
+bilinear module, so its nondegeneracy and its functoriality under lattice isometries are inherited
+from the bilinear construction.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.discriminantQuadraticMap`: the descended half-norm on `A_L`.
-* `TauCeti.IntegralLattice.discriminantQuadraticModule`: the packaged finite quadratic module.
-* `TauCeti.IntegralLattice.isNondegenerate_discriminantQuadraticModule`: nondegeneracy of its
-  polar pairing.
-* `TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry`,
-  `discriminantQuadraticIsometry_refl`, `discriminantQuadraticIsometry_symm`,
-  `discriminantQuadraticIsometry_symm_apply`, `discriminantQuadraticIsometry_trans`:
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticMap`: the descended half-norm on $`A_L`.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticModule`: the packaged finite quadratic
+  module.
+* {forward}`TauCeti.IntegralLattice.isNondegenerate_discriminantQuadraticModule`: nondegeneracy of
+  its polar pairing.
+* {forward}`TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry`,
+  {forward (full := TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry_refl)}`discriminantQuadraticIsometry_refl`,
+  {forward (full := TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry_symm)}`discriminantQuadraticIsometry_symm`,
+  {forward (full := TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry_symm_apply)}`discriminantQuadraticIsometry_symm_apply`,
+  {forward (full := TauCeti.IntegralLattice.Isometry.discriminantQuadraticIsometry_trans)}`discriminantQuadraticIsometry_trans`:
   functoriality under lattice isometry.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, section 1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, section 1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -62,7 +67,7 @@ namespace IntegralLattice
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- Half the ambient form on two dual-carrier vectors, reduced modulo `Z`.
+/-- Half the ambient form on two dual-carrier vectors, reduced modulo $`Z`.
 
 Its associated quadratic map is the half-norm before quotienting by the original carrier. -/
 private def dualCarrierHalfFormModOne (L : IntegralLattice V) :
@@ -90,7 +95,7 @@ private theorem dualCarrierHalfNormModOne_apply (L : IntegralLattice V)
       ((L.form x x / 2 : ℚ) : AddCircle (1 : ℚ)) :=
   rfl
 
-/-- For an even lattice, its original carrier lies in the radical of the half-norm modulo `Z` on
+/-- For an even lattice, its original carrier lies in the radical of the half-norm modulo $`Z` on
 the dual carrier.  This is the representative-independence condition for the discriminant
 quadratic map. -/
 private theorem carrierInDual_le_radical_dualCarrierHalfNormModOne
@@ -121,13 +126,13 @@ private theorem carrierInDual_le_radical_dualCarrierHalfNormModOne
 /-- The discriminant quadratic map of an even integral lattice, in the half-norm convention.
 
 The definition does not require nondegeneracy; that hypothesis is needed only to make the
-discriminant group finite and hence package it as a `FiniteQuadraticModule`. -/
+discriminant group finite and hence package it as a {name}`FiniteQuadraticModule`. -/
 noncomputable def discriminantQuadraticMap (L : IntegralLattice V) (hL : L.IsEven) :
     QuadraticMap ℤ L.DiscriminantGroup (AddCircle (1 : ℚ)) :=
   L.dualCarrierHalfNormModOne.lift L.carrierInDual
     (L.carrierInDual_le_radical_dualCarrierHalfNormModOne hL)
 
-/-- On a representative, the discriminant quadratic map is the ambient half-norm modulo `Z`. -/
+/-- On a representative, the discriminant quadratic map is the ambient half-norm modulo $`Z`. -/
 @[simp]
 theorem discriminantQuadraticMap_mk (L : IntegralLattice V) (hL : L.IsEven)
     (x : L.dualCarrier) :

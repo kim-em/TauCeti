@@ -11,54 +11,63 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Signed
 public import TauCeti.LinearAlgebra.IntegralLattice.Unit
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-neighbors of the standard lattice without unit vectors
 
-Let `L` be an integral lattice on `ℚⁿ`, with the dot product, which is a Kneser two-neighbor of
-the standard lattice `Iₙ = ℤⁿ` and contains none of the coordinate vectors `eᵢ`. Then:
+Let $`L` be an integral lattice on $`\mathbb{Q}^n`, with the dot product, which is a Kneser
+two-neighbor of the standard lattice $`I_n = \mathbb{Z}^n` and contains none of the coordinate
+vectors $`e_i`. Then:
 
-* `L ∩ ℤⁿ` is the checkerboard lattice `Dₙ` of integral vectors with even coordinate sum;
-* `L = Dₙ ∪ (y + Dₙ)` for a vector `y` whose coordinates all lie in `ℤ + 1/2`;
-* `4 ∣ n`, because `y · y ∈ ℤ` while `4 (y · y) = ∑ (2 yᵢ)² ≡ n (mod 4)`;
-* if `8 ∣ n`, then `L` is isometric to the spinor glue lattice `Dₙ⁺`, and in rank eight it is
-  isometric to the `E₈` root lattice.
+* $`L \cap \mathbb{Z}^n` is the checkerboard lattice $`D_n` of integral vectors with even coordinate
+  sum;
+* $`L = D_n \cup (y + D_n)` for a vector $`y` whose coordinates all lie in $`\mathbb{Z} + 1/2`;
+* $`4 \mid n`, because $`y \cdot y \in \mathbb{Z}` while
+  $`4 (y \cdot y) = \sum (2 y_i)^2 \equiv n \pmod{4}`;
+* if $`8 \mid n`, then $`L` is isometric to the spinor glue lattice $`D_n^+`, and in rank eight it
+  is isometric to the $`E_8` root lattice.
 
-Besides integrality, the argument only uses that `L ∩ ℤⁿ` has index two in both lattices. As
-neither `eᵢ` nor `eⱼ` lies in `L`, their sum does, so `yᵢ + yⱼ` is an integer for every
-`y ∈ L`; a vector `y ∈ L ∖ ℤⁿ` is therefore half-integral in every coordinate. Pairing with `y`
-then shows that a vector of `L ∩ ℤⁿ` has even coordinate sum, and index two gives the reverse
-inclusion. Finally `y` is congruent modulo `Dₙ` to the spinor `(1/2, …, 1/2)` or becomes so after
-changing the sign of one coordinate, and such a sign change preserves `Dₙ` and the dot product.
+Besides integrality, the argument only uses that $`L \cap \mathbb{Z}^n` has index two in both
+lattices. As neither $`e_i` nor $`e_j` lies in $`L`, their sum does, so $`y_i + y_j` is an integer
+for every $`y \in L`; a vector $`y \in L \setminus \mathbb{Z}^n` is therefore half-integral in every
+coordinate. Pairing with $`y` then shows that a vector of $`L \cap \mathbb{Z}^n` has even coordinate
+sum, and index two gives the reverse inclusion. Finally $`y` is congruent modulo $`D_n` to the
+spinor $`(1/2, \ldots, 1/2)` or becomes so after changing the sign of one coordinate, and such a
+sign change preserves $`D_n` and the dot product.
 
-The same statements hold for a two-neighbor `L` of any lattice `N` given with an isometry
-`Iₙ ≅ N`, provided `L` has no vectors of norm one: moving both lattices to `ℚⁿ` along the isometry
-turns the vectors `eᵢ` into vectors of norm one. A positive definite unimodular lattice with a
-vector of norm one splits off `I₁`, and a two-neighbor along a vector of norm four acquires such a
-vector, so these statements identify a lattice without vectors of norm one from a neighbor
-isometric to `Iₙ`.
+The same statements hold for a two-neighbor $`L` of any lattice $`N` given with an isometry
+$`I_n \cong N`, provided $`L` has no vectors of norm one: moving both lattices to $`\mathbb{Q}^n`
+along the isometry turns the vectors $`e_i` into vectors of norm one. A positive definite unimodular
+lattice with a vector of norm one splits off $`I_1`, and a two-neighbor along a vector of norm four
+acquires such a vector, so these statements identify a lattice without vectors of norm one from a
+neighbor isometric to $`I_n`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice`:
-  `L = Dₙ ∪ (y + Dₙ)` with `y` half-integral.
-* `TauCeti.IntegralLattice.carrier_inf_eq_checkerboardCarrier_of_isNeighbor_unitLattice`:
-  `L ∩ ℤⁿ = Dₙ`.
-* `TauCeti.IntegralLattice.four_dvd_of_isNeighbor_unitLattice`: `4 ∣ n`.
-* `TauCeti.IntegralLattice.nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice`:
-  `L ≅ Dₙ⁺` when `8 ∣ n`.
-* `TauCeti.IntegralLattice.nonempty_isometry_typeE₈RootLattice_of_isNeighbor_unitLattice`:
-  `L ≅ E₈` in rank eight.
-* `TauCeti.IntegralLattice.four_dvd_of_isNeighbor_of_isometry_unitLattice` and its companions
-  `nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_of_isometry_unitLattice` and
-  `nonempty_isometry_typeE₈RootLattice_of_isNeighbor_of_isometry_unitLattice`: the same for a
-  two-neighbor without vectors of norm one of a lattice isometric to `Iₙ`.
+* {forward}`TauCeti.IntegralLattice.exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice`:
+  $`L = D_n \cup (y + D_n)` with $`y` half-integral.
+* {forward}`TauCeti.IntegralLattice.carrier_inf_eq_checkerboardCarrier_of_isNeighbor_unitLattice`:
+  $`L \cap \mathbb{Z}^n = D_n`.
+* {forward}`TauCeti.IntegralLattice.four_dvd_of_isNeighbor_unitLattice`: $`4 \mid n`.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice`:
+  $`L \cong D_n^+` when $`8 \mid n`.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_typeE₈RootLattice_of_isNeighbor_unitLattice`:
+  $`L \cong E_8` in rank eight.
+* {forward}`TauCeti.IntegralLattice.four_dvd_of_isNeighbor_of_isometry_unitLattice` and its
+  companions
+  {forward (full := TauCeti.IntegralLattice.nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_of_isometry_unitLattice)}`nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_of_isometry_unitLattice`
+  and
+  {forward (full := TauCeti.IntegralLattice.nonempty_isometry_typeE₈RootLattice_of_isNeighbor_of_isometry_unitLattice)}`nonempty_isometry_typeE₈RootLattice_of_isNeighbor_of_isometry_unitLattice`:
+  the same for a two-neighbor without vectors of norm one of a lattice isometric to $`I_n`.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241--250.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 16, §1, and
-  Chapter 4, §7.3, for the lattices `Dₙ⁺`.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241--250.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 16, §1, and
+  Chapter 4, §7.3, for the lattices $`D_n^+`.
 -/
 
 public section
@@ -67,7 +76,7 @@ namespace TauCeti.IntegralLattice
 
 variable {n : ℕ} {L : IntegralLattice (Fin n → ℚ)}
 
-/-- A vector outside `ℤⁿ` has a coordinate which is not an integer. -/
+/-- A vector outside $`\mathbb{Z}^n` has a coordinate which is not an integer. -/
 private theorem exists_forall_intCast_ne_of_notMem_unitLattice {y : Fin n → ℚ}
     (hyZ : y ∉ (unitLattice (Fin n)).carrier) : ∃ j, ∀ z : ℤ, (z : ℚ) ≠ y j := by
   by_contra! hall
@@ -78,7 +87,7 @@ section
 variable (h : L.IsNeighbor (unitLattice (Fin n)) 2)
 include h
 
-/-- The dot product of two vectors of a neighbor of `Iₙ` is an integer. -/
+/-- The dot product of two vectors of a neighbor of $`I_n` is an integer. -/
 private theorem exists_intCast_eq_sum_mul {x y : Fin n → ℚ} (hx : x ∈ L.carrier)
     (hy : y ∈ L.carrier) : ∃ z : ℤ, (z : ℚ) = ∑ i, x i * y i := by
   obtain ⟨z, hz⟩ := Submodule.mem_one.1 (L.form_mem_one ⟨x, hx⟩ ⟨y, hy⟩)
@@ -86,7 +95,8 @@ private theorem exists_intCast_eq_sum_mul {x y : Fin n → ℚ} (hx : x ∈ L.ca
   rw [← unitLattice_form_apply, ← h.form_eq]
   exact hz
 
-/-- Two vectors of `ℤⁿ` outside the neighbor `L` add up to a vector of `L`. -/
+/-- Two vectors of $`\mathbb{Z}^n` outside the neighbor {lean}`L` add up to a vector of {lean}`L`.
+-/
 private theorem add_mem_carrier_of_notMem {a b : Fin n → ℚ}
     (ha : a ∈ (unitLattice (Fin n)).carrier) (hb : b ∈ (unitLattice (Fin n)).carrier)
     (haL : a ∉ L.carrier) (hbL : b ∉ L.carrier) : a + b ∈ L.carrier := by
@@ -94,7 +104,7 @@ private theorem add_mem_carrier_of_notMem {a b : Fin n → ℚ}
     (iff_of_false (fun h' ↦ haL h'.1) fun h' ↦ hbL h'.1)
   exact this.1
 
-/-- A neighbor of `Iₙ` has a vector outside `ℤⁿ`. -/
+/-- A neighbor of $`I_n` has a vector outside $`\mathbb{Z}^n`. -/
 private theorem exists_mem_carrier_notMem_unitLattice :
     ∃ y ∈ L.carrier, y ∉ (unitLattice (Fin n)).carrier := by
   by_contra! hle
@@ -104,8 +114,8 @@ private theorem exists_mem_carrier_notMem_unitLattice :
   rw [h.relIndex_inf_left] at h1
   exact absurd h1 (by norm_num)
 
-/-- A vector of `L ∩ ℤⁿ` has even coordinate sum: pairing it with a half-integral `y ∈ L` gives
-an integer. -/
+/-- A vector of $`L \cap \mathbb{Z}^n` has even coordinate sum: pairing it with a half-integral
+$`y \in L` gives an integer. -/
 private theorem mem_checkerboardCarrier_of_mem {y : Fin n → ℚ} (hy : y ∈ L.carrier)
     (hyk : ∀ i, ∃ k : ℤ, y i = k + 1 / 2) {x : Fin n → ℚ} (hx : x ∈ L.carrier)
     (hxZ : x ∈ (unitLattice (Fin n)).carrier) : x ∈ checkerboardCarrier n := by
@@ -124,7 +134,7 @@ private theorem mem_checkerboardCarrier_of_mem {y : Fin n → ℚ} (hy : y ∈ L
 variable (h₁ : ∀ i, Pi.single i (1 : ℚ) ∉ L.carrier)
 include h₁
 
-/-- A vector of a neighbor of `Iₙ` without coordinate vectors which is not in `ℤⁿ` is
+/-- A vector of a neighbor of $`I_n` without coordinate vectors which is not in $`\mathbb{Z}^n` is
 half-integral in every coordinate. -/
 private theorem exists_eq_add_half_of_notMem_unitLattice {y : Fin n → ℚ} (hy : y ∈ L.carrier)
     (hyZ : y ∉ (unitLattice (Fin n)).carrier) (i : Fin n) : ∃ k : ℤ, y i = k + 1 / 2 := by
@@ -145,7 +155,7 @@ private theorem exists_eq_add_half_of_notMem_unitLattice {y : Fin n → ℚ} (hy
   push_cast at hm ⊢
   linarith
 
-/-- **The intersection of `Iₙ` with a two-neighbor without coordinate vectors is `Dₙ`.** -/
+/-- *The intersection of $`I_n` with a two-neighbor without coordinate vectors is $`D_n`.* -/
 theorem carrier_inf_eq_checkerboardCarrier_of_isNeighbor_unitLattice :
     L.carrier ⊓ (unitLattice (Fin n)).carrier = checkerboardCarrier n := by
   obtain ⟨y, hy, hyZ⟩ := exists_mem_carrier_notMem_unitLattice h
@@ -164,9 +174,9 @@ theorem carrier_inf_eq_checkerboardCarrier_of_isNeighbor_unitLattice :
   exact single_one_notMem_checkerboardCarrier n j <| by
     simpa using (checkerboardCarrier n).sub_mem hsum hx
 
-/-- **The two-neighbors of `Iₙ` without coordinate vectors.** If `L` is a Kneser two-neighbor of
-the standard lattice `ℤⁿ` containing no coordinate vector `eᵢ`, then `L = Dₙ ∪ (y + Dₙ)` for a
-vector `y` whose coordinates all lie in `ℤ + 1/2`. -/
+/-- *The two-neighbors of $`I_n` without coordinate vectors.* If {lean}`L` is a Kneser two-neighbor
+of the standard lattice $`\mathbb{Z}^n` containing no coordinate vector $`e_i`, then
+$`L = D_n \cup (y + D_n)` for a vector $`y` whose coordinates all lie in $`\mathbb{Z} + 1/2`. -/
 theorem exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice :
     ∃ y : Fin n → ℚ, (∀ i, ∃ k : ℤ, y i = k + 1 / 2) ∧
       ∀ x, x ∈ L.carrier ↔ x ∈ checkerboardCarrier n ∨ x - y ∈ checkerboardCarrier n := by
@@ -187,8 +197,9 @@ theorem exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice :
     · exact hDL hx
     · simpa using L.carrier.add_mem (hDL hx) hy
 
-/-- **A two-neighbor of `Iₙ` without coordinate vectors has rank divisible by four.** The glue
-vector `y` has half-integral coordinates, so `y · y = ∑ (kᵢ² + kᵢ) + n / 4` must be an integer. -/
+/-- *A two-neighbor of $`I_n` without coordinate vectors has rank divisible by four.* The glue
+vector $`y` has half-integral coordinates, so $`y \cdot y = \sum (k_i^2 + k_i) + n / 4` must be an
+integer. -/
 theorem four_dvd_of_isNeighbor_unitLattice : 4 ∣ n := by
   obtain ⟨y, hyk, hL⟩ := exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice h h₁
   have hy : y ∈ L.carrier := (hL y).2 (Or.inr (by simp))
@@ -208,10 +219,10 @@ theorem four_dvd_of_isNeighbor_unitLattice : 4 ∣ n := by
 
 end
 
-/-! ### The isometry with `Dₙ⁺` -/
+/-! ### The isometry with $`D_n^+` -/
 
-/-- A lattice with the dot product of the form `Dₙ ∪ (y + Dₙ)`, where a signed change of
-coordinates carries `y` into the spinor coset, is the image of `Dₙ⁺` under that change. -/
+/-- A lattice with the dot product of the form $`D_n \cup (y + D_n)`, where a signed change of
+coordinates carries {lean}`y` into the spinor coset, is the image of $`D_n^+` under that change. -/
 private theorem nonempty_isometry_checkerboardPlusLattice_of_signedEquiv (hn : 8 ∣ n)
     (hform : L.form = (unitLattice (Fin n)).form) {y : Fin n → ℚ}
     (hL : ∀ x, x ∈ L.carrier ↔ x ∈ checkerboardCarrier n ∨ x - y ∈ checkerboardCarrier n)
@@ -240,9 +251,9 @@ section
 variable (h : L.IsNeighbor (unitLattice (Fin n)) 2) (h₁ : ∀ i, Pi.single i (1 : ℚ) ∉ L.carrier)
 include h h₁
 
-/-- **A two-neighbor of `Iₙ` without coordinate vectors is `Dₙ⁺`**, for `8 ∣ n`. Its glue vector
-is congruent modulo `Dₙ` either to the spinor `(1/2, …, 1/2)` or, after changing the sign of one
-coordinate, to it. -/
+/-- *A two-neighbor of $`I_n` without coordinate vectors is $`D_n^+`*, for $`8 \mid n`. Its glue
+vector is congruent modulo $`D_n` either to the spinor $`(1/2, \ldots, 1/2)` or, after changing the
+sign of one coordinate, to it. -/
 theorem nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice (hn : 8 ∣ n) :
     Nonempty (Isometry (checkerboardPlusLattice n hn) L) := by
   obtain ⟨y, hyk, hL⟩ := exists_forall_mem_carrier_iff_of_isNeighbor_unitLattice h h₁
@@ -276,28 +287,29 @@ theorem nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice (hn 
 
 end
 
-/-- **A two-neighbor of `I₈` without coordinate vectors is `E₈`.** -/
+/-- *A two-neighbor of $`I_8` without coordinate vectors is $`E_8`.* -/
 theorem nonempty_isometry_typeE₈RootLattice_of_isNeighbor_unitLattice
     {L : IntegralLattice (Fin 8 → ℚ)} (h : L.IsNeighbor (unitLattice (Fin 8)) 2)
     (h₁ : ∀ i, Pi.single i (1 : ℚ) ∉ L.carrier) : Nonempty (Isometry typeE₈RootLattice L) :=
   (nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice h h₁ (by decide)).map
     typeE₈IsometryD8Plus.trans
 
-/-! ### Two-neighbors of a lattice isometric to `Iₙ` -/
+/-! ### Two-neighbors of a lattice isometric to $`I_n` -/
 
 section Isometry
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L N : IntegralLattice V}
 
-/-- Moving a two-neighbor of a lattice isometric to `Iₙ` to `ℚⁿ` gives a two-neighbor of `Iₙ`. -/
+/-- Moving a two-neighbor of a lattice isometric to $`I_n` to $`\mathbb{Q}^n` gives a two-neighbor
+of $`I_n`. -/
 private theorem isNeighbor_transport_symm (e : Isometry (unitLattice (Fin n)) N)
     (h : L.IsNeighbor N 2) :
     (L.transport (e : (Fin n → ℚ) ≃ₗ[ℚ] V).symm).IsNeighbor (unitLattice (Fin n)) 2 := by
   have h' := h.transport (e : (Fin n → ℚ) ≃ₗ[ℚ] V).symm
   rwa [e.transport_symm_eq] at h'
 
-/-- A two-neighbor without vectors of norm one of a lattice isometric to `Iₙ`, moved to `ℚⁿ` along
-that isometry, contains no coordinate vector. -/
+/-- A two-neighbor without vectors of norm one of a lattice isometric to $`I_n`, moved to
+$`\mathbb{Q}^n` along that isometry, contains no coordinate vector. -/
 private theorem single_one_notMem_transport_symm (e : Isometry (unitLattice (Fin n)) N)
     (h : L.IsNeighbor N 2) (h₁ : L.vectorsOfNorm 1 = ∅) (i : Fin n) :
     Pi.single i (1 : ℚ) ∉ (L.transport (e : (Fin n → ℚ) ≃ₗ[ℚ] V).symm).carrier := by
@@ -312,14 +324,14 @@ variable (e : Isometry (unitLattice (Fin n)) N) (h : L.IsNeighbor N 2)
   (h₁ : L.vectorsOfNorm 1 = ∅)
 include e h h₁
 
-/-- **A two-neighbor of `Iₙ` without vectors of norm one has rank divisible by four.** Here `Iₙ`
-is any lattice `N` given with an isometry from the standard lattice. -/
+/-- *A two-neighbor of $`I_n` without vectors of norm one has rank divisible by four.* Here $`I_n`
+is any lattice {lean}`N` given with an isometry from the standard lattice. -/
 theorem four_dvd_of_isNeighbor_of_isometry_unitLattice : 4 ∣ n :=
   four_dvd_of_isNeighbor_unitLattice (isNeighbor_transport_symm e h)
     (single_one_notMem_transport_symm e h h₁)
 
-/-- **A two-neighbor of `Iₙ` without vectors of norm one is `Dₙ⁺`**, for `8 ∣ n`. Here `Iₙ` is
-any lattice `N` given with an isometry from the standard lattice. -/
+/-- *A two-neighbor of $`I_n` without vectors of norm one is $`D_n^+`*, for $`8 \mid n`. Here $`I_n`
+is any lattice {lean}`N` given with an isometry from the standard lattice. -/
 theorem nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_of_isometry_unitLattice
     (hn : 8 ∣ n) : Nonempty (Isometry (checkerboardPlusLattice n hn) L) :=
   (nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_unitLattice
@@ -328,8 +340,8 @@ theorem nonempty_isometry_checkerboardPlusLattice_of_isNeighbor_of_isometry_unit
 
 end Isometry
 
-/-- **A two-neighbor of `I₈` without vectors of norm one is `E₈`.** Here `I₈` is any lattice `N`
-given with an isometry from the standard lattice. -/
+/-- *A two-neighbor of $`I_8` without vectors of norm one is $`E_8`.* Here $`I_8` is any lattice
+{lean}`N` given with an isometry from the standard lattice. -/
 theorem nonempty_isometry_typeE₈RootLattice_of_isNeighbor_of_isometry_unitLattice
     {V : Type*} [AddCommGroup V] [Module ℚ V] {L N : IntegralLattice V}
     (e : Isometry (unitLattice (Fin 8)) N) (h : L.IsNeighbor N 2) (h₁ : L.vectorsOfNorm 1 = ∅) :

@@ -9,21 +9,23 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.RankTwo.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The small-exponent dyadic relations
 
 Multiplying a cyclic coefficient by five leaves its quadratic form of order two unchanged
 up to isometry. For bilinear forms, all odd cyclic coefficients of order two give the
-same form, the polar forms of `u^{(2)}(2)` and `v^{(2)}(2)` agree, and multiplication by
+same form, the polar forms of $`u^{(2)}(2)` and $`v^{(2)}(2)` agree, and multiplication by
 five leaves a cyclic form of order four unchanged. These are Nikulin's exceptional
 small-exponent relations. The rank-two assertion concerns only the polar forms; the
-quadratic forms of `u` and `v` at order two differ.
+quadratic forms of $`u` and $`v` at order two differ.
 
 The cyclic bilinear coefficient-congruence construction also applies at every exponent.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(i), (j).
 -/
 

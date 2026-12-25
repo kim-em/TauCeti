@@ -8,48 +8,53 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear
 public import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discriminant module of a Construction A lattice is `C⊥ / C`
+# The discriminant module of a Construction A lattice is $`C\bot / C`
 
-Let `C ≤ (ℤ/m)^ι` be a self-orthogonal additive code. Inside the coordinate alphabet
-`(ℤ/m)^ι`, whose pairing is `(x ⬝ᵥ y) / m`, the orthogonal complement of `C` is its Euclidean dual
-`C⊥`, so the orthogonal quotient of `C` is the finite bilinear module `C⊥ / C`. This file
-identifies it with the discriminant bilinear module of the Construction A lattice `P_m(C)`:
+Let $`C \le (\mathbb{Z}/m)^{\iota}` be a self-orthogonal additive code. Inside the coordinate
+alphabet $`(\mathbb{Z}/m)^{\iota}`, whose pairing is $`(x \cdot y) / m`, the orthogonal complement
+of $`C` is its Euclidean dual $`C\bot`, so the orthogonal quotient of $`C` is the finite bilinear
+module $`C\bot / C`. This file identifies it with the discriminant bilinear module of the
+Construction A lattice $`P_m(C)`:
 
-```text
+```
 A_{P_m(C)} ≅ C⊥ / C.
 ```
 
-The class of an integer vector `z` of the dual lattice `P_m(C⊥)` goes to the class of its
-coordinatewise reduction modulo `m`. When `m` is even and `C` is quadratically isotropic, so that
-`P_m(C)` is even, the same map is an isometry of finite quadratic modules for the half-norm
+The class of an integer vector $`z` of the dual lattice $`P_m(C\bot)` goes to the class of its
+coordinatewise reduction modulo $`m`. When $`m` is even and $`C` is quadratically isotropic, so that
+$`P_m(C)` is even, the same map is an isometry of finite quadratic modules for the half-norm
 convention.
 
-The isometry is not computed afresh. The canonical coordinate isometry `A_{L₀} ≅ (ℤ/m)^ι` for the
-zero-code lattice `L₀ = m ℤ^ι` carries the transported subgroup of `C` onto `C`, the overlattice
-of `L₀` glued along that subgroup is literally `P_m(C)`, and the general comparison
-`A_{L_H} ≅ H⊥ / H` for an overlattice glued along an isotropic subgroup `H` does the rest.
+The isometry is not computed afresh. The canonical coordinate isometry
+$`A_{L_0} \cong (\mathbb{Z}/m)^{\iota}` for the zero-code lattice $`L_0 = m \mathbb{Z}^{\iota}`
+carries the transported subgroup of $`C` onto $`C`, the overlattice of $`L_0` glued along that
+subgroup is literally $`P_m(C)`, and the general comparison $`A_{L_H} \cong H\bot / H` for an
+overlattice glued along an isotropic subgroup $`H` does the rest.
 
 ## Main declarations
 
-* `TauCeti.ConstructionA.discriminantBilinearOrthogonalQuotientIsometry`: the isometry
-  `A_{P_m(C)} ≅ C⊥ / C` of finite bilinear modules, with representative formula
-  `TauCeti.ConstructionA.discriminantBilinearOrthogonalQuotientIsometry_mk_intCast`.
-* `TauCeti.ConstructionA.discriminantOrthogonalQuotientIsometry`: the isometry of finite
+* {forward}`TauCeti.ConstructionA.discriminantBilinearOrthogonalQuotientIsometry`: the isometry
+  $`A_{P_m(C)} \cong C\bot / C` of finite bilinear modules, with representative formula
+  {forward}`TauCeti.ConstructionA.discriminantBilinearOrthogonalQuotientIsometry_mk_intCast`.
+* {forward}`TauCeti.ConstructionA.discriminantOrthogonalQuotientIsometry`: the isometry of finite
   quadratic modules for an even modulus and a quadratically isotropic code, with representative
-  formula `TauCeti.ConstructionA.discriminantOrthogonalQuotientIsometry_mk_intCast`.
-* `TauCeti.ConstructionA.natCard_orthogonalQuotient_coordinatePower_zmodStandard`: the order of
-  `C⊥ / C` is the discriminant of `P_m(C)`.
-* `subsingleton_orthogonalQuotient_coordinatePower_zmodStandard_iff_isUnimodular`:
-  `C⊥ / C` is trivial exactly when `P_m(C)` is unimodular.
+  formula {forward}`TauCeti.ConstructionA.discriminantOrthogonalQuotientIsometry_mk_intCast`.
+* {forward}`TauCeti.ConstructionA.natCard_orthogonalQuotient_coordinatePower_zmodStandard`: the
+  order of $`C\bot / C` is the discriminant of $`P_m(C)`.
+* {forward (full := TauCeti.ConstructionA.subsingleton_orthogonalQuotient_coordinatePower_zmodStandard_iff_isUnimodular)}`subsingleton_orthogonalQuotient_coordinatePower_zmodStandard_iff_isUnimodular`:
+  $`C\bot / C` is trivial exactly when $`P_m(C)` is unimodular.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.4,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.4,
   Proposition 1.4.1.
-* W. Ebeling, *Lattices and Codes*, §§1.3 and 3.3.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3, and
+* W. Ebeling, _Lattices and Codes_, §§1.3 and 3.3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3, and
   Chapter 7, §§8–9.
 -/
 
@@ -61,8 +66,8 @@ variable (m : ℕ) [NeZero m] (ι : Type*) [Fintype ι]
 
 /-! ## The bilinear isometry -/
 
-/-- The discriminant class in `A_{L₀}` of an integer vector of the dual of an integral overlattice
-of the zero-code lattice is its coordinatewise reduction modulo `m`. -/
+/-- The discriminant class in $`A_{L_0}` of an integer vector of the dual of an integral overlattice
+of the zero-code lattice is its coordinatewise reduction modulo {lean}`m`. -/
 private theorem discriminantEquiv_dualClassHom_of_intCast
     {M : (zeroLattice m ι).IntermediateCarrier}
     (hM : IntegralLattice.IntermediateCarrier.IsIntegral M)
@@ -73,9 +78,10 @@ private theorem discriminantEquiv_dualClassHom_of_intCast
     ((mem_zeroLattice_dualCarrier_iff m ι).mpr ⟨z, rfl⟩) using 3
   exact Subtype.ext hy
 
-/-- **The discriminant bilinear module of a Construction A lattice is `C⊥ / C`.** For a
-self-orthogonal additive code `C` over `ℤ/m`, the discriminant bilinear module of `P_m(C)` is the
-orthogonal quotient of `C` in the coordinate alphabet `(ℤ/m)^ι`. -/
+/-- *The discriminant bilinear module of a Construction A lattice is $`C\bot / C`.* For a
+self-orthogonal additive code {lean}`C` over $`\mathbb{Z}/m`, the discriminant bilinear module of
+$`P_m(C)` is the orthogonal quotient of {lean}`C` in the coordinate alphabet
+$`(\mathbb{Z}/m)^{\iota}`. -/
 noncomputable def discriminantBilinearOrthogonalQuotientIsometry (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
     FiniteBilinearModule.Isometry (integralLattice m C hC).discriminantBilinearModule
@@ -90,8 +96,8 @@ noncomputable def discriminantBilinearOrthogonalQuotientIsometry (C : AdditiveCo
           rw [codeInZeroLatticeDiscriminantGroup_eq_codeInZeroLatticeDiscriminantBilinearModule]
           exact map_codeInZeroLatticeDiscriminantBilinearModule m ι C)))
 
-/-- **The representative formula.** The class in `A_{P_m(C)}` of an integer vector of the dual
-lattice goes to the class in `C⊥ / C` of its coordinatewise reduction modulo `m`. -/
+/-- *The representative formula.* The class in $`A_{P_m(C)}` of an integer vector of the dual
+lattice goes to the class in $`C\bot / C` of its coordinatewise reduction modulo {lean}`m`. -/
 @[simp]
 theorem discriminantBilinearOrthogonalQuotientIsometry_mk_intCast (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual)
@@ -112,7 +118,7 @@ theorem discriminantBilinearOrthogonalQuotientIsometry_mk_intCast (C : AdditiveC
   refine discriminantEquiv_dualClassHom_of_intCast m ι _ z _ ?_
   simp
 
-/-- **The order of `C⊥ / C` is the discriminant of the Construction A lattice.** -/
+/-- *The order of $`C\bot / C` is the discriminant of the Construction A lattice.* -/
 theorem natCard_orthogonalQuotient_coordinatePower_zmodStandard (C : AdditiveCode (ZMod m) ι)
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
     Nat.card
@@ -138,10 +144,10 @@ theorem subsingleton_orthogonalQuotient_coordinatePower_zmodStandard_iff_isUnimo
 
 variable (hm : Even m)
 
-/-- **The discriminant quadratic module of an even Construction A lattice is `C⊥ / C`.** Over an
-even modulus, for a quadratically isotropic code `C`, the discriminant quadratic module of the
-even lattice `P_m(C)` is the quadratic orthogonal quotient of `C` in the coordinate alphabet
-`(ℤ/m)^ι`, in the half-norm convention. -/
+/-- *The discriminant quadratic module of an even Construction A lattice is $`C\bot / C`.* Over an
+even modulus, for a quadratically isotropic code {lean}`C`, the discriminant quadratic module of the
+even lattice $`P_m(C)` is the quadratic orthogonal quotient of {lean}`C` in the coordinate alphabet
+$`(\mathbb{Z}/m)^{\iota}`, in the half-norm convention. -/
 noncomputable def discriminantOrthogonalQuotientIsometry (C : AdditiveCode (ZMod m) ι)
     (hC : ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C) :
     FiniteQuadraticModule.Isometry
@@ -166,9 +172,9 @@ noncomputable def discriminantOrthogonalQuotientIsometry (C : AdditiveCode (ZMod
             codeInZeroLatticeDiscriminantGroup_eq_codeInZeroLatticeDiscriminantBilinearModule]
           exact map_codeInZeroLatticeDiscriminantBilinearModule m ι C)))
 
-/-- **The representative formula.** The class in the discriminant quadratic module of `P_m(C)`
-of an integer vector of the dual lattice goes to the class in `C⊥ / C` of its coordinatewise
-reduction modulo `m`. -/
+/-- *The representative formula.* The class in the discriminant quadratic module of $`P_m(C)`
+of an integer vector of the dual lattice goes to the class in $`C\bot / C` of its coordinatewise
+reduction modulo {lean}`m`. -/
 @[simp]
 theorem discriminantOrthogonalQuotientIsometry_mk_intCast (C : AdditiveCode (ZMod m) ι)
     (hC : ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C)

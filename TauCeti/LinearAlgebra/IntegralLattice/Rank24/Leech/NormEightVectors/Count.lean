@@ -10,58 +10,66 @@ import TauCeti.Data.Set.Card
 import TauCeti.InformationTheory.Coding.Binary.Subword
 import TauCeti.InformationTheory.Hamming
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of vectors of norm eight of the Leech lattice
 
-The Leech lattice has `398034000` vectors of norm `8`. They are the eight families of
-`TauCeti.mem_vectorsOfNorm_eight_leechLattice_iff`, in the congruence coordinates `x = a / 2`, and
-this file counts each family and shows that the families are pairwise disjoint.
+The Leech lattice has $`398034000` vectors of norm $`8`. They are the eight families of
+{name}`TauCeti.mem_vectorsOfNorm_eight_leechLattice_iff`, in the congruence coordinates
+$`x = a / 2`, and this file counts each family and shows that the families are pairwise disjoint.
 
+```table
 | family | shape | count |
 | --- | --- | --- |
-| `TauCeti.leechAxisVectors` | `(±8, 0²³)` | `24 · 2 = 48` |
-| `TauCeti.leechTetradVectors` | `(±4⁴, 0²⁰)` | `(24 choose 4) · 2⁴ = 170016` |
-| `TauCeti.leechOctadPairVectors` | `(±2⁸, ±4², 0¹⁴)` | `759 · 2⁷ · (16 choose 2) · 2² = 46632960` |
-| `TauCeti.leechTripledOctadVectors` | `(±6, ±2⁷, 0¹⁶)` | `759 · 2⁷ · 8 = 777216` |
-| `TauCeti.leechDodecadVectors` | `(±2¹², ±4, 0¹¹)` | `2576 · 2¹¹ · 12 · 2 = 126615552` |
-| `TauCeti.leechHexadecadVectors` | `(±2¹⁶, 0⁸)` | `759 · 2¹⁵ = 24870912` |
-| `TauCeti.leechOddPentadVectors` | `(±3⁵, ±1¹⁹)` | `4096 · (24 choose 5) = 174096384` |
-| `TauCeti.leechOddTriadVectors` | `(±5, ±3², ±1²¹)` | `4096 · (24 choose 2) · 22 = 24870912` |
+| {name}`TauCeti.leechAxisVectors` | $`(\pm8, 0^{23})` | $`24 \cdot 2 = 48` |
+| {name}`TauCeti.leechTetradVectors` | $`(\pm4^4, 0^{20})` | `(24 choose 4) · 2⁴ = 170016` |
+| {name}`TauCeti.leechOctadPairVectors` | $`(\pm2^8, \pm4^2, 0^{14})` | `759 · 2⁷ · (16 choose 2) · 2² = 46632960` |
+| {name}`TauCeti.leechTripledOctadVectors` | $`(\pm6, \pm2^7, 0^{16})` | $`759 \cdot 2^7 \cdot 8 = 777216` |
+| {name}`TauCeti.leechDodecadVectors` | $`(\pm2^{12}, \pm4, 0^{11})` | $`2576 \cdot 2^{11} \cdot 12 \cdot 2 = 126615552` |
+| {name}`TauCeti.leechHexadecadVectors` | $`(\pm2^{16}, 0^8)` | $`759 \cdot 2^{15} = 24870912` |
+| {name}`TauCeti.leechOddPentadVectors` | $`(\pm3^5, \pm1^{19})` | $`4096 \cdot \binom{24}{5} = 174096384` |
+| {name}`TauCeti.leechOddTriadVectors` | $`(\pm5, \pm3^2, \pm1^{21})` | $`4096 \cdot \binom{24}{2} \cdot 22 = 24870912` |
+```
 
 Each family is the range of an injective parametrization by a Golay codeword of the stated weight
 (or an arbitrary word of weight four), a sign pattern of prescribed parity on its support, and the
-positions and signs of the exceptional coordinates. The counts use the `759`, `2576` and `759`
-Golay codewords of weights `8`, `12` and `16` and the `4096` codewords in all, from
-`TauCeti.BinaryGolay.weightDistribution_code` and `TauCeti.BinaryGolay.natCard_code`, and the
-counts of subwords of `TauCeti.natCard_binarySubword_even`.
+positions and signs of the exceptional coordinates. The counts use the $`759`, $`2576` and $`759`
+Golay codewords of weights $`8`, $`12` and $`16` and the $`4096` codewords in all, from
+{name}`TauCeti.BinaryGolay.weightDistribution_code` and {name}`TauCeti.BinaryGolay.natCard_code`,
+and the counts of subwords of {name}`TauCeti.natCard_binarySubword_even`.
 
-Injectivity and disjointness both read the vector `a` coordinatewise. For a vector
-`leechOctadVector c d + e` of the even class, with `e` divisible by four, the support of `c` is
-the set of coordinates of `a` not divisible by four (`TauCeti.four_dvd_leechOctadVector_iff`), so
-`a` determines `c`, and then `d` and `e` (`TauCeti.leechOctadVector_add_inj`). The number of
-coordinates not divisible by four is therefore `0`, `0`, `8`, `8`, `12` and `16` on the six even
-families, and it is `24` on the two odd ones. Within each of the three pairs of families that this
-number does not separate, exactly one has a coordinate of absolute value at least `5`.
+Injectivity and disjointness both read the vector $`a` coordinatewise. For a vector
+{forward_lean (ns := TauCeti)}`leechOctadVector c d + e` of the even class, with $`e` divisible by
+four, the support of $`c` is the set of coordinates of $`a` not divisible by four
+({name}`TauCeti.four_dvd_leechOctadVector_iff`), so $`a` determines $`c`, and then $`d` and $`e`
+({name}`TauCeti.leechOctadVector_add_inj`). The number of coordinates not divisible by four is
+therefore $`0`, $`0`, $`8`, $`8`, $`12` and $`16` on the six even families, and it is $`24` on the
+two odd ones. Within each of the three pairs of families that this number does not separate, exactly
+one has a coordinate of absolute value at least $`5`.
 
-The orbit of `4 e₀` under the isometry group `Co₀` of the Leech lattice lies among the vectors
-of norm `8`, so this count is the size of that orbit once `Co₀` is known to be transitive on
-them. This is the count behind the order of `Co₀`.
+The orbit of $`4 e_0` under the isometry group $`\operatorname{Co}_0` of the Leech lattice lies
+among the vectors of norm $`8`, so this count is the size of that orbit once $`\operatorname{Co}_0`
+is known to be transitive on them. This is the count behind the order of $`\operatorname{Co}_0`.
 
 ## Main results
 
-* `TauCeti.ncard_leechAxisVectors` and its seven analogues: the counts of the eight families.
-* `TauCeti.pairwise_disjoint_leechNormEightVectors`: the eight families are pairwise disjoint.
-* `TauCeti.ncard_leechNormEightVectors`: their union `TauCeti.leechNormEightVectors` has
-  `398034000` elements.
-* `TauCeti.ncard_vectorsOfNorm_eight_leechLattice`: the Leech lattice has `398034000` vectors of
-  norm `8`.
+* {forward}`TauCeti.ncard_leechAxisVectors` and its seven analogues: the counts of the eight
+  families.
+* {forward}`TauCeti.pairwise_disjoint_leechNormEightVectors`: the eight families are pairwise
+  disjoint.
+* {forward}`TauCeti.ncard_leechNormEightVectors`: their union {name}`TauCeti.leechNormEightVectors`
+  has $`398034000` elements.
+* {forward}`TauCeti.ncard_vectorsOfNorm_eight_leechLattice`: the Leech lattice has $`398034000`
+  vectors of norm $`8`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §11, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §11, and
   Chapter 10, §3.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -74,9 +82,9 @@ open BinaryGolay IntegralLattice
 
 /-! ### Exceptional coordinates -/
 
-/-- The pair part of a vector `(±2⁸, ±4², 0¹⁴)`: a vector of the first shape whose two
-distinguished coordinates lie off the support of `c` is divisible by four, vanishes on the support
-of `c`, and has coordinates of absolute value at most four. -/
+/-- The pair part of a vector $`(\pm2^8, \pm4^2, 0^{14})`: a vector of the first shape whose two
+distinguished coordinates lie off the support of {lean}`c` is divisible by four, vanishes on the
+support of {lean}`c`, and has coordinates of absolute value at most four. -/
 private theorem leechPairVector_off_support {c : Fin 24 → ZMod 2} {i j : Fin 24}
     (hi : c i = 0) (hj : c j = 0) (s t : ℤˣ) (k : Fin 24) :
     4 ∣ leechPairVector i j s t k ∧ (c k ≠ 0 → leechPairVector i j s t k = 0) ∧
@@ -107,7 +115,7 @@ private theorem single_mul_units_inj {n : ℤ} (hn : n ≠ 0) {i i' : Fin 24} {s
   rw [Pi.single_eq_same, Pi.single_eq_same] at this
   exact ⟨rfl, Units.ext (mul_left_cancel₀ hn this)⟩
 
-/-- A coordinate vector at a coordinate off the support of `c` vanishes on the support. -/
+/-- A coordinate vector at a coordinate off the support of {lean}`c` vanishes on the support. -/
 private theorem single_eq_zero_of_ne_zero {c : Fin 24 → ZMod 2} {j : Fin 24} (hj : c j = 0)
     (x : ℤ) {k : Fin 24} (hk : c k ≠ 0) : (Pi.single j x : Fin 24 → ℤ) k = 0 := by
   have hkj : k ≠ j := by
@@ -115,15 +123,15 @@ private theorem single_eq_zero_of_ne_zero {c : Fin 24 → ZMod 2} {j : Fin 24} (
     exact hk hj
   simp only [Pi.single_apply, hkj, ↓reduceIte]
 
-/-- Every coordinate of a coordinate vector with entry `4s` is divisible by four. -/
+/-- Every coordinate of a coordinate vector with entry $`4s` is divisible by four. -/
 private theorem four_dvd_single (j : Fin 24) (s : ℤˣ) (k : Fin 24) :
     4 ∣ (Pi.single j (4 * (s : ℤ)) : Fin 24 → ℤ) k := by
   rw [Pi.single_apply]
   split_ifs
   exacts [dvd_mul_right _ _, dvd_zero _]
 
-/-- The value `m (1 - 2x)` with `m` one of `1`, `-3` and `5` and `x` a binary digit determines
-`m` and `x`: the six values are `±1`, `∓3` and `±5`. -/
+/-- The value $`m(1 - 2x)` with {lean}`m` one of $`1`, $`-3` and $`5` and {lean}`x` a binary digit
+determines {lean}`m` and {lean}`x`: the six values are $`\pm1`, $`\mp3` and $`\pm5`. -/
 private theorem oddCoord_inj {m m' : ℤ} (hm : m = 1 ∨ m = -3 ∨ m = 5)
     (hm' : m' = 1 ∨ m' = -3 ∨ m' = 5) {x x' : ZMod 2}
     (h : m * (1 - 2 * (x.val : ℤ)) = m' * (1 - 2 * (x'.val : ℤ))) : m = m' ∧ x = x' := by
@@ -131,20 +139,20 @@ private theorem oddCoord_inj {m m' : ℤ} (hm : m = 1 ∨ m = -3 ∨ m = 5)
 
 /-! ### Counting the eight families -/
 
-/-- The Golay codewords of weight `w`. -/
+/-- The Golay codewords of weight {lean}`w`. -/
 private abbrev GolayWord (w : ℕ) : Type :=
   {c : Fin 24 → ZMod 2 //
     c ∈ (TauCeti.BinaryGolay.code : Set (Fin 24 → ZMod 2)) ∧ hammingNorm c = w}
 
-/-- The sign patterns with an even number of minus signs on the support of `c`. -/
+/-- The sign patterns with an even number of minus signs on the support of {lean}`c`. -/
 private abbrev EvenSigns (c : Fin 24 → ZMod 2) : Type :=
   {d : Fin 24 → ZMod 2 // (∀ k, c k = 0 → d k = 0) ∧ Even (hammingNorm d)}
 
-/-- The sign patterns with an odd number of minus signs on the support of `c`. -/
+/-- The sign patterns with an odd number of minus signs on the support of {lean}`c`. -/
 private abbrev OddSigns (c : Fin 24 → ZMod 2) : Type :=
   {d : Fin 24 → ZMod 2 // (∀ k, c k = 0 → d k = 0) ∧ Odd (hammingNorm d)}
 
-/-- The increasing pairs of coordinates off the support of `c`. -/
+/-- The increasing pairs of coordinates off the support of {lean}`c`. -/
 private abbrev OffPairs (c : Fin 24 → ZMod 2) : Type :=
   {p : {k // c k = 0} × {k // c k = 0} // p.1 < p.2}
 
@@ -153,7 +161,7 @@ private theorem natCard_offPairs (c : Fin 24 → ZMod 2) :
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Fintype.card_product_filter_lt,
     ← Nat.card_eq_fintype_card, natCard_subtype_apply_eq_zero, Fintype.card_fin]
 
-/-- The parametrization of the vectors `(±8, 0²³)` by a coordinate and a sign. -/
+/-- The parametrization of the vectors $`(\pm8, 0^{23})` by a coordinate and a sign. -/
 private def axisParam : Fin 24 × ℤˣ → Fin 24 → ℤ :=
   fun p ↦ Pi.single p.1 (8 * (p.2 : ℤ))
 
@@ -171,12 +179,13 @@ private theorem leechAxisVectors_eq_range : leechAxisVectors = Set.range axisPar
   · rintro ⟨⟨i, s⟩, rfl⟩
     exact ⟨i, s, rfl⟩
 
-/-- **There are `48` vectors of norm eight of shape `(±8, 0²³)`.** -/
+/-- *There are $`48` vectors of norm eight of shape $`(\pm8, 0^{23})`.* -/
 theorem ncard_leechAxisVectors : leechAxisVectors.ncard = 48 := by
   rw [leechAxisVectors_eq_range, Set.ncard_range_of_injective axisParam_injective, Nat.card_prod,
     Nat.card_eq_fintype_card, Fintype.card_fin, Nat.card_eq_fintype_card, Fintype.card_units_int]
 
-/-- The parametrization of the vectors `(±4⁴, 0²⁰)` by a word of weight four and a subword. -/
+/-- The parametrization of the vectors $`(\pm4^4, 0^{20})` by a word of weight four and a subword.
+-/
 private def tetradParam : (Σ c : {c : Fin 24 → ZMod 2 // hammingNorm c = 4},
     {d : Fin 24 → ZMod 2 // ∀ k, c.val k = 0 → d k = 0}) → Fin 24 → ℤ :=
   fun p k ↦ 2 * leechOctadVector p.1.val p.2.val k
@@ -196,8 +205,8 @@ private theorem leechTetradVectors_eq_range : leechTetradVectors = Set.range tet
   · rintro ⟨⟨⟨c, hc⟩, ⟨d, hd⟩⟩, rfl⟩
     exact ⟨c, d, hc, hd, rfl⟩
 
-/-- **There are `170016` vectors of norm eight of shape `(±4⁴, 0²⁰)`**: `(24 choose 4) = 10626`
-sets of four coordinates, each with `2⁴` choices of signs. -/
+/-- *There are $`170016` vectors of norm eight of shape $`(\pm4^4, 0^{20})`*:
+$`\binom{24}{4} = 10626` sets of four coordinates, each with $`2^4` choices of signs. -/
 theorem ncard_leechTetradVectors : leechTetradVectors.ncard = 170016 := by
   have hfiber (c : {c : Fin 24 → ZMod 2 // hammingNorm c = 4}) :
       Nat.card {d : Fin 24 → ZMod 2 // ∀ k, c.val k = 0 → d k = 0} = 2 ^ 4 := by
@@ -206,8 +215,8 @@ theorem ncard_leechTetradVectors : leechTetradVectors.ncard = 170016 := by
     Nat.card_sigma_of_forall_card_eq hfiber, natCard_hammingNorm_eq, Fintype.card_fin]
   decide
 
-/-- The parametrization of the vectors `(±2⁸, ±4², 0¹⁴)` by an octad, an even sign pattern on it,
-two coordinates off it and their signs. -/
+/-- The parametrization of the vectors $`(\pm2^8, \pm4^2, 0^{14})` by an octad, an even sign pattern
+on it, two coordinates off it and their signs. -/
 private def octadPairParam :
     (Σ c : GolayWord 8, EvenSigns c.val × OffPairs c.val × ℤˣ × ℤˣ) → Fin 24 → ℤ :=
   fun p ↦ leechOctadVector p.1.val p.2.1.val +
@@ -233,9 +242,9 @@ private theorem leechOctadPairVectors_eq_range :
   · rintro ⟨⟨⟨c, hc, hc8⟩, ⟨d, hdc, hd⟩, ⟨⟨⟨i, hi⟩, ⟨j, hj⟩⟩, hij⟩, s, t⟩, rfl⟩
     exact ⟨c, hc, hc8, d, hdc, hd, i, j, hij, hi, hj, s, t, rfl⟩
 
-/-- **There are `46632960` vectors of norm eight of shape `(±2⁸, ±4², 0¹⁴)`**: `759` octads, each
-with `2⁷` even sign patterns, `(16 choose 2) = 120` pairs of coordinates off the octad and four
-choices of their signs. -/
+/-- *There are $`46632960` vectors of norm eight of shape $`(\pm2^8, \pm4^2, 0^{14})`*: $`759`
+octads, each with $`2^7` even sign patterns, $`\binom{16}{2} = 120` pairs of coordinates off the
+octad and four choices of their signs. -/
 theorem ncard_leechOctadPairVectors : leechOctadPairVectors.ncard = 46632960 := by
   have hfiber (c : GolayWord 8) :
       Nat.card (EvenSigns c.val × OffPairs c.val × ℤˣ × ℤˣ) = 61440 := by
@@ -246,8 +255,8 @@ theorem ncard_leechOctadPairVectors : leechOctadPairVectors.ncard = 46632960 := 
     Nat.card_sigma_of_forall_card_eq hfiber, ← Set.weightDistribution_def, weightDistribution_code]
   norm_num
 
-/-- The parametrization of the vectors `(±6, ±2⁷, 0¹⁶)` by an octad, an odd sign pattern on it and
-the tripled coordinate. -/
+/-- The parametrization of the vectors $`(\pm6, \pm2^7, 0^{16})` by an octad, an odd sign pattern on
+it and the tripled coordinate. -/
 private def tripledOctadParam :
     (Σ c : GolayWord 8, OddSigns c.val × {j // c.val j ≠ 0}) → Fin 24 → ℤ :=
   fun p k ↦ (if k = p.2.2.val then 3 else 1) * leechOctadVector p.1.val p.2.1.val k
@@ -288,8 +297,8 @@ private theorem leechTripledOctadVectors_eq_range :
   · rintro ⟨⟨⟨c, hc, hc8⟩, ⟨d, hdc, hd⟩, ⟨j, hj⟩⟩, rfl⟩
     exact ⟨c, hc, hc8, d, hdc, hd, j, hj, rfl⟩
 
-/-- **There are `777216` vectors of norm eight of shape `(±6, ±2⁷, 0¹⁶)`**: `759` octads, each
-with `2⁷` odd sign patterns and eight choices of the tripled coordinate. -/
+/-- *There are $`777216` vectors of norm eight of shape $`(\pm6, \pm2^7, 0^{16})`*: $`759` octads,
+each with $`2^7` odd sign patterns and eight choices of the tripled coordinate. -/
 theorem ncard_leechTripledOctadVectors : leechTripledOctadVectors.ncard = 777216 := by
   have hfiber (c : GolayWord 8) : Nat.card (OddSigns c.val × {j // c.val j ≠ 0}) = 1024 := by
     have hc : c.val ≠ 0 := hammingNorm_ne_zero_iff.1 (by rw [c.property.2]; decide)
@@ -301,8 +310,8 @@ theorem ncard_leechTripledOctadVectors : leechTripledOctadVectors.ncard = 777216
     Nat.card_sigma_of_forall_card_eq hfiber, ← Set.weightDistribution_def, weightDistribution_code]
   norm_num
 
-/-- The parametrization of the vectors `(±2¹², ±4, 0¹¹)` by a dodecad, an odd sign pattern on it,
-a coordinate off it and its sign. -/
+/-- The parametrization of the vectors $`(\pm2^{12}, \pm4, 0^{11})` by a dodecad, an odd sign
+pattern on it, a coordinate off it and its sign. -/
 private def dodecadParam :
     (Σ c : GolayWord 12, OddSigns c.val × {j // c.val j = 0} × ℤˣ) → Fin 24 → ℤ :=
   fun p ↦ leechOctadVector p.1.val p.2.1.val + Pi.single p.2.2.1.val (4 * (p.2.2.2 : ℤ))
@@ -324,8 +333,9 @@ private theorem leechDodecadVectors_eq_range : leechDodecadVectors = Set.range d
   · rintro ⟨⟨⟨c, hc, hc12⟩, ⟨d, hdc, hd⟩, ⟨j, hj⟩, s⟩, rfl⟩
     exact ⟨c, hc, hc12, d, hdc, hd, j, hj, s, rfl⟩
 
-/-- **There are `126615552` vectors of norm eight of shape `(±2¹², ±4, 0¹¹)`**: `2576` dodecads,
-each with `2¹¹` odd sign patterns, twelve coordinates off the dodecad and two signs. -/
+/-- *There are $`126615552` vectors of norm eight of shape $`(\pm2^{12}, \pm4, 0^{11})`*: $`2576`
+dodecads, each with $`2^{11}` odd sign patterns, twelve coordinates off the dodecad and two signs.
+-/
 theorem ncard_leechDodecadVectors : leechDodecadVectors.ncard = 126615552 := by
   have hfiber (c : GolayWord 12) :
       Nat.card (OddSigns c.val × {j // c.val j = 0} × ℤˣ) = 49152 := by
@@ -338,8 +348,8 @@ theorem ncard_leechDodecadVectors : leechDodecadVectors.ncard = 126615552 := by
     Nat.card_sigma_of_forall_card_eq hfiber, ← Set.weightDistribution_def, weightDistribution_code]
   norm_num
 
-/-- The parametrization of the vectors `(±2¹⁶, 0⁸)` by a Golay codeword of weight sixteen and an
-even sign pattern on it. -/
+/-- The parametrization of the vectors $`(\pm2^{16}, 0^8)` by a Golay codeword of weight sixteen and
+an even sign pattern on it. -/
 private def hexadecadParam : (Σ c : GolayWord 16, EvenSigns c.val) → Fin 24 → ℤ :=
   fun p ↦ leechOctadVector p.1.val p.2.val
 
@@ -358,8 +368,8 @@ private theorem leechHexadecadVectors_eq_range :
   · rintro ⟨⟨⟨c, hc, hc16⟩, ⟨d, hdc, hd⟩⟩, rfl⟩
     exact ⟨c, hc, hc16, d, hdc, hd, rfl⟩
 
-/-- **There are `24870912` vectors of norm eight of shape `(±2¹⁶, 0⁸)`**: `759` Golay codewords
-of weight sixteen, each with `2¹⁵` even sign patterns. -/
+/-- *There are $`24870912` vectors of norm eight of shape $`(\pm2^{16}, 0^8)`*: $`759` Golay
+codewords of weight sixteen, each with $`2^{15}` even sign patterns. -/
 theorem ncard_leechHexadecadVectors : leechHexadecadVectors.ncard = 24870912 := by
   have hfiber (c : GolayWord 16) : Nat.card (EvenSigns c.val) = 32768 := by
     rw [natCard_binarySubword_even, c.property.2]
@@ -368,7 +378,8 @@ theorem ncard_leechHexadecadVectors : leechHexadecadVectors.ncard = 24870912 := 
     Nat.card_sigma_of_forall_card_eq hfiber, ← Set.weightDistribution_def, weightDistribution_code]
   norm_num
 
-/-- The parametrization of the vectors `(±3⁵, ±1¹⁹)` by a Golay codeword and five coordinates. -/
+/-- The parametrization of the vectors $`(\pm3^5, \pm1^{19})` by a Golay codeword and five
+coordinates. -/
 private def oddPentadParam :
     TauCeti.BinaryGolay.code × {T : Finset (Fin 24) // #T = 5} → Fin 24 → ℤ :=
   fun p k ↦ (if k ∈ p.2.val then -3 else 1) * (1 - 2 * ((p.1.val k).val : ℤ))
@@ -396,16 +407,16 @@ private theorem leechOddPentadVectors_eq_range :
   · rintro ⟨⟨⟨c, hc⟩, ⟨T, hT⟩⟩, rfl⟩
     exact ⟨c, hc, T, hT, rfl⟩
 
-/-- **There are `174096384` vectors of norm eight of shape `(±3⁵, ±1¹⁹)`**: `4096` Golay
-codewords, each with `(24 choose 5) = 42504` sets of five coordinates. -/
+/-- *There are $`174096384` vectors of norm eight of shape $`(\pm3^5, \pm1^{19})`*: $`4096` Golay
+codewords, each with $`\binom{24}{5} = 42504` sets of five coordinates. -/
 theorem ncard_leechOddPentadVectors : leechOddPentadVectors.ncard = 174096384 := by
   rw [leechOddPentadVectors_eq_range, Set.ncard_range_of_injective oddPentadParam_injective,
     Nat.card_prod, natCard_code, Nat.card_eq_fintype_card, Fintype.card_finset_len,
     Fintype.card_fin]
   decide
 
-/-- The parametrization of the vectors `(±5, ±3², ±1²¹)` by a Golay codeword, two coordinates and
-a third coordinate. -/
+/-- The parametrization of the vectors $`(\pm5, \pm3^2, \pm1^{21})` by a Golay codeword, two
+coordinates and a third coordinate. -/
 private def oddTriadParam :
     TauCeti.BinaryGolay.code × (Σ T : {T : Finset (Fin 24) // #T = 2}, {j // j ∉ T.val}) →
       Fin 24 → ℤ :=
@@ -444,8 +455,10 @@ private theorem leechOddTriadVectors_eq_range :
   · rintro ⟨⟨⟨c, hc⟩, ⟨T, hT⟩, ⟨j, hj⟩⟩, rfl⟩
     exact ⟨c, hc, j, T, hT, hj, rfl⟩
 
-/-- **There are `24870912` vectors of norm eight of shape `(±5, ±3², ±1²¹)`**: `4096` Golay
-codewords, each with `(24 choose 2) = 276` pairs of coordinates and `22` further coordinates. -/
+/-- *There are $`24870912` vectors of norm eight of shape $`(\pm5, \pm3^2, \pm1^{21})`*: $`4096`
+Golay codewords, each with $`\binom{24}{2} = 276` pairs of coordinates and $`22` further
+coordinates.
+-/
 theorem ncard_leechOddTriadVectors : leechOddTriadVectors.ncard = 24870912 := by
   have hpairs : Nat.card {T : Finset (Fin 24) // #T = 2} = 276 := by
     rw [Nat.card_eq_fintype_card, Fintype.card_finset_len, Fintype.card_fin]
@@ -475,8 +488,8 @@ private theorem shapeIndex_eq {a : Fin 24 → ℤ} {c : Fin 24 → ZMod 2} {n : 
     exact hb
   rw [shapeIndex, h1, h2]
 
-/-- The index of a vector `leechOctadVector c d + e` with `e` divisible by four, vanishing on the
-support of `c` and with coordinates of absolute value at most four. -/
+/-- The index of a vector {lean}`leechOctadVector c d + e` with {lean}`e` divisible by four,
+vanishing on the support of {lean}`c` and with coordinates of absolute value at most four. -/
 private theorem shapeIndex_leechOctadVector_add {c d : Fin 24 → ZMod 2} {e : Fin 24 → ℤ} {n : ℕ}
     (hn : hammingNorm c = n) (he : ∀ k, 4 ∣ e k) (hce : ∀ k, c k ≠ 0 → e k = 0)
     (hsq : ∀ k, e k ^ 2 ≤ 16) : shapeIndex (leechOctadVector c d + e) = (n, false) := by
@@ -590,10 +603,10 @@ private theorem shapeIndex_of_mem_leechOddTriadVectors {a : Fin 24 → ℤ}
   · exact (key (c k) _ (hmul k)).1
   · exact (key (c j) _ (hmul j)).2 (by simp)
 
-/-- **The eight families of vectors of norm eight are pairwise disjoint.** The number of
-coordinates not divisible by four is `0`, `0`, `8`, `8`, `12`, `16`, `24` and `24` on them, and
-within each of the three pairs that this number does not separate, exactly one family has a
-coordinate of absolute value at least five. -/
+/-- *The eight families of vectors of norm eight are pairwise disjoint.* The number of coordinates
+not divisible by four is $`0`, $`0`, $`8`, $`8`, $`12`, $`16`, $`24` and $`24` on them, and within
+each of the three pairs that this number does not separate, exactly one family has a coordinate of
+absolute value at least five. -/
 theorem pairwise_disjoint_leechNormEightVectors :
     [leechAxisVectors, leechTetradVectors, leechOctadPairVectors, leechTripledOctadVectors,
       leechDodecadVectors, leechHexadecadVectors, leechOddPentadVectors,
@@ -619,7 +632,7 @@ theorem pairwise_disjoint_leechNormEightVectors :
 
 /-! ### The number of vectors of norm eight -/
 
-/-- The eight families of vectors of norm eight have `398034000` members altogether. -/
+/-- The eight families of vectors of norm eight have $`398034000` members altogether. -/
 theorem ncard_leechNormEightVectors : leechNormEightVectors.ncard = 398034000 := by
   have hne : ∀ s ∈ [leechAxisVectors, leechTetradVectors, leechOctadPairVectors,
       leechTripledOctadVectors, leechDodecadVectors, leechHexadecadVectors,
@@ -640,7 +653,7 @@ theorem ncard_leechNormEightVectors : leechNormEightVectors.ncard = 398034000 :=
     ncard_leechOctadPairVectors, ncard_leechTripledOctadVectors, ncard_leechDodecadVectors,
     ncard_leechHexadecadVectors, ncard_leechOddPentadVectors, ncard_leechOddTriadVectors] using h
 
-/-- **The Leech lattice has `398034000` vectors of norm eight.** -/
+/-- *The Leech lattice has $`398034000` vectors of norm eight.* -/
 theorem ncard_vectorsOfNorm_eight_leechLattice :
     (leechLattice.vectorsOfNorm 8).ncard = 398034000 := by
   rw [ncard_vectorsOfNorm_leechLattice_eq

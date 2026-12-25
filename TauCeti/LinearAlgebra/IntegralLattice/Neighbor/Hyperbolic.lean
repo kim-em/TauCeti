@@ -8,34 +8,38 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Neighbor.Isotropic
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbors become isometric after adding a hyperbolic plane
 
-Let `L` be an even lattice, `p` a positive integer and `v ∈ L` a vector whose norm is divisible
-by `2p²`, such that some lattice vector pairs with `v` coprimely to `p`. Then
-`L ⊕ U ≅ L.neighbor p v ⊕ U`, where `U` is the hyperbolic plane.
+Let $`L` be an even lattice, $`p` a positive integer and $`v \in L` a vector whose norm is divisible
+by $`2p^2`, such that some lattice vector pairs with $`v` coprimely to $`p`. Then
+$`L \oplus U \cong \operatorname{neighbor}(L, p, v) \oplus U`, where $`U` is the hyperbolic plane.
 
-Write `M = L.neighbor p v`, `b = v / p ∈ M` and `e`, `f` for the standard isotropic basis of `U`.
-The vector `z = p (b + e - (b · b / 2) f)` of `L ⊕ U` is primitive and isotropic, and its orthogonal
-complement modulo `z` is identified with `M` by `x + α e + β f ↦ x - α b`. Choosing `y ∈ L ⊕ U`
-with `z · y = 1` and correcting it to an isotropic vector, the plane spanned by `z` and `y` is a
-copy of `U` whose orthogonal complement is a copy of `M`. Assembled, this is an explicit rational
-isometry of `M ⊕ U` onto `L ⊕ U` carrying the integral carriers onto each other.
+Write $`M = \operatorname{neighbor}(L, p, v)`, $`b = v / p \in M` and $`e`, $`f` for the standard
+isotropic basis of $`U`. The vector $`z = p (b + e - (b \cdot b / 2) f)` of $`L \oplus U` is
+primitive and isotropic, and its orthogonal complement modulo $`z` is identified with $`M` by
+$`x + \alpha e + \beta f \mapsto x - \alpha b`. Choosing $`y \in L \oplus U` with $`z \cdot y = 1`
+and correcting it to an isotropic vector, the plane spanned by $`z` and $`y` is a copy of $`U` whose
+orthogonal complement is a copy of $`M`. Assembled, this is an explicit rational isometry of
+$`M \oplus U` onto $`L \oplus U` carrying the integral carriers onto each other.
 
-In particular two even unimodular lattices that are neighbors become isometric after adding `U`,
-although they need not be isometric themselves; this is how cancellation fails over `ℤ`.
+In particular two even unimodular lattices that are neighbors become isometric after adding $`U`,
+although they need not be isometric themselves; this is how cancellation fails over $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_neighbor`:
-  `L ⊕ U ≅ L.neighbor p v ⊕ U`.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_neighbor`:
+  $`L \oplus U \cong \operatorname{neighbor}(L, p, v) \oplus U`.
 
 ## References
 
-* M. Kneser, *Quadratische Formen*, revised with R. Scharlau, Springer (2002), §28, for
+* M. Kneser, _Quadratische Formen_, revised with R. Scharlau, Springer (2002), §28, for
   neighbors.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter V, for splitting off hyperbolic planes from
+* J.-P. Serre, _A Course in Arithmetic_, Chapter V, for splitting off hyperbolic planes from
   indefinite unimodular lattices and the resulting failure of cancellation.
 -/
 
@@ -45,9 +49,10 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
 
-/-- The isometry of `L.neighbor p v ⊕ U` onto `L ⊕ U`, on the ambient rational spaces. Here `a`
-is a vector of `L` with `a · v ≡ 1 (mod p)`; the first coordinate of `U` is the coefficient of `e`
-and the second that of `f`. -/
+/-- The isometry of $`\operatorname{neighbor}(L, p, v) \oplus U` onto $`L \oplus U`, on the ambient
+rational spaces. Here {lean}`a` is a vector of {lean}`L` with
+$`a \cdot v \equiv 1 (\operatorname{mod}(p))`; the first coordinate of $`U` is the coefficient of
+$`e` and the second that of $`f`. -/
 private noncomputable def neighborHyperbolicFwd (p : ℚ) (v a : V) :
     V × (Fin 2 → ℚ) →ₗ[ℚ] V × (Fin 2 → ℚ) where
   toFun X :=
@@ -74,7 +79,7 @@ private noncomputable def neighborHyperbolicFwd (p : ℚ) (v a : V) :
           Matrix.cons_val_one] <;>
         ring
 
-/-- The inverse of `neighborHyperbolicFwd`. -/
+/-- The inverse of {name}`neighborHyperbolicFwd`. -/
 private noncomputable def neighborHyperbolicBwd (p : ℚ) (v a : V) :
     V × (Fin 2 → ℚ) →ₗ[ℚ] V × (Fin 2 → ℚ) where
   toFun Y :=
@@ -164,7 +169,8 @@ private theorem neighborHyperbolicFwd_comp_bwd {p : ℚ} (hp : p ≠ 0) (v a : V
         LinearMap.smul_apply, smul_eq_mul, LinearMap.id_apply, hva] <;>
       field_simp <;> ring
 
-/-- `neighborHyperbolicFwd` preserves the orthogonal sum of `L.form` with the hyperbolic form. -/
+/-- {name}`neighborHyperbolicFwd` preserves the orthogonal sum of {lean}`L.form` with the hyperbolic
+form. -/
 private theorem form_neighborHyperbolicFwd {p : ℚ} (hp : p ≠ 0) (v a : V)
     (X Y : V × (Fin 2 → ℚ)) :
     (L.orthogonalSum hyperbolicPlane).form (L.neighborHyperbolicFwd p v a X)
@@ -185,7 +191,8 @@ variable {L} {p : ℕ} [NeZero p] {v : L} (hv : (p : ℤ) ^ 2 ∣ L.integralNorm
   (hk : L.form a v = 1 + p * k)
 include hc hs hk
 
-/-- `neighborHyperbolicFwd` maps `L.neighbor p v ⊕ U` into `L ⊕ U`. -/
+/-- {name}`neighborHyperbolicFwd` maps $`\operatorname{neighbor}(L, p, v) \oplus U` into
+$`L \oplus U`. -/
 private theorem neighborHyperbolicFwd_mem {X : V × (Fin 2 → ℚ)}
     (hX : X ∈ ((L.neighbor p v hv).orthogonalSum hyperbolicPlane).carrier) :
     L.neighborHyperbolicFwd p v a X ∈ (L.orthogonalSum hyperbolicPlane).carrier := by
@@ -237,7 +244,8 @@ private theorem neighborHyperbolicFwd_mem {X : V × (Fin 2 → ℚ)}
     field_simp
     ring
 
-/-- `neighborHyperbolicBwd` maps `L ⊕ U` into `L.neighbor p v ⊕ U`. -/
+/-- {name}`neighborHyperbolicBwd` maps $`L \oplus U` into
+$`\operatorname{neighbor}(L, p, v) \oplus U`. -/
 private theorem neighborHyperbolicBwd_mem {Y : V × (Fin 2 → ℚ)}
     (hY : Y ∈ (L.orthogonalSum hyperbolicPlane).carrier) :
     L.neighborHyperbolicBwd p v a Y ∈
@@ -283,9 +291,10 @@ end Carrier
 
 variable {L} {p : ℕ} [NeZero p] {v : L} (hv : (p : ℤ) ^ 2 ∣ L.integralNorm v)
 
-/-- **Neighbors become isometric after adding a hyperbolic plane.** Let `L` be even and let
-`v ∈ L` have norm divisible by `2p²`, with some `w ∈ L` pairing with `v` coprimely to `p`. Then
-`L ⊕ U` and `L.neighbor p v ⊕ U` are isometric, where `U` is the hyperbolic plane. -/
+/-- *Neighbors become isometric after adding a hyperbolic plane.* Let {lean}`L` be even and let
+$`v \in L` have norm divisible by $`2p^2`, with some $`w \in L` pairing with {lean}`v` coprimely to
+{lean}`p`. Then $`L \oplus U` and $`\operatorname{neighbor}(L, p, v) \oplus U` are isometric, where
+$`U` is the hyperbolic plane. -/
 theorem nonempty_isometry_orthogonalSum_hyperbolicPlane_neighbor (hL : L.IsEven)
     (hv₂ : 2 * (p : ℤ) ^ 2 ∣ L.integralNorm v) {w : L} (hvw : IsCoprime (L.integralForm v w) p) :
     Nonempty (Isometry (L.orthogonalSum hyperbolicPlane)

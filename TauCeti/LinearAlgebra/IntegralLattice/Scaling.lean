@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Even
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Class
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling and negating integral lattices
@@ -18,7 +21,7 @@ Multiplying the form of an integral lattice by an integer leaves its carrier fix
 integrality. This file equips integral lattices with that scalar action and computes the induced
 integral form, Gram matrix, determinant, discriminant, radical, and signature. Positive scaling
 preserves the positive and negative indices of inertia, while negative scaling exchanges them;
-negating the form is the special case `-1`.
+negating the form is the special case $`-1`.
 
 The scalar is integral because arbitrary rational scaling need not preserve an integral form. A
 later development may admit rational scalars together with the necessary integrality hypothesis;
@@ -26,37 +29,39 @@ the canonical operation internal to integral lattices is the integer action defi
 
 ## Main definitions and results
 
-* `TauCeti.IntegralLattice.scale`: multiply the rational form by an integer while keeping the
-  carrier fixed.
-* `TauCeti.IntegralLattice.instMulActionInt`: the integer multiplicative action on integral
+* {forward}`TauCeti.IntegralLattice.scale`: multiply the rational form by an integer while keeping
+  the carrier fixed.
+* {forward}`TauCeti.IntegralLattice.instMulActionInt`: the integer multiplicative action on integral
   lattices.
-* `TauCeti.IntegralLattice.instInvolutiveNeg`: form negation, defined as scaling by `-1`.
-* `TauCeti.IntegralLattice.isEven_neg_iff`: form negation preserves evenness.
-* `TauCeti.IntegralLattice.IsEven.smul` and `TauCeti.IntegralLattice.isEven_smul_of_even`: scaling
-  an even lattice, or scaling any lattice by an even integer, gives an even lattice.
-* `TauCeti.IntegralLattice.gramMatrix_smul`: scaling multiplies every Gram-matrix entry.
-* `TauCeti.IntegralLattice.determinant_smul`: the determinant is multiplied by the scalar to the
-  lattice rank.
-* `TauCeti.IntegralLattice.discriminant_smul`: the discriminant is multiplied by the absolute
-  scalar to the lattice rank.
-* `TauCeti.IntegralLattice.signature_smul_of_pos` and
-  `TauCeti.IntegralLattice.signature_smul_of_neg`: scaling preserves or exchanges the two
+* {forward}`TauCeti.IntegralLattice.instInvolutiveNeg`: form negation, defined as scaling by $`-1`.
+* {forward}`TauCeti.IntegralLattice.isEven_neg_iff`: form negation preserves evenness.
+* {forward}`TauCeti.IntegralLattice.IsEven.smul` and
+  {forward}`TauCeti.IntegralLattice.isEven_smul_of_even`: scaling an even lattice, or scaling any
+  lattice by an even integer, gives an even lattice.
+* {forward}`TauCeti.IntegralLattice.gramMatrix_smul`: scaling multiplies every Gram-matrix entry.
+* {forward}`TauCeti.IntegralLattice.determinant_smul`: the determinant is multiplied by the scalar
+  to the lattice rank.
+* {forward}`TauCeti.IntegralLattice.discriminant_smul`: the discriminant is multiplied by the
+  absolute scalar to the lattice rank.
+* {forward}`TauCeti.IntegralLattice.signature_smul_of_pos` and
+  {forward}`TauCeti.IntegralLattice.signature_smul_of_neg`: scaling preserves or exchanges the two
   non-null indices according to the sign.
-* `TauCeti.IntegralLattice.discriminant_neg`: form negation preserves the discriminant.
-* `TauCeti.IntegralLattice.signature_neg`: form negation exchanges the positive and negative
-  indices and preserves the null index.
-* `TauCeti.IntegralLattice.Isometry.smul`: an isometry of lattices is an isometry of their
+* {forward}`TauCeti.IntegralLattice.discriminant_neg`: form negation preserves the discriminant.
+* {forward}`TauCeti.IntegralLattice.signature_neg`: form negation exchanges the positive and
+  negative indices and preserves the null index.
+* {forward}`TauCeti.IntegralLattice.Isometry.smul`: an isometry of lattices is an isometry of their
   scalings.
-* `TauCeti.IntegralLattice.Isometry.smulEquiv`: for a nonzero scalar, the isometries between two
-  lattices are exactly the isometries between their scalings.
-* `TauCeti.IntegralLattice.exists_eq_smul_iff_forall_dvd`: a lattice is a scaling by a nonzero
-  integer `n` exactly when `n` divides every value of its integral form.
-* `TauCeti.IntegralLattice.smul_isometryClass`: scaling descends to isometry classes, injectively
-  for a nonzero scalar (`TauCeti.IntegralLattice.smul_isometryQuotient_injective`).
+* {forward}`TauCeti.IntegralLattice.Isometry.smulEquiv`: for a nonzero scalar, the isometries
+  between two lattices are exactly the isometries between their scalings.
+* {forward}`TauCeti.IntegralLattice.exists_eq_smul_iff_forall_dvd`: a lattice is a scaling by a
+  nonzero integer $`n` exactly when $`n` divides every value of its integral form.
+* {forward}`TauCeti.IntegralLattice.smul_isometryClass`: scaling descends to isometry classes,
+  injectively for a nonzero scalar
+  ({forward}`TauCeti.IntegralLattice.smul_isometryQuotient_injective`).
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -73,12 +78,15 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
 /-- Scale the form of an integral lattice by an integer, leaving its carrier unchanged.
 
-Integer scaling preserves integrality because an integer multiple of every integral pairing is
-again integral. The scalar acts on the rational form through the canonical map `ℤ → ℚ`.
+Integer scaling preserves integrality because an integer multiple of every integral pairing is again
+integral. The scalar acts on the rational form through the canonical map
+$`\mathbb{Z} \to \mathbb{Q}`.
 
-The definition is marked `@[reducible]` because the carriers `(scale n L).carrier` and
-`L.carrier` are definitionally equal, so a `Basis ι ℤ L` is definitionally a
-`Basis ι ℤ (scale n L)` and instance search requires reducible unfolding to elaborate statements
+The definition is marked {attr}`@[reducible]` because the carriers {lean}`(scale n L).carrier` and
+{lean}`L.carrier` are definitionally equal, so a {name}`Module.Basis` ι ℤ L (a $`\mathbb{Z}`-basis
+of $`L` indexed by $`\iota`) is definitionally a {name}`Module.Basis` ι ℤ
+({name}`TauCeti.IntegralLattice.scale` n L) (a $`\mathbb{Z}`-basis of $`\operatorname{scale}(n, L)`
+indexed by $`\iota`) and instance search requires reducible unfolding to elaborate statements
 without boilerplate transports. -/
 @[expose, reducible]
 def scale (n : ℤ) (L : IntegralLattice V) : IntegralLattice V where
@@ -110,7 +118,7 @@ instance instMulActionInt : MulAction ℤ (IntegralLattice V) where
       simp only [LinearMap.smul_apply, Int.cast_mul]
       ring
 
-/-- Definitional bridge between scalar multiplication and `scale`. -/
+/-- Definitional bridge between scalar multiplication and {name}`scale`. -/
 theorem smul_def (n : ℤ) (L : IntegralLattice V) : n • L = scale n L :=
   (rfl)
 
@@ -177,7 +185,7 @@ theorem determinant_smul (n : ℤ) (L : IntegralLattice V) :
 /-- Scaling by a nonzero integer preserves nondegeneracy of the rational form.
 
 This is a named API lemma rather than a simp lemma: simplification already derives it from
-`smul_form` and the corresponding bilinear-form result. -/
+{name}`smul_form` and the corresponding bilinear-form result. -/
 theorem nondegenerate_smul_iff {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     (n • L).form.Nondegenerate ↔ L.form.Nondegenerate := by
   rw [smul_form]
@@ -279,7 +287,7 @@ instance instInvolutiveNeg : InvolutiveNeg (IntegralLattice V) where
     rw [← mul_smul]
     norm_num
 
-/-- Definitional bridge between negation and scaling by `-1`. -/
+/-- Definitional bridge between negation and scaling by $`-1`. -/
 theorem neg_def (L : IntegralLattice V) : -L = (-1 : ℤ) • L :=
   (rfl)
 
@@ -353,7 +361,7 @@ theorem isEven_neg_iff (L : IntegralLattice V) : (-L).IsEven ↔ L.IsEven := by
     rw [hz]
     ring
 
-/-- Negation multiplies every Gram-matrix entry by `-1`. -/
+/-- Negation multiplies every Gram-matrix entry by $`-1`. -/
 @[simp]
 theorem gramMatrix_neg (L : IntegralLattice V) {ι : Type v} (e : Basis ι ℤ L) :
     (-L).gramMatrix e = -L.gramMatrix e := by
@@ -361,7 +369,7 @@ theorem gramMatrix_neg (L : IntegralLattice V) {ι : Type v} (e : Basis ι ℤ L
   change ((-1 : ℤ) • L).gramMatrix e = -L.gramMatrix e
   rw [gramMatrix_smul, neg_one_smul ℤ]
 
-/-- Negating the form multiplies a Gram determinant by `(-1)` to the size of its basis. -/
+/-- Negating the form multiplies a Gram determinant by $`(-1)` to the size of its basis. -/
 @[simp]
 theorem gramDet_neg (L : IntegralLattice V) {ι : Type v} [Fintype ι] [DecidableEq ι]
     (e : Basis ι ℤ L) :
@@ -370,7 +378,7 @@ theorem gramDet_neg (L : IntegralLattice V) {ι : Type v} [Fintype ι] [Decidabl
   change ((-1 : ℤ) • L).gramDet e = (-1 : ℤ) ^ Fintype.card ι * L.gramDet e
   exact gramDet_smul (-1) L e
 
-/-- Negating the form multiplies the signed determinant by `(-1)` to the lattice rank. -/
+/-- Negating the form multiplies the signed determinant by $`(-1)` to the lattice rank. -/
 @[simp]
 theorem determinant_neg (L : IntegralLattice V) :
     (-L).determinant = (-1 : ℤ) ^ Module.finrank ℤ L * L.determinant := by
@@ -379,7 +387,7 @@ theorem determinant_neg (L : IntegralLattice V) :
 /-- Form negation preserves nondegeneracy.
 
 This is a named API lemma rather than a simp lemma: simplification already derives it from
-`neg_form` and the corresponding bilinear-form result. -/
+{name}`neg_form` and the corresponding bilinear-form result. -/
 theorem nondegenerate_neg_iff (L : IntegralLattice V) :
     (-L).form.Nondegenerate ↔ L.form.Nondegenerate := by
   rw [neg_def]
@@ -466,14 +474,14 @@ theorem Isometry.ofSmul_apply {W : Type v} [AddCommGroup W] [Module ℚ W] {L : 
     e.ofSmul hn x = e x :=
   (rfl)
 
-/-- Scaling undoes `Isometry.ofSmul`. -/
+/-- Scaling undoes {name}`Isometry.ofSmul`. -/
 @[simp]
 theorem Isometry.smul_ofSmul {W : Type v} [AddCommGroup W] [Module ℚ W] {L : IntegralLattice V}
     {M : IntegralLattice W} {n : ℤ} (hn : n ≠ 0) (e : Isometry (n • L) (n • M)) :
     (e.ofSmul hn).smul n = e :=
   (rfl)
 
-/-- `Isometry.ofSmul` undoes scaling. -/
+/-- {name}`Isometry.ofSmul` undoes scaling. -/
 @[simp]
 theorem Isometry.ofSmul_smul {W : Type v} [AddCommGroup W] [Module ℚ W] {L : IntegralLattice V}
     {M : IntegralLattice W} {n : ℤ} (hn : n ≠ 0) (e : Isometry L M) :
@@ -509,7 +517,7 @@ theorem nonempty_isometry_smul_iff {W : Type v} [AddCommGroup W] [Module ℚ W]
   (Isometry.smulEquiv hn).nonempty_congr.symm
 
 /-- Scaling by a nonzero integer does not change the number of isometries between two lattices;
-in particular it does not change the order of the isometry group `O(L)`. -/
+in particular it does not change the order of the isometry group $`O(L)`. -/
 theorem natCard_isometry_smul {W : Type v} [AddCommGroup W] [Module ℚ W]
     {L : IntegralLattice V} {M : IntegralLattice W} {n : ℤ} (hn : n ≠ 0) :
     Nat.card (Isometry (n • L) (n • M)) = Nat.card (Isometry L M) :=
@@ -517,9 +525,9 @@ theorem natCard_isometry_smul {W : Type v} [AddCommGroup W] [Module ℚ W]
 
 /-! ## Dividing the form -/
 
-/-- A lattice is the scaling of a lattice by a nonzero integer `n` exactly when `n` divides every
-value of its integral form. The quotient lattice has the same carrier and the form divided by
-`n`. -/
+/-- A lattice is the scaling of a lattice by a nonzero integer {lean}`n` exactly when {lean}`n`
+divides every value of its integral form. The quotient lattice has the same carrier and the form
+divided by {lean}`n`. -/
 theorem exists_eq_smul_iff_forall_dvd {n : ℤ} (hn : n ≠ 0) {L : IntegralLattice V} :
     (∃ M : IntegralLattice V, L = n • M) ↔ ∀ x y : L, n ∣ L.integralForm x y := by
   refine ⟨fun ⟨M, hM⟩ x y ↦ ?_, fun h ↦ ?_⟩
@@ -556,7 +564,8 @@ theorem smul_isometryClass (n : ℤ) (L : IntegralLattice V) :
   obtain ⟨e⟩ := isometryClass_eq_isometryClass_iff.mp (isometryClass_out L.isometryClass)
   exact (e.smul n).isometryClass_eq
 
-/-- Integer scaling of forms is an action of the multiplicative monoid `ℤ` on isometry classes. -/
+/-- Integer scaling of forms is an action of the multiplicative monoid $`\mathbb{Z}` on isometry
+classes. -/
 noncomputable instance instMulActionIntIsometryQuotient : MulAction ℤ (IsometryQuotient V) where
   one_smul c := by
     obtain ⟨L, rfl⟩ := isometryClass_surjective c

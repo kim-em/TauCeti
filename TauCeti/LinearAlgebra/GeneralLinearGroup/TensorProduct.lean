@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products in the general linear group
@@ -16,8 +19,9 @@ its compatibility with multiplication, inverses, and pure tensors.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.tensorProduct`: the tensor product of two linear automorphisms.
-* `LinearMap.GeneralLinearGroup.tensorProduct_tmul`: its action on a pure tensor.
+* {forward}`LinearMap.GeneralLinearGroup.tensorProduct`: the tensor product of two linear
+  automorphisms.
+* {forward}`LinearMap.GeneralLinearGroup.tensorProduct_tmul`: its action on a pure tensor.
 -/
 
 public section
@@ -38,7 +42,7 @@ def tensorProduct (g : GeneralLinearGroup K V) (h : GeneralLinearGroup K W) :
   LinearMap.GeneralLinearGroup.ofLinearEquiv
     (TensorProduct.congr g.toLinearEquiv h.toLinearEquiv)
 
-/-- The endomorphism underlying a tensor-product automorphism is `TensorProduct.map`. -/
+/-- The endomorphism underlying a tensor-product automorphism is {name}`TensorProduct.map`. -/
 theorem coe_tensorProduct (g : GeneralLinearGroup K V) (h : GeneralLinearGroup K W) :
     (tensorProduct g h : Module.End K (V ⊗[K] W)) =
       TensorProduct.map (g : Module.End K V) (h : Module.End K W) :=

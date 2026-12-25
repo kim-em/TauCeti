@@ -7,27 +7,31 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence over a semiring with two elements
 
-A semiring `K` with exactly two elements consists of `0` and `1`. If a `K`-module `V` is an
-additive group with a nonzero vector, then `1 + 1 = 0` in `K`, since `1 + 1 = 1` would give
-`w + w = w` for every vector `w`. So the only linear combinations of two vectors `v` and `w` are
-`0`, `v`, `w` and `v + w`, and `v + w = 0` only if `v = w`. Hence two distinct nonzero vectors are
-linearly independent, with no further condition: over a larger division ring the vectors `v` and
-`c • v`, for a scalar `c` other than `0` and `1`, are distinct, nonzero and linearly dependent.
+A semiring $`K` with exactly two elements consists of $`0` and $`1`. If a $`K`-module $`V` is an
+additive group with a nonzero vector, then $`1 + 1 = 0` in $`K`, since $`1 + 1 = 1` would give
+$`w + w = w` for every vector $`w`. So the only linear combinations of two vectors $`v` and $`w` are
+$`0`, $`v`, $`w` and $`v + w`, and $`v + w = 0` only if $`v = w`. Hence two distinct nonzero vectors
+are linearly independent, with no further condition: over a larger division ring the vectors $`v`
+and $`c \cdot v`, for a scalar $`c` other than $`0` and $`1`, are distinct, nonzero and linearly
+dependent.
 
 ## Main results
 
-* `LinearIndependent.pair_of_natCard_eq_two`: over a semiring with two elements, two distinct
-  nonzero vectors of a module that is an additive group are linearly independent.
+* {forward}`LinearIndependent.pair_of_natCard_eq_two`: over a semiring with two elements, two
+  distinct nonzero vectors of a module that is an additive group are linearly independent.
 -/
 
 public section
 
-/-- Over a semiring `K` with exactly two elements, two distinct nonzero vectors `v` and `w` of a
-`K`-module that is an additive group are linearly independent. -/
+/-- Over a semiring {lean}`K` with exactly two elements, two distinct nonzero vectors {lean}`v` and
+{lean}`w` of a {lean}`K`-module that is an additive group are linearly independent. -/
 theorem LinearIndependent.pair_of_natCard_eq_two {K V : Type*} [Semiring K] [AddCommGroup V]
     [Module K V] (hK : Nat.card K = 2) {v w : V} (hv : v ≠ 0) (hw : w ≠ 0) (hvw : v ≠ w) :
     LinearIndependent K ![v, w] := by

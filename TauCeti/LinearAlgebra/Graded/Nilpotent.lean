@@ -11,35 +11,40 @@ public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.RingTheory.Nilpotent.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence of homogeneous endomorphisms of nonzero degree
 
-Let `𝒜 : ℤ → Submodule R M` be an exhaustive grading of `M` (its pieces span `M`) with only
-finitely many nonzero pieces. An endomorphism of nonzero degree `c` moves each piece `𝒜 p` into
-`𝒜 (p + c)`, so a long enough power carries every nonzero piece outside the finite support of the
-grading. Hence the endomorphism is nilpotent, with one exponent for the whole module, without any
-finiteness assumption on `M` itself. This applies for instance to the raising and lowering
-operators of a finite-support integer-graded vector space.
+Let $`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(R, M)` be an exhaustive grading of $`M`
+(its pieces span $`M`) with only finitely many nonzero pieces. An endomorphism of nonzero degree
+$`c` moves each piece $`\mathcal{A} p` into $`\mathcal{A} (p + c)`, so a long enough power carries
+every nonzero piece outside the finite support of the grading. Hence the endomorphism is nilpotent,
+with one exponent for the whole module, without any finiteness assumption on $`M` itself. This
+applies for instance to the raising and lowering operators of a finite-support integer-graded vector
+space.
 
 More generally, an endomorphism that strictly raises the degree, sending each piece into the sum
 of the pieces of higher degree without being homogeneous, is nilpotent for the same reason. Without
 exhaustiveness, one of its powers still kills every piece.
 
 The same argument, applied to left multiplication, shows that in a semiring graded by submodules
-`E a * E b ≤ E (a + b)` with finitely many nonzero pieces, every element of positive degree is
-nilpotent.
+$`E(a) \cdot E(b) \le E(a + b)` with finitely many nonzero pieces, every element of positive degree
+is nilpotent.
 
 ## Main results
 
-* `LinearMap.exists_iSup_le_ker_pow_of_le_comap_iSup_lt`: an endomorphism that strictly raises the
-  degree of a finite-support `ℤ`-grading kills every piece after finitely many steps.
-* `LinearMap.isNilpotent_of_le_comap_iSup_lt`: an endomorphism that strictly raises the degree of
-  an exhaustive finite-support `ℤ`-grading is nilpotent.
-* `LinearMap.IsHomogeneous.isNilpotent`: an endomorphism of nonzero degree for an
-  exhaustive finite-support `ℤ`-grading is nilpotent.
-* `Submodule.isNilpotent_of_mem_iSup_pos`: in a semiring with a finite-support `ℤ`-grading by
-  submodules, every element of positive degree is nilpotent.
+* {forward}`LinearMap.exists_iSup_le_ker_pow_of_le_comap_iSup_lt`: an endomorphism that strictly
+  raises the degree of a finite-support $`\mathbb{Z}`-grading kills every piece after finitely many
+  steps.
+* {forward}`LinearMap.isNilpotent_of_le_comap_iSup_lt`: an endomorphism that strictly raises the
+  degree of an exhaustive finite-support $`\mathbb{Z}`-grading is nilpotent.
+* {forward}`LinearMap.IsHomogeneous.isNilpotent`: an endomorphism of nonzero degree for an
+  exhaustive finite-support $`\mathbb{Z}`-grading is nilpotent.
+* {forward}`Submodule.isNilpotent_of_mem_iSup_pos`: in a semiring with a finite-support
+  $`\mathbb{Z}`-grading by submodules, every element of positive degree is nilpotent.
 -/
 
 public section
@@ -48,10 +53,10 @@ namespace LinearMap
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {𝒜 : ℤ → Submodule R M}
 
-/-- An endomorphism that strictly raises the degree of a `ℤ`-grading with finitely many nonzero
-pieces kills all the pieces after finitely many steps: if it sends each piece `𝒜 p` into the sum of
-the pieces of degree greater than `p`, one power of it carries every piece past the top of the
-support. The grading need not be exhaustive. -/
+/-- An endomorphism that strictly raises the degree of a $`\mathbb{Z}`-grading with finitely many
+nonzero pieces kills all the pieces after finitely many steps: if it sends each piece
+$`\mathcal{A} p` into the sum of the pieces of degree greater than $`p`, one power of it carries
+every piece past the top of the support. The grading need not be exhaustive. -/
 theorem exists_iSup_le_ker_pow_of_le_comap_iSup_lt (hfin : {a | 𝒜 a ≠ ⊥}.Finite)
     {f : Module.End R M} (hf : ∀ p, 𝒜 p ≤ (⨆ (q) (_ : p < q), 𝒜 q).comap f) :
     ∃ n : ℕ, ⨆ a, 𝒜 a ≤ ker (f ^ n) := by
@@ -81,17 +86,18 @@ theorem exists_iSup_le_ker_pow_of_le_comap_iSup_lt (hfin : {a | 𝒜 a ≠ ⊥}.
   have hv := hpow (hi + 1 - lo).toNat lo (hle hv)
   rwa [Submodule.mem_comap, hFbot, Submodule.mem_bot] at hv
 
-/-- An endomorphism that strictly raises the degree of an exhaustive `ℤ`-grading with finitely
-many nonzero pieces is nilpotent: if it sends each piece `𝒜 p` into the sum of the pieces of degree
-greater than `p`, a long enough power carries everything past the top of the support. -/
+/-- An endomorphism that strictly raises the degree of an exhaustive $`\mathbb{Z}`-grading with
+finitely many nonzero pieces is nilpotent: if it sends each piece $`\mathcal{A} p` into the sum of
+the pieces of degree greater than $`p`, a long enough power carries everything past the top of the
+support. -/
 theorem isNilpotent_of_le_comap_iSup_lt (h𝒜 : ⨆ a, 𝒜 a = ⊤) (hfin : {a | 𝒜 a ≠ ⊥}.Finite)
     {f : Module.End R M} (hf : ∀ p, 𝒜 p ≤ (⨆ (q) (_ : p < q), 𝒜 q).comap f) :
     IsNilpotent f := by
   obtain ⟨n, hn⟩ := exists_iSup_le_ker_pow_of_le_comap_iSup_lt hfin hf
   exact ⟨n, ker_eq_top.mp (top_le_iff.mp (h𝒜 ▸ hn))⟩
 
-/-- An endomorphism of nonzero degree for an exhaustive `ℤ`-grading with finitely many nonzero
-pieces is nilpotent. -/
+/-- An endomorphism of nonzero degree for an exhaustive $`\mathbb{Z}`-grading with finitely many
+nonzero pieces is nilpotent. -/
 theorem IsHomogeneous.isNilpotent (h𝒜 : ⨆ a, 𝒜 a = ⊤) (hfin : {a | 𝒜 a ≠ ⊥}.Finite)
     {f : Module.End R M} {c : ℤ} (hf : IsHomogeneous f 𝒜 𝒜 c) (hc : c ≠ 0) :
     IsNilpotent f := by
@@ -112,12 +118,12 @@ namespace Submodule
 variable {R A : Type*} [Semiring R] [Semiring A] [Module R A] [IsScalarTower R A A]
   {E : ℤ → Submodule R A}
 
-/-- **Elements of positive degree are nilpotent.** In a semiring with a `ℤ`-grading by
-submodules `E` that multiply as `E a * E b ≤ E (a + b)` and of which only finitely many are
-nonzero, every element of the sum of the pieces of positive degree is nilpotent: left
+/-- *Elements of positive degree are nilpotent.* In a semiring with a $`\mathbb{Z}`-grading by
+submodules {lean}`E` that multiply as $`E(a) \cdot E(b) \le E(a + b)` and of which only finitely
+many are nonzero, every element of the sum of the pieces of positive degree is nilpotent: left
 multiplication by it strictly raises the degree, so one of its powers kills every piece, and in
-particular the element itself. The grading need not be exhaustive, and the scalars need not
-commute with `A`, so that `E` may for instance consist of left ideals. -/
+particular the element itself. The grading need not be exhaustive, and the scalars need not commute
+with {lean}`A`, so that {lean}`E` may for instance consist of left ideals. -/
 theorem isNilpotent_of_mem_iSup_pos (hmul : ∀ a b, E a * E b ≤ E (a + b))
     (hfin : {a | E a ≠ ⊥}.Finite) {x : A} (hx : x ∈ ⨆ (k : ℤ) (_ : 0 < k), E k) :
     IsNilpotent x := by

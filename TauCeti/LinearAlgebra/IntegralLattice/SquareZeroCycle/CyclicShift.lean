@@ -11,28 +11,40 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Reflection
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Transvection
 public import TauCeti.LinearAlgebra.IntegralLattice.SquareZeroCycle.Splitting
 
+set_option doc.verso true
+
 /-!
 # Cyclic shift isometry for a split square-zero cycle
 
-Given a square-zero cycle `C` of length `n ≥ 1` in an integral lattice `L` and a splitting
-`S : C.Splitting` (a vector `e ∈ L` with `δ · e = 1`), each cycle component decomposes as
-`D_i = Dbar_i + d_i δ`, `Dbar_i = S.projOrthogonal D_i ∈ E_e = (ℤe + ℤδ)^⊥` and `d_i = e · D_i`
-satisfies `∑ i, d_i = 1`.
+Given a square-zero cycle $`C` of length $`n \ge 1` in an integral lattice $`L` and a splitting
+$`S`, a {name}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting` of $`C` (a vector $`e \in L` with
+$`\delta \cdot e = 1`), each cycle component decomposes as $`D_i = \bar{D}_i + d_i \delta`,
+$`\bar{D}_i`, the image of $`D_i` under
+{name}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.projOrthogonal` of $`S`, lying in
+$`E_e = (\mathbb{Z}e + \mathbb{Z}\delta)^\perp` and $`d_i = e \cdot D_i` satisfies
+$`\sum_i d_i = 1`.
 
-When `n ≥ 2`, each `Dbar_i` has norm `-2` and induces a reflection `S.compReflection hn i` of `L`
-fixing `e`, `δ`, and `K = M^⊥`. The ordered product `s_0 s_1 ⋯ s_{n-2}` (and the identity for
-`n = 1`) is an isometry `S.cyclicShift` of `L` that fixes `e`, `δ`, and `K`, satisfies
-`S.cyclicShift ^ n = 1`, and cyclically shifts `Dbar_i ↦ Dbar_{i+1}`. It induces a group
-homomorphism `S.cyclicShiftHom : Multiplicative (ZMod n) →* Isometry L L`.
+When $`n \ge 2`, each $`\bar{D}_i` has norm $`-2` and induces a reflection
+{forward}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.compReflection` of $`S` at $`i` (given
+$`n \ge 2`) of $`L` fixing $`e`, $`\delta`, and $`K = M^\perp`. The ordered product
+$`s_0 s_1 \cdots s_{n-2}` (and the identity for $`n = 1`) is an isometry
+{forward}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.cyclicShift` of $`S` of $`L` that fixes
+$`e`, $`\delta`, and $`K`, satisfies that
+{forward}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.cyclicShift` of $`S` raised to the power
+$`n` equals $`1`, and cyclically shifts $`\bar{D}_i \mapsto \bar{D}_{i+1}`. It induces a group
+homomorphism {forward}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.cyclicShiftHom` of $`S`
+from {name}`Multiplicative` $`(\mathbb{Z}/n\mathbb{Z})` to {name}`TauCeti.IntegralLattice.Isometry`
+$`L\ L`.
 
-Composing `S.cyclicShiftHom (.ofAdd k)` with an Eichler transvection `E_{δ, w}` sends `D_i` to
-`D_{i+k}` for all `i` if and only if `Dbar_j · w = d_{j-k} - d_j` for all `j`.
+Composing {forward}`TauCeti.IntegralLattice.SquareZeroCycle.Splitting.cyclicShiftHom` of $`S`
+applied to $`\operatorname{ofAdd}(k)` with an Eichler transvection $`E_{\delta, w}` sends $`D_i` to
+$`D_{i+k}` for all $`i` if and only if $`\bar{D}_j \cdot w = d_{j-k} - d_j` for all $`j`.
 
 ## References
 
-* E. Looijenga, *Rational surfaces with an anti-canonical cycle*, Ann. of Math. 114 (1981).
-* R. Friedman, *On the geometry of anticanonical pairs*, arXiv:1502.02560 (2015).
-* M. Gross, P. Hacking, and S. Keel, *Moduli of surfaces with an anti-canonical cycle*,
+* E. Looijenga, _Rational surfaces with an anti-canonical cycle_, Ann. of Math. 114 (1981).
+* R. Friedman, _On the geometry of anticanonical pairs_, arXiv:1502.02560 (2015).
+* M. Gross, P. Hacking, and S. Keel, _Moduli of surfaces with an anti-canonical cycle_,
   Compos. Math. 151 (2015), 265–291.
 -/
 
@@ -48,7 +60,7 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
 /-! ## Reflections in projected components -/
 
-/-- The reflection in the projected component `Dbar_i` (for `n ≥ 2`). -/
+/-- The reflection in the projected component $`\bar{D}_i` (for $`n \ge 2`). -/
 noncomputable def compReflection (hn : 2 ≤ n) (i : ZMod n) : Isometry L L :=
   negRootReflection (S.projOrthogonal (C.comp i) : L) (S.integralNorm_projOrthogonal_comp hn i)
 
@@ -56,7 +68,7 @@ theorem compReflection_eq (hn : 2 ≤ n) (i : ZMod n) :
     S.compReflection hn i = negRootReflection (S.projOrthogonal (C.comp i) : L)
       (S.integralNorm_projOrthogonal_comp hn i) := (rfl)
 
-/-- Every component reflection fixes the null class `δ`. -/
+/-- Every component reflection fixes the null class $`\delta`. -/
 @[simp]
 theorem compReflection_carrierEquiv_nullClass (hn : 2 ≤ n) (i : ZMod n) :
     (S.compReflection hn i).carrierEquiv C.nullClass = C.nullClass := by
@@ -64,7 +76,7 @@ theorem compReflection_carrierEquiv_nullClass (hn : 2 ≤ n) (i : ZMod n) :
     L.isSymm_integralForm.eq (S.projOrthogonal (C.comp i) : L) C.nullClass,
     (S.mem_orthogonal_iff.mp (S.projOrthogonal (C.comp i)).property).1, zero_smul, add_zero]
 
-/-- Every component reflection fixes the splitting vector `e`. -/
+/-- Every component reflection fixes the splitting vector {name}`e`. -/
 @[simp]
 theorem compReflection_carrierEquiv_e (hn : 2 ≤ n) (i : ZMod n) :
     (S.compReflection hn i).carrierEquiv S.e = S.e := by
@@ -72,7 +84,7 @@ theorem compReflection_carrierEquiv_e (hn : 2 ≤ n) (i : ZMod n) :
     L.isSymm_integralForm.eq (S.projOrthogonal (C.comp i) : L) S.e,
     (S.mem_orthogonal_iff.mp (S.projOrthogonal (C.comp i)).property).2, zero_smul, add_zero]
 
-/-- Every component reflection fixes `K = M^⊥` pointwise. -/
+/-- Every component reflection fixes $`K = M^\perp` pointwise. -/
 theorem compReflection_carrierEquiv_of_mem_cycleOrthogonal (hn : 2 ≤ n) (i : ZMod n)
     {κ : L} (hκ : κ ∈ C.cycleOrthogonal) :
     (S.compReflection hn i).carrierEquiv κ = κ := by
@@ -84,14 +96,14 @@ theorem compReflection_carrierEquiv_of_mem_cycleOrthogonal (hn : 2 ≤ n) (i : Z
       ((C.mem_nullOrthogonal_iff κ).mp (C.cycleOrthogonal_le_nullOrthogonal hκ))
   simp [map_sub, h1, h2]
 
-/-- Every component reflection shifts any lattice vector by an element of `M₀ = M ∩ E_e`. -/
+/-- Every component reflection shifts any lattice vector by an element of $`M_0 = M \cap E_e`. -/
 theorem compReflection_sub_mem_map_spanInfOrthogonal (hn : 2 ≤ n) (i : ZMod n) (x : L) :
     (S.compReflection hn i).carrierEquiv x - x ∈ S.spanInfOrthogonal.map S.orthogonal.subtype := by
   rw [compReflection, negRootReflection_carrierEquiv_apply, add_sub_cancel_left]
   exact Submodule.smul_mem _ _
     (Submodule.mem_map_of_mem (S.projOrthogonal_mem_spanInfOrthogonal (C.comp_mem_spanSubmodule i)))
 
-/-! ## The cyclic shift isometry `σ` -/
+/-! ## The cyclic shift isometry $`\sigma` -/
 
 private noncomputable def sumBar (k : ℕ) : L :=
   ∑ t ∈ Finset.range k, (S.projOrthogonal (C.comp t) : L)
@@ -208,7 +220,7 @@ private theorem cyclicShiftPrefix_sub_mem (hn : 2 ≤ n) (m : ℕ) (x : L) :
   exact S.compReflection_sub_mem_map_spanInfOrthogonal hn i
 
 /-- The cyclic shift isometry attached to a splitting, permuting projected components and
-fixing `e`, `δ`, and `K = M^⊥`. -/
+fixing {name}`e`, $`\delta`, and $`K = M^\perp`. -/
 noncomputable def cyclicShift : Isometry L L :=
   if hn : 2 ≤ n then S.cyclicShiftPrefix hn (n - 1) else 1
 
@@ -217,7 +229,7 @@ theorem cyclicShift_eq_prod_compReflection (hn : 2 ≤ n) :
     S.cyclicShift = ((List.range (n - 1)).map fun j : ℕ ↦ S.compReflection hn j).prod := by
   simp only [cyclicShift, dite_eq_left hn, cyclicShiftPrefix]
 
-/-- The cyclic shift fixes the null class `δ`. -/
+/-- The cyclic shift fixes the null class $`\delta`. -/
 @[simp]
 theorem cyclicShift_carrierEquiv_nullClass :
     S.cyclicShift.carrierEquiv C.nullClass = C.nullClass := by
@@ -226,7 +238,7 @@ theorem cyclicShift_carrierEquiv_nullClass :
     exact S.cyclicShiftPrefix_apply_of_fixed hn _ (S.compReflection_carrierEquiv_nullClass hn)
   · simp [cyclicShift, hn]
 
-/-- The cyclic shift fixes the splitting vector `e`. -/
+/-- The cyclic shift fixes the splitting vector {name}`e`. -/
 @[simp]
 theorem cyclicShift_carrierEquiv_e :
     S.cyclicShift.carrierEquiv S.e = S.e := by
@@ -235,7 +247,7 @@ theorem cyclicShift_carrierEquiv_e :
     exact S.cyclicShiftPrefix_apply_of_fixed hn _ (S.compReflection_carrierEquiv_e hn)
   · simp [cyclicShift, hn]
 
-/-- The cyclic shift fixes `K = M^⊥` pointwise. -/
+/-- The cyclic shift fixes $`K = M^\perp` pointwise. -/
 theorem cyclicShift_carrierEquiv_of_mem_cycleOrthogonal {κ : L} (hκ : κ ∈ C.cycleOrthogonal) :
     S.cyclicShift.carrierEquiv κ = κ := by
   by_cases hn : 2 ≤ n
@@ -244,7 +256,7 @@ theorem cyclicShift_carrierEquiv_of_mem_cycleOrthogonal {κ : L} (hκ : κ ∈ C
       S.compReflection_carrierEquiv_of_mem_cycleOrthogonal hn i hκ
   · simp [cyclicShift, hn]
 
-/-- The cyclic shift moves every lattice vector by an element of `M₀ = M ∩ E_e`. -/
+/-- The cyclic shift moves every lattice vector by an element of $`M_0 = M \cap E_e`. -/
 theorem cyclicShift_sub_mem_map_spanInfOrthogonal (x : L) :
     S.cyclicShift.carrierEquiv x - x ∈ S.spanInfOrthogonal.map S.orthogonal.subtype := by
   by_cases hn : 2 ≤ n
@@ -267,7 +279,7 @@ private theorem cyclicShift_sumBar (hn : 2 ≤ n) {k : ℕ} (hk : k ≤ n) :
         simp [show n - 1 + 1 = n by omega, S.sumBar_n]
       · rw [ite_eq_left (by omega : k < n - 1)]
 
-/-- The cyclic shift sends each projected component `Dbar_i` to `Dbar_{i+1}`. -/
+/-- The cyclic shift sends each projected component $`\bar{D}_i` to $`\bar{D}_{i+1}`. -/
 @[simp]
 theorem cyclicShift_carrierEquiv_projOrthogonal_comp (i : ZMod n) :
     S.cyclicShift.carrierEquiv (S.projOrthogonal (C.comp i) : L) =
@@ -291,7 +303,7 @@ private theorem cyclicShift_pow_projOrthogonal (m : ℕ) (i : ZMod n) :
     rw [pow_succ', Isometry.carrierEquiv_mul_apply, ih,
       S.cyclicShift_carrierEquiv_projOrthogonal_comp, Nat.cast_succ, add_assoc]
 
-/-- The cyclic shift isometry has order dividing `n`: `S.cyclicShift ^ n = 1`. -/
+/-- The cyclic shift isometry has order dividing {lean}`n`: {lean}`S.cyclicShift ^ n = 1`. -/
 @[simp]
 theorem cyclicShift_pow_eq_one : S.cyclicShift ^ n = 1 := by
   apply Isometry.carrierEquiv_injective
@@ -320,16 +332,16 @@ theorem cyclicShift_pow_eq_one : S.cyclicShift ^ n = 1 := by
   have hzero := S.eq_zero_of_mem_map_spanInfOrthogonal_of_integralForm_self_eq_zero hu_mem huu
   exact congrArg Subtype.val (sub_eq_zero.mp hzero)
 
-/-- The cyclic shift action `Multiplicative (ZMod n) →* Isometry L L`. -/
+/-- The cyclic shift action {lean}`Multiplicative (ZMod n) →* Isometry L L`. -/
 noncomputable def cyclicShiftHom : Multiplicative (ZMod n) →* Isometry L L :=
   (TauCeti.zmodMonoidHomEquiv n _).symm ⟨S.cyclicShift, S.cyclicShift_pow_eq_one⟩
 
-/-- The shift by `k` is the `k.val`-th power of the cyclic shift. -/
+/-- The shift by {lean}`k` is the {lean}`k.val`-th power of the cyclic shift. -/
 theorem cyclicShiftHom_ofAdd (k : ZMod n) :
     S.cyclicShiftHom (.ofAdd k) = S.cyclicShift ^ k.val := by
   rw [cyclicShiftHom, TauCeti.zmodMonoidHomEquiv_symm_apply]
 
-/-- The generator `1` acts by `S.cyclicShift`. -/
+/-- The generator $`1` acts by {lean}`S.cyclicShift`. -/
 @[simp]
 theorem cyclicShiftHom_ofAdd_one : S.cyclicShiftHom (.ofAdd 1) = S.cyclicShift := by
   rw [cyclicShiftHom, TauCeti.zmodMonoidHomEquiv_symm_apply_ofAdd_one]
@@ -341,25 +353,25 @@ private theorem cyclicShiftHom_apply_of_fixed (k : ZMod n) {x : L}
   rw [cyclicShiftHom_ofAdd]
   exact Isometry.carrierEquiv_pow_apply_of_eq hx k.val
 
-/-- Every cyclic shift fixes `δ`. -/
+/-- Every cyclic shift fixes $`\delta`. -/
 @[simp]
 theorem cyclicShiftHom_carrierEquiv_nullClass (k : ZMod n) :
     (S.cyclicShiftHom (.ofAdd k)).carrierEquiv C.nullClass = C.nullClass := by
   exact S.cyclicShiftHom_apply_of_fixed k S.cyclicShift_carrierEquiv_nullClass
 
-/-- Every cyclic shift fixes `e`. -/
+/-- Every cyclic shift fixes {name}`e`. -/
 @[simp]
 theorem cyclicShiftHom_carrierEquiv_e (k : ZMod n) :
     (S.cyclicShiftHom (.ofAdd k)).carrierEquiv S.e = S.e := by
   exact S.cyclicShiftHom_apply_of_fixed k S.cyclicShift_carrierEquiv_e
 
-/-- Every cyclic shift fixes `K = M^⊥` pointwise. -/
+/-- Every cyclic shift fixes $`K = M^\perp` pointwise. -/
 theorem cyclicShiftHom_carrierEquiv_of_mem_cycleOrthogonal (k : ZMod n)
     {κ : L} (hκ : κ ∈ C.cycleOrthogonal) :
     (S.cyclicShiftHom (.ofAdd k)).carrierEquiv κ = κ := by
   exact S.cyclicShiftHom_apply_of_fixed k (S.cyclicShift_carrierEquiv_of_mem_cycleOrthogonal hκ)
 
-/-- The cyclic shift by `k` sends `Dbar_i` to `Dbar_{i+k}`. -/
+/-- The cyclic shift by {lean}`k` sends $`\bar{D}_i` to $`\bar{D}_{i+k}`. -/
 @[simp]
 theorem cyclicShiftHom_carrierEquiv_projOrthogonal_comp (k i : ZMod n) :
     (S.cyclicShiftHom (.ofAdd k)).carrierEquiv (S.projOrthogonal (C.comp i) : L) =
@@ -367,7 +379,7 @@ theorem cyclicShiftHom_carrierEquiv_projOrthogonal_comp (k i : ZMod n) :
   simp only [cyclicShiftHom_ofAdd,
     S.cyclicShift_pow_projOrthogonal, ZMod.natCast_zmod_val]
 
-/-- The cyclic shift by `k` sends `D_i` to `D_{i+k} + (d_i - d_{i+k}) δ`. -/
+/-- The cyclic shift by {lean}`k` sends $`D_i` to $`D_{i+k} + (d_i - d_{i+k}) \delta`. -/
 theorem cyclicShiftHom_carrierEquiv_comp (k i : ZMod n) :
     (S.cyclicShiftHom (.ofAdd k)).carrierEquiv (C.comp i) =
       C.comp (i + k) + (S.compCoeff i - S.compCoeff (i + k)) • C.nullClass := by
@@ -377,7 +389,7 @@ theorem cyclicShiftHom_carrierEquiv_comp (k i : ZMod n) :
   conv_rhs => rw [S.comp_eq_projOrthogonal_add (i + k)]
   rw [sub_smul]; abel
 
-/-- Action of `S.cyclicShift` on the cycle components `D_i`. -/
+/-- Action of {lean}`S.cyclicShift` on the cycle components $`D_i`. -/
 theorem cyclicShift_carrierEquiv_comp (i : ZMod n) :
     S.cyclicShift.carrierEquiv (C.comp i) =
       C.comp (i + 1) + (S.compCoeff i - S.compCoeff (i + 1)) • C.nullClass := by
@@ -385,8 +397,9 @@ theorem cyclicShift_carrierEquiv_comp (i : ZMod n) :
 
 /-! ## Composition with Eichler transvections -/
 
-/-- Composing `S.cyclicShiftHom (.ofAdd k)` with an Eichler transvection `E_{δ, w}` sends `D_i`
-to `D_{i+k}` for every `i` if and only if `Dbar_j · w = d_{j-k} - d_j` for every `j`. -/
+/-- Composing {lean}`S.cyclicShiftHom (.ofAdd k)` with an Eichler transvection $`E_{\delta, w}`
+sends $`D_i` to $`D_{i+k}` for every $`i` if and only if $`\bar{D}_j \cdot w = d_{j-k} - d_j` for
+every $`j`. -/
 theorem eichlerTransvection_mul_cyclicShiftHom_comp_iff
     (w : L.evenOrthogonal C.nullClass) (k : ZMod n) :
     (∀ i : ZMod n,

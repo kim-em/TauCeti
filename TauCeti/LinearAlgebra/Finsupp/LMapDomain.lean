@@ -9,32 +9,40 @@ public import Mathlib.LinearAlgebra.Finsupp.Defs
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 import Mathlib.Data.Finsupp.NeLocus
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps induced by index maps on finitely supported functions
 
-An index map `s : α → β` induces `Finsupp.lmapDomain M R s : (α →₀ M) →ₗ[R] (β →₀ M)`, sending the
-coefficient at `a` to `s a` (summed on fibres). This file records that the powers of the
-endomorphism `Finsupp.lmapDomain M R f` induced by `f : α → α` are induced by the iterates of
-`f`, together with injectivity results over a commutative semiring `R`. Over a ring,
-subtracting a transposition of the coordinates gives a multiple of the corresponding basis
-difference. For coefficients in an additive group, the kernel of `Finsupp.lmapDomain M R f` is
-spanned by the differences of basis vectors whose indices `f` identifies.
+An index map $`s : \alpha \to \beta` induces the $`R`-linear map
+{name}`Finsupp.lmapDomain` $`M` $`R` $`s` from $`\alpha \to_0 M` to $`\beta \to_0 M`, sending the
+coefficient at $`a` to $`s(a)` (summed on fibres). This file records that the powers of
+the endomorphism {name}`Finsupp.lmapDomain` $`M` $`R` $`f` induced by $`f : \alpha \to \alpha` are
+induced by the iterates of $`f`, together with injectivity results over a commutative semiring $`R`.
+Over a ring, subtracting a transposition of the coordinates gives a multiple of the corresponding
+basis difference. For coefficients in an additive group, the kernel of {name}`Finsupp.lmapDomain`
+$`M` $`R` $`f` is spanned by the differences of basis vectors whose indices $`f` identifies.
 
-* For an injective inflationary shift `s : α → α` (`∀ a, a ≤ s a`) and `a + b = 1`, the
-  combination `a • id + b • lmapDomain M R s` is injective when `M` is additively cancellative.
-* For injections `s₀, s₁` with disjoint ranges, `a • (lmapDomain N R s₀).comp f₀ +
-  b • (lmapDomain N R s₁).comp f₁` is injective if and only if `v ↦ (f₀ (a • v), f₁ (b • v))` is.
-  In particular it is injective when `f₀, f₁` are injective and `a + b = 1`.
+* For an injective inflationary shift $`s : \alpha \to \alpha` ($`\forall a, a \le s(a)`) and
+  $`a + b = 1`, the combination $`a \cdot id + b \cdot \operatorname{lmapDomain}(M, R, s)` is
+  injective when $`M` is additively cancellative.
+* For injections $`s_0, s_1` with disjoint ranges,
+  $`a \cdot (\operatorname{lmapDomain}(N, R, s_0) \circ f_0) + b \cdot (\operatorname{lmapDomain}(N, R, s_1) \circ f_1)`
+  is injective if and only if $`v \mapsto (f_0 (a \cdot v), f_1 (b \cdot v))` is. In particular it
+  is injective when $`f_0, f_1` are injective and $`a + b = 1`.
 
 ## Main results
 
-* `Finsupp.lmapDomain_pow`: `lmapDomain M R f ^ n = lmapDomain M R f^[n]`.
-* `Finsupp.smul_id_add_smul_lmapDomain_injective`.
-* `Finsupp.ker_lmapDomain`: the kernel of `lmapDomain M R f` is spanned by the differences
-  `single a m - single b m` with `f a = f b`.
-* `Finsupp.smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective_iff` and its corollary
-  `Finsupp.smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective`.
+* {forward}`Finsupp.lmapDomain_pow`:
+  $`\operatorname{lmapDomain}(M, R, f)^n = \operatorname{lmapDomain}(M, R, f)^n`.
+* {forward}`Finsupp.smul_id_add_smul_lmapDomain_injective`.
+* {forward}`Finsupp.ker_lmapDomain`: the kernel of $`\operatorname{lmapDomain}(M, R, f)` is spanned
+  by the differences $`\operatorname{single}(a, m) - \operatorname{single}(b, m)` with
+  $`f(a) = f(b)`.
+* {forward}`Finsupp.smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective_iff` and its corollary
+  {forward}`Finsupp.smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective`.
 -/
 
 public section
@@ -49,9 +57,10 @@ theorem lmapDomain_pow {R M α : Type*} [Semiring R] [AddCommMonoid M] [Module R
   | zero => rw [pow_zero, Function.iterate_zero, lmapDomain_id, Module.End.one_eq_id]
   | succ n ih => rw [pow_succ, ih, Function.iterate_succ, lmapDomain_comp, Module.End.mul_eq_comp]
 
-/-- Over a commutative semiring `R`, if `a + b = 1`, then `a • id + b • lmapDomain M R s` is
-injective on `α →₀ M` for any additively cancellative `M` and any injective inflationary shift
-`s : α → α` (`∀ x, x ≤ s x`) on a partial order `α`. -/
+/-- Over a commutative semiring {lean}`R`, if $`a + b = 1`, then
+$`a \cdot id + b \cdot \operatorname{lmapDomain}(M, R, s)` is injective on {lean}`α →₀ M` for any
+additively cancellative {lean}`M` and any injective inflationary shift $`s : \alpha \to \alpha`
+({lean}`∀ x, x ≤ s x`) on a partial order {lean}`α`. -/
 theorem smul_id_add_smul_lmapDomain_injective
     {α R M : Type*} [PartialOrder α] [CommSemiring R] [AddCancelCommMonoid M] [Module R M]
     {s : α → α} (hs : Function.Injective s) (hle : ∀ x, x ≤ s x) {a b : R} (hab : a + b = 1) :
@@ -100,9 +109,9 @@ theorem smul_id_add_smul_lmapDomain_injective
     exact add_right_cancel h'
   rw [← one_smul R v, ← one_smul R w, ← hab, add_smul, add_smul, hav, hbvw]
 
-/-- Over a commutative semiring `R`, if `s₀, s₁` are injective with disjoint ranges, then
-`a • (lmapDomain N R s₀).comp f₀ + b • (lmapDomain N R s₁).comp f₁` is injective if and only if
-`v ↦ (f₀ (a • v), f₁ (b • v))` is injective. -/
+/-- Over a commutative semiring {lean}`R`, if $`s_0, s_1` are injective with disjoint ranges, then
+{lean}`a • (lmapDomain N R s₀).comp f₀ + b • (lmapDomain N R s₁).comp f₁` is injective if and only
+if $`v \mapsto (f_0 (a \cdot v), f_1 (b \cdot v))` is injective. -/
 theorem smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective_iff
     {α₀ α₁ β R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {s₀ : α₀ → β} {s₁ : α₁ → β}
@@ -125,9 +134,9 @@ theorem smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective_iff
     simp [sumElim_eq_add, mapDomain_add, ← mapDomain_comp, mapDomain_smul]
   rw [hfac, hinj.of_comp_iff]
 
-/-- Over a commutative semiring `R`, if `a + b = 1`, then
-`a • (lmapDomain N R s₀).comp f₀ + b • (lmapDomain N R s₁).comp f₁` is injective whenever `f₀, f₁`
-are injective and `s₀, s₁` are injective with disjoint ranges. -/
+/-- Over a commutative semiring {lean}`R`, if $`a + b = 1`, then
+{lean}`a • (lmapDomain N R s₀).comp f₀ + b • (lmapDomain N R s₁).comp f₁` is injective whenever
+$`f_0, f_1` are injective and $`s_0, s_1` are injective with disjoint ranges. -/
 theorem smul_lmapDomain_comp_add_smul_lmapDomain_comp_injective
     {α₀ α₁ β R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {s₀ : α₀ → β} {s₁ : α₁ → β}
@@ -159,10 +168,10 @@ theorem sub_lmapDomain_swap_mem_span {R σ : Type*} [Ring R] [DecidableEq σ]
   · simp [lmapDomain_apply, mapDomain_equiv_apply, hi, hj,
       Equiv.swap_apply_of_ne_of_ne]
 
-/-- **The kernel of a relabelling.** For coefficients in an additive group `M`, the kernel of the
-linear map induced by an index map `f : α → β` is spanned by the differences
-`single a m - single b m` of two basis vectors with the same coefficient whose indices `f`
-identifies. -/
+/-- *The kernel of a relabelling.* For coefficients in an additive group {lean}`M`, the kernel of
+the linear map induced by an index map $`f : \alpha \to \beta` is spanned by the differences
+$`\operatorname{single}(a, m) - \operatorname{single}(b, m)` of two basis vectors with the same
+coefficient whose indices {lean}`f` identifies. -/
 theorem ker_lmapDomain {α β R M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
     (f : α → β) :
     LinearMap.ker (lmapDomain M R f) =

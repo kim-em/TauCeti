@@ -8,48 +8,54 @@ module
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower
 public import TauCeti.LinearAlgebra.IntegralLattice.CoordinatePower
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant forms of coordinate powers
 
-The coordinate power `L^ι` is the orthogonal sum of the constant family at `L`, so the canonical
-equivalence `TauCeti.IntegralLattice.discriminantGroupPiEquiv` specialises to
+The coordinate power $`L^{\iota}` is the orthogonal sum of the constant family at $`L`, so the
+canonical equivalence {name}`TauCeti.IntegralLattice.discriminantGroupPiEquiv` specialises to
 
-```text
+```
 A_(L^ι) ≃ (A_L)^ι,
 ```
 
-which sends the class of `x` to the family of classes of its coordinates. This file proves that it
-is an isometry from the discriminant pairing of `L^ι` to the coordinate power of the discriminant
-pairing of `L`, and, when `L` is even, of the half-norm discriminant quadratic modules.
+which sends the class of $`x` to the family of classes of its coordinates. This file proves that it
+is an isometry from the discriminant pairing of $`L^{\iota}` to the coordinate power of the
+discriminant pairing of $`L`, and, when $`L` is even, of the half-norm discriminant quadratic
+modules.
 
 Composing with a coordinatewise alphabet isometry gives the interface through which codes enter
-lattice constructions: an isometry `A ≅ A_L` from a finite quadratic alphabet induces an isometry
-from the coordinate module `A^ι` to the actual discriminant module of the orthogonal sum `L^ι`.
-An additive code `C ≤ A^ι` is carried to a subgroup of `A_(L^ι)`, and quadratic isotropy and the
-Lagrangian condition transfer along this isometry by
-`TauCeti.FiniteQuadraticModule.Isometry.isIsotropic_map_iff` and
-`TauCeti.FiniteQuadraticModule.Isometry.isLagrangian_map_iff`.
+lattice constructions: an isometry $`A \cong A_L` from a finite quadratic alphabet induces an
+isometry from the coordinate module $`A^{\iota}` to the actual discriminant module of the orthogonal
+sum $`L^{\iota}`. An additive code $`C \le A^{\iota}` is carried to a subgroup of $`A_{L^{\iota}}`,
+and quadratic isotropy and the Lagrangian condition transfer along this isometry by
+{name}`TauCeti.FiniteQuadraticModule.Isometry.isIsotropic_map_iff` and
+{name}`TauCeti.FiniteQuadraticModule.Isometry.isLagrangian_map_iff`.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.discriminantBilinearIsometryCoordinatePower`: the equivalence
-  `A_(L^ι) ≃ (A_L)^ι` is an isometry of finite bilinear modules.
-* `TauCeti.IntegralLattice.discriminantQuadraticIsometryCoordinatePower`: for even `L`, it is an
-  isometry of finite quadratic modules, the constant-family case of
-  `TauCeti.IntegralLattice.discriminantQuadraticIsometryPi`.
-* `TauCeti.FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant`: the isometry
-  `A^ι ≅ A_(L^ι)` induced by an alphabet isometry `A ≅ A_L`, with the bilinear analogue
-  `TauCeti.FiniteBilinearModule.Isometry.coordinatePowerDiscriminant`.
+* {forward}`TauCeti.IntegralLattice.discriminantBilinearIsometryCoordinatePower`: the equivalence
+  $`A_{L^{\iota}} \simeq (A_L)^{\iota}` is an isometry of finite bilinear modules.
+* {forward}`TauCeti.IntegralLattice.discriminantQuadraticIsometryCoordinatePower`: for even $`L`, it
+  is an isometry of finite quadratic modules, the constant-family case of
+  {name}`TauCeti.IntegralLattice.discriminantQuadraticIsometryPi`.
+* {forward}`TauCeti.FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant`: the isometry
+  $`A^{\iota} \cong A_{L^{\iota}}` induced by an alphabet isometry $`A \cong A_L`, with the bilinear
+  analogue {forward}`TauCeti.FiniteBilinearModule.Isometry.coordinatePowerDiscriminant`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
-* `TauCeti/LinearAlgebra/IntegralLattice/Discriminant/Operations.lean`: the binary orthogonal-sum
-  isometries `A_(L ⊥ M) ≃ A_L × A_M` (`discriminantBilinearIsometryOrthogonalSum` and
-  `discriminantQuadraticIsometryOrthogonalSum`). The isometries of this file are their analogue
-  for the `ι`-fold orthogonal sum `L^ι`.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
+* {module -checked}`TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations`: the binary
+  orthogonal-sum isometries $`A_{L \bot M} \simeq A_L \times A_M`
+  ({name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations")}`IntegralLattice.discriminantBilinearIsometryOrthogonalSum`
+  and
+  {name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations")}`IntegralLattice.discriminantQuadraticIsometryOrthogonalSum`).
+  The isometries of this file are their analogue for the $`\iota`-fold orthogonal sum $`L^{\iota}`.
 -/
 
 public section
@@ -63,8 +69,9 @@ variable (L : IntegralLattice V) (ι : Type v) [Fintype ι]
 
 /-! ## The discriminant bilinear module -/
 
-/-- The equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups is an isometry from the
-discriminant pairing of `L^ι` to the coordinate power of the discriminant pairing of `L`. -/
+/-- The equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of discriminant groups is an isometry from
+the discriminant pairing of $`L^{\iota}` to the coordinate power of the discriminant pairing of
+{lean}`L`. -/
 noncomputable def discriminantBilinearIsometryCoordinatePower [L.IsNondegenerate] :
     FiniteBilinearModule.Isometry (L.coordinatePower ι).discriminantBilinearModule
       (L.discriminantBilinearModule.coordinatePower ι) where
@@ -87,7 +94,7 @@ noncomputable def discriminantBilinearIsometryCoordinatePower [L.IsNondegenerate
         exact (map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ))) _ _).symm
 
 /-- The underlying additive equivalence of the coordinate-power discriminant-bilinear isometry is
-the canonical equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups. -/
+the canonical equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of discriminant groups. -/
 @[simp]
 theorem discriminantBilinearIsometryCoordinatePower_toAddEquiv [L.IsNondegenerate] :
     (L.discriminantBilinearIsometryCoordinatePower ι).toAddEquiv =
@@ -95,7 +102,7 @@ theorem discriminantBilinearIsometryCoordinatePower_toAddEquiv [L.IsNondegenerat
   (rfl)
 
 /-- The coordinate-power discriminant-bilinear isometry acts through the canonical
-equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups. -/
+equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of discriminant groups. -/
 @[simp]
 theorem discriminantBilinearIsometryCoordinatePower_apply [L.IsNondegenerate]
     (x : (L.coordinatePower ι).DiscriminantGroup) :
@@ -105,9 +112,9 @@ theorem discriminantBilinearIsometryCoordinatePower_apply [L.IsNondegenerate]
 
 /-! ## The discriminant quadratic module -/
 
-/-- For an even lattice `L`, the equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups is an
-isometry from the half-norm discriminant quadratic module of `L^ι` to the coordinate power of the
-discriminant quadratic module of `L`. -/
+/-- For an even lattice {lean}`L`, the equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of
+discriminant groups is an isometry from the half-norm discriminant quadratic module of $`L^{\iota}`
+to the coordinate power of the discriminant quadratic module of {lean}`L`. -/
 noncomputable def discriminantQuadraticIsometryCoordinatePower [L.IsNondegenerate]
     (hL : L.IsEven) :
     FiniteQuadraticModule.Isometry
@@ -118,7 +125,7 @@ noncomputable def discriminantQuadraticIsometryCoordinatePower [L.IsNondegenerat
   discriminantQuadraticIsometryPi (fun _ : ι ↦ L) fun _ ↦ hL
 
 /-- The underlying additive equivalence of the coordinate-power discriminant-quadratic isometry is
-the canonical equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups. -/
+the canonical equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of discriminant groups. -/
 @[simp]
 theorem discriminantQuadraticIsometryCoordinatePower_toAddEquiv [L.IsNondegenerate]
     (hL : L.IsEven) :
@@ -127,7 +134,7 @@ theorem discriminantQuadraticIsometryCoordinatePower_toAddEquiv [L.IsNondegenera
   AddEquiv.ext (discriminantQuadraticIsometryPi_apply (fun _ : ι ↦ L) fun _ ↦ hL)
 
 /-- The coordinate-power discriminant-quadratic isometry acts through the canonical
-equivalence `A_(L^ι) ≃ (A_L)^ι` of discriminant groups. -/
+equivalence $`A_{L^{\iota}} \simeq (A_L)^{\iota}` of discriminant groups. -/
 @[simp]
 theorem discriminantQuadraticIsometryCoordinatePower_apply [L.IsNondegenerate] (hL : L.IsEven)
     (x : (L.coordinatePower ι).DiscriminantGroup) :
@@ -159,9 +166,9 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V} [L
 
 open IntegralLattice
 
-/-- An isometry `A ≅ A_L` from a finite bilinear alphabet to the discriminant bilinear module of a
-nondegenerate lattice induces, coordinatewise, an isometry from the coordinate module `A^ι` to the
-discriminant bilinear module of the orthogonal sum `L^ι`. -/
+/-- An isometry $`A \cong A_L` from a finite bilinear alphabet to the discriminant bilinear module
+of a nondegenerate lattice induces, coordinatewise, an isometry from the coordinate module
+$`A^{\iota}` to the discriminant bilinear module of the orthogonal sum $`L^{\iota}`. -/
 noncomputable def FiniteBilinearModule.Isometry.coordinatePowerDiscriminant
     {A : FiniteBilinearModule.{w}} (f : Isometry A L.discriminantBilinearModule)
     (ι : Type v) [Fintype ι] :
@@ -169,7 +176,7 @@ noncomputable def FiniteBilinearModule.Isometry.coordinatePowerDiscriminant
   (f.coordinatePower ι).trans (L.discriminantBilinearIsometryCoordinatePower ι).symm
 
 /-- The coordinatewise bilinear alphabet isometry applies the alphabet isometry in each
-coordinate and then identifies `(A_L)^ι` with `A_(L^ι)`. -/
+coordinate and then identifies $`(A_L)^{\iota}` with $`A_{L^{\iota}}`. -/
 @[simp]
 theorem FiniteBilinearModule.Isometry.coordinatePowerDiscriminant_apply
     {ι : Type v} [Fintype ι] {A : FiniteBilinearModule.{w}}
@@ -178,9 +185,9 @@ theorem FiniteBilinearModule.Isometry.coordinatePowerDiscriminant_apply
       (L.discriminantBilinearIsometryCoordinatePower ι).symm (f.coordinatePower ι x) := by
   rw [coordinatePowerDiscriminant, trans_apply]
 
-/-- An isometry `A ≅ A_L` from a finite quadratic alphabet to the discriminant module of an even
-lattice induces, coordinatewise, an isometry from the coordinate module `A^ι` to the discriminant
-module of the orthogonal sum `L^ι`. -/
+/-- An isometry $`A \cong A_L` from a finite quadratic alphabet to the discriminant module of an
+even lattice induces, coordinatewise, an isometry from the coordinate module $`A^{\iota}` to the
+discriminant module of the orthogonal sum $`L^{\iota}`. -/
 noncomputable def FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant {hL : L.IsEven}
     {A : FiniteQuadraticModule.{w}} (f : Isometry A (L.discriminantQuadraticModule hL))
     (ι : Type v) [Fintype ι] :
@@ -189,7 +196,7 @@ noncomputable def FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant {hL
   (f.coordinatePower ι).trans (L.discriminantQuadraticIsometryCoordinatePower ι hL).symm
 
 /-- The coordinatewise quadratic alphabet isometry applies the alphabet isometry in each
-coordinate and then identifies `(A_L)^ι` with `A_(L^ι)`. -/
+coordinate and then identifies $`(A_L)^{\iota}` with $`A_{L^{\iota}}`. -/
 @[simp]
 theorem FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant_apply {hL : L.IsEven}
     {ι : Type v} [Fintype ι] {A : FiniteQuadraticModule.{w}}
@@ -199,7 +206,7 @@ theorem FiniteQuadraticModule.Isometry.coordinatePowerDiscriminant_apply {hL : L
       (L.discriminantQuadraticIsometryCoordinatePower ι hL).symm (f.coordinatePower ι x) := by
   rw [coordinatePowerDiscriminant, trans_apply]
 
-/-- In each coordinate of `(A_L)^ι`, the coordinatewise quadratic alphabet isometry is the
+/-- In each coordinate of $`(A_L)^{\iota}`, the coordinatewise quadratic alphabet isometry is the
 alphabet isometry applied to that coordinate. -/
 @[simp]
 theorem FiniteQuadraticModule.Isometry.discriminantGroupPiEquiv_coordinatePowerDiscriminant_apply

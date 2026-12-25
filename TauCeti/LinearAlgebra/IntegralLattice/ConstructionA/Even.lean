@@ -9,43 +9,48 @@ public import TauCeti.InformationTheory.Coding.Binary.TypeII
 public import TauCeti.InformationTheory.Coding.Discriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evenness of Construction A lattices
 
-The norm of a Construction A vector is the dot product of any integer lift divided by the
-modulus, so the lattice `P_m(C)` is even exactly when `2m` divides `∑ i, zᵢ²` for every integer
-lift `z` of a codeword. That divisibility is precisely the vanishing of the quadratic value
+The norm of a Construction A vector is the dot product of any integer lift divided by the modulus,
+so the lattice $`P_m(C)` is even exactly when $`2m` divides $`\sum_i z_i^2` for every integer lift
+$`z` of a codeword. That divisibility is precisely the vanishing of the quadratic value
 
-```text
+```
 q_m(c) = (∑ i, lift (cᵢ)²) / (2m)  mod ℤ
 ```
 
-of the standard coordinate discriminant module over `ℤ/m`, which exists when `m` is even. So
-for even `m` the Construction A lattice of `C` is even exactly when `C` is a quadratically
-isotropic subgroup of that module, equivalently when every codeword has Euclidean weight
-divisible by `2m`. For odd `m` and a nonempty coordinate type the lattice is never even, because
-it always contains a coordinate vector of norm `m`.
+of the standard coordinate discriminant module over $`\mathbb{Z}/m`, which exists when $`m` is even.
+So for even $`m` the Construction A lattice of $`C` is even exactly when $`C` is a quadratically
+isotropic subgroup of that module, equivalently when every codeword has Euclidean weight divisible
+by $`2m`. For odd $`m` and a nonempty coordinate type the lattice is never even, because it always
+contains a coordinate vector of norm $`m`.
 
-At `m = 2` the quadratic value is a quarter of the Hamming weight, so evenness of the lattice is
+At $`m = 2` the quadratic value is a quarter of the Hamming weight, so evenness of the lattice is
 divisibility of all codeword weights by four. With the unimodularity criterion, a self-orthogonal
 binary code therefore has an even unimodular Construction A lattice exactly when it is a Type II
 code, doubly even and Euclidean self-dual
-(`isEven_and_isUnimodular_integralLattice_two_iff_isTypeII`); like every Construction A lattice it
-is also positive definite (`isPosDef_integralLattice`). More generally, over `ℤ/2^r` with `r ≥ 1`
-a self-orthogonal code has an even unimodular Construction A lattice exactly when it is a Type II
-code: self-dual with every Euclidean weight divisible by `2^(r+1)`.
+({forward (full := TauCeti.ConstructionA.isEven_and_isUnimodular_integralLattice_two_iff_isTypeII)}`isEven_and_isUnimodular_integralLattice_two_iff_isTypeII`);
+like every Construction A lattice it is also positive definite
+({name (full := TauCeti.ConstructionA.isPosDef_integralLattice)}`isPosDef_integralLattice`). More
+generally, over $`\mathbb{Z}/2^r` with $`r \ge 1` a self-orthogonal code has an even unimodular
+Construction A lattice exactly when it is a Type II code: self-dual with every Euclidean weight
+divisible by $`2^{r+1}`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §1.3, Proposition 1.3, for the binary criteria.
-* A. Munemasa and H. Tamura, *The codes and the lattices of Hadamard matrices*, §4, for the
-  general `ℤ/m` normalization.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 7, §§2, 6,
+* W. Ebeling, _Lattices and Codes_, §1.3, Proposition 1.3, for the binary criteria.
+* A. Munemasa and H. Tamura, _The codes and the lattices of Hadamard matrices_, §4, for the
+  general $`\mathbb{Z}/m` normalization.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 7, §§2, 6,
   for Construction A and its Type II form.
 * S. T. Dougherty, T. A. Gulliver, and M. Harada, *Type II self-dual codes over finite rings and
-  even unimodular lattices*, J. Algebraic Combin. **9** (1999), 233–250, for Type II codes over
-  `ℤ/2^r` and their even unimodular Construction A lattices.
+  even unimodular lattices*, J. Algebraic Combin. *9* (1999), 233–250, for Type II codes over
+  $`\mathbb{Z}/2^r` and their even unimodular Construction A lattices.
 -/
 
 public section
@@ -56,8 +61,8 @@ open Matrix
 
 variable (m : ℕ) [NeZero m] {ι : Type*} [Fintype ι]
 
-/-- **A Construction A lattice is even exactly when `2m` divides the sum of the squares of every
-integer lift of a codeword.** -/
+/-- *A Construction A lattice is even exactly when $`2m` divides the sum of the squares of every
+integer lift of a codeword.* -/
 theorem isEven_integralLattice_iff_intCast (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
     (integralLattice m C hC).IsEven ↔
@@ -83,8 +88,8 @@ theorem isEven_integralLattice_iff_intCast (C : AddSubgroup (ι → ZMod m))
     push_cast
     field_simp
 
-/-- **Over an even modulus, a Construction A lattice is even exactly when its code is
-quadratically isotropic** in the standard coordinate discriminant module over `ℤ/m`. -/
+/-- *Over an even modulus, a Construction A lattice is even exactly when its code is
+quadratically isotropic* in the standard coordinate discriminant module over $`\mathbb{Z}/m`. -/
 theorem isEven_integralLattice_iff_isIsotropic (hm : Even m)
     (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
@@ -93,7 +98,7 @@ theorem isEven_integralLattice_iff_isIsotropic (hm : Even m)
   rw [isEven_integralLattice_iff_intCast,
     isIsotropic_coordinatePower_zmodStandard_quadratic_intCast_iff]
 
-/-- Over an even modulus, a Construction A lattice is even exactly when `2m` divides the sum of
+/-- Over an even modulus, a Construction A lattice is even exactly when $`2m` divides the sum of
 the squares of the canonical representatives of every codeword. -/
 theorem isEven_integralLattice_iff (hm : Even m) (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
@@ -102,7 +107,7 @@ theorem isEven_integralLattice_iff (hm : Even m) (C : AddSubgroup (ι → ZMod m
     isIsotropic_coordinatePower_zmodStandard_quadratic_iff]
 
 /-- Over an even modulus, a Construction A lattice is even exactly when every codeword has
-Euclidean weight divisible by `2m`. -/
+Euclidean weight divisible by $`2m`. -/
 theorem isEven_integralLattice_iff_euclideanWeight (hm : Even m)
     (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
@@ -110,8 +115,8 @@ theorem isEven_integralLattice_iff_euclideanWeight (hm : Even m)
   rw [isEven_integralLattice_iff_isIsotropic m hm,
     isIsotropic_coordinatePower_zmodStandard_quadratic_iff_euclideanWeight]
 
-/-- Over an odd modulus a Construction A lattice is never even: the coordinate vector `m eᵢ`
-has norm `m`. -/
+/-- Over an odd modulus a Construction A lattice is never even: the coordinate vector $`m e_i`
+has norm {lean}`m`. -/
 theorem not_isEven_integralLattice_of_odd (hm : Odd m) [Nonempty ι]
     (C : AddSubgroup (ι → ZMod m))
     (hC : AddSubgroup.toZModSubmodule m C ≤ (AddSubgroup.toZModSubmodule m C).euclideanDual) :
@@ -166,8 +171,8 @@ theorem isEven_integralLattice_two_iff_isDoublyEven (C : LinearCode (ZMod 2) ι)
   refine (isEven_integralLattice_two_iff C.toAddSubgroup hC).trans ?_
   simp only [Submodule.mem_toAddSubgroup]
 
-/-- **A self-orthogonal binary linear code has an even unimodular Construction A lattice exactly
-when it is a Type II code**, doubly even and Euclidean self-dual. -/
+/-- *A self-orthogonal binary linear code has an even unimodular Construction A lattice exactly
+when it is a Type II code*, doubly even and Euclidean self-dual. -/
 theorem isEven_and_isUnimodular_integralLattice_two_iff_isTypeII (C : LinearCode (ZMod 2) ι)
     (hC : C.IsSelfOrthogonal) :
     (integralLattice 2 C.toAddSubgroup
@@ -180,7 +185,7 @@ theorem isEven_and_isUnimodular_integralLattice_two_iff_isTypeII (C : LinearCode
     ⟨fun h ↦ h.1.isTypeII h.2, fun h ↦ ⟨h.isDoublyEven, h.isSelfDual⟩⟩
 
 /-- The Construction A lattice of a doubly even binary linear code is even. Like every
-Construction A lattice it is also positive definite, by `isPosDef_integralLattice`. -/
+Construction A lattice it is also positive definite, by {name}`isPosDef_integralLattice`. -/
 theorem isEven_integralLattice_two_of_isDoublyEven {C : LinearCode (ZMod 2) ι}
     (hC : BinaryCode.IsDoublyEven C) :
     (integralLattice 2 C.toAddSubgroup
@@ -188,12 +193,12 @@ theorem isEven_integralLattice_two_of_isDoublyEven {C : LinearCode (ZMod 2) ι}
         hC.isSelfOrthogonal)).IsEven :=
   (isEven_integralLattice_two_iff_isDoublyEven C _).mpr hC
 
-/-! ## Type II codes over `ℤ/2^r` -/
+/-! ## Type II codes over $`\mathbb{Z}/2^r` -/
 
 variable {r : ℕ}
 
-/-- **Over `ℤ/2^r` with `r ≥ 1`, a self-orthogonal code has an even unimodular Construction A
-lattice exactly when it is a Type II code.** -/
+/-- *Over $`\mathbb{Z}/2^r` with $`r \ge 1`, a self-orthogonal code has an even unimodular
+Construction A lattice exactly when it is a Type II code.* -/
 theorem isEven_and_isUnimodular_integralLattice_iff_isTypeII (hr : r ≠ 0)
     (C : AdditiveCode (ZMod (2 ^ r)) ι)
     (hC : AddSubgroup.toZModSubmodule (2 ^ r) C ≤
@@ -203,12 +208,13 @@ theorem isEven_and_isUnimodular_integralLattice_iff_isTypeII (hr : r ≠ 0)
   rw [isEven_integralLattice_iff_euclideanWeight (2 ^ r) ((Nat.even_pow' hr).mpr even_two),
     isUnimodular_integralLattice_iff, TwoPowCode.isTypeII_iff, ← pow_succ', and_comm]
 
-/-- The Construction A lattice of a Type II code over `ℤ/2^r`, `r ≥ 1`, is even. -/
+/-- The Construction A lattice of a Type II code over $`\mathbb{Z}/2^r`, $`r \ge 1`, is even. -/
 theorem isEven_integralLattice_of_isTypeII (hr : r ≠ 0) {C : AdditiveCode (ZMod (2 ^ r)) ι}
     (hC : TwoPowCode.IsTypeII r C) : (integralLattice (2 ^ r) C hC.le_euclideanDual).IsEven :=
   ((isEven_and_isUnimodular_integralLattice_iff_isTypeII hr C _).mpr hC).1
 
-/-- The Construction A lattice of a Type II code over `ℤ/2^r`, `r ≥ 1`, is unimodular. -/
+/-- The Construction A lattice of a Type II code over $`\mathbb{Z}/2^r`, $`r \ge 1`, is unimodular.
+-/
 theorem isUnimodular_integralLattice_of_isTypeII {C : AdditiveCode (ZMod (2 ^ r)) ι}
     (hC : TwoPowCode.IsTypeII r C) :
     (integralLattice (2 ^ r) C hC.le_euclideanDual).IsUnimodular :=

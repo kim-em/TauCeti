@@ -8,17 +8,20 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Gram
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minkowski
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The entries of a reduced Gram matrix are bounded by the determinant
 
-Let `L` be a positive definite integral lattice of rank `n` and let `b` be a Minkowski-reduced
-basis of `L`. Its norms satisfy `β(b i, b i) ≤ (i!)² λᵢ`
-(`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_factorial_sq_mul_successiveMinimum`),
-so Minkowski's second theorem bounds the product of the diagonal entries of the Gram matrix of
-`b` by the determinant:
+Let $`L` be a positive definite integral lattice of rank $`n` and let $`b` be a Minkowski-reduced
+basis of $`L`. Its norms satisfy $`\beta(b(i), b(i)) \le (i!)^2 \lambda_i`
+({name}`TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_factorial_sq_mul_successiveMinimum`),
+so Minkowski's second theorem bounds the product of the diagonal entries of the Gram matrix of $`b`
+by the determinant:
 
-```text
+```
 β(b 0, b 0) ⋯ β(b (n - 1), b (n - 1)) ≤ (0! ⋯ (n - 1)!)² · cₙⁿ · det L,
 cₙ = (4 / π) · Γ(n / 2 + 1) ^ (2 / n).
 ```
@@ -27,24 +30,25 @@ The diagonal entries are positive integers, so each of them is at most their pro
 off-diagonal entry is at most half of a diagonal entry in absolute value. Hence every entry of a
 reduced Gram matrix is bounded explicitly in terms of the rank and the determinant. Since every
 positive definite lattice has a reduced basis
-(`TauCeti.IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced`), every positive definite
+({name}`TauCeti.IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced`), every positive definite
 lattice of given rank and determinant has a Gram matrix whose entries lie in an explicit bounded
 range.
 
-As in `TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minkowski`, the bounds are stated without real
-powers, multiplied through by `πⁿ`.
+As in {module}`TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minkowski`, the bounds are stated
+without real powers, multiplied through by $`\pi^n`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.prod_integralNorm_mul_pi_pow_le`: the product of the
-  norms of a reduced basis is at most `(∏ᵢ i!)² · 4ⁿ · Γ(n/2 + 1)² · det L / πⁿ`.
-* `TauCeti.IntegralLattice.IsMinkowskiReduced.abs_gramMatrix_mul_pi_pow_le`: every entry of the
-  Gram matrix of a reduced basis is bounded in absolute value by the same quantity.
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.prod_integralNorm_mul_pi_pow_le`: the product
+  of the norms of a reduced basis is at most
+  $`(\prod_i i!)^2 \cdot 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L / \pi^n`.
+* {forward}`TauCeti.IntegralLattice.IsMinkowskiReduced.abs_gramMatrix_mul_pi_pow_le`: every entry of
+  the Gram matrix of a reduced basis is bounded in absolute value by the same quantity.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 12, §1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §10.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 12, §1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §10.
 -/
 
 public section
@@ -62,9 +66,10 @@ namespace IsMinkowskiReduced
 
 variable {b : Basis (Fin (finrank ℤ L)) ℤ L}
 
-/-- **The product of the norms of a reduced basis.** For a Minkowski-reduced basis `b` of a
-positive definite integral lattice of rank `n`,
-`(∏ᵢ β(b i, b i)) · πⁿ ≤ (∏ᵢ i!)² · 4ⁿ · Γ(n/2 + 1)² · det L`. -/
+/-- *The product of the norms of a reduced basis.* For a Minkowski-reduced basis {lean}`b` of a
+positive definite integral lattice of rank $`n`,
+$`(\prod_i \beta(b(i), b(i))) \cdot \pi^n \le (\prod_i i!)^2 \cdot 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`.
+-/
 theorem prod_integralNorm_mul_pi_pow_le (hL : L.IsPosDef) (hb : L.IsMinkowskiReduced b) :
     (∏ i, (L.integralNorm (b i) : ℝ)) * Real.pi ^ finrank ℤ L ≤
       (∏ i : Fin (finrank ℤ L), ((i : ℕ)! : ℝ)) ^ 2 * 4 ^ finrank ℤ L *
@@ -85,9 +90,11 @@ theorem prod_integralNorm_mul_pi_pow_le (hL : L.IsPosDef) (hb : L.IsMinkowskiRed
         exact mul_le_mul_of_nonneg_left hL.prod_successiveMinimum_mul_pi_pow_le (by positivity)
     _ = _ := by ring
 
-/-- **The entries of a reduced Gram matrix are bounded.** For a Minkowski-reduced basis `b` of a
-positive definite integral lattice of rank `n`, every entry `β(b j, b k)` of the Gram matrix of `b`
-satisfies `|β(b j, b k)| · πⁿ ≤ (∏ᵢ i!)² · 4ⁿ · Γ(n/2 + 1)² · det L`. -/
+/-- *The entries of a reduced Gram matrix are bounded.* For a Minkowski-reduced basis {lean}`b` of a
+positive definite integral lattice of rank $`n`, every entry $`\beta(b j, b k)` of the Gram matrix
+of {lean}`b` satisfies
+$`|\beta(b(j), b(k))| \cdot \pi^n \le (\prod_i i!)^2 \cdot 4^n \cdot \Gamma(n/2 + 1)^2 \cdot \det L`.
+-/
 theorem abs_gramMatrix_mul_pi_pow_le (hL : L.IsPosDef) (hb : L.IsMinkowskiReduced b)
     (j k : Fin (finrank ℤ L)) :
     |(L.gramMatrix b j k : ℝ)| * Real.pi ^ finrank ℤ L ≤

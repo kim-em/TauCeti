@@ -19,31 +19,34 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Relations between dyadic generators
 
-Two copies of the dyadic hyperbolic generator `u^{(2)}(2^k)` are isometric to two copies
-of `v^{(2)}(2^k)`. This is a relation among the generators of nondegenerate finite quadratic
+Two copies of the dyadic hyperbolic generator $`u^{(2)}(2^k)` are isometric to two copies
+of $`v^{(2)}(2^k)`. This is a relation among the generators of nondegenerate finite quadratic
 modules, with preservation of the quadratic values in the half-norm convention. It allows
-pairs of `v`-blocks to be replaced by hyperbolic blocks when comparing orthogonal decompositions.
+pairs of $`v`-blocks to be replaced by hyperbolic blocks when comparing orthogonal decompositions.
 
 Multiplying both odd coefficients of a cyclic pair of the same exponent by five also
-preserves its isometry class. For coefficients `θ` and `η`, put `r = η/θ` modulo
-`2^{k+1}` and choose `a` with `a² + 4r = 5`. The coordinate change
-`(x,y) ↦ (ax - 2ry, 2x + ay)` preserves the quadratic forms.
+preserves its isometry class. For coefficients $`\theta` and $`\eta`, put $`r = \eta/\theta` modulo
+$`2^{k+1}` and choose $`a` with $`a^2 + 4r = 5`. The coordinate change
+$`(x,y) \mapsto (ax - 2ry, 2x + ay)` preserves the quadratic forms.
 
-The mixed cyclic and rank-two relations replace a `v` summand by `u` while
+The mixed cyclic and rank-two relations replace a $`v` summand by $`u` while
 multiplying the odd cyclic coefficient by five. A unit square supplies a cyclic
 vector of the required norm; its orthogonal complement has hyperbolic binary form.
 
-Two copies of an odd cyclic form of coefficient `θ` together with a third of
-coefficient `η` split as a rank-two plane and a cyclic form. The congruence
-`θ ≡ η (mod 4)` selects `v` and coefficient `-5η`; `θ ≡ -η (mod 4)` selects
-`u` and coefficient `-η`. Both coordinate changes preserve the half-norm quadratic values.
+Two copies of an odd cyclic form of coefficient $`\theta` together with a third of coefficient
+$`\eta` split as a rank-two plane and a cyclic form. The congruence
+$`\theta \equiv \eta(\operatorname{mod}(4))` selects $`v` and coefficient $`-5\eta`;
+$`\theta \equiv -\eta(\operatorname{mod}(4))` selects $`u` and coefficient $`-\eta`. Both coordinate
+changes preserve the half-norm quadratic values.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(b), (c), (d), (e), (f), (k).
 -/
 
@@ -51,7 +54,7 @@ public section
 
 namespace TauCeti.FiniteQuadraticModule
 
-/-- Coordinates adapted to an isotropic pair in the sum of two copies of `v`.
+/-- Coordinates adapted to an isotropic pair in the sum of two copies of $`v`.
 The last two input coordinates parametrize its orthogonal complement. -/
 private def dyadicSplitCoordinates (k : ℕ) (s : ZMod (2 ^ k)) :
     ((ZMod (2 ^ k) × ZMod (2 ^ k)) × (ZMod (2 ^ k) × ZMod (2 ^ k))) →+
@@ -64,8 +67,8 @@ private def dyadicSplitCoordinates (k : ℕ) (s : ZMod (2 ^ k)) :
   map_add' x y := by
     ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> ring
 
-/-- The complement has binary form with coefficients `1 + (2+s)²`,
-`1 + 2(2+s)(1+2s)`, and `1 + (1+2s)²`. -/
+/-- The complement has binary form with coefficients $`1 + (2+s)^2`,
+$`1 + 2(2+s)(1+2s)`, and $`1 + (1+2s)^2`. -/
 private theorem dyadicSplitCoordinates_quadratic (k : ℕ) {s : ZMod (2 ^ k)}
     (hs : s ^ 2 + s + 2 = 0)
     (x : (ZMod (2 ^ k) × ZMod (2 ^ k)) × (ZMod (2 ^ k) × ZMod (2 ^ k))) :
@@ -84,8 +87,8 @@ private theorem dyadicSplitCoordinates_quadratic (k : ℕ) {s : ZMod (2 ^ k)}
     (x.1.1 - x.1.2 + 2 * ((2 + s) * x.2.1 + (1 + 2 * s) * x.2.2)) ^ 2 * hs
 
 /-- An isometry realizing the relation
-`u^{(2)}(2^k) ⊥ u^{(2)}(2^k) ≅ v^{(2)}(2^k) ⊥ v^{(2)}(2^k)`.
-At `k = 0` both sides are the trivial quadratic module. -/
+$`u^{(2)}(2^k) \bot u^{(2)}(2^k) \cong v^{(2)}(2^k) \bot v^{(2)}(2^k)`.
+At $`k = 0` both sides are the trivial quadratic module. -/
 noncomputable def dyadicUProdSelfIsometryDyadicVProdSelf (k : ℕ) :
     Isometry ((dyadicU k).prod (dyadicU k)) ((dyadicV k).prod (dyadicV k)) :=
   Classical.choice <| by
@@ -321,8 +324,8 @@ private theorem dyadicPlaneCyclicSuccChange_quadratic (k : ℕ) (θ u t a b c d 
   linear_combination 4 * hplane m n + (z : ZMod (2 ^ (k + 2))) ^ 2 * hroot -
     4 * z * (2 * (a * (m : ZMod (2 ^ (k + 2))) + b * n) + (c * m + d * n)) * hinv
 
-/-- Replacing `v(2^k)` by `u(2^k)` multiplies the odd coefficient of an accompanying
-cyclic form of order `2^{k+1}` by five, as in Nikulin's relation 1.8.2(e). -/
+/-- Replacing $`v(2^k)` by $`u(2^k)` multiplies the odd coefficient of an accompanying
+cyclic form of order $`2^{k+1}` by five, as in Nikulin's relation 1.8.2(e). -/
 noncomputable def dyadicVProdCyclicSuccIsometryUProdFiveMul (k : ℕ) {θ : ℤ} (hθ : Odd θ) :
     Isometry ((dyadicV k).prod (dyadicCyclic (k + 1) θ))
       ((dyadicU k).prod (dyadicCyclic (k + 1) (5 * θ))) :=
@@ -445,8 +448,8 @@ private theorem dyadicCyclicPlaneSuccChange_quadratic (k : ℕ) [NeZero k] (θ u
   linear_combination 2 * hplane n z + 2 * (m : ZMod (2 ^ (k + 2))) ^ 2 * hroot -
     4 * m * (2 * (a * (n : ZMod (2 ^ (k + 2))) + b * z) + (c * n + d * z)) * hinv
 
-/-- Replacing an accompanying `v(2^{k+1})` by `u(2^{k+1})` multiplies the odd
-coefficient of a cyclic form of order `2^k` by five, as in Nikulin's relation 1.8.2(f). -/
+/-- Replacing an accompanying $`v(2^{k+1})` by $`u(2^{k+1})` multiplies the odd
+coefficient of a cyclic form of order $`2^k` by five, as in Nikulin's relation 1.8.2(f). -/
 noncomputable def dyadicCyclicProdVSuccIsometryFiveMulProdU (k : ℕ) [NeZero k]
     {θ : ℤ} (hθ : Odd θ) :
     Isometry ((dyadicCyclic k θ).prod (dyadicV (k + 1)))
@@ -655,9 +658,9 @@ private noncomputable def dyadicTernaryCyclicIsometryUOfCoefficients
       ⟨isNondegenerate_dyadicU k, (isNondegenerate_dyadicCyclic_iff _ _).mpr hα⟩
   exact (g.toIsometryOfNondegenerate hsource rfl).symm
 
-/-- Nikulin's ternary cyclic relation 1.8.2(d) in the half-norm convention:
-when `θ` is congruent to `η` modulo four, two copies of `q_θ(2^k)` and `q_η(2^k)`
-are isometric to `v(2^k)` and `q_{-5 * η}(2^k)`. -/
+/-- Nikulin's ternary cyclic relation 1.8.2(d) in the half-norm convention: when {lean}`θ` is
+congruent to {lean}`η` modulo four, two copies of $`q_{\theta}(2^k)` and $`q_{\eta}(2^k)` are
+isometric to $`v(2^k)` and $`q_{-5 \cdot \eta}(2^k)`. -/
 noncomputable def dyadicCyclicProdSelfProdIsometryVProdNegFiveMul (k : ℕ) [NeZero k] {θ η : ℤ}
     (hθ : Odd θ) (hmod : θ ≡ η [ZMOD 4]) :
     Isometry (((dyadicCyclic k θ).prod (dyadicCyclic k θ)).prod (dyadicCyclic k η))
@@ -686,9 +689,9 @@ noncomputable def dyadicCyclicProdSelfProdIsometryVProdNegFiveMul (k : ℕ) [NeZ
     let e₁ : Isometry (dyadicV k) (dyadicV k) := QuadraticMap.IsometryEquiv.refl _
     exact ⟨e.trans (e₁.prod c)⟩
 
-/-- Nikulin's ternary cyclic relation 1.8.2(d) in the half-norm convention:
-when `θ` is congruent to `-η` modulo four, two copies of `q_θ(2^k)` and `q_η(2^k)`
-are isometric to `u(2^k)` and `q_{-η}(2^k)`. -/
+/-- Nikulin's ternary cyclic relation 1.8.2(d) in the half-norm convention: when {lean}`θ` is
+congruent to $`-\eta` modulo four, two copies of $`q_{\theta}(2^k)` and $`q_{\eta}(2^k)` are
+isometric to $`u(2^k)` and $`q_{-\eta}(2^k)`. -/
 noncomputable def dyadicCyclicProdSelfProdIsometryUProdNeg (k : ℕ) [NeZero k] {θ η : ℤ}
     (hθ : Odd θ) (hmod : θ ≡ -η [ZMOD 4]) :
     Isometry (((dyadicCyclic k θ).prod (dyadicCyclic k θ)).prod (dyadicCyclic k η))

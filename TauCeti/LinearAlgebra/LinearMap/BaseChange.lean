@@ -10,27 +10,33 @@ public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of linear maps and Hom spaces
 
-The canonical map from `A ⊗[R] Hom_R(M,N)` to `Hom_A(A ⊗[R] M, A ⊗[R] N)` sends
-`a ⊗ f` to `a • f.baseChange A`. It is an equivalence when `M` is finite projective
-(`LinearMap.isBaseChange_baseChangeHom` in `TauCeti.LinearAlgebra.TensorProduct.Hom`);
-no finiteness condition is needed on `N` or on the commutative value algebra `A`.
-This comparison allows a scalar-extended Hom representation to act on scalar-extended vectors.
+The canonical map from $`A \otimes_{R} \operatorname{Hom}_R(M,N)` to
+$`\operatorname{Hom}_A(A \otimes_{R} M, A \otimes_{R} N)` sends $`a \otimes f` to
+$`a \cdot \operatorname{baseChange}_A(f)`. It is an equivalence when $`M` is finite projective
+({name (scope := "TauCeti.LinearAlgebra.TensorProduct.Hom")}`LinearMap.isBaseChange_baseChangeHom`
+in {module -checked}`TauCeti.LinearAlgebra.TensorProduct.Hom`); no finiteness condition is needed on
+$`N` or on the commutative value algebra $`A`. This comparison allows a scalar-extended Hom
+representation to act on scalar-extended vectors.
 
-When the coefficient algebra is faithfully flat, extension of scalars is injective on linear
-maps (`LinearMap.baseChange_injective`). Faithful flatness therefore permits checking equality of
-linear maps after extension of scalars; in particular only the identity extends to the identity
-(`LinearEquiv.baseChange_eq_one_iff`).
+When the coefficient algebra is faithfully flat, extension of scalars is injective on linear maps
+({forward}`LinearMap.baseChange_injective`). Faithful flatness therefore permits checking equality
+of linear maps after extension of scalars; in particular only the identity extends to the identity
+({forward}`LinearEquiv.baseChange_eq_one_iff`).
 
-For a finitely generated projective `R`-module `V` and a finitely generated projective `A`-module
-`E`, an `R`-linear map `c : V → End_A E` extends `A`-linearly to `A ⊗[R] V`, and the finite
-Hom/tensor identifications `dualTensorHomEquiv` turn that extension into a tensor in
-`(A ⊗[R] V)* ⊗[A] (E* ⊗[A] E)` (`TauCeti.endValuedTensorEquiv`). The pure tensor
-`φ ⊗ (ψ ⊗ e)` corresponds to the map `v ↦ (x ↦ φ (1 ⊗ v) • ψ x • e)`
-(`TauCeti.endValuedTensorEquiv_symm_tmul_apply_apply`).
+For a finitely generated projective $`R`-module $`V` and a finitely generated projective $`A`-module
+$`E`, an $`R`-linear map $`c : V \to \operatorname{End}_A E` extends $`A`-linearly to
+$`A \otimes_{R} V`, and the finite Hom/tensor identifications {name}`dualTensorHomEquiv` turn that
+extension into a tensor in $`(A \otimes_{R} V)^* \otimes_{A} (E^* \otimes_{A} E)`
+({forward}`TauCeti.endValuedTensorEquiv`). The pure tensor $`\varphi \otimes (\psi \otimes e)`
+corresponds to the map $`v \mapsto (x \mapsto \varphi (1 \otimes v) \cdot \psi x \cdot e)`
+({forward}`TauCeti.endValuedTensorEquiv_symm_tmul_apply_apply`).
 -/
 
 public section
@@ -87,9 +93,9 @@ variable [Module.FaithfullyFlat R A]
 /-- Over a faithfully flat coefficient algebra, extension of scalars loses no information about a
 linear map: two maps agreeing after extension of scalars are equal.
 
-Mathlib's `LinearMap.baseChangeHom_injective` proves injectivity under the incomparable hypotheses
-that `A` is merely faithful over `R` and that the *target* module `N` is flat over `R`; faithful
-flatness of the coefficient algebra asks nothing of `N`. -/
+Mathlib's {name}`LinearMap.baseChangeHom_injective` proves injectivity under the incomparable
+hypotheses that {lean}`A` is merely faithful over {lean}`R` and that the _target_ module {lean}`N`
+is flat over {lean}`R`; faithful flatness of the coefficient algebra asks nothing of {lean}`N`. -/
 theorem baseChange_injective :
     Function.Injective (baseChange A : (M →ₗ[R] N) → A ⊗[R] M →ₗ[A] A ⊗[R] N) := by
   intro f g h
@@ -130,9 +136,11 @@ variable (R A V E : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A]
   [AddCommMonoid E] [Module A E] [Module.Finite A E] [Module.Projective A E]
   [Module R E] [IsScalarTower R A E]
 
-/-- **An endomorphism-valued linear map as a tensor.** An `R`-linear map `c : V → End_A E`
-corresponds to its `A`-linear extension `A ⊗[R] V → End_A E`, and hence, `A ⊗[R] V` and `E`
-being finitely generated and projective, to a tensor in `(A ⊗[R] V)* ⊗[A] (E* ⊗[A] E)`. -/
+/-- *An endomorphism-valued linear map as a tensor.* An {lean}`R`-linear map
+$`c : V \to \operatorname{End}_A E` corresponds to its {lean}`A`-linear extension
+$`A \otimes_{R} V \to \operatorname{End}_A E`, and hence, $`A \otimes_{R} V` and {lean}`E` being
+finitely generated and projective, to a tensor in
+$`(A \otimes_{R} V)^* \otimes_{A} (E^* \otimes_{A} E)`. -/
 def endValuedTensorEquiv :
     (V →ₗ[R] Module.End A E) ≃ₗ[A] Module.Dual A (A ⊗[R] V) ⊗[A] (Module.Dual A E ⊗[A] E) :=
   (LinearMap.liftBaseChangeEquiv A).trans
@@ -141,8 +149,8 @@ def endValuedTensorEquiv :
 
 variable {R A V E}
 
-/-- The endomorphism-valued map attached to a pure tensor `φ ⊗ (ψ ⊗ e)` sends `v` to the
-rank-one endomorphism `x ↦ φ (1 ⊗ v) • ψ x • e`. -/
+/-- The endomorphism-valued map attached to a pure tensor $`\varphi \otimes (\psi \otimes e)` sends
+{lean}`v` to the rank-one endomorphism $`x \mapsto \varphi (1 \otimes v) \cdot \psi x \cdot e`. -/
 @[simp]
 theorem endValuedTensorEquiv_symm_tmul_apply_apply (φ : Module.Dual A (A ⊗[R] V))
     (ψ : Module.Dual A E) (e : E) (v : V) (x : E) :

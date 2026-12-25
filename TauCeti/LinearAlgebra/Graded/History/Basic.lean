@@ -9,6 +9,8 @@ public import TauCeti.Algebra.DirectSum.Component
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous histories along paths
 
@@ -19,9 +21,11 @@ Concatenation composes histories, and an inserted identity retains only the prev
 selected degree. A selection of one degree at every vertex determines a history of every
 path. These operations describe successive homogeneous coefficient transfers.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0),
-`Mei/LinearAlgebra/GradedModule/History/Path.lean`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0),
+[Mei/LinearAlgebra/GradedModule/History/Path.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/LinearAlgebra/GradedModule/History/Path.lean).
+
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/commit/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public noncomputable section
@@ -34,9 +38,9 @@ namespace Quiver.Path
 
 variable {Q : Type x} [Quiver.{y} Q] {a : Q}
 
-/-- A degree history of a path: a degree of the target of each arrow, the latest arrow
-last. The type computes to a pair for `p.cons e`, so that histories can be extended
-one arrow at a time. -/
+/-- A degree history of a path: a degree of the target of each arrow, the latest arrow last. The
+type computes to a pair for {lean}`fun {b c : Q} (p : Path a b) (e : b ⟶ c) => p.cons e`, so that
+histories can be extended one arrow at a time. -/
 abbrev Degrees (ι : Q → Type w) : {b : Q} → Path a b → Type w
   | _, nil => PUnit
   | _, @cons _ _ _ _ c p _ => Degrees ι p × ι c
@@ -86,7 +90,7 @@ def degreesComp {b : Q} (p : Path a b) :
   | _, cons q _ => ((degreesComp p q).prodCongr (Equiv.refl _)).trans (Equiv.prodAssoc _ _ _)
 
 /-- Concatenating with the empty path appends the trivial history. Not a simp lemma:
-simp already normalizes `p.comp nil` in the type of the equivalence. -/
+simp already normalizes {lean}`p.comp nil` in the type of the equivalence. -/
 theorem degreesComp_nil {b : Q} (p : Path a b) (d : (p.comp nil).Degrees ι) :
     degreesComp (ι := ι) p (nil : Path b b) d = (d, PUnit.unit) := (rfl)
 
@@ -121,8 +125,8 @@ variable {R : Type u} [Semiring R]
   {M : Q → Type v} [∀ q, AddCommMonoid (M q)] [∀ q, Module R (M q)]
   (T : ∀ {b c : Q}, (b ⟶ c) → M b →ₗ[R] M c)
 
-/-- The composite of the arrow maps along a path: Mathlib's `composePath` of the image of
-the path in semimodules. The latest arrow acts last. -/
+/-- The composite of the arrow maps along a path: Mathlib's {name}`CategoryTheory.composePath` of
+the image of the path in semimodules. The latest arrow acts last. -/
 def composeLinear {b : Q} (p : Path a b) : M a →ₗ[R] M b :=
   (CategoryTheory.composePath
     (({ obj q := SemimoduleCat.of R (M q), map e := SemimoduleCat.ofHom (T e) } :

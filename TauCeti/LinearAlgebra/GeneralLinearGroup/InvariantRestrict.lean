@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting additive automorphisms to invariant subgroups
@@ -17,16 +20,16 @@ extension of the subgroup, compatibly with further scalar extension.
 
 ## Main declarations
 
-* `AddEquiv.invariantRestrict`: restriction to an invariant additive subgroup.
-* `AddEquiv.repr_invariantRestrict_basis_of_monomial`: the basis coordinates of a restriction
-  acting monomially on a basis.
-* `AddEquiv.baseChangeInvariantRestrictUnit`: the induced automorphism after
+* {forward}`AddEquiv.invariantRestrict`: restriction to an invariant additive subgroup.
+* {forward}`AddEquiv.repr_invariantRestrict_basis_of_monomial`: the basis coordinates of a
+  restriction acting monomially on a basis.
+* {forward}`AddEquiv.baseChangeInvariantRestrictUnit`: the induced automorphism after
   scalar extension.
-* `AddEquiv.baseChange_invariantRestrict_map_baseChange_basis`: its action on a base-changed
-  basis when the original restriction is monomial in that basis.
-* `AddEquiv.baseChangeInvariantRestrictUnit_pow_eq_one`: transport of an
+* {forward}`AddEquiv.baseChange_invariantRestrict_map_baseChange_basis`: its action on a
+  base-changed basis when the original restriction is monomial in that basis.
+* {forward}`AddEquiv.baseChangeInvariantRestrictUnit_pow_eq_one`: transport of an
   exponent bound to scalar extensions.
-* `AddEquiv.mapScalarExtensionAutomorphisms_baseChangeInvariantRestrictUnit`:
+* {forward}`AddEquiv.mapScalarExtensionAutomorphisms_baseChangeInvariantRestrictUnit`:
   compatibility with further scalar extension.
 -/
 
@@ -43,8 +46,8 @@ variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-! ## Restriction to an invariant subgroup -/
 
-/-- An additive automorphism of `V` that restricts to a bijection of an additive subgroup `M`,
-viewed as an integral linear automorphism of `M`. -/
+/-- An additive automorphism of {lean}`V` that restricts to a bijection of an additive subgroup
+{lean}`M`, viewed as an integral linear automorphism of {lean}`M`. -/
 def invariantRestrict (θ : V ≃+ V) (M : S) (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) : M ≃ₗ[ℤ] M where
   toFun v := ⟨θ v, (hθ v).2 v.property⟩
   invFun v := ⟨θ.symm v, (hθ _).1 (by rw [θ.apply_symm_apply]; exact v.property)⟩
@@ -53,13 +56,13 @@ def invariantRestrict (θ : V ≃+ V) (M : S) (hθ : ∀ v, θ v ∈ M ↔ v ∈
   map_add' v w := Subtype.ext (map_add θ _ _)
   map_smul' t v := Subtype.ext (map_zsmul θ _ _)
 
-/-- The restriction of `θ` to an invariant subgroup acts by `θ`. -/
+/-- The restriction of {lean}`θ` to an invariant subgroup acts by {lean}`θ`. -/
 @[simp]
 theorem coe_invariantRestrict_apply (θ : V ≃+ V) (M : S) (hθ : ∀ v, θ v ∈ M ↔ v ∈ M)
     (v : M) : ((invariantRestrict θ M hθ v : M) : V) = θ (v : V) :=
   by rfl
 
-/-- The inverse of the restriction of `θ` acts by `θ.symm`. -/
+/-- The inverse of the restriction of {lean}`θ` acts by {lean}`θ.symm`. -/
 @[simp]
 theorem coe_invariantRestrict_symm_apply (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) (v : M) :
@@ -73,7 +76,7 @@ theorem invariantRestrict_symm (θ : V ≃+ V) (M : S) (hθ : ∀ v, θ v ∈ M 
   ext v
   rfl
 
-/-- Powers of the restriction of `θ` act by the corresponding powers of `θ`. -/
+/-- Powers of the restriction of {lean}`θ` act by the corresponding powers of {lean}`θ`. -/
 theorem coe_invariantRestrict_pow_apply (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) (n : ℕ) (v : M) :
     (((invariantRestrict θ M hθ ^ n) v : M) : V) =
@@ -85,9 +88,9 @@ theorem coe_invariantRestrict_pow_apply (θ : V ≃+ V) (M : S)
         coe_invariantRestrict_apply]
       simp only [AddEquiv.coe_toIntLinearEquiv]
 
-/-- **The coordinates of an invariant restriction acting monomially on a basis.** If `θ` sends each
-basis vector `b j` to `c j • b (τ j)`, the image of `b j` has coordinate `c j` at `τ j` and no
-other nonzero coordinate. -/
+/-- *The coordinates of an invariant restriction acting monomially on a basis.* If {lean}`θ` sends
+each basis vector {lean}`b j` to {lean}`c j • b (τ j)`, the image of {lean}`b j` has coordinate
+{lean}`c j` at {lean}`τ j` and no other nonzero coordinate. -/
 theorem repr_invariantRestrict_basis_of_monomial {η : Type*} [DecidableEq η] (θ : V ≃+ V) (M : S)
     (hθM : ∀ v, θ v ∈ M ↔ v ∈ M) (b : Module.Basis η ℤ M) (τ : η → η) (c : η → ℤ)
     (hθb : ∀ i, θ (b i : V) = ((c i • b (τ i) : M) : V)) (i j : η) :
@@ -96,8 +99,9 @@ theorem repr_invariantRestrict_basis_of_monomial {η : Type*} [DecidableEq η] (
     Subtype.ext ((coe_invariantRestrict_apply θ M hθM (b j)).trans (hθb j))
   simp [hsub, Finsupp.single_apply]
 
-/-- An invariant restriction acting monomially on a basis, sending `b j` to a multiple of
-`b (τ j)`, has a nonzero coordinate of `b i` in the image of `b j` only when `i = τ j`. -/
+/-- An invariant restriction acting monomially on a basis, sending {lean}`b j` to a multiple of
+{lean}`b (τ j)`, has a nonzero coordinate of {lean}`b i` in the image of {lean}`b j` only when
+{lean}`i = τ j`. -/
 theorem eq_of_repr_invariantRestrict_basis_ne_zero_of_monomial {η : Type*} (θ : V ≃+ V) (M : S)
     (hθM : ∀ v, θ v ∈ M ↔ v ∈ M) (b : Module.Basis η ℤ M) (τ : η → η) (c : η → ℤ)
     (hθb : ∀ i, θ (b i : V) = ((c i • b (τ i) : M) : V)) {i j : η}
@@ -113,20 +117,21 @@ attribute [local instance high] Algebra.toModule
 
 variable {R : Type v} [CommRing R] [Algebra ℤ R]
 
-/-- The automorphism of `R ⊗[ℤ] M` obtained by base-changing the restriction of `θ`. -/
+/-- The automorphism of $`R \otimes_{\mathbb{Z}} M` obtained by base-changing the restriction of
+{lean}`θ`. -/
 noncomputable def baseChangeInvariantRestrictUnit (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) :
     LinearMap.GeneralLinearGroup R (R ⊗[ℤ] M) :=
   LinearMap.GeneralLinearGroup.ofLinearEquiv ((invariantRestrict θ M hθ).baseChange ℤ R M M)
 
-/-- The induced automorphism is the base change of the restriction of `θ`. -/
+/-- The induced automorphism is the base change of the restriction of {lean}`θ`. -/
 theorem val_baseChangeInvariantRestrictUnit_apply (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) (z : R ⊗[ℤ] M) :
     (baseChangeInvariantRestrictUnit (R := R) θ M hθ).val z =
       (invariantRestrict θ M hθ).baseChange ℤ R M M z := by
   exact congrFun (LinearMap.GeneralLinearGroup.coe_ofLinearEquiv _) z
 
-/-- The induced automorphism acts on a pure tensor through the restriction of `θ`. -/
+/-- The induced automorphism acts on a pure tensor through the restriction of {lean}`θ`. -/
 @[simp]
 theorem val_baseChangeInvariantRestrictUnit_tmul (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) (r : R) (v : M) :
@@ -158,7 +163,7 @@ theorem baseChange_invariantRestrict_map_baseChange_basis {η : Type*}
   exact (map_zsmul (TensorProduct.mk ℤ R M (1 : R)) (c i) (b (τ i))).trans
     (Int.cast_smul_eq_zsmul R (c i) ((1 : R) ⊗ₜ[ℤ] b (τ i))).symm
 
-/-- An exponent bound on `θ` is preserved by restriction and scalar extension. -/
+/-- An exponent bound on {lean}`θ` is preserved by restriction and scalar extension. -/
 theorem baseChangeInvariantRestrictUnit_pow_eq_one (θ : V ≃+ V) (M : S)
     (hθ : ∀ v, θ v ∈ M ↔ v ∈ M) {n : ℕ}
     (hn : ∀ v, (θ.toIntLinearEquiv ^ n) v = v) :

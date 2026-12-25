@@ -14,54 +14,60 @@ public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.LinearAlgebra.Pi.Map
 public import TauCeti.LinearAlgebra.Semisimple
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak semisimplicity at the eigenvalue one
 
-For an endomorphism `f` of a module `M`, the *invariants* of `f` are its fixed submodule
-`f.fixedSubmodule = ker (f - 1)` and its *coinvariants* are the quotient `M ⧸ range (f - 1)`.
-Including invariants into `M` and projecting to coinvariants gives the canonical map
-`Module.End.invariantCoinvariantMap f`, and `f` is *weakly semisimple* when this map is
-bijective. Equivalently `M` is the internal direct sum of `ker (f - 1)` and `range (f - 1)`.
+For an endomorphism $`f` of a module $`M`, the _invariants_ of $`f` are its fixed submodule
+{forward}`Module.End.fixedSubmodule` of $`f`, which is $`\ker(f - 1)` and its _coinvariants_ are the
+quotient $`M / \operatorname{range}(f - 1)`. Including invariants into $`M` and projecting to
+coinvariants gives the canonical map {name}`Module.End.invariantCoinvariantMap` of $`f`, and $`f` is
+_weakly semisimple_ when this map is bijective. Equivalently $`M` is the internal direct sum of
+$`\ker (f - 1)` and $`\operatorname{range}(f - 1)`.
 
-This is the setting of Liu–Tian–Xiao–Zhang–Zhu, where `f` is the action of a topological
-generator of a procyclic group on a finite-type `ℤ_p`-module or a finite-dimensional
-`ℚ_p`-vector space, and weak semisimplicity makes the invariants of the group map isomorphically
-onto its coinvariants. The condition only concerns the eigenvalue one: it is implied by
-semisimplicity, but a nonsemisimple endomorphism `f` for which `f - 1` is invertible is weakly
+This is the setting of Liu–Tian–Xiao–Zhang–Zhu, where $`f` is the action of a topological generator
+of a procyclic group on a finite-type $`\mathbb{Z}_p`-module or a finite-dimensional
+$`\mathbb{Q}_p`-vector space, and weak semisimplicity makes the invariants of the group map
+isomorphically onto its coinvariants. The condition only concerns the eigenvalue one: it is implied
+by semisimplicity, but a nonsemisimple endomorphism $`f` for which $`f - 1` is invertible is weakly
 semisimple.
 
 ## Main definitions
 
-* `Module.End.invariantCoinvariantMap`: the map from invariants to coinvariants.
-* `Module.End.IsWeaklySemisimple`: the invariants-to-coinvariants map is bijective.
-* `Module.End.IsWeaklySemisimple.invariantCoinvariantEquiv`: the resulting linear equivalence.
+* {forward}`Module.End.invariantCoinvariantMap`: the map from invariants to coinvariants.
+* {forward}`Module.End.IsWeaklySemisimple`: the invariants-to-coinvariants map is bijective.
+* {forward}`Module.End.IsWeaklySemisimple.invariantCoinvariantEquiv`: the resulting linear
+  equivalence.
 
 ## Main results
 
-* `Module.End.isWeaklySemisimple_iff_isCompl`: weak semisimplicity is the decomposition
-  `M = ker (f - 1) ⊕ range (f - 1)`.
-* `LinearEquiv.isWeaklySemisimple_iff`: an intertwining linear equivalence preserves it.
-* `Module.End.isWeaklySemisimple_prodMap_iff`, `Module.End.isWeaklySemisimple_piMap_iff`: a
-  product of endomorphisms is weakly semisimple exactly when every factor is.
-* `Module.End.IsSemisimple.isWeaklySemisimple`: semisimple endomorphisms are weakly semisimple,
-  since the kernel and range of a semisimple endomorphism are complements
-  (`Module.End.IsSemisimple.isCompl_ker_range`).
-* `Module.End.isWeaklySemisimple_iff_surjective`: on a finite module over a ring with the Orzech
-  property (for instance any commutative ring), surjectivity of the invariants-to-coinvariants
-  map already implies bijectivity; in particular vanishing coinvariants force vanishing
-  invariants (`Module.End.fixedSubmodule_eq_bot_of_range_sub_one_eq_top`).
-* `Module.End.IsWeaklySemisimple.restrict`, `Module.End.IsWeaklySemisimple.mapQ` and
-  `Module.End.IsWeaklySemisimple.mapQ_restrict`: on a finite module over a ring with the Orzech
-  property, weak semisimplicity passes to invariant submodules, quotients and subquotients. The
-  key input is `Module.End.IsWeaklySemisimple.mem_of_sub_one_apply_mem`: on the range of `f - 1`,
-  the map `f - 1` is injective modulo any invariant submodule. The finiteness hypothesis cannot be
-  dropped (`TauCeti.isWeaklySemisimple_three_rat`,
-  `TauCeti.not_isWeaklySemisimple_restrict_three_int`).
-* `TauCeti.not_isWeaklySemisimple_toLin'_unipotent`,
-  `TauCeti.isWeaklySemisimple_toLin'_jordanBlock_two` and
-  `TauCeti.not_isSemisimple_toLin'_jordanBlock_two`: the two-dimensional unipotent Jordan block
-  is not weakly semisimple, while the Jordan block with eigenvalue `2` is weakly semisimple
+* {forward}`Module.End.isWeaklySemisimple_iff_isCompl`: weak semisimplicity is the decomposition
+  $`M = \ker(f - 1) \oplus \operatorname{range}(f - 1)`.
+* {forward}`LinearEquiv.isWeaklySemisimple_iff`: an intertwining linear equivalence preserves it.
+* {forward}`Module.End.isWeaklySemisimple_prodMap_iff`,
+  {forward}`Module.End.isWeaklySemisimple_piMap_iff`: a product of endomorphisms is weakly
+  semisimple exactly when every factor is.
+* {forward}`Module.End.IsSemisimple.isWeaklySemisimple`: semisimple endomorphisms are weakly
+  semisimple, since the kernel and range of a semisimple endomorphism are complements
+  ({name}`Module.End.IsSemisimple.isCompl_ker_range`).
+* {forward}`Module.End.isWeaklySemisimple_iff_surjective`: on a finite module over a ring with the
+  Orzech property (for instance any commutative ring), surjectivity of the
+  invariants-to-coinvariants map already implies bijectivity; in particular vanishing coinvariants
+  force vanishing invariants ({forward}`Module.End.fixedSubmodule_eq_bot_of_range_sub_one_eq_top`).
+* {forward}`Module.End.IsWeaklySemisimple.restrict`, {forward}`Module.End.IsWeaklySemisimple.mapQ`
+  and {forward}`Module.End.IsWeaklySemisimple.mapQ_restrict`: on a finite module over a ring with
+  the Orzech property, weak semisimplicity passes to invariant submodules, quotients and
+  subquotients. The key input is {forward}`Module.End.IsWeaklySemisimple.mem_of_sub_one_apply_mem`:
+  on the range of $`f - 1`, the map $`f - 1` is injective modulo any invariant submodule. The
+  finiteness hypothesis cannot be dropped ({forward}`TauCeti.isWeaklySemisimple_three_rat`,
+  {forward}`TauCeti.not_isWeaklySemisimple_restrict_three_int`).
+* {forward}`TauCeti.not_isWeaklySemisimple_toLin'_unipotent`,
+  {forward}`TauCeti.isWeaklySemisimple_toLin'_jordanBlock_two` and
+  {forward}`TauCeti.not_isSemisimple_toLin'_jordanBlock_two`: the two-dimensional unipotent Jordan
+  block is not weakly semisimple, while the Jordan block with eigenvalue $`2` is weakly semisimple
   without being semisimple.
 
 ## References
@@ -81,8 +87,8 @@ section Ring
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The canonical map from the invariants `ker (f - 1)` of an endomorphism `f` to its
-coinvariants `M ⧸ range (f - 1)`: inclusion followed by the quotient map. -/
+/-- The canonical map from the invariants {lean}`ker (f - 1)` of an endomorphism {lean}`f` to its
+coinvariants {lean}`M ⧸ range (f - 1)`: inclusion followed by the quotient map. -/
 def invariantCoinvariantMap (f : End R M) : f.fixedSubmodule →ₗ[R] M ⧸ range (f - 1) :=
   (range (f - 1)).mkQ ∘ₗ f.fixedSubmodule.subtype
 
@@ -96,7 +102,7 @@ theorem invariantCoinvariantMap_apply (f : End R M) (x : f.fixedSubmodule) :
   (rfl)
 
 /-- The invariants-to-coinvariants map is injective exactly when no nonzero fixed vector lies in
-the range of `f - 1`. -/
+the range of $`f - 1`. -/
 theorem injective_invariantCoinvariantMap_iff (f : End R M) :
     Function.Injective f.invariantCoinvariantMap ↔
       Disjoint f.fixedSubmodule (range (f - 1)) := by
@@ -104,19 +110,19 @@ theorem injective_invariantCoinvariantMap_iff (f : End R M) :
     disjoint_iff_comap_eq_bot]
 
 /-- The invariants-to-coinvariants map is surjective exactly when fixed vectors and the range
-of `f - 1` together span the module. -/
+of $`f - 1` together span the module. -/
 theorem surjective_invariantCoinvariantMap_iff (f : End R M) :
     Function.Surjective f.invariantCoinvariantMap ↔
       Codisjoint f.fixedSubmodule (range (f - 1)) := by
   rw [← LinearMap.range_eq_top, invariantCoinvariantMap_def, LinearMap.range_comp, range_subtype,
     map_mkQ_eq_top, codisjoint_iff, sup_comm]
 
-/-- An endomorphism is *weakly semisimple* (at the eigenvalue one) when the canonical map from
-its invariants `ker (f - 1)` to its coinvariants `M ⧸ range (f - 1)` is bijective. -/
+/-- An endomorphism is _weakly semisimple_ (at the eigenvalue one) when the canonical map from
+its invariants {lean}`ker (f - 1)` to its coinvariants {lean}`M ⧸ range (f - 1)` is bijective. -/
 def IsWeaklySemisimple (f : End R M) : Prop :=
   Function.Bijective f.invariantCoinvariantMap
 
-/-- Unfolding of `Module.End.IsWeaklySemisimple`: the invariants-to-coinvariants map is
+/-- Unfolding of {name}`Module.End.IsWeaklySemisimple`: the invariants-to-coinvariants map is
 bijective. -/
 theorem isWeaklySemisimple_iff_bijective (f : End R M) :
     f.IsWeaklySemisimple ↔ Function.Bijective f.invariantCoinvariantMap :=
@@ -134,7 +140,8 @@ theorem IsWeaklySemisimple.surjective {f : End R M} (hf : f.IsWeaklySemisimple) 
     Function.Surjective f.invariantCoinvariantMap :=
   hf.bijective.surjective
 
-/-- Weak semisimplicity is the decomposition `M = ker (f - 1) ⊕ range (f - 1)`. -/
+/-- Weak semisimplicity is the decomposition $`M = \ker(f - 1) \oplus \operatorname{range}(f - 1)`.
+-/
 theorem isWeaklySemisimple_iff_isCompl (f : End R M) :
     f.IsWeaklySemisimple ↔ IsCompl f.fixedSubmodule (range (f - 1)) := by
   rw [isWeaklySemisimple_iff_bijective, Function.Bijective, injective_invariantCoinvariantMap_iff,
@@ -159,8 +166,9 @@ theorem IsWeaklySemisimple.toLinearMap_invariantCoinvariantEquiv {f : End R M}
       f.invariantCoinvariantMap :=
   (rfl)
 
-/-- The inverse of the invariants-to-coinvariants equivalence sends the class of `x` to the
-invariant component of `x` in the decomposition `M = ker (f - 1) ⊕ range (f - 1)`. -/
+/-- The inverse of the invariants-to-coinvariants equivalence sends the class of {lean}`x` to the
+invariant component of {lean}`x` in the decomposition
+$`M = \ker(f - 1) \oplus \operatorname{range}(f - 1)`. -/
 @[simp]
 theorem IsWeaklySemisimple.invariantCoinvariantEquiv_symm_mk {f : End R M}
     (hf : f.IsWeaklySemisimple) (x : M) :
@@ -179,8 +187,8 @@ theorem isWeaklySemisimple_one : (1 : End R M).IsWeaklySemisimple := by
     fixedSubmodule_eq_top_iff.mpr one_eq_id]
   exact isCompl_top_bot
 
-/-- If `f - 1` is invertible, then the invariants and coinvariants of `f` both vanish, so `f` is
-weakly semisimple. -/
+/-- If $`f - 1` is invertible, then the invariants and coinvariants of {lean}`f` both vanish, so
+{lean}`f` is weakly semisimple. -/
 theorem isWeaklySemisimple_of_isUnit_sub_one {f : End R M} (hf : IsUnit (f - 1)) :
     f.IsWeaklySemisimple := by
   rw [isUnit_iff] at hf
@@ -222,16 +230,16 @@ theorem isWeaklySemisimple_piMap_iff {ι : Type*} {W : ι → Type*} [∀ i, Add
   simp only [isWeaklySemisimple_iff_isCompl, fixedSubmodule_eq_ker, ← one_eq_id, hsub, ker_piMap,
     range_piMap, Submodule.isCompl_pi_univ_iff]
 
-/-- If the fixed vectors of `f` and the range of `f - 1` together span `M`, then every vector is
-a fixed vector plus a vector in the range of `f - 1`. -/
+/-- If the fixed vectors of {lean}`f` and the range of $`f - 1` together span {lean}`M`, then every
+vector is a fixed vector plus a vector in the range of $`f - 1`. -/
 theorem exists_add_eq_of_codisjoint {f : End R M}
     (h : Codisjoint f.fixedSubmodule (range (f - 1))) (y : M) :
     ∃ k i, f k = k ∧ i ∈ range (f - 1) ∧ k + i = y := by
   obtain ⟨k, i, hk, hi, rfl⟩ := codisjoint_iff_exists_add_eq.mp h y
   exact ⟨k, i, mem_fixedSubmodule_iff.mp hk, hi, rfl⟩
 
-/-- If the fixed vectors of `f` and the range of `f - 1` together span `M`, then `f - 1` maps
-its range onto itself. -/
+/-- If the fixed vectors of {lean}`f` and the range of $`f - 1` together span {lean}`M`, then
+$`f - 1` maps its range onto itself. -/
 theorem surjective_restrict_sub_one_of_codisjoint {f : End R M}
     (h : Codisjoint f.fixedSubmodule (range (f - 1))) :
     Function.Surjective
@@ -240,8 +248,8 @@ theorem surjective_restrict_sub_one_of_codisjoint {f : End R M}
   obtain ⟨k, i, hk, hi, rfl⟩ := exists_add_eq_of_codisjoint h x
   exact ⟨⟨i, hi⟩, Subtype.ext (by simp [hk])⟩
 
-/-- A weakly semisimple endomorphism remains weakly semisimple on an invariant submodule `N`
-that contains every vector `x` in the range of `f - 1` with `(f - 1) x ∈ N`. -/
+/-- A weakly semisimple endomorphism remains weakly semisimple on an invariant submodule {lean}`N`
+that contains every vector $`x` in the range of $`f - 1` with $`(f - 1) x \in N`. -/
 private theorem isWeaklySemisimple_restrict_of_forall {f : End R M} (hf : f.IsWeaklySemisimple)
     {N : Submodule R M} (hN : ∀ x ∈ N, f x ∈ N)
     (hdiv : ∀ x ∈ range (f - 1), (f - 1) x ∈ N → x ∈ N) :
@@ -270,8 +278,8 @@ private theorem isWeaklySemisimple_restrict_of_forall {f : End R M} (hf : f.IsWe
     · exact Subtype.ext (by simpa using hji)
 
 /-- A weakly semisimple endomorphism induces a weakly semisimple endomorphism on the quotient by
-an invariant submodule `N` that contains every vector `x` in the range of `f - 1` with
-`(f - 1) x ∈ N`. -/
+an invariant submodule {lean}`N` that contains every vector $`x` in the range of $`f - 1` with
+$`(f - 1) x \in N`. -/
 private theorem isWeaklySemisimple_mapQ_of_forall {f : End R M} (hf : f.IsWeaklySemisimple)
     {N : Submodule R M} (hN : N ≤ N.comap f)
     (hdiv : ∀ x ∈ range (f - 1), (f - 1) x ∈ N → x ∈ N) :
@@ -332,9 +340,10 @@ theorem fixedSubmodule_eq_bot_of_range_sub_one_eq_top {f : End R M}
   exact LinearMap.ker_eq_bot.mpr
     (OrzechProperty.injective_of_surjective_endomorphism _ (LinearMap.range_eq_top.mp hf))
 
-/-- Let `f` be weakly semisimple on a finite module over a ring with the Orzech property, and let
-`N` be an `f`-invariant submodule. Then a vector in the range of `f - 1` whose image under
-`f - 1` lies in `N` already lies in `N`: on the range, `f - 1` is invertible modulo `N`. -/
+/-- Let {lean}`f` be weakly semisimple on a finite module over a ring with the Orzech property, and
+let {lean}`N` be an {lean}`f`-invariant submodule. Then a vector in the range of $`f - 1` whose
+image under $`f - 1` lies in {lean}`N` already lies in {lean}`N`: on the range, $`f - 1` is
+invertible modulo {lean}`N`. -/
 theorem IsWeaklySemisimple.mem_of_sub_one_apply_mem {f : End R M} (hf : f.IsWeaklySemisimple)
     {N : Submodule R M} (hN : ∀ x ∈ N, f x ∈ N) {x : M} (hx : x ∈ range (f - 1))
     (hfx : (f - 1) x ∈ N) : x ∈ N := by
@@ -375,7 +384,7 @@ theorem IsWeaklySemisimple.mapQ {f : End R M} (hf : f.IsWeaklySemisimple) {N : S
 
 /-- On a finite module over a ring with the Orzech property, such as any commutative ring, a
 weakly semisimple endomorphism induces a weakly semisimple endomorphism on every invariant
-subquotient `N ⧸ P`. Neither `N` nor `P` needs to be finite. -/
+subquotient $`N / P`. Neither {lean}`N` nor {lean}`P` needs to be finite. -/
 theorem IsWeaklySemisimple.mapQ_restrict {f : End R M} (hf : f.IsWeaklySemisimple)
     {N : Submodule R M} (hN : ∀ x ∈ N, f x ∈ N) {P : Submodule R N}
     (hP : P ≤ P.comap (f.restrict hN)) :
@@ -417,8 +426,8 @@ open Matrix Module.End
 
 variable {R : Type*} [CommRing R]
 
-/-- The two-dimensional unipotent Jordan block `!![1, 1; 0, 1]` is not weakly semisimple: its
-nonzero fixed vector `![1, 0]` maps to zero in the coinvariants. -/
+/-- The two-dimensional unipotent Jordan block {lean}`!![1, 1; 0, 1]` is not weakly semisimple: its
+nonzero fixed vector {lean}`![1, 0]` maps to zero in the coinvariants. -/
 theorem not_isWeaklySemisimple_toLin'_unipotent [Nontrivial R] :
     ¬ IsWeaklySemisimple (toLin' !![(1 : R), 1; 0, 1]) := by
   -- `![1, 0]` is fixed and is the image of `![0, 1]` under `σ - 1`.
@@ -432,8 +441,8 @@ theorem not_isWeaklySemisimple_toLin'_unipotent [Nontrivial R] :
     ⟨![0, 1], by ext i; fin_cases i <;> simp⟩
   simpa using congrFun (Submodule.disjoint_def.mp h.disjoint _ hfix hrange) 0
 
-/-- The Jordan block `!![2, 1; 0, 2]` is weakly semisimple: `σ - 1` is invertible, so its
-invariants and coinvariants both vanish. -/
+/-- The Jordan block {lean}`!![2, 1; 0, 2]` is weakly semisimple: $`\sigma - 1` is invertible, so
+its invariants and coinvariants both vanish. -/
 theorem isWeaklySemisimple_toLin'_jordanBlock_two :
     IsWeaklySemisimple (toLin' !![(2 : R), 1; 0, 2]) := by
   apply isWeaklySemisimple_of_isUnit_sub_one
@@ -445,8 +454,8 @@ theorem isWeaklySemisimple_toLin'_jordanBlock_two :
   rw [Matrix.isUnit_iff_isUnit_det, det_fin_two_of]
   simp
 
-/-- The Jordan block `!![2, 1; 0, 2]` is not semisimple. Together with
-`isWeaklySemisimple_toLin'_jordanBlock_two`, this shows that weak semisimplicity is strictly
+/-- The Jordan block {lean}`!![2, 1; 0, 2]` is not semisimple. Together with
+{name}`isWeaklySemisimple_toLin'_jordanBlock_two`, this shows that weak semisimplicity is strictly
 weaker than semisimplicity. -/
 theorem not_isSemisimple_toLin'_jordanBlock_two [Nontrivial R] :
     ¬ Module.End.IsSemisimple (toLin' !![(2 : R), 1; 0, 2]) := by
@@ -465,8 +474,8 @@ theorem not_isSemisimple_toLin'_jordanBlock_two [Nontrivial R] :
   rw [map_eq_zero_iff _ toLinAlgEquiv'.injective] at h0
   simpa using congrFun (congrFun h0 0) 1
 
-/-- Multiplication by `3` on `ℚ`, viewed as a `ℤ`-module, is weakly semisimple, because `3 - 1`
-is invertible on `ℚ`. -/
+/-- Multiplication by $`3` on $`\mathbb{Q}`, viewed as a $`\mathbb{Z}`-module, is weakly semisimple,
+because $`3 - 1` is invertible on $`\mathbb{Q}`. -/
 theorem isWeaklySemisimple_three_rat : IsWeaklySemisimple (3 : Module.End ℤ ℚ) := by
   apply isWeaklySemisimple_of_isUnit_sub_one
   have h (x : ℚ) : ((3 : Module.End ℤ ℚ) - 1) x = 2 * x := by
@@ -479,11 +488,11 @@ theorem isWeaklySemisimple_three_rat : IsWeaklySemisimple (3 : Module.End ℤ �
   · rw [h]
     ring
 
-/-- The restriction of multiplication by `3` on `ℚ` to the invariant submodule
-`1 : Submodule ℤ ℚ`, the image of `ℤ`, is not weakly semisimple: it fixes no nonzero vector, but
-`1` is not twice an integer. Together with
-`TauCeti.isWeaklySemisimple_three_rat`, this shows that `Module.End.IsWeaklySemisimple.restrict`
-fails without its finiteness hypothesis. -/
+/-- The restriction of multiplication by $`3` on $`\mathbb{Q}` to the invariant submodule
+{lean}`1 : Submodule ℤ ℚ`, the image of $`\mathbb{Z}`, is not weakly semisimple: it fixes no nonzero
+vector, but $`1` is not twice an integer. Together with
+{name}`TauCeti.isWeaklySemisimple_three_rat`, this shows that
+{name}`Module.End.IsWeaklySemisimple.restrict` fails without its finiteness hypothesis. -/
 theorem not_isWeaklySemisimple_restrict_three_int
     (hN : ∀ x ∈ (1 : Submodule ℤ ℚ), (3 : Module.End ℤ ℚ) x ∈ (1 : Submodule ℤ ℚ)) :
     ¬ IsWeaklySemisimple ((3 : Module.End ℤ ℚ).restrict hN) := by

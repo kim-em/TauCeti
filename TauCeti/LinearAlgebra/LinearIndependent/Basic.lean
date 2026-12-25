@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence on images and on subsets of a finite index type
 
-A family `v` is linearly independent on the image `f '' s` of a set under a map injective on `s`
-exactly when `v ∘ f` is linearly independent on `s`. This is the linear counterpart of Mathlib's
-`affineIndepOn_image_iff`, combining `LinearIndepOn.comp_of_image` and
-`LinearIndepOn.image_of_comp`.
+A family $`v` is linearly independent on the image $`f '' s` of a set under a map injective on $`s`
+exactly when $`v \circ f` is linearly independent on $`s`. This is the linear counterpart of
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.AffineSpace.Independent")}`affineIndepOn_image_iff`,
+combining {name}`LinearIndepOn.comp_of_image` and {name}`LinearIndepOn.image_of_comp`.
 
-When the index type is finite, linear independence of the subfamily indexed by a set `s` can be
-tested on coefficient functions on the whole index type that vanish off `s`, with sums over all
-indices. This is the subfamily counterpart of Mathlib's `Fintype.linearIndependent_iff`, and the
-form in which Carathéodory-type reductions of finite linear combinations use it.
+When the index type is finite, linear independence of the subfamily indexed by a set $`s` can be
+tested on coefficient functions on the whole index type that vanish off $`s`, with sums over all
+indices. This is the subfamily counterpart of Mathlib's {name}`Fintype.linearIndependent_iff`, and
+the form in which Carathéodory-type reductions of finite linear combinations use it.
 
 Over a division ring of characteristic zero, rescaling the vectors of a linearly independent
 subfamily by nonzero natural numbers keeps it linearly independent.
 
 The spans of two subfamilies of a linearly independent family meet in the span of the common
-subfamily, the analogue of `Finsupp.supported_inter`. For a basis these spans are its coordinate
-subspaces.
+subfamily, the analogue of {name}`Finsupp.supported_inter`. For a basis these spans are its
+coordinate subspaces.
 
 ## Main results
 
-* `TauCeti.linearIndepOn_image_iff`: linear independence on `f '' s` versus of `v ∘ f` on `s`.
-* `Fintype.linearIndepOn_iff`: linear independence of a subfamily of a finite family, in terms of
-  coefficient functions vanishing off the subfamily.
-* `LinearIndepOn.nsmul`: rescaling by nonzero natural numbers keeps linear independence.
-* `LinearIndependent.span_image_inter`: the spans of two subfamilies of a linearly independent
-  family meet in the span of the common subfamily.
+* {forward}`TauCeti.linearIndepOn_image_iff`: linear independence on $`f '' s` versus of
+  $`v \circ f` on $`s`.
+* {forward}`Fintype.linearIndepOn_iff`: linear independence of a subfamily of a finite family, in
+  terms of coefficient functions vanishing off the subfamily.
+* {forward}`LinearIndepOn.nsmul`: rescaling by nonzero natural numbers keeps linear independence.
+* {forward}`LinearIndependent.span_image_inter`: the spans of two subfamilies of a linearly
+  independent family meet in the span of the common subfamily.
 -/
 
 public section
@@ -43,8 +48,8 @@ namespace TauCeti
 
 variable {ι ι' R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- A family `v` is linearly independent on `f '' s` exactly when `v ∘ f` is linearly independent
-on `s`, for `f` injective on `s`. -/
+/-- A family {lean}`v` is linearly independent on $`f '' s` exactly when $`v \circ f` is linearly
+independent on {lean}`s`, for {lean}`f` injective on {lean}`s`. -/
 theorem linearIndepOn_image_iff {s : Set ι} {f : ι → ι'} (v : ι' → M) (hf : Set.InjOn f s) :
     LinearIndepOn R v (f '' s) ↔ LinearIndepOn R (v ∘ f) s :=
   ⟨fun h ↦ h.comp_of_image hf, fun h ↦ h.image_of_comp f v⟩
@@ -64,9 +69,9 @@ theorem LinearIndepOn.nsmul {K M ι : Type*} [DivisionRing K] [CharZero K] [AddC
   rw [LinearIndepOn, heq]
   exact hv.linearIndependent.units_smul _
 
-/-- **Linear independence of a subfamily of a finite family.** The vectors `v i` with `i ∈ s` are
-linearly independent exactly when every coefficient function vanishing off `s` with
-`∑ i, a i • v i = 0` is zero. -/
+/-- *Linear independence of a subfamily of a finite family.* The vectors $`v(i)` with $`i \in s` are
+linearly independent exactly when every coefficient function vanishing off {lean}`s` with
+$`\sum_i a(i) \cdot v(i) = 0` is zero. -/
 theorem Fintype.linearIndepOn_iff {R M ι : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [Fintype ι] {v : ι → M} {s : Set ι} :
     LinearIndepOn R v s ↔ ∀ a : ι → R, (∀ i ∉ s, a i = 0) → ∑ i, a i • v i = 0 → ∀ i, a i = 0 := by
@@ -90,10 +95,10 @@ theorem Fintype.linearIndepOn_iff {R M ι : Type*} [Ring R] [AddCommGroup M] [Mo
     simp
 
 open Submodule in
-/-- **Spans of subfamilies meet in the span of the common subfamily**: for a linearly independent
-family `v`, the span of the `v i` with `i ∈ s ∩ t` is the intersection of the spans of the `v i`
-with `i ∈ s` and of those with `i ∈ t`. For a basis these spans are coordinate subspaces, and this
-is the analogue of `Finsupp.supported_inter`. -/
+/-- *Spans of subfamilies meet in the span of the common subfamily*: for a linearly independent
+family {lean}`v`, the span of the $`v(i)` with $`i \in s \cap t` is the intersection of the spans of
+the $`v(i)` with $`i \in s` and of those with $`i \in t`. For a basis these spans are coordinate
+subspaces, and this is the analogue of {name}`Finsupp.supported_inter`. -/
 theorem LinearIndependent.span_image_inter {ι R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {v : ι → M} (hv : LinearIndependent R v) (s t : Set ι) :
     span R (v '' (s ∩ t)) = span R (v '' s) ⊓ span R (v '' t) := by

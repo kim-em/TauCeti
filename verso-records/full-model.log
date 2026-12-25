@@ -3996,3 +3996,5 @@
 2026-12-25 03:12:11 pause: avail 28 GB, swap free 32 GB, load 345
 2026-12-25 03:41:27 chunk 163 done in 2172s: 500 files, chunk cost $32.35, escalated 100, errors 0; total 49051 files, $3161.62
 2026-12-25 03:41:30 chunk 164: 500 files from TauCeti/LinearAlgebra/End/FamilyInvariant.lean to TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeD/Plus/Basic.lean
+2026-12-25 04:15:22 chunk 164 done in 2032s: 500 files, chunk cost $30.63, escalated 106, errors 0; total 49551 files, $3192.25
+2026-12-25 04:15:25 chunk 165: 500 files from TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeD/Plus/Isometry.lean to TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugation.lean

@@ -9,68 +9,87 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.SimplyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root lattice of a simply-laced Dynkin type
 
-For a simply-laced Dynkin type `t` (types `A`, `D`, `E₆`, `E₇`, `E₈`), the Cartan matrix
-`t.cartanMatrix` is symmetric and positive definite, so it is the Gram matrix of a positive
-definite integral lattice.  This file constructs that lattice uniformly in `t`,
+For a simply-laced Dynkin type $`t` (types $`A`, $`D`, $`E_6`, $`E_7`, $`E_8`), the Cartan matrix
+{name}`TauCeti.DynkinType.cartanMatrix` of $`t` is symmetric and positive definite, so it is the
+Gram matrix of a positive definite integral lattice. This file constructs that lattice uniformly in
+$`t`,
 
-```text
+```
 t.rootLattice ht = ℤ^{rank t} ⊆ ℚ^{rank t},   ⟨x, y⟩ = xᵀ (cartanMatrix t) y,
 ```
 
-so that the standard coordinate vectors are the simple roots, numbered as in `t.cartanMatrix`.  It
-proves the
-properties every orthogonal sum of such lattices inherits: the simple roots form a `ℤ`-basis with
-Gram matrix `t.cartanMatrix`, the lattice has rank `t.rank`, it is even and positive definite, its
-determinant is `det t.cartanMatrix`, and its norm-`2` vectors span the whole carrier.
+so that the standard coordinate vectors are the simple roots, numbered as in
+{name}`TauCeti.DynkinType.cartanMatrix` of $`t`. It proves the properties every orthogonal sum of
+such lattices inherits: the simple roots form a $`\mathbb{Z}`-basis with Gram matrix
+{name}`TauCeti.DynkinType.cartanMatrix` of $`t`, the lattice has rank
+{name}`TauCeti.DynkinType.rank` of $`t`, it is even and positive definite, its determinant is
+{name}`Matrix.det` of {name}`TauCeti.DynkinType.cartanMatrix` of $`t`, and its norm-$`2` vectors
+span the whole carrier.
 
 Uniformity is the point of the construction: an ordered list of ADE components is a list of Dynkin
 types, and the orthogonal sum of their root lattices has to be formed without a case split on each
 component.  The case split is done once, here, by identifying the uniform lattice with the
 family-specific models that carry the discriminant-form computations:
 
-* `(A n).rootLattice _` and the three exceptional lattices are literally the simple-root lattices
-  `TauCeti.IntegralLattice.typeARootLattice n`, `typeE₆RootLattice`, `typeE₇RootLattice` and
-  `typeE₈RootLattice`;
-* for `4 ≤ n`, `(D n).rootLattice _` is isometric to the Conway--Sloane checkerboard lattice
-  `TauCeti.IntegralLattice.checkerboardLattice n`, by the isometry sending the `i`-th simple root
-  to the `i`-th simple root `TauCeti.IntegralLattice.checkerboardSimpleRoot n hn i`, numbered as in
-  `CartanMatrix.D`.
+* {forward_lean (ns := TauCeti.DynkinType)}`(A n).rootLattice _` and the three exceptional lattices
+  are literally the simple-root lattices {forward_lean}`TauCeti.IntegralLattice.typeARootLattice n`,
+  {name}`TauCeti.IntegralLattice.typeE₆RootLattice`,
+  {name}`TauCeti.IntegralLattice.typeE₇RootLattice` and
+  {name}`TauCeti.IntegralLattice.typeE₈RootLattice`;
+* for $`4 \le n`, {forward_lean (ns := TauCeti.DynkinType)}`(D n).rootLattice _` is isometric to the
+  Conway--Sloane checkerboard lattice {forward_lean}`TauCeti.IntegralLattice.checkerboardLattice n`,
+  by the isometry sending the $`i`-th simple root to the $`i`-th simple root
+  {name}`TauCeti.IntegralLattice.checkerboardSimpleRoot` applied to $`n`, $`hn` and $`i`, numbered
+  as in {name}`CartanMatrix.D`.
 
-The hypothesis is that the *type* is simply laced.  Only the symmetry and positive definiteness of
-the Cartan matrix are used, and these also hold for the degenerate names `B 0`, `B 1`, `C 0` and
-`C 1`, whose matrices are those of type `A`; those names are not types of root systems, so they
-are excluded here (`TauCeti.DynkinType.isSimplyLaced_cartanMatrix_iff`).
+The hypothesis is that the _type_ is simply laced. Only the symmetry and positive definiteness of
+the Cartan matrix are used, and these also hold for the degenerate names
+{forward_lean (ns := TauCeti.DynkinType)}`B 0`, {forward_lean (ns := TauCeti.DynkinType)}`B 1`,
+{forward_lean (ns := TauCeti.DynkinType)}`C 0` and {forward_lean (ns := TauCeti.DynkinType)}`C 1`,
+whose matrices are those of type $`A`; those names are not types of root systems, so they are
+excluded here ({name}`TauCeti.DynkinType.isSimplyLaced_cartanMatrix_iff`).
 
 ## Main declarations
 
-* `TauCeti.DynkinType.rootLattice`: the positive root lattice of a simply-laced Dynkin type.
-* `TauCeti.DynkinType.simpleRootBasis`: its simple-root `ℤ`-basis.
-* `TauCeti.DynkinType.gramMatrix_simpleRootBasis`: the Gram matrix of that basis is the Cartan
-  matrix.
-* `TauCeti.DynkinType.finrank_rootLattice`, `isEven_rootLattice`, `isPosDef_rootLattice`,
-  `determinant_rootLattice`, `minimum_rootLattice`: rank, evenness, positive definiteness,
-  determinant and minimum.
-* `TauCeti.DynkinType.span_vectorsOfNorm_two_rootLattice`: the norm-`2` vectors span the carrier.
-* `TauCeti.DynkinType.eq_rootLattice`: a lattice with integral coordinates and Cartan Gram matrix
-  is the root lattice.
-* `TauCeti.DynkinType.rootLatticeIsometryOfEq`: the isometry between the root lattices of equal
-  Dynkin types.
-* `TauCeti.DynkinType.rootLattice_A`, `rootLattice_E6`, `rootLattice_E7`, `rootLattice_E8`:
-  identification with the family-specific simple-root lattices.
-* `TauCeti.DynkinType.rootLatticeIsometryCheckerboard` and
-  `TauCeti.DynkinType.rootLatticeIsometryCheckerboard_symm_apply`: the isometry of the type `Dₙ`
-  root lattice with the checkerboard lattice and its explicit inverse coordinate formula.
+* {forward}`TauCeti.DynkinType.rootLattice`: the positive root lattice of a simply-laced Dynkin
+  type.
+* {forward}`TauCeti.DynkinType.simpleRootBasis`: its simple-root $`\mathbb{Z}`-basis.
+* {forward}`TauCeti.DynkinType.gramMatrix_simpleRootBasis`: the Gram matrix of that basis is the
+  Cartan matrix.
+* {forward}`TauCeti.DynkinType.finrank_rootLattice`,
+  {forward (full := TauCeti.DynkinType.isEven_rootLattice)}`isEven_rootLattice`,
+  {forward (full := TauCeti.DynkinType.isPosDef_rootLattice)}`isPosDef_rootLattice`,
+  {forward (full := TauCeti.DynkinType.determinant_rootLattice)}`determinant_rootLattice`,
+  {forward (full := TauCeti.DynkinType.minimum_rootLattice)}`minimum_rootLattice`: rank, evenness,
+  positive definiteness, determinant and minimum.
+* {forward}`TauCeti.DynkinType.span_vectorsOfNorm_two_rootLattice`: the norm-$`2` vectors span the
+  carrier.
+* {forward}`TauCeti.DynkinType.eq_rootLattice`: a lattice with integral coordinates and Cartan Gram
+  matrix is the root lattice.
+* {forward}`TauCeti.DynkinType.rootLatticeIsometryOfEq`: the isometry between the root lattices of
+  equal Dynkin types.
+* {forward}`TauCeti.DynkinType.rootLattice_A`,
+  {forward (full := TauCeti.DynkinType.rootLattice_E6)}`rootLattice_E6`,
+  {forward (full := TauCeti.DynkinType.rootLattice_E7)}`rootLattice_E7`,
+  {forward (full := TauCeti.DynkinType.rootLattice_E8)}`rootLattice_E8`: identification with the
+  family-specific simple-root lattices.
+* {forward}`TauCeti.DynkinType.rootLatticeIsometryCheckerboard` and
+  {forward}`TauCeti.DynkinType.rootLatticeIsometryCheckerboard_symm_apply`: the isometry of the type
+  $`D_n` root lattice with the checkerboard lattice and its explicit inverse coordinate formula.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates I--VII, for the Cartan
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates I--VII, for the Cartan
   matrices and the simple-root numbering.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §§6--8,
-  for the root lattices `Aₙ`, `Dₙ`, `E₆`, `E₇`, `E₈`.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §§6--8,
+  for the root lattices $`A_n`, $`D_n`, $`E_6`, $`E_7`, $`E_8`.
 -/
 
 public section
@@ -81,15 +100,16 @@ open IntegralLattice _root_.Matrix
 
 variable (t : DynkinType) (ht : t.IsSimplyLaced)
 
-/-- **The positive root lattice of a simply-laced Dynkin type** `t`: the integral lattice on
-`Fin t.rank → ℚ` whose Gram matrix in the standard basis is the Cartan matrix `t.cartanMatrix`.
-The standard coordinate vectors are the simple roots, numbered as in `t.cartanMatrix`. -/
+/-- *The positive root lattice of a simply-laced Dynkin type* {lean}`t`: the integral lattice on
+{lean}`Fin t.rank → ℚ` whose Gram matrix in the standard basis is the Cartan matrix
+{lean}`t.cartanMatrix`. The standard coordinate vectors are the simple roots, numbered as in
+{lean}`t.cartanMatrix`. -/
 noncomputable def rootLattice : IntegralLattice (Fin t.rank → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ (Fin t.rank)) t.cartanMatrix
     (cartanMatrix_isSymm_of_isSimplyLaced ((isSimplyLaced_cartanMatrix_iff t).mpr (.inl ht)))
 
-/-- The carrier of the root lattice is the `ℤ`-span of the standard coordinate vectors, the simple
-roots. -/
+/-- The carrier of the root lattice is the $`\mathbb{Z}`-span of the standard coordinate vectors,
+the simple roots. -/
 theorem rootLattice_carrier :
     (t.rootLattice ht).carrier = Submodule.span ℤ (Set.range fun i : Fin t.rank ↦ Pi.single i 1) :=
   funext (Pi.basisFun_apply ℚ (Fin t.rank)) ▸ ofGramMatrix_carrier _ _ _
@@ -107,29 +127,29 @@ theorem rootLattice_form_apply (x y : Fin t.rank → ℚ) :
   form_ofGramMatrix_basisFun_apply _ _ x y
 
 /-- The rational norm of an integer vector of the root lattice is its integral Cartan norm
-`vᵀ (cartanMatrix t) v`. -/
+$`v^T(\operatorname{cartanMatrix}(t), v)`. -/
 theorem norm_rootLattice_intCast (v : Fin t.rank → ℤ) :
     (t.rootLattice ht).norm (fun j ↦ (v j : ℚ)) = (((v ᵥ* t.cartanMatrix) ⬝ᵥ v : ℤ) : ℚ) :=
   norm_ofGramMatrix_basisFun_intCast _ _ v
 
 /-- The rational form of two integer vectors of the root lattice is their integral Cartan form
-`uᵀ (cartanMatrix t) w`. -/
+$`u^T(\operatorname{cartanMatrix}(t), w)`. -/
 theorem form_rootLattice_intCast (u w : Fin t.rank → ℤ) :
     (t.rootLattice ht).form (fun j ↦ (u j : ℚ)) (fun j ↦ (w j : ℚ)) =
       (((u ᵥ* t.cartanMatrix) ⬝ᵥ w : ℤ) : ℚ) :=
   form_ofGramMatrix_basisFun_intCast _ _ u w
 
-/-- The simple roots, as a `ℤ`-basis of the root lattice. -/
+/-- The simple roots, as a $`\mathbb{Z}`-basis of the root lattice. -/
 noncomputable def simpleRootBasis : Module.Basis (Fin t.rank) ℤ (t.rootLattice ht) :=
   ofGramMatrix.basis _ _ _
 
-/-- The `i`-th simple root is the `i`-th standard coordinate vector. -/
+/-- The {lean}`i`-th simple root is the {lean}`i`-th standard coordinate vector. -/
 @[simp]
 theorem coe_simpleRootBasis (i : Fin t.rank) :
     (t.simpleRootBasis ht i : Fin t.rank → ℚ) = Pi.single i 1 := by
   exact (ofGramMatrix.coe_basis _ _ _ i).trans (Pi.basisFun_apply ℚ _ i)
 
-/-- **The Gram matrix of the root lattice in its simple-root basis is the Cartan matrix.** -/
+/-- *The Gram matrix of the root lattice in its simple-root basis is the Cartan matrix.* -/
 @[simp]
 theorem gramMatrix_simpleRootBasis :
     (t.rootLattice ht).gramMatrix (t.simpleRootBasis ht) = t.cartanMatrix :=
@@ -142,19 +162,19 @@ theorem rootLattice_form_single_single (i j : Fin t.rank) :
   rw [← coe_simpleRootBasis t ht, ← coe_simpleRootBasis t ht, ← intCast_gramMatrix_apply,
     gramMatrix_simpleRootBasis]
 
-/-- **The root lattice of `t` has rank `t.rank`.** -/
+/-- *The root lattice of {lean}`t` has rank {lean}`t.rank`.* -/
 @[simp]
 theorem finrank_rootLattice : Module.finrank ℤ (t.rootLattice ht) = t.rank := by
   rw [Module.finrank_eq_card_basis (t.simpleRootBasis ht), Fintype.card_fin]
 
-/-- **The root lattice is even**: every diagonal Cartan entry is `2`. -/
+/-- *The root lattice is even*: every diagonal Cartan entry is $`2`. -/
 theorem isEven_rootLattice : (t.rootLattice ht).IsEven := by
   rw [rootLattice, isEven_ofGramMatrix_iff]
   intro i
   rw [cartanMatrix_apply_same]
   exact even_two
 
-/-- **The root lattice is positive definite**, the Cartan matrix of a simply-laced type being
+/-- *The root lattice is positive definite*, the Cartan matrix of a simply-laced type being
 positive definite. -/
 theorem isPosDef_rootLattice : (t.rootLattice ht).IsPosDef := by
   rw [rootLattice, isPosDef_ofGramMatrix_iff]
@@ -165,19 +185,19 @@ instance : (t.rootLattice ht).IsNondegenerate :=
   ⟨((t.rootLattice ht).isPosDef_iff_isPosSemidef_and_nondegenerate.mp
     (t.isPosDef_rootLattice ht)).2⟩
 
-/-- **The determinant of the root lattice is the determinant of the Cartan matrix.** -/
+/-- *The determinant of the root lattice is the determinant of the Cartan matrix.* -/
 @[simp]
 theorem determinant_rootLattice : (t.rootLattice ht).determinant = t.cartanMatrix.det := by
   rw [rootLattice, determinant_ofGramMatrix]
 
-/-- Every simple root has norm `2`. -/
+/-- Every simple root has norm $`2`. -/
 @[simp]
 theorem rootLattice_norm_single (i : Fin t.rank) : (t.rootLattice ht).norm (Pi.single i 1) = 2 := by
   rw [norm_apply, rootLattice_form_single_single, cartanMatrix_apply_same]
   norm_num
 
-/-- **The norm-`2` vectors of the root lattice span its carrier**: the simple roots have norm `2`
-and form a `ℤ`-basis. -/
+/-- *The norm-$`2` vectors of the root lattice span its carrier*: the simple roots have norm $`2`
+and form a $`\mathbb{Z}`-basis. -/
 theorem span_vectorsOfNorm_two_rootLattice :
     Submodule.span ℤ
         ((fun x : t.rootLattice ht ↦ (x : Fin t.rank → ℚ)) '' (t.rootLattice ht).vectorsOfNorm 2) =
@@ -191,8 +211,8 @@ theorem span_vectorsOfNorm_two_rootLattice :
       mem_vectorsOfNorm.mpr (by rw [coe_simpleRootBasis, rootLattice_norm_single]),
       coe_simpleRootBasis t ht i⟩
 
-/-- **A root lattice of positive rank has minimum `2`**: it is even and a simple root has norm
-`2`. -/
+/-- *A root lattice of positive rank has minimum $`2`*: it is even and a simple root has norm
+$`2`. -/
 @[simp]
 theorem minimum_rootLattice (h : t.rank ≠ 0) : (t.rootLattice ht).minimum = 2 :=
   (t.isPosDef_rootLattice ht).minimum_eq_two (t.isEven_rootLattice ht)
@@ -200,16 +220,16 @@ theorem minimum_rootLattice (h : t.rank ≠ 0) : (t.rootLattice ht).minimum = 2 
       rw [integralNorm_apply, ← gramMatrix_apply, gramMatrix_simpleRootBasis,
         cartanMatrix_apply_same]
 
-/-- **Root lattices of equal Dynkin types are isometric**: for `h : t = s`, the isometry from the
-root lattice of `t` to that of `s` which reads simple-root coordinates along the equality of
-ranks.  It lets a family of components that is only propositionally equal to another one, such as
-the components of a list read off by position, be compared with it. -/
+/-- *Root lattices of equal Dynkin types are isometric*: for $`h : t = s`, the isometry from the
+root lattice of {lean}`t` to that of {lean}`s` which reads simple-root coordinates along the
+equality of ranks. It lets a family of components that is only propositionally equal to another one,
+such as the components of a list read off by position, be compared with it. -/
 noncomputable def rootLatticeIsometryOfEq {s : DynkinType} (h : t = s) (hs : s.IsSimplyLaced) :
     Isometry (t.rootLattice ht) (s.rootLattice hs) := by
   subst h
   exact Isometry.refl _
 
-/-- The isometry of the root lattice of `t` with itself is the identity. -/
+/-- The isometry of the root lattice of {lean}`t` with itself is the identity. -/
 @[simp]
 theorem rootLatticeIsometryOfEq_rfl : t.rootLatticeIsometryOfEq ht rfl ht = Isometry.refl _ :=
   (rfl)
@@ -225,16 +245,16 @@ theorem rootLatticeIsometryOfEq_apply {s : DynkinType} (h : t = s) (hs : s.IsSim
 
 /-! ## Identification with the family-specific models -/
 
-/-- **Characterization of the root lattice**: an integral lattice on `Fin t.rank → ℚ` whose
-carrier is the standard integral lattice `ℤ^{rank t}`, and whose form pairs the standard basis
-vectors by the Cartan integers, is the root lattice of `t`. -/
+/-- *Characterization of the root lattice*: an integral lattice on {lean}`Fin t.rank → ℚ` whose
+carrier is the standard integral lattice $`\mathbb{Z}^{\operatorname{rank} t}`, and whose form pairs
+the standard basis vectors by the Cartan integers, is the root lattice of {lean}`t`. -/
 theorem eq_rootLattice {L : IntegralLattice (Fin t.rank → ℚ)}
     (hcarrier : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ z : ℤ, (z : ℚ) = x i)
     (hform : ∀ i j, L.form (Pi.single i 1) (Pi.single j 1) = ((t.cartanMatrix i j : ℤ) : ℚ)) :
     L = t.rootLattice ht :=
   eq_ofGramMatrix_basisFun _ _ hcarrier hform
 
-/-- The root lattice of type `Aₙ` is the simple-root lattice `typeARootLattice n`. -/
+/-- The root lattice of type $`A_n` is the simple-root lattice {lean}`typeARootLattice n`. -/
 theorem rootLattice_A (n : ℕ) (ht : (A n).IsSimplyLaced) :
     (A n).rootLattice ht = typeARootLattice n := by
   refine ((A n).eq_rootLattice ht (L := typeARootLattice n)
@@ -244,7 +264,7 @@ theorem rootLattice_A (n : ℕ) (ht : (A n).IsSimplyLaced) :
   rw [hs i, hs j] at h
   exact h.trans (congrArg _ (congr_fun₂ (cartanMatrix_A n) i j).symm)
 
-/-- The root lattice of type `E₆` is the simple-root lattice `typeE₆RootLattice`. -/
+/-- The root lattice of type $`E_6` is the simple-root lattice {name}`typeE₆RootLattice`. -/
 theorem rootLattice_E6 (ht : E6.IsSimplyLaced) : E6.rootLattice ht = typeE₆RootLattice := by
   refine (E6.eq_rootLattice ht (L := typeE₆RootLattice)
     mem_typeE₆RootLattice_carrier_iff fun i j ↦ ?_).symm
@@ -253,7 +273,7 @@ theorem rootLattice_E6 (ht : E6.IsSimplyLaced) : E6.rootLattice ht = typeE₆Roo
   rw [hs i, hs j] at h
   exact h.trans (congrArg _ (congr_fun₂ cartanMatrix_E6 i j).symm)
 
-/-- The root lattice of type `E₇` is the simple-root lattice `typeE₇RootLattice`. -/
+/-- The root lattice of type $`E_7` is the simple-root lattice {name}`typeE₇RootLattice`. -/
 theorem rootLattice_E7 (ht : E7.IsSimplyLaced) : E7.rootLattice ht = typeE₇RootLattice := by
   refine (E7.eq_rootLattice ht (L := typeE₇RootLattice)
     mem_typeE₇RootLattice_carrier_iff fun i j ↦ ?_).symm
@@ -262,7 +282,7 @@ theorem rootLattice_E7 (ht : E7.IsSimplyLaced) : E7.rootLattice ht = typeE₇Roo
   rw [hs i, hs j] at h
   exact h.trans (congrArg _ (congr_fun₂ cartanMatrix_E7 i j).symm)
 
-/-- The root lattice of type `E₈` is the simple-root lattice `typeE₈RootLattice`. -/
+/-- The root lattice of type $`E_8` is the simple-root lattice {name}`typeE₈RootLattice`. -/
 theorem rootLattice_E8 (ht : E8.IsSimplyLaced) : E8.rootLattice ht = typeE₈RootLattice := by
   refine (E8.eq_rootLattice ht (L := typeE₈RootLattice)
     mem_typeE₈RootLattice_carrier_iff fun i j ↦ ?_).symm
@@ -271,10 +291,10 @@ theorem rootLattice_E8 (ht : E8.IsSimplyLaced) : E8.rootLattice ht = typeE₈Roo
   rw [hs i, hs j] at h
   exact h.trans (congrArg _ (congr_fun₂ cartanMatrix_E8 i j).symm)
 
-/-- **The root lattice of type `Dₙ` is the checkerboard lattice.**  For `4 ≤ n`, the isometry
-sends the `i`-th simple root to the `i`-th simple root, numbered as in `CartanMatrix.D`, of the
-Conway--Sloane coordinate model `{x ∈ ℤⁿ | ∑ xᵢ even}`; both bases have Gram matrix
-`CartanMatrix.D n`. -/
+/-- *The root lattice of type $`D_n` is the checkerboard lattice.* For $`4 \le n`, the isometry
+sends the $`i`-th simple root to the $`i`-th simple root, numbered as in {name}`CartanMatrix.D`, of
+the Conway--Sloane coordinate model $`\{x \in \mathbb{Z}^n \mid \sum_i x_i \text{ even}\}`; both
+bases have Gram matrix {lean}`CartanMatrix.D n`. -/
 noncomputable def rootLatticeIsometryCheckerboard (n : ℕ) (hn : 4 ≤ n)
     (ht : (D n).IsSimplyLaced) :
     IntegralLattice.Isometry ((D n).rootLattice ht) (checkerboardLattice n) :=
@@ -282,8 +302,8 @@ noncomputable def rootLatticeIsometryCheckerboard (n : ℕ) (hn : 4 ≤ n)
     ((D n).gramMatrix_simpleRootBasis ht).trans
       ((cartanMatrix_D n).trans (gramMatrix_checkerboardSimpleRootBasis hn).symm)
 
-/-- The isometry `rootLatticeIsometryCheckerboard` sends the `i`-th simple root to the `i`-th
-simple root of the checkerboard lattice. -/
+/-- The isometry {name}`rootLatticeIsometryCheckerboard` sends the {lean}`i`-th simple root to the
+{lean}`i`-th simple root of the checkerboard lattice. -/
 -- Not a `simp` lemma: `rank_D` rewrites the index type `Fin (D n).rank` of `Pi.single` on the
 -- left-hand side, so the statement is not in simp-normal form.
 theorem rootLatticeIsometryCheckerboard_single (n : ℕ) (hn : 4 ≤ n)
@@ -292,9 +312,10 @@ theorem rootLatticeIsometryCheckerboard_single (n : ℕ) (hn : 4 ≤ n)
   (congrArg _ ((D n).coe_simpleRootBasis ht i).symm).trans <|
     (Isometry.ofGramMatrixEq_apply_basis _ _ _ i).trans (coe_checkerboardSimpleRootBasis_apply hn i)
 
-/-- **Inverse simple-root coordinates on `Dₙ`.**  For `4 ≤ n`, the inverse of
-`rootLatticeIsometryCheckerboard` reads prefix sums `y₀ + ⋯ + y_{n-1-k}` on the chain nodes
-`2 ≤ k`, `(∑ yⱼ) / 2 - y_{n-1}` at node `1`, and `(∑ yⱼ) / 2` at node `0`. -/
+/-- *Inverse simple-root coordinates on $`D_n`.* For $`4 \le n`, the inverse of
+{name}`rootLatticeIsometryCheckerboard` reads prefix sums $`y_0 + \cdots + y_{n-1-k}` on the chain
+nodes $`2 \le k`, $`(\sum_j y_j) / 2 - y_{n-1}` at node $`1`, and $`(\sum_j y_j) / 2` at node $`0`.
+-/
 theorem rootLatticeIsometryCheckerboard_symm_apply (n : ℕ) (hn : 4 ≤ n)
     (ht : (D n).IsSimplyLaced) (y : Fin n → ℚ) (k : Fin n) :
     (rootLatticeIsometryCheckerboard n hn ht).symm y k =

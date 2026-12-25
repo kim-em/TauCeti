@@ -11,33 +11,36 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Refinement
 import TauCeti.Data.ZMod.UnitSquare
 import TauCeti.Data.Int.LinearCongruence
 
+set_option doc.verso true
+
 /-!
 # Cyclic symmetric pairings on finite two-groups
 
-Every nondegenerate symmetric pairing on a cyclic group of order `2^k`, with `k ≥ 1`,
-is the pairing `θxy / 2^k` for an odd coefficient `θ`. We use the bilinear module of
-`FiniteQuadraticModule.dyadicCyclic k θ`, rather than introducing a second carrier.
+Every nondegenerate symmetric pairing on a cyclic group of order $`2^k`, with $`k \ge 1`,
+is the pairing $`\theta x y / 2^k` for an odd coefficient $`\theta`. We use the bilinear module of
+{name (full := TauCeti.FiniteQuadraticModule.dyadicCyclic)}`FiniteQuadraticModule.dyadicCyclic`
+at $`k` and $`\theta`, rather than introducing a second carrier.
 
 Two coefficients give isometric pairings exactly when they differ by a unit square
-modulo `2^k`. For odd coefficients this means congruence modulo `2`, `4`, or `8`,
-according as `k = 1`, `k = 2`, or `k ≥ 3`. Thus there are respectively one, two, or
+modulo $`2^k`. For odd coefficients this means congruence modulo $`2`, $`4`, or $`8`,
+according as $`k = 1`, $`k = 2`, or $`k \ge 3`. Thus there are respectively one, two, or
 four classes, represented by the odd integers below that modulus. These classify the
 cyclic constituents in decompositions of finite two-group pairings; orthogonal sums
 of constituents can satisfy further relations.
 
 The distinction from quadratic forms is essential: the pairing reads coefficients
-modulo `2^k`, whereas its quadratic refinement reads them modulo `2^{k+1}`.
+modulo $`2^k`, whereas its quadratic refinement reads them modulo $`2^{k+1}`.
 
 The unit-square criterion, odd-coefficient criterion, and canonical-representative
 proofs adapt the corresponding quadratic proofs in
-`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification`, sharing their
+{module}`TauCeti.LinearAlgebra.FiniteBilinearModule.Dyadic.Classification`, sharing their
 unit-square and odd-residue arithmetic.
 
 ## References
 
 * A. Kawauchi and S. Kojima, *Algebraic classification of linking pairings on
-  3-manifolds*, Math. Ann. 253 (1980), 29–42, for the cyclic pairings `A^k(θ)`.
-* C. T. C. Wall, *Quadratic forms on finite groups, and related topics*,
+  3-manifolds*, Math. Ann. 253 (1980), 29–42, for the cyclic pairings $`A^k(\theta)`.
+* C. T. C. Wall, _Quadratic forms on finite groups, and related topics_,
   Topology 2 (1963), 281–298.
 -/
 
@@ -49,7 +52,7 @@ universe u
 
 open FiniteQuadraticModule (dyadicCyclic dyadicCyclic_pairing)
 
-/-- Every pairing on a cyclic group of order `2^k`, for `k ≥ 1`, has a cyclic dyadic
+/-- Every pairing on a cyclic group of order $`2^k`, for $`k \ge 1`, has a cyclic dyadic
 presentation. Degenerate pairings are included. -/
 theorem exists_dyadicCyclic_isometry_of_card_eq_two_pow (A : FiniteBilinearModule.{u})
     [IsAddCyclic A] {k : ℕ} [NeZero k] (hcard : Nat.card A = 2 ^ k) :
@@ -64,7 +67,7 @@ theorem exists_dyadicCyclic_isometry_of_card_eq_two_pow (A : FiniteBilinearModul
     ((Nat.card_congr e.toAddEquiv.toEquiv).trans hcard)
   exact ⟨θ, ⟨FiniteQuadraticModule.Isometry.toFiniteBilinearModule (f.trans e)⟩⟩
 
-/-- A nondegenerate pairing on a cyclic group of order `2^k`, for `k ≥ 1`, has an odd
+/-- A nondegenerate pairing on a cyclic group of order $`2^k`, for $`k \ge 1`, has an odd
 cyclic coefficient. -/
 theorem exists_dyadicCyclic_isometry (A : FiniteBilinearModule.{u}) [IsAddCyclic A]
     {k : ℕ} [NeZero k] (hcard : Nat.card A = 2 ^ k) (hA : A.IsNondegenerate) :
@@ -83,7 +86,7 @@ theorem nonempty_isometry_dyadicCyclic_iff {k : ℕ} [NeZero k] (θ η : ℤ) :
     (dyadicCyclic_pairing k θ) (dyadicCyclic_pairing k η)
 
 /-- For odd coefficients the complete invariant of a cyclic dyadic pairing is its
-coefficient modulo `2^min(k,3)`: modulo two at order two, modulo four at order four,
+coefficient modulo $`2^{\min(k,3)}`: modulo two at order two, modulo four at order four,
 and modulo eight at every larger order. Only the source coefficient is assumed odd. -/
 @[simp]
 theorem nonempty_isometry_dyadicCyclic_iff_modEq {k : ℕ} [NeZero k] {θ η : ℤ}
@@ -111,8 +114,8 @@ theorem nonempty_isometry_dyadicCyclic_iff_modEq {k : ℕ} [NeZero k] {θ η : �
       exact ⟨f.toFiniteBilinearModule⟩
 
 /-- Every nondegenerate cyclic two-group pairing has exactly one of the coefficients
-`1` at order two, `1, 3` at order four, or `1, 3, 5, 7` at larger orders.
-The unique index selects the coefficient `2i + 1`. -/
+$`1` at order two, $`1, 3` at order four, or $`1, 3, 5, 7` at larger orders.
+The unique index selects the coefficient $`2i + 1`. -/
 theorem existsUnique_dyadicCyclic_isometry (A : FiniteBilinearModule.{u}) [IsAddCyclic A]
     {k : ℕ} [NeZero k] (hcard : Nat.card A = 2 ^ k) (hA : A.IsNondegenerate) :
     ∃! i : Fin (2 ^ (min k 3 - 1)),

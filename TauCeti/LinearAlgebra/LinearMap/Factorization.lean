@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Factoring the identity of a line
 

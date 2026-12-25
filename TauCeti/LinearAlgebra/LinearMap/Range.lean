@@ -8,35 +8,40 @@ module
 public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges of linear maps
 
-In a commuting square `g ∘ e₁ = e₂ ∘ f` with linear horizontal sides and semilinear vertical sides,
-if `e₁` is surjective then `e₂` carries the range of `f` onto the range of `g`
-(`LinearMap.map_range_eq_range_of_comp_eq`). For a square of linear maps in which `e₁` is
-surjective and `e₂` is an isomorphism, the ranges have the same dimension
-(`LinearMap.finrank_range_eq_of_comp_eq`); in particular an endomorphism conjugate to `f ∘ g ∘ h`,
-with `f` injective and `h` surjective, has image of the dimension of that of `g`
-(`LinearMap.finrank_range_eq_of_conj`). Without surjectivity, the right side still sends the
-range of the upper side into the range of the lower side
-(`LinearMap.range_le_comap_range_of_comp_eq`), so it induces a map of cokernels.
-A semilinear map whose range contains a spanning family of the target is surjective
-(`LinearMap.surjective_of_span_range_eq_top`). The equivalence
-`Submodule.rangeEqEquivSurjective` uses `LinearMap.codRestrict` to identify maps with a
-prescribed range with surjections onto that submodule.
+In a commuting square $`g \circ e_1 = e_2 \circ f` with linear horizontal sides and semilinear
+vertical sides, if $`e_1` is surjective then $`e_2` carries the range of $`f` onto the range of $`g`
+({forward}`LinearMap.map_range_eq_range_of_comp_eq`). For a square of linear maps in which $`e_1` is
+surjective and $`e_2` is an isomorphism, the ranges have the same dimension
+({forward}`LinearMap.finrank_range_eq_of_comp_eq`); in particular an endomorphism conjugate to
+$`f \circ g \circ h`, with $`f` injective and $`h` surjective, has image of the dimension of that of
+$`g` ({forward}`LinearMap.finrank_range_eq_of_conj`). Without surjectivity, the right side still
+sends the range of the upper side into the range of the lower side
+({forward}`LinearMap.range_le_comap_range_of_comp_eq`), so it induces a map of cokernels. A
+semilinear map whose range contains a spanning family of the target is surjective
+({forward}`LinearMap.surjective_of_span_range_eq_top`). The equivalence
+{forward}`Submodule.rangeEqEquivSurjective` uses {name}`LinearMap.codRestrict` to identify maps with
+a prescribed range with surjections onto that submodule.
 
 A linear map is bijective exactly when its kernel and its cokernel are trivial
-(`LinearMap.bijective_iff_subsingleton_ker_and_subsingleton_quotient_range`), so bijectivity is
-invariant under isomorphisms of kernels and cokernels (`LinearMap.bijective_iff_of_kerCokerEquiv`).
+({forward}`LinearMap.bijective_iff_subsingleton_ker_and_subsingleton_quotient_range`), so
+bijectivity is invariant under isomorphisms of kernels and cokernels
+({forward}`LinearMap.bijective_iff_of_kerCokerEquiv`).
 -/
 
 public section
 
 namespace LinearMap
 
-/-- In a commuting square `g ∘ e₁ = e₂ ∘ f` with semilinear horizontal sides and linear vertical
-sides, if `e₁` is surjective then `e₂` carries the range of `f` onto that of `g`. -/
+/-- In a commuting square $`g \circ e_1 = e_2 \circ f` with semilinear horizontal sides and linear
+vertical sides, if {lean}`e₁` is surjective then {lean}`e₂` carries the range of {lean}`f` onto that
+of {lean}`g`. -/
 theorem map_range_eq_range_of_comp_eq
     {R S M N M' N' : Type*} [Semiring R] [Semiring S] {σ : R →+* S} [RingHomSurjective σ]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -46,8 +51,8 @@ theorem map_range_eq_range_of_comp_eq
     (range f).map e₂ = range g := by
   rw [← range_comp, ← h, range_comp_of_range_eq_top _ (range_eq_top.2 he₁)]
 
-/-- In a commuting square `g ∘ e₁ = e₂ ∘ f` of linear maps with `e₁` surjective and `e₂` an
-isomorphism, the ranges of `f` and `g` have the same dimension. -/
+/-- In a commuting square $`g \circ e_1 = e_2 \circ f` of linear maps with {lean}`e₁` surjective and
+{lean}`e₂` an isomorphism, the ranges of {lean}`f` and {lean}`g` have the same dimension. -/
 theorem finrank_range_eq_of_comp_eq
     {R M N M' N' : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -57,8 +62,9 @@ theorem finrank_range_eq_of_comp_eq
     Module.finrank R (range g) = Module.finrank R (range f) := by
   rw [← map_range_eq_range_of_comp_eq f he₁ h, LinearEquiv.finrank_map_eq]
 
-/-- The image of an endomorphism `d` has the dimension of the image of `g` when `d` is conjugate,
-by a linear equivalence `e`, to `f ∘ g ∘ h` with `f` injective and `h` surjective. -/
+/-- The image of an endomorphism {lean}`d` has the dimension of the image of {lean}`g` when
+{lean}`d` is conjugate, by a linear equivalence {lean}`e`, to $`f \circ g \circ h` with {lean}`f`
+injective and {lean}`h` surjective. -/
 theorem finrank_range_eq_of_conj
     {R M N P Q : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -71,8 +77,8 @@ theorem finrank_range_eq_of_conj
     (by rw [← hconj]; ext; simp), range_comp, range_comp_of_range_eq_top _ (range_eq_top.2 hh),
     ← (Submodule.equivMapOfInjective _ hf _).finrank_eq]
 
-/-- A family `v` mapped into `range f` by `f.rangeRestrict` and included back by the subtype of
-`range f` is its image `f ∘ v`. -/
+/-- A family {lean}`v` mapped into {lean}`range f` by {lean}`f.rangeRestrict` and included back by
+the subtype of {lean}`range f` is its image $`f \circ v`. -/
 theorem subtype_comp_rangeRestrict_comp
     {R R₂ M M₂ ι : Type*} [Semiring R] [Semiring R₂] {τ₁₂ : R →+* R₂} [RingHomSurjective τ₁₂]
     [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂]
@@ -80,8 +86,8 @@ theorem subtype_comp_rangeRestrict_comp
     (range f).subtype ∘ (f.rangeRestrict ∘ v) = f ∘ v := by
   rw [← Function.comp_assoc, ← coe_comp, subtype_comp_rangeRestrict]
 
-/-- In a commuting square `g ∘ i = i' ∘ f` with semilinear horizontal sides and linear vertical
-sides, `g` sends the range of `i` into the range of `i'`. -/
+/-- In a commuting square $`g \circ i = i' \circ f` with semilinear horizontal sides and linear
+vertical sides, {lean}`g` sends the range of {lean}`i` into the range of {lean}`i'`. -/
 theorem range_le_comap_range_of_comp_eq
     {R S M N M' N' : Type*} [Semiring R] [Semiring S] {σ : R →+* S}
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -107,14 +113,15 @@ section Bijective
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **A linear map is bijective exactly when its kernel and its cokernel are trivial.** -/
+/-- *A linear map is bijective exactly when its kernel and its cokernel are trivial.* -/
 theorem bijective_iff_subsingleton_ker_and_subsingleton_quotient_range {f : M →ₗ[R] N} :
     Function.Bijective f ↔ Subsingleton (ker f) ∧ Subsingleton (N ⧸ range f) :=
   (Submodule.subsingleton_iff_eq_bot.trans ker_eq_bot).symm.and
     (Submodule.Quotient.subsingleton_iff.trans range_eq_top).symm
 
-/-- **Bijectivity is read off the kernel and the cokernel.** Given isomorphisms of the kernels and
-of the cokernels of `f` and `g`, the map `f` is bijective exactly when `g` is. -/
+/-- *Bijectivity is read off the kernel and the cokernel.* Given isomorphisms of the kernels and of
+the cokernels of {lean}`f` and {lean}`g`, the map {lean}`f` is bijective exactly when {lean}`g` is.
+-/
 theorem bijective_iff_of_kerCokerEquiv {M' N' : Type*} [AddCommGroup M'] [Module R M']
     [AddCommGroup N'] [Module R N'] {f : M →ₗ[R] N} {g : M' →ₗ[R] N'} (eK : ker f ≃ₗ[R] ker g)
     (eC : (N ⧸ range f) ≃ₗ[R] N' ⧸ range g) :
@@ -133,8 +140,9 @@ variable {R S M N : Type*} [Semiring R] [Semiring S]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module S N]
   {σ : R →+* S} [RingHomSurjective σ] (W : Submodule S N)
 
-/-- Semilinear maps with range `W` are equivalent to surjective semilinear maps into `W`.
-The equivalence restricts the codomain and its inverse composes with `W.subtype`. -/
+/-- Semilinear maps with range {lean}`W` are equivalent to surjective semilinear maps into
+{lean}`W`. The equivalence restricts the codomain and its inverse composes with {lean}`W.subtype`.
+-/
 def rangeEqEquivSurjective :
     {f : M →ₛₗ[σ] N // f.range = W} ≃ {g : M →ₛₗ[σ] W // Function.Surjective g} where
   toFun f := ⟨f.val.codRestrict W (fun x ↦ f.property.le (LinearMap.mem_range_self f.val x)), by
@@ -147,7 +155,7 @@ def rangeEqEquivSurjective :
     apply Subtype.ext
     exact (LinearMap.cancel_left W.subtype_injective).mp (LinearMap.subtype_comp_codRestrict ..)
 
-/-- The forward equivalence is the bundled codomain restriction to `W`. -/
+/-- The forward equivalence is the bundled codomain restriction to {lean}`W`. -/
 @[simp]
 theorem rangeEqEquivSurjective_apply_val
     (f : {f : M →ₛₗ[σ] N // f.range = W}) :

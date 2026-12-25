@@ -29,14 +29,15 @@ particular, rescaling the trivialisation by $`\alpha` rescales the wedge pairing
 exchanging the two arguments multiplies it by the sign $`(-1)^{k \cdot l}`. On the exterior-power
 bases induced by a basis $`b`, Mathlib's {name}`exteriorPower.wedgePairing_basis_exteriorPower`
 evaluates the wedge pairing of $`e_s` and $`e_t`. For the basis-induced trivialisation
-`b.exteriorPowerFinrankEquiv`, the volume of `b.topVector` is $`1`, so $`e_s` and $`e_t` pair to the
-shuffle sign of $`s` when $`s` and $`t` are disjoint and zero otherwise
-({forward}`exteriorPower.wedgePairing_exteriorPowerFinrankEquiv_apply`). The top exterior product
-{name}`Module.Basis.topVector` of a basis indexed by {forward_lean}`Fin n` is the wedge of the basis
-vectors, and the shuffle signs of a set of $`k` indices and of its complement of $`l` indices
-multiply to $`(-1)^{k \cdot l}`. Composing a complementary-degree wedge pairing, trivialised by a
-linear map on the top exterior power, with the exterior powers of an endomorphism scales it by the
-determinant of that endomorphism.
+{name}`Module.Basis.exteriorPowerFinrankEquiv` of $`b`, the volume of $`b`'s
+{name (full := Module.Basis.topVector)}`topVector` is $`1`, so $`e_s` and $`e_t` pair
+to the shuffle sign of $`s` when $`s` and $`t` are disjoint and zero
+otherwise ({forward}`exteriorPower.wedgePairing_exteriorPowerFinrankEquiv_apply`). The top exterior
+product {name}`Module.Basis.topVector` of a basis indexed by {forward_lean}`Fin n` is the wedge of
+the basis vectors, and the shuffle signs of a set of $`k` indices and of its complement of $`l`
+indices multiply to $`(-1)^{k \cdot l}`. Composing a complementary-degree wedge pairing, trivialised
+by a linear map on the top exterior power, with the exterior powers of an endomorphism scales it by
+the determinant of that endomorphism.
 -/
 
 public section
@@ -59,7 +60,9 @@ theorem wedge_ιMulti (u : Fin k → M) (v : Fin l → M) :
   simp only [coe_wedge, ιMulti_apply_coe, ExteriorAlgebra.ιMulti_mul_ιMulti]
 
 /-- *Laplace expansion along the last vector*: the pairing of $`g_0 \land \cdots \land g_n` with
-$`\theta \land v` is `∑ⱼ (-1) ^ (n + j) gⱼ(v) ⟨g₀ ∧ ⋯ ∧ ĝⱼ ∧ ⋯ ∧ gₙ, θ⟩`. -/
+$`\theta \land v` is
+$`\sum_j (-1)^{n + j} g_j(v) \langle g_0 \land \cdots \land \hat{g}_j \land \cdots \land g_n, \theta \rangle`.
+-/
 theorem pairingDual_ιMulti_wedge {n : ℕ} (g : Fin (n + 1) → Module.Dual R M) (θ : ⋀[R]^n M)
     (v : M) :
     pairingDual R M (n + 1) (ιMulti R (n + 1) g) (wedge R M n 1 θ ((oneEquiv R M).symm v)) =
@@ -161,9 +164,9 @@ theorem wedgePairing_comm (vol : ⋀[R]^(Module.finrank R M) M ≃ₗ[R] R)
         y.property x.property]),
     map_smul, smul_eq_mul]
 
-/-- For a free module of finrank $`n = k + l` and any linear functional {lean}`vol` on `⋀^n M`,
-precomposing {name}`wedge` followed by {lean}`vol` with the exterior powers of an endomorphism
-{lean}`f` scales it by $`\det f`. -/
+/-- For a free module of finrank $`n = k + l` and any linear functional {lean}`vol` on
+{lean}`⋀[R]^n M`, precomposing {name}`wedge` followed by {lean}`vol` with the exterior powers of an
+endomorphism {lean}`f` scales it by $`\det f`. -/
 theorem
     wedge_compr₂_compl₁₂_exteriorPower_map_eq_det_smul [Module.Free R M]
     (hn : Module.finrank R M = n) (hkl : k + l = n) (vol : ⋀[R]^n M →ₗ[R] R)
@@ -239,8 +242,9 @@ theorem _root_.Module.Basis.exteriorPowerFinrankEquiv_symm_apply [Nontrivial R]
   exact b.exteriorPowerFinrankEquiv_symm_apply_eq_smul _ r
 
 /-- *The wedge pairing for a basis trivialisation on exterior-power basis vectors*: with
-`vol = b.exteriorPowerFinrankEquiv`, $`e_s` and $`e_t` pair to $`\operatorname{sign}(s) \cdot 1`
-when {lean}`s` and {lean}`t` are disjoint, and to $`0` otherwise. -/
+$`\operatorname{vol} =` {lean}`b.exteriorPowerFinrankEquiv`, $`e_s` and $`e_t` pair to
+$`\operatorname{sign}(s) \cdot 1` when {lean}`s` and {lean}`t` are disjoint, and to $`0` otherwise.
+-/
 theorem wedgePairing_exteriorPowerFinrankEquiv_apply
     {ι : Type*} [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R M)
     (hkl : k + l = Module.finrank R M)
@@ -258,8 +262,9 @@ end exteriorPower
 namespace Set.powersetCard
 
 /-- *The shuffle signs of complementary index sets*: for a set {lean}`s` of {lean}`k` indices whose
-complement has {lean}`l` indices, `sign s * sign sᶜ = (-1) ^ (k * l)`. The two shuffles differ by
-moving the block $`s^c` past the block {lean}`s`. -/
+complement has {lean}`l` indices,
+$`\operatorname{sign}(s) \cdot \operatorname{sign}(s^c) = (-1)^{k \cdot l}`. The two shuffles differ
+by moving the block $`s^c` past the block {lean}`s`. -/
 theorem sign_mul_sign_compl {I : Type*} [LinearOrder I] [Fintype I] {k l : ℕ}
     (h : l + k = Fintype.card I) (s : powersetCard I k) :
     powersetCard.sign s * powersetCard.sign (compl h s) = (-1) ^ (k * l) := by
