@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.Beta.Reflection
 import TauCeti.Probability.Distributions.Dirichlet.Marginal
 import TauCeti.Probability.Distributions.Dirichlet.StickBreaking.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of independent Beta variables
 
-The product of independent `Beta(a, b)` and `Beta(a + b, c)` variables has law
-`Beta(a, b + c)` when all three shapes are positive. This combines nested proportions:
-a proportion within a block multiplied by the proportion occupied by that block.
-In particular, it combines the independent squared radius and squared direction coordinate
-in the coordinate laws of a uniform point in a ball.
+The product of independent $`\operatorname{Beta}(a, b)` and $`\operatorname{Beta}(a + b, c)`
+variables has law $`\operatorname{Beta}(a, b + c)` when all three shapes are positive. This combines
+nested proportions: a proportion within a block multiplied by the proportion occupied by that block.
+In particular, it combines the independent squared radius and squared direction coordinate in the
+coordinate laws of a uniform point in a ball.
 
-The proof takes a coordinate of the three-coordinate Dirichlet stick-breaking construction,
-using `map_dirichletStickInsert_prod_betaMeasure_dirichletMeasure` and the Dirichlet marginal
-law.
+The proof takes a coordinate of the three-coordinate Dirichlet stick-breaking construction, using
+{name (full := TauCeti.Probability.map_dirichletStickInsert_prod_betaMeasure_dirichletMeasure)}`map_dirichletStickInsert_prod_betaMeasure_dirichletMeasure`
+and the Dirichlet marginal law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -36,8 +38,8 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- Multiplying independent Beta variables with shapes `(a, b)` and `(a + b, c)` gives
-the Beta law with shapes `(a, b + c)`. -/
+/-- Multiplying independent Beta variables with shapes $`(a, b)` and $`(a + b, c)` gives
+the Beta law with shapes $`(a, b + c)`. -/
 theorem map_mul_prod_betaMeasure {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     ((betaMeasure a b).prod (betaMeasure (a + b) c)).map (fun z ↦ z.1 * z.2) =
       betaMeasure a (b + c) := by
@@ -90,8 +92,8 @@ namespace ProbabilityTheory
 
 open TauCeti.Probability
 
-/-- The product of independent Beta variables with shapes `(a, b)` and `(a + b, c)` has
-shapes `(a, b + c)`. -/
+/-- The product of independent Beta variables with shapes $`(a, b)` and $`(a + b, c)` has
+shapes $`(a, b + c)`. -/
 theorem IndepFun.hasLaw_mul_betaMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X Y : Ω → ℝ} {a b c : ℝ} (hXY : IndepFun X Y P)
     (hX : HasLaw X (betaMeasure a b) P) (hY : HasLaw Y (betaMeasure (a + b) c) P)

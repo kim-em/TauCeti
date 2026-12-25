@@ -14,38 +14,43 @@ import TauCeti.Analysis.SpecialFunctions.Choose
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Combinatorics.Enumerative.Stirling.Surjection
 import TauCeti.Probability.UniformSampling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering every bin: the coupon collector's limit
 
-Throw `N` balls independently and uniformly into `n` bins; an outcome is a map
-`ω : Fin N → Fin n`, under the uniform law on all `n ^ N` maps. Every bin receives a ball exactly
-when `ω` is surjective, that is, when the coupon collector's waiting time `T_n` for collecting all
-`n` coupons is at most `N`.
+Throw $`N` balls independently and uniformly into $`n` bins; an outcome is a map
+{forward_lean (ns := TauCeti.Probability)}`(ω : Fin N → Fin n)`, under the uniform law on all $`n^N`
+maps. Every bin receives a ball exactly when $`\omega` is surjective, that is, when the coupon
+collector's waiting time $`T_n` for collecting all $`n` coupons is at most $`N`.
 
 By inclusion–exclusion over the set of empty bins, the probability that every bin is hit is
-`∑_{k ≤ n} (-1)^k C(n, k) (1 - k/n)^N` for `n ≥ 1` (`uniformOn_real_surjective`, for maps from
-any `N`-element type to any nonempty `n`-element type). If
-`N(n) = n log n + x n + o(n)`, the `k`-th term tends to `(-1)^k e^(-k x) / k!`, and the terms are
-dominated by `M^k / k!` for some `M`, so by Tannery's theorem the probability tends to
-`exp(-e^(-x))` (`Real.tendsto_uniformOn_real_surjective`): this is the limit law
-`P(T_n ≤ n log n + x n + o(n)) → exp(-e^(-x))` of the coupon collector. The same limit stated
-with the bin counts `#{i | ω i = j} ≥ 1` is `Real.tendsto_uniformOn_real_forall_one_le_card`.
+$`\sum_{k \le n} (-1)^k C(n, k) (1 - k/n)^N` for $`n \ge 1`
+({forward (full := TauCeti.Probability.uniformOn_real_surjective)}`uniformOn_real_surjective`, for
+maps from any $`N`-element type to any nonempty $`n`-element type). If
+$`N(n) = n \log n + x n + o(n)`, the $`k`-th term tends to $`(-1)^k e^{-k x} / k!`, and the terms
+are dominated by $`M^k / k!` for some $`M`, so by Tannery's theorem the probability tends to
+$`\exp(-e^{-x})` ({forward}`Real.tendsto_uniformOn_real_surjective`): this is the limit law
+$`P(T_n \le n \log n + x n + o(n)) \to \exp(-e^{-x})` of the coupon collector. The same limit stated
+with the bin counts $`\#\{i \mid \omega(i) = j\} \ge 1` is
+{forward}`Real.tendsto_uniformOn_real_forall_one_le_card`.
 
 ## Main results
 
-* `TauCeti.Probability.uniformOn_real_surjective`: the probability that a uniform map from an
-  `N`-element type to a nonempty `n`-element type is surjective is
-  `∑_{k ≤ n} (-1)^k C(n, k) (1 - k/n)^N`.
-* `Real.tendsto_uniformOn_real_surjective`: for `N(n) = n log n + x n + o(n)`, the probability that
-  `N(n)` balls hit each of `n` bins tends to `exp(-e^(-x))`.
-* `Real.tendsto_uniformOn_real_forall_one_le_card`: the same limit for the event that every bin `j`
-  holds at least one ball, `1 ≤ #{i | ω i = j}`.
+* {forward}`TauCeti.Probability.uniformOn_real_surjective`: the probability that a uniform map from
+  an $`N`-element type to a nonempty $`n`-element type is surjective is
+  $`\sum_{k \le n} (-1)^k C(n, k) (1 - k/n)^N`.
+* {forward}`Real.tendsto_uniformOn_real_surjective`: for $`N(n) = n \log n + x n + o(n)`, the
+  probability that $`N(n)` balls hit each of $`n` bins tends to $`\exp(-e^{-x})`.
+* {forward}`Real.tendsto_uniformOn_real_forall_one_le_card`: the same limit for the event that every
+  bin $`j` holds at least one ball, $`1 \le \#\{i \mid \omega(i) = j\}`.
 
 ## References
 
-* P. Erdős and A. Rényi, *On a classical problem of probability theory*, Magyar Tud. Akad. Mat.
-  Kutató Int. Közl. 6 (1961), 215–220, formula (2) with `m = 1`.
+* P. Erdős and A. Rényi, _On a classical problem of probability theory_, Magyar Tud. Akad. Mat.
+  Kutató Int. Közl. 6 (1961), 215–220, formula (2) with $`m = 1`.
 -/
 
 public section
@@ -55,9 +60,9 @@ open scoped Topology Nat
 
 namespace TauCeti.Probability
 
-/-- **Inclusion–exclusion for covering every bin.** For a finite type `α` of `N` balls and a
-nonempty finite type `β` of `n` bins, the probability that uniformly thrown balls hit every bin is
-`∑_{k ≤ n} (-1)^k C(n, k) (1 - k/n)^N`. -/
+/-- *Inclusion–exclusion for covering every bin.* For a finite type {lean}`α` of $`N` balls and a
+nonempty finite type {lean}`β` of $`n` bins, the probability that uniformly thrown balls hit every
+bin is $`\sum_{k \le n} (-1)^k C(n, k) (1 - k/n)^N`. -/
 theorem uniformOn_real_surjective {α β : Type*} [Fintype α] [Fintype β] [Nonempty β]
     [MeasurableSpace β] [MeasurableSingletonClass β] :
     (uniformOn (Set.univ : Set (α → β))).real {ω | Function.Surjective ω} =
@@ -73,7 +78,7 @@ theorem uniformOn_real_surjective {α β : Type*} [Fintype α] [Fintype β] [Non
   refine sum_congr rfl fun k _ ↦ ?_
   rw [one_sub_div hn', div_pow, mul_div_assoc]
 
-/-- If `(N(n) - n log n - x n)/n → 0`, then `n e^(-N(n)/n) → e^(-x)`. -/
+/-- If $`(N(n) - n \log n - x n)/n \to 0`, then $`n e^{-N(n)/n} \to e^{-x}`. -/
 private theorem tendsto_natCast_mul_exp_neg_div {x : ℝ} {N : ℕ → ℕ}
     (hN : Tendsto (fun n : ℕ ↦ ((N n : ℝ) - n * log n - x * n) / n) atTop (𝓝 0)) :
     Tendsto (fun n : ℕ ↦ n * exp (-(N n / n : ℝ))) atTop (𝓝 (exp (-x))) := by
@@ -88,8 +93,8 @@ private theorem tendsto_natCast_mul_exp_neg_div {x : ℝ} {N : ℕ → ℕ}
     ring
   rw [Function.comp_apply, hexponent, exp_add, exp_log hn']
 
-/-- If `(N(n) - n log n - x n)/n → 0`, then `N(n)/n² → 0`, since
-`N(n)/n² = (N(n)/n - log n - x)/n + log n/n + x/n`. -/
+/-- If $`(N(n) - n \log n - x n)/n \to 0`, then $`N(n)/n^2 \to 0`, since
+$`N(n)/n^2 = (N(n)/n - \log n - x)/n + \log n/n + x/n`. -/
 private theorem tendsto_div_sq {x : ℝ} {N : ℕ → ℕ}
     (hN : Tendsto (fun n : ℕ ↦ ((N n : ℝ) - n * log n - x * n) / n) atTop (𝓝 0)) :
     Tendsto (fun n : ℕ ↦ (N n : ℝ) / n ^ 2) atTop (𝓝 0) := by
@@ -105,8 +110,8 @@ private theorem tendsto_div_sq {x : ℝ} {N : ℕ → ℕ}
   field_simp
   ring
 
-/-- If `(N(n) - n log n - x n)/n → 0`, then for each fixed `k`,
-`C(n, k) (1 - k/n)^(N n) → e^(-k x) / k!`. -/
+/-- If $`(N(n) - n \log n - x n)/n \to 0`, then for each fixed {lean}`k`,
+$`C(n, k) (1 - k/n)^{N n} \to e^{-k x} / k!`. -/
 private theorem tendsto_choose_mul_one_sub_div_pow {x : ℝ} {N : ℕ → ℕ}
     (hN : Tendsto (fun n : ℕ ↦ ((N n : ℝ) - n * log n - x * n) / n) atTop (𝓝 0)) (k : ℕ) :
     Tendsto (fun n : ℕ ↦ (n.choose k : ℝ) * (1 - k / n) ^ N n) atTop
@@ -127,9 +132,9 @@ private theorem tendsto_choose_mul_one_sub_div_pow {x : ℝ} {N : ℕ → ℕ}
   rw [mul_pow]
   linear_combination ((n.choose k : ℝ) * (1 - k / n) ^ N n) * hexp
 
-/-- **The coupon collector's limit** (Erdős–Rényi, formula (2) with `m = 1`). If
-`N(n) = n log n + x n + o(n)`, the probability that `N(n)` balls thrown uniformly into `n` bins
-hit every bin tends to `exp(-e^(-x))`. -/
+/-- *The coupon collector's limit* (Erdős–Rényi, formula (2) with $`m = 1`). If
+$`N(n) = n \log n + x n + o(n)`, the probability that $`N(n)` balls thrown uniformly into $`n` bins
+hit every bin tends to $`\exp(-e^{-x})`. -/
 theorem _root_.Real.tendsto_uniformOn_real_surjective (x : ℝ) {N : ℕ → ℕ}
     (hN : Tendsto (fun n : ℕ ↦ ((N n : ℝ) - n * log n - x * n) / n) atTop (𝓝 0)) :
     Tendsto (fun n : ℕ ↦ (uniformOn (Set.univ : Set (Fin (N n) → Fin n))).real
@@ -162,9 +167,9 @@ theorem _root_.Real.tendsto_uniformOn_real_surjective (x : ℝ) {N : ℕ → ℕ
   exact tsum_eq_sum fun k hk ↦ by
     rw [Nat.choose_eq_zero_of_lt (by simpa using hk), Nat.cast_zero, mul_zero, zero_mul]
 
-/-- **The coupon collector's limit, with bin counts.** If `N(n) = n log n + x n + o(n)`, the
-probability that every one of `n` bins receives at least one of `N(n)` uniformly thrown balls,
-`1 ≤ #{i | ω i = j}` for all `j`, tends to `exp(-e^(-x))`. -/
+/-- *The coupon collector's limit, with bin counts.* If $`N(n) = n \log n + x n + o(n)`, the
+probability that every one of $`n` bins receives at least one of $`N(n)` uniformly thrown balls,
+$`1 \le \#\{i \mid \omega(i) = j\}` for all $`j`, tends to $`\exp(-e^{-x})`. -/
 theorem _root_.Real.tendsto_uniformOn_real_forall_one_le_card (x : ℝ) {N : ℕ → ℕ}
     (hN : Tendsto (fun n : ℕ ↦ ((N n : ℝ) - n * log n - x * n) / n) atTop (𝓝 0)) :
     Tendsto (fun n : ℕ ↦ (uniformOn (Set.univ : Set (Fin (N n) → Fin n))).real

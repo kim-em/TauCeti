@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.PoissonBinomial.StochasticOrder
 public import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Distributions.PoissonBinomial.Count
 
+set_option doc.verso true
+
 /-!
 # Binomial bounds for windows in a Bernoulli sample
 
@@ -18,9 +20,9 @@ with a binomial tail. This avoids comparing the forced success with an ordinary 
 resulting joint probability bound requires no positivity assumption on the probability of the
 specified position, and a union bound applies to overlapping windows as well as disjoint ones.
 
-The application to the large-window term in the failure probability for a good orbit follows
-Levent Alpöge's `Formalism.MainNotions.G.TopChoiceBounds.good_orbit_failure_prob_le`
-in the [published formalization][alpoege].
+The application to the large-window term in the failure probability for a good orbit follows Levent
+Alpöge's lemma bounding the failure probability of a good orbit, from the namespace
+Formalism.MainNotions.G.TopChoiceBounds, in the [published formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -34,8 +36,8 @@ namespace ProbabilityTheory
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {E : ι → Set Ω}
 
 open Classical in
-/-- The probability of at least `k` successes in a window with at most `n` independent trials
-of probability at most `δ` is bounded by the upper tail of `Bin(n, δ)`. -/
+/-- The probability of at least {lean}`k` successes in a window with at most {lean}`n` independent
+trials of probability at most {lean}`δ` is bounded by the upper tail of {lean}`Bin(n, δ)`. -/
 theorem iIndepSet.measureReal_card_filter_ge_le_binomial (hE : iIndepSet E P)
     (s : Finset ι) (hM : ∀ i ∈ s, NullMeasurableSet (E i) P) {δ : unitInterval} {n k : ℕ}
     (hn : s.card ≤ n) (hp : ∀ i ∈ s, P.real (E i) ≤ δ) :
@@ -46,8 +48,8 @@ theorem iIndepSet.measureReal_card_filter_ge_le_binomial (hE : iIndepSet E P)
     (by simpa using hn) (fun i ↦ hp i i.property) k
 
 open Classical in
-/-- Joint probability that `a` is selected and a window has at least `k` selections. The
-forced success costs one from the threshold only if `a` belongs to the window. The trial-count
+/-- Joint probability that {lean}`a` is selected and a window has at least {lean}`k` selections. The
+forced success costs one from the threshold only if {lean}`a` belongs to the window. The trial-count
 bound and the probability cap concern only the other positions. -/
 theorem iIndepSet.measureReal_inter_card_filter_ge_le_binomial (hE : iIndepSet E P)
     (hM : ∀ i, MeasurableSet (E i)) (a : ι) (s : Finset ι) {δ : unitInterval} {n k : ℕ}
@@ -88,9 +90,9 @@ theorem iIndepSet.measureReal_inter_card_filter_ge_le_binomial (hE : iIndepSet E
 
 open Classical in
 /-- With a specified position selected, the joint probability that some window has at least
-`k` successes is bounded by the number of windows times the shifted binomial tail times the
-probability of the specified selection. For a cyclic orbit of length `n'`, index the windows
-by their starting positions to get the factor `n'`. No disjointness of the windows is needed. -/
+{lean}`k` successes is bounded by the number of windows times the shifted binomial tail times the
+probability of the specified selection. For a cyclic orbit of length $`n'`, index the windows
+by their starting positions to get the factor $`n'`. No disjointness of the windows is needed. -/
 theorem iIndepSet.measureReal_inter_exists_card_filter_ge_le_binomial {ν : Type*}
     (hE : iIndepSet E P) (hM : ∀ i, MeasurableSet (E i)) (a : ι) (t : Finset ν)
     (window : ν → Finset ι) {δ : unitInterval} {n k : ℕ}
@@ -116,9 +118,9 @@ theorem iIndepSet.measureReal_inter_exists_card_filter_ge_le_binomial {ν : Type
     _ = _ := by rw [sum_const, nsmul_eq_mul, mul_left_comm, mul_assoc]
 
 open Classical in
-/-- Conditional on `a` being selected, the chance that some window has at least `k` selections
-is at most the number of windows times the binomial tail at `k - 1`. If the conditioning event
-has probability zero, `cond` gives the zero measure and the same bound holds. -/
+/-- Conditional on {lean}`a` being selected, the chance that some window has at least {lean}`k`
+selections is at most the number of windows times the binomial tail at $`k - 1`. If the conditioning
+event has probability zero, {name}`cond` gives the zero measure and the same bound holds. -/
 theorem iIndepSet.cond_measureReal_exists_card_filter_ge_le_binomial {ν : Type*}
     (hE : iIndepSet E P) (hM : ∀ i, MeasurableSet (E i)) (a : ι) (t : Finset ν)
     (window : ν → Finset ι) {δ : unitInterval} {n k : ℕ}

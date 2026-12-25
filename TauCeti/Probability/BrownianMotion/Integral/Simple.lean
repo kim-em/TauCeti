@@ -14,6 +14,9 @@ import TauCeti.Probability.BrownianMotion.Integral.Energy.Basic
 import TauCeti.Probability.BrownianMotion.Martingale
 import TauCeti.Probability.Finance.SimpleStrategy.Approximation
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary values of the completed Brownian integral
@@ -24,14 +27,18 @@ values or be bounded. Both results only require square integrability of the actu
 predictable time-product integrand, so they also cover empty intervals and intervals beyond
 the horizon without moment assumptions on their unused heights.
 
-For any `TauCeti.BrownianIntegrable` integrand, `TauCeti.Probability.SimpleHoldingApprox` and
-`TauCeti.Probability.IsFilteredPreBrownianReal.exists_simpleHoldingApprox` bundle a sequence of
-`TauCeti.ElementaryIntegrand`s on strictly increasing grids starting at zero that approximate the
-integrand in `L²` and in square energy in probability while their elementary gains are true
-martingales converging in `L²(P)` to the terminal `L²` integral `hW.l2Integral T`, and
-`TauCeti.Probability.SimpleHoldingApprox.tendsto_eLpNorm_integral_sub` transfers that `L²(P)`
-convergence to any process agreeing a.e. at each time with `hW.l2Integral T` (such as the martingale
-limit given by `exists_martingale_l2Integral`).
+For any {name}`TauCeti.BrownianIntegrable` integrand,
+{forward}`TauCeti.Probability.SimpleHoldingApprox` and
+{forward}`TauCeti.Probability.IsFilteredPreBrownianReal.exists_simpleHoldingApprox` bundle a
+sequence of {name}`TauCeti.ElementaryIntegrand`s on strictly increasing grids starting at zero that
+approximate the integrand in $`L^2` and in square energy in probability while their elementary gains
+are true martingales converging in $`L^2(P)` to the terminal $`L^2` integral
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral` of $`hW` at time $`T`, and
+{forward}`TauCeti.Probability.SimpleHoldingApprox.tendsto_eLpNorm_integral_sub` transfers that
+$`L^2(P)` convergence to any process agreeing a.e. at each time with
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral` of $`hW` at time $`T` (such as the
+martingale limit given by
+{name (scope := "TauCeti.Probability.BrownianMotion.Integral.Process")}`TauCeti.Probability.IsFilteredPreBrownianReal.exists_martingale_l2Integral`).
 
 These identities connect completion in predictable L² with elementary stochastic integrals.
 They concern terminal L² values and almost-everywhere equality at each fixed observation time,
@@ -39,7 +46,7 @@ not simultaneous equality of arbitrarily chosen representatives.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -56,14 +63,14 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ℝ≥0 mΩ} {W H : ℝ≥0 → Ω → ℝ}
 
 /-- A bundled sequence of bounded elementary integrands on strictly increasing deterministic grids
-starting at zero that approximates a `BrownianIntegrable` integrand `H` on every finite horizon in
-`L²` while its elementary integrals form `L²`-martingales converging at every horizon to
-`hW.l2Integral T`. -/
+starting at zero that approximates a {name}`BrownianIntegrable` integrand {lean}`H` on every finite
+horizon in $`L^2` while its elementary integrals form $`L^2`-martingales converging at every horizon
+to {name}`TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral` of $`hW` at time $`T`. -/
 @[ext]
 structure SimpleHoldingApprox {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ℝ≥0 mΩ) (P : Measure Ω) (W H : ℝ≥0 → Ω → ℝ)
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H) where
-  /-- Elementary integrand at approximation stage `m`. -/
+  /-- Elementary integrand at approximation stage $`m`. -/
   elem : ℕ → ElementaryIntegrand ℱ
   /-- Every approximating grid starts at time zero. -/
   grid_zero : ∀ m, (elem m).grid 0 = 0
@@ -73,12 +80,12 @@ structure SimpleHoldingApprox {Ω : Type*} {mΩ : MeasurableSpace Ω}
   martingale : ∀ m, Martingale ((elem m).integral W) ℱ P
   /-- The elementary integrals are square integrable at every time. -/
   memLp : ∀ m T, MemLp ((elem m).integral W T) 2 P
-  /-- The elementary integrands converge to `H` in `L²((timeMeasure T).prod P)` at every
-  horizon. -/
+  /-- The elementary integrands converge to {lean}`H` in $`L^2` of the product measure of
+  {name}`timeMeasure` $`T` and $`P` at every horizon. -/
   tendsto_holding : ∀ T, Tendsto (fun m ↦ eLpNorm
     (fun p ↦ (elem m).toProcess p.1 p.2 - H p.1 p.2) 2
       ((timeMeasure T).prod P)) atTop (𝓝 0)
-  /-- The elementary integrals converge in `L²(P)` at every horizon to `hW.l2Integral T`. -/
+  /-- The elementary integrals converge in $`L^2(P)` at every horizon to {lean}`hW.l2Integral T`. -/
   tendsto_l2Integral : ∀ T, Tendsto (fun m ↦ (memLp m T).toLp
     ((elem m).integral W T)) atTop
     (𝓝 (hW.l2Integral T ((hH.memLp_predictableMeasure T).toLp (Function.uncurry H))))
@@ -93,14 +100,14 @@ variable {hW : IsFilteredPreBrownianReal ℱ W P} {hH : BrownianIntegrable ℱ P
 theorem dates_zero (m : ℕ) : (h.elem m).dates 0 = 0 := by
   simpa [(h.elem m).dates_of_le (Nat.zero_le _)] using h.grid_zero m
 
-/-- Every canonical approximating grid is strictly increasing on `Iic (h.elem m).n`. -/
+/-- Every canonical approximating grid is strictly increasing on {lean}`Iic (h.elem m).n`. -/
 theorem strictMonoOn_dates (m : ℕ) : StrictMonoOn (h.elem m).dates (Iic (h.elem m).n) := by
   intro i hi j hj hij
   rw [(h.elem m).dates_of_le hi, (h.elem m).dates_of_le hj]
   exact h.strictMono_grid m hij
 
-/-- The approximating simple holdings converge to `H` in square energy in probability on
-`[0, T]`. -/
+/-- The approximating simple holdings converge to {lean}`H` in square energy in probability on
+$`[0, T]`. -/
 theorem tendsto_energy (T : ℝ≥0) (ε : ℝ≥0∞) (hε : 0 < ε) :
     Tendsto (fun m ↦ P {ω | ε ≤ ∫⁻ s,
       ‖(h.elem m).toProcess s ω - H s ω‖ₑ ^ 2 ∂timeMeasure T})
@@ -110,16 +117,16 @@ theorem tendsto_energy (T : ℝ≥0) (ε : ℝ≥0∞) (hε : 0 < ε) :
     (fun m ↦ (h.elem m).isStronglyPredictable)
     (fun _ ↦ hH.isStronglyPredictable) (h.tendsto_holding T) hε
 
-/-- The elementary gains of the approximating simple holdings converge in probability at horizon `T`
-to `hW.l2Integral T`. -/
+/-- The elementary gains of the approximating simple holdings converge in probability at horizon
+{lean}`T` to {lean}`hW.l2Integral T`. -/
 theorem tendstoInMeasure_l2Integral (T : ℝ≥0) :
     TendstoInMeasure P (fun m ↦ (h.elem m).integral W T) atTop
       (hW.l2Integral T ((hH.memLp_predictableMeasure T).toLp (Function.uncurry H))) :=
   (MeasureTheory.tendstoInMeasure_of_tendsto_Lp (h.tendsto_l2Integral T)).congr_left
     fun m ↦ (h.memLp m T).coeFn_toLp
 
-/-- For any process `Z` agreeing almost surely at time `t` with `hW.l2Integral t`, the
-approximating elementary integrals converge in `L²(P)` to `Z t`. -/
+/-- For any process {lean}`Z` agreeing almost surely at time {lean}`t` with {lean}`hW.l2Integral t`,
+the approximating elementary integrals converge in $`L^2(P)` to {lean}`Z t`. -/
 theorem tendsto_eLpNorm_integral_sub {Z : ℝ≥0 → Ω → ℝ} {t : ℝ≥0}
     (hZeq : Z t =ᵐ[P] hW.l2Integral t ((hH.memLp_predictableMeasure t).toLp (Function.uncurry H))) :
     Tendsto (fun m ↦ eLpNorm ((h.elem m).integral W t - Z t) 2 P) atTop (𝓝 0) := by
@@ -223,7 +230,7 @@ theorem coeFn_l2Integral_indicator_Ioc (hW : IsFilteredPreBrownianReal ℱ W P)
 
 /-- The completed integral of a simple holding is its finite-grid gains at the observation
 time. Only the actual predictable integrand must be square integrable. The grid may have
-repeated dates, need not start at zero, and may extend past `T`. -/
+repeated dates, need not start at zero, and may extend past {lean}`T`. -/
 theorem coeFn_l2Integral_simpleHolding (hW : IsFilteredPreBrownianReal ℱ W P)
     {τ : ℕ → ℝ≥0} {n : ℕ} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Iic n))
@@ -271,7 +278,7 @@ theorem coeFn_l2Integral_simpleHolding (hW : IsFilteredPreBrownianReal ℱ W P)
   · have hTj : T ≤ τ j := (not_le.mp ht).le
     simp [min_eq_right hTj, min_eq_right (hTj.trans hle), max_eq_left hTj]
 
-/-- `Lp` form of `coeFn_l2Integral_simpleHolding`. -/
+/-- {name}`Lp` form of {name}`coeFn_l2Integral_simpleHolding`. -/
 theorem l2Integral_simpleHolding (hW : IsFilteredPreBrownianReal ℱ W P)
     {τ : ℕ → ℝ≥0} {n : ℕ} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Iic n))
@@ -283,9 +290,10 @@ theorem l2Integral_simpleHolding (hW : IsFilteredPreBrownianReal ℱ W P)
       hg.toLp (Finance.simpleGains τ n a W T) :=
   Lp.ext ((hW.coeFn_l2Integral_simpleHolding hτ ha T hH).trans hg.coeFn_toLp.symm)
 
-/-- Every `BrownianIntegrable` integrand admits a `SimpleHoldingApprox` sequence of bounded
-elementary integrands on strictly increasing grids starting at zero whose elementary integrals are
-martingales converging in `L²(P)` at every horizon to `hW.l2Integral T`. -/
+/-- Every {name}`BrownianIntegrable` integrand admits a {name}`SimpleHoldingApprox` sequence of
+bounded elementary integrands on strictly increasing grids starting at zero whose elementary
+integrals are martingales converging in $`L^2(P)` at every horizon to
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral` of $`hW` at time $`T`. -/
 theorem exists_simpleHoldingApprox
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H) :
     Nonempty (SimpleHoldingApprox ℱ P W H hW hH) := by

@@ -19,29 +19,40 @@ import TauCeti.Probability.Distributions.Levy.Cdf
 import TauCeti.Probability.Distributions.Levy.Transforms
 import TauCeti.Probability.Process.HittingTime
 import TauCeti.Probability.Process.HittingTime.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional Brownian level-hitting times and Laplace transforms
 
 This file establishes open/closed half-line hit equivalence, level recurrence, finite exit from
 proper subsets, and explicit hitting-time distributions and Laplace transforms directly on native
-`ProbabilityTheory.IsBrownianReal` (unwrapping finite hitting times via `WithTop.untopA` without
-filtration or completeness hypotheses). For `B` a real Brownian motion, `x : ℝ`, and
-`τ_a := (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) {a} 0)`:
-* `ProbabilityTheory.IsBrownianReal.hittingAfter_Ioi_ae_eq_Ici` and `hittingAfter_Iio_ae_eq_Iic`
+{name}`ProbabilityTheory.IsBrownianReal` (unwrapping finite hitting times via {name}`WithTop.untopA`
+without filtration or completeness hypotheses). For $`B` a real Brownian motion, $`x : \mathbb{R}`,
+and $`\tau_a := \omega \mapsto \operatorname{hittingAfter}(t \mapsto x + B(t, \omega), \{a\}, 0)`:
+* {forward}`ProbabilityTheory.IsBrownianReal.hittingAfter_Ioi_ae_eq_Ici` and
+  {forward (full := ProbabilityTheory.IsBrownianReal.hittingAfter_Iio_ae_eq_Iic)}`hittingAfter_Iio_ae_eq_Iic`
   identify open and closed half-line hitting times almost surely.
-* `ProbabilityTheory.IsBrownianReal.measure_hittingAfter_singleton_le` gives
-  `P {ω | τ_a ω ≤ t} = 2 * P {ω | |a - x| ≤ B t ω}` for `x ≠ a`, while
-  `measureReal_hittingAfter_singleton_le` gives `erfc (|a - x| / √(2 * t))` for all `x, a : ℝ` and
-  `t ≠ 0`; this yields `τ_a ω ≠ ⊤` a.s. (`ae_hittingAfter_singleton_ne_top`) and finite exit from
-  any `A ≠ univ` (`ae_hittingAfter_compl_ne_top`).
-* `ProbabilityTheory.IsBrownianReal.hasLaw_hittingAfter_singleton` establishes the Lévy law
-  `levyMeasure 0 ((a - x) ^ 2)` for `x ≠ a` (`Measure.dirac 0` at `x = a` via
-  `hasLaw_hittingAfter_singleton_self`), and `integral_exp_neg_mul_hittingAfter_singleton` proves
-  the Laplace transform `exp (-√(2 * θ) * |a - x|)` for `θ ≥ 0`.
+* {forward}`ProbabilityTheory.IsBrownianReal.measure_hittingAfter_singleton_le` gives
+  $`P\{\omega \mid \tau_a(\omega) \le t\} = 2 \cdot P\{\omega \mid |a - x| \le B(t, \omega)\}` for
+  $`x \ne a`, while
+  {forward (full := ProbabilityTheory.IsBrownianReal.measureReal_hittingAfter_singleton_le)}`measureReal_hittingAfter_singleton_le`
+  gives $`\operatorname{erfc}(|a - x| / \sqrt{2 \cdot t})` for all $`x, a : \mathbb{R}` and
+  $`t \ne 0`; this yields $`\tau_a \omega \ne \top` a.s.
+  ({forward (full := ProbabilityTheory.IsBrownianReal.ae_hittingAfter_singleton_ne_top)}`ae_hittingAfter_singleton_ne_top`)
+  and finite exit from any $`A \ne \operatorname{univ}`
+  ({forward (full := ProbabilityTheory.IsBrownianReal.ae_hittingAfter_compl_ne_top)}`ae_hittingAfter_compl_ne_top`).
+* {forward}`ProbabilityTheory.IsBrownianReal.hasLaw_hittingAfter_singleton` establishes the Lévy law
+  {forward_lean (ns := TauCeti.Probability)}`levyMeasure 0 ((a - x) ^ 2)` for $`x \ne a`
+  ({lean}`MeasureTheory.Measure.dirac (0 : ℝ)` at $`x = a` via
+  {forward (full := ProbabilityTheory.IsBrownianReal.hasLaw_hittingAfter_singleton_self)}`hasLaw_hittingAfter_singleton_self`),
+  and
+  {forward (full := ProbabilityTheory.IsBrownianReal.integral_exp_neg_mul_hittingAfter_singleton)}`integral_exp_neg_mul_hittingAfter_singleton`
+  proves the Laplace transform $`\exp (-\sqrt{2 \cdot \theta} \cdot |a - x|)` for $`\theta \ge 0`.
 
 ## References
-* Ioannis Karatzas and Steven E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., §2.8.
+* Ioannis Karatzas and Steven E. Shreve, _Brownian Motion and Stochastic Calculus_, 2nd ed., §2.8.
 -/
 
 public section
@@ -93,22 +104,22 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- First entrance of a real Brownian motion from any starting time `u` into any closed set is
+/-- First entrance of a real Brownian motion from any starting time {lean}`u` into any closed set is
 almost-everywhere measurable, without assuming completeness of the ambient measurable space. -/
 theorem aemeasurable_hittingAfter_of_isClosed (hB : IsBrownianReal B P) {s : Set ℝ}
     (hs : IsClosed s) (u : ℝ≥0) : AEMeasurable (fun ω ↦ Function.hittingAfter (B · ω) s u) P :=
   MeasureTheory.aemeasurable_hittingAfter_of_isClosed
     (fun t ↦ (hB.integrable_eval t).aestronglyMeasurable) hB.cont hs u
 
-/-- First entrance of a real Brownian motion from any starting time `u` into any open set is
+/-- First entrance of a real Brownian motion from any starting time {lean}`u` into any open set is
 almost-everywhere measurable, without assuming completeness of the ambient measurable space. -/
 theorem aemeasurable_hittingAfter_of_isOpen (hB : IsBrownianReal B P) {s : Set ℝ} (hs : IsOpen s)
     (u : ℝ≥0) : AEMeasurable (fun ω ↦ Function.hittingAfter (B · ω) s u) P :=
   MeasureTheory.aemeasurable_hittingAfter_of_isOpen
     (fun t ↦ (hB.integrable_eval t).aemeasurable) hB.cont hs u
 
-/-- **Immediate upward level crossing**: for every real threshold `a`, a real Brownian motion
-enters `(a, ∞)` at the same time it enters `[a, ∞)` almost surely. -/
+/-- *Immediate upward level crossing*: for every real threshold {lean}`a`, a real Brownian motion
+enters $`(a, \infty)` at the same time it enters $`[a, \infty)` almost surely. -/
 theorem hittingAfter_Ioi_ae_eq_Ici (hB : IsBrownianReal B P) (a : ℝ) :
     (fun ω ↦ Function.hittingAfter (B · ω) (Ioi a) 0) =ᵐ[P]
       fun ω ↦ Function.hittingAfter (B · ω) (Ici a) 0 := by
@@ -124,22 +135,25 @@ theorem hittingAfter_Ioi_ae_eq_Ici (hB : IsBrownianReal B P) (a : ℝ) :
       (le_antisymm (Function.hittingAfter_le_of_mem le_rfl (by simp [hW0 ω])) bot_le).symm
   · exact hittingAfter_Ioi_ae_eq_Ici_of_pos hW hWm hWc ha
 
-/-- **Immediate downward level crossing**: for every real threshold `a`, a real Brownian motion
-enters `(-∞, a)` at the same time it enters `(-∞, a]` almost surely. -/
+/-- *Immediate downward level crossing*: for every real threshold {lean}`a`, a real Brownian motion
+enters $`(-\infty, a)` at the same time it enters $`(-\infty, a]` almost surely. -/
 theorem hittingAfter_Iio_ae_eq_Iic (hB : IsBrownianReal B P) (a : ℝ) :
     (fun ω ↦ Function.hittingAfter (B · ω) (Iio a) 0) =ᵐ[P]
       fun ω ↦ Function.hittingAfter (B · ω) (Iic a) 0 := by
   simpa only [hittingAfter_neg, Set.neg_preimage, Set.neg_Ioi, Set.neg_Ici, neg_neg] using
     hB.neg.hittingAfter_Ioi_ae_eq_Ici (-a)
 
-/-- When the Brownian path starts at `x`, its hitting time of `{x}` is almost surely `0`. -/
+/-- When the Brownian path starts at {lean}`x`, its hitting time of {lean}`({x} : Set ℝ)` is almost
+surely $`0`. -/
 theorem hittingAfter_singleton_self_ae_eq_zero (hB : IsBrownianReal B P) (x : ℝ) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) {x} 0) =ᵐ[P] 0 := by
   obtain ⟨W, _, _, hW0, _, hWB⟩ := hB.exists_stronglyMeasurable_continuous_indist
   exact ((hWB.symm.fun_comp (x + ·)).hittingAfter_ae_eq {x} 0).trans (.of_forall fun ω ↦
     le_antisymm (Function.hittingAfter_le_of_mem le_rfl (by simp [hW0 ω])) bot_le)
 
-/-- For `x ≤ a`, the hitting time of `{a}` by `x + B` agrees almost surely with `[a, ∞)`. -/
+/-- For $`x \le a`, the hitting time of {lean}`({a} : Set ℝ)` by $`x + B` agrees almost surely with
+$`[a, \infty)`.
+-/
 theorem hittingAfter_singleton_ae_eq_Ici (hB : IsBrownianReal B P) {x a : ℝ} (hxa : x ≤ a) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) {a} 0) =ᵐ[P]
       (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Ici a) 0) := by
@@ -149,7 +163,9 @@ theorem hittingAfter_singleton_ae_eq_Ici (hB : IsBrownianReal B P) {x a : ℝ} (
   exact ((hWB.symm.fun_comp (x + ·)).hittingAfter_ae_eq {a} 0).trans
     (hW_eq ▸ (hWB.fun_comp (x + ·)).hittingAfter_ae_eq (Ici a) 0)
 
-/-- For `a ≤ x`, the hitting time of `{a}` by `x + B` agrees almost surely with `(-∞, a]`. -/
+/-- For $`a \le x`, the hitting time of {lean}`({a} : Set ℝ)` by $`x + B` agrees almost surely with
+$`(-\infty, a]`.
+-/
 theorem hittingAfter_singleton_ae_eq_Iic (hB : IsBrownianReal B P) {x a : ℝ} (hax : a ≤ x) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) {a} 0) =ᵐ[P]
       (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Iic a) 0) := by
@@ -174,9 +190,9 @@ private theorem measure_hittingAfter_singleton_le_of_lt (hB : IsBrownianReal B P
     measure_congr (s := {ω | a - x ≤ W t ω}) (t := {ω | |a - x| ≤ B t ω}) (eventuallyEqSet_iff.mpr
       ((hWB.ae_eq_eval t).mono fun _ hω ↦ by simp only [mem_ofPred_eq, hω, abs_of_pos hsub]))]
 
-/-- **Reflection formula for the Brownian level-hitting time**: for `x ≠ a` and `t ≥ 0`
-(including `t = 0`, where both sides vanish), the probability that `x + B` hits `a` by time `t`
-equals `2 * P {ω | |a - x| ≤ B t ω}`. -/
+/-- *Reflection formula for the Brownian level-hitting time*: for $`x \ne a` and $`t \ge 0`
+(including $`t = 0`, where both sides vanish), the probability that $`x + B` hits {lean}`a` by time
+{lean}`t` equals {lean}`2 * P {ω | |a - x| ≤ B t ω}`. -/
 theorem measure_hittingAfter_singleton_le (hB : IsBrownianReal B P) {x a : ℝ} (hx : x ≠ a)
     (t : ℝ≥0) : P {ω | Function.hittingAfter (fun s ↦ x + B s ω) {a} 0 ≤ t} =
       2 * P {ω | |a - x| ≤ B t ω} := by
@@ -192,7 +208,7 @@ theorem measure_hittingAfter_singleton_le (hB : IsBrownianReal B P) {x a : ℝ} 
         measurableSet_Ici).symm] at hneg
 
 /-- Real-valued complementary-error-function formula for the Brownian level-hitting cumulative
-distribution function at positive time `t ≠ 0` for all `x, a : ℝ`. -/
+distribution function at positive time $`t \ne 0` for all $`x, a : \mathbb{R}`. -/
 theorem measureReal_hittingAfter_singleton_le (hB : IsBrownianReal B P) (x a : ℝ) {t : ℝ≥0}
     (ht : t ≠ 0) : P.real {ω | Function.hittingAfter (fun s ↦ x + B s ω) {a} 0 ≤ t} =
       TauCeti.Real.erfc (|a - x| / √(2 * (t : ℝ))) := by
@@ -208,8 +224,8 @@ theorem measureReal_hittingAfter_singleton_le (hB : IsBrownianReal B P) (x a : �
       ENNReal.toReal_mul, ENNReal.toReal_ofNat, ← measureReal_def,
       measureReal_Ioi_gaussianReal 0 ht |a - x|, sub_zero]; ring
 
-/-- **One-dimensional Brownian recurrence of levels**: starting from any `x : ℝ`, the path
-`t ↦ x + B t ω` hits every real level `a` in finite time almost surely. -/
+/-- *One-dimensional Brownian recurrence of levels*: starting from any $`x : \mathbb{R}`, the path
+$`t \mapsto x + B t \omega` hits every real level {lean}`a` in finite time almost surely. -/
 theorem ae_hittingAfter_singleton_ne_top (hB : IsBrownianReal B P) (x a : ℝ) :
     ∀ᵐ ω ∂P, Function.hittingAfter (fun t ↦ x + B t ω) {a} 0 ≠ ⊤ := by
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
@@ -232,16 +248,17 @@ theorem ae_hittingAfter_singleton_ne_top (hB : IsBrownianReal B P) (x a : ℝ) :
   rw [ae_iff]; simp only [Classical.not_not]
   exact ((ENNReal.toReal_eq_zero_iff _).mp hreal).resolve_right (measure_ne_top P _)
 
-/-- Starting from any `x : ℝ`, a one-dimensional Brownian path exits every proper subset `A ≠ univ`
-(i.e. hits `Aᶜ`) in finite time almost surely. -/
+/-- Starting from any $`x : \mathbb{R}`, a one-dimensional Brownian path exits every proper subset
+{lean}`A ≠ univ` (i.e. hits $`A^c`) in finite time almost surely. -/
 theorem ae_hittingAfter_compl_ne_top (hB : IsBrownianReal B P) (x : ℝ) {A : Set ℝ} (hA : A ≠ univ) :
     ∀ᵐ ω ∂P, Function.hittingAfter (fun t ↦ x + B t ω) Aᶜ 0 ≠ ⊤ :=
   let ⟨y, hy⟩ := nonempty_compl.mpr hA
   (hB.ae_hittingAfter_singleton_ne_top x y).mono fun _ hω ↦
     ne_top_of_le_ne_top hω (Function.hittingAfter_set_antitone _ 0 (singleton_subset_iff.mpr hy))
 
-/-- When `x ≠ a`, the level-hitting time `(Function.hittingAfter (fun t ↦ x + B t ω) {a} 0).untopA`
-of `x + B` has the Lévy law `levyMeasure 0 ((a - x) ^ 2)`. -/
+/-- When $`x \ne a`, the level-hitting time
+{lean}`fun ω ↦ (Function.hittingAfter (fun t ↦ x + B t ω) {a} 0).untopA` of $`x + B` has the Lévy
+law {lean}`levyMeasure 0 ((a - x) ^ 2)`. -/
 theorem hasLaw_hittingAfter_singleton (hB : IsBrownianReal B P) {x a : ℝ} (hx : x ≠ a) :
     HasLaw (fun ω ↦ ((Function.hittingAfter (fun t ↦ x + B t ω) {a} 0).untopA : ℝ))
       (levyMeasure 0 ((a - x) ^ 2)) P := by
@@ -278,16 +295,18 @@ theorem hasLaw_hittingAfter_singleton (hB : IsBrownianReal B P) {x a : ℝ} (hx 
       hB.measureReal_hittingAfter_singleton_le x a fun h0 ↦ hu (by simp [h0])]
     congr 1; rw [sub_zero, Real.sqrt_div (sq_nonneg _), Real.sqrt_sq_eq_abs]
 
-/-- At `a = x`, the level-hitting time `(Function.hittingAfter (fun t ↦ x + B t ω) {x} 0).untopA`
-has law `Measure.dirac 0`. -/
+/-- At $`a = x`, the level-hitting time
+{lean}`fun ω ↦ (Function.hittingAfter (fun t ↦ x + B t ω) {x} 0).untopA` has law
+{lean}`Measure.dirac 0`. -/
 theorem hasLaw_hittingAfter_singleton_self (hB : IsBrownianReal B P) (x : ℝ) :
     HasLaw (fun ω ↦ ((Function.hittingAfter (fun t ↦ x + B t ω) {x} 0).untopA : ℝ))
       (Measure.dirac 0) P :=
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
   hasLaw_dirac_of_ae_eq ((hB.hittingAfter_singleton_self_ae_eq_zero x).mono fun _ hω ↦ by simp [hω])
 
-/-- **Laplace transform of the Brownian level-hitting time**: for all `x, a : ℝ` and `θ ≥ 0`
-(including `θ = 0` and `x = a`), `∫ ω, exp (-θ * (τ_a ω).untopA) ∂P = exp (-√(2 * θ) * |a - x|)`.
+/-- *Laplace transform of the Brownian level-hitting time*: for all $`x, a : \mathbb{R}` and
+$`\theta \ge 0` (including $`\theta = 0` and $`x = a`),
+$`\int \exp(-\theta \cdot \operatorname{untopA}(\tau_a(\omega))) \, dP(\omega) = \exp(-\sqrt{2 \cdot \theta} \cdot |a - x|)`.
 -/
 theorem integral_exp_neg_mul_hittingAfter_singleton (hB : IsBrownianReal B P) (x a : ℝ) {θ : ℝ}
     (hθ : 0 ≤ θ) :

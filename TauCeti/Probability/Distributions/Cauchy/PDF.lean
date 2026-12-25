@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Cauchy
+
+set_option doc.verso true
 /-!
 # Density API for the Cauchy distribution
 
-This file connects nondegenerate Cauchy laws to `HasPDF` and identifies `pdf` and the
-Radon--Nikodym derivative at every scale, including the singular zero-scale boundary.
+This file connects nondegenerate Cauchy laws to {name}`MeasureTheory.HasPDF` and identifies
+{name}`MeasureTheory.pdf` and the Radon--Nikodym derivative at every scale, including the singular
+zero-scale boundary.
 -/
 public section
 noncomputable section
@@ -21,17 +24,17 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 /-- A variable with a nondegenerate Cauchy law has a density.
 
-`γ ≠ 0` is required. The zero-scale law is `Measure.dirac x₀`, which is singular with respect to
-`volume`. -/
+$`\gamma \ne 0` is required. The zero-scale law is {lean}`Measure.dirac x₀`, which is singular with
+respect to {name}`volume`. -/
 theorem hasPDF_of_hasLaw_cauchyMeasure {x₀ : ℝ} {γ : ℝ≥0} (hγ : γ ≠ 0)
     (hX : HasLaw X (cauchyMeasure x₀ γ) P) : HasPDF X P :=
   HasLaw.hasPDF (by rwa [cauchyMeasure_of_scale_ne_zero _ hγ] at hX)
     (measurable_cauchyPDF x₀ γ).aemeasurable
-/-- The Radon--Nikodym derivative of a Cauchy law is `cauchyPDF`, at **every** scale.
+/-- The Radon--Nikodym derivative of a Cauchy law is {name}`cauchyPDF`, at *every* scale.
 
-No nondegeneracy hypothesis is needed. At zero scale the law is `Measure.dirac x₀`, singular with
-respect to `volume`, so the derivative vanishes almost everywhere, and `cauchyPDF x₀ 0` vanishes
-too. -/
+No nondegeneracy hypothesis is needed. At zero scale the law is {lean}`Measure.dirac x₀`, singular
+with respect to {name}`volume`, so the derivative vanishes almost everywhere, and
+{lean}`cauchyPDF x₀ 0` vanishes too. -/
 theorem rnDeriv_cauchyMeasure (x₀ : ℝ) (γ : ℝ≥0) :
     (cauchyMeasure x₀ γ).rnDeriv volume =ᵐ[volume] cauchyPDF x₀ γ := by
   by_cases hγ : γ = 0
@@ -41,12 +44,12 @@ theorem rnDeriv_cauchyMeasure (x₀ : ℝ) (γ : ℝ≥0) :
       Measure.AbsolutelyContinuous.rfl
   · rw [cauchyMeasure_of_scale_ne_zero _ hγ]
     exact Measure.rnDeriv_withDensity volume (measurable_cauchyPDF x₀ γ)
-/-- **The singular boundary.** At zero scale the Cauchy law is `Measure.dirac x₀`, so its
-Radon--Nikodym derivative with respect to `volume` vanishes almost everywhere. -/
+/-- *The singular boundary.* At zero scale the Cauchy law is {lean}`Measure.dirac x₀`, so its
+Radon--Nikodym derivative with respect to {name}`volume` vanishes almost everywhere. -/
 theorem rnDeriv_cauchyMeasure_zero_scale (x₀ : ℝ) :
     (cauchyMeasure x₀ 0).rnDeriv volume =ᵐ[volume] 0 := by
   simp
-/-- The density of a Cauchy law is `cauchyPDF`, at **every** scale. -/
+/-- The density of a Cauchy law is {name}`cauchyPDF`, at *every* scale. -/
 theorem pdf_eq_cauchyPDF_of_hasLaw_cauchyMeasure {x₀ : ℝ} {γ : ℝ≥0}
     (hX : HasLaw X (cauchyMeasure x₀ γ) P) : pdf X P =ᵐ[volume] cauchyPDF x₀ γ := by
   rw [pdf_def, hX.map_eq]

@@ -9,11 +9,13 @@ public import TauCeti.Probability.Distributions.Beta.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of beta laws
 
-The beta law varies jointly weakly continuously with its two positive shape parameters.
-The statement uses `ProbabilityMeasure ℝ`, with its topology of weak convergence.
+The beta law varies jointly weakly continuously with its two positive shape parameters. The
+statement uses {lean}`MeasureTheory.ProbabilityMeasure ℝ`, with its topology of weak convergence.
 
 The densities can be unbounded at either endpoint. Locally in parameter space, the beta
 kernel is bounded by the integrable kernel with both shapes halved. Dominated convergence
@@ -22,7 +24,7 @@ continuity of the laws.
 
 The proof uses Mathlib's bounded-continuous-test-function characterization of weak
 convergence and Tau Ceti's real beta integral. For the classical beta density, see
-Johnson, Kotz, and Balakrishnan, *Continuous Univariate Distributions*, volume 2, Chapter 25.
+Johnson, Kotz, and Balakrishnan, _Continuous Univariate Distributions_, volume 2, Chapter 25.
 -/
 
 public section

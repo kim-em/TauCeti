@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Calculus.Taylor.Parameter
 import TauCeti.Analysis.Normed.Group.UniformContinuity
 public import TauCeti.Probability.BrownianMotion.QuadraticVariation.Basic
 
+set_option doc.verso true
+
 /-!
 # Spatial Taylor remainders along Brownian partitions with varying parameters
 
@@ -23,7 +25,7 @@ time-dependent Itô formula, not identification of its stochastic or time integr
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 

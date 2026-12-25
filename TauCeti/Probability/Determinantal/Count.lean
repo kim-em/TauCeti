@@ -10,6 +10,8 @@ public import TauCeti.Probability.PointProcess.ParticleCount
 import TauCeti.Algebra.BigOperators.Group.Finset.Indicator
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+
 /-!
 # Count laws and gap probabilities of finite determinantal ensembles
 
@@ -27,7 +29,7 @@ integrability and orthonormality of the generating family.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §§3.2 and 4.2.
 -/
 
@@ -106,7 +108,7 @@ private theorem integrable_mul_prod_mulIndicator_mul {κ : Type*} [Fintype κ]
     ((hφ i).integrable_mul (hφ j).star).prod_mulIndicator_const_smul
       univ (fun k _ ↦ hB k) z
 
-/-- The joint count generating function is integrable for every real or complex vector `z`,
+/-- The joint count generating function is integrable for every real or complex vector {lean}`z`,
 since a finite ensemble has bounded counts. Orthonormality is not needed. -/
 theorem integrable_prod_pow_determinantalCountLaw {κ : Type*} [Fintype κ]
     (hφ : ∀ i, MemLp (φ i) 2 μ) {B : κ → Set E} (hB : ∀ k, NullMeasurableSet (B k) μ)
@@ -117,9 +119,9 @@ theorem integrable_prod_pow_determinantalCountLaw {κ : Type*} [Fintype κ]
   exact integrable_prod_determinantalEnsemble (fun i ↦ (hφ i).aemeasurable)
     (integrable_mul_prod_mulIndicator_mul hφ hB z)
 
-/-- **The joint count generating function**, with overlapping windows allowed. The weight
+/-- *The joint count generating function*, with overlapping windows allowed. The weight
 inside each Gram entry is the product of the one-window factors. The formula holds at every
-real or complex vector `z`, since a finite ensemble has bounded counts. -/
+real or complex vector {lean}`z`, since a finite ensemble has bounded counts. -/
 theorem integral_prod_pow_determinantalCountLaw {κ : Type*} [Fintype κ]
     (hφ : ∀ i, MemLp (φ i) 2 μ) {B : κ → Set E} (hB : ∀ k, NullMeasurableSet (B k) μ)
     (z : κ → 𝕜) :
@@ -131,9 +133,9 @@ theorem integral_prod_pow_determinantalCountLaw {κ : Type*} [Fintype κ]
   exact integral_prod_determinantalEnsemble (fun i ↦ (hφ i).aemeasurable)
     (integrable_mul_prod_mulIndicator_mul hφ hB z)
 
-/-- **The determinantal joint count formula on almost everywhere disjoint windows.** The
-generating matrix is `I + ∑ₖ (zₖ - 1) G_{Bₖ}`. Disjointness is used only for this linear form;
-the general formula also applies to overlapping windows. -/
+/-- *The determinantal joint count formula on almost everywhere disjoint windows.* The generating
+matrix is $`I + \sum_k (z_k - 1) G_{B_k}`. Disjointness is used only for this linear form; the
+general formula also applies to overlapping windows. -/
 theorem integral_prod_pow_determinantalCountLaw_of_pairwise_aedisjoint {κ : Type*}
     [Fintype κ] (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
@@ -168,8 +170,8 @@ theorem integral_prod_pow_determinantalCountLaw_of_pairwise_aedisjoint {κ : Typ
   simp_rw [integral_const_mul, integral_indicator (ht _), ← setIntegral_congr_set (hBt _)]
   simp [Matrix.add_apply, Matrix.one_apply, Matrix.sum_apply]
 
-/-- Orthonormality turns the count generating function into `det (I + (z - 1) G_B)`,
-where `G_B` is the matrix of pairwise integrals over the window. -/
+/-- Orthonormality turns the count generating function into $`\det (I + (z - 1) G_B)`,
+where $`G_B` is the matrix of pairwise integrals over the window. -/
 theorem integral_pow_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {B : Set E} (hB : NullMeasurableSet B μ) (z : 𝕜) :
@@ -181,7 +183,7 @@ theorem integral_pow_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ
   rw [integral_determinantalCountLaw fun _ ↦ hB] at h
   simpa only [Fintype.prod_unique, Fintype.sum_unique] using h
 
-/-- The count generating function of one window is integrable for every real or complex `z`.
+/-- The count generating function of one window is integrable for every real or complex {lean}`z`.
 Orthonormality is not needed. -/
 theorem integrable_pow_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     {B : Set E} (hB : NullMeasurableSet B μ) (z : 𝕜) :
@@ -191,7 +193,7 @@ theorem integrable_pow_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (
   rw [integrable_determinantalCountLaw_iff fun _ ↦ hB] at h
   simpa only [Fintype.prod_unique] using h
 
-/-- **The gap formula**: no particle lies in `B` with probability `det (I - G_B)`.
+/-- *The gap formula*: no particle lies in {lean}`B` with probability $`\det (I - G_B)`.
 The result uses the real part only to express the probability as a real number; the
 determinant itself equals that real probability. -/
 theorem measureReal_determinantalEnsemble_particleCount_eq_zero (hφ : ∀ i, MemLp (φ i) 2 μ)

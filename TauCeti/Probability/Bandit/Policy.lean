@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Probability.Kernel.IonescuTulcea.Traj
 public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bandit policies and the law of their interaction with an environment
 
-A bandit learner chooses, in each round `t : ℕ`, an arm in a measurable space `ι` and then
-observes a real reward. A trajectory is `ω : ℕ → ι × ℝ`, with arm `(ω t).1` and reward
-`(ω t).2` in round `t`; the history through round `n` is `Preorder.frestrictLe n ω`.
+A bandit learner chooses, in each round $`t : \mathbb{N}`, an arm in a measurable space $`\iota` and
+then observes a real reward. A trajectory is $`\omega : \mathbb{N} \to \iota \times \mathbb{R}`,
+with arm $`(\omega(t))_1` and reward $`(\omega(t))_2` in round $`t`; the history through round $`n`
+is $`\operatorname{frestrictLe}(n, \omega)`.
 
-* `TauCeti.Bandit.Policy ι` is a history-dependent randomized policy: the law `first` of the arm
-  of round `0` and Markov kernels `next n` choosing the arm of round `n + 1` from the history
-  through round `n`.
-* An environment is a sequence `ρ : ℕ → Kernel ι ℝ` of Markov kernels: the reward of round `t` is
-  drawn from `ρ t` at the arm played.
-* `TauCeti.Bandit.envLaw ρ π` is the law on trajectories of the interaction of `π` with `ρ`,
-  built by Mathlib's Ionescu–Tulcea construction `ProbabilityTheory.Kernel.trajMeasure` from the
-  joint step `TauCeti.Bandit.envStep ρ π n`, which draws the next arm from the policy and then
-  its reward from the environment.
-* `TauCeti.Bandit.lintegral_envLaw_reward` averages over the current reward with the history
-  and selected arm fixed.
-* `TauCeti.Bandit.lintegral_prod_range_envLaw_le_one` bounds the expectation of a product of
-  nonnegative factors whose averages over the current reward are at most one.
-* `TauCeti.Bandit.Policy.PlaysIn π S` says that the policy chooses, at every history, an arm in
-  the prescribed set `S t ω`. When `ι` is countable with measurable singletons, under it the arm
-  of every round lies in its set almost surely (`TauCeti.Bandit.ae_forall_mem_of_playsIn`).
+* {forward}`TauCeti.Bandit.Policy` ι is a history-dependent randomized policy: the law
+  {forward (full := TauCeti.Bandit.Policy.first)}`first` of the arm of round $`0` and Markov kernels
+  $`\operatorname{next}(n)` choosing the arm of round $`n + 1` from the history through round $`n`.
+* An environment is a sequence $`\rho : \mathbb{N} \to \operatorname{Kernel}(\iota, \mathbb{R})` of
+  Markov kernels: the reward of round $`t` is drawn from $`\rho t` at the arm played.
+* {forward}`TauCeti.Bandit.envLaw` ρ π is the law on trajectories of the interaction of $`\pi` with
+  $`\rho`, built by Mathlib's Ionescu–Tulcea construction
+  {name}`ProbabilityTheory.Kernel.trajMeasure` from the joint step {forward}`TauCeti.Bandit.envStep`
+  ρ π n, which draws the next arm from the policy and then its reward from the environment.
+* {forward}`TauCeti.Bandit.lintegral_envLaw_reward` averages over the current reward with the
+  history and selected arm fixed.
+* {forward}`TauCeti.Bandit.lintegral_prod_range_envLaw_le_one` bounds the expectation of a product
+  of nonnegative factors whose averages over the current reward are at most one.
+* {forward}`TauCeti.Bandit.Policy.PlaysIn` π S says that the policy chooses, at every history, an
+  arm in the prescribed set $`S t \omega`. When $`\iota` is countable with measurable singletons,
+  under it the arm of every round lies in its set almost surely
+  ({forward}`TauCeti.Bandit.ae_forall_mem_of_playsIn`).
 
 We prove the joint and conditional laws of the next arm and reward given the history, and their
-integral form; that these identities characterize `envLaw ρ π` (`TauCeti.Bandit.eq_envLaw`); and
-that the law depends on the kernels of the policy only almost everywhere
-(`TauCeti.Bandit.envLaw_congr`). In every round the arm and reward have the law of the arm
-followed by the environment (`TauCeti.Bandit.envLaw_map_eval`), which gives the expectations of
-the reward of one round (`TauCeti.Bandit.integral_ite_arm`, `TauCeti.Bandit.integral_arm_reward`).
-Deterministic policies (`TauCeti.Bandit.Policy.deterministic`)
-play in the sets containing their choices.
+integral form; that these identities characterize {forward}`TauCeti.Bandit.envLaw` ρ π
+({forward}`TauCeti.Bandit.eq_envLaw`); and that the law depends on the kernels of the policy only
+almost everywhere ({forward}`TauCeti.Bandit.envLaw_congr`). In every round the arm and reward have
+the law of the arm followed by the environment ({forward}`TauCeti.Bandit.envLaw_map_eval`), which
+gives the expectations of the reward of one round ({forward}`TauCeti.Bandit.integral_ite_arm`,
+{forward}`TauCeti.Bandit.integral_arm_reward`). Deterministic policies
+({forward}`TauCeti.Bandit.Policy.deterministic`) play in the sets containing their choices.
 
-The policy of a Markov decision process, `TauCeti.HistoryPolicy`, conditions each action on the
-current state; a bandit has no state, and its reward is drawn after the arm, so its trajectory
-pairs each arm with the reward that follows it.
+The policy of a Markov decision process,
+{name (scope := "TauCeti.Probability.MDP.HistoryPolicy")}`TauCeti.HistoryPolicy`, conditions each
+action on the current state; a bandit has no state, and its reward is drawn after the arm, so its
+trajectory pairs each arm with the reward that follows it.
 
-See T. Lattimore and C. Szepesvári, *Bandit Algorithms* (2020), Definition 4.7 for policies and
+See T. Lattimore and C. Szepesvári, _Bandit Algorithms_ (2020), Definition 4.7 for policies and
 Sections 4.6–4.7 and Proposition 4.8 for the law of the interaction and its uniqueness.
 -/
 
@@ -60,13 +66,14 @@ namespace TauCeti.Bandit
 
 variable (ι : Type*) [MeasurableSpace ι]
 
-/-- A history-dependent randomized bandit policy on the arms `ι` with real rewards: the law
-`first` of the arm of round `0` and, for each `n`, a Markov kernel `next n` choosing the arm of
-round `n + 1` from the arms and rewards of rounds `0, …, n`. -/
+/-- A history-dependent randomized bandit policy on the arms {lean}`ι` with real rewards: the law
+{forward (full := TauCeti.Bandit.Policy.first)}`first` of the arm of round $`0` and, for each $`n`,
+a Markov kernel $`\operatorname{next}(n)` choosing the arm of round $`n + 1` from the arms and
+rewards of rounds $`0, \ldots, n`. -/
 structure Policy where
-  /-- The law of the arm of round `0`. -/
+  /-- The law of the arm of round $`0`. -/
   first : Measure ι
-  /-- The law of the arm of round `n + 1`, given the arms and rewards of rounds `0, …, n`. -/
+  /-- The law of the arm of round $`n + 1`, given the arms and rewards of rounds $`0, \ldots, n`. -/
   next (n : ℕ) : Kernel ((_ : Iic n) → ι × ℝ) ι
   /-- The law of the first arm is a probability measure. -/
   isProbabilityMeasure_first : IsProbabilityMeasure first
@@ -95,8 +102,9 @@ section Law
 
 variable (ρ : ℕ → Kernel ι ℝ) (π : Policy ι)
 
-/-- The joint step of the interaction after round `n`: the arm of round `n + 1` is drawn from the
-policy at the history through round `n`, and its reward from `ρ (n + 1)` at that arm. -/
+/-- The joint step of the interaction after round {lean}`n`: the arm of round $`n + 1` is drawn from
+the policy at the history through round {lean}`n`, and its reward from {lean}`ρ (n + 1)` at that
+arm. -/
 def envStep (n : ℕ) : Kernel ((_ : Iic n) → ι × ℝ) (ι × ℝ) :=
   π.next n ⊗ₖ (ρ (n + 1)).prodMkLeft ((_ : Iic n) → ι × ℝ)
 
@@ -115,9 +123,10 @@ theorem fst_envStep (n : ℕ) [IsMarkovKernel (ρ (n + 1))] : (envStep ρ π n).
 
 variable [∀ t, IsMarkovKernel (ρ t)]
 
-/-- The law on trajectories `ℕ → ι × ℝ` of the interaction of the policy `π` with the environment
-`ρ`: the first arm is drawn from `π.first` and its reward from `ρ 0`, and after round `n` the next
-arm and reward are drawn from the joint step `envStep ρ π n`. -/
+/-- The law on trajectories $`\mathbb{N} \to \iota \times \mathbb{R}` of the interaction of the
+policy {lean}`π` with the environment {lean}`ρ`: the first arm is drawn from {lean}`π.first` and its
+reward from {lean}`ρ 0`, and after round $`n` the next arm and reward are drawn from the joint step
+{lean}`envStep ρ π` $`n`. -/
 def envLaw : Measure (ℕ → ι × ℝ) :=
   Kernel.trajMeasure (X := fun _ ↦ ι × ℝ) (π.first ⊗ₘ ρ 0) (envStep ρ π)
 
@@ -129,12 +138,12 @@ instance : IsProbabilityMeasure (envLaw ρ π) := by
   rw [envLaw_def]
   infer_instance
 
-/-- In round `0`, the arm and reward have law `π.first ⊗ₘ ρ 0`. -/
+/-- In round $`0`, the arm and reward have law {lean}`π.first ⊗ₘ ρ 0`. -/
 @[simp]
 theorem envLaw_map_eval_zero : (envLaw ρ π).map (fun ω ↦ ω 0) = π.first ⊗ₘ ρ 0 := by
   rw [envLaw_def, Kernel.trajMeasure_map_eval_zero]
 
-/-- The arm of round `0` has law `π.first`. -/
+/-- The arm of round $`0` has law {lean}`π.first`. -/
 @[simp]
 theorem envLaw_map_arm_zero : (envLaw ρ π).map (fun ω ↦ (ω 0).1) = π.first := by
   calc
@@ -142,15 +151,15 @@ theorem envLaw_map_arm_zero : (envLaw ρ π).map (fun ω ↦ (ω 0).1) = π.firs
       (Measure.map_map measurable_fst (measurable_pi_apply 0)).symm
     _ = _ := by rw [envLaw_map_eval_zero, Measure.fst_compProd]
 
-/-- The law of the history through round `n` and the arm and reward of round `n + 1` is the law of
-the history followed by the joint step. -/
+/-- The law of the history through round {lean}`n` and the arm and reward of round $`n + 1` is the
+law of the history followed by the joint step. -/
 theorem envLaw_map_history_succ (n : ℕ) :
     (envLaw ρ π).map (fun ω ↦ (frestrictLe n ω, ω (n + 1))) =
       (envLaw ρ π).map (frestrictLe n) ⊗ₘ envStep ρ π n := by
   rw [envLaw_def]
   exact Kernel.map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure.symm
 
-/-- The law of the history through round `n` and the arm of round `n + 1` is the law of the
+/-- The law of the history through round {lean}`n` and the arm of round $`n + 1` is the law of the
 history followed by the policy's kernel. -/
 theorem envLaw_map_history_arm_succ (n : ℕ) :
     (envLaw ρ π).map (fun ω ↦ (frestrictLe n ω, (ω (n + 1)).1)) =
@@ -161,8 +170,8 @@ theorem envLaw_map_history_arm_succ (n : ℕ) :
     ← Measure.compProd_map measurable_fst, ← Kernel.fst_eq, fst_envStep] at h
   exact h
 
-/-- The law of the history through round `n`, the arm of round `n + 1` and its reward is the law
-of the history and the arm followed by the environment at that arm. -/
+/-- The law of the history through round {lean}`n`, the arm of round $`n + 1` and its reward is the
+law of the history and the arm followed by the environment at that arm. -/
 theorem envLaw_map_history_arm_reward_succ (n : ℕ) :
     (envLaw ρ π).map (fun ω ↦ ((frestrictLe n ω, (ω (n + 1)).1), (ω (n + 1)).2)) =
       (envLaw ρ π).map (fun ω ↦ (frestrictLe n ω, (ω (n + 1)).1)) ⊗ₘ
@@ -173,8 +182,8 @@ theorem envLaw_map_history_arm_reward_succ (n : ℕ) :
     Measure.compProd_assoc, ← envLaw_map_history_arm_succ] at h
   exact h
 
-/-- In every round `t`, the arm and reward have the law of the arm followed by the environment
-`ρ t` at that arm. -/
+/-- In every round {lean}`t`, the arm and reward have the law of the arm followed by the environment
+{lean}`ρ t` at that arm. -/
 theorem envLaw_map_eval (t : ℕ) :
     (envLaw ρ π).map (fun ω ↦ ω t) = (envLaw ρ π).map (fun ω ↦ (ω t).1) ⊗ₘ ρ t := by
   cases t with
@@ -187,16 +196,16 @@ theorem envLaw_map_eval (t : ℕ) :
       Measure.map_prodMap_compProd_comap, Measure.map_map measurable_snd (by fun_prop)] at h
     simpa only [Function.comp_def, Prod.map_apply, id_eq, Prod.mk.eta] using h
 
-/-- In round `0`, a function of the arm and reward integrates as the reward integral at each arm,
+/-- In round $`0`, a function of the arm and reward integrates as the reward integral at each arm,
 averaged over the law of the first arm. -/
 theorem lintegral_envLaw_zero {f : ι × ℝ → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ ω, f (ω 0) ∂envLaw ρ π = ∫⁻ a, ∫⁻ x, f (a, x) ∂ρ 0 a ∂π.first := by
   rw [← lintegral_map hf (measurable_pi_apply 0), envLaw_map_eval_zero,
     Measure.lintegral_compProd hf]
 
-/-- The integral form of `envLaw_map_history_succ`: a function of the history through round `n`
-and of the arm and reward of round `n + 1` integrates as the reward integral at each arm, averaged
-over the policy's choice at the history. -/
+/-- The integral form of {name}`envLaw_map_history_succ`: a function of the history through round
+{lean}`n` and of the arm and reward of round $`n + 1` integrates as the reward integral at each arm,
+averaged over the policy's choice at the history. -/
 theorem lintegral_envLaw_succ (n : ℕ) {f : ((_ : Iic n) → ι × ℝ) → ι × ℝ → ℝ≥0∞}
     (hf : Measurable (Function.uncurry f)) :
     ∫⁻ ω, f (frestrictLe n ω) (ω (n + 1)) ∂envLaw ρ π =
@@ -218,8 +227,8 @@ theorem lintegral_envLaw_succ (n : ℕ) {f : ((_ : Iic n) → ι × ℝ) → ι 
     _ = _ := by simp_rw [hstep]
 
 /-- A nonnegative function of the past and the current arm and reward can be averaged
-first over the reward law of the selected arm. The trajectory argument of `f` may only
-read rounds strictly before `t`. -/
+first over the reward law of the selected arm. The trajectory argument of {lean}`f` may only
+read rounds strictly before {lean}`t`. -/
 theorem lintegral_envLaw_reward (t : ℕ) {f : (ℕ → ι × ℝ) → ι × ℝ → ℝ≥0∞}
     (hf : Measurable (Function.uncurry f)) (hdep : ∀ p, DependsOn (fun ω ↦ f ω p) (Set.Iio t)) :
     ∫⁻ ω, f ω (ω t) ∂envLaw ρ π =
@@ -292,16 +301,16 @@ theorem lintegral_prod_range_envLaw_le_one (n : ℕ)
     rw [lintegral_const_mul _ hm]
     exact mul_le_of_le_one_right bot_le hω
 
-/-- Given the history through round `n`, the arm of round `n + 1` has the conditional law
-`π.next n`. -/
+/-- Given the history through round {lean}`n`, the arm of round $`n + 1` has the conditional law
+{lean}`π.next n`. -/
 theorem condDistrib_arm_succ [StandardBorelSpace ι] [Nonempty ι] (n : ℕ) :
     condDistrib (fun ω ↦ (ω (n + 1)).1) (frestrictLe n) (envLaw ρ π)
       =ᵐ[(envLaw ρ π).map (frestrictLe n)] π.next n :=
   condDistrib_ae_eq_of_measure_eq_compProd_of_measurable (by fun_prop) (by fun_prop)
     (envLaw_map_history_arm_succ ρ π n)
 
-/-- Given the history through round `n` and the arm of round `n + 1`, the reward of round `n + 1`
-has the conditional law `ρ (n + 1)` at that arm. -/
+/-- Given the history through round {lean}`n` and the arm of round $`n + 1`, the reward of round
+$`n + 1` has the conditional law {lean}`ρ (n + 1)` at that arm. -/
 theorem condDistrib_reward_succ (n : ℕ) :
     condDistrib (fun ω ↦ (ω (n + 1)).2) (fun ω ↦ (frestrictLe n ω, (ω (n + 1)).1)) (envLaw ρ π)
       =ᵐ[(envLaw ρ π).map (fun ω ↦ (frestrictLe n ω, (ω (n + 1)).1))]
@@ -309,24 +318,24 @@ theorem condDistrib_reward_succ (n : ℕ) :
   condDistrib_ae_eq_of_measure_eq_compProd_of_measurable (by fun_prop) (by fun_prop)
     (envLaw_map_history_arm_reward_succ ρ π n)
 
-/-- Given the arm of round `0`, the reward of round `0` has the conditional law `ρ 0` at that
-arm. -/
+/-- Given the arm of round $`0`, the reward of round $`0` has the conditional law {lean}`ρ 0` at
+that arm. -/
 theorem condDistrib_reward_zero :
     condDistrib (fun ω ↦ (ω 0).2) (fun ω ↦ (ω 0).1) (envLaw ρ π) =ᵐ[π.first] ρ 0 := by
   rw [← envLaw_map_arm_zero ρ π]
   refine condDistrib_ae_eq_of_measure_eq_compProd_of_measurable (by fun_prop) (by fun_prop) ?_
   rw [envLaw_map_arm_zero, ← envLaw_map_eval_zero]
 
-/-- **Uniqueness of the law of the interaction.** A measure on trajectories under which the arm
-and reward of round `0` have law `π.first ⊗ₘ ρ 0`, and under which the history through each round
-`n` is followed by the joint step `envStep ρ π n`, is `envLaw ρ π`. -/
+/-- *Uniqueness of the law of the interaction.* A measure on trajectories under which the arm and
+reward of round $`0` have law {lean}`π.first ⊗ₘ ρ 0`, and under which the history through each round
+$`n` is followed by the joint step {lean}`envStep ρ π` $`n`, is {lean}`envLaw ρ π`. -/
 theorem eq_envLaw {P : Measure (ℕ → ι × ℝ)} (h₀ : P.map (fun ω ↦ ω 0) = π.first ⊗ₘ ρ 0)
     (hsucc : ∀ n, P.map (fun ω ↦ (frestrictLe n ω, ω (n + 1))) =
       P.map (frestrictLe n) ⊗ₘ envStep ρ π n) :
     P = envLaw ρ π :=
   Kernel.eq_trajMeasure (X := fun _ ↦ ι × ℝ) h₀ hsucc
 
-/-- **Congruence of the law of the interaction.** Two policies with the same first law, whose
+/-- *Congruence of the law of the interaction.* Two policies with the same first law, whose
 kernels agree at almost every history of the interaction of the first, have the same law of the
 interaction. -/
 theorem envLaw_congr {π π' : Policy ι} (hfirst : π.first = π'.first)
@@ -342,13 +351,14 @@ end Law
 
 section Round
 
-/-! ### The arm and reward of one round -/
+/-! ## The arm and reward of one round -/
 
 variable [MeasurableSingletonClass ι] (ρ : ℕ → Kernel ι ℝ) [∀ t, IsMarkovKernel (ρ t)]
   (π : Policy ι)
 
-/-- On the arm `a`, the law of the arm and reward of round `t` is the reward law `ρ t a` on the
-fibre over `a`, weighted by the probability that round `t` plays `a`. -/
+/-- On the arm {lean}`a`, the law of the arm and reward of round {lean}`t` is the reward law
+{lean}`ρ t a` on the fibre over {lean}`a`, weighted by the probability that round {lean}`t` plays
+{lean}`a`. -/
 theorem restrict_map_eval_envLaw (t : ℕ) (a : ι) :
     ((envLaw ρ π).map (fun ω ↦ ω t)).restrict (Prod.fst ⁻¹' {a}) =
       envLaw ρ π ((fun ω ↦ (ω t).1) ⁻¹' {a}) • (ρ t a).map (Prod.mk a) := by
@@ -364,16 +374,17 @@ section Arm
 variable [DecidableEq ι] {a : ι}
 
 omit [MeasurableSpace ι] [MeasurableSingletonClass ι] in
-/-- The value `f` of the reward of round `t` on the event that round `t` plays the arm `a` is the
-indicator of the fibre over `a`, evaluated at round `t`. -/
+/-- The value {lean}`f` of the reward of round {lean}`t` on the event that round {lean}`t` plays the
+arm {lean}`a` is the indicator of the fibre over {lean}`a`, evaluated at round {lean}`t`. -/
 private theorem ite_arm_eq_indicator_comp [Zero E] (f : ℝ → E) :
     (fun ω : ℕ → ι × ℝ ↦ if (ω t).1 = a then f (ω t).2 else 0) =
       (Prod.fst ⁻¹' {a}).indicator (f ∘ Prod.snd) ∘ (fun ω ↦ ω t) := by
   ext ω
   by_cases hω : (ω t).1 = a <;> simp [hω]
 
-/-- If `f` is integrable for the reward law `ρ t a`, then `f` of the reward of round `t`, on the
-event that round `t` plays the arm `a`, is integrable for the law of the interaction. -/
+/-- If {lean}`f` is integrable for the reward law {lean}`ρ t a`, then {lean}`f` of the reward of
+round {lean}`t`, on the event that round {lean}`t` plays the arm {lean}`a`, is integrable for the
+law of the interaction. -/
 theorem integrable_ite_arm [TopologicalSpace E] [ESeminormedAddMonoid E] {f : ℝ → E}
     (hf : Integrable f (ρ t a)) :
     Integrable (fun ω ↦ if (ω t).1 = a then f (ω t).2 else 0) (envLaw ρ π) := by
@@ -387,8 +398,9 @@ theorem integrable_ite_arm [TopologicalSpace E] [ESeminormedAddMonoid E] {f : �
   rw [ite_arm_eq_indicator_comp]
   exact h.comp_measurable (measurable_pi_apply t)
 
-/-- The expectation of `f` of the reward of round `t` on the event that round `t` plays the arm `a`
-is the probability of the event times the integral of `f` for the reward law `ρ t a`. -/
+/-- The expectation of {lean}`f` of the reward of round {lean}`t` on the event that round {lean}`t`
+plays the arm {lean}`a` is the probability of the event times the integral of {lean}`f` for the
+reward law {lean}`ρ t a`. -/
 theorem integral_ite_arm [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}
     (hf : AEStronglyMeasurable f (ρ t a)) :
     ∫ ω, (if (ω t).1 = a then f (ω t).2 else 0) ∂envLaw ρ π =
@@ -409,8 +421,9 @@ theorem integral_ite_arm [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ →
 
 end Arm
 
-/-- With finitely many arms, a function `F` of the arm and reward of round `t` is integrable for
-the law of the interaction if each `F a` is integrable for the reward law `ρ t a`. -/
+/-- With finitely many arms, a function {lean}`F` of the arm and reward of round {lean}`t` is
+integrable for the law of the interaction if each $`F(a)` is integrable for the reward law
+$`\rho t a`. -/
 theorem integrable_arm_reward [TopologicalSpace E] [ESeminormedAddCommMonoid E] [ContinuousAdd E]
     [Finite ι] {F : ι → ℝ → E} (hF : ∀ a, Integrable (F a) (ρ t a)) :
     Integrable (fun ω ↦ F (ω t).1 (ω t).2) (envLaw ρ π) := by
@@ -420,9 +433,10 @@ theorem integrable_arm_reward [TopologicalSpace E] [ESeminormedAddCommMonoid E] 
     (ae_of_all _ fun ω ↦ ?_)
   simp
 
-/-- With finitely many arms, if each `F a` is integrable for the reward law `ρ t a`, the
-expectation of a function `F` of the arm and reward of round `t` is the sum over the arms `a` of
-the probability that round `t` plays `a` times the integral of `F a` for the reward law `ρ t a`. -/
+/-- With finitely many arms, if each $`F(a)` is integrable for the reward law $`\rho t a`, the
+expectation of a function {lean}`F` of the arm and reward of round {lean}`t` is the sum over the
+arms $`a` of the probability that round {lean}`t` plays $`a` times the integral of $`F(a)` for the
+reward law $`\rho t a`. -/
 theorem integral_arm_reward [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] {F : ι → ℝ → E}
     (hF : ∀ a, Integrable (F a) (ρ t a)) :
     ∫ ω, F (ω t).1 (ω t).2 ∂envLaw ρ π =
@@ -438,20 +452,20 @@ end Round
 
 namespace Policy
 
-/-- The policy `π` plays in the sets `S`: its arm of round `0` lies in `S 0 ω`, and its arm of
-round `n + 1` after the history `frestrictLe n ω` lies in `S (n + 1) ω`, with probability one, for
-every trajectory `ω`. The condition is imposed at every history, whether or not the interaction
-reaches it. -/
+/-- The policy {lean}`π` plays in the sets {lean}`S`: its arm of round $`0` lies in $`S 0 \omega`,
+and its arm of round $`n + 1` after the history $`\operatorname{frestrictLe}(n, \omega)` lies in
+$`S (n + 1) \omega`, with probability one, for every trajectory $`\omega`. The condition is imposed
+at every history, whether or not the interaction reaches it. -/
 def PlaysIn (π : Policy ι) (S : ℕ → (ℕ → ι × ℝ) → Set ι) : Prop :=
   (∀ ω, π.first (S 0 ω) = 1) ∧ ∀ n ω, π.next n (frestrictLe n ω) (S (n + 1) ω) = 1
 
-/-- Unfolding `Policy.PlaysIn`. -/
+/-- Unfolding {name}`Policy.PlaysIn`. -/
 theorem playsIn_iff {π : Policy ι} {S : ℕ → (ℕ → ι × ℝ) → Set ι} :
     π.PlaysIn S ↔
       (∀ ω, π.first (S 0 ω) = 1) ∧ ∀ n ω, π.next n (frestrictLe n ω) (S (n + 1) ω) = 1 :=
   Iff.rfl
 
-/-- A policy that plays in the sets `S` plays in any larger sets. -/
+/-- A policy that plays in the sets {lean}`S` plays in any larger sets. -/
 theorem PlaysIn.mono {π : Policy ι} {S S' : ℕ → (ℕ → ι × ℝ) → Set ι} (hπ : π.PlaysIn S)
     (hSS' : ∀ t ω, S t ω ⊆ S' t ω) : π.PlaysIn S' := by
   have h {μ : Measure ι} [IsProbabilityMeasure μ] {s s' : Set ι} (hs : μ s = 1) (hss' : s ⊆ s') :
@@ -459,8 +473,8 @@ theorem PlaysIn.mono {π : Policy ι} {S S' : ℕ → (ℕ → ι × ℝ) → Se
     le_antisymm prob_le_one (hs ▸ measure_mono hss')
   exact ⟨fun ω ↦ h (hπ.1 ω) (hSS' 0 ω), fun n ω ↦ h (hπ.2 n ω) (hSS' (n + 1) ω)⟩
 
-/-- The deterministic policy that plays `a₀` in round `0` and `f n` of the history through round
-`n` in round `n + 1`. -/
+/-- The deterministic policy that plays {lean}`a₀` in round $`0` and $`f(n)` of the history through
+round $`n` in round $`n + 1`. -/
 def deterministic (a₀ : ι) (f : (n : ℕ) → ((_ : Iic n) → ι × ℝ) → ι)
     (hf : ∀ n, Measurable (f n)) : Policy ι where
   first := Measure.dirac a₀
@@ -470,11 +484,12 @@ def deterministic (a₀ : ι) (f : (n : ℕ) → ((_ : Iic n) → ι × ℝ) →
 
 variable {a₀ : ι} {f : (n : ℕ) → ((_ : Iic n) → ι × ℝ) → ι} {hf : ∀ n, Measurable (f n)}
 
-/-- The law of the first arm of a deterministic policy is the point mass at `a₀`. -/
+/-- The law of the first arm of a deterministic policy is the point mass at {lean}`a₀`. -/
 @[simp]
 theorem deterministic_first : (deterministic a₀ f hf).first = Measure.dirac a₀ := (rfl)
 
-/-- The kernel of round `n + 1` of a deterministic policy is the deterministic kernel of `f n`. -/
+/-- The kernel of round $`n + 1` of a deterministic policy is the deterministic kernel of
+{lean}`f n`. -/
 @[simp]
 theorem deterministic_next (n : ℕ) :
     (deterministic a₀ f hf).next n = Kernel.deterministic (f n) (hf n) := (rfl)
@@ -485,7 +500,7 @@ theorem deterministic_playsIn {S : ℕ → (ℕ → ι × ℝ) → Set ι} (h₀
   ⟨fun ω ↦ by simp [Measure.dirac_apply_of_mem (h₀ ω)],
     fun n ω ↦ by simp [Kernel.deterministic_apply, Measure.dirac_apply_of_mem (hsucc n ω)]⟩
 
-/-- With measurable singletons, a deterministic policy plays in the sets `S` exactly when they
+/-- With measurable singletons, a deterministic policy plays in the sets {lean}`S` exactly when they
 contain its choices. -/
 theorem deterministic_playsIn_iff [MeasurableSingletonClass ι] {S : ℕ → (ℕ → ι × ℝ) → Set ι} :
     (deterministic a₀ f hf).PlaysIn S ↔
@@ -500,8 +515,9 @@ end Policy
 
 variable [Countable ι] [MeasurableSingletonClass ι]
 
-/-- If the policy `π` plays in the sets `S` then, almost surely for the law of its interaction with
-any environment, the arm of every round `t` lies in `S t ω`. No measurability of `S` is needed. -/
+/-- If the policy {lean}`π` plays in the sets {lean}`S` then, almost surely for the law of its
+interaction with any environment, the arm of every round $`t` lies in $`S t \omega`. No
+measurability of {lean}`S` is needed. -/
 theorem ae_forall_mem_of_playsIn (ρ : ℕ → Kernel ι ℝ) [∀ t, IsMarkovKernel (ρ t)] {π : Policy ι}
     {S : ℕ → (ℕ → ι × ℝ) → Set ι} (hπ : π.PlaysIn S) :
     ∀ᵐ ω ∂(envLaw ρ π), ∀ t, (ω t).1 ∈ S t ω := by

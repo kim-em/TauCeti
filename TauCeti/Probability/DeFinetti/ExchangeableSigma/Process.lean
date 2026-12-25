@@ -10,6 +10,8 @@ public import TauCeti.Probability.Process.Tail.Comap
 -- Non-public: the generic comparison of conditional expectations is used only in proofs.
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 
+set_option doc.verso true
+
 /-!
 # Process tails and pullbacks of the exchangeable σ-algebra
 
@@ -19,18 +21,19 @@ coordinates in a standard Borel state space, these σ-algebras agree modulo ambi
 Their conditional expectations therefore agree almost everywhere for every Banach-valued
 observable on the original sample space.
 
-The equality uses Mathlib's `eventuallyMeasurableSpace` to adjoin the same ambient null sets
+The equality uses Mathlib's {name}`eventuallyMeasurableSpace` to adjoin the same ambient null sets
 to both σ-algebras. It does not assert equality of the unaugmented σ-algebras or of the
 separate completions of their trimmed measures. Exchangeable processes are covered through
-`Exchangeable.contractable`.
+{name (full := TauCeti.Probability.Exchangeable.contractable)}`Exchangeable.contractable`.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, for the almost-sure agreement of the tail and exchangeable σ-fields.
 
-The event representatives come from `ExchangeableSigma.Basic`, and the exact tail pullback
-identity comes from `Process.Tail.Comap`. No formalization is copied or vendored here.
+The event representatives come from {module}`TauCeti.Probability.DeFinetti.ExchangeableSigma.Basic`,
+and the exact tail pullback identity comes from {module}`TauCeti.Probability.Process.Tail.Comap`. No
+formalization is copied or vendored here.
 -/
 
 public section
@@ -63,7 +66,7 @@ theorem Contractable.exists_measurableSet_tailProcess_ae_eq_of_comap_exchangeabl
   exact hX.exists_measurableSet_tailProcess_ae_eq hX_meas hu
 
 /-- The pullback exchangeable σ-algebra and the process tail become equal after adjoining
-all ambient `μ`-null sets, for a contractable process with measurable coordinates under a
+all ambient {lean}`μ`-null sets, for a contractable process with measurable coordinates under a
 finite measure. -/
 theorem Contractable.eventuallyMeasurableSpace_comap_exchangeableSigma_eq_tailProcess
     (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) :

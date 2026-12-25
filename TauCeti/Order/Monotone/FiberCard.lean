@@ -10,45 +10,59 @@ public import Mathlib.Order.Monotone.Monovary
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone maps with prescribed fiber cardinalities
 
-On a finite linear order `ι`, a monotone (or antitone) map `f : ι → α` into any partial order `α`
-with decidable equality is uniquely determined by the cardinalities `#{i | f i = a}` of its fibers
-(`Monotone.eq_of_card_filter_eq`, `Antitone.eq_of_card_filter_eq`).
+On a finite linear order $`\iota`, a monotone (or antitone) map $`f : \iota \to \alpha` into any
+partial order $`\alpha` with decidable equality is uniquely determined by the cardinalities
+$`\#\{i \mid f(i) = a\}` of its fibers ({forward}`Monotone.eq_of_card_filter_eq`,
+{forward}`Antitone.eq_of_card_filter_eq`).
 
-Conversely, for finite linear orders `ι` and `κ`, every family of natural numbers `m : κ → ℕ`
-summing to `Fintype.card ι` arises as the fiber cardinalities `#{i : ι | b i = a}` of a unique
-monotone map `b : ι → κ` (`TauCeti.existsUnique_monotone_card_fiber`) and a unique antitone map
-(`TauCeti.existsUnique_antitone_card_fiber`).
+Conversely, for finite linear orders $`\iota` and $`\kappa`, every family of natural numbers
+$`m : \kappa \to \mathbb{N}` summing to {name}`Fintype.card` of $`\iota` arises as the fiber
+cardinalities $`\#\{i : \iota \mid b(i) = a\}` of a unique monotone map $`b : \iota \to \kappa`
+({forward}`TauCeti.existsUnique_monotone_card_fiber`) and a unique antitone map
+({forward}`TauCeti.existsUnique_antitone_card_fiber`).
 
-Transporting the linear order along an injective map `e : ι → β` into a linear order `β` yields the
-`Monovary` and `Antivary` counterparts (`Function.Injective.existsUnique_monovary_card_fiber`,
-`Function.Injective.existsUnique_antivary_card_fiber`).
+Transporting the linear order along an injective map $`e : \iota \to \beta` into a linear order
+$`\beta` yields the {name}`Monovary` and {name}`Antivary` counterparts
+({forward}`Function.Injective.existsUnique_monovary_card_fiber`,
+{forward}`Function.Injective.existsUnique_antivary_card_fiber`).
 
 ## Main results
 
-* `Monotone.eq_of_card_filter_eq` and `Antitone.eq_of_card_filter_eq`: two monotone (resp.
-  antitone) maps on a finite linear order with the same fiber cardinalities are equal.
-* `TauCeti.existsUnique_monotone_card_fiber` and `TauCeti.existsUnique_antitone_card_fiber`:
-  existence and uniqueness of a monotone (resp. antitone) map `ι → κ` with prescribed fiber
-  cardinalities summing to `Fintype.card ι`.
-* `Function.Injective.existsUnique_monovary_card_fiber` and
-  `Function.Injective.existsUnique_antivary_card_fiber`: existence and uniqueness of maps
-  `b : ι → κ` monovarying or antivarying with an injective `e : ι → β` and having prescribed fiber
-  cardinalities.
-* `Fintype.exists_monovary_card_fiber`: existence of a map `b : n → ι` monovarying with an
-  arbitrary (not necessarily injective) score map `e : n → α` and having prescribed fiber
-  cardinalities.
+* {forward}`Monotone.eq_of_card_filter_eq` and {forward}`Antitone.eq_of_card_filter_eq`: two
+  monotone (resp. antitone) maps on a finite linear order with the same fiber cardinalities are
+  equal.
+* {forward}`TauCeti.existsUnique_monotone_card_fiber` and
+  {forward}`TauCeti.existsUnique_antitone_card_fiber`: existence and uniqueness of a monotone (resp.
+  antitone) map $`\iota \to \kappa` with prescribed fiber cardinalities summing to
+  {name}`Fintype.card` of $`\iota`.
+* {forward}`Function.Injective.existsUnique_monovary_card_fiber` and
+  {forward}`Function.Injective.existsUnique_antivary_card_fiber`: existence and uniqueness of maps
+  $`b : \iota \to \kappa` monovarying or antivarying with an injective $`e : \iota \to \beta` and
+  having prescribed fiber cardinalities.
+* {forward}`Fintype.exists_monovary_card_fiber`: existence of a map $`b : n \to \iota` monovarying
+  with an arbitrary (not necessarily injective) score map $`e : n \to \alpha` and having prescribed
+  fiber cardinalities.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-(`New.exists_monovary_card_fiber`), generalized from equivalences `e : n ≃ Fin N` and `Fin r` to
-arbitrary finite linear orders `ι`, `κ` and injective maps `e : ι → β`, and strengthened from
-existence to existence and uniqueness.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/Lib/LocalGL/Iwahori/SortedExponents.lean][SortedExponents] (the source's lemma
+[New.exists\_monovary\_card\_fiber][SortedExponents-651]), generalized from equivalences
+$`e : n \simeq \operatorname{Fin}(N)` and {forward_lean}`Fin r` to arbitrary finite linear orders
+$`\iota`, $`\kappa` and injective maps $`e : \iota \to \beta`,
+and strengthened from existence to existence and uniqueness.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SortedExponents]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/SortedExponents.lean
+[SortedExponents-651]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/SortedExponents.lean#L651
 -/
 
 public section
@@ -90,9 +104,9 @@ end Uniqueness
 
 namespace TauCeti
 
-/-- For finite linear orders `ι` and `κ` and prescribed fiber sizes `m : κ → ℕ` summing to
-`Fintype.card ι`, there is a unique monotone map `b : ι → κ` with `#{i : ι | b i = a} = m a`
-for every `a : κ`. -/
+/-- For finite linear orders {lean}`ι` and {lean}`κ` and prescribed fiber sizes
+$`m : \kappa \to \mathbb{N}` summing to {lean}`Fintype.card ι`, there is a unique monotone map
+$`b : \iota \to \kappa` with $`\#\{i : \iota \mid b(i) = a\} = m(a)` for every $`a : \kappa`. -/
 theorem existsUnique_monotone_card_fiber {ι κ : Type*} [LinearOrder ι] [Fintype ι]
     [LinearOrder κ] [Fintype κ] {m : κ → ℕ} (hm : ∑ a : κ, m a = Fintype.card ι) :
     ∃! b : ι → κ, Monotone b ∧ ∀ a : κ, #{i : ι | b i = a} = m a := by
@@ -111,7 +125,7 @@ theorem existsUnique_monotone_card_fiber {ι κ : Type*} [LinearOrder ι] [Finty
   rintro b' ⟨hb', hcard'⟩
   exact hb'.eq_of_card_filter_eq hb fun a ↦ (hcard' a).trans (hcard_b a).symm
 
-/-- Antitone dual of `TauCeti.existsUnique_monotone_card_fiber`. -/
+/-- Antitone dual of {name}`TauCeti.existsUnique_monotone_card_fiber`. -/
 theorem existsUnique_antitone_card_fiber {ι κ : Type*} [LinearOrder ι] [Fintype ι]
     [LinearOrder κ] [Fintype κ] {m : κ → ℕ} (hm : ∑ a : κ, m a = Fintype.card ι) :
     ∃! b : ι → κ, Antitone b ∧ ∀ a : κ, #{i : ι | b i = a} = m a := by
@@ -133,10 +147,11 @@ end TauCeti
 
 namespace Function.Injective
 
-/-- Given a finite type `ι`, an injective map `e : ι → β` into a linear order `β`, a finite linear
-order `κ`, and fiber sizes `m : κ → ℕ` summing to `Fintype.card ι`, there is a unique map
-`b : ι → κ` monovarying with `e` (`Monovary e b`) such that `#{i : ι | b i = a} = m a` for every
-`a : κ`. -/
+/-- Given a finite type {lean}`ι`, an injective map $`e : \iota \to \beta` into a linear order
+{lean}`β`, a finite linear order {lean}`κ`, and fiber sizes $`m : \kappa \to \mathbb{N}` summing to
+{lean}`Fintype.card ι`, there is a unique map $`b : \iota \to \kappa` monovarying with {lean}`e`
+({name}`Monovary` $`e` $`b`) such that $`\#\{i : \iota \mid b(i) = a\} = m(a)` for every
+$`a : \kappa`. -/
 theorem existsUnique_monovary_card_fiber {ι β κ : Type*} [Fintype ι] [LinearOrder β]
     [LinearOrder κ] [Fintype κ] {e : ι → β} (he : Function.Injective e) {m : κ → ℕ}
     (hm : ∑ a : κ, m a = Fintype.card ι) :
@@ -148,7 +163,7 @@ theorem existsUnique_monovary_card_fiber {ι β κ : Type*} [Fintype ι] [Linear
     monovary_comm.trans monotone_iff_forall_lt.symm
   simpa only [hiff] using TauCeti.existsUnique_monotone_card_fiber (ι := ι) (κ := κ) hm
 
-/-- Antivary dual of `Function.Injective.existsUnique_monovary_card_fiber`. -/
+/-- Antivary dual of {name}`Function.Injective.existsUnique_monovary_card_fiber`. -/
 theorem existsUnique_antivary_card_fiber {ι β κ : Type*} [Fintype ι] [LinearOrder β]
     [LinearOrder κ] [Fintype κ] {e : ι → β} (he : Function.Injective e) {m : κ → ℕ}
     (hm : ∑ a : κ, m a = Fintype.card ι) :
@@ -164,9 +179,10 @@ end Function.Injective
 
 namespace Fintype
 
-/-- For any function `e : n → α` from a finite type into a linear order `α`, and prescribed fiber
-sizes `m : ι → ℕ` summing to `Fintype.card n`, there exists a map `b : n → ι` with `Monovary e b`
-whose fiber over each `a : ι` has cardinality `#{i : n | b i = a} = m a`. -/
+/-- For any function $`e : n \to \alpha` from a finite type into a linear order {lean}`α`, and
+prescribed fiber sizes $`m : \iota \to \mathbb{N}` summing to {lean}`Fintype.card n`, there exists a
+map $`b : n \to \iota` with {name}`Monovary` $`e` $`b` whose fiber over each $`a : \iota` has
+cardinality $`\#\{i : n \mid b(i) = a\} = m(a)`. -/
 theorem exists_monovary_card_fiber {n α ι : Type*} [Fintype n] [LinearOrder α]
     [Fintype ι] [LinearOrder ι] (e : n → α) {m : ι → ℕ}
     (hm : ∑ a : ι, m a = Fintype.card n) :

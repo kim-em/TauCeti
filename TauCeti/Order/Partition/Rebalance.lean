@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
 public import TauCeti.Order.Partition.Equiv
 public import TauCeti.Data.Fintype.Matching
 
+set_option doc.verso true
+
 /-!
 # Rebalancing a finite partition
 
@@ -16,14 +18,14 @@ A partition can be made equitable without changing its number of cells. The cell
 matched by a bijection, and the number of vertices leaving their matched cell is bounded
 by the total surplus above the floor of the mean cell size.
 
-If every original cell has size at most `m`, the number moved is at most
-`t * m - n + t`, where `t` is the number of cells and `n` the host size. In particular,
-restricting an equal-cell partition on `t * m` vertices to `n` vertices, with every cell
-remaining nonempty, requires moving at most the number of deleted vertices plus `t`.
+If every original cell has size at most $`m`, the number moved is at most
+$`t \cdot m - n + t`, where $`t` is the number of cells and $`n` the host size. In particular,
+restricting an equal-cell partition on $`t \cdot m` vertices to $`n` vertices, with every cell
+remaining nonempty, requires moving at most the number of deleted vertices plus $`t`.
 This is the quantitative rebalancing step in padding-and-restriction arguments for
 hypergraph regularity.
 
-The construction uses Mathlib's `Finpartition.exists_equipartition_card_eq` and a permutation
+The construction uses Mathlib's {name}`Finpartition.exists_equipartition_card_eq` and a permutation
 matching of cell labels. Regularity is not asserted to survive moving the vertices;
 the bound supplies the exceptional set for the corresponding stability estimates.
 -/
@@ -89,8 +91,8 @@ theorem exists_equipartition_sum_card_sdiff_le (P : Finpartition (univ : Finset 
   rw [hcost]
   exact hσ.trans (sum_le_sum fun A _ ↦ by rw [hf]; exact Nat.sub_le_sub_left (hg A) _)
 
-/-- If cells have size at most `m`, rebalancing moves at most the missing mass from `t`
-equal cells of size `m`, plus the remainder of the host size modulo `t`. The bijection `e`
+/-- If cells have size at most {lean}`m`, rebalancing moves at most the missing mass from $`t`
+equal cells of size {lean}`m`, plus the remainder of the host size modulo $`t`. The bijection $`e`
 preserves the number of cells, including for the empty host. -/
 theorem exists_equipartition_sum_card_sdiff_le_of_card_le
     (P : Finpartition (univ : Finset V)) {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :

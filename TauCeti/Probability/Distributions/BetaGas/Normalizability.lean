@@ -12,23 +12,26 @@ import TauCeti.Analysis.SpecialFunctions.Log.Limits
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.MeasureTheory.Integral.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Normalizability of the finite beta gas
 
-For a lower semicontinuous potential, `0 < β ≤ β'`, and `1 < β'`, the weight is integrable if
-`2 * β' / β < liminf_{|x| → ∞} V x / log |x|`, where the liminf is in the extended reals.
-The Vandermonde product contributes a coordinate power `β * (n - 1)`; the growth assumption
-dominates it by a power with exponent below `-1` for every positive `n`. The empty configuration
-at `n = 0` is handled separately. The partition function is then positive and the beta-gas
-measure is a probability. The Gaussian case is a specialization.
-For a fixed `n`, a separate result requires only the corresponding exponent to be below `-1`,
-allowing weaker growth than the uniform-in-size condition.
+For a lower semicontinuous potential, $`0 < \beta \le \beta'`, and $`1 < \beta'`, the weight is
+integrable if $`2 \cdot \beta' / \beta < \liminf_{|x| \to \infty} V(x) / \log |x|`, where the liminf
+is in the extended reals. The Vandermonde product contributes a coordinate power
+$`\beta \cdot (n - 1)`; the growth assumption dominates it by a power with exponent below $`-1` for
+every positive $`n`. The empty configuration at $`n = 0` is handled separately. The partition
+function is then positive and the beta-gas measure is a probability. The Gaussian case is a
+specialization. For a fixed $`n`, a separate result requires only the corresponding exponent to be
+below $`-1`, allowing weaker growth than the uniform-in-size condition.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
-  University Press (2010), §2.6.1, (2.6.1)–(2.6.2). Their potential `V_AGZ` is `β V / 2`
-  in our convention; their threshold `β'` therefore becomes `2 * β' / β`.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
+  University Press (2010), §2.6.1, (2.6.1)–(2.6.2). Their potential $`V_{\mathrm{AGZ}}` is
+  $`\beta V / 2` in our convention; their threshold $`\beta'` therefore becomes
+  $`2 \cdot \beta' / \beta`.
 -/
 
 public section
@@ -103,7 +106,7 @@ theorem betaGasWeight_le_coord_prod (n : ℕ) {β : ℝ} (hβ : 0 ≤ β)
       ring
 
 /-- A measurable potential with a locally integrable coordinate majorant has an integrable
-beta-gas weight when logarithmic growth makes the majorant's exponent smaller than `-1`. -/
+beta-gas weight when logarithmic growth makes the majorant's exponent smaller than $`-1`. -/
 theorem integrable_betaGasWeight_of_exponent_lt_neg_one_of_eventually_le_div_log
     (n : ℕ) {β c : ℝ} (hβ : 0 ≤ β)
     {V : ℝ → ℝ} (hV : Measurable V)
@@ -138,8 +141,9 @@ theorem integrable_betaGasWeight_of_exponent_lt_neg_one_of_eventually_le_div_log
       0 ≤ ∏ i : Fin n, ((1 + |x i|) ^ p * exp (-a * V (x i))))] using
     betaGasWeight_le_coord_prod n hβ V x
 
-/-- For a lower semicontinuous potential and `0 < β ≤ β'` with `1 < β'`, the beta-gas weight is
-integrable if eventually as `|x| → ∞`, `2 * β' / β ≤ V x / log |x|`. -/
+/-- For a lower semicontinuous potential and $`0 < \beta \le \beta'` with $`1 < \beta'`, the
+beta-gas weight is integrable if eventually as $`|x| \to \infty`,
+$`2 \cdot \beta' / \beta \le V(x) / \log |x|`. -/
 theorem integrable_betaGasWeight_of_eventually_le_div_log (n : ℕ) {β β' : ℝ}
     (hβ : 0 < β)
     (hβ' : 1 < β') (hββ' : β ≤ β') {V : ℝ → ℝ} (hV : LowerSemicontinuous V)
@@ -206,9 +210,9 @@ theorem integrable_betaGasWeight_quadratic (n : ℕ) {β : ℝ} (hβ : 0 < β) :
   filter_upwards [hlimit.eventually_gt_atTop (2 * β' / β)] with x hx
   exact hx.le
 
-/-- For a lower semicontinuous potential and `0 < β ≤ β'` with `1 < β'`, the beta-gas weight is
-integrable if the liminf of `V x / log |x|` as `|x| → ∞` exceeds `2 * β' / β`.
-The liminf is taken in the extended reals. -/
+/-- For a lower semicontinuous potential and $`0 < \beta \le \beta'` with $`1 < \beta'`, the
+beta-gas weight is integrable if the liminf of $`V(x) / \log |x|` as $`|x| \to \infty` exceeds
+$`2 \cdot \beta' / \beta`. The liminf is taken in the extended reals. -/
 theorem integrable_betaGasWeight_of_lt_liminf_div_log (n : ℕ) {β β' : ℝ} (hβ : 0 < β)
     (hβ' : 1 < β') (hββ' : β ≤ β') {V : ℝ → ℝ} (hV : LowerSemicontinuous V)
     (hliminf :
@@ -226,8 +230,9 @@ theorem integrable_betaGasWeight_of_lt_liminf_div_log (n : ℕ) {β β' : ℝ} (
     exact (EReal.coe_lt_coe_iff.mp hx).le
   exact integrable_betaGasWeight_of_eventually_le_div_log n hβ hβ' hββ' hV hRatio
 
-/-- For `0 < β ≤ β'`, `1 < β'`, and lower semicontinuous `V` with
-`2 * β' / β < liminf_{|x| → ∞} V x / log |x|`, the partition function is positive. -/
+/-- For $`0 < \beta \le \beta'`, $`1 < \beta'`, and lower semicontinuous {lean}`V` with
+$`2 \cdot \beta' / \beta < \liminf_{|x| \to \infty} V(x) / \log |x|`, the partition function is
+positive. -/
 theorem betaGasPartitionFunction_pos_of_lt_liminf_div_log (n : ℕ) {β β' : ℝ} (hβ : 0 < β)
     (hβ' : 1 < β') (hββ' : β ≤ β') {V : ℝ → ℝ} (hV : LowerSemicontinuous V)
     (hliminf :

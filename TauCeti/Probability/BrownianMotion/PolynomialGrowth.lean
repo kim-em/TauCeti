@@ -10,26 +10,28 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Integral.Lebesgue.Supremum
 
+set_option doc.verso true
+
 /-!
 # Polynomial-growth prices along geometric Brownian motion
 
-A uniform bound `|C(s,t)| ≤ A (1 + s^p)` gives a finite square-maximal moment along a
-positive geometric Brownian stock on a finite horizon. The exponent `p` may be any real
+A uniform bound $`|C(s,t)| \le A (1 + s^p)` gives a finite square-maximal moment along a
+positive geometric Brownian stock on a finite horizon. The exponent $`p` may be any real
 number: negative moments are available too. The same estimate gives square integrability
 at arbitrary random times in the horizon, provided the sampled value is measurable, and
 square integrability for the time-product measure.
 
-Apply these results to a candidate price `C` and to `s * ∂C/∂s` to obtain the moment
-and expected-energy bounds used in verifying a delta hedge. Measurability is stated
-separately; random times need not be stopping times for these estimates. No stochastic
-integral, self-financing identity or martingale property is inferred from growth alone.
+Apply these results to a candidate price $`C` and to $`s \cdot \partial C/\partial s` to obtain the
+moment and expected-energy bounds used in verifying a delta hedge. Measurability is stated
+separately; random times need not be stopping times for these estimates. No stochastic integral,
+self-financing identity or martingale property is inferred from growth alone.
 
 The maximal estimate reuses
-`IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`.
+{name (full := TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top)}`IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Methods of Mathematical Finance*, Springer, 1998, §2.4.
+* I. Karatzas, S. E. Shreve, _Methods of Mathematical Finance_, Springer, 1998, §2.4.
 -/
 
 public section
@@ -46,7 +48,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtrat
 
 /-- A polynomial-growth price evaluated along a positive geometric Brownian stock has a
 finite square-maximal moment on every finite horizon. No measurability of the price is needed
-for this lower-integral estimate; applications to `L²` also require measurability. -/
+for this lower-integral estimate; applications to $`L^2` also require measurability. -/
 theorem lintegral_iSup_sq_price_geometricBrownianMotion_lt_top
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, ∀ t < T, ContinuousWithinAt (fun u ↦ W u ω) (Ioi t) t)
@@ -86,7 +88,7 @@ theorem lintegral_iSup_sq_price_geometricBrownianMotion_lt_top
       _ < ∞ := ENNReal.add_lt_top.2 ⟨ENNReal.one_lt_top, hmax⟩
   exact lintegral_iSup_ofReal_lt_top_of_le_mul (by positivity) hbound hadd
 
-/-- Polynomial growth gives an `L²` value at any random time bounded by the horizon. The
+/-- Polynomial growth gives an $`L^2` value at any random time bounded by the horizon. The
 sampled value must be a.e. strongly measurable, but the time need not be a stopping time. -/
 theorem memLp_price_geometricBrownianMotion_randomTime
     (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -107,9 +109,9 @@ theorem memLp_price_geometricBrownianMotion_randomTime
   exact le_iSup₂ (f := fun t _ ↦
     ENNReal.ofReal (C (geometricBrownianMotion s μ σ W t ω) t ^ 2)) (τ ω) hω
 
-/-- Polynomial-growth price coefficients belong to `L²` of every finite time-product
+/-- Polynomial-growth price coefficients belong to $`L^2` of every finite time-product
 measure supported in the horizon. In particular this supplies expected square-energy bounds
-when applied to the coefficient `s * ∂C/∂s`. -/
+when applied to the coefficient $`s \cdot \partial C/\partial s`. -/
 theorem memLp_price_geometricBrownianMotion_prod
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, ∀ t < T, ContinuousWithinAt (fun u ↦ W u ω) (Ioi t) t)

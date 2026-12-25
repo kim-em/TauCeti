@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Order.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # Decidable membership for nonempty closed intervals
 
-Membership in a `NonemptyInterval α` is given by `s.fst ≤ a ∧ a ≤ s.snd`. When those endpoint
-comparisons are decidable, membership is decidable as well.
+Membership in a {lean}`∀ (α : Type) [LE α], NonemptyInterval α = NonemptyInterval α` is given by
+{lean}`∀ {α : Type} [Preorder α] (s : NonemptyInterval α) (a : α), s.fst ≤ a ∧ a ≤ s.snd ↔ s.fst ≤ a ∧ a ≤ s.snd`.
+When those endpoint comparisons are decidable, membership is decidable as well.
 -/
 
 public section

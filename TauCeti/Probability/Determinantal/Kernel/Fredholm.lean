@@ -17,84 +17,96 @@ import TauCeti.Analysis.SpecificLimits.SqrtFactorial
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Determinantal.Kernel.Matrix
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm determinants of bounded kernels
 
-For a kernel `K : S → S → 𝕜` and a measure `μ` on `S`, the Fredholm determinant `det(I - K)` is
-defined here as Fredholm's series `∑ₙ (-1)ⁿ / n! ∫_{Sⁿ} det [K (xᵢ, xⱼ)] dμⁿ`
-(`TauCeti.fredholmDet`). Gap probabilities of determinantal point processes are Fredholm
-determinants: for a σ-finite reference measure `μ`, an almost everywhere positive semidefinite
-kernel and a measurable window `A` with compact closure on which the diagonal `K (x, x)` has
-finite integral, the probability that `A` holds no point is the series of the kernel with
-respect to `μ.restrict A` (`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`).
-The bulk and edge scaling limits of random matrix theory are proved by passing to the limit in
-such determinants.
+For a kernel $`K : S \to S \to \mathbb{k}` and a measure $`\mu` on $`S`, the Fredholm determinant
+$`\det(I - K)` is defined here as Fredholm's series
+$`\sum_n \frac{(-1)^n}{n!} \int_{S^n} \det[K(x_i, x_j)] \, d\mu^n` ({forward}`TauCeti.fredholmDet`).
+Gap probabilities of determinantal point processes are Fredholm determinants: for a σ-finite
+reference measure $`\mu`, an almost everywhere positive semidefinite kernel and a measurable window
+$`A` with compact closure on which the diagonal $`K(x, x)` has finite integral, the probability that
+$`A` holds no point is the series of the kernel with respect to the restriction
+{name}`MeasureTheory.Measure.restrict` of $`\mu` to $`A`
+({name (scope := "TauCeti.Probability.Determinantal.GeneratingFunction")}`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`).
+The bulk and edge scaling limits of random matrix theory are proved by passing to the limit in such
+determinants.
 
-The series uses the values of `K` on the diagonals `xᵢ = xⱼ`, which may be null sets, so it is a
-function of the kernel and not of its integral operator on `L²(μ)`. For Lebesgue measure on
-`[0, 1]`, the kernel `1_{x = y}` defines the zero operator, whose determinant is `1`, while each of
-its kernel determinants is `1` almost everywhere and its series is `e⁻¹`. For suitable kernels,
-for instance continuous positive semidefinite kernels on a compact metric space with a finite
-Borel measure (by Mercer's theorem), the series is the determinant of the trace-class integral
-operator; that identification is not made here.
+The series uses the values of $`K` on the diagonals $`x_i = x_j`, which may be null sets, so it is a
+function of the kernel and not of its integral operator on $`L^2(\mu)`. For Lebesgue measure on
+$`[0, 1]`, the kernel $`1_{x = y}` defines the zero operator, whose determinant is $`1`, while each
+of its kernel determinants is $`1` almost everywhere and its series is $`e^{-1}`. For suitable
+kernels, for instance continuous positive semidefinite kernels on a compact metric space with a
+finite Borel measure (by Mercer's theorem), the series is the determinant of the trace-class
+integral operator; that identification is not made here.
 
-When `μ` is finite and carried by a set `s` on which `K` is bounded by `c`, Hadamard's inequality
-bounds the `n`-th kernel determinant by `(√n * c) ^ n`, so the `n`-th term of the series has norm
-at most `(√n * c * μ(S)) ^ n / n!`. Since `nⁿ / n! ≤ eⁿ`, these bounds are at most
-`(e * c * μ(S) / √n) ^ n`, which are summable, so the series converges to `fredholmDet K μ`
-(`TauCeti.hasSum_fredholmDet`, through `Real.summable_pow_mul_sqrt_mul_pow_div_factorial`).
-The same domination gives the continuity of the Fredholm determinant: if measurable kernels `Kᵢ`
-are uniformly bounded on `s` and converge pointwise on `s` to `K`, then the integrals of their
-kernel determinants over any set of tuples converge
-(`TauCeti.tendsto_setIntegral_det_submatrix`), and `det(I - Kᵢ) → det(I - K)`
-(`TauCeti.tendsto_fredholmDet`), in particular under uniform convergence on `s`
-(`TendstoUniformlyOn.tendsto_fredholmDet`). Quantitatively, the Fredholm
-determinant is Lipschitz in the sup norm of the kernel on `s`
-(`TauCeti.norm_fredholmDet_sub_le`).
+When $`\mu` is finite and carried by a set $`s` on which $`K` is bounded by $`c`, Hadamard's
+inequality bounds the $`n`-th kernel determinant by $`(\sqrt{n} \cdot c)^n`, so the $`n`-th term of
+the series has norm at most $`(\sqrt{n} \cdot c \cdot \mu(S))^n / n!`. Since $`n^n / n! \le e^n`,
+these bounds are at most $`(e \cdot c \cdot \mu(S) / \sqrt{n})^n`, which are summable, so the series
+converges to $`\det(I - K)` ({forward}`TauCeti.hasSum_fredholmDet`, through
+{name}`Real.summable_pow_mul_sqrt_mul_pow_div_factorial`). The same domination gives the continuity
+of the Fredholm determinant: if measurable kernels $`K_i` are uniformly bounded on $`s` and converge
+pointwise on $`s` to $`K`, then the integrals of their kernel determinants over any set of tuples
+converge ({forward}`TauCeti.tendsto_setIntegral_det_submatrix`), and
+$`\det(I - K_i) \to \det(I - K)` ({forward}`TauCeti.tendsto_fredholmDet`), in particular under
+uniform convergence on $`s` ({forward}`TendstoUniformlyOn.tendsto_fredholmDet`). Quantitatively, the
+Fredholm determinant is Lipschitz in the sup norm of the kernel on $`s`
+({forward}`TauCeti.norm_fredholmDet_sub_le`).
 
-Only the kernel determinants at points of a set carrying `μ` enter, so the Fredholm determinant
-depends only on the values of the kernel there, and a gauge change `h x * K x y * (h y)⁻¹` leaves
-it unchanged. A rank-one kernel `Matrix.vecMulVec φ ψ`, that is `φ x * ψ y`, has vanishing kernel
-determinants of every size `n ≥ 2`, and its Fredholm determinant is `1 - ∫ φ ψ dμ`
-(`TauCeti.fredholmDet_vecMulVec`). For `K = λ φ ⊗ conj φ` with `‖φ‖₂ = 1` this is `1 - λ`, which
-is negative for `λ > 1` and so is the void probability of no point process: if `λ > 1` and `φ`
-vanishes outside a bounded window, this positive semidefinite rank-one kernel is the kernel of no
-determinantal point process. On measurable windows `B j` on which `‖φ‖²` is integrable, the kernel
-`-r φ(x) conj(φ(y)) g(y)`, `g = ∑ⱼ (z j - 1) 1_{B j}`, has Fredholm determinant
-`1 + ∑ⱼ (r ∫_{B j} ‖φ‖² dμ) (z j - 1)` with respect to `μ` restricted to `⋃ⱼ B j`
-(`TauCeti.fredholmDet_neg_mul_mul_conj_mul_sum_indicator`).
+Only the kernel determinants at points of a set carrying $`\mu` enter, so the Fredholm determinant
+depends only on the values of the kernel there, and a gauge change
+$`h(x) \cdot K(x, y) \cdot h(y)^{-1}` leaves it unchanged. A rank-one kernel
+$`\operatorname{vecMulVec}(\varphi, \psi)`, that is $`\varphi(x) \cdot \psi(y)`, has vanishing
+kernel determinants of every size $`n \ge 2`, and its Fredholm determinant is
+$`1 - \int \varphi \psi \, d\mu` ({forward}`TauCeti.fredholmDet_vecMulVec`). For
+$`K = \lambda \varphi \otimes \operatorname{conj}(\varphi)` with $`\|\varphi\|_2 = 1` this is
+$`1 - \lambda`, which is negative for $`\lambda > 1` and so is the void probability of no point
+process: if $`\lambda > 1` and $`\varphi` vanishes outside a bounded window, this positive
+semidefinite rank-one kernel is the kernel of no determinantal point process. On measurable windows
+$`B(j)` on which $`\|\varphi\|^2` is integrable, the kernel
+$`-r \varphi(x) \operatorname{conj}(\varphi(y)) g(y)`, $`g = \sum_j (z(j) - 1) 1_{B(j)}`, has
+Fredholm determinant $`1 + \sum_j \left(r \int_{B(j)} \|\varphi\|^2 \, d\mu\right) (z(j) - 1)` with
+respect to $`\mu` restricted to $`\bigcup_j B(j)`
+({forward}`TauCeti.fredholmDet_neg_mul_mul_conj_mul_sum_indicator`).
 
 ## Main definitions
 
-* `TauCeti.fredholmDet K μ`: Fredholm's series `det(I - K)` of the kernel `K` with respect to `μ`.
+* {forward}`TauCeti.fredholmDet`: Fredholm's series $`\det(I - K)` of the kernel $`K` with respect
+  to $`\mu`.
 
 ## Main results
 
-* `TauCeti.fredholmDet_restrict`, `TauCeti.hasSum_fredholmDet_restrict`: the Fredholm determinant
-  on a set `A` as the series of the integrals over `Aⁿ`.
-* `TauCeti.integral_det_submatrix_fin_zero`, `TauCeti.norm_integral_det_submatrix_le`: the
-  `0`-th term of the series, and Hadamard's bound for its terms.
-* `TauCeti.integrable_det_submatrix`, `TauCeti.norm_setIntegral_det_submatrix_le`: the kernel
-  determinants of a bounded measurable kernel are integrable, and Hadamard's bound for their
-  integrals over any set of tuples.
-* `TauCeti.hasSum_fredholmDet`, `TauCeti.norm_fredholmDet_le`: convergence of the series for a
-  finite measure and a bounded kernel, and the resulting bound.
-* `TauCeti.norm_fredholmDet_sub_le`: the Lipschitz bound in the sup norm of the kernel.
-* `TauCeti.tendsto_setIntegral_det_submatrix`: convergence of the integrals of the kernel
+* {forward}`TauCeti.fredholmDet_restrict`, {forward}`TauCeti.hasSum_fredholmDet_restrict`: the
+  Fredholm determinant on a set $`A` as the series of the integrals over $`A^n`.
+* {forward}`TauCeti.integral_det_submatrix_fin_zero`,
+  {forward}`TauCeti.norm_integral_det_submatrix_le`: the $`0`-th term of the series, and Hadamard's
+  bound for its terms.
+* {forward}`TauCeti.integrable_det_submatrix`, {forward}`TauCeti.norm_setIntegral_det_submatrix_le`:
+  the kernel determinants of a bounded measurable kernel are integrable, and Hadamard's bound for
+  their integrals over any set of tuples.
+* {forward}`TauCeti.hasSum_fredholmDet`, {forward}`TauCeti.norm_fredholmDet_le`: convergence of the
+  series for a finite measure and a bounded kernel, and the resulting bound.
+* {forward}`TauCeti.norm_fredholmDet_sub_le`: the Lipschitz bound in the sup norm of the kernel.
+* {forward}`TauCeti.tendsto_setIntegral_det_submatrix`: convergence of the integrals of the kernel
   determinants under dominated pointwise convergence of the kernels.
-* `TauCeti.tendsto_fredholmDet`, `TendstoUniformlyOn.tendsto_fredholmDet`: continuity under
-  dominated pointwise convergence and under uniform convergence of the kernels.
-* `TauCeti.fredholmDet_congr`, `TauCeti.fredholmDet_gauge`: the Fredholm determinant depends only
-  on the kernel on a set carrying the measure, and is invariant under gauge changes.
-* `TauCeti.fredholmDet_zero`, `TauCeti.fredholmDet_zero_measure`,
-  `TauCeti.fredholmDet_vecMulVec`: the zero kernel, the zero measure and rank-one kernels.
-* `TauCeti.fredholmDet_neg_mul_mul_conj_mul_sum_indicator`: rank-one kernels `r φ(x) conj(φ(y))`
-  multiplied by a step function on windows.
+* {forward}`TauCeti.tendsto_fredholmDet`, {forward}`TendstoUniformlyOn.tendsto_fredholmDet`:
+  continuity under dominated pointwise convergence and under uniform convergence of the kernels.
+* {forward}`TauCeti.fredholmDet_congr`, {forward}`TauCeti.fredholmDet_gauge`: the Fredholm
+  determinant depends only on the kernel on a set carrying the measure, and is invariant under gauge
+  changes.
+* {forward}`TauCeti.fredholmDet_zero`, {forward}`TauCeti.fredholmDet_zero_measure`,
+  {forward}`TauCeti.fredholmDet_vecMulVec`: the zero kernel, the zero measure and rank-one kernels.
+* {forward}`TauCeti.fredholmDet_neg_mul_mul_conj_mul_sum_indicator`: rank-one kernels
+  $`r \varphi(x) \operatorname{conj}(\varphi(y))` multiplied by a step function on windows.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, (3.1.6) and §3.4.1.
 -/
 
@@ -108,15 +120,17 @@ namespace TauCeti
 
 variable {S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace S]
 
-/-- The **Fredholm determinant** `det(I - K)` of a kernel `K` with respect to a measure `μ`,
-defined as Fredholm's series `∑ₙ (-1)ⁿ / n! ∫_{Sⁿ} det [K (xᵢ, xⱼ)] dμⁿ`. The series converges
-when `μ` is finite and `K` is bounded on a set carrying `μ`
-(`TauCeti.hasSum_fredholmDet`); the Fredholm determinant on a set `A` is
-`fredholmDet K (μ.restrict A)`, the series of the integrals over `Aⁿ`
-(`TauCeti.fredholmDet_restrict`). The series depends on the values of `K` on the diagonals, so it
-is not determined by the integral operator of `K` on `L²(μ)`; for suitable kernels, for instance
-continuous positive semidefinite kernels on a compact metric space with a finite Borel measure, it
-is the determinant of that operator. -/
+/-- The *Fredholm determinant* $`\det(I - K)` of a kernel {lean}`K` with respect to a measure
+{lean}`μ`, defined as Fredholm's series
+$`\sum_n \frac{(-1)^n}{n!} \int_{S^n} \det[K(x_i, x_j)] \, d\mu^n`. The series converges when
+{lean}`μ` is finite and {lean}`K` is bounded on a set carrying {lean}`μ`
+({forward}`TauCeti.hasSum_fredholmDet`); the Fredholm determinant on a set $`A` is
+{name}`fredholmDet` of {lean}`K` and {name}`MeasureTheory.Measure.restrict` of {lean}`μ` to $`A`,
+the series of the integrals over $`A^n` ({forward}`TauCeti.fredholmDet_restrict`). The series
+depends on the values of {lean}`K` on the diagonals, so it is not determined by the integral
+operator of {lean}`K` on $`L^2(\mu)`; for suitable kernels, for instance continuous positive
+semidefinite kernels on a compact metric space with a finite Borel measure, it is the determinant of
+that operator. -/
 def fredholmDet (K : S → S → 𝕜) (μ : Measure S) : 𝕜 :=
   ∑' n : ℕ, (-1) ^ n / n.factorial *
     ∫ x : Fin n → S, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ)
@@ -126,8 +140,8 @@ theorem fredholmDet_def (K : S → S → 𝕜) (μ : Measure S) :
       ∫ x : Fin n → S, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ) :=
   (rfl)
 
-/-- **The Fredholm determinant on a set.** With respect to `μ` restricted to `A`, Fredholm's
-series is `∑ₙ (-1)ⁿ / n! ∫_{Aⁿ} det [K (xᵢ, xⱼ)] dμⁿ`. -/
+/-- *The Fredholm determinant on a set.* With respect to {lean}`μ` restricted to {lean}`A`,
+Fredholm's series is $`\sum_n \frac{(-1)^n}{n!} \int_{A^n} \det[K(x_i, x_j)] \, d\mu^n`. -/
 theorem fredholmDet_restrict (K : S → S → 𝕜) (μ : Measure S) [SigmaFinite μ] (A : Set S) :
     fredholmDet K (μ.restrict A) = ∑' n : ℕ, (-1) ^ n / n.factorial *
       ∫ x in univ.pi fun _ : Fin n ↦ A, ((Matrix.of K).submatrix x x).det
@@ -138,7 +152,8 @@ private theorem summable_sqrt_mul_pow_div_factorial (a : ℝ) :
     Summable fun n : ℕ ↦ (√(n : ℝ) * a) ^ n / n.factorial := by
   simpa using Real.summable_pow_mul_sqrt_mul_pow_div_factorial 0 a
 
-/-- The `0`-th term of the Fredholm series: the integral of the empty kernel determinant is `1`. -/
+/-- The $`0`-th term of the Fredholm series: the integral of the empty kernel determinant is $`1`.
+-/
 theorem integral_det_submatrix_fin_zero (K : S → S → 𝕜) (μ : Measure S) :
     ∫ x : Fin 0 → S, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ) = 1 := by
   rw [Measure.pi_of_empty]
@@ -146,8 +161,8 @@ theorem integral_det_submatrix_fin_zero (K : S → S → 𝕜) (μ : Measure S) 
 
 variable {K : S → S → 𝕜} {μ : Measure S} {s : Set S} {c : ℝ}
 
-/-- If `μ` is carried by `s` and `‖K x y‖ ≤ c` on `s × s`, then by Hadamard's inequality
-`‖det [K (xᵢ, xⱼ)]‖ ≤ (√n * c) ^ n` for `μⁿ`-almost every `x`. -/
+/-- If {lean}`μ` is carried by {lean}`s` and $`\|K x y\| \le c` on $`s \times s`, then by Hadamard's
+inequality $`\|\det[K(x_i, x_j)]\| \le (\sqrt{n} \cdot c)^n` for $`\mu^n`-almost every $`x`. -/
 theorem ae_norm_det_submatrix_le (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (n : ℕ) :
     ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ μ),
@@ -156,8 +171,9 @@ theorem ae_norm_det_submatrix_le (hs : ∀ᵐ x ∂μ, x ∈ s)
     simpa using norm_det_le_sqrt_card_mul_pow (A := (Matrix.of K).submatrix x x)
       fun i j ↦ hK _ (hx i) _ (hx j)
 
-/-- If the finite measure `μ` is carried by `s` and the measurable kernel `K` is bounded on
-`s × s`, the kernel determinants `det [K (xᵢ, xⱼ)]` are integrable with respect to `μⁿ`. -/
+/-- If the finite measure {lean}`μ` is carried by {lean}`s` and the measurable kernel {lean}`K` is
+bounded on $`s \times s`, the kernel determinants $`\det [K (x_i, x_j)]` are integrable with respect
+to $`\mu^n`. -/
 theorem integrable_det_submatrix [IsFiniteMeasure μ] (hKm : Measurable (uncurry K))
     (hs : ∀ᵐ x ∂μ, x ∈ s) (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (n : ℕ) :
     Integrable (fun x : Fin n → S ↦ ((Matrix.of K).submatrix x x).det)
@@ -165,9 +181,10 @@ theorem integrable_det_submatrix [IsFiniteMeasure μ] (hKm : Measurable (uncurry
   Integrable.of_bound (measurable_det_submatrix hKm).aestronglyMeasurable _
     (ae_norm_det_submatrix_le hs hK n)
 
-/-- **Hadamard's bound for integrals of kernel determinants.** If the finite measure `μ` is
-carried by `s` and `‖K x y‖ ≤ c` on `s × s`, then for every set `A` of `n`-tuples
-`‖∫_A det [K (xᵢ, xⱼ)] dμⁿ‖ ≤ (√n * c) ^ n * μ(S) ^ n`. -/
+/-- *Hadamard's bound for integrals of kernel determinants.* If the finite measure {lean}`μ` is
+carried by {lean}`s` and $`\|K x y\| \le c` on $`s \times s`, then for every set {lean}`A` of
+{lean}`n`-tuples
+$`\left\|\int_A \det[K(x_i, x_j)] \, d\mu^n\right\| \le (\sqrt{n} \cdot c)^n \cdot \mu(S)^n`. -/
 theorem norm_setIntegral_det_submatrix_le [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) {n : ℕ} (A : Set (Fin n → S)) :
     ‖∫ x in A, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ)‖ ≤
@@ -187,15 +204,17 @@ theorem norm_setIntegral_det_submatrix_le [IsFiniteMeasure μ] (hs : ∀ᵐ x �
       ((norm_nonneg _).trans hx).not_gt hc
   simp [h0]
 
-/-- **Hadamard's bound for the Fredholm terms.** If the finite measure `μ` is carried by `s` and
-`‖K x y‖ ≤ c` on `s × s`, then `‖∫_{Sⁿ} det [K (xᵢ, xⱼ)] dμⁿ‖ ≤ (√n * c) ^ n * μ(S) ^ n`. -/
+/-- *Hadamard's bound for the Fredholm terms.* If the finite measure {lean}`μ` is carried by
+{lean}`s` and $`\|K x y\| \le c` on $`s \times s`, then
+$`\left\|\int_{S^n} \det[K(x_i, x_j)] \, d\mu^n\right\| \le (\sqrt{n} \cdot c)^n \cdot \mu(S)^n`. -/
 theorem norm_integral_det_submatrix_le [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (n : ℕ) :
     ‖∫ x : Fin n → S, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ)‖ ≤
       (√(n : ℝ) * c) ^ n * μ.real univ ^ n := by
   simpa using norm_setIntegral_det_submatrix_le hs hK (n := n) univ
 
-/-- The `n`-th term of the Fredholm series is at most `(√n * (c * μ(S))) ^ n / n!`. -/
+/-- The {lean}`n`-th term of the Fredholm series is at most
+$`(\sqrt{n} \cdot (c \cdot \mu(S)))^n / n!`. -/
 private theorem norm_fredholm_term_le [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (n : ℕ) :
     ‖(-1 : 𝕜) ^ n / n.factorial *
@@ -206,8 +225,9 @@ private theorem norm_fredholm_term_le [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ,
   gcongr
   exact (norm_integral_det_submatrix_le hs hK n).trans_eq (by ring)
 
-/-- **Convergence of the Fredholm series.** If the finite measure `μ` is carried by a set `s` on
-which `K` is bounded, the Fredholm series of `K` converges to `fredholmDet K μ`. -/
+/-- *Convergence of the Fredholm series.* If the finite measure {lean}`μ` is carried by a set
+{lean}`s` on which {lean}`K` is bounded, the Fredholm series of {lean}`K` converges to
+{lean}`fredholmDet K μ`. -/
 theorem hasSum_fredholmDet [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) :
     HasSum (fun n : ℕ ↦ (-1 : 𝕜) ^ n / n.factorial *
@@ -216,9 +236,9 @@ theorem hasSum_fredholmDet [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
   ((summable_sqrt_mul_pow_div_factorial (c * μ.real univ)).of_norm_bounded
     (norm_fredholm_term_le hs hK)).hasSum
 
-/-- **Convergence of the Fredholm series on a set.** If `μ` restricted to `A` is finite and
-carried by a set `s` on which `K` is bounded, the series of the integrals over `Aⁿ` converges to
-`fredholmDet K (μ.restrict A)`. -/
+/-- *Convergence of the Fredholm series on a set.* If {lean}`μ` restricted to {lean}`A` is finite
+and carried by a set {lean}`s` on which {lean}`K` is bounded, the series of the integrals over
+$`A^n` converges to {lean}`fredholmDet K (μ.restrict A)`. -/
 theorem hasSum_fredholmDet_restrict [SigmaFinite μ] {A : Set S} [IsFiniteMeasure (μ.restrict A)]
     (hs : ∀ᵐ x ∂μ.restrict A, x ∈ s) (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) :
     HasSum (fun n : ℕ ↦ (-1 : 𝕜) ^ n / n.factorial *
@@ -227,16 +247,18 @@ theorem hasSum_fredholmDet_restrict [SigmaFinite μ] {A : Set S} [IsFiniteMeasur
       (fredholmDet K (μ.restrict A)) := by
   simpa only [Measure.restrict_pi_pi] using hasSum_fredholmDet hs hK
 
-/-- **Hadamard's bound for the Fredholm determinant.** If the finite measure `μ` is carried by `s`
-and `‖K x y‖ ≤ c` on `s × s`, then `‖det(I - K)‖ ≤ ∑ₙ (√n * c * μ(S)) ^ n / n!`. -/
+/-- *Hadamard's bound for the Fredholm determinant.* If the finite measure {lean}`μ` is carried by
+{lean}`s` and $`\|K x y\| \le c` on $`s \times s`, then
+$`\|\det(I - K)\| \le \sum_n (\sqrt{n} \cdot c \cdot \mu(S))^n / n!`. -/
 theorem norm_fredholmDet_le [IsFiniteMeasure μ] (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) :
     ‖fredholmDet K μ‖ ≤ ∑' n : ℕ, (√(n : ℝ) * (c * μ.real univ)) ^ n / n.factorial :=
   tsum_of_norm_bounded (summable_sqrt_mul_pow_div_factorial _).hasSum
     (norm_fredholm_term_le hs hK)
 
-/-- The Lipschitz constants of the Fredholm series are summable: by `√n ≤ √n * (|c| + 1)`, the
-`n`-th one is at most `n * (√n * ((|c| + 1) * m)) ^ n / n!`. -/
+/-- The Lipschitz constants of the Fredholm series are summable: by
+$`\sqrt{n} \le \sqrt{n} \cdot (|c| + 1)`, the $`n`-th one is at most
+$`n \cdot (\sqrt{n} \cdot ((|c| + 1) \cdot m))^n / n!`. -/
 private theorem summable_lipschitz_const (c : ℝ) {m : ℝ} (hm : 0 ≤ m) :
     Summable fun n : ℕ ↦ n * (√(n : ℝ) * c) ^ (n - 1) * √(n : ℝ) * m ^ n / n.factorial := by
   refine (Real.summable_pow_mul_sqrt_mul_pow_div_factorial 1 ((|c| + 1) * m)).of_norm_bounded
@@ -256,8 +278,9 @@ private theorem summable_lipschitz_const (c : ℝ) {m : ℝ} (hm : 0 ≤ m) :
         rw [mul_assoc (n : ℝ), ← pow_succ, Nat.sub_add_cancel hn, mul_assoc, ← mul_pow]
         ring
 
-/-- The `n`-th terms of the Fredholm series of two kernels that are bounded by `c` on `s × s` and
-differ there by at most `ε` differ by at most `n * (√n * c) ^ (n - 1) * √n * μ(S) ^ n / n! * ε`. -/
+/-- The {lean}`n`-th terms of the Fredholm series of two kernels that are bounded by {lean}`c` on
+$`s \times s` and differ there by at most {lean}`ε` differ by at most
+$`n \cdot (\sqrt{n} \cdot c)^{n - 1} \cdot \sqrt{n} \cdot \mu(S)^n / n! \cdot \varepsilon`. -/
 private theorem norm_fredholm_term_sub_le [IsFiniteMeasure μ] {L : S → S → 𝕜}
     (hKm : Measurable (uncurry K)) (hLm : Measurable (uncurry L)) (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (hL : ∀ x ∈ s, ∀ y ∈ s, ‖L x y‖ ≤ c) {ε : ℝ}
@@ -286,11 +309,11 @@ private theorem norm_fredholm_term_sub_le [IsFiniteMeasure μ] {L : S → S → 
         μ.real univ ^ n) := by gcongr
     _ = _ := by ring
 
-/-- **The Fredholm determinant is Lipschitz in the kernel** (AGZ §3.4.1). If the finite
-measure `μ` is carried by `s`, the measurable kernels `K` and `L` are bounded by `c` on `s × s`
-and differ there by at most `ε`, then
-`‖det(I - K) - det(I - L)‖ ≤ (∑ₙ n * (√n * c) ^ (n - 1) * √n * μ(S) ^ n / n!) * ε`; the series
-converges. -/
+/-- *The Fredholm determinant is Lipschitz in the kernel* (AGZ §3.4.1). If the finite measure
+{lean}`μ` is carried by {lean}`s`, the measurable kernels {lean}`K` and {lean}`L` are bounded by
+{lean}`c` on $`s \times s` and differ there by at most {lean}`ε`, then
+$`\|\det(I - K) - \det(I - L)\| \le \left(\sum_n n \cdot (\sqrt{n} \cdot c)^{n - 1} \cdot \sqrt{n} \cdot \mu(S)^n / n!\right) \cdot \varepsilon`;
+the series converges. -/
 theorem norm_fredholmDet_sub_le [IsFiniteMeasure μ] {L : S → S → 𝕜}
     (hKm : Measurable (uncurry K)) (hLm : Measurable (uncurry L)) (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hK : ∀ x ∈ s, ∀ y ∈ s, ‖K x y‖ ≤ c) (hL : ∀ x ∈ s, ∀ y ∈ s, ‖L x y‖ ≤ c) {ε : ℝ}
@@ -304,10 +327,10 @@ theorem norm_fredholmDet_sub_le [IsFiniteMeasure μ] {L : S → S → 𝕜}
   exact tsum_of_norm_bounded ((summable_lipschitz_const c measureReal_nonneg).mul_right ε).hasSum
     (norm_fredholm_term_sub_le hKm hLm hs hK hL hKL)
 
-/-- **Dominated convergence for integrals of kernel determinants.** Let the finite measure `μ` be
-carried by `s`, and let measurable kernels `Kᵢ` be eventually bounded by `c` on `s × s` and
-converge pointwise on `s × s` to `K`. Then for every set `A` of `n`-tuples,
-`∫_A det [Kᵢ (xₐ, x_b)] dμⁿ → ∫_A det [K (xₐ, x_b)] dμⁿ`. -/
+/-- *Dominated convergence for integrals of kernel determinants.* Let the finite measure {lean}`μ`
+be carried by {lean}`s`, and let measurable kernels {lean}`Kᵢ` be eventually bounded by {lean}`c` on
+$`s \times s` and converge pointwise on $`s \times s` to {lean}`K`. Then for every set {lean}`A` of
+{lean}`n`-tuples, $`\int_A \det[K_i(x_a, x_b)] \, d\mu^n \to \int_A \det[K(x_a, x_b)] \, d\mu^n`. -/
 theorem tendsto_setIntegral_det_submatrix {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     [IsFiniteMeasure μ] {Kᵢ : ι → S → S → 𝕜} (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hm : ∀ᶠ i in l, Measurable (uncurry (Kᵢ i)))
@@ -324,9 +347,10 @@ theorem tendsto_setIntegral_det_submatrix {ι : Type*} {l : Filter ι} [l.IsCoun
   refine (continuous_id.matrix_det.tendsto _).comp ?_
   exact tendsto_pi_nhds.2 fun a ↦ tendsto_pi_nhds.2 fun b ↦ hlim _ (hx a) _ (hx b)
 
-/-- **Continuity of the Fredholm determinant under dominated convergence.** Let the finite
-measure `μ` be carried by `s`, and let measurable kernels `Kᵢ` be eventually bounded by `c` on
-`s × s` and converge pointwise on `s × s` to `K`. Then `det(I - Kᵢ) → det(I - K)`. -/
+/-- *Continuity of the Fredholm determinant under dominated convergence.* Let the finite measure
+{lean}`μ` be carried by {lean}`s`, and let measurable kernels {lean}`Kᵢ` be eventually bounded by
+{lean}`c` on $`s \times s` and converge pointwise on $`s \times s` to {lean}`K`. Then
+$`\det(I - K_i) \to \det(I - K)`. -/
 theorem tendsto_fredholmDet {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     [IsFiniteMeasure μ] {Kᵢ : ι → S → S → 𝕜} (hs : ∀ᵐ x ∂μ, x ∈ s)
     (hm : ∀ᶠ i in l, Measurable (uncurry (Kᵢ i)))
@@ -339,9 +363,10 @@ theorem tendsto_fredholmDet {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated
   simpa only [Measure.restrict_univ] using
     (tendsto_setIntegral_det_submatrix hs hm hb hlim (n := n) univ).const_mul _
 
-/-- **Continuity of the Fredholm determinant under uniform convergence.** If the finite measure
-`μ` is carried by `s`, `K` is bounded on `s × s`, and measurable kernels `Kᵢ` converge to `K`
-uniformly on `s × s`, then `det(I - Kᵢ) → det(I - K)`. -/
+/-- *Continuity of the Fredholm determinant under uniform convergence.* If the finite measure
+{lean}`μ` is carried by {lean}`s`, {lean}`K` is bounded on $`s \times s`, and measurable kernels
+{lean}`Kᵢ` converge to {lean}`K` uniformly on $`s \times s`, then $`\det(I - K_i) \to \det(I - K)`.
+-/
 theorem _root_.TendstoUniformlyOn.tendsto_fredholmDet {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] [IsFiniteMeasure μ] {Kᵢ : ι → S → S → 𝕜}
     (h : TendstoUniformlyOn (fun i ↦ uncurry (Kᵢ i)) (uncurry K) l (s ×ˢ s))
@@ -353,8 +378,8 @@ theorem _root_.TendstoUniformlyOn.tendsto_fredholmDet {ι : Type*} {l : Filter �
   exact (h.eventually_forall_norm_le_add_one fun _ hq ↦ hK _ hq.1 _ hq.2).mono
     fun i hi x hx y hy ↦ hi (x, y) (mk_mem_prod hx hy)
 
-/-- **Gauge invariance.** A gauge change `h x * K x y * (h y)⁻¹` by a nowhere-vanishing `h` leaves
-the Fredholm determinant unchanged. -/
+/-- *Gauge invariance.* A gauge change $`h(x) \cdot K(x, y) \cdot h(y)^{-1}` by a nowhere-vanishing
+{lean}`h` leaves the Fredholm determinant unchanged. -/
 theorem fredholmDet_gauge (K : S → S → 𝕜) {h : S → 𝕜} (hh : ∀ y, h y ≠ 0) (μ : Measure S) :
     fredholmDet (fun y z ↦ h y * K y z * (h z)⁻¹) μ = fredholmDet K μ := by
   simp only [fredholmDet_def, det_submatrix_gauge K hh]
@@ -371,7 +396,7 @@ theorem fredholmDet_congr {L : S → S → 𝕜} (hs : ∀ᵐ x ∂μ, x ∈ s)
   ext i j
   exact hKL _ (hx i) _ (hx j)
 
-/-- The Fredholm determinant with respect to the zero measure is `1`. -/
+/-- The Fredholm determinant with respect to the zero measure is $`1`. -/
 @[simp]
 theorem fredholmDet_zero_measure (K : S → S → 𝕜) : fredholmDet K (0 : Measure S) = 1 := by
   rw [fredholmDet_def, tsum_eq_single 0 fun n hn ↦ ?_]
@@ -382,9 +407,9 @@ theorem fredholmDet_zero_measure (K : S → S → 𝕜) : fredholmDet K (0 : Mea
       simp [hn]
     simp [this]
 
-/-- **Rank-one kernels.** The rank-one matrix `Matrix.vecMulVec φ ψ`, read as the kernel
-`(x, y) ↦ φ x * ψ y`, has vanishing kernel determinants of every size `n ≥ 2`, so its Fredholm
-determinant is `1 - ∫ φ ψ dμ`. -/
+/-- *Rank-one kernels.* The rank-one matrix {lean}`Matrix.vecMulVec φ ψ`, read as the kernel
+{lean}`fun (x y : S) ↦ φ x * ψ y`, has vanishing kernel determinants of every size $`n \ge 2`, so
+its Fredholm determinant is $`1 - \int \varphi \psi \, d\mu`. -/
 theorem fredholmDet_vecMulVec (φ ψ : S → 𝕜) (μ : Measure S) :
     fredholmDet (fun x y ↦ vecMulVec φ ψ x y) μ = 1 - ∫ x, φ x * ψ x ∂μ := by
   have hdet (n : ℕ) (hn : 2 ≤ n) (x : Fin n → S) :
@@ -406,10 +431,11 @@ theorem fredholmDet_vecMulVec (φ ψ : S → 𝕜) (μ : Measure S) :
   · have h2 : 2 ≤ n := by simp at hn; omega
     simp [hdet n h2]
 
-/-- **Fredholm determinants of rank-one kernels on windows.** If `‖φ‖²` is integrable on the
-measurable windows `B j`, then for the rank-one kernel `r φ(x) conj(φ(y))` and every `z`,
-`det(I + K M_g) = 1 + ∑ⱼ (r ∫_{B j} ‖φ‖² dμ) (z j - 1)`, `g = ∑ⱼ (z j - 1) 1_{B j}`, with respect to
-`μ` restricted to `⋃ⱼ B j`. -/
+/-- *Fredholm determinants of rank-one kernels on windows.* If $`\|\varphi\|^2` is integrable on the
+measurable windows $`B(j)`, then for the rank-one kernel
+$`r \varphi(x) \operatorname{conj}(\varphi(y))` and every {lean}`z`,
+$`\det(I + K M_g) = 1 + \sum_j \left(r \int_{B(j)} \|\varphi\|^2 \, d\mu\right) (z(j) - 1)`,
+$`g = \sum_j (z(j) - 1) 1_{B(j)}`, with respect to {lean}`μ` restricted to $`\bigcup_j B(j)`. -/
 theorem fredholmDet_neg_mul_mul_conj_mul_sum_indicator {m : ℕ} {B : Fin m → Set S} {φ : S → 𝕜}
     (hB : ∀ j, MeasurableSet (B j)) (hφ : ∀ j, IntegrableOn (fun x ↦ ‖φ x‖ ^ 2) (B j) μ) (r : ℝ)
     (z : Fin m → 𝕜) :
@@ -445,7 +471,7 @@ theorem fredholmDet_neg_mul_mul_conj_mul_sum_indicator {m : ℕ} {B : Fin m → 
   push_cast
   ring
 
-/-- The Fredholm determinant of the zero kernel is `1`. -/
+/-- The Fredholm determinant of the zero kernel is $`1`. -/
 @[simp]
 theorem fredholmDet_zero (μ : Measure S) : fredholmDet (0 : S → S → 𝕜) μ = 1 := by
   have := fredholmDet_vecMulVec (0 : S → 𝕜) 0 μ

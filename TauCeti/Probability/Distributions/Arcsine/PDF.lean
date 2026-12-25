@@ -10,22 +10,26 @@ public import Mathlib.Probability.HasLaw
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Beta.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary arcsine density
 
-The arcsine law has density `1 / (π * √(x * (1 - x)))` on the open unit interval,
-and zero elsewhere. Identifying it with the beta density supplies the density,
-`HasPDF`, and Radon–Nikodym interfaces without another normalization argument.
-The assigned endpoint values are zero; the density is unbounded near both endpoints.
-Transported to `[-1, 1]` by `t ↦ 2 * t - 1`, the law has density `π⁻¹ * √(1 - x²)⁻¹` on
-`(-1, 1)` (`TauCeti.Probability.arcsineMeasure_map_two_mul_sub_one_eq_withDensity`), and
-transported to `[-2, 2]` by `t ↦ 4 * t - 2` it has density `π⁻¹ * √(4 - x²)⁻¹` on `(-2, 2)`
-(`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`).
+The arcsine law has density {forward_lean}`1 / (π * √(x * (1 - x)))` on the open unit interval, and
+zero elsewhere. Identifying it with the beta density supplies the density,
+{name}`MeasureTheory.HasPDF`, and Radon–Nikodym interfaces without another normalization argument.
+The assigned endpoint values are zero; the density is unbounded near both endpoints. Transported to
+$`[-1, 1]` by $`t \mapsto 2 \cdot t - 1`, the law has density $`\pi^{-1} \cdot \sqrt{1 - x^2}^{-1}`
+on $`(-1, 1)` ({forward}`TauCeti.Probability.arcsineMeasure_map_two_mul_sub_one_eq_withDensity`),
+and transported to $`[-2, 2]` by $`t \mapsto 4 \cdot t - 2` it has density
+$`\pi^{-1} \cdot \sqrt{4 - x^2}^{-1}` on $`(-2, 2)`
+({forward}`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`).
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 25.
 -/
 
@@ -111,8 +115,9 @@ theorem arcsineMeasure_eq_withDensity : arcsineMeasure = volume.withDensity arcs
   funext x
   rw [arcsinePDF_eq_ofReal, arcsinePDFReal_eq_betaPDFReal, betaPDF]
 
-/-- Transported to `[-1, 1]` by `t ↦ 2 * t - 1`, the arcsine law has density
-`π⁻¹ * √(1 - x²)⁻¹` on `(-1, 1)`: it is the centred beta law of shape `1 / 2`. -/
+/-- Transported to $`[-1, 1]` by $`t \mapsto 2 \cdot t - 1`, the arcsine law has density
+$`\pi^{-1} \cdot \sqrt{1 - x^2}^{-1}` on $`(-1, 1)`: it is the centred beta law of shape $`1 / 2`.
+-/
 theorem arcsineMeasure_map_two_mul_sub_one_eq_withDensity :
     arcsineMeasure.map (fun t ↦ 2 * t - 1) =
       (volume.restrict (Ioo (-1) 1)).withDensity
@@ -127,8 +132,8 @@ theorem arcsineMeasure_map_two_mul_sub_one_eq_withDensity :
   rw [beta_one_half_one_half, show (1 : ℝ) / 2 - 1 = -(1 / 2) by norm_num, rpow_neg hx,
     ← sqrt_eq_rpow, ← sqrt_inv, div_eq_inv_mul]
 
-/-- Transported to `[-2, 2]` by `t ↦ 4 * t - 2`, the arcsine law has density
-`π⁻¹ * √(4 - x²)⁻¹` on `(-2, 2)`. -/
+/-- Transported to $`[-2, 2]` by $`t \mapsto 4 \cdot t - 2`, the arcsine law has density
+$`\pi^{-1} \cdot \sqrt{4 - x^2}^{-1}` on $`(-2, 2)`. -/
 theorem arcsineMeasure_map_four_mul_sub_two_eq_withDensity :
     arcsineMeasure.map (fun t ↦ 4 * t - 2) =
       (volume.restrict (Ioo (-2) 2)).withDensity

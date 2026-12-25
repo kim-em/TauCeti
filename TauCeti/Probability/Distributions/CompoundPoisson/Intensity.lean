@@ -6,24 +6,29 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superposition of compound Poisson laws
 
-A finite jump intensity `ν` determines a compound Poisson law with rate `ν univ` and
-normalized jump measure `cond ν univ`. Adding two intensities convolves their laws, so jumps
-in disjoint measurable regions can be separated into independent compound Poisson sums.
-Zero intensity gives the point mass at zero, even though its normalized jump measure is zero.
-For any intensity `ν` and set `s`, the rate `(ν s).toNNReal` and jump law `cond ν s` give a
-probability law (`isProbabilityMeasure_compoundPoissonMeasure_cond`): when `ν s` is zero or
-infinite, `(ν s).toNNReal` vanishes and the law is the point mass at zero.
+A finite jump intensity $`\nu` determines a compound Poisson law with rate
+$`\nu(\operatorname{univ})` and normalized jump measure
+$`\operatorname{cond}(\nu, \operatorname{univ})`. Adding two intensities convolves their laws, so
+jumps in disjoint measurable regions can be separated into independent compound Poisson sums. Zero
+intensity gives the point mass at zero, even though its normalized jump measure is zero. For any
+intensity $`\nu` and set $`s`, the rate `(ν s).toNNReal` and jump law {forward_lean}`cond ν s` give
+a probability law
+({forward (full := TauCeti.Probability.isProbabilityMeasure_compoundPoissonMeasure_cond)}`isProbabilityMeasure_compoundPoissonMeasure_cond`):
+when $`\nu s` is zero or infinite, `(ν s).toNNReal` vanishes and the law is the point mass at zero.
 
 The characteristic-function formula uses the unnormalized intensity directly. This avoids
 requiring positive mass for each part when decomposing an intensity.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, chapter XVII, §2.
 -/
 
@@ -36,9 +41,10 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The rate `(ν s).toNNReal` and jump law `cond ν s` of any intensity `ν` on any set `s` give a
-probability law. When `ν s` is zero or infinite, `(ν s).toNNReal = 0` and the law is the point
-mass at zero; otherwise `cond ν s` is a probability measure. -/
+/-- The rate {lean}`(ν s).toNNReal` and jump law {lean}`cond ν s` of any intensity {lean}`ν` on any
+set {lean}`s` give a probability law. When {lean}`ν s` is zero or infinite,
+{lean}`(ν s).toNNReal = 0` and the law is the point mass at zero; otherwise {lean}`cond ν s` is a
+probability measure. -/
 instance isProbabilityMeasure_compoundPoissonMeasure_cond
     {E : Type*} [AddMonoid E] [MeasurableSpace E] (ν : Measure E) (s : Set E) :
     IsProbabilityMeasure (compoundPoissonMeasure (ν s).toNNReal (cond ν s)) := by

@@ -9,31 +9,39 @@ public import TauCeti.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Efron–Stein inequality
 
 This file proves the Efron–Stein inequality for a square-integrable measurable function of
-independent coordinates, stated on `Measure.pi` over an arbitrary finite index type. If `X` has law
-`Measure.pi μ`, then `Var f(X) ≤ ∑ i, E[Var_i f(X)]`, where `Var_i f(x)` is the variance of
-`y ↦ f (Function.update x i y)` under `μ i`, i.e. the variance of `f` in the `i`-th coordinate
-with all other coordinates frozen.
+independent coordinates, stated on {name (full := MeasureTheory.Measure.pi)}`Measure.pi` over an
+arbitrary finite index type. If $`X` has law $`\bigotimes_i \mu i`, then
+$`\operatorname{Var} f(X) \le \sum_i \mathbb{E}[\operatorname{Var}_i f(X)]`, where
+$`\operatorname{Var}_i f(x)` is the variance of $`y \mapsto f(\operatorname{update}(x, i, y))`
+under $`\mu i`, i.e.
+the variance of $`f` in the $`i`-th coordinate with all other coordinates frozen.
 
-The two-factor law of total variance `evariance_prod_eq` and Jensen bound
-`MeasureTheory.Integrable.evariance_integral_prod_le` yield the two-factor Efron–Stein inequality
-`evariance_prod_le`. The finite-coordinate proof is by induction on the number of coordinates,
-followed by transport along an equivalence `Fin n ≃ ι`.
+The two-factor law of total variance
+{name (full := TauCeti.Probability.evariance_prod_eq)}`evariance_prod_eq` and Jensen bound
+{name}`MeasureTheory.Integrable.evariance_integral_prod_le` yield the two-factor Efron–Stein
+inequality {name (full := TauCeti.Probability.evariance_prod_le)}`evariance_prod_le`. The
+finite-coordinate proof is by induction on the number of coordinates, followed by transport along an
+equivalence {forward_lean}`Fin n ≃ ι`.
 
 ## Main results
 
-* `TauCeti.Probability.efronStein`: the Efron–Stein inequality on `Measure.pi` over a finite index
-  type, with arbitrary (dependent) coordinate spaces.
-* `TauCeti.Probability.variance_pi_le_sum_integral_variance`: its real-valued form.
+* {forward}`TauCeti.Probability.efronStein`: the Efron–Stein inequality on
+  {name (full := MeasureTheory.Measure.pi)}`Measure.pi` over a finite index type, with arbitrary
+  (dependent) coordinate spaces.
+* {forward}`TauCeti.Probability.variance_pi_le_sum_integral_variance`: its real-valued form.
 
 ## References
 
-* B. Efron and C. Stein, *The jackknife estimate of variance*, Ann. Statist. 9 (1981), 586–596.
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* B. Efron and C. Stein, _The jackknife estimate of variance_, Ann. Statist. 9 (1981), 586–596.
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 3.1.
 -/
 
@@ -49,7 +57,7 @@ namespace TauCeti.Probability
 
 universe u
 
-/-- The Efron–Stein inequality on `Measure.pi` over `Fin 0`. -/
+/-- The Efron–Stein inequality on {name}`Measure.pi` over {lean}`Fin 0`. -/
 private theorem efronStein_zero {α : Fin 0 → Type u} [∀ i, MeasurableSpace (α i)]
     (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)] {f : (∀ i, α i) → ℝ} :
     evariance f (Measure.pi μ) ≤
@@ -64,7 +72,7 @@ private theorem efronStein_zero {α : Fin 0 → Type u} [∀ i, MeasurableSpace 
   rw [evariance, hc default]
   simp [h0]
 
-/-- The average, over the remaining coordinates, of the variance in coordinate `0` is the `i = 0`
+/-- The average, over the remaining coordinates, of the variance in coordinate $`0` is the $`i = 0`
 term of the Efron–Stein sum. -/
 private theorem lintegral_evariance_piFinSuccAbove_symm_zero {n : ℕ} {α : Fin (n + 1) → Type u}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
@@ -82,7 +90,7 @@ private theorem lintegral_evariance_piFinSuccAbove_symm_zero {n : ℕ} {α : Fin
     Fin.update_insertNth]
   rw [lintegral_const, measure_univ, mul_one]
 
-/-- The Efron–Stein inequality on `Measure.pi` over `Fin n`. -/
+/-- The Efron–Stein inequality on {name}`Measure.pi` over {lean}`Fin n`. -/
 private theorem efronStein_fin : ∀ {n : ℕ} {α : Fin n → Type u} [∀ i, MeasurableSpace (α i)]
     (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)] {f : (∀ i, α i) → ℝ},
     Measurable f → MemLp f 2 (Measure.pi μ) →
@@ -141,9 +149,10 @@ private theorem efronStein_fin : ∀ {n : ℕ} {α : Fin n → Type u} [∀ i, M
           ∫⁻ x, G 0 x ∂Measure.pi μ := add_le_add h1 h2.le
       _ = ∑ i, ∫⁻ x, G i x ∂Measure.pi μ := by rw [Fin.sum_univ_succAbove _ 0, add_comm]
 
-/-- **The Efron–Stein inequality** on `Measure.pi` over a finite index type: for a square
-integrable measurable function `f` of independent coordinates, the variance of `f` is at most the
-sum over `i` of the average variance of `f` in coordinate `i` with the other coordinates frozen. -/
+/-- *The Efron–Stein inequality* on {name}`Measure.pi` over a finite index type: for a square
+integrable measurable function {lean}`f` of independent coordinates, the variance of {lean}`f` is at
+most the sum over $`i` of the average variance of {lean}`f` in coordinate $`i` with the other
+coordinates frozen. -/
 theorem efronStein {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type u}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
     {f : (∀ i, α i) → ℝ} (hf : Measurable f) (hL : MemLp f 2 (Measure.pi μ)) :
@@ -180,10 +189,10 @@ theorem efronStein {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type 
         Equiv.sum_comp e fun i =>
           ∫⁻ x, evariance (fun y => f (Function.update x i y)) (μ i) ∂Measure.pi μ
 
-/-- **The Efron–Stein inequality** on `Measure.pi` over a finite index type, in real form: for a
-square integrable measurable function `f` of independent coordinates, the variance of `f` is at
-most the sum over `i` of the average variance of `f` in coordinate `i` with the other coordinates
-frozen. -/
+/-- *The Efron–Stein inequality* on {name}`Measure.pi` over a finite index type, in real form: for a
+square integrable measurable function {lean}`f` of independent coordinates, the variance of
+{lean}`f` is at most the sum over $`i` of the average variance of {lean}`f` in coordinate $`i` with
+the other coordinates frozen. -/
 theorem variance_pi_le_sum_integral_variance {ι : Type*} [Fintype ι] [DecidableEq ι]
     {α : ι → Type u} [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i))
     [∀ i, IsProbabilityMeasure (μ i)] {f : (∀ i, α i) → ℝ} (hf : Measurable f)

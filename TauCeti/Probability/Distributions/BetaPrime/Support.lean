@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Probability.Distributions.BetaPrime.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of beta-prime distributions
 
 This file identifies the positivity set of the beta-prime density and the exact topological
 support of the corresponding measure. For positive shape parameters, the density is positive
-exactly on `(0, ∞)`, while the measure has support `[0, ∞)`. Thus zero belongs to the
+exactly on $`(0, \infty)`, while the measure has support $`[0, \infty)`. Thus zero belongs to the
 topological support even though a beta-prime variable is almost surely strictly positive.
 
 ## Main results
 
-* `TauCeti.Probability.betaPrimePDFReal_pos_iff` and
-  `TauCeti.Probability.betaPrimePDF_pos_iff` characterize positivity of the totalized densities;
-* `TauCeti.Probability.support_betaPrimePDFReal` and
-  `TauCeti.Probability.support_betaPrimePDF` identify their function supports;
-* `TauCeti.Probability.support_betaPrimeMeasure` gives the topological support in every
+* {forward}`TauCeti.Probability.betaPrimePDFReal_pos_iff` and
+  {forward}`TauCeti.Probability.betaPrimePDF_pos_iff` characterize positivity of the totalized
+  densities;
+* {forward}`TauCeti.Probability.support_betaPrimePDFReal` and
+  {forward}`TauCeti.Probability.support_betaPrimePDF` identify their function supports;
+* {forward}`TauCeti.Probability.support_betaPrimeMeasure` gives the topological support in every
   parameter regime.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 25.
 -/
 
@@ -63,8 +67,8 @@ theorem betaPrimePDFReal_pos_iff :
     · intro h
       exact (hab ⟨h.1, h.2.1⟩).elim
 
-/-- The `ℝ≥0∞`-valued beta-prime density is positive exactly at positive shape parameters and a
-positive sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued beta-prime density is positive exactly at positive shape
+parameters and a positive sample point. -/
 @[simp]
 theorem betaPrimePDF_pos_iff :
     0 < betaPrimePDF a b x ↔ 0 < a ∧ 0 < b ∧ 0 < x := by

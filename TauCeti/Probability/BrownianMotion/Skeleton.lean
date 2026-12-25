@@ -15,21 +15,25 @@ import TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel
 import TauCeti.Probability.Process.Kolmogorov.Basic
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
+set_option doc.verso true
+
 /-!
 # Brownian Gaussian skeletons on time sets
 
-Construct a Gaussian skeleton on any subset of nonnegative real time, with
-Mathlib's `BrownianReal.projectiveFamily` as its finite-dimensional laws, not independent
-Gaussian marginals. The coordinate process satisfies every positive even-moment Kolmogorov
-bound. No path continuity or law on continuous path space is asserted here.
+Construct a Gaussian skeleton on any subset of nonnegative real time, with Mathlib's
+{name (full := ProbabilityTheory.BrownianReal.projectiveFamily)}`BrownianReal.projectiveFamily` as
+its finite-dimensional laws, not independent Gaussian marginals. The coordinate process satisfies
+every positive even-moment Kolmogorov bound. No path continuity or law on continuous path space is
+asserted here.
 
-The finite-dimensional laws are indexed directly by finite sets of nonnegative real times
-contained in the time set. Their single-coordinate Gaussian laws, increment laws, covariance
-and `IsGaussianProcess` property are available for arbitrary processes with these laws.
+The finite-dimensional laws are indexed directly by finite sets of nonnegative real times contained
+in the time set. Their single-coordinate Gaussian laws, increment laws, covariance and
+{name}`ProbabilityTheory.IsGaussianProcess` property are available for arbitrary processes with
+these laws.
 
-The construction uses `Set.exists_measurePreserving_finset`
-and `ProbabilityTheory.isKolmogorovProcess_of_hasLaw_sub_gaussianReal`.
-See Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+The construction uses {name}`Set.exists_measurePreserving_finset`
+and {name}`ProbabilityTheory.isKolmogorovProcess_of_hasLaw_sub_gaussianReal`.
+See Karatzas–Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
 Chapter 2, §2, for the Gaussian skeleton construction.
 -/
 
@@ -70,7 +74,7 @@ theorem hasLaw_sub_gaussianReal_of_hasLaw_brownianRealProjectiveFamily (s t : S)
   exact (BrownianReal.measurePreserving_eval_sub_eval_projectiveFamily I
     ⟨s.val, by simp [I]⟩ ⟨t.val, by simp [I]⟩).comp_hasLaw (hX I hI)
 
-/-- Brownian finite-dimensional laws give covariance `min s t`, not independent marginals. -/
+/-- Brownian finite-dimensional laws give covariance {lean}`min s t`, not independent marginals. -/
 theorem covariance_eq_min_of_hasLaw_brownianRealProjectiveFamily (s t : S) :
     cov[X s, X t; P] = min (s.val : ℝ) (t.val : ℝ) := by
   classical
@@ -98,8 +102,8 @@ end Laws
 
 /-- Every set of nonnegative real times supports a probability law with the Brownian
 finite-dimensional Gaussian laws and all positive even-moment Kolmogorov bounds. The
-finite-dimensional marginals are indexed by finite sets `I ⊆ S` of the original times. In
-particular, this applies to nonnegative rational times. The choice `n = 2` gives exponents 4
+finite-dimensional marginals are indexed by finite sets $`I \subseteq S` of the original times. In
+particular, this applies to nonnegative rational times. The choice $`n = 2` gives exponents 4
 and 2 and constant 3. -/
 theorem exists_measurePreserving_brownianRealProjectiveFamily_isKolmogorovProcess
     (S : Set ℝ≥0) :

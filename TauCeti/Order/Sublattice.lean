@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.Sublattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublattices of a modular lattice
 
 A sublattice of a modular lattice is modular, since its supremum and infimum are those of the
 ambient lattice. For instance, the subspaces invariant under an endomorphism
-(`Module.End.invtSubmodule`) form a modular lattice.
+({name (scope := "Mathlib.Algebra.Module.Submodule.Invariant")}`Module.End.invtSubmodule`) form a
+modular lattice.
 
 ## Main results
 
-* `Sublattice.instIsModularLatticeCoe`: a sublattice of a modular lattice is modular.
+* {forward}`Sublattice.instIsModularLatticeCoe`: a sublattice of a modular lattice is modular.
 -/
 
 public section

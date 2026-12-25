@@ -11,6 +11,9 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Probability.BrownianMotion.Tilted
 import TauCeti.Probability.Process.ElementaryDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brownian exponential as an integral
@@ -23,15 +26,17 @@ This supplies the integral equation for the stochastic exponential with constant
 parameter. All statements concern a fixed finite horizon and the original filtration;
 no continuous integral process or strong SDE solution is asserted here.
 
-`coeFn_l2Integral_smul_toLp_exponentialMartingale` gives the integral equation, including zero
-parameters and zero horizons. `memLp_exponentialMartingale_predictableMeasure` supplies
-its integrand domain. For an increment pairing that does not require a predictable version,
-see `IsFilteredPreBrownianReal.setIntegral_exponentialMartingale_mul_sub` in
-`TauCeti.Probability.BrownianMotion.Tilted`.
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.coeFn_l2Integral_smul_toLp_exponentialMartingale)}`coeFn_l2Integral_smul_toLp_exponentialMartingale`
+gives the integral equation, including zero parameters and zero horizons.
+{forward (full := ProbabilityTheory.IsPreBrownianReal.memLp_exponentialMartingale_predictableMeasure)}`memLp_exponentialMartingale_predictableMeasure`
+supplies its integrand domain. For an increment pairing that does not require a predictable version,
+see
+{name (full := TauCeti.Probability.IsFilteredPreBrownianReal.setIntegral_exponentialMartingale_mul_sub)}`IsFilteredPreBrownianReal.setIntegral_exponentialMartingale_mul_sub`
+in {module}`TauCeti.Probability.BrownianMotion.Tilted`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 and §3.5.
 -/
 
@@ -49,7 +54,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
 namespace ProbabilityTheory.IsPreBrownianReal
 
-/-- A predictable Brownian exponential belongs to every finite `Lᵖ` on a finite horizon.
+/-- A predictable Brownian exponential belongs to every finite $`L^p` on a finite horizon.
 Neither continuity of paths nor usual conditions on the filtration are needed. -/
 theorem memLp_exponentialMartingale_predictableMeasure
     (hW : IsPreBrownianReal W P) (hpred : IsStronglyPredictable ℱ W)
@@ -181,7 +186,7 @@ private theorem norm_sq_exponential_integrand
     mul_zero, exp_zero]
 
 /-- The constant-parameter Brownian exponential satisfies its stochastic integral equation
-in the completed predictable L² integral: `∫₀ᵀ θ Z_u dW_u = Z_T - 1`.
+in the completed predictable L² integral: $`\int_0^T \theta Z_u \, dW_u = Z_T - 1`.
 The predictable Brownian version must be supplied explicitly on a raw filtration. -/
 theorem coeFn_l2Integral_smul_toLp_exponentialMartingale
     (hW : IsFilteredPreBrownianReal ℱ W P) (hpred : IsStronglyPredictable ℱ W)

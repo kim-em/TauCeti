@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Distributions.Cauchy
 
 import TauCeti.MeasureTheory.Measure.Measurability
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the Cauchy distribution
 
@@ -24,7 +26,7 @@ namespace TauCeti.Probability
     Measurable fun q : (ℝ × ℝ≥0) × ℝ => cauchyPDF q.1.1 q.1.2 q.2 := by
   simp only [cauchyPDF, cauchyPDFReal]
   fun_prop
-/-- **The Cauchy family is measurable in its location and scale.**
+/-- *The Cauchy family is measurable in its location and scale.*
 
 The zero-scale fibre is a Dirac measure and is split off. -/
 @[fun_prop] theorem measurable_cauchyMeasure :

@@ -12,51 +12,60 @@ import TauCeti.Probability.Distributions.Gaussian.Conditional.BayesUpdate
 import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 import TauCeti.InformationTheory.KullbackLeibler.Gaussian
 import TauCeti.Probability.Distributions.Chi.Gaussian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The posterior-conditioned surrogate of a denoising diffusion model
 
 Denoising diffusion models are trained on a surrogate of the path divergence
-`klDiv (forwardPath μ₀ β T) (modelPath π κ T)`, in which the reverse step of the forward chain
-from time `t` to time `t - 1`, which is unknown, is replaced by the DDPM posterior
-`postKernel β t`, the explicit Gaussian law of the state at time `t - 1` given the initial state
-`x₀` and the state at time `t`. Writing `ρₜ = μ₀ ⊗ₘ noiseKernel (alphaBar β t)` for the joint law
-of the states at times `0` and `t`, the surrogate term for a model kernel `κ` is
-`klDiv (ρₜ ⊗ₘ postKernel β t) (ρₜ ⊗ₘ Kernel.prodMkLeft _ κ)`.
+$`\operatorname{klDiv}(\operatorname{forwardPath}(\mu_0, \beta, T), \operatorname{modelPath}(\pi, \kappa, T))`,
+in which the reverse step of the forward chain from time $`t` to time $`t - 1`, which is unknown, is
+replaced by the DDPM posterior $`\operatorname{postKernel}(\beta, t)`, the explicit Gaussian law of
+the state at time $`t - 1` given the initial state $`x_0` and the state at time $`t`. Writing
+$`\rho_t = \mu_0 \otimes_m \operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t))` for the
+joint law of the states at times $`0` and $`t`, the surrogate term for a model kernel $`\kappa` is
+$`\operatorname{klDiv}(\rho_t \otimes_m \operatorname{postKernel}(\beta, t), \rho_t \otimes_m \operatorname{prodMkLeft}(\kappa))`,
+where $`\operatorname{prodMkLeft}(\kappa)` is $`\kappa` read as a kernel that ignores $`x_0`.
 
-This file proves that the forward chain does have the posterior as its conditional law of the
-state at time `t - 1` given the states at times `0` and `t`, and that each surrogate term is the
-corresponding term `klDiv (qₜ ⊗ₘ rev t) (qₜ ⊗ₘ κ)` of the path divergence, where `qₜ` is the law
-of the state at time `t` and `rev t` a reverse kernel of the forward chain, plus a term that does
-not depend on the model: the conditional mutual information of the states at times `0` and
-`t - 1` given the state at time `t`. So whenever that conditional mutual information is finite, as
-it is for `t ≥ 2`, minimizing the `t`-th surrogate term over model kernels is minimizing the
-corresponding reverse-step term.
+This file proves that the forward chain does have the posterior as its conditional law of the state
+at time $`t - 1` given the states at times $`0` and $`t`, and that each surrogate term is the
+corresponding term
+$`\operatorname{klDiv}(q_t \otimes_m \operatorname{rev}(t), q_t \otimes_m \kappa)` of the path
+divergence, where $`q_t` is the law of the state at time $`t` and $`\operatorname{rev}(t)` a reverse
+kernel of the forward chain, plus a term that does not depend on the model: the conditional mutual
+information of the states at times $`0` and $`t - 1` given the state at time $`t`. So whenever that
+conditional mutual information is finite, as it is for $`t \ge 2`, minimizing the $`t`-th surrogate
+term over model kernels is minimizing the corresponding reverse-step term.
 
 ## Main results
 
-* `TauCeti.Probability.forwardPath_map_posterior`: the joint law of `((x 0, x t), x (t - 1))`
-  under the forward path law is `(μ₀ ⊗ₘ noiseKernel (alphaBar β t)) ⊗ₘ postKernel β t`.
-* `TauCeti.Probability.klDiv_posterior_eq_add`: **the surrogate identity**. The surrogate term
-  with model kernel `κ` is `klDiv (qₜ ⊗ₘ rev t) (qₜ ⊗ₘ κ)` plus the surrogate term with
-  `κ = rev t`.
-* `TauCeti.Probability.klDiv_posterior_rev_le`: that conditional mutual information is at most
-  `(d / 2) * log ((1 - alphaBar β t) / ((1 - β t) * (1 - alphaBar β (t - 1))))` for `t ≥ 2`,
-  whatever the initial law, so for `t ≥ 2` the `t`-th surrogate term exceeds the corresponding
-  reverse-step term by a finite amount.
+* {forward}`TauCeti.Probability.forwardPath_map_posterior`: the joint law of
+  $`((x(0), x(t)), x(t - 1))` under the forward path law is
+  $`(\mu_0 \otimes_m \operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t))) \otimes_m \operatorname{postKernel}(\beta, t)`.
+* {forward}`TauCeti.Probability.klDiv_posterior_eq_add`: *the surrogate identity*. The surrogate
+  term with model kernel $`\kappa` is
+  $`\operatorname{klDiv}(q_t \otimes_m \operatorname{rev}(t), q_t \otimes_m \kappa)` plus the
+  surrogate term with $`\kappa = \operatorname{rev}(t)`.
+* {forward}`TauCeti.Probability.klDiv_posterior_rev_le`: that conditional mutual information is at
+  most
+  $`(d / 2) \cdot \log((1 - \operatorname{alphaBar}(\beta, t)) / ((1 - \beta(t)) \cdot (1 - \operatorname{alphaBar}(\beta, t - 1))))`
+  for $`t \ge 2`, whatever the initial law, so for $`t \ge 2` the $`t`-th surrogate term exceeds the
+  corresponding reverse-step term by a finite amount.
 
 ## Implementation notes
 
-The bound on the conditional mutual information compares the reverse kernel with the Gaussian
-kernel `x ↦ N(x / √(1 - β t), β t / (1 - β t))`: by the surrogate identity it is at most the
-posterior-conditioned term for that kernel, which is an explicit average of divergences between
-isotropic Gaussians.
+The bound on the conditional mutual information compares the reverse kernel with the Gaussian kernel
+$`x \mapsto N(x / \sqrt{1 - \beta t}, \beta t / (1 - \beta t))`: by the surrogate identity it is at
+most the posterior-conditioned term for that kernel, which is an explicit average of divergences
+between isotropic Gaussians.
 
 ## References
 
 * J. Sohl-Dickstein, E. Weiss, N. Maheswaranathan and S. Ganguli, *Deep unsupervised learning using
   nonequilibrium thermodynamics*, ICML 2015, equation (14) and Appendix B.
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equation (5) and Appendix A.
 -/
 
@@ -68,11 +77,12 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {β : ℕ → ℝ} {t T : ℕ}
 
-/-- **The DDPM posterior is the conditional law of the forward chain.** For a schedule with noise
-levels in `[0, 1]` and `alphaBar β t < 1` (which forces `t ≥ 1`), the joint law of the states at
-times `0` and `t`, together with the state at time `t - 1`, under the forward path law is
-`(μ₀ ⊗ₘ noiseKernel (alphaBar β t)) ⊗ₘ postKernel β t`: given the states `x₀` and `x` at times
-`0` and `t`, the state at time `t - 1` has law `postKernel β t (x₀, x)`. -/
+/-- *The DDPM posterior is the conditional law of the forward chain.* For a schedule with noise
+levels in $`[0, 1]` and {lean}`alphaBar β t < 1` (which forces $`t \ge 1`), the joint law of the
+states at times $`0` and {lean}`t`, together with the state at time $`t - 1`, under the forward path
+law is {lean}`(μ₀ ⊗ₘ noiseKernel (alphaBar β t)) ⊗ₘ postKernel β t`: given the states $`x_0` and
+$`x` at times $`0` and {lean}`t`, the state at time $`t - 1` has law
+$`\operatorname{postKernel}(\beta, t, (x_0, x))`. -/
 theorem forwardPath_map_posterior (μ₀ : Measure (EuclideanSpace ℝ ι)) [SFinite μ₀]
     (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (hab : alphaBar β t < 1) (htT : t ≤ T) :
     (forwardPath μ₀ β T).map (fun x ↦ ((pathEval 0 (Nat.zero_le T) x, pathEval t htT x),
@@ -108,12 +118,13 @@ theorem forwardPath_map_posterior (μ₀ : Measure (EuclideanSpace ℝ ι)) [SFi
   · funext p
     simp [MeasurableEquiv.prodAssoc]
 
-/-- **The surrogate identity.** Let `rev` be reverse kernels of the forward chain through time
-`T`, and `t ≤ T` with `alphaBar β t < 1` (which forces `t ≥ 1`). For every Markov kernel `κ`, the
-posterior-conditioned surrogate term with model kernel `κ` is the reverse-step term
-`klDiv (qₜ ⊗ₘ rev t) (qₜ ⊗ₘ κ)` of the path divergence, with `qₜ = forwardMarginal μ₀ β t`, plus
-the conditional mutual information of the states at times `0` and `t - 1` given the state at
-time `t`, which is the surrogate term for `κ = rev t` and does not depend on `κ`. -/
+/-- *The surrogate identity.* Let {lean}`rev` be reverse kernels of the forward chain through time
+{lean}`T`, and $`t \le T` with {lean}`alphaBar β t < 1` (which forces $`t \ge 1`). For every Markov
+kernel {lean}`κ`, the posterior-conditioned surrogate term with model kernel {lean}`κ` is the
+reverse-step term $`\operatorname{klDiv}(q_t \otimes_m \operatorname{rev}(t), q_t \otimes_m \kappa)`
+of the path divergence, with $`q_t = \operatorname{forwardMarginal}(\mu_0, \beta, t)`, plus the
+conditional mutual information of the states at times $`0` and $`t - 1` given the state at time
+{lean}`t`, which is the surrogate term for {lean}`κ = rev t` and does not depend on {lean}`κ`. -/
 theorem klDiv_posterior_eq_add (μ₀ : Measure (EuclideanSpace ℝ ι)) [IsFiniteMeasure μ₀]
     (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (hab : alphaBar β t < 1) (htT : t ≤ T)
     {rev : ℕ → Kernel (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι)} [∀ t, IsMarkovKernel (rev t)]
@@ -135,9 +146,9 @@ theorem klDiv_posterior_eq_add (μ₀ : Measure (EuclideanSpace ℝ ι)) [IsFini
   exact isReverseKernel_iff.1 hrev t ht htT
 
 /-- The divergence of the posterior from the Gaussian kernel
-`x ↦ N(x / √(1 - β t), β t / (1 - β t))` at the state
-`√(alphaBar β t) • x₀ + √(1 - alphaBar β t) • e` at time `t` is a variance mismatch, in terms of
-the ratio `r` of the two variances, plus a multiple of `‖e‖ ^ 2`. -/
+$`x \mapsto N(x / \sqrt{1 - \beta t}, \beta t / (1 - \beta t))` at the state
+{lean}`√(alphaBar β t) • x₀ + √(1 - alphaBar β t) • e` at time {lean}`t` is a variance mismatch, in
+terms of the ratio $`r` of the two variances, plus a multiple of $`\|e\|^2`. -/
 private theorem klDiv_postKernel_gaussianKernel (hβ₀ : 0 < β t) (hβ₁ : β t < 1)
     (ha₁ : alphaBar β t < 1)
     (hr : 0 < (1 - β t) * (1 - alphaBar β (t - 1)) / (1 - alphaBar β t))
@@ -172,13 +183,14 @@ private theorem klDiv_postKernel_gaussianKernel (hβ₀ : 0 < β t) (hβ₁ : β
   congr 2
   field_simp
 
-/-- **The conditional mutual information of a posterior-conditioned term is finite**, with no
-moment assumption on the initial law. Let `rev` be reverse kernels of the forward chain through
-time `T`, and let `t ≤ T` with `0 < β t < 1` and `alphaBar β (t - 1) < 1` (which forces
-`t ≥ 2`). Then the conditional mutual information of the states at times `0` and `t - 1` given
-the state at time `t`, the surrogate term for the reverse kernel `rev t`, is at most
-`(d / 2) * log ((1 - alphaBar β t) / ((1 - β t) * (1 - alphaBar β (t - 1))))`, where `d` is the
-dimension. -/
+/-- *The conditional mutual information of a posterior-conditioned term is finite*, with no moment
+assumption on the initial law. Let {lean}`rev` be reverse kernels of the forward chain through time
+{lean}`T`, and let $`t \le T` with $`0 < \beta t < 1` and {lean}`alphaBar β (t - 1) < 1` (which
+forces $`t \ge 2`). Then the conditional mutual information of the states at times $`0` and $`t - 1`
+given the state at time {lean}`t`, the surrogate term for the reverse kernel {lean}`rev t`, is at
+most
+$`(d / 2) \cdot \log((1 - \operatorname{alphaBar}(\beta, t)) / ((1 - \beta(t)) \cdot (1 - \operatorname{alphaBar}(\beta, t - 1))))`,
+where $`d` is the dimension. -/
 theorem klDiv_posterior_rev_le (μ₀ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ₀]
     (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (hβ₀ : 0 < β t) (hβ₁ : β t < 1)
     (hab : alphaBar β (t - 1) < 1) (htT : t ≤ T)

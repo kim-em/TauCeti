@@ -9,26 +9,33 @@ public import TauCeti.Probability.Distributions.BetaGas.Basic
 
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation of the beta gas
 
-Dilating a configuration of `n` particles by `a` multiplies each of the `n (n - 1) / 2` pairwise
-interactions `|xᵢ - xⱼ|^β` by `|a|^β` and turns the potential `V` into `s ↦ V (a s)`. The change
-of variables `x = a u`, with Jacobian `|a|ⁿ`, therefore relates the gas with potential `V` to the
-gas with the dilated potential: for `a ≠ 0` the partition function of the dilated potential is
-`(|a|ⁿ |a|^(β n (n - 1) / 2))⁻¹` times that of `V`, and the image of the dilated gas under
-`u ↦ a u` is the gas with potential `V`.
+Dilating a configuration of $`n` particles by $`a` multiplies each of the $`n(n - 1) / 2` pairwise
+interactions $`|x_i - x_j|^{\beta}` by $`|a|^{\beta}` and turns the potential $`V` into
+$`s \mapsto V(a s)`. The change of variables $`x = a u`, with Jacobian $`|a|^n`, therefore relates
+the gas with potential $`V` to the gas with the dilated potential: for $`a \ne 0` the partition
+function of the dilated potential is $`(|a|^n |a|^{\beta n (n - 1) / 2})^{-1}` times that of $`V`,
+and the image of the dilated gas under $`u \mapsto a u` is the gas with potential $`V`.
 
 ## Main results
 
-* `betaGasWeight_smul`: the weight at a dilated configuration.
-* `betaGasPartitionFunction_comp_mul`: the partition function of the dilated potential.
-* `map_smul_betaGasMeasure_comp_mul`: dilating the gas with potential `s ↦ V (a s)` by `a` gives
-  the gas with potential `V`.
-* `map_neg_betaGasMeasure`: for an even potential, the reflection `x ↦ -x` preserves the gas.
-* `betaGasMeasure_setOf_exists_lt_neg`: for an even potential, some particle lies below `-M`
-  exactly as likely as some particle lies above `M`.
+* {forward (full := TauCeti.Probability.betaGasWeight_smul)}`betaGasWeight_smul`: the weight at a
+  dilated configuration.
+* {forward (full := TauCeti.Probability.betaGasPartitionFunction_comp_mul)}`betaGasPartitionFunction_comp_mul`:
+  the partition function of the dilated potential.
+* {forward (full := TauCeti.Probability.map_smul_betaGasMeasure_comp_mul)}`map_smul_betaGasMeasure_comp_mul`:
+  dilating the gas with potential $`s \mapsto V(a s)` by $`a` gives the gas with potential $`V`.
+* {forward (full := TauCeti.Probability.map_neg_betaGasMeasure)}`map_neg_betaGasMeasure`: for an
+  even potential, the reflection $`x \mapsto -x` preserves the gas.
+* {forward (full := TauCeti.Probability.betaGasMeasure_setOf_exists_lt_neg)}`betaGasMeasure_setOf_exists_lt_neg`:
+  for an even potential, some particle lies below $`-M` exactly as likely as some particle lies
+  above $`M`.
 -/
 
 public section
@@ -39,9 +46,9 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- **The beta-gas weight at a dilated configuration.** Dilating the particles by `a` multiplies
-each of the `n (n - 1) / 2` pairwise interactions by `|a| ^ β` and turns the potential `V` into
-`s ↦ V (a s)`. -/
+/-- *The beta-gas weight at a dilated configuration.* Dilating the particles by {lean}`a` multiplies
+each of the $`n(n - 1) / 2` pairwise interactions by $`|a|^{\beta}` and turns the potential
+{lean}`V` into $`s \mapsto V(a s)`. -/
 theorem betaGasWeight_smul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (a : ℝ) (u : Fin n → ℝ) :
     betaGasWeight n β V (a • u) =
       |a| ^ (β * n.choose 2) * betaGasWeight n β (fun s ↦ V (a * s)) u := by
@@ -54,9 +61,10 @@ theorem betaGasWeight_smul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (a : ℝ) (u :
   rw [rpow_mul (abs_nonneg _), rpow_natCast]
   ring
 
-/-- **The partition function of a dilated potential.** For `a ≠ 0`, the change of variables
-`x = a u` shows that the partition function of `s ↦ V (a s)` is that of `V` divided by the
-Jacobian `|a|ⁿ` and by the factor `|a| ^ (β n (n - 1) / 2)` of the pairwise interactions. -/
+/-- *The partition function of a dilated potential.* For $`a \ne 0`, the change of variables
+$`x = a u` shows that the partition function of $`s \mapsto V(a s)` is that of {lean}`V` divided by
+the Jacobian $`|a|^n` and by the factor $`|a|^{\beta n (n - 1) / 2}` of the pairwise interactions.
+-/
 theorem betaGasPartitionFunction_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {a : ℝ} (ha : a ≠ 0) :
     betaGasPartitionFunction n β (fun s ↦ V (a * s)) =
       (|a| ^ n * |a| ^ (β * n.choose 2))⁻¹ * betaGasPartitionFunction n β V := by
@@ -67,8 +75,8 @@ theorem betaGasPartitionFunction_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ)
   rw [betaGasPartitionFunction_def, betaGasPartitionFunction_def, mul_inv, mul_comm (_ ^ n)⁻¹,
     mul_assoc, ← h, inv_mul_cancel_left₀ hβ]
 
-/-- The beta-gas density of the dilated potential `s ↦ V (a s)` is the density of the gas with
-potential `V`, evaluated at the dilated configuration, times the Jacobian `|a|ⁿ`. -/
+/-- The beta-gas density of the dilated potential $`s \mapsto V(a s)` is the density of the gas with
+potential {lean}`V`, evaluated at the dilated configuration, times the Jacobian $`|a|^n`. -/
 private theorem betaGasPDFReal_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {a : ℝ} (ha : a ≠ 0)
     (u : Fin n → ℝ) :
     betaGasPDFReal n β (fun s ↦ V (a * s)) u = |a| ^ n * betaGasPDFReal n β V (a • u) := by
@@ -78,9 +86,10 @@ private theorem betaGasPDFReal_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {
     betaGasWeight_smul]
   field_simp
 
-/-- **Dilation of the beta gas.** If `y` is distributed as the beta gas with potential
-`s ↦ V (a s)` for `a ≠ 0`, then `a y` is distributed as the beta gas with potential `V`. For the
-quadratic potential this identifies gases whose confinement differs by a constant factor. -/
+/-- *Dilation of the beta gas.* If $`y` is distributed as the beta gas with potential
+$`s \mapsto V(a s)` for $`a \ne 0`, then $`a y` is distributed as the beta gas with potential
+{lean}`V`. For the quadratic potential this identifies gases whose confinement differs by a constant
+factor. -/
 theorem map_smul_betaGasMeasure_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {a : ℝ} (ha : a ≠ 0) :
     (betaGasMeasure n β (fun s ↦ V (a * s))).map (a • ·) = betaGasMeasure n β V := by
   let e : (Fin n → ℝ) ≃ᵐ (Fin n → ℝ) := MeasurableEquiv.smul₀ a ha
@@ -105,8 +114,8 @@ theorem map_smul_betaGasMeasure_comp_mul (n : ℕ) (β : ℝ) (V : ℝ → ℝ) 
     Measure.map_smul _ e.measurable.aemeasurable, hmap, hvol, withDensity_smul_measure, smul_smul,
     hc, one_smul, betaGasMeasure_def]
 
-/-- **Reflection of the beta gas.** For an even potential `V`, the reflection `x ↦ -x` of all
-particles preserves the beta gas: this is the dilation by `-1`. -/
+/-- *Reflection of the beta gas.* For an even potential {lean}`V`, the reflection $`x \mapsto -x` of
+all particles preserves the beta gas: this is the dilation by $`-1`. -/
 @[simp]
 theorem map_neg_betaGasMeasure (n : ℕ) (β : ℝ) {V : ℝ → ℝ} (hV : ∀ s, V (-s) = V s) :
     (betaGasMeasure n β V).map Neg.neg = betaGasMeasure n β V := by
@@ -114,8 +123,8 @@ theorem map_neg_betaGasMeasure (n : ℕ) (β : ℝ) {V : ℝ → ℝ} (hV : ∀ 
   simp only [neg_one_mul, hV, neg_one_smul] at h
   exact h
 
-/-- **Reflection of the extreme particles.** For an even potential `V`, some particle of the beta
-gas lies below `-M` exactly as likely as some particle lies above `M`. -/
+/-- *Reflection of the extreme particles.* For an even potential {lean}`V`, some particle of the
+beta gas lies below $`-M` exactly as likely as some particle lies above {lean}`M`. -/
 theorem betaGasMeasure_setOf_exists_lt_neg (n : ℕ) (β : ℝ) {V : ℝ → ℝ} (hV : ∀ s, V (-s) = V s)
     (M : ℝ) :
     betaGasMeasure n β V {y | ∃ j, y j < -M} = betaGasMeasure n β V {y | ∃ j, M < y j} := by

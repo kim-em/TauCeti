@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.Pi
 
+set_option doc.verso true
+
 /-!
 # Bases for finite powers of a filter
 

@@ -11,14 +11,18 @@ import TauCeti.Probability.Distributions.Dirichlet.StickBreaking.Basic
 import TauCeti.Probability.Distributions.Beta.Basic
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Sharp integrability of Dirichlet mixed powers
 
-For a Dirichlet vector with at least two coordinates and positive shapes `a`, the product
-`∏ i, x i ^ q i` is integrable exactly when every shifted shape `a i + q i` is positive.
-Together with `integral_prod_rpow_dirichletMeasure`, this gives the exact domain of the
-Gamma-ratio moment formula. The one-coordinate exception is covered by
-`integrable_prod_rpow_dirichletMeasure_of_card_eq_one`.
+For a Dirichlet vector with at least two coordinates and positive shapes $`a`, the product
+$`\prod_i x(i)^{q(i)}` is integrable exactly when every shifted shape $`a(i) + q(i)` is positive. Together
+with
+{name (full := TauCeti.Probability.integral_prod_rpow_dirichletMeasure)}`integral_prod_rpow_dirichletMeasure`,
+this gives the exact domain of the Gamma-ratio moment formula. The one-coordinate exception is
+covered by
+{name (full := TauCeti.Probability.integrable_prod_rpow_dirichletMeasure_of_card_eq_one)}`integrable_prod_rpow_dirichletMeasure_of_card_eq_one`.
 
 Necessity follows from the single-step Beta–Dirichlet factorization: after fixing a positive
 remainder vector by Fubini, the mixed power becomes a nonzero constant times a Beta mixed
@@ -26,7 +30,7 @@ power. Its endpoint singularity detects the shifted shape of the distinguished c
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

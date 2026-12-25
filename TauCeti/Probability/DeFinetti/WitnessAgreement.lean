@@ -17,30 +17,38 @@ import TauCeti.Probability.DeFinetti.JointRectangle
 import TauCeti.Probability.DeFinetti.ViaKoopman.Theorem
 -- Non-public: `conditionallyIID_ae_unique` identifies the two witnesses.
 import TauCeti.Probability.Exchangeability.ConditionallyIID.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Agreement of the canonical de Finetti witnesses
 
 For the coordinate process on path space, two routes to de Finetti's theorem produce two canonical
-directing measures. The default and `L²` routes use the tail-conditioned witness
-`tailConditionalProbabilityMeasure`; the Koopman route uses
-`invariantConditionalProbabilityMeasure`, which conditions on the shift-invariant σ-algebra instead.
-This file shows that, under a contractable finite path law, the two random probability measures
-agree almost everywhere, so results stated for one witness transfer to the other.
+directing measures. The default and $`L^2` routes use the tail-conditioned witness
+{name}`TauCeti.Probability.tailConditionalProbabilityMeasure`; the Koopman route uses
+{name}`TauCeti.Probability.invariantConditionalProbabilityMeasure`, which conditions on the
+shift-invariant σ-algebra instead. This file shows that, under a contractable finite path law, the
+two random probability measures agree almost everywhere, so results stated for one witness transfer
+to the other.
 
 The underlying σ-algebras are not identified: the invariant and tail measurable spaces can differ,
-already over `Bool` (`invariants_shift_lt_pathTail`). Nor are the witnesses equal pointwise. The
-agreement is the a.e. uniqueness of directing measures, `conditionallyIID_ae_unique`.
+already over {name}`Bool`
+({name (scope := "TauCeti.Probability.Process.Tail.ShiftInvariant")}`TauCeti.Probability.invariants_shift_lt_pathTail`).
+Nor are the witnesses equal pointwise. The agreement is the a.e. uniqueness of directing measures,
+{name (full := TauCeti.Probability.conditionallyIID_ae_unique)}`conditionallyIID_ae_unique`.
 
 ## Main results
 
-* `ContractableLaw.invariantConditionalProbabilityMeasure_ae_eq_directingProbabilityMeasure` — the
-  Koopman and tail-conditioned witnesses of a contractable finite path law agree almost
+* {forward (full := TauCeti.Probability.ContractableLaw.invariantConditionalProbabilityMeasure_ae_eq_directingProbabilityMeasure)}`ContractableLaw.invariantConditionalProbabilityMeasure_ae_eq_directingProbabilityMeasure`
+  — the Koopman and tail-conditioned witnesses of a contractable finite path law agree almost
   everywhere.
 
-Exchangeable path laws are covered through `ExchangeableLaw.contractableLaw`. The `L²` witness
-theorem `Contractable.conditionallyIIDWith_directingProbabilityMeasure` names the same
-tail-conditioned witness, so it needs no separate comparison.
+Exchangeable path laws are covered through
+{name (scope := "TauCeti.Probability.Exchangeability.PathSpace.Exchangeable.ToContractable")}`TauCeti.Probability.ExchangeableLaw.contractableLaw`.
+The $`L^2` witness theorem
+{name (scope := "TauCeti.Probability.DeFinetti.ViaL2.ConditionallyIID")}`TauCeti.Probability.Contractable.conditionallyIIDWith_directingProbabilityMeasure`
+names the same tail-conditioned witness, so it needs no separate comparison.
 -/
 
 public section
@@ -53,7 +61,7 @@ namespace TauCeti
 
 namespace Probability
 
-/-- **The Koopman and tail-conditioned witnesses agree.** For a contractable finite path law on a
+/-- *The Koopman and tail-conditioned witnesses agree.* For a contractable finite path law on a
 standard Borel state space, the conditional law of the first coordinate given the shift-invariant
 σ-algebra agrees almost everywhere with the canonical tail-conditioned directing measure of the
 coordinate process. -/

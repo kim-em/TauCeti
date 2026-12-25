@@ -7,15 +7,17 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+
 /-!
 # The non-strict relation induced by a strict relation
 
-`LE.ofLT` defines the non-strict comparison by negating the reverse strict comparison.
+{name}`LE.ofLT` defines the non-strict comparison by negating the reverse strict comparison.
 -/
 
 public section
 
-/-- For the relation induced by `LE.ofLT`, `a ≤ b` means that `b < a` is false. -/
+/-- For the relation induced by {name}`LE.ofLT`, $`a \le b` means that $`b < a` is false. -/
 @[simp]
 theorem LE.ofLT_le_iff {α : Type*} [LT α] {a b : α} : (LE.ofLT α).le a b ↔ ¬ b < a :=
   Iff.rfl

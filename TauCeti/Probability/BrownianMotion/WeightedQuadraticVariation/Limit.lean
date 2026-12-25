@@ -10,6 +10,9 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.RiemannSums
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Probability.Process.ContinuousAE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted weighted quadratic sums converge to time integrals
@@ -17,26 +20,27 @@ import TauCeti.Probability.Process.ContinuousAE
 For an adapted real process H with almost surely continuous paths and uniformly bounded
 second moments on a compact interval, the sums
 
-`∑ H(tᵢ) (B(tᵢ₊₁) - B(tᵢ))²`
+$`\sum H(t_i) (B(t_{i+1}) - B(t_i))^2`
 
 converge in probability to the ordinary samplewise integral of H in time. In particular this
 applies to bounded continuous adapted weights. The grid is deterministic, may have repeated
 dates, and need not be nested. Brownian increment laws relative to the filtration suffice;
 neither continuity of B nor usual filtration conditions enter this argument.
 
-The centered sums have second moment at most `2 M (tₙ - t₀) δ`, where M bounds the expected
+The centered sums have second moment at most $`2 M (t_n - t_0) \delta`, where M bounds the expected
 squared heights and δ bounds the mesh. The remaining time sums converge
 pathwise by continuity. These are the quadratic terms in the partition proof of Itô's formula;
 no stochastic integral or bracket is assumed here.
 
-When B has almost surely continuous paths, the weights `g (B tᵢ)` for any continuous `g : ℝ → ℝ`
-need no moment bound (`tendstoInMeasure_sum_comp_mul_sq_sub`): the theorem is applied to the
-truncations of `g` to `[-R, R]`, and the sums localize to the events on which the path stays in
-`[-R, R]`.
+When B has almost surely continuous paths, the weights $`g(B(t_i))` for any continuous
+$`g : \mathbb{R} \to \mathbb{R}` need no moment bound
+({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.tendstoInMeasure_sum_comp_mul_sq_sub)}`tendstoInMeasure_sum_comp_mul_sq_sub`):
+the theorem is applied to the truncations of $`g` to $`[-R, R]`, and the sums localize to the events
+on which the path stays in $`[-R, R]`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -137,7 +141,7 @@ theorem tendstoInMeasure_sum_mul_sq_sub_sub (hB : IsFilteredPreBrownianReal ℱ 
 
 /-- Left-weighted Brownian quadratic sums converge in probability to the samplewise time
 integral of an adapted almost surely continuous process with uniformly bounded second moments.
-The integral uses real time via `Real.toNNReal`; no value outside the interval is used. -/
+The integral uses real time via {name}`Real.toNNReal`; no value outside the interval is used. -/
 theorem tendstoInMeasure_sum_mul_sq_sub (hB : IsFilteredPreBrownianReal ℱ B P)
     {H : ℝ≥0 → Ω → ℝ} {a b : ℝ≥0} {M : ℝ}
     (hH : ∀ u ∈ Icc a b, Measurable[ℱ u] (H u))
@@ -201,11 +205,12 @@ theorem tendstoInMeasure_sum_mul_sq_sub (hB : IsFilteredPreBrownianReal ℱ B P)
         (((hBm (t (ks k) (i + 1))).sub
           (hBm (t (ks k) i))).pow_const 2)).aestronglyMeasurable
 
-/-- Left-weighted Brownian quadratic sums with weights `g (B tᵢ)` converge in probability to the
-samplewise time integral of `g ∘ B`, for every continuous `g : ℝ → ℝ`, when `B` has almost
-surely continuous paths. No moment of `g ∘ B` is assumed: on the event that the path stays in
-`[-R, R]` up to the horizon, the weights agree with those of the bounded function `g` composed
-with the truncation to `[-R, R]`, and these events exhaust almost every path. -/
+/-- Left-weighted Brownian quadratic sums with weights $`g(B(t_i))` converge in probability to the
+samplewise time integral of $`g \circ B`, for every continuous $`g : \mathbb{R} \to \mathbb{R}`,
+when {lean}`B` has almost surely continuous paths. No moment of $`g \circ B` is assumed: on the
+event that the path stays in $`[-R, R]` up to the horizon, the weights agree with those of the
+bounded function {lean}`g` composed with the truncation to $`[-R, R]`, and these events exhaust
+almost every path. -/
 theorem tendstoInMeasure_sum_comp_mul_sq_sub (hB : IsFilteredPreBrownianReal ℱ B P)
     (hcont : ∀ᵐ ω ∂P, Continuous (B · ω)) {g : ℝ → ℝ} (hg : Continuous g) {a b : ℝ≥0}
     {ι : Type*} {l : Filter ι} {n : ι → ℕ} {t : ι → ℕ → ℝ≥0}

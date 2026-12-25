@@ -8,50 +8,55 @@ module
 public import Mathlib.Order.ModularLattice
 public import TauCeti.Order.Catenary
 import TauCeti.Order.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of modular lattices, and complements adapted to a flag
 
-In a modular lattice Krull dimension is additive on intervals: for `a ≤ b ≤ c`,
-`dim [a, c] = dim [a, b] + dim [b, c]`, finite or not. Consequently every saturated chain from `a`
-to `c`, that is every composition series of the interval `[a, c]`, has length `dim [a, c]`, and a
-modular lattice of finite Krull dimension is catenary. For the lattice of submodules of a module
-this is the additivity of length and the Jordan–Hölder theorem for lengths; the same statements
-hold for the lattice of subobjects of an object of an abelian category, which is modular.
+In a modular lattice Krull dimension is additive on intervals: for $`a \le b \le c`,
+$`\dim [a, c] = \dim [a, b] + \dim [b, c]`, finite or not. Consequently every saturated chain from
+$`a` to $`c`, that is every composition series of the interval $`[a, c]`, has length $`\dim [a, c]`,
+and a modular lattice of finite Krull dimension is catenary. For the lattice of submodules of a
+module this is the additivity of length and the Jordan–Hölder theorem for lengths; the same
+statements hold for the lattice of subobjects of an object of an abelian category, which is modular.
 
-In a complemented modular lattice a flag `a ≤ b` has adapted complements: there are `m` and `q`
-with `a ⊔ m = b` and `q` complementary to `b`, so that `⊤` is the independent supremum of `a`, `m`
-and `q`. For the lattice of subrepresentations of a semisimple representation this is an
-invariant splitting `V = A ⊕ M ⊕ Q` with `A ⊕ M = B`.
+In a complemented modular lattice a flag $`a \le b` has adapted complements: there are $`m` and $`q`
+with $`a \sqcup m = b` and $`q` complementary to $`b`, so that $`\top` is the independent supremum
+of $`a`, $`m` and $`q`. For the lattice of subrepresentations of a semisimple representation this is
+an invariant splitting $`V = A \oplus M \oplus Q` with $`A \oplus M = B`.
 
 ## Main results
 
-* `Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`: in a modular lattice,
-  `dim [a, c] = dim [a, b] + dim [b, c]` for `a ≤ b ≤ c`.
-* `Order.krullDim_eq_krullDim_Iic_add_krullDim_Ici`: in a bounded modular lattice,
-  `dim α = dim (Iic a) + dim (Ici a)`.
-* `Order.krullDim_Icc_eq_length_of_covBy`: in a modular lattice, the interval between the
+* {forward}`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`: in a modular lattice,
+  $`\dim [a, c] = \dim [a, b] + \dim [b, c]` for $`a \le b \le c`.
+* {forward}`Order.krullDim_eq_krullDim_Iic_add_krullDim_Ici`: in a bounded modular lattice,
+  $`\dim \alpha = \dim(\operatorname{Iic}(a)) + \dim(\operatorname{Ici}(a))`.
+* {forward}`Order.krullDim_Icc_eq_length_of_covBy`: in a modular lattice, the interval between the
   endpoints of a saturated chain has Krull dimension the length of the chain; and
-  `Order.krullDim_eq_length_of_covBy`: a bounded modular lattice with a composition series from `⊥`
-  to `⊤` of length `n` has Krull dimension `n`, so that every strict chain has length at most `n`.
-* `TauCeti.Order.IsCatenary.of_isModularLattice`: a modular lattice of finite Krull dimension is
-  catenary.
-* `TauCeti.exists_sup_eq_and_isCompl_of_le`: in a complemented modular lattice, complements
-  `⊤ = a ⊕ m ⊕ q` adapted to a flag `a ≤ b`, with `a ⊔ m = b`.
+  {forward}`Order.krullDim_eq_length_of_covBy`: a bounded modular lattice with a composition series
+  from $`\bot` to $`\top` of length $`n` has Krull dimension $`n`, so that every strict chain has
+  length at most $`n`.
+* {forward}`TauCeti.Order.IsCatenary.of_isModularLattice`: a modular lattice of finite Krull
+  dimension is catenary.
+* {forward}`TauCeti.exists_sup_eq_and_isCompl_of_le`: in a complemented modular lattice, complements
+  $`\top = a \oplus m \oplus q` adapted to a flag $`a \le b`, with $`a \sqcup m = b`.
 
 ## Implementation notes
 
-The map `x ↦ (x ⊓ b, x ⊔ b)` from `[a, c]` to `[a, b] × [b, c]` is strictly monotone in a modular
-lattice (Mathlib's `strictMono_inf_prod_sup`), which bounds `dim [a, c]` by `dim ([a, b] × [b, c])`,
-hence by `dim [a, b] + dim [b, c]` (`Order.krullDim_prod_le`). The reverse inequality holds in
-every preorder (`Order.krullDim_Icc_add_krullDim_Icc_le`). No composition series or Jordan–Hölder
-argument is needed; the statements about saturated chains then follow from the description of
-catenary orders by additivity (`TauCeti.Order.krullDim_Icc_eq_length_of_add`,
-`TauCeti.Order.isCatenary_iff_krullDim_Icc_add`).
+The map $`x \mapsto (x \sqcap b, x \sqcup b)` from $`[a, c]` to $`[a, b] \times [b, c]` is strictly
+monotone in a modular lattice (Mathlib's {name}`strictMono_inf_prod_sup`), which bounds
+$`\dim [a, c]` by $`\dim ([a, b] \times [b, c])`, hence by $`\dim [a, b] + \dim [b, c]`
+({name}`Order.krullDim_prod_le`). The reverse inequality holds in every preorder
+({name}`Order.krullDim_Icc_add_krullDim_Icc_le`). No composition series or Jordan–Hölder argument is
+needed; the statements about saturated chains then follow from the description of catenary orders by
+additivity ({name}`TauCeti.Order.krullDim_Icc_eq_length_of_add`,
+{name}`TauCeti.Order.isCatenary_iff_krullDim_Icc_add`).
 
 ## References
 
-* G. Birkhoff, *Lattice Theory*, 3rd ed., AMS Colloquium Publications 25 (1967), Chapters I
+* G. Birkhoff, _Lattice Theory_, 3rd ed., AMS Colloquium Publications 25 (1967), Chapters I
   and II, for modular lattices and the Jordan–Dedekind chain condition.
 -/
 
@@ -61,8 +66,8 @@ namespace Order
 
 variable {α : Type*} [Lattice α] [IsModularLattice α]
 
-/-- **Krull dimension is additive on intervals of a modular lattice**: for `a ≤ b ≤ c`,
-`dim [a, c] = dim [a, b] + dim [b, c]`. -/
+/-- *Krull dimension is additive on intervals of a modular lattice*: for $`a \le b \le c`,
+$`\dim [a, c] = \dim [a, b] + \dim [b, c]`. -/
 theorem krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) :
     krullDim (Set.Icc a c) = krullDim (Set.Icc a b) + krullDim (Set.Icc b c) := by
   refine le_antisymm ((krullDim_le_of_strictMono (fun x : Set.Icc a c ↦
@@ -71,8 +76,8 @@ theorem krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc {a b c : α} (hab : a ≤ 
     krullDim_prod_le) (krullDim_Icc_add_krullDim_Icc_le hab hbc)
   exact strictMono_inf_prod_sup (z := b) h
 
-/-- **Krull dimension is additive in a bounded modular lattice**: `dim α` is the sum of the Krull
-dimensions of the intervals below and above any element. -/
+/-- *Krull dimension is additive in a bounded modular lattice*: $`\dim \alpha` is the sum of the
+Krull dimensions of the intervals below and above any element. -/
 theorem krullDim_eq_krullDim_Iic_add_krullDim_Ici [BoundedOrder α] (a : α) :
     krullDim α = krullDim (Set.Iic a) + krullDim (Set.Ici a) := by
   rw [← krullDim_eq_of_orderIso ((Set.orderIsoOfEq _ _ Set.Icc_bot_top).trans OrderIso.Set.univ),
@@ -88,8 +93,8 @@ theorem krullDim_Icc_eq_length_of_covBy (s : RelSeries {(x, y) : α × α | x �
   TauCeti.Order.krullDim_Icc_eq_length_of_add
     (fun _ _ _ ↦ krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc) s
 
-/-- A bounded modular lattice with a composition series from `⊥` to `⊤` of length `n` has Krull
-dimension `n`: every strict chain has length at most `n`. -/
+/-- A bounded modular lattice with a composition series from $`\bot` to $`\top` of length $`n` has
+Krull dimension $`n`: every strict chain has length at most $`n`. -/
 theorem krullDim_eq_length_of_covBy [BoundedOrder α] (s : RelSeries {(x, y) : α × α | x ⋖ y})
     (hhead : s.head = ⊥) (hlast : s.last = ⊤) : krullDim α = s.length := by
   rw [← krullDim_Icc_eq_length_of_covBy, hhead, hlast]
@@ -102,8 +107,9 @@ namespace TauCeti.Order.IsCatenary
 
 open _root_.Order
 
-/-- **A modular lattice of finite Krull dimension is catenary**: its intervals have finite Krull
-dimension, which is additive on them (`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`). -/
+/-- *A modular lattice of finite Krull dimension is catenary*: its intervals have finite Krull
+dimension, which is additive on them ({name}`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`).
+-/
 instance of_isModularLattice {α : Type*} [Lattice α] [IsModularLattice α]
     [FiniteDimensionalOrder α] : IsCatenary α :=
   isCatenary_iff_krullDim_Icc_add.2 ⟨fun a b _ ↦ ne_top_of_le_ne_top
@@ -115,9 +121,10 @@ end TauCeti.Order.IsCatenary
 
 namespace TauCeti
 
-/-- **Complements adapted to a flag.** In a complemented modular lattice, for `a ≤ b` there are
-`m` and `q` with `a ⊔ m = b` and `q` complementary to `b`. Then `⊤` is the independent supremum
-of `a`, `m` and `q`: each of `a` and `m` is complementary to the supremum of the other two. -/
+/-- *Complements adapted to a flag.* In a complemented modular lattice, for $`a \le b` there are
+$`m` and $`q` with $`a \sqcup m = b` and $`q` complementary to {lean}`b`. Then $`\top` is the
+independent supremum of {lean}`a`, $`m` and $`q`: each of {lean}`a` and $`m` is complementary to the
+supremum of the other two. -/
 theorem exists_sup_eq_and_isCompl_of_le {α : Type*} [Lattice α] [BoundedOrder α]
     [IsModularLattice α] [ComplementedLattice α] {a b : α} (h : a ≤ b) :
     ∃ m q : α, a ⊔ m = b ∧ IsCompl b q ∧ IsCompl a (m ⊔ q) ∧ IsCompl m (a ⊔ q) := by

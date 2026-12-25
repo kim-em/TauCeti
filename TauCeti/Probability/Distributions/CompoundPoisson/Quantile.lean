@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.CompoundPoisson.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 
+set_option doc.verso true
+
 /-!
 # Quantiles of compound Poisson laws
 
@@ -16,12 +18,12 @@ the empty-sum atom displayed separately. For natural or integer jumps it is the 
 integer whose cumulative series reaches the requested level. These adjunctions allow atoms,
 gaps in the support, and singular jump laws, without asserting a unique cdf root.
 
-For natural jumps, every interior level at most `exp (-r)` has quantile zero. At zero rate,
+For natural jumps, every interior level at most $`\exp (-r)` has quantile zero. At zero rate,
 all the laws reduce to the point mass at zero.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, ch. XII, §2.
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, ch. XII, §2.
 -/
 
 public section

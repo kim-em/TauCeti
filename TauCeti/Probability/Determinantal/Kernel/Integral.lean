@@ -11,32 +11,36 @@ import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.MeasurableSpace
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of kernel determinants
 
-The factorial count moments of a determinantal point process with kernel `K` with respect to `μ`
-are the integrals `∫_{s 0 × ⋯ × s (n - 1)} det [K (xᵢ, xⱼ)] dμⁿ` of its kernel determinants,
-through their real parts. This file evaluates and bounds these integrals for the kernel alone,
-with no point process in sight.
+The factorial count moments of a determinantal point process with kernel $`K` with respect to $`\mu`
+are the integrals $`\int_{s(0) \times \cdots \times s(n - 1)} \det [K(x_i, x_j)] \, d\mu^n` of its
+kernel determinants, through their real parts. This file evaluates and bounds these integrals for
+the kernel alone, with no point process in sight.
 
-* With one index the integral is `∫_{s 0} K x x dμ`, and with two indices it is the iterated
-  integral of `K x x K y y - K x y K y x`.
+* With one index the integral is $`\int_{s(0)} K(x, x) \, d\mu`, and with two indices it is the
+  iterated integral of $`K(x, x) K(y, y) - K(x, y) K(y, x)`.
 * For an almost everywhere positive semidefinite kernel, Hadamard's inequality bounds the integral
-  by `∏ᵢ ∫_{s i} K x x dμ`, so the kernel determinant is integrable over the box when these
-  diagonal integrals are finite, and the two-index integral is
-  `(∫_B K x x dμ) (∫_{B'} K y y dμ) - ∫_B ∫_{B'} ‖K x y‖² dμ dμ` when the diagonal is integrable on
-  `B` and `B'`.
+  by $`\prod_i \int_{s(i)} K(x, x) \, d\mu`, so the kernel determinant is integrable over the box
+  when these diagonal integrals are finite, and the two-index integral is
+  $`\left(\int_B K(x, x) \, d\mu\right) \left(\int_{B'} K(y, y) \, d\mu\right) - \int_B \int_{B'} \|K(x, y)\|^2 \, d\mu \, d\mu`
+  when the diagonal is integrable on $`B` and $`B'`.
 
 ## Main results
 
-* `TauCeti.setLIntegral_ofReal_re_det_fin_one`: the integral with one index.
-* `TauCeti.setLIntegral_ofReal_re_det_fin_two`: the integral with two indices.
-* `TauCeti.IsAEPSDKernel.setLIntegral_ofReal_re_det_le_prod`: Hadamard's inequality under the
-  integral.
-* `TauCeti.IsAEPSDKernel.integrableOn_det`: the kernel determinant is integrable over every box on
-  whose sides the diagonal has finite integral.
-* `TauCeti.IsAEPSDKernel.toReal_setLIntegral_two_point`: the two-index integral in real form.
+* {forward}`TauCeti.setLIntegral_ofReal_re_det_fin_one`: the integral with one index.
+* {forward}`TauCeti.setLIntegral_ofReal_re_det_fin_two`: the integral with two indices.
+* {forward}`TauCeti.IsAEPSDKernel.setLIntegral_ofReal_re_det_le_prod`: Hadamard's inequality under
+  the integral.
+* {forward}`TauCeti.IsAEPSDKernel.integrableOn_det`: the kernel determinant is integrable over every
+  box on whose sides the diagonal has finite integral.
+* {forward}`TauCeti.IsAEPSDKernel.toReal_setLIntegral_two_point`: the two-index integral in real
+  form.
 
 ## References
 
@@ -56,7 +60,7 @@ namespace TauCeti
 variable {S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace S]
 
 /-- With one index the integral of the kernel determinant over a window is the integral of the
-diagonal `K x x` over it. -/
+diagonal $`K(x, x)` over it. -/
 theorem setLIntegral_ofReal_re_det_fin_one (K : S → S → 𝕜) (μ : Measure S)
     [SigmaFinite μ] (s : Fin 1 → Set S) :
     ∫⁻ x in univ.pi s,
@@ -67,8 +71,8 @@ theorem setLIntegral_ofReal_re_det_fin_one (K : S → S → 𝕜) (μ : Measure 
   rw [← he.lintegral_comp_emb (MeasurableEquiv.measurableEmbedding _)]
   simp [det_unique]
 
-/-- The integral of the two-point kernel determinant over `s 0 × s 1` is the iterated integral of
-`K x x K y y - K x y K y x`. -/
+/-- The integral of the two-point kernel determinant over {lean}`s 0 × s 1` is the iterated integral
+of $`K(x, x) K(y, y) - K(x, y) K(y, x)`. -/
 theorem setLIntegral_ofReal_re_det_fin_two {K : S → S → 𝕜} (hK : Measurable (uncurry K))
     (μ : Measure S) [SigmaFinite μ] (s : Fin 2 → Set S) :
     ∫⁻ x in univ.pi s,
@@ -89,9 +93,10 @@ namespace IsAEPSDKernel
 
 variable {K : S → S → 𝕜} {μ : Measure S}
 
-/-- **Hadamard's inequality under the integral**: for an almost everywhere positive semidefinite
-kernel, the integral of the kernel determinant over `s 0 × ⋯ × s (n - 1)` is at most
-`∏ᵢ ∫_{s i} K x x dμ`, since `det [K (xᵢ, xⱼ)] ≤ ∏ᵢ K (xᵢ, xᵢ)` at almost every tuple. -/
+/-- *Hadamard's inequality under the integral*: for an almost everywhere positive semidefinite
+kernel, the integral of the kernel determinant over $`s 0 \times \cdots \times s (n - 1)` is at most
+$`\prod_i \int_{s(i)} K(x, x) \, d\mu`, since $`\det [K(x_i, x_j)] \le \prod_i K(x_i, x_i)` at
+almost every tuple. -/
 theorem setLIntegral_ofReal_re_det_le_prod [SigmaFinite μ] (hK : IsAEPSDKernel K μ)
     (hKm : Measurable (uncurry K)) {n : ℕ} (s : Fin n → Set S) :
     ∫⁻ x in univ.pi s,
@@ -112,9 +117,10 @@ theorem setLIntegral_ofReal_re_det_le_prod [SigmaFinite μ] (hK : IsAEPSDKernel 
     _ = ∏ i, ENNReal.ofReal (RCLike.re (K (x i) (x i))) :=
         ENNReal.ofReal_prod_of_nonneg fun i _ ↦ by simpa using hx.re_apply_self_nonneg i
 
-/-- **Integrability of the kernel determinants**: for an almost everywhere positive semidefinite
-measurable kernel, the kernel determinant is integrable over every box `s 0 × ⋯ × s (n - 1)` on
-whose sides the diagonal has finite integral, by Hadamard's inequality. -/
+/-- *Integrability of the kernel determinants*: for an almost everywhere positive semidefinite
+measurable kernel, the kernel determinant is integrable over every box
+$`s 0 \times \cdots \times s (n - 1)` on whose sides the diagonal has finite integral, by Hadamard's
+inequality. -/
 theorem integrableOn_det [SigmaFinite μ] (hK : IsAEPSDKernel K μ) (hKm : Measurable (uncurry K))
     {n : ℕ} (s : Fin n → Set S)
     (hfin : ∀ i, ∫⁻ x in s i, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) :
@@ -135,9 +141,11 @@ theorem integrableOn_det [SigmaFinite μ] (hK : IsAEPSDKernel K μ) (hKm : Measu
         hK.setLIntegral_ofReal_re_det_le_prod hKm s
     _ < ∞ := ENNReal.prod_lt_top fun i _ ↦ (hfin i).lt_top
 
-/-- The iterated integral of the two-point kernel determinant over `B × B'` in real form, for an
-almost everywhere positive semidefinite measurable kernel with integrable diagonal on `B` and
-`B'`: it is `(∫_B K x x dμ) (∫_{B'} K y y dμ) - ∫_B ∫_{B'} ‖K x y‖² dμ dμ`. -/
+/-- The iterated integral of the two-point kernel determinant over $`B \times B'` in real form, for
+an almost everywhere positive semidefinite measurable kernel with integrable diagonal on {lean}`B`
+and {lean}`B'`: it is
+$`\left(\int_B K(x, x) \, d\mu\right) \left(\int_{B'} K(y, y) \, d\mu\right) - \int_B \int_{B'} \|K(x, y)\|^2 \, d\mu \, d\mu`.
+-/
 theorem toReal_setLIntegral_two_point [SigmaFinite μ] (hK : IsAEPSDKernel K μ)
     (hKm : Measurable (uncurry K)) {B B' : Set S}
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ)

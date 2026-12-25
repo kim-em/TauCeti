@@ -10,30 +10,35 @@ public import TauCeti.Probability.Process.Cylinder
 import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.Probability.Exchangeability.PathSpace.Invariant.BlockTransport
 import TauCeti.MeasureTheory.Integral.ENNRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block-cylinder mass, in the shape the common ending consumes
 
 The Koopman route's pieces assembled into the single hypothesis that
-`conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral` asks for.
+{name (scope := "TauCeti.Probability.DeFinetti.ConditionalCommonEnding")}`TauCeti.Probability.conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral`
+asks for.
 
 The block reduction moves an arbitrary strictly increasing selection onto the prefix; the block
 factorization turns the prefix cylinder's mass into an integral of a product of conditional
-expectations; naming those as the invariant conditional law and crossing once into `ℝ≥0∞` gives
-the identity.
+expectations; naming those as the invariant conditional law and crossing once into
+$`\mathbb{R}\ge0\infty` gives the identity.
 
 ## Main results
 
-* `ContractableLaw.measure_inter_blockCylinder_eq_setLIntegral_of_measurableSet_invariants` — over
-  any shift-invariant event, the block-cylinder mass is the integral of the product of the
+* {forward (full := TauCeti.Probability.ContractableLaw.measure_inter_blockCylinder_eq_setLIntegral_of_measurableSet_invariants)}`ContractableLaw.measure_inter_blockCylinder_eq_setLIntegral_of_measurableSet_invariants`
+  — over any shift-invariant event, the block-cylinder mass is the integral of the product of the
   invariant conditional law's values.
 
-A consumer wanting the `hcore` hypothesis of
-`conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral` applies this to a witness
-event, whose invariance is `measurable_invariants_invariantConditionalProbabilityMeasure`.
+A consumer wanting the hcore hypothesis of
+{name (scope := "TauCeti.Probability.DeFinetti.ConditionalCommonEnding")}`TauCeti.Probability.conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral`
+applies this to a witness event, whose invariance is
+{name (full := TauCeti.Probability.measurable_invariants_invariantConditionalProbabilityMeasure)}`measurable_invariants_invariantConditionalProbabilityMeasure`.
 
-The crossing to `ℝ≥0∞` happens exactly once, here, through the route-neutral
-`TauCeti.MeasureTheory.ofReal_integral_prod_toReal_eq_lintegral_prod`; everything upstream is
+The crossing to $`\mathbb{R}\ge0\infty` happens exactly once, here, through the route-neutral
+{name}`TauCeti.MeasureTheory.ofReal_integral_prod_toReal_eq_lintegral_prod`; everything upstream is
 real-valued. Integrability of the witness product is obtained from the conditional-expectation
 product it is a.e. equal to, which avoids needing measurability of the witness evaluation
 directly.
@@ -41,12 +46,12 @@ directly.
 ## Source
 
 The Koopman route follows Kallenberg's first proof (see References). No material is adapted from
-`cameronfreer/exchangeability`; this assembles Tau Ceti's own block reduction, block factorization
-and `ℝ≥0∞` bridge.
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability); this assembles Tau
+Ceti's own block reduction, block factorization and $`\mathbb{R}\ge0\infty` bridge.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1,
   Theorem 1.1.
 -/
 
@@ -66,7 +71,7 @@ variable {α : Type*} [MeasurableSpace α]
 
 namespace ContractableLaw
 
-/-- **The block-cylinder mass over an invariant event.** Over any shift-invariant event, the mass
+/-- *The block-cylinder mass over an invariant event.* Over any shift-invariant event, the mass
 of a block cylinder is the integral of the product of the invariant conditional law's values on the
 coordinate sets. -/
 theorem measure_inter_blockCylinder_eq_setLIntegral_of_measurableSet_invariants

@@ -8,37 +8,43 @@ module
 public import TauCeti.Probability.Determinantal.PointProcess
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.Probability.Determinantal.Kernel.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of kernel and reference measure for determinantal point processes
 
 The kernel and the reference measure of a determinantal point process are not determined by the
-process. The defining identity of `TauCeti.IsDeterminantal` involves the kernel `K` only through
-the kernel determinants `det [K (xᵢ, xⱼ)]` at almost every tuple, so a measurable kernel with
-almost everywhere the same determinants defines the same processes
-(`TauCeti.IsDeterminantal.of_ae_det_eq`, in `TauCeti.Probability.Determinantal.PointProcess`).
-This file records three such changes.
+process. The defining identity of {name}`TauCeti.IsDeterminantal` involves the kernel $`K` only
+through the kernel determinants $`\det [K (x_i, x_j)]` at almost every tuple, so a measurable kernel
+with almost everywhere the same determinants defines the same processes
+({name}`TauCeti.IsDeterminantal.of_ae_det_eq`, in
+{module}`TauCeti.Probability.Determinantal.PointProcess`). This file records three such changes.
 
-* **Gauge.** For a measurable nowhere-vanishing `h`, the kernels `h x * K x y * (h y)⁻¹` and `K`
+* *Gauge.* For a measurable nowhere-vanishing $`h`, the kernels $`h(x) K(x, y) h(y)^{-1}` and $`K`
   have the same kernel determinants at every tuple.
-* **Indistinguishable kernels.** Measurable kernels that agree `μ`-almost everywhere on the
-  diagonal and `μ ⊗ μ`-almost everywhere have the same kernel matrices at almost every tuple: two
-  distinct coordinates of a tuple are `μ ⊗ μ`-distributed up to a factor, and a diagonal entry is
-  a value at a single point. The diagonal hypothesis cannot be dropped: for Lebesgue measure the
-  kernels `1{x = y}` and `0` agree `μ ⊗ μ`-almost everywhere, and the first is the kernel of the
-  Poisson process, the second of the empty process.
-* **Reference measure.** A density `f` of the reference measure moves into the kernel: the
-  process is determinantal with kernel `K` for `f μ` exactly when it is with kernel
-  `√(f x) * K x y * √(f y)` for `μ`, since `(f μ)ⁿ` has the density `∏ᵢ f (xᵢ)` with respect to
-  `μⁿ` and the weighted kernel has the determinants `∏ᵢ f (xᵢ) * det [K (xᵢ, xⱼ)]`.
+* *Indistinguishable kernels.* Measurable kernels that agree $`\mu`-almost everywhere on the
+  diagonal and $`\mu \otimes \mu`-almost everywhere have the same kernel matrices at almost every
+  tuple: two distinct coordinates of a tuple are $`\mu \otimes \mu`-distributed up to a factor, and
+  a diagonal entry is a value at a single point. The diagonal hypothesis cannot be dropped: for
+  Lebesgue measure the kernels $`\mathbf{1}\{x = y\}` and $`0` agree $`\mu \otimes \mu`-almost
+  everywhere, and the first is the kernel of the Poisson process, the second of the empty process.
+* *Reference measure.* A density $`f` of the reference measure moves into the kernel: the process is
+  determinantal with kernel $`K` for $`f \mu` exactly when it is with kernel
+  $`\sqrt{f(x)} K(x, y) \sqrt{f(y)}` for $`\mu`, since $`(f \mu)^n` has the density
+  $`\prod_i f(x_i)` with respect to $`\mu^n` and the weighted kernel has the determinants
+  $`\prod_i f(x_i) \det [K(x_i, x_j)]`.
 
 ## Main results
 
-* `TauCeti.isDeterminantal_gauge_iff`: gauge invariance.
-* `TauCeti.isDeterminantal_congr`: indistinguishable kernels, through
-  `TauCeti.ae_submatrix_eq_of_ae_eq` of `TauCeti.Probability.Determinantal.Kernel.Basic`.
-* `TauCeti.ae_det_nonneg_withDensity_iff`, `TauCeti.setLIntegral_ofReal_re_det_withDensity`,
-  `TauCeti.isDeterminantal_withDensity_iff`: change of reference measure.
+* {forward}`TauCeti.isDeterminantal_gauge_iff`: gauge invariance.
+* {forward}`TauCeti.isDeterminantal_congr`: indistinguishable kernels, through
+  {name}`TauCeti.ae_submatrix_eq_of_ae_eq` of
+  {module}`TauCeti.Probability.Determinantal.Kernel.Basic`.
+* {forward}`TauCeti.ae_det_nonneg_withDensity_iff`,
+  {forward}`TauCeti.setLIntegral_ofReal_re_det_withDensity`,
+  {forward}`TauCeti.isDeterminantal_withDensity_iff`: change of reference measure.
 
 ## References
 
@@ -62,9 +68,9 @@ namespace TauCeti
 variable {Ω S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpace S]
   {P : Measure Ω} {N : Ω → PointMeasure S} {K K' : S → S → 𝕜} {μ : Measure S}
 
-/-- **Gauge invariance** (Baccelli–Błaszczyszyn–Karray, Remark 5.1.7). For a measurable
-nowhere-vanishing `h`, the kernels `h x * K x y * (h y)⁻¹` and `K` define the same determinantal
-point processes. -/
+/-- *Gauge invariance* (Baccelli–Błaszczyszyn–Karray, Remark 5.1.7). For a measurable
+nowhere-vanishing {lean}`h`, the kernels $`h(x) K(x, y) h(y)^{-1}` and {lean}`K` define the same
+determinantal point processes. -/
 theorem isDeterminantal_gauge_iff {h : S → 𝕜} (hm : Measurable h) (hh : ∀ x, h x ≠ 0) :
     IsDeterminantal P N (fun x y ↦ h x * K x y * (h y)⁻¹) μ ↔ IsDeterminantal P N K μ := by
   refine ⟨fun H ↦ H.of_ae_det_eq ?_ fun n ↦ ae_of_all _ fun x ↦ (det_submatrix_gauge K hh x).symm,
@@ -78,9 +84,9 @@ theorem isDeterminantal_gauge_iff {h : S → 𝕜} (hm : Measurable h) (hh : ∀
   rw [hK]
   exact ((hm.comp measurable_fst).inv.mul H.measurable_kernel).mul (hm.comp measurable_snd)
 
-/-- **Indistinguishable kernels define the same processes** (Baccelli–Błaszczyszyn–Karray,
-Definition 5.1.8 and Proposition 5.1.11). Measurable kernels that agree `μ`-almost everywhere on
-the diagonal and `μ ⊗ μ`-almost everywhere are kernels of the same determinantal point
+/-- *Indistinguishable kernels define the same processes* (Baccelli–Błaszczyszyn–Karray, Definition
+5.1.8 and Proposition 5.1.11). Measurable kernels that agree {lean}`μ`-almost everywhere on the
+diagonal and $`\mu \otimes \mu`-almost everywhere are kernels of the same determinantal point
 processes. -/
 theorem isDeterminantal_congr [SigmaFinite μ] (hK : Measurable (uncurry K))
     (hK' : Measurable (uncurry K')) (hdiag : ∀ᵐ x ∂μ, K x x = K' x x)
@@ -96,8 +102,9 @@ section WithDensity
 variable [SigmaFinite μ] {f : S → ℝ≥0}
 
 omit [TopologicalSpace S] in
-/-- The kernel determinants of `K` are nonnegative almost everywhere for the measure with density
-`f` exactly when those of the weighted kernel `√(f x) * K x y * √(f y)` are for `μ`. -/
+/-- The kernel determinants of {lean}`K` are nonnegative almost everywhere for the measure with
+density {lean}`f` exactly when those of the weighted kernel $`\sqrt{f(x)} K(x, y) \sqrt{f(y)}` are
+for {lean}`μ`. -/
 theorem ae_det_nonneg_withDensity_iff (hf : AEMeasurable f μ) (K : S → S → 𝕜) {ι : Type*}
     [Fintype ι] [DecidableEq ι] :
     (∀ᵐ x ∂(Measure.pi fun _ : ι ↦ μ.withDensity fun x ↦ (f x : ℝ≥0∞)),
@@ -121,8 +128,8 @@ theorem ae_det_nonneg_withDensity_iff (hf : AEMeasurable f μ) (K : S → S → 
     simp [h0]
 
 omit [TopologicalSpace S] in
-/-- The integral of the kernel determinants of `K` for the measure with density `f` is the
-integral of those of the weighted kernel `√(f x) * K x y * √(f y)` for `μ`. -/
+/-- The integral of the kernel determinants of {lean}`K` for the measure with density {lean}`f` is
+the integral of those of the weighted kernel $`\sqrt{f(x)} K(x, y) \sqrt{f(y)}` for {lean}`μ`. -/
 theorem setLIntegral_ofReal_re_det_withDensity (hf : AEMeasurable f μ) (K : S → S → 𝕜)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (s : Set (ι → S)) :
     ∫⁻ x in s, ENNReal.ofReal (RCLike.re ((Matrix.of K).submatrix x x).det)
@@ -143,10 +150,10 @@ theorem setLIntegral_ofReal_re_det_withDensity (hf : AEMeasurable f μ) (K : S �
     ENNReal.ofReal_coe_nnreal, Pi.mul_apply]
   simp
 
-/-- **Change of reference measure** (Hough–Krishnapur–Peres–Virág, §4.2, observation (4);
-Baccelli–Błaszczyszyn–Karray, Remark 5.1.2). A point process is determinantal with kernel `K` for
-the measure with density `f` with respect to `μ` exactly when it is determinantal for `μ` with the
-weighted kernel `√(f x) * K x y * √(f y)`. -/
+/-- *Change of reference measure* (Hough–Krishnapur–Peres–Virág, §4.2, observation (4);
+Baccelli–Błaszczyszyn–Karray, Remark 5.1.2). A point process is determinantal with kernel {lean}`K`
+for the measure with density {lean}`f` with respect to {lean}`μ` exactly when it is determinantal
+for {lean}`μ` with the weighted kernel $`\sqrt{f(x)} K(x, y) \sqrt{f(y)}`. -/
 theorem isDeterminantal_withDensity_iff (hf : Measurable f) (hK : Measurable (uncurry K)) :
     IsDeterminantal P N K (μ.withDensity fun x ↦ (f x : ℝ≥0∞)) ↔
       IsDeterminantal P N (fun x y ↦

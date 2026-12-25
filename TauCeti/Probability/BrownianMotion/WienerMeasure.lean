@@ -24,49 +24,60 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Continuity
 import TauCeti.Probability.Process.Kolmogorov.Chentsov
 import TauCeti.Topology.Instances.NNReal.Dyadic.Grid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wiener measure on continuous path space
 
-We construct **Wiener measure** (`TauCeti.wienerMeasure`) on the space `C(ℝ≥0, ℝ)` of continuous
-real-valued paths and prove that it is the unique Borel probability measure under which the
-coordinate evaluation process `t ↦ (ω ↦ ω t)` is a standard real Brownian motion
-(`ProbabilityTheory.IsBrownianReal`).
+We construct *Wiener measure* ({forward}`TauCeti.wienerMeasure`) on the space
+$`C(\mathbb{R}\ge0, \mathbb{R})` of continuous real-valued paths and prove that it is the unique
+Borel probability measure under which the coordinate evaluation process
+$`t \mapsto (\omega \mapsto \omega t)` is a standard real Brownian motion
+({name}`ProbabilityTheory.IsBrownianReal`).
 
 We also record path-space pushforward characterizations, singleton non-atomicity, symmetries
 (reflection, increment-shift, and diffusive Brownian rescaling invariance), scalar-rescaling
-rigidity, local `< 1 / 2`-Hölder regularity, and marginal moments of `wienerMeasure`. General
-pre-Brownian singleton non-atomicity (`ProbabilityTheory.IsPreBrownianReal.nullSingletonClass`)
-lives upstream in `TauCeti.Probability.BrownianMotion.Basic`, and general Brownian path-regularity
-results (`isAEKolmogorovProcess_two_mul`, `exists_continuous_modification`,
-`ae_exists_holderOnWith`) live upstream in `TauCeti.Probability.BrownianMotion.Regularity`.
+rigidity, local $`< 1 / 2`-Hölder regularity, and marginal moments of
+{forward (full := TauCeti.wienerMeasure)}`wienerMeasure`. General pre-Brownian singleton
+non-atomicity ({name}`ProbabilityTheory.IsPreBrownianReal.nullSingletonClass`) lives upstream in
+{module}`TauCeti.Probability.BrownianMotion.Basic`, and general Brownian path-regularity results
+({name (full := ProbabilityTheory.IsPreBrownianReal.isAEKolmogorovProcess_two_mul)}`isAEKolmogorovProcess_two_mul`,
+{forward_lean (ns := ProbabilityTheory.IsPreBrownianReal)}`exists_continuous_modification`,
+{name (full := ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith)}`ae_exists_holderOnWith`)
+live upstream in {module}`TauCeti.Probability.BrownianMotion.Regularity`.
 
 ## Main definitions and results
 
-* `ProbabilityTheory.IsPreBrownianReal.isBrownianReal_eval_map` and
-  `ProbabilityTheory.IsPreBrownianReal.map_eq_wienerMeasure`: pushing forward along any
-  `F : Ω → C(ℝ≥0, ℝ)` with pre-Brownian coordinate evaluations produces `wienerMeasure`.
-* `TauCeti.wienerMeasure`: Wiener measure on `C(ℝ≥0, ℝ)`, with `NullSingletonClass` instance giving
-  `∀ f, wienerMeasure {f} = 0`.
-* `TauCeti.exists_wienerMeasure`: existence of a Borel probability measure on `C(ℝ≥0, ℝ)` whose
-  coordinate process satisfies `IsBrownianReal`.
-* `TauCeti.exists_isBrownianOnUnit` constructs Brownian motion on `[0, 1]`
-  (`TauCeti.IsBrownianOnUnit`) by restricting Wiener paths.
-* `TauCeti.eq_wienerMeasure_iff_isBrownianReal`, `TauCeti.eq_wienerMeasure_iff_isPreBrownianReal`,
-  and `TauCeti.hasLaw_wienerMeasure_iff`: uniqueness and path-space law characterizations of Wiener
-  measure.
-* `TauCeti.map_scale_wienerMeasure`, `TauCeti.map_shift_wienerMeasure`,
-  `TauCeti.map_neg_wienerMeasure`, and `TauCeti.map_smul_eq_wienerMeasure_iff`: diffusive scaling,
-  increment-shift, and reflection invariance of Wiener measure, and characterization of scalar path
-  rescalings preserving Wiener measure.
-* `TauCeti.ae_exists_holderOnWith_wienerMeasure`: simultaneous local `< 1 / 2`-Hölder regularity
-  of `wienerMeasure`-almost every path.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.isBrownianReal_eval_map` and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.map_eq_wienerMeasure`: pushing forward along any
+  $`F : \Omega \to C(\mathbb{R}\ge0, \mathbb{R})` with pre-Brownian coordinate evaluations produces
+  {forward (full := TauCeti.wienerMeasure)}`wienerMeasure`.
+* {forward}`TauCeti.wienerMeasure`: Wiener measure on $`C(\mathbb{R}\ge0, \mathbb{R})`, with
+  {name}`MeasureTheory.NullSingletonClass` instance giving
+  {forward_lean (ns := TauCeti.IsBrownianOnUnit)}`∀ f, wienerMeasure {f} = 0`.
+* {forward}`TauCeti.exists_wienerMeasure`: existence of a Borel probability measure on
+  $`C(\mathbb{R}\ge0, \mathbb{R})` whose coordinate process satisfies
+  {name}`ProbabilityTheory.IsBrownianReal`.
+* {forward}`TauCeti.exists_isBrownianOnUnit` constructs Brownian motion on $`[0, 1]`
+  ({forward}`TauCeti.IsBrownianOnUnit`) by restricting Wiener paths.
+* {forward}`TauCeti.eq_wienerMeasure_iff_isBrownianReal`,
+  {forward}`TauCeti.eq_wienerMeasure_iff_isPreBrownianReal`, and
+  {forward}`TauCeti.hasLaw_wienerMeasure_iff`: uniqueness and path-space law characterizations of
+  Wiener measure.
+* {forward}`TauCeti.map_scale_wienerMeasure`, {forward}`TauCeti.map_shift_wienerMeasure`,
+  {forward}`TauCeti.map_neg_wienerMeasure`, and {forward}`TauCeti.map_smul_eq_wienerMeasure_iff`:
+  diffusive scaling, increment-shift, and reflection invariance of Wiener measure, and
+  characterization of scalar path rescalings preserving Wiener measure.
+* {forward}`TauCeti.ae_exists_holderOnWith_wienerMeasure`: simultaneous local $`< 1 / 2`-Hölder
+  regularity of {forward (full := TauCeti.wienerMeasure)}`wienerMeasure`-almost every path.
 
 ## References
 
-* S. P. Lalley, *Brownian Motion*, University of Chicago lecture notes, Theorem 1.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Theorem 14.2.
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Springer, 1991,
+* S. P. Lalley, _Brownian Motion_, University of Chicago lecture notes, Theorem 1.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Theorem 14.2.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, 2nd ed., Springer, 1991,
   §2.2.
 -/
 
@@ -81,9 +92,10 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- If `F : Ω → C(ℝ≥0, ℝ)` has pre-Brownian coordinate evaluations, then pushing `P` forward along
-`F` yields a probability measure under which coordinate evaluation on `C(ℝ≥0, ℝ)` is
-`IsBrownianReal`. No separate measurability hypothesis on `F` is needed. -/
+/-- If $`F : \Omega \to C(\mathbb{R}\ge0, \mathbb{R})` has pre-Brownian coordinate evaluations, then
+pushing {lean}`P` forward along {lean}`F` yields a probability measure under which coordinate
+evaluation on $`C(\mathbb{R}\ge0, \mathbb{R})` is {name}`IsBrownianReal`. No separate measurability
+hypothesis on {lean}`F` is needed. -/
 theorem IsPreBrownianReal.isBrownianReal_eval_map {F : Ω → C(ℝ≥0, ℝ)}
     (hF : IsPreBrownianReal (fun t ω ↦ F ω t) P) :
     IsBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) (P.map F) := by
@@ -103,10 +115,10 @@ namespace TauCeti
 
 section Construction
 
-/-- The countable set of nonnegative rational times inside `ℝ≥0`. -/
+/-- The countable set of nonnegative rational times inside $`\mathbb{R}\ge0`. -/
 private abbrev nnratTimeSet : Set ℝ≥0 := range ((↑) : ℚ≥0 → ℝ≥0)
 
-/-- Embedding of a nonnegative rational time into `nnratTimeSet`. -/
+/-- Embedding of a nonnegative rational time into {name}`nnratTimeSet`. -/
 private def nnratTime (r : ℚ≥0) : nnratTimeSet := ⟨r, ⟨r, rfl⟩⟩
 
 private theorem exists_nnratBrownianSkeleton :
@@ -119,7 +131,7 @@ private theorem exists_nnratBrownianSkeleton :
           (2 * n : ℕ) n (2 * n - 1)‼ :=
   exists_measurePreserving_brownianRealProjectiveFamily_isKolmogorovProcess nnratTimeSet
 
-/-- Canonical Brownian skeleton probability measure on `nnratTimeSet → ℝ`. -/
+/-- Canonical Brownian skeleton probability measure on {lean}`nnratTimeSet → ℝ`. -/
 private def nnratBrownianMeasure : Measure (nnratTimeSet → ℝ) :=
   exists_nnratBrownianSkeleton.choose
 
@@ -138,9 +150,9 @@ private lemma isKolmogorovProcess_four_nnratBrownianMeasure :
   simpa [nnratBrownianMeasure, Nat.doubleFactorial] using
     exists_nnratBrownianSkeleton.choose_spec.2.2 (n := 2) two_ne_zero
 
-/-- Any finite tuple of rational evaluations `(ω (nnratTime (v i)))_{i : ι}` has the centered
-multivariate Gaussian law with covariance matrix `min (v i) (v j)`, even when `v` has repeated
-entries. -/
+/-- Any finite tuple of rational evaluations $`(\omega(\operatorname{nnratTime}(v(i))))_{i : \iota}`
+has the centered multivariate Gaussian law with covariance matrix $`\min(v(i), v(j))`, even when
+{lean}`v` has repeated entries. -/
 private lemma hasLaw_toLp_nnratBrownianMeasure {ι : Type*} [Fintype ι] [DecidableEq ι]
     (v : ι → ℚ≥0) :
     HasLaw (fun ω : nnratTimeSet → ℝ ↦ toLp 2 (fun i : ι ↦ ω (nnratTime (v i))))
@@ -181,8 +193,8 @@ private theorem exists_rawBrownian :
       (fun _ r s _ _ ↦ hkol.kolmogorovCondition (nnratTime r) (nnratTime s))
   exact ⟨B₀, hmeas, hcont, hae⟩
 
-/-- Canonical all-paths continuous Brownian process on `nnratTimeSet → ℝ` constructed by dyadic
-extension. -/
+/-- Canonical all-paths continuous Brownian process on {lean}`nnratTimeSet → ℝ` constructed by
+dyadic extension. -/
 private def rawBrownian : ℝ≥0 → (nnratTimeSet → ℝ) → ℝ := exists_rawBrownian.choose
 
 private lemma measurable_rawBrownian (t : ℝ≥0) : Measurable (rawBrownian t) :=
@@ -195,7 +207,7 @@ private lemma ae_eq_rawBrownian (r : ℚ≥0) :
     rawBrownian r =ᵐ[nnratBrownianMeasure] fun ω ↦ ω (nnratTime r) :=
   exists_rawBrownian.choose_spec.2.2 r
 
-/-- The extended process `rawBrownian` has the finite-dimensional laws of Brownian motion. -/
+/-- The extended process {name}`rawBrownian` has the finite-dimensional laws of Brownian motion. -/
 private lemma isPreBrownianReal_rawBrownian :
     IsPreBrownianReal rawBrownian nnratBrownianMeasure where
   hasLaw I := by
@@ -256,9 +268,10 @@ end Construction
 
 /-! ### Wiener measure and its universal properties -/
 
-/-- **Wiener measure** on the continuous path space `C(ℝ≥0, ℝ)`: the unique Borel probability
-measure under which the coordinate evaluation process `t ↦ (ω ↦ ω t)` is a standard real Brownian
-motion (`ProbabilityTheory.IsBrownianReal`). -/
+/-- *Wiener measure* on the continuous path space $`C(\mathbb{R}\ge0, \mathbb{R})`: the unique Borel
+probability measure under which the coordinate evaluation process
+$`t \mapsto (\omega \mapsto \omega t)` is a standard real Brownian motion
+({name}`ProbabilityTheory.IsBrownianReal`). -/
 def wienerMeasure : Measure C(ℝ≥0, ℝ) :=
   nnratBrownianMeasure.map fun ω ↦ ⟨fun t ↦ rawBrownian t ω, continuous_rawBrownian ω⟩
 
@@ -268,55 +281,56 @@ instance : IsProbabilityMeasure wienerMeasure := by
     ContinuousMap.measurable_iff_eval.mpr measurable_rawBrownian
   exact (Measure.isProbabilityMeasure_map_iff hmeas.aemeasurable).2 inferInstance
 
-/-- Under `wienerMeasure`, coordinate evaluation `t ↦ (ω ↦ ω t)` is a standard real Brownian
-motion. -/
+/-- Under {name}`wienerMeasure`, coordinate evaluation $`t \mapsto (\omega \mapsto \omega t)` is a
+standard real Brownian motion. -/
 theorem isBrownianReal_eval_wienerMeasure :
     IsBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) wienerMeasure :=
   isPreBrownianReal_rawBrownian.isBrownianReal_eval_map
 
-/-- Under `wienerMeasure`, coordinate evaluation `t ↦ (ω ↦ ω t)` is pre-Brownian. -/
+/-- Under {name}`wienerMeasure`, coordinate evaluation $`t \mapsto (\omega \mapsto \omega t)` is
+pre-Brownian. -/
 theorem isPreBrownianReal_eval_wienerMeasure :
     IsPreBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) wienerMeasure :=
   isBrownianReal_eval_wienerMeasure.toIsPreBrownianReal
 
-/-- **Existence of Wiener measure** (Lalley, Theorem 1): there exists a Borel probability measure
-on `C(ℝ≥0, ℝ)` whose coordinate process satisfies `IsBrownianReal`. -/
+/-- *Existence of Wiener measure* (Lalley, Theorem 1): there exists a Borel probability measure
+on $`C(\mathbb{R}\ge0, \mathbb{R})` whose coordinate process satisfies {name}`IsBrownianReal`. -/
 theorem exists_wienerMeasure :
     ∃ W : Measure C(ℝ≥0, ℝ), IsProbabilityMeasure W ∧
       IsBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) W :=
   ⟨wienerMeasure, inferInstance, isBrownianReal_eval_wienerMeasure⟩
 
-/-- **Uniqueness of Wiener measure:** any measure on `C(ℝ≥0, ℝ)` whose coordinate process satisfies
-`IsPreBrownianReal` is equal to `wienerMeasure`. -/
+/-- *Uniqueness of Wiener measure:* any measure on $`C(\mathbb{R}\ge0, \mathbb{R})` whose coordinate
+process satisfies {name}`IsPreBrownianReal` is equal to {name}`wienerMeasure`. -/
 theorem eq_wienerMeasure_of_isPreBrownianReal {μ : Measure C(ℝ≥0, ℝ)}
     (hμ : IsPreBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) μ) :
     μ = wienerMeasure :=
   continuousMap_measure_ext_of_forall_finset_map_restrict_eq fun I ↦
     (hμ.hasLaw I).map_eq.trans (isPreBrownianReal_eval_wienerMeasure.hasLaw I).map_eq.symm
 
-/-- A measure on `C(ℝ≥0, ℝ)` equals `wienerMeasure` if and only if coordinate evaluation is
-pre-Brownian under it. -/
+/-- A measure on $`C(\mathbb{R}\ge0, \mathbb{R})` equals {name}`wienerMeasure` if and only if
+coordinate evaluation is pre-Brownian under it. -/
 theorem eq_wienerMeasure_iff_isPreBrownianReal {μ : Measure C(ℝ≥0, ℝ)} :
     μ = wienerMeasure ↔ IsPreBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) μ :=
   ⟨fun h ↦ h ▸ isPreBrownianReal_eval_wienerMeasure, eq_wienerMeasure_of_isPreBrownianReal⟩
 
-/-- A measure on `C(ℝ≥0, ℝ)` equals `wienerMeasure` if and only if coordinate evaluation is a
-standard real Brownian motion under it. -/
+/-- A measure on $`C(\mathbb{R}\ge0, \mathbb{R})` equals {name}`wienerMeasure` if and only if
+coordinate evaluation is a standard real Brownian motion under it. -/
 theorem eq_wienerMeasure_iff_isBrownianReal {μ : Measure C(ℝ≥0, ℝ)} :
     μ = wienerMeasure ↔ IsBrownianReal (fun t (ω : C(ℝ≥0, ℝ)) ↦ ω t) μ :=
   ⟨fun h ↦ h ▸ isBrownianReal_eval_wienerMeasure,
     fun h ↦ eq_wienerMeasure_of_isPreBrownianReal h.toIsPreBrownianReal⟩
 
-/-- The path-space law of any `C(ℝ≥0, ℝ)`-valued random variable whose coordinate evaluations form
-a pre-Brownian motion is `wienerMeasure`. -/
+/-- The path-space law of any $`C(\mathbb{R}\ge0, \mathbb{R})`-valued random variable whose
+coordinate evaluations form a pre-Brownian motion is {name}`wienerMeasure`. -/
 theorem _root_.ProbabilityTheory.IsPreBrownianReal.map_eq_wienerMeasure
     {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω} {F : Ω → C(ℝ≥0, ℝ)}
     (hF : IsPreBrownianReal (fun t ω ↦ F ω t) P) :
     P.map F = wienerMeasure :=
   eq_wienerMeasure_of_isPreBrownianReal hF.isBrownianReal_eval_map.toIsPreBrownianReal
 
-/-- A `C(ℝ≥0, ℝ)`-valued random variable has law `wienerMeasure` if and only if its coordinate
-evaluations form a pre-Brownian motion. -/
+/-- A $`C(\mathbb{R}\ge0, \mathbb{R})`-valued random variable has law {name}`wienerMeasure` if and
+only if its coordinate evaluations form a pre-Brownian motion. -/
 theorem hasLaw_wienerMeasure_iff {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω}
     {F : Ω → C(ℝ≥0, ℝ)} :
     HasLaw F wienerMeasure P ↔ IsPreBrownianReal (fun t ω ↦ F ω t) P :=
@@ -325,30 +339,34 @@ theorem hasLaw_wienerMeasure_iff {Ω : Type*} {_ : MeasurableSpace Ω} {P : Meas
 
 /-! ### Symmetry, scaling invariance, and path regularity of Wiener measure -/
 
-/-- Wiener measure is invariant under path negation `ω ↦ -ω`. -/
+/-- Wiener measure is invariant under path negation $`\omega \mapsto -\omega`. -/
 @[simp]
 theorem map_neg_wienerMeasure :
     wienerMeasure.map (-· : C(ℝ≥0, ℝ) → C(ℝ≥0, ℝ)) = wienerMeasure :=
   isPreBrownianReal_eval_wienerMeasure.neg.map_eq_wienerMeasure
 
-/-- **Brownian scaling invariance of Wiener measure:** for every `c ≠ 0`, pushing `wienerMeasure`
-forward along `ω ↦ (t ↦ (√c)⁻¹ * ω (c * t))` recovers `wienerMeasure`. -/
+/-- *Brownian scaling invariance of Wiener measure:* for every $`c \ne 0`, pushing
+{name}`wienerMeasure` forward along
+{lean}`fun ω : C(ℝ≥0, ℝ) ↦ fun t : ℝ≥0 ↦ (√(c : ℝ))⁻¹ * ω (c * t)` recovers {name}`wienerMeasure`.
+-/
 theorem map_scale_wienerMeasure {c : ℝ≥0} (hc : c ≠ 0) :
     wienerMeasure.map
       (fun ω : C(ℝ≥0, ℝ) ↦ (⟨fun t ↦ (√(c : ℝ))⁻¹ * ω (c * t), by fun_prop⟩ : C(ℝ≥0, ℝ))) =
       wienerMeasure :=
   (isPreBrownianReal_eval_wienerMeasure.smul hc).map_eq_wienerMeasure
 
-/-- **Increment-shift invariance of Wiener measure:** for every `t₀ : ℝ≥0`, pushing `wienerMeasure`
-forward along `ω ↦ (t ↦ ω (t₀ + t) - ω t₀)` recovers `wienerMeasure`. -/
+/-- *Increment-shift invariance of Wiener measure:* for every $`t_0 : \mathbb{R}\ge0`, pushing
+{name}`wienerMeasure` forward along $`\omega \mapsto (t \mapsto \omega (t_0 + t) - \omega t_0)`
+recovers {name}`wienerMeasure`. -/
 theorem map_shift_wienerMeasure (t₀ : ℝ≥0) :
     wienerMeasure.map
       (fun ω : C(ℝ≥0, ℝ) ↦ (⟨fun t ↦ ω (t₀ + t) - ω t₀, by fun_prop⟩ : C(ℝ≥0, ℝ))) =
       wienerMeasure :=
   (isPreBrownianReal_eval_wienerMeasure.shift t₀).map_eq_wienerMeasure
 
-/-- Under `wienerMeasure`, almost every path is simultaneously `γ`-Hölder continuous on `Iic T`
-for every `γ : ℝ≥0` with `(γ : ℝ) < 1 / 2` and every `T : ℝ≥0`. -/
+/-- Under {name}`wienerMeasure`, almost every path is simultaneously $`\gamma`-Hölder continuous on
+{name}`Set.Iic` $`T` for every $`\gamma : \mathbb{R}\ge0` with $`(\gamma : \mathbb{R}) < 1 / 2` and
+every $`T : \mathbb{R}\ge0`. -/
 theorem ae_exists_holderOnWith_wienerMeasure :
     ∀ᵐ (ω : C(ℝ≥0, ℝ)) ∂wienerMeasure,
       ∀ (γ : ℝ≥0), (γ : ℝ) < 1 / 2 → ∀ T : ℝ≥0, ∃ C : ℝ≥0, HolderOnWith C γ ω (Iic T) :=
@@ -356,27 +374,31 @@ theorem ae_exists_holderOnWith_wienerMeasure :
 
 /-! ### Marginals, covariances, variances, and nondegeneracy -/
 
-/-- Under `wienerMeasure`, evaluation at time `t` has law `gaussianReal 0 t`. -/
+/-- Under {name}`wienerMeasure`, evaluation at time {lean}`t` has law {lean}`gaussianReal 0 t`. -/
 theorem hasLaw_eval_wienerMeasure (t : ℝ≥0) :
     HasLaw (fun ω : C(ℝ≥0, ℝ) ↦ ω t) (gaussianReal 0 t) wienerMeasure :=
   isPreBrownianReal_eval_wienerMeasure.hasLaw_eval t
 
-/-- Under `wienerMeasure`, the increment `ω s - ω t` has law `gaussianReal 0 (nndist s t)`. -/
+/-- Under {name}`wienerMeasure`, the increment $`\omega s - \omega t` has law
+{lean}`gaussianReal 0 (nnDist s t)`. -/
 theorem hasLaw_eval_sub_wienerMeasure (s t : ℝ≥0) :
     HasLaw (fun ω : C(ℝ≥0, ℝ) ↦ ω s - ω t) (gaussianReal 0 (nnDist s t)) wienerMeasure :=
   isPreBrownianReal_eval_wienerMeasure.hasLaw_sub s t
 
-/-- Under `wienerMeasure`, almost every path starts at `0`. -/
+/-- Under {name}`wienerMeasure`, almost every path starts at $`0`. -/
 theorem ae_eval_zero_wienerMeasure : ∀ᵐ ω ∂wienerMeasure, ω 0 = 0 :=
   isPreBrownianReal_eval_wienerMeasure.eval_zero_ae_eq_zero
 
-/-- Expectation of coordinate evaluation at time `t` under `wienerMeasure`: `∫ ω, ω t = 0`. -/
+/-- Expectation of coordinate evaluation at time {lean}`t` under {name}`wienerMeasure`:
+{lean}`∫ ω : C(ℝ≥0, ℝ), ω t ∂wienerMeasure = 0`. -/
 @[simp]
 theorem integral_eval_wienerMeasure (t : ℝ≥0) :
     ∫ ω : C(ℝ≥0, ℝ), ω t ∂wienerMeasure = 0 :=
   isPreBrownianReal_eval_wienerMeasure.integral_eval t
 
-/-- Covariance of coordinate evaluations under `wienerMeasure`: `cov[ω s, ω t] = min s t`. -/
+/-- Covariance of coordinate evaluations under {name}`wienerMeasure`:
+{lean}`cov[fun ω : C(ℝ≥0, ℝ) ↦ ω s, fun ω : C(ℝ≥0, ℝ) ↦ ω t; wienerMeasure] = min (s : ℝ) (t : ℝ)`.
+-/
 @[simp]
 theorem covariance_eval_wienerMeasure (s t : ℝ≥0) :
     cov[fun ω : C(ℝ≥0, ℝ) ↦ ω s, fun ω : C(ℝ≥0, ℝ) ↦ ω t; wienerMeasure] = min (s : ℝ) (t : ℝ) :=
@@ -386,18 +408,19 @@ section BrownianOnUnit
 
 open unitInterval
 
-/-- A random path `B : Ω → C(I, ℝ)` is a **Brownian motion** on `[0, 1]` under `P` when its
-coordinates form a centred Gaussian process with covariance `min s t`. Mathlib's
-`IsGaussianProcess.isPreBrownianReal_of_covariance` is the same characterization for processes
-indexed by `ℝ≥0`. -/
+/-- A random path $`B : \Omega \to C(I, \mathbb{R})` is a *Brownian motion* on $`[0, 1]` under
+{lean}`P` when its coordinates form a centred Gaussian process with covariance $`\min(s, t)`.
+Mathlib's {name}`IsGaussianProcess.isPreBrownianReal_of_covariance` is the same characterization for
+processes indexed by $`\mathbb{R}\ge0`. -/
 abbrev IsBrownianOnUnit {Ω : Type*} [MeasurableSpace Ω] (B : Ω → C(I, ℝ)) (P : Measure Ω) :
     Prop :=
   IsGaussianProcess (fun (t : I) ω ↦ B ω t) P ∧
     (∀ t : I, ∫ ω, B ω t ∂P = 0) ∧
     ∀ s t : I, cov[fun ω ↦ B ω s, fun ω ↦ B ω t; P] = min (s : ℝ) t
 
-/-- **Brownian motion on `[0, 1]` exists**: the coordinate process of the image of Wiener measure
-under the restriction `ω ↦ (t ↦ ω t)` of paths on `ℝ≥0` to `[0, 1]`. -/
+/-- *Brownian motion on $`[0, 1]` exists*: the coordinate process of the image of Wiener measure
+under the restriction $`\omega \mapsto (t \mapsto \omega t)` of paths on $`\mathbb{R}\ge0` to
+$`[0, 1]`. -/
 theorem exists_isBrownianOnUnit :
     ∃ P : Measure C(I, ℝ), IsBrownianOnUnit (fun ω : C(I, ℝ) ↦ ω) P := by
   set R : C(ℝ≥0, ℝ) → C(I, ℝ) := fun ω ↦ ω.comp ⟨toNNReal, toNNReal_continuous⟩ with hR_def
@@ -423,43 +446,46 @@ theorem exists_isBrownianOnUnit :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {b : Ω → C(I, ℝ)} {P : Measure Ω}
 
-/-- The measure `P` carrying Brownian motion on `[0, 1]` is a probability measure. -/
+/-- The measure {lean}`P` carrying Brownian motion on $`[0, 1]` is a probability measure. -/
 theorem IsBrownianOnUnit.isProbabilityMeasure (hb : IsBrownianOnUnit b P) :
     IsProbabilityMeasure P :=
   hb.1.isProbabilityMeasure
 
-/-- Brownian motion on `[0, 1]` is an almost everywhere measurable random path. -/
+/-- Brownian motion on $`[0, 1]` is an almost everywhere measurable random path. -/
 theorem IsBrownianOnUnit.aemeasurable (hb : IsBrownianOnUnit b P) : AEMeasurable b P :=
   ContinuousMap.aemeasurable_iff_eval.2 hb.1.aemeasurable
 
 end BrownianOnUnit
 
-/-- Variance of coordinate evaluation at time `t` under `wienerMeasure`: `Var[ω t] = t`. -/
+/-- Variance of coordinate evaluation at time {lean}`t` under {name}`wienerMeasure`:
+{lean}`Var[fun ω : C(ℝ≥0, ℝ) ↦ ω t; wienerMeasure] = t`.
+-/
 @[simp]
 theorem variance_eval_wienerMeasure (t : ℝ≥0) :
     Var[fun ω : C(ℝ≥0, ℝ) ↦ ω t; wienerMeasure] = t := by
   rw [(hasLaw_eval_wienerMeasure t).variance_eq, variance_id_gaussianReal]
 
-/-- Variance of a coordinate increment under `wienerMeasure`: `Var[ω s - ω t] = dist s t`. -/
+/-- Variance of a coordinate increment under {name}`wienerMeasure`:
+{lean}`Var[fun ω : C(ℝ≥0, ℝ) ↦ ω s - ω t; wienerMeasure] = dist s t`. -/
 @[simp]
 theorem variance_eval_sub_wienerMeasure (s t : ℝ≥0) :
     Var[fun ω : C(ℝ≥0, ℝ) ↦ ω s - ω t; wienerMeasure] = dist s t := by
   rw [(hasLaw_eval_sub_wienerMeasure s t).variance_eq, variance_id_gaussianReal, coe_nnDist]
 
 /-- Wiener measure has no singleton atoms: every single path has measure zero
-(`∀ f, wienerMeasure {f} = 0`). -/
+({lean}`∀ f, wienerMeasure {f} = 0`). -/
 instance : NullSingletonClass wienerMeasure :=
   isPreBrownianReal_eval_wienerMeasure.nullSingletonClass
 
-/-- Wiener measure is never equal to a Dirac mass `Measure.dirac f`. -/
+/-- Wiener measure is never equal to a Dirac mass {lean}`Measure.dirac f`. -/
 @[simp]
 theorem wienerMeasure_ne_dirac (f : C(ℝ≥0, ℝ)) : wienerMeasure ≠ Measure.dirac f := by
   intro h
   simpa [h, Measure.dirac_apply_of_mem (mem_singleton f)] using
     measure_singleton (μ := wienerMeasure) f
 
-/-- Scalar path rescaling `ω ↦ c • ω` (without time rescaling) preserves `wienerMeasure` if and only
-if `c = 1` or `c = -1`. -/
+/-- Scalar path rescaling $`\omega \mapsto c \cdot \omega` (without time rescaling) preserves
+{name}`wienerMeasure` if and only if $`c = 1` or $`c = -1`. -/
 @[simp]
 theorem map_smul_eq_wienerMeasure_iff {c : ℝ} :
     wienerMeasure.map (c • · : C(ℝ≥0, ℝ) → C(ℝ≥0, ℝ)) = wienerMeasure ↔ c = 1 ∨ c = -1 := by

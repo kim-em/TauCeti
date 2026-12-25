@@ -10,35 +10,40 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hansel's complement property and counting argument
 
-For three consecutive subsets `A ⊂ B ⊂ C` in a part of the fixed Boolean symmetric chain
-decomposition, the alternate middle subset `A ∪ (C \ B)` belongs to a part with two fewer
-elements. This permits counting monotone Boolean functions by processing shorter parts first.
+For three consecutive subsets $`A \subset B \subset C` in a part of the fixed Boolean symmetric
+chain decomposition, the alternate middle subset $`A \cup (C \setminus B)` belongs to a part with
+two fewer elements. This permits counting monotone Boolean functions by processing shorter parts
+first.
 
 The proof follows the recursive hook construction. A triple entirely on one horizontal arm
 inherits the property from the previous dimension. The triple turning the corner of a hook
 has its alternate middle subset on the shorter hook over the same original part.
 
 Hansel's counting argument is stated for an arbitrary partition of a finite partial order into
-chains with the abstract form of this property: between any three consecutive elements `a < b < d`
+chains with the abstract form of this property: between any three consecutive elements $`a < b < d`
 of a part lies an element of a strictly smaller part. Such a partition has at most
-`3 ^ #P.parts` monotone Boolean functions
-(`Finpartition.natCard_monotone_bool_le_three_pow_card_parts`). For the Boolean decomposition this
-gives the upper bound in Hansel's inequality for Dedekind numbers.
+$`3^{\#\operatorname{parts}(P)}` monotone Boolean functions
+({forward}`Finpartition.natCard_monotone_bool_le_three_pow_card_parts`). For the Boolean
+decomposition this gives the upper bound in Hansel's inequality for Dedekind numbers.
 
 ## Main results
 
-* `Finpartition.natCard_monotone_bool_le_three_pow_card_parts`: a chain partition with the
-  abstract complement property has at most `3 ^ #P.parts` monotone Boolean functions.
-* `CovBy.card_part_booleanDecomposition_union_sdiff`: Hansel's complement property for the
+* {forward}`Finpartition.natCard_monotone_bool_le_three_pow_card_parts`: a chain partition with the
+  abstract complement property has at most $`3^{\#\operatorname{parts}(P)}` monotone Boolean
+  functions.
+* {forward}`CovBy.card_part_booleanDecomposition_union_sdiff`: Hansel's complement property for the
   Boolean decomposition.
 
 ## References
 
-* G. Hansel, *Sur le nombre des fonctions booléennes monotones de n variables*,
+* G. Hansel, _Sur le nombre des fonctions booléennes monotones de n variables_,
   C. R. Acad. Sci. Paris Sér. A–B 262 (1966), A1088–A1090.
 -/
 
@@ -50,9 +55,9 @@ namespace Finpartition
 
 variable {α : Type*} [PartialOrder α] [Fintype α] [DecidableEq α]
 
-/-- Let `c` be a part of a chain partition with the abstract complement property, and let `f`
-and `g` be monotone Boolean functions agreeing on every strictly smaller part. Then `g` is false
-at no more than two more elements of `c` than `f`. -/
+/-- Let {lean}`c` be a part of a chain partition with the abstract complement property, and let
+{lean}`f` and {lean}`g` be monotone Boolean functions agreeing on every strictly smaller part. Then
+{lean}`g` is false at no more than two more elements of {lean}`c` than {lean}`f`. -/
 private theorem card_filter_eq_false_le_add_two {P : Finpartition (univ : Finset α)}
     (hH : ∀ c ∈ P.parts, ∀ a ∈ c, ∀ b ∈ c, ∀ d ∈ c, a < b → b < d →
       (∀ z ∈ c, a < z → ¬z < b) → (∀ z ∈ c, b < z → ¬z < d) →
@@ -97,9 +102,9 @@ private theorem card_filter_eq_false_le_add_two {P : Finpartition (univ : Finset
   have hgx : g x = true := hfg x hx ▸ htrue hAx hA'.2.1
   simp [hfalse hxC hC'.2.2] at hgx
 
-/-- **Hansel's counting argument.** Let `P` be a partition of a finite partial order into chains
-such that between any three consecutive elements `a < b < d` of a part `c` lies an element of a
-part with fewer elements than `c`. Then there are at most `3 ^ #P.parts` monotone Boolean
+/-- *Hansel's counting argument.* Let {lean}`P` be a partition of a finite partial order into chains
+such that between any three consecutive elements $`a < b < d` of a part $`c` lies an element of a
+part with fewer elements than $`c`. Then there are at most {lean}`3 ^ #P.parts` monotone Boolean
 functions. -/
 theorem natCard_monotone_bool_le_three_pow_card_parts (P : Finpartition (univ : Finset α))
     (hchain : ∀ c ∈ P.parts, IsChain (· ≤ ·) (c : Set α))
@@ -293,9 +298,9 @@ private theorem binary_hansel (n : ℕ) {x y z : Fin n → Fin 2}
       have hzl1 : (z (Fin.last n) : ℕ) = 1 := by omega
       exact binary_hansel_corner hxyg hyzg hy' hz' hzsup hxl0 hyl0 hzl1
 
-/-- **Hansel's complement property.** For three consecutive elements `A ⋖ B ⋖ C` of a part
-of the fixed Boolean decomposition, the alternate middle subset `A ∪ (C \ B)` lies in a part
-with exactly two fewer elements. -/
+/-- *Hansel's complement property.* For three consecutive elements $`A \lessdot B \lessdot C` of a
+part of the fixed Boolean decomposition, the alternate middle subset {lean}`A ∪ (C \ B)` lies in a
+part with exactly two fewer elements. -/
 theorem _root_.CovBy.card_part_booleanDecomposition_union_sdiff {n : ℕ} {A B C : Finset (Fin n)}
     (hAB : A ⋖ B) (hBC : B ⋖ C)
     (hB : B ∈ (booleanDecomposition n).part A) (hC : C ∈ (booleanDecomposition n).part A) :

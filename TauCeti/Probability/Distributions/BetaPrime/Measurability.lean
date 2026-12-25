@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.BetaPrime.Basic
 import all TauCeti.Probability.Distributions.BetaPrime.Basic
 import TauCeti.Probability.Distributions.Beta.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of beta-prime laws
@@ -18,8 +21,10 @@ are zero.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_uncurry_betaPrimePDF` — joint measurability of the density;
-* `TauCeti.Probability.measurable_betaPrimeMeasure` — joint parameter measurability of the law.
+* {forward}`TauCeti.Probability.measurable_uncurry_betaPrimePDF` — joint measurability of the
+  density;
+* {forward}`TauCeti.Probability.measurable_betaPrimeMeasure` — joint parameter measurability of the
+  law.
 -/
 
 public section

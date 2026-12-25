@@ -11,24 +11,27 @@ public import Mathlib.Order.CompleteBooleanAlgebra
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Data.Finset.Lattice.Prod
 import Mathlib.Order.CompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite and disjoint joins of intersection-stable families
 
-Finite joins of an inf-closed family are inf-closed, as are countable disjoint joins in a
-frame. A property satisfying binary Mayer–Vietoris gluing extends from an inf-closed family
-to its finite joins, provided it also holds at bottom. In a frame, a property that holds at bottom
-and passes to joins of two disjoint elements and to joins of monotone families holds at the join of
-every pairwise disjoint family on which it holds. Adjoining `⊥` to a family whose meets lie in
-it whenever they are not `⊥` gives an inf-closed family (`TauCeti.infClosed_insert_bot`). These
-are the lattice ingredients of Mayer–Vietoris induction on open sets.
+Finite joins of an inf-closed family are inf-closed, as are countable disjoint joins in a frame. A
+property satisfying binary Mayer–Vietoris gluing extends from an inf-closed family to its finite
+joins, provided it also holds at bottom. In a frame, a property that holds at bottom and passes to
+joins of two disjoint elements and to joins of monotone families holds at the join of every pairwise
+disjoint family on which it holds. Adjoining $`\bot` to a family whose meets lie in it whenever they
+are not $`\bot` gives an inf-closed family ({forward}`TauCeti.infClosed_insert_bot`). These are the
+lattice ingredients of Mayer–Vietoris induction on open sets.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Adjoining `⊥` to a family whose binary meets lie in it whenever they are not `⊥` gives a
+/-- Adjoining $`\bot` to a family whose binary meets lie in it whenever they are not $`\bot` gives a
 family closed under all binary meets. -/
 theorem infClosed_insert_bot {α : Type*} [SemilatticeInf α] [OrderBot α] {s : Set α}
     (h : ∀ a ∈ s, ∀ b ∈ s, a ⊓ b ≠ ⊥ → a ⊓ b ∈ s) : InfClosed (insert ⊥ s) := by
@@ -42,8 +45,9 @@ theorem infClosed_insert_bot {α : Type*} [SemilatticeInf α] [OrderBot α] {s :
   · simp at hab
   exact Set.mem_insert_of_mem _ (h a ha b hb hab)
 
-/-- If `𝓡` is closed under the joins `V ⊔ W` for which `V ⊓ W` is in `𝓡`, and contains a set `𝓥`
-closed under meets, then it contains the finite nonempty joins of elements of `𝓥`. -/
+/-- If {lean}`𝓡` is closed under the joins $`V \sqcup W` for which $`V \sqcap W` is in {lean}`𝓡`,
+and contains a set {lean}`𝓥` closed under meets, then it contains the finite nonempty joins of
+elements of {lean}`𝓥`. -/
 lemma finset_sup_mem_of_inf_closed {α : Type*} [DistribLattice α] [OrderBot α] {𝓡 𝓥 : Set α}
     (h𝓡 : ∀ V ∈ 𝓡, ∀ W ∈ 𝓡, V ⊓ W ∈ 𝓡 → V ⊔ W ∈ 𝓡) (h𝓥 : 𝓥 ⊆ 𝓡)
     (hinf : ∀ V ∈ 𝓥, ∀ W ∈ 𝓥, V ⊓ W ∈ 𝓥) {ι : Type*} {S : Finset ι} (hS : S.Nonempty) :
@@ -72,9 +76,9 @@ theorem finset_sup_of_inf_closed {α : Type*} [DistribLattice α] [OrderBot α]
     hbase (fun _ hU _ hV ↦ hB_inf hU hV) hne id hs
 
 /-- A property of the elements of a frame that holds at bottom, passes to the join of two disjoint
-elements and passes to the join of a monotone family indexed by the finite subsets of `ι` holds at
-the join of every pairwise disjoint family indexed by `ι` on which it holds: that join is the
-directed join of the finite partial joins. -/
+elements and passes to the join of a monotone family indexed by the finite subsets of {lean}`ι`
+holds at the join of every pairwise disjoint family indexed by {lean}`ι` on which it holds: that
+join is the directed join of the finite partial joins. -/
 theorem iSup_of_pairwise_disjoint {α ι : Type*} [Order.Frame α] (P : α → Prop) (hbot : P ⊥)
     (hsup : ∀ a b, Disjoint a b → P a → P b → P (a ⊔ b))
     (hdir : ∀ t : Finset ι → α, Monotone t → (∀ F, P (t F)) → P (⨆ F, t F)) {s : ι → α}

@@ -8,31 +8,37 @@ module
 public import Mathlib.Probability.Kernel.Posterior
 public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 import TauCeti.Probability.Kernel.Posterior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The beta–binomial conjugate update
 
-With the prior `Beta(a, b)` on a success probability `p` and the binomial likelihood of `n` trials,
-the posterior after `k ≤ n` successes is `Beta(a + k, b + n - k)`. On `(0, 1)` the beta density
-times the binomial mass `C(n, k) p ^ k (1 - p) ^ (n - k)` is the constant
-`c = C(n, k) B(a + k, b + n - k) / B(a, b)` times the beta density with the updated shapes
-(`TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure`), so the beta law reweighted
-by the binomial mass of `k` is `c • Beta(a + k, b + n - k)`. Its total mass `c` is the marginal
-mass of `k`, the beta-binomial mass, and Bayes' formula at the atom `k`
-(`ProbabilityTheory.posterior_apply_eq_of_withDensity_eq_smul`) identifies Mathlib's posterior
-kernel at every `k ≤ n`.
+With the prior $`\operatorname{Beta}(a, b)` on a success probability $`p` and the binomial
+likelihood of $`n` trials, the posterior after $`k \le n` successes is
+$`\operatorname{Beta}(a + k, b + n - k)`. On $`(0, 1)` the beta density times the binomial mass
+$`C(n, k) p^k (1 - p)^{n - k}` is the constant $`c = C(n, k) B(a + k, b + n - k) / B(a, b)` times
+the beta density with the updated shapes
+({name}`TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure`), so the beta law
+reweighted by the binomial mass of $`k` is $`c \cdot \operatorname{Beta}(a + k, b + n - k)`. Its
+total mass $`c` is the marginal mass of $`k`, the beta-binomial mass, and Bayes' formula at the atom
+$`k` ({name}`ProbabilityTheory.posterior_apply_eq_of_withDensity_eq_smul`) identifies Mathlib's
+posterior kernel at every $`k \le n`.
 
 ## Main results
 
-* `TauCeti.Probability.withDensity_binomial_betaMeasure`: reweighting `Beta(a, b)` by the binomial
-  mass of `k` gives `c • Beta(a + k, b + n - k)`.
-* `TauCeti.Probability.posterior_binomial_betaMeasure`: the posterior of the binomial kernel
-  under the prior `Beta(a, b)` at `k ≤ n` is `Beta(a + k, b + n - k)`.
+* {forward}`TauCeti.Probability.withDensity_binomial_betaMeasure`: reweighting
+  $`\operatorname{Beta}(a, b)` by the binomial mass of $`k` gives
+  $`c \cdot \operatorname{Beta}(a + k, b + n - k)`.
+* {forward}`TauCeti.Probability.posterior_binomial_betaMeasure`: the posterior of the binomial
+  kernel under the prior $`\operatorname{Beta}(a, b)` at $`k \le n` is
+  $`\operatorname{Beta}(a + k, b + n - k)`.
 
 ## References
 
 * A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari and D. B. Rubin,
-  *Bayesian Data Analysis*, 3rd ed., CRC Press, 2013, §2.4, p. 35.
+  _Bayesian Data Analysis_, 3rd ed., CRC Press, 2013, §2.4, p. 35.
 -/
 
 public section
@@ -42,10 +48,10 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- **Beta law reweighted by a binomial mass.** For positive shapes `a`, `b`, the beta law
-`Beta(a, b)` with density the binomial mass `P(Bin(n, p) = k)` is
-`c • Beta(a + k, b + n - k)` with `c = C(n, k) B(a + k, b + n - k) / B(a, b)`. For `k > n` both
-sides vanish, since then `C(n, k) = 0`. -/
+/-- *Beta law reweighted by a binomial mass.* For positive shapes {lean}`a`, {lean}`b`, the beta law
+$`\operatorname{Beta}(a, b)` with density the binomial mass $`P(\operatorname{Bin}(n, p) = k)` is
+$`c \cdot \operatorname{Beta}(a + k, b + n - k)` with $`c = C(n, k) B(a + k, b + n - k) / B(a, b)`.
+For $`k > n` both sides vanish, since then $`C(n, k) = 0`. -/
 theorem withDensity_binomial_betaMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n k : ℕ) :
     (betaMeasure a b).withDensity (fun p => binomial n (projIcc 0 1 zero_le_one p) {k}) =
       ENNReal.ofReal (n.choose k * beta (a + k) (b + (n - k : ℕ)) / beta a b) •
@@ -63,10 +69,11 @@ theorem withDensity_binomial_betaMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (
     withDensity_rpow_mul_one_sub_rpow_betaMeasure hak hbk, smul_smul,
     ← ENNReal.ofReal_mul (Nat.cast_nonneg _), mul_div_assoc]
 
-/-- **Beta–binomial conjugacy.** With the prior `Beta(a, b)` on the success probability, `a`,
-`b > 0`, and the binomial kernel of `n` trials (with the probability clamped to `[0, 1]`), the
-posterior after `k ≤ n` successes is `Beta(a + k, b + n - k)`. For `k > n` the observation has
-marginal mass `0` and the posterior is not determined there. -/
+/-- *Beta–binomial conjugacy.* With the prior $`\operatorname{Beta}(a, b)` on the success
+probability, {lean}`a`, $`b > 0`, and the binomial kernel of {lean}`n` trials (with the probability
+clamped to $`[0, 1]`), the posterior after $`k \le n` successes is
+$`\operatorname{Beta}(a + k, b + n - k)`. For $`k > n` the observation has marginal mass $`0` and
+the posterior is not determined there. -/
 theorem posterior_binomial_betaMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n : ℕ)
     (π : Measure ℝ) [IsProbabilityMeasure π] (hπ : π = betaMeasure a b)
     (κ : Kernel ℝ ℕ) [IsMarkovKernel κ]

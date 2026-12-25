@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.Bochner.Lp
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # Samplewise Brownian time integrals and quadrature errors
 
@@ -25,7 +27,7 @@ These are ordinary time integrals, not stochastic integrals.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.3, for time quadrature in the polynomial Itô approximation.
 -/
 

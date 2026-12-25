@@ -8,52 +8,55 @@ module
 public import TauCeti.Probability.BrownianMotion.Hermite.Basic
 public import TauCeti.Probability.Process.DyadicGrid
 import TauCeti.Probability.BrownianMotion.RightContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of dyadic Hermite products for Brownian claims
 
-For a Brownian motion `W` and a positive time `T`, consider the standardized increments
-`(W_{t_{k+1}} - W_{t_k}) / √(t_{k+1} - t_k)` over the dyadic grid `t_k = k T / 2 ^ n` of
-`[0, T]`. Their normalized Hermite products
-`∏ₖ H_{a_k}((W_{t_{k+1}} - W_{t_k}) / √(t_{k+1} - t_k)) / √(a_k!)`, over all levels `n` and
-multi-indices `a`, span a dense subspace of the square-integrable claims measurable for the
-natural filtration of `W` at `T`. Claims measurable for the usual augmentation of that
-filtration, which also contains all null events and is right-continuous, are included: they
+For a Brownian motion $`W` and a positive time $`T`, consider the standardized increments
+$`(W_{t_{k+1}} - W_{t_k}) / \sqrt{t_{k+1} - t_k}` over the dyadic grid $`t_k = k T / 2^n` of
+$`[0, T]`. Their normalized Hermite products
+$`\prod_k H_{a_k}\left((W_{t_{k+1}} - W_{t_k}) / \sqrt{t_{k+1} - t_k}\right) / \sqrt{a_k!}`, over
+all levels $`n` and multi-indices $`a`, span a dense subspace of the square-integrable claims
+measurable for the natural filtration of $`W` at $`T`. Claims measurable for the usual augmentation
+of that filtration, which also contains all null events and is right-continuous, are included: they
 have the same square-integrable classes.
 
 On any strictly increasing finite grid starting at zero, the Hermite products form a Hilbert
 basis of the square-integrable claims measurable for the observations at the grid times. This
-only uses the Gaussian law of the increments and `W 0 = 0` almost surely, not path continuity.
+only uses the Gaussian law of the increments and $`W(0) = 0` almost surely, not path continuity.
 Passing to all levels uses almost sure path continuity, through the convergence of conditional
 expectations on the dyadic observations, and the right continuity of the null-augmented
 natural filtration.
 
 This is the cylinder-functional density underlying the martingale representation theorem for
 the Brownian filtration: a closed space of claims that contains every dyadic Hermite product
-contains every square-integrable claim measurable for the Brownian filtration at `T`.
+contains every square-integrable claim measurable for the Brownian filtration at $`T`.
 
 ## Main results
 
-The density results are in the namespace `ProbabilityTheory`.
+The density results are in the namespace ProbabilityTheory.
 
-* `IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_iSup_comap`:
+* {forward (full := ProbabilityTheory.IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_iSup_comap)}`IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_iSup_comap`:
   the finite-grid basis identification for any strictly increasing grid starting at zero.
-* `IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_dyadicNatural`:
-  the closed span of the level-`n` Hermite products is the space of square-integrable claims
-  measurable for the level-`n` dyadic observations.
-* `IsBrownianReal.mem_topologicalClosure_span_gaussianVectorHermite`:
-  claims measurable for the usual augmented natural filtration at `T` lie in the closed span
-  of the Hermite products of all levels.
-* `IsBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_natural`:
-  this closed span is the space of square-integrable claims measurable for the natural
-  filtration at `T`.
-* `IsBrownianReal.lpMeas_rightCont_nullAugment_natural_eq_lpMeas_natural`:
-  the usual augmentation has the same `Lᵖ` claims, at every exponent and time, as the natural
-  filtration (in `TauCeti.Probability.BrownianMotion.RightContinuity`).
+* {forward (full := ProbabilityTheory.IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_dyadicNatural)}`IsPreBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_dyadicNatural`:
+  the closed span of the level-$`n` Hermite products is the space of square-integrable claims
+  measurable for the level-$`n` dyadic observations.
+* {forward (full := ProbabilityTheory.IsBrownianReal.mem_topologicalClosure_span_gaussianVectorHermite)}`IsBrownianReal.mem_topologicalClosure_span_gaussianVectorHermite`:
+  claims measurable for the usual augmented natural filtration at $`T` lie in the closed span of the
+  Hermite products of all levels.
+* {forward (full := ProbabilityTheory.IsBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_natural)}`IsBrownianReal.topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_natural`:
+  this closed span is the space of square-integrable claims measurable for the natural filtration at
+  $`T`.
+* {name (full := ProbabilityTheory.IsBrownianReal.lpMeas_rightCont_nullAugment_natural_eq_lpMeas_natural)}`IsBrownianReal.lpMeas_rightCont_nullAugment_natural_eq_lpMeas_natural`:
+  the usual augmentation has the same $`L^p` claims, at every exponent and time, as the natural
+  filtration (in {module}`TauCeti.Probability.BrownianMotion.RightContinuity`).
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.4.
 -/
 
@@ -72,10 +75,10 @@ namespace IsPreBrownianReal
 
 /-- On any strictly increasing finite grid starting at zero, the closed linear span of the
 normalized Hermite products of the standardized increments of a pre-Brownian motion is exactly the
-space of square-integrable claims measurable for its observations at the grid times. These
-products are orthonormal (`ProbabilityTheory.HasLaw.orthonormal_gaussianVectorHermite`), so
-they form a Hilbert basis of that space. The initial observation is discarded because `W 0 = 0`
-almost surely; no path regularity is needed. -/
+space of square-integrable claims measurable for its observations at the grid times. These products
+are orthonormal ({name}`ProbabilityTheory.HasLaw.orthonormal_gaussianVectorHermite`), so they form a
+Hilbert basis of that space. The initial observation is discarded because {lean}`W 0 = 0` almost
+surely; no path regularity is needed. -/
 theorem topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_iSup_comap
     (hW : IsPreBrownianReal W P) {k : ℕ} {t : Fin (k + 1) → ℝ≥0}
     (hmeas : ∀ i, Measurable (W (t i))) (ht : StrictMono t) (ht0 : t 0 = 0) :
@@ -125,9 +128,9 @@ end IsPreBrownianReal
 namespace IsBrownianReal
 
 /-- Every square-integrable claim measurable for the usual augmented natural filtration of a
-Brownian motion at a positive time `T` lies in the closed linear span of the normalized Hermite
-products of its standardized increments over the dyadic grids `k T / 2 ^ n` of `[0, T]`, of all
-levels `n`. -/
+Brownian motion at a positive time {lean}`T` lies in the closed linear span of the normalized
+Hermite products of its standardized increments over the dyadic grids $`k T / 2^n` of $`[0, T]`, of
+all levels $`n`. -/
 theorem mem_topologicalClosure_span_gaussianVectorHermite (hW : IsBrownianReal W P)
     (hmeas : ∀ t, StronglyMeasurable (W t)) (hT : 0 < T) {ξ : Lp ℝ 2 P}
     (hξ : AEStronglyMeasurable[((Filtration.natural W hmeas).nullAugment P).rightCont T] ξ P) :
@@ -156,9 +159,9 @@ theorem mem_topologicalClosure_span_gaussianVectorHermite (hW : IsBrownianReal W
       _ hT n).ge (mem_lpMeas_iff_aestronglyMeasurable.2
         ⟨P[ξ | G n], stronglyMeasurable_condExp, (hmem n).coeFn_toLp⟩))
 
-/-- For a Brownian motion and a positive time `T`, the closed linear span of the normalized
-Hermite products of the standardized increments over all dyadic grids of `[0, T]` is exactly the
-space of square-integrable claims measurable for the natural filtration at `T`. -/
+/-- For a Brownian motion and a positive time {lean}`T`, the closed linear span of the normalized
+Hermite products of the standardized increments over all dyadic grids of $`[0, T]` is exactly the
+space of square-integrable claims measurable for the natural filtration at {lean}`T`. -/
 theorem topologicalClosure_span_gaussianVectorHermite_eq_lpMeas_natural (hW : IsBrownianReal W P)
     (hmeas : ∀ t, StronglyMeasurable (W t)) (hT : 0 < T) :
     (Submodule.span ℝ (⋃ n, range (HasLaw.gaussianVectorHermite

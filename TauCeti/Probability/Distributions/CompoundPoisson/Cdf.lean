@@ -9,20 +9,22 @@ public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
 public import TauCeti.Probability.Cdf
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Compound Poisson cumulative probabilities and masses
 
 The cdf of a real compound Poisson law is the Poisson-weighted series of the cdfs of its
-convolution powers. The empty sum contributes an atom of mass at least `exp (-r)` at zero;
+convolution powers. The empty sum contributes an atom of mass at least $`\exp (-r)` at zero;
 nonempty sums may contribute further mass there. No density or absence of other atoms is assumed.
 
 The same series computes native singleton masses and cumulative probabilities for natural and
 integer jumps. Real casts use natural floor only at nonnegative cutoffs, and integer floor at
-arbitrary cutoffs. The `HasSum` statements certify convergence of these nonnegative series.
+arbitrary cutoffs. The {name}`HasSum` statements certify convergence of these nonnegative series.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, ch. XII, §2.
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, ch. XII, §2.
 -/
 
 public section

@@ -16,56 +16,62 @@ import Mathlib.Probability.Moments.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential martingale of a Brownian motion
 
-For a real parameter `θ` and a Brownian motion `W`, the process
+For a real parameter $`\theta` and a Brownian motion $`W`, the process
 
-`Z_t = exp (θ W_t - θ² t / 2)`
+$`Z_t = \exp(\theta(W_t) - \theta^2(t) / 2)`
 
-(`TauCeti.Probability.exponentialMartingale θ W`) is a strictly positive martingale with
-`E[Z_t] = 1`, relative to every filtration for which `W` is a Brownian motion. It is the density
-process of the change of measure in Girsanov's theorem: tilting the reference measure `P` by
-`θ W_T`, that is `dQ = Z_T dP`, gives a probability measure equivalent to `P`, and on the events
-known at time `t ≤ T` this measure has density `Z_t`. With `θ = -κ` for a market price of risk
-`κ`, `Q` is the candidate for the risk-neutral measure of the Black–Scholes market; identifying it
-as such requires Girsanov's theorem and the martingale property of discounted prices under `Q`,
-which are not proved here.
+({forward_lean}`TauCeti.Probability.exponentialMartingale θ W`) is a strictly positive martingale
+with $`E[Z_t] = 1`, relative to every filtration for which $`W` is a Brownian motion. It is the
+density process of the change of measure in Girsanov's theorem: tilting the reference measure $`P`
+by $`\theta W_T`, that is $`dQ = Z_T \, dP`, gives a probability measure equivalent to $`P`, and on
+the events known at time $`t \le T` this measure has density $`Z_t`. With $`\theta = -\kappa` for a
+market price of risk $`\kappa`, $`Q` is the candidate for the risk-neutral measure of the
+Black–Scholes market; identifying it as such requires Girsanov's theorem and the martingale property
+of discounted prices under $`Q`, which are not proved here.
 
 Brownian motion relative to a filtration is
-`TauCeti.Probability.IsFilteredPreBrownianReal`, from
-`TauCeti.Probability.BrownianMotion.Filtered`.
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal`, from
+{module}`TauCeti.Probability.BrownianMotion.Filtered`.
 
 ## Main declarations
 
-* `TauCeti.Probability.exponentialMartingale`: the process `exp (θ W_t - θ² t / 2)`.
-* `ProbabilityTheory.IsPreBrownianReal.integral_exponentialMartingale`: `E[Z_t] = 1`.
-* `ProbabilityTheory.IsPreBrownianReal.setIntegral_exponentialMartingale_preimage`,
-  `ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_eval_lt_exponentialMartingale`,
-  `ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_eval_ge_exponentialMartingale`: truncated
-  expectations of `Z_t` over Borel sets and half-line events in terms of `N(θ t, t)` and the
-  standard Gaussian cumulative distribution function, together with the started-at-`x` versions
-  `ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_add_eval_lt_exp_mul_sub` and
-  `ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_add_eval_ge_exp_mul_sub`.
-* `ProbabilityTheory.IsPreBrownianReal.memLp_exponentialMartingale`: `Z_t` has finite moments of
-  every finite order, since each real power of `Z_t` is a multiple of another exponential
-  martingale (`TauCeti.Probability.rpow_exponentialMartingale`).
-* `TauCeti.Probability.IsFilteredPreBrownianReal.martingale_exponentialMartingale`: `Z` is a
-  martingale.
-* `ProbabilityTheory.IsPreBrownianReal.tilted_mul_eval_eq_withDensity`: tilting by `θ W_T` is
-  the change of measure with density `Z_T`.
-* `ProbabilityTheory.IsPreBrownianReal.integrable_exp_mul_eval`: `exp (θ W_T)` is integrable, so
-  Mathlib's `MeasureTheory.isProbabilityMeasure_tilted`, `MeasureTheory.absolutelyContinuous_tilted`
-  and `MeasureTheory.tilted_absolutelyContinuous` show that the tilted measure is a probability
-  measure equivalent to `P`.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.tilted_mul_eval_apply`: on `ℱ_t`, `t ≤ T`, the
-  tilted measure has density `Z_t`.
+* {forward}`TauCeti.Probability.exponentialMartingale`: the process
+  $`\exp(\theta(W_t) - \theta^2(t) / 2)`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_exponentialMartingale`: $`E[Z_t] = 1`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.setIntegral_exponentialMartingale_preimage`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_eval_lt_exponentialMartingale`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_eval_ge_exponentialMartingale`:
+  truncated expectations of $`Z_t` over Borel sets and half-line events in terms of
+  $`N(\theta t, t)` and the standard Gaussian cumulative distribution function, together with the
+  started-at-$`x` versions
+  {forward}`ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_add_eval_lt_exp_mul_sub` and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.setIntegral_setOf_add_eval_ge_exp_mul_sub`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.memLp_exponentialMartingale`: $`Z_t` has finite
+  moments of every finite order, since each real power of $`Z_t` is a multiple of another
+  exponential martingale ({forward}`TauCeti.Probability.rpow_exponentialMartingale`).
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.martingale_exponentialMartingale`: $`Z` is
+  a martingale.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.tilted_mul_eval_eq_withDensity`: tilting by
+  $`\theta W_T` is the change of measure with density $`Z_T`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integrable_exp_mul_eval`: $`\exp(\theta(W_T))` is
+  integrable, so Mathlib's {name}`MeasureTheory.isProbabilityMeasure_tilted`,
+  {name}`MeasureTheory.absolutelyContinuous_tilted` and
+  {name}`MeasureTheory.tilted_absolutelyContinuous` show that the tilted measure is a probability
+  measure equivalent to $`P`.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.tilted_mul_eval_apply`: on
+  $`\mathcal{F}_t`, $`t \le T`, the tilted measure has density $`Z_t`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §3.5.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §3.5.
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.
 -/
 
@@ -81,12 +87,12 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ}
 
-/-- The **exponential martingale** `exp (θ W_t - θ² t / 2)` of a Brownian motion `W` with
-parameter `θ`. -/
+/-- The *exponential martingale* $`\exp(\theta(W_t) - \theta^2(t) / 2)` of a Brownian motion
+{lean}`W` with parameter {lean}`θ`. -/
 def exponentialMartingale (θ : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
   exp (θ * W t ω - θ ^ 2 * t / 2)
 
-/-- Unfolding lemma for `exponentialMartingale`. -/
+/-- Unfolding lemma for {name}`exponentialMartingale`. -/
 theorem exponentialMartingale_def (θ : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
     exponentialMartingale θ W t ω = exp (θ * W t ω - θ ^ 2 * t / 2) :=
   (rfl)
@@ -97,23 +103,23 @@ theorem exponentialMartingale_pos (θ : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : �
   rw [exponentialMartingale_def]
   exact exp_pos _
 
-/-- With parameter `0` the exponential martingale is constantly `1`. -/
+/-- With parameter $`0` the exponential martingale is constantly $`1`. -/
 @[simp]
 theorem exponentialMartingale_zero_left (W : ℝ≥0 → Ω → ℝ) :
     exponentialMartingale 0 W = 1 := by
   ext t ω
   simp [exponentialMartingale_def]
 
-/-- From time `s` to time `t ≥ s` the exponential martingale is multiplied by the exponential of
-the increment `θ (W_t - W_s) - θ² (t - s) / 2`. -/
+/-- From time {lean}`s` to time $`t \ge s` the exponential martingale is multiplied by the
+exponential of the increment $`\theta (W_t - W_s) - \theta^2 (t - s) / 2`. -/
 theorem exponentialMartingale_eq_mul (θ : ℝ) (W : ℝ≥0 → Ω → ℝ) (s t : ℝ≥0) (ω : Ω) :
     exponentialMartingale θ W t ω =
       exponentialMartingale θ W s ω * exp (θ * (W t ω - W s ω) - θ ^ 2 * (t - s) / 2) := by
   rw [exponentialMartingale_def, exponentialMartingale_def, ← exp_add]
   ring_nf
 
-/-- Adding a deterministic constant `x` to the path multiplies the exponential martingale by
-`exp (θ * x)`. -/
+/-- Adding a deterministic constant {lean}`x` to the path multiplies the exponential martingale by
+{lean}`exp (θ * x)`. -/
 theorem exponentialMartingale_const_add (θ x : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
     exponentialMartingale θ (fun t ω ↦ x + W t ω) t ω =
       exp (θ * x) * exponentialMartingale θ W t ω := by
@@ -121,7 +127,8 @@ theorem exponentialMartingale_const_add (θ x : ℝ) (W : ℝ≥0 → Ω → ℝ
   ring_nf
 
 /-- A real power of the exponential martingale is a deterministic multiple of the exponential
-martingale with the scaled parameter: `Z^θ_t ^ q = exp (q (q - 1) θ² t / 2) * Z^{qθ}_t`. -/
+martingale with the scaled parameter:
+$`(Z^\theta_t)^q = \exp(q (q - 1) \theta^2 t / 2) \cdot Z^{q\theta}_t`. -/
 theorem rpow_exponentialMartingale (θ q : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
     exponentialMartingale θ W t ω ^ q =
       exp (q * (q - 1) * θ ^ 2 * t / 2) * exponentialMartingale (q * θ) W t ω := by
@@ -136,7 +143,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ}
 
-/-- The exponential martingale of a process adapted to `ℱ` is adapted to `ℱ`. -/
+/-- The exponential martingale of a process adapted to {lean}`ℱ` is adapted to {lean}`ℱ`. -/
 theorem stronglyAdapted_exponentialMartingale (hW : Adapted ℱ W) (θ : ℝ) :
     StronglyAdapted ℱ (exponentialMartingale θ W) := fun t ↦
   (measurable_exp.comp (((hW t).const_mul θ).sub_const _)).stronglyMeasurable
@@ -164,7 +171,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- `exp (θ B_t)` is integrable. -/
+/-- $`\exp(\theta(B_t))` is integrable. -/
 theorem integrable_exp_mul_eval (hB : IsPreBrownianReal B P) (θ : ℝ) (t : ℝ≥0) :
     Integrable (fun ω ↦ exp (θ * B t ω)) P :=
   have := hB.isGaussianProcess.isProbabilityMeasure
@@ -182,7 +189,7 @@ theorem integrable_exponentialMartingale (hB : IsPreBrownianReal B P) (θ : ℝ)
   rw [exponentialMartingale_eq_mul_exp]
   exact (hB.integrable_exp_mul_eval θ t).const_mul _
 
-/-- The exponential martingale has expectation `1` at every time. -/
+/-- The exponential martingale has expectation $`1` at every time. -/
 theorem integral_exponentialMartingale (hB : IsPreBrownianReal B P) (θ : ℝ) (t : ℝ≥0) :
     ∫ ω, exponentialMartingale θ B t ω ∂P = 1 := by
   rw [exponentialMartingale_eq_mul_exp, integral_const_mul, ← mgf,
@@ -209,7 +216,7 @@ theorem integral_rpow_exponentialMartingale (hB : IsPreBrownianReal B P)
   simp_rw [rpow_exponentialMartingale, integral_const_mul, hB.integral_exponentialMartingale,
     mul_one]
 
-/-- The second moment of the Brownian exponential is `exp (θ² t)`. -/
+/-- The second moment of the Brownian exponential is $`\exp(\theta^2(t))`. -/
 theorem integral_sq_exponentialMartingale (hB : IsPreBrownianReal B P) (θ : ℝ) (t : ℝ≥0) :
     ∫ ω, exponentialMartingale θ B t ω ^ 2 ∂P = exp (θ ^ 2 * t) := by
   convert hB.integral_rpow_exponentialMartingale θ 2 t using 1
@@ -217,7 +224,8 @@ theorem integral_sq_exponentialMartingale (hB : IsPreBrownianReal B P) (θ : ℝ
   · congr 1
     ring
 
-/-- Tilting `P` by `θ B_T` is the change of measure with density `exp (θ B_T - θ² T / 2)`. -/
+/-- Tilting {lean}`P` by $`\theta B_T` is the change of measure with density
+$`\exp(\theta(B_T) - \theta^2(T) / 2)`. -/
 theorem tilted_mul_eval_eq_withDensity (hB : IsPreBrownianReal B P) (θ : ℝ) (T : ℝ≥0) :
     P.tilted (fun ω ↦ θ * B T ω) =
       P.withDensity fun ω ↦ ENNReal.ofReal (exponentialMartingale θ B T ω) := by
@@ -237,8 +245,9 @@ theorem integral_tilted_mul_eval (hB : IsPreBrownianReal B P) (θ : ℝ) (T : �
     (hB.integrable_exponentialMartingale θ T).aemeasurable
     (ae_of_all P fun ω ↦ (exponentialMartingale_pos θ B T ω).le) f
 
-/-- Integrating the exponential martingale `exp (θ B_t - θ² t / 2)` over `B_t ∈ s` gives the mass
-of `s` under the shifted Gaussian law `N(θ t, t)`, including at `t = 0`. -/
+/-- Integrating the exponential martingale $`\exp(\theta(B_t) - \theta^2(t) / 2)` over $`B_t \in s`
+gives the mass of {lean}`s` under the shifted Gaussian law $`N(\theta t, t)`, including at $`t = 0`.
+-/
 theorem setIntegral_exponentialMartingale_preimage (hB : IsPreBrownianReal B P) (θ : ℝ) (t : ℝ≥0)
     {s : Set ℝ} (hs : MeasurableSet s) :
     ∫ ω in B t ⁻¹' s, exponentialMartingale θ B t ω ∂P = (gaussianReal (θ * t) t).real s := by
@@ -250,7 +259,8 @@ theorem setIntegral_exponentialMartingale_preimage (hB : IsPreBrownianReal B P) 
   rw [exponentialMartingale_eq_mul_exp, ← hmap]
   simp only [zero_mul, zero_add]; rw [← mul_assoc, ← exp_add]; simp [mul_comm]
 
-/-- Integrating `exp (θ B_t - θ² t / 2)` over `{B_t ≤ a}` at `t ≠ 0` gives `Φ ((a - θ t) / √t)`. -/
+/-- Integrating $`\exp(\theta(B_t) - \theta^2(t) / 2)` over $`\{B_t \le a\}` at $`t \ne 0` gives
+$`\Phi ((a - \theta t) / \sqrt{t})`. -/
 theorem setIntegral_setOf_eval_le_exponentialMartingale (hB : IsPreBrownianReal B P) (θ a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | B t ω ≤ a}, exponentialMartingale θ B t ω ∂P =
       cdf (gaussianReal 0 1) ((a - θ * t) / √(t : ℝ)) := by
@@ -258,7 +268,8 @@ theorem setIntegral_setOf_eval_le_exponentialMartingale (hB : IsPreBrownianReal 
     hB.setIntegral_exponentialMartingale_preimage θ t measurableSet_Iic,
     ← cdf_eq_real, cdf_gaussianReal_eq_cdf_zero_one (θ * t) ht a]
 
-/-- Integrating `exp (θ B_t - θ² t / 2)` over `{B_t < a}` at `t ≠ 0` gives `Φ ((a - θ t) / √t)`. -/
+/-- Integrating $`\exp(\theta(B_t) - \theta^2(t) / 2)` over $`\{B_t < a\}` at $`t \ne 0` gives
+$`\Phi ((a - \theta t) / \sqrt{t})`. -/
 theorem setIntegral_setOf_eval_lt_exponentialMartingale (hB : IsPreBrownianReal B P) (θ a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | B t ω < a}, exponentialMartingale θ B t ω ∂P =
       cdf (gaussianReal 0 1) ((a - θ * t) / √(t : ℝ)) := by
@@ -267,7 +278,8 @@ theorem setIntegral_setOf_eval_lt_exponentialMartingale (hB : IsPreBrownianReal 
     hB.setIntegral_exponentialMartingale_preimage θ t measurableSet_Iio,
     measureReal_congr Iio_ae_eq_Iic, ← cdf_eq_real, cdf_gaussianReal_eq_cdf_zero_one (θ * t) ht a]
 
-/-- Integrating `exp (θ B_t - θ² t / 2)` over `{a < B_t}` at `t ≠ 0` gives `Φ ((θ t - a) / √t)`. -/
+/-- Integrating $`\exp(\theta(B_t) - \theta^2(t) / 2)` over $`\{a < B_t\}` at $`t \ne 0` gives
+$`\Phi ((\theta t - a) / \sqrt{t})`. -/
 theorem setIntegral_setOf_eval_gt_exponentialMartingale (hB : IsPreBrownianReal B P) (θ a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | a < B t ω}, exponentialMartingale θ B t ω ∂P =
       cdf (gaussianReal 0 1) ((θ * t - a) / √(t : ℝ)) := by
@@ -275,7 +287,8 @@ theorem setIntegral_setOf_eval_gt_exponentialMartingale (hB : IsPreBrownianReal 
     hB.setIntegral_exponentialMartingale_preimage θ t measurableSet_Ioi,
     measureReal_Ioi_gaussianReal_eq_cdf (θ * t) ht a]
 
-/-- Integrating `exp (θ B_t - θ² t / 2)` over `{a ≤ B_t}` at `t ≠ 0` gives `Φ ((θ t - a) / √t)`. -/
+/-- Integrating $`\exp(\theta(B_t) - \theta^2(t) / 2)` over $`\{a \le B_t\}` at $`t \ne 0` gives
+$`\Phi ((\theta t - a) / \sqrt{t})`. -/
 theorem setIntegral_setOf_eval_ge_exponentialMartingale (hB : IsPreBrownianReal B P) (θ a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | a ≤ B t ω}, exponentialMartingale θ B t ω ∂P =
       cdf (gaussianReal 0 1) ((θ * t - a) / √(t : ℝ)) := by
@@ -284,8 +297,8 @@ theorem setIntegral_setOf_eval_ge_exponentialMartingale (hB : IsPreBrownianReal 
     hB.setIntegral_exponentialMartingale_preimage θ t measurableSet_Ici,
     ← measureReal_congr Ioi_ae_eq_Ici, measureReal_Ioi_gaussianReal_eq_cdf (θ * t) ht a]
 
-/-- Integrating `exp (θ (x + B_t) - θ² t / 2)` over `{x + B_t ≤ a}` at `t ≠ 0` gives
-`exp (θ x) * Φ ((a - x - θ t) / √t)`. -/
+/-- Integrating $`\exp (\theta (x + B_t) - \theta^2 t / 2)` over $`\{x + B_t \le a\}` at $`t \ne 0`
+gives $`\exp(\theta(x)) \cdot \Phi((a - x - \theta(t)) / \sqrt{t})`. -/
 theorem setIntegral_setOf_add_eval_le_exp_mul_sub (hB : IsPreBrownianReal B P) (θ x a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | x + B t ω ≤ a}, exp (θ * (x + B t ω) - θ ^ 2 * t / 2) ∂P =
       exp (θ * x) * cdf (gaussianReal 0 1) ((a - x - θ * t) / √(t : ℝ)) := by
@@ -293,8 +306,8 @@ theorem setIntegral_setOf_add_eval_le_exp_mul_sub (hB : IsPreBrownianReal B P) (
     exponentialMartingale_const_add, integral_const_mul,
     hB.setIntegral_setOf_eval_le_exponentialMartingale θ (a - x) ht]
 
-/-- Integrating `exp (θ (x + B_t) - θ² t / 2)` over `{x + B_t < a}` at `t ≠ 0` gives
-`exp (θ x) * Φ ((a - x - θ t) / √t)`. -/
+/-- Integrating $`\exp (\theta (x + B_t) - \theta^2 t / 2)` over $`\{x + B_t < a\}` at $`t \ne 0`
+gives $`\exp(\theta(x)) \cdot \Phi((a - x - \theta(t)) / \sqrt{t})`. -/
 theorem setIntegral_setOf_add_eval_lt_exp_mul_sub (hB : IsPreBrownianReal B P) (θ x a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | x + B t ω < a}, exp (θ * (x + B t ω) - θ ^ 2 * t / 2) ∂P =
       exp (θ * x) * cdf (gaussianReal 0 1) ((a - x - θ * t) / √(t : ℝ)) := by
@@ -302,8 +315,8 @@ theorem setIntegral_setOf_add_eval_lt_exp_mul_sub (hB : IsPreBrownianReal B P) (
     exponentialMartingale_const_add, integral_const_mul,
     hB.setIntegral_setOf_eval_lt_exponentialMartingale θ (a - x) ht]
 
-/-- Integrating `exp (θ (x + B_t) - θ² t / 2)` over `{a < x + B_t}` at `t ≠ 0` gives
-`exp (θ x) * Φ ((x + θ t - a) / √t)`. -/
+/-- Integrating $`\exp (\theta (x + B_t) - \theta^2 t / 2)` over $`\{a < x + B_t\}` at $`t \ne 0`
+gives $`\exp(\theta(x)) \cdot \Phi((x + \theta(t) - a) / \sqrt{t})`. -/
 theorem setIntegral_setOf_add_eval_gt_exp_mul_sub (hB : IsPreBrownianReal B P) (θ x a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | a < x + B t ω}, exp (θ * (x + B t ω) - θ ^ 2 * t / 2) ∂P =
       exp (θ * x) * cdf (gaussianReal 0 1) ((x + θ * t - a) / √(t : ℝ)) := by
@@ -311,8 +324,8 @@ theorem setIntegral_setOf_add_eval_gt_exp_mul_sub (hB : IsPreBrownianReal B P) (
     exponentialMartingale_const_add, integral_const_mul,
     hB.setIntegral_setOf_eval_gt_exponentialMartingale θ (a - x) ht]; congr 2; ring
 
-/-- Integrating `exp (θ (x + B_t) - θ² t / 2)` over `{a ≤ x + B_t}` at `t ≠ 0` gives
-`exp (θ x) * Φ ((x + θ t - a) / √t)`. -/
+/-- Integrating $`\exp (\theta (x + B_t) - \theta^2 t / 2)` over $`\{a \le x + B_t\}` at $`t \ne 0`
+gives $`\exp(\theta(x)) \cdot \Phi((x + \theta(t) - a) / \sqrt{t})`. -/
 theorem setIntegral_setOf_add_eval_ge_exp_mul_sub (hB : IsPreBrownianReal B P) (θ x a : ℝ)
     {t : ℝ≥0} (ht : t ≠ 0) : ∫ ω in {ω | a ≤ x + B t ω}, exp (θ * (x + B t ω) - θ ^ 2 * t / 2) ∂P =
       exp (θ * x) * cdf (gaussianReal 0 1) ((x + θ * t - a) / √(t : ℝ)) := by
@@ -327,8 +340,8 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ}
 
-/-- The exponential martingale `exp (θ W_t - θ² t / 2)` of a Brownian motion relative to `ℱ` is a
-martingale relative to `ℱ`. -/
+/-- The exponential martingale $`\exp(\theta(W_t) - \theta^2(t) / 2)` of a Brownian motion relative
+to {lean}`ℱ` is a martingale relative to {lean}`ℱ`. -/
 theorem martingale_exponentialMartingale (hW : IsFilteredPreBrownianReal ℱ W P) (θ : ℝ) :
     Martingale (exponentialMartingale θ W) ℱ P := by
   have := hW.isGaussianProcess.isProbabilityMeasure
@@ -361,8 +374,8 @@ theorem martingale_exponentialMartingale (hW : IsFilteredPreBrownianReal ℱ W P
   filter_upwards [hpull, hindep] with ω h₁ h₂
   rw [h₁, Pi.mul_apply, h₂, (hW.shift s).integral_exponentialMartingale, mul_one]
 
-/-- On an event `A` known at time `t ≤ T`, the tilt of `P` by `θ W_T` has density `Z_t`:
-`Q(A) = E[Z_t; A]`. -/
+/-- On an event {lean}`A` known at time $`t \le T`, the tilt of {lean}`P` by $`\theta W_T` has
+density $`Z_t`: $`Q(A) = E[Z_t; A]`. -/
 theorem tilted_mul_eval_apply (hW : IsFilteredPreBrownianReal ℱ W P) (θ : ℝ) {t T : ℝ≥0}
     (htT : t ≤ T) {A : Set Ω} (hA : MeasurableSet[ℱ t] A) :
     P.tilted (fun ω ↦ θ * W T ω) A =

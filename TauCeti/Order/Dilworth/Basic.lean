@@ -27,9 +27,10 @@ For any binary relation $`r` on a type, an $`r`-antichain meets each $`r`-chain 
 element, so its cardinality is bounded above by the size of any chain cover
 ({forward}`IsAntichain.card_le_card_of_chainCover`). When a finite set carries a transitive relation
 $`r` (in particular, any preorder, partial order, or strict order), *Dilworth's theorem*
-({forward}`Finset.exists_isAntichain_chainPartition` and its `(· ≤ ·)` specialization
+({forward}`Finset.exists_isAntichain_chainPartition` and its $`(\cdot \le \cdot)` specialization
 {forward}`TauCeti.finite_dilworth`) asserts that this bound is attained: there exist an
-$`r`-antichain $`A` and a partition $`C` into nonempty $`r`-chains with `A.card = C.card`.
+$`r`-antichain $`A` and a partition $`C` into nonempty $`r`-chains with
+$`\operatorname{card}(A) = \operatorname{card}(C)`.
 
 We also define the finite antichain width {forward_lean}`Finset.antichainWidth s r` for an arbitrary
 binary relation $`r` and prove its basic API together with
@@ -49,7 +50,8 @@ binary relation $`r` and prove its basic API together with
   Dilworth's theorem for finite subsets of a transitive relation and for finite types, proved by
   Galvin's induction.
 * {forward}`Finset.exists_chainPartition_card_eq_antichainWidth`: every finite set with a transitive
-  relation $`r` admits a partition into `s.antichainWidth r` nonempty $`r`-chains.
+  relation $`r` admits a partition into {forward_lean (ns := Finset)}`Finset.antichainWidth s r`
+  nonempty $`r`-chains.
 
 ## References
 
@@ -197,8 +199,8 @@ private theorem card_lt_of_subset_sdiff_topChain [DecidableRel ((· ≤ ·) : α
   exact (mem_sdiff.mp (hBsub hyB)).2 (mem_insert_of_mem (mem_filter.mpr ⟨hyc₀, hyle⟩))
 
 /-- Case 1 of Galvin's induction: when no element of the top antichain {lean}`X` lies below
-{lean}`m`, adjoining {lean}`m` to {lean}`X` and `{m}` to {lean}`C'` increases both cardinalities by
-one. -/
+{lean}`m`, adjoining {lean}`m` to {lean}`X` and {lean}`({m} : Finset α)` to {lean}`C'` increases
+both cardinalities by one. -/
 private theorem galvin_case_incomparable {s X : Finset α} {m : α}
     {C' : Finset (Finset α)}
     (hm : Maximal (· ∈ s) m)
@@ -392,7 +394,7 @@ private theorem fiber_chainPartition_reflClosure {α : Type*} (r : α → α →
 /-- *Dilworth's theorem for finite subsets of a transitive relation.* Every finite subset {lean}`s`
 of a type equipped with a transitive relation {lean}`r` (in particular, any preorder, partial order,
 or strict order) admits an {lean}`r`-antichain $`A \subseteq s` and a partition $`C` of {lean}`s`
-into nonempty {lean}`r`-chains with `A.card = C.card`. -/
+into nonempty {lean}`r`-chains with $`\operatorname{card}(A) = \operatorname{card}(C)`. -/
 theorem exists_isAntichain_chainPartition {α : Type*} (s : Finset α) (r : α → α → Prop)
     [IsTrans α r] [DecidableEq α] :
     ∃ (A : Finset α) (C : Finset (Finset α)),
@@ -417,8 +419,8 @@ end Finset
 namespace TauCeti
 
 /-- *Dilworth's theorem for finite orders.* Every finite type equipped with a transitive relation
-`≤` (in particular, any finite partial order) has an antichain $`A` and a partition $`C` into
-nonempty chains with `A.card = C.card`. -/
+$`\le` (in particular, any finite partial order) has an antichain $`A` and a partition $`C` into
+nonempty chains with $`\operatorname{card}(A) = \operatorname{card}(C)`. -/
 theorem finite_dilworth {α : Type*} [LE α] [IsTrans α (· ≤ ·)] [Fintype α] [DecidableEq α] :
     ∃ (A : Finset α) (C : Finset (Finset α)),
       IsAntichain (· ≤ ·) (A : Set α) ∧

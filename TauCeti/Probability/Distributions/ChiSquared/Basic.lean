@@ -15,86 +15,95 @@ public import Mathlib.Probability.Distributions.Exponential
 import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chi-squared distribution
 
-The chi-squared law with `k` degrees of freedom is the gamma law of shape `k / 2` and rate `1 / 2`.
-This file defines it for every real `k`, records its three parameter regimes, and transports the
-elementary theory of the gamma law across the bridge: the density, the cumulative distribution
-function, the mean `k`, the variance `2 * k`, the exponential-moment domain `Set.Iio (1 / 2)`, the
-moment- and cumulant-generating functions there, and the characteristic function. It also proves
-that the family is additive in its degrees of freedom.
+The chi-squared law with $`k` degrees of freedom is the gamma law of shape $`k / 2` and rate
+$`1 / 2`. This file defines it for every real $`k`, records its three parameter regimes, and
+transports the elementary theory of the gamma law across the bridge: the density, the cumulative
+distribution function, the mean $`k`, the variance $`2 \cdot k`, the exponential-moment domain
+{lean}`Set.Iio (1 / 2)`, the moment- and cumulant-generating functions there, and the characteristic
+function. It also proves that the family is additive in its degrees of freedom.
 
-**The three regimes.** Only `0 < k` gives a gamma law. At `k = 0` the shape would degenerate, and
-the law is *defined* to be `Measure.dirac 0`: that is the value forced by additivity, since a
-convolution unit must be a point mass at the origin, and it is the law of an empty sum of squared
-standard Gaussians. Below `0` there is no law at all, and the measure is `0`. The boundary at
-`k = 0` is singular with respect to Lebesgue measure, so it carries its own moment and transform
-formulas rather than a density.
+*The three regimes.* Only $`0 < k` gives a gamma law. At $`k = 0` the shape would degenerate, and
+the law is _defined_ to be {lean}`(MeasureTheory.Measure.dirac 0 : MeasureTheory.Measure ℝ)`: that
+is the value forced by additivity, since a convolution unit must be a point mass at the origin, and
+it is the law of an empty sum of squared standard Gaussians. Below $`0` there is no law at all, and
+the measure is $`0`. The boundary at $`k = 0` is singular with respect to Lebesgue measure, so it
+carries its own moment and transform formulas rather than a density.
 
 ## Main definitions
 
-* `TauCeti.Probability.chiSquaredPDFReal` — the real-valued candidate density formula,
-  `x ^ (k / 2 - 1) * exp (-x / 2) / (2 ^ (k / 2) * Γ (k / 2))` on `[0, ∞)`,
-  which is a probability density when `0 < k`;
-* `TauCeti.Probability.chiSquaredPDF` — its `ℝ≥0∞`-valued companion, which is a probability
-  density when `0 < k`;
-* `TauCeti.Probability.chiSquaredMeasure` — the law.
+* {forward}`TauCeti.Probability.chiSquaredPDFReal` — the real-valued candidate density formula,
+  $`x^{k / 2 - 1} \cdot \exp(-x / 2) / (2^{k / 2} \cdot \Gamma(k / 2))` on $`[0, \infty)`,
+  which is a probability density when $`0 < k`;
+* {forward}`TauCeti.Probability.chiSquaredPDF` — its $`\mathbb{R}\ge0\infty`-valued companion, which
+  is a probability density when $`0 < k`;
+* {forward}`TauCeti.Probability.chiSquaredMeasure` — the law.
 
 ## Main results
 
-* `TauCeti.Probability.chiSquaredMeasure_eq_gammaMeasure` — the bridge to the gamma law;
-* `TauCeti.Probability.isProbabilityMeasure_chiSquaredMeasure` — it is a probability measure for
-  every `0 ≤ k`, the boundary `k = 0` included;
-* `TauCeti.Probability.chiSquaredMeasure_eq_withDensity`,
-  `TauCeti.Probability.hasPDF_of_hasLaw_chiSquaredMeasure` and
-  `TauCeti.Probability.rnDeriv_chiSquaredMeasure` — the density, as a `withDensity`
-  presentation, a `MeasureTheory.HasPDF` bridge and a Radon–Nikodym derivative;
-* `TauCeti.Probability.measurable_chiSquaredMeasure` — measurability in the degrees of freedom,
-  so the family can be used as a kernel;
-* `TauCeti.Probability.cdf_chiSquaredMeasure_eq` — the cdf is `P (k / 2, x / 2)`;
-* `TauCeti.Probability.integral_id_chiSquaredMeasure` and
-  `TauCeti.Probability.variance_id_chiSquaredMeasure` — the mean `k` and the variance `2 * k`;
-* `TauCeti.Probability.integrableExpSet_id_chiSquaredMeasure`,
-  `TauCeti.Probability.mgf_id_chiSquaredMeasure` and
-  `TauCeti.Probability.cgf_id_chiSquaredMeasure` — for `0 < k` the exponential moments exist
-  exactly below `1 / 2`; on that half-line the mgf is `(1 - 2 * t) ^ (-(k / 2))` for every
-  `0 ≤ k`;
-* `TauCeti.Probability.charFun_chiSquaredMeasure` — the characteristic function is
-  `(1 - 2 * I * t) ^ (-k / 2)`, for every real `t`;
-* the corresponding results in `ProbabilityTheory.HasLaw` transfer the almost-sure carrier,
+* {forward}`TauCeti.Probability.chiSquaredMeasure_eq_gammaMeasure` — the bridge to the gamma law;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_chiSquaredMeasure` — it is a probability
+  measure for every $`0 \le k`, the boundary $`k = 0` included;
+* {forward}`TauCeti.Probability.chiSquaredMeasure_eq_withDensity`,
+  {forward}`TauCeti.Probability.hasPDF_of_hasLaw_chiSquaredMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_chiSquaredMeasure` — the density, as a
+  {name}`MeasureTheory.Measure.withDensity` presentation, a {name}`MeasureTheory.HasPDF` bridge and
+  a Radon–Nikodym derivative;
+* {forward}`TauCeti.Probability.measurable_chiSquaredMeasure` — measurability in the degrees of
+  freedom, so the family can be used as a kernel;
+* {forward}`TauCeti.Probability.cdf_chiSquaredMeasure_eq` — the cdf is $`P(k / 2, x / 2)`;
+* {forward}`TauCeti.Probability.integral_id_chiSquaredMeasure` and
+  {forward}`TauCeti.Probability.variance_id_chiSquaredMeasure` — the mean $`k` and the variance
+  $`2 \cdot k`;
+* {forward}`TauCeti.Probability.integrableExpSet_id_chiSquaredMeasure`,
+  {forward}`TauCeti.Probability.mgf_id_chiSquaredMeasure` and
+  {forward}`TauCeti.Probability.cgf_id_chiSquaredMeasure` — for $`0 < k` the exponential moments
+  exist exactly below $`1 / 2`; on that half-line the mgf is $`(1 - 2 \cdot t)^{-(k / 2)}` for every
+  $`0 \le k`;
+* {forward}`TauCeti.Probability.charFun_chiSquaredMeasure` — the characteristic function is
+  $`(1 - 2 \cdot I \cdot t)^{-k / 2}`, for every real $`t`;
+* the corresponding results in {name}`ProbabilityTheory.HasLaw` transfer the almost-sure carrier,
   real-power moments, mean, variance, exponential transforms, cdf, and characteristic function to
   random variables with a chi-squared law;
-* `TauCeti.Probability.integral_id_chiSquaredMeasure_zero`,
-  `TauCeti.Probability.variance_id_chiSquaredMeasure_zero` and
-  `TauCeti.Probability.charFun_chiSquaredMeasure_zero` — at the Dirac boundary `k = 0` the mean
-  and variance vanish and the characteristic function is identically `1`;
-* `TauCeti.Probability.chiSquaredMeasure_conv_chiSquaredMeasure` — degrees of freedom add under
-  convolution;
-* `TauCeti.Probability.chiSquaredMeasure_two` — two degrees of freedom give the exponential law of
-  rate `1 / 2`.
+* {forward}`TauCeti.Probability.integral_id_chiSquaredMeasure_zero`,
+  {forward}`TauCeti.Probability.variance_id_chiSquaredMeasure_zero` and
+  {forward}`TauCeti.Probability.charFun_chiSquaredMeasure_zero` — at the Dirac boundary $`k = 0` the
+  mean and variance vanish and the characteristic function is identically $`1`;
+* {forward}`TauCeti.Probability.chiSquaredMeasure_conv_chiSquaredMeasure` — degrees of freedom add
+  under convolution;
+* {forward}`TauCeti.Probability.chiSquaredMeasure_two` — two degrees of freedom give the exponential
+  law of rate $`1 / 2`.
 
 ## Implementation
 
-Every positive-parameter statement is the gamma statement of shape `k / 2` and rate `1 / 2`, read
-through `chiSquaredMeasure_eq_gammaMeasure`; nothing is recomputed. The arithmetic that remains is
-the substitution `r = 1 / 2` in the gamma formulas: it turns `a / r` into `k`, `a / r ^ 2` into
-`2 * k`, and `(1 - t / r) ^ (-a)` into `(1 - 2 * t) ^ (-(k / 2))`.
+Every positive-parameter statement is the gamma statement of shape $`k / 2` and rate $`1 / 2`, read
+through
+{forward (full := TauCeti.Probability.chiSquaredMeasure_eq_gammaMeasure)}`chiSquaredMeasure_eq_gammaMeasure`;
+nothing is recomputed. The arithmetic that remains is the substitution $`r = 1 / 2` in the gamma
+formulas: it turns $`a / r` into $`k`, $`a / r^2` into $`2 \cdot k`, and $`(1 - t / r)^{-a}` into
+$`(1 - 2 \cdot t)^{-(k / 2)}`.
 
-The density is stated in the textbook normalisation `2 ^ (k / 2) * Γ (k / 2)` rather than as
-`gammaPDFReal (k / 2) (1 / 2)`, and `chiSquaredPDFReal_eq_gammaPDFReal` identifies the two; the
-only content of that identification is `(1 / 2) ^ (k / 2) = (2 ^ (k / 2))⁻¹`.
+The density is stated in the textbook normalisation $`2^{k / 2} \cdot \Gamma(k / 2)` rather than as
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gammaPDFReal (k / 2) (1 / 2)`, and
+{forward (full := TauCeti.Probability.chiSquaredPDFReal_eq_gammaPDFReal)}`chiSquaredPDFReal_eq_gammaPDFReal`
+identifies the two; the only content of that identification is
+$`(1 / 2)^{k / 2} = (2^{k / 2})^{-1}`.
 
-The boundary `k = 0` uses the Dirac formulas of `TauCeti/Probability/Distributions/Dirac.lean`
-together with Mathlib's `ProbabilityTheory.mgf_dirac'`, `ProbabilityTheory.variance_dirac` and
-`MeasureTheory.charFun_dirac`. Its exponential-moment domain is all of `ℝ`, strictly larger than
-the positive-parameter domain `Set.Iio (1 / 2)`, which is why the two regimes cannot share a
-statement.
+The boundary $`k = 0` uses the Dirac formulas of {module}`TauCeti.Probability.Distributions.Dirac`
+together with Mathlib's {name}`ProbabilityTheory.mgf_dirac'`,
+{name}`ProbabilityTheory.variance_dirac` and {name}`MeasureTheory.charFun_dirac`. Its
+exponential-moment domain is all of $`\mathbb{R}`, strictly larger than the positive-parameter
+domain {lean}`Set.Iio (1 / 2)`, which is why the two regimes cannot share a statement.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, 2nd ed.,
   Wiley (1994), ch. 18.
 -/
 
@@ -114,14 +123,14 @@ variable {k l : ℝ}
 
 /-! ### The density -/
 
-/-- The candidate density formula for the chi-squared law with `k` degrees of freedom, in the
-textbook normalisation: `x ^ (k / 2 - 1) * exp (-x / 2) / (2 ^ (k / 2) * Γ (k / 2))` on the
-nonnegative half-line, and `0` below it. It is a probability density when `0 < k`. -/
+/-- The candidate density formula for the chi-squared law with {lean}`k` degrees of freedom, in the
+textbook normalisation: $`x^{k / 2 - 1} \cdot \exp(-x / 2) / (2^{k / 2} \cdot \Gamma(k / 2))` on the
+nonnegative half-line, and $`0` below it. It is a probability density when $`0 < k`. -/
 def chiSquaredPDFReal (k x : ℝ) : ℝ :=
   if 0 ≤ x then x ^ (k / 2 - 1) * exp (-x / 2) / (2 ^ (k / 2) * Real.Gamma (k / 2)) else 0
 
-/-- The `ℝ≥0∞`-valued companion to `chiSquaredPDFReal`. It is a probability density when
-`0 < k`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued companion to {name}`chiSquaredPDFReal`. It is a probability
+density when $`0 < k`. -/
 def chiSquaredPDF (k x : ℝ) : ℝ≥0∞ := ENNReal.ofReal (chiSquaredPDFReal k x)
 
 /-- The extended candidate density is obtained from its real companion. -/
@@ -141,15 +150,15 @@ theorem chiSquaredPDFReal_of_nonneg (hx : 0 ≤ x) :
 theorem chiSquaredPDFReal_of_neg (hx : x < 0) : chiSquaredPDFReal k x = 0 := by
   rw [chiSquaredPDFReal, ite_eq_right (not_le.mpr hx)]
 
-/-- On the nonnegative half-line, the `ℝ≥0∞`-valued candidate chi-squared density is given by its
-textbook formula. -/
+/-- On the nonnegative half-line, the $`\mathbb{R}\ge0\infty`-valued candidate chi-squared density
+is given by its textbook formula. -/
 @[simp]
 theorem chiSquaredPDF_of_nonneg (hx : 0 ≤ x) :
     chiSquaredPDF k x = ENNReal.ofReal
       (x ^ (k / 2 - 1) * exp (-x / 2) / (2 ^ (k / 2) * Real.Gamma (k / 2))) := by
   rw [chiSquaredPDF, chiSquaredPDFReal_of_nonneg hx]
 
-/-- Below zero, the `ℝ≥0∞`-valued candidate chi-squared density vanishes. -/
+/-- Below zero, the $`\mathbb{R}\ge0\infty`-valued candidate chi-squared density vanishes. -/
 @[simp]
 theorem chiSquaredPDF_of_neg (hx : x < 0) : chiSquaredPDF k x = 0 := by
   rw [chiSquaredPDF, chiSquaredPDFReal_of_neg hx, ENNReal.ofReal_zero]
@@ -166,7 +175,7 @@ theorem chiSquaredPDF_zero_degree : chiSquaredPDF 0 = 0 := by
   funext x
   simp [chiSquaredPDF]
 
-/-- The chi-squared density is the gamma density of shape `k / 2` and rate `1 / 2`. -/
+/-- The chi-squared density is the gamma density of shape $`k / 2` and rate $`1 / 2`. -/
 theorem chiSquaredPDFReal_eq_gammaPDFReal (k x : ℝ) :
     chiSquaredPDFReal k x = gammaPDFReal (k / 2) (1 / 2) x := by
   rw [chiSquaredPDFReal, gammaPDFReal]
@@ -176,8 +185,8 @@ theorem chiSquaredPDFReal_eq_gammaPDFReal (k x : ℝ) :
     ring
   · rfl
 
-/-- The `ℝ≥0∞`-valued chi-squared density is the gamma density of shape `k / 2` and rate
-`1 / 2`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued chi-squared density is the gamma density of shape $`k / 2`
+and rate $`1 / 2`. -/
 theorem chiSquaredPDF_eq_gammaPDF (k x : ℝ) : chiSquaredPDF k x = gammaPDF (k / 2) (1 / 2) x := by
   rw [chiSquaredPDF, gammaPDF, chiSquaredPDFReal_eq_gammaPDFReal]
 
@@ -205,8 +214,9 @@ theorem measurable_chiSquaredPDF (k : ℝ) : Measurable (chiSquaredPDF k) := by
 
 /-! ### The measure and its three regimes -/
 
-/-- The chi-squared law with `k` degrees of freedom: the gamma law of shape `k / 2` and rate
-`1 / 2` for `0 < k`, the point mass at the origin for `k = 0`, and the zero measure for `k < 0`. -/
+/-- The chi-squared law with {lean}`k` degrees of freedom: the gamma law of shape $`k / 2` and rate
+$`1 / 2` for $`0 < k`, the point mass at the origin for $`k = 0`, and the zero measure for $`k < 0`.
+-/
 def chiSquaredMeasure (k : ℝ) : Measure ℝ :=
   if k = 0 then Measure.dirac 0 else if 0 < k then gammaMeasure (k / 2) (1 / 2) else 0
 
@@ -226,7 +236,7 @@ theorem chiSquaredMeasure_of_neg (hk : k < 0) : chiSquaredMeasure k = 0 := by
   rw [chiSquaredMeasure, ite_eq_right hk.ne, ite_eq_right (not_lt.mpr hk.le)]
 
 /-- The chi-squared law is a probability measure for every nonnegative number of degrees of
-freedom, the boundary `k = 0` included. -/
+freedom, the boundary $`k = 0` included. -/
 theorem isProbabilityMeasure_chiSquaredMeasure (hk : 0 ≤ k) :
     IsProbabilityMeasure (chiSquaredMeasure k) := by
   rcases hk.eq_or_lt' with rfl | h
@@ -254,8 +264,8 @@ theorem ae_pos_chiSquaredMeasure {k : ℝ} (hk : 0 < k) :
   rw [chiSquaredMeasure_eq_gammaMeasure hk]
   exact ae_pos_gammaMeasure _ _
 
-/-- For a chi-squared variable `V` with `k > 0` degrees of freedom, the normalized square root
-`√(V / k)`, the denominator of Student-type ratios, is positive almost surely. -/
+/-- For a chi-squared variable $`V` with $`k > 0` degrees of freedom, the normalized square root
+$`\sqrt{V / k}`, the denominator of Student-type ratios, is positive almost surely. -/
 theorem ae_pos_sqrt_div_chiSquaredMeasure {k : ℝ} (hk : 0 < k) :
     ∀ᵐ x ∂chiSquaredMeasure k, 0 < √(x / k) :=
   (ae_pos_chiSquaredMeasure hk).mono fun _ hx ↦ sqrt_pos.2 (div_pos hx hk)
@@ -298,7 +308,7 @@ theorem hasPDF_of_hasLaw_chiSquaredMeasure (hk : 0 < k)
   rw [chiSquaredMeasure_eq_gammaMeasure hk] at hX
   exact hasPDF_of_hasLaw_gammaMeasure hX
 
-/-- The density of a chi-squared law of positive degrees of freedom is `chiSquaredPDF`. -/
+/-- The density of a chi-squared law of positive degrees of freedom is {name}`chiSquaredPDF`. -/
 theorem pdf_eq_chiSquaredPDF_of_hasLaw_chiSquaredMeasure (hk : 0 < k)
     (hX : HasLaw X (chiSquaredMeasure k) P) : pdf X P =ᵐ[volume] chiSquaredPDF k := by
   rw [chiSquaredMeasure_eq_gammaMeasure hk] at hX
@@ -306,7 +316,7 @@ theorem pdf_eq_chiSquaredPDF_of_hasLaw_chiSquaredMeasure (hk : 0 < k)
   rw [chiSquaredPDF_eq_gammaPDF]
 
 /-- The Radon–Nikodym derivative of a chi-squared law of positive degrees of freedom is
-`chiSquaredPDF`. -/
+{name}`chiSquaredPDF`. -/
 theorem rnDeriv_chiSquaredMeasure (hk : 0 < k) :
     (chiSquaredMeasure k).rnDeriv volume =ᵐ[volume] chiSquaredPDF k := by
   rw [chiSquaredMeasure_eq_gammaMeasure hk]
@@ -316,7 +326,7 @@ theorem rnDeriv_chiSquaredMeasure (hk : 0 < k) :
 /-! ### The cumulative distribution function -/
 
 /-- The cumulative distribution function of a chi-squared law with positive degrees of freedom is
-the regularized lower incomplete gamma function `P (k / 2, x / 2)`. -/
+the regularized lower incomplete gamma function $`P(k / 2, x / 2)`. -/
 @[simp]
 theorem cdf_chiSquaredMeasure_eq (hk : 0 < k) (x : ℝ) :
     cdf (chiSquaredMeasure k) x = regularizedGamma (k / 2) (x / 2) := by
@@ -331,11 +341,11 @@ theorem cdf_chiSquaredMeasure_zero (x : ℝ) :
 
 /-! ### Moments -/
 
-/-- At zero degrees of freedom the mean is `0`. -/
+/-- At zero degrees of freedom the mean is $`0`. -/
 theorem integral_id_chiSquaredMeasure_zero : ∫ x, x ∂chiSquaredMeasure 0 = 0 := by
   rw [chiSquaredMeasure_zero, integral_dirac]
 
-/-- At zero degrees of freedom the variance is `0`. -/
+/-- At zero degrees of freedom the variance is $`0`. -/
 theorem variance_id_chiSquaredMeasure_zero : variance id (chiSquaredMeasure 0) = 0 := by
   rw [chiSquaredMeasure_zero, variance_dirac]
 
@@ -432,7 +442,7 @@ theorem integrable_prod_rpow_pi_chiSquaredMeasure_iff {ι : Type*} [Fintype ι]
 /-! ### Exponential moments and transforms -/
 
 /-- The exponential moments of a chi-squared law with positive degrees of freedom are exactly
-those of rate `t < 1 / 2`. -/
+those of rate $`t < 1 / 2`. -/
 @[simp]
 theorem integrableExpSet_id_chiSquaredMeasure (hk : 0 < k) :
     integrableExpSet id (chiSquaredMeasure k) = Iio (1 / 2) := by
@@ -440,7 +450,7 @@ theorem integrableExpSet_id_chiSquaredMeasure (hk : 0 < k) :
     integrableExpSet_id_gammaMeasure (by positivity) one_half_pos]
 
 /-- The moment-generating function of a chi-squared law with nonnegative degrees of freedom on the
-half-line `t < 2⁻¹`. -/
+half-line $`t < 2^{-1}`. -/
 @[simp]
 theorem mgf_id_chiSquaredMeasure (hk : 0 ≤ k) {t : ℝ} (ht : t < 2⁻¹) :
     mgf id (chiSquaredMeasure k) t = (1 - 2 * t) ^ (-(k / 2)) := by
@@ -453,8 +463,8 @@ theorem mgf_id_chiSquaredMeasure (hk : 0 ≤ k) {t : ℝ} (ht : t < 2⁻¹) :
     ring
 
 /-- The cumulant-generating function of a chi-squared law with nonnegative degrees of freedom on
-the half-line `t < 2⁻¹`. It is the real logarithm of
-`TauCeti.Probability.mgf_id_chiSquaredMeasure`. -/
+the half-line $`t < 2^{-1}`. It is the real logarithm of
+{name}`TauCeti.Probability.mgf_id_chiSquaredMeasure`. -/
 @[simp]
 theorem cgf_id_chiSquaredMeasure (hk : 0 ≤ k) {t : ℝ} (ht : t < 2⁻¹) :
     cgf id (chiSquaredMeasure k) t = -(k / 2) * Real.log (1 - 2 * t) := by
@@ -466,13 +476,13 @@ theorem cgf_id_chiSquaredMeasure (hk : 0 ≤ k) {t : ℝ} (ht : t < 2⁻¹) :
     congr 2
     ring
 
-/-- At zero degrees of freedom the characteristic function is identically `1`. -/
+/-- At zero degrees of freedom the characteristic function is identically $`1`. -/
 theorem charFun_chiSquaredMeasure_zero (t : ℝ) : charFun (chiSquaredMeasure 0) t = 1 := by
   rw [chiSquaredMeasure_zero, charFun_dirac]
   simp
 
 /-- The characteristic function of a chi-squared law with nonnegative degrees of freedom, at every
-real `t`. The base has real part `1`, so the principal power does not meet the branch cut. -/
+real {lean}`t`. The base has real part $`1`, so the principal power does not meet the branch cut. -/
 @[simp]
 theorem charFun_chiSquaredMeasure (hk : 0 ≤ k) (t : ℝ) :
     charFun (chiSquaredMeasure k) t = (1 - 2 * Complex.I * t) ^ (-(k : ℂ) / 2) := by
@@ -488,19 +498,19 @@ theorem integrableExpSet_id_chiSquaredMeasure_zero :
     integrableExpSet id (chiSquaredMeasure 0) = univ := by
   rw [chiSquaredMeasure_zero, integrableExpSet_dirac]
 
-/-- At zero degrees of freedom the moment-generating function is identically `1`. -/
+/-- At zero degrees of freedom the moment-generating function is identically $`1`. -/
 theorem mgf_id_chiSquaredMeasure_zero (t : ℝ) : mgf id (chiSquaredMeasure 0) t = 1 := by
   rw [chiSquaredMeasure_zero, mgf_dirac']
   simp
 
-/-- At zero degrees of freedom the cumulant-generating function is identically `0`. -/
+/-- At zero degrees of freedom the cumulant-generating function is identically $`0`. -/
 theorem cgf_id_chiSquaredMeasure_zero (t : ℝ) : cgf id (chiSquaredMeasure 0) t = 0 := by
   rw [chiSquaredMeasure_zero, cgf_dirac']
   simp
 
 /-! ### Additivity and the exponential law -/
 
-/-- Degrees of freedom add under convolution, including at the boundary `k = 0`, where the
+/-- Degrees of freedom add under convolution, including at the boundary $`k = 0`, where the
 chi-squared law is the convolution unit. -/
 theorem chiSquaredMeasure_conv_chiSquaredMeasure (hk : 0 ≤ k) (hl : 0 ≤ l) :
     chiSquaredMeasure k ∗ chiSquaredMeasure l = chiSquaredMeasure (k + l) := by
@@ -559,7 +569,7 @@ theorem iIndepFun.hasLaw_sum_chiSquared {ι : Type*} [Fintype ι]
   rw [hY]
   exact hsum Finset.univ
 
-/-- Two degrees of freedom give the exponential law of rate `1 / 2`. -/
+/-- Two degrees of freedom give the exponential law of rate $`1 / 2`. -/
 theorem chiSquaredMeasure_two : chiSquaredMeasure 2 = expMeasure (1 / 2) := by
   rw [chiSquaredMeasure_eq_gammaMeasure two_pos, expMeasure]
   norm_num
@@ -618,7 +628,7 @@ theorem variance_chiSquaredMeasure
   rw [hX.variance_eq, TauCeti.Probability.variance_id_chiSquaredMeasure hk]
 
 /-- The cdf of a positive-degree chi-squared random variable is the regularized lower incomplete
-gamma function `P (k / 2, x / 2)`. -/
+gamma function $`P(k / 2, x / 2)`. -/
 theorem measureReal_le_chiSquaredMeasure
     (hX : HasLaw X (chiSquaredMeasure k) P) (hk : 0 < k) (x : ℝ) :
     P.real {ω | X ω ≤ x} = TauCeti.regularizedGamma (k / 2) (x / 2) := by
@@ -638,7 +648,7 @@ theorem measureReal_le_chiSquaredMeasure_zero
     ← cdf_eq_real, TauCeti.Probability.cdf_chiSquaredMeasure_zero]
 
 /-- A positive-degree chi-squared random variable has an exponential moment exactly at rates below
-`1 / 2`. -/
+$`1 / 2`. -/
 theorem integrable_exp_mul_chiSquaredMeasure_iff
     (hX : HasLaw X (chiSquaredMeasure k) P) (hk : 0 < k) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔ t < 1 / 2 := by
@@ -651,7 +661,7 @@ theorem integrable_exp_mul_chiSquaredMeasure_iff
     (hX.integrable_comp_iff (f := fun x : ℝ ↦ Real.exp (t * x)) (by fun_prop)).trans hmeasure
 
 /-- The exact exponential-integrability domain of a positive-degree chi-squared random variable is
-`(-∞, 1 / 2)`. -/
+$`(-\infty, 1 / 2)`. -/
 theorem integrableExpSet_chiSquaredMeasure
     (hX : HasLaw X (chiSquaredMeasure k) P) (hk : 0 < k) :
     integrableExpSet X P = Set.Iio (1 / 2) :=
@@ -659,7 +669,7 @@ theorem integrableExpSet_chiSquaredMeasure
     (TauCeti.Probability.integrableExpSet_id_chiSquaredMeasure hk)
 
 /-- The moment-generating function of a chi-squared random variable with nonnegative degrees of
-freedom, at a rate below `1 / 2`. -/
+freedom, at a rate below $`1 / 2`. -/
 theorem mgf_chiSquaredMeasure
     (hX : HasLaw X (chiSquaredMeasure k) P) (hk : 0 ≤ k) (ht : t < 2⁻¹) :
     mgf X P t = (1 - 2 * t) ^ (-(k / 2)) := by
@@ -667,7 +677,7 @@ theorem mgf_chiSquaredMeasure
     TauCeti.Probability.mgf_id_chiSquaredMeasure hk ht]
 
 /-- The cumulant-generating function of a chi-squared random variable with nonnegative degrees of
-freedom, at a rate below `1 / 2`. -/
+freedom, at a rate below $`1 / 2`. -/
 theorem cgf_chiSquaredMeasure
     (hX : HasLaw X (chiSquaredMeasure k) P) (hk : 0 ≤ k) (ht : t < 2⁻¹) :
     cgf X P t = -(k / 2) * Real.log (1 - 2 * t) := by

@@ -12,53 +12,60 @@ public import TauCeti.Order.Peck.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Lie.Sl2.Lefschetz
 import TauCeti.Order.Peck.Stanley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proctor structures
 
-A *Proctor structure* of total rank `R` on a finite `ℕ`-graded order `α` is a pair `(U, D)` of
-linear operators on `α → K`, with `U` order-raising and `D` order-lowering, whose commutator
-`U * D - D * U` is the grading operator `TauCeti.gradeOp K α R`, multiplying `Pi.single x 1` by
-`2 * grade ℕ x - R`. Proctor showed that such a pair turns the order into a representation of
-`sl₂` compatible with the grading, and that the hard-Lefschetz property of `sl₂`-representations
-then makes the order Peck. Over a field of characteristic zero, this file applies Stanley's
-criterion to conclude that the order is Peck.
+A _Proctor structure_ of total rank $`R` on a finite $`\mathbb{N}`-graded order $`\alpha` is a pair
+$`(U, D)` of linear operators on $`\alpha \to K`, with $`U` order-raising and $`D` order-lowering,
+whose commutator $`U \cdot D - D \cdot U` is the grading operator
+$`\operatorname{gradeOp}(K, \alpha, R)`, multiplying {name}`Pi.single` of $`x` and $`1` by
+$`2 \cdot \operatorname{grade}(\mathbb{N}, x) - R`. Proctor showed that such a pair turns the order
+into a representation of $`sl_2` compatible with the grading, and that the hard-Lefschetz property
+of $`sl_2`-representations then makes the order Peck. Over a field of characteristic zero, this file
+applies Stanley's criterion to conclude that the order is Peck.
 
-Together with the two commutation relations of `TauCeti.Order.Grade.Operator`, which hold for
-any raising and any lowering operator, the defining relation says that
-`(gradeOp K α R, U, D)` satisfies the commutation relations of an `sl₂`-triple, and is one in
-Mathlib's sense, `IsSl2Triple`, whenever `gradeOp K α R ≠ 0`. Here `Module.End K (α → K)` is
-regarded as a Lie ring through the commutator bracket `LieRing.ofAssociativeRing`.
+Together with the two commutation relations of {module}`TauCeti.Order.Grade.Operator`, which hold
+for any raising and any lowering operator, the defining relation says that
+$`(\operatorname{gradeOp}(K, \alpha, R), U, D)` satisfies the commutation relations of an
+$`sl_2`-triple, and is one in Mathlib's sense, {name}`IsSl2Triple`, whenever
+$`\operatorname{gradeOp}(K, \alpha, R) \ne 0`. Here the ring {name}`Module.End` of $`K`-linear
+endomorphisms of $`\alpha \to K` is regarded as a Lie ring through the commutator bracket
+{name}`LieRing.ofAssociativeRing`.
 
 Over a field of characteristic zero the three relations are the hypotheses of the bijectivity
-theorem `TauCeti.Sl2.bijOn_e_pow_eigenspace_neg`, and the eigenspaces of `gradeOp K α R` are the
-submodules `TauCeti.piDegreePiece K (fun _ ↦ K) (grade ℕ) i` of vectors supported on a single
-level, the spans of the levels. So for `2 i ≤ R` the power `U ^ (R - 2 i)` maps the span of
-level `i` bijectively onto the span of level `R - i`, which is the hypothesis of Stanley's
-criterion for the Peck property; and every element has grade at most `R`, since the level of a
-larger grade `g` would be in bijection with the empty level `R - g`.
+theorem {name}`TauCeti.Sl2.bijOn_e_pow_eigenspace_neg`, and the eigenspaces of
+$`\operatorname{gradeOp}(K, \alpha, R)` are the submodules
+$`\operatorname{piDegreePiece}(K, (\_ \mapsto K), \operatorname{grade}(\mathbb{N}), i)` of vectors
+supported on a single level, the spans of the levels. So for $`2 i \le R` the power $`U^{R - 2 i}`
+maps the span of level $`i` bijectively onto the span of level $`R - i`, which is the hypothesis of
+Stanley's criterion for the Peck property; and every element has grade at most $`R`, since the level
+of a larger grade $`g` would be in bijection with the empty level $`R - g`.
 
 ## Main definitions
 
-* `Module.End.IsProctorStructure U D R`: `U` is order-raising, `D` is order-lowering, and
-  `U * D - D * U = gradeOp K α R`.
+* {forward}`Module.End.IsProctorStructure` of $`U`, $`D` and $`R`: $`U` is order-raising, $`D` is
+  order-lowering, and $`U \cdot D - D \cdot U = \operatorname{gradeOp}(K, \alpha, R)`.
 
 ## Main results
 
-* `Module.End.IsProctorStructure.isSl2Triple`: a Proctor structure with nonzero grading operator
-  is an `sl₂`-triple `(gradeOp K α R, U, D)`.
-* `Module.End.IsProctorStructure.bijOn_pow_piDegreePiece`: for `2 i ≤ R`, `U ^ (R - 2 i)` maps
-  the span of level `i` bijectively onto the span of level `R - i`.
-* `Module.End.IsProctorStructure.grade_le`: over a domain of characteristic zero, the total
+* {forward}`Module.End.IsProctorStructure.isSl2Triple`: a Proctor structure with nonzero grading
+  operator is an $`sl_2`-triple $`(\operatorname{gradeOp}(K, \alpha, R), U, D)`.
+* {forward}`Module.End.IsProctorStructure.bijOn_pow_piDegreePiece`: for $`2 i \le R`, $`U^{R - 2 i}`
+  maps the span of level $`i` bijectively onto the span of level $`R - i`.
+* {forward}`Module.End.IsProctorStructure.grade_le`: over a domain of characteristic zero, the total
   rank of a Proctor structure bounds every grade.
-* `Module.End.IsProctorStructure.isPeck`: a finite graded preorder with a Proctor structure
+* {forward}`Module.End.IsProctorStructure.isPeck`: a finite graded preorder with a Proctor structure
   over a field of characteristic zero is Peck.
 
 ## References
 
-* R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J.
+* R. A. Proctor, _Representations of sl(2, ℂ) on posets and the Sperner property_, SIAM J.
   Algebraic Discrete Methods 3 (1982), 275–280.
-* R. P. Stanley, *Weyl groups, the hard Lefschetz theorem, and the Sperner property*, SIAM J.
+* R. P. Stanley, _Weyl groups, the hard Lefschetz theorem, and the Sperner property_, SIAM J.
   Algebraic Discrete Methods 1 (1980), 168–184.
 -/
 
@@ -74,15 +81,16 @@ section CommRing
 
 variable [CommRing K] [Preorder α] [GradeOrder ℕ α] [DecidableEq α]
 
-/-- A *Proctor structure* of total rank `R` on the graded order `α` is a pair of operators
-`(U, D)` on `α → K` such that `U` is order-raising, `D` is order-lowering, and the commutator
-`U * D - D * U` is the grading operator `gradeOp K α R`. -/
+/-- A _Proctor structure_ of total rank {lean}`R` on the graded order {lean}`α` is a pair of
+operators $`(U, D)` on $`\alpha \to K` such that {lean}`U` is order-raising, {lean}`D` is
+order-lowering, and the commutator $`U \cdot D - D \cdot U` is the grading operator
+{lean}`gradeOp K α R`. -/
 structure IsProctorStructure (U D : Module.End K (α → K)) (R : ℕ) : Prop where
   /-- The first operator is order-raising. -/
   isOrderRaising : U.IsOrderRaising
   /-- The second operator is order-lowering. -/
   isOrderLowering : D.IsOrderLowering
-  /-- The commutator of the two operators is the grading operator of total rank `R`. -/
+  /-- The commutator of the two operators is the grading operator of total rank {lean}`R`. -/
   mul_sub_mul : U * D - D * U = gradeOp K α R
 
 variable [Finite α] {U D : Module.End K (α → K)} {R : ℕ}
@@ -91,9 +99,9 @@ section Sl2
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- A Proctor structure `(U, D)` of total rank `R` whose grading operator `gradeOp K α R` is
-nonzero is an `sl₂`-triple `(gradeOp K α R, U, D)` for the commutator Lie ring structure on
-`Module.End K (α → K)`. -/
+/-- A Proctor structure $`(U, D)` of total rank {lean}`R` whose grading operator
+{lean}`gradeOp K α R` is nonzero is an $`sl_2`-triple {lean}`(gradeOp K α R, U, D)` for the
+commutator Lie ring structure on {lean}`Module.End K (α → K)`. -/
 theorem IsProctorStructure.isSl2Triple (h : U.IsProctorStructure D R) (hR : gradeOp K α R ≠ 0) :
     IsSl2Triple (gradeOp K α R) U D where
   h_ne_zero := hR
@@ -144,10 +152,10 @@ section Field
 variable [Field K] [CharZero K] [Preorder α] [GradeOrder ℕ α] [DecidableEq α] [Finite α]
   {U D : Module.End K (α → K)} {R : ℕ}
 
-/-- **Proctor structures satisfy Stanley's hypothesis.** If `(U, D)` is a Proctor structure of
-total rank `R` over a field of characteristic zero and `2 i ≤ R`, then `U ^ (R - 2 i)` maps the
-vectors supported on the level of grade `i` bijectively onto the vectors supported on the level
-of grade `R - i`. -/
+/-- *Proctor structures satisfy Stanley's hypothesis.* If $`(U, D)` is a Proctor structure of total
+rank {lean}`R` over a field of characteristic zero and $`2 i \le R`, then $`U^{R - 2 i}` maps the
+vectors supported on the level of grade {lean}`i` bijectively onto the vectors supported on the
+level of grade $`R - i`. -/
 theorem IsProctorStructure.bijOn_pow_piDegreePiece (h : U.IsProctorStructure D R) {i : ℕ}
     (hi : 2 * i ≤ R) :
     Set.BijOn (U ^ (R - 2 * i)) (piDegreePiece K (fun _ : α ↦ K) (grade ℕ) i : Set (α → K))
@@ -160,8 +168,8 @@ theorem IsProctorStructure.bijOn_pow_piDegreePiece (h : U.IsProctorStructure D R
     eigenspace_gradeOp, eigenspace_gradeOp] at hbij
 
 omit [Finite α] in
-/-- **Proctor's criterion.** A finite graded preorder with a Proctor structure of total rank
-`R` over a field of characteristic zero is Peck with rank bound `R`. -/
+/-- *Proctor's criterion.* A finite graded preorder with a Proctor structure of total rank
+{lean}`R` over a field of characteristic zero is Peck with rank bound {lean}`R`. -/
 theorem IsProctorStructure.isPeck [Fintype α] (h : U.IsProctorStructure D R) : IsPeck α R :=
   h.isOrderRaising.isPeck_of_bijOn h.grade_le h.bijOn_pow_piDegreePiece
 

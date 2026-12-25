@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Probability.Exchangeability.L2.Cesaro.ToCondExp
 public import TauCeti.Probability.Process.Tail.ConditionalLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block averages of an indicator converge to the directing measure
 
-`Contractable.tendsto_integral_abs_blockAverage_sub_condExp` identifies the `L¹` limit of the block
-averages of an observable with `μ[f ∘ X 0 | tailProcess X]`, along **any** selection that is
-injective for all sufficiently large lengths — the selection may move with the length.
-`tailConditionalMeasure_ae_eq_condExp` identifies `ω ↦ (tailConditionalMeasure μ X ω).real B` with
-the same conditional expectation when the observable is the indicator `𝟙_B`. Composing the two gives
-the
-statement in the form the `L²` route consumes: the empirical averages of `𝟙_B ∘ X` converge in
-`L¹` to the directing measure's evaluation at `B`.
+{name (full := TauCeti.Probability.Contractable.tendsto_integral_abs_blockAverage_sub_condExp)}`Contractable.tendsto_integral_abs_blockAverage_sub_condExp`
+identifies the $`L^1` limit of the block averages of an observable with
+$`\mu[f \circ X(0) \mid \operatorname{tailProcess}(X)]`, along *any* selection that is injective for
+all sufficiently large lengths — the selection may move with the length.
+{name (full := TauCeti.Probability.tailConditionalMeasure_ae_eq_condExp)}`tailConditionalMeasure_ae_eq_condExp`
+identifies $`\omega \mapsto \operatorname{tailConditionalMeasure}(\mu, X, \omega)(B)` (as a real
+number) with the same conditional expectation when the observable is the indicator $`𝟙_B`. Composing
+the two gives the statement in the form the $`L^2` route consumes: the empirical averages of
+$`𝟙_B \circ X` converge in $`L^1` to the directing measure's evaluation at $`B`.
 
-Fixed-start windows (`fixedStart r`) and disjoint windows (`disjointWindow c`) are both instances.
-The disjoint ones are what a finite-block factorization needs, and fixed starts cannot supply them:
-windows from two distinct fixed starts overlap once the common length exceeds the gap between the
-starts. The limit does not depend on the selection, so every one of them converges to the same
-directing-measure evaluation.
+Fixed-start windows ({forward_lean (ns := TauCeti.Probability.Contractable)}`fixedStart r`) and
+disjoint windows ($`\operatorname{disjointWindow}(c)`) are both instances. The disjoint ones are
+what a finite-block factorization needs, and fixed starts cannot supply them: windows from two
+distinct fixed starts overlap once the common length exceeds the gap between the starts. The limit
+does not depend on the selection, so every one of them converges to the same directing-measure
+evaluation.
 
-The point is that no directing measure is *constructed* here. `tailConditionalMeasure` is Mathlib's
-`condDistrib` conditioned on `tailProcess X`, which the martingale route also uses but does not
-own; this file only observes that the `L²` averaging limit lands on it.
+The point is that no directing measure is _constructed_ here.
+{name (full := TauCeti.Probability.tailConditionalMeasure)}`tailConditionalMeasure` is Mathlib's
+{name (full := ProbabilityTheory.condDistrib)}`condDistrib` conditioned on
+$`\operatorname{tailProcess}(X)`, which the martingale route also uses but does not own; this file
+only observes that the $`L^2` averaging limit lands on it.
 -/
 
 public section
@@ -44,10 +51,10 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **The block averages of an indicator converge to the directing measure.** For a contractable
-process on a standard Borel state space and a measurable set `B`, the block averages of `𝟙_B ∘ X`
-along any eventually-injective selection converge in `L¹` to `ω ↦ (tailConditionalMeasure μ X
-ω).real B`.
+/-- *The block averages of an indicator converge to the directing measure.* For a contractable
+process on a standard Borel state space and a measurable set {lean}`B`, the block averages of
+$`𝟙_B \circ X` along any eventually-injective selection converge in $`L^1` to
+$`\omega \mapsto \operatorname{tailConditionalMeasure}(\mu, X, \omega)(B)` (as a real number).
 
 The selection may move with the length, so this covers the disjoint windows a block factorization
 needs as well as fixed-start ones; the limit is the same for every selection. -/

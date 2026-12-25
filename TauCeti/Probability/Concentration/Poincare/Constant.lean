@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Probability.Concentration.Poincare.Tensorization
 
+set_option doc.verso true
+
 /-!
 # Optimal Poincaré constants and finite products
 
 The optimal Poincaré constant is the infimum of the nonnegative finite constants for which
-`MeasureTheory.Measure.PoincareInequality` holds. It takes values in `ℝ≥0∞`, with value `∞`
-when there is no finite valid constant. The optimal constant of a finite Hilbert product of
-probability measures is the supremum of the factor constants. The empty product has constant zero.
+{name}`MeasureTheory.Measure.PoincareInequality` holds. It takes values in $`\mathbb{R}\ge0\infty`,
+with value $`\infty` when there is no finite valid constant. The optimal constant of a finite
+Hilbert product of probability measures is the supremum of the factor constants. The empty product
+has constant zero.
 
 ## References
 
-* D. Bakry, I. Gentil and M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
+* D. Bakry, I. Gentil and M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
   Proposition 4.3.1 (tensorization).
 * The optimal-constant argument is adapted from the KLS formalization,
-  `FunctionalInequalities/Poincare/FiniteProduct/Tensorization.lean`, at
+  [FunctionalInequalities/Poincare/FiniteProduct/Tensorization.lean][Tensorization], at
   https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d.
+
+[Tensorization]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/FiniteProduct/Tensorization.lean
 -/
 
 public section
@@ -37,7 +42,7 @@ section Constant
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
 
-/-- The optimal nonnegative Poincaré constant, or `∞` if no finite constant is valid. -/
+/-- The optimal nonnegative Poincaré constant, or $`\infty` if no finite constant is valid. -/
 def poincareConstant (μ : Measure E) : ℝ≥0∞ :=
   ⨅ C : {C : ℝ≥0 // PoincareInequality μ C}, (C.val : ℝ≥0∞)
 

@@ -9,14 +9,16 @@ public import Mathlib.Order.Partition.Equipartition
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Retaining cells when restricting a finite partition
 
 Restricting a partition intersects its cells with the retained vertex set and discards empty
 intersections. If every cell survives, intersection gives a bijection between the old and new
 cells. For an equipartition, deleting fewer vertices than the floor mean cell size guarantees
-this survival. More quantitatively, deleting at most an `η`-fraction of the floor mean size,
-with `η < 1`, leaves at least a `1 - η` fraction of every cell.
+this survival. More quantitatively, deleting at most an $`\eta`-fraction of the floor mean size,
+with $`\eta < 1`, leaves at least a $`1 - \eta` fraction of every cell.
 
 These statements provide cell matchings and retention estimates when auxiliary vertices are
 removed from a divisible padded host. They do not assert that the restricted partition is
@@ -24,7 +26,7 @@ equitable: surviving cells may have different losses and must subsequently be re
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the padding-and-rebalancing setting.
 -/
 
@@ -86,8 +88,8 @@ theorem IsEquipartition.card_parts_restrict_eq (hP : P.IsEquipartition) (ht : t 
     (fun A hA ↦ hsmall.trans_le (hP.average_le_card_part hA))
   simpa only [Fintype.card_coe] using (Fintype.card_congr e).symm
 
-/-- Deleting at most an `η`-fraction of the floor mean cell size of an equipartition,
-where `η < 1`, retains at least a `1 - η` fraction of each cell and preserves the cell
+/-- Deleting at most an {lean}`η`-fraction of the floor mean cell size of an equipartition,
+where $`\eta < 1`, retains at least a $`1 - \eta` fraction of each cell and preserves the cell
 index set. The matching explicitly identifies every new cell as the trace of its old cell. -/
 theorem IsEquipartition.exists_partsEquiv_restrict (hP : P.IsEquipartition)
     (ht : t ⊆ s) {η : ℝ} (hη₁ : η < 1)

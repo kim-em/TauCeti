@@ -14,23 +14,30 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 import Mathlib.Data.List.Intervals
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Ring-theoretic properties of germs
 
 Collects ring-theoretic structures inherited by germs along filters and ultrafilters:
-* the germ magma of a `PreValuationRing` along an ultrafilter is a `PreValuationRing`;
+* the germ magma of a {name}`PreValuationRing` along an ultrafilter is a {name}`PreValuationRing`;
 * the germ ring of an absolutely integrally closed commutative ring along any filter is
   absolutely integrally closed;
-* for any commutative ring `U`, filter `l ≤ atTop` on `ℕ`, and germ `t : l.Germ U`, the germ ring
-  `l.Germ U` is `(t)`-adically precomplete.
+* for any commutative ring $`U`, filter {forward_lean}`(l ≤ (Filter.atTop : Filter ℕ))` on
+  $`\mathbb{N}`, and germ $`t` of $`U` along $`l`, the germ ring {name}`Filter.Germ` of $`U` along
+  $`l` is $`(t)`-adically precomplete.
 
 ## References
 
-* Adapted from `New.Variety.preValuationRing_hyperfilter_germ` and
-  `New.Variety.surjective_shiftDiff_hyperfilter_germ` in
-  `src/Lib/PadicComparison/Descent/TestCovers.lean` of
+* Adapted from the source's lemma that hyperfilter germs of a pre-valuation ring form a
+  pre-valuation ring and the source's lemma on surjectivity of the shift difference on hyperfilter
+  germs in [src/Lib/PadicComparison/Descent/TestCovers.lean][TestCovers] of
   [grh-lean](https://github.com/lsernau/grh-lean) (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[TestCovers]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCovers.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -39,7 +46,8 @@ open Filter Ideal
 
 namespace Filter.Germ
 
-/-- The germ magma of a `PreValuationRing` along an ultrafilter is a `PreValuationRing`. -/
+/-- The germ magma of a {name}`PreValuationRing` along an ultrafilter is a {name}`PreValuationRing`.
+-/
 instance instPreValuationRing {α U : Type*} [Mul U] [PreValuationRing U]
     {φ : Ultrafilter α} : PreValuationRing ((φ : Filter α).Germ U) :=
   ⟨fun x y ↦ Germ.inductionOn₂ x y fun a b ↦ by
@@ -58,8 +66,8 @@ instance instIsAbsolutelyIntegrallyClosed {α U : Type*} [CommRing U]
   have : TauCeti.IsAbsolutelyIntegrallyClosed (α → U) := .pi
   .of_surjective (Germ.coeRingHom l) fun x ↦ Germ.inductionOn x fun f ↦ ⟨f, rfl⟩
 
-/-- For any commutative ring `U`, filter `l ≤ atTop` on `ℕ`, and germ `t : l.Germ U`, the germ
-ring `l.Germ U` is `(t)`-adically precomplete. -/
+/-- For any commutative ring {lean}`U`, filter {lean}`l ≤ atTop` on $`\mathbb{N}`, and germ
+{lean}`t : l.Germ U`, the germ ring {lean}`l.Germ U` is $`(t)`-adically precomplete. -/
 theorem isPrecomplete_span_singleton_of_le_atTop {U : Type*} [CommRing U] {l : Filter ℕ}
     (hl : l ≤ atTop) (t : l.Germ U) : IsPrecomplete (span {t}) (l.Germ U) :=
   Germ.inductionOn t fun t₀ ↦ ⟨fun f hf ↦ by

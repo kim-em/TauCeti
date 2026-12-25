@@ -11,68 +11,74 @@ public import TauCeti.InformationTheory.KullbackLeibler.Bernoulli
 import TauCeti.Analysis.MeanInequalities.ProdOneAdd
 import TauCeti.MeasureTheory.Integral.Bochner.Finset
 import TauCeti.Probability.Moments.Poisson.MGF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoeffding's relative-entropy tail bounds
 
-For `n` variables with values in `[0, 1]` whose means sum to at most `n p`, Hoeffding's bound
-controls the upper tail of the sum `S` through the binary relative entropy
-`klBin q p = q log (q / p) + (1 - q) log ((1 - q) / (1 - p))`:
-`P(S ≥ q n) ≤ exp (-n klBin q p)` for `0 ≤ p ≤ q ≤ 1`. The lower tail is the mirror image.
-The exponent is the large-deviation rate of the binomial law `Bin(n, p)`, so the bound is sharp
-on the exponential scale, and it is stronger than the multiplicative Chernoff bounds and than
-Hoeffding's sub-Gaussian bound `exp (-2 n (q - p)²)`.
+For $`n` variables with values in $`[0, 1]` whose means sum to at most $`n p`, Hoeffding's bound
+controls the upper tail of the sum $`S` through the binary relative entropy
+$`\operatorname{klBin}(q, p) = q \log (q / p) + (1 - q) \log ((1 - q) / (1 - p))`:
+$`P(S \ge q n) \le \exp(-n \operatorname{klBin}(q, p))` for $`0 \le p \le q \le 1`. The lower tail
+is the mirror image. The exponent is the large-deviation rate of the binomial law
+$`\operatorname{Bin}(n, p)`, so the bound is sharp on the exponential scale, and it is stronger than
+the multiplicative Chernoff bounds and than Hoeffding's sub-Gaussian bound $`\exp (-2 n (q - p)^2)`.
 
 The bound uses the variables only through a moment generating function estimate
-`E exp (t S) ≤ ∏ i ∈ s, (1 + r i (e^t - 1))` for `t ≥ 0`, with `r i ≥ 0` and `∑ r i ≤ n p`. The
-arithmetic–geometric mean inequality bounds the product by `(1 - p + p e^t)^n`, the moment
-generating function of `Bin(n, p)`, and Chernoff's method at the optimal parameter
-`e^t = q (1 - p) / (p (1 - q))` gives the bound for `0 < p < q < 1`. At `q = 1` the bound `p^n`
-is a limit `t → ∞`; for `q = p`, and for `p = 0` (where `klBin q 0` takes the junk value
-`(1 - q) log (1 - q) ≤ 0`), the right-hand side is at least `1`.
+$`E \exp(t S) \le \prod_{i \in s} (1 + r(i) (e^t - 1))` for $`t \ge 0`, with $`r i \ge 0` and
+$`\sum r(i) \le n p`. The arithmetic–geometric mean inequality bounds the product by
+$`(1 - p + p e^t)^n`, the moment generating function of $`\operatorname{Bin}(n, p)`, and Chernoff's
+method at the optimal parameter $`e^t = q (1 - p) / (p (1 - q))` gives the bound for
+$`0 < p < q < 1`. At $`q = 1` the bound $`p^n` is a limit $`t \to \infty`; for $`q = p`, and for
+$`p = 0` (where {forward_lean (ns := TauCeti.Probability)}`klBin q 0` takes the junk value
+$`(1 - q) \log (1 - q) \le 0`), the right-hand side is at least $`1`.
 
-At the degenerate endpoint `p = 0 < q` of the upper tail, and `p = 1 > q` of the lower tail,
-the relative entropy of Bernoulli`(q)` from Bernoulli`(p)` is infinite, but `klBin q p` takes its
-convention value coming from `Real.log 0 = 0`, which is nonpositive. The bounds are true there
-but trivial: the right-hand side is at least `1`, while for nonempty `s` the event has
-probability `0` (`TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos` and
-`TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`). The relative-entropy
-reading of the exponent holds for `0 < p < 1`.
+At the degenerate endpoint $`p = 0 < q` of the upper tail, and $`p = 1 > q` of the lower tail, the
+relative entropy of Bernoulli$`(q)` from Bernoulli$`(p)` is infinite, but
+{forward_lean (ns := TauCeti.Probability)}`klBin q p` takes its convention value coming from
+{lean}`Real.log 0 = 0`, which is nonpositive. The bounds are true there but trivial: the right-hand
+side is at least $`1`, while for nonempty $`s` the event has probability $`0`
+({forward}`TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos` and
+{forward}`TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`). The relative-entropy
+reading of the exponent holds for $`0 < p < 1`.
 
-Two sources of the estimate are in
-`TauCeti.Probability.Moments.Poisson.MGF`: independent `[0, 1]`-valued variables with means `r i`,
-and variables satisfying the Panconesi–Srinivasan condition `E ∏ i ∈ T, X i ≤ ∏ i ∈ T, r i` for
-every `T ⊆ s`.
+Two sources of the estimate are in {module}`TauCeti.Probability.Moments.Poisson.MGF`: independent
+$`[0, 1]`-valued variables with means $`r(i)`, and variables satisfying the Panconesi–Srinivasan
+condition $`E \prod_{i \in T} X(i) \le \prod_{i \in T} r(i)` for every $`T \subseteq s`.
 
 ## Main statements
 
-* `TauCeti.Probability.measureReal_ge_le_exp_klBin_of_mgf_le_prod`: the tail bound from the
+* {forward}`TauCeti.Probability.measureReal_ge_le_exp_klBin_of_mgf_le_prod`: the tail bound from the
   moment generating function estimate.
-* `ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin`,
-  `ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin`: Hoeffding's upper and lower
-  tails for independent `[0, 1]`-valued variables.
-* `TauCeti.Probability.measureReal_sum_ge_le_exp_klBin_of_cylinder`: the upper tail under the
-  Panconesi–Srinivasan condition.
-* `TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos`,
-  `TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`: the sharp statements at
-  the degenerate endpoints `p = 0 < q` and `p = 1 > q`, where the tail is null for nonempty `s`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin`,
+  {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin`: Hoeffding's upper and
+  lower tails for independent $`[0, 1]`-valued variables.
+* {forward}`TauCeti.Probability.measureReal_sum_ge_le_exp_klBin_of_cylinder`: the upper tail under
+  the Panconesi–Srinivasan condition.
+* {forward}`TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos`,
+  {forward}`TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`: the sharp statements at
+  the degenerate endpoints $`p = 0 < q` and $`p = 1 > q`, where the tail is null for nonempty $`s`.
 
 ## References
 
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer. Statist.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer. Statist.
   Assoc. 58 (1963), 13–30, Theorem 1 and inequality (2.1).
-* R. Impagliazzo and V. Kabanets, *Constructive proofs of concentration bounds*, APPROX-RANDOM
+* R. Impagliazzo and V. Kabanets, _Constructive proofs of concentration bounds_, APPROX-RANDOM
   2010, LNCS 6302, 617–631, Theorem 1.1.
 * A. Panconesi and A. Srinivasan, *Randomized distributed edge coloring via an extension of the
   Chernoff–Hoeffding bounds*, SIAM J. Comput. 26 (1997), 350–368.
-* PaperLib, `PaperLib/Probability/Concentration/ChernoffKL.lean` in google-deepmind/formal-papers
-  (commit `91adefe`, Apache License 2.0): a prior Lean formalization of the independent upper and
-  lower tails,
-  `PaperLib.ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_neg_card_mul_binaryKLDiv` and
-  `…measureReal_sum_le_le_exp_neg_card_mul_binaryKLDiv`, by the same route through the binomial
-  moment generating function bound `…mgf_sum_le_pow_one_add_mul_exp_sub_one`. It covers
-  `0 < p < 1`; this file also covers the boundary cases `p ∈ {0, 1}` and the Panconesi–Srinivasan
-  form.
+* PaperLib, [PaperLib/Probability/Concentration/ChernoffKL.lean][ChernoffKL] in
+  google-deepmind/formal-papers (commit [91adefe][formal-papers-91adefe], Apache License 2.0):
+  a prior Lean formalization of the independent upper and lower tails, the source's upper-tail
+  theorem for independent variables and the source's corresponding lower-tail theorem, by the
+  same route through the binomial moment generating function bound lemma of the source. It covers
+  $`0 < p < 1`; this file also covers the boundary cases $`p \in \{0, 1\}` and the
+  Panconesi–Srinivasan form.
+
+[ChernoffKL]: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Probability/Concentration/ChernoffKL.lean
+[formal-papers-91adefe]: https://github.com/google-deepmind/formal-papers/commit/91adefe6461210c45db016e24d90cbff62062886
 -/
 
 public section
@@ -84,8 +90,8 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 namespace TauCeti.Probability
 
-/-- The Chernoff bound `e^(-t q) (1 - p + p e^t)` for the binomial moment generating function,
-at the optimal parameter `e^t = q (1 - p) / (p (1 - q))`, is `exp (-klBin q p)`. -/
+/-- The Chernoff bound $`e^{-t q} (1 - p + p e^t)` for the binomial moment generating function,
+at the optimal parameter $`e^t = q (1 - p) / (p (1 - q))`, is {lean}`exp (-klBin q p)`. -/
 private lemma exp_neg_mul_mul_one_add_mul_exp_sub_one_eq {p q : ℝ} (hp : 0 < p) (hpq : p < q)
     (hq : q < 1) :
     exp (-log (q * (1 - p) / (p * (1 - q))) * q) *
@@ -103,14 +109,14 @@ private lemma exp_neg_mul_mul_one_add_mul_exp_sub_one_eq {p q : ℝ} (hp : 0 < p
     log_div hq₁.ne' hp₁.ne', log_mul hq₀.ne' hp₁.ne', log_mul hp.ne' hq₁.ne']
   ring
 
-/-- **Chernoff–Hoeffding bound in relative-entropy form.** Let `S` be a real random variable
-such that, for every `t ≥ 0`, `exp (t S)` is integrable and
-`E exp (t S) ≤ ∏ i ∈ s, (1 + r i (e^t - 1))`, where `r i ≥ 0` and `∑ i ∈ s, r i ≤ #s p`. Then
-`P(S ≥ q #s) ≤ exp (-#s klBin q p)` for `p ≤ q ≤ 1`; when `s` is nonempty the hypotheses force
-`0 ≤ p`.
+/-- *Chernoff–Hoeffding bound in relative-entropy form.* Let {lean}`S` be a real random variable
+such that, for every $`t \ge 0`, $`\exp(t(S))` is integrable and
+$`E \exp(t S) \le \prod_{i \in s} (1 + r(i) (e^t - 1))`, where $`r i \ge 0` and
+{lean}`∑ i ∈ s, r i ≤ #s * p`. Then $`P(S \ge q \#s) \le \exp(-\#s \operatorname{klBin}(q, p))` for
+$`p \le q \le 1`; when {lean}`s` is nonempty the hypotheses force $`0 \le p`.
 
-No finiteness of `μ` is assumed: the hypothesis at `t = 0` makes `μ` a finite measure of mass at
-most `1`. -/
+No finiteness of {lean}`μ` is assumed: the hypothesis at $`t = 0` makes {lean}`μ` a finite measure
+of mass at most $`1`. -/
 theorem measureReal_ge_le_exp_klBin_of_mgf_le_prod {ι : Type*} {S : Ω → ℝ} {s : Finset ι}
     {r : ι → ℝ} {p q : ℝ} (hr : ∀ i ∈ s, 0 ≤ r i) (hsum : ∑ i ∈ s, r i ≤ #s * p) (hpq : p ≤ q)
     (hq : q ≤ 1) (h : ∀ t, 0 ≤ t → Integrable (fun ω ↦ exp (t * S ω)) μ ∧
@@ -165,11 +171,11 @@ theorem measureReal_ge_le_exp_klBin_of_mgf_le_prod {ι : Type*} {S : Ω → ℝ}
     refine key _ (log_nonneg ((one_le_div (by nlinarith)).2 ?_))
     nlinarith
 
-/-- **Hoeffding's relative-entropy bound under the Panconesi–Srinivasan condition.** Let `X i`,
-`i ∈ s`, be variables with values in `[0, 1]` almost surely under a finite measure, not
-necessarily independent, such that `E ∏ i ∈ T, X i ≤ ∏ i ∈ T, r i` for every `T ⊆ s`, and
-`∑ i ∈ s, r i ≤ #s p`. Then for `p ≤ q ≤ 1`,
-`P(∑ i ∈ s, X i ≥ q #s) ≤ exp (-#s klBin q p)`. -/
+/-- *Hoeffding's relative-entropy bound under the Panconesi–Srinivasan condition.* Let $`X(i)`,
+$`i \in s`, be variables with values in $`[0, 1]` almost surely under a finite measure, not
+necessarily independent, such that $`E \prod_{i \in T} X(i) \le \prod_{i \in T} r(i)` for every
+$`T \subseteq s`, and {lean}`∑ i ∈ s, r i ≤ #s * p`. Then for $`p \le q \le 1`,
+$`P(\sum_{i \in s} X(i) \ge q \#s) \le \exp(-\#s \operatorname{klBin}(q, p))`. -/
 theorem measureReal_sum_ge_le_exp_klBin_of_cylinder [IsFiniteMeasure μ] {ι : Type*}
     {X : ι → Ω → ℝ} {s : Finset ι} {r : ι → ℝ} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1)
@@ -187,15 +193,15 @@ end TauCeti.Probability
 
 open TauCeti TauCeti.Probability
 
-/-- **Hoeffding's relative-entropy bound, upper tail.** Let `X i`, `i ∈ s`, be independent with
-values in `[0, 1]` almost surely, and suppose their means sum to at most `#s p`. Then for
-`p ≤ q ≤ 1`, `P(∑ i ∈ s, X i ≥ q #s) ≤ exp (-#s klBin q p)`.
+/-- *Hoeffding's relative-entropy bound, upper tail.* Let $`X(i)`, $`i \in s`, be independent with
+values in $`[0, 1]` almost surely, and suppose their means sum to at most {lean}`#s * p`. Then for
+$`p \le q \le 1`, $`P(\sum_{i \in s} X(i) \ge q \#s) \le \exp(-\#s \operatorname{klBin}(q, p))`.
 
-At the degenerate endpoint `p = 0 < q` the relative entropy of Bernoulli`(q)` from Bernoulli`(0)`
-is infinite, but `klBin q 0 = (1 - q) log (1 - q) ≤ 0` is the convention value coming from
-`Real.log 0 = 0`. The bound is then at least `1` and says nothing, while the event has
-probability `0` for nonempty `s`
-(`TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos`). -/
+At the degenerate endpoint $`p = 0 < q` the relative entropy of Bernoulli$`(q)` from Bernoulli$`(0)`
+is infinite, but $`\operatorname{klBin}(q, 0) = (1 - q) \log (1 - q) \le 0` is the convention value
+coming from {lean}`Real.log 0 = 0`. The bound is then at least $`1` and says nothing, while the
+event has probability $`0` for nonempty {lean}`s`
+({forward}`TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos`). -/
 theorem ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1) {p q : ℝ} (hpq : p ≤ q) (hq : q ≤ 1)
@@ -205,14 +211,15 @@ theorem ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin {ι : Type*}
     (fun i hi ↦ integral_nonneg_of_ae ((h01 i hi).mono fun _ hω ↦ hω.1)) hmean hpq hq
     fun t _ ↦ (h_indep.mgf_sum_le_prod_of_mem_Icc hX h01).1 t
 
-/-- **Hoeffding's relative-entropy bound, lower tail.** Let `X i`, `i ∈ s`, be independent with
-values in `[0, 1]` almost surely, and suppose their means sum to at least `#s p`. Then for
-`0 ≤ q ≤ p`, `P(∑ i ∈ s, X i ≤ q #s) ≤ exp (-#s klBin q p)`.
+/-- *Hoeffding's relative-entropy bound, lower tail.* Let $`X(i)`, $`i \in s`, be independent with
+values in $`[0, 1]` almost surely, and suppose their means sum to at least {lean}`#s * p`. Then for
+$`0 \le q \le p`, $`P(\sum_{i \in s} X(i) \le q \#s) \le \exp(-\#s \operatorname{klBin}(q, p))`.
 
-At the degenerate endpoint `p = 1 > q` the relative entropy of Bernoulli`(q)` from Bernoulli`(1)`
-is infinite, but `klBin q 1 = q log q ≤ 0` is the convention value coming from `Real.log 0 = 0`.
-The bound is then at least `1` and says nothing, while for nonempty `s` the event has
-probability `0` (`TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`). -/
+At the degenerate endpoint $`p = 1 > q` the relative entropy of Bernoulli$`(q)` from Bernoulli$`(1)`
+is infinite, but $`\operatorname{klBin}(q, 1) = q \log q \le 0` is the convention value coming from
+{lean}`Real.log 0 = 0`. The bound is then at least $`1` and says nothing, while for nonempty
+{lean}`s` the event has probability $`0`
+({forward}`TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral`). -/
 theorem ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1) {p q : ℝ} (hq : 0 ≤ q) (hqp : q ≤ p)
@@ -237,13 +244,13 @@ theorem ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin {ι : Type*}
   rw [hsum]
   linarith
 
-/-- **The upper tail is null at the degenerate endpoint `p = 0 < q`.** If `X i`, `i ∈ s`, are
-integrable, almost surely nonnegative variables whose means sum to at most `0 = #s p` with
-`p = 0`, then the event `∑ i ∈ s, X i ≥ c` is null for every `0 < c`, in particular for
-`c = q #s` with `0 < q` and `s` nonempty. By contrast the bound of
-`ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin` is only
-`exp (-(#s klBin q 0)) ≥ 1` there, because `klBin q 0` is the junk value
-`(1 - q) log (1 - q) ≤ 0`. -/
+/-- *The upper tail is null at the degenerate endpoint $`p = 0 < q`.* If $`X(i)`, $`i \in s`, are
+integrable, almost surely nonnegative variables whose means sum to at most $`0 = \#s \, p` with
+$`p = 0`, then the event $`\sum_{i \in s} X(i) \ge c` is null for every $`0 < c`, in particular for
+$`c = q \#s` with $`0 < q` and {lean}`s` nonempty. By contrast the bound of
+{name}`ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_exp_klBin` is only
+$`\exp(-(\#s \operatorname{klBin}(q, 0))) \ge 1` there, because {forward_lean}`klBin q 0` is the
+junk value $`(1 - q) \log (1 - q) \le 0`. -/
 theorem TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos
     {ι : Type*} {X : ι → Ω → ℝ} {s : Finset ι} (hX : ∀ i ∈ s, Integrable (X i) μ)
     (h0 : ∀ i ∈ s, 0 ≤ᵐ[μ] X i) (hmean : ∑ i ∈ s, ∫ ω, X i ω ∂μ ≤ 0) {c : ℝ} (hc : 0 < c) :
@@ -259,12 +266,13 @@ theorem TauCeti.Probability.measure_sum_ge_eq_zero_of_sum_integral_nonpos
   rw [sum_eq_zero hω]
   exact not_le.2 hc
 
-/-- **The lower tail is null at the degenerate endpoint `p = 1 > q`.** If `X i`, `i ∈ s`, are
-variables that are at most `1` almost surely under a probability measure, whose means
-sum to at least `#s = #s p` with `p = 1`, then the event `∑ i ∈ s, X i ≤ c` is null for every
-`c < #s`, in particular for `c = q #s` with `q < 1` and `s` nonempty. By contrast the bound of
-`ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin` is only
-`exp (-(#s klBin q 1)) ≥ 1` there, because `klBin q 1` is the junk value `q log q ≤ 0`. -/
+/-- *The lower tail is null at the degenerate endpoint $`p = 1 > q`.* If $`X(i)`, $`i \in s`, are
+variables that are at most $`1` almost surely under a probability measure, whose means sum to at
+least $`\#s = \#s \, p` with $`p = 1`, then the event $`\sum_{i \in s} X(i) \le c` is null for every
+{lean}`c < #s`, in particular for $`c = q \#s` with $`q < 1` and {lean}`s` nonempty. By contrast the
+bound of {name}`ProbabilityTheory.iIndepFun.measureReal_sum_le_le_exp_klBin` is only
+$`\exp(-(\#s \operatorname{klBin}(q, 1))) \ge 1` there, because {forward_lean}`klBin q 1` is the
+junk value $`q \log q \le 0`. -/
 theorem TauCeti.Probability.measure_sum_le_eq_zero_of_le_sum_integral
     [IsProbabilityMeasure μ] {ι : Type*} {X : ι → Ω → ℝ} {s : Finset ι}
     (h1 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ≤ 1) (hmean : #s ≤ ∑ i ∈ s, ∫ ω, X i ω ∂μ) {c : ℝ}

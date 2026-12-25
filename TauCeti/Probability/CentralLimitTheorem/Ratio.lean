@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.CentralLimitTheorem
 import Mathlib.Probability.StrongLaw
 
+set_option doc.verso true
+
 /-!
 # Central limit theorem for a ratio of sample sums
 
@@ -19,7 +21,7 @@ sampling with an unnormalized target measure.
 
 ## References
 
-* Art B. Owen, *Monte Carlo theory, methods and examples*, Chapter 9, equation (9.8).
+* Art B. Owen, _Monte Carlo theory, methods and examples_, Chapter 9, equation (9.8).
 -/
 
 public section
@@ -39,9 +41,9 @@ private theorem sqrt_mul_div_sub_eq_of_ne_zero (n : ℕ) {μ A B : ℝ} (hn : 0 
   field_simp [Real.sqrt_ne_zero'.2 hn', hB]
   linear_combination (A - μ * B) * hs
 
-/-- If `B n / n` converges in probability to a nonzero constant `m` and
-`(√n)⁻¹ * (A n - μ * B n)` converges in distribution to `Y`, then
-`√n * (A n / B n - μ)` converges in distribution to `Y / m`.
+/-- If $`B(n) / n` converges in probability to a nonzero constant {lean}`m` and
+$`(\sqrt{n})^{-1} \cdot (A(n) - \mu \cdot B(n))` converges in distribution to {lean}`Y`, then
+$`\sqrt{n} \cdot (A(n) / B(n) - \mu)` converges in distribution to $`Y / m`.
 The denominator may vanish at finite sample sizes. -/
 theorem tendstoInDistribution_sqrt_mul_div_sub_of_tendsto
     [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -79,9 +81,10 @@ theorem tendstoInDistribution_sqrt_mul_div_sub_of_tendsto
   have hb : B (ns (ks i)) ω ≠ 0 := fun h ↦ hne (by simp [Function.comp_apply, h])
   exact (sub_eq_zero.mpr (sqrt_mul_div_sub_eq_of_ne_zero _ (μ := μ) (A := A _ ω) hi hb)).symm
 
-/-- For i.i.d. inputs, assume `b` is integrable with nonzero mean and `a - μb` has mean
-zero and a finite second moment. Then `√n * (Σa / Σb - μ)` converges in distribution to
-`Y / E[b]`, where `Y` is centered Gaussian with variance `Var(a - μb)`. -/
+/-- For i.i.d. inputs, assume {lean}`b` is integrable with nonzero mean and $`a - \mu b` has mean
+zero and a finite second moment. Then $`\sqrt{n} \cdot (\Sigma a / \Sigma b - \mu)` converges in
+distribution to $`Y / E[b]`, where {lean}`Y` is centered Gaussian with variance
+$`\operatorname{Var}(a - \mu b)`. -/
 theorem tendstoInDistribution_sqrt_mul_sum_div_sum_sub
     [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     {a b : α → ℝ} {μ : ℝ} (hb : Integrable b q) (hb0 : (∫ x, b x ∂q) ≠ 0)

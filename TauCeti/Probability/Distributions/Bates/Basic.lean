@@ -8,25 +8,28 @@ module
 public import TauCeti.Probability.Distributions.IrwinHall.PDF
 public import TauCeti.Probability.Distributions.IrwinHall.Transforms
 public import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bates distributions
 
-The Bates law of positive order `n` is the distribution of the average of `n` independent
-unit-uniform variables. It is the Irwin–Hall law scaled by `1 / n`. Order zero is totalized
+The Bates law of positive order $`n` is the distribution of the average of $`n` independent
+unit-uniform variables. It is the Irwin–Hall law scaled by $`1 / n`. Order zero is totalized
 to the zero measure, since an empty sample has no average.
 
 This file transports the Irwin–Hall density, cdf, moments, transforms, and quantiles through
-that scaling. In particular, the mean is `1 / 2`, the variance is `1 / (12 * n)`,
+that scaling. In particular, the mean is $`1 / 2`, the variance is $`1 / (12 \cdot n)`,
 and every exponential moment exists. The product-measure and independent-variable
 constructions identify this analytic law with a sample average.
 
-The construction uses `irwinHallMeasure` and the affine change-of-variables API in
-`TauCeti.Probability.Distributions.Affine`.
+The construction uses {forward_lean (ns := TauCeti.Probability)}`irwinHallMeasure` and the affine
+change-of-variables API in {module}`TauCeti.Probability.Distributions.Affine`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -39,7 +42,7 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The law of an average of `n` independent unit uniforms, or zero when `n = 0`. -/
+/-- The law of an average of {lean}`n` independent unit uniforms, or zero when $`n = 0`. -/
 def batesMeasure (n : ℕ) : Measure ℝ :=
   if n = 0 then 0 else (irwinHallMeasure n).map (fun x ↦ x / (n : ℝ))
 
@@ -79,7 +82,7 @@ theorem batesMeasure_one : batesMeasure 1 = uniformMeasure 0 1 := by
 @[fun_prop]
 theorem measurable_batesMeasure : Measurable batesMeasure := measurable_of_countable _
 
-/-- A Bates variable lies in `[0, 1]` almost surely, also for the zero law at order zero. -/
+/-- A Bates variable lies in $`[0, 1]` almost surely, also for the zero law at order zero. -/
 theorem ae_mem_Icc_batesMeasure (n : ℕ) :
     ∀ᵐ x ∂batesMeasure n, x ∈ Icc (0 : ℝ) 1 := by
   by_cases hn : n = 0
@@ -224,10 +227,11 @@ theorem cdf_batesMeasure_eq {n : ℕ} (hn : 0 < n) (x : ℝ) :
   rw [cdf_batesMeasure hn, cdf_irwinHallMeasure_eq hn]
 
 open scoped Pointwise in
-/-- Bates quantiles are the scaled Irwin–Hall quantiles at every order `n` and every level `u`.
-For `u ≤ 0` and `1 < u` both sides are zero by the junk-value convention of `Measure.quantile`;
-at `u = 1` the identity relates the least points where the two cdfs reach one. At order zero
-both sides are zero by the zero-measure quantile and division-by-zero conventions. -/
+/-- Bates quantiles are the scaled Irwin–Hall quantiles at every order {lean}`n` and every level
+{lean}`u`. For $`u \le 0` and $`1 < u` both sides are zero by the junk-value convention of
+{name}`Measure.quantile`; at $`u = 1` the identity relates the least points where the two cdfs reach
+one. At order zero both sides are zero by the zero-measure quantile and division-by-zero
+conventions. -/
 theorem quantile_batesMeasure (n : ℕ) (u : ℝ) :
     (batesMeasure n).quantile u = (irwinHallMeasure n).quantile u / n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -267,8 +271,8 @@ theorem integral_id_batesMeasure {n : ℕ} (hn : 0 < n) :
   have h := integral_id_map_affine (μ := irwinHallMeasure n) (a := 0) (b := (n : ℝ)⁻¹) hint
   simpa [batesMeasure_eq_map_irwinHallMeasure hn, div_eq_mul_inv, mul_comm, hnR] using h
 
-/-- The variance of a Bates law is `1 / (12 * n)`. At order zero both sides are zero: the
-zero measure has variance zero, and `1 / (12 * 0) = 0` by the division-by-zero convention. -/
+/-- The variance of a Bates law is $`1 / (12 \cdot n)`. At order zero both sides are zero: the
+zero measure has variance zero, and $`1 / (12 \cdot 0) = 0` by the division-by-zero convention. -/
 @[simp]
 theorem variance_id_batesMeasure (n : ℕ) :
     Var[id; batesMeasure n] = 1 / (12 * (n : ℝ)) := by
@@ -282,7 +286,7 @@ theorem variance_id_batesMeasure (n : ℕ) :
   rw [h]
   field_simp
 
-/-- Away from zero, the Bates mgf is the `n`th power of the uniform mgf at `t / n`.
+/-- Away from zero, the Bates mgf is the {lean}`n`th power of the uniform mgf at $`t / n`.
 Its value at zero is one under the positive-order probability law. -/
 @[simp]
 theorem mgf_id_batesMeasure {n : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ≠ 0) :
@@ -292,10 +296,10 @@ theorem mgf_id_batesMeasure {n : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ≠ 0) :
   rw [mgf_id_irwinHallMeasure n hnt] at h
   simpa [batesMeasure_eq_map_irwinHallMeasure hn, div_eq_mul_inv, mul_comm] using h
 
-/-- The Bates cgf is `n` times the logarithm of the uniform-mgf factor at `t / n`, at every
+/-- The Bates cgf is {lean}`n` times the logarithm of the uniform-mgf factor at $`t / n`, at every
 order and frequency. At order zero both sides are zero, since the zero measure has cgf
-`log 0 = 0`. At `t = 0` the cgf of the probability law is `log 1 = 0`, and the right side is
-`n * log (0 / 0) = 0` by the conventions `0 / 0 = 0` and `log 0 = 0`. -/
+{lean}`log 0 = 0`. At $`t = 0` the cgf of the probability law is {lean}`log 1 = 0`, and the right
+side is {lean}`n * log (0 / 0) = 0` by the conventions $`0 / 0 = 0` and {lean}`log 0 = 0`. -/
 @[simp]
 theorem cgf_id_batesMeasure (n : ℕ) (t : ℝ) :
     cgf id (batesMeasure n) t = n * log ((exp (t / n) - 1) / (t / n)) := by
@@ -306,7 +310,7 @@ theorem cgf_id_batesMeasure (n : ℕ) (t : ℝ) :
     simp
   · rw [cgf, mgf_id_batesMeasure hn ht, log_pow]
 
-/-- The Bates characteristic function is the `n`th power of the scaled uniform transform.
+/-- The Bates characteristic function is the {lean}`n`th power of the scaled uniform transform.
 At frequency zero it is one under the positive-order probability law. -/
 @[simp]
 theorem charFun_batesMeasure {n : ℕ} (hn : 0 < n) {t : ℝ} (ht : t ≠ 0) :

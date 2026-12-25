@@ -12,21 +12,24 @@ public import Mathlib.LinearAlgebra.InvariantBasisNumber
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.Combinatorics.Hall.SupportMatching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent grade matchings
 
-`LinearMap.exists_embedding_grade_add_one_of_injective` extracts a matching from an injective
-order-raising linear map on the free module on one grade, by applying Hall's theorem to the
-supports of the images of its basis vectors.
+{forward}`LinearMap.exists_embedding_grade_add_one_of_injective` extracts a matching from an
+injective order-raising linear map on the free module on one grade, by applying Hall's theorem to
+the supports of the images of its basis vectors.
 -/
 
 public section
 
-/-- If the restriction of an order-raising operator to grade `i` is injective, then
-the elements of grade `i` can be matched to distinct covers of grade `i + 1` with
+/-- If the restriction of an order-raising operator to grade {lean}`i` is injective, then
+the elements of grade {lean}`i` can be matched to distinct covers of grade $`i + 1` with
 nonzero coefficients in their respective basis images. This is the injective adjacent-level
-case of Stanley, *Algebraic Combinatorics*, Lemma 4.5. -/
+case of Stanley, _Algebraic Combinatorics_, Lemma 4.5. -/
 theorem LinearMap.exists_embedding_grade_add_one_of_injective
     {R α : Type*} [Semiring R] [StrongRankCondition R] [Preorder α] [GradeOrder ℕ α] {i : ℕ}
     (U : ({x : α // grade ℕ x = i} →₀ R) →ₗ[R] (α →₀ R))

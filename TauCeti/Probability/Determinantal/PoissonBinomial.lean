@@ -11,20 +11,25 @@ public import TauCeti.Probability.Distributions.PoissonBinomial.CentralLimit
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Probability.Distributions.PoissonBinomial.Moments
 import TauCeti.Probability.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counts of finite determinantal ensembles are Poisson-binomial
 
-Let `φ : ι → E → 𝕜` be a finite orthonormal family in `L²(μ)` and let `B` be a window. The
-*window Gram matrix* `G_B = [∫_B φᵢ conj φⱼ dμ]` is positive semidefinite, and so is
-`1 - G_B`, which is the window Gram matrix of the complement of `B`. Its eigenvalues `λₖ`
-therefore lie in `[0, 1]` (`TauCeti.eigenvalues_setIntegral_mul_star_mem_unitInterval`). The
-probability-generating function of the number `N(B)` of particles of the determinantal ensemble
-of `φ` in `B` is `det (1 + (z - 1) G_B)`
-(`TauCeti.integral_pow_particleCount_determinantalEnsemble`), and diagonalizing `G_B` turns it
-into `∏ₖ (1 - λₖ + λₖ z)`, the generating function of a sum of independent Bernoulli variables
-of parameters `λₖ`. Hence `N(B)` has the Poisson-binomial law of the eigenvalues of `G_B`. In
-particular, its mean is `∑ₖ λₖ` and its variance is `∑ₖ λₖ (1 - λₖ)`.
+Let $`\varphi : \iota \to E \to \mathbb{k}` be a finite orthonormal family in $`L^2(\mu)` and let
+$`B` be a window. The _window Gram matrix_
+$`G_B = \left[\int_B \varphi_i \overline{\varphi_j} \, d\mu\right]` is positive semidefinite, and so
+is $`1 - G_B`, which is the window Gram matrix of the complement of $`B`. Its eigenvalues
+$`\lambda_k` therefore lie in $`[0, 1]`
+({name}`TauCeti.eigenvalues_setIntegral_mul_star_mem_unitInterval`). The probability-generating
+function of the number $`N(B)` of particles of the determinantal ensemble of $`\varphi` in $`B` is
+$`\det (1 + (z - 1) G_B)` ({name}`TauCeti.integral_pow_particleCount_determinantalEnsemble`), and
+diagonalizing $`G_B` turns it into $`\prod_k (1 - \lambda_k + \lambda_k z)`, the generating function
+of a sum of independent Bernoulli variables of parameters $`\lambda_k`. Hence $`N(B)` has the
+Poisson-binomial law of the eigenvalues of $`G_B`. In particular, its mean is $`\sum_k \lambda_k`
+and its variance is $`\sum_k \lambda_k (1 - \lambda_k)`.
 
 The central limit theorem for Poisson-binomial laws then gives the central limit theorem for
 counts of determinantal ensembles: along any sequence of finite determinantal ensembles and
@@ -33,25 +38,25 @@ in distribution to the standard Gaussian law. Each window must be null-measurabl
 square-integrable and orthonormal, and each reference measure σ-finite; beyond these, nothing is
 asked of how the windows, the reference measures or the families vary along the sequence. These
 are the finite-ensemble instances of Corollary 4.2.24 and Theorem 4.2.25 of
-Anderson–Guionnet–Zeitouni, where `G_B` has the same nonzero eigenvalues as the restriction of
-the kernel to `L²(B)`.
+Anderson–Guionnet–Zeitouni, where $`G_B` has the same nonzero eigenvalues as the restriction of
+the kernel to $`L^2(B)`.
 
 ## Main results
 
-* `TauCeti.hasLaw_particleCount_determinantalEnsemble`: the count of a window has the
+* {forward}`TauCeti.hasLaw_particleCount_determinantalEnsemble`: the count of a window has the
   Poisson-binomial law of the eigenvalues of the window Gram matrix.
-* `TauCeti.hasLaw_cast_particleCount_determinantalEnsemble`: the real-valued count has the real
-  cast of that law.
-* `TauCeti.integral_particleCount_determinantalEnsemble`,
-  `TauCeti.variance_particleCount_determinantalEnsemble`: its mean and variance.
-* `TauCeti.tendstoInDistribution_particleCount_determinantalEnsemble`: the central limit theorem
-  for counts with diverging variance.
+* {forward}`TauCeti.hasLaw_cast_particleCount_determinantalEnsemble`: the real-valued count has the
+  real cast of that law.
+* {forward}`TauCeti.integral_particleCount_determinantalEnsemble`,
+  {forward}`TauCeti.variance_particleCount_determinantalEnsemble`: its mean and variance.
+* {forward}`TauCeti.tendstoInDistribution_particleCount_determinantalEnsemble`: the central limit
+  theorem for counts with diverging variance.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Corollary 4.2.24 and Theorem 4.2.25.
-* J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, *Determinantal processes and independence*,
+* J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, _Determinantal processes and independence_,
   Probability Surveys 3 (2006), 206–229, Theorem 7.
 * A. Soshnikov, *Gaussian fluctuation for the number of particles in Airy, Bessel, sine, and
   other determinantal random point fields*, J. Statist. Phys. 100 (2000), 491–522.
@@ -71,10 +76,11 @@ section Window
 variable {ι E 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace E] {μ : Measure E}
   {φ : ι → E → 𝕜} [DecidableEq ι] [Fintype ι] [SigmaFinite μ]
 
-/-- **Counts of determinantal ensembles are sums of independent Bernoulli variables.** For an
-orthonormal family `φ` and a window `B`, the number of particles of the determinantal ensemble
-of `φ` in `B` has the Poisson-binomial law whose success probabilities are the eigenvalues of
-the window Gram matrix `[∫_B φᵢ conj φⱼ dμ]`. -/
+/-- *Counts of determinantal ensembles are sums of independent Bernoulli variables.* For an
+orthonormal family {lean}`φ` and a window {lean}`B`, the number of particles of the determinantal
+ensemble of {lean}`φ` in {lean}`B` has the Poisson-binomial law whose success probabilities are the
+eigenvalues of the window Gram matrix $`\left[\int_B \varphi_i \overline{\varphi_j} \, d\mu\right]`.
+-/
 theorem hasLaw_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {B : Set E} (hB : NullMeasurableSet B μ) :
@@ -121,7 +127,7 @@ theorem integral_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 
     (integral_id_map_cast_poissonBinomialMeasure _)
 
 /-- The variance of the number of particles of a determinantal ensemble in a window is
-`∑ₖ λₖ (1 - λₖ)` over the eigenvalues `λₖ` of the window Gram matrix. -/
+$`\sum_k \lambda_k (1 - \lambda_k)` over the eigenvalues $`\lambda_k` of the window Gram matrix. -/
 theorem variance_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {B : Set E} (hB : NullMeasurableSet B μ) :
@@ -133,13 +139,13 @@ theorem variance_particleCount_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 
 
 end Window
 
-/-- **The central limit theorem for counts of determinantal ensembles.** Let `φ n` be finite
-orthonormal families, the `n`th in `L²(μ n)` on its own space `E n`, and let `B n` be windows.
-If the variance of the number of particles of the determinantal ensemble of `φ n` in `B n`
-tends to infinity, then the standardized counts converge in distribution to any random variable
-`Y` with the standard Gaussian law. The probability-measure instances on the ensembles are
-needed only to state convergence in distribution; they follow from orthonormality
-(`TauCeti.isProbabilityMeasure_determinantalEnsemble`). -/
+/-- *The central limit theorem for counts of determinantal ensembles.* Let $`\varphi n` be finite
+orthonormal families, the $`n`th in $`L^2(\mu n)` on its own space $`E(n)`, and let $`B(n)` be
+windows. If the variance of the number of particles of the determinantal ensemble of $`\varphi n` in
+$`B(n)` tends to infinity, then the standardized counts converge in distribution to any random
+variable {lean}`Y` with the standard Gaussian law. The probability-measure instances on the
+ensembles are needed only to state convergence in distribution; they follow from orthonormality
+({name}`TauCeti.isProbabilityMeasure_determinantalEnsemble`). -/
 theorem tendstoInDistribution_particleCount_determinantalEnsemble {𝕜 : Type*} [RCLike 𝕜]
     {ι : ℕ → Type*} [∀ n, Fintype (ι n)] [∀ n, DecidableEq (ι n)] {E : ℕ → Type*}
     [∀ n, MeasurableSpace (E n)] {μ : (n : ℕ) → Measure (E n)} [∀ n, SigmaFinite (μ n)]

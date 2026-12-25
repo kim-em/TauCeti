@@ -8,18 +8,20 @@ module
 public import TauCeti.Probability.Concentration.Poincare.LogSobolev
 public import Mathlib.Probability.Moments.CovarianceBilin
 
+set_option doc.verso true
+
 /-!
 # Linear tests for the Poincaré inequality
 
-A probability measure with a finite second moment and Poincaré constant `C` satisfies
-`Var(⟪v, ·⟫) ≤ C * ‖v‖²`. Its centered covariance bilinear form satisfies the same
-quadratic-form bound. On a nontrivial space, a measure with identity covariance therefore
-has `1 ≤ C`.
+A probability measure with a finite second moment and Poincaré constant $`C` satisfies
+$`\operatorname{Var}(\langle v, \cdot \rangle) \le C \cdot \|v\|^2`. Its centered covariance
+bilinear form satisfies the same quadratic-form bound. On a nontrivial space, a measure with
+identity covariance therefore has $`1 \le C`.
 
-The linear-test argument is adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/SmoothTest/Linear.lean).
-The variance and derivative-energy normalization agrees with Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices*, §2.3.
+The linear-test argument is adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/SmoothTest/Linear.lean).
+The variance and derivative-energy normalization agrees with Anderson, Guionnet and Zeitouni, _An
+Introduction to Random Matrices_, §2.3.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.AsymmetricLaplace.Transforms
 import TauCeti.Probability.Distributions.Exponential.Basic
 
+set_option doc.verso true
+
 /-!
 # Natural moments of asymmetric Laplace laws
 
@@ -17,12 +19,13 @@ independent exponential moments. A second binomial expansion supplies every raw 
 The location parameter need not equal the mean when the two rates differ.
 
 The formulas include order zero. Integrability also holds for invalid rates, when the law is zero.
-The construction and exponential moment API are in `AsymmetricLaplace.Basic` and
-`AsymmetricLaplace.Transforms`.
+The construction and exponential moment API are in
+{module}`TauCeti.Probability.Distributions.AsymmetricLaplace.Basic` and
+{module}`TauCeti.Probability.Distributions.AsymmetricLaplace.Transforms`.
 
 ## Reference
 
-* S. Kotz, T. J. Kozubowski, K. Podgórski, *The Laplace Distribution and Generalizations*,
+* S. Kotz, T. J. Kozubowski, K. Podgórski, _The Laplace Distribution and Generalizations_,
   Birkhäuser (2001), ch. 3.
 -/
 
@@ -62,7 +65,7 @@ theorem integrable_pow_asymmetricLaplaceMeasure (m l r : ℝ) (n : ℕ) :
   simpa only [sub_zero] using integrable_pow_sub_asymmetricLaplaceMeasure m l r 0 n
 
 /-- Moments about the location are binomial expansions of the independent exponential moments.
-These are moments about `m`, which need not be the mean. -/
+These are moments about {lean}`m`, which need not be the mean. -/
 theorem integral_pow_sub_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ) (n : ℕ) :
     ∫ x, (x - m) ^ n ∂asymmetricLaplaceMeasure m l r =
       ∑ k ∈ Finset.range (n + 1), (n.choose k : ℝ) *

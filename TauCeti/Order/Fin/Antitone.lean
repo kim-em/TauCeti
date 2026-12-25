@@ -8,28 +8,33 @@ module
 public import Mathlib.Algebra.Order.Group.Int
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fin.SuccPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decreasing integer weights with prescribed equal adjacent values
 
-For every set `S` of adjacent positions `i.castSucc, i.succ` in `Fin (n + 1)` there is a
-decreasing integer function on `Fin (n + 1)` whose adjacent values agree exactly at the positions
-in `S`: start at `0` and subtract one at each step not in `S`. Such functions label the standard
-block-triangular subgroups of `GLₙ₊₁` by the adjacent coordinates lying in a common block.
+For every set $`S` of adjacent positions {name}`Fin.castSucc` $`i`, {name}`Fin.succ` $`i` in
+{forward_lean}`Fin (n + 1)` there is a decreasing integer function on {forward_lean}`Fin (n + 1)`
+whose adjacent values agree exactly at the positions in $`S`: start at $`0` and subtract one at each
+step not in $`S`. Such functions label the standard block-triangular subgroups of
+$`\operatorname{GL}_{n+1}` by the adjacent coordinates lying in a common block.
 
 ## Main results
 
-* `Fin.exists_antitone_castSucc_eq_succ_iff_mem`: a decreasing `w : Fin (n + 1) → ℤ` with
-  `w i.castSucc = w i.succ` exactly for `i ∈ S`.
+* {forward}`Fin.exists_antitone_castSucc_eq_succ_iff_mem`: a decreasing
+  {forward_lean}`(w : Fin (n + 1) → ℤ)` with
+  {forward_lean}`(w : Fin (n + 1) → ℤ) (i : Fin n).castSucc = w i.succ` exactly for $`i \in S`.
 -/
 
 public section
 
 namespace Fin
 
-/-- For every set `S` of adjacent positions there is a decreasing integer weight on
-`Fin (n + 1)` whose adjacent values are equal exactly at `S`: subtract one at each step not in
-`S`. -/
+/-- For every set {lean}`S` of adjacent positions there is a decreasing integer weight on
+{lean}`Fin (n + 1)` whose adjacent values are equal exactly at {lean}`S`: subtract one at each step
+not in {lean}`S`. -/
 theorem exists_antitone_castSucc_eq_succ_iff_mem {n : ℕ} (S : Set (Fin n)) :
     ∃ w : Fin (n + 1) → ℤ, Antitone w ∧ ∀ i : Fin n, w i.castSucc = w i.succ ↔ i ∈ S := by
   classical

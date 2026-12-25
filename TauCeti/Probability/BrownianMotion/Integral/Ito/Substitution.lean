@@ -9,37 +9,43 @@ public import TauCeti.Probability.BrownianMotion.Integral.Ito.Basic
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Probability.Finance.SimpleStrategy.Associativity
 import TauCeti.Probability.Process.Predictable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple integrands against Itô integrals
 
-Let `I` be an Itô integral of `H` against a pre-Brownian motion `W` relative to the filtration.
-For a simple holding `K` whose heights are known at the left endpoints of their intervals, the
-elementary integral of `K` against `I` is an Itô integral of `K H` against `W`:
+Let $`I` be an Itô integral of $`H` against a pre-Brownian motion $`W` relative to the filtration.
+For a simple holding $`K` whose heights are known at the left endpoints of their intervals, the
+elementary integral of $`K` against $`I` is an Itô integral of $`K H` against $`W`:
 
-`∫ K d(∫ H dW) = ∫ K H dW`  (`TauCeti.Probability.IsItoIntegral.simpleGains`).
+$`\int K \, d\left(\int H \, dW\right) = \int K H \, dW`
+({forward}`TauCeti.Probability.IsItoIntegral.simpleGains`).
 
-The heights of `K` need not be bounded or integrable, and `H` need only have an Itô integral;
-no moment condition is imposed. The case of a single interval is the **multiplier rule**
-(`TauCeti.Probability.IsItoIntegral.mul_sub_min`): for `s ≤ u` and `ξ` measurable at time `s`,
-the process `ξ (I_{u ∧ t} - I_{s ∧ t})` is an Itô integral of `1_{(s,u]} ξ H`.
+The heights of $`K` need not be bounded or integrable, and $`H` need only have an Itô integral; no
+moment condition is imposed. The case of a single interval is the *multiplier rule*
+({forward}`TauCeti.Probability.IsItoIntegral.mul_sub_min`): for $`s \le u` and $`\xi` measurable at
+time $`s`, the process $`\xi (I_{u \land t} - I_{s \land t})` is an Itô integral of
+$`1_{(s,u]} \xi H`.
 
-The proof multiplies the simple approximants of `H` by `K` on common grids
-(`TauCeti.Finance.exists_simpleHolding_simpleGains_eq_mul`). Their square errors are multiplied
-by at most the square of the sum of the absolute heights of `K`, a finite random factor, so they
-still vanish in probability (`MeasureTheory.tendsto_measure_le_enorm_mul`). The elementary
-integrals of the products are the elementary integrals of `K` against those of the approximants
-of `H`, which converge in probability to `I` at every time up to the horizon
-(`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains_of_le`).
+The proof multiplies the simple approximants of $`H` by $`K` on common grids
+({name}`TauCeti.Finance.exists_simpleHolding_simpleGains_eq_mul`). Their square errors are
+multiplied by at most the square of the sum of the absolute heights of $`K`, a finite random factor,
+so they still vanish in probability ({name}`MeasureTheory.tendsto_measure_le_enorm_mul`). The
+elementary integrals of the products are the elementary integrals of $`K` against those of the
+approximants of $`H`, which converge in probability to $`I` at every time up to the horizon
+({name}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains_of_le`).
 
-Applied to the martingale part `∫ θ dW` of a price process, these identities express the gains of
-a simple trading strategy through the Brownian Itô integral of its position times `θ`.
+Applied to the martingale part $`\int \theta \, dW` of a price process, these identities express the
+gains of a simple trading strategy through the Brownian Itô integral of its position times
+$`\theta`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition, Springer,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition, Springer,
   1999, Chapter IV, §2.
 -/
 
@@ -73,10 +79,11 @@ private theorem lintegral_enorm_simpleHolding_mul_sub_le (hτ : MonotoneOn τ (I
   rw [max_eq_left hsum]
   exact Real.le_norm_self _
 
-/-- **Substitution for simple integrands.** Against a pre-Brownian motion relative to the
-filtration, if `I` is an Itô integral of `H`, then the elementary integral of a simple holding
-`K` with heights known at the left endpoints of their intervals against `I` is an Itô integral
-of `K H`: `∫ K d(∫ H dW) = ∫ K H dW`. The heights need not be bounded or integrable. -/
+/-- *Substitution for simple integrands.* Against a pre-Brownian motion relative to the filtration,
+if {lean}`I` is an Itô integral of {lean}`H`, then the elementary integral of a simple holding $`K`
+with heights known at the left endpoints of their intervals against {lean}`I` is an Itô integral of
+$`K H`: $`\int K \, d\left(\int H \, dW\right) = \int K H \, dW`. The heights need not be bounded or
+integrable. -/
 theorem IsItoIntegral.simpleGains (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) (hτ : MonotoneOn τ (Iic n))
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j)) :
@@ -114,10 +121,10 @@ theorem IsItoIntegral.simpleGains (hW : IsFilteredPreBrownianReal ℱ W P)
       refine hconv.congr_left fun k ↦ ae_of_all _ fun ω ↦ ?_
       rw [hgain, Finance.simpleGains_def]
 
-/-- **Multiplier rule.** Against a pre-Brownian motion relative to the filtration, if `I` is an
-Itô integral of `H`, `s ≤ u` and `ξ` is measurable at time `s`, then the process
-`ξ (I_{u ∧ t} - I_{s ∧ t})` is an Itô integral of `1_{(s,u]} ξ H`. The variable `ξ` need not
-be bounded or integrable. -/
+/-- *Multiplier rule.* Against a pre-Brownian motion relative to the filtration, if {lean}`I` is an
+Itô integral of {lean}`H`, $`s \le u` and {lean}`ξ` is measurable at time {lean}`s`, then the
+process $`\xi (I_{u \land t} - I_{s \land t})` is an Itô integral of $`1_{(s,u]} \xi H`. The
+variable {lean}`ξ` need not be bounded or integrable. -/
 theorem IsItoIntegral.mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {s u : ℝ≥0} (hsu : s ≤ u) {ξ : Ω → ℝ}
     (hξ : StronglyMeasurable[ℱ s] ξ) :

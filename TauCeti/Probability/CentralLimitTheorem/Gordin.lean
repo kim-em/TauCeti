@@ -9,60 +9,63 @@ public import TauCeti.Probability.CentralLimitTheorem.ConditionalVariance
 public import TauCeti.Probability.MarkovChain.AsymptoticVariance
 public import TauCeti.Probability.MarkovChain.MarkovProperty
 import TauCeti.Probability.MarkovChain.Occupation.Ergodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gordin's central limit theorem for finite Markov chains
 
-Let `κ` be an irreducible Markov kernel on a finite state space `S`, with transition matrix `P`
-and stationary probability `π`, and let `f : S → ℝ`. If `g` solves the Poisson equation
-`g - P g = f - E_π f`, then from every initial probability `ν` the normalized sums
+Let $`\kappa` be an irreducible Markov kernel on a finite state space $`S`, with transition matrix
+$`P` and stationary probability $`\pi`, and let $`f : S \to \mathbb{R}`. If $`g` solves the Poisson
+equation $`g - P g = f - E_{\pi} f`, then from every initial probability $`\nu` the normalized sums
 
-  `n^{-1/2} ∑_{j < n} (f (X j) - E_π f)`
+  $`n^{-1/2} \sum_{j < n} (f(X_j) - E_{\pi} f)`
 
-of the chain converge in law to the centred Gaussian law `N(0, σ²)` with
-`σ² = ∑_x π {x} (g x ^ 2 - (P g x) ^ 2)`
-(`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw_of_poisson`). The chain
-may be periodic and need not start from `π`. Since every irreducible chain has such a `g`, the
-same holds with `σ²` the asymptotic variance `ProbabilityTheory.Kernel.asymptoticVariance` of `f`,
-with no Poisson solution in the statement
-(`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw`).
+of the chain converge in law to the centred Gaussian law $`N(0, \sigma^2)` with
+$`\sigma^2 = \sum_x \pi(\{x\}) (g(x)^2 - (P g(x))^2)`
+({forward}`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw_of_poisson`). The
+chain may be periodic and need not start from $`\pi`. Since every irreducible chain has such a $`g`,
+the same holds with $`\sigma^2` the asymptotic variance
+{name}`ProbabilityTheory.Kernel.asymptoticVariance` of $`f`, with no Poisson solution in the
+statement ({forward}`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw`).
 
 ## Main results
 
-* `MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_markovChainLaw` and
-  `MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_sq_markovChainLaw`: the increments
-  `g (X (j + 1)) - (P g) (X j)` are martingale differences for the history filtration, with
-  conditional variance `Var[g; κ (X j)]`.
-* `ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw_of_poisson`: Gordin's
-  central limit theorem, given a solution `g` of the Poisson equation.
-* `ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw`: the same with the
-  asymptotic variance of `f`.
+* {forward}`MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_markovChainLaw` and
+  {forward}`MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_sq_markovChainLaw`: the
+  increments $`g(X_{j + 1}) - (P g)(X_j)` are martingale differences for the history filtration,
+  with conditional variance $`\operatorname{Var}[g; \kappa(X_j)]`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw_of_poisson`:
+  Gordin's central limit theorem, given a solution $`g` of the Poisson equation.
+* {forward}`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw`: the same with
+  the asymptotic variance of $`f`.
 
 ## Implementation notes
 
-The proof is Gordin's martingale decomposition. The increments
-`M j = g (X (j + 1)) - (P g) (X j)` are bounded martingale differences for the natural filtration
-of the path, and the Poisson equation telescopes the centred sums into
-`∑_{j < n} (f (X j) - E_π f) = ∑_{j < n} M j + g (X 0) - g (X n)`. The conditional variance of
-`M j` given the history up to time `j` is the variance of `g` under the row `κ (X j)`; both facts
-come from the one-step Markov property for functions of two consecutive states
-(`MeasureTheory.Measure.condExp_comp_eval_eval_succ_markovChainLaw`). The ergodic theorem for
+The proof is Gordin's martingale decomposition. The increments $`M_j = g(X_{j + 1}) - (P g)(X_j)`
+are bounded martingale differences for the natural filtration of the path, and the Poisson equation
+telescopes the centred sums into
+$`\sum_{j < n} (f(X_j) - E_{\pi} f) = \sum_{j < n} M_j + g(X_0) - g(X_n)`. The conditional variance
+of $`M_j` given the history up to time $`j` is the variance of $`g` under the row $`\kappa(X_j)`;
+both facts come from the one-step Markov property for functions of two consecutive states
+({name}`MeasureTheory.Measure.condExp_comp_eval_eval_succ_markovChainLaw`). The ergodic theorem for
 finite irreducible chains
-(`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw`) makes the
-averages of these conditional variances converge almost surely to their `π`-mean, which is `σ²`
-by stationarity
-(`ProbabilityTheory.Kernel.Invariant.integral_variance_eq_sum_measureReal_mul_sub_sq`). The
+({name}`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw`) makes the
+averages of these conditional variances converge almost surely to their $`\pi`-mean, which is
+$`\sigma^2` by stationarity
+({name}`ProbabilityTheory.Kernel.Invariant.integral_variance_eq_sum_measureReal_mul_sub_sq`). The
 martingale central limit theorem for bounded martingale differences
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`) gives the
-limit of the martingale part. The boundary term `(g (X 0) - g (X n)) / √n` tends to `0`
-uniformly, and Slutsky's lemma (`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`)
+({name}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`) gives
+the limit of the martingale part. The boundary term $`(g(X_0) - g(X_n)) / \sqrt{n}` tends to $`0`
+uniformly, and Slutsky's lemma ({name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`)
 transfers the limit.
 
 ## References
 
-* M. I. Gordin, The central limit theorem for stationary processes, *Soviet Mathematics Doklady*
+* M. I. Gordin, The central limit theorem for stationary processes, _Soviet Mathematics Doklady_
   10 (1969), 1174–1176.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press, 2019,
   Example 8.3.4, for the stationary aperiodic case.
 -/
 
@@ -82,8 +85,8 @@ variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S
 
 variable (κ : Kernel S S) [IsMarkovKernel κ] (ν : Measure S) [IsFiniteMeasure ν]
 
-/-- **Gordin's martingale differences.** For a chain on a finite state space with transition
-matrix `P` and every function `g`, the increments `g (X (j + 1)) - (P g) (X j)` are martingale
+/-- *Gordin's martingale differences.* For a chain on a finite state space with transition matrix
+$`P` and every function {lean}`g`, the increments $`g(X_{j + 1}) - (P g)(X_j)` are martingale
 differences for the history filtration. -/
 theorem _root_.MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_markovChainLaw
     (g : S → ℝ) (j : ℕ) :
@@ -100,10 +103,10 @@ theorem _root_.MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_markovC
     probReal_univ, one_smul]
   simp only [Kernel.transitionMatrix_mulVec, sub_self]
 
-/-- **The conditional variance of Gordin's martingale differences.** For a chain on a finite state
-space with transition matrix `P`, the conditional second moment of the increment
-`g (X (j + 1)) - (P g) (X j)` given the history up to time `j` is the variance of `g` under the
-row `κ (X j)`. -/
+/-- *The conditional variance of Gordin's martingale differences.* For a chain on a finite state
+space with transition matrix $`P`, the conditional second moment of the increment
+$`g(X_{j + 1}) - (P g)(X_j)` given the history up to time {lean}`j` is the variance of {lean}`g`
+under the row $`\kappa(X_j)`. -/
 theorem _root_.MeasureTheory.Measure.condExp_sub_transitionMatrix_mulVec_sq_markovChainLaw
     (g : S → ℝ) (j : ℕ) :
     (markovChainLaw ν κ)[fun ω => (g (ω (j + 1)) - (κ.transitionMatrix *ᵥ g) (ω j)) ^ 2 |
@@ -128,11 +131,11 @@ variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S
   {κ : Kernel S S} [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
   {π : Measure S} [IsProbabilityMeasure π]
 
-/-- **Gordin's central limit theorem for finite Markov chains.** Let `κ` be an irreducible
-Markov kernel on a finite state space with stationary probability `π`, and let `g` solve the
-Poisson equation `g - P g = f - E_π f`. From every initial probability `ν`, the normalized sums
-`n^{-1/2} ∑_{j < n} (f (X j) - E_π f)` converge in law to `N(0, σ²)`, where
-`σ² = ∑_x π {x} (g x ^ 2 - (P g x) ^ 2)`. The chain may be periodic. -/
+/-- *Gordin's central limit theorem for finite Markov chains.* Let {lean}`κ` be an irreducible
+Markov kernel on a finite state space with stationary probability {lean}`π`, and let {lean}`g` solve
+the Poisson equation $`g - P g = f - E_{\pi} f`. From every initial probability {lean}`ν`, the
+normalized sums $`n^{-1/2} \sum_{j < n} (f(X_j) - E_{\pi} f)` converge in law to $`N(0, \sigma^2)`,
+where $`\sigma^2 = \sum_x \pi(\{x\}) (g(x)^2 - (P g(x))^2)`. The chain may be periodic. -/
 theorem tendstoInDistribution_markovChainLaw_of_poisson (hπ : κ.Invariant π)
     (ν : Measure S) [IsProbabilityMeasure ν] {f g : S → ℝ}
     (hg : ∀ x, g x - (κ.transitionMatrix *ᵥ g) x = f x - ∫ y, f y ∂π)
@@ -192,10 +195,11 @@ theorem tendstoInDistribution_markovChainLaw_of_poisson (hπ : κ.Invariant π)
     abs_of_nonneg (Real.sqrt_nonneg _)]
   exact mul_le_mul_of_nonneg_left (hC (_, _)) (inv_nonneg.2 (Real.sqrt_nonneg _))
 
-/-- **Gordin's central limit theorem with the asymptotic variance.** For an irreducible Markov
-kernel on a finite state space with stationary probability `π` and every function `f`, from every
-initial probability `ν` the normalized sums `n^{-1/2} ∑_{j < n} (f (X j) - E_π f)` converge in
-law to `N(0, σ²(f))`, where `σ²(f)` is the asymptotic variance of `f`. -/
+/-- *Gordin's central limit theorem with the asymptotic variance.* For an irreducible Markov kernel
+on a finite state space with stationary probability {lean}`π` and every function {lean}`f`, from
+every initial probability {lean}`ν` the normalized sums
+$`n^{-1/2} \sum_{j < n} (f(X_j) - E_{\pi} f)` converge in law to $`N(0, \sigma^2(f))`, where
+$`\sigma^2(f)` is the asymptotic variance of {lean}`f`. -/
 theorem tendstoInDistribution_markovChainLaw [DecidableEq S] (hπ : κ.Invariant π)
     (ν : Measure S) [IsProbabilityMeasure ν] (f : S → ℝ)
     {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'} [IsProbabilityMeasure μ'] {Z : Ω' → ℝ}

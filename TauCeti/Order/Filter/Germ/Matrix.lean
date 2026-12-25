@@ -9,6 +9,8 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Order.Filter.Germ.Basic
 import Mathlib.Order.Filter.Finite
 
+set_option doc.verso true
+
 /-!
 # Evaluation of matrices of germs
 

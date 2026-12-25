@@ -11,14 +11,17 @@ public import Mathlib.Data.Fin.Tuple.Basic
 
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic arcs between selected positions of a finite ordinal
 
-An order embedding into `Fin m` selects positions in increasing order. Adjoin the endpoint
-`m` to measure the last arc. When the first selected position is zero, advancing by the
-length of the last arc wraps back to zero. A tuple of values along an arc can also be
-extended by appending one value.
+An order embedding into {forward_lean}`Fin m` selects positions in increasing order. Adjoin the
+endpoint $`m` to measure the last arc. When the first selected position is zero, advancing by the
+length of the last arc wraps back to zero. A tuple of values along an arc can also be extended by
+appending one value.
 -/
 
 public section
@@ -29,24 +32,25 @@ open Fin.NatCast
 
 variable {m t : ℕ}
 
-/-- The underlying value of the selected position at index `q`, or the final endpoint `m`
-when `q` is past the selected positions. -/
+/-- The underlying value of the selected position at index {lean}`q`, or the final endpoint
+{lean}`m` when {lean}`q` is past the selected positions. -/
 def cyclicArcEnd (f : Fin t ↪o Fin m) (q : ℕ) : ℕ :=
   if hq : q < t then (f ⟨q, hq⟩).val else m
 
-/-- Below `t`, the endpoint at index `q` is the underlying value of the selected position. -/
+/-- Below {lean}`t`, the endpoint at index {lean}`q` is the underlying value of the selected
+position. -/
 @[simp]
 theorem cyclicArcEnd_of_lt (f : Fin t ↪o Fin m) {q : ℕ} (hq : q < t) :
     f.cyclicArcEnd q = (f ⟨q, hq⟩).val := by
   simp [cyclicArcEnd, hq]
 
-/-- At or beyond `t`, the endpoint is `m`. -/
+/-- At or beyond {lean}`t`, the endpoint is {lean}`m`. -/
 @[simp]
 theorem cyclicArcEnd_of_le (f : Fin t ↪o Fin m) {q : ℕ} (hq : t ≤ q) :
     f.cyclicArcEnd q = m := by
   simp [cyclicArcEnd, Nat.not_lt.mpr hq]
 
-/-- The distance from the selected position `f r` to the next endpoint. -/
+/-- The distance from the selected position {lean}`f r` to the next endpoint. -/
 def cyclicArcLength (f : Fin t ↪o Fin m) (r : Fin t) : ℕ :=
   f.cyclicArcEnd (r.val + 1) - (f r).val
 
@@ -97,7 +101,7 @@ theorem add_cyclicArcLength [NeZero m] [NeZero t] (f : Fin t ↪o Fin m)
     rw [Fin.val_add, Fin.val_natCast, Nat.add_mod_mod, Nat.add_sub_cancel' (f r).isLt.le,
       Nat.mod_self, Fin.val_zero]
 
-/-- Adding an offset smaller than the arc length does not wrap around `Fin m`. -/
+/-- Adding an offset smaller than the arc length does not wrap around {lean}`Fin m`. -/
 theorem val_add_of_lt_cyclicArcLength [NeZero m] (f : Fin t ↪o Fin m) (r : Fin t) {s : ℕ}
     (hs : s < f.cyclicArcLength r) :
     ((f r + (s : Fin m) : Fin m) : ℕ) = (f r).val + s := by
@@ -154,12 +158,13 @@ theorem notMem_range_or_notMem_range_of_nonconsecutive_offsets [NeZero m] (f : F
   · exact hij (Fin.last_add_one _).symm
   · exact hne rfl
 
-/-- The values of `v` along the arc at `r`, including both endpoints, followed by `x`. -/
+/-- The values of {lean}`v` along the arc at {lean}`r`, including both endpoints, followed by
+{lean}`x`. -/
 def cyclicArcSnoc [NeZero m] (f : Fin t ↪o Fin m) (r : Fin t) {α : Type*}
     (v : Fin m → α) (x : α) : Fin (f.cyclicArcLength r + 2) → α :=
   Fin.snoc (fun j ↦ v (f r + (j.val : Fin m))) x
 
-/-- The extended arc tuple is `Fin.snoc` applied to the values along the arc. -/
+/-- The extended arc tuple is {name}`Fin.snoc` applied to the values along the arc. -/
 theorem cyclicArcSnoc_def [NeZero m] (f : Fin t ↪o Fin m) (r : Fin t) {α : Type*}
     (v : Fin m → α) (x : α) :
     f.cyclicArcSnoc r v x = Fin.snoc (fun j ↦ v (f r + (j.val : Fin m))) x := (rfl)

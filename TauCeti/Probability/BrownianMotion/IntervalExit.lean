@@ -17,27 +17,34 @@ import TauCeti.Probability.Martingale.ContinuousStopping
 import TauCeti.Probability.Process.HittingTime
 import TauCeti.Probability.Process.StoppedValue
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional Brownian exit from bounded open intervals
 
 This file solves the one-dimensional Dirichlet exit-probability and Poisson mean exit-time problems
-on bounded open intervals `(a, b)` directly for native `ProbabilityTheory.IsBrownianReal`
-(unwrapping finite exit times via `WithTop.untopA`, without filtration or completeness hypotheses).
-For `B` a real Brownian motion, `x : ℝ`, and
-`τ := fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0`:
-* `ProbabilityTheory.IsBrownianReal.hittingAfter_compl_Icc_ae_eq_compl_Ioo`: exit times from
-  `[a, b]` and `(a, b)` agree almost surely.
-* `ProbabilityTheory.IsBrownianReal.aemeasurable_eval_hittingAfter_compl_Ioo`,
-  `ae_eval_hittingAfter_compl_Ioo_eq_or_eq`,
-  `measureReal_eval_hittingAfter_compl_Ioo_eq_{right,left}`, and
-  `hasLaw_eval_hittingAfter_compl_Ioo`: for `a < b` and `x ∈ [a, b]`, `x + B (τ ω).untopA ω` has law
-  `((b - x) / (b - a)) • δ_a + ((x - a) / (b - a)) • δ_b`.
-* `ProbabilityTheory.IsBrownianReal.integrable_hittingAfter_compl_Ioo` and
-  `integral_hittingAfter_compl_Ioo`: `E[(τ ω).untopA] = max 0 ((x - a) * (b - x))` for `a ≤ b`.
+on bounded open intervals $`(a, b)` directly for native {name}`ProbabilityTheory.IsBrownianReal`
+(unwrapping finite exit times via {name}`WithTop.untopA`, without filtration or completeness
+hypotheses). For $`B` a real Brownian motion, $`x : \mathbb{R}`, and
+$`\tau := \omega \mapsto \operatorname{hittingAfter}(t \mapsto x + B(t, \omega), (a, b)^c, 0)`:
+* {forward}`ProbabilityTheory.IsBrownianReal.hittingAfter_compl_Icc_ae_eq_compl_Ioo`: exit times
+  from $`[a, b]` and $`(a, b)` agree almost surely.
+* {forward}`ProbabilityTheory.IsBrownianReal.aemeasurable_eval_hittingAfter_compl_Ioo`,
+  {forward (full := ProbabilityTheory.IsBrownianReal.ae_eval_hittingAfter_compl_Ioo_eq_or_eq)}`ae_eval_hittingAfter_compl_Ioo_eq_or_eq`,
+  {forward (full := ProbabilityTheory.IsBrownianReal.measureReal_eval_hittingAfter_compl_Ioo_eq_right)}`measureReal_eval_hittingAfter_compl_Ioo_eq_right`,
+  {forward (full := ProbabilityTheory.IsBrownianReal.measureReal_eval_hittingAfter_compl_Ioo_eq_left)}`measureReal_eval_hittingAfter_compl_Ioo_eq_left`,
+  and
+  {forward (full := ProbabilityTheory.IsBrownianReal.hasLaw_eval_hittingAfter_compl_Ioo)}`hasLaw_eval_hittingAfter_compl_Ioo`:
+  for $`a < b` and $`x \in [a, b]`, $`x + B(\tau(\omega), \omega)` has law
+  $`((b - x) / (b - a)) \cdot \delta_a + ((x - a) / (b - a)) \cdot \delta_b`.
+* {forward}`ProbabilityTheory.IsBrownianReal.integrable_hittingAfter_compl_Ioo` and
+  {forward (full := ProbabilityTheory.IsBrownianReal.integral_hittingAfter_compl_Ioo)}`integral_hittingAfter_compl_Ioo`:
+  $`\mathbb{E}[\tau] = \max(0, (x - a)(b - x))` for $`a \le b`.
 
 ## References
-* Ioannis Karatzas and Steven E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., §2.8.
+* Ioannis Karatzas and Steven E. Shreve, _Brownian Motion and Stochastic Calculus_, 2nd ed., §2.8.
 -/
 
 public section
@@ -45,8 +52,8 @@ public section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped NNReal ENNReal Topology Pointwise
 
-/-- A real Brownian motion started at `x` exits every open interval `(a, b)` in finite time almost
-surely. -/
+/-- A real Brownian motion started at {lean}`x` exits every open interval $`(a, b)` in finite time
+almost surely. -/
 theorem ProbabilityTheory.IsBrownianReal.ae_hittingAfter_compl_Ioo_ne_top {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} (hB : IsBrownianReal B P) (x a b : ℝ) :
     ∀ᵐ ω ∂P, Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0 ≠ ⊤ :=
@@ -202,8 +209,9 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- **Open- versus closed-interval exit for Brownian motion**: for all `x, a, b : ℝ`, the first
-exit time of `x + B` from `[a, b]` agrees almost surely with its first exit time from `(a, b)`. -/
+/-- *Open- versus closed-interval exit for Brownian motion*: for all $`x, a, b : \mathbb{R}`, the
+first exit time of $`x + B` from $`[a, b]` agrees almost surely with its first exit time from
+$`(a, b)`. -/
 theorem hittingAfter_compl_Icc_ae_eq_compl_Ioo (hB : IsBrownianReal B P) (x a b : ℝ) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Icc a b)ᶜ 0) =ᵐ[P]
       (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0) := by
@@ -215,7 +223,8 @@ theorem hittingAfter_compl_Icc_ae_eq_compl_Ioo (hB : IsBrownianReal B P) (x a b 
   exact ((hB.hittingAfter_Iio_ae_eq_Iic (a - x)).and (hB.hittingAfter_Ioi_ae_eq_Ici (b - x))).mono
     fun _ ⟨h₁, h₂⟩ ↦ congrArg₂ min h₁ h₂
 
-/-- When `x ∉ (a, b)`, the first exit time of `x + B` from `(a, b)` is almost surely `0`. -/
+/-- When $`x \notin (a, b)`, the first exit time of $`x + B` from $`(a, b)` is almost surely $`0`.
+-/
 theorem hittingAfter_compl_Ioo_ae_eq_zero_of_notMem (hB : IsBrownianReal B P) {x a b : ℝ}
     (hx : x ∉ Ioo a b) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0) =ᵐ[P] 0 := by
@@ -223,8 +232,9 @@ theorem hittingAfter_compl_Ioo_ae_eq_zero_of_notMem (hB : IsBrownianReal B P) {x
   exact ((hWB.symm.fun_comp (x + ·)).hittingAfter_ae_eq (Ioo a b)ᶜ 0).trans (.of_forall fun ω ↦
     le_antisymm (Function.hittingAfter_le_of_mem le_rfl (by simpa [hW0 ω] using hx)) bot_le)
 
-/-- Evaluating `B` at `(Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA` is almost
-everywhere measurable, without assuming completeness of the ambient measurable space. -/
+/-- Evaluating {lean}`B` at
+{lean}`fun ω ↦ (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA` is almost everywhere
+measurable, without assuming completeness of the ambient measurable space. -/
 theorem aemeasurable_eval_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x a b : ℝ) :
     AEMeasurable (fun ω ↦ B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω)
       P := by
@@ -236,8 +246,8 @@ theorem aemeasurable_eval_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x a 
     |>.congr ((hWB.and ((hWB.fun_comp (x + ·)).hittingAfter_ae_eq (Ioo a b)ᶜ 0)).mono
       fun _ ⟨hω, _⟩ ↦ by simp only [stoppedValue, hω])
 
-/-- Starting from `x ∈ [a, b]`, the position of `x + B` at its first exit from `(a, b)` equals
-either `a` or `b` almost surely. -/
+/-- Starting from $`x \in [a, b]`, the position of $`x + B` at its first exit from $`(a, b)` equals
+either {lean}`a` or {lean}`b` almost surely. -/
 theorem ae_eval_hittingAfter_compl_Ioo_eq_or_eq (hB : IsBrownianReal B P) {x a b : ℝ}
     (hx : x ∈ Icc a b) : ∀ᵐ ω ∂P,
       x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω = a ∨
@@ -249,8 +259,8 @@ theorem ae_eval_hittingAfter_compl_Ioo_eq_or_eq (hB : IsBrownianReal B P) {x a b
   exact ((continuous_const_add x).comp (hWc ω)).eval_untopA_hittingAfter_compl_Ioo_eq_or_eq
     (X := fun t ω ↦ x + W t ω) (by simpa only [hW0 ω, add_zero] using hx) hfin
 
-/-- **Brownian gambler's ruin (upper exit probability)**: for `a < b` and `x ∈ [a, b]`, the
-probability that `x + B` exits `(a, b)` through `b` equals `(x - a) / (b - a)`. -/
+/-- *Brownian gambler's ruin (upper exit probability)*: for $`a < b` and $`x \in [a, b]`, the
+probability that $`x + B` exits $`(a, b)` through {lean}`b` equals $`(x - a) / (b - a)`. -/
 theorem measureReal_eval_hittingAfter_compl_Ioo_eq_right (hB : IsBrownianReal B P) {x a b : ℝ}
     (hab : a < b) (hx : x ∈ Icc a b) :
     P.real {ω | x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω = b} =
@@ -286,7 +296,7 @@ theorem measureReal_eval_hittingAfter_compl_Ioo_eq_right (hB : IsBrownianReal B 
   rw [integral_const_mul, integral_indicator_one (hZ_meas (measurableSet_singleton b))] at hint
   rw [measureReal_congr hset_ae, eq_div_iff (sub_ne_zero.mpr hab.ne'), mul_comm]; linarith
 
-/-- `ℝ≥0∞`-valued upper exit probability for Brownian motion on `(a, b)`. -/
+/-- $`\mathbb{R}\ge0\infty`-valued upper exit probability for Brownian motion on $`(a, b)`. -/
 theorem measure_eval_hittingAfter_compl_Ioo_eq_right (hB : IsBrownianReal B P) {x a b : ℝ}
     (hab : a < b) (hx : x ∈ Icc a b) :
     P {ω | x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω = b} =
@@ -295,8 +305,8 @@ theorem measure_eval_hittingAfter_compl_Ioo_eq_right (hB : IsBrownianReal B P) {
   rw [← ENNReal.ofReal_toReal (measure_ne_top P _), ← measureReal_def,
     hB.measureReal_eval_hittingAfter_compl_Ioo_eq_right hab hx]
 
-/-- **Brownian gambler's ruin (lower exit probability)**: for `a < b` and `x ∈ [a, b]`, the
-probability that `x + B` exits `(a, b)` through `a` equals `(b - x) / (b - a)`. -/
+/-- *Brownian gambler's ruin (lower exit probability)*: for $`a < b` and $`x \in [a, b]`, the
+probability that $`x + B` exits $`(a, b)` through {lean}`a` equals $`(b - x) / (b - a)`. -/
 theorem measureReal_eval_hittingAfter_compl_Ioo_eq_left (hB : IsBrownianReal B P) {x a b : ℝ}
     (hab : a < b) (hx : x ∈ Icc a b) :
     P.real {ω | x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω = a} =
@@ -310,7 +320,7 @@ theorem measureReal_eval_hittingAfter_compl_Ioo_eq_left (hB : IsBrownianReal B P
   refine (congrArg P.real ?_).trans (hneg.trans (by ring))
   ext ω; simp only [mem_ofPred_eq, Pi.neg_apply]; constructor <;> intro <;> linarith
 
-/-- `ℝ≥0∞`-valued lower exit probability for Brownian motion on `(a, b)`. -/
+/-- $`\mathbb{R}\ge0\infty`-valued lower exit probability for Brownian motion on $`(a, b)`. -/
 theorem measure_eval_hittingAfter_compl_Ioo_eq_left (hB : IsBrownianReal B P) {x a b : ℝ}
     (hab : a < b) (hx : x ∈ Icc a b) :
     P {ω | x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω = a} =
@@ -319,9 +329,9 @@ theorem measure_eval_hittingAfter_compl_Ioo_eq_left (hB : IsBrownianReal B P) {x
   rw [← ENNReal.ofReal_toReal (measure_ne_top P _), ← measureReal_def,
     hB.measureReal_eval_hittingAfter_compl_Ioo_eq_left hab hx]
 
-/-- **Exit-position law of Brownian motion on `(a, b)`**: for `a < b` and `x ∈ [a, b]`, the exit
-position `x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω` has the two-point
-law `((b - x) / (b - a)) • δ_a + ((x - a) / (b - a)) • δ_b`. -/
+/-- *Exit-position law of Brownian motion on $`(a, b)`*: for $`a < b` and $`x \in [a, b]`, the exit
+position {lean}`fun ω ↦ x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω` has
+the two-point law $`((b - x) / (b - a)) \cdot \delta_a + ((x - a) / (b - a)) \cdot \delta_b`. -/
 theorem hasLaw_eval_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) {x a b : ℝ} (hab : a < b)
     (hx : x ∈ Icc a b) :
     HasLaw (fun ω ↦ x + B (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA ω)
@@ -337,8 +347,9 @@ theorem hasLaw_eval_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) {x a b : �
   exact congrArg₂ (· + ·) (congrArg (· • _) (hB.measure_eval_hittingAfter_compl_Ioo_eq_left hab hx))
     (congrArg (· • _) (hB.measure_eval_hittingAfter_compl_Ioo_eq_right hab hx))
 
-/-- The first exit time `(Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA` of `x + B`
-from any open interval `(a, b)` is integrable. -/
+/-- The first exit time
+{lean}`fun ω ↦ (Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA` of $`x + B` from any
+open interval $`(a, b)` is integrable. -/
 theorem integrable_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x a b : ℝ) :
     Integrable (fun ω ↦ ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA : ℝ))
       P := by
@@ -356,9 +367,9 @@ theorem integrable_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x a b : ℝ
   · exact (integrable_zero Ω ℝ P).congr
       ((hB.hittingAfter_compl_Ioo_ae_eq_zero_of_notMem hx).mono fun _ hω ↦ by simp [hω])
 
-/-- **Mean exit time of Brownian motion from `(a, b)`**: for `a ≤ b` and all `x : ℝ`,
-`∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA : ℝ) ∂P =`
-`max 0 ((x - a) * (b - x))`. -/
+/-- *Mean exit time of Brownian motion from $`(a, b)`*: for $`a \le b` and all $`x : \mathbb{R}`,
+{lean}`∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA : ℝ) ∂P` =
+{lean}`max 0 ((x - a) * (b - x))`. -/
 theorem integral_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x : ℝ) {a b : ℝ} (hab : a ≤ b) :
     ∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo a b)ᶜ 0).untopA : ℝ) ∂P =
       max 0 ((x - a) * (b - x)) := by
@@ -378,9 +389,9 @@ theorem integral_hittingAfter_compl_Ioo (hB : IsBrownianReal B P) (x : ℝ) {a b
       integral_zero,
       max_eq_left ((not_and_or.mp hx).elim (fun h ↦ by nlinarith) fun h ↦ by nlinarith)]
 
-/-- **Mean exit time of Brownian motion from `(-K, K)`**: for `K ≥ 0` and all `x : ℝ`,
-`∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo (-K) K)ᶜ 0).untopA : ℝ) ∂P =`
-`max 0 (K ^ 2 - x ^ 2)`. -/
+/-- *Mean exit time of Brownian motion from $`(-K, K)`*: for $`K \ge 0` and all $`x : \mathbb{R}`,
+{lean}`∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo (-K) K)ᶜ 0).untopA : ℝ) ∂P` =
+{lean}`max 0 (K ^ 2 - x ^ 2)`. -/
 theorem integral_hittingAfter_compl_Ioo_neg (hB : IsBrownianReal B P) (x : ℝ) {K : ℝ} (hK : 0 ≤ K) :
     ∫ ω, ((Function.hittingAfter (fun t ↦ x + B t ω) (Ioo (-K) K)ᶜ 0).untopA : ℝ) ∂P =
       max 0 (K ^ 2 - x ^ 2) := by

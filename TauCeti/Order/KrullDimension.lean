@@ -9,78 +9,84 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of products, intervals, unions of upper sets, monotone maps and chains
 
-Six facts about Krull dimension that hold in every preorder, and one about linear orders. The
-height of a pair is at most the sum of the heights of its components, so the Krull dimension of a
-product is at most the sum of the Krull dimensions of the factors. In the other direction, for
-`a ≤ b ≤ c` a strict chain in `[a, b]` and one in `[b, c]` concatenate to a strict chain in
-`[a, c]`, so the Krull dimension of `[a, c]` is at least the sum of those of `[a, b]` and
-`[b, c]`. In a modular lattice the two combine into additivity of Krull dimension on intervals
-(`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`).
+Six facts about Krull dimension that hold in every preorder, and one about linear orders. The height
+of a pair is at most the sum of the heights of its components, so the Krull dimension of a product
+is at most the sum of the Krull dimensions of the factors. In the other direction, for
+$`a \le b \le c` a strict chain in $`[a, b]` and one in $`[b, c]` concatenate to a strict chain in
+$`[a, c]`, so the Krull dimension of $`[a, c]` is at least the sum of those of $`[a, b]` and
+$`[b, c]`. In a modular lattice the two combine into additivity of Krull dimension on intervals
+({name (scope := "TauCeti.Order.ModularLattice.Basic")}`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`).
 
-Similarly, a strict chain ending at the first element of a strict chain `p` followed by `p` is a
-strict chain ending at the last element of `p`, so heights grow at least by the length along `p`.
+Similarly, a strict chain ending at the first element of a strict chain $`p` followed by $`p` is a
+strict chain ending at the last element of $`p`, so heights grow at least by the length along $`p`.
 
 Next, a strict chain in a union of two upper sets lies entirely in the set that contains its
 first element, so the Krull dimension of the union is the larger of the two Krull dimensions. In a
 prime spectrum the closed sets are upper sets for the inclusion order, so this computes the
-dimension of a union of two closed subsets, for instance the support of `M ⧸ r s M` as the union
-of the supports of `M ⧸ r M` and `M ⧸ s M`.
+dimension of a union of two closed subsets, for instance the support of $`M / r s M` as the union
+of the supports of $`M / r M` and $`M / s M`.
 
-Then, if a strictly monotone map `f : α → β` takes no maximal value, then
-`krullDim α + 1 ≤ krullDim β`: every strict chain of `α` maps to a strict chain of `β` that can be
-extended above its last element. In topology this gives `dim Z + 1 ≤ dim Y` for a closed subset
-`Z` of a space `Y` that contains no irreducible component of `Y`.
+Then, if a strictly monotone map $`f : \alpha \to \beta` takes no maximal value, then
+$`\operatorname{krullDim}(\alpha) + 1 \le \operatorname{krullDim}(\beta)`: every strict chain of
+$`\alpha` maps to a strict chain of $`\beta` that can be extended above its last element. In
+topology this gives $`\dim Z + 1 \le \dim Y` for a closed subset $`Z` of a space $`Y` that contains
+no irreducible component of $`Y`.
 
-A monotone map `f : α → β` controls the Krull dimension of `α` by that of `β` and the steps at
-which `f` stalls: along a strict chain of `α`, each step either raises the height of the image in
-`β` or is a step at which `f` does not increase strictly. So if every strict chain of `α` has at
-most `n` such steps, then `krullDim α ≤ krullDim β + n`. This bounds the height of a valuation
-subring by the height of its restriction to a subfield and the transcendence degree.
+A monotone map $`f : \alpha \to \beta` controls the Krull dimension of $`\alpha` by that of $`\beta`
+and the steps at which $`f` stalls: along a strict chain of $`\alpha`, each step either raises the
+height of the image in $`\beta` or is a step at which $`f` does not increase strictly. So if every
+strict chain of $`\alpha` has at most $`n` such steps, then
+$`\operatorname{krullDim}(\alpha) \le \operatorname{krullDim}(\beta) + n`. This bounds the height of
+a valuation subring by the height of its restriction to a subfield and the transcendence degree.
 
-Finally, a linear order has Krull dimension `n` exactly when it has `n + 1` elements: an infinite
+Finally, a linear order has Krull dimension $`n` exactly when it has $`n + 1` elements: an infinite
 linear order contains strict chains of every length, and a finite one is a single strict chain.
-Such an order then has exactly one element of each coheight `i ≤ n`.
+Such an order then has exactly one element of each coheight $`i \le n`.
 This computes the height of a valuation ring, whose prime ideals form a chain, as the number of
 its nonzero prime ideals.
 
 ## Main results
 
-* `Order.height_prod_le`: the height of a pair is at most the sum of the heights of its
+* {forward}`Order.height_prod_le`: the height of a pair is at most the sum of the heights of its
   components.
-* `Order.krullDim_prod_le`: `dim (α × β) ≤ dim α + dim β`.
-* `Order.krullDim_Icc_add_krullDim_Icc_le`: `dim [a, b] + dim [b, c] ≤ dim [a, c]` for
-  `a ≤ b ≤ c`.
-* `Order.height_head_add_length_le_height_last`: the last element of a strict chain `p` has
-  height at least the height of its first element plus the length of `p`.
-* `Order.krullDim_union_of_isUpperSet`: the Krull dimension of a union of two upper sets is the
-  larger of their Krull dimensions.
-* `Order.krullDim_add_one_le_of_strictMono`: `dim α + 1 ≤ dim β` for a strictly monotone
-  `f : α → β` taking no maximal value.
-* `Order.length_le_height_apply_last_add_card`: along a monotone map `f`, the length of a strict
-  chain `p` is at most the height of `f p.last` plus the number of steps at which `f` stalls.
-* `Order.krullDim_le_krullDim_add_of_monotone`: `dim α ≤ dim β + n` for a monotone `f : α → β`
-  stalling at most `n` times along every strict chain.
-* `Order.krullDim_eq_natCast_iff_natCard_eq`: a linear order has Krull dimension `n` exactly when
-  it has `n + 1` elements.
-* `Order.existsUnique_coheight_eq_of_krullDim_eq`: a linear order of Krull dimension `d` has
-  exactly one element of each coheight `i ≤ d`.
+* {forward}`Order.krullDim_prod_le`: $`\dim (\alpha \times \beta) \le \dim \alpha + \dim \beta`.
+* {forward}`Order.krullDim_Icc_add_krullDim_Icc_le`: $`\dim [a, b] + \dim [b, c] \le \dim [a, c]`
+  for $`a \le b \le c`.
+* {forward}`Order.height_head_add_length_le_height_last`: the last element of a strict chain $`p`
+  has height at least the height of its first element plus the length of $`p`.
+* {forward}`Order.krullDim_union_of_isUpperSet`: the Krull dimension of a union of two upper sets is
+  the larger of their Krull dimensions.
+* {forward}`Order.krullDim_add_one_le_of_strictMono`: $`\dim \alpha + 1 \le \dim \beta` for a
+  strictly monotone $`f : \alpha \to \beta` taking no maximal value.
+* {forward}`Order.length_le_height_apply_last_add_card`: along a monotone map $`f`, the length of a
+  strict chain $`p` is at most the height of the image under $`f` of the last element of $`p`
+  plus the number of steps at which $`f` stalls.
+* {forward}`Order.krullDim_le_krullDim_add_of_monotone`: $`\dim \alpha \le \dim \beta + n` for a
+  monotone $`f : \alpha \to \beta` stalling at most $`n` times along every strict chain.
+* {forward}`Order.krullDim_eq_natCast_iff_natCard_eq`: a linear order has Krull dimension $`n`
+  exactly when it has $`n + 1` elements.
+* {forward}`Order.existsUnique_coheight_eq_of_krullDim_eq`: a linear order of Krull dimension $`d`
+  has exactly one element of each coheight $`i \le d`.
 
 ## Implementation notes
 
-`Order.height_prod_le` is proved by induction on a natural number bounding the sum of the heights
-of the components, through `Order.height_le_coe_iff`: an element below a pair is a pair with one
-component strictly smaller and the other no larger, and heights are strictly monotone where they
-are finite. The lower bound for intervals bounds the Krull dimensions of `[a, b]` and `[b, c]` by
-the height and the coheight of `b` in `[a, c]`, whose sum is at most the Krull dimension of
-`[a, c]` (`Order.krullDim_eq_iSup_height_add_coheight_of_nonempty`).
+{forward}`Order.height_prod_le` is proved by induction on a natural number bounding the sum of the
+heights of the components, through {name}`Order.height_le_coe_iff`: an element below a pair is a
+pair with one component strictly smaller and the other no larger, and heights are strictly monotone
+where they are finite. The lower bound for intervals bounds the Krull dimensions of $`[a, b]` and
+$`[b, c]` by the height and the coheight of $`b` in $`[a, c]`, whose sum is at most the Krull
+dimension of $`[a, c]` ({name}`Order.krullDim_eq_iSup_height_add_coheight_of_nonempty`).
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 1*, 2nd ed., Cambridge University Press (2012),
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 1_, 2nd ed., Cambridge University Press (2012),
   Chapter 3, for chains and products of partially ordered sets.
 -/
 
@@ -90,7 +96,7 @@ namespace Order
 
 variable {α β : Type*} [Preorder α] [Preorder β]
 
-/-- **The height of a pair is at most the sum of the heights of its components.** -/
+/-- *The height of a pair is at most the sum of the heights of its components.* -/
 theorem height_prod_le (x : α × β) : height x ≤ height x.1 + height x.2 := by
   -- Below a pair whose components have finite height, the sum of the heights drops.
   have hlt {x y : α × β} (hy : y < x) (hfin : height x.1 + height x.2 < ⊤) :
@@ -121,8 +127,8 @@ theorem height_prod_le (x : α × β) : height x ≤ height x.1 + height x.2 := 
     have := (hlt hy (hx.trans_lt (by simp))).trans hx
     exact (ENat.add_le_add_iff_right ENat.one_ne_top).1 (by exact_mod_cast this)
 
-/-- **The Krull dimension of a product is at most the sum of the Krull dimensions of the
-factors.** -/
+/-- *The Krull dimension of a product is at most the sum of the Krull dimensions of the
+factors.* -/
 theorem krullDim_prod_le : krullDim (α × β) ≤ krullDim α + krullDim β := by
   rw [krullDim_eq_iSup_height (α := α × β)]
   refine iSup_le fun x ↦ ?_
@@ -130,8 +136,8 @@ theorem krullDim_prod_le : krullDim (α × β) ≤ krullDim α + krullDim β := 
         exact_mod_cast height_prod_le x
     _ ≤ krullDim α + krullDim β := add_le_add (height_le_krullDim _) (height_le_krullDim _)
 
-/-- **Krull dimension is superadditive on adjacent intervals**: for `a ≤ b ≤ c`, a strict chain in
-`[a, b]` followed by one in `[b, c]` is a strict chain in `[a, c]`. -/
+/-- *Krull dimension is superadditive on adjacent intervals*: for $`a \le b \le c`, a strict chain
+in $`[a, b]` followed by one in $`[b, c]` is a strict chain in $`[a, c]`. -/
 theorem krullDim_Icc_add_krullDim_Icc_le {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) :
     krullDim (Set.Icc a b) + krullDim (Set.Icc b c) ≤ krullDim (Set.Icc a c) := by
   let b' : Set.Icc a c := ⟨b, hab, hbc⟩
@@ -149,9 +155,9 @@ theorem krullDim_Icc_add_krullDim_Icc_le {a b c : α} (hab : a ≤ b) (hbc : b �
   rw [krullDim_eq_iSup_height_add_coheight_of_nonempty, ← WithBot.coe_add, WithBot.coe_le_coe]
   exact le_iSup (fun x ↦ height x + coheight x) b'
 
-/-- **Heights add along a strict chain**: the last element of a strict chain `p` has height at
-least the height of its first element plus the length of `p`, since a strict chain ending at
-`p.head` followed by `p` is a strict chain ending at `p.last`. -/
+/-- *Heights add along a strict chain*: the last element of a strict chain {lean}`p` has height at
+least the height of its first element plus the length of {lean}`p`, since a strict chain ending at
+{lean}`p.head` followed by {lean}`p` is a strict chain ending at {lean}`p.last`. -/
 theorem height_head_add_length_le_height_last (p : LTSeries α) :
     height p.head + p.length ≤ height p.last := by
   cases h : height p.head with
@@ -177,9 +183,10 @@ theorem krullDim_union_of_isUpperSet {s t : Set α} (hs : IsUpperSet s) (ht : Is
   · exact le_max_of_le_right (LTSeries.length_le_krullDim
       ⟨p.length, fun i ↦ ⟨p i, hmem ht h i⟩, fun i ↦ p.step i⟩)
 
-/-- **A strictly monotone map into non-maximal elements raises the Krull dimension by one.** If
-`f : α → β` is strictly monotone and no `f a` is maximal, then `dim α + 1 ≤ dim β`: a strict chain
-in `α` maps to one in `β` whose last element can still be strictly enlarged. -/
+/-- *A strictly monotone map into non-maximal elements raises the Krull dimension by one.* If
+$`f : \alpha \to \beta` is strictly monotone and no $`f(a)` is maximal, then
+$`\dim \alpha + 1 \le \dim \beta`: a strict chain in {lean}`α` maps to one in {lean}`β` whose last
+element can still be strictly enlarged. -/
 theorem krullDim_add_one_le_of_strictMono (f : α → β) (hf : StrictMono f)
     (hmax : ∀ a, ¬IsMax (f a)) : krullDim α + 1 ≤ krullDim β := by
   rcases isEmpty_or_nonempty α with hα | hα
@@ -195,9 +202,9 @@ theorem krullDim_add_one_le_of_strictMono (f : α → β) (hf : StrictMono f)
     _ ≤ height b := height_add_one_le hb
     _ ≤ ⨆ b, height b := le_iSup height b
 
-/-- **Heights along a monotone map.** Let `f : α → β` be monotone and `p` a strict chain in `α`.
-The length of `p` is at most the height of `f p.last` plus the number of steps of `p` at which `f`
-does not increase strictly. -/
+/-- *Heights along a monotone map.* Let $`f : \alpha \to \beta` be monotone and {lean}`p` a strict
+chain in {lean}`α`. The length of {lean}`p` is at most the height of {lean}`f p.last` plus the
+number of steps of {lean}`p` at which {lean}`f` does not increase strictly. -/
 theorem length_le_height_apply_last_add_card (f : α → β) (hf : Monotone f) (p : LTSeries α) :
     (p.length : ℕ∞) ≤ height (f p.last) +
       Nat.card {i : Fin p.length // ¬f (p i.castSucc) < f (p i.succ)} := by
@@ -233,9 +240,9 @@ theorem length_le_height_apply_last_add_card (f : α → β) (hf : Monotone f) (
         _ ≤ height (f x) + _ := by
             rw [add_assoc]; push_cast; gcongr; exact hf hx.le
 
-/-- **Krull dimension along a monotone map.** If `f : α → β` is monotone and along every strict
-chain of `α` there are at most `n` steps at which `f` does not increase strictly, then
-`dim α ≤ dim β + n`. -/
+/-- *Krull dimension along a monotone map.* If $`f : \alpha \to \beta` is monotone and along every
+strict chain of {lean}`α` there are at most {lean}`n` steps at which {lean}`f` does not increase
+strictly, then $`\dim \alpha \le \dim \beta + n`. -/
 theorem krullDim_le_krullDim_add_of_monotone (f : α → β) (hf : Monotone f) {n : ℕ∞}
     (hn : ∀ p : LTSeries α, (Nat.card {i : Fin p.length // ¬f (p i.castSucc) < f (p i.succ)} : ℕ∞) ≤
       n) :
@@ -248,8 +255,8 @@ theorem krullDim_le_krullDim_add_of_monotone (f : α → β) (hf : Monotone f) {
         gcongr
         exact height_le_krullDim _
 
-/-- **A finite nonempty linear order has Krull dimension one less than its number of elements.**
-A linear order has Krull dimension `n` exactly when it has `n + 1` elements. -/
+/-- *A finite nonempty linear order has Krull dimension one less than its number of elements.*
+A linear order has Krull dimension {lean}`n` exactly when it has $`n + 1` elements. -/
 theorem krullDim_eq_natCast_iff_natCard_eq {α : Type*} [LinearOrder α] {n : ℕ} :
     krullDim α = n ↔ Nat.card α = n + 1 := by
   -- a finite linear order of cardinality `m + 1` is a strict chain of length `m`
@@ -279,8 +286,8 @@ theorem krullDim_eq_natCast_iff_natCard_eq {α : Type*} [LinearOrder α] {n : �
   have : Nat.card α - 1 = n := by exact_mod_cast hk
   omega
 
-/-- **A linear order of Krull dimension `d` has exactly one element of each coheight `i ≤ d`.**
-Its coheights are `d + 1` distinct numbers in `[0, d]`, so each of them occurs. -/
+/-- *A linear order of Krull dimension {lean}`d` has exactly one element of each coheight
+$`i \le d`.* Its coheights are $`d + 1` distinct numbers in $`[0, d]`, so each of them occurs. -/
 theorem existsUnique_coheight_eq_of_krullDim_eq {α : Type*} [LinearOrder α] {d i : ℕ}
     (h : krullDim α = d) (hi : i ≤ d) : ∃! a : α, coheight a = i := by
   have hle (a : α) : coheight a ≤ d := by

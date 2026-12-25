@@ -7,17 +7,22 @@ module
 
 public import Mathlib.Probability.CDF
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution functions and the total variation distance
 
-For real probability measures, the distribution functions differ at each point by at most half
-the total variation distance `tvDist`, since `cdf μ t` is the mass of the ray `Iic t`.
+For real probability measures, the distribution functions differ at each point by at most half the
+total variation distance {name}`MeasureTheory.tvDist`, since
+{forward_lean (ns := ProbabilityTheory)}`cdf μ t` is the mass of the ray $`(-\infty, t]`.
 
 ## Main results
 
-* `ProbabilityTheory.abs_cdf_sub_cdf_le_tvDist_div_two`: for probability measures,
-  `|cdf μ t - cdf ν t| ≤ tvDist μ ν / 2` at every point `t`.
+* {forward}`ProbabilityTheory.abs_cdf_sub_cdf_le_tvDist_div_two`: for probability measures,
+  {forward_lean (ns := ProbabilityTheory)}`|cdf μ t - cdf ν t| ≤ MeasureTheory.tvDist μ ν / 2` at
+  every point $`t`.
 -/
 
 public section

@@ -12,13 +12,16 @@ public import TauCeti.Probability.Distributions.Poisson.Basic
 public import TauCeti.Probability.Distributions.Poisson.Measurability
 public import TauCeti.MeasureTheory.Group.Convolution.Power
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compound Poisson distributions
 
 This file uses convolution powers as the jump-count kernel of a compound Poisson distribution. Thus
-`compoundPoissonMeasure r μ` first draws a Poisson count of rate `r`, then sums that many
-independent jumps with law `μ`.
+{forward}`TauCeti.Probability.compoundPoissonMeasure` applied to $`r` and $`\mu` first draws a
+Poisson count of rate $`r`, then sums that many independent jumps with law $`\mu`.
 
 The core API records the Poisson mixture formula and the two degenerate cases: rate zero and jumps
 concentrated at zero. These facts are the measure-theoretic foundation for later moment and
@@ -27,27 +30,27 @@ gives singleton masses and a lower bound for the atom at zero.
 
 The main results are that compound Poisson laws with a common jump law convolve by adding their
 rates, and that on a second-countable real inner product space with its Borel σ-algebra the
-characteristic function is `exp (r * (φ_μ t - 1))`. The rate-additivity proof works on an
-arbitrary measurable additive monoid: the convolution powers satisfy
-`μ^{∗(m + n)} = μ^{∗m} ∗ μ^{∗n}`, so mixing them commutes with convolution of the mixing laws on
-`ℕ`, and the Poisson laws on `ℕ` add their rates.
+characteristic function is $`\exp(r \cdot (\varphi_{\mu}(t) - 1))`. The rate-additivity proof works
+on an arbitrary measurable additive monoid: the convolution powers satisfy
+$`\mu^{*(m + n)} = \mu^{*m} * \mu^{*n}`, so mixing them commutes with convolution of the mixing laws
+on $`\mathbb{N}`, and the Poisson laws on $`\mathbb{N}` add their rates.
 
 ## Main results
 
-* `TauCeti.Probability.compoundPoissonMeasure_conv_compoundPoissonMeasure` — rates add under
-  convolution at a fixed jump law;
-* `TauCeti.Probability.convolutionPower_compoundPoissonMeasure` — the `n`-th convolution power
-  multiplies the rate by `n`;
-* `ProbabilityTheory.HasLaw.map_compoundPoissonMeasure` — additive homomorphisms act on the jump
-  law of a compound Poisson random variable;
-* `ProbabilityTheory.HasLaw.neg_compoundPoissonMeasure` — negating a random variable negates its
-  compound Poisson jump law;
-* `TauCeti.Probability.charFun_compoundPoissonMeasure` — the characteristic function
-  `exp (r * (φ_μ t - 1))`.
+* {forward}`TauCeti.Probability.compoundPoissonMeasure_conv_compoundPoissonMeasure` — rates add
+  under convolution at a fixed jump law;
+* {forward}`TauCeti.Probability.convolutionPower_compoundPoissonMeasure` — the $`n`-th convolution
+  power multiplies the rate by $`n`;
+* {forward}`ProbabilityTheory.HasLaw.map_compoundPoissonMeasure` — additive homomorphisms act on the
+  jump law of a compound Poisson random variable;
+* {forward}`ProbabilityTheory.HasLaw.neg_compoundPoissonMeasure` — negating a random variable
+  negates its compound Poisson jump law;
+* {forward}`TauCeti.Probability.charFun_compoundPoissonMeasure` — the characteristic function
+  $`\exp(r \cdot (\varphi_{\mu}(t) - 1))`.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. I, 3rd ed.,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, Vol. I, 3rd ed.,
   Wiley, 1968, §XII.2.
 -/
 
@@ -62,8 +65,8 @@ namespace TauCeti.Probability
 
 variable {α : Type*} [MeasurableSpace α] [AddMonoid α]
 
-/-- The compound Poisson law with rate `r` and jump measure `μ`: mix the convolution powers of
-`μ` against a Poisson-distributed number of jumps. -/
+/-- The compound Poisson law with rate {lean}`r` and jump measure {lean}`μ`: mix the convolution
+powers of {lean}`μ` against a Poisson-distributed number of jumps. -/
 def compoundPoissonMeasure (r : ℝ≥0) (μ : Measure α) : Measure α :=
   (poissonMeasure r).bind μ.convolutionPower
 
@@ -140,8 +143,9 @@ theorem hasSum_compoundPoissonMeasure_real_apply (r : ℝ≥0) (μ : Measure α)
   funext n
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), ← measureReal_def]
 
-/-- Native singleton masses are the absolutely convergent Poisson-weighted series of the
-singleton masses of the convolution powers. This applies in particular to `ℕ` and `ℤ` jumps. -/
+/-- Native singleton masses are the absolutely convergent Poisson-weighted series of the singleton
+masses of the convolution powers. This applies in particular to $`\mathbb{N}` and $`\mathbb{Z}`
+jumps. -/
 theorem compoundPoissonMeasure_real_singleton
     (r : ℝ≥0) (μ : Measure α) [IsProbabilityMeasure μ] (k : α) :
     (compoundPoissonMeasure r μ).real {k} =
@@ -204,8 +208,8 @@ theorem compoundPoissonMeasure_conv_compoundPoissonMeasure [MeasurableAdd₂ α]
   simp only [compoundPoissonMeasure_def]
   rw [Measure.bind_conv_bind (Measure.convolutionPower_add μ), poissonMeasure_conv_poissonMeasure]
 
-/-- The `n`-th convolution power of the compound Poisson law with rate `r` and jump measure `μ`
-is the compound Poisson law with rate `n • r` and the same jump measure. -/
+/-- The {lean}`n`-th convolution power of the compound Poisson law with rate {lean}`r` and jump
+measure {lean}`μ` is the compound Poisson law with rate $`n \cdot r` and the same jump measure. -/
 @[simp]
 theorem convolutionPower_compoundPoissonMeasure [MeasurableAdd₂ α] (r : ℝ≥0) (μ : Measure α)
     (n : ℕ) :
@@ -255,8 +259,9 @@ theorem _root_.ProbabilityTheory.HasLaw.neg_compoundPoissonMeasure
   by simpa only [coe_negAddMonoidHom] using
     hX.map_compoundPoissonMeasure (negAddMonoidHom : G →+ G) measurable_neg
 
-/-- The sum of two independent random variables with compound Poisson laws of rates `r` and `s`
-and a common jump law `μ` is compound Poisson with rate `r + s` and jump law `μ`. -/
+/-- The sum of two independent random variables with compound Poisson laws of rates {lean}`r` and
+{lean}`s` and a common jump law {lean}`μ` is compound Poisson with rate $`r + s` and jump law
+{lean}`μ`. -/
 theorem _root_.ProbabilityTheory.IndepFun.hasLaw_add_compoundPoissonMeasure {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P] [MeasurableAdd₂ α] {r s : ℝ≥0}
     {μ : Measure α} {X Y : Ω → α}
@@ -268,11 +273,12 @@ theorem _root_.ProbabilityTheory.IndepFun.hasLaw_add_compoundPoissonMeasure {Ω 
   rw [← compoundPoissonMeasure_conv_compoundPoissonMeasure]
   exact hXY.hasLaw_add hX hY
 
-/-- The characteristic function of the compound Poisson law with rate `r` and jump law `μ` is
-`t ↦ exp (r * (φ_μ t - 1))`, where `φ_μ` is the characteristic function of `μ`.
+/-- The characteristic function of the compound Poisson law with rate {lean}`r` and jump law
+{lean}`μ` is $`t \mapsto \exp(r \cdot (\varphi_{\mu}(t) - 1))`, where $`\varphi_{\mu}` is the
+characteristic function of {lean}`μ`.
 
-The series computation follows the proof of `ProbabilityTheory.charFun_map_cast_poissonMeasure`
-in Mathlib. -/
+The series computation follows the proof of
+{name}`ProbabilityTheory.charFun_map_cast_poissonMeasure` in Mathlib. -/
 theorem charFun_compoundPoissonMeasure {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (r : ℝ≥0) (μ : Measure E)
     [IsProbabilityMeasure μ] (t : E) :

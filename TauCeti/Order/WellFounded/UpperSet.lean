@@ -11,41 +11,48 @@ public import Mathlib.Order.WellQuasiOrder
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Constructions
 import TauCeti.Order.WellFounded.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on slices of upper sets are decided by finitely many slices
 
-Let `α` be a well-quasi-order, `S j` a sequence of subsets of `α`, and `σ j` a sequence of
-natural numbers. We show that for all large `i`, every upper set `D` of `α` that omits at most
-`σ j` elements of `S j` for each `j ≤ i` does so for every `j`: finitely many of the bounds
-imply all of them, with a cutoff that does not depend on `D`.
+Let $`\alpha` be a well-quasi-order, $`S(j)` a sequence of subsets of $`\alpha`, and $`\sigma j` a
+sequence of natural numbers. We show that for all large $`i`, every upper set $`D` of $`\alpha` that
+omits at most $`\sigma j` elements of $`S(j)` for each $`j \le i` does so for every $`j`: finitely
+many of the bounds imply all of them, with a cutoff that does not depend on $`D`.
 
-For exponents `ι →₀ ℕ` in finitely many variables, which form a well-quasi-order by Dickson's
-lemma (`Finsupp.wellQuasiOrderedLE`), with `S j` the exponents of a fixed degree, this says that
-finitely many conditions on the numbers of monomials of given degrees outside a monomial ideal
-imply all of them; see `TauCeti.eventually_isDegreeBound`.
+For exponents $`\iota \to_0 \mathbb{N}` in finitely many variables, which form a well-quasi-order by
+Dickson's lemma ({name (scope := "Mathlib.Data.Finsupp.PWO")}`Finsupp.wellQuasiOrderedLE`), with
+$`S(j)` the exponents of a fixed degree, this says that finitely many conditions on the numbers of
+monomials of given degrees outside a monomial ideal imply all of them; see
+{name (scope := "TauCeti.Data.Finsupp.UpperSet")}`TauCeti.eventually_isDegreeBound`.
 
-The proof takes bad upper sets `D m` and an upper set `E` that they approach. Since every set of
+The proof takes bad upper sets $`D(m)` and an upper set $`E` that they approach. Since every set of
 a well-quasi-order lies above finitely many of its elements
-(`Set.PartiallyWellOrderedOn.exists_finset_subset_forall_exists`), frequently `D m` contains `E`
-and agrees with it on any given finite set; the first property bounds `D m` by `E`, the second
-transfers the bounds of the `D m` to `E`.
+({name}`Set.PartiallyWellOrderedOn.exists_finset_subset_forall_exists`), frequently $`D(m)` contains
+$`E` and agrees with it on any given finite set; the first property bounds $`D(m)` by $`E`, the
+second transfers the bounds of the $`D(m)` to $`E`.
 
 ## Main results
 
-* `TauCeti.exists_frequently_subset_and_agree_on_finite`: for a family of upper sets `D m` of a
-  well-quasi-order and a nontrivial filter `l`, there is an upper set `E` such that, for every
-  finite set `s`, frequently along `l` the set `D m` contains `E` and agrees with `E` on `s`.
-* `TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le`: for all large `i`, the
-  bounds `#(S j \ D) ≤ σ j` for `j ≤ i` imply them for every `j`, for every upper set `D`.
+* {forward}`TauCeti.exists_frequently_subset_and_agree_on_finite`: for a family of upper sets
+  $`D(m)` of a well-quasi-order and a nontrivial filter $`l`, there is an upper set $`E` such that,
+  for every finite set $`s`, frequently along $`l` the set $`D(m)` contains $`E` and agrees with
+  $`E` on $`s`.
+* {forward}`TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le`: for all large
+  $`i`, the bounds $`\#(S(j) \setminus D) \le \sigma(j)` for $`j \le i` imply them for every $`j`,
+  for every upper set $`D`.
 
 ## References
 
-* The limit set `E` of a sequence of upper sets and its finitely many vertices are the
+* The limit set $`E` of a sequence of upper sets and its finitely many vertices are the
   finite-vertex diagram argument of E. Bierstone and P. D. Milman, *Uniformization of analytic
-  spaces*, J. Amer. Math. Soc. 2 (1989), Theorem 5.2.1, as used in E. Bierstone, P. D. Milman and
-  M. Temkin, *𝒬-universal desingularization*, Asian J. Math. 15 (2011), §6.1. The same argument
-  proves the lexicographic stabilization `TauCeti.not_strictAnti_toLex_ncard_sdiff`.
+  spaces*, J. Amer. Math. Soc. 2 (1989), Theorem 5.2.1, as used in E. Bierstone, P. D. Milman and M.
+  Temkin, _𝒬-universal desingularization_, Asian J. Math. 15 (2011), §6.1. The same argument proves
+  the lexicographic stabilization
+  {name (scope := "TauCeti.Data.Finsupp.UpperSet")}`TauCeti.not_strictAnti_toLex_ncard_sdiff`.
 -/
 
 public section
@@ -56,9 +63,9 @@ namespace TauCeti
 
 variable {α : Type*} [LE α] [WellQuasiOrderedLE α]
 
-/-- For a family of upper sets `D m` of a well-quasi-order and a nontrivial filter `l`, there is
-an upper set `E` such that, for every finite set `s`, frequently along `l` the set `D m` contains
-`E` and agrees with `E` on `s`. -/
+/-- For a family of upper sets $`D(m)` of a well-quasi-order and a nontrivial filter {lean}`l`,
+there is an upper set $`E` such that, for every finite set $`s`, frequently along {lean}`l` the set
+$`D(m)` contains $`E` and agrees with $`E` on $`s`. -/
 theorem exists_frequently_subset_and_agree_on_finite {ι : Type*} {l : Filter ι} [l.NeBot]
     {D : ι → Set α} (hD : ∀ m, IsUpperSet (D m)) :
     ∃ E : Set α, IsUpperSet E ∧ ∀ s : Set α, s.Finite →
@@ -84,9 +91,9 @@ theorem exists_frequently_subset_and_agree_on_finite {ι : Type*} {l : Filter ι
   obtain ⟨a, hat, hab⟩ := hcov b hb
   exact hD m hab ((hm a (Set.mem_union_right _ hat)).2 (htE hat))
 
-/-- In a well-quasi-order, let `S j` be sets and `σ j` natural numbers. For all large `i`, every
-upper set `D` that omits at most `σ j` elements of `S j` for each `j ≤ i` does so for every
-`j`. -/
+/-- In a well-quasi-order, let $`S(j)` be sets and $`\sigma j` natural numbers. For all large $`i`,
+every upper set $`D` that omits at most $`\sigma j` elements of $`S(j)` for each $`j \le i` does so
+for every $`j`. -/
 theorem eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le (S : ℕ → Set α)
     (σ : ℕ → ℕ) :
     ∀ᶠ i in atTop, ∀ D : Set α, IsUpperSet D →

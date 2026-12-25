@@ -10,6 +10,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Point selection with controlled displacement
 
@@ -18,7 +20,7 @@ while preserving a reciprocal-size displacement budget. Choose above half the su
 budget-admissible points; any violating point would remain admissible and exceed that supremum.
 
 This is the scalar point-selection step in curvature estimates; see the proof of Theorem 3.1
-of B.-L. Chen, *Strong uniqueness of the Ricci flow*, arXiv:0706.3081v2, p. 10. Applying it to
+of B.-L. Chen, _Strong uniqueness of the Ricci flow_, arXiv:0706.3081v2, p. 10. Applying it to
 the square root of curvature gives a factor-four curvature bound. No flow is constructed here.
 
 Formalization references:

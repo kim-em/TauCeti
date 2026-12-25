@@ -8,24 +8,29 @@ module
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Order.Filter.CountableInter
 public import Mathlib.Order.Filter.Ultrafilter.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting ultrafilters along maps, and countable incompleteness
 
-Let `f : α → β` and let `𝒰` be an ultrafilter on `β`. If `f` carries every member of a filter `l`
-on `α` onto a member of `𝒰`, then `𝒰` is the image under `f` of an ultrafilter on `α` finer than
-`l` (`Ultrafilter.exists_le_map_eq`). This generalizes Mathlib's
-`Ultrafilter.ofComapInfPrincipal`, which is the case of a principal filter `l = 𝓟 s`.
+Let $`f : \alpha \to \beta` and let $`\mathcal{U}` be an ultrafilter on $`\beta`. If $`f` carries
+every member of a filter $`l` on $`\alpha` onto a member of $`\mathcal{U}`, then $`\mathcal{U}` is
+the image under $`f` of an ultrafilter on $`\alpha` finer than $`l`
+({forward}`Ultrafilter.exists_le_map_eq`). This generalizes Mathlib's
+{name}`Ultrafilter.ofComapInfPrincipal`, which is the case of a principal filter
+$`l = \mathcal{P} s`.
 
-For example, if `f` is an open map and `𝒰` converges to `f x`, then `l = 𝓝 x` satisfies the
-hypothesis, so `𝒰` lifts to an ultrafilter converging to `x`. This is how convergence in an orbit
-space is lifted to convergence of representatives, for instance to prove that an action on an
-orbit space is proper.
+For example, if $`f` is an open map and $`\mathcal{U}` converges to $`f(x)`, then
+$`l = \mathcal{N} x` satisfies the hypothesis, so $`\mathcal{U}` lifts to an ultrafilter converging
+to $`x`. This is how convergence in an orbit space is lifted to convergence of representatives, for
+instance to prove that an action on an orbit space is proper.
 
 An ultrafilter that is not countably complete contains a decreasing sequence of sets with empty
-intersection (`Ultrafilter.exists_antitone_iInter_eq_empty`), and a nontrivial filter finer than
-the cofinite filter on a countable type is not countably complete
-(`Filter.not_countableInterFilter_of_le_cofinite`).
+intersection ({forward}`Ultrafilter.exists_antitone_iInter_eq_empty`), and a nontrivial filter finer
+than the cofinite filter on a countable type is not countably complete
+({forward}`Filter.not_countableInterFilter_of_le_cofinite`).
 -/
 
 public section
@@ -36,8 +41,9 @@ namespace Ultrafilter
 
 variable {α β : Type*}
 
-/-- **Lifting an ultrafilter along a map.** If `f` carries every member of a filter `l` onto a
-member of an ultrafilter `𝒰`, then `𝒰` is the image under `f` of an ultrafilter finer than `l`. -/
+/-- *Lifting an ultrafilter along a map.* If {lean}`f` carries every member of a filter {lean}`l`
+onto a member of an ultrafilter {lean}`𝒰`, then {lean}`𝒰` is the image under {lean}`f` of an
+ultrafilter finer than {lean}`l`. -/
 theorem exists_le_map_eq {f : α → β} {l : Filter α} (𝒰 : Ultrafilter β)
     (h : ∀ s ∈ l, f '' s ∈ 𝒰) : ∃ 𝒱 : Ultrafilter α, ↑𝒱 ≤ l ∧ 𝒱.map f = 𝒰 := by
   have : (Filter.comap f 𝒰 ⊓ l).NeBot := by

@@ -10,13 +10,16 @@ public import TauCeti.Probability.Distributions.NegativeBinomial.Measurability
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Probability.Distributions.Beta.Measurability
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The beta-negative-binomial distribution
 
-The beta-negative-binomial law mixes the success probability of a negative-binomial law against
-a Beta distribution.  Its parameters are a nonnegative negative-binomial shape `r` and positive
-Beta shapes `a` and `b`.  At `r = 0` it is the Dirac law at zero; invalid parameters give the zero
+The beta-negative-binomial law mixes the success probability of a negative-binomial law against a
+Beta distribution. Its parameters are a nonnegative negative-binomial shape $`r` and positive Beta
+shapes $`a` and $`b`. At $`r = 0` it is the Dirac law at zero; invalid parameters give the zero
 measure.
 
 This file establishes the measure-level foundation of the family: the defining mixture,
@@ -26,15 +29,20 @@ unfolding the mixture.
 
 ## Main results
 
-* `TauCeti.Probability.betaNegativeBinomialMeasure` is the Beta mixture of negative-binomial laws;
-* `TauCeti.Probability.betaNegativeBinomialMeasure_real_singleton` gives its classical mass;
-* `TauCeti.Probability.betaNegativeBinomialMeasure_eq_sum_dirac` is its weighted Dirac-sum form;
-* `TauCeti.Probability.betaNegativeBinomialMeasure_singleton_ne_zero_iff` identifies its support;
-* `TauCeti.Probability.measurable_betaNegativeBinomialMeasure` gives joint parameter measurability.
+* {forward}`TauCeti.Probability.betaNegativeBinomialMeasure` is the Beta mixture of
+  negative-binomial laws;
+* {forward}`TauCeti.Probability.betaNegativeBinomialMeasure_real_singleton` gives its classical
+  mass;
+* {forward}`TauCeti.Probability.betaNegativeBinomialMeasure_eq_sum_dirac` is its weighted Dirac-sum
+  form;
+* {forward}`TauCeti.Probability.betaNegativeBinomialMeasure_singleton_ne_zero_iff` identifies its
+  support;
+* {forward}`TauCeti.Probability.measurable_betaNegativeBinomialMeasure` gives joint parameter
+  measurability.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley
   (2005), Chapter 6.
 -/
 
@@ -47,19 +55,19 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The real beta-negative-binomial mass at `k`.
+/-- The real beta-negative-binomial mass at {lean}`k`.
 
-At shape zero this is the mass of `dirac 0`; at positive shape it is the classical quotient of
-Gamma and Beta functions. -/
+At shape zero this is the mass of $`\operatorname{dirac}(0)`; at positive shape it is the classical
+quotient of Gamma and Beta functions. -/
 def betaNegativeBinomialWeightReal (r a b : ℝ) (k : ℕ) : ℝ :=
   if r = 0 then if k = 0 then 1 else 0
   else Real.Gamma (r + k) / (Real.Gamma r * k.factorial) * beta (a + r) (b + k) / beta a b
 
-/-- The `ℝ≥0∞`-valued beta-negative-binomial mass at `k`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued beta-negative-binomial mass at {lean}`k`. -/
 def betaNegativeBinomialWeight (r a b : ℝ) (k : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (betaNegativeBinomialWeightReal r a b k)
 
-/-- The `ℝ≥0∞`-valued mass is the extended-real image of the real mass. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued mass is the extended-real image of the real mass. -/
 theorem betaNegativeBinomialWeight_def (r a b : ℝ) (k : ℕ) :
     betaNegativeBinomialWeight r a b k = ENNReal.ofReal (betaNegativeBinomialWeightReal r a b k) :=
   (rfl)
@@ -84,16 +92,18 @@ theorem betaNegativeBinomialWeightReal_of_ne_zero {r : ℝ} (hr : r ≠ 0) (a b 
         beta a b := by
   rw [betaNegativeBinomialWeightReal, ite_eq_right hr]
 
-/-- The beta-negative-binomial law with negative-binomial shape `r` and Beta shapes `a`, `b`.
+/-- The beta-negative-binomial law with negative-binomial shape {lean}`r` and Beta shapes {lean}`a`,
+{lean}`b`.
 
-For `0 ≤ r`, `0 < a`, and `0 < b`, this mixes `negativeBinomialMeasure r p` against
-`betaMeasure a b`.  Every other parameter value gives the zero measure. -/
+For $`0 \le r`, $`0 < a`, and $`0 < b`, this mixes {forward_lean}`negativeBinomialMeasure r p`
+against {lean}`betaMeasure a b`. Every other parameter value gives the zero measure. -/
 def betaNegativeBinomialMeasure (r a b : ℝ) : Measure ℕ :=
   if 0 ≤ r ∧ 0 < a ∧ 0 < b then
     (betaMeasure a b).bind fun p => negativeBinomialMeasure r p
   else 0
 
-/-- The defining mixture formula for positive Beta shapes. Negative `r` makes both sides zero. -/
+/-- The defining mixture formula for positive Beta shapes. Negative {lean}`r` makes both sides zero.
+-/
 theorem betaNegativeBinomialMeasure_eq_bind {r a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     betaNegativeBinomialMeasure r a b =
       (betaMeasure a b).bind fun p => negativeBinomialMeasure r p := by
@@ -201,7 +211,7 @@ theorem betaNegativeBinomialMeasure_real_singleton {r a b : ℝ} (hr : 0 ≤ r) 
     let _ := isProbabilityMeasure_negativeBinomialMeasure hr.le hp.1 hp.2.le
     exact measure_lt_top _ _
 
-/-- The `ℝ≥0∞` singleton mass of a beta-negative-binomial law. -/
+/-- The $`\mathbb{R}\ge0\infty` singleton mass of a beta-negative-binomial law. -/
 @[simp]
 theorem betaNegativeBinomialMeasure_singleton {r a b : ℝ} (hr : 0 ≤ r) (ha : 0 < a)
     (hb : 0 < b) (k : ℕ) :
@@ -247,8 +257,8 @@ theorem betaNegativeBinomialWeightReal_pos_iff {r a b : ℝ} (hr : 0 ≤ r) (ha 
   · by_cases hk : k = 0 <;> simp [hk]
   · exact ⟨fun _ => Or.inr hr, fun _ => betaNegativeBinomialWeightReal_pos_of_pos hr ha hb k⟩
 
-/-- The `ℝ≥0∞` mass is nonzero at every natural number at positive shape; at shape zero only at
-zero. -/
+/-- The $`\mathbb{R}\ge0\infty` mass is nonzero at every natural number at positive shape; at shape
+zero only at zero. -/
 @[simp]
 theorem betaNegativeBinomialWeight_ne_zero_iff {r a b : ℝ} (hr : 0 ≤ r) (ha : 0 < a)
     (hb : 0 < b) (k : ℕ) :
@@ -256,8 +266,8 @@ theorem betaNegativeBinomialWeight_ne_zero_iff {r a b : ℝ} (hr : 0 ≤ r) (ha 
   rw [betaNegativeBinomialWeight_def, ENNReal.ofReal_ne_zero_iff,
     betaNegativeBinomialWeightReal_pos_iff hr ha hb]
 
-/-- The native support of a valid beta-negative-binomial law is `{0}` at shape zero and all of
-`ℕ` at positive shape. -/
+/-- The native support of a valid beta-negative-binomial law is {lean}`({0} : Set ℕ)` at shape zero
+and all of $`\mathbb{N}` at positive shape. -/
 theorem betaNegativeBinomialMeasure_singleton_ne_zero_iff {r a b : ℝ} (hr : 0 ≤ r)
     (ha : 0 < a) (hb : 0 < b) (k : ℕ) :
     betaNegativeBinomialMeasure r a b {k} ≠ 0 ↔ k = 0 ∨ 0 < r := by

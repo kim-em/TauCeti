@@ -9,17 +9,25 @@ public import Mathlib.Probability.Distributions.Bernoulli
 public import TauCeti.Probability.Distributions.Poisson.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 import TauCeti.Topology.UnitInterval.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coupling a Bernoulli law with a Poisson law
 
-The measure `bernoulliPoissonCoupling` transfers mass from the zero atom of
-`ProbabilityTheory.poissonMeasure` to `(0, 0)` and pairs the remaining Poisson mass with `1`.
-The theorem `isCoupling_bernoulliPoissonCoupling` identifies its marginals, and
-`bernoulliPoissonCoupling_setOf_ne` computes the mass of the unequal pairs. Twice this mass,
-`2 * p * (1 - exp (-p)) ≤ 2 * p ^ 2`, bounds `tvDist` between the two laws in the
-library normalization, giving the one-summand step of Le Cam’s inequality. The subtraction is
-justified by `smul_dirac_zero_le_poissonMeasure`.
+The measure
+{forward (full := TauCeti.Probability.bernoulliPoissonCoupling)}`bernoulliPoissonCoupling` transfers
+mass from the zero atom of {name}`ProbabilityTheory.poissonMeasure` to $`(0, 0)` and pairs the
+remaining Poisson mass with $`1`. The theorem
+{forward (full := TauCeti.Probability.isCoupling_bernoulliPoissonCoupling)}`isCoupling_bernoulliPoissonCoupling`
+identifies its marginals, and
+{forward (full := TauCeti.Probability.bernoulliPoissonCoupling_setOf_ne)}`bernoulliPoissonCoupling_setOf_ne`
+computes the mass of the unequal pairs. Twice this mass,
+$`2 \cdot p \cdot (1 - \exp (-p)) \le 2 \cdot p^2`, bounds the total variation distance between the
+two laws in the library normalization, giving the one-summand step of Le Cam’s inequality. The
+subtraction is justified by
+{name (full := TauCeti.Probability.smul_dirac_zero_le_poissonMeasure)}`smul_dirac_zero_le_poissonMeasure`.
 -/
 
 public section
@@ -30,23 +38,23 @@ open scoped ENNReal unitInterval
 namespace TauCeti.Probability
 
 /-- The domination needed for the local subtraction follows from
-`smul_dirac_zero_le_poissonMeasure` after converting the transferred mass. -/
+{name}`smul_dirac_zero_le_poissonMeasure` after converting the transferred mass. -/
 private theorem toNNReal_symm_smul_dirac_zero_le_poissonMeasure (p : I) :
     unitInterval.toNNReal (σ p) • dirac 0 ≤ poissonMeasure (unitInterval.toNNReal p) := by
   rw [ENNReal.smul_def, unitInterval.coe_toNNReal_symm, ← unitInterval.coe_toNNReal p]
   exact smul_dirac_zero_le_poissonMeasure _
 
-/-- The coupling moves mass `1 - p` from the Poisson zero atom to `(0, 0)` and sends
-the remaining mass at each `k` to `(1, k)`. -/
+/-- The coupling moves mass $`1 - p` from the Poisson zero atom to $`(0, 0)` and sends
+the remaining mass at each $`k` to $`(1, k)`. -/
 noncomputable def bernoulliPoissonCoupling (p : I) : Measure (ℕ × ℕ) :=
   unitInterval.toNNReal (σ p) • dirac (0, 0) +
     (poissonMeasure (unitInterval.toNNReal p) -
       unitInterval.toNNReal (σ p) • dirac 0).map (fun k ↦ (1, k))
 
-/-- To evaluate `bernoulliPoissonCoupling p`, add the atom at `(0, 0)` to the Poisson mass
-in the row with first coordinate `1`, after removing the transferred mass at `(1, 0)`.
-Intentionally not `@[simp]`: it expands arbitrary sets into indicators and truncated subtraction,
-whereas `bernoulliPoissonCoupling_setOf_ne` simplifies the disagreement event directly. -/
+/-- To evaluate {lean}`bernoulliPoissonCoupling p`, add the atom at $`(0, 0)` to the Poisson mass in
+the row with first coordinate $`1`, after removing the transferred mass at $`(1, 0)`. Intentionally
+not {attr}`@[simp]`: it expands arbitrary sets into indicators and truncated subtraction, whereas
+{forward}`bernoulliPoissonCoupling_setOf_ne` simplifies the disagreement event directly. -/
 theorem bernoulliPoissonCoupling_apply (p : I) (s : Set (ℕ × ℕ)) :
     bernoulliPoissonCoupling p s =
       s.indicator (fun _ ↦ ENNReal.ofReal (1 - (p : ℝ))) (0, 0) +
@@ -63,8 +71,9 @@ theorem bernoulliPoissonCoupling_apply (p : I) (s : Set (ℕ × ℕ)) :
   simp only [coe_nnreal_smul_apply, ← smul_eq_mul, Measure.dirac_apply,
     unitInterval.coe_toNNReal_symm, Set.smul_indicator_one_apply, hindicator]
 
-/-- The marginals of `bernoulliPoissonCoupling p` are the Bernoulli law on `{0, 1}`
-with success probability `p` and the Poisson law with rate `p`, respectively. -/
+/-- The marginals of {lean}`bernoulliPoissonCoupling p` are the Bernoulli law on
+{lean}`({0, 1} : Set ℕ)` with success probability {lean}`p` and the Poisson law with rate {lean}`p`,
+respectively. -/
 theorem isCoupling_bernoulliPoissonCoupling (p : I) :
     IsCoupling (bernoulliPoissonCoupling p) (bernoulliMeasure (1 : ℕ) 0 p)
       (poissonMeasure (unitInterval.toNNReal p)) := by
@@ -93,8 +102,8 @@ theorem isCoupling_bernoulliPoissonCoupling (p : I) :
 instance (p : I) : IsProbabilityMeasure (bernoulliPoissonCoupling p) :=
   (isCoupling_bernoulliPoissonCoupling p).isProbabilityMeasure_of_right
 
-/-- The mass that `bernoulliPoissonCoupling` assigns to pairs with unequal
-coordinates is `p * (1 - Real.exp (-p))`. -/
+/-- The mass that {name}`bernoulliPoissonCoupling` assigns to pairs with unequal
+coordinates is {lean}`p * (1 - Real.exp (-p))`. -/
 @[simp] theorem bernoulliPoissonCoupling_setOf_ne (p : I) :
     bernoulliPoissonCoupling p {z | z.1 ≠ z.2} =
       ENNReal.ofReal ((p : ℝ) * (1 - Real.exp (-(p : ℝ)))) := by

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Partition.Equipartition
 public import TauCeti.Order.Partition.Finpartition
 
+set_option doc.verso true
+
 /-!
 # Transporting finite partitions along equivalences
 

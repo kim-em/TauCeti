@@ -28,11 +28,11 @@ build partitions by subdividing the cells of a coarser partition.
 type by the index of their member.
 
 {forward}`Finset.SupIndep.map_finset_sup` and {forward}`Set.PairwiseDisjoint.map_finset_sup` show
-that any map sending `⊥` to $`0` and disjoint binary suprema to sums sends supremum-independent (and
-in a distributive lattice, pairwise-disjoint) finite suprema to sums.
+that any map sending $`\bot` to $`0` and disjoint binary suprema to sums sends supremum-independent
+(and in a distributive lattice, pairwise-disjoint) finite suprema to sums.
 
 {forward}`Disjoint.eq_sup_iff` says that, in a generalized Boolean algebra, $`a = b \sqcup c` for
-$`c` disjoint from $`b` exactly when $`b \le a` and `a \ b = c`.
+$`c` disjoint from $`b` exactly when $`b \le a` and $`a \setminus b = c`.
 -/
 
 public section
@@ -54,7 +54,7 @@ theorem disjoint_fin_cons {α : Type*} [PartialOrder α] [OrderBot α] {n : ℕ}
   pairwise_fin_succ_iff.2 ⟨fun i ↦ by simpa [Function.onFun] using (hb i).symm,
     fun j ↦ by simpa [Function.onFun] using hb j, by simpa [Function.onFun] using h⟩
 
-/-- Pairwise disjoint families `f i`, each lying below the member `g i` of a pairwise disjoint
+/-- Pairwise disjoint families $`f(i)`, each lying below the member $`g(i)` of a pairwise disjoint
 family {lean}`g`, combine into a pairwise disjoint family indexed by pairs. -/
 theorem disjoint_uncurry {α κ ι : Type*} [PartialOrder α] [OrderBot α] {g : κ → α}
     {f : κ → ι → α} (hg : Pairwise (Function.onFun Disjoint g))
@@ -76,8 +76,8 @@ theorem exists_preimage_singleton_eq {α ι : Type*} {s : ι → Set α}
 
 end Pairwise
 
-/-- A map out of a bounded lattice that sends `⊥` to $`0` and disjoint binary suprema to addition
-sends every supremum-independent finite supremum to a sum. -/
+/-- A map out of a bounded lattice that sends $`\bot` to $`0` and disjoint binary suprema to
+addition sends every supremum-independent finite supremum to a sum. -/
 theorem Finset.SupIndep.map_finset_sup {α ι M : Type*}
     [Lattice α] [OrderBot α] [AddCommMonoid M]
     {s : Finset ι} {U : ι → α} (hind : s.SupIndep U)
@@ -93,8 +93,8 @@ theorem Finset.SupIndep.map_finset_sup {α ι M : Type*}
     rw [Finset.sup_insert, hsup hda, Finset.sum_insert ha,
       ih (hind.subset (Finset.subset_insert a s))]
 
-/-- A map out of a bounded distributive lattice that sends `⊥` to $`0` and disjoint binary suprema
-to addition sends every pairwise-disjoint finite supremum to a sum. -/
+/-- A map out of a bounded distributive lattice that sends $`\bot` to $`0` and disjoint binary
+suprema to addition sends every pairwise-disjoint finite supremum to a sum. -/
 theorem Set.PairwiseDisjoint.map_finset_sup {α ι M : Type*}
     [DistribLattice α] [OrderBot α] [AddCommMonoid M]
     {s : Finset ι} {U : ι → α} (hdisj : (s : Set ι).PairwiseDisjoint U)

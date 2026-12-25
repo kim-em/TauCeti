@@ -14,47 +14,56 @@ import Mathlib.Data.Set.Countable
 import Mathlib.Logic.Encodable.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Lattice.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper profiles
 
-A *proper profile* on an index type `ι` is a function `f : ι → ℕ` with finite sublevel sets
-`{i | f i ≤ r}`, that is, a natural-valued Northcott function. Proper profiles describe uniform
-decay of families indexed by `ι`: if `a₀ ∣ a₁ ∣ a₂ ∣ ⋯` is a chain of scalars, a family
-`(x i)` with `x i` divisible by `a_{f i}` for a proper profile `f` vanishes modulo each `a_r`
-outside a finite set of indices. Completed countable direct sums are colimits of products
-`∏ i, a_{f i} A` over the proper profiles `f`, and the transition maps are the ideal inclusions
-`a_{f i} A ⊆ a_{g i} A` for `g ≤ f`. Accordingly the index category of such colimits is the order
-dual `(ProperProfile ι)ᵒᵈ`: it has an arrow from `f` to `g` exactly when `g ≤ f` pointwise.
+A _proper profile_ on an index type $`\iota` is a function $`f : \iota \to \mathbb{N}` with finite
+sublevel sets $`\{i \mid f(i) \le r\}`, that is, a natural-valued Northcott function. Proper
+profiles describe uniform decay of families indexed by $`\iota`: if
+$`a_0 \mid a_1 \mid a_2 \mid \cdots` is a chain of scalars, a family $`(x(i))` with $`x(i)`
+divisible by $`a_{f i}` for a proper profile $`f` vanishes modulo each $`a_r` outside a finite set
+of indices. Completed countable direct sums are colimits of products $`\prod_i a_{f(i)} A` over the
+proper profiles $`f`, and the transition maps are the ideal inclusions
+$`a_{f i} A \subseteq a_{g i} A` for $`g \le f`. Accordingly the index category of such colimits is
+the order dual {forward_lean (ns := TauCeti.ProperProfile)}`(ProperProfile ι)ᵒᵈ`: it has an arrow
+from $`f` to $`g` exactly when $`g \le f` pointwise.
 
 This file develops the order theory of these index categories.
 
 * Proper profiles form a lattice under the pointwise order, with pointwise minima and maxima
-  (`TauCeti.ProperProfile.inf_apply`, `TauCeti.ProperProfile.sup_apply`). They exist exactly on
-  countable index types (`TauCeti.ProperProfile.nonempty_iff_countable`), so on a countable index
-  type the profile category `(ProperProfile ι)ᵒᵈ` is filtered, with common targets the pointwise
-  minima.
-* On an infinite index type the profile category is not `κ`-filtered for any regular uncountable
-  cardinal `κ`, in particular not `ℵ₁`-filtered
-  (`TauCeti.ProperProfile.not_isCardinalFiltered`): the countable family `f - k`, `k : ℕ`, of
-  proper profiles has no common lower bound. Interchange theorems for `ℵ₁`-filtered colimits and
-  countable limits therefore do not apply to profile colimits.
-* Two profiles `f` on `ι` and `g` on `κ` combine to the profile `f.prodAdd g : (i, k) ↦ f i + g k`
-  on `ι × κ`. Conversely every proper profile `h` on `ι × κ` dominates such a sum
-  (`TauCeti.ProperProfile.exists_prodAdd_le`): the halved row and column minima
-  `f i = (⨅ k, h (i, k)) / 2` and `g k = (⨅ i, h (i, k)) / 2` are proper, and
-  `f i + g k ≤ h (i, k)`. Hence the functor `(f, g) ↦ f.prodAdd g` between the profile
-  categories, `TauCeti.ProperProfile.prodAddFunctor`, is final
-  (`TauCeti.ProperProfile.final_prodAddFunctor`), so a colimit over proper profiles
-  on `ι × κ` can be computed over pairs of profiles on `ι` and on `κ`. This is the comparison of
-  profile colimits used to compute tensor products of completed countable sums.
+  ({forward}`TauCeti.ProperProfile.inf_apply`, {forward}`TauCeti.ProperProfile.sup_apply`). They
+  exist exactly on countable index types ({forward}`TauCeti.ProperProfile.nonempty_iff_countable`),
+  so on a countable index type the profile category
+  {forward_lean (ns := TauCeti.ProperProfile)}`(ProperProfile ι)ᵒᵈ` is filtered, with common targets
+  the pointwise minima.
+* On an infinite index type the profile category is not $`\kappa`-filtered for any regular
+  uncountable cardinal $`\kappa`, in particular not {forward_lean}`ℵ₁`-filtered
+  ({forward}`TauCeti.ProperProfile.not_isCardinalFiltered`): the countable family $`f - k`,
+  $`k : \mathbb{N}`, of proper profiles has no common lower bound. Interchange theorems for
+  {forward_lean}`ℵ₁`-filtered colimits and countable limits therefore do not apply to profile
+  colimits.
+* Two profiles $`f` on $`\iota` and $`g` on $`\kappa` combine to the profile
+  {forward}`TauCeti.ProperProfile.prodAdd` of $`f` and $`g`, $`(i, k) \mapsto f(i) + g(k)` on
+  $`\iota \times \kappa`. Conversely every proper profile $`h` on $`\iota \times \kappa` dominates
+  such a sum ({forward}`TauCeti.ProperProfile.exists_prodAdd_le`): the halved row and column minima
+  $`f(i) = \left(\inf_k h(i, k)\right) / 2` and $`g(k) = \left(\inf_i h(i, k)\right) / 2` are
+  proper, and $`f i + g k \le h (i, k)`. Hence the functor
+  {forward_lean (ns := TauCeti.ProperProfile)}`fun ((f, g) : ProperProfile ι × ProperProfile κ) ↦ f.prodAdd g`
+  between the profile categories, {forward}`TauCeti.ProperProfile.prodAddFunctor`, is final
+  ({forward}`TauCeti.ProperProfile.final_prodAddFunctor`), so a colimit over proper profiles on
+  $`\iota \times \kappa` can be computed over pairs of profiles on $`\iota` and on $`\kappa`. This
+  is the comparison of profile colimits used to compute tensor products of completed countable sums.
 
 ## References
 
-* F. Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782, proof of Lemma B.8,
+* F. Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782, proof of Lemma B.8,
   for the profile colimit describing completed sums and the comparison of profiles on a product.
-* G. Bosco, *Rational p-adic Hodge theory for rigid-analytic varieties*, arXiv:2306.06100,
-  proof of Proposition A.3 and Lemma A.4, for the `p`-adic version.
+* G. Bosco, _Rational p-adic Hodge theory for rigid-analytic varieties_, arXiv:2306.06100,
+  proof of Proposition A.3 and Lemma A.4, for the $`p`-adic version.
 -/
 
 public section
@@ -65,10 +74,11 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- A *proper profile* on `ι`: a function `ι → ℕ` all of whose sublevel sets `{i | f i ≤ r}` are
-finite, that is, a natural-valued `Northcott` function. Equivalently the strict sublevel sets
-`{i | f i < r}` are finite (`northcott_iff_finite_setOf_lt`), or `f i → ∞` along the cofinite
-filter (`northcott_iff_tendsto`). -/
+/-- A _proper profile_ on {lean}`ι`: a function $`\iota \to \mathbb{N}` all of whose sublevel sets
+$`\{i \mid f(i) \le r\}` are finite, that is, a natural-valued {name}`Northcott` function.
+Equivalently the strict sublevel sets $`\{i \mid f(i) < r\}` are finite
+({name}`northcott_iff_finite_setOf_lt`), or $`f i \to \infty` along the cofinite filter
+({name}`northcott_iff_tendsto`). -/
 structure ProperProfile (ι : Type*) where
   /-- The underlying function of a proper profile. -/
   toFun : ι → ℕ
@@ -98,11 +108,11 @@ theorem toFun_eq_coe (f : ProperProfile ι) : f.toFun = ⇑f :=
 theorem coe_mk (f : ι → ℕ) (hf : Northcott f) : ⇑(⟨f, hf⟩ : ProperProfile ι) = f :=
   (rfl)
 
-/-- Only finitely many indices have profile value at most `r`. -/
+/-- Only finitely many indices have profile value at most {lean}`r`. -/
 theorem finite_setOf_le (f : ProperProfile ι) (r : ℕ) : {i | f i ≤ r}.Finite :=
   Northcott.finite_le r
 
-/-- Only finitely many indices have profile value less than `r`. -/
+/-- Only finitely many indices have profile value less than {lean}`r`. -/
 theorem finite_setOf_lt (f : ProperProfile ι) (r : ℕ) : {i | f i < r}.Finite :=
   (northcott_iff_finite_setOf_lt f).1 inferInstance r
 
@@ -163,10 +173,10 @@ target `f ⊓ g`. -/
 example [Countable ι] : IsFiltered (ProperProfile ι)ᵒᵈ :=
   inferInstance
 
-/-- The profile category on an infinite index type is not `κ`-filtered for any regular
-uncountable cardinal `κ`; in particular it is not `ℵ₁`-filtered. For a proper profile `f`, the
-countable family of proper profiles `i ↦ f i - k`, `k : ℕ`, has no common target, that is, no
-proper common lower bound. -/
+/-- The profile category on an infinite index type is not {lean}`κ`-filtered for any regular
+uncountable cardinal {lean}`κ`; in particular it is not {forward_lean}`ℵ₁`-filtered. For a proper
+profile $`f`, the countable family of proper profiles $`i \mapsto f i - k`, $`k : \mathbb{N}`, has
+no common target, that is, no proper common lower bound. -/
 theorem not_isCardinalFiltered [Infinite ι] (κ : Cardinal.{w}) [Fact κ.IsRegular]
     (hκ : Cardinal.aleph0 < κ) : ¬IsCardinalFiltered (ProperProfile ι)ᵒᵈ κ := by
   intro hf
@@ -185,7 +195,8 @@ theorem not_isCardinalFiltered [Infinite ι] (κ : Cardinal.{w}) [Fact κ.IsRegu
 
 /-! ### Profiles on a product -/
 
-/-- The profile `(i, k) ↦ f i + g k` on `ι × κ` built from profiles `f` on `ι` and `g` on `κ`. -/
+/-- The profile $`(i, k) \mapsto f i + g k` on $`\iota \times \kappa` built from profiles {lean}`f`
+on {lean}`ι` and {lean}`g` on {lean}`κ`. -/
 def prodAdd (f : ProperProfile ι) (g : ProperProfile κ) : ProperProfile (ι × κ) :=
   have := Northcott.prod_sup f g
   ⟨fun p ↦ f p.1 + g p.2, Northcott.of_le_add (h := fun p : ι × κ ↦ f p.1 ⊔ g p.2) 0
@@ -201,7 +212,7 @@ theorem prodAdd_mono {f f' : ProperProfile ι} {g g' : ProperProfile κ} (hf : f
     (hg : g ≤ g') : f.prodAdd g ≤ f'.prodAdd g' :=
   fun p ↦ Nat.add_le_add (hf p.1) (hg p.2)
 
-/-- `prodAdd` as a monotone map on pairs of profiles. -/
+/-- {name}`prodAdd` as a monotone map on pairs of profiles. -/
 def prodAddOrderHom (ι κ : Type*) :
     ProperProfile ι × ProperProfile κ →o ProperProfile (ι × κ) where
   toFun p := p.1.prodAdd p.2
@@ -212,10 +223,11 @@ theorem prodAddOrderHom_apply (p : ProperProfile ι × ProperProfile κ) :
     prodAddOrderHom ι κ p = p.1.prodAdd p.2 :=
   (rfl)
 
-/-- **Separable lower profiles.** Every proper profile `h` on a product `ι × κ` of countable index
-types dominates a profile `(i, k) ↦ f i + g k` with `f` and `g` proper. One choice is given by the
-halved row and column minima, `f i = (⨅ k, h (i, k)) / 2` and `g k = (⨅ i, h (i, k)) / 2`; when
-`ι` or `κ` is empty the inequality is vacuous. -/
+/-- *Separable lower profiles.* Every proper profile {lean}`h` on a product $`\iota \times \kappa`
+of countable index types dominates a profile $`(i, k) \mapsto f i + g k` with $`f` and $`g` proper.
+One choice is given by the halved row and column minima, $`f(i) = \left(\inf_k h(i, k)\right) / 2`
+and $`g(k) = \left(\inf_i h(i, k)\right) / 2`; when {lean}`ι` or {lean}`κ` is empty the inequality
+is vacuous. -/
 theorem exists_prodAdd_le [Countable ι] [Countable κ] (h : ProperProfile (ι × κ)) :
     ∃ (f : ProperProfile ι) (g : ProperProfile κ), f.prodAdd g ≤ h := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -238,8 +250,10 @@ theorem exists_prodAdd_le [Countable ι] [Countable κ] (h : ProperProfile (ι �
   simp only [prodAdd_apply, coe_mk, Function.comp_apply, Prod.swap_prod_mk]
   omega
 
-/-- The functor `(f, g) ↦ f.prodAdd g` from pairs of profiles on `ι` and `κ` to profiles on
-`ι × κ`, between the profile categories, whose arrows go from larger to smaller profiles. -/
+/-- The functor
+{forward_lean (ns := TauCeti.ProperProfile)}`fun ((f, g) : ProperProfile ι × ProperProfile κ) ↦ f.prodAdd g`
+from pairs of profiles on {lean}`ι` and {lean}`κ` to profiles on $`\iota \times \kappa`, between the
+profile categories, whose arrows go from larger to smaller profiles. -/
 def prodAddFunctor (ι κ : Type*) :
     (ProperProfile ι × ProperProfile κ)ᵒᵈ ⥤ (ProperProfile (ι × κ))ᵒᵈ :=
   (OrderHom.dual (prodAddOrderHom ι κ)).monotone.functor
@@ -250,9 +264,10 @@ theorem prodAddFunctor_obj (p : (ProperProfile ι × ProperProfile κ)ᵒᵈ) :
       OrderDual.toDual ((OrderDual.ofDual p).1.prodAdd (OrderDual.ofDual p).2) :=
   (rfl)
 
-/-- **Finality of separable profiles.** For countable `ι` and `κ`, the functor
-`(f, g) ↦ f.prodAdd g` is final: colimits over proper profiles on `ι × κ` may be computed over
-pairs of proper profiles on `ι` and on `κ`. -/
+/-- *Finality of separable profiles.* For countable {lean}`ι` and {lean}`κ`, the functor
+{forward_lean (ns := TauCeti.ProperProfile)}`fun ((f, g) : ProperProfile ι × ProperProfile κ) ↦ f.prodAdd g`
+is final: colimits over proper profiles on $`\iota \times \kappa` may be computed over pairs of
+proper profiles on {lean}`ι` and on {lean}`κ`. -/
 instance final_prodAddFunctor [Countable ι] [Countable κ] : (prodAddFunctor ι κ).Final :=
   (Monotone.final_functor_iff _).2 fun h ↦
     let ⟨f, g, hfg⟩ := exists_prodAdd_le (OrderDual.ofDual h)

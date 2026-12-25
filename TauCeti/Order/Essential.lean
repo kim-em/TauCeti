@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.Atoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential elements of a lattice
@@ -13,18 +16,22 @@ public import Mathlib.Order.Atoms
 An element is essential if every element whose meet with it is the bottom is already the bottom.
 In a subobject lattice this describes the images of essential monomorphisms. The definition and
 the lattice results generalize the essential submodule API, and are order-dual to
-`TauCeti.Order.Superfluous`.
+{module -checked}`TauCeti.Order.Superfluous`.
 
 ## Main results
 
-* `TauCeti.isEssential_iff` and `TauCeti.isEssential_iff_forall_inf_ne_bot`: essentiality, in the
-  form `a ⊓ b = ⊥ → b = ⊥` and in the nonzero-meet form `b ≠ ⊥ → a ⊓ b ≠ ⊥`.
-* `TauCeti.isEssential_top`, `TauCeti.IsEssential.mono`, `TauCeti.isEssential_inf_iff`: the
-  essential elements are closed upwards and under binary meets, and contain `⊤`.
-* `TauCeti.isEssential_bot_iff`: `⊥` is essential exactly in a subsingleton order.
-* `TauCeti.IsEssential.atom_le` and `TauCeti.isEssential_iff_forall_atom_le`: an essential element
-  lies above every atom, and in an atomic lattice that property characterizes essentiality.
-* `OrderIso.isEssential_iff`: an order isomorphism preserves and reflects essential elements.
+* {forward}`TauCeti.isEssential_iff` and {forward}`TauCeti.isEssential_iff_forall_inf_ne_bot`:
+  essentiality, in the form $`a \sqcap b = \bot \to b = \bot` and in the nonzero-meet form
+  $`b \ne \bot \to a \sqcap b \ne \bot`.
+* {forward}`TauCeti.isEssential_top`, {forward}`TauCeti.IsEssential.mono`,
+  {forward}`TauCeti.isEssential_inf_iff`: the essential elements are closed upwards and under binary
+  meets, and contain $`\top`.
+* {forward}`TauCeti.isEssential_bot_iff`: $`\bot` is essential exactly in a subsingleton order.
+* {forward}`TauCeti.IsEssential.atom_le` and {forward}`TauCeti.isEssential_iff_forall_atom_le`: an
+  essential element lies above every atom, and in an atomic lattice that property characterizes
+  essentiality.
+* {forward}`OrderIso.isEssential_iff`: an order isomorphism preserves and reflects essential
+  elements.
 -/
 
 public section
@@ -33,13 +40,13 @@ namespace TauCeti
 
 variable {α : Type*} [SemilatticeInf α] [OrderBot α]
 
-/-- An element `a` is **essential** (or *large*) when it meets every nonzero element: every element
-`b` with `a ⊓ b = ⊥` is itself `⊥`. -/
+/-- An element {lean}`a` is *essential* (or _large_) when it meets every nonzero element: every
+element $`b` with $`a \sqcap b = \bot` is itself $`\bot`. -/
 def IsEssential (a : α) : Prop :=
   ∀ b : α, a ⊓ b = ⊥ → b = ⊥
 
-/-- Essentiality, restated. The body of `TauCeti.IsEssential` is not exposed outside this module,
-so this is the interface through which essentiality is both proved and used. -/
+/-- Essentiality, restated. The body of {name}`TauCeti.IsEssential` is not exposed outside this
+module, so this is the interface through which essentiality is both proved and used. -/
 theorem isEssential_iff {a : α} : IsEssential a ↔ ∀ b : α, a ⊓ b = ⊥ → b = ⊥ :=
   (Iff.rfl)
 

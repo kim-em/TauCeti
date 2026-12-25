@@ -13,45 +13,50 @@ import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Probability.Distributions.Semicircle.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semicircle law is the Gaussian equilibrium measure
 
-For the quadratic potential `V x = x ^ 2 / 2` of the Gaussian beta gas, the weighted logarithmic
-energy `E_V(μ) = ∫ V dμ - ∫∫ log |x - y| dμ dμ` of the standard semicircle law is
-`1 / 2 + 1 / 4 = 3 / 4`: the second moment of the law is `1`, and its double logarithmic
-integral is `-1 / 4` (`TauCeti.Probability.integral_log_abs_sub_prod_semicircleReal_zero_one`).
+For the quadratic potential $`V x = x^2 / 2` of the Gaussian beta gas, the weighted logarithmic
+energy $`E_V(\mu) = \int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu` of the standard semicircle
+law is $`1 / 2 + 1 / 4 = 3 / 4`: the second moment of the law is $`1`, and its double logarithmic
+integral is $`-1 / 4`
+({name}`TauCeti.Probability.integral_log_abs_sub_prod_semicircleReal_zero_one`).
 
-The semicircle law is the unique minimizer of this energy (AGZ Lemma 2.6.2 and §2.6.2), so `3 / 4`
-is the constant subtracted in the rate function of the large deviation principle for the
-empirical spectral measures of the Gaussian ensembles. The proof compares a measure `μ` of finite
-energy with the semicircle law `σ`. Finite energy forces a finite second moment, no atoms and an
-integrable pair logarithm, and the bounded density of `σ` makes `log |x - y|` integrable against
-`σ ⊗ μ`. The effective potential of `σ` satisfies `x ^ 2 / 2 - 2 ∫ log |x - y| dσ(y) ≥ 1`
-(`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_le`), so
-`∫ V dμ ≥ 2 ∫∫ log |x - y| dσ dμ + 1`. Conditional strict positive definiteness of the logarithmic
-kernel (`MeasureTheory.integral_log_abs_sub_add_le` and
-`MeasureTheory.integral_log_abs_sub_add_eq_iff`) then gives `E_V(μ) ≥ 3 / 4`, with equality only
-for `μ = σ`.
+The semicircle law is the unique minimizer of this energy (AGZ Lemma 2.6.2 and §2.6.2), so $`3 / 4`
+is the constant subtracted in the rate function of the large deviation principle for the empirical
+spectral measures of the Gaussian ensembles. The proof compares a measure $`\mu` of finite energy
+with the semicircle law $`\sigma`. Finite energy forces a finite second moment, no atoms and an
+integrable pair logarithm, and the bounded density of $`\sigma` makes $`\log |x - y|` integrable
+against $`\sigma \otimes \mu`. The effective potential of $`\sigma` satisfies
+$`x^2 / 2 - 2 \int \log |x - y| \, d\sigma(y) \ge 1`
+({name}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_le`), so
+$`\int V \, d\mu \ge 2 \iint \log |x - y| \, d\sigma \, d\mu + 1`. Conditional strict positive
+definiteness of the logarithmic kernel ({name}`MeasureTheory.integral_log_abs_sub_add_le` and
+{name}`MeasureTheory.integral_log_abs_sub_add_eq_iff`) then gives $`E_V(\mu) \ge 3 / 4`, with
+equality only for $`\mu = \sigma`.
 
 ## Main results
 
-* `TauCeti.Probability.logarithmicEnergy_semicircleReal_zero_one`: the weighted logarithmic
-  energy of the standard semicircle law for `V x = x ^ 2 / 2` is `3 / 4`.
-* `TauCeti.Probability.three_div_four_le_logarithmicEnergy_sq_div_two`: every probability measure
-  has energy at least `3 / 4`.
-* `TauCeti.Probability.logarithmicEnergy_sq_div_two_eq_three_div_four_iff` and
-  `TauCeti.Probability.isMinOn_logarithmicEnergy_sq_div_two_iff`: the semicircle law is the unique
-  minimizer.
-* `TauCeti.Probability.pos_apply_Ioi_of_isMinOn_logarithmicEnergy_sq_div_two`: for `x < 2`, the
-  minimizer charges `(x, ∞)`.
-* `TauCeti.Probability.iInf_logarithmicEnergy_sq_div_two` and
-  `TauCeti.Probability.logarithmicEnergyRate_sq_div_two`: the minimum energy is `3 / 4`, so the
-  centred rate is `E_V(μ) - 3 / 4`.
+* {forward}`TauCeti.Probability.logarithmicEnergy_semicircleReal_zero_one`: the weighted logarithmic
+  energy of the standard semicircle law for $`V x = x^2 / 2` is $`3 / 4`.
+* {forward}`TauCeti.Probability.three_div_four_le_logarithmicEnergy_sq_div_two`: every probability
+  measure has energy at least $`3 / 4`.
+* {forward}`TauCeti.Probability.logarithmicEnergy_sq_div_two_eq_three_div_four_iff` and
+  {forward}`TauCeti.Probability.isMinOn_logarithmicEnergy_sq_div_two_iff`: the semicircle law is the
+  unique minimizer.
+* {forward}`TauCeti.Probability.pos_apply_Ioi_of_isMinOn_logarithmicEnergy_sq_div_two`: for
+  $`x < 2`, the minimizer charges $`(x, \infty)`.
+* {forward}`TauCeti.Probability.iInf_logarithmicEnergy_sq_div_two` and
+  {forward}`TauCeti.Probability.logarithmicEnergyRate_sq_div_two`: the minimum energy is $`3 / 4`,
+  so the centred rate is $`E_V(\mu) - 3 / 4`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.6.1 and
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.6.1 and
   Lemma 2.6.2.
 -/
 
@@ -64,8 +69,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- **The logarithmic energy of the semicircle law.** For the quadratic potential `x ^ 2 / 2`
-the weighted logarithmic energy of the standard semicircle law is `3 / 4`. -/
+/-- *The logarithmic energy of the semicircle law.* For the quadratic potential $`x^2 / 2`
+the weighted logarithmic energy of the standard semicircle law is $`3 / 4`. -/
 theorem logarithmicEnergy_semicircleReal_zero_one :
     logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) (semicircleReal 0 1).toProbabilityMeasure =
       ((3 / 4 : ℝ) : EReal) := by
@@ -98,7 +103,7 @@ theorem integrable_sq_of_logarithmicEnergy_sq_div_two_ne_top {μ : ProbabilityMe
   nlinarith [sq_abs x, sq_nonneg (|x| - 4)]
 
 /-- The comparison with the semicircle law: a measure of finite energy has real energy at least
-`3 / 4`, and equality forces it to be the semicircle law. -/
+$`3 / 4`, and equality forces it to be the semicircle law. -/
 private theorem exists_logarithmicEnergy_sq_div_two_eq {μ : ProbabilityMeasure ℝ}
     (hμ : logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ ≠ ⊤) :
     ∃ r : ℝ, logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ = r ∧ 3 / 4 ≤ r ∧
@@ -149,8 +154,8 @@ private theorem exists_logarithmicEnergy_sq_div_two_eq {μ : ProbabilityMeasure 
     rw [integral_div] at h
     linarith
 
-/-- **The minimal Gaussian logarithmic energy.** For the quadratic potential `x ^ 2 / 2`, every
-probability measure on `ℝ` has weighted logarithmic energy at least `3 / 4`. -/
+/-- *The minimal Gaussian logarithmic energy.* For the quadratic potential $`x^2 / 2`, every
+probability measure on $`\mathbb{R}` has weighted logarithmic energy at least $`3 / 4`. -/
 theorem three_div_four_le_logarithmicEnergy_sq_div_two (μ : ProbabilityMeasure ℝ) :
     ((3 / 4 : ℝ) : EReal) ≤ logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ := by
   by_cases hμ : logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ = ⊤
@@ -160,9 +165,9 @@ theorem three_div_four_le_logarithmicEnergy_sq_div_two (μ : ProbabilityMeasure 
   rw [hr]
   exact EReal.coe_le_coe_iff.mpr h
 
-/-- **Uniqueness of the Gaussian equilibrium measure.** For the quadratic potential `x ^ 2 / 2`,
+/-- *Uniqueness of the Gaussian equilibrium measure.* For the quadratic potential $`x^2 / 2`,
 the standard semicircle law is the only probability measure of weighted logarithmic energy
-`3 / 4`. -/
+$`3 / 4`. -/
 theorem logarithmicEnergy_sq_div_two_eq_three_div_four_iff {μ : ProbabilityMeasure ℝ} :
     logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ = ((3 / 4 : ℝ) : EReal) ↔
       μ = (semicircleReal 0 1).toProbabilityMeasure := by
@@ -172,8 +177,8 @@ theorem logarithmicEnergy_sq_div_two_eq_three_div_four_iff {μ : ProbabilityMeas
   rw [Measure.coe_toProbabilityMeasure]
   exact heq (EReal.coe_injective (hr.symm.trans h))
 
-/-- **The semicircle law is the unique Gaussian equilibrium measure.** For the quadratic
-potential `x ^ 2 / 2`, a probability measure minimizes the weighted logarithmic energy exactly
+/-- *The semicircle law is the unique Gaussian equilibrium measure.* For the quadratic
+potential $`x^2 / 2`, a probability measure minimizes the weighted logarithmic energy exactly
 when it is the standard semicircle law. -/
 theorem isMinOn_logarithmicEnergy_sq_div_two_iff {μ : ProbabilityMeasure ℝ} :
     IsMinOn (logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2)) univ μ ↔
@@ -187,8 +192,9 @@ theorem isMinOn_logarithmicEnergy_sq_div_two_iff {μ : ProbabilityMeasure ℝ} :
     rw [mem_ofPred_eq, logarithmicEnergy_semicircleReal_zero_one]
     exact three_div_four_le_logarithmicEnergy_sq_div_two ν
 
-/-- For `x < 2`, every minimizer of the weighted logarithmic energy for the quadratic potential
-`x ^ 2 / 2` charges `(x, ∞)`: it is the standard semicircle law, whose support contains `2`. -/
+/-- For $`x < 2`, every minimizer of the weighted logarithmic energy for the quadratic potential
+$`x^2 / 2` charges $`(x, \infty)`: it is the standard semicircle law, whose support contains $`2`.
+-/
 theorem pos_apply_Ioi_of_isMinOn_logarithmicEnergy_sq_div_two {x : ℝ} (hx : x < 2)
     (μ : ProbabilityMeasure ℝ) (hμ : IsMinOn (logarithmicEnergy fun x : ℝ ↦ x ^ 2 / 2) univ μ) :
     0 < (μ : Measure ℝ) (Ioi x) := by
@@ -197,15 +203,15 @@ theorem pos_apply_Ioi_of_isMinOn_logarithmicEnergy_sq_div_two {x : ℝ} (hx : x 
   rw [support_semicircleReal]
   norm_num
 
-/-- For the quadratic potential `x ^ 2 / 2`, the minimum of the weighted logarithmic energy over
-probability measures on `ℝ` is `3 / 4`. -/
+/-- For the quadratic potential $`x^2 / 2`, the minimum of the weighted logarithmic energy over
+probability measures on $`\mathbb{R}` is $`3 / 4`. -/
 theorem iInf_logarithmicEnergy_sq_div_two :
     ⨅ μ, logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ = ((3 / 4 : ℝ) : EReal) :=
   le_antisymm (logarithmicEnergy_semicircleReal_zero_one ▸ iInf_le _ _)
     (le_iInf three_div_four_le_logarithmicEnergy_sq_div_two)
 
-/-- For the quadratic potential `x ^ 2 / 2`, the centred energy rate is `E_V(μ) - 3 / 4`, the
-rate of the Gaussian-ensemble spectral large deviation principle before the factor `β / 2`. -/
+/-- For the quadratic potential $`x^2 / 2`, the centred energy rate is $`E_V(\mu) - 3 / 4`, the
+rate of the Gaussian-ensemble spectral large deviation principle before the factor $`\beta / 2`. -/
 theorem logarithmicEnergyRate_sq_div_two (μ : ProbabilityMeasure ℝ) :
     logarithmicEnergyRate (fun x : ℝ ↦ x ^ 2 / 2) μ =
       (logarithmicEnergy (fun x : ℝ ↦ x ^ 2 / 2) μ - ((3 / 4 : ℝ) : EReal)).toENNReal := by

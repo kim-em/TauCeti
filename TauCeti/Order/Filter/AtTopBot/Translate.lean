@@ -9,20 +9,24 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Filter.AtTopBot.Defs
 
 import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translates of finite sets eventually leave every finite set
 
-Translating a finite set `J` of natural numbers or integers by `n` moves it off any given finite
-set `I` once `n` is large: every element of `I` and of `J` has absolute value at most some bound
-`M`, and a translate by more than `2 M` lies above all of `I`. These are the escape conditions
+Translating a finite set $`J` of natural numbers or integers by $`n` moves it off any given finite
+set $`I` once $`n` is large: every element of $`I` and of $`J` has absolute value at most some bound
+$`M`, and a translate by more than $`2M` lies above all of $`I`. These are the escape conditions
 behind mixing of the one- and two-sided Bernoulli shifts.
 
 ## Main results
 
-* `TauCeti.eventually_forall_add_notMem_nat`: for finite `I, J ⊆ ℕ`, eventually `J + n` misses `I`.
-* `TauCeti.eventually_forall_add_notMem_int`: for finite `I, J ⊆ ℤ`, eventually `n + J` misses
-  `I`.
+* {forward}`TauCeti.eventually_forall_add_notMem_nat`: for finite $`I, J \subseteq \mathbb{N}`,
+  eventually $`J + n` misses $`I`.
+* {forward}`TauCeti.eventually_forall_add_notMem_int`: for finite $`I, J \subseteq \mathbb{Z}`,
+  eventually $`n + J` misses $`I`.
 -/
 
 public section
@@ -31,7 +35,7 @@ open Filter
 
 namespace TauCeti
 
-/-- Translation by `n` eventually moves every finite set of natural numbers off every finite
+/-- Translation by $`n` eventually moves every finite set of natural numbers off every finite
 set. -/
 theorem eventually_forall_add_notMem_nat (I J : Finset ℕ) :
     ∀ᶠ n in atTop, ∀ j ∈ J, j + n ∉ I := by
@@ -40,7 +44,7 @@ theorem eventually_forall_add_notMem_nat (I J : Finset ℕ) :
   simp only [id] at this
   omega
 
-/-- Translation by a natural number `n` eventually moves every finite set of integers off every
+/-- Translation by a natural number $`n` eventually moves every finite set of integers off every
 finite set. -/
 theorem eventually_forall_add_notMem_int (I J : Finset ℤ) :
     ∀ᶠ n : ℕ in atTop, ∀ j ∈ J, (n : ℤ) + j ∉ I := by

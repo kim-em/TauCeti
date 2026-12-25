@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Brownian quadratic sums on deterministic partitions
 
@@ -27,7 +29,7 @@ adding a continuous finite-variation process preserves the limit in probability.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.5 and §2.2.
 -/
 
@@ -94,8 +96,8 @@ theorem integral_sq_quadraticSum_sub (hB : IsPreBrownianReal B P) (ht : Monotone
   rw [← hB.integral_quadraticSum ht, ← variance_eq_integral
     (hB.memLp_quadraticSum t).aemeasurable, hB.variance_quadraticSum ht]
 
-/-- If every interval has length at most `δ`, the mean squared error is at most twice
-`δ` times the elapsed time. Thus one may take `δ` to be the mesh of the grid. -/
+/-- If every interval has length at most {lean}`δ`, the mean squared error is at most twice
+{lean}`δ` times the elapsed time. Thus one may take {lean}`δ` to be the mesh of the grid. -/
 theorem integral_sq_quadraticSum_sub_le (hB : IsPreBrownianReal B P) (ht : Monotone t)
     {δ : ℝ} (hmesh : ∀ i : Fin n, (t i.succ : ℝ) - t i.castSucc ≤ δ) :
     ∫ ω, (quadraticSum B t ω - ((t (Fin.last n) : ℝ) - t 0)) ^ 2 ∂P ≤

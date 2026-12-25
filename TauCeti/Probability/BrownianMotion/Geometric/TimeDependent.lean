@@ -10,53 +10,57 @@ public import TauCeti.Probability.BrownianMotion.Integral.Wiener
 import Mathlib.Probability.ConditionalExpectation
 import Mathlib.Probability.Independence.Integration
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric Brownian motion with time-dependent coefficients
 
-For a pre-Brownian motion `B`, an initial value `s`, and deterministic drift `μ` and
-volatility `σ` with `σ` square integrable on every finite horizon, the process
+For a pre-Brownian motion $`B`, an initial value $`s`, and deterministic drift $`\mu` and
+volatility $`\sigma` with $`\sigma` square integrable on every finite horizon, the process
 
-`S_t = s * exp (∫₀ᵗ (μ_u - σ_u² / 2) du + ∫₀ᵗ σ_u dB_u)`
+$`S_t = s \exp\left(\int_0^t (\mu_u - \sigma_u^2 / 2)\, du + \int_0^t \sigma_u\, dB_u\right)`
 
-(`ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion`) is the explicit
-solution of the linear stochastic differential equation `dS_t = μ_t S_t dt + σ_t S_t dB_t`.
-Here `∫₀ᵗ σ dB` is the deterministic Wiener integral, a Gaussian `L²` class; the process uses
-its chosen representative at each time. That `S` solves the differential equation requires
-Itô calculus and is not proved here. For constant coefficients `S` agrees almost surely with
-`TauCeti.Probability.geometricBrownianMotion` at every time.
+({forward}`ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion`) is the
+explicit solution of the linear stochastic differential equation
+$`dS_t = \mu_t S_t\, dt + \sigma_t S_t\, dB_t`. Here $`\int_0^t \sigma\, dB` is the deterministic
+Wiener integral, a Gaussian $`L^2` class; the process uses its chosen representative at each time.
+That $`S` solves the differential equation requires Itô calculus and is not proved here. For
+constant coefficients $`S` agrees almost surely with
+{name}`TauCeti.Probability.geometricBrownianMotion` at every time.
 
-For `s > 0`, `log S_t` is Gaussian with mean `log s + ∫₀ᵗ (μ - σ² / 2)` and variance
-`∫₀ᵗ σ²`, so `S_t` is log-normal. Every real absolute moment is
-`E|S_t|^q = |s|^q exp (q ∫₀ᵗ μ + q (q - 1) / 2 ∫₀ᵗ σ²)`, and it factors as
-`E|ξ|^q` times the same exponential when the initial value `ξ` is random and known at time
-zero. Relative to a filtration for which `B` is Brownian, the conditional expectation of
-`S_t` at an earlier time `u` is `exp (∫ᵤᵗ μ) S_u`; with `μ` equal to a deterministic short rate
-this is the martingale property of the discounted asset.
+For $`s > 0`, $`\log S_t` is Gaussian with mean $`\log s + \int_0^t (\mu - \sigma^2 / 2)` and
+variance $`\int_0^t \sigma^2`, so $`S_t` is log-normal. Every real absolute moment is
+$`E|S_t|^q = |s|^q \exp\left(q \int_0^t \mu + \frac{q (q - 1)}{2} \int_0^t \sigma^2\right)`, and it
+factors as $`E|\xi|^q` times the same exponential when the initial value $`\xi` is random and known
+at time zero. Relative to a filtration for which $`B` is Brownian, the conditional expectation of
+$`S_t` at an earlier time $`u` is $`\exp\left(\int_u^t \mu\right) S_u`; with $`\mu` equal to a
+deterministic short rate this is the martingale property of the discounted asset.
 
-No moment of the initial value, positivity of `σ` or regularity of `μ` beyond integrability
+No moment of the initial value, positivity of $`\sigma` or regularity of $`\mu` beyond integrability
 is assumed. Since the Wiener integral is defined up to null sets and no completeness of the
 filtration is assumed, adaptedness of the chosen representatives is not asserted.
 
 ## Main declarations
 
-* `ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion`: the process.
-* `ProbabilityTheory.IsPreBrownianReal.hasLaw_log_timeDependentGeometricBrownianMotion`:
-  the Gaussian law of `log S_t`.
-* `ProbabilityTheory.IsPreBrownianReal.integral_abs_rpow_timeDependentGeometricBrownianMotion`:
+* {forward}`ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion`: the process.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_log_timeDependentGeometricBrownianMotion`:
+  the Gaussian law of $`\log S_t`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_abs_rpow_timeDependentGeometricBrownianMotion`:
   the absolute moments of every real order.
-* `ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion_const_ae_eq`: agreement
-  with geometric Brownian motion for constant coefficients.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.condExp_timeDependentGeometricBrownianMotion`:
-  `E[S_t | ℱ_u] = exp (∫ᵤᵗ μ) S_u`.
-* `IsFilteredPreBrownianReal.integral_abs_rpow_timeDependentGeometricBrownianMotion_random_initial`:
+* {forward}`ProbabilityTheory.IsPreBrownianReal.timeDependentGeometricBrownianMotion_const_ae_eq`:
+  agreement with geometric Brownian motion for constant coefficients.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_timeDependentGeometricBrownianMotion`:
+  $`E[S_t \mid \mathcal{F}_u] = \exp\left(\int_u^t \mu\right) S_u`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.integral_abs_rpow_timeDependentGeometricBrownianMotion_random_initial)}`IsFilteredPreBrownianReal.integral_abs_rpow_timeDependentGeometricBrownianMotion_random_initial`:
   absolute moments for an initial value known at time zero.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §5.6, for linear stochastic differential equations.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.4, for generalized geometric Brownian motion and Itô integrals of deterministic
   integrands.
 -/
@@ -72,7 +76,8 @@ namespace TauCeti.Probability
 
 variable {μ σ : ℝ≥0 → ℝ}
 
-/-- The drift integral `∫₀ᵀ (μ - σ² / 2)` splits as `∫₀ᵀ μ - (∫₀ᵀ σ²) / 2`. -/
+/-- The drift integral $`\int_0^T (\mu - \sigma^2 / 2)` splits as
+$`\int_0^T \mu - \left(\int_0^T \sigma^2\right) / 2`. -/
 private theorem integral_sub_sq_div_two {T : ℝ≥0} (hμ : Integrable μ (timeMeasure T))
     (hσ : MemLp σ 2 (timeMeasure T)) :
     ∫ u, (μ u - σ u ^ 2 / 2) ∂timeMeasure T =
@@ -88,16 +93,17 @@ open TauCeti.Probability
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
   {s : ℝ} {μ σ : ℝ≥0 → ℝ}
 
-/-- **Geometric Brownian motion with time-dependent coefficients.** For deterministic drift
-`μ` and volatility `σ`, square integrable on every horizon, this is
-`S_t = s * exp (∫₀ᵗ (μ_u - σ_u² / 2) du + ∫₀ᵗ σ_u dB_u)`, where `∫₀ᵗ σ dB` is the
-chosen representative of the Wiener integral of `σ` on `(0,t]`. The drift integral is a
-Bochner integral; results about its value assume that `μ` is integrable. -/
+/-- *Geometric Brownian motion with time-dependent coefficients.* For deterministic drift {lean}`μ`
+and volatility {lean}`σ`, square integrable on every horizon, this is
+$`S_t = s \exp\left(\int_0^t (\mu_u - \sigma_u^2 / 2)\, du + \int_0^t \sigma_u\, dB_u\right)`, where
+$`\int_0^t \sigma\, dB` is the chosen representative of the Wiener integral of {lean}`σ` on
+$`(0,t]`. The drift integral is a Bochner integral; results about its value assume that {lean}`μ` is
+integrable. -/
 def timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) (s : ℝ) (μ σ : ℝ≥0 → ℝ)
     (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) (ω : Ω) : ℝ :=
   s * exp ((∫ u, (μ u - σ u ^ 2 / 2) ∂timeMeasure t) + hB.wienerIntegral t ((hσ t).toLp σ) ω)
 
-/-- The defining formula of `timeDependentGeometricBrownianMotion`. -/
+/-- The defining formula of {name}`timeDependentGeometricBrownianMotion`. -/
 theorem timeDependentGeometricBrownianMotion_def (hB : IsPreBrownianReal B P) (s : ℝ)
     (μ σ : ℝ≥0 → ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) (ω : Ω) :
     hB.timeDependentGeometricBrownianMotion s μ σ hσ t ω =
@@ -174,8 +180,8 @@ theorem ae_timeDependentGeometricBrownianMotion_zero (hB : IsPreBrownianReal B P
   rw [timeDependentGeometricBrownianMotion_def, wienerIntegral_zero, hω]
   simp
 
-/-- From time `u` to time `t` the process is multiplied by the exponential of the increments
-of the drift integral and of the Wiener integral. -/
+/-- From time {lean}`u` to time {lean}`t` the process is multiplied by the exponential of the
+increments of the drift integral and of the Wiener integral. -/
 theorem timeDependentGeometricBrownianMotion_eq_mul (hB : IsPreBrownianReal B P) (s : ℝ)
     (μ σ : ℝ≥0 → ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (u t : ℝ≥0) (ω : Ω) :
     hB.timeDependentGeometricBrownianMotion s μ σ hσ t ω =
@@ -197,7 +203,7 @@ theorem rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) (
   rw [timeDependentGeometricBrownianMotion_def, mul_comm s,
     Real.mul_rpow_of_nonneg_left (exp_pos _).le, ← exp_mul, mul_comm _ q, mul_add, mul_comm]
 
-/-- An absolute power of the process is `|s| ^ q` times an exponential of an affine function
+/-- An absolute power of the process is $`|s|^q` times an exponential of an affine function
 of the Wiener integral. This holds for every initial value and every real exponent. -/
 theorem abs_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) (s q : ℝ)
     (μ σ : ℝ≥0 → ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) (ω : Ω) :
@@ -206,8 +212,8 @@ theorem abs_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B 
         q * hB.wienerIntegral t ((hσ t).toLp σ) ω) := by
   rw [abs_timeDependentGeometricBrownianMotion, rpow_timeDependentGeometricBrownianMotion]
 
-/-- **The Gaussian law of the logarithm.** For `s > 0`, `log S_t` is Gaussian with mean
-`log s + ∫₀ᵗ (μ - σ² / 2)` and variance `∫₀ᵗ σ²`. -/
+/-- *The Gaussian law of the logarithm.* For $`s > 0`, $`\log S_t` is Gaussian with mean
+$`\log s + \int_0^t (\mu - \sigma^2 / 2)` and variance $`\int_0^t \sigma^2`. -/
 theorem hasLaw_log_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P)
     (hs : 0 < s) (μ σ : ℝ≥0 → ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) :
     HasLaw (fun ω ↦ log (hB.timeDependentGeometricBrownianMotion s μ σ hσ t ω))
@@ -224,8 +230,9 @@ theorem hasLaw_log_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal 
   refine (HasLaw.comp ⟨by fun_prop, ?_⟩ (hB.hasLaw_wienerIntegral_toLp (hσ t)))
   rw [gaussianReal_map_add_const, zero_add]
 
-/-- **The law of geometric Brownian motion with time-dependent coefficients.** For `s > 0`,
-`S_t` is log-normal with log-mean `log s + ∫₀ᵗ (μ - σ² / 2)` and log-variance `∫₀ᵗ σ²`. -/
+/-- *The law of geometric Brownian motion with time-dependent coefficients.* For $`s > 0`, $`S_t` is
+log-normal with log-mean $`\log s + \int_0^t (\mu - \sigma^2 / 2)` and log-variance
+$`\int_0^t \sigma^2`. -/
 theorem hasLaw_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) (hs : 0 < s)
     (μ σ : ℝ≥0 → ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) :
     HasLaw (hB.timeDependentGeometricBrownianMotion s μ σ hσ t)
@@ -246,7 +253,7 @@ theorem integrable_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownian
   simp_rw [rpow_timeDependentGeometricBrownianMotion, exp_add]
   exact ((hB.integrable_exp_mul_wienerIntegral t ((hσ t).toLp σ) q).const_mul _).const_mul _
 
-/-- **Real moments of geometric Brownian motion with time-dependent coefficients.** The
+/-- *Real moments of geometric Brownian motion with time-dependent coefficients.* The
 formula holds for every real initial value and exponent, using real powers for signed values. -/
 theorem integral_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P)
     (s q : ℝ) {μ σ : ℝ≥0 → ℝ} (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {t : ℝ≥0}
@@ -265,9 +272,9 @@ theorem integrable_abs_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrow
   simpa only [abs_timeDependentGeometricBrownianMotion] using
     hB.integrable_rpow_timeDependentGeometricBrownianMotion |s| q μ σ hσ t
 
-/-- **The moments of geometric Brownian motion with time-dependent coefficients.** For every
-initial value and real exponent `q`,
-`E|S_t|^q = |s|^q exp (q ∫₀ᵗ μ + q (q - 1) / 2 ∫₀ᵗ σ²)`. -/
+/-- *The moments of geometric Brownian motion with time-dependent coefficients.* For every
+initial value and real exponent {lean}`q`,
+$`E|S_t|^q = |s|^q \exp\left(q \int_0^t \mu + \frac{q (q - 1)}{2} \int_0^t \sigma^2\right)`. -/
 theorem integral_abs_rpow_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P)
     (s q : ℝ) {μ σ : ℝ≥0 → ℝ} (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {t : ℝ≥0}
     (hμ : Integrable μ (timeMeasure t)) :
@@ -284,8 +291,8 @@ theorem integrable_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal 
   simpa only [rpow_one] using
     hB.integrable_rpow_timeDependentGeometricBrownianMotion s 1 μ σ hσ t
 
-/-- **The mean of geometric Brownian motion with time-dependent coefficients.**
-`E[S_t] = s exp (∫₀ᵗ μ)`. -/
+/-- *The mean of geometric Brownian motion with time-dependent coefficients.*
+$`E[S_t] = s \exp\left(\int_0^t \mu\right)`. -/
 theorem integral_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) (s : ℝ)
     {μ σ : ℝ≥0 → ℝ} (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {t : ℝ≥0}
     (hμ : Integrable μ (timeMeasure t)) :
@@ -306,9 +313,9 @@ theorem memLp_timeDependentGeometricBrownianMotion (hB : IsPreBrownianReal B P) 
     simpa only [Real.norm_eq_abs] using
       hB.integrable_abs_rpow_timeDependentGeometricBrownianMotion s p.toReal μ σ hσ t
 
-/-- **Constant coefficients.** With constant drift `μ` and volatility `σ`, the process agrees
-almost surely at each time with the geometric Brownian motion
-`s * exp ((μ - σ² / 2) t + σ B_t)`. -/
+/-- *Constant coefficients.* With constant drift {lean}`μ` and volatility {lean}`σ`, the process
+agrees almost surely at each time with the geometric Brownian motion
+$`s \cdot \exp((\mu - \sigma^2 / 2)(t) + \sigma(B_t))`. -/
 theorem timeDependentGeometricBrownianMotion_const_ae_eq (hB : IsPreBrownianReal B P) (s μ σ : ℝ)
     (t : ℝ≥0) (hσ : ∀ t, MemLp (fun _ : ℝ≥0 ↦ σ) 2 (timeMeasure t) :=
       fun _ ↦ memLp_const _) :
@@ -383,8 +390,8 @@ theorem indepFun_timeDependentGeometricBrownianMotion_of_measurable_zero
       (φ := fun x ↦ s * exp ((∫ u, (μ u - σ u ^ 2 / 2) ∂timeMeasure t) + x))
       (ψ := id) (by fun_prop) measurable_id
 
-/-- **Conditional real moments.** For `u ≤ t`, conditioning a real power of the process
-multiplies its value at `u` by the deterministic growth factor for that power. -/
+/-- *Conditional real moments.* For $`u \le t`, conditioning a real power of the process
+multiplies its value at {lean}`u` by the deterministic growth factor for that power. -/
 theorem condExp_rpow_timeDependentGeometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s q : ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {u t : ℝ≥0} (hut : u ≤ t)
     (hμ : Integrable μ (timeMeasure t)) :
@@ -441,10 +448,12 @@ theorem condExp_rpow_timeDependentGeometricBrownianMotion (hW : IsFilteredPreBro
         (measurable_const.mul (comap_measurable Φ)))).stronglyMeasurable hind] with ω h₁ h₂
   rw [h₁, Pi.mul_apply, h₂, hintY, mul_comm]
 
-/-- **Conditional expectation of geometric Brownian motion with time-dependent coefficients.**
-For a Brownian motion relative to `ℱ` and `u ≤ t`, `E[S_t | ℱ_u] = exp (∫ᵤᵗ μ) S_u`, with
-`∫ᵤᵗ μ = ∫₀ᵗ μ - ∫₀ᵘ μ`. For `μ` a deterministic short rate this says that the asset
-discounted by the money-market account is a martingale in conditional-expectation form. -/
+/-- *Conditional expectation of geometric Brownian motion with time-dependent coefficients.* For a
+Brownian motion relative to {lean}`ℱ` and $`u \le t`,
+$`E[S_t \mid \mathcal{F}_u] = \exp\left(\int_u^t \mu\right) S_u`, with
+$`\int_u^t \mu = \int_0^t \mu - \int_0^u \mu`. For {lean}`μ` a deterministic short rate this says
+that the asset discounted by the money-market account is a martingale in conditional-expectation
+form. -/
 theorem condExp_timeDependentGeometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s : ℝ) (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {u t : ℝ≥0} (hut : u ≤ t)
     (hμ : Integrable μ (timeMeasure t)) :
@@ -487,7 +496,7 @@ theorem integrable_abs_rpow_timeDependentGeometricBrownianMotion_random_initial
     using hW.integrable_rpow_timeDependentGeometricBrownianMotion_random_initial
       ((by fun_prop : Measurable fun x : ℝ ↦ |x|).comp hξ) q hσ t hint
 
-/-- Finite `Lᵖ` membership of a time-zero measurable initial value is preserved by the process. -/
+/-- Finite $`L^p` membership of a time-zero measurable initial value is preserved by the process. -/
 theorem memLp_timeDependentGeometricBrownianMotion_random_initial
     (hW : IsFilteredPreBrownianReal ℱ W P) {ξ : Ω → ℝ} (hξ : Measurable[ℱ 0] ξ)
     (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) (t : ℝ≥0) {p : ℝ≥0∞} (hp : p ≠ ⊤)
@@ -507,7 +516,7 @@ theorem memLp_timeDependentGeometricBrownianMotion_random_initial
       hξ p.toReal hσ t (by simpa only [Real.norm_eq_abs] using
         (integrable_norm_rpow_iff hξp.aestronglyMeasurable hp0 hp).mpr hξp)
 
-/-- **Real moments with a random initial value.** The deterministic growth factor multiplies
+/-- *Real moments with a random initial value.* The deterministic growth factor multiplies
 the real moment of the time-zero measurable initial value, for every real exponent. The Bochner
 convention makes both sides zero when the initial power is not integrable. -/
 theorem integral_rpow_timeDependentGeometricBrownianMotion_random_initial
@@ -527,10 +536,11 @@ theorem integral_rpow_timeDependentGeometricBrownianMotion_random_initial
     (hW.integrable_rpow_timeDependentGeometricBrownianMotion 1 q μ σ hσ t).aestronglyMeasurable,
     hW.integral_rpow_timeDependentGeometricBrownianMotion 1 q hσ hμ, one_rpow, one_mul]
 
-/-- **Moments with a random initial value.** For an initial value `ξ` known at time zero and
-every real `q`, `E|S_t|^q = E|ξ|^q exp (q ∫₀ᵗ μ + q (q - 1) / 2 ∫₀ᵗ σ²)`. No moment of `ξ`
-is assumed: both sides vanish when `|ξ|^q` is not integrable, by the convention of the
-Bochner integral. -/
+/-- *Moments with a random initial value.* For an initial value {lean}`ξ` known at time zero and
+every real {lean}`q`,
+$`E|S_t|^q = E|\xi|^q \exp\left(q \int_0^t \mu + \frac{q (q - 1)}{2} \int_0^t \sigma^2\right)`. No
+moment of {lean}`ξ` is assumed: both sides vanish when $`|\xi|^q` is not integrable, by the
+convention of the Bochner integral. -/
 theorem integral_abs_rpow_timeDependentGeometricBrownianMotion_random_initial
     (hW : IsFilteredPreBrownianReal ℱ W P) {ξ : Ω → ℝ} (hξ : Measurable[ℱ 0] ξ) (q : ℝ)
     (hσ : ∀ t, MemLp σ 2 (timeMeasure t)) {t : ℝ≥0} (hμ : Integrable μ (timeMeasure t)) :

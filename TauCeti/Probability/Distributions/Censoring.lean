@@ -9,14 +9,17 @@ public import Mathlib.Topology.Order.ProjIcc
 public import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import TauCeti.Probability.Moments.Basic
 public import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Censoring real probability laws
 
-Projecting a real random variable onto a closed interval replaces its lower and upper tails by
-atoms at the corresponding endpoints and leaves the variable unchanged in the interval's
-interior. This file describes that pushforward through Mathlib's `Set.projIcc`, together with the
-one-sided projections `Set.projIci` and `Set.projIic`: it gives their endpoint/interior
+Projecting a real random variable onto a closed interval replaces its lower and upper tails by atoms
+at the corresponding endpoints and leaves the variable unchanged in the interval's interior. This
+file describes that pushforward through Mathlib's {name}`Set.projIcc`, together with the one-sided
+projections {name}`Set.projIci` and {name}`Set.projIic`: it gives their endpoint/interior
 decompositions, singleton masses, atomlessness criteria, cumulative distribution functions, and
 quantile formulas.
 
@@ -27,27 +30,29 @@ the integrability needed on the unchanged tail.
 
 ## Main results
 
-* `MeasureTheory.Measure.map_coe_projIcc` and `MeasureTheory.Measure.map_coe_projIcc_self`
-  decompose the censored law on nondegenerate and degenerate closed intervals;
-* `MeasureTheory.Measure.map_coe_projIcc_singleton_left`,
-  `MeasureTheory.Measure.map_coe_projIcc_singleton_right`,
-  `MeasureTheory.Measure.map_coe_projIcc_singleton_ne_zero_iff`, and
-  `MeasureTheory.Measure.nullSingletonClass_map_coe_projIcc_iff` evaluate singleton masses and
-  characterize pointwise atoms and when the censored law has null singletons;
-* `MeasureTheory.Measure.cdf_map_coe_projIcc` and
-  `MeasureTheory.Measure.continuousAt_cdf_map_coe_projIcc_iff` compute its cumulative distribution
-  function and characterize its continuity points;
-* `MeasureTheory.Measure.quantile_map_coe_projIcc` says that censoring commutes with interior
-  quantiles;
-* `MeasureTheory.Measure.integral_pow_map_coe_projIcc` decomposes every natural moment;
-* `MeasureTheory.Measure.integrableExpSet_id_map_coe_projIcc` shows that the exponential-
-  integrability domain is all of `ℝ`;
-* `MeasureTheory.Measure.map_coe_projIci` and
-  `MeasureTheory.Measure.map_coe_projIic`, together with their singleton, cdf-continuity, and
-  `NullSingletonClass` characterizations, describe the two one-sided censored laws;
-* `MeasureTheory.Measure.integral_id_map_coe_projIci` and
-  `MeasureTheory.Measure.integral_id_map_coe_projIic`, with their second-moment counterparts,
-  compute the moments that remain integrable after one-sided censoring.
+* {forward}`MeasureTheory.Measure.map_coe_projIcc` and
+  {forward}`MeasureTheory.Measure.map_coe_projIcc_self` decompose the censored law on nondegenerate
+  and degenerate closed intervals;
+* {forward}`MeasureTheory.Measure.map_coe_projIcc_singleton_left`,
+  {forward}`MeasureTheory.Measure.map_coe_projIcc_singleton_right`,
+  {forward}`MeasureTheory.Measure.map_coe_projIcc_singleton_ne_zero_iff`, and
+  {forward}`MeasureTheory.Measure.nullSingletonClass_map_coe_projIcc_iff` evaluate singleton masses
+  and characterize pointwise atoms and when the censored law has null singletons;
+* {forward}`MeasureTheory.Measure.cdf_map_coe_projIcc` and
+  {forward}`MeasureTheory.Measure.continuousAt_cdf_map_coe_projIcc_iff` compute its cumulative
+  distribution function and characterize its continuity points;
+* {forward}`MeasureTheory.Measure.quantile_map_coe_projIcc` says that censoring commutes with
+  interior quantiles;
+* {forward}`MeasureTheory.Measure.integral_pow_map_coe_projIcc` decomposes every natural moment;
+* {forward}`MeasureTheory.Measure.integrableExpSet_id_map_coe_projIcc` shows that the exponential-
+  integrability domain is all of $`\mathbb{R}`;
+* {forward}`MeasureTheory.Measure.map_coe_projIci` and
+  {forward}`MeasureTheory.Measure.map_coe_projIic`, together with their singleton, cdf-continuity,
+  and {forward_lean (ns := MeasureTheory.Measure)}`NullSingletonClass` characterizations, describe
+  the two one-sided censored laws;
+* {forward}`MeasureTheory.Measure.integral_id_map_coe_projIci` and
+  {forward}`MeasureTheory.Measure.integral_id_map_coe_projIic`, with their second-moment
+  counterparts, compute the moments that remain integrable after one-sided censoring.
 -/
 
 public section
@@ -63,16 +68,16 @@ variable (μ : Measure ℝ)
 local notation "clip[" l ", " r "; " h "]" =>
   (fun x : ℝ ↦ (Set.projIcc l r h x : ℝ))
 
-/-- Projecting a measure onto the degenerate interval `[l, l]` collapses all of its mass onto a
-Dirac atom at `l`. -/
+/-- Projecting a measure onto the degenerate interval $`[l, l]` collapses all of its mass onto a
+Dirac atom at {lean}`l`. -/
 @[simp] theorem map_coe_projIcc_self (l : ℝ) :
     μ.map clip[l, l; le_rfl] = μ univ • Measure.dirac l := by
   have hconst : clip[l, l; le_rfl] = fun _ ↦ l :=
     funext fun x ↦ (Set.coe_projIcc l l le_rfl x).trans (max_eq_left (min_le_left l x))
   rw [hconst, Measure.map_const]
 
-/-- Projecting a measure onto `[l, r]` moves the lower and upper tails to atoms at the endpoints
-and leaves the restriction to `(l, r)` unchanged. -/
+/-- Projecting a measure onto $`[l, r]` moves the lower and upper tails to atoms at the endpoints
+and leaves the restriction to $`(l, r)` unchanged. -/
 theorem map_coe_projIcc {l r : ℝ} (hlr : l < r) :
     μ.map clip[l, r; hlr.le] =
       μ (Iic l) • Measure.dirac l + μ.restrict (Ioo l r) + μ (Ici r) • Measure.dirac r := by
@@ -114,23 +119,23 @@ theorem map_coe_projIcc {l r : ℝ} (hlr : l < r) :
     · simp [hrs]
 
 /-- At the left endpoint of a nondegenerate interval, the censored law has singleton mass equal to
-the lower-tail mass `μ (Iic l)`. -/
+the lower-tail mass {lean}`μ (Iic l)`. -/
 @[simp] theorem map_coe_projIcc_singleton_left {l r : ℝ} (hlr : l < r) :
     μ.map clip[l, r; hlr.le] {l} = μ (Iic l) := by
   simp [map_coe_projIcc μ hlr, hlr.ne']
 
 /-- At the right endpoint of a nondegenerate interval, the censored law has singleton mass equal
-to the upper-tail mass `μ (Ici r)`. -/
+to the upper-tail mass {lean}`μ (Ici r)`. -/
 @[simp] theorem map_coe_projIcc_singleton_right {l r : ℝ} (hlr : l < r) :
     μ.map clip[l, r; hlr.le] {r} = μ (Ici r) := by
   simp [map_coe_projIcc μ hlr, hlr.ne]
 
-/-- Strictly inside `[l, r]`, censoring preserves the singleton mass of `μ`. -/
+/-- Strictly inside $`[l, r]`, censoring preserves the singleton mass of {lean}`μ`. -/
 theorem map_coe_projIcc_singleton_of_mem_Ioo {l r x : ℝ} (hlr : l ≤ r) (hx : x ∈ Ioo l r) :
     μ.map clip[l, r; hlr] {x} = μ {x} := by
   simp [map_coe_projIcc μ (hx.1.trans hx.2), hx.1.ne, hx.2.ne', singleton_inter_of_mem hx]
 
-/-- Outside `[l, r]`, the censored law assigns zero mass to every singleton. -/
+/-- Outside $`[l, r]`, the censored law assigns zero mass to every singleton. -/
 theorem map_coe_projIcc_singleton_of_notMem_Icc {l r x : ℝ} (hlr : l ≤ r) (hx : x ∉ Icc l r) :
     μ.map clip[l, r; hlr] {x} = 0 := by
   rw [Measure.map_apply (by fun_prop) (measurableSet_singleton x)]
@@ -140,21 +145,21 @@ theorem map_coe_projIcc_singleton_of_notMem_Icc {l r x : ℝ} (hlr : l ≤ r) (h
   rw [hpre, measure_empty]
 
 /-- At the left endpoint of a nondegenerate interval, the real singleton mass of the censored law
-is `μ.real (Iic l)`. -/
+is {lean}`μ.real (Iic l)`. -/
 @[simp] theorem map_coe_projIcc_real_singleton_left {l r : ℝ} (hlr : l < r) :
     (μ.map clip[l, r; hlr.le]).real {l} = μ.real (Iic l) := by
   simp [Measure.real, map_coe_projIcc_singleton_left μ hlr]
 
 /-- At the right endpoint of a nondegenerate interval, the real singleton mass of the censored law
-is `μ.real (Ici r)`. -/
+is {lean}`μ.real (Ici r)`. -/
 @[simp] theorem map_coe_projIcc_real_singleton_right {l r : ℝ} (hlr : l < r) :
     (μ.map clip[l, r; hlr.le]).real {r} = μ.real (Ici r) := by
   simp [Measure.real, map_coe_projIcc_singleton_right μ hlr]
 
-/-- A singleton `{x}` has nonzero mass under the law of `μ` projected onto `[l, r]` if and only
-if `x = l` with `μ (Iic l) ≠ 0`, or `x ∈ Ioo l r` with `μ {x} ≠ 0`, or `x = r` with
-`μ (Ici r) ≠ 0`. This holds for every `l ≤ r`, including `l = r` where `(l, r)` is empty and
-`Iic l ∪ Ici l = univ`. -/
+/-- A singleton {lean}`({x} : Set ℝ)` has nonzero mass under the law of {lean}`μ` projected onto
+$`[l, r]` if and only if $`x = l` with {lean}`μ (Iic l) ≠ 0`, or {lean}`x ∈ Ioo l r` with
+{lean}`μ {x} ≠ 0`, or $`x = r` with {lean}`μ (Ici r) ≠ 0`. This holds for every $`l \le r`,
+including $`l = r` where $`(l, r)` is empty and {lean}`Iic l ∪ Ici l = univ`. -/
 theorem map_coe_projIcc_singleton_ne_zero_iff {l r : ℝ} (hlr : l ≤ r) (x : ℝ) :
     μ.map clip[l, r; hlr] {x} ≠ 0 ↔
       x = l ∧ μ (Iic l) ≠ 0 ∨ x ∈ Ioo l r ∧ μ {x} ≠ 0 ∨ x = r ∧ μ (Ici r) ≠ 0 := by
@@ -180,9 +185,9 @@ theorem map_coe_projIcc_singleton_ne_zero_iff {l r : ℝ} (hlr : l ≤ r) (x : �
           simp [map_coe_projIcc_singleton_of_notMem_Icc μ hlt.le hxI, hxl, hxr,
             mem_Ioo.not.mp hxIoo]
 
-/-- For a measure whose restriction to `(l, r)` has null singletons, `{x}` has nonzero mass after
-projecting onto `[l, r]` if and only if `x = l` with `μ (Iic l) ≠ 0` or `x = r` with
-`μ (Ici r) ≠ 0`. -/
+/-- For a measure whose restriction to $`(l, r)` has null singletons, {lean}`({x} : Set ℝ)` has
+nonzero mass after projecting onto $`[l, r]` if and only if $`x = l` with {lean}`μ (Iic l) ≠ 0` or
+$`x = r` with {lean}`μ (Ici r) ≠ 0`. -/
 theorem map_coe_projIcc_singleton_ne_zero_iff_of_nullSingletonClass {l r : ℝ} (hlr : l ≤ r)
     [NullSingletonClass (μ.restrict (Ioo l r))] (x : ℝ) :
     μ.map clip[l, r; hlr] {x} ≠ 0 ↔ x = l ∧ μ (Iic l) ≠ 0 ∨ x = r ∧ μ (Ici r) ≠ 0 := by
@@ -192,9 +197,10 @@ theorem map_coe_projIcc_singleton_ne_zero_iff_of_nullSingletonClass {l r : ℝ} 
     rwa [Measure.restrict_apply (measurableSet_singleton x), singleton_inter_of_mem hx] at h0
   rw [eq_false hIoo, false_or]
 
-/-- Projecting `μ` onto `[l, r]` produces a measure with null singletons if and only if both
-outer tails `Iic l` and `Ici r` are `μ`-null and `μ` has null singletons on `(l, r)`. This
-includes the degenerate case `l = r`, where `(l, r)` is empty and `Iic l ∪ Ici l = univ`. -/
+/-- Projecting {lean}`μ` onto $`[l, r]` produces a measure with null singletons if and only if both
+outer tails {lean}`Iic l` and {lean}`Ici r` are {lean}`μ`-null and {lean}`μ` has null singletons on
+$`(l, r)`. This includes the degenerate case $`l = r`, where $`(l, r)` is empty and
+{lean}`Iic l ∪ Ici l = univ`. -/
 theorem nullSingletonClass_map_coe_projIcc_iff {l r : ℝ} (hlr : l ≤ r) :
     NullSingletonClass (μ.map clip[l, r; hlr]) ↔
       μ (Iic l) = 0 ∧ NullSingletonClass (μ.restrict (Ioo l r)) ∧ μ (Ici r) = 0 := by
@@ -205,16 +211,17 @@ theorem nullSingletonClass_map_coe_projIcc_iff {l r : ℝ} (hlr : l ≤ r) :
   · rw [map_coe_projIcc μ hlt, nullSingletonClass_add_iff, nullSingletonClass_add_iff,
       nullSingletonClass_smul_dirac_iff, nullSingletonClass_smul_dirac_iff, and_assoc]
 
-/-- For a measure whose restriction to `(l, r)` has null singletons, projecting onto `[l, r]` yields
-a measure with null singletons if and only if both outer tails `Iic l` and `Ici r` are null. -/
+/-- For a measure whose restriction to $`(l, r)` has null singletons, projecting onto $`[l, r]`
+yields a measure with null singletons if and only if both outer tails {lean}`Iic l` and
+{lean}`Ici r` are null. -/
 theorem nullSingletonClass_map_coe_projIcc_iff_of_nullSingletonClass {l r : ℝ} (hlr : l ≤ r)
     [NullSingletonClass (μ.restrict (Ioo l r))] :
     NullSingletonClass (μ.map clip[l, r; hlr]) ↔ μ (Iic l) = 0 ∧ μ (Ici r) = 0 := by
   rw [nullSingletonClass_map_coe_projIcc_iff μ hlr]
   exact ⟨fun ⟨h1, _, h2⟩ ↦ ⟨h1, h2⟩, fun ⟨h1, h2⟩ ↦ ⟨h1, inferInstance, h2⟩⟩
 
-/-- The cdf of a law projected onto `[l, r]` is zero below `l`, agrees with the original cdf on
-`[l, r)`, and is one from `r` onwards. -/
+/-- The cdf of a law projected onto $`[l, r]` is zero below {lean}`l`, agrees with the original cdf
+on $`[l, r)`, and is one from {lean}`r` onwards. -/
 @[simp] theorem cdf_map_coe_projIcc [IsProbabilityMeasure μ] {l r : ℝ} (hlr : l ≤ r) (x : ℝ) :
     cdf (μ.map clip[l, r; hlr]) x =
       if x < l then 0 else if x < r then cdf μ x else 1 := by
@@ -243,9 +250,9 @@ theorem nullSingletonClass_map_coe_projIcc_iff_of_nullSingletonClass {l r : ℝ}
       rw [hpre, measure_univ]
       simp
 
-/-- The cdf of a probability law projected onto `[l, r]` is continuous at `x` if and only if
-the corresponding atom mass vanishes: `μ (Iic l) = 0` when `x = l`, `μ {x} = 0` when
-`x ∈ Ioo l r`, and `μ (Ici r) = 0` when `x = r`. -/
+/-- The cdf of a probability law projected onto $`[l, r]` is continuous at {lean}`x` if and only if
+the corresponding atom mass vanishes: {lean}`μ (Iic l) = 0` when $`x = l`, {lean}`μ {x} = 0` when
+{lean}`x ∈ Ioo l r`, and {lean}`μ (Ici r) = 0` when $`x = r`. -/
 theorem continuousAt_cdf_map_coe_projIcc_iff [IsProbabilityMeasure μ] {l r : ℝ} (hlr : l ≤ r)
     (x : ℝ) :
     ContinuousAt (cdf (μ.map clip[l, r; hlr])) x ↔
@@ -253,9 +260,9 @@ theorem continuousAt_cdf_map_coe_projIcc_iff [IsProbabilityMeasure μ] {l r : �
   rw [continuousAt_cdf_iff, ← not_ne_iff, map_coe_projIcc_singleton_ne_zero_iff μ hlr x]
   simp only [not_or, not_and, not_ne_iff]
 
-/-- For a probability law whose restriction to `(l, r)` has null singletons, the cdf after
-projecting onto `[l, r]` is continuous at `x` if and only if `μ (Iic l) = 0` when `x = l` and
-`μ (Ici r) = 0` when `x = r`. -/
+/-- For a probability law whose restriction to $`(l, r)` has null singletons, the cdf after
+projecting onto $`[l, r]` is continuous at {lean}`x` if and only if {lean}`μ (Iic l) = 0` when
+$`x = l` and {lean}`μ (Ici r) = 0` when $`x = r`. -/
 theorem continuousAt_cdf_map_coe_projIcc_iff_of_nullSingletonClass [IsProbabilityMeasure μ]
     {l r : ℝ} (hlr : l ≤ r) [NullSingletonClass (μ.restrict (Ioo l r))] (x : ℝ) :
     ContinuousAt (cdf (μ.map clip[l, r; hlr])) x ↔
@@ -264,7 +271,7 @@ theorem continuousAt_cdf_map_coe_projIcc_iff_of_nullSingletonClass [IsProbabilit
     map_coe_projIcc_singleton_ne_zero_iff_of_nullSingletonClass μ hlr x]
   simp only [not_or, not_and, not_ne_iff]
 
-/-- For an interior probability level, the quantile of a law projected onto `[l, r]` is the
+/-- For an interior probability level, the quantile of a law projected onto $`[l, r]` is the
 projection of the original quantile. -/
 @[simp] theorem quantile_map_coe_projIcc [IsProbabilityMeasure μ] {l r u : ℝ} (hlr : l ≤ r)
     (hu : u ∈ Ioo (0 : ℝ) 1) :
@@ -323,8 +330,8 @@ theorem integrable_exp_mul_id_map_coe_projIcc [IsFiniteMeasure μ] {l r t : ℝ}
 
 /-! ### Lower censoring -/
 
-/-- Projecting a measure onto `[l, ∞)` moves the lower tail to an atom at `l` and leaves the
-restriction to `(l, ∞)` unchanged. -/
+/-- Projecting a measure onto $`[l, \infty)` moves the lower tail to an atom at {lean}`l` and leaves
+the restriction to $`(l, \infty)` unchanged. -/
 theorem map_coe_projIci (l : ℝ) :
     μ.map (fun x : ℝ ↦ (Set.projIci l x : ℝ)) =
       μ (Iic l) • Measure.dirac l + μ.restrict (Ioi l) := by
@@ -347,31 +354,31 @@ theorem map_coe_projIci (l : ℝ) :
     · simp [hls]
   · exact hs.inter measurableSet_Ioi
 
-/-- At the lower cutoff `l`, lower censoring has singleton mass equal to the lower-tail mass
-`μ (Iic l)`. -/
+/-- At the lower cutoff {lean}`l`, lower censoring has singleton mass equal to the lower-tail mass
+{lean}`μ (Iic l)`. -/
 @[simp] theorem map_coe_projIci_singleton_self (l : ℝ) :
     μ.map (fun x : ℝ ↦ (Set.projIci l x : ℝ)) {l} = μ (Iic l) := by
   simp [map_coe_projIci μ l]
 
-/-- Strictly above `l`, lower censoring preserves the singleton mass of `μ`. -/
+/-- Strictly above {lean}`l`, lower censoring preserves the singleton mass of {lean}`μ`. -/
 theorem map_coe_projIci_singleton_of_mem_Ioi {l x : ℝ} (hx : x ∈ Ioi l) :
     μ.map (fun y : ℝ ↦ (Set.projIci l y : ℝ)) {x} = μ {x} := by
   simp [map_coe_projIci μ l, hx.ne, singleton_inter_of_mem hx]
 
-/-- Strictly below `l`, lower censoring assigns zero mass to every singleton. -/
+/-- Strictly below {lean}`l`, lower censoring assigns zero mass to every singleton. -/
 theorem map_coe_projIci_singleton_of_notMem_Ici {l x : ℝ} (hx : x ∉ Ici l) :
     μ.map (fun y : ℝ ↦ (Set.projIci l y : ℝ)) {x} = 0 := by
   have hxl := not_le.mp hx
   simp [map_coe_projIci μ l, hxl.ne', not_lt.mpr hxl.le]
 
-/-- At the lower cutoff `l`, the real singleton mass of the lower-censored law is
-`μ.real (Iic l)`. -/
+/-- At the lower cutoff {lean}`l`, the real singleton mass of the lower-censored law is
+{lean}`μ.real (Iic l)`. -/
 @[simp] theorem map_coe_projIci_real_singleton_self (l : ℝ) :
     (μ.map fun x : ℝ ↦ (Set.projIci l x : ℝ)).real {l} = μ.real (Iic l) := by
   simp [Measure.real, map_coe_projIci_singleton_self μ l]
 
-/-- A singleton `{x}` has nonzero mass under lower censoring at `l` if and only if `x = l` with
-`μ (Iic l) ≠ 0` or `x ∈ Ioi l` with `μ {x} ≠ 0`. -/
+/-- A singleton {lean}`({x} : Set ℝ)` has nonzero mass under lower censoring at {lean}`l` if and
+only if $`x = l` with {lean}`μ (Iic l) ≠ 0` or {lean}`x ∈ Ioi l` with {lean}`μ {x} ≠ 0`. -/
 theorem map_coe_projIci_singleton_ne_zero_iff (l x : ℝ) :
     μ.map (fun y : ℝ ↦ (Set.projIci l y : ℝ)) {x} ≠ 0 ↔
       x = l ∧ μ (Iic l) ≠ 0 ∨ x ∈ Ioi l ∧ μ {x} ≠ 0 := by
@@ -381,8 +388,9 @@ theorem map_coe_projIci_singleton_ne_zero_iff (l x : ℝ) :
   · simp [map_coe_projIci_singleton_self μ x]
   · simp [map_coe_projIci_singleton_of_mem_Ioi μ hlx, hlx.ne', mem_Ioi.mpr hlx]
 
-/-- For a measure whose restriction to `(l, ∞)` has null singletons, `{x}` has nonzero mass under
-lower censoring at `l` if and only if `x = l` and `μ (Iic l) ≠ 0`. -/
+/-- For a measure whose restriction to $`(l, \infty)` has null singletons, {lean}`({x} : Set ℝ)` has
+nonzero mass under lower censoring at {lean}`l` if and only if $`x = l` and {lean}`μ (Iic l) ≠ 0`.
+-/
 theorem map_coe_projIci_singleton_ne_zero_iff_of_nullSingletonClass (l : ℝ)
     [NullSingletonClass (μ.restrict (Ioi l))] (x : ℝ) :
     μ.map (fun y : ℝ ↦ (Set.projIci l y : ℝ)) {x} ≠ 0 ↔ x = l ∧ μ (Iic l) ≠ 0 := by
@@ -392,23 +400,24 @@ theorem map_coe_projIci_singleton_ne_zero_iff_of_nullSingletonClass (l : ℝ)
     rwa [Measure.restrict_apply (measurableSet_singleton x), singleton_inter_of_mem hx] at h0
   rw [eq_false hIoi, or_false]
 
-/-- Lower censoring at `l` produces a measure with null singletons if and only if the lower tail
-`Iic l` is `μ`-null and `μ` has null singletons on `(l, ∞)`. -/
+/-- Lower censoring at {lean}`l` produces a measure with null singletons if and only if the lower
+tail {lean}`Iic l` is {lean}`μ`-null and {lean}`μ` has null singletons on $`(l, \infty)`. -/
 theorem nullSingletonClass_map_coe_projIci_iff (l : ℝ) :
     NullSingletonClass (μ.map fun x : ℝ ↦ (Set.projIci l x : ℝ)) ↔
       μ (Iic l) = 0 ∧ NullSingletonClass (μ.restrict (Ioi l)) := by
   rw [map_coe_projIci μ l, nullSingletonClass_add_iff, nullSingletonClass_smul_dirac_iff]
 
-/-- For a measure whose restriction to `(l, ∞)` has null singletons, lower censoring at `l` yields
-a measure with null singletons if and only if the lower tail `Iic l` is null. -/
+/-- For a measure whose restriction to $`(l, \infty)` has null singletons, lower censoring at
+{lean}`l` yields a measure with null singletons if and only if the lower tail {lean}`Iic l` is null.
+-/
 theorem nullSingletonClass_map_coe_projIci_iff_of_nullSingletonClass (l : ℝ)
     [NullSingletonClass (μ.restrict (Ioi l))] :
     NullSingletonClass (μ.map fun x : ℝ ↦ (Set.projIci l x : ℝ)) ↔ μ (Iic l) = 0 := by
   rw [nullSingletonClass_map_coe_projIci_iff μ l]
   exact and_iff_left inferInstance
 
-/-- The cdf of a law projected onto `[l, ∞)` is zero below `l` and agrees with the original cdf
-from `l` onwards. -/
+/-- The cdf of a law projected onto $`[l, \infty)` is zero below {lean}`l` and agrees with the
+original cdf from {lean}`l` onwards. -/
 @[simp] theorem cdf_map_coe_projIci [IsProbabilityMeasure μ] (l x : ℝ) :
     cdf (μ.map fun y : ℝ ↦ (Set.projIci l y : ℝ)) x =
       if x < l then 0 else cdf μ x := by
@@ -428,16 +437,17 @@ from `l` onwards. -/
       exact max_le_iff.trans (and_iff_right (le_of_not_gt hxl))
     rw [hpre]
 
-/-- The cdf of a probability law lower-censored at `l` is continuous at `x` if and only if
-`μ (Iic l) = 0` when `x = l` and `μ {x} = 0` when `x ∈ Ioi l`. -/
+/-- The cdf of a probability law lower-censored at {lean}`l` is continuous at {lean}`x` if and only
+if {lean}`μ (Iic l) = 0` when $`x = l` and {lean}`μ {x} = 0` when {lean}`x ∈ Ioi l`. -/
 theorem continuousAt_cdf_map_coe_projIci_iff [IsProbabilityMeasure μ] (l x : ℝ) :
     ContinuousAt (cdf (μ.map fun y : ℝ ↦ (Set.projIci l y : ℝ))) x ↔
       (x = l → μ (Iic l) = 0) ∧ (x ∈ Ioi l → μ {x} = 0) := by
   rw [continuousAt_cdf_iff, ← not_ne_iff, map_coe_projIci_singleton_ne_zero_iff μ l x]
   simp only [not_or, not_and, not_ne_iff]
 
-/-- For a probability law whose restriction to `(l, ∞)` has null singletons, the cdf after lower
-censoring at `l` is continuous at `x` if and only if `μ (Iic l) = 0` when `x = l`. -/
+/-- For a probability law whose restriction to $`(l, \infty)` has null singletons, the cdf after
+lower censoring at {lean}`l` is continuous at {lean}`x` if and only if {lean}`μ (Iic l) = 0` when
+$`x = l`. -/
 theorem continuousAt_cdf_map_coe_projIci_iff_of_nullSingletonClass [IsProbabilityMeasure μ]
     (l : ℝ) [NullSingletonClass (μ.restrict (Ioi l))] (x : ℝ) :
     ContinuousAt (cdf (μ.map fun y : ℝ ↦ (Set.projIci l y : ℝ))) x ↔
@@ -493,8 +503,8 @@ theorem integral_sq_map_coe_projIci [IsFiniteMeasure μ] (l : ℝ)
 
 /-! ### Upper censoring -/
 
-/-- Projecting a measure onto `(-∞, r]` leaves the restriction to `(-∞, r)` unchanged and
-moves the upper tail to an atom at `r`. -/
+/-- Projecting a measure onto $`(-\infty, r]` leaves the restriction to $`(-\infty, r)` unchanged
+and moves the upper tail to an atom at {lean}`r`. -/
 theorem map_coe_projIic (r : ℝ) :
     μ.map (fun x : ℝ ↦ (Set.projIic r x : ℝ)) =
       μ.restrict (Iio r) + μ (Ici r) • Measure.dirac r := by
@@ -517,31 +527,31 @@ theorem map_coe_projIic (r : ℝ) :
     · simp [hrs]
   · by_cases hrs : r ∈ s <;> simp [hrs]
 
-/-- At the upper cutoff `r`, upper censoring has singleton mass equal to the upper-tail mass
-`μ (Ici r)`. -/
+/-- At the upper cutoff {lean}`r`, upper censoring has singleton mass equal to the upper-tail mass
+{lean}`μ (Ici r)`. -/
 @[simp] theorem map_coe_projIic_singleton_self (r : ℝ) :
     μ.map (fun x : ℝ ↦ (Set.projIic r x : ℝ)) {r} = μ (Ici r) := by
   simp [map_coe_projIic μ r]
 
-/-- Strictly below `r`, upper censoring preserves the singleton mass of `μ`. -/
+/-- Strictly below {lean}`r`, upper censoring preserves the singleton mass of {lean}`μ`. -/
 theorem map_coe_projIic_singleton_of_mem_Iio {r x : ℝ} (hx : x ∈ Iio r) :
     μ.map (fun y : ℝ ↦ (Set.projIic r y : ℝ)) {x} = μ {x} := by
   simp [map_coe_projIic μ r, hx.ne', singleton_inter_of_mem hx]
 
-/-- Strictly above `r`, upper censoring assigns zero mass to every singleton. -/
+/-- Strictly above {lean}`r`, upper censoring assigns zero mass to every singleton. -/
 theorem map_coe_projIic_singleton_of_notMem_Iic {r x : ℝ} (hx : x ∉ Iic r) :
     μ.map (fun y : ℝ ↦ (Set.projIic r y : ℝ)) {x} = 0 := by
   have hrx := not_le.mp hx
   simp [map_coe_projIic μ r, hrx.ne, not_lt.mpr hrx.le]
 
-/-- At the upper cutoff `r`, the real singleton mass of the upper-censored law is
-`μ.real (Ici r)`. -/
+/-- At the upper cutoff {lean}`r`, the real singleton mass of the upper-censored law is
+{lean}`μ.real (Ici r)`. -/
 @[simp] theorem map_coe_projIic_real_singleton_self (r : ℝ) :
     (μ.map fun x : ℝ ↦ (Set.projIic r x : ℝ)).real {r} = μ.real (Ici r) := by
   simp [Measure.real, map_coe_projIic_singleton_self μ r]
 
-/-- A singleton `{x}` has nonzero mass under upper censoring at `r` if and only if `x ∈ Iio r`
-with `μ {x} ≠ 0` or `x = r` with `μ (Ici r) ≠ 0`. -/
+/-- A singleton {lean}`({x} : Set ℝ)` has nonzero mass under upper censoring at {lean}`r` if and
+only if {lean}`x ∈ Iio r` with {lean}`μ {x} ≠ 0` or $`x = r` with {lean}`μ (Ici r) ≠ 0`. -/
 theorem map_coe_projIic_singleton_ne_zero_iff (r x : ℝ) :
     μ.map (fun y : ℝ ↦ (Set.projIic r y : ℝ)) {x} ≠ 0 ↔
       x ∈ Iio r ∧ μ {x} ≠ 0 ∨ x = r ∧ μ (Ici r) ≠ 0 := by
@@ -551,8 +561,9 @@ theorem map_coe_projIic_singleton_ne_zero_iff (r x : ℝ) :
   · simp [map_coe_projIic_singleton_of_notMem_Iic μ (not_le.mpr hrx), hrx.ne',
       not_lt.mpr hrx.le]
 
-/-- For a measure whose restriction to `(-∞, r)` has null singletons, `{x}` has nonzero mass under
-upper censoring at `r` if and only if `x = r` and `μ (Ici r) ≠ 0`. -/
+/-- For a measure whose restriction to $`(-\infty, r)` has null singletons, {lean}`({x} : Set ℝ)`
+has nonzero mass under upper censoring at {lean}`r` if and only if $`x = r` and
+{lean}`μ (Ici r) ≠ 0`. -/
 theorem map_coe_projIic_singleton_ne_zero_iff_of_nullSingletonClass (r : ℝ)
     [NullSingletonClass (μ.restrict (Iio r))] (x : ℝ) :
     μ.map (fun y : ℝ ↦ (Set.projIic r y : ℝ)) {x} ≠ 0 ↔ x = r ∧ μ (Ici r) ≠ 0 := by
@@ -562,23 +573,24 @@ theorem map_coe_projIic_singleton_ne_zero_iff_of_nullSingletonClass (r : ℝ)
     rwa [Measure.restrict_apply (measurableSet_singleton x), singleton_inter_of_mem hx] at h0
   rw [eq_false hIio, false_or]
 
-/-- Upper censoring at `r` produces a measure with null singletons if and only if `μ` has null
-singletons on `(-∞, r)` and the upper tail `Ici r` is `μ`-null. -/
+/-- Upper censoring at {lean}`r` produces a measure with null singletons if and only if {lean}`μ`
+has null singletons on $`(-\infty, r)` and the upper tail {lean}`Ici r` is {lean}`μ`-null. -/
 theorem nullSingletonClass_map_coe_projIic_iff (r : ℝ) :
     NullSingletonClass (μ.map fun x : ℝ ↦ (Set.projIic r x : ℝ)) ↔
       NullSingletonClass (μ.restrict (Iio r)) ∧ μ (Ici r) = 0 := by
   rw [map_coe_projIic μ r, nullSingletonClass_add_iff, nullSingletonClass_smul_dirac_iff]
 
-/-- For a measure whose restriction to `(-∞, r)` has null singletons, upper censoring at `r` yields
-a measure with null singletons if and only if the upper tail `Ici r` is null. -/
+/-- For a measure whose restriction to $`(-\infty, r)` has null singletons, upper censoring at
+{lean}`r` yields a measure with null singletons if and only if the upper tail {lean}`Ici r` is null.
+-/
 theorem nullSingletonClass_map_coe_projIic_iff_of_nullSingletonClass (r : ℝ)
     [NullSingletonClass (μ.restrict (Iio r))] :
     NullSingletonClass (μ.map fun x : ℝ ↦ (Set.projIic r x : ℝ)) ↔ μ (Ici r) = 0 := by
   rw [nullSingletonClass_map_coe_projIic_iff μ r]
   exact and_iff_right inferInstance
 
-/-- The cdf of a law projected onto `(-∞, r]` agrees with the original cdf below `r` and is one
-from `r` onwards. -/
+/-- The cdf of a law projected onto $`(-\infty, r]` agrees with the original cdf below {lean}`r` and
+is one from {lean}`r` onwards. -/
 @[simp] theorem cdf_map_coe_projIic [IsProbabilityMeasure μ] (r x : ℝ) :
     cdf (μ.map fun y : ℝ ↦ (Set.projIic r y : ℝ)) x =
       if x < r then cdf μ x else 1 := by
@@ -604,16 +616,17 @@ from `r` onwards. -/
     rw [hpre, measure_univ]
     simp
 
-/-- The cdf of a probability law upper-censored at `r` is continuous at `x` if and only if
-`μ {x} = 0` when `x ∈ Iio r` and `μ (Ici r) = 0` when `x = r`. -/
+/-- The cdf of a probability law upper-censored at {lean}`r` is continuous at {lean}`x` if and only
+if {lean}`μ {x} = 0` when {lean}`x ∈ Iio r` and {lean}`μ (Ici r) = 0` when $`x = r`. -/
 theorem continuousAt_cdf_map_coe_projIic_iff [IsProbabilityMeasure μ] (r x : ℝ) :
     ContinuousAt (cdf (μ.map fun y : ℝ ↦ (Set.projIic r y : ℝ))) x ↔
       (x ∈ Iio r → μ {x} = 0) ∧ (x = r → μ (Ici r) = 0) := by
   rw [continuousAt_cdf_iff, ← not_ne_iff, map_coe_projIic_singleton_ne_zero_iff μ r x]
   simp only [not_or, not_and, not_ne_iff]
 
-/-- For a probability law whose restriction to `(-∞, r)` has null singletons, the cdf after upper
-censoring at `r` is continuous at `x` if and only if `μ (Ici r) = 0` when `x = r`. -/
+/-- For a probability law whose restriction to $`(-\infty, r)` has null singletons, the cdf after
+upper censoring at {lean}`r` is continuous at {lean}`x` if and only if {lean}`μ (Ici r) = 0` when
+$`x = r`. -/
 theorem continuousAt_cdf_map_coe_projIic_iff_of_nullSingletonClass [IsProbabilityMeasure μ]
     (r : ℝ) [NullSingletonClass (μ.restrict (Iio r))] (x : ℝ) :
     ContinuousAt (cdf (μ.map fun y : ℝ ↦ (Set.projIic r y : ℝ))) x ↔

@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Order.LiminfLimsup
 
+set_option doc.verso true
+
 /-!
 # The lower limit of a pointwise maximum
 
-In a conditionally complete linear order the lower limit of a pointwise maximum
-`max (u i) (v i)` is at most `max (liminf u) (limsup v)`, under the usual boundedness side
-conditions, which hold automatically in a complete linear order. Mathlib's `limsup_max` computes
-the upper limit of a maximum exactly; for the lower limit only this mixed bound holds in general.
-Taking the maximum with a sequence whose upper limit is at most the lower limit of `u` therefore
-leaves that lower limit unchanged; this is how an exponentially negligible error is absorbed into
-a large deviation lower bound.
+In a conditionally complete linear order the lower limit of a pointwise maximum $`\max(u(i), v(i))`
+is at most $`\max(\liminf u, \limsup v)`, under the usual boundedness side conditions, which hold
+automatically in a complete linear order. Mathlib's {name}`limsup_max` computes the upper limit of a
+maximum exactly; for the lower limit only this mixed bound holds in general. Taking the maximum with
+a sequence whose upper limit is at most the lower limit of $`u` therefore leaves that lower limit
+unchanged; this is how an exponentially negligible error is absorbed into a large deviation lower
+bound.
 -/
 
 public section

@@ -9,41 +9,45 @@ public import TauCeti.Probability.Determinantal.Ensemble
 public import TauCeti.Analysis.OrthogonalPolynomials.ChristoffelDarboux
 public import Mathlib.LinearAlgebra.Vandermonde
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinantal ensembles of polynomials times a weight
 
 An orthogonal polynomial ensemble is the finite determinantal ensemble of functions
-`φᵢ(x) = pᵢ(x) g(x)`, `i < n`, where `pᵢ` is a polynomial of degree at most `i` and `g` is the
-square root of a weight. Since the coefficient of `xʲ` in `pᵢ` vanishes for `j > i`, the evaluation
-determinant reduces to a Vandermonde determinant
-(`Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`):
+$`\varphi_i(x) = p_i(x) g(x)`, $`i < n`, where $`p_i` is a polynomial of degree at most $`i` and
+$`g` is the square root of a weight. Since the coefficient of $`x^j` in $`p_i` vanishes for
+$`j > i`, the evaluation determinant reduces to a Vandermonde determinant
+({name}`Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`):
 
-`det [pᵢ(xⱼ) g(xⱼ)] = ∏ᵢ cᵢ ∏ⱼ g(xⱼ) ∏_{i<j} (xⱼ - xᵢ)`,
+$`\det [p_i(x_j) g(x_j)] = \prod_i c_i \prod_j g(x_j) \prod_{i<j} (x_j - x_i)`,
 
-where `cᵢ` is the coefficient of `xⁱ` in `pᵢ`. So the determinantal density
-`|det [φᵢ(xⱼ)]|² / n!` is `|∏ᵢ cᵢ|² ∏ⱼ |g(xⱼ)|² ∏_{i<j} |xᵢ - xⱼ|² / n!`: up to a constant, the
-weight `∏ⱼ |g(xⱼ)|²` times the squared Vandermonde determinant, the eigenvalue density of the
-classical unitary ensembles (Anderson–Guionnet–Zeitouni, Lemma 3.2.2 and its proof). The
-scalars are real or complex (`RCLike`), so particles on the line and in the plane are covered.
+where $`c_i` is the coefficient of $`x^i` in $`p_i`. So the determinantal density
+$`|\det [\varphi_i(x_j)]|^2 / n!` is
+$`|\prod_i c_i|^2 \prod_j |g(x_j)|^2 \prod_{i<j} |x_i - x_j|^2 / n!`: up to a constant, the weight
+$`\prod_j |g(x_j)|^2` times the squared Vandermonde determinant, the eigenvalue density of the
+classical unitary ensembles (Anderson–Guionnet–Zeitouni, Lemma 3.2.2 and its proof). The scalars are
+real or complex ({name}`RCLike`), so particles on the line and in the plane are covered.
 
-When the functions are normalized, `φᵢ(x) = pᵢ(x) g(x) / aᵢ`, the constant moves into the
-denominator, and when `aᵢ = √hᵢ` for the squared norms `hᵢ` of an orthogonal system `(pᵢ)` on the
-line, the finite-rank kernel `∑_{k ≤ n} φₖ(x) φₖ(y)` of the ensemble is the Christoffel–Darboux
-kernel of the `pₖ` between the weights `g(x)` and `g(y)`.
+When the functions are normalized, $`\varphi_i(x) = p_i(x) g(x) / a_i`, the constant moves into the
+denominator, and when $`a_i = \sqrt{h}_i` for the squared norms $`h_i` of an orthogonal system
+$`(p_i)` on the line, the finite-rank kernel $`\sum_{k \le n} \varphi_k(x) \varphi_k(y)` of the
+ensemble is the Christoffel–Darboux kernel of the $`p_k` between the weights $`g(x)` and $`g(y)`.
 
 ## Main results
 
-* `TauCeti.determinantalDensity_eval_mul`: the determinantal density of the functions
-  `pᵢ(x) g(x)`.
-* `TauCeti.determinantalDensity_of_eq_eval_mul_div`: the determinantal density of the functions
-  `pᵢ(x) g(x) / aᵢ`.
-* `TauCeti.finiteRankKernel_eq_mul_cdKernel`: the finite-rank kernel of the functions
-  `pₖ(x) g(x) / √hₖ` is `g(x) g(y)` times the Christoffel–Darboux kernel.
+* {forward}`TauCeti.determinantalDensity_eval_mul`: the determinantal density of the functions
+  $`p_i(x) g(x)`.
+* {forward}`TauCeti.determinantalDensity_of_eq_eval_mul_div`: the determinantal density of the
+  functions $`p_i(x) g(x) / a_i`.
+* {forward}`TauCeti.finiteRankKernel_eq_mul_cdKernel`: the finite-rank kernel of the functions
+  $`p_k(x) g(x) / \sqrt{h}_k` is $`g(x) g(y)` times the Christoffel–Darboux kernel.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §3.2.1, Lemma 3.2.2.
 -/
 
@@ -58,9 +62,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The determinantal density of polynomials times a weight**: if `pᵢ` has degree at most `i`,
-the density of the functions `pᵢ(x) g(x)` is `|∏ᵢ cᵢ|² ∏ⱼ |g(xⱼ)|² |det V(x)|² / n!`, where `cᵢ`
-is the coefficient of `xⁱ` in `pᵢ`. -/
+/-- *The determinantal density of polynomials times a weight*: if $`p_i` has degree at most $`i`,
+the density of the functions $`p_i(x) g(x)` is
+$`|\prod_i c_i|^2 \prod_j |g(x_j)|^2 |\det V(x)|^2 / n!`, where $`c_i` is the coefficient of $`x^i`
+in $`p_i`. -/
 theorem determinantalDensity_eval_mul {𝕜 : Type*} [RCLike 𝕜] (p : Fin n → 𝕜[X])
     (hp : ∀ i, (p i).natDegree ≤ i) (g : 𝕜 → 𝕜) (x : Fin n → 𝕜) :
     determinantalDensity (fun i y ↦ (p i).eval y * g y) x =
@@ -69,10 +74,10 @@ theorem determinantalDensity_eval_mul {𝕜 : Type*} [RCLike 𝕜] (p : Fin n �
     Fintype.card_fin, norm_mul, norm_mul, norm_prod _ fun j ↦ g (x j), mul_pow, mul_pow,
     Finset.prod_pow]
 
-/-- **The determinantal density of normalized polynomials times a weight**: if `pᵢ` has degree at
-most `i` and `fᵢ(y) = pᵢ(y) g(y) / aᵢ`, the density of the `fᵢ` is
-`∏ⱼ |g(xⱼ)|² |det V(x)|² / (n! ∏ᵢ |aᵢ|² / |cᵢ|²)`, where `cᵢ` is the coefficient of `xⁱ` in
-`pᵢ`. -/
+/-- *The determinantal density of normalized polynomials times a weight*: if $`p_i` has degree at
+most $`i` and $`f_i(y) = p_i(y) g(y) / a_i`, the density of the $`f_i` is
+$`\prod_j |g(x_j)|^2 |\det V(x)|^2 / (n! \prod_i |a_i|^2 / |c_i|^2)`, where $`c_i` is the
+coefficient of $`x^i` in $`p_i`. -/
 theorem determinantalDensity_of_eq_eval_mul_div {𝕜 : Type*} [RCLike 𝕜] {p : Fin n → 𝕜[X]}
     (hp : ∀ i, (p i).natDegree ≤ i) {g : 𝕜 → 𝕜} {a : Fin n → 𝕜} {f : Fin n → 𝕜 → 𝕜}
     (hf : ∀ i y, f i y = (p i).eval y * g y / a i) (x : Fin n → 𝕜) :
@@ -92,10 +97,10 @@ theorem determinantalDensity_of_eq_eval_mul_div {𝕜 : Type*} [RCLike 𝕜] {p 
   rw [hf', determinantalDensity_eval_mul _ (fun i ↦ (natDegree_C_mul_le _ _).trans (hp i)), hc]
   ring
 
-/-- **The kernel of normalized orthogonal polynomials times a weight**: if
-`fₖ(z) = pₖ(z) g(z) / √hₖ` for `k ≤ n`, where `hₖ` is the squared norm of `pₖ` for `μ`, then
-`∑_{k ≤ n} fₖ(x) fₖ(y) = g(x) g(y) Kₙ(x, y)` for the Christoffel–Darboux kernel `Kₙ` of the
-`pₖ`. -/
+/-- *The kernel of normalized orthogonal polynomials times a weight*: if
+$`f_k(z) = p_k(z) g(z) / \sqrt{h}_k` for $`k \le n`, where $`h_k` is the squared norm of $`p_k` for
+{lean}`μ`, then $`\sum_{k \le n} f_k(x) f_k(y) = g(x) g(y) K_n(x, y)` for the Christoffel–Darboux
+kernel $`K_n` of the $`p_k`. -/
 theorem finiteRankKernel_eq_mul_cdKernel {μ : Measure ℝ} {p : ℕ → ℝ[X]} {g : ℝ → ℝ}
     {f : Fin (n + 1) → ℝ → ℝ}
     (hf : ∀ k z, f k z = (p k).eval z * g z / √(OrthogonalPolynomials.normSq μ p k)) (x y : ℝ) :

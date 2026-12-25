@@ -8,18 +8,23 @@ module
 public import TauCeti.Probability.BrownianMotion.Integral.Ito.Basic
 public import TauCeti.Probability.Process.Filtration.Completion
 public import TauCeti.Probability.Process.Filtration.NullAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtration transport for the Itô stochastic integral
 
-This module records preservation of `TauCeti.Probability.IsItoIntegral` under filtration
+This module records preservation of {name}`TauCeti.Probability.IsItoIntegral` under filtration
 completion and null-set augmentation:
 
-* `TauCeti.Probability.IsItoIntegral.completion`: ambient completion of the underlying probability
-  space and filtration;
-* `TauCeti.Probability.IsItoIntegral.nullAugment`: adjoining all ambient `P`-null sets;
-* `TauCeti.Probability.IsItoIntegral.rightCont_nullAugment`: the usual right-continuous
-  augmentation `(ℱ.nullAugment P).rightCont` under `P.completion`.
+* {forward}`TauCeti.Probability.IsItoIntegral.completion`: ambient completion of the underlying
+  probability space and filtration;
+* {forward}`TauCeti.Probability.IsItoIntegral.nullAugment`: adjoining all ambient $`P`-null sets;
+* {forward}`TauCeti.Probability.IsItoIntegral.rightCont_nullAugment`: the usual right-continuous
+  augmentation the right-continuous version ({name}`MeasureTheory.Filtration.rightCont`) of
+  {forward}`TauCeti.Probability.IsItoIntegral.nullAugment` applied to $`ℱ` and $`P` under
+  {name}`MeasureTheory.Measure.completion` of $`P`.
 -/
 
 public section
@@ -49,14 +54,14 @@ theorem completion (hI : IsItoIntegral ℱ P W H I) :
       fun ε hε ↦ (henergy ε hε).congr fun _ ↦ Measure.completion_apply _ _,
       fun ε hε ↦ (hgains ε hε).congr fun _ ↦ Measure.completion_apply _ _⟩
 
-/-- Adjoining ambient null sets under `P.completion` preserves the Itô integral predicate. -/
+/-- Adjoining ambient null sets under {lean}`P.completion` preserves the Itô integral predicate. -/
 theorem nullAugment (hI : IsItoIntegral ℱ P W H I) :
     @IsItoIntegral (NullMeasurableSpace Ω P) _
       (ℱ.nullAugment P) P.completion W H I :=
   hI.completion.mono_filtration (ℱ.le_nullAugment P)
 
 /-- An Itô integral on a raw filtration remains an Itô integral on the usual right-continuous
-augmentation `(ℱ.nullAugment P).rightCont` under `P.completion`. -/
+augmentation {lean}`(ℱ.nullAugment P).rightCont` under {lean}`P.completion`. -/
 theorem rightCont_nullAugment (hI : IsItoIntegral ℱ P W H I) :
     @IsItoIntegral (NullMeasurableSpace Ω P) _
       (ℱ.nullAugment P).rightCont P.completion W H I :=

@@ -10,32 +10,37 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals inside the cells of a finite subdivision
 
-A family `s : Fin (N + 1) → α` of points in a linear order cuts out the cells
-`[s i.castSucc, s i.succ]`, `i : Fin N`. If a nondegenerate interval `[c, d]` starts at or after
-`s 0`, ends at or before `s (Fin.last N)`, and no point of the family lies strictly between `c`
-and `d`, then `[c, d]` lies in a single cell. No monotonicity of `s` is needed. For a monotone
-family from `a` to `b`, every point of the family lies in `[a, b]`.
+A family $`s : \operatorname{Fin}(N + 1) \to \alpha` of points in a linear order cuts out the cells
+$`[s(\operatorname{castSucc}(i)), s(\operatorname{succ}(i))]`, $`i : \operatorname{Fin}(N)`. If a
+nondegenerate interval $`[c, d]` starts at or after $`s(0)`, ends at or before
+$`s(\operatorname{last}(N))`, and no point of the family lies strictly between $`c` and $`d`, then
+$`[c, d]` lies in a single cell. No monotonicity of $`s` is needed. For a monotone family from
+$`a` to $`b`, every point of the family lies in $`[a, b]`.
 
-Points in `(τ 0, τ n]` likewise lie in one of the cells `(τ j, τ (j + 1)]`, `j < n`,
-even when the sequence `τ` is not monotone.
+Points in $`(\tau 0, \tau n]` likewise lie in one of the cells $`(\tau j, \tau (j + 1)]`, $`j < n`,
+even when the sequence $`\tau` is not monotone.
 
 ## Main results
 
-* `TauCeti.exists_lt_mem_Ioc_of_mem_Ioc`: a point between the first and last entries of a
+* {forward}`TauCeti.exists_lt_mem_Ioc_of_mem_Ioc`: a point between the first and last entries of a
   finite sequence lies in a successive half-open cell.
-* `TauCeti.exists_Icc_subset_Icc_castSucc_succ`: an interval meeting no point of the family in
-  its interior lies in a single cell;
-* `TauCeti.ne_zero_of_map_zero_of_map_last`: a family from `a` to `b ≠ a` has at least one cell;
-* `TauCeti.exists_mem_Icc_castSucc_succ_of_map_zero_of_map_last`: every point of `[a, b]` lies in
-  a cell of a family from `a` to `b ≠ a`;
-* `Monotone.mem_Icc_of_map_zero_of_map_last`: every point of a monotone subdivision from `a` to
-  `b` lies in `Icc a b`;
-* `Monotone.mem_uIcc_of_map_zero_of_map_last`: every point of a monotone subdivision from `a` to
-  `b` lies in `uIcc a b`.
+* {forward}`TauCeti.exists_Icc_subset_Icc_castSucc_succ`: an interval meeting no point of the family
+  in its interior lies in a single cell;
+* {forward}`TauCeti.ne_zero_of_map_zero_of_map_last`: a family from $`a` to $`b \ne a` has at least
+  one cell;
+* {forward}`TauCeti.exists_mem_Icc_castSucc_succ_of_map_zero_of_map_last`: every point of $`[a, b]`
+  lies in a cell of a family from $`a` to $`b \ne a`;
+* {forward}`Monotone.mem_Icc_of_map_zero_of_map_last`: every point of a monotone subdivision from
+  $`a` to $`b` lies in $`\operatorname{Icc}(a, b)`;
+* {forward}`Monotone.mem_uIcc_of_map_zero_of_map_last`: every point of a monotone subdivision from
+  $`a` to $`b` lies in $`\operatorname{uIcc}(a, b)`.
 -/
 
 public section
@@ -44,8 +49,8 @@ open Set
 
 namespace TauCeti
 
-/-- A point in `(τ 0, τ n]` lies in a successive cell `(τ j, τ (j + 1)]` with `j < n`.
-The sequence need not be monotone. -/
+/-- A point in $`(\tau 0, \tau n]` lies in a successive cell $`(\tau j, \tau (j + 1)]` with
+$`j < n`. The sequence need not be monotone. -/
 theorem exists_lt_mem_Ioc_of_mem_Ioc {α : Type*} [LinearOrder α] {τ : ℕ → α}
     {n : ℕ} {t : α} (ht : t ∈ Ioc (τ 0) (τ n)) :
     ∃ j < n, t ∈ Ioc (τ j) (τ (j + 1)) := by
@@ -57,7 +62,7 @@ theorem exists_lt_mem_Ioc_of_mem_Ioc {α : Type*} [LinearOrder α] {τ : ℕ →
       exact ⟨j, hj.trans (Nat.lt_succ_self n), htj⟩
     · exact ⟨n, Nat.lt_succ_self n, lt_of_not_ge htn, ht.2⟩
 
-/-- Distinct successive cells of a sequence monotone up to `n` cannot contain the same point.
+/-- Distinct successive cells of a sequence monotone up to {lean}`n` cannot contain the same point.
 Repeated entries of the sequence are allowed. -/
 theorem _root_.MonotoneOn.notMem_Ioc_of_mem_Ioc_of_ne {α : Type*} [Preorder α] {τ : ℕ → α}
     {n i j : ℕ} {t : α} (hτ : MonotoneOn τ (Iic n)) (hi : i < n) (hj : j < n)
@@ -67,8 +72,9 @@ theorem _root_.MonotoneOn.notMem_Ioc_of_mem_Ioc_of_ne {α : Type*} [Preorder α]
   · exact (hit.2.trans (hτ (hij.trans hj) hj.le hij)).not_gt ht.1
   · exact (ht.2.trans (hτ (hij.trans hi) hi.le hij)).not_gt hit.1
 
-/-- If `s 0 ≤ c < d ≤ s (Fin.last N)` and no point of the family `s` lies strictly between `c` and
-`d`, then `[c, d]` lies in a single cell `[s i.castSucc, s i.succ]`. -/
+/-- If {lean}`s 0 ≤ c ∧ c < d ∧ d ≤ s (Fin.last N)` and no point of the family {lean}`s` lies
+strictly between {lean}`c` and {lean}`d`, then $`[c, d]` lies in a single cell
+$`[s(\operatorname{castSucc}(i)), s(\operatorname{succ}(i))]`. -/
 theorem exists_Icc_subset_Icc_castSucc_succ {α : Type*} [LinearOrder α] {N : ℕ}
     {s : Fin (N + 1) → α} {c d : α} (h0 : s 0 ≤ c) (hcd : c < d) (hlast : d ≤ s (Fin.last N))
     (hdisj : ∀ i, s i ∉ Ioo c d) :
@@ -95,27 +101,31 @@ theorem exists_Icc_subset_Icc_castSucc_succ {α : Type*} [LinearOrder α] {N : �
   rw [Fin.castSucc_castPred]
   exact hj.trans ht.1
 
-/-- A family `s : Fin (N + 1) → α` from `a` to `b ≠ a` has at least one cell, that is `N ≠ 0`. -/
+/-- A family {lean}`s : Fin (N + 1) → α` from {lean}`a` to $`b \ne a` has at least one cell, that is
+$`N \ne 0`. -/
 theorem ne_zero_of_map_zero_of_map_last {α : Type*} {a b : α} {N : ℕ} {s : Fin (N + 1) → α}
     (hab : a ≠ b) (ha : s 0 = a) (hb : s (Fin.last N) = b) : N ≠ 0 := by
   rintro rfl
   exact hab (ha.symm.trans hb)
 
-/-- Every point of `[a, b]` lies in a cell `[s i.castSucc, s i.succ]` of a family `s` from `a` to
-`b ≠ a`. No monotonicity of `s` is needed. -/
+/-- Every point of $`[a, b]` lies in a cell
+$`[s(\operatorname{castSucc}(i)), s(\operatorname{succ}(i))]` of a family {lean}`s` from {lean}`a`
+to $`b \ne a`. No monotonicity of {lean}`s` is needed. -/
 theorem exists_mem_Icc_castSucc_succ_of_map_zero_of_map_last {α : Type*} [LinearOrder α]
     {a b x : α} {N : ℕ} {s : Fin (N + 1) → α} (hab : a ≠ b) (ha : s 0 = a)
     (hb : s (Fin.last N) = b) (hx : x ∈ Icc a b) :
     ∃ i : Fin N, x ∈ Icc (s i.castSucc) (s i.succ) :=
   exists_mem_Icc_castSucc_succ s (ne_zero_of_map_zero_of_map_last hab ha hb) (ha ▸ hb ▸ hx)
 
-/-- Every point of a monotone subdivision `s` from `a` to `b` lies in `[a, b]`. -/
+/-- Every point of a monotone subdivision {lean}`s` from {lean}`a` to {lean}`b` lies in $`[a, b]`.
+-/
 theorem _root_.Monotone.mem_Icc_of_map_zero_of_map_last {α : Type*} [Preorder α]
     {a b : α} {N : ℕ} {s : Fin (N + 1) → α} (hs : Monotone s) (ha : s 0 = a)
     (hb : s (Fin.last N) = b) (i : Fin (N + 1)) : s i ∈ Icc a b :=
   ha ▸ hb ▸ ⟨hs (Fin.zero_le _), hs (Fin.le_last _)⟩
 
-/-- Every point of a monotone subdivision `s` from `a` to `b` lies in `uIcc a b`. -/
+/-- Every point of a monotone subdivision {lean}`s` from {lean}`a` to {lean}`b` lies in
+{lean}`uIcc a b`. -/
 theorem _root_.Monotone.mem_uIcc_of_map_zero_of_map_last {α : Type*} [Lattice α]
     {a b : α} {N : ℕ} {s : Fin (N + 1) → α} (hs : Monotone s) (ha : s 0 = a)
     (hb : s (Fin.last N) = b) (i : Fin (N + 1)) : s i ∈ uIcc a b :=

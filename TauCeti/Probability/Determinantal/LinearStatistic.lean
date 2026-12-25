@@ -9,44 +9,50 @@ public import TauCeti.Probability.Determinantal.Correlation
 public import Mathlib.Probability.Moments.Covariance
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Data.Fin.Tuple.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear statistics of finite determinantal ensembles
 
-Let `φ₁, …, φₙ` be orthonormal in `L²(μ)`, `K = finiteRankKernel φ` the kernel of the orthogonal
-projection onto their span, and `x` the labelled determinantal ensemble with density
-`det [K (xᵢ, xⱼ)] / n!` with respect to `μ^⊗n`. A linear statistic of the ensemble is a sum
-`∑ᵢ f (xᵢ)` over its particles. This file computes the mean, covariance and variance of linear
-statistics in terms of the kernel:
+Let $`\varphi_1, \ldots, \varphi_n` be orthonormal in $`L^2(\mu)`,
+$`K = \operatorname{finiteRankKernel}(\varphi)` the kernel of the orthogonal projection onto their
+span, and $`x` the labelled determinantal ensemble with density $`\det [K (x_i, x_j)] / n!` with
+respect to $`\mu^{\otimes n}`. A linear statistic of the ensemble is a sum $`\sum_i f(x_i)` over its
+particles. This file computes the mean, covariance and variance of linear statistics in terms of the
+kernel:
 
-* `𝔼 ∑ᵢ f (xᵢ) = ∫ f(x) K x x dμ(x)`;
-* `Cov (∑ᵢ f (xᵢ), ∑ᵢ g (xᵢ)) = ∫ f(x) g(x) K x x dμ(x) - ∫∫ f(x) g(y) ‖K x y‖² dμ(x) dμ(y)`;
-* `Var (∑ᵢ f (xᵢ)) = ∫ f(x)² K x x dμ(x) - ∫∫ f(x) f(y) ‖K x y‖² dμ(x) dμ(y)`,
+* $`\mathbb{E} \sum_i f(x_i) = \int f(x) K(x, x) \, d\mu(x)`;
+* $`\operatorname{Cov}\left(\sum_i f(x_i), \sum_i g(x_i)\right) = \int f(x) g(x) K(x, x) \, d\mu(x) - \iint f(x) g(y) \|K(x, y)\|^2 \, d\mu(x) \, d\mu(y)`;
+* $`\operatorname{Var}\left(\sum_i f(x_i)\right) = \int f(x)^2 K(x, x) \, d\mu(x) - \iint f(x) f(y) \|K(x, y)\|^2 \, d\mu(x) \, d\mu(y)`,
 
-for real `f, g` that are square-integrable with respect to the intensity `K x x μ(dx)`.
+for real $`f, g` that are square-integrable with respect to the intensity $`K x x \mu(dx)`.
 
 These follow from the correlation functions, through the identity
-`𝔼 ∑ₐ F (x ∘ a) = ∫ F(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)` over the injective choices `a` of `k` labels
-(`TauCeti.integral_sum_embedding_comp_determinantalEnsemble`). The case `k = 1` is the mean, and
-the case `k = 2`, with the two-point determinant `K x x K y y - ‖K x y‖²`
-(`TauCeti.re_det_submatrix_finiteRankKernel_fin_two`), gives the off-diagonal part
-`∑_{i ≠ j} f (xᵢ) g (xⱼ)` of the product of two linear statistics.
+$`\mathbb{E} \sum_a F(x \circ a) = \int F(y) \det [K(y_i, y_j)] \, d\mu^{\otimes k}(y)` over the
+injective choices $`a` of $`k` labels
+({name}`TauCeti.integral_sum_embedding_comp_determinantalEnsemble`). The case $`k = 1` is the mean,
+and the case $`k = 2`, with the two-point determinant $`K(x, x) K(y, y) - \|K(x, y)\|^2`
+({name}`TauCeti.re_det_submatrix_finiteRankKernel_fin_two`), gives the off-diagonal part
+$`\sum_{i \ne j} f (x_i) g (x_j)` of the product of two linear statistics.
 
 ## Main statements
 
-* `TauCeti.integral_sum_apply_determinantalEnsemble`: the mean of a linear statistic.
-* `TauCeti.memLp_sum_apply_determinantalEnsemble`: a linear statistic of a function that is
+* {forward}`TauCeti.integral_sum_apply_determinantalEnsemble`: the mean of a linear statistic.
+* {forward}`TauCeti.memLp_sum_apply_determinantalEnsemble`: a linear statistic of a function that is
   square-integrable against the intensity is square-integrable.
-* `TauCeti.covariance_sum_apply_determinantalEnsemble`: the covariance of two linear statistics.
-* `TauCeti.variance_sum_apply_determinantalEnsemble`: the variance of a linear statistic.
+* {forward}`TauCeti.covariance_sum_apply_determinantalEnsemble`: the covariance of two linear
+  statistics.
+* {forward}`TauCeti.variance_sum_apply_determinantalEnsemble`: the variance of a linear statistic.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemma 3.2.2 and §4.2.
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, *Zeros of Gaussian Analytic Functions and
   Determinantal Point Processes*, AMS University Lecture Series 51 (2009), §4.2.
-* A. Soshnikov, *Determinantal random point fields*, Russian Math. Surveys 55 (2000), §2.
+* A. Soshnikov, _Determinantal random point fields_, Russian Math. Surveys 55 (2000), §2.
 -/
 
 public section
@@ -75,8 +81,8 @@ private theorem integrable_one_point {f : E → G}
     (MeasurableEquiv.measurableEmbedding _)).2 hf).congr (.of_forall fun y ↦ ?_)
   simp [Matrix.det_unique]
 
-/-- Each particle of a finite determinantal ensemble has integrable `f`-value as soon as `f` is
-integrable against the intensity `K x x μ(dx)`. -/
+/-- Each particle of a finite determinantal ensemble has integrable {lean}`f`-value as soon as
+{lean}`f` is integrable against the intensity $`K x x \mu(dx)`. -/
 theorem integrable_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f : E → G}
     (hf : Integrable (fun x ↦ RCLike.re (finiteRankKernel φ x x) • f x) μ) (i : ι) :
@@ -84,8 +90,9 @@ theorem integrable_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
   integrable_comp_determinantalEnsemble hφ horth (integrable_one_point hf)
     (Equiv.embeddingUnique.symm i)
 
-/-- **Campbell's formula for a finite determinantal ensemble**: the mean of the linear statistic
-`∑ᵢ f (xᵢ)` is `∫ f(x) K x x dμ(x)`, for every `f` integrable against the intensity. -/
+/-- *Campbell's formula for a finite determinantal ensemble*: the mean of the linear statistic
+$`\sum_i f(x_i)` is $`\int f(x) K(x, x) \, d\mu(x)`, for every {lean}`f` integrable against the
+intensity. -/
 theorem integral_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f : E → G}
     (hf : Integrable (fun x ↦ RCLike.re (finiteRankKernel φ x x) • f x) μ) :
@@ -128,7 +135,8 @@ private theorem integrable_re_finiteRankKernel_self_mul_mul (hφ : ∀ i, MemLp 
   nlinarith [mul_le_mul_of_nonneg_left this h0]
 
 omit [DecidableEq ι] in
-/-- Transfer of the two-point integrability hypothesis from `μ ⊗ μ` to `μ^⊗2`. -/
+/-- Transfer of the two-point integrability hypothesis from $`\mu \otimes \mu` to
+$`\mu^{\otimes 2}`. -/
 private theorem integrable_two_point {f g : E → ℝ}
     (hfg : Integrable (fun p : E × E ↦ (RCLike.re (finiteRankKernel φ p.1 p.1) *
       RCLike.re (finiteRankKernel φ p.2 p.2) - ‖finiteRankKernel φ p.1 p.2‖ ^ 2) *
@@ -140,8 +148,9 @@ private theorem integrable_two_point {f g : E → ℝ}
     (MeasurableEquiv.measurableEmbedding _)).2 hfg).congr (.of_forall fun y ↦ ?_)
   simp [re_det_submatrix_finiteRankKernel_fin_two]
 
-/-- The two-point identity for products: the expected off-diagonal sum `∑_{i ≠ j} f (xᵢ) g (xⱼ)` is
-`∫ f(p.1) g(p.2) (K x x K y y - ‖K x y‖²) d(μ ⊗ μ)(p)`. -/
+/-- The two-point identity for products: the expected off-diagonal sum
+$`\sum_{i \ne j} f (x_i) g (x_j)` is
+$`\int f(p_1) g(p_2) \left(K(x, x) K(y, y) - \|K(x, y)\|^2\right) \, d(\mu \otimes \mu)(p)`. -/
 private theorem integral_sum_embedding_two_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f g : E → ℝ}
     (hfg : Integrable (fun p : E × E ↦ (RCLike.re (finiteRankKernel φ p.1 p.1) *
@@ -156,8 +165,8 @@ private theorem integral_sum_embedding_two_determinantalEnsemble (hφ : ∀ i, M
   rw [h, ← (measurePreserving_piFinTwo fun _ : Fin 2 ↦ μ).integral_comp']
   simp [re_det_submatrix_finiteRankKernel_fin_two]
 
-/-- A linear statistic `∑ᵢ f (xᵢ)` of a finite determinantal ensemble is square-integrable as soon
-as `f` is square-integrable against the intensity `K x x μ(dx)`. -/
+/-- A linear statistic $`\sum_i f(x_i)` of a finite determinantal ensemble is square-integrable as
+soon as {lean}`f` is square-integrable against the intensity $`K x x \mu(dx)`. -/
 theorem memLp_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f : E → ℝ}
     (hfm : AEStronglyMeasurable f μ)
@@ -170,8 +179,9 @@ theorem memLp_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (integrable_apply_determinantalEnsemble hφ horth hf i)
 
 omit [DecidableEq ι] [SigmaFinite μ] in
-/-- The off-diagonal two-point integrand `f x g y ‖K x y‖²` is integrable on `μ ⊗ μ`, dominated
-by `|f x| K x x · |g y| K y y` through `‖K x y‖² ≤ K x x K y y`. -/
+/-- The off-diagonal two-point integrand $`f(x) g(y) \|K(x, y)\|^2` is integrable on
+$`\mu \otimes \mu`, dominated by $`|f x| K x x \cdot |g y| K y y` through
+$`\|K(x, y)\|^2 \le K(x, x) K(y, y)`. -/
 private theorem integrable_mul_mul_norm_finiteRankKernel_sq (hφ : ∀ i, MemLp (φ i) 2 μ)
     {f g : E → ℝ} (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
     (hf1 : Integrable (fun x ↦ RCLike.re (finiteRankKernel φ x x) * f x) μ)
@@ -197,9 +207,11 @@ private theorem integrable_mul_mul_norm_finiteRankKernel_sq (hφ : ∀ i, MemLp 
     _ = RCLike.re (finiteRankKernel φ p.1 p.1) * |f p.1| *
           (RCLike.re (finiteRankKernel φ p.2 p.2) * |g p.2|) := by ring
 
-/-- **The covariance of two linear statistics of a finite determinantal ensemble.** For real
-`f, g` square-integrable against the intensity `K x x μ(dx)`, where `K = finiteRankKernel φ`,
-`Cov (∑ᵢ f (xᵢ), ∑ᵢ g (xᵢ)) = ∫ f(x) g(x) K x x dμ(x) - ∫∫ f(x) g(y) ‖K x y‖² dμ(y) dμ(x)`. -/
+/-- *The covariance of two linear statistics of a finite determinantal ensemble.* For real $`f, g`
+square-integrable against the intensity $`K x x \mu(dx)`, where
+$`K = \operatorname{finiteRankKernel}(\varphi)`,
+$`\operatorname{Cov}\left(\sum_i f(x_i), \sum_i g(x_i)\right) = \int f(x) g(x) K(x, x) \, d\mu(x) - \iint f(x) g(y) \|K(x, y)\|^2 \, d\mu(y) \, d\mu(x)`.
+-/
 theorem covariance_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f g : E → ℝ}
     (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
@@ -248,9 +260,11 @@ theorem covariance_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 
   · exact integrable_finsetSum _ fun a _ ↦ integrable_comp_determinantalEnsemble hφ horth
       (F := fun y ↦ f (y 0) * g (y 1)) (integrable_two_point hdiff) a
 
-/-- **The variance of a linear statistic of a finite determinantal ensemble.** For real `f`
-square-integrable against the intensity `K x x μ(dx)`, where `K = finiteRankKernel φ`,
-`Var (∑ᵢ f (xᵢ)) = ∫ f(x)² K x x dμ(x) - ∫∫ f(x) f(y) ‖K x y‖² dμ(y) dμ(x)`. -/
+/-- *The variance of a linear statistic of a finite determinantal ensemble.* For real {lean}`f`
+square-integrable against the intensity $`K x x \mu(dx)`, where
+$`K = \operatorname{finiteRankKernel}(\varphi)`,
+$`\operatorname{Var}\left(\sum_i f(x_i)\right) = \int f(x)^2 K(x, x) \, d\mu(x) - \iint f(x) f(y) \|K(x, y)\|^2 \, d\mu(y) \, d\mu(x)`.
+-/
 theorem variance_sum_apply_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {f : E → ℝ}
     (hfm : AEStronglyMeasurable f μ)

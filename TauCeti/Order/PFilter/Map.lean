@@ -8,88 +8,103 @@ module
 public import TauCeti.Order.Cofinal
 public import TauCeti.Order.PFilter
 public import TauCeti.Order.PFilter.Generic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting filters along monotone maps and dense maps
 
-Let `P` and `Q` be preorders, thought of as preorders of forcing conditions in which smaller
-conditions are stronger. This file moves filters (`Order.PFilter`) between `P` and `Q`. The maps
-of interest are the *dense embeddings* of forcing: monotone maps `f : P → Q` that reflect the
-order (`f p ≤ f p' → p ≤ p'`) and have dense (coinitial) range. Order embeddings with coinitial
-range are examples, but injectivity is never needed: the quotient map of a preorder onto its
-antisymmetrization is also such a map.
+Let $`P` and $`Q` be preorders, thought of as preorders of forcing conditions in which smaller
+conditions are stronger. This file moves filters ({name}`Order.PFilter`) between $`P` and $`Q`. The
+maps of interest are the _dense embeddings_ of forcing: monotone maps $`f : P \to Q` that reflect
+the order ($`f p \le f p' \to p \le p'`) and have dense (coinitial) range. Order embeddings with
+coinitial range are examples, but injectivity is never needed: the quotient map of a preorder onto
+its antisymmetrization is also such a map.
 
-* **Forward transport.** Along a monotone map `f`, a filter `G` of `P` is sent to the upward
-  closure of its image, `G.map f = {q | ∃ p ∈ G, f p ≤ q}`: the least filter of `Q` containing the
-  image of `G` (`Order.PFilter.map_le_iff`). The image itself need not be a filter, since it need
-  not be upward closed. The filter `G.map f` meets a test `D ⊆ Q` exactly when `G` meets the
-  conditions whose image lies below a member of `D`, so `G.map f` is generic for a family of tests
-  exactly when `G` is generic for the pulled-back tests (`Order.PFilter.isGeneric_map_iff`).
-  Forward transport is functorial (`Order.PFilter.map_id`, `Order.PFilter.map_map`).
-* **Reverse transport.** Along an order-reflecting monotone map `f`, the preimage of a filter `H`
-  of `Q` is a filter as soon as `H` satisfies the *local range condition*: every member of `H` lies
-  above the image of a condition whose image is in `H`. This filter is `H.comap f hf h`. Under
-  this condition `map` and `comap` are mutually inverse, and the filters of `Q` of the form
-  `G.map f` are exactly those with the local range condition (`Order.PFilter.exists_map_eq_iff`).
-  Density of the range does not give this condition, and neither does meeting the range once: a
-  filter of `Q` may contain an element of the range without having one below each of its members.
-* **Restriction.** A filter `G` of `P` contained in a set `s` of conditions is also a filter of the
-  subtype `s`, its restriction `G.restrict s h`; its upward closure in `P` is `G` again
-  (`Order.PFilter.map_restrict`), and it is the largest filter of `s` whose upward closure lies in
-  `G` (`Order.PFilter.map_le_iff_le_restrict`). If `G` meets every dense subset of `P`, its
-  restriction meets every dense subset of `s`
-  (`Order.PFilter.isGeneric_restrict_setOf_isCoinitial`).
-  In forcing, `s` is the quotient `f ⁻¹' H` of `P` by a filter `H` of `Q`. If `H` meets suitable
-  tests, the traces on the quotient of a family of tests of `P` are dense
-  (`Order.PFilter.isCoinitial_preimage_val`), and the upward closure in `P` of a filter of the
-  quotient meeting these traces meets every test of the family
-  (`Order.PFilter.isGeneric_map_subtype`, the quotient lemma).
-* **Genericity.** A filter of `Q` that meets, for every `q`, the set of conditions lying in the
-  range of `f` and below `q`, or incompatible with `q`, has the local range condition
-  (`Order.PFilter.IsGeneric.exists_apply_mem_and_le`). When the range of `f` is dense, these sets
-  are dense, so a filter of `Q` meeting every dense set has the local range condition. For a dense
-  embedding, `G.map f` meets every dense set of `Q` exactly when `G` meets every dense set of `P`,
-  and likewise for `H.comap f hf h` (`Order.PFilter.isGeneric_map_setOf_isCoinitial_iff`,
-  `Order.PFilter.isGeneric_comap_setOf_isCoinitial_iff`). For model-relative genericity, where
-  only some dense sets are tests, the family versions say which tests have to be available on
+* *Forward transport.* Along a monotone map $`f`, a filter $`G` of $`P` is sent to the upward
+  closure of its image,
+  {forward_lean (ns := Order.PFilter)}`∀ {P Q : Type} [Preorder P] [Preorder Q] (G : PFilter P) (f : P →o Q), (G.map f : Set Q) = {q | ∃ p ∈ G, f p ≤ q}`:
+  the least filter of $`Q` containing the image of $`G` ({forward}`Order.PFilter.map_le_iff`). The
+  image itself need not be a filter, since it need not be upward closed. The filter
+  {forward}`Order.PFilter.map` of $`G` along $`f` meets a test $`D \subseteq Q` exactly when $`G`
+  meets the conditions whose image lies below a member of $`D`, so {forward}`Order.PFilter.map` of
+  $`G` along $`f` is generic for a family of tests exactly when $`G` is generic for the pulled-back
+  tests ({forward}`Order.PFilter.isGeneric_map_iff`). Forward transport is functorial
+  ({forward}`Order.PFilter.map_id`, {forward}`Order.PFilter.map_map`).
+* *Reverse transport.* Along an order-reflecting monotone map $`f`, the preimage of a filter $`H` of
+  $`Q` is a filter as soon as $`H` satisfies the _local range condition_: every member of $`H` lies
+  above the image of a condition whose image is in $`H`. This filter is
+  {forward}`Order.PFilter.comap` of $`H` along $`f` (with the proofs $`hf` and $`h`). Under this
+  condition {forward (full := Order.PFilter.map)}`map` and
+  {forward (full := Order.PFilter.comap)}`comap` are mutually inverse, and the filters of $`Q` of
+  the form {forward}`Order.PFilter.map` of $`G` along $`f` are exactly those with the local range
+  condition ({forward}`Order.PFilter.exists_map_eq_iff`). Density of the range does not give this
+  condition, and neither does meeting the range once: a filter of $`Q` may contain an element of the
+  range without having one below each of its members.
+* *Restriction.* A filter $`G` of $`P` contained in a set $`s` of conditions is also a filter of the
+  subtype $`s`, its restriction {forward}`Order.PFilter.restrict` of $`G` to $`s` (with the proof
+  $`h`); its upward closure in $`P` is $`G` again ({forward}`Order.PFilter.map_restrict`), and it is
+  the largest filter of $`s` whose upward closure lies in $`G`
+  ({forward}`Order.PFilter.map_le_iff_le_restrict`). If $`G` meets every dense subset of $`P`, its
+  restriction meets every dense subset of $`s`
+  ({forward}`Order.PFilter.isGeneric_restrict_setOf_isCoinitial`). In forcing, $`s` is the quotient
+  {forward_lean}`f ⁻¹' H` of $`P` by a filter $`H` of $`Q`. If $`H` meets suitable tests, the traces
+  on the quotient of a family of tests of $`P` are dense
+  ({forward}`Order.PFilter.isCoinitial_preimage_val`), and the upward closure in $`P` of a filter of
+  the quotient meeting these traces meets every test of the family
+  ({forward}`Order.PFilter.isGeneric_map_subtype`, the quotient lemma).
+* *Genericity.* A filter of $`Q` that meets, for every $`q`, the set of conditions lying in the
+  range of $`f` and below $`q`, or incompatible with $`q`, has the local range condition
+  ({forward}`Order.PFilter.IsGeneric.exists_apply_mem_and_le`). When the range of $`f` is dense,
+  these sets are dense, so a filter of $`Q` meeting every dense set has the local range condition.
+  For a dense embedding, {forward}`Order.PFilter.map` of $`G` along $`f` meets every dense set of
+  $`Q` exactly when $`G` meets every dense set of $`P`, and likewise for
+  {forward}`Order.PFilter.comap` of $`H` along $`f` (with the proofs $`hf` and $`h`)
+  ({forward}`Order.PFilter.isGeneric_map_setOf_isCoinitial_iff`,
+  {forward}`Order.PFilter.isGeneric_comap_setOf_isCoinitial_iff`). For model-relative genericity,
+  where only some dense sets are tests, the family versions say which tests have to be available on
   each side.
 
 ## Main declarations
 
-* `Order.PFilter.map`: the filter generated by the image of a filter under a monotone map,
-  characterised by `Order.PFilter.mem_map`.
-* `Order.PFilter.comap`: the preimage of a filter with the local range condition under an
-  order-reflecting monotone map, characterised by `Order.PFilter.mem_comap`.
-* `Order.PFilter.map_eq_of_map_le`: a filter `H` of `Q` is generated by the image of a filter of
-  `P` when that image lies in `H` and the filter meets the tests comparing images with members of
-  `H`.
-* `Order.PFilter.map_comap`, `Order.PFilter.comap_map`, `Order.PFilter.exists_map_eq_iff`: forward
-  and reverse transport are inverse to each other on the filters with the local range condition.
-* `Order.PFilter.restrict`: a filter as a filter of a set of conditions containing it,
-  characterised by `Order.PFilter.mem_restrict` and `Order.PFilter.map_le_iff_le_restrict`.
-* `Order.PFilter.isGeneric_map_iff`, `Order.PFilter.isGeneric_comap_iff`,
-  `Order.PFilter.isGeneric_restrict_iff`: transport of genericity for arbitrary families of tests.
-* `Order.PFilter.isGeneric_restrict_setOf_isCoinitial`: restriction preserves meeting every dense
-  set.
-* `Order.PFilter.isCoinitial_preimage_val`, `Order.PFilter.isGeneric_map_subtype`: density of the
-  traces of tests on a quotient, and the quotient lemma for families of tests.
-* `Order.PFilter.IsGeneric.exists_apply_mem_and_le`,
-  `Order.PFilter.IsGeneric.exists_apply_mem_and_le_of_isCoinitial`: genericity implies the local
-  range condition.
-* `Order.PFilter.isGeneric_map_setOf_isCoinitial_iff`,
-  `Order.PFilter.isGeneric_comap_setOf_isCoinitial_iff`: along a dense embedding, both transports
-  preserve and reflect meeting every dense set.
+* {forward}`Order.PFilter.map`: the filter generated by the image of a filter under a monotone map,
+  characterised by {forward}`Order.PFilter.mem_map`.
+* {forward}`Order.PFilter.comap`: the preimage of a filter with the local range condition under an
+  order-reflecting monotone map, characterised by {forward}`Order.PFilter.mem_comap`.
+* {forward}`Order.PFilter.map_eq_of_map_le`: a filter $`H` of $`Q` is generated by the image of a
+  filter of $`P` when that image lies in $`H` and the filter meets the tests comparing images with
+  members of $`H`.
+* {forward}`Order.PFilter.map_comap`, {forward}`Order.PFilter.comap_map`,
+  {forward}`Order.PFilter.exists_map_eq_iff`: forward and reverse transport are inverse to each
+  other on the filters with the local range condition.
+* {forward}`Order.PFilter.restrict`: a filter as a filter of a set of conditions containing it,
+  characterised by {forward}`Order.PFilter.mem_restrict` and
+  {forward}`Order.PFilter.map_le_iff_le_restrict`.
+* {forward}`Order.PFilter.isGeneric_map_iff`, {forward}`Order.PFilter.isGeneric_comap_iff`,
+  {forward}`Order.PFilter.isGeneric_restrict_iff`: transport of genericity for arbitrary families of
+  tests.
+* {forward}`Order.PFilter.isGeneric_restrict_setOf_isCoinitial`: restriction preserves meeting every
+  dense set.
+* {forward}`Order.PFilter.isCoinitial_preimage_val`, {forward}`Order.PFilter.isGeneric_map_subtype`:
+  density of the traces of tests on a quotient, and the quotient lemma for families of tests.
+* {forward}`Order.PFilter.IsGeneric.exists_apply_mem_and_le`,
+  {forward}`Order.PFilter.IsGeneric.exists_apply_mem_and_le_of_isCoinitial`: genericity implies the
+  local range condition.
+* {forward}`Order.PFilter.isGeneric_map_setOf_isCoinitial_iff`,
+  {forward}`Order.PFilter.isGeneric_comap_setOf_isCoinitial_iff`: along a dense embedding, both
+  transports preserve and reflect meeting every dense set.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §7 (dense embeddings and the correspondence of their generic filters).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (dense
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (dense
   embeddings of forcing notions).
-* James Cummings, *Iterated forcing and elementary embeddings*, in *Handbook of Set Theory*,
+* James Cummings, _Iterated forcing and elementary embeddings_, in _Handbook of Set Theory_,
   Springer (2010), the section on projections and quotient forcing (restriction to the quotient
-  and the quotient lemma `Order.PFilter.isGeneric_map_subtype`).
-* Asaf Karagila, *Forcing and Symmetric Extensions*, lecture notes, §6.1, Theorem 6.6 (the quotient
+  and the quotient lemma {forward}`Order.PFilter.isGeneric_map_subtype`).
+* Asaf Karagila, _Forcing and Symmetric Extensions_, lecture notes, §6.1, Theorem 6.6 (the quotient
   forcing of a two-step iteration).
 -/
 
@@ -108,8 +123,8 @@ section Map
 variable {F : Type*} [FunLike F P Q] [OrderHomClass F P Q] (f : F) {G G' : PFilter P}
   {H : PFilter Q} {p : P} {q : Q} {D : Set Q} {𝒟 : Set (Set Q)}
 
-/-- The filter of `Q` generated by the image of a filter `G` of `P` under a monotone map `f`: the
-elements of `Q` lying above the image of a member of `G`. -/
+/-- The filter of {lean}`Q` generated by the image of a filter {lean}`G` of {lean}`P` under a
+monotone map {lean}`f`: the elements of {lean}`Q` lying above the image of a member of {lean}`G`. -/
 def map (G : PFilter P) : PFilter Q :=
   IsPFilter.toPFilter (F := {q | ∃ p ∈ G, f p ≤ q}) <| .of_def
     (G.nonempty.elim fun p hp ↦ ⟨f p, p, hp, le_rfl⟩)
@@ -123,7 +138,7 @@ def map (G : PFilter P) : PFilter Q :=
 theorem mem_map : q ∈ G.map f ↔ ∃ p ∈ G, f p ≤ q :=
   (Iff.rfl)
 
-/-- The transported filter is the upper closure of the image of `G`. -/
+/-- The transported filter is the upper closure of the image of {lean}`G`. -/
 theorem coe_map : (G.map f : Set Q) = upperClosure (f '' G) := by
   ext q
   simp [mem_upperClosure]
@@ -131,8 +146,8 @@ theorem coe_map : (G.map f : Set Q) = upperClosure (f '' G) := by
 theorem apply_mem_map (hp : p ∈ G) : f p ∈ G.map f :=
   (mem_map f).2 ⟨p, hp, le_rfl⟩
 
-/-- The universal property of the transported filter: it is the least filter of `Q` containing
-the images of the members of `G`. -/
+/-- The universal property of the transported filter: it is the least filter of {lean}`Q` containing
+the images of the members of {lean}`G`. -/
 theorem map_le_iff : G.map f ≤ H ↔ ∀ p ∈ G, f p ∈ H := by
   refine ⟨fun h p hp ↦ h (apply_mem_map f hp), fun h q hq ↦ ?_⟩
   obtain ⟨p, hp, hpq⟩ := (mem_map f).1 hq
@@ -141,8 +156,8 @@ theorem map_le_iff : G.map f ≤ H ↔ ∀ p ∈ G, f p ∈ H := by
 theorem map_mono : Monotone (map f : PFilter P → PFilter Q) := fun _ _ hGG' ↦
   (map_le_iff f).2 fun _ hp ↦ apply_mem_map f (hGG' hp)
 
-/-- If the transport of `G'` contains the image of exactly the members of `G'`, then the transport
-of `G` lies below it exactly when `G ≤ G'`. -/
+/-- If the transport of {lean}`G'` contains the image of exactly the members of {lean}`G'`, then the
+transport of {lean}`G` lies below it exactly when $`G \le G'`. -/
 theorem map_le_map_iff_of_forall_apply_mem_iff (hG' : ∀ p, f p ∈ G'.map f ↔ p ∈ G') :
     G.map f ≤ G'.map f ↔ G ≤ G' := by
   rw [map_le_iff]
@@ -160,18 +175,20 @@ theorem exists_apply_mem_map_and_le (hq : q ∈ G.map f) : ∃ p, f p ∈ G.map 
   let ⟨p, hp, hpq⟩ := (mem_map f).1 hq
   ⟨p, apply_mem_map f hp, hpq⟩
 
-/-- A filter `H` of `Q` with the local range condition is the transport of every filter `G` of
-`P` whose members are exactly the conditions with image in `H`. -/
+/-- A filter {lean}`H` of {lean}`Q` with the local range condition is the transport of every filter
+{lean}`G` of {lean}`P` whose members are exactly the conditions with image in {lean}`H`. -/
 theorem map_eq_of_forall_mem_iff (hG : ∀ p, p ∈ G ↔ f p ∈ H)
     (hH : ∀ q ∈ H, ∃ p, f p ∈ H ∧ f p ≤ q) : G.map f = H :=
   le_antisymm ((map_le_iff f).2 fun p hp ↦ (hG p).1 hp) fun q hq ↦
     let ⟨p, hp, hpq⟩ := hH q hq
     (mem_map f).2 ⟨p, (hG p).2 hp, hpq⟩
 
-/-- A filter `H` of `Q` is generated by the image of a filter `G` of `P` under a monotone map `f`
-when that image lies in `H` and, for every `q ∈ H`, `G` has a member whose image lies below `q` or
-is incompatible with `q`. These tests are dense when `f` is a projection of forcing preorders
-(`TauCeti.Forcing.IsProjection.isCoinitial_setOf_apply_le_or_not_compatible`). -/
+/-- A filter {lean}`H` of {lean}`Q` is generated by the image of a filter {lean}`G` of {lean}`P`
+under a monotone map {lean}`f` when that image lies in {lean}`H` and, for every $`q \in H`,
+{lean}`G` has a member whose image lies below $`q` or is incompatible with $`q`. These tests are
+dense when {lean}`f` is a projection of forcing preorders
+({name (scope := "TauCeti.SetTheory.Forcing.Projection")}`TauCeti.Forcing.IsProjection.isCoinitial_setOf_apply_le_or_not_compatible`).
+-/
 theorem map_eq_of_map_le (hGH : G.map f ≤ H)
     (hG : ∀ q ∈ H, ∃ p ∈ G, f p ≤ q ∨ ¬∃ s, s ≤ f p ∧ s ≤ q) : G.map f = H := by
   refine le_antisymm hGH fun q hq ↦ ?_
@@ -180,15 +197,15 @@ theorem map_eq_of_map_le (hGH : G.map f ≤ H)
   · obtain ⟨s, -, hsp, hsq⟩ := H.directed _ (hGH (apply_mem_map f hp)) q hq
     exact (hc ⟨s, hsp, hsq⟩).elim
 
-/-- The transported filter meets a set `D` exactly when `G` meets the conditions whose image lies
-below a member of `D`. -/
+/-- The transported filter meets a set {lean}`D` exactly when {lean}`G` meets the conditions whose
+image lies below a member of {lean}`D`. -/
 theorem exists_mem_map_iff : (∃ q ∈ G.map f, q ∈ D) ↔ ∃ p ∈ G, f p ∈ lowerClosure D := by
   simp only [mem_map, mem_lowerClosure]
   exact ⟨fun ⟨q, ⟨p, hp, hpq⟩, hqD⟩ ↦ ⟨p, hp, q, hqD, hpq⟩,
     fun ⟨p, hp, q, hqD, hpq⟩ ↦ ⟨q, ⟨p, hp, hpq⟩, hqD⟩⟩
 
-/-- **Forward transport of genericity**: the transported filter meets every test of a family
-exactly when `G` meets every pulled-back test, made of the conditions whose image lies below a
+/-- *Forward transport of genericity*: the transported filter meets every test of a family
+exactly when {lean}`G` meets every pulled-back test, made of the conditions whose image lies below a
 member of the test. -/
 theorem isGeneric_map_iff :
     (G.map f).IsGeneric 𝒟 ↔ G.IsGeneric ((fun D ↦ f ⁻¹' lowerClosure D) '' 𝒟) := by
@@ -245,8 +262,9 @@ theorem isPFilter_preimage (h : ∀ q ∈ H, ∃ p, f p ∈ H ∧ f p ≤ q) :
       ⟨r, hr, hf _ _ (hrq.trans hqp), hf _ _ (hrq.trans hqp')⟩)
     fun hpp' hp ↦ H.mem_of_le (OrderHomClass.mono f hpp') hp
 
-/-- The filter of `P` obtained by pulling back a filter `H` of `Q` with the local range condition
-along an order-reflecting monotone map: the conditions whose image lies in `H`. -/
+/-- The filter of {lean}`P` obtained by pulling back a filter {lean}`H` of {lean}`Q` with the local
+range condition along an order-reflecting monotone map: the conditions whose image lies in
+{lean}`H`. -/
 def comap (H : PFilter Q) (h : ∀ q ∈ H, ∃ p, f p ∈ H ∧ f p ≤ q) : PFilter P :=
   (isPFilter_preimage f hf h).toPFilter
 
@@ -259,7 +277,7 @@ theorem mem_comap : p ∈ H.comap f hf h ↔ f p ∈ H :=
 theorem coe_comap : (H.comap f hf h : Set P) = f ⁻¹' (H : Set Q) :=
   (rfl)
 
-/-- **Inverse transport**: under the local range condition, pulling back and then transporting
+/-- *Inverse transport*: under the local range condition, pulling back and then transporting
 forward recovers the original filter. -/
 @[simp]
 theorem map_comap : (H.comap f hf h).map f = H :=
@@ -272,7 +290,7 @@ theorem comap_map : (G.map f).comap f hf (fun _ ↦ exists_apply_mem_map_and_le 
   simp only [SetLike.mem_coe, mem_comap]
   exact apply_mem_map_iff f hf
 
-/-- The filters of `Q` obtained by forward transport along an order-reflecting map are exactly
+/-- The filters of {lean}`Q` obtained by forward transport along an order-reflecting map are exactly
 the filters with the local range condition. -/
 theorem exists_map_eq_iff (hf : ∀ p p', f p ≤ f p' → p ≤ p') :
     (∃ G : PFilter P, G.map f = H) ↔ ∀ q ∈ H, ∃ p, f p ∈ H ∧ f p ≤ q :=
@@ -285,8 +303,8 @@ theorem comap_le_comap_iff {H' : PFilter Q} {h' : ∀ q ∈ H', ∃ p, f p ∈ H
   conv_rhs => rw [← map_comap (hf := hf) (h := h), ← map_comap (hf := hf) (h := h')]
   exact (map_le_map_iff f hf).symm
 
-/-- **Reverse transport of genericity**: the pulled-back filter meets every test of a family
-exactly when `H` meets the images of these tests. -/
+/-- *Reverse transport of genericity*: the pulled-back filter meets every test of a family
+exactly when {lean}`H` meets the images of these tests. -/
 theorem isGeneric_comap_iff : (H.comap f hf h).IsGeneric 𝒟 ↔ H.IsGeneric (image f '' 𝒟) := by
   simp only [isGeneric_iff, forall_mem_image, mem_comap]
   exact forall₂_congr fun D _ ↦ ⟨fun ⟨p, hp, hpD⟩ ↦ ⟨f p, hp, p, hpD, rfl⟩,
@@ -300,9 +318,9 @@ section Restrict
 
 variable {G : PFilter P} {s : Set P} {h : (G : Set P) ⊆ s} {ℰ : Set (Set s)}
 
-/-- The restriction of a filter `G` of `P` to a set `s` of conditions containing it: the members
-of `G`, as a filter of the subtype `s` with the inherited order. It is the pullback of `G` along the
-inclusion of `s`. -/
+/-- The restriction of a filter {lean}`G` of {lean}`P` to a set {lean}`s` of conditions containing
+it: the members of {lean}`G`, as a filter of the subtype {lean}`s` with the inherited order. It is
+the pullback of {lean}`G` along the inclusion of {lean}`s`. -/
 def restrict (G : PFilter P) (s : Set P) (h : (G : Set P) ⊆ s) : PFilter s :=
   G.comap (OrderEmbedding.subtype (· ∈ s)) (fun _ _ ↦ (OrderEmbedding.subtype (· ∈ s)).le_iff_le.1)
     fun p hp ↦ ⟨⟨p, h hp⟩, hp, le_rfl⟩
@@ -314,26 +332,26 @@ theorem mem_restrict {p : s} : p ∈ G.restrict s h ↔ (p : P) ∈ G := by
 theorem coe_restrict : (G.restrict s h : Set s) = Subtype.val ⁻¹' (G : Set P) := by
   rw [restrict, coe_comap, OrderEmbedding.coe_subtype]
 
-/-- The upward closure in `P` of the restriction of `G` is `G`. -/
+/-- The upward closure in {lean}`P` of the restriction of {lean}`G` is {lean}`G`. -/
 @[simp]
 theorem map_restrict : (G.restrict s h).map (OrderEmbedding.subtype (· ∈ s)) = G := by
   rw [restrict, map_comap]
 
-/-- The universal property of the restriction: a filter `K` of `s` lies below the restriction of
-`G` exactly when its upward closure in `P` lies below `G`. -/
+/-- The universal property of the restriction: a filter {lean}`K` of {lean}`s` lies below the
+restriction of {lean}`G` exactly when its upward closure in {lean}`P` lies below {lean}`G`. -/
 theorem map_le_iff_le_restrict {K : PFilter s} :
     K.map (OrderEmbedding.subtype (· ∈ s)) ≤ G ↔ K ≤ G.restrict s h := by
   rw [map_le_iff, le_iff_mem_imp_mem]
   simp only [OrderEmbedding.subtype_apply, mem_restrict]
 
-/-- The restriction of `G` to `s` meets every test of a family `ℰ` of subsets of `s` exactly when
-`G` meets the image in `P` of every test. -/
+/-- The restriction of {lean}`G` to {lean}`s` meets every test of a family {lean}`ℰ` of subsets of
+{lean}`s` exactly when {lean}`G` meets the image in {lean}`P` of every test. -/
 theorem isGeneric_restrict_iff :
     (G.restrict s h).IsGeneric ℰ ↔ G.IsGeneric (image Subtype.val '' ℰ) := by
   rw [restrict, isGeneric_comap_iff, OrderEmbedding.coe_subtype]
 
-/-- If `G` meets every dense subset of `P`, its restriction to a set `s` of conditions containing it
-meets every dense subset of `s`. -/
+/-- If {lean}`G` meets every dense subset of {lean}`P`, its restriction to a set {lean}`s` of
+conditions containing it meets every dense subset of {lean}`s`. -/
 theorem isGeneric_restrict_setOf_isCoinitial (hG : G.IsGeneric {D | IsCoinitial D}) :
     (G.restrict s h).IsGeneric {E | IsCoinitial E} := by
   refine isGeneric_restrict_iff.2 <| isGeneric_iff.2 ?_
@@ -351,9 +369,9 @@ end Restrict
 
 /-! ### Lifting filters from a quotient -/
 
-/-- The trace of a set `D` of conditions of `P` on the quotient `f ⁻¹' H` is dense when, for each
-condition `x` of the quotient, `H` has a member lying below the image of a strengthening of `x` in
-`D`, or incompatible with `f x`. -/
+/-- The trace of a set {lean}`D` of conditions of {lean}`P` on the quotient {lean}`f ⁻¹' H` is dense
+when, for each condition {lean}`x` of the quotient, {lean}`H` has a member lying below the image of
+a strengthening of {lean}`x` in {lean}`D`, or incompatible with {lean}`f x`. -/
 theorem isCoinitial_preimage_val {f : P → Q} {H : PFilter Q} {D : Set P}
     (hH : ∀ x : f ⁻¹' (H : Set Q),
       ∃ r ∈ H, (∃ p' ∈ D, p' ≤ x ∧ r ≤ f p') ∨ ¬∃ s, s ≤ r ∧ s ≤ f x) :
@@ -363,19 +381,20 @@ theorem isCoinitial_preimage_val {f : P → Q} {H : PFilter Q} {D : Set P}
   · obtain ⟨s, -, hsr, hsx⟩ := H.directed r hr (f x) x.property
     exact (hc ⟨s, hsr, hsx⟩).elim
 
-/-- **The quotient lemma, for families of tests.** Let `H` be a filter of `Q` and `f : P → Q`. Let
-`𝒟` be a family of subsets of `P`, and suppose that `H` meets, for each `D ∈ 𝒟` and each condition
-`x` of the quotient `f ⁻¹' H`, the set of conditions lying below the image of a strengthening of `x`
-in `D` or incompatible with `f x` (dense when `D` is dense and `f` is a projection of forcing
-preorders, by
-`TauCeti.Forcing.IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible`). Then the
-trace of each `D ∈ 𝒟` on the quotient is dense (`Order.PFilter.isCoinitial_preimage_val`). If it
-belongs to a family `ℰ`, and a filter `K` of the quotient meets every dense member of `ℰ`, then the
-upward closure of `K` in `P` meets every test of `𝒟`.
+/-- *The quotient lemma, for families of tests.* Let {lean}`H` be a filter of {lean}`Q` and
+$`f : P \to Q`. Let {lean}`𝒟` be a family of subsets of {lean}`P`, and suppose that {lean}`H` meets,
+for each $`D \in \mathcal{D}` and each condition $`x` of the quotient {lean}`f ⁻¹' H`, the set of
+conditions lying below the image of a strengthening of $`x` in {lean}`D` or incompatible with
+$`f(x)` (dense when {lean}`D` is dense and {lean}`f` is a projection of forcing preorders, by
+{name (scope := "TauCeti.SetTheory.Forcing.Projection")}`TauCeti.Forcing.IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible`).
+Then the trace of each $`D \in \mathcal{D}` on the quotient is dense
+({name}`Order.PFilter.isCoinitial_preimage_val`). If it belongs to a family {lean}`ℰ`, and a filter
+{lean}`K` of the quotient meets every dense member of {lean}`ℰ`, then the upward closure of
+{lean}`K` in {lean}`P` meets every test of {lean}`𝒟`.
 
-In the forcing application, `𝒟` is the family of dense subsets of `P` in a ground model `M`, `H` is
-generic over `M`, and `ℰ` is the family of subsets of the quotient in the extension `M[H]`, so that
-`K` is generic over `M[H]`. -/
+In the forcing application, {lean}`𝒟` is the family of dense subsets of {lean}`P` in a ground model
+$`M`, {lean}`H` is generic over $`M`, and {lean}`ℰ` is the family of subsets of the quotient in the
+extension $`M[H]`, so that {lean}`K` is generic over $`M[H]`. -/
 theorem isGeneric_map_subtype {f : P → Q} {H : PFilter Q} {𝒟 : Set (Set P)}
     {ℰ : Set (Set (f ⁻¹' (H : Set Q)))} {K : PFilter (f ⁻¹' (H : Set Q))}
     (hH : H.IsGeneric (⋃ D ∈ 𝒟, range fun x : f ⁻¹' (H : Set Q) ↦
@@ -389,11 +408,11 @@ theorem isGeneric_map_subtype {f : P → Q} {H : PFilter Q} {𝒟 : Set (Set P)}
 
 /-! ### Genericity and the local range condition -/
 
-/-- A filter `H` of `Q` has the local range condition for a map `f` as soon as it meets, for every
-`q`, the set of conditions lying in the range of `f` and below `q`, or incompatible with `q`. These
-sets are dense when the range of `f` is dense
-(`IsCoinitial.isCoinitial_setOf_mem_and_le_or_not_compatible`). Meeting the range of `f` once is
-not enough. -/
+/-- A filter {lean}`H` of {lean}`Q` has the local range condition for a map {lean}`f` as soon as it
+meets, for every {lean}`q`, the set of conditions lying in the range of {lean}`f` and below
+{lean}`q`, or incompatible with {lean}`q`. These sets are dense when the range of {lean}`f` is dense
+({name}`IsCoinitial.isCoinitial_setOf_mem_and_le_or_not_compatible`). Meeting the range of {lean}`f`
+once is not enough. -/
 theorem IsGeneric.exists_apply_mem_and_le {ι : Sort*} {f : ι → Q} {H : PFilter Q}
     {𝒟 : Set (Set Q)} (hH : H.IsGeneric 𝒟)
     (h𝒟 : ∀ q, {r | (r ∈ range f ∧ r ≤ q) ∨ ¬∃ s, s ≤ r ∧ s ≤ q} ∈ 𝒟) {q : Q} (hq : q ∈ H) :
@@ -403,7 +422,7 @@ theorem IsGeneric.exists_apply_mem_and_le {ι : Sort*} {f : ι → Q} {H : PFilt
   · obtain ⟨s, -, hsr, hsq⟩ := H.directed r hr q hq
     exact (hrq ⟨s, hsr, hsq⟩).elim
 
-/-- A filter of `Q` meeting every dense set has the local range condition for a map with dense
+/-- A filter of {lean}`Q` meeting every dense set has the local range condition for a map with dense
 range. -/
 theorem IsGeneric.exists_apply_mem_and_le_of_isCoinitial {ι : Sort*} {f : ι → Q} {H : PFilter Q}
     (hd : IsCoinitial (range f)) (hH : H.IsGeneric {D | IsCoinitial D}) {q : Q} (hq : q ∈ H) :
@@ -419,7 +438,7 @@ variable {F : Type*} [FunLike F P Q] [OrderHomClass F P Q] {f : F}
 
 include hf hd in
 /-- Along an order-reflecting monotone map with dense range, the transported filter meets every
-dense set of `Q` exactly when `G` meets every dense set of `P`. -/
+dense set of {lean}`Q` exactly when {lean}`G` meets every dense set of {lean}`P`. -/
 theorem isGeneric_map_setOf_isCoinitial_iff :
     (G.map f).IsGeneric {D | IsCoinitial D} ↔ G.IsGeneric {D | IsCoinitial D} := by
   refine ⟨fun hG ↦ isGeneric_iff.2 fun D hD ↦ ?_, fun hG ↦ (isGeneric_map_iff f).2 <|
@@ -429,9 +448,9 @@ theorem isGeneric_map_setOf_isCoinitial_iff :
   exact ⟨p, (apply_mem_map_iff f hf).1 hq, hp⟩
 
 include hd in
-/-- Along an order-reflecting monotone map with dense range, a filter `H` of `Q` with the local
-range condition meets every dense set of `Q` exactly when its pullback meets every dense set of
-`P`. -/
+/-- Along an order-reflecting monotone map with dense range, a filter {lean}`H` of {lean}`Q` with
+the local range condition meets every dense set of {lean}`Q` exactly when its pullback meets every
+dense set of {lean}`P`. -/
 theorem isGeneric_comap_setOf_isCoinitial_iff {h : ∀ q ∈ H, ∃ p, f p ∈ H ∧ f p ≤ q} :
     (H.comap f hf h).IsGeneric {D | IsCoinitial D} ↔ H.IsGeneric {D | IsCoinitial D} := by
   conv_rhs => rw [← map_comap (hf := hf) (h := h)]

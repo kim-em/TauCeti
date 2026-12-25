@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.BetaPrime.Moments
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Random variables with a beta-prime law
 
@@ -39,7 +41,7 @@ theorem ae_mem_Ioi_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P) :
   hX.ae (TauCeti.Probability.ae_mem_Ioi_betaPrimeMeasure a b)
 
 /-- The threshold probability of a beta-prime random variable is zero at nonpositive thresholds
-and otherwise is the regularized incomplete Beta function at `x / (1 + x)`. -/
+and otherwise is the regularized incomplete Beta function at $`x / (1 + x)`. -/
 theorem measureReal_le_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P)
     (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     P.real {ω | X ω ≤ x} =
@@ -47,7 +49,7 @@ theorem measureReal_le_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P)
   let _ := isProbabilityMeasure_betaPrimeMeasure ha hb
   rw [hX.measureReal_le_eq_cdf, TauCeti.Probability.cdf_betaPrimeMeasure_eq ha hb]
 
-/-! ### Moments -/
+/-! ## Moments -/
 
 /-- A real power of a beta-prime random variable is integrable exactly between the two shape
 thresholds. -/
@@ -92,14 +94,14 @@ theorem integrable_betaPrimeMeasure_iff
     (TauCeti.Probability.integrable_id_betaPrimeMeasure_iff ha hb)
 
 /-- The expectation of a beta-prime random variable with finite first moment is
-`a / (b - 1)`. -/
+$`a / (b - 1)`. -/
 theorem integral_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P)
     (ha : 0 < a) (hb : 1 < b) :
     ∫ ω, X ω ∂P = a / (b - 1) := by
   rw [hX.integral_eq, TauCeti.Probability.integral_id_betaPrimeMeasure ha hb]
 
 /-- The variance of a beta-prime random variable with finite second moment is
-`a * (a + b - 1) / ((b - 2) * (b - 1) ^ 2)`. -/
+$`a \cdot (a + b - 1) / ((b - 2) \cdot (b - 1)^2)`. -/
 theorem variance_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P)
     (ha : 0 < a) (hb : 2 < b) :
     variance X P = a * (a + b - 1) / ((b - 2) * (b - 1) ^ 2) := by
@@ -107,8 +109,8 @@ theorem variance_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) P)
 
 /-! ### Exponential integrability -/
 
-/-- The exponential `exp (t * X)` of a beta-prime random variable is integrable exactly when
-`t ≤ 0`. -/
+/-- The exponential $`\exp (t \cdot X)` of a beta-prime random variable is integrable exactly when
+$`t \le 0`. -/
 theorem integrable_exp_mul_betaPrimeMeasure_iff
     (hX : HasLaw X (betaPrimeMeasure a b) P) (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔ t ≤ 0 := by

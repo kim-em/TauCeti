@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Probability.Exchangeability.MixedIID.Basic
 
+set_option doc.verso true
+
 /-!
 # The rectangle common ending for de Finetti
 
 This file provides a shared de Finetti common-ending adapter. If a measurable random probability
-measure `ν : Ω → ProbabilityMeasure α` has the expected rectangle factorization for every finite
-injective block of a coordinatewise `μ`-a.e. measurable family, then the family is `MixedIID`.
+measure $`\nu : \Omega \to \operatorname{ProbabilityMeasure}(\alpha)` has the expected rectangle
+factorization for every finite injective block of a coordinatewise $`\mu`-a.e. measurable family,
+then the family is {name}`TauCeti.Probability.MixedIID`.
 
-The work is done by the `MixedIIDWith` rectangle characterization
-(`mixedIIDWith_of_forall_rectangles`, next to its definition): rectangles generate the finite
-product σ-algebra by Mathlib's `generateFrom_pi` / `isPiSystem_pi`, and Tau Ceti's product-kernel
-API evaluates the mixture on rectangles. This file packages that as the existential wrapper. The
-joint-rectangle strengthening `conditionallyIID_of_jointRectangles` lives in
-`TauCeti.Probability.DeFinetti.ConditionalCommonEnding`.
+The work is done by the {name}`TauCeti.Probability.MixedIIDWith` rectangle characterization
+({name (full := TauCeti.Probability.mixedIIDWith_of_forall_rectangles)}`mixedIIDWith_of_forall_rectangles`,
+next to its definition): rectangles generate the finite product σ-algebra by Mathlib's
+{name}`generateFrom_pi` / {name}`isPiSystem_pi`, and Tau Ceti's product-kernel API evaluates the
+mixture on rectangles. This file packages that as the existential wrapper. The joint-rectangle
+strengthening
+{name (scope := "TauCeti.Probability.DeFinetti.ConditionalCommonEnding")}`TauCeti.Probability.conditionallyIID_of_jointRectangles`
+lives in {module -checked}`TauCeti.Probability.DeFinetti.ConditionalCommonEnding`.
 
 This is adapted from the rectangle common-ending strategy in
-`cameronfreer/exchangeability` (`DeFinetti/CommonEnding.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`), but stated over Tau Ceti's current
-`MixedIIDWith` and `ProbabilityMeasure.pi` APIs.
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+({module}`TauCeti.Probability.DeFinetti.CommonEnding`, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)),
+but stated over Tau Ceti's current {name}`TauCeti.Probability.MixedIIDWith` and
+{name (full := MeasureTheory.ProbabilityMeasure.pi)}`ProbabilityMeasure.pi` APIs.
 -/
 
 public section
@@ -39,8 +46,8 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Common de Finetti ending.** Rectangle-wise product-kernel factorization against a named
-mixing representative supplies a `MixedIID` witness for the family. -/
+/-- *Common de Finetti ending.* Rectangle-wise product-kernel factorization against a named
+mixing representative supplies a {name}`MixedIID` witness for the family. -/
 theorem mixedIID_of_mixingRepresentative {ι : Type*} {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ι → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (hX : ∀ i, AEMeasurable (X i) μ) (hν : Measurable ν)

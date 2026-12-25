@@ -10,25 +10,32 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Group.OrderIso
 public import Mathlib.Data.Fintype.Lattice
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smallest and the largest coordinate
 
-For a nonempty finite type `ι` and a linear order `α`, `TauCeti.minCoord a` and
-`TauCeti.maxCoord a` are the smallest and the largest coordinate of `a : ι → α`. Translating every
-coordinate by `c` translates both by `c` (`TauCeti.minCoord_add`, `TauCeti.maxCoord_add`), and
-subtracting the smallest coordinate lands on a point with nonnegative coordinates, one of which
-vanishes (`TauCeti.sub_minCoord_nonneg`, `TauCeti.exists_sub_minCoord_eq_zero`). They are the
-depth coordinates of the diagonal collars of the quadrant
-(`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`) and of the corner ball
-(`TauCeti.cornerBallFacesCollar`). Their continuity is in `TauCeti.Topology.Order.MinCoord`.
+For a nonempty finite type $`\iota` and a linear order $`\alpha`, {forward}`TauCeti.minCoord` $`a`
+and {forward}`TauCeti.maxCoord` $`a` are the smallest and the largest coordinate of
+$`a : \iota \to \alpha`. Translating every coordinate by $`c` translates both by $`c`
+({forward}`TauCeti.minCoord_add`, {forward}`TauCeti.maxCoord_add`), and subtracting the smallest
+coordinate lands on a point with nonnegative coordinates, one of which vanishes
+({forward}`TauCeti.sub_minCoord_nonneg`, {forward}`TauCeti.exists_sub_minCoord_eq_zero`). They are
+the depth coordinates of the diagonal collars of the quadrant
+({name (scope := "TauCeti.Geometry.Manifold.Corners.Collar")}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`)
+and of the corner ball
+({name (scope := "TauCeti.Geometry.Manifold.Corners.CornerBall")}`TauCeti.cornerBallFacesCollar`).
+Their continuity is in {module -checked}`TauCeti.Topology.Order.MinCoord`.
 
-When addition is monotone on both sides, `TauCeti.le_minCoord_add` gives
-superadditivity of the minimum and `TauCeti.maxCoord_add_le` gives subadditivity of the maximum.
-In an additive group with monotone right translations, `TauCeti.le_maxCoord_add_sub_of_eq_maxCoord`
-bounds the change from below at a maximizing coordinate. In a linearly ordered additive
-commutative group, `Finset.sum_maxCoord_sub_maxCoord_sum_erase_le` bounds the sum of the
-differences obtained by omitting each summand in turn.
+When addition is monotone on both sides, {forward}`TauCeti.le_minCoord_add` gives superadditivity of
+the minimum and {forward}`TauCeti.maxCoord_add_le` gives subadditivity of the maximum. In an
+additive group with monotone right translations,
+{forward}`TauCeti.le_maxCoord_add_sub_of_eq_maxCoord` bounds the change from below at a maximizing
+coordinate. In a linearly ordered additive commutative group,
+{forward}`Finset.sum_maxCoord_sub_maxCoord_sum_erase_le` bounds the sum of the differences obtained
+by omitting each summand in turn.
 -/
 
 public section
@@ -43,11 +50,11 @@ section LinearOrder
 
 variable [LinearOrder α]
 
-/-- The smallest coordinate of `a : ι → α`. -/
+/-- The smallest coordinate of $`a : \iota \to \alpha`. -/
 noncomputable def minCoord (a : ι → α) : α :=
   univ.inf' univ_nonempty a
 
-/-- The largest coordinate of `a : ι → α`. -/
+/-- The largest coordinate of $`a : \iota \to \alpha`. -/
 noncomputable def maxCoord (a : ι → α) : α :=
   univ.sup' univ_nonempty a
 
@@ -143,8 +150,9 @@ theorem exists_sub_minCoord_eq_zero (a : ι → α) : ∃ i, a i - minCoord a = 
   let ⟨i, hi⟩ := exists_eq_minCoord a
   ⟨i, sub_eq_zero.2 hi⟩
 
-/-- In an additive group with monotone right translations, adding `b` on the left increases
-the largest coordinate by at least `b i` at any maximizing coordinate `i` of `a`. -/
+/-- In an additive group with monotone right translations, adding {lean}`b` on the left increases
+the largest coordinate by at least {lean}`b i` at any maximizing coordinate {lean}`i` of {lean}`a`.
+-/
 theorem le_maxCoord_add_sub_of_eq_maxCoord {a : ι → α} {i : ι} (hi : a i = maxCoord a)
     (b : ι → α) : b i ≤ maxCoord (b + a) - maxCoord a := by
   rw [le_sub_iff_add_le, ← hi]

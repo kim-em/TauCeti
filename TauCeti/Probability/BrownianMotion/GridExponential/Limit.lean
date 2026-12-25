@@ -9,15 +9,17 @@ public import TauCeti.Probability.BrownianMotion.GridExponential.Basic
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 public import TauCeti.MeasureTheory.Function.UniformIntegrable
 
+set_option doc.verso true
+
 /-!
 # Limits of bounded Brownian grid likelihoods
 
-Suppose predictable heights on a family of deterministic grids share a bound `K`, and
-the elapsed grid lengths share a finite bound `T`. The grid likelihoods are uniformly
+Suppose predictable heights on a family of deterministic grids share a bound $`K`, and
+the elapsed grid lengths share a finite bound $`T`. The grid likelihoods are uniformly
 integrable. Consequently any limit in probability along a nontrivial countably generated
-filter is square integrable, the likelihoods converge to it in `L¹`, and its expectation is
-one. In particular, a finite real limit `L` of their logarithms gives a strictly positive
-normalized density `exp L`.
+filter is square integrable, the likelihoods converge to it in $`L^1`, and its expectation is
+one. In particular, a finite real limit $`L` of their logarithms gives a strictly positive
+normalized density $`\exp L`.
 
 These statements supply the passage to the limit in exponential-density approximations.
 They do not construct approximations to a stochastic integral or identify the limiting
@@ -28,7 +30,7 @@ Only dates and heights used by each finite grid need satisfy the grid hypotheses
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5 (exponential densities and bounded integrands).
 -/
 
@@ -46,7 +48,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ι : Type*} {τ : ι → ℕ → ℝ≥0} {θ : ι → ℕ → Ω → ℝ} {N : ι → ℕ}
 
 /-- Common bounds on heights and elapsed time give uniform integrability, including a uniform
-`L¹` bound, independently of the number and spacing of the dates in each grid. -/
+$`L^1` bound, independently of the number and spacing of the dates in each grid. -/
 theorem uniformIntegrable_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : ∀ k, MonotoneOn (τ k) (Iic (N k)))
     (hθ : ∀ k j, j < N k → Measurable[ℱ (τ k j)] (θ k j))
@@ -60,7 +62,7 @@ theorem uniformIntegrable_gridExponential (hW : IsFilteredPreBrownianReal ℱ W 
 variable {l : Filter ι} [l.IsCountablyGenerated]
 
 /-- A limit in probability of grid likelihoods with common height and time bounds retains
-their `L²` bound. -/
+their $`L^2` bound. -/
 theorem eLpNorm_two_le_of_tendstoInMeasure_gridExponential [NeBot l]
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : ∀ k, MonotoneOn (τ k) (Iic (N k)))
@@ -74,7 +76,7 @@ theorem eLpNorm_two_le_of_tendstoInMeasure_gridExponential [NeBot l]
       hW.eLpNorm_two_gridExponential_le (hτ k) (hθ k) (hK k) (hT k)) hZ
     (fun k ↦ (hW.memLp_two_gridExponential (hτ k) (hθ k) (hK k)).aestronglyMeasurable)
 
-/-- A limit in probability of grid likelihoods with common height and time bounds is in `L²`.
+/-- A limit in probability of grid likelihoods with common height and time bounds is in $`L^2`.
 No measurability or integrability hypothesis on the limit is needed. -/
 theorem memLp_two_of_tendstoInMeasure_gridExponential [NeBot l]
     (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -88,7 +90,8 @@ theorem memLp_two_of_tendstoInMeasure_gridExponential [NeBot l]
     (hW.eLpNorm_two_le_of_tendstoInMeasure_gridExponential hτ hθ hK hT hZ).trans_lt
       (by finiteness)
 
-/-- Convergence in probability upgrades to `L¹` convergence under common height and time bounds. -/
+/-- Convergence in probability upgrades to $`L^1` convergence under common height and time bounds.
+-/
 theorem tendsto_eLpNorm_gridExponential_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : ∀ k, MonotoneOn (τ k) (Iic (N k)))
     (hθ : ∀ k j, j < N k → Measurable[ℱ (τ k j)] (θ k j))
@@ -144,7 +147,7 @@ theorem tendstoInMeasure_gridExponential_of_log (hW : IsFilteredPreBrownianReal 
   simpa only [exp_log (gridExponential_pos _ _ _ _ _)] using h
 
 /-- A finite limit in probability of the grid log likelihoods exponentiates to a normalized,
-strictly positive density. Strict positivity follows pointwise from `Real.exp_pos`. -/
+strictly positive density. Strict positivity follows pointwise from {name}`Real.exp_pos`. -/
 theorem integral_exp_eq_one_of_tendstoInMeasure_log_gridExponential [NeBot l]
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : ∀ k, MonotoneOn (τ k) (Iic (N k)))

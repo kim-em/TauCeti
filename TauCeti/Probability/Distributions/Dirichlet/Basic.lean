@@ -12,13 +12,16 @@ public import TauCeti.MeasureTheory.Function.NormalizeWeights
 public import TauCeti.Probability.Distributions.Gamma.Pi
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.Geometry.Convex.ConvexSpace.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet distribution
 
-For a finite nonempty concentration vector `a`, the Dirichlet distribution is the law obtained by
-normalizing independent unit-rate Gamma variables of shapes `a i` by their sum.  This file defines
-that normalization and the resulting measure on `EuclideanSpace ℝ ι`.  The measure is
+For a finite nonempty concentration vector $`a`, the Dirichlet distribution is the law obtained by
+normalizing independent unit-rate Gamma variables of shapes $`a_i` by their sum.  This file defines
+that normalization and the resulting measure on {forward_lean}`EuclideanSpace ℝ ι`.  The measure is
 totalized to zero when the coordinate type is empty or any concentration parameter is
 nonpositive.
 
@@ -28,22 +31,23 @@ resulting measure is a probability measure, and it is concentrated on the standa
 
 ## Main definitions and results
 
-* `TauCeti.Probability.dirichletNormalize` normalizes a vector by its coordinate sum.
-* `TauCeti.Probability.dirichletMeasure` is the Dirichlet measure obtained from independent Gamma
-  variables.
-* `TauCeti.Probability.dirichletMeasure_eq_dirac_of_card_eq_one` evaluates the law on a
+* {forward}`TauCeti.Probability.dirichletNormalize` normalizes a vector by its coordinate sum.
+* {forward}`TauCeti.Probability.dirichletMeasure` is the Dirichlet measure obtained from independent
+  Gamma variables.
+* {forward}`TauCeti.Probability.dirichletMeasure_eq_dirac_of_card_eq_one` evaluates the law on a
   one-element coordinate type.
-* `TauCeti.Probability.isProbabilityMeasure_dirichletMeasure_iff` characterizes exactly when this
-  totalized measure is a probability measure.
-* `TauCeti.Probability.isFiniteMeasure_dirichletMeasure`: the totalized measure is finite for every
-  parameter.
-* `TauCeti.Probability.ae_pos_sum_pi_gammaMeasure` shows that the zero-denominator locus is null.
-* `TauCeti.Probability.ae_mem_stdSimplex_dirichletMeasure` and
-  `TauCeti.Probability.ae_sum_eq_one_dirichletMeasure` give the standard-simplex support.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_dirichletMeasure_iff` characterizes exactly
+  when this totalized measure is a probability measure.
+* {forward}`TauCeti.Probability.isFiniteMeasure_dirichletMeasure`: the totalized measure is finite
+  for every parameter.
+* {name}`TauCeti.Probability.ae_pos_sum_pi_gammaMeasure` shows that the zero-denominator locus is
+  null.
+* {forward}`TauCeti.Probability.ae_mem_stdSimplex_dirichletMeasure` and
+  {forward}`TauCeti.Probability.ae_sum_eq_one_dirichletMeasure` give the standard-simplex support.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -63,8 +67,8 @@ variable {ι : Type*} [Fintype ι]
 
 /-- Normalize a real vector by the sum of its coordinates.
 
-Lean's division on `ℝ` is totalized, so this map returns the zero vector when the coordinate sum
-vanishes. -/
+Lean's division on $`\mathbb{R}` is totalized, so this map returns the zero vector when the
+coordinate sum vanishes. -/
 def dirichletNormalize (x : ι → ℝ) : EuclideanSpace ℝ ι :=
   (EuclideanSpace.equiv ι ℝ).symm (normalizeWeights x)
 
@@ -103,7 +107,7 @@ theorem dirichletNormalize_const_mul {c : ℝ} (hc : c ≠ 0) (x : ι → ℝ) :
 /-! ### The measure and its support -/
 
 open Classical in
-/-- The Dirichlet measure with concentration vector `a`.
+/-- The Dirichlet measure with concentration vector {lean}`a`.
 
 For a positive concentration vector, this is the image of independent unit-rate Gamma laws under
 coordinate normalization.  For an empty coordinate type or any other concentration vector, it is

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.BrownianMotion.Integral.L2
 
+set_option doc.verso true
+
 /-!
 # Filtration invariance of the predictable L² Brownian integral
 
@@ -21,12 +23,13 @@ and identifying them with raw-filtration integrals. It does not assert that an a
 filtration enlargement preserves Brownian increment independence, or that all integrands
 of the enlarged filtration were predictable in the original one.
 
-The proof uses `l2Integral_unique`: both continuous linear maps have the same values on
-the smaller filtration's predictable rectangles.
+The proof uses
+{name (full := TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral_unique)}`l2Integral_unique`:
+both continuous linear maps have the same values on the smaller filtration's predictable rectangles.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2, elementary integrals and their L² completion.
 -/
 

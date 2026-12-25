@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Algebra.Order.BigOperators.Indicator
 public import TauCeti.Probability.DeFinetti.ViaKoopman.Decoupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorizing a whole block over an invariant event
 
-Iterating the one-coordinate decoupling across a block of length `r`.
+Iterating the one-coordinate decoupling across a block of length $`r`.
 
-The inductive step takes a block of length `r + 1` and peels its last coordinate, replacing
-`𝟙_{B_r}(x_r)` — the factor at index `Fin.last r` — by its conditional expectation given the
-shift-invariant σ-algebra, leaving a block of length `r`. The factors already peeled do not vanish:
-they accumulate as an invariants-measurable weight, which is exactly what the weighted decoupling
-chain carries.
+The inductive step takes a block of length $`r + 1` and peels its last coordinate, replacing
+$`𝟙_{B_r}(x_r)` — the factor at index {forward_lean}`Fin.last r` — by its conditional expectation
+given the shift-invariant σ-algebra, leaving a block of length $`r`. The factors already peeled do
+not vanish: they accumulate as an invariants-measurable weight, which is exactly what the weighted
+decoupling chain carries.
 
 ## Main results
 
-All three in the `ContractableLaw` namespace:
+All three in the {name}`TauCeti.Probability.ContractableLaw` namespace:
 
-* `setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_condExp` — the induction, in
-  conditional-expectation form, against an invariants-measurable weight;
-* `setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure`
+* {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_condExp)}`setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_condExp`
+  — the induction, in conditional-expectation form, against an invariants-measurable weight;
+* {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure)}`setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure`
   — the same with each conditional expectation replaced by the invariant conditional law it
   computes;
-* `setIntegral_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure`
-  — its `w = 1` specialisation, which is the form a cylinder-mass computation consumes.
+* {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure)}`setIntegral_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure`
+  — its $`w = 1` specialisation, which is the form a cylinder-mass computation consumes.
 
 ## Why the conditional expectation, not the witness
 
-The induction carries its accumulated factors as the *weight* of the next step, and the weighted
-transport demands a weight that is strictly measurable for `MeasurableSpace.invariants (shift α)`.
-A conditional expectation is, by `stronglyMeasurable_condExp`. The invariant conditional law `ν(B)`
-is only characterised up to a null set, so it cannot serve. Conversion happens once, at the end.
+The induction carries its accumulated factors as the _weight_ of the next step, and the weighted
+transport demands a weight that is strictly measurable for
+$`\operatorname{invariants}(\operatorname{shift}(\alpha))`. A conditional expectation is, by
+{name (full := MeasureTheory.stronglyMeasurable_condExp)}`stronglyMeasurable_condExp`. The invariant
+conditional law $`\nu(B)` is only characterised up to a null set, so it cannot serve. Conversion
+happens once, at the end.
 
-Everything stays in `ℝ`; the crossing to `ℝ≥0∞` belongs to the common ending, not here.
+Everything stays in $`\mathbb{R}`; the crossing to $`\mathbb{R}\ge0\infty` belongs to the common
+ending, not here.
 
-## Relation to the other `BlockFactorization` files
+## Relation to the other {module}`TauCeti.Probability.DeFinetti.ViaKoopman.BlockFactorization` files
 
-`DeFinetti/BlockFactorization.lean` and `DeFinetti/ViaL2/BlockFactorization.lean` prove the
-corresponding step for the martingale and `L²` routes, conditioning on the tail rather than on the
+{module -checked}`TauCeti.Probability.DeFinetti.BlockFactorization` and
+{module -checked}`TauCeti.Probability.DeFinetti.ViaL2.BlockFactorization` prove the corresponding
+step for the martingale and $`L^2` routes, conditioning on the tail rather than on the
 shift-invariant σ-algebra. Nothing is shared: the two σ-algebras can differ, with
-`invariants_shift_lt_pathTail` witnessing strictness over `Bool`-valued paths, and this file
-imports neither.
+{name (scope := "TauCeti.Probability.Process.Tail.ShiftInvariant")}`TauCeti.Probability.invariants_shift_lt_pathTail`
+witnessing strictness over {name}`Bool`-valued paths, and this file imports neither.
 
 ## Source
 
 The Koopman route follows Kallenberg's first proof (see References). No material is adapted from
-`cameronfreer/exchangeability`; the induction here is assembled from this repository's own weighted
-decoupling chain in `ViaKoopman/Decoupling.lean`.
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability); the induction here
+is assembled from this repository's own weighted decoupling chain in
+{module}`TauCeti.Probability.DeFinetti.ViaKoopman.Decoupling`.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1,
   Theorem 1.1.
 -/
 
@@ -73,7 +81,7 @@ namespace Probability
 variable {α : Type*} [MeasurableSpace α]
 
 /-- Multiplying an almost surely bounded weight by the conditional expectation of a coordinate
-indicator keeps the bound `1`. -/
+indicator keeps the bound $`1`. -/
 private theorem ae_abs_mul_condExp_indicator_le_one {ρ : Measure (ℕ → α)}
     {w : (ℕ → α) → ℝ} (hw_bdd : ∀ᵐ x ∂ρ, |w x| ≤ 1) (S : Set α) (j : ℕ) :
     ∀ᵐ x ∂ρ, |w x * ρ[fun y : ℕ → α => S.indicator (fun _ => (1 : ℝ)) (y j) |
@@ -89,9 +97,9 @@ private theorem ae_abs_mul_condExp_indicator_le_one {ρ : Measure (ℕ → α)}
 
 namespace ContractableLaw
 
-/-- **A block factorizes over an invariant event**, in conditional-expectation form.
+/-- *A block factorizes over an invariant event*, in conditional-expectation form.
 
-Peeling the last coordinate replaces `𝟙_{B_r}(x_r)` by its conditional expectation given the
+Peeling the last coordinate replaces $`𝟙_{B_r}(x_r)` by its conditional expectation given the
 shift-invariant σ-algebra; the factors already peeled ride along as the weight of the next step,
 which is why the whole chain is stated against one. -/
 theorem setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_condExp
@@ -150,7 +158,7 @@ theorem setIntegral_weight_mul_blockIndicatorProd_prefix_eq_prod_condExp
           simp only [Fin.prod_univ_castSucc, hEdef, Fin.val_castSucc, Fin.val_last]
           ring
 
-/-- **The block factorization, with the factors named as the invariant conditional law.**
+/-- *The block factorization, with the factors named as the invariant conditional law.*
 
 The conditional expectations of the theorem above are replaced by the invariant conditional law
 they compute. The weight is unchanged: the conversion is a pointwise a.e. identity between the
@@ -177,7 +185,7 @@ theorem
   filter_upwards [ae_restrict_of_ae hall] with x hx
   exact congrArg _ (Finset.prod_congr rfl fun i _ => hx i)
 
-/-- **The unweighted form**, which is what a cylinder-mass computation consumes: the `w = 1`
+/-- *The unweighted form*, which is what a cylinder-mass computation consumes: the $`w = 1`
 specialisation of the theorem above. -/
 theorem setIntegral_blockIndicatorProd_prefix_eq_prod_invariantConditionalProbabilityMeasure
     [StandardBorelSpace α] [Nonempty α]

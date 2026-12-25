@@ -10,28 +10,34 @@ public import TauCeti.Probability.Process.Filtration.AmbientNullAugmentation
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.Completion
 import TauCeti.Probability.Independence.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brownian motion on the usual augmentation
 
-A Brownian motion relative to a filtration remains Brownian after adjoining ambient null
-sets and making the filtration right-continuous. The completed measure is explicit: no
-completeness assumption on the original probability space is needed. Applied to the natural
-filtration, this supplies the usual augmented Brownian filtration used in continuous-time
-markets. The original-space `ambientNullAugmentation` also preserves the Brownian
-property under the original measure, without completing the ambient space.
+A Brownian motion relative to a filtration remains Brownian after adjoining ambient null sets and
+making the filtration right-continuous. The completed measure is explicit: no completeness
+assumption on the original probability space is needed. Applied to the natural filtration, this
+supplies the usual augmented Brownian filtration used in continuous-time markets. The original-space
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.ambientNullAugmentation)}`ambientNullAugmentation`
+also preserves the Brownian property under the original measure, without completing the ambient
+space.
 
-For right-continuation, increments starting strictly after `s` are independent of every
-right-continuous event at `s`. Taking their almost sure limit as their starting times decrease
-to `s` gives independence of the increment starting at `s` (and of the entire shifted increment
-process `t ↦ W (s + t) - W s` using right continuity at `s` alone; see
-`IsFilteredPreBrownianReal.indep_shift_rightCont`). For `IsFilteredPreBrownianReal.rightCont`,
+For right-continuation, increments starting strictly after $`s` are independent of every
+right-continuous event at $`s`. Taking their almost sure limit as their starting times decrease to
+$`s` gives independence of the increment starting at $`s` (and of the entire shifted increment
+process $`t \mapsto W (s + t) - W s` using right continuity at $`s` alone; see
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.indep_shift_rightCont)}`IsFilteredPreBrownianReal.indep_shift_rightCont`).
+For
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.rightCont)}`IsFilteredPreBrownianReal.rightCont`,
 only right continuity of paths at each fixed time is needed, and its exceptional set may depend on
 that time.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §2.7.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §2.7.
 -/
 
 public section
@@ -59,8 +65,8 @@ theorem rightCont (hW : IsFilteredPreBrownianReal ℱ W P)
   rw [hcomp, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono (measurable_pi_apply (⟨t, hst⟩ : Ici s)).comap_le
 
-/-- If paths are almost surely right-continuous at `s`, the entire shifted increment process
-`t ↦ W (s + t) - W s` is independent of the right-continuous slice `ℱ.rightCont s`. -/
+/-- If paths are almost surely right-continuous at {lean}`s`, the entire shifted increment process
+$`t \mapsto W (s + t) - W s` is independent of the right-continuous slice {lean}`ℱ.rightCont s`. -/
 theorem indep_shift_rightCont (hW : IsFilteredPreBrownianReal ℱ W P) {s : ℝ≥0}
     (hcont : ∀ᵐ ω ∂P, ContinuousWithinAt (W · ω) (Ioi s) s) :
     Indep (.comap (fun ω t ↦ W (s + t) ω - W s ω) inferInstance) (ℱ.rightCont s) P := by

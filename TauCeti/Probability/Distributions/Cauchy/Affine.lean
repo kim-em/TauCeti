@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.Cauchy.Basic
 import TauCeti.Probability.Distributions.Affine
 
+set_option doc.verso true
+
 /-!
 # Affine transport of Cauchy laws
 
-The affine image `a + b * X` of a Cauchy variable of location `m` and nonnegative scale
-`γ` is Cauchy with location `a + b * m` and scale `‖b‖₊ * γ`. This identity includes
-negative slopes, constant maps, and the zero-scale Dirac laws. In particular, every member
+The affine image $`a + b \cdot X` of a Cauchy variable of location $`m` and nonnegative scale
+$`\gamma` is Cauchy with location $`a + b \cdot m` and scale $`\|b\|_+ \cdot \gamma`. This identity
+includes negative slopes, constant maps, and the zero-scale Dirac laws. In particular, every member
 of the family is an affine image of the standard Cauchy law, including its Dirac boundary.
 
-The measure identity uses `TauCeti.Probability.charFun_cauchyMeasure` and uniqueness of
-characteristic functions, so no moment assumptions are needed. A `HasLaw` corollary makes
-the same parameter transformation available on arbitrary measurable source spaces.
+The measure identity uses {name}`TauCeti.Probability.charFun_cauchyMeasure` and uniqueness of
+characteristic functions, so no moment assumptions are needed. A {name}`ProbabilityTheory.HasLaw`
+corollary makes the same parameter transformation available on arbitrary measurable source spaces.
 -/
 
 public section
@@ -28,7 +30,7 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- An affine image of a Cauchy law has location `a + b * m` and scale `‖b‖₊ * γ`.
+/-- An affine image of a Cauchy law has location $`a + b \cdot m` and scale {lean}`‖b‖₊ * γ`.
 This holds at every slope, including zero, and at zero input scale. -/
 @[simp]
 theorem cauchyMeasure_map_affine (m : ℝ) (γ : ℝ≥0) (a b : ℝ) :

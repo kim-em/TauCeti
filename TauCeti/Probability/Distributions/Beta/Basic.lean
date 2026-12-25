@@ -14,6 +14,9 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary theory of the beta distribution
@@ -21,53 +24,56 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 This file develops the elementary moment theory of Mathlib's beta distribution. For positive
 shape parameters it computes mixed real-power moments, including their sharp integrability
 criterion, and obtains the natural moments, mean, and variance as special cases. It also records
-that the beta law is carried by `[0, 1]`, so every exponential moment exists.
+that the beta law is carried by $`[0, 1]`, so every exponential moment exists.
 
 ## Main results
 
-* `TauCeti.Probability.betaPDFReal_nonneg` — nonnegativity of the density;
-* `TauCeti.Probability.betaPDF_nat_add_one_eq` — the factorial formula at positive integer shapes;
-* `TauCeti.Probability.integrable_betaMeasure_iff` and `TauCeti.Probability.integral_betaMeasure_eq`
-  — integrability and
-  integration against the beta law, transferred to the real density;
-* `TauCeti.Probability.integral_betaMeasure_eq_one_div_beta_smul` — the same integral as the
-  reciprocal beta value times the integral of the unnormalized kernel;
-* `TauCeti.Probability.betaMeasure_eq_withDensity_restrict_Ioo` — the law is its density against
-  Lebesgue
-  measure on the open unit interval;
-* `TauCeti.Probability.support_betaMeasure` — the exact topological support at positive shapes;
-* `TauCeti.Probability.integrable_pow_betaMeasure` and
-  `TauCeti.Probability.integrable_pow_abs_betaMeasure` — integrability of natural powers;
-* `TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure` — without normalizing,
-  weighting `Beta(a, b)` by `x ^ q * (1 - x) ^ r` gives `B(a + q, b + r) / B(a, b)` times
-  `Beta(a + q, b + r)` whenever `0 < a + q` and `0 < b + r`. With `q = k` and `r = n - k` for
-  natural `k ≤ n` this is a beta prior times a binomial likelihood, up to the factor `C(n, k)`;
-* `TauCeti.Probability.integrable_rpow_mul_one_sub_rpow_betaMeasure_iff` — the exact integrability
-  criterion for mixed real powers;
-* `TauCeti.Probability.integral_rpow_mul_one_sub_rpow_betaMeasure` — the mixed real-power moments
-  as a quotient of beta values;
-* `TauCeti.Probability.betaMeasure_zero_left` and `TauCeti.Probability.betaMeasure_zero_right` —
-  at a zero shape the totalized beta law is the zero measure;
-* `TauCeti.Probability.integrable_rpow_betaMeasure_iff` and
-  `TauCeti.Probability.integral_rpow_betaMeasure` — the real moments `E[X ^ s]`, finite exactly
-  when `0 < α + s`, as a quotient of Gamma values;
-* `TauCeti.Probability.integral_pow_betaMeasure` — the natural raw moments as a quotient of Gamma
-  values;
-* `TauCeti.Probability.integral_id_betaMeasure` — the mean is `α / (α + β)`;
-* `TauCeti.Probability.variance_id_betaMeasure` — the variance is
-  `α * β / ((α + β) ^ 2 * (α + β + 1))`;
-* `TauCeti.Probability.integrableExpSet_id_betaMeasure` — every exponential moment exists.
-* the results in `ProbabilityTheory.HasLaw` with the same moment names transfer mixed real-power
-  moments, natural moments, the mean, variance, and exponential integrability to random variables
-  with a beta law.
+* {forward}`TauCeti.Probability.betaPDFReal_nonneg` — nonnegativity of the density;
+* {forward}`TauCeti.Probability.betaPDF_nat_add_one_eq` — the factorial formula at positive integer
+  shapes;
+* {forward}`TauCeti.Probability.integrable_betaMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_betaMeasure_eq` — integrability and integration against the
+  beta law, transferred to the real density;
+* {forward}`TauCeti.Probability.integral_betaMeasure_eq_one_div_beta_smul` — the same integral as
+  the reciprocal beta value times the integral of the unnormalized kernel;
+* {forward}`TauCeti.Probability.betaMeasure_eq_withDensity_restrict_Ioo` — the law is its density
+  against Lebesgue measure on the open unit interval;
+* {forward}`TauCeti.Probability.support_betaMeasure` — the exact topological support at positive
+  shapes;
+* {forward}`TauCeti.Probability.integrable_pow_betaMeasure` and
+  {forward}`TauCeti.Probability.integrable_pow_abs_betaMeasure` — integrability of natural powers;
+* {forward}`TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure` — without
+  normalizing, weighting $`\operatorname{Beta}(a, b)` by $`x^q \cdot (1 - x)^r` gives
+  $`B(a + q, b + r) / B(a, b)` times $`\operatorname{Beta}(a + q, b + r)` whenever $`0 < a + q` and
+  $`0 < b + r`. With $`q = k` and $`r = n - k` for natural $`k \le n` this is a beta prior times a
+  binomial likelihood, up to the factor $`C(n, k)`;
+* {forward}`TauCeti.Probability.integrable_rpow_mul_one_sub_rpow_betaMeasure_iff` — the exact
+  integrability criterion for mixed real powers;
+* {forward}`TauCeti.Probability.integral_rpow_mul_one_sub_rpow_betaMeasure` — the mixed real-power
+  moments as a quotient of beta values;
+* {forward}`TauCeti.Probability.betaMeasure_zero_left` and
+  {forward}`TauCeti.Probability.betaMeasure_zero_right` — at a zero shape the totalized beta law is
+  the zero measure;
+* {forward}`TauCeti.Probability.integrable_rpow_betaMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_rpow_betaMeasure` — the real moments $`E[X^s]`, finite
+  exactly when $`0 < \alpha + s`, as a quotient of Gamma values;
+* {forward}`TauCeti.Probability.integral_pow_betaMeasure` — the natural raw moments as a quotient of
+  Gamma values;
+* {forward}`TauCeti.Probability.integral_id_betaMeasure` — the mean is $`\alpha / (\alpha + \beta)`;
+* {forward}`TauCeti.Probability.variance_id_betaMeasure` — the variance is
+  $`\alpha \cdot \beta / ((\alpha + \beta)^2 \cdot (\alpha + \beta + 1))`;
+* {forward}`TauCeti.Probability.integrableExpSet_id_betaMeasure` — every exponential moment exists.
+* the results in {name}`ProbabilityTheory.HasLaw` with the same moment names transfer mixed
+  real-power moments, natural moments, the mean, variance, and exponential integrability to random
+  variables with a beta law.
 
 The moment calculation rewrites the density integral as Euler's beta integral — the real-valued
-`TauCeti.integral_rpow_mul_one_sub_rpow`, proved in
-`TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean` — and then uses the Gamma quotient.
+{name}`TauCeti.integral_rpow_mul_one_sub_rpow`, proved in
+{module}`TauCeti.Analysis.SpecialFunctions.Beta.Basic` — and then uses the Gamma quotient.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995.
 -/
 
@@ -79,7 +85,7 @@ open _root_.MeasureTheory ProbabilityTheory Set
 open scoped ENNReal NNReal ProbabilityTheory
 
 /-- For positive shape parameters the beta density is nonnegative: it vanishes off the open unit
-interval, and on it the normalizing constant `ProbabilityTheory.beta α β` is positive. -/
+interval, and on it the normalizing constant {lean}`ProbabilityTheory.beta α β` is positive. -/
 theorem betaPDFReal_nonneg {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
     0 ≤ betaPDFReal α β x := by
   rw [betaPDFReal]
@@ -89,8 +95,8 @@ theorem betaPDFReal_nonneg {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (x : ℝ)
       (Real.rpow_nonneg (sub_nonneg.mpr hx.2.le) _)
   · exact le_rfl
 
-/-- On the open unit interval, the beta density with shapes `a + 1` and `b + 1` is
-`(a + b + 1)! / (a! b!)` times `x ^ a * (1 - x) ^ b`. -/
+/-- On the open unit interval, the beta density with shapes $`a + 1` and $`b + 1` is
+$`(a + b + 1)! / (a! \, b!)` times $`x^a \cdot (1 - x)^b`. -/
 theorem betaPDF_nat_add_one_eq {a b : ℕ} {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
     betaPDF ((a : ℝ) + 1) ((b : ℝ) + 1) x =
       ENNReal.ofReal (((a + b + 1).factorial : ℝ) / (a.factorial * b.factorial) *
@@ -112,8 +118,8 @@ instance sigmaFinite_betaMeasure (α β : ℝ) : SigmaFinite (betaMeasure α β)
   rw [betaMeasure_eq_withDensity_ofReal]
   infer_instance
 
-/-- At first shape zero the beta density vanishes identically: `Real.Gamma 0 = 0`, so the
-normalizing factor `1 / ProbabilityTheory.beta 0 β` is zero. -/
+/-- At first shape zero the beta density vanishes identically: {lean}`Real.Gamma 0 = 0`, so the
+normalizing factor {lean}`1 / ProbabilityTheory.beta 0 β` is zero. -/
 @[simp]
 theorem betaPDFReal_zero_left (β x : ℝ) : betaPDFReal 0 β x = 0 := by
   simp [betaPDFReal, ProbabilityTheory.beta]
@@ -130,7 +136,7 @@ theorem betaMeasure_zero_left (β : ℝ) : betaMeasure 0 β = 0 := by
   rw [betaMeasure, h, withDensity_zero]
 
 /-- At second shape zero the real beta density vanishes identically, because the
-normalizing factor `1 / ProbabilityTheory.beta α 0` is zero. -/
+normalizing factor {lean}`1 / ProbabilityTheory.beta α 0` is zero. -/
 @[simp]
 theorem betaPDFReal_zero_right (α x : ℝ) : betaPDFReal α 0 x = 0 := by
   simp [betaPDFReal, ProbabilityTheory.beta]
@@ -146,7 +152,8 @@ theorem betaMeasure_zero_right (α : ℝ) : betaMeasure α 0 = 0 := by
   have h : betaPDF α 0 = 0 := funext (betaPDF_zero_right α)
   rw [betaMeasure, h, withDensity_zero]
 
-/-- Raising the first shape by one multiplies the beta density by `x * (α + β) / α`. -/
+/-- Raising the first shape by one multiplies the beta density by
+$`x \cdot (\alpha + \beta) / \alpha`. -/
 theorem betaPDFReal_add_one_left {α β : ℝ} (hα : α ≠ 0) (hαβ : α + β ≠ 0) (x : ℝ) :
     betaPDFReal (α + 1) β x = x * ((α + β) / α) * betaPDFReal α β x := by
   unfold betaPDFReal
@@ -161,7 +168,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a beta law with positive shape
+/-- *Integrability transfer.* A function is integrable against a beta law with positive shape
 parameters exactly when its density-weighted version is Lebesgue integrable. -/
 theorem integrable_betaMeasure_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {g : ℝ → E} :
     Integrable g (betaMeasure α β) ↔ Integrable fun x ↦ betaPDFReal α β x • g x := by
@@ -169,7 +176,7 @@ theorem integrable_betaMeasure_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {
   exact MeasureTheory.integrable_withDensity_ofReal_iff (measurable_betaPDFReal α β).aemeasurable
     (ae_of_all _ (betaPDFReal_nonneg hα hβ))
 
-/-- **Integral transfer.** An integral against a beta law with positive shape parameters is the
+/-- *Integral transfer.* An integral against a beta law with positive shape parameters is the
 density-weighted Lebesgue integral. -/
 theorem integral_betaMeasure_eq {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (g : ℝ → E) :
     ∫ x, g x ∂betaMeasure α β = ∫ x, betaPDFReal α β x • g x := by
@@ -177,7 +184,7 @@ theorem integral_betaMeasure_eq {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (g :
   exact MeasureTheory.integral_withDensity_ofReal (measurable_betaPDFReal α β).aemeasurable
     (ae_of_all _ (betaPDFReal_nonneg hα hβ)) g
 
-/-- **Integral transfer, kernel form.** An integral against a beta law with positive shape
+/-- *Integral transfer, kernel form.* An integral against a beta law with positive shape
 parameters is the reciprocal of the beta function times the integral of the unnormalized kernel
 over the open unit interval. -/
 theorem integral_betaMeasure_eq_one_div_beta_smul {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -260,9 +267,9 @@ private lemma betaPDFReal_mul_rpow_mul_one_sub_rpow {α β q s x : ℝ}
       rw [← Real.rpow_add hx.1, ← Real.rpow_add (sub_pos.mpr hx.2)]
       congr 3 <;> ring
 
-/-- Weighting the beta law of shapes `a` and `b` by `x ^ q * (1 - x) ^ r`, whenever `0 < a + q`
-and `0 < b + r`, gives the beta law of shapes `a + q` and `b + r`, scaled by the quotient
-`B(a + q, b + r) / B(a, b)` of beta functions. -/
+/-- Weighting the beta law of shapes {lean}`a` and {lean}`b` by $`x^q \cdot (1 - x)^r`, whenever
+$`0 < a + q` and $`0 < b + r`, gives the beta law of shapes $`a + q` and $`b + r`, scaled by the
+quotient $`B(a + q, b + r) / B(a, b)` of beta functions. -/
 theorem withDensity_rpow_mul_one_sub_rpow_betaMeasure {a b q r : ℝ} (hq : 0 < a + q)
     (hr : 0 < b + r) :
     ((betaMeasure a b).withDensity fun x ↦ ENNReal.ofReal (x ^ q * (1 - x) ^ r)) =
@@ -327,14 +334,14 @@ theorem integral_rpow_mul_one_sub_rpow_betaMeasure {α β q s : ℝ}
         TauCeti.integral_rpow_mul_one_sub_rpow hq hs]
     _ = beta (α + q) (β + s) / beta α β := by ring
 
-/-- A real power `x ^ s` of a beta variable is integrable exactly when `0 < α + s`. -/
+/-- A real power $`x^s` of a beta variable is integrable exactly when $`0 < \alpha + s`. -/
 @[simp]
 theorem integrable_rpow_betaMeasure_iff {α β s : ℝ} (hα : 0 < α) (hβ : 0 < β) :
     Integrable (fun x : ℝ ↦ x ^ s) (betaMeasure α β) ↔ 0 < α + s := by
   simpa [hβ] using integrable_rpow_mul_one_sub_rpow_betaMeasure_iff (q := s) (s := 0) hα hβ
 
-/-- The real moment of order `s` of a beta distribution with positive shape parameters, for
-`0 < α + s`, as a quotient of Gamma values. -/
+/-- The real moment of order {lean}`s` of a beta distribution with positive shape parameters, for
+$`0 < \alpha + s`, as a quotient of Gamma values. -/
 @[simp]
 theorem integral_rpow_betaMeasure {α β s : ℝ} (hα : 0 < α) (hβ : 0 < β) (hs : 0 < α + s) :
     ∫ x, x ^ s ∂betaMeasure α β =
@@ -354,7 +361,7 @@ theorem integral_rpow_betaMeasure {α β s : ℝ} (hα : 0 < α) (hβ : 0 < β) 
         (Real.Gamma_pos_of_pos hs).ne', (Real.Gamma_pos_of_pos (add_pos hα hβ)).ne',
         (Real.Gamma_pos_of_pos (add_pos hs hβ)).ne']
 
-/-- The `n`th raw moment of a beta distribution with positive shape parameters. -/
+/-- The {lean}`n`th raw moment of a beta distribution with positive shape parameters. -/
 @[simp]
 theorem integral_pow_betaMeasure {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (n : ℕ) :
     ∫ x, x ^ n ∂betaMeasure α β =
@@ -375,9 +382,10 @@ theorem integral_pow_betaMeasure_eq_prod {α β : ℝ} (hα : 0 < α) (hβ : 0 <
   field_simp [(Real.Gamma_pos_of_pos hα).ne',
     (Real.Gamma_pos_of_pos (add_pos hα hβ)).ne']
 
-/-- `Real.Gamma` two steps up: `Γ (x + 2) = (x + 1) * x * Γ x`. The second raw moment of a beta
-law evaluates `Real.Gamma` at `α + 2` and at `α + β + 2`, and this is the shape in which those two
-values are compared with `Real.Gamma α` and `Real.Gamma (α + β)`. -/
+/-- {name}`Real.Gamma` two steps up: $`\Gamma(x + 2) = (x + 1) \cdot x \cdot \Gamma(x)`. The second
+raw moment of a beta law evaluates {name}`Real.Gamma` at $`\alpha + 2` and at $`\alpha + \beta + 2`,
+and this is the shape in which those two values are compared with {forward_lean}`Real.Gamma α` and
+{forward_lean}`Real.Gamma (α + β)`. -/
 private lemma Gamma_add_two {x : ℝ} (hx : 0 < x) :
     Real.Gamma (x + 2) = (x + 1) * x * Real.Gamma x := by
   have hx2 : x + 2 = x + 1 + 1 := by ring

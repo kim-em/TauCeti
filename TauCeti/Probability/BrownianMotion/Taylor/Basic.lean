@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.Taylor.Partitions
 public import TauCeti.Probability.BrownianMotion.Taylor.Parameter
 
+set_option doc.verso true
+
 /-!
 # Second-order Taylor expansions along Brownian partitions
 
@@ -25,7 +27,7 @@ sequence is asserted.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 

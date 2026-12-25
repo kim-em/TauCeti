@@ -8,36 +8,40 @@ module
 public import TauCeti.Probability.DeFinetti.ViaL2.EmpiricalToDirecting
 public import TauCeti.Probability.Process.DisjointWindow
 public import TauCeti.MeasureTheory.Function.ProductL1Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous convergence of a product of indicator block averages
 
 For a contractable process on a standard Borel state space, the block averages of finitely many
-indicators over **pairwise disjoint** windows converge in `L¹`, simultaneously, to the product of
+indicators over *pairwise disjoint* windows converge in $`L^1`, simultaneously, to the product of
 the corresponding directing-measure evaluations:
 
-```text
+```
 ∫ |∏ i, blockAverage 𝟙_{B i} (window (n+1) i) - ∏ i, (tailConditionalMeasure ω).real (B i)| dμ → 0.
 ```
 
-The selections are `disjointWindow i`, so factor `i` occupies `[(i+1)(n+1), (i+2)(n+1))`. Distinct
-factors never collide (`disjointWindow_ne`), and the windows move outward as the length grows —
-which is exactly what fixed starts cannot do, since windows from distinct fixed starts overlap once
-the common length exceeds the gap between the starts.
+The selections are {forward_lean (ns := TauCeti.Probability.Contractable)}`disjointWindow i`, so
+factor $`i` occupies $`[(i+1)(n+1), (i+2)(n+1))`. Distinct factors never collide
+({name (full := TauCeti.Probability.disjointWindow_ne)}`disjointWindow_ne`), and the windows move
+outward as the length grows — which is exactly what fixed starts cannot do, since windows from
+distinct fixed starts overlap once the common length exceeds the gap between the starts.
 
 Two ingredients meet here.
 
-*Each factor converges.* The indicator-to-directing-measure convergence in
-`ViaL2/EmpiricalToDirecting.lean` accepts any eventually-injective moving selection. The general
-theorem below therefore takes an arbitrary family of such selections; cross-factor disjointness is
-not needed for the convergence, only for what the terms mean downstream. The limit does not
-depend on the selection,
-so all `m` factors converge to their directing-measure evaluations against the *same* directing
-measure.
+_Each factor converges._ The indicator-to-directing-measure convergence in
+{module}`TauCeti.Probability.DeFinetti.ViaL2.EmpiricalToDirecting` accepts any eventually-injective
+moving selection. The general theorem below therefore takes an arbitrary family of such selections;
+cross-factor disjointness is not needed for the convergence, only for what the terms mean
+downstream. The limit does not depend on the selection, so all $`m` factors converge to their
+directing-measure evaluations against the _same_ directing measure.
 
-*The product follows.* `tendsto_integral_norm_prod_sub_prod` turns finitely many `L¹`
-convergences into convergence of the product, and indicators supply the unit-ball bounds it needs
-on both sides.
+_The product follows._
+{name (full := TauCeti.MeasureTheory.tendsto_integral_norm_prod_sub_prod)}`tendsto_integral_norm_prod_sub_prod`
+turns finitely many $`L^1` convergences into convergence of the product, and indicators supply the
+unit-ball bounds it needs on both sides.
 -/
 
 public section
@@ -54,13 +58,13 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
 namespace Contractable
 
-/-- **Simultaneous convergence of a product of indicator block averages.** For a contractable
-process on a standard Borel state space and finitely many measurable sets `B i`, each read along
-its own selection `k i`, the product of the block averages converges in `L¹` to the product of the
-directing-measure evaluations.
+/-- *Simultaneous convergence of a product of indicator block averages.* For a contractable
+process on a standard Borel state space and finitely many measurable sets $`B_i`, each read along
+its own selection $`k_i`, the product of the block averages converges in $`L^1` to the product of
+the directing-measure evaluations.
 
 Only each selection's own eventual injectivity is used; nothing here needs the selections to be
-disjoint from one another. Disjointness matters for what the *terms* mean downstream, not for the
+disjoint from one another. Disjointness matters for what the _terms_ mean downstream, not for the
 convergence. -/
 theorem tendsto_integral_abs_prod_blockAverage_indicator_sub_prod_directingMeasure
     [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
@@ -106,8 +110,8 @@ theorem tendsto_integral_abs_prod_blockAverage_indicator_sub_prod_directingMeasu
       (fun i _ n => ae_of_all _ fun ω => hF_le i n ω)
       (fun i _ => ae_of_all _ fun ω => hg_le i ω) hconv
 
-/-- **The disjoint-window instance.** The block averages are of indicators, as in the general
-theorem above; reading factor `i` along `disjointWindow i` keeps distinct factors in disjoint
+/-- *The disjoint-window instance.* The block averages are of indicators, as in the general theorem
+above; reading factor $`i` along {forward_lean}`disjointWindow i` keeps distinct factors in disjoint
 blocks at every length, which is the configuration a finite-block factorization consumes. -/
 theorem tendsto_integral_abs_prod_blockAverage_indicator_disjointWindow_sub_prod_directingMeasure
     [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}

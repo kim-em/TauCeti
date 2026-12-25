@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Beta.Basic
 import TauCeti.Probability.Distributions.Beta.Measurability
 public import TauCeti.Probability.Distributions.Binomial.Measurability
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The beta-binomial distribution
@@ -22,18 +25,20 @@ because Beta laws are concentrated on the open unit interval.
 
 ## Main results
 
-* `TauCeti.Probability.betaBinomialMeasure` is the Beta mixture of binomial laws;
-* `TauCeti.Probability.betaBinomialMeasure_real_singleton` gives its mass function;
-* `TauCeti.Probability.betaBinomialMeasure_eq_sum_dirac` gives its finite Dirac-sum form;
-* `TauCeti.Probability.betaBinomialMeasure_singleton_ne_zero_iff` identifies its support;
-* `TauCeti.Probability.integrable_betaBinomialMeasure` proves integrability of every observable;
-* `TauCeti.Probability.integral_betaBinomialMeasure` integrates by the finite mass formula;
-* `TauCeti.Probability.integral_betaBinomialMeasure_eq_integral` integrates via the mixture;
-* `TauCeti.Probability.measurable_betaBinomialMeasure` gives joint parameter measurability.
+* {forward}`TauCeti.Probability.betaBinomialMeasure` is the Beta mixture of binomial laws;
+* {forward}`TauCeti.Probability.betaBinomialMeasure_real_singleton` gives its mass function;
+* {forward}`TauCeti.Probability.betaBinomialMeasure_eq_sum_dirac` gives its finite Dirac-sum form;
+* {forward}`TauCeti.Probability.betaBinomialMeasure_singleton_ne_zero_iff` identifies its support;
+* {forward}`TauCeti.Probability.integrable_betaBinomialMeasure` proves integrability of every
+  observable;
+* {forward}`TauCeti.Probability.integral_betaBinomialMeasure` integrates by the finite mass formula;
+* {forward}`TauCeti.Probability.integral_betaBinomialMeasure_eq_integral` integrates via the
+  mixture;
+* {forward}`TauCeti.Probability.measurable_betaBinomialMeasure` gives joint parameter measurability.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -50,10 +55,11 @@ private theorem measurable_binomialExtension (n : ℕ) :
     Measurable fun p : ℝ => binomial n (Set.projIcc 0 1 zero_le_one p) := by
   fun_prop
 
-/-- The beta-binomial law with trial count `n` and positive Beta shapes `a` and `b`.
+/-- The beta-binomial law with trial count {lean}`n` and positive Beta shapes {lean}`a` and
+{lean}`b`.
 
-It is the mixture of `Binomial(n, p)` against `Beta(a, b)`. Invalid shape parameters give the zero
-measure. -/
+It is the mixture of $`\operatorname{Binomial}(n, p)` against $`\operatorname{Beta}(a, b)`. Invalid
+shape parameters give the zero measure. -/
 def betaBinomialMeasure (n : ℕ) (a b : ℝ) : Measure ℕ :=
   if 0 < a ∧ 0 < b then
     (betaMeasure a b).bind fun p => binomial n (Set.projIcc 0 1 zero_le_one p)
@@ -128,7 +134,7 @@ theorem betaBinomialMeasure_real_singleton {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
   · have hchoose : n.choose k = 0 := Nat.choose_eq_zero_of_lt (Nat.lt_of_not_ge hkn)
     simp [hchoose]
 
-/-- The `ENNReal` mass of a beta-binomial law. -/
+/-- The {name}`ENNReal` mass of a beta-binomial law. -/
 @[simp]
 theorem betaBinomialMeasure_singleton {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (n k : ℕ) :

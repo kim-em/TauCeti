@@ -14,65 +14,72 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Borel
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large deviation upper bounds for beta-gas empirical measures
 
-For `N` particles, the beta-gas weight is
-`exp (-(β N / 2) ∑ V(xᵢ)) ∏_{i<j} |xᵢ - xⱼ| ^ β`. Away from collisions it equals
-`exp (-(β / 2) (N² D(x) + ∑ V(xᵢ)))`, where `D(x)` is the off-diagonal logarithmic energy of the
-configuration, the normalized sum of the weighted logarithmic kernel over ordered pairs of distinct
-indices. A lower bound `e` for `D` on a set of configurations therefore bounds the weight there
-by `exp (-(β / 2) N² e)` times the product weight `∏ exp (-(β / 2) V(xᵢ))`, whose integral is
-the `N`-th power of `∫ exp (-(β / 2) V)`.
+For $`N` particles, the beta-gas weight is
+$`\exp\left(-\frac{\beta N}{2} \sum V(x_i)\right) \prod_{i<j} |x_i - x_j|^\beta`. Away from
+collisions it equals $`\exp\left(-\frac{\beta}{2} \left(N^2 D(x) + \sum V(x_i)\right)\right)`, where
+$`D(x)` is the off-diagonal logarithmic energy of the configuration, the normalized sum of the
+weighted logarithmic kernel over ordered pairs of distinct indices. A lower bound $`e` for $`D` on a
+set of configurations therefore bounds the weight there by $`\exp (-(\beta / 2) N^2 e)` times the
+product weight $`\prod \exp(-(\beta / 2) V(x_i))`, whose integral is the $`N`-th power of
+$`\int \exp(-(\beta / 2) V)`.
 
-This file proves the upper-bound half of the large deviation estimates at speed `N²` for the law of
-the empirical measure `L_N` under the unnormalized gas (Anderson–Guionnet–Zeitouni,
-Theorem 2.6.1).
-Capping the kernel at height `M` gives `D(x) ≥ E_M(L_N) - M / N` for the lower semicontinuous
-truncated energy `E_M`; since the energy `E_V` is the supremum of the `E_M`, every real
-`t < E_V(μ)` admits an open neighbourhood `U` of `μ` to which the law of `L_N` gives mass at most
-`exp (-(β / 2) t N²)` on the exponential scale. The kernel also dominates the confinement term
-`f(x) + f(y)`, `f(x) = V(x) / 2 - log (1 + |x|)`, so a large confinement moment of `L_N` forces
-a large `D`; the confinement-moment sublevel sets are weakly compact, so these laws are
-exponentially tight. A finite cover of the compact part of a closed set combines the two estimates
-into the closed-set upper bound `limsup N⁻² log ∫_{L_N ∈ F} weight ≤ -(β / 2) inf_F E_V`, and the
-whole space gives the free-energy bound `limsup N⁻² log Z_N ≤ -(β / 2) inf E_V`. The local lower
-bound at measures with a bounded density is in
-`TauCeti.Probability.Distributions.BetaGas.LargeDeviation.LowerBound`.
+This file proves the upper-bound half of the large deviation estimates at speed $`N^2` for the law
+of the empirical measure $`L_N` under the unnormalized gas (Anderson–Guionnet–Zeitouni, Theorem
+2.6.1). Capping the kernel at height $`M` gives $`D(x) \ge E_M(L_N) - M / N` for the lower
+semicontinuous truncated energy $`E_M`; since the energy $`E_V` is the supremum of the $`E_M`, every
+real $`t < E_V(\mu)` admits an open neighbourhood $`U` of $`\mu` to which the law of $`L_N` gives
+mass at most $`\exp (-(\beta / 2) t N^2)` on the exponential scale. The kernel also dominates the
+confinement term $`f(x) + f(y)`, $`f(x) = V(x) / 2 - \log (1 + |x|)`, so a large confinement moment
+of $`L_N` forces a large $`D`; the confinement-moment sublevel sets are weakly compact, so these
+laws are exponentially tight. A finite cover of the compact part of a closed set combines the two
+estimates into the closed-set upper bound
+$`\limsup N^{-2} \log \int_{L_N \in F} \operatorname{weight} \le -(\beta / 2) \inf_F E_V`, and the
+whole space gives the free-energy bound $`\limsup N^{-2} \log Z_N \le -(\beta / 2) \inf E_V`. The
+local lower bound at measures with a bounded density is in
+{module -checked}`TauCeti.Probability.Distributions.BetaGas.LargeDeviation.LowerBound`.
 
-Throughout, `N = n + 1` particles are indexed by `n : ℕ`, the inverse speed is `(n + 1)⁻²`, and
-`exp (-(β / 2) V)` is integrable and `V` is lower semicontinuous. The local bounds also take the
-kernel bounded below; exponential tightness and the closed-set and free-energy bounds take `f`
-tending to infinity, which gives such a kernel bound. Both hold under the growth condition
-`liminf V(x) / log |x| > 2 β' / β`, `β' > 1`, `β' ≥ β`, of
-`TauCeti.Probability.Distributions.BetaGas.Normalizability`.
+Throughout, $`N = n + 1` particles are indexed by $`n : \mathbb{N}`, the inverse speed is
+$`(n + 1)^{-2}`, and $`\exp (-(\beta / 2) V)` is integrable and $`V` is lower semicontinuous. The
+local bounds also take the kernel bounded below; exponential tightness and the closed-set and
+free-energy bounds take $`f` tending to infinity, which gives such a kernel bound. Both hold under
+the growth condition $`\liminf V(x) / \log |x| > 2 \beta' / \beta`, $`\beta' > 1`,
+$`\beta' \ge \beta`, of
+{module -checked}`TauCeti.Probability.Distributions.BetaGas.Normalizability`.
 
 ## Main results
 
-* `TauCeti.Probability.betaGasWeight_eq_exp_offDiag`: the weight off collisions in terms of the
-  off-diagonal energy.
-* `TauCeti.Probability.betaGasWeight_le_exp_mul_prod`: the pointwise bound of the weight by an
-  off-diagonal energy lower bound.
-* `TauCeti.Probability.setLIntegral_betaGasWeight_le`: its integrated form.
-* `TauCeti.Probability.integrable_betaGasWeight_of_tendsto_logarithmicConfinement`: the weight is
-  integrable for every number of particles.
-* `TauCeti.Probability.map_withDensity_betaGasWeight_univ`: for an integrable weight, the law of
-  the empirical measure under the unnormalized gas has total mass the partition function.
-* `TauCeti.Probability.limsup_betaGasWeight_le_of_le_offDiagLogarithmicEnergy`: an off-diagonal
-  energy lower bound `c - d / N` on a measurable set of measures gives the rate `-(β / 2) c`.
-* `TauCeti.Probability.exists_isOpen_limsup_betaGasWeight_le`: the local upper bound at a
+* {forward}`TauCeti.Probability.betaGasWeight_eq_exp_offDiag`: the weight off collisions in terms of
+  the off-diagonal energy.
+* {forward}`TauCeti.Probability.betaGasWeight_le_exp_mul_prod`: the pointwise bound of the weight by
+  an off-diagonal energy lower bound.
+* {forward}`TauCeti.Probability.setLIntegral_betaGasWeight_le`: its integrated form.
+* {forward}`TauCeti.Probability.integrable_betaGasWeight_of_tendsto_logarithmicConfinement`: the
+  weight is integrable for every number of particles.
+* {forward}`TauCeti.Probability.map_withDensity_betaGasWeight_univ`: for an integrable weight, the
+  law of the empirical measure under the unnormalized gas has total mass the partition function.
+* {forward}`TauCeti.Probability.limsup_betaGasWeight_le_of_le_offDiagLogarithmicEnergy`: an
+  off-diagonal energy lower bound $`c - d / N` on a measurable set of measures gives the rate
+  $`-(\beta / 2) c`.
+* {forward}`TauCeti.Probability.exists_isOpen_limsup_betaGasWeight_le`: the local upper bound at a
   measure.
-* `TauCeti.Probability.isExponentiallyTight_empiricalMeasureOfFintype_betaGasWeight`: exponential
-  tightness.
-* `TauCeti.Probability.iInf_nhds_limsup_betaGasWeight_le`: the local upper bound in infimum form,
-  with rate `-(β / 2) E_V(μ)`.
-* `TauCeti.Probability.limsup_betaGasWeight_le_of_isClosed`: the closed-set upper bound.
-* `TauCeti.Probability.limsup_log_betaGasPartitionFunction_le`: the free-energy upper bound.
+* {forward}`TauCeti.Probability.isExponentiallyTight_empiricalMeasureOfFintype_betaGasWeight`:
+  exponential tightness.
+* {forward}`TauCeti.Probability.iInf_nhds_limsup_betaGasWeight_le`: the local upper bound in infimum
+  form, with rate $`-(\beta / 2) E_V(\mu)`.
+* {forward}`TauCeti.Probability.limsup_betaGasWeight_le_of_isClosed`: the closed-set upper bound.
+* {forward}`TauCeti.Probability.limsup_log_betaGasPartitionFunction_le`: the free-energy upper
+  bound.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.6.1, Theorem 2.6.1 and its proof, pp. 73–79.
 -/
 
@@ -87,7 +94,7 @@ namespace TauCeti.Probability
 
 variable {V : ℝ → ℝ} {β : ℝ}
 
-/-- Off collisions, the beta-gas weight is the exponential of `-(β / 2)` times the scaled
+/-- Off collisions, the beta-gas weight is the exponential of $`-(\beta / 2)` times the scaled
 off-diagonal energy plus one copy of the potential sum. -/
 theorem betaGasWeight_eq_exp_offDiag (V : ℝ → ℝ) {n : ℕ} {x : Fin n → ℝ}
     (hx : Function.Injective x) :
@@ -104,8 +111,9 @@ theorem betaGasWeight_eq_exp_offDiag (V : ℝ → ℝ) {n : ℕ} {x : Fin n → 
   push_cast
   ring
 
-/-- A real lower bound `e` for the off-diagonal energy of a configuration bounds its beta-gas
-weight by `exp (-(β / 2) n² e)` times the product weight `∏ exp (-(β / 2) V(xᵢ))`. -/
+/-- A real lower bound {lean}`e` for the off-diagonal energy of a configuration bounds its beta-gas
+weight by $`\exp (-(\beta / 2) n^2 e)` times the product weight $`\prod \exp(-(\beta / 2) V(x_i))`.
+-/
 theorem betaGasWeight_le_exp_mul_prod (hβ : 0 ≤ β) (V : ℝ → ℝ) {n : ℕ} {x : Fin n → ℝ}
     {e : ℝ} (he : (e : EReal) ≤ offDiagLogarithmicEnergy V x) :
     betaGasWeight n β V x ≤
@@ -123,9 +131,9 @@ theorem betaGasWeight_le_exp_mul_prod (hβ : 0 ≤ β) (V : ℝ → ℝ) {n : �
   · rw [(betaGasWeight_eq_zero_iff n hβ.ne' V).mpr hx]
     positivity
 
-/-- **Integrated weight bound.** On a measurable set of configurations whose off-diagonal energy
-is at least `e`, the beta-gas weight integrates to at most
-`exp (-(β / 2) n² e) (∫ exp (-(β / 2) V)) ^ n`. -/
+/-- *Integrated weight bound.* On a measurable set of configurations whose off-diagonal energy
+is at least {lean}`e`, the beta-gas weight integrates to at most
+$`\exp(-(\beta / 2) n^2 e) \left(\int \exp(-(\beta / 2) V)\right)^n`. -/
 theorem setLIntegral_betaGasWeight_le (hβ : 0 ≤ β)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {n : ℕ} {S : Set (Fin n → ℝ)}
     (hS : MeasurableSet S) {e : ℝ} (he : ∀ x ∈ S, (e : EReal) ≤ offDiagLogarithmicEnergy V x) :
@@ -147,10 +155,10 @@ theorem setLIntegral_betaGasWeight_le (hβ : 0 ≤ β)
         rw [integral_const_mul,
           integral_fintype_prod_volume_eq_pow (fun y ↦ exp (-(β / 2) * V y)), Fintype.card_fin]
 
-/-- **Integrability of the weight.** For a lower semicontinuous potential `V` whose confinement
-term tends to infinity, with `exp (-(β / 2) V)` integrable, the beta-gas weight of every number of
-particles is integrable: the confinement term is bounded below by some `b`, so the off-diagonal
-energy of `n` particles is at least `2 (n - 1) b / n`. -/
+/-- *Integrability of the weight.* For a lower semicontinuous potential {lean}`V` whose confinement
+term tends to infinity, with $`\exp (-(\beta / 2) V)` integrable, the beta-gas weight of every
+number of particles is integrable: the confinement term is bounded below by some $`b`, so the
+off-diagonal energy of {lean}`n` particles is at least $`2 (n - 1) b / n`. -/
 theorem integrable_betaGasWeight_of_tendsto_logarithmicConfinement (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) (n : ℕ) :
@@ -176,7 +184,7 @@ theorem integrable_betaGasWeight_of_tendsto_logarithmicConfinement (hV : LowerSe
   exact hle.trans_lt ENNReal.ofReal_lt_top
 
 /-- For an integrable weight, the law of the empirical measure under the unnormalized beta gas of
-`N = n + 1` particles has total mass the partition function. -/
+$`N = n + 1` particles has total mass the partition function. -/
 theorem map_withDensity_betaGasWeight_univ {n : ℕ} (hw : Integrable (betaGasWeight (n + 1) β V)) :
     (volume.withDensity fun x ↦ ENNReal.ofReal (betaGasWeight (n + 1) β V x)).map
       empiricalMeasureOfFintype univ = ENNReal.ofReal (betaGasPartitionFunction (n + 1) β V) := by
@@ -184,10 +192,10 @@ theorem map_withDensity_betaGasWeight_univ {n : ℕ} (hw : Integrable (betaGasWe
     withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
     ofReal_betaGasPartitionFunction _ _ _ hw]
 
-/-- **Energy lower bounds give rates.** If every configuration of `N = n + 1` particles whose
-empirical measure lies in a measurable set `U` has off-diagonal energy at least `c - d / N`, then
-the law of the empirical measure under the unnormalized beta gas gives `U` mass at most
-`exp (-(β / 2) c N²)` on the exponential scale `N²`. -/
+/-- *Energy lower bounds give rates.* If every configuration of $`N = n + 1` particles whose
+empirical measure lies in a measurable set {lean}`U` has off-diagonal energy at least $`c - d / N`,
+then the law of the empirical measure under the unnormalized beta gas gives {lean}`U` mass at most
+$`\exp (-(\beta / 2) c N^2)` on the exponential scale $`N^2`. -/
 theorem limsup_betaGasWeight_le_of_le_offDiagLogarithmicEnergy (hβ : 0 ≤ β)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {U : Set (ProbabilityMeasure ℝ)}
     (hU : MeasurableSet U) {c d : ℝ}
@@ -206,8 +214,9 @@ theorem limsup_betaGasWeight_le_of_le_offDiagLogarithmicEnergy (hβ : 0 ≤ β)
   exact (setLIntegral_betaGasWeight_le hβ hint hS fun x hx ↦ he n x hx).trans_eq
     (by rw [mul_left_comm (-(β / 2))])
 
-/-- If the empirical measure of `x` has confinement moment, shifted by a lower bound `b` of the
-confinement term `f`, above `R`, then `card ι * (R + b) ≤ ∑ f(xᵢ)`. -/
+/-- If the empirical measure of {lean}`x` has confinement moment, shifted by a lower bound {lean}`b`
+of the confinement term $`f`, above {lean}`R`, then
+$`\operatorname{card}(\iota) (R + b) \le \sum f(x_i)`. -/
 private theorem card_mul_add_le_sum_logarithmicConfinement {b R : ℝ}
     (hb : ∀ y, b ≤ logarithmicConfinement V y) {ι : Type*} [Fintype ι] [Nonempty ι] {x : ι → ℝ}
     (hx : ENNReal.ofReal R < ∫⁻ y, ENNReal.ofReal (logarithmicConfinement V y - b)
@@ -227,11 +236,11 @@ private theorem card_mul_add_le_sum_logarithmicConfinement {b R : ℝ}
     nsmul_eq_mul] at hlt
   linarith
 
-/-- **Local upper bound.** For a lower semicontinuous potential, a kernel bounded below by a
-real `a` and an integrable `exp (-(β / 2) V)`, which together force `β ≥ 0`, every real `t` below
-the energy of `μ` admits an open neighbourhood `U` of `μ` to which the law of the empirical
-measure under the unnormalized beta gas gives mass at most `exp (-(β / 2) t N²)` on the
-exponential scale `N²`. -/
+/-- *Local upper bound.* For a lower semicontinuous potential, a kernel bounded below by a real
+{lean}`a` and an integrable $`\exp (-(\beta / 2) V)`, which together force $`\beta \ge 0`, every
+real {lean}`t` below the energy of {lean}`μ` admits an open neighbourhood $`U` of {lean}`μ` to which
+the law of the empirical measure under the unnormalized beta gas gives mass at most
+$`\exp (-(\beta / 2) t N^2)` on the exponential scale $`N^2`. -/
 theorem exists_isOpen_limsup_betaGasWeight_le (hV : LowerSemicontinuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {μ : ProbabilityMeasure ℝ} {t : ℝ}
@@ -252,11 +261,11 @@ theorem exists_isOpen_limsup_betaGasWeight_le (hV : LowerSemicontinuous V) {a : 
   rw [EReal.coe_le_coe_iff, Fintype.card_fin]
   exact sub_le_sub_right (le_of_lt hx) _
 
-/-- **Exponential tightness.** For a lower semicontinuous confining potential with
-`exp (-(β / 2) V)` integrable, which forces `β > 0`, the laws of the empirical measure under the
-unnormalized beta gas are exponentially tight at inverse speed `(n + 1)⁻²`: for every level `L`
-there is a weakly compact set `K` of probability measures to which they give mass at most
-`exp (-L N²)` off `K` on the exponential scale `N²`. -/
+/-- *Exponential tightness.* For a lower semicontinuous confining potential with
+$`\exp (-(\beta / 2) V)` integrable, which forces $`\beta > 0`, the laws of the empirical measure
+under the unnormalized beta gas are exponentially tight at inverse speed $`(n + 1)^{-2}`: for every
+level {lean}`L` there is a weakly compact set $`K` of probability measures to which they give mass
+at most $`\exp(-L(N^2))` off $`K` on the exponential scale $`N^2`. -/
 theorem isExponentiallyTight_empiricalMeasureOfFintype_betaGasWeight (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) :
@@ -292,11 +301,12 @@ theorem isExponentiallyTight_empiricalMeasureOfFintype_betaGasWeight (hV : Lower
     have hL : -(β / 2) * (2 * (L / β)) = -L := by field_simp
     rw [← EReal.coe_neg, EReal.coe_le_coe_iff, hRb, hL]
 
-/-- **Local upper bound in infimum form.** For a lower semicontinuous potential, a kernel bounded
-below and an integrable `exp (-(β / 2) V)`, the infimum over neighbourhoods `U` of a measure `μ`
-of the limsup rate of `U`, under the law of the empirical measure of the unnormalized beta gas at
-speed `N²`, is at most `-(β / 2) E_V(μ)`: every value above `-(β / 2) E_V(μ)` exceeds the rate
-of some neighbourhood of `μ`. The two hypotheses force `β > 0`. -/
+/-- *Local upper bound in infimum form.* For a lower semicontinuous potential, a kernel bounded
+below and an integrable $`\exp (-(\beta / 2) V)`, the infimum over neighbourhoods $`U` of a measure
+{lean}`μ` of the limsup rate of $`U`, under the law of the empirical measure of the unnormalized
+beta gas at speed $`N^2`, is at most $`-(\beta / 2) E_V(\mu)`: every value above
+$`-(\beta / 2) E_V(\mu)` exceeds the rate of some neighbourhood of {lean}`μ`. The two hypotheses
+force $`\beta > 0`. -/
 theorem iInf_nhds_limsup_betaGasWeight_le (hV : LowerSemicontinuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) (μ : ProbabilityMeasure ℝ) :
@@ -326,10 +336,10 @@ theorem iInf_nhds_limsup_betaGasWeight_le (hV : LowerSemicontinuous V) {a : ℝ}
   refine (biInf_le _ (hU.mem_nhds hμU)).trans_lt (hle.trans_lt ?_)
   rwa [hrt]
 
-/-- **Closed-set upper bound.** For a lower semicontinuous confining potential with
-`exp (-(β / 2) V)` integrable, which forces `β > 0`, the law of the empirical measure under the
-unnormalized beta gas gives a weakly closed set `F` of probability measures mass at most
-`exp (-(β / 2) N² inf_F E_V)` on the exponential scale `N²`. -/
+/-- *Closed-set upper bound.* For a lower semicontinuous confining potential with
+$`\exp (-(\beta / 2) V)` integrable, which forces $`\beta > 0`, the law of the empirical measure
+under the unnormalized beta gas gives a weakly closed set {lean}`F` of probability measures mass at
+most $`\exp (-(\beta / 2) N^2 \inf_F E_V)` on the exponential scale $`N^2`. -/
 theorem limsup_betaGasWeight_le_of_isClosed (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {F : Set (ProbabilityMeasure ℝ)}
@@ -349,10 +359,10 @@ theorem limsup_betaGasWeight_le_of_isClosed (hV : LowerSemicontinuous V)
   exact EReal.mul_le_mul_of_nonpos_right (biInf_le _ hμ)
     (EReal.coe_nonpos.mpr (by linarith))
 
-/-- **Free-energy upper bound.** For a lower semicontinuous confining potential with
-`exp (-(β / 2) V)` integrable, the partition function of `N` particles is at most
-`exp (-(β / 2) N² inf E_V)` on the exponential scale `N²`:
-`limsup N⁻² log Z_N ≤ -(β / 2) inf E_V`. -/
+/-- *Free-energy upper bound.* For a lower semicontinuous confining potential with
+$`\exp (-(\beta / 2) V)` integrable, the partition function of $`N` particles is at most
+$`\exp (-(\beta / 2) N^2 \inf E_V)` on the exponential scale $`N^2`:
+$`\limsup N^{-2} \log Z_N \le -(\beta / 2) \inf E_V`. -/
 theorem limsup_log_betaGasPartitionFunction_le (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) :

@@ -10,6 +10,8 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Marked points in a partially ordered family
 
@@ -41,14 +43,14 @@ theorem isMarked_iff : IsMarked S F δ ρ t ↔
     (∀ i ∈ C, F i t ∈ Icc δ ρ) ∧
     ∀ j ∈ S, j ∉ C → (∀ i ∈ C, i ≤ j ∨ j ≤ i) → ρ ≤ F j t := Iff.rfl
 
-/-- Candidates other than `i` comparable to `i`. -/
+/-- Candidates other than {lean}`i` comparable to {lean}`i`. -/
 def comparableSet (S : Set J) (i : J) : Set J :=
   {j ∈ S | j ≠ i ∧ (i ≤ j ∨ j ≤ i)}
 
 @[simp] theorem mem_comparableSet {j : J} :
     j ∈ comparableSet S i ↔ j ∈ S ∧ j ≠ i ∧ (i ≤ j ∨ j ≤ i) := Iff.rfl
 
-/-- Every candidate comparable to `i` in `S` belongs to `S`. -/
+/-- Every candidate comparable to {lean}`i` in {lean}`S` belongs to {lean}`S`. -/
 theorem comparableSet_subset : comparableSet S i ⊆ S := fun _ h ↦ h.1
 
 private theorem insert_comparable {C : Finset J} (hi : i ∈ S)
@@ -91,8 +93,8 @@ theorem isMarked_of_chainHeight_le_zero (hk : S.chainHeight (· ≤ ·) ≤ (0 :
   simp only [Nat.cast_zero, nonpos_iff_eq_zero, chainHeight_eq_zero_iff] at hk
   exact isMarked_of_forall_le (by simp [hk])
 
-/-- If every chain in `S` has at most `k` elements, an unmarked point
-must have at least one value below `δ`. -/
+/-- If every chain in {lean}`S` has at most {lean}`k` elements, an unmarked point
+must have at least one value below {lean}`δ`. -/
 theorem exists_lt_of_not_isMarked (hk : S.chainHeight (· ≤ ·) ≤ k)
     (h : ¬IsMarked S F δ ρ t) : ∃ i ∈ S, F i t < δ := by
   induction k generalizing S with
@@ -110,7 +112,7 @@ theorem exists_lt_of_not_isMarked (hk : S.chainHeight (· ≤ ·) ≤ k)
 
 /-- A marked point bounds the value of every candidate comparable to the flag.
 An extension rule lets us apply this bound to an arbitrary candidate.
-For each candidate with value in `[δ, ρ]` that does not lie above `j`,
+For each candidate with value in $`[\delta, \rho]` that does not lie above {lean}`j`,
 the rule must give a small element above it and below every common upper bound. -/
 theorem IsMarked.le_of_extension (h : IsMarked S F δ ρ t) (hδ : δ ≤ ρ) {j : J} (hj : j ∈ S)
     (hext : F j t < δ → ∀ i ∈ S, F i t ∈ Icc δ ρ → ¬j ≤ i →

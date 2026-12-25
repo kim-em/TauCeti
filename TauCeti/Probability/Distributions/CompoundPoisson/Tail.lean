@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
 public import TauCeti.MeasureTheory.Group.Convolution.Tail
 
+set_option doc.verso true
+
 /-!
 # Power-law tails of compound Poisson laws
 
 A compound Poisson sum inherits a finite power-law right-tail constant from its jump law,
 multiplied by the Poisson rate. Reflection gives the corresponding left-tail statement.
 The jumps can have either sign, and no moment or opposite-tail assumption is imposed.
-Nonpositive exponents are included; they are degenerate, since the tail constant is then `0`.
+Nonpositive exponents are included; they are degenerate, since the tail constant is then $`0`.
 In particular the theorem applies to finite-intensity large-jump components of stable laws.
 
 The underlying random-sum theorem uses a polynomial union bound and the finite moments
@@ -23,7 +25,7 @@ of the Poisson count, including rate zero.
 ## References
 
 * P. Embrechts, C. Klüppelberg and T. Mikosch,
-  *Modelling Extremal Events for Insurance and Finance*, Springer, 1997,
+  _Modelling Extremal Events for Insurance and Finance_, Springer, 1997,
   §1.3.3 (tails of random sums, including compound Poisson sums).
 -/
 

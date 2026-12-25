@@ -9,23 +9,25 @@ public import TauCeti.Probability.Distributions.Dirichlet.Density
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of Dirichlet laws
 
-Dirichlet laws depend jointly weakly continuously on their positive concentration parameters.
-The result uses the ordinary coordinate topology on positive shape vectors and the weak
-topology on `ProbabilityMeasure (EuclideanSpace ℝ ι)`. It includes a single category, whose law
-is the point mass at one.
+Dirichlet laws depend jointly weakly continuously on their positive concentration parameters. The
+result uses the ordinary coordinate topology on positive shape vectors and the weak topology on
+{forward_lean}`MeasureTheory.ProbabilityMeasure (EuclideanSpace ℝ ι)`. It includes a single
+category, whose law is the point mass at one.
 
-The chart densities can diverge at the simplex boundary. Locally in parameter space they are
-bounded by a constant multiple of the integrable chart density with all shapes halved.
-Dominated convergence for bounded continuous test functions then gives weak continuity.
-The construction uses `dirichletMeasure_eq_map_withDensity_dirichletChartPDF` and Mathlib's
-bounded-continuous-test-function characterization of weak convergence.
+The chart densities can diverge at the simplex boundary. Locally in parameter space they are bounded
+by a constant multiple of the integrable chart density with all shapes halved. Dominated convergence
+for bounded continuous test functions then gives weak continuity. The construction uses
+{name (full := TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF)}`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`
+and Mathlib's bounded-continuous-test-function characterization of weak convergence.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

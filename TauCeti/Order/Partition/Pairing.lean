@@ -7,30 +7,36 @@ module
 
 public import Mathlib.Algebra.Group.Even
 public import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair partitions
 
-A finite partition of a finite set `s` is a *pairing* (or *pair partition*) if each of its parts
+A finite partition of a finite set $`s` is a _pairing_ (or _pair partition_) if each of its parts
 has exactly two elements. Pairings index the Wick formula for the moments of Gaussian variables,
 and the noncrossing pairings index the moments of semicircular variables in free probability.
 
 ## Main definitions
 
-* `Finpartition.IsPairing P` — every part of the finite partition `P` has two elements.
-* `Finpartition.orderedPairs P` — the ordered pairs `(a, b)` with `a < b` forming the two-element
-  parts `{a, b}` of `P` in a linear order.
+* {forward}`Finpartition.IsPairing` of $`P` — every part of the finite partition $`P` has two
+  elements.
+* {forward}`Finpartition.orderedPairs` of $`P` — the ordered pairs $`(a, b)` with $`a < b` forming
+  the two-element parts $`\{a, b\}` of $`P` in a linear order.
 
 ## Main results
 
-* `Finpartition.isPairing_iff_part` — `P` is a pairing iff the part through each position has two
-  elements.
-* `Finpartition.isPairing_comap_equiv_iff` — transporting a partition of `univ` along an equivalence
-  preserves and reflects its pairing property.
-* `Finpartition.IsPairing.card_eq_two_mul` — a pairing of `s` has `#s / 2` parts.
-* `Finpartition.IsPairing.even_card` — only a set of even size has a pairing.
-* `Finpartition.IsPairing.prod_orderedPairs` — for a pairing on a linear order, products over
-  `P.parts` agree with products over `P.orderedPairs`.
+* {forward}`Finpartition.isPairing_iff_part` — $`P` is a pairing iff the part through each position
+  has two elements.
+* {forward}`Finpartition.isPairing_comap_equiv_iff` — transporting a partition of
+  {name}`Finset.univ` along an equivalence preserves and reflects its pairing property.
+* {forward}`Finpartition.IsPairing.card_eq_two_mul` — a pairing of $`s` has
+  {forward_lean (ns := Finset)}`#s / 2` parts.
+* {forward}`Finpartition.IsPairing.even_card` — only a set of even size has a pairing.
+* {forward}`Finpartition.IsPairing.prod_orderedPairs` — for a pairing on a linear order, products
+  over {name}`Finpartition.parts` of $`P` agree with products over
+  {forward}`Finpartition.orderedPairs` of $`P`.
 -/
 
 public section
@@ -43,16 +49,17 @@ section DecidableEq
 
 variable {α : Type*} [DecidableEq α] {s : Finset α} {P : Finpartition s}
 
-/-- A finite partition of a finite set is a *pairing* (a pair partition) if each of its parts has
+/-- A finite partition of a finite set is a _pairing_ (a pair partition) if each of its parts has
 exactly two elements. -/
 def IsPairing (P : Finpartition s) : Prop :=
   ∀ B ∈ P.parts, #B = 2
 
-/-- Unfolding of `IsPairing`: every part has two elements. -/
+/-- Unfolding of {name}`IsPairing`: every part has two elements. -/
 theorem isPairing_iff : P.IsPairing ↔ ∀ B ∈ P.parts, #B = 2 :=
   Iff.rfl
 
-/-- Pulling a partition of `univ` back along an equivalence preserves and reflects `IsPairing`. -/
+/-- Pulling a partition of {name}`univ` back along an equivalence preserves and reflects
+{name}`IsPairing`. -/
 @[simp]
 theorem isPairing_comap_equiv_iff {β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     (P : Finpartition (univ : Finset β)) (g : α ≃ β) :
@@ -78,7 +85,7 @@ theorem IsPairing.existsUnique_mem_part_ne (hP : P.IsPairing) {a : α} (ha : a �
     rw [card_erase_of_mem (P.mem_part ha), hP _ (P.part_mem.2 ha)]
   simpa only [mem_erase, and_comm] using card_eq_one_iff_existsUnique.1 h
 
-/-- A pairing of `s` has half as many parts as `s` has elements. -/
+/-- A pairing of {lean}`s` has half as many parts as {lean}`s` has elements. -/
 theorem IsPairing.card_eq_two_mul (hP : P.IsPairing) : #s = 2 * #P.parts := by
   rw [← P.sum_card_parts, sum_const_nat hP, mul_comm]
 
@@ -92,13 +99,13 @@ section LinearOrder
 
 variable {α M : Type*} [LinearOrder α] [CommMonoid M] {s : Finset α} {P : Finpartition s}
 
-/-- The ordered pairs `(a, b)` with `a < b` forming the two-element parts `{a, b}` of a finite
-partition `P` of `s` in a linear order. When `P` is a pairing, every part appears once with its
-elements in increasing order. -/
+/-- The ordered pairs $`(a, b)` with $`a < b` forming the two-element parts $`\{a, b\}` of a finite
+partition {lean}`P` of {lean}`s` in a linear order. When {lean}`P` is a pairing, every part appears
+once with its elements in increasing order. -/
 def orderedPairs (P : Finpartition s) : Finset (α × α) :=
   {p ∈ s ×ˢ s | p.1 < p.2 ∧ {p.1, p.2} ∈ P.parts}
 
-/-- Defining formula for `Finpartition.orderedPairs`. -/
+/-- Defining formula for {name}`Finpartition.orderedPairs`. -/
 theorem orderedPairs_def (P : Finpartition s) :
     P.orderedPairs = {p ∈ s ×ˢ s | p.1 < p.2 ∧ {p.1, p.2} ∈ P.parts} :=
   (rfl)
@@ -131,10 +138,12 @@ theorem orderedPairs_bot : (⊥ : Finpartition s).orderedPairs = ∅ := by
   obtain ⟨c, -, hc⟩ := mem_bot_iff.1 hpart
   exact absurd (congrArg card hc) (by rw [card_singleton, card_pair hlt.ne]; omega)
 
-/-- For a pairing `P`, sending `(a, b)` to `{a, b}` identifies `P.orderedPairs` with `P.parts`, so
-products of block weights over `P.orderedPairs` agree with products over `P.parts`. -/
-@[to_additive /-- For a pairing `P`, sending `(a, b)` to `{a, b}` identifies `P.orderedPairs` with
-`P.parts`, so sums of block weights over `P.orderedPairs` agree with sums over `P.parts`. -/]
+/-- For a pairing {lean}`P`, sending $`(a, b)` to $`\{a, b\}` identifies {lean}`P.orderedPairs` with
+{lean}`P.parts`, so products of block weights over {lean}`P.orderedPairs` agree with products over
+{lean}`P.parts`. -/
+@[to_additive /-- For a pairing {lean}`P`, sending $`(a, b)` to $`\{a, b\}` identifies
+{lean}`P.orderedPairs` with {lean}`P.parts`, so sums of block weights over {lean}`P.orderedPairs`
+agree with sums over {lean}`P.parts`. -/]
 theorem IsPairing.prod_orderedPairs (hP : P.IsPairing) (F : Finset α → M) :
     (∏ p ∈ P.orderedPairs, F {p.1, p.2}) = ∏ B ∈ P.parts, F B := by
   refine Finset.prod_bij (fun p _ => {p.1, p.2})

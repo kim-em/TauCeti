@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Probability.Distributions.Bernoulli
 
+set_option doc.verso true
+
 /-!
 # Parameter measurability for the Bernoulli distribution
 
-The Bernoulli measure `Ber(x, y, p)` depends measurably on its two atoms and its success
-probability jointly, so measurable parameter maps produce measurable measure-valued Bernoulli
-families, in particular kernels.
+The Bernoulli measure $`\operatorname{Ber}(x, y, p)` depends measurably on its two atoms and its
+success probability jointly, so measurable parameter maps produce measurable measure-valued
+Bernoulli families, in particular kernels.
 -/
 
 public section
 
 open MeasureTheory ProbabilityTheory
 
-/-- **The Bernoulli family is measurable in its parameters**: if the atoms `x`, `y` and the
-success probability `p` depend measurably on `a`, then so does `Ber(x a, y a, p a)`. -/
+/-- *The Bernoulli family is measurable in its parameters*: if the atoms {lean}`x`, {lean}`y` and
+the success probability {lean}`p` depend measurably on $`a`, then so does
+{lean}`fun a => Ber(x a, y a, p a)`. -/
 @[fun_prop]
 theorem Measurable.bernoulliMeasure {α X : Type*} [MeasurableSpace α] [MeasurableSpace X]
     {x y : α → X} {p : α → unitInterval} (hx : Measurable x) (hy : Measurable y)

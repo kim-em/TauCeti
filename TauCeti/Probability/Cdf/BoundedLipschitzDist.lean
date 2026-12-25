@@ -7,47 +7,55 @@ module
 
 public import TauCeti.MeasureTheory.Measure.BoundedLipschitzDist
 public import TauCeti.Probability.Cdf.Polya
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the Kolmogorov and bounded Lipschitz distances
 
-For probability measures on `ℝ`, closeness in the Kolmogorov distance implies closeness in the
-bounded Lipschitz distance, uniformly: for every probability measure `ν` and every `ε > 0` there is
-`δ > 0` such that every probability measure `Q` with `kolmogorovDist Q ν < δ` has
-`boundedLipschitzDist Q ν < ε`. No continuity of `cdf ν` is needed. Conversely, when `cdf ν` is
-continuous, closeness to `ν` in the bounded Lipschitz distance implies closeness in the Kolmogorov
-distance, uniformly, so the two distances give the same convergence to `ν`.
+For probability measures on $`\mathbb{R}`, closeness in the Kolmogorov distance implies closeness in
+the bounded Lipschitz distance, uniformly: for every probability measure $`\nu` and every
+$`\varepsilon > 0` there is $`\delta > 0` such that every probability measure $`Q` with
+{forward_lean (ns := ProbabilityTheory)}`kolmogorovDist Q ν < δ` has
+$`\operatorname{boundedLipschitzDist}(Q, \nu) < \varepsilon`. No continuity of
+{forward_lean (ns := ProbabilityTheory)}`cdf ν` is needed. Conversely, when
+{forward_lean (ns := ProbabilityTheory)}`cdf ν` is continuous, closeness to $`\nu` in the bounded
+Lipschitz distance implies closeness in the Kolmogorov distance, uniformly, so the two distances
+give the same convergence to $`\nu`.
 
-The argument is by contradiction along a sequence. If the modulus failed, there would be laws `Qₙ`
-with `kolmogorovDist Qₙ ν → 0` while `boundedLipschitzDist Qₙ ν` stays at least `ε`. Uniform
-convergence of distribution functions gives weak convergence `Qₙ → ν`, whatever `ν` is, and on the
-Polish space `ℝ` weak convergence is convergence in the bounded Lipschitz distance.
+The argument is by contradiction along a sequence. If the modulus failed, there would be laws $`Q_n`
+with $`\operatorname{kolmogorovDist}(Q_n, \nu) \to 0` while
+$`\operatorname{boundedLipschitzDist}(Q_n, \nu)` stays at least $`\varepsilon`. Uniform convergence
+of distribution functions gives weak convergence $`Q_n \to \nu`, whatever $`\nu` is, and on the
+Polish space $`\mathbb{R}` weak convergence is convergence in the bounded Lipschitz distance.
 
-The point masses at `0` and `1 / n` show that there is no modulus in the other direction without
-a continuity hypothesis on `cdf ν`: their bounded Lipschitz distance tends to `0` while their
-Kolmogorov distance is `1`.
+The point masses at $`0` and $`1 / n` show that there is no modulus in the other direction without a
+continuity hypothesis on {forward_lean (ns := ProbabilityTheory)}`cdf ν`: their bounded Lipschitz
+distance tends to $`0` while their Kolmogorov distance is $`1`.
 
-When `cdf ν` is continuous there is such a modulus: closeness to `ν` in the bounded Lipschitz
-distance forces closeness in the Kolmogorov distance, uniformly over probability measures. The
-argument is again by contradiction along a sequence, now through Pólya's theorem: weak convergence
-to a law with continuous distribution function is uniform convergence of distribution functions.
+When {forward_lean (ns := ProbabilityTheory)}`cdf ν` is continuous there is such a modulus:
+closeness to $`\nu` in the bounded Lipschitz distance forces closeness in the Kolmogorov distance,
+uniformly over probability measures. The argument is again by contradiction along a sequence, now
+through Pólya's theorem: weak convergence to a law with continuous distribution function is uniform
+convergence of distribution functions.
 
 ## Main results
 
-* `ProbabilityTheory.exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt`: the uniform
-  modulus;
-* `MeasureTheory.ProbabilityMeasure.tendsto_boundedLipschitzDist_of_tendsto_kolmogorovDist`:
+* {forward}`ProbabilityTheory.exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt`: the
+  uniform modulus;
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_boundedLipschitzDist_of_tendsto_kolmogorovDist`:
   convergence in the Kolmogorov distance implies convergence in the bounded Lipschitz distance,
   along any filter;
-* `ProbabilityTheory.exists_pos_forall_boundedLipschitzDist_lt_kolmogorovDist_lt`: the converse
-  modulus, for `ν` with continuous distribution function;
-* `MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto_boundedLipschitzDist`: for
-  a limit with continuous distribution function, convergence in the two distances agrees, along
+* {forward}`ProbabilityTheory.exists_pos_forall_boundedLipschitzDist_lt_kolmogorovDist_lt`: the
+  converse modulus, for $`\nu` with continuous distribution function;
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto_boundedLipschitzDist`:
+  for a limit with continuous distribution function, convergence in the two distances agrees, along
   any filter.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 2.11.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 2.11.
 -/
 
 public section
@@ -57,9 +65,10 @@ open scoped ENNReal Topology
 
 namespace ProbabilityTheory
 
-/-- **The Kolmogorov distance controls the bounded Lipschitz distance.** For a probability measure
-`ν` on `ℝ` and `ε > 0` there is `δ > 0` such that every probability measure within Kolmogorov
-distance `δ` of `ν` is within bounded Lipschitz distance `ε` of it. -/
+/-- *The Kolmogorov distance controls the bounded Lipschitz distance.* For a probability measure
+{lean}`ν` on $`\mathbb{R}` and $`\varepsilon > 0` there is $`\delta > 0` such that every probability
+measure within Kolmogorov distance $`\delta` of {lean}`ν` is within bounded Lipschitz distance
+{lean}`ε` of it. -/
 theorem exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt (ν : Measure ℝ)
     [IsProbabilityMeasure ν] {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ δ > 0, ∀ (Q : Measure ℝ) [IsProbabilityMeasure Q],
@@ -76,11 +85,11 @@ theorem exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt (ν : Measur
   obtain ⟨n, hn⟩ := (hB.eventually (gt_mem_nhds hε)).exists
   exact (hεQ n).not_gt hn
 
-/-- **The bounded Lipschitz distance controls the Kolmogorov distance near a law with continuous
-distribution function.** For a measure `ν` on `ℝ` with continuous `cdf ν` and `ε > 0` there is
-`δ > 0` such that every probability measure within bounded Lipschitz distance `δ` of `ν` is
-within Kolmogorov distance `ε` of it. If `ν` is not a probability measure, no probability measure
-is that close to `ν`. -/
+/-- *The bounded Lipschitz distance controls the Kolmogorov distance near a law with continuous
+distribution function.* For a measure {lean}`ν` on $`\mathbb{R}` with continuous {lean}`cdf ν` and
+$`\varepsilon > 0` there is $`\delta > 0` such that every probability measure within bounded
+Lipschitz distance $`\delta` of {lean}`ν` is within Kolmogorov distance {lean}`ε` of it. If
+{lean}`ν` is not a probability measure, no probability measure is that close to {lean}`ν`. -/
 theorem exists_pos_forall_boundedLipschitzDist_lt_kolmogorovDist_lt (ν : Measure ℝ)
     (hν : Continuous (cdf ν)) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ (Q : Measure ℝ) [IsProbabilityMeasure Q],
@@ -113,8 +122,8 @@ end ProbabilityTheory
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- Convergence of probability measures on `ℝ` in the Kolmogorov distance implies convergence in
-the bounded Lipschitz distance, along any filter and whatever the limit. -/
+/-- Convergence of probability measures on $`\mathbb{R}` in the Kolmogorov distance implies
+convergence in the bounded Lipschitz distance, along any filter and whatever the limit. -/
 theorem tendsto_boundedLipschitzDist_of_tendsto_kolmogorovDist {ι : Type*} {l : Filter ι}
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
     (h : Tendsto (fun i ↦ kolmogorovDist (μs i) μ) l (𝓝 0)) :
@@ -124,8 +133,8 @@ theorem tendsto_boundedLipschitzDist_of_tendsto_kolmogorovDist {ι : Type*} {l :
     exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt (μ : Measure ℝ) hε
   filter_upwards [h.eventually (gt_mem_nhds hδ)] with i hi using (hQ _ hi).le
 
-/-- Convergence of probability measures on `ℝ` in the bounded Lipschitz distance to a law with
-continuous distribution function implies convergence in the Kolmogorov distance, along any
+/-- Convergence of probability measures on $`\mathbb{R}` in the bounded Lipschitz distance to a law
+with continuous distribution function implies convergence in the Kolmogorov distance, along any
 filter. -/
 theorem tendsto_kolmogorovDist_of_tendsto_boundedLipschitzDist {ι : Type*} {l : Filter ι}
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
@@ -134,9 +143,9 @@ theorem tendsto_kolmogorovDist_of_tendsto_boundedLipschitzDist {ι : Type*} {l :
     Tendsto (fun i ↦ kolmogorovDist (μs i) μ) l (𝓝 0) :=
   tendsto_kolmogorovDist_of_tendsto hμ (tendsto_boundedLipschitzDist_iff_tendsto.1 h)
 
-/-- For probability measures on `ℝ` converging to a law with continuous distribution function,
-along any filter, convergence in the Kolmogorov distance is convergence in the bounded Lipschitz
-distance. -/
+/-- For probability measures on $`\mathbb{R}` converging to a law with continuous distribution
+function, along any filter, convergence in the Kolmogorov distance is convergence in the bounded
+Lipschitz distance. -/
 theorem tendsto_kolmogorovDist_iff_tendsto_boundedLipschitzDist {ι : Type*} {l : Filter ι}
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
     (hμ : Continuous (cdf (μ : Measure ℝ))) :

@@ -18,6 +18,9 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Probability.DeFinetti.TailFactorization
 import TauCeti.Probability.Exchangeability.MixedIID.Map
 import TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-product factorisation and the de Finetti summit
@@ -32,44 +35,61 @@ directing measure on the coordinate sets:
 μ[blockIndicatorProd X k C | tailProcess X] =ᵐ
   fun ω => ∏ i, (tailConditionalMeasure μ X ω).real (C i).
 ```
-This chains Mathlib's `iCondIndepFun_iff_condExp_inter_preimage_eq_mul` (conditional independence ⟺
-product of indicator conditional expectations) with
-`Contractable.directingMeasure_ae_eq_condExp_coord` (each coordinate's conditional law is the
-directing measure). The tail factorization
-`condExp_blockIndicatorProd_tailProcess_ae_eq_prod` (from `TailFactorization`) then discharges the
-finite-block rectangle identity for `tailConditionalProbabilityMeasure μ X`, exactly what
-`mixedIIDWith_of_forall_rectangles` consumes — so the whole chain assembles here.
+This chains Mathlib's
+{name (full := ProbabilityTheory.iCondIndepFun_iff_condExp_inter_preimage_eq_mul)}`iCondIndepFun_iff_condExp_inter_preimage_eq_mul`
+(conditional independence ⟺ product of indicator conditional expectations) with
+{name (full := TauCeti.Probability.Contractable.directingMeasure_ae_eq_condExp_coord)}`Contractable.directingMeasure_ae_eq_condExp_coord`
+(each coordinate's conditional law is the directing measure). The tail factorization
+{name (full := TauCeti.Probability.condExp_blockIndicatorProd_tailProcess_ae_eq_prod)}`condExp_blockIndicatorProd_tailProcess_ae_eq_prod`
+(from {module}`TauCeti.Probability.DeFinetti.TailFactorization`) then discharges the finite-block
+rectangle identity for $`\operatorname{tailConditionalProbabilityMeasure}(\mu, X)`, exactly what
+{name (full := TauCeti.Probability.mixedIIDWith_of_forall_rectangles)}`mixedIIDWith_of_forall_rectangles`
+consumes — so the whole chain assembles here.
 
 ## Main results
 
-* `condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure` — the prefix block factorization
-  (the `L²` route proves a stronger, arbitrary-selection form independently, as
-  `condExp_blockIndicatorProd_strictMono_tailProcess_ae_eq_prod_directingMeasure` in
-  `DeFinetti/ViaL2/BlockFactorization.lean`; the overlap is the intended two-route structure and
-  neither file imports the other)
-  at the directing measure, the base case rectangle identities over a contractable process reduce
-  to.
-* `mixedIIDWith_of_contractable` — a contractable process on a standard Borel sample space
-  is mixed i.i.d., with `tailConditionalProbabilityMeasure μ X` (the tail conditional law) as the
-  witness. That witness is the canonical *directing measure*, not merely a mixing representative;
-  what this file proves about that witness is the mixture identity. The sharp *existential*
-  theorem on an arbitrary sample space is `conditionallyIID_of_contractable`; on path space,
-  `conditionallyIIDWith_of_contractable_pathSpace` exposes its canonical tail-law witness
-  explicitly.
-* `mixedIID_of_contractable` — the existential form, for a contractable process on an
-  arbitrary measurable sample space (state space still standard Borel).
-* `mixedIID_of_exchangeable` — the exchangeable form (via `Exchangeable.contractable`).
+* {forward (full := TauCeti.Probability.condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure)}`condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure`
+  — the prefix block factorization (the $`L^2` route proves a stronger, arbitrary-selection form
+  independently, as
+  {name (scope := "TauCeti.Probability.DeFinetti.ViaL2.BlockFactorization")}`TauCeti.Probability.condExp_blockIndicatorProd_strictMono_tailProcess_ae_eq_prod_directingMeasure`
+  in {module -checked}`TauCeti.Probability.DeFinetti.ViaL2.BlockFactorization`; the overlap is the
+  intended two-route structure and neither file imports the other) at the directing measure, the
+  base case rectangle identities over a contractable process reduce to.
+* {forward (full := TauCeti.Probability.mixedIIDWith_of_contractable)}`mixedIIDWith_of_contractable`
+  — a contractable process on a standard Borel sample space is mixed i.i.d., with
+  $`\operatorname{tailConditionalProbabilityMeasure}(\mu, X)` (the tail conditional law) as the
+  witness. That witness is the canonical _directing measure_, not merely a mixing representative;
+  what this file proves about that witness is the mixture identity. The sharp _existential_ theorem
+  on an arbitrary sample space is
+  {name (scope := "TauCeti.Probability.DeFinetti.Theorem")}`TauCeti.Probability.conditionallyIID_of_contractable`;
+  on path space,
+  {name (scope := "TauCeti.Probability.DeFinetti.JointRectangle")}`TauCeti.Probability.conditionallyIIDWith_of_contractable_pathSpace`
+  exposes its canonical tail-law witness explicitly.
+* {forward (full := TauCeti.Probability.mixedIID_of_contractable)}`mixedIID_of_contractable` — the
+  existential form, for a contractable process on an arbitrary measurable sample space (state space
+  still standard Borel).
+* {forward (full := TauCeti.Probability.mixedIID_of_exchangeable)}`mixedIID_of_exchangeable` — the
+  exchangeable form (via
+  {name (full := TauCeti.Probability.Exchangeable.contractable)}`Exchangeable.contractable`).
 
-The `..._of_iCondIndepFun_tailProcess` theorems expose the intermediate reduction (de Finetti given
-tail conditional independence of the coordinates). All of the rectangle-mixture staging lemmas and
-the standard-Borel-`Ω` existential are `private` (proof staging); the integrability and real/`ℝ≥0∞`
-conversion facts this file runs on are `TauCeti.Probability.Process.Tail.ConditionalLaw.Integral`.
+The theorems
+{forward}`TauCeti.Probability.condExp_blockIndicatorProd_ae_eq_prod_of_iCondIndepFun_tailProcess`,
+{forward}`TauCeti.Probability.blockLaw_eq_lintegral_prod_directingMeasure_of_iCondIndepFun_tailProcess`
+and {forward}`TauCeti.Probability.mixedIIDWith_of_iCondIndepFun_tailProcess` expose the
+intermediate reduction (de Finetti given tail conditional independence of the coordinates). All of
+the rectangle-mixture staging lemmas and the standard-Borel-$`\Omega` existential are private
+(proof staging); the integrability and
+real/$`\mathbb{R}\ge0\infty` conversion facts this file runs on are
+{module}`TauCeti.Probability.Process.Tail.ConditionalLaw.Integral`.
 
 The reverse-martingale ("third") proof follows Kallenberg, *Probabilistic Symmetries and Invariance
-Principles*, Theorem 1.1 (pp. 26–28). Adapted from `cameronfreer/exchangeability`
-(`DeFinetti/ViaMartingale/CommonEnding.lean` and `DeFinetti/TheoremViaMartingale.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`); here the factorisation is obtained by reuse of
-Mathlib's `iCondIndepFun` characterisation rather than a hand-rolled π-system.
+Principles*, Theorem 1.1 (pp. 26–28). Adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+(DeFinetti/ViaMartingale/CommonEnding.lean and DeFinetti/TheoremViaMartingale.lean, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22));
+here the factorisation is obtained by reuse of Mathlib's
+{name (full := ProbabilityTheory.iCondIndepFun)}`iCondIndepFun` characterisation rather than a
+hand-rolled π-system.
 -/
 
 public section
@@ -84,10 +104,10 @@ namespace Probability
 
 variable {Ω α : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace α]
 
-/-- **Block-product factorisation of the conditional expectation** (given tail conditional
-independence). If the selected coordinates `fun i => X (k i)` are conditionally independent given
-the tail, then the conditional expectation of the block-indicator product factors as
-`∏ i, (tailConditionalMeasure μ X ·).real (C i)`. -/
+/-- *Block-product factorisation of the conditional expectation* (given tail conditional
+independence). If the selected coordinates {lean}`fun i => X (k i)` are conditionally independent
+given the tail, then the conditional expectation of the block-indicator product factors as
+{lean}`fun ω => ∏ i, (tailConditionalMeasure μ X ω).real (C i)`. -/
 theorem condExp_blockIndicatorProd_ae_eq_prod_of_iCondIndepFun_tailProcess
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -123,10 +143,11 @@ theorem condExp_blockIndicatorProd_ae_eq_prod_of_iCondIndepFun_tailProcess
   rw [Finset.prod_apply]
   exact Finset.prod_congr rfl fun i _ => hω i
 
-/-- **Block law of a rectangle as a directing-measure mixture.** If the tail conditional expectation
+/-- *Block law of a rectangle as a directing-measure mixture.* If the tail conditional expectation
 of the block-indicator product is a.e. the directing-measure product
-`∏ i, (tailConditionalMeasure μ X ω).real (C i)`, then the block law of the rectangle `∏ᵢ C i` is
-the `μ`-average `∫⁻ ∏ᵢ (tailConditionalMeasure μ X ω) (C i)` of that product. -/
+{lean}`fun ω => ∏ i, (tailConditionalMeasure μ X ω).real (C i)`, then the block law of the rectangle
+$`\prod_i C(i)` is the {lean}`μ`-average
+$`\int^{-} \prod_i \operatorname{tailConditionalMeasure}(\mu, X, \omega)(C(i))` of that product. -/
 private theorem blockLaw_eq_lintegral_prod_directingMeasure_of_condExp_ae_eq
      [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX_meas : ∀ n, Measurable (X n))
@@ -149,9 +170,9 @@ private theorem blockLaw_eq_lintegral_prod_directingMeasure_of_condExp_ae_eq
   rw [← ENNReal.ofReal_toReal hbl_ne, hbl, hg,
     ofReal_integral_eq_lintegral_prod_tailConditionalMeasure hg_int]
 
-/-- **Block law of a rectangle as a directing-measure mixture** (given tail conditional
-independence). The block law of the rectangle `∏ᵢ C i` is the `μ`-average of the directing-measure
-product `∏ i, tailConditionalMeasure μ X ω (C i)`. -/
+/-- *Block law of a rectangle as a directing-measure mixture* (given tail conditional independence).
+The block law of the rectangle $`\prod_i C(i)` is the {lean}`μ`-average of the directing-measure
+product {lean}`fun ω => ∏ i, tailConditionalMeasure μ X ω (C i)`. -/
 theorem blockLaw_eq_lintegral_prod_directingMeasure_of_iCondIndepFun_tailProcess
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -162,10 +183,10 @@ theorem blockLaw_eq_lintegral_prod_directingMeasure_of_iCondIndepFun_tailProcess
   blockLaw_eq_lintegral_prod_directingMeasure_of_condExp_ae_eq hX_meas hC
     (condExp_blockIndicatorProd_ae_eq_prod_of_iCondIndepFun_tailProcess hX hX_meas hC hCI)
 
-/-- **de Finetti reduces to conditional independence over the tail** (directing-measure form). If
+/-- *de Finetti reduces to conditional independence over the tail* (directing-measure form). If
 every finite injective selection of coordinates of a contractable process is conditionally
-independent given the tail σ-algebra, then the process is mixed i.i.d. **with directing
-measure** the tail conditional law `tailConditionalProbabilityMeasure μ X`. -/
+independent given the tail σ-algebra, then the process is mixed i.i.d. *with directing
+measure* the tail conditional law {lean}`tailConditionalProbabilityMeasure μ X`. -/
 theorem mixedIIDWith_of_iCondIndepFun_tailProcess
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -182,10 +203,10 @@ theorem mixedIIDWith_of_iCondIndepFun_tailProcess
   refine lintegral_congr fun ω => ?_
   simp only [tailConditionalProbabilityMeasure_toMeasure]
 
-/-- **Prefix block factorization at the directing measure.** For a contractable process, the
-conditional expectation of the length-`r` prefix indicator product given the tail σ-algebra
-`tailProcess X` is a.e. the product of directing-measure evaluations
-`∏ i, (tailConditionalMeasure μ X ω).real (C i)` on the coordinate sets.
+/-- *Prefix block factorization at the directing measure.* For a contractable process, the
+conditional expectation of the length-{lean}`r` prefix indicator product given the tail σ-algebra
+{lean}`tailProcess X` is a.e. the product of directing-measure evaluations
+{lean}`fun ω => ∏ i, (tailConditionalMeasure μ X ω).real (C i)` on the coordinate sets.
 
 This is the base case for rectangle identities over a contractable process: a finite block of
 coordinates is replaced by the directing measure under the tail σ-algebra, and identities for
@@ -205,9 +226,10 @@ theorem condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure
   rw [hf]
   exact Finset.prod_congr rfl fun i _ => hk i
 
-/-- **Prefix rectangle mixture (from contractability).** For a contractable process, the block law
-of the length-`r` prefix rectangle `∏ᵢ B i` is the `μ`-average
-`∫⁻ ∏ᵢ (tailConditionalMeasure μ X ω) (B i)` of the directing-measure product. -/
+/-- *Prefix rectangle mixture (from contractability).* For a contractable process, the block law of
+the length-{lean}`r` prefix rectangle $`\prod_i B(i)` is the {lean}`μ`-average
+$`\int^{-} \prod_i \operatorname{tailConditionalMeasure}(\mu, X, \omega)(B(i))` of the
+directing-measure product. -/
 private theorem blockLaw_prefix_eq_lintegral_prod_directingMeasure
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -217,8 +239,8 @@ private theorem blockLaw_prefix_eq_lintegral_prod_directingMeasure
   blockLaw_eq_lintegral_prod_directingMeasure_of_condExp_ae_eq hX_meas hB
     (condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure hX hX_meas hB)
 
-/-- For a contractable process and a strictly increasing selection `k`, the block law of the
-rectangle `∏ᵢ B i` is the `μ`-average of the directing-measure product. -/
+/-- For a contractable process and a strictly increasing selection {lean}`k`, the block law of the
+rectangle $`\prod_i B(i)` is the {lean}`μ`-average of the directing-measure product. -/
 private theorem blockLaw_strictMono_eq_lintegral_prod_directingMeasure
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -228,8 +250,8 @@ private theorem blockLaw_strictMono_eq_lintegral_prod_directingMeasure
   rw [hX m k hk]
   exact blockLaw_prefix_eq_lintegral_prod_directingMeasure hX hX_meas hB
 
-/-- For a contractable process and any injective (distinct) selection `k`, the block law of the
-rectangle `∏ᵢ B i` is the `μ`-average of the directing-measure product. -/
+/-- For a contractable process and any injective (distinct) selection {lean}`k`, the block law of
+the rectangle $`\prod_i B(i)` is the {lean}`μ`-average of the directing-measure product. -/
 private theorem blockLaw_injective_eq_lintegral_prod_directingMeasure
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
@@ -247,9 +269,9 @@ private theorem blockLaw_injective_eq_lintegral_prod_directingMeasure
     (fun i => hB (e i))]
   exact lintegral_congr fun ω => hprod fun T => tailConditionalMeasure μ X ω T
 
-/-- **de Finetti's theorem, directed form.** A contractable process on a
-standard Borel space is mixed i.i.d. **with** witness the tail conditional law
-`tailConditionalProbabilityMeasure μ X`. -/
+/-- *de Finetti's theorem, directed form.* A contractable process on a
+standard Borel space is mixed i.i.d. *with* witness the tail conditional law
+{lean}`tailConditionalProbabilityMeasure μ X`. -/
 theorem mixedIIDWith_of_contractable
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) :
@@ -262,17 +284,18 @@ theorem mixedIIDWith_of_contractable
   simp only [tailConditionalProbabilityMeasure_toMeasure]
 
 /-- The existential form on a standard Borel sample space (the internal step through which the
-general `mixedIID_of_contractable` is transferred). -/
+general {forward}`mixedIID_of_contractable` is transferred). -/
 private theorem mixedIID_of_contractable_standardBorelOmega
     [StandardBorelSpace Ω] [StandardBorelSpace α] [Nonempty α] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) :
     MixedIID μ X :=
   MixedIID.of_mixingRepresentative (mixedIIDWith_of_contractable hX hX_meas)
 
-/-- **de Finetti's theorem, mixture form: contractable ⇒ mixed i.i.d.** A contractable process
-valued in a standard Borel space, on an arbitrary measurable sample space, is mixed i.i.d. The
-sharper `conditionallyIID_of_contractable`, which concludes the joint-law disintegration rather than
-only the mixture identity, is in `TauCeti.Probability.DeFinetti.Theorem`. -/
+/-- *de Finetti's theorem, mixture form: contractable ⇒ mixed i.i.d.* A contractable process valued
+in a standard Borel space, on an arbitrary measurable sample space, is mixed i.i.d. The sharper
+{name (scope := "TauCeti.Probability.DeFinetti.Theorem")}`TauCeti.Probability.conditionallyIID_of_contractable`,
+which concludes the joint-law disintegration rather than only the mixture identity, is in
+{module -checked}`TauCeti.Probability.DeFinetti.Theorem`. -/
 theorem mixedIID_of_contractable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [StandardBorelSpace α] {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
     (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) :
@@ -288,7 +311,7 @@ theorem mixedIID_of_contractable {Ω α : Type*} [MeasurableSpace Ω] [Measurabl
   exact mixedIID_of_contractable_standardBorelOmega
     (hX.coordinate_pathLaw fun i => (hX_meas i).aemeasurable) measurable_pi_apply
 
-/-- **de Finetti's theorem, mixture form: exchangeable ⇒ mixed i.i.d.** An exchangeable process
+/-- *de Finetti's theorem, mixture form: exchangeable ⇒ mixed i.i.d.* An exchangeable process
 valued in a standard Borel space, on an arbitrary measurable sample space, is mixed i.i.d. -/
 theorem mixedIID_of_exchangeable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [StandardBorelSpace α] {μ : Measure Ω} [IsFiniteMeasure μ]

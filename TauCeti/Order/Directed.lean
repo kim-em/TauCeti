@@ -22,10 +22,12 @@ least member: a minimal member is below every other member, by directedness. Whe
 returns greatest lower bounds that exist ({name}`OrderInfSet`), for instance in a complete
 meet-semilattice, that least member is therefore the infimum of the family.
 
-Mathlib's nearest statement is `CompleteLattice.IsSupClosedCompact`, which concludes
-$`\operatorname{sSup}(s) \in s` from {name}`WellFoundedGT` for a set closed under binary suprema. It
-is phrased for sup-closed sets, so it does not directly cover an arbitrary directed family — a chain
-is directed but rarely closed — and a directed family is what a descending filtration supplies.
+Mathlib's nearest statement is
+{name (scope := "Mathlib.Order.CompactlyGenerated.Basic")}`CompleteLattice.IsSupClosedCompact`,
+which concludes $`\operatorname{sSup}(s) \in s` from {name}`WellFoundedGT` for a set closed under
+binary suprema. It is phrased for sup-closed sets, so it does not directly cover an arbitrary
+directed family — a chain is directed but rarely closed — and a directed family is what a descending
+filtration supplies.
 
 A downward-directed family of sets need not attain its intersection, but it does as soon as one
 member is finite: a member with the fewest elements lies inside every other member.
@@ -58,8 +60,8 @@ theorem Directed.exists_eq_iInf {α : Type*} [PartialOrder α] [OrderInfSet α] 
 /-- *A downward-directed family of sets with a finite member attains its intersection*: some
 member equals the intersection of all members.
 
-The finite member is needed: the sets `Set.Ici n` of natural numbers form a downward-directed
-family with empty intersection and no empty member. -/
+The finite member is needed: the sets {lean}`fun n : ℕ => Set.Ici n` of natural numbers form a
+downward-directed family with empty intersection and no empty member. -/
 theorem Directed.exists_eq_iInter_of_finite {ι α : Type*} {S : ι → Set α}
     (hS : Directed (· ⊇ ·) S) {i₀ : ι} (h₀ : (S i₀).Finite) : ∃ i, S i = ⋂ j, S j := by
   -- A member with the fewest elements is finite, and directedness puts a member inside both it

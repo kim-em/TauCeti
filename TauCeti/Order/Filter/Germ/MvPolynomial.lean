@@ -10,28 +10,33 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.RingTheory.Algebraic.Defs
 public import TauCeti.Order.Filter.Germ.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial relations on germs of functions of several variables
 
-Polynomials in the coordinates act on germs of functions `f : (σ → R) → R` along a filter `l` as
-polynomial functions: `p : MvPolynomial σ R` acts as the germ of `y ↦ MvPolynomial.eval y p`. This
-algebra structure (`Filter.Germ.mvPolynomialAlgebra`) is not an instance; activate it locally with
-`attribute [local instance] Filter.Germ.mvPolynomialAlgebra`.
+Polynomials in the coordinates act on germs of functions $`f : (\sigma \to R) \to R` along a filter
+$`l` as polynomial functions: $`p`, a multivariate polynomial in variables indexed by $`\sigma` over
+$`R`, acts as the germ of $`y \mapsto p(y)`, evaluated by {name}`MvPolynomial.eval`.
+This algebra structure ({forward}`Filter.Germ.mvPolynomialAlgebra`) is not an instance; activate it
+locally with {lit}`attribute [local instance] Filter.Germ.mvPolynomialAlgebra`.
 
-With this structure, a polynomial `P : (MvPolynomial σ R)[X]` evaluated at the germ of `f` is the
-germ of `y ↦ P (y, f y)` (`Filter.Germ.aeval_coe`). Consequently the germ of `f` is algebraic over
-the coordinate polynomials exactly when `f` satisfies a nonzero polynomial relation `P (y, f y) = 0`
-eventually along `l` (`Filter.Germ.isAlgebraic_coe_iff`). This turns closure properties of functions
-satisfying polynomial relations, such as Nash germs, into Mathlib's closure properties of algebraic
-elements.
+With this structure, a polynomial $`P \in \operatorname{MvPolynomial}(\sigma, R)[X]` evaluated at
+the germ of $`f` is the germ of $`y \mapsto P(y, f(y))` ({forward}`Filter.Germ.aeval_coe`).
+Consequently the germ of $`f` is algebraic over the coordinate polynomials exactly when $`f`
+satisfies a nonzero polynomial relation $`P(y, f(y)) = 0` eventually along $`l`
+({forward}`Filter.Germ.isAlgebraic_coe_iff`). This turns closure properties of functions satisfying
+polynomial relations, such as Nash germs, into Mathlib's closure properties of algebraic elements.
 
 ## Main declarations
 
-* `Filter.Germ.mvPolynomialAlgebra`: coordinate polynomials acting on germs as polynomial functions.
-* `Filter.Germ.aeval_coe`: evaluating a polynomial relation at the germ of a function.
-* `Filter.Germ.isAlgebraic_coe_iff`: algebraic germs are germs of functions satisfying a nonzero
-  polynomial relation.
+* {forward}`Filter.Germ.mvPolynomialAlgebra`: coordinate polynomials acting on germs as polynomial
+  functions.
+* {forward}`Filter.Germ.aeval_coe`: evaluating a polynomial relation at the germ of a function.
+* {forward}`Filter.Germ.isAlgebraic_coe_iff`: algebraic germs are germs of functions satisfying a
+  nonzero polynomial relation.
 -/
 
 public section
@@ -42,8 +47,9 @@ namespace Filter.Germ
 
 variable {σ R : Type*}
 
-/-- Polynomials in the coordinates act on germs along `l` of functions `(σ → R) → R` as
-polynomial functions: `p` acts as the germ of `y ↦ MvPolynomial.eval y p`. -/
+/-- Polynomials in the coordinates act on germs along {lean}`l` of functions $`(\sigma \to R) \to R`
+as polynomial functions: $`p` acts as the germ of $`y \mapsto p(y)`, evaluated by
+{name}`MvPolynomial.eval`. -/
 @[instance_reducible]
 noncomputable def mvPolynomialAlgebra [CommSemiring R] (l : Filter (σ → R)) :
     Algebra (MvPolynomial σ R) (Germ l R) :=
@@ -59,8 +65,9 @@ theorem mvPolynomialAlgebra_algebraMap_apply [CommSemiring R] (l : Filter (σ �
   rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, coe_coeRingHom]
   congr 1 with y
 
-/-- Evaluating `P : (MvPolynomial σ R)[X]` at the germ of `f` gives the germ of
-`y ↦ P (y, f y)`, where `P (y, t)` is `(P.map (MvPolynomial.eval y)).eval t`. -/
+/-- Evaluating {lean}`P : (MvPolynomial σ R)[X]` at the germ of {lean}`f` gives the germ of
+$`y \mapsto P(y, f(y))`, where $`P(\cdot, \cdot)` is
+{lean}`fun y t ↦ (P.map (MvPolynomial.eval y)).eval t`. -/
 theorem aeval_coe [CommSemiring R] {l : Filter (σ → R)} (P : (MvPolynomial σ R)[X])
     (f : (σ → R) → R) :
     aeval (f : Germ l R) P =
@@ -70,8 +77,8 @@ theorem aeval_coe [CommSemiring R] {l : Filter (σ → R)} (P : (MvPolynomial σ
   -- `RingHom.pi fun y ↦ MvPolynomial.eval y` is `MvPolynomial.eval y`, by definition.
   rfl
 
-/-- The germ of `f` is algebraic over the coordinate polynomials exactly when `f` satisfies a
-nonzero polynomial relation `P (y, f y) = 0` eventually along `l`. -/
+/-- The germ of {lean}`f` is algebraic over the coordinate polynomials exactly when {lean}`f`
+satisfies a nonzero polynomial relation $`P(y, f(y)) = 0` eventually along {lean}`l`. -/
 theorem isAlgebraic_coe_iff [CommRing R] {l : Filter (σ → R)} {f : (σ → R) → R} :
     IsAlgebraic (MvPolynomial σ R) (f : Germ l R) ↔ ∃ P : (MvPolynomial σ R)[X], P ≠ 0 ∧
       ∀ᶠ y in l, (P.map (MvPolynomial.eval y)).eval (f y) = 0 := by

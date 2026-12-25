@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of beta-binomial laws
 
@@ -16,11 +18,11 @@ the real cast vanishes below zero and uses the natural floor at nonnegative cuto
 cumulative mass is one at and above the trial count, including zero trials.
 
 These formulas connect the beta-binomial mass API to the natural-cast cdf bridge in
-`TauCeti.Probability.Cdf` and provide the explicit crossings used by discrete quantiles.
+{module}`TauCeti.Probability.Cdf` and provide the explicit crossings used by discrete quantiles.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

@@ -8,33 +8,38 @@ module
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Order.Fin.Tuple
 public import Mathlib.Order.PiLex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order properties on tuples
 
-This file complements `Mathlib.Order.Fin.Tuple` with results on `Fin.snoc` and on
+This file complements {module}`Mathlib.Order.Fin.Tuple` with results on {name}`Fin.snoc` and on
 factorizations of monotone tuples through intermediate tuples.
 
 ## Main results
 
-* `Fin.pi_lex_lt_snoc_snoc`: the `Fin.snoc` analogue of `Fin.pi_lex_lt_cons_cons`: comparing two
-  appended dependent tuples lexicographically compares their prefixes first, and compares their
-  last entries when the prefixes are equal.
-* `OrderEmbedding.snoc`: an increasing tuple `s : Fin n ↪o α` extended by a point above all of its
-  entries, the increasing-tuple form of `Fin.snoc`.
-* `TauCeti.IntermediateSteps e` records a monotone tuple and a monotone choice of positions in it
-  recovering `e`. For instance, forgetting steps of a flag in two stages selects the same ranks
-  as forgetting directly along `e` (`TauCeti.IntermediateSteps.entries_retain`).
+* {forward}`Fin.pi_lex_lt_snoc_snoc`: the {name}`Fin.snoc` analogue of
+  {name}`Fin.pi_lex_lt_cons_cons`: comparing two appended dependent tuples lexicographically
+  compares their prefixes first, and compares their last entries when the prefixes are equal.
+* {forward}`OrderEmbedding.snoc`: an increasing tuple
+  $`s : \operatorname{Fin}(n) \hookrightarrow_o \alpha` extended by a point above all of its
+  entries, the increasing-tuple form of {name}`Fin.snoc`.
+* {forward}`TauCeti.IntermediateSteps` $`e` records a monotone tuple and a monotone choice of
+  positions in it recovering $`e`. For instance, forgetting steps of a flag in two stages selects
+  the same ranks as forgetting directly along $`e`
+  ({forward}`TauCeti.IntermediateSteps.entries_retain`).
 
-`TauCeti.IntermediateSteps` is adapted from Richard Eager's unpublished Lean formalization of
-Grassmannians (`Grassmannians.Refinement.GlobalProduct`).
+{forward}`TauCeti.IntermediateSteps` is adapted from Richard Eager's unpublished Lean formalization
+of Grassmannians (the source's global product module on refinements).
 -/
 
 public section
 
 namespace Fin
 
-/-- Lexicographic comparison of `Fin.snoc` compares the initial tuples first and compares
+/-- Lexicographic comparison of {name}`Fin.snoc` compares the initial tuples first and compares
 the last entries when the initial tuples are equal. -/
 theorem pi_lex_lt_snoc_snoc {n : ℕ} {α : Fin (n + 1) → Type*}
     {x y : ∀ i : Fin n, α i.castSucc} {xₙ yₙ : α (Fin.last n)}
@@ -53,8 +58,8 @@ namespace OrderEmbedding
 
 variable {α : Type*} [Preorder α] {n : ℕ}
 
-/-- The increasing tuple `s` extended by a point `a` lying above all of its entries: the
-increasing-tuple form of `Fin.snoc`. -/
+/-- The increasing tuple {lean}`s` extended by a point {lean}`a` lying above all of its entries: the
+increasing-tuple form of {name}`Fin.snoc`. -/
 def snoc (s : Fin n ↪o α) (a : α) (h : ∀ k, s k < a) : Fin (n + 1) ↪o α :=
   .ofStrictMono (Fin.snoc s a) <| by
     simpa [Fin.insertNth_last'] using
@@ -79,7 +84,7 @@ end OrderEmbedding
 
 variable {α : Type*} {m : ℕ}
 
-/-- A list of intermediate steps through which the list `e` factors. The maps are monotone
+/-- A list of intermediate steps through which the list {lean}`e` factors. The maps are monotone
 so that a position can be repeated, for instance when forgetting steps of a flag. -/
 structure TauCeti.IntermediateSteps [Preorder α] (e : Fin m → α) where
   /-- Number of intermediate positions. -/
@@ -97,7 +102,7 @@ structure TauCeti.IntermediateSteps [Preorder α] (e : Fin m → α) where
 
 attribute [simp] TauCeti.IntermediateSteps.entries_comp_retain
 
-/-- The entry at the retained position of `i` is the original entry `e i`. -/
+/-- The entry at the retained position of {lean}`i` is the original entry {lean}`e i`. -/
 @[simp] theorem TauCeti.IntermediateSteps.entries_retain [Preorder α] {e : Fin m → α}
     (d : TauCeti.IntermediateSteps e) (i : Fin m) : d.entries (d.retain i) = e i := by
   rw [← Function.comp_apply (f := d.entries) (g := d.retain), d.entries_comp_retain]

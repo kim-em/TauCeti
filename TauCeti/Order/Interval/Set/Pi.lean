@@ -9,20 +9,25 @@ public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Basic
 public import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Order.Interval.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed intervals in `pi`-space
+# Closed intervals in {forward_lean (ns := Set)}`pi`-space
 
-A point `x` of the box `Icc a b` in `Π i, π i` stays in the box obtained by replacing `b i`
-with `s ≥ x i`, or by replacing `a i` with `s ≤ x i`. Only the indicated comparison with
-`x i` is required. Equivalently, intersecting `Icc a b` with the coordinate half-space
-`eval i ⁻¹' Iic s` (for `s ≤ b i`) or `eval i ⁻¹' Ici s` (for `a i ≤ s`) updates the
-corresponding endpoint (`Set.Icc_inter_eval_preimage_Iic`, `Set.Icc_inter_eval_preimage_Ici`).
-When `π i` is linearly ordered and `s ∈ Icc (a i) (b i)`, the two updated boxes cover the
-original box and describe its cut along coordinate `i` at `s`.
+A point $`x` of the box $`\operatorname{Icc}(a, b)` in $`\Pi i, \pi i` stays in the box obtained by
+replacing $`b(i)` with $`s \ge x i`, or by replacing $`a(i)` with $`s \le x i`. Only the indicated
+comparison with $`x(i)` is required. Equivalently, intersecting $`\operatorname{Icc}(a, b)` with the
+coordinate half-space $`\operatorname{eval}(i)^{-1}(\operatorname{Iic}(s))` (for $`s \le b i`) or
+$`\operatorname{eval}(i)^{-1}(\operatorname{Ici}(s))` (for $`a i \le s`) updates the corresponding
+endpoint ({forward}`Set.Icc_inter_eval_preimage_Iic`, {forward}`Set.Icc_inter_eval_preimage_Ici`).
+When $`\pi i` is linearly ordered and $`s \in \operatorname{Icc}(a(i), b(i))`, the two updated boxes
+cover the original box and describe its cut along coordinate $`i` at $`s`.
 
-A point `x` lies in a symmetric box `Icc (-a) a` of a product of linearly ordered additive groups
-exactly when `|x i| ≤ a i` for every `i` (`Set.mem_Icc_neg_iff_forall_abs_le`).
+A point $`x` lies in a symmetric box {forward_lean (ns := Set)}`Icc (-a) a` of a product of linearly
+ordered additive groups exactly when $`|x i| \le a i` for every $`i`
+({forward}`Set.mem_Icc_neg_iff_forall_abs_le`).
 -/
 
 public section
@@ -36,25 +41,25 @@ section Preorder
 variable {ι : Type*} {π : ι → Type*} [DecidableEq ι] [∀ i, Preorder (π i)] {a b x : ∀ i, π i}
   {i : ι} {s : π i}
 
-/-- A point of the box `Icc a b` whose `i`-th coordinate is at most `s` lies in the box whose
-upper endpoint has its `i`-th coordinate replaced by `s`. -/
+/-- A point of the box {lean}`Icc a b` whose {lean}`i`-th coordinate is at most {lean}`s` lies in
+the box whose upper endpoint has its {lean}`i`-th coordinate replaced by {lean}`s`. -/
 theorem mem_Icc_update_right (hx : x ∈ Icc a b) (hxs : x i ≤ s) : x ∈ Icc a (update b i s) :=
   ⟨hx.1, le_update_iff.2 ⟨hxs, fun j _ ↦ hx.2 j⟩⟩
 
-/-- A point of the box `Icc a b` whose `i`-th coordinate is at least `s` lies in the box whose
-lower endpoint has its `i`-th coordinate replaced by `s`. -/
+/-- A point of the box {lean}`Icc a b` whose {lean}`i`-th coordinate is at least {lean}`s` lies in
+the box whose lower endpoint has its {lean}`i`-th coordinate replaced by {lean}`s`. -/
 theorem mem_Icc_update_left (hx : x ∈ Icc a b) (hsx : s ≤ x i) : x ∈ Icc (update a i s) b :=
   ⟨update_le_iff.2 ⟨hsx, fun j _ ↦ hx.1 j⟩, hx.2⟩
 
-/-- Cutting a closed box `Icc a b` by the lower half-space `x i ≤ s` replaces the upper endpoint's
-`i`-th coordinate by `s`, provided `s ≤ b i`. -/
+/-- Cutting a closed box {lean}`Icc a b` by the lower half-space $`x i \le s` replaces the upper
+endpoint's {lean}`i`-th coordinate by {lean}`s`, provided {lean}`s ≤ b i`. -/
 theorem Icc_inter_eval_preimage_Iic (hs : s ≤ b i) :
     Icc a b ∩ eval i ⁻¹' Iic s = Icc a (update b i s) := by
   refine Subset.antisymm (fun _ ⟨hx, hxs⟩ ↦ mem_Icc_update_right hx hxs) fun _ hx ↦ ?_
   exact ⟨⟨hx.1, hx.2.trans (update_le_iff.2 ⟨hs, fun _ _ ↦ le_rfl⟩)⟩, by simpa using hx.2 i⟩
 
-/-- Cutting a closed box `Icc a b` by the upper half-space `s ≤ x i` replaces the lower endpoint's
-`i`-th coordinate by `s`, provided `a i ≤ s`. -/
+/-- Cutting a closed box {lean}`Icc a b` by the upper half-space $`s \le x i` replaces the lower
+endpoint's {lean}`i`-th coordinate by {lean}`s`, provided {lean}`a i ≤ s`. -/
 theorem Icc_inter_eval_preimage_Ici (hs : a i ≤ s) :
     Icc a b ∩ eval i ⁻¹' Ici s = Icc (update a i s) b := by
   refine Subset.antisymm (fun _ ⟨hx, hsx⟩ ↦ mem_Icc_update_left hx hsx) fun _ hx ↦ ?_
@@ -66,9 +71,9 @@ section LinearOrder
 
 variable {ι : Type*} {π : ι → Type*} [DecidableEq ι] [∀ j, Preorder (π j)]
 
-/-- When the cut coordinate `π i` is linearly ordered, splitting a closed box `Icc a b` along
-coordinate `i` at `s ∈ Icc (a i) (b i)` decomposes it as the union of its lower and upper
-sub-boxes. -/
+/-- When the cut coordinate {lean}`π i` is linearly ordered, splitting a closed box {lean}`Icc a b`
+along coordinate {lean}`i` at {lean}`s ∈ Icc (a i) (b i)` decomposes it as the union of its lower
+and upper sub-boxes. -/
 theorem Icc_update_union_Icc_update (a b : ∀ j, π j) (i : ι) [Std.IsLinearOrder (π i)]
     {s : π i} (hs : s ∈ Icc (a i) (b i)) :
     Icc a (update b i s) ∪ Icc (update a i s) b = Icc a b := by
@@ -86,8 +91,8 @@ section Abs
 variable {ι : Type*} {π : ι → Type*} [∀ i, AddCommGroup (π i)] [∀ i, LinearOrder (π i)]
   [∀ i, IsOrderedAddMonoid (π i)] {a x : ∀ i, π i}
 
-/-- A point lies in the symmetric box `Icc (-a) a` exactly when each coordinate satisfies
-`|x i| ≤ a i`. -/
+/-- A point lies in the symmetric box {lean}`Icc (-a) a` exactly when each coordinate satisfies
+$`|x i| \le a i`. -/
 theorem mem_Icc_neg_iff_forall_abs_le : x ∈ Icc (-a) a ↔ ∀ i, |x i| ≤ a i := by
   simp only [mem_Icc, Pi.le_def, Pi.neg_apply, abs_le, forall_and]
 

@@ -9,16 +9,18 @@ public import TauCeti.Probability.Distributions.BetaNegativeBinomial.Basic
 public import TauCeti.Probability.Distributions.YuleSimon.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Yule–Simon as a beta-negative-binomial law
 
-Adding one to a beta-negative-binomial count with parameters `(1, ρ, 1)` gives the
-Yule–Simon law of positive shape `ρ`. The shift reconciles the natural-number carrier
+Adding one to a beta-negative-binomial count with parameters $`(1, \rho, 1)` gives the
+Yule–Simon law of positive shape $`\rho`. The shift reconciles the natural-number carrier
 starting at zero with Yule–Simon's positive-integer support.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.10.3.
 -/
 
@@ -30,8 +32,8 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- The successor of a beta-negative-binomial count with parameters `(1, ρ, 1)` has
-Yule–Simon law of shape `ρ`. -/
+/-- The successor of a beta-negative-binomial count with parameters $`(1, \rho, 1)` has
+Yule–Simon law of shape {lean}`ρ`. -/
 theorem map_succ_betaNegativeBinomialMeasure {ρ : ℝ} (hρ : 0 < ρ) :
     (betaNegativeBinomialMeasure 1 ρ 1).map Nat.succ = yuleSimonMeasure ρ := by
   apply Measure.ext_of_singleton
@@ -54,7 +56,7 @@ theorem map_succ_betaNegativeBinomialMeasure {ρ : ℝ} (hρ : 0 < ρ) :
       beta_comm (ρ + 1), mul_comm]
 
 /-- The successor of a natural-valued beta-negative-binomial variable with parameters
-`(1, ρ, 1)` has Yule–Simon law. -/
+$`(1, \rho, 1)` has Yule–Simon law. -/
 theorem _root_.ProbabilityTheory.HasLaw.succ_yuleSimonMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℕ} {ρ : ℝ}
     (hX : HasLaw X (betaNegativeBinomialMeasure 1 ρ 1) P) (hρ : 0 < ρ) :

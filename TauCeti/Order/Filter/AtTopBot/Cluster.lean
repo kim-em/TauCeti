@@ -14,17 +14,21 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sets of reals clustering around drifting heights
 
-If `T k` are finite subsets of `ℝ` of uniformly bounded cardinality, then along a subsequence
-there are finitely many heights `σ i n`, each a point of `T (φ n)`, whose mutual distances tend
-to infinity, such that every point of `T (φ n)` lies within a fixed distance `D` of one of them
-(`TauCeti.exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le`). The proof inducts on the
-bound: the least point of `T k` either stays within bounded distance of the least height of the
-others, or drifts away from it and becomes a new height. Heights drifting apart in this way are
-eventually in order (`TauCeti.eventually_forall_le_of_tendsto_sub_atTop`).
+If $`T(k)` are finite subsets of $`\mathbb{R}` of uniformly bounded cardinality, then along a
+subsequence there are finitely many heights $`\sigma i n`, each a point of $`T(\varphi(n))`, whose
+mutual distances tend to infinity, such that every point of $`T(\varphi(n))` lies within a fixed
+distance $`D` of one of them
+({forward}`TauCeti.exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le`). The proof inducts on
+the bound: the least point of $`T(k)` either stays within bounded distance of the least height of
+the others, or drifts away from it and becomes a new height. Heights drifting apart in this way are
+eventually in order ({forward}`TauCeti.eventually_forall_le_of_tendsto_sub_atTop`).
 -/
 
 public section
@@ -33,8 +37,9 @@ open Filter
 
 namespace TauCeti
 
-/-- **Drifting heights are eventually in order.** If `σ j n - σ i n → ∞` for all `i < j < m`, then
-for all large `n` the heights `σ 0 n, …, σ (m - 1) n` are nondecreasing. -/
+/-- *Drifting heights are eventually in order.* If $`\sigma j n - \sigma i n \to \infty` for all
+$`i < j < m`, then for all large $`n` the heights $`\sigma 0 n, \ldots, \sigma (m - 1) n` are
+nondecreasing. -/
 theorem eventually_forall_le_of_tendsto_sub_atTop {m : ℕ} {σ : ℕ → ℕ → ℝ}
     (hσ : ∀ i j, i < j → j < m → Tendsto (fun n ↦ σ j n - σ i n) atTop atTop) :
     ∀ᶠ n in atTop, ∀ i j, i ≤ j → j < m → σ i n ≤ σ j n := by
@@ -50,9 +55,9 @@ theorem eventually_forall_le_of_tendsto_sub_atTop {m : ℕ} {σ : ℕ → ℕ �
       Finset.mem_range.2 hj⟩) hij
   · exact le_rfl
 
-/-- The inductive step of `exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le` when the
-least point `μ n` of `T n` drifts away from the heights `σ' i n` of the other points, or there are
-none: `μ` becomes a new lowest height. -/
+/-- The inductive step of {forward}`exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le` when
+the least point $`\mu n` of $`T(n)` drifts away from the heights $`\sigma' i n` of the other points,
+or there are none: {lean}`μ` becomes a new lowest height. -/
 private theorem exists_heights_cons {T : ℕ → Finset ℝ} {μ : ℕ → ℝ} (hμ : ∀ n, μ n ∈ T n)
     {m' : ℕ} {σ' : ℕ → ℕ → ℝ} {D' : ℝ}
     (hσ' : ∀ i j, i < j → j < m' → Tendsto (fun n ↦ σ' j n - σ' i n) atTop atTop)
@@ -86,9 +91,9 @@ private theorem exists_heights_cons {T : ℕ → Finset ℝ} {μ : ℕ → ℝ} 
       simp only [Nat.add_one_ne_zero, ↓reduceIte, add_tsub_cancel_right]
       exact hiD.trans (le_max_left _ _)
 
-/-- The inductive step of `exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le` when the
-least point `μ n` of `T n` stays within `C` of the lowest height `σ' 0 n` of the other points: the
-heights are unchanged. -/
+/-- The inductive step of {forward}`exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le` when
+the least point {lean}`μ n` of {lean}`T n` stays within {lean}`C` of the lowest height
+{lean}`σ' 0 n` of the other points: the heights are unchanged. -/
 private theorem exists_forall_mem_exists_abs_sub_le_of_sub_le {T : ℕ → Finset ℝ} {μ : ℕ → ℝ}
     (hμle : ∀ n, ∀ τ ∈ T n, μ n ≤ τ) {m' : ℕ} (hm' : 0 < m') {σ' : ℕ → ℕ → ℝ} {D' C : ℝ}
     (hmem' : ∀ i < m', ∀ n, σ' i n ∈ (T n).erase (μ n))
@@ -104,11 +109,11 @@ private theorem exists_forall_mem_exists_abs_sub_le_of_sub_le {T : ℕ → Finse
   · obtain ⟨i, hi, hiD⟩ := hcov' n τ (Finset.mem_erase.2 ⟨h, hτ⟩)
     exact ⟨i, hi, hiD.trans (le_max_left _ _)⟩
 
-/-- **Finite sets of bounded cardinality cluster around drifting heights.** Let `T k` be finite
-subsets of `ℝ` with at most `N` points each. Then there are a subsequence `φ`, a number `m` of
-heights `σ i n` (`i < m`), each a point of `T (φ n)`, and a distance `D`, such that the heights
-drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and every point of `T (φ n)` lies within `D` of
-one of the heights. -/
+/-- *Finite sets of bounded cardinality cluster around drifting heights.* Let $`T(k)` be finite
+subsets of $`\mathbb{R}` with at most {lean}`N` points each. Then there are a subsequence
+$`\varphi`, a number $`m` of heights $`\sigma i n` ($`i < m`), each a point of $`T(\varphi(n))`, and
+a distance $`D`, such that the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for
+$`i < j < m`, and every point of $`T(\varphi(n))` lies within $`D` of one of the heights. -/
 theorem exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le {N : ℕ} (T : ℕ → Finset ℝ)
     (hT : ∀ k, (T k).card ≤ N) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ m : ℕ, ∃ σ : ℕ → ℕ → ℝ, ∃ D : ℝ,

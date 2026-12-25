@@ -7,24 +7,33 @@ module
 
 public import TauCeti.Probability.Distributions.BetaPrime.Basic
 public import TauCeti.Probability.Distributions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beta-prime laws from independent Gamma variables
 
-For independent Gamma variables `X` and `Y` with positive shapes `a` and `b` and a common
-positive rate `r`, the quotient `X / Y` has law `betaPrimeMeasure a b`. The common rate cancels.
-The quotient is also independent of `X + Y`, which has Gamma shape `a + b` and rate `r`.
+For independent Gamma variables $`X` and $`Y` with positive shapes $`a` and $`b` and a common
+positive rate $`r`, the quotient $`X / Y` has law
+{forward_lean (ns := TauCeti.Probability)}`betaPrimeMeasure a b`. The common rate cancels. The
+quotient is also independent of $`X + Y`, which has Gamma shape $`a + b` and rate $`r`.
 
-The primary result `map_div_sum_prod_gammaMeasure` gives this joint law as a product-measure
-pushforward. Its marginal `map_div_gammaMeasure` and the `HasLaw` theorems let callers construct
-beta-prime variables without unfolding their Beta-pushforward definition.
+The primary result
+{forward (full := TauCeti.Probability.map_div_sum_prod_gammaMeasure)}`map_div_sum_prod_gammaMeasure`
+gives this joint law as a product-measure pushforward. Its marginal
+{forward (full := TauCeti.Probability.map_div_gammaMeasure)}`map_div_gammaMeasure` and the
+{name (full := ProbabilityTheory.HasLaw)}`HasLaw` theorems let callers construct beta-prime
+variables without unfolding their Beta-pushforward definition.
 
-The construction reuses `map_div_add_prod_gammaMeasure`: apply the odds map to the Beta
-coordinate of the Gamma--Beta factorization. Positivity makes the zero-total branch null.
+The construction reuses
+{name (full := TauCeti.Probability.map_div_add_prod_gammaMeasure)}`map_div_add_prod_gammaMeasure`:
+apply the odds map to the Beta coordinate of the Gamma--Beta factorization. Positivity makes the
+zero-total branch null.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 25.
 -/
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Binomial
 
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the binomial distribution
 
@@ -18,11 +21,11 @@ public section
 noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
-/-- **The binomial family is measurable in its number of trials and its success probability.**
+/-- *The binomial family is measurable in its number of trials and its success probability.*
 
-`ProbabilityTheory.binomial_eq_sum_dirac` writes `Bin(n, p)` as a finite weighted sum of Dirac
-measures whose weights are polynomial in `p`, so each fibre `n` is measurable in `p`, and `ℕ` is
-countable and discrete. -/
+{name}`ProbabilityTheory.binomial_eq_sum_dirac` writes {forward_lean}`Bin(n, p)` as a finite
+weighted sum of Dirac measures whose weights are polynomial in $`p`, so each fibre $`n` is
+measurable in $`p`, and $`\mathbb{N}` is countable and discrete. -/
 @[fun_prop] theorem measurable_binomial :
     Measurable fun q : ℕ × unitInterval => binomial q.1 q.2 := by
   refine measurable_from_prod_countable_right fun n => Measure.measurable_measure.2 fun s hs => ?_

@@ -13,20 +13,23 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import TauCeti.MeasureTheory.Measure.AtomMixture
 public import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Mixtures with one atom
 
-This file develops the real distribution formulas for `MeasureTheory.Measure.atomMixture`, whose
-generic measure and integration API is in `TauCeti.MeasureTheory.Measure.AtomMixture`. For a
-probability measure, the results compute the cdf, mean, variance, moment-generating function, and
-characteristic function. They also compute the quantile: above the mixture's cdf at the atom it is
-the base quantile at the level obtained by removing and rescaling the added weight, and when the
+This file develops the real distribution formulas for {name}`MeasureTheory.Measure.atomMixture`,
+whose generic measure and integration API is in {module}`TauCeti.MeasureTheory.Measure.AtomMixture`.
+For a probability measure, the results compute the cdf, mean, variance, moment-generating function,
+and characteristic function. They also compute the quantile: above the mixture's cdf at the atom it
+is the base quantile at the level obtained by removing and rescaling the added weight, and when the
 base law has no mass below the atom, it stays at the atom through the combined mass there. These
-formulas allow atomic and continuous parts to be handled without pretending that the whole
-mixture has a density.
+formulas allow atomic and continuous parts to be handled without pretending that the whole mixture
+has a density.
 
-The formulas live in `MeasureTheory.Measure` and support dot notation on the base measure,
-for example `μ.cdf_atomMixture` and `μ.mgf_id_atomMixture`.
+The formulas live in {name}`MeasureTheory.Measure` and support dot notation on the base measure, for
+example {forward (full := MeasureTheory.Measure.cdf_atomMixture)}`Measure.cdf_atomMixture` and
+{forward_lean (ns := MeasureTheory)}`(μ : Measure ℝ).mgf_id_atomMixture`.
 -/
 
 public section
@@ -39,7 +42,7 @@ open scoped ENNReal unitInterval
 
 namespace MeasureTheory.Measure
 
-/-! ### Distribution and moment formulas -/
+/-! ## Distribution and moment formulas -/
 
 /-- The cdf of an atom mixture is the corresponding convex combination of the step cdf and the
 cdf of the original law. -/
@@ -218,7 +221,7 @@ theorem quantile_atomMixture_of_lt (hu : u ≤ 1)
 
 /-- The quantile of an atom mixture at a lower support boundary: it is the boundary point through
 the combined atom there and otherwise is the rescaled quantile of the base law. This includes the
-pure-atom endpoint `w = 1`. -/
+pure-atom endpoint $`w = 1`. -/
 theorem quantile_atomMixture (hμ : μ (Iio c) = 0) (w : unitInterval)
     (hu : u ∈ Ioc 0 1) :
     (μ.atomMixture c w).quantile u =

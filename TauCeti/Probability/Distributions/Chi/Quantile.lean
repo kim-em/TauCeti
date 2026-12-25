@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Chi.Basic
 public import TauCeti.Probability.Distributions.ChiSquared.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Quantiles of chi laws
 
@@ -18,7 +20,7 @@ infinity at positive degrees; the degree-zero law has constant zero quantiles.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
 -/
 

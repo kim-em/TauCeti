@@ -12,53 +12,59 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.PositiveDefinite.Kernel.NormRpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariance of fractional Gaussian noise
 
-For a Hurst index `H`, the *fractional Gaussian noise* is the stationary sequence of increments
-`B_{k+1} - B_k` of a fractional Brownian motion `B` with covariance
-`E[B_s B_t] = (|s| ^ (2H) + |t| ^ (2H) - |s - t| ^ (2H)) / 2`. Its covariance at lag `v` is the
+For a Hurst index $`H`, the _fractional Gaussian noise_ is the stationary sequence of increments
+$`B_{k+1} - B_k` of a fractional Brownian motion $`B` with covariance
+$`E[B_s B_t] = (|s|^{2H} + |t|^{2H} - |s - t|^{2H}) / 2`. Its covariance at lag $`v` is the
 second difference
 
-  `ρ_H(v) = (|v + 1| ^ (2H) + |v - 1| ^ (2H) - 2 |v| ^ (2H)) / 2`.
+  $`\rho_H(v) = (|v + 1|^{2H} + |v - 1|^{2H} - 2 |v|^{2H}) / 2`.
 
-This file defines `ρ_H` and proves the properties used for limit theorems of nonlinear functionals
-of fractional Gaussian noise (the Breuer–Major theorem and its Hermite variations): `ρ_H` is a
-covariance for `0 ≤ H ≤ 1`, it is white noise at `H = 1/2`, and, for `H ≤ 1` and integers
-`q ≥ 1`, `∑_v |ρ_H(v)| ^ q < ∞` exactly when `H < 1 - 1/(2q)` or `H = 1/2`. The summability
-criterion rests on the asymptotics `ρ_H(v) ~ H (2H - 1) |v| ^ (2H - 2)`, which come from the mean
-value theorem for second differences `TauCeti.exists_hasDerivAt_add_sub_two_mul_eq` applied to
-`x ↦ x ^ (2H)`.
+This file defines $`\rho_H` and proves the properties used for limit theorems of nonlinear
+functionals of fractional Gaussian noise (the Breuer–Major theorem and its Hermite variations):
+$`\rho_H` is a covariance for $`0 \le H \le 1`, it is white noise at $`H = 1/2`, and, for $`H \le 1`
+and integers $`q \ge 1`, $`\sum_v |\rho_H(v)|^q < \infty` exactly when $`H < 1 - 1/(2q)` or
+$`H = 1/2`. The summability criterion rests on the asymptotics
+$`\rho_H(v) \sim H (2H - 1) |v|^{2H - 2}`, which come from the mean value theorem for second
+differences {name}`TauCeti.exists_hasDerivAt_add_sub_two_mul_eq` applied to $`x \mapsto x^{2H}`.
 
 ## Main definitions
 
-* `TauCeti.fgnCov H v`: the covariance `ρ_H(v)` of fractional Gaussian noise.
+* {forward_lean}`TauCeti.fgnCov H v`: the covariance $`\rho_H(v)` of fractional Gaussian noise.
 
 ## Main statements
 
-* `TauCeti.fgnCov_zero_right`, `TauCeti.fgnCov_neg`: `ρ_H(0) = 1` for `H ≠ 0`, and `ρ_H` is even.
-* `TauCeti.fgnCov_half`: at `H = 1/2`, `ρ_{1/2}(v)` is `1` at `v = 0` and `0` otherwise.
-* `TauCeti.fgnCov_one`: at `H = 1`, `ρ_1 ≡ 1`.
-* `TauCeti.fgnCov_posSemidef`: `∑ᵢ ∑ⱼ cᵢ cⱼ ρ_H(tᵢ - tⱼ) ≥ 0` for `0 ≤ H ≤ 1`.
-* `TauCeti.exists_fgnCov_eq`: for `v ≥ 2`, `ρ_H(v) = H (2H - 1) ξ ^ (2H - 2)` for some
-  `ξ ∈ (v - 1, v + 1)`.
-* `TauCeti.summable_abs_fgnCov_pow_iff`: for `H ≤ 1` and `q ≥ 1`,
-  `∑_v |ρ_H(v)| ^ q < ∞` if and only if `H < 1 - 1/(2q)` or `H = 1/2`.
+* {forward}`TauCeti.fgnCov_zero_right`, {forward}`TauCeti.fgnCov_neg`: $`\rho_H(0) = 1` for
+  $`H \ne 0`, and $`\rho_H` is even.
+* {forward}`TauCeti.fgnCov_half`: at $`H = 1/2`, $`\rho_{1/2}(v)` is $`1` at $`v = 0` and $`0`
+  otherwise.
+* {forward}`TauCeti.fgnCov_one`: at $`H = 1`, $`\rho_1 \equiv 1`.
+* {forward}`TauCeti.fgnCov_posSemidef`: $`\sum_i \sum_j c_i c_j \rho_H(t_i - t_j) \ge 0` for
+  $`0 \le H \le 1`.
+* {forward}`TauCeti.exists_fgnCov_eq`: for $`v \ge 2`, $`\rho_H(v) = H (2H - 1) \xi^{2H - 2}` for
+  some $`\xi \in (v - 1, v + 1)`.
+* {forward}`TauCeti.summable_abs_fgnCov_pow_iff`: for $`H \le 1` and $`q \ge 1`,
+  $`\sum_v |\rho_H(v)|^q < \infty` if and only if $`H < 1 - 1/(2q)` or $`H = 1/2`.
 
 ## Implementation notes
 
-Positive semidefiniteness is deduced from `Matrix.condNegSemidef_norm_sub_rpow`: the kernel
-`|s - t| ^ (2H)` on `ℝ` is conditionally negative semidefinite, and the quadratic form of `ρ_H`
-at the points `tᵢ` is `-1/2` times that of `|s - t| ^ (2H)` at the points `tᵢ + 1` and `tᵢ`, with
-coefficients `cᵢ` and `-cᵢ`, which sum to zero.
+Positive semidefiniteness is deduced from {name}`Matrix.condNegSemidef_norm_sub_rpow`: the kernel
+$`|s - t|^{2H}` on $`\mathbb{R}` is conditionally negative semidefinite, and the quadratic form of
+$`\rho_H` at the points $`t_i` is $`-1/2` times that of $`|s - t|^{2H}` at the points $`t_i + 1` and
+$`t_i`, with coefficients $`c_i` and $`-c_i`, which sum to zero.
 
 ## References
 
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge Tracts in
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge Tracts in
   Mathematics 192, Cambridge University Press, 2012, (7.4.2), p. 138, and Proposition D.1.3,
   p. 216.
-* D. Nualart and E. Nualart, *Introduction to Malliavin Calculus*, IMS Textbooks 9, Cambridge
+* D. Nualart and E. Nualart, _Introduction to Malliavin Calculus_, IMS Textbooks 9, Cambridge
   University Press, 2018, (8.28), p. 146.
 -/
 
@@ -68,12 +74,12 @@ open Real Set
 
 namespace TauCeti
 
-/-- The covariance `ρ_H(v) = (|v + 1| ^ (2H) + |v - 1| ^ (2H) - 2 |v| ^ (2H)) / 2` of fractional
-Gaussian noise with Hurst index `H` at lag `v`. -/
+/-- The covariance $`\rho_H(v) = (|v + 1|^{2H} + |v - 1|^{2H} - 2 |v|^{2H}) / 2` of fractional
+Gaussian noise with Hurst index {lean}`H` at lag {lean}`v`. -/
 noncomputable def fgnCov (H : ℝ) (v : ℤ) : ℝ :=
   (|(v : ℝ) + 1| ^ (2 * H) + |(v : ℝ) - 1| ^ (2 * H) - 2 * |(v : ℝ)| ^ (2 * H)) / 2
 
-/-- The defining formula of `fgnCov`. -/
+/-- The defining formula of {name}`fgnCov`. -/
 theorem fgnCov_def (H : ℝ) (v : ℤ) :
     fgnCov H v =
       (|(v : ℝ) + 1| ^ (2 * H) + |(v : ℝ) - 1| ^ (2 * H) - 2 * |(v : ℝ)| ^ (2 * H)) / 2 :=
@@ -87,13 +93,13 @@ theorem fgnCov_neg (H : ℝ) (v : ℤ) : fgnCov H (-v) = fgnCov H v := by
     abs_neg, abs_neg, abs_neg]
   ring
 
-/-- For `H ≠ 0`, fractional Gaussian noise has unit variance: `ρ_H(0) = 1` (at `H = 0`,
-`ρ_0 ≡ 0`). -/
+/-- For $`H \ne 0`, fractional Gaussian noise has unit variance: $`\rho_H(0) = 1` (at $`H = 0`,
+$`\rho_0 \equiv 0`). -/
 theorem fgnCov_zero_right {H : ℝ} (hH : H ≠ 0) : fgnCov H 0 = 1 := by
   simp [fgnCov_def, zero_rpow (mul_ne_zero two_ne_zero hH)]
 
-/-- At `H = 1/2` fractional Gaussian noise is white noise: `ρ_{1/2}(v)` is `1` at `v = 0` and
-`0` otherwise. -/
+/-- At $`H = 1/2` fractional Gaussian noise is white noise: $`\rho_{1/2}(v)` is $`1` at $`v = 0` and
+$`0` otherwise. -/
 theorem fgnCov_half (v : ℤ) : fgnCov (1 / 2) v = if v = 0 then 1 else 0 := by
   rw [fgnCov_def, show 2 * (1 / 2 : ℝ) = 1 by norm_num]
   simp only [rpow_one]
@@ -107,15 +113,15 @@ theorem fgnCov_half (v : ℤ) : fgnCov (1 / 2) v = if v = 0 then 1 else 0 := by
     rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
     ring
 
-/-- At `H = 1` all the increments of fractional Brownian motion coincide: `ρ_1 ≡ 1`. -/
+/-- At $`H = 1` all the increments of fractional Brownian motion coincide: $`\rho_1 \equiv 1`. -/
 @[simp]
 theorem fgnCov_one (v : ℤ) : fgnCov 1 v = 1 := by
   simp only [fgnCov_def, mul_one, rpow_two, sq_abs]
   ring
 
-/-- **Fractional Gaussian noise is a covariance.** For `0 ≤ H ≤ 1`, the function `ρ_H` is positive
-semidefinite on `ℤ`: `∑ᵢ ∑ⱼ cᵢ cⱼ ρ_H(tᵢ - tⱼ) ≥ 0` for every finite family of integers `tᵢ`
-and real coefficients `cᵢ`. -/
+/-- *Fractional Gaussian noise is a covariance.* For $`0 \le H \le 1`, the function $`\rho_H` is
+positive semidefinite on $`\mathbb{Z}`: $`\sum_i \sum_j c_i c_j \rho_H(t_i - t_j) \ge 0` for every
+finite family of integers $`t_i` and real coefficients $`c_i`. -/
 theorem fgnCov_posSemidef {H : ℝ} (hH0 : 0 ≤ H) (hH1 : H ≤ 1) {ι : Type*} [Fintype ι]
     (t : ι → ℤ) (c : ι → ℝ) : 0 ≤ ∑ i, ∑ j, c i * c j * fgnCov H (t i - t j) := by
   -- The quadratic form of `|s - u| ^ (2H)` at the points `tᵢ + 1` and `tᵢ`, with coefficients
@@ -136,9 +142,9 @@ theorem fgnCov_posSemidef {H : ℝ} (hH0 : 0 ≤ H) (hH1 : H ≤ 1) {ι : Type*}
   push_cast
   ring
 
-/-- **Asymptotics of `ρ_H`.** For `v ≥ 2`, `ρ_H(v) = H (2H - 1) ξ ^ (2H - 2)` for some
-`ξ ∈ (v - 1, v + 1)`. This is the mean value form of the asymptotics
-`ρ_H(v) ~ H (2H - 1) v ^ (2H - 2)` as `v → ∞`. -/
+/-- *Asymptotics of $`\rho_H`.* For $`v \ge 2`, $`\rho_H(v) = H (2H - 1) \xi^{2H - 2}` for some
+$`\xi \in (v - 1, v + 1)`. This is the mean value form of the asymptotics
+$`\rho_H(v) \sim H (2H - 1) v^{2H - 2}` as $`v \to \infty`. -/
 theorem exists_fgnCov_eq (H : ℝ) {v : ℤ} (hv : 2 ≤ v) :
     ∃ ξ ∈ Ioo ((v : ℝ) - 1) (v + 1), fgnCov H v = H * (2 * H - 1) * ξ ^ (2 * H - 2) := by
   have hv' : (2 : ℝ) ≤ v := by exact_mod_cast hv
@@ -156,8 +162,8 @@ theorem exists_fgnCov_eq (H : ℝ) {v : ℤ} (hv : 2 ≤ v) :
   rw [show 2 * H - 1 - 1 = 2 * H - 2 by ring] at hξeq
   linear_combination hξeq / 2
 
-/-- Two-sided bounds for `ρ_H` away from `0`: for `H ≤ 1` and `v ≥ 2`, `|ρ_H(v)|` lies between
-`|H (2H - 1)| 2 ^ (2H - 2) v ^ (2H - 2)` and `|H (2H - 1)| 2 ^ (2 - 2H) v ^ (2H - 2)`. -/
+/-- Two-sided bounds for $`\rho_H` away from $`0`: for $`H \le 1` and $`v \ge 2`, $`|\rho_H(v)|`
+lies between $`|H (2H - 1)| 2^{2H - 2} v^{2H - 2}` and $`|H (2H - 1)| 2^{2 - 2H} v^{2H - 2}`. -/
 private theorem abs_fgnCov_mem_Icc {H : ℝ} (hH1 : H ≤ 1) {v : ℤ} (hv : 2 ≤ v) :
     |fgnCov H v| ∈ Icc (|H * (2 * H - 1)| * (2 ^ (2 * H - 2) * (v : ℝ) ^ (2 * H - 2)))
       (|H * (2 * H - 1)| * (2 ^ (2 - 2 * H) * (v : ℝ) ^ (2 * H - 2))) := by
@@ -176,7 +182,7 @@ private theorem abs_fgnCov_mem_Icc {H : ℝ} (hH1 : H ≤ 1) {v : ℤ} (hv : 2 �
           rw [div_rpow (by linarith) zero_le_two]
           simp [div_eq_mul_inv, ← rpow_neg, mul_comm]
 
-/-- The bounds of `abs_fgnCov_mem_Icc` at `v = n + 2`, raised to the power `q`. -/
+/-- The bounds of {name}`abs_fgnCov_mem_Icc` at $`v = n + 2`, raised to the power {lean}`q`. -/
 private theorem abs_fgnCov_pow_mem_Icc {H : ℝ} (hH1 : H ≤ 1) (q n : ℕ) :
     |fgnCov H ((n : ℤ) + 2)| ^ q ∈
       Icc ((|H * (2 * H - 1)| * 2 ^ (2 * H - 2)) ^ q * ((n : ℝ) + 2) ^ ((2 * H - 2) * q))
@@ -186,7 +192,8 @@ private theorem abs_fgnCov_pow_mem_Icc {H : ℝ} (hH1 : H ≤ 1) (q n : ℕ) :
   rw [rpow_mul (by positivity), rpow_natCast, ← mul_pow, ← mul_pow, mul_assoc, mul_assoc]
   exact ⟨pow_le_pow_left₀ (by positivity) h.1 q, pow_le_pow_left₀ (abs_nonneg _) h.2 q⟩
 
-/-- `ρ_H` is even, so summability over `ℤ` is summability of `n ↦ |ρ_H(n + 2)| ^ q` over `ℕ`. -/
+/-- $`\rho_H` is even, so summability over $`\mathbb{Z}` is summability of
+$`n \mapsto |\rho_H(n + 2)|^q` over $`\mathbb{N}`. -/
 private theorem summable_abs_fgnCov_pow_iff_nat (H : ℝ) (q : ℕ) :
     Summable (fun v : ℤ => |fgnCov H v| ^ q) ↔
       Summable (fun n : ℕ => |fgnCov H ((n : ℤ) + 2)| ^ q) := by
@@ -195,8 +202,8 @@ private theorem summable_abs_fgnCov_pow_iff_nat (H : ℝ) (q : ℕ) :
   rw [← summable_nat_add_iff 2]
   simp only [Nat.cast_add, Nat.cast_ofNat]
 
-/-- **Summability of powers of `ρ_H`.** For `H ≤ 1` and `q ≥ 1`, `∑_v |ρ_H(v)| ^ q < ∞` if
-and only if `H < 1 - 1/(2q)` or `H = 1/2`. -/
+/-- *Summability of powers of $`\rho_H`.* For $`H \le 1` and $`q \ge 1`,
+$`\sum_v |\rho_H(v)|^q < \infty` if and only if $`H < 1 - 1/(2q)` or $`H = 1/2`. -/
 theorem summable_abs_fgnCov_pow_iff {H : ℝ} (hH1 : H ≤ 1) {q : ℕ} (hq : 1 ≤ q) :
     Summable (fun v : ℤ => |fgnCov H v| ^ q) ↔ H < 1 - 1 / (2 * q) ∨ H = 1 / 2 := by
   rcases eq_or_ne H (1 / 2) with rfl | hH

@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
+set_option doc.verso true
+
 /-!
 # Concentration of finite subset selections
 
@@ -33,7 +35,7 @@ private theorem card_filter_mem_eq_sum_indicator {Ω α : Type*} [DecidableEq α
   rw [Finset.natCast_card_filter, Finset.sum_apply]
   exact Finset.sum_congr rfl fun a _ ↦ by simp only [indicator_apply, mem_ofPred_eq, Pi.one_apply]
 
-/-- The integral of the count of selected elements in `s` is the sum of their membership
+/-- The integral of the count of selected elements in {lean}`s` is the sum of their membership
 measures. No independence is required. -/
 theorem integral_card_filter_mem {Ω α : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ] [DecidableEq α] (S : Ω → Finset α)
@@ -46,8 +48,8 @@ theorem integral_card_filter_mem {Ω α : Type*} [MeasurableSpace Ω]
   simp only [← Finset.sum_apply _ s I] at hsum
   exact hsum.trans (Finset.sum_congr rfl fun a ha ↦ integral_indicator_one (hm a ha))
 
-/-- If the membership indicators for elements of `s` are pairwise independent, the variance
-of the count of selected elements in `s` is at most the sum of their membership probabilities. -/
+/-- If the membership indicators for elements of {lean}`s` are pairwise independent, the variance of
+the count of selected elements in {lean}`s` is at most the sum of their membership probabilities. -/
 theorem variance_card_filter_mem_le {Ω α : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] [DecidableEq α] (S : Ω → Finset α)
     (s : Finset α) (hm : ∀ a ∈ s, MeasurableSet {x | a ∈ S x})
@@ -65,8 +67,8 @@ theorem variance_card_filter_mem_le {Ω α : Type*} [MeasurableSpace Ω]
     by_cases hx : a ∈ S x <;> simp [I, hx]
   exact (congrArg (integral μ) hsquare).trans (integral_indicator_one (hm a ha))
 
-/-- For a finite partition, the probability that all selected fibre counts differ from their
-means by at most `r` is at least one minus the expected size of the selection divided by `r²`.
+/-- For a finite partition, the probability that all selected fibre counts differ from their means
+by at most {lean}`r` is at least one minus the expected size of the selection divided by $`r^2`.
 Only pairwise independence is required. -/
 theorem le_measureReal_forall_abs_card_filter_sub_sum_le {Ω α Q : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] [Fintype α] [Finite Q] [DecidableEq Q]
@@ -182,12 +184,14 @@ private theorem card_fiber_bounds_of_abs_sub_le {Q : Type*} [Fintype Q] (c ω : 
         ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- For fibres of size `m` and pairwise independent selection with probabilities `δ * ω (p a)`,
-where `ω q ∈ [ω₀, 1]` and `ω₀ > 0`, put `D = δ * |α|`. If `16 * |Q|² / ω₀² ≤ D`, then with
-probability at least `3/4` the total count is within half its expectation `δ * m * ∑ j, ω j`.
-On the same event, each fibre count differs from `ω q / (∑ j, ω j)` times the total by at most
-`4 * (1 + ω₀) / (ω₀² * √D)` times the total, and if `36 * |Q|² / ω₀² ≤ D`, the total is at least
-two thirds of its expectation. For a quotient map by a subgroup this bounds the coset counts. -/
+/-- For fibres of size {lean}`m` and pairwise independent selection with probabilities
+$`\delta \cdot \omega(p(a))`, where $`\omega q \in [\omega_0, 1]` and $`\omega_0 > 0`, put
+$`D = \delta \cdot |\alpha|`. If $`16 \cdot |Q|^2 / \omega_0^2 \le D`, then with probability at
+least $`3/4` the total count is within half its expectation {lean}`δ * m * ∑ j, ω j`. On the same
+event, each fibre count differs from $`\omega(q) / \sum_j \omega(j)` times the total by at most
+$`4 \cdot (1 + \omega_0) / (\omega_0^2 \cdot \sqrt{D})` times the total, and if
+$`36 \cdot |Q|^2 / \omega_0^2 \le D`, the total is at least two thirds of its expectation. For a
+quotient map by a subgroup this bounds the coset counts. -/
 theorem three_div_four_le_measureReal_card_fiber_bounds {Ω α Q : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] [Fintype α] [Fintype Q] [DecidableEq Q]
     (S : Ω → Finset α) (p : α → Q) {m : ℕ}

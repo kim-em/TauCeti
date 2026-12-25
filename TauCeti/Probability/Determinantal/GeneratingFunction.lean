@@ -11,64 +11,69 @@ import Mathlib.Data.ENat.BigOperators
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Data.Fintype.Card.Embedding
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating functions of counts of determinantal point processes
 
-Let `N` be a determinantal point process with an almost everywhere positive semidefinite kernel
-`K` with respect to `μ`, and let `B 0, …, B (m - 1)` be pairwise disjoint bounded windows on which
-the diagonal of `K` has finite integral. The joint probability generating function of the counts
-`N(B j)` is a Fredholm determinant: for every `z`,
+Let $`N` be a determinantal point process with an almost everywhere positive semidefinite kernel
+$`K` with respect to $`\mu`, and let $`B 0, \ldots, B (m - 1)` be pairwise disjoint bounded windows
+on which the diagonal of $`K` has finite integral. The joint probability generating function of the
+counts $`N(B_j)` is a Fredholm determinant: for every $`z`,
 
-`𝔼 ∏ⱼ z j ^ N(B j) = det(I + K M_g)`,
+$`\mathbb{E} \prod_j z_j^{N(B_j)} = \det(I + K M_g)`,
 
-where `W = ⋃ⱼ B j`, `g = ∑ⱼ (z j - 1) 1_{B j}`, and `det(I + K M_g)` is Fredholm's series
-(`TauCeti.fredholmDet`) of the kernel `-K(x, y) g(y)` with respect to `μ` restricted to `W`; it
-keeps the blocks of `K` between different windows. With one window this is
-`𝔼 z ^ N(W) = det(I - (1 - z) K)`, and at `z = 0` the void probability: the probability that `W`
-holds no point is Fredholm's series `det(I - K)` of `K` with respect to `μ` restricted to `W`.
-Since a law on `ℕᵐ` is determined by its generating function, the kernel determines the joint law
-of the counts.
+where $`W = \bigcup_j B_j`, $`g = \sum_j (z_j - 1) 1_{B_j}`, and $`\det(I + K M_g)` is Fredholm's
+series ({name}`TauCeti.fredholmDet`) of the kernel $`-K(x, y) g(y)` with respect to $`\mu`
+restricted to $`W`; it keeps the blocks of $`K` between different windows. With one window this is
+$`\mathbb{E} z^N(W) = \det(I - (1 - z) K)`, and at $`z = 0` the void probability: the probability
+that $`W` holds no point is Fredholm's series $`\det(I - K)` of $`K` with respect to $`\mu`
+restricted to $`W`. Since a law on $`\mathbb{N}^m` is determined by its generating function, the
+kernel determines the joint law of the counts.
 
 Fredholm's series is computed from the values of the kernel on the diagonals, which may be null
-sets, so these identities concern the kernel and not only its integral operator on `L²(W)`. For
-instance, the Poisson process of a nonatomic intensity `μ` has the kernel `1_{x = y}`, whose
-integral operator is zero, while its void probability `e^{-μ(W)}` is Fredholm's series of
-`1_{x = y}`. For suitable kernels, such as continuous positive semidefinite ones, the series is
-the determinant of the integral operator on `L²(W)`.
+sets, so these identities concern the kernel and not only its integral operator on $`L^2(W)`. For
+instance, the Poisson process of a nonatomic intensity $`\mu` has the kernel $`1_{x = y}`, whose
+integral operator is zero, while its void probability $`e^{-\mu(W)}` is Fredholm's series of
+$`1_{x = y}`. For suitable kernels, such as continuous positive semidefinite ones, the series is
+the determinant of the integral operator on $`L^2(W)`.
 
-The proof expands `∏ⱼ (1 + w j) ^ a j`, with `w j = z j - 1` and counts `a j`, in the factorial
-count moments `∏ⱼ (a j)^{(nⱼ)}` of the assignments `c` of `k` indices to the windows, `nⱼ` being
-the number of indices assigned to `B j`: realizing the counts by labels, the sum over the
-assignments is a sum over injective tuples of labels, and these group into `k!` copies of each
-`k`-element set of labels (`TauCeti.sum_prod_mul_prod_descFactorial_eq_sum_embedding`,
-`TauCeti.sum_embedding_prod_eq_factorial_mul_sum_powersetCard`). The absolute series is at most
-`(1 + M) ^ N(W)` with `M = ∑ⱼ ‖w j‖`, by Vandermonde's identity for falling factorials, which has
-finite expectation by the exponential moment bound; so the expansion may be integrated term by
-term, and the factorial count moments integrate to the integrals of the kernel determinants over
-the products of the windows (`TauCeti.IsDeterminantal.integral_prod_descFactorial_count`).
-Expanding `∏ₚ g (x p)` over the assignments turns the resulting series
-into the Fredholm series of `-K(x, y) g(y)`
-(`TauCeti.neg_one_pow_div_factorial_mul_integral_det_submatrix_neg_mul_sum_indicator`).
+The proof expands $`\prod_j (1 + w_j)^{a_j}`, with $`w_j = z_j - 1` and counts $`a_j`, in the
+factorial count moments $`\prod_j (a_j)^{(n_j)}` of the assignments $`c` of $`k` indices to the
+windows, $`n_j` being the number of indices assigned to $`B_j`: realizing the counts by labels, the
+sum over the assignments is a sum over injective tuples of labels, and these group into $`k!` copies
+of each $`k`-element set of labels
+({name}`TauCeti.sum_prod_mul_prod_descFactorial_eq_sum_embedding`,
+{name}`TauCeti.sum_embedding_prod_eq_factorial_mul_sum_powersetCard`). The absolute series is at
+most $`(1 + M)^N(W)` with $`M = \sum_j \|w_j\|`, by Vandermonde's identity for falling factorials,
+which has finite expectation by the exponential moment bound; so the expansion may be integrated
+term by term, and the factorial count moments integrate to the integrals of the kernel determinants
+over the products of the windows
+({name}`TauCeti.IsDeterminantal.integral_prod_descFactorial_count`). Expanding $`\prod_p g(x_p)`
+over the assignments turns the resulting series into the Fredholm series of $`-K(x, y) g(y)`
+({forward}`TauCeti.neg_one_pow_div_factorial_mul_integral_det_submatrix_neg_mul_sum_indicator`).
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.integral_prod_pow_count_eq_tsum`: the joint generating function as a
-  series of factorial count moments.
-* `TauCeti.IsDeterminantal.integral_prod_pow_count_eq_fredholmDet`: the joint generating function
-  is Fredholm's series `det(I + K M_g)` with respect to `μ` restricted to `W`.
-* `TauCeti.IsDeterminantal.integral_pow_count_eq_fredholmDet`: `𝔼 z ^ N(W) = det(I - (1 - z) K)`,
-  as Fredholm's series with respect to `μ` restricted to `W`.
-* `TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`:
-  `P(N(W) = 0) = det(I - K)`, as Fredholm's series with respect to `μ` restricted to `W`.
-* `TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_tsum`: the void probability series
-  `P(N(W) = 0) = ∑ₙ (-1)ⁿ / n! ∫_{Wⁿ} det [K (xᵢ, xⱼ)] dμⁿ`, in real form.
+* {forward}`TauCeti.IsDeterminantal.integral_prod_pow_count_eq_tsum`: the joint generating function
+  as a series of factorial count moments.
+* {forward}`TauCeti.IsDeterminantal.integral_prod_pow_count_eq_fredholmDet`: the joint generating
+  function is Fredholm's series $`\det(I + K M_g)` with respect to $`\mu` restricted to $`W`.
+* {forward}`TauCeti.IsDeterminantal.integral_pow_count_eq_fredholmDet`:
+  $`\mathbb{E} z^N(W) = \det(I - (1 - z) K)`, as Fredholm's series with respect to $`\mu` restricted
+  to $`W`.
+* {forward}`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`:
+  $`P(N(W) = 0) = \det(I - K)`, as Fredholm's series with respect to $`\mu` restricted to $`W`.
+* {forward}`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_tsum`: the void probability series
+  $`P(N(W) = 0) = \sum_n \frac{(-1)^n}{n!} \int_{W^n} \det [K(x_i, x_j)] \, d\mu^n`, in real form.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.2.1.
-* A. Soshnikov, *Determinantal random point fields*, Russian Math. Surveys 55 (2000), Theorem 2
+* A. Soshnikov, _Determinantal random point fields_, Russian Math. Surveys 55 (2000), Theorem 2
   and (1.28).
 -/
 
@@ -93,8 +98,8 @@ private theorem ae_ofReal_re_det_eq (h : IsDeterminantal P N K μ) (k : ℕ) :
   (h.ae_det_nonneg k).mono fun x hx ↦
     RCLike.ext (by simp) (by simp [(RCLike.nonneg_iff.1 hx).2])
 
-/-- The integral of a kernel determinant over a box `s 0 × ⋯ × s (k - 1)` is real: the kernel
-determinants of a determinantal point process are almost everywhere nonnegative. -/
+/-- The integral of a kernel determinant over a box $`s 0 \times \cdots \times s (k - 1)` is real:
+the kernel determinants of a determinantal point process are almost everywhere nonnegative. -/
 private theorem setIntegral_det_eq_ofReal (h : IsDeterminantal P N K μ) {k : ℕ}
     (s : Fin k → Set S) :
     ∫ x in univ.pi s, ((Matrix.of K).submatrix x x).det ∂(Measure.pi fun _ ↦ μ) =
@@ -105,8 +110,8 @@ private theorem setIntegral_det_eq_ofReal (h : IsDeterminantal P N K μ) {k : �
 
 end IsDeterminantal
 
-/-- The terms of the expansion of `∏ⱼ (1 + w j) ^ a j` in factorial count moments are bounded by
-those of `(1 + M) ^ (∑ⱼ a j)`, where `M = ∑ⱼ ‖w j‖`. -/
+/-- The terms of the expansion of $`\prod_j (1 + w_j)^{a_j}` in factorial count moments are bounded
+by those of $`(1 + M)^{\sum_j a_j}`, where $`M = \sum_j \|w_j\|`. -/
 private theorem enorm_inv_factorial_mul_sum_le {m : ℕ} (a : Fin m → ℕ) (w : Fin m → 𝕜) (k : ℕ) :
     ‖(k.factorial : 𝕜)⁻¹ * ∑ c : Fin k → Fin m,
         (∏ p, w (c p)) * ((∏ j, (a j).descFactorial #{p | c p = j} : ℕ) : 𝕜)‖ₑ ≤
@@ -134,8 +139,8 @@ private theorem enorm_inv_factorial_mul_sum_le {m : ℕ} (a : Fin m → ℕ) (w 
   ring
 
 omit [TopologicalSpace S] [MeasurableSpace S] in
-/-- The kernel determinant of `-K(x, y) g(y)` with `g = ∑ⱼ w j 1_{B j}` expands over the
-assignments `c` of the points to the windows. -/
+/-- The kernel determinant of $`-K(x, y) g(y)` with $`g = \sum_j w_j 1_{B_j}` expands over the
+assignments $`c` of the points to the windows. -/
 private theorem det_submatrix_neg_mul_sum_indicator {m k : ℕ} (K : S → S → 𝕜) (B : Fin m → Set S)
     (w : Fin m → 𝕜) (x : Fin k → S) :
     ((Matrix.of fun x y ↦ -(K x y * ∑ j, (B j).indicator (fun _ ↦ w j) y)).submatrix x x).det =
@@ -161,11 +166,12 @@ private theorem det_submatrix_neg_mul_sum_indicator {m k : ℕ} (K : S → S →
     rw [Finset.prod_eq_zero (Finset.mem_univ p) (indicator_of_notMem hp _), zero_mul]
 
 omit [TopologicalSpace S] in
-/-- **The Fredholm terms of `-K(x, y) g(y)`**, `g = ∑ⱼ w j 1_{B j}`, as sums over the assignments
-`c` of the points to the measurable windows: if the kernel determinants of `K` are integrable
-with respect to `ν` on every box `B (c 0) × ⋯ × B (c (k - 1))`, then `(-1) ^ k / k!` times the
-integral of `det [-K (xₚ, x_q) g (x_q)]` is
-`(1 / k!) ∑_c (∏ₚ w (c p)) ∫_{B (c 0) × ⋯ × B (c (k - 1))} det [K (xₚ, x_q)] dν`. -/
+/-- *The Fredholm terms of $`-K(x, y) g(y)`*, $`g = \sum_j w_j 1_{B_j}`, as sums over the
+assignments $`c` of the points to the measurable windows: if the kernel determinants of {lean}`K`
+are integrable with respect to {lean}`ν` on every box $`B (c 0) \times \cdots \times B (c (k - 1))`,
+then $`(-1)^k / k!` times the integral of $`\det [-K (x_p, x_q) g (x_q)]` is
+$`\frac{1}{k!} \sum_c \left(\prod_p w(c(p))\right) \int_{B(c(0)) \times \cdots \times B(c(k - 1))} \det [K(x_p, x_q)] \, d\nu`.
+-/
 theorem neg_one_pow_div_factorial_mul_integral_det_submatrix_neg_mul_sum_indicator {m k : ℕ}
     {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j)) {ν : Measure (Fin k → S)}
     (hint : ∀ c : Fin k → Fin m, IntegrableOn (fun x ↦ ((Matrix.of K).submatrix x x).det)
@@ -187,8 +193,8 @@ theorem neg_one_pow_div_factorial_mul_integral_det_submatrix_neg_mul_sum_indicat
 
 namespace IsDeterminantal
 
-/-- Absolute convergence of the expansion of `∏ⱼ (1 + w j) ^ N(B j)` in factorial count moments:
-its absolute series is at most `(1 + M) ^ N(⋃ⱼ B j)`, of finite expectation. -/
+/-- Absolute convergence of the expansion of $`\prod_j (1 + w_j)^{N(B_j)}` in factorial count
+moments: its absolute series is at most $`(1 + M)^{N(\bigcup_j B_j)}`, of finite expectation. -/
 private theorem tsum_lintegral_enorm_ne_top [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {m : ℕ} {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j))
     (hBc : ∀ j, IsCompact (closure (B j))) (hd : Pairwise (Disjoint on B))
@@ -223,11 +229,11 @@ private theorem tsum_lintegral_enorm_ne_top [SigmaFinite μ] (h : IsDeterminanta
   exact ((h.lintegral_one_add_pow_count_le hK hWm hWc hWfin _).trans_lt
     ENNReal.ofReal_lt_top).ne
 
-/-- **The joint generating function of the counts of disjoint windows**, in factorial-moment
-form. For an almost everywhere positive semidefinite kernel, pairwise disjoint bounded windows
-`B j` on which the diagonal of `K` has finite integral, and every `z : Fin m → 𝕜`,
-`𝔼 ∏ⱼ z j ^ N(B j) = ∑ₖ (1 / k!) ∑_{c : Fin k → Fin m} (∏ₚ (z (c p) - 1)) ∫ det [K (xᵢ, xⱼ)] dμᵏ`,
-the integral being over `B (c 0) × ⋯ × B (c (k - 1))`. -/
+/-- *The joint generating function of the counts of disjoint windows*, in factorial-moment form. For
+an almost everywhere positive semidefinite kernel, pairwise disjoint bounded windows $`B_j` on which
+the diagonal of {lean}`K` has finite integral, and every {lean}`z : Fin m → 𝕜`,
+$`\mathbb{E} \prod_j z_j^{N(B_j)} = \sum_k \frac{1}{k!} \sum_{c : \operatorname{Fin} k \to \operatorname{Fin} m} \left(\prod_p (z(c(p)) - 1)\right) \int \det [K(x_i, x_j)] \, d\mu^k`,
+the integral being over $`B (c 0) \times \cdots \times B (c (k - 1))`. -/
 theorem integral_prod_pow_count_eq_tsum [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {m : ℕ} {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j))
     (hBc : ∀ j, IsCompact (closure (B j))) (hd : Pairwise (Disjoint on B))
@@ -274,12 +280,13 @@ theorem integral_prod_pow_count_eq_tsum [SigmaFinite μ] (h : IsDeterminantal P 
       funext hpt, integral_tsum (fun k ↦ (hfm k).aestronglyMeasurable) habs]
   exact tsum_congr hterm
 
-/-- **The joint generating function of the counts of disjoint windows is a Fredholm
-determinant.** For an almost everywhere positive semidefinite kernel, pairwise disjoint bounded
-windows `B j` on which the diagonal of `K` has finite integral, and every `z : Fin m → 𝕜`,
-`𝔼 ∏ⱼ z j ^ N(B j) = det(I + K M_g)`: Fredholm's series of the kernel `-K(x, y) g(y)` with
-respect to `μ` restricted to `W = ⋃ⱼ B j`, where `g = ∑ⱼ (z j - 1) 1_{B j}`. The series keeps the
-blocks of `K` between different windows. -/
+/-- *The joint generating function of the counts of disjoint windows is a Fredholm determinant.* For
+an almost everywhere positive semidefinite kernel, pairwise disjoint bounded windows $`B_j` on which
+the diagonal of {lean}`K` has finite integral, and every {lean}`z : Fin m → 𝕜`,
+$`\mathbb{E} \prod_j z_j^{N(B_j)} = \det(I + K M_g)`: Fredholm's series of the kernel
+$`-K(x, y) g(y)` with respect to {lean}`μ` restricted to $`W = \bigcup_j B_j`, where
+$`g = \sum_j (z_j - 1) 1_{B_j}`. The series keeps the blocks of {lean}`K` between different windows.
+-/
 theorem integral_prod_pow_count_eq_fredholmDet [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {m : ℕ} {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j))
     (hBc : ∀ j, IsCompact (closure (B j))) (hd : Pairwise (Disjoint on B))
@@ -297,10 +304,10 @@ theorem integral_prod_pow_count_eq_fredholmDet [SigmaFinite μ] (h : IsDetermina
   rw [Measure.restrict_restrict (MeasurableSet.univ_pi fun p ↦ hB (c p)),
     inter_eq_left.2 (pi_mono fun p _ ↦ subset_iUnion B (c p)), h.setIntegral_det_eq_ofReal]
 
-/-- **The generating function of a count is a Fredholm determinant.** For an almost everywhere
-positive semidefinite kernel whose diagonal has finite integral over a bounded window `W`, and
-every `z`, `𝔼 z ^ N(W) = det(I - (1 - z) K)`: Fredholm's series of the kernel `(1 - z) K` with
-respect to `μ` restricted to `W`. -/
+/-- *The generating function of a count is a Fredholm determinant.* For an almost everywhere
+positive semidefinite kernel whose diagonal has finite integral over a bounded window {lean}`W`, and
+every {lean}`z`, $`\mathbb{E} z^N(W) = \det(I - (1 - z) K)`: Fredholm's series of the kernel
+{lean}`fun x y ↦ (1 - z) * K x y` with respect to {lean}`μ` restricted to {lean}`W`. -/
 theorem integral_pow_count_eq_fredholmDet [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) (z : 𝕜) :
@@ -314,10 +321,10 @@ theorem integral_pow_count_eq_fredholmDet [SigmaFinite μ] (h : IsDeterminantal 
   rw [indicator_of_mem hy]
   ring
 
-/-- **The void probability is a Fredholm determinant.** For an almost everywhere positive
-semidefinite kernel whose diagonal has finite integral over a bounded window `W`, the probability
-that `W` holds no point is `det(I - K)`: Fredholm's series of `K` with respect to `μ` restricted
-to `W`. -/
+/-- *The void probability is a Fredholm determinant.* For an almost everywhere positive semidefinite
+kernel whose diagonal has finite integral over a bounded window {lean}`W`, the probability that
+{lean}`W` holds no point is $`\det(I - K)`: Fredholm's series of {lean}`K` with respect to {lean}`μ`
+restricted to {lean}`W`. -/
 theorem measureReal_count_eq_zero_eq_fredholmDet [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) :
@@ -331,10 +338,10 @@ theorem measureReal_count_eq_zero_eq_fredholmDet [SigmaFinite μ] (h : IsDetermi
   simp only [sub_zero, one_mul, hzero, integral_indicator_const _ hmeas] at this
   rw [← this, RCLike.real_smul_eq_coe_mul, mul_one]
 
-/-- **The void probability series**: for an almost everywhere positive semidefinite kernel whose
-diagonal has finite integral over a bounded window `W`, the probability that `W` holds no point is
-`∑ₙ (-1)ⁿ / n! ∫_{Wⁿ} det [K (xᵢ, xⱼ)] dμⁿ`. This is the real form of
-`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`. -/
+/-- *The void probability series*: for an almost everywhere positive semidefinite kernel whose
+diagonal has finite integral over a bounded window {lean}`W`, the probability that {lean}`W` holds
+no point is $`\sum_n \frac{(-1)^n}{n!} \int_{W^n} \det [K(x_i, x_j)] \, d\mu^n`. This is the real
+form of {name}`TauCeti.IsDeterminantal.measureReal_count_eq_zero_eq_fredholmDet`. -/
 theorem measureReal_count_eq_zero_eq_tsum [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) :

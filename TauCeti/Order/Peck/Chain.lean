@@ -9,24 +9,27 @@ public import TauCeti.Order.Grade
 public import TauCeti.Order.Peck.Proctor
 
 import TauCeti.LinearAlgebra.Matrix.SuperdiagonalShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Proctor structure on a finite chain
 
-`TauCeti.exists_isProctorStructure_fin` gives a Proctor structure on `Fin (t + 1)` over any
-commutative ring. Its commutator `U * D - D * U` acts on the basis vector at `v` by `2v - t`.
-Over `ℚ`, Proctor's criterion `Module.End.IsProctorStructure.isPeck` gives the Peck property
-of the chain.
+{forward}`TauCeti.exists_isProctorStructure_fin` gives a Proctor structure on
+{forward_lean}`Fin (t + 1)` over any commutative ring. Its commutator $`U \cdot D - D \cdot U` acts
+on the basis vector at $`v` by $`2v - t`. Over $`\mathbb{Q}`, Proctor's criterion
+{name}`Module.End.IsProctorStructure.isPeck` gives the Peck property of the chain.
 
 The coefficients agree with the one-row case of the operators on Young diagrams in a
-rectangle. For a row of length `v < t` in a rectangle of width `t`, adding the box in column
-`c = v + 1` has weight `c(t - c + 1)`. Removing that box has weight one.
+rectangle. For a row of length $`v < t` in a rectangle of width $`t`, adding the box in column
+$`c = v + 1` has weight $`c(t - c + 1)`. Removing that box has weight one.
 
 ## References
 
-* R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J.
+* R. A. Proctor, _Representations of sl(2, ℂ) on posets and the Sperner property_, SIAM J.
   Algebraic Discrete Methods 3 (1982), 275–280.
-* R. A. Proctor, *Solution of two difficult combinatorial problems with linear algebra*,
+* R. A. Proctor, _Solution of two difficult combinatorial problems with linear algebra_,
   Amer. Math. Monthly 89 (1982), 721–734, for the rectangular case.
 -/
 
@@ -34,8 +37,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- Over any commutative ring, the chain `Fin (t + 1)` has a Proctor structure of total rank
-`t`. On each edge from `v` to `v + 1`, the raising coefficient is `(v + 1)(t - v)` and the
+/-- Over any commutative ring, the chain {lean}`Fin (t + 1)` has a Proctor structure of total rank
+{lean}`t`. On each edge from $`v` to $`v + 1`, the raising coefficient is $`(v + 1)(t - v)` and the
 lowering coefficient is one. Raising kills the top basis vector and lowering kills the
 bottom one. -/
 public theorem exists_isProctorStructure_fin (K : Type*) [CommRing K] (t : ℕ) :

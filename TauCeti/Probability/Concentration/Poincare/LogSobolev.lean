@@ -9,38 +9,46 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 public import TauCeti.MeasureTheory.Integral.Dilation
 public import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré and logarithmic Sobolev inequalities
 
-A probability measure `μ` on a normed space `E` satisfies the **Poincaré inequality** with constant
-`C` if `Var_μ(f) ≤ C ∫ ‖∇f‖² dμ`, and the **logarithmic Sobolev inequality** with constant `C` if
-`Ent_μ(f²) ≤ 2 C ∫ ‖∇f‖² dμ`, where `Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log (∫ g dμ)`, for every
-smooth test function `f` for which the quantities involved are integrable. The norm `‖∇f x‖` of the
-gradient is the operator norm `‖fderiv ℝ f x‖`.
+A probability measure $`\mu` on a normed space $`E` satisfies the *Poincaré inequality* with
+constant $`C` if $`\operatorname{Var}_\mu(f) \le C \int \|\nabla f\|^2 \, d\mu`, and the
+*logarithmic Sobolev inequality* with constant $`C` if
+$`\operatorname{Ent}_\mu(f^2) \le 2 C \int \|\nabla f\|^2 \, d\mu`, where
+$`\operatorname{Ent}_\mu(g) = \int g \log g \, d\mu - \left(\int g \, d\mu\right) \log \left(\int g \, d\mu\right)`,
+for every smooth test function $`f` for which the quantities involved are integrable. The norm
+$`\|\nabla f x\|` of the gradient is the operator norm
+$`\|\operatorname{fderiv}(\mathbb{R}, f, x)\|`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.PoincareInequality`: the Poincaré inequality with constant `C`.
-* `MeasureTheory.Measure.LogSobolevInequality`: the logarithmic Sobolev inequality with constant
-  `C`.
+* {forward}`MeasureTheory.Measure.PoincareInequality`: the Poincaré inequality with constant $`C`.
+* {forward}`MeasureTheory.Measure.LogSobolevInequality`: the logarithmic Sobolev inequality with
+  constant $`C`.
 
 ## Main results
 
-* `MeasureTheory.Measure.PoincareInequality.mono` and
-  `MeasureTheory.Measure.LogSobolevInequality.mono`: the inequalities persist for larger constants.
-* `MeasureTheory.Measure.PoincareInequality.eq_zero_or_measure_univ_eq_one` and
-  `MeasureTheory.Measure.LogSobolevInequality.toReal_measure_univ_eq_zero_or_one_le`: the total
-  mass of a measure satisfying the inequality is constrained by the constant function `1`.
-* `MeasureTheory.Measure.PoincareInequality.map_smul` and
-  `MeasureTheory.Measure.LogSobolevInequality.map_smul`: dilating the measure by `a`
-  multiplies the constant by `a ^ 2`.
-* `TauCeti.Probability.not_poincareInequality_bernoulliMeasure`: a two-point measure `p δ₁ +
-  (1 - p) δ₀` on `ℝ` with `0 < p < 1` satisfies no Poincaré inequality.
+* {forward}`MeasureTheory.Measure.PoincareInequality.mono` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.mono`: the inequalities persist for larger
+  constants.
+* {forward}`MeasureTheory.Measure.PoincareInequality.eq_zero_or_measure_univ_eq_one` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.toReal_measure_univ_eq_zero_or_one_le`: the
+  total mass of a measure satisfying the inequality is constrained by the constant function $`1`.
+* {forward}`MeasureTheory.Measure.PoincareInequality.map_smul` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.map_smul`: dilating the measure by $`a`
+  multiplies the constant by $`a^2`.
+* {forward}`TauCeti.Probability.not_poincareInequality_bernoulliMeasure`: a two-point measure
+  $`p \, \delta_1 + (1 - p) \, \delta_0` on $`\mathbb{R}` with $`0 < p < 1` satisfies no Poincaré
+  inequality.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §2.3.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §2.3.
 -/
 
 public section
@@ -55,8 +63,9 @@ section Definitions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
 
-/-- The measure `μ` on `E` satisfies the **Poincaré inequality** with constant `C`:
-`Var_μ(f) ≤ C ∫ ‖∇f‖² dμ` for every smooth `f` with `f` and `‖∇f‖` square-integrable. -/
+/-- The measure {lean}`μ` on {lean}`E` satisfies the *Poincaré inequality* with constant {lean}`C`:
+$`\operatorname{Var}_\mu(f) \le C \int \|\nabla f\|^2 \, d\mu` for every smooth $`f` with $`f` and
+$`\|\nabla f\|` square-integrable. -/
 def PoincareInequality (μ : Measure E) (C : ℝ) : Prop :=
   ∀ f : E → ℝ, ContDiff ℝ ∞ f → MemLp f 2 μ → MemLp (fun x ↦ ‖fderiv ℝ f x‖) 2 μ →
     variance f μ ≤ C * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂μ
@@ -78,9 +87,9 @@ theorem PoincareInequality.apply {μ : Measure E} {C : ℝ} (h : PoincareInequal
     variance f μ ≤ C * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂μ :=
   h f hf hfL hdf
 
-/-- The measure `μ` on `E` satisfies the **logarithmic Sobolev inequality** with constant `C`:
-`Ent_μ(f²) ≤ 2 C ∫ ‖∇f‖² dμ` for every smooth `f` with `‖∇f‖` square-integrable and `f²` and
-`f² log f²` integrable. -/
+/-- The measure {lean}`μ` on {lean}`E` satisfies the *logarithmic Sobolev inequality* with constant
+{lean}`C`: $`\operatorname{Ent}_\mu(f^2) \le 2 C \int \|\nabla f\|^2 \, d\mu` for every smooth $`f`
+with $`\|\nabla f\|` square-integrable and $`f^2` and $`f^2 \log f^2` integrable. -/
 def LogSobolevInequality (μ : Measure E) (C : ℝ) : Prop :=
   ∀ f : E → ℝ, ContDiff ℝ ∞ f → MemLp (fun x ↦ ‖fderiv ℝ f x‖) 2 μ →
     Integrable (fun x ↦ f x ^ 2) μ → Integrable (fun x ↦ f x ^ 2 * Real.log (f x ^ 2)) μ →
@@ -124,7 +133,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
 
 omit [BorelSpace E] in
 /-- A finite measure satisfying a Poincaré inequality is zero or has total mass one: the constant
-function `1` has variance zero, which forces the measure to be a probability measure unless it
+function $`1` has variance zero, which forces the measure to be a probability measure unless it
 vanishes. -/
 theorem PoincareInequality.eq_zero_or_measure_univ_eq_one {μ : Measure E} {C : ℝ}
     [IsFiniteMeasure μ] (h : PoincareInequality μ C) : μ = 0 ∨ μ Set.univ = 1 := by
@@ -139,8 +148,8 @@ theorem PoincareInequality.eq_zero_or_measure_univ_eq_one {μ : Measure E} {C : 
     have : μ.real Set.univ = 1 := by simpa [integral_const] using hx.symm
     simpa [Measure.real, ENNReal.toReal_eq_one_iff] using this
 
-/-- Dilating a measure satisfying the Poincaré inequality with constant `C` by `a` gives a
-measure satisfying it with constant `a ^ 2 * C`. -/
+/-- Dilating a measure satisfying the Poincaré inequality with constant {lean}`C` by {lean}`a` gives
+a measure satisfying it with constant $`a^2 \cdot C`. -/
 theorem PoincareInequality.map_smul {μ : Measure E} {C : ℝ} (h : PoincareInequality μ C) {a : ℝ} :
     PoincareInequality (μ.map (fun x ↦ a • x)) (a ^ 2 * C) := by
   by_cases ha : a = 0
@@ -177,8 +186,8 @@ theorem PoincareInequality.map_smul {μ : Measure E} {C : ℝ} (h : PoincareIneq
 
 omit [BorelSpace E] in
 /-- A measure satisfying a logarithmic Sobolev inequality has total mass zero or at least one (as a
-real number, so an infinite mass counts as zero): the constant function `1` has nonpositive
-entropy `-μ(E) log μ(E)`. -/
+real number, so an infinite mass counts as zero): the constant function $`1` has nonpositive
+entropy $`-\mu(E) \log \mu(E)`. -/
 theorem LogSobolevInequality.toReal_measure_univ_eq_zero_or_one_le {μ : Measure E} {C : ℝ}
     (h : LogSobolevInequality μ C) : (μ Set.univ).toReal = 0 ∨ 1 ≤ (μ Set.univ).toReal := by
   by_cases hfin : μ Set.univ = ⊤
@@ -196,8 +205,8 @@ theorem LogSobolevInequality.toReal_measure_univ_eq_zero_or_one_le {μ : Measure
       by_contra hlt
       nlinarith [mul_neg_of_pos_of_neg hpos (not_le.1 hlt)]
 
-/-- Dilating a measure satisfying the logarithmic Sobolev inequality with constant `C` by `a`
-gives a measure satisfying it with constant `a ^ 2 * C`. -/
+/-- Dilating a measure satisfying the logarithmic Sobolev inequality with constant {lean}`C` by
+{lean}`a` gives a measure satisfying it with constant $`a^2 \cdot C`. -/
 theorem LogSobolevInequality.map_smul {μ : Measure E} {C : ℝ} (h : LogSobolevInequality μ C)
     {a : ℝ} : LogSobolevInequality (μ.map (fun x ↦ a • x)) (a ^ 2 * C) := by
   by_cases ha : a = 0
@@ -235,7 +244,7 @@ namespace TauCeti.Probability
 
 section Bernoulli
 
-/-- A smooth function equal to `0` near `0` and to `1` near `1`. -/
+/-- A smooth function equal to $`0` near $`0` and to $`1` near $`1`. -/
 private noncomputable def step (x : ℝ) : ℝ := Real.smoothTransition (3 * x - 1)
 
 private lemma contDiff_step : ContDiff ℝ ∞ step :=
@@ -257,10 +266,10 @@ private lemma fderiv_step_one : fderiv ℝ step 1 = 0 := by
   rw [this.fderiv_eq]
   simp
 
-/-- **A two-point measure satisfies no Poincaré inequality.** For `0 < p < 1`, the measure
-`p δ₁ + (1 - p) δ₀` on `ℝ` satisfies no Poincaré inequality, whatever the constant: a smooth
-function equal to `0` near `0` and to `1` near `1` has variance `p (1 - p) > 0` and vanishing
-gradient on the support. -/
+/-- *A two-point measure satisfies no Poincaré inequality.* For $`0 < p < 1`, the measure
+$`p \delta_1 + (1 - p) \delta_0` on $`\mathbb{R}` satisfies no Poincaré inequality, whatever the
+constant: a smooth function equal to $`0` near $`0` and to $`1` near $`1` has variance
+$`p(1 - p) > 0` and vanishing gradient on the support. -/
 theorem not_poincareInequality_bernoulliMeasure {p : I} (hp₀ : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (C : ℝ) : ¬ MeasureTheory.Measure.PoincareInequality Ber((1 : ℝ), 0, p) C := by
   intro h

@@ -17,49 +17,59 @@ import TauCeti.Probability.CentralLimitTheorem.Lindeberg
 import TauCeti.Probability.CramerWold
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate Lindeberg–Feller and central limit theorems
 
 This file establishes central limit theorems for random vectors taking values in a
-finite-dimensional Euclidean space `EuclideanSpace ℝ κ`, allowing singular limiting covariance
-matrices throughout and imposing no global measurability hypotheses beyond square-integrability.
+finite-dimensional Euclidean space {forward_lean}`EuclideanSpace ℝ κ`, allowing singular limiting
+covariance matrices throughout and imposing no global measurability hypotheses beyond
+square-integrability.
 
 ## Main results
 
-* `TauCeti.tendstoInDistribution_sum_of_lindeberg`: the **multivariate Lindeberg–Feller central
-  limit theorem** for triangular arrays of row-wise independent, centred, square-integrable random
-  vectors whose row covariance matrices converge to `S` and whose norms satisfy the Lindeberg
-  condition `∑ i, ∫_{ε < ‖Y n i‖} ‖Y n i‖² → 0`. Positive semidefiniteness of `S` is derived
-  automatically as a closed-cone limit of the row covariance matrices.
-* `TauCeti.tendstoInDistribution_sum_smul_of_tendsto_vecMulVec`: multivariate central limit theorem
-  for weighted sums `∑ i, ξ n i • w n i` of row-wise independent centred scalar shocks sharing a
-  square-integrable law `ν` with deterministic vector weights whose Gram matrices
-  `∑ i, vecMulVec (w n i) (w n i)` converge to `Q` and whose maximum norm tends to `0`.
-* `TauCeti.tendstoInDistribution_inv_sqrt_smul_sum_sub_pi`: the sample-space form of the
-  multivariate central limit theorem on `(Fin n → α, Measure.pi (fun _ ↦ P))` for a
-  square-integrable statistic `s : α → EuclideanSpace ℝ κ`, with limiting covariance
-  `covMatrix (P.map s)`. It is deduced from Mathlib's i.i.d. theorem
-  `ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub` on the countable product
-  `Measure.infinitePi (fun _ : ℕ ↦ P)`.
+* {forward}`TauCeti.tendstoInDistribution_sum_of_lindeberg`: the *multivariate Lindeberg–Feller
+  central limit theorem* for triangular arrays of row-wise independent, centred, square-integrable
+  random vectors whose row covariance matrices converge to $`S` and whose norms satisfy the
+  Lindeberg condition $`\sum_i \int_{\varepsilon < \|Y(n, i)\|} \|Y(n, i)\|^2 \to 0`. Positive
+  semidefiniteness of $`S` is derived automatically as a closed-cone limit of the row covariance
+  matrices.
+* {forward}`TauCeti.tendstoInDistribution_sum_smul_of_tendsto_vecMulVec`: multivariate central limit
+  theorem for weighted sums $`\sum_i \xi(n, i) \cdot w(n, i)` of row-wise independent centred scalar
+  shocks sharing a square-integrable law $`\nu` with deterministic vector weights whose Gram
+  matrices $`\sum_i \operatorname{vecMulVec}(w(n, i), w(n, i))` converge to $`Q` and whose maximum
+  norm tends to $`0`.
+* {forward}`TauCeti.tendstoInDistribution_inv_sqrt_smul_sum_sub_pi`: the sample-space form of the
+  multivariate central limit theorem on ($`\operatorname{Fin}(n) \to \alpha`,
+  {name}`MeasureTheory.Measure.pi` of copies of $`P`) for a square-integrable statistic
+  $`s : \alpha \to \operatorname{EuclideanSpace}(\mathbb{R}, \kappa)`, with limiting covariance
+  $`\operatorname{covMatrix}` of the pushforward of $`P` under $`s`. It is deduced from Mathlib's
+  i.i.d. theorem {name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub` on the
+  countable product {name}`MeasureTheory.Measure.infinitePi` of copies of $`P` indexed by
+  $`\mathbb{N}`.
 
 ## Implementation notes
 
 Via the varying-space Cramér–Wold theorem
-`TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep`, both array theorems reduce to
-one dimension along every projection `z ↦ ⟪z, t⟫`. In each direction `t`, Cauchy–Schwarz transfers
-the Euclidean Lindeberg condition to the scalar Lindeberg condition at threshold `δ` via radius
-`δ / (2 ‖t‖)`, `TauCeti.variance_inner_eq_inner_covMatrix_map` identifies the projected variance as
-`⟪t, (covMatrix …).toEuclideanLin t⟫`, and
-`ProbabilityTheory.HasLaw.inner_multivariateGaussian_toEuclideanLin` identifies the projected
-Gaussian limit even when `S` is singular (`⟪t, S.toEuclideanLin t⟫ = 0`).
+{name}`TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep`, both array theorems
+reduce to one dimension along every projection $`z \mapsto \langle z, t \rangle`. In each direction
+$`t`, Cauchy–Schwarz transfers the Euclidean Lindeberg condition to the scalar Lindeberg condition
+at threshold $`\delta` via radius $`\delta / (2 \|t\|)`,
+{name}`TauCeti.variance_inner_eq_inner_covMatrix_map` identifies the projected variance as
+$`\langle t, \operatorname{toEuclideanLin}(\operatorname{covMatrix}(\ldots))(t) \rangle`, and
+{name}`ProbabilityTheory.HasLaw.inner_multivariateGaussian_toEuclideanLin` identifies the projected
+Gaussian limit even when $`S` is singular
+($`\langle t, \operatorname{toEuclideanLin}(S)(t) \rangle = 0`).
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Sections 27 and 29.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, Sections 27 and 29.
 * H. Cramér and H. Wold, “Some theorems on distribution functions,” *Journal of the London
   Mathematical Society* 11 (1936), 290–294.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Propositions 2.17
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Propositions 2.17
   and 2.27.
 -/
 
@@ -76,8 +86,9 @@ section Lindeberg
 
 variable {κ : Type*} [Fintype κ]
 
-/-- Cauchy–Schwarz transfers the vector Lindeberg condition `∑ i, ∫_{ε < ‖Y n i‖} ‖Y n i‖² → 0`
-to the scalar Lindeberg condition along every inner-product direction `t`. -/
+/-- Cauchy–Schwarz transfers the vector Lindeberg condition
+$`\sum_i \int_{\varepsilon < \|Y(n, i)\|} \|Y(n, i)\|^2 \to 0` to the scalar Lindeberg condition
+along every inner-product direction {lean}`t`. -/
 private theorem tendsto_sum_indicator_inner_sq_of_lindeberg
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : (n : ℕ) → Measure (Ω n)}
     {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
@@ -119,13 +130,13 @@ private theorem tendsto_sum_indicator_inner_sq_of_lindeberg
   · rw [Set.indicator_of_notMem (s := {ω | δ ≤ |⟪Y n i ω, t⟫|}) hω]
     exact mul_nonneg (sq_nonneg _) (Set.indicator_nonneg (fun _ _ ↦ sq_nonneg _) _)
 
-/-- **Multivariate Lindeberg–Feller central limit theorem.** Let `Y n i`, `i : ι n`, be a
+/-- *Multivariate Lindeberg–Feller central limit theorem.* Let $`Y(n, i)`, $`i : \iota n`, be a
 triangular array of row-wise independent, centred, square-integrable random vectors in
-`EuclideanSpace ℝ κ` on probability spaces `(Ω n, μ n)`. If the row covariance matrices
-`∑ i, covMatrix ((μ n).map (Y n i))` converge to `S` and the Lindeberg condition
-`∑ i, ∫_{ε < ‖Y n i‖} ‖Y n i‖² ∂(μ n) → 0` holds for every `ε > 0`, then the row sums
-`∑ i, Y n i` converge in distribution to any random vector `Z` with law
-`multivariateGaussian 0 S` (allowing singular `S`). -/
+{lean}`EuclideanSpace ℝ κ` on probability spaces $`(\Omega n, \mu n)`. If the row covariance
+matrices {lean}`fun n ↦ ∑ i, covMatrix ((μ n).map (Y n i))` converge to {lean}`S` and the Lindeberg
+condition $`\sum_i \int_{\varepsilon < \|Y(n, i)\|} \|Y(n, i)\|^2 \, d\mu(n) \to 0` holds for every
+$`\varepsilon > 0`, then the row sums {lean}`fun n ↦ ∑ i, Y n i` converge in distribution to any
+random vector {lean}`Z` with law {lean}`multivariateGaussian 0 S` (allowing singular {lean}`S`). -/
 theorem tendstoInDistribution_sum_of_lindeberg [DecidableEq κ]
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : (n : ℕ) → Measure (Ω n)}
     [∀ n, IsProbabilityMeasure (μ n)]
@@ -174,7 +185,8 @@ theorem tendstoInDistribution_sum_of_lindeberg [DecidableEq κ]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simpa only [real_inner_comm t] using (variance_inner_eq_inner_covMatrix_map (hL2 n i) t).symm
 
-/-- Single-summand upper-tail bound for a weighted scalar shock `ξ • w` when `‖w‖ ≤ ε / R`. -/
+/-- Single-summand upper-tail bound for a weighted scalar shock $`\xi \cdot w` when
+$`\|w\| \le \varepsilon / R`. -/
 private theorem setIntegral_norm_smul_sq_le
     {Ω₀ : Type*} [MeasurableSpace Ω₀] {μ₀ : Measure Ω₀}
     {ξ₀ : Ω₀ → ℝ} {w₀ : EuclideanSpace ℝ κ} {ν : Measure ℝ}
@@ -209,8 +221,9 @@ private theorem setIntegral_norm_smul_sq_le
     · rw [Set.indicator_of_notMem (s := {ω | ε < ‖ξ₀ ω • w₀‖}) hω]
       exact mul_nonneg (sq_nonneg _) (Set.indicator_nonneg (fun _ _ ↦ sq_nonneg _) _)
 
-/-- Tail truncation transfers uniform asymptotic negligibility of deterministic weights `w n i` and
-convergence of their Gram matrices to the vector Lindeberg condition for `ξ n i • w n i`. -/
+/-- Tail truncation transfers uniform asymptotic negligibility of deterministic weights $`w(n, i)`
+and convergence of their Gram matrices to the vector Lindeberg condition for $`\xi n i \cdot w n i`.
+-/
 private theorem tendsto_sum_setIntegral_norm_smul_sq
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : (n : ℕ) → Measure (Ω n)}
     {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
@@ -254,12 +267,13 @@ private theorem tendsto_sum_setIntegral_norm_smul_sq
         ≤ M * (η / (2 * M)) := mul_le_mul hsum_lt.le hRtail.le htail0 hM.le
       _ = η / 2 := by field_simp [hM.ne']
 
-/-- **Multivariate central limit theorem for weighted scalar shocks.** Let `ξ n i` be row-wise
-independent real random variables with common centred square-integrable law `ν`, and let
-`w n i : EuclideanSpace ℝ κ` be deterministic weights whose Gram matrices
-`∑ i, vecMulVec (w n i) (w n i)` converge to `Q` and whose maximum norm tends to `0`
-(`∀ δ > 0, ∀ᶠ n, ∀ i, ‖w n i‖ ≤ δ`). Then `∑ i, ξ n i • w n i` converges in distribution to
-`multivariateGaussian 0 (Var[id; ν] • Q)`. -/
+/-- *Multivariate central limit theorem for weighted scalar shocks.* Let $`\xi n i` be row-wise
+independent real random variables with common centred square-integrable law {lean}`ν`, and let
+$`w(n, i)` in {lean}`EuclideanSpace ℝ κ` be deterministic weights whose Gram matrices
+$`\sum_i \operatorname{vecMulVec}(w(n, i), w(n, i))` converge to {lean}`Q` and whose maximum norm
+tends to $`0` ({lean}`∀ δ > 0, ∀ᶠ n in atTop, ∀ i, ‖w n i‖ ≤ δ`). Then
+$`\sum_i \xi(n, i) \cdot w(n, i)` converges in distribution to
+{lean}`multivariateGaussian 0 (Var[id; ν] • Q)`. -/
 theorem tendstoInDistribution_sum_smul_of_tendsto_vecMulVec [DecidableEq κ]
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : (n : ℕ) → Measure (Ω n)}
     [∀ n, IsProbabilityMeasure (μ n)]
@@ -307,11 +321,12 @@ section CentralLimitTheorem
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **Sample-space multivariate central limit theorem on product measures.** For a square-integrable
-statistic `s : α → EuclideanSpace ℝ κ` on a probability space `(α, P)`, the normalized centred
-sample sums `(√n)⁻¹ • ∑ i : Fin n, (s (x i) - ∫ a, s a ∂P)` under `Measure.pi (fun _ : Fin n ↦ P)`
-converge in distribution to any random vector `Z` with law
-`multivariateGaussian 0 (covMatrix (P.map s))`. -/
+/-- *Sample-space multivariate central limit theorem on product measures.* For a square-integrable
+statistic {lean}`s : α → EuclideanSpace ℝ κ` on a probability space $`(\alpha, P)`, the normalized
+centred sample sums
+{lean}`fun (n : ℕ) (x : Fin n → α) ↦ (√n)⁻¹ • ∑ i : Fin n, (s (x i) - ∫ a, s a ∂P)` under
+{lean}`fun n : ℕ ↦ Measure.pi (fun _ : Fin n ↦ P)` converge in distribution to any random vector
+{lean}`Z` with law {lean}`multivariateGaussian 0 (covMatrix (P.map s))`. -/
 theorem tendstoInDistribution_inv_sqrt_smul_sum_sub_pi
     {α : Type*} [MeasurableSpace α] {P : Measure α} [IsProbabilityMeasure P]
     (s : α → EuclideanSpace ℝ κ) (hs : MemLp s 2 P)

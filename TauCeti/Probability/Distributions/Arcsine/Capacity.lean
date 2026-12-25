@@ -7,40 +7,43 @@ module
 
 public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Capacity
 public import TauCeti.Probability.Distributions.Arcsine.LogPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic capacity of an interval
 
-The arcsine law is the equilibrium measure of `[0, 1]` in the sense of logarithmic capacity:
-every probability measure carried by `[0, 1]` has logarithmic energy
-`I(μ) = ∫∫ log (1 / |x - y|) dμ(x) dμ(y)` at least `log 4`, and the arcsine law is the only one
-with energy exactly `log 4`. Consequently the unit interval has logarithmic capacity
-`exp (-log 4) = 1 / 4`, and by scaling the interval `[a, b]` has capacity `(b - a) / 4`, so that
-`[-2, 2]`, the support of the standard semicircle law, has capacity `1`.
+The arcsine law is the equilibrium measure of $`[0, 1]` in the sense of logarithmic capacity: every
+probability measure carried by $`[0, 1]` has logarithmic energy
+$`I(\mu) = \iint \log \frac{1}{|x - y|} \, d\mu(x) \, d\mu(y)` at least $`\log 4`, and the arcsine
+law is the only one with energy exactly $`\log 4`. Consequently the unit interval has logarithmic
+capacity $`\exp (-\log 4) = 1 / 4`, and by scaling the interval $`[a, b]` has capacity
+$`(b - a) / 4`, so that $`[-2, 2]`, the support of the standard semicircle law, has capacity $`1`.
 
-The energy here is the extended-real `MeasureTheory.ProbabilityMeasure.logarithmicEnergy`. By
-`TauCeti.MeasureTheory.Measure.LogarithmicPotential.Capacity`, a measure carried by `[0, 1]` with
-finite energy is atomless and has integrable logarithmic kernel, and its energy is then
-`-∫∫ log |x - y|`, so the extremal property of the arcsine law in
-`TauCeti.Probability.Distributions.Arcsine.LogPotential` applies.
+The energy here is the extended-real {name}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy`. By
+{module}`TauCeti.MeasureTheory.Measure.LogarithmicPotential.Capacity`, a measure carried by
+$`[0, 1]` with finite energy is atomless and has integrable logarithmic kernel, and its energy is
+then $`-\iint \log |x - y|`, so the extremal property of the arcsine law in
+{module}`TauCeti.Probability.Distributions.Arcsine.LogPotential` applies.
 
 ## Main results
 
-* `MeasureTheory.ProbabilityMeasure.log_four_le_logarithmicEnergy`: every probability measure
-  carried by `[0, 1]` has energy at least `log 4`.
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_log_four_iff`: among them, only the
-  arcsine law has energy `log 4`.
-* `TauCeti.logarithmicCapacity_Icc_zero_one`: the unit interval has capacity `1 / 4`.
-* `TauCeti.logarithmicCapacity_Icc`: the interval `[a, b]` has capacity `(b - a) / 4`.
-* `TauCeti.logarithmicCapacity_Icc_neg_two_two`: the interval `[-2, 2]` has capacity `1`.
-* `ProbabilityMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity_Icc_zero_one_iff`: the
-  arcsine law is the unique equilibrium measure of `[0, 1]`.
+* {forward}`MeasureTheory.ProbabilityMeasure.log_four_le_logarithmicEnergy`: every probability
+  measure carried by $`[0, 1]` has energy at least $`\log 4`.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_log_four_iff`: among them, only
+  the arcsine law has energy $`\log 4`.
+* {forward}`TauCeti.logarithmicCapacity_Icc_zero_one`: the unit interval has capacity $`1 / 4`.
+* {forward}`TauCeti.logarithmicCapacity_Icc`: the interval $`[a, b]` has capacity $`(b - a) / 4`.
+* {forward}`TauCeti.logarithmicCapacity_Icc_neg_two_two`: the interval $`[-2, 2]` has capacity $`1`.
+* {forward (full := MeasureTheory.ProbabilityMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity_Icc_zero_one_iff)}`ProbabilityMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity_Icc_zero_one_iff`:
+  the arcsine law is the unique equilibrium measure of $`[0, 1]`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.6,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.6,
   the definition of capacity before Lemma 2.6.2.
-* T. Ransford, *Potential Theory in the Complex Plane*, Cambridge University Press, 1995, §5.3.
+* T. Ransford, _Potential Theory in the Complex Plane_, Cambridge University Press, 1995, §5.3.
 -/
 
 public section
@@ -54,8 +57,8 @@ namespace MeasureTheory.ProbabilityMeasure
 
 open TauCeti.Probability
 
-/-- **The logarithmic energy on the unit interval is at least `log 4`.** Every probability measure
-carried by `[0, 1]` has `log 4 ≤ ∫∫ log (1 / |x - y|) dμ(x) dμ(y)`. -/
+/-- *The logarithmic energy on the unit interval is at least $`\log 4`.* Every probability measure
+carried by $`[0, 1]` has $`\log 4 \le \iint \log \frac{1}{|x - y|} \, d\mu(x) \, d\mu(y)`. -/
 theorem log_four_le_logarithmicEnergy (μ : ProbabilityMeasure ℝ)
     (hμ : ∀ᵐ x ∂μ.toMeasure, x ∈ Icc (0 : ℝ) 1) :
     (Real.log 4 : EReal) ≤ μ.logarithmicEnergy := by
@@ -69,9 +72,9 @@ theorem log_four_le_logarithmicEnergy (μ : ProbabilityMeasure ℝ)
   rw [μ.logarithmicEnergy_eq_neg_integral_log_abs_sub hint, EReal.coe_le_coe_iff]
   linarith [integral_log_abs_sub_prod_le_neg_log_four hμ hint]
 
-/-- **The arcsine law is the unique minimizer of the logarithmic energy on `[0, 1]`.** Among
-probability measures carried by `[0, 1]`, the arcsine law is the only one with logarithmic energy
-`log 4`. -/
+/-- *The arcsine law is the unique minimizer of the logarithmic energy on $`[0, 1]`.* Among
+probability measures carried by $`[0, 1]`, the arcsine law is the only one with logarithmic energy
+$`\log 4`. -/
 theorem logarithmicEnergy_eq_log_four_iff (μ : ProbabilityMeasure ℝ)
     (hμ : ∀ᵐ x ∂μ.toMeasure, x ∈ Icc (0 : ℝ) 1) :
     μ.logarithmicEnergy = Real.log 4 ↔ μ.toMeasure = arcsineMeasure := by
@@ -96,13 +99,13 @@ namespace TauCeti
 
 open TauCeti.Probability
 
-/-- `exp (-log 4) = 1 / 4` in `ℝ≥0∞`. -/
+/-- $`\exp (-\log 4) = 1 / 4` in $`\mathbb{R}\ge0\infty`. -/
 private theorem exp_neg_log_four : EReal.exp (-(Real.log 4 : EReal)) = 4⁻¹ := by
   rw [← EReal.coe_neg, EReal.exp_coe, Real.exp_neg, Real.exp_log (by norm_num),
     ENNReal.ofReal_inv_of_pos (by norm_num)]
   norm_num
 
-/-- **The unit interval has logarithmic capacity `1 / 4`.** -/
+/-- *The unit interval has logarithmic capacity $`1 / 4`.* -/
 theorem logarithmicCapacity_Icc_zero_one : logarithmicCapacity (Icc (0 : ℝ) 1) = 4⁻¹ := by
   refine le_antisymm (logarithmicCapacity_le_iff.mpr fun μ K hKE _ hμ ↦ ?_) ?_
   · have hμ' : ∀ᵐ x ∂μ.toMeasure, x ∈ Icc (0 : ℝ) 1 :=
@@ -118,7 +121,7 @@ theorem logarithmicCapacity_Icc_zero_one : logarithmicCapacity (Icc (0 : ℝ) 1)
       (exp_neg_logarithmicEnergy_le_logarithmicCapacity subset_rfl isCompact_Icc hcompl)
     rw [(μ.logarithmicEnergy_eq_log_four_iff hμI).mpr hμ, exp_neg_log_four]
 
-/-- **The interval `[a, b]` has logarithmic capacity `(b - a) / 4`.** For `b ≤ a` both sides
+/-- *The interval $`[a, b]` has logarithmic capacity $`(b - a) / 4`.* For $`b \le a` both sides
 vanish. -/
 @[simp]
 theorem logarithmicCapacity_Icc (a b : ℝ) :
@@ -126,7 +129,7 @@ theorem logarithmicCapacity_Icc (a b : ℝ) :
   rw [logarithmicCapacity_Icc_eq_mul, logarithmicCapacity_Icc_zero_one,
     ENNReal.ofReal_div_of_pos (by norm_num), div_eq_mul_inv, ENNReal.ofReal_ofNat]
 
-/-- **The interval `[-2, 2]` has logarithmic capacity `1`.** It is the support of the standard
+/-- *The interval $`[-2, 2]` has logarithmic capacity $`1`.* It is the support of the standard
 semicircle law. -/
 theorem logarithmicCapacity_Icc_neg_two_two : logarithmicCapacity (Icc (-2 : ℝ) 2) = 1 := by
   rw [logarithmicCapacity_Icc]
@@ -138,9 +141,9 @@ namespace MeasureTheory.ProbabilityMeasure
 
 open TauCeti.Probability
 
-/-- **The arcsine law is the equilibrium measure of `[0, 1]`.** Among probability measures carried
-by `[0, 1]`, the arcsine law is the only one attaining the capacity: `exp (-I(μ)) = cap [0, 1]`
-exactly when `μ` is the arcsine law. -/
+/-- *The arcsine law is the equilibrium measure of $`[0, 1]`.* Among probability measures carried by
+$`[0, 1]`, the arcsine law is the only one attaining the capacity:
+$`\exp(-I(\mu)) = \operatorname{cap}([0, 1])` exactly when {lean}`μ` is the arcsine law. -/
 theorem exp_neg_logarithmicEnergy_eq_logarithmicCapacity_Icc_zero_one_iff
     (μ : ProbabilityMeasure ℝ) (hμ : ∀ᵐ x ∂μ.toMeasure, x ∈ Icc (0 : ℝ) 1) :
     EReal.exp (-μ.logarithmicEnergy) = TauCeti.logarithmicCapacity (Icc (0 : ℝ) 1) ↔

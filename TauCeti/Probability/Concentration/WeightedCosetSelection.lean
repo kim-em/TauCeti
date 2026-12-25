@@ -9,6 +9,8 @@ public import TauCeti.Probability.Concentration.SubsetSelection
 public import TauCeti.Probability.Concentration.WeightedEventCount
 public import TauCeti.Probability.Distributions.Bernoulli.Basic
 
+set_option doc.verso true
+
 /-!
 # Prescribed selection profiles with weighted bad events
 
@@ -26,15 +28,18 @@ open Finset MeasureTheory ProbabilityTheory Set
 namespace TauCeti
 
 open Classical in
-/-- Bernoulli selection with probabilities `δ * ω (f a)` over fibres of size `m`, where
-`ω q ∈ [ω₀, 1]` with `ω₀ > 0`. Put `D = δ * |α|` and let `E = δ * m * ∑ ω` be the expected
-size, and assume `16 * |Q|² / ω₀² ≤ D`. On an event of probability at least `1/2`, the
-selected subset `S` satisfies `E / 2 ≤ |S| ≤ 3 * E / 2`, and each fibre count differs from
-`(ω q / ∑ ω) * |S|` by at most `4 * (1 + ω₀) / (ω₀² * √D)` times `|S|`; if moreover
-`36 * |Q|² / ω₀² ≤ D`, then `2 * E / 3 ≤ |S|`. On the same event, the weighted bad count is
-at most `4 * p * E` times the total weight, and hence at most `8 * p * |S|` times the total
-weight. A bad event `B i a` can be arbitrary provided its intersection with the event that
-`a` is selected has probability at most `p` times the probability that `a` is selected. -/
+/-- Bernoulli selection with probabilities $`\delta \cdot \omega(f(a))` over fibres of size
+{lean}`m`, where $`\omega q \in [\omega_0, 1]` with $`\omega_0 > 0`. Put
+$`D = \delta \cdot |\alpha|` and let $`E = \delta \cdot m \cdot \sum \omega` be the expected size,
+and assume $`16 \cdot |Q|^2 / \omega_0^2 \le D`. On an event of probability at least $`1/2`, the
+selected subset $`S` satisfies $`E / 2 \le |S| \le 3 \cdot E / 2`, and each fibre count differs from
+$`(\omega(q) / \sum \omega) \cdot |S|` by at most
+$`4 \cdot (1 + \omega_0) / (\omega_0^2 \cdot \sqrt{D})` times $`|S|`; if moreover
+$`36 \cdot |Q|^2 / \omega_0^2 \le D`, then $`2 \cdot E / 3 \le |S|`. On the same event, the weighted
+bad count is at most $`4 \cdot p \cdot E` times the total weight, and hence at most
+$`8 \cdot p \cdot |S|` times the total weight. A bad event $`B(i, a)` can be arbitrary provided its
+intersection with the event that $`a` is selected has probability at most {lean}`p` times the
+probability that $`a` is selected. -/
 theorem half_le_measureReal_bernoulli_card_fiber_and_weightedEventCount
     {α Q ι : Type*} [Fintype α] [Fintype Q] (f : α → Q) {m : ℕ}
     (hf : ∀ q, (univ.filter fun a ↦ f a = q).card = m)

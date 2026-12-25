@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Order.Filter.TendstoCofinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and fiber sums of maps with finite fibers
 
-A product `Prod.map f g` of maps with finite fibers has finite fibers: its fiber over `(x, y)` is
-the product of the fiber of `f` over `x` and the fiber of `g` over `y`. In particular
-`Prod.map e id` has finite fibers when `e` does, so renaming along `e` extends to pairs.
-The fiber sum `Filter.TendstoCofinite.mapDomain` from Mathlib preserves identities
-and composition. On finite types, `sum_mul_mapDomain` expresses its adjunction with pullback
-for the finite-sum pairing.
+A product {forward_lean}`Prod.map f g` of maps with finite fibers has finite fibers: its fiber over
+$`(x, y)` is the product of the fiber of $`f` over $`x` and the fiber of $`g` over $`y`. In
+particular {forward_lean}`Prod.map e id` has finite fibers when $`e` does, so renaming along $`e`
+extends to pairs. The fiber sum {name}`Filter.TendstoCofinite.mapDomain` from Mathlib preserves
+identities and composition. On finite types,
+{forward (full := Filter.TendstoCofinite.sum_mul_mapDomain)}`sum_mul_mapDomain` expresses its
+adjunction with pullback for the finite-sum pairing.
 -/
 
 public section
 
 namespace Filter.TendstoCofinite
 
-/-- Evaluating `mapDomain` at `b` sums the values over the finite fiber over `b`. -/
+/-- Evaluating {name}`mapDomain` at {lean}`b` sums the values over the finite fiber over {lean}`b`.
+-/
 @[simp] theorem mapDomain_apply {α β R : Type*} [AddCommMonoid R]
     (f : α → β) [TendstoCofinite f] (v : α → R) (b : β) :
     mapDomain f v b = ∑ a ∈ (finite_preimage_singleton f b).toFinset, v a :=
   rfl
 
-/-- On a finite source, `mapDomain` sums over the elements satisfying `f a = b`. -/
+/-- On a finite source, {name}`mapDomain` sums over the elements satisfying $`f(a) = b`. -/
 theorem mapDomain_eq_sum_filter {α β R : Type*} [Fintype α] [AddCommMonoid R]
     (f : α → β) (v : α → R) (b : β) [DecidablePred (fun a ↦ f a = b)] :
     mapDomain f v b = ∑ a with f a = b, v a := by
@@ -37,8 +42,8 @@ theorem mapDomain_eq_sum_filter {α β R : Type*} [Fintype α] [AddCommMonoid R]
   exact congrArg (fun s : Finset α ↦ s.sum v)
     (Set.Finite.toFinset_ofPred (fun a ↦ f a = b) (finite_preimage_singleton f b))
 
-/-- A product of maps with finite fibers has finite fibers: the fiber over `(x, y)` is the product
-of the fibers over `x` and over `y`. -/
+/-- A product of maps with finite fibers has finite fibers: the fiber over $`(x, y)` is the product
+of the fibers over $`x` and over $`y`. -/
 instance prodMap {α β γ δ : Type*} (f : α → β) (g : γ → δ) [TendstoCofinite f]
     [TendstoCofinite g] : TendstoCofinite (Prod.map f g) := by
   refine (tendstoCofinite_iff_finite_preimage_singleton _).2 fun y ↦ ?_
@@ -48,7 +53,7 @@ instance prodMap {α β γ δ : Type*} (f : α → β) (g : γ → δ) [TendstoC
   rw [h]
   exact (finite_preimage_singleton f y.1).prod (finite_preimage_singleton g y.2)
 
-/-- Tracing along `id` leaves the function unchanged, since each fiber is a singleton. -/
+/-- Tracing along {name}`id` leaves the function unchanged, since each fiber is a singleton. -/
 @[simp] theorem mapDomain_id {α R : Type*} [AddCommMonoid R] (g : α → R) :
     mapDomain _root_.id g = g := by
   funext a
@@ -58,7 +63,8 @@ instance prodMap {α β γ δ : Type*} (f : α → β) (g : γ → δ) [TendstoC
     simp
   simp only [mapDomain_apply, hfiber, Finset.sum_singleton]
 
-/-- The trace along `π ∘ σ` is the trace along `σ` followed by the trace along `π`. -/
+/-- The trace along $`\pi \circ \sigma` is the trace along {lean}`σ` followed by the trace along
+{lean}`π`. -/
 @[simp] theorem mapDomain_comp {α β γ R : Type*} [AddCommMonoid R]
     (π : β → γ) (σ : α → β) [TendstoCofinite π] [TendstoCofinite σ] (g : α → R) :
     mapDomain (π ∘ σ) g = mapDomain π (mapDomain σ g) := by
@@ -86,8 +92,8 @@ instance prodMap {α β γ δ : Type*} (f : α → β) (g : γ → δ) [TendstoC
       exact Finset.sum_congr rfl fun b hb ↦ by rw [hfiber b hb, mapDomain_apply]
 
 open Finset in
-/-- For the finite-sum pairing, pulling back `f` along `π` is adjoint to tracing `g`
-along `π` with `mapDomain`. -/
+/-- For the finite-sum pairing, pulling back {lean}`f` along {lean}`π` is adjoint to tracing
+{lean}`g` along {lean}`π` with {name}`mapDomain`. -/
 theorem sum_mul_mapDomain {α β R : Type*} [Fintype α] [Fintype β]
     [NonUnitalNonAssocSemiring R]
     (π : α → β) (f : β → R) (g : α → R) :

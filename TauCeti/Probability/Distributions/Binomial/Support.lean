@@ -8,12 +8,15 @@ module
 public import Mathlib.Probability.Distributions.Binomial
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Exact support of binomial laws
 
-The binomial law on natural counts has support `Iic n` when the success probability is
-strictly between zero and one. At probability zero its support is `{0}`, and at probability
-one it is `{n}`. These descriptions also cover zero trials.
+The binomial law on natural counts has support {forward_lean}`Set.Iic (n : ℕ)` when the success
+probability is strictly between zero and one. At probability zero its support is
+{lean}`({0} : Set ℕ)`, and at probability one it is {forward_lean}`({n} : Set ℕ)`. These
+descriptions also cover zero trials.
 
 For a cast law, the support is the image of this finite set of counts. In particular, its real
 support is a finite set of integers, rather than the interval between its extreme points.

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Bates.Basic
 public import TauCeti.Probability.Distributions.IrwinHall.Support
 
+set_option doc.verso true
+
 /-!
 # Support of Bates laws
 
@@ -20,7 +22,7 @@ average.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -30,7 +32,7 @@ open MeasureTheory Set
 
 namespace TauCeti.Probability
 
-/-- The topological support of a positive-order Bates law is `[0, 1]`; at order zero it is
+/-- The topological support of a positive-order Bates law is $`[0, 1]`; at order zero it is
 empty because the totalized law is the zero measure. -/
 @[simp]
 theorem support_batesMeasure (n : ℕ) :

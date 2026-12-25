@@ -13,56 +13,63 @@ public import Mathlib.Topology.UnitInterval
 public import TauCeti.Probability.Distributions.Levy.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
 import TauCeti.MeasureTheory.Measure.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Brownian excursion
 
-The *normalized Brownian excursion* is the continuous process `e` on `[0, 1]` whose
-finite-dimensional marginals at times `0 < t₀ < ⋯ < t_p < 1` have the Itô–McKean densities
+The _normalized Brownian excursion_ is the continuous process $`e` on $`[0, 1]` whose
+finite-dimensional marginals at times $`0 < t_0 < \cdots < t_p < 1` have the Itô–McKean densities
 
-`2 √(2π) q_{t₀}(x₀) p*_{t₁ - t₀}(x₀, x₁) ⋯ p*_{t_p - t_{p-1}}(x_{p-1}, x_p) q_{1 - t_p}(x_p)`
+$`2 \sqrt{2\pi}\, q_{t_0}(x_0)\, p^*_{t_1 - t_0}(x_0, x_1) \cdots p^*_{t_p - t_{p-1}}(x_{p-1}, x_p)\, q_{1 - t_p}(x_p)`
 
-on `(0, ∞)^(p+1)`. Here `p_t(x, y)` is the Brownian transition density, Mathlib's Gaussian
-density `gaussianPDFReal x t y`, `p*_t(x, y) = p_t(x, y) - p_t(x, -y)` is the transition density
-of Brownian motion killed at `0`, and `q_t(x) = x (2π t³)^(-1/2) exp(-x² / 2t)` is, for `x > 0`,
-the density at time `t` of the first hitting time of `0` by Brownian motion started at `x`.
+on $`(0, \infty)^{p+1}`. Here $`p_t(x, y)` is the Brownian transition density, Mathlib's Gaussian
+density $`\operatorname{gaussianPDFReal}(x, t, y)`, $`p^*_t(x, y) = p_t(x, y) - p_t(x, -y)` is the
+transition density of Brownian motion killed at $`0`, and
+$`q_t(x) = x (2\pi t^3)^{-1/2} \exp(-x^2 / 2t)` is, for $`x > 0`, the density at time $`t` of the
+first hitting time of $`0` by Brownian motion started at $`x`.
 
-This file defines these densities and the predicate `TauCeti.IsNormalizedExcursion e P`, which
-says that the random path `e : Ω → C(I, ℝ)` has these marginals under `P`. It proves that the
-densities are positive on their domain, that the one-time marginal has total mass `1` (so a
-normalized excursion lives on a probability space), and that the
-marginals determine the law: two almost everywhere measurable normalized excursions have the
-same law on `C(I, ℝ)`. The excursion is the normalization used for the Brownian continuum random
-tree, which is the tree coded by `2 e`; Vervaat's theorem obtains it from the Brownian bridge.
+This file defines these densities and the predicate {forward}`TauCeti.IsNormalizedExcursion` of $`e`
+and $`P`, which says that the random path $`e : \Omega \to C(I, \mathbb{R})` has these marginals
+under $`P`. It proves that the densities are positive on their domain, that the one-time marginal
+has total mass $`1` (so a normalized excursion lives on a probability space), and that the marginals
+determine the law: two almost everywhere measurable normalized excursions have the same law on
+$`C(I, \mathbb{R})`. The excursion is the normalization used for the Brownian continuum random tree,
+which is the tree coded by $`2 e`; Vervaat's theorem obtains it from the Brownian bridge.
 
 ## Main definitions
 
-* `TauCeti.killedHeatKernel t x y`: the density `p*_t(x, y)` of Brownian motion killed at `0`.
-* `TauCeti.hittingDensity t x`: the hitting-time density `q_t(x)`.
-* `TauCeti.excursionDensity t x`: the density of `(e(t₀), …, e(t_p))`.
-* `TauCeti.IsNormalizedExcursion e P`: the marginals of `e` under `P` have these densities.
+* {forward_lean}`TauCeti.killedHeatKernel t x y`: the density $`p^*_t(x, y)` of Brownian motion
+  killed at $`0`.
+* {forward_lean}`TauCeti.hittingDensity t x`: the hitting-time density $`q_t(x)`.
+* {forward_lean}`TauCeti.excursionDensity t x`: the density of $`(e(t_0), \ldots, e(t_p))`.
+* {forward}`TauCeti.IsNormalizedExcursion` of $`e` and $`P`: the marginals of $`e` under $`P` have
+  these densities.
 
 ## Main results
 
-* `TauCeti.hittingDensity_eq_levyPDFReal`: for `x ≥ 0`, `q_t(x)` is the Lévy density of scale
-  `x²` at `t`.
-* `TauCeti.excursionDensity_pos`: the marginal density is positive on `(0, ∞)^(p+1)`.
-* `TauCeti.integral_hittingDensity_mul_hittingDensity`:
-  `∫_0^∞ q_s(x) q_u(x) dx = (2 √(2π (s + u)³))⁻¹`.
-* `TauCeti.lintegral_excursionDensity_fin_one`: the one-time marginal density has mass `1`.
-* `TauCeti.IsNormalizedExcursion.isProbabilityMeasure`: a normalized excursion lives on a
+* {forward}`TauCeti.hittingDensity_eq_levyPDFReal`: for $`x \ge 0`, $`q_t(x)` is the Lévy density of
+  scale $`x^2` at $`t`.
+* {forward}`TauCeti.excursionDensity_pos`: the marginal density is positive on $`(0, \infty)^{p+1}`.
+* {forward}`TauCeti.integral_hittingDensity_mul_hittingDensity`:
+  $`\int_0^\infty q_s(x)\, q_u(x)\, dx = \left(2 \sqrt{2\pi (s + u)^3}\right)^{-1}`.
+* {forward}`TauCeti.lintegral_excursionDensity_fin_one`: the one-time marginal density has mass
+  $`1`.
+* {forward}`TauCeti.IsNormalizedExcursion.isProbabilityMeasure`: a normalized excursion lives on a
   probability space.
-* `TauCeti.isNormalizedExcursion_id_map_iff`: `e` is a normalized excursion under `P` exactly
-  when the coordinate process is one under the law of `e`.
-* `TauCeti.IsNormalizedExcursion.map_eq`: the law of a normalized excursion on `C(I, ℝ)` is
-  unique.
+* {forward}`TauCeti.isNormalizedExcursion_id_map_iff`: $`e` is a normalized excursion under $`P`
+  exactly when the coordinate process is one under the law of $`e`.
+* {forward}`TauCeti.IsNormalizedExcursion.map_eq`: the law of a normalized excursion on
+  $`C(I, \mathbb{R})` is unique.
 
 ## References
 
-* J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, Clay
+* J.-F. Le Gall and G. Miermont, _Scaling limits of random trees and planar maps_, Clay
   Mathematics Proceedings 15 (2012), 155–211, arXiv:1101.4856v2, Proposition 2.9 and (1), p. 11.
-  Their (1) prints the last time difference as `t_p - t_1`; it is `t_p - t_{p-1}`.
-* W. D. Kaigh, *An invariance principle for random walk conditioned by a late return to zero*,
+  Their (1) prints the last time difference as $`t_p - t_1`; it is $`t_p - t_{p-1}`.
+* W. D. Kaigh, _An invariance principle for random walk conditioned by a late return to zero_,
   Ann. Probab. 4 (1976), 115–121, (2.5), for the transition densities of the excursion.
 -/
 
@@ -72,29 +79,31 @@ open MeasureTheory Set Real unitInterval ProbabilityTheory
 
 namespace TauCeti
 
-/-- The transition density `p*_t(x, y) = p_t(x, y) - p_t(x, -y)` of Brownian motion killed when
-it hits `0`, where `p_t(x, y)` is the Gaussian density of mean `x` and variance `t` at `y`. It is
-used at `t > 0`, and is positive for `x, y > 0` (`killedHeatKernel_pos`). -/
+/-- The transition density $`p^*_t(x, y) = p_t(x, y) - p_t(x, -y)` of Brownian motion killed when it
+hits $`0`, where $`p_t(x, y)` is the Gaussian density of mean {lean}`x` and variance {lean}`t` at
+{lean}`y`. It is used at $`t > 0`, and is positive for $`x, y > 0`
+({forward}`killedHeatKernel_pos`). -/
 noncomputable def killedHeatKernel (t x y : ℝ) : ℝ :=
   gaussianPDFReal x t.toNNReal y - gaussianPDFReal x t.toNNReal (-y)
 
-/-- `q_t(x) = x (2π t³)^(-1/2) exp(-x² / 2t)`. For `x > 0` it is the density at time `t > 0` of
-the first hitting time of `0` by Brownian motion started at `x`, the Lévy density of scale `x²`
-(`hittingDensity_eq_levyPDFReal`); it is negative for `x < 0`. -/
+/-- $`q_t(x) = x (2\pi t^3)^{-1/2} \exp(-x^2 / 2t)`. For $`x > 0` it is the density at time $`t > 0`
+of the first hitting time of $`0` by Brownian motion started at {lean}`x`, the Lévy density of scale
+$`x^2` ({forward}`hittingDensity_eq_levyPDFReal`); it is negative for $`x < 0`. -/
 noncomputable def hittingDensity (t x : ℝ) : ℝ :=
   x / √(2 * π * t ^ 3) * exp (-x ^ 2 / (2 * t))
 
-/-- The density of `(e(t₀), …, e(t_p))` for the normalized Brownian excursion `e`, at times
-`0 < t₀ < ⋯ < t_p < 1`:
-`2 √(2π) q_{t₀}(x₀) ∏_{i < p} p*_{t_{i+1} - t_i}(x_i, x_{i+1}) q_{1 - t_p}(x_p)`. -/
+/-- The density of $`(e(t_0), \ldots, e(t_p))` for the normalized Brownian excursion $`e`, at times
+$`0 < t_0 < \cdots < t_p < 1`:
+$`2 \sqrt{2\pi}\, q_{t_0}(x_0) \prod_{i < p} p^*_{t_{i+1} - t_i}(x_i, x_{i+1})\, q_{1 - t_p}(x_p)`.
+-/
 noncomputable def excursionDensity {p : ℕ} (t x : Fin (p + 1) → ℝ) : ℝ :=
   2 * √(2 * π) * hittingDensity (t 0) (x 0) *
     (∏ i : Fin p, killedHeatKernel (t i.succ - t i.castSucc) (x i.castSucc) (x i.succ)) *
     hittingDensity (1 - t (Fin.last p)) (x (Fin.last p))
 
-/-- **`e` is a normalized Brownian excursion under `P`**: for all times `0 < t₀ < ⋯ < t_p < 1`,
-the law of `(e(t₀), …, e(t_p))` has density `excursionDensity` with respect to Lebesgue measure
-on `(0, ∞)^(p+1)`. -/
+/-- *{lean}`e` is a normalized Brownian excursion under {lean}`P`*: for all times
+$`0 < t_0 < \cdots < t_p < 1`, the law of $`(e(t_0), \ldots, e(t_p))` has density
+{name}`excursionDensity` with respect to Lebesgue measure on $`(0, \infty)^{p+1}`. -/
 def IsNormalizedExcursion {Ω : Type*} [MeasurableSpace Ω] (e : Ω → C(I, ℝ)) (P : Measure Ω) :
     Prop :=
   ∀ (p : ℕ) (t : Fin (p + 1) → I), StrictMono t → 0 < (t 0 : ℝ) → (t (Fin.last p) : ℝ) < 1 →
@@ -118,11 +127,12 @@ theorem excursionDensity_def {p : ℕ} (t x : Fin (p + 1) → ℝ) :
       hittingDensity (1 - t (Fin.last p)) (x (Fin.last p)) :=
   (rfl)
 
-/-- For `x ≥ 0`, `q_t(x)` is the Lévy density of location `0` and scale `x²` at `t`. For
-`x > 0` this is the density of the law of the first time Brownian motion started at `x` hits `0`
-(`ProbabilityTheory.IsBrownianReal.hasLaw_hittingAfter_singleton`). At `x = 0` both sides vanish
-identically, whereas that hitting time is `0` almost surely, so its law is a Dirac mass with no
-density. Both sides also vanish for `t ≤ 0`. -/
+/-- For $`x \ge 0`, $`q_t(x)` is the Lévy density of location $`0` and scale $`x^2` at {lean}`t`.
+For $`x > 0` this is the density of the law of the first time Brownian motion started at {lean}`x`
+hits $`0`
+({name (scope := "TauCeti.Probability.BrownianMotion.LevelHit")}`ProbabilityTheory.IsBrownianReal.hasLaw_hittingAfter_singleton`).
+At $`x = 0` both sides vanish identically, whereas that hitting time is $`0` almost surely, so its
+law is a Dirac mass with no density. Both sides also vanish for $`t \le 0`. -/
 theorem hittingDensity_eq_levyPDFReal (t : ℝ) {x : ℝ} (hx : 0 ≤ x) :
     hittingDensity t x = Probability.levyPDFReal 0 (x ^ 2) t := by
   rcases le_or_gt t 0 with ht | ht
@@ -150,7 +160,7 @@ theorem killedHeatKernel_pos {t x y : ℝ} (ht : 0 < t) (hx : 0 < x) (hy : 0 < y
   rw [div_lt_div_iff_of_pos_right (by positivity)]
   nlinarith [mul_pos hx hy]
 
-/-- The marginal density of the normalized excursion is positive on `(0, ∞)^(p+1)`. -/
+/-- The marginal density of the normalized excursion is positive on $`(0, \infty)^{p+1}`. -/
 theorem excursionDensity_pos {p : ℕ} {t x : Fin (p + 1) → ℝ} (ht : StrictMono t)
     (ht0 : 0 < t 0) (ht1 : t (Fin.last p) < 1) (hx : ∀ i, 0 < x i) :
     0 < excursionDensity t x := by
@@ -164,7 +174,7 @@ theorem excursionDensity_pos {p : ℕ} {t x : Fin (p + 1) → ℝ} (ht : StrictM
   positivity
 
 /-- The product of two hitting densities as a Gaussian moment integrand:
-`q_s(x) q_u(x) = (2π s³)^(-1/2) (2π u³)^(-1/2) x² exp(-(s + u)/(2su) x²)`. -/
+$`q_s(x) q_u(x) = (2\pi s^3)^{-1/2} (2\pi u^3)^{-1/2} x^2 \exp(-(s + u)/(2su) x^2)`. -/
 private theorem hittingDensity_mul_hittingDensity {s u : ℝ} (hs : 0 < s) (hu : 0 < u) (x : ℝ) :
     hittingDensity s x * hittingDensity u x =
       (√(2 * π * s ^ 3) * √(2 * π * u ^ 3))⁻¹ *
@@ -180,8 +190,9 @@ theorem integrableOn_hittingDensity_mul_hittingDensity {s u : ℝ} (hs : 0 < s) 
   simp_rw [hittingDensity_mul_hittingDensity hs hu]
   exact ((integrableOn_Ioi_pow_mul_exp_neg_mul_sq_iff 2).2 (by positivity)).const_mul _
 
-/-- `∫_0^∞ q_s(x) q_u(x) dx = (2 √(2π (s + u)³))⁻¹`. At `s + u = 1` this is the statement that the
-one-time marginal of the normalized excursion has total mass `1`. -/
+/-- $`\int_0^\infty q_s(x)\, q_u(x)\, dx = \left(2 \sqrt{2\pi (s + u)^3}\right)^{-1}`. At
+$`s + u = 1` this is the statement that the one-time marginal of the normalized excursion has total
+mass $`1`. -/
 theorem integral_hittingDensity_mul_hittingDensity {s u : ℝ} (hs : 0 < s) (hu : 0 < u) :
     ∫ x in Ioi 0, hittingDensity s x * hittingDensity u x =
       (2 * √(2 * π * (s + u) ^ 3))⁻¹ := by
@@ -199,8 +210,8 @@ theorem integral_hittingDensity_mul_hittingDensity {s u : ℝ} (hs : 0 < s) (hu 
     sq_sqrt (show (0 : ℝ) ≤ 2 * π * (s + u) ^ 3 by positivity), hb_def]
   field_simp
 
-/-- The one-time marginal density of the normalized excursion has total mass `1`:
-`∫_0^∞ 2 √(2π) q_s(x) q_{1-s}(x) dx = 1` for `0 < s < 1`. -/
+/-- The one-time marginal density of the normalized excursion has total mass $`1`:
+$`\int_0^{\infty} 2 \sqrt{2\pi} q_s(x) q_{1-s}(x) dx = 1` for $`0 < s < 1`. -/
 theorem lintegral_excursionDensity_fin_one {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) :
     ∫⁻ x in univ.pi fun _ : Fin 1 ↦ Ioi (0 : ℝ),
       ENNReal.ofReal (excursionDensity (fun _ ↦ s) x) = 1 := by
@@ -243,8 +254,8 @@ theorem isNormalizedExcursion_iff {Ω : Type*} [MeasurableSpace Ω] {e : Ω → 
             fun x ↦ ENNReal.ofReal (excursionDensity (fun i ↦ (t i : ℝ)) x) :=
   Iff.rfl
 
-/-- An almost everywhere measurable `e` is a normalized excursion under `P` exactly when the
-coordinate process is a normalized excursion under the law of `e`. -/
+/-- An almost everywhere measurable {lean}`e` is a normalized excursion under {lean}`P` exactly when
+the coordinate process is a normalized excursion under the law of {lean}`e`. -/
 theorem isNormalizedExcursion_id_map_iff {Ω : Type*} [MeasurableSpace Ω] {e : Ω → C(I, ℝ)}
     {P : Measure Ω} (hm : AEMeasurable e P) :
     IsNormalizedExcursion id (P.map e) ↔ IsNormalizedExcursion e P := by
@@ -258,9 +269,9 @@ namespace IsNormalizedExcursion
 
 variable {Ω : Type*} [MeasurableSpace Ω] {e : Ω → C(I, ℝ)} {P : Measure Ω}
 
-/-- A normalized excursion lives on a probability space: its one-time marginal has total
-mass `1`. No measurability of `e` is needed: the image of `P` under a map that is not almost
-everywhere measurable is `0` or a Dirac mass, and the marginal is neither, since it has mass `1`
+/-- A normalized excursion lives on a probability space: its one-time marginal has total mass $`1`.
+No measurability of {lean}`e` is needed: the image of {lean}`P` under a map that is not almost
+everywhere measurable is $`0` or a Dirac mass, and the marginal is neither, since it has mass $`1`
 and no atoms. -/
 theorem isProbabilityMeasure (he : IsNormalizedExcursion e P) : IsProbabilityMeasure P := by
   let t : Fin 1 → I := fun _ ↦ ⟨1 / 2, by norm_num, by norm_num⟩
@@ -280,10 +291,10 @@ theorem isProbabilityMeasure (he : IsNormalizedExcursion e P) : IsProbabilityMea
     exact one_ne_zero (hc.trans (withDensity_absolutelyContinuous _ _ h0))
   exact (Measure.isProbabilityMeasure_map_iff hmeas).1 ⟨hmass⟩
 
-/-- **Uniqueness of the law of the normalized excursion**: two almost everywhere measurable
-normalized excursions have the same law on `C(I, ℝ)`. The evaluations at the times of `(0, 1)`
-generate the Borel σ-algebra of `C(I, ℝ)`, so the finite-dimensional marginals determine the
-law. -/
+/-- *Uniqueness of the law of the normalized excursion*: two almost everywhere measurable normalized
+excursions have the same law on $`C(I, \mathbb{R})`. The evaluations at the times of $`(0, 1)`
+generate the Borel σ-algebra of $`C(I, \mathbb{R})`, so the finite-dimensional marginals determine
+the law. -/
 theorem map_eq {Ω' : Type*} [MeasurableSpace Ω'] {e' : Ω' → C(I, ℝ)} {P' : Measure Ω'}
     (he : IsNormalizedExcursion e P) (he' : IsNormalizedExcursion e' P')
     (hm : AEMeasurable e P) (hm' : AEMeasurable e' P') :

@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.End.KroneckerSum
 public import TauCeti.Order.Grade
 public import TauCeti.Order.Grade.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators on products of graded orders
@@ -15,13 +18,13 @@ public import TauCeti.Order.Grade.Operator
 In a product of partial orders, moving along a cover in one coordinate while fixing the other
 gives a cover in the product. Thus Kronecker sums over a semiring preserve the raising and
 lowering conditions. For naturally graded partial orders and coefficients in a commutative
-ring, `TauCeti.gradeOp_prod` expresses the grading operator at the sum of the ranks as the
+ring, {forward}`TauCeti.gradeOp_prod` expresses the grading operator at the sum of the ranks as the
 Kronecker sum of the grading operators. Together these facts give the order and grading
-properties used in `TauCeti.Order.Peck.Product`.
+properties used in {module -checked}`TauCeti.Order.Peck.Product`.
 
 ## References
 
-* R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J.
+* R. A. Proctor, _Representations of sl(2, ℂ) on posets and the Sperner property_, SIAM J.
   Algebraic Discrete Methods 3 (1982), 275–280, for the raising and lowering operators in
   Proctor's criterion.
 -/

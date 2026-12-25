@@ -8,35 +8,41 @@ module
 public import TauCeti.Probability.Distributions.Binomial.Basic
 public import TauCeti.Probability.Moments.Poisson.Chernoff
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chernoff bounds for the binomial law
 
-The moment generating function `(1 - p + p e^s)^N` of `B ~ Bin(N, p)` is at most
-`exp (N p (e^s - 1))`, that of the Poisson law of the same mean. The Chernoff bounds of
-`TauCeti.Probability.Moments.Poisson.Chernoff` therefore apply: for real `t`,
+The moment generating function $`(1 - p + p e^s)^N` of $`B \sim \operatorname{Bin}(N, p)` is at most
+$`\exp (N p (e^s - 1))`, that of the Poisson law of the same mean. The Chernoff bounds of
+{module}`TauCeti.Probability.Moments.Poisson.Chernoff` therefore apply: for real $`t`,
 
-* `P(B ≥ t) ≤ (m / t)^t e^(t - m)` whenever `N p ≤ m ≤ t`;
-* `P(B ≤ t) ≤ (m / t)^t e^(t - m)` whenever `0 ≤ t ≤ m ≤ N p`.
+* $`P(B \ge t) \le (m / t)^t e^{t - m}` whenever $`N p \le m \le t`;
+* $`P(B \le t) \le (m / t)^t e^{t - m}` whenever $`0 \le t \le m \le N p`.
 
-With `m = N p` these are the two bounds of Mitzenmacher–Richa–Sitaraman, Lemma 3; allowing an
-upper or a lower estimate `m` of the mean is what applications to sums dominated by a binomial
-law need. Two specializations are recorded: `P(B ≥ e m) ≤ e^(-m)` for `m ≥ N p`, and
-`P(B ≤ m / 2) ≤ e^(-m / 8)` for `0 ≤ m ≤ N p`.
+With $`m = N p` these are the two bounds of Mitzenmacher–Richa–Sitaraman, Lemma 3; allowing an
+upper or a lower estimate $`m` of the mean is what applications to sums dominated by a binomial
+law need. Two specializations are recorded: $`P(B \ge e m) \le e^{-m}` for $`m \ge N p`, and
+$`P(B \le m / 2) \le e^{-m / 8}` for $`0 \le m \le N p`.
 
-An upper tail beginning at least six times the mean has mass at most `2⁻ᵏ`,
-where `k` is the first index in the tail. This is useful when taking a union
+An upper tail beginning at least six times the mean has mass at most $`2^{-k}`,
+where $`k` is the first index in the tail. This is useful when taking a union
 bound over many windows of Bernoulli trials.
 
 ## Main results
 
-* `TauCeti.Probability.mgf_id_map_cast_binomial_le`: the Poisson domination of the moment
+* {forward}`TauCeti.Probability.mgf_id_map_cast_binomial_le`: the Poisson domination of the moment
   generating function;
-* `TauCeti.Probability.binomial_real_ge_le_rpow_mul_exp`,
-  `TauCeti.Probability.binomial_real_le_le_rpow_mul_exp`: the upper and lower Chernoff bounds;
-* `TauCeti.Probability.binomial_real_ge_exp_one_mul_le_exp_neg`,
-  `TauCeti.Probability.binomial_real_le_half_le_exp_neg`: their two standard specializations;
-* `TauCeti.Probability.binomial_real_Ici_le_half_pow`: the bound `2⁻ᵏ` far in the upper tail.
+* {forward}`TauCeti.Probability.binomial_real_ge_le_rpow_mul_exp`,
+  {forward}`TauCeti.Probability.binomial_real_le_le_rpow_mul_exp`: the upper and lower Chernoff
+  bounds;
+* {forward}`TauCeti.Probability.binomial_real_ge_exp_one_mul_le_exp_neg`,
+  {forward}`TauCeti.Probability.binomial_real_le_half_le_exp_neg`: their two standard
+  specializations;
+* {forward}`TauCeti.Probability.binomial_real_Ici_le_half_pow`: the bound $`2^{-k}` far in the upper
+  tail.
 
 ## References
 
@@ -50,8 +56,8 @@ open MeasureTheory ProbabilityTheory Set Real
 
 namespace TauCeti.Probability
 
-/-- The moment generating function of the real binomial law `Bin(N, p)` is at most that of the
-Poisson law of mean `N p`. -/
+/-- The moment generating function of the real binomial law {lean}`Bin(N, p)` is at most that of the
+Poisson law of mean $`N p`. -/
 theorem mgf_id_map_cast_binomial_le (N : ℕ) (p : unitInterval) (s : ℝ) :
     mgf id Bin(ℝ, N, p) s ≤ exp (N * p * (exp s - 1)) := by
   rw [mgf_id_map_cast_binomial, mul_assoc, exp_natCast_mul]
@@ -61,15 +67,15 @@ theorem mgf_id_map_cast_binomial_le (N : ℕ) (p : unitInterval) (s : ℝ) :
   · nlinarith [p.property.2, mul_nonneg p.property.1 (exp_pos s).le]
   · exact add_one_le_exp _
 
-/-- An event about the real value of a binomial count has the same mass under `Bin(N, p)` as the
-corresponding real event under `Bin(ℝ, N, p)`. -/
+/-- An event about the real value of a binomial count has the same mass under {lean}`Bin(N, p)` as
+the corresponding real event under {lean}`Bin(ℝ, N, p)`. -/
 private lemma binomial_real_setOf_cast (N : ℕ) (p : unitInterval) {P : ℝ → Prop}
     (hP : MeasurableSet {x | P x}) :
     (binomial N p).real {j : ℕ | P j} = Bin(ℝ, N, p).real {x | P x} := by
   rw [map_measureReal_apply measurable_from_nat hP, preimage_ofPred_eq]
 
-/-- **Chernoff bound for the binomial upper tail.** If `N p ≤ m ≤ t`, then
-`P(Bin(N, p) ≥ t) ≤ (m / t)^t e^(t - m)` (real power). -/
+/-- *Chernoff bound for the binomial upper tail.* If $`N p \le m \le t`, then
+$`P(\operatorname{Bin}(N, p) \ge t) \le (m / t)^t e^{t - m}` (real power). -/
 theorem binomial_real_ge_le_rpow_mul_exp {N : ℕ} {p : unitInterval} {m t : ℝ}
     (hm : N * (p : ℝ) ≤ m) (hmt : m ≤ t) :
     (binomial N p).real {j | t ≤ (j : ℝ)} ≤ (m / t) ^ t * exp (t - m) := by
@@ -82,8 +88,9 @@ theorem binomial_real_ge_le_rpow_mul_exp {N : ℕ} {p : unitInterval} {m t : ℝ
   gcongr
   linarith [one_le_exp hs]
 
-/-- **Chernoff bound for the binomial lower tail.** If `0 ≤ t ≤ m ≤ N p`, then
-`P(Bin(N, p) ≤ t) ≤ (m / t)^t e^(t - m)` (real power); for `t = 0` the bound is `e^(-m)`. -/
+/-- *Chernoff bound for the binomial lower tail.* If $`0 \le t \le m \le N p`, then
+$`P(\operatorname{Bin}(N, p) \le t) \le (m / t)^t e^{t - m}` (real power); for $`t = 0` the bound is
+$`e^{-m}`. -/
 theorem binomial_real_le_le_rpow_mul_exp {N : ℕ} {p : unitInterval} {m t : ℝ}
     (ht : 0 ≤ t) (htm : t ≤ m) (hm : m ≤ N * (p : ℝ)) :
     (binomial N p).real {j | (j : ℝ) ≤ t} ≤ (m / t) ^ t * exp (t - m) := by
@@ -94,7 +101,7 @@ theorem binomial_real_le_le_rpow_mul_exp {N : ℕ} {p : unitInterval} {m t : ℝ
   refine (mgf_id_map_cast_binomial_le N p s).trans (exp_le_exp.2 ?_)
   exact mul_le_mul_of_nonpos_right hm (by linarith [exp_le_one_iff.2 hs])
 
-/-- If `N p ≤ m`, then `P(Bin(N, p) ≥ e m) ≤ e^(-m)`. -/
+/-- If $`N p \le m`, then $`P(\operatorname{Bin}(N, p) \ge e m) \le e^{-m}`. -/
 theorem binomial_real_ge_exp_one_mul_le_exp_neg {N : ℕ} {p : unitInterval} {m : ℝ}
     (hm : N * (p : ℝ) ≤ m) :
     (binomial N p).real {j | exp 1 * m ≤ (j : ℝ)} ≤ exp (-m) := by
@@ -107,7 +114,7 @@ theorem binomial_real_ge_exp_one_mul_le_exp_neg {N : ℕ} {p : unitInterval} {m 
   congr 1
   ring
 
-/-- If `0 ≤ m ≤ N p`, then `P(Bin(N, p) ≤ m / 2) ≤ e^(-m / 8)`. -/
+/-- If $`0 \le m \le N p`, then $`P(\operatorname{Bin}(N, p) \le m / 2) \le e^{-m / 8}`. -/
 theorem binomial_real_le_half_le_exp_neg {N : ℕ} {p : unitInterval} {m : ℝ}
     (hm0 : 0 ≤ m) (hm : m ≤ N * (p : ℝ)) :
     (binomial N p).real {j | (j : ℝ) ≤ m / 2} ≤ exp (-(m / 8)) := by
@@ -119,7 +126,8 @@ theorem binomial_real_le_half_le_exp_neg {N : ℕ} {p : unitInterval} {m : ℝ}
   refine exp_le_exp.2 ?_
   nlinarith [log_two_lt_d9]
 
-/-- The binomial upper tail at `k` has mass at most `2⁻ᵏ` if the mean is at most `k / 6`. -/
+/-- The binomial upper tail at {lean}`k` has mass at most $`2^{-k}` if the mean is at most $`k / 6`.
+-/
 theorem binomial_real_Ici_le_half_pow {n k : ℕ} (p : unitInterval)
     (hk : 6 * (n : ℝ) * (p : ℝ) ≤ k) :
     (binomial n p).real (Ici k) ≤ (1 / 2 : ℝ) ^ k := by

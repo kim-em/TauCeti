@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.AsymmetricLaplace.Basic
 import TauCeti.Probability.Distributions.Exponential.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential moments of asymmetric Laplace laws
 
-For positive left and right rates `l` and `r`, the exponential-integrability domain is
-exactly `(-l, r)`. On this interval the moment-generating function is
-`exp (m * t) * r * l / ((r - t) * (l + t))`, and its logarithm separates into a location
-term and two exponential cumulants. Both boundary points are excluded.
+For positive left and right rates $`l` and $`r`, the exponential-integrability domain is exactly
+$`(-l, r)`. On this interval the moment-generating function is
+$`\exp (m \cdot t) \cdot r \cdot l / ((r - t) \cdot (l + t))`, and its logarithm separates into a
+location term and two exponential cumulants. Both boundary points are excluded.
 
 The formulas use the existing construction as a translated difference of independent
 exponential variables, so no further integration against the density is needed.
 
 ## Reference
 
-* S. Kotz, T. J. Kozubowski, K. Podgórski, *The Laplace Distribution and Generalizations*,
+* S. Kotz, T. J. Kozubowski, K. Podgórski, _The Laplace Distribution and Generalizations_,
   Birkhäuser (2001), ch. 3.
 -/
 

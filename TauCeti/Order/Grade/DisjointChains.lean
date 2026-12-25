@@ -10,18 +10,18 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Paths
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Order.Grade
 
+set_option doc.verso true
+
 /-!
 # Disjoint saturated chains from raising operators
 
-As in `TauCeti.Order.Grade.Operator`, the vectors in `TauCeti.piDegreePiece` at grade `i`
-are the functions supported on that level.
-For a raising operator on a finite graded preorder over a nontrivial commutative ring,
-a power injective on a grade span supplies a saturated chain starting at each element of that
-grade. A power surjective onto the target grade span supplies one ending at each element of
-that grade. In both cases the chains are pairwise disjoint, since each time slice is an
-embedding and different times have different grades. The length-one case is the order
-matching of R. P. Stanley,
-*Algebraic Combinatorics*, Lemma 4.5.
+As in {module}`TauCeti.Order.Grade.Operator`, the vectors in {name}`TauCeti.piDegreePiece` at grade
+$`i` are the functions supported on that level. For a raising operator on a finite graded preorder
+over a nontrivial commutative ring, a power injective on a grade span supplies a saturated chain
+starting at each element of that grade. A power surjective onto the target grade span supplies one
+ending at each element of that grade. In both cases the chains are pairwise disjoint, since each
+time slice is an embedding and different times have different grades. The length-one case is the
+order matching of R. P. Stanley, _Algebraic Combinatorics_, Lemma 4.5.
 -/
 
 public section
@@ -51,9 +51,9 @@ private theorem exists_chains_of_minor [Fintype α] (hU : U.IsOrderRaising)
   rw [grade_eq_add_of_forall_covBy (p := fun j ↦ p j x) (n := t)
     (fun j hj ↦ hstep j (hj.trans_le ht) x), h₀, hc]
 
-/-- Let `U` be an order-raising operator on a finite graded preorder over a nontrivial
-commutative ring. If `U ^ n` is injective on the span of grade `i`, there are disjoint
-saturated chains of length `n` starting at every element of that grade. -/
+/-- Let {lean}`U` be an order-raising operator on a finite graded preorder over a nontrivial
+commutative ring. If $`U^n` is injective on the span of grade {lean}`i`, there are disjoint
+saturated chains of length {lean}`n` starting at every element of that grade. -/
 theorem exists_disjoint_chains_of_injOn [Finite α] [Nontrivial K] (hU : U.IsOrderRaising)
     (h : Set.InjOn (U ^ n) (piDegreePiece K (fun _ : α ↦ K) (grade ℕ) i)) :
     ∃ p : ℕ → {x : α // grade ℕ x = i} ↪ α, (∀ x, p 0 x = x.val) ∧
@@ -79,9 +79,9 @@ theorem exists_disjoint_chains_of_injOn [Finite α] [Nontrivial K] (hU : U.IsOrd
   exact ⟨fun t ↦ σ.symm.toEmbedding.trans (p t), fun x ↦ by simp [hp, c],
     fun t ht x ↦ hg t ht _, fun t ht x ↦ hs t ht _⟩
 
-/-- Let `U` be an order-raising operator on a finite graded preorder over a nontrivial
-commutative ring. If `U ^ n` maps the span of grade `i` onto that of grade `i + n`, there
-are disjoint saturated chains from grade `i` ending at every element of grade `i + n`. -/
+/-- Let {lean}`U` be an order-raising operator on a finite graded preorder over a nontrivial
+commutative ring. If $`U^n` maps the span of grade {lean}`i` onto that of grade $`i + n`, there
+are disjoint saturated chains from grade {lean}`i` ending at every element of grade $`i + n`. -/
 theorem exists_disjoint_chains_of_surjOn [Finite α] [Nontrivial K] (hU : U.IsOrderRaising)
     (h : Set.SurjOn (U ^ n) (piDegreePiece K (fun _ : α ↦ K) (grade ℕ) i)
       (piDegreePiece K (fun _ : α ↦ K) (grade ℕ) (i + n))) :

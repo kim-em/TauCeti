@@ -18,35 +18,39 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar Gaussian logarithmic Sobolev inequality
 
-This file proves Gross's logarithmic Sobolev inequality `Ent_γ(f²) ≤ 2 E[(f')²]` for the
-standard Gaussian law `γ = gaussianReal 0 1` on `ℝ`. The proof first treats continuously
+This file proves Gross's logarithmic Sobolev inequality
+$`\operatorname{Ent}_\gamma(f^2) \le 2 E[(f')^2]` for the standard Gaussian law
+$`\gamma = \operatorname{gaussianReal}(0, 1)` on $`\mathbb{R}`. The proof first treats continuously
 differentiable functions with bounded values and bounded derivative, then uses compactly supported
 cutoffs to obtain the full smooth-test inequality.
 
 The interpolation adapts the trigonometric Ornstein–Uhlenbeck argument from
-`TauCeti.Probability.Distributions.Gaussian.Poincare` to the regularized functional
-`g x = f x ^ 2 + ε` (`ε > 0`), differentiating
-`ψ θ = ∫ x, P θ x * log (P θ x) ∂γ`, where
-`P θ x = ∫ y, g (cos θ * x + sin θ * y) ∂γ`.
+{module -checked}`TauCeti.Probability.Distributions.Gaussian.Poincare` to the regularized functional
+$`g x = f x^2 + \varepsilon` ($`\varepsilon > 0`), differentiating
+$`\psi(\theta) = \int P(\theta, x) \log(P(\theta, x)) \, d\gamma(x)`, where
+$`P(\theta, x) = \int g(\cos \theta \cdot x + \sin \theta \cdot y) \, d\gamma(y)`.
 
 ## Main results
 
-* `TauCeti.Probability.entropy_sq_le_two_mul_integral_deriv_sq_gaussianReal`: the inequality for
-  bounded `C¹` test functions.
-* `TauCeti.Probability.logSobolevInequality_gaussianReal_zero_one`: the full smooth-test
-  logarithmic Sobolev inequality with constant `1`.
-* `TauCeti.Probability.logSobolevInequality_gaussianReal`: the Gaussian with mean `m` and
-  variance `v` satisfies it with constant `v`, by dilation and translation.
+* {forward}`TauCeti.Probability.entropy_sq_le_two_mul_integral_deriv_sq_gaussianReal`: the
+  inequality for bounded $`C^1` test functions.
+* {forward}`TauCeti.Probability.logSobolevInequality_gaussianReal_zero_one`: the full smooth-test
+  logarithmic Sobolev inequality with constant $`1`.
+* {forward}`TauCeti.Probability.logSobolevInequality_gaussianReal`: the Gaussian with mean $`m` and
+  variance $`v` satisfies it with constant $`v`, by dilation and translation.
 
 ## References
 
-* L. Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math. **97** (1975), 1061–1083.
-* M. Ledoux, *The Concentration of Measure Phenomenon*, AMS, 2001, §5.1.
-* D. Bakry, I. Gentil, and M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
+* L. Gross, _Logarithmic Sobolev inequalities_, Amer. J. Math. *97* (1975), 1061–1083.
+* M. Ledoux, _The Concentration of Measure Phenomenon_, AMS, 2001, §5.1.
+* D. Bakry, I. Gentil, and M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
   Springer, 2014, §5.5.
 -/
 
@@ -65,11 +69,12 @@ section Interpolation
 
 variable {g : ℝ → ℝ} {ε M L : ℝ}
 
-/-- Trigonometric Gaussian interpolation `P θ x = E[g(cos θ · x + sin θ · Y)]` for `Y ~ N(0, 1)`. -/
+/-- Trigonometric Gaussian interpolation
+$`P \theta x = E[g(\cos \theta \cdot x + \sin \theta \cdot Y)]` for $`Y \sim N(0, 1)`. -/
 private def gaussianInterp (g : ℝ → ℝ) (θ x : ℝ) : ℝ :=
   ∫ y, g (cos θ * x + sin θ * y) ∂γ
 
-/-- Angle derivative `∂_θ P θ x` of `gaussianInterp`. -/
+/-- Angle derivative $`\partial_\theta P(\theta, x)` of {name}`gaussianInterp`. -/
 private def gaussianInterpDerivTheta (g : ℝ → ℝ) (θ x : ℝ) : ℝ :=
   ∫ y, deriv g (cos θ * x + sin θ * y) * (-sin θ * x + cos θ * y) ∂γ
 
@@ -233,8 +238,9 @@ private theorem hasDerivAt_integral_gaussianInterp_mul_log (hg : ContDiff ℝ 1 
 
 end Interpolation
 
-/-- Regularity, range, derivative formula, and `γ`-square-integrability for the regularized square
-`x ↦ f x ^ 2 + ε` of a bounded `C¹` test function `f` with bounded derivative. -/
+/-- Regularity, range, derivative formula, and $`\gamma`-square-integrability for the regularized
+square $`x \mapsto f x^2 + \varepsilon` of a bounded $`C^1` test function {lean}`f` with bounded
+derivative. -/
 private theorem contDiff_sq_add_and_bounds {f : ℝ → ℝ} {A B : ℝ} (hf : ContDiff ℝ 1 f)
     (hA : ∀ x, |f x| ≤ A) (hB : ∀ x, |deriv f x| ≤ B) (ε : ℝ) :
     ContDiff ℝ 1 (fun x ↦ f x ^ 2 + ε) ∧
@@ -325,7 +331,8 @@ private theorem integral_sq_deriv_div_gaussianInterp_le
         exact congrArg (4 * ·) <| hmp.hasLaw.integral_comp
           (by fun_prop : Continuous fun x ↦ deriv f x ^ 2).aestronglyMeasurable
 
-/-- Exact Fisher-information formula for `∂_θ ∫ P θ log (P θ) ∂γ`. -/
+/-- Exact Fisher-information formula for $`\partial_\theta \int P_\theta \log(P_\theta) \, d\gamma`.
+-/
 private theorem hasDerivAt_integral_gaussianInterp_mul_log_fisher
     {g : ℝ → ℝ} {ε M L : ℝ} (hg : ContDiff ℝ 1 g) (hε : 0 < ε)
     (hlo : ∀ x, ε ≤ g x) (hhi : ∀ x, g x ≤ M) (hdg : ∀ x, |deriv g x| ≤ L) (θ : ℝ) :
@@ -371,7 +378,8 @@ private theorem hasDerivAt_integral_gaussianInterp_mul_log_fisher
     rw [integral_const_mul, hΦ_deriv]; ring
   rw [integral_prod _ hK_int]; simp_rw [h_ident]; rw [integral_const_mul]; ring
 
-/-- Regularized Gaussian logarithmic Sobolev inequality on `ℝ` for `f² + ε` with `0 < ε`. -/
+/-- Regularized Gaussian logarithmic Sobolev inequality on $`\mathbb{R}` for $`f^2 + \varepsilon`
+with $`0 < \varepsilon`. -/
 private theorem entropy_add_pos_le_two_mul_integral_deriv_sq_gaussianReal
     {f : ℝ → ℝ} {A B ε : ℝ} (hf : ContDiff ℝ 1 f) (hA : ∀ x, |f x| ≤ A)
     (hB : ∀ x, |deriv f x| ≤ B) (hε : 0 < ε) :
@@ -415,9 +423,11 @@ private theorem entropy_add_pos_le_two_mul_integral_deriv_sq_gaussianReal
   simp only [sin_zero, sin_pi_div_two, one_pow] at hle
   rw [Measure.entropy_def]; linarith
 
-/-- **Gross's Gaussian logarithmic Sobolev inequality on `ℝ`** for bounded `C¹` test functions:
-if `f : ℝ → ℝ` is continuously differentiable with bounded values and bounded derivative, then
-`(gaussianReal 0 1).entropy (fun x ↦ f x ^ 2) ≤ 2 * ∫ x, deriv f x ^ 2 ∂(gaussianReal 0 1)`. -/
+/-- *Gross's Gaussian logarithmic Sobolev inequality on $`\mathbb{R}`* for bounded $`C^1` test
+functions: if $`f : \mathbb{R} \to \mathbb{R}` is continuously differentiable with bounded values
+and bounded derivative, then
+{lean}`(gaussianReal 0 1).entropy (fun x ↦ f x ^ 2) ≤ 2 * ∫ x, deriv f x ^ 2 ∂(gaussianReal 0 1)`.
+-/
 theorem entropy_sq_le_two_mul_integral_deriv_sq_gaussianReal {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f)
     (hfb : ∃ A, ∀ x, |f x| ≤ A) (hdb : ∃ B, ∀ x, |deriv f x| ≤ B) :
     (gaussianReal 0 1).entropy (fun x ↦ f x ^ 2) ≤
@@ -442,8 +452,8 @@ theorem entropy_sq_le_two_mul_integral_deriv_sq_gaussianReal {f : ℝ → ℝ} (
   exact le_of_tendsto hent (.of_forall fun n ↦
     entropy_add_pos_le_two_mul_integral_deriv_sq_gaussianReal hf hA hB (hg_pos n))
 
-/-- The standard Gaussian on `ℝ` satisfies the full smooth-test logarithmic Sobolev inequality
-with constant `1`. -/
+/-- The standard Gaussian on $`\mathbb{R}` satisfies the full smooth-test logarithmic Sobolev
+inequality with constant $`1`. -/
 theorem logSobolevInequality_gaussianReal_zero_one :
     (gaussianReal 0 1).LogSobolevInequality 1 := by
   refine Measure.logSobolevInequality_iff_forall_hasCompactSupport.mpr fun f hf hc ↦ ?_
@@ -454,8 +464,8 @@ theorem logSobolevInequality_gaussianReal_zero_one :
       ⟨A, by simpa only [Real.norm_eq_abs] using hA⟩
       ⟨B, by simpa only [← norm_deriv_eq_norm_fderiv, Real.norm_eq_abs] using hB⟩
 
-/-- The Gaussian on `ℝ` with mean `m` and variance `v` satisfies the full smooth-test
-logarithmic Sobolev inequality with constant `v`. -/
+/-- The Gaussian on $`\mathbb{R}` with mean {lean}`m` and variance {lean}`v` satisfies the full
+smooth-test logarithmic Sobolev inequality with constant {lean}`v`. -/
 theorem logSobolevInequality_gaussianReal (m : ℝ) (v : ℝ≥0) :
     (gaussianReal m v).LogSobolevInequality v := by
   have h := (logSobolevInequality_gaussianReal_zero_one.map_smul (a := √(v : ℝ))).map_add_right m

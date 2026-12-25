@@ -6,30 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Dirichlet.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma–Dirichlet factorization
 
-Normalize a nonempty finite family of independent Gamma variables with positive shapes and a
-common positive rate. The normalized vector has Dirichlet law and is independent of its total,
-which has Gamma law with the sum of the shapes and the original rate. In particular the
-normalized law does not depend on the common rate. The total is almost surely positive, so the
-zero-denominator value of `dirichletNormalize` does not contribute to any of these laws.
+Normalize a nonempty finite family of independent Gamma variables with positive shapes and a common
+positive rate. The normalized vector has Dirichlet law and is independent of its total, which has
+Gamma law with the sum of the shapes and the original rate. In particular the normalized law does
+not depend on the common rate. The total is almost surely positive, so the zero-denominator value of
+{name (full := TauCeti.Probability.dirichletNormalize)}`dirichletNormalize` does not contribute to
+any of these laws.
 
-The primary result is `map_dirichletNormalize_sum_pi_gammaMeasure`, together with its
-binary-product specialization `map_dirichletNormalize_add_prod_gammaMeasure` on `ℝ × ℝ`. The
-random-variable versions (`iIndepFun` in general and `ProbabilityTheory.IndepFun` for two
-variables) give the joint law, the Dirichlet marginal, and independence. These identities allow one
-to separate the proportions and magnitude of a Gamma vector, including when there is only one
-coordinate.
+The primary result is
+{forward (full := TauCeti.Probability.map_dirichletNormalize_sum_pi_gammaMeasure)}`map_dirichletNormalize_sum_pi_gammaMeasure`,
+together with its binary-product specialization
+{forward (full := TauCeti.Probability.map_dirichletNormalize_add_prod_gammaMeasure)}`map_dirichletNormalize_add_prod_gammaMeasure`
+on $`\mathbb{R} \times \mathbb{R}`. The random-variable versions
+({name (full := ProbabilityTheory.iIndepFun)}`iIndepFun` in general and
+{name}`ProbabilityTheory.IndepFun` for two variables) give the joint law, the Dirichlet marginal,
+and independence. These identities allow one to separate the proportions and magnitude of a Gamma
+vector, including when there is only one coordinate.
 
-The proof uses the change of variables in `Dirichlet.Density`: the total and the deleted
-coordinates have a product density. Common-rate scaling then gives the result at every positive
-rate without repeating the Jacobian calculation.
+The proof uses the change of variables in
+{module}`TauCeti.Probability.Distributions.Dirichlet.Density`: the total and the deleted coordinates
+have a product density. Common-rate scaling then gives the result at every positive rate without
+repeating the Jacobian calculation.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -166,8 +174,8 @@ end
 /-! ### Binary-product Gamma–Dirichlet factorization -/
 
 /-- For a binary product of Gamma laws with positive shapes and a common positive rate, normalizing
-the pair and taking its sum produces the product of `dirichletMeasure ![a, b]` and
-`gammaMeasure (a + b) r`. -/
+the pair and taking its sum produces the product of {lean}`dirichletMeasure ![a, b]` and
+{lean}`gammaMeasure (a + b) r`. -/
 theorem map_dirichletNormalize_add_prod_gammaMeasure {a b r : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hr : 0 < r) :
     ((gammaMeasure a r).prod (gammaMeasure b r)).map
@@ -192,7 +200,7 @@ theorem map_dirichletNormalize_add_prod_gammaMeasure {a b r : ℝ}
   simp [Fin.sum_univ_two]
 
 /-- Normalizing a pair drawn from the product of two Gamma laws with positive shapes and a common
-positive rate produces `dirichletMeasure ![a, b]`. -/
+positive rate produces {lean}`dirichletMeasure ![a, b]`. -/
 theorem map_dirichletNormalize_prod_gammaMeasure {a b r : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hr : 0 < r) :
     ((gammaMeasure a r).prod (gammaMeasure b r)).map
@@ -228,7 +236,7 @@ theorem IndepFun.hasLaw_dirichletNormalize_add_prod_gammaMeasure {X Y : Ω → �
   exact hmap.fun_comp (hXY.hasLaw_prod hX hY)
 
 /-- Normalizing two independent Gamma random variables with positive shapes and a common positive
-rate gives `dirichletMeasure ![a, b]`. -/
+rate gives {lean}`dirichletMeasure ![a, b]`. -/
 theorem IndepFun.hasLaw_dirichletNormalize_gammaMeasure {X Y : Ω → ℝ} {a b r : ℝ}
     (hXY : IndepFun X Y P) (hX : HasLaw X (gammaMeasure a r) P)
     (hY : HasLaw Y (gammaMeasure b r) P) (ha : 0 < a) (hb : 0 < b) (hr : 0 < r) :

@@ -8,41 +8,55 @@ module
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.Basic
 public import TauCeti.Probability.Process.Cylinder
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional rectangle common ending for de Finetti
 
-This file supplies the joint-law companion of the mixture rectangle common ending.  To prove that
-a measurable random probability measure `ν : Ω → ProbabilityMeasure α` directs a coordinatewise
-`μ`-a.e. measurable family, it is enough to verify the expected disintegration on sets of the form
+This file supplies the joint-law companion of the mixture rectangle common ending. To prove that a
+measurable random probability measure
+$`\nu \colon \Omega \to \operatorname{ProbabilityMeasure}(\alpha)` directs a coordinatewise
+$`\mu`-a.e. measurable family, it is enough to verify the expected disintegration on sets of the
+form
 
-```text
-S ×ˢ Set.univ.pi B
+```leanTerm
+fun {α : Type} [MeasurableSpace α] {m : ℕ}
+    (S : Set (MeasureTheory.ProbabilityMeasure α)) (B : Fin m → Set α) =>
+  S ×ˢ Set.univ.pi B
 ```
 
-where `S` is measurable in `ProbabilityMeasure α` and `B` is a measurable finite rectangle in the
-block coordinates.  These sets form a π-system generating the joint product σ-algebra, so equality
-there extends to the full joint-law identity in `ConditionallyIIDWith`.
+where $`S` is measurable in $`\operatorname{ProbabilityMeasure}(\alpha)` and $`B` is a measurable
+finite rectangle in the block coordinates. These sets form a π-system generating the joint product
+σ-algebra, so equality there extends to the full joint-law identity in
+{name (full := TauCeti.Probability.ConditionallyIIDWith)}`ConditionallyIIDWith`.
 
 ## Main results
 
-* `conditionallyIID_of_jointRectangles` — the conditional common ending, at a named directing
-  measure;
-* `conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral` — a set-integral
-  factorization of the mass of a directing-measure event met with a block cylinder, converted here
-  into the joint-rectangle identity above. A reusable seam assuming no standard-Borel structure on
-  either space: all three de Finetti routes consume it;
-* `ConditionallyIIDWith.jointLaw_prod_univ_pi` — the converse rectangle identity;
-* `conditionallyIIDWith_iff_forall_jointRectangles` and
-  `conditionallyIID_iff_exists_forall_jointRectangles` — characteristic forms for the named and
-  existential predicates.
+* {forward (full := TauCeti.Probability.conditionallyIID_of_jointRectangles)}`conditionallyIID_of_jointRectangles`
+  — the conditional common ending, at a named directing measure;
+* {forward (full := TauCeti.Probability.conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral)}`conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral`
+  — a set-integral factorization of the mass of a directing-measure event met with a block cylinder,
+  converted here into the joint-rectangle identity above. A reusable seam assuming no standard-Borel
+  structure on either space: all three de Finetti routes consume it;
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.jointLaw_prod_univ_pi)}`ConditionallyIIDWith.jointLaw_prod_univ_pi`
+  — the converse rectangle identity;
+* {forward (full := TauCeti.Probability.conditionallyIIDWith_iff_forall_jointRectangles)}`conditionallyIIDWith_iff_forall_jointRectangles`
+  and
+  {forward (full := TauCeti.Probability.conditionallyIID_iff_exists_forall_jointRectangles)}`conditionallyIID_iff_exists_forall_jointRectangles`
+  — characteristic forms for the named and existential predicates.
 
 The joint-law formulation is Kallenberg's conditional i.i.d. identity (*Probabilistic Symmetries and
 Invariance Principles*, 2005, §1.1, equation (2)). The rectangle-extension argument is the
-joint-space analogue of the common-ending strategy in `cameronfreer/exchangeability`
-(`DeFinetti/CommonEnding.lean`, pin `e0532e59ceff23edab44dda9ab0655debbc9cc22`), adapted to Tau
-Ceti's stronger `ConditionallyIIDWith` predicate; the extension from rectangles is the general
-box-rectangle extensionality `MeasureTheory.Measure.ext_prod_pi`.
+joint-space analogue of the common-ending strategy in
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+({module -checked}`TauCeti.Probability.DeFinetti.CommonEnding`, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)),
+adapted to Tau Ceti's stronger
+{name (full := TauCeti.Probability.ConditionallyIIDWith)}`ConditionallyIIDWith` predicate; the
+extension from rectangles is the general box-rectangle extensionality
+{name}`MeasureTheory.Measure.ext_prod_pi`.
 -/
 
 public section
@@ -57,10 +71,11 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Conditional common de Finetti ending.** If the joint law of a measurable random probability
-measure `ν` and every injective finite block agrees with
-`∫ δ_{ν(ω)} ⊗ (ν(ω))^{⊗m} ∂μ(ω)` on all measurable products of a set in the `ν` coordinate and a
-rectangle in the block coordinates, then `ν` directs the family. -/
+/-- *Conditional common de Finetti ending.* If the joint law of a measurable random probability
+measure {lean}`ν` and every injective finite block agrees with
+$`\int \delta_{\nu(\omega)} \otimes (\nu(\omega))^{\otimes m} \, \partial\mu(\omega)` on all
+measurable products of a set in the {lean}`ν` coordinate and a rectangle in the block coordinates,
+then {lean}`ν` directs the family. -/
 theorem conditionallyIID_of_jointRectangles {ι : Type*} {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ι → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (hX : ∀ i, AEMeasurable (X i) μ) (hν : Measurable ν)
@@ -78,27 +93,30 @@ theorem conditionallyIID_of_jointRectangles {ι : Type*} {μ : Measure Ω} [IsFi
     inferInstance
   exact Measure.ext_prod_pi (h_rect m k hk)
 
-/-- **Set-integral common de Finetti ending.** If for every **strictly monotone** block the mass of
+/-- *Set-integral common de Finetti ending.* If for every *strictly monotone* block the mass of
 a directing-measure event met with a block cylinder is the set-integral of the product of the
 witness's evaluations, then the witness directs the process.
 
-`ConditionallyIIDWith` quantifies over arbitrary injective selections, but a caller need only supply
-the monotone case: the reduction by sorting happens here. That matches what the proof routes
+{name}`ConditionallyIIDWith` quantifies over arbitrary injective selections, but a caller need only
+supply the monotone case: the reduction by sorting happens here. That matches what the proof routes
 naturally produce, since a block argument reads disjoint windows in increasing order.
 
 This theorem is, alone among the rectangle endings, stated for a sequence. The obstruction is
-inherited rather than intrinsic: the statement is phrased with `blockCylinder`, which
-`Process/Cylinder.lean` defines only for `X : ℕ → Ω → α`, and the sorting reduction needs a
-linear order on the index — hence `ℕ`. The others quantify over an arbitrary index type.
+inherited rather than intrinsic: the statement is phrased with {name}`blockCylinder`, which
+{module}`TauCeti.Probability.Process.Cylinder` defines only for
+$`X : \mathbb{N} \to \Omega \to \alpha`, and the sorting reduction needs a linear order on the index
+— hence $`\mathbb{N}`. The others quantify over an arbitrary index type.
 
-This is a reusable seam: nothing here mentions how `ν` was built, so a route supplies only its own
-factorization identity. The martingale route reaches it from tail conditional laws and consumes it
-in `conditionallyIIDWith_of_contractable_pathSpace`; the `L²` route reaches it from its own block
-factorization; and the Koopman route conditions on the shift-invariant σ-algebra instead and
-consumes it in `ContractableLaw.conditionallyIIDWith_invariantConditionalProbabilityMeasure`.
+This is a reusable seam: nothing here mentions how {lean}`ν` was built, so a route supplies only its
+own factorization identity. The martingale route reaches it from tail conditional laws and consumes
+it in
+{name (scope := "TauCeti.Probability.DeFinetti.JointRectangle")}`TauCeti.Probability.conditionallyIIDWith_of_contractable_pathSpace`;
+the $`L^2` route reaches it from its own block factorization; and the Koopman route conditions on
+the shift-invariant σ-algebra instead and consumes it in
+{name (scope := "TauCeti.Probability.DeFinetti.ViaKoopman.Theorem")}`TauCeti.Probability.ContractableLaw.conditionallyIIDWith_invariantConditionalProbabilityMeasure`.
 
-In particular there is **no** standard-Borel or non-empty hypothesis on either space: those are
-needed to *construct* a directing measure, not to recognise one. -/
+In particular there is *no* standard-Borel or non-empty hypothesis on either space: those are
+needed to _construct_ a directing measure, not to recognise one. -/
 theorem conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX_meas : ∀ n, AEMeasurable (X n) μ)
     {ν : Ω → ProbabilityMeasure α} (hν : Measurable ν)
@@ -143,8 +161,8 @@ theorem conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral {μ 
   · simp [Set.indicator_of_mem, hω, Set.mem_preimage]
   · simp [Set.indicator_of_notMem, hω, Set.mem_preimage]
 
-/-- A `ConditionallyIIDWith` witness gives the joint disintegration on a product of an arbitrary
-set in the directing-measure coordinate and an arbitrary finite block rectangle. -/
+/-- A {name}`ConditionallyIIDWith` witness gives the joint disintegration on a product of an
+arbitrary set in the directing-measure coordinate and an arbitrary finite block rectangle. -/
 @[grind =>]
 theorem ConditionallyIIDWith.jointLaw_prod_univ_pi {ι : Type*} {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν)
@@ -157,7 +175,7 @@ theorem ConditionallyIIDWith.jointLaw_prod_univ_pi {ι : Type*} {μ : Measure Ω
         (S ×ˢ Set.univ.pi B) := by
   rw [h.jointLaw_eq_disintegration k hk]
 
-/-- Joint-rectangle factorization characterizes `ConditionallyIIDWith` for a finite base
+/-- Joint-rectangle factorization characterizes {name}`ConditionallyIIDWith` for a finite base
 measure. -/
 theorem conditionallyIIDWith_iff_forall_jointRectangles {ι : Type*}
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ι → Ω → α}
@@ -180,8 +198,8 @@ theorem conditionallyIIDWith_iff_forall_jointRectangles {ι : Type*}
   · rintro ⟨hX, hν, h_rect⟩
     exact conditionallyIID_of_jointRectangles hX hν h_rect
 
-/-- Joint-rectangle factorization characterizes the existential predicate `ConditionallyIID` for
-a finite base measure. -/
+/-- Joint-rectangle factorization characterizes the existential predicate {name}`ConditionallyIID`
+for a finite base measure. -/
 theorem conditionallyIID_iff_exists_forall_jointRectangles {ι : Type*}
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ι → Ω → α} :
     ConditionallyIID μ X ↔

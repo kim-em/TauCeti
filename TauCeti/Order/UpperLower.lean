@@ -12,48 +12,55 @@ public import Mathlib.Order.UpperLower.Closure
 public import Mathlib.Data.Bool.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper sets, lower sets, minimal elements, and pseudocomplements
 
-In a preorder with well-founded `<`, every element of an upper set `D` lies above some minimal
-element of `D`, so `D` is the union of the upper cones `Set.Ici a` over its minimal elements.
+In a preorder with well-founded $`<`, every element of an upper set $`D` lies above some minimal
+element of $`D`, so $`D` is the union of the upper cones {name}`Set.Ici` $`a` over its minimal
+elements.
 
-The lower sets of a preorder form a frame, so each lower set `s` has a Heyting complement
-(pseudocomplement) `sᶜ`, the largest lower set disjoint from `s`. It consists of the elements none
-of whose lower bounds lie in `s`. It differs from the set-theoretic complement `LowerSet.compl s`,
-which is an upper set.
+The lower sets of a preorder form a frame, so each lower set $`s` has a Heyting complement
+(pseudocomplement) $`s^c`, the largest lower set disjoint from $`s`. It consists of the elements
+none of whose lower bounds lie in $`s`. It differs from the set-theoretic complement
+{name}`LowerSet.compl` $`s`, which is an upper set.
 
 Upper sets correspond to monotone Boolean functions through their characteristic functions.
-When `<` is well-founded, taking minimal elements also gives a bijection between upper sets
+When $`<` is well-founded, taking minimal elements also gives a bijection between upper sets
 and antichains. These descriptions let us count monotone functions by counting antichains.
 
 ## Main results
 
-* `IsUpperSet.biUnion_Ici_minimal`: an upper set in a preorder with `WellFoundedLT` equals
-  `⋃ a ∈ {a | Minimal (· ∈ D) a}, Set.Ici a`.
-* `IsUpperSet.eq_empty_or_univ_or_Ioi_or_Ici`: an upper set in a conditionally complete linear
-  order is empty, the whole space, an open ray `Set.Ioi a` or a closed ray `Set.Ici a`.
-* `TauCeti.monotoneBoolEquivUpperSet`: monotone functions `α → Bool` correspond to upper sets
-  in a preorder.
-* `TauCeti.upperSetEquivAntichains`: upper sets correspond to antichains for `≤` in a partial
-  order with `WellFoundedLT`.
-* `TauCeti.mem_compl_upperClosure_iff_forall_lt`: in a linear order, the largest lower set
-  disjoint from a set `s` consists of the elements below every element of `s`.
-* `LowerSet.mem_compl_iff_forall_le_notMem`: `a ∈ sᶜ` if and only if no `b ≤ a` lies in `s`.
-* `LowerSet.mem_compl_compl_iff_forall_le_exists_le_mem`: `a ∈ sᶜᶜ` if and only if every
-  `b ≤ a` lies above an element of `s`.
-* `LowerSet.isRegular_iff`: `s` is regular, `sᶜᶜ = s`, if and only if it contains every `a` each
-  of whose lower bounds lies above an element of `s`.
-* `LowerSet.isCoinitial_union_compl`: every element lies above an element of `s` or of `sᶜ`.
+* {forward}`IsUpperSet.biUnion_Ici_minimal`: an upper set in a preorder with {name}`WellFoundedLT`
+  equals $`\bigcup_{a \in \{a \mid \operatorname{Minimal}(\cdot \in D, a)\}} \operatorname{Ici}(a)`.
+* {forward}`IsUpperSet.eq_empty_or_univ_or_Ioi_or_Ici`: an upper set in a conditionally complete
+  linear order is empty, the whole space, an open ray {name}`Set.Ioi` $`a` or a closed ray
+  {name}`Set.Ici` $`a`.
+* {forward}`TauCeti.monotoneBoolEquivUpperSet`: monotone functions {forward_lean}`α → Bool`
+  correspond to upper sets in a preorder.
+* {forward}`TauCeti.upperSetEquivAntichains`: upper sets correspond to antichains for $`\le` in a
+  partial order with {name}`WellFoundedLT`.
+* {forward}`TauCeti.mem_compl_upperClosure_iff_forall_lt`: in a linear order, the largest lower set
+  disjoint from a set $`s` consists of the elements below every element of $`s`.
+* {forward}`LowerSet.mem_compl_iff_forall_le_notMem`: $`a \in s^c` if and only if no $`b \le a` lies
+  in $`s`.
+* {forward}`LowerSet.mem_compl_compl_iff_forall_le_exists_le_mem`: $`a \in s^{cc}` if and only if
+  every $`b \le a` lies above an element of $`s`.
+* {forward}`LowerSet.isRegular_iff`: $`s` is regular, $`s^{cc} = s`, if and only if it contains
+  every $`a` each of whose lower bounds lies above an element of $`s`.
+* {forward}`LowerSet.isCoinitial_union_compl`: every element lies above an element of $`s` or of
+  $`s^c`.
 -/
 
 public section
 
 namespace IsUpperSet
 
-/-- An upward-closed set `D` in a preorder with well-founded `<` is the union of the cones
-`Set.Ici a` over its minimal elements `{a | Minimal (· ∈ D) a}`. -/
+/-- An upward-closed set {lean}`D` in a preorder with well-founded $`<` is the union of the cones
+{name}`Set.Ici` $`a` over its minimal elements {lean}`{a | Minimal (· ∈ D) a}`. -/
 theorem biUnion_Ici_minimal {α : Type*} [Preorder α] [WellFoundedLT α]
     {D : Set α} (hD : IsUpperSet D) : ⋃ a ∈ {a | Minimal (· ∈ D) a}, Set.Ici a = D := by
   ext c
@@ -62,7 +69,7 @@ theorem biUnion_Ici_minimal {α : Type*} [Preorder α] [WellFoundedLT α]
     fun hc ↦ let ⟨a, hle, hmin⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ D) c hc; ⟨a, hmin, hle⟩⟩
 
 /-- An upper set in a conditionally complete linear order is empty, the whole space, an open ray
-`Set.Ioi a` or a closed ray `Set.Ici a`. -/
+{name}`Set.Ioi` $`a` or a closed ray {name}`Set.Ici` $`a`. -/
 theorem eq_empty_or_univ_or_Ioi_or_Ici {α : Type*} [ConditionallyCompleteLinearOrder α]
     {U : Set α} (hU : IsUpperSet U) :
     U = ∅ ∨ U = Set.univ ∨ ∃ a, U = Set.Ioi a ∨ U = Set.Ici a := by
@@ -111,7 +118,7 @@ noncomputable def monotoneBoolEquivUpperSet (α : Type*) [Preorder α] :
   classical
   simp [monotoneBoolEquivUpperSet]
 
-/-- In a partial order with well-founded `<`, an upper set is uniquely determined by its
+/-- In a partial order with well-founded $`<`, an upper set is uniquely determined by its
 antichain of minimal elements; the inverse takes upward closure. -/
 noncomputable def upperSetEquivAntichains (α : Type*) [PartialOrder α] [WellFoundedLT α] :
     UpperSet α ≃ {s : Set α // IsAntichain (· ≤ ·) s} where
@@ -135,8 +142,8 @@ noncomputable def upperSetEquivAntichains (α : Type*) [PartialOrder α] [WellFo
     (s : {s : Set α // IsAntichain (· ≤ ·) s}) (x : α) :
     x ∈ (upperSetEquivAntichains α).symm s ↔ ∃ a ∈ s.val, a ≤ x := mem_upperClosure
 
-/-- In a linear order, the complement of the upper closure of `s`, which is the largest lower set
-disjoint from `s`, consists of the elements strictly below every element of `s`. -/
+/-- In a linear order, the complement of the upper closure of {lean}`s`, which is the largest lower
+set disjoint from {lean}`s`, consists of the elements strictly below every element of {lean}`s`. -/
 theorem mem_compl_upperClosure_iff_forall_lt {α : Type*} [LinearOrder α] {s : Set α} {a : α} :
     a ∈ (upperClosure s).compl ↔ ∀ b ∈ s, a < b := by
   simp only [UpperSet.mem_compl_iff, mem_upperClosure, not_exists, not_and, not_le]
@@ -147,28 +154,28 @@ namespace LowerSet
 
 variable {α : Type*} [Preorder α] {s : LowerSet α} {a : α}
 
-/-- The Heyting complement (pseudocomplement) of a lower set `s` consists of the elements none of
-whose lower bounds lie in `s`. -/
+/-- The Heyting complement (pseudocomplement) of a lower set {lean}`s` consists of the elements none
+of whose lower bounds lie in {lean}`s`. -/
 theorem mem_compl_iff_forall_le_notMem : a ∈ sᶜ ↔ ∀ b ≤ a, b ∉ s := by
   rw [← Iic_le, le_compl_iff_disjoint_right, disjoint_iff_inf_le, ← coe_subset_coe]
   simp only [coe_inf, coe_bot, Set.subset_def, Set.mem_inter_iff, SetLike.mem_coe, mem_Iic_iff,
     Set.mem_empty_iff_false, imp_false, not_and]
 
-/-- The double pseudocomplement of a lower set `s` consists of the elements each of whose lower
-bounds lies above some element of `s`. -/
+/-- The double pseudocomplement of a lower set {lean}`s` consists of the elements each of whose
+lower bounds lies above some element of {lean}`s`. -/
 theorem mem_compl_compl_iff_forall_le_exists_le_mem : a ∈ sᶜᶜ ↔ ∀ b ≤ a, ∃ c ≤ b, c ∈ s := by
   simp only [mem_compl_iff_forall_le_notMem, not_forall, not_not, exists_prop]
 
-/-- A lower set `s` is regular, `sᶜᶜ = s`, if and only if it contains every element each of whose
-lower bounds lies above an element of `s`. -/
+/-- A lower set {lean}`s` is regular, $`s^{cc} = s`, if and only if it contains every element each
+of whose lower bounds lies above an element of {lean}`s`. -/
 theorem isRegular_iff : Heyting.IsRegular s ↔ ∀ a, (∀ b ≤ a, ∃ c ≤ b, c ∈ s) → a ∈ s := by
   rw [Heyting.IsRegular, le_antisymm_iff, and_iff_left le_compl_compl, ← coe_subset_coe,
     Set.subset_def]
   simp only [SetLike.mem_coe, mem_compl_compl_iff_forall_le_exists_le_mem]
 
-/-- A lower set together with its pseudocomplement is coinitial: an element not in `sᶜ` lies above
-an element of `s`. In forcing, the conditions that force a property or are incompatible with all
-conditions forcing it are dense. -/
+/-- A lower set together with its pseudocomplement is coinitial: an element not in $`s^c` lies above
+an element of {lean}`s`. In forcing, the conditions that force a property or are incompatible with
+all conditions forcing it are dense. -/
 theorem isCoinitial_union_compl (s : LowerSet α) : IsCoinitial ((s : Set α) ∪ ↑sᶜ) := fun a ↦ by
   by_cases h : a ∈ sᶜ
   · exact ⟨a, .inr h, le_rfl⟩

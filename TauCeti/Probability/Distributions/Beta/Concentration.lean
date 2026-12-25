@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.Dirichlet.Concentration
 public import Mathlib.Probability.Distributions.Bernoulli
 
+set_option doc.verso true
+
 /-!
 # Beta concentration at a fixed mean
 
-For `0 < p < 1`, the Beta laws with shapes `c * p` and `c * (1 - p)` converge weakly to
-the point mass at `p` as `c` tends to infinity, and to the Bernoulli law with success probability
-`p` as `c` tends to zero. These are the first-coordinate marginals of the corresponding
+For $`0 < p < 1`, the Beta laws with shapes $`c \cdot p` and $`c \cdot (1 - p)` converge weakly to
+the point mass at $`p` as $`c` tends to infinity, and to the Bernoulli law with success probability
+$`p` as $`c` tends to zero. These are the first-coordinate marginals of the corresponding
 two-category Dirichlet concentration limits.
 -/
 
@@ -71,7 +73,7 @@ theorem tendsto_betaMeasure_concentration_atTop {p : ℝ} (hp : p ∈ Ioo 0 1) :
   exact h.congr fun c ↦ ProbabilityMeasure.toMeasure_injective (by simp [hw0, hw1])
 
 /-- Beta laws with decreasing total concentration and fixed interior mean converge weakly to the
-Bernoulli law that gives mass `1 - p` to zero and mass `p` to one. -/
+Bernoulli law that gives mass $`1 - p` to zero and mass {lean}`p` to one. -/
 theorem tendsto_betaMeasure_concentration_atBot {p : ℝ} (hp : p ∈ Ioo 0 1) :
     Tendsto (β := ProbabilityMeasure ℝ) (fun c : Ioi (0 : ℝ) ↦
       (⟨betaMeasure ((c : ℝ) * p) ((c : ℝ) * (1 - p)),

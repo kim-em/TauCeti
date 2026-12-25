@@ -10,14 +10,16 @@ import TauCeti.Probability.Process.ElementaryDensity
 import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 
+set_option doc.verso true
+
 /-!
 # Event locality of the predictable L² Brownian integral
 
-An event known at time `s` can be pulled out of an integral over `(s,t]`, at any
-ambient horizon `T`. Consequently, if two integrands agree on that event after `s`,
-their future integrals agree there too. These identities provide the eventwise gluing
-used to compare stopped integrals. Representative-based forms also apply directly to
-L² classes, without requiring a particular `MemLp.toLp` cutoff expression.
+An event known at time $`s` can be pulled out of an integral over $`(s,t]`, at any ambient horizon
+$`T`. Consequently, if two integrands agree on that event after $`s`, their future integrals agree
+there too. These identities provide the eventwise gluing used to compare stopped integrals.
+Representative-based forms also apply directly to L² classes, without requiring a particular
+{name (full := MeasureTheory.MemLp.toLp)}`MemLp.toLp` cutoff expression.
 
 The statements concern the constructed terminal L² integral on the original filtration.
 They require neither continuous Brownian paths nor usual filtration conditions, and make
@@ -25,7 +27,7 @@ no assertion of simultaneous-time equality for arbitrarily selected L² represen
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -41,9 +43,9 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ}
 
-/-- An event known at `s` factors out of the completed Brownian integral over `(s,t]`.
+/-- An event known at {lean}`s` factors out of the completed Brownian integral over $`(s,t]`.
 The input is any predictable L² class, not necessarily a simple or bounded integrand.
-No ordering of `s`, `t` and the ambient horizon `T` is required. -/
+No ordering of {lean}`s`, {lean}`t` and the ambient horizon {lean}`T` is required. -/
 theorem coeFn_l2Integral_indicator_Ioc_prod (hW : IsFilteredPreBrownianReal ℱ W P)
     (T s t : ℝ≥0) {A : Set Ω} (hA : MeasurableSet[ℱ s] A)
     (f : Lp ℝ 2 (ℱ.predictableMeasure P T)) :
@@ -109,8 +111,8 @@ theorem coeFn_l2Integral_indicator_Ioc_prod (hW : IsFilteredPreBrownianReal ℱ 
   rw [ContinuousLinearMap.holderL_apply_apply, ContinuousLinearMap.holder_mul_eq_smul]
   exact coeFn_linftyIndicator_smul (ℱ.le s _ hA) _
 
-/-- If two predictable L² integrands agree on an event known at `s` during `(s,t]`,
-their integrals over that strip agree on that event, at any ambient horizon `T`. -/
+/-- If two predictable L² integrands agree on an event known at {lean}`s` during $`(s,t]`,
+their integrals over that strip agree on that event, at any ambient horizon {lean}`T`. -/
 theorem ae_l2Integral_indicator_Ioc_prod_eq_of_mem (hW : IsFilteredPreBrownianReal ℱ W P)
     {T s t : ℝ≥0} {A : Set Ω} (hA : MeasurableSet[ℱ s] A)
     {f g : Lp ℝ 2 (ℱ.predictableMeasure P T)}
@@ -143,9 +145,9 @@ theorem ae_l2Integral_indicator_Ioc_prod_eq_of_mem (hW : IsFilteredPreBrownianRe
   filter_upwards [hf, hg] with ω hfω hgω hω
   simpa only [Set.indicator_of_mem hω] using hfω.symm.trans hgω
 
-/-- A representative supported after `s` admits factoring by an event known at `s`.
-The event-cutoff representative may be supplied as any L² class `g` equal to it almost
-everywhere; callers need not construct a particular `MemLp.toLp` expression. -/
+/-- A representative supported after {lean}`s` admits factoring by an event known at {lean}`s`.
+The event-cutoff representative may be supplied as any L² class {lean}`g` equal to it almost
+everywhere; callers need not construct a particular {name}`MemLp.toLp` expression. -/
 theorem coeFn_l2Integral_ae_eq_indicator_of_ae_eq
     (hW : IsFilteredPreBrownianReal ℱ W P) {T s : ℝ≥0} {A : Set Ω}
     (hA : MeasurableSet[ℱ s] A) {f g : Lp ℝ 2 (ℱ.predictableMeasure P T)}
@@ -192,7 +194,7 @@ theorem coeFn_l2Integral_ae_eq_indicator_of_ae_eq_of_measurableSet_zero
   filter_upwards [hzero] with p hp hs
   exact False.elim (hp ⟨nonpos_iff_eq_zero.mp hs, mem_univ _⟩)
 
-/-- If two representatives agree before `s` and on an event known at `s`, their
+/-- If two representatives agree before {lean}`s` and on an event known at {lean}`s`, their
 terminal Brownian integrals agree almost everywhere on that event. -/
 theorem ae_l2Integral_eq_of_mem (hW : IsFilteredPreBrownianReal ℱ W P)
     {T s : ℝ≥0} {A : Set Ω} (hA : MeasurableSet[ℱ s] A)

@@ -13,35 +13,40 @@ import TauCeti.Probability.BrownianMotion.Reflection
 import TauCeti.Probability.BrownianMotion.Version
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of the iterated logarithm for Brownian motion
 
-For a standard real Brownian motion `B`, almost surely
-`limsup_{t → ∞} B t / √(2 t log (log t)) = 1` and `liminf_{t → ∞} B t / √(2 t log (log t)) = -1`.
-The normalization is positive for `t > exp 1`, so its totalized values at small times do not
-affect these limits.
+For a standard real Brownian motion $`B`, almost surely
+$`\limsup_{t \to \infty} B(t) / \sqrt{2 t \log(\log t)} = 1` and
+$`\liminf_{t \to \infty} B(t) / \sqrt{2 t \log(\log t)} = -1`. The normalization is positive for
+$`t > \exp 1`, so its totalized values at small times do not affect these limits.
 
-* `ProbabilityTheory.IsBrownianReal.ae_eventually_le_mul_sqrt_mul_log_log`: almost surely, for
-  every `c > 1`, eventually `B t ≤ c √(2 t log (log t))`. Along the geometric times `θ ^ n`
-  with `1 < θ < c²`, the reflection principle and the Gaussian tail bound make the probability
-  that the running maximum up to `θ ^ (n + 1)` reaches `c √(2 θ ^ n log (log θ ^ n))` at most
-  `(n log θ) ^ (-c² / θ)`, which is summable, and the first Borel–Cantelli lemma applies.
-* `ProbabilityTheory.IsBrownianReal.ae_frequently_mul_sqrt_mul_log_log_le`: almost surely, for
-  every `c < 1`, `c √(2 t log (log t)) ≤ B t` for arbitrarily large `t`. The increments
-  `B (θ ^ (n + 1)) - B (θ ^ n)` are independent, and by the lower Mills ratio bound they exceed
-  `a √(2 θ ^ (n + 1) log (log θ ^ (n + 1)))` with probability at least of order `1 / n` when
-  `a² < 1 - θ⁻¹`. The second Borel–Cantelli lemma makes this happen infinitely often, while the
-  upper bound applied to `-B` keeps `B (θ ^ n)` above `-2 √(2 θ ^ n log (log θ ^ n))`.
-* `ProbabilityTheory.IsBrownianReal.ae_limsup_div_sqrt_mul_log_log_eq_one` and
-  `ProbabilityTheory.IsBrownianReal.ae_liminf_div_sqrt_mul_log_log_eq_neg_one`: the law of the
-  iterated logarithm at infinity.
+* {forward}`ProbabilityTheory.IsBrownianReal.ae_eventually_le_mul_sqrt_mul_log_log`: almost surely,
+  for every $`c > 1`, eventually $`B(t) \le c \sqrt{2 t \log(\log t)}`. Along the geometric times
+  $`\theta^n` with $`1 < \theta < c^2`, the reflection principle and the Gaussian tail bound make
+  the probability that the running maximum up to $`\theta^{n + 1}` reaches
+  $`c \sqrt{2 \theta^n \log(\log \theta^n)}` at most $`(n \log \theta)^{-c^2 / \theta}`, which is
+  summable, and the first Borel–Cantelli lemma applies.
+* {forward}`ProbabilityTheory.IsBrownianReal.ae_frequently_mul_sqrt_mul_log_log_le`: almost surely,
+  for every $`c < 1`, $`c \sqrt{2 t \log(\log t)} \le B(t)` for arbitrarily large $`t`. The
+  increments $`B (\theta^{n + 1}) - B (\theta^n)` are independent, and by the lower Mills ratio
+  bound they exceed $`a \sqrt{2 \theta^{n + 1} \log(\log \theta^{n + 1})}` with probability at least
+  of order $`1 / n` when $`a^2 < 1 - \theta^{-1}`. The second Borel–Cantelli lemma makes this happen
+  infinitely often, while the upper bound applied to $`-B` keeps $`B (\theta^n)` above
+  $`-2 \sqrt{2 \theta^n \log(\log \theta^n)}`.
+* {forward}`ProbabilityTheory.IsBrownianReal.ae_limsup_div_sqrt_mul_log_log_eq_one` and
+  {forward}`ProbabilityTheory.IsBrownianReal.ae_liminf_div_sqrt_mul_log_log_eq_neg_one`: the law of
+  the iterated logarithm at infinity.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Theorem 2.9.23.
-* P. Mörters and Y. Peres, *Brownian Motion*, Cambridge University Press, 2010, Theorem 5.1.
+* P. Mörters and Y. Peres, _Brownian Motion_, Cambridge University Press, 2010, Theorem 5.1.
 -/
 
 public section
@@ -53,21 +58,23 @@ namespace ProbabilityTheory.IsBrownianReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- The scale `√(2 t log (log t))` is positive for `t > exp 1`. -/
+/-- The scale $`\sqrt{2 t \log(\log t)}` is positive for {lean}`t > exp 1`. -/
 private theorem sqrt_two_mul_log_log_pos {t : ℝ} (ht : exp 1 < t) :
     0 < √(2 * t * log (log t)) := by
   have ht0 : 0 < t := (exp_pos 1).trans ht
   have hl : 1 < log t := by rwa [lt_log_iff_exp_lt ht0]
   exact sqrt_pos.2 (mul_pos (by positivity) (log_pos hl))
 
-/-- Eventually in `t : ℝ≥0`, the scale `√(2 t log (log t))` is positive. -/
+/-- Eventually in $`t : \mathbb{R}\ge0`, the scale $`\sqrt{2 t \log(\log t)}` is positive. -/
 private theorem eventually_sqrt_two_mul_log_log_pos :
     ∀ᶠ t : ℝ≥0 in atTop, 0 < √(2 * t * log (log t)) := by
   filter_upwards [eventually_gt_atTop (Real.toNNReal (exp 1))] with t ht
   exact sqrt_two_mul_log_log_pos ((Real.toNNReal_lt_iff_lt_coe (exp_pos 1).le).1 ht)
 
-/-- At a geometric time `T = θ ^ m` beyond `exp 1`, the exponent of the Gaussian tail of the
-running maximum up to `θ T` at level `c √(2 T log (log T))` is `(c² / θ) log (m log θ)`. -/
+/-- At a geometric time $`T = \theta^m` beyond {lean}`exp 1`, the exponent of the Gaussian tail of
+the running maximum up to $`\theta T` at level $`c \sqrt{2 T \log(\log T)}` is
+$`(c^2 / \theta) \log(m \log \theta)`.
+-/
 private theorem sq_mul_sqrt_div_eq {θ c : ℝ} (hθ : 0 < θ) {m : ℕ} (hm : exp 1 < θ ^ m) :
     (c * √(2 * θ ^ m * log (log (θ ^ m)))) ^ 2 / (2 * θ ^ (m + 1)) =
       c ^ 2 / θ * log (m * log θ) := by
@@ -76,8 +83,9 @@ private theorem sq_mul_sqrt_div_eq {θ c : ℝ} (hθ : 0 < θ) {m : ℕ} (hm : e
   field_simp
   ring
 
-/-- At a geometric time `θ ^ m` beyond `exp 1`, the running maximum up to `θ ^ (m + 1)` reaches
-`c √(2 θ ^ m log (log θ ^ m))` with probability at most `(m log θ) ^ (-c² / θ)`. -/
+/-- At a geometric time $`\theta^m` beyond {lean}`exp 1`, the running maximum up to
+$`\theta^{m + 1}` reaches $`c \sqrt{2 \theta^m \log(\log \theta^m)}` with probability at most
+$`(m \log \theta)^{-c^2 / \theta}`. -/
 private theorem measure_exists_le_ge_le_rpow (hB : IsBrownianReal B P) {θ : ℝ≥0} {c : ℝ}
     (hθ : 1 < θ) (hc : 0 < c) {m : ℕ} (hm : exp 1 < (θ : ℝ) ^ m) :
     P {ω | ∃ s ≤ θ ^ (m + 1), c * √(2 * (θ : ℝ) ^ m * log (log ((θ : ℝ) ^ m))) ≤ B s ω} ≤
@@ -92,8 +100,8 @@ private theorem measure_exists_le_ge_le_rpow (hB : IsBrownianReal B P) {θ : ℝ
   rw [NNReal.coe_pow, neg_div, sq_mul_sqrt_div_eq (one_pos.trans hθ') hm, rpow_def_of_pos hy]
   ring_nf
 
-/-- **Upper bound with a fixed constant.** For `θ > 1` and `c > 0` with `θ < c²`, almost surely
-`B t ≤ c √(2 t log (log t))` for all large `t`. -/
+/-- *Upper bound with a fixed constant.* For $`\theta > 1` and $`c > 0` with $`\theta < c^2`, almost
+surely $`B(t) \le c \sqrt{2 t \log(\log t)}` for all large $`t`. -/
 private theorem ae_eventually_le_mul_of_lt_sq (hB : IsBrownianReal B P) {θ : ℝ≥0} {c : ℝ}
     (hθ : 1 < θ) (hc : 0 < c) (hθc : (θ : ℝ) < c ^ 2) :
     ∀ᵐ ω ∂P, ∀ᶠ t : ℝ≥0 in atTop, B t ω ≤ c * √(2 * t * log (log t)) := by
@@ -134,8 +142,8 @@ private theorem ae_eventually_le_mul_of_lt_sq (hB : IsBrownianReal B P) {θ : �
   have := TauCeti.strictMonoOn_mul_log_log.monotoneOn h1 (mem_Ioi.2 (h1.trans_le hmt')) hmt'
   linarith
 
-/-- **Upper half of the law of the iterated logarithm.** Almost surely, for every `c > 1`,
-`B t ≤ c √(2 t log (log t))` for all large `t`. -/
+/-- *Upper half of the law of the iterated logarithm.* Almost surely, for every $`c > 1`,
+$`B(t) \le c \sqrt{2 t \log(\log t)}` for all large $`t`. -/
 theorem ae_eventually_le_mul_sqrt_mul_log_log (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ c > 1, ∀ᶠ t : ℝ≥0 in atTop, B t ω ≤ c * √(2 * t * log (log t)) := by
   -- Take `θ = c = 1 + 1 / (k + 1)` for each `k`.
@@ -153,8 +161,9 @@ theorem ae_eventually_le_mul_sqrt_mul_log_log (hB : IsBrownianReal B P) :
   filter_upwards [hω k] with t ht
   exact ht.trans (mul_le_mul_of_nonneg_right (by linarith) (sqrt_nonneg _))
 
-/-- The increment of a Brownian motion from `θ ^ n` to `θ ^ (n + 1)`, of variance
-`θ ^ (n + 1) (1 - θ⁻¹)`, exceeds `x` with probability `1 - Φ(x / √(θ ^ (n + 1) (1 - θ⁻¹)))`. -/
+/-- The increment of a Brownian motion from $`\theta^n` to $`\theta^{n + 1}`, of variance
+$`\theta^{n + 1} (1 - \theta^{-1})`, exceeds {lean}`x` with probability
+$`1 - \Phi(x / \sqrt{\theta^{n + 1} (1 - \theta^{-1})})`. -/
 private theorem measure_le_sub_eq (hB : IsBrownianReal B P) {θ : ℝ≥0} (hθ : 1 < θ) (n : ℕ)
     (x : ℝ) : P {ω | x ≤ B (θ ^ (n + 1)) ω - B (θ ^ n) ω} = ENNReal.ofReal
       (1 - cdf (gaussianReal 0 1) (x / √((θ : ℝ) ^ (n + 1) * (1 - (θ : ℝ)⁻¹)))) := by
@@ -173,9 +182,10 @@ private theorem measure_le_sub_eq (hB : IsBrownianReal B P) {θ : ℝ≥0} (hθ 
   rw [hlaw, ← ofReal_measureReal (measure_ne_top _ _), Ici_def,
     TauCeti.Probability.measureReal_Ici_gaussianReal_eq_one_sub_cdf 0 hv0, sub_zero, hv]
 
-/-- For `0 < q < 1` and `r ≥ max 1 (4q / (1 - q))`, `e^{−r²/(2q)}/√(2π) ≤ 1 − Φ(r)`: the factor
-`2r` in `TauCeti.Probability.gaussianPDFReal_div_two_mul_le_one_sub_cdf` is absorbed into
-`e^{δ r²}` with `δ = (1 - q) / (2q)`. -/
+/-- For $`0 < q < 1` and $`r \ge \max 1 (4q / (1 - q))`,
+$`e^{-r^2/(2q)}/\sqrt{2\pi} \le 1 - \Phi(r)`: the factor $`2r` in
+{name}`TauCeti.Probability.gaussianPDFReal_div_two_mul_le_one_sub_cdf` is absorbed into
+$`e^{\delta r^2}` with $`\delta = (1 - q) / (2q)`. -/
 private theorem exp_div_sqrt_le_one_sub_cdf {q r : ℝ} (hq0 : 0 < q) (hq : q < 1)
     (hr1 : 1 ≤ r) (hr : 4 * q / (1 - q) ≤ r) :
     exp (-r ^ 2 / (2 * q)) / √(2 * π) ≤ 1 - cdf (gaussianReal 0 1) r := by
@@ -200,9 +210,10 @@ private theorem exp_div_sqrt_le_one_sub_cdf {q r : ℝ} (hq0 : 0 < q) (hq : q < 
       = (√(2 * π))⁻¹ * (2 * r * exp (-r ^ 2 / (2 * q))) / (2 * r) := by field_simp [hr0.ne']
     _ ≤ (√(2 * π))⁻¹ * (exp (δ * r ^ 2) * exp (-r ^ 2 / (2 * q))) / (2 * r) := by gcongr
 
-/-- For `θ > 1` and `0 < a` with `a² < 1 - θ⁻¹`, the increment of a Brownian motion from `θ ^ n`
-to `θ ^ (n + 1)` eventually exceeds `a √(2 θ ^ (n + 1) log (log θ ^ (n + 1)))` with probability
-at least `1 / (√(2π) (n + 1) log θ)`. -/
+/-- For $`\theta > 1` and $`0 < a` with $`a^2 < 1 - \theta^{-1}`, the increment of a Brownian motion
+from $`\theta^n` to $`\theta^{n + 1}` eventually exceeds
+$`a \sqrt{2 \theta^{n + 1} \log(\log \theta^{n + 1})}` with probability at least
+$`1 / (\sqrt{2\pi} (n + 1) \log \theta)`. -/
 private theorem eventually_ofReal_le_measure_le_sub (hB : IsBrownianReal B P) {θ : ℝ≥0} {a : ℝ}
     (hθ : 1 < θ) (ha : 0 < a) (haθ : a ^ 2 < 1 - (θ : ℝ)⁻¹) :
     ∀ᶠ n : ℕ in atTop, ENNReal.ofReal (1 / (√(2 * π) * (((n : ℝ) + 1) * log θ))) ≤
@@ -244,9 +255,10 @@ private theorem eventually_ofReal_le_measure_le_sub (hB : IsBrownianReal B P) {�
     exp_log (mul_pos (by positivity) hlogθ)]
   field_simp
 
-/-- **Increments at a geometric scale.** For `θ > 1` and `0 < a` with `a² < 1 - θ⁻¹`, almost
-surely the increment of a Brownian motion with measurable coordinates from `θ ^ n` to
-`θ ^ (n + 1)` exceeds `a √(2 θ ^ (n + 1) log (log θ ^ (n + 1)))` for infinitely many `n`. -/
+/-- *Increments at a geometric scale.* For $`\theta > 1` and $`0 < a` with $`a^2 < 1 - \theta^{-1}`,
+almost surely the increment of a Brownian motion with measurable coordinates from $`\theta^n` to
+$`\theta^{n + 1}` exceeds $`a \sqrt{2 \theta^{n + 1} \log(\log \theta^{n + 1})}` for infinitely many
+$`n`. -/
 private theorem ae_frequently_mul_le_sub (hB : IsBrownianReal B P) (hBm : ∀ t, Measurable (B t))
     {θ : ℝ≥0} {a : ℝ} (hθ : 1 < θ) (ha : 0 < a) (haθ : a ^ 2 < 1 - (θ : ℝ)⁻¹) :
     ∀ᵐ ω ∂P, ∃ᶠ n : ℕ in atTop,
@@ -278,8 +290,8 @@ private theorem ae_frequently_mul_le_sub (hB : IsBrownianReal B P) (hBm : ∀ t,
     |> mem_ae_iff.2] with ω hω
   exact mem_limsup_iff_frequently_mem.1 hω
 
-/-- At geometric times beyond `exp 1`, the scale grows by at least the factor `√θ` from one time
-to the next. -/
+/-- At geometric times beyond {lean}`exp 1`, the scale grows by at least the factor $`\sqrt{\theta}`
+from one time to the next. -/
 private theorem sqrt_mul_sqrt_two_mul_log_log_le {θ : ℝ} (hθ : 1 < θ) {n : ℕ}
     (hn : exp 1 ≤ θ ^ n) :
     √θ * √(2 * θ ^ n * log (log (θ ^ n))) ≤ √(2 * θ ^ (n + 1) * log (log (θ ^ (n + 1)))) := by
@@ -296,9 +308,9 @@ private theorem sqrt_mul_sqrt_two_mul_log_log_le {θ : ℝ} (hθ : 1 < θ) {n : 
     _ ≤ 2 * θ ^ (n + 1) * log (log (θ ^ (n + 1))) :=
         mul_le_mul_of_nonneg_left hLL (by positivity)
 
-/-- **Lower half at a geometric scale.** For a Brownian motion with measurable coordinates,
-`θ > 1` and `0 < a` with `a² < 1 - θ⁻¹`, almost surely
-`(a - 2 / √θ) √(2 t log (log t)) ≤ B t` for arbitrarily large `t`. -/
+/-- *Lower half at a geometric scale.* For a Brownian motion with measurable coordinates,
+$`\theta > 1` and $`0 < a` with $`a^2 < 1 - \theta^{-1}`, almost surely
+$`(a - 2 / \sqrt{\theta}) \sqrt{2 t \log(\log t)} \le B(t)` for arbitrarily large $`t`. -/
 private theorem ae_frequently_sub_mul_le (hB : IsBrownianReal B P) (hBm : ∀ t, Measurable (B t))
     {θ : ℝ≥0} {a : ℝ} (hθ : 1 < θ) (ha : 0 < a) (haθ : a ^ 2 < 1 - (θ : ℝ)⁻¹) :
     ∀ᵐ ω ∂P, ∃ᶠ t : ℝ≥0 in atTop, (a - 2 / √θ) * √(2 * t * log (log t)) ≤ B t ω := by
@@ -324,8 +336,8 @@ private theorem ae_frequently_sub_mul_le (hB : IsBrownianReal B P) (hBm : ∀ t,
   push_cast
   linarith [h1, h2]
 
-/-- **Lower half of the law of the iterated logarithm.** Almost surely, for every `c < 1`,
-`c √(2 t log (log t)) ≤ B t` for arbitrarily large `t`. -/
+/-- *Lower half of the law of the iterated logarithm.* Almost surely, for every $`c < 1`,
+$`c \sqrt{2 t \log(\log t)} \le B(t)` for arbitrarily large $`t`. -/
 theorem ae_frequently_mul_sqrt_mul_log_log_le (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ c < 1, ∃ᶠ t : ℝ≥0 in atTop, c * √(2 * t * log (log t)) ≤ B t ω := by
   obtain ⟨W, hWm, -, -, hW, hWB⟩ := hB.exists_stronglyMeasurable_continuous_indist
@@ -357,8 +369,8 @@ theorem ae_frequently_mul_sqrt_mul_log_log_le (hB : IsBrownianReal B P) :
   rw [← hωB t]
   exact (mul_le_mul_of_nonneg_right (by linarith) (sqrt_nonneg _)).trans ht
 
-/-- **The law of the iterated logarithm, upper limit.** Almost surely
-`limsup_{t → ∞} B t / √(2 t log (log t)) = 1`. -/
+/-- *The law of the iterated logarithm, upper limit.* Almost surely
+$`\limsup_{t \to \infty} B(t) / \sqrt{2 t \log(\log t)} = 1`. -/
 theorem ae_limsup_div_sqrt_mul_log_log_eq_one (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, limsup (fun t : ℝ≥0 ↦ B t ω / √(2 * t * log (log t))) atTop = 1 := by
   filter_upwards [hB.ae_eventually_le_mul_sqrt_mul_log_log,
@@ -374,8 +386,8 @@ theorem ae_limsup_div_sqrt_mul_log_log_eq_one (hB : IsBrownianReal B P) :
     (le_of_forall_lt_imp_le_of_dense fun c hc ↦
       le_limsup_of_frequently_le (hge c hc) (isBoundedUnder_of_eventually_le (hle 2 one_lt_two)))
 
-/-- **The law of the iterated logarithm, lower limit.** Almost surely
-`liminf_{t → ∞} B t / √(2 t log (log t)) = -1`. -/
+/-- *The law of the iterated logarithm, lower limit.* Almost surely
+$`\liminf_{t \to \infty} B(t) / \sqrt{2 t \log(\log t)} = -1`. -/
 theorem ae_liminf_div_sqrt_mul_log_log_eq_neg_one (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, liminf (fun t : ℝ≥0 ↦ B t ω / √(2 * t * log (log t))) atTop = -1 := by
   filter_upwards [hB.neg.ae_eventually_le_mul_sqrt_mul_log_log,

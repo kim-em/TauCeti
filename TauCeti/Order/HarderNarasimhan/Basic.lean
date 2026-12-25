@@ -13,68 +13,80 @@ import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Order.Interval.Set.Monotone
 import Mathlib.Order.SuccPred.Nat
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harder–Narasimhan filtrations in a lattice with a rank and a degree
 
-Let `L` be a lattice carrying a strictly monotone *rank* `rank : L → ℕ` that is modular,
-`rank (a ⊔ b) + rank (a ⊓ b) = rank a + rank b`, and a *degree* `degree : L → 𝕜` with values in a
-linearly ordered field that is supermodular,
-`degree a + degree b ≤ degree (a ⊔ b) + degree (a ⊓ b)`. The basic example is the lattice of
-saturated subbundles of a vector bundle `E` on a smooth projective curve: the join of two saturated
-subbundles is the saturation of their sum, which can only raise the degree, and the rank is the
-dimension of the generic fibre. The slope of an interval `[a, b]` with `a < b` is
-`(degree b - degree a) / (rank b - rank a)`; the interval is semistable when no `c ∈ (a, b]` has
-slope over `a` larger than the slope of `[a, b]`.
+Let $`L` be a lattice carrying a strictly monotone _rank_ $`\operatorname{rank} : L \to \mathbb{N}`
+that is modular,
+$`\operatorname{rank} (a \sqcup b) + \operatorname{rank} (a \sqcap b) = \operatorname{rank} a + \operatorname{rank} b`,
+and a _degree_ $`\operatorname{degree} : L \to \mathbb{𝕜}` with values in a linearly ordered field
+that is supermodular,
+$`\operatorname{degree}(a) + \operatorname{degree}(b) \le \operatorname{degree}(a \sqcup b) + \operatorname{degree}(a \sqcap b)`.
+The basic example is the lattice of saturated subbundles of a vector bundle $`E` on a smooth
+projective curve: the join of two saturated subbundles is the saturation of their sum, which can
+only raise the degree, and the rank is the dimension of the generic fibre. The slope of an interval
+$`[a, b]` with $`a < b` is
+$`(\operatorname{degree}(b) - \operatorname{degree}(a)) / (\operatorname{rank} b - \operatorname{rank} a)`;
+the interval is semistable when no $`c \in (a, b]` has slope over $`a` larger than the slope of
+$`[a, b]`.
 
-The Harder–Narasimhan theorem in this setting says that, provided the degree attains its maximum
-on each rank level of every interval, every interval `[a, b]` has a unique chain
-`a = a₀ < a₁ < ⋯ < a_k = b` whose successive intervals are semistable with strictly decreasing
-slopes. The step `a₁` is the *maximal destabilizing* element of `[a, b]`: the greatest element of
-`(a, b]` of maximal slope over `a`.
+The Harder–Narasimhan theorem in this setting says that, provided the degree attains its maximum on
+each rank level of every interval, every interval $`[a, b]` has a unique chain
+$`a = a_0 < a_1 < \cdots < a_k = b` whose successive intervals are semistable with strictly
+decreasing slopes. The step $`a_1` is the _maximal destabilizing_ element of $`[a, b]`: the greatest
+element of $`(a, b]` of maximal slope over $`a`.
 
 For vector bundles on a curve this is the classical Harder–Narasimhan filtration. Applied to the
-degree shifted by the partial sums of a dominant tuple `T` (see
-`TauCeti.RankDegree.shift`), it gives the canonical `T`-Harder–Narasimhan filtration used in the
-truncation of automorphic forms and stacks of shtukas.
+degree shifted by the partial sums of a dominant tuple $`T` (see
+{name (scope := "TauCeti.Order.HarderNarasimhan.Shift")}`TauCeti.RankDegree.shift`), it gives the
+canonical $`T`-Harder–Narasimhan filtration used in the truncation of automorphic forms and stacks
+of shtukas.
 
 ## Main definitions
 
-* `TauCeti.RankDegree`: a modular strictly monotone rank and a supermodular degree on a lattice.
-* `TauCeti.RankDegree.slope`: the slope of an interval.
-* `TauCeti.RankDegree.Semistable`: semistability of an interval.
-* `TauCeti.RankDegree.IsMaxDestabilizing`: the maximal destabilizing element of an interval.
-* `TauCeti.RankDegree.IsHNSeries`: a series with semistable steps of strictly decreasing slopes.
-* `TauCeti.RankDegree.DegreeMaxAttained`: the degree attains its maximum on each rank level of
-  each interval.
-* `TauCeti.RankDegree.DegreeMaxAttained.maxDestabilizing`: the maximal destabilizing element of an
+* {forward}`TauCeti.RankDegree`: a modular strictly monotone rank and a supermodular degree on a
+  lattice.
+* {forward}`TauCeti.RankDegree.slope`: the slope of an interval.
+* {forward}`TauCeti.RankDegree.Semistable`: semistability of an interval.
+* {forward}`TauCeti.RankDegree.IsMaxDestabilizing`: the maximal destabilizing element of an
+  interval.
+* {forward}`TauCeti.RankDegree.IsHNSeries`: a series with semistable steps of strictly decreasing
+  slopes.
+* {forward}`TauCeti.RankDegree.DegreeMaxAttained`: the degree attains its maximum on each rank level
+  of each interval.
+* {forward}`TauCeti.RankDegree.DegreeMaxAttained.maxDestabilizing`: the maximal destabilizing
+  element of an interval, when the degree attains its maximum on each rank level.
+* {forward}`TauCeti.RankDegree.DegreeMaxAttained.hnSeries`: the Harder–Narasimhan series of an
   interval, when the degree attains its maximum on each rank level.
-* `TauCeti.RankDegree.DegreeMaxAttained.hnSeries`: the Harder–Narasimhan series of an interval,
-  when the degree attains its maximum on each rank level.
-* `TauCeti.RankDegree.ofLinearOrder`: a strictly monotone rank and an arbitrary degree on a linear
-  order.
+* {forward}`TauCeti.RankDegree.ofLinearOrder`: a strictly monotone rank and an arbitrary degree on a
+  linear order.
 
 ## Main results
 
-* `TauCeti.RankDegree.IsHNSeries.isMaxDestabilizing`: each step of a Harder–Narasimhan series is
-  the maximal destabilizing element of the interval from the previous step to the end.
-* `TauCeti.RankDegree.IsHNSeries.eq`: a Harder–Narasimhan series is determined by its endpoints.
-* `TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`: existence and uniqueness of the
-  Harder–Narasimhan series of an interval.
-* `TauCeti.RankDegree.IsHNSeries.eq_hnSeries`: every Harder–Narasimhan series is the one chosen by
-  `TauCeti.RankDegree.DegreeMaxAttained.hnSeries`.
-* `TauCeti.RankDegree.DegreeMaxAttained.hnSeries_one`: the first step of the Harder–Narasimhan
-  series is the maximal destabilizing element.
-* `TauCeti.RankDegree.IsHNSeries.length_eq_one_iff`: the series is trivial exactly when the
+* {forward}`TauCeti.RankDegree.IsHNSeries.isMaxDestabilizing`: each step of a Harder–Narasimhan
+  series is the maximal destabilizing element of the interval from the previous step to the end.
+* {forward}`TauCeti.RankDegree.IsHNSeries.eq`: a Harder–Narasimhan series is determined by its
+  endpoints.
+* {forward}`TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`: existence and uniqueness
+  of the Harder–Narasimhan series of an interval.
+* {forward}`TauCeti.RankDegree.IsHNSeries.eq_hnSeries`: every Harder–Narasimhan series is the one
+  chosen by {forward}`TauCeti.RankDegree.DegreeMaxAttained.hnSeries`.
+* {forward}`TauCeti.RankDegree.DegreeMaxAttained.hnSeries_one`: the first step of the
+  Harder–Narasimhan series is the maximal destabilizing element.
+* {forward}`TauCeti.RankDegree.IsHNSeries.length_eq_one_iff`: the series is trivial exactly when the
   interval is semistable.
 
 ## References
 
 * G. Harder, M. S. Narasimhan, *On the cohomology groups of moduli spaces of vector bundles on
   curves*, Math. Ann. 212 (1975), 215–248.
-* S. S. Shatz, *The decomposition and specialization of algebraic families of vector bundles*,
+* S. S. Shatz, _The decomposition and specialization of algebraic families of vector bundles_,
   Compositio Math. 35 (1977), §§1–3.
-* Y. André, *Slope filtrations*, Confluentes Math. 1 (2009), §1.
+* Y. André, _Slope filtrations_, Confluentes Math. 1 (2009), §1.
 -/
 
 public section
@@ -82,8 +94,8 @@ public section
 namespace TauCeti
 
 /-- A rank and a degree on a lattice: a strictly monotone modular rank function with values in
-`ℕ` and a supermodular degree function with values in `𝕜`. Supermodularity of the degree is
-recorded as submodularity of its negative. -/
+$`\mathbb{N}` and a supermodular degree function with values in {lean}`𝕜`. Supermodularity of the
+degree is recorded as submodularity of its negative. -/
 @[ext]
 structure RankDegree (L 𝕜 : Type*) [Lattice L] [Neg 𝕜] [Add 𝕜] [LE 𝕜] where
   /-- The rank. -/
@@ -135,8 +147,8 @@ theorem cast_rank_sub_cast_rank_nonneg (h : a ≤ b) : (0 : 𝕜) ≤ D.rank b -
 
 /-! ### Slopes -/
 
-/-- The slope of the interval `[a, b]`: the degree difference divided by the rank difference. It
-is meaningful for `a < b`; for `a = b` it is `0`. -/
+/-- The slope of the interval $`[a, b]`: the degree difference divided by the rank difference. It
+is meaningful for $`a < b`; for $`a = b` it is $`0`. -/
 def slope (a b : L) : 𝕜 :=
   (D.degree b - D.degree a) / (D.rank b - D.rank a)
 
@@ -150,7 +162,7 @@ omit [IsStrictOrderedRing 𝕜] in
 theorem slope_self (a : L) : D.slope a a = 0 := by
   simp [slope_def]
 
-/-- Over an interval `a ≤ b`, the degree difference is the slope times the rank difference. -/
+/-- Over an interval $`a \le b`, the degree difference is the slope times the rank difference. -/
 theorem degree_sub_degree_eq_slope_mul (h : a ≤ b) :
     D.degree b - D.degree a = D.slope a b * (D.rank b - D.rank a) := by
   rcases h.lt_or_eq with h | rfl
@@ -165,7 +177,8 @@ theorem le_slope_iff (h : a < b) {μ : 𝕜} :
     μ ≤ D.slope a b ↔ μ * (D.rank b - D.rank a) ≤ D.degree b - D.degree a := by
   rw [slope_def, le_div_iff₀ (D.cast_rank_sub_cast_rank_pos h)]
 
-/-- Of two elements of the same rank above `a`, the one of larger degree has the larger slope. -/
+/-- Of two elements of the same rank above {lean}`a`, the one of larger degree has the larger slope.
+-/
 theorem slope_le_slope_of_rank_eq (hae : a < e) (hr : D.rank e = D.rank c)
     (hd : D.degree e ≤ D.degree c) : D.slope a e ≤ D.slope a c := by
   rw [slope_def, slope_def, ← hr]
@@ -173,8 +186,8 @@ theorem slope_le_slope_of_rank_eq (hae : a < e) (hr : D.rank e = D.rank c)
 
 /-! ### Semistability -/
 
-/-- The interval `[a, b]` is semistable if no `c ∈ (a, b]` has slope over `a` larger than the
-slope of `[a, b]`. -/
+/-- The interval $`[a, b]` is semistable if no $`c \in (a, b]` has slope over {lean}`a` larger than
+the slope of $`[a, b]`. -/
 def Semistable (a b : L) : Prop :=
   ∀ c, a < c → c ≤ b → D.slope a c ≤ D.slope a b
 
@@ -183,8 +196,8 @@ theorem semistable_iff :
     D.Semistable a b ↔ ∀ c, a < c → c ≤ b → D.slope a c ≤ D.slope a b :=
   Iff.rfl
 
-/-- In a semistable interval `[a, b]`, every `c ∈ [a, b]` has degree over `a` at most the slope of
-`[a, b]` times its rank over `a`. -/
+/-- In a semistable interval $`[a, b]`, every $`c \in [a, b]` has degree over {lean}`a` at most the
+slope of $`[a, b]` times its rank over {lean}`a`. -/
 theorem Semistable.degree_sub_le {D : RankDegree L 𝕜} (h : D.Semistable a b) (hac : a ≤ c)
     (hcb : c ≤ b) : D.degree c - D.degree a ≤ D.slope a b * (D.rank c - D.rank a) := by
   rcases hac.lt_or_eq with hac | rfl
@@ -193,17 +206,17 @@ theorem Semistable.degree_sub_le {D : RankDegree L 𝕜} (h : D.Semistable a b) 
 
 /-! ### Maximal destabilizing elements -/
 
-/-- `c` is the maximal destabilizing element of the interval `[a, b]`: it lies in `(a, b]`, has
-maximal slope over `a` among the elements of `(a, b]`, and lies above every element of `(a, b]`
-of that slope. -/
+/-- {lean}`c` is the maximal destabilizing element of the interval $`[a, b]`: it lies in $`(a, b]`,
+has maximal slope over {lean}`a` among the elements of $`(a, b]`, and lies above every element of
+$`(a, b]` of that slope. -/
 structure IsMaxDestabilizing (a b c : L) : Prop where
-  /-- The element `c` lies strictly above `a`. -/
+  /-- The element {lean}`c` lies strictly above {lean}`a`. -/
   left_lt : a < c
-  /-- The element `c` lies below `b`. -/
+  /-- The element {lean}`c` lies below {lean}`b`. -/
   le_right : c ≤ b
-  /-- The slope of `[a, c]` is maximal among the elements of `(a, b]`. -/
+  /-- The slope of $`[a, c]` is maximal among the elements of $`(a, b]`. -/
   slope_le (e : L) : a < e → e ≤ b → D.slope a e ≤ D.slope a c
-  /-- Every element of `(a, b]` of the maximal slope lies below `c`. -/
+  /-- Every element of $`(a, b]` of the maximal slope lies below {lean}`c`. -/
   le_of_slope_eq (e : L) : a < e → e ≤ b → D.slope a e = D.slope a c → e ≤ c
 
 namespace IsMaxDestabilizing
@@ -223,8 +236,8 @@ omit [IsStrictOrderedRing 𝕜] in
 theorem semistable (h : D.IsMaxDestabilizing a b c) : D.Semistable a c :=
   fun e hae hec ↦ h.slope_le e hae (hec.trans h.le_right)
 
-/-- Above the maximal destabilizing element `c` of `[a, b]`, every element of `(c, b]` has slope
-over `c` strictly less than the slope of `[a, c]`. -/
+/-- Above the maximal destabilizing element {lean}`c` of $`[a, b]`, every element of $`(c, b]` has
+slope over {lean}`c` strictly less than the slope of $`[a, c]`. -/
 theorem slope_lt (h : D.IsMaxDestabilizing a b c) (hcd : c < d) (hdb : d ≤ b) :
     D.slope c d < D.slope a c := by
   by_contra! hle
@@ -237,13 +250,13 @@ theorem slope_lt (h : D.IsMaxDestabilizing a b c) (hcd : c < d) (hdb : d ≤ b) 
 end IsMaxDestabilizing
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- An interval `[a, b]` with `a < b` is semistable exactly when `b` is its maximal destabilizing
-element. -/
+/-- An interval $`[a, b]` with $`a < b` is semistable exactly when {lean}`b` is its maximal
+destabilizing element. -/
 theorem semistable_iff_isMaxDestabilizing (hab : a < b) :
     D.Semistable a b ↔ D.IsMaxDestabilizing a b b :=
   ⟨fun h ↦ ⟨hab, le_rfl, h, fun _ _ heb _ ↦ heb⟩, IsMaxDestabilizing.semistable⟩
 
-/-- The elements of `(a, b]` of maximal slope over `a` are closed under joins. -/
+/-- The elements of $`(a, b]` of maximal slope over {lean}`a` are closed under joins. -/
 theorem slope_sup_eq (hac : a < c) (hcb : c ≤ b) (hae : a < e) (heb : e ≤ b)
     (hmax : ∀ x, a < x → x ≤ b → D.slope a x ≤ D.slope a c) (he : D.slope a e = D.slope a c) :
     D.slope a (c ⊔ e) = D.slope a c := by
@@ -264,10 +277,10 @@ theorem slope_sup_eq (hac : a < c) (hcb : c ≤ b) (hae : a < e) (heb : e ≤ b)
 
 /-! ### Attainment of the maximal degree -/
 
-/-- The degree attains its maximum on each rank level of each interval: whenever `(a, b]` has an
-element of rank `r`, some element of `(a, b]` of rank `r` has the largest degree among them. For
+/-- The degree attains its maximum on each rank level of each interval: whenever $`(a, b]` has an
+element of rank $`r`, some element of $`(a, b]` of rank $`r` has the largest degree among them. For
 the lattice of saturated subbundles of a vector bundle on a curve this holds because degrees are
-integers bounded above, see `TauCeti.RankDegree.degreeMaxAttained_of_bddAbove`. -/
+integers bounded above, see {forward}`TauCeti.RankDegree.degreeMaxAttained_of_bddAbove`. -/
 def DegreeMaxAttained : Prop :=
   ∀ a b e : L, a < e → e ≤ b → ∃ c, a < c ∧ c ≤ b ∧ D.rank c = D.rank e ∧
     ∀ e', a < e' → e' ≤ b → D.rank e' = D.rank e → D.degree e' ≤ D.degree c
@@ -303,8 +316,8 @@ namespace DegreeMaxAttained
 
 variable {D}
 
-/-- If the degree attains its maximum on each rank level, then the slope over `a` attains its
-maximum on `(a, b]`. -/
+/-- If the degree attains its maximum on each rank level, then the slope over {lean}`a` attains its
+maximum on $`(a, b]`. -/
 theorem exists_slope_max (h : D.DegreeMaxAttained) (hab : a < b) :
     ∃ c, a < c ∧ c ≤ b ∧ ∀ e, a < e → e ≤ b → D.slope a e ≤ D.slope a c := by
   -- Induct on a bound `k` for the ranks of the competitors.
@@ -337,8 +350,8 @@ theorem exists_slope_max (h : D.DegreeMaxAttained) (hab : a < b) :
       have : D.rank e ≠ k + 1 := fun hr ↦ hk ⟨e, hae, heb, hr⟩
       omega
 
-/-- If the degree attains its maximum on each rank level, then every interval `[a, b]` with
-`a < b` has a maximal destabilizing element. -/
+/-- If the degree attains its maximum on each rank level, then every interval $`[a, b]` with
+$`a < b` has a maximal destabilizing element. -/
 theorem exists_isMaxDestabilizing (h : D.DegreeMaxAttained) (hab : a < b) :
     ∃ c, D.IsMaxDestabilizing a b c := by
   classical
@@ -355,7 +368,7 @@ theorem exists_isMaxDestabilizing (h : D.DegreeMaxAttained) (hab : a < b) :
     (D.rank_le_rank (sup_le hcb heb)) ⟨c ⊔ e, hac.trans_le hce, sup_le hcb heb, hsup.trans hμ, rfl⟩
   exact le_sup_right.trans (D.eq_of_le_of_rank_le hce hrk).ge
 
-/-- The maximal destabilizing element of an interval `[a, b]` with `a < b`, when the degree
+/-- The maximal destabilizing element of an interval $`[a, b]` with $`a < b`, when the degree
 attains its maximum on each rank level. -/
 noncomputable def maxDestabilizing (h : D.DegreeMaxAttained) (hab : a < b) : L :=
   (h.exists_isMaxDestabilizing hab).choose
@@ -374,18 +387,19 @@ theorem IsMaxDestabilizing.eq_maxDestabilizing {D : RankDegree L 𝕜}
 
 /-! ### Harder–Narasimhan series -/
 
-/-- A Harder–Narasimhan series: a strictly increasing series `a₀ < a₁ < ⋯ < a_k` whose
-successive intervals `[aᵢ, aᵢ₊₁]` are semistable, with strictly decreasing slopes. -/
+/-- A Harder–Narasimhan series: a strictly increasing series $`a_0 < a_1 < \cdots < a_k` whose
+successive intervals $`[a_i, a_{i+1}]` are semistable, with strictly decreasing slopes. -/
 structure IsHNSeries (p : LTSeries L) : Prop where
   /-- Each step of the series is semistable. -/
   semistable (i : Fin p.length) : D.Semistable (p i.castSucc) (p i.succ)
   /-- The slopes of the steps strictly decrease. -/
   strictAnti_slope : StrictAnti fun i : Fin p.length ↦ D.slope (p i.castSucc) (p i.succ)
 
-/-- The basic estimate behind the Harder–Narasimhan theorem. Let `[x, y]` be semistable of slope
-`μ`, and suppose that above `y`, up to `z`, the degree over `y` is at most `μ` times the rank over
-`y`, with equality only at `y`. Then on `[x, z]` the degree over `x` is at most `μ` times the rank
-over `x`, with equality only below `y`. -/
+/-- The basic estimate behind the Harder–Narasimhan theorem. Let $`[x, y]` be semistable of slope
+$`\mu`, and suppose that above {lean}`y`, up to {lean}`z`, the degree over {lean}`y` is at most
+$`\mu` times the rank over {lean}`y`, with equality only at {lean}`y`. Then on $`[x, z]` the degree
+over {lean}`x` is at most $`\mu` times the rank over {lean}`x`, with equality only below {lean}`y`.
+-/
 private theorem degree_sub_le_of_semistable (hxy : x < y) (hs : D.Semistable x y) (hyz : y ≤ z)
     (hrest : ∀ c, y ≤ c → c ≤ z →
       D.degree c - D.degree y ≤ D.slope x y * (D.rank c - D.rank y) ∧
@@ -403,9 +417,9 @@ private theorem degree_sub_le_of_semistable (hxy : x < y) (hs : D.Semistable x y
   refine ⟨by linarith, fun heq ↦ le_sup_left.trans (h3eq ?_).le⟩
   linarith
 
-/-- Degree bound along a Harder–Narasimhan series: from the `i`-th term on, the degree over `p i`
-is at most `μ` times the rank over `p i` for any `μ` above all later slopes, with equality only
-at `p i`. -/
+/-- Degree bound along a Harder–Narasimhan series: from the {lean}`i`-th term on, the degree over
+{lean}`p i` is at most {lean}`μ` times the rank over {lean}`p i` for any {lean}`μ` above all later
+slopes, with equality only at {lean}`p i`. -/
 private theorem IsHNSeries.degree_sub_le_aux {D : RankDegree L 𝕜} {p : LTSeries L}
     (hp : D.IsHNSeries p) (i : Fin (p.length + 1)) (μ : 𝕜)
     (hμ : ∀ j : Fin p.length, i ≤ j.castSucc → D.slope (p j.castSucc) (p j.succ) < μ)
@@ -532,7 +546,8 @@ namespace DegreeMaxAttained
 variable {D}
 
 /-- Existence of Harder–Narasimhan series: if the degree attains its maximum on each rank level,
-every interval `[a, b]` with `a ≤ b` has a Harder–Narasimhan series from `a` to `b`. -/
+every interval $`[a, b]` with $`a \le b` has a Harder–Narasimhan series from {lean}`a` to {lean}`b`.
+-/
 theorem exists_isHNSeries (h : D.DegreeMaxAttained) (hab : a ≤ b) :
     ∃ p : LTSeries L, p.head = a ∧ p.last = b ∧ D.IsHNSeries p := by
   classical
@@ -582,14 +597,15 @@ theorem exists_isHNSeries (h : D.DegreeMaxAttained) (hab : a ≤ b) :
       (Nat.le_sub_one_of_lt (j.isLt : (j : ℕ) < n)) hij
 
 /-- The Harder–Narasimhan theorem: if the degree attains its maximum on each rank level, every
-interval `[a, b]` with `a ≤ b` has a unique Harder–Narasimhan series from `a` to `b`. -/
+interval $`[a, b]` with $`a \le b` has a unique Harder–Narasimhan series from {lean}`a` to
+{lean}`b`. -/
 theorem existsUnique_isHNSeries (h : D.DegreeMaxAttained) (hab : a ≤ b) :
     ∃! p : LTSeries L, p.head = a ∧ p.last = b ∧ D.IsHNSeries p := by
   obtain ⟨p, hpa, hpb, hp⟩ := h.exists_isHNSeries hab
   exact ⟨p, ⟨hpa, hpb, hp⟩, fun q ⟨hqa, hqb, hq⟩ ↦ hq.eq hp (hqa.trans hpa.symm)
     (hqb.trans hpb.symm)⟩
 
-/-- The Harder–Narasimhan series of an interval `[a, b]` with `a ≤ b`, when the degree attains
+/-- The Harder–Narasimhan series of an interval $`[a, b]` with $`a \le b`, when the degree attains
 its maximum on each rank level. -/
 noncomputable def hnSeries (h : D.DegreeMaxAttained) (hab : a ≤ b) : LTSeries L :=
   (h.exists_isHNSeries hab).choose
@@ -606,13 +622,13 @@ theorem isHNSeries_hnSeries (h : D.DegreeMaxAttained) (hab : a ≤ b) :
     D.IsHNSeries (h.hnSeries hab) :=
   (h.exists_isHNSeries hab).choose_spec.2.2
 
-/-- The Harder–Narasimhan series of an interval `[a, b]` with `a < b` has positive length. -/
+/-- The Harder–Narasimhan series of an interval $`[a, b]` with $`a < b` has positive length. -/
 theorem length_hnSeries_ne_zero (h : D.DegreeMaxAttained) (hab : a < b) :
     (h.hnSeries hab.le).length ≠ 0 :=
   RelSeries.length_ne_zero_of_nontrivial
     ⟨_, RelSeries.head_mem _, _, RelSeries.last_mem _, by simpa using hab.ne⟩
 
-/-- The first step of the Harder–Narasimhan series of an interval `[a, b]` with `a < b` is its
+/-- The first step of the Harder–Narasimhan series of an interval $`[a, b]` with $`a < b` is its
 maximal destabilizing element. -/
 theorem hnSeries_one (h : D.DegreeMaxAttained) (hab : a < b) :
     h.hnSeries hab.le 1 = h.maxDestabilizing hab := by
@@ -632,10 +648,10 @@ section LinearOrder
 
 variable {L 𝕜 : Type*} [LinearOrder L] [AddCommGroup 𝕜] [PartialOrder 𝕜]
 
-/-- On a linearly ordered set every degree is supermodular, since the join and meet of two
-elements are the two elements themselves; so a strictly monotone rank and an arbitrary degree form
-a rank and degree. On `Fin (n + 1)` with the rank `Fin.val`, this encodes a finite sequence of
-points `(k, degree k)` in the plane. -/
+/-- On a linearly ordered set every degree is supermodular, since the join and meet of two elements
+are the two elements themselves; so a strictly monotone rank and an arbitrary degree form a rank and
+degree. On {forward_lean}`Fin (n + 1)` with the rank {name}`Fin.val`, this encodes a finite sequence
+of points $`(k, \operatorname{degree}(k))` in the plane. -/
 def ofLinearOrder (rank : L → ℕ) (hrank : StrictMono rank) (degree : L → 𝕜) :
     RankDegree L 𝕜 where
   rank := rank

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Order.Filter.Germ.Basic
 
+set_option doc.verso true
+
 /-!
 # Ring homomorphisms on germs
 
@@ -53,8 +55,8 @@ theorem mapGerm_injective (f : R →+* S) (l : Filter α) (hf : Function.Injecti
   simp only [mapGerm_coe, Filter.Germ.coe_eq]
   exact fun h ↦ h.mono fun _ hx ↦ hf hx
 
-/-- A ring homomorphism `φ : R →+* S` induces an algebra homomorphism between germs whenever it
-is compatible with algebra structures over a common commutative semiring `A`. -/
+/-- A ring homomorphism {lean}`φ : R →+* S` induces an algebra homomorphism between germs whenever
+it is compatible with algebra structures over a common commutative semiring {lean}`A`. -/
 def mapGermAlgHom (φ : R →+* S) (l : Filter α) {A : Type*} [CommSemiring A]
     [Algebra A (Filter.Germ l R)] [Algebra A (Filter.Germ l S)]
     (h : ∀ a : A, φ.mapGerm l (algebraMap A (Filter.Germ l R) a) =

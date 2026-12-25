@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.BrownianMotion.QuadraticVariation.Basic
 public import TauCeti.Probability.Process.EndpointQuadraticVariation
 
+set_option doc.verso true
+
 /-!
 # Endpoint independence for weighted Brownian quadratic sums
 
@@ -26,7 +28,7 @@ is required of the weight, not of the integrator.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 

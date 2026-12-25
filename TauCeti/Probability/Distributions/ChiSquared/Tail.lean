@@ -10,65 +10,74 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chi-squared tail bounds
 
-For `Z` of law `chiSquaredMeasure k` and `t ≥ 0`,
+For $`Z` of law {forward_lean (ns := TauCeti.Probability)}`chiSquaredMeasure k` and $`t \ge 0`,
 
-* `P(Z - k ≥ 2√(kt) + 2t) ≤ e^{-t}` (`TauCeti.Probability.chiSquared_tail_upper`);
-* `P(k - Z > 2√(kt)) ≤ e^{-t}` (`TauCeti.Probability.chiSquared_tail_lower`).
+* $`P(Z - k \ge 2\sqrt{kt} + 2t) \le e^{-t}` ({forward}`TauCeti.Probability.chiSquared_tail_upper`);
+* $`P(k - Z > 2\sqrt{kt}) \le e^{-t}` ({forward}`TauCeti.Probability.chiSquared_tail_lower`).
 
 These are the sub-gamma tail bounds of Boucheron, Lugosi and Massart, *Concentration
-Inequalities*, §2.4, pp. 28–29, and Example 2.7, p. 33: `χ²ₖ` is sub-gamma on the right with
-variance factor `2k` and scale `2`, and on the left with variance factor `2k` and scale `0`.
+Inequalities*, §2.4, pp. 28–29, and Example 2.7, p. 33: $`\chi^2_k` is sub-gamma on the right with
+variance factor $`2k` and scale $`2`, and on the left with variance factor $`2k` and scale $`0`.
 
-Together they control the deviation of a chi-squared variable from its mean `k`: with
-probability at least `1 - 2e^{-t}`, `|Z - k| ≤ 2√(kt) + 2t`. So the fluctuations are of order
-`√k`, Gaussian-like for `t ≲ k` and exponential for larger `t`. They are the basic input for
-the norm concentration of Gaussian vectors, `‖g‖² ~ χ²ₙ` for `g` standard Gaussian in `ℝⁿ`.
+Together they control the deviation of a chi-squared variable from its mean $`k`: with probability
+at least $`1 - 2e^{-t}`, $`|Z - k| \le 2\sqrt{kt} + 2t`. So the fluctuations are of order
+$`\sqrt{k}`, Gaussian-like for $`t \lesssim k` and exponential for larger $`t`. They are the basic
+input for the norm concentration of Gaussian vectors, $`\|g\|^2 \sim \chi^2_n` for $`g` standard
+Gaussian in $`\mathbb{R}^n`.
 
-Both bounds are stated for every real `k` and `t`: for `k < 0` the measure `chiSquaredMeasure k`
-is zero, and for `t < 0` the right-hand side `e^{-t}` exceeds `1`.
-The lower event is strict: for `k = 0` the law is the Dirac mass at `0`, and the non-strict
-event `{Z ≤ 0}` would have probability `1`.
+Both bounds are stated for every real $`k` and $`t`: for $`k < 0` the measure
+{forward_lean (ns := TauCeti.Probability)}`chiSquaredMeasure k` is zero, and for $`t < 0` the
+right-hand side $`e^{-t}` exceeds $`1`. The lower event is strict: for $`k = 0` the law is the Dirac
+mass at $`0`, and the non-strict event $`\{Z \le 0\}` would have probability $`1`.
 
-The file also proves the optimised Chernoff bounds in rate-function form: for `β ≥ 1`,
+The file also proves the optimised Chernoff bounds in rate-function form: for $`\beta \ge 1`,
 
-* `P(Z ≥ βk) ≤ exp(-k(β - 1 - log β)/2)` (`TauCeti.Probability.chiSquared_tail_upper_rate`),
+* $`P(Z \ge \beta k) \le \exp(-k(\beta - 1 - \log \beta)/2)`
+  ({forward}`TauCeti.Probability.chiSquared_tail_upper_rate`),
 
-and for `β ≤ 1`,
+and for $`\beta \le 1`,
 
-* `P(Z ≤ βk) ≤ exp(-k(β - 1 - log β)/2)` (`TauCeti.Probability.chiSquared_tail_lower_rate`).
+* $`P(Z \le \beta k) \le \exp(-k(\beta - 1 - \log \beta)/2)`
+  ({forward}`TauCeti.Probability.chiSquared_tail_lower_rate`).
 
-The exponent `(β - 1 - log β)/2` is the Cramér rate function of `χ²₁` at `β`, attained by the
-Chernoff bound at `s = (1 - 1/β)/2`. These are the bounds behind the Johnson–Lindenstrauss lemma
-in the proof of Dasgupta and Gupta, Lemma 2.2, where they are optimised in the same way. For
-`β ≤ 0` and `k > 0` the lower event is null; there the right-hand side involves Mathlib's
-conventions for `log`, and the bound carries no information.
+The exponent $`(\beta - 1 - \log \beta)/2` is the Cramér rate function of $`\chi^2_1` at $`\beta`,
+attained by the Chernoff bound at $`s = (1 - 1/\beta)/2`. These are the bounds behind the
+Johnson–Lindenstrauss lemma in the proof of Dasgupta and Gupta, Lemma 2.2, where they are optimised
+in the same way. For $`\beta \le 0` and $`k > 0` the lower event is null; there the right-hand side
+involves Mathlib's conventions for $`\log`, and the bound carries no information.
 
-With the Johnson–Lindenstrauss exponent `g(ε) = ε² / 2 - ε³ / 3`, these give, for every `ε ≥ 0`,
+With the Johnson–Lindenstrauss exponent $`g(\varepsilon) = \varepsilon^2 / 2 - \varepsilon^3 / 3`,
+these give, for every $`\varepsilon \ge 0`,
 
-* `P(Z ≥ (1 + ε) k) ≤ exp (-k g(ε) / 2)` (`TauCeti.Probability.chiSquared_tail_upper_jl`);
-* `P(Z < (1 - ε) k) ≤ exp (-k g(ε) / 2)` (`TauCeti.Probability.chiSquared_tail_lower_jl`),
+* $`P(Z \ge (1 + \varepsilon) k) \le \exp (-k g(\varepsilon) / 2)`
+  ({forward}`TauCeti.Probability.chiSquared_tail_upper_jl`);
+* $`P(Z < (1 - \varepsilon) k) \le \exp (-k g(\varepsilon) / 2)`
+  ({forward}`TauCeti.Probability.chiSquared_tail_lower_jl`),
 
-by the estimates `ε - log (1 + ε) ≥ g(ε)` and `-ε - log (1 - ε) ≥ ε² / 2`.
+by the estimates $`\varepsilon - \log (1 + \varepsilon) \ge g(\varepsilon)` and
+$`-\varepsilon - \log (1 - \varepsilon) \ge \varepsilon^2 / 2`.
 
-The four bounds hold for every variable `X` whose moment-generating function is at most
-`(1 - 2tτ) ^ (-(k / 2))`, that of `τ` times a chi-squared variable with `k` degrees of freedom,
-for every `t ≥ 0` with `2tτ < 1` (upper tails) or every `t ≤ 0` (lower tails), with the
-thresholds scaled by `τ > 0`
-(`TauCeti.Probability.measureReal_ge_le_exp_of_mgf_le`,
-`TauCeti.Probability.measureReal_le_le_exp_of_mgf_le`,
-`TauCeti.Probability.measureReal_one_add_mul_ge_le_exp_of_mgf_le` and, for `X ≥ 0` almost
-everywhere, `TauCeti.Probability.measureReal_lt_one_sub_mul_le_exp_of_mgf_le`). The chi-squared
-bounds are the case `τ = 1`.
+The four bounds hold for every variable $`X` whose moment-generating function is at most
+$`(1 - 2t\tau)^{-k/2}`, that of $`\tau` times a chi-squared variable with $`k` degrees of freedom,
+for every $`t \ge 0` with $`2t\tau < 1` (upper tails) or every $`t \le 0` (lower tails), with the
+thresholds scaled by $`\tau > 0` ({forward}`TauCeti.Probability.measureReal_ge_le_exp_of_mgf_le`,
+{forward}`TauCeti.Probability.measureReal_le_le_exp_of_mgf_le`,
+{forward}`TauCeti.Probability.measureReal_one_add_mul_ge_le_exp_of_mgf_le` and, for $`X \ge 0`
+almost everywhere, {forward}`TauCeti.Probability.measureReal_lt_one_sub_mul_le_exp_of_mgf_le`). The
+chi-squared bounds are the case $`\tau = 1`.
 
-The four bounds also need an integrable exponential moment `exp (t X)` for the same `t`.
+The four bounds also need an integrable exponential moment $`\exp(t(X))` for the same $`t`.
 
 ## References
 
-* S. Dasgupta and A. Gupta, *An elementary proof of a theorem of Johnson and Lindenstrauss*,
+* S. Dasgupta and A. Gupta, _An elementary proof of a theorem of Johnson and Lindenstrauss_,
   Random Structures and Algorithms 22 (2003), 60–65, Lemma 2.2.
 -/
 
@@ -80,8 +89,9 @@ open MeasureTheory ProbabilityTheory Real Set
 
 namespace TauCeti.Probability
 
-/-- The upper chi-squared tail: for `Z` of law `χ²ₖ`, `P(Z ≥ k + 2√(kt) + 2t) ≤ e^{-t}`
-(Boucheron–Lugosi–Massart, §2.4 and Example 2.7). The bound is trivial for `k < 0` or `t < 0`. -/
+/-- The upper chi-squared tail: for $`Z` of law $`\chi^2_k`,
+$`P(Z \ge k + 2\sqrt{kt} + 2t) \le e^{-t}` (Boucheron–Lugosi–Massart, §2.4 and Example 2.7). The
+bound is trivial for $`k < 0` or $`t < 0`. -/
 theorem chiSquared_tail_upper (k t : ℝ) :
     (chiSquaredMeasure k).real {z | k + 2 * √(k * t) + 2 * t ≤ z} ≤ exp (-t) := by
   rcases lt_or_ge k 0 with hk | hk0
@@ -134,9 +144,10 @@ theorem chiSquared_tail_upper (k t : ℝ) :
     ring
   nlinarith [mul_le_mul_of_nonneg_left hlog (by positivity : (0 : ℝ) ≤ q ^ 2 / 2)]
 
-/-- The lower chi-squared tail: for `Z` of law `χ²ₖ`, `P(Z < k - 2√(kt)) ≤ e^{-t}`. The event is
-strict, so that `k = 0` (`chiSquaredMeasure 0 = dirac 0`) is covered; the bound is trivial for
-`k < 0` or `t < 0`. -/
+/-- The lower chi-squared tail: for $`Z` of law $`\chi^2_k`, $`P(Z < k - 2\sqrt{kt}) \le e^{-t}`.
+The event is strict, so that $`k = 0`
+($`\operatorname{chiSquaredMeasure}(0) = \operatorname{dirac}(0)`) is covered; the bound is trivial
+for $`k < 0` or $`t < 0`. -/
 theorem chiSquared_tail_lower (k t : ℝ) :
     (chiSquaredMeasure k).real {z | z < k - 2 * √(k * t)} ≤ exp (-t) := by
   rcases lt_or_ge k 0 with hk | hk0
@@ -188,9 +199,10 @@ section MgfLe
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ} {k τ : ℝ}
 
-/-- The value of the Chernoff bound at the rate `(1 - β⁻¹) / (2τ)` and the threshold `βkτ` for
-the moment-generating function `(1 - 2tτ) ^ (-(k / 2))` of `τ` times a chi-squared variable with
-`k` degrees of freedom: it is `exp (-k (β - 1 - log β) / 2)`. -/
+/-- The value of the Chernoff bound at the rate $`(1 - \beta^{-1}) / (2\tau)` and the threshold
+$`\beta k \tau` for the moment-generating function $`(1 - 2t\tau)^{-k/2}` of {lean}`τ` times a
+chi-squared variable with {lean}`k` degrees of freedom: it is
+$`\exp(-k(\beta - 1 - \log \beta) / 2)`. -/
 private theorem exp_mul_rpow_chernoff {β : ℝ} (hτ : 0 < τ) (hβ : 0 < β) :
     exp (-((1 - β⁻¹) / 2 / τ) * (β * k * τ)) * (1 - 2 * ((1 - β⁻¹) / 2 / τ) * τ) ^ (-(k / 2)) =
       exp (-(k * (β - 1 - log β) / 2)) := by
@@ -202,12 +214,13 @@ private theorem exp_mul_rpow_chernoff {β : ℝ} (hτ : 0 < τ) (hβ : 0 < β) :
   field_simp
   ring
 
-/-- The upper tail in rate-function form of a variable `X` whose moment-generating function is at
-most `(1 - 2tτ) ^ (-(k / 2))`, the moment-generating function of `τ` times a chi-squared variable
-with `k` degrees of freedom, for every `t ≥ 0` with `2tτ < 1`: for `β ≥ 1`,
-`P(X ≥ βkτ) ≤ exp (-k (β - 1 - log β) / 2)`.
+/-- The upper tail in rate-function form of a variable {lean}`X` whose moment-generating function is
+at most $`(1 - 2t\tau)^{-k/2}`, the moment-generating function of {lean}`τ` times a chi-squared
+variable with {lean}`k` degrees of freedom, for every $`t \ge 0` with $`2t\tau < 1`: for
+$`\beta \ge 1`, $`P(X \ge \beta k \tau) \le \exp(-k(\beta - 1 - \log \beta) / 2)`.
 
-`X` must also have an integrable exponential moment `exp (t X)` for every `t ≥ 0` with `2tτ < 1`. -/
+{lean}`X` must also have an integrable exponential moment $`\exp(t(X))` for every $`t \ge 0` with
+$`2t\tau < 1`. -/
 theorem measureReal_ge_le_exp_of_mgf_le (hτ : 0 < τ)
     (hint : ∀ t, 0 ≤ t → 2 * t * τ < 1 → t ∈ integrableExpSet X μ)
     (hmgf : ∀ t, 0 ≤ t → 2 * t * τ < 1 → mgf X μ t ≤ (1 - 2 * t * τ) ^ (-(k / 2))) {β : ℝ}
@@ -224,12 +237,12 @@ theorem measureReal_ge_le_exp_of_mgf_le (hτ : 0 < τ)
   rw [← exp_mul_rpow_chernoff hτ hβ0]
   exact mul_le_mul_of_nonneg_left (hmgf _ hs ht) (exp_pos _).le
 
-/-- The lower tail in rate-function form of a variable `X` whose moment-generating function is at
-most `(1 - 2tτ) ^ (-(k / 2))`, the moment-generating function of `τ` times a chi-squared variable
-with `k` degrees of freedom, for every `t ≤ 0`: for `0 < β ≤ 1`,
-`P(X ≤ βkτ) ≤ exp (-k (β - 1 - log β) / 2)`.
+/-- The lower tail in rate-function form of a variable {lean}`X` whose moment-generating function is
+at most $`(1 - 2t\tau)^{-k/2}`, the moment-generating function of {lean}`τ` times a chi-squared
+variable with {lean}`k` degrees of freedom, for every $`t \le 0`: for $`0 < \beta \le 1`,
+$`P(X \le \beta k \tau) \le \exp(-k(\beta - 1 - \log \beta) / 2)`.
 
-`X` must also have an integrable exponential moment `exp (t X)` for every `t ≤ 0`. -/
+{lean}`X` must also have an integrable exponential moment $`\exp(t(X))` for every $`t \le 0`. -/
 theorem measureReal_le_le_exp_of_mgf_le (hτ : 0 < τ)
     (hint : ∀ t, t ≤ 0 → t ∈ integrableExpSet X μ)
     (hmgf : ∀ t, t ≤ 0 → mgf X μ t ≤ (1 - 2 * t * τ) ^ (-(k / 2))) {β : ℝ}
@@ -242,11 +255,13 @@ theorem measureReal_le_le_exp_of_mgf_le (hτ : 0 < τ)
   rw [← exp_mul_rpow_chernoff hτ hβ0]
   exact mul_le_mul_of_nonneg_left (hmgf _ hs) (exp_pos _).le
 
-/-- The upper tail with the Johnson-Lindenstrauss exponent of a variable `X` whose
-moment-generating function is at most `(1 - 2tτ) ^ (-(k / 2))` for every `t ≥ 0` with `2tτ < 1`:
-for `k ≥ 0` and `ε ≥ 0`, `P(X ≥ (1 + ε) k τ) ≤ exp (-k (ε² / 2 - ε³ / 3) / 2)`.
+/-- The upper tail with the Johnson-Lindenstrauss exponent of a variable {lean}`X` whose
+moment-generating function is at most $`(1 - 2t\tau)^{-k/2}` for every $`t \ge 0` with
+$`2t\tau < 1`: for $`k \ge 0` and $`\varepsilon \ge 0`,
+$`P(X \ge (1 + \varepsilon) k \tau) \le \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`.
 
-`X` must also have an integrable exponential moment `exp (t X)` for every `t ≥ 0` with `2tτ < 1`. -/
+{lean}`X` must also have an integrable exponential moment $`\exp(t(X))` for every $`t \ge 0` with
+$`2t\tau < 1`. -/
 theorem measureReal_one_add_mul_ge_le_exp_of_mgf_le (hk : 0 ≤ k) (hτ : 0 < τ)
     (hint : ∀ t, 0 ≤ t → 2 * t * τ < 1 → t ∈ integrableExpSet X μ)
     (hmgf : ∀ t, 0 ≤ t → 2 * t * τ < 1 → mgf X μ t ≤ (1 - 2 * t * τ) ^ (-(k / 2))) {ε : ℝ}
@@ -259,12 +274,13 @@ theorem measureReal_one_add_mul_ge_le_exp_of_mgf_le (hk : 0 ≤ k) (hτ : 0 < τ
     mul_le_mul_of_nonneg_left (by linarith) hk
   linarith
 
-/-- The lower tail with the Johnson-Lindenstrauss exponent of a nonnegative variable `X` whose
-moment-generating function is at most `(1 - 2tτ) ^ (-(k / 2))` for every `t ≤ 0`:
-for `k ≥ 0` and `ε ≥ 0`, `P(X < (1 - ε) k τ) ≤ exp (-k (ε² / 2 - ε³ / 3) / 2)`. For `ε ≥ 1` the
-event is null.
+/-- The lower tail with the Johnson-Lindenstrauss exponent of a nonnegative variable {lean}`X` whose
+moment-generating function is at most $`(1 - 2t\tau)^{-k/2}` for every $`t \le 0`: for $`k \ge 0`
+and $`\varepsilon \ge 0`,
+$`P(X < (1 - \varepsilon) k \tau) \le \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. For
+$`\varepsilon \ge 1` the event is null.
 
-`X` must also have an integrable exponential moment `exp (t X)` for every `t ≤ 0`. -/
+{lean}`X` must also have an integrable exponential moment $`\exp(t(X))` for every $`t \le 0`. -/
 theorem measureReal_lt_one_sub_mul_le_exp_of_mgf_le (hk : 0 ≤ k) (hτ : 0 < τ)
     (hint : ∀ t, t ≤ 0 → t ∈ integrableExpSet X μ)
     (hmgf : ∀ t, t ≤ 0 → mgf X μ t ≤ (1 - 2 * t * τ) ^ (-(k / 2)))
@@ -293,7 +309,8 @@ end MgfLe
 
 /-! ### Chi-squared tails in rate-function form -/
 
-/-- For `k ≥ 0` and `2t < 1`, the exponential moment of order `t` of `χ²ₖ` is finite. -/
+/-- For $`k \ge 0` and $`2t < 1`, the exponential moment of order {lean}`t` of $`\chi^2_k` is
+finite. -/
 private theorem mem_integrableExpSet_id_chiSquaredMeasure {k t : ℝ} (hk : 0 ≤ k)
     (ht : 2 * t * 1 < 1) : t ∈ integrableExpSet id (chiSquaredMeasure k) := by
   rcases hk.eq_or_lt with rfl | hk
@@ -301,15 +318,15 @@ private theorem mem_integrableExpSet_id_chiSquaredMeasure {k t : ℝ} (hk : 0 �
   · rw [integrableExpSet_id_chiSquaredMeasure hk]
     exact Set.mem_Iio.2 (by linarith)
 
-/-- For `k ≥ 0` and `2t < 1`, the moment-generating function of `χ²ₖ` at `t` is
-`(1 - 2t) ^ (-(k / 2))`, written with the scale `τ = 1`. -/
+/-- For $`k \ge 0` and $`2t < 1`, the moment-generating function of $`\chi^2_k` at {lean}`t` is
+$`(1 - 2t)^{-(k / 2)}`, written with the scale $`\tau = 1`. -/
 private theorem mgf_id_chiSquaredMeasure_le {k t : ℝ} (hk : 0 ≤ k) (ht : 2 * t * 1 < 1) :
     mgf id (chiSquaredMeasure k) t ≤ (1 - 2 * t * 1) ^ (-(k / 2)) :=
   (mgf_id_chiSquaredMeasure hk (by linarith)).le.trans_eq (by rw [mul_one])
 
-/-- The upper chi-squared tail in rate-function form: for `Z` of law `χ²ₖ` and `β ≥ 1`,
-`P(Z ≥ βk) ≤ exp(-k(β - 1 - log β)/2)` (Dasgupta–Gupta, Lemma 2.2). The bound holds for every
-real `k`, trivially for `k ≤ 0`. -/
+/-- The upper chi-squared tail in rate-function form: for $`Z` of law $`\chi^2_k` and
+$`\beta \ge 1`, $`P(Z \ge \beta k) \le \exp(-k(\beta - 1 - \log \beta)/2)` (Dasgupta–Gupta, Lemma
+2.2). The bound holds for every real {lean}`k`, trivially for $`k \le 0`. -/
 theorem chiSquared_tail_upper_rate {k β : ℝ} (hβ : 1 ≤ β) :
     (chiSquaredMeasure k).real {z | β * k ≤ z} ≤ exp (-(k * (β - 1 - log β) / 2)) := by
   rcases lt_or_ge k 0 with hk | hk0
@@ -319,10 +336,11 @@ theorem chiSquared_tail_upper_rate {k β : ℝ} (hβ : 1 ≤ β) :
     (fun _ _ ↦ mem_integrableExpSet_id_chiSquaredMeasure hk0)
     (fun _ _ ↦ mgf_id_chiSquaredMeasure_le hk0) hβ
 
-/-- The lower chi-squared tail in rate-function form: for `Z` of law `χ²ₖ` and `β ≤ 1`,
-`P(Z ≤ βk) ≤ exp(-k(β - 1 - log β)/2)` (Dasgupta–Gupta, Lemma 2.2). The bound holds for every
-real `k`, trivially for `k ≤ 0`. For `β ≤ 0` and `k > 0` the event is null, since `Z > 0` almost
-surely; there the right-hand side uses Mathlib's conventions `log 0 = 0` and `log β = log |β|`. -/
+/-- The lower chi-squared tail in rate-function form: for $`Z` of law $`\chi^2_k` and
+$`\beta \le 1`, $`P(Z \le \beta k) \le \exp(-k(\beta - 1 - \log \beta)/2)` (Dasgupta–Gupta, Lemma
+2.2). The bound holds for every real {lean}`k`, trivially for $`k \le 0`. For $`\beta \le 0` and
+$`k > 0` the event is null, since $`Z > 0` almost surely; there the right-hand side uses Mathlib's
+conventions {lean}`log 0 = 0` and {lean}`log β = log |β|`. -/
 theorem chiSquared_tail_lower_rate {k β : ℝ} (hβ : β ≤ 1) :
     (chiSquaredMeasure k).real {z | z ≤ β * k} ≤ exp (-(k * (β - 1 - log β) / 2)) := by
   rcases lt_or_ge k 0 with hk | hk0
@@ -343,9 +361,10 @@ theorem chiSquared_tail_lower_rate {k β : ℝ} (hβ : β ≤ 1) :
     (fun _ ht ↦ mem_integrableExpSet_id_chiSquaredMeasure hk0 (by linarith))
     (fun _ ht ↦ mgf_id_chiSquaredMeasure_le hk0 (by linarith)) hβ0 hβ
 
-/-- The upper chi-squared tail with the Johnson–Lindenstrauss exponent: for `Z` of law `χ²ₖ` and
-`ε ≥ 0`, `P(Z ≥ (1 + ε) k) ≤ exp (-k (ε² / 2 - ε³ / 3) / 2)`. The bound holds for every real `k`,
-trivially for `k < 0`. -/
+/-- The upper chi-squared tail with the Johnson–Lindenstrauss exponent: for $`Z` of law $`\chi^2_k`
+and $`\varepsilon \ge 0`,
+$`P(Z \ge (1 + \varepsilon) k) \le \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. The bound
+holds for every real {lean}`k`, trivially for $`k < 0`. -/
 theorem chiSquared_tail_upper_jl {k ε : ℝ} (hε : 0 ≤ ε) :
     (chiSquaredMeasure k).real {z | (1 + ε) * k ≤ z} ≤
       exp (-k * (ε ^ 2 / 2 - ε ^ 3 / 3) / 2) := by
@@ -356,9 +375,11 @@ theorem chiSquared_tail_upper_jl {k ε : ℝ} (hε : 0 ≤ ε) :
     (fun _ _ ↦ mem_integrableExpSet_id_chiSquaredMeasure hk)
     (fun _ _ ↦ mgf_id_chiSquaredMeasure_le hk) hε
 
-/-- The lower chi-squared tail with the Johnson–Lindenstrauss exponent: for `Z` of law `χ²ₖ` and
-`ε ≥ 0`, `P(Z < (1 - ε) k) ≤ exp (-k (ε² / 2 - ε³ / 3) / 2)`. The bound holds for every real `k`,
-trivially for `k < 0`; for `ε ≥ 1` the event is null, since `Z ≥ 0` almost surely. -/
+/-- The lower chi-squared tail with the Johnson–Lindenstrauss exponent: for $`Z` of law $`\chi^2_k`
+and $`\varepsilon \ge 0`,
+$`P(Z < (1 - \varepsilon) k) \le \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. The bound
+holds for every real {lean}`k`, trivially for $`k < 0`; for $`\varepsilon \ge 1` the event is null,
+since $`Z \ge 0` almost surely. -/
 theorem chiSquared_tail_lower_jl {k ε : ℝ} (hε : 0 ≤ ε) :
     (chiSquaredMeasure k).real {z | z < (1 - ε) * k} ≤
       exp (-k * (ε ^ 2 / 2 - ε ^ 3 / 3) / 2) := by

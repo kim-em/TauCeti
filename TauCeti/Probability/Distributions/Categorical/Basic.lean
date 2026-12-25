@@ -14,50 +14,57 @@ import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Probability.Distributions.Multinomial.Transforms
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical distributions
 
-A probability vector `p : Convexity.StdSimplex ℝ≥0 ι` determines the categorical law on
-`ι` by assigning mass `p.weights i` to each category `i`.  This file gives the measure-level
-definition, its singleton masses and finite-sum integration formula, and measurability in the
-probability vector.
+A probability vector $`p` in {name}`Convexity.StdSimplex` over $`\mathbb{R}_{\ge 0}` on $`\iota`
+determines the categorical law on $`\iota` by assigning mass the weight
+{name}`Convexity.StdSimplex.weights` of $`p` at $`i` to each category $`i`. This file gives the
+measure-level definition, its singleton masses and finite-sum integration formula, and measurability
+in the probability vector.
 
 With the coordinate topology on the finite simplex, the categorical law is weakly continuous
 on the full simplex, including zero weights.
 
-Categorical laws are functorial in the category type: mapping categories along `f : ι → κ`
-adds the weights over the fibres of `f`, exactly as `Convexity.StdSimplex.map` does.  Encoding a
-category `i` by the one-hot count vector `Pi.single i 1` identifies the categorical law with the
-one-trial multinomial law.  These facts make categorical measures usable as finite mixing laws and
-connect them to the existing multinomial API.
+Categorical laws are functorial in the category type: mapping categories along
+$`f : \iota \to \kappa` adds the weights over the fibres of $`f`, exactly as
+{name}`Convexity.StdSimplex.map` does. Encoding a category $`i` by the one-hot count vector
+{name}`Pi.single` at $`i` with value $`1` identifies the categorical law with the one-trial
+multinomial law. These facts make categorical measures usable as finite mixing laws and connect them
+to the existing multinomial API.
 
 For labels in a measurable space, measurable-set masses sum the weights over the corresponding
 fibres, including repeated labels. With measurable singletons, the positive-weight labels form a
 finite carrying set, each of whose points has nonzero mass. For real labels, the cdf gives the
 corresponding cumulative sum. Quantile formulas and endpoint limits are in
-`TauCeti.Probability.Distributions.Categorical.Quantile`.
+{module -checked}`TauCeti.Probability.Distributions.Categorical.Quantile`.
 
 ## Main results
 
-* `TauCeti.Probability.categoricalMeasure` is the weighted sum of Dirac measures;
-* `TauCeti.Probability.categoricalMeasure_singleton` gives its masses;
-* `TauCeti.Probability.integral_categoricalMeasure` evaluates integrals as finite weighted sums;
-* `Convexity.StdSimplex.integrable_map_categoricalMeasure` and
-  `Convexity.StdSimplex.integral_map_categoricalMeasure` give integrability and integration for
-  labelled categorical laws;
-* `TauCeti.Probability.measurable_categoricalMeasure` proves parameter measurability;
-* `TauCeti.Probability.continuous_categoricalMeasure` proves weak continuity on the full simplex,
-  including zero weights;
-* `TauCeti.Probability.map_categoricalMeasure` aggregates categories;
-* `TauCeti.Probability.map_piSingle_categoricalMeasure` identifies one-hot encoding with a
+* {forward}`TauCeti.Probability.categoricalMeasure` is the weighted sum of Dirac measures;
+* {forward}`TauCeti.Probability.categoricalMeasure_singleton` gives its masses;
+* {forward}`TauCeti.Probability.integral_categoricalMeasure` evaluates integrals as finite weighted
+  sums;
+* {forward}`Convexity.StdSimplex.integrable_map_categoricalMeasure` and
+  {forward}`Convexity.StdSimplex.integral_map_categoricalMeasure` give integrability and integration
+  for labelled categorical laws;
+* {forward}`TauCeti.Probability.measurable_categoricalMeasure` proves parameter measurability;
+* {forward}`TauCeti.Probability.continuous_categoricalMeasure` proves weak continuity on the full
+  simplex, including zero weights;
+* {forward}`TauCeti.Probability.map_categoricalMeasure` aggregates categories;
+* {forward}`TauCeti.Probability.map_piSingle_categoricalMeasure` identifies one-hot encoding with a
   one-trial multinomial law;
-* `Convexity.StdSimplex.cdf_map_categoricalMeasure` gives cumulative label weights;
-* `Convexity.StdSimplex.ae_mem_image_support_map_categoricalMeasure` gives a finite carrying set.
+* {forward}`Convexity.StdSimplex.cdf_map_categoricalMeasure` gives cumulative label weights;
+* {forward}`Convexity.StdSimplex.ae_mem_image_support_map_categoricalMeasure` gives a finite
+  carrying set.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -76,8 +83,8 @@ section Basic
 
 variable [Fintype I] [MeasurableSpace I]
 
-/-- The categorical law with probability vector `p` is the corresponding finite weighted sum of
-Dirac measures. -/
+/-- The categorical law with probability vector {lean}`p` is the corresponding finite weighted sum
+of Dirac measures. -/
 def categoricalMeasure (p : StdSimplex NNReal I) : Measure I :=
   ∑ i, (p.weights i : ENNReal) • Measure.dirac i
 
@@ -209,8 +216,8 @@ section Multinomial
 
 variable [Fintype I] [DecidableEq I] [MeasurableSpace I] [MeasurableSingletonClass I]
 
-/-- Encoding a categorical outcome as the one-hot vector `Pi.single i 1` gives the multinomial
-law with one trial. -/
+/-- Encoding a categorical outcome as the one-hot vector {name}`Pi.single` at $`i` with value $`1`
+gives the multinomial law with one trial. -/
 @[simp]
 theorem map_piSingle_categoricalMeasure (p : StdSimplex NNReal I) :
     (categoricalMeasure p).map (fun i ↦ Pi.single i 1) = multinomialMeasure 1 p := by

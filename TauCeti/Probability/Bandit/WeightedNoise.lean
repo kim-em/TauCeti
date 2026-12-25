@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Bandit.Policy
 public import Mathlib.Probability.Moments.SubGaussian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictably weighted bandit rewards
@@ -15,14 +18,15 @@ A policy may change arms in response to past rewards. To control the noise in a 
 selected this way, we allow a different weight for each candidate arm, chosen from the
 history strictly before the current round.
 
-* `lintegral_exp_weightedNoise_sub_le_one` bounds the expectation of the compensated
-  exponential using the realized sum of squared weights.
-* `hasSubgaussianMGF_weightedNoise` bounds the variance proxy of the weighted sum using
-  a bound on the total squared weight along the trajectory. This lets one stop counting
-  rewards of an arm after a fixed number of pulls, even at random pull times.
+* {forward (full := TauCeti.Bandit.lintegral_exp_weightedNoise_sub_le_one)}`lintegral_exp_weightedNoise_sub_le_one`
+  bounds the expectation of the compensated exponential using the realized sum of squared weights.
+* {forward (full := TauCeti.Bandit.hasSubgaussianMGF_weightedNoise)}`hasSubgaussianMGF_weightedNoise`
+  bounds the variance proxy of the weighted sum using a bound on the total squared weight along the
+  trajectory. This lets one stop counting rewards of an arm after a fixed number of pulls, even at
+  random pull times.
 
 The exponential normalization is the scalar version of the exponential supermartingale
-in T. Lattimore and C. Szepesvári, *Bandit Algorithms* (2020), Lemma 20.2.
+in T. Lattimore and C. Szepesvári, _Bandit Algorithms_ (2020), Lemma 20.2.
 -/
 
 public section
@@ -55,7 +59,7 @@ private lemma measurable_weight_and_weightedNoise (m : ι → ℝ)
 
 include hρ hg hdep hs
 
-/-- The exponential of the weighted reward noise, compensated by the *realized* sum
+/-- The exponential of the weighted reward noise, compensated by the _realized_ sum
 of squared weights, has expectation at most one. No deterministic bound on the
 weights is needed for this estimate. -/
 theorem lintegral_exp_weightedNoise_sub_le_one (θ : ℝ) :
@@ -92,14 +96,14 @@ theorem lintegral_exp_weightedNoise_sub_le_one (θ : ℝ) :
     · simp only [F]
       simp [hs t ht ω _ ha]
 
-/-- **Sub-Gaussian concentration under adaptive sampling.** Suppose the centered
-rewards on arms in `s` are sub-Gaussian with variance proxy `c`. For any policy,
-weights chosen from past rounds and the candidate arm, vanishing off `s`, give a
-sub-Gaussian sum of reward noises with proxy `c * V` whenever the sum of the squared
-weights actually used is almost surely at most `V`.
+/-- *Sub-Gaussian concentration under adaptive sampling.* Suppose the centered
+rewards on arms in {lean}`s` are sub-Gaussian with variance proxy {lean}`c`. For any policy,
+weights chosen from past rounds and the candidate arm, vanishing off {lean}`s`, give a
+sub-Gaussian sum of reward noises with proxy $`c \cdot V` whenever the sum of the squared
+weights actually used is almost surely at most {lean}`V`.
 
-For a stochastic bandit take `ρ` to be its reward kernel and `m` its vector of means.
-Arms outside `s` need no moment assumptions. -/
+For a stochastic bandit take {lean}`ρ` to be its reward kernel and {lean}`m` its vector of means.
+Arms outside {lean}`s` need no moment assumptions. -/
 theorem hasSubgaussianMGF_weightedNoise {V : ℝ≥0}
     (hV : ∀ᵐ ω ∂envLaw (fun _ ↦ ρ) π, ∑ t ∈ range n, g t ω (ω t).1 ^ 2 ≤ V) :
     HasSubgaussianMGF

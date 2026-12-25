@@ -12,28 +12,32 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.MeasureTheory.Integral.Entropy.Duality
 import TauCeti.MeasureTheory.Integral.Entropy.Pi
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modified logarithmic Sobolev inequality
 
-On a finite product of probability spaces, the entropy of `exp (t f)` is bounded by a sum over
-the coordinates of the mean of `exp (t f) φ (-t (f - gᵢ))`, where `φ u = exp u - u - 1` and each
-`gᵢ` is any measurable function that does not depend on the `i`-th coordinate. This is the
-entry point of the entropy method for functions of independent variables: bounds on the local
-oscillations `f - gᵢ` turn into bounds on the entropy, and through Herbst's argument into
+On a finite product of probability spaces, the entropy of $`\exp(t(f))` is bounded by a sum over the
+coordinates of the mean of $`\exp(t(f), \varphi, -t(f - g_i))`, where $`\varphi u = \exp u - u - 1`
+and each $`g_i` is any measurable function that does not depend on the $`i`-th coordinate. This is
+the entry point of the entropy method for functions of independent variables: bounds on the local
+oscillations $`f - g_i` turn into bounds on the entropy, and through Herbst's argument into
 concentration inequalities.
 
 ## Main results
 
-* `TauCeti.entropy_exp_le_sum_lintegral`: the modified logarithmic Sobolev inequality, with the
-  right side a sum of lower integrals of nonnegative functions.
-* `TauCeti.entropy_exp_le_sum_lintegral_tau`: the symmetrized modified logarithmic Sobolev
-  inequality, in which `f - gᵢ` is replaced by the positive part of `f (x) - f (update x i y)`
-  for an independent copy `y` of the `i`-th coordinate and `φ (-u)` by `τ (-u) = u (1 - e ^ (-u))`.
+* {forward}`TauCeti.entropy_exp_le_sum_lintegral`: the modified logarithmic Sobolev inequality, with
+  the right side a sum of lower integrals of nonnegative functions.
+* {forward}`TauCeti.entropy_exp_le_sum_lintegral_tau`: the symmetrized modified logarithmic Sobolev
+  inequality, in which $`f - g_i` is replaced by the positive part of
+  $`f(x) - f(\operatorname{update}(x, i, y))` for an independent copy $`y` of the $`i`-th coordinate
+  and $`\varphi (-u)` by $`\tau (-u) = u (1 - e^{-u})`.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 6.6 and Theorem 6.15.
 -/
 
@@ -48,10 +52,12 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
   {P : ∀ i, Measure (α i)} [∀ i, IsProbabilityMeasure (P i)]
 
-/-- **The modified logarithmic Sobolev inequality.** Let `f` be measurable on a finite product
-of probability spaces with `f exp (t f)` integrable (so that `exp (t f)` is integrable too), and
-let each `g i` be measurable and independent of the `i`-th coordinate. Then the entropy of
-`exp (t f)` is at most `∑ i, E [exp (t f) φ (-t (f - g i))]` with `φ u = exp u - u - 1`. -/
+/-- *The modified logarithmic Sobolev inequality.* Let {lean}`f` be measurable on a finite product
+of probability spaces with $`f \exp(t f)` integrable (so that $`\exp(t(f))` is integrable too), and
+let each $`g_i` be measurable and independent of the $`i`-th coordinate. Then the entropy of
+$`\exp(t(f))` is at most $`\sum_i E[\exp(t f)\, \varphi(-t(f - g_i))]` with
+$`\varphi u = \exp u - u - 1`.
+-/
 theorem entropy_exp_le_sum_lintegral {f : (∀ i, α i) → ℝ} (hf : Measurable f)
     {g : ι → (∀ i, α i) → ℝ} (hg : ∀ i, Measurable (g i))
     (hgi : ∀ i x y, g i (Function.update x i y) = g i x) {t : ℝ}
@@ -99,9 +105,10 @@ theorem entropy_exp_le_sum_lintegral {f : (∀ i, α i) → ℝ} (hf : Measurabl
   · rw [ofReal_integral_eq_lintegral_ofReal hint (.of_forall fun y ↦ hh0 _)]
   · simp [integral_undef hint]
 
-/-- The pointwise identity behind the symmetrized inequality: with `φ (u) = exp u - u - 1` and
-`τ (u) = u (exp u - 1)`, `exp (t a) φ (-t (a - b)) + exp (t b) φ (-t (b - a))` equals
-`exp (t a) τ (-t (a - b)₊) + exp (t b) τ (-t (b - a)₊)`, and all four terms are nonnegative. -/
+/-- The pointwise identity behind the symmetrized inequality: with $`\varphi (u) = \exp u - u - 1`
+and $`\tau(u) = u(\exp u - 1)`, $`\exp(t(a), \varphi, -t(a - b)) + \exp(t(b), \varphi, -t(b - a))`
+equals $`\exp (t a) \tau (-t (a - b)_+) + \exp (t b) \tau (-t (b - a)_+)`, and all four terms are
+nonnegative. -/
 private theorem ofReal_exp_mul_add_swap (t a b : ℝ) :
     ENNReal.ofReal (exp (t * a) * (exp (-(t * (a - b))) + t * (a - b) - 1)) +
         ENNReal.ofReal (exp (t * b) * (exp (-(t * (b - a))) + t * (b - a) - 1)) =
@@ -128,10 +135,12 @@ private theorem ofReal_exp_mul_add_swap (t a b : ℝ) :
   rw [hb]
   linear_combination exp (t * a) * hq
 
-/-- **The symmetrized modified logarithmic Sobolev inequality.** Let `f` be measurable on a finite
-product of probability spaces with `f exp (t f)` integrable. Then the entropy of `exp (t f)` is
-at most `∑ i, E [exp (t f (x)) τ (-t (f (x) - f (update x i y))₊)]`, where `y` is an independent
-copy of the `i`-th coordinate and `τ (u) = u (exp u - 1)`; each integrand is nonnegative. -/
+/-- *The symmetrized modified logarithmic Sobolev inequality.* Let {lean}`f` be measurable on a
+finite product of probability spaces with $`f \exp(t f)` integrable. Then the entropy of
+$`\exp(t(f))` is at most
+$`\sum_i E[\exp(t f(x))\, \tau(-t(f(x) - f(\operatorname{update}(x, i, y)))_+)]`, where $`y` is an
+independent copy of the $`i`-th coordinate and $`\tau(u) = u(\exp u - 1)`; each integrand is
+nonnegative. -/
 theorem entropy_exp_le_sum_lintegral_tau {f : (∀ i, α i) → ℝ} (hf : Measurable f) {t : ℝ}
     (hfexp : Integrable (fun x ↦ f x * exp (t * f x)) (Measure.pi P)) :
     ENNReal.ofReal (entropy (Measure.pi P) (fun x ↦ exp (t * f x))) ≤

@@ -9,54 +9,58 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Analysis.InnerProductSpace.Margin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Talagrand's convex distance
 
-Let `A` be a set of points of a finite product `∀ i, α i` and `x` a point of the product.
-A vector of weights `a i ≥ 0` defines the weighted Hamming distance
-`⨅ y ∈ A, ∑ i, a i * 1{x i ≠ y i}` from `x` to `A`. The *convex distance* from `x` to `A` is the
-supremum of these distances over all weights with `∑ i, a i ^ 2 ≤ 1`. The weights may depend on `x`,
-which is what makes concentration inequalities for the convex distance stronger than those for a
-fixed weighted Hamming distance.
+Let $`A` be a set of points of a finite product $`\prod_i \alpha(i)` and $`x` a point of the
+product. A vector of weights $`a i \ge 0` defines the weighted Hamming distance
+$`\inf_{y \in A} \sum_i a(i) \cdot 1\{x(i) \ne y(i)\}` from $`x` to $`A`. The _convex distance_ from
+$`x` to $`A` is the supremum of these distances over all weights with $`\sum_i a(i)^2 \le 1`. The
+weights may depend on $`x`, which is what makes concentration inequalities for the convex distance
+stronger than those for a fixed weighted Hamming distance.
 
-The convex distance takes values in `ℝ≥0∞`. It is `∞` exactly when `A` is empty, and `0` exactly
-when `x ∈ A`. No structure on the factors `α i` is needed.
+The convex distance takes values in $`\mathbb{R}\ge0\infty`. It is $`\infty` exactly when $`A` is
+empty, and $`0` exactly when $`x \in A`. No structure on the factors $`\alpha i` is needed.
 
-The main result identifies the convex distance with a Euclidean distance: for nonempty `A` it is
-the distance from the origin to the convex hull of the disagreement patterns `(1{x i ≠ y i})ᵢ`,
-`y ∈ A`, in `EuclideanSpace ℝ ι`. The patterns form a finite set, so this is an instance of the
-duality between the distance from the origin to a convex hull and the largest margin of a direction
-in the unit ball; the best direction points to the nearest point of the hull, so it has nonnegative
-coordinates because the patterns do.
+The main result identifies the convex distance with a Euclidean distance: for nonempty $`A` it is
+the distance from the origin to the convex hull of the disagreement patterns
+$`(1\{x(i) \ne y(i)\})_i`, $`y \in A`, in {forward_lean}`EuclideanSpace ℝ ι`. The patterns form a
+finite set, so this is an instance of the duality between the distance from the origin to a convex
+hull and the largest margin of a direction in the unit ball; the best direction points to the
+nearest point of the hull, so it has nonnegative coordinates because the patterns do.
 
-The supremum over the weights and the infimum over `A` cannot be exchanged. The infimum over
-`y ∈ A` of the suprema is the square root of the Hamming distance from `x` to `A`. This is an
-upper bound for the convex distance (`TauCeti.convexDistance_le_sqrt_hammingDist`), with equality if
-`A` is a single point, but in general not otherwise: for `x = (1, 1)` and `A = {(0, 1), (1, 0)}` the
-convex distance is `1 / √2` and the upper bound is `1`.
+The supremum over the weights and the infimum over $`A` cannot be exchanged. The infimum over
+$`y \in A` of the suprema is the square root of the Hamming distance from $`x` to $`A`. This is an
+upper bound for the convex distance ({forward}`TauCeti.convexDistance_le_sqrt_hammingDist`), with
+equality if $`A` is a single point, but in general not otherwise: for $`x = (1, 1)` and
+$`A = \{(0, 1), (1, 0)\}` the convex distance is $`1 / \sqrt{2}` and the upper bound is $`1`.
 
 ## Main definitions
 
-* `TauCeti.convexDistance A x`: Talagrand's convex distance from `x` to `A`.
+* {forward}`TauCeti.convexDistance` applied to $`A` and $`x`: Talagrand's convex distance from $`x`
+  to $`A`.
 
 ## Main results
 
-* `TauCeti.convexDistance_eq_top_iff`, `TauCeti.convexDistance_eq_zero_iff`: the convex distance is
-  infinite exactly for `A = ∅`, and zero exactly for `x ∈ A`.
-* `TauCeti.convexDistance_anti`: the convex distance decreases when the set grows.
-* `TauCeti.convexDistance_eq_infDist_convexHull`: the convex distance as the Euclidean distance from
-  the origin to the convex hull of the disagreement patterns.
-* `TauCeti.convexDistance_singleton`: the convex distance to a point is the square root of the
-  Hamming distance.
+* {forward}`TauCeti.convexDistance_eq_top_iff`, {forward}`TauCeti.convexDistance_eq_zero_iff`: the
+  convex distance is infinite exactly for $`A = \emptyset`, and zero exactly for $`x \in A`.
+* {forward}`TauCeti.convexDistance_anti`: the convex distance decreases when the set grows.
+* {forward}`TauCeti.convexDistance_eq_infDist_convexHull`: the convex distance as the Euclidean
+  distance from the origin to the convex hull of the disagreement patterns.
+* {forward}`TauCeti.convexDistance_singleton`: the convex distance to a point is the square root of
+  the Hamming distance.
 
 ## References
 
-* M. Ledoux, *The Concentration of Measure Phenomenon*, Mathematical Surveys and Monographs 89,
+* M. Ledoux, _The Concentration of Measure Phenomenon_, Mathematical Surveys and Monographs 89,
   American Mathematical Society, 2001, §4.2.
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press, 2013, §7.4.
-* M. Talagrand, *Concentration of measure and isoperimetric inequalities in product spaces*,
+* M. Talagrand, _Concentration of measure and isoperimetric inequalities in product spaces_,
   Publ. Math. IHÉS 81 (1995), 73–205.
 -/
 
@@ -70,8 +74,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] {α : ι → Type*}
 
 open scoped Classical in
-/-- **Talagrand's convex distance** from `x` to `A`: the supremum, over the weights `a i ≥ 0` with
-`∑ i, a i ^ 2 ≤ 1`, of the weighted Hamming distance from `x` to `A`. It is `∞` for `A = ∅`. -/
+/-- *Talagrand's convex distance* from {lean}`x` to {lean}`A`: the supremum, over the weights
+$`a i \ge 0` with $`\sum_i a(i)^2 \le 1`, of the weighted Hamming distance from {lean}`x` to
+{lean}`A`. It is $`\infty` for $`A = \emptyset`. -/
 noncomputable def convexDistance (A : Set (∀ i, α i)) (x : ∀ i, α i) : ℝ≥0∞ :=
   ⨆ (a : ι → ℝ≥0) (_ : ∑ i, a i ^ 2 ≤ 1), ⨅ y ∈ A, ∑ i, if x i = y i then 0 else (a i : ℝ≥0∞)
 
@@ -82,8 +87,8 @@ theorem convexDistance_def [∀ i, DecidableEq (α i)] (A : Set (∀ i, α i)) (
   unfold convexDistance
   congr!
 
-/-- The weighted Hamming distance from `x` to `A` is at most the convex distance if the weights `a`
-satisfy `∑ i, a i ^ 2 ≤ 1`. -/
+/-- The weighted Hamming distance from {lean}`x` to {lean}`A` is at most the convex distance if the
+weights {lean}`a` satisfy {lean}`∑ i, a i ^ 2 ≤ 1`. -/
 theorem iInf_sum_le_convexDistance [∀ i, DecidableEq (α i)] (A : Set (∀ i, α i)) (x : ∀ i, α i)
     {a : ι → ℝ≥0} (ha : ∑ i, a i ^ 2 ≤ 1) :
     ⨅ y ∈ A, ∑ i, (if x i = y i then 0 else (a i : ℝ≥0∞)) ≤ convexDistance A x := by
@@ -115,10 +120,10 @@ private theorem sum_ite_eq_ofReal_inner [∀ i, DecidableEq (α i)] (a : ι → 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   by_cases h : x i = y i <;> simp [h]
 
-/-- **The convex-hull form of the convex distance.** For nonempty `A`, the convex distance from `x`
-to `A` is the Euclidean distance from the origin to the convex hull of the disagreement patterns
-`(1{x i ≠ y i})ᵢ`, `y ∈ A`. For `A = ∅` the convex distance is `∞`, and the right-hand side is the
-junk value `0`. -/
+/-- *The convex-hull form of the convex distance.* For nonempty {lean}`A`, the convex distance from
+{lean}`x` to {lean}`A` is the Euclidean distance from the origin to the convex hull of the
+disagreement patterns $`(1\{x(i) \ne y(i)\})_i`, $`y \in A`. For $`A = \emptyset` the convex
+distance is $`\infty`, and the right-hand side is the junk value $`0`. -/
 theorem convexDistance_eq_infDist_convexHull [∀ i, DecidableEq (α i)] {A : Set (∀ i, α i)}
     (hA : A.Nonempty) (x : ∀ i, α i) :
     convexDistance A x = ENNReal.ofReal (infDist (0 : EuclideanSpace ℝ ι)
@@ -173,7 +178,7 @@ theorem convexDistance_eq_infDist_convexHull [∀ i, DecidableEq (α i)] {A : Se
     exact ENNReal.ofReal_le_ofReal
       (margin_le_inner (Subtype.val : S → EuclideanSpace ℝ ι) w ⟨_, mem_image_of_mem _ hy⟩)
 
-/-- The convex distance to `A` is infinite if and only if `A` is empty. -/
+/-- The convex distance to {lean}`A` is infinite if and only if {lean}`A` is empty. -/
 @[simp]
 theorem convexDistance_eq_top_iff {A : Set (∀ i, α i)} {x : ∀ i, α i} :
     convexDistance A x = ∞ ↔ A = ∅ := by
@@ -190,14 +195,14 @@ theorem convexDistance_singleton [∀ i, DecidableEq (α i)] (x y : ∀ i, α i)
   rw [convexDistance_eq_infDist_convexHull (singleton_nonempty y)]
   simp [EuclideanSpace.norm_eq, hammingDist, Finset.sum_ite]
 
-/-- The convex distance to `A` is at most the square root of the Hamming distance to any point
-of `A`. -/
+/-- The convex distance to {lean}`A` is at most the square root of the Hamming distance to any point
+of {lean}`A`. -/
 theorem convexDistance_le_sqrt_hammingDist [∀ i, DecidableEq (α i)] {A : Set (∀ i, α i)}
     (x : ∀ i, α i) {y : ∀ i, α i} (hy : y ∈ A) :
     convexDistance A x ≤ ENNReal.ofReal √(hammingDist x y) :=
   (convexDistance_anti (singleton_subset_iff.2 hy) x).trans_eq (convexDistance_singleton x y)
 
-/-- The convex distance from `x` to `A` vanishes if and only if `x ∈ A`. -/
+/-- The convex distance from {lean}`x` to {lean}`A` vanishes if and only if $`x \in A`. -/
 @[simp]
 theorem convexDistance_eq_zero_iff {A : Set (∀ i, α i)} {x : ∀ i, α i} :
     convexDistance A x = 0 ↔ x ∈ A := by

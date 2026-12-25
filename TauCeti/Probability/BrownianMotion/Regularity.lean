@@ -13,32 +13,38 @@ public import Mathlib.Topology.MetricSpace.Holder
 import TauCeti.Probability.Process.Indistinguishable
 import TauCeti.Probability.Process.Kolmogorov.Basic
 import TauCeti.Probability.Process.Kolmogorov.Chentsov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path regularity and continuous modifications of real Brownian motion
 
-For any standard real pre-Brownian motion `B` under a measure `P` (`IsPreBrownianReal B P`), the
-Gaussian increment laws yield the `(2 m, m)` Kolmogorov moment bound for every `m ≥ 1`. Applying
-the one-dimensional Kolmogorov–Chentsov theorem gives an all-paths continuous, coordinatewise
-measurable Brownian modification and, for any `IsBrownianReal` process, simultaneous local
-`γ`-Hölder continuity on every compact horizon `Iic T` for all `γ < 1 / 2`.
+For any standard real pre-Brownian motion $`B` under a measure $`P`
+({forward_lean (ns := ProbabilityTheory.IsPreBrownianReal)}`IsPreBrownianReal B P`), the Gaussian
+increment laws yield the $`(2m, m)` Kolmogorov moment bound for every $`m \ge 1`. Applying the
+one-dimensional Kolmogorov–Chentsov theorem gives an all-paths continuous, coordinatewise measurable
+Brownian modification and, for any {name}`ProbabilityTheory.IsBrownianReal` process, simultaneous
+local $`\gamma`-Hölder continuity on every compact horizon $`\operatorname{Iic}(T)` for all
+$`\gamma < 1 / 2`.
 
-These path-regularity results apply to arbitrary `(pre-)Brownian` processes without importing the
+These path-regularity results apply to arbitrary (pre-)Brownian processes without importing the
 Wiener-measure projective-limit construction.
 
 ## Main results
 
-* `ProbabilityTheory.IsPreBrownianReal.isAEKolmogorovProcess_two_mul`: `(2 m, m)` Kolmogorov moment
-  condition for pre-Brownian motion (`m ≥ 1`).
-* `ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification`: every pre-Brownian motion
-  admits an all-paths continuous, coordinatewise measurable Brownian modification.
-* `ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`: almost every path of a Brownian motion
-  is simultaneously `γ`-Hölder continuous on `Iic T` for all `γ < 1 / 2` and all `T : ℝ≥0`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.isAEKolmogorovProcess_two_mul`: $`(2m, m)`
+  Kolmogorov moment condition for pre-Brownian motion ($`m \ge 1`).
+* {forward}`ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification`: every pre-Brownian
+  motion admits an all-paths continuous, coordinatewise measurable Brownian modification.
+* {forward}`ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`: almost every path of a
+  Brownian motion is simultaneously $`\gamma`-Hölder continuous on $`\operatorname{Iic}(T)` for all
+  $`\gamma < 1 / 2` and all $`T : \mathbb{R}\ge0`.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Theorem 14.2.
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Springer, 1991,
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Theorem 14.2.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, 2nd ed., Springer, 1991,
   §2.2.
 -/
 
@@ -51,8 +57,8 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- For every `m ≥ 1`, a pre-Brownian motion satisfies `IsAEKolmogorovProcess` with exponents
-`p = 2 m`, `q = m`, and constant `(2 m - 1)‼`. -/
+/-- For every $`m \ge 1`, a pre-Brownian motion satisfies {name}`IsAEKolmogorovProcess` with
+exponents $`p = 2m`, $`q = m`, and constant {lean}`(2 * m - 1)‼`. -/
 theorem IsPreBrownianReal.isAEKolmogorovProcess_two_mul (hB : IsPreBrownianReal B P)
     {m : ℕ} (hm : 1 ≤ m) :
     IsAEKolmogorovProcess B P (2 * m) m (2 * m - 1)‼ := by
@@ -80,9 +86,10 @@ theorem IsPreBrownianReal.exists_continuous_modification (hB : IsPreBrownianReal
       cont := ae_of_all _ hW_cont },
     hW_ae⟩
 
-/-- **Lévy–Kolmogorov local Hölder regularity of Brownian motion.** Almost every sample path of a
-real Brownian motion is simultaneously `γ`-Hölder continuous on `Iic T` for every `γ : ℝ≥0` with
-`(γ : ℝ) < 1 / 2` and every compact horizon `T : ℝ≥0`. -/
+/-- *Lévy–Kolmogorov local Hölder regularity of Brownian motion.* Almost every sample path of a real
+Brownian motion is simultaneously $`\gamma`-Hölder continuous on $`\operatorname{Iic}(T)` for every
+$`\gamma : \mathbb{R}\ge0` with $`(\gamma : \mathbb{R}) < 1 / 2` and every compact horizon
+$`T : \mathbb{R}\ge0`. -/
 theorem IsBrownianReal.ae_exists_holderOnWith (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ (γ : ℝ≥0), (γ : ℝ) < 1 / 2 → ∀ T : ℝ≥0,
       ∃ C : ℝ≥0, HolderOnWith C γ (B · ω) (Iic T) := by

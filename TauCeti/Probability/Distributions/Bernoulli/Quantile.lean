@@ -10,22 +10,24 @@ public import TauCeti.Probability.Distributions.Bernoulli.Support
 public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Lower and upper quantiles of Bernoulli laws
 
-A real Bernoulli law `Ber(a, b, p)` puts mass `p` on `a` and mass `1 - p` on `b`. At an interior
-probability level `u`, its lower quantile assigns the cumulative jump to the lower branch, while
-its upper quantile assigns it to the upper branch. The formulas are stated separately for the two
-orders of the atoms and include coincident atoms and the Dirac boundaries `p = 0` and `p = 1`.
-For a nondegenerate two-point law, the quantiles therefore differ at the jump, and reflection
-sends the lower quantile there to the negative of the original upper atom.
+A real Bernoulli law $`\operatorname{Ber}(a, b, p)` puts mass $`p` on $`a` and mass $`1 - p` on
+$`b`. At an interior probability level $`u`, its lower quantile assigns the cumulative jump to the
+lower branch, while its upper quantile assigns it to the upper branch. The formulas are stated
+separately for the two orders of the atoms and include coincident atoms and the Dirac boundaries
+$`p = 0` and $`p = 1`. For a nondegenerate two-point law, the quantiles therefore differ at the
+jump, and reflection sends the lower quantile there to the negative of the original upper atom.
 
-The one-sided endpoint limits in `EReal` are the endpoints of the actual support: at the Dirac
-boundaries both are the single atom carrying all the mass, and otherwise they are the minimum
-and the maximum of the two atoms. These need no order between the atoms, and they specialise
-`MeasureTheory.Measure.tendsto_quantile_nhdsGT_zero` and
-`MeasureTheory.Measure.tendsto_quantile_nhdsLT_one`, which identify the one-sided limits of the
-lower quantile at `0` and `1` with the infimum and supremum of the support of any probability
+The one-sided endpoint limits in {name}`EReal` are the endpoints of the actual support: at the Dirac
+boundaries both are the single atom carrying all the mass, and otherwise they are the minimum and
+the maximum of the two atoms. These need no order between the atoms, and they specialise
+{name}`MeasureTheory.Measure.tendsto_quantile_nhdsGT_zero` and
+{name}`MeasureTheory.Measure.tendsto_quantile_nhdsLT_one`, which identify the one-sided limits of
+the lower quantile at $`0` and $`1` with the infimum and supremum of the support of any probability
 measure on the real line.
 -/
 
@@ -40,9 +42,9 @@ namespace TauCeti.Probability
 
 variable {a b : ℝ} {p : unitInterval} {u : ℝ}
 
-/-- The lower quantile of a Bernoulli law whose failure atom `b` lies below its success atom `a`
-is `b` through cumulative mass `1 - p` and `a` above it, including coincident atoms and the
-probability-zero and probability-one boundaries. -/
+/-- The lower quantile of a Bernoulli law whose failure atom {lean}`b` lies below its success atom
+{lean}`a` is {lean}`b` through cumulative mass $`1 - p` and {lean}`a` above it, including coincident
+atoms and the probability-zero and probability-one boundaries. -/
 @[simp]
 theorem quantile_bernoulliMeasure_of_ge (hba : b ≤ a) (hu : u ∈ Ioo 0 1) :
     Ber(a, b, p).quantile u = if u ≤ 1 - (p : ℝ) then b else a := by
@@ -50,9 +52,9 @@ theorem quantile_bernoulliMeasure_of_ge (hba : b ≤ a) (hu : u ∈ Ioo 0 1) :
   rw [Measure.lt_quantile_iff _ hu.1 hu.2, cdf_bernoulliMeasure]
   split_ifs <;> grind
 
-/-- The upper quantile of a Bernoulli law whose failure atom `b` lies below its success atom `a`
-is `b` strictly below cumulative mass `1 - p` and `a` from that level onwards. This includes
-coincident atoms and the probability-zero and probability-one boundaries. -/
+/-- The upper quantile of a Bernoulli law whose failure atom {lean}`b` lies below its success atom
+{lean}`a` is {lean}`b` strictly below cumulative mass $`1 - p` and {lean}`a` from that level
+onwards. This includes coincident atoms and the probability-zero and probability-one boundaries. -/
 @[simp]
 theorem upperQuantile_bernoulliMeasure_of_ge (hba : b ≤ a) (hu : u ∈ Ioo 0 1) :
     Ber(a, b, p).upperQuantile u = if u < 1 - (p : ℝ) then b else a := by
@@ -62,9 +64,9 @@ theorem upperQuantile_bernoulliMeasure_of_ge (hba : b ≤ a) (hu : u ∈ Ioo 0 1
   simp only [mem_Iio, unitInterval.coe_toNNReal, unitInterval.coe_symm_eq]
   split_ifs <;> grind
 
-/-- The lower quantile of a Bernoulli law whose success atom `a` lies below its failure atom `b`
-is `a` through cumulative mass `p` and `b` above it, including coincident atoms and the
-probability-zero and probability-one boundaries. -/
+/-- The lower quantile of a Bernoulli law whose success atom {lean}`a` lies below its failure atom
+{lean}`b` is {lean}`a` through cumulative mass {lean}`p` and {lean}`b` above it, including
+coincident atoms and the probability-zero and probability-one boundaries. -/
 @[simp]
 theorem quantile_bernoulliMeasure_of_le (hab : a ≤ b) (hu : u ∈ Ioo 0 1) :
     Ber(a, b, p).quantile u = if u ≤ (p : ℝ) then a else b := by
@@ -72,9 +74,9 @@ theorem quantile_bernoulliMeasure_of_le (hab : a ≤ b) (hu : u ∈ Ioo 0 1) :
   rw [Measure.lt_quantile_iff _ hu.1 hu.2, cdf_bernoulliMeasure]
   split_ifs <;> grind
 
-/-- The upper quantile of a Bernoulli law whose success atom `a` lies below its failure atom `b`
-is `a` strictly below cumulative mass `p` and `b` from that level onwards. This includes
-coincident atoms and the probability-zero and probability-one boundaries. -/
+/-- The upper quantile of a Bernoulli law whose success atom {lean}`a` lies below its failure atom
+{lean}`b` is {lean}`a` strictly below cumulative mass {lean}`p` and {lean}`b` from that level
+onwards. This includes coincident atoms and the probability-zero and probability-one boundaries. -/
 @[simp]
 theorem upperQuantile_bernoulliMeasure_of_le (hab : a ≤ b) (hu : u ∈ Ioo 0 1) :
     Ber(a, b, p).upperQuantile u = if u < (p : ℝ) then a else b := by

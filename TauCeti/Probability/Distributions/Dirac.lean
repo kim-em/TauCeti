@@ -9,6 +9,9 @@ public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import TauCeti.Probability.Quantile
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributional formulas for Dirac measures
@@ -16,16 +19,18 @@ import TauCeti.MeasureTheory.Measure.Dirac
 This file records the cumulative distribution and the lower and upper quantile functions of a real
 Dirac measure, and the exponential-integrability domain and cumulant-generating function of a
 real-valued statistic under a Dirac measure. The moment-generating function is already available in
-Mathlib as `ProbabilityTheory.mgf_dirac'`.
+Mathlib as {name}`ProbabilityTheory.mgf_dirac'`.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_dirac` — the cdf of a real Dirac measure;
-* `MeasureTheory.Measure.quantile_dirac` and `MeasureTheory.Measure.upperQuantile_dirac` — the
-  lower and upper quantile functions of a Dirac measure;
-* `TauCeti.Probability.integrableExpSet_dirac` — every exponential moment exists under a Dirac
-  measure;
-* `TauCeti.Probability.cgf_dirac'` — the cumulant-generating function under a Dirac measure.
+* {forward}`TauCeti.Probability.cdf_dirac` — the cdf of a real Dirac measure;
+* {forward}`MeasureTheory.Measure.quantile_dirac` and
+  {forward}`MeasureTheory.Measure.upperQuantile_dirac` — the lower and upper quantile functions of a
+  Dirac measure;
+* {forward}`TauCeti.Probability.integrableExpSet_dirac` — every exponential moment exists under a
+  Dirac measure;
+* {forward}`TauCeti.Probability.cgf_dirac'` — the cumulant-generating function under a Dirac
+  measure.
 -/
 
 public section
@@ -61,7 +66,7 @@ namespace MeasureTheory.Measure
 
 open ProbabilityTheory Set TauCeti.Probability
 
-/-- At every level in `Ioc 0 1`, including the endpoint level `1`, the quantile function of a
+/-- At every level in {lean}`Ioc 0 1`, including the endpoint level $`1`, the quantile function of a
 Dirac law is its atom. -/
 @[simp]
 theorem quantile_dirac (a : ℝ) {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1) : (dirac a).quantile t = a := by
@@ -73,8 +78,8 @@ theorem quantile_dirac (a : ℝ) {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1) : (dirac 
   · by_contra hxa
     exact absurd hx (by simpa [cdf_dirac, not_le.mpr (not_le.mp hxa)] using h0)
 
-/-- At every level in `Ico 0 1`, including the endpoint level `0`, the upper quantile function of
-a Dirac law is its atom. -/
+/-- At every level in {lean}`Ico 0 1`, including the endpoint level $`0`, the upper quantile
+function of a Dirac law is its atom. -/
 @[simp]
 theorem upperQuantile_dirac (a : ℝ) {t : ℝ} (h0 : 0 ≤ t) (h1 : t < 1) :
     (dirac a).upperQuantile t = a := by
@@ -83,8 +88,8 @@ theorem upperQuantile_dirac (a : ℝ) {t : ℝ} (h0 : 0 ≤ t) (h1 : t < 1) :
     by_cases hx : a ≤ x <;> simp [hx, h1, h0]
   rw [upperQuantile_def, hset, csInf_Ici]
 
-/-- At every level, including those outside `Ioc 0 1` where the junk values of the quantile
-function apply, the quantile function of the Dirac law at `0` is `0`. -/
+/-- At every level, including those outside {lean}`Ioc 0 1` where the junk values of the quantile
+function apply, the quantile function of the Dirac law at $`0` is $`0`. -/
 @[simp]
 theorem quantile_dirac_zero (t : ℝ) : (dirac (0 : ℝ)).quantile t = 0 := by
   rcases le_or_gt t 0 with h0 | h0

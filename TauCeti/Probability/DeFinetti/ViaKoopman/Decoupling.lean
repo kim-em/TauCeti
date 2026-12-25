@@ -11,70 +11,79 @@ public import TauCeti.Probability.Process.PathLaw.InvariantConditionalLaw
 import Mathlib.Dynamics.BirkhoffSum.Integrable
 import TauCeti.Probability.Ergodic.PointwiseErgodic
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Displacing the last coordinate of a block
 
 The step that decouples one factor from a block, over an invariant event.
 
-Appending the coordinate `r + m` to the prefix `0, 1, …, r - 1` gives a strictly increasing
-selection for *every* `m`, so the block transport makes the set-integral of the resulting product
-independent of `m`. Averaging over `m < n` therefore leaves the left-hand side unchanged while
-turning the right-hand side into a Birkhoff average of `𝟙_B ∘ (· r)` under the shift — which is
-where the ergodic theorem enters.
+Appending the coordinate $`r + m` to the prefix $`0, 1, \ldots, r - 1` gives a strictly increasing
+selection for _every_ $`m`, so the block transport makes the set-integral of the resulting product
+independent of $`m`. Averaging over $`m < n` therefore leaves the left-hand side unchanged while
+turning the right-hand side into a Birkhoff average of $`𝟙_B \circ (\cdot r)` under the shift —
+which is where the ergodic theorem enters.
 
 ## Source
 
 The Koopman route to de Finetti follows Kallenberg's first proof (see References). No material is
-adapted from `cameronfreer/exchangeability`: that development carries its own `ViaKoopman` subtree
-covering this argument, but the lemmas here are assembled from Tau Ceti's own pieces — the
-invariant block transport of `PathSpace/Invariant/BlockTransport.lean`, the `L¹` ergodic theorem
-of `Ergodic/PointwiseErgodic.lean`, and the invariant conditional law of
-`Process/PathLaw/InvariantConditionalLaw.lean`.
+adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability): that
+development carries its own ViaKoopman subtree covering this argument, but the lemmas here are
+assembled from Tau Ceti's own pieces — the invariant block transport of
+{module}`TauCeti.Probability.Exchangeability.PathSpace.Invariant.BlockTransport`, the
+$`L^1` ergodic theorem of
+{module}`TauCeti.Probability.Ergodic.PointwiseErgodic`, and the invariant conditional law of
+{module}`TauCeti.Probability.Process.PathLaw.InvariantConditionalLaw`.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1,
   Theorem 1.1.
 
 ## Main results
 
-* `ContractableLaw.condExp_indicator_coord_ae_eq_invariantConditionalProbabilityMeasure` — the
-  invariant conditional law computes the conditional expectation of *every* coordinate indicator,
-  not just the first;
-* `ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_condExp` — over an invariant
-  event, the weighted integral of `𝟙_B` at coordinate `r` equals the weighted integral of its
-  conditional expectation given the shift-invariant σ-algebra. This form needs no standard-Borel
-  hypothesis;
-* `setIntegral_weight_mul_prefix_mul_indicator_eq_invariantConditionalProbabilityMeasure` (same
-  namespace) — and, where the witness exists, that limit is the invariant conditional law `ν(B)`.
+* {forward (full := TauCeti.Probability.ContractableLaw.condExp_indicator_coord_ae_eq_invariantConditionalProbabilityMeasure)}`ContractableLaw.condExp_indicator_coord_ae_eq_invariantConditionalProbabilityMeasure`
+  — the invariant conditional law computes the conditional expectation of _every_ coordinate
+  indicator, not just the first;
+* {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_condExp)}`ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_condExp`
+  — over an invariant event, the weighted integral of $`𝟙_B` at coordinate $`r` equals the weighted
+  integral of its conditional expectation given the shift-invariant σ-algebra. This form needs no
+  standard-Borel hypothesis;
+* {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_invariantConditionalProbabilityMeasure)}`setIntegral_weight_mul_prefix_mul_indicator_eq_invariantConditionalProbabilityMeasure`
+  (same namespace) — and, where the witness exists, that limit is the invariant conditional law
+  $`\nu(B)`.
 
 The transport and averaging stages behind these — the displacement identity, its Birkhoff-average
-form, the coordinate/Birkhoff bridge and the `L¹` convergence — are private: they are steps of this
-file's argument, not API.
+form, the coordinate/Birkhoff bridge and the $`L^1` convergence — are private: they are steps of
+this file's argument, not API.
 
-The displacement and averaging lemmas carry an invariants-measurable weight `w`, as do the two
-decoupling interfaces; the coordinate/Birkhoff bridge and the `L¹` convergence do not, since
+The displacement and averaging lemmas carry an invariants-measurable weight $`w`, as do the two
+decoupling interfaces; the coordinate/Birkhoff bridge and the $`L^1` convergence do not, since
 neither mentions a weight. The weight is what makes the chain usable in an induction across a
 block: the factors already peeled off accumulate as exactly such a weight, which an unweighted form
 cannot express.
 
 The limit passage itself is one private estimate,
-`tendsto_setIntegral_mul_of_tendsto_integral_abs`: `L¹` convergence plus `|p| ≤ 1` gives
-convergence of the weighted set-integrals. Keeping it separate localises the integrability
-obligations instead of rediscovering them inside the Koopman calculation.
+{forward}`TauCeti.Probability.ContractableLaw.tendsto_setIntegral_mul_of_tendsto_integral_abs`:
+$`L^1` convergence plus $`|p| \le 1` gives convergence of the weighted set-integrals. Keeping it
+separate localises the integrability obligations instead of rediscovering them inside the Koopman
+calculation.
 
-The `condExp` form is the one an induction consumes, because `stronglyMeasurable_condExp` makes it
-*strictly* measurable for the invariants σ-algebra, which is what the weight hypothesis demands;
-the `ν` form is only an a.e. identity and cannot serve as a weight. Conversion happens once, at the
+The {name (full := MeasureTheory.condExp)}`condExp` form is the one an induction consumes, because
+{name (full := MeasureTheory.stronglyMeasurable_condExp)}`stronglyMeasurable_condExp` makes it
+_strictly_ measurable for the invariants σ-algebra, which is what the weight hypothesis demands; the
+$`\nu` form is only an a.e. identity and cannot serve as a weight. Conversion happens once, at the
 end.
 
-This is the engine of the Koopman factorization: the `m`-independence is what allows the average
-over `m` to be inserted for free, and that average is what the ergodic theorem consumes.
+This is the engine of the Koopman factorization: the $`m`-independence is what allows the average
+over $`m` to be inserted for free, and that average is what the ergodic theorem consumes.
 
-The induction on `r` that iterates this decoupling across a whole block is
-`ViaKoopman/BlockFactorization.lean`, and the `ℝ≥0∞` ending it feeds is
-`ViaKoopman/CylinderMass.lean`.
+The induction on $`r` that iterates this decoupling across a whole block is
+{module -checked}`TauCeti.Probability.DeFinetti.ViaKoopman.BlockFactorization`, and the
+$`\mathbb{R}\ge0\infty` ending it feeds is
+{module -checked}`TauCeti.Probability.DeFinetti.ViaKoopman.CylinderMass`.
 -/
 
 public section
@@ -91,9 +100,9 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **Appending a later coordinate to the prefix is strictly increasing.** The prefix occupies
-`0, 1, …, r - 1` and the appended coordinate is `r + m`, so the selection is strictly increasing
-whatever the displacement `m`. -/
+/-- *Appending a later coordinate to the prefix is strictly increasing.* The prefix occupies
+$`0, 1, \ldots, r - 1` and the appended coordinate is $`r + m`, so the selection is strictly
+increasing whatever the displacement {lean}`m`. -/
 private theorem snoc_prefix_strictMono (r m : ℕ) :
     StrictMono (Fin.snoc (fun i : Fin r ↦ (i : ℕ)) (r + m) : Fin (r + 1) → ℕ) := by
   refine Fin.strictMono_iff_lt_succ.2 fun i ↦ ?_
@@ -108,9 +117,9 @@ private theorem snoc_prefix_strictMono (r m : ℕ) :
   · rw [hj, Fin.snoc_last]
     exact lt_of_lt_of_le i.isLt (Nat.le_add_right r m)
 
-/-- **The Birkhoff averages of a coordinate indicator converge in `L¹`.** The `L¹` ergodic theorem,
-applied to the indicator of `B` at coordinate `r`: the limit is the conditional expectation of that
-same indicator given the shift-invariant σ-algebra. -/
+/-- *The Birkhoff averages of a coordinate indicator converge in $`L^1`.* The $`L^1` ergodic
+theorem, applied to the indicator of {lean}`B` at coordinate {lean}`r`: the limit is the conditional
+expectation of that same indicator given the shift-invariant σ-algebra. -/
 private theorem tendsto_integral_abs_birkhoffAverage_indicator_coord
     {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ] (hmp : MeasurePreserving (shift α) ρ ρ)
     {B : Set α} (hB : MeasurableSet B) (r : ℕ) :
@@ -128,10 +137,10 @@ private theorem tendsto_integral_abs_birkhoffAverage_indicator_coord
 
 namespace ContractableLaw
 
-/-- **The invariant conditional law computes every coordinate, not just the first.** Combining the
-witness's characteristic property at coordinate `0` with the transport fact that all coordinates
-agree over invariant events. This is what lets the Birkhoff limit at coordinate `r` be named as the
-witness. -/
+/-- *The invariant conditional law computes every coordinate, not just the first.* Combining the
+witness's characteristic property at coordinate $`0` with the transport fact that all coordinates
+agree over invariant events. This is what lets the Birkhoff limit at coordinate {lean}`r` be named
+as the witness. -/
 theorem condExp_indicator_coord_ae_eq_invariantConditionalProbabilityMeasure
     [StandardBorelSpace α] [Nonempty α] {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ]
     (hρ : ContractableLaw ρ) {B : Set α} (hB : MeasurableSet B) (r : ℕ) :
@@ -164,12 +173,12 @@ theorem condExp_indicator_coord_ae_eq_invariantConditionalProbabilityMeasure
       (measurable_const.indicator hB)).symm
   · exact stronglyMeasurable_condExp.aestronglyMeasurable.congr hwit.symm
 
-/-- **The displaced weighted integral does not depend on the displacement.** Appending `r + m` to
-the prefix is strictly increasing for every `m`, so the weighted block transport carries each
+/-- *The displaced weighted integral does not depend on the displacement.* Appending $`r + m` to
+the prefix is strictly increasing for every {lean}`m`, so the weighted block transport carries each
 displaced integral onto the same prefix integral.
 
-The invariant weight `w` is what makes this usable in an induction: the factors already peeled off
-a block accumulate as exactly such a weight. -/
+The invariant weight {lean}`w` is what makes this usable in an induction: the factors already peeled
+off a block accumulate as exactly such a weight. -/
 private theorem setIntegral_weight_mul_prefix_mul_indicator_displaced_eq
     {ρ : Measure (ℕ → α)} (hρ : ContractableLaw ρ) {r : ℕ}
     {w : (ℕ → α) → ℝ} (hw : Measurable[MeasurableSpace.invariants (shift α)] w)
@@ -209,9 +218,9 @@ private theorem setIntegral_weight_mul_prefix_mul_indicator_displaced_eq
             (snoc_prefix_strictMono r d) hA hw hG_meas
   rw [key m, ← key 0, Nat.add_zero]
 
-/-- **The weighted integral equals its own Birkhoff average.** Because the displaced integrals all
-agree, averaging over `m < n` changes nothing on the left while turning the integrand on the right
-into a Birkhoff average — for every `n ≠ 0`.
+/-- *The weighted integral equals its own Birkhoff average.* Because the displaced integrals all
+agree, averaging over $`m < n` changes nothing on the left while turning the integrand on the right
+into a Birkhoff average — for every $`n \ne 0`.
 
 This is the step that hands the argument to the mean ergodic theorem. -/
 private theorem setIntegral_weight_mul_prefix_mul_indicator_eq_birkhoffAverage
@@ -263,10 +272,10 @@ private theorem setIntegral_weight_mul_prefix_mul_indicator_eq_birkhoffAverage
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← mul_assoc,
     inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hn), one_mul]
 
-/-- **Passing a bounded weight through an `L¹` limit.** If `u n → v` in `L¹` and `|p| ≤ 1`, the
-weighted set-integrals converge. The whole content is one estimate:
+/-- *Passing a bounded weight through an $`L^1` limit.* If $`u n \to v` in $`L^1` and $`|p| \le 1`,
+the weighted set-integrals converge. The whole content is one estimate:
 
-`|∫_A p (u n - v)| ≤ ∫_A |u n - v| ≤ ∫ |u n - v| → 0`.
+$`\left|\int_A p\,(u(n) - v)\right| \le \int_A |u(n) - v| \le \int |u(n) - v| \to 0`.
 
 Isolating it keeps the integrability obligations in one place rather than rediscovering them inside
 the Koopman calculation. Private: the Koopman limit passage is the only consumer. -/
@@ -299,14 +308,14 @@ private theorem tendsto_setIntegral_mul_of_tendsto_integral_abs
   exact tendsto_setIntegral_of_L1' _
     (Filter.Eventually.of_forall fun n ↦ (hu n).bdd_mul hp hp_bdd) hL1 A
 
-/-- **The last coordinate decouples into the invariant conditional expectation.** Over an invariant
-event, the weighted integral of `𝟙_B` at coordinate `r` equals the weighted integral of its
+/-- *The last coordinate decouples into the invariant conditional expectation.* Over an invariant
+event, the weighted integral of $`𝟙_B` at coordinate {lean}`r` equals the weighted integral of its
 conditional expectation given the shift-invariant σ-algebra. No standard-Borel hypothesis is
 needed, since no witness is named; that is the following theorem.
 
-Where the two halves meet: the averaged sequence is *constant* in `n` by
-`ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_birkhoffAverage`, and the same
-sequence converges to the right-hand side by the `L¹` mean ergodic theorem; a sequence has one
+Where the two halves meet: the averaged sequence is _constant_ in $`n` by
+{name}`ContractableLaw.setIntegral_weight_mul_prefix_mul_indicator_eq_birkhoffAverage`, and the same
+sequence converges to the right-hand side by the $`L^1` mean ergodic theorem; a sequence has one
 limit. -/
 theorem setIntegral_weight_mul_prefix_mul_indicator_eq_condExp
     {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ] (hρ : ContractableLaw ρ) {r : ℕ}
@@ -358,8 +367,8 @@ theorem setIntegral_weight_mul_prefix_mul_indicator_eq_condExp
         hpm.aestronglyMeasurable hp_bdd havg_int hF_int hconv
   rw [tendsto_nhds_unique hL hR, hFdef]
 
-/-- **Naming the limit as the invariant conditional law.** The `condExp` form above says the last
-coordinate decouples; this says what it decouples into. -/
+/-- *Naming the limit as the invariant conditional law.* The {name}`condExp` form above says the
+last coordinate decouples; this says what it decouples into. -/
 theorem setIntegral_weight_mul_prefix_mul_indicator_eq_invariantConditionalProbabilityMeasure
     [StandardBorelSpace α] [Nonempty α]
     {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ] (hρ : ContractableLaw ρ) {r : ℕ}

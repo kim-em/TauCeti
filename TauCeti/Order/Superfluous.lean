@@ -12,6 +12,8 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Lattice
 import Mathlib.Order.Minimal
 
+set_option doc.verso true
+
 /-!
 # Superfluous elements of a lattice
 
@@ -24,7 +26,7 @@ coatoms are precisely the greatest proper elements.
 
 ## Reference
 
-* R. Wisbauer, *Foundations of Module and Ring Theory* (1991), §19.1 and §19.3 (2)–(3).
+* R. Wisbauer, _Foundations of Module and Ring Theory_ (1991), §19.1 and §19.3 (2)–(3).
 -/
 
 public section
@@ -33,7 +35,8 @@ namespace TauCeti
 
 variable {α : Type*} [SemilatticeSup α] [OrderTop α]
 
-/-- An element `a` is **superfluous** when every element `b` with `a ⊔ b = ⊤` is itself `⊤`. -/
+/-- An element {lean}`a` is *superfluous* when every element $`b` with $`a \sqcup b = \top` is
+itself $`\top`. -/
 def IsSuperfluous (a : α) : Prop :=
   ∀ b : α, a ⊔ b = ⊤ → b = ⊤
 

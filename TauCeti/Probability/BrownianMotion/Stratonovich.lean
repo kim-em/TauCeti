@@ -8,14 +8,16 @@ module
 public import TauCeti.Probability.BrownianMotion.QuadraticVariation.Basic
 public import TauCeti.Probability.Process.Stratonovich
 
+set_option doc.verso true
+
 /-!
 # Brownian Stratonovich symmetric sums
 
-For Brownian motion `B` and a `C¹` function `h` with primitive `H`, the symmetric-endpoint sums
-`Σ (h(B_{tᵢ}) + h(B_{tᵢ₊₁})) / 2 * (B_{tᵢ₊₁} - B_{tᵢ})` along deterministic partitions of
-`[a, b]` with vanishing mesh converge in probability to `H(B_b) - H(B_a)`. So the Brownian
-Stratonovich integral `∫ h(B) ∘ dB` satisfies the ordinary chain rule, with no second-order
-term. For `h = id` the limit is `(B_b² - B_a²) / 2`.
+For Brownian motion $`B` and a $`C^1` function $`h` with primitive $`H`, the symmetric-endpoint sums
+$`\Sigma(h(B_{t_i}) + h(B_{t_{i+1}})) / 2 \cdot (B_{t_{i+1}} - B_{t_i})` along deterministic
+partitions of $`[a, b]` with vanishing mesh converge in probability to $`H(B_b) - H(B_a)`. So the
+Brownian Stratonovich integral $`\int h(B) \circ dB` satisfies the ordinary chain rule, with no
+second-order term. For $`h = \operatorname{id}` the limit is $`(B_b^2 - B_a^2) / 2`.
 
 The partitions need not be nested and may repeat dates. Only the Brownian laws and almost-sure
 continuity of the paths are used, through the convergence of the Brownian quadratic sums to the
@@ -23,7 +25,7 @@ elapsed time; no filtration and no stochastic integral is involved.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter V, §5.
 -/
 
@@ -36,10 +38,10 @@ namespace ProbabilityTheory.IsBrownianReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- **Brownian Stratonovich symmetric sums.** For a `C¹` function `h` with primitive `H`, along
-nondecreasing grids from `a` to `b` whose mesh tends to zero, the symmetric-endpoint sums
-`Σ (h(B_{tᵢ}) + h(B_{tᵢ₊₁})) / 2 * (B_{tᵢ₊₁} - B_{tᵢ})` converge in probability to
-`H(B_b) - H(B_a)`. The grids may repeat dates and need not be nested. -/
+/-- *Brownian Stratonovich symmetric sums.* For a $`C^1` function {lean}`h` with primitive
+{lean}`H`, along nondecreasing grids from {lean}`a` to {lean}`b` whose mesh tends to zero, the
+symmetric-endpoint sums $`\Sigma(h(B_{t_i}) + h(B_{t_{i+1}})) / 2 \cdot (B_{t_{i+1}} - B_{t_i})`
+converge in probability to $`H(B_b) - H(B_a)`. The grids may repeat dates and need not be nested. -/
 theorem tendstoInMeasure_stratonovich_symmetric_sum (hB : IsBrownianReal B P)
     {h H : ℝ → ℝ} (hh : ContDiff ℝ 1 h) (hH : ∀ y, HasDerivAt H (h y) y)
     {N : ℕ → ℕ} {grid : ℕ → ℕ → ℝ≥0} {a b : ℝ≥0} {δ : ℕ → ℝ}

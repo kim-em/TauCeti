@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Comparing coefficients of diverging affine weights
 

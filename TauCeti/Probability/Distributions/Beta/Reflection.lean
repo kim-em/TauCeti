@@ -10,16 +10,18 @@ public import Mathlib.Probability.HasLaw
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Reflection of Beta laws
 
-Reflection about `1 / 2` exchanges the two shape parameters of a Beta law. This gives the
-distribution of the complementary proportion `1 - X` directly from the law of `X`.
+Reflection about $`1 / 2` exchanges the two shape parameters of a Beta law. This gives the
+distribution of the complementary proportion $`1 - X` directly from the law of $`X`.
 The density and measure identities hold for every pair of real parameters, preserving
 Mathlib's density-based definition outside the positive probability range.
 
-The measure identity uses `MeasurableEquiv.map_withDensity` and the invariance of Lebesgue
-measure under `x ↦ 1 - x`.
+The measure identity uses {name}`MeasurableEquiv.map_withDensity` and the invariance of Lebesgue
+measure under $`x \mapsto 1 - x`.
 -/
 
 public section

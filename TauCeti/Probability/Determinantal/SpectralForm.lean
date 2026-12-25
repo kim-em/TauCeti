@@ -10,32 +10,37 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Probability.Determinantal.Kernel.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral forms of kernels on windows
 
-A kernel `K : S → S → 𝕜` on a measure space `(S, μ)` has a *spectral form* on a set `W` when,
-on a subset of `W` of full measure (the carrier), it is the pointwise sum
-`K x y = ∑ₖ λₖ φₖ(x) conj (φₖ(y))` of nonnegative summable eigenvalues `λₖ` and measurable
-square-integrable eigenfunctions `φₖ` that are orthonormal in `L²(μ|W)` where `λₖ ≠ 0`. The
-expansion holds at every pair of points of the carrier, the diagonal included: this fixes the
-kernel on the diagonal, not only up to a null set of pairs, which is what the determinants
-`det [K (xᵢ, xⱼ)]` of the theory of determinantal point processes see.
+A kernel $`K : S \to S \to \mathbb{k}` on a measure space $`(S, \mu)` has a _spectral form_ on a set
+$`W` when, on a subset of $`W` of full measure (the carrier), it is the pointwise sum
+$`K(x, y) = \sum_k \lambda_k \varphi_k(x) \overline{\varphi_k(y)}` of nonnegative summable
+eigenvalues $`\lambda_k` and measurable square-integrable eigenfunctions $`\varphi_k` that are
+orthonormal in $`L^2(\mu|W)` where $`\lambda_k \ne 0`. The expansion holds at every pair of points
+of the carrier, the diagonal included: this fixes the kernel on the diagonal, not only up to a null
+set of pairs, which is what the determinants $`\det [K (x_i, x_j)]` of the theory of determinantal
+point processes see.
 
-A kernel is a *spectral kernel* (`TauCeti.IsSpectralKernel`) when it has a spectral form on every
-bounded window, a measurable set with compact closure. This file proves the two properties of
+A kernel is a _spectral kernel_ ({forward}`TauCeti.IsSpectralKernel`) when it has a spectral form on
+every bounded window, a measurable set with compact closure. This file proves the two properties of
 spectral kernels on which the moment theory of determinantal point processes rests:
 
 * the integral of the diagonal over a window is the sum of the eigenvalues
-  (`TauCeti.SpectralForm.lintegral_re_apply_self`), so the diagonal is locally integrable
-  (`TauCeti.IsSpectralKernel.isLocallyIntegrableDiagonal`);
-* every kernel matrix `[K (xᵢ, xⱼ)]` at points of a carrier is positive semidefinite, as a sum of
-  positive semidefinite rank-one matrices (`TauCeti.SpectralForm.posSemidef_submatrix`), so on a
-  σ-compact R₁ space with opens-measurable σ-algebra and σ-finite `μ` the kernel matrices are
-  positive semidefinite at almost every tuple of points (`TauCeti.IsSpectralKernel.isAEPSDKernel`).
+  ({forward}`TauCeti.SpectralForm.lintegral_re_apply_self`), so the diagonal is locally integrable
+  ({forward}`TauCeti.IsSpectralKernel.isLocallyIntegrableDiagonal`);
+* every kernel matrix $`[K (x_i, x_j)]` at points of a carrier is positive semidefinite, as a sum of
+  positive semidefinite rank-one matrices ({forward}`TauCeti.SpectralForm.posSemidef_submatrix`), so
+  on a σ-compact R₁ space with opens-measurable σ-algebra and σ-finite $`\mu` the kernel matrices
+  are positive semidefinite at almost every tuple of points
+  ({forward}`TauCeti.IsSpectralKernel.isAEPSDKernel`).
 
-The rank-one kernels `φ(x) conj (φ(y))` of measurable `φ`, square-integrable on bounded windows,
-are spectral kernels (`TauCeti.isSpectralKernel_mul_conj`).
+The rank-one kernels $`\varphi(x) \overline{\varphi(y)}` of measurable $`\varphi`, square-integrable
+on bounded windows, are spectral kernels ({forward}`TauCeti.isSpectralKernel_mul_conj`).
 
 ## References
 
@@ -57,10 +62,10 @@ namespace TauCeti
 
 variable {S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace S]
 
-/-- A spectral form of the kernel `K` on the set `W`: nonnegative summable eigenvalues,
-measurable eigenfunctions in `L²(μ|W)` that are orthonormal where the eigenvalue is nonzero, and
-a carrier of full measure in `W` on which `K x y = ∑ₖ λₖ φₖ(x) conj (φₖ(y))` at every pair of
-points. -/
+/-- A spectral form of the kernel {lean}`K` on the set {lean}`W`: nonnegative summable eigenvalues,
+measurable eigenfunctions in $`L^2(\mu|W)` that are orthonormal where the eigenvalue is nonzero, and
+a carrier of full measure in {lean}`W` on which
+$`K(x, y) = \sum_k \lambda_k \varphi_k(x) \overline{\varphi_k(y)}` at every pair of points. -/
 structure SpectralForm (K : S → S → 𝕜) (μ : Measure S) (W : Set S) where
   /-- The eigenvalues, with multiplicity. -/
   eigenvalue : ℕ → ℝ
@@ -72,7 +77,7 @@ structure SpectralForm (K : S → S → 𝕜) (μ : Measure S) (W : Set S) where
   memLp_eigenfunction : ∀ k, MemLp (eigenfunction k) 2 (μ.restrict W)
   orthonormal : ∀ i j, eigenvalue i ≠ 0 → eigenvalue j ≠ 0 →
     ∫ x in W, conj (eigenfunction i x) * eigenfunction j x ∂μ = if i = j then 1 else 0
-  /-- A subset of `W` of full measure on which the expansion holds pointwise. -/
+  /-- A subset of {lean}`W` of full measure on which the expansion holds pointwise. -/
   carrier : Set S
   carrier_subset : carrier ⊆ W
   measure_diff_carrier : μ (W \ carrier) = 0
@@ -93,14 +98,16 @@ theorem ae_mem_carrier_of_mem : ∀ᵐ x ∂μ, x ∈ W → x ∈ F.carrier := b
 theorem ae_mem_carrier (hW : MeasurableSet W) : ∀ᵐ x ∂μ.restrict W, x ∈ F.carrier :=
   (ae_restrict_iff' hW).2 F.ae_mem_carrier_of_mem
 
-/-- On the carrier the diagonal is the series `∑ₖ λₖ ‖φₖ(x)‖²` of real numbers. -/
+/-- On the carrier the diagonal is the series $`\sum_k \lambda_k \|\varphi_k(x)\|^2` of real
+numbers. -/
 theorem hasSum_apply_self {x : S} (hx : x ∈ F.carrier) :
     HasSum (fun k ↦ ((F.eigenvalue k * ‖F.eigenfunction k x‖ ^ 2 : ℝ) : 𝕜)) (K x x) := by
   convert F.hasSum x hx x hx using 2 with k
   rw [mul_assoc, RCLike.mul_conj]
   norm_cast
 
-/-- On the carrier the real part of the diagonal is the series `∑ₖ λₖ ‖φₖ(x)‖²`. -/
+/-- On the carrier the real part of the diagonal is the series
+$`\sum_k \lambda_k \|\varphi_k(x)\|^2`. -/
 theorem hasSum_re_apply_self {x : S} (hx : x ∈ F.carrier) :
     HasSum (fun k ↦ F.eigenvalue k * ‖F.eigenfunction k x‖ ^ 2) (RCLike.re (K x x)) := by
   simpa using RCLike.hasSum_re 𝕜 (F.hasSum_apply_self hx)
@@ -110,7 +117,7 @@ theorem ofReal_re_apply_self {x : S} (hx : x ∈ F.carrier) :
     ((RCLike.re (K x x) : ℝ) : 𝕜) = K x x :=
   ((RCLike.hasSum_ofReal 𝕜).2 (F.hasSum_re_apply_self hx)).unique (F.hasSum_apply_self hx)
 
-/-- An eigenfunction with nonzero eigenvalue has unit norm in `L²(μ|W)`. -/
+/-- An eigenfunction with nonzero eigenvalue has unit norm in $`L^2(\mu|W)`. -/
 theorem lintegral_enorm_eigenfunction_sq {k : ℕ} (hk : F.eigenvalue k ≠ 0) :
     ∫⁻ x in W, ‖F.eigenfunction k x‖ₑ ^ 2 ∂μ = 1 := by
   have h := F.orthonormal k k hk hk
@@ -123,7 +130,7 @@ theorem lintegral_enorm_eigenfunction_sq {k : ℕ} (hk : F.eigenvalue k ≠ 0) :
     ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun _ ↦ by positivity)]
   simp_rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- **The trace of a spectral form**: the integral of the diagonal over the window is the sum of
+/-- *The trace of a spectral form*: the integral of the diagonal over the window is the sum of
 the eigenvalues. -/
 theorem lintegral_re_apply_self (hW : MeasurableSet W) :
     ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ = ∑' k, ENNReal.ofReal (F.eigenvalue k) := by
@@ -153,9 +160,9 @@ theorem lintegral_re_apply_self_lt_top (F : SpectralForm K μ W) (hW : Measurabl
     ← ENNReal.ofReal_tsum_of_nonneg F.eigenvalue_nonneg F.summable_eigenvalue]
   exact ENNReal.ofReal_lt_top
 
-/-- **Kernel matrices on the carrier are positive semidefinite**: at any family of points of the
-carrier, repeated points allowed, `[K (xᵢ, xⱼ)]` is the sum of the positive semidefinite rank-one
-matrices `λₖ [φₖ(xᵢ) conj (φₖ(xⱼ))]`. -/
+/-- *Kernel matrices on the carrier are positive semidefinite*: at any family of points of the
+carrier, repeated points allowed, $`[K (x_i, x_j)]` is the sum of the positive semidefinite rank-one
+matrices $`\lambda_k [\varphi_k(x_i) \overline{\varphi_k(x_j)}]`. -/
 theorem posSemidef_submatrix {ι : Type*} (x : ι → S) (hx : ∀ i, x i ∈ F.carrier) :
     ((Matrix.of K).submatrix x x).PosSemidef := by
   have h : HasSum (fun k ↦ F.eigenvalue k •
@@ -169,8 +176,8 @@ theorem posSemidef_submatrix {ι : Type*} (x : ι → S) (hx : ∀ i, x i ∈ F.
 
 end SpectralForm
 
-/-- The rank-one kernel `φ(x) conj (φ(y))` of a measurable `φ`, square-integrable on `W`, has a
-spectral form on `W`. -/
+/-- The rank-one kernel $`\varphi(x) \overline{\varphi(y)}` of a measurable {lean}`φ`,
+square-integrable on {lean}`W`, has a spectral form on {lean}`W`. -/
 theorem nonempty_spectralForm_mul_conj {μ : Measure S} {W : Set S} {φ : S → 𝕜}
     (hφm : Measurable φ) (hφ : MemLp φ 2 (μ.restrict W)) :
     Nonempty (SpectralForm (fun x y ↦ φ x * conj (φ y)) μ W) := by
@@ -224,8 +231,8 @@ theorem nonempty_spectralForm_mul_conj {μ : Measure S} {W : Set S} {φ : S → 
 
 variable [TopologicalSpace S]
 
-/-- A kernel is a *spectral kernel* for `μ` if it has a spectral form on every bounded window, a
-measurable set with compact closure. On the carrier of each window it is equal to its spectral
+/-- A kernel is a _spectral kernel_ for {lean}`μ` if it has a spectral form on every bounded window,
+a measurable set with compact closure. On the carrier of each window it is equal to its spectral
 expansion, the diagonal included. -/
 def IsSpectralKernel (K : S → S → 𝕜) (μ : Measure S) : Prop :=
   ∀ W : Set S, MeasurableSet W → IsCompact (closure W) → Nonempty (SpectralForm K μ W)
@@ -245,8 +252,8 @@ theorem IsSpectralKernel.isLocallyIntegrableDiagonal (hK : IsSpectralKernel K μ
   isLocallyIntegrableDiagonal_iff.2 fun W hW hWc ↦
     (hK W hW hWc).some.lintegral_re_apply_self_lt_top hW
 
-/-- **The kernel matrices of a spectral kernel are almost everywhere positive semidefinite.**
-On a σ-compact R₁ space with opens-measurable σ-algebra and σ-finite `μ`, the kernel matrices
+/-- *The kernel matrices of a spectral kernel are almost everywhere positive semidefinite.*
+On a σ-compact R₁ space with opens-measurable σ-algebra and σ-finite {lean}`μ`, the kernel matrices
 of a spectral kernel are positive semidefinite at almost every tuple of points. -/
 theorem IsSpectralKernel.isAEPSDKernel [R1Space S] [SigmaCompactSpace S] [OpensMeasurableSpace S]
     [SigmaFinite μ] (hK : IsSpectralKernel K μ) : IsAEPSDKernel K μ := by
@@ -267,8 +274,8 @@ theorem IsSpectralKernel.isAEPSDKernel [R1Space S] [SigmaCompactSpace S] [OpensM
     exact eventually_atTop.2 ⟨m₀, fun m hm ↦ subset_closure (compactCovering_subset S hm hm₀)⟩
   exact (F m).posSemidef_submatrix x fun i ↦ hx m i (hm i)
 
-/-- The rank-one kernel `φ(x) conj (φ(y))` of a measurable `φ` that is square-integrable on every
-bounded window is a spectral kernel. -/
+/-- The rank-one kernel $`\varphi(x) \overline{\varphi(y)}` of a measurable {lean}`φ` that is
+square-integrable on every bounded window is a spectral kernel. -/
 theorem isSpectralKernel_mul_conj {φ : S → 𝕜} (hφm : Measurable φ)
     (hφ : ∀ W : Set S, MeasurableSet W → IsCompact (closure W) → MemLp φ 2 (μ.restrict W)) :
     IsSpectralKernel (fun x y ↦ φ x * conj (φ y)) μ := fun W hW hWc ↦

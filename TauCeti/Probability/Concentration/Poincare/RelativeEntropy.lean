@@ -18,48 +18,53 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Entropy.RelativeEntropy
 import TauCeti.Probability.Concentration.Poincare.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic Sobolev inequality in divergence form
 
-The logarithmic Sobolev inequality `Ent_μ(f²) ≤ 2C ∫ ‖∇f‖² dμ` of
-`MeasureTheory.Measure.LogSobolevInequality` is required of smooth test functions, and extends to
-continuously differentiable functions with compact support
-(`MeasureTheory.Measure.LogSobolevInequality.apply_of_hasCompactSupport`). This file extends it to
-probability densities. If `μ` is a probability measure on a finite-dimensional real inner product
-space and `h` is a positive continuously differentiable density with `∫ h dμ = 1`, then
+The logarithmic Sobolev inequality $`\operatorname{Ent}_\mu(f^2) \le 2C \int \|\nabla f\|^2 \, d\mu`
+of {name}`MeasureTheory.Measure.LogSobolevInequality` is required of smooth test functions, and
+extends to continuously differentiable functions with compact support
+({name}`MeasureTheory.Measure.LogSobolevInequality.apply_of_hasCompactSupport`). This file extends
+it to probability densities. If $`\mu` is a probability measure on a finite-dimensional real inner
+product space and $`h` is a positive continuously differentiable density with $`\int h \, d\mu = 1`,
+then
 
-`KL(h μ ‖ μ) ≤ (C/2) I(h μ ‖ μ)`,
+$`\operatorname{KL}(h \mu \,\|\, \mu) \le (C/2) \, I(h \mu \,\|\, \mu)`,
 
-where `I(h μ ‖ μ) = ∫ ‖∇h‖²/h dμ` is the relative Fisher information
-(`MeasureTheory.Measure.relativeFisherInformation`). No boundedness of `h` or of its gradient is
-assumed: the densities of Gaussian laws against one another can be unbounded, and so can those of
+where $`I(h \mu \,\|\, \mu) = \int \|\nabla h\|^2 / h \, d\mu` is the relative Fisher information
+({name}`MeasureTheory.Measure.relativeFisherInformation`). No boundedness of $`h` or of its gradient
+is assumed: the densities of Gaussian laws against one another can be unbounded, and so can those of
 a Gaussian law tilted by a function with Lipschitz gradient.
 
-The proof applies the inequality to the compactly supported `C¹` functions `gₙ` of
-`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le`, which converge to `√h`
-pointwise and in `L²(μ)` and, when `√h` has finite energy, also with their derivatives in
-`L²(μ)`. It passes to the limit with the lower semicontinuity of the divergence (Fatou's lemma) on
-the left and with `L²` convergence on the right. Positivity of `h` makes `√h` continuously
-differentiable; densities with zeros are not treated.
+The proof applies the inequality to the compactly supported $`C^1` functions $`g_n` of
+{name}`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le`, which converge to
+$`\sqrt{h}` pointwise and in $`L^2(\mu)` and, when $`\sqrt{h}` has finite energy, also with their
+derivatives in $`L^2(\mu)`. It passes to the limit with the lower semicontinuity of the divergence
+(Fatou's lemma) on the left and with $`L^2` convergence on the right. Positivity of $`h` makes
+$`\sqrt{h}` continuously differentiable; densities with zeros are not treated.
 
-For `C ≤ 0` the conclusion says that the divergence vanishes, since then the right side is `0`
+For $`C \le 0` the conclusion says that the divergence vanishes, since then the right side is $`0`
 whatever the Fisher information is.
 
 ## Main results
 
-* `MeasureTheory.Measure.LogSobolevInequality.klDiv_withDensity_le_relativeFisherInformation`: the
-  divergence form `KL(h μ ‖ μ) ≤ (C/2) I(h μ ‖ μ)` for positive continuously differentiable
-  probability densities `h`.
-* `MeasureTheory.Measure.LogSobolevInequality.klDiv_tilted_le`: its form for the exponential
-  tilt `μ.tilted F` by a continuously differentiable potential `F`, whose relative score is `∇F`:
-  `KL(μ.tilted F ‖ μ) ≤ (C/2) ∫ ‖∇F‖² d(μ.tilted F)`.
+* {forward}`MeasureTheory.Measure.LogSobolevInequality.klDiv_withDensity_le_relativeFisherInformation`:
+  the divergence form $`\operatorname{KL}(h \mu \,\|\, \mu) \le (C/2) \, I(h \mu \,\|\, \mu)` for
+  positive continuously differentiable probability densities $`h`.
+* {forward}`MeasureTheory.Measure.LogSobolevInequality.klDiv_tilted_le`: its form for the
+  exponential tilt $`\operatorname{tilted}(\mu, F)` ({name}`MeasureTheory.Measure.tilted`) by a
+  continuously differentiable potential $`F`, whose relative score is $`\nabla F`:
+  $`\operatorname{KL}(\operatorname{tilted}(\mu, F) \,\|\, \mu) \le (C/2) \int \|\nabla F\|^2 \, d\operatorname{tilted}(\mu, F)`.
 
 ## References
 
-* L. Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math. **97** (1975), 1061–1083.
-* D. Bakry, I. Gentil, M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
-  Grundlehren **348**, Springer, 2014, Chapter 5 (the inequality written with the Fisher
+* L. Gross, _Logarithmic Sobolev inequalities_, Amer. J. Math. *97* (1975), 1061–1083.
+* D. Bakry, I. Gentil, M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
+  Grundlehren *348*, Springer, 2014, Chapter 5 (the inequality written with the Fisher
   information).
 -/
 
@@ -74,8 +79,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [OpensMeasurableSpace E]
 
 omit [FiniteDimensional ℝ E] in
-/-- The divergence form of the inequality for a `C¹` function `f` with compact support, normalised
-by its mass `m = ∫ f² dμ > 0`: `KL((f²/m) μ ‖ μ) ≤ 2C ∫ ‖∇f‖² dμ / m`. -/
+/-- The divergence form of the inequality for a $`C^1` function {lean}`f` with compact support,
+normalised by its mass $`m = \int f^2 \, d\mu > 0`:
+$`\operatorname{KL}((f^2/m) \mu \,\|\, \mu) \le 2C \int \|\nabla f\|^2 \, d\mu / m`. -/
 private lemma LogSobolevInequality.klDiv_withDensity_sq_div_le {μ : Measure E}
     [IsProbabilityMeasure μ] {C : ℝ} (hμ : LogSobolevInequality μ C) {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) (hm : 0 < ∫ x, f x ^ 2 ∂μ) :
@@ -110,11 +116,11 @@ private lemma LogSobolevInequality.klDiv_withDensity_sq_div_le {μ : Measure E}
   exact hμ.apply_of_hasCompactSupport hf hfc
 
 omit [FiniteDimensional ℝ E] in
-/-- Lower semicontinuity of the divergence along compactly supported `C¹` functions `gₙ` that
-converge pointwise to a square root `s` of a probability density `h`, with masses
-`∫ gₙ² dμ → 1`: `KL(h μ ‖ μ)` is at most the `liminf` of the bounds
-`2C ∫ ‖∇gₙ‖² dμ / ∫ gₙ² dμ` that the inequality gives for the normalised densities
-`gₙ² / ∫ gₙ² dμ`. -/
+/-- Lower semicontinuity of the divergence along compactly supported $`C^1` functions $`g_n` that
+converge pointwise to a square root {lean}`s` of a probability density {lean}`h`, with masses
+$`\int g_n^2 \, d\mu \to 1`: $`\operatorname{KL}(h \mu \,\|\, \mu)` is at most the {name}`liminf` of
+the bounds $`2C \int \|\nabla g_n\|^2 \, d\mu / \int g_n^2 \, d\mu` that the inequality gives for
+the normalised densities $`g_n^2 / \int g_n^2 \, d\mu`. -/
 private lemma LogSobolevInequality.klDiv_withDensity_le_liminf {μ : Measure E}
     [IsProbabilityMeasure μ] {C : ℝ} (hμ : LogSobolevInequality μ C) {s h : E → ℝ}
     (hsh : ∀ x, s x ^ 2 = h x) (hint : ∫ x, h x ∂μ = 1) {g : ℕ → E → ℝ}
@@ -148,8 +154,9 @@ private lemma LogSobolevInequality.klDiv_withDensity_le_liminf {μ : Measure E}
   filter_upwards [hm.eventually (lt_mem_nhds one_pos)] with n hn
   exact hμ.klDiv_withDensity_sq_div_le (hg n).1 (hg n).2 hn
 
-/-- For `C ≤ 0` the inequality forces `KL(h μ ‖ μ) = 0` for every probability density `h` with a
-`C¹` square root `s` in `L²(μ)`: every bound `2C ∫ ‖∇gₙ‖² dμ / ∫ gₙ² dμ` vanishes. -/
+/-- For $`C \le 0` the inequality forces $`\operatorname{KL}(h \mu \,\|\, \mu) = 0` for every
+probability density {lean}`h` with a $`C^1` square root {lean}`s` in $`L^2(\mu)`: every bound
+$`2C \int \|\nabla g_n\|^2 \, d\mu / \int g_n^2 \, d\mu` vanishes. -/
 private lemma LogSobolevInequality.klDiv_withDensity_eq_zero_of_nonpos {μ : Measure E}
     [IsProbabilityMeasure μ] {C : ℝ} (hμ : LogSobolevInequality μ C) (hC : C ≤ 0) {s h : E → ℝ}
     (hs : ContDiff ℝ 1 s) (hsh : ∀ x, s x ^ 2 = h x) (hint : ∫ x, h x ∂μ = 1)
@@ -170,12 +177,13 @@ private lemma LogSobolevInequality.klDiv_withDensity_eq_zero_of_nonpos {μ : Mea
     (mul_nonpos_of_nonpos_of_nonneg (by linarith) (integral_nonneg fun _ ↦ sq_nonneg _))
     (integral_nonneg fun _ ↦ sq_nonneg _))
 
-/-- **The logarithmic Sobolev inequality in divergence form.** Let `μ` be a probability measure on
-a finite-dimensional real inner product space satisfying the logarithmic Sobolev inequality with
-constant `C`, and let `h` be a positive continuously differentiable density with `∫ h dμ = 1`. Then
-`KL(h μ ‖ μ) ≤ (C/2) I(h μ ‖ μ)`, where `I(h μ ‖ μ) = ∫ ‖∇h‖²/h dμ` is the relative Fisher
-information. Neither `h` nor its gradient need be bounded. For `C ≤ 0` the right side is `0`, and
-the divergence vanishes. -/
+/-- *The logarithmic Sobolev inequality in divergence form.* Let {lean}`μ` be a probability measure
+on a finite-dimensional real inner product space satisfying the logarithmic Sobolev inequality with
+constant {lean}`C`, and let {lean}`h` be a positive continuously differentiable density with
+$`\int h \, d\mu = 1`. Then $`\operatorname{KL}(h \mu \,\|\, \mu) \le (C/2) \, I(h \mu \,\|\, \mu)`,
+where $`I(h \mu \,\|\, \mu) = \int \|\nabla h\|^2 / h \, d\mu` is the relative Fisher information.
+Neither {lean}`h` nor its gradient need be bounded. For $`C \le 0` the right side is $`0`, and the
+divergence vanishes. -/
 theorem LogSobolevInequality.klDiv_withDensity_le_relativeFisherInformation {μ : Measure E}
     [IsProbabilityMeasure μ] {C : ℝ} (hμ : LogSobolevInequality μ C) {h : E → ℝ}
     (hh : ContDiff ℝ 1 h) (hpos : ∀ x, 0 < h x) (hint : ∫ x, h x ∂μ = 1) :
@@ -223,11 +231,13 @@ theorem LogSobolevInequality.klDiv_withDensity_le_relativeFisherInformation {μ 
   congr 1
   ring
 
-/-- **The logarithmic Sobolev inequality for an exponential tilt.** Let `μ` be a probability measure
-on a finite-dimensional real inner product space satisfying the logarithmic Sobolev inequality with
-constant `C`, and let `F` be continuously differentiable with `exp ∘ F` integrable. Then the tilt
-`μ.tilted F`, whose density with respect to `μ` is proportional to `exp F`, satisfies
-`KL(μ.tilted F ‖ μ) ≤ (C/2) ∫ ‖∇F‖² d(μ.tilted F)`. Neither `F` nor `∇F` need be bounded. -/
+/-- *The logarithmic Sobolev inequality for an exponential tilt.* Let {lean}`μ` be a probability
+measure on a finite-dimensional real inner product space satisfying the logarithmic Sobolev
+inequality with constant {lean}`C`, and let {lean}`F` be continuously differentiable with
+$`\exp \circ F` integrable. Then the tilt {lean}`μ.tilted F`, whose density with respect to
+{lean}`μ` is proportional to $`\exp F`, satisfies
+$`\operatorname{KL}(\operatorname{tilted}(\mu, F) \,\|\, \mu) \le (C/2) \int \|\nabla F\|^2 \, d\operatorname{tilted}(\mu, F)`.
+Neither {lean}`F` nor $`\nabla F` need be bounded. -/
 theorem LogSobolevInequality.klDiv_tilted_le {μ : Measure E} [IsProbabilityMeasure μ] {C : ℝ}
     (hμ : LogSobolevInequality μ C) {F : E → ℝ} (hF : ContDiff ℝ 1 F)
     (hexp : Integrable (fun x ↦ Real.exp (F x)) μ) :

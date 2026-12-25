@@ -29,15 +29,15 @@ size of an antichain contained in $`s`. This file proves both halves of this min
   $`s`, and the partition has the fewest parts among all partitions of $`s` into chains.
 
 The chain partition is produced as the fibres of a colouring $`f : \alpha \to \mathbb{N}` of $`s` by
-the colours `0, …, #A - 1` whose fibres in $`s` are chains. Such a colouring is built by Galvin's
-induction on `#s`, removing a maximal point.
+the colours $`0, \ldots, \#A - 1` whose fibres in $`s` are chains. Such a colouring is built by
+Galvin's induction on $`\#s`, removing a maximal point.
 
 Fulkerson's form of Dilworth's theorem replaces chain partitions by matchings in the split bipartite
-graph of a strict order $`r` on $`s`: a set $`E` of pairs $`(x, y)` with `r x y`, using each point
-of $`s` at most once as a first coordinate and at most once as a second coordinate. Following the
-edges of $`E` from a point gives a path, and the paths are chains; conversely, consecutive points of
-the chains of a partition form a matching. Hence the largest antichain and the largest matching have
-sizes adding up to `#s`.
+graph of a strict order $`r` on $`s`: a set $`E` of pairs $`(x, y)` with $`r(x, y)`, using each
+point of $`s` at most once as a first coordinate and at most once as a second coordinate. Following
+the edges of $`E` from a point gives a path, and the paths are chains; conversely, consecutive
+points of the chains of a partition form a matching. Hence the largest antichain and the largest
+matching have sizes adding up to $`\#s`.
 
 ## Main definitions
 
@@ -49,11 +49,11 @@ sizes adding up to `#s`.
 * {forward}`IsAntichain.card_le_card_of_forall_isChain`: weak duality for arbitrary chain covers.
 * {forward}`IsAntichain.card_le_card_parts`: weak duality for finite partitions into chains.
 * {forward}`Finset.exists_isAntichain_card_eq_card_parts`: Dilworth's theorem for a finite set in a
-  partial order; taking `s = Finset.univ` gives it for a finite partial order.
+  partial order; taking $`s` equal to {name}`Finset.univ` gives it for a finite partial order.
 * {forward}`TauCeti.IsSplitMatching.card_add_card_le_card`: an antichain and a split-graph matching
-  of a strict order on $`s` have at most `#s` elements and edges together.
+  of a strict order on $`s` have at most $`\#s` elements and edges together.
 * {forward}`TauCeti.exists_isAntichain_isSplitMatching_card_add_card_eq`: some antichain and some
-  split-graph matching have exactly `#s` elements and edges together.
+  split-graph matching have exactly $`\#s` elements and edges together.
 
 ## References
 
@@ -311,15 +311,15 @@ namespace TauCeti
 open Finset
 
 /-- {lean}`E` is a matching in the split bipartite graph of the relation {lean}`r` on {lean}`s`: its
-edges are pairs $`(x, y)` of points of {lean}`s` with `r x y`, and no two edges share a first
+edges are pairs $`(x, y)` of points of {lean}`s` with $`r(x, y)`, and no two edges share a first
 coordinate or share a second coordinate. A point may occur once as a first coordinate and once as a
 second coordinate. Thus {lean}`E` is the edge set of a matching of the bipartite graph between two
-copies of {lean}`s` joining $`x` in the first copy to $`y` in the second when `r x y`, recorded
+copies of {lean}`s` joining $`x` in the first copy to $`y` in the second when $`r(x, y)`, recorded
 directly by its oriented edges. -/
 structure IsSplitMatching (r : α → α → Prop) (s : Finset α) (E : Finset (α × α)) : Prop where
   /-- Both coordinates of every edge lie in {lean}`s`. -/
   subset : E ⊆ s ×ˢ s
-  /-- Every edge $`(x, y)` satisfies `r x y`. -/
+  /-- Every edge $`(x, y)` satisfies $`r(x, y)`. -/
   rel : ∀ e ∈ E, r e.1 e.2
   /-- No two edges share a first coordinate. -/
   injOn_fst : Set.InjOn Prod.fst (E : Set (α × α))

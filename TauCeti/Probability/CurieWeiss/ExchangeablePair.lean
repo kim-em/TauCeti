@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Probability.CurieWeiss.Law
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of the Curie–Weiss magnetisation by an exchangeable pair
 
-For `N ≥ 1` spins, `β ≥ 0`, every field `h` and every `ε > 0`, the magnetisation `m` of the
-Curie–Weiss law satisfies the mean-field equation `m = tanh (β m + h)` up to `2 ε`, outside an
-event of probability at most `(2 + 2 β) / (N ε²)`.
+For $`N \ge 1` spins, $`\beta \ge 0`, every field $`h` and every $`\varepsilon > 0`, the
+magnetisation $`m` of the Curie–Weiss law satisfies the mean-field equation
+$`m = \operatorname{tanh}(\beta(m) + h)` up to $`2 \varepsilon`, outside an event of probability at
+most $`(2 + 2 \beta) / (N \varepsilon^2)`.
 
-The proof is Stein's method for exchangeable pairs. Draw `x` from the Curie–Weiss law `μ`, choose a
-site `i` uniformly and redraw the spin at `i` from its conditional law given the other spins
-(one step of the heat-bath dynamics). The spin at `i` then flips with probability
-`(1 - σᵢ tᵢ) / 2`, where `tᵢ = tanh (β m'ᵢ + h)` and `m'ᵢ = (1 / N) ∑_{j ≠ i} σⱼ`. This flip
-satisfies detailed balance with respect to `μ`, and the conditional mean of `∑ᵢ (σᵢ - σ'ᵢ)`
-given `x` is `f x = (1 / N) ∑ᵢ (σᵢ - tᵢ)`. Detailed balance gives
-`E[f g] = (1 / (2 N)) ∑ᵢ E[(σᵢ - tᵢ) (g x - g (flipᵢ x))]` for every `g`. For `g = f`, since
-`tanh` is `1`-Lipschitz, this bounds `E[f²]` by `(2 + 2 β) / N`, and Markov's inequality bounds the
-probability of `|f| ≥ ε`. Finally `f` is within `β / N` of `m - tanh (β m + h)`.
+The proof is Stein's method for exchangeable pairs. Draw $`x` from the Curie–Weiss law $`\mu`,
+choose a site $`i` uniformly and redraw the spin at $`i` from its conditional law given the other
+spins (one step of the heat-bath dynamics). The spin at $`i` then flips with probability
+$`(1 - \sigma_i t_i) / 2`, where $`t_i = \operatorname{tanh}(\beta(m'_i) + h)` and
+$`m'_i = (1 / N) \sum_{j \ne i} \sigma_j`. This flip satisfies detailed balance with respect to
+$`\mu`, and the conditional mean of $`\sum_i (\sigma_i - \sigma'_i)` given $`x` is
+$`f(x) = (1 / N) \sum_i (\sigma_i - t_i)`. Detailed balance gives
+$`E[f g] = (1 / (2 N)) \sum_i E[(\sigma_i - t_i) (g(x) - g(\operatorname{flip}_i(x)))]` for every
+$`g`. For $`g = f`, since {name}`Real.tanh` is $`1`-Lipschitz, this bounds $`E[f^2]` by
+$`(2 + 2 \beta) / N`, and Markov's inequality bounds the probability of $`|f| \ge \varepsilon`.
+Finally $`f` is within $`\beta / N` of $`m - \operatorname{tanh}(\beta(m) + h)`.
 
 All expectations are finite sums over the configurations, weighted by the probabilities
-`μ.real {x}`.
+$`\mu(\{x\})`.
 
 ## Main statements
 
-* `TauCeti.CurieWeiss.measureReal_two_mul_lt_abs_magnetization_sub_tanh_le`: for `N ≥ 1`, `β ≥ 0`
-  and `ε > 0`, the probability that `|m - tanh (β m + h)| > 2 ε` is at most
-  `(2 + 2 β) / (N ε²)`.
+* {forward}`TauCeti.CurieWeiss.measureReal_two_mul_lt_abs_magnetization_sub_tanh_le`: for
+  $`N \ge 1`, $`\beta \ge 0` and $`\varepsilon > 0`, the probability that
+  $`|m - \operatorname{tanh}(\beta m + h)| > 2 \varepsilon` is at most
+  $`(2 + 2 \beta) / (N \varepsilon^2)`.
 
 ## References
 
 * S. Friedli and Y. Velenik, *Statistical mechanics of lattice systems: a concrete mathematical
   introduction*, Cambridge University Press, 2017, Section 2.5.2, Stein's method for exchangeable
-  pairs (after Chatterjee). They write the constant as `2 + 4 d β`, which is `2 + 2 β` for the
-  normalisation of `TauCeti.CurieWeiss.energy`.
+  pairs (after Chatterjee). They write the constant as $`2 + 4 d \beta`, which is $`2 + 2 \beta` for
+  the normalisation of {name}`TauCeti.CurieWeiss.energy`.
 -/
 
 public section
@@ -50,16 +57,19 @@ namespace TauCeti.CurieWeiss
 
 variable {N : ℕ} {β : ℝ}
 
-/-- The heat-bath mean `tanh (β m'ᵢ + h)` of the spin at `i`, where
-`m'ᵢ = (1 / N) ∑_{j ≠ i} spin x j`. -/
+/-- The heat-bath mean $`\operatorname{tanh}(\beta(m'_i) + h)` of the spin at {lean}`i`, where
+$`m'_i = (1 / N) \sum_{j \ne i} \operatorname{spin}(x, j)`. -/
 private noncomputable def cavityTanh (β h : ℝ) (x : Fin N → Bool) (i : Fin N) : ℝ :=
   tanh (β * ((∑ j ∈ univ.erase i, spin x j) / N) + h)
 
-/-- The conditional mean `(1 / N) ∑ᵢ (spin x i - tanh (β m'ᵢ + h))` of the exchangeable pair. -/
+/-- The conditional mean
+$`(1 / N) \sum_i (\operatorname{spin}(x, i) - \operatorname{tanh}(\beta m'_i + h))` of the
+exchangeable pair. -/
 private noncomputable def steinMean (β h : ℝ) (x : Fin N → Bool) : ℝ :=
   (∑ i, (spin x i - cavityTanh β h x i)) / N
 
-/-- The weight `μ.real {x} * (spin x i - tᵢ x)` changes sign under the flip of the spin at `i`. -/
+/-- The weight $`\mu(\{x\}) \cdot (\operatorname{spin}(x, i) - t_i(x))` changes sign under the flip
+of the spin at {lean}`i`. -/
 private theorem measureReal_bitFlip_mul_spin_sub_cavityTanh (β h : ℝ) (x : Fin N → Bool)
     (i : Fin N) :
     (curieWeiss N β h).real {bitFlip i x} *
@@ -82,8 +92,9 @@ private theorem measureReal_bitFlip_mul_spin_sub_cavityTanh (β h : ℝ) (x : Fi
     rw [spin_of_true hx, Bool.not_true]
     linear_combination hbal
 
-/-- **The exchangeable-pair identity** at a site `i`: for every function `g`,
-`∑ₓ μ{x} (σᵢ - tᵢ) g x = (1 / 2) ∑ₓ μ{x} (σᵢ - tᵢ) (g x - g (flipᵢ x))`. -/
+/-- *The exchangeable-pair identity* at a site {lean}`i`: for every function {lean}`g`,
+$`\sum_x \mu\{x\} (\sigma_i - t_i) g(x) = (1 / 2) \sum_x \mu\{x\} (\sigma_i - t_i) (g(x) - g(\operatorname{flip}_i(x)))`.
+-/
 private theorem sum_mul_spin_sub_cavityTanh_mul (β h : ℝ) (i : Fin N)
     (g : (Fin N → Bool) → ℝ) :
     ∑ x, (curieWeiss N β h).real {x} * (spin x i - cavityTanh β h x i) * g x =
@@ -101,7 +112,7 @@ private theorem sum_mul_spin_sub_cavityTanh_mul (β h : ℝ) (i : Fin N)
   rw [h2]
   linarith
 
-/-- Flipping one spin moves each heat-bath mean by at most `2 β / N`. -/
+/-- Flipping one spin moves each heat-bath mean by at most $`2 \beta / N`. -/
 private theorem abs_cavityTanh_sub_le (hβ : 0 ≤ β) (h : ℝ) (x : Fin N → Bool) (i j : Fin N) :
     |cavityTanh β h x j - cavityTanh β h (bitFlip i x) j| ≤ 2 * β / N := by
   have hsum : |∑ k ∈ univ.erase j, spin x k - ∑ k ∈ univ.erase j, spin (bitFlip i x) k| ≤ 2 := by
@@ -118,7 +129,7 @@ private theorem abs_cavityTanh_sub_le (hβ : 0 ≤ β) (h : ℝ) (x : Fin N → 
     abs_mul, abs_of_nonneg (by positivity), mul_comm 2 β, mul_div_right_comm]
   gcongr
 
-/-- Flipping one spin moves the conditional mean `f` by at most `(2 + 2 β) / N`. -/
+/-- Flipping one spin moves the conditional mean $`f` by at most $`(2 + 2 \beta) / N`. -/
 private theorem abs_steinMean_sub_le (hβ : 0 ≤ β) (h : ℝ) (x : Fin N → Bool)
     (i : Fin N) :
     |steinMean β h x - steinMean β h (bitFlip i x)| ≤ (2 + 2 * β) / N := by
@@ -141,7 +152,8 @@ private theorem abs_steinMean_sub_le (hβ : 0 ≤ β) (h : ℝ) (x : Fin N → B
   linarith [abs_sub (∑ k, (spin x k - spin (bitFlip i x) k))
     (∑ k, (cavityTanh β h x k - cavityTanh β h (bitFlip i x) k))]
 
-/-- The conditional mean `f` lies within `β / N` of `m - tanh (β m + h)`. -/
+/-- The conditional mean $`f` lies within $`\beta / N` of $`m - \operatorname{tanh}(\beta(m) + h)`.
+-/
 private theorem abs_steinMean_sub_le_div (hN : 0 < N) (hβ : 0 ≤ β) (h : ℝ) (x : Fin N → Bool) :
     |steinMean β h x - (magnetization x - tanh (β * magnetization x + h))| ≤ β / N := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
@@ -161,7 +173,7 @@ private theorem abs_steinMean_sub_le_div (hN : 0 < N) (hβ : 0 ≤ β) (h : ℝ)
   calc _ ≤ ∑ _k : Fin N, β / N := (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun k _ ↦ hk k)
     _ = β / N * N := by rw [Fin.sum_const, nsmul_eq_mul, mul_comm]
 
-/-- **The second moment of the conditional mean**: `E[f²] ≤ (2 + 2 β) / N`. -/
+/-- *The second moment of the conditional mean*: $`E[f^2] \le (2 + 2 \beta) / N`. -/
 private theorem sum_measureReal_mul_steinMean_sq_le (hβ : 0 ≤ β) (h : ℝ) :
     ∑ x, (curieWeiss N β h).real {x} * steinMean β h x ^ 2 ≤ (2 + 2 * β) / N := by
   set μ := curieWeiss N β h
@@ -196,7 +208,8 @@ private theorem sum_measureReal_mul_steinMean_sq_le (hβ : 0 ≤ β) (h : ℝ) :
         · simp [h0]
         · field_simp
 
-/-- **Markov's inequality for the conditional mean**: `μ(|f| ≥ ε) ≤ (2 + 2 β) / (N ε²)`. -/
+/-- *Markov's inequality for the conditional mean*:
+$`\mu(|f| \ge \varepsilon) \le (2 + 2 \beta) / (N \varepsilon^2)`. -/
 private theorem measureReal_le_abs_steinMean_le (hβ : 0 ≤ β) (h : ℝ) {ε : ℝ} (hε : 0 < ε) :
     (curieWeiss N β h).real {x | ε ≤ |steinMean β h x|} ≤ (2 + 2 * β) / (N * ε ^ 2) := by
   have hM := mul_meas_ge_le_integral_of_nonneg (μ := curieWeiss N β h)
@@ -207,9 +220,10 @@ private theorem measureReal_le_abs_steinMean_le (hβ : 0 ≤ β) (h : ℝ) {ε :
   rw [← div_div, le_div_iff₀ (by positivity)]
   linarith [sum_measureReal_mul_steinMean_sq_le (N := N) hβ h]
 
-/-- **Concentration on the mean-field equation at finite `N`**: for `N ≥ 1` spins, `β ≥ 0`, every
-field `h` and every `ε > 0`, the magnetisation `m` of the Curie–Weiss law satisfies
-`|m - tanh (β m + h)| > 2 ε` with probability at most `(2 + 2 β) / (N ε²)`. -/
+/-- *Concentration on the mean-field equation at finite {lean}`N`*: for $`N \ge 1` spins,
+$`\beta \ge 0`, every field {lean}`h` and every $`\varepsilon > 0`, the magnetisation $`m` of the
+Curie–Weiss law satisfies $`|m - \operatorname{tanh}(\beta m + h)| > 2 \varepsilon` with probability
+at most $`(2 + 2 \beta) / (N \varepsilon^2)`. -/
 theorem measureReal_two_mul_lt_abs_magnetization_sub_tanh_le (hN : 0 < N) (hβ : 0 ≤ β) (h : ℝ)
     {ε : ℝ} (hε : 0 < ε) :
     (curieWeiss N β h).real

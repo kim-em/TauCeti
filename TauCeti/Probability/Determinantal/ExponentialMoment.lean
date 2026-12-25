@@ -11,43 +11,51 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Matrix.MeasurableSpace
 import TauCeti.Analysis.SpecialFunctions.Exp.ENNReal.Series
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments and tails of determinantal point processes
 
-Let `N` be a determinantal point process with an almost everywhere positive semidefinite kernel
-`K` with respect to `μ`, and let `W` be a bounded window on which the diagonal of `K` has finite
-integral `Λ(W) = ∫_W K x x dμ`. The `n`-th factorial moment of the count `N(W)` is the integral of
-the `n`-th kernel determinant over `Wⁿ`, and Hadamard's inequality bounds it by `Λ(W)ⁿ`, the
-`n`-th factorial moment of a Poisson count of mean `Λ(W)`. Expanding `(1 + s) ^ N(W)` in falling
-factorials of `N(W)` turns this into a bound on exponential moments:
-`𝔼 (1 + s) ^ N(W) ≤ exp (s Λ(W))` for every `s ≥ 0`, the value for the Poisson count. Markov's
-inequality then gives exponential tails, `P(N(W) > k) ≤ exp (s Λ(W)) / (1 + s) ^ (k + 1)`.
+Let $`N` be a determinantal point process with an almost everywhere positive semidefinite kernel
+$`K` with respect to $`\mu`, and let $`W` be a bounded window on which the diagonal of $`K` has
+finite integral $`\Lambda(W) = \int_W K(x, x) \, d\mu`. The $`n`-th factorial moment of the count
+$`N(W)` is the integral of the $`n`-th kernel determinant over $`W^n`, and Hadamard's inequality
+bounds it by $`\Lambda(W)^n`, the $`n`-th factorial moment of a Poisson count of mean $`\Lambda(W)`.
+Expanding $`(1 + s)^N(W)` in falling factorials of $`N(W)` turns this into a bound on exponential
+moments: $`\mathbb{E} (1 + s)^N(W) \le \exp (s \Lambda(W))` for every $`s \ge 0`, the value for the
+Poisson count. Markov's inequality then gives exponential tails,
+$`P(N(W) > k) \le \exp (s \Lambda(W)) / (1 + s)^{k + 1}`.
 
 The exponential moments are also what makes the factorial moments determine the law of the
 process: they make the expansions of the generating functions of the counts in factorial moments
 absolutely integrable, which gives the void probability series
-`P(N(W) = 0) = ∑ₙ (-1)ⁿ / n! ∫_{Wⁿ} det [K (xᵢ, xⱼ)] dμⁿ`
-(`TauCeti.Probability.Determinantal.GeneratingFunction`).
+$`P(N(W) = 0) = \sum_n \frac{(-1)^n}{n!} \int_{W^n} \det [K(x_i, x_j)] \, d\mu^n`
+({module -checked}`TauCeti.Probability.Determinantal.GeneratingFunction`).
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.integral_prod_descFactorial_count`: the factorial count moments of
-  disjoint bounded windows are the integrals of the kernel determinants over the products of the
+* {forward}`TauCeti.IsDeterminantal.integral_prod_descFactorial_count`: the factorial count moments
+  of disjoint bounded windows are the integrals of the kernel determinants over the products of the
   windows, in real form.
-* `TauCeti.IsDeterminantal.integrable_prod_descFactorial_count`: for an almost everywhere positive
-  semidefinite kernel, these factorial count moments are finite when the diagonal of `K` has finite
-  integral over the windows.
-* `TauCeti.IsDeterminantal.integral_descFactorial_count`: the factorial moments of the count of
-  one bounded window are the integrals of the kernel determinants over its powers, in real form.
-* `TauCeti.IsDeterminantal.lintegral_one_add_pow_count_le_tsum`: the generating-function bound
-  by a series for `s : ℝ≥0∞`, without assuming finiteness of the diagonal integral; it combines
-  the bound `Λ(W)ⁿ` on the factorial moments (`lintegral_descFactorial_count_le_pow`) with the
-  binomial expansion of `(1 + s) ^ N(W)`.
-* `TauCeti.IsDeterminantal.lintegral_one_add_pow_count_le`: `𝔼 (1 + s) ^ N(W) ≤ exp (s Λ(W))`.
-* `TauCeti.IsDeterminantal.measure_lt_count_le`: the exponential tail bound for each `s ≥ 0`.
-* `TauCeti.IsDeterminantal.exists_measure_lt_count_le_exp`: `P(N(W) > k) ≤ C e^{-ck}` for some
-  `c > 0`.
+* {forward}`TauCeti.IsDeterminantal.integrable_prod_descFactorial_count`: for an almost everywhere
+  positive semidefinite kernel, these factorial count moments are finite when the diagonal of $`K`
+  has finite integral over the windows.
+* {forward}`TauCeti.IsDeterminantal.integral_descFactorial_count`: the factorial moments of the
+  count of one bounded window are the integrals of the kernel determinants over its powers, in real
+  form.
+* {forward}`TauCeti.IsDeterminantal.lintegral_one_add_pow_count_le_tsum`: the generating-function
+  bound by a series for $`s : \mathbb{R}\ge0\infty`, without assuming finiteness of the diagonal
+  integral; it combines the bound $`\Lambda(W)^n` on the factorial moments
+  ({name (full := TauCeti.IsDeterminantal.lintegral_descFactorial_count_le_pow)}`lintegral_descFactorial_count_le_pow`)
+  with the binomial expansion of $`(1 + s)^N(W)`.
+* {forward}`TauCeti.IsDeterminantal.lintegral_one_add_pow_count_le`:
+  $`\mathbb{E} (1 + s)^N(W) \le \exp (s \Lambda(W))`.
+* {forward}`TauCeti.IsDeterminantal.measure_lt_count_le`: the exponential tail bound for each
+  $`s \ge 0`.
+* {forward}`TauCeti.IsDeterminantal.exists_measure_lt_count_le_exp`: $`P(N(W) > k) \le C e^{-ck}`
+  for some $`c > 0`.
 
 ## References
 
@@ -72,18 +80,21 @@ namespace IsDeterminantal
 variable {Ω S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpace S]
   {P : Measure Ω} {N : Ω → PointMeasure S} {K : S → S → 𝕜} {μ : Measure S} {W : Set S}
 
-/-- The product `∏ⱼ N(B j)^{(nⱼ)}` of falling factorials of the counts of measurable windows, where
-`nⱼ` is the number of indices `p` with `c p = j`, is a measurable function on the sample space. -/
+/-- The product $`\prod_j N(B(j))^{(n_j)}` of falling factorials of the counts of measurable
+windows, where $`n_j` is the number of indices $`p` with $`c(p) = j`, is a measurable function on
+the sample space.
+-/
 theorem measurable_prod_descFactorial_count (h : IsDeterminantal P N K μ) {m k : ℕ}
     {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j)) (c : Fin k → Fin m) :
     Measurable fun ω ↦ ∏ j, ((N ω).count (B j)).toNat.descFactorial #{p | c p = j} :=
   Finset.measurable_prod _ fun j _ ↦ (PointMeasure.measurable_comp_toNat_count (hB j)
     fun a ↦ a.descFactorial #{p | c p = j}).comp h.measurable
 
-/-- **The factorial count moments of disjoint windows**, in real form:
-`𝔼 ∏ⱼ N(B j)^{(nⱼ)} = ∫ det [K (xᵢ, xⱼ)] dμᵏ` over `B (c 0) × ⋯ × B (c (k - 1))`, where `nⱼ` is
-the number of indices `p` with `c p = j`. No integrability is assumed: when the factorial moment
-is infinite, both sides are `0`. -/
+/-- *The factorial count moments of disjoint windows*, in real form:
+$`\mathbb{E} \prod_j N(B(j))^{(n_j)} = \int \det [K(x_i, x_j)] \, d\mu^k` over
+$`B (c 0) \times \cdots \times B (c (k - 1))`, where $`n_j` is the number of indices $`p` with
+$`c(p) = j`. No integrability is assumed: when the factorial moment is infinite, both sides are
+$`0`. -/
 theorem integral_prod_descFactorial_count (h : IsDeterminantal P N K μ) {m k : ℕ}
     {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j)) (hBc : ∀ j, IsCompact (closure (B j)))
     (hd : Pairwise (Disjoint on B)) (c : Fin k → Fin m) :
@@ -103,10 +114,10 @@ theorem integral_prod_descFactorial_count (h : IsDeterminantal P N K μ) {m k : 
   refine lintegral_congr fun ω ↦ ?_
   rw [ENNReal.ofReal_natCast, PointMeasure.factorialCountMoment_def, Nat.cast_prod]
 
-/-- **The factorial count moments of disjoint windows are finite**: for an almost everywhere
-positive semidefinite kernel and disjoint bounded windows on which the diagonal of `K` has finite
-integral, `∏ⱼ N(B j)^{(nⱼ)}` is integrable, where `nⱼ` is the number of indices `p` with
-`c p = j`. -/
+/-- *The factorial count moments of disjoint windows are finite*: for an almost everywhere positive
+semidefinite kernel and disjoint bounded windows on which the diagonal of {lean}`K` has finite
+integral, $`\prod_j N(B(j))^{(n_j)}` is integrable, where $`n_j` is the number of indices $`p` with
+$`c(p) = j`. -/
 theorem integrable_prod_descFactorial_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {m k : ℕ} {B : Fin m → Set S} (hB : ∀ j, MeasurableSet (B j))
     (hBc : ∀ j, IsCompact (closure (B j))) (hd : Pairwise (Disjoint on B))
@@ -125,9 +136,9 @@ theorem integrable_prod_descFactorial_count [SigmaFinite μ] (h : IsDeterminanta
   exact (h.lintegral_factorialCountMoment_le_prod hK B c hB hBc hd).trans_lt
     (ENNReal.prod_lt_top fun i _ ↦ (hfin _).lt_top)
 
-/-- **The factorial moments of the count of a bounded window**, in real form:
-`𝔼 N(W)^{(n)} = ∫_{Wⁿ} det [K (xᵢ, xⱼ)] dμⁿ` as Bochner integrals. This is the factorial count
-moment with all indices assigned to the single window `W`. -/
+/-- *The factorial moments of the count of a bounded window*, in real form:
+$`\mathbb{E} N(W)^{(n)} = \int_{W^n} \det [K(x_i, x_j)] \, d\mu^n` as Bochner integrals. This is the
+factorial count moment with all indices assigned to the single window {lean}`W`. -/
 theorem integral_descFactorial_count (h : IsDeterminantal P N K μ) (hW : MeasurableSet W)
     (hWc : IsCompact (closure W)) (n : ℕ) :
     ∫ ω, (((N ω).count W).toNat.descFactorial n : ℝ) ∂P =
@@ -136,10 +147,10 @@ theorem integral_descFactorial_count (h : IsDeterminantal P N K μ) (hW : Measur
   simpa using h.integral_prod_descFactorial_count (B := fun _ : Fin 1 ↦ W) (fun _ ↦ hW)
     (fun _ ↦ hWc) Subsingleton.pairwise (fun _ : Fin n ↦ 0)
 
-/-- **The probability generating function of a count.** For an almost everywhere positive
-semidefinite kernel, a bounded window `W` and `s : ℝ≥0∞`,
-`𝔼 (1 + s) ^ N(W) ≤ ∑ⱼ (s a) ^ j / j!` with `a = ∫_W K x x dμ`. The right side is infinite when
-`s a` is. -/
+/-- *The probability generating function of a count.* For an almost everywhere positive semidefinite
+kernel, a bounded window {lean}`W` and $`s : \mathbb{R}\ge0\infty`,
+$`\mathbb{E} (1 + s)^{N(W)} \le \sum_j \frac{(s a)^j}{j!}` with $`a = \int_W K(x, x) \, d\mu`. The
+right side is infinite when $`s a` is. -/
 theorem lintegral_one_add_pow_count_le_tsum [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W)) (s : ℝ≥0∞) :
     ∫⁻ ω, (1 + s) ^ ((N ω).count W).toNat ∂P ≤
@@ -154,10 +165,10 @@ theorem lintegral_one_add_pow_count_le_tsum [SigmaFinite μ] (h : IsDeterminanta
   gcongr
   exact h.lintegral_descFactorial_count_le_pow hK hW hWc j
 
-/-- **Exponential moments of counts**: for an almost everywhere positive semidefinite kernel whose
-diagonal has finite integral `Λ(W) = ∫_W K x x dμ` over a bounded window `W`,
-`𝔼 (1 + s) ^ N(W) ≤ exp (s Λ(W))` for every `s ≥ 0`. The right side is the value of the left side
-for a Poisson count of mean `Λ(W)`. -/
+/-- *Exponential moments of counts*: for an almost everywhere positive semidefinite kernel whose
+diagonal has finite integral $`\Lambda(W) = \int_W K(x, x) \, d\mu` over a bounded window {lean}`W`,
+$`\mathbb{E} (1 + s)^N(W) \le \exp (s \Lambda(W))` for every $`s \ge 0`. The right side is the value
+of the left side for a Poisson count of mean $`\Lambda(W)`. -/
 theorem lintegral_one_add_pow_count_le [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) (s : ℝ≥0) :
@@ -168,8 +179,9 @@ theorem lintegral_one_add_pow_count_le [SigmaFinite μ] (h : IsDeterminantal P N
   rw [← ENNReal.tsum_ofReal_pow_div_factorial (by positivity),
     ENNReal.ofReal_mul s.coe_nonneg, ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_toReal hfin]
 
-/-- **Exponential tails of counts**: under the hypotheses of the exponential moment bound,
-`P(N(W) > k) ≤ exp (s Λ(W)) / (1 + s) ^ (k + 1)` for every `s ≥ 0` and every `k`. -/
+/-- *Exponential tails of counts*: under the hypotheses of the exponential moment bound,
+$`P(N(W) > k) \le \exp (s \Lambda(W)) / (1 + s)^{k + 1}` for every $`s \ge 0` and every {lean}`k`.
+-/
 theorem measure_lt_count_le [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) (s : ℝ≥0) (k : ℕ) :
@@ -190,9 +202,9 @@ theorem measure_lt_count_le [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (pow_ne_zero _ (by simp)) (ENNReal.pow_ne_top (by simp))).trans ?_)
   exact ENNReal.div_le_div_right (h.lintegral_one_add_pow_count_le hK hW hWc hfin s) _
 
-/-- **Exponential tails of counts**, existential form: under the hypotheses of the exponential
-moment bound, `P(N(W) > k) ≤ C e^{-ck}` for some `c > 0` and `C` and every `k`. One can take
-`c = log 2` and `C = exp (Λ(W)) / 2`. -/
+/-- *Exponential tails of counts*, existential form: under the hypotheses of the exponential
+moment bound, $`P(N(W) > k) \le C e^{-ck}` for some $`c > 0` and $`C` and every $`k`. One can take
+$`c = \log 2` and $`C = \exp (\Lambda(W)) / 2`. -/
 theorem exists_measure_lt_count_le_exp [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hW : MeasurableSet W) (hWc : IsCompact (closure W))
     (hfin : ∫⁻ x in W, ENNReal.ofReal (RCLike.re (K x x)) ∂μ ≠ ∞) :

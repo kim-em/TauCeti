@@ -11,66 +11,87 @@ public import TauCeti.Probability.Distributions.Laplace.Basic
 import TauCeti.Probability.Cdf.Density
 import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymmetric Laplace distribution
 
-The asymmetric Laplace law with location `m`, left rate `l` and right rate `r` is the law of
-`m + X - Y` for independent exponential variables `X` of rate `r` and `Y` of rate `l`. It glues
-two exponential tails at `m`: its density is `l * r / (l + r) * exp (l * (x - m))` for `x ≤ m` and
-`l * r / (l + r) * exp (-(r * (x - m)))` for `m < x`. Equal rates `l = r` give the Laplace law of
-scale `r⁻¹`.
+The asymmetric Laplace law with location $`m`, left rate $`l` and right rate $`r` is the law of
+$`m + X - Y` for independent exponential variables $`X` of rate $`r` and $`Y` of rate $`l`. It glues
+two exponential tails at $`m`: its density is $`l \cdot r / (l + r) \cdot \exp (l \cdot (x - m))`
+for $`x \le m` and $`l \cdot r / (l + r) \cdot \exp (-(r \cdot (x - m)))` for $`m < x`. Equal rates
+$`l = r` give the Laplace law of scale $`r^{-1}`.
 
 This file defines the law from the exponential construction, identifies it as the Lebesgue measure
-weighted by the glued density, and computes its cdf, characteristic function, mean and variance.
-At positive rates the cdf is continuous and strictly increasing, and the support is all of `ℝ`.
+weighted by the glued density, and computes its cdf, characteristic function, mean and variance. At
+positive rates the cdf is continuous and strictly increasing, and the support is all of
+$`\mathbb{R}`.
 
-**Boundary.** Both rates must be positive. For `l ≤ 0` or `r ≤ 0` the measure and both densities
-are *defined* to vanish (`asymmetricLaplaceMeasure_of_nonpos_left`,
-`asymmetricLaplaceMeasure_of_nonpos_right`); formulas describing the probability law carry
-`0 < l` and `0 < r` as hypotheses. Mathlib's `expMeasure` also vanishes at a nonpositive rate, so
-the exponential construction (`asymmetricLaplaceMeasure_eq_map`,
-`ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure`) holds at every parameter.
+*Boundary.* Both rates must be positive. For $`l \le 0` or $`r \le 0` the measure and both densities
+are _defined_ to vanish
+({forward (full := TauCeti.Probability.asymmetricLaplaceMeasure_of_nonpos_left)}`asymmetricLaplaceMeasure_of_nonpos_left`,
+{forward (full := TauCeti.Probability.asymmetricLaplaceMeasure_of_nonpos_right)}`asymmetricLaplaceMeasure_of_nonpos_right`);
+formulas describing the probability law carry $`0 < l` and $`0 < r` as hypotheses. Mathlib's
+{forward_lean (ns := ProbabilityTheory.IndepFun)}`expMeasure` also vanishes at a nonpositive rate,
+so the exponential construction
+({forward (full := TauCeti.Probability.asymmetricLaplaceMeasure_eq_map)}`asymmetricLaplaceMeasure_eq_map`,
+{forward}`ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure`) holds at every parameter.
 
 ## Main definitions
 
-* `TauCeti.Probability.asymmetricLaplacePDFReal` — the real-valued density;
-* `TauCeti.Probability.asymmetricLaplacePDF` — its `ℝ≥0∞`-valued companion;
-* `TauCeti.Probability.asymmetricLaplaceMeasure` — the law, as the pushforward of a product of two
-  exponential laws under `(x, y) ↦ m + x - y`.
+* {forward}`TauCeti.Probability.asymmetricLaplacePDFReal` — the real-valued density;
+* {forward}`TauCeti.Probability.asymmetricLaplacePDF` — its $`\mathbb{R}\ge0\infty`-valued
+  companion;
+* {forward}`TauCeti.Probability.asymmetricLaplaceMeasure` — the law, as the pushforward of a product
+  of two exponential laws under $`(x, y) \mapsto m + x - y`.
 
 ## Main results
 
-* `isProbabilityMeasure_asymmetricLaplaceMeasure` — it is a probability measure for positive rates;
-* `ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure` — `m + X - Y` has this law
-  for independent exponential variables `X` and `Y`;
-* `charFun_asymmetricLaplaceMeasure` — the characteristic function
-  `exp (i m t) * r * l / ((r - i t) * (l + i t))`;
-* `asymmetricLaplaceMeasure_eq_withDensity` — the law is Lebesgue measure weighted by
-  `asymmetricLaplacePDF`, for every choice of parameters;
-* `hasPDF_of_hasLaw_asymmetricLaplaceMeasure`,
-  `pdf_eq_asymmetricLaplacePDF_of_hasLaw_asymmetricLaplaceMeasure` and
-  `rnDeriv_asymmetricLaplaceMeasure` — the density API;
-* `cdf_asymmetricLaplaceMeasure_eq` — the cdf is `r / (l + r) * exp (l * (x - m))` up to the
-  location and `1 - l / (l + r) * exp (-(r * (x - m)))` above it;
-* `memLp_id_asymmetricLaplaceMeasure` and `integrable_id_asymmetricLaplaceMeasure` — the identity
-  is square-integrable, hence integrable;
-* `integral_id_asymmetricLaplaceMeasure` and `variance_id_asymmetricLaplaceMeasure` — the mean
-  `m + r⁻¹ - l⁻¹` and the variance `(r ^ 2)⁻¹ + (l ^ 2)⁻¹`;
-* `asymmetricLaplaceMeasure_self` — equal rates give the Laplace law of scale `r⁻¹`;
-* `measurable_asymmetricLaplaceMeasure` — the family is measurable in its three parameters.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_asymmetricLaplaceMeasure)}`isProbabilityMeasure_asymmetricLaplaceMeasure`
+  — it is a probability measure for positive rates;
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure` — $`m + X - Y` has this law
+  for independent exponential variables $`X` and $`Y`;
+* {forward (full := TauCeti.Probability.charFun_asymmetricLaplaceMeasure)}`charFun_asymmetricLaplaceMeasure`
+  — the characteristic function $`\exp(i(m, t)) \cdot r \cdot l / ((r - i(t)) \cdot (l + i(t)))`;
+* {forward (full := TauCeti.Probability.asymmetricLaplaceMeasure_eq_withDensity)}`asymmetricLaplaceMeasure_eq_withDensity`
+  — the law is Lebesgue measure weighted by
+  {forward (full := TauCeti.Probability.asymmetricLaplacePDF)}`asymmetricLaplacePDF`, for every
+  choice of parameters;
+* {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_asymmetricLaplaceMeasure)}`hasPDF_of_hasLaw_asymmetricLaplaceMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_asymmetricLaplacePDF_of_hasLaw_asymmetricLaplaceMeasure)}`pdf_eq_asymmetricLaplacePDF_of_hasLaw_asymmetricLaplaceMeasure`
+  and
+  {forward (full := TauCeti.Probability.rnDeriv_asymmetricLaplaceMeasure)}`rnDeriv_asymmetricLaplaceMeasure`
+  — the density API;
+* {forward (full := TauCeti.Probability.cdf_asymmetricLaplaceMeasure_eq)}`cdf_asymmetricLaplaceMeasure_eq`
+  — the cdf is $`r / (l + r) \cdot \exp (l \cdot (x - m))` up to the location and
+  $`1 - l / (l + r) \cdot \exp (-(r \cdot (x - m)))` above it;
+* {forward (full := TauCeti.Probability.memLp_id_asymmetricLaplaceMeasure)}`memLp_id_asymmetricLaplaceMeasure`
+  and
+  {forward (full := TauCeti.Probability.integrable_id_asymmetricLaplaceMeasure)}`integrable_id_asymmetricLaplaceMeasure`
+  — the identity is square-integrable, hence integrable;
+* {forward (full := TauCeti.Probability.integral_id_asymmetricLaplaceMeasure)}`integral_id_asymmetricLaplaceMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_asymmetricLaplaceMeasure)}`variance_id_asymmetricLaplaceMeasure`
+  — the mean $`m + r^{-1} - l^{-1}` and the variance $`(r^2)^{-1} + (l^2)^{-1}`;
+* {forward (full := TauCeti.Probability.asymmetricLaplaceMeasure_self)}`asymmetricLaplaceMeasure_self`
+  — equal rates give the Laplace law of scale $`r^{-1}`;
+* {forward (full := TauCeti.Probability.measurable_asymmetricLaplaceMeasure)}`measurable_asymmetricLaplaceMeasure`
+  — the family is measurable in its three parameters.
 
 ## Implementation
 
 The density is identified through characteristic functions. On the construction side the integrand
-`exp (i t (m + x - y))` factors over the product measure, so `charFun_expMeasure` gives the
-transform at once. On the density side each half-line integral is a complex exponential integral,
-evaluated by `integral_exp_mul_complex_Iic` and `integral_exp_mul_complex_Ioi`. The mean and
-variance are read off the construction rather than integrated against the density.
+$`\exp(i(t, m + x - y))` factors over the product measure, so
+{name (full := TauCeti.Probability.charFun_expMeasure)}`charFun_expMeasure` gives the transform at
+once. On the density side each half-line integral is a complex exponential integral, evaluated by
+{name}`integral_exp_mul_complex_Iic` and {name}`integral_exp_mul_complex_Ioi`. The mean and variance
+are read off the construction rather than integrated against the density.
 
 ## References
 
-* S. Kotz, T. J. Kozubowski, K. Podgórski, *The Laplace Distribution and Generalizations*,
+* S. Kotz, T. J. Kozubowski, K. Podgórski, _The Laplace Distribution and Generalizations_,
   Birkhäuser (2001), ch. 3.
 -/
 
@@ -90,21 +111,22 @@ variable {m l r x : ℝ}
 
 /-! ### The density -/
 
-/-- The density of the asymmetric Laplace law with location `m`, left rate `l` and right rate
-`r`, as a real-valued function.
+/-- The density of the asymmetric Laplace law with location {lean}`m`, left rate {lean}`l` and right
+rate {lean}`r`, as a real-valued function.
 
-If `l ≤ 0` or `r ≤ 0` there is no such law and the density is `0`. -/
+If $`l \le 0` or $`r \le 0` there is no such law and the density is $`0`. -/
 def asymmetricLaplacePDFReal (m l r x : ℝ) : ℝ :=
   if 0 < l ∧ 0 < r then
     if x ≤ m then l * r / (l + r) * Real.exp (l * (x - m))
     else l * r / (l + r) * Real.exp (-(r * (x - m)))
   else 0
 
-/-- The density of the asymmetric Laplace law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the asymmetric Laplace law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def asymmetricLaplacePDF (m l r x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (asymmetricLaplacePDFReal m l r x)
 
-/-- The `ℝ≥0∞`-valued asymmetric Laplace density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued asymmetric Laplace density is the coercion of the real-valued
+one. -/
 theorem asymmetricLaplacePDF_eq_ofReal (m l r x : ℝ) :
     asymmetricLaplacePDF m l r x = ENNReal.ofReal (asymmetricLaplacePDFReal m l r x) := by
   rw [asymmetricLaplacePDF]
@@ -151,34 +173,36 @@ theorem asymmetricLaplacePDFReal_pos (hl : 0 < l) (hr : 0 < r) (m x : ℝ) :
   · rw [asymmetricLaplacePDFReal_of_lt hl hr hx]
     exact mul_pos hc (Real.exp_pos _)
 
-/-- The two asymmetric Laplace densities agree under `ENNReal.toReal`. -/
+/-- The two asymmetric Laplace densities agree under {name}`ENNReal.toReal`. -/
 @[simp]
 theorem toReal_asymmetricLaplacePDF (m l r x : ℝ) :
     (asymmetricLaplacePDF m l r x).toReal = asymmetricLaplacePDFReal m l r x :=
   ENNReal.toReal_ofReal (asymmetricLaplacePDFReal_nonneg m l r x)
 
-/-- For a nonpositive left rate the `ℝ≥0∞`-valued density vanishes. -/
+/-- For a nonpositive left rate the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem asymmetricLaplacePDF_of_nonpos_left (hl : l ≤ 0) (m r x : ℝ) :
     asymmetricLaplacePDF m l r x = 0 := by
   rw [asymmetricLaplacePDF_eq_ofReal, asymmetricLaplacePDFReal_of_nonpos_left hl,
     ENNReal.ofReal_zero]
 
-/-- For a nonpositive right rate the `ℝ≥0∞`-valued density vanishes. -/
+/-- For a nonpositive right rate the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem asymmetricLaplacePDF_of_nonpos_right (hr : r ≤ 0) (m l x : ℝ) :
     asymmetricLaplacePDF m l r x = 0 := by
   rw [asymmetricLaplacePDF_eq_ofReal, asymmetricLaplacePDFReal_of_nonpos_right hr,
     ENNReal.ofReal_zero]
 
-/-- At or below the location the `ℝ≥0∞`-valued density is the rising exponential branch. -/
+/-- At or below the location the $`\mathbb{R}\ge0\infty`-valued density is the rising exponential
+branch. -/
 @[simp]
 theorem asymmetricLaplacePDF_of_le (hl : 0 < l) (hr : 0 < r) (hx : x ≤ m) :
     asymmetricLaplacePDF m l r x =
       ENNReal.ofReal (l * r / (l + r) * Real.exp (l * (x - m))) := by
   rw [asymmetricLaplacePDF_eq_ofReal, asymmetricLaplacePDFReal_of_le hl hr hx]
 
-/-- Above the location the `ℝ≥0∞`-valued density is the decaying exponential branch. -/
+/-- Above the location the $`\mathbb{R}\ge0\infty`-valued density is the decaying exponential
+branch. -/
 @[simp]
 theorem asymmetricLaplacePDF_of_lt (hl : 0 < l) (hr : 0 < r) (hx : m < x) :
     asymmetricLaplacePDF m l r x =
@@ -194,7 +218,7 @@ theorem measurable_asymmetricLaplacePDFReal (m l r : ℝ) :
   · exact Measurable.ite measurableSet_Iic (by fun_prop) (by fun_prop)
   · exact measurable_const
 
-/-- The `ℝ≥0∞`-valued asymmetric Laplace density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued asymmetric Laplace density is measurable. -/
 @[fun_prop]
 theorem measurable_asymmetricLaplacePDF (m l r : ℝ) :
     Measurable (asymmetricLaplacePDF m l r) :=
@@ -202,7 +226,7 @@ theorem measurable_asymmetricLaplacePDF (m l r : ℝ) :
 
 /-! ### Mass of the two half-lines -/
 
-/-- At or below the location the density is a constant multiple of `exp (l * y)`. -/
+/-- At or below the location the density is a constant multiple of $`\exp (l \cdot y)`. -/
 private lemma asymmetricLaplacePDFReal_eq_mul_exp_of_le (hl : 0 < l) (hr : 0 < r) {y : ℝ}
     (hy : y ≤ m) :
     asymmetricLaplacePDFReal m l r y =
@@ -210,7 +234,7 @@ private lemma asymmetricLaplacePDFReal_eq_mul_exp_of_le (hl : 0 < l) (hr : 0 < r
   rw [asymmetricLaplacePDFReal_of_le hl hr hy, mul_assoc, ← Real.exp_add]
   ring_nf
 
-/-- Above the location the density is a constant multiple of `exp (-r * y)`. -/
+/-- Above the location the density is a constant multiple of $`\exp (-r \cdot y)`. -/
 private lemma asymmetricLaplacePDFReal_eq_mul_exp_of_lt (hl : 0 < l) (hr : 0 < r) {y : ℝ}
     (hy : m < y) :
     asymmetricLaplacePDFReal m l r y =
@@ -259,7 +283,7 @@ theorem integrable_asymmetricLaplacePDFReal (m l r : ℝ) :
     · simp [funext (asymmetricLaplacePDFReal_of_nonpos_right (not_lt.mp hr) m l)]
   · simp [funext (asymmetricLaplacePDFReal_of_nonpos_left (not_lt.mp hl) m r)]
 
-/-- The asymmetric Laplace density integrates to `1`. -/
+/-- The asymmetric Laplace density integrates to $`1`. -/
 theorem integral_asymmetricLaplacePDFReal (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
     ∫ y, asymmetricLaplacePDFReal m l r y = 1 := by
   rw [← integral_add_compl (s := Iic m) measurableSet_Iic
@@ -270,7 +294,7 @@ theorem integral_asymmetricLaplacePDFReal (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
   field_simp
   ring
 
-/-- The `ℝ≥0∞`-valued asymmetric Laplace density has total mass `1`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued asymmetric Laplace density has total mass $`1`. -/
 theorem lintegral_asymmetricLaplacePDF_eq_one (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
     ∫⁻ y, asymmetricLaplacePDF m l r y = 1 := by
   simp_rw [asymmetricLaplacePDF_eq_ofReal]
@@ -280,19 +304,21 @@ theorem lintegral_asymmetricLaplacePDF_eq_one (hl : 0 < l) (hr : 0 < r) (m : ℝ
 
 /-! ### The measure -/
 
-/-- The asymmetric Laplace law with location `m`, left rate `l` and right rate `r`: the law of
-`m + X - Y` for independent exponential variables `X` of rate `r` and `Y` of rate `l`.
+/-- The asymmetric Laplace law with location {lean}`m`, left rate {lean}`l` and right rate
+{lean}`r`: the law of $`m + X - Y` for independent exponential variables $`X` of rate {lean}`r` and
+$`Y` of rate {lean}`l`.
 
-If `l ≤ 0` or `r ≤ 0` this is the zero measure, not a probability measure; see
-`asymmetricLaplaceMeasure_of_nonpos_left` and `asymmetricLaplaceMeasure_of_nonpos_right`. -/
+If $`l \le 0` or $`r \le 0` this is the zero measure, not a probability measure; see
+{forward}`asymmetricLaplaceMeasure_of_nonpos_left` and
+{forward}`asymmetricLaplaceMeasure_of_nonpos_right`. -/
 def asymmetricLaplaceMeasure (m l r : ℝ) : Measure ℝ :=
   if 0 < l ∧ 0 < r then
     ((expMeasure r).prod (expMeasure l)).map fun z => m + z.1 - z.2
   else 0
 
 /-- The asymmetric Laplace law is the pushforward of a product of exponential laws under
-`(x, y) ↦ m + x - y`. This holds at every parameter: for a nonpositive rate both sides are the zero
-measure. -/
+$`(x, y) \mapsto m + x - y`. This holds at every parameter: for a nonpositive rate both sides are
+the zero measure. -/
 theorem asymmetricLaplaceMeasure_eq_map (m l r : ℝ) :
     asymmetricLaplaceMeasure m l r =
       ((expMeasure r).prod (expMeasure l)).map fun z => m + z.1 - z.2 := by
@@ -315,7 +341,7 @@ theorem asymmetricLaplaceMeasure_of_nonpos_right (hr : r ≤ 0) (m l : ℝ) :
     asymmetricLaplaceMeasure m l r = 0 := by
   rw [asymmetricLaplaceMeasure, ite_eq_right fun h => (not_lt.mpr hr) h.2]
 
-/-- **For positive rates the asymmetric Laplace law is a probability measure.** -/
+/-- *For positive rates the asymmetric Laplace law is a probability measure.* -/
 theorem isProbabilityMeasure_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
     IsProbabilityMeasure (asymmetricLaplaceMeasure m l r) := by
   have := isProbabilityMeasure_expMeasure hl
@@ -327,7 +353,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-! ### The characteristic function -/
 
-/-- **The characteristic function of the asymmetric Laplace law**, read off the exponential
+/-- *The characteristic function of the asymmetric Laplace law*, read off the exponential
 construction. -/
 @[simp]
 theorem charFun_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m t : ℝ) :
@@ -433,7 +459,7 @@ private lemma charFun_withDensity_asymmetricLaplacePDF (hl : 0 < l) (hr : 0 < r)
   field_simp
   ring
 
-/-- **The asymmetric Laplace law has the glued exponential density.** This holds for every
+/-- *The asymmetric Laplace law has the glued exponential density.* This holds for every
 choice of parameters: for a nonpositive rate both sides are the zero measure. -/
 theorem asymmetricLaplaceMeasure_eq_withDensity (m l r : ℝ) :
     asymmetricLaplaceMeasure m l r = volume.withDensity (asymmetricLaplacePDF m l r) := by
@@ -463,7 +489,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against an asymmetric Laplace measure
+/-- *Integrability transfer.* A function is integrable against an asymmetric Laplace measure
 exactly when its density-weighted version is Lebesgue integrable. -/
 theorem integrable_asymmetricLaplaceMeasure_iff (m l r : ℝ) {g : ℝ → E} :
     Integrable g (asymmetricLaplaceMeasure m l r) ↔
@@ -473,7 +499,7 @@ theorem integrable_asymmetricLaplaceMeasure_iff (m l r : ℝ) {g : ℝ → E} :
     (measurable_asymmetricLaplacePDFReal m l r).aemeasurable
     (ae_of_all _ (asymmetricLaplacePDFReal_nonneg m l r))
 
-/-- **Integral transfer.** An integral against an asymmetric Laplace measure is the
+/-- *Integral transfer.* An integral against an asymmetric Laplace measure is the
 density-weighted Lebesgue integral. -/
 theorem integral_asymmetricLaplaceMeasure_eq (m l r : ℝ) (g : ℝ → E) :
     ∫ y, g y ∂asymmetricLaplaceMeasure m l r = ∫ y, asymmetricLaplacePDFReal m l r y • g y := by
@@ -494,7 +520,7 @@ theorem hasPDF_of_hasLaw_asymmetricLaplaceMeasure
   HasLaw.hasPDF (asymmetricLaplaceMeasure_eq_withDensity m l r ▸ hX)
     (measurable_asymmetricLaplacePDF m l r).aemeasurable
 
-/-- The density of an asymmetric Laplace law is `asymmetricLaplacePDF`. -/
+/-- The density of an asymmetric Laplace law is {name}`asymmetricLaplacePDF`. -/
 theorem pdf_eq_asymmetricLaplacePDF_of_hasLaw_asymmetricLaplaceMeasure
     (hX : HasLaw X (asymmetricLaplaceMeasure m l r) P) :
     pdf X P volume =ᵐ[volume] asymmetricLaplacePDF m l r :=
@@ -502,7 +528,7 @@ theorem pdf_eq_asymmetricLaplacePDF_of_hasLaw_asymmetricLaplaceMeasure
     (measurable_asymmetricLaplacePDF m l r).aemeasurable
 
 /-- The Radon–Nikodym derivative of an asymmetric Laplace law against Lebesgue measure is
-`asymmetricLaplacePDF`. -/
+{name}`asymmetricLaplacePDF`. -/
 theorem rnDeriv_asymmetricLaplaceMeasure (m l r : ℝ) :
     (asymmetricLaplaceMeasure m l r).rnDeriv volume =ᵐ[volume] asymmetricLaplacePDF m l r := by
   rw [asymmetricLaplaceMeasure_eq_withDensity]
@@ -518,7 +544,7 @@ private lemma measureReal_asymmetricLaplaceMeasure {s : Set ℝ} (hs : Measurabl
     (ae_of_all _ (asymmetricLaplacePDFReal_nonneg m l r)) hs.nullMeasurableSet
     (measurable_asymmetricLaplacePDFReal m l r).aemeasurable
 
-/-- **The cumulative distribution function of the asymmetric Laplace law.** -/
+/-- *The cumulative distribution function of the asymmetric Laplace law.* -/
 theorem cdf_asymmetricLaplaceMeasure_eq (hl : 0 < l) (hr : 0 < r) (m x : ℝ) :
     cdf (asymmetricLaplaceMeasure m l r) x =
       if x ≤ m then r / (l + r) * Real.exp (l * (x - m))
@@ -586,7 +612,7 @@ theorem integrable_id_asymmetricLaplaceMeasure (m l r : ℝ) :
   have := isProbabilityMeasure_asymmetricLaplaceMeasure hl hr m
   exact (memLp_id_asymmetricLaplaceMeasure m l r).integrable one_le_two
 
-/-- **The mean of the asymmetric Laplace law** is `m + r⁻¹ - l⁻¹`. -/
+/-- *The mean of the asymmetric Laplace law* is $`m + r^{-1} - l^{-1}`. -/
 theorem integral_id_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
     ∫ x, x ∂asymmetricLaplaceMeasure m l r = m + r⁻¹ - l⁻¹ := by
   have := isProbabilityMeasure_expMeasure hl
@@ -607,7 +633,7 @@ theorem integral_id_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ)
       integral_fun_snd (μ := expMeasure r) (ν := expMeasure l) (fun x : ℝ => x)
   simp [h1, h2]
 
-/-- **The variance of the asymmetric Laplace law** is `(r ^ 2)⁻¹ + (l ^ 2)⁻¹`, the sum of the
+/-- *The variance of the asymmetric Laplace law* is $`(r^2)^{-1} + (l^2)^{-1}`, the sum of the
 variances of its two exponential parts. -/
 theorem variance_id_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ) :
     Var[id; asymmetricLaplaceMeasure m l r] = (r ^ 2)⁻¹ + (l ^ 2)⁻¹ := by
@@ -637,8 +663,8 @@ theorem variance_id_asymmetricLaplaceMeasure (hl : 0 < l) (hr : 0 < r) (m : ℝ)
 
 /-! ### Equal rates -/
 
-/-- **Equal rates give the Laplace law.** With both rates equal to `r`, the asymmetric Laplace law
-is the Laplace law of scale `r⁻¹`. -/
+/-- *Equal rates give the Laplace law.* With both rates equal to {lean}`r`, the asymmetric Laplace
+law is the Laplace law of scale $`r^{-1}`. -/
 @[simp]
 theorem asymmetricLaplaceMeasure_self (m r : ℝ) :
     asymmetricLaplaceMeasure m r r = laplaceMeasure m r⁻¹ := by
@@ -674,7 +700,7 @@ theorem measurable_uncurry_asymmetricLaplacePDF :
   · fun_prop
   · fun_prop
 
-/-- **The asymmetric Laplace family is measurable in its parameters**, so it can be packaged as a
+/-- *The asymmetric Laplace family is measurable in its parameters*, so it can be packaged as a
 kernel. -/
 @[fun_prop]
 theorem measurable_asymmetricLaplaceMeasure :
@@ -690,9 +716,9 @@ namespace ProbabilityTheory.IndepFun
 
 open TauCeti.Probability
 
-/-- **The exponential construction.** For independent exponential variables `X` of rate `r` and
-`Y` of rate `l`, the variable `m + X - Y` has the asymmetric Laplace law with left rate `l` and
-right rate `r`. -/
+/-- *The exponential construction.* For independent exponential variables {lean}`X` of rate
+{lean}`r` and {lean}`Y` of rate {lean}`l`, the variable $`m + X - Y` has the asymmetric Laplace law
+with left rate {lean}`l` and right rate {lean}`r`. -/
 theorem hasLaw_asymmetricLaplaceMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X Y : Ω → ℝ} {l r : ℝ} (hindep : IndepFun X Y P)
     (hX : HasLaw X (expMeasure r) P) (hY : HasLaw Y (expMeasure l) P) (m : ℝ) :

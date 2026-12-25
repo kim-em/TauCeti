@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Weighted counts of events in a random selection
 
@@ -17,8 +19,8 @@ needed for this step, so it can be combined with a separate concentration estima
 size and distribution of the selection.
 
 For the application of this estimate with equal selection probabilities, see Levent Alpöge's
-`Formalism.MainNotions.J.tops_exist_of` in his formalization of the Riemann hypothesis
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+theorem on the existence of tops, in the main notions of his formalization of the Riemann
+hypothesis ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace Finset
 variable {Ω α ι : Type*}
 
 open Classical in
-/-- For each `i ∈ t`, count the `a ∈ s` for which the event `E i a` occurs at `x`, and
-weight this count by `w i`. -/
+/-- For each $`i \in t`, count the $`a \in s` for which the event $`E(i, a)` occurs at {lean}`x`,
+and weight this count by $`w(i)`. -/
 noncomputable def weightedEventCount (s : Finset α) (t : Finset ι) (w : ι → ℝ)
     (E : ι → α → Set Ω) (x : Ω) : ℝ :=
   ∑ i ∈ t, w i * ((s.filter fun a ↦ x ∈ E i a).card : ℝ)
@@ -120,8 +122,8 @@ theorem integral_weightedEventCount (s : Finset α) (t : Finset ι) (w : ι → 
 
 variable {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- If `b` bounds the weighted sum of the outer measures of the events, there is a measurable
-set of probability at least `3/4` on which the weighted count is at most `4 * b`. The events
+/-- If {lean}`b` bounds the weighted sum of the outer measures of the events, there is a measurable
+set of probability at least $`3/4` on which the weighted count is at most $`4 \cdot b`. The events
 need not be measurable or independent. -/
 theorem exists_measurableSet_weightedEventCount_le (s : Finset α) (t : Finset ι)
     {w : ι → ℝ} {E : ι → α → Set Ω} {b : ℝ} (hw : ∀ i ∈ t, 0 ≤ w i)
@@ -172,10 +174,10 @@ open Finset
 variable {Ω α ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 open Classical in
-/-- Intersect the weighted bad-count event with any event of probability at least `3/4` on
+/-- Intersect the weighted bad-count event with any event of probability at least $`3/4` on
 which the actual size of the selection is at least half the sum of selection probabilities.
-With probability at least `1/2`, both events hold, and the weighted bad count is at most
-`8 * p` times the actual size times the total weight. -/
+With probability at least $`1/2`, both events hold, and the weighted bad count is at most
+$`8 \cdot p` times the actual size times the total weight. -/
 theorem half_le_measureReal_inter_weighted_bad_count_le {s : Finset α} {t : Finset ι}
     {w : ι → ℝ} {S : α → Set Ω} {B : ι → α → Set Ω} {p : ℝ≥0} {G : Set Ω}
     (hw : ∀ i ∈ t, 0 ≤ w i)

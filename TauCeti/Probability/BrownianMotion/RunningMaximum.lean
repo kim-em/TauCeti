@@ -9,51 +9,53 @@ public import TauCeti.Probability.BrownianMotion.Geometric.Basic
 public import TauCeti.Probability.Martingale.MaximalInequality.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Supremum
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Running maxima of exponential martingales and geometric Brownian motion
 
-Let `W` be a Brownian motion relative to a filtration `ℱ` whose paths are almost surely
-right-continuous before a horizon `T`. This file shows that the running maxima
+Let $`W` be a Brownian motion relative to a filtration $`\mathcal{F}` whose paths are almost surely
+right-continuous before a horizon $`T`. This file shows that the running maxima
 
-`sup_{t ≤ T} exp (θ W_t - θ² t / 2)`  and  `sup_{t ≤ T} S_t ^ q`,
+$`\sup_{t \le T} \exp(\theta W_t - \theta^2 t / 2)`  and  $`\sup_{t \le T} S_t^q`,
 
 of an exponential martingale and of a real power of a geometric Brownian motion
-`S_t = s exp ((μ - σ² / 2) t + σ W_t)`, have finite expectation, for every real `θ`, `s` and
-`q`. For `s ≥ 0` and `q > 0` this is a finite `q`-th moment of the running maximum
-`sup_{t ≤ T} S_t`; for `q < 0` and `s > 0` it is a finite `q`-th moment of the running minimum.
-(For `s = 0` and `q < 0` the bound holds only through the convention `0 ^ q = 0`, and for `s < 0`
-and non-integer `q` only through Mathlib's convention for real powers of negative bases.) For a
-function `V` of polynomial
-growth, `|V(x, t)| ≤ A (1 + x ^ p)` with `p ≥ 0`, these bounds dominate `|V(S_t, t)|` uniformly in
-`t ≤ T` by an integrable random variable. This is the domination, and hence the uniform
-integrability, used to pass to the limit in stopped expectations `E[V(S_{t ∧ τ}, t ∧ τ)]` along
-localizing stopping times `τ`.
+$`S_t = s \exp ((\mu - \sigma^2 / 2) t + \sigma W_t)`, have finite expectation, for every real
+$`\theta`, $`s` and $`q`. For $`s \ge 0` and $`q > 0` this is a finite $`q`-th moment of the running
+maximum $`\sup_{t \le T} S_t`; for $`q < 0` and $`s > 0` it is a finite $`q`-th moment of the
+running minimum. (For $`s = 0` and $`q < 0` the bound holds only through the convention $`0^q = 0`,
+and for $`s < 0` and non-integer $`q` only through Mathlib's convention for real powers of negative
+bases.) For a function $`V` of polynomial growth, $`|V(x, t)| \le A (1 + x^p)` with $`p \ge 0`,
+these bounds dominate $`|V(S_t, t)|` uniformly in $`t \le T` by an integrable random variable. This
+is the domination, and hence the uniform integrability, used to pass to the limit in stopped
+expectations $`E[V(S_{t \land \tau}, t \land \tau)]` along localizing stopping times $`\tau`.
 
-The running maxima are measured with `MeasureTheory.lintegral`. They are almost everywhere
-measurable by `MeasureTheory.aemeasurable_iSup_le_ofReal`, so these bounds are genuine moment
+The running maxima are measured with {name}`MeasureTheory.lintegral`. They are almost everywhere
+measurable by {name}`MeasureTheory.aemeasurable_iSup_le_ofReal`, so these bounds are genuine moment
 bounds.
 
 The proof combines two facts. A weak-type maximal inequality bounds the expected running maximum of
 the square root of a nonnegative submartingale
-(`MeasureTheory.Submartingale.lintegral_iSup_sqrt_le`). And the exponential martingale with
-parameter `θ` is, up to the factor `exp (θ² t / 2)`, the square root of the exponential martingale
-with parameter `2θ`.
+({name}`MeasureTheory.Submartingale.lintegral_iSup_sqrt_le`). And the exponential martingale with
+parameter $`\theta` is, up to the factor $`\exp(\theta^2(t) / 2)`, the square root of the
+exponential martingale with parameter $`2\theta`.
 
 ## Main declarations
 
-In the namespace `TauCeti.Probability`:
+In the namespace TauCeti.Probability:
 
-* `IsFilteredPreBrownianReal.lintegral_iSup_exponentialMartingale_lt_top`:
-  `E[sup_{t ≤ T} exp (θ W_t - θ² t / 2)] < ∞`.
-* `IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`:
-  `E[sup_{t ≤ T} S_t ^ q] < ∞` for every initial value `s` and real `q`.
-* `IsFilteredPreBrownianReal.lintegral_iSup_geometricBrownianMotion_lt_top`:
-  `E[sup_{t ≤ T} S_t] < ∞` for every initial value `s`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_iSup_exponentialMartingale_lt_top)}`IsFilteredPreBrownianReal.lintegral_iSup_exponentialMartingale_lt_top`:
+  $`E[\sup_{t \le T} \exp(\theta W_t - \theta^2 t / 2)] < \infty`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top)}`IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`:
+  $`E[\sup_{t \le T} S_t^q] < \infty` for every initial value $`s` and real $`q`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_iSup_geometricBrownianMotion_lt_top)}`IsFilteredPreBrownianReal.lintegral_iSup_geometricBrownianMotion_lt_top`:
+  $`E[\sup_{t \le T} S_t] < \infty` for every initial value $`s`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Theorem 1.3.8 and §5.6.
 -/
 
@@ -69,8 +71,10 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ}
 
-/-- **The running maximum of an exponential martingale is integrable.** If the paths of `W` are
-almost surely right-continuous before `T`, then `E[sup_{t ≤ T} exp (θ W_t - θ² t / 2)] < ∞`. -/
+/-- *The running maximum of an exponential martingale is integrable.* If the paths of {lean}`W` are
+almost surely right-continuous before {lean}`T`, then
+$`E[\sup_{t \le T} \exp(\theta W_t - \theta^2 t / 2)] < \infty`.
+-/
 theorem lintegral_iSup_exponentialMartingale_lt_top (hW : IsFilteredPreBrownianReal ℱ W P)
     {T : ℝ≥0} (hcont : ∀ᵐ ω ∂P, ∀ t < T, ContinuousWithinAt (fun u ↦ W u ω) (Ioi t) t)
     (θ : ℝ) :
@@ -93,9 +97,10 @@ theorem lintegral_iSup_exponentialMartingale_lt_top (hW : IsFilteredPreBrownianR
       |>.lintegral_iSup_sqrt_le (fun t ω ↦ (exponentialMartingale_pos _ W t ω).le) hcont') ?_
     simp [hW.integral_exponentialMartingale]
 
-/-- **The running maximum of a power of geometric Brownian motion is integrable.** If the paths
-of `W` are almost surely right-continuous before `T`, then for every initial value `s` and every
-real `q`, `E[sup_{t ≤ T} S_t ^ q] < ∞`, where `S_t = s exp ((μ - σ² / 2) t + σ W_t)`. -/
+/-- *The running maximum of a power of geometric Brownian motion is integrable.* If the paths of
+{lean}`W` are almost surely right-continuous before {lean}`T`, then for every initial value
+{lean}`s` and every real {lean}`q`, $`E[\sup_{t \le T} S_t^q] < \infty`, where
+$`S_t = s \exp ((\mu - \sigma^2 / 2) t + \sigma W_t)`. -/
 theorem lintegral_iSup_rpow_geometricBrownianMotion_lt_top (hW : IsFilteredPreBrownianReal ℱ W P)
     {T : ℝ≥0} (hcont : ∀ᵐ ω ∂P, ∀ t < T, ContinuousWithinAt (fun u ↦ W u ω) (Ioi t) t)
     (s μ σ q : ℝ) :
@@ -111,9 +116,9 @@ theorem lintegral_iSup_rpow_geometricBrownianMotion_lt_top (hW : IsFilteredPreBr
   exact mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _) hexp (exp_pos _).le (abs_nonneg _))
     (exponentialMartingale_pos _ W t ω).le
 
-/-- **The running maximum of geometric Brownian motion is integrable.** If the paths of `W` are
-almost surely right-continuous before `T`, then `E[sup_{t ≤ T} S_t] < ∞`, where
-`S_t = s exp ((μ - σ² / 2) t + σ W_t)`, for every initial value `s`. -/
+/-- *The running maximum of geometric Brownian motion is integrable.* If the paths of {lean}`W` are
+almost surely right-continuous before {lean}`T`, then $`E[\sup_{t \le T} S_t] < \infty`, where
+$`S_t = s \exp ((\mu - \sigma^2 / 2) t + \sigma W_t)`, for every initial value {lean}`s`. -/
 theorem lintegral_iSup_geometricBrownianMotion_lt_top (hW : IsFilteredPreBrownianReal ℱ W P)
     {T : ℝ≥0} (hcont : ∀ᵐ ω ∂P, ∀ t < T, ContinuousWithinAt (fun u ↦ W u ω) (Ioi t) t)
     (s μ σ : ℝ) :

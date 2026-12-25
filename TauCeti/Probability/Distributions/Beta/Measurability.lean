@@ -9,6 +9,9 @@ public import Mathlib.Probability.Distributions.Beta
 
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the Beta distribution
 
@@ -19,10 +22,11 @@ public section
 noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
-/-- `ProbabilityTheory.beta` is measurable in its two parameters.
+/-- {name}`ProbabilityTheory.beta` is measurable in its two parameters.
 
-It is `Real.Gamma α * Real.Gamma β / Real.Gamma (α + β)`. No positivity is assumed;
-measurability concerns the total function, including junk values at the poles of `Real.Gamma`. -/
+It is {forward_lean}`Real.Gamma α * Real.Gamma β / Real.Gamma (α + β)`. No positivity is assumed;
+measurability concerns the total function, including junk values at the poles of {name}`Real.Gamma`.
+-/
 @[fun_prop] theorem measurable_beta : Measurable fun p : ℝ × ℝ => beta p.1 p.2 := by
   unfold beta
   fun_prop
@@ -33,7 +37,7 @@ measurability concerns the total function, including junk values at the poles of
   refine (Measurable.ite ?_ (by fun_prop) measurable_const).ennreal_ofReal
   exact (measurableSet_lt measurable_const measurable_snd).inter
     (measurableSet_lt measurable_snd measurable_const)
-/-- **The Beta family is measurable in its parameters.** -/
+/-- *The Beta family is measurable in its parameters.* -/
 @[fun_prop] theorem measurable_betaMeasure : Measurable fun p : ℝ × ℝ => betaMeasure p.1 p.2 :=
   measurable_withDensity (μ := volume) measurable_uncurry_betaPDF
 end TauCeti.Probability

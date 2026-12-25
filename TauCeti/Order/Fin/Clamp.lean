@@ -8,19 +8,23 @@ module
 public import Mathlib.Order.Fin.Clamp
 
 import Batteries.Data.Fin.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clamping the value of an index of a finite ordinal
 
-`Fin.clamp_val_self`: clamping the value of `i : Fin (n + 1)` to `n` returns `i`, so a family
-`fun i ↦ w (Fin.clamp i n)` indexed by `ℕ` restricts on `Fin (n + 1)` to `w` itself.
+{forward}`Fin.clamp_val_self`: clamping the value of {forward_lean}`(i : Fin (n + 1))` to $`n`
+returns $`i`, so a family $`i \mapsto w(\operatorname{clamp}(i, n))` (by {name}`Fin.clamp`)
+indexed by $`\mathbb{N}` restricts on {forward_lean}`Fin (n + 1)` to $`w` itself.
 -/
 
 public section
 
 namespace Fin
 
-/-- Clamping the value of `i : Fin (n + 1)` to `n` returns `i`. -/
+/-- Clamping the value of {lean}`i : Fin (n + 1)` to {lean}`n` returns {lean}`i`. -/
 @[simp]
 theorem clamp_val_self {n : ℕ} (i : Fin (n + 1)) : clamp i n = i :=
   Fin.ext (by simp [i.is_le])

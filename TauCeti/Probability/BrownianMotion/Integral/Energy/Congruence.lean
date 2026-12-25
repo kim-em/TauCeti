@@ -9,19 +9,22 @@ public import TauCeti.Probability.BrownianMotion.Integral.Energy.Bound
 public import TauCeti.Probability.Finance.SimpleStrategy.Energy
 public import TauCeti.MeasureTheory.Measure.NNReal
 import TauCeti.Analysis.Normed.Group.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation independence of elementary square energy
 
-The finite sum `elementaryEnergy` is the actual lower square-energy integral of its
-holding on the nonnegative half-line. Consequently it depends only on the time-a.e.
-class of the holding, even when the two presentations have different grids and terminal
-dates. This is the energy congruence used to compare elementary exponential densities
+The finite sum {forward_lean (ns := TauCeti.Probability)}`elementaryEnergy` is the actual lower
+square-energy integral of its holding on the nonnegative half-line. Consequently it depends only on
+the time-a.e. class of the holding, even when the two presentations have different grids and
+terminal dates. This is the energy congruence used to compare elementary exponential densities
 before taking limits. No Brownian, filtration or moment hypotheses are needed.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §§3.2 and 3.5.
 -/
 

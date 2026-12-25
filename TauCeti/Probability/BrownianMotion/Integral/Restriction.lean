@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.BrownianMotion.Integral.L2
 
+set_option doc.verso true
+
 /-!
 # Deterministic restriction of the completed Brownian integral
 
@@ -16,15 +18,16 @@ up to an intermediate time and the integral of the remaining integrand. These ar
 of L² random variables, not conditional-expectation identities or pathwise version selections.
 They allow finite-horizon integral constructions to be compared before selecting a process.
 
-The proof uses predictable-rectangle density through `l2Integral_unique`, and the predictable
-horizon operators `MeasureTheory.Filtration.predictableMeasureExtendLp` and
-`MeasureTheory.Filtration.predictableMeasureRestrictLp`. The extension uses the existing
-linear isometry `TauCeti.extendByZeroLpₗᵢ` between restricted measures; restriction uses
-`MeasureTheory.LpToLpRestrictCLM`.
+The proof uses predictable-rectangle density through
+{name (full := TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral_unique)}`l2Integral_unique`,
+and the predictable horizon operators {name}`MeasureTheory.Filtration.predictableMeasureExtendLp`
+and {name}`MeasureTheory.Filtration.predictableMeasureRestrictLp`. The extension uses the existing
+linear isometry {name}`TauCeti.extendByZeroLpₗᵢ` between restricted measures; restriction uses
+{name}`MeasureTheory.LpToLpRestrictCLM`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -65,8 +68,8 @@ theorem l2Integral_predictableMeasureExtendLp (hW : IsFilteredPreBrownianReal �
   exact congrArg (fun J : Lp ℝ 2 (ℱ.predictableMeasure P S) →ₗᵢ[ℝ] Lp ℝ 2 P ↦ J f)
     (hW.l2Integral_comp_predictableMeasureExtendLp hST)
 
-/-- An integrand represented on `T` by the zero-extension of `f` has the same completed
-Brownian integral as `f`. No values at time zero are prescribed. -/
+/-- An integrand represented on {lean}`T` by the zero-extension of {lean}`f` has the same completed
+Brownian integral as {lean}`f`. No values at time zero are prescribed. -/
 theorem l2Integral_eq_of_ae_eq_indicator (hW : IsFilteredPreBrownianReal ℱ W P)
     {S T : ℝ≥0} (hST : S ≤ T)
     (f : Lp ℝ 2 (ℱ.predictableMeasure P S))
@@ -77,10 +80,11 @@ theorem l2Integral_eq_of_ae_eq_indicator (hW : IsFilteredPreBrownianReal ℱ W P
   rw [← ℱ.predictableMeasureExtendLp_eq_of_ae_eq_indicator P (𝕜 := ℝ) hST hfg,
     hW.l2Integral_predictableMeasureExtendLp hST]
 
-/-- An integrand agreeing with `f` on the shorter horizon and vanishing afterwards
-has the same completed Brownian integral as `f`. The representative of `f` is used only
-under the shorter-horizon measure; `hfg` compares `g` with it under that measure.
-Longer-horizon a.e. identities for `g` descend via `predictableMeasure_mono`. -/
+/-- An integrand agreeing with {lean}`f` on the shorter horizon and vanishing afterwards has the
+same completed Brownian integral as {lean}`f`. The representative of {lean}`f` is used only under
+the shorter-horizon measure; {lean}`hfg` compares {lean}`g` with it under that measure.
+Longer-horizon a.e. identities for {lean}`g` descend via
+{name (full := MeasureTheory.Filtration.predictableMeasure_mono)}`predictableMeasure_mono`. -/
 theorem l2Integral_eq_of_ae_eq_of_ae_eq_zero (hW : IsFilteredPreBrownianReal ℱ W P)
     {S T : ℝ≥0} (hST : S ≤ T)
     (f : Lp ℝ 2 (ℱ.predictableMeasure P S))
@@ -107,7 +111,7 @@ theorem l2Integral_eq_add_of_ae_eq_indicator_compl (hW : IsFilteredPreBrownianRe
   rw [ℱ.eq_predictableMeasureExtendLp_add_of_ae_eq_indicator_compl P (𝕜 := ℝ) hST hfg hk,
     map_add, hW.l2Integral_predictableMeasureExtendLp hST]
 
-/-- Split any completed Brownian integral into its restriction to `S` and its remainder.
+/-- Split any completed Brownian integral into its restriction to {lean}`S` and its remainder.
 The formula uses only bundled horizon operators, including when either horizon is zero. -/
 theorem l2Integral_eq_add_l2Integral_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     {S T : ℝ≥0} (hST : S ≤ T) (f : Lp ℝ 2 (ℱ.predictableMeasure P T)) :

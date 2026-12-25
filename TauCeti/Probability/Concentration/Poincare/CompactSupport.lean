@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.Analysis.Sobolev.SmoothCutoff
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported tests for Poincaré and logarithmic Sobolev inequalities
@@ -25,19 +28,21 @@ The measure may be singular, and both criteria hold for every real constant.
 This permits estimates proved for bounded functions with bounded derivatives to apply to the
 canonical smooth test classes.
 
-In the other direction, on a finite measure a logarithmic Sobolev inequality required of smooth
-test functions extends to continuously differentiable functions with compact support
-(`MeasureTheory.Measure.LogSobolevInequality.apply_of_hasCompactSupport`): such a function is
-approximated uniformly, together with its derivative, by smooth compactly supported functions, and
-every term of the inequality passes to the limit by bounded convergence.
+In the other direction, on a finite measure a logarithmic Sobolev inequality required of smooth test
+functions extends to continuously differentiable functions with compact support
+({forward}`MeasureTheory.Measure.LogSobolevInequality.apply_of_hasCompactSupport`): such a function
+is approximated uniformly, together with its derivative, by smooth compactly supported functions,
+and every term of the inequality passes to the limit by bounded convergence.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.3.
-* L. Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math. **97** (1975), 1061–1083.
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.3.
+* L. Gross, _Logarithmic Sobolev inequalities_, Amer. J. Math. *97* (1975), 1061–1083.
 * The cutoff argument is adapted from the KLS formalization,
-  `FunctionalInequalities/Poincare/SmoothTest/WeakLimit.lean`, at
+  [FunctionalInequalities/Poincare/SmoothTest/WeakLimit.lean][WeakLimit], at
   https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d.
+
+[WeakLimit]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/SmoothTest/WeakLimit.lean
 -/
 
 public section
@@ -147,7 +152,7 @@ section C1
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- **The logarithmic Sobolev inequality for `C¹` functions with compact support.** On a finite
+/-- *The logarithmic Sobolev inequality for $`C^1` functions with compact support.* On a finite
 measure, a logarithmic Sobolev inequality required of smooth test functions also holds for every
 continuously differentiable function with compact support: such a function is a uniform limit,
 together with its derivative, of smooth functions with compact support. -/

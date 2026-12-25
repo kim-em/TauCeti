@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 public import TauCeti.Probability.Distributions.Binomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments of the beta-binomial distribution
 
-For positive shapes `a` and `b`, the beta-binomial law has mean `n * a / (a + b)` and variance
-`n * (a / (a + b)) * (1 - a / (a + b)) * (a + b + n) / (a + b + 1)`.
-These formulas include zero trials. All functions on its finite native support are integrable,
-including every natural moment of the real cast law.
+For positive shapes $`a` and $`b`, the beta-binomial law has mean $`n \cdot a / (a + b)` and
+variance $`n \cdot (a / (a + b)) \cdot (1 - a / (a + b)) \cdot (a + b + n) / (a + b + 1)`. These
+formulas include zero trials. All functions on its finite native support are integrable, including
+every natural moment of the real cast law.
 
 The mixture integration formula reduces the calculation to the existing binomial mean and
 second moment and the Beta mean and variance. It also permits integration of other observables
@@ -22,7 +24,7 @@ without expanding the beta-binomial masses.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -35,7 +37,7 @@ open MeasureTheory ProbabilityTheory Set
 namespace TauCeti.Probability
 
 /-- Every natural raw moment of the real cast beta-binomial law is a finite Beta-function sum.
-Integrability is given by `integrable_map_cast_betaBinomialMeasure`. -/
+Integrability is given by {name}`integrable_map_cast_betaBinomialMeasure`. -/
 theorem integral_pow_map_cast_betaBinomialMeasure {a b : ℝ}
     (ha : 0 < a) (hb : 0 < b) (n m : ℕ) :
     ∫ x : ℝ, x ^ m ∂((betaBinomialMeasure n a b).map (Nat.cast : ℕ → ℝ)) =

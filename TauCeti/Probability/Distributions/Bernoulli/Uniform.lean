@@ -7,20 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Probability.Distributions.Bernoulli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli variables from uniform variables
 
-Thresholding a uniform random variable `U` on `[0, 1]` at `p` produces a Bernoulli variable: the
-event `U < p` has law `Ber(True, False, p)`, and the variable equal to `a` when `U ≤ p` and to `b`
-otherwise has law `Ber(a, b, p)`.
+Thresholding a uniform random variable $`U` on $`[0, 1]` at $`p` produces a Bernoulli variable: the
+event $`U < p` has law $`\operatorname{Ber}(\mathrm{True}, \mathrm{False}, p)`, and the variable
+equal to $`a` when $`U \le p` and to $`b` otherwise has law $`\operatorname{Ber}(a, b, p)`.
 
 ## Main results
 
-* `ProbabilityTheory.map_volume_lt_eq_bernoulliMeasure` — the image of the uniform law on `[0, 1]`
-  under `x ↦ x < p` is `Ber(True, False, p)`.
-* `ProbabilityTheory.map_volume_ite_lt_eq_bernoulliMeasure` — its image under
-  `x ↦ if p < x then b else a` is `Ber(a, b, p)`.
+* {forward}`ProbabilityTheory.map_volume_lt_eq_bernoulliMeasure` — the image of the uniform law on
+  $`[0, 1]` under $`x \mapsto x < p` is $`\operatorname{Ber}(\mathrm{True}, \mathrm{False}, p)`.
+* {forward}`ProbabilityTheory.map_volume_ite_lt_eq_bernoulliMeasure` — its image under
+  $`x \mapsto \text{if } p < x \text{ then } b \text{ else } a` is $`\operatorname{Ber}(a, b, p)`.
 -/
 
 public section
@@ -29,8 +32,8 @@ open MeasureTheory Measure unitInterval
 
 namespace ProbabilityTheory
 
-/-- The indicator of the event `U < p`, for `U` uniform on `[0, 1]`, is a Bernoulli variable
-with parameter `p`. -/
+/-- The indicator of the event $`U < p`, for $`U` uniform on $`[0, 1]`, is a Bernoulli variable
+with parameter {lean}`p`. -/
 theorem map_volume_lt_eq_bernoulliMeasure (p : I) :
     (volume : Measure I).map (· < p) = Ber(True, False, p) := by
   have hm : Measurable fun x : I => x < p := measurableSet_setOfPred.1 measurableSet_Iio
@@ -51,8 +54,9 @@ theorem map_volume_lt_eq_bernoulliMeasure (p : I) :
       ext x; by_cases hx : x < p <;> simp [hx, hT, hF]
     simp [this]
 
-/-- For `U` uniform on `[0, 1]`, the variable equal to `b` when `p < U` and to `a` when `U ≤ p` has
-law `Ber(a, b, p)`: the value `a` is taken with probability `p`. -/
+/-- For $`U` uniform on $`[0, 1]`, the variable equal to {lean}`b` when $`p < U` and to {lean}`a`
+when $`U \le p` has law {lean}`Ber(a, b, p)`: the value {lean}`a` is taken with probability
+{lean}`p`. -/
 theorem map_volume_ite_lt_eq_bernoulliMeasure {α : Type*} [MeasurableSpace α] (a b : α) (p : I) :
     (volume : Measure I).map (fun x => if p < x then b else a) = Ber(a, b, p) := by
   classical

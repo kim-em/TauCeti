@@ -14,39 +14,45 @@ public import TauCeti.Order.Pi
 import Mathlib.Data.Finset.Max
 import Mathlib.Logic.Embedding.Set
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-number gradings
 
-In an `ℕ`-graded order the grade goes up by exactly one along a covering relation `⋖`. Hence along
-a saturated finite set, one in which two elements with nothing of the set strictly between them are
-related by `⋖`, the grade takes every intermediate value between the grades of two comparable
-elements of the set.
+In an $`\mathbb{N}`-graded order the grade goes up by exactly one along a covering relation
+$`\lessdot` ({name}`CovBy`). Hence along a saturated finite set, one in which two elements with
+nothing of the set strictly between them are related by $`\lessdot` ({name}`CovBy`), the grade takes
+every intermediate value between the grades of two comparable elements of the set.
 
-A finite product of naturally graded orders has the coordinate-sum grading `Pi.gradeOrder`, and
-a product of two of them has the grading `Prod.gradeOrder` by the sum of the two grades.
-In particular, for a product of finite chains this is the rank used to specify symmetric
-chain decompositions. The bound `TauCeti.grade_piFin_le` gives the sum of the coordinate
+A finite product of naturally graded orders has the coordinate-sum grading {forward}`Pi.gradeOrder`,
+and a product of two of them has the grading {forward}`Prod.gradeOrder` by the sum of the two
+grades. In particular, for a product of finite chains this is the rank used to specify symmetric
+chain decompositions. The bound {forward}`TauCeti.grade_piFin_le` gives the sum of the coordinate
 maxima as an upper bound for this rank.
 
 ## Main results
 
-* `TauCeti.grade_eq_add_of_forall_covBy` gives the grade after a sequence of covers by adding
-  its length to the initial grade.
-* `Function.Injective.exists_embedding_grade_add_one_of_covBy`: an injective map sending each
-  element to a cover restricts to an embedding into the next grade.
+* {forward}`TauCeti.grade_eq_add_of_forall_covBy` gives the grade after a sequence of covers by
+  adding its length to the initial grade.
+* {forward}`Function.Injective.exists_embedding_grade_add_one_of_covBy`: an injective map sending
+  each element to a cover restricts to an embedding into the next grade.
 
-* `Finset.exists_mem_grade_eq_of_covBy`: along a saturated finite set in an `ℕ`-graded order, the
-  grade takes every value between the grades of two comparable elements.
-* `Pi.gradeOrder`, `Pi.gradeMinOrder`: the coordinate-sum grading of a finite product.
-* `Prod.gradeOrder`: the grading of a product of two graded orders by the sum of the grades.
-* `TauCeti.grade_piFin_le`: the grade of a product of finite chains is at most the sum of the
-  coordinate maxima.
+* {forward}`Finset.exists_mem_grade_eq_of_covBy`: along a saturated finite set in an
+  $`\mathbb{N}`-graded order, the grade takes every value between the grades of two comparable
+  elements.
+* {forward}`Pi.gradeOrder`, {forward}`Pi.gradeMinOrder`: the coordinate-sum grading of a finite
+  product.
+* {forward}`Prod.gradeOrder`: the grading of a product of two graded orders by the sum of the
+  grades.
+* {forward}`TauCeti.grade_piFin_le`: the grade of a product of finite chains is at most the sum of
+  the coordinate maxima.
 -/
 
 public section
 
-/-- In an `ℕ`-graded preorder, a cover increases the grade by exactly one. -/
+/-- In an $`\mathbb{N}`-graded preorder, a cover increases the grade by exactly one. -/
 theorem CovBy.grade_eq_add_one {α : Type*} [Preorder α] [GradeOrder ℕ α]
     {a b : α} (h : a ⋖ b) : grade ℕ b = grade ℕ a + 1 :=
   (Nat.covBy_iff_add_one_eq.mp (h.grade ℕ)).symm
@@ -60,8 +66,8 @@ theorem TauCeti.grade_eq_add_of_forall_covBy {α : Type*} [Preorder α] [GradeOr
   | succ n ih =>
     rw [(h n (Nat.lt_succ_self n)).grade_eq_add_one, ih (fun t ht ↦ h t (by omega)), Nat.add_assoc]
 
-/-- An injective map sending each element of grade `i` to an element covering it restricts
-to an embedding into grade `i + 1` with the same underlying values. -/
+/-- An injective map sending each element of grade {lean}`i` to an element covering it restricts
+to an embedding into grade $`i + 1` with the same underlying values. -/
 theorem Function.Injective.exists_embedding_grade_add_one_of_covBy {α : Type*}
     [Preorder α] [GradeOrder ℕ α] {i : ℕ} {f : {x : α // grade ℕ x = i} → α}
     (hf : Function.Injective f) (hcover : ∀ x, x.val ⋖ f x) :
@@ -73,9 +79,10 @@ theorem Function.Injective.exists_embedding_grade_add_one_of_covBy {α : Type*}
 
 namespace Finset
 
-/-- Let `c` be a finite set in an `ℕ`-graded order that is saturated: two of its elements with no
-element of `c` strictly between them are related by `⋖`. Then the grade takes every value between
-the grades of two comparable elements of `c`, since it goes up by exactly one at each step. -/
+/-- Let {lean}`c` be a finite set in an $`\mathbb{N}`-graded order that is saturated: two of its
+elements with no element of {lean}`c` strictly between them are related by $`\lessdot`
+({name}`CovBy`). Then the grade takes every value between the grades of two comparable elements of
+{lean}`c`, since it goes up by exactly one at each step. -/
 theorem exists_mem_grade_eq_of_covBy {α : Type*} [PartialOrder α] [GradeOrder ℕ α]
     {c : Finset α} (hc : ∀ x ∈ c, ∀ y ∈ c, x < y → (∀ z ∈ c, x < z → ¬z < y) → x ⋖ y)
     {x y : α} {k : ℕ} (hx : x ∈ c) (hy : y ∈ c) (hxy : x ≤ y) (hxk : grade ℕ x ≤ k)
@@ -211,7 +218,8 @@ variable {ι : Type*} {t : ι → ℕ}
     grade ℕ x = ∑ i, (x i : ℕ) := by
   simp only [Pi.grade_eq_sum, Fin.grade_eq_val]
 
-/-- The grade of a point with coordinates in `Fin (t i + 1)` is at most `∑ i, t i`. -/
+/-- The grade of a point with coordinates in $`\operatorname{Fin}(t(i) + 1)` is at most
+{lean}`∑ i, t i`. -/
 theorem grade_piFin_le [Fintype ι] (x : (i : ι) → Fin (t i + 1)) : grade ℕ x ≤ ∑ i, t i := by
   simp only [Pi.grade_eq_sum, Fin.grade_eq_val]
   exact Finset.sum_le_sum fun i _ ↦ Nat.le_of_lt_succ (x i).isLt

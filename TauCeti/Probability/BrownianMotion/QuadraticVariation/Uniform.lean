@@ -10,6 +10,8 @@ import TauCeti.Analysis.QuadraticSums.Basic
 import TauCeti.MeasureTheory.Constructions.BorelSpace.RightContinuous
 import Mathlib.MeasureTheory.Integral.Indicator
 
+set_option doc.verso true
+
 /-!
 # Uniform convergence of Brownian quadratic sums
 
@@ -24,12 +26,12 @@ space and a Brownian version with only almost-sure path continuity. No filtratio
 These are the uniform partition limits used in stochastic change-of-variables formulas.
 
 The proof combines the maximal grid-point estimates in
-`TauCeti.Probability.BrownianMotion.PartitionMaximal` with the deterministic unfinished-cell
-estimate in `TauCeti.Analysis.QuadraticSums.Basic`.
+{module}`TauCeti.Probability.BrownianMotion.PartitionMaximal` with the deterministic unfinished-cell
+estimate in {module}`TauCeti.Analysis.QuadraticSums.Basic`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.5 and §3.3.
 -/
 

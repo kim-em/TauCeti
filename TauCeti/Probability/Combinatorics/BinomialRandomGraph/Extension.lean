@@ -8,70 +8,73 @@ module
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.ExtensionWitness
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 
+set_option doc.verso true
+
 /-!
 # Extension witnesses in binomial random graphs
 
-Fix disjoint finite vertex sets `s, t` with `|s| = r` and `|t| = k - r`, and write
-`q = p ^ r * (1 - p) ^ (k - r)`. A vertex `z` outside `s ∪ t` witnesses the request `(s, t)` when
-the pairs joining `z` to `s` are edges and those joining `z` to `t` are not. These pairs are
-non-diagonal, the pairs of distinct candidates are disjoint, and so in `G(V, p)` each candidate is
-a witness with probability `q`, the witness events of all vertices are mutually independent, and
-no vertex of a finite candidate set `C` disjoint from `s ∪ t` is a witness with probability
-`(1 - q) ^ |C|`. The real-valued forms of these laws are in
-`TauCeti.Probability.Combinatorics.BinomialRandomGraph.ExtensionWitness`; this file adds the
-independence of the witness events as sets, the `ℝ≥0∞`-valued no-witness probability and the
-failure bound below.
+Fix disjoint finite vertex sets $`s, t` with $`|s| = r` and $`|t| = k - r`, and write
+$`q = p^r (1 - p)^{k - r}`. A vertex $`z` outside $`s \cup t` witnesses the request $`(s, t)` when
+the pairs joining $`z` to $`s` are edges and those joining $`z` to $`t` are not. These pairs are
+non-diagonal, the pairs of distinct candidates are disjoint, and so in $`G(V, p)` each candidate is
+a witness with probability $`q`, the witness events of all vertices are mutually independent, and
+no vertex of a finite candidate set $`C` disjoint from $`s \cup t` is a witness with probability
+$`(1 - q)^{|C|}`. The real-valued forms of these laws are in
+{module}`TauCeti.Probability.Combinatorics.BinomialRandomGraph.ExtensionWitness`; this file adds the
+independence of the witness events as sets, the {name}`ENNReal`-valued no-witness probability and
+the failure bound below.
 
-On a finite vertex type with `n` vertices the request has the `n - k` candidates outside `s ∪ t`.
-A union bound over the requests of size at most `d`, of which there are `C(n, k) C(k, r)` with
-`k` vertices and `r` positive ones, bounds the probability that `G(V, p)` fails the bounded
-extension property by
+On a finite vertex type with $`n` vertices the request has the $`n - k` candidates outside
+$`s \cup t`. A union bound over the requests of size at most $`d`, of which there are
+$`\binom{n}{k} \binom{k}{r}` with $`k` vertices and $`r` positive ones, bounds the probability that
+$`G(V, p)` fails the bounded extension property by
 
-    B_d(n, p) = ∑_{k ≤ d} ∑_{r ≤ k} C(n, k) C(k, r) (1 - p ^ r (1 - p) ^ (k - r)) ^ (n - k).
+$$`B_d(n, p) = \sum_{k \le d} \sum_{r \le k} \binom{n}{k} \binom{k}{r} \left(1 - p^r (1 - p)^{k - r}\right)^{n - k}.`
 
-Each candidate of a request of size `k ≤ d` fails with probability `1 - q ≤ 1 - δ ^ d`, where
-`δ = min p (1 - p)`, and `1 - x ≤ exp (-x)`; there are at most `(d + 1) 2 ^ d n ^ d` such requests,
-so `B_d(n, p) ≤ (d + 1) 2 ^ d n ^ d exp (-(n - d) δ ^ d)` for `n ≠ 0`.
-For fixed `0 < p < 1` this decays like `n ^ d exp (-c n)` with `c > 0`, hence is summable in `n`:
-`G(n, p)` has the bounded extension property up to `d` asymptotically almost surely, and its
+Each candidate of a request of size $`k \le d` fails with probability $`1 - q \le 1 - \delta^d`,
+where $`\delta = \min(p, 1 - p)`, and $`1 - x \le \exp(-x)`; there are at most
+$`(d + 1)\, 2^d n^d` such requests, so $`B_d(n, p) \le (d + 1)\, 2^d n^d \exp(-(n - d) \delta^d)`
+for $`n \ne 0`.
+For fixed $`0 < p < 1` this decays like $`n^d \exp(-c n)` with $`c > 0`, hence is summable in $`n`:
+$`G(n, p)` has the bounded extension property up to $`d` asymptotically almost surely, and its
 failure probabilities are summable, as the Borel–Cantelli lemma needs for almost-sure statements
 about all sample sizes at once.
-The bounds stay summable for parameters `p n` varying with `n`, provided `n ^ a δ_n → ∞` for every
-`a > 0`, where `δ_n = min (p n) (1 - p n)`: then `B_d(n, p n) = O(n ^ d exp (-n ^ a))` for
-`a = 1 / (d + 1)`.
+The bounds stay summable for parameters $`p(n)` varying with $`n`, provided
+$`n^a \delta_n \to \infty` for every $`a > 0`, where $`\delta_n = \min(p(n), 1 - p(n))`: then
+$`B_d(n, p(n)) = O(n^d \exp(-n^a))` for $`a = 1 / (d + 1)`.
 
-This bound is the probabilistic input to the first-order zero–one law for `G(n, p)`. Its
-deterministic counterpart is that a graph with the bounded extension property up to `d` agrees with
-the Rado graph on every sentence of quantifier rank at most `d + 1`.
+This bound is the probabilistic input to the first-order zero–one law for $`G(n, p)`. Its
+deterministic counterpart is that a graph with the bounded extension property up to $`d` agrees with
+the Rado graph on every sentence of quantifier rank at most $`d + 1`.
 
 ## Main definitions
 
-* `TauCeti.extensionError` — the failure bound `B_d(n, p)`.
+* {forward}`TauCeti.extensionError` — the failure bound $`B_d(n, p)`.
 
 ## Main results
 
-* `SimpleGraph.iIndepSet_setOf_isExtensionWitness_binomialRandom` — the witness events are
-  independent;
-* `SimpleGraph.binomialRandom_setOf_forall_not_isExtensionWitness` — the no-witness probability
-  `(1 - q) ^ |C|`;
-* `SimpleGraph.binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le` — `G(V, p)` fails the
-  bounded extension property up to `d` with probability at most `B_d(|V|, p)`;
-* `TauCeti.extensionError_le_exp` and `TauCeti.extensionError_le_pow_mul_exp` — the exponential
-  decay of `B_d(n, p)`;
-* `TauCeti.summable_extensionError` — `B_d(n, p)` is summable in `n` for `0 < p < 1`;
-* `TauCeti.summable_extensionError_of_tendsto` — `B_d(n, p n)` is summable in `n` for parameters
-  with `n ^ a min (p n) (1 - p n) → ∞` for every `a > 0`;
-* `SimpleGraph.summable_binomialRandom_real_setOf_not_hasExtensionPropertyUpTo` and
-  `SimpleGraph.tendsto_binomialRandom_real_setOf_hasExtensionPropertyUpTo` — the failure
-  probabilities of `G(n, p)` are summable, and the bounded extension property holds asymptotically
-  almost surely.
+* {forward}`SimpleGraph.iIndepSet_setOf_isExtensionWitness_binomialRandom` — the witness events
+  are independent;
+* {forward}`SimpleGraph.binomialRandom_setOf_forall_not_isExtensionWitness` — the no-witness
+  probability $`(1 - q)^{|C|}`;
+* {forward}`SimpleGraph.binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le` — $`G(V, p)`
+  fails the bounded extension property up to $`d` with probability at most $`B_d(|V|, p)`;
+* {forward}`TauCeti.extensionError_le_exp` and {forward}`TauCeti.extensionError_le_pow_mul_exp` —
+  the exponential decay of $`B_d(n, p)`;
+* {forward}`TauCeti.summable_extensionError` — $`B_d(n, p)` is summable in $`n` for $`0 < p < 1`;
+* {forward}`TauCeti.summable_extensionError_of_tendsto` — $`B_d(n, p(n))` is summable in $`n` for
+  parameters with $`n^a \min(p(n), 1 - p(n)) \to \infty` for every $`a > 0`;
+* {forward}`SimpleGraph.summable_binomialRandom_real_setOf_not_hasExtensionPropertyUpTo` and
+  {forward}`SimpleGraph.tendsto_binomialRandom_real_setOf_hasExtensionPropertyUpTo` — the failure
+  probabilities of $`G(n, p)` are summable, and the bounded extension property holds
+  asymptotically almost surely.
 
 ## References
 
-* R. Fagin, *Probabilities on finite models*, J. Symbolic Logic 41 (1976), 50–58.
-* P. J. Cameron, *The random graph*, in *The Mathematics of Paul Erdős II*, Springer, 1997; the
+* R. Fagin, _Probabilities on finite models_, J. Symbolic Logic 41 (1976), 50–58.
+* P. J. Cameron, _The random graph_, in _The Mathematics of Paul Erdős II_, Springer, 1997; the
   proof of its Theorem 6 bounds the failure of the extension axioms by a union bound over requests.
-* J. Spencer, *The Strange Logic of Random Graphs*, Springer, 2001, Chapter 2.
+* J. Spencer, _The Strange Logic of Random Graphs_, Springer, 2001, Chapter 2.
 -/
 
 public section
@@ -81,10 +84,10 @@ open scoped ENNReal Finset
 
 namespace TauCeti
 
-/-- The failure bound `B_d(n, p)` for the bounded extension property up to `d` of `G(n, p)`:
-the sum over the request sizes `k ≤ d` and the numbers `r ≤ k` of positive vertices of
-`C(n, k) C(k, r) (1 - p ^ r (1 - p) ^ (k - r)) ^ (n - k)`. A request size `k > n` contributes `0`,
-since then `C(n, k) = 0`. -/
+/-- The failure bound $`B_d(n, p)` for the bounded extension property up to {lean}`d` of $`G(n, p)`:
+the sum over the request sizes $`k \le d` and the numbers $`r \le k` of positive vertices of
+$`C(n, k) C(k, r) (1 - p^r (1 - p)^{k - r})^{n - k}`. A request size $`k > n` contributes $`0`,
+since then $`C(n, k) = 0`. -/
 noncomputable def extensionError (d n : ℕ) (p : ℝ) : ℝ :=
   ∑ k ∈ Finset.range (d + 1), ∑ r ∈ Finset.range (k + 1),
     (n.choose k * k.choose r : ℝ) * (1 - p ^ r * (1 - p) ^ (k - r)) ^ (n - k)
@@ -94,32 +97,32 @@ theorem extensionError_def (d n : ℕ) (p : ℝ) :
       (n.choose k * k.choose r : ℝ) * (1 - p ^ r * (1 - p) ^ (k - r)) ^ (n - k) :=
   (rfl)
 
-/-- The success probability `p ^ r (1 - p) ^ s` of a request is at most `1` for `0 ≤ p ≤ 1`. -/
+/-- The success probability $`p^r (1 - p)^s` of a request is at most $`1` for $`0 \le p \le 1`. -/
 private theorem pow_mul_one_sub_pow_le_one {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (r s : ℕ) :
     p ^ r * (1 - p) ^ s ≤ 1 :=
   (mul_le_mul (pow_le_one₀ hp₀ hp₁) (pow_le_one₀ (by linarith) (by linarith))
     (pow_nonneg (by linarith) _) zero_le_one).trans_eq (one_mul 1)
 
-/-- Each term of `B_d(n, p)` is nonnegative for `0 ≤ p ≤ 1`. -/
+/-- Each term of $`B_d(n, p)` is nonnegative for $`0 \le p \le 1`. -/
 private theorem extensionError_term_nonneg {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (n k r : ℕ) :
     0 ≤ (n.choose k * k.choose r : ℝ) * (1 - p ^ r * (1 - p) ^ (k - r)) ^ (n - k) :=
   mul_nonneg (by positivity)
     (pow_nonneg (sub_nonneg.2 (pow_mul_one_sub_pow_le_one hp₀ hp₁ r (k - r))) _)
 
-/-- `B_d(n, p)` is nonnegative for `0 ≤ p ≤ 1`. -/
+/-- $`B_d(n, p)` is nonnegative for $`0 \le p \le 1`. -/
 theorem extensionError_nonneg {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (d n : ℕ) :
     0 ≤ extensionError d n p :=
   Finset.sum_nonneg fun k _ => Finset.sum_nonneg fun r _ =>
     extensionError_term_nonneg hp₀ hp₁ n k r
 
-/-- `B_d(n, p)` is monotone in the budget `d` for `0 ≤ p ≤ 1`. -/
+/-- $`B_d(n, p)` is monotone in the budget $`d` for $`0 \le p \le 1`. -/
 theorem extensionError_monotone {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (n : ℕ) :
     Monotone fun d => extensionError d n p := by
   intro d d' hd
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.2 (by omega))
     fun k _ _ => Finset.sum_nonneg fun r _ => extensionError_term_nonneg hp₀ hp₁ n k r
 
-/-- `B_d(n, p)` is symmetric under `p ↦ 1 - p`: exchanging the roles of the positive and the
+/-- $`B_d(n, p)` is symmetric under $`p \mapsto 1 - p`: exchanging the roles of the positive and the
 negative vertices of a request matches the terms. -/
 theorem extensionError_one_sub (d n : ℕ) (p : ℝ) :
     extensionError d n (1 - p) = extensionError d n p := by
@@ -130,8 +133,8 @@ theorem extensionError_one_sub (d n : ℕ) (p : ℝ) :
   rw [Nat.add_sub_cancel, Nat.choose_symm hr, Nat.sub_sub_self hr, sub_sub_cancel,
     mul_comm ((1 - p) ^ (k - r))]
 
-/-- For `k ≤ d`, `k ≤ n` and `r ≤ k`, the failure factor of a term of `B_d(n, p)` is at most
-`exp (-(n - d) δ ^ d)` with `δ = min p (1 - p)`. -/
+/-- For $`k \le d`, $`k \le n` and $`r \le k`, the failure factor of a term of $`B_d(n, p)` is at
+most $`\exp (-(n - d) \delta^d)` with $`\delta = \min p (1 - p)`. -/
 private theorem one_sub_pow_le_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) {d n k r : ℕ}
     (hkd : k ≤ d) (hkn : k ≤ n) (hrk : r ≤ k) :
     (1 - p ^ r * (1 - p) ^ (k - r)) ^ (n - k) ≤
@@ -156,12 +159,12 @@ private theorem one_sub_pow_le_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1)
         rw [Nat.cast_sub hkn]
         nlinarith [mul_nonneg (sub_nonneg.2 hkd') hδd, mul_nonneg hnk (sub_nonneg.2 hq)]
 
-/-- **Exponential decay of the failure bound.** For `0 ≤ p ≤ 1` and `n ≠ 0`, writing
-`δ = min p (1 - p)`,
+/-- *Exponential decay of the failure bound.* For $`0 \le p \le 1` and $`n \ne 0`, writing
+$`\delta = \min(p, 1 - p)`,
 
-    B_d(n, p) ≤ (d + 1) 2 ^ d n ^ d exp (-(n - d) δ ^ d).
+$$`B_d(n, p) \le (d + 1)\, 2^d n^d \exp\left(-(n - d) \delta^d\right).`
 
-No relation between `n` and `d` is needed. -/
+No relation between {lean}`n` and {lean}`d` is needed. -/
 theorem extensionError_le_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (d : ℕ) {n : ℕ} (hn : n ≠ 0) :
     extensionError d n p ≤
       (d + 1) * 2 ^ d * n ^ d * Real.exp (-(n - d) * min p (1 - p) ^ d) := by
@@ -193,11 +196,11 @@ theorem extensionError_le_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (d :
         push_cast
         ring
 
-/-- **Explicit decay rate.** For `0 ≤ p ≤ 1` and `n ≠ 0`, with `c = min p (1 - p) ^ d`,
+/-- *Explicit decay rate.* For $`0 \le p \le 1` and $`n \ne 0`, with $`c = \min(p, 1 - p)^d`,
 
-    B_d(n, p) ≤ C n ^ d exp (-c n),   C = (d + 1) 2 ^ d exp (d c).
+$$`B_d(n, p) \le C n^d \exp(-c n), \quad C = (d + 1)\, 2^d \exp(d c).`
 
-For `0 < p < 1` the rate `c` is positive. -/
+For $`0 < p < 1` the rate $`c` is positive. -/
 theorem extensionError_le_pow_mul_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (d : ℕ) {n : ℕ}
     (hn : n ≠ 0) :
     extensionError d n p ≤
@@ -208,8 +211,8 @@ theorem extensionError_le_pow_mul_exp {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤
       d * min p (1 - p) ^ d + -min p (1 - p) ^ d * n by ring, Real.exp_add]
   ring
 
-/-- **Summability of the failure bound.** For fixed `0 < p < 1` and budget `d`, the bounds
-`B_d(n, p)` are summable in `n`. -/
+/-- *Summability of the failure bound.* For fixed $`0 < p < 1` and budget {lean}`d`, the bounds
+$`B_d(n, p)` are summable in $`n`. -/
 theorem summable_extensionError {p : ℝ} (hp₀ : 0 < p) (hp₁ : p < 1) (d : ℕ) :
     Summable fun n => extensionError d n p := by
   have hc : 0 < min p (1 - p) ^ d := pow_pos (lt_min hp₀ (by linarith)) d
@@ -218,9 +221,10 @@ theorem summable_extensionError {p : ℝ} (hp₀ : 0 < p) (hp₁ : p < 1) (d : �
     (fun n => extensionError_le_pow_mul_exp hp₀.le hp₁.le d n.succ_ne_zero) ?_
   exact ((summable_nat_add_iff 1).2 (Real.summable_pow_mul_exp_neg_nat_mul d hc)).mul_left _
 
-/-- **Summability for varying parameters.** If `n ^ a min (p n) (1 - p n) → ∞` for every `a > 0`,
-then for every budget `d` the bounds `B_d(n, p n)` are summable in `n`. The parameters need not
-converge, and may tend to `0` or `1` slower than every negative power of `n`. -/
+/-- *Summability for varying parameters.* If $`n^a \min(p(n), 1 - p(n)) \to \infty` for every
+$`a > 0`, then for every budget {lean}`d` the bounds $`B_d(n, p n)` are summable in $`n`. The
+parameters need not converge, and may tend to $`0` or $`1` slower than every negative power of $`n`.
+-/
 theorem summable_extensionError_of_tendsto {p : ℕ → ℝ}
     (hp : ∀ a : ℝ, 0 < a →
       Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ a * min (p n) (1 - p n)) Filter.atTop Filter.atTop)
@@ -269,9 +273,9 @@ section Countable
 
 variable [Countable V]
 
-/-- **Witness events are independent.** In `G(V, p)` the events that the vertices witness a fixed
+/-- *Witness events are independent.* In $`G(V, p)` the events that the vertices witness a fixed
 request are mutually independent: this is the independence of the witness indicators
-(`SimpleGraph.iIndepFun_isExtensionWitness_binomialRandom`), stated for the events. -/
+({name}`SimpleGraph.iIndepFun_isExtensionWitness_binomialRandom`), stated for the events. -/
 theorem iIndepSet_setOf_isExtensionWitness_binomialRandom (s t : Finset V) :
     iIndepSet (fun z => {G : SimpleGraph V | G.IsExtensionWitness s t z}) G(V, p) := by
   have h := iIndepFun_isExtensionWitness_binomialRandom p s t
@@ -281,8 +285,8 @@ theorem iIndepSet_setOf_isExtensionWitness_binomialRandom (s t : Finset V) :
   rintro _ rfl
   exact ⟨{True}, measurableSet_singleton _, by ext; simp⟩
 
-/-- The probability that no vertex of `C` witnesses a request is the product of the probabilities
-that each fails to, by independence of the witness events. -/
+/-- The probability that no vertex of {lean}`C` witnesses a request is the product of the
+probabilities that each fails to, by independence of the witness events. -/
 private theorem binomialRandom_setOf_forall_not_isExtensionWitness_eq_prod (s t C : Finset V) :
     G(V, p) {G | ∀ z ∈ C, ¬ G.IsExtensionWitness s t z} =
       ∏ z ∈ C, G(V, p) {G | G.IsExtensionWitness s t z}ᶜ := by
@@ -293,9 +297,9 @@ private theorem binomialRandom_setOf_forall_not_isExtensionWitness_eq_prod (s t 
   ext G
   simp
 
-/-- **No witness.** For disjoint finite sets `s, t` and a finite candidate set `C` disjoint from
-both, no vertex of `C` witnesses the request `(s, t)` in `G(V, p)` with probability
-`(1 - p ^ |s| * (1 - p) ^ |t|) ^ |C|`. -/
+/-- *No witness.* For disjoint finite sets $`s, t` and a finite candidate set {lean}`C` disjoint
+from both, no vertex of {lean}`C` witnesses the request $`(s, t)` in $`G(V, p)` with probability
+$`(1 - p^{|s|} (1 - p)^{|t|})^{|C|}`. -/
 theorem binomialRandom_setOf_forall_not_isExtensionWitness {s t C : Finset V}
     (hst : Disjoint s t) (hCs : Disjoint C s) (hCt : Disjoint C t) :
     G(V, p) {G | ∀ z ∈ C, ¬ G.IsExtensionWitness s t z} =
@@ -308,9 +312,9 @@ theorem binomialRandom_setOf_forall_not_isExtensionWitness {s t C : Finset V}
 
 end Countable
 
-/-- **Unserved request.** On a finite vertex type, a disjoint request `(s, t)` has no witness in
-`G(V, p)` with probability at most `(1 - p ^ |s| * (1 - p) ^ |t|) ^ (|V| - |s| - |t|)`: the
-vertices outside `s ∪ t` are candidates that all fail. -/
+/-- *Unserved request.* On a finite vertex type, a disjoint request $`(s, t)` has no witness in
+$`G(V, p)` with probability at most $`(1 - p^{|s|} (1 - p)^{|t|})^{|V| - |s| - |t|}`: the
+vertices outside $`s \cup t` are candidates that all fail. -/
 theorem binomialRandom_real_setOf_not_exists_isExtensionWitness_le [Fintype V] {s t : Finset V}
     (hst : Disjoint s t) :
     G(V, p).real {G | ¬ ∃ z, G.IsExtensionWitness s t z} ≤
@@ -324,8 +328,9 @@ theorem binomialRandom_real_setOf_not_exists_isExtensionWitness_le [Fintype V] {
     (disjoint_compl_left.mono_right Finset.subset_union_right)]
   exact measureReal_mono (fun G hG z _ hz => hG ⟨z, hz⟩) (measure_ne_top _ _)
 
-/-- Every request witnessing the failure of bounded extension up to `d` is a pair `(s, u \ s)`
-with `u` a set of `k ≤ d` vertices and `s ⊆ u` a set of `r ≤ k` of them. -/
+/-- Every request witnessing the failure of bounded extension up to {lean}`d` is a pair
+$`(s, u \setminus s)` with $`u` a set of $`k \le d` vertices and $`s \subseteq u` a set of
+$`r \le k` of them. -/
 private theorem setOf_not_hasExtensionPropertyUpTo_subset [Fintype V] [DecidableEq V] (d : ℕ) :
     {G : SimpleGraph V | ¬ G.HasExtensionPropertyUpTo d} ⊆
       ⋃ k ∈ Finset.range (d + 1), ⋃ r ∈ Finset.range (k + 1),
@@ -343,10 +348,10 @@ private theorem setOf_not_hasExtensionPropertyUpTo_subset [Fintype V] [Decidable
   rw [Finset.union_sdiff_cancel_left hst]
   exact fun ⟨z, hz⟩ => hno z hz
 
-/-- **Extension-failure bound.** On a finite vertex type with `n` vertices, `G(V, p)` fails the
-bounded extension property up to `d` with probability at most `B_d(n, p)`
-(`TauCeti.extensionError`). No relation between `n` and `d` is needed: requests larger than `n`
-do not exist and their terms in `B_d(n, p)` vanish. -/
+/-- *Extension-failure bound.* On a finite vertex type with $`n` vertices, $`G(V, p)` fails the
+bounded extension property up to {lean}`d` with probability at most $`B_d(n, p)`
+({name}`TauCeti.extensionError`). No relation between $`n` and {lean}`d` is needed: requests larger
+than $`n` do not exist and their terms in $`B_d(n, p)` vanish. -/
 theorem binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le [Fintype V] (d : ℕ) :
     G(V, p).real {G | ¬ G.HasExtensionPropertyUpTo d} ≤
       TauCeti.extensionError d (Fintype.card V) p := by
@@ -380,8 +385,8 @@ theorem binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le [Fintype V] (d
               Finset.sum_congr rfl fun u hu => by simp [(Finset.mem_powersetCard.1 hu).2]
           _ = _ := by simp [mul_assoc]
 
-/-- **Summable failure probabilities.** For fixed `0 < p < 1` and budget `d`, the probabilities
-that `G(n, p)` fails the bounded extension property up to `d` are summable in `n`. -/
+/-- *Summable failure probabilities.* For fixed $`0 < p < 1` and budget {lean}`d`, the probabilities
+that $`G(n, p)` fails the bounded extension property up to {lean}`d` are summable in $`n`. -/
 theorem summable_binomialRandom_real_setOf_not_hasExtensionPropertyUpTo (hp₀ : 0 < p)
     (hp₁ : p < 1) (d : ℕ) :
     Summable fun n => G(Fin n, p).real {G | ¬ G.HasExtensionPropertyUpTo d} :=
@@ -390,8 +395,9 @@ theorem summable_binomialRandom_real_setOf_not_hasExtensionPropertyUpTo (hp₀ :
       (binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le p d).trans_eq
         (by rw [Fintype.card_fin])
 
-/-- **Bounded extension holds asymptotically almost surely.** For fixed `0 < p < 1` and budget
-`d`, the probability that `G(n, p)` has the bounded extension property up to `d` tends to `1`. -/
+/-- *Bounded extension holds asymptotically almost surely.* For fixed $`0 < p < 1` and budget
+{lean}`d`, the probability that $`G(n, p)` has the bounded extension property up to {lean}`d` tends
+to $`1`. -/
 theorem tendsto_binomialRandom_real_setOf_hasExtensionPropertyUpTo (hp₀ : 0 < p) (hp₁ : p < 1)
     (d : ℕ) :
     Filter.Tendsto (fun n => G(Fin n, p).real {G | G.HasExtensionPropertyUpTo d}) Filter.atTop

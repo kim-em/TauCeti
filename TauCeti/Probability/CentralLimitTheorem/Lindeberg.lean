@@ -18,60 +18,67 @@ import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Truncation
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lindeberg–Feller central limit theorem
 
-Let `X n i`, for `n : ℕ` and `i : ι n` with `ι n` finite, be real random variables, the `n`th row
-living on a probability space `(Ω n, P n)`, such that
+Let $`X(n, i)`, for $`n : \mathbb{N}` and $`i : \iota n` with $`\iota n` finite, be real random
+variables, the $`n`th row living on a probability space $`(\Omega n, P n)`, such that
 
-* for each `n`, the row `X n` is independent;
-* each `X n i` is centred and square integrable;
-* the row variances `∑ i, Var[X n i; P n]` converge to `v : ℝ≥0`;
-* the **Lindeberg condition** holds: for every `ε > 0`,
-  `∑ i, E[X n i ^ 2; ε ≤ |X n i|] → 0` as `n → ∞`.
+* for each $`n`, the row $`X(n)` is independent;
+* each $`X(n, i)` is centred and square integrable;
+* the row variances $`\sum_i \operatorname{Var}[X(n, i); P(n)]` converge to $`v : \mathbb{R}\ge0`;
+* the *Lindeberg condition* holds: for every $`\varepsilon > 0`,
+  $`\sum_i E[X(n, i)^2; \varepsilon \le |X(n, i)|] \to 0` as $`n \to \infty`.
 
-Then the row sums `∑ i, X n i` converge in distribution to `gaussianReal 0 v`. Neither
-boundedness nor identical distribution is assumed, `v = 0` is allowed, and different rows need not
-live on a common space, which is what makes the theorem apply to triangular arrays such as sums of
-independent indicators with varying success probabilities or scalar projections of Euclidean
-triangular arrays in singular directions.
+Then the row sums $`\sum_i X(n, i)` converge in distribution to
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal 0 v`. Neither boundedness nor identical
+distribution is assumed, $`v = 0` is allowed, and different rows need not live on a common space,
+which is what makes the theorem apply to triangular arrays such as sums of independent indicators
+with varying success probabilities or scalar projections of Euclidean triangular arrays in singular
+directions.
 
-The main consequence proved here is the central limit theorem for bounded independent summands
-whose variance tends to infinity: if every centred summand `X n i - E[X n i]` is bounded by a
-fixed constant `C` and `∑ i, Var[X n i] → ∞`, then the centred row sum divided by its standard
-deviation converges in distribution to the standard Gaussian law. Sums of independent Bernoulli
-variables with diverging variance are the basic example.
+The main consequence proved here is the central limit theorem for bounded independent summands whose
+variance tends to infinity: if every centred summand $`X(n, i) - E[X(n, i)]` is bounded by a fixed
+constant $`C` and $`\sum_i \operatorname{Var}[X(n, i)] \to \infty`, then the centred row sum divided
+by its standard deviation converges in distribution to the standard Gaussian law. Sums of
+independent Bernoulli variables with diverging variance are the basic example.
 
 ## Main results
 
-* `MeasureTheory.MemLp.norm_charFun_sub_one_sub_le`: the truncation estimate
-  `‖φ_X t - (1 - t² E[X²] / 2)‖ ≤ |t|³ ε E[X²] / 6 + t² E[X²; ε ≤ |X|]` for a centred `X ∈ L²`.
-* `TauCeti.Probability.norm_prod_charFun_sub_exp_le`: the product of the characteristic
-  functions of one row with variance sum `V` is close to `exp (-t² V / 2)`, with an explicit error.
-* `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`: the Lindeberg–Feller theorem
-  for any limiting variance `v : ℝ≥0` (sufficiency direction).
-* `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`: the central
-  limit theorem for uniformly bounded independent summands with diverging variance.
+* {forward}`MeasureTheory.MemLp.norm_charFun_sub_one_sub_le`: the truncation estimate
+  $`\|\varphi_X(t) - (1 - t^2 E[X^2] / 2)\| \le |t|^3 \varepsilon E[X^2] / 6 + t^2 E[X^2; \varepsilon \le |X|]`
+  for a centred $`X \in L^2`.
+* {forward}`TauCeti.Probability.norm_prod_charFun_sub_exp_le`: the product of the characteristic
+  functions of one row with variance sum $`V` is close to $`\exp(-t^2(V) / 2)`, with an explicit
+  error.
+* {forward}`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`: the Lindeberg–Feller
+  theorem for any limiting variance $`v : \mathbb{R}\ge0` (sufficiency direction).
+* {forward}`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`: the
+  central limit theorem for uniformly bounded independent summands with diverging variance.
 
 ## Implementation notes
 
 The proof goes through characteristic functions and Lévy's continuity theorem, as in Mathlib's
-`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum`. Writing `σᵢ² = E[X n i ^ 2]` and
-`Vₙ = ∑ i, σᵢ²`, each factor `φ_{X n i} t` is compared with `exp (-t² σᵢ² / 2)` rather than with
-`1 - t² σᵢ² / 2`: both have norm at most `1`, and the product of the Gaussian factors is
-`exp (-t² Vₙ / 2)`, which converges to `exp (-t² v / 2)` as `Vₙ → v`. The error
-`(t² σᵢ² / 2) ^ 2 / 2` from `exp (-u) ≈ 1 - u` is summed using
-`σᵢ² ≤ ε² + E[X n i ^ 2; ε ≤ |X n i|]`, so the intermediate statement `maxᵢ σᵢ² → 0` is never
-needed separately.
+{name (scope := "Mathlib.Probability.CentralLimitTheorem")}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum`.
+Writing $`\sigma_i^2 = E[X n i^2]` and $`V_n = \sum_i \sigma_i^2`, each factor $`\varphi_{X n i} t`
+is compared with $`\exp(-t^2(\sigma_i^2) / 2)` rather than with $`1 - t^2 \sigma_i^2 / 2`: both have
+norm at most $`1`, and the product of the Gaussian factors is $`\exp(-t^2(V_n) / 2)`, which
+converges to $`\exp(-t^2(v) / 2)` as $`V_n \to v`. The error $`(t^2 \sigma_i^2 / 2)^2 / 2` from
+$`\exp (-u) \approx 1 - u` is summed using
+$`\sigma_i^2 \le \varepsilon^2 + E[X(n, i)^2; \varepsilon \le |X(n, i)|]`, so the intermediate
+statement $`\max_i \sigma_i^2 \to 0` is never needed separately.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Section 27, Theorem 27.2.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, Section 27, Theorem 27.2.
 * J. W. Lindeberg, Eine neue Herleitung des Exponentialgesetzes in der
-  Wahrscheinlichkeitsrechnung, *Mathematische Zeitschrift* 15 (1922), 211–225.
+  Wahrscheinlichkeitsrechnung, _Mathematische Zeitschrift_ 15 (1922), 211–225.
 * W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
-  *Mathematische Zeitschrift* 40 (1935), 521–559.
+  _Mathematische Zeitschrift_ 40 (1935), 521–559.
 
 ## Tags
 
@@ -90,9 +97,9 @@ namespace MeasureTheory
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → ℝ}
 
-/-- The characteristic function of a centred random variable `X` with finite variance agrees
-with `1 - t² E[X²] / 2` up to an error controlled by `ε` and the truncated second moment
-`E[X²; ε ≤ |X|]`. -/
+/-- The characteristic function of a centred random variable {lean}`X` with finite variance agrees
+with $`1 - t^2 E[X^2] / 2` up to an error controlled by {lean}`ε` and the truncated second moment
+$`E[X^2; \varepsilon \le |X|]`. -/
 theorem MemLp.norm_charFun_sub_one_sub_le (hX : MemLp X 2 P) (h0 : P[X] = 0) (t : ℝ) {ε : ℝ}
     (hε : 0 ≤ ε) :
     ‖charFun (P.map X) t - (1 - t ^ 2 * (∫ ω, X ω ^ 2 ∂P) / 2)‖ ≤
@@ -137,7 +144,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- Nonnegative-threshold case of `norm_prod_charFun_sub_exp_le`. -/
+/-- Nonnegative-threshold case of {forward}`norm_prod_charFun_sub_exp_le`. -/
 private theorem norm_prod_charFun_sub_exp_le_of_nonneg {ι : Type*} [Fintype ι] {Y : ι → Ω → ℝ}
     (hL2 : ∀ i, MemLp (Y i) 2 P) (h0 : ∀ i, P[Y i] = 0) (t : ℝ) {ε : ℝ} (hε : 0 ≤ ε) :
     ‖∏ i, charFun (P.map (Y i)) t -
@@ -193,11 +200,12 @@ private theorem norm_prod_charFun_sub_exp_le_of_nonneg {ι : Type*} [Fintype ι]
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
 
-/-- Row estimate for the Lindeberg–Feller theorem: for a finite family of centred
-square-integrable random variables with variance sum `V = ∑ i, E[Y i ²]`, the product of their
-characteristic functions is within
-`(|t|³ |ε| / 6 + t⁴ ε² / 8) V + (t² + t⁴ V / 8) Lε` of `exp (-t² V / 2)`, where
-`Lε = ∑ i, E[Y i ²; ε ≤ |Y i|]` is the Lindeberg sum. -/
+/-- Row estimate for the Lindeberg–Feller theorem: for a finite family of centred square-integrable
+random variables with variance sum $`V = \sum_i E[Y(i)^2]`, the product of their characteristic
+functions is within
+$`(|t|^3 |\varepsilon| / 6 + t^4 \varepsilon^2 / 8) V + (t^2 + t^4 V / 8) L_\varepsilon` of
+$`\exp(-t^2(V) / 2)`, where $`L_\varepsilon = \sum_i E[Y(i)^2; \varepsilon \le |Y(i)|]` is the
+Lindeberg sum. -/
 theorem norm_prod_charFun_sub_exp_le {ι : Type*} [Fintype ι] {Y : ι → Ω → ℝ}
     (hL2 : ∀ i, MemLp (Y i) 2 P) (h0 : ∀ i, P[Y i] = 0) (t ε : ℝ) :
     ‖∏ i, charFun (P.map (Y i)) t -
@@ -228,8 +236,8 @@ variable {Ω : ℕ → Type*} {mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : �
   {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {Y : Ω' → ℝ}
 
-/-- Under boundedness of row variance sums `V n → v` and the Lindeberg condition, the difference
-between the row characteristic-function product and `exp (-t² V n / 2)` tends to `0`. -/
+/-- Under boundedness of row variance sums $`V n \to v` and the Lindeberg condition, the difference
+between the row characteristic-function product and $`\exp(-t^2(V, n) / 2)` tends to $`0`. -/
 private theorem tendsto_prod_charFun_sub_exp_zero {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
     {X : (n : ℕ) → ι n → Ω n → ℝ} {v : ℝ≥0}
     (hL2 : ∀ n i, MemLp (X n i) 2 (P n))
@@ -282,12 +290,13 @@ private theorem tendsto_prod_charFun_sub_exp_zero {ι : ℕ → Type*} [∀ n, F
   nlinarith [mul_nonneg (by positivity : 0 ≤ (|t| ^ 3 + t ^ 4) * M) hL0,
     mul_nonneg (by positivity : 0 ≤ t ^ 2 + t ^ 4 * M) hε0.le]
 
-/-- **Lindeberg–Feller central limit theorem** (sufficiency direction). Let `X n i`, `i : ι n`,
-be a triangular array of real random variables, the `n`th row on its own probability space
-`(Ω n, P n)`. Suppose the rows are independent, centred and square integrable, with row variances
-converging to `v : ℝ≥0`. If the Lindeberg condition `∑ i, E[X n i ^ 2; ε ≤ |X n i|] → 0` holds for
-every `ε > 0`, then the row sums converge in distribution to any random variable `Y` with law
-`gaussianReal 0 v`. -/
+/-- *Lindeberg–Feller central limit theorem* (sufficiency direction). Let $`X(n, i)`,
+$`i : \iota n`, be a triangular array of real random variables, the $`n`th row on its own
+probability space $`(\Omega n, P n)`. Suppose the rows are independent, centred and square
+integrable, with row variances converging to $`v : \mathbb{R}\ge0`. If the Lindeberg condition
+$`\sum_i E[X(n, i)^2; \varepsilon \le |X(n, i)|] \to 0` holds for every $`\varepsilon > 0`, then the
+row sums converge in distribution to any random variable {lean}`Y` with law
+{lean}`gaussianReal 0 v`. -/
 theorem HasLaw.tendstoInDistribution_sum_of_lindeberg {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
     {X : (n : ℕ) → ι n → Ω n → ℝ} {v : ℝ≥0}
     (hY : HasLaw Y (gaussianReal 0 v) P')
@@ -320,15 +329,16 @@ theorem HasLaw.tendstoInDistribution_sum_of_lindeberg {ι : ℕ → Type*} [∀ 
     simpa only [V, sub_add_cancel, zero_add] using
       (tendsto_prod_charFun_sub_exp_zero hL2 h0 hV hlind t).add hG_lim
 
-/-- **Central limit theorem for bounded summands with diverging variance.** Let the rows of the
-triangular array `X n i`, `i : ι n`, be independent, the `n`th row on its own probability space
-`(Ω n, P n)`, and suppose every centred summand is bounded: `|X n i - E[X n i]| ≤ C` almost
-surely, for one constant `C`. If the row variance `∑ i, Var[X n i]` tends to infinity, then the
-centred row sum divided by its standard deviation converges in distribution to a standard Gaussian
-random variable `Y`.
+/-- *Central limit theorem for bounded summands with diverging variance.* Let the rows of the
+triangular array $`X(n, i)`, $`i : \iota n`, be independent, the $`n`th row on its own probability
+space $`(\Omega n, P n)`, and suppose every centred summand is bounded: $`|X n i - E[X n i]| \le C`
+almost surely, for one constant {lean}`C`. If the row variance $`\sum_i \operatorname{Var}[X(n, i)]`
+tends to infinity, then the centred row sum divided by its standard deviation converges in
+distribution to a standard Gaussian random variable {lean}`Y`.
 
-For sums of independent indicators of events `A n i` with probabilities `p n i`, the centred
-summands are bounded by `1`, so the conclusion holds as soon as `∑ i, p n i (1 - p n i) → ∞`. -/
+For sums of independent indicators of events $`A(n, i)` with probabilities $`p(n, i)`, the centred
+summands are bounded by $`1`, so the conclusion holds as soon as
+$`\sum_i p(n, i)(1 - p(n, i)) \to \infty`. -/
 theorem HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le {ι : ℕ → Type*}
     [∀ n, Fintype (ι n)] {X : (n : ℕ) → ι n → Ω n → ℝ}
     (hY : HasLaw Y (gaussianReal 0 1) P')

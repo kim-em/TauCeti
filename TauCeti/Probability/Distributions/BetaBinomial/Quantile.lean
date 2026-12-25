@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.BetaBinomial.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of beta-binomial laws
 
@@ -17,13 +19,14 @@ Beta-function cumulative sum reaches the level. The quantile is zero through the
 and equals the trial count above one minus its mass there. Consequently its one-sided endpoint
 limits are zero and the trial count, including the zero-trial Dirac law.
 
-The crossing theorem specializes `Measure.quantile_map_natCast_eq_iff`. The endpoint argument
-follows the finite-support calculation in
-`TauCeti.Probability.Distributions.Hypergeometric.Quantile`.
+The crossing theorem specializes
+{name (full := MeasureTheory.Measure.quantile_map_natCast_eq_iff)}`Measure.quantile_map_natCast_eq_iff`.
+The endpoint argument follows the finite-support calculation in
+{module -checked}`TauCeti.Probability.Distributions.Hypergeometric.Quantile`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -48,7 +51,7 @@ theorem quantile_map_cast_betaBinomialMeasure_eq_iff (ha : 0 < a) (hb : 0 < b)
   rw [Measure.quantile_map_natCast_eq_iff _ hu]
   simp only [betaBinomialMeasure_real_Iic ha hb]
 
-/-- The beta-binomial quantile is zero exactly through its mass `B(a,b+n)/B(a,b)` at zero. -/
+/-- The beta-binomial quantile is zero exactly through its mass $`B(a,b+n)/B(a,b)` at zero. -/
 theorem quantile_map_cast_betaBinomialMeasure_eq_zero_iff (ha : 0 < a) (hb : 0 < b)
     (hu : u ∈ Ioo 0 1) :
     ((betaBinomialMeasure n a b).map (Nat.cast : ℕ → ℝ)).quantile u = 0 ↔

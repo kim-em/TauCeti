@@ -17,23 +17,25 @@ import TauCeti.Data.Nat.Factorial.Basic
 import TauCeti.Probability.Distributions.Dirac
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Moments of beta-negative-binomial laws
 
-For positive negative-binomial shape `r` and Beta shapes `a, b`, the masses decay as
-`k ^ (-(a + 1))`. Consequently, a natural moment of order `n` exists exactly when `n < a`.
-The factorial moments are
-`E[(X)ₙ] = (r (r + 1) ⋯ (r + n - 1)) * beta (a - n) (b + n) / beta a b`.
-They give the mean and variance, and the sharp moment threshold excludes every positive
-exponential moment. At shape zero the law is Dirac at zero and all moments are finite.
+For positive negative-binomial shape $`r` and Beta shapes $`a, b`, the masses decay as
+$`k^{-(a + 1)}`. Consequently, a natural moment of order $`n` exists exactly when $`n < a`. The
+factorial moments are
+$`\mathbb{E}[(X)_n] = r(r + 1) \cdots (r + n - 1) \cdot \operatorname{beta}(a - n, b + n) / \operatorname{beta}(a, b)`.
+They give the mean and variance, and the sharp moment threshold excludes every positive exponential
+moment. At shape zero the law is Dirac at zero and all moments are finite.
 
 The factorial-moment calculation shifts the weighted masses to another normalized
 beta-negative-binomial law. The tail comparison uses the Gamma-ratio asymptotics in
-`Real.isEquivalent_Gamma_natCast_add_one_add`, as in the Yule–Simon moment development.
+{name}`Real.isEquivalent_Gamma_natCast_add_one_add`, as in the Yule–Simon moment development.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -203,7 +205,7 @@ theorem integral_id_map_cast_betaNegativeBinomialMeasure
     beta_add_one_sub_one_div hb ha1]
   ring
 
-/-- A beta-negative-binomial law has a finite first moment exactly when `a > 1`,
+/-- A beta-negative-binomial law has a finite first moment exactly when $`a > 1`,
 or when its negative-binomial shape is zero. -/
 @[simp]
 theorem integrable_id_map_cast_betaNegativeBinomialMeasure_iff
@@ -213,7 +215,7 @@ theorem integrable_id_map_cast_betaNegativeBinomialMeasure_iff
   simpa only [pow_one, Nat.cast_one, Function.id_def] using
     integrable_pow_map_cast_betaNegativeBinomialMeasure_iff hr ha hb 1
 
-/-- A beta-negative-binomial law has a finite second moment exactly when `a > 2`,
+/-- A beta-negative-binomial law has a finite second moment exactly when $`a > 2`,
 or when its negative-binomial shape is zero. -/
 @[simp]
 theorem memLp_two_id_map_cast_betaNegativeBinomialMeasure_iff

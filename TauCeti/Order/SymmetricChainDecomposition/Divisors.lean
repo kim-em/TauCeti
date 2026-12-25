@@ -8,17 +8,20 @@ module
 public import TauCeti.Data.Nat.Factorization.Divisors
 public import TauCeti.Order.SymmetricChainDecomposition.ProductOfChains
 
+set_option doc.verso true
+
 /-!
 # Sperner's theorem for divisors
 
-Among the divisors of a natural number `m`, an antichain for divisibility has at most as many
-elements as the middle level, consisting of divisors `d` with `Ω d = Ω m / 2`. Here `Ω` counts
-prime factors with multiplicity. The bound includes `m = 0`, whose divisor finset is empty.
+Among the divisors of a natural number $`m`, an antichain for divisibility has at most as many
+elements as the middle level, consisting of divisors $`d` with $`\Omega d = \Omega m / 2`. Here
+$`\Omega` counts prime factors with multiplicity. The bound includes $`m = 0`, whose divisor finset
+is empty.
 
-For nonzero `m`, the prime-exponent relation isomorphism
-`Nat.divisorsFactorizationRelIso` identifies divisibility with the pointwise order on a product
-of finite chains and identifies `Ω` with the coordinate sum. Thus the bound is the
-de Bruijn–Tengbergen–Kruyswijk theorem for products of chains transported to divisors.
+For nonzero $`m`, the prime-exponent relation isomorphism {name}`Nat.divisorsFactorizationRelIso`
+identifies divisibility with the pointwise order on a product of finite chains and identifies
+$`\Omega` with the coordinate sum. Thus the bound is the de Bruijn–Tengbergen–Kruyswijk theorem for
+products of chains transported to divisors.
 
 ## References
 
@@ -33,9 +36,9 @@ open scoped ArithmeticFunction.Omega
 
 namespace IsAntichain
 
-/-- **Sperner's theorem for divisors.** A family of divisors of `m`, no two distinct members of
-which divide each other, has at most as many elements as the middle `Ω`-level of the divisors.
-No nonzero hypothesis on `m` is needed: `Nat.divisors 0 = ∅`. -/
+/-- *Sperner's theorem for divisors.* A family of divisors of {lean}`m`, no two distinct members of
+which divide each other, has at most as many elements as the middle $`\Omega`-level of the divisors.
+No nonzero hypothesis on {lean}`m` is needed: {lean}`Nat.divisors 0 = ∅`. -/
 theorem sperner_divisors {m : ℕ} {s : Finset ℕ}
     (hs : IsAntichain (· ∣ ·) (s : Set ℕ)) (hsm : s ⊆ m.divisors) :
     #s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2} := by

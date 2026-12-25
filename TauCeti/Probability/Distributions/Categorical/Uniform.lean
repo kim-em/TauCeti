@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Categorical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The categorical law with equal weights
 
 On a nonempty finite measurable space, the categorical law of the barycenter of the
-standard simplex is the uniform law `ProbabilityTheory.uniformOn Set.univ`.
+standard simplex is the uniform law {name}`ProbabilityTheory.uniformOn` of {name}`Set.univ`.
 
 ## Main statements
 
-* `TauCeti.Probability.categoricalMeasure_toNNReal_barycenter`: the categorical law with equal
-  weights is the uniform law.
+* {forward}`TauCeti.Probability.categoricalMeasure_toNNReal_barycenter`: the categorical law with
+  equal weights is the uniform law.
 -/
 
 public section

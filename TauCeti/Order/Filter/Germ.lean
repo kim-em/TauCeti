@@ -10,15 +10,16 @@ public import Mathlib.Order.Filter.Germ.Algebra
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Algebras of germs
 
-Composition along a map or germ tending to a filter is a ring or algebra homomorphism on germs.
-For germs of algebra-valued functions this file uses Mathlib's pointwise algebra structure
-`Filter.Germ.instAlgebra` and the projection `Filter.Germ.coeAlgHom`, so subalgebras of germs
-retain the same scalars as their representatives. Along a nontrivial filter the
-canonical map into germs is a local homomorphism, and constant germs of regular elements remain
-regular.
+Composition along a map or germ tending to a filter is a ring or algebra homomorphism on germs. For
+germs of algebra-valued functions this file uses Mathlib's pointwise algebra structure
+{name}`Filter.Germ.instAlgebra` and the projection {name}`Filter.Germ.coeAlgHom`, so subalgebras of
+germs retain the same scalars as their representatives. Along a nontrivial filter the canonical map
+into germs is a local homomorphism, and constant germs of regular elements remain regular.
 -/
 
 public section
@@ -74,7 +75,7 @@ theorem compTendsto'AlgHom_apply {β : Type*} {l' : Filter β} (g : Germ l β)
 
 end Filter.Germ
 
-/-- The canonical algebra map `U →+* l.Germ U` is a local homomorphism whenever `l` is
+/-- The canonical algebra map {lean}`U →+* l.Germ U` is a local homomorphism whenever {lean}`l` is
 nontrivial. -/
 theorem Filter.Germ.isLocalHom_algebraMap {α U : Type*} [CommSemiring U] {l : Filter α}
     [l.NeBot] : IsLocalHom (algebraMap U (l.Germ U)) :=

@@ -11,18 +11,20 @@ import Mathlib.Data.Nat.Choose.Bounds
 import TauCeti.MeasureTheory.Constructions.Pi.MissedSet
 import TauCeti.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite tails of the largest load
 
-Throw `m` balls independently and uniformly into `n` bins. A bin with at least `k` balls
-contains some `k`-subset of the balls. In the opposite direction, if all
-loads are below `k`, no bin has load exactly `k`. Poissonization lets us bound the probability
+Throw $`m` balls independently and uniformly into $`n` bins. A bin with at least $`k` balls
+contains some $`k`-subset of the balls. In the opposite direction, if all
+loads are below $`k`, no bin has load exactly $`k`. Poissonization lets us bound the probability
 of this last event using independent loads.
 
 The bounds retain the factorial in both tails, which determines the scale of the largest
-load when `m = n`. The lower tail argument follows M. Mitzenmacher, *The power of two choices
+load when $`m = n`. The lower tail argument follows M. Mitzenmacher, *The power of two choices
 in randomized load balancing* (1996), Lemmas 2.13–2.14, with the comparison factor from
-`TauCeti.Probability.lintegral_load_le_poisson`.
+{name}`TauCeti.Probability.lintegral_load_le_poisson`.
 -/
 
 public section
@@ -34,8 +36,8 @@ namespace TauCeti.Probability
 
 variable {m n : ℕ}
 
-/-- The probability that some bin receives at least `k` balls is bounded by the expected
-number of pairs of a bin and a `k`-subset of balls landing in it. -/
+/-- The probability that some bin receives at least {lean}`k` balls is bounded by the expected
+number of pairs of a bin and a {lean}`k`-subset of balls landing in it. -/
 theorem uniformOn_real_le_maxLoad_le_choose (hn : 1 ≤ n) (m k : ℕ) :
     (uniformOn (Set.univ : Set (Fin m → Fin n))).real {ω | k ≤ maxLoad (load 1 ω)} ≤
       n * (m.choose k : ℝ) * (n : ℝ)⁻¹ ^ k := by
@@ -56,7 +58,7 @@ theorem uniformOn_real_le_maxLoad_le_choose (hn : 1 ≤ n) (m k : ℕ) :
   simpa [μ, measureReal_def, load_one_apply, mul_assoc] using
     ENNReal.toReal_mono (by finiteness) h
 
-/-- Upper tail of the largest load for `m` independent uniform throws into `n ≥ 1` bins. -/
+/-- Upper tail of the largest load for {lean}`m` independent uniform throws into $`n \ge 1` bins. -/
 theorem uniformOn_real_le_maxLoad_le (hn : 1 ≤ n) (m k : ℕ) :
     (uniformOn (Set.univ : Set (Fin m → Fin n))).real {ω | k ≤ maxLoad (load 1 ω)} ≤
       n * ((m : ℝ) / n) ^ k / k ! := by
@@ -69,8 +71,8 @@ theorem uniformOn_real_le_maxLoad_le (hn : 1 ≤ n) (m k : ℕ) :
       rw [div_eq_mul_inv (m : ℝ), mul_pow]
       ring
 
-/-- Lower tail of the largest load for `m ≥ 1` independent uniform throws into `n` bins.
-For `n = 0` the uniform measure is zero. -/
+/-- Lower tail of the largest load for $`m \ge 1` independent uniform throws into {lean}`n` bins.
+For $`n = 0` the uniform measure is zero. -/
 theorem uniformOn_real_maxLoad_lt_le (hm : 1 ≤ m) (n k : ℕ) :
     (uniformOn (Set.univ : Set (Fin m → Fin n))).real {ω | maxLoad (load 1 ω) < k} ≤
       exp 1 * √(m : ℝ) * exp (-(n * ((m : ℝ) / n) ^ k * exp (-((m : ℝ) / n)) / k !)) := by

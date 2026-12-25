@@ -11,13 +11,15 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Concentration
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Order.AtTopBotIxx
 
+set_option doc.verso true
+
 /-!
 # Dirichlet concentration at a fixed probability vector
 
-For a strictly positive probability vector `p`, the Dirichlet law with parameters `c * p`
-converges weakly to the point mass at `p` as the total concentration `c` tends to infinity.
-Its mean squared Euclidean distance from `p` is exactly
-`(1 - ∑ i, p.weights i ^ 2) / (c + 1)`. The formula also includes a single category, where
+For a strictly positive probability vector $`p`, the Dirichlet law with parameters $`c \cdot p`
+converges weakly to the point mass at $`p` as the total concentration $`c` tends to infinity.
+Its mean squared Euclidean distance from $`p` is exactly
+$`\frac{1 - \sum_i p_i^2}{c + 1}`. The formula also includes a single category, where
 the law is already a point mass and this distance is zero.
 
 The calculation sums the existing coordinate variance formulas. The weak limit follows
@@ -26,11 +28,11 @@ from the second-moment concentration criterion for probability measures.
 At the opposite extreme, when the total concentration tends to zero, the law converges to the
 categorical mixture of the simplex vertices. This follows by coupling a simplex point with a
 vertex chosen using its own coordinates: the mean squared distance of this coupling is
-`1 - ‖x‖ ^ 2`, whose Dirichlet expectation tends to zero.
+$`1 - \|x\|^2`, whose Dirichlet expectation tends to zero.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

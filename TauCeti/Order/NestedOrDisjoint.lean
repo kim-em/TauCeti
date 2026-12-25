@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nested or disjoint elements
@@ -16,15 +19,15 @@ disjoint. For finite sets this is the classical notion of a laminar family.
 
 ## Main declarations
 
-* `TauCeti.NestedOrDisjoint`: the relation defining laminar families.
-* `TauCeti.NestedOrDisjoint.inf`: the meet of two elements that are nested with or disjoint from
-  a third one is again nested with or disjoint from it.
-* `TauCeti.NestedOrDisjoint.sup`: the same for the join of two non-disjoint elements, in a
+* {forward}`TauCeti.NestedOrDisjoint`: the relation defining laminar families.
+* {forward}`TauCeti.NestedOrDisjoint.inf`: the meet of two elements that are nested with or disjoint
+  from a third one is again nested with or disjoint from it.
+* {forward}`TauCeti.NestedOrDisjoint.sup`: the same for the join of two non-disjoint elements, in a
   distributive lattice.
 
 ## References
 
-* B. Korte and J. Vygen, *Combinatorial Optimization: Theory and Algorithms*, Section 2.2, for
+* B. Korte and J. Vygen, _Combinatorial Optimization: Theory and Algorithms_, Section 2.2, for
   laminar families of finite sets.
 -/
 
@@ -100,11 +103,11 @@ theorem NestedOrDisjoint.inf [SemilatticeInf α] [OrderBot α] {a b c : α}
   · exact .of_disjoint (ha.mono_left inf_le_left)
 
 /-- The join of two non-disjoint elements is nested with or disjoint from every element that is
-nested with or disjoint from both of them. Disjointness of the two elements breaks this: the
-finite sets `{1}` and `{2}` are nested with or disjoint from `{1, 3}`, but `{1, 2}` is not.
-Distributivity is also needed: in the lattice of subspaces of a four-dimensional vector space,
-two planes meeting in a line are both disjoint from a plane that meets their three-dimensional
-join in a line lying in neither of them. -/
+nested with or disjoint from both of them. Disjointness of the two elements breaks this: the finite
+sets $`\{1\}` and $`\{2\}` are nested with or disjoint from $`\{1, 3\}`, but $`\{1, 2\}` is not.
+Distributivity is also needed: in the lattice of subspaces of a four-dimensional vector space, two
+planes meeting in a line are both disjoint from a plane that meets their three-dimensional join in a
+line lying in neither of them. -/
 theorem NestedOrDisjoint.sup [DistribLattice α] [OrderBot α] {a b c : α} (hab : ¬Disjoint a b)
     (ha : NestedOrDisjoint a c) (hb : NestedOrDisjoint b c) : NestedOrDisjoint (a ⊔ b) c := by
   rcases ha with ha | ha | ha

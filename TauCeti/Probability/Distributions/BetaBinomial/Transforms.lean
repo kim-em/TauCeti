@@ -9,20 +9,24 @@ public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 public import TauCeti.Probability.GeneratingFunction
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Transforms of beta-binomial laws
 
 The beta-binomial law has finite support, so its probability-generating function is a polynomial
-on all of `ℝ`, and its real cast has every exponential moment. Its moment-generating and
+on all of $`\mathbb{R}`, and its real cast has every exponential moment. Its moment-generating and
 characteristic functions are finite sums of the Beta-function masses. These formulas include
 zero trials; exponential integrability also includes invalid shapes, whose law is zero.
 
-The finite sums use `integral_betaBinomialMeasure`, while the passage from the generating
-function to the real-cast moment-generating function uses `mgf_id_map_natCast`.
+The finite sums use
+{name (full := TauCeti.Probability.integral_betaBinomialMeasure)}`integral_betaBinomialMeasure`,
+while the passage from the generating function to the real-cast moment-generating function uses
+{name (full := TauCeti.Probability.mgf_id_map_natCast)}`mgf_id_map_natCast`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -43,7 +47,7 @@ theorem pgf_betaBinomialMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n : ℕ) 
   rw [pgf_def, integral_betaBinomialMeasure _ ha hb]
   simp only [id_eq, smul_eq_mul]
 
-/-- The real cast of a beta-binomial law has exponential-integrability domain all of `ℝ`.
+/-- The real cast of a beta-binomial law has exponential-integrability domain all of $`\mathbb{R}`.
 This also holds for invalid shapes, where the law is zero. -/
 @[simp]
 theorem integrableExpSet_id_map_cast_betaBinomialMeasure (n : ℕ) (a b : ℝ) :
@@ -62,7 +66,7 @@ theorem mgf_id_map_cast_betaBinomialMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b
   simp only [← Real.exp_natCast_mul, mul_comm t]
 
 /-- The beta-binomial cumulant-generating function is the logarithm of its finite exponential
-sum, on its full domain `ℝ`. -/
+sum, on its full domain $`\mathbb{R}`. -/
 theorem cgf_id_map_cast_betaBinomialMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (n : ℕ) (t : ℝ) :
     cgf id ((betaBinomialMeasure n a b).map (Nat.cast : ℕ → ℝ)) t =

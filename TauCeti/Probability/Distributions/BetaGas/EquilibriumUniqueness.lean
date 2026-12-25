@@ -10,37 +10,43 @@ import TauCeti.Analysis.PositiveDefinite.Kernel.Logarithmic
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the logarithmic equilibrium measure
 
-For a potential `V : ℝ → ℝ` whose weighted kernel is bounded below, the weighted logarithmic
-energy `E_V(μ) = ∫ V dμ - ∫∫ log |x - y| dμ dμ` (`TauCeti.Probability.logarithmicEnergy`) has at
-most one minimizer among probability measures, provided the minimum is finite and `V` is
-integrable under the minimizers. For a continuous `V` with `V x ≥ c log |x|` near infinity for
-some `c > 2` (the growth condition of the beta gas), every measure of finite energy integrates
-`V` (`TauCeti.Probability.integrable_of_logarithmicEnergy_ne_top`), so the minimizer exists and
-is unique.
+For a potential $`V : \mathbb{R} \to \mathbb{R}` whose weighted kernel is bounded below, the
+weighted logarithmic energy $`E_V(\mu) = \int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu`
+({name}`TauCeti.Probability.logarithmicEnergy`) has at most one minimizer among probability
+measures, provided the minimum is finite and $`V` is integrable under the minimizers. For a
+continuous $`V` with $`V x \ge c \log |x|` near infinity for some $`c > 2` (the growth condition of
+the beta gas), every measure of finite energy integrates $`V`
+({name}`TauCeti.Probability.integrable_of_logarithmicEnergy_ne_top`), so the minimizer exists and is
+unique.
 
-The proof is the strict convexity of the energy. Suppose that `μ ≠ ν` both minimize `E_V`, and let
-`A` and `B` be the integrals of `log |x - y|` against `μ ⊗ μ` and `ν ⊗ ν`. The self-energy
-`ρ ↦ ∫∫ log |x - y| dρ dρ` is strictly concave on the atomless probability measures with
-integrable pair logarithm (`MeasureTheory.strictConcaveOn_integral_log_abs_sub_prod`, which rests
-on the conditional strict positive definiteness of the logarithmic kernel), and finite energy
-puts `μ` and `ν` in this set. So the midpoint `ρ = (μ + ν) / 2` has
-`∫∫ log |x - y| dρ dρ > (A + B) / 2`. Since `∫ V dρ` is the average of `∫ V dμ` and `∫ V dν`,
-this gives `E_V(ρ) < (E_V(μ) + E_V(ν)) / 2 = E_V(μ)`, contradicting the minimality of `μ`.
+The proof is the strict convexity of the energy. Suppose that $`\mu \ne \nu` both minimize $`E_V`,
+and let $`A` and $`B` be the integrals of $`\log |x - y|` against $`\mu \otimes \mu` and
+$`\nu \otimes \nu`. The self-energy $`\rho \mapsto \iint \log |x - y| \, d\rho \, d\rho` is strictly
+concave on the atomless probability measures with integrable pair logarithm
+({name}`MeasureTheory.strictConcaveOn_integral_log_abs_sub_prod`, which rests on the conditional
+strict positive definiteness of the logarithmic kernel), and finite energy puts $`\mu` and $`\nu` in
+this set. So the midpoint $`\rho = (\mu + \nu) / 2` has
+$`\iint \log |x - y| \, d\rho \, d\rho > (A + B) / 2`. Since $`\int V \, d\rho` is the average of
+$`\int V \, d\mu` and $`\int V \, d\nu`, this gives
+$`E_V(\rho) < (E_V(\mu) + E_V(\nu)) / 2 = E_V(\mu)`, contradicting the minimality of $`\mu`.
 
 ## Main results
 
-* `TauCeti.Probability.eq_of_isMinOn_logarithmicEnergy`: two minimizers of finite energy under
-  which `V` is integrable are equal.
-* `TauCeti.Probability.existsUnique_isMinOn_logarithmicEnergy`: existence and uniqueness of the
-  minimizer for a continuous potential satisfying the growth condition.
+* {forward}`TauCeti.Probability.eq_of_isMinOn_logarithmicEnergy`: two minimizers of finite energy
+  under which $`V` is integrable are equal.
+* {forward}`TauCeti.Probability.existsUnique_isMinOn_logarithmicEnergy`: existence and uniqueness of
+  the minimizer for a continuous potential satisfying the growth condition.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Lemma 2.6.2.
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Lemma 2.6.2.
 -/
 
 public section
@@ -52,9 +58,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- **Uniqueness of the logarithmic equilibrium measure.** Let the weighted kernel of `V` be
-bounded below by `a`. Two minimizers `μ` and `ν` of `logarithmicEnergy V` are equal when the
-minimum is finite and `V` is integrable under both. -/
+/-- *Uniqueness of the logarithmic equilibrium measure.* Let the weighted kernel of {lean}`V` be
+bounded below by {lean}`a`. Two minimizers {lean}`μ` and {lean}`ν` of {lean}`logarithmicEnergy V`
+are equal when the minimum is finite and {lean}`V` is integrable under both. -/
 theorem eq_of_isMinOn_logarithmicEnergy {V : ℝ → ℝ} {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) {μ ν : ProbabilityMeasure ℝ}
     (hμ : IsMinOn (logarithmicEnergy V) univ μ) (hν : IsMinOn (logarithmicEnergy V) univ ν)
@@ -106,9 +112,9 @@ theorem eq_of_isMinOn_logarithmicEnergy {V : ℝ → ℝ} {a : ℝ}
   simp only [NNReal.smul_def, smul_eq_mul, NNReal.coe_inv, NNReal.coe_ofNat] at h₁ hlt
   linarith
 
-/-- **Existence and uniqueness of the logarithmic equilibrium measure.** Let `V` be continuous
-with `c ≤ V x / log |x|` near infinity for some `c > 2`. Then `logarithmicEnergy V` has exactly
-one minimizer among the probability measures on `ℝ`. -/
+/-- *Existence and uniqueness of the logarithmic equilibrium measure.* Let {lean}`V` be continuous
+with $`c \le V x / \log |x|` near infinity for some $`c > 2`. Then {lean}`logarithmicEnergy V` has
+exactly one minimizer among the probability measures on $`\mathbb{R}`. -/
 theorem existsUnique_isMinOn_logarithmicEnergy {V : ℝ → ℝ} (hV : Continuous V) {c : ℝ}
     (hc : 2 < c) (hgrowth : ∀ᶠ x in cocompact ℝ, c ≤ V x / Real.log |x|) :
     ∃! μ : ProbabilityMeasure ℝ, IsMinOn (logarithmicEnergy V) univ μ := by

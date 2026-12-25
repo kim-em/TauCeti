@@ -12,14 +12,19 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Ring
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps into the parts of a finite partition
 
-Let `P` be a finite partition of a finset `s` and let `ι` be a finite index type. A map
-`g : ι → α` with values in `s` has a *cell assignment* `i ↦ P.part (g i)`, and the maps whose cell
-assignment is a given `φ : ι → P.parts` form the box `Fintype.piFinset fun i ↦ φ i`. These boxes
-partition the maps `ι → s`, so sums over such maps split along cell assignments.
+Let $`P` be a finite partition of a finset $`s` and let $`\iota` be a finite index type. A map
+$`g : \iota \to \alpha` with values in $`s` has a _cell assignment_ $`i \mapsto`
+{name}`Finpartition.part` of $`P` at $`g(i)` (the part of $`P` containing $`g(i)`), and the maps
+whose cell assignment is a given $`\varphi : \iota \to` {name}`Finpartition.parts` of $`P` form the
+box $`\operatorname{piFinset}(i \mapsto \varphi(i))`. These boxes partition the maps $`\iota \to s`,
+so sums over such maps split along cell assignments.
 
 Counting lemmas for regular partitions treat the maps whose coordinates lie in distinct parts
 separately from the rest: a map with an injective cell assignment is itself injective, while the
@@ -28,23 +33,26 @@ supplies both facts.
 
 ## Main results
 
-* `Finpartition.sum_sum_piFinset_parts`: a sum over maps `ι → s` splits along cell assignments.
-* `Finpartition.sum_piFinset_apply_part`: a sum over maps `ι → s` of a function of their cell
-  assignments weights each cell assignment by the size of its box.
-* `Finpartition.mem_piFinset_part_iff`: a map lies in the box of parts through `x` exactly when
-  it has the same cell assignment as `x`.
-* `Finpartition.injective_of_mem_piFinset_parts`: a map in the box of an injective cell assignment
-  is injective.
-* `Finpartition.card_filter_not_injective_part_le`: at most
-  `(card ι).choose 2 * #s ^ (card ι - 2) * ∑ A ∈ P.parts, #A ^ 2` maps `ι → s` have a
-  non-injective cell assignment.
-* `Finpartition.sum_prod_card_of_not_injective_le`: the same bound for the total size of the boxes
-  of non-injective cell assignments.
-* `Finpartition.card_filter_not_injective_part_le_of_card_le`,
-  `Finpartition.sum_prod_card_of_not_injective_le_of_card_le`: when all parts have size at most
-  `m`, both counts are at most `(card ι).choose 2 * m * #s ^ (card ι - 1)`.
-* `Finpartition.card_embedding_exists_mem_part_le_of_card_le`: the same bound for the embeddings
-  `ι ↪ α` sending two distinct points to a common part of a partition of a finite type `α`.
+* {forward}`Finpartition.sum_sum_piFinset_parts`: a sum over maps $`\iota \to s` splits along cell
+  assignments.
+* {forward}`Finpartition.sum_piFinset_apply_part`: a sum over maps $`\iota \to s` of a function of
+  their cell assignments weights each cell assignment by the size of its box.
+* {forward}`Finpartition.mem_piFinset_part_iff`: a map lies in the box of parts through $`x` exactly
+  when it has the same cell assignment as $`x`.
+* {forward}`Finpartition.injective_of_mem_piFinset_parts`: a map in the box of an injective cell
+  assignment is injective.
+* {forward}`Finpartition.card_filter_not_injective_part_le`: at most
+  $`\binom{\operatorname{card}(\iota)}{2} \cdot \#s^{\operatorname{card}(\iota) - 2} \cdot \sum_{A \in \operatorname{parts}(P)} \#A^2`
+  maps $`\iota \to s` have a non-injective cell assignment.
+* {forward}`Finpartition.sum_prod_card_of_not_injective_le`: the same bound for the total size of
+  the boxes of non-injective cell assignments.
+* {forward}`Finpartition.card_filter_not_injective_part_le_of_card_le`,
+  {forward}`Finpartition.sum_prod_card_of_not_injective_le_of_card_le`: when all parts have size at
+  most $`m`, both counts are at most
+  $`\binom{\operatorname{card}(\iota)}{2} \cdot m \cdot \#s^{\operatorname{card}(\iota) - 1}`.
+* {forward}`Finpartition.card_embedding_exists_mem_part_le_of_card_le`: the same bound for the
+  embeddings $`\iota \hookrightarrow \alpha` sending two distinct points to a common part of a
+  partition of a finite type $`\alpha`.
 -/
 
 public section
@@ -65,7 +73,7 @@ theorem pairwiseDisjoint_piFinset_parts :
   exact Fintype.piFinset_disjoint_of_disjoint _ _
     (P.disjoint (φ i).property (ψ i).property (Subtype.coe_ne_coe.2 hi))
 
-/-- The boxes of all cell assignments cover the maps `ι → s`. -/
+/-- The boxes of all cell assignments cover the maps $`\iota \to s`. -/
 theorem biUnion_piFinset_parts :
     (univ : Finset (ι → P.parts)).biUnion (fun φ ↦ Fintype.piFinset fun i ↦ (φ i : Finset α)) =
       Fintype.piFinset fun _ : ι ↦ s := by
@@ -74,13 +82,13 @@ theorem biUnion_piFinset_parts :
   exact ⟨fun ⟨φ, hφ⟩ i ↦ P.le (φ i).property (hφ i),
     fun hg ↦ ⟨fun i ↦ ⟨P.part (g i), P.part_mem.2 (hg i)⟩, fun i ↦ P.mem_part (hg i)⟩⟩
 
-/-- A sum over the maps `ι → s` splits along cell assignments. -/
+/-- A sum over the maps $`\iota \to s` splits along cell assignments. -/
 theorem sum_sum_piFinset_parts {M : Type*} [AddCommMonoid M] (f : (ι → α) → M) :
     ∑ φ : ι → P.parts, ∑ g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset α)), f g =
       ∑ g ∈ Fintype.piFinset (fun _ : ι ↦ s), f g := by
   rw [← P.biUnion_piFinset_parts, sum_biUnion P.pairwiseDisjoint_piFinset_parts]
 
-/-- The maps `ι → s` with a given property are counted along cell assignments. -/
+/-- The maps $`\iota \to s` with a given property are counted along cell assignments. -/
 theorem sum_card_filter_piFinset_parts (p : (ι → α) → Prop) [DecidablePred p] :
     ∑ φ : ι → P.parts, #{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset α)) | p g} =
       #{g ∈ Fintype.piFinset (fun _ : ι ↦ s) | p g} := by
@@ -93,21 +101,21 @@ theorem injective_of_mem_piFinset_parts {φ : ι → P.parts} (hφ : Injective �
   rw [Fintype.mem_piFinset] at hg
   exact hφ <| Subtype.ext <| P.eq_of_mem_parts (φ i).property (φ j).property (hg i) (hij ▸ hg j)
 
-/-- On the box of a cell assignment `φ`, the cell assignment of each map is `φ`. -/
+/-- On the box of a cell assignment {lean}`φ`, the cell assignment of each map is {lean}`φ`. -/
 theorem part_eq_of_mem_piFinset_parts {φ : ι → P.parts} {g : ι → α}
     (hg : g ∈ Fintype.piFinset fun i ↦ (φ i : Finset α)) (i : ι) : P.part (g i) = φ i :=
   P.part_eq_of_mem (φ i).property (Fintype.mem_piFinset.1 hg i)
 
-/-- A map `y` lies in the box of parts through a map `x : ι → s` exactly when `y` has the same
-cell assignment as `x`. -/
+/-- A map {lean}`y` lies in the box of parts through a map $`x : \iota \to s` exactly when {lean}`y`
+has the same cell assignment as {lean}`x`. -/
 theorem mem_piFinset_part_iff {x y : ι → α} (hx : ∀ i, x i ∈ s) :
     y ∈ Fintype.piFinset (fun i ↦ P.part (x i)) ↔
       (fun i ↦ P.part (y i)) = fun i ↦ P.part (x i) := by
   simp only [Fintype.mem_piFinset, funext_iff]
   exact forall_congr' fun i ↦ (P.part_eq_iff_mem (P.part_mem.2 (hx i))).symm
 
-/-- A sum over the maps `ι → s` of a function of their cell assignments counts each cell
-assignment `φ` with the size `∏ i, #(φ i)` of its box. -/
+/-- A sum over the maps $`\iota \to s` of a function of their cell assignments counts each cell
+assignment $`\varphi` with the size $`\prod_i \#\varphi(i)` of its box. -/
 theorem sum_piFinset_apply_part {M : Type*} [AddCommMonoid M] (f : (ι → Finset α) → M) :
     ∑ g ∈ Fintype.piFinset (fun _ : ι ↦ s), f (fun i ↦ P.part (g i)) =
       ∑ φ : ι → P.parts, (∏ i, #(φ i : Finset α)) • f (fun i ↦ φ i) := by
@@ -116,8 +124,8 @@ theorem sum_piFinset_apply_part {M : Type*} [AddCommMonoid M] (f : (ι → Finse
   rw [sum_congr rfl fun g hg ↦ by rw [funext (P.part_eq_of_mem_piFinset_parts hg)], sum_const,
     Fintype.card_piFinset]
 
-/-- At most `#s ^ (card ι - 2) * ∑ A ∈ P.parts, #A ^ 2` maps `ι → s` send two given distinct
-coordinates to a common part. -/
+/-- At most {lean}`#s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2` maps $`\iota \to s` send two
+given distinct coordinates to a common part. -/
 theorem card_filter_part_eq_part_le {i j : ι} (hij : i ≠ j) :
     #{g ∈ Fintype.piFinset (fun _ : ι ↦ s) | P.part (g i) = P.part (g j)} ≤
       #s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2 := by
@@ -150,8 +158,9 @@ theorem card_filter_part_eq_part_le {i j : ι} (hij : i ≠ j) :
         omega
     _ = #s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2 := by rw [← sum_mul, mul_comm]
 
-/-- At most `(card ι).choose 2 * #s ^ (card ι - 2) * ∑ A ∈ P.parts, #A ^ 2` maps `ι → s` send two
-distinct coordinates to a common part. -/
+/-- At most
+$`\binom{\operatorname{card}(\iota)}{2} \cdot \#s^{\operatorname{card}(\iota) - 2} \cdot \sum_{A \in \operatorname{parts}(P)} \#A^2`
+maps $`\iota \to s` send two distinct coordinates to a common part. -/
 theorem card_filter_not_injective_part_le :
     #{g ∈ Fintype.piFinset (fun _ : ι ↦ s) | ¬Injective fun i ↦ P.part (g i)} ≤
       (Fintype.card ι).choose 2 * #s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2 := by
@@ -178,7 +187,8 @@ theorem card_filter_not_injective_part_le :
         rw [sum_const, card_powersetCard, card_univ, nsmul_eq_mul, Nat.cast_id, mul_assoc]
 
 /-- The boxes of the non-injective cell assignments have total size at most
-`(card ι).choose 2 * #s ^ (card ι - 2) * ∑ A ∈ P.parts, #A ^ 2`. -/
+$`\binom{\operatorname{card}(\iota)}{2} \cdot \#s^{\operatorname{card}(\iota) - 2} \cdot \sum_{A \in \operatorname{parts}(P)} \#A^2`.
+-/
 theorem sum_prod_card_of_not_injective_le :
     ∑ φ : ι → P.parts with ¬Injective φ, ∏ i, #(φ i : Finset α) ≤
       (Fintype.card ι).choose 2 * #s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2 := by
@@ -195,8 +205,10 @@ theorem sum_prod_card_of_not_injective_le :
   · rw [filter_true_of_mem fun g hg ↦ by rwa [hpart hg, ← hinj], Fintype.card_piFinset]
 
 omit [DecidableEq ι] in
-/-- The bound `(card ι).choose 2 * #s ^ (card ι - 2) * ∑ A ∈ P.parts, #A ^ 2` is at most
-`(card ι).choose 2 * m * #s ^ (card ι - 1)` when every part of `P` has at most `m` elements. -/
+/-- The bound
+$`\binom{\operatorname{card}(\iota)}{2} \cdot \#s^{\operatorname{card}(\iota) - 2} \cdot \sum_{A \in \operatorname{parts}(P)} \#A^2`
+is at most {forward_lean}`(card ι).choose 2 * m * #s ^ (card ι - 1)` when every part of {lean}`P`
+has at most {lean}`m` elements. -/
 private theorem choose_two_mul_pow_mul_sum_sq_le {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :
     (Fintype.card ι).choose 2 * #s ^ (Fintype.card ι - 2) * ∑ A ∈ P.parts, #A ^ 2 ≤
       (Fintype.card ι).choose 2 * m * #s ^ (Fintype.card ι - 1) := by
@@ -209,24 +221,24 @@ private theorem choose_two_mul_pow_mul_sum_sq_le {m : ℕ} (hm : ∀ A ∈ P.par
           rw [show Fintype.card ι - 1 = Fintype.card ι - 2 + 1 by omega, pow_succ]
           ring
 
-/-- If every part of `P` has at most `m` elements, at most
-`(card ι).choose 2 * m * #s ^ (card ι - 1)` maps `ι → s` send two distinct coordinates to a common
-part. -/
+/-- If every part of {lean}`P` has at most {lean}`m` elements, at most
+{forward_lean}`(card ι).choose 2 * m * #s ^ (card ι - 1)` maps $`\iota \to s` send two distinct
+coordinates to a common part. -/
 theorem card_filter_not_injective_part_le_of_card_le {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :
     #{g ∈ Fintype.piFinset (fun _ : ι ↦ s) | ¬Injective fun i ↦ P.part (g i)} ≤
       (Fintype.card ι).choose 2 * m * #s ^ (Fintype.card ι - 1) :=
   P.card_filter_not_injective_part_le.trans (P.choose_two_mul_pow_mul_sum_sq_le hm)
 
-/-- If every part of `P` has at most `m` elements, the boxes of the non-injective cell assignments
-have total size at most `(card ι).choose 2 * m * #s ^ (card ι - 1)`. -/
+/-- If every part of {lean}`P` has at most {lean}`m` elements, the boxes of the non-injective cell
+assignments have total size at most {forward_lean}`(card ι).choose 2 * m * #s ^ (card ι - 1)`. -/
 theorem sum_prod_card_of_not_injective_le_of_card_le {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :
     ∑ φ : ι → P.parts with ¬Injective φ, ∏ i, #(φ i : Finset α) ≤
       (Fintype.card ι).choose 2 * m * #s ^ (Fintype.card ι - 1) :=
   P.sum_prod_card_of_not_injective_le.trans (P.choose_two_mul_pow_mul_sum_sq_le hm)
 
-/-- If every part of a finite partition `P` of a finite type `α` has at most `m` elements, at most
-`(card ι).choose 2 * m * card α ^ (card ι - 1)` embeddings `ι ↪ α` send two distinct points to a
-common part. -/
+/-- If every part of a finite partition {lean}`P` of a finite type {lean}`α` has at most {lean}`m`
+elements, at most {forward_lean}`(card ι).choose 2 * m * card α ^ (card ι - 1)` embeddings
+$`\iota \hookrightarrow \alpha` send two distinct points to a common part. -/
 theorem card_embedding_exists_mem_part_le_of_card_le [Fintype α]
     (P : Finpartition (univ : Finset α)) {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :
     #{f : ι ↪ α | ∃ i j, i ≠ j ∧ ∃ A ∈ P.parts, f i ∈ A ∧ f j ∈ A} ≤

@@ -9,24 +9,26 @@ public import TauCeti.Probability.BrownianMotion.ExponentialMartingale
 import TauCeti.Probability.Distributions.Tilted
 import Mathlib.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Brownian increments under a terminal exponential tilt
 
-Let `W` be Brownian relative to a filtration `ℱ`. Under the probability measure
-`Q = P.tilted (θ * W T ·)`, every increment `W t - W s`, for `s ≤ t ≤ T`, has law
-`N(θ (t - s), t - s)` and is independent of `ℱ s`. Thus the increments of
-`W t - θ t` are centered Gaussian and independent of the past on the whole finite horizon.
-Taking `θ = -κ` gives the drift correction `W t + κ t`.
+Let $`W` be Brownian relative to a filtration $`\mathcal{F}`. Under the probability measure $`Q = P`
+tilted by $`\theta \cdot W(T, \cdot)`, every increment $`W(t) - W(s)`, for $`s \le t \le T`, has law
+$`N(\theta (t - s), t - s)` and is independent of $`\mathcal{F} s`. Thus the increments of
+$`W t - \theta t` are centered Gaussian and independent of the past on the whole finite horizon.
+Taking $`\theta = -\kappa` gives the drift correction $`W t + \kappa t`.
 
-The transition formula on a past event is also exported. It uses the density at time `t`
-and the independence under `P` to separate the past density from the increment density.
+The transition formula on a past event is also exported. It uses the density at time $`t`
+and the independence under $`P` to separate the past density from the increment density.
 Exponential tilting of the scalar Gaussian identifies the latter factor. No assertion
-about times beyond `T` is made.
+about times beyond $`T` is made.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §3.5.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §3.5.
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.
 -/
 
@@ -96,8 +98,8 @@ theorem tilted_mul_eval_inter_preimage (hW : IsFilteredPreBrownianReal ℱ W P) 
     ENNReal.ofReal_mul (integral_nonneg fun ω ↦ (exponentialMartingale_pos θ W s ω).le),
     ofReal_measureReal]
 
-/-- On the tilting horizon, a Brownian increment acquires mean `θ (t - s)` and retains
-variance `t - s`. The statement includes zero-length increments. -/
+/-- On the tilting horizon, a Brownian increment acquires mean $`\theta (t - s)` and retains
+variance $`t - s`. The statement includes zero-length increments. -/
 theorem hasLaw_sub_tilted_mul_eval (hW : IsFilteredPreBrownianReal ℱ W P) (θ : ℝ)
     {s t T : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T) :
     HasLaw (W t - W s) (gaussianReal (θ * ((t : ℝ) - s)) (t - s))
@@ -153,7 +155,7 @@ theorem integral_exponentialMartingale_mul_mul_sub (hW : IsFilteredPreBrownianRe
       simp only [smul_eq_mul]
 
 /-- On a past event, the terminal exponential pairs with an increment by multiplying the past
-density integral by the tilted mean `θ (t-s)`. -/
+density integral by the tilted mean $`\theta (t-s)`. -/
 theorem setIntegral_exponentialMartingale_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     (θ : ℝ) {s t T : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T)
     {A : Set Ω} (hA : MeasurableSet[ℱ s] A) :
@@ -168,7 +170,7 @@ theorem setIntegral_exponentialMartingale_mul_sub (hW : IsFilteredPreBrownianRea
   exact h
 
 /-- Subtracting the acquired drift centers every increment under the terminal tilt. With
-`θ = -κ` this is the Gaussian increment law of `W t + κ t` on `[0,T]`. -/
+$`\theta = -\kappa` this is the Gaussian increment law of $`W t + \kappa t` on $`[0,T]`. -/
 theorem hasLaw_sub_drift_tilted_mul_eval (hW : IsFilteredPreBrownianReal ℱ W P) (θ : ℝ)
     {s t T : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T) :
     HasLaw (fun ω ↦ (W t ω - θ * t) - (W s ω - θ * s)) (gaussianReal 0 (t - s))

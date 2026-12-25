@@ -11,35 +11,38 @@ import TauCeti.Probability.BrownianMotion.Integral.Ito.RiemannSum
 import TauCeti.Probability.BrownianMotion.Taylor.Basic
 import TauCeti.Probability.BrownianMotion.WeightedQuadraticVariation.Limit
 import TauCeti.Probability.Process.ContinuousAE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Itô's formula for Brownian motion
 
-For a `C²` function `f : ℝ → ℝ` and a pre-Brownian motion `W` relative to a filtration with
-almost surely continuous paths, every Itô integral `I` of `f' (W)` against `W` satisfies, almost
-surely and simultaneously for all times `t`,
+For a $`C^2` function $`f : \mathbb{R} \to \mathbb{R}` and a pre-Brownian motion $`W` relative to a
+filtration with almost surely continuous paths, every Itô integral $`I` of $`f'(W)` against $`W`
+satisfies, almost surely and simultaneously for all times $`t`,
 
-`f (W t) = f 0 + I t + 1/2 ∫_(0,t] f'' (W s) ds`
+$`f(W(t)) = f(0) + I(t) + \frac{1}{2}\int_{(0,t]} f''(W(s))\,ds`
 
-(`TauCeti.Probability.IsItoIntegral.ito_formula`). If `f' (W)` is predictable, such an integral
-exists, is strongly progressive and is a local martingale on the raw filtration
-(`TauCeti.Probability.IsFilteredPreBrownianReal.exists_isItoIntegral_ito_formula`). No growth
-bound or moment assumption on `f` or its derivatives, and no usual conditions on the filtration,
-are needed. For `f x = x²` this reads `W t ^ 2 = 2 ∫_0^t W dW + t`.
+({forward}`TauCeti.Probability.IsItoIntegral.ito_formula`). If $`f'(W)` is predictable, such an
+integral exists, is strongly progressive and is a local martingale on the raw filtration
+({forward}`TauCeti.Probability.IsFilteredPreBrownianReal.exists_isItoIntegral_ito_formula`). No
+growth bound or moment assumption on $`f` or its derivatives, and no usual conditions on the
+filtration, are needed. For $`f x = x^2` this reads $`W(t)^2 = 2\int_0^t W\,dW + t`.
 
-At a fixed time the proof splits the increment of `f (W)` over the uniform grids of `[0, t]` by
+At a fixed time the proof splits the increment of $`f(W)` over the uniform grids of $`[0, t]` by
 second-order Taylor expansion. The Taylor remainder vanishes in probability
-(`ProbabilityTheory.IsBrownianReal.tendstoInMeasure_sub_sum_taylor_two`), the left-point sums of
-`f' (W)` converge in probability to `I t`
-(`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_sum_mul_sub`), and the sums of `f'' (W)`
-against squared increments converge in probability to the time integral of `f'' (W)`
-(`TauCeti.Probability.IsFilteredPreBrownianReal.tendstoInMeasure_sum_comp_mul_sq_sub`). Both
+({name}`ProbabilityTheory.IsBrownianReal.tendstoInMeasure_sub_sum_taylor_two`), the left-point sums
+of $`f'(W)` converge in probability to $`I(t)`
+({name}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_sum_mul_sub`), and the sums of $`f''(W)`
+against squared increments converge in probability to the time integral of $`f''(W)`
+({name}`TauCeti.Probability.IsFilteredPreBrownianReal.tendstoInMeasure_sum_comp_mul_sq_sub`). Both
 sides have almost surely continuous paths, so equality at each fixed time gives equality at all
 times outside one null set.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -58,7 +61,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} 
 
 namespace IsItoIntegral
 
-/-- Itô's formula at a fixed time, with the initial value `f (W 0)`. -/
+/-- Itô's formula at a fixed time, with the initial value $`f(W(0))`. -/
 private theorem ito_formula_ae_eq (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (W · ω)) (hf : ContDiff ℝ 2 f)
     (hI : IsItoIntegral ℱ P W (fun s ω ↦ deriv f (W s ω)) I) (t : ℝ≥0) :
@@ -106,11 +109,11 @@ private theorem ito_formula_ae_eq (hW : IsFilteredPreBrownianReal ℱ W P)
   simp only [zero_add, smul_eq_mul] at hω
   linarith
 
-/-- **Itô's formula for Brownian motion.** Let `W` be a pre-Brownian motion relative to the
-filtration with almost surely continuous paths and let `f` be `C²`. Every Itô integral `I` of
-`f' (W)` against `W` satisfies, outside one null set and simultaneously for all times `t`,
-`f (W t) = f 0 + I t + 1/2 ∫_(0,t] f'' (W s) ds`. No growth or moment condition on `f` is
-needed. -/
+/-- *Itô's formula for Brownian motion.* Let {lean}`W` be a pre-Brownian motion relative to the
+filtration with almost surely continuous paths and let {lean}`f` be $`C^2`. Every Itô integral
+{lean}`I` of $`f'(W)` against {lean}`W` satisfies, outside one null set and simultaneously for all
+times $`t`, $`f(W(t)) = f(0) + I(t) + \frac{1}{2}\int_{(0,t]} f''(W(s))\,ds`. No growth or moment
+condition on {lean}`f` is needed. -/
 theorem ito_formula (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (W · ω)) (hf : ContDiff ℝ 2 f)
     (hI : IsItoIntegral ℱ P W (fun s ω ↦ deriv f (W s ω)) I) :
@@ -136,11 +139,11 @@ theorem ito_formula (hW : IsFilteredPreBrownianReal ℱ W P)
 
 end IsItoIntegral
 
-/-- **Existence form of Itô's formula for Brownian motion.** Let `W` be a pre-Brownian motion
-relative to the filtration with almost surely continuous paths, and let `f` be `C²` with
-`f' (W)` predictable. Then `f' (W)` has a strongly progressive Itô integral `I` against `W`
-which is a local martingale on the raw filtration, and outside one null set, for all times `t`,
-`f (W t) = f 0 + I t + 1/2 ∫_(0,t] f'' (W s) ds`. -/
+/-- *Existence form of Itô's formula for Brownian motion.* Let {lean}`W` be a pre-Brownian motion
+relative to the filtration with almost surely continuous paths, and let {lean}`f` be $`C^2` with
+$`f'(W)` predictable. Then $`f'(W)` has a strongly progressive Itô integral $`I` against {lean}`W`
+which is a local martingale on the raw filtration, and outside one null set, for all times $`t`,
+$`f(W(t)) = f(0) + I(t) + \frac{1}{2}\int_{(0,t]} f''(W(s))\,ds`. -/
 theorem IsFilteredPreBrownianReal.exists_isItoIntegral_ito_formula
     (hW : IsFilteredPreBrownianReal ℱ W P) (hcont : ∀ᵐ ω ∂P, Continuous (W · ω))
     (hf : ContDiff ℝ 2 f) (hpred : IsStronglyPredictable ℱ fun s ω ↦ deriv f (W s ω)) :

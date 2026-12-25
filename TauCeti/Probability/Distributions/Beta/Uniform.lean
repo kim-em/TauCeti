@@ -11,13 +11,15 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.MeasureTheory.Order.Lattice
 import TauCeti.Probability.Distributions.OrderStatistic.Basic
 
+set_option doc.verso true
+
 /-!
 # The unit uniform law and its finite extrema as beta laws
 
 The beta law with both shapes equal to one is uniform on the unit interval, and the coordinatewise
-minimum and maximum of `d = Fintype.card ι` independent unit uniforms have beta laws with shapes
-`(1, d)` and `(d, 1)`. These measure identities let constructions from beta variables specialize to
-uniform variables and their finite extrema.
+minimum and maximum of $`d = \operatorname{card}(\iota)` independent unit uniforms have beta laws
+with shapes $`(1, d)` and $`(d, 1)`. These measure identities let constructions from beta variables
+specialize to uniform variables and their finite extrema.
 -/
 
 public section
@@ -43,7 +45,7 @@ theorem betaMeasure_one_one : betaMeasure 1 1 = uniformMeasure 0 1 := by
       exact Measure.restrict_congr_set Ioo_ae_eq_Ioc
 
 /-- The coordinatewise minimum of a nonempty finite product of unit uniform laws has law
-`betaMeasure 1 (Fintype.card ι)`. -/
+{lean}`betaMeasure 1 (Fintype.card ι)`. -/
 theorem map_min_pi_uniformMeasure {ι : Type*} [Fintype ι] [Nonempty ι] :
     (Measure.pi fun _ : ι ↦ uniformMeasure 0 1).map
       (fun x ↦ Finset.univ.inf' Finset.univ_nonempty fun i ↦ x i) =
@@ -60,7 +62,7 @@ theorem map_min_pi_uniformMeasure {ι : Type*} [Fintype ι] [Nonempty ι] :
     MeasurableEquiv.coe_piCongrLeft, ← e.forall_congr_right, Equiv.piCongrLeft_apply_apply]
 
 /-- The coordinatewise maximum of a nonempty finite product of unit uniform laws has law
-`betaMeasure (Fintype.card ι) 1`. -/
+{lean}`betaMeasure (Fintype.card ι) 1`. -/
 theorem map_max_pi_uniformMeasure {ι : Type*} [Fintype ι] [Nonempty ι] :
     (Measure.pi fun _ : ι ↦ uniformMeasure 0 1).map
       (fun x ↦ Finset.univ.sup' Finset.univ_nonempty fun i ↦ x i) =

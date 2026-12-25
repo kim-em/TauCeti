@@ -11,37 +11,42 @@ import Mathlib.Probability.Moments.MGFAnalytic
 import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herbst's argument for a single random variable
 
-If the entropy of `exp (t Z)` is at most `(t² v / 2) E exp (t Z)` for every `t > 0`, then
-`Z - E Z` is sub-Gaussian on the right with variance proxy `v`, that is
-`E exp (t (Z - E Z)) ≤ exp (v t² / 2)` for every `t ≥ 0`. This is the step from an entropy
+If the entropy of $`\exp(t(Z))` is at most $`(t^2 v / 2) E \exp(t Z)` for every $`t > 0`, then
+$`Z - E Z` is sub-Gaussian on the right with variance proxy $`v`, that is
+$`E \exp(t (Z - E Z)) \le \exp(v t^2 / 2)` for every $`t \ge 0`. This is the step from an entropy
 bound to a moment generating function bound through which logarithmic Sobolev inequalities,
 and the modified logarithmic Sobolev inequalities on product spaces, yield concentration.
 
-Writing `ψ(t) = log E exp (t (Z - E Z))`, the entropy bound is the differential inequality
-`t ψ'(t) - ψ(t) ≤ v t² / 2`, and `ψ(t) / t → 0` as `t → 0⁺` because the right derivative of the
-cumulant generating function at `0` is the mean (`TauCeti.tendsto_cgf_div_nhdsGT_zero`). The
-comparison lemma `TauCeti.le_mul_integral_of_differential_ineq` with `f(t) = t` and constant
-right side `v / 2` then gives `ψ(t) ≤ v t² / 2`.
+Writing $`\psi(t) = \log E \exp(t (Z - E Z))`, the entropy bound is the differential inequality
+$`t \psi'(t) - \psi(t) \le v t^2 / 2`, and $`\psi(t) / t \to 0` as $`t \to 0^+` because the right
+derivative of the cumulant generating function at $`0` is the mean
+({name}`TauCeti.tendsto_cgf_div_nhdsGT_zero`). The comparison lemma
+{name}`TauCeti.le_mul_integral_of_differential_ineq` with $`f(t) = t` and constant right side
+$`v / 2` then gives $`\psi(t) \le v t^2 / 2`.
 
 ## Main results
 
-* `TauCeti.entropy_exp_mul_eq`: the entropy of `exp (t X)` is `t E[X exp (t X)] - M log M`
-  with `M = E exp (t X)`;
-* `TauCeti.entropy_exp_mul_div_mgf_eq`: at interior rates, dividing the entropy by `M` gives
-  `t K′(t) - K(t)` for the cumulant generating function `K`;
-* `TauCeti.cgf_le_of_entropy_le`: Herbst's argument in the form `cgf X μ t ≤ t E X + v t² / 2`;
-* `TauCeti.hasSubgammaMGF_zero_of_entropy_le`: Herbst's argument in the form
-  `HasSubgammaMGF (Z - E Z) v 0`.
+* {forward}`TauCeti.entropy_exp_mul_eq`: the entropy of $`\exp(t(X))` is
+  $`t E[X \exp(t X)] - M \log M` with $`M = E \exp(t X)`;
+* {forward}`TauCeti.entropy_exp_mul_div_mgf_eq`: at interior rates, dividing the entropy by $`M`
+  gives $`t K'(t) - K(t)` for the cumulant generating function $`K`;
+* {forward}`TauCeti.cgf_le_of_entropy_le`: Herbst's argument in the form
+  $`\operatorname{cgf}(X, \mu, t) \le t(E, X) + v(t^2) / 2`;
+* {forward}`TauCeti.hasSubgammaMGF_zero_of_entropy_le`: Herbst's argument in the form
+  {name}`TauCeti.HasSubgammaMGF` for $`Z - E Z` with parameters $`v` and $`0`.
 
 ## References
 
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press (2013), Proposition 6.1 (p. 169) and (6.2).
-* R. van Handel, *Probability in High Dimension*, lecture notes, Princeton University (2016),
+* R. van Handel, _Probability in High Dimension_, lecture notes, Princeton University (2016),
   Lemma 3.13 (p. 56).
 -/
 
@@ -54,9 +59,9 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ}
 
-/-- The entropy of `exp (t X)` in terms of the moment generating function `M = E exp (t X)`:
-`Ent(exp (t X)) = t E[X exp (t X)] - M log M`. No integrability is needed, since both sides use
-the same Bochner integrals. -/
+/-- The entropy of $`\exp(t(X))` in terms of the moment generating function $`M = E \exp(t X)`:
+$`\operatorname{Ent}(\exp(t X)) = t E[X \exp(t X)] - M \log M`. No integrability is needed, since
+both sides use the same Bochner integrals. -/
 theorem entropy_exp_mul_eq (t : ℝ) :
     μ.entropy (fun ω ↦ exp (t * X ω)) =
       t * ∫ ω, X ω * exp (t * X ω) ∂μ - mgf X μ t * log (mgf X μ t) := by
@@ -67,9 +72,9 @@ theorem entropy_exp_mul_eq (t : ℝ) :
     ring
   rw [Measure.entropy_def, h, integral_const_mul, mgf]
 
-/-- At an interior point of the exponential-integrability domain, the entropy of `exp (t X)`
-divided by its expectation is `t K′(t) - K(t)`, where `K` is the cumulant generating function
-of `X` (BLM (6.2)). This also holds for the zero measure, when both sides vanish. -/
+/-- At an interior point of the exponential-integrability domain, the entropy of $`\exp(t(X))`
+divided by its expectation is $`t K'(t) - K(t)`, where $`K` is the cumulant generating function
+of {lean}`X` (BLM (6.2)). This also holds for the zero measure, when both sides vanish. -/
 theorem entropy_exp_mul_div_mgf_eq {t : ℝ} (ht : t ∈ interior (integrableExpSet X μ)) :
     μ.entropy (fun ω ↦ exp (t * X ω)) / mgf X μ t =
       t * deriv (cgf X μ) t - cgf X μ t := by
@@ -78,9 +83,10 @@ theorem entropy_exp_mul_div_mgf_eq {t : ℝ} (ht : t ∈ interior (integrableExp
   · simp only [h, div_zero, mul_zero, log_zero, sub_zero]
   field_simp
 
-/-- **Herbst's argument on a finite interval.** If the exponential moment at `t > 0` is finite
-and `Ent(exp (s X)) ≤ (s² v / 2) E exp (s X)` for `0 < s < t`, then
-`cgf X μ t ≤ t E X + v t² / 2`. No entropy estimate at the endpoint is required. -/
+/-- *Herbst's argument on a finite interval.* If the exponential moment at $`t > 0` is finite and
+$`\operatorname{Ent}(\exp(s X)) \le (s^2 v / 2) E \exp(s X)` for $`0 < s < t`, then
+$`\operatorname{cgf}(X, \mu, t) \le t(E, X) + v(t^2) / 2`. No entropy estimate at the endpoint is
+required. -/
 theorem cgf_le_of_entropy_le [IsProbabilityMeasure μ] (hX : Integrable X μ) {v t : ℝ}
     (ht : 0 < t) (hint : Integrable (fun ω ↦ exp (t * X ω)) μ)
     (hent : ∀ s ∈ Ioo 0 t, μ.entropy (fun ω ↦ exp (s * X ω)) ≤ s ^ 2 * v / 2 * mgf X μ s) :
@@ -121,13 +127,14 @@ theorem cgf_le_of_entropy_le [IsProbabilityMeasure μ] (hX : Integrable X μ) {v
     rw [(hd s hs).deriv, deriv_id'']
     linarith
 
-/-- **Herbst's argument.** Let `μ` be a probability measure and `Z` an integrable random
-variable such that `exp (t Z)` is integrable and `Ent(exp (t Z)) ≤ (t² v / 2) E exp (t Z)` for
-every `t > 0`. Then `Z - E Z` is sub-Gaussian on the right with variance proxy `v`:
-`E exp (t (Z - E Z)) ≤ exp (v t² / 2)` for every `t ≥ 0`.
+/-- *Herbst's argument.* Let {lean}`μ` be a probability measure and {lean}`Z` an integrable random
+variable such that $`\exp(t(Z))` is integrable and
+$`\operatorname{Ent}(\exp(t Z)) \le (t^2 v / 2) E \exp(t Z)` for every $`t > 0`. Then $`Z - E Z` is
+sub-Gaussian on the right with variance proxy {lean}`v`: $`E \exp(t (Z - E Z)) \le \exp(v t^2 / 2)`
+for every $`t \ge 0`.
 
-The integrability of `Z exp (t Z)`, which makes the entropy meaningful, follows from that of
-`exp (s Z)` for all `s > 0`, so it is not assumed. -/
+The integrability of $`Z \exp(t Z)`, which makes the entropy meaningful, follows from that of
+$`\exp(s(Z))` for all $`s > 0`, so it is not assumed. -/
 theorem hasSubgammaMGF_zero_of_entropy_le [IsProbabilityMeasure μ] {Z : Ω → ℝ}
     (hZ : Integrable Z μ) {v : ℝ≥0}
     (hint : ∀ t : ℝ, 0 < t → Integrable (fun ω ↦ exp (t * Z ω)) μ)

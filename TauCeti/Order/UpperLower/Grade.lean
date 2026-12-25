@@ -9,30 +9,41 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Grade
 public import Mathlib.Order.UpperLower.CompleteLattice
 import Mathlib.Order.UpperLower.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of lower sets of a finite poset is graded by cardinality
 
-In a partial order `α`, a lower set `J` covers a lower set `I` exactly when `J` is `I` with one
-element added (`LowerSet.covBy_iff_exists_insert`). Equivalently, `I ⋖ J` in `LowerSet α` exactly
-when `I ⋖ J` as sets (`LowerSet.coe_covBy_coe`), although the lower sets are not order-convex
-among all sets. For a finite `α` the number of elements of a lower set is therefore a grading of
-`LowerSet α`: `LowerSet.instGradeMinOrderNat` makes it a `GradeMinOrder ℕ`, with
-`grade ℕ I = (I : Set α).ncard` (`LowerSet.grade_eq`).
+In a partial order $`\alpha`, a lower set $`J` covers a lower set $`I` exactly when $`J` is $`I`
+with one element added ({forward}`LowerSet.covBy_iff_exists_insert`). Equivalently,
+{lean}`∀ {α : Type} [PartialOrder α] (I J : LowerSet α), I ⋖ J → I ⋖ J` in
+{name}`LowerSet` $`\alpha` exactly when
+{lean}`∀ {α : Type} [PartialOrder α] (I J : LowerSet α), I ⋖ J → I ⋖ J` as sets
+({forward}`LowerSet.coe_covBy_coe`), although the lower sets are not order-convex among all sets.
+For a finite $`\alpha` the number of elements of a lower set is therefore a grading of
+{name}`LowerSet` $`\alpha`: {forward}`LowerSet.instGradeMinOrderNat` makes it a
+{lean}`GradeMinOrder ℕ`, with
+$`\operatorname{grade}_{\mathbb{N}}(I) = \operatorname{ncard}(I)` ({forward}`LowerSet.grade_eq`).
 
-Under this grading a maximal chain `∅ = I₀ ⋖ I₁ ⋖ ⋯ ⋖ Iₙ = α` of lower sets adds the elements of
-`α` one at a time, in the order of a linear extension of `α`, so chains of lower sets with
-prescribed grades encode linear extensions with prescribed descents.
+Under this grading a maximal chain
+$`\emptyset = I_0 \lessdot I_1 \lessdot \cdots \lessdot I_n = \alpha` of lower sets adds the
+elements of $`\alpha` one at a time, in the order of a linear extension of $`\alpha`, so chains of
+lower sets with prescribed grades encode linear extensions with prescribed descents.
 
 ## Main results
 
-* `LowerSet.coe_covBy_coe`: covering pairs of lower sets are covering pairs of sets.
-* `LowerSet.covBy_iff_exists_insert`: `I ⋖ J` exactly when `J = I ∪ {a}` for some `a ∉ I`.
-* `LowerSet.instGradeMinOrderNat`: the lower sets of a finite poset are graded by cardinality.
+* {forward}`LowerSet.coe_covBy_coe`: covering pairs of lower sets are covering pairs of sets.
+* {forward}`LowerSet.covBy_iff_exists_insert`:
+  {lean}`∀ {α : Type} [PartialOrder α] (I J : LowerSet α), I ⋖ J → I ⋖ J` exactly when
+  $`J = I \cup \{a\}` for some $`a \notin I`.
+* {forward}`LowerSet.instGradeMinOrderNat`: the lower sets of a finite poset are graded by
+  cardinality.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 1, second edition, §3.4 and §3.13.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 1, second edition, §3.4 and §3.13.
 -/
 
 public section
@@ -41,8 +52,8 @@ namespace LowerSet
 
 variable {α : Type*} [PartialOrder α] {I J : LowerSet α}
 
-/-- A lower set `J` covers a lower set `I` in `LowerSet α` exactly when it does as a set of
-elements. -/
+/-- A lower set {lean}`J` covers a lower set {lean}`I` in {lean}`LowerSet α` exactly when it does as
+a set of elements. -/
 @[simp]
 theorem coe_covBy_coe : (I : Set α) ⋖ J ↔ I ⋖ J := by
   refine ⟨fun h => ⟨coe_ssubset_coe.1 h.lt, fun K hIK hKJ =>
@@ -62,8 +73,8 @@ theorem coe_covBy_coe : (I : Set α) ⋖ J ↔ I ⋖ J := by
   have hzI : z ∉ I := fun hz => hzK (hIK.le hz)
   exact hzK (le_antisymm (hle hzJ hzI hyJ hyI) (hle hyJ hyI hzJ hzI) ▸ hyK)
 
-/-- A lower set `J` covers a lower set `I` exactly when `J` is obtained from `I` by adding one
-element `a ∉ I`. -/
+/-- A lower set {lean}`J` covers a lower set {lean}`I` exactly when {lean}`J` is obtained from
+{lean}`I` by adding one element $`a \notin I`. -/
 theorem covBy_iff_exists_insert : I ⋖ J ↔ ∃ a ∉ I, insert a (I : Set α) = J := by
   rw [← coe_covBy_coe, Set.covBy_iff_exists_insert]
   simp only [SetLike.mem_coe]

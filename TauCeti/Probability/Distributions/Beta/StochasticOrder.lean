@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Beta.Cdf
 public import TauCeti.Probability.StochasticOrder.Basic
 import TauCeti.Probability.Distributions.Gamma.Beta
 
+set_option doc.verso true
+
 /-!
 # Stochastic comparison of Beta laws
 
@@ -21,7 +23,7 @@ shape parameters.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Chapter 1.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Chapter 1.
 -/
 
 public section
@@ -103,7 +105,7 @@ theorem quantile_betaMeasure_le {a₁ a₂ b₁ b₂ u : ℝ} (ha₁ : 0 < a₁)
 
 /-- The common-uniform coupling of Beta laws is almost surely ordered when the first shape
 increases and the second shape decreases. Its marginals are the two Beta laws by
-`MeasureTheory.Measure.isCoupling_quantileCoupling`. -/
+{name}`MeasureTheory.Measure.isCoupling_quantileCoupling`. -/
 theorem ae_fst_le_snd_quantileCoupling_betaMeasure {a₁ a₂ b₁ b₂ : ℝ}
     (ha₁ : 0 < a₁) (hb₂ : 0 < b₂) (ha : a₁ ≤ a₂) (hb : b₂ ≤ b₁) :
     ∀ᵐ z ∂(betaMeasure a₁ b₁).quantileCoupling (betaMeasure a₂ b₂), z.1 ≤ z.2 := by

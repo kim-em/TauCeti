@@ -13,38 +13,47 @@ import TauCeti.Probability.BrownianMotion.Integral.Progressive
 import TauCeti.Probability.Martingale.Local.Congruence
 import TauCeti.Probability.Process.Patching
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-martingale property and localized existence
 
-`TauCeti.LocallyBrownianIntegrable ℱ P H` relaxes `TauCeti.BrownianIntegrable ℱ P H` to predictable
-integrands with a.s. finite pathwise square energy on every finite horizon. Building on optional
-stopping and localization stability (`TauCeti.Probability.IsItoIntegral.stoppedProcess`,
-`stoppedProcess_indist`, `ite_Ioc`, `of_stoppedProcess`) and the `L²` theory
-(`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry`,
-`TauCeti.Probability.BrownianMotion.Integral.Ito.L2`), this module establishes:
+{forward_lean}`TauCeti.LocallyBrownianIntegrable ℱ P H` relaxes
+{forward_lean}`TauCeti.BrownianIntegrable ℱ P H` to predictable integrands with a.s. finite pathwise
+square energy on every finite horizon. Building on optional stopping and localization stability
+({name}`TauCeti.Probability.IsItoIntegral.stoppedProcess`,
+{name (full := TauCeti.Probability.IsItoIntegral.stoppedProcess_indist)}`stoppedProcess_indist`,
+{forward_lean (ns := TauCeti.Probability.IsItoIntegral)}`ite_Ioc`,
+{name (full := TauCeti.Probability.IsItoIntegral.of_stoppedProcess)}`of_stoppedProcess`) and the
+$`L^2` theory ({module}`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry`,
+{module}`TauCeti.Probability.BrownianMotion.Integral.Ito.L2`), this module establishes:
 
-* `TauCeti.Probability.IsItoIntegral.locally_martingale` and
-  `TauCeti.Probability.IsItoIntegral.locally_martingale_sq_sub`: strongly progressive continuous Itô
-  integrals `I` and their square-compensated brackets `I t ^ 2 - ∫ s, H s ^ 2 ∂timeMeasure t` are
-  native local martingales on the raw filtration (whose real-valued compensator path continuity and
-  monotonicity are in `TauCeti.LocallyBrownianIntegrable.ae_continuous_integral_sq_timeMeasure` and
-  `TauCeti.LocallyBrownianIntegrable.ae_monotone_integral_sq_timeMeasure`);
-* `TauCeti.LocallyBrownianIntegrable.exists_isItoIntegral` and
-  `TauCeti.Probability.IsFilteredPreBrownianReal.exists_isItoIntegral_of_isStronglyProgressive`:
+* {forward}`TauCeti.Probability.IsItoIntegral.locally_martingale` and
+  {forward}`TauCeti.Probability.IsItoIntegral.locally_martingale_sq_sub`: strongly progressive
+  continuous Itô integrals $`I` and their square-compensated brackets
+  $`I(t)^2 - \int H(s)^2 \, d\operatorname{timeMeasure}(t)(s)` are native local martingales on the
+  raw filtration (whose real-valued compensator path continuity and monotonicity are in
+  {name}`TauCeti.LocallyBrownianIntegrable.ae_continuous_integral_sq_timeMeasure` and
+  {name}`TauCeti.LocallyBrownianIntegrable.ae_monotone_integral_sq_timeMeasure`);
+* {forward}`TauCeti.LocallyBrownianIntegrable.exists_isItoIntegral` and
+  {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.exists_isItoIntegral_of_isStronglyProgressive`:
   existence of a strongly progressive continuous local-martingale Itô integral for
-  `LocallyBrownianIntegrable` integrands (and predictable representative for strongly progressive
-  inputs) whenever `W` has a.s. continuous paths.
+  {forward_lean (ns := TauCeti.Probability.IsFilteredPreBrownianReal)}`LocallyBrownianIntegrable`
+  integrands (and predictable representative for strongly progressive inputs) whenever $`W` has a.s.
+  continuous paths.
 
 No completeness or right continuity of the filtration is assumed anywhere; transport of
-`IsItoIntegral` to the completion and usual augmentation is in
-`TauCeti.Probability.BrownianMotion.Integral.Ito.Filtration`.
+{forward_lean (ns := TauCeti.Probability.IsFilteredPreBrownianReal)}`IsItoIntegral` to the
+completion and usual augmentation is in
+{module -checked}`TauCeti.Probability.BrownianMotion.Integral.Ito.Filtration`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Springer, 1999, Chapter IV, §2.
 -/
 
@@ -87,9 +96,9 @@ private theorem stoppedProcess_energyStage
     nnvolume.finiteEnergyCutoff_eqOn (hfin T) hpT.2
   rw [hcut]
 
-/-- Every strongly progressive continuous Itô integral against a filtered pre-Brownian motion `W`
-is a native local martingale on the raw filtration, without path continuity of `W` or moment
-bounds. -/
+/-- Every strongly progressive continuous Itô integral against a filtered pre-Brownian motion
+{lean}`W` is a native local martingale on the raw filtration, without path continuity of {lean}`W`
+or moment bounds. -/
 theorem locally_martingale
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) (hprog : IsStronglyProgressive ℱ I) :
@@ -107,10 +116,10 @@ theorem locally_martingale
   rw [MeasureTheory.stoppedProcess_indicator_pos _ fun ω ↦
     bot_le.trans_lt (nnvolume.energyLocalizer_pos H (by positivity) ω)]
 
-/-- **Local-martingale Itô square compensation (quadratic variation bracket).** For any strongly
-progressive Itô integral `I` of `H` against a filtered pre-Brownian motion `W`, the process
-`I t ^ 2 - ∫ s, H s ^ 2 ∂timeMeasure t` is a native local martingale on the raw filtration,
-without path continuity of `W`. -/
+/-- *Local-martingale Itô square compensation (quadratic variation bracket).* For any strongly
+progressive Itô integral {lean}`I` of {lean}`H` against a filtered pre-Brownian motion {lean}`W`,
+the process $`I(t)^2 - \int H(s)^2 \, d\operatorname{timeMeasure}(t)(s)` is a native local
+martingale on the raw filtration, without path continuity of {lean}`W`. -/
 theorem locally_martingale_sq_sub
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) (hprog : IsStronglyProgressive ℱ I) :
@@ -153,9 +162,10 @@ end Probability
 
 /-! ### Localized existence -/
 
-/-- **Existence of the localized continuous Brownian Itô integral**: every
-`LocallyBrownianIntegrable` integrand against an a.s. continuous filtered pre-Brownian motion `W`
-admits a strongly progressive continuous local-martingale Itô integral on the raw filtration. -/
+/-- *Existence of the localized continuous Brownian Itô integral*: every
+{name}`LocallyBrownianIntegrable` integrand against an a.s. continuous filtered pre-Brownian motion
+{lean}`W` admits a strongly progressive continuous local-martingale Itô integral on the raw
+filtration. -/
 theorem LocallyBrownianIntegrable.exists_isItoIntegral
     (hW : Probability.IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω))
@@ -190,14 +200,14 @@ theorem LocallyBrownianIntegrable.exists_isItoIntegral
         (hω T).mono fun k hk ↦ (Probability.ae_mem_Ioc_timeMeasure T).mono fun s hs ↦ hk hs.2
   exact ⟨I, hI_ito, hI_prog, hI_ito.locally_martingale hW hI_prog⟩
 
-/-- **Existence of the Itô integral for strongly progressive integrands.** Against an almost
-surely continuous filtered pre-Brownian motion, every strongly progressive integrand with almost
-surely finite pathwise square energy on every finite horizon admits a predictable representative `G`
-agreeing with `H` almost everywhere with respect to `(timeMeasure T).prod P` on every finite
-horizon `T`, together with a strongly progressive, almost surely continuous Itô integral `I` of `G`
-that is a native local martingale on the raw filtration. By
-`TauCeti.Probability.IsItoIntegral.indist_of_ae_eq`, any two such predictable representatives yield
-indistinguishable Itô integrals. -/
+/-- *Existence of the Itô integral for strongly progressive integrands.* Against an almost surely
+continuous filtered pre-Brownian motion, every strongly progressive integrand with almost surely
+finite pathwise square energy on every finite horizon admits a predictable representative $`G`
+agreeing with {lean}`H` almost everywhere with respect to $`\operatorname{timeMeasure}(T) \otimes P`
+on every finite horizon $`T`, together with a strongly progressive, almost surely continuous Itô
+integral $`I` of $`G` that is a native local martingale on the raw filtration. By
+{name}`TauCeti.Probability.IsItoIntegral.indist_of_ae_eq`, any two such predictable representatives
+yield indistinguishable Itô integrals. -/
 theorem Probability.IsFilteredPreBrownianReal.exists_isItoIntegral_of_isStronglyProgressive
     (hW : Probability.IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω))

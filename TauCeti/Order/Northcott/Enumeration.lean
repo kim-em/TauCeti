@@ -9,25 +9,31 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Order.OrderIsoNat
 public import Mathlib.SetTheory.Cardinal.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enumerating a family in nondecreasing order
 
-Let `f : ι → α` be a family in a linear order whose sublevel sets `{i | f i ≤ a}` are all finite,
-on an infinite index type `ι`. Then `ι` can be enumerated by `ℕ` so that the values of `f` are
-listed in nondecreasing order, each value repeated as often as it is taken
-(`exists_equiv_monotone_comp_of_finite_setOf_le`), and along any such enumeration the values tend
-to infinity (`tendsto_comp_atTop_of_finite_setOf_le`). The finiteness hypothesis is the field of
-`Northcott f`, taken as an explicit hypothesis.
+Let $`f : \iota \to \alpha` be a family in a linear order whose sublevel sets
+$`\{ i \mid f(i) \le a \}` are all finite, on an infinite index type $`\iota`. Then $`\iota` can be
+enumerated by $`\mathbb{N}` so that the values of $`f` are listed in nondecreasing order, each value
+repeated as often as it is taken
+({forward (full := TauCeti.exists_equiv_monotone_comp_of_finite_setOf_le)}`exists_equiv_monotone_comp_of_finite_setOf_le`),
+and along any such enumeration the values tend to infinity
+({forward (full := TauCeti.tendsto_comp_atTop_of_finite_setOf_le)}`tendsto_comp_atTop_of_finite_setOf_le`).
+The finiteness hypothesis is the field of
+{name (scope := "Mathlib.Order.Northcott")}`Northcott` for $`f`, taken as an explicit hypothesis.
 
-This is how the eigenvalues of an operator with discrete spectrum, such as the Dirichlet
-eigenvalues of an elliptic operator on a bounded domain, are written as a sequence
-`λ₁ ≤ λ₂ ≤ ⋯ → ∞` counted with multiplicity: the family is indexed by an orthonormal basis of
-eigenvectors, and finiteness of the sublevel sets is the discreteness of the spectrum together
-with the finiteness of the multiplicities.
+This is how the eigenvalues of an operator with discrete spectrum, such as the Dirichlet eigenvalues
+of an elliptic operator on a bounded domain, are written as a sequence
+$`\lambda_1 \le \lambda_2 \le \cdots \to \infty` counted with multiplicity: the family is indexed by
+an orthonormal basis of eigenvectors, and finiteness of the sublevel sets is the discreteness of the
+spectrum together with the finiteness of the multiplicities.
 
-The enumeration sorts `ι` lexicographically by the value of `f` and, among indices with equal
-values, by an arbitrary well-ordering of `ι`; each index is then sent to the number of indices
+The enumeration sorts $`\iota` lexicographically by the value of $`f` and, among indices with equal
+values, by an arbitrary well-ordering of $`\iota`; each index is then sent to the number of indices
 below it, which is finite.
 -/
 
@@ -37,9 +43,10 @@ namespace TauCeti
 
 open Filter Set
 
-/-- **Nondecreasing enumeration.** If `f : ι → α` has finite sublevel sets on an infinite type
-`ι`, there is a bijection `e : ℕ ≃ ι` along which `f` is nondecreasing: `f (e 0) ≤ f (e 1) ≤ ⋯`.
-Every index occurs exactly once, so each value of `f` is listed as often as it is taken. -/
+/-- *Nondecreasing enumeration.* If $`f : \iota \to \alpha` has finite sublevel sets on an infinite
+type {lean}`ι`, there is a bijection $`e : \mathbb{N} \simeq \iota` along which {lean}`f` is
+nondecreasing: $`f (e 0) \le f (e 1) \le \cdots`. Every index occurs exactly once, so each value of
+{lean}`f` is listed as often as it is taken. -/
 theorem exists_equiv_monotone_comp_of_finite_setOf_le {ι α : Type*} [Infinite ι] [LinearOrder α]
     (f : ι → α) (hf : ∀ a, {i | f i ≤ a}.Finite) : ∃ e : ℕ ≃ ι, Monotone (f ∘ e) := by
   classical
@@ -71,8 +78,8 @@ theorem exists_equiv_monotone_comp_of_finite_setOf_le {ι α : Type*} [Infinite 
     exact (Nat.Subtype.orderIsoOfNat (range r)).monotone hmn)
   exact hkey_le hkmn
 
-/-- Along any injective enumeration `e : ℕ → ι`, a family with finite sublevel sets tends to
-infinity. -/
+/-- Along any injective enumeration $`e : \mathbb{N} \to \iota`, a family with finite sublevel sets
+tends to infinity. -/
 theorem tendsto_comp_atTop_of_finite_setOf_le {ι α : Type*} [LinearOrder α] {f : ι → α}
     (hf : ∀ a, {i | f i ≤ a}.Finite) {e : ℕ → ι} (he : Function.Injective e) :
     Tendsto (f ∘ e) atTop atTop := by

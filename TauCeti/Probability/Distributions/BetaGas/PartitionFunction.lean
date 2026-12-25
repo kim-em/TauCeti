@@ -12,26 +12,30 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.MeasureTheory.Measure.Lebesgue.DifferenceMidpoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-particle Gaussian beta-gas partition function
 
-For inverse temperature `0 < β`, the unnormalized weight on `ℝ × ℝ` is
-`exp (-β / 2 * (x₁ ^ 2 + x₂ ^ 2)) * |x₁ - x₂| ^ β`. Its Lebesgue integral is
-`2 ^ (β + 1) * √π * β ^ (-(β + 2) / 2) * Γ ((β + 1) / 2)`.
-This is the `n = 2` Gaussian Selberg normalization for the unordered Hermite beta-ensemble; the
-choices `β = 1` and `β = 2` give the `2 × 2` GOE and GUE eigenvalue weights in the
-`1 / √2` scaling. The classical general-`n` Gaussian Selberg formula is not evaluated here.
+For inverse temperature $`0 < \beta`, the unnormalized weight on $`\mathbb{R} \times \mathbb{R}` is
+$`\exp (-\beta / 2 \cdot (x_1^2 + x_2^2)) \cdot |x_1 - x_2|^{\beta}`. Its Lebesgue integral is
+$`2^{\beta + 1} \cdot \sqrt{\pi} \cdot \beta^{-(\beta + 2) / 2} \cdot \Gamma((\beta + 1) / 2)`.
+This is the $`n = 2` Gaussian Selberg normalization for the unordered Hermite beta-ensemble; the
+choices $`\beta = 1` and $`\beta = 2` give the $`2 \times 2` GOE and GUE eigenvalue weights in the
+$`1 / \sqrt{2}` scaling. The classical general-$`n` Gaussian Selberg formula is not evaluated here.
 The two-particle calculation is adapted from TauCeti PR #30110.
 
 ## Main results
 
-* `betaGasPartitionFunction_two_quadratic_eq` evaluates the general beta-gas partition function
-  for the quadratic potential at `n = 2` and `0 < β`.
+* {forward (full := TauCeti.Probability.betaGasPartitionFunction_two_quadratic_eq)}`betaGasPartitionFunction_two_quadratic_eq`
+  evaluates the general beta-gas partition function for the quadratic potential at $`n = 2` and
+  $`0 < \beta`.
 
 ## References
 
-* I. Dumitriu, A. Edelman, *Matrix models for beta ensembles*, J. Math. Phys. 43 (2002),
+* I. Dumitriu, A. Edelman, _Matrix models for beta ensembles_, J. Math. Phys. 43 (2002),
   5830–5847.
 -/
 
@@ -134,7 +138,7 @@ private theorem betaGasPartitionFunction_two_quadratic_eq_pair (β : ℝ) :
   simpa only [MeasurableEquiv.finTwoArrow_apply, Function.comp_apply] using
     betaGasWeight_two_quadratic_eq β x
 
-/-- The quadratic-potential beta-gas partition function at `n = 2`, for positive inverse
+/-- The quadratic-potential beta-gas partition function at $`n = 2`, for positive inverse
 temperature. -/
 theorem betaGasPartitionFunction_two_quadratic_eq {β : ℝ} (hβ : 0 < β) :
     betaGasPartitionFunction 2 β (fun t => t ^ 2 / 2) =

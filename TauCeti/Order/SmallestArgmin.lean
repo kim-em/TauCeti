@@ -7,26 +7,31 @@ module
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smallest minimizing index
 
-A family `c : ι → α` of values in a linear order, indexed by a nonempty finite linear order,
-attains its minimum, possibly at several indices. `TauCeti.smallestArgmin c` is the smallest index
-at which it does: the minimizer with ties broken downwards.
+A family $`c : \iota \to \alpha` of values in a linear order, indexed by a nonempty finite linear
+order, attains its minimum, possibly at several indices. {forward}`TauCeti.smallestArgmin` applied
+to $`c` is the smallest index at which it does: the minimizer with ties broken downwards.
 
 ## Main definitions
 
-* `TauCeti.smallestArgmin c`: the smallest index minimizing `c`.
+* {forward}`TauCeti.smallestArgmin` applied to $`c`: the smallest index minimizing $`c`.
 
 ## Main results
 
-* `TauCeti.apply_smallestArgmin_le`: `c` is minimal at `smallestArgmin c`.
-* `TauCeti.smallestArgmin_le_iff`, `TauCeti.lt_smallestArgmin_iff`: comparison with a given index.
-* `TauCeti.smallestArgmin_eq_iff`: `smallestArgmin c = j` exactly when `c j` is at most every value
-  of `c` and strictly below all values at indices smaller than `j`.
-* `TauCeti.smallestArgmin_congr`: two families which compare their values in the same way have the
-  same smallest minimizer.
+* {forward}`TauCeti.apply_smallestArgmin_le`: $`c` is minimal at {forward}`TauCeti.smallestArgmin`
+  applied to $`c`.
+* {forward}`TauCeti.smallestArgmin_le_iff`, {forward}`TauCeti.lt_smallestArgmin_iff`: comparison
+  with a given index.
+* {forward}`TauCeti.smallestArgmin_eq_iff`: $`\operatorname{smallestArgmin}(c) = j` exactly when
+  $`c(j)` is at most every value of $`c` and strictly below all values at indices smaller than $`j`.
+* {forward}`TauCeti.smallestArgmin_congr`: two families which compare their values in the same way
+  have the same smallest minimizer.
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace TauCeti
 
 variable {ι α β : Type*} [LinearOrder ι] [Fintype ι] [Nonempty ι] [LinearOrder α] [LinearOrder β]
 
-/-- The smallest index minimizing `c`. -/
+/-- The smallest index minimizing {lean}`c`. -/
 def smallestArgmin (c : ι → α) : ι :=
   (Finset.univ.filter fun j ↦ ∀ i, c j ≤ c i).min' <| by
     obtain ⟨j, -, hj⟩ := Finset.univ.exists_min_image c Finset.univ_nonempty
@@ -49,19 +54,20 @@ theorem apply_smallestArgmin_le (c : ι → α) (i : ι) : c (smallestArgmin c) 
 theorem smallestArgmin_le {c : ι → α} {j : ι} (hj : ∀ i, c j ≤ c i) : smallestArgmin c ≤ j :=
   Finset.min'_le _ _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, hj⟩)
 
-/-- The smallest minimizing index is at most `k` exactly when some index up to `k` minimizes. -/
+/-- The smallest minimizing index is at most {lean}`k` exactly when some index up to {lean}`k`
+minimizes. -/
 theorem smallestArgmin_le_iff {c : ι → α} {k : ι} :
     smallestArgmin c ≤ k ↔ ∃ j ≤ k, ∀ i, c j ≤ c i :=
   ⟨fun h ↦ ⟨_, h, apply_smallestArgmin_le c⟩, fun ⟨_, hjk, hj⟩ ↦ (smallestArgmin_le hj).trans hjk⟩
 
-/-- The smallest minimizing index exceeds `k` exactly when every value at an index up to `k` is
-strictly above some value of the family. -/
+/-- The smallest minimizing index exceeds {lean}`k` exactly when every value at an index up to
+{lean}`k` is strictly above some value of the family. -/
 theorem lt_smallestArgmin_iff {c : ι → α} {k : ι} :
     k < smallestArgmin c ↔ ∀ j ≤ k, ∃ i, c i < c j := by
   simp only [← not_le, smallestArgmin_le_iff, not_exists, not_and, not_forall]
 
-/-- The smallest minimizing index is `j` exactly when `c j` is at most every value and strictly
-below the values at smaller indices. -/
+/-- The smallest minimizing index is {lean}`j` exactly when {lean}`c j` is at most every value and
+strictly below the values at smaller indices. -/
 theorem smallestArgmin_eq_iff {c : ι → α} {j : ι} :
     smallestArgmin c = j ↔ (∀ i, c j ≤ c i) ∧ ∀ i < j, c j < c i := by
   constructor

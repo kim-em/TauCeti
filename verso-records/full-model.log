@@ -4211,3 +4211,5 @@
 2026-12-25 21:05:36 pause: disk free 38 GB (resume at 60)
 2026-12-25 21:13:20 chunk 2 done in 5310s: 500 files, chunk cost $30.31, escalated 99, errors 0; total 61473 files, $4056.77
 2026-12-25 21:13:22 chunk 3: 500 files from TauCeti/NumberTheory/Transcendental/Waldschmidt/Interpolation/Matrix.lean to TauCeti/Probability/BrownianMotion/Integral/Wiener.lean
+2026-12-25 21:44:08 chunk 3 done in 1846s: 500 files, chunk cost $30.28, escalated 97, errors 0; total 61973 files, $4087.05
+2026-12-25 21:44:10 chunk 4: 500 files from TauCeti/Probability/BrownianMotion/IntervalExit.lean to TauCeti/Probability/Distributions/Gaussian/ProperComplex/Transforms.lean

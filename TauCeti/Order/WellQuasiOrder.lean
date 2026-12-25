@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.WellQuasiOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Well-foundedness of monotone pullbacks on well-quasi-orders
@@ -15,8 +18,9 @@ preorder yields a well-founded relation.
 
 ## Main results
 
-* `Monotone.wellFounded_lt_comp`: if `β` is a well-quasi-ordered preorder and `c : β → α` is
-  monotone into a preorder `α`, then `fun a b ↦ c a < c b` is well founded.
+* {forward}`Monotone.wellFounded_lt_comp`: if $`\beta` is a well-quasi-ordered preorder and
+  $`c : \beta \to \alpha` is monotone into a preorder $`\alpha`, then $`(a, b) \mapsto c(a) < c(b)`
+  is well founded.
 -/
 
 public section

@@ -10,15 +10,19 @@ public import TauCeti.Probability.Distributions.Gaussian.Conditional.Exponential
 public import Mathlib.Probability.Martingale.Basic
 public import TauCeti.Probability.Process.Filtration.Comp
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential densities on Brownian grids
 
-For nondecreasing deterministic dates `τ` and heights `θ j` known at `τ j`,
-`gridExponential τ θ W n` is the exponential of the first `n` weighted Brownian increments,
-minus half their quadratic energy. These likelihoods are positive, have expectation one,
-and form a martingale on the sampled filtration. Their second moments are bounded by
-`exp (K² (τ n - τ 0))` when every height is bounded by `K`.
+For nondecreasing deterministic dates $`\tau` and heights $`\theta j` known at $`\tau j`,
+{forward_lean (ns := TauCeti.Probability.IsFilteredPreBrownianReal)}`gridExponential τ θ W n` is the
+exponential of the first $`n` weighted Brownian increments, minus half their quadratic energy. These
+likelihoods are positive, have expectation one, and form a martingale on the sampled filtration.
+Their second moments are bounded by $`\exp(K^2(\tau(n) - \tau(0)))` when every height is bounded by
+$`K`.
 
 The bound is independent of the number and spacing of the dates. In particular it supplies
 the uniform second-moment estimate needed when approximating bounded predictable drifts
@@ -27,7 +31,7 @@ Repeated dates and the empty sum are allowed; the first date need not be zero.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5 (exponential densities and bounded integrands).
 -/
 
@@ -90,7 +94,7 @@ theorem gridExponential_pos (τ : ℕ → ℝ≥0) (θ : ℕ → Ω → ℝ)
     (W : ℝ≥0 → Ω → ℝ) (n : ℕ) (ω : Ω) : 0 < gridExponential τ θ W n ω :=
   exp_pos _
 
-/-- Only the dates and integrator values through `n`, and heights before `n`,
+/-- Only the dates and integrator values through {lean}`n`, and heights before {lean}`n`,
 affect a finite grid likelihood. -/
 theorem gridExponential_congr {τ σ : ℕ → ℝ≥0} {θ η : ℕ → Ω → ℝ}
     {W V : ℝ≥0 → Ω → ℝ} {n : ℕ} {ω : Ω}
@@ -138,8 +142,8 @@ theorem IsFilteredPreBrownianReal.integrable_mul_exp_sub
     integrable_mul_exp_sub_of_indep_gaussian (ℱ.le u) hX ha hZ
       (hW.indep_sub huv) (hW.hasLaw_sub_of_le huv) hi
 
-/-- Multiplying an integrable `ℱ u`-measurable variable by a normalized Brownian
-exponential increment with `ℱ u`-measurable height gives conditional expectation
+/-- Multiplying an integrable {lean}`ℱ u`-measurable variable by a normalized Brownian
+exponential increment with {lean}`ℱ u`-measurable height gives conditional expectation
 equal to that variable. -/
 theorem IsFilteredPreBrownianReal.condExp_mul_exp_sub
     (hW : IsFilteredPreBrownianReal ℱ W P) {u v : ℝ≥0} (huv : u ≤ v)
@@ -213,7 +217,7 @@ theorem integrable_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
       (ih (hτ.mono (Set.Iic_subset_Iic.mpr (Nat.le_succ n)))
         (fun j hj ↦ hθ j (by omega)))).1
 
-/-- **Grid exponential martingale.** Sample the filtration at the nondecreasing dates `τ`.
+/-- *Grid exponential martingale.* Sample the filtration at the nondecreasing dates {lean}`τ`.
 The coefficient on each interval is known at its left endpoint, not its right endpoint. -/
 theorem martingale_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : Monotone τ) (hθ : ∀ j, Measurable[ℱ (τ j)] (θ j)) :
@@ -228,7 +232,7 @@ theorem martingale_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
   · simpa only [Filtration.comp_apply] using
       (gridExponential_step hW (hτ.monotoneOn _) (fun j _ ↦ hθ j) (hi n)).2.symm
 
-/-- **Normalization.** Predictable grid heights give a likelihood of expectation one. -/
+/-- *Normalization.* Predictable grid heights give a likelihood of expectation one. -/
 theorem integral_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n))
     (hθ : ∀ j < n, Measurable[ℱ (τ j)] (θ j)) :
@@ -262,7 +266,7 @@ private theorem gridExponential_square_bound (hW : IsFilteredPreBrownianReal ℱ
   refine ⟨hs, (integral_mono_ae hs hi hb).trans_eq ?_⟩
   rw [integral_mul_const, hW.integral_gridExponential hτ h2θ, one_mul]
 
-/-- **Uniform second-moment bound.** It depends on the height bound and elapsed time,
+/-- *Uniform second-moment bound.* It depends on the height bound and elapsed time,
 not on the number or sizes of the trading intervals. -/
 theorem integral_sq_gridExponential_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n)) (hθ : ∀ j < n, Measurable[ℱ (τ j)] (θ j))
@@ -270,7 +274,7 @@ theorem integral_sq_gridExponential_le (hW : IsFilteredPreBrownianReal ℱ W P)
     ∫ ω, gridExponential τ θ W n ω ^ 2 ∂P ≤ exp (K ^ 2 * ((τ n : ℝ) - τ 0)) :=
   (gridExponential_square_bound hW hτ hθ hK).2
 
-/-- Finite grid exponential densities with bounded predictable heights belong to `L²`. -/
+/-- Finite grid exponential densities with bounded predictable heights belong to $`L^2`. -/
 theorem memLp_two_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n)) (hθ : ∀ j < n, Measurable[ℱ (τ j)] (θ j))
     (hK : ∀ j < n, ∀ᵐ ω ∂P, |θ j ω| ≤ K) :
@@ -279,7 +283,7 @@ theorem memLp_two_gridExponential (hW : IsFilteredPreBrownianReal ℱ W P)
   exact (memLp_two_iff_integrable_sq hm.aestronglyMeasurable).mpr
     (gridExponential_square_bound hW hτ hθ hK).1
 
-/-- The `L²` norm of a grid likelihood is controlled by its height bound and elapsed time. -/
+/-- The $`L^2` norm of a grid likelihood is controlled by its height bound and elapsed time. -/
 theorem eLpNorm_two_gridExponential_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n)) (hθ : ∀ j < n, Measurable[ℱ (τ j)] (θ j))
     (hK : ∀ j < n, ∀ᵐ ω ∂P, |θ j ω| ≤ K) {T : ℝ}

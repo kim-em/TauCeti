@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Distributions.Bernoulli
 import Mathlib.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One success among independent Bernoulli trials
@@ -15,36 +18,37 @@ The event that the unique success lies in a specified set is a disjoint union of
 assignments. Upper bounds on the success probabilities bound the cost of requiring every other
 trial to fail, even when the trials have different probabilities.
 
-For trials `a, …, n - 1` with success probabilities `p a, …, p (n - 1)`,
-`TauCeti.oneSuccessProb p a n` is the sum over `k` of `p k` times the product of `1 - p j` over
-the other trials `j`, the probability of exactly one success when the success events are
-independent and null-measurable with probabilities `p j`
-(`ProbabilityTheory.iIndepSet.measureReal_card_filter_eq_one_eq_oneSuccessProb`). For `a < n` it
-obeys the recursion
-`oneSuccessProb p a n = (1 - p a) * oneSuccessProb p (a + 1) n + p a * ∏ (1 - p j)`, the product
-over `a < j < n`, according to whether trial `a` fails or is the only success. When `p j ≠ 1` for
-every trial, it is the product `∏ (1 - p j)` times the sum of the odds `p j / (1 - p j)`; for
-independent trials this product is the probability of no success.
+For trials $`a, \ldots, n - 1` with success probabilities $`p a, \ldots, p (n - 1)`,
+{forward_lean}`TauCeti.oneSuccessProb p a n` is the sum over $`k` of $`p(k)` times the product of
+$`1 - p(j)` over the other trials $`j`, the probability of exactly one success when the success
+events are independent and null-measurable with probabilities $`p(j)`
+({name (scope := "TauCeti.Probability.Distributions.PoissonBinomial.Count")}`ProbabilityTheory.iIndepSet.measureReal_card_filter_eq_one_eq_oneSuccessProb`).
+For $`a < n` it obeys the recursion
+$`\operatorname{oneSuccessProb}(p, a, n) = (1 - p(a)) \cdot \operatorname{oneSuccessProb}(p, a + 1, n) + p(a) \cdot \prod (1 - p(j))`,
+the product over $`a < j < n`, according to whether trial $`a` fails or is the only success. When
+$`p j \ne 1` for every trial, it is the product $`\prod (1 - p(j))` times the sum of the odds
+$`p(j) / (1 - p(j))`; for independent trials this product is the probability of no success.
 
 ## Main definitions
 
-* `TauCeti.oneSuccessProb p a n`: the probability of exactly one success among independent trials
-  `a, …, n - 1` with success probabilities `p`.
+* {forward_lean}`TauCeti.oneSuccessProb p a n`: the probability of exactly one success among
+  independent trials $`a, \ldots, n - 1` with success probabilities $`p`.
 
 ## Main results
 
-* `ProbabilityTheory.measureReal_pi_bernoulliMeasure_existsUnique_mem`: the probability that
-  exactly one of independent Bernoulli trials succeeds, at an index in a given set.
-* `TauCeti.oneSuccessProb_nonneg`: for success probabilities in `[0, 1]`, `oneSuccessProb` is
-  nonnegative.
-* `TauCeti.oneSuccessProb_of_lt`: for `a < n`, the recursion for `oneSuccessProb` in its first
-  trial.
-* `TauCeti.oneSuccessProb_eq_prod_mul_sum_div`: the factorization of `oneSuccessProb` into the
-  probability of no success and the sum of the odds.
+* {forward}`ProbabilityTheory.measureReal_pi_bernoulliMeasure_existsUnique_mem`: the probability
+  that exactly one of independent Bernoulli trials succeeds, at an index in a given set.
+* {forward}`TauCeti.oneSuccessProb_nonneg`: for success probabilities in $`[0, 1]`,
+  {forward (full := TauCeti.oneSuccessProb)}`oneSuccessProb` is nonnegative.
+* {forward}`TauCeti.oneSuccessProb_of_lt`: for $`a < n`, the recursion for
+  {forward (full := TauCeti.oneSuccessProb)}`oneSuccessProb` in its first trial.
+* {forward}`TauCeti.oneSuccessProb_eq_prod_mul_sum_div`: the factorization of
+  {forward (full := TauCeti.oneSuccessProb)}`oneSuccessProb` into the probability of no success and
+  the sum of the odds.
 
 ## References
 
-* F. T. Bruss, *Sum the odds to one and stop*, Ann. Probab. 28 (2000), 1384–1391, for the
+* F. T. Bruss, _Sum the odds to one and stop_, Ann. Probab. 28 (2000), 1384–1391, for the
   factorization into the probability of no success and the sum of the odds.
 -/
 
@@ -55,8 +59,9 @@ open Finset MeasureTheory Set
 namespace ProbabilityTheory
 
 open Classical in
-/-- For independent Bernoulli trials with probabilities `p`, the probability that exactly one
-trial succeeds and its index belongs to `s` is the sum of the corresponding assignment masses. -/
+/-- For independent Bernoulli trials with probabilities {lean}`p`, the probability that exactly one
+trial succeeds and its index belongs to {lean}`s` is the sum of the corresponding assignment masses.
+-/
 theorem measureReal_pi_bernoulliMeasure_existsUnique_mem {ι : Type*} [Fintype ι]
     (p : ι → unitInterval) (s : Finset ι) :
     (Measure.pi fun i ↦ bernoulliMeasure true false (p i)).real
@@ -84,8 +89,9 @@ theorem measureReal_pi_bernoulliMeasure_existsUnique_mem {ι : Type*} [Fintype �
   · simp [a]
   · exact Finset.prod_congr rfl fun j hj ↦ by simp [a, (mem_erase.mp hj).1]
 
-/-- If all trial probabilities are at most `δ` and those in `s` are at least `q`, the probability
-of a unique success in `s` is at least `|s| * q * (1 - δ) ^ (|ι| - 1)`. -/
+/-- If all trial probabilities are at most {lean}`δ` and those in {lean}`s` are at least {lean}`q`,
+the probability of a unique success in {lean}`s` is at least
+$`|s| \cdot q \cdot (1 - \delta)^{|\iota| - 1}`. -/
 theorem le_measureReal_pi_bernoulliMeasure_existsUnique_mem {ι : Type*} [Fintype ι]
     (p : ι → unitInterval) (s : Finset ι) {q : ℝ} (δ : unitInterval)
     (hq : ∀ i ∈ s, q ≤ (p i : ℝ)) (hδ : ∀ i, (p i : ℝ) ≤ δ) :
@@ -111,9 +117,9 @@ namespace TauCeti
 
 variable {p : ℕ → ℝ} {a n : ℕ}
 
-/-- The probability of exactly one success among independent trials `a, …, n - 1` with success
-probabilities `p a, …, p (n - 1)`: the sum over `k` of `p k` times the product of `1 - p j` over
-the other trials `j`. It is `0` when `n ≤ a`. -/
+/-- The probability of exactly one success among independent trials $`a, \ldots, n - 1` with success
+probabilities $`p a, \ldots, p (n - 1)`: the sum over $`k` of $`p(k)` times the product of
+$`1 - p(j)` over the other trials $`j`. It is $`0` when $`n \le a`. -/
 def oneSuccessProb (p : ℕ → ℝ) (a n : ℕ) : ℝ :=
   ∑ k ∈ Finset.Ico a n, p k * ∏ j ∈ (Finset.Ico a n).erase k, (1 - p j)
 
@@ -133,16 +139,16 @@ theorem oneSuccessProb_of_le (h : n ≤ a) : oneSuccessProb p a n = 0 := by
 theorem oneSuccessProb_self_add_one (p : ℕ → ℝ) (a : ℕ) : oneSuccessProb p a (a + 1) = p a := by
   simp [oneSuccessProb_def]
 
-/-- For success probabilities in `[0, 1]`, the probability of exactly one success is
+/-- For success probabilities in $`[0, 1]`, the probability of exactly one success is
 nonnegative. -/
 theorem oneSuccessProb_nonneg (hp₀ : ∀ j ∈ Finset.Ico a n, 0 ≤ p j)
     (hp₁ : ∀ j ∈ Finset.Ico a n, p j ≤ 1) : 0 ≤ oneSuccessProb p a n :=
   Finset.sum_nonneg fun k hk ↦ mul_nonneg (hp₀ k hk)
     (Finset.prod_nonneg fun j hj ↦ sub_nonneg.2 (hp₁ j (Finset.mem_of_mem_erase hj)))
 
-/-- **The recursion for the probability of exactly one success.** For `a < n`, among trials
-`a, …, n - 1` there is exactly one success when trial `a` fails and exactly one of the later
-trials succeeds, or when trial `a` succeeds and all later trials fail. -/
+/-- *The recursion for the probability of exactly one success.* For $`a < n`, among trials
+$`a, \ldots, n - 1` there is exactly one success when trial {lean}`a` fails and exactly one of the
+later trials succeeds, or when trial {lean}`a` succeeds and all later trials fail. -/
 theorem oneSuccessProb_of_lt (h : a < n) :
     oneSuccessProb p a n =
       (1 - p a) * oneSuccessProb p (a + 1) n + p a * ∏ j ∈ Finset.Ico (a + 1) n, (1 - p j) := by
@@ -163,12 +169,13 @@ theorem oneSuccessProb_of_lt (h : a < n) :
         rw [Finset.prod_insert (by simp)]
         ring
 
-/-- **The odds factorization.** If `p j ≠ 1` for every trial `j` among `a, …, n - 1`, then
-`oneSuccessProb p a n` is the product `∏ (1 - p j)` times the sum of the odds `p j / (1 - p j)`.
-When the trials are independent with success probabilities `p j`, this says that the probability
-of exactly one success is the probability of no success times the sum of the odds.
+/-- *The odds factorization.* If $`p j \ne 1` for every trial $`j` among $`a, \ldots, n - 1`, then
+{lean}`oneSuccessProb p a n` is the product $`\prod (1 - p(j))` times the sum of the odds
+$`p(j) / (1 - p(j))`. When the trials are independent with success probabilities $`p(j)`, this says
+that the probability of exactly one success is the probability of no success times the sum of the
+odds.
 
-See Bruss, *Sum the odds to one and stop*, the proof of Theorem 1. -/
+See Bruss, _Sum the odds to one and stop_, the proof of Theorem 1. -/
 theorem oneSuccessProb_eq_prod_mul_sum_div (hp : ∀ j ∈ Finset.Ico a n, p j ≠ 1) :
     oneSuccessProb p a n =
       (∏ j ∈ Finset.Ico a n, (1 - p j)) * ∑ j ∈ Finset.Ico a n, p j / (1 - p j) := by

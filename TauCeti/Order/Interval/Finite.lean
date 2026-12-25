@@ -13,38 +13,42 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Interval.Set.Infinite
 import TauCeti.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals avoiding a finite set of points
 
 A finite family of points of a nonempty preorder without a maximal element misses a nonempty open
-interval. In a linear order, a set meeting an open interval `(a, b)` in a finite set has no points
-accumulating at `a` from the right: its points above `a` are bounded below by some `c > a`
-(`TauCeti.exists_lt_forall_le_of_finite_inter_Ioo`).
+interval. In a linear order, a set meeting an open interval $`(a, b)` in a finite set has no points
+accumulating at $`a` from the right: its points above $`a` are bounded below by some $`c > a`
+({forward}`TauCeti.exists_lt_forall_le_of_finite_inter_Ioo`).
 
-A finite set of points cuts every closed interval of a linear order into finitely many closed
-pieces whose interiors avoid it. `TauCeti.Icc_induction_of_disjoint_Ioo` proves a two-endpoint
+A finite set of points cuts every closed interval of a linear order into finitely many closed pieces
+whose interiors avoid it. {forward}`TauCeti.Icc_induction_of_disjoint_Ioo` proves a two-endpoint
 property of closed intervals by checking it on such pieces and gluing at shared endpoints.
 
-Between two points `a₀ < a₁` of a finite set `C` in a linear order, the points of `C ∩ [a₀, a₁]`
-can be listed in increasing order `a₀ = d 0 < ⋯ < d (m + 1) = a₁`, with no point of `C` between
-two consecutive ones (`Set.Finite.exists_strictMono_fin_consecutive`). In a densely ordered linear
-order there is also a finite version with exactly one point of `C` in each band: points
-`b 0 < ⋯ < b m` chosen strictly between consecutive points of `C ∩ [a₀, a₁]` avoid `C`, and
-`[a₀, b 0]`, each `[b i, b (i + 1)]` and `[b m, a₁]` contain exactly one point of `C`
-(`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`).
+Between two points $`a_0 < a_1` of a finite set $`C` in a linear order, the points of
+$`C \cap [a_0, a_1]` can be listed in increasing order $`a_0 = d 0 < \cdots < d (m + 1) = a_1`, with
+no point of $`C` between two consecutive ones
+({forward}`Set.Finite.exists_strictMono_fin_consecutive`). In a densely ordered linear order there
+is also a finite version with exactly one point of $`C` in each band: points $`b 0 < \cdots < b m`
+chosen strictly between consecutive points of $`C \cap [a_0, a_1]` avoid $`C`, and $`[a_0, b 0]`,
+each $`[b i, b (i + 1)]` and $`[b m, a_1]` contain exactly one point of $`C`
+({forward}`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`).
 
 In a linearly ordered additive commutative group, sufficiently short closed intervals meet a
 fixed finite set in at most one point. In particular, this holds eventually along any filter
 on which the gaps between the endpoints shrink to zero
-(`Set.Finite.eventually_subsingleton_inter_uIcc`).
+({forward}`Set.Finite.eventually_subsingleton_inter_uIcc`).
 
-If a map `θ` takes no value on a finite set `Q` in a gap `(c, d)`, is at most `c` at the least
-point of `Q` and at least `d` at another, then it crosses the gap between two consecutive points of
-`Q` (`Finset.exists_consecutive_of_notMem_Ioo`).
+If a map $`\theta` takes no value on a finite set $`Q` in a gap $`(c, d)`, is at most $`c` at the
+least point of $`Q` and at least $`d` at another, then it crosses the gap between two consecutive
+points of $`Q` ({forward}`Finset.exists_consecutive_of_notMem_Ioo`).
 
-A nondegenerate closed interval of a densely ordered linear order contains `k` increasing points,
-for every `k` (`Set.exists_strictMono_fin_Icc`).
+A nondegenerate closed interval of a densely ordered linear order contains $`k` increasing points,
+for every $`k` ({forward}`Set.exists_strictMono_fin_Icc`).
 -/
 
 public section
@@ -71,9 +75,9 @@ theorem exists_Ioo_disjoint_range_of_finite {α ι : Type*} [Preorder α] [Nonem
   simp only [Set.mem_iUnion, not_exists] at hn
   exact ⟨f n, f (n + 2), f (n + 1), hn, hf (Nat.lt_succ_self n), hf (Nat.lt_succ_self (n + 1))⟩
 
-/-- If a set `S` in a linear order meets some nonempty open interval `(a, b)` in a finite set,
-then the points of `S` above `a` are bounded below by some `c > a`: take for `c` the least
-element of `(S ∩ (a, b)) ∪ {b}`. -/
+/-- If a set {lean}`S` in a linear order meets some nonempty open interval $`(a, b)` in a finite
+set, then the points of {lean}`S` above {lean}`a` are bounded below by some $`c > a`: take for $`c`
+the least element of {lean}`(S ∩ Ioo a b) ∪ {b}`. -/
 theorem exists_lt_forall_le_of_finite_inter_Ioo {α : Type*} [LinearOrder α] {S : Set α}
     {a b : α} (hab : a < b) (hS : (S ∩ Ioo a b).Finite) :
     ∃ c, a < c ∧ ∀ x ∈ S, a < x → c ≤ x := by
@@ -85,10 +89,11 @@ theorem exists_lt_forall_le_of_finite_inter_Ioo {α : Type*} [LinearOrder α] {S
     · exact hmin x (Or.inr ⟨hx, hax, hxb⟩)
     · exact (hmin b (Or.inl rfl)).trans hbx
 
-/-- **Induction over closed intervals cut by a finite set.** Let `Q c d` be a property of the
-endpoints of closed intervals `[c, d]` contained in `s`. If `Q` holds on every such interval
-whose interior avoids the finite set `p`, and `Q` is preserved by concatenation at a shared
-endpoint inside `s`, then `Q` holds on every closed interval contained in `s`. -/
+/-- *Induction over closed intervals cut by a finite set.* Let {lean}`Q c d` be a property of the
+endpoints of closed intervals $`[c, d]` contained in {lean}`s`. If {lean}`Q` holds on every such
+interval whose interior avoids the finite set {lean}`p`, and {lean}`Q` is preserved by concatenation
+at a shared endpoint inside {lean}`s`, then {lean}`Q` holds on every closed interval contained in
+{lean}`s`. -/
 theorem Icc_induction_of_disjoint_Ioo {α : Type*} [LinearOrder α] {p : Finset α} {s : Set α}
     {Q : α → α → Prop}
     (hbase : ∀ c d : α, c ≤ d → Icc c d ⊆ s → Disjoint (↑p : Set α) (Ioo c d) → Q c d)
@@ -110,10 +115,10 @@ theorem Icc_induction_of_disjoint_Ioo {α : Type*} [LinearOrder α] {p : Finset 
 
 end TauCeti
 
-/-- **Listing the points of a finite set between two of its points.** Let `C` be a finite subset
-of a linear order and let `a₀ < a₁` be two of its points. The points of `C` in `[a₀, a₁]` can
-be listed in increasing order `a₀ = d 0 < d 1 < ⋯ < d (m + 1) = a₁`, and no point of `C` lies
-strictly between two consecutive ones. -/
+/-- *Listing the points of a finite set between two of its points.* Let {lean}`C` be a finite subset
+of a linear order and let $`a_0 < a_1` be two of its points. The points of {lean}`C` in
+$`[a_0, a_1]` can be listed in increasing order $`a_0 = d 0 < d 1 < \cdots < d (m + 1) = a_1`, and
+no point of {lean}`C` lies strictly between two consecutive ones. -/
 theorem Set.Finite.exists_strictMono_fin_consecutive {α : Type*} [LinearOrder α] {C : Set α}
     (hC : C.Finite) {a₀ a₁ : α} (h₀ : a₀ ∈ C) (h₁ : a₁ ∈ C) (h : a₀ < a₁) :
     ∃ m : ℕ, ∃ d : Fin (m + 2) → α, StrictMono d ∧ (∀ j, d j ∈ C) ∧ d 0 = a₀ ∧
@@ -151,11 +156,11 @@ theorem Set.Finite.exists_strictMono_fin_consecutive {α : Type*} [LinearOrder �
     rw [Fin.lt_def, Fin.val_succ] at h₂
     omega
 
-/-- **Finitely many points separating a finite set between two of its points.** Let `C` be a
-finite subset of a densely ordered linear order and let `a₀ < a₁` be two of its points. There are
-strictly increasing points `b 0 < ⋯ < b m` in `(a₀, a₁)`, none of them in `C`, such that `a₀`
-is the only point of `C` in `[a₀, b 0]`, `a₁` is the only point of `C` in `[b m, a₁]`, and each
-`[b i, b (i + 1)]` contains exactly one point of `C`. -/
+/-- *Finitely many points separating a finite set between two of its points.* Let {lean}`C` be a
+finite subset of a densely ordered linear order and let $`a_0 < a_1` be two of its points. There are
+strictly increasing points $`b 0 < \cdots < b m` in $`(a_0, a_1)`, none of them in {lean}`C`, such
+that {lean}`a₀` is the only point of {lean}`C` in $`[a_0, b 0]`, {lean}`a₁` is the only point of
+{lean}`C` in $`[b m, a_1]`, and each $`[b i, b (i + 1)]` contains exactly one point of {lean}`C`. -/
 theorem Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton {α : Type*} [LinearOrder α]
     [DenselyOrdered α] {C : Set α} (hC : C.Finite) {a₀ a₁ : α} (h₀ : a₀ ∈ C) (h₁ : a₁ ∈ C)
     (h : a₀ < a₁) :
@@ -221,18 +226,19 @@ theorem eventually_subsingleton_inter_uIcc {ι : Type*} {l : Filter ι} {a b : �
 
 end Set.Finite
 
-/-- A nondegenerate closed interval `[a, b]` of a densely ordered linear order contains `k`
-increasing points, for every `k`. -/
+/-- A nondegenerate closed interval $`[a, b]` of a densely ordered linear order contains {lean}`k`
+increasing points, for every {lean}`k`. -/
 theorem Set.exists_strictMono_fin_Icc {α : Type*} [LinearOrder α] [DenselyOrdered α] {a b : α}
     (hab : a < b) (k : ℕ) : ∃ x : Fin k → Icc a b, StrictMono x := by
   have := (Icc_infinite hab).to_subtype
   obtain ⟨s, hs⟩ := _root_.Infinite.exists_subset_card_eq (Icc a b) k
   exact ⟨s.orderEmbOfFin hs, (s.orderEmbOfFin hs).strictMono⟩
 
-/-- **Consecutive points of a finite set across a gap.** Let `a` be the least point of a finite set
-`Q`, and let `θ` take no value on `Q` in `(c, d)`, with `θ a ≤ c < d ≤ θ b` for some `b ∈ Q`. Then
-there are two points `q < q'` of `Q`, with no point of `Q` between them, such that `θ q ≤ c` and
-`d ≤ θ q'`. -/
+/-- *Consecutive points of a finite set across a gap.* Let {lean}`a` be the least point of a finite
+set {lean}`Q`, and let {lean}`θ` take no value on {lean}`Q` in $`(c, d)`, with
+$`\theta a \le c < d \le \theta b` for some $`b \in Q`. Then there are two points $`q < q'` of
+{lean}`Q`, with no point of {lean}`Q` between them, such that $`\theta q \le c` and
+$`d \le \theta q'`. -/
 theorem Finset.exists_consecutive_of_notMem_Ioo {α β : Type*} [LinearOrder α] [LinearOrder β]
     {Q : Finset α} {θ : α → β} {a b : α} {c d : β} (haQ : a ∈ Q) (hbQ : b ∈ Q)
     (ha : ∀ x ∈ Q, a ≤ x) (hcd : c < d) (hc : θ a ≤ c) (hd : d ≤ θ b)

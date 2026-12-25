@@ -13,32 +13,40 @@ public import TauCeti.Probability.Distributions.Gaussian.Location
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 import TauCeti.InformationTheory.KullbackLeibler.Gaussian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian reverse models and noise prediction
 
-Given the initial state `x₀` and a noisy state `x`, the noise `noiseOf β t (x₀, x)` can be
-recovered exactly when the cumulative signal level is below one. The reverse model only
-sees `x`. Its kernel `epsModelKernel` uses a prediction of the noise in place of the actual
-noise in the posterior mean, and takes the resulting mean as the parameter of
-`TauCeti.gaussianLocationKernel`.
+Given the initial state $`x_0` and a noisy state $`x`, the noise
+{forward_lean (ns := TauCeti.Probability)}`noiseOf β t (x₀, x)` can be recovered exactly when the
+cumulative signal level is below one. The reverse model only sees $`x`. Its kernel
+{forward (full := TauCeti.Probability.epsModelKernel)}`epsModelKernel` uses a prediction of the
+noise in place of the actual noise in the posterior mean, and takes the resulting mean as the
+parameter of {name}`TauCeti.gaussianLocationKernel`.
 
-* `klDiv_postKernel_gaussian` splits the divergence from the posterior to the reverse model
-  into a variance term and a weighted squared prediction error.
-* `klDiv_posterior_gaussian_integral` gives the same split for the posterior-conditioned
-  term of the variational objective, averaged over the initial and noisy states.
-* `posteriorLoss_minimizer` characterizes equality in the lower bound for the prediction
-  error. The optimal prediction is the score of the noisy marginal times the negative
-  noise scale, up to null sets for that marginal.
+* {forward (full := TauCeti.Probability.klDiv_postKernel_gaussian)}`klDiv_postKernel_gaussian`
+  splits the divergence from the posterior to the reverse model into a variance term and a weighted
+  squared prediction error.
+* {forward (full := TauCeti.Probability.klDiv_posterior_gaussian_integral)}`klDiv_posterior_gaussian_integral`
+  gives the same split for the posterior-conditioned term of the variational objective, averaged
+  over the initial and noisy states.
+* {forward (full := TauCeti.Probability.posteriorLoss_minimizer)}`posteriorLoss_minimizer`
+  characterizes equality in the lower bound for the prediction error. The optimal prediction is the
+  score of the noisy marginal times the negative noise scale, up to null sets for that marginal.
 
-The divergence calculation combines `postMean_eq_noise` with
-`TauCeti.klDiv_multivariateGaussian_smul_one` and `TauCeti.klDiv_compProd_right`.
-The recovered noise is standard Gaussian and independent of the initial state, so
-`noisePrediction_minimizer` applies without any moment condition on the data distribution.
+The divergence calculation combines
+{name (full := TauCeti.Probability.postMean_eq_noise)}`postMean_eq_noise` with
+{name}`TauCeti.klDiv_multivariateGaussian_smul_one` and {name}`TauCeti.klDiv_compProd_right`. The
+recovered noise is standard Gaussian and independent of the initial state, so
+{name (full := TauCeti.Probability.noisePrediction_minimizer)}`noisePrediction_minimizer` applies
+without any moment condition on the data distribution.
 
 ## References
 
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equations (8) and (10)–(12).
 -/
 
@@ -56,9 +64,9 @@ variable [Fintype ι] {μ₀ : Measure (EuclideanSpace ℝ ι)}
 
 /-! ### Gaussian reverse transitions -/
 
-/-- The Gaussian reverse transition with predicted noise `εhat x` and variance `σ ^ 2`.
-For measurable predictors its mean is the noise-prediction form of the posterior mean
-with the true noise replaced by `εhat x`. -/
+/-- The Gaussian reverse transition with predicted noise $`\hat{\varepsilon}(x)`
+and variance $`\sigma^2`. For measurable predictors its mean is the noise-prediction form of the
+posterior mean with the true noise replaced by $`\hat{\varepsilon}(x)`. -/
 def epsModelKernel (β : ℕ → ℝ) (t : ℕ) (σ : ℝ) (εhat : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) :
     Kernel (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι) :=
   gaussianLocationKernel _ σ ∘ₖ Kernel.id.map
@@ -83,7 +91,7 @@ theorem isMarkovKernel_epsModelKernel (β : ℕ → ℝ) (t : ℕ) (σ : ℝ) (h
 
 variable [DecidableEq ι]
 
-/-- At each noisy state the model is an isotropic Gaussian with variance `σ ^ 2`. -/
+/-- At each noisy state the model is an isotropic Gaussian with variance $`\sigma^2`. -/
 @[simp]
 theorem epsModelKernel_apply (β : ℕ → ℝ) (t : ℕ) (σ : ℝ) (hε : Measurable εhat)
     (x : EuclideanSpace ℝ ι) :
@@ -94,10 +102,10 @@ theorem epsModelKernel_apply (β : ℕ → ℝ) (t : ℕ) (σ : ℝ) (hε : Meas
     gaussianLocationKernel_eq_multivariateGaussian]
   fun_prop
 
-/-- **Pointwise Gaussian closed form.** For positive posterior and model variances the
+/-- *Pointwise Gaussian closed form.* For positive posterior and model variances the
 divergence splits into a variance mismatch and the squared noise-prediction error weighted
-by `β t ^ 2 / (2 * σ ^ 2 * (1 - β t) * (1 - alphaBar β t))`. For a schedule in `(0, 1)`
-these hypotheses on the step hold at every `t ≥ 2`. -/
+by {lean}`β t ^ 2 / (2 * σ ^ 2 * (1 - β t) * (1 - alphaBar β t))`. For a schedule in $`(0, 1)`
+these hypotheses on the step hold at every $`t \ge 2`. -/
 theorem klDiv_postKernel_gaussian (hβ : β t < 1) (ha : alphaBar β t < 1)
     (hp : 0 < postVar β t) (hσ : σ ≠ 0) (hε : Measurable εhat)
     (x₀ ε : EuclideanSpace ℝ ι) :
@@ -119,7 +127,7 @@ theorem klDiv_postKernel_gaussian (hβ : β t < 1) (ha : alphaBar β t < 1)
 
 variable [IsProbabilityMeasure μ₀]
 
-/-- **Integrated Gaussian closed form.** The divergence of the posterior-conditioned joint
+/-- *Integrated Gaussian closed form.* The divergence of the posterior-conditioned joint
 law from the corresponding model law is a constant plus a weighted mean squared error.
 The predictor must be square integrable at the noisy state, but the initial state need
 not have a second moment. -/
@@ -177,7 +185,7 @@ theorem memLp_smul_noisyScore_snd (β : ℕ → ℝ) (t : ℕ) :
     exact hρ.const_smul _
   · simp [Real.sqrt_eq_zero_of_nonpos (sub_nonpos.2 (le_of_not_gt ha))]
 
-/-- **The optimal noise predictor is the rescaled score.** Whenever the cumulative signal
+/-- *The optimal noise predictor is the rescaled score.* Whenever the cumulative signal
 level is below one, the error of predicting the recovered noise from the noisy state is
 least at the negative noise scale times the score. Equality holds exactly for predictors
 agreeing with it almost everywhere for the forward marginal. This includes the first step,

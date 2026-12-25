@@ -9,27 +9,31 @@ public import Mathlib.Order.SuccPred.Basic
 public import Mathlib.Data.Int.Basic
 import Mathlib.Order.Interval.Set.ProjIcc
 import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete intermediate values
 
 A sequence in a linearly ordered successor order that increases by at most one successor at
 each step attains every value between its initial and final values. Downward jumps and repeated
-values are allowed (`Nat.exists_mem_Icc_eq_of_le_succ`). For integer-valued functions on
-integer intervals, `TauCeti.exists_eq_of_le_add_one` gives the version for downward steps.
+values are allowed ({forward}`Nat.exists_mem_Icc_eq_of_le_succ`). For integer-valued functions on
+integer intervals, {forward}`TauCeti.exists_eq_of_le_add_one` gives the version for downward steps.
 
 This separates finite level crossing from the limit argument in
-`TauCeti.map_atTop_eq_of_le_add_one`: a sequence tending to infinity with eventually bounded
-upward steps takes every sufficiently large natural value.
+{name (scope := "TauCeti.Order.Filter.AtTopBot")}`TauCeti.map_atTop_eq_of_le_add_one`: a sequence
+tending to infinity with eventually bounded upward steps takes every sufficiently large natural
+value.
 -/
 
 public section
 
 namespace Nat
 
-/-- **Discrete intermediate value theorem.** If a sequence increases by at most one successor
-at each step between `a` and `b`, then it attains every value between `f a` and `f b` at an index
-in `[a, b]`. No restriction is imposed on downward jumps. -/
+/-- *Discrete intermediate value theorem.* If a sequence increases by at most one successor at each
+step between {lean}`a` and {lean}`b`, then it attains every value between {lean}`f a` and
+{lean}`f b` at an index in $`[a, b]`. No restriction is imposed on downward jumps. -/
 theorem exists_mem_Icc_eq_of_le_succ {α : Type*} [LinearOrder α] [SuccOrder α]
     {f : ℕ → α} {a b : ℕ} {y : α} (hab : a ≤ b)
     (hstep : ∀ i, a ≤ i → i < b → f (i + 1) ≤ Order.succ (f i))
@@ -49,8 +53,8 @@ end Nat
 
 namespace TauCeti
 
-/-- An integer-valued function on a nonempty integer interval takes the value `k` if it
-starts at or above `k`, ends at or below `k`, and drops by at most one per step. -/
+/-- An integer-valued function on a nonempty integer interval takes the value {lean}`k` if it
+starts at or above {lean}`k`, ends at or below {lean}`k`, and drops by at most one per step. -/
 theorem exists_eq_of_le_add_one {l u k : ℤ} (hlu : l ≤ u) (f : Set.Icc l u → ℤ)
     (hl : k ≤ f ⟨l, le_rfl, hlu⟩) (hu : f ⟨u, hlu, le_rfl⟩ ≤ k)
     (hstep : ∀ i j : Set.Icc l u, (j : ℤ) = i + 1 → f i ≤ f j + 1) :

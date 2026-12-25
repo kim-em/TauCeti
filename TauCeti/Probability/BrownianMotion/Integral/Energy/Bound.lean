@@ -16,31 +16,33 @@ import TauCeti.Probability.Finance.SimpleStrategy.Energy
 import TauCeti.Probability.Martingale.MaximalInequality.Basic
 import TauCeti.Probability.Moments.Chebyshev
 
+set_option doc.verso true
+
 /-!
 # Probability bounds from elementary Brownian energy
 
-The probability that a predictable Brownian increment sum exceeds `ε` is at most
-`δ / ε²` plus the probability that its pathwise square energy exceeds `δ`.
+The probability that a predictable Brownian increment sum exceeds $`\varepsilon` is at most
+$`\delta / \varepsilon^2` plus the probability that its pathwise square energy exceeds $`\delta`.
 Unlike the usual isometry bound, this estimate needs no small expected energy.
 It is the estimate used to identify limits of elementary stochastic integrals when
 integrands converge in probability in square energy.
 
-The proof discards an interval as soon as including it would exceed the energy budget.
-That decision is known at its left endpoint. The retained energy is bounded by `δ`,
-and the sum is unchanged whenever the original total energy is at most `δ`.
-At an observation time `t`, the same estimate controls the elementary integral of a simple
-holding by its lower square energy on `(0,t]`, which may be infinite; consequently convergence
-to zero in probability of these energies forces the integrals at `t` to converge to zero in
-probability. The terminal estimate only needs filtered pre-Brownian laws. With almost surely
-continuous paths, the same bound controls the supremum over all observation times, and convergence
-to zero in probability of the energies implies uniform convergence to zero in outer probability
-of the elementary integral processes. The process-level estimate reuses `Finance.simpleGains`
-and the continuous-time Doob inequality applied to squared cutoff gains. No integral
-completion or usual-filtration assumption is needed.
+The proof discards an interval as soon as including it would exceed the energy budget. That decision
+is known at its left endpoint. The retained energy is bounded by $`\delta`, and the sum is unchanged
+whenever the original total energy is at most $`\delta`. At an observation time $`t`, the same
+estimate controls the elementary integral of a simple holding by its lower square energy on
+$`(0,t]`, which may be infinite; consequently convergence to zero in probability of these energies
+forces the integrals at $`t` to converge to zero in probability. The terminal estimate only needs
+filtered pre-Brownian laws. With almost surely continuous paths, the same bound controls the
+supremum over all observation times, and convergence to zero in probability of the energies implies
+uniform convergence to zero in outer probability of the elementary integral processes. The
+process-level estimate reuses {name (full := TauCeti.Finance.simpleGains)}`Finance.simpleGains` and
+the continuous-time Doob inequality applied to squared cutoff gains. No integral completion or
+usual-filtration assumption is needed.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -121,7 +123,7 @@ theorem integrable_elementaryEnergy (ha₂ : ∀ i < n, MemLp (a i) 2 P) :
     Integrable (elementaryEnergy τ a n) P := by
   exact integrable_finsetSum _ fun i hi ↦ ((ha₂ i (mem_range.mp hi)).integrable_sq).mul_const _
 
-/-- Heights in `L^{2p}` give finite-grid energy in `L^p`, without any ordering
+/-- Heights in $`L^{2p}` give finite-grid energy in $`L^p`, without any ordering
 assumption on the dates. -/
 theorem memLp_elementaryEnergy {p : ℝ≥0∞} (ha : ∀ i < n, MemLp (a i) (2 * p) P) :
     MemLp (elementaryEnergy τ a n) p P := by
@@ -148,7 +150,7 @@ theorem IsFilteredPreBrownianReal.integral_sq_sum_mul_sub_eq_integral_elementary
   simp only [elementaryEnergy_def, integral_finsetSum _
     (fun i hi ↦ ((ha₂ i (mem_range.mp hi)).integrable_sq).mul_const _), integral_mul_const]
 
-/-- The energy including interval `j` is already known at its left endpoint `τ j`.
+/-- The energy including interval {lean}`j` is already known at its left endpoint {lean}`τ j`.
 This permits energy truncation without anticipation. -/
 theorem stronglyMeasurable_elementaryEnergy (hτ : MonotoneOn τ (Iic n))
     (ha : ∀ i < n, StronglyMeasurable[ℱ (τ i)] (a i)) {j : ℕ} (hj : j < n) :
@@ -275,9 +277,9 @@ private theorem measure_abs_sum_mul_sub_energyCutoff_ge_le
   exact hcheb.trans
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hsecond (sq_nonneg ε)))
 
-/-- **The elementary energy-to-probability estimate.** For heights known at the left
+/-- *The elementary energy-to-probability estimate.* For heights known at the left
 endpoints, large Brownian gains require either large energy or a fluctuation with probability
-at most `δ / ε²`. No moment hypothesis on the original heights is imposed. -/
+at most $`\delta / \varepsilon^2`. No moment hypothesis on the original heights is imposed. -/
 theorem IsFilteredPreBrownianReal.measure_abs_sum_mul_sub_ge_le
     (hW : IsFilteredPreBrownianReal ℱ W P) (hτ : MonotoneOn τ (Iic n))
     (ha : ∀ i < n, StronglyMeasurable[ℱ (τ i)] (a i))
@@ -324,8 +326,8 @@ theorem IsFilteredPreBrownianReal.tendstoInMeasure_sum_mul_sub_of_energy
     (fun δ hδ ↦ tendsto_measure_lt_of_tendstoInMeasure henergy hδ) fun δ hδ k ↦
       hW.measure_abs_sum_mul_sub_ge_le (hgrid k) (hheight k) hε hδ.le
 
-/-- Clipping a grid at `t` and discarding the intervals starting after `t` turns the
-elementary energy into the lower square energy of the holding on `(0,t]`. -/
+/-- Clipping a grid at {lean}`t` and discarding the intervals starting after {lean}`t` turns the
+elementary energy into the lower square energy of the holding on $`(0,t]`. -/
 private theorem ofReal_elementaryEnergy_min_ite (hτ : MonotoneOn τ (Iic n)) (t : ℝ≥0)
     (ω : Ω) :
     ENNReal.ofReal (elementaryEnergy (fun i ↦ min (τ i) t)
@@ -348,10 +350,11 @@ private theorem ofReal_elementaryEnergy_min_ite (hτ : MonotoneOn τ (Iic n)) (t
       hτ (mem_Iic.mpr (mem_range.mp hi).le) (mem_Iic.mpr (mem_range.mp hi)) (Nat.le_succ i)
     simp [hit, min_eq_right hti, min_eq_right (hti.trans hle)]
 
-/-- **The energy estimate at an observation time.** The elementary Brownian integral of a
-simple holding at time `t` reaches `ε` only when the lower square energy of the holding on
-`(0,t]` exceeds `δ`, or on an event of probability at most `δ / ε²`. Heights need only be
-known at the left endpoints of their intervals, and the grid may extend beyond `t`. -/
+/-- *The energy estimate at an observation time.* The elementary Brownian integral of a simple
+holding at time {lean}`t` reaches {lean}`ε` only when the lower square energy of the holding on
+$`(0,t]` exceeds {lean}`δ`, or on an event of probability at most $`\delta / \varepsilon^2`. Heights
+need only be known at the left endpoints of their intervals, and the grid may extend beyond
+{lean}`t`. -/
 theorem IsFilteredPreBrownianReal.measure_abs_simpleGains_ge_le
     (hW : IsFilteredPreBrownianReal ℱ W P) (hτ : MonotoneOn τ (Iic n))
     (ha : ∀ i < n, StronglyMeasurable[ℱ (τ i)] (a i)) (t : ℝ≥0)
@@ -383,9 +386,9 @@ theorem IsFilteredPreBrownianReal.measure_abs_simpleGains_ge_le
       rw [← ofReal_elementaryEnergy_min_ite hτ t ω]
       exact (ENNReal.ofReal_lt_ofReal_iff (hδ.trans_lt hω)).2 hω)
 
-/-- Simple holdings whose lower square energies on `(0,t]` converge to zero in probability
-have elementary Brownian integrals at time `t` converging to zero in probability. Infinite
-energies are allowed, grids and their sizes may vary, and grids may extend beyond `t`. -/
+/-- Simple holdings whose lower square energies on $`(0,t]` converge to zero in probability
+have elementary Brownian integrals at time {lean}`t` converging to zero in probability. Infinite
+energies are allowed, grids and their sizes may vary, and grids may extend beyond {lean}`t`. -/
 theorem IsFilteredPreBrownianReal.tendstoInMeasure_simpleGains_of_energy
     (hW : IsFilteredPreBrownianReal ℱ W P) {ι : Type*} {l : Filter ι}
     {N : ι → ℕ} {grid : ι → ℕ → ℝ≥0} {height : ι → ℕ → Ω → ℝ}
@@ -475,9 +478,9 @@ private theorem measure_exists_abs_simpleGains_energyCutoff_gt_le
   exact (ENNReal.le_div_iff_mul_le (.inl (by positivity)) (.inl (by finiteness))).2
     (by simpa only [mul_comm] using hmul)
 
-/-- **Uniform elementary energy estimate.** Large gains at any observation time require
-large total energy, or a fluctuation of outer probability at most `δ / ε²`. Neither moments
-of the original heights nor completeness or right continuity of the filtration are required. -/
+/-- *Uniform elementary energy estimate.* Large gains at any observation time require large total
+energy, or a fluctuation of outer probability at most $`\delta / \varepsilon^2`. Neither moments of
+the original heights nor completeness or right continuity of the filtration are required. -/
 theorem IsFilteredPreBrownianReal.measure_exists_abs_simpleGains_gt_le
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω))

@@ -12,21 +12,27 @@ import TauCeti.MeasureTheory.Measure.TotalVariation.Coupling
 import TauCeti.MeasureTheory.Measure.TotalVariation.Map
 import TauCeti.Probability.Distributions.Poisson.SmallRate
 import TauCeti.Probability.Distributions.Poisson.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Le Cam's inequality
 
-The Bernoulli law on `{0, 1}` has more mass at `1` than the Poisson law of the same positive
-mean. This excess accounts for all the disagreement in `bernoulliPoissonCoupling`, so the
-coupling is optimal. Taking independent copies with possibly different success probabilities
-and summing the coordinates gives Le Cam's bound for the Poisson-binomial law.
+The Bernoulli law on $`\{0, 1\}` has more mass at $`1` than the Poisson law of the same positive
+mean. This excess accounts for all the disagreement in
+{forward_lean (ns := TauCeti.Probability)}`bernoulliPoissonCoupling`, so the coupling is optimal.
+Taking independent copies with possibly different success probabilities and summing the coordinates
+gives Le Cam's bound for the Poisson-binomial law.
 
-We use the normalization in which the total variation distance between probability measures
-is at most two. The sum laws are `map_sum_pi_bernoulliMeasure` and `map_sum_pi_poissonMeasure`.
+We use the normalization in which the total variation distance between probability measures is at
+most two. The sum laws are
+{name (full := TauCeti.Probability.map_sum_pi_bernoulliMeasure)}`map_sum_pi_bernoulliMeasure` and
+{name (full := TauCeti.Probability.map_sum_pi_poissonMeasure)}`map_sum_pi_poissonMeasure`.
 
 ## References
 
-* L. Le Cam, *An approximation theorem for the Poisson binomial distribution*,
+* L. Le Cam, _An approximation theorem for the Poisson binomial distribution_,
   Pacific Journal of Mathematics 10 (1960), 1181–1197, Theorem 1, p. 1183.
 -/
 
@@ -39,7 +45,7 @@ namespace TauCeti.Probability
 
 /-- The exact total variation distance between a Bernoulli law on the natural numbers and
 the Poisson law with the same mean. It is twice the probability of disagreement under
-`bernoulliPoissonCoupling`. -/
+{name}`bernoulliPoissonCoupling`. -/
 @[simp] theorem tvDist_bernoulliMeasure_poissonMeasure (p : I) :
     tvDist (bernoulliMeasure (1 : ℕ) 0 p) (poissonMeasure (unitInterval.toNNReal p)) =
       2 * ((p : ℝ) * (1 - Real.exp (-(p : ℝ)))) := by
@@ -50,7 +56,7 @@ the Poisson law with the same mean. It is twice the probability of disagreement 
   rw [← bernoulliPoissonCoupling_real_setOf_ne]
   exact le_antisymm hc.tvDist_le_two_mul_measureReal_ne (by linarith [(le_abs_self _).trans h])
 
-/-- **Le Cam's inequality**. The total variation distance between the law of the sum of
+/-- *Le Cam's inequality*. The total variation distance between the law of the sum of
 independent Bernoulli trials and the Poisson law of the same mean is at most twice the sum
 of the squared success probabilities. This includes empty families and zero rates. -/
 theorem tvDist_poissonBinomialMeasure_le_two_mul_sum_sq {ι : Type*} [Fintype ι] (p : ι → I) :

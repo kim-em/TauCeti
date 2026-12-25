@@ -12,6 +12,8 @@ import TauCeti.Probability.BrownianMotion.Martingale
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Square compensation for elementary Brownian integrals
 
@@ -26,7 +28,7 @@ conditions on the filtration. Empty grids and repeated dates are allowed.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.2, Proposition 3.2.10.
 -/
 
@@ -40,9 +42,9 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {ξ : Ω → ℝ} {s v : ℝ≥0}
 
-/-- A position known at `s` and integrable, held until `v`, gives a true Brownian
+/-- A position known at {lean}`s` and integrable, held until {lean}`v`, gives a true Brownian
 martingale. Independence supplies product integrability without boundedness or an
-`L²` assumption on the position. -/
+$`L^2` assumption on the position. -/
 theorem martingale_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P) (hsv : s ≤ v)
     (hξ : StronglyMeasurable[ℱ s] ξ) (hξi : Integrable ξ P) :
     Martingale (fun t ω ↦ ξ ω * (W (min v t) ω - W (min s t) ω)) ℱ P := by
@@ -60,7 +62,7 @@ theorem martingale_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P) (hsv : s
       ext ω
       simp [min_eq_right hts, min_eq_right (hts.trans hsv)]
 
-/-- The square of a Brownian position held on `(s,v]`, compensated by its elapsed
+/-- The square of a Brownian position held on $`(s,v]`, compensated by its elapsed
 square energy, is a true martingale. Only the second moment of the position is needed. -/
 theorem martingale_sq_mul_sub_min_sub (hW : IsFilteredPreBrownianReal ℱ W P) (hsv : s ≤ v)
     (hξ : StronglyMeasurable[ℱ s] ξ) (hξ₂ : MemLp ξ 2 P) :
@@ -108,7 +110,7 @@ theorem martingale_sq_mul_sub_min_sub (hW : IsFilteredPreBrownianReal ℱ W P) (
   simp only [Pi.mul_apply, Pi.pow_apply]
   ring
 
-/-- **Elementary Brownian square decomposition.** Squared elementary gains minus the
+/-- *Elementary Brownian square decomposition.* Squared elementary gains minus the
 sum of squared heights times elapsed interval lengths form a true martingale. The
 compensator is random pathwise energy, not its expectation. The process is defined
 at all observation times, including times inside trading intervals. -/

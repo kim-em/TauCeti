@@ -10,6 +10,8 @@ public import TauCeti.Probability.BrownianMotion.Integral.Integrable
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Expected square energy of geometric Brownian motion
 
@@ -29,7 +31,7 @@ estimate or a new stochastic-integral construction.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.2 and §5.6.
 -/
 

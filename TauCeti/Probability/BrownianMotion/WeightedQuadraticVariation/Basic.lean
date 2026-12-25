@@ -10,17 +10,18 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.BrownianMotion.Martingale
 import TauCeti.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Centered weighted Brownian quadratic sums
 
-For deterministic dates `tᵢ` and square-integrable heights `Hᵢ` measurable at `tᵢ`,
+For deterministic dates $`t_i` and square-integrable heights $`H_i` measurable at $`t_i`,
 this file proves the exact identity
 
-`E[(∑ᵢ Hᵢ ((B(tᵢ₊₁) - B(tᵢ))² - (tᵢ₊₁ - tᵢ)))²]
-  = 2 ∑ᵢ E[Hᵢ²] (tᵢ₊₁ - tᵢ)²`.
+$`\mathbb{E}\left[\left(\sum_i H_i \left((B(t_{i+1}) - B(t_i))^2 - (t_{i+1} - t_i)\right)\right)^2\right] = 2 \sum_i \mathbb{E}[H_i^2] (t_{i+1} - t_i)^2`.
 
 The summands are orthogonal, not generally independent: the later height may depend on
-all earlier increments. Specializing to `Hᵢ = B(tᵢ)` gives the centered quadratic error
+all earlier increments. Specializing to $`H_i = B(t_i)` gives the centered quadratic error
 in the partition proof of the cubic Itô formula. A mesh bound then gives mean-square
 convergence to zero. Empty grids and repeated dates are allowed. Only the filtered
 pre-Brownian laws are used for general heights; the Brownian-height specialization needs
@@ -28,7 +29,7 @@ only pre-Brownian laws. Path continuity and usual filtration conditions are unne
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -143,7 +144,7 @@ theorem memLp_sum_eval_mul_sq_sub_sub (hB : IsPreBrownianReal B P)
       (hB.memLp_sq_sub_sub (p := 4) (by norm_num))
 
 /-- For heights equal to the Brownian left endpoint, the second moment of the centered
-quadratic error is `2 ∑ᵢ tᵢ (tᵢ₊₁ - tᵢ)²`, without a prescribed filtration. -/
+quadratic error is $`2 \sum_i t_i (t_{i+1} - t_i)^2`, without a prescribed filtration. -/
 theorem integral_sq_sum_eval_mul_sq_sub_sub (hB : IsPreBrownianReal B P)
     {t : ℕ → ℝ≥0} {n : ℕ} (ht : MonotoneOn t (Set.Iic n)) :
     (∫ ω, (∑ i ∈ range n, B (t i) ω *

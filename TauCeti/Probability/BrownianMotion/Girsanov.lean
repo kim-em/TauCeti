@@ -8,37 +8,42 @@ module
 public import TauCeti.Probability.BrownianMotion.Tilted
 import Mathlib.Probability.Independence.Integration
 import TauCeti.Probability.Independence.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Girsanov's theorem for a constant drift
 
-Let `W` be a Brownian motion relative to a filtration `ℱ` under `P`, let `θ : ℝ` and `T : ℝ≥0`,
-and let `Q = P.tilted (θ * W T ·)`, the probability measure with density
-`exp (θ W_T - θ² T / 2)` with respect to `P`. Then the process
-`W^Q_t = W_t - θ min(t, T)`
-is a Brownian motion relative to the same filtration `ℱ`, now under `Q`. On the horizon `[0, T]`
-it is `W_t - θ t`; with `θ = -κ` for a market price of risk `κ` it is `W_t + κ t`. After time `T`
-the density introduces no further drift: an increment of `W` starting at or after `T` keeps its
-law `N(0, t - s)` and its independence from the past under `Q`.
+Let $`W` be a Brownian motion relative to a filtration $`\mathcal{F}` under $`P`, let
+$`\theta : \mathbb{R}` and $`T : \mathbb{R}\ge0`, and let
+$`Q = \operatorname{tilted}(P, \omega \mapsto \theta W_T(\omega))`, the probability measure with
+density $`\exp(\theta(W_T) - \theta^2(T) / 2)` with respect to $`P`. Then the process
+$`W^Q_t = W_t - \theta \min(t, T)` is a Brownian motion relative to the same filtration
+$`\mathcal{F}`, now under $`Q`. On the horizon $`[0, T]` it is $`W_t - \theta t`; with
+$`\theta = -\kappa` for a market price of risk $`\kappa` it is $`W_t + \kappa t`. After time $`T`
+the density introduces no further drift: an increment of $`W` starting at or after $`T` keeps its
+law $`N(0, t - s)` and its independence from the past under $`Q`.
 
-As `Q` is absolutely continuous with respect to `P`, almost surely continuous paths of `W` give
-almost surely continuous paths of `W^Q`, which is then a Brownian motion under `Q` in the sense of
-`ProbabilityTheory.IsBrownianReal`.
+As $`Q` is absolutely continuous with respect to $`P`, almost surely continuous paths of $`W` give
+almost surely continuous paths of $`W^Q`, which is then a Brownian motion under $`Q` in the sense of
+{name}`ProbabilityTheory.IsBrownianReal`.
 
 ## Main declarations
 
-* `TauCeti.Probability.IsFilteredPreBrownianReal.hasLaw_sub_tilted_mul_eval_of_horizon_le` and
-  `TauCeti.Probability.IsFilteredPreBrownianReal.indep_sub_tilted_mul_eval_of_horizon_le`:
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.hasLaw_sub_tilted_mul_eval_of_horizon_le`
+  and
+  {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.indep_sub_tilted_mul_eval_of_horizon_le`:
   increments starting at or after the tilting horizon.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.sub_mul_min_tilted_mul_eval`: **Girsanov's
-  theorem** for a constant drift.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.isBrownianReal_sub_mul_min_tilted_mul_eval`:
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.sub_mul_min_tilted_mul_eval`: *Girsanov's
+  theorem* for a constant drift.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.isBrownianReal_sub_mul_min_tilted_mul_eval`:
   the same statement for a Brownian motion with continuous paths.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §3.5.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §3.5.
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.
 -/
 
@@ -52,9 +57,9 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ}
 
-/-- Once the tilting horizon `T` has passed, the density of the tilted measure is known: an event
-known at time `s ≥ T` and an event of the increment `W t - W s` factor, the latter with its
-original Gaussian probability. -/
+/-- Once the tilting horizon {lean}`T` has passed, the density of the tilted measure is known: an
+event known at time $`s \ge T` and an event of the increment {lean}`W t - W s` factor, the latter
+with its original Gaussian probability. -/
 theorem tilted_mul_eval_inter_preimage_of_horizon_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (θ : ℝ) {s t T : ℝ≥0} (hTs : T ≤ s) (hst : s ≤ t) {A : Set Ω} (hA : MeasurableSet[ℱ s] A)
     {B : Set ℝ} (hB : MeasurableSet B) :
@@ -92,8 +97,8 @@ theorem tilted_mul_eval_inter_preimage_of_horizon_le (hW : IsFilteredPreBrownian
           gaussianReal 0 (t - s) B := by
         rw [← hlaw.map_eq, Measure.map_apply hD hB]
 
-/-- An increment of `W` starting at or after the tilting horizon keeps its centered Gaussian law
-under the tilted measure. -/
+/-- An increment of {lean}`W` starting at or after the tilting horizon keeps its centered Gaussian
+law under the tilted measure. -/
 theorem hasLaw_sub_tilted_mul_eval_of_horizon_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (θ : ℝ) {s t T : ℝ≥0} (hTs : T ≤ s) (hst : s ≤ t) :
     HasLaw (W t - W s) (gaussianReal 0 (t - s)) (P.tilted (fun ω ↦ θ * W T ω)) := by
@@ -105,8 +110,8 @@ theorem hasLaw_sub_tilted_mul_eval_of_horizon_le (hW : IsFilteredPreBrownianReal
   simpa using
     hW.tilted_mul_eval_inter_preimage_of_horizon_le θ hTs hst (A := univ) MeasurableSet.univ hB
 
-/-- An increment of `W` starting at or after the tilting horizon remains independent of the past
-under the tilted measure. -/
+/-- An increment of {lean}`W` starting at or after the tilting horizon remains independent of the
+past under the tilted measure. -/
 theorem indep_sub_tilted_mul_eval_of_horizon_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (θ : ℝ) {s t T : ℝ≥0} (hTs : T ≤ s) (hst : s ≤ t) :
     Indep (.comap (W t - W s) inferInstance) (ℱ s) (P.tilted (fun ω ↦ θ * W T ω)) := by
@@ -117,9 +122,10 @@ theorem indep_sub_tilted_mul_eval_of_horizon_le (hW : IsFilteredPreBrownianReal 
     ← (hW.hasLaw_sub_tilted_mul_eval_of_horizon_le θ hTs hst).map_eq,
     Measure.map_apply (hW.adapted.measurable.sub hW.adapted.measurable) hBmeas, mul_comm]
 
-/-- **Girsanov's theorem** for a constant drift. If `W` is a Brownian motion relative to `ℱ`
-under `P`, then `t ↦ W t - θ min(t, T)` is a Brownian motion relative to `ℱ` under the measure
-`P.tilted (θ * W T ·)`, whose density with respect to `P` is `exp (θ W_T - θ² T / 2)`. -/
+/-- *Girsanov's theorem* for a constant drift. If {lean}`W` is a Brownian motion relative to
+{lean}`ℱ` under {lean}`P`, then $`t \mapsto W t - \theta \min(t, T)` is a Brownian motion relative
+to {lean}`ℱ` under the measure {lean}`P.tilted (θ * W T ·)`, whose density with respect to {lean}`P`
+is $`\exp(\theta(W_T) - \theta^2(T) / 2)`. -/
 theorem sub_mul_min_tilted_mul_eval (hW : IsFilteredPreBrownianReal ℱ W P) (θ : ℝ) (T : ℝ≥0) :
     IsFilteredPreBrownianReal ℱ (fun t ω ↦ W t ω - θ * (min t T : ℝ≥0))
       (P.tilted (fun ω ↦ θ * W T ω)) := by
@@ -172,9 +178,9 @@ theorem sub_mul_min_tilted_mul_eval (hW : IsFilteredPreBrownianReal ℱ W P) (θ
   filter_upwards [(tilted_absolutelyContinuous _ _).ae_le hW.eval_zero_ae_eq_zero] with ω hω
   simp [X, hω]
 
-/-- **Girsanov's theorem** for a constant drift, with continuous paths. If moreover `W` has almost
-surely continuous paths, then `t ↦ W t - θ min(t, T)` is a Brownian motion under the measure
-`P.tilted (θ * W T ·)`. -/
+/-- *Girsanov's theorem* for a constant drift, with continuous paths. If moreover {lean}`W` has
+almost surely continuous paths, then $`t \mapsto W t - \theta \min(t, T)` is a Brownian motion under
+the measure {lean}`P.tilted (θ * W T ·)`. -/
 theorem isBrownianReal_sub_mul_min_tilted_mul_eval (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (W · ω)) (θ : ℝ) (T : ℝ≥0) :
     IsBrownianReal (fun t ω ↦ W t ω - θ * (min t T : ℝ≥0)) (P.tilted (fun ω ↦ θ * W T ω)) where

@@ -11,21 +11,26 @@ public import Mathlib.Order.Filter.AtTopBot.Defs
 import Mathlib.Order.Filter.AtTopBot.Tendsto
 import Mathlib.Order.SuccPred.Int
 import Mathlib.Order.SuccPred.IntervalSucc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-indexed sequences with spaced terms
 
-A sequence `s : ℤ → α` in an ordered additive group whose consecutive terms are at least `δ > 0`
-apart is strictly increasing, and, when `α` is Archimedean, tends to `±∞` at `±∞`. The intervals
-`[f (s n), f (s n + δ))` are pairwise disjoint for every monotone `f`.
+A sequence $`s : \mathbb{Z} \to \alpha` in an ordered additive group whose consecutive terms are at
+least $`\delta > 0` apart is strictly increasing, and, when $`\alpha` is Archimedean, tends to
+$`\pm\infty` at $`\pm\infty`. The intervals $`[f (s n), f (s n + \delta))` are pairwise disjoint for
+every monotone $`f`.
 
 ## Main results
 
-* `TauCeti.strictMono_of_add_le_succ`, `TauCeti.tendsto_atTop_of_add_le_succ`,
-  `TauCeti.tendsto_atBot_of_add_le_succ`: a sequence with `s n + δ ≤ s (n + 1)`, `δ > 0`, is
-  strictly increasing and unbounded in both directions.
-* `TauCeti.pairwise_disjoint_Ico_comp_of_add_le_succ`: for such a sequence with `δ ≥ 0` and
-  monotone `f`, the intervals `[f (s n), f (s n + δ))` are pairwise disjoint.
+* {forward}`TauCeti.strictMono_of_add_le_succ`, {forward}`TauCeti.tendsto_atTop_of_add_le_succ`,
+  {forward}`TauCeti.tendsto_atBot_of_add_le_succ`: a sequence with $`s n + \delta \le s (n + 1)`,
+  $`\delta > 0`, is strictly increasing and unbounded in both directions.
+* {forward}`TauCeti.pairwise_disjoint_Ico_comp_of_add_le_succ`: for such a sequence with
+  $`\delta \ge 0` and monotone $`f`, the intervals $`[f (s n), f (s n + \delta))` are pairwise
+  disjoint.
 -/
 
 public section
@@ -36,13 +41,13 @@ namespace TauCeti
 
 variable {α : Type*} [AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α] {s : ℤ → α} {δ : α}
 
-/-- A sequence whose consecutive terms are at least `δ > 0` apart is strictly increasing. -/
+/-- A sequence whose consecutive terms are at least $`\delta > 0` apart is strictly increasing. -/
 theorem strictMono_of_add_le_succ (hδ : 0 < δ) (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) :
     StrictMono s :=
   strictMono_int_of_lt_succ fun n ↦ (lt_add_of_pos_right _ hδ).trans_le (hs n)
 
-/-- A sequence whose consecutive terms are at least `δ` apart grows at least linearly:
-`s n + N • δ ≤ s (n + N)`. -/
+/-- A sequence whose consecutive terms are at least {lean}`δ` apart grows at least linearly:
+{lean}`s n + N • δ ≤ s (n + N)`. -/
 theorem add_nsmul_le_of_add_le_succ (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) (n : ℤ) (N : ℕ) :
     s n + N • δ ≤ s (n + N) := by
   induction N with
@@ -51,8 +56,8 @@ theorem add_nsmul_le_of_add_le_succ (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) (
     rw [succ_nsmul, ← add_assoc, Nat.cast_succ, ← add_assoc]
     exact (add_le_add_left ih δ).trans (hs (n + N))
 
-/-- A sequence in an Archimedean group whose consecutive terms are at least `δ > 0` apart tends
-to `∞` at `∞`. -/
+/-- A sequence in an Archimedean group whose consecutive terms are at least $`\delta > 0` apart
+tends to $`\infty` at $`\infty`. -/
 theorem tendsto_atTop_of_add_le_succ [Archimedean α] (hδ : 0 < δ)
     (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) : Tendsto s atTop atTop := by
   refine tendsto_atTop_atTop_of_monotone (strictMono_of_add_le_succ hδ hs).monotone fun b ↦ ?_
@@ -63,8 +68,8 @@ theorem tendsto_atTop_of_add_le_succ [Archimedean α] (hδ : 0 < δ)
   rw [sub_le_iff_le_add'] at hN
   exact hN.trans h
 
-/-- A sequence in an Archimedean group whose consecutive terms are at least `δ > 0` apart tends
-to `-∞` at `-∞`. -/
+/-- A sequence in an Archimedean group whose consecutive terms are at least $`\delta > 0` apart
+tends to $`-\infty` at $`-\infty`. -/
 theorem tendsto_atBot_of_add_le_succ [Archimedean α] (hδ : 0 < δ)
     (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) : Tendsto s atBot atBot := by
   refine tendsto_atBot_atBot_of_monotone (strictMono_of_add_le_succ hδ hs).monotone fun b ↦ ?_
@@ -75,8 +80,8 @@ theorem tendsto_atBot_of_add_le_succ [Archimedean α] (hδ : 0 < δ)
   rw [sub_le_comm] at hN
   exact (le_sub_iff_add_le.2 h).trans hN
 
-/-- If consecutive terms of `s` are at least `δ ≥ 0` apart and `f` is monotone, the intervals
-`[f (s n), f (s n + δ))` are pairwise disjoint. -/
+/-- If consecutive terms of {lean}`s` are at least $`\delta \ge 0` apart and {lean}`f` is monotone,
+the intervals $`[f (s n), f (s n + \delta))` are pairwise disjoint. -/
 theorem pairwise_disjoint_Ico_comp_of_add_le_succ {β : Type*} [Preorder β] {f : α → β}
     (hf : Monotone f) (hδ : 0 ≤ δ) (hs : ∀ n : ℤ, s n + δ ≤ s (n + 1)) :
     Pairwise (Function.onFun Disjoint fun n ↦ Ico (f (s n)) (f (s n + δ))) := by

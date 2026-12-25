@@ -12,41 +12,47 @@ public import TauCeti.Probability.Process.TimeMeasure
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import TauCeti.Order.Interval.Set.LinearOrder
 import TauCeti.Probability.Finance.SimpleStrategy.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected and pathwise square-energy domains
 
-`TauCeti.BrownianIntegrable` is the predictable, locally-in-time expected-square-energy
-integrand domain. `TauCeti.LocallyBrownianIntegrable` instead requires finite square energy
+{forward}`TauCeti.BrownianIntegrable` is the predictable, locally-in-time expected-square-energy
+integrand domain. {forward}`TauCeti.LocallyBrownianIntegrable` instead requires finite square energy
 pathwise, on every finite horizon outside one common null set. These are domains for Brownian
 stochastic integration, not assertions that a stochastic integral has already been constructed.
 
-For s-finite `P`, the expected-energy domain embeds into the pathwise-energy domain by Tonelli
-and a countable cofinal family of horizons, and integrating elapsed square energy over an event
-known at `s` reduces to the predictable-measure set integral over `(s,t] × A`
-(`TauCeti.BrownianIntegrable.setIntegral_sq_timeMeasure_sub`). Both are closed under addition,
-scaling and restriction to predictable sets. The expected-energy domain is also closed under
-multiplication by predictable processes that are essentially bounded on each finite horizon.
-Product-almost-everywhere replacement by predictable processes preserves the expected-energy
-domain, and, for s-finite `P`, the pathwise-energy domain. A finite initial-measurable random
-variable, held constant in time, belongs to the pathwise domain without any moment assumption,
-while on any finite deterministic grid, left-measurable `L²` heights belong to `BrownianIntegrable`
-for s-finite `P` (`TauCeti.BrownianIntegrable.simpleHolding`), and bounded left-measurable heights
-belong to `BrownianIntegrable` for finite `P` (`TauCeti.BrownianIntegrable.simpleHolding_of_bdd`).
-The pathwise domain transfers to an absolutely continuous measure and is unchanged under
-an equivalent measure on the same filtration. This does not assert preservation of expected
-square energy or that the original driver remains Brownian.
+For s-finite $`P`, the expected-energy domain embeds into the pathwise-energy domain by Tonelli and
+a countable cofinal family of horizons, and integrating elapsed square energy over an event known at
+$`s` reduces to the predictable-measure set integral over $`(s,t] \times A`
+({forward}`TauCeti.BrownianIntegrable.setIntegral_sq_timeMeasure_sub`). Both are closed under
+addition, scaling and restriction to predictable sets. The expected-energy domain is also closed
+under multiplication by predictable processes that are essentially bounded on each finite horizon.
+Product-almost-everywhere replacement by predictable processes preserves the expected-energy domain,
+and, for s-finite $`P`, the pathwise-energy domain. A finite initial-measurable random variable,
+held constant in time, belongs to the pathwise domain without any moment assumption, while on any
+finite deterministic grid, left-measurable $`L^2` heights belong to
+{forward (full := TauCeti.BrownianIntegrable)}`BrownianIntegrable` for s-finite $`P`
+({forward}`TauCeti.BrownianIntegrable.simpleHolding`), and bounded left-measurable heights belong to
+{forward (full := TauCeti.BrownianIntegrable)}`BrownianIntegrable` for finite $`P`
+({forward}`TauCeti.BrownianIntegrable.simpleHolding_of_bdd`). The pathwise domain transfers to an
+absolutely continuous measure and is unchanged under an equivalent measure on the same filtration.
+This does not assert preservation of expected square energy or that the original driver remains
+Brownian.
 
-Time measure on `(0,T]` is written as the pullback of restricted real Lebesgue measure under
-`ℝ≥0 → ℝ`. By the native measurable-embedding restriction identity this is also the restriction
-of the pullback Lebesgue measure to `(0,T]`, that is `TauCeti.Probability.timeMeasure T`
-(`TauCeti.BrownianIntegrable.memLp_timeMeasure`). Pathwise membership uses native `MemLp`, so
-square energy means a finite nonnegative lower integral, never the default value of a divergent
-Bochner integral.
+Time measure on $`(0,T]` is written as the pullback of restricted real Lebesgue measure under
+$`\mathbb{R}\ge0 \to \mathbb{R}`. By the native measurable-embedding restriction identity this is
+also the restriction of the pullback Lebesgue measure to $`(0,T]`, that is
+{forward_lean}`TauCeti.Probability.timeMeasure T`
+({forward}`TauCeti.BrownianIntegrable.memLp_timeMeasure`). Pathwise membership uses native
+{name}`MeasureTheory.MemLp`, so square energy means a finite nonnegative lower integral, never the
+default value of a divergent Bochner integral.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §§3.2 and 3.5.
 -/
 
@@ -118,14 +124,14 @@ theorem locallyBrownianIntegrable_iff_nat : LocallyBrownianIntegrable ℱ P H �
     exact (hω n).mono_measure hmeasure
 
 /-- The finite expected square energy of a Brownian-integrable integrand, for Lebesgue time
-`TauCeti.Probability.timeMeasure T` on `(0,T]` times `P`. -/
+{lean}`TauCeti.Probability.timeMeasure T` on $`(0,T]` times {lean}`P`. -/
 theorem BrownianIntegrable.memLp_timeMeasure (h : BrownianIntegrable ℱ P H) (T : ℝ≥0) :
     MemLp (Function.uncurry H) 2 ((Probability.timeMeasure T).prod P) := by
   simpa only [← NNReal.coe_zero, Measure.comap_coe_nnreal_restrict_Ioc,
     Probability.timeMeasure_def] using h.memLp T
 
 /-- Almost every path of a locally Brownian-integrable integrand is square integrable for
-`TauCeti.Probability.timeMeasure T` on every finite horizon. -/
+{forward_lean}`TauCeti.Probability.timeMeasure T` on every finite horizon. -/
 theorem LocallyBrownianIntegrable.ae_memLp_timeMeasure
     (h : LocallyBrownianIntegrable ℱ P H) :
     ∀ᵐ ω ∂P, ∀ T : ℝ≥0, MemLp (fun t ↦ H t ω) 2 (Probability.timeMeasure T) := by
@@ -142,15 +148,15 @@ theorem BrownianIntegrable.locallyBrownianIntegrable [SFinite P]
   exact ((h.memLp n).comp_measurePreserving
     (Measure.measurePreserving_swap (μ := P) (ν := _))).ae_memLp_prod_right
 
-/-- `BrownianIntegrable` expressed as `L²` membership for the trimmed predictable measure
-`ℱ.predictableMeasure P T`. -/
+/-- {name}`BrownianIntegrable` expressed as $`L^2` membership for the trimmed predictable measure
+{lean}`ℱ.predictableMeasure P T`. -/
 theorem BrownianIntegrable.memLp_predictableMeasure (h : BrownianIntegrable ℱ P H) (T : ℝ≥0) :
     MemLp (Function.uncurry H) 2 (ℱ.predictableMeasure P T) :=
   (ℱ.memLp_predictableMeasure_iff P h.isStronglyPredictable T 2).mpr (h.memLp_timeMeasure T)
 
-/-- For a Brownian-integrable integrand, integrating the elapsed square energy over `(s, t]`
-and an `ℱ s`-measurable event `A` equals the predictable-measure set integral over `Ioc s t ×ˢ A`
-at any horizon `T ≥ t`. -/
+/-- For a Brownian-integrable integrand, integrating the elapsed square energy over $`(s, t]` and an
+{lean}`ℱ s`-measurable event {lean}`A` equals the predictable-measure set integral over
+{lean}`Ioc s t ×ˢ A` at any horizon $`T \ge t`. -/
 theorem BrownianIntegrable.setIntegral_sq_timeMeasure_sub [SFinite P]
     (hH : BrownianIntegrable ℱ P H) {s t T : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T)
     {A : Set Ω} (hA : MeasurableSet[ℱ s] A) :
@@ -243,7 +249,7 @@ theorem BrownianIntegrable.indicator (hH : BrownianIntegrable ℱ P H)
   refine ⟨hH.isStronglyPredictable.indicator hA, fun T ↦ ?_⟩
   exact (hH.memLp T).indicator (ℱ.predictable_le_prod A hA).nullMeasurableSet
 
-/-- Restricting an integrand to `(s, ∞)` preserves finite expected square energy. -/
+/-- Restricting an integrand to $`(s, \infty)` preserves finite expected square energy. -/
 theorem BrownianIntegrable.indicator_Ioi (hH : BrownianIntegrable ℱ P H) (s : ℝ≥0) :
     BrownianIntegrable ℱ P (fun u ω ↦ (Ioi s).indicator (H · ω) u) := by
   have heq : (fun u ω ↦ (Ioi s).indicator (H · ω) u) =
@@ -283,7 +289,7 @@ theorem LocallyBrownianIntegrable.congr (h : LocallyBrownianIntegrable ℱ P H)
   filter_upwards [h.ae_memLp, heq] with ω hω heqω
   exact fun T ↦ (hω T).ae_eq (heqω T)
 
-/-- For s-finite `P`, product-a.e. replacement preserves the pathwise-energy domain,
+/-- For s-finite {lean}`P`, product-a.e. replacement preserves the pathwise-energy domain,
 provided the new representative is predictable. -/
 theorem LocallyBrownianIntegrable.congr_prod [SFinite P] (h : LocallyBrownianIntegrable ℱ P H)
     (hK : IsStronglyPredictable ℱ K)
@@ -311,12 +317,13 @@ theorem locallyBrownianIntegrable_const_iff {ξ : Ω → ℝ} :
       fun t ↦ hξ.mono (ℱ.mono (bot_le : 0 ≤ t))
     exact ha.isStronglyPredictable_of_continuous (fun _ ↦ continuous_const)
 
-/-- A time-constant random variable belongs to the expected-energy domain exactly when it
-is initial-measurable and square integrable. Compared with `locallyBrownianIntegrable_const_iff`,
-this adds the moment condition `MemLp ξ 2 P`.
+/-- A time-constant random variable belongs to the expected-energy domain exactly when it is
+initial-measurable and square integrable. Compared with {name}`locallyBrownianIntegrable_const_iff`,
+this adds the moment condition {lean}`MemLp ξ 2 P`.
 
-Not a `simp` lemma: on the right-hand side, `simp` tries `MeasureTheory.MemLp.of_discrete`, whose
-`DiscreteMeasurableSpace Ω` instance search times out for a general `Ω`. -/
+Not a {tactic}`simp` lemma: on the right-hand side, {tactic}`simp` tries
+{name}`MeasureTheory.MemLp.of_discrete`, whose {lean}`DiscreteMeasurableSpace Ω` instance search
+times out for a general {lean}`Ω`. -/
 theorem brownianIntegrable_const_iff [SFinite P] {ξ : Ω → ℝ} :
     BrownianIntegrable ℱ P (fun _ ω ↦ ξ ω) ↔
       StronglyMeasurable[ℱ 0] ξ ∧ MemLp ξ 2 P := by
@@ -341,7 +348,7 @@ theorem brownianIntegrable_const_iff [SFinite P] {ξ : Ω → ℝ} :
     exact ⟨((locallyBrownianIntegrable_const_iff (P := P)).2 hξ).isStronglyPredictable,
       fun _ ↦ hξ₂.comp_snd _⟩
 
-/-- An indicator on `(s, u]` with an `ℱ s`-measurable, square-integrable height belongs to
+/-- An indicator on $`(s, u]` with an {lean}`ℱ s`-measurable, square-integrable height belongs to
 the expected-energy domain. -/
 theorem brownianIntegrable_indicator_Ioc [SFinite P] {s u : ℝ≥0} {ξ : Ω → ℝ}
     (hξ : StronglyMeasurable[ℱ s] ξ) (hξ₂ : MemLp ξ 2 P) :
@@ -365,9 +372,9 @@ theorem brownianIntegrable_fst [IsFiniteMeasure P] {h : ℝ≥0 → ℝ}
     rw [← NNReal.coe_zero, Measure.comap_coe_nnreal_restrict_Ioc, ← Probability.timeMeasure_def]
     simpa only [Function.uncurry_def] using (hLp T).comp_fst P
 
-/-- Left-measurable `L²` heights on any finite deterministic grid produce an integrand in the
-expected-square-energy domain `BrownianIntegrable ℱ P`, for any `SFinite` measure `P` and with no
-monotonicity assumption on the grid. -/
+/-- Left-measurable $`L^2` heights on any finite deterministic grid produce an integrand in the
+expected-square-energy domain {lean}`BrownianIntegrable ℱ P`, for any {name}`SFinite` measure
+{lean}`P` and with no monotonicity assumption on the grid. -/
 theorem BrownianIntegrable.simpleHolding [SFinite P] {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j))
     (ha₂ : ∀ j < n, MemLp (a j) 2 P) :
@@ -379,7 +386,7 @@ theorem BrownianIntegrable.simpleHolding [SFinite P] {n : ℕ} {τ : ℕ → ℝ
       (Finance.memLp_simpleHolding_predictableMeasure ha ha₂ T)
 
 /-- Bounded left-measurable heights on any finite deterministic grid produce an integrand in
-`BrownianIntegrable ℱ P` on a finite measure space `P`. -/
+{lean}`BrownianIntegrable ℱ P` on a finite measure space {lean}`P`. -/
 theorem BrownianIntegrable.simpleHolding_of_bdd [IsFiniteMeasure P]
     {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j))

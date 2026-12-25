@@ -8,46 +8,51 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty.Witness
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
 public import TauCeti.Probability.Distributions.PoissonBinomial.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witness laws of extension requests in binomial random graphs
 
-Fix an extension request `(s, t)` of disjoint finite vertex sets. A vertex `x` outside `s ∪ t`
-witnesses it in `G(V, p)` when the pairs `s(x, u)` with `u ∈ s` are edges and the pairs `s(x, w)`
-with `w ∈ t` are not. These sets of pairs are disjoint for distinct candidates `x`, so:
+Fix an extension request $`(s, t)` of disjoint finite vertex sets. A vertex $`x` outside $`s \cup t`
+witnesses it in $`G(V, p)` when the pairs $`s(x, u)` with $`u \in s` are edges and the pairs
+$`s(x, w)` with $`w \in t` are not. These sets of pairs are disjoint for distinct candidates $`x`,
+so:
 
-* the witness indicators `x ↦ G.IsExtensionWitness s t x` are mutually independent;
-* each vertex outside `s ∪ t` is a witness with probability `q = p ^ #s * (1 - p) ^ #t`,
-  `SimpleGraph.witnessProbability p #s #t`;
-* the number of witnesses in a candidate set `c` disjoint from `s ∪ t` has the binomial law with
-  parameters `#c` and `q`; in particular no vertex of `c` is a witness with probability
-  `(1 - q) ^ #c`.
+* the witness indicators $`x \mapsto \operatorname{IsExtensionWitness}(G, s, t, x)` are mutually
+  independent;
+* each vertex outside $`s \cup t` is a witness with probability $`q = p^{\#s} \cdot (1 - p)^{\#t}`,
+  {name}`SimpleGraph.witnessProbability` of $`p`, $`\#s` and $`\#t`;
+* the number of witnesses in a candidate set $`c` disjoint from $`s \cup t` has the binomial law
+  with parameters $`\#c` and $`q`; in particular no vertex of $`c` is a witness with probability
+  $`(1 - q)^{\#c}`.
 
 Only the disjointness of the pairs tested for distinct candidates is used, not any independence
 between overlapping requests. These are the exact laws behind the classical estimate of the
-probability that `G(n, p)` fails an extension axiom (Spencer, *The Strange Logic of Random
+probability that $`G(n, p)` fails an extension axiom (Spencer, *The Strange Logic of Random
 Graphs*).
 
 ## Main definitions
 
-* `SimpleGraph.witnessProbability p r s`: the probability `p ^ r * (1 - p) ^ s` as a point of the
-  unit interval.
+* {forward_lean}`SimpleGraph.witnessProbability p r s`: the probability $`p^r \cdot (1 - p)^s` as a
+  point of the unit interval.
 
 ## Main results
 
-* `SimpleGraph.iIndepFun_isExtensionWitness_binomialRandom`: the witness indicators are
+* {forward}`SimpleGraph.iIndepFun_isExtensionWitness_binomialRandom`: the witness indicators are
   independent.
-* `SimpleGraph.binomialRandom_real_setOf_isExtensionWitness`: a vertex outside the request is a
-  witness with probability `p ^ #s * (1 - p) ^ #t`.
-* `SimpleGraph.hasLaw_witnessCount`: the witness count has the binomial law.
-* `SimpleGraph.binomialRandom_real_setOf_witnessCount_eq`: its exact masses.
-* `SimpleGraph.binomialRandom_real_setOf_forall_not_isExtensionWitness`: no candidate is a
-  witness with probability `(1 - q) ^ #c`.
-* `SimpleGraph.integral_witnessCount`: the expected number of witnesses is `q * #c`.
+* {forward}`SimpleGraph.binomialRandom_real_setOf_isExtensionWitness`: a vertex outside the request
+  is a witness with probability $`p^{\#s} \cdot (1 - p)^{\#t}`.
+* {forward}`SimpleGraph.hasLaw_witnessCount`: the witness count has the binomial law.
+* {forward}`SimpleGraph.binomialRandom_real_setOf_witnessCount_eq`: its exact masses.
+* {forward}`SimpleGraph.binomialRandom_real_setOf_forall_not_isExtensionWitness`: no candidate is a
+  witness with probability $`(1 - q)^{\#c}`.
+* {forward}`SimpleGraph.integral_witnessCount`: the expected number of witnesses is $`q \cdot \#c`.
 
 ## References
 
-* Joel Spencer, *The Strange Logic of Random Graphs*, Springer, 2001.
+* Joel Spencer, _The Strange Logic of Random Graphs_, Springer, 2001.
 -/
 
 public section
@@ -59,8 +64,8 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- The probability `p ^ r * (1 - p) ^ s`, as a point of the unit interval, that a vertex outside
-a request with `r` positive and `s` negative vertices witnesses it in `G(V, p)`. -/
+/-- The probability $`p^r \cdot (1 - p)^s`, as a point of the unit interval, that a vertex outside
+a request with {lean}`r` positive and {lean}`s` negative vertices witnesses it in $`G(V, p)`. -/
 def witnessProbability (p : I) (r s : ℕ) : I :=
   p ^ r * σ p ^ s
 
@@ -74,8 +79,8 @@ theorem coe_witnessProbability (p : I) (r s : ℕ) :
     (witnessProbability p r s : ℝ) = p ^ r * (1 - p) ^ s := by
   simp [witnessProbability_def, coe_symm_eq]
 
-/-- The pairs read by the witness indicator of `x` for the request `(s, t)`: the pairs joining `x`
-to `s ∪ t`, or none when `x` itself lies in `s ∪ t`. -/
+/-- The pairs read by the witness indicator of {lean}`x` for the request $`(s, t)`: the pairs
+joining {lean}`x` to $`s \cup t`, or none when {lean}`x` itself lies in $`s \cup t`. -/
 private def witnessPairs (s t : Finset V) (x : V) : Set (Sym2 V) :=
   {e | x ∉ s ∧ x ∉ t ∧ ∃ u, (u ∈ s ∨ u ∈ t) ∧ s(x, u) = e}
 
@@ -90,8 +95,8 @@ private theorem pairwise_disjoint_witnessPairs (s t : Finset V) :
   · rw [h] at hv
     exact hv.elim hxs hxt
 
-/-- The witness indicator of `x` is measurable for the σ-algebra generated by the edge indicators
-of the pairs it reads. -/
+/-- The witness indicator of {lean}`x` is measurable for the σ-algebra generated by the edge
+indicators of the pairs it reads. -/
 private theorem measurable_isExtensionWitness_blockSigma (s t : Finset V) (x : V) :
     Measurable[blockSigma (fun (e : Sym2 V) (G : SimpleGraph V) => e ∈ G.edgeSet)
       (witnessPairs s t x)] fun G : SimpleGraph V => G.IsExtensionWitness s t x := by
@@ -119,7 +124,7 @@ private theorem measurable_isExtensionWitness_blockSigma (s t : Finset V) (x : V
     · simpa using @Measurable.forall _ t m _ (fun (w : t) G => ¬ G.Adj x w)
         fun w => @Measurable.not _ m _ (hmem w (.inr w.property))
 
-/-- The event that `x` witnesses the request `(s, t)` is measurable. -/
+/-- The event that {lean}`x` witnesses the request $`(s, t)` is measurable. -/
 @[measurability]
 theorem measurableSet_setOf_isExtensionWitness (s t : Finset V) (x : V) :
     MeasurableSet {G : SimpleGraph V | G.IsExtensionWitness s t x} :=
@@ -128,7 +133,7 @@ theorem measurableSet_setOf_isExtensionWitness (s t : Finset V) (x : V) :
 
 variable [Countable V] (p : I)
 
-/-- **Independent witnesses.** In `G(V, p)` the witness indicators of the vertices for a fixed
+/-- *Independent witnesses.* In $`G(V, p)` the witness indicators of the vertices for a fixed
 request are mutually independent: distinct candidates outside the request read disjoint sets of
 pairs, and a candidate inside it is never a witness. -/
 theorem iIndepFun_isExtensionWitness_binomialRandom (s t : Finset V) :
@@ -140,8 +145,8 @@ theorem iIndepFun_isExtensionWitness_binomialRandom (s t : Finset V) :
 
 variable {p}
 
-/-- **Witness probability.** In `G(V, p)` a vertex outside the disjoint request `(s, t)` witnesses
-it with probability `p ^ #s * (1 - p) ^ #t`. -/
+/-- *Witness probability.* In $`G(V, p)` a vertex outside the disjoint request $`(s, t)` witnesses
+it with probability {forward_lean}`p ^ #s * (1 - p) ^ #t`. -/
 theorem binomialRandom_setOf_isExtensionWitness {s t : Finset V} (hst : Disjoint s t) {x : V}
     (hxs : x ∉ s) (hxt : x ∉ t) :
     G(V, p) {G | G.IsExtensionWitness s t x} =
@@ -163,16 +168,17 @@ theorem binomialRandom_setOf_isExtensionWitness {s t : Finset V} (hst : Disjoint
   rw [hevent, binomialRandom_setOf_subset_and_disjoint_edgeSet p (hoff s hxs) (hoff t hxt) hdisj,
     Finset.card_image_of_injective _ hinj, Finset.card_image_of_injective _ hinj]
 
-/-- **Witness probability.** In `G(V, p)` a vertex outside the disjoint request `(s, t)` witnesses
-it with probability `witnessProbability p #s #t = p ^ #s * (1 - p) ^ #t`. -/
+/-- *Witness probability.* In $`G(V, p)` a vertex outside the disjoint request $`(s, t)` witnesses
+it with probability $`\operatorname{witnessProbability}(p, \#s, \#t) = p^{\#s} \cdot (1 - p)^{\#t}`.
+-/
 theorem binomialRandom_real_setOf_isExtensionWitness {s t : Finset V} (hst : Disjoint s t)
     {x : V} (hxs : x ∉ s) (hxt : x ∉ t) :
     G(V, p).real {G | G.IsExtensionWitness s t x} = witnessProbability p #s #t := by
   simp [measureReal_def, binomialRandom_setOf_isExtensionWitness hst hxs hxt, coe_symm_eq]
 
-/-- **Binomial witness count.** For a candidate set `c` disjoint from the disjoint request sets `s`
-and `t`, the number of witnesses in `c` in `G(V, p)` has the binomial law with `#c` trials and
-success probability `witnessProbability p #s #t`. -/
+/-- *Binomial witness count.* For a candidate set {lean}`c` disjoint from the disjoint request sets
+{lean}`s` and {lean}`t`, the number of witnesses in {lean}`c` in $`G(V, p)` has the binomial law
+with {lean}`#c` trials and success probability {lean}`witnessProbability p #s #t`. -/
 theorem hasLaw_witnessCount {s t c : Finset V} (hst : Disjoint s t) (hcs : Disjoint c s)
     (hct : Disjoint c t) :
     HasLaw (fun G : SimpleGraph V => G.witnessCount s t c)
@@ -194,9 +200,10 @@ theorem hasLaw_witnessCount {s t c : Finset V} (hst : Disjoint s t) (hcs : Disjo
   simp only [witnessCount_eq_card_filter, Finset.card_filter]
   exact (Finset.sum_coe_sort c _).symm
 
-/-- **Witness count masses.** For a candidate set `c` disjoint from the disjoint request sets `s`
-and `t`, `G(V, p)` has exactly `j` witnesses in `c` with probability
-`C(#c, j) * q ^ j * (1 - q) ^ (#c - j)`, where `q = witnessProbability p #s #t`. -/
+/-- *Witness count masses.* For a candidate set {lean}`c` disjoint from the disjoint request sets
+{lean}`s` and {lean}`t`, $`G(V, p)` has exactly {lean}`j` witnesses in {lean}`c` with probability
+$`C(\#c, j) \cdot q^{j} \cdot (1 - q)^{\#c - j}`, where
+{forward_lean}`q = witnessProbability p #s #t`. -/
 theorem binomialRandom_real_setOf_witnessCount_eq {s t c : Finset V} (hst : Disjoint s t)
     (hcs : Disjoint c s) (hct : Disjoint c t) (j : ℕ) :
     G(V, p).real {G | G.witnessCount s t c = j} =
@@ -206,9 +213,9 @@ theorem binomialRandom_real_setOf_witnessCount_eq {s t c : Finset V} (hst : Disj
     (Set.ofPred_eq_eq_singleton ▸ measurableSet_singleton j), Set.ofPred_eq_eq_singleton,
     binomial_real_singleton]
 
-/-- **No witness.** For a candidate set `c` disjoint from the disjoint request sets `s` and `t`, no
-vertex of `c` witnesses the request in `G(V, p)` with probability `(1 - q) ^ #c`, where
-`q = witnessProbability p #s #t`. -/
+/-- *No witness.* For a candidate set {lean}`c` disjoint from the disjoint request sets {lean}`s`
+and {lean}`t`, no vertex of {lean}`c` witnesses the request in $`G(V, p)` with probability
+{forward_lean}`(1 - q) ^ #c`, where {forward_lean}`q = witnessProbability p #s #t`. -/
 theorem binomialRandom_real_setOf_forall_not_isExtensionWitness {s t c : Finset V}
     (hst : Disjoint s t) (hcs : Disjoint c s) (hct : Disjoint c t) :
     G(V, p).real {G | ∀ x ∈ c, ¬ G.IsExtensionWitness s t x} =
@@ -216,9 +223,9 @@ theorem binomialRandom_real_setOf_forall_not_isExtensionWitness {s t c : Finset 
   simp_rw [← witnessCount_eq_zero_iff]
   simp [binomialRandom_real_setOf_witnessCount_eq hst hcs hct 0]
 
-/-- **Expected witness count.** For a candidate set `c` disjoint from the disjoint request sets `s`
-and `t`, the expected number of witnesses in `c` in `G(V, p)` is `q * #c`, where
-`q = witnessProbability p #s #t`. -/
+/-- *Expected witness count.* For a candidate set {lean}`c` disjoint from the disjoint request sets
+{lean}`s` and {lean}`t`, the expected number of witnesses in {lean}`c` in $`G(V, p)` is
+{forward_lean}`q * #c`, where {forward_lean}`q = witnessProbability p #s #t`. -/
 theorem integral_witnessCount {s t c : Finset V} (hst : Disjoint s t) (hcs : Disjoint c s)
     (hct : Disjoint c t) :
     ∫ G, (G.witnessCount s t c : ℝ) ∂G(V, p) = witnessProbability p #s #t * #c := by

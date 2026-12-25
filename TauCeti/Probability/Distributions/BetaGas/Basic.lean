@@ -16,35 +16,38 @@ import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.OrderStatistic.Joint
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite beta gas
 
-For a potential `V : ℝ → ℝ`, the weight is
-`exp (-(β n / 2) ∑ V(xᵢ)) ∏_{i<j} |xᵢ - xⱼ|^β`. The Gaussian beta gas is the specialization
-`V x = x² / 2`, giving the convention `exp (-(β n / 4) ∑ xᵢ²) ∏_{i<j} |xᵢ - xⱼ|^β`.
+For a potential $`V : \mathbb{R} \to \mathbb{R}`, the weight is
+$`\exp\left(-\frac{\beta n}{2} \sum_i V(x_i)\right) \prod_{i<j} |x_i - x_j|^\beta`. The Gaussian
+beta gas is the specialization $`V x = x^2 / 2`, giving the convention
+$`\exp\left(-\frac{\beta n}{4} \sum_i x_i^2\right) \prod_{i<j} |x_i - x_j|^\beta`.
 
-The partition function is the integral of the weight over `Fin n → ℝ`; the real density divides
-the weight by this integral, and the measure is volume with this density. If the weight is not
-integrable, the Bochner integral is zero, so both the density and measure are zero.
-At collisions, Lean's real-power convention gives zero for every `β ≠ 0`, including negative `β`;
-it does not represent an infinite singularity there.
-For one particle the gas is the law on `ℝ` with density proportional to `exp (-(β / 2) V)`.
-For `β = 0` and `n ≠ 0` the weight is the constant `1`, so the partition function and the measure
-are zero.
-The measure is invariant under permutations of the particles, which are almost everywhere
-distinct, so it has `n!` times the mass of the strictly decreasing chamber and `n!` times its
-restriction there gives every permutation-invariant statistic the same law
-(`TauCeti.Probability.betaGasMeasure_univ_eq_factorial_mul_setOf_strictAnti`,
-`TauCeti.Probability.map_smul_restrict_setOf_strictAnti_betaGasMeasure`).
-The factor `β n / 2` corresponds to the `1 / √n` eigenvalue scaling for invariant ensembles
-and to the `n²` speed of empirical-measure large deviations.
+The partition function is the integral of the weight over {forward_lean}`Fin n → ℝ`; the real
+density divides the weight by this integral, and the measure is volume with this density. If the
+weight is not integrable, the Bochner integral is zero, so both the density and measure are zero. At
+collisions, Lean's real-power convention gives zero for every $`\beta \ne 0`, including negative
+$`\beta`; it does not represent an infinite singularity there. For one particle the gas is the law
+on $`\mathbb{R}` with density proportional to $`\exp (-(\beta / 2) V)`. For $`\beta = 0` and
+$`n \ne 0` the weight is the constant $`1`, so the partition function and the measure are zero. The
+measure is invariant under permutations of the particles, which are almost everywhere distinct, so
+it has $`n!` times the mass of the strictly decreasing chamber and $`n!` times its restriction there
+gives every permutation-invariant statistic the same law
+({forward}`TauCeti.Probability.betaGasMeasure_univ_eq_factorial_mul_setOf_strictAnti`,
+{forward}`TauCeti.Probability.map_smul_restrict_setOf_strictAnti_betaGasMeasure`). The factor
+$`\beta n / 2` corresponds to the $`1 / \sqrt{n}` eigenvalue scaling for invariant ensembles and to
+the $`n^2` speed of empirical-measure large deviations.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
-  University Press (2010), (2.6.1)–(2.6.2). Their potential is `β V / 2` in this
-  convention; the Gaussian case takes `V x = x² / 2`.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
+  University Press (2010), (2.6.1)–(2.6.2). Their potential is $`\beta V / 2` in this
+  convention; the Gaussian case takes $`V x = x^2 / 2`.
 -/
 
 public section
@@ -54,7 +57,7 @@ open MeasureTheory Real
 
 namespace TauCeti.Probability
 
-/-- The unnormalized beta-gas weight for a potential `V`. -/
+/-- The unnormalized beta-gas weight for a potential {lean}`V`. -/
 def betaGasWeight (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (x : Fin n → ℝ) : ℝ :=
   exp (-(β * (n : ℝ) / 2) * ∑ i, V (x i)) *
     ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, |x i - x j| ^ β
@@ -105,7 +108,7 @@ theorem betaGasWeight_pos (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {x : Fin n → 
   have hne : i ≠ j := ne_of_lt (Finset.mem_Ioi.mp hj)
   exact Real.rpow_pos_of_pos (abs_pos.mpr (sub_ne_zero.mpr (fun h => hne (hx h)))) β
 
-/-- Away from collisions, the logarithm of the beta-gas weight is the potential term plus `β`
+/-- Away from collisions, the logarithm of the beta-gas weight is the potential term plus {lean}`β`
 times the sum of the pair logarithms. -/
 theorem log_betaGasWeight_of_injective (n : ℕ) (β : ℝ) (V : ℝ → ℝ) {x : Fin n → ℝ}
     (hx : Function.Injective x) :
@@ -144,7 +147,7 @@ theorem betaGasWeight_eq_zero_iff (n : ℕ) {β : ℝ} (hβ : β ≠ 0) (V : ℝ
   simp only [Function.comp_apply, Equiv.sum_comp σ fun i ↦ V (x i)]
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
 
-/-- A continuous potential gives a continuous weight when `β` is nonnegative. -/
+/-- A continuous potential gives a continuous weight when {lean}`β` is nonnegative. -/
 @[fun_prop]
 theorem continuous_betaGasWeight (n : ℕ) {β : ℝ} (hβ : 0 ≤ β) {V : ℝ → ℝ}
     (hV : Continuous V) : Continuous (betaGasWeight n β V) := by
@@ -244,7 +247,7 @@ theorem measurable_betaGasPDFReal (n : ℕ) (β : ℝ) {V : ℝ → ℝ}
   rw [betaGasPDFReal_eq]
   exact (measurable_betaGasWeight n β hV).div_const _
 
-/-- A continuous potential gives a continuous density when `β` is nonnegative. -/
+/-- A continuous potential gives a continuous density when {lean}`β` is nonnegative. -/
 @[fun_prop]
 theorem continuous_betaGasPDFReal (n : ℕ) {β : ℝ} (hβ : 0 ≤ β) {V : ℝ → ℝ}
     (hV : Continuous V) : Continuous (betaGasPDFReal n β V) := by
@@ -346,8 +349,8 @@ theorem measurePreserving_comp_perm_betaGasMeasure (n : ℕ) (β : ℝ) (V : ℝ
   conv_lhs => rw [betaGasMeasure_def, ← hpdf]
   rw [e.measurableEmbedding.map_withDensity_comp, hvol.map_eq, betaGasMeasure_def]
 
-/-- **The particles of the beta gas are exchangeable**: the particles `i` and `j` lie in a set
-`A` with the same probability, since swapping them preserves the gas. -/
+/-- *The particles of the beta gas are exchangeable*: the particles {lean}`i` and {lean}`j` lie in a
+set {lean}`A` with the same probability, since swapping them preserves the gas. -/
 theorem betaGasMeasure_preimage_eval_eq (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (A : Set ℝ) (i j : Fin n) :
     betaGasMeasure n β V ((fun x ↦ x i) ⁻¹' A) = betaGasMeasure n β V ((fun x ↦ x j) ⁻¹' A) := by
   let e : (Fin n → ℝ) ≃ᵐ (Fin n → ℝ) :=
@@ -360,7 +363,7 @@ theorem betaGasMeasure_preimage_eval_eq (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (
     he ▸ measurePreserving_comp_perm_betaGasMeasure n β V (Equiv.swap j i)
   rw [hpre, hmp.measure_preimage_equiv]
 
-/-- **The particles of the beta gas are identically distributed**, since relabeling the particles
+/-- *The particles of the beta gas are identically distributed*, since relabeling the particles
 preserves the gas. -/
 theorem map_eval_betaGasMeasure_eq (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (i j : Fin n) :
     (betaGasMeasure n β V).map (fun x ↦ x i) = (betaGasMeasure n β V).map (fun x ↦ x j) := by
@@ -368,11 +371,11 @@ theorem map_eval_betaGasMeasure_eq (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (i j :
   rw [Measure.map_apply (measurable_pi_apply i) hA, Measure.map_apply (measurable_pi_apply j) hA,
     betaGasMeasure_preimage_eval_eq]
 
-/-- **The union bound for the particles of the beta gas, on a symmetric event.** Let `S` be a set
-of configurations that is invariant under relabeling the particles. Some particle lies in `A` while
-the configuration lies in `S` with probability at most `n` times the probability that the
-particle `i` lies in `A` while the configuration lies in `S`, since relabeling the particles
-preserves the gas. -/
+/-- *The union bound for the particles of the beta gas, on a symmetric event.* Let {lean}`S` be a
+set of configurations that is invariant under relabeling the particles. Some particle lies in
+{lean}`A` while the configuration lies in {lean}`S` with probability at most {lean}`n` times the
+probability that the particle {lean}`i` lies in {lean}`A` while the configuration lies in {lean}`S`,
+since relabeling the particles preserves the gas. -/
 theorem betaGasMeasure_setOf_exists_mem_and_mem_le (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (A : Set ℝ)
     {S : Set (Fin n → ℝ)} (hS : ∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ), x ∈ S → x ∘ σ ∈ S)
     (i : Fin n) :
@@ -390,9 +393,9 @@ theorem betaGasMeasure_setOf_exists_mem_and_mem_le (n : ℕ) (β : ℝ) (V : ℝ
       (Equiv.swap i j)).measure_preimage_le _).trans_eq ?_
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **The union bound for the particles of the beta gas.** Some particle lies in `A` with
-probability at most `n` times the probability that the particle `i` does, since the particles are
-identically distributed. -/
+/-- *The union bound for the particles of the beta gas.* Some particle lies in {lean}`A` with
+probability at most {lean}`n` times the probability that the particle {lean}`i` does, since the
+particles are identically distributed. -/
 theorem betaGasMeasure_setOf_exists_mem_le (n : ℕ) (β : ℝ) (V : ℝ → ℝ) (A : Set ℝ) (i : Fin n) :
     betaGasMeasure n β V {x | ∃ j, x j ∈ A} ≤ n * betaGasMeasure n β V {x | x i ∈ A} := by
   simpa using betaGasMeasure_setOf_exists_mem_and_mem_le n β V A (S := Set.univ)
@@ -404,8 +407,8 @@ theorem ae_injective_betaGasMeasure (n : ℕ) (β : ℝ) (V : ℝ → ℝ) :
     ∀ᵐ x ∂betaGasMeasure n β V, Function.Injective x :=
   (withDensity_absolutelyContinuous _ _).ae_le (ae_injective_pi fun _ : Fin n ↦ volume)
 
-/-- The beta-gas measure has `n!` times the mass of the strictly decreasing chamber: it is
-invariant under the `n!` permutations of the coordinates, which permute the chambers, and the
+/-- The beta-gas measure has $`n!` times the mass of the strictly decreasing chamber: it is
+invariant under the $`n!` permutations of the coordinates, which permute the chambers, and the
 particles are almost everywhere distinct. -/
 theorem betaGasMeasure_univ_eq_factorial_mul_setOf_strictAnti (n : ℕ) (β : ℝ) (V : ℝ → ℝ) :
     betaGasMeasure n β V Set.univ = n.factorial * betaGasMeasure n β V {x | StrictAnti x} := by
@@ -415,7 +418,7 @@ theorem betaGasMeasure_univ_eq_factorial_mul_setOf_strictAnti (n : ℕ) (β : �
   rwa [Set.univ_inter, setOf_strictMono_comp_revPerm] at h
 
 /-- A permutation-invariant statistic has the same law under the beta-gas measure as under
-`n!` times its restriction to the strictly decreasing chamber. -/
+$`n!` times its restriction to the strictly decreasing chamber. -/
 theorem map_smul_restrict_setOf_strictAnti_betaGasMeasure (n : ℕ) (β : ℝ) (V : ℝ → ℝ)
     {X : Type*} [MeasurableSpace X] {F : (Fin n → ℝ) → X} (hF : Measurable F)
     (hFσ : ∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ), F (x ∘ σ) = F x) :
@@ -479,7 +482,7 @@ theorem integrable_betaGasMeasure_iff {E : Type*}
     (ae_of_all _ (betaGasPDFReal_nonneg n β V))
 
 /-- At zero inverse temperature a nonempty gas has zero partition function: the weight is the
-constant `1`, which is not integrable over `Fin n → ℝ`. -/
+constant $`1`, which is not integrable over {lean}`Fin n → ℝ`. -/
 theorem betaGasPartitionFunction_zero_beta {n : ℕ} (hn : n ≠ 0) (V : ℝ → ℝ) :
     betaGasPartitionFunction n 0 V = 0 := by
   simp [betaGasPartitionFunction_def, Measure.real, volume_pi, Measure.pi_univ, hn]
@@ -491,20 +494,21 @@ theorem betaGasMeasure_zero_beta {n : ℕ} (hn : n ≠ 0) (V : ℝ → ℝ) :
     simp [betaGasPDFReal_def, betaGasPartitionFunction_zero_beta hn V]
   rw [betaGasMeasure_def, hp, withDensity_zero]
 
-/-- The one-particle weight is `exp (-(β / 2) V x)`. -/
+/-- The one-particle weight is $`\exp (-(\beta / 2) V x)`. -/
 @[simp] theorem betaGasWeight_one_size (β : ℝ) (V : ℝ → ℝ) (x : Fin 1 → ℝ) :
     betaGasWeight 1 β V x = exp (-(β / 2) * V (x 0)) := by
   simp [betaGasWeight_def]
 
-/-- The one-particle partition function is the integral of `exp (-(β / 2) V)` over `ℝ`. -/
+/-- The one-particle partition function is the integral of $`\exp (-(\beta / 2) V)` over
+$`\mathbb{R}`. -/
 theorem betaGasPartitionFunction_one_size (β : ℝ) (V : ℝ → ℝ) :
     betaGasPartitionFunction 1 β V = ∫ t, exp (-(β / 2) * V t) := by
   rw [betaGasPartitionFunction_def, funext (betaGasWeight_one_size β V)]
   exact (volume_preserving_funUnique (Fin 1) ℝ).integral_comp'
     (g := fun t ↦ exp (-(β / 2) * V t))
 
-/-- The one-particle beta gas is the law on `ℝ` with density `exp (-(β / 2) V)` divided by its
-integral. -/
+/-- The one-particle beta gas is the law on $`\mathbb{R}` with density $`\exp (-(\beta / 2) V)`
+divided by its integral. -/
 theorem betaGasMeasure_one_size_map_eval_zero (β : ℝ) (V : ℝ → ℝ) :
     (betaGasMeasure 1 β V).map (fun x ↦ x 0) = volume.withDensity fun t ↦
       ENNReal.ofReal (exp (-(β / 2) * V t) / ∫ s, exp (-(β / 2) * V s)) := by

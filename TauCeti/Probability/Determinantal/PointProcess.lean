@@ -9,66 +9,72 @@ public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 public import TauCeti.Probability.Determinantal.Kernel.Integral
 public import TauCeti.Probability.RandomMeasure.Intensity
 import TauCeti.Probability.Determinantal.Kernel.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinantal point processes
 
-A point process `N : Ω → PointMeasure S` on a probability space `(Ω, P)` is determinantal with
-kernel `K : S → S → 𝕜` with respect to a reference measure `μ` on `S` when its correlation
-functions with respect to `μ` are the determinants `det [K (xᵢ, xⱼ)]`. This file states this in
-the form of factorial moments of counts, which needs no product densities: for pairwise disjoint
-bounded windows `B₁, …, Bₘ` and an assignment `c` of `n` indices to the windows,
-`𝔼 ∏ⱼ N(Bⱼ)^{(nⱼ)} = ∫_{B_{c 1} × ⋯ × B_{c n}} det [K (xᵢ, xⱼ)] dμⁿ`, where `nⱼ` is the number of
-indices assigned to `Bⱼ` and `a^{(k)}` is the falling factorial
-(`TauCeti.PointMeasure.factorialCountMoment`). Bounded windows are measurable sets with compact
-closure; the kernel determinants are required to be almost everywhere nonnegative and enter the
-integral through their real parts.
+A point process $`N : \Omega \to {}` {name}`TauCeti.PointMeasure` $`S` on a probability space
+$`(\Omega, P)` is determinantal with kernel $`K : S \to S \to \mathbb{k}` with respect to a
+reference measure $`\mu` on $`S` when its correlation functions with respect to $`\mu` are the
+determinants $`\det [K (x_i, x_j)]`. This file states this in the form of factorial moments of
+counts, which needs no product densities: for pairwise disjoint bounded windows $`B_1, \ldots, B_m`
+and an assignment $`c` of $`n` indices to the windows,
+$`\mathbb{E} \prod_j N(B_j)^{(n_j)} = \int_{B_{c(1)} \times \cdots \times B_{c(n)}} \det [K(x_i, x_j)] \, d\mu^n`,
+where $`n_j` is the number of indices assigned to $`B_j` and $`a^{(k)}` is the falling factorial
+({name}`TauCeti.PointMeasure.factorialCountMoment`). Bounded windows are measurable sets with
+compact closure; the kernel determinants are required to be almost everywhere nonnegative and enter
+the integral through their real parts.
 
-The first consequences read off single cases of the definition. With no indices, `P` is a
-probability measure. With one index, the diagonal `K x x` has nonnegative real part almost
-everywhere, and the expected count of a bounded window is the integral of the diagonal over it;
-so the intensity is `K x x μ(dx)`, and the mean of a linear statistic `∫ f dN` is
-`∫ f(x) K x x dμ` (Campbell's formula). With one index in each of two disjoint windows, the
-mixed moment `𝔼 N(B) N(B')` is the integral of the two-point kernel determinant over `B × B'`.
-For an almost everywhere positive semidefinite kernel, Hadamard's inequality bounds every
-factorial count moment by `∏ᵢ ∫_{B_{c i}} K x x dμ`, the corresponding factorial moment of the
-Poisson process with intensity `K x x μ(dx)`.
+The first consequences read off single cases of the definition. With no indices, $`P` is a
+probability measure. With one index, the diagonal $`K(x, x)` has nonnegative real part almost
+everywhere, and the expected count of a bounded window is the integral of the diagonal over it; so
+the intensity is $`K x x \mu(dx)`, and the mean of a linear statistic $`\int f \, dN` is
+$`\int f(x) K(x, x) \, d\mu` (Campbell's formula). With one index in each of two disjoint windows,
+the mixed moment $`\mathbb{E} N(B) N(B')` is the integral of the two-point kernel determinant over
+$`B \times B'`. For an almost everywhere positive semidefinite kernel, Hadamard's inequality bounds
+every factorial count moment by $`\prod_i \int_{B_{c(i)}} K(x, x) \, d\mu`, the corresponding
+factorial moment of the Poisson process with intensity $`K x x \mu(dx)`.
 
-A single point drawn with density `‖φ‖²` with respect to `μ` is determinantal with the rank-one
-kernel `φ(x) conj (φ(y))`: the projection process of rank one.
+A single point drawn with density $`\|\varphi\|^2` with respect to $`\mu` is determinantal with the
+rank-one kernel $`\varphi(x) \operatorname{conj}(\varphi(y))`: the projection process of rank one.
 
 ## Main definitions
 
-* `TauCeti.IsDeterminantal P N K μ`: `N` is a determinantal point process with kernel `K` with
-  respect to `μ`.
+* {forward_lean (ns := TauCeti)}`TauCeti.IsDeterminantal P N K μ`: $`N` is a determinantal point
+  process with kernel $`K` with respect to $`\mu`.
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.isProbabilityMeasure`: the case of no indices.
-* `TauCeti.IsDeterminantal.ae_re_apply_self_nonneg`: with one index, the diagonal `K x x` has
-  nonnegative real part at almost every point.
-* `TauCeti.IsDeterminantal.map`: the law of a determinantal point process is determinantal.
-* `TauCeti.isDeterminantal_map_iff`: a measurable point process is determinantal exactly when its
-  law is.
-* `TauCeti.IsDeterminantal.lintegral_count`: the expected count of a bounded window is
-  `∫_B K x x dμ`.
-* `TauCeti.IsDeterminantal.integral_count`: the expected count in real form.
-* `TauCeti.IsDeterminantal.intensity_eq_withDensity`: the intensity measure is `K x x μ(dx)`.
-* `TauCeti.IsDeterminantal.lintegral_lintegral_eq_lintegral_mul`: the mean of a linear statistic.
-* `TauCeti.IsDeterminantal.lintegral_factorialCountMoment_le_prod`: domination of the factorial
-  count moments by those of the Poisson process with the same intensity.
-* `TauCeti.IsDeterminantal.lintegral_descFactorial_count`: the factorial moments of the count of
-  one bounded window are the integrals of the kernel determinants over its powers.
-* `TauCeti.IsDeterminantal.lintegral_descFactorial_count_le_pow`: domination of the factorial
-  moments of a single count by those of a Poisson count with the same mean.
-* `TauCeti.IsDeterminantal.lintegral_count_mul_count`: `𝔼 N(B) N(B')` for disjoint bounded
-  windows is the integral of the two-point kernel determinant over `B × B'`.
-* `TauCeti.IsDeterminantal.lintegral_count_mul_count_le`: second-order repulsion,
-  `𝔼 N(B) N(B') ≤ 𝔼 N(B) 𝔼 N(B')` for disjoint bounded windows.
-* `TauCeti.IsDeterminantal.of_ae_det_eq`: a determinantal point process is determinantal with
-  every measurable kernel with almost everywhere the same kernel determinants.
-* `TauCeti.isDeterminantal_dirac_mul_conj`: the one-point process with density `‖φ‖²` is
-  determinantal with kernel `φ(x) conj (φ(y))`.
+* {forward}`TauCeti.IsDeterminantal.isProbabilityMeasure`: the case of no indices.
+* {forward}`TauCeti.IsDeterminantal.ae_re_apply_self_nonneg`: with one index, the diagonal
+  $`K(x, x)` has nonnegative real part at almost every point.
+* {forward}`TauCeti.IsDeterminantal.map`: the law of a determinantal point process is determinantal.
+* {forward}`TauCeti.isDeterminantal_map_iff`: a measurable point process is determinantal exactly
+  when its law is.
+* {forward}`TauCeti.IsDeterminantal.lintegral_count`: the expected count of a bounded window is
+  $`\int_B K(x, x) \, d\mu`.
+* {forward}`TauCeti.IsDeterminantal.integral_count`: the expected count in real form.
+* {forward}`TauCeti.IsDeterminantal.intensity_eq_withDensity`: the intensity measure is
+  $`K x x \mu(dx)`.
+* {forward}`TauCeti.IsDeterminantal.lintegral_lintegral_eq_lintegral_mul`: the mean of a linear
+  statistic.
+* {forward}`TauCeti.IsDeterminantal.lintegral_factorialCountMoment_le_prod`: domination of the
+  factorial count moments by those of the Poisson process with the same intensity.
+* {forward}`TauCeti.IsDeterminantal.lintegral_descFactorial_count`: the factorial moments of the
+  count of one bounded window are the integrals of the kernel determinants over its powers.
+* {forward}`TauCeti.IsDeterminantal.lintegral_descFactorial_count_le_pow`: domination of the
+  factorial moments of a single count by those of a Poisson count with the same mean.
+* {forward}`TauCeti.IsDeterminantal.lintegral_count_mul_count`: $`\mathbb{E} N(B) N(B')` for
+  disjoint bounded windows is the integral of the two-point kernel determinant over $`B \times B'`.
+* {forward}`TauCeti.IsDeterminantal.lintegral_count_mul_count_le`: second-order repulsion,
+  $`\mathbb{E} N(B) N(B') \le \mathbb{E} N(B) \mathbb{E} N(B')` for disjoint bounded windows.
+* {forward}`TauCeti.IsDeterminantal.of_ae_det_eq`: a determinantal point process is determinantal
+  with every measurable kernel with almost everywhere the same kernel determinants.
+* {forward}`TauCeti.isDeterminantal_dirac_mul_conj`: the one-point process with density
+  $`\|\varphi\|^2` is determinantal with kernel $`\varphi(x) \operatorname{conj}(\varphi(y))`.
 
 ## References
 
@@ -92,12 +98,13 @@ namespace TauCeti
 
 variable {Ω S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpace S]
 
-/-- `N` is a determinantal point process with kernel `K` with respect to `μ`: `N` and `K` are
-measurable, the kernel determinants `det [K (xᵢ, xⱼ)]` are nonnegative at almost every tuple, and
-for pairwise disjoint bounded windows `B j` and an assignment `c` of `n` indices to the windows,
-the factorial count moment `𝔼 ∏ⱼ N(Bⱼ)^{(nⱼ)}` is the integral of the kernel determinant, through
-its real part, over `B (c 0) × ⋯ × B (c (n - 1))`. With `n = 0` this says that `P` is a
-probability measure. -/
+/-- {lean}`N` is a determinantal point process with kernel {lean}`K` with respect to {lean}`μ`:
+{lean}`N` and {lean}`K` are measurable, the kernel determinants $`\det [K (x_i, x_j)]` are
+nonnegative at almost every tuple, and for pairwise disjoint bounded windows $`B(j)` and an
+assignment $`c` of $`n` indices to the windows, the factorial count moment
+$`\mathbb{E} \prod_j N(B_j)^{(n_j)}` is the integral of the kernel determinant, through its real
+part, over $`B (c 0) \times \cdots \times B (c (n - 1))`. With $`n = 0` this says that {lean}`P` is
+a probability measure. -/
 structure IsDeterminantal (P : Measure Ω) (N : Ω → PointMeasure S) (K : S → S → 𝕜)
     (μ : Measure S) : Prop where
   /-- The point process is measurable. -/
@@ -135,8 +142,8 @@ theorem ae_re_apply_self_nonneg (h : IsDeterminantal P N K μ) :
     (h.ae_det_nonneg 1)] with x hx
   simpa [Matrix.det_unique] using (RCLike.nonneg_iff.1 hx).1
 
-/-- **The expected count of a bounded window** is the integral of the diagonal of the kernel over
-it: the intensity of a determinantal point process is `K x x μ(dx)` on bounded windows. -/
+/-- *The expected count of a bounded window* is the integral of the diagonal of the kernel over
+it: the intensity of a determinantal point process is $`K x x \mu(dx)` on bounded windows. -/
 theorem lintegral_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) {B : Set S}
     (hB : MeasurableSet B) (hBc : IsCompact (closure B)) :
     ∫⁻ ω, ((N ω).count B : ℝ≥0∞) ∂P = ∫⁻ x in B, ENNReal.ofReal (RCLike.re (K x x)) ∂μ := by
@@ -147,8 +154,9 @@ theorem lintegral_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) {B : Set
   refine lintegral_congr fun ω ↦ ?_
   rw [PointMeasure.factorialCountMoment_of_unique, (N ω).natCast_toNat_count hBc]
 
-/-- **The mean count of a bounded window**, in real form: `𝔼 N(B) = ∫_B K x x dμ` as Bochner
-integrals. No integrability is assumed: when the mean is infinite, both sides are `0`. -/
+/-- *The mean count of a bounded window*, in real form: $`\mathbb{E} N(B) = \int_B K(x, x) \, d\mu`
+as Bochner integrals. No integrability is assumed: when the mean is infinite, both sides are $`0`.
+-/
 theorem integral_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) {B : Set S}
     (hB : MeasurableSet B) (hBc : IsCompact (closure B)) :
     ∫ ω, (((N ω).count B).toNat : ℝ) ∂P = ∫ x in B, RCLike.re (K x x) ∂μ := by
@@ -160,9 +168,9 @@ theorem integral_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) {B : Set 
       hd.aestronglyMeasurable, ← h.lintegral_count hB hBc]
   simp_rw [ENNReal.ofReal_natCast, (N _).natCast_toNat_count hBc]
 
-/-- **The intensity of a determinantal point process is `K x x μ(dx)`**: its intensity measure,
-the mean count `A ↦ 𝔼 N(A)`, has density `x ↦ K x x` with respect to `μ`, through its real
-part. No integrability of the diagonal is needed: both sides may be infinite. -/
+/-- *The intensity of a determinantal point process is $`K x x \mu(dx)`*: its intensity measure, the
+mean count $`A \mapsto \mathbb{E} N(A)`, has density $`x \mapsto K x x` with respect to {lean}`μ`,
+through its real part. No integrability of the diagonal is needed: both sides may be infinite. -/
 theorem intensity_eq_withDensity [SigmaFinite μ] [R1Space S] [SigmaCompactSpace S]
     [OpensMeasurableSpace S] (h : IsDeterminantal P N K μ) :
     Measure.intensity P (fun ω ↦ (N ω : Measure S)) =
@@ -182,8 +190,9 @@ theorem intensity_eq_withDensity [SigmaFinite μ] [R1Space S] [SigmaCompactSpace
     withDensity_apply _ hAn, ← h.lintegral_count hAn hAc]
   simp_rw [PointMeasure.coe_count]
 
-/-- **The mean of a linear statistic** (Campbell's formula): for measurable `f ≥ 0`,
-`𝔼 ∫ f dN = ∫ f(x) K x x dμ`, an identity in `ℝ≥0∞` with no integrability assumption. -/
+/-- *The mean of a linear statistic* (Campbell's formula): for measurable $`f \ge 0`,
+$`\mathbb{E} \int f \, dN = \int f(x) K(x, x) \, d\mu`, an identity in $`\mathbb{R}\ge0\infty` with
+no integrability assumption. -/
 theorem lintegral_lintegral_eq_lintegral_mul [SigmaFinite μ] [R1Space S] [SigmaCompactSpace S]
     [OpensMeasurableSpace S] (h : IsDeterminantal P N K μ) {f : S → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ ω, ∫⁻ x, f x ∂(N ω : Measure S) ∂P =
@@ -195,10 +204,10 @@ theorem lintegral_lintegral_eq_lintegral_mul [SigmaFinite μ] [R1Space S] [Sigma
     h.intensity_eq_withDensity, lintegral_withDensity_eq_lintegral_mul _ hd hf]
   simp_rw [Pi.mul_apply, mul_comm]
 
-/-- **Domination by the Poisson moments**: for an almost everywhere positive semidefinite kernel,
-each factorial count moment is at most `∏ᵢ ∫_{B (c i)} K x x dμ`, the corresponding factorial
-moment of the Poisson process with intensity `K x x μ(dx)`. This is Hadamard's inequality
-`det [K (xᵢ, xⱼ)] ≤ ∏ᵢ K (xᵢ, xᵢ)` under the integral. -/
+/-- *Domination by the Poisson moments*: for an almost everywhere positive semidefinite kernel, each
+factorial count moment is at most $`\prod_i \int_{B(c(i))} K(x, x) \, d\mu`, the corresponding
+factorial moment of the Poisson process with intensity $`K x x \mu(dx)`. This is Hadamard's
+inequality $`\det [K(x_i, x_j)] \le \prod_i K(x_i, x_i)` under the integral. -/
 theorem lintegral_factorialCountMoment_le_prod [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {m n : ℕ} (B : Fin m → Set S) (c : Fin n → Fin m)
     (hB : ∀ j, MeasurableSet (B j)) (hBc : ∀ j, IsCompact (closure (B j)))
@@ -208,9 +217,9 @@ theorem lintegral_factorialCountMoment_le_prod [SigmaFinite μ] (h : IsDetermina
   rw [h.lintegral_factorialCountMoment B c hB hBc hd]
   exact hK.setLIntegral_ofReal_re_det_le_prod h.measurable_kernel _
 
-/-- **The factorial moments of the count of a bounded window**: `𝔼 N(W)^{(n)}` is the integral of
-the `n`-th kernel determinant over `Wⁿ`. This is the defining identity with all indices assigned
-to the single window `W`. -/
+/-- *The factorial moments of the count of a bounded window*: $`\mathbb{E} N(W)^{(n)}` is the
+integral of the {lean}`n`-th kernel determinant over $`W^n`. This is the defining identity with all
+indices assigned to the single window {lean}`W`. -/
 theorem lintegral_descFactorial_count (h : IsDeterminantal P N K μ) {W : Set S}
     (hW : MeasurableSet W) (hWc : IsCompact (closure W)) (n : ℕ) :
     ∫⁻ ω, (((N ω).count W).toNat.descFactorial n : ℝ≥0∞) ∂P =
@@ -220,8 +229,9 @@ theorem lintegral_descFactorial_count (h : IsDeterminantal P N K μ) {W : Set S}
     (fun _ ↦ hW) (fun _ ↦ hWc) Subsingleton.pairwise
   simpa only [PointMeasure.factorialCountMoment_const, Fintype.card_fin] using this
 
-/-- **Domination of the factorial moments of one count** by those of a Poisson count: for an
-almost everywhere positive semidefinite kernel, `𝔼 N(W)^{(n)} ≤ (∫_W K x x dμ)ⁿ`. -/
+/-- *Domination of the factorial moments of one count* by those of a Poisson count: for an almost
+everywhere positive semidefinite kernel,
+$`\mathbb{E} N(W)^{(n)} \le \left(\int_W K(x, x) \, d\mu\right)^n`. -/
 theorem lintegral_descFactorial_count_le_pow [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {W : Set S} (hW : MeasurableSet W)
     (hWc : IsCompact (closure W)) (n : ℕ) :
@@ -232,8 +242,9 @@ theorem lintegral_descFactorial_count_le_pow [SigmaFinite μ] (h : IsDeterminant
   simpa only [PointMeasure.factorialCountMoment_const, Fintype.card_fin, Fin.prod_const]
     using this
 
-/-- The mixed moment `𝔼 N(B) N(B')` of two disjoint bounded windows is the integral of the
-two-point kernel determinant over `B × B'`: the defining identity with one index in each window. -/
+/-- The mixed moment $`\mathbb{E} N(B) N(B')` of two disjoint bounded windows is the integral of the
+two-point kernel determinant over $`B \times B'`: the defining identity with one index in each
+window. -/
 private theorem lintegral_count_mul_count_eq_setLIntegral (h : IsDeterminantal P N K μ)
     {B B' : Set S} (hB : MeasurableSet B) (hBc : IsCompact (closure B)) (hB' : MeasurableSet B')
     (hB'c : IsCompact (closure B')) (hd : Disjoint B B') :
@@ -251,8 +262,9 @@ private theorem lintegral_count_mul_count_eq_setLIntegral (h : IsDeterminantal P
   simp_rw [← hcount]
   exact h.lintegral_factorialCountMoment ![B, B'] id hm hc hdis
 
-/-- **The mixed second moment of the counts of two disjoint bounded windows**: `𝔼 N(B) N(B')` is
-the integral over `B × B'` of the two-point kernel determinant `K x x K y y - K x y K y x`. -/
+/-- *The mixed second moment of the counts of two disjoint bounded windows*:
+$`\mathbb{E} N(B) N(B')` is the integral over $`B \times B'` of the two-point kernel determinant
+$`K(x, x) K(y, y) - K(x, y) K(y, x)`. -/
 theorem lintegral_count_mul_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) {B B' : Set S}
     (hB : MeasurableSet B) (hBc : IsCompact (closure B)) (hB' : MeasurableSet B')
     (hB'c : IsCompact (closure B')) (hd : Disjoint B B') :
@@ -263,8 +275,9 @@ theorem lintegral_count_mul_count [SigmaFinite μ] (h : IsDeterminantal P N K μ
     setLIntegral_ofReal_re_det_fin_two h.measurable_kernel]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
 
-/-- **Second-order repulsion**: for an almost everywhere positive semidefinite kernel and two
-disjoint bounded windows `B` and `B'`, `𝔼 N(B) N(B') ≤ 𝔼 N(B) 𝔼 N(B')` in `ℝ≥0∞`. When both
+/-- *Second-order repulsion*: for an almost everywhere positive semidefinite kernel and two disjoint
+bounded windows {lean}`B` and {lean}`B'`,
+$`\mathbb{E} N(B) N(B') \le \mathbb{E} N(B) \mathbb{E} N(B')` in $`\mathbb{R}\ge0\infty`. When both
 expected counts are finite, this says that the two counts are negatively correlated. -/
 theorem lintegral_count_mul_count_le [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {B B' : Set S} (hB : MeasurableSet B) (hBc : IsCompact (closure B))
@@ -287,9 +300,9 @@ theorem map (h : IsDeterminantal P N K μ) : IsDeterminantal (P.map N) id K μ w
 
 end IsDeterminantal
 
-/-- **Determinantality is a property of the law.** A measurable point process `N` is determinantal
-with kernel `K` with respect to `μ` exactly when its law, as a measure on point measures, is
-determinantal for the identity with the same kernel. -/
+/-- *Determinantality is a property of the law.* A measurable point process {lean}`N` is
+determinantal with kernel {lean}`K` with respect to {lean}`μ` exactly when its law, as a measure on
+point measures, is determinantal for the identity with the same kernel. -/
 theorem isDeterminantal_map_iff {P : Measure Ω} {N : Ω → PointMeasure S} {K : S → S → 𝕜}
     {μ : Measure S} (hN : Measurable N) :
     IsDeterminantal (P.map N) id K μ ↔ IsDeterminantal P N K μ := by
@@ -302,8 +315,8 @@ namespace IsDeterminantal
 
 variable {P : Measure Ω} {N : Ω → PointMeasure S} {K : S → S → 𝕜} {μ : Measure S}
 
-/-- A determinantal point process with kernel `K` is determinantal with every measurable kernel
-`K'` whose kernel determinants agree with those of `K` at almost every tuple. -/
+/-- A determinantal point process with kernel {lean}`K` is determinantal with every measurable
+kernel {lean}`K'` whose kernel determinants agree with those of {lean}`K` at almost every tuple. -/
 theorem of_ae_det_eq {K' : S → S → 𝕜} (h : IsDeterminantal P N K μ)
     (hK' : Measurable (uncurry K'))
     (hdet : ∀ n : ℕ, ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ μ),
@@ -322,10 +335,11 @@ theorem of_ae_det_eq {K' : S → S → 𝕜} (h : IsDeterminantal P N K μ)
 
 end IsDeterminantal
 
-/-- **The one-point process is determinantal**: a single point `U` with law `‖φ‖² μ` is a
-determinantal point process with the rank-one kernel `φ(x) conj (φ(y))`. This is the projection
-process of rank one: its factorial count moments with two or more indices vanish, as do the
-kernel determinants of order at least two. -/
+/-- *The one-point process is determinantal*: a single point {lean}`U` with law $`\|\varphi\|^2 \mu`
+is a determinantal point process with the rank-one kernel
+$`\varphi(x) \operatorname{conj}(\varphi(y))`. This is the projection process of rank one: its
+factorial count moments with two or more indices vanish, as do the kernel determinants of order at
+least two. -/
 theorem isDeterminantal_dirac_mul_conj {P : Measure Ω} [IsProbabilityMeasure P] {μ : Measure S}
     [SigmaFinite μ] {U : Ω → S} (hU : Measurable U) {φ : S → 𝕜} (hφ : Measurable φ)
     (hlaw : P.map U = μ.withDensity fun x ↦ ‖φ x‖ₑ ^ 2) :

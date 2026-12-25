@@ -13,12 +13,14 @@ import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Probability.Martingale.MaximalInequality.L2
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # Maximal errors of Brownian quadratic sums
 
 The centered squared-increment sums on a deterministic increasing grid form a discrete
 martingale on the sampled filtration. Doob's inequality therefore bounds the expected square
-of the largest error over **all prefixes** by eight times the sum of squared cell lengths.
+of the largest error over *all prefixes* by eight times the sum of squared cell lengths.
 In particular these maxima converge in probability on bounded horizons as the mesh vanishes.
 This is the grid-point part of uniform quadratic-variation convergence, needed when passing
 from partition identities to stochastic change-of-variables formulas.
@@ -30,7 +32,7 @@ dates, not over the intervening continuous-time paths.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.5 and §3.3.
 -/
 
@@ -43,8 +45,8 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The quadratic sum through the first `n` intervals minus unit-rate elapsed time:
-`∑ᵢ<n (ΔBᵢ)² - (τₙ - τ₀)`. -/
+/-- The quadratic sum through the first {lean}`n` intervals minus unit-rate elapsed time:
+$`\sum_{i<n} (\Delta B_i)^2 - (\tau_n - \tau_0)`. -/
 def quadraticSumSubTime {Ω : Type*} (B : ℝ≥0 → Ω → ℝ) (τ : ℕ → ℝ≥0) (n : ℕ) (ω : Ω) : ℝ :=
   ∑ i ∈ range n, ((B (τ (i + 1)) ω - B (τ i) ω) ^ 2 - ((τ (i + 1) : ℝ) - τ i))
 
@@ -231,7 +233,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {B : ℝ≥0 → Ω → ℝ} {τ : ℕ → ℝ≥0}
 
 /-- The expected square of the largest absolute time-centered quadratic sum at the first
-`n + 1` grid points is at most eight times the sum of squared interval lengths. -/
+$`n + 1` grid points is at most eight times the sum of squared interval lengths. -/
 theorem integral_sq_partialSups_abs_quadraticSumSubTime_le (hB : IsPreBrownianReal B P)
     (n : ℕ) (hτ : MonotoneOn τ (Set.Iic n)) :
     ∫ ω, (partialSups (fun j ω ↦ |quadraticSumSubTime B τ j ω|) n ω) ^ 2 ∂P ≤
@@ -254,8 +256,8 @@ theorem integral_sq_partialSups_abs_quadraticSumSubTime_le (hB : IsPreBrownianRe
   rw [integral_congr_ae heq]
   exact hB'.integral_sq_partialSups_abs_quadraticSumSubTime_le_filtered n hτ
 
-/-- On a grid with cell lengths at most `δ`, the expected squared maximal absolute error is
-at most `8 (τₙ - τ₀) δ`. -/
+/-- On a grid with cell lengths at most {lean}`δ`, the expected squared maximal absolute error is
+at most $`8 (\tau_n - \tau_0) \delta`. -/
 theorem integral_sq_partialSups_abs_quadraticSumSubTime_le_of_sub_le (hB : IsPreBrownianReal B P)
     (n : ℕ) (hτ : MonotoneOn τ (Set.Iic n)) {δ : ℝ}
     (hmesh : ∀ i < n, (τ (i + 1) : ℝ) - τ i ≤ δ) :

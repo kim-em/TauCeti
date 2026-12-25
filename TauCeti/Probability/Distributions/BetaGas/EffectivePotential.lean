@@ -13,48 +13,53 @@ import TauCeti.Probability.ConditionalProbability
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The effective potential of a logarithmic energy minimizer
 
-For an external potential `V` and a probability measure `μ` on `ℝ`, the effective potential is
-`V x - 2 ∫ log |x - y| dμ(y)`. Suppose that the energy kernel `logarithmicEnergyKernel V` is
-bounded below, and that `μ` minimizes the weighted logarithmic energy
-`E_V(ν) = ∫ V dν - ∫∫ log |x - y| dν dν`, with `V` integrable against `μ`. Then the effective
-potential satisfies the Euler–Lagrange conditions of the minimization problem. Let `C` be the
-integral of the effective potential against `μ`. Then:
+For an external potential $`V` and a probability measure $`\mu` on $`\mathbb{R}`, the effective
+potential is $`V(x) - 2 \int \log |x - y| \, d\mu(y)`. Suppose that the energy kernel
+{forward_lean (ns := TauCeti.Probability)}`logarithmicEnergyKernel V` is bounded below, and that
+$`\mu` minimizes the weighted logarithmic energy
+$`E_V(\nu) = \int V \, d\nu - \iint \log |x - y| \, d\nu \, d\nu`, with $`V` integrable against
+$`\mu`. Then the effective potential satisfies the Euler–Lagrange conditions of the minimization
+problem. Let $`C` be the integral of the effective potential against $`\mu`. Then:
 
-* every probability measure `ν` of finite energy with `V` integrable and an integrable mixed
-  logarithm against `ν ⊗ μ` integrates the effective potential to at least `C`;
-* if `μ` has finite energy, the effective potential equals `C` for `μ`-almost every `x`;
-* if `V` is continuous with logarithmic confinement `logarithmicConfinement V` bounded below,
-  the effective potential is at least `C` at each of its points of continuity, in particular at
-  every point outside the support of `μ`.
+* every probability measure $`\nu` of finite energy with $`V` integrable and an integrable mixed
+  logarithm against $`\nu \otimes \mu` integrates the effective potential to at least $`C`;
+* if $`\mu` has finite energy, the effective potential equals $`C` for $`\mu`-almost every $`x`;
+* if $`V` is continuous with logarithmic confinement
+  {forward_lean (ns := TauCeti.Probability)}`logarithmicConfinement V` bounded below, the effective
+  potential is at least $`C` at each of its points of continuity, in particular at every point
+  outside the support of $`\mu`.
 
-The first condition is the derivative at `t = 0` of the energy of `(1 - t) μ + t ν`. The second
-compares `μ` with its conditionings on sets of positive measure. The third compares it with the
-uniform laws on small intervals.
+The first condition is the derivative at $`t = 0` of the energy of $`(1 - t) \mu + t \nu`. The
+second compares $`\mu` with its conditionings on sets of positive measure. The third compares it
+with the uniform laws on small intervals.
 
 ## Main definitions
 
-* `TauCeti.Probability.logarithmicEffectivePotential`: the effective potential
-  `V x - 2 ∫ log |x - y| dμ(y)`.
+* {forward}`TauCeti.Probability.logarithmicEffectivePotential`: the effective potential
+  $`V(x) - 2 \int \log |x - y| \, d\mu(y)`.
 
 ## Main statements
 
-* `TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_isMinOn`: the first-order
-  condition against admissible competitors.
-* `TauCeti.Probability.ae_logarithmicEffectivePotential_eq_of_isMinOn`: the effective potential
-  of a minimizer is constant almost everywhere for the minimizer.
-* `TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_continuousAt` and
-  `TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_notMem_support`: the
+* {forward}`TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_isMinOn`: the
+  first-order condition against admissible competitors.
+* {forward}`TauCeti.Probability.ae_logarithmicEffectivePotential_eq_of_isMinOn`: the effective
+  potential of a minimizer is constant almost everywhere for the minimizer.
+* {forward}`TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_continuousAt` and
+  {forward}`TauCeti.Probability.integral_logarithmicEffectivePotential_le_of_notMem_support`: the
   inequality at continuity points and off the support.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_,
   Lemma 2.6.2 and (2.6.9)–(2.6.10).
-* E. B. Saff and V. Totik, *Logarithmic Potentials with External Fields*, Theorem I.1.3.
+* E. B. Saff and V. Totik, _Logarithmic Potentials with External Fields_, Theorem I.1.3.
 -/
 
 public section
@@ -66,11 +71,12 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- The effective potential `V x - 2 ∫ log |x - y| dμ(y)` of a probability measure `μ` on `ℝ` in
-the external potential `V`. For a minimizer `μ` of finite weighted logarithmic energy, with `V`
-integrable against `μ` and the energy kernel bounded below, it is constant almost everywhere for
-`μ`. If moreover `V` is continuous with logarithmic confinement bounded below, it is at least that
-constant off the support of `μ`. -/
+/-- The effective potential $`V(x) - 2 \int \log |x - y| \, d\mu(y)` of a probability measure
+{lean}`μ` on $`\mathbb{R}` in the external potential {lean}`V`. For a minimizer {lean}`μ` of finite
+weighted logarithmic energy, with {lean}`V` integrable against {lean}`μ` and the energy kernel
+bounded below, it is constant almost everywhere for {lean}`μ`. If moreover {lean}`V` is continuous
+with logarithmic confinement bounded below, it is at least that constant off the support of
+{lean}`μ`. -/
 def logarithmicEffectivePotential (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) (x : ℝ) : ℝ :=
   V x - 2 * ∫ y, Real.log |x - y| ∂μ.toMeasure
 
@@ -80,16 +86,16 @@ theorem logarithmicEffectivePotential_def (V : ℝ → ℝ) (μ : ProbabilityMea
 
 variable {V : ℝ → ℝ} {μ : ProbabilityMeasure ℝ}
 
-/-- The effective potential is integrable against `ν` when `V` is and the pair logarithm is
-integrable against `ν ⊗ μ`. -/
+/-- The effective potential is integrable against {lean}`ν` when {lean}`V` is and the pair logarithm
+is integrable against $`\nu \otimes \mu`. -/
 theorem integrable_logarithmicEffectivePotential {ν : Measure ℝ} (hV : Integrable V ν)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (ν.prod μ.toMeasure)) :
     Integrable (logarithmicEffectivePotential V μ) ν := by
   rw [funext (logarithmicEffectivePotential_def V μ)]
   exact hV.sub (hlog.integral_prod_left.const_mul 2)
 
-/-- The integral of the effective potential against `ν` is
-`∫ V dν - 2 ∫∫ log |x - y| d(ν ⊗ μ)`. -/
+/-- The integral of the effective potential against {lean}`ν` is
+$`\int V \, d\nu - 2 \iint \log |x - y| \, d(\nu \otimes \mu)`. -/
 theorem integral_logarithmicEffectivePotential {ν : Measure ℝ} [SFinite ν]
     (hV : Integrable V ν)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (ν.prod μ.toMeasure)) :
@@ -99,8 +105,8 @@ theorem integral_logarithmicEffectivePotential {ν : Measure ℝ} [SFinite ν]
   rw [integral_sub hV (hlog.integral_prod_left.const_mul 2), integral_const_mul,
     integral_prod _ hlog]
 
-/-- Minimality of `μ` against the mixture `(1 - t) • μ + t • ν`, written as an inequality
-between the real energies of the two measures. -/
+/-- Minimality of {lean}`μ` against the mixture $`(1 - t) \cdot \mu + t \cdot \nu`, written as an
+inequality between the real energies of the two measures. -/
 private theorem le_of_isMinOn_mixture {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hmin : IsMinOn (logarithmicEnergy V) univ μ) {ν : ProbabilityMeasure ℝ}
@@ -147,11 +153,11 @@ private theorem le_of_isMinOn_mixture {a : ℝ}
   rw [mem_ofPred_eq, hEμ, hEρ, EReal.coe_le_coe_iff, hr, hs] at hle
   exact hle
 
-/-- **The first-order condition for a logarithmic energy minimizer.** Let `μ` minimize the
-weighted logarithmic energy, with `V` integrable against `μ`, and let the energy kernel be bounded
-below. Then every probability measure `ν` of finite energy, with `V` integrable against `ν` and
-the pair logarithm integrable against `ν ⊗ μ`, integrates the effective potential of `μ` to at
-least its integral against `μ`. -/
+/-- *The first-order condition for a logarithmic energy minimizer.* Let {lean}`μ` minimize the
+weighted logarithmic energy, with {lean}`V` integrable against {lean}`μ`, and let the energy kernel
+be bounded below. Then every probability measure {lean}`ν` of finite energy, with {lean}`V`
+integrable against {lean}`ν` and the pair logarithm integrable against $`\nu \otimes \mu`,
+integrates the effective potential of {lean}`μ` to at least its integral against {lean}`μ`. -/
 theorem integral_logarithmicEffectivePotential_le_of_isMinOn {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hmin : IsMinOn (logarithmicEnergy V) univ μ) (hVμ : Integrable V μ.toMeasure)
@@ -185,8 +191,9 @@ theorem integral_logarithmicEffectivePotential_le_of_isMinOn {a : ℝ}
   have hD := ge_of_tendsto hlim hev
   linarith
 
-/-- Conditioning a minimizer `μ` on a set `s` of positive measure gives an admissible
-competitor, so the average of the effective potential over `s` is at least its `μ`-integral. -/
+/-- Conditioning a minimizer {lean}`μ` on a set {lean}`s` of positive measure gives an admissible
+competitor, so the average of the effective potential over {lean}`s` is at least its
+{lean}`μ`-integral. -/
 private theorem measureReal_mul_le_setIntegral_of_isMinOn {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hmin : IsMinOn (logarithmicEnergy V) univ μ) (hμ : logarithmicEnergy V μ ≠ ⊤)
@@ -218,10 +225,10 @@ private theorem measureReal_mul_le_setIntegral_of_isMinOn {a : ℝ}
   rw [hνdef, integral_smul_measure, ENNReal.toReal_inv, smul_eq_mul] at key
   exact (le_inv_mul_iff₀ (ENNReal.toReal_pos h0 (measure_ne_top _ s))).mp key
 
-/-- **The effective potential of a minimizer is constant almost everywhere for it.** Let `μ`
-minimize the weighted logarithmic energy, with finite energy and `V` integrable against `μ`, and
-let the energy kernel be bounded below. Then the effective potential of `μ` equals its
-`μ`-integral for `μ`-almost every point. -/
+/-- *The effective potential of a minimizer is constant almost everywhere for it.* Let {lean}`μ`
+minimize the weighted logarithmic energy, with finite energy and {lean}`V` integrable against
+{lean}`μ`, and let the energy kernel be bounded below. Then the effective potential of {lean}`μ`
+equals its {lean}`μ`-integral for {lean}`μ`-almost every point. -/
 theorem ae_logarithmicEffectivePotential_eq_of_isMinOn {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hmin : IsMinOn (logarithmicEnergy V) univ μ) (hμ : logarithmicEnergy V μ ≠ ⊤)
@@ -241,9 +248,9 @@ theorem ae_logarithmicEffectivePotential_eq_of_isMinOn {a : ℝ}
   -- An a.e. lower bound with the same integral is an a.e. equality.
   exact ((integral_eq_iff_of_ae_le (integrable_const C) hf hle).mp (by simp [C])).symm
 
-/-- The uniform law on a nondegenerate closed interval is an admissible competitor for a
-minimizer `μ` of a continuous confining potential. So every upper bound of the effective potential
-of `μ` on the interval is at least its `μ`-integral. -/
+/-- The uniform law on a nondegenerate closed interval is an admissible competitor for a minimizer
+{lean}`μ` of a continuous confining potential. So every upper bound of the effective potential of
+{lean}`μ` on the interval is at least its {lean}`μ`-integral. -/
 private theorem integral_le_of_isMinOn_of_forall_mem_Icc_le {b : ℝ} (hV : Continuous V)
     (hb : ∀ x, b ≤ logarithmicConfinement V x) (hmin : IsMinOn (logarithmicEnergy V) univ μ)
     (hVμ : Integrable V μ.toMeasure) {l u : ℝ} (hlu : l < u) {c : ℝ}
@@ -289,10 +296,10 @@ private theorem integral_le_of_isMinOn_of_forall_mem_Icc_le {b : ℝ} (hV : Cont
   simpa using integral_mono_ae (integrable_logarithmicEffectivePotential hVν hνμ)
     (integrable_const c) hae
 
-/-- **The effective potential of a minimizer at its points of continuity.** Let `V` be
-continuous with confinement bounded below by `b`, and let `μ` minimize the weighted logarithmic
-energy, with `V` integrable against `μ`. At every point where the effective
-potential of `μ` is continuous, it is at least its `μ`-integral. -/
+/-- *The effective potential of a minimizer at its points of continuity.* Let {lean}`V` be
+continuous with confinement bounded below by {lean}`b`, and let {lean}`μ` minimize the weighted
+logarithmic energy, with {lean}`V` integrable against {lean}`μ`. At every point where the effective
+potential of {lean}`μ` is continuous, it is at least its {lean}`μ`-integral. -/
 theorem integral_logarithmicEffectivePotential_le_of_continuousAt {b : ℝ} (hV : Continuous V)
     (hb : ∀ x, b ≤ logarithmicConfinement V x) (hmin : IsMinOn (logarithmicEnergy V) univ μ)
     (hVμ : Integrable V μ.toMeasure) {x : ℝ}
@@ -314,9 +321,9 @@ theorem integral_logarithmicEffectivePotential_le_of_continuousAt {b : ℝ} (hV 
     (show x - h < x + h by linarith) fun y hy ↦ (hI y hy).le
   linarith
 
-/-- **The effective potential is continuous off the support.** The effective potential of a
-probability measure `μ` is continuous at every point outside the support of `μ` where `V` is
-continuous, provided `μ` integrates `log (1 + |y|)`. -/
+/-- *The effective potential is continuous off the support.* The effective potential of a
+probability measure {lean}`μ` is continuous at every point outside the support of {lean}`μ` where
+{lean}`V` is continuous, provided {lean}`μ` integrates $`\log (1 + |y|)`. -/
 theorem continuousAt_logarithmicEffectivePotential_of_notMem_support {x : ℝ}
     (hVx : ContinuousAt V x) (hμlog : Integrable (fun y ↦ Real.log (1 + |y|)) μ.toMeasure)
     (hx : x ∉ μ.toMeasure.support) :
@@ -359,10 +366,10 @@ theorem continuousAt_logarithmicEffectivePotential_of_notMem_support {x : ℝ}
   rw [funext (logarithmicEffectivePotential_def V μ)]
   exact hVx.sub (hg.const_mul 2)
 
-/-- **The effective potential of a minimizer off its support** (AGZ (2.6.10)). Let `V` be
-continuous with confinement bounded below by `b`, and let `μ` minimize the weighted logarithmic
-energy, with `V` integrable against `μ`. Outside the support of `μ`, the
-effective potential of `μ` is at least its `μ`-integral. -/
+/-- *The effective potential of a minimizer off its support* (AGZ (2.6.10)). Let {lean}`V` be
+continuous with confinement bounded below by {lean}`b`, and let {lean}`μ` minimize the weighted
+logarithmic energy, with {lean}`V` integrable against {lean}`μ`. Outside the support of {lean}`μ`,
+the effective potential of {lean}`μ` is at least its {lean}`μ`-integral. -/
 theorem integral_logarithmicEffectivePotential_le_of_notMem_support {b : ℝ} (hV : Continuous V)
     (hb : ∀ x, b ≤ logarithmicConfinement V x) (hmin : IsMinOn (logarithmicEnergy V) univ μ)
     (hVμ : Integrable V μ.toMeasure) {x : ℝ} (hx : x ∉ μ.toMeasure.support) :

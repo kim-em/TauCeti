@@ -10,6 +10,8 @@ import TauCeti.Order.Chain
 import Mathlib.Order.SuccPred.ENat
 public import Mathlib.Data.Finset.Card
 
+set_option doc.verso true
+
 /-!
 # Bounds on the height of a relation
 

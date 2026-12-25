@@ -8,28 +8,34 @@ module
 public import Mathlib.Order.Preorder.Chain
 
 import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Downward induction by Zorn's lemma
 
-If every nonempty chain of counterexamples to `P` has an upper bound that is again a
-counterexample, and `P` holds at `m` as soon as it holds at every `b > m`, then `P` holds
-everywhere: a maximal counterexample, given by `zorn_le_nonempty₀`, would be impossible.
+If every nonempty chain of counterexamples to $`P` has an upper bound that is again a
+counterexample, and $`P` holds at $`m` as soon as it holds at every $`b > m`, then $`P` holds
+everywhere: a maximal counterexample, given by {name}`zorn_le_nonempty₀`, would be impossible.
 
 ## Main results
 
-* `TauCeti.strong_decreasing_induction`: downward Zorn induction.
-* `TauCeti.strong_decreasing_induction_gt`: the same, above a fixed `a`.
+* {forward}`TauCeti.strong_decreasing_induction`: downward Zorn induction.
+* {forward}`TauCeti.strong_decreasing_induction_gt`: the same, above a fixed $`a`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.Variety.forall_gt_of_chain_counterexample` (stated above `a` there) in
-`src/Lib/Cohomology/Etale/ProperFunctors.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's lemma that every element above a chain counterexample is a counterexample (in the
+namespace New.Variety) (stated above $`a` there) in
+[src/Lib/Cohomology/Etale/ProperFunctors.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Cohomology/Etale/ProperFunctors.lean).
 
 Ports the approach of @weiwensangsang,
 [Tau Ceti PR #47828](https://github.com/TauCetiProject/TauCeti/pull/47828).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,9 +44,9 @@ namespace TauCeti
 
 variable {α : Type*} [Preorder α] {a : α} {P : α → Prop}
 
-/-- Downward induction by Zorn's lemma. If every nonempty chain of counterexamples to `P` has
-an upper bound that is a counterexample, and `P` holds at each `m` as soon as it holds at every
-`b > m`, then `P` holds everywhere. -/
+/-- Downward induction by Zorn's lemma. If every nonempty chain of counterexamples to {lean}`P` has
+an upper bound that is a counterexample, and {lean}`P` holds at each $`m` as soon as it holds at
+every $`b > m`, then {lean}`P` holds everywhere. -/
 theorem strong_decreasing_induction
     (h_chain : ∀ c ⊆ {b | ¬P b}, IsChain (· ≤ ·) c → c.Nonempty → ∃ m, ¬P m ∧ ∀ b ∈ c, b ≤ m)
     (h_step : ∀ m, (∀ b, m < b → P b) → P m) (b : α) : P b := by
@@ -49,9 +55,10 @@ theorem strong_decreasing_induction
     (fun c hc hch y hy ↦ h_chain c hc hch ⟨y, hy⟩) b hPb
   exact hm.1 <| h_step m fun _ hmd ↦ of_not_not (hm.not_prop_of_gt hmd)
 
-/-- Downward induction by Zorn's lemma above `a`. If every nonempty chain of counterexamples to
-`P` strictly above `a` has an upper bound that is a counterexample strictly above `a`, and `P`
-holds at each `m > a` as soon as it holds at every `b > m`, then `P` holds at every `b > a`. -/
+/-- Downward induction by Zorn's lemma above {lean}`a`. If every nonempty chain of counterexamples
+to {lean}`P` strictly above {lean}`a` has an upper bound that is a counterexample strictly above
+{lean}`a`, and {lean}`P` holds at each $`m > a` as soon as it holds at every $`b > m`, then
+{lean}`P` holds at every $`b > a`. -/
 theorem strong_decreasing_induction_gt
     (h_chain : ∀ c ⊆ {b | a < b ∧ ¬P b}, IsChain (· ≤ ·) c → c.Nonempty →
       ∃ m ∈ {b | a < b ∧ ¬P b}, ∀ b ∈ c, b ≤ m)

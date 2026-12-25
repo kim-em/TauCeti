@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.CompactlyGenerated.Basic
 import TauCeti.Order.SupIndep
 
+set_option doc.verso true
+
 /-!
 # Maximal disjoint elements
 
@@ -16,15 +18,15 @@ extends to a maximal such element.
 
 In a modular lattice, suppose that for each member of an independent family every element
 disjoint from it extends to a complement. Finite joins of the family inherit the property.
-For the full join `E` and an element `K` maximal among those disjoint from `E`, the join
-`E ⊔ K` contains every element whose meet with it is compact.
+For the full join $`E` and an element $`K` maximal among those disjoint from $`E`, the join
+$`E \sqcup K` contains every element whose meet with it is compact.
 -/
 
 public section
 
 variable {α ι : Type*}
 
-/-- Extend an element disjoint from `E` to one maximal among those disjoint from `E`. -/
+/-- Extend an element disjoint from {lean}`E` to one maximal among those disjoint from {lean}`E`. -/
 theorem Disjoint.exists_le_maximal_disjoint [CompleteLattice α] [IsCompactlyGenerated α]
     {E K : α} (h : Disjoint E K) :
     ∃ C, K ≤ C ∧ Maximal (Disjoint E) C := by
@@ -62,8 +64,8 @@ private theorem le_sup_of_inf_le {X E F K C : α} (hK : Maximal (Disjoint E) K)
 end
 
 /-- Suppose that for each member of an independent family disjoint elements extend to
-complements. If `K` is maximal disjoint from the join `E` of the family, every element
-`X` whose meet with `E ⊔ K` is compact lies below `E ⊔ K`. -/
+complements. If {lean}`K` is maximal disjoint from the join $`E` of the family, every element
+{lean}`X` whose meet with $`E \sqcup K` is compact lies below $`E \sqcup K`. -/
 theorem iSupIndep.le_sup_of_maximal_disjoint [CompleteLattice α] [IsModularLattice α]
     {U : ι → α} (hind : iSupIndep U)
     (hs : ∀ i K, Disjoint (U i) K → ∃ C, K ≤ C ∧ IsCompl (U i) C)

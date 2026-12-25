@@ -8,18 +8,20 @@ module
 public import Mathlib.Probability.Distributions.Binomial
 public import TauCeti.MeasureTheory.Measure.NatCast
 
+set_option doc.verso true
+
 /-!
 # Complementing binomial counts
 
-In `n` Bernoulli trials, replacing successes by failures sends the count `X` to `n - X`
-and the success probability `p` to `1 - p`. We prove the native pushforward identity,
-its cast reflection, and the corresponding random-variable laws. The identities
-include zero trials and success probabilities zero and one. The lower tails of `Bin(n, p)` are
-the upper tails of `Bin(n, 1 - p)` at the reflected threshold.
+In $`n` Bernoulli trials, replacing successes by failures sends the count $`X` to $`n - X` and the
+success probability $`p` to $`1 - p`. We prove the native pushforward identity, its cast reflection,
+and the corresponding random-variable laws. The identities include zero trials and success
+probabilities zero and one. The lower tails of $`\operatorname{Bin}(n, p)` are the upper tails of
+$`\operatorname{Bin}(n, 1 - p)` at the reflected threshold.
 
-Natural subtraction agrees with group subtraction on the almost-sure support `X ≤ n`.
+Natural subtraction agrees with group subtraction on the almost-sure support $`X \le n`.
 The finite-sum reflection argument uses Mathlib's binomial mass formula and
-`Finset.sum_range_reflect`, as in the hypergeometric complement API.
+{name}`Finset.sum_range_reflect`, as in the hypergeometric complement API.
 -/
 
 public section
@@ -47,7 +49,7 @@ theorem map_sub_binomial (n : ℕ) (p : unitInterval) :
   congr 2
   ring
 
-/-- Reflection by `x ↦ n - x` complements the cast binomial law. -/
+/-- Reflection by $`x \mapsto n - x` complements the cast binomial law. -/
 @[simp]
 theorem map_sub_map_cast_binomial {R : Type*} [AddGroupWithOne R] [MeasurableSpace R]
     [MeasurableSub R] (n : ℕ) (p : unitInterval) :
@@ -56,8 +58,9 @@ theorem map_sub_map_cast_binomial {R : Type*} [AddGroupWithOne R] [MeasurableSpa
   rw [Measure.map_sub_map_cast_of_ae_le _
     (ae_le_of_hasLaw_binomial (HasLaw.id (μ := binomial n p))), map_sub_binomial]
 
-/-- The lower tail of `Bin(n, p)` at `k` is the upper tail of `Bin(n, 1 - p)` at `n - k`: at most
-`k` successes means at least `n - k` failures. This holds for every `k`, also for `n < k`. -/
+/-- The lower tail of {lean}`Bin(n, p)` at {lean}`k` is the upper tail of
+$`\operatorname{Bin}(n, 1 - p)` at $`n - k`: at most {lean}`k` successes means at least $`n - k`
+failures. This holds for every {lean}`k`, also for $`n < k`. -/
 theorem binomial_real_Iic_eq_binomial_symm_real_Ici (n k : ℕ) (p : unitInterval) :
     Bin(n, p).real (Set.Iic k) = Bin(n, unitInterval.symm p).real (Set.Ici (n - k)) := by
   rw [← Set.Iic_def, ← Set.Ici_def, ← map_sub_binomial,
@@ -81,7 +84,8 @@ theorem sub_binomial {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   exact (⟨Measurable.of_discrete.aemeasurable, map_sub_binomial n p⟩ :
     HasLaw (fun k ↦ n - k) (binomial n (unitInterval.symm p)) (binomial n p)).comp hX
 
-/-- Reflecting a cast binomial variable by `x ↦ n - x` complements its success probability. -/
+/-- Reflecting a cast binomial variable by $`x \mapsto n - x` complements its success probability.
+-/
 theorem sub_map_cast_binomial {R : Type*} [AddGroupWithOne R] [MeasurableSpace R]
     [MeasurableSub R] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → R} {n : ℕ} {p : unitInterval} (hX : HasLaw X Bin(R, n, p) P) :

@@ -13,37 +13,46 @@ import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.Probability.Independence.Conditional
 import TauCeti.Probability.Independence.Conditional
 import TauCeti.Probability.Process.Tail.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prefix-deletion conditional-expectation identity (Kallenberg 1.3 input)
 
-For a contractable process `X`, this file proves the "prefix-deletion" conditional-expectation
-identity feeding the de Finetti martingale route: for `r ≤ m` and a measurable `B`,
+For a contractable process $`X`, this file proves the "prefix-deletion" conditional-expectation
+identity feeding the de Finetti martingale route: for $`r \le m` and a measurable $`B`,
 ```
 μ[𝟙_{(X r)⁻¹ B} | σ(U) ⊔ σ(W)] =ᵐ[μ] μ[𝟙_{(X r)⁻¹ B} | σ(W)],
 ```
-where `U ω = (X 0 ω, …, X (r-1) ω)` is the length-`r` prefix and `W = processShift X (m+1)` is the
-far tail from time `m+1`.  Informally, `X r` is conditionally independent of the prefix given the
-far tail, so conditioning the `X r`-indicator on `σ(U) ⊔ σ(W)` collapses to conditioning on `σ(W)`.
+where $`U \omega = (X 0 \omega, \ldots, X (r-1) \omega)` is the length-$`r` prefix and
+{forward_lean (ns := TauCeti.Probability.Contractable)}`W = processShift X (m+1)` is the far tail
+from time $`m+1`. Informally, $`X(r)` is conditionally independent of the prefix given the far tail,
+so conditioning the $`X(r)`-indicator on $`\sigma(U) \sqcup \sigma(W)` collapses to conditioning on
+$`\sigma(W)`.
 
 ## Main results
 
 The public interface consists of two theorems:
 
-* `Contractable.condIndep_coord_prefix_tail` — the primary conditional-independence statement:
-  for a contractable process and `r ≤ m`, `X r` is conditionally independent of the prefix `U`
-  given the far tail `W = processShift X (m+1)`, packaged as a `ProbabilityTheory.CondIndep` object.
-* `Contractable.condExp_indicator_prefix_sup_tail_eq` — the prefix-deletion drop-info identity read
-  off from that conditional independence: for `r ≤ m` and a measurable `B`,
-  `μ[𝟙_{(X r)⁻¹ B} | σ(U) ⊔ σ(W)] =ᵐ μ[𝟙_{(X r)⁻¹ B} | σ(W)]`.
+* {forward (full := TauCeti.Probability.Contractable.condIndep_coord_prefix_tail)}`Contractable.condIndep_coord_prefix_tail`
+  — the primary conditional-independence statement: for a contractable process and $`r \le m`,
+  $`X(r)` is conditionally independent of the prefix $`U` given the far tail
+  {forward_lean (ns := TauCeti.Probability.Contractable)}`W = processShift X (m+1)`, packaged as a
+  {name}`ProbabilityTheory.CondIndep` object.
+* {forward (full := TauCeti.Probability.Contractable.condExp_indicator_prefix_sup_tail_eq)}`Contractable.condExp_indicator_prefix_sup_tail_eq`
+  — the prefix-deletion drop-info identity read off from that conditional independence: for
+  $`r \le m` and a measurable $`B`,
+  $`\mu[\mathbb{1}_{X(r)^{-1}(B)} \mid \sigma(U) \sqcup \sigma(W)] \overset{\text{a.e.}}{=} \mu[\mathbb{1}_{X(r)^{-1}(B)} \mid \sigma(W)]`.
 
 The contractability-specific pair-law equality feeding the argument is internal proof machinery,
-kept `private` to this module.  The generic contraction-independence (Kallenberg 1.3) L² engine and
-the conditional-independence projection step are imported from
-`TauCeti.Probability.Independence.Conditional`.
+kept {name}`Lean.Parser.Command.private` to this module. The generic contraction-independence
+(Kallenberg 1.3) L² engine and the conditional-independence projection step are imported from
+{module}`TauCeti.Probability.Independence.Conditional`.
 
-Adapted from `cameronfreer/exchangeability` (`DeFinetti/ViaMartingale/PairLawEquality.lean`,
-`Probability/TripleLawDropInfo/*`, `Probability/CondIndep/*`).
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (the
+file DeFinetti/ViaMartingale/PairLawEquality.lean, the files under Probability/TripleLawDropInfo,
+the files under Probability/CondIndep).
 -/
 
 public section
@@ -62,10 +71,12 @@ variable [MeasurableSpace γ] {μ : Measure Ω}
 
 /-! ### The two reindexing maps -/
 
-/-- Injection `φ₀` for contractability: indices `0,…,r-1, m+1, m+2, …` (skips `r,…,m`). -/
+/-- Injection $`\varphi_0` for contractability: indices $`0,\ldots,r-1, m+1, m+2, \ldots` (skips
+$`r,\ldots,m`). -/
 private def phi0 (r m : ℕ) : ℕ → ℕ := fun n => if n < r then n else n + (m - r + 1)
 
-/-- Injection `φ₁` for contractability: indices `0,…,r, m+1, m+2, …` (skips `r+1,…,m`). -/
+/-- Injection $`\varphi_1` for contractability: indices $`0,\ldots,r, m+1, m+2, \ldots` (skips
+$`r+1,\ldots,m`). -/
 private def phi1 (r m : ℕ) : ℕ → ℕ := fun n => if n ≤ r then n else n + (m - r)
 
 private lemma phi0_strictMono (r m : ℕ) : StrictMono (phi0 r m) := by
@@ -97,8 +108,9 @@ private lemma phi1_strictMono (r m : ℕ) : StrictMono (phi1 r m) := by
 /-! ### Prefix-tail split as a measurable equivalence -/
 
 omit [MeasurableSpace Ω] in
-/-- Gluing the length-`r` prefix `i ↦ X i` onto the shifted tail `processShift X (m+1)` yields the
-`phi0`-reindexing of `X` (evaluated pointwise). -/
+/-- Gluing the length-{lean}`r` prefix $`i \mapsto X i` onto the shifted tail
+{lean}`processShift X (m+1)` yields the {name}`phi0`-reindexing of {lean}`X` (evaluated pointwise).
+-/
 private lemma prefixSplitEquiv_symm_apply_processShift {X : ℕ → Ω → α} {r m : ℕ} (hr : r ≤ m)
     (ω : Ω) (n : ℕ) :
     (prefixSplitEquiv r).symm ((fun i : Fin r => X i ω), processShift X (m + 1) ω) n
@@ -111,9 +123,9 @@ private lemma prefixSplitEquiv_symm_apply_processShift {X : ℕ → Ω → α} {
     omega
 
 omit [MeasurableSpace Ω] in
-/-- Gluing the length-`r` prefix `i ↦ X i` onto the consed tail
-`processCons (X r) (processShift X (m+1))` yields the `phi1`-reindexing of `X` (evaluated
-pointwise). -/
+/-- Gluing the length-{lean}`r` prefix $`i \mapsto X i` onto the consed tail
+{lean}`processCons (X r) (processShift X (m+1))` yields the {name}`phi1`-reindexing of {lean}`X`
+(evaluated pointwise). -/
 private lemma prefixSplitEquiv_symm_apply_processCons {X : ℕ → Ω → α} {r m : ℕ} (hr : r ≤ m)
     (ω : Ω) (n : ℕ) :
     (prefixSplitEquiv r).symm ((fun i : Fin r => X i ω),
@@ -138,10 +150,10 @@ private lemma prefixSplitEquiv_symm_apply_processCons {X : ℕ → Ω → α} {r
 
 /-! ### Pair-law equality from contractability -/
 
-/-- **Pair-law equality from contractability:** `(U, W) =ᵈ (U, W')`, where `U` is the length-`r`
-prefix, `W = processShift X (m+1)` is the far tail, and `W' = processCons (X r) W`.  Both pairs
-arise from strictly increasing reindexings (`phi0`, `phi1`) of the same contractable process, so
-they have the same law. -/
+/-- *Pair-law equality from contractability:* $`(U, W) \overset{d}{=} (U, W')`, where $`U` is the
+length-{lean}`r` prefix, {forward_lean}`W = processShift X (m+1)` is the far tail, and
+$`W' = \operatorname{processCons}(X(r), W)`. Both pairs arise from strictly increasing reindexings
+({name}`phi0`, {name}`phi1`) of the same contractable process, so they have the same law. -/
 private lemma pair_law_eq_of_contractable [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hContr : Contractable μ X) (hX : ∀ n, Measurable (X n))
     (r m : ℕ) (hr : r ≤ m) :
@@ -185,9 +197,10 @@ private lemma pair_law_eq_of_contractable [IsFiniteMeasure μ]
   rw [h0, h1, ← Measure.map_map (prefixSplitEquiv r).measurable hseq0_meas,
     ← Measure.map_map (prefixSplitEquiv r).measurable hseq1_meas, h_seq_eq]
 
-/-- **Drop-info for the prefix `U`.** For a contractable process and `r ≤ m`, conditioning the
-indicator of the prefix `U` on `σ(W') = σ(X r) ⊔ σ(W)` equals conditioning on `σ(W)`; here
-`W = processShift X (m+1)` and `W' = processCons (X r) W`. -/
+/-- *Drop-info for the prefix $`U`.* For a contractable process and $`r \le m`, conditioning the
+indicator of the prefix $`U` on $`\sigma(W') = \sigma(X r) \sqcup \sigma(W)` equals conditioning on
+$`\sigma(W)`; here {forward_lean}`W = processShift X (m+1)` and
+$`W' = \operatorname{processCons}(X(r), W)`. -/
 private lemma condExp_indicator_eq_of_contractable [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hContr : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
     {r m : ℕ} (hrm : r ≤ m) {A : Set (Fin r → α)} (hA : MeasurableSet A) :
@@ -208,10 +221,11 @@ private lemma condExp_indicator_eq_of_contractable [IsFiniteMeasure μ]
 
 /-! ### Conditional independence and the prefix-deletion identity (main target) -/
 
-/-- **Prefix/tail conditional independence.** For a contractable process and `r ≤ m`, the value
-`X r` is conditionally independent of the length-`r` prefix `U` given the far tail
-`W = processShift X (m+1)`, packaged as Mathlib's `ProbabilityTheory.CondIndep` object.  This is the
-primary result; the prefix-deletion drop-info identity is read off from it below. -/
+/-- *Prefix/tail conditional independence.* For a contractable process and $`r \le m`, the value
+{lean}`X r` is conditionally independent of the length-{lean}`r` prefix $`U` given the far tail
+{forward_lean}`W = processShift X (m+1)`, packaged as Mathlib's {name}`ProbabilityTheory.CondIndep`
+object. This is the primary result; the prefix-deletion drop-info identity is read off from it
+below. -/
 theorem Contractable.condIndep_coord_prefix_tail [StandardBorelSpace Ω] [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hContr : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
     {r m : ℕ} (hrm : r ≤ m) :
@@ -246,10 +260,11 @@ theorem Contractable.condIndep_coord_prefix_tail [StandardBorelSpace Ω] [IsFini
   -- `CondIndep σ(W) σ(X r) σ(U)`: `X r` and the prefix `U` are independent given the far tail.
   exact condIndep_of_indicator_condExp_eq hmXr hmW hmU h_drop
 
-/-- **Prefix-deletion conditional-expectation identity.** For a contractable process and `r ≤ m`,
-conditioning the indicator of `X r` on `σ(U) ⊔ σ(W)` equals conditioning on `σ(W)`, where `U` is the
-length-`r` prefix and `W = processShift X (m+1)` is the far tail.  This is read off from the
-prefix/tail conditional independence `Contractable.condIndep_coord_prefix_tail`. -/
+/-- *Prefix-deletion conditional-expectation identity.* For a contractable process and $`r \le m`,
+conditioning the indicator of {lean}`X r` on $`\sigma(U) \sqcup \sigma(W)` equals conditioning on
+$`\sigma(W)`, where $`U` is the length-{lean}`r` prefix and {forward_lean}`W = processShift X (m+1)`
+is the far tail. This is read off from the prefix/tail conditional independence
+{name}`Contractable.condIndep_coord_prefix_tail`. -/
 theorem Contractable.condExp_indicator_prefix_sup_tail_eq [StandardBorelSpace Ω] [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hContr : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
     {r m : ℕ} (hrm : r ≤ m) {B : Set α} (hB : MeasurableSet B) :

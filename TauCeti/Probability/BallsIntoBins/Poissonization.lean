@@ -12,36 +12,42 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Probability.Distributions.Categorical.Uniform
 import TauCeti.Probability.Distributions.Multinomial.Sampling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poissonization of the loads of balls in bins
 
-Throw `m` balls independently and uniformly into `n ≥ 1` bins. An outcome is `ω : Fin m → Fin n`,
-the bin of each ball, and `TauCeti.load 1 ω j` is the number of balls in bin `j`. This file
-compares the law of the load vector with the law of `n` independent Poisson loads of mean `m / n`.
+Throw $`m` balls independently and uniformly into $`n \ge 1` bins. An outcome is
+{forward_lean (ns := TauCeti)}`(ω : Fin m → Fin n)`, the bin of each ball, and
+{forward_lean}`(TauCeti.load 1 (ω : Fin m → Fin n) j : ℕ)` is the number of balls in bin $`j`. This
+file compares the law of the load vector with the law of $`n` independent Poisson loads of
+mean $`m / n`.
 
-For `n ≥ 1`, the load vector has the multinomial law of `m` trials with equal weights. The product
-of the Poisson laws, restricted to the vectors of sum `m`, is that multinomial law times the
-Poisson mass `Po(m){m} = e^(-m) m^m / m!`. For `m ≥ 1`, the upper Stirling bound
-`m! ≤ e √m (m / e)^m` holds, and it bounds the inverse of this mass by `e √m`. This comparison
-holds for a multinomial law with any weights. For `n = 0` and `m ≥ 1` there is no outcome, the
-uniform law is `0`, and the comparison is trivial.
+For $`n \ge 1`, the load vector has the multinomial law of $`m` trials with equal weights. The
+product of the Poisson laws, restricted to the vectors of sum $`m`, is that multinomial law times
+the Poisson mass $`\operatorname{Po}(m)\{m\} = e^{-m} m^m / m!`. For $`m \ge 1`, the upper Stirling
+bound $`m! \le e \sqrt{m} (m / e)^m` holds, and it bounds the inverse of this mass by $`e \sqrt{m}`.
+This comparison holds for a multinomial law with any weights. For $`n = 0` and $`m \ge 1` there is
+no outcome, the uniform law is $`0`, and the comparison is trivial.
 
 ## Main statements
 
-* `TauCeti.Probability.map_load_one_uniformOn`: under the uniform law, the load vector has the
-  multinomial law with equal weights.
-* `TauCeti.Probability.lintegral_load_le_poisson`: for `m ≥ 1` balls, `n` bins and every function
-  `f ≥ 0` of the load vector, the lower integral of `f (load 1 ω)` under the uniform law is at
-  most `e √m` times the lower integral of `f` under `n` independent Poisson laws of mean `m / n`.
-  For `n ≥ 1` this compares two means; for `n = 0` the left side is `0`.
+* {forward}`TauCeti.Probability.map_load_one_uniformOn`: under the uniform law, the load vector has
+  the multinomial law with equal weights.
+* {forward}`TauCeti.Probability.lintegral_load_le_poisson`: for $`m \ge 1` balls, $`n` bins and
+  every function $`f \ge 0` of the load vector, the lower integral of
+  $`f(\operatorname{load}(1, \omega))` under the uniform law is at most $`e \sqrt{m}` times the
+  lower integral of $`f` under $`n` independent Poisson laws of mean $`m / n`. For $`n \ge 1` this
+  compares two means; for $`n = 0` the left side is $`0`.
 
 ## References
 
-* M. Mitzenmacher, *The power of two choices in randomized load balancing*, PhD thesis,
+* M. Mitzenmacher, _The power of two choices in randomized load balancing_, PhD thesis,
   University of California, Berkeley, 1996, Section 2.3, Theorem 2.11, p. 28. It proves the
-  inequality with the factor `√(2 π e m)`, and it adapts an argument of Gonnet.
-* G. Gonnet, *Expected length of the longest probe sequence in hash code searching*, J. ACM 28
+  inequality with the factor $`\sqrt{2 \pi e m}`, and it adapts an argument of Gonnet.
+* G. Gonnet, _Expected length of the longest probe sequence in hash code searching_, J. ACM 28
   (1981), no. 2, 289-304.
 -/
 
@@ -54,8 +60,8 @@ open scoped ENNReal NNReal Nat
 
 namespace TauCeti.Probability
 
-/-- Under the uniform law on the outcomes `J → I`, the load vector has the multinomial law of
-`card J` trials with equal weights. -/
+/-- Under the uniform law on the outcomes $`J \to I`, the load vector has the multinomial law of
+$`\operatorname{card} J` trials with equal weights. -/
 @[simp]
 theorem map_load_one_uniformOn {J I : Type*} [Fintype J] [Fintype I] [Nonempty I] [DecidableEq I]
     [MeasurableSpace I] [MeasurableSingletonClass I] :
@@ -66,10 +72,11 @@ theorem map_load_one_uniformOn {J I : Type*} [Fintype J] [Fintype I] [Nonempty I
   rw [uniformOn_univ_pi (ι := J) (Ω := fun _ ↦ I), ← categoricalMeasure_toNNReal_barycenter,
     hload, map_card_filter_pi_categoricalMeasure]
 
-/-- **Poissonization.** For `m ≥ 1` balls, `n` bins and every function `f ≥ 0` of the load
-vector, the lower integral of `f (load 1 ω)` under the uniform law is at most `e √m` times the
-lower integral of `f` under `n` independent Poisson laws of mean `m / n`. For `n ≥ 1` the two
-sides are means of `f`; for `n = 0` there is no outcome and the left side is `0`. -/
+/-- *Poissonization.* For $`m \ge 1` balls, {lean}`n` bins and every function $`f \ge 0` of the load
+vector, the lower integral of $`f(\operatorname{load}(1, \omega))` under the uniform law is at most
+$`e \sqrt{m}` times the lower integral of {lean}`f` under {lean}`n` independent Poisson laws of mean
+$`m / n`. For $`n \ge 1` the two sides are means of {lean}`f`; for $`n = 0` there is no outcome and
+the left side is $`0`. -/
 theorem lintegral_load_le_poisson {m n : ℕ} (hm : 1 ≤ m) (f : (Fin n → ℕ) → ℝ≥0∞) :
     ∫⁻ ω, f (load 1 ω) ∂(uniformOn (Set.univ : Set (Fin m → Fin n))) ≤
       ENNReal.ofReal (exp 1 * √(m : ℝ)) *
@@ -89,8 +96,8 @@ theorem lintegral_load_le_poisson {m n : ℕ} (hm : 1 ≤ m) (f : (Fin n → ℕ
     |>.multinomialMeasure_le_exp_one_mul_sqrt_smul_pi_poissonMeasure hm) le_rfl).trans ?_
   rw [lintegral_smul_measure, smul_eq_mul]
 
-/-- The probability of any load event is at most `e √m` times its probability under
-independent Poisson loads of mean `m / n`. -/
+/-- The probability of any load event is at most $`e \sqrt{m}` times its probability under
+independent Poisson loads of mean $`m / n`. -/
 theorem measureReal_load_preimage_le_poisson {m n : ℕ} (hm : 1 ≤ m) (s : Set (Fin n → ℕ)) :
     (uniformOn (Set.univ : Set (Fin m → Fin n))).real (load 1 ⁻¹' s) ≤
       exp 1 * √(m : ℝ) * (Measure.pi fun _ : Fin n ↦ poissonMeasure ((m : ℝ≥0) / n)).real s := by

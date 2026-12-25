@@ -9,27 +9,35 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Cover
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals of a distributive lattice spanned by their atoms
 
-Let `L` be a distributive lattice, `s ≤ t`, and let `A` be a finite set of atoms `a` of `[s, t]`,
-that is `s ⋖ a ≤ t`. If `t` is the only element of `[s, t]` lying above every `a ∈ A`, then
-`[s, t]` is boolean: `B ↦ s ⊔ ⨆ b ∈ B, b` is an order isomorphism from the subsets of `A` onto
-`[s, t]`, with inverse `x ↦ {a ∈ A | a ≤ x}`. The join is written as the nonempty supremum
-`(insert s B).sup' _ id` since `L` need not have a bottom element.
+Let $`L` be a distributive lattice, $`s \le t`, and let $`A` be a finite set of atoms $`a` of
+$`[s, t]`, that is $`s \lessdot a \le t`. If $`t` is the only element of $`[s, t]` lying above every
+$`a \in A`, then $`[s, t]` is boolean: $`B \mapsto s \sqcup \bigsqcup_{b \in B} b` is an order
+isomorphism from the subsets of $`A` onto $`[s, t]`, with inverse
+$`x \mapsto \{a \in A \mid a \le x\}`. The join is written as the nonempty supremum
+{name}`Finset.sup'` of {name}`id` over $`\{s\} \cup B` (built with {name}`insert`), since $`L` need
+not have a bottom element.
 
-Both inverse laws come from the identity `x ⊓ (s ⊔ ⨆ b ∈ B, b) = s ⊔ ⨆ b ∈ B, b ≤ x, b` for
-`s ≤ x` and `B ⊆ A`, which holds by distributivity because `x ⊓ b` is `b` or `s` for an atom `b`.
+Both inverse laws come from the identity
+$`x \sqcap (s \sqcup \bigsqcup_{b \in B} b) = s \sqcup \bigsqcup_{b \in B,\, b \le x} b` for
+$`s \le x` and $`B \subseteq A`, which holds by distributivity because $`x \sqcap b` is $`b` or $`s`
+for an atom $`b`.
 
 ## Main declarations
 
-* `Finset.inf_sup'_insert_of_covBy`: the identity above.
-* `Finset.IccOrderIsoIccOfCovBy`: the order isomorphism between the subsets of `A` and `[s, t]`.
+* {forward}`Finset.inf_sup'_insert_of_covBy`: the identity above.
+* {forward}`Finset.IccOrderIsoIccOfCovBy`: the order isomorphism between the subsets of $`A` and
+  $`[s, t]`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Example 3.9.6.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Example 3.9.6.
 -/
 
 public section
@@ -38,8 +46,9 @@ namespace Finset
 
 variable {L : Type*} [DistribLattice L] [DecidableEq L] [DecidableLE L]
 
-/-- If every `b ∈ B` covers `s` and `s ≤ x`, then `x ⊓ (s ⊔ ⨆ b ∈ B, b) = s ⊔ ⨆ b ∈ B, b ≤ x, b`:
-the meet of `x` with the join of `insert s B` is the join of `insert s {b ∈ B | b ≤ x}`. -/
+/-- If every $`b \in B` covers {lean}`s` and $`s \le x`, then
+$`x \sqcap (s \sqcup \bigsqcup_{b \in B} b) = s \sqcup \bigsqcup_{b \in B,\, b \le x} b`: the meet
+of {lean}`x` with the join of {lean}`insert s B` is the join of {lean}`insert s {b ∈ B | b ≤ x}`. -/
 theorem inf_sup'_insert_of_covBy {s x : L} (hsx : s ≤ x) {B : Finset L}
     (hB : ∀ b ∈ B, s ⋖ b) :
     x ⊓ (insert s B).sup' (insert_nonempty s B) id =
@@ -58,9 +67,11 @@ theorem inf_sup'_insert_of_covBy {s x : L} (hsx : s ≤ x) {B : Finset L}
 
 variable {s t : L} {A : Finset L}
 
-/-- If `A` is a finite set of atoms `s ⋖ a ≤ t` of `[s, t]` in a distributive lattice and `t` is
-the only element of `[s, t]` lying above all of them, then `B ↦ s ⊔ ⨆ b ∈ B, b` is an order
-isomorphism from the subsets of `A` onto `[s, t]`, with inverse `x ↦ {a ∈ A | a ≤ x}`. -/
+/-- If {lean}`A` is a finite set of atoms $`s \lessdot a \le t` of $`[s, t]` in a distributive
+lattice and {lean}`t` is the only element of $`[s, t]` lying above all of them, then
+$`B \mapsto s \sqcup \bigsqcup_{b \in B} b` is an order isomorphism from the subsets of {lean}`A`
+onto $`[s, t]`, with inverse $`x \mapsto \{a \in A \mid a \le x\}`.
+-/
 def IccOrderIsoIccOfCovBy (hA : ∀ a ∈ A, s ⋖ a ∧ a ≤ t) (hst : s ≤ t)
     (h : ∀ u ∈ Set.Icc s t, (∀ a ∈ A, a ≤ u) → u = t) :
     Set.Icc (∅ : Finset L) A ≃o Set.Icc s t :=
@@ -97,7 +108,8 @@ def IccOrderIsoIccOfCovBy (hA : ∀ a ∈ A, s ⋖ a ∧ a ≤ t) (hst : s ≤ t
     (fun _ _ hBB' => sup'_mono id (insert_subset_insert s hBB') (insert_nonempty _ _))
     fun _ _ hxy _ ha => mem_filter.2 ⟨(mem_filter.1 ha).1, (mem_filter.1 ha).2.trans hxy⟩
 
-/-- `Finset.IccOrderIsoIccOfCovBy` sends `B` to the join `s ⊔ ⨆ b ∈ B, b`. -/
+/-- {name}`Finset.IccOrderIsoIccOfCovBy` sends {lean}`B` to the join
+$`s \sqcup \bigsqcup_{b \in B} b`. -/
 @[simp]
 theorem coe_IccOrderIsoIccOfCovBy_apply (hA : ∀ a ∈ A, s ⋖ a ∧ a ≤ t) (hst : s ≤ t)
     (h : ∀ u ∈ Set.Icc s t, (∀ a ∈ A, a ≤ u) → u = t) (B : Set.Icc (∅ : Finset L) A) :
@@ -105,7 +117,8 @@ theorem coe_IccOrderIsoIccOfCovBy_apply (hA : ∀ a ∈ A, s ⋖ a ∧ a ≤ t) 
       (insert s (B : Finset L)).sup' (insert_nonempty _ _) id := by
   rfl
 
-/-- The inverse of `Finset.IccOrderIsoIccOfCovBy` sends `x` to the atoms `a ∈ A` below `x`. -/
+/-- The inverse of {name}`Finset.IccOrderIsoIccOfCovBy` sends {lean}`x` to the atoms $`a \in A`
+below {lean}`x`. -/
 @[simp]
 theorem coe_IccOrderIsoIccOfCovBy_symm_apply (hA : ∀ a ∈ A, s ⋖ a ∧ a ≤ t) (hst : s ≤ t)
     (h : ∀ u ∈ Set.Icc s t, (∀ a ∈ A, a ≤ u) → u = t) (x : Set.Icc s t) :

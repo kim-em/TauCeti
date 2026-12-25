@@ -9,30 +9,35 @@ public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.Probability.Process.FiniteGrid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standardized Brownian increments
 
-This file defines `TauCeti.normalizedBrownianIncrements`, the increments on a finite time grid
-divided by the square roots of their interval lengths. It proves measurability when the
-grid observations are measurable and, for a strictly increasing grid and a pre-Brownian process,
-the product standard Gaussian law. No path regularity or filtration is required. Empty increment
-vectors and positive initial dates are allowed; the vector does not include the initial observation.
-The increment sigma algebra is contained in the observation sigma algebra. On a strictly
-increasing grid starting at zero, claims valued in a completely metrizable space are a.e.
-strongly measurable from the increments exactly when they are so from the observations.
-This specializes `TauCeti.aestronglyMeasurable_comap_fin_succ_iff_increments`.
+This file defines {forward}`TauCeti.normalizedBrownianIncrements`, the increments on a finite time
+grid divided by the square roots of their interval lengths. It proves measurability when the grid
+observations are measurable and, for a strictly increasing grid and a pre-Brownian process, the
+product standard Gaussian law. No path regularity or filtration is required. Empty increment vectors
+and positive initial dates are allowed; the vector does not include the initial observation. The
+increment sigma algebra is contained in the observation sigma algebra. On a strictly increasing grid
+starting at zero, claims valued in a completely metrizable space are a.e. strongly measurable from
+the increments exactly when they are so from the observations. This specializes
+{name}`TauCeti.aestronglyMeasurable_comap_fin_succ_iff_increments`.
 
-For the L² pullback range characterization and Hermite expansions of observation-measurable
-claims on grids starting at zero, import `TauCeti/Probability/BrownianMotion/Hermite/Basic.lean`.
-For general increment-measurable claims, import
-`TauCeti/Probability/Distributions/Gaussian/Hermite/Pi/Pullback.lean` and apply
-`ProbabilityTheory.HasLaw.hasSum_gaussianVectorHermite_of_aestronglyMeasurable` to
-`ProbabilityTheory.IsPreBrownianReal.hasLaw_normalizedBrownianIncrements`, supplying
+For the L² pullback range characterization and Hermite expansions of observation-measurable claims
+on grids starting at zero, import
+{module -checked}`TauCeti.Probability.BrownianMotion.Hermite.Basic`. For general
+increment-measurable claims, import
+{module -checked}`TauCeti.Probability.Distributions.Gaussian.Hermite.Pi.Pullback` and apply
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Pi.Pullback")}`ProbabilityTheory.HasLaw.hasSum_gaussianVectorHermite_of_aestronglyMeasurable`
+to {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_normalizedBrownianIncrements`, supplying
 measurability of the increment vector separately. That API uses the existing product Gaussian
-Hermite basis `TauCeti.gaussianHermitePiBasis`.
-The finite-dimensional Gaussian expansion underlying Brownian martingale representation is
-described in Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, second edition, §3.4.
+Hermite basis
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Pi.Basis")}`TauCeti.gaussianHermitePiBasis`.
+The finite-dimensional Gaussian expansion underlying Brownian martingale representation is described
+in Karatzas and Shreve, _Brownian Motion and Stochastic Calculus_, second edition, §3.4.
 -/
 
 public section

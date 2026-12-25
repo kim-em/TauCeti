@@ -10,19 +10,23 @@ public import TauCeti.Probability.BrownianMotion.Vector.InnerProduct
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic and cross-increment sums of Brownian projections
 
-`IsPreBrownian.tendstoInMeasure_quadraticSum_inner` scales the scalar Brownian quadratic-sum
-limit to a projection onto an arbitrary vector using
-`IsPreBrownian.isPreBrownianReal_norm_inv_mul_inner`.
-`IsPreBrownian.tendstoInMeasure_covariationSum_inner` gives the cross-increment limit for two
-projections by `tendstoInMeasure_covariationSum`.
-`IsPreBrownianVector.tendstoInMeasure_covariationSum_sum_mul` states the cross-increment limit in
-coordinates: for independent pre-Brownian coordinates `B i`, the real linear combinations
-`∑ i, u i * B i` and `∑ i, v i * B i` have cross-increment sums converging to
-`(∑ i, u i * v i) * (b - a)`.
+{forward (full := TauCeti.Probability.IsPreBrownian.tendstoInMeasure_quadraticSum_inner)}`IsPreBrownian.tendstoInMeasure_quadraticSum_inner`
+scales the scalar Brownian quadratic-sum limit to a projection onto an arbitrary vector using
+{name (full := TauCeti.Probability.IsPreBrownian.isPreBrownianReal_norm_inv_mul_inner)}`IsPreBrownian.isPreBrownianReal_norm_inv_mul_inner`.
+{forward (full := TauCeti.Probability.IsPreBrownian.tendstoInMeasure_covariationSum_inner)}`IsPreBrownian.tendstoInMeasure_covariationSum_inner`
+gives the cross-increment limit for two projections by
+{name (full := TauCeti.Probability.tendstoInMeasure_covariationSum)}`tendstoInMeasure_covariationSum`.
+{forward (full := TauCeti.Probability.IsPreBrownianVector.tendstoInMeasure_covariationSum_sum_mul)}`IsPreBrownianVector.tendstoInMeasure_covariationSum_sum_mul`
+states the cross-increment limit in coordinates: for independent pre-Brownian coordinates $`B(i)`,
+the real linear combinations $`\sum_i u(i) \cdot B(i)` and $`\sum_i v(i) \cdot B(i)` have
+cross-increment sums converging to $`\left(\sum_i u(i) \cdot v(i)\right) \cdot (b - a)`.
 -/
 
 public section
@@ -37,8 +41,9 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProduc
     {ι : Type*} {l : Filter ι} {N : ι → ℕ} {grid : ∀ k, Fin (N k + 1) → ℝ≥0}
     {a b : ℝ≥0} {δ : ι → ℝ}
 
-/-- The quadratic sums of `⟪u, W⟫` converge in probability to `‖u‖ ^ 2 * (b - a)`
-along any vanishing-mesh family of nondecreasing grids from `a` to `b`. -/
+/-- The quadratic sums of $`\langle u, W \rangle` converge in probability to
+$`\|u\|^2 \cdot (b - a)` along any vanishing-mesh family of nondecreasing grids from {lean}`a` to
+{lean}`b`. -/
 theorem tendstoInMeasure_quadraticSum_inner (hW : IsPreBrownian W P) (u : E)
     (ht : ∀ k, Monotone (grid k)) (ha : ∀ k, grid k 0 = a)
     (hb : ∀ k, grid k (Fin.last (N k)) = b)
@@ -64,8 +69,10 @@ theorem tendstoInMeasure_quadraticSum_inner (hW : IsPreBrownian W P) (u : E)
   rw [hscaled] at h
   exact h
 
-/-- The cross-increment sums of `⟪u, W⟫` and `⟪v, W⟫` converge in probability to
-`⟪u, v⟫ * (b - a)` along nondecreasing grids from `a` to `b` with vanishing mesh. -/
+/-- The cross-increment sums of $`\langle u, W \rangle` and $`\langle v, W \rangle` converge in
+probability to {lean}`⟪u, v⟫ * (b - a)` along nondecreasing grids from {lean}`a` to {lean}`b` with
+vanishing mesh.
+-/
 theorem tendstoInMeasure_covariationSum_inner (hW : IsPreBrownian W P) (u v : E)
     (ht : ∀ k, Monotone (grid k)) (ha : ∀ k, grid k 0 = a)
     (hb : ∀ k, grid k (Fin.last (N k)) = b)
@@ -91,9 +98,10 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω} {B :
     {κ : Type*} {l : Filter κ} {N : κ → ℕ} {grid : ∀ k, Fin (N k + 1) → ℝ≥0}
     {a b : ℝ≥0} {δ : κ → ℝ}
 
-/-- The cross-increment sums of two real linear combinations `∑ i, u i * B i` and
-`∑ i, v i * B i` of the coordinates of a finite vector pre-Brownian motion converge in probability
-to `(∑ i, u i * v i) * (b - a)` along nondecreasing grids from `a` to `b` with vanishing mesh. -/
+/-- The cross-increment sums of two real linear combinations $`\sum_i u(i) \cdot B(i)` and
+$`\sum_i v(i) \cdot B(i)` of the coordinates of a finite vector pre-Brownian motion converge in
+probability to {lean}`(∑ i, u i * v i) * (b - a)` along nondecreasing grids from {lean}`a` to
+{lean}`b` with vanishing mesh. -/
 theorem tendstoInMeasure_covariationSum_sum_mul (hB : IsPreBrownianVector B P) (u v : ι → ℝ)
     (ht : ∀ k, Monotone (grid k)) (ha : ∀ k, grid k 0 = a)
     (hb : ∀ k, grid k (Fin.last (N k)) = b)

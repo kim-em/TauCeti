@@ -15,38 +15,44 @@ import TauCeti.Probability.Finance.SimpleStrategy.Energy
 import TauCeti.Probability.Martingale.LpLimit
 import TauCeti.Probability.Martingale.MaximalInequality.Basic
 import TauCeti.Probability.Process.AccumulatedEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # L² theory of the Itô stochastic integral
 
-For a `TauCeti.BrownianIntegrable` integrand `H` and a filtered pre-Brownian motion `W`, the
-characterization in `TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry` identifies any Itô
-integral `I` satisfying `TauCeti.Probability.IsItoIntegral ℱ P W H I` almost surely at each finite
-horizon `T` with the terminal `L²` integral `hW.l2Integral T`. Extending
-`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry`, this module establishes:
+For a {name}`TauCeti.BrownianIntegrable` integrand $`H` and a filtered pre-Brownian motion $`W`, the
+characterization in {module}`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry` identifies
+any Itô integral $`I` satisfying {forward_lean}`TauCeti.Probability.IsItoIntegral ℱ P W H I` almost
+surely at each finite horizon $`T` with the terminal $`L^2` integral
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.l2Integral` of $`hW` at $`T`. Extending
+{module}`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry`, this module establishes:
 
-* `TauCeti.Probability.IsItoIntegral.continuous_toLp` and
-  `TauCeti.Probability.IsItoIntegral.tendsto_eLpNorm_sub`: `L²(P)` time continuity of the integral
-  process.
-* `TauCeti.Probability.IsItoIntegral.integral_eq_zero`: zero expectation at every horizon.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.tendsto_measure_exists_le_simpleGains_sub_lt`:
-  Doob uniform approximation on `[0, T]` by elementary gains.
-* `TauCeti.Probability.IsItoIntegral.martingale_sq_sub`,
-  `TauCeti.Probability.IsItoIntegral.setIntegral_sub_sq`,
-  `TauCeti.Probability.IsItoIntegral.condExp_sub_sq`,
-  `TauCeti.Probability.IsFilteredPreBrownianReal.withDensity_sq_predictableMeasure_Ioc_prod`, and
-  `eq_withDensity_sq_predictableMeasure_of_Ioc_prod`: square compensation, conditional square
-  increments on predictable rectangles, and identification of the integral's finite-horizon
-  predictable measure with `(ℱ.predictableMeasure P T).withDensity (fun p ↦ ‖H p.1 p.2‖ₑ ^ 2)`.
+* {forward}`TauCeti.Probability.IsItoIntegral.continuous_toLp` and
+  {forward}`TauCeti.Probability.IsItoIntegral.tendsto_eLpNorm_sub`: $`L^2(P)` time continuity of the
+  integral process.
+* {forward}`TauCeti.Probability.IsItoIntegral.integral_eq_zero`: zero expectation at every horizon.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.tendsto_measure_exists_le_simpleGains_sub_lt`:
+  Doob uniform approximation on $`[0, T]` by elementary gains.
+* {forward}`TauCeti.Probability.IsItoIntegral.martingale_sq_sub`,
+  {forward}`TauCeti.Probability.IsItoIntegral.setIntegral_sub_sq`,
+  {forward}`TauCeti.Probability.IsItoIntegral.condExp_sub_sq`,
+  {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.withDensity_sq_predictableMeasure_Ioc_prod`,
+  and
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.eq_withDensity_sq_predictableMeasure_of_Ioc_prod)}`eq_withDensity_sq_predictableMeasure_of_Ioc_prod`:
+  square compensation, conditional square increments on predictable rectangles, and identification
+  of the integral's finite-horizon predictable measure with
+  $`(\mathcal{F}.\operatorname{predictableMeasure}(P, T)).\operatorname{withDensity}(p \mapsto \|H(p_1, p_2)\|_e^2)`.
 
-Except where path continuity of `W` is required for Doob uniform approximation, none of these
-results assume path continuity of `W` or usual conditions on `ℱ`.
+Except where path continuity of $`W` is required for Doob uniform approximation, none of these
+results assume path continuity of $`W` or usual conditions on $`\mathcal{F}`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Springer, 1999, Chapter IV, §2.
 -/
 
@@ -62,13 +68,13 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
   {W H I : ℝ≥0 → Ω → ℝ}
 
-/-! ### `L²(P)` continuity and zero expectation -/
+/-! ### $`L^2(P)` continuity and zero expectation -/
 
 namespace IsItoIntegral
 
-/-- **`L²(P)` time continuity**: the `L²(P)` class `t ↦ (hI.memLp hW hH t).toLp (I t)` of a
-continuous Itô integral of a `BrownianIntegrable` integrand varies continuously in `t`, without
-assuming path continuity of `W`. -/
+/-- *$`L^2(P)` time continuity*: the $`L^2(P)` class {lean}`fun t ↦ (hI.memLp hW hH t).toLp (I t)`
+of a continuous Itô integral of a {name}`BrownianIntegrable` integrand varies continuously in $`t`,
+without assuming path continuity of {lean}`W`. -/
 theorem continuous_toLp (hW : IsFilteredPreBrownianReal ℱ W P)
     (hH : BrownianIntegrable ℱ P H) (hI : IsItoIntegral ℱ P W H I) :
     Continuous fun t : ℝ≥0 ↦ (hI.memLp hW hH t).toLp (I t) := by
@@ -109,8 +115,8 @@ theorem continuous_toLp (hW : IsFilteredPreBrownianReal ℱ W P)
   · rw [← eLpNorm_neg, neg_sub, hI.eLpNorm_sub_eq hW hH hle, uIoc_of_ge hle]
     exact eLpNorm_mono_measure _ (Measure.prod_mono (timeMeasure_mono le_self_add) le_rfl)
 
-/-- Every continuous Itô integral of a `BrownianIntegrable` integrand has expectation zero at every
-horizon, without assuming path continuity of `W` or adaptation of `I`. -/
+/-- Every continuous Itô integral of a {name}`BrownianIntegrable` integrand has expectation zero at
+every horizon, without assuming path continuity of {lean}`W` or adaptation of {lean}`I`. -/
 theorem integral_eq_zero (hW : IsFilteredPreBrownianReal ℱ W P)
     (hH : BrownianIntegrable ℱ P H) (hI : IsItoIntegral ℱ P W H I) (T : ℝ≥0) :
     ∫ ω, I T ω ∂P = 0 :=
@@ -118,8 +124,8 @@ theorem integral_eq_zero (hW : IsFilteredPreBrownianReal ℱ W P)
 
 end IsItoIntegral
 
-/-- **L² time continuity of the Itô integral.** Against a pre-Brownian motion, every Itô integral
-of a Brownian-integrable integrand is continuous in `L²(P)` as a function of time. -/
+/-- *L² time continuity of the Itô integral.* Against a pre-Brownian motion, every Itô integral
+of a Brownian-integrable integrand is continuous in $`L^2(P)` as a function of time. -/
 theorem IsItoIntegral.tendsto_eLpNorm_sub (hI : IsItoIntegral ℱ P W H I)
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H) (t : ℝ≥0) :
     Tendsto (fun s ↦ eLpNorm (I s - I t) 2 P) (𝓝 t) (𝓝 0) :=
@@ -128,10 +134,10 @@ theorem IsItoIntegral.tendsto_eLpNorm_sub (hI : IsItoIntegral ℱ P W H I)
 
 /-! ### Doob uniform approximation -/
 
-/-- **Doob uniform approximation for elementary gains.** If simple holdings with square-integrable
-left-measurable heights converge in `L²` on `(0, T] × Ω` to a Brownian-integrable integrand `H`,
-then against an almost surely continuous pre-Brownian motion their elementary gains converge
-uniformly on `[0, T]` in outer probability to any Itô integral of `H`. -/
+/-- *Doob uniform approximation for elementary gains.* If simple holdings with square-integrable
+left-measurable heights converge in $`L^2` on $`(0, T] \times \Omega` to a Brownian-integrable
+integrand {lean}`H`, then against an almost surely continuous pre-Brownian motion their elementary
+gains converge uniformly on $`[0, T]` in outer probability to any Itô integral of {lean}`H`. -/
 theorem IsFilteredPreBrownianReal.tendsto_measure_exists_le_simpleGains_sub_lt
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hWc : ∀ᵐ ω ∂P, Continuous fun t ↦ W t ω)
@@ -213,10 +219,10 @@ private theorem exists_martingale_sq_sub_ae_eq (hW : IsFilteredPreBrownianReal �
         (fun ω ↦ B k t ω - ∫ s, H s ω ^ 2 ∂timeMeasure t) := by ext ω; simp; ring
   rw [hsplit]; exact eLpNorm_sub_le le_rfl
 
-/-- **L² Itô square compensation (quadratic variation bracket).** For a Brownian-integrable
-integrand and a strongly adapted Itô integral `I`, the process
-`I t ^ 2 - ∫ s, H s ^ 2 ∂timeMeasure t` is a true martingale on the raw filtration.
-Path continuity of `W` is not required. -/
+/-- *L² Itô square compensation (quadratic variation bracket).* For a Brownian-integrable integrand
+and a strongly adapted Itô integral {lean}`I`, the process
+{lean}`fun t ω ↦ I t ω ^ 2 - ∫ s, H s ω ^ 2 ∂timeMeasure t` is a true martingale on the raw
+filtration. Path continuity of {lean}`W` is not required. -/
 theorem IsItoIntegral.martingale_sq_sub (hI : IsItoIntegral ℱ P W H I)
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H)
     (hI_adapt : StronglyAdapted ℱ I) :
@@ -228,10 +234,11 @@ theorem IsItoIntegral.martingale_sq_sub (hI : IsItoIntegral ℱ P W H I)
       (hH.isStronglyPredictable.stronglyAdapted_integral_sq_timeMeasure t))
     fun t ↦ (hZI t).mono fun ω hω ↦ by dsimp only; rw [hω]
 
-/-- **Set-integral square increment on predictable rectangles.** For any Itô integral `I` of a
-Brownian-integrable integrand `H`, the second moment of `I t - I s` over an `ℱ s`-measurable
-event `A` equals the integral of the elapsed square energy `∫_(s, t] H_r² dr` over `A`. Neither
-strong adaptedness of `I` nor path continuity of `W` is required. -/
+/-- *Set-integral square increment on predictable rectangles.* For any Itô integral {lean}`I` of a
+Brownian-integrable integrand {lean}`H`, the second moment of {lean}`I t - I s` over an
+{lean}`ℱ s`-measurable event {lean}`A` equals the integral of the elapsed square energy
+$`\int_{s, t] H_r^2 d}` over {lean}`A`. Neither strong adaptedness of {lean}`I` nor path continuity
+of {lean}`W` is required. -/
 theorem IsItoIntegral.setIntegral_sub_sq (hI : IsItoIntegral ℱ P W H I)
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H)
     {s t : ℝ≥0} (hst : s ≤ t) {A : Set Ω} (hA : MeasurableSet[ℱ s] A) :
@@ -253,8 +260,9 @@ theorem IsItoIntegral.setIntegral_sub_sq (hI : IsItoIntegral ℱ P W H I)
   rw [integral_sub hZt2 hAt, integral_sub hZs2 hAs] at hMeq
   linarith
 
-/-- **Conditional square-increment identity.** For any Itô integral `I` of a Brownian-integrable
-integrand `H`, `E[(I t - I s)² | ℱ s] = E[∫_(s, t] H_r² dr | ℱ s]` almost surely for `s ≤ t`. -/
+/-- *Conditional square-increment identity.* For any Itô integral {lean}`I` of a Brownian-integrable
+integrand {lean}`H`, $`E[(I t - I s)^2 | \mathcal{F} s] = E[\int_{s, t] H_r^2 dr | \mathcal{F} s}`
+almost surely for $`s \le t`. -/
 theorem IsItoIntegral.condExp_sub_sq (hI : IsItoIntegral ℱ P W H I)
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H)
     {s t : ℝ≥0} (hst : s ≤ t) :
@@ -274,11 +282,11 @@ theorem IsItoIntegral.condExp_sub_sq (hI : IsItoIntegral ℱ P W H I)
   rw [setIntegral_condExp (ℱ.le s) hdiff_int hA]
   exact (hI.setIntegral_sub_sq hW hH hst hA).symm
 
-/-- **Finite-horizon predictable measure on predictable rectangles.** For any Itô integral `I`
-of a Brownian-integrable integrand `H` and any `T : ℝ≥0`, the squared-integrand measure
-`(ℱ.predictableMeasure P T).withDensity (fun p ↦ ‖H p.1 p.2‖ₑ ^ 2)` assigns to every
-predictable rectangle `Ioc s t ×ˢ A` (`s ≤ t`, `A ∈ ℱ s`) the value
-`ENNReal.ofReal (∫ ω in A, (I (min t T) ω - I (min s T) ω) ^ 2 ∂P)`. -/
+/-- *Finite-horizon predictable measure on predictable rectangles.* For any Itô integral {lean}`I`
+of a Brownian-integrable integrand {lean}`H` and any $`T : \mathbb{R}\ge0`, the squared-integrand
+measure {lean}`(ℱ.predictableMeasure P T).withDensity (fun p ↦ ‖H p.1 p.2‖ₑ ^ 2)` assigns to every
+predictable rectangle {lean}`Ioc s t ×ˢ A` ($`s \le t`, $`A \in \mathcal{F} s`) the value
+{lean}`ENNReal.ofReal (∫ ω in A, (I (min t T) ω - I (min s T) ω) ^ 2 ∂P)`. -/
 theorem IsFilteredPreBrownianReal.withDensity_sq_predictableMeasure_Ioc_prod
     (hW : IsFilteredPreBrownianReal ℱ W P)
     (hH : BrownianIntegrable ℱ P H) (hI : IsItoIntegral ℱ P W H I)
@@ -311,10 +319,11 @@ theorem IsFilteredPreBrownianReal.withDensity_sq_predictableMeasure_Ioc_prod
       Ioc_eq_empty_of_le hTs.le, empty_prod, measure_empty, sub_self,
       zero_pow (by norm_num : 2 ≠ 0), integral_zero, ENNReal.ofReal_zero]
 
-/-- **Uniqueness of the finite-horizon predictable measure.** Any measure on `ℱ.predictable`
-vanishing on `{0} ×ˢ univ` whose value on every predictable rectangle `Ioc s t ×ˢ A` (`s ≤ t`,
-`A ∈ ℱ s`) equals `ENNReal.ofReal (∫ ω in A, (I (min t T) ω - I (min s T) ω) ^ 2 ∂P)`
-coincides with `(ℱ.predictableMeasure P T).withDensity (fun p ↦ ‖H p.1 p.2‖ₑ ^ 2)`. -/
+/-- *Uniqueness of the finite-horizon predictable measure.* Any measure on {lean}`ℱ.predictable`
+vanishing on {lean}`{0} ×ˢ univ` whose value on every predictable rectangle $`(s, t] \times A`
+($`s \le t`, $`A \in \mathcal{F} s`) equals
+$`\operatorname{ofReal}\left(\int_A (I(\min(t, T), \omega) - I(\min(s, T), \omega))^2 \, dP(\omega)\right)`
+coincides with {lean}`(ℱ.predictableMeasure P T).withDensity (fun p ↦ ‖H p.1 p.2‖ₑ ^ 2)`. -/
 theorem IsFilteredPreBrownianReal.eq_withDensity_sq_predictableMeasure_of_Ioc_prod
     (hW : IsFilteredPreBrownianReal ℱ W P) (hH : BrownianIntegrable ℱ P H)
     (hI : IsItoIntegral ℱ P W H I) (T : ℝ≥0)

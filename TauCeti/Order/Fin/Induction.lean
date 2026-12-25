@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Induction on ordered pairs and tuples indexed by `Fin`
+# Induction on ordered pairs and tuples indexed by {name}`Fin`
 
-`Fin.le_induction_castSucc` proves a property of all pairs `i ≤ j` in `Fin (n + 1)` from the
-reflexive pairs `i ≤ i` and the step from `i ≤ k.castSucc` to `i ≤ k.succ`, which adds one
-consecutive step to the right end. It is the shape of induction used for the arrows `i ⟶ j` of a
-string of `n` composable arrows, built up one consecutive arrow at a time.
+{forward}`Fin.le_induction_castSucc` proves a property of all pairs $`i \le j` in
+{forward_lean}`Fin (n + 1)` from the reflexive pairs $`i \le i` and the step from
+$`i \le \operatorname{castSucc}(k)` to $`i \le \operatorname{succ}(k)`, which adds one consecutive
+step to the right end. It is the shape of induction used for the arrows $`i \longrightarrow j` of a
+string of $`n` composable arrows, built up one consecutive arrow at a time.
 
-`Fin.tail_init_induction_on` proves a property of nonempty tuples by treating tuples with equal
-endpoints directly and otherwise dropping the first or the last entry.
+{forward}`Fin.tail_init_induction_on` proves a property of nonempty tuples by treating tuples with
+equal endpoints directly and otherwise dropping the first or the last entry.
 -/
 
 public section
 
 namespace Fin
 
-/-- Induction over the pairs `i ≤ j` in `Fin (n + 1)`: a property of the reflexive pairs that
-passes from `i ≤ k.castSucc` to `i ≤ k.succ` holds for every pair `i ≤ j`. -/
+/-- Induction over the pairs $`i \le j` in {lean}`Fin (n + 1)`: a property of the reflexive pairs
+that passes from {lean}`∀ (i : Fin (n + 1)) (k : Fin n), i ≤ k.castSucc → True` to
+$`i \le \operatorname{succ}(k)` holds for every pair $`i \le j`. -/
 theorem le_induction_castSucc {n : ℕ} {P : ∀ i j : Fin (n + 1), i ≤ j → Prop}
     (refl : ∀ i, P i i le_rfl)
     (succ : ∀ i (k : Fin n) (hik : i ≤ k.castSucc), P i k.castSucc hik →
@@ -39,8 +44,8 @@ theorem le_induction_castSucc {n : ℕ} {P : ∀ i j : Fin (n + 1), i ≤ j → 
       exact refl _
 
 /-- Induction on nonempty tuples. The case of equal first and last entries includes singletons.
-When the entries at the two ends differ, the induction hypotheses apply to both `Fin.tail x`
-and `Fin.init x`. -/
+When the entries at the two ends differ, the induction hypotheses apply to both {lean}`Fin.tail x`
+and {lean}`Fin.init x`. -/
 @[elab_as_elim] theorem tail_init_induction_on {α : Type*}
     {motive : (m : ℕ) → (Fin (m + 1) → α) → Prop} (m : ℕ) (x : Fin (m + 1) → α)
     (same : ∀ m (x : Fin (m + 1) → α), x (Fin.last m) = x 0 → motive m x)

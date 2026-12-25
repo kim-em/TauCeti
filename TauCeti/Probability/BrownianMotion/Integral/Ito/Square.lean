@@ -9,26 +9,29 @@ public import TauCeti.Probability.BrownianMotion.Integral.Ito.Basic
 import TauCeti.Probability.BrownianMotion.Integral.Ito.Formula
 import TauCeti.Probability.BrownianMotion.Predictable
 import TauCeti.Probability.Process.Indistinguishable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Itô integral of Brownian motion against itself
 
-For a pre-Brownian motion `W` relative to a filtration with almost surely continuous paths,
-`∫_(0,t] W dW = (W t ^ 2 - t) / 2` almost surely, simultaneously for all times `t`.
+For a pre-Brownian motion $`W` relative to a filtration with almost surely continuous paths,
+$`\int_{(0,t]} W \, dW = \frac{W_t^2 - t}{2}` almost surely, simultaneously for all times $`t`.
 
-The integrand of an Itô integral is predictable, whereas `W` itself is only adapted with almost
-surely continuous paths. The statement is therefore made for every predictable process `H` that
-agrees with `W` almost everywhere on each `(0, T] × Ω`.
+The integrand of an Itô integral is predictable, whereas $`W` itself is only adapted with almost
+surely continuous paths. The statement is therefore made for every predictable process $`H` that
+agrees with $`W` almost everywhere on each $`(0, T] \times \Omega`.
 
 ## Main results
 
-* `TauCeti.Probability.IsFilteredPreBrownianReal.isItoIntegral_iff_indist_sq_sub`: the Itô
-  integrals of such an `H` against `W` are the processes indistinguishable from
-  `(W t ^ 2 - t) / 2`.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.isItoIntegral_iff_indist_sq_sub`: the Itô
+  integrals of such an $`H` against $`W` are the processes indistinguishable from
+  $`(W t^2 - t) / 2`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -42,10 +45,11 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
   {W H I : ℝ≥0 → Ω → ℝ}
 
-/-- **The Itô integral of Brownian motion against itself.** Let `W` be a pre-Brownian motion
-relative to the filtration with almost surely continuous paths, and let `H` be a predictable
-process that agrees with `W` almost everywhere on each `(0, T] × Ω`. Then `I` is an Itô integral
-of `H` against `W` if and only if, outside one null set, `I t = (W t ^ 2 - t) / 2` for all `t`. -/
+/-- *The Itô integral of Brownian motion against itself.* Let {lean}`W` be a pre-Brownian motion
+relative to the filtration with almost surely continuous paths, and let {lean}`H` be a predictable
+process that agrees with {lean}`W` almost everywhere on each $`(0, T] \times \Omega`. Then {lean}`I`
+is an Itô integral of {lean}`H` against {lean}`W` if and only if, outside one null set,
+$`I t = (W t^2 - t) / 2` for all $`t`. -/
 theorem isItoIntegral_iff_indist_sq_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     (hcont : ∀ᵐ ω ∂P, Continuous (W · ω)) (hH : IsStronglyPredictable ℱ H)
     (hHW : ∀ T : ℝ≥0, Function.uncurry H =ᵐ[(timeMeasure T).prod P] Function.uncurry W) :

@@ -13,6 +13,9 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian constructions of chi laws
@@ -24,31 +27,35 @@ at zero.
 
 The squared radius has the corresponding chi-squared law, also in dimension zero, so the second
 moment of a standard Gaussian vector is the dimension; in lower Lebesgue integral form,
-`lintegral_ofReal_add_mul_norm_sq_stdGaussian` averages `C + K * ‖x‖ ^ 2` for `C, K ≥ 0`. The mean
-radius of a standard Gaussian vector is at most the square root of the dimension.
+{forward (full := TauCeti.Probability.lintegral_ofReal_add_mul_norm_sq_stdGaussian)}`lintegral_ofReal_add_mul_norm_sq_stdGaussian`
+averages $`C + K \cdot \|x\|^2` for $`C, K \ge 0`. The mean radius of a standard Gaussian vector is
+at most the square root of the dimension.
 
-The mean norm is the chi mean, which in dimension `k ≥ 1` lies strictly between
-`√(k - 1)` and `√k` (`TauCeti.Probability.integral_norm_stdGaussian_mem_Ioo`). In every
-dimension, including `0`, it is at least `√k - 1`
-(`TauCeti.Probability.sqrt_sub_one_le_integral_norm_stdGaussian`).
+The mean norm is the chi mean, which in dimension $`k \ge 1` lies strictly between $`\sqrt{k - 1}`
+and $`\sqrt{k}` ({forward}`TauCeti.Probability.integral_norm_stdGaussian_mem_Ioo`). In every
+dimension, including $`0`, it is at least $`\sqrt{k} - 1`
+({forward}`TauCeti.Probability.sqrt_sub_one_le_integral_norm_stdGaussian`).
 
-For independent centered real Gaussians with common positive variance, the Euclidean norm has
-scale equal to the square root of that variance. Dimensions one, two, and three give the
-half-normal, Rayleigh, and Maxwell–Boltzmann constructions, respectively. The scalar
-absolute-value identity is also provided directly. These identifications allow the density,
-moments, and quantiles of chi laws to be used for Gaussian radii. The half-normal
-moment-generating function `E[exp (u * |Z|)] = 2 * exp (u ^ 2 / 2) * Φ(u)`, for a standard
-Gaussian `Z` and `Φ = cdf (gaussianReal 0 1)`, is computed from the Gaussian tilting identity
-`gaussianPDFReal_mul_exp_div_mgf`.
+For independent centered real Gaussians with common positive variance, the Euclidean norm has scale
+equal to the square root of that variance. Dimensions one, two, and three give the half-normal,
+Rayleigh, and Maxwell–Boltzmann constructions, respectively. The scalar absolute-value identity is
+also provided directly. These identifications allow the density, moments, and quantiles of chi laws
+to be used for Gaussian radii. The half-normal moment-generating function
+$`E[\exp (u \cdot |Z|)] = 2 \cdot \exp (u^2 / 2) \cdot \Phi(u)`, for a standard Gaussian $`Z` and
+{forward_lean (ns := ProbabilityTheory.iIndepFun)}`Φ = cdf (gaussianReal 0 1)`, is computed from the
+Gaussian tilting identity
+{name (full := TauCeti.Probability.gaussianPDFReal_mul_exp_div_mgf)}`gaussianPDFReal_mul_exp_div_mgf`.
 
-The proofs reuse `map_sum_sq_pi_gaussianReal` and Mathlib's orthonormal-basis representation
-`stdGaussian_eq_map_pi_orthonormalBasis`.
+The proofs reuse
+{name (full := TauCeti.Probability.map_sum_sq_pi_gaussianReal)}`map_sum_sq_pi_gaussianReal` and
+Mathlib's orthonormal-basis representation
+{name (full := ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis)}`stdGaussian_eq_map_pi_orthonormalBasis`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Proposition 8.1, (8.1) and (8.2), p. 202 (the strict bounds on the mean norm).
 -/
 
@@ -112,8 +119,8 @@ theorem integral_norm_sq_stdGaussian (E : Type*) [NormedAddCommGroup E] [InnerPr
   rw [← integral_id_chiSquaredMeasure (Nat.cast_nonneg _), ← stdGaussian_map_norm_sq,
     integral_map (by fun_prop) (f := fun x ↦ x) aestronglyMeasurable_id]
 
-/-- The average over a standard Gaussian vector `x` of `C + K * ‖x‖ ^ 2`, for `C, K ≥ 0`, is
-`C + K * d`, where `d` is the dimension, as a lower Lebesgue integral. -/
+/-- The average over a standard Gaussian vector $`x` of $`C + K \cdot \|x\|^2`, for $`C, K \ge 0`,
+is $`C + K \cdot d`, where $`d` is the dimension, as a lower Lebesgue integral. -/
 theorem lintegral_ofReal_add_mul_norm_sq_stdGaussian (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {C K : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K) :
@@ -128,7 +135,7 @@ theorem lintegral_ofReal_add_mul_norm_sq_stdGaussian (E : Type*) [NormedAddCommG
     (hint.const_mul K), integral_const, probReal_univ, one_smul, integral_const_mul,
     integral_norm_sq_stdGaussian]
 
-/-- The mean norm of a standard Gaussian vector is the mean of the chi law with `dim E` degrees
+/-- The mean norm of a standard Gaussian vector is the mean of the chi law with $`\dim E` degrees
 of freedom. -/
 theorem integral_norm_stdGaussian (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
@@ -142,8 +149,8 @@ theorem integral_norm_stdGaussian_le (E : Type*) [NormedAddCommGroup E] [InnerPr
   rw [integral_norm_stdGaussian]
   simpa using integral_id_chiMeasure_le (k := Module.finrank ℝ E) zero_le_one
 
-/-- **Chi means.** The mean norm `a(k)` of a standard Gaussian vector in dimension `k ≥ 1` lies
-strictly between `√(k - 1)` and `√k`. -/
+/-- *Chi means.* The mean norm $`a(k)` of a standard Gaussian vector in dimension $`k \ge 1` lies
+strictly between $`\sqrt{k - 1}` and $`\sqrt{k}`. -/
 theorem integral_norm_stdGaussian_mem_Ioo {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (hE : 1 ≤ Module.finrank ℝ E) :
@@ -154,8 +161,8 @@ theorem integral_norm_stdGaussian_mem_Ioo {E : Type*} [NormedAddCommGroup E]
   simpa using And.intro (mul_sqrt_sub_one_lt_integral_id_chiMeasure hk one_pos)
     (integral_id_chiMeasure_lt hk one_pos)
 
-/-- In every dimension `k`, including `0`, the mean norm of a standard Gaussian vector is at least
-`√k - 1`. -/
+/-- In every dimension $`k`, including $`0`, the mean norm of a standard Gaussian vector is at least
+$`\sqrt{k} - 1`. -/
 theorem sqrt_sub_one_le_integral_norm_stdGaussian (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
     √(Module.finrank ℝ E : ℝ) - 1 ≤ ∫ x, ‖x‖ ∂stdGaussian E := by
@@ -211,8 +218,8 @@ theorem gaussianReal_map_abs (hv : v ≠ 0) :
   rw [(measurePreserving_eval (fun _ : Unit ↦ gaussianReal 0 v) ()).map_eq] at hmap
   simpa only [Fintype.card_unit, Nat.cast_one] using hmap.trans h
 
-/-- **The moment-generating function of the half-normal law.** For a standard Gaussian `Z`,
-`E[exp (u * |Z|)] = 2 * exp (u ^ 2 / 2) * Φ(u)`. -/
+/-- *The moment-generating function of the half-normal law.* For a standard Gaussian $`Z`,
+$`E[\exp (u \cdot |Z|)] = 2 \cdot \exp (u^2 / 2) \cdot \Phi(u)`. -/
 theorem integral_exp_mul_abs_gaussianReal (u : ℝ) :
     ∫ x, Real.exp (u * |x|) ∂gaussianReal 0 1 =
       2 * Real.exp (u ^ 2 / 2) * cdf (gaussianReal 0 1) u := by

@@ -16,35 +16,40 @@ import TauCeti.MeasureTheory.Measure.ContinuousMap
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Gaussian.PDF
 import TauCeti.Probability.RandomField.GaussianField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brownian bridge before a fixed time
 
-Before a fixed time `a < 1` the law of a Brownian bridge on `[0, 1]` (`TauCeti.IsBrownianBridge`)
-has an explicit density with respect to the law of Brownian motion (`TauCeti.IsBrownianOnUnit`).
+Before a fixed time $`a < 1` the law of a Brownian bridge on $`[0, 1]`
+({name}`TauCeti.IsBrownianBridge`) has an explicit density with respect to the law of Brownian
+motion ({name}`TauCeti.IsBrownianOnUnit`).
 
-Write `p_t(x, y)` for the Gaussian density of mean `x` and variance `t` at `y`, Mathlib's
-`gaussianPDFReal x t y`. The law of the bridge stopped at `a` (`TauCeti.stopAt`) is the law of
-Brownian motion stopped at `a` with density `f ↦ p_{1-a}(f a, 0) / p_1(0, 0)`
-(`TauCeti.IsBrownianBridge.map_stopAt_eq_withDensity`): the bridge is Brownian motion
-conditioned to return to `0` at time `1`, and the density is the likelihood of that return given
-the position at time `a`.
+Write $`p_t(x, y)` for the Gaussian density of mean $`x` and variance $`t` at $`y`, Mathlib's
+$`\operatorname{gaussianPDFReal}(x, t, y)`. The law of the bridge stopped at $`a`
+({name}`TauCeti.stopAt`) is the law of Brownian motion stopped at $`a` with density
+$`f \mapsto p_{1-a}(f a, 0) / p_1(0, 0)`
+({forward}`TauCeti.IsBrownianBridge.map_stopAt_eq_withDensity`): the bridge is Brownian motion
+conditioned to return to $`0` at time $`1`, and the density is the likelihood of that return given
+the position at time $`a`.
 
-The proof splits a path `X` on `[0, a]` into its value `X a` and the residual process
-`X (t ∧ a) - ((t ∧ a) / a) X a`. For both processes the two parts are uncorrelated, hence
-independent, and the residual processes have the same covariance, hence the same law. Weighting
-by a function of `X a` therefore changes only the law of `X a`, from `N(0, a)` to
-`N(0, a (1 - a))` (`TauCeti.Probability.withDensity_gaussianPDFReal_div_gaussianReal`), which is the
-law of the bridge at time `a`.
+The proof splits a path $`X` on $`[0, a]` into its value $`X(a)` and the residual process
+$`X (t \land a) - ((t \land a) / a) X a`. For both processes the two parts are uncorrelated, hence
+independent, and the residual processes have the same covariance, hence the same law. Weighting by a
+function of $`X(a)` therefore changes only the law of $`X(a)`, from $`N(0, a)` to $`N(0, a(1 - a))`
+({name}`TauCeti.Probability.withDensity_gaussianPDFReal_div_gaussianReal`), which is the law of the
+bridge at time $`a`.
 
 ## Main results
 
-* `TauCeti.IsBrownianBridge.map_stopAt_eq_withDensity`: before time `a < 1`, the law of the bridge
-  is the law of Brownian motion with density `p_{1-a}(f a, 0) / p_1(0, 0)`.
+* {forward}`TauCeti.IsBrownianBridge.map_stopAt_eq_withDensity`: before time $`a < 1`, the law of
+  the bridge is the law of Brownian motion with density $`p_{1-a}(f a, 0) / p_1(0, 0)`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §5.6.B.
 -/
 
@@ -59,11 +64,12 @@ section Residual
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : I → Ω → ℝ}
 
-/-- The residual of a process `X` before time `a`: `X (t ∧ a) - ((t ∧ a) / a) X a`. -/
+/-- The residual of a process {lean}`X` before time {lean}`a`:
+$`X (t \land a) - ((t \land a) / a) X a`. -/
 private noncomputable def residualBefore (a : I) (X : I → Ω → ℝ) (t : I) (ω : Ω) : ℝ :=
   X (min t a) ω - ((min t a : I) : ℝ) / a * X a ω
 
-/-- The residual process and the value at `a` are jointly Gaussian. -/
+/-- The residual process and the value at {lean}`a` are jointly Gaussian. -/
 private lemma isGaussianProcess_sumElim_residual (hX : IsGaussianProcess X P) (a : I) :
     IsGaussianProcess (Sum.elim (residualBefore a X) fun _ : Unit ↦ X a) P := by
   classical
@@ -116,7 +122,7 @@ private lemma covariance_residual (hX : IsGaussianProcess X P) (a s t : I) :
     covariance_comm (X := X a) (Y := residualBefore a X s),
     covariance_residual_left hX a s (hX.hasGaussianLaw_eval a).memLp_two]
 
-/-- If the residuals are uncorrelated with `X a`, the residual process and `X a` are
+/-- If the residuals are uncorrelated with {lean}`X a`, the residual process and {lean}`X a` are
 independent, so their joint law is the product of their laws. -/
 private lemma map_residual_prod (hX : IsGaussianProcess X P)
     (hXm : AEMeasurable (fun ω t ↦ X t ω) P) (a : I)
@@ -131,7 +137,7 @@ private lemma map_residual_prod (hX : IsGaussianProcess X P)
   exact (indepFun_iff_map_prod_eq_prod_map_map hR (hX.aemeasurable a)).1
     (hind.comp measurable_id (measurable_pi_apply ()))
 
-/-- The times `t ∧ a` lie in `[0, a]`. -/
+/-- The times $`t \land a` lie in $`[0, a]`. -/
 private lemma coe_min_mem (a t : I) : 0 ≤ ((min t a : I) : ℝ) ∧ ((min t a : I) : ℝ) ≤ a :=
   ⟨(min t a).property.1, min_le_right t a⟩
 
@@ -139,7 +145,7 @@ variable (hX : IsGaussianProcess X P) (κ : ℝ)
   (hcov : ∀ s t : I, cov[X s, X t; P] = min (s : ℝ) t - κ * s * t)
 
 include hX hcov in
-/-- The residual is uncorrelated with the endpoint for every coefficient `κ`. -/
+/-- The residual is uncorrelated with the endpoint for every coefficient {lean}`κ`. -/
 private lemma covariance_residual_eval (a t : I) :
     cov[residualBefore a X t, X a; P] = 0 := by
   rw [covariance_residual_left hX a t (hX.hasGaussianLaw_eval a).memLp_two, hcov, hcov]
@@ -152,7 +158,7 @@ private lemma covariance_residual_eval (a t : I) :
     ring
 
 include hX hcov in
-/-- The term `κ * s * t` cancels from the covariance of the residuals. -/
+/-- The term $`\kappa \cdot s \cdot t` cancels from the covariance of the residuals. -/
 private lemma covariance_residual_of_covariance_eq (a s t : I) :
     cov[residualBefore a X t, residualBefore a X s; P] =
       min ((min s a : I) : ℝ) (min t a : I) - (min s a : I) * (min t a : I) / a := by
@@ -169,7 +175,7 @@ private lemma covariance_residual_of_covariance_eq (a s t : I) :
 
 end Residual
 
-/-- A stopped path is its residual plus a multiple of its value at `a`. -/
+/-- A stopped path is its residual plus a multiple of its value at {lean}`a`. -/
 private lemma coe_stopAt_eq_comp {Ω₀ : Type*} (a : I) (c : Ω₀ → C(I, ℝ)) :
     (fun ω ↦ ⇑(stopAt a (c ω))) =
       (fun p : (I → ℝ) × ℝ ↦ fun t ↦ p.1 t + ((min t a : I) : ℝ) / a * p.2) ∘
@@ -177,22 +183,22 @@ private lemma coe_stopAt_eq_comp {Ω₀ : Type*} (a : I) (c : Ω₀ → C(I, ℝ
   ext ω t
   simp [residualBefore]
 
-/-- The residual process of a random path and its value at `a`, as a random pair. -/
+/-- The residual process of a random path and its value at {lean}`a`, as a random pair. -/
 private lemma aemeasurable_residualBefore_prodMk {Ω₀ : Type*} [MeasurableSpace Ω₀]
     {Q : Measure Ω₀} {c : Ω₀ → C(I, ℝ)} (hc : AEMeasurable c Q) (a : I) :
     AEMeasurable (fun ω ↦ (fun t ↦ residualBefore a (fun t ω ↦ c ω t) t ω, c ω a)) Q :=
   (aemeasurable_residualBefore a (ContinuousMap.measurable_coeFun.comp_aemeasurable hc)).prodMk
     ((ContinuousMap.measurable_eval a).comp_aemeasurable hc)
 
-/-- The value at `a` of a centred Gaussian process has the centred Gaussian law with variance
-`cov[X a, X a]`. -/
+/-- The value at {lean}`a` of a centred Gaussian process has the centred Gaussian law with variance
+{lean}`cov[X a, X a; P]`. -/
 private lemma map_eval_eq_gaussianReal {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : I → Ω → ℝ} (hX : IsGaussianProcess X P) (hc : ∀ t, ∫ ω, X t ω ∂P = 0) (a : I) :
     P.map (X a) = gaussianReal 0 cov[X a, X a; P].toNNReal := by
   rw [(hX.hasGaussianLaw_eval a).map_eq_gaussianReal, hc, covariance_self (hX.aemeasurable a)]
 
-/-- The law `N(0, a)` with density `x ↦ p_{1-a}(x, 0) / p_1(0, 0)` is `N(0, a (1 - a))`: the case
-`v = a`, `w = 1 - a` of the Gaussian identity. -/
+/-- The law $`N(0, a)` with density $`x \mapsto p_{1-a}(x, 0) / p_1(0, 0)` is $`N(0, a(1 - a))`: the
+case $`v = a`, $`w = 1 - a` of the Gaussian identity. -/
 private lemma withDensity_gaussianReal_eq {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a < 1) :
     (gaussianReal 0 a.toNNReal).withDensity
         (fun x ↦ ENNReal.ofReal (gaussianPDFReal x (1 - a).toNNReal 0 / gaussianPDFReal 0 1 0)) =
@@ -203,9 +209,10 @@ private lemma withDensity_gaussianReal_eq {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a
     (w := (1 - a).toNNReal) (by simpa using ha₁)
   simpa only [hadd, mul_zero, add_zero, zero_div, div_one, ← Real.toNNReal_mul ha₀] using h
 
-/-- The law of a stopped random path, weighted by a function `g` of the value at `a` and read on
-`I → ℝ`, is the image under `(y, x) ↦ (t ↦ y t + ((t ∧ a) / a) x)` of the joint law of the residual
-process and the value at `a`, weighted by `g`. -/
+/-- The law of a stopped random path, weighted by a function {lean}`g` of the value at {lean}`a` and
+read on $`I \to \mathbb{R}`, is the image under
+$`(y, x) \mapsto (t \mapsto y t + ((t \land a) / a) x)` of the joint law of the residual process and
+the value at {lean}`a`, weighted by {lean}`g`. -/
 private lemma map_coe_withDensity_stopAt {Ω₀ : Type*} [MeasurableSpace Ω₀] {Q : Measure Ω₀}
     {c : Ω₀ → C(I, ℝ)} (hc : AEMeasurable c Q) (a : I) {g : ℝ → ℝ≥0∞} (hg : Measurable g) :
     ((Q.map (fun ω ↦ stopAt a (c ω))).withDensity fun f ↦ g (f a)).map (fun f : C(I, ℝ) ↦ ⇑f) =
@@ -232,9 +239,9 @@ private lemma map_coe_withDensity_stopAt {Ω₀ : Type*} [MeasurableSpace Ω₀]
     Measure.map_withDensity_comp (g := fun z : (I → ℝ) × ℝ ↦ g z.2) hp
       (hg.comp measurable_snd).aemeasurable]
 
-/-- The laws of the stopped bridge and of the weighted stopped Brownian motion, read on `I → ℝ`:
-both are the image of the product of the law of the residual process and the law
-`N(0, a (1 - a))` under `(y, x) ↦ (t ↦ y t + ((t ∧ a) / a) x)`. -/
+/-- The laws of the stopped bridge and of the weighted stopped Brownian motion, read on
+$`I \to \mathbb{R}`: both are the image of the product of the law of the residual process and the
+law $`N(0, a(1 - a))` under $`(y, x) \mapsto (t \mapsto y t + ((t \land a) / a) x)`. -/
 private lemma map_coe_stopAt_eq {Ω Ω' : Type*} [MeasurableSpace Ω]
     [MeasurableSpace Ω'] {b : Ω → C(I, ℝ)} {P : Measure Ω} {B : Ω' → C(I, ℝ)} {P' : Measure Ω'}
     (hb : IsBrownianBridge b P) (hB : IsBrownianOnUnit B P') {a : I} (ha : (a : ℝ) < 1) :
@@ -274,9 +281,9 @@ private lemma map_coe_stopAt_eq {Ω Ω' : Type*} [MeasurableSpace Ω]
   rw [map_eval_eq_gaussianReal hB.1 hB.2.1, map_eval_eq_gaussianReal hb.1 hb.2.1, hB.2.2, hb.2.2,
     min_self, withDensity_gaussianReal_eq a.property.1 ha, mul_sub, mul_one]
 
-/-- **The bridge before time `a < 1`.** The law of a Brownian bridge stopped at `a` is the law of
-Brownian motion stopped at `a` with density `f ↦ p_{1-a}(f a, 0) / p_1(0, 0)`, where `p_t(x, y)`
-is the Gaussian density `gaussianPDFReal x t y`. -/
+/-- *The bridge before time $`a < 1`.* The law of a Brownian bridge stopped at {lean}`a` is the law
+of Brownian motion stopped at {lean}`a` with density $`f \mapsto p_{1-a}(f a, 0) / p_1(0, 0)`, where
+$`p_t(x, y)` is the Gaussian density {forward_lean}`gaussianPDFReal x t y`. -/
 theorem IsBrownianBridge.map_stopAt_eq_withDensity {Ω Ω' : Type*} [MeasurableSpace Ω]
     [MeasurableSpace Ω'] {b : Ω → C(I, ℝ)} {P : Measure Ω} {B : Ω' → C(I, ℝ)} {P' : Measure Ω'}
     (hb : IsBrownianBridge b P) (hB : IsBrownianOnUnit B P') {a : I} (ha : (a : ℝ) < 1) :

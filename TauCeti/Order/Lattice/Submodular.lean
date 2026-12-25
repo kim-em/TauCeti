@@ -11,6 +11,9 @@ public import Mathlib.Order.SupClosed
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodular functions on lattices
@@ -23,26 +26,30 @@ or network representation.
 
 ## Main declarations
 
-* `TauCeti.IsSubmodular`: the submodular inequality on a lattice.
-* `TauCeti.IsSymmSubmodular`: a symmetric submodular function on a Boolean algebra.
-* `TauCeti.IsSubmodular.add`: sums of submodular functions are submodular.
-* `TauCeti.IsSubmodular.comp_latticeHom`: precomposition by a lattice homomorphism preserves
-  submodularity.
-* `TauCeti.isSubmodular_finsetSum`: summing fixed vertex weights over a finite set is submodular.
-* `TauCeti.IsSubmodular.isMinOn_sup_inf`: uncrossing by join and meet. If `IsMinOn f s a` and
-  `IsMinOn f t b` (with no membership `a ∈ s` or `b ∈ t` required), `a ⊓ b ∈ s` and `a ⊔ b ∈ t`,
-  then `f` attains its minimum over `t` at `a ⊔ b` and over `s` at `a ⊓ b`.
-* `TauCeti.IsSubmodular.isSublattice_minimizers`: minimizers over a sublattice form a sublattice.
-* `TauCeti.IsSubmodular.sub_le_sum_insert_sub`: for a submodular set function, the increase from
-  `S` to `S ∪ T` is at most the sum of the increases from `S` to `insert x S` over `x ∈ T \ S`.
-* `TauCeti.IsSubmodular.union_le_of_insert_le`: adjoining elements with nonpositive individual
-  gains to a submodular function cannot increase its value.
-* `TauCeti.IsSubmodular.nsmul_le_sum_of_le_card_filter_mem`: Shearer's inequality. For a monotone
-  submodular set function vanishing at `∅`, if every element of `U` lies in at least `k` of the
-  sets `F j`, then `k • f U ≤ ∑ j, f (F j)`.
-* `TauCeti.IsSubmodular.eq_card_of_subset`: a cardinality-bounded submodular function that agrees
-  with cardinality on a finite set also agrees with it on every subset.
-* `TauCeti.IsSymmSubmodular.sdiff_add_sdiff_le`: the posimodular inequality.
+* {forward}`TauCeti.IsSubmodular`: the submodular inequality on a lattice.
+* {forward}`TauCeti.IsSymmSubmodular`: a symmetric submodular function on a Boolean algebra.
+* {forward}`TauCeti.IsSubmodular.add`: sums of submodular functions are submodular.
+* {forward}`TauCeti.IsSubmodular.comp_latticeHom`: precomposition by a lattice homomorphism
+  preserves submodularity.
+* {forward}`TauCeti.isSubmodular_finsetSum`: summing fixed vertex weights over a finite set is
+  submodular.
+* {forward}`TauCeti.IsSubmodular.isMinOn_sup_inf`: uncrossing by join and meet. If
+  $`\operatorname{IsMinOn}(f, s, a)` and $`\operatorname{IsMinOn}(f, t, b)` (with no membership
+  $`a \in s` or $`b \in t` required), $`a \sqcap b \in s` and $`a \sqcup b \in t`, then $`f` attains
+  its minimum over $`t` at $`a \sqcup b` and over $`s` at $`a \sqcap b`.
+* {forward}`TauCeti.IsSubmodular.isSublattice_minimizers`: minimizers over a sublattice form a
+  sublattice.
+* {forward}`TauCeti.IsSubmodular.sub_le_sum_insert_sub`: for a submodular set function, the increase
+  from $`S` to $`S \cup T` is at most the sum of the increases from $`S` to
+  $`\operatorname{insert}(x, S)` over $`x \in T \setminus S`.
+* {forward}`TauCeti.IsSubmodular.union_le_of_insert_le`: adjoining elements with nonpositive
+  individual gains to a submodular function cannot increase its value.
+* {forward}`TauCeti.IsSubmodular.nsmul_le_sum_of_le_card_filter_mem`: Shearer's inequality. For a
+  monotone submodular set function vanishing at $`\emptyset`, if every element of $`U` lies in at
+  least $`k` of the sets $`F(j)`, then $`k \bullet f(U) \le \sum_j f(F(j))`.
+* {forward}`TauCeti.IsSubmodular.eq_card_of_subset`: a cardinality-bounded submodular function that
+  agrees with cardinality on a finite set also agrees with it on every subset.
+* {forward}`TauCeti.IsSymmSubmodular.sdiff_add_sdiff_le`: the posimodular inequality.
 -/
 
 public section
@@ -101,19 +108,20 @@ theorem add [AddCommSemigroup K] [LE K] [IsTrans K (· ≤ ·)] [AddLeftMono K] 
     _ ≤ (f a + f b) + (g a + g b) := act_rel_act_of_rel_of_rel (mu := (· + ·)) (hf a b) (hg a b)
     _ = (f a + g a) + (f b + g b) := add_add_add_comm ..
 
-/-- Precomposition with a lattice homomorphism (any map in a `LatticeHomClass`, such as an order
-isomorphism) preserves submodularity. -/
+/-- Precomposition with a lattice homomorphism (any map in a {name}`LatticeHomClass`, such as an
+order isomorphism) preserves submodularity. -/
 theorem comp_latticeHom [Add K] [LE K] [Lattice L] [Lattice M] [FunLike F M L]
     [LatticeHomClass F M L] {f : L → K} (hf : IsSubmodular f) (g : F) :
     IsSubmodular (f ∘ g) := by
   intro a b
   simpa only [Function.comp_apply, map_sup, map_inf] using hf (g a) (g b)
 
-/-- Uncrossing for a submodular function `f`. Suppose `IsMinOn f s a` and `IsMinOn f t b`, that
-is, `f a ≤ f x` for every `x ∈ s` and `f b ≤ f x` for every `x ∈ t`; neither `a ∈ s` nor `b ∈ t`
-is assumed. If the meet lies in `s` and the join lies in `t`, then the join minimizes `f` over `t`
-and the meet minimizes it over `s`. Addition need not be commutative: it must preserve and reflect
-the order on both sides. -/
+/-- Uncrossing for a submodular function {lean}`f`. Suppose {lean}`IsMinOn f s a` and
+{lean}`IsMinOn f t b`, that is, $`f a \le f x` for every $`x \in s` and $`f b \le f x` for every
+$`x \in t`; neither $`a \in s` nor $`b \in t` is assumed. If the meet lies in {lean}`s` and the join
+lies in {lean}`t`, then the join minimizes {lean}`f` over {lean}`t` and the meet minimizes it over
+{lean}`s`. Addition need not be commutative: it must preserve and reflect the order on both sides.
+-/
 theorem isMinOn_sup_inf [Add K] [Preorder K] [AddLeftMono K] [AddRightMono K]
     [AddLeftReflectLE K] [AddRightReflectLE K] [Lattice L] {f : L → K} (hf : IsSubmodular f)
     {s t : Set L} {a b : L} (hamin : IsMinOn f s a) (hbmin : IsMinOn f t b) (hsup : a ⊔ b ∈ t)
@@ -142,8 +150,9 @@ theorem isSublattice_minimizers [Add K] [Preorder K] [AddLeftMono K] [AddRightMo
     exact ⟨hs.infClosed ha hb,
       (hf.isMinOn_sup_inf hamin hbmin (hs.supClosed ha hb) (hs.infClosed ha hb)).2⟩
 
-/-- For a submodular set function, the increase from `S` to `S ∪ T` is at most the sum, over the
-elements `x` of `T \ S`, of the increases from `S` to `insert x S`. -/
+/-- For a submodular set function, the increase from {lean}`S` to $`S \cup T` is at most the sum,
+over the elements $`x` of {lean}`T \ S`, of the increases from {lean}`S` to
+$`\operatorname{insert}(x, S)`. -/
 theorem sub_le_sum_insert_sub [AddCommGroup K] [Preorder K] [AddLeftMono K]
     {α : Type*} [DecidableEq α] {f : Finset α → K} (hf : IsSubmodular f) (S T : Finset α) :
     f (S ∪ T) - f S ≤ ∑ x ∈ T \ S, (f (insert x S) - f S) := by
@@ -165,9 +174,9 @@ theorem sub_le_sum_insert_sub [AddCommGroup K] [Preorder K] [AddLeftMono K]
           rw [sub_add_sub_comm, add_comm (f (S ∪ T))]
       _ ≤ _ := add_le_add_right ih _
 
-/-- For a submodular function `f` valued in an ordered cancellative additive monoid,
-if no element of `T \ S` increases `f` when inserted into `S`, then adjoining `T` to `S`
-does not increase `f`. -/
+/-- For a submodular function {lean}`f` valued in an ordered cancellative additive monoid, if no
+element of {lean}`T \ S` increases {lean}`f` when inserted into {lean}`S`, then adjoining {lean}`T`
+to {lean}`S` does not increase {lean}`f`. -/
 theorem union_le_of_insert_le [AddCommMonoid K] [Preorder K] [IsOrderedCancelAddMonoid K]
     {α : Type*} [DecidableEq α] {f : Finset α → K} (hf : IsSubmodular f)
     {S T : Finset α} (h : ∀ e ∈ T \ S, f (insert e S) ≤ f S) : f (S ∪ T) ≤ f S := by
@@ -199,9 +208,10 @@ theorem eq_card_of_subset {α : Type*} [DecidableEq α] {r : Finset α → ℕ}
   exact (hcard I).antisymm (by omega)
 
 open scoped Finset in
-/-- **Shearer's inequality for set functions.** Let `f` be a monotone submodular function on the
-finite subsets of `α` with `f ∅ = 0`, and let `F j`, for `j ∈ s`, be finite sets. If every element
-of `U` lies in at least `k` of the sets `F j`, then `k • f U ≤ ∑ j ∈ s, f (F j)`. -/
+/-- *Shearer's inequality for set functions.* Let {lean}`f` be a monotone submodular function on the
+finite subsets of {lean}`α` with $`f \emptyset = 0`, and let $`F(j)`, for $`j \in s`, be finite
+sets. If every element of {lean}`U` lies in at least {lean}`k` of the sets $`F(j)`, then
+{lean}`k • f U ≤ ∑ j ∈ s, f (F j)`. -/
 theorem nsmul_le_sum_of_le_card_filter_mem [AddCommGroup K] [Preorder K]
     [AddLeftMono K] {α ι : Type*} [DecidableEq α] {f : Finset α → K}
     (hf : IsSubmodular f) (hmono : Monotone f) (h0 : f ∅ = 0) (s : Finset ι)

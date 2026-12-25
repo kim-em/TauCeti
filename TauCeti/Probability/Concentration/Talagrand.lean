@@ -21,6 +21,8 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Measure.Tail
 
+set_option doc.verso true
+
 /-!
 # Talagrand concentration for quasiconvex functions
 
@@ -32,9 +34,9 @@ quasiconvex Lipschitz observables about a median and about the mean.
 
 ## References
 
-* M. Talagrand, *Concentration of measure and isoperimetric inequalities in product spaces*,
+* M. Talagrand, _Concentration of measure and isoperimetric inequalities in product spaces_,
   Publ. Math. IHÉS 81 (1995), §4.1.
-* M. Ledoux, *Concentration of measure and logarithmic Sobolev inequalities*,
+* M. Ledoux, _Concentration of measure and logarithmic Sobolev inequalities_,
   Séminaire de Probabilités XXXIII (1999), §3.2.
 -/
 
@@ -544,9 +546,9 @@ section Fintype
 variable {ι : Type*} [Fintype ι] {μ : ι → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)]
     {a b : ι → ℝ}
 
-/-- **Talagrand's distance bound** for a product of probability measures supported in intervals
-of length at most one. The expectation of `exp (dist(x, A)² / 4)`, multiplied by the outer
-probability of the convex set `A`, is at most one. -/
+/-- *Talagrand's distance bound* for a product of probability measures supported in intervals of
+length at most one. The expectation of $`\exp (\operatorname{dist}(x, A)^2 / 4)`, multiplied by the
+outer probability of the convex set {lean}`A`, is at most one. -/
 theorem measureReal_mul_integral_exp_infDist_sq_div_four_le
     (hwidth : ∀ i, b i - a i ≤ 1) (hμ : ∀ i, ∀ᵐ x ∂μ i, x ∈ Icc (a i) (b i))
     {A : Set (EuclideanSpace ℝ ι)} (hAc : Convex ℝ A) :
@@ -584,8 +586,9 @@ theorem measureReal_mul_integral_exp_infDist_sq_div_four_le
   exact (mul_le_mul_of_nonneg_right (measureReal_mono (preimage_mono subset_closure))
     (integral_nonneg fun _ ↦ Real.exp_nonneg _)).trans h
 
-/-- For a quasiconvex `L`-Lipschitz observable of a bounded product, the product of the
-probabilities of being at most `s` and at least `s + t` is bounded by `exp (−(t / L)² / 4)`. -/
+/-- For a quasiconvex {lean}`L`-Lipschitz observable of a bounded product, the product of the
+probabilities of being at most {lean}`s` and at least $`s + t` is bounded by
+$`\exp (-(t / L)^2 / 4)`. -/
 theorem measureReal_mul_measureReal_le_of_quasiconvexOn_lipschitzWith
     (hwidth : ∀ i, b i - a i ≤ 1) (hμ : ∀ i, ∀ᵐ x ∂μ i, x ∈ Icc (a i) (b i))
     {L : ℝ≥0} {f : EuclideanSpace ℝ ι → ℝ}
@@ -639,7 +642,7 @@ theorem measureReal_mul_measureReal_le_of_quasiconvexOn_lipschitzWith
       _ ≤ _ := (mul_le_mul_of_nonneg_left hE hp₀).trans hb
   exact (le_div_iff₀ (Real.exp_pos _)).2 hpB |>.trans_eq (by rw [one_div, ← Real.exp_neg]; ring_nf)
 
-/-- **Talagrand's quasiconvex Lipschitz inequality** about any median. The bound is dimension-free,
+/-- *Talagrand's quasiconvex Lipschitz inequality* about any median. The bound is dimension-free,
 and the individual coordinate laws can differ. -/
 theorem measureReal_abs_sub_median_ge_le_of_quasiconvexOn_lipschitzWith
     (hwidth : ∀ i, b i - a i ≤ 1) (hμ : ∀ i, ∀ᵐ x ∂μ i, x ∈ Icc (a i) (b i))
@@ -730,7 +733,7 @@ private theorem abs_integral_sub_median_le_of_quasiconvexOn_lipschitzWith
       have hs : √Real.pi ≤ 2 := Real.sqrt_le_iff.2 ⟨by norm_num, by linarith [Real.pi_le_four]⟩
       nlinarith only [mul_nonneg L.coe_nonneg (sub_nonneg.2 hs)]
 
-/-- **Talagrand's quasiconvex Lipschitz inequality** about the expectation, with an absolute
+/-- *Talagrand's quasiconvex Lipschitz inequality* about the expectation, with an absolute
 constant in the exponent. -/
 theorem measureReal_abs_sub_integral_ge_le_of_quasiconvexOn_lipschitzWith
     (hwidth : ∀ i, b i - a i ≤ 1) (hμ : ∀ i, ∀ᵐ x ∂μ i, x ∈ Icc (a i) (b i))

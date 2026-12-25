@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Order.Interval.Set.Disjoint
 
+set_option doc.verso true
+
 /-!
 # Disjoint centered intervals
 
@@ -19,8 +21,8 @@ public section
 
 namespace Set
 
-/-- Half-open intervals centered at `x` and `y` are disjoint if the sum of their half-widths
-is at most `|x - y|`. -/
+/-- Half-open intervals centered at {lean}`x` and {lean}`y` are disjoint if the sum of their
+half-widths is at most $`|x - y|`. -/
 theorem Ioc_disjoint_Ioc_of_add_le_abs_sub {G : Type*} [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] {x y r s : G} (h : r + s ≤ |x - y|) :
     Disjoint (Ioc (x - r) (x + r)) (Ioc (y - s) (y + s)) := by

@@ -12,70 +12,89 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.Probability.DeFinetti.ViaL2.WindowProduct
 import TauCeti.Probability.Process.Tail.ConditionalLaw.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite-block factorization, via `L²`
+# The finite-block factorization, via $`L^2`
 
 For a contractable process on a standard Borel state space, the conditional law of any finite
 strictly monotone block, given the process tail, factorizes into the directing measure's marginals:
 
-```text
+```
 μ[blockIndicatorProd X k B | tailProcess X] =ᵐ[μ] ∏ i, (tailConditionalMeasure μ X ·).real (B i).
 ```
 
 This is the single theorem the file provides. Integrating it over a tail event is what supplies
-`hcore`, the hypothesis of `conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral`,
-and hence `ConditionallyIIDWith μ X (tailConditionalProbabilityMeasure μ X)`; that integration step
-is separate and does not live here.
+the core hypothesis, quantified over strictly monotone blocks, of
+{name (scope := "TauCeti.Probability.DeFinetti.ConditionalCommonEnding")}`TauCeti.Probability.Contractable.conditionallyIIDWith_of_measure_inter_blockCylinder_eq_setLIntegral`,
+and hence
+$`\operatorname{ConditionallyIIDWith}(\mu, X, \operatorname{tailConditionalProbabilityMeasure}(\mu, X))`;
+that integration step is separate and does not live here.
 
 ## Why this route exists
 
-`DeFinetti/BlockFactorization.lean` proves the same factorization through the reverse martingale
-convergence theorem. This file reaches it from the `L²` averaging library instead, and imports
-neither that module nor `TailFactorization`, `JointRectangle` or `Martingale.Convergence` — the
-point of the `viaL2` route is that the factorization does not need a martingale.
+{module -checked}`TauCeti.Probability.DeFinetti.BlockFactorization` proves the same factorization
+through the reverse martingale convergence theorem. This file reaches it from the $`L^2` averaging
+library instead, and imports neither that module nor
+{module -checked}`TauCeti.Probability.DeFinetti.TailFactorization`,
+{module -checked}`TauCeti.Probability.DeFinetti.JointRectangle` or
+{module -checked}`TauCeti.Probability.Martingale.Convergence` — the point of the $`L^2` route is
+that the factorization does not need a martingale.
 
 Two inputs meet, and neither knows about the other:
 
-*Selection invariance.* `Contractable.condExp_block_comp_tailProcess_ae_eq` says the conditional
-law of a block given the tail is the same for every strictly monotone selection of that length.
-The tuples appearing in a product of disjoint-window block averages are exactly such selections —
-factor `i` reads its own window, and the windows are ordered, so `window_lt_window` makes each
-tuple strictly monotone.
+_Selection invariance._
+{name (full := TauCeti.Probability.Contractable.condExp_block_comp_tailProcess_ae_eq)}`Contractable.condExp_block_comp_tailProcess_ae_eq`
+says the conditional law of a block given the tail is the same for every strictly monotone selection
+of that length. The tuples appearing in a product of disjoint-window block averages are exactly such
+selections — factor $`i` reads its own window, and the windows are ordered, so
+{name (full := TauCeti.Probability.window_lt_window)}`window_lt_window` makes each tuple strictly
+monotone.
 
-*Averaging.* `prod_blockAverage_eq_smul_sum` writes a product of disjoint-window block averages
-as a plain average over those tuples, so conditioning it on the tail returns the single common
-value. Meanwhile the same product converges in `L¹` to `∏ i, (tailConditionalMeasure ω).real
-(B i)` by the disjoint-window convergence theorem in `ViaL2/WindowProduct.lean`.
-A constant sequence that converges must equal its limit, which is the factorization.
+_Averaging._
+{name (full := TauCeti.Probability.prod_blockAverage_eq_smul_sum)}`prod_blockAverage_eq_smul_sum`
+writes a product of disjoint-window block averages as a plain average over those tuples, so
+conditioning it on the tail returns the single common value. Meanwhile the same product converges in
+$`L^1` to $`\prod_i \operatorname{tailConditionalMeasure}(\omega)(B(i))` by the disjoint-window
+convergence theorem in {module}`TauCeti.Probability.DeFinetti.ViaL2.WindowProduct`. A constant
+sequence that converges must equal its limit, which is the factorization.
 
 ## Relation to the martingale route
 
-`DeFinetti/BlockFactorization.lean` proves
-`condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure`, the same factorization for the
-*prefix* selection, through `TailFactorization` and reverse-martingale convergence. The overlap is
-intentional: the two are the corresponding steps of the two proof routes. Their names record the
-difference in what they *say* — `_prefix_` against `_strictMono_` — rather than how they are proved;
-the `_viaL2` suffix is reserved for the public route endpoints.
+{module -checked}`TauCeti.Probability.DeFinetti.BlockFactorization` proves
+{name (scope := "TauCeti.Probability.DeFinetti.BlockFactorization")}`TauCeti.Probability.Contractable.condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure`,
+the same factorization for the _prefix_ selection, through
+{module -checked}`TauCeti.Probability.DeFinetti.TailFactorization` and reverse-martingale
+convergence. The overlap is intentional: the two are the corresponding steps of the two proof
+routes. Their names record the difference in what they _say_ —
+{name (scope := "TauCeti.Probability.DeFinetti.BlockFactorization")}`TauCeti.Probability.Contractable.condExp_blockIndicatorProd_prefix_ae_eq_prod_directingMeasure`
+against
+{forward}`TauCeti.Probability.Contractable.condExp_blockIndicatorProd_strictMono_tailProcess_ae_eq_prod_directingMeasure`
+— rather than how they are proved; the {lit}`_viaL2` suffix is reserved for the public route
+endpoints.
 
 This statement is strictly stronger than the prefix form: it holds for every strictly monotone
-selection, not only `i ↦ i`, and does not assume `StandardBorelSpace Ω`. So the implication does
-run one way — specializing `k` to `fun i : Fin r => (i : ℕ)` turns this into the prefix statement,
-and any module importing this one can derive it (its `StandardBorelSpace Ω` hypothesis then being
-unused). The converse is unavailable, the prefix form being weaker.
+selection, not only $`i \mapsto i`, and does not assume
+$`\operatorname{StandardBorelSpace}(\Omega)`. So the implication does run one way — specializing
+$`k` to {forward_lean}`fun i : Fin r => (i : ℕ)` turns this into the prefix statement, and any
+module importing this one can derive it (its $`\operatorname{StandardBorelSpace}(\Omega)` hypothesis
+then being unused). The converse is unavailable, the prefix form being weaker.
 
-What separate proofs buy is therefore not logical independence but independent **import closures**.
-A single Lean declaration carries a single proof and a single import closure, so making this
-theorem the canonical source of the prefix statement would put the `L²` averaging library beneath
-the martingale route. The genuinely shared ingredients — tail-conditioned selection invariance,
-directing-measure integrability, the `ℝ≥0∞` conversion — are already factored into neutral modules
-that both routes import.
+What separate proofs buy is therefore not logical independence but independent *import closures*. A
+single Lean declaration carries a single proof and a single import closure, so making this theorem
+the canonical source of the prefix statement would put the $`L^2` averaging library beneath the
+martingale route. The genuinely shared ingredients — tail-conditioned selection invariance,
+directing-measure integrability, the $`\mathbb{R}\ge0\infty` conversion — are already factored into
+neutral modules that both routes import.
 
 ## References
 
-* Not adapted from the pinned `cameronfreer/exchangeability` sources: the argument here is built
-  from this repository's `L²` averaging library and its tail-conditioned selection invariance,
-  and deliberately diverges from that development's `ViaL2` material.
+* Not adapted from the pinned
+  [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources: the
+  argument here is built from this repository's $`L^2` averaging library and its tail-conditioned
+  selection invariance, and deliberately diverges from that development's ViaL2 material.
 -/
 
 public section
@@ -101,8 +120,8 @@ private theorem measurable_prod_indicator {r : ℕ} {B : Fin r → Set α}
 
 namespace Contractable
 
-/-- **Selection invariance for indicator blocks.** The `Fin r`-indexed indicator observable is a
-measurable function of the block, so `condExp_block_comp_tailProcess_ae_eq` applies to it. -/
+/-- *Selection invariance for indicator blocks.* The {lean}`Fin r`-indexed indicator observable is a
+measurable function of the block, so {name}`condExp_block_comp_tailProcess_ae_eq` applies to it. -/
 private theorem condExp_prod_indicator_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
     (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) {r : ℕ} {k l : Fin r → ℕ}
     (hk : StrictMono k) (hl : StrictMono l) {B : Fin r → Set α}
@@ -111,9 +130,9 @@ private theorem condExp_prod_indicator_ae_eq {μ : Measure Ω} [IsFiniteMeasure 
       =ᵐ[μ] μ[fun ω => ∏ i, (B i).indicator (fun _ => (1 : ℝ)) (X (l i) ω) | tailProcess X] :=
   hX.condExp_block_comp_tailProcess_ae_eq hX_meas hk hl (measurable_prod_indicator hB)
 
-/-- **Constancy of the averaged product.** Every product of disjoint-window block averages of
+/-- *Constancy of the averaged product.* Every product of disjoint-window block averages of
 indicators has the same conditional expectation given the tail, namely that of the block product
-along `k`, since each tuple it averages over is a strictly monotone selection. -/
+along {lean}`k`, since each tuple it averages over is a strictly monotone selection. -/
 private theorem condExp_prod_blockAverage_disjointWindow_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) {r : ℕ}
     {k : Fin r → ℕ} (hk : StrictMono k) {B : Fin r → Set α} (hB : ∀ i, MeasurableSet (B i))
@@ -147,10 +166,10 @@ private theorem condExp_prod_blockAverage_disjointWindow_ae_eq {μ : Measure Ω}
         filter_upwards [hsum] with ω hω
         simp only [Pi.smul_apply, hω, smul_eq_mul, inv_mul_cancel_left₀ hcard]
 
-/-- **The finite-block factorization, conditionally on the tail.** For a contractable process on a
-standard Borel state space and any strictly monotone block `k`, the conditional expectation of
-`∏ i, 𝟙_{B i} ∘ X (k i)` given `tailProcess X` is the product of the directing measure's
-marginals. -/
+/-- *The finite-block factorization, conditionally on the tail.* For a contractable process on a
+standard Borel state space and any strictly monotone block {lean}`k`, the conditional expectation of
+$`\prod_i \mathbb{1}_{B(i)} \circ X(k(i))` given {lean}`tailProcess X` is the product of the
+directing measure's marginals. -/
 theorem condExp_blockIndicatorProd_strictMono_tailProcess_ae_eq_prod_directingMeasure
     [StandardBorelSpace α] [Nonempty α]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X)

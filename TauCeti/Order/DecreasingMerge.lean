@@ -16,12 +16,13 @@ set_option doc.verso true
 # The generalized decreasing merge of two sequences
 
 For bounded sequences $`a b : \mathbb{N} \to \alpha` in a conditionally complete lattice $`\alpha`
-(such as $`\mathbb{R}\ge0`), the generalized decreasing merge `TauCeti.decreasingMerge a b` is the
-sequence of generalized decreasing order statistics of the multiset union of the entries of $`a` and
-$`b`: its $`n`-th term is the supremum of the thresholds $`r` attained by at least $`n + 1` distinct
-entries, that is, the supremum of those $`r` for which some injective `q : Fin (n + 1) → ℕ ⊕ ℕ` has
-`r ≤ Sum.elim a b (q i)` for every $`i`. In the documentation below this term is written
-`(a ⊔↓ b)ₙ`.
+(such as $`\mathbb{R}\ge0`), the generalized decreasing merge {forward}`TauCeti.decreasingMerge` of
+$`a` and $`b` is the sequence of generalized decreasing order statistics of the multiset union of
+the entries of $`a` and $`b`: its $`n`-th term is the supremum of the thresholds $`r` attained by at
+least $`n + 1` distinct entries, that is, the supremum of those $`r` for which some injective
+$`q : \operatorname{Fin}(n + 1) \to \mathbb{N} \oplus \mathbb{N}` has
+$`r \le \operatorname{Sum.elim}(a, b)(q(i))` for every $`i`.
+In the documentation below this term is written $`(a \mathbin{\sqcup\!\downarrow} b)_n`.
 
 This is the operation that computes the approximation numbers of an orthogonal block sum from those
 of its blocks (see {module -checked}`TauCeti.Analysis.OperatorIdeal.ApproximationNumber.BlockSum`).
@@ -39,11 +40,11 @@ sequences:
   the first $`j` terms of $`b` for some $`i + j = n + 1`;
 * {forward}`TauCeti.not_exists_add_eq_forall_le_iff`: in a linear order, no such split exists for
   $`s` exactly when $`a_i < s` and $`b_j < s` for some $`i + j \le n`;
-* {forward}`TauCeti.le_decreasingMerge_iff`: `r ≤ (a ⊔↓ b)ₙ` exactly when, for some
-  $`i + j = n + 1`, the first $`i` terms of $`a` and the first $`j` terms of $`b` are all at least
-  $`r`;
-* {forward}`TauCeti.decreasingMerge_lt_iff`: `(a ⊔↓ b)ₙ < s` exactly when $`a_i < s` and $`b_j < s`
-  for some $`i + j \le n`.
+* {forward}`TauCeti.le_decreasingMerge_iff`: $`r \le (a \mathbin{\sqcup\!\downarrow} b)_n` exactly
+  when, for some $`i + j = n + 1`, the first $`i` terms of $`a` and the first $`j` terms of $`b` are
+  all at least $`r`;
+* {forward}`TauCeti.decreasingMerge_lt_iff`: $`(a \mathbin{\sqcup\!\downarrow} b)_n < s` exactly
+  when $`a_i < s` and $`b_j < s` for some $`i + j \le n`.
 
 In particular the supremum defining the merge is attained for antitone sequences.
 
@@ -207,9 +208,9 @@ section LinearOrder
 
 variable [ConditionallyCompleteLinearOrder α] {a b : ℕ → α} {n : ℕ} {r s : α}
 
-/-- For antitone sequences, `r ≤ (a ⊔↓ b)ₙ` exactly when {lean}`r` bounds the first $`i` terms of
-{lean}`a` and the first $`j` terms of {lean}`b` for some $`i + j = n + 1`. In particular the
-supremum defining the merge is attained. -/
+/-- For antitone sequences, $`r \le (a \mathbin{\sqcup\!\downarrow} b)_n` exactly when {lean}`r`
+bounds the first $`i` terms of {lean}`a` and the first $`j` terms of {lean}`b` for some
+$`i + j = n + 1`. In particular the supremum defining the merge is attained. -/
 theorem le_decreasingMerge_iff (ha : Antitone a) (hb : Antitone b) :
     r ≤ decreasingMerge a b n ↔ ∃ i j, i + j = n + 1 ∧ (∀ k < i, r ≤ a k) ∧ ∀ k < j, r ≤ b k := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -241,8 +242,8 @@ theorem decreasingMerge_zero (ha : Antitone a) (hb : Antitone b) :
   · exact (le_decreasingMerge_iff ha hb).mpr ⟨0, 1, rfl, fun _ h ↦ absurd h (Nat.not_lt_zero _),
       fun k hk ↦ by rw [Nat.lt_one_iff.mp hk]⟩
 
-/-- For antitone sequences, `(a ⊔↓ b)ₙ < s` exactly when $`a_i < s` and $`b_j < s` for some
-$`i + j \le n`. -/
+/-- For antitone sequences, $`(a \mathbin{\sqcup\!\downarrow} b)_n < s` exactly when $`a_i < s` and
+$`b_j < s` for some $`i + j \le n`. -/
 theorem decreasingMerge_lt_iff (ha : Antitone a) (hb : Antitone b) :
     decreasingMerge a b n < s ↔ ∃ i j, i + j ≤ n ∧ a i < s ∧ b j < s := by
   rw [← not_le, le_decreasingMerge_iff ha hb, not_exists_add_eq_forall_le_iff]

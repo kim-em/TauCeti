@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.Cauchy.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Cauchy laws
 
-At every level `0 < u < 1`, the quantile of the Cauchy law with location `m` and
-nonnegative scale `γ` is `m + γ * tan (π * (u - 1 / 2))`. This includes scale zero,
-where the law is the Dirac mass at `m`.
+At every level $`0 < u < 1`, the quantile of the Cauchy law with location $`m` and nonnegative scale
+$`\gamma` is $`m + \gamma \cdot \tan (\pi \cdot (u - 1 / 2))`. This includes scale zero, where the
+law is the Dirac mass at $`m`.
 
-The one-sided endpoint limits are stated in `EReal`: a positive-scale law has
-limits `⊥` and `⊤`, while both limits of the zero-scale law are `m`.
-These are limits through interior levels, independently of the totalized values
-of the real quantile at `0` and `1`.
+The one-sided endpoint limits are stated in {name}`EReal`: a positive-scale law has limits
+{lean}`(⊥ : EReal)` and {lean}`(⊤ : EReal)`, while both limits of the zero-scale law are $`m`. These
+are limits through interior levels, independently of the totalized values of the real quantile at
+$`0` and $`1`.
 -/
 
 public section

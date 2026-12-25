@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Determinantal.PointProcess
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of determinantal point processes
@@ -14,24 +17,25 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 A determinantal point process with an almost everywhere positive semidefinite kernel and a
 locally integrable diagonal is simple: almost surely no point carries mass larger than one.
 
-The kernel determinant `det [K (xᵢ, xⱼ)]` vanishes when two of the points coincide, so the
-second factorial moment measure of the process, which has density `det [K (xᵢ, xⱼ)]` with
-respect to `μ ⊗ μ`, gives the diagonal no mass. In count form: partition a bounded window `W`
-into the cells of a finer and finer sequence of measurable partitions which eventually separates
-any two distinct points. A point of mass at least two in `W` makes the count of its cell at
-least two, so the probability of such a point is at most the sum over the cells `C` of
-`𝔼 N(C) (N(C) - 1) = ∫_{C × C} det [K (xᵢ, xⱼ)] dμ²`. The union of the squares `C × C` decreases
-to the diagonal of `W × W`, on which the determinant vanishes, and Hadamard's inequality bounds
-the integral over `W × W` by `(∫_W K x x dμ)² < ∞`. Continuity from above concludes. Atoms of
-the reference measure are allowed: the diagonal may have positive measure, but the integrand
-vanishes there.
+The kernel determinant $`\det [K (x_i, x_j)]` vanishes when two of the points coincide, so the
+second factorial moment measure of the process, which has density $`\det [K (x_i, x_j)]` with
+respect to $`\mu \otimes \mu`, gives the diagonal no mass. In count form: partition a bounded window
+$`W` into the cells of a finer and finer sequence of measurable partitions which eventually
+separates any two distinct points. A point of mass at least two in $`W` makes the count of its cell
+at least two, so the probability of such a point is at most the sum over the cells $`C` of
+$`\mathbb{E}\, N(C) (N(C) - 1) = \int_{C \times C} \det [K (x_i, x_j)] \, d\mu^2`. The union of the
+squares $`C \times C` decreases to the diagonal of $`W \times W`, on which the determinant vanishes,
+and Hadamard's inequality bounds the integral over $`W \times W` by
+$`\left(\int_W K(x, x) \, d\mu\right)^2 < \infty`. Continuity from above concludes. Atoms of the
+reference measure are allowed: the diagonal may have positive measure, but the integrand vanishes
+there.
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.measure_exists_one_lt_apply_singleton_eq_zero`: on a bounded window
-  with finite diagonal integral, almost surely no point has mass larger than one.
-* `TauCeti.IsDeterminantal.ae_isSimple`: a determinantal point process with an almost everywhere
-  positive semidefinite kernel and a locally integrable diagonal is simple.
+* {forward}`TauCeti.IsDeterminantal.measure_exists_one_lt_apply_singleton_eq_zero`: on a bounded
+  window with finite diagonal integral, almost surely no point has mass larger than one.
+* {forward}`TauCeti.IsDeterminantal.ae_isSimple`: a determinantal point process with an almost
+  everywhere positive semidefinite kernel and a locally integrable diagonal is simple.
 
 ## References
 
@@ -50,8 +54,8 @@ namespace TauCeti
 
 variable {Ω S 𝕜 : Type*}
 
-/-- The cells of the partition of `W` by the first `m` coordinates of an encoding
-`f : S → ℕ → Bool`: the points of `W` whose code starts with `v`. -/
+/-- The cells of the partition of {lean}`W` by the first {lean}`m` coordinates of an encoding
+{lean}`f : S → ℕ → Bool`: the points of {lean}`W` whose code starts with {lean}`v`. -/
 private def cell (f : S → ℕ → Bool) (W : Set S) (m : ℕ) (v : Fin m → Bool) : Set S :=
   {y | y ∈ W ∧ ∀ k : Fin m, f y k = v k}
 
@@ -71,8 +75,8 @@ private theorem pairwise_disjoint_cell (f : S → ℕ → Bool) (W : Set S) (m :
   Set.disjoint_left.2 fun _ hy hy' ↦ hvv' <| funext fun k ↦
     ((mem_cell.1 hy).2 k).symm.trans ((mem_cell.1 hy').2 k)
 
-/-- The pairs of points of `W` whose codes agree in the first `m` coordinates: the union of the
-squares of the cells of level `m`. -/
+/-- The pairs of points of {lean}`W` whose codes agree in the first {lean}`m` coordinates: the union
+of the squares of the cells of level {lean}`m`. -/
 private def codeDiagonal (f : S → ℕ → Bool) (W : Set S) (m : ℕ) : Set (Fin 2 → S) :=
   {x | x 0 ∈ W ∧ x 1 ∈ W ∧ ∀ k < m, f (x 0) k = f (x 1) k}
 
@@ -92,7 +96,7 @@ private theorem antitone_codeDiagonal (f : S → ℕ → Bool) (W : Set S) :
     Antitone (codeDiagonal f W) := fun _ _ hmn _ hx ↦
   ⟨hx.1, hx.2.1, fun k hk ↦ hx.2.2 k (hk.trans_le hmn)⟩
 
-/-- The squares of the cells of level `m` lie in the code diagonal of level `m`. -/
+/-- The squares of the cells of level {lean}`m` lie in the code diagonal of level {lean}`m`. -/
 private theorem iUnion_pi_cell_subset (f : S → ℕ → Bool) (W : Set S) (m : ℕ) :
     ⋃ v, univ.pi (fun _ : Fin 2 ↦ cell f W m v) ⊆ codeDiagonal f W m := by
   intro x hx
@@ -111,9 +115,9 @@ variable [RCLike 𝕜] [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpac
 
 namespace IsDeterminantal
 
-/-- The probability of a point of mass larger than one in a bounded window `W` is at most the
-integral of the kernel determinant over the pairs of points of `W` whose codes agree in the
-first `m` coordinates, for every measurable code `f`. -/
+/-- The probability of a point of mass larger than one in a bounded window {lean}`W` is at most the
+integral of the kernel determinant over the pairs of points of {lean}`W` whose codes agree in the
+first {lean}`m` coordinates, for every measurable code {lean}`f`. -/
 private theorem measure_exists_one_lt_apply_singleton_le (h : IsDeterminantal P N K μ)
     {f : S → ℕ → Bool} (hf : Measurable f) {W : Set S} (hW : MeasurableSet W)
     (hWc : IsCompact (closure W)) (m : ℕ) :
@@ -153,10 +157,10 @@ private theorem measure_exists_one_lt_apply_singleton_le (h : IsDeterminantal P 
             (hx' 0 (mem_univ _))
     _ ≤ _ := lintegral_mono_set (iUnion_pi_cell_subset f W m)
 
-/-- **No multiple points in a window**: for a determinantal point process with an almost
-everywhere positive semidefinite kernel, on a bounded window `W` over which the diagonal
-`K x x` has finite integral, almost surely no point of `W` carries mass larger than one. The
-event need not be measurable; its outer measure vanishes. -/
+/-- *No multiple points in a window*: for a determinantal point process with an almost everywhere
+positive semidefinite kernel, on a bounded window {lean}`W` over which the diagonal $`K(x, x)` has
+finite integral, almost surely no point of {lean}`W` carries mass larger than one. The event need
+not be measurable; its outer measure vanishes. -/
 theorem measure_exists_one_lt_apply_singleton_eq_zero [SigmaFinite μ]
     [MeasurableSpace.CountablySeparated S] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) {W : Set S} (hW : MeasurableSet W) (hWc : IsCompact (closure W))
@@ -189,7 +193,7 @@ theorem measure_exists_one_lt_apply_singleton_eq_zero [SigmaFinite μ]
   rw [withDensity_apply _ (hD m)]
   exact h.measure_exists_one_lt_apply_singleton_le hfm hW hWc m
 
-/-- **A determinantal point process is simple** (BBK Lemma 5.1.4): for an almost everywhere
+/-- *A determinantal point process is simple* (BBK Lemma 5.1.4): for an almost everywhere
 positive semidefinite kernel with a locally integrable diagonal, almost surely every point has
 mass at most one. -/
 theorem ae_isSimple [SigmaFinite μ] [R1Space S] [SigmaCompactSpace S] [OpensMeasurableSpace S]

@@ -8,27 +8,33 @@ module
 public import TauCeti.MeasureTheory.Measure.PowerBias
 public import TauCeti.Probability.Distributions.Beta.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-biased beta laws
 
-The beta family is closed under power biasing (`MeasureTheory.Measure.powerBias`): multiplying the
-density by `x ^ q` only shifts the first shape parameter, by `q`, and changes the normalizing
+The beta family is closed under power biasing ({name}`MeasureTheory.Measure.powerBias`): multiplying
+the density by $`x^q` only shifts the first shape parameter, by $`q`, and changes the normalizing
 constant.
 
-* `TauCeti.Probability.powerBias_betaMeasure` — `Beta(a, b)^⟨q⟩ = Beta(a + q, b)` for `q > -a`.
-* `TauCeti.Probability.powerBias_betaMeasure_of_le` — for `q ≤ -a` the power bias is zero.
-* `TauCeti.Probability.isProbabilityMeasure_powerBias_betaMeasure_iff` — the power bias is a
-  probability measure exactly when `q > -a`.
+* {forward}`TauCeti.Probability.powerBias_betaMeasure` —
+  $`\operatorname{Beta}(a, b)^{\langle q \rangle} = \operatorname{Beta}(a + q, b)` for $`q > -a`.
+* {forward}`TauCeti.Probability.powerBias_betaMeasure_of_le` — for $`q \le -a` the power bias is
+  zero.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_powerBias_betaMeasure_iff` — the power bias is
+  a probability measure exactly when $`q > -a`.
 
-The power-biasing identity is the case `r = 0` of the two-sided reweighting
-`TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure`: the power bias normalizes the
-weighted law, whose total mass is the scalar `B(a + q, b) / B(a, b)`. The range of `q` is exactly
-the range on which `x ^ q` is integrable, so on it the power-biased law is a probability measure.
+The power-biasing identity is the case $`r = 0` of the two-sided reweighting
+{name}`TauCeti.Probability.withDensity_rpow_mul_one_sub_rpow_betaMeasure`: the power bias normalizes
+the weighted law, whose total mass is the scalar $`B(a + q, b) / B(a, b)`. The range of $`q` is
+exactly the range on which $`x^q` is integrable, so on it the power-biased law is a probability
+measure.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, ch. 25.
 -/
 
@@ -38,7 +44,8 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace TauCeti.Probability
 
-/-- Biasing the beta law of shapes `a` and `b` by `x ^ q` shifts the first shape to `a + q`. -/
+/-- Biasing the beta law of shapes {lean}`a` and {lean}`b` by $`x^q` shifts the first shape to
+$`a + q`. -/
 theorem powerBias_betaMeasure {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : -a < q) :
     (betaMeasure a b).powerBias q = betaMeasure (a + q) b := by
   have haq : 0 < a + q := by linarith
@@ -50,7 +57,7 @@ theorem powerBias_betaMeasure {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : -a <
     simpa using div_pos (beta_pos haq hb) (beta_pos ha hb)
   exact Measure.powerBias_eq_of_withDensity_eq_smul hc ENNReal.ofReal_ne_top h
 
-/-- At or below the sharp threshold `q ≤ -a` the power `x ^ q` is not integrable under the beta
+/-- At or below the sharp threshold $`q \le -a` the power $`x^q` is not integrable under the beta
 law, so the totalized power bias is the zero measure. -/
 theorem powerBias_betaMeasure_of_le {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : q ≤ -a) :
     (betaMeasure a b).powerBias q = 0 := by
@@ -60,7 +67,7 @@ theorem powerBias_betaMeasure_of_le {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq 
     (by simpa using h)
   linarith [this.1]
 
-/-- A power-biased beta law is a probability measure exactly above the sharp threshold `-a`. -/
+/-- A power-biased beta law is a probability measure exactly above the sharp threshold $`-a`. -/
 theorem isProbabilityMeasure_powerBias_betaMeasure_iff {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) :
     IsProbabilityMeasure ((betaMeasure a b).powerBias q) ↔ -a < q := by
   refine ⟨fun hprob => not_le.1 fun hq => ?_, fun hq => ?_⟩

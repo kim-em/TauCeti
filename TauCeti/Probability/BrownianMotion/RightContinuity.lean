@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Completion
 import TauCeti.Probability.BrownianMotion.UsualFiltration
 
+set_option doc.verso true
+
 /-!
 # Right continuity of the augmented natural Brownian filtration
 
@@ -23,12 +25,12 @@ The whole future increment process is independent of the right-continuous natura
 An event in that past is also determined by the original past and the future increments;
 conditioning on the original past therefore recovers its indicator. The conclusion concerns
 null augmentation on the completed ambient space, not right continuity of the raw filtration.
-The usual augmentation therefore has the same `Lᵖ` claims at every time as the natural
+The usual augmentation therefore has the same $`L^p` claims at every time as the natural
 filtration, for every exponent and complete normed target space.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §2.7.A.
 -/
 
@@ -62,15 +64,16 @@ theorem rightCont_natural_le_nullAugment (hW : IsBrownianReal W P)
   exact Filtration.rightCont_natural_le_nullAugment_of_indep_shift hmeas
     (hW.indep_shift_rightCont_natural hmeas s)
 
-/-- The null-augmented natural filtration of Brownian motion is right-continuous. This uses
-the completed ambient space of `Filtration.nullAugment`; no completeness of `P` is assumed. -/
+/-- The null-augmented natural filtration of Brownian motion is right-continuous. This uses the
+completed ambient space of {name}`Filtration.nullAugment`; no completeness of {lean}`P` is assumed.
+-/
 theorem isRightContinuous_nullAugment_natural (hW : IsBrownianReal W P)
     (hmeas : ∀ t, StronglyMeasurable (W t)) :
     ((Filtration.natural W hmeas).nullAugment P).IsRightContinuous :=
   Filtration.isRightContinuous_nullAugment_of_rightCont_le_nullAugment
     (hW.rightCont_natural_le_nullAugment hmeas)
 
-/-- The usual augmentation of the natural filtration of a Brownian motion has the same `Lᵖ`
+/-- The usual augmentation of the natural filtration of a Brownian motion has the same $`L^p`
 claims at every time as the natural filtration itself, for every exponent and complete normed
 target space. -/
 theorem lpMeas_rightCont_nullAugment_natural_eq_lpMeas_natural (hW : IsBrownianReal W P)

@@ -13,42 +13,47 @@ import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
 import TauCeti.Probability.Concentration.EntropyMethod.Herbst
 import TauCeti.Probability.Concentration.EntropyMethod.ModifiedLogSobolev
 import TauCeti.Probability.Concentration.EntropyMethod.Transportation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded differences in quadratic mean
 
-Let `f` be an integrable function on a finite product of probability spaces, and for each
-coordinate `i` let `gᵢ` be a measurable function that does not depend on the `i`-th coordinate and
-lies below `f` almost everywhere. If `∑ᵢ (f - gᵢ)² ≤ v` almost everywhere, then `f - E f` is
-sub-Gaussian on the right with variance proxy `v`, so `P(f - E f ≥ ε) ≤ exp (-ε² / (2 v))` by
-`TauCeti.HasSubgammaMGF.measureReal_ge_le`. A pointwise lower bound `gᵢ` lies below the infimum
-of `f` over the `i`-th coordinate. The theorems below allow almost everywhere lower bounds and
-do not require measurability of this infimum.
+Let $`f` be an integrable function on a finite product of probability spaces, and for each
+coordinate $`i` let $`g_i` be a measurable function that does not depend on the $`i`-th coordinate
+and lies below $`f` almost everywhere. If $`\sum_i (f - g_i)^2 \le v` almost everywhere, then
+$`f - E f` is sub-Gaussian on the right with variance proxy $`v`, so
+$`P(f - E f \ge \varepsilon) \le \exp (-\varepsilon^2 / (2 v))` by
+{name}`TauCeti.HasSubgammaMGF.measureReal_ge_le`. A pointwise lower bound $`g_i` lies below the
+infimum of $`f` over the $`i`-th coordinate. The theorems below allow almost everywhere lower bounds
+and do not require measurability of this infimum.
 
 The bounded differences inequality of McDiarmid,
-`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences`, has the better variance proxy
-`∑ᵢ cᵢ² / 4` but needs two-sided bounds `cᵢ` on each difference; here the hypothesis is one-sided
-and bounds only the sum of the squares, and the conclusion is one-sided.
+{name (scope := "TauCeti.Probability.McDiarmid.Basic")}`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences`,
+has the better variance proxy $`\sum_i c_i^2 / 4` but needs two-sided bounds $`c_i` on each
+difference; here the hypothesis is one-sided and bounds only the sum of the squares, and the
+conclusion is one-sided.
 
-The proof is the entropy method. For `u ≥ 0`, `exp (-u) + u - 1 ≤ u² / 2`, so the modified
-logarithmic Sobolev inequality gives `Ent (exp (t f)) ≤ (t² v / 2) E exp (t f)` for `t ≥ 0`, and
-Herbst's argument turns this into the bound on the moment generating function. Both steps need
-exponential moments of `f`; these are obtained by truncating `f` and the `gᵢ` from above at a
-level `N`, which preserves the hypotheses, and the truncation is removed through the
-transportation lemma.
+The proof is the entropy method. For $`u \ge 0`, $`\exp (-u) + u - 1 \le u^2 / 2`, so the modified
+logarithmic Sobolev inequality gives $`\operatorname{Ent}(\exp(t f)) \le (t^2 v / 2) E \exp(t f)`
+for $`t \ge 0`, and Herbst's argument turns this into the bound on the moment generating function.
+Both steps need exponential moments of $`f`; these are obtained by truncating $`f` and the $`g_i`
+from above at a level $`N`, which preserves the hypotheses, and the truncation is removed through
+the transportation lemma.
 
 ## Main results
 
-* `TauCeti.entropy_exp_le_integral_mul_of_sum_sq_le`: the entropy bound
-  `Ent (exp (t f)) ≤ (t² / 2) E [V exp (t f)]` when `∑ i, (f - g i) ^ 2 ≤ V`.
-* `TauCeti.entropy_exp_le_of_sum_sq_le`: the entropy bound
-  `Ent (exp (t f)) ≤ (t² v / 2) E exp (t f)`.
-* `TauCeti.hasSubgammaMGF_of_sum_sq_le`: `f - E f` is sub-gamma with variance factor `v` and
-  scale parameter `0`.
+* {forward}`TauCeti.entropy_exp_le_integral_mul_of_sum_sq_le`: the entropy bound
+  $`\operatorname{Ent}(\exp(t f)) \le (t^2 / 2) E[V \exp(t f)]` when $`\sum_i (f - g(i))^2 \le V`.
+* {forward}`TauCeti.entropy_exp_le_of_sum_sq_le`: the entropy bound
+  $`\operatorname{Ent}(\exp(t f)) \le (t^2 v / 2) E \exp(t f)`.
+* {forward}`TauCeti.hasSubgammaMGF_of_sum_sq_le`: $`f - E f` is sub-gamma with variance factor $`v`
+  and scale parameter $`0`.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 6.7.
 -/
 
@@ -62,11 +67,11 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
   {P : ∀ i, Measure (α i)} [∀ i, IsProbabilityMeasure (P i)]
 
-/-- **The entropy bound for one-sided differences in quadratic mean, pointwise form.** On a finite
-product of probability spaces let `f` be measurable with `f exp (t f)` integrable for some
-`t ≥ 0`, and let each `g i` be measurable, independent of the `i`-th coordinate and almost
-everywhere at most `f`, with `∑ i, (f - g i) ^ 2 ≤ V` almost everywhere, where `V exp (t f)` is
-integrable. Then `Ent (exp (t f)) ≤ (t² / 2) E [V exp (t f)]`. -/
+/-- *The entropy bound for one-sided differences in quadratic mean, pointwise form.* On a finite
+product of probability spaces let {lean}`f` be measurable with $`f \exp(t f)` integrable for some
+$`t \ge 0`, and let each $`g(i)` be measurable, independent of the $`i`-th coordinate and almost
+everywhere at most {lean}`f`, with {lean}`∑ i, (f - g i) ^ 2 ≤ V` almost everywhere, where
+$`V \exp(t f)` is integrable. Then $`\operatorname{Ent}(\exp(t f)) \le (t^2 / 2) E[V \exp(t f)]`. -/
 theorem entropy_exp_le_integral_mul_of_sum_sq_le {f : (∀ i, α i) → ℝ} (hf : Measurable f)
     {g : ι → (∀ i, α i) → ℝ} (hg : ∀ i, Measurable (g i))
     (hgi : ∀ i x y, g i (Function.update x i y) = g i x)
@@ -103,11 +108,11 @@ theorem entropy_exp_le_integral_mul_of_sum_sq_le {f : (∀ i, α i) → ℝ} (hf
     _ ≤ t ^ 2 / 2 * exp (t * f x) * V x := mul_le_mul_of_nonneg_left hvx (by positivity)
     _ = t ^ 2 / 2 * (V x * exp (t * f x)) := by ring
 
-/-- **The entropy bound for one-sided differences in quadratic mean.** On a finite product of
-probability spaces let `f` be measurable with `f exp (t f)` integrable for some `t ≥ 0`, and let
-each `g i` be measurable, independent of the `i`-th coordinate and almost everywhere at most `f`,
-with `∑ i, (f - g i) ^ 2 ≤ v` almost everywhere. Then
-`Ent (exp (t f)) ≤ (t² v / 2) E exp (t f)`. -/
+/-- *The entropy bound for one-sided differences in quadratic mean.* On a finite product of
+probability spaces let {lean}`f` be measurable with $`f \exp(t f)` integrable for some $`t \ge 0`,
+and let each $`g(i)` be measurable, independent of the $`i`-th coordinate and almost everywhere at
+most {lean}`f`, with $`\sum_i (f - g(i))^2 \le v` almost everywhere. Then
+$`\operatorname{Ent}(\exp(t f)) \le (t^2 v / 2) E \exp(t f)`. -/
 theorem entropy_exp_le_of_sum_sq_le {f : (∀ i, α i) → ℝ} (hf : Measurable f)
     {g : ι → (∀ i, α i) → ℝ} (hg : ∀ i, Measurable (g i))
     (hgi : ∀ i x y, g i (Function.update x i y) = g i x)
@@ -125,8 +130,8 @@ theorem entropy_exp_le_of_sum_sq_le {f : (∀ i, α i) → ℝ} (hf : Measurable
   rw [integral_const_mul] at h
   linarith
 
-/-- The bound for one-sided differences in quadratic mean when `exp (t f)` is integrable for every
-`t > 0`, by Herbst's argument. -/
+/-- The bound for one-sided differences in quadratic mean when $`\exp(t(f))` is integrable for every
+$`t > 0`, by Herbst's argument. -/
 private theorem hasSubgammaMGF_of_sum_sq_le_of_integrable_exp {f : (∀ i, α i) → ℝ}
     (hf : Measurable f) (hfi : Integrable f (Measure.pi P)) {g : ι → (∀ i, α i) → ℝ}
     (hg : ∀ i, Measurable (g i)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x)
@@ -177,14 +182,14 @@ private theorem hasSubgammaMGF_of_sum_sq_le_of_measurable {f : (∀ i, α i) →
     linarith [key n, integral_mono (hfn n) hfi fun x ↦ min_le_left (f x) n]
   linarith [le_of_tendsto' hlim hle]
 
-/-- **Bounded differences in quadratic mean, one-sided.** On a finite product of probability
-spaces let `f` be integrable, and let each `g i` be measurable, independent of the `i`-th
-coordinate and almost everywhere at most `f`, with `∑ i, (f - g i) ^ 2 ≤ v` almost everywhere.
-Then `f - E f` is sub-Gaussian on the right with variance proxy `v`:
-`E exp (t (f - E f)) ≤ exp (v t² / 2)` for every `t ≥ 0`.
+/-- *Bounded differences in quadratic mean, one-sided.* On a finite product of probability spaces
+let {lean}`f` be integrable, and let each $`g(i)` be measurable, independent of the $`i`-th
+coordinate and almost everywhere at most {lean}`f`, with $`\sum_i (f - g(i))^2 \le v` almost
+everywhere. Then $`f - E f` is sub-Gaussian on the right with variance proxy {lean}`v`:
+$`E \exp(t (f - E f)) \le \exp(v t^2 / 2)` for every $`t \ge 0`.
 
-No exponential moment of `f` is assumed; the integrability of `exp (t f)` for `t ≥ 0` is part of
-the conclusion. -/
+No exponential moment of {lean}`f` is assumed; the integrability of $`\exp(t(f))` for $`t \ge 0` is
+part of the conclusion. -/
 theorem hasSubgammaMGF_of_sum_sq_le {f : (∀ i, α i) → ℝ}
     (hfi : Integrable f (Measure.pi P)) {g : ι → (∀ i, α i) → ℝ}
     (hg : ∀ i, Measurable (g i)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x)

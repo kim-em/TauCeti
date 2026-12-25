@@ -8,23 +8,25 @@ module
 public import TauCeti.Probability.BrownianMotion.Integral.Elementary
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
+set_option doc.verso true
+
 /-!
 # Conditional isometry for elementary Brownian integrals
 
 The elementary Brownian isometry remains valid when both sides are integrated over an event
 known before every trading interval. Equivalently, the conditional second moment of an
 elementary integral, given information preceding its intervals, is the conditional expectation
-of its square energy. The random heights need only belong to `L²`, not be bounded.
+of its square energy. The random heights need only belong to $`L^2`, not be bounded.
 
-The interval family may have an arbitrary finite index type, and observation at `T` clips each
-interval at `T`. Empty families, repeated endpoints and intervals not yet started are allowed.
+The interval family may have an arbitrary finite index type, and observation at $`T` clips each
+interval at $`T`. Empty families, repeated endpoints and intervals not yet started are allowed.
 The event-wise identity is the elementary conditional isometry used to identify the predictable
 measure and square compensation of the completed integral. This file does not construct the
 completed integral. No continuity or usual conditions on the filtration are required.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2, in particular Proposition 3.2.10.
 -/
 
@@ -69,7 +71,7 @@ theorem setIntegral_sq_sum_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)
     by_cases hω : ω ∈ A <;> simp [hω]
   simpa only [hleft, hright, integral_indicator hA] using h
 
-/-- **Conditional elementary Brownian isometry.** Given information before all the
+/-- *Conditional elementary Brownian isometry.* Given information before all the
 intervals, the conditional second moment of the elementary integral is the conditional
 expectation of its square energy. No independence between the random heights is assumed. -/
 theorem condExp_sq_sum_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)

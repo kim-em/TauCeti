@@ -9,26 +9,30 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.ModularLattice
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.WellFoundedSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crapo's complementation theorem
 
-Let `μ` be a function on a finite modular lattice `L` with values in a commutative monoid, whose
-sum over the elements below `X` vanishes for every `X ≠ ⊥`; this is the defining recursion of the
-Möbius function `U ↦ μ(⊥, U)`. If `μ ⊤ ≠ 0`, then `L` is complemented. For the Möbius function
-this is one half of Crapo's complementation theorem: if `μ(⊥, ⊤) ≠ 0`, the modular lattice is
-complemented.
+Let $`\mu` be a function on a finite modular lattice $`L` with values in a commutative monoid, whose
+sum over the elements below $`X` vanishes for every $`X \ne \bot`; this is the defining recursion of
+the Möbius function $`U \mapsto \mu(\bot, U)`. If $`\mu \top \ne 0`, then $`L` is complemented. For
+the Möbius function this is one half of Crapo's complementation theorem: if
+$`\mu(\bot, \top) \ne 0`, the modular lattice is complemented.
 
 ## Main results
 
-* `TauCeti.complementedLattice_of_sum_le_eq_zero`: the statement above.
+* {forward}`TauCeti.complementedLattice_of_sum_le_eq_zero`: the statement above.
 
 ## References
 
-* H. H. Crapo, *The Möbius function of a lattice*, J. Combinatorial Theory 1 (1966), 126–131.
-* Adapted from `src/Lib/LocalGL/Green/CuspidalFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall.crapo_complementation`, here for values in any commutative monoid.
+* H. H. Crapo, _The Möbius function of a lattice_, J. Combinatorial Theory 1 (1966), 126–131.
+* Adapted from the file src/Lib/LocalGL/Green/CuspidalFunctions.lean in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's
+  Crapo complementation lemma (in the namespace New.Hall), here for values in any commutative
+  monoid.
 -/
 
 public section
@@ -38,9 +42,9 @@ namespace TauCeti
 variable {L M : Type*} [Lattice L] [BoundedOrder L] [IsModularLattice L] [Fintype L]
   [DecidableLE L] [AddCommMonoid M]
 
-/-- If the sum of `μ` over the elements below `X` vanishes for every `X ≠ ⊥`, then `μ U = 0` for
-every `U` that is not below `Y`, whenever `Y` is the supremum of an element `W` and of an element
-`C` maximal among those disjoint from `W`. -/
+/-- If the sum of {lean}`μ` over the elements below $`X` vanishes for every $`X \ne \bot`, then
+{lean}`μ U = 0` for every {lean}`U` that is not below $`Y`, whenever $`Y` is the supremum of an
+element {lean}`W` and of an element {lean}`C` maximal among those disjoint from {lean}`W`. -/
 private theorem eq_zero_of_not_le_sup {μ : L → M}
     (h_sum : ∀ X ≠ ⊥, ∑ U with U ≤ X, μ U = 0) {W C : L} (hC : Maximal (Disjoint W) C)
     (U : L) (hU : ¬U ≤ W ⊔ C) : μ U = 0 := by
@@ -65,9 +69,9 @@ private theorem eq_zero_of_not_le_sup {μ : L → M}
       not_and] at hA
     exact ih A (lt_of_le_of_ne hA.1 hAU) fun h ↦ hA.2 hA.1 h
 
-/-- **Crapo's complementation theorem**, the vanishing half. Let `μ` be a function on a finite
-modular lattice whose sum over the elements below `X` vanishes for every `X ≠ ⊥`. If `μ ⊤ ≠ 0`,
-the lattice is complemented. -/
+/-- *Crapo's complementation theorem*, the vanishing half. Let {lean}`μ` be a function on a finite
+modular lattice whose sum over the elements below $`X` vanishes for every $`X \ne \bot`. If
+$`\mu \top \ne 0`, the lattice is complemented. -/
 theorem complementedLattice_of_sum_le_eq_zero {μ : L → M}
     (h_sum : ∀ X ≠ ⊥, ∑ U with U ≤ X, μ U = 0) (h_top : μ ⊤ ≠ 0) : ComplementedLattice L := by
   refine ⟨fun W ↦ ?_⟩

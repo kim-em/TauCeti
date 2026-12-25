@@ -8,29 +8,34 @@ module
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Order.Northcott.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes functions from Northcott summatory functions
 
-The inclusive summatory function `A(x) = ∑_{N i ≤ x} w i` of a nonnegative real weight is
-continuous from the right and defines a Stieltjes function. Its measure is the weighted sum of
-point masses `∑ i, w i • δ_{N i}`. Integrals over `(a, b]` against this measure are finite
-weighted sums over the indices whose `N`-value lies in that interval.
+The inclusive summatory function $`A(x) = \sum_{N i \le x} w i` of a nonnegative real weight is
+continuous from the right and defines a Stieltjes function. Its measure is the weighted sum of point
+masses $`\sum_i w(i) \cdot \delta_{N(i)}`. Integrals over $`(a, b]` against this measure are finite
+weighted sums over the indices whose $`N`-value lies in that interval.
 
 ## Main definitions
 
-* `TauCeti.summatoryStieltjes`: the summatory function as a `StieltjesFunction ℝ`.
+* {forward}`TauCeti.summatoryStieltjes`: the summatory function as a {lean}`StieltjesFunction ℝ`.
 
 ## Main results
 
-* `TauCeti.measure_summatoryStieltjes`: the measure is `∑ i, w i • δ_{N i}`.
-* `TauCeti.restrict_Ioc_measure_summatoryStieltjes`: its restriction to `(a, b]` is a finite sum.
-* `TauCeti.setIntegral_Ioc_summatoryStieltjes`: integrals are summatory increments.
-* `TauCeti.setIntegral_Ioc_summatoryStieltjes_of_lt`: the form from a cutoff below all `N`-values.
+* {forward}`TauCeti.measure_summatoryStieltjes`: the measure is $`\sum_i w(i) \cdot \delta_{N(i)}`.
+* {forward}`TauCeti.restrict_Ioc_measure_summatoryStieltjes`: its restriction to $`(a, b]` is a
+  finite sum.
+* {forward}`TauCeti.setIntegral_Ioc_summatoryStieltjes`: integrals are summatory increments.
+* {forward}`TauCeti.setIntegral_Ioc_summatoryStieltjes_of_lt`: the form from a cutoff below all
+  $`N`-values.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.0.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.0.
 -/
 
 public section
@@ -44,20 +49,20 @@ variable {ι : Type*} (N : ι → ℕ) [Northcott N]
 
 /-! ### The Stieltjes function and its measure -/
 
-/-- The summatory function `x ↦ ∑_{N i ≤ x} w i` of a nonnegative real weight, as a Stieltjes
-function. -/
+/-- The summatory function $`x \mapsto \sum_{N i \le x} w i` of a nonnegative real weight, as a
+Stieltjes function. -/
 noncomputable def summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) : StieltjesFunction ℝ where
   toFun := summatory N w
   mono' := summatory_mono N hw
   right_continuous' := continuousWithinAt_summatory_Ici N w
 
-/-- The Stieltjes function `summatoryStieltjes N hw` evaluates to the summatory function. -/
+/-- The Stieltjes function {lean}`summatoryStieltjes N hw` evaluates to the summatory function. -/
 @[simp]
 theorem summatoryStieltjes_apply {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (x : ℝ) :
     summatoryStieltjes N hw x = summatory N w x := (rfl)
 
-/-- **The Stieltjes measure of a summatory function** is the sum over the carrier of the point
-masses at the `N`-values, weighted by `w`. -/
+/-- *The Stieltjes measure of a summatory function* is the sum over the carrier of the point
+masses at the {lean}`N`-values, weighted by {lean}`w`. -/
 theorem measure_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) :
     (summatoryStieltjes N hw).measure =
       Measure.sum fun i ↦ ENNReal.ofReal (w i) • Measure.dirac (N i : ℝ) := by
@@ -73,8 +78,8 @@ theorem measure_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) :
     rw [indicator_of_mem ((hmem i).mp hi), Pi.one_apply, mul_one]
   · rw [indicator_of_notMem (fun h ↦ hi ((hmem i).mpr h)), mul_zero]
 
-/-- On the interval `(a, b]` the Stieltjes measure of a summatory function is the finite sum of
-the weighted point masses of the indices whose `N`-value lies in `(a, b]`. -/
+/-- On the interval $`(a, b]` the Stieltjes measure of a summatory function is the finite sum of
+the weighted point masses of the indices whose {lean}`N`-value lies in $`(a, b]`. -/
 theorem restrict_Ioc_measure_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (a b : ℝ) :
     (summatoryStieltjes N hw).measure.restrict (Ioc a b) =
       ∑ i ∈ {j ∈ normLE N b | a < N j}, ENNReal.ofReal (w i) • Measure.dirac (N i : ℝ) := by
@@ -96,9 +101,10 @@ theorem restrict_Ioc_measure_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Sums as Stieltjes integrals.** For `a ≤ b`, integrating `g` over `(a, b]` against the
-Stieltjes measure `dA` of `A = summatory N w` gives `∑_{a < N i ≤ b} w i • g (N i)`, written as
-the increment between `a` and `b` of the summatory function of `i ↦ w i • g (N i)`. -/
+/-- *Sums as Stieltjes integrals.* For $`a \le b`, integrating {lean}`g` over $`(a, b]` against the
+Stieltjes measure $`dA` of $`A = \operatorname{summatory}(N, w)` gives
+$`\sum_{a < N(i) \le b} w(i) \cdot g(N(i))`, written as the increment between {lean}`a` and
+{lean}`b` of the summatory function of {lean}`fun i ↦ w i • g (N i)`. -/
 theorem setIntegral_Ioc_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (g : ℝ → E)
     {a b : ℝ} (hab : a ≤ b) :
     ∫ t in Ioc a b, g t ∂(summatoryStieltjes N hw).measure =
@@ -109,8 +115,8 @@ theorem setIntegral_Ioc_summatoryStieltjes {w : ι → ℝ} (hw : ∀ i, 0 ≤ w
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (hw i)]
 
-/-- Sums as Stieltjes integrals from a cutoff `a` below every `N`-value: then
-`∫_{(a, x]} g dA = ∑_{N i ≤ x} w i • g (N i)` for every real `x`. -/
+/-- Sums as Stieltjes integrals from a cutoff {lean}`a` below every {lean}`N`-value: then
+$`\int_{(a, x]} g \, dA = \sum_{N(i) \le x} w(i) \cdot g(N(i))` for every real {lean}`x`. -/
 theorem setIntegral_Ioc_summatoryStieltjes_of_lt {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (g : ℝ → E)
     {a : ℝ} (hN : ∀ i, a < N i) (x : ℝ) :
     ∫ t in Ioc a x, g t ∂(summatoryStieltjes N hw).measure =

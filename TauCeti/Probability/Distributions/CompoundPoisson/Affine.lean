@@ -6,25 +6,28 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine transport of compound Poisson laws
 
 Scaling a compound Poisson sum scales each jump and preserves its rate. Translation behaves
-differently: it is applied once to the completed sum, rather than once to every jump. Thus the
-law of `a + b * X` is the outer translate by `a` of the compound Poisson law whose jump measure
-is the image of the original jump measure under `x ↦ b * x`.
+differently: it is applied once to the completed sum, rather than once to every jump. Thus the law
+of $`a + b \cdot X` is the outer translate by $`a` of the compound Poisson law whose jump measure is
+the image of the original jump measure under $`x \mapsto b \cdot x`.
 
 The statement includes zero scaling and does not require the jump measure to be a probability
-measure. It follows from `TauCeti.Probability.map_compoundPoissonMeasure`, applied only to the
+measure. It follows from {name}`TauCeti.Probability.map_compoundPoissonMeasure`, applied only to the
 additive scaling map, and composition of measure pushforwards.
 
 ## Main results
 
-* `TauCeti.Probability.compoundPoissonMeasure_map_affine` — affine transport scales the jump
-  measure and leaves translation as an outer pushforward;
-* `ProbabilityTheory.HasLaw.affine_compoundPoissonMeasure` — the corresponding random-variable
-  statement.
+* {forward}`TauCeti.Probability.compoundPoissonMeasure_map_affine` — affine transport scales the
+  jump measure and leaves translation as an outer pushforward;
+* {forward}`ProbabilityTheory.HasLaw.affine_compoundPoissonMeasure` — the corresponding
+  random-variable statement.
 -/
 
 public section

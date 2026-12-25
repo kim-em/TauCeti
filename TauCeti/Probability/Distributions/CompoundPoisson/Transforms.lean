@@ -10,16 +10,19 @@ public import TauCeti.Probability.Moments.ConvolutionPower
 public import Mathlib.Probability.ConditionalProbability
 import TauCeti.Probability.Distributions.Mixture.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential moments of compound Poisson laws
 
-For a measurable additive real observable `f`, a compound Poisson law of positive rate has
-exactly the exponential-integrability domain of its jump law. On that domain its mgf is
-`exp (r * (mgf f μ t - 1))` and its cgf is `r * (mgf f μ t - 1)`.
-At rate zero the domain is all of `ℝ`, independently of the jump law.
-Compounding the normalized restriction `μ[|s]` of a measure to a set of finite positive mass,
-at rate `μ s`, gives the mgf `exp (∫ x in s, exp (t * f x) ∂μ - μ.real s)`.
-The results hold for arbitrary s-finite jump measures, without normalization.
+For a measurable additive real observable $`f`, a compound Poisson law of positive rate has exactly
+the exponential-integrability domain of its jump law. On that domain its mgf is
+$`\exp(r \cdot (\operatorname{mgf}(f, \mu, t) - 1))` and its cgf is
+$`r \cdot (\operatorname{mgf}(f, \mu, t) - 1)`. At rate zero the domain is all of $`\mathbb{R}`,
+independently of the jump law. Compounding the normalized restriction $`\mu[|s]` of a measure to a
+set of finite positive mass, at rate $`\mu s`, gives the mgf
+$`\exp\left(\int_{s} \exp(t \cdot f(x)) \, d\mu(x) - \mu(s)\right)` (with $`\mu(s)` taken as a real
+number). The results hold for arbitrary s-finite jump measures, without normalization.
 
 The observable formulation includes scalar jumps and linear projections of vector jumps.
 The formulas follow the Poisson-mixture construction; see W. Feller, *An Introduction to

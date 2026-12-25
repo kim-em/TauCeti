@@ -10,6 +10,8 @@ public import TauCeti.Probability.BrownianMotion.Martingale
 import TauCeti.Probability.Process.ElementaryDensity
 import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Martingale consistency of the predictable L² Brownian integral
 
@@ -27,7 +29,7 @@ Mathlib's L² conditional expectation and the existing terminal integral isometr
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -98,7 +100,7 @@ theorem aestronglyMeasurable_l2Integral (hW : IsFilteredPreBrownianReal ℱ W P)
 /-- Predictable L² inputs on every finite horizon determine a square-integrable martingale
 on the raw filtration. The chosen values agree with the terminal integral classes at each
 fixed time; this asserts neither path continuity nor indistinguishability of arbitrary
-representatives of those classes. Literal predictability of `H` is unnecessary: membership
+representatives of those classes. Literal predictability of {lean}`H` is unnecessary: membership
 in predictable L² already supplies the required a.e. measurable classes. -/
 theorem exists_martingale_l2Integral (hW : IsFilteredPreBrownianReal ℱ W P)
     {H : ℝ≥0 × Ω → ℝ} (hH : ∀ t, MemLp H 2 (ℱ.predictableMeasure P t)) :

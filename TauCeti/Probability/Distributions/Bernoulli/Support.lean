@@ -9,6 +9,8 @@ public import Mathlib.Probability.Distributions.Bernoulli
 public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of Bernoulli laws
 

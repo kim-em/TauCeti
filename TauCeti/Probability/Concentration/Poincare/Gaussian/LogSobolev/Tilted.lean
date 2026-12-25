@@ -18,47 +18,52 @@ import TauCeti.MeasureTheory.Integral.Lipschitz
 import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Multivariate
 import TauCeti.Probability.Concentration.Poincare.RelativeEntropy
 import TauCeti.Probability.Distributions.Gaussian.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Gaussian law tilted by a function with Lipschitz gradient
 
-Let `ν` be the isotropic Gaussian law `N(a, v I)`, `v > 0`, exponentially tilted by `f` (so `ν`
-has density proportional to `exp f` with respect to `N(a, v I)`), where `f` is differentiable with
-an `L`-Lipschitz gradient and `exp ∘ f` is integrable under `N(a, v I)`. Let `b = ∫ y dν` be the
-Bochner integral of the identity, which is the mean of `ν` when `ν` has a first moment (and is `0`
-otherwise). Then `ν` is close to the isotropic Gaussian law centred at `b` with the same
-covariance:
+Let $`\nu` be the isotropic Gaussian law $`N(a, v I)`, $`v > 0`, exponentially tilted by $`f` (so
+$`\nu` has density proportional to $`\exp f` with respect to $`N(a, v I)`), where $`f` is
+differentiable with an $`L`-Lipschitz gradient and $`\exp \circ f` is integrable under $`N(a, v I)`.
+Let $`b = \int y \, d\nu` be the Bochner integral of the identity, which is the mean of $`\nu` when
+$`\nu` has a first moment (and is $`0` otherwise). Then $`\nu` is close to the isotropic Gaussian
+law centred at $`b` with the same covariance:
 
-`KL(ν ‖ N(b, v I)) ≤ (v L² / 2) ∫ ‖y - b‖² dν`.
+$`\operatorname{KL}(\nu \,\|\, N(b, v I)) \le \frac{v L^2}{2} \int \|y - b\|^2 \, d\nu`.
 
-No concavity of `f` and no bound on `v L` is assumed. Such laws arise as the exact reverse steps of
-a denoising diffusion model, which are Gaussian laws tilted by the logarithm of a noised data
+No concavity of $`f` and no bound on $`v L` is assumed. Such laws arise as the exact reverse steps
+of a denoising diffusion model, which are Gaussian laws tilted by the logarithm of a noised data
 density.
 
-The proof moves the centre of the reference. Write `g = ∇f(b)` and `c = a + v g`. Tilting by the
-linear part `⟪g, ·⟫` of `f` moves the centre of `N(a, v I)` to `c`
-(`TauCeti.Probability.multivariateGaussian_smul_one_tilted_add_inner`), so `ν` is `N(c, v I)`
-tilted by `F = f - ⟪g, ·⟫`, whose gradient `∇f - g` vanishes at `b`. The Gaussian logarithmic
-Sobolev inequality for `N(c, v I)` with constant `v`
-(`TauCeti.Probability.logSobolevInequality_multivariateGaussian_smul_one`), in its form for tilts
-(`MeasureTheory.Measure.LogSobolevInequality.klDiv_tilted_le`), gives
-`KL(ν ‖ N(c, v I)) ≤ (v / 2) ∫ ‖∇f(y) - ∇f(b)‖² dν ≤ (v L² / 2) ∫ ‖y - b‖² dν`. Finally,
-when `ν` has a first moment, moving the centre of the reference from `c` to the mean `b` of `ν`
-only lowers the divergence (`TauCeti.klDiv_multivariateGaussian_eq_add`). When `ν` has no first
-moment, the right side is infinite unless `L = 0`, and for `L = 0` the divergence from
-`N(c, v I)` vanishes, so `ν` is that Gaussian law after all.
+The proof moves the centre of the reference. Write $`g = \nabla f(b)` and $`c = a + v g`. Tilting by
+the linear part $`\langle g, \cdot \rangle` of $`f` moves the centre of $`N(a, v I)` to $`c`
+({name}`TauCeti.Probability.multivariateGaussian_smul_one_tilted_add_inner`), so $`\nu` is
+$`N(c, v I)` tilted by $`F = f - \langle g, \cdot \rangle`, whose gradient $`\nabla f - g` vanishes
+at $`b`. The Gaussian logarithmic Sobolev inequality for $`N(c, v I)` with constant $`v`
+({name}`TauCeti.Probability.logSobolevInequality_multivariateGaussian_smul_one`), in its form for
+tilts ({name}`MeasureTheory.Measure.LogSobolevInequality.klDiv_tilted_le`), gives
+$`\operatorname{KL}(\nu \,\|\, N(c, v I)) \le \frac{v}{2} \int \|\nabla f(y) - \nabla f(b)\|^2 \, d\nu \le \frac{v L^2}{2} \int \|y - b\|^2 \, d\nu`.
+Finally, when $`\nu` has a first moment, moving the centre of the reference from $`c` to the mean
+$`b` of $`\nu` only lowers the divergence ({name}`TauCeti.klDiv_multivariateGaussian_eq_add`). When
+$`\nu` has no first moment, the right side is infinite unless $`L = 0`, and for $`L = 0` the
+divergence from $`N(c, v I)` vanishes, so $`\nu` is that Gaussian law after all.
 
 ## Main results
 
-* `TauCeti.Probability.klDiv_tilted_multivariateGaussian_add_smul_gradient_le`: for every point
-  `p`, `KL(ν ‖ N(a + v ∇f(p), v I)) ≤ (v L² / 2) ∫ ‖y - p‖² dν`, with no moment assumption.
-* `TauCeti.Probability.klDiv_tilted_multivariateGaussian_le`: the bound above.
+* {forward}`TauCeti.Probability.klDiv_tilted_multivariateGaussian_add_smul_gradient_le`: for every
+  point $`p`,
+  $`\operatorname{KL}(\nu \,\|\, N(a + v \nabla f(p), v I)) \le \frac{v L^2}{2} \int \|y - p\|^2 \, d\nu`,
+  with no moment assumption.
+* {forward}`TauCeti.Probability.klDiv_tilted_multivariateGaussian_le`: the bound above.
 
 ## References
 
-* L. Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math. **97** (1975), 1061–1083.
-* D. Bakry, I. Gentil, M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
-  Grundlehren **348**, Springer, 2014, Chapter 5.
+* L. Gross, _Logarithmic Sobolev inequalities_, Amer. J. Math. *97* (1975), 1061–1083.
+* D. Bakry, I. Gentil, M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
+  Grundlehren *348*, Springer, 2014, Chapter 5.
 -/
 
 public section
@@ -70,11 +75,12 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Comparison with a Gaussian centred by the gradient at a point.** Let `v > 0`, let `f` be
-differentiable with `L`-Lipschitz gradient, and let `exp ∘ f` be integrable under `N(a, v I)`.
-For every point `p`, the tilt `ν` of `N(a, v I)` by `f`, with density proportional to `exp f`,
-satisfies `KL(ν ‖ N(a + v ∇f(p), v I)) ≤ (v L² / 2) ∫ ‖y - p‖² dν`. No moment of `ν` is
-assumed. -/
+/-- *Comparison with a Gaussian centred by the gradient at a point.* Let $`v > 0`, let {lean}`f` be
+differentiable with {lean}`L`-Lipschitz gradient, and let $`\exp \circ f` be integrable under
+$`N(a, v I)`. For every point {lean}`p`, the tilt $`\nu` of $`N(a, v I)` by {lean}`f`, with density
+proportional to $`\exp f`, satisfies
+$`\operatorname{KL}(\nu \,\|\, N(a + v \nabla f(p), v I)) \le \frac{v L^2}{2} \int \|y - p\|^2 \, d\nu`.
+No moment of $`\nu` is assumed. -/
 theorem klDiv_tilted_multivariateGaussian_add_smul_gradient_le {v : ℝ} (hv : 0 < v)
     (a : EuclideanSpace ℝ ι) {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f) {L : ℝ≥0}
     (hL : LipschitzWith L (∇ f))
@@ -118,12 +124,13 @@ theorem klDiv_tilted_multivariateGaussian_add_smul_gradient_le {v : ℝ} (hv : 0
         congr 2
         ring
 
-/-- **A Gaussian law tilted by a function with Lipschitz gradient.** Let `v > 0`, let `f` be
-differentiable with `L`-Lipschitz gradient, and let `exp ∘ f` be integrable under `N(a, v I)`.
-The tilt `ν` of `N(a, v I)` by `f`, with density proportional to `exp f`, satisfies
-`KL(ν ‖ N(b, v I)) ≤ (v L² / 2) ∫ ‖y - b‖² dν`, where `b = ∫ y dν` is the Bochner integral of the
-identity. When `ν` has a first moment, `b` is its mean; otherwise the integral defaults to `0` and
-the right side is infinite unless `L = 0`. -/
+/-- *A Gaussian law tilted by a function with Lipschitz gradient.* Let $`v > 0`, let {lean}`f` be
+differentiable with {lean}`L`-Lipschitz gradient, and let $`\exp \circ f` be integrable under
+$`N(a, v I)`. The tilt $`\nu` of $`N(a, v I)` by {lean}`f`, with density proportional to $`\exp f`,
+satisfies $`\operatorname{KL}(\nu \,\|\, N(b, v I)) \le \frac{v L^2}{2} \int \|y - b\|^2 \, d\nu`,
+where $`b = \int y \, d\nu` is the Bochner integral of the identity. When $`\nu` has a first moment,
+$`b` is its mean; otherwise the integral defaults to $`0` and the right side is infinite unless
+$`L = 0`. -/
 theorem klDiv_tilted_multivariateGaussian_le {v : ℝ} (hv : 0 < v) (a : EuclideanSpace ℝ ι)
     {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f) {L : ℝ≥0} (hL : LipschitzWith L (∇ f))
     (hexp : Integrable (fun y ↦ exp (f y)) (multivariateGaussian a (v • 1))) :

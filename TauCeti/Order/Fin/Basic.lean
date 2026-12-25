@@ -12,42 +12,51 @@ import Mathlib.Order.UpperLower.Basic
 import Mathlib.Order.Interval.Set.Basic
 
 import Mathlib.Order.Fin.InsertNth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Order characterizations on `Fin`
+# Order characterizations on {name}`Fin`
 
-This file characterizes elements of `Fin (k + 1)` by how they sit relative to the embedded indices
-`i'.castSucc` (`i' : Fin k`), records the Galois connections between codegeneracy
-(`Fin.predAbove`) and coface (`Fin.succAbove`) maps, provides monotonicity lemmas for `Fin.snoc`,
-and records that the embedded indices `Fin.castLE` form an initial segment.
+This file characterizes elements of {forward_lean}`Fin (k + 1)` by how they sit relative to the
+embedded indices {name}`Fin.castSucc` of $`i'` ({forward_lean}`(i' : Fin k)`), records the Galois
+connections between codegeneracy ({name}`Fin.predAbove`) and coface ({name}`Fin.succAbove`) maps,
+provides monotonicity lemmas for {name}`Fin.snoc`, and records that the embedded indices
+{name}`Fin.castLE` form an initial segment.
 
 ## Main results
 
-* `Fin.succ_eq_or_castSucc_eq_iff_forall_le`: an index `j : Fin (k + 1)` equals `i.succ` or
-  `i.castSucc` if and only if `i` lies weakly above every `i'` with `i'.castSucc < j` and weakly
-  below every `i'` with `j ≤ i'.castSucc`.
-* `Fin.eq_iff_forall_castSucc_lt_and_le`: two indices `r, j : Fin (k + 1)` are equal if and only
-  if they determine the same order cut on the embedded indices `i'.castSucc` (`i' : Fin k`).
-* `Fin.galoisConnection_predAbove_castSucc_succAbove`: `i.predAbove ⊣ i.castSucc.succAbove`.
-* `Fin.galoisConnection_succ_succAbove_predAbove`: `i.succ.succAbove ⊣ i.predAbove`.
-* `Fin.eq_of_predAbove_eq`: two different codegeneracies `i.predAbove` and `j.predAbove` are jointly
-  injective.
-* `Fin.monotone_snoc`, `Fin.strictMono_snoc`: appending a coordinate above (resp. strictly above)
-  all previous coordinates preserves monotonicity (resp. strict monotonicity).
-* `Fin.strictMono_of_forall_mem_Ioo`: a tuple separated by a sequence, `a k < w k < a (k + 1)`,
-  is strictly increasing.
-* `StrictMono.zero_lt_last`: the first value of a strictly increasing finite sequence is less
-  than its last value when there are at least two indices.
-* `Monotone.Icc_castSucc_succ_subset`: every consecutive interval of a monotone finite sequence
-  lies in the interval between its first and last values.
-* `Monotone.succ_mem_Icc_of_lt`: the right endpoint of an earlier interval lies between its
+* {forward}`Fin.succ_eq_or_castSucc_eq_iff_forall_le`: an index {forward_lean}`(j : Fin (k + 1))`
+  equals {name}`Fin.succ` of $`i` or {name}`Fin.castSucc` of $`i` if and only if $`i` lies weakly
+  above every $`i'` with {forward_lean}`(i' : Fin k).castSucc < j` and weakly below every $`i'` with
+  $`j \le \operatorname{castSucc}(i')`.
+* {forward}`Fin.eq_iff_forall_castSucc_lt_and_le`: two indices $`r, j : \operatorname{Fin}(k + 1)`
+  are equal if and only if they determine the same order cut on the embedded indices
+  {name}`Fin.castSucc` of $`i'` ({forward_lean}`(i' : Fin k)`).
+* {forward}`Fin.galoisConnection_predAbove_castSucc_succAbove`:
+  $`\operatorname{predAbove}(i) \dashv \operatorname{succAbove}(\operatorname{castSucc}(i))`.
+* {forward}`Fin.galoisConnection_succ_succAbove_predAbove`:
+  $`\operatorname{succAbove}(\operatorname{succ}(i)) \dashv \operatorname{predAbove}(i)`.
+* {forward}`Fin.eq_of_predAbove_eq`: two different codegeneracies {name}`Fin.predAbove` of $`i` and
+  {name}`Fin.predAbove` of $`j` are jointly injective.
+* {forward}`Fin.monotone_snoc`, {forward}`Fin.strictMono_snoc`: appending a coordinate above (resp.
+  strictly above) all previous coordinates preserves monotonicity (resp. strict monotonicity).
+* {forward}`Fin.strictMono_of_forall_mem_Ioo`: a tuple separated by a sequence,
+  $`a(k) < w(k) < a(k + 1)`, is strictly increasing.
+* {forward}`StrictMono.zero_lt_last`: the first value of a strictly increasing finite sequence is
+  less than its last value when there are at least two indices.
+* {forward}`Monotone.Icc_castSucc_succ_subset`: every consecutive interval of a monotone finite
+  sequence lies in the interval between its first and last values.
+* {forward}`Monotone.succ_mem_Icc_of_lt`: the right endpoint of an earlier interval lies between its
   left endpoint and any upper bound for the left endpoint of a later interval.
-* `Monotone.eq_apply_zero_of_zero_eq_last`: a monotone finite sequence with equal first and last
-  values is constant.
-* `Monotone.comp_add_val`: finitely many consecutive terms of a monotone sequence are monotone.
-* `Fin.isLowerSet_range_castLE`: the image of `Fin.castLE` is an initial segment.
-* `Fin.isLowerSet_iff_exists_eq_setOf_val_lt`: the lower sets of `Fin n` are the initial
-  segments `{i | i < m}`.
+* {forward}`Monotone.eq_apply_zero_of_zero_eq_last`: a monotone finite sequence with equal first and
+  last values is constant.
+* {forward}`Monotone.comp_add_val`: finitely many consecutive terms of a monotone sequence are
+  monotone.
+* {forward}`Fin.isLowerSet_range_castLE`: the image of {name}`Fin.castLE` is an initial segment.
+* {forward}`Fin.isLowerSet_iff_exists_eq_setOf_val_lt`: the lower sets of {forward_lean}`Fin n` are
+  the initial segments $`\{i \mid i < m\}`.
 -/
 
 public section
@@ -56,9 +65,10 @@ open Set
 
 namespace Fin
 
-/-- An index `j : Fin (k + 1)` equals `i.succ` or `i.castSucc` if and only if `i` lies weakly
-above every `i' : Fin k` with `i'.castSucc < j` and weakly below every `i' : Fin k` with
-`j ≤ i'.castSucc`. -/
+/-- An index {lean}`j : Fin (k + 1)` equals {lean}`i.succ` or {lean}`i.castSucc` if and only if
+{lean}`i` lies weakly above every {forward_lean}`(i' : Fin k)` with
+{forward_lean}`(i' : Fin k).castSucc < j` and weakly below every {forward_lean}`(i' : Fin k)` with
+$`j \le \operatorname{castSucc}(i')`. -/
 theorem succ_eq_or_castSucc_eq_iff_forall_le {k : ℕ} {i : Fin k} {j : Fin (k + 1)} :
     (i.succ = j ∨ i.castSucc = j) ↔
       (∀ i' : Fin k, i'.castSucc < j → i' ≤ i) ∧
@@ -82,9 +92,10 @@ theorem succ_eq_or_castSucc_eq_iff_forall_le {k : ℕ} {i : Fin k} {j : Fin (k +
       let i' : Fin k := ⟨j.val, by omega⟩
       exact (not_le_of_gt hij) (castSucc_le_castSucc_iff.mpr (hhigh i' le_rfl))
 
-/-- Two indices `r, j : Fin (k + 1)` are equal if and only if every `i' : Fin k` with
-`i'.castSucc < j` satisfies `i'.castSucc < r` and every `i' : Fin k` with `j ≤ i'.castSucc`
-satisfies `r ≤ i'.castSucc`. -/
+/-- Two indices $`r, j : \operatorname{Fin}(k + 1)` are equal if and only if every
+{forward_lean}`(i' : Fin k)` with {forward_lean}`(i' : Fin k).castSucc < j` satisfies
+{forward_lean}`(i' : Fin k).castSucc < r` and every {forward_lean}`(i' : Fin k)` with
+$`j \le \operatorname{castSucc}(i')` satisfies $`r \le \operatorname{castSucc}(i')`. -/
 theorem eq_iff_forall_castSucc_lt_and_le {k : ℕ} {r j : Fin (k + 1)} :
     r = j ↔
       (∀ i' : Fin k, i'.castSucc < j → i'.castSucc < r) ∧
@@ -103,8 +114,8 @@ theorem eq_iff_forall_castSucc_lt_and_le {k : ℕ} {r j : Fin (k + 1)} :
       let i' : Fin k := ⟨r.val, by omega⟩
       exact (lt_irrefl r) (hlow i' hlt)
 
-/-- For `i : Fin (n + 1)`, the codegeneracy map `i.predAbove` is left adjoint to the coface map
-`i.castSucc.succAbove`. -/
+/-- For {lean}`i : Fin (n + 1)`, the codegeneracy map {lean}`i.predAbove` is left adjoint to the
+coface map {lean}`i.castSucc.succAbove`. -/
 theorem galoisConnection_predAbove_castSucc_succAbove {n : ℕ} (i : Fin (n + 1)) :
     GaloisConnection i.predAbove i.castSucc.succAbove := by
   refine GaloisConnection.monotone_intro (Fin.succAboveOrderEmb i.castSucc).monotone
@@ -117,8 +128,8 @@ theorem galoisConnection_predAbove_castSucc_succAbove {n : ℕ} (i : Fin (n + 1)
     · rw [Fin.succAbove_predAbove hy]
   · rw [Fin.predAbove_succAbove]
 
-/-- For `i : Fin (n + 1)`, the coface map `i.succ.succAbove` is left adjoint to the codegeneracy
-map `i.predAbove`. -/
+/-- For {lean}`i : Fin (n + 1)`, the coface map {lean}`i.succ.succAbove` is left adjoint to the
+codegeneracy map {lean}`i.predAbove`. -/
 theorem galoisConnection_succ_succAbove_predAbove {n : ℕ} (i : Fin (n + 1)) :
     GaloisConnection i.succ.succAbove i.predAbove := by
   intro x y
@@ -127,8 +138,8 @@ theorem galoisConnection_succ_succAbove_predAbove {n : ℕ} (i : Fin (n + 1)) :
   simp only [Function.comp_apply, OrderDual.ofDual_toDual, OrderDual.toDual_le_toDual] at h
   rw [← Fin.rev_le_rev, Fin.rev_succAbove, Fin.rev_succ, h, ← Fin.rev_predAbove, Fin.rev_le_rev]
 
-/-- Two different codegeneracies `i.predAbove` and `j.predAbove` are jointly injective: the only
-elements identified by `i.predAbove` are `i.castSucc` and `i.succ`. -/
+/-- Two different codegeneracies {lean}`i.predAbove` and {lean}`j.predAbove` are jointly injective:
+the only elements identified by {lean}`i.predAbove` are {lean}`i.castSucc` and {lean}`i.succ`. -/
 theorem eq_of_predAbove_eq {n : ℕ} {i j : Fin n} (hij : i ≠ j) {a b : Fin (n + 1)}
     (hi : i.predAbove a = i.predAbove b) (hj : j.predAbove a = j.predAbove b) : a = b := by
   -- The smaller of two different elements identified by `k.predAbove` is `k.castSucc`.
@@ -166,8 +177,8 @@ theorem strictMono_snoc {n : ℕ} {α : Type*} [Preorder α] {f : Fin n → α} 
     rw [← Fin.insertNth_last']
     exact Fin.strictMono_insertNth_last hf a (ha (Fin.last m))
 
-/-- A tuple `w` separated by a `ℤ`-indexed sequence `a`, in the sense that
-`a k < w k < a (k + 1)` for every index `k`, is strictly increasing. -/
+/-- A tuple {lean}`w` separated by a $`\mathbb{Z}`-indexed sequence {lean}`a`, in the sense that
+$`a(k) < w(k) < a(k + 1)` for every index $`k`, is strictly increasing. -/
 theorem strictMono_of_forall_mem_Ioo {α : Type*} [Preorder α] {n : ℕ} {w : Fin n → α}
     {a : ℤ → α} (h : ∀ k : Fin n, w k ∈ Ioo (a k) (a ((k : ℕ) + 1))) : StrictMono w := by
   obtain _ | n := n
@@ -175,13 +186,15 @@ theorem strictMono_of_forall_mem_Ioo {α : Type*} [Preorder α] {n : ℕ} {w : F
   · exact strictMono_iff_lt_succ.2 fun i ↦
       ((h i.castSucc).2.trans_le (le_of_eq (by simp))).trans (h i.succ).1
 
-/-- The image of `Fin.castLE` is an initial segment of `Fin l`. -/
+/-- The image of {name}`Fin.castLE` is an initial segment of {lean}`Fin l`. -/
 theorem isLowerSet_range_castLE {k l : ℕ} (h : k ≤ l) :
     IsLowerSet (Set.range (castLE h)) := by
   rw [range_castLE]
   exact fun _ _ hab hb ↦ lt_of_le_of_lt (le_iff_val_le_val.mp hab) hb
 
-/-- The lower sets of `Fin n` are the initial segments `{i | i < m}`, for `m : ℕ`. -/
+/-- The lower sets of {lean}`Fin n` are the initial segments $`\{i \mid i < m\}`, for
+$`m : \mathbb{N}`.
+-/
 theorem isLowerSet_iff_exists_eq_setOf_val_lt {n : ℕ} {s : Set (Fin n)} :
     IsLowerSet s ↔ ∃ m : ℕ, s = {i : Fin n | (i : ℕ) < m} := by
   refine ⟨fun hs ↦ ?_, ?_⟩
@@ -200,14 +213,14 @@ theorem StrictMono.zero_lt_last {α : Type*} [Preorder α] {n : ℕ}
     (hn : 0 < n) : x 0 < x (Fin.last n) :=
   hx (by simpa only [Fin.lt_def, Fin.val_zero, Fin.val_last] using hn)
 
-/-- Every piece `[x i, x (i + 1)]` lies in `[x 0, x n]`. -/
+/-- Every piece $`[x(i), x(i + 1)]` lies in $`[x(0), x(n)]`. -/
 theorem Monotone.Icc_castSucc_succ_subset {α : Type*} [Preorder α] {n : ℕ}
     {x : Fin (n + 1) → α}
     (hx : Monotone x) (i : Fin n) :
     Icc (x i.castSucc) (x i.succ) ⊆ Icc (x 0) (x (Fin.last n)) :=
   Icc_subset_Icc (hx (Fin.zero_le _)) (hx (Fin.le_last _))
 
-/-- In a monotone finite sequence, if `k < i` and `x i ≤ a`, then `x (k + 1) ∈ [x k, a]`. -/
+/-- In a monotone finite sequence, if $`k < i` and $`x i \le a`, then $`x (k + 1) \in [x k, a]`. -/
 theorem Monotone.succ_mem_Icc_of_lt {α : Type*} [Preorder α] {n : ℕ}
     {x : Fin (n + 1) → α} (hx : Monotone x) {k i : Fin n}
     (hki : k < i) {a : α} (ha : x i.castSucc ≤ a) :
@@ -220,7 +233,7 @@ theorem Monotone.eq_apply_zero_of_zero_eq_last {α : Type*} [PartialOrder α] {n
     x i = x 0 :=
   hx.eq_of_ge_of_le h (Fin.zero_le i) (Fin.le_last i)
 
-/-- A block `x i, x (i + 1), …` of finitely many consecutive terms of a monotone sequence is
+/-- A block $`x i, x (i + 1), \ldots` of finitely many consecutive terms of a monotone sequence is
 monotone. -/
 theorem Monotone.comp_add_val {α : Type*} [Preorder α] {x : ℕ → α} (hx : Monotone x) (i n : ℕ) :
     Monotone fun j : Fin n ↦ x (i + j) :=

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.CompoundPoisson.Support
 public import TauCeti.Probability.Quantile.Map
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Endpoints of compound Poisson quantiles
 
@@ -18,7 +20,7 @@ jumps are almost surely nonpositive, and plus infinity otherwise. The empty sum 
 endpoint zero, while arbitrarily many repetitions of a negative or positive support point
 make the corresponding endpoint infinite.
 
-The theorems give these endpoints as one-sided limits of interior quantiles in `EReal`.
+The theorems give these endpoints as one-sided limits of interior quantiles in {name}`EReal`.
 They include zero rate and jumps concentrated at zero, without moment, density, or lattice
 assumptions. Reflection relates the two limits, including laws with atoms or gaps in support.
 The native natural and integer versions apply these formulas after real casting. For natural
@@ -27,7 +29,7 @@ is positive and the jumps are not almost surely zero.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University
   Press, 1999, §24 (supports of infinitely divisible distributions).
 -/
 

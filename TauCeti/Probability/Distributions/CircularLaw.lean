@@ -13,42 +13,47 @@ public import TauCeti.MeasureTheory.Integral.NormRpow
 public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic
 public import TauCeti.Probability.Distributions.Uniform.Ball.Basic
 import TauCeti.Probability.Distributions.Uniform.Ball.LogarithmicPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circular law
 
-The circular law is the uniform probability measure on the open unit disc of `ℂ`, with density
-`π⁻¹ 1_{|z| < 1}` with respect to the area measure. It is the uniform ball law
-`TauCeti.Probability.uniformBallMeasure` of the plane `ℂ`, of center `0` and radius `1`.
+The circular law is the uniform probability measure on the open unit disc of $`\mathbb{C}`, with
+density $`\pi^{-1} 1_{|z| < 1}` with respect to the area measure. It is the uniform ball law
+{name}`TauCeti.Probability.uniformBallMeasure` of the plane $`\mathbb{C}`, of center $`0` and radius
+$`1`.
 
 ## Main definitions
 
-* `TauCeti.Probability.circularLaw`: the uniform probability measure on the unit disc,
-  `uniformBallMeasure 0 1`.
+* {forward}`TauCeti.Probability.circularLaw`: the uniform probability measure on the unit disc,
+  $`\operatorname{uniformBallMeasure}(0, 1)`.
 
 ## Main results
 
-* `TauCeti.Probability.circularLaw_eq_smul_restrict`: the law is `π⁻¹` times the area measure
-  restricted to the disc.
-* `TauCeti.Probability.isProbabilityMeasure_circularLaw`: total mass one.
-* `TauCeti.Probability.ae_mem_ball_circularLaw`: the law is carried by the open unit disc.
-* `TauCeti.Probability.integrable_posLog_norm_circularLaw`: `log⁺ ‖w‖` is integrable.
-* `TauCeti.Probability.map_rotation_circularLaw`: invariance under rotations.
-* `TauCeti.Probability.integral_norm_pow_circularLaw`: `∫ ‖z‖ ^ n = 2 / (n + 2)`.
-* `TauCeti.Probability.integral_pow_circularLaw`: `∫ z ^ k = 0` for `k ≠ 0`.
-* `TauCeti.Probability.integral_pow_mul_conj_pow_circularLaw`: `∫ z ^ p * conj z ^ q = 0` for
-  `p ≠ q`, and `1 / (p + 1)` for `p = q`.
-* `TauCeti.Probability.logarithmicPotential_circularLaw_of_norm_lt_one` and
-  `TauCeti.Probability.logarithmicPotential_circularLaw_of_one_le_norm`: the logarithmic potential
-  `∫ log ‖z - w‖` is `(‖z‖ ^ 2 - 1) / 2` on the open unit disc and `log ‖z‖` off it.
-* `TauCeti.Probability.laplacian_logarithmicPotential_circularLaw_of_norm_lt_one` and
-  `TauCeti.Probability.harmonicAt_logarithmicPotential_circularLaw_of_one_lt_norm`: on the open
-  unit disc the Laplacian of the potential is `2`, that is `2π` times the density `π⁻¹` of the law,
-  and off the closed unit disc the potential is harmonic.
+* {forward}`TauCeti.Probability.circularLaw_eq_smul_restrict`: the law is $`\pi^{-1}` times the area
+  measure restricted to the disc.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_circularLaw`: total mass one.
+* {forward}`TauCeti.Probability.ae_mem_ball_circularLaw`: the law is carried by the open unit disc.
+* {forward}`TauCeti.Probability.integrable_posLog_norm_circularLaw`: $`\log^+ \|w\|` is integrable.
+* {forward}`TauCeti.Probability.map_rotation_circularLaw`: invariance under rotations.
+* {forward}`TauCeti.Probability.integral_norm_pow_circularLaw`: $`\int \|z\|^n = 2 / (n + 2)`.
+* {forward}`TauCeti.Probability.integral_pow_circularLaw`: $`\int z^k = 0` for $`k \ne 0`.
+* {forward}`TauCeti.Probability.integral_pow_mul_conj_pow_circularLaw`:
+  $`\int z^p \, \overline{z}^q = 0` for $`p \ne q`, and $`1 / (p + 1)` for $`p = q`.
+* {forward}`TauCeti.Probability.logarithmicPotential_circularLaw_of_norm_lt_one` and
+  {forward}`TauCeti.Probability.logarithmicPotential_circularLaw_of_one_le_norm`: the logarithmic
+  potential $`\int \log \|z - w\|` is $`(\|z\|^2 - 1) / 2` on the open unit disc and $`\log \|z\|`
+  off it.
+* {forward}`TauCeti.Probability.laplacian_logarithmicPotential_circularLaw_of_norm_lt_one` and
+  {forward}`TauCeti.Probability.harmonicAt_logarithmicPotential_circularLaw_of_one_lt_norm`: on the
+  open unit disc the Laplacian of the potential is $`2`, that is $`2\pi` times the density
+  $`\pi^{-1}` of the law, and off the closed unit disc the potential is harmonic.
 
 ## References
 
-* C. Bordenave, D. Chafaï, *Around the circular law*, Probab. Surveys 9 (2012), §4.1, (4.2), for
+* C. Bordenave, D. Chafaï, _Around the circular law_, Probab. Surveys 9 (2012), §4.1, (4.2), for
   the logarithmic potential, defined there with the opposite sign.
 -/
 
@@ -61,12 +66,12 @@ open scoped ComplexConjugate ENNReal
 
 namespace TauCeti.Probability
 
-/-- The circular law: the uniform probability measure on the open unit disc of `ℂ`. -/
+/-- The circular law: the uniform probability measure on the open unit disc of $`\mathbb{C}`. -/
 def circularLaw : Measure ℂ := uniformBallMeasure 0 1
 
 theorem circularLaw_def : circularLaw = uniformBallMeasure (0 : ℂ) 1 := (rfl)
 
-/-- The circular law is `π⁻¹` times the area measure restricted to the unit disc. -/
+/-- The circular law is $`\pi^{-1}` times the area measure restricted to the unit disc. -/
 theorem circularLaw_eq_smul_restrict :
     circularLaw = ENNReal.ofReal Real.pi⁻¹ • volume.restrict (ball (0 : ℂ) 1) := by
   have hvol : volume (ball (0 : ℂ) 1) = ENNReal.ofReal Real.pi := by
@@ -82,7 +87,7 @@ instance isProbabilityMeasure_circularLaw : IsProbabilityMeasure circularLaw :=
 theorem ae_mem_ball_circularLaw : ∀ᵐ z ∂circularLaw, z ∈ ball (0 : ℂ) 1 :=
   ae_mem_ball_uniformBallMeasure one_pos
 
-/-- The positive part of `log ‖w‖` vanishes almost everywhere for the circular law, so it is
+/-- The positive part of $`\log \|w\|` vanishes almost everywhere for the circular law, so it is
 integrable. This is the growth condition at infinity in the potential continuity theorem. -/
 theorem integrable_posLog_norm_circularLaw :
     Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) circularLaw := by
@@ -98,7 +103,7 @@ theorem map_rotation_circularLaw (u : Circle) :
   rw [map_zero, hfun] at h
   exact h
 
-/-- The radial moments of the circular law: `∫ ‖z‖ ^ n = 2 / (n + 2)`. -/
+/-- The radial moments of the circular law: $`\int \|z\|^n = 2 / (n + 2)`. -/
 @[simp]
 theorem integral_norm_pow_circularLaw (n : ℕ) :
     ∫ z : ℂ, ‖z‖ ^ n ∂circularLaw = 2 / (n + 2) := by
@@ -139,7 +144,7 @@ private theorem integral_eq_zero_of_circularLaw_rotation_neg (u : Circle) (f : �
   linear_combination (1 / 2 : ℂ) * h
 
 /-- The mixed moments of the circular law: unequal powers integrate to zero, while the
-diagonal moment of order `p` is `1 / (p + 1)`. -/
+diagonal moment of order {lean}`p` is $`1 / (p + 1)`. -/
 @[simp]
 theorem integral_pow_mul_conj_pow_circularLaw (p q : ℕ) :
     ∫ z : ℂ, z ^ p * conj z ^ q ∂circularLaw =
@@ -182,21 +187,22 @@ theorem integral_pow_mul_conj_pow_circularLaw (p q : ℕ) :
     have hzero := integral_eq_zero_of_circularLaw_rotation_neg u f hchange (by fun_prop)
     simpa [f, hpq] using hzero
 
-/-- Every nonzero natural power of `z` integrates to zero against the circular law. -/
+/-- Every nonzero natural power of $`z` integrates to zero against the circular law. -/
 @[simp]
 theorem integral_pow_circularLaw {k : ℕ} (hk : k ≠ 0) : ∫ z, z ^ k ∂circularLaw = 0 := by
   simpa [hk] using (integral_pow_mul_conj_pow_circularLaw k 0)
 
-/-- **The logarithmic potential of the circular law on the unit disc.** For `‖z‖ < 1`,
-`∫ log ‖z - w‖ ∂circularLaw(w) = (‖z‖ ^ 2 - 1) / 2`. -/
+/-- *The logarithmic potential of the circular law on the unit disc.* For $`\|z\| < 1`,
+{lean}`∫ w, Real.log ‖z - w‖ ∂circularLaw = (‖z‖ ^ 2 - 1) / 2`. -/
 theorem logarithmicPotential_circularLaw_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
     circularLaw.logarithmicPotential z = (‖z‖ ^ 2 - 1) / 2 := by
   rw [circularLaw_def,
     logarithmicPotential_uniformBallMeasure_of_norm_sub_lt 0 (by rwa [sub_zero])]
   simp
 
-/-- **The logarithmic potential of the circular law off the unit disc.** For `1 ≤ ‖z‖`,
-`∫ log ‖z - w‖ ∂circularLaw(w) = log ‖z‖`, the potential of the point mass at `0`. -/
+/-- *The logarithmic potential of the circular law off the unit disc.* For $`1 \le \|z\|`,
+{lean}`∫ w, Real.log ‖z - w‖ ∂circularLaw = Real.log ‖z‖`, the potential of the point mass at $`0`.
+-/
 theorem logarithmicPotential_circularLaw_of_one_le_norm {z : ℂ} (hz : 1 ≤ ‖z‖) :
     circularLaw.logarithmicPotential z = Real.log ‖z‖ := by
   rw [circularLaw_def,
@@ -204,8 +210,10 @@ theorem logarithmicPotential_circularLaw_of_one_le_norm {z : ℂ} (hz : 1 ≤ �
     sub_zero]
 
 open Laplacian in
-/-- **The Laplacian of the potential of the circular law.** On the open unit disc the Laplacian
-of `∫ log ‖z - w‖ ∂circularLaw(w)` is `2`, which is `2π` times the density `π⁻¹` of the law. -/
+/-- *The Laplacian of the potential of the circular law.* On the open unit disc the Laplacian of
+{lean}`∫ w, Real.log ‖z - w‖ ∂circularLaw` is $`2`, which is $`2\pi` times the density $`\pi^{-1}`
+of the law.
+-/
 theorem laplacian_logarithmicPotential_circularLaw_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
     Δ circularLaw.logarithmicPotential z = 2 := by
   rw [circularLaw_def,
@@ -213,8 +221,8 @@ theorem laplacian_logarithmicPotential_circularLaw_of_norm_lt_one {z : ℂ} (hz 
   norm_num
 
 open InnerProductSpace in
-/-- **The potential of the circular law is harmonic off the closed unit disc**, where it is
-`log ‖z‖`. -/
+/-- *The potential of the circular law is harmonic off the closed unit disc*, where it is
+$`\log \|z\|`. -/
 theorem harmonicAt_logarithmicPotential_circularLaw_of_one_lt_norm {z : ℂ} (hz : 1 < ‖z‖) :
     HarmonicAt circularLaw.logarithmicPotential z := by
   rw [circularLaw_def]

@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.BetaPrime.Basic
 public import TauCeti.Probability.Distributions.Beta.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of beta-prime laws
@@ -18,13 +21,13 @@ also records its one-sided limits at the support endpoints zero and infinity.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_betaPrimeMeasure` — the inverse-Beta quantile formula;
-* `TauCeti.Probability.tendsto_quantile_betaPrimeMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_betaPrimeMeasure_nhdsLT_one` — endpoint limits.
+* {forward}`TauCeti.Probability.quantile_betaPrimeMeasure` — the inverse-Beta quantile formula;
+* {forward}`TauCeti.Probability.tendsto_quantile_betaPrimeMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_betaPrimeMeasure_nhdsLT_one` — endpoint limits.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 25.
 -/
 

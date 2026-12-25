@@ -14,49 +14,57 @@ import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Distributions.Poisson.Stein
 import TauCeti.Probability.Distributions.PoissonBinomial.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson approximation under local dependence
 
-A family of indicators indexed by a finite type `ι` is described by its joint law, a probability
-measure `ξ` on `ι → Bool`. This file bounds the total variation distance between the law of the
-number of indicators that are `true` and the Poisson law with the same mean, by the Chen-Stein
-method for dependency neighbourhoods.
+A family of indicators indexed by a finite type $`\iota` is described by its joint law, a
+probability measure $`\xi` on {forward_lean}`ι → Bool`. This file bounds the total variation
+distance between the law of the number of indicators that are {name}`true` and the Poisson law with
+the same mean, by the Chen-Stein method for dependency neighbourhoods.
 
-Total variation is Mathlib's `MeasureTheory.tvDist`, which on probability measures takes values in
-`[0, 2]`. At intensity `0` the factor `(1 - exp (-λ)) / λ` is Lean's `0`, and the bound holds as
-written there.
+Total variation is Mathlib's {name}`MeasureTheory.tvDist`, which on probability measures takes
+values in $`[0, 2]`. At intensity $`0` the factor $`(1 - \exp(-\lambda)) / \lambda` is Lean's $`0`,
+and the bound holds as written there.
 
 ## Main definitions
 
-* `TauCeti.Probability.occurrences x`: the number of `i` with `x i = true`.
-* `TauCeti.Probability.intensity ξ`: the sum over `i` of the probability that `x i = true`.
+* {forward}`TauCeti.Probability.occurrences` of $`x`: the number of $`i` with
+  $`x(i) = \mathrm{true}`.
+* {forward}`TauCeti.Probability.intensity` of $`\xi`: the sum over $`i` of the probability that
+  $`x(i) = \mathrm{true}`.
 
 ## Main statements
 
-* `TauCeti.Probability.integral_occurrences`: the mean of `occurrences` under `ξ` is the
-  intensity of `ξ`.
-* `TauCeti.Probability.map_occurrences_eq_dirac_zero`: at intensity `0`, the count is `0`
+* {forward}`TauCeti.Probability.integral_occurrences`: the mean of
+  {forward (full := TauCeti.Probability.occurrences)}`occurrences` under $`\xi` is the intensity of
+  $`\xi`.
+* {forward}`TauCeti.Probability.map_occurrences_eq_dirac_zero`: at intensity $`0`, the count is $`0`
   almost surely.
-* `TauCeti.Probability.tvDist_le_of_dependencyNeighbourhoods`: the local dependence theorem of
-  Arratia, Goldstein and Gordon, with `b₃ = 0`.
-* `TauCeti.Probability.tvDist_poissonBinomialMeasure_le`: the bound of Barbour and Hall for
-  independent indicators, `2 (1 - e^(-λ)) / λ · ∑ pᵢ²`.
+* {forward}`TauCeti.Probability.tvDist_le_of_dependencyNeighbourhoods`: the local dependence theorem
+  of Arratia, Goldstein and Gordon, with $`b_3 = 0`.
+* {forward}`TauCeti.Probability.tvDist_poissonBinomialMeasure_le`: the bound of Barbour and Hall for
+  independent indicators, $`2 (1 - e^{-\lambda}) / \lambda \cdot \sum p_i^2`.
 
 ## Implementation notes
 
-For `A ⊆ ℕ` and the Stein solution `f = TauCeti.Probability.poissonSteinSolution λ A`, the
-difference `ξ(W ∈ A) - Po(λ)(A)` is `E[λ f(W + 1) - W f(W)]`. With `Wᵢ` the count without the
-`i`-th indicator and `Vᵢ` the count outside `N i`, each summand of this expectation splits as
-`pᵢ (f(W + 1) - f(Wᵢ + 1)) + (pᵢ - xᵢ) (f(Wᵢ + 1) - f(Vᵢ + 1)) + (pᵢ - xᵢ) f(Vᵢ + 1)`. The last
-term has mean `0` by the independence, and the Lipschitz bound
-`TauCeti.Probability.abs_poissonSteinSolution_sub_le` bounds the other two.
+For $`A \subseteq \mathbb{N}` and the Stein solution $`f` =
+{name}`TauCeti.Probability.poissonSteinSolution` applied to $`\lambda` and $`A`, the difference
+$`\xi(W \in A) - \operatorname{Po}(\lambda)(A)` is $`E[\lambda f(W + 1) - W f(W)]`. With $`W_i` the
+count without the $`i`-th indicator and $`V_i` the count outside $`N(i)`, each summand of this
+expectation splits as
+$`p_i (f(W + 1) - f(W_i + 1)) + (p_i - x_i) (f(W_i + 1) - f(V_i + 1)) + (p_i - x_i) f(V_i + 1)`. The
+last term has mean $`0` by the independence, and the Lipschitz bound
+{name}`TauCeti.Probability.abs_poissonSteinSolution_sub_le` bounds the other two.
 
 ## References
 
 * Richard Arratia, Larry Goldstein and Louis Gordon, *Two moments suffice for Poisson
   approximations: the Chen-Stein method*, Annals of Probability 17 (1989), 9-25, Theorem 1.
-* Nathan Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210-293,
+* Nathan Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210-293,
   Theorems 4.6 and 4.7.
 -/
 
@@ -69,22 +77,22 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The number of indicators of `x : ι → Bool` that are `true`. -/
+/-- The number of indicators of {lean}`x : ι → Bool` that are {name}`true`. -/
 def occurrences (x : ι → Bool) : ℕ :=
   (Finset.univ.filter fun i ↦ x i = true).card
 
-/-- The intensity of a law `ξ` of a family of indicators: the sum over `i` of the probability
-that the `i`-th indicator is `true`. It is the mean of `occurrences` under `ξ`
-(`TauCeti.Probability.integral_occurrences`). -/
+/-- The intensity of a law {lean}`ξ` of a family of indicators: the sum over $`i` of the probability
+that the $`i`-th indicator is {name}`true`. It is the mean of {name}`occurrences` under {lean}`ξ`
+({forward}`TauCeti.Probability.integral_occurrences`). -/
 noncomputable def intensity (ξ : Measure (ι → Bool)) : ℝ≥0 :=
   ∑ i, (ξ.real {x | x i = true}).toNNReal
 
-/-- The defining formula of `occurrences`. -/
+/-- The defining formula of {name}`occurrences`. -/
 theorem occurrences_def (x : ι → Bool) :
     occurrences x = (Finset.univ.filter fun i ↦ x i = true).card :=
   (rfl)
 
-/-- The defining formula of `intensity`. -/
+/-- The defining formula of {name}`intensity`. -/
 theorem intensity_def (ξ : Measure (ι → Bool)) :
     intensity ξ = ∑ i, (ξ.real {x | x i = true}).toNNReal :=
   (rfl)
@@ -94,8 +102,8 @@ theorem occurrences_eq_sum_toNat (x : ι → Bool) : occurrences x = ∑ i, (x i
   rw [occurrences_def, Finset.card_filter]
   exact Finset.sum_congr rfl fun i _ ↦ by cases x i <;> rfl
 
-/-- Setting the indicators in `s` to `false` lowers the count by the number of indicators in `s`
-that are `true`. -/
+/-- Setting the indicators in {lean}`s` to {name}`false` lowers the count by the number of
+indicators in {lean}`s` that are {name}`true`. -/
 theorem occurrences_ite_add_sum_toNat [DecidableEq ι] (s : Finset ι) (x : ι → Bool) :
     occurrences (fun j ↦ if j ∈ s then false else x j) + ∑ j ∈ s, (x j).toNat =
       occurrences x := by
@@ -119,7 +127,7 @@ theorem integral_toNat_apply (ξ : Measure (ι → Bool)) (i : ι) :
   cases h : x i <;> simp [h]
 
 omit [Fintype ι] in
-/-- The mean of the product of two indicators is the probability that both are `true`. -/
+/-- The mean of the product of two indicators is the probability that both are {name}`true`. -/
 theorem integral_toNat_mul_toNat_apply (ξ : Measure (ι → Bool)) (i j : ι) :
     ∫ x, ((x i).toNat : ℝ) * (x j).toNat ∂ξ = ξ.real {x | x i = true ∧ x j = true} := by
   rw [Set.ofPred_and, ← integral_indicator_one
@@ -136,8 +144,8 @@ theorem integral_occurrences (ξ : Measure (ι → Bool)) [IsFiniteMeasure ξ] :
   rw [integral_finsetSum _ fun _ _ ↦ .of_finite, coe_intensity]
   exact Finset.sum_congr rfl fun i _ ↦ integral_toNat_apply ξ i
 
-/-- At intensity `0`, no indicator is `true` almost surely, so the law of the number of
-occurrences is the Dirac mass at `0`. -/
+/-- At intensity $`0`, no indicator is {name}`true` almost surely, so the law of the number of
+occurrences is the Dirac mass at $`0`. -/
 theorem map_occurrences_eq_dirac_zero {ξ : Measure (ι → Bool)} [IsProbabilityMeasure ξ]
     (h : intensity ξ = 0) : ξ.map occurrences = Measure.dirac 0 := by
   have hp : ∀ i, ξ {x | x i = true} = 0 := fun i ↦ by
@@ -150,11 +158,11 @@ theorem map_occurrences_eq_dirac_zero {ξ : Measure (ι → Bool)} [IsProbabilit
     exact fun i _ ↦ hx i
   rw [Measure.map_congr (g := fun _ ↦ 0) hae, Measure.map_const, measure_univ, one_smul]
 
-/-- The pointwise form of the Chen-Stein decomposition for one index `i ∈ N`. With `W` the count,
-`Wᵢ` the count without `i` and `V` the count outside `N`, the summand
-`p f(W + 1) - xᵢ f(W)` is `G + (p - xᵢ) f(V + 1)`, where
-`G = p (f(W + 1) - f(Wᵢ + 1)) + (p - xᵢ) (f(Wᵢ + 1) - f(V + 1))` is bounded by the Lipschitz
-constant `D` of `f`. -/
+/-- The pointwise form of the Chen-Stein decomposition for one index $`i \in N`. With $`W` the
+count, $`W_i` the count without {lean}`i` and $`V` the count outside {lean}`N`, the summand
+$`p f(W + 1) - x_i f(W)` is $`G + (p - x_i) f(V + 1)`, where
+$`G = p (f(W + 1) - f(W_i + 1)) + (p - x_i) (f(W_i + 1) - f(V + 1))` is bounded by the Lipschitz
+constant {lean}`D` of {lean}`f`. -/
 private theorem exists_stein_decomposition [DecidableEq ι] {N : Finset ι} {i : ι} (hi : i ∈ N)
     {f : ℕ → ℝ} {D : ℝ} (hf : ∀ m n : ℕ, |f m - f n| ≤ D * |(m : ℝ) - n|) {p : ℝ}
     (hp : 0 ≤ p) (x : ι → Bool) :
@@ -200,8 +208,9 @@ private theorem exists_stein_decomposition [DecidableEq ι] {N : Finset ι} {i :
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
       ring
 
-/-- Under the independence of the `i`-th indicator from the indicators outside `N`, the mean of
-the `i`-th indicator times a function of the count outside `N` is the product of the two means. -/
+/-- Under the independence of the {lean}`i`-th indicator from the indicators outside {lean}`N`, the
+mean of the {lean}`i`-th indicator times a function of the count outside {lean}`N` is the product of
+the two means. -/
 private theorem integral_toNat_mul_eq_mul_integral [DecidableEq ι] {ξ : Measure (ι → Bool)}
     {N : Finset ι} {i : ι}
     (hind : IndepFun (fun x : ι → Bool ↦ x i) (fun (x : ι → Bool) (j : {j // j ∉ N}) ↦ x j) ξ)
@@ -215,8 +224,9 @@ private theorem integral_toNat_mul_eq_mul_integral [DecidableEq ι] {ξ : Measur
     (measurable_of_finite _).aestronglyMeasurable (measurable_of_finite _).aestronglyMeasurable
   simpa only [Function.comp_def, Subtype.coe_mk, dite_eq_ite, integral_toNat_apply] using h
 
-/-- The Chen-Stein bound for one index `i`, for a function `f` with Lipschitz constant `D`, when
-the `i`-th indicator is independent of the indicators outside `insert i N`. -/
+/-- The Chen-Stein bound for one index {lean}`i`, for a function {lean}`f` with Lipschitz constant
+{lean}`D`, when the {lean}`i`-th indicator is independent of the indicators outside
+{lean}`insert i N`. -/
 private theorem abs_integral_stein_summand_le [DecidableEq ι] {ξ : Measure (ι → Bool)}
     [IsProbabilityMeasure ξ] {N : Finset ι} {i : ι}
     (hind : IndepFun (fun x : ι → Bool ↦ x i)
@@ -247,8 +257,8 @@ private theorem abs_integral_stein_summand_le [DecidableEq ι] {ξ : Measure (ι
     integral_toNat_apply, integral_finsetSum _ fun _ _ ↦ .of_finite]
   simp only [hsum, sq]
 
-/-- The Chen-Stein bound for dependency neighbourhoods, for a function `f` with Lipschitz
-constant `D`: `|E[λ f(W + 1) - W f(W)]| ≤ D (b₁ + b₂)`. -/
+/-- The Chen-Stein bound for dependency neighbourhoods, for a function {lean}`f` with Lipschitz
+constant {lean}`D`: $`|E[\lambda f(W + 1) - W f(W)]| \le D (b_1 + b_2)`. -/
 private theorem abs_integral_stein_le [DecidableEq ι] {ξ : Measure (ι → Bool)}
     [IsProbabilityMeasure ξ] {N : ι → Finset ι} (hN : ∀ i, i ∈ N i)
     (hind : ∀ i, IndepFun (fun x : ι → Bool ↦ x i)
@@ -274,11 +284,13 @@ private theorem abs_integral_stein_le [DecidableEq ι] {ξ : Measure (ι → Boo
   rw [← Finset.add_sum_erase _ _ (hN i), Finset.sum_add_distrib, sq]
   ring
 
-/-- **The local dependence theorem of Arratia, Goldstein and Gordon**, for dependency
-neighbourhoods. Let `ξ` be the law of a family of indicators and let each `i` lie in its
-neighbourhood `N i`, with the `i`-th indicator independent of the indicators outside `N i`. With
-`λ` the intensity, `b₁ = ∑ᵢ ∑_{j ∈ N i} pᵢ pⱼ` and `b₂ = ∑ᵢ ∑_{j ∈ N i, j ≠ i} P(xᵢ = xⱼ = true)`,
-the law of the number of occurrences is within `2 (1 - e^(-λ)) / λ · (b₁ + b₂)` of `Po(λ)`. -/
+/-- *The local dependence theorem of Arratia, Goldstein and Gordon*, for dependency neighbourhoods.
+Let {lean}`ξ` be the law of a family of indicators and let each $`i` lie in its neighbourhood
+$`N(i)`, with the $`i`-th indicator independent of the indicators outside $`N(i)`. With $`\lambda`
+the intensity, $`b_1 = \sum_i \sum_{j \in N(i)} p_i p_j` and
+$`b_2 = \sum_i \sum_{j \in N(i), j \ne i} P(x_i = x_j = \mathrm{true})`, the law of the number of
+occurrences is within $`2 (1 - e^{-\lambda}) / \lambda \cdot (b_1 + b_2)` of
+$`\operatorname{Po}(\lambda)`. -/
 theorem tvDist_le_of_dependencyNeighbourhoods [DecidableEq ι] (ξ : Measure (ι → Bool))
     [IsProbabilityMeasure ξ] (N : ι → Finset ι) (hN : ∀ i, i ∈ N i)
     (hind : ∀ i, IndepFun (fun x : ι → Bool ↦ x i)
@@ -317,9 +329,10 @@ theorem tvDist_le_of_dependencyNeighbourhoods [DecidableEq ι] (ξ : Measure (ι
   rw [mul_assoc]
   exact (tvDist_le_two_mul_iff (by simp)).2 fun A _ ↦ hev A
 
-/-- **The bound of Barbour and Hall** for independent indicators: the Poisson-binomial law with
-success probabilities `p i` and the Poisson law with the same mean `λ = ∑ p i` are within
-`2 (1 - e^(-λ)) / λ · ∑ (p i)²`. This is the local dependence theorem with `N i = {i}`. -/
+/-- *The bound of Barbour and Hall* for independent indicators: the Poisson-binomial law with
+success probabilities $`p(i)` and the Poisson law with the same mean $`\lambda = \sum_i p(i)` are
+within $`2 (1 - e^{-\lambda}) / \lambda \cdot \sum_i p(i)^2`. This is the local dependence theorem
+with $`N(i) = \{i\}`. -/
 theorem tvDist_poissonBinomialMeasure_le (p : ι → unitInterval) :
     tvDist (poissonBinomialMeasure p) (poissonMeasure (∑ i, unitInterval.toNNReal (p i))) ≤
       2 * ((1 - Real.exp (-((∑ i, unitInterval.toNNReal (p i) : ℝ≥0) : ℝ))) /

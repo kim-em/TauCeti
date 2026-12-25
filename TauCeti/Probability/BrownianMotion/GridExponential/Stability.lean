@@ -9,6 +9,8 @@ public import TauCeti.Probability.BrownianMotion.GridExponential.Basic
 public import TauCeti.Probability.BrownianMotion.Integral.Energy.Bound
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
+set_option doc.verso true
+
 /-!
 # Stability of Brownian grid likelihoods
 
@@ -26,7 +28,7 @@ repeated dates and empty grids, and require no path continuity or usual filtrati
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5, for exponential changes of measure and bounded drift approximation.
 -/
 

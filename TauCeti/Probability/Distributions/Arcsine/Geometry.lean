@@ -9,25 +9,29 @@ public import TauCeti.Probability.Distributions.Arcsine.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Coordinate
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Circle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Arcsine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arcsine law from uniform circle coordinates
 
-A coordinate of a uniform planar unit vector, shifted and divided by two, has the
-unit-interval arcsine law. The cosine and sine of a Haar-uniform angle give the same
-construction. These measure identities connect the Beta realization of the arcsine
-law to uniform directions, and allow its density, cdf and quantiles to be used for
-circular observables.
-Conversely, `integral_arcsineMeasure_eq_intervalIntegral` writes an integral against
-the arcsine law as an average over a uniform angle of the rescaled cosine.
+A coordinate of a uniform planar unit vector, shifted and divided by two, has the unit-interval
+arcsine law. The cosine and sine of a Haar-uniform angle give the same construction. These measure
+identities connect the Beta realization of the arcsine law to uniform directions, and allow its
+density, cdf and quantiles to be used for circular observables. Conversely,
+{forward (full := TauCeti.Probability.integral_arcsineMeasure_eq_intervalIntegral)}`integral_arcsineMeasure_eq_intervalIntegral`
+writes an integral against the arcsine law as an average over a uniform angle of the rescaled
+cosine.
 
 The circle-coordinate law is the two-dimensional case of
-`map_add_one_div_two_eval_uniformSphereMeasure`. The homeomorphism
-`circleSphereHomeomorph` identifies angles with planar unit vectors.
+{name (full := TauCeti.Probability.map_add_one_div_two_eval_uniformSphereMeasure)}`map_add_one_div_two_eval_uniformSphereMeasure`.
+The homeomorphism {forward_lean (ns := TauCeti.Probability)}`circleSphereHomeomorph` identifies
+angles with planar unit vectors.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 
@@ -58,7 +62,7 @@ namespace TauCeti.Probability
     Measure.map_map (by fun_prop) (by fun_prop)] at h
   exact h
 
-/-- A Haar-uniform angle gives an arcsine variable by rescaling its cosine to `[0, 1]`. -/
+/-- A Haar-uniform angle gives an arcsine variable by rescaling its cosine to $`[0, 1]`. -/
 @[simp] theorem map_add_one_div_two_cos_haarAddCircle :
     (@haarAddCircle (2 * π) ⟨two_pi_pos⟩).map
       (fun θ ↦ (cos_periodic.lift θ + 1) / 2) = arcsineMeasure := by
@@ -68,7 +72,7 @@ namespace TauCeti.Probability
   induction θ using QuotientAddGroup.induction_on with | H t =>
   simp
 
-/-- A Haar-uniform angle gives an arcsine variable by rescaling its sine to `[0, 1]`. -/
+/-- A Haar-uniform angle gives an arcsine variable by rescaling its sine to $`[0, 1]`. -/
 @[simp] theorem map_add_one_div_two_sin_haarAddCircle :
     (@haarAddCircle (2 * π) ⟨two_pi_pos⟩).map
       (fun θ ↦ (sin_periodic.lift θ + 1) / 2) = arcsineMeasure := by
@@ -78,10 +82,10 @@ namespace TauCeti.Probability
   induction θ using QuotientAddGroup.induction_on with | H t =>
   simp
 
-/-- Integrals against the arcsine law are averages over a uniform angle of the rescaled
-cosine: `∫ g d arcsineMeasure = (2π)⁻¹ ∫₀^{2π} g ((cos θ + 1) / 2) dθ` for every `g : ℝ → ℝ`,
-with no integrability or measurability hypothesis. When the angle integrand is not integrable on
-`[0, 2π]`, both sides are `0`. -/
+/-- Integrals against the arcsine law are averages over a uniform angle of the rescaled cosine:
+$`\int g \, d\operatorname{arcsineMeasure} = (2\pi)^{-1} \int_0^{2\pi} g\left(\frac{\cos\theta + 1}{2}\right) d\theta`
+for every $`g : \mathbb{R} \to \mathbb{R}`, with no integrability or measurability hypothesis. When
+the angle integrand is not integrable on $`[0, 2\pi]`, both sides are $`0`. -/
 theorem integral_arcsineMeasure_eq_intervalIntegral (g : ℝ → ℝ) :
     ∫ y, g y ∂arcsineMeasure = (2 * π)⁻¹ * ∫ θ in 0..2 * π, g ((cos θ + 1) / 2) := by
   set F : ℝ → ℝ := fun θ ↦ g ((cos θ + 1) / 2)

@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.RelSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the strictly increasing chains between two elements
 
-In a finite preordered set `α`, the strictly increasing chains `a = k₀ < k₁ < ⋯ < k_m = b` are the
-`LTSeries α` with head `a` and last element `b`, and there are finitely many of them. A chain of
-positive length is its first element followed by a chain starting strictly above it, so a sum over
-the chains from `a` to `b` of a quantity read off the list of vertices of the chain, vanishing on
-the chains of length zero, is a sum over the chains from the elements above `a` to `b`, with `a`
-put in front. This is the recursion along which sums over strictly increasing paths, such as the
-terms of homological perturbation along a triangular perturbation, are computed.
+In a finite preordered set $`\alpha`, the strictly increasing chains
+$`a = k_0 < k_1 < \cdots < k_m = b` are the {name}`LTSeries` α with head $`a` and last element $`b`,
+and there are finitely many of them. A chain of positive length is its first element followed by a
+chain starting strictly above it, so a sum over the chains from $`a` to $`b` of a quantity read off
+the list of vertices of the chain, vanishing on the chains of length zero, is a sum over the chains
+from the elements above $`a` to $`b`, with $`a` put in front. This is the recursion along which sums
+over strictly increasing paths, such as the terms of homological perturbation along a triangular
+perturbation, are computed.
 
 ## Main results
 
-* `RelSeries.eq_singleton_last`: a series of length zero is the singleton of its last element.
-* `LTSeries.sum_toList_eq_sum_cons`: the recursion for sums over the chains from `a` to `b`.
+* {forward}`RelSeries.eq_singleton_last`: a series of length zero is the singleton of its last
+  element.
+* {forward}`LTSeries.sum_toList_eq_sum_cons`: the recursion for sums over the chains from $`a` to
+  $`b`.
 -/
 
 public section
@@ -49,10 +55,11 @@ namespace LTSeries
 variable {α : Type*} [Preorder α] [Fintype α] [DecidableLT α] [DecidableEq α]
   {M : Type*} [AddCommMonoid M]
 
-/-- **Sums over strictly increasing chains, recursing from the start.** Let `F` be a function of
+/-- *Sums over strictly increasing chains, recursing from the start.* Let {lean}`F` be a function of
 lists vanishing on the lists with one entry, that is, on the vertex lists of the chains of length
-zero. Then the sum of `F` over the vertex lists of the strictly increasing chains from `a` to `b`
-is the sum, over the chains `q` from an element strictly above `a` to `b`, of `F (a :: q)`. -/
+zero. Then the sum of {lean}`F` over the vertex lists of the strictly increasing chains from
+{lean}`a` to {lean}`b` is the sum, over the chains $`q` from an element strictly above {lean}`a` to
+{lean}`b`, of $`F(a :: q)`. -/
 theorem sum_toList_eq_sum_cons (F : List α → M) (hF : ∀ x, F [x] = 0) (a b : α) :
     ∑ p : LTSeries α with p.head = a ∧ p.last = b, F p.toList =
       ∑ q : LTSeries α with a < q.head ∧ q.last = b, F (a :: q.toList) := by

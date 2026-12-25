@@ -10,24 +10,29 @@ public import TauCeti.Probability.Bandit.WeightedNoise
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.Probability.Moments.SubGamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first rewards of a bandit arm
 
-The sum `prefixSum a m t` stops accumulating rewards after the first `m` plays of arm `a`.
-Its centered counterpart `prefixNoise` subtracts the mean once for each play actually
-observed. The cap gives a deterministic bound on the sum of squared weights in
-`hasSubgaussianMGF_weightedNoise`, even when the policy chooses arms adaptively.
+The sum {forward}`TauCeti.Bandit.prefixSum` applied to $`a`, $`m` and $`t` stops accumulating
+rewards after the first $`m` plays of arm $`a`. Its centered counterpart
+{forward (full := TauCeti.Bandit.prefixNoise)}`prefixNoise` subtracts the mean once for each play
+actually observed. The cap gives a deterministic bound on the sum of squared weights in
+{name (full := TauCeti.Bandit.hasSubgaussianMGF_weightedNoise)}`hasSubgaussianMGF_weightedNoise`,
+even when the policy chooses arms adaptively.
 
 The difference of two such noises controls comparisons in explore-then-commit. For
 confidence indices, a union bound over positive pull counts gives one-sided bounds on
 the empirical mean simultaneously at all times up to a fixed horizon. The strict tail
-bound `TauCeti.HasSubgammaMGF.measureReal_gt_sqrt_add_le` at scale zero also covers
+bound {name}`TauCeti.HasSubgammaMGF.measureReal_gt_sqrt_add_le` at scale zero also covers
 arms with variance proxy zero.
 
-See T. Lattimore and C. Szepesvári, *Bandit Algorithms* (2020), Corollary 5.5 and
+See T. Lattimore and C. Szepesvári, _Bandit Algorithms_ (2020), Corollary 5.5 and
 inequality (7.7). Compare the empirical mean bounds in Lean Machine Learning,
-`LeanMachineLearning/Online/Bandit/Concentration.lean`, for positive variance proxies.
+the file LeanMachineLearning/Online/Bandit/Concentration.lean, for positive variance proxies.
 Here the estimates hold directly under the law of the interaction.
 -/
 
@@ -44,11 +49,13 @@ variable {ι : Type*} [DecidableEq ι]
 
 section Statistics
 
-/-- The sum of the first `m` rewards of arm `a` observed strictly before round `t`. -/
+/-- The sum of the first {lean}`m` rewards of arm {lean}`a` observed strictly before round
+{lean}`t`. -/
 def prefixSum (a : ι) (m t : ℕ) (ω : ℕ → ι × ℝ) : ℝ :=
   ∑ s ∈ range t, if (ω s).1 = a ∧ pullCount a s ω < m then (ω s).2 else 0
 
-/-- A round contributes exactly when it plays `a` and fewer than `m` earlier rounds did. -/
+/-- A round contributes exactly when it plays {lean}`a` and fewer than {lean}`m` earlier rounds did.
+-/
 theorem prefixSum_def (a : ι) (m t : ℕ) (ω : ℕ → ι × ℝ) :
     prefixSum a m t ω =
       ∑ s ∈ range t, if (ω s).1 = a ∧ pullCount a s ω < m then (ω s).2 else 0 :=
@@ -91,7 +98,7 @@ theorem prefixSum_eq_empMean_mul_pullCount (h : pullCount a t ω ≤ m) :
   rw [card_filter_pullCount_lt, min_eq_right h]
   simp only [range_eq_Ico, pullCount_eq_phaseCount, phaseCount_def, le_refl]
 
-/-- Once the arm has been played `m` times its prefix is unchanged by later rounds. -/
+/-- Once the arm has been played {lean}`m` times its prefix is unchanged by later rounds. -/
 theorem prefixSum_eq_of_le_pullCount (htu : t ≤ u) (h : m ≤ pullCount a t ω) :
     prefixSum a m t ω = prefixSum a m u ω := by
   simp only [prefixSum_def, ← sum_filter]
@@ -109,7 +116,7 @@ theorem measurable_prefixSum [MeasurableSpace ι] [MeasurableSingletonClass ι] 
   exact ((measurable_fst.comp (measurable_pi_apply s)) (measurableSet_singleton a)).inter
     (measurableSet_lt (measurable_pullCount a s) measurable_const)
 
-/-- Only rounds strictly before `t` enter the prefix at time `t`. -/
+/-- Only rounds strictly before {lean}`t` enter the prefix at time {lean}`t`. -/
 theorem dependsOn_prefixSum (a : ι) (m t : ℕ) :
     DependsOn (prefixSum a m t) (Set.Iio t) := by
   intro ω ω' h
@@ -120,7 +127,7 @@ theorem dependsOn_prefixSum (a : ι) (m t : ℕ) :
 
 end Statistics
 
-/-- Sum of centered rewards in the first `m` plays of `a` before round `t`. -/
+/-- Sum of centered rewards in the first {lean}`m` plays of {lean}`a` before round {lean}`t`. -/
 def prefixNoise (ν : ι → ProbabilityMeasure ℝ) (a : ι) (m t : ℕ) (ω : ℕ → ι × ℝ) : ℝ :=
   ∑ s ∈ range t, if (ω s).1 = a ∧ pullCount a s ω < m then (ω s).2 - mean ν a else 0
 
@@ -195,8 +202,8 @@ variable [MeasurableSpace ι] [Countable ι] [MeasurableSingletonClass ι]
 
 include ha
 
-/-- The centered rewards from at most the first `m` plays have variance proxy `c * m`
-under any policy. Only the reward law of arm `a` needs a sub-Gaussian bound. -/
+/-- The centered rewards from at most the first {lean}`m` plays have variance proxy $`c \cdot m`
+under any policy. Only the reward law of arm {lean}`a` needs a sub-Gaussian bound. -/
 theorem hasSubgaussianMGF_prefixNoise (m n : ℕ) :
     HasSubgaussianMGF (prefixNoise ν a m n) (c * m) (banditLaw ν π) := by
   rw [banditLaw_def]
@@ -210,7 +217,7 @@ theorem hasSubgaussianMGF_prefixNoise (m n : ℕ) :
     simp [prefixWeight, hi]
   · exact .of_forall fun ω ↦ by simpa using sum_sq_prefixWeight_le a m n ω
 
-/-- The difference of two centered prefixes has variance proxy `c * (2 * m)` even
+/-- The difference of two centered prefixes has variance proxy $`c \cdot (2 \cdot m)` even
 though the policy may couple the two pull counts. -/
 theorem hasSubgaussianMGF_prefixNoise_sub (b : ι)
     (hb : HasSubgaussianMGF (fun x ↦ x - mean ν b) c (ν b : Measure ℝ)) (m n : ℕ) :
@@ -239,7 +246,7 @@ theorem hasSubgaussianMGF_prefixNoise_sub (b : ι)
   · refine .of_forall fun ω ↦ ?_
     simp only [g, sub_mul, sum_sub_distrib, prefixNoise_eq_sum_weightedNoise]
 
-/-- Upper tail for the first `m` rewards, on trajectories which reach `m` plays. -/
+/-- Upper tail for the first {lean}`m` rewards, on trajectories which reach {lean}`m` plays. -/
 theorem measureReal_le_prefixSum_sub_le (m n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) :
     (banditLaw ν π).real {ω | m ≤ pullCount a n ω ∧
       ε ≤ prefixSum a m n ω - m * mean ν a} ≤ Real.exp (-ε ^ 2 / (2 * c * m)) := by
@@ -249,7 +256,7 @@ theorem measureReal_le_prefixSum_sub_le (m n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) 
   rintro ω ⟨hm, hω⟩
   simpa only [Set.mem_ofPred_eq, prefixNoise_eq_sub, min_eq_left hm] using hω
 
-/-- Lower tail for the first `m` rewards, on trajectories which reach `m` plays. -/
+/-- Lower tail for the first {lean}`m` rewards, on trajectories which reach {lean}`m` plays. -/
 theorem measureReal_prefixSum_sub_le_neg_le (m n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) :
     (banditLaw ν π).real {ω | m ≤ pullCount a n ω ∧
       prefixSum a m n ω - m * mean ν a ≤ -ε} ≤ Real.exp (-ε ^ 2 / (2 * c * m)) := by
@@ -311,7 +318,7 @@ variable (ha : HasSubgaussianMGF (fun x ↦ x - mean ν a) c (ν a : Measure ℝ
 include ha
 
 /-- Probability that the upper confidence bound of a played arm ever falls strictly
-below its mean by time `n`. The strict inequality allows a zero variance proxy. -/
+below its mean by time {lean}`n`. The strict inequality allows a zero variance proxy. -/
 theorem measureReal_exists_empMean_add_sqrt_lt_le (L : ℝ) (n : ℕ) :
     (banditLaw ν π).real {ω | ∃ t ≤ n, pullCount a t ω ≠ 0 ∧
       empMean a t ω + √(2 * c * L / pullCount a t ω) < mean ν a} ≤ n * Real.exp (-L) := by
@@ -324,7 +331,7 @@ theorem measureReal_exists_empMean_add_sqrt_lt_le (L : ℝ) (n : ℕ) :
   exact mul_lt_mul_of_pos_left (by linarith) (by positivity)
 
 /-- Probability that the lower confidence bound of a played arm ever exceeds its
-mean by time `n`, for any real confidence parameter `L`. -/
+mean by time {lean}`n`, for any real confidence parameter {lean}`L`. -/
 theorem measureReal_exists_lt_empMean_sub_sqrt_le (L : ℝ) (n : ℕ) :
     (banditLaw ν π).real {ω | ∃ t ≤ n, pullCount a t ω ≠ 0 ∧
       mean ν a < empMean a t ω - √(2 * c * L / pullCount a t ω)} ≤ n * Real.exp (-L) := by

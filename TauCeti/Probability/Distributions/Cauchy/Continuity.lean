@@ -9,15 +9,17 @@ public import TauCeti.Probability.Distributions.Cauchy.Affine
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of Cauchy laws
 
 Cauchy laws depend jointly weakly continuously on their location and nonnegative scale.
 This includes convergence to the Dirac law at the location when the scale tends to zero.
-The statements use the weak topology on `ProbabilityMeasure ℝ`.
+The statements use the weak topology on {lean}`MeasureTheory.ProbabilityMeasure ℝ`.
 
-The family is realized by the continuous affine maps `x ↦ m + γ * x` of a single standard
-Cauchy variable. `MeasureTheory.ProbabilityMeasure.continuous_map_of_ae_continuous`
+The family is realized by the continuous affine maps $`x \mapsto m + \gamma \cdot x` of a single
+standard Cauchy variable. {name}`MeasureTheory.ProbabilityMeasure.continuous_map_of_ae_continuous`
 applies even though a positive-scale Cauchy variable has no integrable first moment.
 -/
 

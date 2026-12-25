@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.Binomial.Tail
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # The cumulative distribution function of the real binomial law
 
-The real-valued binomial law `Bin(ℝ, n, p)` has a step-function cdf. It vanishes below zero,
-equals one at and above `n`, and between those endpoints is the regularized incomplete beta
-value `I_{1-p}(n - ⌊x⌋₊, ⌊x⌋₊ + 1)`. The formula includes zero trials and both endpoint
-success probabilities.
+The real-valued binomial law $`\operatorname{Bin}(\mathbb{R}, n, p)` has a step-function cdf. It
+vanishes below zero, equals one at and above $`n`, and between those endpoints is the regularized
+incomplete beta value $`I_{1-p}(n - \lfloor x\rfloor_+, \lfloor x\rfloor_+ + 1)`. The formula
+includes zero trials and both endpoint success probabilities.
 
 This connects the native cumulative-mass formula to the usual real cdf, so real-valued
 binomial variables can use the same cdf API as continuous distributions.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, §3.4.
 -/
 

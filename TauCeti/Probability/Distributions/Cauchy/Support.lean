@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Cauchy.PDF
 
+set_option doc.verso true
+
 /-!
 # Topological support of the Cauchy distribution
 

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondecreasing orbits of self-maps of a set
 
-A self-map of a set `s` in a preorder which moves no point of `s` down has nondecreasing orbits
-from every point of `s`. Unlike `Monotone.monotone_iterate_of_le_map`, the map need not be
+A self-map of a set $`s` in a preorder which moves no point of $`s` down has nondecreasing orbits
+from every point of $`s`. Unlike
+{name (scope := "Mathlib.Order.Iterate")}`Monotone.monotone_iterate_of_le_map`, the map need not be
 monotone.
 
 ## Main statements
 
-* `Set.MapsTo.monotone_iterate_of_le_map`: if `f` maps `s` to itself and `y ≤ f y` on `s`, the
-  orbit of a point of `s` is monotone.
+* {forward}`Set.MapsTo.monotone_iterate_of_le_map`: if $`f` maps $`s` to itself and $`y \le f y` on
+  $`s`, the orbit of a point of $`s` is monotone.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace Set.MapsTo
 
 variable {α : Type*} [Preorder α] {f : α → α} {s : Set α} {x : α}
 
-/-- If `f` maps `s` to itself and moves no point of `s` down, then the orbit of every point of
-`s` is monotone. -/
+/-- If {lean}`f` maps {lean}`s` to itself and moves no point of {lean}`s` down, then the orbit of
+every point of {lean}`s` is monotone. -/
 theorem monotone_iterate_of_le_map (hf : MapsTo f s s) (hle : ∀ y ∈ s, y ≤ f y) (hx : x ∈ s) :
     Monotone fun n ↦ f^[n] x :=
   monotone_nat_of_le_succ fun n ↦ by

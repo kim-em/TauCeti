@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Probability.BrownianMotion.GridExponential.Basic
 import TauCeti.Probability.Distributions.Gaussian.Conditional.ChangeOfMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Girsanov's theorem at trading-grid dates
 
-Under the terminal density `gridExponential τ θ W n`, each increment
-`W (τ (j+1)) - W (τ j) - (τ (j+1) - τ j) * θ j`, for `j < n`, is centered
-Gaussian and independent of the original filtration at `τ j`. The heights may be
-unbounded random variables known at the left endpoints; no moment assumption is needed.
-The same terminal measure governs every increment: later likelihood factors do not
-change events already known at an earlier grid date.
+Under the terminal density
+{forward_lean (ns := TauCeti.Probability.IsFilteredPreBrownianReal)}`gridExponential τ θ W n`, each
+increment $`W(\tau(j+1)) - W(\tau(j)) - (\tau(j+1) - \tau(j)) \cdot \theta(j)`, for $`j < n`, is
+centered Gaussian and independent of the original filtration at $`\tau j`. The heights may be
+unbounded random variables known at the left endpoints; no moment assumption is needed. The same
+terminal measure governs every increment: later likelihood factors do not change events already
+known at an earlier grid date.
 
 These are finite-grid change-of-law identities, not a continuous-time Brownian
 conclusion. They provide the increment laws and filtration-relative independence
 needed when passing elementary drift changes to a continuous-time limit.
-Only dates through `n` must be nondecreasing, and only heights before `n` must
+Only dates through $`n` must be nondecreasing, and only heights before $`n` must
 be measurable at their left endpoints. Dates may repeat and need not start at zero.
 
 The proof iterates the one-step random-drift Gaussian change of law in
-`Gaussian.Conditional.ChangeOfMeasure`.
+the conditional Gaussian change-of-measure module.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.5.
 -/
 
@@ -101,9 +105,9 @@ theorem isProbabilityMeasure_withDensity_gridExponential
   rw [hW.withDensity_gridExponential_apply hτ hθ (Nat.zero_le n) MeasurableSet.univ]
   simp
 
-/-- **Finite-grid Girsanov identity.** Under the terminal likelihood, a corrected
+/-- *Finite-grid Girsanov identity.* Under the terminal likelihood, a corrected
 increment and any event known at its left endpoint factor with the centered
-Gaussian law of variance `τ (j+1) - τ j`. Later random drift heights do not alter
+Gaussian law of variance {lean}`τ (j+1) - τ j`. Later random drift heights do not alter
 this law or its independence from the past. -/
 theorem withDensity_gridExponential_inter_preimage (hW : IsFilteredPreBrownianReal ℱ W P)
     {j n : ℕ} (hτ : MonotoneOn τ (Iic n)) (hθ : ∀ i < n, Measurable[ℱ (τ i)] (θ i))

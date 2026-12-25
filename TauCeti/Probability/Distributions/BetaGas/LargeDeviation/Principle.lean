@@ -13,76 +13,83 @@ import TauCeti.MeasureTheory.Measure.Portmanteau
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Separable
 import TauCeti.Probability.LargeDeviations.RateFunction
 import TauCeti.Topology.Instances.EReal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The large deviation principle for beta-gas empirical measures
 
-For a continuous potential `V` whose confinement term `V(x) / 2 - log (1 + |x|)` tends to infinity,
-and `exp (-(β / 2) V)` integrable, the empirical measure `L_N` of the beta gas of `N` particles
-satisfies the large deviation principle at speed `N²` with the good rate function
-`(β / 2) (E_V(μ) - min E_V)` (Anderson–Guionnet–Zeitouni, Theorem 2.6.1, whose rate is this one in
-the present normalization).
+For a continuous potential $`V` whose confinement term $`V(x) / 2 - \log (1 + |x|)` tends to
+infinity, and $`\exp (-(\beta / 2) V)` integrable, the empirical measure $`L_N` of the beta gas of
+$`N` particles satisfies the large deviation principle at speed $`N^2` with the good rate function
+$`(\beta / 2) (E_V(\mu) - \min E_V)` (Anderson–Guionnet–Zeitouni, Theorem 2.6.1, whose rate is this
+one in the present normalization).
 
 The closed-set upper bound of the unnormalized gas
-(`TauCeti.Probability.limsup_betaGasWeight_le_of_isClosed`) and its open-set lower bound
-(`TauCeti.Probability.le_liminf_betaGasWeight_of_isOpen`), applied to the whole space, give the
-free energy `N⁻² log Z_N → -(β / 2) min E_V`
-(`TauCeti.Probability.tendsto_coe_inv_sq_mul_log_betaGasPartitionFunction`). Dividing by `Z_N`
-therefore shifts both bounds by the same constant `(β / 2) min E_V`
-(`TauCeti.Probability.limsup_betaGasMeasure_le_of_isClosed` and
-`TauCeti.Probability.le_liminf_betaGasMeasure_of_le_liminf_betaGasWeight`), which turns them into
-the two halves of the principle for the beta-gas probability measures. The rate is good
-(`TauCeti.Probability.isGoodRateFunction_ofReal_mul_logarithmicEnergyRate`), and its affine form
-(`TauCeti.Probability.neg_coe_ofReal_mul_logarithmicEnergyRate`) matches the shifted bounds.
+({name}`TauCeti.Probability.limsup_betaGasWeight_le_of_isClosed`) and its open-set lower bound
+({name}`TauCeti.Probability.le_liminf_betaGasWeight_of_isOpen`), applied to the whole space, give
+the free energy $`N^{-2} \log Z_N \to -(\beta / 2) \min E_V`
+({name}`TauCeti.Probability.tendsto_coe_inv_sq_mul_log_betaGasPartitionFunction`). Dividing by
+$`Z_N` therefore shifts both bounds by the same constant $`(\beta / 2) \min E_V`
+({name}`TauCeti.Probability.limsup_betaGasMeasure_le_of_isClosed` and
+{name}`TauCeti.Probability.le_liminf_betaGasMeasure_of_le_liminf_betaGasWeight`), which turns them
+into the two halves of the principle for the beta-gas probability measures. The rate is good
+({name}`TauCeti.Probability.isGoodRateFunction_ofReal_mul_logarithmicEnergyRate`), and its affine
+form ({name}`TauCeti.Probability.neg_coe_ofReal_mul_logarithmicEnergyRate`) matches the shifted
+bounds.
 
-For the quadratic potential `x ^ 2 / 2` the minimum energy is `3 / 4`, attained by the standard
-semicircle law, so the rate is `(β / 2) (E_V(μ) - 3 / 4)`.
+For the quadratic potential $`x^2 / 2` the minimum energy is $`3 / 4`, attained by the standard
+semicircle law, so the rate is $`(\beta / 2) (E_V(\mu) - 3 / 4)`.
 
 The principle also controls the left tail of the largest particle (Anderson–Guionnet–Zeitouni,
-§2.6.2). If every minimizer charges `(x, ∞)`, then the configurations with all particles in
-`(-∞, x]` have empirical measures outside the weakly open set of measures charging `(x, ∞)`, so
-their probability is at most `exp (-c N²)`. Conversely, Gibbs' lower bound on these
-configurations (`TauCeti.Probability.le_liminf_setLIntegral_betaGasWeight`), at a measure with a
-bounded density carried by `(-∞, x]`, bounds the probability below on the same scale `N²`. In
-particular, at the speed `N` of large deviations of the largest particle this left tail is
-negligible.
+§2.6.2). If every minimizer charges $`(x, \infty)`, then the configurations with all particles in
+$`(-\infty, x]` have empirical measures outside the weakly open set of measures charging
+$`(x, \infty)`, so their probability is at most $`\exp(-c(N^2))`. Conversely, Gibbs' lower bound on
+these configurations ({name}`TauCeti.Probability.le_liminf_setLIntegral_betaGasWeight`), at a
+measure with a bounded density carried by $`(-\infty, x]`, bounds the probability below on the same
+scale $`N^2`. In particular, at the speed $`N` of large deviations of the largest particle this left
+tail is negligible.
 
-Throughout, `N = n + 1` particles are indexed by `n : ℕ` and the inverse speed is `(n + 1)⁻²`.
+Throughout, $`N = n + 1` particles are indexed by $`n : \mathbb{N}` and the inverse speed is
+$`(n + 1)^{-2}`.
 
 ## Main results
 
-* `TauCeti.Probability.hasLDP_betaGasMeasure`: the large deviation principle.
-* `TauCeti.Probability.hasLDP_betaGasMeasure_sq_div_two`: the principle for the Gaussian
-  potential, with rate `(β / 2) (E_V(μ) - 3 / 4)`.
-* `TauCeti.Probability.exists_eventually_betaGasMeasure_compl_le`: the empirical measure leaves
-  every weakly open set containing the energy minimizers with probability at most
-  `exp (-c N²)`, without a free-energy hypothesis.
-* `TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`: if every minimizer of the
-  energy charges `(x, ∞)`, all particles lie in `(-∞, x]` with probability at most `exp (-c N²)`.
-* `TauCeti.Probability.le_liminf_betaGasMeasure_forall_le`: conversely, this probability is at
-  least `exp (-(β / 2) N² (E_V(μ) - min E_V) + o(N²))` for every measure `μ` with a bounded
-  density, not charging `(x, ∞)`, that integrates `V`.
-* `TauCeti.Probability.tendsto_log_map_iSup_betaGasMeasure_Iic`: at speed `N` the normalized
-  logarithms of these probabilities tend to `-∞`.
-* `TauCeti.Probability.ae_tendsto_of_hasLaw_map_empiricalMeasureOfFintype`: if the energy has a
-  unique minimizer, random probability measures on one probability space with the laws of the
-  beta-gas empirical measures of `N = 1, 2, …` particles converge almost surely to it, whatever
-  their joint law.
-* `TauCeti.Probability.ae_tendsto_empiricalMeasureOfFintype_of_hasLaw`: in particular the empirical
-  measures of beta-gas configurations of `N = 1, 2, …` particles on one probability space converge
-  almost surely to it.
-* `TauCeti.Probability.ae_tendsto_empiricalMeasureOfFintype_of_hasLaw_sq_div_two`: for the
+* {forward}`TauCeti.Probability.hasLDP_betaGasMeasure`: the large deviation principle.
+* {forward}`TauCeti.Probability.hasLDP_betaGasMeasure_sq_div_two`: the principle for the Gaussian
+  potential, with rate $`(\beta / 2) (E_V(\mu) - 3 / 4)`.
+* {forward}`TauCeti.Probability.exists_eventually_betaGasMeasure_compl_le`: the empirical measure
+  leaves every weakly open set containing the energy minimizers with probability at most
+  $`\exp(-c(N^2))`, without a free-energy hypothesis.
+* {forward}`TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`: if every minimizer
+  of the energy charges $`(x, \infty)`, all particles lie in $`(-\infty, x]` with probability at
+  most $`\exp(-c(N^2))`.
+* {forward}`TauCeti.Probability.le_liminf_betaGasMeasure_forall_le`: conversely, this probability is
+  at least $`\exp (-(\beta / 2) N^2 (E_V(\mu) - \min E_V) + o(N^2))` for every measure $`\mu` with a
+  bounded density, not charging $`(x, \infty)`, that integrates $`V`.
+* {forward}`TauCeti.Probability.tendsto_log_map_iSup_betaGasMeasure_Iic`: at speed $`N` the
+  normalized logarithms of these probabilities tend to $`-\infty`.
+* {forward}`TauCeti.Probability.ae_tendsto_of_hasLaw_map_empiricalMeasureOfFintype`: if the energy
+  has a unique minimizer, random probability measures on one probability space with the laws of the
+  beta-gas empirical measures of $`N = 1, 2, \ldots` particles converge almost surely to it,
+  whatever their joint law.
+* {forward}`TauCeti.Probability.ae_tendsto_empiricalMeasureOfFintype_of_hasLaw`: in particular the
+  empirical measures of beta-gas configurations of $`N = 1, 2, \ldots` particles on one probability
+  space converge almost surely to it.
+* {forward}`TauCeti.Probability.ae_tendsto_empiricalMeasureOfFintype_of_hasLaw_sq_div_two`: for the
   Gaussian potential they converge almost surely to the standard semicircle law.
-* `TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le` and
-  `TauCeti.Probability.tendsto_betaGasMeasure_setOf_sum_le`: the linear statistic `∑ⱼ φ (yⱼ)` of a
-  bounded continuous `φ` falls below `n a`, for any `a` below `∫ φ dμ` at every minimizer `μ` of
-  the energy, with probability at most `exp (-c n²)`, which tends to `0`.
-* `TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_sum_le`: for the Gaussian potential
-  this holds for every `a < ∫ φ dσ`.
+* {forward}`TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le` and
+  {forward}`TauCeti.Probability.tendsto_betaGasMeasure_setOf_sum_le`: the linear statistic
+  $`\sum_j \varphi(y_j)` of a bounded continuous $`\varphi` falls below $`n a`, for any $`a` below
+  $`\int \varphi \, d\mu` at every minimizer $`\mu` of the energy, with probability at most
+  $`\exp(-c(n^2))`, which tends to $`0`.
+* {forward}`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_sum_le`: for the Gaussian
+  potential this holds for every $`a < \int \varphi \, d\sigma`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.6.1, Theorem 2.6.1 and its proof, pp. 73–79.
 -/
 
@@ -97,10 +104,10 @@ namespace TauCeti.Probability
 
 variable {V : ℝ → ℝ} {β : ℝ}
 
-/-- On every set of probability measures, the affine image `-(β / 2) inf E_V + (β / 2) m` of the
-energy infimum is at most the negated infimum of the rate `(β / 2) (E_V - m)`, where `m` is the
-finite infimum of the energy over all probability measures: the shift is antitone and continuous,
-so it maps the infimum to a supremum. -/
+/-- On every set of probability measures, the affine image $`-(\beta / 2) \inf E_V + (\beta / 2) m`
+of the energy infimum is at most the negated infimum of the rate $`(\beta / 2) (E_V - m)`, where
+{lean}`m` is the finite infimum of the energy over all probability measures: the shift is antitone
+and continuous, so it maps the infimum to a supremum. -/
 private theorem coe_neg_mul_biInf_logarithmicEnergy_add_le (hβ : 0 < β) {m : ℝ}
     (hm : ⨅ ν, logarithmicEnergy V ν = m) (S : Set (ProbabilityMeasure ℝ)) :
     ((-(β / 2) : ℝ) : EReal) * (⨅ μ ∈ S, logarithmicEnergy V μ) + ((β / 2 * m : ℝ) : EReal) ≤
@@ -111,11 +118,12 @@ private theorem coe_neg_mul_biInf_logarithmicEnergy_add_le (hβ : 0 < β) {m : �
     EReal.coe_ennreal_le_coe_ennreal_iff]
   exact biInf_le _ μ.property
 
-/-- **Large deviation principle for beta-gas empirical measures.** Let `V` be a continuous
-potential whose confinement term `V(x) / 2 - log (1 + |x|)` tends to infinity, with
-`exp (-(β / 2) V)` integrable. Then the laws of the empirical measures of the beta gas of
-`N = n + 1` particles satisfy the large deviation principle on the probability measures, at inverse
-speed `N⁻²`, with rate `(β / 2) (E_V(μ) - min E_V)` (Anderson–Guionnet–Zeitouni, Theorem 2.6.1). -/
+/-- *Large deviation principle for beta-gas empirical measures.* Let {lean}`V` be a continuous
+potential whose confinement term $`V(x) / 2 - \log (1 + |x|)` tends to infinity, with
+$`\exp (-(\beta / 2) V)` integrable. Then the laws of the empirical measures of the beta gas of
+$`N = n + 1` particles satisfy the large deviation principle on the probability measures, at inverse
+speed $`N^{-2}`, with rate $`(\beta / 2) (E_V(\mu) - \min E_V)` (Anderson–Guionnet–Zeitouni, Theorem
+2.6.1). -/
 theorem hasLDP_betaGasMeasure (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) :
@@ -144,10 +152,10 @@ theorem hasLDP_betaGasMeasure (hV : Continuous V)
     exact (limsup_betaGasMeasure_le_of_isClosed hV.lowerSemicontinuous hconf hint
       hz.liminf_eq.ge hF).trans (coe_neg_mul_biInf_logarithmicEnergy_add_le hβ hm F)
 
-/-- **Large deviation principle for the Gaussian beta gas.** For the quadratic potential
-`V x = x ^ 2 / 2` and `0 < β`, the laws of the empirical measures of the beta gas of `N = n + 1`
-particles satisfy the large deviation principle at inverse speed `N⁻²` with rate
-`(β / 2) (E_V(μ) - 3 / 4)`, which vanishes only at the standard semicircle law. -/
+/-- *Large deviation principle for the Gaussian beta gas.* For the quadratic potential
+$`V x = x^2 / 2` and $`0 < \beta`, the laws of the empirical measures of the beta gas of
+$`N = n + 1` particles satisfy the large deviation principle at inverse speed $`N^{-2}` with rate
+$`(\beta / 2) (E_V(\mu) - 3 / 4)`, which vanishes only at the standard semicircle law. -/
 theorem hasLDP_betaGasMeasure_sq_div_two (hβ : 0 < β) :
     HasLDP atTop (fun n : ℕ ↦ ((n + 1 : ℝ≥0) ^ 2)⁻¹)
       (fun n ↦ (betaGasMeasure (n + 1) β fun x ↦ x ^ 2 / 2).map empiricalMeasureOfFintype)
@@ -157,11 +165,11 @@ theorem hasLDP_betaGasMeasure_sq_div_two (hβ : 0 < β) :
     hasLDP_betaGasMeasure (by fun_prop) tendsto_logarithmicConfinement_sq_div_two
       (integrable_exp_neg_mul_sq_div_two hβ)
 
-/-- **Exponential concentration on the equilibrium measures.** For a continuous potential `V`
-whose confinement term tends to infinity, with `exp (-(β / 2) V)` integrable, and a weakly open
-set `U` of probability measures containing every minimizer of the energy, there is `c > 0` such
-that the empirical measure of the beta gas of `N = n + 1` particles lies outside `U` with
-probability eventually at most `exp (-c N²)`. -/
+/-- *Exponential concentration on the equilibrium measures.* For a continuous potential {lean}`V`
+whose confinement term tends to infinity, with $`\exp (-(\beta / 2) V)` integrable, and a weakly
+open set {lean}`U` of probability measures containing every minimizer of the energy, there is
+$`c > 0` such that the empirical measure of the beta gas of $`N = n + 1` particles lies outside
+{lean}`U` with probability eventually at most $`\exp(-c(N^2))`. -/
 theorem exists_eventually_betaGasMeasure_compl_le (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {U : Set (ProbabilityMeasure ℝ)}
@@ -178,12 +186,12 @@ theorem exists_eventually_betaGasMeasure_compl_le (hV : Continuous V)
   push_cast
   rw [div_inv_eq_mul, neg_mul]
 
-/-- **The left tail of the largest particle at speed `N²`.** For a continuous potential `V` whose
-confinement term tends to infinity, with `exp (-(β / 2) V)` integrable, and a point `x` such that
-every minimizer of the energy charges `(x, ∞)`, there is `c > 0` such that all `N = n + 1`
-particles of the beta gas lie in `(-∞, x]` with probability eventually at most `exp (-c N²)`. Their
-empirical measure then does not charge the open set `(x, ∞)`, while the probability measures that
-charge it form a weakly open set containing every minimizer. -/
+/-- *The left tail of the largest particle at speed $`N^2`.* For a continuous potential {lean}`V`
+whose confinement term tends to infinity, with $`\exp (-(\beta / 2) V)` integrable, and a point
+{lean}`x` such that every minimizer of the energy charges $`(x, \infty)`, there is $`c > 0` such
+that all $`N = n + 1` particles of the beta gas lie in $`(-\infty, x]` with probability eventually
+at most $`\exp(-c(N^2))`. Their empirical measure then does not charge the open set $`(x, \infty)`,
+while the probability measures that charge it form a weakly open set containing every minimizer. -/
 theorem exists_eventually_betaGasMeasure_forall_le_le (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {x : ℝ}
@@ -201,14 +209,16 @@ theorem exists_eventually_betaGasMeasure_forall_le_le (hV : Continuous V)
     not_lt]
   exact hy
 
-/-- **The left tail of the largest particle at speed `N²`: the lower bound.** For a continuous
-potential `V` whose confinement term tends to infinity, with `exp (-(β / 2) V)` integrable, let a
-probability measure `μ ≤ c • volume`, for a finite `c`, integrate `V` and not charge `(x, ∞)`.
-Then all `N = n + 1` particles of the beta gas lie in `(-∞, x]` with probability at least
-`exp (-(β / 2) N² (E_V(μ) - min E_V) + o(N²))`, since `N` points sampled from `μ` all lie there.
-Together with `TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`, this places the
-left tail of the largest particle on the exponential scale `N²` whenever such a `μ` has finite
-energy. -/
+/-- *The left tail of the largest particle at speed $`N^2`: the lower bound.* For a continuous
+potential {lean}`V` whose confinement term tends to infinity, with $`\exp (-(\beta / 2) V)`
+integrable, let a probability measure {lean}`(μ : Measure ℝ) ≤ c • volume`, for a finite {lean}`c`,
+integrate {lean}`V` and not charge $`(x, \infty)`. Then all $`N = n + 1` particles of the beta gas
+lie in $`(-\infty, x]` with probability at least
+$`\exp (-(\beta / 2) N^2 (E_V(\mu) - \min E_V) + o(N^2))`, since $`N` points sampled from {lean}`μ`
+all lie there. Together with
+{name}`TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`, this places the left tail
+of the largest particle on the exponential scale $`N^2` whenever such a {lean}`μ` has finite energy.
+-/
 theorem le_liminf_betaGasMeasure_forall_le (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {x : ℝ} {μ : ProbabilityMeasure ℝ}
@@ -260,11 +270,11 @@ theorem le_liminf_betaGasMeasure_forall_le (hV : Continuous V)
       hV.lowerSemicontinuous hconf hint (n + 1)) hL).trans_eq (liminf_congr (.of_forall fun n ↦ ?_))
   rw [Measure.map_apply measurable_empiricalMeasureOfFintype hU, hpre n]
 
-/-- **The left tail of the largest particle at speed `N`.** Under the hypotheses of
-`TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`, the normalized logarithms
-`N⁻¹ log P(max_i y_i ≤ x)` for the largest of the `N = n + 1` particles of the beta gas tend to
-`-∞`: at the speed `N` of large deviations of the largest particle, this left tail is negligible,
-since it decays at speed `N²`. -/
+/-- *The left tail of the largest particle at speed $`N`.* Under the hypotheses of
+{name}`TauCeti.Probability.exists_eventually_betaGasMeasure_forall_le_le`, the normalized logarithms
+$`N^{-1} \log P(\max_i y_i \le x)` for the largest of the $`N = n + 1` particles of the beta gas
+tend to $`-\infty`: at the speed $`N` of large deviations of the largest particle, this left tail is
+negligible, since it decays at speed $`N^2`. -/
 theorem tendsto_log_map_iSup_betaGasMeasure_Iic (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {x : ℝ}
@@ -291,14 +301,15 @@ theorem tendsto_log_map_iSup_betaGasMeasure_Iic (hV : Continuous V)
         rw [div_lt_iff₀ hc] at hn'
         exact EReal.coe_lt_coe_iff.2 (by linarith)
 
-/-- **Almost sure convergence to the equilibrium measure.** Let `V` be a continuous potential whose
-confinement term tends to infinity, and let `μV` be the only minimizer of the energy. If, on one
-probability space, the random probability measure `Y n` has the law of the empirical measure of the
-beta gas of `N = n + 1` particles, then almost surely `Y n` converges weakly to `μV`, whatever the
-joint law of the `Y n`. The probabilities of leaving a neighbourhood of `μV` are eventually at most
-`exp (-c N²)`, which is summable, so the Borel–Cantelli lemma applies along a countable
-neighbourhood basis (Anderson–Guionnet–Zeitouni, §2.6.1). No integrability of `exp (-(β / 2) V)` is
-assumed: without it the one-particle gas law is zero, which forces `P = 0`. -/
+/-- *Almost sure convergence to the equilibrium measure.* Let {lean}`V` be a continuous potential
+whose confinement term tends to infinity, and let {lean}`μV` be the only minimizer of the energy.
+If, on one probability space, the random probability measure $`Y(n)` has the law of the empirical
+measure of the beta gas of $`N = n + 1` particles, then almost surely $`Y(n)` converges weakly to
+{lean}`μV`, whatever the joint law of the $`Y(n)`. The probabilities of leaving a neighbourhood of
+{lean}`μV` are eventually at most $`\exp(-c(N^2))`, which is summable, so the Borel–Cantelli lemma
+applies along a countable neighbourhood basis (Anderson–Guionnet–Zeitouni, §2.6.1). No integrability
+of $`\exp (-(\beta / 2) V)` is assumed: without it the one-particle gas law is zero, which forces
+$`P = 0`. -/
 theorem ae_tendsto_of_hasLaw_map_empiricalMeasureOfFintype {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop) {μV : ProbabilityMeasure ℝ}
@@ -329,10 +340,11 @@ theorem ae_tendsto_of_hasLaw_map_empiricalMeasureOfFintype {Ω : Type*} [Measura
   have hn : (n : ℝ) ≤ (n + 1) ^ 2 := by nlinarith
   nlinarith
 
-/-- **Almost sure convergence of beta-gas empirical measures.** Let `V` be a continuous potential
-whose confinement term tends to infinity, and let `μV` be the only minimizer of the energy. If, on
-one probability space, `X n` is a configuration of `N = n + 1` particles with the law of the beta
-gas, then almost surely the empirical measures of the `X n` converge weakly to `μV`. -/
+/-- *Almost sure convergence of beta-gas empirical measures.* Let {lean}`V` be a continuous
+potential whose confinement term tends to infinity, and let {lean}`μV` be the only minimizer of the
+energy. If, on one probability space, $`X(n)` is a configuration of $`N = n + 1` particles with the
+law of the beta gas, then almost surely the empirical measures of the $`X(n)` converge weakly to
+{lean}`μV`. -/
 theorem ae_tendsto_empiricalMeasureOfFintype_of_hasLaw {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop) {μV : ProbabilityMeasure ℝ}
@@ -342,11 +354,11 @@ theorem ae_tendsto_empiricalMeasureOfFintype_of_hasLaw {Ω : Type*} [MeasurableS
   ae_tendsto_of_hasLaw_map_empiricalMeasureOfFintype hV hconf hmin fun n ↦
     (hasLaw_map measurable_empiricalMeasureOfFintype.aemeasurable).comp (hX n)
 
-/-- **Almost sure semicircle law for Gaussian beta gases.** For the quadratic potential
-`V x = x ^ 2 / 2`, if, on one probability space, `X n` is a configuration of `n + 1` particles with
-the law of the Gaussian beta gas, then almost surely the empirical measures of the `X n` converge
-weakly to the standard semicircle law. No sign condition on `β` is needed: for `β ≤ 0` the gas laws
-are zero, which forces `P = 0`. -/
+/-- *Almost sure semicircle law for Gaussian beta gases.* For the quadratic potential
+$`V x = x^2 / 2`, if, on one probability space, $`X(n)` is a configuration of $`n + 1` particles
+with the law of the Gaussian beta gas, then almost surely the empirical measures of the $`X(n)`
+converge weakly to the standard semicircle law. No sign condition on {lean}`β` is needed: for
+$`\beta \le 0` the gas laws are zero, which forces $`P = 0`. -/
 theorem ae_tendsto_empiricalMeasureOfFintype_of_hasLaw_sq_div_two {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : ∀ n : ℕ, Ω → Fin (n + 1) → ℝ}
     (hX : ∀ n, HasLaw (X n) (betaGasMeasure (n + 1) β fun x ↦ x ^ 2 / 2) P) :
@@ -356,12 +368,13 @@ theorem ae_tendsto_empiricalMeasureOfFintype_of_hasLaw_sq_div_two {Ω : Type*} [
     tendsto_logarithmicConfinement_sq_div_two
     (fun _ h ↦ isMinOn_logarithmicEnergy_sq_div_two_iff.1 h) hX
 
-/-- **Exponential concentration of the linear statistics of the beta gas.** Let `V` be a continuous
-potential whose confinement term tends to infinity, with `exp (-(β / 2) V)` integrable. For a
-bounded continuous `φ` and `a` below `∫ φ dμ` at every minimizer `μ` of the energy, there is
-`c > 0` such that the sum `∑ⱼ φ (yⱼ)` over the `n` particles of the beta gas is at most `n a` with
-probability eventually at most `exp (-c n²)`. On this event the empirical measure lies outside the
-weakly open set `{ν | a < ∫ φ dν}`, which contains every minimizer. -/
+/-- *Exponential concentration of the linear statistics of the beta gas.* Let {lean}`V` be a
+continuous potential whose confinement term tends to infinity, with $`\exp (-(\beta / 2) V)`
+integrable. For a bounded continuous {lean}`φ` and {lean}`a` below $`\int \varphi \, d\mu` at every
+minimizer $`\mu` of the energy, there is $`c > 0` such that the sum $`\sum_j \varphi(y_j)` over the
+$`n` particles of the beta gas is at most $`n a` with probability eventually at most
+$`\exp(-c(n^2))`. On this event the empirical measure lies outside the weakly open set
+$`\{\nu \mid a < \int \varphi \, d\nu\}`, which contains every minimizer. -/
 theorem exists_eventually_betaGasMeasure_setOf_sum_le_le (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {φ : ℝ → ℝ} (hφ : Continuous φ) {C : ℝ}
@@ -389,10 +402,10 @@ theorem exists_eventually_betaGasMeasure_setOf_sum_le_le (hV : Continuous V)
   push_cast at hy ⊢
   linarith
 
-/-- **Concentration of the linear statistics of the beta gas.** Under the hypotheses of
-`TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le`, the sum `∑ⱼ φ (yⱼ)` over
-the `n` particles of the beta gas is at most `n a` with probability tending to `0`, at the rate
-`exp (-c n²)`. -/
+/-- *Concentration of the linear statistics of the beta gas.* Under the hypotheses of
+{name}`TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le`, the sum
+$`\sum_j \varphi(y_j)` over the $`n` particles of the beta gas is at most $`n a` with probability
+tending to $`0`, at the rate $`\exp(-c(n^2))`. -/
 theorem tendsto_betaGasMeasure_setOf_sum_le (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) {φ : ℝ → ℝ} (hφ : Continuous φ) {C : ℝ}
@@ -406,9 +419,10 @@ theorem tendsto_betaGasMeasure_setOf_sum_le (hV : Continuous V)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hexp
     (.of_forall fun _ ↦ bot_le) h
 
-/-- **Concentration of the linear statistics of the Gaussian beta gas.** For `β > 0`, a bounded
-continuous `φ` and `a < ∫ φ dσ`, where `σ` is the standard semicircle law, the sum `∑ⱼ φ (yⱼ)` over
-the `n` particles of the Gaussian beta gas is at most `n a` with probability tending to `0`. -/
+/-- *Concentration of the linear statistics of the Gaussian beta gas.* For $`\beta > 0`, a bounded
+continuous {lean}`φ` and $`a < \int \varphi \, d\sigma`, where $`\sigma` is the standard semicircle
+law, the sum $`\sum_j \varphi(y_j)` over the $`n` particles of the Gaussian beta gas is at most
+$`n a` with probability tending to $`0`. -/
 theorem tendsto_betaGasMeasure_sq_div_two_setOf_sum_le (hβ : 0 < β) {φ : ℝ → ℝ}
     (hφ : Continuous φ) {C : ℝ} (hC : ∀ u, ‖φ u‖ ≤ C) {a : ℝ}
     (ha : a < ∫ u, φ u ∂semicircleReal 0 1) :

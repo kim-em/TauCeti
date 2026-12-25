@@ -8,25 +8,27 @@ module
 public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.AsymmetricLaplace.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine transport of asymmetric Laplace laws
 
-An affine image `a + b * X` of an asymmetric Laplace variable with location `m`, left rate `l`
-and right rate `r` has location `a + b * m`. A positive slope divides both rates by `b`;
-a negative slope exchanges the left and right rates and divides them by `|b|`.
-In particular, negation exchanges the two exponential tails.
+An affine image $`a + b \cdot X` of an asymmetric Laplace variable with location $`m`, left rate
+$`l` and right rate $`r` has location $`a + b \cdot m`. A positive slope divides both rates by $`b`;
+a negative slope exchanges the left and right rates and divides them by $`|b|`. In particular,
+negation exchanges the two exponential tails.
 
 The density and measure identities include invalid rate parameters, which give zero laws on
-both sides. A zero slope is covered by `MeasureTheory.Measure.map_const`: a valid input law
-maps to the Dirac mass at `a`.
+both sides. A zero slope is covered by {name}`MeasureTheory.Measure.map_const`: a valid input law
+maps to the Dirac mass at $`a`.
 
 The density argument follows the affine transport API for Laplace laws in
-`TauCeti.Probability.Distributions.Laplace.Affine`, using the shared change-of-variables theorem
-`TauCeti.Probability.map_affine_withDensity_volume`.
+{module -checked}`TauCeti.Probability.Distributions.Laplace.Affine`, using the shared
+change-of-variables theorem {name}`TauCeti.Probability.map_affine_withDensity_volume`.
 
 ## References
 
-* S. Kotz, T. J. Kozubowski, K. Podgórski, *The Laplace Distribution and Generalizations*,
+* S. Kotz, T. J. Kozubowski, K. Podgórski, _The Laplace Distribution and Generalizations_,
   Birkhäuser (2001), ch. 3.
 -/
 
@@ -93,7 +95,7 @@ theorem asymmetricLaplacePDFReal_neg (m l r x : ℝ) :
     · simp [asymmetricLaplacePDFReal_of_nonpos_left (le_of_not_gt hr),
         asymmetricLaplacePDFReal_of_nonpos_right (le_of_not_gt hr)]
 
-/-- Negating the location and argument exchanges the two rates in the `ℝ≥0∞`-valued
+/-- Negating the location and argument exchanges the two rates in the $`\mathbb{R}\ge0\infty`-valued
 asymmetric Laplace density. -/
 theorem asymmetricLaplacePDF_neg (m l r x : ℝ) :
     asymmetricLaplacePDF (-m) r l x = asymmetricLaplacePDF m l r (-x) := by

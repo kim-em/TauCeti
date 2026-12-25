@@ -14,18 +14,21 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Moments.SubGaussian
 import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Basic
 import TauCeti.Probability.Concentration.Poincare.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness of the Gaussian logarithmic Sobolev constant
 
-For the standard Gaussian and `f x = exp (a * x / 2)`, this file computes both the entropy
-of `f²` and twice its gradient energy. Both are `(a² / 2) exp (a² / 2)`. Consequently no
-logarithmic Sobolev inequality can hold for the standard Gaussian with constant less than `1`.
+For the standard Gaussian and $`f(x) = \exp(a \cdot x / 2)`, this file computes both the entropy
+of $`f^2` and twice its gradient energy. Both are $`(a^2 / 2) \exp (a^2 / 2)`. Consequently no
+logarithmic Sobolev inequality can hold for the standard Gaussian with constant less than $`1`.
 This is the sharpness check, not a proof of the Gaussian logarithmic Sobolev inequality.
-Together with that inequality (`TauCeti.Probability.logSobolevInequality_gaussianReal`), and
-after rescaling to the standard Gaussian, it shows that the Gaussian with mean `m` and variance
-`v` has log-Sobolev constant `C` exactly when `v ≤ C`
-(`TauCeti.Probability.logSobolevInequality_gaussianReal_iff`).
+Together with that inequality ({name}`TauCeti.Probability.logSobolevInequality_gaussianReal`), and
+after rescaling to the standard Gaussian, it shows that the Gaussian with mean $`m` and variance
+$`v` has log-Sobolev constant $`C` exactly when $`v \le C`
+({forward}`TauCeti.Probability.logSobolevInequality_gaussianReal_iff`).
 -/
 
 public section
@@ -72,14 +75,14 @@ theorem integral_sq_norm_fderiv_exp_half_gaussianReal (a : ℝ) :
   rw [heq, integral_const_mul, integral_exp_mul_gaussianReal]
   norm_num
 
-/-- The exponential test attains equality in the logarithmic Sobolev bound at constant `1`. -/
+/-- The exponential test attains equality in the logarithmic Sobolev bound at constant $`1`. -/
 theorem entropy_exp_half_sq_eq_two_energy_gaussianReal (a : ℝ) :
     (gaussianReal 0 1).entropy (fun x => exp (a * x / 2) ^ 2) =
       2 * ∫ x : ℝ, ‖fderiv ℝ (fun y : ℝ => exp (a * y / 2)) x‖ ^ 2 ∂gaussianReal 0 1 := by
   rw [entropy_exp_half_sq_gaussianReal, integral_sq_norm_fderiv_exp_half_gaussianReal]
   ring
 
-/-- Any logarithmic Sobolev constant for the standard Gaussian is at least `1`. -/
+/-- Any logarithmic Sobolev constant for the standard Gaussian is at least $`1`. -/
 theorem one_le_of_logSobolevInequality_gaussianReal {C : ℝ}
     (hC : (gaussianReal 0 1).LogSobolevInequality C) : 1 ≤ C := by
   let f : ℝ → ℝ := fun x => exp (1 * x / 2)
@@ -116,15 +119,15 @@ theorem one_le_of_logSobolevInequality_gaussianReal {C : ℝ}
   have hexp : 0 < exp ((1 : ℝ) ^ 2 / 2) := exp_pos _
   nlinarith
 
-/-- No constant smaller than `1` satisfies the standard Gaussian logarithmic Sobolev inequality. -/
+/-- No constant smaller than $`1` satisfies the standard Gaussian logarithmic Sobolev inequality. -/
 theorem not_logSobolevInequality_gaussianReal {C : ℝ} (hC : C < 1) :
     ¬ (gaussianReal 0 1).LogSobolevInequality C := by
   intro h
   exact (not_le_of_gt hC) (one_le_of_logSobolevInequality_gaussianReal h)
 
-/-- The Gaussian on `ℝ` with mean `m` and variance `v` has logarithmic Sobolev constant `C`
-exactly when `v ≤ C`. For `v = 0` it is the Dirac mass at `m`, whose admissible constants are
-the nonnegative ones. -/
+/-- The Gaussian on $`\mathbb{R}` with mean {lean}`m` and variance {lean}`v` has logarithmic Sobolev
+constant {lean}`C` exactly when $`v \le C`. For $`v = 0` it is the Dirac mass at {lean}`m`, whose
+admissible constants are the nonnegative ones. -/
 theorem logSobolevInequality_gaussianReal_iff (m : ℝ) (v : ℝ≥0) {C : ℝ} :
     (gaussianReal m v).LogSobolevInequality C ↔ (v : ℝ) ≤ C := by
   refine ⟨fun h ↦ ?_, fun h ↦ (logSobolevInequality_gaussianReal m v).mono h⟩

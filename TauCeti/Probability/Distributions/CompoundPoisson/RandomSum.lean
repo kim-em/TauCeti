@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
 public import TauCeti.Probability.Independence.ConvolutionPower
 
+set_option doc.verso true
+
 /-!
 # Compound Poisson laws as random sums
 

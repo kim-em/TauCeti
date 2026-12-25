@@ -12,13 +12,15 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import Mathlib.Analysis.Matrix.MeasurableSpace
 
+set_option doc.verso true
+
 /-!
 # Finite determinantal ensembles
 
-For a finite orthonormal family `φ`, the density `|det [φᵢ(xⱼ)]|² / n!` with respect to
-the product reference measure defines a probability law on labelled particles. Andréief's
-identity evaluates its multiplicative statistics as finite determinants. No finiteness of
-the reference measure is assumed, and both real and complex functions are allowed.
+For a finite orthonormal family $`\varphi`, the density $`|\det [\varphi_i(x_j)]|^2 / n!` with
+respect to the product reference measure defines a probability law on labelled particles. Andréief's
+identity evaluates its multiplicative statistics as finite determinants. No finiteness of the
+reference measure is assumed, and both real and complex functions are allowed.
 
 The normalization is for labelled particles on the full product space. No ordering chamber
 or distinctness convention is built into the definition. The empty family gives the unique
@@ -26,7 +28,7 @@ probability law on the one-point space of empty configurations.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemmas 3.2.2 and 3.2.3.
 -/
 
@@ -82,8 +84,8 @@ theorem determinantalDensity_eq_re_det_finiteRankKernel_div_factorial (φ : ι �
         (Fintype.card ι).factorial := by
   rw [determinantalDensity_def, det_finiteRankKernel, RCLike.ofReal_re]
 
-/-- Relabelling the particles by a bijection `e : ι ≃ κ` with another finite index type: the
-density at `x ∘ e` is the kernel determinant at `x` over `n!`. -/
+/-- Relabelling the particles by a bijection $`e : \iota \simeq \kappa` with another finite index
+type: the density at $`x \circ e` is the kernel determinant at {lean}`x` over $`n!`. -/
 theorem determinantalDensity_comp_equiv {κ : Type*} [Fintype κ] [DecidableEq κ]
     (φ : ι → E → 𝕜) (e : ι ≃ κ) (x : κ → E) :
     determinantalDensity φ (x ∘ e) =
@@ -96,8 +98,8 @@ theorem determinantalDensity_comp_equiv {κ : Type*} [Fintype κ] [DecidableEq �
   rw [determinantalDensity_eq_re_det_finiteRankKernel_div_factorial, hM,
     Matrix.det_submatrix_equiv_self]
 
-/-- The kernel determinant is `n!` times the density: `det [K(xᵢ, xⱼ)] = n! ρ(x)` for
-`n = Fintype.card ι`. -/
+/-- The kernel determinant is $`n!` times the density: $`\det [K(x_i, x_j)] = n! \rho(x)` for
+$`n =` {lean}`Fintype.card ι`. -/
 theorem det_finiteRankKernel_eq_factorial_mul_determinantalDensity (φ : ι → E → 𝕜)
     (x : ι → E) :
     det (Matrix.of fun i j ↦ finiteRankKernel φ (x i) (x j)) =
@@ -149,7 +151,7 @@ theorem determinantalEnsemble_apply {s : Set (ι → E)} (hs : MeasurableSet s) 
   rw [determinantalEnsemble_def, withDensity_apply _ hs]
 
 /-- Almost everywhere equal generators define the same labelled ensemble law. In particular,
-any representatives of `L²` classes may be used as generators. -/
+any representatives of $`L^2` classes may be used as generators. -/
 theorem determinantalEnsemble_congr_ae {ψ : ι → E → 𝕜} (h : ∀ i, φ i =ᵐ[μ] ψ i) :
     determinantalEnsemble μ φ = determinantalEnsemble μ ψ := by
   rw [determinantalEnsemble_def, determinantalEnsemble_def]
@@ -182,7 +184,7 @@ theorem ae_injective_determinantalEnsemble (hφ : ∀ i, AEMeasurable (φ i) μ)
   have hd := determinantalDensity_eq_zero_of_eq φ hne hij
   simp [hd] at hx
 
-/-- **Exchangeability** of the labelled determinantal ensemble. Any permutation of the
+/-- *Exchangeability* of the labelled determinantal ensemble. Any permutation of the
 particle coordinates preserves its measure. No normalization is needed. -/
 theorem measurePreserving_comp_perm_determinantalEnsemble (μ : Measure E) [SigmaFinite μ]
     (φ : ι → E → 𝕜) (σ : Equiv.Perm ι) :
@@ -212,7 +214,7 @@ theorem integral_determinantalDensity (hφ : ∀ i, MemLp (φ i) 2 μ)
   simp only [determinantalDensity, integral_div, integral_norm_det_sq hφ horth]
   exact div_self (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
 
-/-- **Existence of the determinantal probability law** associated to an orthonormal family. -/
+/-- *Existence of the determinantal probability law* associated to an orthonormal family. -/
 theorem isProbabilityMeasure_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) :
     IsProbabilityMeasure (determinantalEnsemble μ φ) := by
@@ -250,7 +252,7 @@ private theorem density_mul_prod (φ : ι → E → 𝕜) (u : E → 𝕜) (x : 
   ring
 
 /-- Multiplicative statistics are integrable whenever all their weighted pairwise products
-are integrable. Bounded measurable multipliers satisfy this condition for `L²` generators. -/
+are integrable. Bounded measurable multipliers satisfy this condition for $`L^2` generators. -/
 theorem integrable_prod_determinantalEnsemble (hφ : ∀ i, AEMeasurable (φ i) μ) {u : E → 𝕜}
     (hu : ∀ i j, Integrable (fun x ↦ φ i x * (u x * star (φ j x))) μ) :
     Integrable (fun x : ι → E ↦ ∏ j, u (x j)) (determinantalEnsemble μ φ) := by
@@ -258,9 +260,9 @@ theorem integrable_prod_determinantalEnsemble (hφ : ∀ i, AEMeasurable (φ i) 
   simp_rw [density_mul_prod]
   exact (integrable_prod_mul_norm_det_sq hu).const_mul _
 
-/-- **The multiplicative generating functional** of a finite determinantal ensemble.
-The multiplier need not be positive, real, or bounded: weighted pairwise integrability suffices.
-For an orthonormal family and `u = 1 + g`, the right side is `det (I + [∫ φᵢ g φⱼ*])`. -/
+/-- *The multiplicative generating functional* of a finite determinantal ensemble. The multiplier
+need not be positive, real, or bounded: weighted pairwise integrability suffices. For an orthonormal
+family and $`u = 1 + g`, the right side is $`\det (I + [\int \varphi_i g \varphi_j^*])`. -/
 theorem integral_prod_determinantalEnsemble (hφ : ∀ i, AEMeasurable (φ i) μ) {u : E → 𝕜}
     (hu : ∀ i j, Integrable (fun x ↦ φ i x * (u x * star (φ j x))) μ) :
     ∫ x : ι → E, ∏ j, u (x j) ∂determinantalEnsemble μ φ =

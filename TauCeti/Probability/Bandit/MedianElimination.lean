@@ -9,39 +9,48 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Probability.Bandit.HalvingSchedule
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Median elimination: the length of the schedule
 
-Median elimination (Even-Dar, Mannor and Mansour) is the halving schedule that, in phase `ℓ`,
-plays every surviving arm `⌈(16 c / ε_ℓ²) log (3 / δ_ℓ)⌉` times, where `ε_ℓ = (3/4)^ℓ ε / 4`,
-`δ_ℓ = δ / 2 ^ (ℓ + 1)` and `c` is the variance proxy of the sub-Gaussian rewards. This file
-defines these numbers of plays and bounds the length of the schedule: with `L` phases on at most
-`2 ^ L` arms and `0 ≤ δ ≤ 1`, the schedule ends by round
-`(256 c 2 ^ L / ε²) (9 log (3 / δ) + 81 log 2) + 2 · 2 ^ L`.
+Median elimination (Even-Dar, Mannor and Mansour) is the halving schedule that, in phase
+$`\mathcal{l}`, plays every surviving arm
+$`\lceil(16 c / \varepsilon_{\mathcal{l}}^2) \log (3 / \delta_{\mathcal{l}})\rceil` times, where
+$`\varepsilon_{\mathcal{l}} = (3/4)^{\mathcal{l}} \varepsilon / 4`,
+$`\delta_{\mathcal{l}} = \delta / 2^{\mathcal{l} + 1}` and $`c` is the variance proxy of the
+sub-Gaussian rewards. This file defines these numbers of plays and bounds the length of the
+schedule: with $`L` phases on at most $`2^L` arms and $`0 \le \delta \le 1`, the schedule ends by
+round $`(256 c 2^L / \varepsilon^2) (9 \log (3 / \delta) + 81 \log 2) + 2 \cdot 2^L`.
 
-The bound comes from three facts: at most `2 ^ (L - ℓ)` arms survive into phase `ℓ`, the plays
-of phase `ℓ` are at most `(256 c / ε²) (16/9)^ℓ (log (3 / δ) + (ℓ + 1) log 2) + 1`, and the
-series `∑ (8/9)^ℓ`, `∑ (ℓ + 1) (8/9)^ℓ` and `∑ (1/2)^ℓ` have sums `9`, `81` and `2`. With
-`L = ⌈log₂ K⌉` for `K` arms (`Nat.le_pow_clog`), this is the sample complexity of median
-elimination, with the constants made explicit.
+The bound comes from three facts: at most $`2^{L - \mathcal{l}}` arms survive into phase
+$`\mathcal{l}`, the plays of phase $`\mathcal{l}` are at most
+$`(256 c / \varepsilon^2) (16/9)^{\mathcal{l}} (\log (3 / \delta) + (\mathcal{l} + 1) \log 2) + 1`,
+and the series $`\sum_{\mathcal{l}} (8/9)^{\mathcal{l}}`,
+$`\sum_{\mathcal{l}} (\mathcal{l} + 1) (8/9)^{\mathcal{l}}` and
+$`\sum_{\mathcal{l}} (1/2)^{\mathcal{l}}` have sums $`9`, $`81` and $`2`. With
+$`L = \lceil\log_2 K\rceil` for $`K` arms ({name}`Nat.le_pow_clog`), this is the sample complexity
+of median elimination, with the constants made explicit.
 
 ## Main definitions
 
-* `TauCeti.Bandit.medianEliminationPlays c ε δ ℓ`: the number of plays per arm in phase `ℓ` of
-  median elimination.
+* {forward_lean}`TauCeti.Bandit.medianEliminationPlays c ε δ ℓ`: the number of plays per arm in
+  phase $`\mathcal{l}` of median elimination.
 
 ## Main results
 
-* `TauCeti.Bandit.le_medianEliminationPlays`, `TauCeti.Bandit.medianEliminationPlays_le`: the
-  plays of each phase, from below and from above.
-* `TauCeti.Bandit.phaseStart_medianEliminationPlays_le`: the bound on the last round of the
+* {forward}`TauCeti.Bandit.le_medianEliminationPlays`,
+  {forward}`TauCeti.Bandit.medianEliminationPlays_le`: the plays of each phase, from below and from
+  above.
+* {forward}`TauCeti.Bandit.phaseStart_medianEliminationPlays_le`: the bound on the last round of the
   schedule.
 
 ## References
 
 * E. Even-Dar, S. Mannor and Y. Mansour, *Action elimination and stopping conditions for the
-  multi-armed bandit and reinforcement learning problems*, J. Mach. Learn. Res. **7** (2006),
+  multi-armed bandit and reinforcement learning problems*, J. Mach. Learn. Res. *7* (2006),
   Algorithm 4, Lemma 12 and Theorem 10.
 -/
 
@@ -52,14 +61,16 @@ namespace TauCeti.Bandit
 open Finset
 open scoped NNReal
 
-/-- The number of plays per arm in phase `ℓ` of median elimination with accuracy `ε`, confidence
-`δ` and variance proxy `c`: `⌈(16 c / ε_ℓ²) log (3 / δ_ℓ)⌉`, where `ε_ℓ = (3/4)^ℓ ε / 4` and
-`δ_ℓ = δ / 2 ^ (ℓ + 1)`. -/
+/-- The number of plays per arm in phase {lean}`ℓ` of median elimination with accuracy {lean}`ε`,
+confidence {lean}`δ` and variance proxy {lean}`c`:
+$`\lceil(16 c / \varepsilon_{\mathcal{l}}^2) \log (3 / \delta_{\mathcal{l}})\rceil`, where
+$`\varepsilon_{\mathcal{l}} = (3/4)^{\mathcal{l}} \varepsilon / 4` and
+$`\delta_{\mathcal{l}} = \delta / 2^{\mathcal{l} + 1}`. -/
 noncomputable def medianEliminationPlays (c : ℝ≥0) (ε δ : ℝ) (ℓ : ℕ) : ℕ :=
   ⌈16 * c / ((3 / 4) ^ ℓ * ε / 4) ^ 2 * Real.log (3 * 2 ^ (ℓ + 1) / δ)⌉₊
 
-/-- Phase `ℓ` of median elimination plays each arm at least `(16 c / ε_ℓ²) log (3 / δ_ℓ)`
-times. -/
+/-- Phase {lean}`ℓ` of median elimination plays each arm at least
+$`(16 c / \varepsilon_{\mathcal{l}}^2) \log (3 / \delta_{\mathcal{l}})` times. -/
 theorem le_medianEliminationPlays (c : ℝ≥0) (ε δ : ℝ) (ℓ : ℕ) :
     16 * c / ((3 / 4) ^ ℓ * ε / 4) ^ 2 * Real.log (3 * 2 ^ (ℓ + 1) / δ) ≤
       medianEliminationPlays c ε δ ℓ :=
@@ -71,8 +82,9 @@ private theorem log_three_div_nonneg {δ : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ ≤ 
   · simp
   · exact Real.log_nonneg ((one_le_div hδ).2 (by linarith))
 
-/-- The plays of phase `ℓ` of median elimination are at most
-`(256 c / ε²) (16/9)^ℓ (log (3 / δ) + (ℓ + 1) log 2) + 1`. -/
+/-- The plays of phase {lean}`ℓ` of median elimination are at most
+$`(256 c / \varepsilon^2) (16/9)^{\mathcal{l}} (\log (3 / \delta) + (\mathcal{l} + 1) \log 2) + 1`.
+-/
 theorem medianEliminationPlays_le (c : ℝ≥0) (ε : ℝ) {δ : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
     (ℓ : ℕ) :
     (medianEliminationPlays c ε δ ℓ : ℝ) ≤
@@ -101,9 +113,9 @@ theorem medianEliminationPlays_le (c : ℝ≥0) (ε : ℝ) {δ : ℝ} (hδ : 0 �
         exact_mod_cast Nat.ceil_mono (mul_le_mul_of_nonneg_left hlog (by positivity))
     _ ≤ _ := (Nat.ceil_lt_add_one hy).le
 
-/-- **The length of median elimination.** With `L` phases on at most `2 ^ L` arms and
-`0 ≤ δ ≤ 1`, the schedule of median elimination ends by round
-`(256 c 2 ^ L / ε²) (9 log (3 / δ) + 81 log 2) + 2 · 2 ^ L`. -/
+/-- *The length of median elimination.* With {lean}`L` phases on at most $`2^L` arms and
+$`0 \le \delta \le 1`, the schedule of median elimination ends by round
+$`(256 c 2^L / \varepsilon^2) (9 \log (3 / \delta) + 81 \log 2) + 2 \cdot 2^L`. -/
 theorem phaseStart_medianEliminationPlays_le (c : ℝ≥0) (ε : ℝ) {δ : ℝ} (hδ : 0 ≤ δ)
     (hδ1 : δ ≤ 1) {K L : ℕ} (hK : K ≤ 2 ^ L) :
     (phaseStart K (medianEliminationPlays c ε δ) L : ℝ) ≤

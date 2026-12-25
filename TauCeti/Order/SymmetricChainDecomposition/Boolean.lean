@@ -8,15 +8,18 @@ module
 public import TauCeti.Data.Finset.FinTwo
 public import TauCeti.Order.SymmetricChainDecomposition.ProductOfChains
 public import Mathlib.Data.Finset.Grade
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Boolean symmetric chain decomposition
 
 The Boolean decomposition is the de Bruijn–Tengbergen–Kruyswijk decomposition of binary vectors,
 transported to subsets by their characteristic functions. The order of coordinates is fixed by
-`Fin n`, so this specifies a particular decomposition, rather than merely proving existence.
-Its parts are saturated chains of total rank `n`: each chain's endpoint grades sum to `n`.
-Their number is `n.choose (n / 2)`.
+{forward_lean}`Fin n`, so this specifies a particular decomposition, rather than merely proving
+existence. Its parts are saturated chains of total rank $`n`: each chain's endpoint grades sum to
+$`n`. Their number is {forward_lean}`Nat.choose n (n / 2)`.
 
 ## References
 
@@ -31,7 +34,7 @@ open Finset
 namespace TauCeti
 
 /-- The Boolean symmetric chain decomposition, obtained from the fixed hook construction on
-binary vectors in the coordinate order `0, …, n - 1`. -/
+binary vectors in the coordinate order $`0, \ldots, n - 1`. -/
 def booleanDecomposition (n : ℕ) : Finpartition (univ : Finset (Finset (Fin n))) :=
   ((deBruijnTengbergenKruyswijk n fun _ ↦ 1).copy
     (image_univ_equiv finTwoOrderIso.toEquiv).symm).comap finTwoOrderIso.toEquiv
@@ -46,7 +49,7 @@ vectors share a part of the binary product decomposition. -/
   -- The binary product uses `Fin (1 + 1)`, definitionally equal to `Fin 2`.
   simp only [Equiv.symm_symm, OrderIso.coe_toEquiv]
 
-/-- The Boolean decomposition is a symmetric chain decomposition of total rank `n`. -/
+/-- The Boolean decomposition is a symmetric chain decomposition of total rank {lean}`n`. -/
 theorem isSymmetricChainDecomposition_booleanDecomposition (n : ℕ) :
     (booleanDecomposition n).IsSymmetricChainDecomposition n := by
   have h := (isSymmetricChainDecomposition_deBruijnTengbergenKruyswijk n fun _ ↦ 1).comap_orderIso

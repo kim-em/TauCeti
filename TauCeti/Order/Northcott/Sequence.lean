@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Order.Northcott
 public import Mathlib.Data.Set.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequences of rapidly growing value for a Northcott function
 
-If `h` is Northcott, an infinite set contains elements of arbitrarily large `h`-value, because
-each sublevel set `{a | h a ≤ b}` is finite. Iterating this, one chooses a sequence in the set
-whose first value exceeds a given bound and each of whose values exceeds a prescribed function
-`f` of the previous term.
+If $`h` is Northcott, an infinite set contains elements of arbitrarily large $`h`-value, because
+each sublevel set $`\{a \mid h(a) \le b\}` is finite. Iterating this, one chooses a sequence in the
+set whose first value exceeds a given bound and each of whose values exceeds a prescribed function
+$`f` of the previous term.
 
-For a height on a number field, such as `Height.logHeight₁` on `ℚ`, this is how the proof of
-Roth's theorem selects good rational approximations of rapidly increasing heights from an
-infinite set of them: one takes `f a = M * h a`.
+For a height on a number field, such as
+{name (scope := "Mathlib.NumberTheory.Height.Basic")}`Height.logHeight₁` on $`\mathbb{Q}`, this is
+how the proof of Roth's theorem selects good rational approximations of rapidly increasing heights
+from an infinite set of them: one takes $`f(a) = M \cdot h(a)`.
 
 ## Main results
 
-* `Northcott.exists_mem_lt`: an infinite set contains elements of arbitrarily large `h`-value.
-* `Northcott.exists_seq_mem_lt`: an infinite set contains a sequence with
-  `b < h (x 0)` and `f (x k) < h (x (k + 1))` for every `k`.
+* {forward}`Northcott.exists_mem_lt`: an infinite set contains elements of arbitrarily large
+  $`h`-value.
+* {forward}`Northcott.exists_seq_mem_lt`: an infinite set contains a sequence with
+  $`b < h(x(0))` and $`f(x(k)) < h(x(k + 1))` for every $`k`.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.5.
 -/
 
@@ -43,9 +48,9 @@ theorem exists_mem_lt {s : Set α} (hs : s.Infinite) (b : β) : ∃ a ∈ s, b <
   obtain ⟨a, has, hab⟩ := (hs.sdiff (finite_le (h := h) b)).nonempty
   exact ⟨a, has, lt_of_not_ge hab⟩
 
-/-- An infinite set contains a sequence whose first value under a Northcott function `h`
-exceeds `b`, and each of whose values exceeds `f` applied to the previous term. Taking
-`f = g ∘ h` prescribes the growth of the values: `g (h (x k)) < h (x (k + 1))`. -/
+/-- An infinite set contains a sequence whose first value under a Northcott function {lean}`h`
+exceeds {lean}`b`, and each of whose values exceeds {lean}`f` applied to the previous term. Taking
+$`f = g \circ h` prescribes the growth of the values: $`g(h(x(k))) < h(x(k + 1))`. -/
 theorem exists_seq_mem_lt (f : α → β) {s : Set α} (hs : s.Infinite) (b : β) :
     ∃ x : ℕ → α, (∀ k, x k ∈ s) ∧ b < h (x 0) ∧ ∀ k, f (x k) < h (x (k + 1)) := by
   choose g hgs hg using exists_mem_lt h hs

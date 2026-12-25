@@ -10,39 +10,46 @@ public import Mathlib.Probability.HasLaw
 public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic
 public import TauCeti.Probability.Distributions.Beta.Basic
 import TauCeti.Probability.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cumulative distribution function of a beta law
 
-This file computes `ProbabilityTheory.cdf (betaMeasure α β)` in closed form: for positive shape
-parameters it is the regularized incomplete beta function `TauCeti.regularizedIncompleteBeta`,
-`I_x(α, β)`.
+This file computes {forward_lean}`ProbabilityTheory.cdf (ProbabilityTheory.betaMeasure α β)` in
+closed form: for positive shape parameters it is the regularized incomplete beta function
+{name}`TauCeti.regularizedIncompleteBeta`, $`I_x(\alpha, \beta)`.
 
-The identity holds for every real `x`, with no constraint to the unit interval: outside `[0, 1]`
-both sides are constant, because `TauCeti.regularizedIncompleteBeta` clamps its argument there.
+The identity holds for every real $`x`, with no constraint to the unit interval: outside $`[0, 1]`
+both sides are constant, because {name}`TauCeti.regularizedIncompleteBeta` clamps its argument
+there.
 
-The proof splits `Set.Iic x` at the two ends of the support. Below the origin the density
-vanishes, so the cdf is `0`; on `[0, 1]` the cdf integral is exactly the normalized beta integral
-defining `I_x(α, β)`; and above `1` the extra piece contributes nothing, so the value is Euler's
-integral divided by itself, namely `1`.
+The proof splits $`(-\infty, x]` at the two ends of the support. Below the origin the density
+vanishes, so the cdf is $`0`; on $`[0, 1]` the cdf integral is exactly the normalized beta integral
+defining $`I_x(\alpha, \beta)`; and above $`1` the extra piece contributes nothing, so the value is
+Euler's integral divided by itself, namely $`1`.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_betaMeasure_eq` — the closed-form cdf `I_x(α, β)`;
-* `TauCeti.Probability.cdf_betaMeasure_one_right` — the power-function cdf `x ^ α` when `β = 1`;
-* `TauCeti.Probability.measureReal_Iic_betaMeasure` — the same in measure form;
-* `TauCeti.Probability.measureReal_Ioc_betaMeasure` — the mass of a bounded interval, as a
+* {forward}`TauCeti.Probability.cdf_betaMeasure_eq` — the closed-form cdf $`I_x(\alpha, \beta)`;
+* {forward}`TauCeti.Probability.cdf_betaMeasure_one_right` — the power-function cdf $`x^{\alpha}`
+  when $`\beta = 1`;
+* {forward}`TauCeti.Probability.measureReal_Iic_betaMeasure` — the same in measure form;
+* {forward}`TauCeti.Probability.measureReal_Ioc_betaMeasure` — the mass of a bounded interval, as a
   difference of two
-  values of `I_·(α, β)`;
-* `TauCeti.Probability.measureReal_Ioi_betaMeasure` — the upper tail `1 - I_x(α, β)`;
-* `TauCeti.Probability.continuous_cdf_betaMeasure` — the cdf is continuous, so a beta law has no
-  atoms;
-* `TauCeti.Probability.measureReal_le_of_hasLaw_betaMeasure` — the random-variable corollary.
+  values of $`I_{\cdot}(\alpha, \beta)`;
+* {forward}`TauCeti.Probability.measureReal_Ioi_betaMeasure` — the upper tail
+  $`1 - I_x(\alpha, \beta)`;
+* {forward}`TauCeti.Probability.continuous_cdf_betaMeasure` — the cdf is continuous, so a beta law
+  has no atoms;
+* {forward}`TauCeti.Probability.measureReal_le_of_hasLaw_betaMeasure` — the random-variable
+  corollary.
 
 ## References
 
-* Formal template: `TauCeti/Probability/Distributions/Gamma/Cdf.lean`.
-* *NIST Digital Library of Mathematical Functions*, [§8.17](https://dlmf.nist.gov/8.17).
+* Formal template: {module -checked}`TauCeti.Probability.Distributions.Gamma.Cdf`.
+* _NIST Digital Library of Mathematical Functions_, [§8.17](https://dlmf.nist.gov/8.17).
 -/
 
 public section
@@ -57,7 +64,7 @@ variable {α β x : ℝ}
 
 /-! ### The cdf as an integral of the density -/
 
-/-- The beta density is integrable: it is a nonnegative function whose Lebesgue integral is `1`. -/
+/-- The beta density is integrable: it is a nonnegative function whose Lebesgue integral is $`1`. -/
 private lemma integrable_betaPDFReal (hα : 0 < α) (hβ : 0 < β) :
     Integrable (betaPDFReal α β) := by
   refine ⟨(measurable_betaPDFReal α β).aestronglyMeasurable, ?_⟩
@@ -66,7 +73,9 @@ private lemma integrable_betaPDFReal (hα : 0 < α) (hβ : 0 < β) :
   exact ENNReal.one_lt_top
 
 /-- The cumulative distribution function of a beta law is the integral of its density over a lower
-half-line. This is the beta analogue of `ProbabilityTheory.cdf_gammaMeasure_eq_integral`. -/
+half-line. This is the beta analogue of
+{name (scope := "Mathlib.Probability.Distributions.Gamma")}`ProbabilityTheory.cdf_gammaMeasure_eq_integral`.
+-/
 private lemma cdf_betaMeasure_eq_integral (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
     cdf (betaMeasure α β) x = ∫ t in Iic x, betaPDFReal α β t := by
   have hp : IsProbabilityMeasure (betaMeasure α β) := isProbabilityMeasureBeta hα hβ
@@ -77,14 +86,14 @@ private lemma cdf_betaMeasure_eq_integral (hα : 0 < α) (hβ : 0 < β) (x : ℝ
 
 /-! ### The three ranges of the support -/
 
-/-- Below the origin the beta density integrates to `0`. -/
+/-- Below the origin the beta density integrates to $`0`. -/
 private lemma setIntegral_betaPDFReal_Iic_of_nonpos (α β : ℝ) (hx : x ≤ 0) :
     ∫ t in Iic x, betaPDFReal α β t = 0 := by
   exact setIntegral_eq_zero_of_forall_eq_zero fun t ht ↦ by
     rw [betaPDFReal, ite_eq_right fun ht' ↦ absurd ht'.1 (not_lt.mpr (ht.trans hx))]
 
-/-- On the support the beta density is the beta integrand divided by `Β(α, β)`, so on `[0, 1]` the
-cdf integral is the normalized integral defining `I_x(α, β)`. -/
+/-- On the support the beta density is the beta integrand divided by $`\mathrm{B}(\alpha, \beta)`,
+so on $`[0, 1]` the cdf integral is the normalized integral defining $`I_x(\alpha, \beta)`. -/
 private lemma setIntegral_betaPDFReal_Iic_of_mem_Icc (hα : 0 < α) (hβ : 0 < β) (hx₀ : 0 ≤ x)
     (hx₁ : x ≤ 1) :
     ∫ t in Iic x, betaPDFReal α β t =
@@ -105,7 +114,7 @@ private lemma setIntegral_betaPDFReal_Iic_of_mem_Icc (hα : 0 < α) (hβ : 0 < �
   ring
 
 /-- Above the support the beta density contributes nothing, so the cdf integral is Euler's beta
-integral divided by `Β(α, β)`, namely `1`. -/
+integral divided by $`\mathrm{B}(\alpha, \beta)`, namely $`1`. -/
 private lemma setIntegral_betaPDFReal_Iic_of_one_le (hα : 0 < α) (hβ : 0 < β) (hx : 1 ≤ x) :
     ∫ t in Iic x, betaPDFReal α β t = 1 := by
   have hint := integrable_betaPDFReal hα hβ
@@ -120,11 +129,11 @@ private lemma setIntegral_betaPDFReal_Iic_of_one_le (hα : 0 < α) (hβ : 0 < β
 
 /-! ### The closed form -/
 
-/-- The cumulative distribution function of the beta law with positive shape parameters `α` and
-`β` is the regularized incomplete beta function, `I_x(α, β)`.
+/-- The cumulative distribution function of the beta law with positive shape parameters {lean}`α`
+and {lean}`β` is the regularized incomplete beta function, $`I_x(\alpha, \beta)`.
 
-No constraint on `x` is needed: outside `[0, 1]` both sides are constant, which is exactly the
-clamping convention built into `TauCeti.regularizedIncompleteBeta`. -/
+No constraint on {lean}`x` is needed: outside $`[0, 1]` both sides are constant, which is exactly
+the clamping convention built into {name}`TauCeti.regularizedIncompleteBeta`. -/
 @[simp]
 theorem cdf_betaMeasure_eq (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
     cdf (betaMeasure α β) x = regularizedIncompleteBeta α β x := by
@@ -138,8 +147,8 @@ theorem cdf_betaMeasure_eq (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
   · rw [setIntegral_betaPDFReal_Iic_of_one_le hα hβ hx₁.le,
       regularizedIncompleteBeta_eq_one_of_one_le hα.le hβ hx₁.le]
 
-/-- With second shape parameter one the beta law is the power-function law: on `[0, 1]` its
-cumulative distribution function is `x ^ α`. -/
+/-- With second shape parameter one the beta law is the power-function law: on $`[0, 1]` its
+cumulative distribution function is $`x^{\alpha}`. -/
 theorem cdf_betaMeasure_one_right (hα : 0 < α) (hx : x ∈ Icc 0 1) :
     cdf (betaMeasure α 1) x = x ^ α := by
   rw [cdf_betaMeasure_eq hα one_pos, regularizedIncompleteBeta_one_right hα hx.1 hx.2]
@@ -154,7 +163,8 @@ theorem measureReal_Iic_betaMeasure (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
   rw [← cdf_eq_real]
   exact cdf_betaMeasure_eq hα hβ x
 
-/-- The mass a beta law assigns to a bounded interval is the increment of `I_·(α, β)`. -/
+/-- The mass a beta law assigns to a bounded interval is the increment of
+$`I_{\cdot}(\alpha, \beta)`. -/
 @[simp]
 theorem measureReal_Ioc_betaMeasure (hα : 0 < α) (hβ : 0 < β) {y : ℝ} (hyx : y ≤ x) :
     (betaMeasure α β).real (Ioc y x) =
@@ -162,16 +172,16 @@ theorem measureReal_Ioc_betaMeasure (hα : 0 < α) (hβ : 0 < β) {y : ℝ} (hyx
   have hp : IsProbabilityMeasure (betaMeasure α β) := isProbabilityMeasureBeta hα hβ
   rw [Measure.measureReal_Ioc_eq_cdf_sub _ hyx, cdf_betaMeasure_eq hα hβ, cdf_betaMeasure_eq hα hβ]
 
-/-- The upper tail of a beta law is `1 - I_x(α, β)`. -/
+/-- The upper tail of a beta law is $`1 - I_x(\alpha, \beta)`. -/
 @[simp]
 theorem measureReal_Ioi_betaMeasure (hα : 0 < α) (hβ : 0 < β) (x : ℝ) :
     (betaMeasure α β).real (Ioi x) = 1 - regularizedIncompleteBeta α β x := by
   have hp : IsProbabilityMeasure (betaMeasure α β) := isProbabilityMeasureBeta hα hβ
   rw [Measure.measureReal_Ioi_eq_one_sub_cdf, cdf_betaMeasure_eq hα hβ]
 
-/-- The cumulative distribution function of a beta law is continuous: `I_·(α, β)` is continuous
-even at the two endpoints of the support, where for `α < 1` or `β < 1` the beta integrand blows
-up. -/
+/-- The cumulative distribution function of a beta law is continuous: $`I_{\cdot}(\alpha, \beta)` is
+continuous even at the two endpoints of the support, where for $`\alpha < 1` or $`\beta < 1` the
+beta integrand blows up. -/
 theorem continuous_cdf_betaMeasure (hα : 0 < α) (hβ : 0 < β) :
     Continuous (cdf (betaMeasure α β)) := by
   have h : ⇑(cdf (betaMeasure α β)) = regularizedIncompleteBeta α β :=

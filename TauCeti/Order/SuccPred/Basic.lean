@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.SuccPred.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about successor orders
 
 In a successor order an element is strictly below its successor exactly when it is not maximal
-(`Order.lt_succ_iff_not_isMax`). This file records the consequence that an element below some
-other element is strictly below its successor (`TauCeti.Order.lt_succ_self_of_lt`). For instance,
-in a discretely ordered abelian group the least positive element `succ 0` is positive as soon as
-some element is.
+({name}`Order.lt_succ_iff_not_isMax`). This file records the consequence that an element below some
+other element is strictly below its successor ({forward}`TauCeti.Order.lt_succ_self_of_lt`). For
+instance, in a discretely ordered abelian group the least positive element $`\operatorname{succ}(0)`
+is positive as soon as some element is.
 -/
 
 public section

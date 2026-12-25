@@ -13,13 +13,15 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Brownian motion and its compensated square as martingales
 
-For a real pre-Brownian motion relative to a filtration, both `B` and `B² - t` are
-martingales on that filtration. The compensated square has every finite `Lᵖ` moment, even
+For a real pre-Brownian motion relative to a filtration, both $`B` and $`B^2 - t` are
+martingales on that filtration. The compensated square has every finite $`L^p` moment, even
 without a filtration. The conditional second moment of an increment is its elapsed time, and
-`E[B_t² | F_s] = B_s² + (t - s)` for `s ≤ t`.
+$`E[B_t^2 | F_s] = B_s^2 + (t - s)` for $`s \le t`.
 
 These identities are the elementary square decomposition behind Brownian quadratic variation.
 Only finite-dimensional Brownian laws, adaptation and independence from the filtration's past
@@ -28,7 +30,7 @@ particular, the results do not infer independence from Brownian marginal laws al
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §2.1.
 -/
 
@@ -41,12 +43,12 @@ namespace ProbabilityTheory.IsPreBrownianReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- Each Brownian marginal has every finite `Lᵖ` moment. -/
+/-- Each Brownian marginal has every finite $`L^p` moment. -/
 theorem memLp_eval (hB : IsPreBrownianReal B P) (t : ℝ≥0) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (B t) p P :=
   (hB.hasLaw_eval t).memLp (memLp_id_gaussianReal' p hp)
 
-/-- The compensated Brownian square has every finite `Lᵖ` moment. -/
+/-- The compensated Brownian square has every finite $`L^p` moment. -/
 theorem memLp_sq_sub_time (hB : IsPreBrownianReal B P) (t : ℝ≥0) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (fun ω => B t ω ^ 2 - (t : ℝ)) p P := by
   have := hB.isGaussianProcess.isProbabilityMeasure
@@ -109,7 +111,7 @@ theorem condExp_sq (hB : IsFilteredPreBrownianReal ℱ B P) (hst : s ≤ t) :
     hB.condExp_sub_sq hst] with ω h₁ h₂
   rw [h₁, h₂]
 
-/-- The compensated Brownian square `B_t² - t` is a martingale. -/
+/-- The compensated Brownian square $`B_t^2 - t` is a martingale. -/
 theorem martingale_sq_sub (hB : IsFilteredPreBrownianReal ℱ B P) :
     Martingale (fun t ω => B t ω ^ 2 - (t : ℝ)) ℱ P := by
   have := hB.isGaussianProcess.isProbabilityMeasure

@@ -10,12 +10,15 @@ public import TauCeti.Probability.Process.TimeAverage
 public import TauCeti.MeasureTheory.Measure.NNReal
 import TauCeti.Probability.Process.Progressive
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Progressive inputs for local Brownian integration
 
 A real progressive process with finite pathwise square energy on every finite horizon has
-one predictable representative in `TauCeti.LocallyBrownianIntegrable`. This is the input
+one predictable representative in {name}`TauCeti.LocallyBrownianIntegrable`. This is the input
 adapter needed to interpret progressive diffusion coefficients as stochastic integrands.
 The hypothesis uses the nonnegative lower integral, so divergent energy is not mistaken
 for the default zero value of a nonintegrable Bochner integral.
@@ -27,17 +30,17 @@ uses one sample-full event for all finite horizons. Neither sample moments nor c
 right continuity, or even s-finiteness of the sample measure is required.
 
 The selection reuses
-`MeasureTheory.IsStronglyProgressive.exists_isStronglyPredictable_ae_time`; this file supplies
+{name}`MeasureTheory.IsStronglyProgressive.exists_isStronglyPredictable_ae_time`; this file supplies
 the local square-energy domain, not a construction of the stochastic integral itself.
-Both the energy hypothesis and the product agreement use `TauCeti.Probability.timeMeasure` on
-each finite horizon, while the pathwise agreement uses `TauCeti.nnvolume`. Under s-finiteness
+Both the energy hypothesis and the product agreement use {name}`TauCeti.Probability.timeMeasure` on
+each finite horizon, while the pathwise agreement uses {name}`TauCeti.nnvolume`. Under s-finiteness
 of the sample measure,
-`MeasureTheory.IsStronglyProgressive.exists_locallyBrownianIntegrable_ae_prod` supplies one
+{forward}`MeasureTheory.IsStronglyProgressive.exists_locallyBrownianIntegrable_ae_prod` supplies one
 locally Brownian-integrable representative agreeing product-a.e. across all finite horizons.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D and §5.6.
 -/
 

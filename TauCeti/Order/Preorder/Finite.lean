@@ -8,20 +8,24 @@ module
 public import Mathlib.Data.Fintype.Card
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict rank of an element of a finite preorder
 
-The strict rank `strictRank x i = #{j | x j < x i}` of the entry `x i` of a finite tuple
-`x : ι → α` in a preorder counts the entries strictly below `x i` (`TauCeti.strictRank`). It
-strictly increases along `<` (`TauCeti.strictRank_lt_strictRank_of_lt`) and is smaller than the
-number of entries (`TauCeti.strictRank_lt_card`). Applied to `x = id` on a finite preorder `I`,
-every strictly increasing chain of `I` has fewer than `Fintype.card I` steps, and any map from a
-finite type into a preorder admits an injective ranking into `ℕ` strictly increasing along `<`
-(`TauCeti.exists_injective_nat_lt_of_apply_lt`).
+The strict rank $`\operatorname{strictRank}(x, i) = \#\{j \mid x(j) < x(i)\}` of the entry $`x(i)`
+of a finite tuple $`x : \iota \to \alpha` in a preorder counts the entries strictly below $`x(i)`
+({forward}`TauCeti.strictRank`). It strictly increases along $`<`
+({forward}`TauCeti.strictRank_lt_strictRank_of_lt`) and is smaller than the number of entries
+({forward}`TauCeti.strictRank_lt_card`). Applied to $`x = \operatorname{id}` on a finite preorder
+$`I`, every strictly increasing chain of $`I` has fewer than {name}`Fintype.card` of $`I` steps, and
+any map from a finite type into a preorder admits an injective ranking into $`\mathbb{N}` strictly
+increasing along $`<` ({forward}`TauCeti.exists_injective_nat_lt_of_apply_lt`).
 
-A nonzero function on a finite preorder has a maximal point of its support: an index `a` with
-`v a ≠ 0` past which `v` vanishes (`TauCeti.exists_ne_zero_forall_gt_eq_zero`).
+A nonzero function on a finite preorder has a maximal point of its support: an index $`a` with
+$`v a \ne 0` past which $`v` vanishes ({forward}`TauCeti.exists_ne_zero_forall_gt_eq_zero`).
 -/
 
 public section
@@ -34,15 +38,15 @@ section strictRank
 
 variable {ι α : Type*} [Fintype ι] [Preorder α] [DecidableLT α]
 
-/-- The **strict rank** of the entry `x i` of a finite tuple: the number `#{j | x j < x i}` of
-entries strictly below `x i`. For entries in a linear order, tied entries all get the least of
-their zero-based positions in the sorted tuple. -/
+/-- The *strict rank* of the entry {lean}`x i` of a finite tuple: the number
+{lean}`#{j | x j < x i}` of entries strictly below {lean}`x i`. For entries in a linear order, tied
+entries all get the least of their zero-based positions in the sorted tuple. -/
 def strictRank (x : ι → α) (i : ι) : ℕ :=
   #{j | x j < x i}
 
 theorem strictRank_def (x : ι → α) (i : ι) : strictRank x i = #{j | x j < x i} := (rfl)
 
-/-- Every strict rank is less than the number of entries, since `x i` is not below itself. -/
+/-- Every strict rank is less than the number of entries, since {lean}`x i` is not below itself. -/
 @[simp]
 theorem strictRank_lt_card (x : ι → α) (i : ι) : strictRank x i < Fintype.card ι :=
   card_lt_univ_of_notMem (x := i) (by simp)
@@ -60,9 +64,9 @@ theorem strictRank_lt_strictRank_of_lt {x : ι → α} {i j : ι} (h : x i < x j
 
 end strictRank
 
-/-- A finite type with a map `f` into a preorder admits an injective ranking into `ℕ` that
-strictly increases along `f i < f j`: order by the strict rank `strictRank f i`, breaking ties
-via `Fintype.equivFin`. -/
+/-- A finite type with a map {lean}`f` into a preorder admits an injective ranking into
+$`\mathbb{N}` that strictly increases along $`f(i) < f(j)`: order by the strict rank
+{name}`strictRank` of $`f` at $`i`, breaking ties via {name}`Fintype.equivFin`. -/
 theorem exists_injective_nat_lt_of_apply_lt {ι α : Type*} [Finite ι] [Preorder α] (f : ι → α) :
     ∃ g : ι → ℕ, Function.Injective g ∧ ∀ i j, f i < f j → g i < g j := by
   classical
@@ -79,8 +83,8 @@ theorem exists_injective_nat_lt_of_apply_lt {ι α : Type*} [Finite ι] [Preorde
   simp only [g, r, finProdFinEquiv_apply_val]
   omega
 
-/-- A nonzero function on a finite preorder has a maximal point of its support: some `a` with
-`v a ≠ 0` and `v b = 0` for every `b > a`. -/
+/-- A nonzero function on a finite preorder has a maximal point of its support: some $`a` with
+$`v a \ne 0` and $`v(b) = 0` for every $`b > a`. -/
 theorem exists_ne_zero_forall_gt_eq_zero {ι S : Type*} [Preorder ι] [Finite ι] [Zero S]
     (v : ι → S) (hv : v ≠ 0) : ∃ a, v a ≠ 0 ∧ ∀ b, a < b → v b = 0 := by
   have hs : {a | v a ≠ 0}.Nonempty := by

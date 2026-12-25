@@ -11,30 +11,33 @@ import TauCeti.Probability.BrownianMotion.Integral.ByParts
 import TauCeti.Probability.BrownianMotion.Version
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wiener integrals along a deterministic time change
 
-Let `B` be a pre-Brownian motion, `k : ℝ≥0 → ℝ` a deterministic integrand and
-`a : ℝ≥0 → ℝ≥0` a time change with `∫₀^{a t} k² = t` for every `t`. Then the Wiener integrals
-`M_t = ∫₀^{a t} k dB` form a pre-Brownian motion
-(`ProbabilityTheory.IsPreBrownianReal.isPreBrownianReal_of_ae_eq_wienerIntegral`). They are
-jointly Gaussian and centered, and their covariance is `∫₀^{min (a s) (a t)} k² = min s t`
-because `c ↦ ∫₀^c k²` is monotone. No monotonicity of `a` is assumed: it follows from the
-normalization on the times where `k` does not vanish.
+Let $`B` be a pre-Brownian motion, $`k : \mathbb{R}\ge0 \to \mathbb{R}` a deterministic integrand
+and $`a : \mathbb{R}\ge0 \to \mathbb{R}\ge0` a time change with $`\int_0^{a(t)} k^2 = t` for every
+$`t`. Then the Wiener integrals $`M_t = \int_0^{a(t)} k \, dB` form a pre-Brownian motion
+({forward}`ProbabilityTheory.IsPreBrownianReal.isPreBrownianReal_of_ae_eq_wienerIntegral`). They are
+jointly Gaussian and centered, and their covariance is $`\int_0^{\min(a(s), a(t))} k^2 = \min(s, t)`
+because $`c \mapsto \int_0^c k^2` is monotone. No monotonicity of $`a` is assumed: it follows from
+the normalization on the times where $`k` does not vanish.
 
-This is the deterministic case of the Dambis–Dubins–Schwarz time change. Combined with
-integration by parts for Wiener integrals, it identifies explicit pathwise transforms of a
-Brownian motion `b` as Brownian motions: if `h` is continuous on `[0, ∞)`, differentiable on
-`(0, ∞)` and normalized by `∫₀^{a t} h² = t`, then a process with continuous paths equal at each
-time almost surely to `h (a t) b_{a t} - ∫₀^{a t} h' u b_u du` is a Brownian motion
-(`ProbabilityTheory.IsBrownianReal.isBrownianReal_of_ae_eq_mul_sub_integral`). Examples are the
-Ornstein–Uhlenbeck time changes `t ↦ ∫₀^{e^t - 1} (1 + r)^{-1/2} db_r` and
-`s ↦ ∫₀^{log (1 + s)} e^{u/2} db_u`.
+This is the deterministic case of the Dambis–Dubins–Schwarz time change. Combined with integration
+by parts for Wiener integrals, it identifies explicit pathwise transforms of a Brownian motion $`b`
+as Brownian motions: if $`h` is continuous on $`[0, \infty)`, differentiable on $`(0, \infty)` and
+normalized by $`\int_0^{a(t)} h^2 = t`, then a process with continuous paths equal at each time
+almost surely to $`h(a(t)) \, b_{a(t)} - \int_0^{a(t)} h'(u) \, b_u \, du` is a Brownian motion
+({forward}`ProbabilityTheory.IsBrownianReal.isBrownianReal_of_ae_eq_mul_sub_integral`). Examples are
+the Ornstein–Uhlenbeck time changes $`t \mapsto \int_0^{e^t - 1} (1 + r)^{-1/2} \, db_r` and
+$`s \mapsto \int_0^{\log(1 + s)} e^{u/2} \, db_u`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 and §3.4.A.
 -/
 
@@ -51,10 +54,10 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- **Wiener integrals along a time change form a pre-Brownian motion.** Let `f t` be an `L²`
-class on the horizon `a t` represented by a fixed integrand `k`, normalized by
-`∫₀^{a t} k² = t`. A process `X` with `X t = ∫₀^{a t} k dB` almost surely at each time is a
-pre-Brownian motion. -/
+/-- *Wiener integrals along a time change form a pre-Brownian motion.* Let $`f(t)` be an $`L^2`
+class on the horizon $`a(t)` represented by a fixed integrand {lean}`k`, normalized by
+$`\int_0^{a(t)} k^2 = t`. A process {lean}`X` with $`X_t = \int_0^{a(t)} k \, dB` almost surely at
+each time is a pre-Brownian motion. -/
 theorem isPreBrownianReal_of_ae_eq_wienerIntegral (hB : IsPreBrownianReal B P)
     {a : ℝ≥0 → ℝ≥0} {k : ℝ≥0 → ℝ} {f : ∀ t, Lp ℝ 2 (timeMeasure (a t))}
     (hf : ∀ t, f t =ᵐ[timeMeasure (a t)] k) (hk : ∀ t, ∫ s, k s ^ 2 ∂timeMeasure (a t) = t)
@@ -97,11 +100,12 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {b : ℝ≥0 → Ω → ℝ}
 
-/-- **Brownian motion from a pathwise integration by parts formula.** Let `h` be continuous on
-`[0, ∞)` and differentiable on `(0, ∞)` with derivative `h'`, interval integrable up to each
-`a t`, and normalized by `∫₀^{a t} h² = t`. A process with almost surely continuous paths that
-equals `h (a t) b_{a t} - ∫₀^{a t} h' u b_u du` almost surely at each time `t` is a Brownian
-motion: it is the Wiener integral `∫₀^{a t} h db` along the time change `a`. -/
+/-- *Brownian motion from a pathwise integration by parts formula.* Let {lean}`h` be continuous on
+$`[0, \infty)` and differentiable on $`(0, \infty)` with derivative {lean}`h'`, interval integrable
+up to each $`a(t)`, and normalized by $`\int_0^{a(t)} h^2 = t`. A process with almost surely
+continuous paths that equals $`h(a(t)) \, b_{a(t)} - \int_0^{a(t)} h'(u) \, b_u \, du` almost surely
+at each time $`t` is a Brownian motion: it is the Wiener integral $`\int_0^{a(t)} h \, db` along the
+time change {lean}`a`. -/
 theorem isBrownianReal_of_ae_eq_mul_sub_integral (hb : IsBrownianReal b P) {a : ℝ≥0 → ℝ≥0}
     {h h' : ℝ → ℝ} (hh : ContinuousOn h (Ici 0)) (hderiv : ∀ x, 0 < x → HasDerivAt h (h' x) x)
     (hint : ∀ t, IntervalIntegrable h' volume 0 (a t))

@@ -11,23 +11,27 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.MeasureTheory.Integral.OddSymmetric
 import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Weighted moments of centered symmetric Beta laws
 
-For positive shape `a`, centering a `Beta(a, a)` variable by `x ↦ -1 + 2 * x` gives a symmetric
-variable `Z` in `(-1, 1)`. Its square has law `Beta(1 / 2, a)`, so the mixed absolute-power moment
-`E[|Z| ^ q * (1 - Z ^ 2) ^ r]` is a beta quotient, finite exactly when `-1 < q` and
-`0 < a + r`. Signed natural powers have the same value at even orders and vanish at odd
-orders. The endpoint thresholds include divergence at equality.
+For positive shape $`a`, centering a $`\operatorname{Beta}(a, a)` variable by
+$`x \mapsto -1 + 2 \cdot x` gives a symmetric variable $`Z` in $`(-1, 1)`. Its square has law
+$`\operatorname{Beta}(1 / 2, a)`, so the mixed absolute-power moment $`E[|Z|^q \cdot (1 - Z^2)^r]`
+is a beta quotient, finite exactly when $`-1 < q` and $`0 < a + r`. Signed natural powers have the
+same value at even orders and vanish at odd orders. The endpoint thresholds include divergence at
+equality.
 
 The finite-product results evaluate the factors arising when polynomials in correlation
 matrix entries are expanded in independent partial correlations. They allow arbitrary real
-weights on the residual factors `1 - Z ^ 2`, including the half-integer powers in Cholesky
+weights on the residual factors $`1 - Z^2`, including the half-integer powers in Cholesky
 coordinates and the negative powers needed for determinant moments. Empty products are
 included.
 
-The proofs reuse `betaMeasure_map_centered_sq` and the mixed real-power moments of the
-ordinary Beta law.
+The proofs reuse
+{name (full := TauCeti.Probability.betaMeasure_map_centered_sq)}`betaMeasure_map_centered_sq` and
+the mixed real-power moments of the ordinary Beta law.
 
 ## References
 
@@ -46,11 +50,11 @@ namespace TauCeti.Probability
 variable {a q r : ℝ}
 
 variable (a) in
-/-- A centered symmetric Beta variable of shape `a` has density
-`ENNReal.ofReal ((1 - z ^ 2) ^ (a - 1) / B(1 / 2, a))` on `(-1, 1)`, that is, the positive part of
-the real expression `(1 - z ^ 2) ^ (a - 1) / B(1 / 2, a)`. For `0 < a` that expression is
-nonnegative and is the probability density; for a negative shape it can be negative (for
-instance `B(1 / 2, a) < 0` at `a = -1 / 4`), and only its positive part enters. -/
+/-- A centered symmetric Beta variable of shape {lean}`a` has density {name}`ENNReal.ofReal` of
+$`(1 - z^2)^{a - 1} / B(1 / 2, a)` on $`(-1, 1)`, that is, the positive part of the real expression
+$`(1 - z^2)^{a - 1} / B(1 / 2, a)`. For $`0 < a` that expression is nonnegative and is the
+probability density; for a negative shape it can be negative (for instance $`B(1 / 2, a) < 0` at
+$`a = -1 / 4`), and only its positive part enters. -/
 theorem betaMeasure_map_centered_eq_withDensity :
     (betaMeasure a a).map (fun x ↦ -1 + 2 * x) =
       volume.withDensity ((Set.Ioo (-1) 1).indicator fun z ↦

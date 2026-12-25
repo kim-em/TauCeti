@@ -11,6 +11,8 @@ import TauCeti.Probability.Exchangeability.ConditionallyIID.Implications
 import TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 
+set_option doc.verso true
+
 /-!
 # Recovering a directing measure from an infinite subsequence
 
@@ -25,7 +27,7 @@ without a standard Borel assumption on the sample space.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, §1.1.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, §1.1.
 -/
 
 public section

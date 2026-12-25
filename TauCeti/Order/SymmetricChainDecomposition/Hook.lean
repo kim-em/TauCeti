@@ -9,47 +9,55 @@ public import TauCeti.Order.SymmetricChainDecomposition.Basic
 public import TauCeti.Order.Grade
 
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hook decomposition of a graded order times a chain
 
-Let `P` be a symmetric chain decomposition of total rank `R` of a finite `ℕ`-graded order `α`, and
-let `k : ℕ`. Each part of `P` is a saturated chain `c₀ ⋖ c₁ ⋖ ⋯ ⋖ c_m`, and the grid
-`{c₀, …, c_m} × {0, …, k}` inside `α × Fin (k + 1)` is cut into the *hooks*
-`H_j = {(c₀, j), (c₁, j), …, (c_{m-j}, j), (c_{m-j}, j + 1), …, (c_{m-j}, k)}` for
-`0 ≤ j ≤ min m k`: the hook `H_j` first runs along the chain at height `j`, then up the second
-factor. The hooks are saturated chains, and since the chain is symmetric about `R` in `α`, each
-hook is symmetric about `R + k` in `α × Fin (k + 1)`, graded by the sum of the grades.
+Let $`P` be a symmetric chain decomposition of total rank $`R` of a finite $`\mathbb{N}`-graded
+order $`\alpha`, and let $`k : \mathbb{N}`. Each part of $`P` is a saturated chain
+$`c_0 \lessdot c_1 \lessdot \cdots \lessdot c_m`, and the grid
+$`\{c_0, \ldots, c_m\} \times \{0, \ldots, k\}` inside {forward_lean}`α × Fin (k + 1)` is cut into
+the _hooks_
+$`H_j = \{(c_0, j), (c_1, j), \ldots, (c_{m-j}, j), (c_{m-j}, j + 1), \ldots, (c_{m-j}, k)\}` for
+$`0 \le j \le \min m k`: the hook $`H_j` first runs along the chain at height $`j`, then up the
+second factor. The hooks are saturated chains, and since the chain is symmetric about $`R` in
+$`\alpha`, each hook is symmetric about $`R + k` in {forward_lean}`α × Fin (k + 1)`, graded by the
+sum of the grades.
 
-The hook through `(c_p, a)` is `H_j` for `j = min a (m - p)`: the point lies on the horizontal arm
-of `H_a` when `a ≤ m - p`, and on the vertical arm of `H_{m-p}` otherwise. Since `m - p` is the
-largest grade in the part of `c_p` minus the grade of `c_p`, the hooks are the classes of the
-points with the same part and the same such index, which is how `Finpartition.hookDecomposition`
-is defined.
+The hook through $`(c_p, a)` is $`H_j` for $`j = \min(a, m - p)`: the point lies on the horizontal
+arm of $`H_a` when $`a \le m - p`, and on the vertical arm of $`H_{m-p}` otherwise. Since $`m - p`
+is the largest grade in the part of $`c_p` minus the grade of $`c_p`, the hooks are the classes of
+the points with the same part and the same such index, which is how
+{forward}`Finpartition.hookDecomposition` is defined.
 
 Applied coordinate by coordinate, this is the inductive step of the de Bruijn–Tengbergen–Kruyswijk
 decomposition of a finite product of chains.
 
 ## Main definitions
 
-* `Finpartition.hookIndex`: the index `j` of the hook through a point of `α × Fin (k + 1)`.
-* `Finpartition.hookDecomposition`: the partition of `α × Fin (k + 1)` into hooks.
+* {forward}`Finpartition.hookIndex`: the index $`j` of the hook through a point of
+  {forward_lean}`α × Fin (k + 1)`.
+* {forward}`Finpartition.hookDecomposition`: the partition of {forward_lean}`α × Fin (k + 1)` into
+  hooks.
 
 ## Main results
 
-* `Finpartition.mem_part_hookDecomposition`: two points lie in a common hook exactly when their
-  first coordinates lie in a common part and their hook indices agree.
-* `Finpartition.mem_part_hookDecomposition_of_image_grade`: membership in a hook in terms of
-  the grade interval of its original part.
-* `Finpartition.image_grade_part_hookDecomposition`: the grade interval of each hook.
-* `Finpartition.IsSymmetricChainDecomposition.hookDecomposition`: the hooks form a symmetric
-  chain decomposition of `α × Fin (k + 1)` of total rank `R + k`.
+* {forward}`Finpartition.mem_part_hookDecomposition`: two points lie in a common hook exactly when
+  their first coordinates lie in a common part and their hook indices agree.
+* {forward}`Finpartition.mem_part_hookDecomposition_of_image_grade`: membership in a hook in terms
+  of the grade interval of its original part.
+* {forward}`Finpartition.image_grade_part_hookDecomposition`: the grade interval of each hook.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.hookDecomposition`: the hooks form a
+  symmetric chain decomposition of {forward_lean}`α × Fin (k + 1)` of total rank $`R + k`.
 
 ## References
 
 * N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, *On the set of divisors of a
   number*, Nieuw Arch. Wiskunde (2) 23 (1951), 191–193.
-* I. Anderson, *Combinatorics of Finite Sets*, Oxford University Press, 1987, Chapter 3.
+* I. Anderson, _Combinatorics of Finite Sets_, Oxford University Press, 1987, Chapter 3.
 -/
 
 public section
@@ -61,29 +69,29 @@ namespace Finpartition
 variable {α : Type*} [PartialOrder α] [GradeOrder ℕ α] [Fintype α] [DecidableEq α]
   (P : Finpartition (univ : Finset α)) {k : ℕ}
 
-/-- The index of the hook through `(x, a)`: the minimum of `a` and of the number of steps from `x`
-up to the largest grade in the part of `P` containing `x`. -/
+/-- The index of the hook through $`(x, a)`: the minimum of $`a` and of the number of steps from
+$`x` up to the largest grade in the part of {lean}`P` containing $`x`. -/
 def hookIndex (p : α × Fin (k + 1)) : ℕ :=
   min (p.2 : ℕ) ((P.part p.1).sup (grade ℕ) - grade ℕ p.1)
 
-/-- The hook index of `(x, a)` is `min a (h - grade ℕ x)`, where `h` is the largest grade in the
-part of `P` containing `x`. -/
+/-- The hook index of $`(x, a)` is $`\min(a, h - \operatorname{grade}(\mathbb{N}, x))`, where $`h`
+is the largest grade in the part of {lean}`P` containing {lean}`x`. -/
 theorem hookIndex_apply (x : α) (a : Fin (k + 1)) :
     P.hookIndex (x, a) = min (a : ℕ) ((P.part x).sup (grade ℕ) - grade ℕ x) :=
   (rfl)
 
 variable (k) in
-/-- The *hook decomposition* of `α × Fin (k + 1)` determined by a partition `P` of `α`: two points
-lie in a common part when their first coordinates lie in a common part of `P` and their hook
-indices agree. When `P` is a symmetric chain decomposition, its parts are the hooks
-`{(c₀, j), …, (c_{m-j}, j), (c_{m-j}, j + 1), …, (c_{m-j}, k)}` of the parts `c₀ ⋖ ⋯ ⋖ c_m`
-of `P`. -/
+/-- The _hook decomposition_ of {lean}`α × Fin (k + 1)` determined by a partition {lean}`P` of
+{lean}`α`: two points lie in a common part when their first coordinates lie in a common part of
+{lean}`P` and their hook indices agree. When {lean}`P` is a symmetric chain decomposition, its parts
+are the hooks $`\{(c_0, j), \ldots, (c_{m-j}, j), (c_{m-j}, j + 1), \ldots, (c_{m-j}, k)\}` of the
+parts $`c_0 \lessdot \cdots \lessdot c_m` of {lean}`P`. -/
 def hookDecomposition : Finpartition (univ : Finset (α × Fin (k + 1))) :=
   (⊥ : Finpartition (univ.image fun p : α × Fin (k + 1) ↦ (P.part p.1, P.hookIndex p))).comap
     fun p ↦ (P.part p.1, P.hookIndex p)
 
 /-- Two points lie in a common part of the hook decomposition exactly when their first
-coordinates lie in a common part of `P` and their hook indices agree. -/
+coordinates lie in a common part of {lean}`P` and their hook indices agree. -/
 @[simp] theorem mem_part_hookDecomposition {p q : α × Fin (k + 1)} :
     q ∈ (P.hookDecomposition k).part p ↔
       P.part q.1 = P.part p.1 ∧ P.hookIndex q = P.hookIndex p := by
@@ -92,8 +100,8 @@ coordinates lie in a common part of `P` and their hook indices agree. -/
 
 variable {P} {R : ℕ} {x : α} {r : ℕ}
 
-/-- If the grades of the part of `x` fill the interval `[r, R - r]`, then the largest of them is
-`R - r`. -/
+/-- If the grades of the part of {lean}`x` fill the interval $`[r, R - r]`, then the largest of them
+is $`R - r`. -/
 private theorem sup_grade_part_eq (hr : (P.part x).image (grade ℕ) = Icc r (R - r)) :
     (P.part x).sup (grade ℕ) = R - r := by
   obtain ⟨hsurj, hgrade⟩ := image_eq_iff_surjOn_mapsTo.1 hr
@@ -102,9 +110,10 @@ private theorem sup_grade_part_eq (hr : (P.part x).image (grade ℕ) = Icc r (R 
   obtain ⟨y, hy, hyR⟩ := hsurj (right_mem_Icc.2 (by omega))
   exact hyR ▸ le_sup hy
 
-/-- If the grades of the part of `x` fill the interval `[r, R - r]`, then the hook through
-`(x, a)` consists of the points `(y, b)` with `y` in the part of `x` and
-`min b (R - r - grade ℕ y) = min a (R - r - grade ℕ x)`. -/
+/-- If the grades of the part of {lean}`x` fill the interval $`[r, R - r]`, then the hook through
+$`(x, a)` consists of the points $`(y, b)` with $`y` in the part of {lean}`x` and
+$`\min(b, R - r - \operatorname{grade}(\mathbb{N}, y)) = \min(a, R - r - \operatorname{grade}(\mathbb{N}, x))`.
+-/
 theorem mem_part_hookDecomposition_of_image_grade
     (hr : (P.part x).image (grade ℕ) = Icc r (R - r)) (a : Fin (k + 1))
     (q : α × Fin (k + 1)) : q ∈ (P.hookDecomposition k).part (x, a) ↔
@@ -114,8 +123,8 @@ theorem mem_part_hookDecomposition_of_image_grade
   refine and_congr_right fun hq ↦ ?_
   rw [P.part_eq_of_mem hc hq, sup_grade_part_eq hr]
 
-/-- If the part of `x` is a chain whose grades fill the interval `[r, R - r]`, then the hook
-through `(x, a)` is a chain. -/
+/-- If the part of {lean}`x` is a chain whose grades fill the interval $`[r, R - r]`, then the hook
+through $`(x, a)` is a chain. -/
 private theorem isChain_part_hookDecomposition (hch : IsChain (· ≤ ·) (P.part x : Set α))
     (hr : (P.part x).image (grade ℕ) = Icc r (R - r)) (a : Fin (k + 1)) :
     IsChain (· ≤ ·) ((P.hookDecomposition k).part (x, a) : Set (α × Fin (k + 1))) := by
@@ -138,8 +147,8 @@ private theorem isChain_part_hookDecomposition (hch : IsChain (· ≤ ·) (P.par
   · exact Or.inl (key q₁ h₁ q₂ h₂ h)
   · exact Or.inr (key q₂ h₂ q₁ h₁ h)
 
-/-- If the grades of the part of `x` fill the interval `[r, R - r]`, then the grades of the hook
-`H_j` through `(x, a)` fill the interval `[r + j, R + k - (r + j)]`. -/
+/-- If the grades of the part of {lean}`x` fill the interval $`[r, R - r]`, then the grades of the
+hook $`H_j` through $`(x, a)` fill the interval $`[r + j, R + k - (r + j)]`. -/
 theorem image_grade_part_hookDecomposition
     (hr : (P.part x).image (grade ℕ) = Icc r (R - r)) (a : Fin (k + 1)) :
     ((P.hookDecomposition k).part (x, a)).image (grade ℕ) =
@@ -174,9 +183,9 @@ theorem image_grade_part_hookDecomposition
       simp only [Prod.grade_eq_add, Fin.grade_eq_val]
       omega
 
-/-- **The hook decomposition.** If `P` is a symmetric chain decomposition of `α` of total rank
-`R`, then the hooks form a symmetric chain decomposition of `α × Fin (k + 1)` of total rank
-`R + k`. -/
+/-- *The hook decomposition.* If {lean}`P` is a symmetric chain decomposition of {lean}`α` of total
+rank {lean}`R`, then the hooks form a symmetric chain decomposition of {lean}`α × Fin (k + 1)` of
+total rank $`R + k`. -/
 theorem IsSymmetricChainDecomposition.hookDecomposition (hP : P.IsSymmetricChainDecomposition R)
     (k : ℕ) : (P.hookDecomposition k).IsSymmetricChainDecomposition (R + k) := by
   rw [isSymmetricChainDecomposition_iff]
@@ -187,7 +196,7 @@ theorem IsSymmetricChainDecomposition.hookDecomposition (hP : P.IsSymmetricChain
     isSymmetricChainDecomposition_iff.1 hP _ (P.part_mem.2 (mem_univ x))
   exact ⟨isChain_part_hookDecomposition hch hr a, _, image_grade_part_hookDecomposition hr a⟩
 
-/-- The hook through a point has `k` more elements than its original part, less two for each
+/-- The hook through a point has {lean}`k` more elements than its original part, less two for each
 step of its hook index. -/
 theorem IsSymmetricChainDecomposition.card_part_hookDecomposition
     (hP : P.IsSymmetricChainDecomposition R) (a : Fin (k + 1)) :

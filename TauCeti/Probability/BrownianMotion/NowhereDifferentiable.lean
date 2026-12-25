@@ -13,6 +13,9 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import TauCeti.Analysis.Calculus.Deriv.Abs
 import TauCeti.Probability.Distributions.Gaussian.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nowhere differentiability and local oscillation of Brownian motion
@@ -20,60 +23,64 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 This file establishes the pathwise local oscillation, nowhere monotonicity, and simultaneous
 nowhere differentiability of one-dimensional Brownian motion:
 
-* As `t → +∞`, sample paths of a pre-Brownian motion almost surely oscillate above every level and
-  below every level infinitely often.
-* At each fixed time `t₀ : ℝ≥0`, the right-hand difference quotients `(B s - B t₀) / (s - t₀)` are
-  almost surely unbounded both above and below as `s → t₀⁺` (infinite signed right Dini
-  oscillation).
+* As $`t \to +\infty`, sample paths of a pre-Brownian motion almost surely oscillate above every
+  level and below every level infinitely often.
+* At each fixed time $`t_0 : \mathbb{R}\ge0`, the right-hand difference quotients
+  $`(B s - B t_0) / (s - t_0)` are almost surely unbounded both above and below as $`s \to t_0^+`
+  (infinite signed right Dini oscillation).
 * On one common full-measure event, sample paths are neither monotone nor antitone on any
-  nontrivial open interval `(a, b)` (nor on `[a, b]`) with `a < b`.
-* On one common full-measure event, the extension `s ↦ B s.toNNReal ω` fails the right-sided
-  pointwise Lipschitz bound `(fun s ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[>] t] (· - t)` at every
-  `t ≥ 0` and fails the left-sided pointwise Lipschitz bound
-  `(fun s ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[<] t] (· - t)` at every `t > 0`; in particular it
-  has no right or two-sided derivative on `[0, ∞)`, no left derivative on `(0, ∞)`, and its even
-  reflection `s ↦ B |s|.toNNReal ω` is differentiable at no real number `t : ℝ`. (On `(-∞, 0]`,
-  `Real.toNNReal` clamps negative arguments to `0`, so `s ↦ B s.toNNReal ω` is constant equal to
-  `B 0 ω`.)
+  nontrivial open interval $`(a, b)` (nor on $`[a, b]`) with $`a < b`.
+* On one common full-measure event, the extension $`s \mapsto B(\operatorname{toNNReal}(s), \omega)`
+  fails the right-sided pointwise Lipschitz bound
+  $`B(\operatorname{toNNReal}(s), \omega) - B(\operatorname{toNNReal}(t), \omega) = O(s - t)` as
+  $`s \to t^+` at every $`t \ge 0` and fails the left-sided pointwise Lipschitz bound
+  $`B(\operatorname{toNNReal}(s), \omega) - B(\operatorname{toNNReal}(t), \omega) = O(s - t)` as
+  $`s \to t^-` at every $`t > 0`; in particular it has no right or two-sided derivative on
+  $`[0, \infty)`, no left derivative on $`(0, \infty)`, and its even reflection
+  $`s \mapsto B(\operatorname{toNNReal}(|s|), \omega)` is differentiable at no real number
+  $`t : \mathbb{R}`. (On $`(-\infty, 0]`, {name}`Real.toNNReal` clamps negative arguments to $`0`,
+  so $`s \mapsto B(\operatorname{toNNReal}(s), \omega)` is constant equal to $`B 0 \omega`.)
 
 All oscillation and nondifferentiability theorems require only the finite-dimensional Gaussian laws
-(`IsPreBrownianReal`), with neither path continuity nor a filtration hypothesis, and are inherited
-directly by `IsBrownianReal` via structure extension.
+({name}`ProbabilityTheory.IsPreBrownianReal`), with neither path continuity nor a filtration
+hypothesis, and are inherited directly by {name}`ProbabilityTheory.IsBrownianReal` via structure
+extension.
 
 ## Main statements
 
-* `ProbabilityTheory.IsPreBrownianReal.ae_frequently_gt_atTop` and
-  `ProbabilityTheory.IsPreBrownianReal.ae_frequently_lt_atTop` — almost-sure two-sided unbounded
-  oscillation as `t → +∞`.
-* `ProbabilityTheory.IsPreBrownianReal.ae_frequently_mul_sub_lt_sub_nhdsGT` and
-  `ProbabilityTheory.IsPreBrownianReal.ae_frequently_sub_lt_mul_sub_nhdsGT` — infinite upper and
-  lower right Dini oscillation at a fixed time `t₀`.
-* `ProbabilityTheory.IsPreBrownianReal.ae_not_monotoneOn_Ioo`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_antitoneOn_Ioo`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_monotoneOn_Icc`, and
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_antitoneOn_Icc` — simultaneous nowhere monotonicity
-  and nowhere antitonicity on `(a, b)` and `[a, b]`.
-* `ProbabilityTheory.IsPreBrownianReal.measure_exists_forall_abs_sub_le_le` and
-  `ProbabilityTheory.IsPreBrownianReal.ae_eventually_forall_exists_lt_abs_sub` — quantitative
-  geometric small-ball decay and almost-sure dyadic rough-path oscillation on triples of
-  consecutive increments.
-* `ProbabilityTheory.IsPreBrownianReal.ae_not_isBigO_sub_nhdsGT`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_isBigO_sub_nhdsLT`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableWithinAt_Ici`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableWithinAt_Iic`,
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableAt`, and
-  `ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableAt_comp_abs` — simultaneous failure of
-  one-sided Lipschitz bounds and one- and two-sided differentiability on `[0, ∞)` and on `ℝ`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.ae_frequently_gt_atTop` and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_frequently_lt_atTop` — almost-sure two-sided
+  unbounded oscillation as $`t \to +\infty`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.ae_frequently_mul_sub_lt_sub_nhdsGT` and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_frequently_sub_lt_mul_sub_nhdsGT` — infinite
+  upper and lower right Dini oscillation at a fixed time $`t_0`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_monotoneOn_Ioo`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_antitoneOn_Ioo`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_monotoneOn_Icc`, and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_antitoneOn_Icc` — simultaneous nowhere
+  monotonicity and nowhere antitonicity on $`(a, b)` and $`[a, b]`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.measure_exists_forall_abs_sub_le_le` and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_eventually_forall_exists_lt_abs_sub` —
+  quantitative geometric small-ball decay and almost-sure dyadic rough-path oscillation on triples
+  of consecutive increments.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_isBigO_sub_nhdsGT`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_isBigO_sub_nhdsLT`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableWithinAt_Ici`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableWithinAt_Iic`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableAt`, and
+  {forward}`ProbabilityTheory.IsPreBrownianReal.ae_not_differentiableAt_comp_abs` — simultaneous
+  failure of one-sided Lipschitz bounds and one- and two-sided differentiability on $`[0, \infty)`
+  and on $`\mathbb{R}`.
 
 ## References
 
-* R. E. A. C. Paley, N. Wiener, A. Zygmund, *Notes on random functions*, Math. Z. **37** (1933),
+* R. E. A. C. Paley, N. Wiener, A. Zygmund, _Notes on random functions_, Math. Z. *37* (1933),
   647–668.
-* A. Dvoretzky, P. Erdős, S. Kakutani, *Nonincrease everywhere of the Brownian motion process*,
+* A. Dvoretzky, P. Erdős, S. Kakutani, _Nonincrease everywhere of the Brownian motion process_,
   Proc. Fourth Berkeley Symp. Math. Statist. Probab., Vol. II (1961), 103–116.
-* P. Mörters, Y. Peres, *Brownian Motion*, Cambridge University Press, 2010, Theorem 1.27,
+* P. Mörters, Y. Peres, _Brownian Motion_, Cambridge University Press, 2010, Theorem 1.27,
   Remark 1.28, and Theorem 1.30 (pp. 20–22).
-* S. P. Lalley, *Brownian Motion*, University of Chicago lecture notes, Proposition 9 (p. 25).
+* S. P. Lalley, _Brownian Motion_, University of Chicago lecture notes, Proposition 9 (p. 25).
 -/
 
 public section
@@ -202,8 +209,9 @@ private theorem ae_frequently_superGrid_sub_gt (hB : IsPreBrownianReal B P) :
     ENNReal.tendsto_pow_atTop_nhds_zero_iff.mpr hlt1
   exact nonpos_iff_eq_zero.mp (ge_of_tendsto' htend hbound)
 
-/-- A pre-Brownian motion is almost surely unbounded above as `t → +∞`: on a single full-measure
-event, for every level `C : ℝ` there are arbitrarily large times `t` with `C < B t ω`. -/
+/-- A pre-Brownian motion is almost surely unbounded above as $`t \to +\infty`: on a single
+full-measure event, for every level $`C : \mathbb{R}` there are arbitrarily large times $`t` with
+$`C < B t \omega`. -/
 theorem ae_frequently_gt_atTop (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ C : ℝ, ∃ᶠ t : ℝ≥0 in atTop, C < B t ω := by
   filter_upwards [hB.ae_eventually_abs_superGrid_le, hB.ae_frequently_superGrid_sub_gt] with ω
@@ -235,8 +243,9 @@ theorem ae_frequently_gt_atTop (hB : IsPreBrownianReal B P) :
   have hsqrt := two_pow_le_sqrt_superGrid_gap m
   linarith
 
-/-- A pre-Brownian motion is almost surely unbounded below as `t → +∞`: on a single full-measure
-event, for every level `C : ℝ` there are arbitrarily large times `t` with `B t ω < C`. -/
+/-- A pre-Brownian motion is almost surely unbounded below as $`t \to +\infty`: on a single
+full-measure event, for every level $`C : \mathbb{R}` there are arbitrarily large times $`t` with
+$`B t \omega < C`. -/
 theorem ae_frequently_lt_atTop (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ C : ℝ, ∃ᶠ t : ℝ≥0 in atTop, B t ω < C := by
   filter_upwards [hB.neg.ae_frequently_gt_atTop] with ω hω C
@@ -244,9 +253,9 @@ theorem ae_frequently_lt_atTop (hB : IsPreBrownianReal B P) :
     simp only [Pi.neg_apply] at ht
     linarith
 
-/-- **Fixed-time upper right Dini oscillation of Brownian motion** (Mörters–Peres, Theorem 1.27):
-for every fixed `t₀ : ℝ≥0`, almost surely the upper right-hand difference quotients at `t₀` are
-unbounded above (`limsup_{s → t₀⁺} (B s - B t₀) / (s - t₀) = +∞`). -/
+/-- *Fixed-time upper right Dini oscillation of Brownian motion* (Mörters–Peres, Theorem 1.27): for
+every fixed $`t_0 : \mathbb{R}\ge0`, almost surely the upper right-hand difference quotients at
+{lean}`t₀` are unbounded above ($`\limsup_{s \to t_0^+} (B s - B t_0) / (s - t_0) = +\infty`). -/
 theorem ae_frequently_mul_sub_lt_sub_nhdsGT (hB : IsPreBrownianReal B P) (t₀ : ℝ≥0) :
     ∀ᵐ ω ∂P, ∀ C : ℝ, ∃ᶠ s : ℝ in 𝓝[>] (t₀ : ℝ), C * (s - t₀) < B s.toNNReal ω - B t₀ ω := by
   let φ : ℝ≥0 → ℝ := fun u ↦ ((t₀ + 1 / u : ℝ≥0) : ℝ)
@@ -273,9 +282,9 @@ theorem ae_frequently_mul_sub_lt_sub_nhdsGT (hB : IsPreBrownianReal B P) (t₀ :
     field_simp [hu_pos.ne']
   rwa [hcancel] at hmul
 
-/-- **Fixed-time lower right Dini oscillation of Brownian motion** (Mörters–Peres, Theorem 1.27):
-for every fixed `t₀ : ℝ≥0`, almost surely the lower right-hand difference quotients at `t₀` are
-unbounded below (`liminf_{s → t₀⁺} (B s - B t₀) / (s - t₀) = -∞`). -/
+/-- *Fixed-time lower right Dini oscillation of Brownian motion* (Mörters–Peres, Theorem 1.27): for
+every fixed $`t_0 : \mathbb{R}\ge0`, almost surely the lower right-hand difference quotients at
+{lean}`t₀` are unbounded below ($`\liminf_{s \to t_0^+} (B s - B t_0) / (s - t_0) = -\infty`). -/
 theorem ae_frequently_sub_lt_mul_sub_nhdsGT (hB : IsPreBrownianReal B P) (t₀ : ℝ≥0) :
     ∀ᵐ ω ∂P, ∀ C : ℝ, ∃ᶠ s : ℝ in 𝓝[>] (t₀ : ℝ), B s.toNNReal ω - B t₀ ω < C * (s - t₀) := by
   filter_upwards [hB.neg.ae_frequently_mul_sub_lt_sub_nhdsGT t₀] with ω hω C
@@ -283,9 +292,9 @@ theorem ae_frequently_sub_lt_mul_sub_nhdsGT (hB : IsPreBrownianReal B P) (t₀ :
     simp only [Pi.neg_apply] at hs
     linarith
 
-/-- **Nowhere monotonicity of Brownian motion on open intervals** (Mörters–Peres, Remark 1.28):
+/-- *Nowhere monotonicity of Brownian motion on open intervals* (Mörters–Peres, Remark 1.28):
 on one common full-measure event, sample paths are not monotone on any nontrivial open interval
-`(a, b)` (`a < b`). -/
+$`(a, b)` ($`a < b`). -/
 theorem ae_not_monotoneOn_Ioo (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ ⦃a b : ℝ≥0⦄, a < b → ¬ MonotoneOn (B · ω) (Ioo a b) := by
   have hrat : ∀ᵐ ω ∂P, ∀ q : ℚ,
@@ -311,23 +320,23 @@ theorem ae_not_monotoneOn_Ioo (hB : IsPreBrownianReal B P) :
   have hle := hmono ⟨hat₀, ht₀b⟩ ⟨hat₀.trans hts, hsb⟩ hts.le
   linarith
 
-/-- **Nowhere antitonicity of Brownian motion on open intervals** (Mörters–Peres, Remark 1.28):
+/-- *Nowhere antitonicity of Brownian motion on open intervals* (Mörters–Peres, Remark 1.28):
 on one common full-measure event, sample paths are not antitone on any nontrivial open interval
-`(a, b)` (`a < b`). -/
+$`(a, b)` ($`a < b`). -/
 theorem ae_not_antitoneOn_Ioo (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ ⦃a b : ℝ≥0⦄, a < b → ¬ AntitoneOn (B · ω) (Ioo a b) :=
   hB.neg.ae_not_monotoneOn_Ioo.mono fun _ hω _ _ hab hanti ↦ hω hab hanti.neg
 
-/-- **Nowhere monotonicity of Brownian motion on closed intervals** (Mörters–Peres, Remark 1.28):
+/-- *Nowhere monotonicity of Brownian motion on closed intervals* (Mörters–Peres, Remark 1.28):
 on one common full-measure event, sample paths are not monotone on any nontrivial closed interval
-`[a, b]` (`a < b`). -/
+$`[a, b]` ($`a < b`). -/
 theorem ae_not_monotoneOn_Icc (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ ⦃a b : ℝ≥0⦄, a < b → ¬ MonotoneOn (B · ω) (Icc a b) :=
   hB.ae_not_monotoneOn_Ioo.mono fun _ hω _ _ hab hmono ↦ hω hab (hmono.mono Ioo_subset_Icc_self)
 
-/-- **Nowhere antitonicity of Brownian motion on closed intervals** (Mörters–Peres, Remark 1.28):
+/-- *Nowhere antitonicity of Brownian motion on closed intervals* (Mörters–Peres, Remark 1.28):
 on one common full-measure event, sample paths are not antitone on any nontrivial closed interval
-`[a, b]` (`a < b`). -/
+$`[a, b]` ($`a < b`). -/
 theorem ae_not_antitoneOn_Icc (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ ⦃a b : ℝ≥0⦄, a < b → ¬ AntitoneOn (B · ω) (Icc a b) :=
   hB.ae_not_antitoneOn_Ioo.mono fun _ hω _ _ hab hanti ↦ hω hab (hanti.mono Ioo_subset_Icc_self)
@@ -374,9 +383,10 @@ private theorem measure_forall_abs_sub_le_le (hB : IsPreBrownianReal B P)
     (hB.hasLaw_normalizedBrownianIncrements hg).measure_forall_abs_le_le_of_pi_gaussianReal_zero_one
       (M / √((2 : ℝ) ^ n))
 
-/-- Quantitative Paley–Wiener–Zygmund small-ball union bound: the probability that on `[0, N]` some
-window of three consecutive dyadic `2⁻ⁿ`-increments has all three increments bounded by `M / 2ⁿ`
-decays geometrically like `N * (√(2 / π) * M)³ * ((√2)⁻¹)ⁿ` (and vanishes when `M < 0`). -/
+/-- Quantitative Paley–Wiener–Zygmund small-ball union bound: the probability that on $`[0, N]` some
+window of three consecutive dyadic $`2^{-n}`-increments has all three increments bounded by
+$`M / 2^n` decays geometrically like $`N \cdot (\sqrt{2 / \pi} \cdot M)^3 \cdot ((\sqrt{2})^{-1})^n`
+(and vanishes when $`M < 0`). -/
 theorem measure_exists_forall_abs_sub_le_le (hB : IsPreBrownianReal B P) (N : ℕ) (M : ℝ)
     (n : ℕ) :
     P {ω | ∃ m < N * 2 ^ n, ∀ j : Fin 3,
@@ -427,9 +437,9 @@ theorem measure_exists_forall_abs_sub_le_le (hB : IsPreBrownianReal B P) (N : �
         rw [hsqrt_pow, htwo_pow, inv_pow]
         field_simp [hs_ne]
 
-/-- Almost surely, for every horizon `N : ℕ` and slope bound `M : ℝ`, at all sufficiently fine
-dyadic scales `2⁻ⁿ` every window of three consecutive increments on `[0, N]` contains at least one
-increment strictly larger than `M / 2ⁿ`. -/
+/-- Almost surely, for every horizon $`N : \mathbb{N}` and slope bound $`M : \mathbb{R}`, at all
+sufficiently fine dyadic scales $`2^{-n}` every window of three consecutive increments on $`[0, N]`
+contains at least one increment strictly larger than $`M / 2^n`. -/
 theorem ae_eventually_forall_exists_lt_abs_sub (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ (N : ℕ) (M : ℝ), ∀ᶠ n in atTop, ∀ m < N * 2 ^ n, ∃ j : Fin 3,
       M / 2 ^ n <
@@ -500,9 +510,10 @@ private theorem ae_eventually_exists_lt_norm_sub_Ioo (hB : IsPreBrownianReal B P
   rw [Real.norm_eq_abs, ha, hb, htoNN, htoNN]
   exact hj
 
-/-- Almost surely, on one common full-measure event, `s ↦ B s.toNNReal ω` fails the right-sided
-pointwise Lipschitz bound `(fun s ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[>] t] (· - t)` at every
-`t ≥ 0`. -/
+/-- Almost surely, on one common full-measure event,
+$`s \mapsto B(\operatorname{toNNReal}(s), \omega)` fails the right-sided pointwise Lipschitz bound
+$`B(\operatorname{toNNReal}(s), \omega) - B(\operatorname{toNNReal}(t), \omega) = O(s - t)` as
+$`s \to t^+` at every $`t \ge 0`. -/
 theorem ae_not_isBigO_sub_nhdsGT (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, 0 ≤ t →
       ¬ (fun s : ℝ ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[>] t] (· - t) := by
@@ -511,9 +522,10 @@ theorem ae_not_isBigO_sub_nhdsGT (hB : IsPreBrownianReal B P) :
   exact not_isBigO_sub_nhdsGT_of_eventually_exists_lt_norm_sub
     (mem_of_superset (Ioo_mem_nhdsGT htN) (Ioo_subset_Ioo_left ht)) (hosc (⌊t⌋₊ + 1))
 
-/-- Almost surely, on one common full-measure event, `s ↦ B s.toNNReal ω` fails the left-sided
-pointwise Lipschitz bound `(fun s ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[<] t] (· - t)` at every
-`t > 0`. -/
+/-- Almost surely, on one common full-measure event,
+$`s \mapsto B(\operatorname{toNNReal}(s), \omega)` fails the left-sided pointwise Lipschitz bound
+$`B(\operatorname{toNNReal}(s), \omega) - B(\operatorname{toNNReal}(t), \omega) = O(s - t)` as
+$`s \to t^-` at every $`t > 0`. -/
 theorem ae_not_isBigO_sub_nhdsLT (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, 0 < t →
       ¬ (fun s : ℝ ↦ B s.toNNReal ω - B t.toNNReal ω) =O[𝓝[<] t] (· - t) := by
@@ -522,34 +534,37 @@ theorem ae_not_isBigO_sub_nhdsLT (hB : IsPreBrownianReal B P) :
   exact not_isBigO_sub_nhdsLT_of_eventually_exists_lt_norm_sub
     (mem_of_superset (Ioo_mem_nhdsLT ht) (Ioo_subset_Ioo_right htN.le)) (hosc (⌊t⌋₊ + 1))
 
-/-- **Paley–Wiener–Zygmund simultaneous right-sided nowhere differentiability of Brownian motion**
+/-- *Paley–Wiener–Zygmund simultaneous right-sided nowhere differentiability of Brownian motion*
 (Mörters–Peres, Theorem 1.30; Lalley, Proposition 9): on one common full-measure event,
-`s ↦ B s.toNNReal ω` has no right derivative at any `t ≥ 0` (including `t = 0`). -/
+$`s \mapsto B(\operatorname{toNNReal}(s), \omega)` has no right derivative at any $`t \ge 0`
+(including $`t = 0`). -/
 theorem ae_not_differentiableWithinAt_Ici (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, 0 ≤ t →
       ¬ DifferentiableWithinAt ℝ (fun s : ℝ ↦ B s.toNNReal ω) (Ici t) t := by
   filter_upwards [hB.ae_not_isBigO_sub_nhdsGT] with ω hω t ht hd
   exact hω t ht (hd.isBigO_sub.mono (nhdsWithin_mono _ Ioi_subset_Ici_self))
 
-/-- Almost surely, on one common full-measure event, `s ↦ B s.toNNReal ω` has no left derivative at
-any `t > 0`. -/
+/-- Almost surely, on one common full-measure event,
+$`s \mapsto B(\operatorname{toNNReal}(s), \omega)` has no left derivative at any $`t > 0`. -/
 theorem ae_not_differentiableWithinAt_Iic (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, 0 < t →
       ¬ DifferentiableWithinAt ℝ (fun s : ℝ ↦ B s.toNNReal ω) (Iic t) t := by
   filter_upwards [hB.ae_not_isBigO_sub_nhdsLT] with ω hω t ht hd
   exact hω t ht (hd.isBigO_sub.mono (nhdsWithin_mono _ Iio_subset_Iic_self))
 
-/-- **Paley–Wiener–Zygmund simultaneous nowhere differentiability of Brownian motion**
-(Mörters–Peres, Theorem 1.30; Lalley, Proposition 9): on one common full-measure event,
-`s ↦ B s.toNNReal ω` is not differentiable at any `t ≥ 0`. (On `(-∞, 0]`, `Real.toNNReal` clamps
-negative arguments to `0`, so the extended function is constant equal to `B 0 ω`.) -/
+/-- *Paley–Wiener–Zygmund simultaneous nowhere differentiability of Brownian motion* (Mörters–Peres,
+Theorem 1.30; Lalley, Proposition 9): on one common full-measure event,
+$`s \mapsto B(\operatorname{toNNReal}(s), \omega)` is not differentiable at any $`t \ge 0`. (On
+$`(-\infty, 0]`, {name}`Real.toNNReal` clamps negative arguments to $`0`, so the extended function
+is constant equal to $`B 0 \omega`.) -/
 theorem ae_not_differentiableAt (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, 0 ≤ t → ¬ DifferentiableAt ℝ (fun s : ℝ ↦ B s.toNNReal ω) t := by
   filter_upwards [hB.ae_not_differentiableWithinAt_Ici] with ω hω t ht hd
   exact hω t ht hd.differentiableWithinAt
 
-/-- Reflecting a pre-Brownian motion across `t = 0` via `s ↦ B |s|.toNNReal ω` yields sample paths
-that are almost surely differentiable at **no** real number `t : ℝ`. -/
+/-- Reflecting a pre-Brownian motion across $`t = 0` via
+$`s \mapsto B(\operatorname{toNNReal}(|s|), \omega)` yields sample paths that are almost surely
+differentiable at *no* real number $`t : \mathbb{R}`. -/
 theorem ae_not_differentiableAt_comp_abs (hB : IsPreBrownianReal B P) :
     ∀ᵐ ω ∂P, ∀ t : ℝ, ¬ DifferentiableAt ℝ (fun s : ℝ ↦ B |s|.toNNReal ω) t := by
   filter_upwards [hB.ae_not_differentiableWithinAt_Ici] with ω hnd t hd

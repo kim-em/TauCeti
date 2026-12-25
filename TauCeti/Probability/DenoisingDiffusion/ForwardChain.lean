@@ -9,46 +9,56 @@ public import TauCeti.Probability.MarkovChain.ChainPath
 public import TauCeti.Probability.DenoisingDiffusion.NoiseKernel
 
 import TauCeti.Probability.Kernel.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forward noising chain of a denoising diffusion model
 
-A noise schedule `β : ℕ → ℝ` assigns to each step `t ≥ 1` a noise level `β t ∈ [0, 1]`. The
-forward chain of a denoising diffusion model starts from a law `μ₀` on `EuclideanSpace ℝ ι` and
-moves from the state at time `n` to the state at time `n + 1` by the noising kernel
-`noiseKernel (1 - β (n + 1))`. Its path law up to a horizon `T` is the specialization of
-`TauCeti.Probability.chainPath` to these kernels, on paths indexed by `Finset.Iic T`, which are
-evaluated at a fixed time with `TauCeti.Probability.pathEval`.
+A noise schedule $`\beta : \mathbb{N} \to \mathbb{R}` assigns to each step $`t \ge 1` a noise level
+$`\beta t \in [0, 1]`. The forward chain of a denoising diffusion model starts from a law $`\mu_0`
+on {forward_lean}`EuclideanSpace ℝ ι` and moves from the state at time $`n` to the state at time
+$`n + 1` by the noising kernel $`\operatorname{noiseKernel}(1 - \beta(n + 1))`. Its path law up to a
+horizon $`T` is the specialization of {name}`TauCeti.Probability.chainPath` to these kernels, on
+paths indexed by {name}`Finset.Iic` of $`T`, which are evaluated at a fixed time with
+{name}`TauCeti.Probability.pathEval`.
 
-Since composing noising kernels multiplies their signal levels, the state at time `t` given the
-initial state `x₀` is `noiseKernel (alphaBar β t) x₀`, where `alphaBar β t` is the product of the
-signal levels `1 - β s` for `1 ≤ s ≤ t`. This file proves this closed form, both for the
-marginals of the path law and for the joint law of the initial and the time-`t` states.
+Since composing noising kernels multiplies their signal levels, the state at time $`t` given the
+initial state $`x_0` is $`\operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t), x_0)`, where
+{forward_lean (ns := TauCeti.Probability)}`alphaBar β t` is the product of the signal levels
+$`1 - \beta s` for $`1 \le s \le t`. This file proves this closed form, both for the marginals of
+the path law and for the joint law of the initial and the time-$`t` states.
 
 ## Main definitions
 
-* `TauCeti.Probability.alphaBar`: the cumulative signal level `∏_{s=1}^t (1 - β s)`.
-* `TauCeti.Probability.forwardPath`: the law of the forward chain on paths up to time `T`.
-* `TauCeti.Probability.forwardMarginal`: the law `noiseKernel (alphaBar β t) ∘ₘ μ₀`.
-* `TauCeti.Probability.noiseOf`: the noise recovered from the initial and noisy states.
+* {forward}`TauCeti.Probability.alphaBar`: the cumulative signal level
+  $`\prod_{s=1}^t (1 - \beta(s))`.
+* {forward}`TauCeti.Probability.forwardPath`: the law of the forward chain on paths up to time $`T`.
+* {forward}`TauCeti.Probability.forwardMarginal`: the law
+  $`\operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t)) \circ_m \mu_0`.
+* {forward}`TauCeti.Probability.noiseOf`: the noise recovered from the initial and noisy states.
 
 ## Main results
 
-* `TauCeti.Probability.forwardPath_map_eval`: the time-`t` marginal of the path law is
-  `forwardMarginal μ₀ β t`.
-* `TauCeti.Probability.forwardPath_map_eval_zero_eval`: the joint law of the states at times `0`
-  and `t` is `μ₀ ⊗ₘ noiseKernel (alphaBar β t)`.
-* `TauCeti.Probability.forwardPath_map_eval_zero`: for every `β`, the path law starts from `μ₀`.
-* `TauCeti.Probability.forwardMarginal_succ`: the marginals satisfy the forward recursion.
-* `TauCeti.Probability.forwardMarginal_stdGaussian`: the standard Gaussian law is stationary.
-* `TauCeti.Probability.hasLaw_prodMk_fst_noiseOf`: below unit cumulative signal level, the
+* {forward}`TauCeti.Probability.forwardPath_map_eval`: the time-$`t` marginal of the path law is
+  $`\operatorname{forwardMarginal}(\mu_0, \beta, t)`.
+* {forward}`TauCeti.Probability.forwardPath_map_eval_zero_eval`: the joint law of the states at
+  times $`0` and $`t` is
+  $`\mu_0 \otimes_m \operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t))`.
+* {forward}`TauCeti.Probability.forwardPath_map_eval_zero`: for every $`\beta`, the path law starts
+  from $`\mu_0`.
+* {forward}`TauCeti.Probability.forwardMarginal_succ`: the marginals satisfy the forward recursion.
+* {forward}`TauCeti.Probability.forwardMarginal_stdGaussian`: the standard Gaussian law is
+  stationary.
+* {forward}`TauCeti.Probability.hasLaw_prodMk_fst_noiseOf`: below unit cumulative signal level, the
   recovered noise is standard Gaussian and independent of the initial state for any initial law.
-* `TauCeti.Probability.forwardMarginal_eq_bind_gaussianKernel`: the marginal at time `t` as the
-  law of the data through the Gaussian kernel at the level `(√a_t, √(1 - a_t))`.
+* {forward}`TauCeti.Probability.forwardMarginal_eq_bind_gaussianKernel`: the marginal at time $`t`
+  as the law of the data through the Gaussian kernel at the level $`(\sqrt{a}_t, \sqrt{1 - a_t})`.
 
 ## References
 
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equations (2) and (4).
 -/
 
@@ -64,63 +74,65 @@ section AlphaBar
 
 variable {β : ℕ → ℝ}
 
-/-- The cumulative signal level `alphaBar β t = ∏_{s=1}^t (1 - β s)` of a noise schedule `β`. -/
+/-- The cumulative signal level $`\operatorname{alphaBar}(\beta, t) = \prod_{s=1}^t (1 - \beta(s))`
+of a noise schedule {lean}`β`.
+-/
 noncomputable def alphaBar (β : ℕ → ℝ) (t : ℕ) : ℝ :=
   ∏ s ∈ Icc 1 t, (1 - β s)
 
-/-- Unfolding lemma for `alphaBar`. -/
+/-- Unfolding lemma for {name}`alphaBar`. -/
 theorem alphaBar_def (β : ℕ → ℝ) (t : ℕ) : alphaBar β t = ∏ s ∈ Icc 1 t, (1 - β s) := (rfl)
 
-/-- With no step taken the signal level is `1`. -/
+/-- With no step taken the signal level is $`1`. -/
 @[simp]
 theorem alphaBar_zero (β : ℕ → ℝ) : alphaBar β 0 = 1 := by
   simp [alphaBar]
 
-/-- Each step multiplies the cumulative signal level by the signal level `1 - β (t + 1)`. -/
+/-- Each step multiplies the cumulative signal level by the signal level {lean}`1 - β (t + 1)`. -/
 theorem alphaBar_succ (β : ℕ → ℝ) (t : ℕ) :
     alphaBar β (t + 1) = alphaBar β t * (1 - β (t + 1)) := by
   rw [alphaBar, prod_Icc_succ_top (by lia), ← alphaBar]
 
-/-- A cumulative signal level other than `1` is taken at a step `t ≠ 0`, since
-`alphaBar β 0 = 1`. -/
+/-- A cumulative signal level other than $`1` is taken at a step $`t \ne 0`, since
+{lean}`alphaBar β 0 = 1`. -/
 theorem ne_zero_of_alphaBar_ne_one {t : ℕ} (h : alphaBar β t ≠ 1) : t ≠ 0 := by
   rintro rfl
   exact h (alphaBar_zero β)
 
-/-- At a step `t ≠ 0` the cumulative signal level is `alphaBar β (t - 1) * (1 - β t)`. -/
+/-- At a step $`t \ne 0` the cumulative signal level is {lean}`alphaBar β (t - 1) * (1 - β t)`. -/
 theorem alphaBar_eq_sub_one_mul {t : ℕ} (ht : t ≠ 0) :
     alphaBar β t = alphaBar β (t - 1) * (1 - β t) := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero ht
   rw [alphaBar_succ, Nat.add_sub_cancel]
 
-/-- At a step `t ≠ 0` with `β t ≤ 1`, the square root of the cumulative signal level splits as
-`√(alphaBar β (t - 1)) * √(1 - β t)`. -/
+/-- At a step $`t \ne 0` with {lean}`β t ≤ 1`, the square root of the cumulative signal level splits
+as {lean}`√(alphaBar β (t - 1)) * √(1 - β t)`. -/
 theorem sqrt_alphaBar_eq_sub_one_mul {t : ℕ} (ht : t ≠ 0) (hβ : β t ≤ 1) :
     √(alphaBar β t) = √(alphaBar β (t - 1)) * √(1 - β t) := by
   rw [alphaBar_eq_sub_one_mul ht, Real.sqrt_mul' _ (sub_nonneg.2 hβ)]
 
-/-- For noise levels at most `1` the cumulative signal level is nonnegative. -/
+/-- For noise levels at most $`1` the cumulative signal level is nonnegative. -/
 theorem alphaBar_nonneg (hβ : ∀ s, 1 ≤ s → β s ≤ 1) (t : ℕ) : 0 ≤ alphaBar β t :=
   prod_nonneg fun s hs ↦ sub_nonneg.2 (hβ s (mem_Icc.1 hs).1)
 
-/-- For noise levels below `1` the cumulative signal level is positive. -/
+/-- For noise levels below $`1` the cumulative signal level is positive. -/
 theorem alphaBar_pos (hβ : ∀ s, 1 ≤ s → β s < 1) (t : ℕ) : 0 < alphaBar β t :=
   prod_pos fun s hs ↦ sub_pos.2 (hβ s (mem_Icc.1 hs).1)
 
-/-- For noise levels in `[0, 1]` the cumulative signal level is at most `1`. -/
+/-- For noise levels in $`[0, 1]` the cumulative signal level is at most $`1`. -/
 theorem alphaBar_le_one (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (t : ℕ) : alphaBar β t ≤ 1 :=
   prod_le_one₀ (fun s hs ↦ sub_nonneg.2 (hβ s (mem_Icc.1 hs).1).2)
     fun s hs ↦ sub_le_self _ (hβ s (mem_Icc.1 hs).1).1
 
-/-- For a schedule with noise levels in `[0, 1]` the cumulative signal level decreases. -/
+/-- For a schedule with noise levels in $`[0, 1]` the cumulative signal level decreases. -/
 theorem alphaBar_antitone (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) : Antitone (alphaBar β) :=
   antitone_nat_of_succ_le fun t ↦ by
     rw [alphaBar_succ]
     exact mul_le_of_le_one_right (alphaBar_nonneg (fun s hs ↦ (hβ s hs).2) t)
       (sub_le_self _ (hβ (t + 1) (by lia)).1)
 
-/-- For noise levels in `[0, 1]`, a step `t ≥ 1` with positive noise level brings the cumulative
-signal level below `1`. -/
+/-- For noise levels in $`[0, 1]`, a step $`t \ge 1` with positive noise level brings the cumulative
+signal level below $`1`. -/
 theorem alphaBar_lt_one (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) {t : ℕ} (ht : 1 ≤ t)
     (hβt : 0 < β t) : alphaBar β t < 1 := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le' ht
@@ -137,14 +149,14 @@ section Paths
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The law of the forward chain on paths up to time `T`, started from the law `μ₀`: the initial
-state is drawn from `μ₀`, and the state at time `n + 1` from `noiseKernel (1 - β (n + 1))` at the
-state at time `n`. -/
+/-- The law of the forward chain on paths up to time {lean}`T`, started from the law {lean}`μ₀`: the
+initial state is drawn from {lean}`μ₀`, and the state at time $`n + 1` from
+$`\operatorname{noiseKernel}(1 - \beta(n + 1))` at the state at time $`n`. -/
 noncomputable def forwardPath (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (T : ℕ) :
     Measure (Iic T → EuclideanSpace ℝ ι) :=
   chainPath μ₀ (fun n ↦ noiseKernel (1 - β (n + 1))) T
 
-/-- Unfolding lemma for `forwardPath`. -/
+/-- Unfolding lemma for {name}`forwardPath`. -/
 theorem forwardPath_def (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (T : ℕ) :
     forwardPath μ₀ β T = chainPath μ₀ (fun n ↦ noiseKernel (1 - β (n + 1))) T :=
   (rfl)
@@ -159,13 +171,14 @@ instance (μ₀ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ₀] 
   rw [forwardPath_def]
   infer_instance
 
-/-- The law `noiseKernel (alphaBar β t) ∘ₘ μ₀`. For a schedule with noise levels in `[0, 1]` this is
-the law of the state at time `t` of the forward chain started from `μ₀` (`forwardPath_map_eval`). -/
+/-- The law {lean}`noiseKernel (alphaBar β t) ∘ₘ μ₀`. For a schedule with noise levels in $`[0, 1]`
+this is the law of the state at time {lean}`t` of the forward chain started from {lean}`μ₀`
+({forward}`forwardPath_map_eval`). -/
 noncomputable def forwardMarginal (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (t : ℕ) :
     Measure (EuclideanSpace ℝ ι) :=
   noiseKernel (alphaBar β t) ∘ₘ μ₀
 
-/-- Unfolding lemma for `forwardMarginal`. -/
+/-- Unfolding lemma for {name}`forwardMarginal`. -/
 theorem forwardMarginal_def (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (t : ℕ) :
     forwardMarginal μ₀ β t = noiseKernel (alphaBar β t) ∘ₘ μ₀ :=
   (rfl)
@@ -185,14 +198,14 @@ instance (μ₀ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ₀] 
   rw [forwardMarginal_def]
   infer_instance
 
-/-- At time `0` the forward chain has not moved. -/
+/-- At time $`0` the forward chain has not moved. -/
 @[simp]
 theorem forwardMarginal_zero (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) :
     forwardMarginal μ₀ β 0 = μ₀ := by
   rw [forwardMarginal_def, alphaBar_zero, noiseKernel_one, Measure.id_comp]
 
-/-- The forward recursion for the marginals of the forward chain: the law at time `t + 1` is the
-law at time `t` noised with signal level `1 - β (t + 1)`. -/
+/-- The forward recursion for the marginals of the forward chain: the law at time $`t + 1` is the
+law at time {lean}`t` noised with signal level {lean}`1 - β (t + 1)`. -/
 theorem forwardMarginal_succ (μ₀ : Measure (EuclideanSpace ℝ ι)) {β : ℕ → ℝ}
     (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (t : ℕ) :
     forwardMarginal μ₀ β (t + 1) = noiseKernel (1 - β (t + 1)) ∘ₘ forwardMarginal μ₀ β t := by
@@ -207,9 +220,10 @@ theorem forwardMarginal_stdGaussian {β : ℕ → ℝ} (hβ : ∀ s, 1 ≤ s →
   stdGaussian_bind_noiseKernel (alphaBar_nonneg (fun s hs ↦ (hβ s hs).2) t)
     (alphaBar_le_one hβ t)
 
-/-- For a schedule with noise levels in `[0, 1]`, the marginal of the forward chain at time `t` is
-the law of the data observed through the Gaussian kernel with signal scale `√a_t` and noise scale
-`√(1 - a_t)`, where `a_t = alphaBar β t`. -/
+/-- For a schedule with noise levels in $`[0, 1]`, the marginal of the forward chain at time
+{lean}`t` is the law of the data observed through the Gaussian kernel with signal scale
+$`\sqrt{a}_t` and noise scale $`\sqrt{1 - a_t}`, where $`a_t = \operatorname{alphaBar}(\beta, t)`.
+-/
 theorem forwardMarginal_eq_bind_gaussianKernel [DecidableEq ι] (μ₀ : Measure (EuclideanSpace ℝ ι))
     {β : ℕ → ℝ} (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) (t : ℕ) :
     forwardMarginal μ₀ β t =
@@ -227,8 +241,8 @@ theorem chainMarginal_noiseKernel (μ₀ : Measure (EuclideanSpace ℝ ι)) {β 
   | zero => rw [chainMarginal_zero, forwardMarginal_zero]
   | succ t ih => rw [chainMarginal_succ, ih, forwardMarginal_succ μ₀ hβ]
 
-/-- Pushing the forward path law along `f` integrates the pushed-forward trajectory kernel,
-started at the constant path, against `μ₀`. -/
+/-- Pushing the forward path law along {lean}`f` integrates the pushed-forward trajectory kernel,
+started at the constant path, against {lean}`μ₀`. -/
 private theorem forwardPath_map_eq_bind (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (T : ℕ)
     {γ : Type*} [MeasurableSpace γ] {f : (Iic T → EuclideanSpace ℝ ι) → γ} (hf : Measurable f)
     (κ : Kernel (EuclideanSpace ℝ ι) γ)
@@ -240,24 +254,25 @@ private theorem forwardPath_map_eq_bind (μ₀ : Measure (EuclideanSpace ℝ ι)
     Measure.bind_map (by fun_prop) (by fun_prop)]
   simp only [Function.comp_apply, pathEval_apply]
 
-/-- For every sequence `β`, the forward path law starts from the initial law `μ₀`. -/
+/-- For every sequence {lean}`β`, the forward path law starts from the initial law {lean}`μ₀`. -/
 @[simp]
 theorem forwardPath_map_eval_zero (μ₀ : Measure (EuclideanSpace ℝ ι)) (β : ℕ → ℝ) (T : ℕ) :
     (forwardPath μ₀ β T).map (pathEval 0 (Nat.zero_le T)) = μ₀ := by
   rw [forwardPath_def, chainPath_map_pathEval, chainMarginal_zero]
 
-/-- **The marginals of the forward chain.** For a noise schedule with levels in `[0, 1]`, the state
-at time `t ≤ T` of the forward chain started from `μ₀` has law
-`forwardMarginal μ₀ β t = noiseKernel (alphaBar β t) ∘ₘ μ₀`. -/
+/-- *The marginals of the forward chain.* For a noise schedule with levels in $`[0, 1]`, the state
+at time $`t \le T` of the forward chain started from {lean}`μ₀` has law
+{lean}`forwardMarginal μ₀ β t = noiseKernel (alphaBar β t) ∘ₘ μ₀`. -/
 theorem forwardPath_map_eval (μ₀ : Measure (EuclideanSpace ℝ ι)) {β : ℕ → ℝ}
     (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) {T t : ℕ} (ht : t ≤ T) :
     (forwardPath μ₀ β T).map (pathEval t ht) = forwardMarginal μ₀ β t := by
   rw [forwardPath_def, chainPath_map_pathEval, chainMarginal_noiseKernel μ₀ hβ]
 
-/-- **The `t`-step transition of the forward chain.** For a noise schedule with levels in `[0, 1]`,
-the joint law of the states at times `0` and `t ≤ T` of the forward chain started from `μ₀` is
-`μ₀ ⊗ₘ noiseKernel (alphaBar β t)`: given the initial state `x₀`, the state at time `t` has law
-`noiseKernel (alphaBar β t) x₀`. -/
+/-- *The {lean}`t`-step transition of the forward chain.* For a noise schedule with levels in
+$`[0, 1]`, the joint law of the states at times $`0` and $`t \le T` of the forward chain started
+from {lean}`μ₀` is {lean}`μ₀ ⊗ₘ noiseKernel (alphaBar β t)`: given the initial state $`x_0`, the
+state at time {lean}`t` has law
+$`\operatorname{noiseKernel}(\operatorname{alphaBar}(\beta, t), x_0)`. -/
 theorem forwardPath_map_eval_zero_eval (μ₀ : Measure (EuclideanSpace ℝ ι)) [SFinite μ₀]
     {β : ℕ → ℝ} (hβ : ∀ s, 1 ≤ s → 0 ≤ β s ∧ β s ≤ 1) {T t : ℕ} (ht : t ≤ T) :
     (forwardPath μ₀ β T).map (fun x ↦ (pathEval 0 (Nat.zero_le T) x, pathEval t ht x)) =
@@ -289,7 +304,7 @@ end Paths
 
 variable {ι : Type*} {β : ℕ → ℝ} {t : ℕ}
 
-/-- The noise recovered from the initial and noisy states at step `t`.
+/-- The noise recovered from the initial and noisy states at step {lean}`t`.
 When the cumulative signal level is one this is zero by the convention for division by zero. -/
 noncomputable def noiseOf (β : ℕ → ℝ) (t : ℕ) (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι :=
@@ -300,7 +315,7 @@ theorem noiseOf_apply (β : ℕ → ℝ) (t : ℕ) (p : EuclideanSpace ℝ ι ×
     noiseOf β t p = (√(1 - alphaBar β t))⁻¹ • (p.2 - √(alphaBar β t) • p.1) :=
   (rfl)
 
-/-- Recovering the noise after noising with `ε` returns `ε`. -/
+/-- Recovering the noise after noising with {lean}`ε` returns {lean}`ε`. -/
 @[simp]
 theorem noiseOf_add_smul (ha : alphaBar β t < 1) (x₀ ε : EuclideanSpace ℝ ι) :
     noiseOf β t (x₀, √(alphaBar β t) • x₀ + √(1 - alphaBar β t) • ε) = ε := by

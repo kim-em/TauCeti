@@ -10,51 +10,58 @@ import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.MeasureTheory.Measure.Tail
 import TauCeti.Probability.Moments.SubGaussian.LinearForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided sub-Gaussian tails
 
-A random variable `X` that is sub-Gaussian with variance proxy `c` satisfies the two-sided Chernoff
-bound `P(ε ≤ |X|) ≤ 2 exp (-ε² / (2c))` for `ε ≥ 0`, the sum of Mathlib's upper-tail bound for `X`
-and for `-X`. At the level `√(2cb)` the strict exceedance has probability at most `2 exp (-b)` for
-every real `b`, including the degenerate proxy `c = 0`.
+A random variable $`X` that is sub-Gaussian with variance proxy $`c` satisfies the two-sided
+Chernoff bound $`P(\varepsilon \le |X|) \le 2 \exp (-\varepsilon^2 / (2c))` for
+$`\varepsilon \ge 0`, the sum of Mathlib's upper-tail bound for $`X` and for $`-X`. At the level
+$`\sqrt{2cb}` the strict exceedance has probability at most $`2 \exp (-b)` for every real $`b`,
+including the degenerate proxy $`c = 0`.
 
-**Maximal inequality.** If `Zⱼ`, for `j` in a nonempty finite set `s` of `N` indices, each have
-variance proxy `c`, then, with no independence assumed,
-`μ {√(2c(log N + t)) < maxⱼ |Zⱼ|} ≤ 2 exp (-t)` for every real `t`. For a confidence level
-`0 < δ ≤ 1`, take `t = log (2 / δ)`: outside an event of measure at most `δ`, all the `|Zⱼ|` are
-at most `√(2c(log N + log (2 / δ)))` simultaneously. The measure `μ` need not be normalized; the
-sub-Gaussian bound forces `μ univ ≤ 1`.
+*Maximal inequality.* If $`Z_j`, for $`j` in a nonempty finite set $`s` of $`N` indices, each have
+variance proxy $`c`, then, with no independence assumed,
+$`\mu\{\sqrt{2c(\log N + t)} < \max_j |Z_j|\} \le 2 \exp (-t)` for every real $`t`. For a confidence
+level $`0 < \delta \le 1`, take $`t = \log (2 / \delta)`: outside an event of measure at most
+$`\delta`, all the $`|Z_j|` are at most $`\sqrt{2c(\log N + \log (2 / \delta))}` simultaneously. The
+measure $`\mu` need not be normalized; the sub-Gaussian bound forces
+$`\mu(\operatorname{univ}) \le 1`.
 
-If `g - c` is sub-Gaussian with variance proxy `σ` and the center `c` is within `ε / 2` of a
-target `t`, then `g` deviates from `t` by at least `ε` with probability at most
-`2 exp (-(ε / 2)² / (2σ))`. This is how a concentration bound centered at the mean transfers to a
-nearby target value.
+If $`g - c` is sub-Gaussian with variance proxy $`\sigma` and the center $`c` is within
+$`\varepsilon / 2` of a target $`t`, then $`g` deviates from $`t` by at least $`\varepsilon` with
+probability at most $`2 \exp (-(\varepsilon / 2)^2 / (2\sigma))`. This is how a concentration bound
+centered at the mean transfers to a nearby target value.
 
-**Linear forms of independent coordinates.** For independent `Xᵢ` with variance proxies `cᵢ`,
-the linear combination `∑ᵢ aᵢ Xᵢ` has the two-sided tail `2 exp (-t² / (2 ∑ᵢ aᵢ² cᵢ))`; its
-variance proxy is `ProbabilityTheory.iIndepFun.hasSubgaussianMGF_dotProduct` from
-`TauCeti.Probability.Moments.SubGaussian.LinearForms`. For the `r` rows of a real matrix whose
-rows have squared norm at most `v` and coordinates with a common proxy `c`, the union bound gives
-probability at most `r · 2 exp (-t² / (2cv))` that some row sum is at least `t` in absolute value.
+*Linear forms of independent coordinates.* For independent $`X_i` with variance proxies $`c_i`, the
+linear combination $`\sum_i a_i X_i` has the two-sided tail $`2 \exp (-t^2 / (2 \sum_i a_i^2 c_i))`;
+its variance proxy is {name}`ProbabilityTheory.iIndepFun.hasSubgaussianMGF_dotProduct` from
+{module}`TauCeti.Probability.Moments.SubGaussian.LinearForms`. For the $`r` rows of a real matrix
+whose rows have squared norm at most $`v` and coordinates with a common proxy $`c`, the union bound
+gives probability at most $`r \cdot 2 \exp (-t^2 / (2cv))` that some row sum is at least $`t` in
+absolute value.
 
 ## Main results
 
-* `ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_ge_le`
-* `ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_gt_sqrt_le`
-* `TauCeti.measure_max_abs_gt_le`
-* `ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun`,
-  `ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun_const`
-* `ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_mul_ge_le_of_sum_sq_le`
-* `TauCeti.Probability.measureReal_abs_sub_ge_le_of_hasSubgaussianMGF`
+* {forward}`ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_ge_le`
+* {forward}`ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_gt_sqrt_le`
+* {forward}`TauCeti.measure_max_abs_gt_le`
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun`,
+  {forward}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun_const`
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_mul_ge_le_of_sum_sq_le`
+* {forward}`TauCeti.Probability.measureReal_abs_sub_ge_le_of_hasSubgaussianMGF`
 
 ## References
 
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/SampleExposure.lean`.
-  The two-tail calculation is adapted from that file; here it is stated for an arbitrary measure
-  and a general sub-Gaussian variable rather than for the graphon sampling law.
-* M. J. Wainwright, *High-Dimensional Statistics* (2019), Chapter 2 (maximal inequality).
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/SampleExposure.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SampleExposure.lean).
+  The two-tail calculation is adapted from that file; here it is stated for an arbitrary measure and
+  a general sub-Gaussian variable rather than for the graphon sampling law.
+* M. J. Wainwright, _High-Dimensional Statistics_ (2019), Chapter 2 (maximal inequality).
 -/
 
 public section
@@ -65,8 +72,9 @@ open scoped NNReal
 
 namespace ProbabilityTheory.HasSubgaussianMGF
 
-/-- **Two-sided Chernoff bound** for a sub-Gaussian random variable: if `X` is sub-Gaussian with
-variance proxy `c`, then `|X| ≥ ε` has probability at most `2 exp (-ε² / (2c))` for `ε ≥ 0`. -/
+/-- *Two-sided Chernoff bound* for a sub-Gaussian random variable: if {lean}`X` is sub-Gaussian with
+variance proxy {lean}`c`, then $`|X| \ge \varepsilon` has probability at most
+$`2 \exp (-\varepsilon^2 / (2c))` for $`\varepsilon \ge 0`. -/
 theorem measureReal_abs_ge_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {ω | ε ≤ |X ω|} ≤ 2 * Real.exp (-ε ^ 2 / (2 * c)) :=
@@ -76,10 +84,10 @@ theorem measureReal_abs_ge_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
         add_le_add (h.measure_ge_le hε) (h.neg.measure_ge_le hε)
     _ = 2 * Real.exp (-ε ^ 2 / (2 * c)) := by ring
 
-/-- **Strict two-sided tail at a square-root level**: if `X` is sub-Gaussian with variance proxy
-`c`, then `|X|` strictly exceeds `√(2 * c * b)` with measure at most `2 exp (-b)`, for every real
-`b`. Because the exceedance is strict, this also holds for `c = 0`, where `X` vanishes almost
-everywhere; for `b < 0` the right side exceeds `1`. -/
+/-- *Strict two-sided tail at a square-root level*: if {lean}`X` is sub-Gaussian with variance proxy
+{lean}`c`, then $`|X|` strictly exceeds $`\sqrt{2 \cdot c \cdot b}` with measure at most
+$`2 \exp (-b)`, for every real {lean}`b`. Because the exceedance is strict, this also holds for
+$`c = 0`, where {lean}`X` vanishes almost everywhere; for $`b < 0` the right side exceeds $`1`. -/
 theorem measureReal_abs_gt_sqrt_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) (b : ℝ) :
     μ.real {ω | √(2 * c * b) < |X ω|} ≤ 2 * Real.exp (-b) := by
@@ -105,9 +113,10 @@ end ProbabilityTheory.HasSubgaussianMGF
 
 namespace TauCeti.Probability
 
-/-- Two-sided sub-Gaussian tail around a shifted center: if `g - c` is sub-Gaussian with variance
-proxy `σ` and the center `c` is within `ε / 2` of the target `t`, then `g` deviates from `t` by at
-least `ε` with probability at most `2 exp (-(ε / 2)² / (2σ))`. -/
+/-- Two-sided sub-Gaussian tail around a shifted center: if $`g - c` is sub-Gaussian with variance
+proxy {lean}`σ` and the center {lean}`c` is within $`\varepsilon / 2` of the target {lean}`t`, then
+{lean}`g` deviates from {lean}`t` by at least {lean}`ε` with probability at most
+$`2 \exp (-(\varepsilon / 2)^2 / (2\sigma))`. -/
 theorem measureReal_abs_sub_ge_le_of_hasSubgaussianMGF {α : Type*} [MeasurableSpace α]
     {P : Measure α} {g : α → ℝ} {c t ε : ℝ} {σ : ℝ≥0}
     (h : ProbabilityTheory.HasSubgaussianMGF (fun x => g x - c) σ P) (hct : |c - t| ≤ ε / 2) :
@@ -124,11 +133,11 @@ end TauCeti.Probability
 
 namespace TauCeti
 
-/-- **Maximal inequality** for finitely many sub-Gaussian variables, without independence: if
-`Zⱼ` has variance proxy `c` for each `j` in a nonempty finite set `s` of `N` indices, then the
-event that the maximum over `s` of the `|Zⱼ|` strictly exceeds `√(2c(log N + t))` has
-`μ`-measure at most `2 exp (-t)`. The measure `μ` need not be normalized, and the bound is
-trivial for `t < 0`, so no sign condition on `t` is needed. -/
+/-- *Maximal inequality* for finitely many sub-Gaussian variables, without independence: if $`Z_j`
+has variance proxy {lean}`c` for each $`j` in a nonempty finite set {lean}`s` of $`N` indices, then
+the event that the maximum over {lean}`s` of the $`|Z_j|` strictly exceeds $`\sqrt{2c(\log N + t)}`
+has {lean}`μ`-measure at most {lean}`2 * Real.exp (-t)`. The measure {lean}`μ` need not be
+normalized, and the bound is trivial for $`t < 0`, so no sign condition on {lean}`t` is needed. -/
 theorem measure_max_abs_gt_le {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {s : Finset ι}
     (hs : s.Nonempty) {Z : ι → Ω → ℝ} {c : ℝ≥0} (hZ : ∀ j ∈ s, HasSubgaussianMGF (Z j) c μ)
     (t : ℝ) :
@@ -186,11 +195,11 @@ theorem measureReal_abs_sum_mul_ge_le_of_iIndepFun_const
   simpa only [Finset.mul_sum, mul_comm] using
     h_indep.measureReal_abs_sum_mul_ge_le_of_iIndepFun hX a ht
 
-/-- **Union bound for the rows of a linear map** applied to independent sub-Gaussian coordinates:
-if the `Xⱼ` are independent, each with variance proxy `c`, and every row of the real matrix `A`
-has squared Euclidean norm at most `v`, then the probability that some row sum
-`∑ⱼ Aᵢⱼ Xⱼ` is at least `t ≥ 0` in absolute value is at most `r · 2 exp (-t² / (2cv))`, where
-`r` is the number of rows. -/
+/-- *Union bound for the rows of a linear map* applied to independent sub-Gaussian coordinates: if
+the $`X_j` are independent, each with variance proxy {lean}`c`, and every row of the real matrix
+{lean}`A` has squared Euclidean norm at most {lean}`v`, then the probability that some row sum
+$`\sum_j A_{ij} X_j` is at least $`t \ge 0` in absolute value is at most
+$`r \cdot 2 \exp (-t^2 / (2cv))`, where $`r` is the number of rows. -/
 theorem measureReal_exists_abs_sum_mul_ge_le_of_sum_sq_le {κ : Type*} [Fintype κ]
     {μ : Measure Ω} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ) {c : ℝ≥0}
     (hX : ∀ j, HasSubgaussianMGF (X j) c μ) {A : Matrix κ ι ℝ} {v : ℝ≥0}

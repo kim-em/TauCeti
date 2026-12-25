@@ -16,48 +16,54 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.Sum
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Correlation functions of finite determinantal ensembles
 
-Let `φ₁, …, φₙ` be orthonormal in `L²(μ)` and `K = finiteRankKernel φ` the kernel of the
-orthogonal projection onto their span. The labelled determinantal ensemble has density
-`det [K (xᵢ, xⱼ)] / n!` with respect to `μ^⊗n`. Integrating out all but `k` of its coordinates
-with Gaudin's lemma shows that its `k`-point correlation function is the `k × k` kernel
-determinant `det [K (yᵢ, yⱼ)]`. Orthogonal polynomial ensembles, such as the eigenvalues of the
-GUE, are of this form.
+Let $`\varphi_1, \ldots, \varphi_n` be orthonormal in $`L^2(\mu)` and
+$`K = \operatorname{finiteRankKernel}(\varphi)` the kernel of the orthogonal projection onto their
+span. The labelled determinantal ensemble has density $`\det [K (x_i, x_j)] / n!` with respect to
+$`\mu^{\otimes n}`. Integrating out all but $`k` of its coordinates with Gaudin's lemma shows that
+its $`k`-point correlation function is the $`k \times k` kernel determinant $`\det [K (y_i, y_j)]`.
+Orthogonal polynomial ensembles, such as the eigenvalues of the GUE, are of this form.
 
 ## Main statements
 
-* `TauCeti.descFactorial_mul_lintegral_comp_determinantalEnsemble`: for an injective choice
-  `a` of `k` labels and every measurable `f ≥ 0`,
-  `n (n - 1) ⋯ (n - k + 1) 𝔼 f (x ∘ a) = ∫ f(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)`.
-* `TauCeti.map_comp_determinantalEnsemble`: the same statement for laws; the particles `x ∘ a`
-  have density `det [K (yᵢ, yⱼ)] / (n (n - 1) ⋯ (n - k + 1))`.
-* `TauCeti.lintegral_sum_embedding_comp_determinantalEnsemble`: summing over all injective
-  choices of `k` labels gives `𝔼 ∑ₐ f (x ∘ a) = ∫ f(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)` for every `k`
-  and every measurable `f ≥ 0`; for `k > n` both sides vanish.
-* `TauCeti.sum_map_comp_determinantalEnsemble`: the same statement for laws; the sum over the
-  injective choices `a` of `k` labels of the laws of `x ∘ a`, the `k`-th factorial moment measure
-  of the ensemble, is `det [K (yᵢ, yⱼ)] μ^⊗k(dy)`.
-* `TauCeti.integral_sum_embedding_comp_determinantalEnsemble`: the Bochner integral form
-  `𝔼 ∑ₐ F (x ∘ a) = ∫ F(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)` for every `F` integrable against the kernel
-  determinant, with `TauCeti.integrable_comp_determinantalEnsemble` for the integrability of each
-  term.
-* `TauCeti.isDeterminantal_determinantalEnsemble`: for measurable generators `φᵢ`, the point
-  measure `∑ᵢ δ_{xᵢ}` of the ensemble is a determinantal point process with kernel `K` with
-  respect to `μ`.
-* `TauCeti.exists_isDeterminantal_finiteRankKernel`: the projection kernel of a measurable
+* {forward}`TauCeti.descFactorial_mul_lintegral_comp_determinantalEnsemble`: for an injective choice
+  $`a` of $`k` labels and every measurable $`f \ge 0`,
+  $`n (n - 1) \cdots (n - k + 1) \, \mathbb{E} f(x \circ a) = \int f(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)`.
+* {forward}`TauCeti.map_comp_determinantalEnsemble`: the same statement for laws; the particles
+  $`x \circ a` have density $`\det [K (y_i, y_j)] / (n (n - 1) \cdots (n - k + 1))`.
+* {forward}`TauCeti.lintegral_sum_embedding_comp_determinantalEnsemble`: summing over all injective
+  choices of $`k` labels gives
+  $`\mathbb{E} \sum_a f(x \circ a) = \int f(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)` for every
+  $`k` and every measurable $`f \ge 0`; for $`k > n` both sides vanish.
+* {forward}`TauCeti.sum_map_comp_determinantalEnsemble`: the same statement for laws; the sum over
+  the injective choices $`a` of $`k` labels of the laws of $`x \circ a`, the $`k`-th factorial
+  moment measure of the ensemble, is $`\det [K (y_i, y_j)] \, \mu^{\otimes k}(dy)`.
+* {forward}`TauCeti.integral_sum_embedding_comp_determinantalEnsemble`: the Bochner integral form
+  $`\mathbb{E} \sum_a F(x \circ a) = \int F(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)` for every
+  $`F` integrable against the kernel determinant, with
+  {forward}`TauCeti.integrable_comp_determinantalEnsemble` for the integrability of each term.
+* {forward}`TauCeti.isDeterminantal_determinantalEnsemble`: for measurable generators $`\varphi_i`,
+  the point measure $`\sum_i \delta_{x_i}` of the ensemble is a determinantal point process with
+  kernel $`K` with respect to $`\mu`.
+* {forward}`TauCeti.exists_isDeterminantal_finiteRankKernel`: the projection kernel of a measurable
   orthonormal family is the kernel of a determinantal law on point measures.
-* `TauCeti.exists_isDeterminantal_projectionKernel`: the same for `projectionKernel φ J` and a
-  family `IsOrthonormalOn φ J μ`.
+* {forward}`TauCeti.exists_isDeterminantal_projectionKernel`: the same for
+  $`\operatorname{projectionKernel}(\varphi, J)` and a family
+  $`\operatorname{IsOrthonormalOn}(\varphi, J, \mu)`.
 
-The proof of `TauCeti.isDeterminantal_determinantalEnsemble` reads factorial count moments as sums
-over injective choices of labels, by `TauCeti.PointMeasure.factorialCountMoment_ofTuple`.
+The proof of {forward}`TauCeti.isDeterminantal_determinantalEnsemble` reads factorial count moments
+as sums over injective choices of labels, by
+{name}`TauCeti.PointMeasure.factorialCountMoment_ofTuple`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemma 3.2.2 and §4.2.
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, *Zeros of Gaussian Analytic Functions and
   Determinantal Point Processes*, AMS University Lecture Series 51 (2009), Lemma 4.5.1 and
@@ -78,9 +84,9 @@ section Ensemble
 variable {ι E 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] [MeasurableSpace E]
   {μ : Measure E} [SigmaFinite μ] {φ : ι → E → 𝕜}
 
-/-- Integrating a function of the particles with labels `a` against the labelled ensemble: after
-completing `a` to a bijection, the remaining `n - k` particles integrate the kernel determinant
-of the appended tuple, divided by `n!`. -/
+/-- Integrating a function of the particles with labels {lean}`a` against the labelled ensemble:
+after completing {lean}`a` to a bijection, the remaining $`n - k` particles integrate the kernel
+determinant of the appended tuple, divided by $`n!`. -/
 private theorem lintegral_comp_determinantalEnsemble_eq (hφ : ∀ i, AEMeasurable (φ i) μ)
     {k : ℕ} (a : Fin k ↪ ι) {f : (Fin k → E) → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f (x ∘ a) ∂determinantalEnsemble μ φ =
@@ -125,11 +131,13 @@ private theorem lintegral_comp_determinantalEnsemble_eq (hφ : ∀ i, AEMeasurab
   rw [Pi.mul_apply, hTe, hya, determinantalDensity_comp_equiv,
     ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_natCast, div_eq_mul_inv]
 
-/-- **The `k`-point marginals of a finite determinantal ensemble.** Let `φ` be an orthonormal
-family of `n` square-integrable functions and `a` an injective choice of `k` labels. Then
-`n (n - 1) ⋯ (n - k + 1) 𝔼 f (x ∘ a) = ∫ f(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)` for every measurable
-`f ≥ 0`, where `K = finiteRankKernel φ`: the particles with labels `a` have joint density
-`det [K (yᵢ, yⱼ)] / (n (n - 1) ⋯ (n - k + 1))`. -/
+/-- *The {lean}`k`-point marginals of a finite determinantal ensemble.* Let {lean}`φ` be an
+orthonormal family of $`n` square-integrable functions and {lean}`a` an injective choice of
+{lean}`k` labels. Then
+$`n (n - 1) \cdots (n - k + 1) \, \mathbb{E} f(x \circ a) = \int f(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)`
+for every measurable $`f \ge 0`, where $`K = \operatorname{finiteRankKernel}(\varphi)`: the
+particles with labels {lean}`a` have joint density
+$`\det [K (y_i, y_j)] / (n (n - 1) \cdots (n - k + 1))`. -/
 theorem descFactorial_mul_lintegral_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {k : ℕ}
     (a : Fin k ↪ ι) {f : (Fin k → E) → ℝ≥0∞} (hf : Measurable f) :
@@ -163,10 +171,11 @@ private theorem aemeasurable_re_det_submatrix {k : ℕ} (hφ : ∀ i, MemLp (φ 
     (aemeasurable_det_submatrix_finiteRankKernel (x := fun y ↦ y) fun p i ↦
       (hφ i).aemeasurable.comp_quasiMeasurePreserving (Measure.quasiMeasurePreserving_eval _ p))
 
-/-- **The law of `k` labelled particles** of a finite determinantal ensemble: for an orthonormal
-family `φ` of `n` square-integrable functions and an injective choice `a` of `k` labels, the
-particles `x ∘ a` have density `det [K (yᵢ, yⱼ)] / (n (n - 1) ⋯ (n - k + 1))` with respect to
-`μ^⊗k`, where `K = finiteRankKernel φ`. -/
+/-- *The law of {lean}`k` labelled particles* of a finite determinantal ensemble: for an orthonormal
+family {lean}`φ` of $`n` square-integrable functions and an injective choice {lean}`a` of {lean}`k`
+labels, the particles $`x \circ a` have density
+$`\det [K (y_i, y_j)] / (n (n - 1) \cdots (n - k + 1))` with respect to $`\mu^{\otimes k}`, where
+$`K = \operatorname{finiteRankKernel}(\varphi)`. -/
 theorem map_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {k : ℕ}
     (a : Fin k ↪ ι) :
@@ -184,11 +193,13 @@ theorem map_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     descFactorial_mul_lintegral_comp_determinantalEnsemble hφ horth a hf]
   exact lintegral_congr fun y ↦ by rw [Pi.mul_apply, mul_comm]
 
-/-- **The `k`-point correlation function of a finite determinantal ensemble** is the kernel
-determinant `det [K (yᵢ, yⱼ)]`, for `K = finiteRankKernel φ` and an orthonormal family `φ`:
-for every measurable `f ≥ 0`, the expected sum of `f (x ∘ a)` over the injective choices `a` of
-`k` labels is `∫ f(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)`. For `k` larger than the number `n` of particles
-there are no such choices, and the kernel determinants vanish because `K` has rank at most `n`. -/
+/-- *The {lean}`k`-point correlation function of a finite determinantal ensemble* is the kernel
+determinant $`\det [K (y_i, y_j)]`, for $`K = \operatorname{finiteRankKernel}(\varphi)` and an
+orthonormal family {lean}`φ`: for every measurable $`f \ge 0`, the expected sum of $`f (x \circ a)`
+over the injective choices $`a` of {lean}`k` labels is
+$`\int f(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)`. For {lean}`k` larger than the number $`n`
+of particles there are no such choices, and the kernel determinants vanish because $`K` has rank at
+most $`n`. -/
 theorem lintegral_sum_embedding_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) {k : ℕ}
     {f : (Fin k → E) → ℝ≥0∞} (hf : Measurable f) :
@@ -219,10 +230,12 @@ section Bochner
 
 variable {k : ℕ} {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The factorial moment measures of a finite determinantal ensemble.** For an orthonormal
-family `φ` of square-integrable functions, the sum over the injective choices `a` of `k` labels of
-the laws of the particles `x ∘ a` is the measure `det [K (yᵢ, yⱼ)] μ^⊗k(dy)`, where
-`K = finiteRankKernel φ`. For `k` larger than the number of particles both sides vanish. -/
+/-- *The factorial moment measures of a finite determinantal ensemble.* For an orthonormal family
+{lean}`φ` of square-integrable functions, the sum over the injective choices $`a` of {lean}`k`
+labels of the laws of the particles $`x \circ a` is the measure
+$`\det [K (y_i, y_j)] \, \mu^{\otimes k}(dy)`, where
+$`K = \operatorname{finiteRankKernel}(\varphi)`. For {lean}`k` larger than the number of particles
+both sides vanish. -/
 theorem sum_map_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) (k : ℕ) :
     ∑ a : Fin k ↪ ι, (determinantalEnsemble μ φ).map (fun x ↦ x ∘ a) =
@@ -253,8 +266,8 @@ private theorem integrable_sum_map_comp_determinantalEnsemble (hφ : ∀ i, MemL
       (.of_forall fun y ↦ (posSemidef_finiteRankKernel φ y).re_det_nonneg)]
   exact integrable_finsetSum_measure.1 hFs a (mem_univ a)
 
-/-- A function of `k` labelled particles of a finite determinantal ensemble is integrable as soon
-as it is integrable against the `k`-point correlation function `det [K (yᵢ, yⱼ)]`. -/
+/-- A function of {lean}`k` labelled particles of a finite determinantal ensemble is integrable as
+soon as it is integrable against the {lean}`k`-point correlation function $`\det [K (y_i, y_j)]`. -/
 theorem integrable_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {F : (Fin k → E) → G} (hF : Integrable (fun y ↦
@@ -265,10 +278,11 @@ theorem integrable_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
   exact (integrable_map_measure hFa.aestronglyMeasurable
     (MeasureTheory.measurable_comp_apply a).aemeasurable).1 hFa
 
-/-- **The `k`-point correlation identity for integrable functions.** For an orthonormal family
-`φ` of square-integrable functions and `K = finiteRankKernel φ`,
-`𝔼 ∑ₐ F (x ∘ a) = ∫ F(y) det [K (yᵢ, yⱼ)] dμ^⊗k(y)`, the sum running over the injective choices
-`a` of `k` labels, for every `F` integrable against the kernel determinant. -/
+/-- *The {lean}`k`-point correlation identity for integrable functions.* For an orthonormal family
+{lean}`φ` of square-integrable functions and $`K = \operatorname{finiteRankKernel}(\varphi)`,
+$`\mathbb{E} \sum_a F(x \circ a) = \int F(y) \det [K (y_i, y_j)] \, d\mu^{\otimes k}(y)`, the sum
+running over the injective choices $`a` of {lean}`k` labels, for every {lean}`F` integrable against
+the kernel determinant. -/
 theorem integral_sum_embedding_comp_determinantalEnsemble (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {F : (Fin k → E) → G} (hF : Integrable (fun y ↦
@@ -296,10 +310,12 @@ section PointProcess
 variable {S 𝕜 : Type*} [RCLike 𝕜] [TopologicalSpace S] [MeasurableSpace S] {μ : Measure S}
   [SigmaFinite μ] {n : ℕ} {φ : Fin n → S → 𝕜}
 
-/-- **A finite determinantal ensemble is a determinantal point process.** For measurable,
-square-integrable and orthonormal `φ₁, …, φₙ`, the point measure `∑ᵢ δ_{xᵢ}` of the labelled
-ensemble is a determinantal point process with kernel `finiteRankKernel φ` with respect to `μ`:
-its correlation functions are the kernel determinants `det [K (xᵢ, xⱼ)]`. -/
+/-- *A finite determinantal ensemble is a determinantal point process.* For measurable,
+square-integrable and orthonormal $`\varphi_1, \ldots, \varphi_n`, the point measure
+$`\sum_i \delta_{x_i}` of the labelled ensemble is a determinantal point process with kernel
+{lean}`finiteRankKernel φ` with respect to {lean}`μ`: its correlation functions are the kernel
+determinants $`\det [K (x_i, x_j)]`.
+-/
 theorem isDeterminantal_determinantalEnsemble (hφm : ∀ i, Measurable (φ i))
     (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) :
@@ -319,9 +335,10 @@ theorem isDeterminantal_determinantalEnsemble (hφm : ∀ i, Measurable (φ i))
       ((Matrix.of (finiteRankKernel φ)).submatrix y y).det))]
     simp only [Pi.one_apply, one_mul]
 
-/-- **Finite projection processes exist.** For a measurable family `φ` indexed by any finite type
-and orthonormal in `L²(μ)`, some probability measure on point measures is a determinantal point
-process, for the identity, with kernel `finiteRankKernel φ` with respect to `μ`. -/
+/-- *Finite projection processes exist.* For a measurable family {lean}`φ` indexed by any finite
+type and orthonormal in $`L^2(\mu)`, some probability measure on point measures is a determinantal
+point process, for the identity, with kernel {lean}`finiteRankKernel φ` with respect to {lean}`μ`.
+-/
 theorem exists_isDeterminantal_finiteRankKernel {ι : Type*} [Fintype ι] [DecidableEq ι]
     {φ : ι → S → 𝕜} (hφm : ∀ i, Measurable (φ i))
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) :
@@ -345,9 +362,10 @@ theorem exists_isDeterminantal_finiteRankKernel {ι : Type*} [Fintype ι] [Decid
   -- The witness is the law of `∑ᵢ δ_{xᵢ}` under the labelled determinantal ensemble.
   exact ⟨_, h.map.isProbabilityMeasure, h.map⟩
 
-/-- **Finite projection processes exist** (Hough–Krishnapur–Peres–Virág, Lemma 4.5.1): for `φ k`,
-`k ∈ J`, orthonormal in `L²(μ)`, some probability measure on point measures is a determinantal
-point process, for the identity, with kernel `projectionKernel φ J` with respect to `μ`. -/
+/-- *Finite projection processes exist* (Hough–Krishnapur–Peres–Virág, Lemma 4.5.1): for
+$`\varphi k`, $`k \in J`, orthonormal in $`L^2(\mu)`, some probability measure on point measures is
+a determinantal point process, for the identity, with kernel {lean}`projectionKernel φ J` with
+respect to {lean}`μ`. -/
 theorem exists_isDeterminantal_projectionKernel {ι : Type*} [DecidableEq ι] {φ : ι → S → 𝕜}
     {J : Finset ι} (hφ : IsOrthonormalOn φ J μ) :
     ∃ L : Measure (PointMeasure S), IsProbabilityMeasure L ∧

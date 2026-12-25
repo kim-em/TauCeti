@@ -16,62 +16,69 @@ import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Probability.Exchangeability.ConditionallyIID.WeakConvergence
 import TauCeti.Topology.Instances.EReal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large deviation lower bounds for beta-gas empirical measures
 
-For `N` particles the beta-gas weight is `w(x) = exp (-(β N / 2) ∑ V(xᵢ)) ∏_{i<j} |xᵢ - xⱼ| ^ β`.
-This file proves the lower-bound half of the large deviation estimates at speed `N²` for the law
-of the empirical measure `L_N` under the unnormalized gas (Anderson–Guionnet–Zeitouni,
-Theorem 2.6.1). When `V` is continuous and the kernel `(V(x) + V(y)) / 2 - log |x - y|` is
-bounded below, every neighbourhood `U` of every probability measure `μ` satisfies
+For $`N` particles the beta-gas weight is
+$`w(x) = \exp\left(-\frac{\beta N}{2} \sum_i V(x_i)\right) \prod_{i<j} |x_i - x_j|^{\beta}`. This
+file proves the lower-bound half of the large deviation estimates at speed $`N^2` for the law of the
+empirical measure $`L_N` under the unnormalized gas (Anderson–Guionnet–Zeitouni, Theorem 2.6.1).
+When $`V` is continuous and the kernel $`(V(x) + V(y)) / 2 - \log |x - y|` is bounded below, every
+neighbourhood $`U` of every probability measure $`\mu` satisfies
 
-`liminf N⁻² log ∫_{L_N ∈ U} w ≥ -(β / 2) E_V(μ)`,
+$`\liminf N^{-2} \log \int_{L_N \in U} w \ge -(\beta / 2) E_V(\mu)`,
 
-where `E_V(μ)` (`TauCeti.Probability.logarithmicEnergy`) is the weighted logarithmic energy: the
-extended integral against `μ ⊗ μ` of the kernel `(V(x) + V(y)) / 2 - log |x - y|`
-(`TauCeti.Probability.logarithmicEnergyKernel`), which is `+∞` on the diagonal. When `V` and
-`log |x - y|` are integrable and the diagonal is `μ ⊗ μ`-null, it equals
-`∫ V dμ - ∫∫ log |x - y| dμ dμ` (`TauCeti.Probability.logarithmicEnergy_eq_integral_sub`).
+where $`E_V(\mu)` ({name}`TauCeti.Probability.logarithmicEnergy`) is the weighted logarithmic
+energy: the extended integral against $`\mu \otimes \mu` of the kernel
+$`(V(x) + V(y)) / 2 - \log |x - y|` ({name}`TauCeti.Probability.logarithmicEnergyKernel`), which is
+$`+\infty` on the diagonal. When $`V` and $`\log |x - y|` are integrable and the diagonal is
+$`\mu \otimes \mu`-null, it equals $`\int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu`
+({name}`TauCeti.Probability.logarithmicEnergy_eq_integral_sub`).
 
-At a measure `μ` with a bounded density for which `V` is integrable, the configurations near `μ`
-are sampled rather than constructed. Under the product law `μ^⊗N` the empirical measure of the
-sample concentrates at `μ`
-(`TauCeti.Probability.tendsto_pi_empiricalMeasureOfFintype_preimage_nhds`), so the sets
-`A_N = {L_N ∈ U}` have probability tending to one, and Gibbs' lower bound on such sets
-(`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight`) gives the rate.
+At a measure $`\mu` with a bounded density for which $`V` is integrable, the configurations near
+$`\mu` are sampled rather than constructed. Under the product law $`\mu^{\otimes N}` the empirical
+measure of the sample concentrates at $`\mu`
+({name}`TauCeti.Probability.tendsto_pi_empiricalMeasureOfFintype_preimage_nhds`), so the sets
+$`A_N = \{L_N \in U\}` have probability tending to one, and Gibbs' lower bound on such sets
+({name}`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight`) gives the
+rate.
 
-A general `μ` is reached by two approximations along which the energy converges; the bound passes
-to the limit because every neighbourhood of `μ` is a neighbourhood of the late approximants.
-First `μ` is conditioned on `[-k, k]`
-(`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`). Then a measure carried by a
-bounded interval is smoothed by the uniform law on `[0, ε]`
-(`MeasureTheory.ProbabilityMeasure.uniformSmoothing`), which gives density at most `ε⁻¹` and,
-since convolution only lowers the logarithmic self-energy
-(`MeasureTheory.integral_log_abs_sub_prod_le_conv`), energy at most that of the measure up to
-the change of `∫ V`; lower semicontinuity of the energy gives the matching lower limit. The
-matching upper bounds are in `TauCeti.Probability.Distributions.BetaGas.LargeDeviation.UpperBound`.
+A general $`\mu` is reached by two approximations along which the energy converges; the bound passes
+to the limit because every neighbourhood of $`\mu` is a neighbourhood of the late approximants.
+First $`\mu` is conditioned on $`[-k, k]`
+({name}`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`). Then a measure carried by
+a bounded interval is smoothed by the uniform law on $`[0, \varepsilon]`
+({name}`MeasureTheory.ProbabilityMeasure.uniformSmoothing`), which gives density at most
+$`\varepsilon^{-1}` and, since convolution only lowers the logarithmic self-energy
+({name}`MeasureTheory.integral_log_abs_sub_prod_le_conv`), energy at most that of the measure up to
+the change of $`\int V`; lower semicontinuity of the energy gives the matching lower limit. The
+matching upper bounds are in
+{module}`TauCeti.Probability.Distributions.BetaGas.LargeDeviation.UpperBound`.
 
 ## Main results
 
-* `TauCeti.Probability.le_liminf_setLIntegral_betaGasWeight`: Gibbs' lower bound, in terms of the
-  weighted logarithmic energy of a measure with a bounded density, on sets of configurations of
-  probability tending to one under its product law.
-* `TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds`: the local lower bound at a measure
-  with a bounded density, in terms of its weighted logarithmic energy.
-* `TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds_of_continuous`: the local lower bound
-  at every probability measure, for continuous `V`.
-* `TauCeti.Probability.le_liminf_betaGasWeight_of_isOpen`: the open-set lower bound.
-* `TauCeti.Probability.le_liminf_log_betaGasPartitionFunction`: the free-energy lower bound
-  `liminf N⁻² log Z_N ≥ -(β / 2) inf E_V` for a continuous potential whose confinement term tends
-  to infinity, with `exp (-(β / 2) V)` integrable.
-* `TauCeti.Probability.iInf_nhds_liminf_betaGasWeight_eq` and
-  `TauCeti.Probability.iInf_nhds_limsup_betaGasWeight_eq`: with the upper bound, the local
-  exponential rate at every `μ` is exactly `-(β / 2) E_V(μ)`.
+* {forward}`TauCeti.Probability.le_liminf_setLIntegral_betaGasWeight`: Gibbs' lower bound, in terms
+  of the weighted logarithmic energy of a measure with a bounded density, on sets of configurations
+  of probability tending to one under its product law.
+* {forward}`TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds`: the local lower bound at a
+  measure with a bounded density, in terms of its weighted logarithmic energy.
+* {forward}`TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds_of_continuous`: the local lower
+  bound at every probability measure, for continuous $`V`.
+* {forward}`TauCeti.Probability.le_liminf_betaGasWeight_of_isOpen`: the open-set lower bound.
+* {forward}`TauCeti.Probability.le_liminf_log_betaGasPartitionFunction`: the free-energy lower bound
+  $`\liminf N^{-2} \log Z_N \ge -(\beta / 2) \inf E_V` for a continuous potential whose confinement
+  term tends to infinity, with $`\exp (-(\beta / 2) V)` integrable.
+* {forward}`TauCeti.Probability.iInf_nhds_liminf_betaGasWeight_eq` and
+  {forward}`TauCeti.Probability.iInf_nhds_limsup_betaGasWeight_eq`: with the upper bound, the local
+  exponential rate at every $`\mu` is exactly $`-(\beta / 2) E_V(\mu)`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.6.1, Theorem 2.6.1 and its proof, pp. 73–79.
 -/
 
@@ -86,10 +93,12 @@ namespace TauCeti.Probability
 
 variable {V : ℝ → ℝ} {β : ℝ}
 
-/-- **Gibbs' lower bound in energy form.** Let `V` have kernel bounded below and let a probability
-measure `μ ≤ c • volume`, for a finite `c`, integrate `V`. If sets `A_N` of configurations of
-`N = n + 1` particles have probability tending to one under `μ^⊗N`, then under the unnormalized
-beta gas they have liminf rate at speed `N²` at least `-(β / 2) E_V(μ)`. -/
+/-- *Gibbs' lower bound in energy form.* Let {lean}`V` have kernel bounded below and let a
+probability measure {lean}`(μ : Measure ℝ) ≤ c • volume`, for a finite {lean}`c`, integrate
+{lean}`V`. If sets $`A_N` of configurations of $`N = n + 1` particles have probability tending to
+one under $`\mu^{\otimes N}`, then under the unnormalized beta gas they have liminf rate at speed
+$`N^2` at least $`-(\beta / 2) E_V(\mu)`.
+-/
 theorem le_liminf_setLIntegral_betaGasWeight {μ : ProbabilityMeasure ℝ} {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : (μ : Measure ℝ) ≤ c • volume) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (hV : Integrable V μ)
@@ -110,10 +119,11 @@ theorem le_liminf_setLIntegral_betaGasWeight {μ : ProbabilityMeasure ℝ} {c : 
   rw [ProbabilityMeasure.toMeasure_prod] at hlog ⊢
   exact le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight hc hμ hV hlog hA hA1
 
-/-- **Local lower bound at a measure with a bounded density.** Let `V` have kernel bounded below
-and let a probability measure `μ ≤ c • volume`, for a finite `c`, integrate `V`. Then every
-neighbourhood `U` of `μ` has, under the law of the empirical measure of the unnormalized beta gas
-of `N = n + 1` particles, liminf rate at speed `N²` at least `-(β / 2) E_V(μ)`. -/
+/-- *Local lower bound at a measure with a bounded density.* Let {lean}`V` have kernel bounded below
+and let a probability measure {lean}`(μ : Measure ℝ) ≤ c • volume`, for a finite {lean}`c`,
+integrate {lean}`V`. Then every neighbourhood {lean}`U` of {lean}`μ` has, under the law of the
+empirical measure of the unnormalized beta gas of $`N = n + 1` particles, liminf rate at speed
+$`N^2` at least $`-(\beta / 2) E_V(\mu)`. -/
 theorem le_liminf_betaGasWeight_of_mem_nhds {μ : ProbabilityMeasure ℝ} {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : (μ : Measure ℝ) ≤ c • volume) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (hV : Integrable V μ)
@@ -135,9 +145,9 @@ theorem le_liminf_betaGasWeight_of_mem_nhds {μ : ProbabilityMeasure ℝ} {c : �
 
 /-! ### Smoothing a measure of bounded support -/
 
-/-- At a measure `μ` of finite energy with `V` integrable, the energy of the uniform smoothing at
-a scale `ε > 0` is at most its potential term minus the pair-logarithm integral of `μ`, since
-convolution only raises the pair-logarithm integral. -/
+/-- At a measure {lean}`μ` of finite energy with {lean}`V` integrable, the energy of the uniform
+smoothing at a scale $`\varepsilon > 0` is at most its potential term minus the pair-logarithm
+integral of {lean}`μ`, since convolution only raises the pair-logarithm integral. -/
 private theorem logarithmicEnergy_uniformSmoothing_le {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) {μ : ProbabilityMeasure ℝ}
     (hfin : logarithmicEnergy V μ ≠ ⊤) (hVμ : Integrable V (μ : Measure ℝ)) {ε : ℝ}
@@ -157,11 +167,12 @@ private theorem logarithmicEnergy_uniformSmoothing_le {a : ℝ}
   rw [ProbabilityMeasure.coe_uniformSmoothing] at hlogν ⊢
   exact EReal.coe_le_coe_iff.2 (sub_le_sub_left (integral_log_abs_sub_prod_le_conv _ hlogμ hlogν) _)
 
-/-- **Recovery sequence for a measure of bounded support.** Let `V` be continuous with the kernel
-`(V(x) + V(y)) / 2 - log |x - y|` bounded below, and let `μ` be a probability measure carried by
-a bounded interval `[-M, M]`. Then `μ` is the weak limit of probability measures `ν n` with
-bounded densities, against which `V` is integrable, whose weighted logarithmic energies converge
-to that of `μ`: the smoothings of `μ` by the uniform law on `[0, (n + 1)⁻¹]`. -/
+/-- *Recovery sequence for a measure of bounded support.* Let {lean}`V` be continuous with the
+kernel $`(V(x) + V(y)) / 2 - \log |x - y|` bounded below, and let {lean}`μ` be a probability measure
+carried by a bounded interval $`[-M, M]`. Then {lean}`μ` is the weak limit of probability measures
+$`\nu n` with bounded densities, against which {lean}`V` is integrable, whose weighted logarithmic
+energies converge to that of {lean}`μ`: the smoothings of {lean}`μ` by the uniform law on
+$`[0, (n + 1)^{-1}]`. -/
 private theorem exists_tendsto_logarithmicEnergy_of_ae_mem_Icc (hV : Continuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) {μ : ProbabilityMeasure ℝ} {M : ℝ}
     (hM : ∀ᵐ x ∂(μ : Measure ℝ), x ∈ Icc (-M) M) :
@@ -205,7 +216,8 @@ private theorem exists_tendsto_logarithmicEnergy_of_ae_mem_Icc (hV : Continuous 
   filter_upwards [hlim.eventually (gt_mem_nhds hy)] with n hn using
     (logarithmicEnergy_uniformSmoothing_le ha hfin hVμ (hεpos n) (hνV n)).trans_lt hn
 
-/-- A lower bound at measures `ν n` passes to their weak limit `μ` once the energies converge. -/
+/-- A lower bound at measures $`\nu n` passes to their weak limit {lean}`μ` once the energies
+converge. -/
 private theorem le_of_tendsto_logarithmicEnergy {ν : ℕ → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} (hνμ : Tendsto ν atTop (𝓝 μ))
     (hE : Tendsto (fun n ↦ logarithmicEnergy V (ν n)) atTop (𝓝 (logarithmicEnergy V μ)))
@@ -232,14 +244,14 @@ private theorem le_liminf_betaGasWeight_of_mem_nhds_of_ae_mem_Icc (hV : Continuo
   obtain ⟨c, hc, hle⟩ := hνle n
   exact le_liminf_betaGasWeight_of_mem_nhds hc hle ha (hνV n) hn
 
-/-- **Local large deviation lower bound for the beta gas.** Let `V` be continuous with the
-kernel `(V(x) + V(y)) / 2 - log |x - y|` bounded below. Then at every probability measure `μ` on
-`ℝ`, every neighbourhood `U` of `μ` satisfies
-`liminf N⁻² log ∫_{L_N ∈ U} w ≥ -(β / 2) E_V(μ)` for the unnormalized beta-gas weight `w`
-(Anderson–Guionnet–Zeitouni, Theorem 2.6.1, lower bound). The bound at measures with bounded
-densities (`TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds`) reaches `μ` through
-measures of bounded support
-(`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`) and their uniform
+/-- *Local large deviation lower bound for the beta gas.* Let {lean}`V` be continuous with the
+kernel $`(V(x) + V(y)) / 2 - \log |x - y|` bounded below. Then at every probability measure
+{lean}`μ` on $`\mathbb{R}`, every neighbourhood {lean}`U` of {lean}`μ` satisfies
+$`\liminf N^{-2} \log \int_{L_N \in U} w \ge -(\beta / 2) E_V(\mu)` for the unnormalized beta-gas
+weight $`w` (Anderson–Guionnet–Zeitouni, Theorem 2.6.1, lower bound). The bound at measures with
+bounded densities ({name}`TauCeti.Probability.le_liminf_betaGasWeight_of_mem_nhds`) reaches
+{lean}`μ` through measures of bounded support
+({name}`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`) and their uniform
 smoothings, along which the energies converge. -/
 theorem le_liminf_betaGasWeight_of_mem_nhds_of_continuous (hV : Continuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) {μ : ProbabilityMeasure ℝ}
@@ -254,10 +266,10 @@ theorem le_liminf_betaGasWeight_of_mem_nhds_of_continuous (hV : Continuous V) {a
   obtain ⟨M, hM⟩ := hνM n
   exact le_liminf_betaGasWeight_of_mem_nhds_of_ae_mem_Icc hV ha hM hn
 
-/-- **Open-set lower bound.** For a continuous `V` with the kernel
-`(V(x) + V(y)) / 2 - log |x - y|` bounded below and `β > 0`, the law of the empirical measure
-under the unnormalized beta gas gives a weakly open set `U` of probability measures mass at least
-`exp (-(β / 2) N² inf_U E_V)` on the exponential scale `N²`. -/
+/-- *Open-set lower bound.* For a continuous {lean}`V` with the kernel
+$`(V(x) + V(y)) / 2 - \log |x - y|` bounded below and $`\beta > 0`, the law of the empirical measure
+under the unnormalized beta gas gives a weakly open set {lean}`U` of probability measures mass at
+least $`\exp (-(\beta / 2) N^2 \inf_U E_V)` on the exponential scale $`N^2`. -/
 theorem le_liminf_betaGasWeight_of_isOpen (hV : Continuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (hβ : 0 < β)
     {U : Set (ProbabilityMeasure ℝ)} (hU : IsOpen U) :
@@ -273,11 +285,11 @@ theorem le_liminf_betaGasWeight_of_isOpen (hV : Continuous V) {a : ℝ}
   exact iSup_le fun μ ↦
     le_liminf_betaGasWeight_of_mem_nhds_of_continuous hV ha (hU.mem_nhds μ.property)
 
-/-- **Free-energy lower bound.** For a continuous potential `V` whose confinement term tends to
-infinity, with `exp (-(β / 2) V)` integrable, the partition function of `N` particles is at least
-`exp (-(β / 2) N² inf E_V)` on the exponential scale `N²`:
-`liminf N⁻² log Z_N ≥ -(β / 2) inf E_V`. This is the open-set lower bound of the unnormalized gas
-applied to the whole space. -/
+/-- *Free-energy lower bound.* For a continuous potential {lean}`V` whose confinement term tends to
+infinity, with $`\exp (-(\beta / 2) V)` integrable, the partition function of $`N` particles is at
+least $`\exp (-(\beta / 2) N^2 \inf E_V)` on the exponential scale $`N^2`:
+$`\liminf N^{-2} \log Z_N \ge -(\beta / 2) \inf E_V`. This is the open-set lower bound of the
+unnormalized gas applied to the whole space. -/
 theorem le_liminf_log_betaGasPartitionFunction (hV : Continuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) :
@@ -292,9 +304,10 @@ theorem le_liminf_log_betaGasPartitionFunction (hV : Continuous V)
   rw [map_withDensity_betaGasWeight_univ (integrable_betaGasWeight_of_tendsto_logarithmicConfinement
     hV.lowerSemicontinuous hconf hint (n + 1))]
 
-/-- **Local rate of the unnormalized beta gas, lower limits.** For a continuous `V` with the
-kernel `(V(x) + V(y)) / 2 - log |x - y|` bounded below and `exp (-(β / 2) V)` integrable, the
-lower exponential rate of the neighbourhoods of `μ` is exactly `-(β / 2) E_V(μ)`. -/
+/-- *Local rate of the unnormalized beta gas, lower limits.* For a continuous {lean}`V` with the
+kernel $`(V(x) + V(y)) / 2 - \log |x - y|` bounded below and $`\exp (-(\beta / 2) V)` integrable,
+the lower exponential rate of the neighbourhoods of {lean}`μ` is exactly $`-(\beta / 2) E_V(\mu)`.
+-/
 theorem iInf_nhds_liminf_betaGasWeight_eq (hV : Continuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) (μ : ProbabilityMeasure ℝ) :
@@ -306,9 +319,10 @@ theorem iInf_nhds_liminf_betaGasWeight_eq (hV : Continuous V) {a : ℝ}
       (iInf_nhds_limsup_betaGasWeight_le hV.lowerSemicontinuous ha hint μ))
     (le_iInf₂ fun _ hU ↦ le_liminf_betaGasWeight_of_mem_nhds_of_continuous hV ha hU)
 
-/-- **Local rate of the unnormalized beta gas, upper limits.** For a continuous `V` with the
-kernel `(V(x) + V(y)) / 2 - log |x - y|` bounded below and `exp (-(β / 2) V)` integrable, the
-upper exponential rate of the neighbourhoods of `μ` is exactly `-(β / 2) E_V(μ)`. -/
+/-- *Local rate of the unnormalized beta gas, upper limits.* For a continuous {lean}`V` with the
+kernel $`(V(x) + V(y)) / 2 - \log |x - y|` bounded below and $`\exp (-(\beta / 2) V)` integrable,
+the upper exponential rate of the neighbourhoods of {lean}`μ` is exactly $`-(\beta / 2) E_V(\mu)`.
+-/
 theorem iInf_nhds_limsup_betaGasWeight_eq (hV : Continuous V) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ exp (-(β / 2) * V y)) (μ : ProbabilityMeasure ℝ) :

@@ -8,17 +8,20 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choices by well-founded recursion
 
-A function can be built one point at a time along a well-founded relation `r`, when the
-admissible values at a point only depend on the values already chosen at its `r`-predecessors.
+A function can be built one point at a time along a well-founded relation $`r`, when the
+admissible values at a point only depend on the values already chosen at its $`r`-predecessors.
 This is the existence statement behind such constructions, with the recursion itself hidden: it
-runs along the transitive closure of `r`, so `r` need not be transitive.
+runs along the transitive closure of $`r`, so $`r` need not be transitive.
 
-Dually, a nonempty finite set has an element that is `r`-related to no element of the set, the
-starting point of a descent that removes such elements one at a time. For a transitive `r`, every
+Dually, a nonempty finite set has an element that is $`r`-related to no element of the set, the
+starting point of a descent that removes such elements one at a time. For a transitive $`r`, every
 element is minimal or lies above a minimal element. On a finite type every strict total order is a
 well-order.
 
@@ -27,16 +30,16 @@ strictly increasing along each dependency.
 
 ## Main results
 
-* `WellFounded.exists_nat_level_of_finset`: finite dependency sets along a well-founded
+* {forward}`WellFounded.exists_nat_level_of_finset`: finite dependency sets along a well-founded
   relation admit natural-number levels strictly increasing along dependencies.
-* `WellFounded.exists_forall_of_forall_exists`: if an admissible value exists at every point as
-  soon as the values at its `r`-predecessors are admissible, then some function takes admissible
-  values everywhere.
-* `WellFounded.exists_mem_forall_not_rel`: a nonempty finite set has an element `a` with `r a b`
-  for no `b` in the set.
-* `WellFounded.exists_minimal_eq_or_rel`: for a transitive `r`, every element is `r`-minimal or
-  lies above an `r`-minimal element.
-* `Finite.isWellOrder`: a strict total order on a finite type is a well-order.
+* {forward}`WellFounded.exists_forall_of_forall_exists`: if an admissible value exists at every
+  point as soon as the values at its $`r`-predecessors are admissible, then some function takes
+  admissible values everywhere.
+* {forward}`WellFounded.exists_mem_forall_not_rel`: a nonempty finite set has an element $`a` with
+  $`r(a, b)` for no $`b` in the set.
+* {forward}`WellFounded.exists_minimal_eq_or_rel`: for a transitive $`r`, every element is
+  $`r`-minimal or lies above an $`r`-minimal element.
+* {forward}`Finite.isWellOrder`: a strict total order on a finite type is a well-order.
 -/
 
 public section
@@ -47,10 +50,11 @@ universe u v
 
 open Relation
 
-/-- **Choices by well-founded recursion.** Let `V F x v` say that `v` is an admissible value at
-`x`, in a type `X x`, for a dependent function `F`, depending only on the values of `F` at the
-`r`-predecessors of `x`. If an admissible value exists at `x` as soon as `F` takes admissible
-values at all `r`-predecessors of `x`, then some function takes admissible values everywhere. -/
+/-- *Choices by well-founded recursion.* Let $`V(F, x, v)` say that $`v` is an admissible value at
+$`x`, in a type $`X(x)`, for a dependent function $`F`, depending only on the values of $`F` at the
+{lean}`r`-predecessors of $`x`. If an admissible value exists at $`x` as soon as $`F` takes
+admissible values at all {lean}`r`-predecessors of $`x`, then some function takes admissible values
+everywhere. -/
 theorem exists_forall_of_forall_exists {α : Type u} {X : α → Sort v} [∀ x, Nonempty (X x)]
     {r : α → α → Prop} (hr : WellFounded r) (V : (∀ x, X x) → ∀ x, X x → Prop)
     (hV : ∀ ⦃x v⦄ ⦃F F' : ∀ x, X x⦄, (∀ y, r y x → F y = F' y) → V F x v → V F' x v)
@@ -77,10 +81,10 @@ theorem exists_forall_of_forall_exists {α : Type u} {X : α → Sort v} [∀ x,
   rw [dite_eq_left hc]
   exact hV (fun y hy ↦ hF y (.single hy)) (hex x _ hc).choose_spec
 
-/-- **Maximal elements for a well-founded relation.** A nonempty finite set contains an element `a`
-that is related to no element of the set: `r a b` fails for every `b` in it. This is the converse
-direction of `WellFounded.has_min`, and it needs finiteness: on `ℕ` with `<`, the whole set has no
-such element. -/
+/-- *Maximal elements for a well-founded relation.* A nonempty finite set contains an element $`a`
+that is related to no element of the set: $`r(a, b)` fails for every $`b` in it. This is the
+converse direction of {name}`WellFounded.has_min`, and it needs finiteness: on $`\mathbb{N}` with
+{lean}`(· < · : ℕ → ℕ → Prop)`, the whole set has no such element. -/
 theorem exists_mem_forall_not_rel {α : Type u} {r : α → α → Prop} (hr : WellFounded r)
     {s : Set α} (hs : s.Finite) (hne : s.Nonempty) : ∃ a ∈ s, ∀ b ∈ s, ¬r a b := by
   -- On the finite set `s`, the converse of the transitive closure of `r` is a strict order,
@@ -93,10 +97,10 @@ theorem exists_mem_forall_not_rel {α : Type u} {r : α → α → Prop} (hr : W
     ⟨⟨hne.some, hne.some_mem⟩, Set.mem_univ _⟩
   exact ⟨a.val, a.property, fun b hb hab ↦ ha ⟨b, hb⟩ (Set.mem_univ _) (.single hab)⟩
 
-/-- **Minimal elements below a given one.** For a transitive well-founded relation `r`, every
-element `a` is `r`-minimal or lies above an `r`-minimal element `b`, that is `r b a`.
-Transitivity is needed: if `r` on `Fin 3` relates only `0` to `1` and `1` to `2`, the only
-`r`-minimal element `0` is neither `2` nor related to `2`. -/
+/-- *Minimal elements below a given one.* For a transitive well-founded relation {lean}`r`, every
+element {lean}`a` is {lean}`r`-minimal or lies above an {lean}`r`-minimal element $`b`, that is
+$`r(b, a)`. Transitivity is needed: if {lean}`r` on {lean}`Fin 3` relates only $`0` to $`1` and $`1`
+to $`2`, the only {lean}`r`-minimal element $`0` is neither $`2` nor related to $`2`. -/
 theorem exists_minimal_eq_or_rel {α : Type u} {r : α → α → Prop} (hr : WellFounded r)
     (htrans : ∀ {a b c}, r a b → r b c → r a c) (a : α) :
     ∃ b, (∀ c, ¬r c b) ∧ (b = a ∨ r b a) := by
@@ -127,7 +131,7 @@ end WellFounded
 namespace Finite
 
 /-- A strict total order on a finite type is a well-order. This is not an instance, since
-`IsWellOrder` already gives `IsStrictTotalOrder` and the two would loop. -/
+{name}`IsWellOrder` already gives {name}`IsStrictTotalOrder` and the two would loop. -/
 theorem isWellOrder {α : Type*} [Finite α] (r : α → α → Prop) [IsStrictTotalOrder α r] :
     IsWellOrder α r where
   wf := wellFounded_of_trans_of_irrefl r

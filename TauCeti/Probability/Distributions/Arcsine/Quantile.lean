@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.Arcsine.Cdf
 public import TauCeti.Probability.Quantile
 
+set_option doc.verso true
+
 /-!
 # Arcsine quantiles
 
-At an interior probability level `u`, the arcsine quantile is `sin (π * u / 2) ^ 2`.
+At an interior probability level $`u`, the arcsine quantile is $`\sin (\pi \cdot u / 2)^2`.
 This formula gives continuity in the level and one-sided limits at the support endpoints.
-The endpoint limits are stated in `EReal`, without assigning endpoint quantile values.
+The endpoint limits are stated in {name}`EReal`, without assigning endpoint quantile values.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 25.
 -/
 
@@ -29,7 +31,7 @@ open Filter MeasureTheory ProbabilityTheory Real Set Topology
 
 namespace TauCeti.Probability
 
-/-- The arcsine quantile is `sin (π * u / 2) ^ 2` at every interior probability level. -/
+/-- The arcsine quantile is {lean}`sin (π * u / 2) ^ 2` at every interior probability level. -/
 theorem quantile_arcsineMeasure {u : ℝ} (hu : u ∈ Ioo 0 1) :
     arcsineMeasure.quantile u = sin (π * u / 2) ^ 2 := by
   have ht0 : 0 ≤ π * u / 2 := div_nonneg (mul_nonneg pi_pos.le hu.1.le) (by norm_num)

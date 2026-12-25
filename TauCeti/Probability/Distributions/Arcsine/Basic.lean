@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # The arcsine distribution
 
@@ -14,12 +16,12 @@ The arcsine distribution on the unit interval is the beta distribution with both
 parameters equal to one half. This file records the measure-level definition, its exact
 topological support, natural moments, mean, variance, and exponential-integrability domain.
 Defining the law as a beta measure makes these results direct specializations of the beta theory.
-The corresponding `ProbabilityTheory.HasLaw` results expose the same support, moment, and
+The corresponding {name}`ProbabilityTheory.HasLaw` results expose the same support, moment, and
 exponential-integrability facts for random variables carrying the arcsine law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 25.
 -/
 
@@ -31,7 +33,7 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- The arcsine law on `[0, 1]`, realized as the beta law with shapes `(1 / 2, 1 / 2)`. -/
+/-- The arcsine law on $`[0, 1]`, realized as the beta law with shapes $`(1 / 2, 1 / 2)`. -/
 def arcsineMeasure : Measure ℝ :=
   betaMeasure (1 / 2) (1 / 2)
 

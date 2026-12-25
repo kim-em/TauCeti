@@ -19,41 +19,50 @@ import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Independence.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deterministic Wiener integral
 
-For a real pre-Brownian motion and a finite horizon `T`, `wienerIntegral` constructs
-an isometric real linear map from `L²((0,T],dt)` to `L²(P)`. It sends the indicator of
-an initial interval to the Brownian evaluation at its clipped endpoint. Thus the
-construction needs only the finite-dimensional Brownian laws, not path regularity
-or a filtration. It is an integral of deterministic integrands, not a construction
-of integration for random predictable integrands.
+For a real pre-Brownian motion and a finite horizon $`T`,
+{forward (full := ProbabilityTheory.IsPreBrownianReal.wienerIntegral)}`wienerIntegral` constructs an
+isometric real linear map from $`L^2((0,T],dt)` to $`L^2(P)`. It sends the indicator of an initial
+interval to the Brownian evaluation at its clipped endpoint. Thus the construction needs only the
+finite-dimensional Brownian laws, not path regularity or a filtration. It is an integral of
+deterministic integrands, not a construction of integration for random predictable integrands.
 
-The integrals form a jointly Gaussian family (`isGaussianProcess_wienerIntegral`),
-with mean zero, covariance equal to the time-`L²` inner product, and variance equal to
-the squared time-`L²` norm. Interval formulas and uniqueness among continuous linear
-maps characterize the construction. Extension by zero to longer horizons and changes
-of Brownian version almost surely at each time preserve the integral. Linearity,
-isometry and preservation of inner products are provided by its bundled type.
+The integrals form a jointly Gaussian family
+({forward (full := ProbabilityTheory.IsPreBrownianReal.isGaussianProcess_wienerIntegral)}`isGaussianProcess_wienerIntegral`),
+with mean zero, covariance equal to the time-$`L^2` inner product, and variance equal to the squared
+time-$`L^2` norm. Interval formulas and uniqueness among continuous linear maps characterize the
+construction. Extension by zero to longer horizons and changes of Brownian version almost surely at
+each time preserve the integral. Linearity, isometry and preservation of inner products are provided
+by its bundled type.
 
-For a function `f` square integrable on `(0,T]`, the integral is centered Gaussian with
-variance `∫₀ᵀ f²` (`hasLaw_wienerIntegral_toLp`), so `E[exp (q ∫₀ᵀ f dB)] = exp (q² ∫₀ᵀ f² / 2)`
-(`integral_exp_mul_wienerIntegral_toLp`), and the increment of the integrals of `f`
-from horizon `s` to horizon `T` has variance `∫ₛᵀ f²`. A Wiener integral is almost everywhere
-measurable for every sigma-algebra making the Brownian values up to the horizon measurable.
-Such an increment is almost everywhere measurable for the Brownian increments after `s`;
-hence, for a Brownian motion relative to a filtration, it is independent of the past at `s`
-(`TauCeti.Probability.IsFilteredPreBrownianReal.indep_wienerIntegral_sub`). These are the
-facts needed to treat `t ↦ ∫₀ᵗ f dB` as a process with independent Gaussian increments.
+For a function $`f` square integrable on $`(0,T]`, the integral is centered Gaussian with variance
+$`\int_0^T f^2`
+({forward (full := ProbabilityTheory.IsPreBrownianReal.hasLaw_wienerIntegral_toLp)}`hasLaw_wienerIntegral_toLp`),
+so $`E\left[\exp\left(q \int_0^T f \, dB\right)\right] = \exp\left(q^2 \int_0^T f^2 / 2\right)`
+({forward (full := ProbabilityTheory.IsPreBrownianReal.integral_exp_mul_wienerIntegral_toLp)}`integral_exp_mul_wienerIntegral_toLp`),
+and the increment of the integrals of $`f` from horizon $`s` to horizon $`T` has variance
+$`\int_s^T f^2`. A Wiener integral is almost everywhere measurable for every sigma-algebra making
+the Brownian values up to the horizon measurable. Such an increment is almost everywhere measurable
+for the Brownian increments after $`s`; hence, for a Brownian motion relative to a filtration, it is
+independent of the past at $`s`
+({forward}`TauCeti.Probability.IsFilteredPreBrownianReal.indep_wienerIntegral_sub`). These are the
+facts needed to treat $`t \mapsto \int_0^t f \, dB` as a process with independent Gaussian
+increments.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.2, deterministic integrands and the Wiener integral.
-* Central formal ingredients: `IsPreBrownianReal.toL2`,
-  `TauCeti.topologicalClosure_span_indicatorConstLp_eq_top_of_isPiSystem`, and
-  `LinearMap.extendOfIsometry`.
+* Central formal ingredients:
+  {name (full := ProbabilityTheory.IsPreBrownianReal.toL2)}`IsPreBrownianReal.toL2`,
+  {name}`TauCeti.topologicalClosure_span_indicatorConstLp_eq_top_of_isPiSystem`, and
+  {name}`LinearMap.extendOfIsometry`.
 -/
 
 public section
@@ -100,7 +109,7 @@ private theorem norm_brownianStep (hB : IsPreBrownianReal B P) (T : ℝ≥0) (v 
     exact min_min_min_comm s T t T |>.trans (by simp [min_assoc])
   exact v.norm_linearCombination_eq_of_inner_eq hinner
 
-/-- The deterministic Wiener integral on `(0,T]`, as an isometric real linear map.
+/-- The deterministic Wiener integral on $`(0,T]`, as an isometric real linear map.
 No filtration or sample-path regularity is needed. -/
 def wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
     Lp ℝ 2 (TauCeti.Probability.timeMeasure T) →ₗᵢ[ℝ] Lp ℝ 2 P :=
@@ -167,8 +176,8 @@ theorem wienerIntegral_congr (hB : IsPreBrownianReal B P) {B' : ℝ≥0 → Ω �
     min_eq_left ht, one_smul]
   exact Lp.ext ((hB.coeFn_toL2 t).trans ((h t ht).trans (hB'.coeFn_toL2 t).symm))
 
-/-- For `s ≤ t`, integrating a constant-height indicator of `(s,t]` gives the Brownian
-increment with both endpoints clipped to the horizon, scaled by the height `c`. -/
+/-- For $`s \le t`, integrating a constant-height indicator of $`(s,t]` gives the Brownian
+increment with both endpoints clipped to the horizon, scaled by the height {lean}`c`. -/
 @[simp]
 theorem wienerIntegral_indicatorConstLp_Ioc (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     {s t : ℝ≥0} (hst : s ≤ t) (c : ℝ) :
@@ -228,7 +237,7 @@ theorem integral_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     Finsupp.linearCombination_apply, Finsupp.sum, inner_sum, real_inner_smul_right, hz,
     mul_zero, Finset.sum_const_zero]
 
-/-- Covariance of deterministic Wiener integrals is their time-`L²` inner product. -/
+/-- Covariance of deterministic Wiener integrals is their time-$`L^2` inner product. -/
 @[simp]
 theorem covariance_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     (f g : Lp ℝ 2 (TauCeti.Probability.timeMeasure T)) :
@@ -239,7 +248,7 @@ theorem covariance_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
   simpa only [L2.inner_def, RCLike.inner_apply, conj_trivial, Pi.mul_apply, mul_comm] using
     (hB.wienerIntegral T).inner_map_map f g
 
-/-- The variance of a deterministic Wiener integral is its squared time-`L²` norm. -/
+/-- The variance of a deterministic Wiener integral is its squared time-$`L^2` norm. -/
 @[simp]
 theorem variance_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     (f : Lp ℝ 2 (TauCeti.Probability.timeMeasure T)) :
@@ -272,7 +281,7 @@ private theorem hasLaw_brownianStep (hB : IsPreBrownianReal B P) (T : ℝ≥0)
   exact (Real.toNNReal_pow (norm_nonneg _) 2).trans (by simp)
 
 /-- The deterministic Wiener integral is centered Gaussian with variance equal to
-the squared time-`L²` norm. This includes the Dirac law for the zero integrand. -/
+the squared time-$`L^2` norm. This includes the Dirac law for the zero integrand. -/
 theorem hasLaw_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     (f : Lp ℝ 2 (TauCeti.Probability.timeMeasure T)) :
     HasLaw (hB.wienerIntegral T f) (gaussianReal 0 (‖f‖₊ ^ 2)) P := by
@@ -300,7 +309,7 @@ theorem hasLaw_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     (tendsto_nhds_unique hlim (hc.tendsto f |>.comp hvlim))
 
 /-- The Wiener integrals form a jointly Gaussian family indexed by deterministic
-`L²` integrands. -/
+$`L^2` integrands. -/
 theorem isGaussianProcess_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
     IsGaussianProcess (fun f ↦ ⇑(hB.wienerIntegral T f)) P :=
   -- The integrals are the elements of a linear subspace of `L²(P)`, each of them Gaussian.
@@ -317,7 +326,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- A deterministic Wiener integral on `(0,T]` is almost everywhere measurable for every
+/-- A deterministic Wiener integral on $`(0,T]` is almost everywhere measurable for every
 sub-sigma-algebra for which the Brownian values up to the horizon are. -/
 theorem aestronglyMeasurable_wienerIntegral (hB : IsPreBrownianReal B P)
     (hm : m ≤ mΩ) {T : ℝ≥0}
@@ -329,10 +338,10 @@ theorem aestronglyMeasurable_wienerIntegral (hB : IsPreBrownianReal B P)
     one_smul]
   exact (hBm _ (min_le_right t T)).congr (hB.coeFn_toL2 _).symm
 
-/-- **Future measurability of Wiener increments.** Let `s ≤ T`, and let `g` agree with `f`
-on `(0,s]`. Then the Wiener integral of `f` on `(0,T]` minus that of `g` on `(0,s]` is almost
-everywhere measurable for any sub-sigma-algebra making the Brownian increments
-on `[s,T]` almost everywhere measurable. -/
+/-- *Future measurability of Wiener increments.* Let $`s \le T`, and let {lean}`g` agree with
+{lean}`f` on $`(0,s]`. Then the Wiener integral of {lean}`f` on $`(0,T]` minus that of {lean}`g` on
+$`(0,s]` is almost everywhere measurable for any sub-sigma-algebra making the Brownian increments on
+$`[s,T]` almost everywhere measurable. -/
 theorem aestronglyMeasurable_wienerIntegral_sub (hB : IsPreBrownianReal B P)
     (hm : m ≤ mΩ) {s T : ℝ≥0} (hsT : s ≤ T)
     (hBm : ∀ t, s ≤ t → t ≤ T → AEStronglyMeasurable[m] (B t - B s) P)
@@ -369,8 +378,8 @@ theorem aestronglyMeasurable_wienerIntegral_sub (hB : IsPreBrownianReal B P)
         hB.coeFn_toL2 s] with ω h h₁ h₂
       simp only [h, Pi.sub_apply, h₁, h₂]
 
-/-- **The law of a Wiener integral.** The Wiener integral on `(0,T]` of a deterministic
-square-integrable function `f` is centered Gaussian with variance `∫₀ᵀ f²`. -/
+/-- *The law of a Wiener integral.* The Wiener integral on $`(0,T]` of a deterministic
+square-integrable function {lean}`f` is centered Gaussian with variance $`\int_0^T f^2`. -/
 theorem hasLaw_wienerIntegral_toLp (hB : IsPreBrownianReal B P) {T : ℝ≥0} {f : ℝ≥0 → ℝ}
     (hf : MemLp f 2 (timeMeasure T)) :
     HasLaw (hB.wienerIntegral T (hf.toLp f))
@@ -390,7 +399,7 @@ theorem integrable_exp_mul_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ�
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
   exact mgf_pos_iff.mp (mgf_gaussianReal (hB.hasLaw_wienerIntegral T f) q ▸ Real.exp_pos _)
 
-/-- **Exponential moments of a Wiener integral.** The variance is the squared `L²` norm
+/-- *Exponential moments of a Wiener integral.* The variance is the squared $`L^2` norm
 of its deterministic integrand. -/
 theorem integral_exp_mul_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥0)
     (f : Lp ℝ 2 (timeMeasure T)) (q : ℝ) :
@@ -401,8 +410,9 @@ theorem integral_exp_mul_wienerIntegral (hB : IsPreBrownianReal B P) (T : ℝ≥
   congr 1
   ring
 
-/-- **Exponential moments of a Wiener integral.** For square-integrable `f` on `(0,T]`,
-`E[exp (q ∫₀ᵀ f dB)] = exp (q² ∫₀ᵀ f² / 2)`, as for its Gaussian law. -/
+/-- *Exponential moments of a Wiener integral.* For square-integrable {lean}`f` on $`(0,T]`,
+$`E\left[\exp\left(q \int_0^T f \, dB\right)\right] = \exp\left(q^2 \int_0^T f^2 / 2\right)`, as for
+its Gaussian law. -/
 theorem integral_exp_mul_wienerIntegral_toLp (hB : IsPreBrownianReal B P) {T : ℝ≥0}
     {f : ℝ≥0 → ℝ} (hf : MemLp f 2 (timeMeasure T)) (q : ℝ) :
     ∫ ω, Real.exp (q * hB.wienerIntegral T (hf.toLp f) ω) ∂P =
@@ -410,8 +420,8 @@ theorem integral_exp_mul_wienerIntegral_toLp (hB : IsPreBrownianReal B P) {T : �
   rw [hB.integral_exp_mul_wienerIntegral, hf.norm_toLp_sq]
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- **The law of a Wiener increment.** For `s ≤ T`, the difference of the Wiener integrals of
-`f` on `(0,T]` and on `(0,s]` is centered Gaussian with variance `∫ₛᵀ f²`. -/
+/-- *The law of a Wiener increment.* For $`s \le T`, the difference of the Wiener integrals of
+{lean}`f` on $`(0,T]` and on $`(0,s]` is centered Gaussian with variance $`\int_s^T f^2`. -/
 theorem hasLaw_wienerIntegral_toLp_sub (hB : IsPreBrownianReal B P) {s T : ℝ≥0} (hsT : s ≤ T)
     {f : ℝ≥0 → ℝ} (hfT : MemLp f 2 (timeMeasure T)) (hfs : MemLp f 2 (timeMeasure s)) :
     HasLaw (⇑(hB.wienerIntegral T (hfT.toLp f)) - ⇑(hB.wienerIntegral s (hfs.toLp f)))
@@ -449,7 +459,7 @@ theorem integrable_exp_mul_wienerIntegral_toLp_sub (hB : IsPreBrownianReal B P)
   exact mgf_pos_iff.mp
     (mgf_gaussianReal (hB.hasLaw_wienerIntegral_toLp_sub hsT hfT hfs) q ▸ Real.exp_pos _)
 
-/-- **Exponential moments of a Wiener increment.** Between horizons `s ≤ T`, the variance
+/-- *Exponential moments of a Wiener increment.* Between horizons $`s \le T`, the variance
 is the difference of the integrals of the squared deterministic integrand. -/
 theorem integral_exp_mul_wienerIntegral_toLp_sub (hB : IsPreBrownianReal B P)
     {s T : ℝ≥0} (hsT : s ≤ T) {f : ℝ≥0 → ℝ}
@@ -476,9 +486,9 @@ open ProbabilityTheory
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ}
 
-/-- **Wiener increments are independent of the past.** For a Brownian motion relative to `ℱ`,
-`s ≤ T` and `g` agreeing with `f` on `(0,s]`, the Wiener integral of `f` on `(0,T]` minus that
-of `g` on `(0,s]` is independent of `ℱ s`. -/
+/-- *Wiener increments are independent of the past.* For a Brownian motion relative to {lean}`ℱ`,
+$`s \le T` and {lean}`g` agreeing with {lean}`f` on $`(0,s]`, the Wiener integral of {lean}`f` on
+$`(0,T]` minus that of {lean}`g` on $`(0,s]` is independent of {lean}`ℱ s`. -/
 theorem indep_wienerIntegral_sub (hW : IsFilteredPreBrownianReal ℱ W P) {s T : ℝ≥0}
     (hsT : s ≤ T) {f : Lp ℝ 2 (timeMeasure T)} {g : Lp ℝ 2 (timeMeasure s)}
     (hfg : f =ᵐ[timeMeasure s] g) :
@@ -503,7 +513,7 @@ theorem indep_wienerIntegral_sub (hW : IsFilteredPreBrownianReal ℱ W P) {s T :
   simpa only [IndepFun_iff_Indep, MeasurableSpace.comap_id] using
     hi.congr hfh.symm (EventuallyEq.refl ..)
 
-/-- A deterministic Wiener integral up to `T` is almost everywhere `ℱ T`-measurable. -/
+/-- A deterministic Wiener integral up to {lean}`T` is almost everywhere {lean}`ℱ T`-measurable. -/
 theorem aestronglyMeasurable_wienerIntegral (hW : IsFilteredPreBrownianReal ℱ W P)
     (T : ℝ≥0) (f : Lp ℝ 2 (timeMeasure T)) :
     AEStronglyMeasurable[ℱ T] (hW.wienerIntegral T f) P :=

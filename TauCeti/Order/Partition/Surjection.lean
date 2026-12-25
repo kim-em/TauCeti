@@ -11,33 +11,38 @@ public import Mathlib.Order.Partition.Finpartition
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjections and labelled finite partitions
 
-A surjection `f : α → ι` between finite types is the same thing as a partition of `α` into
-`#ι` blocks, the fibres of `f`, together with a bijection from its blocks to `ι`. Since a
-partition into `#ι` blocks has `#ι!` such labellings, sums over the maps `α → ι` of a
-multiplicative weight of the fibres that vanishes on the empty set become `#ι!` times sums
-over the partitions of `α` into `#ι` blocks. This is the passage from ordered to unordered set
-partitions in the exponential formula of enumerative combinatorics.
+A surjection $`f : \alpha \to \iota` between finite types is the same thing as a partition of
+$`\alpha` into $`\#\iota` blocks, the fibres of $`f`, together with a bijection from its blocks to
+$`\iota`. Since a partition into $`\#\iota` blocks has $`\#\iota!` such labellings, sums over the
+maps $`\alpha \to \iota` of a multiplicative weight of the fibres that vanishes on the empty set
+become $`\#\iota!` times sums over the partitions of $`\alpha` into $`\#\iota` blocks. This is the
+passage from ordered to unordered set partitions in the exponential formula of enumerative
+combinatorics.
 
 ## Main declarations
 
-* `Finset.sum_surjective_prod_fiber`: for a weight `w` on finsets of `α` with `w ∅ = 0`, the sum
-  of `∏ i, w (f⁻¹ {i})` over the surjections `f : α → ι` equals the sum over all maps.
-* `Finpartition.labelMap`: the map `α → ι` sending each point to the label of its block, for a
-  labelling of the blocks of a partition of `α` by `ι`.
-* `Finpartition.labelledEquivSurjective`: partitions of `α` with a labelling of their blocks by
-  `ι` correspond to surjections `α → ι`.
-* `Finpartition.factorial_mul_sum_prod_parts_eq_sum_prod_fiber`: for a weight `w` on finsets of
-  `α` with `w ∅ = 0`, the sum over the partitions `P` of `α` into `#ι` blocks of
-  `∏ B ∈ P.parts, w B`, multiplied by `#ι!`, is the sum over all maps `f : α → ι` of
-  `∏ i, w (f⁻¹ {i})`.
+* {forward}`Finset.sum_surjective_prod_fiber`: for a weight $`w` on finsets of $`\alpha` with
+  $`w \emptyset = 0`, the sum of $`\prod_i w(f^{-1}\{i\})` over the surjections
+  $`f : \alpha \to \iota` equals the sum over all maps.
+* {forward}`Finpartition.labelMap`: the map $`\alpha \to \iota` sending each point to the label of
+  its block, for a labelling of the blocks of a partition of $`\alpha` by $`\iota`.
+* {forward}`Finpartition.labelledEquivSurjective`: partitions of $`\alpha` with a labelling of their
+  blocks by $`\iota` correspond to surjections $`\alpha \to \iota`.
+* {forward}`Finpartition.factorial_mul_sum_prod_parts_eq_sum_prod_fiber`: for a weight $`w` on
+  finsets of $`\alpha` with $`w \emptyset = 0`, the sum over the partitions $`P` of $`\alpha` into
+  $`\#\iota` blocks of $`\prod_{B \in \operatorname{parts}(P)} w(B)`, multiplied by $`\#\iota!`, is
+  the sum over all maps $`f : \alpha \to \iota` of $`\prod_i w(f^{-1}\{i\})`.
 
 ## References
 
-* Philippe Flajolet and Robert Sedgewick, *Analytic Combinatorics*, Cambridge University Press,
+* Philippe Flajolet and Robert Sedgewick, _Analytic Combinatorics_, Cambridge University Press,
   2009, §II.2, pp. 100–104 (labelled sets as sequences up to order).
 -/
 
@@ -45,9 +50,10 @@ public section
 
 namespace Finset
 
-/-- Let `w` be a weight on the finsets of `α` vanishing on `∅`. The sum over the surjections
-`f : α → ι` of the product of the weights of the fibres of `f` is the same sum over all maps
-`α → ι`: a map that is not surjective has an empty fibre. -/
+/-- Let {lean}`w` be a weight on the finsets of {lean}`α` vanishing on {lean}`(∅ : Finset α)`. The
+sum over the surjections $`f : \alpha \to \iota` of the product of the weights of the fibres of $`f`
+is the same sum over all maps $`\alpha \to \iota`: a map that is not surjective has an empty fibre.
+-/
 theorem sum_surjective_prod_fiber {α ι M : Type*} [Fintype α] [DecidableEq α] [Fintype ι]
     [DecidableEq ι] [CommSemiring M] (w : Finset α → M) (hw : w ∅ = 0) :
     ∑ f : {f : α → ι // Function.Surjective f}, ∏ i, w {a | f.val a = i} =
@@ -66,8 +72,8 @@ open Finset
 
 variable {α ι : Type*} [Fintype α] [DecidableEq α]
 
-/-- The map `α → ι` sending each point to the label of its block, for a labelling `e` of the
-blocks of a partition by `ι`. -/
+/-- The map $`\alpha \to \iota` sending each point to the label of its block, for a labelling
+{lean}`e` of the blocks of a partition by {lean}`ι`. -/
 def labelMap {P : Finpartition (univ : Finset α)} (e : P.parts ≃ ι) (a : α) : ι :=
   e ⟨P.part a, P.part_mem.2 (mem_univ a)⟩
 
@@ -76,7 +82,7 @@ theorem labelMap_apply {P : Finpartition (univ : Finset α)} (e : P.parts ≃ ι
     labelMap e a = e ⟨P.part a, P.part_mem.2 (mem_univ a)⟩ := by
   rw [labelMap]
 
-/-- A point has label `i` exactly when it lies in the block labelled `i`. -/
+/-- A point has label {lean}`i` exactly when it lies in the block labelled {lean}`i`. -/
 @[simp]
 theorem labelMap_eq_iff {P : Finpartition (univ : Finset α)} {e : P.parts ≃ ι} {a : α}
     {i : ι} : labelMap e a = i ↔ a ∈ (e.symm i : Finset α) := by
@@ -96,7 +102,8 @@ theorem labelMap_surjective {P : Finpartition (univ : Finset α)} (e : P.parts �
   obtain ⟨a, ha⟩ := P.nonempty_of_mem_parts (e.symm i).property
   exact ⟨a, labelMap_eq_iff.2 ha⟩
 
-/-- A partition of `α` into blocks labelled by `ι` is determined by its labelling map. -/
+/-- A partition of {lean}`α` into blocks labelled by {lean}`ι` is determined by its labelling map.
+-/
 theorem sigma_eq_of_labelMap_eq {P Q : Finpartition (univ : Finset α)} (e : P.parts ≃ ι)
     (e' : Q.parts ≃ ι) (h : labelMap e = labelMap e') :
     (⟨P, e⟩ : Σ P : Finpartition (univ : Finset α), P.parts ≃ ι) = ⟨Q, e'⟩ := by
@@ -109,15 +116,15 @@ theorem sigma_eq_of_labelMap_eq {P Q : Finpartition (univ : Finset α)} (e : P.p
   have : e = e' := Equiv.symm_bijective.injective <| Equiv.ext fun i => Subtype.ext (hblock i)
   rw [this]
 
-/-- The block of a point in the partition of `α` into the fibres of `f` is its fibre. -/
+/-- The block of a point in the partition of {lean}`α` into the fibres of {lean}`f` is its fibre. -/
 theorem part_ofSetoid_ker [DecidableEq ι] (f : α → ι) (a : α) :
     (ofSetoid (Setoid.ker f)).part a = ({b | f b = f a} : Finset α) := by
   ext b
   rw [mem_part_ofSetoid_iff_rel, Setoid.ker_def]
   simp [eq_comm]
 
-/-- Every surjection `α → ι` is the labelling map of a partition of `α` labelled by `ι`, namely
-of the partition into its fibres. -/
+/-- Every surjection $`\alpha \to \iota` is the labelling map of a partition of {lean}`α` labelled
+by {lean}`ι`, namely of the partition into its fibres. -/
 private theorem exists_labelMap_eq [DecidableEq ι] {f : α → ι} (hf : Function.Surjective f) :
     ∃ e : (ofSetoid (Setoid.ker f)).parts ≃ ι, labelMap e = f := by
   set fib : ι → Finset α := fun i => {a | f a = i}
@@ -150,9 +157,9 @@ private theorem bijective_labelMap :
   obtain ⟨e, h⟩ := exists_labelMap_eq f.property
   exact ⟨⟨_, e⟩, Subtype.ext h⟩
 
-/-- Partitions of `α` with a labelling of their blocks by `ι` correspond to surjections
-`α → ι`, by sending a labelled partition to its labelling map. The inverse sends a surjection to
-the partition into its fibres, each labelled by its value. -/
+/-- Partitions of {lean}`α` with a labelling of their blocks by {lean}`ι` correspond to surjections
+$`\alpha \to \iota`, by sending a labelled partition to its labelling map. The inverse sends a
+surjection to the partition into its fibres, each labelled by its value. -/
 noncomputable def labelledEquivSurjective :
     (Σ P : Finpartition (univ : Finset α), P.parts ≃ ι) ≃ {f : α → ι // Function.Surjective f} :=
   Equiv.ofBijective _ bijective_labelMap
@@ -162,7 +169,7 @@ theorem labelledEquivSurjective_apply_coe (x : Σ P : Finpartition (univ : Finse
     (labelledEquivSurjective x : α → ι) = labelMap x.2 := by
   rw [labelledEquivSurjective, Equiv.ofBijective_apply]
 
-/-- The inverse of `labelledEquivSurjective` sends a surjection to the partition into its
+/-- The inverse of {name}`labelledEquivSurjective` sends a surjection to the partition into its
 fibres. -/
 @[simp]
 theorem labelledEquivSurjective_symm_apply_fst [DecidableEq ι]
@@ -173,17 +180,19 @@ theorem labelledEquivSurjective_symm_apply_fst [DecidableEq ι]
     (Equiv.symm_apply_eq _).2 <| Subtype.ext <| by rw [labelledEquivSurjective_apply_coe, he]
   rw [this]
 
-/-- The inverse of `labelledEquivSurjective` labels the block of each point `a` by `f a`. -/
+/-- The inverse of {name}`labelledEquivSurjective` labels the block of each point {lean}`a` by
+{lean}`(f : α → ι) a`. -/
 @[simp]
 theorem labelMap_labelledEquivSurjective_symm (f : {f : α → ι // Function.Surjective f})
     (a : α) : labelMap (labelledEquivSurjective.symm f).2 a = (f : α → ι) a := by
   rw [← labelledEquivSurjective_apply_coe, Equiv.apply_symm_apply]
 
-/-- **Ordered versus unordered set partitions.** Let `w` be a weight on the finsets of `α`
-vanishing on `∅`. The sum over the partitions of `α` into `#ι` blocks of the product of the
-weights of the blocks, multiplied by `#ι!`, is the sum over all maps `f : α → ι` of the product of
-the weights of the fibres of `f`. Only surjective maps contribute on the right, and a surjection
-is a partition into `#ι` blocks together with one of its `#ι!` labellings by `ι`. -/
+/-- *Ordered versus unordered set partitions.* Let {lean}`w` be a weight on the finsets of {lean}`α`
+vanishing on {lean}`(∅ : Finset α)`. The sum over the partitions of {lean}`α` into
+{forward_lean}`#ι` blocks of the product of the weights of the blocks, multiplied by $`\#\iota!`, is
+the sum over all maps $`f : \alpha \to \iota` of the product of the weights of the fibres of $`f`.
+Only surjective maps contribute on the right, and a surjection is a partition into
+{forward_lean}`#ι` blocks together with one of its $`\#\iota!` labellings by {lean}`ι`. -/
 theorem factorial_mul_sum_prod_parts_eq_sum_prod_fiber [Fintype ι] [DecidableEq ι] {M : Type*}
     [CommSemiring M] (w : Finset α → M) (hw : w ∅ = 0) :
     ((Fintype.card ι).factorial : M) *

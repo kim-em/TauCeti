@@ -20,26 +20,30 @@ import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.Convex
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Topology.Order.MinCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bousquet's inequality
 
-For i.i.d. vectors with a finite nonempty set of components, let `Z` be the maximum
+For i.i.d. vectors with a finite nonempty set of components, let $`Z` be the maximum
 of the component sums. Suppose every component is square integrable, has nonnegative mean
 and is bounded above by one almost surely. Bousquet's inequality bounds the exponential
-moments of `Z - E Z` at nonnegative rates and its upper tail using the largest component
+moments of $`Z - E Z` at nonnegative rates and its upper tail using the largest component
 second moment and the expected maximum. For centred components the second moments are
 variances.
 
-* For `β ≥ 0`, `t ≥ 0` and `x ≤ 1`, `TauCeti.phi_neg_mul_le` bounds
-  `φ(-t x) (1 + (β - 1) exp(-t))` by `(x + (β x² - x) exp(-t x)) φ(-t)`,
-  where `φ(u) = exp u - u - 1`.
-* `TauCeti.cgf_le_of_bousquet_entropy_le` converts the entropy estimate to a cumulant bound.
-* `TauCeti.bousquet_mgf_le` and `TauCeti.bousquet_measureReal_ge_le` give the moment
-  generating function and tail bounds for the maximum over a nonempty finite class.
+* For $`\beta \ge 0`, $`t \ge 0` and $`x \le 1`, {forward}`TauCeti.phi_neg_mul_le` bounds
+  $`\varphi(-t x) (1 + (\beta - 1) \exp(-t))` by $`(x + (\beta x^2 - x) \exp(-t x)) \varphi(-t)`,
+  where $`\varphi(u) = \exp u - u - 1`.
+* {forward}`TauCeti.cgf_le_of_bousquet_entropy_le` converts the entropy estimate to a cumulant
+  bound.
+* {forward}`TauCeti.bousquet_mgf_le` and {forward}`TauCeti.bousquet_measureReal_ge_le` give the
+  moment generating function and tail bounds for the maximum over a nonempty finite class.
 
-The elementary estimate uses `TauCeti.monotoneOn_deriv_cgf` for a mixture of a uniform
-measure and a point mass. The product argument applies `TauCeti.entropy_exp_le_sum_lintegral`
+The elementary estimate uses {name}`TauCeti.monotoneOn_deriv_cgf` for a mixture of a uniform
+measure and a point mass. The product argument applies {name}`TauCeti.entropy_exp_le_sum_lintegral`
 with one observation omitted at a time. Integrating first in that observation allows us to
 fix a maximizer on each section without selecting a measurable maximizer.
 
@@ -47,9 +51,9 @@ fix a maximizer on each section without selecting a measurable maximizer.
 
 * O. Bousquet, *A Bennett concentration inequality and its application to suprema of
   empirical processes*, C. R. Acad. Sci. Paris 334 (2002), 495–500.
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University
   Press (2013), Theorem 12.5 and Lemmas 12.6 and 12.8, pp. 347–351.
-* P. Massart, *Concentration Inequalities and Model Selection*, Springer (2007), (5.49).
+* P. Massart, _Concentration Inequalities and Model Selection_, Springer (2007), (5.49).
 -/
 
 public section
@@ -60,10 +64,10 @@ open scoped Topology
 namespace TauCeti
 
 open Probability in
-/-- **Bousquet's elementary inequality** (BLM Lemma 12.6). For `β ≥ 0`, `t ≥ 0` and `x ≤ 1`,
-the exponential remainder `φ(u) = exp u - u - 1` satisfies
-`φ(-t x) (1 + (β - 1) exp(-t)) ≤ (x + (β x² - x) exp(-t x)) φ(-t)`.
-In this cross-multiplied form both sides vanish when `t = 0` or `x = 0`. -/
+/-- *Bousquet's elementary inequality* (BLM Lemma 12.6). For $`\beta \ge 0`, $`t \ge 0` and
+$`x \le 1`, the exponential remainder $`\varphi(u) = \exp u - u - 1` satisfies
+$`\varphi(-t x) (1 + (\beta - 1) \exp(-t)) \le (x + (\beta x^2 - x) \exp(-t x)) \varphi(-t)`. In
+this cross-multiplied form both sides vanish when $`t = 0` or $`x = 0`. -/
 theorem phi_neg_mul_le {β t x : ℝ} (hβ : 0 ≤ β) (ht : 0 ≤ t) (hx : x ≤ 1) :
     (exp (-(t * x)) + t * x - 1) * (1 + (β - 1) * exp (-t)) ≤
       (x + (β * x ^ 2 - x) * exp (-(t * x))) * (exp (-t) + t - 1) := by
@@ -340,11 +344,11 @@ private theorem integrable_of_bousquet_entropy_le (ht : 0 < t)
   rw [deriv_mgf hi]
   linarith
 
-/-- **Herbst's argument for Bousquet's entropy bound.** For `t ≥ 0`, suppose `exp (t X)`
-is integrable under a probability measure and, for every `0 < s < t`,
-`(1 - exp (-s) / 2) Ent(exp (s X)) ≤ φ(-s) E[(X + c/2) exp (s X)]`.
-Then the cumulant generating function at `t` is at most `t E X + (2 E X + c) φ(t)`,
-where `φ(t) = exp t - t - 1`. -/
+/-- *Herbst's argument for Bousquet's entropy bound.* For $`t \ge 0`, suppose $`\exp(t(X))`
+is integrable under a probability measure and, for every $`0 < s < t`,
+$`(1 - \exp(-s)/2) \operatorname{Ent}(\exp(s X)) \le \varphi(-s) E[(X + c/2) \exp(s X)]`.
+Then the cumulant generating function at {lean}`t` is at most $`t E X + (2 E X + c) \varphi(t)`,
+where $`\varphi(t) = \exp t - t - 1`. -/
 theorem cgf_le_of_bousquet_entropy_le (ht : 0 ≤ t)
     (hint : Integrable (fun x ↦ exp (t * X x)) μ)
     (hent : ∀ s ∈ Ioo 0 t,
@@ -404,10 +408,10 @@ end Herbst
 variable (ι : Type*) [Fintype ι] {T : Type*} [Fintype T] [Nonempty T]
   {Q : Measure (T → ℝ)} [IsProbabilityMeasure Q]
 
-/-- **Bousquet's inequality for exponential moments.** For i.i.d. vectors with square-integrable
-components of nonnegative mean bounded above by one almost surely, let `Z` be the maximum of the
+/-- *Bousquet's inequality for exponential moments.* For i.i.d. vectors with square-integrable
+components of nonnegative mean bounded above by one almost surely, let $`Z` be the maximum of the
 component sums. At each nonnegative rate its centred MGF is bounded by that of a Poisson variable
-with mean `v = 2 E Z + card ι * maxₛ E[y(s)²]` after centring. -/
+with mean $`v = 2 E Z + \operatorname{card} \iota \cdot \max_s E[y(s)^2]` after centring. -/
 theorem bousquet_mgf_le (hmean : ∀ s, 0 ≤ ∫ y, y s ∂Q) (hle : ∀ᵐ y ∂Q, ∀ s, y s ≤ 1)
     (hL : ∀ s, MemLp (fun y ↦ y s) 2 Q) {t : ℝ} (ht : 0 ≤ t) :
     mgf (fun x ↦ maxCoord (∑ i : ι, x i) -
@@ -424,10 +428,11 @@ theorem bousquet_mgf_le (hmean : ∀ s, 0 ≤ ∫ y, y s ∂Q) (hle : ∀ᵐ y �
   rw [mgf_sub_const, ← exp_cgf hint, ← exp_add, exp_le_exp, neg_add_le_iff_le_add]
   exact h
 
-/-- **Bousquet's upper tail inequality** for the maximum `Z` of the component sums of i.i.d.
-vectors with square-integrable components of nonnegative mean bounded above by one almost surely.
-For `ε ≥ 0` the bound is `exp (-v h(ε/v))`, with `v = 2 E Z + card ι * maxₛ E[y(s)²]` and
-Bennett's function `h`. For `v = 0` the bound is one. -/
+/-- *Bousquet's upper tail inequality* for the maximum $`Z` of the component sums of i.i.d. vectors
+with square-integrable components of nonnegative mean bounded above by one almost surely. For
+$`\varepsilon \ge 0` the bound is $`\exp (-v h(\varepsilon/v))`, with
+$`v = 2 E Z + \operatorname{card} \iota \cdot \max_s E[y(s)^2]` and Bennett's function $`h`. For
+$`v = 0` the bound is one. -/
 theorem bousquet_measureReal_ge_le (hmean : ∀ s, 0 ≤ ∫ y, y s ∂Q)
     (hle : ∀ᵐ y ∂Q, ∀ s, y s ≤ 1) (hL : ∀ s, MemLp (fun y ↦ y s) 2 Q)
     {ε : ℝ} (hε : 0 ≤ ε) :

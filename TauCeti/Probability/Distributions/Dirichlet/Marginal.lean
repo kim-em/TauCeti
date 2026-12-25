@@ -8,12 +8,15 @@ module
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
 public import TauCeti.Probability.Distributions.Gamma.Beta
 public import TauCeti.Probability.Distributions.Gamma.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block marginals of the Dirichlet distribution
 
 A Dirichlet vector is a vector of independent unit-rate Gamma variables divided by its own total.
-The total of a block `s` of its coordinates is therefore the total of the corresponding Gamma
+The total of a block $`s` of its coordinates is therefore the total of the corresponding Gamma
 variables divided by the sum of that total and the total of the remaining, independent, Gamma
 variables.  Both totals are again Gamma with the summed shapes, so the Gamma--Beta change of
 variables identifies the block total as a Beta variable whose first parameter is the total
@@ -23,20 +26,21 @@ complement.
 Both the block and its complement must be nonempty for the two Beta parameters to be positive.  A
 single coordinate is the case `s = {i}`, which needs at least two indices; the remaining case of a
 one-element index type, where the Dirichlet law is a Dirac mass, is
-`TauCeti.Probability.dirichletMeasure_eq_dirac_of_card_eq_one`.
+{name}`TauCeti.Probability.dirichletMeasure_eq_dirac_of_card_eq_one`.
 
 ## Main results
 
-* `TauCeti.Probability.map_sum_dirichletMeasure` — the total of a block of coordinates is a Beta
-  law.
-* `TauCeti.Probability.map_eval_dirichletMeasure` — a coordinate marginal is a Beta law.
-* `TauCeti.Probability.map_eval_zero_dirichletMeasure_fin_two` and
-  `TauCeti.Probability.map_eval_one_dirichletMeasure_fin_two` — the two-parameter case, where the
-  two coordinates carry the Beta laws of the two concentration parameters in order and reversed.
+* {forward}`TauCeti.Probability.map_sum_dirichletMeasure` — the total of a block of coordinates is a
+  Beta law.
+* {forward}`TauCeti.Probability.map_eval_dirichletMeasure` — a coordinate marginal is a Beta law.
+* {forward}`TauCeti.Probability.map_eval_zero_dirichletMeasure_fin_two` and
+  {forward}`TauCeti.Probability.map_eval_one_dirichletMeasure_fin_two` — the two-parameter case,
+  where the two coordinates carry the Beta laws of the two concentration parameters in order and
+  reversed.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -111,14 +115,14 @@ theorem map_eval_dirichletMeasure [DecidableEq ι] [Nontrivial ι] {a : ι → �
   have h := map_sum_dirichletMeasure ha (s := {i}) ⟨i, Finset.mem_singleton_self i⟩ hsc
   simpa only [Finset.sum_singleton, Finset.compl_singleton, Finset.filter_ne'] using h
 
-/-- The `Fin 2` Dirichlet law has the Beta law of the same two parameters as its first
+/-- The {lean}`Fin 2` Dirichlet law has the Beta law of the same two parameters as its first
 coordinate. -/
 theorem map_eval_zero_dirichletMeasure_fin_two {a : Fin 2 → ℝ} (ha : ∀ i, 0 < a i) :
     (dirichletMeasure a).map (fun x ↦ x 0) = betaMeasure (a 0) (a 1) := by
   have herase : Finset.univ.erase (0 : Fin 2) = {1} := by decide
   rw [map_eval_dirichletMeasure ha 0, Finset.filter_ne', herase, Finset.sum_singleton]
 
-/-- The `Fin 2` Dirichlet law has the Beta law with reversed parameters as its second
+/-- The {lean}`Fin 2` Dirichlet law has the Beta law with reversed parameters as its second
 coordinate. -/
 theorem map_eval_one_dirichletMeasure_fin_two {a : Fin 2 → ℝ} (ha : ∀ i, 0 < a i) :
     (dirichletMeasure a).map (fun x ↦ x 1) = betaMeasure (a 1) (a 0) := by

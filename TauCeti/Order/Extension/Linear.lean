@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Order.Extension.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leaving the linear extension of a partial order
 
-Mathlib's `LinearExtension S` is a copy of a partially ordered type `S` carrying a chosen linear
-order which extends the order of `S`, with the monotone identity map `toLinearExtension`. This file
-adds the identity map back, `TauCeti.ofLinearExtension`, which need not be monotone, so that an
-element of the linear extension can be compared in the original order of `S`. The two maps form the
-equivalence `TauCeti.linearExtensionEquiv`, and the linear extension of a finite type is finite.
+Mathlib's {forward_lean}`LinearExtension S` is a copy of a partially ordered type $`S` carrying a
+chosen linear order which extends the order of $`S`, with the monotone identity map
+{name}`toLinearExtension`. This file adds the identity map back,
+{forward}`TauCeti.ofLinearExtension`, which need not be monotone, so that an element of the linear
+extension can be compared in the original order of $`S`. The two maps form the equivalence
+{forward}`TauCeti.linearExtensionEquiv`, and the linear extension of a finite type is finite.
 -/
 
 public section
@@ -28,8 +32,8 @@ section LinearExtension
 
 variable {S : Type w} [PartialOrder S]
 
-/-- The identity map from the linear extension `LinearExtension S` back to `S`, inverse to
-`toLinearExtension`. It need not be monotone. -/
+/-- The identity map from the linear extension {lean}`LinearExtension S` back to {lean}`S`, inverse
+to {name}`toLinearExtension`. It need not be monotone. -/
 def ofLinearExtension : LinearExtension S → S := fun a ↦ a
 
 @[simp]
@@ -40,13 +44,14 @@ lemma ofLinearExtension_toLinearExtension (a : S) :
 lemma toLinearExtension_ofLinearExtension (a : LinearExtension S) :
     toLinearExtension (ofLinearExtension a) = a := (rfl)
 
-/-- The linear extension extends the order of `S`. -/
+/-- The linear extension extends the order of {lean}`S`. -/
 lemma le_of_ofLinearExtension_le {a b : LinearExtension S}
     (h : ofLinearExtension a ≤ ofLinearExtension b) : a ≤ b :=
   (toLinearExtension (α := S)).monotone h
 
-/-- The identity map from `S` to its linear extension, as an equivalence. It is monotone
-(`TauCeti.monotone_linearExtensionEquiv`); its inverse `TauCeti.ofLinearExtension` need not be. -/
+/-- The identity map from {lean}`S` to its linear extension, as an equivalence. It is monotone
+({forward}`TauCeti.monotone_linearExtensionEquiv`); its inverse {name}`TauCeti.ofLinearExtension`
+need not be. -/
 noncomputable def linearExtensionEquiv : S ≃ LinearExtension S :=
   ⟨toLinearExtension, ofLinearExtension, ofLinearExtension_toLinearExtension,
     toLinearExtension_ofLinearExtension⟩
@@ -58,7 +63,7 @@ lemma coe_linearExtensionEquiv : ⇑(linearExtensionEquiv (S := S)) = toLinearEx
 lemma coe_linearExtensionEquiv_symm :
     ⇑(linearExtensionEquiv (S := S)).symm = ofLinearExtension := (rfl)
 
-/-- The identification of `S` with its linear extension is monotone. -/
+/-- The identification of {lean}`S` with its linear extension is monotone. -/
 lemma monotone_linearExtensionEquiv : Monotone (linearExtensionEquiv (S := S)) := by
   simpa only [coe_linearExtensionEquiv] using toLinearExtension.monotone
 

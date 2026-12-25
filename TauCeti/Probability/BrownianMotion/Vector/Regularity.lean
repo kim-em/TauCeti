@@ -11,27 +11,31 @@ public import TauCeti.Probability.BrownianMotion.Vector.InnerProduct
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Probability.BrownianMotion.Regularity
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder regularity of Brownian paths in a finite-dimensional inner-product space
 
-For a standard Brownian motion `W` in a finite-dimensional real inner-product space `E`
-(`TauCeti.Probability.IsBrownian W P`), almost every path is, simultaneously for every exponent
-`γ < 1 / 2` and every horizon `T`, Hölder continuous of exponent `γ` on `Iic T`.
+For a standard Brownian motion $`W` in a finite-dimensional real inner-product space $`E`
+({name}`TauCeti.Probability.IsBrownian` of $`W` and $`P`), almost every path is, simultaneously for
+every exponent $`\gamma < 1 / 2` and every horizon $`T`, Hölder continuous of exponent $`\gamma` on
+$`\operatorname{Iic}(T)`.
 
-The coordinates of `W` in an orthonormal basis are real Brownian motions, so the scalar result
-`ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith` applies to each of them; as
-`W t - W s = ∑ i, ⟪b i, W t - W s⟫ • b i` with `‖b i‖ = 1`, the sum of the coordinate Hölder
-constants is a Hölder constant for `W`.
+The coordinates of $`W` in an orthonormal basis are real Brownian motions, so the scalar result
+{name}`ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith` applies to each of them; as
+$`W(t) - W(s) = \sum_i \langle b(i), W(t) - W(s)\rangle \cdot b(i)` with $`\|b i\| = 1`, the sum of
+the coordinate Hölder constants is a Hölder constant for $`W`.
 
 ## Main results
 
-* `TauCeti.Probability.IsBrownian.ae_exists_holderOnWith`: almost every path of `W` is
-  `γ`-Hölder on every `Iic T`, for every `γ < 1 / 2`.
+* {forward}`TauCeti.Probability.IsBrownian.ae_exists_holderOnWith`: almost every path of $`W` is
+  $`\gamma`-Hölder on every $`\operatorname{Iic}(T)`, for every $`\gamma < 1 / 2`.
 
 ## References
 
-* P. Mörters, Y. Peres, *Brownian Motion*, Cambridge University Press, 2010, Corollary 1.20.
+* P. Mörters, Y. Peres, _Brownian Motion_, Cambridge University Press, 2010, Corollary 1.20.
 -/
 
 public section
@@ -45,9 +49,10 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [NormedAddCo
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
   {W : ℝ≥0 → Ω → E}
 
-/-- **Hölder regularity of Brownian paths in `E`.** Almost every path of a Brownian motion in a
-finite-dimensional real inner-product space is simultaneously `γ`-Hölder continuous on `Iic T`
-for every `γ : ℝ≥0` with `(γ : ℝ) < 1 / 2` and every horizon `T : ℝ≥0`. -/
+/-- *Hölder regularity of Brownian paths in {lean}`E`.* Almost every path of a Brownian motion in a
+finite-dimensional real inner-product space is simultaneously $`\gamma`-Hölder continuous on
+$`\operatorname{Iic}(T)` for every $`\gamma : \mathbb{R}\ge0` with $`(\gamma : \mathbb{R}) < 1 / 2`
+and every horizon $`T : \mathbb{R}\ge0`. -/
 theorem IsBrownian.ae_exists_holderOnWith (hW : IsBrownian W P) :
     ∀ᵐ ω ∂P, ∀ (γ : ℝ≥0), (γ : ℝ) < 1 / 2 → ∀ T : ℝ≥0,
       ∃ C : ℝ≥0, HolderOnWith C γ (W · ω) (Iic T) := by

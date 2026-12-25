@@ -8,20 +8,22 @@ module
 public import Mathlib.Probability.Independence.Basic
 import TauCeti.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Short-window bounds conditional on a selected position
 
-If a window contains more than `k` selected positions, at least `k` remain after deleting
-one specified position. The probability of the specified success and a given `k`-subset of
-further successes factors by independence. Counting the subsets bounds the probability of
-overcrowding in any of `J` windows by `card J * (L.choose k) * p ^ k` conditional on that
-success, where the windows have length at most `L` after deletion and the other selection rates
-are bounded by `p`. The joint form does not require measurability or positive mass of the
-specified event.
+If a window contains more than $`k` selected positions, at least $`k` remain after deleting one
+specified position. The probability of the specified success and a given $`k`-subset of further
+successes factors by independence. Counting the subsets bounds the probability of overcrowding in
+any of $`J` windows by $`\operatorname{card}(J) \cdot \binom{L}{k} \cdot p^k` conditional on that
+success, where the windows have length at most $`L` after deletion and the other selection rates are
+bounded by $`p`. The joint form does not require measurability or positive mass of the specified
+event.
 
 The use of this bound for short windows along Frobenius orbits follows Levent Alpöge's
-`Formalism.MainNotions.G.TopChoiceBounds.good_orbit_failure_prob_le`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+the source's lemma on the failure probability of good orbits
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -32,7 +34,7 @@ open scoped ENNReal NNReal
 namespace ProbabilityTheory
 
 open scoped Classical in
-/-- The probability that a specified trial succeeds and some window contains more than `k`
+/-- The probability that a specified trial succeeds and some window contains more than {lean}`k`
 successes is at most the binomial-coefficient window bound times the probability of the
 specified success. Windows can intersect, and their trials need not have equal success rates. -/
 theorem iIndepSet.measure_inter_exists_lt_card_filter_mem_le {Ω ι J : Type*} [MeasurableSpace Ω]

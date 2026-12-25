@@ -8,31 +8,34 @@ module
 public import TauCeti.Probability.BrownianMotion.Integral.Wiener
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts for deterministic Wiener integrals
 
-Let `h` be continuous on `[0, a]` and differentiable on `(0, a)` with integrable derivative `h'`.
-The Wiener integral of `h` on the horizon `(0, a]` against a pre-Brownian motion `B` is given by
-the integration by parts formula
-`∫₀ᵃ h dB = h a B_a - ∫₀ᵃ h' u B_u du`.
+Let $`h` be continuous on $`[0, a]` and differentiable on $`(0, a)` with integrable derivative
+$`h'`. The Wiener integral of $`h` on the horizon $`(0, a]` against a pre-Brownian motion $`B` is
+given by the integration by parts formula $`\int_0^a h \, dB = h(a) B_a - \int_0^a h'(u) B_u \, du`.
 
-As an identity in `L²(P)` the last integral is the Bochner integral of the continuous `L²` curve
-`u ↦ B_u` (`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_eq_smul_toL2_sub_integral`). When
-the sample paths are jointly measurable in time and sample, which holds for Brownian motion
-(`ProbabilityTheory.IsBrownianReal.aestronglyMeasurable_uncurry_toNNReal`), it is almost surely the
-samplewise time integral of the paths
-(`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_ae_eq_mul_sub_integral`). This expresses
-Wiener integrals of smooth deterministic integrands through ordinary integrals of the paths, and
-conversely identifies such pathwise expressions as Gaussian.
+As an identity in $`L^2(P)` the last integral is the Bochner integral of the continuous $`L^2` curve
+$`u \mapsto B_u`
+({forward}`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_eq_smul_toL2_sub_integral`). When the
+sample paths are jointly measurable in time and sample, which holds for Brownian motion
+({name (scope := "TauCeti.Probability.BrownianMotion.Version")}`ProbabilityTheory.IsBrownianReal.aestronglyMeasurable_uncurry_toNNReal`),
+it is almost surely the samplewise time integral of the paths
+({forward}`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_ae_eq_mul_sub_integral`). This
+expresses Wiener integrals of smooth deterministic integrands through ordinary integrals of the
+paths, and conversely identifies such pathwise expressions as Gaussian.
 
-The proof writes `h` on `(0, a]` as `h a - ∫ₛᵃ h'`, that is, as `h a` times the indicator of
-`(0, a]` minus the `L²`-valued integral of `h' u` times the indicators of `(0, u]`, and applies the
-Wiener integral, which sends the indicator of `(0, u]` to `B_u`.
+The proof writes $`h` on $`(0, a]` as $`h(a) - \int_s^a h'`, that is, as $`h(a)` times the indicator
+of $`(0, a]` minus the $`L^2`-valued integral of $`h'(u)` times the indicators of $`(0, u]`, and
+applies the Wiener integral, which sends the indicator of $`(0, u]` to $`B_u`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 and Problem 3.2.27.
 -/
 
@@ -49,7 +52,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- The indicator class of the initial interval `(0, u]` on the horizon `a`. -/
+/-- The indicator class of the initial interval $`(0, u]` on the horizon {lean}`a`. -/
 private def initialIndicator (a u : ℝ≥0) : Lp ℝ 2 (timeMeasure a) :=
   indicatorConstLp 2 (measurableSet_Iic (a := u)) (measure_ne_top _ _) 1
 
@@ -62,15 +65,15 @@ private theorem wienerIntegral_initialIndicator (hB : IsPreBrownianReal B P) (a 
   simp [initialIndicator]
 
 /-- The initial-interval indicators depend continuously on the endpoint. The Wiener integral of a
-pre-Brownian motion is an isometry sending them to the continuous `L²` curve of the motion. -/
+pre-Brownian motion is an isometry sending them to the continuous $`L^2` curve of the motion. -/
 private theorem continuous_initialIndicator (hB : IsPreBrownianReal B P) (a : ℝ≥0) :
     Continuous fun u : ℝ ↦ initialIndicator a u.toNNReal := by
   refine (hB.wienerIntegral a).isometry.isEmbedding.continuous_iff.2 ?_
   simp only [Function.comp_def, wienerIntegral_initialIndicator]
   exact hB.continuous_toL2.comp (continuous_real_toNNReal.min continuous_const)
 
-/-- **Fundamental theorem of calculus on `(s, a]`.** For `s ∈ (0, a]`, integrating `h' u` over the
-`u ∈ (0, a]` with `s ≤ u` gives `h a - h s`. -/
+/-- *Fundamental theorem of calculus on $`(s, a]`.* For $`s \in (0, a]`, integrating $`h'(u)` over
+the $`u \in (0, a]` with $`s \le u` gives {lean}`h a - h s`. -/
 private theorem integral_mul_indicator_Iic_toNNReal {a : ℝ≥0} {h h' : ℝ → ℝ}
     (hcont : ContinuousOn h (Icc 0 a)) (hderiv : ∀ x ∈ Ioo (0 : ℝ) a, HasDerivAt h (h' x) x)
     (hint : IntervalIntegrable h' volume 0 a) {s : ℝ≥0} (hs : s ∈ Ioc 0 a) :
@@ -97,8 +100,8 @@ private theorem integral_mul_indicator_Iic_toNNReal {a : ℝ≥0} {h h' : ℝ �
       (hint.mono_set (by
         rw [uIcc_of_le hsa, uIcc_of_le a.coe_nonneg]; exact Icc_subset_Icc_left hs0.le))]
 
-/-- **Integration by parts on the horizon.** If `f` represents `h` on `(0, a]`, then
-`f = h a 1_{(0,a]} - ∫₀ᵃ h' u 1_{(0,u]} du` in `L²`. -/
+/-- *Integration by parts on the horizon.* If {lean}`f` represents {lean}`h` on $`(0, a]`, then
+$`f = h(a) 1_{(0,a]} - \int_0^a h'(u) 1_{(0,u]} \, du` in $`L^2`. -/
 private theorem eq_smul_sub_integral_initialIndicator (hB : IsPreBrownianReal B P) {a : ℝ≥0}
     {h h' : ℝ → ℝ} (hcont : ContinuousOn h (Icc 0 a))
     (hderiv : ∀ x ∈ Ioo (0 : ℝ) a, HasDerivAt h (h' x) x)
@@ -140,10 +143,11 @@ private theorem eq_smul_sub_integral_initialIndicator (hB : IsPreBrownianReal B 
   rw [integral_mul_indicator_Iic_toNNReal hcont hderiv hint hs]
   ring
 
-/-- **Integration by parts for Wiener integrals, in `L²`.** Let `h` be continuous on `[0, a]` and
-differentiable on `(0, a)` with interval integrable derivative `h'`. The Wiener integral on
-`(0, a]` of an `L²` class `f` represented by `h` is `h a B_a - ∫₀ᵃ h' u B_u du`, the last integral
-being the Bochner integral of the `L²` curve of `B`. -/
+/-- *Integration by parts for Wiener integrals, in $`L^2`.* Let {lean}`h` be continuous on $`[0, a]`
+and differentiable on $`(0, a)` with interval integrable derivative {lean}`h'`. The Wiener integral
+on $`(0, a]` of an $`L^2` class {lean}`f` represented by {lean}`h` is
+$`h(a) B_a - \int_0^a h'(u) B_u \, du`, the last integral being the Bochner integral of the $`L^2`
+curve of {lean}`B`. -/
 theorem wienerIntegral_eq_smul_toL2_sub_integral (hB : IsPreBrownianReal B P) {a : ℝ≥0}
     {h h' : ℝ → ℝ} (hcont : ContinuousOn h (Icc 0 a))
     (hderiv : ∀ x ∈ Ioo (0 : ℝ) a, HasDerivAt h (h' x) x)
@@ -162,11 +166,11 @@ theorem wienerIntegral_eq_smul_toL2_sub_integral (hB : IsPreBrownianReal B P) {a
   simp only [map_smul, LinearIsometry.coe_toContinuousLinearMap, wienerIntegral_initialIndicator,
     min_eq_left (Real.toNNReal_le_iff_le_coe.2 hu.2)]
 
-/-- **Integration by parts for Wiener integrals, samplewise.** Let `h` be continuous on `[0, a]`
-and differentiable on `(0, a)` with interval integrable derivative `h'`. If the paths of `B` are
-jointly measurable on `(0, a] × Ω`, then the Wiener integral on `(0, a]` of an `L²` class `f`
-represented by `h` is almost surely `h a B_a - ∫₀ᵃ h' u B_u du`, with the samplewise time
-integral of the paths. -/
+/-- *Integration by parts for Wiener integrals, samplewise.* Let {lean}`h` be continuous on
+$`[0, a]` and differentiable on $`(0, a)` with interval integrable derivative {lean}`h'`. If the
+paths of {lean}`B` are jointly measurable on $`(0, a] \times \Omega`, then the Wiener integral on
+$`(0, a]` of an $`L^2` class {lean}`f` represented by {lean}`h` is almost surely
+$`h(a) B_a - \int_0^a h'(u) B_u \, du`, with the samplewise time integral of the paths. -/
 theorem wienerIntegral_ae_eq_mul_sub_integral (hB : IsPreBrownianReal B P) {a : ℝ≥0}
     {h h' : ℝ → ℝ} (hcont : ContinuousOn h (Icc 0 a))
     (hderiv : ∀ x ∈ Ioo (0 : ℝ) a, HasDerivAt h (h' x) x)

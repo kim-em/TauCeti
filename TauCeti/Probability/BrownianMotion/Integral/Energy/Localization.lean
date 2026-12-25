@@ -12,6 +12,8 @@ public import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 public import Mathlib.Probability.Process.LocalProperty
 import TauCeti.Probability.Process.StochasticInterval
 
+set_option doc.verso true
+
 /-!
 # Closed-level energy localization of Brownian integrands
 
@@ -26,7 +28,7 @@ integrand on every finite horizon. No stochastic integral or usual augmentation 
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -105,7 +107,8 @@ theorem ae_eventually_ite_le_energyLocalizer_eqOn (hH : LocallyBrownianIntegrabl
   simpa only [ite_eq_left hle] using nnvolume.finiteEnergyCutoff_eqOn (hfinite T) ht
 
 /-- On one sample-full event, the elapsed Bochner square energy
-`t ↦ ∫ s, H s ω ^ 2 ∂TauCeti.Probability.timeMeasure t` has continuous paths. -/
+$`t \mapsto \int H(s, \omega)^2 \, \partial\operatorname{timeMeasure}(t)(s)` has continuous paths.
+-/
 theorem ae_continuous_integral_sq_timeMeasure (hH : LocallyBrownianIntegrable ℱ P H) :
     ∀ᵐ ω ∂P, Continuous fun t ↦ ∫ s, H s ω ^ 2 ∂TauCeti.Probability.timeMeasure t := by
   filter_upwards [hH.ae_accumulatedEnergy_lt_top] with ω hfin
@@ -124,7 +127,7 @@ theorem ae_continuous_integral_sq_timeMeasure (hH : LocallyBrownianIntegrable �
     ((nnvolume.continuous_accumulatedEnergy_finiteEnergyCutoff H ω).continuousAt (x := t))
 
 /-- On one sample-full event, the elapsed Bochner square energy
-`t ↦ ∫ s, H s ω ^ 2 ∂TauCeti.Probability.timeMeasure t` is nondecreasing. -/
+$`t \mapsto \int H(s, \omega)^2 \, \partial\operatorname{timeMeasure}(t)(s)` is nondecreasing. -/
 theorem ae_monotone_integral_sq_timeMeasure (hH : LocallyBrownianIntegrable ℱ P H) :
     ∀ᵐ ω ∂P, Monotone fun t ↦ ∫ s, H s ω ^ 2 ∂TauCeti.Probability.timeMeasure t := by
   filter_upwards [hH.ae_accumulatedEnergy_lt_top] with ω hfin s t hst

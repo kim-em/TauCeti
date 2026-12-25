@@ -10,17 +10,19 @@ import TauCeti.Probability.Distributions.Beta.Reflection
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Squaring a centered symmetric Beta variable
 
-If `X` has the symmetric Beta law with shape `a`, then `(2 * X - 1) ^ 2`
-has the Beta law with shapes `1 / 2` and `a`. This converts the magnitude of a symmetric
+If $`X` has the symmetric Beta law with shape $`a`, then $`(2 \cdot X - 1)^2`
+has the Beta law with shapes $`1 / 2` and $`a`. This converts the magnitude of a symmetric
 coordinate into its signed distribution, using
-`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`.
+{name}`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`.
 
-The density calculation combines `Real.Gamma_mul_Gamma_add_half` (Legendre's duplication formula)
-with
-`map_abs_withDensity` and `TauCeti.MeasureTheory.map_sq_withDensity_restrict_Ioi`.
+The density calculation combines {name}`Real.Gamma_mul_Gamma_add_half` (Legendre's duplication
+formula) with {name (full := TauCeti.Probability.map_abs_withDensity)}`map_abs_withDensity` and
+{name}`TauCeti.MeasureTheory.map_sq_withDensity_restrict_Ioi`.
 -/
 
 public section
@@ -31,10 +33,10 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- On `(-1, 1)`, the function `betaPDFReal a a` at `(z + 1) / 2` is
-`2 * (1 - z ^ 2) ^ (a - 1) / B(1 / 2, a)`, for every real `a`. For positive `a` this is the
-symmetric Beta probability density of shape `a`; for other `a` the expression can be negative,
-so it is not a density. -/
+/-- On $`(-1, 1)`, the function {lean}`betaPDFReal a a` at $`(z + 1) / 2` is
+$`2 \cdot (1 - z^2)^{a - 1} / B(1 / 2, a)`, for every real {lean}`a`. For positive {lean}`a` this is
+the symmetric Beta probability density of shape {lean}`a`; for other {lean}`a` the expression can be
+negative, so it is not a density. -/
 theorem betaPDFReal_self_add_one_div_two (a : ℝ) {z : ℝ} (hz : z ∈ Ioo (-1) 1) :
     betaPDFReal a a ((z + 1) / 2) = 2 * ((1 - z ^ 2) ^ (a - 1) / beta (1 / 2) a) := by
   have hx : 0 < (z + 1) / 2 ∧ (z + 1) / 2 < 1 := by constructor <;> linarith [hz.1, hz.2]
@@ -80,7 +82,7 @@ private theorem affineDensity_centered_beta_add_neg (a x : ℝ) :
       (inv_nonneg.mpr (abs_nonneg _))]
   norm_num
 
-/-- Squaring a symmetric Beta variable after centering and scaling to `(-1, 1)` gives
+/-- Squaring a symmetric Beta variable after centering and scaling to $`(-1, 1)` gives
 a Beta law with first shape one half. -/
 theorem betaMeasure_map_centered_sq (a : ℝ) :
     (betaMeasure a a).map (fun x ↦ (-1 + 2 * x) ^ 2) = betaMeasure (1 / 2) a := by
@@ -117,8 +119,8 @@ theorem betaMeasure_map_centered_sq (a : ℝ) :
         Measure.restrict_eq_self_of_ae_mem
           ((ae_mem_Ioo_betaMeasure (1 / 2) a).mono fun _ hx ↦ hx.1)]
 
-/-- A negation-invariant finite real measure whose square has law `Beta(1 / 2, a)` is the
-symmetric Beta law with shape `a`, centered and scaled to `(-1, 1)`. -/
+/-- A negation-invariant finite real measure whose square has law $`\operatorname{Beta}(1 / 2, a)`
+is the symmetric Beta law with shape {lean}`a`, centered and scaled to $`(-1, 1)`. -/
 theorem eq_map_betaMeasure_of_map_sq_of_map_neg {μ : Measure ℝ}
     {a : ℝ} (ha : 0 < a) (hsq : μ.map (fun x ↦ x ^ 2) = betaMeasure (1 / 2) a)
     (hneg : μ.map (fun x ↦ -x) = μ) :
@@ -148,7 +150,7 @@ namespace ProbabilityTheory
 open TauCeti.Probability
 
 /-- The centered square of a symmetric Beta random variable is Beta distributed with
-shapes `1 / 2` and the original shape. -/
+shapes $`1 / 2` and the original shape. -/
 theorem HasLaw.centered_sq_betaMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {a : ℝ}
     (hX : HasLaw X (betaMeasure a a) P) :

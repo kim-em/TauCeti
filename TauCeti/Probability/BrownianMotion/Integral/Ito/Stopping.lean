@@ -15,38 +15,46 @@ import TauCeti.Probability.Finance.SimpleStrategy.Stopping
 import TauCeti.Probability.Process.StoppedValue
 import TauCeti.Probability.Process.Stopping
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optional stopping and stochastic-interval restriction for the Brownian Itô integral
 
-For any continuous Itô integral `I` of `H` against a filtered pre-Brownian motion `W` on a raw
-filtration, stopping `I` at a stopping time `σ` gives a continuous Itô integral of
-`H · 1_{[0, σ]}` (`TauCeti.Probability.IsItoIntegral.stoppedProcess`), without path continuity of
-`W` or moment bounds. As a consequence, `stoppedProcess I σ` is indistinguishable from any Itô
-integral of `H · 1_{[0, σ]}` (`TauCeti.Probability.IsItoIntegral.stoppedProcess_indist`), and for
-stopping times `σ ≤ τ`, `stoppedProcess I τ - stoppedProcess I σ` is an Itô integral of
-`H · 1_{(σ, τ]}` (`TauCeti.Probability.IsItoIntegral.ite_Ioc`). Adjacent stochastic intervals
-`(σ, τ]` and `(τ, ρ]` concatenate to `(σ, ρ]` (`TauCeti.Probability.IsItoIntegral.ite_Ioc_add`).
-Under a finite measure, agreement of the stopped slices along measurable random times tending almost
-surely to `⊤` with Itô integrals of eventually-equal integrands suffices to identify the Itô
-integral, without requiring monotonicity or the stopping-time property
-(`TauCeti.Probability.IsItoIntegral.of_stoppedProcess`).
+For any continuous Itô integral $`I` of $`H` against a filtered pre-Brownian motion $`W` on a raw
+filtration, stopping $`I` at a stopping time $`\sigma` gives a continuous Itô integral of
+$`H \cdot 1_{[0, \sigma]}` ({forward}`TauCeti.Probability.IsItoIntegral.stoppedProcess`), without
+path continuity of $`W` or moment bounds. As a consequence,
+{forward_lean (ns := TauCeti.Probability.IsItoIntegral)}`stoppedProcess I σ` is indistinguishable
+from any Itô integral of $`H \cdot 1_{[0, \sigma]}`
+({forward}`TauCeti.Probability.IsItoIntegral.stoppedProcess_indist`), and for stopping times
+$`\sigma \le \tau`,
+$`\operatorname{stoppedProcess}(I, \tau) - \operatorname{stoppedProcess}(I, \sigma)` is an Itô
+integral of $`H \cdot 1_{(\sigma, \tau]}` ({forward}`TauCeti.Probability.IsItoIntegral.ite_Ioc`).
+Adjacent stochastic intervals $`(\sigma, \tau]` and $`(\tau, \rho]` concatenate to $`(\sigma, \rho]`
+({forward}`TauCeti.Probability.IsItoIntegral.ite_Ioc_add`). Under a finite measure, agreement of the
+stopped slices along measurable random times tending almost surely to $`\top` with Itô integrals of
+eventually-equal integrands suffices to identify the Itô integral, without requiring monotonicity or
+the stopping-time property ({forward}`TauCeti.Probability.IsItoIntegral.of_stoppedProcess`).
 
 ## Main results
 
-* `TauCeti.Probability.IsItoIntegral.stoppedProcess`,
-  `TauCeti.Probability.IsItoIntegral.stoppedProcess_indist`: stopping a continuous Itô integral at a
-  stopping time `σ` integrates `H · 1_{[0, σ]}`.
-* `TauCeti.Probability.IsItoIntegral.ite_Ioc`: restricting an integrand to `(σ, τ]` for stopping
-  times `σ ≤ τ` integrates to `stoppedProcess I τ - stoppedProcess I σ`.
-* `TauCeti.Probability.IsItoIntegral.ite_Ioc_add`: adjacent stochastic-interval concatenation for
-  Itô integrals.
-* `TauCeti.Probability.IsItoIntegral.of_stoppedProcess`: stability of `IsItoIntegral` under
-  localization by measurable random times tending almost surely to `⊤`.
+* {forward}`TauCeti.Probability.IsItoIntegral.stoppedProcess`,
+  {forward}`TauCeti.Probability.IsItoIntegral.stoppedProcess_indist`: stopping a continuous Itô
+  integral at a stopping time $`\sigma` integrates $`H \cdot 1_{[0, \sigma]}`.
+* {forward}`TauCeti.Probability.IsItoIntegral.ite_Ioc`: restricting an integrand to
+  $`(\sigma, \tau]` for stopping times $`\sigma \le \tau` integrates to
+  $`\operatorname{stoppedProcess}(I, \tau) - \operatorname{stoppedProcess}(I, \sigma)`.
+* {forward}`TauCeti.Probability.IsItoIntegral.ite_Ioc_add`: adjacent stochastic-interval
+  concatenation for Itô integrals.
+* {forward}`TauCeti.Probability.IsItoIntegral.of_stoppedProcess`: stability of
+  {forward_lean (ns := TauCeti.Probability.IsItoIntegral)}`IsItoIntegral` under localization by
+  measurable random times tending almost surely to $`\top`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -183,8 +191,9 @@ private theorem tendsto_measure_lintegral_stoppedProcess_diag [IsFiniteMeasure P
           (hH.ite_le (hσ.dyadicCeilTime k)).isStronglyPredictable)).aemeasurable)
     he₁ (hH.tendsto_measure_lintegral_ite_le_dyadicCeilTime_sub_sq hσ T) hε
 
-/-- **Optional stopping for the continuous Brownian Itô integral**: stopping `I` at a stopping time
-`σ` yields an Itô integral of `H · 1_{[0, σ]}`, without path continuity of `W` or moment bounds. -/
+/-- *Optional stopping for the continuous Brownian Itô integral*: stopping {lean}`I` at a stopping
+time {lean}`σ` yields an Itô integral of $`H \cdot 1_{[0, \sigma]}`, without path continuity of
+{lean}`W` or moment bounds. -/
 theorem stoppedProcess (hW : IsFilteredPreBrownianReal ℱ W P)
     (hσ : IsStoppingTime ℱ σ) (hI : IsItoIntegral ℱ P W H I) :
     IsItoIntegral ℱ P W (fun t ω ↦ if (t : WithTop ℝ≥0) ≤ σ ω then H t ω else 0)
@@ -209,8 +218,8 @@ theorem stoppedProcess (hW : IsFilteredPreBrownianReal ℱ W P)
       tendstoInMeasure_stoppedProcess_diag hW hσ hI hstep hτ₀ ha
         (fun k ω ↦ hgains k W le_rfl ω) hm_gain⟩
 
-/-- Stopping an Itô integral `I` at `σ` is indistinguishable from any Itô integral `J` of
-`H · 1_{[0, σ]}`, without assuming path continuity of `W`. -/
+/-- Stopping an Itô integral {lean}`I` at {lean}`σ` is indistinguishable from any Itô integral
+{lean}`J` of $`H \cdot 1_{[0, \sigma]}`, without assuming path continuity of {lean}`W`. -/
 theorem stoppedProcess_indist (hW : IsFilteredPreBrownianReal ℱ W P)
     (hσ : IsStoppingTime ℱ σ) (hI : IsItoIntegral ℱ P W H I)
     (hJ : IsItoIntegral ℱ P W (fun t ω ↦ if (t : WithTop ℝ≥0) ≤ σ ω then H t ω else 0) J) :
@@ -219,9 +228,10 @@ theorem stoppedProcess_indist (hW : IsFilteredPreBrownianReal ℱ W P)
 
 end
 
-/-- **Stochastic-interval restriction for the continuous Brownian Itô integral**: for stopping
-times `σ ≤ τ`, restricting `H` to `(σ, τ]` yields an Itô integral equal to
-`stoppedProcess I τ - stoppedProcess I σ`, without path continuity of `W` or moment bounds. -/
+/-- *Stochastic-interval restriction for the continuous Brownian Itô integral*: for stopping times
+$`\sigma \le \tau`, restricting {lean}`H` to $`(\sigma, \tau]` yields an Itô integral equal to
+$`\operatorname{stoppedProcess}(I, \tau) - \operatorname{stoppedProcess}(I, \sigma)`, without path
+continuity of {lean}`W` or moment bounds. -/
 theorem ite_Ioc (hW : IsFilteredPreBrownianReal ℱ W P)
     {σ τ : Ω → WithTop ℝ≥0} (hσ : IsStoppingTime ℱ σ) (hτ : IsStoppingTime ℱ τ)
     (hστ : σ ≤ τ) (hI : IsItoIntegral ℱ P W H I) :
@@ -236,10 +246,10 @@ theorem ite_Ioc (hW : IsFilteredPreBrownianReal ℱ W P)
   rw [heq]
   exact (hI.stoppedProcess hW hτ).sub (hI.stoppedProcess hW hσ)
 
-/-- **Adjacent stochastic-interval concatenation for Itô integrals.** For ordered random times
-`σ ≤ τ ≤ ρ`, summing Itô integrals of the restrictions `1_{(σ, τ]} H` and `1_{(τ, ρ]} H` yields
-an Itô integral of `1_{(σ, ρ]} H`. Neither stopping-time properties nor path continuity of `W` is
-needed. -/
+/-- *Adjacent stochastic-interval concatenation for Itô integrals.* For ordered random times
+$`\sigma \le \tau \le \rho`, summing Itô integrals of the restrictions $`1_{(\sigma, \tau]} H` and
+$`1_{(\tau, \rho]} H` yields an Itô integral of $`1_{(\sigma, \rho]} H`. Neither stopping-time
+properties nor path continuity of {lean}`W` is needed. -/
 theorem ite_Ioc_add {σ τ ρ : Ω → WithTop ℝ≥0} (hστ : σ ≤ τ) (hτρ : τ ≤ ρ)
     {J₁ J₂ : ℝ≥0 → Ω → ℝ}
     (hJ₁ : IsItoIntegral ℱ P W
@@ -321,11 +331,12 @@ private theorem exists_simpleHolding_stage_approx
       (ENNReal.tendsto_inv_natCast_add_nhds_zero 1) (fun _ ↦ zero_le) fun k ↦ (hf k).le
   exact ⟨m, n, σ, a, hσ, ha, hsqueeze hGm, hsqueeze hEk, hsqueeze hMk⟩
 
-/-- If `I` is almost surely continuous and, along measurable random times `τ n → ⊤` almost surely,
-each stopped slice `stoppedProcess I (τ n) t` agrees almost surely at each time `t` with an Itô
-integral of a process `Hseq n` that on each fixed horizon `T` eventually agrees `timeMeasure T`-a.e.
-with `H` almost surely, then `I` is an Itô integral of `H`. Neither monotonicity nor the
-stopping-time property of `τ n` is required. -/
+/-- If {lean}`I` is almost surely continuous and, along measurable random times $`\tau n \to \top`
+almost surely, each stopped slice $`\operatorname{stoppedProcess}(I, \tau(n), t)` agrees almost
+surely at each time $`t` with an Itô integral of a process {lean}`Hseq` at $`n` that on each fixed
+horizon $`T` eventually agrees {forward_lean}`timeMeasure T`-a.e. with {lean}`H` almost surely, then
+{lean}`I` is an Itô integral of {lean}`H`. Neither monotonicity nor the stopping-time property of
+$`\tau n` is required. -/
 theorem IsItoIntegral.of_stoppedProcess [IsFiniteMeasure P]
     {τ : ℕ → Ω → WithTop ℝ≥0} {Hseq U : ℕ → ℝ≥0 → Ω → ℝ}
     (hH : IsStronglyPredictable ℱ H)

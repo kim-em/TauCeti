@@ -11,6 +11,9 @@ public import TauCeti.Probability.StochasticOrder.LikelihoodRatio
 import TauCeti.Data.Nat.Choose.Ratio
 import TauCeti.Probability.Distributions.PoissonBinomial.Count
 import TauCeti.Probability.Distributions.Uniform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stochastic comparison of binomial laws
@@ -25,13 +28,13 @@ The success-probability comparison uses the same independent uniform trials at b
 thresholds. The trial-count comparison adds independent Bernoulli trials, using the native
 binomial convolution identity. The resulting joint comparison allows both parameters to vary.
 
-`TauCeti.likelihoodRatioLE_map_cast_binomial` gives the stronger likelihood ratio comparison
-when both parameters increase.
+{forward}`TauCeti.likelihoodRatioLE_map_cast_binomial` gives the stronger likelihood ratio
+comparison when both parameters increase.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Chapter 1.
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Chapter 1.
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 3.
 -/
 
@@ -101,7 +104,7 @@ theorem quantile_map_cast_binomial_le {n m : ℕ} {p q : I} (hnm : n ≤ m) (hpq
   (Measure.cdf_le_iff_quantile_le _ _).1 (cdf_map_cast_binomial_le hnm hpq) u hu0 hu1
 
 /-- The common-uniform quantile coupling of binomial laws is almost surely ordered when
-both parameters increase. Its marginals are given by `Measure.isCoupling_quantileCoupling`. -/
+both parameters increase. Its marginals are given by {name}`Measure.isCoupling_quantileCoupling`. -/
 theorem ae_fst_le_snd_quantileCoupling_map_cast_binomial {n m : ℕ} {p q : I} (hnm : n ≤ m)
     (hpq : p ≤ q) :
     ∀ᵐ z ∂Bin(ℝ, n, p).quantileCoupling Bin(ℝ, m, q), z.1 ≤ z.2 :=
@@ -113,8 +116,9 @@ namespace TauCeti
 
 open unitInterval
 
-/-- **Binomial laws increase in the likelihood ratio order** with the number of trials and the
-success probability: `Bin(n, p) ≤lr Bin(m, q)` for `n ≤ m` and `p ≤ q`, boundaries included. -/
+/-- *Binomial laws increase in the likelihood ratio order* with the number of trials and the success
+probability: $`\operatorname{Bin}(n, p) \le_{\mathrm{lr}} \operatorname{Bin}(m, q)` for $`n \le m`
+and $`p \le q`, boundaries included. -/
 theorem likelihoodRatioLE_map_cast_binomial {n m : ℕ} {p q : I} (hnm : n ≤ m) (hpq : p ≤ q) :
     LikelihoodRatioLE ((binomial n p).map (Nat.cast : ℕ → ℝ))
       ((binomial m q).map (Nat.cast : ℕ → ℝ)) := by

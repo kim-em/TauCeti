@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.BrownianMotion.Filtered
 public import TauCeti.Probability.Process.Predictable.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable versions of filtered Brownian motion
 
@@ -23,7 +25,7 @@ it does not make all exceptional paths continuous or all null sets visible at ti
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Chapters 1–2.
 -/
 

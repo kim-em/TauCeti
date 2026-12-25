@@ -8,20 +8,26 @@ module
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.Process.Indistinguishable
 import TauCeti.Probability.Process.Version
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Everywhere-continuous measurable versions of Brownian motion
 
-`ProbabilityTheory.IsBrownianReal` assumes only almost-sure path continuity and `B 0 =ᵐ[P] 0`,
-without coordinatewise `StronglyMeasurable (B t)` or completeness of the ambient measurable space.
-To construct `MeasureTheory.Filtration.natural` and transfer raw-filtration stopping and pathwise
-hitting-time results back to `B` (`ProbabilityTheory.IsBrownianReal.congr_indist`),
-`ProbabilityTheory.IsBrownianReal.exists_stronglyMeasurable_continuous_indist` builds an
+{name}`ProbabilityTheory.IsBrownianReal` assumes only almost-sure path continuity and $`B(0) = 0`
+$`P`-almost everywhere, without coordinatewise
+{name (full := MeasureTheory.StronglyMeasurable)}`StronglyMeasurable` of $`B(t)` or completeness of
+the ambient measurable space. To construct
+{name (scope := "Mathlib.Probability.Process.Filtration")}`MeasureTheory.Filtration.natural` and
+transfer raw-filtration stopping and pathwise hitting-time results back to $`B`
+({forward}`ProbabilityTheory.IsBrownianReal.congr_indist`),
+{forward}`ProbabilityTheory.IsBrownianReal.exists_stronglyMeasurable_continuous_indist` builds an
 indistinguishable Brownian version that is strongly measurable at every time, continuous on every
-outcome, and zero at time `0` on every outcome. Consequently the paths of `B` are jointly almost
-everywhere strongly measurable in real time, read through `Real.toNNReal`, and sample
-(`ProbabilityTheory.IsBrownianReal.aestronglyMeasurable_uncurry_toNNReal`), as samplewise time
-integrals of the paths require.
+outcome, and zero at time $`0` on every outcome. Consequently the paths of $`B` are jointly almost
+everywhere strongly measurable in real time, read through {name}`Real.toNNReal`, and sample
+({forward}`ProbabilityTheory.IsBrownianReal.aestronglyMeasurable_uncurry_toNNReal`), as samplewise
+time integrals of the paths require.
 -/
 
 public section
@@ -40,7 +46,7 @@ theorem congr_indist (hB : IsBrownianReal B P) (h : B ≡ᵐ[P] W) : IsBrownianR
 
 /-- Every real Brownian motion has an indistinguishable Brownian version whose fixed-time
 evaluations are strongly measurable everywhere, whose sample paths are continuous everywhere, and
-which vanishes at time `0` on every outcome. -/
+which vanishes at time $`0` on every outcome. -/
 theorem exists_stronglyMeasurable_continuous_indist (hB : IsBrownianReal B P) :
     ∃ W : ℝ≥0 → Ω → ℝ, (∀ t, StronglyMeasurable (W t)) ∧ (∀ ω, Continuous (W · ω)) ∧
       (∀ ω, W 0 ω = 0) ∧ IsBrownianReal W P ∧ W ≡ᵐ[P] B := by
@@ -49,7 +55,7 @@ theorem exists_stronglyMeasurable_continuous_indist (hB : IsBrownianReal B P) :
       (fun t ↦ (hB.integrable_eval t).aestronglyMeasurable) hB.cont 0 0 hB.eval_zero_ae_eq_zero
   exact ⟨W, hWm, hWc, hW0, hB.congr_indist hWB.symm, hWB⟩
 
-/-- The paths of a real Brownian motion, read along `Real.toNNReal`, are jointly almost
+/-- The paths of a real Brownian motion, read along {name}`Real.toNNReal`, are jointly almost
 everywhere strongly measurable in time and sample, for every measure on time. -/
 theorem aestronglyMeasurable_uncurry_toNNReal (hB : IsBrownianReal B P) (μ : Measure ℝ) :
     AEStronglyMeasurable (fun p : ℝ × Ω ↦ B p.1.toNNReal p.2) (μ.prod P) := by

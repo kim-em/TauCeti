@@ -8,32 +8,36 @@ module
 public import TauCeti.Probability.BrownianMotion.Integral.Ito.Basic
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Probability.Finance.SimpleStrategy.ContinuousApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-point Riemann sums of Itô integrals
 
-For an Itô integral `I` of an integrand `H` against a filtered pre-Brownian motion `W`, the
+For an Itô integral $`I` of an integrand $`H` against a filtered pre-Brownian motion $`W`, the
 left-point stochastic Riemann sums
 
-`∑ⱼ H(tⱼ) (W(tⱼ₊₁) - W(tⱼ))`
+$`\sum_j H(t_j) (W(t_{j+1}) - W(t_j))`
 
-over deterministic grids `0 = t₀ ≤ ⋯ ≤ tₙ = t` with vanishing mesh converge in probability to
-`I t`, provided almost every path of `H` is bounded on `[0, t]` and left-continuous at every
-positive time up to `t` (`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_sum_mul_sub`).
-This applies in particular to integrands with almost surely continuous paths, such as `f' (W)`
-for a `C¹` function `f`, with no moment assumption on the integrand. It identifies the
-stochastic-integral term in the partition proof of Itô's formula.
+over deterministic grids $`0 = t_0 \le \cdots \le t_n = t` with vanishing mesh converge in
+probability to $`I(t)`, provided almost every path of $`H` is bounded on $`[0, t]` and
+left-continuous at every positive time up to $`t`
+({forward}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_sum_mul_sub`). This applies in
+particular to integrands with almost surely continuous paths, such as $`f'(W)` for a $`C^1` function
+$`f`, with no moment assumption on the integrand. It identifies the stochastic-integral term in the
+partition proof of Itô's formula.
 
-The left-sampled holdings approximate `H` in square energy pathwise, by dominated convergence
-on each good path (`TauCeti.Finance.tendsto_lintegral_enorm_simpleHolding_sub_sq`), hence in
+The left-sampled holdings approximate $`H` in square energy pathwise, by dominated convergence on
+each good path ({name}`TauCeti.Finance.tendsto_lintegral_enorm_simpleHolding_sub_sq`), hence in
 probability; the convergence of their elementary integrals is then
-`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains`. The grids may repeat dates and
-need not be nested, and the family may be indexed by any countably generated filter. Neither
-path continuity of `W` nor usual conditions on the filtration are used.
+{name}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains`. The grids may repeat dates
+and need not be nested, and the family may be indexed by any countably generated filter. Neither
+path continuity of $`W` nor usual conditions on the filtration are used.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 and §3.3.
 -/
 
@@ -50,11 +54,11 @@ namespace TauCeti.Probability.IsItoIntegral
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
   {W H I : ℝ≥0 → Ω → ℝ}
 
-/-- **Left-point Riemann sums converge to the Itô integral.** Against a pre-Brownian motion
-relative to the filtration, if almost every path of the integrand is bounded on `[0, t]` and
-left-continuous at every positive time up to `t`, then the left-point Riemann sums over
-deterministic grids of `[0, t]` with vanishing mesh converge in probability to the Itô integral
-at `t`. The grids may repeat dates and need not be nested. -/
+/-- *Left-point Riemann sums converge to the Itô integral.* Against a pre-Brownian motion
+relative to the filtration, if almost every path of the integrand is bounded on $`[0, t]` and
+left-continuous at every positive time up to {lean}`t`, then the left-point Riemann sums over
+deterministic grids of $`[0, t]` with vanishing mesh converge in probability to the Itô integral
+at {lean}`t`. The grids may repeat dates and need not be nested. -/
 theorem tendstoInMeasure_sum_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {t : ℝ≥0} {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {N : ι → ℕ} {grid : ι → ℕ → ℝ≥0}

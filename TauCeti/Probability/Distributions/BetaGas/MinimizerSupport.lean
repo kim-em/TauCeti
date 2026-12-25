@@ -8,43 +8,47 @@ module
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.BetaGas.LogarithmicEnergy
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact support of logarithmic energy minimizers
 
-Let `V` be a measurable potential and `f x = V x / 2 - log (1 + |x|)` the confinement term of
-the weighted logarithmic energy, with a real floor `b ≤ f`. A global minimizer `μ` of the energy
-satisfies `f x + b ≤ E_V(μ)` for `μ`-almost every `x`. For a lower semicontinuous (hence
-measurable) potential the support of `μ` therefore lies in the closed sublevel set
-`{x | f x + b ≤ E_V(μ)}`. The minimal energy is finite
-(`TauCeti.Probability.logarithmicEnergy_lt_top_of_isMinOn`). So when `f` also tends to infinity
-at infinity, `μ` is concentrated on a compact set, and every minimizer for such a measurable
-potential has compact support.
+Let $`V` be a measurable potential and $`f(x) = V(x) / 2 - \log(1 + |x|)` the confinement term of
+the weighted logarithmic energy, with a real floor $`b \le f`. A global minimizer $`\mu` of the
+energy satisfies $`f x + b \le E_V(\mu)` for $`\mu`-almost every $`x`. For a lower semicontinuous
+(hence measurable) potential the support of $`\mu` therefore lies in the closed sublevel set
+$`\{x \mid f(x) + b \le E_V(\mu)\}`. The minimal energy is finite
+({name}`TauCeti.Probability.logarithmicEnergy_lt_top_of_isMinOn`). So when $`f` also tends to
+infinity at infinity, $`\mu` is concentrated on a compact set, and every minimizer for such a
+measurable potential has compact support.
 
 ## Main results
 
-* `TauCeti.Probability.ae_coe_logarithmicConfinement_add_le_of_isMinOn`: the confinement bound
-  holds almost everywhere for a minimizer, for a measurable potential.
-* `TauCeti.Probability.support_subset_of_isMinOn_logarithmicEnergy`: the support of a minimizer
-  for a lower semicontinuous potential lies in a sublevel set of the confinement term.
-* `TauCeti.Probability.isCompact_support_of_isMinOn_logarithmicEnergy`: a minimizer for a
+* {forward}`TauCeti.Probability.ae_coe_logarithmicConfinement_add_le_of_isMinOn`: the confinement
+  bound holds almost everywhere for a minimizer, for a measurable potential.
+* {forward}`TauCeti.Probability.support_subset_of_isMinOn_logarithmicEnergy`: the support of a
+  minimizer for a lower semicontinuous potential lies in a sublevel set of the confinement term.
+* {forward}`TauCeti.Probability.isCompact_support_of_isMinOn_logarithmicEnergy`: a minimizer for a
   measurable confining potential with a real confinement floor has compact support.
-* `TauCeti.Probability.isCompact_support_of_isMinOn_logarithmicEnergy_of_lowerSemicontinuous`:
+* {forward}`TauCeti.Probability.isCompact_support_of_isMinOn_logarithmicEnergy_of_lowerSemicontinuous`:
   the lower semicontinuous case, where the floor is automatic.
 
 ## Implementation notes
 
-Fix `M` and the sublevel set `A = {x | f x ≤ M}`, and write `p = μ A`. Let `I` be the integral
-against `μ ⊗ μ` of the kernel shifted down by `2 b`, so that `E_V(μ) = I + 2 b`. Off `A × A` the
-shifted kernel is at least `M - b`. On `A × A` its integral is at least `p² I`: for `p = 0` this
-is trivial, and for `p > 0` the normalized restriction `ν = μ[|A]` is a probability measure, the
-integral over `A × A` is `p²` times the integral against `ν ⊗ ν`, and the latter is at least `I`
-by minimality. Hence `I ≥ p² I + (1 - p²) (M - b)`, which for `p < 1` forces `I ≥ M - b`, that
-is `E_V(μ) ≥ M + b`.
+Fix $`M` and the sublevel set $`A = \{x \mid f(x) \le M\}`, and write $`p = \mu A`. Let $`I` be the
+integral against $`\mu \otimes \mu` of the kernel shifted down by $`2 b`, so that
+$`E_V(\mu) = I + 2 b`. Off $`A \times A` the shifted kernel is at least $`M - b`. On $`A \times A`
+its integral is at least $`p^2 I`: for $`p = 0` this is trivial, and for $`p > 0` the normalized
+restriction $`\nu = \mu[|A]` is a probability measure, the integral over $`A \times A` is $`p^2`
+times the integral against $`\nu \otimes \nu`, and the latter is at least $`I` by minimality. Hence
+$`I \ge p^2 I + (1 - p^2) (M - b)`, which for $`p < 1` forces $`I \ge M - b`, that is
+$`E_V(\mu) \ge M + b`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_,
   §2.6.1 and Lemma 2.6.2.
 -/
 
@@ -59,8 +63,8 @@ namespace TauCeti.Probability
 
 variable {V : ℝ → ℝ}
 
-/-- Minimality against the normalized restriction `μ[|A]`: the shifted energy integral of a
-minimizer `μ` over `A × A` is at least `μ(A)²` times its shifted energy integral. -/
+/-- Minimality against the normalized restriction $`\mu[|A]`: the shifted energy integral of a
+minimizer {lean}`μ` over $`A \times A` is at least $`\mu(A)^2` times its shifted energy integral. -/
 private theorem mul_mul_lintegral_le_setLIntegral_prod_of_isMinOn {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) {μ : ProbabilityMeasure ℝ}
     (hμ : IsMinOn (logarithmicEnergy V) univ μ) (A : Set ℝ) :
@@ -90,9 +94,9 @@ private theorem mul_mul_lintegral_le_setLIntegral_prod_of_isMinOn {a : ℝ}
     _ = (p * p⁻¹) * ((p * p⁻¹) * ∫⁻ z in A ×ˢ A, g z ∂(μ.prod μ).toMeasure) := by ring
     _ = _ := by rw [ENNReal.mul_inv_cancel hp0 (measure_ne_top _ _), one_mul, one_mul]
 
-/-- Off the square of the sublevel set `A = {x | f x ≤ M}` of the confinement term, the kernel
-shifted down by `2 b` is at least `M - b`, so its integral there is at least
-`(M - b) (1 - μ(A)²)`. -/
+/-- Off the square of the sublevel set $`A = \{x \mid f(x) \le M\}` of the confinement term, the
+kernel shifted down by $`2 b` is at least $`M - b`, so its integral there is at least
+$`(M - b) (1 - \mu(A)^2)`. -/
 private theorem ofReal_mul_le_setLIntegral_compl_prod (hV : Measurable V) {b : ℝ}
     (hb : ∀ x, b ≤ logarithmicConfinement V x) (μ : ProbabilityMeasure ℝ) (M : ℝ) :
     ENNReal.ofReal (M - b) * (1 - μ.toMeasure {x | logarithmicConfinement V x ≤ M} *
@@ -117,7 +121,7 @@ private theorem ofReal_mul_le_setLIntegral_compl_prod (hV : Measurable V) {b : �
   · linarith [hb x]
 
 /-- A minimizer of the weighted logarithmic energy gives no mass to the region where the
-confinement term exceeds `M`, as soon as its energy is below `M + b`. -/
+confinement term exceeds {lean}`M`, as soon as its energy is below $`M + b`. -/
 private theorem measure_lt_logarithmicConfinement_eq_zero_of_isMinOn (hV : Measurable V)
     {b : ℝ} (hb : ∀ x, b ≤ logarithmicConfinement V x) {μ : ProbabilityMeasure ℝ}
     (hμ : IsMinOn (logarithmicEnergy V) univ μ) {M : ℝ}
@@ -170,9 +174,11 @@ private theorem measure_lt_logarithmicConfinement_eq_zero_of_isMinOn (hV : Measu
         gcongr
         exact EReal.coe_ennreal_le_coe_ennreal_iff.mpr hIm
 
-/-- **Confinement bound for energy minimizers.** If `V` is measurable and `b` is a real floor for
-the confinement term `f x = V x / 2 - log (1 + |x|)`, then a global minimizer `μ` of the weighted
-logarithmic energy satisfies `f x + b ≤ E_V(μ)` for `μ`-almost every `x`. -/
+/-- *Confinement bound for energy minimizers.* If {lean}`V` is measurable and {lean}`b` is a real
+floor for the confinement term $`f(x) = V(x) / 2 - \log(1 + |x|)`, then a global minimizer {lean}`μ`
+of the weighted logarithmic energy satisfies $`f x + b \le E_V(\mu)` for {lean}`μ`-almost every
+$`x`.
+-/
 theorem ae_coe_logarithmicConfinement_add_le_of_isMinOn (hV : Measurable V) {b : ℝ}
     (hb : ∀ x, b ≤ logarithmicConfinement V x) {μ : ProbabilityMeasure ℝ}
     (hμ : IsMinOn (logarithmicEnergy V) univ μ) :
@@ -196,10 +202,10 @@ theorem ae_coe_logarithmicConfinement_add_le_of_isMinOn (hV : Measurable V) {b :
   rw [← hc, EReal.coe_le_coe_iff]
   linarith
 
-/-- **The support of an energy minimizer lies in a confinement sublevel set.** For a lower
-semicontinuous potential and a real floor `b` for the confinement term `f`, the support of a
-global minimizer `μ` of the weighted logarithmic energy lies in the closed set
-`{x | f x + b ≤ E_V(μ)}`. -/
+/-- *The support of an energy minimizer lies in a confinement sublevel set.* For a lower
+semicontinuous potential and a real floor {lean}`b` for the confinement term $`f`, the support of a
+global minimizer {lean}`μ` of the weighted logarithmic energy lies in the closed set
+$`\{x \mid f(x) + b \le E_V(\mu)\}`. -/
 theorem support_subset_of_isMinOn_logarithmicEnergy (hV : LowerSemicontinuous V) {b : ℝ}
     (hb : ∀ x, b ≤ logarithmicConfinement V x) {μ : ProbabilityMeasure ℝ}
     (hμ : IsMinOn (logarithmicEnergy V) univ μ) :
@@ -212,7 +218,7 @@ theorem support_subset_of_isMinOn_logarithmicEnergy (hV : LowerSemicontinuous V)
   exact Measure.support_subset_of_isClosed (hlsc.isClosed_preimage _)
     (ae_coe_logarithmicConfinement_add_le_of_isMinOn hV.measurable hb hμ)
 
-/-- **Energy minimizers have compact support** (compare AGZ Lemma 2.6.2). For a measurable
+/-- *Energy minimizers have compact support* (compare AGZ Lemma 2.6.2). For a measurable
 potential whose confinement term has a real floor and tends to infinity at infinity, a global
 minimizer of the weighted logarithmic energy has compact support. -/
 theorem isCompact_support_of_isMinOn_logarithmicEnergy (hV : Measurable V) {b : ℝ}
@@ -234,7 +240,7 @@ theorem isCompact_support_of_isMinOn_logarithmicEnergy (hV : Measurable V) {b : 
 
 /-- Energy minimizers for a lower semicontinuous potential whose confinement term tends to
 infinity at infinity have compact support. Such a confinement term has a real floor
-(`TauCeti.Probability.bddBelow_range_logarithmicConfinement`). -/
+({name}`TauCeti.Probability.bddBelow_range_logarithmicConfinement`). -/
 theorem isCompact_support_of_isMinOn_logarithmicEnergy_of_lowerSemicontinuous
     (hV : LowerSemicontinuous V) (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     {μ : ProbabilityMeasure ℝ} (hμ : IsMinOn (logarithmicEnergy V) univ μ) :

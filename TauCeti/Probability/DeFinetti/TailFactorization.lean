@@ -16,22 +16,28 @@ public import TauCeti.Probability.Exchangeability.Contractability
 -- `tendsto_ae_condExp_iInf` (Lévy's downward theorem).
 import TauCeti.Probability.DeFinetti.FutureFactorization
 import TauCeti.Probability.Martingale.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail-level factorization for the de Finetti martingale route
 
-For a contractable process `X`, this file factors the conditional expectation of a prefix indicator
-product given the **tail** σ-algebra `tailProcess X` into a product of single-coordinate tail
-conditional expectations — the tail-level input to the de Finetti martingale route.
+For a contractable process $`X`, this file factors the conditional expectation of a prefix indicator
+product given the *tail* σ-algebra $`\operatorname{tailProcess}(X)` into a product of
+single-coordinate tail conditional expectations — the tail-level input to the de Finetti martingale
+route.
 
 ## Main result
 
-* `condExp_blockIndicatorProd_tailProcess_ae_eq_prod` — for a contractable process, the conditional
-  expectation of the length-`r` prefix indicator product given the tail σ-algebra factors as the
-  product of the single-coordinate (all replaced by `X 0`) tail conditional expectations.
+* {forward (full := TauCeti.Probability.condExp_blockIndicatorProd_tailProcess_ae_eq_prod)}`condExp_blockIndicatorProd_tailProcess_ae_eq_prod`
+  — for a contractable process, the conditional expectation of the length-$`r` prefix indicator
+  product given the tail σ-algebra factors as the product of the single-coordinate (all replaced by
+  $`X_0`) tail conditional expectations.
 
-Adapted from `cameronfreer/exchangeability`
-(`DeFinetti/ViaMartingale/Factorization.lean`: `tail_factorization_from_future`).
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (the
+file DeFinetti/ViaMartingale/Factorization.lean of that repository: the source's tail factorization
+lemma).
 -/
 
 public section
@@ -47,10 +53,10 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Tail-level factorization.**
+/-- *Tail-level factorization.*
 
-For a contractable process, the conditional expectation of the length-`r` prefix indicator product
-given the tail σ-algebra `tailProcess X` factors:
+For a contractable process, the conditional expectation of the length-{lean}`r` prefix indicator
+product given the tail σ-algebra {lean}`tailProcess X` factors:
 ```
 μ[∏ i<r 𝟙_{X i ∈ C i} | 𝒯_X] = ∏ i<r μ[𝟙_{X 0 ∈ C i} | 𝒯_X]   a.e.
 ``` -/

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Chi.Basic
 public import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Support of chi distributions
 
@@ -19,7 +21,7 @@ the zero measure.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
 -/
 

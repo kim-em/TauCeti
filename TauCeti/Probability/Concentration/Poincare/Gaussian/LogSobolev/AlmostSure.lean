@@ -8,32 +8,34 @@ module
 public import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Multivariate
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.Distributions.Gaussian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost sure Gaussian concentration of Lipschitz functions
 
-Let `G n` be an array of independent standard Gaussian coordinates for each `n`, with any coupling
-across `n`, and let `F n` be a function of the array that is `c / √(n + 1)`-Lipschitz for the
-Euclidean norm. Gaussian concentration
-(`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`) bounds the
-probability that `F n (G n)` deviates from its mean by at least `ε` by
-`2 exp (-ε² (n + 1) / (2 c²))`.
-These tails are summable in `n`, so by the Borel–Cantelli lemma
-(`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top`) `F n (G n)` is almost surely
-asymptotic to its mean. This is the scale of the GOE and GUE, whose spectral statistics are
-`N^(-1/2)`-Lipschitz functions of the Gaussian array.
+Let $`G(n)` be an array of independent standard Gaussian coordinates for each $`n`, with any
+coupling across $`n`, and let $`F(n)` be a function of the array that is
+$`c / \sqrt{n + 1}`-Lipschitz for the Euclidean norm. Gaussian concentration
+({name}`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`) bounds the
+probability that $`F(n, G(n))` deviates from its mean by at least $`\varepsilon` by
+$`2 \exp (-\varepsilon^2 (n + 1) / (2 c^2))`. These tails are summable in $`n`, so by the
+Borel–Cantelli lemma ({name}`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top`) $`F(n, G(n))`
+is almost surely asymptotic to its mean. This is the scale of the GOE and GUE, whose spectral
+statistics are $`N^{-1/2}`-Lipschitz functions of the Gaussian array.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith`: for arrays of independent
-  standard Gaussians, with any coupling across `n`, a sequence of `c / √(n + 1)`-Lipschitz
+* {forward}`TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith`: for arrays of independent
+  standard Gaussians, with any coupling across $`n`, a sequence of $`c / \sqrt{n + 1}`-Lipschitz
   real functions of the arrays is almost surely asymptotic to its mean.
-* `TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith_complex`: the same for complex
-  functions.
+* {forward}`TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith_complex`: the same for
+  complex functions.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.3.
 -/
 
@@ -46,10 +48,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **Almost sure Gaussian concentration at the scale `n^(-1/2)`.** Let each array `G n`, indexed
-by a finite type `ι n`, have independent standard Gaussian coordinates, with any coupling across
-`n`, and let each `F n` be `c / √(n + 1)`-Lipschitz for the Euclidean norm. Then almost surely
-`F n (G n)` minus its mean tends to `0`. -/
+/-- *Almost sure Gaussian concentration at the scale $`n^{-1/2}`.* Let each array $`G(n)`, indexed
+by a finite type $`\iota n`, have independent standard Gaussian coordinates, with any coupling
+across $`n`, and let each $`F(n)` be $`c / \sqrt{n + 1}`-Lipschitz for the Euclidean norm. Then
+almost surely $`F(n, G(n))` minus its mean tends to $`0`. -/
 theorem ae_tendsto_sub_integral_of_lipschitzWith {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
     {G : ∀ n, Ω → ι n → ℝ} (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {c : ℝ≥0} {F : ∀ n, EuclideanSpace ℝ (ι n) → ℝ}
@@ -81,10 +83,10 @@ theorem ae_tendsto_sub_integral_of_lipschitzWith {ι : ℕ → Type*} [∀ n, Fi
   exact ((summable_geometric_of_lt_one (Real.exp_pos _).le
     (Real.exp_lt_one_iff.2 (neg_lt_zero.2 ha))).mul_left _).tsum_ofReal_ne_top
 
-/-- The complex-valued form of `TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith`: if
-each `F n` is a `c / √(n + 1)`-Lipschitz complex function on the Euclidean space of the array `G n`
-of independent standard Gaussian coordinates, with any coupling across `n`, then almost surely
-`F n (G n)` minus its mean tends to `0`. -/
+/-- The complex-valued form of {name}`TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith`:
+if each $`F(n)` is a $`c / \sqrt{n + 1}`-Lipschitz complex function on the Euclidean space of the
+array $`G(n)` of independent standard Gaussian coordinates, with any coupling across $`n`, then
+almost surely $`F(n, G(n))` minus its mean tends to $`0`. -/
 theorem ae_tendsto_sub_integral_of_lipschitzWith_complex {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
     {G : ∀ n, Ω → ι n → ℝ} (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {c : ℝ≥0} {F : ∀ n, EuclideanSpace ℝ (ι n) → ℂ}

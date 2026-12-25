@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Order.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal splicing of sequences
 
-Given stages `σ 0, σ 1, …` of sequences, where each stage keeps the first `N j` terms of the
-previous one and `N` is strictly increasing, a single sequence agrees with every stage on its
-first `N j` terms (`TauCeti.exists_forall_lt_eq_of_strictMono`). This lets a sequence be built by
-appending finitely many terms at a time.
+Given stages $`\sigma 0, \sigma 1, \ldots` of sequences, where each stage keeps the first $`N(j)`
+terms of the previous one and $`N` is strictly increasing, a single sequence agrees with every stage
+on its first $`N(j)` terms ({forward}`TauCeti.exists_forall_lt_eq_of_strictMono`). This lets a
+sequence be built by appending finitely many terms at a time.
 
 ## Main results
 
-* `TauCeti.exists_forall_lt_eq_of_strictMono`: the diagonal limit of stages that agree on longer
-  and longer prefixes.
+* {forward}`TauCeti.exists_forall_lt_eq_of_strictMono`: the diagonal limit of stages that agree on
+  longer and longer prefixes.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Diagonal splicing.** If the stages `σ j` are sequences such that `σ (j + 1)` agrees with
-`σ j` on its first `N j` terms, and `N` is strictly increasing, then a single sequence agrees with
-every stage `σ j` on its first `N j` terms. -/
+/-- *Diagonal splicing.* If the stages $`\sigma j` are sequences such that $`\sigma (j + 1)` agrees
+with $`\sigma j` on its first $`N(j)` terms, and {lean}`N` is strictly increasing, then a single
+sequence agrees with every stage $`\sigma j` on its first $`N(j)` terms. -/
 theorem exists_forall_lt_eq_of_strictMono {α : Type*} (σ : ℕ → ℕ → α) {N : ℕ → ℕ}
     (hN : StrictMono N) (hσ : ∀ j, ∀ k < N j, σ (j + 1) k = σ j k) :
     ∃ e : ℕ → α, ∀ j, ∀ k < N j, e k = σ j k := by

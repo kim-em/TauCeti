@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Order.Filter.Germ.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating polynomials at germs of functions
 
-A polynomial with coefficients in `S` evaluated at the germ of a function `f : α → T`, where the
-coefficients act on germs through a ring homomorphism `S →+* (α → T)` followed by the coercion to
-germs, is the germ of the pointwise evaluations (`Filter.Germ.eval₂_coeRingHom_comp_coe`).
+A polynomial with coefficients in $`S` evaluated at the germ of a function $`f : \alpha \to T`,
+where the coefficients act on germs through a ring homomorphism from $`S` to $`\alpha \to T`
+followed by the coercion to germs, is the germ of the pointwise evaluations
+({forward}`Filter.Germ.eval₂_coeRingHom_comp_coe`).
 -/
 
 public section
@@ -22,9 +26,10 @@ open Polynomial
 
 namespace Filter.Germ
 
-/-- Evaluating a polynomial with coefficients in `S` at the germ of `f : α → T`, where the
-coefficients act on germs through `u : S →+* (α → T)` followed by the coercion to germs, gives the
-germ of the pointwise evaluations: at `y`, the coefficients are evaluated by `u · y`. -/
+/-- Evaluating a polynomial with coefficients in {lean}`S` at the germ of $`f : \alpha \to T`, where
+the coefficients act on germs through {lean}`u : S →+* (α → T)` followed by the coercion to germs,
+gives the germ of the pointwise evaluations: at $`y`, the coefficients are evaluated by
+$`u \cdot y`. -/
 theorem eval₂_coeRingHom_comp_coe {α S T : Type*} [Semiring S] [Semiring T]
     (l : Filter α) (u : S →+* (α → T)) (P : S[X]) (f : α → T) :
     P.eval₂ ((coeRingHom l).comp u) (f : Germ l T) =

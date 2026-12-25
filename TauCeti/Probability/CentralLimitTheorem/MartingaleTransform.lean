@@ -10,35 +10,39 @@ public import TauCeti.Probability.CentralLimitTheorem.ConditionalVariance
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Probability.BorelCantelli
 import Mathlib.Probability.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central limit theorem for martingale transforms
 
-Let `ξ 0, ξ 1, …` be bounded centred random variables, each `ξ j` measurable for `ℱ (j + 1)` and
-independent of `ℱ j`, and let `H 0, H 1, …` be bounded predictable factors, `H j` measurable for
-`ℱ j`. The products `H j * ξ j` are bounded martingale differences for `ℱ` whose conditional
-variances are `E[(ξ j) ^ 2] (H j) ^ 2`. Hence, if the averages
-`n⁻¹ ∑_{j < n} E[(ξ j) ^ 2] (H j) ^ 2` tend in probability to a constant `σ² ≥ 0`, the martingale
-transform `n^{-1/2} ∑_{j < n} H j ξ j` converges in law to the centred Gaussian law `N(0, σ²)`
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep`).
+Let $`\xi 0, \xi 1, \ldots` be bounded centred random variables, each $`\xi j` measurable for
+$`\mathcal{F} (j + 1)` and independent of $`\mathcal{F} j`, and let $`H 0, H 1, \ldots` be bounded
+predictable factors, $`H j` measurable for $`\mathcal{F} j`. The products $`H(j) \cdot \xi(j)` are
+bounded martingale differences for $`\mathcal{F}` whose conditional variances are
+$`E[(\xi j)^2] (H j)^2`. Hence, if the averages $`n^{-1} \sum_{j < n} E[(\xi j)^2] (H j)^2` tend in
+probability to a constant $`\sigma^2 \ge 0`, the martingale transform
+$`n^{-1/2} \sum_{j < n} H j \xi j` converges in law to the centred Gaussian law $`N(0, \sigma^2)`
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep`).
 
-The basic case is that of signs, `|ξ j| = 1` with mean `0`: then the conditional variances are
-`(H j) ^ 2` and the condition reads `n⁻¹ ∑_{j < n} (H j) ^ 2 → σ²` in probability
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep_of_abs_eq_one`). For an
-independent sequence of signs and its natural filtration this is the central limit theorem for
-the gains `∑_{j < n} H j ξ (j + 1)` of a bounded betting strategy that stakes `H j`, chosen after
-seeing `ξ 0, …, ξ j`, on the next sign
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_succ_of_iIndepFun`). Constant
-stakes `H j = 1` give the de Moivre–Laplace theorem for `n^{-1/2} ∑_{j < n} ξ (j + 1)`. The limit
-is not a mixture of Gaussian laws even though the stakes are random, because the averages of their
-squares are required to converge to a constant.
+The basic case is that of signs, $`|\xi j| = 1` with mean $`0`: then the conditional variances are
+$`(H j)^2` and the condition reads $`n^{-1} \sum_{j < n} (H j)^2 \to \sigma^2` in probability
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep_of_abs_eq_one`).
+For an independent sequence of signs and its natural filtration this is the central limit theorem
+for the gains $`\sum_{j < n} H j \xi (j + 1)` of a bounded betting strategy that stakes $`H j`,
+chosen after seeing $`\xi 0, \ldots, \xi j`, on the next sign
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_mul_succ_of_iIndepFun`).
+Constant stakes $`H j = 1` give the de Moivre–Laplace theorem for
+$`n^{-1/2} \sum_{j < n} \xi (j + 1)`. The limit is not a mixture of Gaussian laws even though the
+stakes are random, because the averages of their squares are required to converge to a constant.
 
-These are applications of the martingale central limit theorem for bounded martingale
-differences, `TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`.
+These are applications of the martingale central limit theorem for bounded martingale differences,
+{name}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press, 2019,
   §8.2 (Theorem 8.2.8).
 -/
 
@@ -55,11 +59,13 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **The central limit theorem for martingale transforms.** Let `ξ j` be `ℱ (j + 1)`-measurable,
-independent of `ℱ j`, centred and bounded by `C`, and let `H j` be `ℱ j`-measurable and bounded by
-`B`. If the averages `n⁻¹ ∑_{j < n} E[(ξ j) ^ 2] (H j) ^ 2` of the conditional variances of the
-products `H j * ξ j` tend in probability to a constant `σ² ≥ 0`, then
-`n^{-1/2} ∑_{j < n} H j ξ j` converges in law to any random variable `Z` with law `N(0, σ²)`. -/
+/-- *The central limit theorem for martingale transforms.* Let $`\xi j` be
+$`\mathcal{F} (j + 1)`-measurable, independent of $`\mathcal{F} j`, centred and bounded by
+{lean}`C`, and let $`H j` be $`\mathcal{F} j`-measurable and bounded by {lean}`B`. If the averages
+$`n^{-1} \sum_{j < n} E[(\xi j)^2] (H j)^2` of the conditional variances of the products
+$`H(j) \cdot \xi(j)` tend in probability to a constant $`\sigma^2 \ge 0`, then
+$`n^{-1/2} \sum_{j < n} H j \xi j` converges in law to any random variable {lean}`Z` with law
+$`N(0, \sigma^2)`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep [IsProbabilityMeasure μ]
     {ℱ : Filtration ℕ m₀} {H ξ : ℕ → Ω → ℝ} (hH : ∀ j, StronglyMeasurable[ℱ j] (H j))
     (hξ : ∀ j, StronglyMeasurable[ℱ (j + 1)] (ξ j))
@@ -114,11 +120,12 @@ theorem tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep [IsProbabilityMeasur
   · filter_upwards [ae_all_iff.2 hvar] with ω hω
     simp only [hω]
 
-/-- **The central limit theorem for martingale transforms of signs.** Let `ξ j` be
-`ℱ (j + 1)`-measurable, independent of `ℱ j`, centred, with `|ξ j| = 1`, and let `H j` be
-`ℱ j`-measurable and bounded. If the averages `n⁻¹ ∑_{j < n} (H j) ^ 2` tend in probability to a
-constant `σ² ≥ 0`, then `n^{-1/2} ∑_{j < n} H j ξ j` converges in law to any random variable `Z`
-with law `N(0, σ²)`. -/
+/-- *The central limit theorem for martingale transforms of signs.* Let $`\xi j` be
+$`\mathcal{F} (j + 1)`-measurable, independent of $`\mathcal{F} j`, centred, with $`|\xi j| = 1`,
+and let $`H j` be $`\mathcal{F} j`-measurable and bounded. If the averages
+$`n^{-1} \sum_{j < n} (H j)^2` tend in probability to a constant $`\sigma^2 \ge 0`, then
+$`n^{-1/2} \sum_{j < n} H j \xi j` converges in law to any random variable {lean}`Z` with law
+$`N(0, \sigma^2)`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep_of_abs_eq_one
     [IsProbabilityMeasure μ] {ℱ : Filtration ℕ m₀} {H ξ : ℕ → Ω → ℝ}
     (hH : ∀ j, StronglyMeasurable[ℱ j] (H j)) (hξ : ∀ j, StronglyMeasurable[ℱ (j + 1)] (ξ j))
@@ -139,12 +146,12 @@ theorem tendstoInDistribution_inv_sqrt_mul_sum_mul_of_indep_of_abs_eq_one
     (fun j ↦ (hsign j).mono fun ω hω ↦ hω.le) σ2 ?_ hZ
   simpa only [hsq, one_mul] using hV
 
-/-- **The central limit theorem for betting on independent signs.** Let `ξ 0, ξ 1, …` be
-independent, with `ξ (j + 1)` centred and `|ξ (j + 1)| = 1`, and let the stake `H j` be bounded and
-measurable for the σ-algebra generated by `ξ 0, …, ξ j`. If the averages `n⁻¹ ∑_{j < n} (H j) ^ 2`
-tend in probability to a constant `σ² ≥ 0`, then the normalized gains
-`n^{-1/2} ∑_{j < n} H j ξ (j + 1)` converge in law to any random variable `Z` with law
-`N(0, σ²)`. -/
+/-- *The central limit theorem for betting on independent signs.* Let $`\xi 0, \xi 1, \ldots` be
+independent, with $`\xi (j + 1)` centred and $`|\xi (j + 1)| = 1`, and let the stake $`H j` be
+bounded and measurable for the σ-algebra generated by $`\xi 0, \ldots, \xi j`. If the averages
+$`n^{-1} \sum_{j < n} (H j)^2` tend in probability to a constant $`\sigma^2 \ge 0`, then the
+normalized gains $`n^{-1/2} \sum_{j < n} H j \xi (j + 1)` converge in law to any random variable
+{lean}`Z` with law $`N(0, \sigma^2)`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_mul_succ_of_iIndepFun [IsProbabilityMeasure μ]
     {H ξ : ℕ → Ω → ℝ}
     (hξm : ∀ j, StronglyMeasurable (ξ j)) (hind : iIndepFun ξ μ)

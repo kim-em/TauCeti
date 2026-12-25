@@ -9,21 +9,23 @@ public import TauCeti.Probability.Distributions.BetaNegativeBinomial.Moments
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Transform series of beta-negative-binomial laws
 
-The probability-generating function on `[-1, 1]` and the
+The probability-generating function on $`[-1, 1]` and the
 characteristic function are absolutely convergent series of the Gamma–Beta masses. The mgf
-is the same series at `exp t`: positive shape permits exactly `t ≤ 0`, while shape zero is
+is the same series at $`\exp t`: positive shape permits exactly $`t \le 0`, while shape zero is
 Dirac and permits every real argument. The cgf is the logarithm of this mass series.
 
-The `HasSum` statements retain convergence as well as the transform value. Absolute convergence
-also follows from their summability, since these series have real or complex values.
-The proofs reuse the countable-measure integration and pgf APIs.
+The {name}`HasSum` statements retain convergence as well as the transform value. Absolute
+convergence also follows from their summability, since these series have real or complex values. The
+proofs reuse the countable-measure integration and pgf APIs.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -37,7 +39,7 @@ namespace TauCeti.Probability
 
 variable {r a b : ℝ}
 
-/-- The pgf on `[-1, 1]` is the convergent mass series, including both endpoints. -/
+/-- The pgf on $`[-1, 1]` is the convergent mass series, including both endpoints. -/
 theorem hasSum_pgf_betaNegativeBinomialMeasure (hr : 0 ≤ r) (ha : 0 < a) (hb : 0 < b)
     {z : ℝ} (hz : |z| ≤ 1) :
     HasSum (fun k ↦ betaNegativeBinomialWeightReal r a b k * z ^ k)

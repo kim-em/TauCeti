@@ -9,12 +9,14 @@ public import TauCeti.Probability.Concentration.Poincare.LogSobolev
 public import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # The Poincaré variance bound for Lipschitz functions
 
 On a finite-dimensional real normed space, the smooth-test Poincaré inequality with a
-nonnegative constant `C` implies `Var_μ(f) ≤ C * K²` for every square-integrable
-`K`-Lipschitz function `f`. The probability measure may be singular.
+nonnegative constant $`C` implies $`\operatorname{Var}_\mu(f) \le C K^2` for every square-integrable
+$`K`-Lipschitz function $`f`. The probability measure may be singular.
 
 Smooth uniform approximation preserves the Lipschitz constant. Dominated convergence of
 the first and second moments then passes the variance bound to the limit.
@@ -22,7 +24,7 @@ the first and second moments then passes the variance bound to the limit.
 ## References
 
 * G. W. Anderson, A. Guionnet and O. Zeitouni,
-  *An Introduction to Random Matrices*, §2.3.
+  _An Introduction to Random Matrices_, §2.3.
 -/
 
 public section

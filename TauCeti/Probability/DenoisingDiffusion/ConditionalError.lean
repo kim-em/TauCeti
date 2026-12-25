@@ -12,17 +12,19 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
 import TauCeti.MeasureTheory.Function.RankOne
 import TauCeti.Topology.Algebra.Module.Trace
 
+set_option doc.verso true
+
 /-!
 # Conditional squared error in Gaussian denoising
 
-Given a noisy observation `Y = c • X + s • Z` with density `p`, the Laplacian of `log p`
+Given a noisy observation $`Y = c \cdot X + s \cdot Z` with density $`p`, the Laplacian of $`\log p`
 determines the conditional mean squared error of the posterior mean. This is the trace of
-`TauCeti.Probability.tweedie_covariance`. The trace can pass through conditional expectation
+{name}`TauCeti.Probability.tweedie_covariance`. The trace can pass through conditional expectation
 because the denoising error is square integrable even for a signal with infinite variance.
 
 ## References
 
-* B. Efron, *Tweedie's formula and selection bias*, J. Amer. Statist. Assoc. **106** (2011),
+* B. Efron, _Tweedie's formula and selection bias_, J. Amer. Statist. Assoc. *106* (2011),
   1602–1614, equation (2.8) for the one-dimensional case with unit signal level.
 -/
 
@@ -36,10 +38,11 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
   {P : Measure Ω} {μ₀ : Measure (EuclideanSpace ℝ ι)} {X Z : Ω → EuclideanSpace ℝ ι}
   {c s : ℝ}
 
-/-- **Tweedie's formula for the conditional squared error.** Let `X` be integrable and `Z`
-independent standard Gaussian noise. For nonzero `c` and `s`, write `Y = c • X + s • Z` and
-let `p` be its density. In dimension `d`, almost surely
-`E[‖X - E[X | Y]‖² | Y] = (s² / c²) (d + s² Δ log p(Y))`. -/
+/-- *Tweedie's formula for the conditional squared error.* Let {lean}`X` be integrable and {lean}`Z`
+independent standard Gaussian noise. For nonzero {lean}`c` and {lean}`s`, write
+$`Y = c \cdot X + s \cdot Z` and let $`p` be its density. In dimension $`d`, almost surely
+$`\mathbb{E}[\|X - \mathbb{E}[X \mid Y]\|^2 \mid Y] = \frac{s^2}{c^2} \left(d + s^2 \Delta \log p(Y)\right)`.
+-/
 theorem tweedie_condExp_norm_sub_sq (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hc : c ≠ 0) (hs : s ≠ 0) (hXi : Integrable X P) :

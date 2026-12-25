@@ -9,6 +9,8 @@ public import TauCeti.Probability.BrownianMotion.GridExponential.Basic
 public import TauCeti.Probability.BrownianMotion.Integral.Energy.Congruence
 public import TauCeti.Probability.Finance.SimpleStrategy.Congruence
 
+set_option doc.verso true
+
 /-!
 # Grid-independent elementary exponential densities
 
@@ -25,7 +27,7 @@ compared on common refinements without changing the densities being approximated
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5.
 -/
 

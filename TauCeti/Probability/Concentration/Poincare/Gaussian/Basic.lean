@@ -12,22 +12,25 @@ import TauCeti.Probability.Concentration.Poincare.Tensorization
 import TauCeti.Probability.Concentration.Poincare.Transport
 import TauCeti.Probability.Distributions.Gaussian.Poincare
 
+set_option doc.verso true
+
 /-!
 # The canonical Gaussian Poincaré inequality
 
-The standard Gaussian satisfies `MeasureTheory.Measure.PoincareInequality` with constant `1`.
+The standard Gaussian satisfies {name}`MeasureTheory.Measure.PoincareInequality` with constant $`1`.
 This uses the full smooth, square-integrable, finite-energy test class; the function and its
 derivative need not be bounded. On a nontrivial finite-dimensional real inner product space,
-the admissible constants are exactly those at least `1`.
+the admissible constants are exactly those at least $`1`.
 
 The scalar bounded-test inequality is proved in
-`TauCeti.Probability.Distributions.Gaussian.Poincare`. The compact-test criterion extends it to
-the canonical predicate. Tensorization and isometric transport give `stdGaussian` on any
-finite-dimensional real inner product space, including dimension zero.
+{module}`TauCeti.Probability.Distributions.Gaussian.Poincare`. The compact-test criterion extends it
+to the canonical predicate. Tensorization and isometric transport give
+{name}`ProbabilityTheory.stdGaussian` on any finite-dimensional real inner product space, including
+dimension zero.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.3.
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.3.
 -/
 
 public section
@@ -37,8 +40,8 @@ open scoped ContDiff
 
 namespace TauCeti.Probability
 
-/-- The standard Gaussian on `ℝ` satisfies the full smooth-test Poincaré inequality with
-constant `1`. -/
+/-- The standard Gaussian on $`\mathbb{R}` satisfies the full smooth-test Poincaré inequality with
+constant $`1`. -/
 theorem poincareInequality_gaussianReal_zero_one :
     (gaussianReal 0 1).PoincareInequality 1 := by
   apply Measure.poincareInequality_iff_forall_hasCompactSupport.mpr
@@ -56,7 +59,7 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- The standard Gaussian on a finite-dimensional real inner product space satisfies the
-full smooth-test Poincaré inequality with constant `1`. This includes dimension zero. -/
+full smooth-test Poincaré inequality with constant $`1`. This includes dimension zero. -/
 theorem poincareInequality_stdGaussian : (stdGaussian E).PoincareInequality 1 := by
   have hpi : (stdGaussian (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).PoincareInequality 1 := by
     rw [← map_pi_eq_stdGaussian]
@@ -66,7 +69,7 @@ theorem poincareInequality_stdGaussian : (stdGaussian E).PoincareInequality 1 :=
     hpi.map_linearIsometryEquiv (stdOrthonormalBasis ℝ E).repr.symm
 
 /-- On a nontrivial finite-dimensional real inner product space, the standard Gaussian has
-Poincaré constant `C` exactly when `1 ≤ C`. -/
+Poincaré constant {lean}`C` exactly when $`1 \le C`. -/
 theorem poincareInequality_stdGaussian_iff [Nontrivial E] {C : ℝ} :
     (stdGaussian E).PoincareInequality C ↔ 1 ≤ C := by
   refine ⟨fun h ↦ h.one_le_of_covarianceBilin_self_eq IsGaussian.memLp_two_id ?_,

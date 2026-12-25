@@ -10,63 +10,67 @@ public import TauCeti.MeasureTheory.Constructions.Pi
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
 public import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of the Dirichlet distribution in a simplex chart
 
 The Dirichlet law is carried by the standard simplex, which lies inside the affine hyperplane
-`∑ i, x i = 1` of `EuclideanSpace ℝ ι`, so it has no density against the ambient volume.  This
-file gives its density in the chart that drops one coordinate: after choosing `i₀ : ι`, a point of
-the simplex is determined by its coordinates away from `i₀`, the coordinate at `i₀` being the
-remaining mass `1 - ∑ j, x j`.
+$`\sum_i x_i = 1` of {forward_lean}`EuclideanSpace ℝ ι`, so it has no density against the ambient
+volume. This file gives its density in the chart that drops one coordinate: after choosing
+$`i_0 : \iota`, a point of the simplex is determined by its coordinates away from $`i_0`, the
+coordinate at $`i_0` being the remaining mass $`1 - \sum_j x_j`.
 
-The Dirichlet law is defined by normalizing independent unit-rate Gamma coordinates by their
-total, so the density comes from a change of variables that separates that total from the point of
-the simplex it normalizes to.  Writing the Gamma coordinates as `(s, y)` with `s` the total and `y`
-the chart coordinates, the change of variables has Jacobian `s ^ (card ι - 1)`, and the transported
-Gamma product density factors as the chart density times a Gamma density of shape `∑ i, a i` in
-`s`.  Integrating `s` out leaves the chart density.
+The Dirichlet law is defined by normalizing independent unit-rate Gamma coordinates by their total,
+so the density comes from a change of variables that separates that total from the point of the
+simplex it normalizes to. Writing the Gamma coordinates as $`(s, y)` with $`s` the total and $`y`
+the chart coordinates, the change of variables has Jacobian $`s^{\operatorname{card} \iota - 1}`,
+and the transported Gamma product density factors as the chart density times a Gamma density of
+shape $`\sum_i a_i` in $`s`. Integrating $`s` out leaves the chart density.
 
-Projecting the Dirichlet law onto the remaining coordinates `{i // i ≠ i₀} → ℝ` identifies
-its Radon–Nikodym derivative and the canonical pdf of those coordinates. These density
-interfaces include the single-category simplex, whose remaining coordinate space has dimension
-zero. The chart-density formula requires positive shapes, but `HasPDF` also holds at invalid
-parameters, where the law is zero.
+Projecting the Dirichlet law onto the remaining coordinates {forward_lean}`{i // i ≠ i₀} → ℝ`
+identifies its Radon–Nikodym derivative and the canonical pdf of those coordinates. These density
+interfaces include the single-category simplex, whose remaining coordinate space has dimension zero.
+The chart-density formula requires positive shapes, but {name}`MeasureTheory.HasPDF` also holds at invalid parameters,
+where the law is zero.
 
 ## Main definitions
 
-* `TauCeti.Probability.dirichletChart` reconstructs a point of `EuclideanSpace ℝ ι` from its
-  coordinates away from `i₀`;
-* `TauCeti.Probability.dirichletChartRegion` is the part of the chart mapping onto the strictly
-  positive part of the simplex;
-* `TauCeti.Probability.dirichletChartPDFReal` and `TauCeti.Probability.dirichletChartPDF` are the
-  real- and `ℝ≥0∞`-valued densities in that chart, which describe the Dirichlet law at a positive
-  concentration vector;
-* `TauCeti.Probability.dirichletUnchart` and `TauCeti.Probability.dirichletChartCoords` are the
-  two directions of the scaling change of variables, between
-  `TauCeti.Probability.dirichletUnchartSource` and `TauCeti.Probability.dirichletUnchartTarget`.
+* {forward}`TauCeti.Probability.dirichletChart` reconstructs a point of
+  {forward_lean}`EuclideanSpace ℝ ι` from its coordinates away from $`i_0`;
+* {forward}`TauCeti.Probability.dirichletChartRegion` is the part of the chart mapping onto the
+  strictly positive part of the simplex;
+* {forward}`TauCeti.Probability.dirichletChartPDFReal` and
+  {forward}`TauCeti.Probability.dirichletChartPDF` are the real- and $`\mathbb{R}\ge0\infty`-valued
+  densities in that chart, which describe the Dirichlet law at a positive concentration vector;
+* {forward}`TauCeti.Probability.dirichletUnchart` and
+  {forward}`TauCeti.Probability.dirichletChartCoords` are the two directions of the scaling change
+  of variables, between {forward}`TauCeti.Probability.dirichletUnchartSource` and
+  {forward}`TauCeti.Probability.dirichletUnchartTarget`.
 
 ## Main results
 
-* `TauCeti.Probability.det_fderiv_dirichletUnchart` and
-  `TauCeti.Probability.map_dirichletUnchart_withDensity` are the Jacobian of the scaling change of
-  variables and the resulting identity of Lebesgue measures;
-* `TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF` presents the
+* {forward}`TauCeti.Probability.det_fderiv_dirichletUnchart` and
+  {forward}`TauCeti.Probability.map_dirichletUnchart_withDensity` are the Jacobian of the scaling
+  change of variables and the resulting identity of Lebesgue measures;
+* {forward}`TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF` presents the
   Dirichlet law as the image, under the chart, of Lebesgue measure on the remaining coordinates
-  weighted by `TauCeti.Probability.dirichletChartPDF`;
-* `TauCeti.Probability.lintegral_dirichletChartPDF_eq_one` records that this density has total
-  mass one;
-* `TauCeti.Probability.map_coords_dirichletMeasure_eq_withDensity` and
-  `TauCeti.Probability.rnDeriv_map_coords_dirichletMeasure` identify the law of the remaining
-  coordinates and its Radon–Nikodym derivative;
-* `ProbabilityTheory.HasLaw.coords_dirichletMeasure`,
-  `ProbabilityTheory.HasLaw.hasPDF_coords_dirichletMeasure`, and
-  `ProbabilityTheory.HasLaw.pdf_coords_eq_dirichletChartPDF` give the coordinate law and density
-  interfaces for random vectors with the Dirichlet law.
+  weighted by {forward}`TauCeti.Probability.dirichletChartPDF`;
+* {forward}`TauCeti.Probability.lintegral_dirichletChartPDF_eq_one` records that this density has
+  total mass one;
+* {forward}`TauCeti.Probability.map_coords_dirichletMeasure_eq_withDensity` and
+  {forward}`TauCeti.Probability.rnDeriv_map_coords_dirichletMeasure` identify the law of the
+  remaining coordinates and its Radon–Nikodym derivative;
+* {forward}`ProbabilityTheory.HasLaw.coords_dirichletMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.hasPDF_coords_dirichletMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.pdf_coords_eq_dirichletChartPDF` give the coordinate law and
+  density interfaces for random vectors with the Dirichlet law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 public section
@@ -84,8 +88,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {i₀ : ι}
 
 /-! ### The simplex chart -/
 
-/-- Reconstruct a point of `EuclideanSpace ℝ ι` from its coordinates away from `i₀`, assigning the
-remaining mass `1 - ∑ j, x j` to the coordinate `i₀`. -/
+/-- Reconstruct a point of {lean}`EuclideanSpace ℝ ι` from its coordinates away from {lean}`i₀`,
+assigning the remaining mass {lean}`1 - ∑ j, x j` to the coordinate {lean}`i₀`. -/
 def dirichletChart (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) : EuclideanSpace ℝ ι :=
   (EuclideanSpace.equiv ι ℝ).symm ((Equiv.funSplitAt i₀ ℝ).symm (1 - ∑ j, x j, x))
 
@@ -101,8 +105,8 @@ theorem dirichletChart_apply_coe (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) (j 
     dirichletChart i₀ x j = x j := by
   simp [dirichletChart, j.property]
 
-/-- The value of the chart at an index other than `i₀`, indexed by `ι` rather than by the
-subtype. -/
+/-- The value of the chart at an index other than {lean}`i₀`, indexed by {lean}`ι` rather than by
+the subtype. -/
 @[simp]
 theorem dirichletChart_apply_of_ne {i : ι} (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) (h : i ≠ i₀) :
     dirichletChart i₀ x i = x ⟨i, h⟩ :=
@@ -135,9 +139,9 @@ theorem dirichletChart_injective (i₀ : ι) :
   congrArg Prod.snd ((Equiv.funSplitAt i₀ ℝ).symm.injective
     ((EuclideanSpace.equiv ι ℝ).symm.injective hxy))
 
-/-- The chart recovers a point of `EuclideanSpace ℝ ι` from its own coordinates away from `i₀`
-exactly when the coordinates of that point sum to one: the image of the chart is the whole
-hyperplane `∑ i, p i = 1`. -/
+/-- The chart recovers a point of {lean}`EuclideanSpace ℝ ι` from its own coordinates away from
+{lean}`i₀` exactly when the coordinates of that point sum to one: the image of the chart is the
+whole hyperplane {lean}`∑ i, p i = 1`. -/
 theorem dirichletChart_eq_self_iff (i₀ : ι) (p : EuclideanSpace ℝ ι) :
     dirichletChart i₀ (fun j : {i // i ≠ i₀} ↦ p j) = p ↔ ∑ i, p i = 1 := by
   have hsplit : ∑ i, p i = p i₀ + ∑ j : {i // i ≠ i₀}, p j :=
@@ -155,7 +159,7 @@ theorem dirichletChart_eq_self_iff (i₀ : ι) (p : EuclideanSpace ℝ ι) :
 /-- The chart region: the coordinate vectors with positive coordinates of total less than one.
 These are exactly the ones the chart sends to points of the standard simplex all of whose
 coordinates are strictly positive, that is, to its relative interior inside the affine hyperplane
-`∑ i, x i = 1`.  The simplex has empty interior in the ambient `EuclideanSpace ℝ ι`. -/
+$`\sum_i x_i = 1`.  The simplex has empty interior in the ambient {lean}`EuclideanSpace ℝ ι`. -/
 def dirichletChartRegion (i₀ : ι) : Set ({i // i ≠ i₀} → ℝ) :=
   {x | (∀ j, 0 < x j) ∧ ∑ j, x j < 1}
 
@@ -201,15 +205,15 @@ theorem dirichletChart_image_region (i₀ : ι) :
     exact ⟨fun j : {i // i ≠ i₀} ↦ p j, ⟨fun j ↦ hp.1 j, hsum⟩,
       (dirichletChart_eq_self_iff i₀ p).2 hp.2⟩
 
-/-- When `{i // i ≠ i₀}` has a unique index, membership in `dirichletChartRegion i₀` means that
-the unique retained coordinate lies in `Ioo 0 1`. -/
+/-- When {lean}`{i // i ≠ i₀}` has a unique index, membership in {lean}`dirichletChartRegion i₀`
+means that the unique retained coordinate lies in {lean}`Ioo 0 1`. -/
 theorem mem_dirichletChartRegion_iff_of_unique [Unique {i // i ≠ i₀}]
     {x : {i // i ≠ i₀} → ℝ} :
     x ∈ dirichletChartRegion i₀ ↔ x default ∈ Ioo 0 1 := by
   rw [mem_dirichletChartRegion_iff, Unique.forall_iff, Fintype.sum_unique, mem_Ioo]
 
-/-- When `{i // i ≠ i₀}` has a unique index, `dirichletChart i₀ x` assigns `1 - x default` to `i₀`
-and `x default` to every other coordinate. -/
+/-- When {lean}`{i // i ≠ i₀}` has a unique index, {lean}`dirichletChart i₀ x` assigns
+{lean}`1 - x default` to {lean}`i₀` and {lean}`x default` to every other coordinate. -/
 theorem dirichletChart_of_unique (i₀ : ι) [Unique {i // i ≠ i₀}] (x : {i // i ≠ i₀} → ℝ) :
     dirichletChart i₀ x =
       (EuclideanSpace.equiv ι ℝ).symm fun i ↦ if i = i₀ then 1 - x default else x default := by
@@ -219,8 +223,8 @@ theorem dirichletChart_of_unique (i₀ : ι) [Unique {i // i ≠ i₀}] (x : {i 
     simp
   · simp [hi, Unique.eq_default (⟨i, hi⟩ : {i // i ≠ i₀})]
 
-/-- Dropping coordinate `1` on `Fin 2` embeds the retained coordinate `x ⟨0, _⟩` into the simplex
-hyperplane as `(x ⟨0, _⟩, 1 - x ⟨0, _⟩)`. -/
+/-- Dropping coordinate $`1` on {lean}`Fin 2` embeds the retained coordinate {lean}`x ⟨0, _⟩` into
+the simplex hyperplane as {lean}`(x ⟨0, _⟩, 1 - x ⟨0, _⟩)`. -/
 theorem dirichletChart_one_fin_two (x : {i : Fin 2 // i ≠ 1} → ℝ) :
     dirichletChart (1 : Fin 2) x =
       (EuclideanSpace.equiv (Fin 2) ℝ).symm ![x ⟨0, by decide⟩, 1 - x ⟨0, by decide⟩] := by
@@ -229,8 +233,8 @@ theorem dirichletChart_one_fin_two (x : {i : Fin 2 // i ≠ 1} → ℝ) :
   ext i
   fin_cases i <;> simp
 
-/-- Dropping coordinate `0` on `Fin 2` embeds the retained coordinate `x ⟨1, _⟩` into the simplex
-hyperplane as `(1 - x ⟨1, _⟩, x ⟨1, _⟩)`. -/
+/-- Dropping coordinate $`0` on {lean}`Fin 2` embeds the retained coordinate {lean}`x ⟨1, _⟩` into
+the simplex hyperplane as {lean}`(1 - x ⟨1, _⟩, x ⟨1, _⟩)`. -/
 theorem dirichletChart_zero_fin_two (x : {i : Fin 2 // i ≠ 0} → ℝ) :
     dirichletChart (0 : Fin 2) x =
       (EuclideanSpace.equiv (Fin 2) ℝ).symm ![1 - x ⟨1, by decide⟩, x ⟨1, by decide⟩] := by
@@ -239,13 +243,15 @@ theorem dirichletChart_zero_fin_two (x : {i : Fin 2 // i ≠ 0} → ℝ) :
   ext i
   fin_cases i <;> simp
 
-/-- At dropped coordinate `1` on `Fin 2`, the chart region is `Ioo 0 1` in coordinate `0`. -/
+/-- At dropped coordinate $`1` on {lean}`Fin 2`, the chart region is {lean}`Ioo 0 1` in coordinate
+$`0`. -/
 theorem mem_dirichletChartRegion_one_fin_two_iff {x : {i : Fin 2 // i ≠ 1} → ℝ} :
     x ∈ dirichletChartRegion (1 : Fin 2) ↔ x ⟨0, by decide⟩ ∈ Ioo 0 1 := by
   let _ : Unique {i : Fin 2 // i ≠ 1} := ⟨⟨⟨0, by decide⟩⟩, by decide⟩
   exact mem_dirichletChartRegion_iff_of_unique
 
-/-- At dropped coordinate `0` on `Fin 2`, the chart region is `Ioo 0 1` in coordinate `1`. -/
+/-- At dropped coordinate $`0` on {lean}`Fin 2`, the chart region is {lean}`Ioo 0 1` in coordinate
+$`1`. -/
 theorem mem_dirichletChartRegion_zero_fin_two_iff {x : {i : Fin 2 // i ≠ 0} → ℝ} :
     x ∈ dirichletChartRegion (0 : Fin 2) ↔ x ⟨1, by decide⟩ ∈ Ioo 0 1 := by
   let _ : Unique {i : Fin 2 // i ≠ 0} := ⟨⟨⟨1, by decide⟩⟩, by decide⟩
@@ -254,26 +260,27 @@ theorem mem_dirichletChartRegion_zero_fin_two_iff {x : {i : Fin 2 // i ≠ 0} �
 /-! ### The chart density -/
 
 open Classical in
-/-- The real-valued density of the Dirichlet law with concentration vector `a` in the chart at
-`i₀`, with respect to Lebesgue measure on the coordinates away from `i₀`.  It vanishes outside the
-chart region.
+/-- The real-valued density of the Dirichlet law with concentration vector {lean}`a` in the chart at
+{lean}`i₀`, with respect to Lebesgue measure on the coordinates away from {lean}`i₀`. It vanishes
+outside the chart region.
 
-The formula is defined for every `a`, but it describes `dirichletMeasure a` only for a positive
-concentration vector: outside that range the Dirichlet measure is zero while this formula is
-not. -/
+The formula is defined for every {lean}`a`, but it describes {lean}`dirichletMeasure a` only for a
+positive concentration vector: outside that range the Dirichlet measure is zero while this formula
+is not. -/
 def dirichletChartPDFReal (a : ι → ℝ) (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) : ℝ :=
   if x ∈ dirichletChartRegion i₀ then
     (Real.Gamma (∑ i, a i) / ∏ i, Real.Gamma (a i)) * (∏ j, x j ^ (a j - 1)) *
       (1 - ∑ j, x j) ^ (a i₀ - 1)
   else 0
 
-/-- The `ℝ≥0∞`-valued density of the Dirichlet law in the chart at `i₀`.  As for
-`TauCeti.Probability.dirichletChartPDFReal`, it describes the Dirichlet law at a positive
+/-- The $`\mathbb{R}\ge0\infty`-valued density of the Dirichlet law in the chart at {lean}`i₀`. As
+for {name}`TauCeti.Probability.dirichletChartPDFReal`, it describes the Dirichlet law at a positive
 concentration vector. -/
 def dirichletChartPDF (a : ι → ℝ) (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (dirichletChartPDFReal a i₀ x)
 
-/-- The `ℝ≥0∞`-valued chart density is `ENNReal.ofReal` of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued chart density is {name}`ENNReal.ofReal` of the real-valued
+one. -/
 theorem dirichletChartPDF_eq_ofReal (a : ι → ℝ) (i₀ : ι) (x : {i // i ≠ i₀} → ℝ) :
     dirichletChartPDF a i₀ x = ENNReal.ofReal (dirichletChartPDFReal a i₀ x) := by
   rw [dirichletChartPDF]
@@ -294,14 +301,14 @@ theorem dirichletChartPDFReal_of_notMem (a : ι → ℝ) {x : ({i // i ≠ i₀}
     dirichletChartPDFReal a i₀ x = 0 :=
   ite_eq_right hx
 
-/-- The `ℝ≥0∞`-valued chart density vanishes off the chart region. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued chart density vanishes off the chart region. -/
 @[simp]
 theorem dirichletChartPDF_of_notMem (a : ι → ℝ) {x : ({i // i ≠ i₀}) → ℝ}
     (hx : x ∉ dirichletChartRegion i₀) :
     dirichletChartPDF a i₀ x = 0 := by
   rw [dirichletChartPDF_eq_ofReal, dirichletChartPDFReal_of_notMem a hx, ENNReal.ofReal_zero]
 
-/-- The value of the `ℝ≥0∞`-valued chart density on the chart region. -/
+/-- The value of the $`\mathbb{R}\ge0\infty`-valued chart density on the chart region. -/
 @[simp]
 theorem dirichletChartPDF_of_mem (a : ι → ℝ) {x : ({i // i ≠ i₀}) → ℝ}
     (hx : x ∈ dirichletChartRegion i₀) :
@@ -338,7 +345,7 @@ theorem measurable_dirichletChartPDFReal (a : ι → ℝ) (i₀ : ι) :
   · exact (measurable_const.sub
       (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)).pow_const _
 
-/-- The `ℝ≥0∞`-valued chart density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued chart density is measurable. -/
 @[fun_prop]
 theorem measurable_dirichletChartPDF (a : ι → ℝ) (i₀ : ι) :
     Measurable (dirichletChartPDF a i₀) :=
@@ -346,25 +353,26 @@ theorem measurable_dirichletChartPDF (a : ι → ℝ) (i₀ : ι) :
 
 /-! ### The scaling change of variables -/
 
-/-- Reconstruct the raw coordinates from a total `z.1` and a point `z.2` of the chart: the
-coordinate at `i₀` is `z.1 * (1 - ∑ j, z.2 j)` and the coordinate at `j` is `z.1 * z.2 j`. -/
+/-- Reconstruct the raw coordinates from a total {lean}`z.1` and a point {lean}`z.2` of the chart:
+the coordinate at {lean}`i₀` is {lean}`z.1 * (1 - ∑ j, z.2 j)` and the coordinate at $`j` is
+{lean}`z.1` times {lean}`z.2` evaluated at $`j`. -/
 def dirichletUnchart (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) : ℝ × ({i // i ≠ i₀} → ℝ) :=
   (z.1 * (1 - ∑ j, z.2 j), fun j ↦ z.1 * z.2 j)
 
-/-- The reconstructed coordinate at the dropped index `i₀`. -/
+/-- The reconstructed coordinate at the dropped index {lean}`i₀`. -/
 @[simp]
 theorem dirichletUnchart_fst (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) :
     (dirichletUnchart i₀ z).1 = z.1 * (1 - ∑ j, z.2 j) := by
   simp [dirichletUnchart]
 
-/-- The reconstructed coordinate at an index other than `i₀`. -/
+/-- The reconstructed coordinate at an index other than {lean}`i₀`. -/
 @[simp]
 theorem dirichletUnchart_snd_apply (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ))
     (j : {i // i ≠ i₀}) : (dirichletUnchart i₀ z).2 j = z.1 * z.2 j := by
   simp [dirichletUnchart]
 
 /-- Read off the total of the raw coordinates together with the chart coordinates they normalize
-to, the coordinate at `i₀` being carried separately as `z.1`. -/
+to, the coordinate at {lean}`i₀` being carried separately as {lean}`z.1`. -/
 def dirichletChartCoords (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) : ℝ × ({i // i ≠ i₀} → ℝ) :=
   (z.1 + ∑ j, z.2 j, fun j ↦ z.2 j / (z.1 + ∑ j, z.2 j))
 
@@ -374,7 +382,7 @@ theorem dirichletChartCoords_fst (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → 
     (dirichletChartCoords i₀ z).1 = z.1 + ∑ j, z.2 j := by
   simp [dirichletChartCoords]
 
-/-- The chart coordinate at `j`: the raw coordinate there divided by the total. -/
+/-- The chart coordinate at {lean}`j`: the raw coordinate there divided by the total. -/
 @[simp]
 theorem dirichletChartCoords_snd_apply (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ))
     (j : {i // i ≠ i₀}) : (dirichletChartCoords i₀ z).2 j = z.2 j / (z.1 + ∑ j, z.2 j) := by
@@ -492,7 +500,7 @@ theorem dirichletUnchart_image_source (i₀ : ι) :
   · exact ⟨dirichletChartCoords i₀ z, dirichletChartCoords_mem_source hz,
       dirichletUnchart_dirichletChartCoords hz⟩
 
-/-- The derivative of `TauCeti.Probability.dirichletUnchart` at `z`. -/
+/-- The derivative of {name}`TauCeti.Probability.dirichletUnchart` at {lean}`z`. -/
 def fderivDirichletUnchart (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) :
     (ℝ × ({i // i ≠ i₀} → ℝ)) →L[ℝ] ℝ × ({i // i ≠ i₀} → ℝ) :=
   (((1 - ∑ j, z.2 j) • ContinuousLinearMap.fst ℝ ℝ ({i // i ≠ i₀} → ℝ)) -
@@ -542,13 +550,14 @@ theorem hasFDerivAt_dirichletUnchart (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} 
       ContinuousLinearMap.coe_fst', smul_eq_mul]
     ring
 
-/-- `TauCeti.Probability.fderivDirichletUnchart` is the Fréchet derivative of the scaling map. -/
+/-- {name}`TauCeti.Probability.fderivDirichletUnchart` is the Fréchet derivative of the scaling map.
+-/
 theorem fderiv_dirichletUnchart (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) :
     fderiv ℝ (dirichletUnchart i₀) z = fderivDirichletUnchart i₀ z :=
   (hasFDerivAt_dirichletUnchart i₀ z).fderiv
 
 /-- The Jacobian determinant of the scaling change of variables is the total raised to the number
-of coordinates other than `i₀`. -/
+of coordinates other than {lean}`i₀`. -/
 theorem det_fderiv_dirichletUnchart (i₀ : ι) (z : ℝ × ({i // i ≠ i₀} → ℝ)) :
     (fderiv ℝ (dirichletUnchart i₀) z).det = z.1 ^ Fintype.card {i // i ≠ i₀} := by
   classical
@@ -675,7 +684,7 @@ private theorem measurable_gammaSplitPDF (a : ι → ℝ) (i₀ : ι) :
     (Finset.measurable_prod _ fun j _ ↦
       (measurable_gammaPDF _ _).comp ((measurable_pi_apply j).comp measurable_snd))
 
-/-- The pointwise form of the change-of-variables identity, in `ℝ≥0∞`. -/
+/-- The pointwise form of the change-of-variables identity, in $`\mathbb{R}\ge0\infty`. -/
 private theorem dirichletUnchart_density {a : ι → ℝ} (ha : ∀ i, 0 < a i) (i₀ : ι)
     {z : ℝ × ({i // i ≠ i₀} → ℝ)} (hz : z ∈ dirichletUnchartSource i₀) :
     ENNReal.ofReal (z.1 ^ Fintype.card {i // i ≠ i₀}) *
@@ -692,7 +701,8 @@ private theorem dirichletUnchart_density {a : ι → ℝ} (ha : ∀ i, 0 < a i) 
     ← ENNReal.ofReal_mul (gammaPDFReal_nonneg hA one_pos _)]
   exact congrArg ENNReal.ofReal (dirichletUnchart_density_real ha i₀ hs' hy)
 
-/-- The Gamma product, split off at `i₀`, is Lebesgue measure weighted by the product density. -/
+/-- The Gamma product, split off at {lean}`i₀`, is Lebesgue measure weighted by the product density.
+-/
 private theorem prod_gammaMeasure_eq_withDensity (a : ι → ℝ) (i₀ : ι) :
     (gammaMeasure (a i₀) 1).prod (Measure.pi fun j : {i // i ≠ i₀} ↦ gammaMeasure (a j) 1)
       = volume.withDensity (gammaSplitPDF a i₀) := by
@@ -816,12 +826,12 @@ theorem ae_dirichletNormalize_sum_eq_dirichletChart (a r : ι → ℝ) (i₀ : �
   · simp [Function.comp_apply, MeasurableEquiv.piSplitAt_apply,
       ← Fintype.sum_eq_add_sum_subtype_ne (fun i ↦ x i) i₀]
 
-/-- **The Dirichlet law has a density in the chart that drops the coordinate `i₀`.**  It is the
+/-- *The Dirichlet law has a density in the chart that drops the coordinate {lean}`i₀`.*  It is the
 image, under the chart, of Lebesgue measure on the remaining coordinates weighted by
-`TauCeti.Probability.dirichletChartPDF`.
+{name}`TauCeti.Probability.dirichletChartPDF`.
 
-The law lives on the simplex, which lies inside the affine hyperplane `∑ i, x i = 1` of
-`EuclideanSpace ℝ ι`, so it has no density against the ambient volume; this lower-dimensional
+The law lives on the simplex, which lies inside the affine hyperplane $`\sum_i x_i = 1` of
+{lean}`EuclideanSpace ℝ ι`, so it has no density against the ambient volume; this lower-dimensional
 presentation is the substitute. -/
 theorem dirichletMeasure_eq_map_withDensity_dirichletChartPDF {a : ι → ℝ} (ha : ∀ i, 0 < a i)
     (i₀ : ι) :
@@ -860,7 +870,7 @@ theorem dirichletMeasure_eq_map_withDensity_dirichletChartPDF {a : ι → ℝ} (
           Measure.map_snd_prod, measure_univ, one_smul]
 
 /-- The chart density integrates to one against Lebesgue measure on the coordinates away from
-`i₀`: the chart carries the whole Dirichlet mass. -/
+{lean}`i₀`: the chart carries the whole Dirichlet mass. -/
 theorem lintegral_dirichletChartPDF_eq_one {a : ι → ℝ} (ha : ∀ i, 0 < a i) (i₀ : ι) :
     ∫⁻ x, dirichletChartPDF a i₀ x = 1 := by
   have : Nonempty ι := ⟨i₀⟩

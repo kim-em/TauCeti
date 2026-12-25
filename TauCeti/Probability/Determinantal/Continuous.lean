@@ -8,35 +8,39 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Mercer
 public import TauCeti.Probability.Determinantal.SpectralForm
 import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous positive semidefinite kernels are spectral kernels
 
-Let `S` be a hereditarily Lindelöf topological space with its Borel σ-algebra (for instance a
-second-countable space), `μ` a measure on `S` and `W ⊆ S` a set with compact closure and
-`μ W < ∞`. A kernel `K : S → S → 𝕜` that is continuous on `closure W ×ˢ closure W` and positive
-semidefinite there has a spectral form on `W`. Its carrier is `W ∩ supp (μ|W)`, the window
-intersected with the support of the restriction of `μ` to the window, which has full measure in
-`W`.
+Let $`S` be a hereditarily Lindelöf topological space with its Borel σ-algebra (for instance a
+second-countable space), $`\mu` a measure on $`S` and $`W \subseteq S` a set with compact closure
+and $`\mu W < \infty`. A kernel $`K : S \to S \to \mathbb{k}` that is continuous on
+$`\operatorname{closure}(W) \times \operatorname{closure}(W)` and positive semidefinite there has a
+spectral form on $`W`. Its carrier is $`W \cap \operatorname{supp}(\mu|_W)`, the window intersected
+with the support of the restriction of $`\mu` to the window, which has full measure in $`W`.
 
-The spectral form comes from Mercer's theorem (`Matrix.PosSemidef.mercer_expansion`) on the
-compact space `closure W` with the pullback of `μ|W`, a finite measure: its eigenfunctions,
-extended by zero off `closure W`, are the eigenfunctions of the spectral form, and its expansion
-on the support of the pullback is the expansion on the carrier.
+The spectral form comes from Mercer's theorem ({name}`Matrix.PosSemidef.mercer_expansion`) on the
+compact space $`\operatorname{closure}(W)` with the pullback of $`\mu|W`, a finite measure: its
+eigenfunctions, extended by zero off $`\operatorname{closure}(W)`, are the eigenfunctions of the
+spectral form, and its expansion on the support of the pullback is the expansion on the carrier.
 
-The support of `μ|W` cannot be replaced by the support of `μ`: for Lebesgue measure on `ℝ`, the
-window `W = {0} ∪ [1, 2]` and the continuous positive semidefinite kernel
-`K x y = max 0 (1 - |x - y|)`, the point `0` lies in `W ∩ supp μ`, but no spectral form of `K` on
-`W` has `0` in its carrier: since `K 0 y = 0` for `y ∈ [1, 2]`, the expansion at `0` would give
-`∑ₖ λₖ ‖φₖ 0‖ ^ 2 = 0`, while `K 0 0 = 1`.
+The support of $`\mu|W` cannot be replaced by the support of $`\mu`: for Lebesgue measure on
+$`\mathbb{R}`, the window {forward_lean}`W = {0} ∪ [1, 2]` and the continuous positive semidefinite
+kernel $`K(x, y) = \max(0, 1 - |x - y|)`, the point $`0` lies in $`W \cap \operatorname{supp}(\mu)`,
+but no spectral form of $`K` on $`W` has $`0` in its carrier: since $`K(0, y) = 0` for
+$`y \in [1, 2]`, the expansion at $`0` would give $`\sum_k \lambda_k \|\varphi_k(0)\|^2 = 0`, while
+$`K(0, 0) = 1`.
 
 ## Main results
 
-* `TauCeti.exists_spectralForm_of_continuousOn`: a kernel that is continuous and positive
+* {forward}`TauCeti.exists_spectralForm_of_continuousOn`: a kernel that is continuous and positive
   semidefinite on the compact closure of a window of finite measure has a spectral form on the
-  window, with carrier `W ∩ supp (μ|W)`.
-* `TauCeti.isSpectralKernel_of_continuous`: for `μ` finite on compact sets, a continuous positive
-  semidefinite kernel is a spectral kernel.
+  window, with carrier $`W \cap \operatorname{supp}(\mu|_W)`.
+* {forward}`TauCeti.isSpectralKernel_of_continuous`: for $`\mu` finite on compact sets, a continuous
+  positive semidefinite kernel is a spectral kernel.
 
 ## References
 
@@ -45,7 +49,7 @@ window `W = {0} ∪ [1, 2]` and the continuous positive semidefinite kernel
   (p. 51).
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, Inria (2024), Corollary 5.2.18 (p. 248).
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, Lemma 4.2.13.
 -/
 
@@ -61,9 +65,9 @@ namespace TauCeti
 variable {S 𝕜 : Type*} [RCLike 𝕜] [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S]
   [HereditarilyLindelofSpace S] {K : S → S → 𝕜} {μ : Measure S} {W : Set S}
 
-/-- **Mercer's theorem on a window.** A kernel that is continuous and positive semidefinite on
-the compact closure of a window `W` with `μ W < ∞` has a spectral form on `W` whose carrier is
-`W ∩ supp (μ|W)`. -/
+/-- *Mercer's theorem on a window.* A kernel that is continuous and positive semidefinite on the
+compact closure of a window {lean}`W` with {lean}`μ W < ∞` has a spectral form on {lean}`W` whose
+carrier is $`W \cap \operatorname{supp}(\mu|_W)`. -/
 theorem exists_spectralForm_of_continuousOn (hWc : IsCompact (closure W)) (hμW : μ W ≠ ∞)
     (hc : ContinuousOn (uncurry K) (closure W ×ˢ closure W))
     (hK : (Matrix.submatrix K ((↑) : closure W → S) (↑)).PosSemidef) :
@@ -117,9 +121,9 @@ theorem exists_spectralForm_of_continuousOn (hWc : IsCompact (closure W)) (hμW 
     obtain ⟨q, hq, rfl⟩ := hy.2
     simpa only [hφ, Matrix.submatrix, Matrix.of_apply] using hunif.hasSum (x := (p, q)) ⟨hp, hq⟩
 
-/-- **Continuous kernels are spectral kernels.** For a measure finite on compact sets, a
-continuous positive semidefinite kernel has a spectral form on every bounded window `W`, with
-carrier `W ∩ supp (μ|W)` (`TauCeti.exists_spectralForm_of_continuousOn`). -/
+/-- *Continuous kernels are spectral kernels.* For a measure finite on compact sets, a continuous
+positive semidefinite kernel has a spectral form on every bounded window {lean}`W`, with carrier
+$`W \cap \operatorname{supp}(\mu|_W)` ({name}`TauCeti.exists_spectralForm_of_continuousOn`). -/
 theorem isSpectralKernel_of_continuous [IsFiniteMeasureOnCompacts μ] (hc : Continuous (uncurry K))
     (hK : Matrix.PosSemidef K) : IsSpectralKernel K μ := isSpectralKernel_iff.2 fun _ _ hWc ↦
   (exists_spectralForm_of_continuousOn hWc

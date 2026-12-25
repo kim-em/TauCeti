@@ -12,53 +12,61 @@ import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Sharpness
 import TauCeti.Probability.Concentration.Poincare.Herbst
 import TauCeti.Probability.Concentration.Poincare.Tensorization
 import TauCeti.Probability.Concentration.Poincare.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian logarithmic Sobolev inequality in finite dimension
 
-The standard Gaussian `ProbabilityTheory.stdGaussian E` on a finite-dimensional real inner
-product space `E` satisfies the logarithmic Sobolev inequality
-`Ent(f²) ≤ 2 ∫ ‖∇f‖² d(stdGaussian E)` for the full smooth test class, with a constant that does
-not depend on the dimension. On a nontrivial space the admissible constants are exactly those at
-least `1`. As a consequence, every `K`-Lipschitz function `f` satisfies the Gaussian
-concentration inequality `P(|f - E f| ≥ t) ≤ 2 exp (-t² / (2 K²))` for every `t ≥ 0`.
+The standard Gaussian {name}`ProbabilityTheory.stdGaussian` $`E` on a finite-dimensional real inner
+product space $`E` satisfies the logarithmic Sobolev inequality
+$`\operatorname{Ent}(f^2) \le 2 \int \|\nabla f\|^2 \, d(\operatorname{stdGaussian} E)` for the full
+smooth test class, with a constant that does not depend on the dimension. On a nontrivial space the
+admissible constants are exactly those at least $`1`. As a consequence, every $`K`-Lipschitz
+function $`f` satisfies the Gaussian concentration inequality
+$`P(|f - E f| \ge t) \le 2 \exp (-t^2 / (2 K^2))` for every $`t \ge 0`.
 
-The one-dimensional inequality is `TauCeti.Probability.logSobolevInequality_gaussianReal_zero_one`.
-Tensorization (`MeasureTheory.Measure.LogSobolevInequality.piLp`) gives the product of standard
-Gaussians on `EuclideanSpace ℝ (Fin d)`, and transport along the linear isometry given by an
-orthonormal basis (`MeasureTheory.Measure.LogSobolevInequality.map_linearIsometryEquiv`) gives
-`stdGaussian E`. Conversely, a constant for `stdGaussian E` is a constant for each coordinate
-marginal, which is the one-dimensional standard Gaussian, so it is at least `1` by
-`TauCeti.Probability.one_le_of_logSobolevInequality_gaussianReal`.
+The one-dimensional inequality is
+{name}`TauCeti.Probability.logSobolevInequality_gaussianReal_zero_one`. Tensorization
+({name}`MeasureTheory.Measure.LogSobolevInequality.piLp`) gives the product of standard Gaussians on
+{forward_lean}`EuclideanSpace ℝ (Fin d)`, and transport along the linear isometry given by an
+orthonormal basis ({name}`MeasureTheory.Measure.LogSobolevInequality.map_linearIsometryEquiv`) gives
+$`\operatorname{stdGaussian}(E)`. Conversely, a constant for $`\operatorname{stdGaussian}(E)` is a
+constant for each coordinate marginal, which is the one-dimensional standard Gaussian, so it is at
+least $`1` by {name}`TauCeti.Probability.one_le_of_logSobolevInequality_gaussianReal`.
 
 ## Main results
 
-* `TauCeti.Probability.logSobolevInequality_stdGaussian`: the log-Sobolev inequality with
-  constant `1`, in every dimension including zero.
-* `TauCeti.Probability.logSobolevInequality_stdGaussian_iff`: on a nontrivial space, the
-  constant `C` is admissible iff `1 ≤ C`.
-* `TauCeti.Probability.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_stdGaussian`:
+* {forward}`TauCeti.Probability.logSobolevInequality_stdGaussian`: the log-Sobolev inequality with
+  constant $`1`, in every dimension including zero.
+* {forward}`TauCeti.Probability.logSobolevInequality_stdGaussian_iff`: on a nontrivial space, the
+  constant $`C` is admissible iff $`1 \le C`.
+* {forward}`TauCeti.Probability.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_stdGaussian`:
   Gaussian concentration of Lipschitz functions about their mean.
-* `ProbabilityTheory.HasLaw.toLp_stdGaussian`: an array with independent standard Gaussian
+* {forward}`ProbabilityTheory.HasLaw.toLp_stdGaussian`: an array with independent standard Gaussian
   coordinates, viewed in Euclidean space, has the standard Gaussian law.
-* `ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`:
-  the same concentration for a Lipschitz function of an array with independent standard Gaussian
-  coordinates (a `HasLaw` to `Measure.pi fun _ ↦ gaussianReal 0 1`), transported along
-  `map_pi_eq_stdGaussian`.
-* `TauCeti.Probability.logSobolevInequality_multivariateGaussian`: the Gaussian with covariance
-  matrix `S` satisfies the inequality with constant the `L²` operator norm of `S`, by
-  `MeasureTheory.Measure.LogSobolevInequality.map_continuousLinearMap`: the law is the image of
-  the standard Gaussian under `x ↦ m + √S x`, and `‖√S‖² ≤ ‖S‖`. When `S` is positive
-  semidefinite this is the equality `‖√S‖² = ‖S‖` given by the C⋆-identity; otherwise `√S = 0`,
-  the law is the Dirac mass at `m`, and `‖√S‖² = 0`.
-* `TauCeti.Probability.logSobolevInequality_multivariateGaussian_smul_one`: in particular the
-  isotropic Gaussian with covariance `v I`, `v ≥ 0`, satisfies the inequality with constant `v`.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`: the
+  same concentration for a Lipschitz function of an array with independent standard Gaussian
+  coordinates (a {name}`ProbabilityTheory.HasLaw` to the product {name}`MeasureTheory.Measure.pi`
+  of copies of {lean}`ProbabilityTheory.gaussianReal 0 1`), transported
+  along {name (full := ProbabilityTheory.map_pi_eq_stdGaussian)}`map_pi_eq_stdGaussian`.
+* {forward}`TauCeti.Probability.logSobolevInequality_multivariateGaussian`: the Gaussian with
+  covariance matrix $`S` satisfies the inequality with constant the $`L^2` operator norm of $`S`, by
+  {name}`MeasureTheory.Measure.LogSobolevInequality.map_continuousLinearMap`: the law is the image
+  of the standard Gaussian under $`x \mapsto m + \sqrt{S} x`, and $`\|\sqrt{S}\|^2 \le \|S\|`. When
+  $`S` is positive semidefinite this is the equality $`\|\sqrt{S}\|^2 = \|S\|` given by the
+  C⋆-identity; otherwise $`\sqrt{S} = 0`, the law is the Dirac mass at $`m`, and
+  $`\|\sqrt{S}\|^2 = 0`.
+* {forward}`TauCeti.Probability.logSobolevInequality_multivariateGaussian_smul_one`: in particular
+  the isotropic Gaussian with covariance $`v I`, $`v \ge 0`, satisfies the inequality with constant
+  $`v`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.3 and
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.3 and
   §4.4.
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorems 5.4 and 5.6.
 -/
 
@@ -72,9 +80,9 @@ namespace TauCeti.Probability
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The Gaussian logarithmic Sobolev inequality.** The standard Gaussian on a
+/-- *The Gaussian logarithmic Sobolev inequality.* The standard Gaussian on a
 finite-dimensional real inner product space satisfies the full smooth-test log-Sobolev
-inequality with constant `1`. This includes dimension zero. -/
+inequality with constant $`1`. This includes dimension zero. -/
 theorem logSobolevInequality_stdGaussian : (stdGaussian E).LogSobolevInequality 1 := by
   have hpi :
       (stdGaussian (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).LogSobolevInequality 1 := by
@@ -85,7 +93,7 @@ theorem logSobolevInequality_stdGaussian : (stdGaussian E).LogSobolevInequality 
     hpi.map_linearIsometryEquiv (stdOrthonormalBasis ℝ E).repr.symm
 
 /-- On a nontrivial finite-dimensional real inner product space, the standard Gaussian has
-log-Sobolev constant `C` exactly when `1 ≤ C`. -/
+log-Sobolev constant {lean}`C` exactly when $`1 \le C`. -/
 theorem logSobolevInequality_stdGaussian_iff [Nontrivial E] {C : ℝ} :
     (stdGaussian E).LogSobolevInequality C ↔ 1 ≤ C := by
   refine ⟨fun h ↦ ?_, fun h ↦ (logSobolevInequality_stdGaussian E).mono h⟩
@@ -93,9 +101,10 @@ theorem logSobolevInequality_stdGaussian_iff [Nontrivial E] {C : ℝ} :
   rw [stdGaussian_map, ← map_pi_eq_stdGaussian] at hpi
   exact one_le_of_logSobolevInequality_gaussianReal (hpi.of_piLp ⟨0, Module.finrank_pos⟩)
 
-/-- **Gaussian concentration of Lipschitz functions.** Under the standard Gaussian on a
-finite-dimensional real inner product space, a `K`-Lipschitz function deviates from its mean by
-at least `t ≥ 0` with probability at most `2 exp (-t² / (2 K²))`, whatever the dimension. -/
+/-- *Gaussian concentration of Lipschitz functions.* Under the standard Gaussian on a
+finite-dimensional real inner product space, a {lean}`K`-Lipschitz function deviates from its mean
+by at least $`t \ge 0` with probability at most $`2 \exp (-t^2 / (2 K^2))`, whatever the dimension.
+-/
 theorem measureReal_abs_sub_integral_ge_le_of_lipschitzWith_stdGaussian {f : E → ℝ} {K : ℝ≥0}
     (hf : LipschitzWith K f) {t : ℝ} (ht : 0 ≤ t) :
     (stdGaussian E).real {x | t ≤ |f x - ∫ y, f y ∂stdGaussian E|} ≤
@@ -109,17 +118,18 @@ namespace ProbabilityTheory.HasLaw
 
 open TauCeti.Probability
 
-/-- An array `G` of independent standard Gaussian coordinates, viewed in the Euclidean space of
-its index type, has the standard Gaussian law. -/
+/-- An array {lean}`G` of independent standard Gaussian coordinates, viewed in the Euclidean space
+of its index type, has the standard Gaussian law. -/
 theorem toLp_stdGaussian {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω}
     {G : Ω → ι → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P) :
     HasLaw (fun ω ↦ WithLp.toLp 2 (G ω)) (stdGaussian (EuclideanSpace ℝ ι)) P :=
   HasLaw.comp ⟨by fun_prop, map_pi_eq_stdGaussian⟩ hG
 
-/-- **Gaussian concentration for an array of independent standard Gaussians.** If `G` has
-independent standard Gaussian coordinates indexed by a finite type `ι`, then a function `F` that
-is `K`-Lipschitz for the Euclidean norm, evaluated at `G`, deviates from its mean by at least
-`t ≥ 0` with probability at most `2 exp (-t² / (2 K²))`, whatever the number of coordinates. -/
+/-- *Gaussian concentration for an array of independent standard Gaussians.* If {lean}`G` has
+independent standard Gaussian coordinates indexed by a finite type {lean}`ι`, then a function
+{lean}`F` that is {lean}`K`-Lipschitz for the Euclidean norm, evaluated at {lean}`G`, deviates from
+its mean by at least $`t \ge 0` with probability at most $`2 \exp (-t^2 / (2 K^2))`, whatever the
+number of coordinates. -/
 theorem measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi {ι Ω : Type*}
     [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω} {G : Ω → ι → ℝ}
     (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P) {F : EuclideanSpace ℝ ι → ℝ}
@@ -146,11 +156,11 @@ open scoped MatrixOrder Matrix.Norms.L2Operator
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The log-Sobolev inequality for a Gaussian with covariance `S`.** The multivariate Gaussian
-with mean `m` and covariance matrix `S` satisfies the logarithmic Sobolev inequality with
-constant the `L²` operator norm `‖S‖`, which is the largest eigenvalue of `S` when `S` is
-positive semidefinite. When `S` is not positive semidefinite the law is the Dirac mass at `m`,
-and the bound still holds. -/
+/-- *The log-Sobolev inequality for a Gaussian with covariance {lean}`S`.* The multivariate Gaussian
+with mean {lean}`m` and covariance matrix {lean}`S` satisfies the logarithmic Sobolev inequality
+with constant the $`L^2` operator norm $`\|S\|`, which is the largest eigenvalue of {lean}`S` when
+{lean}`S` is positive semidefinite. When {lean}`S` is not positive semidefinite the law is the Dirac
+mass at {lean}`m`, and the bound still holds. -/
 theorem logSobolevInequality_multivariateGaussian (m : EuclideanSpace ℝ ι)
     (S : Matrix ι ι ℝ) : (multivariateGaussian m S).LogSobolevInequality ‖S‖ := by
   let L := Matrix.toEuclideanCLM (n := ι) (𝕜 := ℝ) (CFC.sqrt S)
@@ -173,8 +183,10 @@ theorem logSobolevInequality_multivariateGaussian (m : EuclideanSpace ℝ ι)
   rw [hmap, mul_one] at h
   exact h.mono hL
 
-/-- **The log-Sobolev inequality for an isotropic Gaussian.** For `v ≥ 0`, the Gaussian with mean
-`m` and covariance `v I` satisfies the logarithmic Sobolev inequality with constant `v`. -/
+/-- *The log-Sobolev inequality for an isotropic Gaussian.* For $`v \ge 0`, the Gaussian with mean
+{lean}`m` and covariance $`v I` satisfies the logarithmic Sobolev inequality with constant
+{lean}`v`.
+-/
 theorem logSobolevInequality_multivariateGaussian_smul_one (m : EuclideanSpace ℝ ι) {v : ℝ}
     (hv : 0 ≤ v) : (multivariateGaussian m (v • 1)).LogSobolevInequality v := by
   refine (logSobolevInequality_multivariateGaussian m _).mono ?_

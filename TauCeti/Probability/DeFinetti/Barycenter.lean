@@ -9,6 +9,9 @@ public import TauCeti.Probability.Process.PathLaw.Mixture
 public import TauCeti.Probability.Exchangeability.PathSpace.Law.Basic
 public import TauCeti.Probability.DeFinetti.Representation
 import TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeability and representation of i.i.d. mixtures
@@ -16,20 +19,21 @@ import TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge
 Every de Finetti barycenter is an exchangeable path law. Conversely,
 over a standard Borel state space, every exchangeable probability law is the barycenter of a
 unique probability mixing law. This file connects the general path-law mixture construction in
-`TauCeti.Probability.Process.PathLaw.Mixture` to those symmetry and representation results.
+{module}`TauCeti.Probability.Process.PathLaw.Mixture` to those symmetry and representation results.
 
 The affine correspondence packaging these results, and its restriction to point masses, is in
-`TauCeti.Probability.DeFinetti.Correspondence`.
+{module -checked}`TauCeti.Probability.DeFinetti.Correspondence`.
 
 ## Main results
 
-* `exchangeableLaw_deFinettiBarycenter` — a mixture of i.i.d. laws is exchangeable.
-* `ExchangeableLaw.existsUnique_mixingLaw` — an exchangeable probability law is the barycenter
-  of exactly one probability mixing law.
+* {forward (full := TauCeti.Probability.exchangeableLaw_deFinettiBarycenter)}`exchangeableLaw_deFinettiBarycenter`
+  — a mixture of i.i.d. laws is exchangeable.
+* {forward (full := TauCeti.Probability.ExchangeableLaw.existsUnique_mixingLaw)}`ExchangeableLaw.existsUnique_mixingLaw`
+  — an exchangeable probability law is the barycenter of exactly one probability mixing law.
 
 ## References
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, Theorem 1.1.
 -/
 
@@ -45,8 +49,8 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **A barycenter is an exchangeable path law.** The de Finetti barycenter of any measure `π` on
-`ProbabilityMeasure α` is invariant under every permutation of the time coordinate. -/
+/-- *A barycenter is an exchangeable path law.* The de Finetti barycenter of any measure {lean}`π`
+on {lean}`ProbabilityMeasure α` is invariant under every permutation of the time coordinate. -/
 theorem exchangeableLaw_deFinettiBarycenter {π : Measure (ProbabilityMeasure α)} :
     ExchangeableLaw (Measure.deFinettiBarycenter π) := by
   refine ExchangeableLaw.intro fun σ => ?_
@@ -58,13 +62,13 @@ theorem exchangeableLaw_deFinettiBarycenter {π : Measure (ProbabilityMeasure α
   exact congrArg (Measure.bind π)
     (funext fun P => (exchangeableLaw_infinitePi_const P).map_permReindex σ)
 
-/-- **The mixing law of an exchangeable path law.** Over a standard Borel state space, an
-exchangeable probability measure on `ℕ → α` is the de Finetti barycenter of exactly one mixing
+/-- *The mixing law of an exchangeable path law.* Over a standard Borel state space, an exchangeable
+probability measure on $`\mathbb{N} \to \alpha` is the de Finetti barycenter of exactly one mixing
 law.
 
-This is the path-law form of `deFinetti_mixture`, obtained by taking the coordinate process of
-`ρ` itself: existence is de Finetti's theorem and uniqueness is injectivity of the mixture. Like
-`deFinetti_mixture`, it needs no nonemptiness hypothesis on the state space. -/
+This is the path-law form of {name}`deFinetti_mixture`, obtained by taking the coordinate process of
+{lean}`ρ` itself: existence is de Finetti's theorem and uniqueness is injectivity of the mixture.
+Like {name}`deFinetti_mixture`, it needs no nonemptiness hypothesis on the state space. -/
 theorem ExchangeableLaw.existsUnique_mixingLaw [StandardBorelSpace α] {ρ : Measure (ℕ → α)}
     [IsProbabilityMeasure ρ] (hρ : ExchangeableLaw ρ) :
     ∃! π : ProbabilityMeasure (ProbabilityMeasure α), ρ = Measure.deFinettiBarycenter π := by

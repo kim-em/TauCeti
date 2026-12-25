@@ -12,16 +12,18 @@ import TauCeti.Probability.Distributions.Beta.Cdf
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # The arcsine cumulative distribution function
 
-The arcsine cdf is `2 / π * arcsin (√x)`. Mathlib's totalizations of square root and
-arcsine give the correct zero and one extensions outside the unit interval.
-On the open unit interval its derivative is the elementary arcsine density.
+The arcsine cdf is $`2 / \pi \cdot \operatorname{arcsin}(\sqrt{x})`. Mathlib's totalizations of
+square root and arcsine give the correct zero and one extensions outside the unit interval. On the
+open unit interval its derivative is the elementary arcsine density.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 25.
 -/
 
@@ -54,7 +56,8 @@ private theorem hasDerivAt_arcsineCDF {x : ℝ} (hx : x ∈ Ioo 0 1) :
   · rw [arcsinePDFReal_def, ite_eq_left hx, sq_sqrt hx.1.le, sqrt_mul hx.1.le]
     ring
 
-/-- The arcsine cdf, with its zero and one extensions supplied by `sqrt` and `arcsin`. -/
+/-- The arcsine cdf, with its zero and one extensions supplied by {name}`sqrt` and {name}`arcsin`.
+-/
 theorem cdf_arcsineMeasure_eq (x : ℝ) :
     cdf arcsineMeasure x = 2 / π * arcsin (√x) := by
   have hc := Measure.continuous_cdf_of_noAtoms arcsineMeasure

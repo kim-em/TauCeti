@@ -10,6 +10,8 @@ import TauCeti.Probability.BrownianMotion.Martingale
 import TauCeti.Probability.Independence.Filtration
 import Mathlib.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Covariance of elementary Brownian integrals
 
@@ -21,7 +23,7 @@ random predictable integrands in the time-product L² space.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 

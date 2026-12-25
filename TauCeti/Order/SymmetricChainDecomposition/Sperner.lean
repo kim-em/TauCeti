@@ -11,46 +11,51 @@ public import Mathlib.Order.Antichain
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sperner-type consequences of a symmetric chain decomposition
 
-Let `α` be a finite `ℕ`-graded order with a symmetric chain decomposition `P` of total rank `R`.
-Write `N k = #{x : α | grade ℕ x = k}` for the size of level `k`. Since each part of `P` meets each
-level at most once, `N k` is the number of parts meeting level `k`; this turns statements about
-levels into statements about parts, whose shape is known. We deduce:
+Let $`\alpha` be a finite $`\mathbb{N}`-graded order with a symmetric chain decomposition $`P` of
+total rank $`R`. Write $`N(k) = \#\{x : \alpha \mid \operatorname{grade}(\mathbb{N}, x) = k\}` for
+the size of level $`k`. Since each part of $`P` meets each level at most once, $`N(k)` is the number
+of parts meeting level $`k`; this turns statements about levels into statements about parts, whose
+shape is known. We deduce:
 
-* `P` has exactly `N (R / 2)` parts;
-* **symmetry and unimodality** of the rank numbers: `N (R - k) = N k` for `k ≤ R`, and `N` is
-  monotone on `[0, R / 2]`;
-* the **strong Sperner property**: a set containing no chain of `k + 1` elements has at most
-  `∑ j ∈ Icc 1 k, N ((R + 1 - j) / 2)` elements, the total size of the `k` largest levels when
-  `k ≤ R + 1`.
+* $`P` has exactly $`N(R / 2)` parts;
+* *symmetry and unimodality* of the rank numbers: $`N(R - k) = N(k)` for $`k \le R`, and $`N` is
+  monotone on $`[0, R / 2]`;
+* the *strong Sperner property*: a set containing no chain of $`k + 1` elements has at most
+  $`\sum_{j \in \operatorname{Icc}(1, k)} N((R + 1 - j) / 2)` elements, the total size of the $`k`
+  largest levels when $`k \le R + 1`.
 
-Together these say that `α` is a Peck order (`Finpartition.IsSymmetricChainDecomposition.isPeck`
-in `TauCeti.Order.Peck.Basic`), from which the Sperner property and the upper half of unimodality
-follow.
+Together these say that $`\alpha` is a Peck order
+({name (scope := "TauCeti.Order.Peck.Basic")}`Finpartition.IsSymmetricChainDecomposition.isPeck` in
+{module -checked}`TauCeti.Order.Peck.Basic`), from which the Sperner property and the upper half of
+unimodality follow.
 
 ## Main results
 
-* `Finpartition.IsSymmetricChainDecomposition.card_filter_grade_eq`: the size of level `k` is the
-  number of parts meeting level `k`.
-* `Finpartition.IsSymmetricChainDecomposition.card_parts`: the number of parts is the size of the
-  middle level.
-* `Finpartition.IsSymmetricChainDecomposition.card_filter_grade_eq_sub`: symmetry of the rank
-  numbers.
-* `Finpartition.IsSymmetricChainDecomposition.monotoneOn_card_filter_grade_eq`: unimodality of the
-  rank numbers, lower half.
-* `Finpartition.IsSymmetricChainDecomposition.card_le_sum_of_forall_card_inter_le`: the bound
-  assuming only a bound on the intersection with each part.
-* `Finpartition.IsSymmetricChainDecomposition.card_le_sum_of_forall_isChain`: the strong Sperner
-  property.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_filter_grade_eq`: the size of level $`k`
+  is the number of parts meeting level $`k`.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_parts`: the number of parts is the size
+  of the middle level.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_filter_grade_eq_sub`: symmetry of the
+  rank numbers.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.monotoneOn_card_filter_grade_eq`: unimodality
+  of the rank numbers, lower half.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_le_sum_of_forall_card_inter_le`: the
+  bound assuming only a bound on the intersection with each part.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_le_sum_of_forall_isChain`: the strong
+  Sperner property.
 
 ## References
 
-* R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013,
+* R. P. Stanley, _Algebraic Combinatorics: Walks, Trees, Tableaux, and More_, Springer, 2013,
   Chapter 4, Proposition 4.4 and Exercise 4.6.
-* C. Greene, D. J. Kleitman, *Strong versions of Sperner's theorem*, J. Combin. Theory Ser. A 20
+* C. Greene, D. J. Kleitman, _Strong versions of Sperner's theorem_, J. Combin. Theory Ser. A 20
   (1976), 80–88.
 -/
 
@@ -64,8 +69,8 @@ variable {α : Type*} [PartialOrder α] [GradeOrder ℕ α] [Fintype α] [Decida
   {P : Finpartition (univ : Finset α)} {R : ℕ} (hP : P.IsSymmetricChainDecomposition R)
 include hP
 
-/-- The size of level `k` is the number of parts of a symmetric chain decomposition meeting
-level `k`. -/
+/-- The size of level {lean}`k` is the number of parts of a symmetric chain decomposition meeting
+level {lean}`k`. -/
 theorem card_filter_grade_eq (k : ℕ) :
     #{x : α | grade ℕ x = k} = #{c ∈ P.parts | ∃ x ∈ c, grade ℕ x = k} := by
   refine card_bij (fun x _ ↦ P.part x) (fun x hx ↦ ?_) (fun x hx y hy hxy ↦ ?_) fun c hc ↦ ?_
@@ -78,13 +83,13 @@ theorem card_filter_grade_eq (k : ℕ) :
   · obtain ⟨hc, x, hxc, hxk⟩ := mem_filter.1 hc
     exact ⟨x, mem_filter.2 ⟨mem_univ x, hxk⟩, P.part_eq_of_mem hc hxc⟩
 
-/-- The number of parts of a symmetric chain decomposition of total rank `R` is the size of the
-middle level `R / 2`. -/
+/-- The number of parts of a symmetric chain decomposition of total rank {lean}`R` is the size of
+the middle level $`R / 2`. -/
 theorem card_parts : #P.parts = #{x : α | grade ℕ x = R / 2} := by
   rw [hP.card_filter_grade_eq, filter_true_of_mem fun c hc ↦
     (hP.existsUnique_mem_grade_eq_half hc).exists.imp fun _ ↦ id]
 
-/-- **Symmetry of the rank numbers.** For `k ≤ R`, the levels `k` and `R - k` have the same
+/-- *Symmetry of the rank numbers.* For $`k \le R`, the levels {lean}`k` and $`R - k` have the same
 size. -/
 theorem card_filter_grade_eq_sub {k : ℕ} (hk : k ≤ R) :
     #{x : α | grade ℕ x = R - k} = #{x : α | grade ℕ x = k} := by
@@ -92,8 +97,8 @@ theorem card_filter_grade_eq_sub {k : ℕ} (hk : k ≤ R) :
   refine congrArg card (filter_congr fun c hc ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩) <;>
     exact hP.exists_mem_grade_eq_of_mem_uIcc hc h (mem_uIcc.2 (by omega))
 
-/-- **Unimodality of the rank numbers, lower half.** The size of level `k` is monotone in `k` for
-`k ≤ R / 2`. -/
+/-- *Unimodality of the rank numbers, lower half.* The size of level $`k` is monotone in $`k` for
+$`k \le R / 2`. -/
 theorem monotoneOn_card_filter_grade_eq :
     MonotoneOn (fun k ↦ #{x : α | grade ℕ x = k}) (Set.Iic (R / 2)) := by
   intro k _ l hl hkl
@@ -103,8 +108,8 @@ theorem monotoneOn_card_filter_grade_eq :
   simp only [Set.mem_Iic] at hl
   exact mem_filter.2 ⟨hc, hP.exists_mem_grade_eq_of_mem_uIcc hc h (mem_uIcc.2 (by omega))⟩
 
-/-- The parts with at least `j ≥ 1` elements are among the parts meeting level `(R + 1 - j) / 2`,
-so there are at most as many of them as elements of that level. -/
+/-- The parts with at least $`j \ge 1` elements are among the parts meeting level
+$`(R + 1 - j) / 2`, so there are at most as many of them as elements of that level. -/
 private theorem card_filter_le_card_le {j : ℕ} (hj : 1 ≤ j) :
     #{c ∈ P.parts | j ≤ #c} ≤ #{x : α | grade ℕ x = (R + 1 - j) / 2} := by
   rw [hP.card_filter_grade_eq]
@@ -114,9 +119,9 @@ private theorem card_filter_le_card_le {j : ℕ} (hj : 1 ≤ j) :
   rw [hP.card_of_mem_parts hc hx] at hjc
   exact mem_filter.2 ⟨hc, (hP.exists_mem_grade_eq_iff hc hx).2 (by omega)⟩
 
-/-- If `s` meets each part of a symmetric chain decomposition in at most `k` elements, its
-cardinality is bounded by the sum of the level sizes at `(R + 1 - j) / 2` for `1 ≤ j ≤ k`.
-When `k ≤ R + 1`, these sizes are the `k` largest rank numbers. -/
+/-- If {lean}`s` meets each part of a symmetric chain decomposition in at most {lean}`k` elements,
+its cardinality is bounded by the sum of the level sizes at $`(R + 1 - j) / 2` for $`1 \le j \le k`.
+When $`k \le R + 1`, these sizes are the {lean}`k` largest rank numbers. -/
 theorem card_le_sum_of_forall_card_inter_le {s : Finset α} {k : ℕ}
     (hs : ∀ c ∈ P.parts, #(s ∩ c) ≤ k) :
     #s ≤ ∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2} := by
@@ -139,10 +144,10 @@ theorem card_le_sum_of_forall_card_inter_le {s : Finset α} {k : ℕ}
     _ ≤ ∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2} :=
         sum_le_sum fun j hj ↦ hP.card_filter_le_card_le (mem_Icc.1 hj).1
 
-/-- **Strong Sperner property.** In a finite graded order with a symmetric chain decomposition of
-total rank `R`, a set `s` containing no chain of `k + 1` elements has at most
-`∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2}` elements. For `k ≤ R + 1` the right-hand
-side is the total size of the `k` largest levels. -/
+/-- *Strong Sperner property.* In a finite graded order with a symmetric chain decomposition of
+total rank {lean}`R`, a set {lean}`s` containing no chain of $`k + 1` elements has at most
+{lean}`∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2}` elements. For $`k \le R + 1` the
+right-hand side is the total size of the {lean}`k` largest levels. -/
 theorem card_le_sum_of_forall_isChain {s : Finset α} {k : ℕ}
     (hs : ∀ t ⊆ s, IsChain (· ≤ ·) (t : Set α) → #t ≤ k) :
     #s ≤ ∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2} := by

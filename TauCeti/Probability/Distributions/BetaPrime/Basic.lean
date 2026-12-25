@@ -8,34 +8,39 @@ module
 public import TauCeti.Probability.Distributions.FisherSnedecor.Cdf
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The beta-prime distribution
 
-For positive shape parameters `a` and `b`, the beta-prime law is the image of a Beta `(a, b)`
-law under the odds map `u ↦ u / (1 - u)`.  This file defines the law, proves its density and
+For positive shape parameters $`a` and $`b`, the beta-prime law is the image of a Beta $`(a, b)`
+law under the odds map $`u \mapsto u / (1 - u)`.  This file defines the law, proves its density and
 cumulative distribution function, and relates it to a rescaled Fisher--Snedecor law.  The
 rescaling lets the density calculation reuse the existing beta-to-F change of variables.
 
 ## Main definitions
 
-* `TauCeti.Probability.betaPrimeMeasure` — the beta-prime probability law;
-* `TauCeti.Probability.betaPrimePDFReal` and `TauCeti.Probability.betaPrimePDF` — its densities.
+* {forward}`TauCeti.Probability.betaPrimeMeasure` — the beta-prime probability law;
+* {forward}`TauCeti.Probability.betaPrimePDFReal` and {forward}`TauCeti.Probability.betaPrimePDF` —
+  its densities.
 
 ## Main results
 
-* `TauCeti.Probability.betaPrimeMeasure_eq_map` — the defining Beta pushforward;
-* `TauCeti.Probability.betaPrimeMeasure_eq_map_fisherSnedecorMeasure` — the rescaled F-law
+* {forward}`TauCeti.Probability.betaPrimeMeasure_eq_map` — the defining Beta pushforward;
+* {forward}`TauCeti.Probability.betaPrimeMeasure_eq_map_fisherSnedecorMeasure` — the rescaled F-law
   representation;
-* `TauCeti.Probability.hasLaw_betaPrimeMeasure_of_hasLaw_betaMeasure` and
-  `ProbabilityTheory.HasLaw.betaPrimeMeasure_of_fisherSnedecorMeasure` — random-variable
+* {forward}`TauCeti.Probability.hasLaw_betaPrimeMeasure_of_hasLaw_betaMeasure` and
+  {forward}`ProbabilityTheory.HasLaw.betaPrimeMeasure_of_fisherSnedecorMeasure` — random-variable
   forms of these constructions;
-* `TauCeti.Probability.betaPrimeMeasure_eq_withDensity` — the Lebesgue-density representation;
-* `TauCeti.Probability.cdf_betaPrimeMeasure_eq` — the regularized-incomplete-Beta cdf.
+* {forward}`TauCeti.Probability.betaPrimeMeasure_eq_withDensity` — the Lebesgue-density
+  representation;
+* {forward}`TauCeti.Probability.cdf_betaPrimeMeasure_eq` — the regularized-incomplete-Beta cdf.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 25.
 -/
 
@@ -50,8 +55,8 @@ namespace TauCeti.Probability
 
 variable {a b x : ℝ}
 
-/-- The beta-prime law with shape parameters `a` and `b`.  It is zero unless both parameters are
-positive. -/
+/-- The beta-prime law with shape parameters {lean}`a` and {lean}`b`. It is zero unless both
+parameters are positive. -/
 def betaPrimeMeasure (a b : ℝ) : Measure ℝ :=
   if 0 < a ∧ 0 < b then (betaMeasure a b).map (fisherSnedecorMap 2 2) else 0
 
@@ -93,7 +98,7 @@ theorem isProbabilityMeasure_betaPrimeMeasure_iff :
   · rintro ⟨ha, hb⟩
     exact isProbabilityMeasure_betaPrimeMeasure ha hb
 
-/-- A beta-prime law is the positive rescaling by `a / b` of an F law with degrees `2a, 2b`.
+/-- A beta-prime law is the positive rescaling by $`a / b` of an F law with degrees $`2a, 2b`.
 At invalid parameters both sides are zero. -/
 theorem betaPrimeMeasure_eq_map_fisherSnedecorMeasure :
     betaPrimeMeasure a b =
@@ -120,8 +125,8 @@ theorem betaPrimeMeasure_eq_map_fisherSnedecorMeasure :
         (a / b * (2 * b / (2 * a))) * (u / (1 - u)) := by ring
     _ = u / (1 - u) := by rw [hscale, one_mul]
 
-/-- Multiplying an F random variable with degrees `2 * a` and `2 * b` by `a / b` gives the
-beta-prime law. This includes the totalized invalid-parameter branches. -/
+/-- Multiplying an F random variable with degrees $`2 \cdot a` and $`2 \cdot b` by $`a / b` gives
+the beta-prime law. This includes the totalized invalid-parameter branches. -/
 theorem _root_.ProbabilityTheory.HasLaw.betaPrimeMeasure_of_fisherSnedecorMeasure
     {Omega : Type*} [MeasurableSpace Omega] {P : Measure Omega} {X : Omega → ℝ} {a b : ℝ}
     (hX : HasLaw X (fisherSnedecorMeasure (2 * a) (2 * b)) P) :
@@ -184,7 +189,7 @@ theorem betaPrimePDFReal_nonneg (a b x : ℝ) : 0 ≤ betaPrimePDFReal a b x := 
       (Real.rpow_nonneg (by linarith [h.2.2] : 0 ≤ 1 + x) _)) (beta_pos h.1 h.2.1).le
   · exact le_rfl
 
-/-- Converting the beta-prime density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the beta-prime density back to $`\mathbb{R}` recovers its real-valued version. -/
 @[simp]
 theorem toReal_betaPrimePDF (a b x : ℝ) :
     (betaPrimePDF a b x).toReal = betaPrimePDFReal a b x :=
@@ -254,7 +259,7 @@ theorem hasPDF_of_hasLaw_betaPrimeMeasure (hX : HasLaw X (betaPrimeMeasure a b) 
   HasLaw.hasPDF (by rwa [betaPrimeMeasure_eq_withDensity a b] at hX)
     (measurable_betaPrimePDF a b).aemeasurable
 
-/-- The density of a random variable with a beta-prime law is `betaPrimePDF`. -/
+/-- The density of a random variable with a beta-prime law is {name}`betaPrimePDF`. -/
 theorem pdf_eq_betaPrimePDF_of_hasLaw_betaPrimeMeasure
     (hX : HasLaw X (betaPrimeMeasure a b) P) :
     pdf X P volume =ᵐ[volume] betaPrimePDF a b :=
@@ -272,7 +277,7 @@ theorem rnDeriv_betaPrimeMeasure (a b : ℝ) :
 /-! ### Cumulative distribution function -/
 
 /-- For positive shapes, the beta-prime cdf is zero on the nonpositive half-line and otherwise
-is the regularized incomplete Beta function at `x / (1 + x)`. -/
+is the regularized incomplete Beta function at $`x / (1 + x)`. -/
 theorem cdf_betaPrimeMeasure_eq (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     cdf (betaPrimeMeasure a b) x =
       if x ≤ 0 then 0 else regularizedIncompleteBeta a b (x / (1 + x)) := by

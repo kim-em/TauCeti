@@ -10,40 +10,49 @@ public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.Interval.Set.OrdConnected
 
 import Mathlib.Order.Lattice.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing, images and endpoints of order-connected sets
 
-In a linear order, the part of an order-connected set `s` at or below a point `p` and the part of
-an order-connected set `t` above `p` glue to an order-connected set, provided `p` lies in both sets
-whenever both parts are nonempty. This complements Mathlib's `Set.OrdConnected.inter`, which
-intersects order-connected sets; the union of two order-connected sets is order connected only
-when nothing between them is missing, and the condition at `p` closes the possible gap at the join.
-In particular two order-connected sets that meet have an order-connected union, and so does a
-finite sequence of order-connected sets each meeting the next; two that do not meet lie one
-entirely below the other. These facts are what make intersection graphs of order-connected sets
-(interval graphs) chordal, with comparability graphs as complements.
+In a linear order, the part of an order-connected set $`s` at or below a point $`p` and the part of
+an order-connected set $`t` above $`p` glue to an order-connected set, provided $`p` lies in both
+sets whenever both parts are nonempty. This complements Mathlib's {name}`Set.OrdConnected.inter`,
+which intersects order-connected sets; the union of two order-connected sets is order connected only
+when nothing between them is missing, and the condition at $`p` closes the possible gap at the join.
+In particular two order-connected sets that meet have an order-connected union, and so does a finite
+sequence of order-connected sets each meeting the next; two that do not meet lie one entirely below
+the other. These facts are what make intersection graphs of order-connected sets (interval graphs)
+chordal, with comparability graphs as complements.
 
-An order embedding whose range is order-connected, such as the inclusion of `ℝ` in `EReal`, maps
-order-connected sets to order-connected sets. In a complete linear order, an order-connected set
-contains every point strictly between its infimum and its supremum; Mathlib's
-`IsConnected.Ioo_csInf_csSup_subset` is the topological, conditionally complete form of this.
+An order embedding whose range is order-connected, such as the inclusion of $`\mathbb{R}` in
+{name (scope := "Mathlib.Data.EReal.Basic")}`EReal`, maps order-connected sets to order-connected
+sets. In a complete linear order, an order-connected set contains every point strictly between its
+infimum and its supremum; Mathlib's
+{name (scope := "Mathlib.Topology.Order.IntermediateValue")}`IsConnected.Ioo_csInf_csSup_subset` is
+the topological, conditionally complete form of this.
 
-For a family of order-connected sets and points `a ≤ b ≤ c ≤ d`, counting the members by which of
-the points they contain gives an inclusion–exclusion identity: this is how the rectangle measure of
-a persistence module counts the bars crossing a rectangle.
+For a family of order-connected sets and points $`a \le b \le c \le d`, counting the members by
+which of the points they contain gives an inclusion–exclusion identity: this is how the rectangle
+measure of a persistence module counts the bars crossing a rectangle.
 
 ## Main results
 
-* `Set.OrdConnected.inter_Iic_union_inter_Ioi`: gluing `s ∩ Iic p` to `t ∩ Ioi p`.
-* `Set.OrdConnected.union`, `Set.ordConnected_biUnion_le`: the union of two order-connected sets
-  that meet, and of a finite sequence of them each meeting the next, is order-connected.
-* `Set.OrdConnected.forall_lt_or_forall_gt_of_disjoint`: of two disjoint order-connected sets, one
-  lies entirely below the other.
-* `OrderEmbedding.ordConnected_image`: images under an order embedding with order-connected range.
-* `Set.OrdConnected.Ioo_sInf_sSup_subset`: `Ioo (sInf s) (sSup s) ⊆ s`.
-* `Set.encard_mem_mem_notMem_notMem_add`: inclusion–exclusion for the members of a family of
-  order-connected sets containing given points `a ≤ b ≤ c ≤ d`.
+* {forward}`Set.OrdConnected.inter_Iic_union_inter_Ioi`: gluing $`s \cap \operatorname{Iic}(p)` to
+  $`t \cap \operatorname{Ioi}(p)`.
+* {forward}`Set.OrdConnected.union`, {forward}`Set.ordConnected_biUnion_le`: the union of two
+  order-connected sets that meet, and of a finite sequence of them each meeting the next, is
+  order-connected.
+* {forward}`Set.OrdConnected.forall_lt_or_forall_gt_of_disjoint`: of two disjoint order-connected
+  sets, one lies entirely below the other.
+* {forward}`OrderEmbedding.ordConnected_image`: images under an order embedding with order-connected
+  range.
+* {forward}`Set.OrdConnected.Ioo_sInf_sSup_subset`:
+  $`\operatorname{Ioo}(\operatorname{sInf}(s), \operatorname{sSup}(s)) \subseteq s`.
+* {forward}`Set.encard_mem_mem_notMem_notMem_add`: inclusion–exclusion for the members of a family
+  of order-connected sets containing given points $`a \le b \le c \le d`.
 -/
 
 public section
@@ -52,12 +61,13 @@ namespace Set
 
 variable {α : Type*} [LinearOrder α] {s t : Set α} {p : α}
 
-/-- Let `s` and `t` be order-connected sets in a linear order, and suppose that `p` lies in both
-`s` and `t` whenever `s` has a point at or below `p` and `t` has a point above `p`. Then gluing
-the part of `s` at or below `p` to the part of `t` above `p` gives an order-connected set.
+/-- Let {lean}`s` and {lean}`t` be order-connected sets in a linear order, and suppose that
+{lean}`p` lies in both {lean}`s` and {lean}`t` whenever {lean}`s` has a point at or below {lean}`p`
+and {lean}`t` has a point above {lean}`p`. Then gluing the part of {lean}`s` at or below {lean}`p`
+to the part of {lean}`t` above {lean}`p` gives an order-connected set.
 
-The condition at `p` cannot be dropped: in `ℕ`, `s = {0}`, `t = {2}` and `p = 1` glue to
-`{0, 2}`. -/
+The condition at {lean}`p` cannot be dropped: in $`\mathbb{N}`, $`s = \{0\}`, $`t = \{2\}` and
+$`p = 1` glue to $`\{0, 2\}`. -/
 theorem OrdConnected.inter_Iic_union_inter_Ioi (hs : s.OrdConnected) (ht : t.OrdConnected)
     (hp : (s ∩ Iic p).Nonempty → (t ∩ Ioi p).Nonempty → p ∈ s ∩ t) :
     (s ∩ Iic p ∪ t ∩ Ioi p).OrdConnected := by
@@ -80,8 +90,8 @@ theorem OrdConnected.union (hs : s.OrdConnected) (ht : t.OrdConnected) (hst : (s
   · exact (hs.uIcc_subset hxs hy).trans subset_union_left
   · exact (ht.uIcc_subset hxt hy).trans subset_union_right
 
-/-- In a linear order, the union of a finite sequence `s 0, …, s n` of order-connected sets, each
-of which meets the next, is order-connected. -/
+/-- In a linear order, the union of a finite sequence $`s 0, \ldots, s n` of order-connected sets,
+each of which meets the next, is order-connected. -/
 theorem ordConnected_biUnion_le {s : ℕ → Set α} {n : ℕ} (hs : ∀ i ≤ n, (s i).OrdConnected)
     (h : ∀ i < n, (s i ∩ s (i + 1)).Nonempty) : (⋃ i ≤ n, s i).OrdConnected := by
   induction n with
@@ -112,10 +122,10 @@ theorem OrdConnected.Ioo_sInf_sSup_subset {α : Type*} [CompleteLinearOrder α] 
   let ⟨_, hz, hxz⟩ := lt_sSup_iff.1 hx.2
   hs.out hy hz ⟨hyx.le, hxz.le⟩
 
-/-- Inclusion–exclusion for a family of order-connected sets and points `a ≤ b ≤ c ≤ d`: the
-members containing `b` and `c` split into those containing `a` and `c`, those containing `b` and
-`d`, and those containing neither `a` nor `d`; the first two kinds overlap in the members
-containing `a` and `d`. -/
+/-- Inclusion–exclusion for a family of order-connected sets and points $`a \le b \le c \le d`: the
+members containing {lean}`b` and {lean}`c` split into those containing {lean}`a` and {lean}`c`,
+those containing {lean}`b` and {lean}`d`, and those containing neither {lean}`a` nor {lean}`d`; the
+first two kinds overlap in the members containing {lean}`a` and {lean}`d`. -/
 theorem encard_mem_mem_notMem_notMem_add {ι α : Type*} [Preorder α] {J : ι → Set α}
     (hJ : ∀ j, (J j).OrdConnected) {a b c d : α} (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) :
     {j | b ∈ J j ∧ c ∈ J j ∧ a ∉ J j ∧ d ∉ J j}.encard +

@@ -10,20 +10,24 @@ public import Mathlib.Probability.BrownianMotion.Basic
 import TauCeti.Probability.BrownianMotion.Regularity
 import TauCeti.Probability.Process.Indistinguishable
 
+set_option doc.verso true
+
 /-!
 # Time inversion and the law of large numbers for Brownian motion
 
-Time inversion preserves standard real Brownian motion: `t ↦ t * B (1 / t)` is Brownian,
-including continuity at zero. Consequently, almost surely `B t / t → 0` as `t → ∞`.
+Time inversion preserves standard real Brownian motion: $`t \mapsto t \cdot B(1 / t)` is Brownian,
+including continuity at zero. Consequently, almost surely $`B t / t \to 0` as $`t \to \infty`.
 
-The proof reuses Mathlib's finite-dimensional time inversion `IsPreBrownianReal.inv`,
-the continuous modification supplied by `IsPreBrownianReal.exists_continuous_modification`,
-and indistinguishability of continuous modifications on the strictly positive times.
-Continuity of that modification at zero then supplies continuity of the inverted paths there.
+The proof reuses Mathlib's finite-dimensional time inversion
+{name (full := ProbabilityTheory.IsPreBrownianReal.inv)}`IsPreBrownianReal.inv`, the continuous
+modification supplied by
+{name (full := ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification)}`IsPreBrownianReal.exists_continuous_modification`,
+and indistinguishability of continuous modifications on the strictly positive times. Continuity of
+that modification at zero then supplies continuity of the inverted paths there.
 
 ## References
 
-* Peter Mörters and Yuval Peres, *Brownian Motion*, Cambridge University Press, 2010,
+* Peter Mörters and Yuval Peres, _Brownian Motion_, Cambridge University Press, 2010,
   Theorem 1.9 and Corollary 1.11.
 -/
 
@@ -36,8 +40,8 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- **Brownian time inversion.** If `B` is standard real Brownian motion, then so is
-`t ↦ t * B (1 / t)`, with value zero at time zero. -/
+/-- *Brownian time inversion.* If {lean}`B` is standard real Brownian motion, then so is
+$`t \mapsto t \cdot B(1 / t)`, with value zero at time zero. -/
 theorem IsBrownianReal.inv (hB : IsBrownianReal B P) :
     IsBrownianReal (fun t ω ↦ t * B (1 / t) ω) P := by
   have hInv := hB.toIsPreBrownianReal.inv
@@ -60,7 +64,7 @@ theorem IsBrownianReal.inv (hB : IsBrownianReal B P) :
     · exact hω ⟨t, pos_of_ne_zero (α := ℝ≥0) ht⟩
   exact heq ▸ hWcont ω
 
-/-- **Brownian law of large numbers.** Almost every standard real Brownian path grows
+/-- *Brownian law of large numbers.* Almost every standard real Brownian path grows
 sublinearly as time tends to infinity. -/
 theorem IsBrownianReal.tendsto_div_atTop (hB : IsBrownianReal B P) :
     ∀ᵐ ω ∂P, Tendsto (fun t : ℝ≥0 ↦ B t ω / (t : ℝ)) atTop (𝓝 0) := by

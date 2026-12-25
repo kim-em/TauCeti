@@ -16,22 +16,26 @@ import TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge
 import TauCeti.Probability.DeFinetti.Subsequence
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coding representation of an exchangeable sequence
 
-De Finetti's theorem describes an exchangeable sequence by a *conditional law*: there is a random
-probability measure `ν` such that, given `ν`, the coordinates are i.i.d. `ν`. This file converts
-that description into a *functional* one. Writing `ϑ` for a sequence of independent uniform
-variables on the unit interval, independent of `ν`, there is a single jointly measurable
+De Finetti's theorem describes an exchangeable sequence by a _conditional law_: there is a random
+probability measure $`\nu` such that, given $`\nu`, the coordinates are i.i.d. $`\nu`. This file
+converts that description into a _functional_ one. Writing $`\vartheta` for a sequence of
+independent uniform variables on the unit interval, independent of $`\nu`, there is a single jointly
+measurable
 
-```text
-f : ProbabilityMeasure α → I → α
+```leanTerm
+fun {α : Type} [MeasurableSpace α] (f : MeasureTheory.ProbabilityMeasure α → unitInterval → α) => f
 ```
 
 with
 
-```text
+```
 (ν, X) =ᵈ (ν, (f ν ϑᵢ)ᵢ).
 ```
 
@@ -40,48 +44,54 @@ parameter — its directing measure — and an independent i.i.d. uniform noise 
 randomness of the sequence carried by the noise. This is the sequence case of the representations
 in the Aldous–Hoover family, and the shape in which those representations are stated.
 
-The function is `unitIntervalCoding α` of
-`TauCeti.Probability.Kernel.Randomization`, the same one for every process on `α`; only the law of
-the parameter changes. The converse holds for an arbitrary jointly measurable `f`, without a
-standard Borel hypothesis and for an arbitrary parameter space and arbitrary exchangeable noise
-(`exchangeableLaw_map_prod_coding`), so the two together characterize exchangeability
-(`exchangeableLaw_iff_exists_coding`).
+The function is $`\operatorname{unitIntervalCoding}(\alpha)` of
+{module}`TauCeti.Probability.Kernel.Randomization`, the same one for every process on $`\alpha`;
+only the law of the parameter changes. The converse holds for an arbitrary jointly measurable $`f`,
+without a standard Borel hypothesis and for an arbitrary parameter space and arbitrary exchangeable
+noise
+({name (full := TauCeti.Probability.exchangeableLaw_map_prod_coding)}`exchangeableLaw_map_prod_coding`),
+so the two together characterize exchangeability
+({forward (full := TauCeti.Probability.exchangeableLaw_iff_exists_coding)}`exchangeableLaw_iff_exists_coding`).
 
 ## Main results
 
-* `TauCeti.Probability.ConditionallyIIDWith.jointPathLaw_eq_map_unitIntervalCoding` — the joint law
-  of a directing measure and its process is the law of the coded pair.
-* `TauCeti.Probability.deFinetti_coding` — **the representation**: the joint law of an exchangeable
-  process and its directing measure is the law of the coded parameter-noise pair.
-* `TauCeti.Probability.ExchangeableLaw.exists_eq_map_unitIntervalCoding` and
-  `TauCeti.Probability.exchangeableLaw_iff_exists_coding` — the path-law forms, the second an
-  equivalence.
-* `TauCeti.Probability.ConditionallyIIDWith.map_comp_eq_map_unitIntervalCoding_of_ae_eq` and
-  `TauCeti.Probability.ConditionallyIIDWith.exists_map_comp_eq_map_unitIntervalCoding` — **coding
-  given observed coordinates**: once observed coordinates determine the directing measure, the
-  remaining coordinates are coded from them by fresh i.i.d. uniform noise.
-* `TauCeti.Probability.Exchangeable.exists_map_comp_eq_map_coding_of_prodMk` — the same coding for a
-  sequence exchangeable over a random element `Z`, with `Z` among the observed data.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.jointPathLaw_eq_map_unitIntervalCoding` — the
+  joint law of a directing measure and its process is the law of the coded pair.
+* {forward}`TauCeti.Probability.deFinetti_coding` — *the representation*: the joint law of an
+  exchangeable process and its directing measure is the law of the coded parameter-noise pair.
+* {forward}`TauCeti.Probability.ExchangeableLaw.exists_eq_map_unitIntervalCoding` and
+  {forward}`TauCeti.Probability.exchangeableLaw_iff_exists_coding` — the path-law forms, the second
+  an equivalence.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.map_comp_eq_map_unitIntervalCoding_of_ae_eq`
+  and {forward}`TauCeti.Probability.ConditionallyIIDWith.exists_map_comp_eq_map_unitIntervalCoding`
+  — *coding given observed coordinates*: once observed coordinates determine the directing measure,
+  the remaining coordinates are coded from them by fresh i.i.d. uniform noise.
+* {forward}`TauCeti.Probability.Exchangeable.exists_map_comp_eq_map_coding_of_prodMk` — the same
+  coding for a sequence exchangeable over a random element $`Z`, with $`Z` among the observed data.
 
 ## Implementation
 
-Everything reduces to one identity about `Measure.prod`: a parameter drawn from `π` together with
-independent i.i.d. noise, pushed through a map carrying the noise law to `P t`, has the canonical
-law `iidMixtureLaw` (`Measure.map_prod_infinitePi_eq_iidMixtureLaw`). At the coding map this is
-`map_volume_unitIntervalCoding`, and forgetting the parameter gives the barycenter. No new measure
-theory is needed: the analytic content is Mathlib's
-`ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval` and the probabilistic content is
-the already-proved de Finetti theorem.
+Everything reduces to one identity about {name (full := MeasureTheory.Measure.prod)}`Measure.prod`:
+a parameter drawn from $`\pi` together with independent i.i.d. noise, pushed through a map carrying
+the noise law to $`P(t)`, has the canonical law
+{name (full := TauCeti.Probability.iidMixtureLaw)}`iidMixtureLaw`
+({name (full := MeasureTheory.Measure.map_prod_infinitePi_eq_iidMixtureLaw)}`Measure.map_prod_infinitePi_eq_iidMixtureLaw`).
+At the coding map this is
+{name (full := TauCeti.Probability.map_volume_unitIntervalCoding)}`map_volume_unitIntervalCoding`,
+and forgetting the parameter gives the barycenter. No new measure theory is needed: the analytic
+content is Mathlib's {name}`ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval` and the
+probabilistic content is the already-proved de Finetti theorem.
 
 The uniform-noise realization of arbitrary mixture laws is developed independently of
-exchangeability in `TauCeti.Probability.Process.IIDMixture.Coding`. No material is adapted from
-`cameronfreer/exchangeability`, which stops at the conditional-law form of de Finetti.
+exchangeability in {module}`TauCeti.Probability.Process.IIDMixture.Coding`. No material is adapted
+from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which stops at
+the conditional-law form of de Finetti.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, Proposition 1.4.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22.
 -/
 
 public section
@@ -100,7 +110,7 @@ section Coding
 
 variable [StandardBorelSpace α] [Nonempty α]
 
-/-- **The coding representation of a conditionally i.i.d. process.** The joint law of a directing
+/-- *The coding representation of a conditionally i.i.d. process.* The joint law of a directing
 measure and the whole path is the joint law of a parameter drawn from the mixing law and the path
 obtained by coding independent uniform noise by that parameter.
 
@@ -114,10 +124,10 @@ theorem ConditionallyIIDWith.jointPathLaw_eq_map_unitIntervalCoding {μ : Measur
         (fun p => (p.1, fun i => unitIntervalCoding α p.1 (p.2 i))) := by
   rw [h.jointPathLaw_eq_iidMixtureLaw, Measure.map_prod_unitIntervalCoding_eq_iidMixtureLaw]
 
-/-- **The coding representation of an exchangeable process.** An exchangeable sequence in a nonempty
-standard Borel space has a directing measure `ν` — it is conditionally i.i.d. `ν` — such that the
-joint law of `(ν, X)` equals the law of the pair obtained by applying one fixed measurable map
-coordinatewise to `ν` and independent i.i.d. uniform noise.
+/-- *The coding representation of an exchangeable process.* An exchangeable sequence in a nonempty
+standard Borel space has a directing measure $`\nu` — it is conditionally i.i.d. $`\nu` — such that
+the joint law of $`(\nu, X)` equals the law of the pair obtained by applying one fixed measurable
+map coordinatewise to $`\nu` and independent i.i.d. uniform noise.
 
 This is the functional form of de Finetti's theorem: all the randomness of the sequence beyond its
 directing measure is the uniform noise. -/
@@ -130,9 +140,9 @@ theorem deFinetti_coding {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω 
   obtain ⟨ν, hν⟩ := conditionallyIID_iff.mp (deFinetti hX_meas hX)
   exact ⟨ν, hν, hν.jointPathLaw_eq_map_unitIntervalCoding⟩
 
-/-- **The coding representation of an exchangeable path law.** An exchangeable probability measure
-on `ℕ → α` is the law of a coded i.i.d. uniform sequence, for a mixing law on
-`ProbabilityMeasure α`. -/
+/-- *The coding representation of an exchangeable path law.* An exchangeable probability measure
+on $`\mathbb{N} \to \alpha` is the law of a coded i.i.d. uniform sequence, for a mixing law on
+{lean}`ProbabilityMeasure α`. -/
 theorem ExchangeableLaw.exists_eq_map_unitIntervalCoding {ρ : Measure (ℕ → α)}
     [IsProbabilityMeasure ρ]
     (hρ : ExchangeableLaw ρ) :
@@ -144,13 +154,13 @@ theorem ExchangeableLaw.exists_eq_map_unitIntervalCoding {ρ : Measure (ℕ → 
   exact ⟨π, by rw [Measure.map_prod_unitIntervalCoding_eq_deFinettiBarycenter, ← hπ]⟩
 
 omit [Nonempty α] in
-/-- **Exchangeability is exactly codability.** A probability law on `ℕ → α`, with `α`
-standard Borel, is exchangeable iff it is the law of a jointly measurable function of a random
-parameter and an independent i.i.d. uniform sequence, applied coordinatewise.
+/-- *Exchangeability is exactly codability.* A probability law on $`\mathbb{N} \to \alpha`, with
+{lean}`α` standard Borel, is exchangeable iff it is the law of a jointly measurable function of a
+random parameter and an independent i.i.d. uniform sequence, applied coordinatewise.
 
-The forward direction produces the canonical coding map `unitIntervalCoding α` and takes the
-parameter to be the directing measure itself; the converse holds for an arbitrary jointly
-measurable `f`. -/
+The forward direction produces the canonical coding map $`\operatorname{unitIntervalCoding}(\alpha)`
+and takes the parameter to be the directing measure itself; the converse holds for an arbitrary
+jointly measurable $`f`. -/
 theorem exchangeableLaw_iff_exists_coding {ρ : Measure (ℕ → α)} [IsProbabilityMeasure ρ] :
     ExchangeableLaw ρ ↔
       ∃ (π : ProbabilityMeasure (ProbabilityMeasure α)) (f : ProbabilityMeasure α → I → α),
@@ -169,8 +179,8 @@ theorem exchangeableLaw_iff_exists_coding {ρ : Measure (ℕ → α)} [IsProbabi
     rw [hρ]
     exact exchangeableLaw_map_prod_coding _ hnoise hf
 
-/-- The path-law form of `deFinetti_coding`: the law of an exchangeable process is the law of a
-coded i.i.d. uniform sequence. -/
+/-- The path-law form of {name}`deFinetti_coding`: the law of an exchangeable process is the law of
+a coded i.i.d. uniform sequence. -/
 theorem exists_pathLaw_eq_map_unitIntervalCoding {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : ℕ → Ω → α} (hX_meas : ∀ n, AEMeasurable (X n) μ) (hX : Exchangeable μ X) :
     ∃ π : ProbabilityMeasure (ProbabilityMeasure α),
@@ -182,10 +192,10 @@ theorem exists_pathLaw_eq_map_unitIntervalCoding {μ : Measure Ω} [IsProbabilit
     infer_instance
   exact ((exchangeable_iff_exchangeableLaw_pathLaw hX_meas).mp hX).exists_eq_map_unitIntervalCoding
 
-/-- **Coding a selection of the path.** If a measurable function `Φ` of the directing measure and
-a measurable selection `F` of the path agrees, after coding noise by the parameter, with a
-measurable function `K` of the parameter and a selection `s` of the noise, then the law of `Φ` is
-the image under `K` of the parameter law and the selected noise. -/
+/-- *Coding a selection of the path.* If a measurable function {lean}`Φ` of the directing measure
+and a measurable selection {lean}`F` of the path agrees, after coding noise by the parameter, with a
+measurable function {lean}`K` of the parameter and a selection {lean}`s` of the noise, then the law
+of {lean}`Φ` is the image under {lean}`K` of the parameter law and the selected noise. -/
 private lemma ConditionallyIIDWith.map_directing_selection_eq {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {S T W : Type*} [MeasurableSpace S] [MeasurableSpace T]
@@ -212,7 +222,7 @@ private lemma ConditionallyIIDWith.map_directing_selection_eq {μ : Measure Ω}
         exact hcomp p.1 p.2
     _ = _ := by rw [← Measure.map_prod_map _ _ measurable_id hs, Measure.map_id]
 
-/-- The coded law of the directing measure together with the coordinates along `e`. -/
+/-- The coded law of the directing measure together with the coordinates along {lean}`e`. -/
 private lemma ConditionallyIIDWith.map_directing_comp_eq_map_coding {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {ι : Type*} (e : ι → ℕ) :
@@ -224,8 +234,8 @@ private lemma ConditionallyIIDWith.map_directing_comp_eq_map_coding {μ : Measur
     (MeasureTheory.measurable_comp_apply e)
     measurable_id measurable_coding_single fun _ _ => rfl
 
-/-- The coded law of the directing measure with the coordinates along `e`, together with the
-coordinates along an injective `g` whose range avoids that of `e`. -/
+/-- The coded law of the directing measure with the coordinates along {lean}`e`, together with the
+coordinates along an injective {lean}`g` whose range avoids that of {lean}`e`. -/
 private lemma ConditionallyIIDWith.map_directing_comp_pair_eq_map_coding {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {ι κ : Type*} {e : ι → ℕ} {g : κ → ℕ}
@@ -244,10 +254,10 @@ private lemma ConditionallyIIDWith.map_directing_comp_pair_eq_map_coding {μ : M
     ((measurable_fst.prodMk (measurable_fst.comp measurable_snd)).prodMk
       (measurable_snd.comp measurable_snd)) measurable_coding_pair fun _ _ => rfl
 
-/-- **Coding the unobserved coordinates, keeping the directing measure.** For a conditionally
-i.i.d. process, the coordinates along an injective `g` are, jointly with the directing measure and
-the coordinates along any `e` whose range avoids that of `g`, obtained by coding fresh i.i.d.
-uniform variables by the directing measure. The selection `e` need not be injective. -/
+/-- *Coding the unobserved coordinates, keeping the directing measure.* For a conditionally i.i.d.
+process, the coordinates along an injective {lean}`g` are, jointly with the directing measure and
+the coordinates along any {lean}`e` whose range avoids that of {lean}`g`, obtained by coding fresh
+i.i.d. uniform variables by the directing measure. The selection {lean}`e` need not be injective. -/
 theorem ConditionallyIIDWith.map_directing_comp_eq_map_unitIntervalCoding {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {ι κ : Type*} {e : ι → ℕ} {g : κ → ℕ}
@@ -280,11 +290,11 @@ theorem ConditionallyIIDWith.map_directing_comp_eq_map_unitIntervalCoding {μ : 
     _ = _ := by
         rw [← Measure.map_prod_map _ _ measurable_coding_single measurable_id, Measure.map_id]
 
-/-- **Coding the unobserved coordinates from an observed statistic.** Let `Y = φ (X ∘ e)` be a
-measurable statistic of the coordinates along `e` which determines the directing measure almost
-surely, `ν = G Y`. Then the coordinates along an injective `g` whose range avoids that of `e` are
-jointly distributed with `Y` as the coding of fresh i.i.d. uniform variables by `G Y`: given `Y`,
-they are i.i.d. with law `G Y`. -/
+/-- *Coding the unobserved coordinates from an observed statistic.* Let $`Y = \varphi (X \circ e)`
+be a measurable statistic of the coordinates along {lean}`e` which determines the directing measure
+almost surely, $`\nu = G Y`. Then the coordinates along an injective {lean}`g` whose range avoids
+that of {lean}`e` are jointly distributed with $`Y` as the coding of fresh i.i.d. uniform variables
+by $`G(Y)`: given $`Y`, they are i.i.d. with law $`G(Y)`. -/
 theorem ConditionallyIIDWith.map_comp_eq_map_unitIntervalCoding_of_ae_eq {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {ι κ γ : Type*} [MeasurableSpace γ] {e : ι → ℕ}
@@ -350,10 +360,10 @@ theorem ConditionallyIIDWith.map_comp_eq_map_unitIntervalCoding_of_ae_eq {μ : M
         filter_upwards [hYY'] with ω hω
         rw [← hω]
 
-/-- **Coding the unobserved coordinates from infinitely many observed ones.** The coordinates along
-an injective `e` determine the directing measure through a measurable map `G`, and the coordinates
-along an injective `g` whose range avoids that of `e` are coded from the observed ones by `G` and
-fresh i.i.d. uniform variables. -/
+/-- *Coding the unobserved coordinates from infinitely many observed ones.* The coordinates along an
+injective {lean}`e` determine the directing measure through a measurable map $`G`, and the
+coordinates along an injective {lean}`g` whose range avoids that of {lean}`e` are coded from the
+observed ones by $`G` and fresh i.i.d. uniform variables. -/
 theorem ConditionallyIIDWith.exists_map_comp_eq_map_unitIntervalCoding {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : ConditionallyIIDWith μ X ν) {κ : Type*} {e : ℕ → ℕ} {g : κ → ℕ}
@@ -368,14 +378,16 @@ theorem ConditionallyIIDWith.exists_map_comp_eq_map_unitIntervalCoding {μ : Mea
   obtain ⟨G, hG, hνG⟩ := h.exists_measurable_directing_eq_comp he
   exact ⟨G, hG, hνG, h.map_comp_eq_map_unitIntervalCoding_of_ae_eq hg heg measurable_id hG hνG⟩
 
-/-- **Coding a sequence exchangeable over a random element.** Let `Z` be a random element and `Y` a
-sequence such that the pairs `(Z, Y n)` form an exchangeable sequence; equivalently, the law of `Y`
-is invariant under finite permutations jointly with `Z`. Then, along injective `e` and `g` with
-disjoint ranges, the coordinates along `g` are coded from `Z` and the coordinates along `e` by one
-measurable map applied to fresh i.i.d. uniform variables.
+/-- *Coding a sequence exchangeable over a random element.* Let {lean}`Z` be a random element and
+{lean}`Y` a sequence such that the pairs $`(Z, Y(n))` form an exchangeable sequence; equivalently,
+the law of {lean}`Y` is invariant under finite permutations jointly with {lean}`Z`. Then, along
+injective {lean}`e` and {lean}`g` with disjoint ranges, the coordinates along {lean}`g` are coded
+from {lean}`Z` and the coordinates along {lean}`e` by one measurable map applied to fresh i.i.d.
+uniform variables.
 
-Conditioning on `Z` as well as on `Y ∘ e` is what the exchangeability over `Z` buys: the coded
-coordinates are conditionally i.i.d. given `(Z, Y ∘ e)`, not merely given `Y ∘ e`. -/
+Conditioning on {lean}`Z` as well as on $`Y \circ e` is what the exchangeability over {lean}`Z`
+buys: the coded coordinates are conditionally i.i.d. given $`(Z, Y \circ e)`, not merely given
+$`Y \circ e`. -/
 theorem Exchangeable.exists_map_comp_eq_map_coding_of_prodMk {γ β : Type*} [MeasurableSpace γ]
     [StandardBorelSpace γ] [MeasurableSpace β] [StandardBorelSpace β]
     {μ : Measure Ω} [IsFiniteMeasure μ] {Z : Ω → γ} {Y : ℕ → Ω → β}

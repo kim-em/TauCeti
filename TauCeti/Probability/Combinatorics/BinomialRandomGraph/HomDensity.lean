@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.AlmostSure.Marginals
 
+set_option doc.verso true
+
 /-!
 # Almost-sure homomorphism densities in binomial random graphs
 
-For any sequence of random graphs with marginal laws `G(n, p)`, the homomorphism density of a
-fixed finite pattern `F` converges almost surely to `p ^ e(F)`. No independence across sample
+For any sequence of random graphs with marginal laws $`G(n, p)`, the homomorphism density of a
+fixed finite pattern $`F` converges almost surely to $`p^e(F)`. No independence across sample
 sizes is required. This supplies, in particular, simultaneous convergence of the edge and
 4-cycle densities for proving almost-sure quasirandomness.
 
 The general marginal-law convergence theorem
-`SimpleGraph.ae_tendsto_homDensityFin_of_hasLaw_sampleGraph` specializes to a constant graphon
-using `sampleGraph_const` and `homDensity_const`.
+{name}`SimpleGraph.ae_tendsto_homDensityFin_of_hasLaw_sampleGraph` specializes to a constant graphon
+using {name (full := TauCeti.DenseGraphLimits.sampleGraph_const)}`sampleGraph_const` and
+{name (full := TauCeti.DenseGraphLimits.homDensity_const)}`homDensity_const`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace SimpleGraph
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : I}
 
-/-- For any coupling of binomial random graphs `G(n, p)`, the homomorphism density of a fixed
-finite pattern `F` converges almost surely to `p ^ e(F)`. Independence across sizes is not
+/-- For any coupling of binomial random graphs $`G(n, p)`, the homomorphism density of a fixed
+finite pattern {lean}`F` converges almost surely to $`p^e(F)`. Independence across sizes is not
 assumed. -/
 theorem ae_tendsto_homDensityFin_of_hasLaw_binomialRandom
     {Gs : (n : ℕ) → Ω → SimpleGraph (Fin n)}

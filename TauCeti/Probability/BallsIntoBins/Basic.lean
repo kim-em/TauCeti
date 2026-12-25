@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Finset.Lattice.Fold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Load vectors of balls in bins
 
-A load vector `L : Fin n → ℕ` records the number of balls in each of `n` bins.
+A load vector $`L` of type {forward_lean}`Fin n → ℕ` records the number of balls in each of $`n`
+bins.
 
 ## Main definitions
 
-* `TauCeti.Probability.maxLoad L`: the largest load of `L` (`0` for `n = 0`), with its
-  characterisations `TauCeti.Probability.maxLoad_le_iff` and `TauCeti.Probability.lt_maxLoad_iff`.
+* {forward_lean}`TauCeti.Probability.maxLoad L`: the largest load of $`L` ($`0` for $`n = 0`), with
+  its characterisations {forward}`TauCeti.Probability.maxLoad_le_iff` and
+  {forward}`TauCeti.Probability.lt_maxLoad_iff`.
 -/
 
 public section
@@ -27,7 +32,7 @@ namespace TauCeti.Probability
 
 variable {n : ℕ}
 
-/-- The largest load of a load vector `L : Fin n → ℕ`, and `0` when there are no bins. -/
+/-- The largest load of a load vector {lean}`L : Fin n → ℕ`, and $`0` when there are no bins. -/
 def maxLoad (L : Fin n → ℕ) : ℕ :=
   univ.sup L
 
@@ -38,11 +43,11 @@ theorem maxLoad_def (L : Fin n → ℕ) : maxLoad L = univ.sup L := (rfl)
 theorem le_maxLoad (L : Fin n → ℕ) (i : Fin n) : L i ≤ maxLoad L :=
   le_sup (mem_univ i)
 
-/-- The largest load is at most `k` exactly when every load is at most `k`. -/
+/-- The largest load is at most {lean}`k` exactly when every load is at most {lean}`k`. -/
 @[simp] theorem maxLoad_le_iff {L : Fin n → ℕ} {k : ℕ} : maxLoad L ≤ k ↔ ∀ i, L i ≤ k := by
   simp [maxLoad]
 
-/-- The largest load exceeds `k` exactly when some load exceeds `k`. -/
+/-- The largest load exceeds {lean}`k` exactly when some load exceeds {lean}`k`. -/
 @[simp] theorem lt_maxLoad_iff {L : Fin n → ℕ} {k : ℕ} : k < maxLoad L ↔ ∃ i, k < L i := by
   simp [maxLoad]
 
@@ -51,7 +56,7 @@ theorem le_maxLoad (L : Fin n → ℕ) (i : Fin n) : L i ≤ maxLoad L :=
     k ≤ maxLoad L ↔ ∃ i, k ≤ L i := by
   cases k <;> simp [Nat.succ_le_iff]
 
-/-- With no balls, the largest load is `0`. -/
+/-- With no balls, the largest load is $`0`. -/
 @[simp] theorem maxLoad_zero : maxLoad (0 : Fin n → ℕ) = 0 :=
   Nat.le_zero.1 (maxLoad_le_iff.2 fun _ ↦ le_rfl)
 

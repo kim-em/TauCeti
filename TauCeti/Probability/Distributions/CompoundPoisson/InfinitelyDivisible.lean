@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
 public import TauCeti.Probability.InfinitelyDivisible.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compound Poisson laws are infinitely divisible
 
-Compound Poisson laws with a common jump measure convolve by adding their rates, so the `n`-th
-convolution power of `compoundPoissonMeasure r μ` is `compoundPoissonMeasure (n • r) μ`. For a
-jump law `μ` that is a probability measure, the compound Poisson law of rate `r / n` is therefore
-an `n`-th root of the one of rate `r`, and every compound Poisson law is infinitely divisible.
+Compound Poisson laws with a common jump measure convolve by adding their rates, so the $`n`-th
+convolution power of $`\operatorname{compoundPoissonMeasure}(r, \mu)` is
+$`\operatorname{compoundPoissonMeasure}(n \cdot r, \mu)`. For a jump law $`\mu` that is a
+probability measure, the compound Poisson law of rate $`r / n` is therefore an $`n`-th root of the
+one of rate $`r`, and every compound Poisson law is infinitely divisible.
 
 For the characteristic function in terms of a finite jump intensity, see
-`TauCeti.Probability.charFun_compoundPoissonMeasure_cond` in
-`TauCeti.Probability.Distributions.CompoundPoisson.Intensity`.
+{name (scope := "TauCeti.Probability.Distributions.CompoundPoisson.Intensity")}`TauCeti.Probability.charFun_compoundPoissonMeasure_cond`
+in {module -checked}`TauCeti.Probability.Distributions.CompoundPoisson.Intensity`.
 
 ## Main results
 
-* `TauCeti.Probability.isInfinitelyDivisible_compoundPoissonMeasure`: a compound Poisson law
-  whose jump law is a probability measure is infinitely divisible.
+* {forward}`TauCeti.Probability.isInfinitelyDivisible_compoundPoissonMeasure`: a compound Poisson
+  law whose jump law is a probability measure is infinitely divisible.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Definition 16.3, p. 369, and Theorem 16.5, p. 370.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Probability Theory and Stochastic
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Probability Theory and Stochastic
   Modelling 99, Springer, 2021, Corollary 7.4, p. 150.
 
 -/
@@ -43,7 +47,7 @@ open scoped NNReal
 namespace TauCeti.Probability
 
 /-- A compound Poisson law whose jump law is a probability measure is infinitely divisible: the
-compound Poisson law with rate `r / n` and the same jump law is an `n`-th root. -/
+compound Poisson law with rate $`r / n` and the same jump law is an $`n`-th root. -/
 theorem isInfinitelyDivisible_compoundPoissonMeasure {α : Type*} [MeasurableSpace α]
     [AddCommMonoid α] [MeasurableAdd₂ α] (r : ℝ≥0) (μ : Measure α) [IsProbabilityMeasure μ] :
     IsInfinitelyDivisible (compoundPoissonMeasure r μ) := by

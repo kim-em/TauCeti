@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Probability.Distributions.Chi.Basic
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of chi laws
 
 Real powers of a positive-degree chi variable have finite expectation exactly above minus its
-degrees of freedom. In particular, all natural moments exist. This file computes these moments,
-the mean and variance, establishes the two-sided mean bounds
-`s * k / √(k + 1) ≤ ∫ x, x ∂chiMeasure k s ≤ s * √k`, the strict bounds
-`s * √(k - 1) < ∫ x, x ∂chiMeasure k s < s * √k` at positive degrees and positive scale,
-the lower bound `s * √k - s ≤ ∫ x, x ∂chiMeasure k s` in every degree at nonnegative
-scale, and proves finiteness of every exponential moment, without asserting a closed form for the
-moment-generating function.
-Degree zero is handled by its Dirac law.
+degrees of freedom. In particular, all natural moments exist. This file computes these moments, the
+mean and variance, establishes the two-sided mean bounds
+{forward_lean (ns := TauCeti.Probability)}`s * k / √(k + 1) ≤ ∫ x, x ∂chiMeasure k s ∧ ∫ x, x ∂chiMeasure k s ≤ s * √k`,
+the strict bounds
+{forward_lean (ns := TauCeti.Probability)}`s * √(k - 1) < ∫ x, x ∂chiMeasure k s ∧ ∫ x, x ∂chiMeasure k s < s * √k`
+at positive degrees and positive scale, the lower bound
+{forward_lean (ns := TauCeti.Probability)}`s * √k - s ≤ ∫ x, x ∂chiMeasure k s` in every degree at
+nonnegative scale, and proves finiteness of every exponential moment, without asserting a closed
+form for the moment-generating function. Degree zero is handled by its Dirac law.
 
 The real-power formulas follow from Gamma moments through the defining square-root pushforward.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
 -/
 
@@ -161,7 +165,7 @@ theorem integral_id_chiMeasure_nonneg (k s : ℝ) :
     · exact (integral_id_chiMeasure_pos hk hs).le
   · simp [chiMeasure_of_scale_nonpos (le_of_not_gt hs)]
 
-/-- At positive degrees and positive scale, the chi mean is strictly below `s * √k`. -/
+/-- At positive degrees and positive scale, the chi mean is strictly below $`s \cdot \sqrt{k}`. -/
 theorem integral_id_chiMeasure_lt (hk : 0 < k) (hs : 0 < s) :
     ∫ x, x ∂chiMeasure k s < s * √k := by
   let _ := isProbabilityMeasure_chiMeasure hk.le hs
@@ -172,8 +176,9 @@ theorem integral_id_chiMeasure_lt (hk : 0 < k) (hs : 0 < s) :
   rw [mul_pow, sq_sqrt hk.le]
   linarith
 
-/-- The chi mean is bounded above by `s * √k` for every nonnegative scale `s` and degree `k`. At
-positive degrees and scale the inequality is strict (`integral_id_chiMeasure_lt`). -/
+/-- The chi mean is bounded above by $`s \cdot \sqrt{k}` for every nonnegative scale {lean}`s` and
+degree {lean}`k`. At positive degrees and scale the inequality is strict
+({name}`integral_id_chiMeasure_lt`). -/
 theorem integral_id_chiMeasure_le {k s : ℝ} (hs : 0 ≤ s) :
     ∫ x, x ∂chiMeasure k s ≤ s * √k := by
   rcases hs.eq_or_lt' with rfl | hs
@@ -184,7 +189,8 @@ theorem integral_id_chiMeasure_le {k s : ℝ} (hs : 0 ≤ s) :
   · simp [chiMeasure_zero hs]
   · exact (integral_id_chiMeasure_lt hk hs).le
 
-/-- The chi mean is bounded below by `s * k / √(k + 1)` for nonnegative degrees and scale. -/
+/-- The chi mean is bounded below by $`s \cdot k / \sqrt{k + 1}` for nonnegative degrees and scale.
+-/
 theorem mul_div_sqrt_add_one_le_integral_id_chiMeasure (hk : 0 ≤ k) (hs : 0 ≤ s) :
     s * k / √(k + 1) ≤ ∫ x, x ∂chiMeasure k s := by
   rcases hs.eq_or_lt' with rfl | hs
@@ -234,7 +240,8 @@ theorem mul_div_sqrt_add_one_le_integral_id_chiMeasure (hk : 0 ≤ k) (hs : 0 �
   rw [div_le_iff₀ (by positivity)]
   linarith
 
-/-- At positive degrees and positive scale, the chi mean is strictly above `s * √(k - 1)`. -/
+/-- At positive degrees and positive scale, the chi mean is strictly above $`s \cdot \sqrt{k - 1}`.
+-/
 theorem mul_sqrt_sub_one_lt_integral_id_chiMeasure (hk : 0 < k) (hs : 0 < s) :
     s * √(k - 1) < ∫ x, x ∂chiMeasure k s := by
   rcases lt_or_ge k 1 with hk1 | hk1
@@ -247,9 +254,9 @@ theorem mul_sqrt_sub_one_lt_integral_id_chiMeasure (hk : 0 < k) (hs : 0 < s) :
   calc √((k - 1) * (k + 1)) < √(k ^ 2) := sqrt_lt_sqrt (by nlinarith) (by nlinarith)
     _ = k := sqrt_sq hk.le
 
-/-- For every degree `k` and nonnegative scale `s`, the chi mean is at least `s * √k - s`.
-Compare `mul_sqrt_sub_one_lt_integral_id_chiMeasure`, the strict bound by `s * √(k - 1)` at
-positive degrees and positive scale. -/
+/-- For every degree {lean}`k` and nonnegative scale {lean}`s`, the chi mean is at least
+$`s \cdot \sqrt{k} - s`. Compare {name}`mul_sqrt_sub_one_lt_integral_id_chiMeasure`, the strict
+bound by $`s \cdot \sqrt{k - 1}` at positive degrees and positive scale. -/
 theorem mul_sqrt_sub_le_integral_id_chiMeasure (hs : 0 ≤ s) :
     s * √k - s ≤ ∫ x, x ∂chiMeasure k s := by
   rw [← mul_sub_one]
@@ -264,7 +271,8 @@ theorem mul_sqrt_sub_le_integral_id_chiMeasure (hs : 0 ≤ s) :
   gcongr
   simpa [sub_le_iff_le_add] using sqrt_add_le_add_sqrt (k - 1) 1
 
-/-- For degrees `k ≥ 1` and nonnegative scale `s`, the chi mean is at least `s * √(k / 2)`. -/
+/-- For degrees $`k \ge 1` and nonnegative scale {lean}`s`, the chi mean is at least
+$`s \cdot \sqrt{k / 2}`. -/
 theorem mul_sqrt_div_two_le_integral_id_chiMeasure (hk : 1 ≤ k) (hs : 0 ≤ s) :
     s * √(k / 2) ≤ ∫ x, x ∂chiMeasure k s := by
   refine le_trans ?_ (mul_div_sqrt_add_one_le_integral_id_chiMeasure (by positivity) hs)

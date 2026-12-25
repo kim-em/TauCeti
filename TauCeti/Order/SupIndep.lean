@@ -10,6 +10,9 @@ public import Mathlib.Order.CompleteSublattice
 public import Mathlib.Order.SupIndep
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supremum-independent families
@@ -20,32 +23,33 @@ individual members.
 
 ## Main declarations
 
-* `Finset.SupIndep.isCompl_sup_erase`: a member of an independent finite family spanning a
+* {forward}`Finset.SupIndep.isCompl_sup_erase`: a member of an independent finite family spanning a
   bounded lattice is complemented by the supremum of the other members.
-* `Finset.SupIndep.exists_le_isCompl_sup`: the property that every disjoint element extends to a
-  complement passes to finite independent suprema in a modular lattice.
-* `iSupIndep.isCompl_biSup_ne`: a member of an independent family spanning a complete lattice is
-  complemented by the supremum of the other members.
-* `iSupIndep.biSup_inf_biSup` computes the meet of two suprema of an independent family
+* {forward}`Finset.SupIndep.exists_le_isCompl_sup`: the property that every disjoint element extends
+  to a complement passes to finite independent suprema in a modular lattice.
+* {forward}`iSupIndep.isCompl_biSup_ne`: a member of an independent family spanning a complete
+  lattice is complemented by the supremum of the other members.
+* {forward}`iSupIndep.biSup_inf_biSup` computes the meet of two suprema of an independent family
   from the intersection of their index sets.
-* `iSupIndep.isCompl_biSup_biSup_compl`: in a compactly generated modular lattice, the suprema of
-  an independent spanning family over a set of indices and over its complement are complementary.
-* `iSupIndep.of_succAbove`: an independent finite family stays independent when a term
+* {forward}`iSupIndep.isCompl_biSup_biSup_compl`: in a compactly generated modular lattice, the
+  suprema of an independent spanning family over a set of indices and over its complement are
+  complementary.
+* {forward}`iSupIndep.of_succAbove`: an independent finite family stays independent when a term
   disjoint from its supremum is inserted at any position in a modular lattice.
-* `iSupIndep.sum_elim`: in a modular lattice, two independent families with disjoint suprema
-  combine into an independent family indexed by the sum type.
-* `sSupIndep.insert`: an element disjoint from the supremum can be added to an independent
+* {forward}`iSupIndep.sum_elim`: in a modular lattice, two independent families with disjoint
+  suprema combine into an independent family indexed by the sum type.
+* {forward}`sSupIndep.insert`: an element disjoint from the supremum can be added to an independent
   set in a modular lattice.
-* `iSupIndep.sigma`: in a modular lattice, independent finite families whose suprema form an
-  independent finite family combine into an independent family indexed by the sigma type.
-* `CompleteSublattice.iSupIndep_coe_iff`: a family in a complete sublattice is independent exactly
-  when it is independent in the ambient lattice.
+* {forward}`iSupIndep.sigma`: in a modular lattice, independent finite families whose suprema form
+  an independent finite family combine into an independent family indexed by the sigma type.
+* {forward}`CompleteSublattice.iSupIndep_coe_iff`: a family in a complete sublattice is independent
+  exactly when it is independent in the ambient lattice.
 -/
 
 public section
 
-/-- In a bounded lattice, a member of an independent finite family whose supremum is `⊤` is
-complemented by the supremum of the remaining members. -/
+/-- In a bounded lattice, a member of an independent finite family whose supremum is {lean}`(⊤ : L)`
+is complemented by the supremum of the remaining members. -/
 theorem Finset.SupIndep.isCompl_sup_erase {ι L : Type*} [Lattice L] [BoundedOrder L]
     [DecidableEq ι] {s : Finset ι} {f : ι → L} (hind : s.SupIndep f) (htop : s.sup f = ⊤)
     {i : ι} (hi : i ∈ s) : IsCompl (f i) ((s.erase i).sup f) where
@@ -80,7 +84,7 @@ theorem Finset.SupIndep.exists_le_isCompl_sup {ι L : Type*} [Lattice L] [Bounde
     exact (hd.disjoint.mono_right inf_le_left).isCompl_sup_left_of_isCompl_sup_right
       (by rw [he]; exact hc)
 
-/-- In a complete lattice, a member of an independent family whose supremum is `⊤` is
+/-- In a complete lattice, a member of an independent family whose supremum is {lean}`(⊤ : L)` is
 complemented by the supremum of the remaining members. -/
 theorem iSupIndep.isCompl_biSup_ne {ι L : Type*} [CompleteLattice L] {f : ι → L}
     (hind : iSupIndep f) (htop : ⨆ i, f i = ⊤) (i : ι) :
@@ -101,7 +105,7 @@ theorem iSupIndep.biSup_inf_biSup {ι L : Type*} [CompleteLattice L] [IsModularL
   rw [he, sup_inf_assoc_of_le _ hle, (hf.disjoint_biSup_biSup hd).eq_bot, sup_bot_eq]
 
 /-- In a compactly generated modular lattice, the suprema of an independent family whose supremum
-is `⊤` over a set of indices and over its complement are complementary. -/
+is {lean}`(⊤ : L)` over a set of indices and over its complement are complementary. -/
 theorem iSupIndep.isCompl_biSup_biSup_compl {ι L : Type*} [CompleteLattice L]
     [IsModularLattice L] [IsCompactlyGenerated L] {f : ι → L} (hind : iSupIndep f)
     (htop : ⨆ i, f i = ⊤) (s : Set ι) : IsCompl (⨆ i ∈ s, f i) (⨆ i ∈ sᶜ, f i) where
@@ -110,7 +114,7 @@ theorem iSupIndep.isCompl_biSup_biSup_compl {ι L : Type*} [CompleteLattice L]
     rw [← iSup_union, Set.union_compl_self, iSup_univ, htop]
 
 /-- A finite family in a complete modular lattice is independent if deleting the term at
-`j` leaves an independent family whose supremum is disjoint from that term. -/
+{lean}`j` leaves an independent family whose supremum is disjoint from that term. -/
 theorem iSupIndep.of_succAbove {L : Type*} [CompleteLattice L] [IsModularLattice L]
     {n : ℕ} {f : Fin (n + 1) → L} {j : Fin (n + 1)} (h : iSupIndep (f ∘ j.succAbove))
     (hd : Disjoint (f j) (iSup (f ∘ j.succAbove))) : iSupIndep f := by
@@ -142,9 +146,9 @@ theorem sSupIndep.insert {L : Type*} [CompleteLattice L] [IsModularLattice L] {s
   simpa only [Set.Sum.elim_range, Set.range_const, Subtype.range_coe, Set.singleton_union] using
     hi.sSupIndep_range
 
-/-- In a complete modular lattice, finitely many independent finite families `f i` whose suprema
-`⨆ j, f ⟨i, j⟩` form an independent family combine into an independent family indexed by the
-sigma type. -/
+/-- In a complete modular lattice, finitely many independent finite families {lean}`f i` whose
+suprema {lean}`fun i ↦ ⨆ j, f ⟨i, j⟩` form an independent family combine into an independent family
+indexed by the sigma type. -/
 theorem iSupIndep.sigma {ι L : Type*} {κ : ι → Type*} [CompleteLattice L] [IsModularLattice L]
     [Finite ι] [∀ i, Finite (κ i)] {f : Sigma κ → L} (h : iSupIndep fun i ↦ ⨆ j, f ⟨i, j⟩)
     (hf : ∀ i, iSupIndep fun j ↦ f ⟨i, j⟩) : iSupIndep f := by

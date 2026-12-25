@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Order.Sum.Order
 public import Mathlib.Order.SuccPred.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successors and predecessors in lexicographic sums
 
-In the lexicographic sum `α ⊕ₗ β`, every element of `α` lies below every element of `β`. When `α`
-has no maximal element, the successor of an element of either summand is its successor inside that
-summand, so `α ⊕ₗ β` is a successor order. Dually, when `β` has no minimal element, `α ⊕ₗ β` is a
-predecessor order with predecessors computed inside the summands. For example `ℤ ⊕ₗ ℤ`, two copies
-of the integers one after the other, is a successor and predecessor order without endpoints that is
-not isomorphic to `ℤ`.
+In the lexicographic sum {forward_lean}`α ⊕ₗ β`, every element of $`\alpha` lies below every element
+of $`\beta`. When $`\alpha` has no maximal element, the successor of an element of either summand is
+its successor inside that summand, so {forward_lean}`α ⊕ₗ β` is a successor order. Dually, when
+$`\beta` has no minimal element, {forward_lean}`α ⊕ₗ β` is a predecessor order with predecessors
+computed inside the summands. For example {lean}`ℤ ⊕ₗ ℤ`, two copies of the integers one after the
+other, is a successor and predecessor order without endpoints that is not isomorphic to
+$`\mathbb{Z}`.
 -/
 
 public section
@@ -31,7 +35,8 @@ section Succ
 
 variable [SuccOrder α] [SuccOrder β] [NoMaxOrder α]
 
-/-- When `α` has no maximal element, successors in `α ⊕ₗ β` are computed inside the summands. -/
+/-- When {lean}`α` has no maximal element, successors in {lean}`α ⊕ₗ β` are computed inside the
+summands. -/
 instance succOrder : SuccOrder (α ⊕ₗ β) where
   succ x := toLex (Sum.map succ succ (ofLex x))
   le_succ := by simp [le_succ]
@@ -66,7 +71,8 @@ section Pred
 
 variable [PredOrder α] [PredOrder β] [NoMinOrder β]
 
-/-- When `β` has no minimal element, predecessors in `α ⊕ₗ β` are computed inside the summands. -/
+/-- When {lean}`β` has no minimal element, predecessors in {lean}`α ⊕ₗ β` are computed inside the
+summands. -/
 instance predOrder : PredOrder (α ⊕ₗ β) where
   pred x := toLex (Sum.map pred pred (ofLex x))
   pred_le := by simp [pred_le]

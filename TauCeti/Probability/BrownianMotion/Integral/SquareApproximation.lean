@@ -10,25 +10,27 @@ import TauCeti.Algebra.BigOperators.Fin
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Mean-square errors for left-step approximations of squared Brownian motion
 
-For pre-Brownian motion `B`, the mean-square increment of `B²` is
-`E[(B_t² - B_s²)²] = 4s(t-s) + 3(t-s)²` for `s ≤ t`. Integrating this over a grid
-cell `[a,b]` gives `2a(b-a)² + (b-a)³`. Summing over a deterministic partition therefore
+For pre-Brownian motion $`B`, the mean-square increment of $`B^2` is
+$`E[(B_t^2 - B_s^2)^2] = 4s(t-s) + 3(t-s)^2` for $`s \le t`. Integrating this over a grid
+cell $`[a,b]` gives $`2a(b-a)^2 + (b-a)^3`. Summing over a deterministic partition therefore
 computes the exact time-integrated mean-square error of its left-step approximation.
-For the equal `n`-grid of `[0,T]` the error is `T³/n`; for arbitrary nondecreasing grids
+For the equal $`n`-grid of $`[0,T]` the error is $`T^3/n`; for arbitrary nondecreasing grids
 it is bounded by a constant times the mesh and tends to zero with the mesh on a bounded horizon.
 
 These estimates supply the integrand-convergence part of the polynomial stochastic-integral
-construction for `B²`. The time integrals here are iterated integrals, with expectation taken
+construction for $`B^2`. The time integrals here are iterated integrals, with expectation taken
 first. Their integrands are explicit polynomials in time by the moment identity. Thus neither
 joint measurability of an arbitrary raw version nor path continuity is required. No stochastic
 integral is constructed here. Repeated dates and the empty zero-horizon grid are allowed.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3, for the polynomial Itô approximation.
 -/
 
@@ -41,13 +43,13 @@ namespace ProbabilityTheory.IsPreBrownianReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- The increment of squared Brownian motion has every finite `Lᵖ` moment,
+/-- The increment of squared Brownian motion has every finite $`L^p` moment,
 in either time order. -/
 theorem memLp_sq_sub_sq (hB : IsPreBrownianReal B P) (s t : ℝ≥0) {p : ℝ≥0∞}
     (hp : p ≠ ∞) : MemLp (fun ω ↦ B t ω ^ 2 - B s ω ^ 2) p P :=
   (hB.memLp_pow_eval t 2 hp).sub (hB.memLp_pow_eval s 2 hp)
 
-/-- The mean-square increment of squared Brownian motion, for `s ≤ t`. This is distinct
+/-- The mean-square increment of squared Brownian motion, for $`s \le t`. This is distinct
 from the fourth moment of the Brownian increment. -/
 theorem integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P) {s t : ℝ≥0} (hst : s ≤ t) :
     ∫ ω, (B t ω ^ 2 - B s ω ^ 2) ^ 2 ∂P =
@@ -103,8 +105,8 @@ theorem intervalIntegrable_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P) {a
   dsimp only
   rw [hB.integral_sq_sq_sub_sq hau, Real.coe_toNNReal u hu0]
 
-/-- The exact time-integrated mean-square error on one left-step cell.
-Time is integrated on the real line; `toNNReal` only extends evaluation outside its domain. -/
+/-- The exact time-integrated mean-square error on one left-step cell. Time is integrated on the
+real line; {name}`Real.toNNReal` only extends evaluation outside its domain. -/
 theorem integral_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P) {a b : ℝ≥0}
     (hab : a ≤ b) :
     (∫ u in (a : ℝ)..b, ∫ ω, (B u.toNNReal ω ^ 2 - B a ω ^ 2) ^ 2 ∂P) =
@@ -130,7 +132,7 @@ theorem integral_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P) {a b : ℝ�
     zero_pow (by decide : 3 ≠ 0), zero_pow two_ne_zero, sub_zero]
   ring
 
-/-- The exact integrated mean-square error of the left-step approximation to `B²`.
+/-- The exact integrated mean-square error of the left-step approximation to $`B^2`.
 The formula permits repeated dates and any nonnegative initial date. -/
 theorem sum_integral_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P)
     {n : ℕ} {τ : Fin (n + 1) → ℝ≥0} (hτ : Monotone τ) :
@@ -141,7 +143,7 @@ theorem sum_integral_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P)
   exact sum_congr rfl fun i _ ↦ hB.integral_integral_sq_sq_sub_sq (hτ (Fin.castSucc_le_succ i))
 
 /-- A mesh bound for the integrated mean-square error of the left-step approximation to
-squared Brownian motion. It is at most `δ (b²-a²)` on a grid spanning `[a,b]`. -/
+squared Brownian motion. It is at most $`\delta (b^2-a^2)` on a grid spanning $`[a,b]`. -/
 theorem sum_integral_integral_sq_sq_sub_sq_le (hB : IsPreBrownianReal B P)
     {n : ℕ} {τ : Fin (n + 1) → ℝ≥0} (hτ : Monotone τ) {δ : ℝ}
     (hmesh : ∀ i : Fin n, (τ i.succ : ℝ) - τ i.castSucc ≤ δ) :
@@ -160,9 +162,9 @@ theorem sum_integral_integral_sq_sq_sub_sq_le (hB : IsPreBrownianReal B P)
         ((τ i.succ : ℝ) ^ 2 - (τ i.castSucc : ℝ) ^ 2) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (hmesh i) hs
 
-/-- On a constant-step grid the integrated mean-square error is exactly the step length
-multiplied by the increment of squared time. In particular it is `T³/n` on the equal `n`-grid
-of `[0,T]`. -/
+/-- On a constant-step grid the integrated mean-square error is exactly the step length multiplied
+by the increment of squared time. In particular it is $`T^3/n` on the equal {lean}`n`-grid of
+$`[0,T]`. -/
 theorem sum_integral_integral_sq_sq_sub_sq_of_const_step (hB : IsPreBrownianReal B P)
     {n : ℕ} {τ : Fin (n + 1) → ℝ≥0} (hτ : Monotone τ) {δ : ℝ}
     (hstep : ∀ i : Fin n, (τ i.succ : ℝ) - τ i.castSucc = δ) :
@@ -177,9 +179,9 @@ theorem sum_integral_integral_sq_sq_sub_sq_of_const_step (hB : IsPreBrownianReal
         ((τ i.succ : ℝ) ^ 2 - (τ i.castSucc : ℝ) ^ 2) := by ring
     _ = _ := by rw [hstep i]
 
-/-- The time-integrated mean-square error on the equal `n`-grid of `[0,T]` is exactly `T³/n`.
-The grid is specified by its values, so no separate monotonicity premise is needed.
-For `n = 0`, both sides are zero by the empty-sum and division-by-zero conventions. -/
+/-- The time-integrated mean-square error on the equal {lean}`n`-grid of $`[0,T]` is exactly
+$`T^3/n`. The grid is specified by its values, so no separate monotonicity premise is needed. For
+$`n = 0`, both sides are zero by the empty-sum and division-by-zero conventions. -/
 theorem sum_integral_integral_sq_sq_sub_sq_uniform (hB : IsPreBrownianReal B P)
     {n : ℕ} (T : ℝ≥0) {τ : Fin (n + 1) → ℝ≥0}
     (hgrid : ∀ i, τ i = (i.val : ℝ≥0) * T / n) :
@@ -205,8 +207,8 @@ theorem sum_integral_integral_sq_sq_sub_sq_uniform (hB : IsPreBrownianReal B P)
   field_simp [hn']
 
 /-- Along any deterministic family of nondecreasing grids on a bounded time horizon
-whose step sizes are bounded by `δ k → 0`, the time-integrated mean-square error of the
-left-step approximation to `B²` tends to zero. The grids may vary in length and need not
+whose step sizes are bounded by $`\delta k \to 0`, the time-integrated mean-square error of the
+left-step approximation to $`B^2` tends to zero. The grids may vary in length and need not
 be nested or share endpoints. -/
 theorem tendsto_sum_integral_integral_sq_sq_sub_sq (hB : IsPreBrownianReal B P)
     {ι : Type*} {l : Filter ι} {N : ι → ℕ} {grid : ∀ k, Fin (N k + 1) → ℝ≥0}

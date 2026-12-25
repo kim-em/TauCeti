@@ -12,48 +12,53 @@ import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Probability.Concentration.EntropyMethod.BoundedDifferences
 import TauCeti.Probability.Concentration.EntropyMethod.Herbst
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly self-bounding functions
 
-For `a, b ≥ 0`, a function `f` on a finite product `∀ i, α i` is *weakly `(a, b)`-self-bounding*
-with witnesses `g i` when `f ≥ 0`, each `g i ≥ 0` does not depend on the `i`-th coordinate, and
-`∑ i, (f - g i) ² ≤ a f + b` everywhere. A self-bounding function is weakly
-`(1, 0)`-self-bounding.
+For $`a, b \ge 0`, a function $`f` on a finite product $`\prod_i \alpha_i` is _weakly
+$`(a, b)`-self-bounding_ with witnesses $`g_i` when $`f \ge 0`, each $`g i \ge 0` does not depend on
+the $`i`-th coordinate, and $`\sum_i (f - g_i)^2 \le a f + b` everywhere. A self-bounding function
+is weakly $`(1, 0)`-self-bounding.
 
-If moreover `g i ≤ f` for every `i`, then under a product of probability measures, with
-`m = E f`, the variable `f - m` is sub-gamma on the right with variance factor `a m + b` and scale
-parameter `a / 2`: for `0 ≤ t < 2 / a`,
-`E exp (t (f - m)) ≤ exp ((a m + b) t² / (2 (1 - a t / 2)))`. For `a = 0` this is the
-sub-Gaussian bound for one-sided differences in quadratic mean with variance proxy `b`.
+If moreover $`g i \le f` for every $`i`, then under a product of probability measures, with
+$`m = E f`, the variable $`f - m` is sub-gamma on the right with variance factor $`a m + b` and
+scale parameter $`a / 2`: for $`0 \le t < 2 / a`,
+$`E \exp (t (f - m)) \le \exp ((a m + b) t^2 / (2 (1 - a t / 2)))`. For $`a = 0` this is the
+sub-Gaussian bound for one-sided differences in quadratic mean with variance proxy $`b`.
 
-Such a function is bounded: changing one coordinate gives `f x ≤ 3 f x' + 2 (a + b + 1)`, so all
-exponential moments exist. The proof is the entropy method. For `u ≥ 0`,
-`exp (-u) + u - 1 ≤ u² / 2`, and the modified logarithmic Sobolev inequality gives
-`Ent (exp (t f)) ≤ (t² / 2) E [(a f + b) exp (t f)]` for `t ≥ 0`. For
-`ψ(t) = log E exp (t (f - m))` this is the differential inequality
-`(t - a t² / 2) ψ'(t) - ψ(t) ≤ (a m + b) t² / 2`, which the comparison lemma for `ψ / F` with
-`F(t) = t / (1 - a t / 2)` solves.
+Such a function is bounded: changing one coordinate gives $`f x \le 3 f x' + 2 (a + b + 1)`, so all
+exponential moments exist. The proof is the entropy method. For $`u \ge 0`,
+$`\exp (-u) + u - 1 \le u^2 / 2`, and the modified logarithmic Sobolev inequality gives
+$`\operatorname{Ent}(\exp(t f)) \le (t^2 / 2) E [(a f + b) \exp(t f)]` for $`t \ge 0`. For
+$`\psi(t) = \log E \exp (t (f - m))` this is the differential inequality
+$`(t - a t^2 / 2) \psi'(t) - \psi(t) \le (a m + b) t^2 / 2`, which the comparison lemma for
+$`\psi / F` with $`F(t) = t / (1 - a t / 2)` solves.
 
 ## Main definitions
 
-* `TauCeti.IsWeaklySelfBounding a b f g`: `f` is weakly `(a, b)`-self-bounding with witnesses `g`.
+* {forward}`TauCeti.IsWeaklySelfBounding` applied to $`a`, $`b`, $`f` and $`g`: $`f` is weakly
+  $`(a, b)`-self-bounding with witnesses $`g`.
 
 ## Main results
 
-* `TauCeti.IsSelfBounding.isWeaklySelfBounding`: a self-bounding function is weakly
-  `(1, 0)`-self-bounding.
-* `TauCeti.IsWeaklySelfBounding.le_three_mul_update_add`:
-  `f x ≤ 3 f (update x i y) + 2 (a + b + 1)`, so `f` is bounded.
-* `TauCeti.IsWeaklySelfBounding.le_three_pow_mul_add`:
-  `f x ≤ 3 ^ n f y + (3 ^ n - 1) (a + b + 1)` on a product of `n` factors.
-* `TauCeti.IsWeaklySelfBounding.integrable_exp_mul`: `exp (t f)` is integrable for every `t`.
-* `TauCeti.IsWeaklySelfBounding.entropy_exp_mul_le`:
-  `Ent (exp (t f)) ≤ (t² / 2) E [(a f + b) exp (t f)]` for `t ≥ 0`.
-* `TauCeti.IsWeaklySelfBounding.cgf_le`:
-  `log E exp (t f) ≤ t m + (a m + b) t² / (2 (1 - a t / 2))` for `0 ≤ t < 2 / a`.
-* `TauCeti.IsWeaklySelfBounding.hasSubgammaMGF`: `f - m` is sub-gamma with variance factor
-  `a m + b` and scale parameter `a / 2`.
+* {forward}`TauCeti.IsSelfBounding.isWeaklySelfBounding`: a self-bounding function is weakly
+  $`(1, 0)`-self-bounding.
+* {forward}`TauCeti.IsWeaklySelfBounding.le_three_mul_update_add`:
+  $`f(x) \le 3 f(\operatorname{update}(x, i, y)) + 2 (a + b + 1)`, so $`f` is bounded.
+* {forward}`TauCeti.IsWeaklySelfBounding.le_three_pow_mul_add`:
+  $`f x \le 3^n f y + (3^n - 1) (a + b + 1)` on a product of $`n` factors.
+* {forward}`TauCeti.IsWeaklySelfBounding.integrable_exp_mul`: $`\exp(t(f))` is integrable for every
+  $`t`.
+* {forward}`TauCeti.IsWeaklySelfBounding.entropy_exp_mul_le`:
+  $`\operatorname{Ent}(\exp(t f)) \le (t^2 / 2) E [(a f + b) \exp(t f)]` for $`t \ge 0`.
+* {forward}`TauCeti.IsWeaklySelfBounding.cgf_le`:
+  $`\log E \exp(t f) \le t m + (a m + b) t^2 / (2 (1 - a t / 2))` for $`0 \le t < 2 / a`.
+* {forward}`TauCeti.IsWeaklySelfBounding.hasSubgammaMGF`: $`f - m` is sub-gamma with variance factor
+  $`a m + b` and scale parameter $`a / 2`.
 
 ## References
 
@@ -72,22 +77,22 @@ section Def
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*}
 
-/-- `f` is weakly `(a, b)`-self-bounding with witnesses `g`: `f ≥ 0`, each `g i ≥ 0` does not
-depend on the `i`-th coordinate, and `∑ i, (f - g i) ^ 2 ≤ a f + b`. -/
+/-- {lean}`f` is weakly $`(a, b)`-self-bounding with witnesses {lean}`g`: $`f \ge 0`, each
+$`g i \ge 0` does not depend on the $`i`-th coordinate, and $`\sum_i (f - g_i)^2 \le a f + b`. -/
 def IsWeaklySelfBounding (a b : ℝ≥0) (f : (∀ i, α i) → ℝ) (g : ι → (∀ i, α i) → ℝ) : Prop :=
   (∀ x, 0 ≤ f x) ∧ (∀ i x y, g i (Function.update x i y) = g i x) ∧ (∀ i x, 0 ≤ g i x) ∧
     ∀ x, ∑ i, (f x - g i x) ^ 2 ≤ a * f x + b
 
 variable {a b : ℝ≥0} {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
-/-- Unfolding `IsWeaklySelfBounding`. -/
+/-- Unfolding {name}`IsWeaklySelfBounding`. -/
 theorem isWeaklySelfBounding_def : IsWeaklySelfBounding a b f g ↔
     (∀ x, 0 ≤ f x) ∧ (∀ i x y, g i (Function.update x i y) = g i x) ∧ (∀ i x, 0 ≤ g i x) ∧
       ∀ x, ∑ i, (f x - g i x) ^ 2 ≤ a * f x + b :=
   Iff.rfl
 
-/-- A self-bounding function is weakly `(1, 0)`-self-bounding, since `u ² ≤ u` for
-`u ∈ [0, 1]`. -/
+/-- A self-bounding function is weakly $`(1, 0)`-self-bounding, since $`u^2 \le u` for
+$`u \in [0, 1]`. -/
 theorem IsSelfBounding.isWeaklySelfBounding (h : IsSelfBounding f g) :
     IsWeaklySelfBounding 1 0 f g := by
   refine ⟨h.nonneg, h.update_eq, fun i x ↦ ?_, fun x ↦ ?_⟩
@@ -106,7 +111,7 @@ namespace IsWeaklySelfBounding
 theorem nonneg (h : IsWeaklySelfBounding a b f g) (x : ∀ i, α i) : 0 ≤ f x :=
   h.1 x
 
-/-- The witness `g i` of a weakly self-bounding function does not depend on the `i`-th
+/-- The witness {lean}`g i` of a weakly self-bounding function does not depend on the {lean}`i`-th
 coordinate. -/
 theorem update_eq (h : IsWeaklySelfBounding a b f g) (i : ι) (x : ∀ i, α i) (y : α i) :
     g i (Function.update x i y) = g i x :=
@@ -117,14 +122,14 @@ theorem witness_nonneg (h : IsWeaklySelfBounding a b f g) (i : ι) (x : ∀ i, �
     0 ≤ g i x :=
   h.2.2.1 i x
 
-/-- The squared excesses of a weakly `(a, b)`-self-bounding function over its witnesses sum to at
-most `a f + b`. -/
+/-- The squared excesses of a weakly $`(a, b)`-self-bounding function over its witnesses sum to at
+most $`a f + b`. -/
 theorem sum_sq_sub_le (h : IsWeaklySelfBounding a b f g) (x : ∀ i, α i) :
     ∑ i, (f x - g i x) ^ 2 ≤ a * f x + b :=
   h.2.2.2 x
 
-/-- The excess of a weakly `(a, b)`-self-bounding function over a witness is at most half the
-function plus a constant: `|f - g i| ≤ f / 2 + (a + b + 1) / 2`. -/
+/-- The excess of a weakly $`(a, b)`-self-bounding function over a witness is at most half the
+function plus a constant: $`|f - g i| \le f / 2 + (a + b + 1) / 2`. -/
 theorem abs_sub_le (h : IsWeaklySelfBounding a b f g) (i : ι) (x : ∀ i, α i) :
     |f x - g i x| ≤ f x / 2 + (a + b + 1) / 2 := by
   have hx : (f x - g i x) ^ 2 ≤ a * f x + b :=
@@ -137,8 +142,8 @@ theorem abs_sub_le (h : IsWeaklySelfBounding a b f g) (i : ι) (x : ∀ i, α i)
   refine abs_le_of_sq_le_sq (hx.trans ?_) (by linarith)
   nlinarith [sq_nonneg (f x - a), sq_nonneg ((b : ℝ) - 1)]
 
-/-- Changing one coordinate decreases a weakly `(a, b)`-self-bounding function by at most a factor
-`3` and an additive constant: `f x ≤ 3 f (update x i y) + 2 (a + b + 1)`. -/
+/-- Changing one coordinate decreases a weakly $`(a, b)`-self-bounding function by at most a factor
+$`3` and an additive constant: $`f(x) \le 3 f(\operatorname{update}(x, i, y)) + 2 (a + b + 1)`. -/
 theorem le_three_mul_update_add (h : IsWeaklySelfBounding a b f g) (i : ι) (x : ∀ i, α i)
     (y : α i) : f x ≤ 3 * f (Function.update x i y) + 2 * (a + b + 1) := by
   -- Compare both values with `g i x = g i (update x i y)`.
@@ -147,8 +152,8 @@ theorem le_three_mul_update_add (h : IsWeaklySelfBounding a b f g) (i : ι) (x :
   rw [h.update_eq] at h₂
   linarith
 
-/-- A weakly `(a, b)`-self-bounding function on a product of `n` factors is bounded in terms of
-any one of its values: `f x ≤ 3 ^ n f y + (3 ^ n - 1) (a + b + 1)`. -/
+/-- A weakly $`(a, b)`-self-bounding function on a product of $`n` factors is bounded in terms of
+any one of its values: $`f x \le 3^n f y + (3^n - 1) (a + b + 1)`. -/
 theorem le_three_pow_mul_add (h : IsWeaklySelfBounding a b f g) (x y : ∀ i, α i) :
     f x ≤ 3 ^ Fintype.card ι * f y + (3 ^ Fintype.card ι - 1) * (a + b + 1) := by
   suffices ∀ s : Finset ι,
@@ -176,8 +181,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, 
   {a b : ℝ≥0} {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
 /-- Under a product of finite measures, every real number lies in the interior of the set where
-`exp (t f)` is integrable, when `f` is weakly self-bounding and almost everywhere measurable,
-since `f` is bounded. -/
+$`\exp(t(f))` is integrable, when {lean}`f` is weakly self-bounding and almost everywhere
+measurable, since {lean}`f` is bounded. -/
 theorem mem_interior_integrableExpSet (h : IsWeaklySelfBounding a b f g)
     (hf : AEMeasurable f (Measure.pi P)) (t : ℝ) :
     t ∈ interior (integrableExpSet f (Measure.pi P)) := by
@@ -187,15 +192,15 @@ theorem mem_interior_integrableExpSet (h : IsWeaklySelfBounding a b f g)
     (ae_of_all _ fun x ↦ ⟨h.nonneg x, h.le_three_pow_mul_add x x₀⟩), interior_univ]
   exact mem_univ t
 
-/-- Under a product of finite measures, `exp (t f)` is integrable for every real `t` when `f` is
-weakly self-bounding and almost everywhere measurable. -/
+/-- Under a product of finite measures, $`\exp(t(f))` is integrable for every real {lean}`t` when
+{lean}`f` is weakly self-bounding and almost everywhere measurable. -/
 theorem integrable_exp_mul (h : IsWeaklySelfBounding a b f g)
     (hf : AEMeasurable f (Measure.pi P)) (t : ℝ) :
     Integrable (fun x ↦ exp (t * f x)) (Measure.pi P) :=
   interior_subset (h.mem_interior_integrableExpSet hf t)
 
-/-- Under a product of finite measures, `f exp (t f)` is integrable for every real `t` when `f` is
-weakly self-bounding and almost everywhere measurable. -/
+/-- Under a product of finite measures, $`f \exp(t f)` is integrable for every real {lean}`t` when
+{lean}`f` is weakly self-bounding and almost everywhere measurable. -/
 theorem integrable_mul_exp_mul (h : IsWeaklySelfBounding a b f g)
     (hf : AEMeasurable f (Measure.pi P)) (t : ℝ) :
     Integrable (fun x ↦ f x * exp (t * f x)) (Measure.pi P) := by
@@ -214,9 +219,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, 
   {P : ∀ i, Measure (α i)} [∀ i, IsProbabilityMeasure (P i)]
   {a b : ℝ≥0} {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
-/-- **The entropy bound for weakly self-bounding functions.** For a weakly `(a, b)`-self-bounding
-function with measurable witnesses below it, `Ent (exp (t f)) ≤ (t² / 2) E [(a f + b) exp (t f)]`
-for every `t ≥ 0`. -/
+/-- *The entropy bound for weakly self-bounding functions.* For a weakly $`(a, b)`-self-bounding
+function with measurable witnesses below it,
+$`\operatorname{Ent}(\exp(t f)) \le (t^2 / 2) E [(a f + b) \exp(t f)]` for every $`t \ge 0`. -/
 theorem entropy_exp_mul_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i x, g i x ≤ f x)
     (hf : AEMeasurable f (Measure.pi P)) (hg : ∀ i, Measurable (g i)) {t : ℝ} (ht : 0 ≤ t) :
     (Measure.pi P).entropy (fun x ↦ exp (t * f x)) ≤
@@ -238,10 +243,10 @@ theorem entropy_exp_mul_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i x, g 
     integral_congr_ae (g := fun x ↦ (a * f' x + b) * exp (t * f' x))
       (hff'.mono fun x hx ↦ by simp only [hx])]
 
-/-- **The differential inequality for weakly self-bounding functions.** For a weakly
-`(a, b)`-self-bounding function with measurable witnesses below it, with `m = E f` and
-`K = log E exp (s f)`, for every `s ≥ 0`:
-`s (1 - a s / 2) (K'(s) - m) - (K(s) - s m) ≤ (a m + b) s² / 2`. -/
+/-- *The differential inequality for weakly self-bounding functions.* For a weakly
+$`(a, b)`-self-bounding function with measurable witnesses below it, with $`m = E f` and
+$`K = \log E \exp(s f)`, for every $`s \ge 0`:
+$`s (1 - a s / 2) (K'(s) - m) - (K(s) - s m) \le (a m + b) s^2 / 2`. -/
 theorem mul_deriv_cgf_sub_cgf_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i x, g i x ≤ f x)
     (hf : AEMeasurable f (Measure.pi P)) (hg : ∀ i, Measurable (g i)) {s : ℝ} (hs : 0 ≤ s) :
     s * (1 - a / 2 * s) * (deriv (cgf f (Measure.pi P)) s - ∫ x, f x ∂(Measure.pi P)) -
@@ -268,9 +273,10 @@ theorem mul_deriv_cgf_sub_cgf_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i
     nlinarith
   linarith
 
-/-- **The cumulant generating function of a weakly self-bounding function.** For a weakly
-`(a, b)`-self-bounding function with measurable witnesses below it, with `m = E f`,
-`log E exp (t f) ≤ t m + (a m + b) t² / (2 (1 - a t / 2))` for `0 ≤ t` with `a t / 2 < 1`. -/
+/-- *The cumulant generating function of a weakly self-bounding function.* For a weakly
+$`(a, b)`-self-bounding function with measurable witnesses below it, with $`m = E f`,
+$`\log E \exp(t f) \le t m + (a m + b) t^2 / (2 (1 - a t / 2))` for $`0 \le t` with $`a t / 2 < 1`.
+-/
 theorem cgf_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i x, g i x ≤ f x)
     (hf : AEMeasurable f (Measure.pi P)) (hg : ∀ i, Measurable (g i)) {t : ℝ} (ht : 0 ≤ t)
     (hat : a / 2 * t < 1) :
@@ -325,13 +331,13 @@ theorem cgf_le (h : IsWeaklySelfBounding a b f g) (hle : ∀ i x, g i x ≤ f x)
     have hl (X Y : ℝ) : (s / u * X - 1 / u ^ 2 * Y) * u ^ 2 = s * u * X - Y := by field_simp
     linarith [hl (deriv (cgf f (Measure.pi P)) s - m) (cgf f (Measure.pi P) s - s * m)]
 
-/-- **Weakly self-bounding functions are sub-gamma.** Let `f` be weakly `(a, b)`-self-bounding on
-a finite product of probability spaces, almost everywhere measurable, with measurable witnesses
-`g i ≤ f`. With `m = E f`, the variable `f - m` is sub-gamma on the right with variance factor
-`a m + b` and scale parameter `a / 2`: for `0 ≤ t` with `a t / 2 < 1`, `exp (t (f - m))` is
-integrable and `E exp (t (f - m)) ≤ exp ((a m + b) t² / (2 (1 - a t / 2)))`.
+/-- *Weakly self-bounding functions are sub-gamma.* Let {lean}`f` be weakly $`(a, b)`-self-bounding
+on a finite product of probability spaces, almost everywhere measurable, with measurable witnesses
+$`g i \le f`. With $`m = E f`, the variable $`f - m` is sub-gamma on the right with variance factor
+$`a m + b` and scale parameter $`a / 2`: for $`0 \le t` with $`a t / 2 < 1`, $`\exp(t(f - m))` is
+integrable and $`E \exp (t (f - m)) \le \exp ((a m + b) t^2 / (2 (1 - a t / 2)))`.
 
-The integrability of `f` is not assumed: `f` is bounded. -/
+The integrability of {lean}`f` is not assumed: {lean}`f` is bounded. -/
 theorem hasSubgammaMGF (h : IsWeaklySelfBounding a b f g) (hfm : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) (hle : ∀ i x, g i x ≤ f x) :
     HasSubgammaMGF (fun x ↦ f x - ∫ y, f y ∂(Measure.pi P))

@@ -18,23 +18,30 @@ public import Mathlib.Topology.UniformSpace.Real
 import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 import Mathlib.Data.Int.Interval
 import Mathlib.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite real-cutoff carriers for Northcott functions
 
 This file packages the finite carrier selected by a real cutoff for a natural-valued Northcott
-function, together with generic summatory functions over that carrier. The carrier depends only
-on the integer part of the cutoff, and for a nonnegative cutoff it agrees with the one selected by
-its natural floor. It also provides the `Northcott` instance for the identity on any locally finite
-order bounded below (identifying `summatory (fun n : ℕ ↦ n)` for zero-vanishing weights with the
-partial sum over `Finset.Icc 1 ⌊x⌋₊`), the conversion between a norm-truncated `finprod` and a
-finite product over `normLE`, and the identification of the `HasSum` tail of a summable weight
-above a cutoff as the total sum minus `summatory`. In addition, shifted natural cutoffs
-`(N i : ℝ) + c ≤ x` select finitely many indices (`finite_setOf_natCast_add_le`), and for any
-Northcott function `f` into a linearly ordered topological space with the order topology, the
-sublevel sets `{i | f i ≤ t}` are eventually constant as `t → r⁺`
-(`Northcott.eventuallyEq_setOf_le_nhdsGE`). Finally, for every real `c`, the function
-`k ↦ c + k²` on `ℤ` is Northcott (`TauCeti.northcott_const_add_sq`).
+function, together with generic summatory functions over that carrier. The carrier depends only on
+the integer part of the cutoff, and for a nonnegative cutoff it agrees with the one selected by its
+natural floor. It also provides the {name}`Northcott` instance for the identity on any locally
+finite order bounded below (identifying
+{forward_lean (ns := TauCeti)}`summatory (fun n : ℕ ↦ n)` for zero-vanishing weights with the
+partial sum over {forward_lean (ns := TauCeti)}`Finset.Icc 1 ⌊(x : ℝ)⌋₊`), the conversion
+between a norm-truncated {name}`finprod` and a finite product over
+{forward (full := TauCeti.normLE)}`normLE`, and the identification of the {name}`HasSum` tail of a
+summable weight above a cutoff as the total sum minus
+{forward (full := TauCeti.summatory)}`summatory`. In addition, shifted natural cutoffs
+$`(N i : \mathbb{R}) + c \le x` select finitely many indices
+({forward (full := TauCeti.finite_setOf_natCast_add_le)}`finite_setOf_natCast_add_le`), and for any
+Northcott function $`f` into a linearly ordered topological space with the order topology, the
+sublevel sets $`\{i \mid f(i) \le t\}` are eventually constant as $`t \to r^+`
+({forward}`Northcott.eventuallyEq_setOf_le_nhdsGE`). Finally, for every real $`c`, the function
+$`k \mapsto c + k^2` on $`\mathbb{Z}` is Northcott ({forward}`TauCeti.northcott_const_add_sq`).
 -/
 
 public section
@@ -44,19 +51,20 @@ namespace TauCeti
 open Filter
 open scoped Topology
 
-/-- On a locally finite order bounded below, every initial segment `{a | a ≤ b}` is finite, so the
-identity map is Northcott. -/
+/-- On a locally finite order bounded below, every initial segment $`\{a \mid a \le b\}` is finite,
+so the identity map is Northcott. -/
 instance instNorthcottId {α : Type*} [Preorder α] [LocallyFiniteOrderBot α] :
     Northcott (id : α → α) where
   finite_le := Set.finite_Iic
 
-/-- Lambda-form spelling of `TauCeti.instNorthcottId`, so typeclass synthesis finds `Northcott` for
-both `id` and `fun a ↦ a` at `.instances` transparency. -/
+/-- Lambda-form spelling of {name}`TauCeti.instNorthcottId`, so typeclass synthesis finds
+{name}`Northcott` for both {name}`id` and {lean}`fun a ↦ a` at
+{name}`Lean.Meta.TransparencyMode.instances` transparency. -/
 instance instNorthcottId' {α : Type*} [Preorder α] [LocallyFiniteOrderBot α] :
     Northcott (fun a : α ↦ a) :=
   instNorthcottId
 
-/-- For every real `c`, only finitely many integers `k` have `c + k² ≤ b`. -/
+/-- For every real {lean}`c`, only finitely many integers $`k` have $`c + k^2 \le b`. -/
 theorem northcott_const_add_sq (c : ℝ) : Northcott fun k : ℤ ↦ c + (k : ℝ) ^ 2 where
   finite_le b := by
     -- `|k| ≤ k² ≤ b - c`, so `k` lies in `[-⌈b - c⌉, ⌈b - c⌉]`.
@@ -68,23 +76,23 @@ theorem northcott_const_add_sq (c : ℝ) : Northcott fun k : ℤ ↦ c + (k : �
 
 variable {ι : Type*} (N : ι → ℕ) [Northcott N]
 
-/-- Only finitely many indices have `N`-value at most a fixed real number, because the `N`-value
-is a natural number and `N` is Northcott. -/
+/-- Only finitely many indices have {lean}`N`-value at most a fixed real number, because the
+{lean}`N`-value is a natural number and {lean}`N` is Northcott. -/
 theorem finite_setOf_natCast_le (x : ℝ) : {i : ι | (N i : ℝ) ≤ x}.Finite :=
   (Northcott.finite_le (h := N) ⌊x⌋₊).subset fun _ hi ↦ Nat.le_floor hi
 
-/-- Only finitely many indices have shifted `N`-value `(N i : ℝ) + c` at most a fixed real
-number `x`. -/
+/-- Only finitely many indices have shifted {lean}`N`-value $`(N i : \mathbb{R}) + c` at most a
+fixed real number {lean}`x`. -/
 theorem finite_setOf_natCast_add_le (c x : ℝ) : {i : ι | (N i : ℝ) + c ≤ x}.Finite :=
   (finite_setOf_natCast_le N (x - c)).subset fun _ hi ↦ le_sub_iff_add_le.2 hi
 
-/-- The finite set of indices whose `N`-value is at most the real cutoff `x`. The cutoff is
-inclusive: an index with `N i = x` belongs to `normLE N x`. -/
+/-- The finite set of indices whose {lean}`N`-value is at most the real cutoff {lean}`x`. The cutoff
+is inclusive: an index with $`N(i) = x` belongs to {lean}`normLE N x`. -/
 public noncomputable def normLE (x : ℝ) : Finset ι :=
   (finite_setOf_natCast_le N x).toFinset
 
-/-- An index belongs to `normLE N x` exactly when its `N`-value is at most the inclusive
-real cutoff `x`. -/
+/-- An index belongs to {lean}`normLE N x` exactly when its {lean}`N`-value is at most the inclusive
+real cutoff {lean}`x`. -/
 @[simp, grind =]
 theorem mem_normLE {i : ι} {x : ℝ} : i ∈ normLE N x ↔ (N i : ℝ) ≤ x := by
   simp [normLE]
@@ -106,7 +114,7 @@ theorem normLE_mono : Monotone (normLE N) := fun _ _ hxy _ hi ↦
   mem_normLE N |>.mpr <| (mem_normLE N |>.mp hi).trans hxy
 
 /-- The finite carriers exhaust the index type as the cutoff grows: every finite set of indices
-is eventually contained in `normLE N x`. -/
+is eventually contained in {lean}`normLE N` applied to $`x`. -/
 theorem tendsto_normLE_atTop : Filter.Tendsto (normLE N) Filter.atTop Filter.atTop :=
   Filter.tendsto_atTop_finset_of_monotone (normLE_mono N) fun i ↦
     ⟨N i, (mem_normLE N).mpr le_rfl⟩
@@ -117,35 +125,36 @@ theorem mem_normLE_natCast {i : ι} {n : ℕ} : i ∈ normLE N (n : ℝ) ↔ N i
 
 /-- A nonnegative real cutoff and its floor select the same indices; this is the promised
 conversion between the real and the natural cutoff conventions. Nonnegativity is needed: for
-`x < 0` the floor is `0`, which still admits an index of `N`-value `0`. -/
+$`x < 0` the floor is $`0`, which still admits an index of {lean}`N`-value $`0`. -/
 theorem normLE_eq_normLE_natFloor {x : ℝ} (hx : 0 ≤ x) :
     normLE N x = normLE N (⌊x⌋₊ : ℝ) := by
   ext i
   rw [mem_normLE, mem_normLE_natCast]
   exact ⟨Nat.le_floor, fun hi ↦ (Nat.le_floor_iff hx).mp hi⟩
 
-/-- The inclusive carrier cut off at `x` depends only on the integer part of `x`. -/
+/-- The inclusive carrier cut off at {lean}`x` depends only on the integer part of {lean}`x`. -/
 theorem normLE_eq_normLE_of_floor_eq {x y : ℝ} (h : ⌊x⌋ = ⌊y⌋) : normLE N x = normLE N y := by
   have key (z : ℝ) (i : ι) : (N i : ℝ) ≤ z ↔ ((N i : ℤ)) ≤ ⌊z⌋ := by
     rw [Int.le_floor, Int.cast_natCast]
   ext i
   rw [mem_normLE, mem_normLE, key, key, h]
 
-/-- Below a uniform lower bound for the `N`-values the carrier is empty. -/
+/-- Below a uniform lower bound for the {lean}`N`-values the carrier is empty. -/
 theorem normLE_eq_empty_of_lt {b x : ℝ} (hb : ∀ i, b ≤ (N i : ℝ)) (hx : x < b) :
     normLE N x = ∅ := by
   refine Finset.eq_empty_of_forall_notMem fun i hi ↦ ?_
   exact absurd ((hb i).trans (mem_normLE N |>.mp hi)) (not_le.mpr hx)
 
-/-! ### Generic summatory functions -/
+/-! ## Generic summatory functions -/
 
-/-- The inclusive summatory function of a weight `w`: the sum of `w` over all indices of
-`N`-value at most `x`. -/
+/-- The inclusive summatory function of a weight {lean}`w`: the sum of {lean}`w` over all indices of
+{lean}`N`-value at most {lean}`x`. -/
 public noncomputable def summatory {M : Type*} [AddCommMonoid M]
     (w : ι → M) (x : ℝ) : M :=
   ∑ i ∈ normLE N x, w i
 
-/-- Evaluating `summatory N w` at `x` gives the finite sum of `w` over `normLE N x`. -/
+/-- Evaluating {lean}`summatory N w` at {lean}`x` gives the finite sum of {lean}`w` over
+{lean}`normLE N x`. -/
 theorem summatory_apply {M : Type*} [AddCommMonoid M] (w : ι → M) (x : ℝ) :
     summatory N w x = ∑ i ∈ normLE N x, w i := by
   rw [summatory]
@@ -180,8 +189,8 @@ theorem summatory_const_mul (c : ℝ) (w : ι → ℝ) (x : ℝ) :
     summatory N (fun i ↦ c * w i) x = c * summatory N w x := by
   simp [summatory, Finset.mul_sum]
 
-/-- At a uniform lower-bound cutoff, twisting a weight by a function of its `N`-value multiplies
-the summatory function by the value of the twist at that cutoff. -/
+/-- At a uniform lower-bound cutoff, twisting a weight by a function of its {lean}`N`-value
+multiplies the summatory function by the value of the twist at that cutoff. -/
 theorem summatory_mul_eq_mul_summatory_of_le {R : Type*} [NonUnitalNonAssocCommSemiring R]
     {a : ℝ} (ha : ∀ i, a ≤ N i) (w : ι → R) (g : ℝ → R) :
     summatory N (fun i ↦ w i * g (N i)) a = g a * summatory N w a := by
@@ -189,12 +198,12 @@ theorem summatory_mul_eq_mul_summatory_of_le {R : Type*} [NonUnitalNonAssocCommS
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   rw [le_antisymm ((mem_normLE N).mp hi) (ha i), mul_comm]
 
-/-- Below a uniform lower bound for the `N`-values every summatory function vanishes. -/
+/-- Below a uniform lower bound for the {lean}`N`-values every summatory function vanishes. -/
 theorem summatory_eq_zero_of_lt {M : Type*} [AddCommMonoid M] {b x : ℝ}
     (hb : ∀ i, b ≤ (N i : ℝ)) (hx : x < b) (w : ι → M) : summatory N w x = 0 := by
   simp [summatory, normLE_eq_empty_of_lt N hb hx]
 
-/-- A summatory function vanishes below the cutoff `0`, since `N` takes natural values. -/
+/-- A summatory function vanishes below the cutoff $`0`, since {lean}`N` takes natural values. -/
 theorem summatory_eq_zero_of_neg {M : Type*} [AddCommMonoid M] {x : ℝ} (hx : x < 0) (w : ι → M) :
     summatory N w x = 0 :=
   summatory_eq_zero_of_lt N (b := 0) (fun _ ↦ Nat.cast_nonneg _) hx w
@@ -205,8 +214,8 @@ theorem summatory_eq_summatory_natFloor {M : Type*} [AddCommMonoid M] (w : ι �
     (hx : 0 ≤ x) : summatory N w x = summatory N w (⌊x⌋₊ : ℝ) := by
   rw [summatory, summatory, normLE_eq_normLE_natFloor N hx]
 
-/-- Between two cutoffs `a ≤ b`, the difference of the values of a summatory function is the total
-weight of the indices of `N`-value in `(a, b]`. -/
+/-- Between two cutoffs $`a \le b`, the difference of the values of a summatory function is the
+total weight of the indices of {lean}`N`-value in $`(a, b]`. -/
 theorem summatory_sub_summatory_eq_sum_filter {M : Type*} [AddCommGroup M] (w : ι → M) {a b : ℝ}
     (hab : a ≤ b) :
     summatory N w b - summatory N w a = ∑ i ∈ normLE N b with a < N i, w i := by
@@ -239,7 +248,7 @@ theorem summatory_mono {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) : Monotone (summ
   fun _ _ hxy ↦ Finset.sum_le_sum_of_subset_of_nonneg (normLE_mono N hxy) fun i _ _ ↦ hw i
 
 /-- A summatory function is continuous from the right: it is constant on each interval
-`[n, n + 1)` with `n` an integer, because the cutoff is inclusive. -/
+$`[n, n + 1)` with $`n` an integer, because the cutoff is inclusive. -/
 theorem continuousWithinAt_summatory_Ici {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     (w : ι → M) (x : ℝ) : ContinuousWithinAt (summatory N w) (Set.Ici x) x := by
   refine continuousWithinAt_const.congr_of_eventuallyEq ?_ rfl
@@ -260,7 +269,7 @@ theorem eventually_summatory_sub_eq {M : Type*} [AddCommGroup M] (w₁ w₂ : ι
 
 /-- Finitely many weight changes preserve the normalized summatory limit when the denominator
 tends to infinity. The change in the numerator is eventually constant by
-`eventually_summatory_sub_eq`. -/
+{name}`eventually_summatory_sub_eq`. -/
 theorem tendsto_summatory_div_of_eventuallyEq {c d : ι → ℝ} {D : ℝ → ℝ} {C : ℝ}
     (hD : Tendsto D atTop atTop) (hcd : c =ᶠ[cofinite] d)
     (hc : Tendsto (fun X ↦ summatory N c X / D X) atTop (𝓝 C)) :
@@ -300,16 +309,17 @@ theorem eventually_summatory_indicator_sub_eq (w : ι → ℝ) {S T : Set ι}
   · rw [Set.indicator_of_mem hS, Set.indicator_of_mem (by tauto)]
   · rw [Set.indicator_of_notMem hS, Set.indicator_of_notMem (by tauto)]
 
-/-- A `finprod` truncated at a Northcott cutoff `x` equals the finite product over `normLE N x`. -/
-@[to_additive /-- A `finsum` truncated at a Northcott cutoff `x` equals the finite sum over
-`normLE N x`. -/]
+/-- A {name}`finprod` truncated at a Northcott cutoff {lean}`x` equals the finite product over
+{lean}`normLE N x`. -/
+@[to_additive /-- A {name}`finsum` truncated at a Northcott cutoff {lean}`x` equals the finite sum
+over {lean}`normLE N x`. -/]
 theorem finprod_ite_le_eq_prod_normLE {M : Type*} [CommMonoid M] (w : ι → M) (x : ℝ) :
     (∏ᶠ i : ι, if (N i : ℝ) ≤ x then w i else 1) = ∏ i ∈ normLE N x, w i := by
   rw [finprod_congr (g := fun i ↦ ∏ᶠ (_ : i ∈ normLE N x), w i) fun i ↦ by
     simp only [finprod_eq_if, mem_normLE], finprod_mem_finset_eq_prod _ (normLE N x)]
 
-/-- For a summable weight `w`, zeroing out the terms of `N`-value at most `x` leaves a series with
-sum `(∑' i, w i) - summatory N w x`. -/
+/-- For a summable weight {lean}`w`, zeroing out the terms of {lean}`N`-value at most {lean}`x`
+leaves a series with sum {lean}`(∑' i, w i) - summatory N w x`. -/
 theorem hasSum_ite_le_zero_tsum_sub_summatory {G : Type*} [AddCommGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] {w : ι → G} (hw : Summable w) (x : ℝ) :
     HasSum (fun i : ι ↦ if (N i : ℝ) ≤ x then 0 else w i) ((∑' i, w i) - summatory N w x) := by
@@ -321,14 +331,16 @@ theorem hasSum_ite_le_zero_tsum_sub_summatory {G : Type*} [AddCommGroup G] [Topo
   refine hcompl.congr_fun fun i ↦ ?_
   by_cases hi : (N i : ℝ) ≤ x <;> simp [hi]
 
-/-- For a nonnegative real cutoff, the carrier of the identity on `ℕ` is `Finset.Iic ⌊x⌋₊`. -/
+/-- For a nonnegative real cutoff, the carrier of the identity on $`\mathbb{N}` is
+{lean}`Finset.Iic ⌊x⌋₊`. -/
 theorem normLE_id_eq_Iic {x : ℝ} (hx : 0 ≤ x) :
     normLE (fun n : ℕ ↦ n) x = Finset.Iic ⌊x⌋₊ := by
   ext n
   rw [mem_normLE, Finset.mem_Iic, Nat.le_floor_iff hx]
 
-/-- For a weight on `ℕ` vanishing at `0`, the summatory function along the identity height is the
-partial sum over `Finset.Icc 1 ⌊x⌋₊` at every real cutoff `x` (both sides vanish when `x < 1`). -/
+/-- For a weight on $`\mathbb{N}` vanishing at $`0`, the summatory function along the identity
+height is the partial sum over {lean}`Finset.Icc 1 ⌊x⌋₊` at every real cutoff {lean}`x` (both sides
+vanish when $`x < 1`). -/
 theorem summatory_id_eq_sum_Icc {M : Type*} [AddCommMonoid M] {w : ℕ → M} (hw0 : w 0 = 0)
     (x : ℝ) :
     summatory (fun n : ℕ ↦ n) w x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, w n := by
@@ -351,7 +363,8 @@ open Filter
 open scoped Topology
 
 /-- For a Northcott function into a linearly ordered topological space with the order topology, the
-sublevel sets `{i | f i ≤ t}` are eventually equal to `{i | f i ≤ r}` as `t → r⁺`. -/
+sublevel sets $`\{i \mid f(i) \le t\}` are eventually equal to {lean}`{i | f i ≤ r}` as
+$`t \to r^+`. -/
 theorem eventuallyEq_setOf_le_nhdsGE {ι α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderTopology α] (f : ι → α) [Northcott f] (r : α) :
     (fun t => {i : ι | f i ≤ t}) =ᶠ[𝓝[≥] r] fun _ => {i : ι | f i ≤ r} := by

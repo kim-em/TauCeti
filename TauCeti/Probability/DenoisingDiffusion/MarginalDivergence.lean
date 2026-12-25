@@ -11,6 +11,8 @@ public import TauCeti.Probability.DenoisingDiffusion.ForwardChain
 import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 import TauCeti.InformationTheory.KullbackLeibler.Gaussian
 
+set_option doc.verso true
+
 /-!
 # Divergence of forward Gaussian noising marginals
 
@@ -21,13 +23,13 @@ and the cumulative signal level. For an initial law with finite second moment, t
 marginals converge in Kullback–Leibler divergence to the standard Gaussian as the cumulative
 signal tends to zero.
 
-The bound uses `TauCeti.klDiv_comp_le_lintegral` to bound the divergence of the mixture by the
+The bound uses {name}`TauCeti.klDiv_comp_le_lintegral` to bound the divergence of the mixture by the
 average of the divergences of its components, and
-`TauCeti.klDiv_multivariateGaussian_smul_one` to evaluate them.
+{name}`TauCeti.klDiv_multivariateGaussian_smul_one` to evaluate them.
 
 ## References
 
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equation (4) for the Gaussian components of the forward marginal.
 -/
 
@@ -41,7 +43,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 /-- The divergence from the standard Gaussian after noising a fixed input with signal level
-`a ∈ [0, 1)`. The two contributions are the rescaled input energy and the variance mismatch. -/
+$`a \in [0, 1)`. The two contributions are the rescaled input energy and the variance mismatch. -/
 theorem klDiv_noiseKernel_stdGaussian {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a < 1)
     (x : EuclideanSpace ℝ ι) :
     klDiv (noiseKernel a x) (stdGaussian (EuclideanSpace ℝ ι)) =
@@ -57,7 +59,7 @@ theorem klDiv_noiseKernel_stdGaussian {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a < 1
   ring
 
 /-- The divergence from the standard Gaussian of a noised probability law, bounded in terms of
-an upper bound `M` on the initial second moment. -/
+an upper bound {lean}`M` on the initial second moment. -/
 theorem klDiv_noiseKernel_comp_le (μ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ]
     {a M : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a < 1) (hM : ∫ x, ‖x‖ ^ 2 ∂μ ≤ M)
     (hint : Integrable (fun x ↦ ‖x‖ ^ 2) μ) :
@@ -87,7 +89,7 @@ theorem klDiv_noiseKernel_comp_le (μ : Measure (EuclideanSpace ℝ ι)) [IsProb
 
 variable {β : ℕ → ℝ}
 
-/-- The divergence of the time-`t` marginal from the standard Gaussian is bounded in terms of
+/-- The divergence of the time-{lean}`t` marginal from the standard Gaussian is bounded in terms of
 the initial second moment and the cumulative signal level, provided the latter is below one. -/
 theorem klDiv_forwardMarginal_le (μ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ]
     (hβ : ∀ s, 1 ≤ s → β s ≤ 1) {M : ℝ} (hM : ∫ x, ‖x‖ ^ 2 ∂μ ≤ M)

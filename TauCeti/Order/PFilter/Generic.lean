@@ -8,54 +8,59 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.PFilter
 public import Mathlib.Order.UpperLower.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic filters and the Rasiowa–Sikorski lemma
 
-Let `P` be a preorder, thought of as a preorder of forcing conditions in which smaller conditions
-are stronger. A filter `G` of `P` (an `Order.PFilter`) is *generic* for a family `𝒟` of sets of
-conditions, the *tests*, when it meets every member of `𝒟` (`Order.PFilter.IsGeneric`). Density
-of the tests is not part of the definition: it is a hypothesis of the theorems constructing
-generic filters. In forcing over a model `M`, `𝒟` is the family of dense sets coded in `M`; in
-logic and computability, it is a countable family of requirements.
+Let $`P` be a preorder, thought of as a preorder of forcing conditions in which smaller conditions
+are stronger. A filter $`G` of $`P` (an {name}`Order.PFilter`) is _generic_ for a family
+$`\mathcal{D}` of sets of conditions, the _tests_, when it meets every member of $`\mathcal{D}`
+({forward}`Order.PFilter.IsGeneric`). Density of the tests is not part of the definition: it is a
+hypothesis of the theorems constructing generic filters. In forcing over a model $`M`,
+$`\mathcal{D}` is the family of dense sets coded in $`M`; in logic and computability, it is a
+countable family of requirements.
 
 Since a filter is closed upwards, it meets a set exactly when it meets the downward closure of that
 set, and once it meets a lower set it meets it below each of its own members. Genericity is
 antitone in the family of tests and monotone in the filter, and it transfers to any family of
 tests each of which is refined, up to downward closure, by one of the original tests.
 
-The main theorem is the **Rasiowa–Sikorski lemma** through a prescribed condition: for countably
-many tests, each dense below a condition `p`, some filter containing `p` meets all of them
-(`Order.PFilter.exists_mem_isGeneric_range` for an indexed family,
-`Order.PFilter.exists_mem_isGeneric` for a countable set of tests). It is Mathlib's construction
-`Order.idealOfCofinals` of an ideal meeting countably many cofinal sets, run in the order dual.
-Density below `p`, rather than everywhere, is enough: each test is first replaced by the set of
-conditions all of whose strengthenings below `p` lie below a member of the test, which is dense
-everywhere.
+The main theorem is the *Rasiowa–Sikorski lemma* through a prescribed condition: for countably many
+tests, each dense below a condition $`p`, some filter containing $`p` meets all of them
+({forward}`Order.PFilter.exists_mem_isGeneric_range` for an indexed family,
+{forward}`Order.PFilter.exists_mem_isGeneric` for a countable set of tests). It is Mathlib's
+construction {name}`Order.idealOfCofinals` of an ideal meeting countably many cofinal sets, run in
+the order dual. Density below $`p`, rather than everywhere, is enough: each test is first replaced
+by the set of conditions all of whose strengthenings below $`p` lie below a member of the test,
+which is dense everywhere.
 
 ## Main declarations
 
-* `Order.PFilter.exists_mem_lowerClosure_iff`: a filter meets a set exactly when it meets its
-  downward closure.
-* `Order.PFilter.exists_mem_le_of_isLowerSet`: meeting a lower set localizes below every member of
-  the filter.
-* `Order.PFilter.IsGeneric`: a filter meeting every member of a family of tests.
-* `Order.PFilter.IsGeneric.of_forall_exists_subset_lowerClosure`: transport of genericity between
-  families of tests.
-* `Order.PFilter.isGeneric_iff_of_forall_exists_subset_lowerClosure`: genericity for two families
-  of tests agrees when each refines the other up to downward closure.
-* `Order.PFilter.isGeneric_principal_of_isMin`: at a minimal condition, the principal filter meets
-  every test that has a member below that condition, in particular every dense test.
-* `Order.PFilter.isCoinitial_compl`: if every condition has two incompatible strengthenings, the
-  complement of every filter is dense.
-* `Order.PFilter.exists_mem_isGeneric_range`, `Order.PFilter.exists_mem_isGeneric`,
-  `Order.PFilter.exists_mem_isGeneric_of_isCoinitial`: the Rasiowa–Sikorski lemma.
+* {forward}`Order.PFilter.exists_mem_lowerClosure_iff`: a filter meets a set exactly when it meets
+  its downward closure.
+* {forward}`Order.PFilter.exists_mem_le_of_isLowerSet`: meeting a lower set localizes below every
+  member of the filter.
+* {forward}`Order.PFilter.IsGeneric`: a filter meeting every member of a family of tests.
+* {forward}`Order.PFilter.IsGeneric.of_forall_exists_subset_lowerClosure`: transport of genericity
+  between families of tests.
+* {forward}`Order.PFilter.isGeneric_iff_of_forall_exists_subset_lowerClosure`: genericity for two
+  families of tests agrees when each refines the other up to downward closure.
+* {forward}`Order.PFilter.isGeneric_principal_of_isMin`: at a minimal condition, the principal
+  filter meets every test that has a member below that condition, in particular every dense test.
+* {forward}`Order.PFilter.isCoinitial_compl`: if every condition has two incompatible
+  strengthenings, the complement of every filter is dense.
+* {forward}`Order.PFilter.exists_mem_isGeneric_range`,
+  {forward}`Order.PFilter.exists_mem_isGeneric`,
+  {forward}`Order.PFilter.exists_mem_isGeneric_of_isCoinitial`: the Rasiowa–Sikorski lemma.
 
 ## References
 
-* Helena Rasiowa and Roman Sikorski, *A proof of the completeness theorem of Gödel*, Fundamenta
+* Helena Rasiowa and Roman Sikorski, _A proof of the completeness theorem of Gödel_, Fundamenta
   Mathematicae 37 (1950), 193–200.
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §2 (the existence of generic filters over a countable model).
 -/
 
@@ -84,13 +89,13 @@ theorem exists_mem_le_of_isLowerSet (hD : IsLowerSet D) (h : ∃ q ∈ G, q ∈ 
 
 /-! ### Genericity for a family of tests -/
 
-/-- A filter `G` is *generic* for a family `𝒟` of sets of conditions when it meets every member
-of `𝒟`. The members of `𝒟` need not be dense; density is a hypothesis of the existence theorems
-such as `Order.PFilter.exists_mem_isGeneric`. -/
+/-- A filter {lean}`G` is _generic_ for a family {lean}`𝒟` of sets of conditions when it meets every
+member of {lean}`𝒟`. The members of {lean}`𝒟` need not be dense; density is a hypothesis of the
+existence theorems such as {forward}`Order.PFilter.exists_mem_isGeneric`. -/
 def IsGeneric (G : PFilter P) (𝒟 : Set (Set P)) : Prop :=
   ∀ D ∈ 𝒟, ∃ p ∈ G, p ∈ D
 
-/-- Genericity, restated. The body of `Order.PFilter.IsGeneric` is not exposed outside this
+/-- Genericity, restated. The body of {name}`Order.PFilter.IsGeneric` is not exposed outside this
 module. -/
 theorem isGeneric_iff : G.IsGeneric 𝒟 ↔ ∀ D ∈ 𝒟, ∃ p ∈ G, p ∈ D :=
   Iff.rfl
@@ -135,8 +140,9 @@ theorem isGeneric_range {ι : Sort*} {D : ι → Set P} :
     G.IsGeneric (range D) ↔ ∀ i, ∃ p ∈ G, p ∈ D i :=
   forall_mem_range
 
-/-- **Transport of genericity between families of tests.** If every test of `𝒟'` has, inside its
-downward closure, a test of `𝒟`, then a filter generic for `𝒟` is generic for `𝒟'`. -/
+/-- *Transport of genericity between families of tests.* If every test of {lean}`𝒟'` has, inside its
+downward closure, a test of {lean}`𝒟`, then a filter generic for {lean}`𝒟` is generic for
+{lean}`𝒟'`. -/
 theorem IsGeneric.of_forall_exists_subset_lowerClosure (h : G.IsGeneric 𝒟)
     (h' : ∀ D' ∈ 𝒟', ∃ D ∈ 𝒟, D ⊆ lowerClosure D') : G.IsGeneric 𝒟' := by
   intro D' hD'
@@ -144,10 +150,10 @@ theorem IsGeneric.of_forall_exists_subset_lowerClosure (h : G.IsGeneric 𝒟)
   obtain ⟨p, hp, hpD⟩ := h D hD
   exact exists_mem_lowerClosure_iff.1 ⟨p, hp, hDD' hpD⟩
 
-/-- **Equivalent families of tests.** If every test of `𝒟` has, inside its downward closure, a
-test of `𝒟'`, and every test of `𝒟'` has, inside its downward closure, a test of `𝒟`, then a filter
-is generic for `𝒟` exactly when it is generic for `𝒟'`. For instance, genericity for all dense sets
-and for all maximal antichains agree. -/
+/-- *Equivalent families of tests.* If every test of {lean}`𝒟` has, inside its downward closure, a
+test of {lean}`𝒟'`, and every test of {lean}`𝒟'` has, inside its downward closure, a test of
+{lean}`𝒟`, then a filter is generic for {lean}`𝒟` exactly when it is generic for {lean}`𝒟'`. For
+instance, genericity for all dense sets and for all maximal antichains agree. -/
 theorem isGeneric_iff_of_forall_exists_subset_lowerClosure
     (h : ∀ D ∈ 𝒟, ∃ D' ∈ 𝒟', D' ⊆ lowerClosure D) (h' : ∀ D' ∈ 𝒟', ∃ D ∈ 𝒟, D ⊆ lowerClosure D') :
     G.IsGeneric 𝒟 ↔ G.IsGeneric 𝒟' :=
@@ -160,15 +166,15 @@ theorem isGeneric_image_lowerClosure :
     G.IsGeneric ((fun D ↦ (lowerClosure D : Set P)) '' 𝒟) ↔ G.IsGeneric 𝒟 := by
   simp only [isGeneric_iff, forall_mem_image, SetLike.mem_coe, exists_mem_lowerClosure_iff]
 
-/-- The principal filter of conditions weaker than `q` is generic for `𝒟` exactly when every test
-has a member weaker than `q`. -/
+/-- The principal filter of conditions weaker than {lean}`q` is generic for {lean}`𝒟` exactly when
+every test has a member weaker than {lean}`q`. -/
 @[simp]
 theorem isGeneric_principal : (principal q).IsGeneric 𝒟 ↔ ∀ D ∈ 𝒟, ∃ p ∈ D, q ≤ p := by
   simp only [isGeneric_iff, mem_principal]
   exact forall₂_congr fun _ _ ↦ exists_congr fun _ ↦ and_comm
 
-/-- At a minimal condition `q`, the principal filter meets every test that has a member below `q`,
-in particular every dense test. -/
+/-- At a minimal condition {lean}`q`, the principal filter meets every test that has a member below
+{lean}`q`, in particular every dense test. -/
 theorem isGeneric_principal_of_isMin (hq : IsMin q) (h : ∀ D ∈ 𝒟, ∃ p ∈ D, p ≤ q) :
     (principal q).IsGeneric 𝒟 :=
   isGeneric_principal.2 fun D hD ↦ (h D hD).imp fun _ hp ↦ ⟨hp.1, hq hp.2⟩
@@ -187,8 +193,8 @@ theorem isCoinitial_compl (h : ∀ p : P, ∃ q ≤ p, ∃ r ≤ p, ¬∃ s, s �
 
 /-! ### The Rasiowa–Sikorski lemma -/
 
-/-- **The Rasiowa–Sikorski lemma** for an indexed family: for countably many tests `D i`, each
-dense below the condition `p`, some filter containing `p` meets every `D i`. -/
+/-- *The Rasiowa–Sikorski lemma* for an indexed family: for countably many tests $`D(i)`, each
+dense below the condition {lean}`p`, some filter containing {lean}`p` meets every $`D(i)`. -/
 theorem exists_mem_isGeneric_range {ι : Type*} [Countable ι] (D : ι → Set P)
     (hD : ∀ i, IsCoinitialFor (Iic p) (D i)) :
     ∃ G : PFilter P, p ∈ G ∧ G.IsGeneric (range D) := by
@@ -214,8 +220,8 @@ theorem exists_mem_isGeneric_range {ι : Type*} [Countable ι] (D : ι → Set P
   obtain ⟨r, hr, hrp, hrq⟩ := G.directed p hpG (ofDual q) ((mem_mk _ _).2 hq)
   exact exists_mem_lowerClosure_iff.1 ⟨r, hr, mem_E.1 hqE r hrq hrp⟩
 
-/-- **The Rasiowa–Sikorski lemma**: for a countable set `𝒟` of tests, each dense below the
-condition `p`, some filter containing `p` is generic for `𝒟`. -/
+/-- *The Rasiowa–Sikorski lemma*: for a countable set {lean}`𝒟` of tests, each dense below the
+condition {lean}`p`, some filter containing {lean}`p` is generic for {lean}`𝒟`. -/
 theorem exists_mem_isGeneric (h𝒟 : 𝒟.Countable) (hD : ∀ D ∈ 𝒟, IsCoinitialFor (Iic p) D) :
     ∃ G : PFilter P, p ∈ G ∧ G.IsGeneric 𝒟 := by
   have := h𝒟.to_subtype
@@ -223,8 +229,8 @@ theorem exists_mem_isGeneric (h𝒟 : 𝒟.Countable) (hD : ∀ D ∈ 𝒟, IsCo
     fun D ↦ hD D D.property
   exact ⟨G, hp, by rwa [Subtype.range_coe] at hG⟩
 
-/-- **The Rasiowa–Sikorski lemma** for dense tests: for a countable set `𝒟` of dense sets, every
-condition lies in a filter generic for `𝒟`. -/
+/-- *The Rasiowa–Sikorski lemma* for dense tests: for a countable set {lean}`𝒟` of dense sets, every
+condition lies in a filter generic for {lean}`𝒟`. -/
 theorem exists_mem_isGeneric_of_isCoinitial (h𝒟 : 𝒟.Countable) (hD : ∀ D ∈ 𝒟, IsCoinitial D)
     (p : P) : ∃ G : PFilter P, p ∈ G ∧ G.IsGeneric 𝒟 :=
   exists_mem_isGeneric h𝒟 fun D hD' q _ ↦ hD D hD' q

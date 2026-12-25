@@ -11,27 +11,30 @@ public import TauCeti.Probability.Process.StoppingApproximation
 import Mathlib.MeasureTheory.Integral.Indicator
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopping Brownian integrands
 
 The predictable-set restriction lemmas for the expected and pathwise square-energy domains
-specialize to `[0,τ]` and `(σ,τ]` for stopping times on a raw filtration. These are
+specialize to $`[0,\tau]` and $`(\sigma,\tau]` for stopping times on a raw filtration. These are
 cutoff integrands, zero after the stopping time, not stopped processes retaining their last
 value. Neither completeness nor right continuity of the filtration is required.
 
-Along stopping times tending almost surely to infinity, the cutoffs recover an integrand in
-expected square-energy norm on every finite horizon. Under a finite measure `P`, cutting off a
-locally Brownian-integrable integrand at the upward dyadic approximations `dyadicCeilTime k ∘ σ`
-also converges in probability in pathwise square energy on `(0, T]` to the cutoff at `σ`
-(`TauCeti.LocallyBrownianIntegrable.tendsto_measure_lintegral_ite_le_dyadicCeilTime_sub_sq`).
-These facts allow approximation and localization of stochastic-integral inputs. The
-pathwise-domain closure results impose no moment assumptions. No stochastic integral is
-constructed here.
+Along stopping times tending almost surely to infinity, the cutoffs recover an integrand in expected
+square-energy norm on every finite horizon. Under a finite measure $`P`, cutting off a locally
+Brownian-integrable integrand at the upward dyadic approximations
+{forward_lean (ns := TauCeti.BrownianIntegrable)}`dyadicCeilTime k ∘ σ` also converges in
+probability in pathwise square energy on $`(0, T]` to the cutoff at $`\sigma`
+({forward}`TauCeti.LocallyBrownianIntegrable.tendsto_measure_lintegral_ite_le_dyadicCeilTime_sub_sq`).
+These facts allow approximation and localization of stochastic-integral inputs. The pathwise-domain
+closure results impose no moment assumptions. No stochastic integral is constructed here.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.2.D.
 -/
 
@@ -64,7 +67,7 @@ theorem LocallyBrownianIntegrable.ite_le (hH : LocallyBrownianIntegrable ℱ P H
   simpa only [Set.indicator_apply, Set.mem_ofPred_eq, Function.uncurry_apply_pair] using
     hH.indicator hτ.measurableSet_predictable_ge
 
-/-- Restriction to `(σ,τ]` preserves finite expected square energy. No ordering of the
+/-- Restriction to $`(\sigma,\tau]` preserves finite expected square energy. No ordering of the
 stopping times is required. -/
 theorem BrownianIntegrable.ite_Ioc (hH : BrownianIntegrable ℱ P H)
     (hσ : IsStoppingTime ℱ σ) (hτ : IsStoppingTime ℱ τ) :
@@ -73,7 +76,7 @@ theorem BrownianIntegrable.ite_Ioc (hH : BrownianIntegrable ℱ P H)
   simpa only [Set.indicator_apply, Set.mem_ofPred_eq, Function.uncurry_apply_pair] using
     hH.indicator (hσ.measurableSet_predictable_Ioc hτ)
 
-/-- Restriction to `(σ,τ]` preserves finite pathwise square energy. No ordering of the
+/-- Restriction to $`(\sigma,\tau]` preserves finite pathwise square energy. No ordering of the
 stopping times is required. -/
 theorem LocallyBrownianIntegrable.ite_Ioc (hH : LocallyBrownianIntegrable ℱ P H)
     (hσ : IsStoppingTime ℱ σ) (hτ : IsStoppingTime ℱ τ) :
@@ -107,9 +110,9 @@ theorem BrownianIntegrable.tendsto_eLpNorm_ite_le_sub
     filter_upwards [hp.eventually (eventually_gt_nhds (WithTop.coe_lt_top p.1))] with n hn
     exact (ite_eq_left hn.le).symm
 
-/-- On a finite measure space `P`, stopping a locally Brownian-integrable integrand at the dyadic
-ceilings `dyadicCeilTime k ∘ σ` converges in probability in pathwise square energy on `(0, T]` to
-the cutoff at `σ`. -/
+/-- On a finite measure space {lean}`P`, stopping a locally Brownian-integrable integrand at the
+dyadic ceilings {forward_lean}`dyadicCeilTime k ∘ σ` converges in probability in pathwise square
+energy on $`(0, T]` to the cutoff at {lean}`σ`. -/
 theorem LocallyBrownianIntegrable.tendsto_measure_lintegral_ite_le_dyadicCeilTime_sub_sq
     [IsFiniteMeasure P] (hH : LocallyBrownianIntegrable ℱ P H) (hσ : IsStoppingTime ℱ σ)
     (T : ℝ≥0) (ε : ℝ≥0∞) (hε : 0 < ε) :

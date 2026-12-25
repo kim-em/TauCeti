@@ -11,44 +11,51 @@ public import TauCeti.Probability.MarkovChain.Bottleneck
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Data.Set.Pi
 import TauCeti.Probability.CurieWeiss.MeanFieldEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slow mixing of the Glauber dynamics of the Curie–Weiss model
 
-Below the critical temperature, the zero-field Curie–Weiss law `curieWeiss N β 0` puts almost all
-of its mass near the two magnetisations `±m*(β)`, and the configurations of magnetisation near `0`
-are exponentially rare. The Glauber dynamics `MeasureTheory.Measure.glauber` changes one spin per
-step, so it moves the total spin `M = ∑ᵢ σᵢ` by at most `2`, and to pass from negative to
-nonnegative magnetisation it must cross the rare configurations with `M ∈ {-2, -1}`. This file
-turns that bottleneck into an exponential lower bound on the mixing time.
+Below the critical temperature, the zero-field Curie–Weiss law
+{forward_lean (ns := TauCeti.CurieWeiss)}`curieWeiss N β 0` puts almost all of its mass near the two
+magnetisations $`\pm m\cdot(\beta)`, and the configurations of magnetisation near $`0` are
+exponentially rare. The Glauber dynamics {name}`MeasureTheory.Measure.glauber` changes one spin per
+step, so it moves the total spin $`M = \sum_i \sigma_i` by at most $`2`, and to pass from negative
+to nonnegative magnetisation it must cross the rare configurations with $`M \in \{-2, -1\}`. This
+file turns that bottleneck into an exponential lower bound on the mixing time.
 
-The set `S = {m < 0}` has mass at most `1/2` by the spin-flip symmetry of the zero-field law. The
-mass that the stationary chain carries out of `S` in one step is at most the mass of the
-configurations with `-2 ≤ M < 0`, at most `2^N e^{2β} / Z_N` for `β ≥ 0`, while `S` contains the
-level `m_k = (N - 2 k)/N` and so has mass at least `exp (-N f_β(m_k)) / ((N + 1) Z_N)` by the
-binomial–entropy bound `TauCeti.CurieWeiss.exp_div_le_choose_mul_exp`. Their ratio bounds the
-bottleneck ratio `Φ(S)`, and the bottleneck bound
-`ProbabilityTheory.Kernel.ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le` turns it into a
-lower bound on the mixing time. For `β > 1` the free energy `f_β` is lower at `±m*(β)` than at `0`
-(`TauCeti.CurieWeiss.freeEnergy_spontaneousMagnetization_lt`), so the level nearest to `-m*(β)`
-makes `Φ(S)` exponentially small in `N`.
+The set $`S = \{m < 0\}` has mass at most $`1/2` by the spin-flip symmetry of the zero-field law.
+The mass that the stationary chain carries out of $`S` in one step is at most the mass of the
+configurations with $`-2 \le M < 0`, at most $`2^N e^{2\beta} / Z_N` for $`\beta \ge 0`, while $`S`
+contains the level $`m_k = (N - 2 k)/N` and so has mass at least
+$`\exp (-N f_{\beta}(m_k)) / ((N + 1) Z_N)` by the binomial–entropy bound
+{name}`TauCeti.CurieWeiss.exp_div_le_choose_mul_exp`. Their ratio bounds the bottleneck ratio
+$`\Phi(S)`, and the bottleneck bound
+{name}`ProbabilityTheory.Kernel.ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le` turns it into a
+lower bound on the mixing time. For $`\beta > 1` the free energy $`f_{\beta}` is lower at
+$`\pm m\cdot(\beta)` than at $`0`
+({name}`TauCeti.CurieWeiss.freeEnergy_spontaneousMagnetization_lt`), so the level nearest to
+$`-m\cdot(\beta)` makes $`\Phi(S)` exponentially small in $`N`.
 
 ## Main results
 
-* `TauCeti.CurieWeiss.bottleneckRatioOf_glauber_curieWeiss_le`: for `β ≥ 0` and a level
-  `m_k = (N - 2 k)/N < 0`, the bottleneck ratio of `{m < 0}` for the Glauber dynamics of the
-  zero-field law is at most `(N + 1) e^{2β} exp (N (f_β(m_k) - f_β(0)))`.
-* `TauCeti.CurieWeiss.exists_ceil_mul_exp_le_mixingTime_glauber_curieWeiss`: **slow mixing at low
-  temperature**. There is `C > 0` such that for every `β > 1` there is `r > 0` with
-  `⌈C e^{r N}⌉₊ ≤ t_mix(1/4)` for the Glauber dynamics of `curieWeiss N β 0` and every `N ≥ 1`.
+* {forward}`TauCeti.CurieWeiss.bottleneckRatioOf_glauber_curieWeiss_le`: for $`\beta \ge 0` and a
+  level $`m_k = (N - 2 k)/N < 0`, the bottleneck ratio of $`\{m < 0\}` for the Glauber dynamics of
+  the zero-field law is at most $`(N + 1) e^{2\beta} \exp (N (f_{\beta}(m_k) - f_{\beta}(0)))`.
+* {forward}`TauCeti.CurieWeiss.exists_ceil_mul_exp_le_mixingTime_glauber_curieWeiss`: *slow mixing
+  at low temperature*. There is $`C > 0` such that for every $`\beta > 1` there is $`r > 0` with
+  $`\lceil C e^{r N}\rceil_+ \le t_{\mathrm{mix}}(1/4)` for the Glauber dynamics of
+  {forward_lean (ns := TauCeti.CurieWeiss)}`curieWeiss N β 0` and every $`N \ge 1`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov chains and mixing times*,
-  second edition, American Mathematical Society, 2017, Theorem 15.4(ii) (the Glauber dynamics of
-  the Ising model on the complete graph at inverse temperature `α / n` with `α > 1`, which is
-  `curieWeiss n α 0`), whose proof estimates the binomial coefficients with Stirling's formula;
-  here the binomial–entropy bounds replace it.
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov chains and mixing times_,
+  second edition, American Mathematical Society, 2017, Theorem 15.4(ii) (the Glauber dynamics of the
+  Ising model on the complete graph at inverse temperature $`\alpha / n` with $`\alpha > 1`, which
+  is {forward_lean (ns := TauCeti.CurieWeiss)}`curieWeiss n α 0`), whose proof estimates the
+  binomial coefficients with Stirling's formula; here the binomial–entropy bounds replace it.
 * S. Friedli and Y. Velenik, *Statistical mechanics of lattice systems: a concrete mathematical
   introduction*, Cambridge University Press, 2017, Theorem 2.2, for the two peaks of the law of
   the magnetisation.
@@ -64,9 +71,9 @@ variable {N : ℕ} {β : ℝ}
 
 /-! ### The bottleneck at zero magnetisation -/
 
-/-- One step of the Glauber dynamics changes the total spin by at most `2`. So the mass that the
+/-- One step of the Glauber dynamics changes the total spin by at most $`2`. So the mass that the
 stationary chain carries in one step from negative to nonnegative total spin is at most the mass
-of the configurations with total spin in `[-2, 0)`. -/
+of the configurations with total spin in $`[-2, 0)`. -/
 private theorem measureReal_compProd_glauber_le (hN : 0 < N) (β h : ℝ) :
     (curieWeiss N β h ⊗ₘ (curieWeiss N β h).glauber).real
         ({x | ∑ i, spin x i < 0} ×ˢ {x | ∑ i, spin x i < 0}ᶜ) ≤
@@ -98,8 +105,8 @@ private theorem measureReal_compProd_glauber_le (hN : 0 < N) (β h : ℝ) :
       rw [lintegral_indicator_one MeasurableSet.of_discrete,
         Measure.restrict_apply MeasurableSet.of_discrete]
 
-/-- At zero field and `β ≥ 0`, each configuration with total spin in `[-2, 0)` has weight at most
-`e^{2β}`, so together they have mass at most `2^N e^{2β} / Z_N`. -/
+/-- At zero field and $`\beta \ge 0`, each configuration with total spin in $`[-2, 0)` has weight at
+most $`e^{2\beta}`, so together they have mass at most $`2^N e^{2\beta} / Z_N`. -/
 private theorem measureReal_le_two_pow_mul_exp_div (hβ : 0 ≤ β) (hN : 0 < N) :
     (curieWeiss N β 0).real ({x | -2 ≤ ∑ i, spin x i} ∩ {x | ∑ i, spin x i < 0}) ≤
       2 ^ N * exp (2 * β) / partitionFunction N β 0 := by
@@ -130,8 +137,8 @@ private theorem measureReal_le_two_pow_mul_exp_div (hβ : 0 ≤ β) (hN : 0 < N)
           (div_nonneg (exp_pos _).le (partitionFunction_pos N β 0).le)
     _ = 2 ^ N * exp (2 * β) / partitionFunction N β 0 := by ring
 
-/-- At zero field, the set `{m < 0}` contains the level `m_k = (N - 2 k)/N` whenever `N < 2 k`, so
-its mass is at least `exp (-N f_β(m_k)) / ((N + 1) Z_N)`. -/
+/-- At zero field, the set $`\{m < 0\}` contains the level $`m_k = (N - 2 k)/N` whenever
+{lean}`N < 2 * k`, so its mass is at least $`\exp (-N f_{\beta}(m_k)) / ((N + 1) Z_N)`. -/
 private theorem exp_div_le_measureReal_magnetization_neg (β : ℝ) {k : ℕ} (hk : k ≤ N)
     (hkN : N < 2 * k) :
     exp (N * -freeEnergy β (((N : ℝ) - 2 * k) / N)) / (N + 1) / partitionFunction N β 0 ≤
@@ -149,8 +156,8 @@ private theorem exp_div_le_measureReal_magnetization_neg (β : ℝ) {k : ℕ} (h
     _ ≤ (curieWeiss N β 0).real {x | magnetization x < 0} :=
         measureReal_mono fun x (hx : magnetization x = _) ↦ (hx ▸ hm : magnetization x < 0)
 
-/-- At zero field, the set `{m < 0}` has mass at most `1/2`: the spin-flip symmetry gives it the
-mass of the disjoint set `{m > 0}`. -/
+/-- At zero field, the set $`\{m < 0\}` has mass at most $`1/2`: the spin-flip symmetry gives it the
+mass of the disjoint set $`\{m > 0\}`. -/
 private theorem measureReal_magnetization_neg_le (N : ℕ) (β : ℝ) :
     (curieWeiss N β 0).real {x | magnetization x < 0} ≤ 1 / 2 := by
   set μ := curieWeiss N β 0
@@ -165,10 +172,10 @@ private theorem measureReal_magnetization_neg_le (N : ℕ) (β : ℝ) :
     measureReal_le_one
   linarith
 
-/-- **The bottleneck at zero magnetisation.** For `β ≥ 0` and a level `m_k = (N - 2 k)/N < 0`, the
-bottleneck ratio of the set `{m < 0}` for the Glauber dynamics of the zero-field Curie–Weiss law
-is at most `(N + 1) e^{2β} exp (N (f_β(m_k) - f_β(0)))`, where `f_β` is the mean-field free
-energy. -/
+/-- *The bottleneck at zero magnetisation.* For $`\beta \ge 0` and a level $`m_k = (N - 2 k)/N < 0`,
+the bottleneck ratio of the set $`\{m < 0\}` for the Glauber dynamics of the zero-field Curie–Weiss
+law is at most $`(N + 1) e^{2\beta} \exp (N (f_{\beta}(m_k) - f_{\beta}(0)))`, where $`f_{\beta}` is
+the mean-field free energy. -/
 theorem bottleneckRatioOf_glauber_curieWeiss_le (hβ : 0 ≤ β) {k : ℕ} (hk : k ≤ N)
     (hkN : N < 2 * k) :
     (curieWeiss N β 0).glauber.bottleneckRatioOf (curieWeiss N β 0)
@@ -198,8 +205,8 @@ theorem bottleneckRatioOf_glauber_curieWeiss_le (hβ : 0 ≤ β) {k : ℕ} (hk :
         rw [h₁, h₂]
         field_simp
 
-/-- At zero field, an upper bound `b` on the bottleneck ratio of `{m < 0}` gives the lower bound
-`⌈1/(4 b)⌉₊` on the mixing time of the Glauber dynamics. -/
+/-- At zero field, an upper bound {lean}`b` on the bottleneck ratio of $`\{m < 0\}` gives the lower
+bound $`\lceil1/(4 b)\rceil_+` on the mixing time of the Glauber dynamics. -/
 private theorem ceil_one_div_four_mul_le_mixingTime (hN : 0 < N) (β : ℝ) {b : ℝ}
     (hb : (curieWeiss N β 0).glauber.bottleneckRatioOf (curieWeiss N β 0)
       {x | magnetization x < 0} ≤ b) :
@@ -218,9 +225,9 @@ private theorem ceil_one_div_four_mul_le_mixingTime (hN : 0 < N) (β : ℝ) {b :
 
 /-! ### Exponentially slow mixing below the critical temperature -/
 
-/-- For `β > 1` there is `δ > 0` such that, for all large `N`, some level `m_k < 0` has free
-energy at least `δ` below that of `0`: the levels `m_k` nearest to `-m*(β)` tend to `-m*(β)`,
-where the free energy is lower than at `0`. -/
+/-- For $`\beta > 1` there is $`\delta > 0` such that, for all large $`N`, some level $`m_k < 0` has
+free energy at least $`\delta` below that of $`0`: the levels $`m_k` nearest to $`-m\cdot(\beta)`
+tend to $`-m\cdot(\beta)`, where the free energy is lower than at $`0`. -/
 private theorem exists_eventually_freeEnergy_sub_le (hβ : 1 < β) :
     ∃ δ > 0, ∀ᶠ N : ℕ in atTop, ∃ k ≤ N, N < 2 * k ∧
       freeEnergy β (((N : ℝ) - 2 * k) / N) - freeEnergy β 0 ≤ -δ := by
@@ -262,7 +269,7 @@ private theorem exists_eventually_freeEnergy_sub_le (hβ : 1 < β) :
   · simp only [δ] at hfN ⊢
     linarith
 
-/-- For `b > 0`, eventually `(N + 1) e^{2β} ≤ e^{b N} / 2`. -/
+/-- For $`b > 0`, eventually $`(N + 1) e^{2\beta} \le e^{b N} / 2`. -/
 private theorem eventually_add_one_mul_exp_le (β : ℝ) {b : ℝ} (hb : 0 < b) :
     ∀ᶠ N : ℕ in atTop, ((N : ℝ) + 1) * exp (2 * β) ≤ exp (b * N) / 2 := by
   have h := (isLittleO_pow_exp_pos_mul_atTop 1 hb).bound
@@ -274,9 +281,9 @@ private theorem eventually_add_one_mul_exp_le (β : ℝ) {b : ℝ} (hb : 0 < b) 
     _ ≤ 2 * (1 / (4 * exp (2 * β)) * exp (b * N)) * exp (2 * β) := by gcongr
     _ = exp (b * N) / 2 := by field_simp; ring
 
-/-- If some level `m_k < 0` has free energy at least `δ` below that of `0` and
-`(N + 1) e^{2β} ≤ e^{δ N / 2} / 2`, then `Φ({m < 0}) ≤ e^{-δ N / 2} / 2`, so the mixing time of
-the Glauber dynamics is at least `⌈e^{δ N / 2} / 2⌉₊`. -/
+/-- If some level $`m_k < 0` has free energy at least {lean}`δ` below that of $`0` and
+$`(N + 1) e^{2\beta} \le e^{\delta N / 2} / 2`, then $`\Phi(\{m < 0\}) \le e^{-\delta N / 2} / 2`,
+so the mixing time of the Glauber dynamics is at least $`\lceil e^{\delta N / 2} / 2\rceil_+`. -/
 private theorem ceil_half_mul_exp_le_mixingTime (hβ : 0 ≤ β) {δ : ℝ} {k : ℕ} (hk : k ≤ N)
     (hkN : N < 2 * k) (hf : freeEnergy β (((N : ℝ) - 2 * k) / N) - freeEnergy β 0 ≤ -δ)
     (hexp : ((N : ℝ) + 1) * exp (2 * β) ≤ exp (δ / 2 * N) / 2) :
@@ -302,9 +309,9 @@ private theorem ceil_half_mul_exp_le_mixingTime (hβ : 0 ≤ β) {δ : ℝ} {k :
   exact ceil_one_div_four_mul_le_mixingTime (by omega) β
     ((bottleneckRatioOf_glauber_curieWeiss_le hβ hk hkN).trans hb)
 
-/-- **Slow mixing of the Curie–Weiss model at low temperature.** There is `C > 0` such that for
-every `β > 1` there is `r > 0` for which the Glauber dynamics of the zero-field Curie–Weiss law on
-`N ≥ 1` spins has mixing time `t_mix(1/4) ≥ ⌈C e^{r N}⌉₊`. -/
+/-- *Slow mixing of the Curie–Weiss model at low temperature.* There is $`C > 0` such that for every
+$`\beta > 1` there is $`r > 0` for which the Glauber dynamics of the zero-field Curie–Weiss law on
+$`N \ge 1` spins has mixing time $`t_{\mathrm{mix}}(1/4) \ge \lceil C e^{r N}\rceil_+`. -/
 theorem exists_ceil_mul_exp_le_mixingTime_glauber_curieWeiss :
     ∃ C > 0, ∀ β > 1, ∃ r > 0, ∀ N : ℕ, 1 ≤ N →
       (⌈C * exp (r * N)⌉₊ : ℕ∞) ≤

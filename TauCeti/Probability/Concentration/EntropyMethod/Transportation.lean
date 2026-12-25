@@ -10,13 +10,16 @@ public import TauCeti.InformationTheory.KullbackLeibler.Tilted
 import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.Probability.Moments.SubGamma
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transportation lemma
 
-A centered random variable has a one-sided sub-Gaussian moment generating function with
-variance proxy `v` exactly when changing the reference probability measure from `μ` to `ν`
-increases its mean by at most `√(2 v D(ν ‖ μ))`. Only changes of measure with finite relative
+A centered random variable has a one-sided sub-Gaussian moment generating function with variance
+proxy $`v` exactly when changing the reference probability measure from $`\mu` to $`\nu` increases
+its mean by at most $`\sqrt{2 v D(\nu \| \mu)}`. Only changes of measure with finite relative
 entropy and an integrable observable are tested. This is the scalar bridge between exponential
 moment bounds and transport-entropy inequalities.
 
@@ -27,12 +30,12 @@ observable. The variance proxy may be zero.
 
 ## Main results
 
-* `TauCeti.HasSubgammaMGF.integral_sub_le_sqrt_klDiv`: the change-of-measure bound.
-* `TauCeti.hasSubgammaMGF_zero_iff_forall_klDiv`: the transportation lemma.
+* {forward}`TauCeti.HasSubgammaMGF.integral_sub_le_sqrt_klDiv`: the change-of-measure bound.
+* {forward}`TauCeti.hasSubgammaMGF_zero_iff_forall_klDiv`: the transportation lemma.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press,
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press,
   2013, Lemma 4.18 (p. 101).
 -/
 
@@ -139,9 +142,9 @@ private theorem mgf_le_of_forall_klDiv [IsProbabilityMeasure μ] (hZ : Integrabl
   rw [← ofReal_integral_eq_lintegral_ofReal hiZ (ae_of_all _ fun x ↦ exp_nonneg _)] at hb
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 hb
 
-/-- **The transportation lemma.** An integrable observable has centered one-sided sub-Gaussian
+/-- *The transportation lemma.* An integrable observable has centered one-sided sub-Gaussian
 exponential moments exactly when every probability measure of finite relative entropy under
-which it is integrable increases its mean by at most `√(2 v D(ν ‖ μ))`.
+which it is integrable increases its mean by at most $`\sqrt{2 v D(\nu \| \mu)}`.
 
 Absolute continuity is implicit in finite relative entropy. -/
 theorem hasSubgammaMGF_zero_iff_forall_klDiv [IsProbabilityMeasure μ] (hZ : Integrable Z μ) :

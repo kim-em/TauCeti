@@ -12,47 +12,56 @@ public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.Order.Partition.Finpartition
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutations acting on finite partitions
 
-The permutations of a finite type `α` act on the finite partitions of `α`, moving every part along
-the permutation (`Finpartition.parts_perm_smul`). This file describes when two partitions lie in
-one orbit, compatibly with colourings of the points.
+The permutations of a finite type $`\alpha` act on the finite partitions of $`\alpha`, moving every
+part along the permutation ({forward}`Finpartition.parts_perm_smul`). This file describes when two
+partitions lie in one orbit, compatibly with colourings of the points.
 
-A colouring `κ : α → C` gives every part `B` of a partition `P` the multiset of the colours of its
-points, and `P` the multiset of these multisets, its *colour pattern*. If the colour pattern of `P`
-under `κ` is that of `Q` under `κ'`, then some permutation `σ` moves `P` onto `Q` and carries `κ`
-to `κ'`, in the sense that `κ' ∘ σ = κ` (`Finpartition.exists_perm_smul_eq_of_map_map_eq`): match
+A colouring $`\kappa : \alpha \to C` gives every part $`B` of a partition $`P` the multiset of the
+colours of its points, and $`P` the multiset of these multisets, its _colour pattern_. If the colour
+pattern of $`P` under $`\kappa` is that of $`Q` under $`\kappa'`, then some permutation $`\sigma`
+moves $`P` onto $`Q` and carries $`\kappa` to $`\kappa'`, in the sense that
+$`\kappa' \circ \sigma = \kappa` ({forward}`Finpartition.exists_perm_smul_eq_of_map_map_eq`): match
 the parts with the same colour multisets, and inside matched parts the points of the same colour.
 
 Two consequences:
 
-* the partitions of `α` all of whose parts have `m` elements form a single orbit
-  (`Finpartition.partCardSubMulAction`, with its `MulAction.IsPretransitive` instance), as with
-  constant colourings all such partitions have the same colour pattern;
-* for such a partition `P`, two colourings `c c' : α → C` lie in one orbit of the stabilizer of `P`,
-  acting on colourings by precomposition through `DomMulAct`, exactly when they give `P` the same
-  colour pattern; every multiset of `#P.parts` multisets of `m` colours is a colour pattern. So the
-  orbits of the stabilizer on the colourings are the multisets of `#P.parts` multisets of `m`
-  colours (`Finpartition.orbitRelQuotientEquivSym`).
+* the partitions of $`\alpha` all of whose parts have $`m` elements form a single orbit
+  ({forward}`Finpartition.partCardSubMulAction`, with its {name}`MulAction.IsPretransitive`
+  instance), as with constant colourings all such partitions have the same colour pattern;
+* for such a partition $`P`, two colourings $`c c' : \alpha \to C` lie in one orbit of the
+  stabilizer of $`P`, acting on colourings by precomposition through {name}`DomMulAct`, exactly when
+  they give $`P` the same colour pattern; every multiset of $`\#\operatorname{parts}(P)` multisets
+  of $`m` colours is a colour pattern. So the orbits of the stabilizer on the colourings are the
+  multisets of $`\#\operatorname{parts}(P)` multisets of $`m` colours
+  ({forward}`Finpartition.orbitRelQuotientEquivSym`).
 
 The second is the orbit count behind the cycle index of the stabilizer of a partition into blocks
 of equal size, an imprimitive wreath product of symmetric groups.
 
 ## Main definitions
 
-* `Finpartition.instMulActionPerm`: the action of `Equiv.Perm α` on `Finpartition univ`.
-* `Finpartition.partCardSubMulAction α m`: the partitions of `α` into parts of `m` elements.
-* `Finpartition.orbitRelQuotientEquivSym`: the orbits of the stabilizer of a partition into parts
-  of `m` elements on the colourings are the multisets of `#P.parts` multisets of `m` colours.
+* {forward}`Finpartition.instMulActionPerm`: the action of {forward_lean}`Equiv.Perm α` on
+  {name}`Finpartition` of {name}`Finset.univ`.
+* {forward}`Finpartition.partCardSubMulAction` of $`\alpha` and $`m`: the partitions of
+  $`\alpha` into parts of $`m` elements.
+* {forward}`Finpartition.orbitRelQuotientEquivSym`: the orbits of the stabilizer of a partition into
+  parts of $`m` elements on the colourings are the multisets of $`\#\operatorname{parts}(P)`
+  multisets of $`m` colours.
 
 ## Main results
 
-* `Finpartition.parts_perm_smul`, `Finpartition.part_perm_smul`: the parts of `σ • P`.
-* `Finpartition.exists_perm_smul_eq_of_map_map_eq`: partitions with the same colour pattern are
-  moved onto each other by a colour-preserving permutation.
-* `Finpartition.orbitRel_domMulAct_stabilizer_iff`: two colourings lie in one orbit of the
+* {forward}`Finpartition.parts_perm_smul`, {forward}`Finpartition.part_perm_smul`: the parts of
+  $`\sigma \cdot P`.
+* {forward}`Finpartition.exists_perm_smul_eq_of_map_map_eq`: partitions with the same colour pattern
+  are moved onto each other by a colour-preserving permutation.
+* {forward}`Finpartition.orbitRel_domMulAct_stabilizer_iff`: two colourings lie in one orbit of the
   stabilizer of a partition exactly when they give it the same colour pattern.
 -/
 
@@ -66,8 +75,8 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /-! ### The action -/
 
-/-- The permutations of `α` act on the finite partitions of `α`, moving every part along the
-permutation. -/
+/-- The permutations of {lean}`α` act on the finite partitions of {lean}`α`, moving every part along
+the permutation. -/
 instance instMulActionPerm : MulAction (Equiv.Perm α) (Finpartition (univ : Finset α)) where
   smul σ P := (P.copy (image_univ_equiv σ.symm).symm).comap σ.symm
   one_smul P := Finpartition.ext <| (parts_comap_copy_equiv P (1 : Equiv.Perm α).symm).trans <| by
@@ -79,17 +88,19 @@ instance instMulActionPerm : MulAction (Equiv.Perm α) (Finpartition (univ : Fin
       simp [map_map, Equiv.Perm.mul_def, Equiv.trans_toEmbedding])
       (parts_comap_copy_equiv ((P.copy (image_univ_equiv τ.symm).symm).comap τ.symm) σ.symm).symm
 
-/-- **The parts of `σ • P`** are the images of the parts of `P` under `σ`. -/
+/-- *The parts of $`\sigma \cdot P`* are the images of the parts of {lean}`P` under {lean}`σ`. -/
 theorem parts_perm_smul (σ : Equiv.Perm α) (P : Finpartition (univ : Finset α)) :
     (σ • P).parts = P.parts.image fun B => B.map σ.toEmbedding :=
   (parts_comap_copy_equiv P σ.symm).trans <| by rw [Equiv.symm_symm]
 
-/-- The multiset of parts of `σ • P` is the multiset of the images of the parts of `P`. -/
+/-- The multiset of parts of $`\sigma \cdot P` is the multiset of the images of the parts of
+{lean}`P`. -/
 theorem parts_val_perm_smul (σ : Equiv.Perm α) (P : Finpartition (univ : Finset α)) :
     (σ • P).parts.val = P.parts.val.map fun B => B.map σ.toEmbedding := by
   rw [parts_perm_smul, image_val_of_injOn fun _ _ _ _ h => map_injective σ.toEmbedding h]
 
-/-- **The part of `σ • P` through `σ x`** is the image under `σ` of the part of `P` through `x`. -/
+/-- *The part of $`\sigma \cdot P` through {lean}`σ x`* is the image under {lean}`σ` of the part of
+{lean}`P` through {lean}`x`. -/
 @[simp]
 theorem part_perm_smul (σ : Equiv.Perm α) (P : Finpartition (univ : Finset α)) (x : α) :
     (σ • P).part (σ x) = (P.part x).map σ.toEmbedding := by
@@ -98,8 +109,8 @@ theorem part_perm_smul (σ : Equiv.Perm α) (P : Finpartition (univ : Finset α)
 
 /-! ### Colour patterns -/
 
-/-- Labelling the points of a part `B` of `P` by a function of their part and by their colour
-labels the colours of `B` by the value at `B`. -/
+/-- Labelling the points of a part {lean}`B` of {lean}`P` by a function of their part and by their
+colour labels the colours of {lean}`B` by the value at {lean}`B`. -/
 private theorem map_val_partOf_prod_eq {β C : Type*} {P : Finpartition (univ : Finset α)}
     (g : P.parts → β) (κ : α → C) (B : P.parts) :
     B.val.val.map (fun x => (g (P.partOf (mem_univ x)), κ x)) =
@@ -108,10 +119,11 @@ private theorem map_val_partOf_prod_eq {β C : Type*} {P : Finpartition (univ : 
   exact Multiset.map_congr rfl fun x hx => by
     simp only [Function.comp_apply, (P.partOf_eq_iff (mem_univ x)).2 hx]
 
-/-- **Partitions with the same colour pattern are conjugate by a colour-preserving permutation.**
-Let `κ κ' : α → C` be colourings. If the multiset of the colour multisets of the parts of `P` under
-`κ` is that of `Q` under `κ'`, then some permutation `σ` moves `P` onto `Q` and carries `κ` to
-`κ'`: `κ' ∘ σ = κ`. -/
+/-- *Partitions with the same colour pattern are conjugate by a colour-preserving permutation.* Let
+$`\kappa \kappa' : \alpha \to C` be colourings. If the multiset of the colour multisets of the parts
+of {lean}`P` under {lean}`κ` is that of {lean}`Q` under {lean}`κ'`, then some permutation $`\sigma`
+moves {lean}`P` onto {lean}`Q` and carries {lean}`κ` to {lean}`κ'`:
+$`\kappa' \circ \sigma = \kappa`. -/
 theorem exists_perm_smul_eq_of_map_map_eq {C : Type*} {P Q : Finpartition (univ : Finset α)}
     {κ κ' : α → C}
     (h : P.parts.val.map (fun B => B.val.map κ) = Q.parts.val.map fun B => B.val.map κ') :
@@ -153,8 +165,8 @@ theorem exists_perm_smul_eq_of_map_map_eq {C : Type*} {P Q : Finpartition (univ 
 variable {m : ℕ}
 
 variable (α m) in
-/-- The finite partitions of `α` all of whose parts have `m` elements, a set stable under the
-permutations of `α`. -/
+/-- The finite partitions of {lean}`α` all of whose parts have {lean}`m` elements, a set stable
+under the permutations of {lean}`α`. -/
 def partCardSubMulAction : SubMulAction (Equiv.Perm α) (Finpartition (univ : Finset α)) where
   carrier := {P | ∀ B ∈ P.parts, #B = m}
   smul_mem' σ P hP B hB := by
@@ -167,7 +179,7 @@ theorem mem_partCardSubMulAction {P : Finpartition (univ : Finset α)} :
     P ∈ partCardSubMulAction α m ↔ ∀ B ∈ P.parts, #B = m :=
   Iff.rfl
 
-/-- **The partitions of `α` into parts of `m` elements form one orbit.** -/
+/-- *The partitions of {lean}`α` into parts of {lean}`m` elements form one orbit.* -/
 instance : IsPretransitive (Equiv.Perm α) (partCardSubMulAction α m) where
   exists_smul_eq P Q := by
     -- For constant colourings both colour patterns consist of `Fintype.card α / m` copies of the
@@ -185,8 +197,8 @@ instance : IsPretransitive (Equiv.Perm α) (partCardSubMulAction α m) where
 
 variable {C : Type*}
 
-/-- **Two colourings lie in one orbit of the stabilizer of a partition** `P`, acting on colourings
-by precomposition, exactly when they give `P` the same colour pattern. -/
+/-- *Two colourings lie in one orbit of the stabilizer of a partition* {lean}`P`, acting on
+colourings by precomposition, exactly when they give {lean}`P` the same colour pattern. -/
 theorem orbitRel_domMulAct_stabilizer_iff {P : Finpartition (univ : Finset α)} {c c' : α → C} :
     orbitRel (stabilizer (Equiv.Perm α) P)ᵈᵐᵃ (α → C) c c' ↔
       P.parts.val.map (fun B => B.val.map c) = P.parts.val.map fun B => B.val.map c' := by
@@ -208,8 +220,8 @@ theorem orbitRel_domMulAct_stabilizer_iff {P : Finpartition (univ : Finset α)} 
     exact ⟨DomMulAct.mk ⟨σ, hσP⟩, funext fun x =>
       (DomMulAct.smul_apply _ c' x).trans (congrFun hσc x)⟩
 
-/-- **Every multiset of `#P.parts` multisets of `m` colours is a colour pattern** of a partition
-`P` into parts of `m` elements. -/
+/-- *Every multiset of {lean}`#P.parts` multisets of {lean}`m` colours is a colour pattern* of a
+partition {lean}`P` into parts of {lean}`m` elements. -/
 theorem exists_map_map_eq {P : Finpartition (univ : Finset α)} (hP : ∀ B ∈ P.parts, #B = m)
     {t : Multiset (Multiset C)} (ht : Multiset.card t = #P.parts)
     (hts : ∀ s ∈ t, Multiset.card s = m) :
@@ -234,8 +246,8 @@ theorem exists_map_map_eq {P : Finpartition (univ : Finset α)} (hP : ∀ B ∈ 
   rw [← hcB, ← Multiset.attach_map_val' B.val.val, ← attach_val, ← univ_eq_attach]
   exact Multiset.map_congr rfl fun x _ => hc B x.val x.property
 
-/-- The colour pattern of a partition `P` into parts of `m` elements under a colouring, as a
-multiset of `#P.parts` multisets of `m` colours. -/
+/-- The colour pattern of a partition {lean}`P` into parts of {lean}`m` elements under a colouring,
+as a multiset of {lean}`#P.parts` multisets of {lean}`m` colours. -/
 private def colourPattern {P : Finpartition (univ : Finset α)} (hP : ∀ B ∈ P.parts, #B = m)
     (c : α → C) : Sym (Sym C m) #P.parts :=
   Sym.mk (P.parts.attach.val.map fun B =>
@@ -256,10 +268,10 @@ private theorem colourPattern_eq_iff {P : Finpartition (univ : Finset α)}
   rw [← map_coe_colourPattern hP, ← map_coe_colourPattern hP,
     (Multiset.map_injective Sym.coe_injective).eq_iff, Sym.coe_inj]
 
-/-- **The orbits of the stabilizer of a partition on the colourings**: for a partition `P` of `α`
-into parts of `m` elements, the orbits of its stabilizer on the colourings `α → C`, acting by
-precomposition, correspond to the multisets of `#P.parts` multisets of `m` colours, by taking the
-colour multisets of the parts. -/
+/-- *The orbits of the stabilizer of a partition on the colourings*: for a partition {lean}`P` of
+{lean}`α` into parts of {lean}`m` elements, the orbits of its stabilizer on the colourings
+$`\alpha \to C`, acting by precomposition, correspond to the multisets of {lean}`#P.parts` multisets
+of {lean}`m` colours, by taking the colour multisets of the parts. -/
 noncomputable def orbitRelQuotientEquivSym {P : Finpartition (univ : Finset α)}
     (hP : ∀ B ∈ P.parts, #B = m) :
     orbitRel.Quotient (stabilizer (Equiv.Perm α) P)ᵈᵐᵃ (α → C) ≃ Sym (Sym C m) #P.parts :=
@@ -278,7 +290,8 @@ noncomputable def orbitRelQuotientEquivSym {P : Finpartition (univ : Finset α)}
         rw [← map_coe_colourPattern hP] at hc
         exact Sym.coe_inj.1 (Multiset.map_injective Sym.coe_injective hc)⟩
 
-/-- The orbit of a colouring `c` corresponds to the colour pattern of `P` under `c`. -/
+/-- The orbit of a colouring {lean}`c` corresponds to the colour pattern of {lean}`P` under
+{lean}`c`. -/
 theorem map_coe_orbitRelQuotientEquivSym_mk {P : Finpartition (univ : Finset α)}
     (hP : ∀ B ∈ P.parts, #B = m) (c : α → C) :
     (orbitRelQuotientEquivSym hP (Quotient.mk'' c) : Multiset (Sym C m)).map

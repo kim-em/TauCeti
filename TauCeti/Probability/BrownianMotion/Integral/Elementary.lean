@@ -10,19 +10,22 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Order.Monotone.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry for elementary Brownian integrals
 
 For a Brownian motion relative to a filtration, an elementary integral on a deterministic
-nondecreasing grid is the sum `∑ i < n, ξ i * (W (τ (i+1)) - W (τ i))`, where the height
-`ξ i` is measurable at the left endpoint `τ i`. This file proves that these sums are square
+nondecreasing grid is the sum $`\sum_{i < n} \xi_i (W(\tau(i+1)) - W(\tau(i)))`, where the height
+$`\xi i` is measurable at the left endpoint $`\tau i`. This file proves that these sums are square
 integrable and that their second moments equal
-`∑ i < n, E[(ξ i)²] * (τ (i+1) - τ i)`.
+$`\sum_{i < n} E[(\xi_i)^2] (\tau(i+1) - \tau(i))`.
 
-The one-interval identity is proved for an affine multiplier: for a height `ξ` known at `s`,
-`E[(ξ (a + σ (W t - W s)))²] = E[ξ²] (a² + σ² (t - s))`
-(`TauCeti.Probability.IsFilteredPreBrownianReal.integral_sq_mul_add_mul_sub`).
+The one-interval identity is proved for an affine multiplier: for a height $`\xi` known at $`s`,
+$`E[(\xi (a + \sigma (W t - W s)))^2] = E[\xi^2] (a^2 + \sigma^2 (t - s))`
+({forward}`TauCeti.Probability.IsFilteredPreBrownianReal.integral_sq_mul_add_mul_sub`).
 
 The heights need only be square integrable, not bounded or mutually independent. Distinct
 weighted increments are orthogonal because the later Brownian increment is centered and
@@ -33,8 +36,8 @@ conditions are needed.
 
 The isometry also holds for finite families of pairwise chronologically disjoint intervals,
 without an order on their index type. Its arbitrary-observation-time version truncates both
-endpoints at `T`, while keeping each height measurable at its original left endpoint. Intervals
-not yet started contribute zero, so future heights need not be measurable at `T`.
+endpoints at $`T`, while keeping each height measurable at its original left endpoint. Intervals
+not yet started contribute zero, so future heights need not be measurable at $`T`.
 
 These are the elementary isometry and orthogonality identities used to extend the Brownian
 integral by completion and compute its second moment at each observation time. No integral for
@@ -42,7 +45,7 @@ general predictable processes is constructed here.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 
@@ -79,11 +82,12 @@ theorem integral_mul_sub_eq_zero (hW : IsFilteredPreBrownianReal ℱ W P) (hst :
       (hW.hasLaw_sub_of_le hst).integral_eq.trans integral_id_gaussianReal
   simpa only [Pi.sub_apply, hmean, mul_zero] using h
 
-/-- **Second moment of an affine Brownian multiplier.** For a height `ξ` measurable at the left
-endpoint `s` and constants `a`, `σ`, the multiplier `a + σ (W t - W s)` is independent of `ξ` and
-has second moment `a² + σ² (t - s)`, so
-`E[(ξ (a + σ (W t - W s)))²] = E[ξ²] (a² + σ² (t - s))`. No integrability is required;
-nonintegrable squares have Bochner integral zero. -/
+/-- *Second moment of an affine Brownian multiplier.* For a height {lean}`ξ` measurable at the left
+endpoint {lean}`s` and constants {lean}`a`, {lean}`σ`, the multiplier
+{lean}`fun ω => a + σ * (W t ω - W s ω)` is independent of {lean}`ξ` and has second moment
+$`a^2 + \sigma^2 (t - s)`, so
+$`E[(\xi (a + \sigma (W t - W s)))^2] = E[\xi^2] (a^2 + \sigma^2 (t - s))`. No integrability is
+required; nonintegrable squares have Bochner integral zero. -/
 theorem integral_sq_mul_add_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P) (hst : s ≤ t)
     (hξ : StronglyMeasurable[ℱ s] ξ) (a σ : ℝ) :
     ∫ ω, (ξ ω * (a + σ * (W t ω - W s ω))) ^ 2 ∂P =
@@ -113,7 +117,7 @@ theorem integral_sq_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P) (hst : s �
 
 /-- The product of weighted Brownian increments on ordered disjoint intervals has integral zero.
 The heights need only be measurable at their respective left endpoints; in the square-integrable
-case this is orthogonality in `L²`. -/
+case this is orthogonality in $`L^2`. -/
 theorem integral_mul_sub_mul_mul_sub_eq_zero (hW : IsFilteredPreBrownianReal ℱ W P)
     (huv : u ≤ v) (hvs : v ≤ s) (hst : s ≤ t)
     (hξ : StronglyMeasurable[ℱ u] ξ) (hη : StronglyMeasurable[ℱ s] η) :
@@ -125,7 +129,7 @@ theorem integral_mul_sub_mul_mul_sub_eq_zero (hW : IsFilteredPreBrownianReal ℱ
   simpa only [mul_assoc] using hW.integral_mul_sub_eq_zero hst hknown
 
 /-- A finite sum of weighted Brownian increments with square-integrable left-endpoint
-heights lies in `L²`. No disjointness of the intervals is required. -/
+heights lies in $`L^2`. No disjointness of the intervals is required. -/
 theorem memLp_sum_mul_sub_of_le (hW : IsFilteredPreBrownianReal ℱ W P)
     {ι : Type*} (I : Finset ι) {s t : ι → ℝ≥0} {X : ι → Ω → ℝ}
     (hst : ∀ i ∈ I, s i ≤ t i)
@@ -134,10 +138,10 @@ theorem memLp_sum_mul_sub_of_le (hW : IsFilteredPreBrownianReal ℱ W P)
     MemLp (fun ω => ∑ i ∈ I, X i ω * (W (t i) ω - W (s i) ω)) 2 P :=
   memLp_finsetSum _ fun i hi => hW.memLp_mul_sub (hst i hi) (hX i hi) (hXi i hi)
 
-/-- **The elementary Brownian isometry for disjoint interval families.** The second moment
+/-- *The elementary Brownian isometry for disjoint interval families.* The second moment
 of a finite sum of weighted increments equals the sum of the expected squared heights times
 the interval lengths. The intervals are pairwise chronologically disjoint, but their index type
-need not be ordered. Heights are known at their own left endpoints and belong to `L²`;
+need not be ordered. Heights are known at their own left endpoints and belong to $`L^2`;
 no independence between heights is assumed. Empty families and zero-length intervals are allowed. -/
 theorem integral_sq_sum_mul_sub_of_pairwise_disjoint (hW : IsFilteredPreBrownianReal ℱ W P)
     {ι : Type*} (I : Finset ι) {s t : ι → ℝ≥0} {X : ι → Ω → ℝ}
@@ -163,7 +167,7 @@ theorem integral_sq_sum_mul_sub_of_pairwise_disjoint (hW : IsFilteredPreBrownian
 
 variable {τ : ℕ → ℝ≥0} {n : ℕ} {a : ℕ → Ω → ℝ}
 
-/-- An elementary Brownian integral with square-integrable predictable heights lies in `L²`.
+/-- An elementary Brownian integral with square-integrable predictable heights lies in $`L^2`.
 Grid monotonicity is required only through its last endpoint. -/
 theorem memLp_sum_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -175,7 +179,7 @@ theorem memLp_sum_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
       (Set.mem_Iic.mpr (Nat.succ_le_of_lt (mem_range.mp hi))) (Nat.le_succ i))
     (fun i hi => ha i (mem_range.mp hi)) (fun i hi => ha₂ i (mem_range.mp hi))
 
-/-- **The elementary Brownian isometry.** The second moment of a finite predictable
+/-- *The elementary Brownian isometry.* The second moment of a finite predictable
 increment sum is the sum of the expected squared heights times the interval lengths.
 No independence between the heights and no strictness of the grid is assumed. -/
 theorem integral_sq_sum_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -191,7 +195,7 @@ theorem integral_sq_sum_mul_sub (hW : IsFilteredPreBrownianReal ℱ W P)
   simpa only [coe_range] using hτ.pairwise_succ_le_or_succ_le
 
 /-- A finite sum of weighted Brownian increments truncated at an observation time lies in
-`L²`. Heights need only be measurable at their original left endpoints: intervals not yet
+$`L^2`. Heights need only be measurable at their original left endpoints: intervals not yet
 started contribute zero. No disjointness of the intervals is required. -/
 theorem memLp_sum_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)
     {ι : Type*} (I : Finset ι) {s t : ι → ℝ≥0} {X : ι → Ω → ℝ}
@@ -208,8 +212,8 @@ theorem memLp_sum_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)
     simp only [min_eq_right hTs, min_eq_right (hTs.trans (hst i hi)), sub_self, mul_zero]
     exact MemLp.zero
 
-/-- The elementary Brownian isometry at an arbitrary observation time. Intervals after `T`
-contribute zero and an interval straddling `T` contributes only its elapsed length. The
+/-- The elementary Brownian isometry at an arbitrary observation time. Intervals after {lean}`T`
+contribute zero and an interval straddling {lean}`T` contributes only its elapsed length. The
 heights remain measurable at their original left endpoints; no measurability at an
 earlier, truncated time is assumed. -/
 theorem integral_sq_sum_mul_sub_min (hW : IsFilteredPreBrownianReal ℱ W P)

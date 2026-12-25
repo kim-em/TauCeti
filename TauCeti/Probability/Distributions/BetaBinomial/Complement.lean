@@ -9,10 +9,12 @@ public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 public import TauCeti.Probability.Distributions.Binomial.Complement
 import TauCeti.Probability.Distributions.Beta.Reflection
 
+set_option doc.verso true
+
 /-!
 # Complementing beta-binomial counts
 
-Replacing a beta-binomial success count `X` by its failure count `n - X` exchanges the
+Replacing a beta-binomial success count $`X` by its failure count $`n - X` exchanges the
 two Beta shape parameters. The native pushforward identity follows by transporting
 the binomial components and reflecting the Beta mixing law. Cast reflection and
 random-variable corollaries make the identity usable without unfolding the mixture.
@@ -42,7 +44,7 @@ theorem map_sub_betaBinomialMeasure (n : ℕ) (a b : ℝ) :
   · rw [betaBinomialMeasure_eq_zero_of_invalid h, Measure.map_zero,
       betaBinomialMeasure_eq_zero_of_invalid (by tauto)]
 
-/-- Reflection by `x ↦ n - x` exchanges the cast beta-binomial shapes. -/
+/-- Reflection by $`x \mapsto n - x` exchanges the cast beta-binomial shapes. -/
 @[simp]
 theorem map_sub_map_cast_betaBinomialMeasure {R : Type*} [AddGroupWithOne R]
     [MeasurableSpace R] [MeasurableSub R] (n : ℕ) (a b : ℝ) :

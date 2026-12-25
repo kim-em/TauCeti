@@ -10,19 +10,24 @@ public import Mathlib.Order.Filter.Prod
 public import Mathlib.Order.Interval.Set.Defs
 
 import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Windows along `atBot ×ˢ atTop`
+# Windows along {name}`Filter.atBot` ×ˢ {name}`Filter.atTop`
 
-Along the product filter `atBot ×ˢ atTop` on pairs `(a, b)`, which sends the left endpoint of a
-window `[a, b]` to `-∞` and the right endpoint to `∞`, the window is eventually nonempty:
-`a ≤ b` (`TauCeti.eventually_fst_le_snd_atBot_prod_atTop`).
+Along the product filter {name}`Filter.atBot` ×ˢ {name}`Filter.atTop` on pairs $`(a, b)`, which
+sends the left endpoint of a window $`[a, b]` to $`-\infty` and the right endpoint to $`\infty`, the
+window is eventually nonempty: $`a \le b`
+({forward}`TauCeti.eventually_fst_le_snd_atBot_prod_atTop`).
 
-A property of the points of a linear order that holds near `-∞` and near `∞` holds outside
-`(a, b)` for every `a` far enough to the left and every `b` far enough to the right
-(`TauCeti.eventually_le_and_forall_notMem_Ioo`), an eventual statement along `atBot ×ˢ atTop`.
-For a path converging at `±∞` to points of an open set, such as invertible operators, it chooses
-the intervals outside which the path stays in the set.
+A property of the points of a linear order that holds near $`-\infty` and near $`\infty` holds
+outside $`(a, b)` for every $`a` far enough to the left and every $`b` far enough to the right
+({forward}`TauCeti.eventually_le_and_forall_notMem_Ioo`), an eventual statement along
+{name}`Filter.atBot` ×ˢ {name}`Filter.atTop`. For a path converging at $`\pm\infty` to points of an
+open set, such as invertible operators, it chooses the intervals outside which the path stays in the
+set.
 -/
 
 public section
@@ -31,7 +36,8 @@ open Filter
 
 namespace TauCeti
 
-/-- Along `atBot ×ˢ atTop`, the first coordinate is eventually at most the second. -/
+/-- Along {name}`Filter.atBot` ×ˢ {name}`Filter.atTop`, the first coordinate is eventually at most
+the second. -/
 theorem eventually_fst_le_snd_atBot_prod_atTop {α : Type*} [Preorder α] :
     ∀ᶠ t : α × α in atBot ×ˢ atTop, t.1 ≤ t.2 := by
   rcases isEmpty_or_nonempty α with hα | hα
@@ -40,8 +46,8 @@ theorem eventually_fst_le_snd_atBot_prod_atTop {α : Type*} [Preorder α] :
   filter_upwards [prod_mem_prod (Iic_mem_atBot c) (Ici_mem_atTop c)] with t ht
   exact le_trans ht.1 ht.2
 
-/-- A property holding near `-∞` and near `∞` holds outside `(a, b)` for every `a` far enough to
-the left and every `b` far enough to the right, and then `a ≤ b`. -/
+/-- A property holding near $`-\infty` and near $`\infty` holds outside $`(a, b)` for every $`a` far
+enough to the left and every $`b` far enough to the right, and then $`a \le b`. -/
 theorem eventually_le_and_forall_notMem_Ioo {α : Type*} [LinearOrder α] [Nonempty α]
     {p : α → Prop} (hbot : ∀ᶠ s in atBot, p s) (htop : ∀ᶠ s in atTop, p s) :
     ∀ᶠ ab in atBot ×ˢ atTop, ab.1 ≤ ab.2 ∧ ∀ s ∉ Set.Ioo ab.1 ab.2, p s := by

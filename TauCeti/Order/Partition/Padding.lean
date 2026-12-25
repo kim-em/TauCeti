@@ -11,21 +11,24 @@ public import TauCeti.Data.Nat.RoundUp
 public import TauCeti.Order.Partition.Finpartition
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Padding finite equipartitions to divisible equal cells
 
-An equipartition can be embedded, without splitting or merging any original cell, into a
-partition with exactly equal cell sizes divisible by a prescribed positive integer `q`.
-If there are `t` original cells, fewer than `q * t` vertices need to be added. The padded host
-is a rectangle `P.parts × Fin m`: its first coordinate names the original cell, and every
-padded cell is a full fiber of that coordinate.
+An equipartition can be embedded, without splitting or merging any original cell, into a partition
+with exactly equal cell sizes divisible by a prescribed positive integer $`q`. If there are $`t`
+original cells, fewer than $`q \cdot t` vertices need to be added. The padded host is a rectangle
+{name}`Finpartition.parts` of $`P` times {name}`Fin` $`m`: its first coordinate names the original
+cell, and every padded cell is a full fiber of that coordinate.
 
 This removes divisibility restrictions in finite regularity arguments. The embedding preserves
 cell membership exactly; it is not merely an almost-refinement. No finiteness assumption on the
 ambient type is needed, only on the set being partitioned.
 
-The embedding uses Mathlib's `Finpartition.equivSigmaParts` and `Fin.castLEEmb` on each fiber.
-The padded partition is Mathlib's `Finpartition.ofSetoid` for equality of first coordinates.
+The embedding uses Mathlib's {name}`Finpartition.equivSigmaParts` and {name}`Fin.castLEEmb` on each
+fiber. The padded partition is Mathlib's {name}`Finpartition.ofSetoid` for equality of first
+coordinates.
 -/
 
 public section
@@ -49,7 +52,7 @@ theorem IsEquipartition.card_parts_mul_sup_card_lt (hP : P.IsEquipartition)
     exact ⟨A, hA, by omega⟩
   simpa [sum_add_distrib, P.sum_card_parts, mul_comm] using hlt
 
-/-- A partition whose cells have size at most `m` embeds into a rectangle with one fiber per
+/-- A partition whose cells have size at most {lean}`m` embeds into a rectangle with one fiber per
 cell. The first coordinate of the embedding records cell membership exactly. -/
 theorem exists_embedding_prod_fin (P : Finpartition s) {m : ℕ}
     (hm : ∀ A ∈ P.parts, #A ≤ m) :
@@ -66,10 +69,10 @@ theorem exists_embedding_prod_fin (P : Finpartition s) {m : ℕ}
   rw [hfst, Subtype.ext_iff]
   exact P.part_eq_iff_mem A.property
 
-/-- **Divisible padding of an equipartition.** A nonempty equipartition admits a cell-preserving
-embedding into a rectangle with common positive cell size `m` divisible by `q`. The fibers
+/-- *Divisible padding of an equipartition.* A nonempty equipartition admits a cell-preserving
+embedding into a rectangle with common positive cell size $`m` divisible by {lean}`q`. The fibers
 form an equipartition with exactly as many cells as the original partition, and fewer than
-`q * #P.parts` vertices lie outside the embedded original set. -/
+{lean}`q * #P.parts` vertices lie outside the embedded original set. -/
 theorem IsEquipartition.exists_divisible_padding (hP : P.IsEquipartition) (hs : s.Nonempty)
     {q : ℕ} (hq : 0 < q) :
     ∃ (m : ℕ) (e : s ↪ P.parts × Fin m)

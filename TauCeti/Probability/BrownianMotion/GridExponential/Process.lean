@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.BrownianMotion.GridExponential.Basic
 import TauCeti.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous-time elementary exponential densities
@@ -17,15 +20,16 @@ time, not just at the trading dates. It is positive, starts at one and freezes a
 last trading date. Its paths are continuous whenever the Brownian paths are. Bounded heights
 give square-integrable values with second moments controlled by clipped elapsed trading time.
 
-`gridExponentialProcess` clips the grid dates at the observation time `t` in
-`gridExponential`, using only finite sums, without a completed stochastic integral.
-These densities provide continuous-time approximants for
-changes of measure with bounded predictable drifts. Heights may be random and dependent;
-no Gaussian law for their weighted Brownian gains is asserted.
+{forward (full := TauCeti.Probability.gridExponentialProcess)}`gridExponentialProcess` clips the
+grid dates at the observation time $`t` in
+{forward_lean (ns := TauCeti.Probability.IsFilteredPreBrownianReal)}`gridExponential`, using only
+finite sums, without a completed stochastic integral. These densities provide continuous-time
+approximants for changes of measure with bounded predictable drifts. Heights may be random and
+dependent; no Gaussian law for their weighted Brownian gains is asserted.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5.
 -/
 
@@ -40,7 +44,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*}
 
-/-- The finite-grid exponential likelihood observed at time `t`. Both Brownian increments
+/-- The finite-grid exponential likelihood observed at time {lean}`t`. Both Brownian increments
 and their half-energy normalization are clipped at that observation time. -/
 def gridExponentialProcess (τ : ℕ → ℝ≥0) (θ : ℕ → Ω → ℝ)
     (W : ℝ≥0 → Ω → ℝ) (n : ℕ) (t : ℝ≥0) (ω : Ω) : ℝ :=
@@ -78,7 +82,7 @@ theorem gridExponentialProcess_pos (τ : ℕ → ℝ≥0) (θ : ℕ → Ω → �
     (W : ℝ≥0 → Ω → ℝ) (n : ℕ) (t : ℝ≥0) (ω : Ω) :
     0 < gridExponentialProcess τ θ W n t ω := gridExponential_pos _ θ W n ω
 
-/-- Only the clipped dates and integrator values through `n`, and heights before `n`,
+/-- Only the clipped dates and integrator values through {lean}`n`, and heights before {lean}`n`,
 affect the likelihood. -/
 theorem gridExponentialProcess_congr {τ σ : ℕ → ℝ≥0} {θ η : ℕ → Ω → ℝ}
     {W V : ℝ≥0 → Ω → ℝ} {n : ℕ} {s t : ℝ≥0} {ω : Ω}
@@ -126,7 +130,7 @@ theorem gridExponentialProcess_eq_one_of_le {τ : ℕ → ℝ≥0} {n : ℕ}
     gridExponentialProcess_zero]
   rfl
 
-/-- At any trading date through `n`, the process is the corresponding sampled likelihood. -/
+/-- At any trading date through {lean}`n`, the process is the corresponding sampled likelihood. -/
 @[simp]
 theorem gridExponentialProcess_eq_gridExponential {τ : ℕ → ℝ≥0} {j n : ℕ}
     (hτ : MonotoneOn τ (Set.Iic n)) (hjn : j ≤ n)

@@ -8,23 +8,31 @@ module
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 public import TauCeti.Probability.Cdf.KolmogorovDist
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pólya's theorem
 
-Weak convergence of probability measures on `ℝ` to a law with continuous distribution function is
-uniform convergence of the distribution functions, that is, convergence in the Kolmogorov distance.
+Weak convergence of probability measures on $`\mathbb{R}` to a law with continuous distribution
+function is uniform convergence of the distribution functions, that is, convergence in the
+Kolmogorov distance.
 
-The deterministic heart of the argument is a finite grid: if `cdf ν` is continuous, then for every
-`ε > 0` there are finitely many points such that a discrepancy of at most `δ` between `cdf μ` and
-`cdf ν` at these points forces `kolmogorovDist μ ν ≤ δ + ε`, for every measure `μ` at once. The
-grid consists of the quantiles of `ν` at the levels `j / K`, `0 < j < K`, with `1 / K ≤ ε`; between
-two consecutive grid points both distribution functions are monotone and `cdf ν` rises by `1 / K`.
+The deterministic heart of the argument is a finite grid: if
+{forward_lean (ns := ProbabilityTheory)}`cdf ν` is continuous, then for every $`\varepsilon > 0`
+there are finitely many points such that a discrepancy of at most $`\delta` between
+{forward_lean (ns := ProbabilityTheory)}`cdf μ` and {forward_lean (ns := ProbabilityTheory)}`cdf ν`
+at these points forces {forward_lean (ns := ProbabilityTheory)}`kolmogorovDist μ ν ≤ δ + ε`, for
+every measure $`\mu` at once. The grid consists of the quantiles of $`\nu` at the levels $`j / K`,
+$`0 < j < K`, with $`1 / K \le \varepsilon`; between two consecutive grid points both distribution
+functions are monotone and {forward_lean (ns := ProbabilityTheory)}`cdf ν` rises by $`1 / K`.
 Pointwise convergence at the finitely many grid points is therefore uniform convergence. Combined
 with the Helly–Bray theorem
-`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf` this gives Pólya's
-theorem. The converse direction, from convergence in the Kolmogorov distance to weak convergence,
-needs no continuity: uniform convergence of distribution functions implies pointwise convergence.
+{name}`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf` this gives
+Pólya's theorem. The converse direction, from convergence in the Kolmogorov distance to weak
+convergence, needs no continuity: uniform convergence of distribution functions implies pointwise
+convergence.
 
 These results are what make the Kolmogorov distance the natural measure of the error of normal
 approximations: a limit theorem in law with a continuous limit is automatically uniform in the
@@ -32,21 +40,23 @@ argument of the distribution function.
 
 ## Main results
 
-* `ProbabilityTheory.exists_finset_kolmogorovDist_le_add`: for a continuous `cdf ν`, a finite grid
-  controls the Kolmogorov distance to `ν` up to an arbitrary `ε > 0`.
-* `ProbabilityTheory.tendsto_kolmogorovDist_iff_forall_tendsto_cdf`: for a continuous `cdf ν`,
-  convergence in the Kolmogorov distance to `ν` is pointwise convergence of distribution functions.
-* `ProbabilityTheory.tendsto_cdf_of_tendsto_kolmogorovDist`: convergence in the Kolmogorov distance
-  implies pointwise convergence of distribution functions, with no continuity hypothesis.
-* `MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_of_tendsto`: weak convergence to a
-  law with continuous distribution function implies convergence in the Kolmogorov distance.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_kolmogorovDist`: convergence in the
+* {forward}`ProbabilityTheory.exists_finset_kolmogorovDist_le_add`: for a continuous
+  {forward_lean (ns := ProbabilityTheory)}`cdf ν`, a finite grid controls the Kolmogorov distance to
+  $`\nu` up to an arbitrary $`\varepsilon > 0`.
+* {forward}`ProbabilityTheory.tendsto_kolmogorovDist_iff_forall_tendsto_cdf`: for a continuous
+  {forward_lean (ns := ProbabilityTheory)}`cdf ν`, convergence in the Kolmogorov distance to $`\nu`
+  is pointwise convergence of distribution functions.
+* {forward}`ProbabilityTheory.tendsto_cdf_of_tendsto_kolmogorovDist`: convergence in the Kolmogorov
+  distance implies pointwise convergence of distribution functions, with no continuity hypothesis.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_of_tendsto`: weak convergence to
+  a law with continuous distribution function implies convergence in the Kolmogorov distance.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_kolmogorovDist`: convergence in the
   Kolmogorov distance implies weak convergence along a countably generated filter.
-* `MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto`: **Pólya's theorem**.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto`: *Pólya's theorem*.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 2.11.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 2.11.
 * G. Pólya, *Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das
   Momentenproblem*, Math. Z. 8 (1920), 171–181.
 -/
@@ -58,10 +68,10 @@ open scoped Topology
 
 namespace ProbabilityTheory
 
-/-- Using the grid point at level `j / K` with `j = ⌊K · cdf ν t⌋₊ + 1`, which lies at or above
-`t`, the discrepancy `cdf μ t - cdf ν t` exceeds the discrepancy at the grid point by at most
-`1 / K`. When no such grid point exists, `cdf ν t ≥ 1 - 1 / K` and the bound `cdf μ t ≤ 1`
-suffices. -/
+/-- Using the grid point at level $`j / K` with $`j =` {lean}`⌊K * cdf ν t⌋₊ + 1`, which lies at or
+above {lean}`t`, the discrepancy {lean}`cdf μ t - cdf ν t` exceeds the discrepancy at the grid point
+by at most $`1 / K`. When no such grid point exists, {lean}`cdf ν t ≥ 1 - 1 / K` and the bound
+{lean}`cdf μ t ≤ 1` suffices. -/
 private theorem cdf_sub_cdf_le_of_grid {μ ν : Measure ℝ} (hν : Continuous (cdf ν)) {K : ℕ}
     (hK : 0 < K) {δ : ℝ} (hδ : 0 ≤ δ)
     (h : ∀ j ∈ Finset.Ioo 0 K, |cdf μ (ν.quantile (j / K)) - cdf ν (ν.quantile (j / K))| ≤ δ)
@@ -99,9 +109,10 @@ private theorem cdf_sub_cdf_le_of_grid {μ ν : Measure ℝ} (hν : Continuous (
   have hgrid := (abs_le.1 (h j (Finset.mem_Ioo.2 ⟨by omega, hjK⟩))).2
   linarith
 
-/-- Using the grid point at level `j / K` with `j = ⌈K · cdf ν t⌉₊ - 1`, which lies at or below
-`t`, the discrepancy `cdf ν t - cdf μ t` exceeds the discrepancy at the grid point by at most
-`1 / K`. When no such grid point exists, `cdf ν t ≤ 1 / K` and the bound `cdf μ t ≥ 0` suffices. -/
+/-- Using the grid point at level $`j / K` with $`j =` {lean}`⌈K * cdf ν t⌉₊ - 1`, which lies at or
+below {lean}`t`, the discrepancy {lean}`cdf ν t - cdf μ t` exceeds the discrepancy at the grid point
+by at most $`1 / K`. When no such grid point exists, {lean}`cdf ν t ≤ 1 / K` and the bound
+{lean}`cdf μ t ≥ 0` suffices. -/
 private theorem cdf_sub_cdf_le_of_grid' {μ ν : Measure ℝ} (hν : Continuous (cdf ν)) {K : ℕ}
     (hK : 0 < K) {δ : ℝ} (hδ : 0 ≤ δ)
     (h : ∀ j ∈ Finset.Ioo 0 K, |cdf μ (ν.quantile (j / K)) - cdf ν (ν.quantile (j / K))| ≤ δ)
@@ -135,10 +146,10 @@ private theorem cdf_sub_cdf_le_of_grid' {μ ν : Measure ℝ} (hν : Continuous 
   have hgrid := (abs_le.1 (h j (Finset.mem_Ioo.2 ⟨by omega, hjK⟩))).1
   linarith
 
-/-- **Finite grid for the Kolmogorov distance.** If the distribution function of `ν` is
-continuous, then for every `ε > 0` there is a finite set of points such that, for every measure
-`μ`, a discrepancy of at most `δ` between `cdf μ` and `cdf ν` on that set forces
-`kolmogorovDist μ ν ≤ δ + ε`. -/
+/-- *Finite grid for the Kolmogorov distance.* If the distribution function of {lean}`ν` is
+continuous, then for every $`\varepsilon > 0` there is a finite set of points such that, for every
+measure $`\mu`, a discrepancy of at most $`\delta` between {forward_lean}`cdf μ` and {lean}`cdf ν`
+on that set forces {forward_lean}`kolmogorovDist μ ν ≤ δ + ε`. -/
 theorem exists_finset_kolmogorovDist_le_add {ν : Measure ℝ} (hν : Continuous (cdf ν)) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ s : Finset ℝ, ∀ (μ : Measure ℝ) {δ : ℝ}, 0 ≤ δ →
@@ -165,7 +176,7 @@ theorem tendsto_cdf_of_tendsto_kolmogorovDist {μ : ι → Measure ℝ} {ν : Me
   exact squeeze_zero (fun _ ↦ norm_nonneg _)
     (fun i ↦ abs_cdf_sub_cdf_le_kolmogorovDist (μ i) ν t) h
 
-/-- If the distribution function of `ν` is continuous, pointwise convergence of distribution
+/-- If the distribution function of {lean}`ν` is continuous, pointwise convergence of distribution
 functions to it is convergence in the Kolmogorov distance. -/
 theorem tendsto_kolmogorovDist_of_forall_tendsto_cdf {μ : ι → Measure ℝ} {ν : Measure ℝ}
     (hν : Continuous (cdf ν)) (h : ∀ t, Tendsto (fun i ↦ cdf (μ i) t) l (𝓝 (cdf ν t))) :
@@ -180,9 +191,9 @@ theorem tendsto_kolmogorovDist_of_forall_tendsto_cdf {μ : ι → Measure ℝ} {
   rw [Real.dist_0_eq_abs, abs_of_nonneg (kolmogorovDist_nonneg _ _)]
   linarith
 
-/-- **Kolmogorov distance and pointwise convergence.** If the distribution function of `ν` is
-continuous, convergence to `ν` in the Kolmogorov distance is equivalent to pointwise convergence
-of the distribution functions. -/
+/-- *Kolmogorov distance and pointwise convergence.* If the distribution function of {lean}`ν` is
+continuous, convergence to {lean}`ν` in the Kolmogorov distance is equivalent to pointwise
+convergence of the distribution functions. -/
 theorem tendsto_kolmogorovDist_iff_forall_tendsto_cdf {μ : ι → Measure ℝ} {ν : Measure ℝ}
     (hν : Continuous (cdf ν)) :
     Tendsto (fun i ↦ kolmogorovDist (μ i) ν) l (𝓝 0) ↔
@@ -197,7 +208,7 @@ open ProbabilityTheory
 
 variable {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
 
-/-- Weak convergence of probability measures on `ℝ` to a law with continuous distribution
+/-- Weak convergence of probability measures on $`\mathbb{R}` to a law with continuous distribution
 function implies convergence in the Kolmogorov distance. -/
 theorem tendsto_kolmogorovDist_of_tendsto (hμ : Continuous (cdf (μ : Measure ℝ)))
     (h : Tendsto μs l (𝓝 μ)) :
@@ -205,16 +216,16 @@ theorem tendsto_kolmogorovDist_of_tendsto (hμ : Continuous (cdf (μ : Measure �
   tendsto_kolmogorovDist_of_forall_tendsto_cdf hμ fun _ ↦
     tendsto_cdf_of_tendsto_of_continuousAt h hμ.continuousAt
 
-/-- Convergence of probability measures on `ℝ` in the Kolmogorov distance implies weak
+/-- Convergence of probability measures on $`\mathbb{R}` in the Kolmogorov distance implies weak
 convergence along any countably generated filter, whatever the limiting law. -/
 theorem tendsto_of_tendsto_kolmogorovDist [l.IsCountablyGenerated]
     (h : Tendsto (fun i ↦ kolmogorovDist (μs i) μ) l (𝓝 0)) : Tendsto μs l (𝓝 μ) :=
   tendsto_iff_forall_continuousAt_tendsto_cdf.2 fun t _ ↦
     tendsto_cdf_of_tendsto_kolmogorovDist h t
 
-/-- **Pólya's theorem.** Along a countably generated filter, probability measures on `ℝ` converge
-weakly to a law with continuous distribution function if and only if they converge to it in the
-Kolmogorov distance, that is, their distribution functions converge uniformly. -/
+/-- *Pólya's theorem.* Along a countably generated filter, probability measures on $`\mathbb{R}`
+converge weakly to a law with continuous distribution function if and only if they converge to it in
+the Kolmogorov distance, that is, their distribution functions converge uniformly. -/
 theorem tendsto_kolmogorovDist_iff_tendsto [l.IsCountablyGenerated]
     (hμ : Continuous (cdf (μ : Measure ℝ))) :
     Tendsto (fun i ↦ kolmogorovDist (μs i) μ) l (𝓝 0) ↔ Tendsto μs l (𝓝 μ) :=

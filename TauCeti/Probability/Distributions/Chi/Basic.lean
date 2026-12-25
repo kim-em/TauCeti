@@ -8,24 +8,29 @@ module
 public import TauCeti.Probability.Distributions.Gamma.Sqrt
 public import TauCeti.Probability.Distributions.Affine
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chi distributions
 
-The chi law `chiMeasure k s` is the law of `s * √X` for a chi-squared variable `X` with `k`
-degrees of freedom. It describes Gaussian radii, with a scale parameter independent of the
-degrees of freedom. Nonnegative degrees and positive scale give probability measures. Zero
-degrees give a point mass at zero; negative degrees or nonpositive scale give the zero measure.
+The chi law {forward_lean (ns := TauCeti.Probability)}`chiMeasure k s` is the law of
+$`s \cdot \sqrt{X}` for a chi-squared variable $`X` with $`k` degrees of freedom. It describes
+Gaussian radii, with a scale parameter independent of the degrees of freedom. Nonnegative degrees
+and positive scale give probability measures. Zero degrees give a point mass at zero; negative
+degrees or nonpositive scale give the zero measure.
 
-This file supplies the measure, its Lebesgue density at positive degrees, parameter
-measurability, the cumulative distribution function, and the squaring and scaling identities,
-together with their random-variable forms. The density is written in standardized coordinates
-`x / s`. The change of variables reuses `map_sqrt_chiSquaredMeasure` and
-`map_affine_withDensity_volume`.
+This file supplies the measure, its Lebesgue density at positive degrees, parameter measurability,
+the cumulative distribution function, and the squaring and scaling identities, together with their
+random-variable forms. The density is written in standardized coordinates $`x / s`. The change of
+variables reuses
+{name (full := TauCeti.Probability.map_sqrt_chiSquaredMeasure)}`map_sqrt_chiSquaredMeasure` and
+{name (full := TauCeti.Probability.map_affine_withDensity_volume)}`map_affine_withDensity_volume`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
 -/
 
@@ -40,8 +45,9 @@ namespace TauCeti.Probability
 
 variable {k s c x : ℝ}
 
-/-- The chi law of degree `k` and scale `s`: the image of the chi-squared law by `s * √·`
-when `s > 0`, and zero otherwise. Degree zero gives a Dirac law for positive scale. -/
+/-- The chi law of degree {lean}`k` and scale {lean}`s`: the image of the chi-squared law by
+$`s \cdot \sqrt{\cdot}` when $`s > 0`, and zero otherwise. Degree zero gives a Dirac law for
+positive scale. -/
 def chiMeasure (k s : ℝ) : Measure ℝ :=
   if 0 < s then (chiSquaredMeasure k).map (fun x ↦ s * √x) else 0
 
@@ -88,7 +94,7 @@ def chiPDFReal (k s x : ℝ) : ℝ :=
 /-- The extended nonnegative chi density. Degree zero is singular and has no density identity. -/
 def chiPDF (k s x : ℝ) : ℝ≥0∞ := ENNReal.ofReal (chiPDFReal k s x)
 
-/-- The extended chi density is obtained by applying `ENNReal.ofReal` to the real density. -/
+/-- The extended chi density is obtained by applying {name}`ENNReal.ofReal` to the real density. -/
 theorem chiPDF_eq_ofReal (k s x : ℝ) : chiPDF k s x = ENNReal.ofReal (chiPDFReal k s x) :=
   chiPDF.eq_def k s x
 
@@ -243,7 +249,7 @@ theorem hasPDF_of_hasLaw_chiMeasure (hk : 0 < k)
   rw [chiMeasure_eq_withDensity hk] at hX
   exact hX.hasPDF (measurable_chiPDF k s).aemeasurable
 
-/-- The canonical density of a chi variable agrees almost everywhere with `chiPDF`. -/
+/-- The canonical density of a chi variable agrees almost everywhere with {name}`chiPDF`. -/
 theorem pdf_eq_chiPDF_of_hasLaw_chiMeasure (hk : 0 < k)
     (hX : HasLaw X (chiMeasure k s) P) : pdf X P =ᵐ[volume] chiPDF k s := by
   rw [chiMeasure_eq_withDensity hk] at hX

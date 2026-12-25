@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.BetaNegativeBinomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of beta-negative-binomial distributions
@@ -18,14 +21,14 @@ parameters give the zero measure and hence empty support.
 
 ## Main results
 
-* `TauCeti.Probability.support_betaNegativeBinomialMeasure` gives the support on `ℕ` for every
-  parameter value.
-* `TauCeti.Probability.support_map_cast_betaNegativeBinomialMeasure` gives the support of the
-  real-cast law for every parameter value.
+* {forward}`TauCeti.Probability.support_betaNegativeBinomialMeasure` gives the support on
+  $`\mathbb{N}` for every parameter value.
+* {forward}`TauCeti.Probability.support_map_cast_betaNegativeBinomialMeasure` gives the support of
+  the real-cast law for every parameter value.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -37,8 +40,8 @@ open MeasureTheory Set
 
 namespace TauCeti.Probability
 
-/-- The native support of a beta-negative-binomial law is all of `ℕ` at positive shape, the
-singleton zero at shape zero, and empty for invalid parameters. -/
+/-- The native support of a beta-negative-binomial law is all of $`\mathbb{N}` at positive shape,
+the singleton zero at shape zero, and empty for invalid parameters. -/
 @[simp]
 theorem support_betaNegativeBinomialMeasure (r a b : ℝ) :
     (betaNegativeBinomialMeasure r a b).support =

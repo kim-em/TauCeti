@@ -8,36 +8,42 @@ module
 public import Mathlib.Probability.CDF
 public import TauCeti.Probability.Distributions.Polya
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing with the Pólya law
 
-Let `Δ : ℝ → ℝ` be bounded, and suppose that `x ↦ Δ x + m x` is monotone for some `m ≥ 0`, that
-is, `Δ` decreases at rate at most `m`. Smoothing `Δ` by the Pólya law `h_L` of a parameter `L > 0`
-gives `Δ_L t = ∫ Δ (t - y) h_L(y) dy`. If `|Δ_L t| ≤ c` for every `t`, then for every `x`
+Let $`\Delta : \mathbb{R} \to \mathbb{R}` be bounded, and suppose that $`x \mapsto \Delta x + m x`
+is monotone for some $`m \ge 0`, that is, $`\Delta` decreases at rate at most $`m`. Smoothing
+$`\Delta` by the Pólya law $`h_L` of a parameter $`L > 0` gives
+$`\Delta_L t = \int \Delta(t - y) h_L(y) \, dy`. If $`|\Delta_L t| \le c` for every $`t`, then for
+every $`x`
 
-`|Δ x| ≤ 2 c + 24 m / (π L)`
+$`|\Delta x| \le 2 c + 24 m / (\pi L)`
 
-(`TauCeti.Probability.abs_le_of_abs_integral_polyaMeasure_le`). So smoothing at bandwidth `1 / L`
-loses at most a factor `2` and an additive error `24 m / (π L)` in the supremum norm.
+({forward}`TauCeti.Probability.abs_le_of_abs_integral_polyaMeasure_le`). So smoothing at bandwidth
+$`1 / L` loses at most a factor $`2` and an additive error $`24 m / (\pi L)` in the supremum norm.
 
-The standard case is `Δ = F - G` for a distribution function `F`, which is monotone, and an
-`m`-Lipschitz function `G`. Here `G x = ∫_{-∞}^{x} g` for an integrable signed density `g` with
-`|g| ≤ m` almost everywhere, and `F = cdf P` for a probability measure `P`
-(`TauCeti.Probability.abs_cdf_sub_integral_Iic_le_of_abs_integral_polyaMeasure_le`). This is
-the real-variable half of Esseen's smoothing inequality. The other half bounds the smoothed
-difference by Fourier inversion: the characteristic function of `h_L` vanishes outside `[-L, L]`,
-so `Δ_L` is controlled by the characteristic functions of `P` and `g` on `[-L, L]` alone.
+The standard case is $`\Delta = F - G` for a distribution function $`F`, which is monotone, and an
+$`m`-Lipschitz function $`G`. Here $`G x = \int_{-\infty}^x g` for an integrable signed density $`g`
+with $`|g| \le m` almost everywhere, and $`F = \operatorname{cdf}(P)` for a probability measure $`P`
+({forward}`TauCeti.Probability.abs_cdf_sub_integral_Iic_le_of_abs_integral_polyaMeasure_le`). This
+is the real-variable half of Esseen's smoothing inequality. The other half bounds the smoothed
+difference by Fourier inversion: the characteristic function of $`h_L` vanishes outside $`[-L, L]`,
+so $`\Delta_L` is controlled by the characteristic functions of $`P` and $`g` on $`[-L, L]` alone.
 
-The proof follows Durrett. Take `x₀` with `Δ x₀` close to `η = sup |Δ|`, replacing `Δ` by
-`x ↦ -Δ (-x)` if `Δ x₀` is close to `-η`. For `δ = η / (2 m)` the rate bound keeps
-`Δ (x₀ + δ - y)` above `η / 2 + m y` when `|y| < δ`, and `Δ ≥ -η` everywhere. The Pólya law is
-symmetric, so the linear term integrates to `0`, and the tail bound
-`TauCeti.Probability.measureReal_polyaMeasure_tail_le` controls the mass of `|y| ≥ δ`.
+The proof follows Durrett. Take $`x_0` with $`\Delta x_0` close to $`\eta = \sup |\Delta|`,
+replacing $`\Delta` by $`x \mapsto -\Delta (-x)` if $`\Delta x_0` is close to $`-\eta`. For
+$`\delta = \eta / (2 m)` the rate bound keeps $`\Delta (x_0 + \delta - y)` above $`\eta / 2 + m y`
+when $`|y| < \delta`, and $`\Delta \ge -\eta` everywhere. The Pólya law is symmetric, so the linear
+term integrates to $`0`, and the tail bound
+{name}`TauCeti.Probability.measureReal_polyaMeasure_tail_le` controls the mass of $`|y| \ge \delta`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed., Cambridge University Press (2019),
+* R. Durrett, _Probability: Theory and Examples_, 5th ed., Cambridge University Press (2019),
   Lemma 3.4.18, p. 137.
 * C.-G. Esseen, *Fourier analysis of distribution functions. A mathematical study of the
   Laplace–Gaussian law*, Acta Math. 77 (1945), 1–125.
@@ -54,8 +60,9 @@ namespace TauCeti.Probability
 
 variable {Δ : ℝ → ℝ} {m L c : ℝ}
 
-/-- The one-sided step of the smoothing lemma: if `Δ x₀ ≥ η' > 0`, the smoothed function at
-`x₀ + η' / (2 m)` is at least `η' / 2 - (η' / 2 + η) * 8 m / (π L η')`, where `η` bounds `|Δ|`. -/
+/-- The one-sided step of the smoothing lemma: if $`\Delta x_0 \ge \eta' > 0`, the smoothed function
+at $`x_0 + \eta' / (2 m)` is at least {lean}`η' / 2 - (η' / 2 + η) * (8 * m / (π * L * η'))`, where
+{lean}`η` bounds $`|\Delta|`. -/
 private theorem le_integral_polyaMeasure_of_le (hm : 0 < m) (hL : 0 < L)
     (hmono : Monotone fun x ↦ Δ x + m * x) {η : ℝ} (hη : ∀ x, |Δ x| ≤ η) {η' x₀ : ℝ}
     (hη' : 0 < η') (hx₀ : η' ≤ Δ x₀) :
@@ -111,9 +118,10 @@ private theorem le_integral_polyaMeasure_of_le (hm : 0 < m) (hL : 0 < L)
   rw [← integral_add_compl hS hΔ_int]
   linarith [mul_le_mul_of_nonneg_left hp hηnn]
 
-/-- The two-sided step of the smoothing lemma: if `|Δ x₀| > η' > 0` and the smoothed function is
-bounded by `c`, then `η' / 2 - (η' / 2 + η) * 8 m / (π L η') ≤ c`. The case `Δ x₀ < -η'` reduces
-to the case `Δ x₀ > η'` for the reflection `x ↦ -Δ (-x)`, since the Pólya law is symmetric. -/
+/-- The two-sided step of the smoothing lemma: if $`|\Delta x_0| > \eta' > 0` and the smoothed
+function is bounded by {lean}`c`, then {lean}`η' / 2 - (η' / 2 + η) * (8 * m / (π * L * η')) ≤ c`.
+The case {lean}`Δ x₀ < -η'` reduces to the case {lean}`Δ x₀ > η'` for the reflection
+$`x \mapsto -\Delta (-x)`, since the Pólya law is symmetric. -/
 private theorem le_of_lt_abs (hm : 0 < m) (hL : 0 < L) (hmono : Monotone fun x ↦ Δ x + m * x)
     {η : ℝ} (hη : ∀ x, |Δ x| ≤ η) (hc : ∀ t, |∫ y, Δ (t - y) ∂polyaMeasure L| ≤ c) {η' x₀ : ℝ}
     (hη' : 0 < η') (hx₀ : η' < |Δ x₀|) :
@@ -138,8 +146,8 @@ private theorem le_of_lt_abs (hm : 0 < m) (hL : 0 < L) (hmono : Monotone fun x �
   rw [hrefl]
   exact (neg_le_abs _).trans (hc _)
 
-/-- The smoothing lemma for a positive rate `m`; `abs_le_of_abs_integral_polyaMeasure_le` removes
-the positivity. -/
+/-- The smoothing lemma for a positive rate {lean}`m`;
+{forward}`abs_le_of_abs_integral_polyaMeasure_le` removes the positivity. -/
 private theorem abs_le_of_abs_integral_polyaMeasure_le_of_pos (hm : 0 < m) (hL : 0 < L)
     (hmono : Monotone fun x ↦ Δ x + m * x) (hΔ : BddAbove (range fun x ↦ |Δ x|))
     (hc : ∀ t, |∫ y, Δ (t - y) ∂polyaMeasure L| ≤ c) (x : ℝ) :
@@ -169,10 +177,10 @@ private theorem abs_le_of_abs_integral_polyaMeasure_le_of_pos (hm : 0 < m) (hL :
     ring
   linarith
 
-/-- **The smoothing lemma.** Let `Δ : ℝ → ℝ` be bounded with `x ↦ Δ x + m x` monotone, `m ≥ 0`.
-If its smoothing by the Pólya law of a parameter `L > 0` satisfies
-`|∫ Δ (t - y) d(polyaMeasure L)(y)| ≤ c` for every `t`, then `|Δ x| ≤ 2 c + 24 m / (π L)` for
-every `x`. -/
+/-- *The smoothing lemma.* Let $`\Delta : \mathbb{R} \to \mathbb{R}` be bounded with
+$`x \mapsto \Delta x + m x` monotone, $`m \ge 0`. If its smoothing by the Pólya law of a parameter
+$`L > 0` satisfies $`\left|\int \Delta(t - y) \, d(\operatorname{polyaMeasure}(L))(y)\right| \le c`
+for every $`t`, then $`|\Delta x| \le 2 c + 24 m / (\pi L)` for every {lean}`x`. -/
 theorem abs_le_of_abs_integral_polyaMeasure_le (hm : 0 ≤ m) (hL : 0 < L)
     (hmono : Monotone fun x ↦ Δ x + m * x) (hΔ : BddAbove (range fun x ↦ |Δ x|))
     (hc : ∀ t, |∫ y, Δ (t - y) ∂polyaMeasure L| ≤ c) (x : ℝ) :
@@ -189,12 +197,13 @@ theorem abs_le_of_abs_integral_polyaMeasure_le (hm : 0 ≤ m) (hL : 0 < L)
         abs_le_of_abs_integral_polyaMeasure_le_of_pos hm' hL hmono' hΔ hc x
     _ = 2 * c + 24 * m / (π * L) + ε := by field_simp; ring
 
-/-- **The smoothing lemma for distribution functions.** Let `P` be a measure on `ℝ` and `g` an
-integrable function with `|g| ≤ m` almost everywhere. If the difference
-`Δ x = cdf P x - ∫_{-∞}^{x} g` satisfies `|∫ Δ (t - y) d(polyaMeasure L)(y)| ≤ c` for every `t`,
-where `L > 0`, then `|Δ x| ≤ 2 c + 24 m / (π L)` for every `x`. No finiteness of `P` is needed,
-since Mathlib's `cdf P` is monotone with values in `[0, 1]` for every measure; it is the
-distribution function of `P` when `P` is a probability measure. -/
+/-- *The smoothing lemma for distribution functions.* Let {lean}`P` be a measure on $`\mathbb{R}`
+and {lean}`g` an integrable function with $`|g| \le m` almost everywhere. If the difference
+$`\Delta x = \operatorname{cdf}(P)(x) - \int_{-\infty}^{x} g` satisfies
+$`\left|\int \Delta(t - y) \, d(\operatorname{polyaMeasure}(L))(y)\right| \le c` for every $`t`,
+where $`L > 0`, then $`|\Delta x| \le 2 c + 24 m / (\pi L)` for every {lean}`x`. No finiteness of
+{lean}`P` is needed, since Mathlib's {lean}`cdf P` is monotone with values in $`[0, 1]` for every
+measure; it is the distribution function of {lean}`P` when {lean}`P` is a probability measure. -/
 theorem abs_cdf_sub_integral_Iic_le_of_abs_integral_polyaMeasure_le (P : Measure ℝ)
     {g : ℝ → ℝ} (hg : Integrable g) (hgm : ∀ᵐ x, |g x| ≤ m) (hL : 0 < L)
     (hc : ∀ t, |∫ y, (cdf P (t - y) - ∫ z in Iic (t - y), g z) ∂polyaMeasure L| ≤ c) (x : ℝ) :

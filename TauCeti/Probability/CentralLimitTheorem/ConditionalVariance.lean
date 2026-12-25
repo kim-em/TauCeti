@@ -11,68 +11,75 @@ import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Probability.Martingale.Difference.SumSq
 import TauCeti.Probability.Martingale.Dvoretzky
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The martingale central limit theorem with conditional variances
 
-Let `X` be a martingale difference array of square-integrable entries on a probability space
-`(Ω, μ)`: row `n` has the entries `X n j`, `j < k n`, each measurable for the next σ-algebra of the
-row filtration `ℱ n` and conditionally centred given the current one. If the sums of the
-conditional variances `∑ⱼ E[(X n j) ^ 2 | ℱ n j]` tend in probability to a constant `σ² ≥ 0`, and
-for every `ε > 0` the conditional Lindeberg sums `∑ⱼ E[(X n j) ^ 2 1{|X n j| > ε} | ℱ n j]` tend to
-`0` in probability, then the row sums `∑ⱼ X n j` converge in law to the centred Gaussian law
-`N(0, σ²)` (`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_condVar`).
-The filtrations of different rows need not be related, and `σ² = 0` is allowed, the limit being
-then the Dirac mass at `0`. This is the array form of Brown's martingale central limit theorem,
-the martingale form of the Lindeberg–Feller theorem: for independent rows with their natural
-filtrations the conditional sums are the unconditional ones.
+Let $`X` be a martingale difference array of square-integrable entries on a probability space
+$`(\Omega, \mu)`: row $`n` has the entries $`X(n, j)`, $`j < k(n)`, each measurable for the next
+σ-algebra of the row filtration $`\mathcal{F} n` and conditionally centred given the current one. If
+the sums of the conditional variances $`\sum_j E[X(n, j)^2 \mid \mathcal{F}(n, j)]` tend in
+probability to a constant $`\sigma^2 \ge 0`, and for every $`\varepsilon > 0` the conditional
+Lindeberg sums $`\sum_j E[X(n, j)^2 \mathbf{1}\{|X(n, j)| > \varepsilon\} \mid \mathcal{F}(n, j)]`
+tend to $`0` in probability, then the row sums $`\sum_j X(n, j)` converge in law to the centred
+Gaussian law $`N(0, \sigma^2)`
+({forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_condVar`). The
+filtrations of different rows need not be related, and $`\sigma^2 = 0` is allowed, the limit being
+then the Dirac mass at $`0`. This is the array form of Brown's martingale central limit theorem, the
+martingale form of the Lindeberg–Feller theorem: for independent rows with their natural filtrations
+the conditional sums are the unconditional ones.
 
-Its form for a single sequence `X 0, X 1, …` of square-integrable martingale differences for a
-filtration `ℱ` is the central limit theorem normalized by `√n`
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar`): if the averages
-`n⁻¹ ∑_{j < n} E[(X j) ^ 2 | ℱ j]` of the conditional variances tend in probability to `σ²`, and
-for every `ε > 0` the Lindeberg averages `n⁻¹ ∑_{j < n} E[(X j) ^ 2 1{|X j| > ε √n}]` tend to `0`,
-then `n^{-1/2} ∑_{j < n} X j` converges in law to `N(0, σ²)`. It is the theorem for the array
-`X j / √n`, `j < n`, whose conditional Lindeberg sums tend to `0` in `L¹`. For martingale
+Its form for a single sequence $`X 0, X 1, \ldots` of square-integrable martingale differences for a
+filtration $`\mathcal{F}` is the central limit theorem normalized by $`\sqrt{n}`
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar`): if the
+averages $`n^{-1} \sum_{j < n} E[(X j)^2 | \mathcal{F} j]` of the conditional variances tend in
+probability to $`\sigma^2`, and for every $`\varepsilon > 0` the Lindeberg averages
+$`n^{-1} \sum_{j < n} E[X(j)^2 \mathbf{1}\{|X(j)| > \varepsilon \sqrt{n}\}]` tend to $`0`, then
+$`n^{-1/2} \sum_{j < n} X j` converges in law to $`N(0, \sigma^2)`. It is the theorem for the array
+$`X j / \sqrt{n}`, $`j < n`, whose conditional Lindeberg sums tend to $`0` in $`L^1`. For martingale
 differences bounded by a common constant the Lindeberg condition holds automatically
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`).
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`).
 
 ## Implementation notes
 
 The theorem is derived from McLeish's central limit theorem
-(`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`), stated with
-the sums of squares in place of the conditional variances.
+({name}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`), stated
+with the sums of squares in place of the conditional variances.
 
-* Each row is stopped before the partial sums of its conditional variances exceed `σ² + 1`: entry
-  `j` is kept on the event `{∑_{i ≤ j} E[(X n i) ^ 2 | ℱ n i] ≤ σ² + 1}`, which lies in `ℱ n j`.
-  The stopped array is again a martingale difference array, and it agrees with `X` outside the
-  event that the conditional variance sum of the row exceeds `σ² + 1`, whose probability tends
-  to `0`.
-* The second moment of a kept entry is the integral of its conditional variance over the event
-  that keeps it, so the squared row maxima of the stopped array have integrals at most `σ² + 1`.
-* The row maxima of `X` tend to `0` in probability by Dvoretzky's inequality
-  (`TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`), and its sums of
-  squares tend to `σ²` because they are asymptotically equivalent to the conditional variance
-  sums (`TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`). Both statements pass
-  to the stopped array, which differs from `X` only on events of vanishing probability.
+* Each row is stopped before the partial sums of its conditional variances exceed $`\sigma^2 + 1`:
+  entry $`j` is kept on the event
+  $`\{\sum_{i \le j} E[X(n, i)^2 \mid \mathcal{F}(n, i)] \le \sigma^2 + 1\}`, which lies in
+  $`\mathcal{F} n j`. The stopped array is again a martingale difference array, and it agrees with
+  $`X` outside the event that the conditional variance sum of the row exceeds $`\sigma^2 + 1`, whose
+  probability tends to $`0`.
+* The second moment of a kept entry is the integral of its conditional variance over the event that
+  keeps it, so the squared row maxima of the stopped array have integrals at most $`\sigma^2 + 1`.
+* The row maxima of $`X` tend to $`0` in probability by Dvoretzky's inequality
+  ({name}`TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`), and its sums of
+  squares tend to $`\sigma^2` because they are asymptotically equivalent to the conditional variance
+  sums ({name}`TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`). Both statements
+  pass to the stopped array, which differs from $`X` only on events of vanishing probability.
 * McLeish's theorem gives the limit law of the stopped row sums, and Slutsky's lemma
-  (`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) that of the original ones.
+  ({name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) that of the original ones.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_condVar`: the
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_condVar`: the
   martingale central limit theorem with conditional variances.
-* `TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar`: its form for a single
-  martingale difference sequence normalized by `√n`.
-* `TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`: the same
-  for uniformly bounded martingale differences, with no Lindeberg hypothesis.
+* {forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar`: its form for a
+  single martingale difference sequence normalized by $`\sqrt{n}`.
+* {forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le`: the
+  same for uniformly bounded martingale differences, with no Lindeberg hypothesis.
 
 ## References
 
-* B. M. Brown, *Martingale central limit theorems*, Ann. Math. Statist. 42 (1971), 59–66.
-* P. Hall and C. C. Heyde, *Martingale Limit Theory and Its Application*, Academic Press, 1980,
+* B. M. Brown, _Martingale central limit theorems_, Ann. Math. Statist. 42 (1971), 59–66.
+* P. Hall and C. C. Heyde, _Martingale Limit Theory and Its Application_, Academic Press, 1980,
   §3.2.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §8.2 (Theorem 8.2.4 and its
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §8.2 (Theorem 8.2.4 and its
   proof, Theorem 8.2.8).
 -/
 
@@ -92,13 +99,14 @@ variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : ℕ �
 
 /-! ### Stopping a row before its conditional variances exceed a level -/
 
-/-- Entry `j` of row `n` of `X`, kept while the partial sum `∑_{i ≤ j} E[(X n i) ^ 2 | ℱ n i]` of
-the conditional variances is at most `c`, and replaced by `0` afterwards. -/
+/-- Entry {lean}`j` of row {lean}`n` of {lean}`X`, kept while the partial sum
+$`\sum_{i \le j} E[(X n i)^2 | \mathcal{F} n i]` of the conditional variances is at most {lean}`c`,
+and replaced by $`0` afterwards. -/
 private noncomputable def stopCondVar (μ : Measure Ω) (ℱ : ℕ → Filtration ℕ m₀)
     (X : ℕ → ℕ → Ω → ℝ) (c : ℝ) (n j : ℕ) : Ω → ℝ :=
   {ω | ∑ i ∈ range (j + 1), μ[fun ω ↦ X n i ω ^ 2 | ℱ n i] ω ≤ c}.indicator (X n j)
 
-/-- The event that keeps entry `j` of a stopped row lies in `ℱ n j`. -/
+/-- The event that keeps entry {lean}`j` of a stopped row lies in {lean}`ℱ n j`. -/
 private lemma measurableSet_stopCondVar (c : ℝ) (n j : ℕ) :
     MeasurableSet[ℱ n j] {ω | ∑ i ∈ range (j + 1), μ[fun ω ↦ X n i ω ^ 2 | ℱ n i] ω ≤ c} :=
   measurableSet_sum_range_le (fun _ ↦ stronglyMeasurable_condExp) stronglyMeasurable_const
@@ -107,14 +115,14 @@ private lemma stopCondVar_isMartingaleDiffArray (hX : IsMartingaleDiffArray μ �
     IsMartingaleDiffArray μ ℱ k (stopCondVar μ ℱ X c) :=
   hX.indicator fun _ _ _ ↦ measurableSet_stopCondVar c _ _
 
-/-- Almost everywhere, the conditional second moments `E[(X n j) ^ 2 | ℱ n j]` of a row are all
-nonnegative. -/
+/-- Almost everywhere, the conditional second moments $`E[(X n j)^2 | \mathcal{F} n j]` of a row are
+all nonnegative. -/
 private lemma ae_condExp_sq_nonneg (n : ℕ) :
     ∀ᵐ ω ∂μ, ∀ j, 0 ≤ μ[fun ω ↦ X n j ω ^ 2 | ℱ n j] ω :=
   ae_all_iff.2 fun j ↦ condExp_nonneg (.of_forall fun ω ↦ sq_nonneg (X n j ω))
 
-/-- Almost everywhere, the stopped row agrees with row `n` of `X` where the sum of the
-conditional variances of the row is at most the level `c`. -/
+/-- Almost everywhere, the stopped row agrees with row {lean}`n` of {lean}`X` where the sum of the
+conditional variances of the row is at most the level {lean}`c`. -/
 private lemma ae_stopCondVar_eq (c : ℝ) (n : ℕ) :
     ∀ᵐ ω ∂μ, ∑ j ∈ range (k n), μ[fun ω ↦ X n j ω ^ 2 | ℱ n j] ω ≤ c →
       ∀ j < k n, stopCondVar μ ℱ X c n j ω = X n j ω := by
@@ -122,10 +130,11 @@ private lemma ae_stopCondVar_eq (c : ℝ) (n : ℕ) :
   exact Set.indicator_of_mem ((sum_le_sum_of_subset_of_nonneg (range_subset_range.2 hj)
     fun i _ _ ↦ h0 i).trans hV) _
 
-/-- A function `G n ω` of the entries of row `n` that only depends on the entries `j < k n` takes
-the same value on the stopped row as on row `n` of `X`, outside an event whose probability is at
-most that of the sum of the conditional variances of the row exceeding the level `c`. If these
-probabilities tend to `0`, so do those of the events where the two values differ. -/
+/-- A function $`G n \omega` of the entries of row $`n` that only depends on the entries $`j < k(n)`
+takes the same value on the stopped row as on row $`n` of {lean}`X`, outside an event whose
+probability is at most that of the sum of the conditional variances of the row exceeding the level
+{lean}`c`. If these probabilities tend to $`0`, so do those of the events where the two values
+differ. -/
 private lemma tendsto_measure_ne_stopCondVar {c : ℝ}
     (hc : Tendsto (fun n ↦ μ {ω | c < ∑ j ∈ range (k n), μ[fun ω ↦ X n j ω ^ 2 | ℱ n j] ω})
       atTop (𝓝 0))
@@ -139,9 +148,9 @@ private lemma tendsto_measure_ne_stopCondVar {c : ℝ}
       by_contra hle
       exact hne (hG n ω _ _ fun j hj ↦ (hω (not_lt.1 hle) j hj).symm)
 
-/-- The sum of the second moments of the entries of a stopped row is at most the level `c ≥ 0`:
+/-- The sum of the second moments of the entries of a stopped row is at most the level $`c \ge 0`:
 the second moment of a kept entry is the integral of its conditional variance over the event that
-keeps it, and the conditional variances of the kept entries add up to at most `c`. -/
+keeps it, and the conditional variances of the kept entries add up to at most {lean}`c`. -/
 private lemma integral_sum_sq_stopCondVar_le [IsProbabilityMeasure μ]
     (hL2 : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ) {c : ℝ} (hc : 0 ≤ c) (n : ℕ) :
     ∫ ω, ∑ j ∈ range (k n), stopCondVar μ ℱ X c n j ω ^ 2 ∂μ ≤ c := by
@@ -173,7 +182,8 @@ private lemma integral_sum_sq_stopCondVar_le [IsProbabilityMeasure μ]
         simp [B, Set.indicator_apply]
     _ = c := by simp
 
-/-- The squared row maxima of the array stopped at a level `c` have integrals at most `c`. -/
+/-- The squared row maxima of the array stopped at a level {lean}`c` have integrals at most
+{lean}`c`. -/
 private lemma lintegral_sup_sq_stopCondVar_le [IsProbabilityMeasure μ]
     (hL2 : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ) (c : ℝ≥0) (n : ℕ) :
     ∫⁻ ω, (((range (k n)).sup fun j ↦ ‖stopCondVar μ ℱ X c n j ω‖₊ : ℝ≥0) : ℝ≥0∞) ^ 2 ∂μ ≤ c := by
@@ -206,14 +216,15 @@ private lemma lintegral_sup_sq_stopCondVar_le [IsProbabilityMeasure μ]
 
 /-! ### The martingale central limit theorem with conditional variances -/
 
-/-- **The martingale central limit theorem with conditional variances.** Let `X` be a martingale
-difference array of square-integrable entries on a probability space `(Ω, μ)`, with row lengths
-`k` and row filtrations `ℱ`. Suppose that the sums of the conditional variances
-`∑ⱼ E[(X n j) ^ 2 | ℱ n j]` tend in probability to a constant `σ² ≥ 0`, and that for every
-`ε > 0` the conditional Lindeberg sums `∑ⱼ E[(X n j) ^ 2 1{|X n j| > ε} | ℱ n j]` tend to `0` in
-probability. Then the row sums `∑ⱼ X n j` converge in law to any random variable `Z` with law
-`N(0, σ²)`. The filtrations of different rows need not be related; for `σ² = 0` the limit law is
-the Dirac mass at `0`. -/
+/-- *The martingale central limit theorem with conditional variances.* Let {lean}`X` be a martingale
+difference array of square-integrable entries on a probability space $`(\Omega, \mu)`, with row
+lengths {lean}`k` and row filtrations {lean}`ℱ`. Suppose that the sums of the conditional variances
+$`\sum_j E[X(n, j)^2 \mid \mathcal{F}(n, j)]` tend in probability to a constant $`\sigma^2 \ge 0`,
+and that for every $`\varepsilon > 0` the conditional Lindeberg sums
+$`\sum_j E[X(n, j)^2 \mathbf{1}\{|X(n, j)| > \varepsilon\} \mid \mathcal{F}(n, j)]` tend to $`0` in
+probability. Then the row sums $`\sum_j X(n, j)` converge in law to any random variable {lean}`Z`
+with law $`N(0, \sigma^2)`. The filtrations of different rows need not be related; for
+$`\sigma^2 = 0` the limit law is the Dirac mass at $`0`. -/
 theorem tendstoInDistribution_sum_of_condVar [IsProbabilityMeasure μ]
     (hX : IsMartingaleDiffArray μ ℱ k X) (hL2 : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ) (σ2 : ℝ≥0)
     (hV : TendstoInMeasure μ (fun n ω ↦ ∑ j ∈ range (k n), μ[fun ω ↦ X n j ω ^ 2 | ℱ n j] ω)
@@ -264,12 +275,12 @@ theorem tendstoInDistribution_sum_of_condVar [IsProbabilityMeasure μ]
 
 end IsMartingaleDiffArray
 
-/-! ### A single martingale difference sequence normalized by `√n` -/
+/-! ### A single martingale difference sequence normalized by $`\sqrt{n}` -/
 
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- For `n ≠ 0`, the Lindeberg term of `x / √n` at the level `ε` is `n⁻¹` times the Lindeberg term
-of `x` at the level `ε √n`. -/
+/-- For $`n \ne 0`, the Lindeberg term of $`x / \sqrt{n}` at the level {lean}`ε` is $`n^{-1}` times
+the Lindeberg term of {lean}`x` at the level $`\varepsilon \sqrt{n}`. -/
 private lemma indicator_inv_sqrt_mul_sq {n : ℕ} (hn : n ≠ 0) (ε : ℝ) (x : Ω → ℝ) :
     ({ω | ε < |(√n)⁻¹ * x ω|}.indicator fun ω ↦ ((√n)⁻¹ * x ω) ^ 2) =
       fun ω ↦ (n : ℝ)⁻¹ * {ω | ε * √n < |x ω|}.indicator (fun ω ↦ x ω ^ 2) ω := by
@@ -282,13 +293,13 @@ private lemma indicator_inv_sqrt_mul_sq {n : ℕ} (hn : n ≠ 0) (ε : ℝ) (x :
   · rw [mul_pow, inv_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
   · rw [mul_zero]
 
-/-- **The martingale central limit theorem normalized by `√n`.** Let `X j` be square integrable,
-`ℱ (j + 1)`-measurable, with `E[X j | ℱ j] = 0` for every `j`. Suppose that the averages
-`n⁻¹ ∑_{j < n} E[(X j) ^ 2 | ℱ j]` of the conditional variances tend in probability to a constant
-`σ² ≥ 0`, and that for every `ε > 0` the Lindeberg averages
-`n⁻¹ ∑_{j < n} E[(X j) ^ 2 1{|X j| > ε √n}]` tend to `0`. Then `n^{-1/2} ∑_{j < n} X j` converges
-in law to any random variable `Z` with law `N(0, σ²)`. For `σ² = 0` the limit law is the Dirac mass
-at `0`. -/
+/-- *The martingale central limit theorem normalized by $`\sqrt{n}`.* Let $`X(j)` be square
+integrable, $`\mathcal{F} (j + 1)`-measurable, with $`E[X j | \mathcal{F} j] = 0` for every $`j`.
+Suppose that the averages $`n^{-1} \sum_{j < n} E[(X j)^2 | \mathcal{F} j]` of the conditional
+variances tend in probability to a constant $`\sigma^2 \ge 0`, and that for every $`\varepsilon > 0`
+the Lindeberg averages $`n^{-1} \sum_{j < n} E[X(j)^2 \mathbf{1}\{|X(j)| > \varepsilon \sqrt{n}\}]`
+tend to $`0`. Then $`n^{-1/2} \sum_{j < n} X j` converges in law to any random variable {lean}`Z`
+with law $`N(0, \sigma^2)`. For $`\sigma^2 = 0` the limit law is the Dirac mass at $`0`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_of_condVar [IsProbabilityMeasure μ]
     {ℱ : Filtration ℕ m₀} {X : ℕ → Ω → ℝ}
     (hadapt : ∀ j, StronglyMeasurable[ℱ (j + 1)] (X j)) (hL2 : ∀ j, MemLp (X j) 2 μ)
@@ -343,11 +354,12 @@ theorem tendstoInDistribution_inv_sqrt_mul_sum_of_condVar [IsProbabilityMeasure 
   simpa only [← mul_sum] using hY.tendstoInDistribution_sum_of_condVar
     (fun _ j _ ↦ (hL2 j).const_mul _) σ2 hV' hL' hZ
 
-/-- **The martingale central limit theorem for bounded martingale differences.** Let `X j` be
-`ℱ (j + 1)`-measurable with `E[X j | ℱ j] = 0` and `|X j| ≤ B` almost everywhere for every `j`. If
-the averages `n⁻¹ ∑_{j < n} E[(X j) ^ 2 | ℱ j]` of the conditional variances tend in probability
-to a constant `σ² ≥ 0`, then `n^{-1/2} ∑_{j < n} X j` converges in law to any random variable `Z`
-with law `N(0, σ²)`: the Lindeberg averages vanish as soon as `ε √n ≥ B`. -/
+/-- *The martingale central limit theorem for bounded martingale differences.* Let $`X(j)` be
+$`\mathcal{F} (j + 1)`-measurable with $`E[X j | \mathcal{F} j] = 0` and $`|X j| \le B` almost
+everywhere for every $`j`. If the averages $`n^{-1} \sum_{j < n} E[(X j)^2 | \mathcal{F} j]` of the
+conditional variances tend in probability to a constant $`\sigma^2 \ge 0`, then
+$`n^{-1/2} \sum_{j < n} X j` converges in law to any random variable {lean}`Z` with law
+$`N(0, \sigma^2)`: the Lindeberg averages vanish as soon as $`\varepsilon \sqrt{n} \ge B`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_of_condVar_of_abs_le [IsProbabilityMeasure μ]
     {ℱ : Filtration ℕ m₀} {X : ℕ → Ω → ℝ}
     (hadapt : ∀ j, StronglyMeasurable[ℱ (j + 1)] (X j)) (hmds : ∀ j, μ[X j | ℱ j] =ᵐ[μ] 0)

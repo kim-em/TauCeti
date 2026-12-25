@@ -8,67 +8,79 @@ module
 public import TauCeti.Probability.Cdf
 public import TauCeti.Probability.Cdf.TotalVariation
 import TauCeti.MeasureTheory.Measure.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kolmogorov distance
 
-The Kolmogorov distance between two measures `μ` and `ν` on `ℝ` is the uniform distance
-`⨆ t, |cdf μ t - cdf ν t|` between their cumulative distribution functions. Mathlib's `cdf` takes
-values in `[0, 1]` for every measure, so the family is bounded and the supremum is an honest real
-supremum with values in `[0, 1]`. For probability measures `cdf μ t = μ.real (Iic t)`, and the
-distance vanishes exactly when the two measures are equal.
+The Kolmogorov distance between two measures $`\mu` and $`\nu` on $`\mathbb{R}` is the uniform
+distance {forward_lean (ns := ProbabilityTheory)}`⨆ t, |cdf μ t - cdf ν t|` between their cumulative
+distribution functions. Mathlib's {forward_lean (ns := ProbabilityTheory)}`cdf` takes values in
+$`[0, 1]` for every measure, so the family is bounded and the supremum is an honest real supremum
+with values in $`[0, 1]`. For probability measures
+{forward_lean (ns := ProbabilityTheory)}`cdf (μ : MeasureTheory.Measure ℝ) t = μ.real (Set.Iic t)`,
+and the distance vanishes exactly when the two measures are equal.
 
-For probability measures the distance is at most half the total variation distance `tvDist` and
-is unchanged by an increasing reparametrization of the line and by reflection. It is at least half
-the mass of any atom of a probability measure at a point where the distribution function of the
-other measure is continuous. By right continuity of distribution functions the supremum may be
-taken over rational points, so the Kolmogorov distance between two random laws is measurable as
-soon as their distribution functions are measurable at each rational point.
+For probability measures the distance is at most half the total variation distance
+{name}`MeasureTheory.tvDist` and is unchanged by an increasing reparametrization of the line and by
+reflection. It is at least half the mass of any atom of a probability measure at a point where the
+distribution function of the other measure is continuous. By right continuity of distribution
+functions the supremum may be taken over rational points, so the Kolmogorov distance between two
+random laws is measurable as soon as their distribution functions are measurable at each rational
+point.
 
-The definitions and lemmas below make no probability hypothesis unless they need one: for a
-measure that is not a probability measure, Mathlib's `cdf` is a junk Stieltjes function, and the
-distance is then the uniform distance between these junk functions.
+The definitions and lemmas below make no probability hypothesis unless they need one: for a measure
+that is not a probability measure, Mathlib's {forward_lean (ns := ProbabilityTheory)}`cdf` is a junk
+Stieltjes function, and the distance is then the uniform distance between these junk functions.
 
 ## Main definitions
 
-* `ProbabilityTheory.kolmogorovDist μ ν`: the Kolmogorov distance `⨆ t, |cdf μ t - cdf ν t|`.
+* {forward_lean}`ProbabilityTheory.kolmogorovDist μ ν`: the Kolmogorov distance
+  {forward_lean (ns := ProbabilityTheory)}`⨆ t, |cdf μ t - cdf ν t|`.
 
 ## Main results
 
-* `ProbabilityTheory.abs_cdf_sub_cdf_le_kolmogorovDist` and
-  `ProbabilityTheory.abs_measureReal_Iic_sub_le_kolmogorovDist`: the distance dominates the
+* {forward}`ProbabilityTheory.abs_cdf_sub_cdf_le_kolmogorovDist` and
+  {forward}`ProbabilityTheory.abs_measureReal_Iic_sub_le_kolmogorovDist`: the distance dominates the
   discrepancy of the distribution functions at every point;
-* `ProbabilityTheory.kolmogorovDist_le_iff` and `ProbabilityTheory.lt_kolmogorovDist_iff`: bounds
-  on the distance are pointwise bounds on the discrepancy;
-* `ProbabilityTheory.kolmogorovDist_nonneg` and `ProbabilityTheory.kolmogorovDist_le_one`: the
-  distance lies in `[0, 1]`;
-* `ProbabilityTheory.kolmogorovDist_comm`: symmetry;
-* `ProbabilityTheory.kolmogorovDist_triangle`: the triangle inequality;
-* `ProbabilityTheory.kolmogorovDist_eq_zero_iff_cdf_eq` and
-  `ProbabilityTheory.kolmogorovDist_eq_zero_iff`: the distance vanishes exactly when the
+* {forward}`ProbabilityTheory.kolmogorovDist_le_iff` and
+  {forward}`ProbabilityTheory.lt_kolmogorovDist_iff`: bounds on the distance are pointwise bounds on
+  the discrepancy;
+* {forward}`ProbabilityTheory.kolmogorovDist_nonneg` and
+  {forward}`ProbabilityTheory.kolmogorovDist_le_one`: the distance lies in $`[0, 1]`;
+* {forward}`ProbabilityTheory.kolmogorovDist_comm`: symmetry;
+* {forward}`ProbabilityTheory.kolmogorovDist_triangle`: the triangle inequality;
+* {forward}`ProbabilityTheory.kolmogorovDist_eq_zero_iff_cdf_eq` and
+  {forward}`ProbabilityTheory.kolmogorovDist_eq_zero_iff`: the distance vanishes exactly when the
   distribution functions agree, which for probability measures means that the measures agree;
-* `ProbabilityTheory.kolmogorovDist_le_tvDist_div_two`: for probability measures the Kolmogorov
-  distance is at most half the total variation distance;
-* `ProbabilityTheory.kolmogorovDist_eq_iSup_rat`: the supremum may be taken over rational points;
-* `ProbabilityTheory.measurable_kolmogorovDist`: the distance between two random laws is
+* {forward}`ProbabilityTheory.kolmogorovDist_le_tvDist_div_two`: for probability measures the
+  Kolmogorov distance is at most half the total variation distance;
+* {forward}`ProbabilityTheory.kolmogorovDist_eq_iSup_rat`: the supremum may be taken over rational
+  points;
+* {forward}`ProbabilityTheory.measurable_kolmogorovDist`: the distance between two random laws is
   measurable when both have measurable distribution function evaluations at every rational point;
-* `ProbabilityTheory.kolmogorovDist_map_orderIso`, `ProbabilityTheory.kolmogorovDist_neg` and
-  `ProbabilityTheory.kolmogorovDist_map_mul_add`: for two probability measures, the distance is
-  invariant under increasing homeomorphisms of `ℝ`, under the reflection `x ↦ -x`, and under
-  `x ↦ a * x + b` with `a ≠ 0`;
-* `ProbabilityTheory.abs_leftLim_cdf_sub_leftLim_cdf_le_kolmogorovDist` and
-  `ProbabilityTheory.kolmogorovDist_eq_iSup_leftLim_cdf`: the supremum may be taken over the left
-  limits of the distribution functions, which for probability measures are the masses of open rays
-  (`ProbabilityTheory.abs_measureReal_Iio_sub_le_kolmogorovDist`,
-  `ProbabilityTheory.kolmogorovDist_eq_iSup_measureReal_Iio`);
-* `ProbabilityTheory.abs_measureReal_singleton_sub_le_two_mul_kolmogorovDist` and
-  `ProbabilityTheory.measureReal_singleton_div_two_le_kolmogorovDist`: the jump bound, which gives
-  `μ.real {x} / 2 ≤ kolmogorovDist μ ν` for a probability measure `μ` when `cdf ν` is continuous
-  at `x`.
+* {forward}`ProbabilityTheory.kolmogorovDist_map_orderIso`,
+  {forward}`ProbabilityTheory.kolmogorovDist_neg` and
+  {forward}`ProbabilityTheory.kolmogorovDist_map_mul_add`: for two probability measures, the
+  distance is invariant under increasing homeomorphisms of $`\mathbb{R}`, under the reflection
+  $`x \mapsto -x`, and under $`x \mapsto a \cdot x + b` with $`a \ne 0`;
+* {forward}`ProbabilityTheory.abs_leftLim_cdf_sub_leftLim_cdf_le_kolmogorovDist` and
+  {forward}`ProbabilityTheory.kolmogorovDist_eq_iSup_leftLim_cdf`: the supremum may be taken over
+  the left limits of the distribution functions, which for probability measures are the masses of
+  open rays ({forward}`ProbabilityTheory.abs_measureReal_Iio_sub_le_kolmogorovDist`,
+  {forward}`ProbabilityTheory.kolmogorovDist_eq_iSup_measureReal_Iio`);
+* {forward}`ProbabilityTheory.abs_measureReal_singleton_sub_le_two_mul_kolmogorovDist` and
+  {forward}`ProbabilityTheory.measureReal_singleton_div_two_le_kolmogorovDist`: the jump bound,
+  which gives
+  {forward_lean (ns := ProbabilityTheory)}`(μ : MeasureTheory.Measure ℝ).real {x} / 2 ≤ kolmogorovDist μ ν`
+  for a probability measure $`\mu` when {forward_lean (ns := ProbabilityTheory)}`cdf ν` is
+  continuous at $`x`.
 
 ## References
 
-* Lipnowski, Tsimerman, *How large is A_g(𝔽_q)?*, arXiv v1, Corollary 5.14.
+* Lipnowski, Tsimerman, _How large is A_g(𝔽_q)?_, arXiv v1, Corollary 5.14.
 -/
 
 public section
@@ -87,9 +99,9 @@ theorem bddAbove_range_abs_cdf_sub_cdf (μ ν : Measure ℝ) :
     BddAbove (range fun t ↦ |cdf μ t - cdf ν t|) :=
   ⟨1, by rintro _ ⟨t, rfl⟩; exact abs_cdf_sub_cdf_le_one μ ν t⟩
 
-/-- The **Kolmogorov distance** between two measures on `ℝ`: the supremum over `t` of the
-discrepancy `|cdf μ t - cdf ν t|` of their distribution functions. It is meaningful for probability
-measures, for which `cdf μ t = μ.real (Iic t)`. -/
+/-- The *Kolmogorov distance* between two measures on $`\mathbb{R}`: the supremum over $`t` of the
+discrepancy {forward_lean}`|cdf μ t - cdf ν t|` of their distribution functions. It is meaningful
+for probability measures, for which {forward_lean}`cdf μ t = μ.real (Iic t)`. -/
 noncomputable def kolmogorovDist (μ ν : Measure ℝ) : ℝ := ⨆ t, |cdf μ t - cdf ν t|
 
 /-- The defining formula of the Kolmogorov distance. -/
@@ -102,16 +114,16 @@ theorem abs_cdf_sub_cdf_le_kolmogorovDist (μ ν : Measure ℝ) (t : ℝ) :
     |cdf μ t - cdf ν t| ≤ kolmogorovDist μ ν :=
   le_ciSup (bddAbove_range_abs_cdf_sub_cdf μ ν) t
 
-/-- For probability measures, the Kolmogorov distance dominates `|μ (Iic x) - ν (Iic x)|` at each
-point `x`. -/
+/-- For probability measures, the Kolmogorov distance dominates
+{lean}`|μ.real (Iic x) - ν.real (Iic x)|` at each point {lean}`x`. -/
 theorem abs_measureReal_Iic_sub_le_kolmogorovDist (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (x : ℝ) :
     |μ.real (Iic x) - ν.real (Iic x)| ≤ kolmogorovDist μ ν := by
   rw [← cdf_eq_real, ← cdf_eq_real]
   exact abs_cdf_sub_cdf_le_kolmogorovDist μ ν x
 
-/-- The Kolmogorov distance is at most `c` if and only if the discrepancy of the distribution
-functions is at most `c` at every point. -/
+/-- The Kolmogorov distance is at most {lean}`c` if and only if the discrepancy of the distribution
+functions is at most {lean}`c` at every point. -/
 theorem kolmogorovDist_le_iff {μ ν : Measure ℝ} {c : ℝ} :
     kolmogorovDist μ ν ≤ c ↔ ∀ t, |cdf μ t - cdf ν t| ≤ c :=
   ciSup_le_iff (bddAbove_range_abs_cdf_sub_cdf μ ν)
@@ -122,8 +134,8 @@ theorem kolmogorovDist_le {μ ν : Measure ℝ} {c : ℝ} (h : ∀ t, |cdf μ t 
     kolmogorovDist μ ν ≤ c :=
   kolmogorovDist_le_iff.2 h
 
-/-- The Kolmogorov distance exceeds `c` if and only if the discrepancy of the distribution
-functions exceeds `c` at some point. -/
+/-- The Kolmogorov distance exceeds {lean}`c` if and only if the discrepancy of the distribution
+functions exceeds {lean}`c` at some point. -/
 theorem lt_kolmogorovDist_iff {μ ν : Measure ℝ} {c : ℝ} :
     c < kolmogorovDist μ ν ↔ ∃ t, c < |cdf μ t - cdf ν t| :=
   lt_ciSup_iff (bddAbove_range_abs_cdf_sub_cdf μ ν)
@@ -196,7 +208,7 @@ theorem measurable_kolmogorovDist {Ω : Type*} [MeasurableSpace Ω] {L M : Ω �
   exact Measurable.iSup fun q ↦ continuous_abs.measurable.comp ((hL q).sub (hM q))
 
 /-- The Kolmogorov distance between probability measures is invariant under an order isomorphism
-of `ℝ`, that is, under an increasing homeomorphism of the line. -/
+of $`\mathbb{R}`, that is, under an increasing homeomorphism of the line. -/
 @[simp]
 theorem kolmogorovDist_map_orderIso (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (f : ℝ ≃o ℝ) :
@@ -230,8 +242,9 @@ theorem kolmogorovDist_eq_iSup_leftLim_cdf (μ ν : Measure ℝ) :
     exact tendsto_measureReal_Iio_nhdsGT t
   exact le_of_tendsto ((key μ).sub (key ν)).abs (Eventually.of_forall fun s ↦ le_ciSup hbdd s)
 
-/-- For probability measures, the Kolmogorov distance dominates `|μ (Iio x) - ν (Iio x)|` at each
-point `x`: these masses are the left limits of the distribution functions. -/
+/-- For probability measures, the Kolmogorov distance dominates
+{lean}`|μ.real (Iio x) - ν.real (Iio x)|` at each point {lean}`x`: these masses are the left limits
+of the distribution functions. -/
 theorem abs_measureReal_Iio_sub_le_kolmogorovDist (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (x : ℝ) :
     |μ.real (Iio x) - ν.real (Iio x)| ≤ kolmogorovDist μ ν := by
@@ -239,14 +252,15 @@ theorem abs_measureReal_Iio_sub_le_kolmogorovDist (μ ν : Measure ℝ) [IsProba
   exact abs_leftLim_cdf_sub_leftLim_cdf_le_kolmogorovDist μ ν x
 
 /-- For probability measures, the supremum defining the Kolmogorov distance may be taken over the
-masses of the open rays `Iio x`, that is, over the left limits of the distribution functions. -/
+masses of the open rays $`\operatorname{Iio}(x)`, that is, over the left limits of the distribution
+functions. -/
 theorem kolmogorovDist_eq_iSup_measureReal_Iio (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] :
     kolmogorovDist μ ν = ⨆ x, |μ.real (Iio x) - ν.real (Iio x)| := by
   simp only [kolmogorovDist_eq_iSup_leftLim_cdf, Measure.leftLim_cdf]
 
 /-- The Kolmogorov distance between probability measures is invariant under the reflection
-`x ↦ -x`. -/
+$`x \mapsto -x`. -/
 @[simp]
 theorem kolmogorovDist_neg (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     kolmogorovDist μ.neg ν.neg = kolmogorovDist μ ν := by
@@ -255,7 +269,7 @@ theorem kolmogorovDist_neg (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsPr
   exact neg_surjective.iSup_comp fun x ↦ |ν.real (Iio x) - μ.real (Iio x)|
 
 /-- The Kolmogorov distance between probability measures is invariant under the affine map
-`x ↦ a * x + b` for `a ≠ 0`. -/
+$`x \mapsto a \cdot x + b` for $`a \ne 0`. -/
 @[simp]
 theorem kolmogorovDist_map_mul_add (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {a : ℝ} (ha : a ≠ 0) (b : ℝ) :
@@ -279,9 +293,9 @@ theorem kolmogorovDist_map_mul_add (μ ν : Measure ℝ) [IsProbabilityMeasure �
     rw [hmap μ, hmap ν, kolmogorovDist_neg, hpos (-a) (neg_pos.2 ha)]
   · exact hpos a ha b
 
-/-- For probability measures, the masses of a point differ by at most twice the Kolmogorov
-distance: the mass of `{x}` is the jump `cdf μ x - leftLim (cdf μ) x` of the distribution
-function. -/
+/-- For probability measures, the masses of a point differ by at most twice the Kolmogorov distance:
+the mass of {lean}`({x} : Set ℝ)` is the jump {lean}`cdf μ x - leftLim (cdf μ) x` of the
+distribution function. -/
 theorem abs_measureReal_singleton_sub_le_two_mul_kolmogorovDist (μ ν : Measure ℝ)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (x : ℝ) :
     |μ.real {x} - ν.real {x}| ≤ 2 * kolmogorovDist μ ν := by
@@ -290,9 +304,9 @@ theorem abs_measureReal_singleton_sub_le_two_mul_kolmogorovDist (μ ν : Measure
   exact (abs_sub _ _).trans (add_le_add (abs_cdf_sub_cdf_le_kolmogorovDist μ ν x)
     (abs_leftLim_cdf_sub_leftLim_cdf_le_kolmogorovDist μ ν x))
 
-/-- **The jump bound.** If a probability measure `μ` has an atom of mass `a` at `x` and the
-distribution function of `ν` is continuous at `x`, then the Kolmogorov distance between `μ` and
-`ν` is at least `a / 2`. -/
+/-- *The jump bound.* If a probability measure {lean}`μ` has an atom of mass $`a` at {lean}`x` and
+the distribution function of {lean}`ν` is continuous at {lean}`x`, then the Kolmogorov distance
+between {lean}`μ` and {lean}`ν` is at least $`a / 2`. -/
 theorem measureReal_singleton_div_two_le_kolmogorovDist (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     {x : ℝ} (hν : ContinuousAt (cdf ν) x) :
     μ.real {x} / 2 ≤ kolmogorovDist μ ν := by

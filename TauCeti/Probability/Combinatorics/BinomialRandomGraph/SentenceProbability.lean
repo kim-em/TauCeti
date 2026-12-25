@@ -7,25 +7,32 @@ module
 
 public import Mathlib.ModelTheory.Graph
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Satisfaction probabilities of graph sentences in binomial random graphs
 
-For a sentence `φ` of the first-order language of graphs, `TauCeti.sentenceProbability n p φ` is
-the probability `Pr(G(n, p) ⊨ φ)` that the binomial random graph on `Fin n` with edge probability
-`p` satisfies `φ`, where a graph `G` is read as a structure through `G.structure`. This file gives
-its real and `ℝ≥0∞` forms, its bounds in `[0, 1]`, and its values on negations, `⊤`, `⊥`, and
-disjunctions and conjunctions.
+For a sentence $`\varphi` of the first-order language of graphs,
+{forward_lean}`TauCeti.sentenceProbability n p φ` is the probability $`\Pr(G(n, p) \models \varphi)`
+that the binomial random graph on {forward_lean}`Fin n` with edge probability $`p` satisfies
+$`\varphi`, where a graph $`G` is read as a structure through {name}`SimpleGraph.structure` of $`G`.
+This file gives its real and $`\mathbb{R}\ge0\infty` forms, its bounds in $`[0, 1]`, and its values
+on negations, {lean}`(⊤ : FirstOrder.Language.graph.Sentence)`,
+{lean}`(⊥ : FirstOrder.Language.graph.Sentence)`, and disjunctions and conjunctions.
 
 ## Main definitions
 
-* `TauCeti.sentenceProbability n p φ`: the probability that `G(n, p)` satisfies `φ`.
+* {forward_lean}`TauCeti.sentenceProbability n p φ`: the probability that $`G(n, p)` satisfies
+  $`\varphi`.
 
 ## Main results
 
-* `TauCeti.ofReal_sentenceProbability`: the `ℝ≥0∞`-valued form.
-* `TauCeti.sentenceProbability_not`: a negation holds with the complementary probability.
-* `TauCeti.sentenceProbability_sup_add_inf`: inclusion–exclusion for `φ ⊔ ψ` and `φ ⊓ ψ`.
+* {forward}`TauCeti.ofReal_sentenceProbability`: the $`\mathbb{R}\ge0\infty`-valued form.
+* {forward}`TauCeti.sentenceProbability_not`: a negation holds with the complementary probability.
+* {forward}`TauCeti.sentenceProbability_sup_add_inf`: inclusion–exclusion for $`\varphi \sqcup \psi`
+  and $`\varphi \sqcap \psi`.
 -/
 
 public section
@@ -36,8 +43,8 @@ namespace TauCeti
 
 variable {n : ℕ} {p : I} {φ ψ : Language.graph.Sentence}
 
-/-- The probability `Pr(G(n, p) ⊨ φ)` that the binomial random graph on `Fin n` with edge
-probability `p` satisfies the graph sentence `φ`. -/
+/-- The probability $`\Pr(G(n, p) \models \varphi)` that the binomial random graph on {lean}`Fin n`
+with edge probability {lean}`p` satisfies the graph sentence {lean}`φ`. -/
 noncomputable def sentenceProbability (n : ℕ) (p : I) (φ : Language.graph.Sentence) : ℝ :=
   G(Fin n, p).real {G | @Sentence.Realize Language.graph (Fin n) G.structure φ}
 
@@ -46,7 +53,7 @@ theorem sentenceProbability_def (n : ℕ) (p : I) (φ : Language.graph.Sentence)
       G(Fin n, p).real {G | @Sentence.Realize Language.graph (Fin n) G.structure φ} :=
   (rfl)
 
-/-- The `ℝ≥0∞`-valued form of `TauCeti.sentenceProbability`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued form of {name}`TauCeti.sentenceProbability`. -/
 theorem ofReal_sentenceProbability (n : ℕ) (p : I) (φ : Language.graph.Sentence) :
     ENNReal.ofReal (sentenceProbability n p φ) =
       G(Fin n, p) {G | @Sentence.Realize Language.graph (Fin n) G.structure φ} :=

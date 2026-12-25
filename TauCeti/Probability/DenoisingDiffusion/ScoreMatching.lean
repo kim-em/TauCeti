@@ -13,53 +13,58 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.L2
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Probability.Distributions.Chi.Gaussian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denoising score matching
 
-Let `X` have law `μ₀` on `EuclideanSpace ℝ ι`, let `Z` be a standard Gaussian vector independent
-of `X`, and observe `Y = c • X + s • Z` with `s ≠ 0`. Write `p` for the density of `Y`, `∇ log p`
-for its score `noisyScore μ₀ c s`, and `d` for the dimension. For a measurable `f` with `f(Y)`
-square integrable, the *explicit* score-matching objective compares `f` with the score, which is
-unknown in practice,
+Let $`X` have law $`\mu_0` on {forward_lean}`EuclideanSpace ℝ ι`, let $`Z` be a standard Gaussian
+vector independent of $`X`, and observe $`Y = c \cdot X + s \cdot Z` with $`s \ne 0`. Write $`p` for
+the density of $`Y`, $`\nabla \log p` for its score $`\operatorname{noisyScore}(\mu_0, c, s)`, and
+$`d` for the dimension. For a measurable $`f` with $`f(Y)` square integrable, the _explicit_
+score-matching objective compares $`f` with the score, which is unknown in practice,
 
-`J_ESM f = E ‖f(Y) - ∇ log p(Y)‖²`,
+$`J_{\mathrm{ESM}}(f) = E \|f(Y) - \nabla \log p(Y)\|^2`,
 
-while the *denoising* objective only needs samples of the pair `(Y, Z)`,
+while the _denoising_ objective only needs samples of the pair $`(Y, Z)`,
 
-`J_DSM f = E ‖f(Y) + s⁻¹ Z‖²`.
+$`J_{\mathrm{DSM}}(f) = E \|f(Y) + s^{-1} Z\|^2`.
 
-By the noise form of Tweedie's formula, `∇ log p(Y) = E[-s⁻¹ Z | Y]`, so `J_DSM` is the mean
-squared error of predicting `-s⁻¹ Z` from `Y`, and the Pythagorean identity for the conditional
-expectation splits it as
+By the noise form of Tweedie's formula, $`\nabla \log p(Y) = E[-s^{-1} Z | Y]`, so
+$`J_{\mathrm{DSM}}` is the mean squared error of predicting $`-s^{-1} Z` from $`Y`, and the
+Pythagorean identity for the conditional expectation splits it as
 
-`J_DSM f = J_ESM f + (d / s² - E ‖∇ log p(Y)‖²)`,
+$`J_{\mathrm{DSM}}(f) = J_{\mathrm{ESM}}(f) + (d / s^2 - E \|\nabla \log p(Y)\|^2)`,
 
-with a constant that does not depend on `f` and is nonnegative. Hence the two objectives have the
-same minimizers, namely the score itself, up to a null set for the law of `Y`. The same argument
-shows that the noise-prediction objective `E ‖g(Y) - Z‖²` is minimized exactly by
-`g = -s • ∇ log p`. No moment assumption on `μ₀` is needed.
+with a constant that does not depend on $`f` and is nonnegative. Hence the two objectives have the
+same minimizers, namely the score itself, up to a null set for the law of $`Y`. The same argument
+shows that the noise-prediction objective $`E \|g(Y) - Z\|^2` is minimized exactly by
+$`g = -s \cdot \nabla \log p`. No moment assumption on $`\mu_0` is needed.
 
 ## Main results
 
-* `TauCeti.Probability.integral_norm_noisyScore_sq_le`: `E ‖∇ log p(Y)‖² ≤ d / s²`.
-* `TauCeti.Probability.dsm_eq_esm_add`: `J_DSM f = J_ESM f + (d / s² - E ‖∇ log p(Y)‖²)`.
-* `ProbabilityTheory.HasLaw.lintegral_dsm_eq_lintegral_esm_add`: the same identity with extended
-  integrals, for every measurable `f`; for `s ≠ 0` both sides are `∞` when `f(Y)` is not square
-  integrable.
-* `TauCeti.Probability.dsm_minimizer`: `f` minimizes `J_DSM` if and only if `f = ∇ log p` almost
-  everywhere for the law of `Y`.
-* `TauCeti.Probability.noisePrediction_minimizer`: `g` minimizes `E ‖g(Y) - Z‖²` if and only if
-  `g = -s • ∇ log p` almost everywhere for the law of `Y`.
+* {forward}`TauCeti.Probability.integral_norm_noisyScore_sq_le`:
+  $`E \|\nabla \log p(Y)\|^2 \le d / s^2`.
+* {forward}`TauCeti.Probability.dsm_eq_esm_add`:
+  $`J_{\mathrm{DSM}}(f) = J_{\mathrm{ESM}}(f) + (d / s^2 - E \|\nabla \log p(Y)\|^2)`.
+* {forward}`ProbabilityTheory.HasLaw.lintegral_dsm_eq_lintegral_esm_add`: the same identity with
+  extended integrals, for every measurable $`f`; for $`s \ne 0` both sides are $`\infty` when
+  $`f(Y)` is not square integrable.
+* {forward}`TauCeti.Probability.dsm_minimizer`: $`f` minimizes $`J_{\mathrm{DSM}}` if and only if
+  $`f = \nabla \log p` almost everywhere for the law of $`Y`.
+* {forward}`TauCeti.Probability.noisePrediction_minimizer`: $`g` minimizes $`E \|g(Y) - Z\|^2` if
+  and only if $`g = -s \cdot \nabla \log p` almost everywhere for the law of $`Y`.
 
 ## References
 
-* A. Hyvärinen, *Estimation of non-normalized statistical models by score matching*, J. Mach.
-  Learn. Res. **6** (2005), 695–709, equation (2), for the explicit objective.
-* P. Vincent, *A connection between score matching and denoising autoencoders*, Neural Comput.
-  **23** (2011), 1661–1674, Section 4.2 and the Appendix, for the equivalence of the explicit and
+* A. Hyvärinen, _Estimation of non-normalized statistical models by score matching_, J. Mach.
+  Learn. Res. *6* (2005), 695–709, equation (2), for the explicit objective.
+* P. Vincent, _A connection between score matching and denoising autoencoders_, Neural Comput.
+  *23* (2011), 1661–1674, Section 4.2 and the Appendix, for the equivalence of the explicit and
   denoising objectives.
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equation (14), for the noise-prediction objective.
 -/
 
@@ -75,9 +80,9 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {μ₀ : Measure (EuclideanSpace ℝ ι)} {c s : ℝ}
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X Z : Ω → EuclideanSpace ℝ ι}
 
-/-- The mean squared error of predicting a multiple `a • Z` of the noise by a square integrable
-function of the observation `Y` splits into the error against its conditional expectation
-`-(a * s) • ∇ log p(Y)` and the irreducible error of that conditional expectation. -/
+/-- The mean squared error of predicting a multiple $`a \cdot Z` of the noise by a square integrable
+function of the observation $`Y` splits into the error against its conditional expectation
+$`-(a \cdot s) \cdot \nabla \log p(Y)` and the irreducible error of that conditional expectation. -/
 private theorem integral_norm_sub_smul_noise_sq (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) (a : ℝ) {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -102,8 +107,8 @@ private theorem integral_norm_sub_smul_noise_sq (hX : HasLaw X μ₀ P)
   · rw [hω, neg_smul, sub_neg_eq_add]
   · rw [hω, neg_smul, ← norm_neg, neg_sub, sub_neg_eq_add, add_comm]
 
-/-- **The denoising error of the score.** The denoising objective at the score is the constant
-`d / s² - E ‖∇ log p(Y)‖²`, with `Y = c • X + s • Z`. -/
+/-- *The denoising error of the score.* The denoising objective at the score is the constant
+$`d / s^2 - E \|\nabla \log p(Y)\|^2`, with $`Y = c \cdot X + s \cdot Z`. -/
 private theorem integral_norm_noisyScore_add_sq (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) :
@@ -126,10 +131,11 @@ private theorem integral_norm_noisyScore_add_sq (hX : HasLaw X μ₀ P)
   field_simp at h ⊢
   linarith
 
-/-- **The score of the observation has second moment at most `d / s²`.** If `X` has law `μ₀`, `Z`
-is a standard Gaussian vector independent of `X`, both are measurable and `s ≠ 0`, then
-`E ‖∇ log p(Y)‖² ≤ d / s²`, where `Y = c • X + s • Z`, `p` is the density of `Y` and `d` is the
-dimension. The score is square integrable by `TauCeti.Probability.memLp_noisyScore`. -/
+/-- *The score of the observation has second moment at most $`d / s^2`.* If {lean}`X` has law
+{lean}`μ₀`, {lean}`Z` is a standard Gaussian vector independent of {lean}`X`, both are measurable
+and $`s \ne 0`, then $`E \|\nabla \log p(Y)\|^2 \le d / s^2`, where $`Y = c \cdot X + s \cdot Z`,
+$`p` is the density of $`Y` and $`d` is the dimension. The score is square integrable by
+{name}`TauCeti.Probability.memLp_noisyScore`. -/
 theorem integral_norm_noisyScore_sq_le (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) :
@@ -139,12 +145,13 @@ theorem integral_norm_noisyScore_sq_le (hX : HasLaw X μ₀ P)
     integral_nonneg fun _ ↦ by positivity
   linarith
 
-/-- **Denoising score matching.** Let `X` have law `μ₀`, let `Z` be a standard Gaussian vector
-independent of `X`, both measurable, let `s ≠ 0` and `Y = c • X + s • Z`, with density `p`. For
-every measurable `f` with `f(Y)` square integrable, the denoising objective
-`E ‖f(Y) + s⁻¹ Z‖²` is the explicit objective `E ‖f(Y) - ∇ log p(Y)‖²` plus the constant
-`d / s² - E ‖∇ log p(Y)‖²`, which does not depend on `f` and is nonnegative by
-`TauCeti.Probability.integral_norm_noisyScore_sq_le`. -/
+/-- *Denoising score matching.* Let {lean}`X` have law {lean}`μ₀`, let {lean}`Z` be a standard
+Gaussian vector independent of {lean}`X`, both measurable, let $`s \ne 0` and
+$`Y = c \cdot X + s \cdot Z`, with density $`p`. For every measurable {lean}`f` with $`f(Y)` square
+integrable, the denoising objective $`E \|f(Y) + s^{-1} Z\|^2` is the explicit objective
+$`E \|f(Y) - \nabla \log p(Y)\|^2` plus the constant $`d / s^2 - E \|\nabla \log p(Y)\|^2`, which
+does not depend on {lean}`f` and is nonnegative by
+{name}`TauCeti.Probability.integral_norm_noisyScore_sq_le`. -/
 theorem dsm_eq_esm_add (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -163,13 +170,15 @@ theorem dsm_eq_esm_add (hX : HasLaw X μ₀ P)
   congr 2
   abel
 
-/-- **Denoising score matching with extended integrals.** Let `X` have law `μ₀`, let `Z` be a
-standard Gaussian vector independent of `X`, both measurable, and let `Y = c • X + s • Z`. For
-every measurable `f`, with no integrability assumption,
-`∫⁻ ‖f(Y) + s⁻¹ Z‖ₑ² = ∫⁻ ‖f(Y) - ∇ log p(Y)‖ₑ² + (d / s² - E ‖∇ log p(Y)‖²)`. For `s ≠ 0`:
-when `f(Y)` is square integrable this is `TauCeti.Probability.dsm_eq_esm_add`, and when `f(Y)` is
-not square integrable both sides are `∞`. At `s = 0` it holds by the conventions `s⁻¹ = 0` and
-`noisyScore μ₀ c 0 = 0`, both sides being `∫⁻ ‖f(c • X)‖ₑ²`, finite or not. -/
+/-- *Denoising score matching with extended integrals.* Let {lean}`X` have law {lean}`μ₀`, let
+{lean}`Z` be a standard Gaussian vector independent of {lean}`X`, both measurable, and let
+$`Y = c \cdot X + s \cdot Z`. For every measurable {lean}`f`, with no integrability assumption,
+$`\int^- \|f(Y) + s^{-1} Z\|_e^2 = \int^- \|f(Y) - \nabla \log p(Y)\|_e^2 + (d / s^2 - E \|\nabla \log p(Y)\|^2)`.
+For $`s \ne 0`: when $`f(Y)` is square integrable this is
+{name}`TauCeti.Probability.dsm_eq_esm_add`, and when $`f(Y)` is not square integrable both sides are
+$`\infty`. At $`s = 0` it holds by the conventions $`s^{-1} = 0` and {lean}`noisyScore μ₀ c 0 = 0`,
+both sides being $`\int^- \|f(c \cdot X)\|_e^2`, finite or not.
+-/
 theorem _root_.ProbabilityTheory.HasLaw.lintegral_dsm_eq_lintegral_esm_add (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hf : Measurable f) :
@@ -201,10 +210,10 @@ theorem _root_.ProbabilityTheory.HasLaw.lintegral_dsm_eq_lintegral_esm_add (hX :
       (g := fun ω ↦ -noisyScore μ₀ c s (c • X ω + s • Z ω)) hS.neg
   rw [lintegral_enorm_add_sq_eq_top_of_not_memLp hfm hfY hN, hesm, top_add]
 
-/-- **The score minimizes the denoising objective, and only the score does.** Under the
-hypotheses of `TauCeti.Probability.dsm_eq_esm_add`, a measurable `f` with `f(Y)` square integrable
-minimizes `E ‖g(Y) + s⁻¹ Z‖²` among all such `g` if and only if `f = ∇ log p` almost everywhere
-for the law of `Y`. -/
+/-- *The score minimizes the denoising objective, and only the score does.* Under the hypotheses of
+{name}`TauCeti.Probability.dsm_eq_esm_add`, a measurable {lean}`f` with $`f(Y)` square integrable
+minimizes $`E \|g(Y) + s^{-1} Z\|^2` among all such $`g` if and only if $`f = \nabla \log p` almost
+everywhere for the law of $`Y`. -/
 theorem dsm_minimizer (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -216,10 +225,11 @@ theorem dsm_minimizer (hX : HasLaw X μ₀ P)
     (memLp_noisyScore hX hZ hXZ hXm hZm hs) hf hfY
     fun _ hg hgY ↦ dsm_eq_esm_add hX hZ hXZ hXm hZm hs hg hgY
 
-/-- **Noise prediction.** Let `X` have law `μ₀`, let `Z` be a standard Gaussian vector independent
-of `X`, both measurable, let `s ≠ 0` and `Y = c • X + s • Z`, with density `p`. A measurable `g`
-with `g(Y)` square integrable minimizes the noise-prediction error `E ‖h(Y) - Z‖²` among all such
-`h` if and only if `g = -s • ∇ log p` almost everywhere for the law of `Y`. -/
+/-- *Noise prediction.* Let {lean}`X` have law {lean}`μ₀`, let {lean}`Z` be a standard Gaussian
+vector independent of {lean}`X`, both measurable, let $`s \ne 0` and $`Y = c \cdot X + s \cdot Z`,
+with density $`p`. A measurable {lean}`g` with $`g(Y)` square integrable minimizes the
+noise-prediction error $`E \|h(Y) - Z\|^2` among all such $`h` if and only if
+$`g = -s \cdot \nabla \log p` almost everywhere for the law of $`Y`. -/
 theorem noisePrediction_minimizer (hX : HasLaw X μ₀ P)
     (hZ : HasLaw Z (stdGaussian (EuclideanSpace ℝ ι)) P) (hXZ : X ⟂ᵢ[P] Z) (hXm : Measurable X)
     (hZm : Measurable Z) (hs : s ≠ 0) {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}

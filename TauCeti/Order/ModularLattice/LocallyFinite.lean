@@ -8,35 +8,40 @@ module
 public import Mathlib.Order.Atoms.Finite
 public import Mathlib.Order.ModularLattice
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak upper modularity in locally finite lattices
 
-A lattice is *weakly upper modular* (`IsWeakUpperModularLattice`) when `a ⊔ b` covers `a` and `b`
-whenever `a` and `b` both cover `a ⊓ b`; this is Stanley's definition of a semimodular lattice. It
-is *upper modular* (`IsUpperModularLattice`) when `b` is covered by `a ⊔ b` as soon as `a` covers
-`a ⊓ b`. Mathlib proves that upper modularity implies weak upper modularity. This file proves the
-converse for locally finite lattices, so that the two notions of semimodularity agree there, and
-results such as Rota's sign theorem for the Möbius function apply under either hypothesis.
+A lattice is _weakly upper modular_ ({name}`IsWeakUpperModularLattice`) when $`a \sqcup b` covers
+$`a` and $`b` whenever $`a` and $`b` both cover $`a \sqcap b`; this is Stanley's definition of a
+semimodular lattice. It is _upper modular_ ({name}`IsUpperModularLattice`) when $`b` is covered by
+$`a \sqcup b` as soon as $`a` covers $`a \sqcap b`. Mathlib proves that upper modularity implies
+weak upper modularity. This file proves the converse for locally finite lattices, so that the two
+notions of semimodularity agree there, and results such as Rota's sign theorem for the Möbius
+function apply under either hypothesis.
 
 ## Main results
 
-* `TauCeti.isUpperModularLattice_of_isWeakUpperModularLattice`: a locally finite weakly upper
-  modular lattice is upper modular.
-* `TauCeti.isUpperModularLattice_iff_isWeakUpperModularLattice`: for locally finite lattices the two
-  notions agree.
+* {forward}`TauCeti.isUpperModularLattice_of_isWeakUpperModularLattice`: a locally finite weakly
+  upper modular lattice is upper modular.
+* {forward}`TauCeti.isUpperModularLattice_iff_isWeakUpperModularLattice`: for locally finite
+  lattices the two notions agree.
 
 ## Implementation notes
 
-Given `a ⊓ b ⋖ a` with `a ⊓ b < b`, pick `c` with `a ⊓ b ⋖ c ≤ b`. Then `a` and `c` both cover
-`a ⊓ c = a ⊓ b`, so `c ⋖ a ⊔ c`, and `(a ⊔ c) ⊓ b = c`. The pair `(a ⊔ c, b)` satisfies the same
-hypothesis with the strictly smaller interval `[c, b]` in place of `[a ⊓ b, b]`, and has the
-same join `a ⊔ b`; induction on the size of this interval concludes. This avoids the detour of
-[EC1, Prop. 3.3.2] through gradings and submodularity of the rank.
+Given $`a \sqcap b \lessdot a` with $`a \sqcap b < b`, pick $`c` with
+$`a \sqcap b \lessdot c \le b`. Then $`a` and $`c` both cover $`a \sqcap c = a \sqcap b`, so
+$`c \lessdot a \sqcup c`, and $`(a \sqcup c) \sqcap b = c`. The pair $`(a \sqcup c, b)` satisfies
+the same hypothesis with the strictly smaller interval $`[c, b]` in place of $`[a \sqcap b, b]`, and
+has the same join $`a \sqcup b`; induction on the size of this interval concludes. This avoids the
+detour of \[EC1, Prop. 3.3.2\] through gradings and submodularity of the rank.
 
 ## References
 
-* [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
+* \[EC1\] R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University
   Press, 2012, §3.3 and Proposition 3.3.2.
 -/
 
@@ -48,9 +53,9 @@ variable {α : Type*} [Lattice α] [LocallyFiniteOrder α]
 
 namespace TauCeti
 
-/-- In a locally finite lattice, Stanley's semimodularity implies upper semimodularity: if `a ⊔ b`
-covers `a` and `b` whenever `a` and `b` both cover `a ⊓ b`, then `a ⊓ b ⋖ a` implies
-`b ⋖ a ⊔ b`. -/
+/-- In a locally finite lattice, Stanley's semimodularity implies upper semimodularity: if
+$`a \sqcup b` covers $`a` and $`b` whenever $`a` and $`b` both cover $`a \sqcap b`, then
+$`a \sqcap b \lessdot a` implies $`b \lessdot a \sqcup b`. -/
 theorem isUpperModularLattice_of_isWeakUpperModularLattice [IsWeakUpperModularLattice α] :
     IsUpperModularLattice α where
   covBy_sup_of_inf_covBy {a b} h := by
@@ -75,8 +80,9 @@ theorem isUpperModularLattice_of_isWeakUpperModularLattice [IsWeakUpperModularLa
       (hcb'.symm ▸ hc) (by rw [hcb'])
     rwa [sup_assoc, sup_eq_right.2 hcb] at this
 
-/-- In a locally finite lattice, upper semimodularity (`a ⊓ b ⋖ a` implies `b ⋖ a ⊔ b`) is
-equivalent to Stanley's semimodularity (`a ⊓ b ⋖ a` and `a ⊓ b ⋖ b` imply `a ⋖ a ⊔ b`). -/
+/-- In a locally finite lattice, upper semimodularity ($`a \sqcap b \lessdot a` implies
+$`b \lessdot a \sqcup b`) is equivalent to Stanley's semimodularity ($`a \sqcap b \lessdot a` and
+$`a \sqcap b \lessdot b` imply $`a \lessdot a \sqcup b`). -/
 theorem isUpperModularLattice_iff_isWeakUpperModularLattice :
     IsUpperModularLattice α ↔ IsWeakUpperModularLattice α :=
   ⟨fun _ => inferInstance, fun _ => isUpperModularLattice_of_isWeakUpperModularLattice⟩

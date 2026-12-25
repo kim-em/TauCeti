@@ -12,62 +12,69 @@ public import TauCeti.Probability.BrownianMotion.ProjectiveLimit
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brownian bridge
 
-For a real process `B` and a horizon `T`, the *Brownian bridge* of `B` on `[0, T]` is
-`t ↦ B t - (t / T) B T`. When `B` is a pre-Brownian motion it is a centered Gaussian process
-with covariance `min s t - s t / T` on `[0, T]`, its marginal at `t ≤ T` is the centered Gaussian
-law of variance `t (T - t) / T`, it vanishes at the horizon, and on `[0, T]` it is independent of
-the endpoint `B T`. Consequently `B t = brownianBridge B T t + (t / T) B T` splits Brownian motion
-on `[0, T]` into the endpoint and an independent bridge.
+For a real process $`B` and a horizon $`T`, the _Brownian bridge_ of $`B` on $`[0, T]` is
+$`t \mapsto B t - (t / T) B T`. When $`B` is a pre-Brownian motion it is a centered Gaussian process
+with covariance $`\min(s, t) - s t / T` on $`[0, T]`, its marginal at $`t \le T` is the centered
+Gaussian law of variance $`t(T - t) / T`, it vanishes at the horizon, and on $`[0, T]` it is
+independent of the endpoint $`B(T)`. Consequently
+$`B(t) = \operatorname{brownianBridge}(B, T, t) + (t / T)(B, T)` splits Brownian motion on $`[0, T]`
+into the endpoint and an independent bridge.
 
-The law `TauCeti.brownianBridgeMeasure T` of the bridge path on `[0, T]` is the same for every
-pre-Brownian motion whose path map `ω ↦ (B t ω)_{t ≤ T}` is almost everywhere measurable, and for
-such a process the kernel `TauCeti.brownianBridgeKernel T`, which for `T ≠ 0` sends `x` to the law
-of the bridge from `0` to `x`, disintegrates the law of the Brownian path on `[0, T]` with respect
-to its endpoint `B T`. This is the precise form of conditioning Brownian motion on its endpoint,
-an event of probability zero.
+The law {forward_lean}`TauCeti.brownianBridgeMeasure T` of the bridge path on $`[0, T]` is the same
+for every pre-Brownian motion whose path map $`\omega \mapsto (B t \omega)_{t \le T}` is almost
+everywhere measurable, and for such a process the kernel
+{forward_lean}`TauCeti.brownianBridgeKernel T`, which for $`T \ne 0` sends $`x` to the law of the
+bridge from $`0` to $`x`, disintegrates the law of the Brownian path on $`[0, T]` with respect to
+its endpoint $`B(T)`. This is the precise form of conditioning Brownian motion on its endpoint, an
+event of probability zero.
 
-The bridge of the standard horizon `T = 1`, `t ↦ B t - t B 1`, is the Gaussian limit of the
+The bridge of the standard horizon $`T = 1`, $`t \mapsto B t - t B 1`, is the Gaussian limit of the
 uniform empirical process; the supremum of its absolute value and its squared integral are the
 limit laws of the Kolmogorov–Smirnov and Cramér–von Mises statistics.
 
-The degenerate horizon `T = 0` is allowed: then `t / T = 0`, the bridge is `B` itself, and the
-statements restricted to `t ≤ T` concern the single time `0`.
+The degenerate horizon $`T = 0` is allowed: then $`t / T = 0`, the bridge is $`B` itself, and the
+statements restricted to $`t \le T` concern the single time $`0`.
 
 ## Main definitions
 
-* `TauCeti.brownianBridge B T`: the process `t ↦ B t - (t / T) B T`.
-* `TauCeti.brownianBridgeMeasure T`: the law of the Brownian bridge path on `[0, T]`.
-* `TauCeti.brownianBridgeKernel T`: the Markov kernel sending `x` to the law of
-  `t ↦ X t + (t / T) x` for a Brownian bridge `X` on `[0, T]`; for `T ≠ 0` this is the Brownian
-  bridge from `0` to `x`.
+* {forward_lean}`TauCeti.brownianBridge B T`: the process $`t \mapsto B t - (t / T) B T`.
+* {forward_lean}`TauCeti.brownianBridgeMeasure T`: the law of the Brownian bridge path on $`[0, T]`.
+* {forward_lean}`TauCeti.brownianBridgeKernel T`: the Markov kernel sending $`x` to the law of
+  $`t \mapsto X t + (t / T) x` for a Brownian bridge $`X` on $`[0, T]`; for $`T \ne 0` this is the
+  Brownian bridge from $`0` to $`x`.
 
 ## Main results
 
-* `ProbabilityTheory.IsPreBrownianReal.isGaussianProcess_brownianBridge`: the bridge of a
+* {forward}`ProbabilityTheory.IsPreBrownianReal.isGaussianProcess_brownianBridge`: the bridge of a
   pre-Brownian motion is a Gaussian process.
-* `ProbabilityTheory.IsPreBrownianReal.integral_brownianBridge`: it is centered.
-* `ProbabilityTheory.IsPreBrownianReal.covariance_brownianBridge`: for `s, t ≤ T`,
-  `cov[brownianBridge B T s, brownianBridge B T t] = min s t - s t / T`.
-* `ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridge`: for `t ≤ T` the bridge at time
-  `t` has law `gaussianReal 0 (t (T - t) / T)`.
-* `ProbabilityTheory.IsPreBrownianReal.indepFun_brownianBridge`: the bridge on `[0, T]` is
-  independent of `B T`.
-* `ProbabilityTheory.IsBrownianReal.ae_continuous_brownianBridge`: the bridge of a Brownian
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_brownianBridge`: it is centered.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.covariance_brownianBridge`: for $`s, t \le T`,
+  $`\operatorname{cov}[\operatorname{brownianBridge}(B, T, s), \operatorname{brownianBridge}(B, T, t)] = \min(s, t) - s t / T`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridge`: for $`t \le T` the bridge at
+  time $`t` has law $`\operatorname{gaussianReal}(0, t(T - t) / T)`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.indepFun_brownianBridge`: the bridge on $`[0, T]` is
+  independent of $`B(T)`.
+* {forward}`ProbabilityTheory.IsBrownianReal.ae_continuous_brownianBridge`: the bridge of a Brownian
   motion has almost surely continuous paths.
-* `ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridgeMeasure`: the bridge path of a
-  pre-Brownian motion with almost everywhere measurable path on `[0, T]` has law
-  `brownianBridgeMeasure T`.
-* `ProbabilityTheory.IsPreBrownianReal.map_prodMk_eq_compProd_brownianBridgeKernel`: the joint
-  law of `B T` and the path on `[0, T]` is `gaussianReal 0 T ⊗ₘ brownianBridgeKernel T`.
-* `TauCeti.ae_brownianBridgeKernel_apply_eq`: for `T ≠ 0` the bridge from `0` to `x` ends at `x`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridgeMeasure`: the bridge path of a
+  pre-Brownian motion with almost everywhere measurable path on $`[0, T]` has law
+  {forward_lean (ns := TauCeti)}`brownianBridgeMeasure T`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.map_prodMk_eq_compProd_brownianBridgeKernel`: the
+  joint law of $`B(T)` and the path on $`[0, T]` is
+  $`\operatorname{gaussianReal}(0, T) \otimes_m \operatorname{brownianBridgeKernel}(T)`.
+* {forward}`TauCeti.ae_brownianBridgeKernel_apply_eq`: for $`T \ne 0` the bridge from $`0` to $`x`
+  ends at $`x`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §5.6.B.
 -/
 
@@ -80,8 +87,9 @@ namespace TauCeti
 
 variable {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} {T t : ℝ≥0}
 
-/-- The **Brownian bridge** of the process `B` on `[0, T]`: the process `t ↦ B t - (t / T) B T`.
-It is pinned at `0` at time `T` when `T ≠ 0`, and for the horizon `T = 0` it is `B` itself. -/
+/-- The *Brownian bridge* of the process {lean}`B` on $`[0, T]`: the process
+$`t \mapsto B t - (t / T) B T`. It is pinned at $`0` at time {lean}`T` when $`T \ne 0`, and for the
+horizon $`T = 0` it is {lean}`B` itself. -/
 noncomputable def brownianBridge (B : ℝ≥0 → Ω → ℝ) (T : ℝ≥0) (t : ℝ≥0) (ω : Ω) : ℝ :=
   B t ω - (t / T : ℝ) * B T ω
 
@@ -92,7 +100,7 @@ theorem brownianBridge_def :
 theorem brownianBridge_apply (ω : Ω) :
     brownianBridge B T t ω = B t ω - (t / T : ℝ) * B T ω := (rfl)
 
-/-- A process splits into its bridge on `[0, T]` and the linear interpolation of its endpoint. -/
+/-- A process splits into its bridge on $`[0, T]` and the linear interpolation of its endpoint. -/
 theorem brownianBridge_add_mul (ω : Ω) :
     brownianBridge B T t ω + (t / T : ℝ) * B T ω = B t ω := by
   simp
@@ -101,13 +109,14 @@ theorem brownianBridge_add_mul (ω : Ω) :
 theorem brownianBridge_self (hT : T ≠ 0) (ω : Ω) : brownianBridge B T T ω = 0 := by
   simp [hT]
 
-/-- At the degenerate horizon `T = 0` the bridge is the process itself. -/
+/-- At the degenerate horizon $`T = 0` the bridge is the process itself. -/
 @[simp]
 theorem brownianBridge_zero_right : brownianBridge B 0 = B := by
   ext t ω
   simp
 
-/-- Each value of the bridge is measurable when the process is measurable at `t` and at `T`. -/
+/-- Each value of the bridge is measurable when the process is measurable at {lean}`t` and at
+{lean}`T`. -/
 @[fun_prop]
 theorem measurable_brownianBridge [MeasurableSpace Ω] (ht : Measurable (B t))
     (hT : Measurable (B T)) : Measurable (brownianBridge B T t) := by
@@ -115,7 +124,7 @@ theorem measurable_brownianBridge [MeasurableSpace Ω] (ht : Measurable (B t))
   fun_prop
 
 /-- Each value of the bridge is almost everywhere measurable when the process is almost everywhere
-measurable at `t` and at `T`. -/
+measurable at {lean}`t` and at {lean}`T`. -/
 @[fun_prop]
 theorem aemeasurable_brownianBridge [MeasurableSpace Ω] {P : Measure Ω}
     (ht : AEMeasurable (B t) P) (hT : AEMeasurable (B T) P) :
@@ -123,7 +132,7 @@ theorem aemeasurable_brownianBridge [MeasurableSpace Ω] {P : Measure Ω}
   rw [brownianBridge_def]
   fun_prop
 
-/-- The path of the bridge at `ω` is continuous whenever the path of the process is. -/
+/-- The path of the bridge at {lean}`ω` is continuous whenever the path of the process is. -/
 theorem continuous_brownianBridge {ω : Ω} (h : Continuous (B · ω)) :
     Continuous (brownianBridge B T · ω) := by
   simp only [brownianBridge_apply]
@@ -170,7 +179,7 @@ theorem covariance_brownianBridge_eval (hB : IsPreBrownianReal B P) (T s t : ℝ
   rw [brownianBridge_def, covariance_fun_sub_left (hL s) ((hL T).const_mul _) (hL t),
     covariance_const_mul_left, hB.covariance_eval, hB.covariance_eval]
 
-/-- On `[0, T]` the bridge of a pre-Brownian motion is uncorrelated with the endpoint. -/
+/-- On $`[0, T]` the bridge of a pre-Brownian motion is uncorrelated with the endpoint. -/
 theorem covariance_brownianBridge_eval_self (hB : IsPreBrownianReal B P) (hs : s ≤ T) :
     cov[brownianBridge B T s, B T; P] = 0 := by
   rw [covariance_brownianBridge_eval hB, min_self, min_eq_left hs]
@@ -179,8 +188,9 @@ theorem covariance_brownianBridge_eval_self (hB : IsPreBrownianReal B P) (hs : s
   · field_simp
     ring
 
-/-- The covariance of the bridge of a pre-Brownian motion: for `s, t ≤ T`,
-`cov[brownianBridge B T s, brownianBridge B T t] = min s t - s t / T`. -/
+/-- The covariance of the bridge of a pre-Brownian motion: for $`s, t \le T`,
+$`\operatorname{cov}[\operatorname{brownianBridge}(B, T, s), \operatorname{brownianBridge}(B, T, t)] = \min(s, t) - s t / T`.
+-/
 theorem covariance_brownianBridge (hB : IsPreBrownianReal B P) (hs : s ≤ T) (ht : t ≤ T) :
     cov[brownianBridge B T s, brownianBridge B T t; P] = min s t - (s * t / T : ℝ) := by
   have := hB.isGaussianProcess.isProbabilityMeasure
@@ -192,7 +202,7 @@ theorem covariance_brownianBridge (hB : IsPreBrownianReal B P) (hs : s ≤ T) (h
     covariance_brownianBridge_eval hB, min_eq_right ht]
   ring
 
-/-- The variance of the bridge of a pre-Brownian motion at a time `t ≤ T`. -/
+/-- The variance of the bridge of a pre-Brownian motion at a time $`t \le T`. -/
 theorem variance_brownianBridge (hB : IsPreBrownianReal B P) (ht : t ≤ T) :
     Var[brownianBridge B T t; P] = t * (T - t) / T := by
   rw [← covariance_self ((hB.isGaussianProcess_brownianBridge T).aemeasurable t),
@@ -201,8 +211,8 @@ theorem variance_brownianBridge (hB : IsPreBrownianReal B P) (ht : t ≤ T) :
   · simp [nonpos_iff_eq_zero.1 ht]
   · field_simp
 
-/-- The marginal law of the bridge of a pre-Brownian motion at a time `t ≤ T` is the centered
-Gaussian law of variance `t (T - t) / T`. -/
+/-- The marginal law of the bridge of a pre-Brownian motion at a time $`t \le T` is the centered
+Gaussian law of variance $`t(T - t) / T`. -/
 theorem hasLaw_brownianBridge (hB : IsPreBrownianReal B P) (ht : t ≤ T) :
     HasLaw (brownianBridge B T t) (gaussianReal 0 (t * (T - t) / T)) P := by
   have hG := (hB.isGaussianProcess_brownianBridge T).hasGaussianLaw_eval t
@@ -214,7 +224,7 @@ theorem hasLaw_brownianBridge (hB : IsPreBrownianReal B P) (ht : t ≤ T) :
       (sub_nonneg.2 ht)) T.val_nonneg
   simpa [NNReal.coe_sub ht] using h
 
-/-- The bridge of a pre-Brownian motion on `[0, T]` is independent of the endpoint `B T`. -/
+/-- The bridge of a pre-Brownian motion on $`[0, T]` is independent of the endpoint {lean}`B T`. -/
 theorem indepFun_brownianBridge (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
     IndepFun (fun ω (t : Set.Iic T) ↦ brownianBridge B T t ω) (B T) P := by
   classical
@@ -256,11 +266,11 @@ open Probability
 
 variable {T : ℝ≥0}
 
-/-- The law of the Brownian bridge on `[0, T]`, a probability measure on paths `Set.Iic T → ℝ`
-with the product σ-algebra: the law of the bridge of the canonical pre-Brownian motion. By
-`ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridgeMeasure` it is the law of the bridge
-of every pre-Brownian motion whose path map `ω ↦ (B t ω)_{t ≤ T}` is almost everywhere
-measurable. -/
+/-- The law of the Brownian bridge on $`[0, T]`, a probability measure on paths
+{lean}`Set.Iic T → ℝ` with the product σ-algebra: the law of the bridge of the canonical
+pre-Brownian motion. By {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_brownianBridgeMeasure`
+it is the law of the bridge of every pre-Brownian motion whose path map
+$`\omega \mapsto (B t \omega)_{t \le T}` is almost everywhere measurable. -/
 noncomputable def brownianBridgeMeasure (T : ℝ≥0) : Measure (Set.Iic T → ℝ) :=
   brownianProjectiveLimit.map fun ω (t : Set.Iic T) ↦ brownianBridge (fun t ω ↦ ω t) T t ω
 
@@ -268,7 +278,7 @@ instance (T : ℝ≥0) : IsProbabilityMeasure (brownianBridgeMeasure T) := by
   unfold brownianBridgeMeasure
   infer_instance
 
-/-- Almost every path of the Brownian bridge on `[0, T]`, `T ≠ 0`, vanishes at `T`. -/
+/-- Almost every path of the Brownian bridge on $`[0, T]`, $`T \ne 0`, vanishes at {lean}`T`. -/
 theorem ae_brownianBridgeMeasure_apply_eq_zero (hT : T ≠ 0) :
     ∀ᵐ g ∂brownianBridgeMeasure T, g ⟨T, le_rfl⟩ = 0 := by
   rw [brownianBridgeMeasure, ae_map_iff
@@ -276,12 +286,12 @@ theorem ae_brownianBridgeMeasure_apply_eq_zero (hT : T ≠ 0) :
     (measurableSet_eq_fun (measurable_pi_apply _) measurable_const)]
   exact Filter.Eventually.of_forall fun ω ↦ brownianBridge_self hT ω
 
-/-- The **endpoint kernel** of Brownian motion on `[0, T]`: the law of `t ↦ X t + (t / T) x` for
-`X` with law `brownianBridgeMeasure T`. For `T ≠ 0` this is the Brownian bridge from `0` to `x`.
-For `T = 0` the kernel is constant, equal to `brownianBridgeMeasure 0`, and the endpoint `x` only
-matters up to the `gaussianReal 0 0`-null set `{x ≠ 0}`.
-By `ProbabilityTheory.IsPreBrownianReal.map_prodMk_eq_compProd_brownianBridgeKernel` it
-disintegrates the law of a pre-Brownian path on `[0, T]` with respect to its endpoint. -/
+/-- The *endpoint kernel* of Brownian motion on $`[0, T]`: the law of $`t \mapsto X t + (t / T) x`
+for $`X` with law {lean}`brownianBridgeMeasure T`. For $`T \ne 0` this is the Brownian bridge from
+$`0` to $`x`. For $`T = 0` the kernel is constant, equal to {lean}`brownianBridgeMeasure 0`, and the
+endpoint $`x` only matters up to the {lean}`gaussianReal 0 0`-null set $`\{x \ne 0\}`. By
+{forward}`ProbabilityTheory.IsPreBrownianReal.map_prodMk_eq_compProd_brownianBridgeKernel` it
+disintegrates the law of a pre-Brownian path on $`[0, T]` with respect to its endpoint. -/
 noncomputable def brownianBridgeKernel (T : ℝ≥0) : Kernel ℝ (Set.Iic T → ℝ) :=
   (Kernel.deterministic id measurable_id ×ₖ Kernel.const ℝ (brownianBridgeMeasure T)).map
     fun p (t : Set.Iic T) ↦ p.2 t + (t / T : ℝ) * p.1
@@ -298,7 +308,7 @@ theorem brownianBridgeKernel_apply (x : ℝ) :
 instance (T : ℝ≥0) : IsMarkovKernel (brownianBridgeKernel T) :=
   Kernel.IsMarkovKernel.map _ (by fun_prop)
 
-/-- The bridge from `0` to `x` on `[0, T]`, `T ≠ 0`, ends at `x` almost surely. -/
+/-- The bridge from $`0` to {lean}`x` on $`[0, T]`, $`T \ne 0`, ends at {lean}`x` almost surely. -/
 theorem ae_brownianBridgeKernel_apply_eq (hT : T ≠ 0) (x : ℝ) :
     ∀ᵐ g ∂brownianBridgeKernel T x, g ⟨T, le_rfl⟩ = x := by
   rw [brownianBridgeKernel_apply, ae_map_iff (Measurable.of_eval fun t ↦ by fun_prop).aemeasurable
@@ -314,7 +324,7 @@ open TauCeti TauCeti.Probability BrownianReal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} {T : ℝ≥0}
 
-/-- The finite-dimensional laws of the bridge of a pre-Brownian motion on `[0, T]` are images of
+/-- The finite-dimensional laws of the bridge of a pre-Brownian motion on $`[0, T]` are images of
 the finite-dimensional laws of Brownian motion, so they do not depend on the process. -/
 private lemma map_restrict_brownianBridge (hB : IsPreBrownianReal B P) (I : Finset (Set.Iic T)) :
     P.map (fun ω ↦ I.restrict fun t : Set.Iic T ↦ brownianBridge B T t ω) =
@@ -329,8 +339,9 @@ private lemma map_restrict_brownianBridge (hB : IsPreBrownianReal B P) (I : Fins
   refine congrArg (Measure.map · P) (funext fun ω ↦ funext fun i ↦ ?_)
   simp
 
-/-- The path of the bridge of a pre-Brownian motion on `[0, T]` has law `brownianBridgeMeasure T`
-as soon as the path of the process on `[0, T]` is almost everywhere measurable. -/
+/-- The path of the bridge of a pre-Brownian motion on $`[0, T]` has law
+{lean}`brownianBridgeMeasure T` as soon as the path of the process on $`[0, T]` is almost everywhere
+measurable. -/
 theorem hasLaw_brownianBridgeMeasure (hB : IsPreBrownianReal B P)
     (hm : AEMeasurable (fun ω (t : Set.Iic T) ↦ B t ω) P) :
     HasLaw (fun ω (t : Set.Iic T) ↦ brownianBridge B T t ω) (brownianBridgeMeasure T) P := by
@@ -349,10 +360,10 @@ theorem hasLaw_brownianBridgeMeasure (hB : IsPreBrownianReal B P)
   exact (map_restrict_brownianBridge isPreBrownianReal_eval_brownianProjectiveLimit I).trans
     (map_restrict_brownianBridge hB I).symm
 
-/-- **Endpoint disintegration of Brownian motion.** For a pre-Brownian motion whose path on
-`[0, T]` is almost everywhere measurable, the joint law of the endpoint `B T` and the path on
-`[0, T]` is `gaussianReal 0 T ⊗ₘ brownianBridgeKernel T`: given `B T = x`, the path on `[0, T]` is
-a Brownian bridge from `0` to `x`. -/
+/-- *Endpoint disintegration of Brownian motion.* For a pre-Brownian motion whose path on $`[0, T]`
+is almost everywhere measurable, the joint law of the endpoint {lean}`B T` and the path on $`[0, T]`
+is {lean}`gaussianReal 0 T ⊗ₘ brownianBridgeKernel T`: given $`B(T) = x`, the path on $`[0, T]` is a
+Brownian bridge from $`0` to $`x`. -/
 theorem map_prodMk_eq_compProd_brownianBridgeKernel (hB : IsPreBrownianReal B P)
     (hm : AEMeasurable (fun ω (t : Set.Iic T) ↦ B t ω) P) :
     P.map (fun ω ↦ (B T ω, fun t : Set.Iic T ↦ B t ω)) =

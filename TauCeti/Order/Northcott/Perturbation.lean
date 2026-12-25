@@ -8,12 +8,14 @@ module
 public import TauCeti.Order.Northcott.Basic
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
+set_option doc.verso true
+
 /-!
 # Summatory functions with dominated coefficient changes
 
 A coefficientwise majorant bounds the difference of two inclusive summatory functions.
-Consequently, a majorant of size `O(X^a (log X)^l)` gives a negligible change at scale
-`X^a (log X)^k` for `l < k`. This comparison allows signed coefficients and requires no
+Consequently, a majorant of size $`O(X^a (\log X)^l)` gives a negligible change at scale
+$`X^a (\log X)^k` for $`l < k`. This comparison allows signed coefficients and requires no
 analytic assumptions on their Dirichlet series. It applies to any natural-valued Northcott
 height, including the identity height on natural numbers.
 -/
@@ -34,9 +36,9 @@ theorem isBigO_summatory_sub_of_norm_sub_le {c d : ι → E} {b : ι → ℝ} {g
   refine (IsBigO.of_bound' (Filter.Eventually.of_forall fun X ↦ ?_)).trans hb
   exact (norm_summatory_sub_le N h X).trans (le_abs_self _)
 
-/-- A coefficient change dominated by a majorant of logarithmic order `l` is negligible at
-every strictly higher logarithmic order `k`, with the same power of the cutoff. The exponent
-`a` may be any real number: the comparison only uses the logarithmic gap. -/
+/-- A coefficient change dominated by a majorant of logarithmic order {lean}`l` is negligible at
+every strictly higher logarithmic order {lean}`k`, with the same power of the cutoff. The exponent
+{lean}`a` may be any real number: the comparison only uses the logarithmic gap. -/
 theorem isLittleO_summatory_sub_of_isBigO_rpow_mul_log_pow
     {c d : ι → E} {b : ι → ℝ} {a : ℝ} {l k : ℕ} (hlk : l < k)
     (h : ∀ i, ‖d i - c i‖ ≤ b i)

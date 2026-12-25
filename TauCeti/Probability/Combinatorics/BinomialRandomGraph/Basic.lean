@@ -11,25 +11,30 @@ public import TauCeti.Probability.Distributions.SetBernoulli
 public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 public import TauCeti.Data.Sym.Sym2
 public import TauCeti.Probability.Independence.DisjointBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite edge patterns and restriction laws of binomial random graphs
 
-Mathlib defines the binomial random graph `G(V, p)` by pulling the Bernoulli random set
-`setBer(Sym2.diagSetᶜ, p)` of non-diagonal pairs back along the edge set. This file develops the
-laws of `G(V, p)` on a countable vertex type that are read off finitely many pairs, and the laws of
-the graphs obtained from it by restriction, relabelling and complementation.
+Mathlib defines the binomial random graph $`G(V, p)` by pulling the Bernoulli random set
+$`\operatorname{setBer}(D^\complement, p)` with $`D` the diagonal {name}`Sym2.diagSet` of
+non-diagonal pairs back along the edge set. This file develops the laws of $`G(V, p)` on a countable
+vertex type that are read off finitely many pairs, and the laws of the graphs obtained from it by
+restriction, relabelling and complementation.
 
-* The edge set of `G(V, p)` has law `setBer(Sym2.diagSetᶜ, p)`, and the edge indicators are
-  independent Bernoulli variables with parameter `p` on the non-diagonal pairs.
-* For disjoint finite sets `A, B` of non-diagonal pairs, every pair of `A` is an edge and no pair
-  of `B` is one with probability `p ^ #A * (1 - p) ^ #B`.
-* Restricting `G(W, p)` along an injection `V ↪ W` gives `G(V, p)`, so a prescribed finite graph
-  `H` on `V` is induced with probability `p ^ e(H) * (1 - p) ^ (C(|V|, 2) - e(H))`. Pullbacks
-  reading pairwise disjoint sets of pairs, for instance restrictions to disjoint vertex sets, are
-  mutually independent.
-* Relabelling along an equivalence preserves the law, and the complement of `G(V, p)` is
-  `G(V, 1 - p)`.
+* The edge set of $`G(V, p)` has law $`\operatorname{setBer}(D^\complement, p)` with $`D` the
+  diagonal {name}`Sym2.diagSet`, and the edge indicators are independent Bernoulli variables with
+  parameter $`p` on the non-diagonal pairs.
+* For disjoint finite sets $`A, B` of non-diagonal pairs, every pair of $`A` is an edge and no pair
+  of $`B` is one with probability $`p^{\#A} \cdot (1 - p)^{\#B}`.
+* Restricting $`G(W, p)` along an injection $`V \hookrightarrow W` gives $`G(V, p)`, so a prescribed
+  finite graph $`H` on $`V` is induced with probability $`p^e(H) \cdot (1 - p)^{C(|V|, 2) - e(H)}`.
+  Pullbacks reading pairwise disjoint sets of pairs, for instance restrictions to disjoint vertex
+  sets, are mutually independent.
+* Relabelling along an equivalence preserves the law, and the complement of $`G(V, p)` is
+  $`G(V, 1 - p)`.
 
 These are the exact finite-pattern probabilities consumed by the witness-count laws of extension
 requests: a vertex outside a request is a witness when a prescribed set of pairs are edges and a
@@ -37,19 +42,23 @@ disjoint prescribed set are not.
 
 ## Main results
 
-* `SimpleGraph.map_comap_map_fromEdgeSet_setBernoulli` — pulling back a graph with independently
-  sampled edges along an embedding samples the edges of the pulled-back graph;
-* `SimpleGraph.binomialRandom_map_edgeSet` — the edge set of `G(V, p)` is
-  `setBer(Sym2.diagSetᶜ, p)`;
-* `SimpleGraph.iIndepFun_mem_edgeSet_binomialRandom` — the edge indicators are independent;
-* `SimpleGraph.binomialRandom_setOf_subset_and_disjoint_edgeSet` — the finite pattern law
-  `p ^ #A * (1 - p) ^ #B`;
-* `SimpleGraph.binomialRandom_map_comap` — restriction along an injection, and
-  `SimpleGraph.binomialRandom_map_restrictFin` — the initial windows of `G(ℕ, p)`;
-* `SimpleGraph.binomialRandom_setOf_comap_eq` — the probability of a prescribed induced graph;
-* `SimpleGraph.iIndepFun_comap_binomialRandom` and `SimpleGraph.indepFun_comap_binomialRandom` —
-  pullbacks reading pairwise disjoint sets of pairs are independent;
-* `SimpleGraph.binomialRandom_map_compl` — the complement of `G(V, p)` is `G(V, 1 - p)`.
+* {forward}`SimpleGraph.map_comap_map_fromEdgeSet_setBernoulli` — pulling back a graph with
+  independently sampled edges along an embedding samples the edges of the pulled-back graph;
+* {forward}`SimpleGraph.binomialRandom_map_edgeSet` — the edge set of $`G(V, p)` is
+  {name}`ProbabilityTheory.setBernoulli` with parameter $`p` on the complement of
+  {name}`Sym2.diagSet`;
+* {forward}`SimpleGraph.iIndepFun_mem_edgeSet_binomialRandom` — the edge indicators are independent;
+* {forward}`SimpleGraph.binomialRandom_setOf_subset_and_disjoint_edgeSet` — the finite pattern law
+  $`p^{\#A} \cdot (1 - p)^{\#B}`;
+* {forward}`SimpleGraph.binomialRandom_map_comap` — restriction along an injection, and
+  {forward}`SimpleGraph.binomialRandom_map_restrictFin` — the initial windows of
+  $`G(\mathbb{N}, p)`;
+* {forward}`SimpleGraph.binomialRandom_setOf_comap_eq` — the probability of a prescribed induced
+  graph;
+* {forward}`SimpleGraph.iIndepFun_comap_binomialRandom` and
+  {forward}`SimpleGraph.indepFun_comap_binomialRandom` — pullbacks reading pairwise disjoint sets of
+  pairs are independent;
+* {forward}`SimpleGraph.binomialRandom_map_compl` — the complement of $`G(V, p)` is $`G(V, 1 - p)`.
 -/
 
 public section
@@ -61,7 +70,7 @@ namespace SimpleGraph
 
 variable {V W : Type*}
 
-/-- Pulling back a random graph obtained by Bernoulli sampling of the edges of `G` along a
+/-- Pulling back a random graph obtained by Bernoulli sampling of the edges of {lean}`G` along a
 vertex embedding is equivalent in law to sampling the edges of the pulled-back graph. -/
 theorem map_comap_map_fromEdgeSet_setBernoulli (G : SimpleGraph W)
     (e : V ↪ W) (p : I) :
@@ -86,8 +95,8 @@ variable [Countable V]
 
 variable (p : I)
 
-/-- An event read off the edge set of `G(V, p)` has the probability of the same event for the
-Bernoulli random set of non-diagonal pairs. The identity holds for every set `T` of edge sets,
+/-- An event read off the edge set of $`G(V, p)` has the probability of the same event for the
+Bernoulli random set of non-diagonal pairs. The identity holds for every set {lean}`T` of edge sets,
 measurable or not. -/
 theorem binomialRandom_preimage_edgeSet (T : Set (Set (Sym2 V))) :
     G(V, p) (edgeSet ⁻¹' T) = setBer(Sym2.diagSetᶜ, p) T := by
@@ -103,14 +112,14 @@ theorem binomialRandom_preimage_edgeSet (T : Set (Set (Sym2 V))) :
         (Set.subset_compl_iff_disjoint_right.mp hsu)]
     exact ⟨fromEdgeSet s, by rwa [Set.mem_preimage, h], h⟩
 
-/-- The edge set of `G(V, p)` is the Bernoulli random set of non-diagonal pairs. -/
+/-- The edge set of $`G(V, p)` is the Bernoulli random set of non-diagonal pairs. -/
 @[simp]
 theorem binomialRandom_map_edgeSet :
     G(V, p).map edgeSet = setBer(Sym2.diagSetᶜ, p) := by
   ext T hT
   rw [map_apply measurable_edgeSet hT, binomialRandom_preimage_edgeSet]
 
-/-- `G(V, p)` is the graph spanned by a family of independent Bernoulli variables indexed by the
+/-- $`G(V, p)` is the graph spanned by a family of independent Bernoulli variables indexed by the
 pairs of vertices, which are certain to be false on the diagonal. -/
 theorem binomialRandom_eq_map_infinitePi :
     G(V, p) = (infinitePi fun e : Sym2 V => Ber(¬ e.IsDiag, False, p)).map
@@ -119,8 +128,8 @@ theorem binomialRandom_eq_map_infinitePi :
     Measure.map_map measurable_fromEdgeSet measurable_setOfPred]
   simp only [Set.mem_compl_iff, Sym2.mem_diagSet, Function.comp_def]
 
-/-- The edge indicators of `G(V, p)` have joint law the product of the Bernoulli laws with
-parameter `p` on the non-diagonal pairs; on the diagonal they are certainly false. -/
+/-- The edge indicators of $`G(V, p)` have joint law the product of the Bernoulli laws with
+parameter {lean}`p` on the non-diagonal pairs; on the diagonal they are certainly false. -/
 @[simp]
 theorem binomialRandom_map_mem_edgeSet :
     G(V, p).map (fun G e => e ∈ G.edgeSet) =
@@ -138,7 +147,7 @@ theorem binomialRandom_map_mem_edgeSet :
   funext e
   simp
 
-/-- The edge indicators of `G(V, p)` are independent. -/
+/-- The edge indicators of $`G(V, p)` are independent. -/
 theorem iIndepFun_mem_edgeSet_binomialRandom :
     iIndepFun (fun (e : Sym2 V) (G : SimpleGraph V) => e ∈ G.edgeSet) G(V, p) := by
   rw [iIndepFun_iff_map_fun_eq_infinitePi_map measurable_mem_edgeSet_apply,
@@ -149,8 +158,9 @@ theorem iIndepFun_mem_edgeSet_binomialRandom :
     ← binomialRandom_map_mem_edgeSet,
     Measure.map_map (measurable_pi_apply e) measurable_mem_edgeSet, Function.comp_def]
 
-/-- **Finite edge patterns.** For disjoint finite sets `A, B` of non-diagonal pairs, every pair of
-`A` is an edge of `G(V, p)` and no pair of `B` is one with probability `p ^ #A * (1 - p) ^ #B`. -/
+/-- *Finite edge patterns.* For disjoint finite sets $`A, B` of non-diagonal pairs, every pair of
+{lean}`A` is an edge of $`G(V, p)` and no pair of {lean}`B` is one with probability
+{forward_lean}`p ^ #A * (1 - p) ^ #B`. -/
 theorem binomialRandom_setOf_subset_and_disjoint_edgeSet {A B : Finset (Sym2 V)}
     (hA : (A : Set (Sym2 V)) ⊆ Sym2.diagSetᶜ) (hB : (B : Set (Sym2 V)) ⊆ Sym2.diagSetᶜ)
     (hAB : Disjoint A B) :
@@ -160,8 +170,9 @@ theorem binomialRandom_setOf_subset_and_disjoint_edgeSet {A B : Finset (Sym2 V)}
     {s | (A : Set (Sym2 V)) ⊆ s ∧ Disjoint (B : Set (Sym2 V)) s}).trans
     (setBernoulli_setOf_subset_and_disjoint p hA hB hAB)
 
-/-- **Finite edge patterns.** For disjoint finite sets `A, B` of non-diagonal pairs, every pair of
-`A` is an edge of `G(V, p)` and no pair of `B` is one with probability `p ^ #A * (1 - p) ^ #B`. -/
+/-- *Finite edge patterns.* For disjoint finite sets $`A, B` of non-diagonal pairs, every pair of
+{lean}`A` is an edge of $`G(V, p)` and no pair of {lean}`B` is one with probability
+{forward_lean}`p ^ #A * (1 - p) ^ #B`. -/
 theorem binomialRandom_real_setOf_subset_and_disjoint_edgeSet {A B : Finset (Sym2 V)}
     (hA : (A : Set (Sym2 V)) ⊆ Sym2.diagSetᶜ) (hB : (B : Set (Sym2 V)) ⊆ Sym2.diagSetᶜ)
     (hAB : Disjoint A B) :
@@ -169,7 +180,7 @@ theorem binomialRandom_real_setOf_subset_and_disjoint_edgeSet {A B : Finset (Sym
       (p : ℝ) ^ #A * (1 - p : ℝ) ^ #B := by
   simp [measureReal_def, binomialRandom_setOf_subset_and_disjoint_edgeSet p hA hB hAB]
 
-/-- Two distinct vertices of `G(V, p)` are adjacent with probability `p`. -/
+/-- Two distinct vertices of $`G(V, p)` are adjacent with probability {lean}`p`. -/
 @[simp]
 theorem binomialRandom_setOf_adj {u v : V} (huv : u ≠ v) :
     G(V, p) {G | G.Adj u v} = toNNReal p := by
@@ -178,13 +189,13 @@ theorem binomialRandom_setOf_adj {u v : V} (huv : u ≠ v) :
     (by simpa using huv) (by simp) (Finset.disjoint_empty_right _)
   simpa using h
 
-/-- Two distinct vertices of `G(V, p)` are adjacent with probability `p`. -/
+/-- Two distinct vertices of $`G(V, p)` are adjacent with probability {lean}`p`. -/
 @[simp]
 theorem binomialRandom_real_setOf_adj {u v : V} (huv : u ≠ v) :
     G(V, p).real {G | G.Adj u v} = p := by
   simp [measureReal_def, binomialRandom_setOf_adj p huv]
 
-/-- Two distinct vertices of `G(V, p)` are nonadjacent with probability `1 - p`. -/
+/-- Two distinct vertices of $`G(V, p)` are nonadjacent with probability $`1 - p`. -/
 @[simp]
 theorem binomialRandom_setOf_not_adj {u v : V} (huv : u ≠ v) :
     G(V, p) {G | ¬ G.Adj u v} = toNNReal (σ p) := by
@@ -193,13 +204,13 @@ theorem binomialRandom_setOf_not_adj {u v : V} (huv : u ≠ v) :
     (by simp) (by simpa using huv) (Finset.disjoint_empty_left _)
   simpa using h
 
-/-- Two distinct vertices of `G(V, p)` are nonadjacent with probability `1 - p`. -/
+/-- Two distinct vertices of $`G(V, p)` are nonadjacent with probability $`1 - p`. -/
 @[simp]
 theorem binomialRandom_real_setOf_not_adj {u v : V} (huv : u ≠ v) :
     G(V, p).real {G | ¬ G.Adj u v} = 1 - p := by
   simp [measureReal_def, binomialRandom_setOf_not_adj p huv]
 
-/-- **Complement.** The complement of `G(V, p)` is `G(V, 1 - p)`. -/
+/-- *Complement.* The complement of $`G(V, p)` is $`G(V, 1 - p)`. -/
 @[simp]
 theorem binomialRandom_map_compl : G(V, p).map compl = G(V, σ p) := by
   have hF := measurable_fromEdgeSet_setOf (V := V)
@@ -228,7 +239,8 @@ end Countable
 
 variable (p : I)
 
-/-- **Restriction.** Restricting `G(W, p)` along an injection `f : V ↪ W` gives `G(V, p)`. -/
+/-- *Restriction.* Restricting $`G(W, p)` along an injection $`f : V \hookrightarrow W` gives
+$`G(V, p)`. -/
 @[simp]
 theorem binomialRandom_map_comap [Countable W] (f : V ↪ W) :
     G(W, p).map (SimpleGraph.comap f) = G(V, p) := by
@@ -246,7 +258,8 @@ theorem binomialRandom_map_comap [Countable W] (f : V ↪ W) :
     map_infinitePi_infinitePi_of_inj (Sym2.map.injective f.injective)]
   simp only [Sym2.isDiag_map f.injective]
 
-/-- **Windows.** The window of `G(ℕ, p)` spanned by the first `n` labels is `G(Fin n, p)`. -/
+/-- *Windows.* The window of $`G(\mathbb{N}, p)` spanned by the first {lean}`n` labels is
+{lean}`G(Fin n, p)`. -/
 @[simp]
 theorem binomialRandom_map_restrictFin (n : ℕ) :
     G(ℕ, p).map (fun G => G.restrictFin n) = G(Fin n, p) := by
@@ -256,9 +269,9 @@ theorem binomialRandom_map_restrictFin (n : ℕ) :
     simp
   rw [h, binomialRandom_map_comap]
 
-/-- **Prescribed induced graphs.** Along an injection `f : V ↪ W` from a finite type, `G(W, p)`
-induces a prescribed graph `H` on `V` with probability `p ^ e(H) * (1 - p) ^ (C(|V|, 2) - e(H))`,
-where `e(H)` is the number of edges of `H`. -/
+/-- *Prescribed induced graphs.* Along an injection $`f : V \hookrightarrow W` from a finite type,
+$`G(W, p)` induces a prescribed graph {lean}`H` on {lean}`V` with probability
+$`p^e(H) \cdot (1 - p)^{C(|V|, 2) - e(H)}`, where $`e(H)` is the number of edges of {lean}`H`. -/
 theorem binomialRandom_setOf_comap_eq [Countable W] [Finite V] (f : V ↪ W) (H : SimpleGraph V) :
     G(W, p) {G | G.comap f = H} =
       toNNReal p ^ H.edgeSet.ncard *
@@ -267,14 +280,14 @@ theorem binomialRandom_setOf_comap_eq [Countable W] [Finite V] (f : V ↪ W) (H 
     map_apply (measurable_comap _) (measurableSet_singleton H)]
   simp only [Set.preimage, Set.mem_singleton_iff]
 
-/-- **Relabelling.** Relabelling the vertices of `G(V, p)` along an equivalence `e : V ≃ W`
-gives `G(W, p)`. -/
+/-- *Relabelling.* Relabelling the vertices of $`G(V, p)` along an equivalence $`e : V \simeq W`
+gives $`G(W, p)`. -/
 theorem binomialRandom_map_map_equiv [Countable V] (e : V ≃ W) :
     G(V, p).map (fun G => G.map e.toEmbedding) = G(W, p) := by
   simp_rw [← comap_symm]
   exact binomialRandom_map_comap p e.symm.toEmbedding
 
-/-- The restriction along `k` only reads the edge indicators of the pairs `s(k x, k y)`. -/
+/-- The restriction along {lean}`k` only reads the edge indicators of the pairs $`s(k(x), k(y))`. -/
 private theorem measurable_comap_blockSigma {X : Type*} (k : X → W) :
     Measurable[blockSigma (fun (e : Sym2 W) (G : SimpleGraph W) => e ∈ G.edgeSet)
       (Set.range (Sym2.map k))] (SimpleGraph.comap k) :=
@@ -284,9 +297,9 @@ private theorem measurable_comap_blockSigma {X : Type*} (k : X → W) :
     exact measurable_blockSigma_of_mem
       (Z := fun (e : Sym2 W) (G : SimpleGraph W) => e ∈ G.edgeSet) ⟨s(x, y), rfl⟩
 
-/-- **Disjoint restrictions.** Pulling `G(W, p)` back along a family of maps reading pairwise
+/-- *Disjoint restrictions.* Pulling $`G(W, p)` back along a family of maps reading pairwise
 disjoint sets of pairs gives mutually independent random graphs. Maps with pairwise disjoint
-ranges qualify by `Sym2.disjoint_range_map`. -/
+ranges qualify by {name}`Sym2.disjoint_range_map`. -/
 theorem iIndepFun_comap_binomialRandom [Countable W] {ι : Type*} {X : ι → Type*}
     {k : ∀ i, X i → W}
     (hk : Pairwise (Function.onFun Disjoint fun i => Set.range (Sym2.map (k i)))) :
@@ -296,8 +309,9 @@ theorem iIndepFun_comap_binomialRandom [Countable W] {ι : Type*} {X : ι → Ty
     (fun _ e _ => measurable_mem_edgeSet_apply e) hk)
     fun i => (measurable_comap_blockSigma (k i)).comap_le
 
-/-- **Disjoint restrictions.** Pulling `G(W, p)` back along two maps reading disjoint sets of pairs
-gives independent random graphs. Maps with disjoint ranges qualify by `Sym2.disjoint_range_map`. -/
+/-- *Disjoint restrictions.* Pulling $`G(W, p)` back along two maps reading disjoint sets of pairs
+gives independent random graphs. Maps with disjoint ranges qualify by
+{name}`Sym2.disjoint_range_map`. -/
 theorem indepFun_comap_binomialRandom [Countable W] {V' : Type*} {f : V → W} {g : V' → W}
     (hfg : Disjoint (Set.range (Sym2.map f)) (Set.range (Sym2.map g))) :
     IndepFun (SimpleGraph.comap f) (SimpleGraph.comap g) G(W, p) :=

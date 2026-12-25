@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.BetaNegativeBinomial.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 
+set_option doc.verso true
+
 /-!
 # Quantiles of beta-negative-binomial laws
 
@@ -21,7 +23,7 @@ Yule–Simon laws.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Categorical.Basic
 public import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of categorical laws
@@ -14,18 +17,18 @@ public import TauCeti.MeasureTheory.Measure.Support
 The topological support of a categorical law consists exactly of its positive-weight
 categories. After applying labels, its support is the image of those categories, including
 when distinct categories receive the same label. These equalities strengthen the finite
-almost-sure carrying-set statement in `Categorical.Basic`.
+almost-sure carrying-set statement in {module}`TauCeti.Probability.Distributions.Categorical.Basic`.
 
 ## Main results
 
-* `Convexity.StdSimplex.support_categoricalMeasure` identifies the support on a discrete
+* {forward}`Convexity.StdSimplex.support_categoricalMeasure` identifies the support on a discrete
   category space.
-* `Convexity.StdSimplex.support_map_categoricalMeasure` identifies the support after applying
-  labels in a T₁ space.
+* {forward}`Convexity.StdSimplex.support_map_categoricalMeasure` identifies the support after
+  applying labels in a T₁ space.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 

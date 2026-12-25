@@ -9,61 +9,66 @@ public import TauCeti.ModelTheory.Graph.BoundedExtension
 public import TauCeti.ModelTheory.Graph.Random
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Extension
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.SentenceProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order zero–one law for binomial random graphs
 
-For a sentence `φ` of the first-order language of graphs, `TauCeti.sentenceProbability n p φ` is
-the probability `Pr(G(n, p) ⊨ φ)` that the binomial random graph on `Fin n` with edge probability
-`p` satisfies `φ` (defined in
-`TauCeti.Probability.Combinatorics.BinomialRandomGraph.SentenceProbability`). This file proves
-the zero–one law of Glebskii–Kogan–Liogon'kii–Talanov and Fagin for these graphs: for fixed
-`0 < p < 1`,
+For a sentence $`\varphi` of the first-order language of graphs,
+{forward_lean}`TauCeti.sentenceProbability n p φ` is the probability $`\Pr(G(n, p) \models \varphi)`
+that the binomial random graph on {forward_lean}`Fin n` with edge probability $`p` satisfies
+$`\varphi` (defined in
+{module}`TauCeti.Probability.Combinatorics.BinomialRandomGraph.SentenceProbability`). This file
+proves the zero–one law of Glebskii–Kogan–Liogon'kii–Talanov and Fagin for these graphs: for fixed
+$`0 < p < 1`,
 
     Pr(G(n, p) ⊨ φ) → 1 if the Rado graph satisfies φ, and → 0 otherwise.
 
-The proof combines two inputs. If a graph `H` has the extension property up to `d`, then every
-graph with that property agrees with `H` on the sentences of quantifier rank at most `d + 1`
-(`SimpleGraph.realize_sentence_iff_of_hasExtensionPropertyUpTo`), and `G(n, p)` fails the property
-with probability at most `B_d(n, p)`
-(`SimpleGraph.binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le`).
-So `Pr(G(n, p) ⊨ φ)` is within `B_d(n, p)` of the truth value of `φ` in `H`, uniformly over the
-sentences of rank at most `d + 1`. The Rado graph has the extension property up to every `d`, and
-`B_d(n, p) → 0` for fixed `0 < p < 1`, which gives the limit.
+The proof combines two inputs. If a graph $`H` has the extension property up to $`d`, then every
+graph with that property agrees with $`H` on the sentences of quantifier rank at most $`d + 1`
+({name}`SimpleGraph.realize_sentence_iff_of_hasExtensionPropertyUpTo`), and $`G(n, p)` fails the
+property with probability at most $`B_d(n, p)`
+({name}`SimpleGraph.binomialRandom_real_setOf_not_hasExtensionPropertyUpTo_le`). So
+$`\Pr(G(n, p) \models \varphi)` is within $`B_d(n, p)` of the truth value of $`\varphi` in $`H`,
+uniformly over the sentences of rank at most $`d + 1`. The Rado graph has the extension property up
+to every $`d`, and $`B_d(n, p) \to 0` for fixed $`0 < p < 1`, which gives the limit.
 
-The limits identify the almost-sure theory of `G(n, p)`, the sentences whose probability tends to
-`1`, with the complete theory of the Rado graph; in particular it does not depend on `p`. Positive
+The limits identify the almost-sure theory of $`G(n, p)`, the sentences whose probability tends to
+$`1`, with the complete theory of the Rado graph; in particular it does not depend on $`p`. Positive
 probabilities also produce finite models: every sentence true in the Rado graph, and every finite
-set of axioms of the random-graph theory, has a model on `Fin n` for all sufficiently large `n`,
-although the whole theory has only infinite models.
+set of axioms of the random-graph theory, has a model on {forward_lean}`Fin n` for all sufficiently
+large $`n`, although the whole theory has only infinite models.
 
 ## Main results
 
-* `TauCeti.one_sub_extensionError_le_sentenceProbability` and
-  `TauCeti.sentenceProbability_le_extensionError`: if a graph with the extension property up to
-  `d` satisfies (respectively, does not satisfy) a sentence of rank at most `d + 1`, then
-  `G(n, p)` satisfies it with probability at least `1 - B_d(n, p)` (respectively, at most
-  `B_d(n, p)`).
-* `TauCeti.tendsto_sentenceProbability_one_iff` and `TauCeti.tendsto_sentenceProbability_zero_iff`:
-  for `0 < p < 1`, `Pr(G(n, p) ⊨ φ)` tends to `1` exactly when the Rado graph satisfies `φ`, and
-  to `0` exactly when it does not.
-* `TauCeti.tendsto_sentenceProbability_zero_or_one`: the zero–one law.
-* `TauCeti.setOf_tendsto_sentenceProbability_one_eq_completeTheory`: the almost-sure theory of
-  `G(n, p)` is the complete theory of the Rado graph.
-* `TauCeti.eventually_exists_simpleGraph_model` and
-  `TauCeti.eventually_exists_simpleGraph_model_of_subset_randomGraph`: a finite set of sentences
-  true in the Rado graph, in particular a finite set of random-graph axioms, has a model on
-  `Fin n` for all sufficiently large `n`.
+* {forward}`TauCeti.one_sub_extensionError_le_sentenceProbability` and
+  {forward}`TauCeti.sentenceProbability_le_extensionError`: if a graph with the extension property
+  up to $`d` satisfies (respectively, does not satisfy) a sentence of rank at most $`d + 1`, then
+  $`G(n, p)` satisfies it with probability at least $`1 - B_d(n, p)` (respectively, at most
+  $`B_d(n, p)`).
+* {forward}`TauCeti.tendsto_sentenceProbability_one_iff` and
+  {forward}`TauCeti.tendsto_sentenceProbability_zero_iff`: for $`0 < p < 1`,
+  $`\Pr(G(n, p) \models \varphi)` tends to $`1` exactly when the Rado graph satisfies $`\varphi`,
+  and to $`0` exactly when it does not.
+* {forward}`TauCeti.tendsto_sentenceProbability_zero_or_one`: the zero–one law.
+* {forward}`TauCeti.setOf_tendsto_sentenceProbability_one_eq_completeTheory`: the almost-sure theory
+  of $`G(n, p)` is the complete theory of the Rado graph.
+* {forward}`TauCeti.eventually_exists_simpleGraph_model` and
+  {forward}`TauCeti.eventually_exists_simpleGraph_model_of_subset_randomGraph`: a finite set of
+  sentences true in the Rado graph, in particular a finite set of random-graph axioms, has a model
+  on {forward_lean}`Fin n` for all sufficiently large $`n`.
 
 ## References
 
 * Y. V. Glebskii, D. I. Kogan, M. I. Liogon'kii, V. A. Talanov, *Range and degree of realizability
   of formulas in the restricted predicate calculus*, Kibernetika 2 (1969), 17–28.
-* R. Fagin, *Probabilities on finite models*, J. Symbolic Logic 41 (1976), 50–58, Theorem 2 and
+* R. Fagin, _Probabilities on finite models_, J. Symbolic Logic 41 (1976), 50–58, Theorem 2 and
   Corollaries 3 and 5.
-* P. J. Cameron, *The random graph*, in *The Mathematics of Paul Erdős II*, Springer, 1997,
+* P. J. Cameron, _The random graph_, in _The Mathematics of Paul Erdős II_, Springer, 1997,
   Theorem 6.
-* J. Spencer, *The Strange Logic of Random Graphs*, Springer, 2001, Theorem 0.1.2 and Chapter 2.
+* J. Spencer, _The Strange Logic of Random Graphs_, Springer, 2001, Theorem 0.1.2 and Chapter 2.
 -/
 
 public section
@@ -75,9 +80,9 @@ namespace TauCeti
 
 variable {n d : ℕ} {p : I} {φ : Language.graph.Sentence}
 
-/-- **Rank bound, true sentences.** If a graph `H` with the extension property up to `d`
-satisfies a sentence `φ` of quantifier rank at most `d + 1`, then `G(n, p)` satisfies `φ` with
-probability at least `1 - B_d(n, p)`. -/
+/-- *Rank bound, true sentences.* If a graph {lean}`H` with the extension property up to {lean}`d`
+satisfies a sentence {lean}`φ` of quantifier rank at most $`d + 1`, then $`G(n, p)` satisfies
+{lean}`φ` with probability at least $`1 - B_d(n, p)`. -/
 theorem one_sub_extensionError_le_sentenceProbability {W : Type*} {H : SimpleGraph W}
     (hH : H.HasExtensionPropertyUpTo d) (hφ : φ.foRank ≤ d + 1)
     (hHφ : @Sentence.Realize Language.graph W H.structure φ) :
@@ -92,9 +97,9 @@ theorem one_sub_extensionError_le_sentenceProbability {W : Type*} {H : SimpleGra
   rw [sentenceProbability_def]
   exact (sub_le_comm.mp hfail).trans (measureReal_mono hsub)
 
-/-- **Rank bound, false sentences.** If a graph `H` with the extension property up to `d` does
-not satisfy a sentence `φ` of quantifier rank at most `d + 1`, then `G(n, p)` satisfies `φ` with
-probability at most `B_d(n, p)`. -/
+/-- *Rank bound, false sentences.* If a graph {lean}`H` with the extension property up to {lean}`d`
+does not satisfy a sentence {lean}`φ` of quantifier rank at most $`d + 1`, then $`G(n, p)` satisfies
+{lean}`φ` with probability at most $`B_d(n, p)`. -/
 theorem sentenceProbability_le_extensionError {W : Type*} {H : SimpleGraph W}
     (hH : H.HasExtensionPropertyUpTo d) (hφ : φ.foRank ≤ d + 1)
     (hHφ : ¬ @Sentence.Realize Language.graph W H.structure φ) :
@@ -104,8 +109,8 @@ theorem sentenceProbability_le_extensionError {W : Type*} {H : SimpleGraph W}
   rw [sentenceProbability_not] at h
   linarith
 
-/-- **Zero–one law, true sentences.** For `0 < p < 1`, a sentence satisfied by the Rado graph
-holds in `G(n, p)` with probability tending to `1`. -/
+/-- *Zero–one law, true sentences.* For $`0 < p < 1`, a sentence satisfied by the Rado graph
+holds in $`G(n, p)` with probability tending to $`1`. -/
 theorem tendsto_sentenceProbability_one (hp₀ : 0 < p) (hp₁ : p < 1)
     (hφ : @Sentence.Realize Language.graph ℕ radoGraph.structure φ) :
     Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 1) := by
@@ -117,8 +122,8 @@ theorem tendsto_sentenceProbability_one (hp₀ : 0 < p) (hp₁ : p < 1)
     (fun _ => one_sub_extensionError_le_sentenceProbability hR (by omega) hφ)
     (fun _ => sentenceProbability_le_one)
 
-/-- **Zero–one law, false sentences.** For `0 < p < 1`, a sentence not satisfied by the Rado
-graph holds in `G(n, p)` with probability tending to `0`. -/
+/-- *Zero–one law, false sentences.* For $`0 < p < 1`, a sentence not satisfied by the Rado
+graph holds in $`G(n, p)` with probability tending to $`0`. -/
 theorem tendsto_sentenceProbability_zero (hp₀ : 0 < p) (hp₁ : p < 1)
     (hφ : ¬ @Sentence.Realize Language.graph ℕ radoGraph.structure φ) :
     Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 0) := by
@@ -128,24 +133,24 @@ theorem tendsto_sentenceProbability_zero (hp₀ : 0 < p) (hp₁ : p < 1)
     (fun _ => sentenceProbability_nonneg)
     (fun _ => sentenceProbability_le_extensionError hR (by omega) hφ)
 
-/-- For `0 < p < 1`, the probability that `G(n, p)` satisfies `φ` tends to `1` exactly when the
-Rado graph satisfies `φ`. -/
+/-- For $`0 < p < 1`, the probability that $`G(n, p)` satisfies {lean}`φ` tends to $`1` exactly when
+the Rado graph satisfies {lean}`φ`. -/
 theorem tendsto_sentenceProbability_one_iff (hp₀ : 0 < p) (hp₁ : p < 1) :
     Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 1) ↔
       @Sentence.Realize Language.graph ℕ radoGraph.structure φ := by
   refine ⟨fun h => by_contra fun hφ => ?_, tendsto_sentenceProbability_one hp₀ hp₁⟩
   exact zero_ne_one (tendsto_nhds_unique (tendsto_sentenceProbability_zero hp₀ hp₁ hφ) h)
 
-/-- For `0 < p < 1`, the probability that `G(n, p)` satisfies `φ` tends to `0` exactly when the
-Rado graph does not satisfy `φ`. -/
+/-- For $`0 < p < 1`, the probability that $`G(n, p)` satisfies {lean}`φ` tends to $`0` exactly when
+the Rado graph does not satisfy {lean}`φ`. -/
 theorem tendsto_sentenceProbability_zero_iff (hp₀ : 0 < p) (hp₁ : p < 1) :
     Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 0) ↔
       ¬ @Sentence.Realize Language.graph ℕ radoGraph.structure φ := by
   refine ⟨fun h hφ => ?_, tendsto_sentenceProbability_zero hp₀ hp₁⟩
   exact zero_ne_one (tendsto_nhds_unique h (tendsto_sentenceProbability_one hp₀ hp₁ hφ))
 
-/-- **The first-order zero–one law for binomial random graphs.** For `0 < p < 1`, the probability
-that `G(n, p)` satisfies a first-order graph sentence tends to `0` or to `1`. -/
+/-- *The first-order zero–one law for binomial random graphs.* For $`0 < p < 1`, the probability
+that $`G(n, p)` satisfies a first-order graph sentence tends to $`0` or to $`1`. -/
 theorem tendsto_sentenceProbability_zero_or_one (hp₀ : 0 < p) (hp₁ : p < 1)
     (φ : Language.graph.Sentence) :
     Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 0) ∨
@@ -154,17 +159,17 @@ theorem tendsto_sentenceProbability_zero_or_one (hp₀ : 0 < p) (hp₁ : p < 1)
   · exact .inr (tendsto_sentenceProbability_one hp₀ hp₁ hφ)
   · exact .inl (tendsto_sentenceProbability_zero hp₀ hp₁ hφ)
 
-/-- **The almost-sure theory of `G(n, p)`.** For `0 < p < 1`, the sentences that `G(n, p)`
-satisfies with probability tending to `1` are exactly those of the complete theory of the Rado
-graph. In particular this set does not depend on `p`. -/
+/-- *The almost-sure theory of $`G(n, p)`.* For $`0 < p < 1`, the sentences that $`G(n, p)`
+satisfies with probability tending to $`1` are exactly those of the complete theory of the Rado
+graph. In particular this set does not depend on {lean}`p`. -/
 theorem setOf_tendsto_sentenceProbability_one_eq_completeTheory (hp₀ : 0 < p) (hp₁ : p < 1) :
     {φ | Tendsto (fun n => sentenceProbability n p φ) atTop (𝓝 1)} =
       @completeTheory Language.graph ℕ radoGraph.structure := by
   ext φ
   exact tendsto_sentenceProbability_one_iff hp₀ hp₁
 
-/-- **Finite models.** A finite set of sentences that all hold in the Rado graph has a model
-`G : SimpleGraph (Fin n)` for every sufficiently large `n`. -/
+/-- *Finite models.* A finite set of sentences that all hold in the Rado graph has a model
+$`G`, a {name}`SimpleGraph` on {name}`Fin` $`n`, for every sufficiently large $`n`. -/
 theorem eventually_exists_simpleGraph_model {T : Language.graph.Theory} (hT : T.Finite)
     (hR : @Theory.Model Language.graph ℕ radoGraph.structure T) :
     ∀ᶠ n in atTop, ∃ G : SimpleGraph (Fin n),
@@ -183,9 +188,9 @@ theorem eventually_exists_simpleGraph_model {T : Language.graph.Theory} (hT : T.
   obtain ⟨G, hG⟩ := nonempty_of_measureReal_ne_zero hn.ne'
   exact ⟨G, (hφ _).mp hG⟩
 
-/-- **Finite models of the random-graph axioms.** Every finite set of axioms of the random-graph
-theory has a model `G : SimpleGraph (Fin n)` for every sufficiently large `n`, although the whole
-theory has only infinite models. -/
+/-- *Finite models of the random-graph axioms.* Every finite set of axioms of the random-graph
+theory has a model $`G`, a {name}`SimpleGraph` on {name}`Fin` $`n`, for every sufficiently large
+$`n`, although the whole theory has only infinite models. -/
 theorem eventually_exists_simpleGraph_model_of_subset_randomGraph {T : Language.graph.Theory}
     (hT : T.Finite) (hTR : T ⊆ Theory.randomGraph) :
     ∀ᶠ n in atTop, ∃ G : SimpleGraph (Fin n),

@@ -10,13 +10,16 @@ public import TauCeti.Probability.Moments.ConvolutionPower
 public import TauCeti.Probability.Moments.Mixture
 public import TauCeti.Probability.Moments.Covariance.Basic
 
+set_option doc.verso true
+
 /-!
 # Absolute moments, means and covariances of compound Poisson laws
 
-A compound Poisson sum of rate `r` and jump law `μ` has mean `r • ∫ x, x ∂μ`.
-Its covariance is `r` times the jump's uncentered second moment: the randomness of the
-number of jumps contributes the product of the jump means in addition to the jump covariance.
-In particular, its scalar variance is `r * ∫ x, x ^ 2 ∂μ`.
+A compound Poisson sum of rate $`r` and jump law $`\mu` has mean
+{lean}`fun (μ : MeasureTheory.Measure ℝ) (r : ℝ) => r • ∫ x, x ∂μ`. Its covariance is $`r` times the
+jump's uncentered second moment: the randomness of the number of jumps contributes the product of
+the jump means in addition to the jump covariance. In particular, its scalar variance is
+{lean}`fun (μ : MeasureTheory.Measure ℝ) (r : ℝ) => r * ∫ x, x ^ 2 ∂μ`.
 
 Every finite jump moment remains finite under Poisson compounding; at positive
 rate the converse holds because the one-jump component has positive weight. This includes orders
@@ -28,7 +31,7 @@ apply to jump laws without exponential moments. Rate zero is included throughout
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. I,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. I,
   third edition, Wiley, 1968, chapter XII, section 2.
 -/
 
@@ -110,7 +113,7 @@ theorem integrable_id_compoundPoissonMeasure (hμ : Integrable id μ) (r : ℝ�
     (memLp_one_iff_integrable.2 hμ) r
 
 /-- The compound Poisson mean is the rate times the jump mean, including at rate zero. No
-integrability of the jump law is assumed: if it is not integrable, both sides are `0` by the
+integrability of the jump law is assumed: if it is not integrable, both sides are $`0` by the
 convention for non-integrable functions. -/
 @[simp]
 theorem integral_id_compoundPoissonMeasure [NormedSpace ℝ E] (r : ℝ≥0) :

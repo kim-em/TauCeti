@@ -11,12 +11,14 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Mean-square time integration of Brownian motion
 
-Brownian motion is a continuous curve in native real `L²`. Its ordinary Bochner time integral
+Brownian motion is a continuous curve in native real $`L^2`. Its ordinary Bochner time integral
 therefore exists without choosing jointly measurable representatives. This file computes the
-exact squared `L²` error of left-rectangle quadrature: it is one third of the sum of the cubes
+exact squared $`L^2` error of left-rectangle quadrature: it is one third of the sum of the cubes
 of the interval lengths. In particular it tends to zero along vanishing-mesh partitions.
 
 These are ordinary time integrals, not stochastic integrals. Only the pre-Brownian
@@ -25,7 +27,7 @@ No identification with time integrals of arbitrary raw sample paths is asserted.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.3, for the polynomial Itô approximation in which this time-integral error occurs.
 -/
 
@@ -41,16 +43,16 @@ namespace ProbabilityTheory.IsPreBrownianReal
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {B : ℝ≥0 → Ω → ℝ}
 
-/-- Brownian evaluation as a native real `L²` class. -/
+/-- Brownian evaluation as a native real $`L^2` class. -/
 def toL2 (hB : IsPreBrownianReal B P) (t : ℝ≥0) : Lp ℝ 2 P :=
   ((hB.hasLaw_eval t).memLp (memLp_id_gaussianReal 2)).toLp (B t)
 
-/-- The `L²` evaluation class represents the original evaluation almost surely. -/
+/-- The $`L^2` evaluation class represents the original evaluation almost surely. -/
 theorem coeFn_toL2 (hB : IsPreBrownianReal B P) (t : ℝ≥0) :
     ⇑(hB.toL2 t) =ᵐ[P] B t :=
   MemLp.coeFn_toLp _
 
-/-- The `L²` class of a finite weighted sum of Brownian evaluations is the corresponding
+/-- The $`L^2` class of a finite weighted sum of Brownian evaluations is the corresponding
 sum of evaluation classes, for any square-integrability witness on the sum. -/
 theorem toLp_sum_mul_eval (hB : IsPreBrownianReal B P) {ι : Type*}
     (s : Finset ι) (t : ι → ℝ≥0) (w : ι → ℝ)
@@ -69,7 +71,7 @@ theorem toL2_zero (hB : IsPreBrownianReal B P) : hB.toL2 0 = 0 := by
   exact Lp.eq_zero_iff_ae_eq_zero.2
     ((hB.coeFn_toL2 0).trans hB.eval_zero_ae_eq_zero)
 
-/-- The inner product of two Brownian evaluation classes is their covariance `min s t`. -/
+/-- The inner product of two Brownian evaluation classes is their covariance {lean}`min s t`. -/
 @[simp]
 theorem inner_toL2 (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
     ⟪hB.toL2 s, hB.toL2 t⟫_ℝ = (min s t : ℝ≥0) := by
@@ -107,12 +109,12 @@ theorem continuous_toL2 (hB : IsPreBrownianReal B P) : Continuous hB.toL2 := by
   ext s
   rw [← hB.norm_toL2_sub_sq, Real.sqrt_sq (norm_nonneg _)]
 
-/-- Brownian evaluation extended to real time by truncation at zero is continuous in `L²`. -/
+/-- Brownian evaluation extended to real time by truncation at zero is continuous in $`L^2`. -/
 theorem continuous_toL2_toNNReal (hB : IsPreBrownianReal B P) :
     Continuous (fun u : ℝ => hB.toL2 u.toNNReal) :=
   hB.continuous_toL2.comp continuous_real_toNNReal
 
-/-- The left-rectangle error on one interval, as an ordinary time integral in `L²`.
+/-- The left-rectangle error on one interval, as an ordinary time integral in $`L^2`.
 Real time is mapped to nonnegative time; only intervals with nonnegative endpoints are used. -/
 def leftRiemannError (hB : IsPreBrownianReal B P) (a b : ℝ≥0) : Lp ℝ 2 P :=
   ∫ u in (a : ℝ)..b, hB.toL2 a - hB.toL2 u.toNNReal
@@ -229,7 +231,7 @@ theorem norm_leftRiemannError_sq (hB : IsPreBrownianReal B P) {a b : ℝ≥0} (h
   rw [hpoly]
   ring
 
-/-- Brownian left-rectangle errors on disjoint intervals are orthogonal in `L²`. -/
+/-- Brownian left-rectangle errors on disjoint intervals are orthogonal in $`L^2`. -/
 theorem inner_leftRiemannError_eq_zero (hB : IsPreBrownianReal B P)
     {a b c d : ℝ≥0} (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) :
     ⟪hB.leftRiemannError a b, hB.leftRiemannError c d⟫_ℝ = 0 := by
@@ -264,7 +266,7 @@ theorem sum_leftRiemannError_eq (hB : IsPreBrownianReal B P) (t : ℕ → ℝ≥
   intro i _
   exact hB.continuous_toL2_toNNReal.intervalIntegrable _ _
 
-/-- The exact squared `L²` error of Brownian left-rectangle quadrature on a nondecreasing grid.
+/-- The exact squared $`L^2` error of Brownian left-rectangle quadrature on a nondecreasing grid.
 Repeated dates and the empty grid are allowed. -/
 theorem norm_sum_leftRiemannError_sq (hB : IsPreBrownianReal B P)
     {t : ℕ → ℝ≥0} {n : ℕ} (ht : MonotoneOn t (Set.Iic n)) :
@@ -313,8 +315,8 @@ theorem norm_sum_leftRiemannError_sq_le (hB : IsPreBrownianReal B P)
     _ = ((t n : ℝ) - t 0) * δ ^ 2 := by
       rw [← Finset.sum_mul, Finset.sum_range_sub (fun i => (t i : ℝ))]
 
-/-- On the equal grid with `n` cells, the exact squared quadrature error is `T³/(3n²)`.
-For `n = 0` both sides are zero, using division by zero in the formula. -/
+/-- On the equal grid with {lean}`n` cells, the exact squared quadrature error is $`T^3/(3n^2)`.
+For $`n = 0` both sides are zero, using division by zero in the formula. -/
 theorem norm_sum_leftRiemannError_sq_equidistant (hB : IsPreBrownianReal B P)
     (T : ℝ≥0) (n : ℕ) :
     ‖∑ i ∈ Finset.range n, hB.leftRiemannError ((i : ℝ≥0) * T / n)
@@ -337,7 +339,7 @@ theorem norm_sum_leftRiemannError_sq_equidistant (hB : IsPreBrownianReal B P)
   have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
   field_simp
 
-/-- Brownian left-rectangle quadrature converges in native `L²` along every bounded-horizon
+/-- Brownian left-rectangle quadrature converges in native $`L^2` along every bounded-horizon
 vanishing-mesh family, without nestedness or a fixed number of cells. -/
 theorem tendsto_sum_leftRiemannError_zero (hB : IsPreBrownianReal B P)
     {ι : Type*} {l : Filter ι} {t : ι → ℕ → ℝ≥0} {n : ι → ℕ} {δ : ι → ℝ}

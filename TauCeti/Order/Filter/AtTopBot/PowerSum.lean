@@ -11,6 +11,8 @@ import Mathlib.Algebra.Polynomial.OfFn
 import Mathlib.Basic.Real.Embedding
 import Mathlib.Topology.Algebra.Order.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Growth of power sums in ordered abelian groups
 
@@ -18,8 +20,8 @@ In an Archimedean linearly ordered abelian group, the absolute value of a finite
 tends to infinity as its integer argument tends to infinity, provided some coefficient of
 positive degree is nonzero. This gives growth estimates for linear forms on polynomial paths.
 
-`Archimedean.exists_orderAddMonoidHom_real_injective` embeds the coefficient group in ℝ.
-The resulting real polynomial has positive degree, so `Polynomial.abs_tendsto_atTop` applies.
+{name}`Archimedean.exists_orderAddMonoidHom_real_injective` embeds the coefficient group in ℝ.
+The resulting real polynomial has positive degree, so {name}`Polynomial.abs_tendsto_atTop` applies.
 -/
 
 public section

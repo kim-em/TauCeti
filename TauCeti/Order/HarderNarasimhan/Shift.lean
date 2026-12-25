@@ -10,38 +10,45 @@ public import TauCeti.Algebra.Order.BigOperators.Sum.AntitonePartialSum
 public import TauCeti.Order.HarderNarasimhan.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted degrees and `T`-Harder–Narasimhan filtrations
+# Shifted degrees and $`T`-Harder–Narasimhan filtrations
 
-Let `T = (T₀ ≥ T₁ ≥ ⋯)` be an antitone sequence; a dominant tuple `T₀ ≥ ⋯ ≥ T_{n-1}` extends to
-one, for instance by repeating its last entry. Shifting the degree of a rank and degree `D` on a
-lattice by the partial sums of `T`, `degree_T a = degree a - (T₀ + ⋯ + T_{rank a - 1})`, gives
-again a rank and degree: the partial sums of an antitone sequence form a concave function of the
-rank, and a concave function of a modular rank is submodular, so the shifted degree is still
-supermodular. The slope of an interval `[a, b]` for the shifted degree is the ordinary slope minus
-the average of the consecutive block `T_{rank a}, …, T_{rank b - 1}` of `T`.
+Let $`T = (T_0 \ge T_1 \ge \cdots)` be an antitone sequence; a dominant tuple
+$`T_0 \ge \cdots \ge T_{n-1}` extends to one, for instance by repeating its last entry. Shifting the
+degree of a rank and degree $`D` on a lattice by the partial sums of $`T`,
+$`\operatorname{degree}_T(a) = \operatorname{degree}(a) - (T_0 + \cdots + T_{\operatorname{rank}(a) - 1})`,
+gives again a rank and degree: the partial sums of an antitone sequence form a concave function of
+the rank, and a concave function of a modular rank is submodular, so the shifted degree is still
+supermodular. The slope of an interval $`[a, b]` for the shifted degree is the ordinary slope minus
+the average of the consecutive block
+$`T_{\operatorname{rank} a}, \ldots, T_{\operatorname{rank} b - 1}` of $`T`.
 
-The Harder–Narasimhan series of the shifted degree is the canonical `T`-Harder–Narasimhan
+The Harder–Narasimhan series of the shifted degree is the canonical $`T`-Harder–Narasimhan
 filtration, which exists and is unique by
-`TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries` applied to
-`TauCeti.RankDegree.DegreeMaxAttained.shift`. For a constant sequence `T` the shifted slopes
-differ from the ordinary ones by a constant and the filtrations agree.
+{name}`TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries` applied to
+{forward}`TauCeti.RankDegree.DegreeMaxAttained.shift`. For a constant sequence $`T` the shifted
+slopes differ from the ordinary ones by a constant and the filtrations agree.
 
 ## Main declarations
 
-* `TauCeti.RankDegree.isSubmodular_sum_range_rank`: the partial sums of an antitone sequence,
-  evaluated at a modular rank, form a submodular function.
-* `TauCeti.RankDegree.shift`: the degree shifted by the partial sums of an antitone sequence.
-* `TauCeti.RankDegree.slope_shift`: shifted slopes subtract the average of a consecutive block.
-* `TauCeti.RankDegree.isHNSeries_shift_const_iff`: a constant shift does not change
+* {forward}`TauCeti.RankDegree.isSubmodular_sum_range_rank`: the partial sums of an antitone
+  sequence, evaluated at a modular rank, form a submodular function.
+* {forward}`TauCeti.RankDegree.shift`: the degree shifted by the partial sums of an antitone
+  sequence.
+* {forward}`TauCeti.RankDegree.slope_shift`: shifted slopes subtract the average of a consecutive
+  block.
+* {forward}`TauCeti.RankDegree.isHNSeries_shift_const_iff`: a constant shift does not change
   Harder–Narasimhan series.
 
 ## References
 
-* P.-H. Chaudouard, *Sur le comptage des fibrés de Hitchin*, Astérisque 369 (2015), 223–284,
+* P.-H. Chaudouard, _Sur le comptage des fibrés de Hitchin_, Astérisque 369 (2015), 223–284,
   §4.1, Théorème 4.1.2.
-* H. Yu, *Comptage des systèmes locaux ℓ-adiques sur une courbe*, arXiv:1807.04659, §3.3.2.
+* H. Yu, _Comptage des systèmes locaux ℓ-adiques sur une courbe_, arXiv:1807.04659, §3.3.2.
 -/
 
 public section
@@ -70,8 +77,8 @@ theorem isSubmodular_sum_range_rank [Neg 𝕜] [Add 𝕜] [LE 𝕜] (D : RankDeg
 
 variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] (D : RankDegree L 𝕜)
 
-/-- The degree shifted by the partial sums of an antitone sequence `T`:
-`degree a - (T₀ + ⋯ + T_{rank a - 1})`, with the same rank. -/
+/-- The degree shifted by the partial sums of an antitone sequence {lean}`T`:
+$`\operatorname{degree}(a) - (T_0 + \cdots + T_{\operatorname{rank} a - 1})`, with the same rank. -/
 def shift (T : ℕ → 𝕜) (hT : Antitone T) : RankDegree L 𝕜 where
   rank := D.rank
   degree a := D.degree a - ∑ i ∈ range (D.rank a), T i
@@ -93,8 +100,8 @@ theorem degree_shift (a : L) :
     (D.shift T hT).degree a = D.degree a - ∑ i ∈ range (D.rank a), T i :=
   (rfl)
 
-/-- The shifted slope of an interval `[a, b]` is the ordinary slope minus the average of the
-consecutive block `T_{rank a}, …, T_{rank b - 1}`. -/
+/-- The shifted slope of an interval $`[a, b]` is the ordinary slope minus the average of the
+consecutive block $`T_{\operatorname{rank} a}, \ldots, T_{\operatorname{rank} b - 1}`. -/
 theorem slope_shift (hab : a ≤ b) :
     (D.shift T hT).slope a b =
       D.slope a b - (∑ i ∈ Ico (D.rank a) (D.rank b), T i) / (D.rank b - D.rank a) := by
@@ -102,7 +109,7 @@ theorem slope_shift (hab : a ≤ b) :
     sum_Ico_eq_sub _ (D.rank_le_rank hab)]
   ring
 
-/-- Shifting by a constant `c` lowers the slope of every nontrivial interval by `c`. -/
+/-- Shifting by a constant {lean}`c` lowers the slope of every nontrivial interval by {lean}`c`. -/
 theorem slope_shift_const {c : 𝕜} (hab : a < b) :
     (D.shift (fun _ ↦ c) antitone_const).slope a b = D.slope a b - c := by
   rw [slope_shift hab.le]

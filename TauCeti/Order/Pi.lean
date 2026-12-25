@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Order.Max
 public import Mathlib.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order structure of dependent products
 
-For the pointwise order on dependent functions, `IsMin.apply` projects a minimal
-element to a minimal element of a factor. The order isomorphism `OrderIso.piCongrLeft'`
-reindexes a dependent product along an equivalence of its index types, and
-`Pi.exists_le_le_iff` says that two dependent functions have a common lower bound exactly when
-their values at each coordinate do.
+For the pointwise order on dependent functions, {forward}`IsMin.apply` projects a minimal element to
+a minimal element of a factor. The order isomorphism {forward}`OrderIso.piCongrLeft'` reindexes a
+dependent product along an equivalence of its index types, and {forward}`Pi.exists_le_le_iff` says
+that two dependent functions have a common lower bound exactly when their values at each coordinate
+do.
 -/
 
 public section
@@ -56,7 +59,7 @@ def piCongrLeft' {ι κ : Type*} (α : ι → Type*) [∀ i, LE (α i)] (e : ι 
     (piCongrLeft' α e).symm x = (Equiv.piCongrLeft' α e).symm x :=
   (rfl)
 
-/-- The underlying equivalence of reindexing is `Equiv.piCongrLeft'`. -/
+/-- The underlying equivalence of reindexing is {name}`Equiv.piCongrLeft'`. -/
 @[simp] theorem toEquiv_piCongrLeft' {ι κ : Type*} (α : ι → Type*)
     [∀ i, LE (α i)] (e : ι ≃ κ) :
     (piCongrLeft' α e).toEquiv = Equiv.piCongrLeft' α e :=

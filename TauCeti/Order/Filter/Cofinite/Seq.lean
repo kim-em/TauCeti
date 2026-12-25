@@ -9,22 +9,25 @@ public import Mathlib.Order.Filter.Cofinite
 import Mathlib.Logic.Encodable.Basic
 import TauCeti.Order.Filter.Cofinite.Basic
 
+set_option doc.verso true
+
 /-!
 # Enumerating a cofinitely convergent countable family by a sequence
 
-A countable family `g : ι → α` tending to a filter `l` along the cofinite filter can be listed,
-with padding, as a sequence `ℕ → α` tending to `l` along `atTop`. The padding is a point `b`
-lying in every member of `l`, such as the limit `a` when `l = 𝓝 a`. This turns a countable set
-whose points outside each neighbourhood of `a` are finitely many into a sequence converging to
-`a`, which is how null sequences are assembled from countably many finite sets.
+A countable family $`g : \iota \to \alpha` tending to a filter $`l` along the cofinite filter can be
+listed, with padding, as a sequence $`\mathbb{N} \to \alpha` tending to $`l` along
+{name}`Filter.atTop`. The padding is a point $`b` lying in every member of $`l`, such as the limit
+$`a` when $`l = \mathcal{N} a`. This turns a countable set whose points outside each neighbourhood
+of $`a` are finitely many into a sequence converging to $`a`, which is how null sequences are
+assembled from countably many finite sets.
 -/
 
 public section
 
 open Filter Set
 
-/-- A countable family tending to `l` along the cofinite filter is part of a sequence tending to
-`l`, padded by a point `b` lying in every member of `l`. -/
+/-- A countable family tending to {lean}`l` along the cofinite filter is part of a sequence tending
+to {lean}`l`, padded by a point {lean}`b` lying in every member of {lean}`l`. -/
 theorem Filter.Tendsto.exists_seq_tendsto_range_subset {ι α : Type*} [Countable ι] {g : ι → α}
     {l : Filter α} {b : α} (hg : Tendsto g cofinite l) (hb : pure b ≤ l) :
     ∃ x : ℕ → α, Tendsto x atTop l ∧ range g ⊆ range x := by

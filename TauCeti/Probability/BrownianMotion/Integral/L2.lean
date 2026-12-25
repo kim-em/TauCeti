@@ -14,33 +14,37 @@ import TauCeti.Analysis.InnerProductSpace.LinearCombination
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.Probability.BrownianMotion.Martingale
 import TauCeti.Probability.Martingale.ContinuousLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-horizon predictable L² Brownian integral
 
-For a Brownian motion relative to an arbitrary filtration, construct the terminal integral
-as a real linear isometry from predictable time-product L² into sample-space L²,
-identifying the `L²(P)` distance between two terminal integrals with the `L²` distance between
-their predictable integrands (`eLpNorm_l2Integral_sub`).
-On a predictable rectangle `(s,t] × A` its value is `1_A (W_t − W_s)`, with clipping at
-the declared horizon. The map is uniquely determined by these elementary values.
-Linearity and the isometry are supplied by the bundled map, not separate operations on
-chosen representatives. The result is a terminal-time map on L² classes, not a
-time-indexed integral process by itself. With Brownian paths almost-surely continuous on
-`Iic T`, `exists_continuous_martingale_l2Integral` realizes every terminal integral as the
-final value of a predictable, square-integrable martingale. Path continuity, starting at
-zero, and freezing after the horizon all hold simultaneously outside one common null set,
-and `I T =ᵐ[P] hW.l2Integral T f`. This uses the original raw filtration; no usual conditions
-or everywhere-continuous raw version are assumed.
+For a Brownian motion relative to an arbitrary filtration, construct the terminal integral as a real
+linear isometry from predictable time-product L² into sample-space L², identifying the $`L^2(P)`
+distance between two terminal integrals with the $`L^2` distance between their predictable
+integrands
+({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.eLpNorm_l2Integral_sub)}`eLpNorm_l2Integral_sub`).
+On a predictable rectangle $`(s,t] \times A` its value is $`1_A (W_t - W_s)`, with clipping at the
+declared horizon. The map is uniquely determined by these elementary values. Linearity and the
+isometry are supplied by the bundled map, not separate operations on chosen representatives. The
+result is a terminal-time map on L² classes, not a time-indexed integral process by itself. With
+Brownian paths almost-surely continuous on $`\operatorname{Iic}(T)`,
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.exists_continuous_martingale_l2Integral)}`exists_continuous_martingale_l2Integral`
+realizes every terminal integral as the final value of a predictable, square-integrable martingale.
+Path continuity, starting at zero, and freezing after the horizon all hold simultaneously outside
+one common null set, and $`I(T) =_{P\text{-a.e.}} \operatorname{l2Integral}_{hW}(T, f)`. This uses
+the original raw filtration; no usual conditions or everywhere-continuous raw version are assumed.
 
 The construction uses the overlapping-increment Gram identity and the density of predictable
-rectangles, followed by Mathlib's `LinearMap.extendOfIsometry`. The continuous realization
-uses `MeasureTheory.exists_continuous_martingale_of_cauchySeq_Lp` on finite linear
+rectangles, followed by Mathlib's {name}`LinearMap.extendOfIsometry`. The continuous realization
+uses {name}`MeasureTheory.exists_continuous_martingale_of_cauchySeq_Lp` on finite linear
 combinations of rectangle integrals; conditional L² projection controls intermediate dates.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 
@@ -134,7 +138,7 @@ private theorem dense_step [IsFiniteMeasure P] (T : ℝ≥0) :
   · rintro ⟨s, t, A, hA, rfl⟩
     exact ⟨⟨s, t, A, hA⟩, rfl⟩
 
-/-- The Brownian integral at horizon `T`, as a linear isometry from predictable L² to L²(P).
+/-- The Brownian integral at horizon {lean}`T`, as a linear isometry from predictable L² to L²(P).
 It is defined on a.e. classes, so null-set changes in an integrand do not change its value. -/
 def l2Integral (hW : IsFilteredPreBrownianReal ℱ W P) (T : ℝ≥0) :
     Lp ℝ 2 (ℱ.predictableMeasure P T) →ₗᵢ[ℝ] Lp ℝ 2 P := by
@@ -151,8 +155,8 @@ private theorem l2Integral_step [IsFiniteMeasure P] (hW : IsFilteredPreBrownianR
     (fun c ↦ c.norm_linearCombination_eq_of_inner_eq (inner_increment hW T)) (Finsupp.single R 1)
   simpa only [l2Integral, Finsupp.linearCombination_single, one_smul] using h
 
-/-- The integral of a constant on a predictable rectangle, clipped at the horizon.
-The maximum makes empty or reversed intervals contribute zero, including intervals after `T`. -/
+/-- The integral of a constant on a predictable rectangle, clipped at the horizon. The maximum makes
+empty or reversed intervals contribute zero, including intervals after {lean}`T`. -/
 theorem coeFn_l2Integral_indicatorConstLp_Ioc_prod (hW : IsFilteredPreBrownianReal ℱ W P)
     (T s t : ℝ≥0) {A : Set Ω} (hA : MeasurableSet[ℱ s] A) (c : ℝ) :
     letI := hW.toIsPreBrownianReal.hasLaw_eval 0 |>.isProbabilityMeasure
@@ -269,8 +273,8 @@ theorem integral_l2Integral (hW : IsFilteredPreBrownianReal ℱ W P) (T : ℝ≥
   simpa only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
     innerSL_apply_apply, one, L2.inner_indicatorConstLp_one, setIntegral_univ, zero_apply] using h
 
-/-- The `L²(P)` norm of a terminal `L²` Brownian integral equals the `L²` norm of its
-predictable integrand for Lebesgue time on `(0, T]` times `P`. -/
+/-- The $`L^2(P)` norm of a terminal $`L^2` Brownian integral equals the $`L^2` norm of its
+predictable integrand for Lebesgue time on $`(0, T]` times {lean}`P`. -/
 theorem eLpNorm_l2Integral
     (hW : IsFilteredPreBrownianReal ℱ W P) (T : ℝ≥0) {H : ℝ≥0 × Ω → ℝ}
     (hHp : StronglyMeasurable[ℱ.predictable] H)
@@ -288,8 +292,8 @@ theorem eLpNorm_l2Integral
         rw [ℱ.predictableMeasure_def]
         exact eLpNorm_trim ℱ.predictable_le_prod hHp
 
-/-- The `L²(P)` distance between two terminal `L²` Brownian integrals equals the `L²` distance
-between their predictable integrands for Lebesgue time on `(0, T]` times `P`. -/
+/-- The $`L^2(P)` distance between two terminal $`L^2` Brownian integrals equals the $`L^2` distance
+between their predictable integrands for Lebesgue time on $`(0, T]` times {lean}`P`. -/
 theorem eLpNorm_l2Integral_sub
     (hW : IsFilteredPreBrownianReal ℱ W P) (T : ℝ≥0) {H₁ H₂ : ℝ≥0 × Ω → ℝ}
     (hH₁p : StronglyMeasurable[ℱ.predictable] H₁)
@@ -447,12 +451,13 @@ private theorem exists_approximating_martingales (hW : IsFilteredPreBrownianReal
   simpa only [Function.comp_def, hterm] using
     (hW.l2Integral T).continuous.continuousAt.tendsto.comp hclim
 
-/-- If the Brownian paths are almost-surely continuous on `Iic T`, every predictable L²
-Brownian integral at horizon `T` is the terminal value of a predictable square-integrable
-martingale. Path continuity, `I 0 ω = 0`, and `∀ t, I (min T t) ω = I t ω` all hold on one
-common sample-full event, while `I T =ᵐ[P] hW.l2Integral T f`. No completeness or right
-continuity of the filtration is required. This is a continuous realization of the terminal
-map, not a cross-horizon identification of separate L² representatives. -/
+/-- If the Brownian paths are almost-surely continuous on {lean}`Iic T`, every predictable L²
+Brownian integral at horizon {lean}`T` is the terminal value of a predictable square-integrable
+martingale. Path continuity, $`I 0 \omega = 0`, and
+$`\forall t,\ I(\min(T, t), \omega) = I(t, \omega)` all hold on one common sample-full event, while
+$`I(T) =_{P\text{-a.e.}} \operatorname{l2Integral}_{hW}(T, f)`. No completeness or right continuity
+of the filtration is required. This is a continuous realization of the terminal map, not a
+cross-horizon identification of separate L² representatives. -/
 theorem exists_continuous_martingale_l2Integral (hW : IsFilteredPreBrownianReal ℱ W P)
     (T : ℝ≥0) (hc : ∀ᵐ ω ∂P, ContinuousOn (fun t ↦ W t ω) (Iic T))
     (f : Lp ℝ 2 (ℱ.predictableMeasure P T)) :

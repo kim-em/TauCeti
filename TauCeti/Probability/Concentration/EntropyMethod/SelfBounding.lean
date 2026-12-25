@@ -13,37 +13,45 @@ import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Probability.Concentration.EntropyMethod.Herbst
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.Moments.Poisson.Chernoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-bounding functions
 
-A function `f` on a finite product `∀ i, α i` is *self-bounding* with witnesses `g i` when each
-`g i` does not depend on the `i`-th coordinate, `0 ≤ f - g i ≤ 1`, and `∑ i, (f - g i) ≤ f`.
-Such a function is nonnegative and changes by at most `1` when one coordinate changes, so it is
-bounded. Under a product of probability measures, with `m = E f` and `φ(t) = exp t - t - 1`, the
-moment generating function of `f - m` is bounded by that of a centred Poisson variable of mean
-`m`: `E exp (t (f - m)) ≤ exp (φ(t) m)` for every real `t`. By Chernoff's bound both tails are
-bounded through Bennett's function `h(u) = (1 + u) log (1 + u) - u`:
-`P(f ≥ m + t) ≤ exp (-m h(t / m))` and `P(f ≤ m - t) ≤ exp (-m h(-t / m))` for `t ≥ 0`.
+A function $`f` on a finite product $`\prod_i \alpha(i)` is _self-bounding_ with witnesses $`g(i)`
+when each $`g(i)` does not depend on the $`i`-th coordinate, $`0 \le f - g i \le 1`, and
+$`\sum_i (f - g(i)) \le f`. Such a function is nonnegative and changes by at most $`1` when one
+coordinate changes, so it is bounded. Under a product of probability measures, with $`m = E f` and
+$`\varphi(t) = \exp t - t - 1`, the moment generating function of $`f - m` is bounded by that of a
+centred Poisson variable of mean $`m`: $`E \exp (t (f - m)) \le \exp (\varphi(t) m)` for every real
+$`t`. By Chernoff's bound both tails are bounded through Bennett's function
+$`h(u) = (1 + u) \log (1 + u) - u`: $`P(f \ge m + t) \le \exp (-m h(t / m))` and
+$`P(f \le m - t) \le \exp (-m h(-t / m))` for $`t \ge 0`.
 
-The proof is the entropy method. Since `φ` is convex with `φ(0) = 0`,
-`φ(-t u) ≤ u φ(-t)` for `u ∈ [0, 1]`, and the modified logarithmic Sobolev inequality gives
-`Ent (exp (t f)) ≤ φ(-t) E[f exp (t f)]`. For the cumulant generating function `K` of `f` this is
-the differential inequality `(1 - exp (-t)) K'(t) ≤ K(t)`, whose solution with `K(0) = 0` and
-`K'(0) = m` is bounded by `m (exp t - 1)`, on both sides of `0`.
+The proof is the entropy method. Since $`\varphi` is convex with $`\varphi(0) = 0`,
+$`\varphi(-t u) \le u \varphi(-t)` for $`u \in [0, 1]`, and the modified logarithmic Sobolev
+inequality gives $`\operatorname{Ent}(\exp (t f)) \le \varphi(-t) E[f \exp (t f)]`. For the cumulant
+generating function $`K` of $`f` this is the differential inequality
+$`(1 - \exp (-t)) K'(t) \le K(t)`, whose solution with $`K(0) = 0` and $`K'(0) = m` is bounded by
+$`m(\exp t - 1)`, on both sides of $`0`.
 
 ## Main definitions
 
-* `TauCeti.IsSelfBounding f g`: `f` is self-bounding with witnesses `g`.
+* {forward}`TauCeti.IsSelfBounding` applied to $`f` and $`g`: $`f` is self-bounding with witnesses
+  $`g`.
 
 ## Main results
 
-* `TauCeti.IsSelfBounding.le_add_card`: `f x ≤ f y + card ι`.
-* `TauCeti.IsSelfBounding.entropy_exp_mul_le`: `Ent (exp (t f)) ≤ φ(-t) E[f exp (t f)]`.
-* `TauCeti.IsSelfBounding.cgf_le`: `log E exp (t f) ≤ m (exp t - 1)`.
-* `TauCeti.IsSelfBounding.mgf_le`: `E exp (t (f - m)) ≤ exp (φ(t) m)`, with integrability.
-* `TauCeti.IsSelfBounding.measureReal_ge_le`: the upper tail `exp (-m h(t / m))`.
-* `TauCeti.IsSelfBounding.measureReal_le_le`: the lower tail `exp (-m h(-t / m))`.
+* {forward}`TauCeti.IsSelfBounding.le_add_card`: $`f x \le f y + \operatorname{card} \iota`.
+* {forward}`TauCeti.IsSelfBounding.entropy_exp_mul_le`:
+  $`\operatorname{Ent}(\exp (t f)) \le \varphi(-t) E[f \exp (t f)]`.
+* {forward}`TauCeti.IsSelfBounding.cgf_le`: $`\log E \exp (t f) \le m (\exp t - 1)`.
+* {forward}`TauCeti.IsSelfBounding.mgf_le`: $`E \exp (t (f - m)) \le \exp (\varphi(t) m)`, with
+  integrability.
+* {forward}`TauCeti.IsSelfBounding.measureReal_ge_le`: the upper tail $`\exp (-m h(t / m))`.
+* {forward}`TauCeti.IsSelfBounding.measureReal_le_le`: the lower tail $`\exp (-m h(-t / m))`.
 
 ## References
 
@@ -62,15 +70,15 @@ section Def
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*}
 
-/-- `f` is self-bounding with witnesses `g`: each `g i` does not depend on the `i`-th coordinate,
-`0 ≤ f - g i ≤ 1`, and `∑ i, (f - g i) ≤ f`. -/
+/-- {lean}`f` is self-bounding with witnesses {lean}`g`: each $`g(i)` does not depend on the $`i`-th
+coordinate, $`0 \le f - g i \le 1`, and {lean}`∑ i, (f - g i) ≤ f`. -/
 def IsSelfBounding (f : (∀ i, α i) → ℝ) (g : ι → (∀ i, α i) → ℝ) : Prop :=
   (∀ i x y, g i (Function.update x i y) = g i x) ∧
     (∀ i x, 0 ≤ f x - g i x ∧ f x - g i x ≤ 1) ∧ ∀ x, ∑ i, (f x - g i x) ≤ f x
 
 variable {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
-/-- Unfolding `IsSelfBounding`. -/
+/-- Unfolding {name}`IsSelfBounding`. -/
 theorem isSelfBounding_def : IsSelfBounding f g ↔
     (∀ i x y, g i (Function.update x i y) = g i x) ∧
       (∀ i x, 0 ≤ f x - g i x ∧ f x - g i x ≤ 1) ∧ ∀ x, ∑ i, (f x - g i x) ≤ f x :=
@@ -78,7 +86,8 @@ theorem isSelfBounding_def : IsSelfBounding f g ↔
 
 namespace IsSelfBounding
 
-/-- The witness `g i` of a self-bounding function does not depend on the `i`-th coordinate. -/
+/-- The witness {lean}`g i` of a self-bounding function does not depend on the {lean}`i`-th
+coordinate. -/
 theorem update_eq (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) (y : α i) :
     g i (Function.update x i y) = g i x :=
   h.1 i x y
@@ -87,7 +96,7 @@ theorem update_eq (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) (y : α i)
 theorem le (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) : g i x ≤ f x :=
   sub_nonneg.1 (h.2.1 i x).1
 
-/-- A self-bounding function exceeds each witness by at most `1`. -/
+/-- A self-bounding function exceeds each witness by at most $`1`. -/
 theorem sub_le_one (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) : f x - g i x ≤ 1 :=
   (h.2.1 i x).2
 
@@ -99,7 +108,7 @@ theorem sum_sub_le (h : IsSelfBounding f g) (x : ∀ i, α i) : ∑ i, (f x - g 
 theorem nonneg (h : IsSelfBounding f g) (x : ∀ i, α i) : 0 ≤ f x :=
   (Finset.sum_nonneg fun i _ ↦ sub_nonneg.2 (h.le i x)).trans (h.sum_sub_le x)
 
-/-- Changing one coordinate decreases a self-bounding function by at most `1`. -/
+/-- Changing one coordinate decreases a self-bounding function by at most $`1`. -/
 theorem le_update_add_one (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) (y : α i) :
     f x ≤ f (Function.update x i y) + 1 := by
   have h₁ := h.sub_le_one i x
@@ -108,7 +117,7 @@ theorem le_update_add_one (h : IsSelfBounding f g) (i : ι) (x : ∀ i, α i) (y
   linarith
 
 /-- A self-bounding function varies by at most the number of coordinates:
-`f x ≤ f y + card ι`. -/
+$`f x \le f y + \operatorname{card} \iota`. -/
 theorem le_add_card (h : IsSelfBounding f g) (x y : ∀ i, α i) :
     f x ≤ f y + Fintype.card ι := by
   suffices ∀ s : Finset ι, f x ≤ f (s.piecewise y x) + s.card by
@@ -132,8 +141,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, 
   {P : ∀ i, Measure (α i)} [∀ i, IsFiniteMeasure (P i)]
   {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
-/-- Under a product of finite measures, `exp (t f)` is integrable for every real `t` when `f` is
-self-bounding and almost everywhere measurable, since `f` is bounded. -/
+/-- Under a product of finite measures, $`\exp(t(f))` is integrable for every real {lean}`t` when
+{lean}`f` is self-bounding and almost everywhere measurable, since {lean}`f` is bounded. -/
 theorem integrable_exp_mul (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (t : ℝ) : Integrable (fun x ↦ exp (t * f x)) (Measure.pi P) := by
   rcases isEmpty_or_nonempty (∀ i, α i) with hα | ⟨⟨x₀⟩⟩
@@ -141,8 +150,8 @@ theorem integrable_exp_mul (h : IsSelfBounding f g) (hf : AEMeasurable f (Measur
   exact integrable_exp_mul_of_mem_Icc hf
     (ae_of_all _ fun x ↦ ⟨h.nonneg x, h.le_add_card x x₀⟩)
 
-/-- Under a product of finite measures, `exp (t f)` is integrable for every real `t` when `f` is
-self-bounding and almost everywhere measurable. -/
+/-- Under a product of finite measures, $`\exp(t(f))` is integrable for every real $`t` when
+{lean}`f` is self-bounding and almost everywhere measurable. -/
 theorem integrableExpSet_eq_univ (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P)) :
     integrableExpSet f (Measure.pi P) = univ := by
   rcases isEmpty_or_nonempty (∀ i, α i) with hα | ⟨⟨x₀⟩⟩
@@ -150,8 +159,8 @@ theorem integrableExpSet_eq_univ (h : IsSelfBounding f g) (hf : AEMeasurable f (
   exact integrableExpSet_eq_univ_of_mem_Icc hf
     (ae_of_all _ fun x ↦ ⟨h.nonneg x, h.le_add_card x x₀⟩)
 
-/-- Every real number is in the interior of the set where `exp (t f)` is integrable, for an
-almost everywhere measurable self-bounding function `f` under a product of finite measures. -/
+/-- Every real number is in the interior of the set where $`\exp(t(f))` is integrable, for an
+almost everywhere measurable self-bounding function {lean}`f` under a product of finite measures. -/
 theorem mem_interior_integrableExpSet (h : IsSelfBounding f g)
     (hf : AEMeasurable f (Measure.pi P)) (t : ℝ) :
     t ∈ interior (integrableExpSet f (Measure.pi P)) := by
@@ -170,9 +179,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, 
   {P : ∀ i, Measure (α i)} [∀ i, IsProbabilityMeasure (P i)]
   {f : (∀ i, α i) → ℝ} {g : ι → (∀ i, α i) → ℝ}
 
-/-- **The entropy bound for self-bounding functions.** For a self-bounding function with
-measurable witnesses, `Ent (exp (t f)) ≤ φ(-t) E[f exp (t f)]` with `φ(u) = exp u - u - 1`, for
-every real `t`. -/
+/-- *The entropy bound for self-bounding functions.* For a self-bounding function with measurable
+witnesses, $`\operatorname{Ent}(\exp (t f)) \le \varphi(-t) E[f \exp (t f)]` with
+$`\varphi(u) = \exp u - u - 1`, for every real {lean}`t`. -/
 theorem entropy_exp_mul_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) (t : ℝ) :
     (Measure.pi P).entropy (fun x ↦ exp (t * f x)) ≤
@@ -215,8 +224,8 @@ theorem entropy_exp_mul_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measur
         mul_le_mul_of_nonneg_left (h.sum_sub_le x) (mul_nonneg (exp_pos _).le hφ)
     _ = (exp (-t) + t - 1) * (f x * exp (t * f x)) := by ring
 
-/-- **The cumulant generating function of a self-bounding function.** With `m = E f`,
-`log E exp (t f) ≤ m (exp t - 1)` for every real `t`. -/
+/-- *The cumulant generating function of a self-bounding function.* With $`m = E f`,
+$`\log E \exp (t f) \le m (\exp t - 1)` for every real {lean}`t`. -/
 theorem cgf_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) (t : ℝ) :
     cgf f (Measure.pi P) t ≤ (∫ x, f x ∂(Measure.pi P)) * (exp t - 1) := by
@@ -252,8 +261,9 @@ theorem cgf_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     exact mul_le_mul_of_nonneg_left hq (exp_pos s).le
   linarith
 
-/-- **The moment generating function of a self-bounding function.** With `m = E f`, for every
-real `t`, `exp (t (f - m))` is integrable and `E exp (t (f - m)) ≤ exp ((exp t - t - 1) m)`. -/
+/-- *The moment generating function of a self-bounding function.* With $`m = E f`, for every real
+{lean}`t`, $`\exp(t(f - m))` is integrable and $`E \exp (t (f - m)) \le \exp ((\exp t - t - 1) m)`.
+-/
 theorem mgf_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) (t : ℝ) :
     Integrable (fun x ↦ exp (t * (f x - ∫ y, f y ∂(Measure.pi P)))) (Measure.pi P) ∧
@@ -264,8 +274,8 @@ theorem mgf_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
   have := h.cgf_le hf hg t
   nlinarith
 
-/-- **The upper tail of a self-bounding function.** With `m = E f` and Bennett's function `h`,
-`P(f ≥ m + t) ≤ exp (-m h(t / m))` for `t ≥ 0`. For `m = 0` the bound is `1`. -/
+/-- *The upper tail of a self-bounding function.* With $`m = E f` and Bennett's function {lean}`h`,
+$`P(f \ge m + t) \le \exp (-m h(t / m))` for $`t \ge 0`. For $`m = 0` the bound is $`1`. -/
 theorem measureReal_ge_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) {t : ℝ} (ht : 0 ≤ t) :
     (Measure.pi P).real {x | ∫ y, f y ∂(Measure.pi P) + t ≤ f x} ≤
@@ -281,8 +291,9 @@ theorem measureReal_ge_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure
       exact exp_le_exp.2 (h.cgf_le hf hg s))
   rwa [rpow_mul_exp_eq_exp_neg_mul_bennettH hm0 (by positivity), add_sub_cancel_left] at key
 
-/-- **The lower tail of a self-bounding function.** With `m = E f` and Bennett's function `h`,
-`P(f ≤ m - t) ≤ exp (-m h(-t / m))` for `t ≥ 0`. For `t > m` the event is null, since `f ≥ 0`. -/
+/-- *The lower tail of a self-bounding function.* With $`m = E f` and Bennett's function {lean}`h`,
+$`P(f \le m - t) \le \exp (-m h(-t / m))` for $`t \ge 0`. For $`t > m` the event is null, since
+$`f \ge 0`. -/
 theorem measureReal_le_le (h : IsSelfBounding f g) (hf : AEMeasurable f (Measure.pi P))
     (hg : ∀ i, Measurable (g i)) {t : ℝ} (ht : 0 ≤ t) :
     (Measure.pi P).real {x | f x ≤ ∫ y, f y ∂(Measure.pi P) - t} ≤

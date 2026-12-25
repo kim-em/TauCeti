@@ -9,30 +9,34 @@ public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 public import TauCeti.Probability.Quantile.Map
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of chi-squared laws
 
-For nonnegative degrees of freedom `k` and an interior level `u`, the chi-squared quantile is
-`2 * inverseRegularizedGamma (k / 2) u`. This includes the zero-degree law, which is the Dirac
-mass at zero.
+For nonnegative degrees of freedom $`k` and an interior level $`u`, the chi-squared quantile is
+{forward_lean (ns := TauCeti.Probability)}`2 * inverseRegularizedGamma (k / 2) u`. This includes the
+zero-degree law, which is the Dirac mass at zero.
 
-The one-sided endpoint limits are stated in `EReal`. Every nonnegative-degree law has lower
+The one-sided endpoint limits are stated in {name}`EReal`. Every nonnegative-degree law has lower
 endpoint zero. At the upper endpoint, a positive-degree law is unbounded, while the zero-degree
 law remains at zero.
 
-Scaling by a nonnegative factor `c` multiplies the quantile by `c`. The scaled laws are the
+Scaling by a nonnegative factor $`c` multiplies the quantile by $`c`. The scaled laws are the
 diagonal laws of Wishart matrices; their upper endpoint limit is infinite unless the factor or
 the degree vanishes, when the law is the Dirac mass at zero.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_chiSquaredMeasure` gives the quantile formula, including the
-  zero-degree boundary;
-* `TauCeti.Probability.tendsto_quantile_chiSquaredMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_chiSquaredMeasure_nhdsLT_one` give the endpoint limits;
-* `TauCeti.Probability.quantile_map_const_mul_chiSquaredMeasure` gives the quantile of a scaled
-  chi-squared law.
+* {forward}`TauCeti.Probability.quantile_chiSquaredMeasure` gives the quantile formula, including
+  the zero-degree boundary;
+* {forward}`TauCeti.Probability.tendsto_quantile_chiSquaredMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_chiSquaredMeasure_nhdsLT_one` give the endpoint
+  limits;
+* {forward}`TauCeti.Probability.quantile_map_const_mul_chiSquaredMeasure` gives the quantile of a
+  scaled chi-squared law.
 -/
 
 public section

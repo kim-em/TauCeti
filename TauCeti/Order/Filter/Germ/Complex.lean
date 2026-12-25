@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.RingTheory.Polynomial.IsIntegral
 
+set_option doc.verso true
+
 /-!
 # Real polynomial relations for complex-valued germs
 
@@ -32,8 +34,9 @@ section Helpers
 
 variable {σ : Type*} {l : Filter (σ → ℝ)}
 
-/-- A polynomial relation satisfied eventually along `l` holds for the germ of `f`, with the
-coefficients `MvPolynomial σ ℂ` acting as germs of their evaluations at the coordinates. -/
+/-- A polynomial relation satisfied eventually along {lean}`l` holds for the germ of {lean}`f`, with
+the coefficients {lean}`MvPolynomial σ ℂ` acting as germs of their evaluations at the coordinates.
+-/
 private theorem eval₂_coeRingHom_eq_zero (P : (MvPolynomial σ ℂ)[X]) {f : (σ → ℝ) → ℂ}
     (hrel : ∀ᶠ y in l, (P.map (MvPolynomial.eval fun i ↦ (y i : ℂ))).eval (f y) = 0) :
     P.eval₂ ((Germ.coeRingHom l).comp
@@ -52,9 +55,10 @@ end Polynomial
 
 namespace Filter.Germ
 
-/-- The real and imaginary parts of a complex germ are algebraic over `R` once the germ, its
-conjugate and all constant germs are: `re f = (f + conj f) / 2` and `im f = (f - conj f) / (2 i)`
-are built from them by sums and products. -/
+/-- The real and imaginary parts of a complex germ are algebraic over {lean}`R` once the germ, its
+conjugate and all constant germs are: $`\operatorname{re}(f) = (f + \operatorname{conj}(f)) / 2` and
+$`\operatorname{im}(f) = (f - \operatorname{conj}(f)) / (2 i)` are built from them by sums and
+products. -/
 theorem isAlgebraic_re_im {α : Type*} {l : Filter α} {R : Type*} [CommRing R] [NoZeroDivisors R]
     [Algebra R (Germ l ℂ)] {f : α → ℂ} (hf : IsAlgebraic R (f : Germ l ℂ))
     (hconj : IsAlgebraic R ((fun y ↦ star (f y) : α → ℂ) : Germ l ℂ))

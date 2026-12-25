@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Setoid.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting finite partitions one part at a time
 
-A finite family of sets `P' : Finset (Set α)` is a *single split* of `P` along `S ∈ P`
-(`TauCeti.IsSplit`) when it has one more member, refines `P`, and keeps every member of `P` other
-than `S`. For partitions in the sense of `Setoid.IsPartition`, cutting a part `S` into a nonempty
-`B ⊆ S` and a nonempty `S \ B` is a single split (`Setoid.IsPartition.split`).
+A finite family of sets {forward_lean (ns := TauCeti)}`(P' : Finset (Set α))` is a _single split_ of
+$`P` along $`S \in P` ({forward}`TauCeti.IsSplit`) when it has one more member, refines $`P`, and
+keeps every member of $`P` other than $`S`. For partitions in the sense of
+{name}`Setoid.IsPartition`, cutting a part $`S` into a nonempty $`B \subseteq S` and a nonempty
+$`S \setminus B` is a single split ({forward}`Setoid.IsPartition.split`).
 
-The main result, `Setoid.IsPartition.exists_isSplit_chain`, joins a finite partition `P` to any
-finite partition `Q` refining it by a chain of single splits. Every partition of the chain lies
-between `P` and `Q` in the refinement order.
+The main result, {forward}`Setoid.IsPartition.exists_isSplit_chain`, joins a finite partition $`P`
+to any finite partition $`Q` refining it by a chain of single splits. Every partition of the chain
+lies between $`P` and $`Q` in the refinement order.
 -/
 
 public section
@@ -29,11 +33,12 @@ variable {α : Type*}
 
 namespace TauCeti
 
-/-- `P'` is a single split of `P` along `S`: `S` is a member of `P`, `P'` has one more member
-than `P`, each member of `P'` is contained in a member of `P`, and `P'` keeps every member of `P`
-other than `S`. The fields do not tie the new members of `P'` to `S`; when `P` and `P'` are
-partitions of the same set (for instance in the sense of `Setoid.IsPartition`), they say that
-`S` is cut into two parts and nothing else changes. -/
+/-- {lean}`P'` is a single split of {lean}`P` along {lean}`S`: {lean}`S` is a member of {lean}`P`,
+{lean}`P'` has one more member than {lean}`P`, each member of {lean}`P'` is contained in a member of
+{lean}`P`, and {lean}`P'` keeps every member of {lean}`P` other than {lean}`S`. The fields do not
+tie the new members of {lean}`P'` to {lean}`S`; when {lean}`P` and {lean}`P'` are partitions of the
+same set (for instance in the sense of {name}`Setoid.IsPartition`), they say that {lean}`S` is cut
+into two parts and nothing else changes. -/
 structure IsSplit (P P' : Finset (Set α)) (S : Set α) : Prop where
   card_eq : P'.card = P.card + 1
   exists_superset : ∀ A ∈ P', ∃ B ∈ P, A ⊆ B
@@ -56,13 +61,13 @@ theorem eq_of_subset {c d : Set (Set α)} (hc : IsPartition c) (hd : IsPartition
 
 variable {P Q : Finset (Set α)}
 
-/-- The members of the family obtained by replacing `S` with `B` and `S \ B`. -/
+/-- The members of the family obtained by replacing {lean}`S` with {lean}`B` and {lean}`S \ B`. -/
 private theorem mem_insert_insert_erase [DecidableEq (Set α)] {A B S : Set α} :
     A ∈ insert B (insert (S \ B) (P.erase S)) ↔ A = B ∨ A = S \ B ∨ (A ≠ S ∧ A ∈ P) := by
   simp only [Finset.mem_insert, Finset.mem_erase]
 
-/-- Cutting a part `S` of a finite partition into a nonempty `B ⊆ S` and a nonempty `S \ B` gives
-a partition that is a single split of the original one along `S`. -/
+/-- Cutting a part {lean}`S` of a finite partition into a nonempty $`B \subseteq S` and a nonempty
+{lean}`S \ B` gives a partition that is a single split of the original one along {lean}`S`. -/
 theorem split [DecidableEq (Set α)] (hP : IsPartition (P : Set (Set α))) {S B : Set α}
     (hSP : S ∈ P) (hBS : B ⊆ S) (hB : B.Nonempty) (hSB : (S \ B).Nonempty) :
     IsPartition (↑(insert B (insert (S \ B) (P.erase S))) : Set (Set α)) ∧
@@ -115,8 +120,9 @@ theorem split [DecidableEq (Set α)] (hP : IsPartition (P : Set (Set α))) {S B 
     · exact ⟨S, hSP, sdiff_subset⟩
     · exact ⟨A, hA, subset_rfl⟩
 
-/-- If a finite partition `Q` refines a different finite partition `P`, splitting one part of `P`
-along a part of `Q` gives a partition between the two that has more parts in common with `Q`. -/
+/-- If a finite partition {lean}`Q` refines a different finite partition {lean}`P`, splitting one
+part of {lean}`P` along a part of {lean}`Q` gives a partition between the two that has more parts in
+common with {lean}`Q`. -/
 theorem exists_isSplit (hP : IsPartition (P : Set (Set α))) (hQ : IsPartition (Q : Set (Set α)))
     (hQP : ∀ A ∈ Q, ∃ B ∈ P, A ⊆ B) (hne : ¬Q ⊆ P) :
     ∃ (P' : Finset (Set α)) (S : Set α), IsPartition (P' : Set (Set α)) ∧ IsSplit P P' S ∧
@@ -148,8 +154,9 @@ theorem exists_isSplit (hP : IsPartition (P : Set (Set α))) (hQ : IsPartition (
     refine Finset.mem_sdiff.2 ⟨hAQ, fun hAP => hAP' (hmem.2 (Or.inr (Or.inr ⟨fun hAS => ?_, hAP⟩)))⟩
     exact hBS' (eq_of_mem_eqv_class hQ.2 hBQ hωB (hAS ▸ hAQ) (hBS hωB))
 
-/-- A finite partition `P` is joined to any finite partition `Q` refining it by a chain
-`R 0 = P, …, R L = Q` of single splits. Every `R i` refines `P` and is refined by `Q`. -/
+/-- A finite partition {lean}`P` is joined to any finite partition {lean}`Q` refining it by a chain
+$`R 0 = P, \ldots, R L = Q` of single splits. Every $`R(i)` refines {lean}`P` and is refined by
+{lean}`Q`. -/
 theorem exists_isSplit_chain (hP : IsPartition (P : Set (Set α)))
     (hQ : IsPartition (Q : Set (Set α))) (hQP : ∀ A ∈ Q, ∃ B ∈ P, A ⊆ B) :
     ∃ (L : ℕ) (R : ℕ → Finset (Set α)) (S : ℕ → Set α), R 0 = P ∧ R L = Q ∧

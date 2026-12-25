@@ -7,30 +7,33 @@ module
 
 public import Mathlib.Probability.Moments.SubGaussian
 import TauCeti.Probability.Concentration.SubgaussianTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set balancing
 
-Let `A` be an `r × n` real matrix with entries in `[-1, 1]`, `n ≥ 1`, and let `X₁, …, Xₙ` be
-independent centred random variables with values in `[-1, 1]`, for instance fair random signs.
-Then with probability at least `1 - 2 / r` every row sum `∑ⱼ Aᵢⱼ Xⱼ` is less than `√(4 n log r)`
-in absolute value. For a zero-one matrix, whose rows are the indicators of `r` subsets of `n`
-points, and fair signs, this says that a random two-colouring of the points balances every subset
-up to `√(4 n log r)`.
+Let $`A` be an $`r \times n` real matrix with entries in $`[-1, 1]`, $`n \ge 1`, and let
+$`X_1, \ldots, X_n` be independent centred random variables with values in $`[-1, 1]`, for instance
+fair random signs. Then with probability at least $`1 - 2 / r` every row sum $`\sum_j A_{ij} X_j` is
+less than $`\sqrt{4 n \log r}` in absolute value. For a zero-one matrix, whose rows are the
+indicators of $`r` subsets of $`n` points, and fair signs, this says that a random two-colouring of
+the points balances every subset up to $`\sqrt{4 n \log r}`.
 
-By Hoeffding's lemma each `Xⱼ` is sub-Gaussian with variance proxy `1`, and each row of `A` has
-squared Euclidean norm at most `n`, so each row sum has the two-sided tail
-`2 exp (-4 n log r / (2n)) = 2 / r²`; the union bound over the `r` rows gives `2 / r`
-(`ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_mul_ge_le_of_sum_sq_le`).
+By Hoeffding's lemma each $`X_j` is sub-Gaussian with variance proxy $`1`, and each row of $`A` has
+squared Euclidean norm at most $`n`, so each row sum has the two-sided tail
+$`2 \exp (-4 n \log r / (2n)) = 2 / r^2`; the union bound over the $`r` rows gives $`2 / r`
+({name}`ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_mul_ge_le_of_sum_sq_le`).
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_ge_le`: the set-balancing bound
-  `P(∃ i, √(4 n log r) ≤ |∑ⱼ Aᵢⱼ Xⱼ|) ≤ 2 / r`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_abs_sum_ge_le`: the set-balancing bound
+  $`P\left(\exists i,\ \sqrt{4 n \log r} \le \left|\sum_j A_{ij} X_j\right|\right) \le 2 / r`.
 
 ## References
 
-* M. Mitzenmacher and E. Upfal, *Probability and Computing*, 2nd ed., Cambridge University
+* M. Mitzenmacher and E. Upfal, _Probability and Computing_, 2nd ed., Cambridge University
   Press (2017), §4.4, Theorem 4.11, stated there for a zero-one matrix and fair signs.
 -/
 
@@ -43,10 +46,10 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] {μ : Measure Ω}
 
-/-- **Set balancing.** Let `A` be a real matrix with `r` rows and `n ≥ 1` columns whose entries
-lie in `[-1, 1]`, and let the `Xⱼ` be independent, centred, with values in `[-1, 1]` almost surely.
-Then the probability that some row sum `∑ⱼ Aᵢⱼ Xⱼ` is at least `√(4 n log r)` in absolute value
-is at most `2 / r`. -/
+/-- *Set balancing.* Let {lean}`A` be a real matrix with $`r` rows and $`n \ge 1` columns whose
+entries lie in $`[-1, 1]`, and let the $`X_j` be independent, centred, with values in $`[-1, 1]`
+almost surely. Then the probability that some row sum $`\sum_j A_{ij} X_j` is at least
+$`\sqrt{4 n \log r}` in absolute value is at most $`2 / r`. -/
 theorem measureReal_exists_abs_sum_ge_le [Nonempty n] {X : n → Ω → ℝ} (h_indep : iIndepFun X μ)
     (hX_meas : ∀ j, AEMeasurable (X j) μ) (hX_mem : ∀ j, ∀ᵐ ω ∂μ, X j ω ∈ Set.Icc (-1) 1)
     (hX_mean : ∀ j, μ[X j] = 0) {A : Matrix m n ℝ} (hA : ∀ i j, |A i j| ≤ 1) :

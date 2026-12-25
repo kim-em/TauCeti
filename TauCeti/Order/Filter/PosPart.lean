@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.PartialSups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual positive parts along a filter
 
 A function that is eventually nonnegative along a filter agrees eventually with its positive part
-(`Filter.EventuallyLE.posPart_eq`), and if the terminal term `g i` of a family is eventually
-nonnegative then the finite running supremum `partialSups (g⁺) i` agrees eventually with
-`partialSups g i` (`Filter.EventuallyLE.partialSups_posPart_eq`).
+({forward}`Filter.EventuallyLE.posPart_eq`), and if the terminal term $`g(i)` of a family is
+eventually nonnegative then the finite running supremum $`\operatorname{partialSups}(g^+, i)` agrees
+eventually with $`\operatorname{partialSups}(g, i)`
+({forward}`Filter.EventuallyLE.partialSups_posPart_eq`).
 -/
 
 public section
@@ -24,15 +28,15 @@ namespace Filter.EventuallyLE
 
 variable {α β : Type*} [Lattice β] [DivInvMonoid β] {l : Filter α} {f : α → β}
 
-/-- A function eventually bounded below by `1` agrees eventually with its `oneLePart`. -/
+/-- A function eventually bounded below by $`1` agrees eventually with its {name}`oneLePart`. -/
 @[to_additive /-- An eventually nonnegative function agrees eventually with its positive part. -/]
 theorem oneLePart_eq (hf : 1 ≤ᶠ[l] f) : f⁺ᵐ =ᶠ[l] f :=
   hf.mono fun _ ↦ oneLePart_eq_self.2
 
-/-- If `g i` is eventually bounded below by `1` along `l`, then `partialSups (g⁺ᵐ) i` agrees
-eventually with `partialSups g i`. -/
-@[to_additive /-- If `g i` is eventually nonnegative along `l`, then `partialSups (g⁺) i` agrees
-eventually with `partialSups g i`. -/]
+/-- If {lean}`g i` is eventually bounded below by $`1` along {lean}`l`, then
+{lean}`partialSups (g⁺ᵐ) i` agrees eventually with {lean}`partialSups g i`. -/
+@[to_additive /-- If {lean}`g i` is eventually nonnegative along {lean}`l`, then
+{lean}`partialSups (g⁺) i` agrees eventually with {lean}`partialSups g i`. -/]
 theorem partialSups_oneLePart_eq {ι : Type*} [Preorder ι] [LocallyFiniteOrderBot ι]
     {g : ι → α → β} {i : ι} (hg : 1 ≤ᶠ[l] g i) :
     partialSups (g⁺ᵐ) i =ᶠ[l] partialSups g i :=

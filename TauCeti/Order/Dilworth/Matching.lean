@@ -23,16 +23,18 @@ An order matching on a finite set $`s` for a binary relation $`r`
 left and right projections are injective, modeling matchings in the split bipartite graph of
 $`(s, r)`. Its maximum cardinality is {forward}`Finset.orderMatchingNumber`.
 
-Every nonempty finite $`r`-chain admits an $`r`-order matching of size `c.card - 1` by Rédei's
-edge-splitting induction ({forward}`IsChain.exists_isOrderMatching_card_add_one`), so
+Every nonempty finite $`r`-chain admits an $`r`-order matching of size $`\operatorname{card}(c) - 1`
+by Rédei's edge-splitting induction ({forward}`IsChain.exists_isOrderMatching_card_add_one`), so
 pairwise-disjoint partitions into nonempty $`r`-chains convert to $`r`-order matchings with
-`E.card + C.card = s.card` ({forward}`Finset.exists_isOrderMatching_of_chainPartition`). Conversely,
-when $`r` is a strict order ({forward_lean}`[IsStrictOrder α r]`), every $`r`-order matching $`E`
-induces a partition of $`s` into `s.card - E.card` nonempty $`r`-chains
+$`\operatorname{card}(E) + \operatorname{card}(C) = \operatorname{card}(s)`
+({forward}`Finset.exists_isOrderMatching_of_chainPartition`). Conversely, when $`r` is a strict
+order ({forward_lean}`[IsStrictOrder α r]`), every $`r`-order matching $`E` induces a partition of
+$`s` into $`\operatorname{card}(s) - \operatorname{card}(E)` nonempty $`r`-chains
 ({forward}`Finset.IsOrderMatching.exists_chainPartition`). Combined with Dilworth's theorem, this
-yields the split-graph matching duality `s.orderMatchingNumber r + s.antichainWidth r = s.card`
+yields the split-graph matching duality
+$`\operatorname{orderMatchingNumber}(s, r) + \operatorname{antichainWidth}(s, r) = \operatorname{card}(s)`
 ({forward}`Finset.orderMatchingNumber_add_antichainWidth`), specializing in a partial order to
-`s.orderMatchingNumber (· < ·) + s.antichainWidth (· ≤ ·) = s.card`
+$`\operatorname{orderMatchingNumber}(s, <) + \operatorname{antichainWidth}(s, \le) = \operatorname{card}(s)`
 ({forward}`Finset.orderMatchingNumber_lt_add_antichainWidth_le`).
 
 ## Main definitions
@@ -45,10 +47,11 @@ yields the split-graph matching duality `s.orderMatchingNumber r + s.antichainWi
 ## Main results
 
 * {forward}`IsChain.exists_isOrderMatching_card_add_one`: every nonempty finite $`r`-chain admits an
-  $`r`-order matching of size `c.card - 1` (Rédei's edge-splitting theorem).
+  $`r`-order matching of size $`\operatorname{card}(c) - 1` (Rédei's edge-splitting theorem).
 * {forward}`Finset.exists_isOrderMatching_of_chainPartition` and
   {forward}`Finset.IsOrderMatching.exists_chainPartition`: conversion between pairwise-disjoint
-  chain partitions and order matchings with `E.card + C.card = s.card`.
+  chain partitions and order matchings with
+  $`\operatorname{card}(E) + \operatorname{card}(C) = \operatorname{card}(s)`.
 * {forward}`Finset.IsOrderMatching.card_add_card_le_of_isAntichain`: weak duality between order
   matchings and antichains for a strict order.
 * {forward}`Finset.orderMatchingNumber_add_antichainWidth` and
@@ -473,7 +476,8 @@ theorem IsChain.exists_isOrderMatching_card_add_one {α : Type*} {r : α → α 
 namespace Finset
 
 /-- Every pairwise-disjoint partition {lean}`C` of {lean}`s` into nonempty {lean}`r`-chains yields
-an {lean}`r`-order matching $`E` on {lean}`s` satisfying `E.card + C.card = s.card`. -/
+an {lean}`r`-order matching $`E` on {lean}`s` satisfying
+$`\operatorname{card}(E) + \operatorname{card}(C) = \operatorname{card}(s)`. -/
 theorem exists_isOrderMatching_of_chainPartition {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {s : Finset α} {C : Finset (Finset α)}
     (hC : ∀ c ∈ C, c.Nonempty ∧ IsChain r (c : Set α))
@@ -622,7 +626,7 @@ private theorem merge_strictChain_step {α : Type*} {r : α → α → Prop} [Is
 
 /-- Every {lean}`r`-order matching {lean}`E` on {lean}`s` in a strict order {lean}`r` yields a
 pairwise-disjoint partition $`C` of {lean}`s` into nonempty {lean}`r`-chains satisfying
-`E.card + C.card = s.card`. -/
+$`\operatorname{card}(E) + \operatorname{card}(C) = \operatorname{card}(s)`. -/
 theorem IsOrderMatching.exists_chainPartition {α : Type*} {r : α → α → Prop} [IsStrictOrder α r]
     [DecidableEq α] {s : Finset α} {E : Finset (α × α)} (hE : s.IsOrderMatching r E) :
     ∃ C : Finset (Finset α),
@@ -699,8 +703,8 @@ theorem orderMatchingNumber_add_antichainWidth {α : Type*} (s : Finset α) (r :
     omega
 
 /-- *Split-graph matching duality for finite partial orders.* On any finite subset {lean}`s` of a
-partial order, the maximum size of a `<`-order matching plus the `≤`-antichain width equals
-{lean}`s.card`. -/
+partial order, the maximum size of a {lean}`(· < · : α → α → Prop)`-order matching plus the
+{lean}`(· ≤ · : α → α → Prop)`-antichain width equals {lean}`s.card`. -/
 theorem orderMatchingNumber_lt_add_antichainWidth_le {α : Type*} [PartialOrder α] (s : Finset α) :
     s.orderMatchingNumber (· < ·) + s.antichainWidth (· ≤ ·) = s.card := by
   rw [← antichainWidth_lt_eq_le]

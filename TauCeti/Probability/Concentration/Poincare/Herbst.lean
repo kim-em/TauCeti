@@ -13,47 +13,49 @@ import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.Probability.Concentration.EntropyMethod.Herbst
 import TauCeti.Probability.Concentration.SubgaussianTail
 import TauCeti.Probability.Moments.SubGaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herbst's argument: Lipschitz concentration under a logarithmic Sobolev inequality
 
-Let `μ` be a probability measure on a finite-dimensional real normed space satisfying the
-logarithmic Sobolev inequality `Ent_μ(f²) ≤ 2 C ∫ ‖∇f‖² dμ` with `0 ≤ C`
-(`MeasureTheory.Measure.LogSobolevInequality`). Then every `K`-Lipschitz function `f` is
-sub-Gaussian about its mean with variance proxy `C K²`:
-`∫ exp (t (f - ∫ f dμ)) dμ ≤ exp (C K² t² / 2)` for every real `t`. In particular `f` has
-exponential moments of every order, and it deviates from its mean by at least `t ≥ 0` with
-probability at most `2 exp (-t² / (2 C K²))`. The bound depends on the dimension only through `C`,
-so a logarithmic Sobolev inequality with a dimension-free constant gives dimension-free Gaussian
-concentration of Lipschitz statistics.
+Let $`\mu` be a probability measure on a finite-dimensional real normed space satisfying the
+logarithmic Sobolev inequality $`\operatorname{Ent}_\mu(f^2) \le 2 C \int \|\nabla f\|^2 \, d\mu`
+with $`0 \le C` ({name}`MeasureTheory.Measure.LogSobolevInequality`). Then every $`K`-Lipschitz
+function $`f` is sub-Gaussian about its mean with variance proxy $`C K^2`:
+$`\int \exp(t (f - \int f \, d\mu)) \, d\mu \le \exp(C K^2 t^2 / 2)` for every real $`t`. In
+particular $`f` has exponential moments of every order, and it deviates from its mean by at least
+$`t \ge 0` with probability at most $`2 \exp (-t^2 / (2 C K^2))`. The bound depends on the dimension
+only through $`C`, so a logarithmic Sobolev inequality with a dimension-free constant gives
+dimension-free Gaussian concentration of Lipschitz statistics.
 
 ## Main results
 
-* `MeasureTheory.Measure.LogSobolevInequality.hasSubgaussianMGF_of_lipschitzWith`: a `K`-Lipschitz
-  function is sub-Gaussian about its mean with variance proxy `C K²`.
-* `MeasureTheory.Measure.LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith`:
-  the two-sided tail bound `2 exp (-t² / (2 C K²))`.
-* `MeasureTheory.Measure.LogSobolevInequality.integrable_exp_mul_of_lipschitzWith`,
-  `MeasureTheory.Measure.LogSobolevInequality.integrable_of_lipschitzWith`, and
-  `MeasureTheory.Measure.LogSobolevInequality.memLp_of_lipschitzWith`: exponential moments,
+* {forward}`MeasureTheory.Measure.LogSobolevInequality.hasSubgaussianMGF_of_lipschitzWith`: a
+  $`K`-Lipschitz function is sub-Gaussian about its mean with variance proxy $`C K^2`.
+* {forward}`MeasureTheory.Measure.LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith`:
+  the two-sided tail bound $`2 \exp (-t^2 / (2 C K^2))`.
+* {forward}`MeasureTheory.Measure.LogSobolevInequality.integrable_exp_mul_of_lipschitzWith`,
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.integrable_of_lipschitzWith`, and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.memLp_of_lipschitzWith`: exponential moments,
   integrability, and finite moments of the uncentered function.
 
 ## Implementation notes
 
-For a smooth function `G` with values in `[-M, M]` and `‖∇G‖ ≤ K`, the inequality applied to
-`exp (t G / 2)` gives Herbst's differential inequality
-`t H'(t) - H(t) log H(t) ≤ (C K² t² / 2) H(t)` for `H t = ∫ exp (t G) dμ`. Herbst's argument
-for a single random variable (`TauCeti.cgf_le_of_entropy_le`) turns this into
-`log H(t) ≤ t ∫ G dμ + C K² t² / 2` for `t > 0`.
-A general Lipschitz function is a pointwise limit of such functions with the same Lipschitz
-constant; their means stay bounded, and Fatou's lemma passes the bound to the limit, with no
-integrability assumption on `f`.
+For a smooth function $`G` with values in $`[-M, M]` and $`\|\nabla G\| \le K`, the inequality
+applied to $`\exp(t(G) / 2)` gives Herbst's differential inequality
+$`t H'(t) - H(t) \log H(t) \le (C K^2 t^2 / 2) H(t)` for $`H(t) = \int \exp(t G) \, d\mu`. Herbst's
+argument for a single random variable ({name}`TauCeti.cgf_le_of_entropy_le`) turns this into
+$`\log H(t) \le t \int G \, d\mu + C K^2 t^2 / 2` for $`t > 0`. A general Lipschitz function is a
+pointwise limit of such functions with the same Lipschitz constant; their means stay bounded, and
+Fatou's lemma passes the bound to the limit, with no integrability assumption on $`f`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.3.2,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.3.2,
   Lemma 2.3.3.
-* M. Ledoux, *The Concentration of Measure Phenomenon*, Chapter 5.
+* M. Ledoux, _The Concentration of Measure Phenomenon_, Chapter 5.
 -/
 
 public section
@@ -70,9 +72,10 @@ section Bounded
 
 variable {C : ℝ≥0} {G : E → ℝ} {M : ℝ}
 
-/-- **Herbst's differential inequality.** For a smooth `G` with values in `[-M, M]` and gradient
-bounded by `K`, the logarithmic Sobolev inequality applied to `exp (t G / 2)` gives
-`t ∫ G exp (t G) dμ - H log H ≤ (C K² t² / 2) H`, where `H = ∫ exp (t G) dμ`. -/
+/-- *Herbst's differential inequality.* For a smooth {lean}`G` with values in $`[-M, M]` and
+gradient bounded by {lean}`K`, the logarithmic Sobolev inequality applied to $`\exp(t(G) / 2)` gives
+$`t \int G \exp(t G) \, d\mu - H \log H \le (C K^2 t^2 / 2) H`, where $`H = \int \exp(t G) \, d\mu`.
+-/
 private lemma LogSobolevInequality.mul_integral_mul_exp_sub_mgf_mul_log_le
     (h : LogSobolevInequality μ C) (hG : ContDiff ℝ ∞ G) (hGM : ∀ x, |G x| ≤ M)
     (hGK : ∀ x, ‖fderiv ℝ G x‖ ≤ K) (t : ℝ) :
@@ -120,8 +123,9 @@ private lemma LogSobolevInequality.mul_integral_mul_exp_sub_mgf_mul_log_le
     _ ≤ 2 * C * (K ^ 2 * t ^ 2 / 4 * mgf G μ t) := by gcongr
     _ = C * K ^ 2 * t ^ 2 / 2 * mgf G μ t := by ring
 
-/-- **Herbst's argument** at positive parameters, for a smooth `G` with values in `[-M, M]` and
-gradient bounded by `K`: `∫ exp (t G) dμ ≤ exp (t ∫ G dμ + C K² t² / 2)` for `t > 0`. -/
+/-- *Herbst's argument* at positive parameters, for a smooth {lean}`G` with values in $`[-M, M]` and
+gradient bounded by {lean}`K`: $`\int \exp(t G) \, d\mu \le \exp(t \int G \, d\mu + C K^2 t^2 / 2)`
+for $`t > 0`. -/
 private lemma LogSobolevInequality.mgf_le_of_pos (h : LogSobolevInequality μ C)
     (hG : ContDiff ℝ ∞ G) (hGM : ∀ x, |G x| ≤ M) (hGK : ∀ x, ‖fderiv ℝ G x‖ ≤ K) {t : ℝ}
     (ht : 0 < t) : mgf G μ t ≤ exp (t * ∫ x, G x ∂μ + C * K ^ 2 * t ^ 2 / 2) := by
@@ -137,8 +141,9 @@ private lemma LogSobolevInequality.mgf_le_of_pos (h : LogSobolevInequality μ C)
   rw [← exp_cgf (hint t)]
   exact exp_le_exp.2 (by linarith)
 
-/-- **Herbst's argument** for a smooth `G` with values in `[-M, M]` and gradient bounded by
-`K`: `∫ exp (t G) dμ ≤ exp (t ∫ G dμ + C K² t² / 2)` for every `t`. -/
+/-- *Herbst's argument* for a smooth {lean}`G` with values in $`[-M, M]` and gradient bounded by
+{lean}`K`: $`\int \exp(t G) \, d\mu \le \exp(t \int G \, d\mu + C K^2 t^2 / 2)` for every {lean}`t`.
+-/
 private lemma LogSobolevInequality.mgf_le (h : LogSobolevInequality μ C) (hG : ContDiff ℝ ∞ G)
     (hGM : ∀ x, |G x| ≤ M) (hGK : ∀ x, ‖fderiv ℝ G x‖ ≤ K) (t : ℝ) :
     mgf G μ t ≤ exp (t * ∫ x, G x ∂μ + C * K ^ 2 * t ^ 2 / 2) := by
@@ -151,8 +156,8 @@ private lemma LogSobolevInequality.mgf_le (h : LogSobolevInequality μ C) (hG : 
   · simp
   · exact h.mgf_le_of_pos hG hGM hGK ht
 
-/-- **Herbst's argument** for a smooth `G` with values in `[-M, M]` and gradient bounded by `K`:
-`G` is sub-Gaussian about its mean with variance proxy `C K²`. -/
+/-- *Herbst's argument* for a smooth {lean}`G` with values in $`[-M, M]` and gradient bounded by
+{lean}`K`: {lean}`G` is sub-Gaussian about its mean with variance proxy $`C K^2`. -/
 private lemma LogSobolevInequality.hasSubgaussianMGF_of_contDiff (h : LogSobolevInequality μ C)
     (hG : ContDiff ℝ ∞ G) (hGM : ∀ x, |G x| ≤ M) (hGK : ∀ x, ‖fderiv ℝ G x‖ ≤ K) :
     HasSubgaussianMGF (fun x ↦ G x - ∫ y, G y ∂μ) (C * K ^ 2) μ where
@@ -175,9 +180,10 @@ section Lipschitz
 
 variable [FiniteDimensional ℝ E] {C : ℝ} {f : E → ℝ}
 
-/-- **Herbst's argument.** Under the logarithmic Sobolev inequality with real constant `C`,
-every `K`-Lipschitz function `f` is sub-Gaussian about its mean with variance proxy
-`max C 0 * K²`: `∫ exp (t (f - ∫ f dμ)) dμ ≤ exp (max C 0 * K² t² / 2)` for every `t`,
+/-- *Herbst's argument.* Under the logarithmic Sobolev inequality with real constant {lean}`C`,
+every {lean}`K`-Lipschitz function {lean}`f` is sub-Gaussian about its mean with variance proxy
+$`\max(C, 0) \cdot K^2`:
+$`\int \exp(t (f - \int f \, d\mu)) \, d\mu \le \exp(\max(C, 0) \cdot K^2 t^2 / 2)` for every $`t`,
 and each of these exponential moments is finite. -/
 theorem LogSobolevInequality.hasSubgaussianMGF_of_lipschitzWith (h : LogSobolevInequality μ C)
     (hf : LipschitzWith K f) :
@@ -226,7 +232,7 @@ theorem LogSobolevInequality.integrable_exp_mul_of_lipschitzWith
   simp only [← exp_add, mul_sub, sub_add_cancel]
 
 /-- Under a logarithmic Sobolev inequality, every Lipschitz function into a seminormed group
-belongs to `Lᵖ` for every finite nonnegative exponent `p`. -/
+belongs to $`L^p` for every finite nonnegative exponent {lean}`p`. -/
 theorem LogSobolevInequality.memLp_of_lipschitzWith {F : Type*} [SeminormedAddGroup F]
     {g : E → F} (h : LogSobolevInequality μ C) (hg : LipschitzWith K g) (p : ℝ≥0) :
     MemLp g p μ := by
@@ -243,9 +249,9 @@ theorem LogSobolevInequality.integrable_of_lipschitzWith {F : Type*} [Seminormed
     {g : E → F} (h : LogSobolevInequality μ C) (hg : LipschitzWith K g) : Integrable g μ :=
   memLp_one_iff_integrable.1 (h.memLp_of_lipschitzWith hg 1)
 
-/-- **Gaussian concentration of Lipschitz functions** under a logarithmic Sobolev inequality with
-real constant `C`: a `K`-Lipschitz function `f` deviates from its mean by at least `t ≥ 0`
-with probability at most `2 exp (-t² / (2 C K²))`. -/
+/-- *Gaussian concentration of Lipschitz functions* under a logarithmic Sobolev inequality with real
+constant {lean}`C`: a {lean}`K`-Lipschitz function {lean}`f` deviates from its mean by at least
+$`t \ge 0` with probability at most $`2 \exp (-t^2 / (2 C K^2))`. -/
 theorem LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith
     (h : LogSobolevInequality μ C) (hf : LipschitzWith K f) {t : ℝ} (ht : 0 ≤ t) :
     μ.real {x | t ≤ |f x - ∫ y, f y ∂μ|} ≤ 2 * exp (-t ^ 2 / (2 * (C * (K : ℝ) ^ 2))) := by

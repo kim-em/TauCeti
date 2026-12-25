@@ -9,6 +9,8 @@ public import TauCeti.Probability.BrownianMotion.Integral.L2
 import TauCeti.Probability.Process.ElementaryDensity
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 
+set_option doc.verso true
+
 /-!
 # Sample-space transport of the predictable L² Brownian integral
 
@@ -17,15 +19,15 @@ sample-space map commutes with the finite-horizon L² integral. This compares in
 constructed on different probability spaces, including different ambient measurable spaces.
 It is an equality of L² classes, not a claim about simultaneous-time representatives.
 
-Brownian increment independence is required relative to both filtrations: measurability
-of a sample map alone does not preserve Brownian motion in a larger source filtration.
-The pullbacks are Mathlib's native `Lp.compMeasurePreserving`; no new integrand
-carrier or integral is introduced. The comparison follows from the existing rectangle
-formula and density, and includes zero horizons and arbitrary predictable L² classes.
+Brownian increment independence is required relative to both filtrations: measurability of a sample
+map alone does not preserve Brownian motion in a larger source filtration. The pullbacks are
+Mathlib's native {name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving`;
+no new integrand carrier or integral is introduced. The comparison follows from the existing
+rectangle formula and density, and includes zero horizons and arbitrary predictable L² classes.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2, for the predictable L² construction.
 -/
 

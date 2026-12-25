@@ -8,37 +8,43 @@ module
 public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Probability.Determinantal.PointProcess
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of the counts of determinantal point processes
 
-Let `N` be a determinantal point process with kernel `K` with respect to `μ`. Its two-point
-correlation function is the kernel determinant `K x x K y y - K x y K y x`, so the second moments
-of its counts are integrals of this determinant. For an almost everywhere positive semidefinite
-kernel the determinant is `K x x K y y - ‖K x y‖²` at almost every pair, which gives the classical
-formulas for bounded windows `B` and `B'` with integrable diagonal:
+Let $`N` be a determinantal point process with kernel $`K` with respect to $`\mu`. Its two-point
+correlation function is the kernel determinant $`K(x, x) K(y, y) - K(x, y) K(y, x)`, so the second
+moments of its counts are integrals of this determinant. For an almost everywhere positive
+semidefinite kernel the determinant is $`K(x, x) K(y, y) - \|K(x, y)\|^2` at almost every pair,
+which gives the classical formulas for bounded windows $`B` and $`B'` with integrable diagonal:
 
-* `Var N(B) = ∫_B K x x dμ - ∫_B ∫_B ‖K x y‖² dμ dμ`;
-* `Cov (N(B), N(B')) = -∫_B ∫_{B'} ‖K x y‖² dμ dμ` when `B` and `B'` are disjoint.
+* $`\operatorname{Var} N(B) = \int_B K(x, x)\, d\mu - \int_B \int_B \|K(x, y)\|^2\, d\mu\, d\mu`;
+* $`\operatorname{Cov}(N(B), N(B')) = -\int_B \int_{B'} \|K(x, y)\|^2\, d\mu\, d\mu` when $`B` and
+  $`B'` are disjoint.
 
-So the counts of a determinantal process are sub-Poissonian, `Var N(B) ≤ 𝔼 N(B)`, and the counts
-of disjoint windows are negatively correlated. The mean count and the mixed moment `𝔼 N(B) N(B')`
-in `ℝ≥0∞` are in `TauCeti.Probability.Determinantal.PointProcess`.
+So the counts of a determinantal process are sub-Poissonian,
+$`\operatorname{Var} N(B) \le \mathbb{E} N(B)`, and the counts of disjoint windows are negatively
+correlated. The mean count and the mixed moment $`\mathbb{E} N(B) N(B')` in $`\mathbb{R}\ge0\infty`
+are in {module}`TauCeti.Probability.Determinantal.PointProcess`.
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.lintegral_count_sq`: `𝔼 N(B)²` in `ℝ≥0∞`.
-* `TauCeti.IsDeterminantal.memLp_count_two`: counts of bounded windows with integrable diagonal
-  are square integrable.
-* `TauCeti.IsDeterminantal.variance_count`, `TauCeti.IsDeterminantal.covariance_count`: the
-  variance and covariance formulas above.
-* `TauCeti.IsDeterminantal.variance_count_le_integral_count`,
-  `TauCeti.IsDeterminantal.covariance_count_nonpos`: sub-Poissonian variance and negative
+* {forward}`TauCeti.IsDeterminantal.lintegral_count_sq`: $`\mathbb{E} N(B)^2` in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.IsDeterminantal.memLp_count_two`: counts of bounded windows with integrable
+  diagonal are square integrable.
+* {forward}`TauCeti.IsDeterminantal.variance_count`,
+  {forward}`TauCeti.IsDeterminantal.covariance_count`: the variance and covariance formulas above.
+* {forward}`TauCeti.IsDeterminantal.variance_count_le_integral_count`,
+  {forward}`TauCeti.IsDeterminantal.covariance_count_nonpos`: sub-Poissonian variance and negative
   correlation.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §4.2.
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, *Zeros of Gaussian Analytic Functions and
   Determinantal Point Processes*, AMS University Lecture Series 51 (2009), §4.2 and the proof of
@@ -75,8 +81,9 @@ private theorem lintegral_count_sq_eq_add (h : IsDeterminantal P N K μ) (hB : M
   exact lintegral_add_left ((Measurable.of_discrete (f := fun a : ℕ∞ ↦ (a : ℝ≥0∞))).comp
     ((PointMeasure.measurable_count hB).comp h.measurable)) _
 
-/-- **The second moment of the count of a bounded window**:
-`𝔼 N(B)² = ∫_B K x x dμ + ∫_B ∫_B (K x x K y y - K x y K y x) dμ dμ`, in `ℝ≥0∞`. -/
+/-- *The second moment of the count of a bounded window*:
+$`\mathbb{E} N(B)^2 = \int_B K(x, x)\, d\mu + \int_B \int_B (K(x, x) K(y, y) - K(x, y) K(y, x))\, d\mu\, d\mu`,
+in $`\mathbb{R}\ge0\infty`. -/
 theorem lintegral_count_sq [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hB : MeasurableSet B)
     (hBc : IsCompact (closure B)) :
     ∫⁻ ω, ((N ω).count B : ℝ≥0∞) ^ 2 ∂P =
@@ -87,9 +94,9 @@ theorem lintegral_count_sq [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hB :
     h.lintegral_descFactorial_count hB hBc 2,
     setLIntegral_ofReal_re_det_fin_two h.measurable_kernel]
 
-/-- **Counts of bounded windows are square integrable** when the kernel is almost everywhere
+/-- *Counts of bounded windows are square integrable* when the kernel is almost everywhere
 positive semidefinite and its diagonal is integrable on the window: by Hadamard's inequality,
-`𝔼 N(B)² ≤ ∫_B K x x dμ + (∫_B K x x dμ)²`. -/
+$`\mathbb{E} N(B)^2 \le \int_B K(x, x)\, d\mu + \left(\int_B K(x, x)\, d\mu\right)^2`. -/
 theorem memLp_count_two [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hK : IsAEPSDKernel K μ)
     (hB : MeasurableSet B) (hBc : IsCompact (closure B))
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ) :
@@ -105,9 +112,11 @@ theorem memLp_count_two [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hK : Is
     (h.lintegral_descFactorial_count_le_pow hK hB hBc 2).trans_lt
       (ENNReal.pow_lt_top ha.lt_top)⟩
 
-/-- **The mixed second moment of two disjoint counts**, in real form: for an almost everywhere
-positive semidefinite kernel with integrable diagonal on the disjoint bounded windows `B` and
-`B'`, `𝔼 N(B) N(B') = (∫_B K x x dμ) (∫_{B'} K y y dμ) - ∫_B ∫_{B'} ‖K x y‖² dμ dμ`. -/
+/-- *The mixed second moment of two disjoint counts*, in real form: for an almost everywhere
+positive semidefinite kernel with integrable diagonal on the disjoint bounded windows {lean}`B` and
+{lean}`B'`,
+$`\mathbb{E} N(B) N(B') = \left(\int_B K(x, x)\, d\mu\right) \left(\int_{B'} K(y, y)\, d\mu\right) - \int_B \int_{B'} \|K(x, y)\|^2\, d\mu\, d\mu`.
+-/
 theorem integral_count_mul_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hB : MeasurableSet B) (hBc : IsCompact (closure B))
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ) (hB' : MeasurableSet B')
@@ -128,9 +137,9 @@ theorem integral_count_mul_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
   rw [← Nat.cast_mul, ENNReal.ofReal_natCast, Nat.cast_mul, (N ω).natCast_toNat_count hBc,
     (N ω).natCast_toNat_count hB'c]
 
-/-- **The covariance of the counts of two disjoint bounded windows**: for an almost
+/-- *The covariance of the counts of two disjoint bounded windows*: for an almost
 everywhere positive semidefinite kernel with integrable diagonal on the windows,
-`Cov (N(B), N(B')) = -∫_B ∫_{B'} ‖K x y‖² dμ dμ`. -/
+$`\operatorname{Cov}(N(B), N(B')) = -\int_B \int_{B'} \|K(x, y)\|^2\, d\mu\, d\mu`. -/
 theorem covariance_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hB : MeasurableSet B) (hBc : IsCompact (closure B))
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ) (hB' : MeasurableSet B')
@@ -145,7 +154,7 @@ theorem covariance_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     h.integral_count hB' hB'c]
   ring
 
-/-- **The counts of disjoint bounded windows are negatively correlated.** -/
+/-- *The counts of disjoint bounded windows are negatively correlated.* -/
 theorem covariance_count_nonpos [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hB : MeasurableSet B) (hBc : IsCompact (closure B))
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ) (hB' : MeasurableSet B')
@@ -155,9 +164,9 @@ theorem covariance_count_nonpos [SigmaFinite μ] (h : IsDeterminantal P N K μ)
   rw [h.covariance_count hK hB hBc hBi hB' hB'c hB'i hd, neg_nonpos]
   exact integral_nonneg fun x ↦ integral_nonneg fun y ↦ by positivity
 
-/-- **The variance of the count of a bounded window**: for an almost
-everywhere positive semidefinite kernel with integrable diagonal on `B`,
-`Var N(B) = ∫_B K x x dμ - ∫_B ∫_B ‖K x y‖² dμ dμ`. -/
+/-- *The variance of the count of a bounded window*: for an almost
+everywhere positive semidefinite kernel with integrable diagonal on {lean}`B`,
+$`\operatorname{Var} N(B) = \int_B K(x, x)\, d\mu - \int_B \int_B \|K(x, y)\|^2\, d\mu\, d\mu`. -/
 theorem variance_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hK : IsAEPSDKernel K μ)
     (hB : MeasurableSet B) (hBc : IsCompact (closure B))
     (hBi : IntegrableOn (fun x ↦ RCLike.re (K x x)) B μ) :
@@ -184,7 +193,7 @@ theorem variance_count [SigmaFinite μ] (h : IsDeterminantal P N K μ) (hK : IsA
   rw [hsq, h.integral_count hB hBc]
   ring
 
-/-- **Determinantal counts are sub-Poissonian**: the variance of the count of a bounded window is
+/-- *Determinantal counts are sub-Poissonian*: the variance of the count of a bounded window is
 at most its mean. -/
 theorem variance_count_le_integral_count [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (hK : IsAEPSDKernel K μ) (hB : MeasurableSet B) (hBc : IsCompact (closure B))

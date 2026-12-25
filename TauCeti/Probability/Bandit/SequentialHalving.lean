@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Probability.Bandit.HalvingSchedule
 public import TauCeti.Probability.Bandit.Policy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictable sequential-halving schedules
 
-`IsSequentialHalving L T A π ψ` constrains a policy and a recommendation to follow a halving
-schedule: the survivor sets are measurable and known before their phases, and the policy plays
-only current survivors with fewer than `T ℓ` plays in phase `ℓ`. Selection by phase sums allows
-arbitrary tie-breaking. The recommendation need not be measurable.
+{forward (full := TauCeti.Bandit.IsSequentialHalving)}`IsSequentialHalving`, applied to $`L`,
+$`T`, $`A`, $`\pi` and $`\psi`, constrains a policy and a recommendation to follow a halving
+schedule: the survivor sets are measurable and known before their phases, and the policy plays only
+current survivors with fewer than $`T \mathcal{l}` plays in phase $`\mathcal{l}`. Selection by phase
+sums allows arbitrary tie-breaking. The recommendation need not be measurable.
 
-`halvingAvailableArms` describes the policy's permitted choices, including at histories that
-the policy never reaches. These sets are nonempty at every history satisfying the survivor
-conditions. Their membership is measurable and depends only on the earlier rounds.
+{forward (full := TauCeti.Bandit.halvingAvailableArms)}`halvingAvailableArms` describes the policy's
+permitted choices, including at histories that the policy never reaches. These sets are nonempty at
+every history satisfying the survivor conditions. Their membership is measurable and depends only on
+the earlier rounds.
 
-Under any Markov environment, `IsSequentialHalving.ae_phaseCount_eq` proves that every current
-arm receives exactly its phase quota, simultaneously in every phase. This connects selection
-by phase sums with selection by empirical means when the quota is positive, and supplies the
-play counts used in concentration bounds for elimination schemes.
+Under any Markov environment,
+{forward (full := TauCeti.Bandit.IsSequentialHalving.ae_phaseCount_eq)}`IsSequentialHalving.ae_phaseCount_eq`
+proves that every current arm receives exactly its phase quota, simultaneously in every phase. This
+connects selection by phase sums with selection by empirical means when the quota is positive, and
+supplies the play counts used in concentration bounds for elimination schemes.
 
 ## References
 
-* Z. Karnin, T. Koren and O. Somekh, *Almost optimal exploration in multi-armed bandits*,
-  Proc. ICML 2013, PMLR **28**(3), Algorithm 2.
-* T. Lattimore and Cs. Szepesvári, *Bandit algorithms*, Cambridge University Press, 2020,
+* Z. Karnin, T. Koren and O. Somekh, _Almost optimal exploration in multi-armed bandits_,
+  Proc. ICML 2013, PMLR *28*(3), Algorithm 2.
+* T. Lattimore and Cs. Szepesvári, _Bandit algorithms_, Cambridge University Press, 2020,
   Algorithm 22.
 * E. Even-Dar, S. Mannor and Y. Mansour, *Action elimination and stopping conditions for the
-  multi-armed bandit and reinforcement learning problems*, JMLR **7** (2006), Algorithm 4.
+  multi-armed bandit and reinforcement learning problems*, JMLR *7* (2006), Algorithm 4.
 -/
 
 public section
@@ -43,8 +49,8 @@ namespace TauCeti.Bandit
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-/-- Permitted arms at round `t`: within each phase, a current survivor with fewer than the
-phase quota of plays. Outside the `L` phases every arm is permitted. -/
+/-- Permitted arms at round {lean}`t`: within each phase, a current survivor with fewer than the
+phase quota of plays. Outside the {lean}`L` phases every arm is permitted. -/
 def halvingAvailableArms (L : ℕ) (T : ℕ → ℕ) (A : ℕ → (ℕ → ι × ℝ) → Finset ι)
     (t : ℕ) (ω : ℕ → ι × ℝ) : Set ι :=
   {a | ∀ ℓ < L, phaseStart (Fintype.card ι) T ℓ ≤ t →
@@ -169,8 +175,9 @@ theorem IsSequentialHalving.ae_mem_and_phaseCount_lt (h : IsSequentialHalving L 
   filter_upwards [ae_forall_mem_of_playsIn ρ h.playsIn] with ω hω
   exact fun ℓ hℓ t hlo hhi ↦ hω t ℓ hℓ hlo hhi
 
-/-- Under any Markov environment, every survivor receives exactly `T ℓ` plays during phase
-`ℓ`, simultaneously for all phases and arms, almost surely. Zero quotas are allowed. -/
+/-- Under any Markov environment, every survivor receives exactly $`T \mathcal{l}` plays during
+phase $`\mathcal{l}`, simultaneously for all phases and arms, almost surely. Zero quotas are
+allowed. -/
 theorem IsSequentialHalving.ae_phaseCount_eq (h : IsSequentialHalving L T A π ψ)
     (ρ : ℕ → Kernel ι ℝ) [∀ t, IsMarkovKernel (ρ t)] :
     ∀ᵐ ω ∂envLaw ρ π, ∀ ℓ < L, ∀ a ∈ A ℓ ω,

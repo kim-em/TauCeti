@@ -10,43 +10,48 @@ public import TauCeti.Probability.CurieWeiss.Law
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The thermodynamic limit of the Curie–Weiss model
 
-As the number `N` of spins tends to infinity, the Curie–Weiss partition function and the law of
-the magnetisation are governed on the exponential scale by the mean-field functions of
-`TauCeti.Probability.CurieWeiss.FreeEnergy`: the pressure `ψ(β, h)` and the rate function
-`I_{β,h}(m) = f_β(m) - h m + ψ(β, h)`.
+As the number $`N` of spins tends to infinity, the Curie–Weiss partition function and the law of the
+magnetisation are governed on the exponential scale by the mean-field functions of
+{module}`TauCeti.Probability.CurieWeiss.FreeEnergy`: the pressure $`\psi(\beta, h)` and the rate
+function $`I_{\beta,h}(m) = f_{\beta}(m) - h m + \psi(\beta, h)`.
 
 ## Main results
 
-* `TauCeti.CurieWeiss.tendsto_log_partitionFunction_div`: for all real `β` and `h`,
-  `(1 / N) log Z_N(β, h) → ψ(β, h)`.
-  In finite volume it lies between `h m_k - f_β(m_k) - log (N + 1) / N` for every level `m_k`
-  (`TauCeti.CurieWeiss.sub_log_div_le_log_partitionFunction_div`) and
-  `ψ(β, h) + log (N + 1) / N` (`TauCeti.CurieWeiss.log_partitionFunction_div_le`).
-* `TauCeti.CurieWeiss.tendsto_log_measureReal_magnetization_mem_div`: for `J ⊆ [-1, 1]`
-  contained in the closure of its interior, the probability that the magnetisation lies in `J`
-  satisfies `(1 / N) log P(m_N ∈ J) → -inf_J I_{β,h}`. The variant
-  `TauCeti.CurieWeiss.tendsto_log_measureReal_magnetization_mem_div_of_ordConnected` covers every
-  interval in `[-1, 1]` with nonempty interior.
-* `TauCeti.CurieWeiss.eventually_measureReal_magnetization_mem_le_exp`: if the rate function
-  `I_{β,h}` is at least `s` on `J ∩ [-1, 1]` and `r < s`, then `P(m_N ∈ J) ≤ exp (-r N)` for all
-  large `N`, for every set `J`.
+* {forward}`TauCeti.CurieWeiss.tendsto_log_partitionFunction_div`: for all real $`\beta` and $`h`,
+  $`(1 / N) \log Z_N(\beta, h) \to \psi(\beta, h)`. In finite volume it lies between
+  $`h m_k - f_{\beta}(m_k) - \log (N + 1) / N` for every level $`m_k`
+  ({forward}`TauCeti.CurieWeiss.sub_log_div_le_log_partitionFunction_div`) and
+  $`\psi(\beta, h) + \log (N + 1) / N` ({forward}`TauCeti.CurieWeiss.log_partitionFunction_div_le`).
+* {forward}`TauCeti.CurieWeiss.tendsto_log_measureReal_magnetization_mem_div`: for
+  $`J \subseteq [-1, 1]` contained in the closure of its interior, the probability that the
+  magnetisation lies in $`J` satisfies $`(1 / N) \log P(m_N \in J) \to -\inf_J I_{\beta,h}`. The
+  variant
+  {forward}`TauCeti.CurieWeiss.tendsto_log_measureReal_magnetization_mem_div_of_ordConnected` covers
+  every interval in $`[-1, 1]` with nonempty interior.
+* {forward}`TauCeti.CurieWeiss.eventually_measureReal_magnetization_mem_le_exp`: if the rate
+  function $`I_{\beta,h}` is at least $`s` on $`J \cap [-1, 1]` and $`r < s`, then
+  $`P(m_N \in J) \le \exp(-r(N))` for all large $`N`, for every set $`J`.
 
-The first two results rest on `TauCeti.CurieWeiss.tendsto_log_sum_exp_neg_energy_div`: the
-configurations with magnetisation in a nonempty such set `J` have total Boltzmann weight
-`exp (N (sup_J g + o(1)))`,
-where `g(m) = h m - f_β(m)`. The upper bound counts the `N + 1` levels `m_k = (N - 2 k) / N` of the
-magnetisation, each of weight at most `exp (N g(m_k))`. For the lower bound, a point `m` of the
-interior of `J` is approached by the levels with `⌊(1 - m) / 2 · N⌋₊` spins `-1`, each of weight at
-least `exp (N g(m_k)) / (N + 1)`. Both bounds come from the elementary binomial–entropy estimate
-for `C(N, k)`, in place of Stirling's formula.
+The first two results rest on {forward}`TauCeti.CurieWeiss.tendsto_log_sum_exp_neg_energy_div`: the
+configurations with magnetisation in a nonempty such set $`J` have total Boltzmann weight
+$`\exp (N (\sup_J g + o(1)))`, where $`g(m) = h m - f_{\beta}(m)`. The upper bound counts the
+$`N + 1` levels $`m_k = (N - 2 k) / N` of the magnetisation, each of weight at most
+$`\exp (N g(m_k))`. For the lower bound, a point $`m` of the interior of $`J` is approached by the
+levels with $`\lfloor(1 - m) / 2 \cdot N\rfloor_+` spins $`-1`, each of weight at least
+$`\exp (N g(m_k)) / (N + 1)`. Both bounds come from the elementary binomial–entropy estimate for
+$`C(N, k)`, in place of Stirling's formula.
 
-The condition `J ⊆ closure (interior J)` cannot be dropped: for `J = {0} ∪ [1/2, 1]` at
-`β = h = 0`, the level `0` alone gives `(1 / N) log P(m_N ∈ J) → 0` along even `N`, while along
-odd `N` the limit is the negative rate of `[1/2, 1]`.
+The condition $`J \subseteq \operatorname{closure}(\operatorname{interior}(J))` cannot be dropped:
+for {forward_lean}`J = {0} ∪ [1/2, 1]` at $`\beta = h = 0`, the level $`0` alone gives
+$`(1 / N) \log P(m_N \in J) \to 0` along even $`N`, while along odd $`N` the limit is the negative
+rate of $`[1/2, 1]`.
 
 ## References
 
@@ -54,7 +59,7 @@ odd `N` the limit is the negative rate of `[1/2, 1]`.
   introduction*, Cambridge University Press, 2017, Chapter 2: Proposition 2.5 for the zero-field
   limits of the pressure and of the law of the magnetisation, Theorem 2.8 for the pressure in a
   field, and Exercise 2.5 for the rate function in a field. Their Hamiltonian is ours with the
-  dimension parameter `d = 1 / 2`.
+  dimension parameter $`d = 1 / 2`.
 -/
 
 noncomputable section
@@ -65,14 +70,16 @@ open Filter Finset Real Set Topology
 
 namespace TauCeti.CurieWeiss
 
-/-- The level with `⌊(1 - m) / 2 · N⌋₊` spins `-1` is a level of `N` spins when `m ≥ -1`. -/
+/-- The level with $`\lfloor(1 - m) / 2 \cdot N\rfloor_+` spins $`-1` is a level of {lean}`N` spins
+when $`m \ge -1`. -/
 private theorem floor_le_of_neg_one_le {m : ℝ} (hm : -1 ≤ m) (N : ℕ) :
     ⌊(1 - m) / 2 * N⌋₊ ≤ N :=
   Nat.floor_le_of_le <| by
     have := mul_nonneg (neg_le_iff_add_nonneg'.1 hm) (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
     linarith
 
-/-- The levels `m_k = (N - 2 k) / N` with `k = ⌊(1 - m) / 2 · N⌋₊` tend to `m` for `m ≤ 1`. -/
+/-- The levels $`m_k = (N - 2 k) / N` with $`k = \lfloor(1 - m) / 2 \cdot N\rfloor_+` tend to
+{lean}`m` for $`m \le 1`. -/
 private theorem tendsto_level {m : ℝ} (hm : m ≤ 1) :
     Tendsto (fun N : ℕ ↦ ((N : ℝ) - 2 * ⌊(1 - m) / 2 * N⌋₊) / N) atTop (𝓝 m) := by
   have h := (((tendsto_nat_floor_mul_div_atTop (by linarith : 0 ≤ (1 - m) / 2)).comp
@@ -84,8 +91,9 @@ private theorem tendsto_level {m : ℝ} (hm : m ≤ 1) :
   simp only [Function.comp_apply]
   field_simp
 
-/-- A level `m_k ∈ J` of `N ≥ 1` spins makes the weight of the configurations with magnetisation
-in `J` positive, and bounds its normalised logarithm below by `h m_k - f_β(m_k) - log (N + 1) / N`.
+/-- A level $`m_k \in J` of $`N \ge 1` spins makes the weight of the configurations with
+magnetisation in {lean}`J` positive, and bounds its normalised logarithm below by
+$`h m_k - f_{\beta}(m_k) - \log (N + 1) / N`.
 -/
 private theorem le_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set ℝ} [DecidablePred (· ∈ J)]
     {N k : ℕ} (hN : 0 < N) (hk : k ≤ N) (hkJ : ((N : ℝ) - 2 * k) / N ∈ J) :
@@ -102,9 +110,9 @@ private theorem le_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set ℝ} [Decida
   rw [le_div_iff₀ hN', sub_mul, div_mul_cancel₀ _ hN'.ne']
   linarith
 
-/-- For `m` in the interior of `J ⊆ [-1, 1]`, eventually the level `m_k` with
-`k = ⌊(1 - m) / 2 · N⌋₊` lies in `J`, so the bound of `le_log_sum_exp_neg_energy_div` holds
-there. -/
+/-- For {lean}`m` in the interior of $`J \subseteq [-1, 1]`, eventually the level $`m_k` with
+$`k = \lfloor(1 - m) / 2 \cdot N\rfloor_+` lies in {lean}`J`, so the bound of
+{name}`le_log_sum_exp_neg_energy_div` holds there. -/
 private theorem eventually_le_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set ℝ}
     [DecidablePred (· ∈ J)] (hJ : J ⊆ Icc (-1) 1) {m : ℝ} (hm : m ∈ interior J) :
     ∀ᶠ N : ℕ in atTop,
@@ -117,10 +125,11 @@ private theorem eventually_le_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set �
     (tendsto_level hmI.2).eventually_mem (mem_interior_iff_mem_nhds.1 hm)] with N hN hNJ
   exact le_log_sum_exp_neg_energy_div β h hN (floor_le_of_neg_one_le hmI.1 N) hNJ
 
-/-- **The weight of a set of magnetisations on the exponential scale**: for `J ⊆ [-1, 1]`
+/-- *The weight of a set of magnetisations on the exponential scale*: for $`J \subseteq [-1, 1]`
 contained in the closure of its interior, the total Boltzmann weight of the configurations with
-magnetisation in `J` satisfies
-`(1 / N) log ∑_{m(x) ∈ J} exp (-energy N β h x) → sup_J (h m - f_β(m))`. -/
+magnetisation in {lean}`J` satisfies
+$`\frac{1}{N} \log \sum_{m(x) \in J} \exp(-\operatorname{energy}(N, \beta, h, x)) \to \sup_J (h m - f_\beta(m))`.
+-/
 theorem tendsto_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set ℝ} [DecidablePred (· ∈ J)]
     (hJ : J ⊆ Icc (-1) 1) (hJi : J ⊆ closure (interior J)) :
     Tendsto (fun N : ℕ ↦
@@ -160,7 +169,7 @@ theorem tendsto_log_sum_exp_neg_energy_div (β h : ℝ) {J : Set ℝ} [Decidable
     linarith
 
 /-- The finite-volume pressure is at most the variational pressure plus the entropy of
-choosing one of the `N + 1` magnetisation levels, divided by `N`. -/
+choosing one of the $`N + 1` magnetisation levels, divided by {lean}`N`. -/
 theorem log_partitionFunction_div_le {N : ℕ} (hN : 0 < N) (β h : ℝ) :
     log (partitionFunction N β h) / N ≤ pressure β h + log (N + 1) / N := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
@@ -171,7 +180,7 @@ theorem log_partitionFunction_div_le {N : ℕ} (hN : 0 < N) (β h : ℝ) :
     _ = (pressure β h + log (N + 1) / N) * N := by field_simp; ring
 
 /-- Every magnetisation level gives a lower bound for the finite-volume pressure, with
-error `log (N + 1) / N`. -/
+error {lean}`log (N + 1) / N`. -/
 theorem sub_log_div_le_log_partitionFunction_div {N k : ℕ} (hN : 0 < N) (hk : k ≤ N)
     (β h : ℝ) :
     h * (((N : ℝ) - 2 * k) / N) - freeEnergy β (((N : ℝ) - 2 * k) / N) -
@@ -184,8 +193,9 @@ theorem sub_log_div_le_log_partitionFunction_div {N k : ℕ} (hN : 0 < N) (hk : 
         freeEnergy β (((N : ℝ) - 2 * k) / N)) - log (N + 1) := by field_simp
     _ ≤ log (partitionFunction N β h) := hlog
 
-/-- **The thermodynamic limit of the pressure**: for all real `β` and `h`,
-`(1 / N) log Z_N(β, h) → ψ(β, h)`, the variational pressure `TauCeti.CurieWeiss.pressure β h`. -/
+/-- *The thermodynamic limit of the pressure*: for all real {lean}`β` and {lean}`h`,
+$`(1 / N) \log Z_N(\beta, h) \to \psi(\beta, h)`, the variational pressure
+{lean}`TauCeti.CurieWeiss.pressure β h`. -/
 theorem tendsto_log_partitionFunction_div (β h : ℝ) :
     Tendsto (fun N : ℕ ↦ log (partitionFunction N β h) / N) atTop (𝓝 (pressure β h)) := by
   classical
@@ -196,9 +206,9 @@ theorem tendsto_log_partitionFunction_div (β h : ℝ) :
   rw [partitionFunction_def,
     filter_true_of_mem fun x _ ↦ Set.mem_Icc.2 (abs_le.1 (abs_magnetization_le_one x))]
 
-/-- **Large deviations of the magnetisation**: for `J ⊆ [-1, 1]` contained in the closure of its
-interior, `(1 / N) log P(m_N ∈ J) → -inf_J I_{β,h}`, where `I_{β,h}` is the rate function
-`TauCeti.CurieWeiss.rateFunction β h`. -/
+/-- *Large deviations of the magnetisation*: for $`J \subseteq [-1, 1]` contained in the closure of
+its interior, $`(1 / N) \log P(m_N \in J) \to -\inf_J I_{\beta,h}`, where $`I_{\beta,h}` is the rate
+function {lean}`TauCeti.CurieWeiss.rateFunction β h`. -/
 theorem tendsto_log_measureReal_magnetization_mem_div (β h : ℝ) {J : Set ℝ}
     (hJ : J ⊆ Icc (-1) 1) (hJi : J ⊆ closure (interior J)) :
     Tendsto (fun N : ℕ ↦ log ((curieWeiss N β h).real {x | magnetization x ∈ J}) / N) atTop
@@ -215,8 +225,9 @@ theorem tendsto_log_measureReal_magnetization_mem_div (β h : ℝ) {J : Set ℝ}
   rw [measureReal_magnetization_mem, ← sum_exp_neg_energy_magnetization_mem (N := N) β h J,
     log_div hN.1.ne' (partitionFunction_pos N β h).ne', sub_div]
 
-/-- **Large deviations of the magnetisation on intervals**: for an interval `J ⊆ [-1, 1]` with
-nonempty interior (closed, open or half-open), `(1 / N) log P(m_N ∈ J) → -inf_J I_{β,h}`. -/
+/-- *Large deviations of the magnetisation on intervals*: for an interval $`J \subseteq [-1, 1]`
+with nonempty interior (closed, open or half-open),
+$`(1 / N) \log P(m_N \in J) \to -\inf_J I_{\beta,h}`. -/
 theorem tendsto_log_measureReal_magnetization_mem_div_of_ordConnected (β h : ℝ) {J : Set ℝ}
     (hJ : J ⊆ Icc (-1) 1) (hJc : J.OrdConnected) (hint : (interior J).Nonempty) :
     Tendsto (fun N : ℕ ↦ log ((curieWeiss N β h).real {x | magnetization x ∈ J}) / N) atTop
@@ -225,9 +236,9 @@ theorem tendsto_log_measureReal_magnetization_mem_div_of_ordConnected (β h : �
   rw [(hJc.convex (𝕜 := ℝ)).closure_interior_eq_closure_of_nonempty_interior hint]
   exact subset_closure
 
-/-- **Exponential upper bound for the law of the magnetisation**: if the rate function
-`I_{β,h}` is at least `s` on `J ∩ [-1, 1]` and `r < s`, then for all large `N` the magnetisation
-lies in `J` with probability at most `exp (-r N)`. The set `J` is arbitrary. -/
+/-- *Exponential upper bound for the law of the magnetisation*: if the rate function $`I_{\beta,h}`
+is at least {lean}`s` on $`J \cap [-1, 1]` and $`r < s`, then for all large $`N` the magnetisation
+lies in {lean}`J` with probability at most $`\exp(-r(N))`. The set {lean}`J` is arbitrary. -/
 theorem eventually_measureReal_magnetization_mem_le_exp {β h r s : ℝ} {J : Set ℝ} (hrs : r < s)
     (hJ : ∀ m ∈ J ∩ Icc (-1) 1, s ≤ rateFunction β h m) :
     ∀ᶠ N : ℕ in atTop, (curieWeiss N β h).real {x | magnetization x ∈ J} ≤ exp (-(r * N)) := by

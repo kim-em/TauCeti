@@ -11,41 +11,47 @@ public import TauCeti.Probability.BallsIntoBins.Basic
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Algebra.Order.BigOperators.Majorization.AddSingle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greedy allocation is stochastically optimal
 
-Balls arrive one at a time into `n` bins. Ball `t` is offered `d` bins, the tuple `c t`, and an
-allocation rule `A : AllocationRule n d` places it into one of the offered bins, depending on the
-offers to the earlier balls, the current loads and the current offer. The loads after the first
-`t` balls are `allocLoads A t c`. A rule is greedy (`IsGreedy`) if it always places the ball into
-an offered bin of least current load, with ties broken in any way.
+Balls arrive one at a time into $`n` bins. Ball $`t` is offered $`d` bins, the tuple $`c(t)`, and an
+allocation rule $`A` of type {forward_lean (ns := TauCeti.Probability)}`AllocationRule n d` places
+it into one of the offered bins, depending on the offers to the earlier balls, the current loads and
+the current offer. The loads after the first $`t` balls are
+{forward_lean (ns := TauCeti.Probability)}`allocLoads A t c`. A rule is greedy
+({forward (full := TauCeti.Probability.IsGreedy)}`IsGreedy`) if it always places the ball into an
+offered bin of least current load, with ties broken in any way.
 
 ## Main definitions
 
-* `TauCeti.Probability.AllocationRule n d`, `TauCeti.Probability.allocLoads`,
-  `TauCeti.Probability.IsGreedy`.
+* {forward_lean}`TauCeti.Probability.AllocationRule n d`, {forward}`TauCeti.Probability.allocLoads`,
+  {forward}`TauCeti.Probability.IsGreedy`.
 
 ## Main results
 
-* `TauCeti.WeaklyMajorizes.maxLoad_le`: weak majorization of load vectors bounds the largest load
-  (`TauCeti.Probability.maxLoad`).
-* `TauCeti.Probability.exists_equiv_weaklyMajorizes_allocLoads`: for a greedy rule `G` and any
-  rule `A`, there is a bijection `f` of the offer sequences such that the loads of `G` on `c` are
-  weakly majorized by the loads of `A` on `f c`.
-* `TauCeti.Probability.greedy_maxLoad_tail_le`: under the uniform law on offer sequences, the
-  probability that the largest load exceeds `k` is no larger under a greedy rule than under any
+* {forward}`TauCeti.WeaklyMajorizes.maxLoad_le`: weak majorization of load vectors bounds the
+  largest load ({name}`TauCeti.Probability.maxLoad`).
+* {forward}`TauCeti.Probability.exists_equiv_weaklyMajorizes_allocLoads`: for a greedy rule $`G` and
+  any rule $`A`, there is a bijection $`f` of the offer sequences such that the loads of $`G` on
+  $`c` are weakly majorized by the loads of $`A` on $`f(c)`.
+* {forward}`TauCeti.Probability.greedy_maxLoad_tail_le`: under the uniform law on offer sequences,
+  the probability that the largest load exceeds $`k` is no larger under a greedy rule than under any
   other rule.
 
-The bijection is built ball by ball: given the earlier offers, the offer `ch` to the next ball is
-sent to `π ∘ σ⁻¹ ∘ ch`, where `σ` and `π` sort the current loads of the two rules in
-nonincreasing order. In these rank coordinates the greedy rule fills the offered rank `ρ` of least
-load, and the other rule an offered rank `ρ' ≤ ρ`, so weak majorization is preserved by
-`TauCeti.weaklyMajorizes_add_single` and `TauCeti.majorizes_add_single_of_le`.
+The bijection is built ball by ball: given the earlier offers, the offer $`ch` to the next ball is
+sent to $`\pi \circ \sigma^{-1} \circ ch`, where $`\sigma` and $`\pi` sort the current loads of the
+two rules in nonincreasing order. In these rank coordinates the greedy rule fills the offered rank
+$`\rho` of least load, and the other rule an offered rank $`\rho' \le \rho`, so weak majorization is
+preserved by {name}`TauCeti.weaklyMajorizes_add_single` and
+{name}`TauCeti.majorizes_add_single_of_le`.
 
 ## References
 
-* Y. Azar, A. Z. Broder, A. R. Karlin, E. Upfal, *Balanced allocations*, SIAM J. Comput. 29
+* Y. Azar, A. Z. Broder, A. R. Karlin, E. Upfal, _Balanced allocations_, SIAM J. Comput. 29
   (1999), 180-200, Theorem 3.5 (p. 188) and Corollary 3.6 (p. 189).
 -/
 
@@ -65,14 +71,14 @@ theorem _root_.TauCeti.WeaklyMajorizes.maxLoad_le {L L' : Fin n → ℕ} (h : We
   simpa only [maxLoad_def] using h.sup_le_sup
 
 variable (n d) in
-/-- An allocation rule for `n` bins and `d` offers per ball: given the number `t` of balls placed
-so far, the offers `h` to them, the current loads `L` and the offer `ch` to the next ball, it
-chooses one of the `d` offered bins, `ch (A t h L ch)`. -/
+/-- An allocation rule for {lean}`n` bins and {lean}`d` offers per ball: given the number $`t` of
+balls placed so far, the offers $`h` to them, the current loads $`L` and the offer $`ch` to the next
+ball, it chooses one of the {lean}`d` offered bins, $`ch(A(t, h, L, ch))`. -/
 abbrev AllocationRule : Type :=
   (t : ℕ) → (Fin t → Fin d → Fin n) → (Fin n → ℕ) → (Fin d → Fin n) → Fin d
 
-/-- The load vector after the first `t` balls, each placed by the rule `A` into one of its offered
-bins. -/
+/-- The load vector after the first {lean}`t` balls, each placed by the rule {lean}`A` into one of
+its offered bins. -/
 def allocLoads (A : AllocationRule n d) : (t : ℕ) → (Fin t → Fin d → Fin n) → Fin n → ℕ
   | 0, _ => 0
   | t + 1, c =>
@@ -80,12 +86,12 @@ def allocLoads (A : AllocationRule n d) : (t : ℕ) → (Fin t → Fin d → Fin
       Pi.single (c (Fin.last t) (A t (Fin.init c) (allocLoads A t (Fin.init c)) (c (Fin.last t))))
         1
 
-/-- Before the first ball all loads are `0`. -/
+/-- Before the first ball all loads are $`0`. -/
 @[simp] theorem allocLoads_zero (A : AllocationRule n d) (c : Fin 0 → Fin d → Fin n) :
     allocLoads A 0 c = 0 := (rfl)
 
-/-- Ball `t` (the last of the first `t + 1` balls) adds one to the offered bin chosen by the rule,
-given the earlier offers and the current loads. -/
+/-- Ball {lean}`t` (the last of the first $`t + 1` balls) adds one to the offered bin chosen by the
+rule, given the earlier offers and the current loads. -/
 theorem allocLoads_succ (A : AllocationRule n d) (t : ℕ) (c : Fin (t + 1) → Fin d → Fin n) :
     allocLoads A (t + 1) c = allocLoads A t (Fin.init c) +
       Pi.single (c (Fin.last t) (A t (Fin.init c) (allocLoads A t (Fin.init c)) (c (Fin.last t))))
@@ -97,15 +103,16 @@ def IsGreedy (A : AllocationRule n d) : Prop :=
   ∀ (t : ℕ) (h : Fin t → Fin d → Fin n) (L : Fin n → ℕ) (ch : Fin d → Fin n) (k : Fin d),
     L (ch (A t h L ch)) ≤ L (ch k)
 
-/-- Unfolding `IsGreedy`. -/
+/-- Unfolding {name}`IsGreedy`. -/
 theorem isGreedy_iff {A : AllocationRule n d} : IsGreedy A ↔
     ∀ (t : ℕ) (h : Fin t → Fin d → Fin n) (L : Fin n → ℕ) (ch : Fin d → Fin n) (k : Fin d),
       L (ch (A t h L ch)) ≤ L (ch k) := Iff.rfl
 
-/-- One greedy step preserves weak majorization in rank coordinates. Let `g ≺_w a`, let the
-greedy ball go to an offered bin `ch kG` of least `g`-load, and let the other ball go to the bin of
-the same rank for `a` as the offered bin `ch k'` has for `g`, ranks taken in the nonincreasing
-orders `Tuple.sortDesc`. Then the new loads satisfy `g + e_(ch kG) ≺_w a + e_(...)`. -/
+/-- One greedy step preserves weak majorization in rank coordinates. Let $`g \prec_w a`, let the
+greedy ball go to an offered bin {lean}`ch kG` of least {lean}`g`-load, and let the other ball go to
+the bin of the same rank for {lean}`a` as the offered bin {lean}`ch k'` has for {lean}`g`, ranks
+taken in the nonincreasing orders {name}`Tuple.sortDesc`. Then the new loads satisfy
+$`g + e_{ch(kG)} \prec_w a + e_{(\ldots)}`. -/
 private theorem weaklyMajorizes_add_single_greedy {g a : Fin n → ℕ} (h : WeaklyMajorizes g a)
     {ch : Fin d → Fin n} {kG : Fin d} (hkG : ∀ k, g (ch kG) ≤ g (ch k)) (k' : Fin d) :
     WeaklyMajorizes (g + Pi.single (ch kG) 1)
@@ -129,9 +136,9 @@ private theorem weaklyMajorizes_add_single_greedy {g a : Fin n → ℕ} (h : Wea
       zero_le_one).weaklyMajorizes
   exact h₁.trans (h₂.trans h₃)
 
-/-- **Coupling of a greedy rule with any rule.** For a greedy rule `G`, any rule `A` and any
-number `t` of balls, there is a bijection `f` of the offer sequences such that the loads of `G`
-on `c` are weakly majorized by the loads of `A` on `f c`, for every `c`. -/
+/-- *Coupling of a greedy rule with any rule.* For a greedy rule {lean}`G`, any rule {lean}`A` and
+any number {lean}`t` of balls, there is a bijection $`f` of the offer sequences such that the loads
+of {lean}`G` on $`c` are weakly majorized by the loads of {lean}`A` on $`f(c)`, for every $`c`. -/
 theorem exists_equiv_weaklyMajorizes_allocLoads {G : AllocationRule n d} (hG : IsGreedy G)
     (A : AllocationRule n d) (t : ℕ) :
     ∃ f : (Fin t → Fin d → Fin n) ≃ (Fin t → Fin d → Fin n),
@@ -155,10 +162,10 @@ theorem exists_equiv_weaklyMajorizes_allocLoads {G : AllocationRule n d} (hG : I
       (hG t (Fin.init c) (allocLoads G t (Fin.init c)) (c (Fin.last t)))
       (A t (f (Fin.init c)) (allocLoads A t (f (Fin.init c))) (ρ (Fin.init c) ∘ c (Fin.last t)))
 
-/-- **Greedy allocation is stochastically optimal** (Azar–Broder–Karlin–Upfal). For every greedy
-rule `G`, every rule `A`, every number `m` of balls and every `k`, under the uniform law on the
-offer sequences, the probability that the largest load exceeds `k` is no larger under `G` than
-under `A`. -/
+/-- *Greedy allocation is stochastically optimal* (Azar–Broder–Karlin–Upfal). For every greedy rule
+{lean}`G`, every rule {lean}`A`, every number {lean}`m` of balls and every {lean}`k`, under the
+uniform law on the offer sequences, the probability that the largest load exceeds {lean}`k` is no
+larger under {lean}`G` than under {lean}`A`. -/
 theorem greedy_maxLoad_tail_le {m : ℕ} {G : AllocationRule n d} (hG : IsGreedy G)
     (A : AllocationRule n d) (k : ℕ) :
     (uniformOn (Set.univ : Set (Fin m → Fin d → Fin n))).real

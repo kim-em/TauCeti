@@ -12,25 +12,29 @@ import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Integral.Entropy.Duality
 import TauCeti.Probability.Concentration.EntropyMethod.Herbst
 import TauCeti.Probability.Concentration.EntropyMethod.ModifiedLogSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential Efron–Stein inequality
 
-Resample each coordinate independently and sum the mean squared positive drops of `f`.
-An exponential moment of this random variance proxy controls the upper tail of `f`,
+Resample each coordinate independently and sum the mean squared positive drops of $`f`.
+An exponential moment of this random variance proxy controls the upper tail of $`f`,
 even when no deterministic bound on the drops is available.
 
-* `TauCeti.entropy_exp_le_of_resampling` bounds entropy by a weighted mean of any
+* {forward}`TauCeti.entropy_exp_le_of_resampling` bounds entropy by a weighted mean of any
   upper bound on the proxy.
-* `TauCeti.log_mgf_le_of_efronStein_of_le` allows such an upper bound in the exponential moment.
-* `TauCeti.log_mgf_le_of_efronStein` uses the resampling proxy itself.
+* {forward}`TauCeti.log_mgf_le_of_efronStein_of_le` allows such an upper bound in the exponential
+  moment.
+* {forward}`TauCeti.log_mgf_le_of_efronStein` uses the resampling proxy itself.
 
-We use the same test function `(t / θ) V` in entropy duality at every rate `0 < s < t`.
+We use the same test function $`(t / \theta) V` in entropy duality at every rate $`0 < s < t`.
 This gives a uniform quadratic entropy bound to which Herbst's argument applies directly.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 6.16, pp. 186–187.
 -/
 
@@ -45,8 +49,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, 
   {P : ∀ i, Measure (α i)} [∀ i, IsProbabilityMeasure (P i)]
   {f V : (∀ i, α i) → ℝ}
 
-/-- If nonnegative `V` dominates the sum of the mean squared positive drops under resampling,
-then `Ent(exp (s f)) ≤ s² E[V exp (s f)]` for nonnegative `s`. -/
+/-- If nonnegative {lean}`V` dominates the sum of the mean squared positive drops under resampling,
+then $`\operatorname{Ent}(\exp(s f)) \le s^2 E[V \exp(s f)]` for nonnegative {lean}`s`. -/
 theorem entropy_exp_le_of_resampling (hf : Measurable f) {s : ℝ} (hs : 0 ≤ s)
     (hfe : Integrable (fun x ↦ f x * exp (s * f x)) (Measure.pi P))
     (hV : 0 ≤ᵐ[Measure.pi P] V)
@@ -122,10 +126,10 @@ private theorem entropy_exp_le_of_resampling_of_bddAbove (hf : Measurable f)
     linarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hs.le hst 2) hn]
   exact hent.trans ((mul_le_mul_of_nonneg_left hkey (sq_nonneg s)).trans_eq (by ring))
 
-/-- **Exponential Efron–Stein inequality with a majorant.** If the random sum of mean squared
-positive drops is bounded above by nonnegative `V` and `E exp (a V)` is finite for `a > t²`
-with `t > 0`, then the exponential moment at `t` exists and the centered log moment is at most
-`t² / (a - t²) log E exp (a V)`. This allows the use of a simpler proxy for a supremum. -/
+/-- *Exponential Efron–Stein inequality with a majorant.* If the random sum of mean squared positive
+drops is bounded above by nonnegative {lean}`V` and $`E \exp(a V)` is finite for $`a > t^2` with
+$`t > 0`, then the exponential moment at {lean}`t` exists and the centered log moment is at most
+$`\frac{t^2}{a - t^2} \log E \exp(a V)`. This allows the use of a simpler proxy for a supremum. -/
 theorem log_mgf_le_of_efronStein_of_le (hf : Measurable f) (hi : Integrable f (Measure.pi P))
     {a t : ℝ} (ht : 0 < t) (ha : t ^ 2 < a) (hV : 0 ≤ᵐ[Measure.pi P] V)
     (hle : ∀ᵐ x ∂(Measure.pi P), ∑ i, ∫⁻ y,
@@ -171,10 +175,10 @@ theorem log_mgf_le_of_efronStein_of_le (hf : Measurable f) (hi : Integrable f (M
   unfold B at hlog
   linarith
 
-/-- **Exponential Efron–Stein inequality.** Let `V⁺` be the sum of the mean squared
-positive drops when one coordinate is resampled, finite almost everywhere. If `t, θ > 0`,
-`t θ < 1` and `E exp ((t / θ) V⁺)` is finite, then `exp (t f)` is integrable and
-`log E exp (t (f - E f)) ≤ t θ / (1 - t θ) log E exp ((t / θ) V⁺)`. -/
+/-- *Exponential Efron–Stein inequality.* Let $`V^+` be the sum of the mean squared
+positive drops when one coordinate is resampled, finite almost everywhere. If $`t, \theta > 0`,
+$`t \theta < 1` and $`E \exp ((t / \theta) V^+)` is finite, then $`\exp(t(f))` is integrable and
+$`\log E \exp(t (f - E f)) \le \frac{t \theta}{1 - t \theta} \log E \exp((t / \theta) V^+)`. -/
 theorem log_mgf_le_of_efronStein (hf : Measurable f) (hi : Integrable f (Measure.pi P))
     {t θ : ℝ} (ht : 0 < t) (hθ : 0 < θ) (htθ : t * θ < 1)
     (hV : ∀ᵐ x ∂(Measure.pi P), ∑ i, ∫⁻ y,

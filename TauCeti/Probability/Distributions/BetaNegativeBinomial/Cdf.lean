@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.BetaNegativeBinomial.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of beta-negative-binomial laws
 
@@ -16,11 +18,11 @@ vanishes below zero and uses the natural floor at nonnegative cutoffs. At positi
 negative-binomial shape every finite cutoff leaves positive mass above it.
 
 These formulas supply explicit cumulative crossings for quantiles. They use the existing
-natural-cast cdf bridge in `TauCeti.Probability.Cdf`.
+natural-cast cdf bridge in {module}`TauCeti.Probability.Cdf`.
 
 ## Reference
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

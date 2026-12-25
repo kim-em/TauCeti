@@ -25,44 +25,48 @@ import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.Probability.ConditionalProbability
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic energy on the real line
 
-For a real external potential `V`, the weighted logarithmic kernel is
-`(V x + V y) / 2 - log |x - y|`, with value `∞` at a collision.
-The logarithmic energy of a probability measure integrates this kernel against its square.
-A real lower bound allows the integral to be expressed as a nonnegative lower integral after a
-shift. This also handles measures of infinite energy, including every measure with an atom.
-When the kernel is not bounded below the shift is zero, so `logarithmicEnergy` integrates only
-the positive part of the kernel. The facts proved for every potential, such as the energy never
-being `-∞`, concern this clipped quantity; they describe the signed energy only for a kernel
-bounded below by a real constant, for instance under a real floor on the confinement term.
-A kernel bounded below together with an integrable `exp (-(β / 2) V)` forces `β > 0`.
-For the quadratic potential `x ^ 2 / 2` of the Gaussian beta gas the confinement term tends to
-infinity, the kernel is bounded below, and `exp (-(β / 2) V)` is integrable for every `β > 0`.
+For a real external potential $`V`, the weighted logarithmic kernel is
+$`(V(x) + V(y)) / 2 - \log |x - y|`, with value $`\infty` at a collision. The logarithmic energy of
+a probability measure integrates this kernel against its square. A real lower bound allows the
+integral to be expressed as a nonnegative lower integral after a shift. This also handles measures
+of infinite energy, including every measure with an atom. When the kernel is not bounded below the
+shift is zero, so {forward (full := TauCeti.Probability.logarithmicEnergy)}`logarithmicEnergy`
+integrates only the positive part of the kernel. The facts proved for every potential, such as the
+energy never being $`-\infty`, concern this clipped quantity; they describe the signed energy only
+for a kernel bounded below by a real constant, for instance under a real floor on the confinement
+term. A kernel bounded below together with an integrable $`\exp (-(\beta / 2) V)` forces
+$`\beta > 0`. For the quadratic potential $`x^2 / 2` of the Gaussian beta gas the confinement term
+tends to infinity, the kernel is bounded below, and $`\exp (-(\beta / 2) V)` is integrable for every
+$`\beta > 0`.
 
 The confinement estimate comes from bounding the distance between two points by
-`(1 + |x|) (1 + |y|)`. When `V x / 2 - log (1 + |x|)` tends to infinity outside compact sets,
-the energy controls tightness and, for lower semicontinuous `V`, attains a finite minimum. When
-moreover `V x ≥ c log |x|` near infinity for some `c > 2`, every measure of finite energy integrates
-`V`. A measurable potential satisfies `|V| ≤ n` on a subset `A` of the unit interval of positive
-Lebesgue measure. Off the diagonal of `A × A` the kernel lies between `-n` and `n - log |x - y|`, so
-the normalized Lebesgue measure on `A` is a competitor of finite signed energy. Upper truncations of
-the kernel give lower semicontinuous approximations for lower semicontinuous potentials and
-continuous approximations for continuous potentials. On an empirical measure their diagonal
-contribution is explicit, which gives a lower limit bound for the off-diagonal energies of finite
-particle configurations. The off-diagonal energy of `N` particles also dominates
-`2 (N - 1) / N²` times their confinement sum.
+$`(1 + |x|) (1 + |y|)`. When $`V(x) / 2 - \log (1 + |x|)` tends to infinity outside compact sets,
+the energy controls tightness and, for lower semicontinuous $`V`, attains a finite minimum. When
+moreover $`V x \ge c \log |x|` near infinity for some $`c > 2`, every measure of finite energy
+integrates $`V`. A measurable potential satisfies $`|V| \le n` on a subset $`A` of the unit interval
+of positive Lebesgue measure. Off the diagonal of $`A \times A` the kernel lies between $`-n` and
+$`n - \log |x - y|`, so the normalized Lebesgue measure on $`A` is a competitor of finite signed
+energy. Upper truncations of the kernel give lower semicontinuous approximations for lower
+semicontinuous potentials and continuous approximations for continuous potentials. On an empirical
+measure their diagonal contribution is explicit, which gives a lower limit bound for the
+off-diagonal energies of finite particle configurations. The off-diagonal energy of $`N` particles
+also dominates $`2 (N - 1) / N^2` times their confinement sum.
 
 Every probability measure is a weak limit of measures carried by bounded intervals with converging
-energies (`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`): its conditionings on
-`[-k, k]`. The shifted energy integral of such a conditioning is `μ([-k, k])⁻²` times that of `μ`
-over `[-k, k]²`, which increases to the full integral.
+energies ({forward}`TauCeti.Probability.exists_ae_mem_Icc_tendsto_logarithmicEnergy`): its
+conditionings on $`[-k, k]`. The shifted energy integral of such a conditioning is
+$`\mu([-k, k])^{-2}` times that of $`\mu` over $`[-k, k]^2`, which increases to the full integral.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_,
   §2.6.1 and Lemma 2.6.2.
 -/
 
@@ -191,7 +195,8 @@ theorem coe_logarithmicConfinement_add_le_kernel (V : ℝ → ℝ) (z : ℝ × �
   simp only [logarithmicConfinement]
   linarith
 
-/-- A common lower bound `b` for the confinement term gives a kernel lower bound of `2 * b`. -/
+/-- A common lower bound {lean}`b` for the confinement term gives a kernel lower bound of
+$`2 \cdot b`. -/
 theorem coe_two_mul_le_logarithmicEnergyKernel {V : ℝ → ℝ} {b : ℝ}
     (hb : ∀ x, b ≤ logarithmicConfinement V x) (z : ℝ × ℝ) :
     ((2 * b : ℝ) : EReal) ≤ logarithmicEnergyKernel V z := by
@@ -199,8 +204,8 @@ theorem coe_two_mul_le_logarithmicEnergyKernel {V : ℝ → ℝ} {b : ℝ}
   rw [EReal.coe_le_coe_iff, two_mul]
   exact add_le_add (hb z.1) (hb z.2)
 
-/-- A kernel bounded below by `a` gives `max (V x) (V (x + 1)) ≥ a` for every `x`, so
-`exp (-(β / 2) V)` can only be integrable for `β ≥ 0`. -/
+/-- A kernel bounded below by {lean}`a` gives $`\max(V(x), V(x + 1)) \ge a` for every $`x`, so
+$`\exp (-(\beta / 2) V)` can only be integrable for $`\beta \ge 0`. -/
 theorem nonneg_of_integrable_of_le_logarithmicEnergyKernel {V : ℝ → ℝ} {β a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ Real.exp (-(β / 2) * V y)) : 0 ≤ β := by
@@ -220,8 +225,8 @@ theorem nonneg_of_integrable_of_le_logarithmicEnergyKernel {V : ℝ → ℝ} {β
   exact ((hint.add (hint.comp_add_right 1)).measure_norm_ge_lt_top (Real.exp_pos _)).ne
     (measure_mono_top (fun x _ ↦ hsum x) Real.volume_univ)
 
-/-- A kernel bounded below and an integrable `exp (-(β / 2) V)` force `β > 0`: the kernel bound
-gives `β ≥ 0`, and at `β = 0` the constant `1` is not Lebesgue integrable. -/
+/-- A kernel bounded below and an integrable $`\exp (-(\beta / 2) V)` force $`\beta > 0`: the kernel
+bound gives $`\beta \ge 0`, and at $`\beta = 0` the constant $`1` is not Lebesgue integrable. -/
 theorem pos_of_integrable_of_le_logarithmicEnergyKernel {V : ℝ → ℝ} {β a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hint : Integrable fun y ↦ Real.exp (-(β / 2) * V y)) : 0 < β := by
@@ -230,9 +235,9 @@ theorem pos_of_integrable_of_le_logarithmicEnergyKernel {V : ℝ → ℝ} {β a 
   exact (integrable_const_iff_isFiniteMeasure one_ne_zero).mp hint |>.measure_univ_lt_top.ne
     Real.volume_univ
 
-/-- A confinement term tending to infinity forces `V → ∞`, so an integrable `exp (-(β / 2) V)`
-forces `β > 0`: for `β ≤ 0` the integrand is at least `1` off a compact set, whose complement has
-infinite Lebesgue measure. -/
+/-- A confinement term tending to infinity forces $`V \to \infty`, so an integrable
+$`\exp (-(\beta / 2) V)` forces $`\beta > 0`: for $`\beta \le 0` the integrand is at least $`1` off
+a compact set, whose complement has infinite Lebesgue measure. -/
 theorem pos_of_integrable_of_tendsto_logarithmicConfinement {V : ℝ → ℝ} {β : ℝ}
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop)
     (hint : Integrable fun y ↦ Real.exp (-(β / 2) * V y)) : 0 < β := by
@@ -250,7 +255,7 @@ theorem pos_of_integrable_of_tendsto_logarithmicConfinement {V : ℝ → ℝ} {�
     (measure_mono_top hsub (h.resolve_left hK.measure_lt_top.ne))
 
 /-- An eventual lower bound strictly above two on the ratio of the external potential to
-`log |x|` gives confinement. -/
+$`\log |x|` gives confinement. -/
 theorem tendsto_logarithmicConfinement_of_eventually_le_div_log {V : ℝ → ℝ} {c : ℝ}
     (hc : 2 < c) (hV : ∀ᶠ x in cocompact ℝ, c ≤ V x / Real.log |x|) :
     Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop := by
@@ -301,32 +306,32 @@ theorem exists_le_logarithmicEnergyKernel {V : ℝ → ℝ} (hV : LowerSemiconti
   obtain ⟨b, hb⟩ := bddBelow_range_logarithmicConfinement hV hconf
   exact ⟨_, coe_two_mul_le_logarithmicEnergyKernel fun x ↦ hb (mem_range_self x)⟩
 
-/-- The quadratic potential `x ^ 2 / 2` of the Gaussian beta gas is lower semicontinuous. -/
+/-- The quadratic potential $`x^2 / 2` of the Gaussian beta gas is lower semicontinuous. -/
 theorem lowerSemicontinuous_sq_div_two : LowerSemicontinuous fun x : ℝ ↦ x ^ 2 / 2 :=
   ((continuous_pow 2).div_const 2).lowerSemicontinuous
 
-/-- The confinement term of the quadratic potential `x ^ 2 / 2` is bounded below. -/
+/-- The confinement term of the quadratic potential $`x^2 / 2` is bounded below. -/
 theorem exists_le_logarithmicConfinement_sq_div_two :
     ∃ b : ℝ, ∀ x, b ≤ logarithmicConfinement (fun x : ℝ ↦ x ^ 2 / 2) x := by
   obtain ⟨b, hb⟩ := bddBelow_range_logarithmicConfinement lowerSemicontinuous_sq_div_two
     tendsto_logarithmicConfinement_sq_div_two
   exact ⟨b, fun x ↦ hb (mem_range_self x)⟩
 
-/-- The energy kernel of the quadratic potential `x ^ 2 / 2` is bounded below. -/
+/-- The energy kernel of the quadratic potential $`x^2 / 2` is bounded below. -/
 theorem exists_le_logarithmicEnergyKernel_sq_div_two :
     ∃ a : ℝ, ∀ z, (a : EReal) ≤ logarithmicEnergyKernel (fun x : ℝ ↦ x ^ 2 / 2) z :=
   exists_le_logarithmicEnergyKernel lowerSemicontinuous_sq_div_two
     tendsto_logarithmicConfinement_sq_div_two
 
-/-- For `0 < β`, the weight `exp (-(β / 2) (y ^ 2 / 2))` of the quadratic potential `x ^ 2 / 2`
-of the Gaussian beta gas is integrable. -/
+/-- For $`0 < \beta`, the weight $`\exp (-(\beta / 2) (y^2 / 2))` of the quadratic potential
+$`x^2 / 2` of the Gaussian beta gas is integrable. -/
 theorem integrable_exp_neg_mul_sq_div_two {β : ℝ} (hβ : 0 < β) :
     Integrable fun y : ℝ ↦ Real.exp (-(β / 2) * (y ^ 2 / 2)) :=
   (integrable_exp_neg_mul_sq (b := β / 4) (by positivity)).congr
     (.of_forall fun y ↦ by ring_nf)
 
 /-- Weighted logarithmic energy. For a kernel bounded below by a real constant, the energy
-is its extended integral against the square of `μ`. The kernel is shifted by its infimum
+is its extended integral against the square of {lean}`μ`. The kernel is shifted by its infimum
 before taking the nonnegative lower integral. When the kernel is not bounded below, the shift is
 zero and the energy is the integral of the positive part of the kernel. -/
 def logarithmicEnergy (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) : EReal :=
@@ -334,9 +339,9 @@ def logarithmicEnergy (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) : EReal :=
   ((∫⁻ z, (logarithmicEnergyKernel V z - (b : EReal)).toENNReal ∂(μ.prod μ).toMeasure :
     ℝ≥0∞) : EReal) + (b : EReal)
 
-/-- Unfolding lemma for `logarithmicEnergy`: the kernel is shifted down by the real number
-`(sInf (range (logarithmicEnergyKernel V))).toReal`, the nonnegative part of the shifted kernel is
-integrated against `μ ⊗ μ`, and the shift is added back. -/
+/-- Unfolding lemma for {name}`logarithmicEnergy`: the kernel is shifted down by the real number
+{lean}`(sInf (range (logarithmicEnergyKernel V))).toReal`, the nonnegative part of the shifted
+kernel is integrated against $`\mu \otimes \mu`, and the shift is added back. -/
 theorem logarithmicEnergy_def (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) :
     logarithmicEnergy V μ =
       ((∫⁻ z, (logarithmicEnergyKernel V z -
@@ -408,8 +413,8 @@ theorem lintegral_logarithmicConfinement_le_logarithmicEnergy {V : ℝ → ℝ}
   rw [← EReal.coe_add, EReal.coe_le_coe_iff]
   linarith [hb z.2]
 
-/-- Under confinement, the probability measures whose confinement moment above a real floor `b`
-is at most a finite bound `B` form a weakly compact set. -/
+/-- Under confinement, the probability measures whose confinement moment above a real floor
+{lean}`b` is at most a finite bound {lean}`B` form a weakly compact set. -/
 theorem isCompact_setOf_lintegral_logarithmicConfinement_le {V : ℝ → ℝ}
     (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop) (b : ℝ) {B : ℝ≥0∞}
@@ -495,9 +500,9 @@ theorem logarithmicEnergy_eq_top_of_atom (V : ℝ → ℝ)
         · simp [indicator_of_notMem hz]
   rw [logarithmicEnergy_def, hint, EReal.coe_ennreal_top, EReal.top_add_coe]
 
-/-- Off the diagonal the energy kernel is the real function `(V x + V y) / 2 - log |x - y|`. When
-collisions are null, this function dominates the lower bound `a` almost everywhere, and the energy
-is the lower integral of their difference plus `a`. -/
+/-- Off the diagonal the energy kernel is the real function $`(V(x) + V(y)) / 2 - \log |x - y|`.
+When collisions are null, this function dominates the lower bound {lean}`a` almost everywhere, and
+the energy is the lower integral of their difference plus {lean}`a`. -/
 private theorem ae_nonneg_and_logarithmicEnergy_eq_lintegral_ofReal_add {V : ℝ → ℝ}
     (μ : ProbabilityMeasure ℝ) {a : ℝ} (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
     (hne : ∀ᵐ z ∂(μ.prod μ).toMeasure, z.1 ≠ z.2) :
@@ -569,8 +574,8 @@ theorem integrable_logarithmicConfinement_of_logarithmicEnergy_ne_top {V : ℝ �
     (integrable_const b)).congr (Eventually.of_forall fun x ↦ ?_)
   simp [ENNReal.toReal_ofReal (sub_nonneg.2 (hb x))]
 
-/-- Under the growth condition, `log (1 + |x|)` is bounded by an affine function of the
-confinement term, uniformly in `x`. -/
+/-- Under the growth condition, $`\log (1 + |x|)` is bounded by an affine function of the
+confinement term, uniformly in $`x`. -/
 private theorem exists_log_one_add_abs_le {V : ℝ → ℝ} {c b : ℝ} (hc : 2 < c)
     (hgrowth : ∀ᶠ x in cocompact ℝ, c ≤ V x / Real.log |x|)
     (hb : ∀ x, b ≤ logarithmicConfinement V x) :
@@ -613,10 +618,10 @@ private theorem exists_log_one_add_abs_le {V : ℝ → ℝ} {c b : ℝ} (hc : 2 
       ring_nf
     linarith
 
-/-- **Integrability of the potential from the growth condition.** Let `V` be measurable with
-`c ≤ V x / log |x|` near infinity for some `c > 2`, and let its confinement term be bounded
-below by `b`. Then `V` is integrable against every probability measure of finite weighted
-energy. -/
+/-- *Integrability of the potential from the growth condition.* Let {lean}`V` be measurable with
+$`c \le V x / \log |x|` near infinity for some $`c > 2`, and let its confinement term be bounded
+below by {lean}`b`. Then {lean}`V` is integrable against every probability measure of finite
+weighted energy. -/
 theorem integrable_of_logarithmicEnergy_ne_top {V : ℝ → ℝ} (hV : Measurable V) {c b : ℝ}
     (hc : 2 < c) (hgrowth : ∀ᶠ x in cocompact ℝ, c ≤ V x / Real.log |x|)
     (hb : ∀ x, b ≤ logarithmicConfinement V x) {μ : ProbabilityMeasure ℝ}
@@ -635,8 +640,8 @@ theorem integrable_of_logarithmicEnergy_ne_top {V : ℝ → ℝ} (hV : Measurabl
   simp only [Pi.add_apply, logarithmicConfinement_def]
   ring
 
-/-- When the confinement is bounded below, a finite measure against which `V` is integrable
-integrates the logarithmic moment `log (1 + |x|)`. -/
+/-- When the confinement is bounded below, a finite measure against which {lean}`V` is integrable
+integrates the logarithmic moment $`\log (1 + |x|)`. -/
 theorem integrable_log_one_add_abs_of_le_logarithmicConfinement {V : ℝ → ℝ} {b : ℝ}
     (hb : ∀ x, b ≤ logarithmicConfinement V x) {μ : Measure ℝ} [IsFiniteMeasure μ]
     (hV : Integrable V μ) : Integrable (fun x ↦ Real.log (1 + |x|)) μ := by
@@ -648,13 +653,14 @@ theorem integrable_log_one_add_abs_of_le_logarithmicConfinement {V : ℝ → ℝ
   rw [Real.norm_eq_abs, abs_of_nonneg h0, Pi.sub_apply]
   linarith
 
-/-- Under a measure of finite weighted energy, collisions `x = y` are null for `μ ⊗ μ`. -/
+/-- Under a measure of finite weighted energy, collisions $`x = y` are null for $`\mu \otimes \mu`.
+-/
 theorem ae_fst_ne_snd_of_logarithmicEnergy_ne_top {V : ℝ → ℝ} {μ : ProbabilityMeasure ℝ}
     (hμ : logarithmicEnergy V μ ≠ ⊤) : ∀ᵐ z ∂(μ.prod μ).toMeasure, z.1 ≠ z.2 := by
   have := nullSingletonClass_of_logarithmicEnergy_ne_top hμ
   exact ProbabilityMeasure.ae_fst_ne_snd_prod _ _
 
-/-- Conversely to `TauCeti.Probability.logarithmicEnergy_eq_integral_sub`, a measure of finite
+/-- Conversely to {name}`TauCeti.Probability.logarithmicEnergy_eq_integral_sub`, a measure of finite
 weighted energy whose potential is integrable has an integrable pair logarithm. -/
 theorem integrable_log_abs_sub_of_logarithmicEnergy_ne_top {V : ℝ → ℝ}
     {μ : ProbabilityMeasure ℝ} {a : ℝ} (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z)
@@ -678,10 +684,10 @@ theorem integrable_log_abs_sub_of_logarithmicEnergy_ne_top {V : ℝ → ℝ}
   refine (hhalf.sub (hshift.add (integrable_const a))).congr (Eventually.of_forall fun z ↦ ?_)
   simp
 
-/-- A probability measure with a bounded density, `μ ≤ c • volume` for a finite `c`, whose
-potential is integrable has an integrable pair logarithm when the kernel is bounded below. The
-kernel bound controls `log⁺ |x - y|` by the potential, and the density bound controls
-`log⁻ |x - y|` by `c` times the Lebesgue integral of `log⁻ |t|`. -/
+/-- A probability measure with a bounded density, {lean}`(μ : Measure ℝ) ≤ c • volume` for a finite
+{lean}`c`, whose potential is integrable has an integrable pair logarithm when the kernel is bounded
+below. The kernel bound controls $`\log^+ |x - y|` by the potential, and the density bound controls
+$`\log^- |x - y|` by {lean}`c` times the Lebesgue integral of $`\log^- |t|`. -/
 theorem integrable_log_abs_sub_of_le_smul_volume {V : ℝ → ℝ} {μ : ProbabilityMeasure ℝ}
     {c : ℝ≥0∞} (hc : c ≠ ∞) (hμ : (μ : Measure ℝ) ≤ c • volume) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (hV : Integrable V μ.toMeasure) :
@@ -706,7 +712,7 @@ theorem integrable_log_abs_sub_of_le_smul_volume {V : ℝ → ℝ} {μ : Probabi
         by linarith [le_abs_self ((V x + V y) / 2 - a), negPart_nonneg (Real.log |x - y|)]⟩
 
 /-- A measurable potential admits a probability measure of finite weighted logarithmic energy.
-When the kernel is not bounded below, `logarithmicEnergy` integrates only the positive part of
+When the kernel is not bounded below, {name}`logarithmicEnergy` integrates only the positive part of
 the kernel, and the statement concerns that clipped energy. -/
 theorem exists_logarithmicEnergy_lt_top {V : ℝ → ℝ} (hV : Measurable V) :
     ∃ μ : ProbabilityMeasure ℝ, logarithmicEnergy V μ < ⊤ := by
@@ -758,17 +764,17 @@ theorem exists_logarithmicEnergy_lt_top {V : ℝ → ℝ} (hV : Measurable V) :
   linarith [le_abs_self ((n : ℝ) - b), neg_abs_le (Real.log |y - w|)]
 
 /-- A global minimizer of the weighted logarithmic energy for a measurable potential has finite
-energy. When the kernel is not bounded below, `logarithmicEnergy` is the integral of the positive
-part of the kernel, and this is a statement about that clipped energy. -/
+energy. When the kernel is not bounded below, {name}`logarithmicEnergy` is the integral of the
+positive part of the kernel, and this is a statement about that clipped energy. -/
 theorem logarithmicEnergy_lt_top_of_isMinOn {V : ℝ → ℝ} (hV : Measurable V)
     {μ : ProbabilityMeasure ℝ} (hμ : IsMinOn (logarithmicEnergy V) univ μ) :
     logarithmicEnergy V μ < ⊤ := by
   obtain ⟨ν, hν⟩ := exists_logarithmicEnergy_lt_top hV
   exact (isMinOn_iff.mp hμ ν (mem_univ ν)).trans_lt hν
 
-/-- Conversely to `TauCeti.Probability.integrable_log_abs_sub_of_logarithmicEnergy_ne_top`, when
-the energy kernel is bounded below, a measure without atoms whose potential and pair logarithm are
-integrable has finite weighted energy. -/
+/-- Conversely to {name}`TauCeti.Probability.integrable_log_abs_sub_of_logarithmicEnergy_ne_top`,
+when the energy kernel is bounded below, a measure without atoms whose potential and pair logarithm
+are integrable has finite weighted energy. -/
 theorem logarithmicEnergy_ne_top_of_integrable {V : ℝ → ℝ} {μ : ProbabilityMeasure ℝ}
     [NullSingletonClass μ.toMeasure] {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (hV : Integrable V μ.toMeasure)
@@ -799,7 +805,7 @@ theorem exists_isMinOn_logarithmicEnergy {V : ℝ → ℝ} (hV : LowerSemicontin
     exact hμ.trans (le_of_not_ge hn)
 
 /-- The weighted energy centered at its infimum. For confining continuous potentials it
-is the nonnegative part of the beta gas rate before multiplication by `β / 2`. -/
+is the nonnegative part of the beta gas rate before multiplication by $`\beta / 2`. -/
 def logarithmicEnergyRate (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) : ℝ≥0∞ :=
   (logarithmicEnergy V μ - ⨅ ν, logarithmicEnergy V ν).toENNReal
 
@@ -813,23 +819,24 @@ private theorem coe_toReal_sInf_le_logarithmicEnergy (V : ℝ → ℝ) (μ : Pro
   rw [logarithmicEnergy_def]
   exact le_add_of_nonneg_left (EReal.coe_ennreal_nonneg _)
 
-/-- The weighted logarithmic energy of a probability measure is above `-∞`. For a kernel bounded
-below by a real constant this is a fact about the signed energy. Otherwise `logarithmicEnergy`
-integrates only the positive part of the kernel, and the statement concerns that clipped energy. -/
+/-- The weighted logarithmic energy of a probability measure is above $`-\infty`. For a kernel
+bounded below by a real constant this is a fact about the signed energy. Otherwise
+{name}`logarithmicEnergy` integrates only the positive part of the kernel, and the statement
+concerns that clipped energy. -/
 theorem logarithmicEnergy_ne_bot (V : ℝ → ℝ) (μ : ProbabilityMeasure ℝ) :
     logarithmicEnergy V μ ≠ ⊥ :=
   ne_bot_of_le_ne_bot (EReal.coe_ne_bot _) (coe_toReal_sInf_le_logarithmicEnergy V μ)
 
-/-- A weighted logarithmic energy below `⊤` is the coercion of its real value. For a kernel
-unbounded below, the statement concerns the clipped energy, which integrates only the positive
-part of the kernel. -/
+/-- A weighted logarithmic energy below {lean}`(⊤ : EReal)` is the coercion of its real value. For a
+kernel unbounded below, the statement concerns the clipped energy, which integrates only the
+positive part of the kernel. -/
 theorem coe_toReal_logarithmicEnergy {V : ℝ → ℝ} {μ : ProbabilityMeasure ℝ}
     (hμ : logarithmicEnergy V μ ≠ ⊤) :
     ((logarithmicEnergy V μ).toReal : EReal) = logarithmicEnergy V μ :=
   EReal.coe_toReal hμ (logarithmicEnergy_ne_bot V μ)
 
-/-- The infimum of the weighted logarithmic energy over probability measures is above `-∞`. For a
-kernel unbounded below, the statement concerns the clipped energy, which integrates only the
+/-- The infimum of the weighted logarithmic energy over probability measures is above $`-\infty`.
+For a kernel unbounded below, the statement concerns the clipped energy, which integrates only the
 positive part of the kernel. -/
 theorem iInf_logarithmicEnergy_ne_bot (V : ℝ → ℝ) :
     (⨅ ν, logarithmicEnergy V ν) ≠ ⊥ :=
@@ -865,10 +872,10 @@ theorem logarithmicEnergyRate_eq_zero_iff {V : ℝ → ℝ} {μ : ProbabilityMea
     le_iInf_iff, isMinOn_iff]
   simp
 
-/-- **The rate in affine form.** If the infimum of the energy over all probability measures is the
-real number `m`, then for `0 ≤ β` the negated rate `-(β / 2) (E_V(μ) - m)` of a probability measure
-is `-(β / 2) E_V(μ) + (β / 2) m` in `EReal`, including the value `⊥` when `E_V(μ) = ⊤` and
-`0 < β`. -/
+/-- *The rate in affine form.* If the infimum of the energy over all probability measures is the
+real number {lean}`m`, then for $`0 \le \beta` the negated rate $`-(\beta / 2) (E_V(\mu) - m)` of a
+probability measure is $`-(\beta / 2) E_V(\mu) + (\beta / 2) m` in {name}`EReal`, including the
+value {lean}`(⊥ : EReal)` when $`E_V(\mu) = \top` and $`0 < \beta`. -/
 theorem neg_coe_ofReal_mul_logarithmicEnergyRate {V : ℝ → ℝ} {β : ℝ} (hβ : 0 ≤ β) {m : ℝ}
     (hm : ⨅ ν, logarithmicEnergy V ν = m) (μ : ProbabilityMeasure ℝ) :
     -((ENNReal.ofReal (β / 2) * logarithmicEnergyRate V μ : ℝ≥0∞) : EReal) =
@@ -900,8 +907,8 @@ theorem isGoodRateFunction_logarithmicEnergyRate {V : ℝ → ℝ} (hV : LowerSe
     simpa only [logarithmicEnergyRate_le_iff, ← hm, ← EReal.coe_ennreal_toReal hα,
       ← EReal.coe_add] using isCompact_sublevel_logarithmicEnergy hV hconf (α.toReal + m)
 
-/-- The rate `(β / 2) (E_V - inf E_V)` of the beta-gas large deviation principle is good for
-`0 < β` and a lower semicontinuous potential whose confinement term tends to infinity. -/
+/-- The rate $`(\beta / 2) (E_V - \inf E_V)` of the beta-gas large deviation principle is good for
+$`0 < \beta` and a lower semicontinuous potential whose confinement term tends to infinity. -/
 theorem isGoodRateFunction_ofReal_mul_logarithmicEnergyRate {V : ℝ → ℝ} {β : ℝ} (hβ : 0 < β)
     (hV : LowerSemicontinuous V)
     (hconf : Tendsto (logarithmicConfinement V) (cocompact ℝ) atTop) :
@@ -909,7 +916,7 @@ theorem isGoodRateFunction_ofReal_mul_logarithmicEnergyRate {V : ℝ → ℝ} {�
   (isGoodRateFunction_logarithmicEnergyRate hV hconf).const_mul
     (ENNReal.ofReal_pos.2 (half_pos hβ)).ne'
 
-/-- The real-valued kernel capped at height `M`, including on the diagonal. -/
+/-- The real-valued kernel capped at height {lean}`M`, including on the diagonal. -/
 def truncatedLogarithmicEnergyKernel (V : ℝ → ℝ) (M : ℝ) (z : ℝ × ℝ) : ℝ :=
   (min (logarithmicEnergyKernel V z) (M : EReal)).toReal
 
@@ -945,7 +952,8 @@ theorem truncatedLogarithmicEnergy_def (V : ℝ → ℝ) (M : ℝ) (μ : Probabi
       ∫ z, truncatedLogarithmicEnergyKernel V M z ∂(μ.prod μ).toMeasure :=
   (rfl)
 
-/-- With kernel floor `a` and cutoff `M`, the capped kernel takes values in `[min a M, M]`. -/
+/-- With kernel floor {lean}`a` and cutoff {lean}`M`, the capped kernel takes values in
+{lean}`[min a M, M]`. -/
 theorem truncatedLogarithmicEnergyKernel_bounds {V : ℝ → ℝ} (M : ℝ) {a : ℝ}
     (ha : ∀ z, (a : EReal) ≤ logarithmicEnergyKernel V z) (z : ℝ × ℝ) :
     min a M ≤ truncatedLogarithmicEnergyKernel V M z ∧
@@ -1182,7 +1190,7 @@ theorem card_sq_mul_offDiagLogarithmicEnergy_add_sum {ι : Type*} [Fintype ι] [
   ring
 
 /-- Capping the kernel bounds the off-diagonal energy from below after subtracting the diagonal
-contribution `M / card ι` of the empirical measure. -/
+contribution $`M / \operatorname{card} \iota` of the empirical measure. -/
 theorem coe_truncatedLogarithmicEnergy_sub_le_offDiag (V : ℝ → ℝ) (M : ℝ)
     {ι : Type*} [Fintype ι] [Nonempty ι] (x : ι → ℝ) :
     ((truncatedLogarithmicEnergy V M (empiricalMeasureOfFintype x) -
@@ -1218,8 +1226,8 @@ theorem coe_truncatedLogarithmicEnergy_sub_le_offDiag (V : ℝ → ℝ) (M : ℝ
     EReal.coe_toReal htop (logarithmicEnergyKernel_ne_bot V _)]
   exact min_le_left ..
 
-/-- The off-diagonal energy dominates the confinement average: for `N = card ι` particles,
-`2 (N - 1) / N² ∑ f(xᵢ) ≤ D(x)`, where `f` is the confinement term. -/
+/-- The off-diagonal energy dominates the confinement average: for $`N = \operatorname{card} \iota`
+particles, $`2 (N - 1) / N^2 \sum f(x_i) \le D(x)`, where $`f` is the confinement term. -/
 theorem coe_mul_sum_logarithmicConfinement_le_offDiag (V : ℝ → ℝ) {ι : Type*} [Fintype ι]
     (x : ι → ℝ) :
     ((2 * ((Fintype.card ι : ℝ) - 1) / (Fintype.card ι : ℝ) ^ 2 *
@@ -1275,8 +1283,9 @@ theorem logarithmicEnergy_le_liminf_offDiag {V : ℝ → ℝ} (hV : LowerSemicon
 
 /-! ### Truncation to a bounded interval -/
 
-/-- The shifted energy integral of a probability measure `ν` equal to the conditioning of `μ` on
-an event `s` is `μ(s)⁻²` times the shifted energy integral of `μ` over `s × s`. -/
+/-- The shifted energy integral of a probability measure {lean}`ν` equal to the conditioning of
+{lean}`μ` on an event {lean}`s` is $`\mu(s)^{-2}` times the shifted energy integral of {lean}`μ`
+over $`s \times s`. -/
 private theorem logarithmicEnergy_eq_of_coe_eq_cond {V : ℝ → ℝ} {μ ν : ProbabilityMeasure ℝ}
     {s : Set ℝ} (hν : (ν : Measure ℝ) = ProbabilityTheory.cond (μ : Measure ℝ) s) :
     logarithmicEnergy V ν =
@@ -1288,9 +1297,10 @@ private theorem logarithmicEnergy_eq_of_coe_eq_cond {V : ℝ → ℝ} {μ ν : P
     Measure.prod_smul_left, Measure.prod_smul_right, smul_smul, lintegral_smul_measure,
     Measure.prod_restrict, ← pow_two, smul_eq_mul]
 
-/-- **Recovery sequence of bounded support.** Every probability measure `μ` on `ℝ` is the weak
-limit of probability measures `ν n` carried by bounded intervals whose weighted logarithmic
-energies converge to that of `μ`: conditionings of `μ` on intervals `[-k, k]`. -/
+/-- *Recovery sequence of bounded support.* Every probability measure {lean}`μ` on $`\mathbb{R}` is
+the weak limit of probability measures $`\nu n` carried by bounded intervals whose weighted
+logarithmic energies converge to that of {lean}`μ`: conditionings of {lean}`μ` on intervals
+$`[-k, k]`. -/
 theorem exists_ae_mem_Icc_tendsto_logarithmicEnergy {V : ℝ → ℝ} (μ : ProbabilityMeasure ℝ) :
     ∃ ν : ℕ → ProbabilityMeasure ℝ, (∀ n, ∃ M : ℝ, ∀ᵐ x ∂(ν n : Measure ℝ), x ∈ Icc (-M) M) ∧
       Tendsto ν atTop (𝓝 μ) ∧

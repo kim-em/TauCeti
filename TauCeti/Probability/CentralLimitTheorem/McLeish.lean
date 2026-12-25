@@ -15,18 +15,22 @@ import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.ImaginaryTaylor
 import TauCeti.MeasureTheory.Function.DeLaValleePoussin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # McLeish's central limit theorem for martingale difference arrays
 
-Let `X` be a martingale difference array on a probability space `(Ω, μ)`: row `n` has the entries
-`X n j`, `j < k n`, each measurable for the next σ-algebra of the row filtration `ℱ n` and
-conditionally centred given the current one. If the row maxima `maxⱼ |X n j|` are bounded in `L²`
-and tend to `0` in probability, and the sums of squares `∑ⱼ (X n j) ^ 2` tend in probability to a
-constant `σ² ≥ 0`, then the row sums `∑ⱼ X n j` converge in law to the centred Gaussian law
-`N(0, σ²)` (`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`).
-The filtrations of different rows need not be related, and `σ² = 0` is allowed, the limit being
-then the Dirac mass at `0`.
+Let $`X` be a martingale difference array on a probability space $`(\Omega, \mu)`: row $`n` has the
+entries $`X n j`, $`j < k n`, each measurable for the next σ-algebra of the row filtration
+$`\mathcal{F} n` and conditionally centred given the current one. If the row maxima
+$`\max_j |X n j|` are bounded in $`L^2` and tend to $`0` in probability, and the sums of squares
+$`\sum_j (X n j)^2` tend in probability to a constant $`\sigma^2 \ge 0`, then the row sums
+$`\sum_j X n j` converge in law to the centred Gaussian law $`N(0, \sigma^2)`
+({forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`). The
+filtrations of different rows need not be related, and $`\sigma^2 = 0` is allowed, the limit being
+then the Dirac mass at $`0`.
 
 This is the basic central limit theorem for martingales: the theorem with conditional variances in
 place of sums of squares, and the central limit theorems for a single martingale difference
@@ -35,31 +39,32 @@ sequence, can be deduced from it.
 ## Implementation notes
 
 The proof is McLeish's product method. By Lévy's continuity theorem it suffices to show
-`E exp (i t Sₙ) → exp (-σ² t² / 2)` for every real `t`, where `Sₙ` is the row sum.
+$`E \exp(i t S_n) \to \exp(-\sigma^2 t^2 / 2)` for every real $`t`, where $`S_n` is the row sum.
 
-* Each row is first stopped before its partial sum of squares exceeds `σ² + 1`: entry `j` is kept
-  on the event `{∑_{i < j} (X n i) ^ 2 ≤ σ² + 1}` of the previous σ-algebra. The stopped array is
-  again a martingale difference array, and it agrees with `X` on `{∑ⱼ (X n j) ^ 2 ≤ σ² + 1}`, whose
-  probability tends to `1`; by Slutsky's lemma it suffices to treat the stopped array.
-* For real `x` with `|x| ≤ 1`, `exp (i x) = (1 + i x) exp (-x ^ 2 / 2)` up to `|x| ^ 3`. Hence
-  `exp (i t Sₙ) = Tₙ exp (-t² Vₙ / 2)` up to `|t| ^ 3 maxⱼ |X n j| Vₙ`, where
-  `Tₙ = ∏ⱼ (1 + i t X n j)` and `Vₙ = ∑ⱼ (X n j) ^ 2`.
-* `E Tₙ = 1`, by conditioning successively on `ℱ n j`.
-* After stopping, `|Tₙ| ^ 2 = ∏ⱼ (1 + t² (X n j) ^ 2)` is at most
-  `exp (t² (σ² + 1)) (1 + t² maxⱼ (X n j) ^ 2)`, so `Tₙ` is bounded in `L²`.
-* With `c = exp (-σ² t² / 2)`, `E exp (i t Sₙ) - c = E [exp (i t Sₙ) - Tₙ c]`. The integrands tend
-  to `0` in probability and are bounded in `L²`, so their integrals tend to `0`.
+* Each row is first stopped before its partial sum of squares exceeds $`\sigma^2 + 1`: entry $`j` is
+  kept on the event $`\{\sum_{i < j} (X n i)^2 \le \sigma^2 + 1\}` of the previous σ-algebra. The
+  stopped array is again a martingale difference array, and it agrees with $`X` on
+  $`\{\sum_j (X n j)^2 \le \sigma^2 + 1\}`, whose probability tends to $`1`; by Slutsky's lemma it
+  suffices to treat the stopped array.
+* For real $`x` with $`|x| \le 1`, $`\exp(i x) = (1 + i x) \exp(-x^2 / 2)` up to $`|x|^3`. Hence
+  $`\exp(i t S_n) = T_n \exp(-t^2 V_n / 2)` up to $`|t|^3 \max_j |X n j| V_n`, where
+  $`T_n = \prod_j (1 + i t X n j)` and $`V_n = \sum_j (X n j)^2`.
+* $`E T_n = 1`, by conditioning successively on $`\mathcal{F} n j`.
+* After stopping, $`|T_n|^2 = \prod_j (1 + t^2 (X n j)^2)` is at most
+  $`\exp (t^2 (\sigma^2 + 1)) (1 + t^2 \max_j (X n j)^2)`, so $`T_n` is bounded in $`L^2`.
+* With $`c = \exp(-\sigma^2(t^2) / 2)`, $`E \exp(i t S_n) - c = E [\exp(i t S_n) - T_n c]`. The
+  integrands tend to $`0` in probability and are bounded in $`L^2`, so their integrals tend to $`0`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`: McLeish's
-  central limit theorem.
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`:
+  McLeish's central limit theorem.
 
 ## References
 
-* D. L. McLeish, *Dependent central limit theorems and invariance principles*, Ann. Probab. 2
+* D. L. McLeish, _Dependent central limit theorems and invariance principles_, Ann. Probab. 2
   (1974), 620–628.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §8.2 (martingale difference
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §8.2 (martingale difference
   arrays, p. 397).
 -/
 
@@ -79,11 +84,11 @@ variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : ℕ �
 
 /-! ### Row maxima -/
 
-/-- The row maximum `maxⱼ |X n j|` over `j < k n`, as a real number; `0` for an empty row. -/
+/-- The row maximum $`\max_j |X n j|` over $`j < k n`, as a real number; $`0` for an empty row. -/
 private noncomputable def rowMax (k : ℕ → ℕ) (X : ℕ → ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
   ((range (k n)).sup fun j ↦ ‖X n j ω‖₊ : ℝ≥0)
 
-/-- `rowMax` unfolded, in the form used in the hypotheses of McLeish's theorem. -/
+/-- {name}`rowMax` unfolded, in the form used in the hypotheses of McLeish's theorem. -/
 private lemma rowMax_eq :
     rowMax k X = fun n ω ↦ (((range (k n)).sup fun j ↦ ‖X n j ω‖₊ : ℝ≥0) : ℝ) := rfl
 
@@ -106,7 +111,7 @@ private lemma measurable_rowMax (hX : IsMartingaleDiffArray μ ℱ k X) (n : ℕ
   rw [he]
   exact measurable_coe_nnreal_real.comp h
 
-/-- The `L²` bound on the row maxima, as a real integral. -/
+/-- The $`L^2` bound on the row maxima, as a real integral. -/
 private lemma integrable_rowMax_sq (hX : IsMartingaleDiffArray μ ℱ k X) {C : ℝ≥0} {n : ℕ}
     (hC : ∫⁻ ω, (((range (k n)).sup fun j ↦ ‖X n j ω‖₊ : ℝ≥0) : ℝ≥0∞) ^ 2 ∂μ ≤ C) :
     Integrable (fun ω ↦ rowMax k X n ω ^ 2) μ ∧ ∫ ω, rowMax k X n ω ^ 2 ∂μ ≤ C := by
@@ -122,8 +127,9 @@ private lemma integrable_rowMax_sq (hX : IsMartingaleDiffArray μ ℱ k X) {C : 
 
 /-! ### Stopping a row before its sum of squares exceeds a level -/
 
-/-- Entry `j` of row `n` of `X`, kept while the partial sum of squares `∑_{i < j} (X n i) ^ 2` of
-the earlier entries is at most `c`, and replaced by `0` afterwards. -/
+/-- Entry {lean}`j` of row {lean}`n` of {lean}`X`, kept while the partial sum of squares
+$`\sum_{i < j} (X n i)^2` of the earlier entries is at most {lean}`c`, and replaced by $`0`
+afterwards. -/
 private noncomputable def stopSq (X : ℕ → ℕ → Ω → ℝ) (c : ℝ) (n j : ℕ) : Ω → ℝ :=
   {ω | ∑ i ∈ range j, X n i ω ^ 2 ≤ c}.indicator (X n j)
 
@@ -149,7 +155,7 @@ private lemma sum_range_stopSq_sq_le {c : ℝ} {n j : ℕ} {ω : Ω} (h : stopSq
 
 /-! ### The product martingale -/
 
-/-- The product `∏_{j < i} (1 + i t X n j)` of the first `i` factors of row `n`. -/
+/-- The product $`\prod_{j < i} (1 + i t X n j)` of the first {lean}`i` factors of row {lean}`n`. -/
 private noncomputable def charProd (X : ℕ → ℕ → Ω → ℝ) (t : ℝ) (n i : ℕ) (ω : Ω) : ℂ :=
   ∏ j ∈ range i, (1 + ((t * X n j ω : ℝ) : ℂ) * I)
 
@@ -159,9 +165,10 @@ private lemma measurable_charProd (hX : IsMartingaleDiffArray μ ℱ k X) (t : �
   have h := hX.measurable_of_lt ((mem_range.1 hj).trans_le hi) (mem_range.1 hj)
   fun_prop
 
-/-- **The product martingale has mean one.** If the partial products `∏_{j < i} (1 + i t X n j)`
-and their products with the next entry are integrable, then `E ∏_{j < k n} (1 + i t X n j) = 1`:
-each new factor `1 + i t X n i` has conditional mean `1` given `ℱ n i`. -/
+/-- *The product martingale has mean one.* If the partial products $`\prod_{j < i} (1 + i t X n j)`
+and their products with the next entry are integrable, then
+$`E \prod_{j < k n} (1 + i t X n j) = 1`: each new factor $`1 + i t X n i` has conditional mean $`1`
+given $`\mathcal{F} n i`. -/
 private lemma integral_charProd [IsProbabilityMeasure μ] (hX : IsMartingaleDiffArray μ ℱ k X)
     (t : ℝ) (n : ℕ) (hP : ∀ i < k n, Integrable (charProd X t n i) μ)
     (hXP : ∀ i < k n, Integrable (fun ω ↦ X n i ω • charProd X t n i ω) μ) :
@@ -193,7 +200,7 @@ private lemma integral_charProd [IsProbabilityMeasure μ] (hX : IsMartingaleDiff
 /-! ### Bounds on the products of a stopped array -/
 
 /-- Before a nonzero entry of the stopped array, the product has squared norm at most
-`exp (t² c)`. -/
+$`\exp(t^2(c))`. -/
 private lemma sq_norm_charProd_stopSq_le_exp {c t : ℝ} {n i : ℕ} {ω : Ω}
     (h : stopSq X c n i ω ≠ 0) : ‖charProd (stopSq X c) t n i ω‖ ^ 2 ≤ Real.exp (t ^ 2 * c) := by
   rw [charProd, sq_norm_prod_one_add_ofReal_mul_I]
@@ -201,8 +208,8 @@ private lemma sq_norm_charProd_stopSq_le_exp {c t : ℝ} {n i : ℕ} {ω : Ω}
   simp_rw [mul_pow, ← mul_sum]
   exact mul_le_mul_of_nonneg_left (sum_range_stopSq_sq_le h) (sq_nonneg t)
 
-/-- Pointwise, the products of the stopped array `Y = stopSq X c` satisfy
-`‖∏_{j < i} (1 + i t Y n j)‖² ≤ exp (t² c) * (1 + t² maxⱼ (X n j) ^ 2)`. -/
+/-- Pointwise, the products of the stopped array $`Y = \operatorname{stopSq}(X, c)` satisfy
+$`\|\prod_{j < i} (1 + i t Y n j)\|^2 \le \exp(t^2 c) (1 + t^2 \max_j (X n j)^2)`. -/
 private lemma sq_norm_charProd_stopSq_le {c : ℝ} (hc : 0 ≤ c) (t : ℝ) {n i : ℕ} (hi : i ≤ k n)
     (ω : Ω) : ‖charProd (stopSq X c) t n i ω‖ ^ 2 ≤
       Real.exp (t ^ 2 * c) * (1 + t ^ 2 * rowMax k X n ω ^ 2) := by
@@ -254,9 +261,10 @@ private lemma integrable_smul_charProd_stopSq
 
 /-! ### The pointwise estimate -/
 
-/-- **The product factorization of a row.** If `|t| maxⱼ |X n j| ≤ 1`, the integrand
-`exp (i t Sₙ) - Tₙ exp (-t² σ² / 2)` of the row stopped at level `c` is bounded by
-`|t| maxⱼ |X n j| t² Vₙ + |Tₙ| (t² / 2) |Vₙ - σ²|`, where `Vₙ` is the sum of squares. -/
+/-- *The product factorization of a row.* If $`|t| \max_j |X n j| \le 1`, the integrand
+$`\exp(i t S_n) - T_n \exp(-t^2 \sigma^2 / 2)` of the row stopped at level {lean}`c` is bounded by
+$`|t| \max_j |X n j| t^2 V_n + |T_n| (t^2 / 2) |V_n - \sigma^2|`, where $`V_n` is the sum of
+squares. -/
 private lemma norm_exp_sub_charProd_mul_le (c : ℝ) {t σ2 : ℝ} (hσ : 0 ≤ σ2) {n : ℕ} {ω : Ω}
     (ht : |t| * rowMax k X n ω ≤ 1) :
     ‖exp ((∑ j ∈ range (k n), t * stopSq X c n j ω : ℝ) * I) -
@@ -295,9 +303,10 @@ private lemma norm_exp_sub_charProd_mul_le (c : ℝ) {t σ2 : ℝ} (hσ : 0 ≤ 
   rw [norm_mul, norm_real, Real.norm_eq_abs]
   gcongr
 
-/-- On the event where the row maximum is below `η`, the sum of squares is within `δ ≤ 1` of `σ²`
-and the product is below `L`, the row is not stopped, and the integrand
-`exp (i t Sₙ) - Tₙ exp (-t² σ² / 2)` is at most `|t| ^ 3 (σ² + 1) η + L t² δ`. -/
+/-- On the event where the row maximum is below {lean}`η`, the sum of squares is within
+$`\delta \le 1` of $`\sigma^2` and the product is below {lean}`L`, the row is not stopped, and the
+integrand $`\exp(i t S_n) - T_n \exp(-t^2 \sigma^2 / 2)` is at most
+$`|t|^3 (\sigma^2 + 1) \eta + L t^2 \delta`. -/
 private lemma norm_exp_sub_charProd_mul_le_of_good {σ2 : ℝ≥0} {t η δ L : ℝ} {n : ℕ} {ω : Ω}
     (hη : |t| * η ≤ 1) (hδ : δ ≤ 1) (hM : rowMax k X n ω < η)
     (hV : |∑ j ∈ range (k n), X n j ω ^ 2 - σ2| < δ)
@@ -349,7 +358,8 @@ private lemma integral_sq_norm_charProd_stopSq_le (hX : IsMartingaleDiffArray μ
   simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
   gcongr
 
-/-- **Markov's inequality for the products.** `P(L ≤ ‖Tₙ‖) ≤ exp (t² c) (1 + t² C₀) / L²`. -/
+/-- *Markov's inequality for the products.*
+$`P(L \le \|T_n\|) \le \exp (t^2 c) (1 + t^2 C_0) / L^2`. -/
 private lemma measureReal_norm_charProd_stopSq_le (hX : IsMartingaleDiffArray μ ℱ k X) {c : ℝ}
     (hc : 0 ≤ c) (t : ℝ) {n : ℕ} (hM : Integrable (fun ω ↦ rowMax k X n ω ^ 2) μ) {C₀ : ℝ}
     (hC₀ : ∫ ω, rowMax k X n ω ^ 2 ∂μ ≤ C₀) {L : ℝ} (hL : 0 < L) :
@@ -367,9 +377,9 @@ private lemma mul_div_three_mul_add_one_le {P ε : ℝ} (hP : 0 ≤ P) (hε : 0 
   rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith
 
-/-- The integrands `exp (i t Sₙ) - Tₙ exp (-t² σ² / 2)` of the stopped rows tend to `0` in
-probability: the row maxima tend to `0`, the sums of squares to `σ²`, and by Markov's inequality the
-products `Tₙ`, which are bounded in `L²`, are bounded in probability. -/
+/-- The integrands $`\exp(i t S_n) - T_n \exp(-t^2 \sigma^2 / 2)` of the stopped rows tend to $`0`
+in probability: the row maxima tend to $`0`, the sums of squares to $`\sigma^2`, and by Markov's
+inequality the products $`T_n`, which are bounded in $`L^2`, are bounded in probability. -/
 private lemma tendstoInMeasure_exp_sub_charProd_mul (hX : IsMartingaleDiffArray μ ℱ k X)
     {C₀ : ℝ} (hM : ∀ n, Integrable (fun ω ↦ rowMax k X n ω ^ 2) μ)
     (hC₀ : ∀ n, ∫ ω, rowMax k X n ω ^ 2 ∂μ ≤ C₀)
@@ -428,8 +438,9 @@ private lemma tendstoInMeasure_exp_sub_charProd_mul (hX : IsMartingaleDiffArray 
         linarith [measureReal_norm_charProd_stopSq_le hX (c := σ2 + 1) (by positivity) t (hM n)
           (hC₀ n) hL0]
 
-/-- **The characteristic functions of the stopped rows converge.** For every real `t`,
-`E exp (i t Sₙ) → exp (-t² σ² / 2)` for the row sums `Sₙ` of the array stopped at level `σ² + 1`. -/
+/-- *The characteristic functions of the stopped rows converge.* For every real {lean}`t`,
+$`E \exp(i t S_n) \to \exp(-t^2 \sigma^2 / 2)` for the row sums $`S_n` of the array stopped at level
+$`\sigma^2 + 1`. -/
 private lemma tendsto_integral_exp_stopSq (hX : IsMartingaleDiffArray μ ℱ k X)
     {C₀ : ℝ} (hM : ∀ n, Integrable (fun ω ↦ rowMax k X n ω ^ 2) μ)
     (hC₀ : ∀ n, ∫ ω, rowMax k X n ω ^ 2 ∂μ ≤ C₀)
@@ -487,12 +498,13 @@ end Limit
 
 /-! ### McLeish's theorem -/
 
-/-- **McLeish's central limit theorem.** Let `X` be a martingale difference array on a probability
-space `(Ω, μ)`, with row lengths `k` and row filtrations `ℱ`. Suppose that the row maxima
-`maxⱼ |X n j|` are bounded in `L²` and tend to `0` in probability, and that the sums of squares
-`∑ⱼ (X n j) ^ 2` tend in probability to a constant `σ² ≥ 0`. Then the row sums `∑ⱼ X n j` converge
-in law to any random variable `Z` with law `N(0, σ²)`. The filtrations of different rows need not
-be related; for `σ² = 0` the limit law is the Dirac mass at `0`. -/
+/-- *McLeish's central limit theorem.* Let {lean}`X` be a martingale difference array on a
+probability space $`(\Omega, \mu)`, with row lengths {lean}`k` and row filtrations {lean}`ℱ`.
+Suppose that the row maxima $`\max_j |X n j|` are bounded in $`L^2` and tend to $`0` in probability,
+and that the sums of squares $`\sum_j (X n j)^2` tend in probability to a constant
+$`\sigma^2 \ge 0`. Then the row sums $`\sum_j X n j` converge in law to any random variable
+{lean}`Z` with law $`N(0, \sigma^2)`. The filtrations of different rows need not be related; for
+$`\sigma^2 = 0` the limit law is the Dirac mass at $`0`. -/
 theorem tendstoInDistribution_sum_of_sum_sq [IsProbabilityMeasure μ]
     (hX : IsMartingaleDiffArray μ ℱ k X)
     (hmax : ∃ C : ℝ≥0, ∀ n,

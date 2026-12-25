@@ -7,16 +7,22 @@ module
 
 public import Mathlib.Order.PiLex
 public import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lexicographic order on order embeddings
 
-Equipping `Lex (α ↪o β)` with the lexicographic order lifted from `Lex (α → β)` gives a partial
-order whenever `[LinearOrder α] [PartialOrder β]` and a linear order whenever `[WellFoundedLT α]`
-and `[LinearOrder β]`. When `α` is well-founded, `toLex` refines the componentwise order
-(`OrderEmbedding.toLex_monotone`, `OrderEmbedding.toLex_strictMono`), agrees with it on comparable
-pairs (`OrderEmbedding.le_iff_toLex_le_of_le_or_ge`), and equates `¬ f ≤ g` with incomparability
-when `toLex f < toLex g` (`OrderEmbedding.not_le_iff_not_le_or_ge_of_toLex_lt`).
+Equipping $`\operatorname{Lex}(\alpha \hookrightarrow_o \beta)` with the lexicographic order lifted
+from $`\operatorname{Lex}(\alpha \to \beta)` gives a partial order whenever $`\alpha` is a
+{name}`LinearOrder` and $`\beta` a {name}`PartialOrder`, and a linear order whenever $`\alpha` is
+{name}`WellFoundedLT` and {forward_lean}`[LinearOrder β]`. When $`\alpha` is well-founded,
+{name}`toLex` refines the componentwise order ({forward}`OrderEmbedding.toLex_monotone`,
+{forward}`OrderEmbedding.toLex_strictMono`), agrees with it on comparable pairs
+({forward}`OrderEmbedding.le_iff_toLex_le_of_le_or_ge`), and equates $`\neg f \le g` with
+incomparability when $`\operatorname{toLex}(f) < \operatorname{toLex}(g)`
+({forward}`OrderEmbedding.not_le_iff_not_le_or_ge_of_toLex_lt`).
 -/
 
 public section
@@ -29,14 +35,14 @@ section LT
 
 variable [LE α] [LT α] [LE β] [LT β]
 
-/-- The lexicographic strict inequality on `Lex (α ↪o β)`, lifted from `Lex (α → β)`. -/
+/-- The lexicographic strict inequality on {lean}`Lex (α ↪o β)`, lifted from {lean}`Lex (α → β)`. -/
 instance instLTLex : LT (Lex (α ↪o β)) := ⟨fun f g ↦ toLex ⇑(ofLex f) < toLex ⇑(ofLex g)⟩
 
 @[simp]
 theorem toLex_lt_toLex_iff {f g : α ↪o β} : toLex f < toLex g ↔ toLex ⇑f < toLex ⇑g := Iff.rfl
 
-/-- An order embedding `f` precedes `g` lexicographically when `f` agrees with `g` below some
-index `i` and `f i < g i`. -/
+/-- An order embedding {lean}`f` precedes {lean}`g` lexicographically when {lean}`f` agrees with
+{lean}`g` below some index $`i` and $`f(i) < g(i)`. -/
 theorem toLex_lt_iff {f g : α ↪o β} :
     toLex f < toLex g ↔ ∃ i, (∀ j < i, f j = g j) ∧ f i < g i := Iff.rfl
 
@@ -46,7 +52,7 @@ section PartialOrder
 
 variable [LinearOrder α] [PartialOrder β]
 
-/-- The lexicographic partial order on `Lex (α ↪o β)`, lifted from `Lex (α → β)`. -/
+/-- The lexicographic partial order on {lean}`Lex (α ↪o β)`, lifted from {lean}`Lex (α → β)`. -/
 instance instPartialOrderLex : PartialOrder (Lex (α ↪o β)) :=
   PartialOrder.lift (fun f ↦ toLex ⇑(ofLex f)) fun _ _ h ↦
     ofLex.injective (DFunLike.coe_injective (ofLex.injective h))
@@ -56,7 +62,8 @@ theorem toLex_le_toLex_iff {f g : α ↪o β} : toLex f ≤ toLex g ↔ toLex �
 
 variable [WellFoundedLT α]
 
-/-- Componentwise order on `α ↪o β` refines to the lexicographic order on `Lex (α ↪o β)`. -/
+/-- Componentwise order on $`\alpha \hookrightarrow o \beta` refines to the lexicographic order on
+{lean}`Lex (α ↪o β)`. -/
 theorem toLex_monotone : Monotone (toLex : (α ↪o β) → Lex (α ↪o β)) :=
   fun _ _ h ↦ Pi.toLex_monotone h
 
@@ -71,15 +78,15 @@ theorem le_iff_toLex_le_of_le_or_ge {f g : α ↪o β} (h : f ≤ g ∨ g ≤ f)
   ⟨fun hfg ↦ toLex_monotone hfg, fun hlex ↦ h.elim _root_.id fun hgf ↦
     le_of_eq (toLex.injective (le_antisymm hlex (toLex_monotone hgf)))⟩
 
-/-- When `toLex f < toLex g`, `¬ f ≤ g` is equivalent to componentwise incomparability
-`¬ (f ≤ g ∨ g ≤ f)`, because `g ≤ f` would contradict `toLex f < toLex g`. -/
+/-- When {lean}`toLex f < toLex g`, $`\neg f \le g` is equivalent to componentwise incomparability
+$`\neg (f \le g \lor g \le f)`, because $`g \le f` would contradict {lean}`toLex f < toLex g`. -/
 theorem not_le_iff_not_le_or_ge_of_toLex_lt {f g : α ↪o β} (hlt : toLex f < toLex g) :
     ¬ f ≤ g ↔ ¬ (f ≤ g ∨ g ≤ f) :=
   ⟨fun hfg h ↦ h.elim hfg fun hgf ↦ hlt.not_ge (toLex_monotone hgf), fun h hfg ↦ h (Or.inl hfg)⟩
 
-/-- If `J` and `J'` are order embeddings of a well-founded linear order `α` into a partial order
-`β` such that every `J c` with `c < k` lies in the range of `J'` while `J' k < J k`, then `J'`
-precedes `J` lexicographically. -/
+/-- If {lean}`J` and {lean}`J'` are order embeddings of a well-founded linear order {lean}`α` into a
+partial order {lean}`β` such that every $`J(c)` with $`c < k` lies in the range of {lean}`J'` while
+{lean}`J' k < J k`, then {lean}`J'` precedes {lean}`J` lexicographically. -/
 theorem toLex_lt_of_forall_lt_mem_range {J J' : α ↪o β} {k : α}
     (hmem : ∀ c < k, J c ∈ Set.range J') (hlt : J' k < J k) : toLex J' < toLex J := by
   let s : Set α := {c | J' c ≠ J c}
@@ -106,7 +113,7 @@ section LinearOrder
 
 variable [LinearOrder α] [WellFoundedLT α] [LinearOrder β]
 
-/-- The lexicographic linear order on `Lex (α ↪o β)`, lifted from `Lex (α → β)`. -/
+/-- The lexicographic linear order on {lean}`Lex (α ↪o β)`, lifted from {lean}`Lex (α → β)`. -/
 noncomputable instance instLinearOrderLex : LinearOrder (Lex (α ↪o β)) :=
   LinearOrder.lift' (fun f ↦ toLex ⇑(ofLex f)) fun _ _ h ↦
     ofLex.injective (DFunLike.coe_injective (ofLex.injective h))

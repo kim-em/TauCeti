@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.OrderDual
 
+set_option doc.verso true
+
 /-!
 # Strict comparisons on the order dual
 

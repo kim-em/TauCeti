@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.Kernel.Stationary
 public import TauCeti.Probability.Determinantal.PointProcess
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinantal point processes with a stationary kernel
 
-A *stationary kernel* `(x, y) ↦ C₀ (x - y)` (`TauCeti.stationaryKernel`) has the constant
-diagonal `C₀ 0`; so a determinantal point process whose kernel is stationary has intensity
-`C₀(0)` times the reference measure.
+A _stationary kernel_ $`(x, y) \mapsto C_0 (x - y)` ({name}`TauCeti.stationaryKernel`) has the
+constant diagonal $`C_0 0`; so a determinantal point process whose kernel is stationary has
+intensity $`C_0(0)` times the reference measure.
 
 ## Main declarations
 
-* `TauCeti.IsDeterminantal.intensity_stationary`: a determinantal point process with stationary
-  kernel `C₀ (x - y)` with respect to `μ` has intensity measure `Re C₀(0) • μ`.
+* {forward}`TauCeti.IsDeterminantal.intensity_stationary`: a determinantal point process with
+  stationary kernel $`C_0 (x - y)` with respect to $`\mu` has intensity measure
+  $`\operatorname{Re} C_0(0) \cdot \mu`.
 
 ## References
 
@@ -32,10 +36,11 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- **The intensity of a determinantal point process with a stationary kernel**: if `N` is
-determinantal with the stationary kernel `C₀ (x - y)` with respect to a σ-finite measure `μ`, its
-intensity measure is `Re C₀(0) • μ`, where `Re C₀(0)` is read through `ENNReal.ofReal` (so a
-negative real part gives the zero measure). -/
+/-- *The intensity of a determinantal point process with a stationary kernel*: if {lean}`N` is
+determinantal with the stationary kernel $`C_0 (x - y)` with respect to a σ-finite measure
+{lean}`μ`, its intensity measure is $`\operatorname{Re} C_0(0) \cdot \mu`, where
+$`\operatorname{Re} C_0(0)` is read through {name}`ENNReal.ofReal` (so a negative real part gives
+the zero measure). -/
 theorem IsDeterminantal.intensity_stationary {Ω S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω]
     [TopologicalSpace S] [MeasurableSpace S] [AddGroup S] [R1Space S] [SigmaCompactSpace S]
     [OpensMeasurableSpace S] {P : Measure Ω} {N : Ω → PointMeasure S} {C₀ : S → 𝕜}

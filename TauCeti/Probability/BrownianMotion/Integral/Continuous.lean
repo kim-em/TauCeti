@@ -9,6 +9,8 @@ public import TauCeti.Probability.BrownianMotion.Integral.Integrable
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
+set_option doc.verso true
+
 /-!
 # Continuous multipliers of locally Brownian-integrable processes
 
@@ -26,7 +28,7 @@ None of these results asserts finite expected square energy or constructs a stoc
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 

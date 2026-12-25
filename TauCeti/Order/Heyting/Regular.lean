@@ -7,42 +7,48 @@ module
 
 public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Order.Heyting.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complete Boolean algebra of regular elements of a frame
 
-Mathlib equips the Heyting-regular elements `Heyting.Regular α` of a Heyting algebra `α`, those
-`a` with `aᶜᶜ = a`, with a Boolean algebra structure whose meets are computed in `α` and whose
-joins are double-negation regularizations of joins in `α`. This file completes that picture for a
-frame (complete Heyting algebra) `α`: the regular elements then form a complete Boolean algebra,
-with infima inherited from `α` and suprema the regularizations of suprema in `α`. The structure
-is obtained from Mathlib's Galois insertion `Heyting.Regular.gi` between the regularization map
-`Heyting.Regular.toRegular` and the coercion, and extends Mathlib's `BooleanAlgebra` instance, so
-its finite operations are the existing ones. No atomicity is assumed or produced.
+Mathlib equips the Heyting-regular elements {name}`Heyting.Regular` of a Heyting algebra $`\alpha`,
+those $`a` with $`a^{cc} = a`, with a Boolean algebra structure whose meets are computed in
+$`\alpha` and whose joins are double-negation regularizations of joins in $`\alpha`. This file
+completes that picture for a frame (complete Heyting algebra) $`\alpha`: the regular elements then
+form a complete Boolean algebra, with infima inherited from $`\alpha` and suprema the
+regularizations of suprema in $`\alpha`. The structure is obtained from Mathlib's Galois insertion
+{name}`Heyting.Regular.gi` between the regularization map {name}`Heyting.Regular.toRegular` and the
+coercion, and extends Mathlib's {name}`BooleanAlgebra` instance, so its finite operations are the
+existing ones. No atomicity is assumed or produced.
 
-We also record how the regularization map `toRegular : α →o Regular α` interacts with the
-operations: it preserves `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ`, `⇨`, and, for a frame, arbitrary suprema, and it
-sends only `⊥` to `⊥`.
+We also record how the regularization map {name}`Heyting.Regular.toRegular`, an order homomorphism
+from $`\alpha` to its regular elements, interacts with the operations: it preserves $`\bot`,
+$`\top`, $`\sqcap`, $`\sqcup`, $`(\cdot)^c`, $`\Rightarrow`, and, for a frame, arbitrary suprema,
+and it sends only $`\bot` to $`\bot`.
 
 The main example is the frame of lower sets of a preorder of forcing conditions, whose regular
 elements form its regular-open (Boolean) completion.
 
 ## Main declarations
 
-* `Heyting.isRegular_sInf`, `Heyting.isRegular_iInf`: infima of regular elements are regular.
-* `Heyting.Regular.instCompleteBooleanAlgebra`: for a frame `α`, `Heyting.Regular α` is a complete
-  Boolean algebra.
-* `Heyting.Regular.coe_sInf`, `Heyting.Regular.coe_sSup`: infima are inherited from `α`, suprema
-  are double-negation regularizations of suprema in `α`.
-* `Heyting.Regular.toRegular_sSup`, `Heyting.Regular.toRegular_iSup`: regularization preserves
-  arbitrary suprema.
-* `Heyting.Regular.toRegular_eq_bot_iff`: only `⊥` regularizes to `⊥`.
+* {forward}`Heyting.isRegular_sInf`, {forward}`Heyting.isRegular_iInf`: infima of regular elements
+  are regular.
+* {forward}`Heyting.Regular.instCompleteBooleanAlgebra`: for a frame $`\alpha`, the regular
+  elements {name}`Heyting.Regular` of $`\alpha` form a complete Boolean algebra.
+* {forward}`Heyting.Regular.coe_sInf`, {forward}`Heyting.Regular.coe_sSup`: infima are inherited
+  from $`\alpha`, suprema are double-negation regularizations of suprema in $`\alpha`.
+* {forward}`Heyting.Regular.toRegular_sSup`, {forward}`Heyting.Regular.toRegular_iSup`:
+  regularization preserves arbitrary suprema.
+* {forward}`Heyting.Regular.toRegular_eq_bot_iff`: only $`\bot` regularizes to $`\bot`.
 
 ## References
 
-* P. T. Johnstone, *Stone Spaces*, Cambridge University Press, 1982, Chapter II, on nuclei and
+* P. T. Johnstone, _Stone Spaces_, Cambridge University Press, 1982, Chapter II, on nuclei and
   the double-negation sublocale.
-* T. Jech, *Set Theory*, third millennium edition, Springer, 2003, on regular open algebras and
+* T. Jech, _Set Theory_, third millennium edition, Springer, 2003, on regular open algebras and
   the Boolean completion of a partial order.
 -/
 
@@ -58,7 +64,8 @@ section HeytingAlgebra
 
 variable [HeytingAlgebra α] {a b : α}
 
-/-- Regularization is left adjoint to the coercion: `toRegular a ≤ b` exactly when `a ≤ b`. -/
+/-- Regularization is left adjoint to the coercion: {lean}`toRegular a ≤ b` exactly when $`a \le b`.
+-/
 theorem toRegular_le_iff {b : Regular α} : toRegular a ≤ b ↔ a ≤ b :=
   gi.gc a b
 
@@ -86,7 +93,7 @@ theorem toRegular_compl (a : α) : toRegular aᶜ = (toRegular a)ᶜ :=
 theorem toRegular_himp (a b : α) : toRegular (a ⇨ b) = toRegular a ⇨ toRegular b :=
   coe_injective <| by simp [compl_compl_himp_distrib]
 
-/-- Only `⊥` regularizes to `⊥`: the regularization of a nonzero element is nonzero. -/
+/-- Only $`\bot` regularizes to $`\bot`: the regularization of a nonzero element is nonzero. -/
 @[simp]
 theorem toRegular_eq_bot_iff : toRegular a = ⊥ ↔ a = ⊥ := by
   refine ⟨fun h => le_bot_iff.1 ?_, fun h => h ▸ toRegular_bot⟩
@@ -112,9 +119,9 @@ theorem isRegular_iInf {f : ι → α} (hf : ∀ i, IsRegular (f i)) : IsRegular
 namespace Regular
 
 /-- The regular elements of a frame form a complete Boolean algebra. Infima are inherited from the
-frame (`Heyting.Regular.coe_sInf`) and suprema are double-negation regularizations of suprema in
-the frame (`Heyting.Regular.coe_sSup`); the finite operations are those of Mathlib's
-`BooleanAlgebra (Heyting.Regular α)`. -/
+frame ({forward}`Heyting.Regular.coe_sInf`) and suprema are double-negation regularizations of
+suprema in the frame ({forward}`Heyting.Regular.coe_sSup`); the finite operations are those of
+Mathlib's {lean}`BooleanAlgebra (Heyting.Regular α)`. -/
 instance instCompleteBooleanAlgebra : CompleteBooleanAlgebra (Regular α) :=
   { (inferInstance : BooleanAlgebra (Regular α)), gi.liftCompleteLattice with }
 

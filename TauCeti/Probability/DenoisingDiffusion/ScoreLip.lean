@@ -8,25 +8,29 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reverse-step score Lipschitz constant
 
-For data supported in the ball of radius `R` and cumulative signal level `0 ≤ a < 1`,
-`TauCeti.Probability.scoreLip R a` bounds the Lipschitz constant of the score of the
-noised law via `TauCeti.Probability.lipschitzWith_noisyScore_of_ae_norm_le`. This is the
-constant for the one-step reverse KL bound.
+For data supported in the ball of radius $`R` and cumulative signal level $`0 \le a < 1`,
+{forward_lean}`TauCeti.Probability.scoreLip R a` bounds the Lipschitz constant of the score of the
+noised law via
+{name (scope := "TauCeti.Probability.ScoreBasedDiffusion.Denoiser.Basic")}`TauCeti.Probability.lipschitzWith_noisyScore_of_ae_norm_le`.
+This is the constant for the one-step reverse KL bound.
 
-`TauCeti.Probability.scoreLip_nonneg` proves nonnegativity for all real `R` and `a`.
-The scalar identity `TauCeti.Probability.scoreLip_eq_max_sqrt` holds for all `a ≤ 1`
-and expresses the constant in terms of the signal and noise scales `√a` and `√(1 - a)`.
+{forward}`TauCeti.Probability.scoreLip_nonneg` proves nonnegativity for all real $`R` and $`a`.
+The scalar identity {forward}`TauCeti.Probability.scoreLip_eq_max_sqrt` holds for all $`a \le 1`
+and expresses the constant in terms of the signal and noise scales $`\sqrt{a}` and $`\sqrt{1 - a}`.
 -/
 
 public section
 
 namespace TauCeti.Probability
 
-/-- The score Lipschitz constant for radius `R` at cumulative signal level `a`.
+/-- The score Lipschitz constant for radius {lean}`R` at cumulative signal level {lean}`a`.
 The two terms are the reciprocal noise variance and the radius correction minus that reciprocal. -/
 noncomputable def scoreLip (R a : ℝ) : ℝ :=
   max (1 / (1 - a)) (a * R ^ 2 / (1 - a) ^ 2 - 1 / (1 - a))
@@ -36,7 +40,8 @@ theorem scoreLip_def (R a : ℝ) :
     scoreLip R a = max (1 / (1 - a)) (a * R ^ 2 / (1 - a) ^ 2 - 1 / (1 - a)) := by
   rfl
 
-/-- The reverse-step score Lipschitz constant is nonnegative for all real `R` and `a`. -/
+/-- The reverse-step score Lipschitz constant is nonnegative for all real {lean}`R` and {lean}`a`.
+-/
 @[simp] theorem scoreLip_nonneg (R a : ℝ) : 0 ≤ scoreLip R a := by
   rw [scoreLip_def]
   by_cases ha : a ≤ 1
@@ -47,8 +52,8 @@ theorem scoreLip_def (R a : ℝ) :
     have hterm : 0 ≤ a * R ^ 2 / (1 - a) ^ 2 := by positivity
     exact (sub_nonneg.mpr ((one_div_nonpos.mpr hnoise).trans hterm)).trans (le_max_right _ _)
 
-/-- For `a ≤ 1`, the reverse-step score Lipschitz constant is the score-based diffusion
-constant at signal scale `√a` and noise scale `√(1 - a)`. -/
+/-- For $`a \le 1`, the reverse-step score Lipschitz constant is the score-based diffusion
+constant at signal scale $`\sqrt{a}` and noise scale $`\sqrt{1 - a}`. -/
 theorem scoreLip_eq_max_sqrt (R : ℝ) {a : ℝ} (ha : a ≤ 1) :
     scoreLip R a =
       max (1 / (Real.sqrt (1 - a)) ^ 2)

@@ -14,54 +14,59 @@ public import TauCeti.Order.Partition.Finpartition
 
 import TauCeti.Order.Chain
 import TauCeti.Order.Grade
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric chain decompositions of finite graded orders
 
-Let `α` be a finite partial order graded by `ℕ`. A *symmetric chain decomposition of total rank
-`R`* is a partition of `α` into chains that are
+Let $`\alpha` be a finite partial order graded by $`\mathbb{N}`. A *symmetric chain decomposition of
+total rank $`R`* is a partition of $`\alpha` into chains that are
 
-* *saturated*: two elements of a part with no element of that part strictly between them are
-  related by the covering relation `⋖`;
-* *symmetric*: the grades of the least and the greatest element of each part add up to `R`.
+* _saturated_: two elements of a part with no element of that part strictly between them are
+  related by the covering relation $`\lessdot` ({name}`CovBy`);
+* _symmetric_: the grades of the least and the greatest element of each part add up to $`R`.
 
 Such a decomposition is the standard tool for proving that a graded order is Sperner (no antichain
-is larger than the middle level) and has symmetric and unimodal rank numbers; these consequences
-are in `TauCeti.Order.SymmetricChainDecomposition.Sperner`. The classical examples are the
-Boolean lattice and, more generally, finite products of chains, whose explicit decomposition is
+is larger than the middle level) and has symmetric and unimodal rank numbers; these consequences are
+in {module -checked}`TauCeti.Order.SymmetricChainDecomposition.Sperner`. The classical examples are
+the Boolean lattice and, more generally, finite products of chains, whose explicit decomposition is
 due to de Bruijn, van Ebbenhorst Tengbergen and Kruyswijk.
 
-This file contains the definition and the structure of a single part: along a part the grade goes
-up by exactly one at each step, so a part whose least element has grade `r` meets exactly the
-levels `r, r + 1, …, R - r`, each in one element. In particular every element has grade at most
-`R`, and every part meets the middle level `R / 2` in exactly one element. Conversely, a partition
-into chains whose grades fill intervals `[r, R - r]` is a symmetric chain decomposition. Hence
-symmetric chain decompositions pull back along grade-preserving order isomorphisms.
+This file contains the definition and the structure of a single part: along a part the grade goes up
+by exactly one at each step, so a part whose least element has grade $`r` meets exactly the levels
+$`r, r + 1, \ldots, R - r`, each in one element. In particular every element has grade at most $`R`,
+and every part meets the middle level $`R / 2` in exactly one element. Conversely, a partition into
+chains whose grades fill intervals $`[r, R - r]` is a symmetric chain decomposition. Hence symmetric
+chain decompositions pull back along grade-preserving order isomorphisms.
 
 ## Main definitions
 
-* `Finpartition.IsSymmetricChainDecomposition`: a finite partition of `Finset.univ` is a
-  symmetric chain decomposition of total rank `R`.
+* {forward}`Finpartition.IsSymmetricChainDecomposition`: a finite partition of {name}`Finset.univ`
+  is a symmetric chain decomposition of total rank $`R`.
 
 ## Main results
 
-* `Finpartition.IsSymmetricChainDecomposition.image_grade`: the grades of the elements of a part
-  whose least element has grade `r` form the interval `[r, R - r]`.
-* `Finpartition.IsSymmetricChainDecomposition.card_of_mem_parts`: such a part has `R + 1 - 2 * r`
-  elements.
-* `Finpartition.IsSymmetricChainDecomposition.grade_le`: every element has grade at most `R`.
-* `Finpartition.IsSymmetricChainDecomposition.existsUnique_mem_grade_eq_half`: every part meets
-  the middle level `R / 2` in exactly one element.
-* `Finpartition.isSymmetricChainDecomposition_iff`: a partition is a symmetric chain decomposition
-  of total rank `R` if and only if its parts are chains whose grades fill intervals `[r, R - r]`.
-* `Finpartition.IsSymmetricChainDecomposition.comap_orderIso`: symmetric chain decompositions pull
-  back along grade-preserving order isomorphisms.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.image_grade`: the grades of the elements of a
+  part whose least element has grade $`r` form the interval $`[r, R - r]`.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.card_of_mem_parts`: such a part has
+  $`R + 1 - 2 \cdot r` elements.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.grade_le`: every element has grade at most
+  $`R`.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.existsUnique_mem_grade_eq_half`: every part
+  meets the middle level $`R / 2` in exactly one element.
+* {forward}`Finpartition.isSymmetricChainDecomposition_iff`: a partition is a symmetric chain
+  decomposition of total rank $`R` if and only if its parts are chains whose grades fill intervals
+  $`[r, R - r]`.
+* {forward}`Finpartition.IsSymmetricChainDecomposition.comap_orderIso`: symmetric chain
+  decompositions pull back along grade-preserving order isomorphisms.
 
 ## References
 
 * N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, *On the set of divisors of a
   number*, Nieuw Arch. Wiskunde (2) 23 (1951), 191–193.
-* I. Anderson, *Combinatorics of Finite Sets*, Oxford University Press, 1987, Chapter 3.
+* I. Anderson, _Combinatorics of Finite Sets_, Oxford University Press, 1987, Chapter 3.
 -/
 
 public section
@@ -72,16 +77,17 @@ namespace Finpartition
 
 variable {α : Type*} [PartialOrder α] [GradeOrder ℕ α] [Fintype α] [DecidableEq α]
 
-/-- A finite partition `P` of a finite `ℕ`-graded order is a *symmetric chain decomposition of
-total rank `R`* if every part is a chain, is saturated (two of its elements with no element of the
-part strictly between them are related by `⋖`), and is symmetric (the grades of its least and its
-greatest element add up to `R`). -/
+/-- A finite partition {lean}`P` of a finite $`\mathbb{N}`-graded order is a *symmetric chain
+decomposition of total rank {lean}`R`* if every part is a chain, is saturated (two of its elements
+with no element of the part strictly between them are related by $`\lessdot` ({name}`CovBy`)), and
+is symmetric (the grades of its least and its greatest element add up to {lean}`R`). -/
 structure IsSymmetricChainDecomposition (P : Finpartition (univ : Finset α)) (R : ℕ) : Prop where
   /-- Every part is a chain. -/
   isChain : ∀ c ∈ P.parts, IsChain (· ≤ ·) (c : Set α)
-  /-- Every part is saturated: consecutive elements of a part are related by `⋖`. -/
+  /-- Every part is saturated: consecutive elements of a part are related by $`\lessdot`
+  ({name}`CovBy`). -/
   covBy : ∀ c ∈ P.parts, ∀ x ∈ c, ∀ y ∈ c, x < y → (∀ z ∈ c, x < z → ¬z < y) → x ⋖ y
-  /-- Every part is symmetric: the grades of its least and greatest elements add up to `R`. -/
+  /-- Every part is symmetric: the grades of its least and greatest elements add up to {lean}`R`. -/
   grade_add_grade : ∀ c ∈ P.parts, ∀ x y, IsLeast (c : Set α) x → IsGreatest (c : Set α) y →
     grade ℕ x + grade ℕ y = R
 
@@ -111,20 +117,21 @@ theorem exists_mem_grade_eq (hc : c ∈ P.parts) (hx : x ∈ c) (hy : y ∈ c) (
     (hxk : grade ℕ x ≤ k) (hky : k ≤ grade ℕ y) : ∃ z ∈ c, grade ℕ z = k :=
   exists_mem_grade_eq_of_covBy (hP.covBy c hc) hx hy hxy hxk hky
 
-/-- The least and greatest elements of a part have grades `r` and `R - r`. -/
+/-- The least and greatest elements of a part have grades $`r` and $`R - r`. -/
 theorem grade_eq_sub (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x)
     (hy : IsGreatest (c : Set α) y) : grade ℕ y = R - grade ℕ x := by
   have := hP.grade_add_grade c hc x y hx hy
   omega
 
-/-- The least element of a part has grade at most `R / 2`. -/
+/-- The least element of a part has grade at most $`R / 2`. -/
 theorem grade_le_half (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x) : grade ℕ x ≤ R / 2 := by
   obtain ⟨y, hy⟩ := hP.exists_isGreatest hc
   have := hP.grade_add_grade c hc x y hx hy
   have := grade_mono (𝕆 := ℕ) (hy.2 hx.1)
   omega
 
-/-- A part whose least element has grade `r` meets exactly the levels `r, r + 1, …, R - r`. -/
+/-- A part whose least element has grade $`r` meets exactly the levels $`r, r + 1, \ldots, R - r`.
+-/
 theorem image_grade (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x) :
     c.image (grade ℕ) = Icc (grade ℕ x) (R - grade ℕ x) := by
   obtain ⟨y, hy⟩ := hP.exists_isGreatest hc
@@ -137,13 +144,14 @@ theorem image_grade (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x) :
   · rintro ⟨hxk, hky⟩
     exact hP.exists_mem_grade_eq hc hx.1 hy.1 (hy.2 hx.1) hxk hky
 
-/-- A part whose least element has grade `r` meets level `k` if and only if `r ≤ k ≤ R - r`. -/
+/-- A part whose least element has grade $`r` meets level {lean}`k` if and only if
+$`r \le k \le R - r`. -/
 theorem exists_mem_grade_eq_iff (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x) :
     (∃ z ∈ c, grade ℕ z = k) ↔ grade ℕ x ≤ k ∧ k ≤ R - grade ℕ x := by
   rw [← mem_Icc, ← hP.image_grade hc hx, mem_image]
 
-/-- The levels met by a part are symmetric about `R / 2` and form an interval: a part meeting
-level `k` meets every level between `k` and `R - k`. -/
+/-- The levels met by a part are symmetric about $`R / 2` and form an interval: a part meeting
+level {lean}`k` meets every level between {lean}`k` and $`R - k`. -/
 theorem exists_mem_grade_eq_of_mem_uIcc (hc : c ∈ P.parts) (h : ∃ z ∈ c, grade ℕ z = k) {l : ℕ}
     (hl : l ∈ uIcc k (R - k)) : ∃ z ∈ c, grade ℕ z = l := by
   obtain ⟨x, hx⟩ := hP.exists_isLeast hc
@@ -151,7 +159,7 @@ theorem exists_mem_grade_eq_of_mem_uIcc (hc : c ∈ P.parts) (h : ∃ z ∈ c, g
   rw [mem_uIcc] at hl
   omega
 
-/-- A part whose least element has grade `r` has `R + 1 - 2 * r` elements. -/
+/-- A part whose least element has grade $`r` has $`R + 1 - 2 \cdot r` elements. -/
 theorem card_of_mem_parts (hc : c ∈ P.parts) (hx : IsLeast (c : Set α) x) :
     #c = R + 1 - 2 * grade ℕ x := by
   rw [← card_image_of_injOn (hP.injOn_grade hc), hP.image_grade hc hx, Nat.card_Icc]
@@ -170,8 +178,8 @@ theorem card_add_rank_eq_two_mul_sup_grade_add_one (hc : c ∈ P.parts) :
   have := grade_mono (𝕆 := ℕ) (hy.2 hx.1)
   omega
 
-/-- Every element of a graded order with a symmetric chain decomposition of total rank `R` has
-grade at most `R`. -/
+/-- Every element of a graded order with a symmetric chain decomposition of total rank {lean}`R` has
+grade at most {lean}`R`. -/
 theorem grade_le (x : α) : grade ℕ x ≤ R := by
   have hc := P.part_mem.2 (mem_univ x)
   obtain ⟨a, ha⟩ := hP.exists_isLeast hc
@@ -179,13 +187,13 @@ theorem grade_le (x : α) : grade ℕ x ≤ R := by
   have := (hP.exists_mem_grade_eq_iff (k := grade ℕ x) hc ha).1 ⟨x, hxa, rfl⟩
   omega
 
-/-- Every part meets level `k` in at most one element. -/
+/-- Every part meets level {lean}`k` in at most one element. -/
 theorem existsUnique_mem_grade_eq (hc : c ∈ P.parts) (h : ∃ z ∈ c, grade ℕ z = k) :
     ∃! z, z ∈ c ∧ grade ℕ z = k := by
   obtain ⟨z, hz, hzk⟩ := h
   exact ⟨z, ⟨hz, hzk⟩, fun w ⟨hw, hwk⟩ ↦ hP.injOn_grade hc hw hz (hwk.trans hzk.symm)⟩
 
-/-- Every part meets the middle level `R / 2` in exactly one element. -/
+/-- Every part meets the middle level $`R / 2` in exactly one element. -/
 theorem existsUnique_mem_grade_eq_half (hc : c ∈ P.parts) :
     ∃! z, z ∈ c ∧ grade ℕ z = R / 2 := by
   refine hP.existsUnique_mem_grade_eq hc ?_
@@ -195,8 +203,8 @@ theorem existsUnique_mem_grade_eq_half (hc : c ∈ P.parts) :
 
 end IsSymmetricChainDecomposition
 
-/-- A finite partition is a symmetric chain decomposition of total rank `R` exactly when every
-part is a chain whose elements have as grades the integers of an interval `[r, R - r]`. -/
+/-- A finite partition is a symmetric chain decomposition of total rank {lean}`R` exactly when every
+part is a chain whose elements have as grades the integers of an interval $`[r, R - r]`. -/
 theorem isSymmetricChainDecomposition_iff {P : Finpartition (univ : Finset α)} {R : ℕ} :
     P.IsSymmetricChainDecomposition R ↔ ∀ c ∈ P.parts, IsChain (· ≤ ·) (c : Set α) ∧
       ∃ r, c.image (grade ℕ) = Icc r (R - r) := by
@@ -235,9 +243,10 @@ theorem isSymmetricChainDecomposition_iff {P : Finpartition (univ : Finset α)} 
     have := grade_mono (𝕆 := ℕ) (hy.2 hw)
     omega
 
-/-- **Transport along an order isomorphism.** A symmetric chain decomposition of `α` pulls back
-along a grade-preserving order isomorphism `e : β ≃o α` to a symmetric chain decomposition of `β`
-of the same total rank, whose parts are the images of the parts under `e.symm`. -/
+/-- *Transport along an order isomorphism.* A symmetric chain decomposition of {lean}`α` pulls back
+along a grade-preserving order isomorphism $`e : \beta \simeq o \alpha` to a symmetric chain
+decomposition of {lean}`β` of the same total rank, whose parts are the images of the parts under
+{lean}`e.symm`. -/
 theorem IsSymmetricChainDecomposition.comap_orderIso {β : Type*} [PartialOrder β]
     [GradeOrder ℕ β] [Fintype β] [DecidableEq β] {P : Finpartition (univ : Finset α)} {R : ℕ}
     (hP : P.IsSymmetricChainDecomposition R) (e : β ≃o α)

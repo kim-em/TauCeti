@@ -10,46 +10,54 @@ public import TauCeti.Probability.Distributions.Arcsine.Geometry
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.LogAbsCosSubCos
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arcsine law is the logarithmic equilibrium measure of the unit interval
 
-The arcsine law `arcsineMeasure` on `[0, 1]` has constant logarithmic potential there:
-`∫ log |x - y| d arcsineMeasure (y) = -log 4` for every `x ∈ [0, 1]`. Writing `x = (1 + cos φ) / 2`
-and `y = (1 + cos θ) / 2` with `θ` uniform on the circle, this is the classical integral
-`∫₀^{2π} log |cos φ - cos θ| dθ = -2π log 2` (`Real.integral_log_abs_cos_sub_cos`), transported
-to the arcsine law by `integral_arcsineMeasure_eq_intervalIntegral`.
+The arcsine law {forward_lean (ns := TauCeti.Probability)}`arcsineMeasure` on $`[0, 1]` has constant
+logarithmic potential there: $`\int \log |x - y| \, d\operatorname{arcsineMeasure}(y) = -\log 4` for
+every $`x \in [0, 1]`. Writing $`x = (1 + \cos \varphi) / 2` and $`y = (1 + \cos \theta) / 2` with
+$`\theta` uniform on the circle, this is the classical integral
+$`\int_0^{2\pi} \log |\cos \varphi - \cos \theta| \, d\theta = -2\pi \log 2`
+({name}`Real.integral_log_abs_cos_sub_cos`), transported to the arcsine law by
+{name (full := TauCeti.Probability.integral_arcsineMeasure_eq_intervalIntegral)}`integral_arcsineMeasure_eq_intervalIntegral`.
 
-Consequently `∫∫ log |x - y| = -log 4` for the arcsine law, and by the conditional positive
-definiteness of the logarithmic kernel (`integral_log_abs_sub_add_le`) every atomless probability
-measure on `[0, 1]` with integrable logarithmic kernel has `∫∫ log |x - y| ≤ -log 4`, with
-equality only for the arcsine law. In the language of potential theory, the arcsine law is the
-equilibrium measure of `[0, 1]`, whose logarithmic capacity is `exp (-log 4) = 1 / 4`
-(Anderson–Guionnet–Zeitouni, §2.6; Ransford, *Potential Theory in the Complex Plane*,
-Theorem 5.3.5).
+Consequently $`\iint \log |x - y| = -\log 4` for the arcsine law, and by the conditional positive
+definiteness of the logarithmic kernel
+({name (full := MeasureTheory.integral_log_abs_sub_add_le)}`integral_log_abs_sub_add_le`) every
+atomless probability measure on $`[0, 1]` with integrable logarithmic kernel has
+$`\iint \log |x - y| \le -\log 4`, with equality only for the arcsine law. In the language of
+potential theory, the arcsine law is the equilibrium measure of $`[0, 1]`, whose logarithmic
+capacity is $`\exp (-\log 4) = 1 / 4` (Anderson–Guionnet–Zeitouni, §2.6; Ransford, _Potential Theory
+in the Complex Plane_, Theorem 5.3.5).
 
 ## Main results
 
-* `TauCeti.Probability.integral_log_abs_sub_arcsineMeasure`: the potential of the arcsine law is
-  `-log 4` on `[0, 1]`.
-* `TauCeti.Probability.integrable_log_abs_sub_arcsineMeasure`: the logarithmic kernel at every
-  point is integrable against the arcsine law.
-* `TauCeti.Probability.integral_norm_log_abs_sub_arcsineMeasure`: on `[0, 1]` its absolute value
-  integrates to `log 4`.
-* `TauCeti.Probability.integrable_log_abs_sub_prod_arcsineMeasure`: the logarithmic kernel is
-  integrable against `μ ⊗ arcsineMeasure` for every finite measure `μ` carried by `[0, 1]`.
-* `TauCeti.Probability.integral_log_abs_sub_prod_arcsineMeasure_of_ae`: the mixed energy
-  `∫∫ log |x - y| d(μ ⊗ arcsineMeasure) = -log 4` of a probability measure `μ` carried by `[0, 1]`.
-* `TauCeti.Probability.integral_log_abs_sub_prod_arcsineMeasure`: the logarithmic energy
-  identity `∫∫ log |x - y| = -log 4`.
-* `TauCeti.Probability.integral_log_abs_sub_prod_le_neg_log_four` and
-  `TauCeti.Probability.integral_log_abs_sub_prod_eq_neg_log_four_iff`: the extremal property and
-  its uniqueness.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_arcsineMeasure`: the potential of the arcsine
+  law is $`-\log 4` on $`[0, 1]`.
+* {forward}`TauCeti.Probability.integrable_log_abs_sub_arcsineMeasure`: the logarithmic kernel at
+  every point is integrable against the arcsine law.
+* {forward}`TauCeti.Probability.integral_norm_log_abs_sub_arcsineMeasure`: on $`[0, 1]` its absolute
+  value integrates to $`\log 4`.
+* {forward}`TauCeti.Probability.integrable_log_abs_sub_prod_arcsineMeasure`: the logarithmic kernel
+  is integrable against $`\mu \otimes \operatorname{arcsineMeasure}` for every finite measure $`\mu`
+  carried by $`[0, 1]`.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_prod_arcsineMeasure_of_ae`: the mixed energy
+  $`\iint \log |x - y| \, d(\mu \otimes \operatorname{arcsineMeasure}) = -\log 4` of a probability
+  measure $`\mu` carried by $`[0, 1]`.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_prod_arcsineMeasure`: the logarithmic energy
+  identity $`\iint \log |x - y| = -\log 4`.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_prod_le_neg_log_four` and
+  {forward}`TauCeti.Probability.integral_log_abs_sub_prod_eq_neg_log_four_iff`: the extremal
+  property and its uniqueness.
 
 ## References
 
-* T. Ransford, *Potential Theory in the Complex Plane*, Cambridge University Press, 1995, §5.3.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §2.6.
+* T. Ransford, _Potential Theory in the Complex Plane_, Cambridge University Press, 1995, §5.3.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §2.6.
 -/
 
 public section
@@ -60,8 +68,8 @@ open MeasureTheory Real Set Filter
 
 namespace TauCeti.Probability
 
-/-- **The logarithmic potential of the arcsine law.** For `x ∈ [0, 1]`,
-`∫ log |x - y| d arcsineMeasure (y) = -log 4`. -/
+/-- *The logarithmic potential of the arcsine law.* For $`x \in [0, 1]`,
+$`\int \log |x - y| \, d\operatorname{arcsineMeasure}(y) = -\log 4`. -/
 theorem integral_log_abs_sub_arcsineMeasure {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
     ∫ y, Real.log |x - y| ∂arcsineMeasure = -Real.log 4 := by
   set φ := arccos (2 * x - 1)
@@ -98,8 +106,8 @@ theorem integrable_log_abs_sub_arcsineMeasure (x : ℝ) :
     rw [← Measure.restrict_eq_self_of_ae_mem ae_mem_Icc_arcsineMeasure]
     exact hcont.integrableOn_Icc
 
-/-- For `x ∈ [0, 1]` the absolute logarithmic kernel has integral `log 4` against the arcsine
-law, since `log |x - y| ≤ 0` on the unit square. -/
+/-- For $`x \in [0, 1]` the absolute logarithmic kernel has integral {lean}`log 4` against the
+arcsine law, since $`\log |x - y| \le 0` on the unit square. -/
 theorem integral_norm_log_abs_sub_arcsineMeasure {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
     ∫ y, ‖Real.log |x - y|‖ ∂arcsineMeasure = Real.log 4 := by
   have hae : (fun y ↦ ‖Real.log |x - y|‖) =ᵐ[arcsineMeasure] fun y ↦ -Real.log |x - y| := by
@@ -109,8 +117,8 @@ theorem integral_norm_log_abs_sub_arcsineMeasure {x : ℝ} (hx : x ∈ Icc (0 : 
     constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
   rw [integral_congr_ae hae, integral_neg, integral_log_abs_sub_arcsineMeasure hx, neg_neg]
 
-/-- The logarithmic kernel is integrable against `μ ⊗ arcsineMeasure` for every finite measure
-`μ` carried by `[0, 1]`. -/
+/-- The logarithmic kernel is integrable against $`\mu \otimes \operatorname{arcsineMeasure}` for
+every finite measure {lean}`μ` carried by $`[0, 1]`. -/
 theorem integrable_log_abs_sub_prod_arcsineMeasure {μ : Measure ℝ} [IsFiniteMeasure μ]
     (hμ : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) 1) :
     Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod arcsineMeasure) := by
@@ -121,8 +129,8 @@ theorem integrable_log_abs_sub_prod_arcsineMeasure {μ : Measure ℝ} [IsFiniteM
   filter_upwards [hμ] with x hx
   exact (integral_norm_log_abs_sub_arcsineMeasure hx).symm
 
-/-- Against a probability measure carried by `[0, 1]`, the arcsine potential integrates to
-`-log 4`. -/
+/-- Against a probability measure carried by $`[0, 1]`, the arcsine potential integrates to
+$`-\log 4`. -/
 theorem integral_log_abs_sub_prod_arcsineMeasure_of_ae {μ : Measure ℝ}
     [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) 1) :
     ∫ z, Real.log |z.1 - z.2| ∂μ.prod arcsineMeasure = -Real.log 4 := by
@@ -130,13 +138,14 @@ theorem integral_log_abs_sub_prod_arcsineMeasure_of_ae {μ : Measure ℝ}
   rw [integral_congr_ae (hμ.mono fun x hx ↦ integral_log_abs_sub_arcsineMeasure hx)]
   simp
 
-/-- **The logarithmic energy of the arcsine law.** `∫∫ log |x - y| = -log 4`. -/
+/-- *The logarithmic energy of the arcsine law.* $`\iint \log |x - y| = -\log 4`. -/
 theorem integral_log_abs_sub_prod_arcsineMeasure :
     ∫ z, Real.log |z.1 - z.2| ∂arcsineMeasure.prod arcsineMeasure = -Real.log 4 :=
   integral_log_abs_sub_prod_arcsineMeasure_of_ae ae_mem_Icc_arcsineMeasure
 
-/-- **The arcsine law maximizes `∫∫ log |x - y|` on `[0, 1]`.** Every atomless probability measure
-carried by `[0, 1]` whose logarithmic kernel is integrable has `∫∫ log |x - y| ≤ -log 4`. -/
+/-- *The arcsine law maximizes $`\iint \log |x - y|` on $`[0, 1]`.* Every atomless probability
+measure carried by $`[0, 1]` whose logarithmic kernel is integrable has
+$`\iint \log |x - y| \le -\log 4`. -/
 theorem integral_log_abs_sub_prod_le_neg_log_four {μ : Measure ℝ} [IsProbabilityMeasure μ]
     [NullSingletonClass μ] (hμ : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) 1)
     (hint : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
@@ -147,9 +156,9 @@ theorem integral_log_abs_sub_prod_le_neg_log_four {μ : Measure ℝ} [IsProbabil
     integral_log_abs_sub_prod_arcsineMeasure_of_ae hμ] at h
   linarith
 
-/-- **Uniqueness of the equilibrium measure of `[0, 1]`.** Among atomless probability measures
-carried by `[0, 1]`, the arcsine law is the only one with `∫∫ log |x - y| = -log 4`. A measure
-whose logarithmic kernel is not integrable has `∫∫ log |x - y| = 0` by convention. -/
+/-- *Uniqueness of the equilibrium measure of $`[0, 1]`.* Among atomless probability measures
+carried by $`[0, 1]`, the arcsine law is the only one with $`\iint \log |x - y| = -\log 4`. A
+measure whose logarithmic kernel is not integrable has $`\iint \log |x - y| = 0` by convention. -/
 theorem integral_log_abs_sub_prod_eq_neg_log_four_iff {μ : Measure ℝ} [IsProbabilityMeasure μ]
     [NullSingletonClass μ] (hμ : ∀ᵐ x ∂μ, x ∈ Icc (0 : ℝ) 1) :
     ∫ z, Real.log |z.1 - z.2| ∂μ.prod μ = -Real.log 4 ↔ μ = arcsineMeasure := by

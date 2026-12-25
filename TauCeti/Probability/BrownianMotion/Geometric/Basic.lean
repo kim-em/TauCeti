@@ -8,64 +8,75 @@ module
 public import TauCeti.Probability.BrownianMotion.ExponentialMartingale
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric Brownian motion
 
-For a Brownian motion `W`, an initial value `s`, a drift `μ` and a volatility `σ`, the
-**geometric Brownian motion**
+For a Brownian motion $`W`, an initial value $`s`, a drift $`\mu` and a volatility $`\sigma`, the
+*geometric Brownian motion*
 
-`S_t = s * exp ((μ - σ² / 2) t + σ W_t)`
+$`S_t = s \cdot \exp((\mu - \sigma^2 / 2)(t) + \sigma(W_t))`
 
-(`TauCeti.Probability.geometricBrownianMotion s μ σ W`) is the explicit solution of the linear
-stochastic differential equation `dS_t = μ S_t dt + σ S_t dW_t` with constant coefficients. It is
-the stock price of the Black–Scholes market. This file develops it from its explicit formula; the
-statement that it solves the differential equation needs Itô calculus and is not proved here.
+({forward_lean}`TauCeti.Probability.geometricBrownianMotion s μ σ W`) is the explicit solution of
+the linear stochastic differential equation $`dS_t = \mu S_t \, dt + \sigma S_t \, dW_t` with
+constant coefficients. It is the stock price of the Black–Scholes market. This file develops it from
+its explicit formula; the statement that it solves the differential equation needs Itô calculus and
+is not proved here.
 
-The main tool is the factorisation `S_t = s e^{μ t} Z_t` through the exponential martingale
-`Z_t = exp (σ W_t - σ² t / 2)`, and more generally, for every real `q`,
+The main tool is the factorisation $`S_t = s e^{\mu t} Z_t` through the exponential martingale
+$`Z_t = \exp(\sigma(W_t) - \sigma^2(t) / 2)`, and more generally, for every real $`q`,
 
-`S_t ^ q = s ^ q * exp ((q μ + q (q - 1) σ² / 2) t) * exp (q σ W_t - q² σ² t / 2)`.
+$`S_t^q = s^q \cdot \exp((q(\mu) + q(q - 1, \sigma^2) / 2)(t)) \cdot \exp(q(\sigma, W_t) - q^2(\sigma^2, t) / 2)`.
 
-From it we read off the moments of every real order, finite `Lᵖ` norms, the martingale property
-of the discounted process `e^{-μ t} S_t` and the conditional moments `E[S_t ^ q | ℱ_u]`. For
-`s > 0` the law of `S_t` is log-normal.
+From it we read off the moments of every real order, finite $`L^p` norms, the martingale property of
+the discounted process $`e^{-\mu t} S_t` and the conditional moments $`E[S_t^q | \mathcal{F}_u]`.
+For $`s > 0` the law of $`S_t` is log-normal.
 
 ## Main declarations
 
-* `TauCeti.Probability.geometricBrownianMotion`: the process `s * exp ((μ - σ² / 2) t + σ W_t)`.
-* `TauCeti.Probability.geometricBrownianMotion_sub_mul_min`: the change of drift that accompanies
-  a change of the driving process `W_t` to `W_t - θ t`.
-* `TauCeti.Probability.geometricBrownianMotion_eq_riskNeutral`: the change of drift from `μ` to
-  `r` that the Black–Scholes risk-neutral measure induces.
-* `TauCeti.Probability.rpow_geometricBrownianMotion`: real powers of `S_t` as multiples of
+* {forward}`TauCeti.Probability.geometricBrownianMotion`: the process
+  $`s \cdot \exp((\mu - \sigma^2 / 2)(t) + \sigma(W_t))`.
+* {forward}`TauCeti.Probability.geometricBrownianMotion_sub_mul_min`: the change of drift that
+  accompanies a change of the driving process $`W_t` to $`W_t - \theta t`.
+* {forward}`TauCeti.Probability.geometricBrownianMotion_eq_riskNeutral`: the change of drift from
+  $`\mu` to $`r` that the Black–Scholes risk-neutral measure induces.
+* {forward}`TauCeti.Probability.rpow_geometricBrownianMotion`: real powers of $`S_t` as multiples of
   exponential martingales.
-* `TauCeti.Probability.abs_geometricBrownianMotion`: taking absolute values replaces `s` by `|s|`.
-* `TauCeti.Probability.abs_rpow_geometricBrownianMotion`: absolute powers as multiples of
-  exponential martingales, without a sign restriction on `s`.
-* `ProbabilityTheory.IsPreBrownianReal.hasLaw_geometricBrownianMotion`: for `s > 0`, `S_t` is
-  log-normal with log-mean `log s + (μ - σ² / 2) t` and log-variance `σ² t`.
-* `ProbabilityTheory.IsPreBrownianReal.integral_geometricBrownianMotion`: `E[S_t] = s e^{μ t}`.
-* `ProbabilityTheory.IsPreBrownianReal.memLp_geometricBrownianMotion`: `S_t ∈ Lᵖ` for `p < ∞`.
-* `ProbabilityTheory.IsPreBrownianReal.memLp_of_geometricBrownianMotion_bound`: a measurable
-  value bounded by a polynomial in `S_t` belongs to every finite `Lᵖ` space.
-* `ProbabilityTheory.IsPreBrownianReal.integral_rpow_geometricBrownianMotion`:
-  `E[S_t ^ q] = s ^ q exp ((q μ + q (q - 1) σ² / 2) t)` for real `q`.
-* `ProbabilityTheory.IsPreBrownianReal.integral_sq_geometricBrownianMotion`:
-  `E[S_t²] = s² exp ((2 μ + σ²) t)`.
-* `ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_geometricBrownianMotion_iff`: for
-  `s ≠ 0`, `E[S_t²] → 0` as `t → ∞` if and only if `μ + σ² / 2 < 0` (mean-square stability).
-* `TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_geometricBrownianMotion`:
-  the discounted process `e^{-μ t} S_t` is a martingale.
-* `TauCeti.Probability.IsFilteredPreBrownianReal.condExp_rpow_geometricBrownianMotion`: the
-  conditional moments `E[S_t ^ q | ℱ_u] = exp ((q μ + q (q - 1) σ² / 2) (t - u)) S_u ^ q`.
+* {forward}`TauCeti.Probability.abs_geometricBrownianMotion`: taking absolute values replaces $`s`
+  by $`|s|`.
+* {forward}`TauCeti.Probability.abs_rpow_geometricBrownianMotion`: absolute powers as multiples of
+  exponential martingales, without a sign restriction on $`s`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_geometricBrownianMotion`: for $`s > 0`,
+  $`S_t` is log-normal with log-mean $`\log s + (\mu - \sigma^2 / 2) t` and log-variance
+  $`\sigma^2 t`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_geometricBrownianMotion`:
+  $`E[S_t] = s e^{\mu t}`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.memLp_geometricBrownianMotion`: $`S_t \in L^p` for
+  $`p < \infty`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.memLp_of_geometricBrownianMotion_bound`: a
+  measurable value bounded by a polynomial in $`S_t` belongs to every finite $`L^p` space.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_rpow_geometricBrownianMotion`:
+  $`E[S_t^q] = s^q \exp ((q \mu + q (q - 1) \sigma^2 / 2) t)` for real $`q`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_sq_geometricBrownianMotion`:
+  $`E[S_t^2] = s^2 \exp ((2 \mu + \sigma^2) t)`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_geometricBrownianMotion_iff`:
+  for $`s \ne 0`, $`E[S_t^2] \to 0` as $`t \to \infty` if and only if $`\mu + \sigma^2 / 2 < 0`
+  (mean-square stability).
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_geometricBrownianMotion`:
+  the discounted process $`e^{-\mu t} S_t` is a martingale.
+* {forward}`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_rpow_geometricBrownianMotion`: the
+  conditional moments
+  $`E[S_t^q | \mathcal{F}_u] = \exp ((q \mu + q (q - 1) \sigma^2 / 2) (t - u)) S_u^q`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §5.6.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §5.6.
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §3.4.2 and §4.4.
-* P. E. Kloeden and E. Platen, *Numerical Solution of Stochastic Differential Equations*,
+* P. E. Kloeden and E. Platen, _Numerical Solution of Stochastic Differential Equations_,
   Springer, 1992, §6.3, pp. 234–235 (mean-square stability of the linear equation).
 -/
 
@@ -80,12 +91,12 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {s : ℝ}
 
-/-- The **geometric Brownian motion** `s * exp ((μ - σ² / 2) t + σ W_t)` driven by `W`, with
-initial value `s`, drift `μ` and volatility `σ`. -/
+/-- The *geometric Brownian motion* $`s \cdot \exp((\mu - \sigma^2 / 2)(t) + \sigma(W_t))` driven by
+{lean}`W`, with initial value {lean}`s`, drift {lean}`μ` and volatility {lean}`σ`. -/
 def geometricBrownianMotion (s μ σ : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
   s * exp ((μ - σ ^ 2 / 2) * t + σ * W t ω)
 
-/-- Unfolding lemma for `geometricBrownianMotion`. -/
+/-- Unfolding lemma for {name}`geometricBrownianMotion`. -/
 theorem geometricBrownianMotion_def (s μ σ : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
     geometricBrownianMotion s μ σ W t ω = s * exp ((μ - σ ^ 2 / 2) * t + σ * W t ω) :=
   (rfl)
@@ -96,25 +107,26 @@ theorem geometricBrownianMotion_pos (hs : 0 < s) (μ σ : ℝ) (W : ℝ≥0 → 
   rw [geometricBrownianMotion_def]
   positivity
 
-/-- From time `u` to time `t` a geometric Brownian motion is multiplied by the exponential of
-`(μ - σ² / 2) (t - u) + σ (W_t - W_u)`. -/
+/-- From time {lean}`u` to time {lean}`t` a geometric Brownian motion is multiplied by the
+exponential of $`(\mu - \sigma^2 / 2) (t - u) + \sigma (W_t - W_u)`. -/
 theorem geometricBrownianMotion_eq_mul (s μ σ : ℝ) (W : ℝ≥0 → Ω → ℝ) (u t : ℝ≥0) (ω : Ω) :
     geometricBrownianMotion s μ σ W t ω = geometricBrownianMotion s μ σ W u ω *
       exp ((μ - σ ^ 2 / 2) * (t - u) + σ * (W t ω - W u ω)) := by
   rw [geometricBrownianMotion_def, geometricBrownianMotion_def, mul_assoc, ← exp_add]
   ring_nf
 
-/-- A geometric Brownian motion is its initial value, grown at the rate `μ`, times the exponential
-martingale `exp (σ W_t - σ² t / 2)`. -/
+/-- A geometric Brownian motion is its initial value, grown at the rate {lean}`μ`, times the
+exponential martingale $`\exp(\sigma(W_t) - \sigma^2(t) / 2)`. -/
 theorem geometricBrownianMotion_eq_mul_exponentialMartingale (s μ σ : ℝ) (W : ℝ≥0 → Ω → ℝ)
     (t : ℝ≥0) (ω : Ω) :
     geometricBrownianMotion s μ σ W t ω = s * exp (μ * t) * exponentialMartingale σ W t ω := by
   rw [geometricBrownianMotion_def, exponentialMartingale_def, mul_assoc, ← exp_add]
   ring_nf
 
-/-- **Change of drift.** Up to a horizon `T`, the geometric Brownian motion with drift `μ` driven
-by `W` is the geometric Brownian motion with drift `μ + σ θ` driven by `t ↦ W_t - θ min(t, T)`. This
-is the process that Girsanov's theorem turns into a Brownian motion under a change of measure. -/
+/-- *Change of drift.* Up to a horizon {lean}`T`, the geometric Brownian motion with drift {lean}`μ`
+driven by {lean}`W` is the geometric Brownian motion with drift $`\mu + \sigma \theta` driven by
+$`t \mapsto W_t - \theta \min(t, T)`. This is the process that Girsanov's theorem turns into a
+Brownian motion under a change of measure. -/
 theorem geometricBrownianMotion_sub_mul_min (s μ σ θ : ℝ) (W : ℝ≥0 → Ω → ℝ) {t T : ℝ≥0}
     (htT : t ≤ T) (ω : Ω) :
     geometricBrownianMotion s (μ + σ * θ) σ (fun t ω ↦ W t ω - θ * (min t T : ℝ≥0)) t ω =
@@ -122,9 +134,11 @@ theorem geometricBrownianMotion_sub_mul_min (s μ σ θ : ℝ) (W : ℝ≥0 → 
   rw [geometricBrownianMotion_def, geometricBrownianMotion_def, min_eq_left htT]
   ring_nf
 
-/-- Up to the horizon `T`, the geometric Brownian motion with drift `μ` driven by `W` is the one
-with drift `r` driven by `W_t + κ min(t, T)`, `κ = (μ - r) / σ`. In the Black–Scholes market the
-latter driving process is a Brownian motion under the risk-neutral measure `P.tilted (-κ W_T ·)`. -/
+/-- Up to the horizon {lean}`T`, the geometric Brownian motion with drift {lean}`μ` driven by
+{lean}`W` is the one with drift {lean}`r` driven by $`W_t + \kappa \min(t, T)`,
+$`\kappa = (\mu - r) / \sigma`. In the Black–Scholes market the latter driving process is a Brownian
+motion under the risk-neutral measure $`P` tilted by $`\omega \mapsto -\kappa W_T(\omega)`
+({name}`MeasureTheory.Measure.tilted`). -/
 theorem geometricBrownianMotion_eq_riskNeutral (s μ r : ℝ) {σ : ℝ} (hσ : σ ≠ 0)
     {W : ℝ≥0 → Ω → ℝ} {t T : ℝ≥0} (htT : t ≤ T) (ω : Ω) :
     geometricBrownianMotion s μ σ W t ω = geometricBrownianMotion s r σ
@@ -134,8 +148,9 @@ theorem geometricBrownianMotion_eq_riskNeutral (s μ r : ℝ) {σ : ℝ} (hσ : 
     ring
   rw [← geometricBrownianMotion_sub_mul_min s μ σ (-((μ - r) / σ)) W htT ω, hr]
 
-/-- A real power `S_t ^ q` of a geometric Brownian motion is
-`s ^ q exp ((q μ + q (q - 1) σ² / 2) t)` times the exponential martingale with parameter `q σ`. -/
+/-- A real power $`S_t^q` of a geometric Brownian motion is
+$`s^q \exp ((q \mu + q (q - 1) \sigma^2 / 2) t)` times the exponential martingale with parameter
+$`q \sigma`. -/
 theorem rpow_geometricBrownianMotion (s μ σ q : ℝ) (W : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
     geometricBrownianMotion s μ σ W t ω ^ q = s ^ q * exp ((q * μ + q * (q - 1) * σ ^ 2 / 2) * t) *
       exponentialMartingale (q * σ) W t ω := by
@@ -169,7 +184,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ}
 
-/-- A geometric Brownian motion driven by a process adapted to `ℱ` is adapted to `ℱ`. -/
+/-- A geometric Brownian motion driven by a process adapted to {lean}`ℱ` is adapted to {lean}`ℱ`. -/
 theorem stronglyAdapted_geometricBrownianMotion (hW : Adapted ℱ W) (s μ σ : ℝ) :
     StronglyAdapted ℱ (geometricBrownianMotion s μ σ W) := fun t ↦ by
   simp_rw [funext (geometricBrownianMotion_def s μ σ W t)]
@@ -189,8 +204,8 @@ theorem ae_geometricBrownianMotion_zero (hB : IsPreBrownianReal B P) (s μ σ : 
   filter_upwards [hB.eval_zero_ae_eq_zero] with ω hω
   simp [geometricBrownianMotion_def, hω]
 
-/-- **The law of geometric Brownian motion.** For `s > 0`, `S_t` is log-normal with log-mean
-`log s + (μ - σ² / 2) t` and log-variance `σ² t`. -/
+/-- *The law of geometric Brownian motion.* For $`s > 0`, $`S_t` is log-normal with log-mean
+$`\log s + (\mu - \sigma^2 / 2) t` and log-variance $`\sigma^2 t`. -/
 theorem hasLaw_geometricBrownianMotion (hB : IsPreBrownianReal B P) (hs : 0 < s) (μ σ : ℝ)
     (t : ℝ≥0) :
     HasLaw (geometricBrownianMotion s μ σ B t)
@@ -216,12 +231,11 @@ theorem memLp_geometricBrownianMotion (hB : IsPreBrownianReal B P) (s μ σ : �
   simp_rw [funext (geometricBrownianMotion_eq_mul_exponentialMartingale s μ σ B t)]
   exact (hB.memLp_exponentialMartingale σ t hp).const_mul _
 
-/-- At a deterministic time, a measurable random variable bounded by a polynomial in a
-geometric Brownian stock belongs to every finite `Lᵖ` space. No positivity of the initial
-stock, path regularity, or filtration is required; the growth exponent may be any real.
-For nonpositive initial stock `s ≤ 0`, `hbound` uses Mathlib's signed/zero `Real.rpow`
-conventions, not `|S_t| ^ p`, so it can degenerate rather than express polynomial growth
-in the absolute spot. -/
+/-- At a deterministic time, a measurable random variable bounded by a polynomial in a geometric
+Brownian stock belongs to every finite $`L^p` space. No positivity of the initial stock, path
+regularity, or filtration is required; the growth exponent may be any real. For nonpositive initial
+stock $`s \le 0`, {lean}`hbound` uses Mathlib's signed/zero {name}`Real.rpow` conventions, not
+$`|S_t|^p`, so it can degenerate rather than express polynomial growth in the absolute spot. -/
 theorem memLp_of_geometricBrownianMotion_bound
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
     (hB : IsPreBrownianReal B P) {s μ σ p A : ℝ} {t : ℝ≥0} {f : Ω → ℝ}
@@ -241,7 +255,7 @@ theorem integrable_geometricBrownianMotion (hB : IsPreBrownianReal B P) (s μ σ
     Integrable (geometricBrownianMotion s μ σ B t) P :=
   memLp_one_iff_integrable.1 (hB.memLp_geometricBrownianMotion s μ σ t ENNReal.one_ne_top)
 
-/-- **The mean of geometric Brownian motion.** `E[S_t] = s e^{μ t}`. -/
+/-- *The mean of geometric Brownian motion.* $`E[S_t] = s e^{\mu t}`. -/
 theorem integral_geometricBrownianMotion (hB : IsPreBrownianReal B P) (s μ σ : ℝ) (t : ℝ≥0) :
     ∫ ω, geometricBrownianMotion s μ σ B t ω ∂P = s * exp (μ * t) := by
   simp_rw [geometricBrownianMotion_eq_mul_exponentialMartingale, integral_const_mul,
@@ -254,8 +268,8 @@ theorem integrable_rpow_geometricBrownianMotion (hB : IsPreBrownianReal B P)
   simp_rw [rpow_geometricBrownianMotion]
   exact (hB.integrable_exponentialMartingale _ t).const_mul _
 
-/-- **The moments of geometric Brownian motion.** For every real `q`,
-`E[S_t ^ q] = s ^ q exp ((q μ + q (q - 1) σ² / 2) t)`. -/
+/-- *The moments of geometric Brownian motion.* For every real {lean}`q`,
+$`E[S_t^q] = s^q \exp ((q \mu + q (q - 1) \sigma^2 / 2) t)`. -/
 theorem integral_rpow_geometricBrownianMotion (hB : IsPreBrownianReal B P)
     (s μ σ q : ℝ) (t : ℝ≥0) :
     ∫ ω, geometricBrownianMotion s μ σ B t ω ^ q ∂P =
@@ -263,7 +277,7 @@ theorem integral_rpow_geometricBrownianMotion (hB : IsPreBrownianReal B P)
   simp_rw [rpow_geometricBrownianMotion, integral_const_mul,
     hB.integral_exponentialMartingale, mul_one]
 
-/-- **The second moment of geometric Brownian motion.** `E[S_t²] = s² e^{(2 μ + σ²) t}`. -/
+/-- *The second moment of geometric Brownian motion.* $`E[S_t^2] = s^2 e^{(2 \mu + \sigma^2) t}`. -/
 theorem integral_sq_geometricBrownianMotion (hB : IsPreBrownianReal B P) (s μ σ : ℝ) (t : ℝ≥0) :
     ∫ ω, geometricBrownianMotion s μ σ B t ω ^ 2 ∂P = s ^ 2 * exp ((2 * μ + σ ^ 2) * t) := by
   have h2 := hB.integral_rpow_geometricBrownianMotion s μ σ 2 t
@@ -273,9 +287,9 @@ theorem integral_sq_geometricBrownianMotion (hB : IsPreBrownianReal B P) (s μ �
   ring
 
 open Filter Topology in
-/-- **Mean-square stability of the linear equation `dS = μ S dt + σ S dW`.** For `s ≠ 0`, the
-second moment of geometric Brownian motion tends to `0` as `t → ∞` if and only if
-`μ + σ² / 2 < 0`. -/
+/-- *Mean-square stability of the linear equation $`dS = \mu S \, dt + \sigma S \, dW`.* For
+$`s \ne 0`, the second moment of geometric Brownian motion tends to $`0` as $`t \to \infty` if and
+only if $`\mu + \sigma^2 / 2 < 0`. -/
 theorem tendsto_integral_sq_geometricBrownianMotion_iff (hB : IsPreBrownianReal B P) (hs : s ≠ 0)
     (μ σ : ℝ) :
     Tendsto (fun t ↦ ∫ ω, geometricBrownianMotion s μ σ B t ω ^ 2 ∂P) atTop (𝓝 0) ↔
@@ -295,8 +309,8 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ} {s : ℝ}
 
-/-- **The discounted geometric Brownian motion is a martingale.** For a Brownian motion relative
-to `ℱ`, the process `e^{-μ t} S_t` is a martingale relative to `ℱ`. -/
+/-- *The discounted geometric Brownian motion is a martingale.* For a Brownian motion relative
+to {lean}`ℱ`, the process $`e^{-\mu t} S_t` is a martingale relative to {lean}`ℱ`. -/
 theorem martingale_discounted_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ σ : ℝ) :
     Martingale (fun (t : ℝ≥0) ω ↦ exp (-(μ * t)) * geometricBrownianMotion s μ σ W t ω) ℱ P := by
@@ -309,8 +323,8 @@ theorem martingale_discounted_geometricBrownianMotion (hW : IsFilteredPreBrownia
   rw [h]
   exact (hW.martingale_exponentialMartingale σ).smul s
 
-/-- **The conditional moments of geometric Brownian motion.** For `u ≤ t` and every real
-`q`, `E[S_t ^ q | ℱ_u] = exp ((q μ + q (q - 1) σ² / 2) (t - u)) S_u ^ q`. -/
+/-- *The conditional moments of geometric Brownian motion.* For $`u \le t` and every real
+{lean}`q`, $`E[S_t^q | \mathcal{F}_u] = \exp ((q \mu + q (q - 1) \sigma^2 / 2) (t - u)) S_u^q`. -/
 theorem condExp_rpow_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ σ q : ℝ) {u t : ℝ≥0} (hut : u ≤ t) :
     P[fun ω ↦ geometricBrownianMotion s μ σ W t ω ^ q | ℱ u] =ᵐ[P]

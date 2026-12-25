@@ -19,59 +19,69 @@ import TauCeti.Probability.BrownianMotion.Integral.Energy.Bound
 import TauCeti.Probability.Finance.SimpleStrategy.Refinement
 import TauCeti.Probability.Process.ContinuousAE
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Itô integrals against Brownian motion: specification, algebra, and uniqueness
 
-`TauCeti.Probability.IsItoIntegral ℱ P W H I` says that `I` is an Itô integral of the integrand
-`H` against `W`. The integrand is predictable and the paths of `I` are almost surely continuous.
-Moreover, for every time `t` some simple holdings on nondecreasing deterministic grids (allowing
-repeated dates), with heights known at the left endpoints of their intervals, approximate `H` on
-`(0,t]` in square energy in probability, while their elementary integrals at `t` converge in
-probability to `I t`. Square energy is a lower Lebesgue integral, so an infinite energy is never
-read as the default value zero of a divergent Bochner integral. The heights need not be bounded;
-bounded approximants are a special case, and under `[IsFiniteMeasure P]` clipping yields
-bounded `TauCeti.ElementaryIntegrand` witnesses (`IsItoIntegral.exists_elementaryIntegrand_approx`
-and `isItoIntegral_iff_exists_elementaryIntegrand_approx`).
+{forward_lean}`TauCeti.Probability.IsItoIntegral ℱ P W H I` says that $`I` is an Itô integral of the
+integrand $`H` against $`W`. The integrand is predictable and the paths of $`I` are almost surely
+continuous. Moreover, for every time $`t` some simple holdings on nondecreasing deterministic grids
+(allowing repeated dates), with heights known at the left endpoints of their intervals, approximate
+$`H` on $`(0,t]` in square energy in probability, while their elementary integrals at $`t` converge
+in probability to $`I(t)`. Square energy is a lower Lebesgue integral, so an infinite energy is
+never read as the default value zero of a divergent Bochner integral. The heights need not be
+bounded; bounded approximants are a special case, and under
+{forward_lean (ns := TauCeti.Probability)}`[MeasureTheory.IsFiniteMeasure P]` clipping yields
+bounded {name}`TauCeti.ElementaryIntegrand` witnesses
+({forward (full := TauCeti.Probability.IsItoIntegral.exists_elementaryIntegrand_approx)}`IsItoIntegral.exists_elementaryIntegrand_approx`
+and
+{forward (full := TauCeti.Probability.isItoIntegral_iff_exists_elementaryIntegrand_approx)}`isItoIntegral_iff_exists_elementaryIntegrand_approx`).
 
 Against a pre-Brownian motion relative to the filtration, the elementary integrals of any simple
 holdings on nondecreasing deterministic grids (allowing repeated dates) with left-measurable heights
-approximating the integrand on `(0,t]` in square energy in probability converge in probability to
-the Itô integral at `t` (`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains`), and
-also at every earlier time (`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains_of_le`);
-so any limit in probability of them agrees almost surely with the Itô integral at `t`
-(`TauCeti.Probability.IsItoIntegral.ae_eq_of_tendstoInMeasure`). Such approximants and the ones
-witnessing the Itô integral are compared on one common grid. Their difference has square energy
-converging to zero in probability, so its elementary integral at `t` converges to zero in
+approximating the integrand on $`(0,t]` in square energy in probability converge in probability to
+the Itô integral at $`t`
+({forward}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains`), and also at every
+earlier time ({forward}`TauCeti.Probability.IsItoIntegral.tendstoInMeasure_simpleGains_of_le`); so
+any limit in probability of them agrees almost surely with the Itô integral at $`t`
+({forward}`TauCeti.Probability.IsItoIntegral.ae_eq_of_tendstoInMeasure`). Such approximants and the
+ones witnessing the Itô integral are compared on one common grid. Their difference has square energy
+converging to zero in probability, so its elementary integral at $`t` converges to zero in
 probability by the energy estimate
-`TauCeti.Probability.IsFilteredPreBrownianReal.tendstoInMeasure_simpleGains_of_energy`. Hence
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.tendstoInMeasure_simpleGains_of_energy`. Hence
 the predicate determines the integral up to indistinguishability
-(`TauCeti.Probability.isItoIntegral_unique`): two integrals agree almost surely at each time,
-and continuity of their paths makes them indistinguishable. Neither path continuity of `W` nor
-usual conditions on the filtration are needed. Conversely, the predicate is invariant under
-indistinguishability (`TauCeti.Probability.IsItoIntegral.congr`), so it determines its
-integrals exactly up to indistinguishability (`TauCeti.Probability.isItoIntegral_iff_indist`).
+({forward}`TauCeti.Probability.isItoIntegral_unique`): two integrals agree almost surely at each
+time, and continuity of their paths makes them indistinguishable. Neither path continuity of $`W`
+nor usual conditions on the filtration are needed. Conversely, the predicate is invariant under
+indistinguishability ({forward}`TauCeti.Probability.IsItoIntegral.congr`), so it determines its
+integrals exactly up to indistinguishability
+({forward}`TauCeti.Probability.isItoIntegral_iff_indist`).
 
 Against an adapted integrator the Itô integral is almost everywhere strongly measurable at each
-time (`TauCeti.Probability.IsItoIntegral.aestronglyMeasurable`).
+time ({forward}`TauCeti.Probability.IsItoIntegral.aestronglyMeasurable`).
 
-The elementary integral of a simple holding on a nondecreasing grid with left-measurable heights
-is its Itô integral against every process with almost surely continuous paths
-(`TauCeti.Probability.isItoIntegral_simpleGains`, and bundled as
-`TauCeti.ElementaryIntegrand.isItoIntegral`). This file also establishes linearity,
-bounded initial and post-`u` multipliers, `(dt × P)`-a.e. integrand congruence for an `SFinite`
-measure `P` (`TauCeti.Probability.IsItoIntegral.congr_integrand`), and gains convergence in measure
-for arbitrary approximating sequences against a filtered pre-Brownian motion. Against a filtered
+The elementary integral of a simple holding on a nondecreasing grid with left-measurable heights is
+its Itô integral against every process with almost surely continuous paths
+({forward}`TauCeti.Probability.isItoIntegral_simpleGains`, and bundled as
+{forward}`TauCeti.ElementaryIntegrand.isItoIntegral`). This file also establishes linearity, bounded
+initial and post-$`u` multipliers, $`(dt \times P)`-a.e. integrand congruence for an
+{name}`MeasureTheory.SFinite` measure $`P`
+({forward}`TauCeti.Probability.IsItoIntegral.congr_integrand`), and gains convergence in measure for
+arbitrary approximating sequences against a filtered pre-Brownian motion. Against a filtered
 pre-Brownian integrator with almost surely continuous paths, existence of the integral is proved in
-`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry` for square-integrable integrands and in
-`TauCeti.Probability.BrownianMotion.Integral.Ito.Local` for localized integrands.
+{module -checked}`TauCeti.Probability.BrownianMotion.Integral.Ito.Isometry` for square-integrable
+integrands and in {module -checked}`TauCeti.Probability.BrownianMotion.Integral.Ito.Local` for
+localized integrands.
 
 The predicate transfers to an absolutely continuous finite measure with the same driver
 and approximants; this does not assert that the driver is still Brownian.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -88,21 +98,23 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω}
   {W B H K I J : ℝ≥0 → Ω → ℝ}
 
-/-- `I` is an **Itô integral** of the integrand `H` against `W`. The integrand is predictable,
-almost every path of `I` is continuous, and at every time `t` there are simple holdings on
-nondecreasing deterministic grids (repeated dates are allowed) with heights known at the left
-endpoints of their intervals such that `∫_(0,t] |Kₖ - H|² ds → 0` in probability while their
-elementary integrals at `t` converge to `I t` in probability. The square energy is a lower Lebesgue
-integral, so it is infinite rather than zero when the square error is not integrable. -/
+/-- {lean}`I` is an *Itô integral* of the integrand {lean}`H` against {lean}`W`. The integrand is
+predictable, almost every path of {lean}`I` is continuous, and at every time $`t` there are simple
+holdings on nondecreasing deterministic grids (repeated dates are allowed) with heights known at the
+left endpoints of their intervals such that $`\int_{(0,t]} |K_k - H|^2 \, ds \to 0` in probability
+while their elementary integrals at $`t` converge to $`I(t)` in probability. The square energy is a
+lower Lebesgue integral, so it is infinite rather than zero when the square error is not integrable.
+-/
 structure IsItoIntegral (ℱ : Filtration ℝ≥0 mΩ) (P : Measure Ω) (W H I : ℝ≥0 → Ω → ℝ) :
     Prop where
   /-- The integrand is predictable, so its square errors are measurable in time. -/
   isStronglyPredictable : IsStronglyPredictable ℱ H
   /-- Almost every path of the integral is continuous. -/
   ae_continuous : ∀ᵐ ω ∂P, Continuous fun t ↦ I t ω
-  /-- At each time `t`, simple holdings on nondecreasing deterministic grids (repeated dates are
-  allowed) with left-measurable heights approximate the integrand on `(0,t]` in square energy in
-  probability, and their elementary integrals at `t` converge to `I t` in probability. -/
+  /-- At each time {lean}`t`, simple holdings on nondecreasing deterministic grids (repeated dates
+  are allowed) with left-measurable heights approximate the integrand on $`(0,t]` in square energy
+  in probability, and their elementary integrals at {lean}`t` converge to {lean}`I t` in
+  probability. -/
   exists_approx : ∀ t : ℝ≥0, ∃ (n : ℕ → ℕ) (τ : ℕ → ℕ → ℝ≥0) (a : ℕ → ℕ → Ω → ℝ),
     (∀ k, MonotoneOn (τ k) (Iic (n k))) ∧
     (∀ k j, j < n k → StronglyMeasurable[ℱ (τ k j)] (a k j)) ∧
@@ -122,7 +134,7 @@ theorem IsItoIntegral.mono_ac {Q : Measure Ω} [IsFiniteMeasure Q]
     exact ⟨n, τ, a, hτ, ha, fun ε hε ↦ hQP.tendsto_measure_zero (hE ε hε), hG.mono_ac hQP⟩
 
 /-- Two sequences of predictable processes approximating the same predictable process in
-square energy in probability on `(0,t]` approximate each other there. -/
+square energy in probability on $`(0,t]` approximate each other there. -/
 private theorem tendsto_measure_le_lintegral_sub (hH : IsStronglyPredictable ℱ H)
     {K L : ℕ → ℝ≥0 → Ω → ℝ} (hK : ∀ k, IsStronglyPredictable ℱ (K k)) (t : ℝ≥0)
     (hKH : ∀ ε : ℝ≥0∞, 0 < ε → Tendsto (fun k ↦ P {ω | ε ≤
@@ -152,10 +164,10 @@ private theorem tendsto_measure_le_lintegral_sub (hH : IsStronglyPredictable ℱ
     _ = 4 * (ε / 4) := by ring
     _ ≤ ε := ENNReal.mul_div_le
 
-/-- **Convergence to the Itô integral.** Against a pre-Brownian motion relative to the
+/-- *Convergence to the Itô integral.* Against a pre-Brownian motion relative to the
 filtration, if simple holdings with heights known at the left endpoints of their intervals
-approximate the integrand on `(0,t]` in square energy in probability, then their elementary
-integrals at `t` converge in probability to the Itô integral at `t`. -/
+approximate the integrand on $`(0,t]` in square energy in probability, then their elementary
+integrals at {lean}`t` converge in probability to the Itô integral at {lean}`t`. -/
 theorem IsItoIntegral.tendstoInMeasure_simpleGains (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {t : ℝ≥0} {m : ℕ → ℕ} {σ : ℕ → ℕ → ℝ≥0}
     {b : ℕ → ℕ → Ω → ℝ} (hσ : ∀ k, MonotoneOn (σ k) (Iic (m k)))
@@ -180,11 +192,11 @@ theorem IsItoIntegral.tendstoInMeasure_simpleGains (hW : IsFilteredPreBrownianRe
       henergy).congr_left fun k ↦ ae_of_all _ fun ω ↦ hgain k W t ω
   simpa using hKI.sub hdiff
 
-/-- **Identification of the Itô integral at a time.** Against a pre-Brownian motion relative
+/-- *Identification of the Itô integral at a time.* Against a pre-Brownian motion relative
 to the filtration, if simple holdings with heights known at the left endpoints of their
-intervals approximate the integrand on `(0,t]` in square energy in probability, then every
-limit in probability of their elementary integrals at `t` agrees almost surely with the Itô
-integral at `t`. -/
+intervals approximate the integrand on $`(0,t]` in square energy in probability, then every
+limit in probability of their elementary integrals at {lean}`t` agrees almost surely with the Itô
+integral at {lean}`t`. -/
 theorem IsItoIntegral.ae_eq_of_tendstoInMeasure (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {t : ℝ≥0} {m : ℕ → ℕ} {σ : ℕ → ℕ → ℝ≥0}
     {b : ℕ → ℕ → Ω → ℝ} {X : Ω → ℝ} (hσ : ∀ k, MonotoneOn (σ k) (Iic (m k)))
@@ -196,10 +208,10 @@ theorem IsItoIntegral.ae_eq_of_tendstoInMeasure (hW : IsFilteredPreBrownianReal 
     I t =ᵐ[P] X :=
   tendstoInMeasure_ae_unique (hI.tendstoInMeasure_simpleGains hW hσ hb hLH) hLX
 
-/-- Simple holdings approximating the integrand on `(0,t]` in square energy in probability
-also approximate it on `(0,s]` for every `s ≤ t`. So, against a pre-Brownian motion relative to
-the filtration, their elementary integrals at `s` converge in probability to the Itô integral
-at `s`. -/
+/-- Simple holdings approximating the integrand on $`(0,t]` in square energy in probability
+also approximate it on $`(0,s]` for every $`s \le t`. So, against a pre-Brownian motion relative to
+the filtration, their elementary integrals at {lean}`s` converge in probability to the Itô integral
+at {lean}`s`. -/
 theorem IsItoIntegral.tendstoInMeasure_simpleGains_of_le (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {s t : ℝ≥0} (hst : s ≤ t) {m : ℕ → ℕ}
     {σ : ℕ → ℕ → ℝ≥0} {b : ℕ → ℕ → Ω → ℝ} (hσ : ∀ k, MonotoneOn (σ k) (Iic (m k)))
@@ -222,7 +234,7 @@ theorem IsItoIntegral.aestronglyMeasurable (hW : Adapted ℱ W) (hI : IsItoInteg
   exact hKI.aestronglyMeasurable fun k ↦ ((Finance.stronglyAdapted_simpleGains (hτ k) (ha k)
     hW.stronglyAdapted t).mono (ℱ.le t)).aestronglyMeasurable
 
-/-- **Uniqueness of the Itô integral.** Against a pre-Brownian motion relative to the
+/-- *Uniqueness of the Itô integral.* Against a pre-Brownian motion relative to the
 filtration, two Itô integrals of the same integrand are indistinguishable. Neither path
 continuity of the integrator nor usual conditions on the filtration are needed. -/
 theorem isItoIntegral_unique (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -256,8 +268,8 @@ theorem isItoIntegral_simpleGains {τ : ℕ → ℝ≥0} {n : ℕ} {a : ℕ → 
   exists_approx t := ⟨fun _ ↦ n, fun _ ↦ τ, fun _ ↦ a, fun _ ↦ hτ, fun _ ↦ ha,
     fun ε hε ↦ by simp [hε.ne'], fun ε hε ↦ by simp [hε.ne']⟩
 
-/-- The elementary integral of a bundled `ElementaryIntegrand` is its Itô integral against every
-process with almost surely continuous paths. -/
+/-- The elementary integral of a bundled {name}`ElementaryIntegrand` is its Itô integral against
+every process with almost surely continuous paths. -/
 theorem _root_.TauCeti.ElementaryIntegrand.isItoIntegral (K : ElementaryIntegrand ℱ)
     (hW : ∀ᵐ ω ∂P, Continuous fun t ↦ W t ω) :
     IsItoIntegral ℱ P W K.toProcess (K.integral W) := by
@@ -316,9 +328,9 @@ private theorem exists_clipped_heights [IsFiniteMeasure P]
       not_le.mp fun hle ↦ hω (mem_iUnion.mpr ⟨⟨j, hj⟩, hle⟩)
     simp only [a', hj, ↓reduceDIte, hlt.le, ↓reduceIte]
 
-/-- Under a finite measure `P`, every Itô integral can be approximated at each horizon `t` by
-bounded `ElementaryIntegrand`s, obtained by clipping the heights of an approximating simple strategy
-on events whose complements have vanishing measure. -/
+/-- Under a finite measure {lean}`P`, every Itô integral can be approximated at each horizon
+{lean}`t` by bounded {name}`ElementaryIntegrand`s, obtained by clipping the heights of an
+approximating simple strategy on events whose complements have vanishing measure. -/
 theorem IsItoIntegral.exists_elementaryIntegrand_approx [IsFiniteMeasure P]
     (hI : IsItoIntegral ℱ P W H I) (t : ℝ≥0) :
     ∃ K : ℕ → ElementaryIntegrand ℱ,
@@ -347,10 +359,11 @@ theorem IsItoIntegral.exists_elementaryIntegrand_approx [IsFiniteMeasure P]
   · simp only [hhold_eq hω, le_rfl]
   · simp only [hgain_eq hω, le_rfl]
 
-/-- Under a finite measure `P`, `I` is an Itô integral of `H` against `W` if and only if `H` is
-strongly predictable, `I` has almost surely continuous paths, and at every horizon `t` a sequence of
-bounded `ElementaryIntegrand`s approximates `H` in square energy in probability while its elementary
-integrals at `t` converge in probability to `I t`. -/
+/-- Under a finite measure {lean}`P`, {lean}`I` is an Itô integral of {lean}`H` against {lean}`W` if
+and only if {lean}`H` is strongly predictable, {lean}`I` has almost surely continuous paths, and at
+every horizon $`t` a sequence of bounded {name}`ElementaryIntegrand`s approximates {lean}`H` in
+square energy in probability while its elementary integrals at $`t` converge in probability to
+$`I(t)`. -/
 theorem isItoIntegral_iff_exists_elementaryIntegrand_approx [IsFiniteMeasure P] :
     IsItoIntegral ℱ P W H I ↔
       IsStronglyPredictable ℱ H ∧ (∀ᵐ ω ∂P, Continuous fun t ↦ I t ω) ∧
@@ -371,7 +384,7 @@ namespace IsItoIntegral
 
 /-! ### Congruence, filtration enlargement, initial value, and pathwise domain -/
 
-/-- Replacing the integrator by a modification preserves `IsItoIntegral`. -/
+/-- Replacing the integrator by a modification preserves {name}`IsItoIntegral`. -/
 theorem congr_integrator (hI : IsItoIntegral ℱ P W H I) (hWB : ∀ s, W s =ᵐ[P] B s) :
     IsItoIntegral ℱ P B H I where
   isStronglyPredictable := hI.isStronglyPredictable
@@ -382,8 +395,8 @@ theorem congr_integrator (hI : IsItoIntegral ℱ P W H I) (hWB : ∀ s, W s =ᵐ
     exact ((ae_ball_iff (finite_Iic (n k)).countable).2 fun j _ ↦ hWB (min (τ k j) t)).mono
       Finance.simpleGains_congr_price
 
-/-- For an `SFinite` measure `P`, replacing the integrand by a predictable process agreeing
-`(dt × P)`-a.e. on each finite horizon preserves `IsItoIntegral`. -/
+/-- For an {name}`SFinite` measure {lean}`P`, replacing the integrand by a predictable process
+agreeing $`(dt \times P)`-a.e. on each finite horizon preserves {name}`IsItoIntegral`. -/
 theorem congr_integrand [SFinite P] (hI : IsItoIntegral ℱ P W H I)
     (hK : IsStronglyPredictable ℱ K)
     (hHK : ∀ t : ℝ≥0, Function.uncurry H =ᵐ[(timeMeasure t).prod P]
@@ -401,7 +414,7 @@ theorem congr_integrand [SFinite P] (hI : IsItoIntegral ℱ P W H I)
     rw [lintegral_congr_ae (hω.mono fun s hs ↦
       congrArg (‖Finance.simpleHolding (τ k) (n k) (a k) s ω - ·‖ₑ ^ 2) hs)]
 
-/-- Enlarging the filtration preserves `IsItoIntegral`. -/
+/-- Enlarging the filtration preserves {name}`IsItoIntegral`. -/
 theorem mono_filtration {𝒢 : Filtration ℝ≥0 mΩ} (hI : IsItoIntegral ℱ P W H I) (hle : ℱ ≤ 𝒢) :
     IsItoIntegral 𝒢 P W H I where
   isStronglyPredictable := hI.isStronglyPredictable.mono (Filtration.predictable_mono hle)
@@ -410,15 +423,16 @@ theorem mono_filtration {𝒢 : Filtration ℝ≥0 mΩ} (hI : IsItoIntegral ℱ 
     obtain ⟨n, τ, a, hτ, ha, henergy, hgains⟩ := hI.exists_approx t
     exact ⟨n, τ, a, hτ, fun k i hi ↦ (ha k i hi).mono (hle (τ k i)), henergy, hgains⟩
 
-/-- Every Itô integral vanishes almost surely at time `0`. -/
+/-- Every Itô integral vanishes almost surely at time $`0`. -/
 theorem eval_zero_ae_eq_zero (hI : IsItoIntegral ℱ P W H I) : I 0 =ᵐ[P] 0 := by
   obtain ⟨n, τ, a, hτ, -, -, hgains⟩ := hI.exists_approx 0
   exact tendstoInMeasure_ae_unique
     (hgains.congr_left fun k ↦ .of_forall fun ω ↦ Finance.simpleGains_of_le (hτ k) bot_le W ω)
     (tendstoInMeasure_const 0)
 
-/-- Every integrand admitting an `IsItoIntegral` belongs to `LocallyBrownianIntegrable ℱ P`,
-with no finiteness assumption on `P` or Brownian assumption on `W`. -/
+/-- Every integrand admitting an {name}`IsItoIntegral` belongs to
+{lean}`LocallyBrownianIntegrable ℱ P`, with no finiteness assumption on {lean}`P` or Brownian
+assumption on {lean}`W`. -/
 theorem locallyBrownianIntegrable (hI : IsItoIntegral ℱ P W H I) :
     LocallyBrownianIntegrable ℱ P H := by
   refine locallyBrownianIntegrable_iff_nat.2 ⟨hI.isStronglyPredictable, fun N ↦ ?_⟩
@@ -461,8 +475,9 @@ theorem zero : IsItoIntegral ℱ P W 0 0 where
       (tendstoInMeasure_const 0).congr_left fun _ ↦ .of_forall fun _ ↦ by
         simp [Finance.simpleGains_def]⟩
 
-/-- An `ℱ u`-measurable `ξ` held on `(u, v]` (`u ≤ v`) has clipped increment gains
-`ξ * (W (v ⊓ t) - W (u ⊓ t))` as its Itô integral when `W` is `P`-a.s. continuous. -/
+/-- An {lean}`ℱ u`-measurable {lean}`ξ` held on $`(u, v]` ($`u \le v`) has clipped increment gains
+$`\xi \cdot (W(v \sqcap t) - W(u \sqcap t))` as its Itô integral when {lean}`W` is {lean}`P`-a.s.
+continuous. -/
 theorem indicator_Ioc {u v : ℝ≥0} {ξ : Ω → ℝ} (huv : u ≤ v)
     (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω)) (hξ : StronglyMeasurable[ℱ u] ξ) :
     IsItoIntegral ℱ P W (fun t ω ↦ (Ioc u v).indicator (fun _ ↦ ξ ω) t)
@@ -474,9 +489,9 @@ theorem indicator_Ioc {u v : ℝ≥0} {ξ : Ω → ℝ} (huv : u ≤ v)
     hcont hτ (fun i hi ↦ by obtain rfl : i = 0 := (by omega); exact hξ) using 1 <;>
     (ext t ω; simp [Finance.simpleHolding_def, Finance.simpleGains_def, τ])
 
-/-- A time-constant `ℱ 0`-measurable `ξ` has `t ↦ ξ * (W t - W 0)` as an Itô integral when `W`
-is `P`-a.s. continuous, with no finiteness assumption on `P`, moment assumption on `ξ`, or
-`W 0 = 0`. -/
+/-- A time-constant {lean}`ℱ 0`-measurable {lean}`ξ` has {lean}`fun t ↦ ξ * (W t - W 0)` as an Itô
+integral when {lean}`W` is {lean}`P`-a.s. continuous, with no finiteness assumption on {lean}`P`,
+moment assumption on {lean}`ξ`, or {lean}`W 0 = 0`. -/
 theorem const_sub_initial {ξ : Ω → ℝ}
     (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω)) (hξ : StronglyMeasurable[ℱ 0] ξ) :
     IsItoIntegral ℱ P W (fun _ ω ↦ ξ ω) (fun t ω ↦ ξ ω * (W t ω - W 0 ω)) where
@@ -492,8 +507,8 @@ theorem const_sub_initial {ξ : Ω → ℝ}
         rw [indicator_of_mem hs])],
       by simpa only [min_self, min_eq_left (zero_le : (0 : ℝ≥0) ≤ t)] using hgains⟩
 
-/-- When `W` is `P`-a.s. continuous with `W 0 =ᵐ[P] 0`, a time-constant `ℱ 0`-measurable `ξ` has
-`t ↦ ξ * W t` as a continuous Itô integral. -/
+/-- When {lean}`W` is {lean}`P`-a.s. continuous with {lean}`W 0 =ᵐ[P] 0`, a time-constant
+{lean}`ℱ 0`-measurable {lean}`ξ` has {lean}`fun t ↦ ξ * W t` as a continuous Itô integral. -/
 theorem const {ξ : Ω → ℝ} (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W t ω))
     (hW₀ : W 0 =ᵐ[P] 0) (hξ : StronglyMeasurable[ℱ 0] ξ) :
     IsItoIntegral ℱ P W (fun _ ω ↦ ξ ω) (fun t ω ↦ ξ ω * W t ω) :=
@@ -501,8 +516,9 @@ theorem const {ξ : Ω → ℝ} (hcont : ∀ᵐ ω ∂P, Continuous (fun t ↦ W
 
 /-! ### Linearity and bounded initial multipliers -/
 
-/-- Multiplying an integrand by a bounded `ℱ 0`-measurable random variable `ξ` multiplies its Itô
-integral by `ξ`, on any measure `P` and for any integrator `W`. -/
+/-- Multiplying an integrand by a bounded {lean}`ℱ 0`-measurable random variable {lean}`ξ`
+multiplies its Itô integral by {lean}`ξ`, on any measure {lean}`P` and for any integrator {lean}`W`.
+-/
 theorem bdd_mul (hI : IsItoIntegral ℱ P W H I) {ξ : Ω → ℝ}
     (hξ : StronglyMeasurable[ℱ 0] ξ) (hb : ∃ C : ℝ, ∀ ω, ‖ξ ω‖ ≤ C) :
     IsItoIntegral ℱ P W (fun t ω ↦ ξ ω * H t ω) (fun t ω ↦ ξ ω * I t ω) := by
@@ -555,7 +571,7 @@ theorem sub (hI : IsItoIntegral ℱ P W H I) (hJ : IsItoIntegral ℱ P W K J) :
     IsItoIntegral ℱ P W (H - K) (I - J) := by
   simpa only [sub_eq_add_neg] using hI.add hJ.neg
 
-/-! ### Uniqueness, congruence, and post-`u` multipliers -/
+/-! ### Uniqueness, congruence, and post-$`u` multipliers -/
 
 end IsItoIntegral
 
@@ -567,8 +583,8 @@ theorem isItoIntegral_iff_indist (hW : IsFilteredPreBrownianReal ℱ W P)
 
 namespace IsItoIntegral
 
-/-- **Integrand congruence**: predictable integrands agreeing `(dt × P)`-a.e. on every finite
-horizon have `P`-indistinguishable continuous Itô integrals against `W`. -/
+/-- *Integrand congruence*: predictable integrands agreeing $`(dt \times P)`-a.e. on every finite
+horizon have {lean}`P`-indistinguishable continuous Itô integrals against {lean}`W`. -/
 theorem indist_of_ae_eq (hW : IsFilteredPreBrownianReal ℱ W P)
     (hHK : ∀ t : ℝ≥0, Function.uncurry H =ᵐ[(timeMeasure t).prod P]
       Function.uncurry K)
@@ -577,8 +593,9 @@ theorem indist_of_ae_eq (hW : IsFilteredPreBrownianReal ℱ W P)
   have : IsProbabilityMeasure P := (hW.hasLaw_eval 0).isProbabilityMeasure
   exact isItoIntegral_unique hW (hI.congr_integrand hJ.isStronglyPredictable hHK) hJ
 
-/-- Multiplying an integrand after time `u` by a bounded `ℱ u`-measurable `ξ` yields the post-`u`
-Itô integral `t ↦ ξ * (I t - I (min u t))`, without assuming path continuity of `W`. -/
+/-- Multiplying an integrand after time {lean}`u` by a bounded {lean}`ℱ u`-measurable {lean}`ξ`
+yields the post-{lean}`u` Itô integral {lean}`fun t ↦ ξ * (I t - I (min u t))`, without assuming
+path continuity of {lean}`W`. -/
 theorem indicator_Ioi_bdd_mul (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) {u : ℝ≥0} {ξ : Ω → ℝ}
     (hξ : StronglyMeasurable[ℱ u] ξ) (hb : ∃ C : ℝ, ∀ ω, ‖ξ ω‖ ≤ C) :
@@ -603,8 +620,8 @@ theorem indicator_Ioi_bdd_mul (hW : IsFilteredPreBrownianReal ℱ W P)
     ((hgains.sub hgains_min).bdd_smul hCξ).congr (fun k ↦ .of_forall fun ω ↦ by
       rw [Finance.simpleGains_mul_left, Finance.simpleGains_max_eq, smul_eq_mul]) .rfl⟩
 
-/-- Restricting an integrand to `(u, ∞)` yields the post-`u` Itô integral
-`t ↦ I t - I (min u t)`, without assuming path continuity of `W`. -/
+/-- Restricting an integrand to $`(u, \infty)` yields the post-{lean}`u` Itô integral
+{lean}`fun t ↦ I t - I (min u t)`, without assuming path continuity of {lean}`W`. -/
 theorem indicator_Ioi (hW : IsFilteredPreBrownianReal ℱ W P)
     (hI : IsItoIntegral ℱ P W H I) (u : ℝ≥0) :
     IsItoIntegral ℱ P W (fun t ω ↦ (Ioi u).indicator (H · ω) t)

@@ -16,8 +16,9 @@ set_option doc.verso true
 /-!
 # Complete lattices as Dedekind completions of join- and meet-dense parts
 
-Mathlib's `DedekindCut β` is the Dedekind–MacNeille completion of a preorder $`\beta`, and
-`DedekindCut.factorEmbedding f : DedekindCut β ↪o α` extends an order embedding
+Mathlib's {name}`DedekindCut` of $`\beta` is the Dedekind–MacNeille completion of a preorder
+$`\beta`, and {name}`DedekindCut.factorEmbedding`, an order embedding of the completion of $`\beta`
+into $`\alpha` built from $`f`, extends an order embedding
 $`f : \beta \hookrightarrow o \alpha` into a complete lattice by sending a cut to the supremum of
 the image of its left side. This file shows that when the values of $`f` are _join-dense_ and
 _meet-dense_ in $`\alpha`, every $`x : \alpha` being the supremum of the values of $`f` below it and
@@ -36,8 +37,9 @@ countable order-dense subsets, as supplied by Cantor's back-and-forth theorem
 {name (scope := "Mathlib.Order.CountableDenseLinearOrder")}`Order.iso_of_countable_dense`, into an
 isomorphism of the complete linear orders containing them.
 
-Order-density is not the topological `Dense`: it also forbids gaps $`a < b` with nothing in
-between, so a linear order with an order-dense subset is densely ordered. For $`\{0, 1\}` inside
+Order-density is not the topological {name (scope := "Mathlib.Topology.Defs.Basic")}`Dense`: it
+also forbids gaps $`a < b` with nothing in between, so a linear order with an order-dense subset is
+densely ordered. For $`\{0, 1\}` inside
 $`[0, 1]` the values are neither order-dense nor join-dense, the completion
 {name}`DedekindCut` of $`\{0, 1\}` has two elements, and the statements fail.
 

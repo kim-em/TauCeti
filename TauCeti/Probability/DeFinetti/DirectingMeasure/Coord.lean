@@ -8,22 +8,28 @@ module
 import TauCeti.Probability.DeFinetti.CondExpConvergence
 public import TauCeti.Probability.Process.Tail.ConditionalLaw.Basic
 public import TauCeti.Probability.Exchangeability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The directing measure is the conditional law of every coordinate
 
-`tailConditionalMeasure_ae_eq_condExp` (in `TauCeti.Probability.Process.Tail.ConditionalLaw.Basic`)
-identifies the directing measure with the conditional law of the initial coordinate `X 0` given
-the tail σ-algebra. For a **contractable** process the same holds for every coordinate.
-`Contractable.directingMeasure_ae_eq_condExp_coord` promotes that identity from `X 0` to every
-`X m`, using the "extreme members agree on the tail" collapse
-`Contractable.condExp_indicator_tailProcess_eq`.
+{name (full := TauCeti.Probability.tailConditionalMeasure_ae_eq_condExp)}`tailConditionalMeasure_ae_eq_condExp`
+(in {module}`TauCeti.Probability.Process.Tail.ConditionalLaw.Basic`) identifies the directing
+measure with the conditional law of the initial coordinate $`X(0)` given the tail σ-algebra. For a
+*contractable* process the same holds for every coordinate.
+{forward (full := TauCeti.Probability.Contractable.directingMeasure_ae_eq_condExp_coord)}`Contractable.directingMeasure_ae_eq_condExp_coord`
+promotes that identity from $`X(0)` to every $`X(m)`, using the "extreme members agree on the tail"
+collapse
+{name (full := TauCeti.Probability.Contractable.condExp_indicator_tailProcess_eq)}`Contractable.condExp_indicator_tailProcess_eq`.
 
 This is the per-coordinate input to the de Finetti block-product factorisation: it is what lets the
 single directing measure serve as the common conditional law of all coordinates.
 
-Adapted from `cameronfreer/exchangeability` (`DeFinetti/ViaMartingale/CondExpConvergence.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`).
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (the
+file DeFinetti/ViaMartingale/CondExpConvergence.lean, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
 -/
 
 public section
@@ -38,9 +44,10 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **The directing measure is the conditional law of every coordinate.** For a contractable process
-and any `m`, the real evaluation `ω ↦ (tailConditionalMeasure μ X ω).real B` is a version of the
-conditional expectation of `𝟙_B ∘ X m` given the tail σ-algebra `tailProcess X`. -/
+/-- *The directing measure is the conditional law of every coordinate.* For a contractable process
+and any {lean}`m`, the real evaluation {lean}`fun ω ↦ (tailConditionalMeasure μ X ω).real B` is a
+version of the conditional expectation of $`𝟙_B \circ X m` given the tail σ-algebra
+{lean}`tailProcess X`. -/
 theorem Contractable.directingMeasure_ae_eq_condExp_coord [StandardBorelSpace α] [Nonempty α]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X)
     (hX_meas : ∀ n, Measurable (X n)) (m : ℕ)

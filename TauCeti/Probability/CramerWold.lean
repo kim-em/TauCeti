@@ -8,47 +8,54 @@ module
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cramér–Wold theorem on varying probability spaces
 
-Convergence in distribution of a sequence of random vectors `X n : Ω n → E` with values in a
-finite-dimensional real inner product space `E` is equivalent to convergence in distribution of
-every scalar inner-product projection `ω ↦ ⟪X n ω, t⟫` (`t : E`).
+Convergence in distribution of a sequence of random vectors $`X n : \Omega n \to E` with values in a
+finite-dimensional real inner product space $`E` is equivalent to convergence in distribution of
+every scalar inner-product projection $`\omega \mapsto \langle X(n, \omega), t \rangle` ($`t : E`).
 
-Mathlib's `tendstoInDistribution_iff_tendstoInDistribution_inner` states this equivalence when all
-`X n` share a single probability space `(Ω, P)` and assumes almost-everywhere measurability of `X n`
-and of the limit `X'` separately. Allowing `(Ω n, P n)` to depend on `n` is needed whenever row `n`
-of a triangular array or an `n`-fold product sample space `(Fin n → α, Measure.pi …)` lives on its
-own probability space. Moreover, no separate measurability hypotheses are needed: both sides of the
-equivalence already entail almost-everywhere measurability of `X n` and `X'`.
+Mathlib's
+{name (scope := "Mathlib.Probability.CramerWold")}`tendstoInDistribution_iff_tendstoInDistribution_inner`
+states this equivalence when all $`X n` share a single probability space $`(\Omega, P)` and assumes
+almost-everywhere measurability of $`X n` and of the limit $`X'` separately. Allowing
+$`(\Omega n, P n)` to depend on $`n` is needed whenever row $`n` of a triangular array or an
+$`n`-fold product sample space $`(\operatorname{Fin}(n) \to \alpha, \ldots)` with the product
+measure {name}`MeasureTheory.Measure.pi` lives on its own probability space. Moreover, no separate
+measurability hypotheses are needed: both sides of the equivalence already entail almost-everywhere
+measurability of $`X n` and $`X'`.
 
 ## Main results
 
-* `TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep`: the Cramér–Wold theorem
-  for sequences `X : (n : ℕ) → Ω n → E` on varying probability spaces `(Ω n, P n)`, without
-  external measurability hypotheses.
+* {forward}`TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep`: the Cramér–Wold
+  theorem for sequences $`X : (n : \mathbb{N}) \to \Omega n \to E` on varying probability spaces
+  $`(\Omega n, P n)`, without external measurability hypotheses.
 
 ## Implementation notes
 
-The `_dep` suffix follows `MeasureTheory.Integrable.fintype_prod_dep` to distinguish the
-dependent-space generalization `(Ω n, P n)` from Mathlib's root-level single-space theorem
-`tendstoInDistribution_iff_tendstoInDistribution_inner`.
+The {lit}`_dep` suffix follows {name}`MeasureTheory.Integrable.fintype_prod_dep` to distinguish the
+dependent-space generalization $`(\Omega n, P n)` from Mathlib's root-level single-space theorem
+{name (scope := "Mathlib.Probability.CramerWold")}`tendstoInDistribution_iff_tendstoInDistribution_inner`.
 
-On the right-hand side of `tendstoInDistribution_iff_tendstoInDistribution_inner_dep`, each
-projection `ω ↦ ⟪X n ω, t⟫` is almost everywhere measurable by
-`TendstoInDistribution.forall_aemeasurable`; Pettis' measurability theorem
-(`TauCeti.aestronglyMeasurable_iff_forall_inner`) reconstructs almost-everywhere strong
-measurability (hence almost-everywhere measurability) of `X n` and `X'`, after which
-`MeasureTheory.TendstoInDistribution.of_tendsto_charFun` and
-`MeasureTheory.charFun_map_eq_charFun_map_inner_one` conclude on varying probability spaces.
+On the right-hand side of
+{forward (full := TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep)}`tendstoInDistribution_iff_tendstoInDistribution_inner_dep`,
+each projection $`\omega \mapsto \langle X(n, \omega), t \rangle` is almost everywhere measurable by
+{name (full := MeasureTheory.TendstoInDistribution.forall_aemeasurable)}`TendstoInDistribution.forall_aemeasurable`;
+Pettis' measurability theorem ({name}`TauCeti.aestronglyMeasurable_iff_forall_inner`) reconstructs
+almost-everywhere strong measurability (hence almost-everywhere measurability) of $`X n` and $`X'`,
+after which {name}`MeasureTheory.TendstoInDistribution.of_tendsto_charFun` and
+{name}`MeasureTheory.charFun_map_eq_charFun_map_inner_one` conclude on varying probability spaces.
 
 ## References
 
 * H. Cramér and H. Wold, “Some theorems on distribution functions,” *Journal of the London
   Mathematical Society* 11 (1936), 290–294.
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Theorem 29.4.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Section 2.2.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, Theorem 29.4.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Section 2.2.
 -/
 
 public section
@@ -61,10 +68,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Cramér–Wold theorem on varying probability spaces.** Convergence in distribution of random
-vectors `X n : Ω n → E` on probability spaces `(Ω n, P n)` to `X' : Ω' → E` on `(Ω', P')`, where
-`E` is a finite-dimensional real inner product space with its Borel σ-algebra, is equivalent to
-convergence in distribution of all scalar projections `ω ↦ ⟪X n ω, t⟫` to `ω' ↦ ⟪X' ω', t⟫`. -/
+/-- *Cramér–Wold theorem on varying probability spaces.* Convergence in distribution of random
+vectors $`X n : \Omega n \to E` on probability spaces $`(\Omega n, P n)` to $`X' : \Omega' \to E` on
+$`(\Omega', P')`, where {lean}`E` is a finite-dimensional real inner product space with its Borel
+σ-algebra, is equivalent to convergence in distribution of all scalar projections
+$`\omega \mapsto \langle X(n, \omega), t \rangle` to
+$`\omega' \mapsto \langle X'(\omega'), t \rangle`. -/
 theorem tendstoInDistribution_iff_tendstoInDistribution_inner_dep
     {Ω : ℕ → Type*} {mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : ℕ) → Measure (Ω n)}
     [∀ n, IsProbabilityMeasure (P n)]

@@ -9,33 +9,36 @@ public import TauCeti.Probability.CurieWeiss.Law
 
 import TauCeti.Probability.CurieWeiss.MeanFieldEquation
 import TauCeti.Probability.CurieWeiss.ThermodynamicLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of the magnetisation of the Curie-Weiss model
 
-At zero field the law of the magnetisation `m_N` of the Curie-Weiss model concentrates
-exponentially fast near the two points `±m*(β)`, where `m*(β)` is the spontaneous magnetisation.
-For `β ≤ 1` these two points are both `0`.
+At zero field the law of the magnetisation $`m_N` of the Curie-Weiss model concentrates
+exponentially fast near the two points $`\pm m\cdot(\beta)`, where $`m\cdot(\beta)` is the
+spontaneous magnetisation. For $`\beta \le 1` these two points are both $`0`.
 
 The proof applies the exponential upper bound
-`TauCeti.CurieWeiss.eventually_measureReal_magnetization_mem_le_exp` to the complement of a set
-`U` that contains a neighbourhood in `[-1, 1]` of each zero of the rate function in `[-1, 1]`.
-The closure of `Uᶜ ∩ [-1, 1]` is compact and contains no zero, so the continuous rate function
-has a strictly positive lower bound on `Uᶜ ∩ [-1, 1]`. This holds also when `Uᶜ ∩ [-1, 1]` is
-empty. At zero field the only zeros in `[-1, 1]` are `±m*(β)`
-(`TauCeti.CurieWeiss.rateFunction_zero_middle_eq_zero_iff`).
+{name}`TauCeti.CurieWeiss.eventually_measureReal_magnetization_mem_le_exp` to the complement of a
+set $`U` that contains a neighbourhood in $`[-1, 1]` of each zero of the rate function in
+$`[-1, 1]`. The closure of $`U^c \cap [-1, 1]` is compact and contains no zero, so the continuous
+rate function has a strictly positive lower bound on $`U^c \cap [-1, 1]`. This holds also when
+$`U^c \cap [-1, 1]` is empty. At zero field the only zeros in $`[-1, 1]` are $`\pm m\cdot(\beta)`
+({name}`TauCeti.CurieWeiss.rateFunction_zero_middle_eq_zero_iff`).
 
 ## Main statements
 
-* `TauCeti.CurieWeiss.exists_pos_eventually_one_sub_exp_le_measureReal_magnetization_mem`: if
-  `U` is a neighbourhood in `[-1, 1]` of each zero of `I_{β,h}` in `[-1, 1]`, then there is
-  `c > 0` with `P(m_N ∈ U) ≥ 1 - exp (-c N)` for all large `N`.
-* `exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_abs_magnetization_sub_lt`:
-  at zero field `h = 0`, for every real `β` and `ε > 0` there is `b > 0` with
-  `P(| |m_N| - m*(β) | < ε) ≥ 1 - 2 exp (-b N)` for all large `N`.
-* `exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_magnetization_lt`:
-  at zero field `h = 0`, for `β ≤ 1` and `ε > 0` there is `c > 0` with
-  `P(|m_N| < ε) ≥ 1 - 2 exp (-c N)` for all large `N`.
+* {forward}`TauCeti.CurieWeiss.exists_pos_eventually_one_sub_exp_le_measureReal_magnetization_mem`:
+  if $`U` is a neighbourhood in $`[-1, 1]` of each zero of $`I_{\beta,h}` in $`[-1, 1]`, then there
+  is $`c > 0` with $`P(m_N \in U) \ge 1 - \exp(-c(N))` for all large $`N`.
+* {forward (full := TauCeti.CurieWeiss.exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_abs_magnetization_sub_lt)}`exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_abs_magnetization_sub_lt`:
+  at zero field $`h = 0`, for every real $`\beta` and $`\varepsilon > 0` there is $`b > 0` with
+  $`P(\big| |m_N| - m^*(\beta) \big| < \varepsilon) \ge 1 - 2 \exp(-b N)` for all large $`N`.
+* {forward (full := TauCeti.CurieWeiss.exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_magnetization_lt)}`exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_magnetization_lt`:
+  at zero field $`h = 0`, for $`\beta \le 1` and $`\varepsilon > 0` there is $`c > 0` with
+  $`P(|m_N| < \varepsilon) \ge 1 - 2 \exp (-c N)` for all large $`N`.
 
 ## References
 
@@ -50,9 +53,9 @@ open Filter MeasureTheory Real Set Topology
 
 namespace TauCeti.CurieWeiss
 
-/-- **Exponential concentration of the magnetisation**: if `U` is a neighbourhood in `[-1, 1]` of
-each zero of the rate function `I_{β,h}` in `[-1, 1]`, then there is `c > 0` such that for all
-large `N` the magnetisation lies in `U` with probability at least `1 - exp (-c N)`. -/
+/-- *Exponential concentration of the magnetisation*: if {lean}`U` is a neighbourhood in $`[-1, 1]`
+of each zero of the rate function $`I_{\beta,h}` in $`[-1, 1]`, then there is $`c > 0` such that for
+all large $`N` the magnetisation lies in {lean}`U` with probability at least $`1 - \exp(-c(N))`. -/
 theorem exists_pos_eventually_one_sub_exp_le_measureReal_magnetization_mem {β h : ℝ}
     {U : Set ℝ} (hU : ∀ m ∈ Icc (-1) 1, rateFunction β h m = 0 → U ∈ 𝓝[Icc (-1) 1] m) :
     ∃ c > 0, ∀ᶠ N : ℕ in atTop,
@@ -75,9 +78,10 @@ theorem exists_pos_eventually_one_sub_exp_le_measureReal_magnetization_mem {β h
   simp only [mem_compl_iff] at hN
   linarith
 
-/-- **Concentration of the magnetisation at `±m*(β)`**: at zero field, for every real `β` and
-every `ε > 0` there is `b > 0` such that for all large `N` the absolute magnetisation is within
-`ε` of the spontaneous magnetisation `m*(β)` with probability at least `1 - 2 exp (-b N)`. -/
+/-- *Concentration of the magnetisation at $`\pm m\cdot(\beta)`*: at zero field, for every real
+{lean}`β` and every $`\varepsilon > 0` there is $`b > 0` such that for all large $`N` the absolute
+magnetisation is within {lean}`ε` of the spontaneous magnetisation $`m\cdot(\beta)` with probability
+at least $`1 - 2 \exp(-b N)`. -/
 theorem exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_abs_magnetization_sub_lt
     (β : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ b > 0, ∀ᶠ N : ℕ in atTop,
@@ -93,9 +97,10 @@ theorem exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_abs_magneti
   simp only [mem_ofPred_eq] at hN
   linarith [exp_pos (-(b * N))]
 
-/-- **Concentration of the magnetisation at `0` for `β ≤ 1`**: at zero field, for every
-`ε > 0` there is `c > 0` such that for all large `N` the magnetisation lies in `(-ε, ε)` with
-probability at least `1 - 2 exp (-c N)`. The critical point `β = 1` is included. -/
+/-- *Concentration of the magnetisation at $`0` for $`\beta \le 1`*: at zero field, for every
+$`\varepsilon > 0` there is $`c > 0` such that for all large $`N` the magnetisation lies in
+$`(-\varepsilon, \varepsilon)` with probability at least $`1 - 2 \exp(-c N)`. The critical point
+$`\beta = 1` is included. -/
 theorem exists_pos_eventually_one_sub_two_mul_exp_le_measureReal_abs_magnetization_lt {β : ℝ}
     (hβ : β ≤ 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ c > 0, ∀ᶠ N : ℕ in atTop,

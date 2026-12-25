@@ -10,18 +10,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of chi-squared laws
 
-The chi-squared law varies weakly continuously with its nonnegative real degree.
-In particular, the positive-degree laws converge to the Dirac mass at zero as the
-degree tends to zero. This continuity concerns the topology of `ProbabilityMeasure ℝ`;
-the limiting Dirac law has no density with respect to volume.
+The chi-squared law varies weakly continuously with its nonnegative real degree. In particular, the
+positive-degree laws converge to the Dirac mass at zero as the degree tends to zero. This continuity
+concerns the topology of {lean}`MeasureTheory.ProbabilityMeasure ℝ`; the limiting Dirac law has no
+density with respect to volume.
 
-The formula `charFun_chiSquaredMeasure` holds even at degree zero, where its exponent
-vanishes. Mathlib's Lévy convergence theorem,
-`ProbabilityMeasure.tendsto_of_tendsto_charFun`, therefore treats this boundary together
-with the positive degrees.
+The formula
+{name (full := TauCeti.Probability.charFun_chiSquaredMeasure)}`charFun_chiSquaredMeasure` holds even
+at degree zero, where its exponent vanishes. Mathlib's Lévy convergence theorem,
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun)}`ProbabilityMeasure.tendsto_of_tendsto_charFun`,
+therefore treats this boundary together with the positive degrees.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Order.RelIso.Basic
 import Mathlib.Basic.Finite.Prod
 
+set_option doc.verso true
+
 /-!
 # Finiteness of relation isomorphisms
 

@@ -16,59 +16,66 @@ import TauCeti.MeasureTheory.Integral.TruncatedMoment
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the beta-gas free energy
 
-For `N` particles the beta-gas weight is `w(x) = exp (-(β N / 2) ∑ V(xᵢ)) ∏_{i<j} |xᵢ - xⱼ| ^ β`.
-Comparing the total weight `∫⁻ w` with the product law `μ^⊗N` of a probability measure
-`μ ≤ c • volume`, for a finite constant `c`, gives Gibbs' lower bound
+For $`N` particles the beta-gas weight is
+$`w(x) = \exp(-(\beta N / 2) \sum V(x_i)) \prod_{i<j} |x_i - x_j|^\beta`. Comparing the total weight
+$`\int^{-} w` with the product law $`\mu^{\otimes N}` of a probability measure
+$`\mu \le c \cdot \operatorname{volume}`, for a finite constant $`c`, gives Gibbs' lower bound
 
-`∫⁻ w ≥ c⁻ᴺ ∫⁻ w d(μ^⊗N) ≥ c⁻ᴺ exp (∫ log w d(μ^⊗N))`,
+$`\int^{-} w \ge c^{-N} \int^{-} w \, d(\mu^{\otimes N}) \ge c^{-N} \exp(\int \log w \, d(\mu^{\otimes N}))`,
 
-the second step being Jensen's inequality for the exponential. When `w` is integrable, `∫⁻ w` is
-the partition function `Z_N`. Since distinct coordinates of
-`μ^⊗N` are independent with law `μ`, the mean of `log w` is
-`-(β / 2) (N² ∫ V dμ - N (N - 1) ∫∫ log |x - y| dμ dμ)` once `V` and the pair logarithm are
-integrable. Dividing by `N²`,
+the second step being Jensen's inequality for the exponential. When $`w` is integrable,
+$`\int^{-} w` is the partition function $`Z_N`. Since distinct coordinates of $`\mu^{\otimes N}` are
+independent with law $`\mu`, the mean of $`\log w` is
+$`-(\beta / 2) (N^2 \int V \, d\mu - N (N - 1) \iint \log |x - y| \, d\mu \, d\mu)` once $`V` and
+the pair logarithm are integrable. Dividing by $`N^2`,
 
-`liminf N⁻² log ∫⁻ w ≥ -(β / 2) (∫ V dμ - ∫∫ log |x - y| dμ dμ)`,
+$`\liminf N^{-2} \log \int^{-} w \ge -(\beta / 2) (\int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu)`,
 
-and the same bound for `liminf N⁻² log Z_N` when the weights are eventually integrable. The
-right side is `-(β / 2) E_V(μ)` for the weighted logarithmic energy `E_V`; it agrees with
-`TauCeti.Probability.logarithmicEnergy V μ` when the kernel `logarithmicEnergyKernel V` is bounded
-below by a real constant (`TauCeti.Probability.logarithmicEnergy_eq_integral_sub`). No
-configurations near `μ` are constructed: the product law of `μ` plays their role.
+and the same bound for $`\liminf N^{-2} \log Z_N` when the weights are eventually integrable. The
+right side is $`-(\beta / 2) E_V(\mu)` for the weighted logarithmic energy $`E_V`; it agrees with
+{name (scope := "TauCeti.Probability.Distributions.BetaGas.LogarithmicEnergy")}`TauCeti.Probability.logarithmicEnergy`
+applied to $`V` and $`\mu` when the kernel
+$`\operatorname{logarithmicEnergyKernel}(V)` is bounded below by a real constant
+({name (scope := "TauCeti.Probability.Distributions.BetaGas.LogarithmicEnergy")}`TauCeti.Probability.logarithmicEnergy_eq_integral_sub`).
+No configurations near $`\mu` are constructed: the product law of $`\mu` plays their role.
 
-Gibbs' bound holds on every set `A` of configurations of positive probability `p` under the
-product law `P = μ^⊗N`: Jensen's inequality for the conditional law `P[· | A]` gives
-`∫_A w ≥ c⁻ᴺ p exp (p⁻¹ ∫_A log w dP)`. If sets `A_N` have probability tending to one, the part
-of the mean of `log w` over the complement of `A_N` is `o(N²)`: each single-particle term `V(xᵢ)`
-and pair term `log |xᵢ - xⱼ|` has a fixed law, so its integral over a set of probability `q` is at
-most `∫ (|f| - K)⁺ + K q` for every level `K`
-(`MeasureTheory.MeasurePreserving.setIntegral_abs_comp_le`). The weights `∫_{A_N} w` therefore
-have the same lower rate, and the free-energy bound is the case where `A_N` is the whole space.
+Gibbs' bound holds on every set $`A` of configurations of positive probability $`p` under the
+product law $`P = \mu^{\otimes N}`: Jensen's inequality for the conditional law $`P[\cdot | A]`
+gives $`\int_A w \ge c^{-N} p \exp(p^{-1} \int_A \log w \, dP)`. If sets $`A_N` have probability
+tending to one, the part of the mean of $`\log w` over the complement of $`A_N` is $`o(N^2)`: each
+single-particle term $`V(x_i)` and pair term $`\log |x_i - x_j|` has a fixed law, so its integral
+over a set of probability $`q` is at most $`\int (|f| - K)^+ + K q` for every level $`K`
+({name}`MeasureTheory.MeasurePreserving.setIntegral_abs_comp_le`). The weights $`\int_{A_N} w`
+therefore have the same lower rate, and the free-energy bound is the case where $`A_N` is the whole
+space.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_log_betaGasWeight_pi`,
-  `TauCeti.Probability.integral_log_betaGasWeight_pi`: the logarithmic weight under a product law
-  is integrable, with explicit mean.
-* `TauCeti.Probability.pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight`,
-  `TauCeti.Probability.ofReal_exp_le_pow_mul_lintegral_betaGasWeight`: Gibbs' lower bound at
-  fixed `N`, on a set and on the whole space.
-* `TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight`: the lower rate
-  of the weight of sets that are asymptotically of full probability under the product law.
-* `TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight`,
-  `TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_betaGasPartitionFunction`: the free-energy
-  lower bound at speed `N²`.
+* {forward}`TauCeti.Probability.integrable_log_betaGasWeight_pi`,
+  {forward}`TauCeti.Probability.integral_log_betaGasWeight_pi`: the logarithmic weight under a
+  product law is integrable, with explicit mean.
+* {forward}`TauCeti.Probability.pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight`,
+  {forward}`TauCeti.Probability.ofReal_exp_le_pow_mul_lintegral_betaGasWeight`: Gibbs' lower bound
+  at fixed $`N`, on a set and on the whole space.
+* {forward}`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight`: the lower
+  rate of the weight of sets that are asymptotically of full probability under the product law.
+* {forward}`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight`,
+  {forward}`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_betaGasPartitionFunction`: the
+  free-energy lower bound at speed $`N^2`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
-  University Press (2010), §2.6.1: the partition function `Z_N` is defined in (2.6.3), and the
-  free-energy asymptotics `N⁻² log Z_N → -(β / 2) inf E_V` are obtained at the conclusion of the
-  proof of Theorem 2.6.1.
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
+  University Press (2010), §2.6.1: the partition function $`Z_N` is defined in (2.6.3), and the
+  free-energy asymptotics $`N^{-2} \log Z_N \to -(\beta / 2) \inf E_V` are obtained at the
+  conclusion of the proof of Theorem 2.6.1.
 -/
 
 public section
@@ -96,7 +103,7 @@ section ProductLaw
 variable {μ : Measure ℝ} [IsProbabilityMeasure μ]
 
 /-- The expansion of the logarithmic weight is integrable under the product law, with mean
-`-(β / 2) (n² ∫ V dμ - n (n - 1) ∫∫ log |x - y| dμ dμ)`. -/
+$`-(\beta / 2) (n^2 \int V \, d\mu - n (n - 1) \iint \log |x - y| \, d\mu \, d\mu)`. -/
 private theorem integrable_and_integral_log_expansion (n : ℕ) (β : ℝ) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
     Integrable (fun x : Fin n → ℝ ↦ -(β * (n : ℝ) / 2) * ∑ i, V (x i) +
@@ -143,10 +150,10 @@ private theorem integrable_and_integral_log_expansion (n : ℕ) (β : ℝ) (hV :
   rw [hL', hcount]
   ring
 
-/-- **Integrability of the logarithmic weight of independent particles.** For an atomless
-probability measure `μ` such that `V` is `μ`-integrable and the pair logarithm is
-`μ ⊗ μ`-integrable, the logarithm of the beta-gas weight of `n` independent `μ`-distributed
-particles is integrable. -/
+/-- *Integrability of the logarithmic weight of independent particles.* For an atomless probability
+measure {lean}`μ` such that {lean}`V` is {lean}`μ`-integrable and the pair logarithm is
+$`\mu \otimes \mu`-integrable, the logarithm of the beta-gas weight of {lean}`n` independent
+{lean}`μ`-distributed particles is integrable. -/
 theorem integrable_log_betaGasWeight_pi [NullSingletonClass μ] (n : ℕ) (β : ℝ)
     (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
@@ -154,10 +161,11 @@ theorem integrable_log_betaGasWeight_pi [NullSingletonClass μ] (n : ℕ) (β : 
   (integrable_and_integral_log_expansion n β hV hlog).1.congr
     (log_betaGasWeight_ae_eq n β V).symm
 
-/-- **Mean logarithmic weight of independent particles.** For an atomless probability measure
-`μ` such that `V` is `μ`-integrable and the pair logarithm is `μ ⊗ μ`-integrable, the logarithm
-of the beta-gas weight of `n` independent `μ`-distributed particles has mean
-`-(β / 2) (n² ∫ V dμ - n (n - 1) ∫∫ log |x - y| dμ dμ)`. -/
+/-- *Mean logarithmic weight of independent particles.* For an atomless probability measure
+{lean}`μ` such that {lean}`V` is {lean}`μ`-integrable and the pair logarithm is
+$`\mu \otimes \mu`-integrable, the logarithm of the beta-gas weight of {lean}`n` independent
+{lean}`μ`-distributed particles has mean
+$`-(\beta / 2) (n^2 \int V \, d\mu - n (n - 1) \iint \log |x - y| \, d\mu \, d\mu)`. -/
 theorem integral_log_betaGasWeight_pi [NullSingletonClass μ] (n : ℕ) (β : ℝ)
     (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
@@ -167,10 +175,12 @@ theorem integral_log_betaGasWeight_pi [NullSingletonClass μ] (n : ℕ) (β : �
   rw [integral_congr_ae (log_betaGasWeight_ae_eq n β V)]
   exact (integrable_and_integral_log_expansion n β hV hlog).2
 
-/-- **Gibbs' lower bound on a set.** If a probability measure satisfies `μ ≤ c • volume` for a
-finite `c`, and `V` and the pair logarithm are integrable for `μ` and `μ ⊗ μ`, then for every
-set `A` of configurations, of probability `p` under `P = μ^⊗n`, the weight `∫_A w` is at least
-`c⁻ⁿ p exp (p⁻¹ ∫_A log w dP)`. For `p = 0` the left side `p exp (…)` is `0`. -/
+/-- *Gibbs' lower bound on a set.* If a probability measure satisfies {lean}`μ ≤ c • volume` for a
+finite {lean}`c`, and {lean}`V` and the pair logarithm are integrable for {lean}`μ` and
+$`\mu \otimes \mu`, then for every set {lean}`A` of configurations, of probability $`p` under
+$`P = \mu^{\otimes n}`, the weight $`\int_A w` is at least
+$`c^{-n} p \exp(p^{-1} \int_A \log w \, dP)`. For $`p = 0` the left side $`p \exp (\ldots)` is $`0`.
+-/
 theorem pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) (n : ℕ)
@@ -221,11 +231,12 @@ theorem pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight {c : ℝ≥0∞}
     _ = c ^ n * ∫⁻ x in A, ENNReal.ofReal (betaGasWeight n β V x) := by
         rw [Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul]
 
-/-- **Gibbs' lower bound for the beta-gas weight.** If a probability measure satisfies
-`μ ≤ c • volume` for a finite `c`, and `V` and the pair logarithm are integrable for `μ` and
-`μ ⊗ μ`, then the total weight `∫⁻ w` of `n` particles is at least
-`c⁻ⁿ exp (∫ log w d(μ^⊗n))`, that is,
-`exp (-(β / 2) (n² ∫ V dμ - n (n - 1) ∫∫ log |x - y| dμ dμ)) ≤ cⁿ ∫⁻ w`. -/
+/-- *Gibbs' lower bound for the beta-gas weight.* If a probability measure satisfies
+{lean}`μ ≤ c • volume` for a finite {lean}`c`, and {lean}`V` and the pair logarithm are integrable
+for {lean}`μ` and $`\mu \otimes \mu`, then the total weight $`\int^{-} w` of {lean}`n` particles is
+at least $`c^{-n} \exp(\int \log w \, d(\mu^{\otimes n}))`, that is,
+$`\exp(-(\beta / 2) (n^2 \int V \, d\mu - n (n - 1) \iint \log |x - y| \, d\mu \, d\mu)) \le c^n \int^{-} w`.
+-/
 theorem ofReal_exp_le_pow_mul_lintegral_betaGasWeight {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) (n : ℕ) :
@@ -239,11 +250,11 @@ theorem ofReal_exp_le_pow_mul_lintegral_betaGasWeight {c : ℝ≥0∞} (hc : c �
   rwa [measure_univ, ENNReal.toReal_one, inv_one, one_mul, one_mul, setIntegral_univ,
     integral_log_betaGasWeight_pi n β hV hlog, Measure.restrict_univ] at h
 
-/-- **Gibbs' lower bound on a set, in exponential form.** Under the hypotheses of
-`TauCeti.Probability.pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight`, write
-`p = P(A)` for the probability of `A` under `P = μ^⊗n`. Then
-`∫_A w ≥ exp (-n log c + log p + p⁻¹ ∫_A log w dP)`, the bound `c⁻ⁿ p exp (p⁻¹ ∫_A log w dP)`
-written as a single exponential. -/
+/-- *Gibbs' lower bound on a set, in exponential form.* Under the hypotheses of
+{name}`TauCeti.Probability.pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight`, write
+$`p = P(A)` for the probability of {lean}`A` under $`P = \mu^{\otimes n}`. Then
+$`\int_A w \ge \exp(-n \log c + \log p + p^{-1} \int_A \log w \, dP)`, the bound
+$`c^{-n} p \exp(p^{-1} \int_A \log w \, dP)` written as a single exponential. -/
 private theorem ofReal_exp_le_setLIntegral_betaGasWeight {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) (n : ℕ)
@@ -279,10 +290,10 @@ private theorem ofReal_exp_le_setLIntegral_betaGasWeight {c : ℝ≥0∞} (hc : 
   exact (pi_mul_ofReal_exp_le_pow_mul_setLIntegral_betaGasWeight hc hμ hV hlog n A).trans_eq
     (mul_comm _ _)
 
-/-- **The logarithmic weight over a set of small probability.** For every level `K ≥ 0`, the
-integral of the logarithmic weight of `n` independent `μ`-distributed particles over a set `B`
-is at most `|β| n²` times the excesses of `|V|` and of the pair logarithm over `K` plus
-`2 K P(B)`. -/
+/-- *The logarithmic weight over a set of small probability.* For every level $`K \ge 0`, the
+integral of the logarithmic weight of {lean}`n` independent {lean}`μ`-distributed particles over a
+set {lean}`B` is at most $`|\beta| n^2` times the excesses of $`|V|` and of the pair logarithm over
+{lean}`K` plus $`2 K P(B)`. -/
 private theorem abs_setIntegral_log_betaGasWeight_le [NullSingletonClass μ] (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) (n : ℕ)
     (B : Set (Fin n → ℝ)) {K : ℝ} (hK : 0 ≤ K) :
@@ -363,9 +374,9 @@ private theorem abs_setIntegral_log_betaGasWeight_le [NullSingletonClass μ] (hV
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **The logarithmic weight off sets of asymptotically full probability is `o(N²)`.** If
-measurable sets `A_N` of configurations of `N = n + 1` particles have probability tending to one
-under the product laws `P_N = μ^⊗N`, then `N⁻² ∫_{A_Nᶜ} log w dP_N → 0`. -/
+/-- *The logarithmic weight off sets of asymptotically full probability is $`o(N^2)`.* If measurable
+sets $`A_N` of configurations of $`N = n + 1` particles have probability tending to one under the
+product laws $`P_N = \mu^{\otimes N}`, then $`N^{-2} \int_{A_N^c} \log w \, dP_N \to 0`. -/
 private theorem tendsto_setIntegral_compl_log_betaGasWeight_div [NullSingletonClass μ]
     (hV : Integrable V μ) (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
     {A : ∀ n : ℕ, Set (Fin (n + 1) → ℝ)} (hA : ∀ n, MeasurableSet (A n))
@@ -400,11 +411,12 @@ private theorem tendsto_setIntegral_compl_log_betaGasWeight_div [NullSingletonCl
     _ < ((n + 1 : ℕ) : ℝ) ^ 2 * (ε / 2 + ε / 2) := by gcongr
     _ = ε * ((n + 1 : ℕ) : ℝ) ^ 2 := by ring
 
-/-- **Lower rate of the beta-gas weight on sets of asymptotically full probability.** Let a
-probability measure satisfy `μ ≤ c • volume` for a finite `c`, with `V` and the pair logarithm
-integrable for `μ` and `μ ⊗ μ`. If measurable sets `A_N` of configurations of `N = n + 1`
-particles have probability tending to one under the product laws `μ^⊗N`, then at speed `N²` the
-weights `∫_{A_N} w` have liminf rate at least `-(β / 2) (∫ V dμ - ∫∫ log |x - y| dμ dμ)`. -/
+/-- *Lower rate of the beta-gas weight on sets of asymptotically full probability.* Let a
+probability measure satisfy {lean}`μ ≤ c • volume` for a finite {lean}`c`, with {lean}`V` and the
+pair logarithm integrable for {lean}`μ` and $`\mu \otimes \mu`. If measurable sets $`A_N` of
+configurations of $`N = n + 1` particles have probability tending to one under the product laws
+$`\mu^{\otimes N}`, then at speed $`N^2` the weights $`\int_{A_N} w` have liminf rate at least
+$`-(\beta / 2) (\int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu)`. -/
 theorem le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
@@ -478,10 +490,11 @@ theorem le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight {c : ℝ≥0∞}
     simp only [inv_one, add_zero, sub_zero, one_mul, zero_add] at h
     exact h
 
-/-- **Free-energy lower bound.** If a probability measure satisfies `μ ≤ c • volume` for a finite
-`c`, and `V` and the pair logarithm are integrable for `μ` and `μ ⊗ μ`, then at speed `N²` the
-total beta-gas weight `∫⁻ w` of `N = n + 1` particles has liminf rate
-`liminf N⁻² log ∫⁻ w` at least `-(β / 2) (∫ V dμ - ∫∫ log |x - y| dμ dμ)`. -/
+/-- *Free-energy lower bound.* If a probability measure satisfies {lean}`μ ≤ c • volume` for a
+finite {lean}`c`, and {lean}`V` and the pair logarithm are integrable for {lean}`μ` and
+$`\mu \otimes \mu`, then at speed $`N^2` the total beta-gas weight $`\int^{-} w` of $`N = n + 1`
+particles has liminf rate $`\liminf N^{-2} \log \int^{-} w` at least
+$`-(\beta / 2) (\int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu)`. -/
 theorem le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
@@ -492,10 +505,12 @@ theorem le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight {c : ℝ≥0∞} (h
     le_liminf_coe_inv_sq_mul_log_setLIntegral_betaGasWeight (β := β) hc hμ hV hlog
       (A := fun _ ↦ univ) (fun _ ↦ MeasurableSet.univ) (by simp)
 
-/-- **Free-energy lower bound for the partition function.** Under the hypotheses of
-`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight`, when the weights are
-integrable for all large particle numbers the partition functions `Z_N` of `N = n + 1` particles
-satisfy `liminf N⁻² log Z_N ≥ -(β / 2) (∫ V dμ - ∫∫ log |x - y| dμ dμ)`. -/
+/-- *Free-energy lower bound for the partition function.* Under the hypotheses of
+{name}`TauCeti.Probability.le_liminf_coe_inv_sq_mul_log_lintegral_betaGasWeight`, when the weights
+are integrable for all large particle numbers the partition functions $`Z_N` of $`N = n + 1`
+particles satisfy
+$`\liminf N^{-2} \log Z_N \ge -(\beta / 2) (\int V \, d\mu - \iint \log |x - y| \, d\mu \, d\mu)`.
+-/
 theorem le_liminf_coe_inv_sq_mul_log_betaGasPartitionFunction {c : ℝ≥0∞} (hc : c ≠ ∞)
     (hμ : μ ≤ c • volume) (hV : Integrable V μ)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))

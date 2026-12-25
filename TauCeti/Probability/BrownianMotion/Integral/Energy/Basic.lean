@@ -11,26 +11,30 @@ import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Brownian isometry in the predictable energy measure
 
 The second moment of an elementary Brownian gain equals the lower square-energy integral of its
-holding against the trimmed predictable measure at the last grid date `τ n`
-(`TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_enorm_sq_simpleGains`), and, at an
-arbitrary observation time `t`, its `L²(P)` norm equals the `L²` norm of its holding against
-`(timeMeasure t).prod P` (`TauCeti.Probability.IsFilteredPreBrownianReal.eLpNorm_simpleGains`),
-even when the grid extends beyond `t`. Together these identify the finite-grid isometry with the
-native predictable `L²` norm used for completion, without introducing an integral operator or
-assuming that the general stochastic integral exists.
+holding against the trimmed predictable measure at the last grid date $`\tau n`
+({forward}`TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_enorm_sq_simpleGains`), and, at
+an arbitrary observation time $`t`, its $`L^2(P)` norm equals the $`L^2` norm of its holding against
+$`\operatorname{timeMeasure}(t) \otimes P`
+({forward}`TauCeti.Probability.IsFilteredPreBrownianReal.eLpNorm_simpleGains`), even when the grid
+extends beyond $`t`. Together these identify the finite-grid isometry with the native predictable
+$`L^2` norm used for completion, without introducing an integral operator or assuming that the
+general stochastic integral exists.
 
-Both isometries require a nondecreasing grid (`MonotoneOn τ (Set.Iic n)`), which may be empty or
-have repeated dates; heights need only be square integrable and measurable at their left endpoints,
-and Brownian path regularity and usual conditions on the filtration are not needed.
+Both isometries require a nondecreasing grid ($`\tau` monotone on $`\{ i \mid i \le n \}`), which
+may be empty or have repeated dates; heights need only be square integrable and measurable at their
+left endpoints, and Brownian path regularity and usual conditions on the filtration are not needed.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 
@@ -57,10 +61,10 @@ theorem memLp_simpleGains (hW : IsFilteredPreBrownianReal ℱ W P)
     (fun i hi ↦ hτ (mem_range.mp hi).le (mem_range.mp hi) (Nat.le_succ i))
     (fun i hi ↦ ha i (mem_range.mp hi)) (fun i hi ↦ ha₂ i (mem_range.mp hi)) t
 
-/-- **The elementary Brownian isometry at an observation time.** The `L²(P)` norm of an
-elementary Brownian integral at time `t` is the `L²` norm of its holding for Lebesgue time on
-`(0,t]` times `P`. The grid may extend beyond `t`, and square-integrable left-measurable
-heights suffice; no boundedness assumption is imposed. -/
+/-- *The elementary Brownian isometry at an observation time.* The $`L^2(P)` norm of an elementary
+Brownian integral at time {lean}`t` is the $`L^2` norm of its holding for Lebesgue time on $`(0,t]`
+times {lean}`P`. The grid may extend beyond {lean}`t`, and square-integrable left-measurable heights
+suffice; no boundedness assumption is imposed. -/
 theorem eLpNorm_simpleGains (hW : IsFilteredPreBrownianReal ℱ W P)
     (hτ : MonotoneOn τ (Set.Iic n))
     (ha : ∀ i < n, StronglyMeasurable[ℱ (τ i)] (a i))

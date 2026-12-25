@@ -14,57 +14,62 @@ import TauCeti.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.SpecialFunctions.Integrals.SincSq
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sine kernel
 
-The **sine kernel** is `K(x, y) = sin (π (x - y)) / (π (x - y))`, with the value `1` on the
-diagonal, that is `K(x, y) = sinc (π (x - y))` for Mathlib's `Real.sinc`. It is the correlation
-kernel, relative to Lebesgue measure on `ℝ`, of the sine process: the limit of the eigenvalues of
-unitary-invariant random matrices in the bulk of the spectrum, scaled to unit mean spacing
-(Anderson–Guionnet–Zeitouni, §3.1 and Theorem 3.1.1).
+The *sine kernel* is $`K(x, y) = \sin (\pi (x - y)) / (\pi (x - y))`, with the value $`1` on the
+diagonal, that is $`K(x, y) = \operatorname{sinc}(\pi(x - y))` for Mathlib's {name}`Real.sinc`. It
+is the correlation kernel, relative to Lebesgue measure on $`\mathbb{R}`, of the sine process: the
+limit of the eigenvalues of unitary-invariant random matrices in the bulk of the spectrum, scaled to
+unit mean spacing (Anderson–Guionnet–Zeitouni, §3.1 and Theorem 3.1.1).
 
 This file proves the basic properties of the kernel that this use relies on.
 
-* Its diagonal is `1`, so the scaled process has unit density, and `∫_a^b K(x, x) dx = b - a`.
-  Each row has unit `L²` norm: `∫ K(x, y)² dy = 1`.
-* It is symmetric, translation invariant and continuous, with `|K| ≤ 1`, and it vanishes exactly
+* Its diagonal is $`1`, so the scaled process has unit density, and $`\int_a^b K(x, x) dx = b - a`.
+  Each row has unit $`L^2` norm: $`\int K(x, y)^2 \, dy = 1`.
+* It is symmetric, translation invariant and continuous, with $`|K| \le 1`, and it vanishes exactly
   at the pairs whose difference is a nonzero integer.
-* It is the Fourier transform of the normalized indicator of `[-π, π]`:
-  `K(x, y) = (2π)⁻¹ ∫_{-π}^{π} e^{i(x - y)t} dt`, the characteristic function of the restriction
-  of Lebesgue measure to `(-π, π]`, divided by `2π`. Hence every finite matrix `[K(xᵢ, xⱼ)]` is
-  positive semidefinite.
-* Its quadratic form is that of the Fourier projection onto the band `|ξ| ≤ 1/2`: for integrable
-  `f`, `∫∫ conj (f x) K(x, y) f y dy dx = ∫_{-1/2}^{1/2} |𝓕 f ξ|² dξ`. So this quadratic form
-  is real and nonnegative, and with Plancherel's theorem it is at most `∫ |f|²` when `f` is also
-  square integrable.
-* Its pair correlation function is `1 - K(x, y)²`, which tends to `0` as `y → x`: the points of
-  the sine process repel each other.
+* It is the Fourier transform of the normalized indicator of $`[-\pi, \pi]`:
+  $`K(x, y) = (2\pi)^{-1} \int_{-\pi}^{\pi} e^{i(x - y)t} dt`, the characteristic function of the
+  restriction of Lebesgue measure to $`(-\pi, \pi]`, divided by $`2\pi`. Hence every finite matrix
+  $`[K(x_i, x_j)]` is positive semidefinite.
+* Its quadratic form is that of the Fourier projection onto the band $`|\xi| \le 1/2`: for
+  integrable $`f`,
+  $`\iint \overline{f(x)} K(x, y) f(y) \, dy \, dx = \int_{-1/2}^{1/2} |\mathcal{F} f(\xi)|^2 \, d\xi`.
+  So this quadratic form is real and nonnegative, and with Plancherel's theorem it is at most
+  $`\int |f|^2` when $`f` is also square integrable.
+* Its pair correlation function is $`1 - K(x, y)^2`, which tends to $`0` as $`y \to x`: the points
+  of the sine process repel each other.
 
 ## Main definitions
 
-* `TauCeti.sineKernel`: the sine kernel `sinc (π (x - y))`.
+* {forward}`TauCeti.sineKernel`: the sine kernel $`\operatorname{sinc}(\pi(x - y))`.
 
 ## Main results
 
-* `TauCeti.sineKernel_self`, `TauCeti.sineKernel_of_ne`: the diagonal value and the explicit
-  formula off the diagonal.
-* `TauCeti.sineKernel_eq_zero_iff`: the zeros of the sine kernel.
-* `TauCeti.integral_sineKernel_sq`: `∫ K(x, y)² dy = 1`.
-* `TauCeti.ofReal_sineKernel_eq_integral`, `TauCeti.ofReal_sineKernel_eq_charFun`: the Fourier
-  representation.
-* `TauCeti.posSemidef_sineKernel`: the finite kernel matrices are positive semidefinite.
-* `TauCeti.integral_sineKernel_mul`: the integral operator of the sine kernel is the Fourier
-  projection onto the band `|ξ| ≤ 1/2`.
-* `TauCeti.integral_conj_mul_integral_sineKernel_mul`: the quadratic form in Fourier terms, with
-  the bounds `TauCeti.integral_conj_mul_integral_sineKernel_mul_nonneg` and
-  `TauCeti.integral_conj_mul_integral_sineKernel_mul_le`.
-* `TauCeti.pairCorrelation_sineKernel`, `TauCeti.tendsto_pairCorrelation_sineKernel`: the pair
-  correlation function and its vanishing on the diagonal.
+* {forward}`TauCeti.sineKernel_self`, {forward}`TauCeti.sineKernel_of_ne`: the diagonal value and
+  the explicit formula off the diagonal.
+* {forward}`TauCeti.sineKernel_eq_zero_iff`: the zeros of the sine kernel.
+* {forward}`TauCeti.integral_sineKernel_sq`: $`\int K(x, y)^2 \, dy = 1`.
+* {forward}`TauCeti.ofReal_sineKernel_eq_integral`, {forward}`TauCeti.ofReal_sineKernel_eq_charFun`:
+  the Fourier representation.
+* {forward}`TauCeti.posSemidef_sineKernel`: the finite kernel matrices are positive semidefinite.
+* {forward}`TauCeti.integral_sineKernel_mul`: the integral operator of the sine kernel is the
+  Fourier projection onto the band $`|\xi| \le 1/2`.
+* {forward}`TauCeti.integral_conj_mul_integral_sineKernel_mul`: the quadratic form in Fourier terms,
+  with the bounds {forward}`TauCeti.integral_conj_mul_integral_sineKernel_mul_nonneg` and
+  {forward}`TauCeti.integral_conj_mul_integral_sineKernel_mul_le`.
+* {forward}`TauCeti.pairCorrelation_sineKernel`,
+  {forward}`TauCeti.tendsto_pairCorrelation_sineKernel`: the pair correlation function and its
+  vanishing on the diagonal.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §3.1 (the sine kernel, (3.1.3)) and §4.2 (determinantal
   point processes).
 -/
@@ -78,21 +83,21 @@ open scoped ComplexOrder ComplexConjugate FourierTransform
 
 namespace TauCeti
 
-/-- The **sine kernel** `K(x, y) = sin (π (x - y)) / (π (x - y))`, equal to `1` on the diagonal;
-in terms of Mathlib's `Real.sinc`, `K(x, y) = sinc (π (x - y))`. -/
+/-- The *sine kernel* $`K(x, y) = \sin (\pi (x - y)) / (\pi (x - y))`, equal to $`1` on the
+diagonal; in terms of Mathlib's {name}`Real.sinc`, $`K(x, y) = \operatorname{sinc}(\pi(x - y))`. -/
 def sineKernel (x y : ℝ) : ℝ :=
   Real.sinc (Real.pi * (x - y))
 
-/-- Defining formula for `TauCeti.sineKernel`. -/
+/-- Defining formula for {name}`TauCeti.sineKernel`. -/
 theorem sineKernel_def (x y : ℝ) : sineKernel x y = Real.sinc (Real.pi * (x - y)) :=
   (rfl)
 
-/-- The diagonal of the sine kernel is `1`. -/
+/-- The diagonal of the sine kernel is $`1`. -/
 @[simp]
 theorem sineKernel_self (x : ℝ) : sineKernel x x = 1 := by
   simp [sineKernel_def]
 
-/-- Off the diagonal, `K(x, y) = sin (π (x - y)) / (π (x - y))`. -/
+/-- Off the diagonal, $`K(x, y) = \sin (\pi (x - y)) / (\pi (x - y))`. -/
 theorem sineKernel_of_ne {x y : ℝ} (h : x ≠ y) :
     sineKernel x y = Real.sin (Real.pi * (x - y)) / (Real.pi * (x - y)) :=
   Real.sinc_of_ne_zero (mul_ne_zero Real.pi_ne_zero (sub_ne_zero.2 h))
@@ -105,7 +110,7 @@ theorem sineKernel_comm (x y : ℝ) : sineKernel x y = sineKernel y x := by
 theorem sineKernel_eq_sineKernel_sub_zero (x y : ℝ) : sineKernel x y = sineKernel (x - y) 0 := by
   simp [sineKernel_def]
 
-/-- The sine kernel is bounded by `1`. -/
+/-- The sine kernel is bounded by $`1`. -/
 theorem abs_sineKernel_le_one (x y : ℝ) : |sineKernel x y| ≤ 1 :=
   Real.abs_sinc_le_one _
 
@@ -113,7 +118,7 @@ theorem abs_sineKernel_le_one (x y : ℝ) : |sineKernel x y| ≤ 1 :=
 theorem continuous_sineKernel : Continuous (Function.uncurry sineKernel) :=
   Real.continuous_sinc.comp (continuous_const.mul (continuous_fst.sub continuous_snd))
 
-/-- **The zeros of the sine kernel**: `K(x, y) = 0` exactly when `x - y` is a nonzero integer. -/
+/-- *The zeros of the sine kernel*: $`K(x, y) = 0` exactly when $`x - y` is a nonzero integer. -/
 theorem sineKernel_eq_zero_iff {x y : ℝ} : sineKernel x y = 0 ↔ ∃ k : ℤ, k ≠ 0 ∧ x - y = k := by
   refine ⟨fun h ↦ ?_, fun ⟨k, hk, h⟩ ↦ by rw [sineKernel_def, h, Real.sinc_pi_mul_intCast hk]⟩
   have hxy : x ≠ y := by
@@ -126,11 +131,12 @@ theorem sineKernel_eq_zero_iff {x y : ℝ} : sineKernel x y = 0 ↔ ∃ k : ℤ,
   exact ⟨k, fun h0 ↦ sub_ne_zero.2 hxy (by rw [hk', h0, Int.cast_zero]), hk'⟩
 
 /-- The diagonal of the sine kernel integrates to the length of the interval:
-`∫_a^b K(x, x) dx = b - a`. So the sine process has unit density. -/
+$`\int_a^b K(x, x) dx = b - a`. So the sine process has unit density. -/
 theorem integral_sineKernel_self (a b : ℝ) : ∫ x in a..b, sineKernel x x = b - a := by
   simp
 
-/-- **Each row of the sine kernel is a unit vector of `L²(ℝ)`**: `∫ K(x, y)² dy = 1 = K(x, x)`. -/
+/-- *Each row of the sine kernel is a unit vector of $`L^2(\mathbb{R})`*:
+$`\int K(x, y)^2 \, dy = 1 = K(x, x)`. -/
 theorem integral_sineKernel_sq (x : ℝ) : ∫ y, sineKernel x y ^ 2 = 1 := by
   simp_rw [sineKernel_def]
   rw [integral_sub_left_eq_self (fun u ↦ Real.sinc (Real.pi * u) ^ 2) volume x,
@@ -139,8 +145,9 @@ theorem integral_sineKernel_sq (x : ℝ) : ∫ y, sineKernel x y ^ 2 = 1 := by
 
 /-! ### The Fourier representation -/
 
-/-- **The sine kernel as a Fourier integral**: `K(x, y) = (2π)⁻¹ ∫_{-π}^{π} e^{i(x - y)t} dt`, the
-Fourier transform of the indicator of the frequency band `[-π, π]`, divided by `2π`. -/
+/-- *The sine kernel as a Fourier integral*:
+$`K(x, y) = (2\pi)^{-1} \int_{-\pi}^{\pi} e^{i(x - y)t} dt`, the Fourier transform of the indicator
+of the frequency band $`[-\pi, \pi]`, divided by $`2\pi`. -/
 theorem ofReal_sineKernel_eq_integral (x y : ℝ) :
     (sineKernel x y : ℂ) =
       (2 * Real.pi : ℂ)⁻¹ * ∫ t in -Real.pi..Real.pi, exp ((x - y : ℝ) * t * I) := by
@@ -161,17 +168,17 @@ theorem ofReal_sineKernel_eq_integral (x y : ℝ) :
   push_cast
   field_simp
 
-/-- **The sine kernel as a characteristic function**: `K(x, y)` is `(2π)⁻¹` times the
-characteristic function at `x - y` of Lebesgue measure restricted to `(-π, π]`. -/
+/-- *The sine kernel as a characteristic function*: $`K(x, y)` is $`(2\pi)^{-1}` times the
+characteristic function at $`x - y` of Lebesgue measure restricted to $`(-\pi, \pi]`. -/
 theorem ofReal_sineKernel_eq_charFun (x y : ℝ) :
     (sineKernel x y : ℂ) =
       (2 * Real.pi : ℂ)⁻¹ * charFun (volume.restrict (Set.Ioc (-Real.pi) Real.pi)) (x - y) := by
   rw [ofReal_sineKernel_eq_integral, charFun_apply_real,
     intervalIntegral.integral_of_le (by linarith [Real.pi_pos])]
 
-/-- **Positive semidefiniteness of the sine kernel**: the kernel `K`, read as a matrix indexed
-by `ℝ`, is positive semidefinite, so for every family of points `xᵢ` the matrix `[K(xᵢ, xⱼ)]` is
-positive semidefinite (`Matrix.PosSemidef.submatrix`). -/
+/-- *Positive semidefiniteness of the sine kernel*: the kernel $`K`, read as a matrix indexed by
+$`\mathbb{R}`, is positive semidefinite, so for every family of points $`x_i` the matrix
+$`[K(x_i, x_j)]` is positive semidefinite ({name}`Matrix.PosSemidef.submatrix`). -/
 theorem posSemidef_sineKernel : Matrix.PosSemidef fun x y : ℝ ↦ (sineKernel x y : ℂ) := by
   have heq : (fun x y : ℝ ↦ (sineKernel x y : ℂ)) = (2 * Real.pi : ℂ)⁻¹ •
       fun x y : ℝ ↦ charFun (volume.restrict (Set.Ioc (-Real.pi) Real.pi)) (x - y) := by
@@ -184,10 +191,12 @@ theorem posSemidef_sineKernel : Matrix.PosSemidef fun x y : ℝ ↦ (sineKernel 
 
 /-! ### The sine kernel as a Fourier projection -/
 
-/-- **The sine kernel is the Fourier projection onto the band `|ξ| ≤ 1/2`**: for integrable `f`,
-`∫ K(x, y) f y dy = ∫_{-1/2}^{1/2} e^{2πixξ} 𝓕 f ξ dξ`, where `𝓕 f ξ = ∫ e^{-2πiyξ} f y dy` is
-Mathlib's Fourier transform. That is, the integral operator of `K` multiplies the Fourier transform
-by the indicator of `[-1/2, 1/2]` and inverts it. -/
+/-- *The sine kernel is the Fourier projection onto the band $`|\xi| \le 1/2`*: for integrable
+{lean}`f`,
+$`\int K(x, y) f(y) \, dy = \int_{-1/2}^{1/2} e^{2\pi i x \xi} \mathcal{F} f(\xi) \, d\xi`, where
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i y \xi} f(y) \, dy` is Mathlib's Fourier transform. That is,
+the integral operator of $`K` multiplies the Fourier transform by the indicator of $`[-1/2, 1/2]`
+and inverts it. -/
 theorem integral_sineKernel_mul {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
     ∫ y, (sineKernel x y : ℂ) * f y =
       ∫ ξ in Set.Ioc (-(1 / 2 : ℝ)) (1 / 2), exp ((2 * Real.pi * x * ξ : ℝ) * I) * 𝓕 f ξ := by
@@ -205,10 +214,11 @@ theorem integral_sineKernel_mul {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) 
     have hξ : 2 * Real.pi * (ξ * x) = 2 * Real.pi * x * ξ := by ring
     rw [Circle.smul_def, Real.fourierChar_apply, hξ, smul_eq_mul]
 
-/-- **The quadratic form of the sine kernel** in Fourier terms: for integrable `f`,
-`∫∫ conj (f x) K(x, y) f y dy dx = ∫_{-1/2}^{1/2} |𝓕 f ξ|² dξ`, where
-`𝓕 f ξ = ∫ e^{-2πixξ} f x dx` is Mathlib's Fourier transform. This is the quadratic form of the
-Fourier projection onto the frequencies `|ξ| ≤ 1/2`, that is `|t| ≤ π` for `t = 2πξ`. -/
+/-- *The quadratic form of the sine kernel* in Fourier terms: for integrable {lean}`f`,
+$`\iint \overline{f(x)} K(x, y) f(y) \, dy \, dx = \int_{-1/2}^{1/2} |\mathcal{F} f(\xi)|^2 \, d\xi`,
+where $`\mathcal{F} f(\xi) = \int e^{-2\pi i x \xi} f(x) \, dx` is Mathlib's Fourier transform. This
+is the quadratic form of the Fourier projection onto the frequencies $`|\xi| \le 1/2`, that is
+$`|t| \le \pi` for $`t = 2\pi\xi`. -/
 theorem integral_conj_mul_integral_sineKernel_mul {f : ℝ → ℂ} (hf : Integrable f) :
     ∫ x, conj (f x) * ∫ y, (sineKernel x y : ℂ) * f y =
       ∫ ξ in Set.Ioc (-(1 / 2 : ℝ)) (1 / 2), ((‖𝓕 f ξ‖ ^ 2 : ℝ) : ℂ) := by
@@ -239,17 +249,17 @@ theorem integral_conj_mul_integral_sineKernel_mul {f : ℝ → ℂ} (hf : Integr
   simp_rw [← mul_assoc]
   rw [integral_mul_const, hconj, ofReal_pow, conj_mul']
 
-/-- **Positivity of the sine kernel's quadratic form**: for integrable `f`,
-`0 ≤ ∫∫ conj (f x) K(x, y) f y dy dx`; in particular the form is real. -/
+/-- *Positivity of the sine kernel's quadratic form*: for integrable {lean}`f`,
+$`0 \le \iint \overline{f(x)} K(x, y) f(y) \, dy \, dx`; in particular the form is real. -/
 theorem integral_conj_mul_integral_sineKernel_mul_nonneg {f : ℝ → ℂ} (hf : Integrable f) :
     0 ≤ ∫ x, conj (f x) * ∫ y, (sineKernel x y : ℂ) * f y := by
   rw [integral_conj_mul_integral_sineKernel_mul hf, integral_complex_ofReal, zero_le_real]
   exact setIntegral_nonneg measurableSet_Ioc fun ξ _ ↦ by positivity
 
-/-- **The sine kernel's quadratic form is bounded by the `L²` norm**: for `f` integrable and
-square integrable, `∫∫ conj (f x) K(x, y) f y dy dx ≤ ∫ |f|²`. By
-`TauCeti.integral_conj_mul_integral_sineKernel_mul` the left side is the part of `∫ |𝓕 f|²` on the
-band `|ξ| ≤ 1/2`, and the bound is Plancherel's theorem. -/
+/-- *The sine kernel's quadratic form is bounded by the $`L^2` norm*: for {lean}`f` integrable and
+square integrable, $`\iint \overline{f(x)} K(x, y) f(y) \, dy \, dx \le \int |f|^2`. By
+{name}`TauCeti.integral_conj_mul_integral_sineKernel_mul` the left side is the part of
+$`\int |\mathcal{F} f|^2` on the band $`|\xi| \le 1/2`, and the bound is Plancherel's theorem. -/
 theorem integral_conj_mul_integral_sineKernel_mul_le {f : ℝ → ℂ} (hf : Integrable f)
     (hf₂ : MemLp f 2) :
     ∫ x, conj (f x) * ∫ y, (sineKernel x y : ℂ) * f y ≤ ((∫ x, ‖f x‖ ^ 2 : ℝ) : ℂ) := by
@@ -265,14 +275,14 @@ theorem integral_conj_mul_integral_sineKernel_mul_le {f : ℝ → ℂ} (hf : Int
 
 /-! ### The pair correlation function -/
 
-/-- **The pair correlation function of the sine kernel** is `1 - K(x, y)²`, that is
-`1 - (sin (π (x - y)) / (π (x - y)))²` off the diagonal. -/
+/-- *The pair correlation function of the sine kernel* is $`1 - K(x, y)^2`, that is
+$`1 - (\sin (\pi (x - y)) / (\pi (x - y)))^2` off the diagonal. -/
 theorem pairCorrelation_sineKernel (x y : ℝ) :
     pairCorrelation sineKernel x y = 1 - sineKernel x y ^ 2 := by
   simp [pairCorrelation_def]
 
-/-- **Repulsion in the sine process**: the pair correlation function `1 - K(x, y)²` of the sine
-kernel tends to `0` as `y → x`. -/
+/-- *Repulsion in the sine process*: the pair correlation function $`1 - K(x, y)^2` of the sine
+kernel tends to $`0` as $`y \to x`. -/
 theorem tendsto_pairCorrelation_sineKernel (x : ℝ) :
     Tendsto (pairCorrelation sineKernel x) (𝓝 x) (𝓝 0) := by
   have hc : Continuous fun y ↦ 1 - sineKernel x y ^ 2 :=

@@ -11,52 +11,61 @@ public import TauCeti.Probability.Determinantal.Ensemble
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images, translates and rescalings of determinantal point processes
 
-Moving every point of a determinantal point process by a homeomorphism `e : S ≃ₜ T` gives a
-determinantal point process: its kernel is `K (e.symm x) (e.symm y)` with respect to the image
-`μ.map e` of the reference measure. A count of the image in a window `B` is a count of the
-original process in `e ⁻¹' B`, and the kernel matrices of the transported kernel at the image of
-a tuple are those of `K` at the tuple, so the defining factorial-moment identities transport
-along the measure-preserving map `(xᵢ) ↦ (e xᵢ)`.
+Moving every point of a determinantal point process by a homeomorphism $`e : S \simeq_{t} T` gives a
+determinantal point process: its kernel is $`K(e^{-1}(x), e^{-1}(y))` with respect to the image
+$`e_{*}\mu` of the reference measure. A count of the image in a window $`B` is a count of the
+original process in {forward_lean}`e ⁻¹' B`, and the kernel matrices of the transported kernel at
+the image of a tuple are those of $`K` at the tuple, so the defining factorial-moment identities
+transport along the measure-preserving map $`(x_i) \mapsto (e x_i)`.
 
-Multiplying the reference measure by a finite constant `r` multiplies the kernel by `r`, by the
-change of reference measure of `TauCeti.Probability.Determinantal.ChangeOfKernel`. Together these
-give the affine rescalings used for local limits of random matrix eigenvalues
-(Anderson–Guionnet–Zeitouni, §3.1): on a finite-dimensional real vector space `E` of dimension `d`
-with an additive Haar reference measure, the rescaled process `N'(B) = N {x | c • (x - a) ∈ B}`,
-`c ≠ 0`, is determinantal with kernel `|c|⁻ᵈ K (a + c⁻¹ • x) (a + c⁻¹ • y)`. As
-`det (r • M) = rᵏ det M` for a `k × k` matrix `M`, its `k`-point correlation functions are
-`|c|^(-d k) ρₖ(a + c⁻¹ • y₁, …, a + c⁻¹ • yₖ)`. Translating a process on a group with a
-translation-invariant reference measure translates the kernel. For a process on `ℝ` of unit
-intensity, `K x x = 1`, the dilation `x ↦ 2 x` halves the intensity: `𝔼 N'(B) = vol(B) / 2`.
+Multiplying the reference measure by a finite constant $`r` multiplies the kernel by $`r`, by the
+change of reference measure of {module}`TauCeti.Probability.Determinantal.ChangeOfKernel`. Together
+these give the affine rescalings used for local limits of random matrix eigenvalues
+(Anderson–Guionnet–Zeitouni, §3.1): on a finite-dimensional real vector space $`E` of dimension $`d`
+with an additive Haar reference measure, the rescaled process
+$`N'(B) = N(\{x \mid c \cdot (x - a) \in B\})`, $`c \ne 0`, is determinantal with kernel
+$`|c|^{-d} K(a + c^{-1} \cdot x, a + c^{-1} \cdot y)`. As $`\det (r \cdot M) = r^k \det M` for a
+$`k \times k` matrix $`M`, its $`k`-point correlation functions are
+$`|c|^{-d k} \rho_k(a + c^{-1} \cdot y_1, \ldots, a + c^{-1} \cdot y_k)`. Translating a process on a
+group with a translation-invariant reference measure translates the kernel. For a process on
+$`\mathbb{R}` of unit intensity, $`K(x, x) = 1`, the dilation $`x \mapsto 2 x` halves the intensity:
+$`\mathbb{E} N'(B) = \operatorname{vol}(B) / 2`.
 
-The same transformations act on the finite determinantal ensembles of labelled particles: moving
-the particles by a measurable equivalence `e` composes the generating functions with `e.symm`,
-and scaling the reference measure by `r` scales them by `√r`.
+The same transformations act on the finite determinantal ensembles of labelled particles: moving the
+particles by a measurable equivalence $`e` composes the generating functions with
+{name}`MeasurableEquiv.symm` of $`e`, and scaling the reference measure by $`r` scales them by
+$`\sqrt{r}`.
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.map_homeomorph`, `TauCeti.isDeterminantal_map_homeomorph_iff`: the
-  image of a determinantal point process under a homeomorphism.
-* `TauCeti.isDeterminantal_smul_measure_iff`: scaling the reference measure by `r` scales the
-  kernel by `r`.
-* `TauCeti.IsDeterminantal.vadd`: the translate of a determinantal point process with a
+* {forward}`TauCeti.IsDeterminantal.map_homeomorph`,
+  {forward}`TauCeti.isDeterminantal_map_homeomorph_iff`: the image of a determinantal point process
+  under a homeomorphism.
+* {forward}`TauCeti.isDeterminantal_smul_measure_iff`: scaling the reference measure by $`r` scales
+  the kernel by $`r`.
+* {forward}`TauCeti.IsDeterminantal.vadd`: the translate of a determinantal point process with a
   translation-invariant reference measure.
-* `TauCeti.IsDeterminantal.map_smulOfNeZero`: the dilation `x ↦ c • x` for an additive Haar
-  reference measure on a finite-dimensional real vector space.
-* `TauCeti.IsDeterminantal.map_smul_sub`: the affine rescaling `x ↦ c • (x - a)`.
-* `TauCeti.IsDeterminantal.lintegral_count_map_smulOfNeZero_two`: on `ℝ`, the dilation by `2` of
-  a process of unit intensity has intensity `1 / 2`.
-* `TauCeti.map_determinantalEnsemble`, `TauCeti.determinantalEnsemble_smul_measure`,
-  `TauCeti.map_smul_sub_determinantalEnsemble`: images, reference-measure scalings and affine
-  rescalings of finite determinantal ensembles.
+* {forward}`TauCeti.IsDeterminantal.map_smulOfNeZero`: the dilation $`x \mapsto c \cdot x` for an
+  additive Haar reference measure on a finite-dimensional real vector space.
+* {forward}`TauCeti.IsDeterminantal.map_smul_sub`: the affine rescaling
+  $`x \mapsto c \cdot (x - a)`.
+* {forward}`TauCeti.IsDeterminantal.lintegral_count_map_smulOfNeZero_two`: on $`\mathbb{R}`, the
+  dilation by $`2` of a process of unit intensity has intensity $`1 / 2`.
+* {forward}`TauCeti.map_determinantalEnsemble`,
+  {forward}`TauCeti.determinantalEnsemble_smul_measure`,
+  {forward}`TauCeti.map_smul_sub_determinantalEnsemble`: images, reference-measure scalings and
+  affine rescalings of finite determinantal ensembles.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Definition 4.2.3 and §3.1.
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág, *Zeros of Gaussian Analytic Functions and
   Determinantal Point Processes*, University Lecture Series 51, AMS, 2009, §4.2, observation (4).
@@ -79,8 +88,8 @@ variable {Ω S T 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω]
 section Homeomorph
 
 omit [RCLike 𝕜] in
-/-- The kernel matrices of the transported kernel `K (e.symm x) (e.symm y)` at the image
-`(e xᵢ)` of a tuple are the kernel matrices of `K` at the tuple. -/
+/-- The kernel matrices of the transported kernel $`K(e^{-1}(x), e^{-1}(y))` at the image
+$`(e x_i)` of a tuple are the kernel matrices of {lean}`K` at the tuple. -/
 private theorem submatrix_piCongrRight_toMeasurableEquiv {ι : Type*} (e : S ≃ₜ T) (x : ι → S) :
     (Matrix.of fun y z ↦ K (e.symm y) (e.symm z)).submatrix
         (MeasurableEquiv.piCongrRight (fun _ ↦ e.toMeasurableEquiv) x)
@@ -89,9 +98,10 @@ private theorem submatrix_piCongrRight_toMeasurableEquiv {ι : Type*} (e : S ≃
   ext i j
   simp
 
-/-- **Images of determinantal point processes.** Moving every point of a determinantal point
-process with kernel `K` with respect to `μ` by a homeomorphism `e` gives a determinantal point
-process with kernel `K (e.symm x) (e.symm y)` with respect to the image measure `μ.map e`. -/
+/-- *Images of determinantal point processes.* Moving every point of a determinantal point process
+with kernel {lean}`K` with respect to {lean}`μ` by a homeomorphism {lean}`e` gives a determinantal
+point process with kernel $`K(e^{-1}(x), e^{-1}(y))` with respect to the image measure
+{lean}`μ.map e`. -/
 theorem IsDeterminantal.map_homeomorph [SigmaFinite μ] (h : IsDeterminantal P N K μ)
     (e : S ≃ₜ T) :
     IsDeterminantal P (fun ω ↦ (N ω).map e) (fun x y ↦ K (e.symm x) (e.symm y)) (μ.map e) := by
@@ -119,9 +129,10 @@ theorem IsDeterminantal.map_homeomorph [SigmaFinite μ] (h : IsDeterminantal P N
         (MeasurableEquiv.piCongrRight _).measurableEmbedding, hpre]
     simp_rw [submatrix_piCongrRight_toMeasurableEquiv]
 
-/-- **Images of determinantal point processes, both directions.** The image under a homeomorphism
-`e` of a point process is determinantal with kernel `K (e.symm x) (e.symm y)` with respect to
-`μ.map e` exactly when the process is determinantal with kernel `K` with respect to `μ`. -/
+/-- *Images of determinantal point processes, both directions.* The image under a homeomorphism
+{lean}`e` of a point process is determinantal with kernel $`K(e^{-1}(x), e^{-1}(y))` with respect to
+{lean}`μ.map e` exactly when the process is determinantal with kernel {lean}`K` with respect to
+{lean}`μ`. -/
 theorem isDeterminantal_map_homeomorph_iff [SigmaFinite μ] (e : S ≃ₜ T) :
     IsDeterminantal P (fun ω ↦ (N ω).map e) (fun x y ↦ K (e.symm x) (e.symm y)) (μ.map e) ↔
       IsDeterminantal P N K μ := by
@@ -135,9 +146,9 @@ theorem isDeterminantal_map_homeomorph_iff [SigmaFinite μ] (e : S ≃ₜ T) :
 end Homeomorph
 
 omit [BorelSpace S] in
-/-- **Scaling the reference measure.** For a finite `r`, a point process is determinantal with
-kernel `K` with respect to `r • μ` exactly when it is determinantal with kernel `r K` with respect
-to `μ`. -/
+/-- *Scaling the reference measure.* For a finite {lean}`r`, a point process is determinantal with
+kernel {lean}`K` with respect to $`r \cdot \mu` exactly when it is determinantal with kernel
+{lean}`fun x y ↦ (r.toReal : 𝕜) * K x y` with respect to {lean}`μ`. -/
 theorem isDeterminantal_smul_measure_iff [SigmaFinite μ] {r : ℝ≥0∞} (hr : r ≠ ∞)
     (hK : Measurable (uncurry K)) :
     IsDeterminantal P N K (r • μ) ↔ IsDeterminantal P N (fun x y ↦ (r.toReal : 𝕜) * K x y) μ := by
@@ -154,9 +165,10 @@ section Translation
 variable {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [AddGroup G]
   [IsTopologicalAddGroup G] {N : Ω → PointMeasure G} {K : G → G → 𝕜} {μ : Measure G}
 
-/-- **Translates of determinantal point processes.** For a translation-invariant reference
-measure, translating a determinantal point process with kernel `K` by `a`, which moves a point at
-`a` to the origin, gives a determinantal point process with kernel `K (x + a) (y + a)`. -/
+/-- *Translates of determinantal point processes.* For a translation-invariant reference measure,
+translating a determinantal point process with kernel {lean}`K` by {lean}`a`, which moves a point at
+{lean}`a` to the origin, gives a determinantal point process with kernel
+{lean}`fun x y ↦ K (x + a) (y + a)`. -/
 theorem IsDeterminantal.vadd [SigmaFinite μ] [μ.IsAddRightInvariant]
     (h : IsDeterminantal P N K μ) (a : G) :
     IsDeterminantal P (fun ω ↦ a +ᵥ N ω) (fun x y ↦ K (x + a) (y + a)) μ := by
@@ -175,9 +187,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [FiniteDimensional ℝ E] {N : Ω → PointMeasure E} {K : E → E → 𝕜} {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Dilations of determinantal point processes.** For an additive Haar reference measure on a
-real vector space of dimension `d`, dilating a determinantal point process with kernel `K` by
-`c ≠ 0` gives a determinantal point process with kernel `|c|⁻ᵈ K (c⁻¹ • x) (c⁻¹ • y)`. -/
+/-- *Dilations of determinantal point processes.* For an additive Haar reference measure on a real
+vector space of dimension $`d`, dilating a determinantal point process with kernel {lean}`K` by
+$`c \ne 0` gives a determinantal point process with kernel
+$`|c|^{-d} K(c^{-1} \cdot x, c^{-1} \cdot y)`. -/
 theorem IsDeterminantal.map_smulOfNeZero (h : IsDeterminantal P N K μ) {c : ℝ} (hc : c ≠ 0) :
     IsDeterminantal P (fun ω ↦ (N ω).map (Homeomorph.smulOfNeZero c hc))
       (fun x y ↦ (((|c| ^ finrank ℝ E)⁻¹ : ℝ) : 𝕜) * K (c⁻¹ • x) (c⁻¹ • y)) μ := by
@@ -187,10 +200,10 @@ theorem IsDeterminantal.map_smulOfNeZero (h : IsDeterminantal P N K μ) {c : ℝ
     ENNReal.toReal_ofReal (by positivity), abs_inv, abs_pow] at h'
   simpa only [Homeomorph.smulOfNeZero_symm_apply] using h'
 
-/-- **Affine rescalings of determinantal point processes.** For an additive Haar reference
-measure on a real vector space of dimension `d`, `c ≠ 0` and `a`, the rescaled process
-`N'(B) = N {x | c • (x - a) ∈ B}` of a determinantal point process with kernel `K` is
-determinantal with kernel `|c|⁻ᵈ K (a + c⁻¹ • x) (a + c⁻¹ • y)`. -/
+/-- *Affine rescalings of determinantal point processes.* For an additive Haar reference measure on
+a real vector space of dimension $`d`, $`c \ne 0` and {lean}`a`, the rescaled process
+$`N'(B) = N(\{x \mid c \cdot (x - a) \in B\})` of a determinantal point process with kernel
+{lean}`K` is determinantal with kernel $`|c|^{-d} K(a + c^{-1} \cdot x, a + c^{-1} \cdot y)`. -/
 theorem IsDeterminantal.map_smul_sub (h : IsDeterminantal P N K μ) {c : ℝ} (hc : c ≠ 0) (a : E) :
     IsDeterminantal P
       (fun ω ↦ (N ω).map ((Homeomorph.subRight a).trans (Homeomorph.smulOfNeZero c hc)))
@@ -198,9 +211,10 @@ theorem IsDeterminantal.map_smul_sub (h : IsDeterminantal P N K μ) {c : ℝ} (h
   simpa only [← PointMeasure.map_map, ← PointMeasure.vadd_eq_map, add_comm a] using
     (h.vadd a).map_smulOfNeZero hc
 
-/-- **Halving the intensity.** On `ℝ` with Lebesgue reference measure, dilating a determinantal
-point process of unit intensity, `K x x = 1`, by `2` halves its intensity: the expected number of
-points of the dilated process in a bounded window `B` is `vol(B) / 2`. -/
+/-- *Halving the intensity.* On $`\mathbb{R}` with Lebesgue reference measure, dilating a
+determinantal point process of unit intensity, $`K(x, x) = 1`, by $`2` halves its intensity: the
+expected number of points of the dilated process in a bounded window {lean}`B` is
+$`\operatorname{vol}(B) / 2`. -/
 theorem IsDeterminantal.lintegral_count_map_smulOfNeZero_two {N : Ω → PointMeasure ℝ}
     {K : ℝ → ℝ → 𝕜} (h : IsDeterminantal P N K volume) (hK : ∀ x, K x x = 1) {B : Set ℝ}
     (hB : MeasurableSet B) (hBc : IsCompact (closure B)) :
@@ -219,9 +233,10 @@ section Ensemble
 
 variable {ι E F : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace E] [MeasurableSpace F]
 
-/-- **Images of finite determinantal ensembles.** Moving each particle of the labelled ensemble of
-`φ` with respect to `μ` by a measurable equivalence `e` gives the labelled ensemble of the
-functions `φᵢ ∘ e.symm` with respect to the image measure `μ.map e`. -/
+/-- *Images of finite determinantal ensembles.* Moving each particle of the labelled ensemble of
+{lean}`φ` with respect to {lean}`μ` by a measurable equivalence {lean}`e` gives the labelled
+ensemble of the functions $`\varphi_i \circ e^{-1}` with respect to the image measure
+{lean}`μ.map e`. -/
 theorem map_determinantalEnsemble (μ : Measure E) [SigmaFinite μ] (e : E ≃ᵐ F)
     (φ : ι → E → 𝕜) :
     (determinantalEnsemble μ φ).map (fun x i ↦ e (x i)) =
@@ -237,9 +252,9 @@ theorem map_determinantalEnsemble (μ : Measure E) [SigmaFinite μ] (e : E ≃�
   funext y
   simp [determinantalDensity_def]
 
-/-- **Scaling the reference measure of a finite determinantal ensemble.** For a finite `r`, the
-labelled ensemble of `φ` with respect to `r • μ` is the labelled ensemble of the functions
-`√r φᵢ` with respect to `μ`. -/
+/-- *Scaling the reference measure of a finite determinantal ensemble.* For a finite {lean}`r`, the
+labelled ensemble of {lean}`φ` with respect to $`r \cdot \mu` is the labelled ensemble of the
+functions $`\sqrt{r} \varphi_i` with respect to {lean}`μ`. -/
 theorem determinantalEnsemble_smul_measure (μ : Measure E) [SigmaFinite μ] {r : ℝ≥0∞}
     (hr : r ≠ ∞) (φ : ι → E → 𝕜) :
     determinantalEnsemble (r • μ) φ =
@@ -274,10 +289,12 @@ theorem determinantalEnsemble_smul_measure (μ : Measure E) [SigmaFinite μ] {r 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Affine rescalings of finite determinantal ensembles.** For an additive Haar reference
-measure on a real vector space of dimension `d`, `c ≠ 0` and `a`, the particles `c • (xᵢ - a)` of
-the labelled ensemble of `φ` form the labelled ensemble of the functions
-`|c|^(-d/2) φᵢ (a + c⁻¹ • y)`, whose kernel is `|c|⁻ᵈ K (a + c⁻¹ • x) (a + c⁻¹ • y)`. -/
+/-- *Affine rescalings of finite determinantal ensembles.* For an additive Haar reference measure on
+a real vector space of dimension $`d`, $`c \ne 0` and {lean}`a`, the particles $`c \cdot (x_i - a)`
+of the labelled ensemble of {lean}`φ` form the labelled ensemble of the functions
+$`|c|^{-d/2} \varphi_i (a + c^{-1} \cdot y)`, whose kernel is
+$`|c|^{-d} K(a + c^{-1} \cdot x, a + c^{-1} \cdot y)`.
+-/
 theorem map_smul_sub_determinantalEnsemble {c : ℝ} (hc : c ≠ 0) (a : E) (φ : ι → E → 𝕜) :
     (determinantalEnsemble μ φ).map (fun x i ↦ c • (x i - a)) =
       determinantalEnsemble μ fun i y ↦

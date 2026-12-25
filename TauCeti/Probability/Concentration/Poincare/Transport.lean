@@ -6,45 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Concentration.Poincare.LogSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of Poincaré and log-Sobolev inequalities along linear maps and translations
 
-The Poincaré inequality `MeasureTheory.Measure.PoincareInequality μ C` and the logarithmic
-Sobolev inequality `MeasureTheory.Measure.LogSobolevInequality μ C` are invariant, with the same
-constant `C`, under pushing `μ` forward along a real linear isometry equivalence or along a
-translation. Both maps are smooth measurable embeddings that preserve the operator norm of the
-derivative of every test function, so variance, entropy, the integrability conditions on test
-functions and the gradient energy are transported unchanged.
+The Poincaré inequality {name}`MeasureTheory.Measure.PoincareInequality` and the logarithmic
+Sobolev inequality {name}`MeasureTheory.Measure.LogSobolevInequality` of a measure $`\mu` with
+constant $`C` are invariant, with the same constant $`C`, under pushing $`\mu` forward along a
+real linear isometry equivalence or along a translation. Both maps are smooth measurable
+embeddings that preserve the operator norm of the derivative of every test function, so variance,
+entropy, the integrability conditions on test functions and the gradient energy are transported
+unchanged.
 
-These two invariances need no hypothesis on `μ` or `C`: the canonical predicates do not contain
+These two invariances need no hypothesis on $`\mu` or $`C`: the canonical predicates do not contain
 probability or nonnegativity of the constant. The zero-dimensional case needs no special
 treatment, since precomposition with a linear isometry equivalence preserves operator norms in
 every dimension.
 
-Along a general continuous linear map `L`, a Poincaré or log-Sobolev inequality with a
-nonnegative constant `C` is pushed forward with the constant `‖L‖² C`. The derivative of `f ∘ L`
-at `x` is `(fderiv f (L x)).comp L`, whose norm is at most `‖L‖ ‖fderiv f (L x)‖`, so the
-derivative energy of `f ∘ L` is at most `‖L‖²` times that of `f`; the hypothesis `0 ≤ C` is used
-to multiply this energy bound by `C`.
+Along a general continuous linear map $`L`, a Poincaré or log-Sobolev inequality with a nonnegative
+constant $`C` is pushed forward with the constant $`\|L\|^2 C`. The derivative of $`f \circ L` at
+$`x` is $`\operatorname{fderiv}(f, L(x)) \circ L`, whose norm is at most
+$`\|L\| \, \|\operatorname{fderiv}(f, L(x))\|`, so the derivative energy of $`f \circ L` is at most
+$`\|L\|^2` times that of $`f`; the hypothesis $`0 \le C` is used to multiply this energy bound by
+$`C`.
 
 ## Main results
 
-* `MeasureTheory.Measure.poincareInequality_map_linearIsometryEquiv_iff`: for `e : E ≃ₗᵢ[ℝ] F`,
-  `μ.map e` satisfies the Poincaré inequality with constant `C` iff `μ` does.
-* `MeasureTheory.Measure.poincareInequality_map_add_right_iff`: for `a : E`, `μ.map (· + a)`
-  satisfies the Poincaré inequality with constant `C` iff `μ` does.
-* `MeasureTheory.Measure.logSobolevInequality_map_linearIsometryEquiv_iff` and
-  `MeasureTheory.Measure.logSobolevInequality_map_add_right_iff`: the same two invariances for
-  the logarithmic Sobolev inequality.
-* `MeasureTheory.Measure.PoincareInequality.map_continuousLinearMap` and
-  `MeasureTheory.Measure.LogSobolevInequality.map_continuousLinearMap`: along a continuous linear
-  map `L`, a nonnegative Poincaré or log-Sobolev constant `C` becomes `‖L‖² C`.
+* {forward}`MeasureTheory.Measure.poincareInequality_map_linearIsometryEquiv_iff`: for a real linear
+  isometry equivalence $`e` from $`E` to $`F`, the image of $`\mu` under $`e`
+  ({name}`MeasureTheory.Measure.map`) satisfies the Poincaré inequality with constant $`C` iff
+  $`\mu` does.
+* {forward}`MeasureTheory.Measure.poincareInequality_map_add_right_iff`: for $`a : E`, the image of
+  $`\mu` under $`x \mapsto x + a` ({name}`MeasureTheory.Measure.map`) satisfies the Poincaré
+  inequality with constant $`C` iff $`\mu` does.
+* {forward}`MeasureTheory.Measure.logSobolevInequality_map_linearIsometryEquiv_iff` and
+  {forward}`MeasureTheory.Measure.logSobolevInequality_map_add_right_iff`: the same two invariances
+  for the logarithmic Sobolev inequality.
+* {forward}`MeasureTheory.Measure.PoincareInequality.map_continuousLinearMap` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.map_continuousLinearMap`: along a continuous
+  linear map $`L`, a nonnegative Poincaré or log-Sobolev constant $`C` becomes $`\|L\|^2 C`.
 
 ## References
 
-* The transport interface is adapted from the
-  [KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/SmoothTest/Transport.lean).
+* The transport interface is adapted from the [KLS
+  formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/SmoothTest/Transport.lean).
 -/
 
 public section
@@ -90,7 +98,7 @@ theorem PoincareInequality.map_linearIsometryEquiv (h : PoincareInequality μ C)
     rw [this]
     exact ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ e
 
-/-- The Poincaré inequality with constant `C` is invariant under pushing the measure forward
+/-- The Poincaré inequality with constant {lean}`C` is invariant under pushing the measure forward
 along a linear isometry equivalence. -/
 @[simp]
 theorem poincareInequality_map_linearIsometryEquiv_iff (e : E ≃ₗᵢ[ℝ] F) :
@@ -100,9 +108,10 @@ theorem poincareInequality_map_linearIsometryEquiv_iff (e : E ≃ₗᵢ[ℝ] F) 
   rwa [Measure.map_map e.symm.continuous.measurable e.continuous.measurable,
     LinearIsometryEquiv.symm_comp_self, Measure.map_id] at this
 
-/-- The derivative energy bound along a continuous linear map `L`: if the derivative norm of a
-smooth `f` is square integrable under `μ.map L`, then so is the derivative norm of `f ∘ L` under
-`μ`, and the derivative energy of `f ∘ L` is at most `‖L‖²` times that of `f`. -/
+/-- The derivative energy bound along a continuous linear map {lean}`L`: if the derivative norm of a
+smooth {lean}`f` is square integrable under {lean}`μ.map L`, then so is the derivative norm of
+$`f \circ L` under {lean}`μ`, and the derivative energy of $`f \circ L` is at most $`\|L\|^2` times
+that of {lean}`f`. -/
 private theorem memLp_norm_fderiv_comp_continuousLinearMap {f : F → ℝ} (hf : ContDiff ℝ ∞ f)
     (L : E →L[ℝ] F) (hdf : MemLp (fun y ↦ ‖fderiv ℝ f y‖) 2 (μ.map L)) :
     MemLp (fun x ↦ ‖fderiv ℝ (fun y ↦ f (L y)) x‖) 2 μ ∧
@@ -127,8 +136,8 @@ private theorem memLp_norm_fderiv_comp_continuousLinearMap {f : F → ℝ} (hf :
   rw [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hderiv x) 2
 
-/-- If `μ` satisfies the Poincaré inequality with a nonnegative constant `C`, then its image under
-a continuous linear map `L` satisfies it with the constant `‖L‖² C`. -/
+/-- If {lean}`μ` satisfies the Poincaré inequality with a nonnegative constant {lean}`C`, then its
+image under a continuous linear map {lean}`L` satisfies it with the constant $`\|L\|^2 C`. -/
 theorem PoincareInequality.map_continuousLinearMap (h : PoincareInequality μ C)
     (hC : 0 ≤ C) (L : E →L[ℝ] F) : PoincareInequality (μ.map L) (‖L‖ ^ 2 * C) := by
   rw [PoincareInequality_def]
@@ -154,7 +163,7 @@ theorem PoincareInequality.map_add_right (h : PoincareInequality μ C) (a : E) :
   h.map_of_norm_fderiv_comp (Homeomorph.addRight a).measurableEmbedding
     (contDiff_id.add contDiff_const) fun f x ↦ by rw [fderiv_comp_add_right]
 
-/-- The Poincaré inequality with constant `C` is invariant under translating the measure. -/
+/-- The Poincaré inequality with constant {lean}`C` is invariant under translating the measure. -/
 @[simp]
 theorem poincareInequality_map_add_right_iff (a : E) :
     PoincareInequality (μ.map (· + a)) C ↔ PoincareInequality μ C := by
@@ -198,8 +207,8 @@ theorem LogSobolevInequality.map_linearIsometryEquiv (h : LogSobolevInequality �
     rw [this]
     exact ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ e
 
-/-- The logarithmic Sobolev inequality with constant `C` is invariant under pushing the measure
-forward along a linear isometry equivalence. -/
+/-- The logarithmic Sobolev inequality with constant {lean}`C` is invariant under pushing the
+measure forward along a linear isometry equivalence. -/
 @[simp]
 theorem logSobolevInequality_map_linearIsometryEquiv_iff (e : E ≃ₗᵢ[ℝ] F) :
     LogSobolevInequality (μ.map e) C ↔ LogSobolevInequality μ C := by
@@ -208,8 +217,9 @@ theorem logSobolevInequality_map_linearIsometryEquiv_iff (e : E ≃ₗᵢ[ℝ] F
   rwa [Measure.map_map e.symm.continuous.measurable e.continuous.measurable,
     LinearIsometryEquiv.symm_comp_self, Measure.map_id] at this
 
-/-- If `μ` satisfies the logarithmic Sobolev inequality with a nonnegative constant `C`, then its
-image under a continuous linear map `L` satisfies it with the constant `‖L‖² C`. -/
+/-- If {lean}`μ` satisfies the logarithmic Sobolev inequality with a nonnegative constant {lean}`C`,
+then its image under a continuous linear map {lean}`L` satisfies it with the constant $`\|L\|^2 C`.
+-/
 theorem LogSobolevInequality.map_continuousLinearMap (h : LogSobolevInequality μ C)
     (hC : 0 ≤ C) (L : E →L[ℝ] F) : LogSobolevInequality (μ.map L) (‖L‖ ^ 2 * C) := by
   rw [LogSobolevInequality_def]
@@ -237,7 +247,7 @@ theorem LogSobolevInequality.map_add_right (h : LogSobolevInequality μ C) (a : 
   h.map_of_norm_fderiv_comp (Homeomorph.addRight a).measurableEmbedding
     (contDiff_id.add contDiff_const) fun f x ↦ by rw [fderiv_comp_add_right]
 
-/-- The logarithmic Sobolev inequality with constant `C` is invariant under translating the
+/-- The logarithmic Sobolev inequality with constant {lean}`C` is invariant under translating the
 measure. -/
 @[simp]
 theorem logSobolevInequality_map_add_right_iff (a : E) :

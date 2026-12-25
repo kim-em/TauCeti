@@ -8,27 +8,29 @@ module
 public import TauCeti.Order.Grade.DisjointChains
 public import TauCeti.Order.Peck.DisjointChains
 
+set_option doc.verso true
+
 /-!
 # Stanley's criterion for Peck orders
 
-Let all grades of a finite graded preorder be at most `R`. Over a nontrivial commutative
+Let all grades of a finite graded preorder be at most $`R`. Over a nontrivial commutative
 ring, a raising operator whose powers give bijections between opposite grade spans makes
-the preorder Peck with rank bound `R`. Surjectivity gives disjoint chains ending at
+the preorder Peck with rank bound $`R`. Surjectivity gives disjoint chains ending at
 every vertex of the upper grade. Injectivity gives a matching in the other direction,
-so these chains exhaust the lower grade too and `TauCeti.isPeck_of_disjoint_chains` applies.
+so these chains exhaust the lower grade too and {name}`TauCeti.isPeck_of_disjoint_chains` applies.
 
 ## References
 
-* R. P. Stanley, *Weyl groups, the hard Lefschetz theorem, and the Sperner property*,
+* R. P. Stanley, _Weyl groups, the hard Lefschetz theorem, and the Sperner property_,
   SIAM J. Algebraic Discrete Methods 1 (1980), 168–184, Lemma 1.1 for the strong Sperner argument.
 -/
 
 open TauCeti
 
-/-- **Stanley's criterion.** Let a finite graded preorder have grades at most `R` and an
-order-raising operator `U` over a nontrivial commutative ring. The preorder is Peck if
-`U ^ (R - 2 * i)` maps the span of grade `i` bijectively onto the span of grade `R - i`
-whenever `2 * i ≤ R`. -/
+/-- *Stanley's criterion.* Let a finite graded preorder have grades at most {lean}`R` and an
+order-raising operator {lean}`U` over a nontrivial commutative ring. The preorder is Peck if
+$`U^{R - 2 \cdot i}` maps the span of grade $`i` bijectively onto the span of grade $`R - i`
+whenever $`2 \cdot i \le R`. -/
 public theorem Module.End.IsOrderRaising.isPeck_of_bijOn
     {α K : Type*} [Preorder α] [DecidableEq α] [GradeOrder ℕ α] [Fintype α]
     [CommRing K] [Nontrivial K] {U : Module.End K (α → K)} {R : ℕ}

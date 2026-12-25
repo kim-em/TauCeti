@@ -11,18 +11,20 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Order.Chain
 
+set_option doc.verso true
+
 /-!
 # Peck orders from disjoint saturated chains
 
-Let all grades of a finite graded preorder be at most `R`. If disjoint saturated chains
-cover each pair of opposite grades, the preorder is Peck with rank bound `R`.
-To count a family meeting every strict chain in at most `k` points, we keep track of
+Let all grades of a finite graded preorder be at most $`R`. If disjoint saturated chains
+cover each pair of opposite grades, the preorder is Peck with rank bound $`R`.
+To count a family meeting every strict chain in at most $`k` points, we keep track of
 the maximum number of its points on a strict chain below each vertex, and the remaining
 capacity above it. The outer matchings move these bounds inwards to the central chains.
 
 ## References
 
-* R. P. Stanley, *Weyl groups, the hard Lefschetz theorem, and the Sperner property*,
+* R. P. Stanley, _Weyl groups, the hard Lefschetz theorem, and the Sperner property_,
   SIAM J. Algebraic Discrete Methods 1 (1980), 168–184, Lemma 1.1 for the strong Sperner argument.
 -/
 
@@ -191,7 +193,7 @@ private theorem isPeck_of_level_matchings (hR : ∀ x : α, grade ℕ x ≤ R) :
   rw [← h₀, card_map]
   exact h
 
-/-- A finite graded preorder with all grades at most `R` is Peck of rank bound `R` if
+/-- A finite graded preorder with all grades at most {lean}`R` is Peck of rank bound {lean}`R` if
 disjoint saturated chains cover each pair of opposite grades. The chains are indexed by
 the upper grade, so their distinct endpoints exhaust it. The family may depend on the pair. -/
 public theorem isPeck_of_disjoint_chains (hR : ∀ x : α, grade ℕ x ≤ R)

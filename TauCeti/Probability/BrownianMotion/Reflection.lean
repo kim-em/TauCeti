@@ -18,6 +18,9 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.Probability.Process.HittingTime
 import TauCeti.Probability.Process.HittingTime.Grid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection principle and running maximum of Brownian motion
@@ -25,21 +28,28 @@ import TauCeti.Probability.Process.HittingTime.Grid
 This file establishes finite-grid and continuous-time reflection inequalities and equalities for
 one-dimensional Brownian motion without completeness of the ambient measurable space or a strong
 Markov framework, feeding running-maximum laws, immediate zero crossings, open/closed half-line hit
-equivalence, and level-hitting distributions on native `ProbabilityTheory.IsBrownianReal`:
-* `ProbabilityTheory.IsPreBrownianReal.measure_exists_gt_le`: finite-grid reflection inequality.
-* `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge` and `measure_exists_le_gt`:
-  `P {ω | ∃ s ≤ t, a ≤ B s ω} = 2 * P {ω | a ≤ B t ω}` for `a > 0` and strict exceedance for
-  `a ≥ 0`, together with their real-valued and negative-level counterparts.
-* `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge_le_ofReal_exp`: the Gaussian bound
-  `exp (-a² / (2 t))` on the probability that the running maximum up to `t` reaches `a > 0`.
-* `ProbabilityTheory.IsBrownianReal.hittingAfter_Ioi_zero_ae_eq_zero` and
-  `hittingAfter_Iio_zero_ae_eq_zero`: immediate positive and negative crossings after `0`.
-* `ProbabilityTheory.IsBrownianReal.hasLaw_iSup_Iic_map_abs` and `hasLaw_iSup_Iic`: the running
-  maximum `⨆ s : Set.Iic t, B s ω` has law `(gaussianReal 0 t).map (|·|)` for all `t : ℝ≥0`, and
-  `foldedNormalMeasure 0 √t` when `t ≠ 0`.
+equivalence, and level-hitting distributions on native {name}`ProbabilityTheory.IsBrownianReal`:
+* {forward}`ProbabilityTheory.IsPreBrownianReal.measure_exists_gt_le`: finite-grid reflection
+  inequality.
+* {forward}`ProbabilityTheory.IsBrownianReal.measure_exists_le_ge` and
+  {forward (full := ProbabilityTheory.IsBrownianReal.measure_exists_le_gt)}`measure_exists_le_gt`:
+  $`P\{\omega \mid \exists s \le t,\ a \le B(s, \omega)\} = 2 \cdot P\{\omega \mid a \le B(t, \omega)\}`
+  for $`a > 0` and strict exceedance for $`a \ge 0`, together with their real-valued and
+  negative-level counterparts.
+* {forward}`ProbabilityTheory.IsBrownianReal.measure_exists_le_ge_le_ofReal_exp`: the Gaussian bound
+  $`\exp (-a^2 / (2 t))` on the probability that the running maximum up to $`t` reaches $`a > 0`.
+* {forward}`ProbabilityTheory.IsBrownianReal.hittingAfter_Ioi_zero_ae_eq_zero` and
+  {forward (full := ProbabilityTheory.IsBrownianReal.hittingAfter_Iio_zero_ae_eq_zero)}`hittingAfter_Iio_zero_ae_eq_zero`:
+  immediate positive and negative crossings after $`0`.
+* {forward}`ProbabilityTheory.IsBrownianReal.hasLaw_iSup_Iic_map_abs` and
+  {forward (full := ProbabilityTheory.IsBrownianReal.hasLaw_iSup_Iic)}`hasLaw_iSup_Iic`: the running
+  maximum $`\sup_{s \in \operatorname{Iic}(t)} B(s, \omega)` has law
+  {forward_lean (ns := ProbabilityTheory.IsBrownianReal)}`(gaussianReal 0 t).map (|·|)` for all
+  $`t : \mathbb{R}\ge0`, and {forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure 0 √t`
+  when $`t \ne 0`.
 
 ## References
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §2.6, §2.8.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §2.6, §2.8.
 -/
 
 public section
@@ -53,8 +63,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B W : ℝ≥0 → Ω → ℝ}
 
-/-- At any positive time `t ≠ 0` or nonzero threshold `a ≠ 0`, a real pre-Brownian motion assigns
-equal measure to `{ω | a ≤ B t ω}` and `{ω | a < B t ω}`. -/
+/-- At any positive time $`t \ne 0` or nonzero threshold $`a \ne 0`, a real pre-Brownian motion
+assigns equal measure to {lean}`{ω | a ≤ B t ω}` and {lean}`{ω | a < B t ω}`. -/
 theorem measure_eval_ge_eq_measure_eval_gt (hB : IsPreBrownianReal B P) {t : ℝ≥0} {a : ℝ}
     (h : t ≠ 0 ∨ a ≠ 0) : P {ω | a ≤ B t ω} = P {ω | a < B t ω} := by
   have h0 : gaussianReal 0 t {a} = 0 := by
@@ -105,9 +115,9 @@ private theorem measure_exists_gt_le_of_stronglyMeasurable (hW : IsPreBrownianRe
     _ ≤ 2 * P {ω | b < W (g N) ω} := by
         gcongr; exact fun ω ⟨_, ⟨i, rfl⟩, hΔ, _, hbi⟩ ↦ lt_of_lt_of_le hbi (sub_nonneg.mp hΔ)
 
-/-- **Discrete reflection inequality** for a real pre-Brownian motion: along any finite monotone
-grid `g : Fin (n + 1) → ℝ≥0`, the probability of exceeding `b` somewhere on the grid is at most
-twice the probability of exceeding `b` at the final grid time. -/
+/-- *Discrete reflection inequality* for a real pre-Brownian motion: along any finite monotone grid
+{lean}`g : Fin (n + 1) → ℝ≥0`, the probability of exceeding {lean}`b` somewhere on the grid is at
+most twice the probability of exceeding {lean}`b` at the final grid time. -/
 theorem measure_exists_gt_le (hB : IsPreBrownianReal B P) {n : ℕ} {g : Fin (n + 1) → ℝ≥0}
     (hg : Monotone g) (b : ℝ) :
     P {ω | ∃ i, b < B (g i) ω} ≤ 2 * P {ω | b < B (g (Fin.last n)) ω} := by
@@ -120,7 +130,7 @@ theorem measure_exists_gt_le (hB : IsPreBrownianReal B P) {n : ℕ} {g : Fin (n 
   exact (hB.congr hBW).measure_exists_gt_le_of_stronglyMeasurable
     (fun t ↦ (hB.integrable_eval t).aestronglyMeasurable.stronglyMeasurable_mk) hg b
 
-/-- Symmetric discrete reflection inequality below a level `b`. -/
+/-- Symmetric discrete reflection inequality below a level {lean}`b`. -/
 theorem measure_exists_lt_le (hB : IsPreBrownianReal B P) {n : ℕ} {g : Fin (n + 1) → ℝ≥0}
     (hg : Monotone g) (b : ℝ) :
     P {ω | ∃ i, B (g i) ω < b} ≤ 2 * P {ω | B (g (Fin.last n)) ω < b} := by
@@ -267,8 +277,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 
-/-- For any real level `a` and time `t`, the probability that a real Brownian motion strictly
-exceeds `a` by time `t` is at most twice `P {ω | a < B t ω}`. -/
+/-- For any real level {lean}`a` and time {lean}`t`, the probability that a real Brownian motion
+strictly exceeds {lean}`a` by time {lean}`t` is at most twice {lean}`P {ω | a < B t ω}`. -/
 theorem measure_exists_le_gt_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ) :
     P {ω | ∃ s ≤ t, a < B s ω} ≤ 2 * P {ω | a < B t ω} := by
   obtain ⟨W, _, hWc, _, hW, hWB⟩ := hB.exists_stronglyMeasurable_continuous_indist
@@ -276,8 +286,9 @@ theorem measure_exists_le_gt_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ
     (measure_exists_le_gt_le_of_continuous hW.toIsPreBrownianReal hWc t a).trans_eq
       (congrArg (2 * ·) (measure_congr ((hWB.symm.ae_eq_eval t).preimage (Ioi a))).symm)
 
-/-- For any real level `a` and time `t`, the probability that a real Brownian motion attains a
-value at least `a` at some time `s ≤ t` is at most twice `P {ω | a ≤ B t ω}`. -/
+/-- For any real level {lean}`a` and time {lean}`t`, the probability that a real Brownian motion
+attains a value at least {lean}`a` at some time $`s \le t` is at most twice
+{lean}`P {ω | a ≤ B t ω}`. -/
 theorem measure_exists_le_ge_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ) :
     P {ω | ∃ s ≤ t, a ≤ B s ω} ≤ 2 * P {ω | a ≤ B t ω} := by
   obtain ⟨W, hWm, hWc, _, hW, hWB⟩ := hB.exists_stronglyMeasurable_continuous_indist
@@ -285,19 +296,21 @@ theorem measure_exists_le_ge_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ
     (measure_exists_le_ge_le_of_continuous hW.toIsPreBrownianReal hWm hWc t a).trans_eq
       (congrArg (2 * ·) (measure_congr ((hWB.symm.ae_eq_eval t).preimage (Ici a))).symm)
 
-/-- Strict crossing below `a` by time `t` has probability at most `2 * P {ω | B t ω < a}`. -/
+/-- Strict crossing below {lean}`a` by time {lean}`t` has probability at most
+{lean}`2 * P {ω | B t ω < a}`. -/
 theorem measure_exists_le_lt_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ) :
     P {ω | ∃ s ≤ t, B s ω < a} ≤ 2 * P {ω | B t ω < a} := by
   simpa only [Pi.neg_apply, neg_lt_neg_iff] using hB.neg.measure_exists_le_gt_le t (-a)
 
-/-- Reaching at or below `a` by time `t` has probability at most `2 * P {ω | B t ω ≤ a}`. -/
+/-- Reaching at or below {lean}`a` by time {lean}`t` has probability at most
+{lean}`2 * P {ω | B t ω ≤ a}`. -/
 theorem measure_exists_le_le_le (hB : IsBrownianReal B P) (t : ℝ≥0) (a : ℝ) :
     P {ω | ∃ s ≤ t, B s ω ≤ a} ≤ 2 * P {ω | B t ω ≤ a} := by
   simpa only [Pi.neg_apply, neg_le_neg_iff] using hB.neg.measure_exists_le_ge_le t (-a)
 
-/-- **Reflection principle for real Brownian motion**: for every positive level `a > 0` and time
-`t ≥ 0` (including `t = 0`, where both sides vanish), the probability of reaching `a` by time `t`
-equals twice the probability of lying at or above `a` at time `t`. -/
+/-- *Reflection principle for real Brownian motion*: for every positive level $`a > 0` and time
+$`t \ge 0` (including $`t = 0`, where both sides vanish), the probability of reaching {lean}`a` by
+time {lean}`t` equals twice the probability of lying at or above {lean}`a` at time {lean}`t`. -/
 theorem measure_exists_le_ge (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : 0 < a) :
     P {ω | ∃ s ≤ t, a ≤ B s ω} = 2 * P {ω | a ≤ B t ω} := by
   obtain ⟨W, hWm, hWc, hW0, hW, hWB⟩ := hB.exists_stronglyMeasurable_continuous_indist
@@ -305,8 +318,8 @@ theorem measure_exists_le_ge (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (
     (measure_exists_le_ge_of_continuous hW.toIsPreBrownianReal hWm hWc hW0 t ha).trans
       (congrArg (2 * ·) (measure_congr ((hWB.symm.ae_eq_eval t).preimage (Ici a))).symm)
 
-/-- **Gaussian maximal tail bound.** The running maximum of a standard real Brownian motion up to
-time `t` reaches a positive level `a` with probability at most `exp (-a² / (2 t))`. -/
+/-- *Gaussian maximal tail bound.* The running maximum of a standard real Brownian motion up to time
+{lean}`t` reaches a positive level {lean}`a` with probability at most $`\exp (-a^2 / (2 t))`. -/
 theorem measure_exists_le_ge_le_ofReal_exp (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ}
     (ha : 0 < a) : P {ω | ∃ s ≤ t, a ≤ B s ω} ≤ ENNReal.ofReal (exp (-a ^ 2 / (2 * t))) := by
   rw [hB.measure_exists_le_ge t ha, (hB.hasLaw_eval t).measure_eq (p := (a ≤ ·)) measurableSet_Ici]
@@ -323,12 +336,13 @@ theorem measure_exists_le_ge_le_ofReal_exp (hB : IsBrownianReal B P) (t : ℝ≥
   refine ENNReal.ofReal_le_ofReal ?_
   linarith [TauCeti.Probability.one_sub_cdf_gaussianReal_le_exp_div_two hr]
 
-/-- Real-valued form of the Brownian reflection principle for `a > 0`. -/
+/-- Real-valued form of the Brownian reflection principle for $`a > 0`. -/
 theorem measureReal_exists_le_ge (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : 0 < a) :
     P.real {ω | ∃ s ≤ t, a ≤ B s ω} = 2 * P.real {ω | a ≤ B t ω} := by
   simp [measureReal_def, hB.measure_exists_le_ge t ha]
 
-/-- Strict-exceedance reflection principle for every nonnegative level `a ≥ 0` and time `t ≥ 0`. -/
+/-- Strict-exceedance reflection principle for every nonnegative level $`a \ge 0` and time
+$`t \ge 0`. -/
 theorem measure_exists_le_gt (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : 0 ≤ a) :
     P {ω | ∃ s ≤ t, a < B s ω} = 2 * P {ω | a < B t ω} := by
   obtain ⟨u, hu_anti, hu_gt, hu_tend⟩ := exists_seq_strictAnti_tendsto a
@@ -346,33 +360,35 @@ theorem measure_exists_le_gt (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (
         (hu_anti.antitone hm).trans hω) (a := 2) (Or.inr ENNReal.ofNat_ne_top)).congr fun m ↦
       (hB.measure_exists_le_ge t (ha.trans_lt (hu_gt m))).symm)
 
-/-- Real-valued strict-exceedance reflection principle for `a ≥ 0`. -/
+/-- Real-valued strict-exceedance reflection principle for $`a \ge 0`. -/
 theorem measureReal_exists_le_gt (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : 0 ≤ a) :
     P.real {ω | ∃ s ≤ t, a < B s ω} = 2 * P.real {ω | a < B t ω} := by
   simp [measureReal_def, hB.measure_exists_le_gt t ha]
 
-/-- Reflection principle for reaching a negative level `a < 0` by time `t`. -/
+/-- Reflection principle for reaching a negative level $`a < 0` by time {lean}`t`. -/
 theorem measure_exists_le_le (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : a < 0) :
     P {ω | ∃ s ≤ t, B s ω ≤ a} = 2 * P {ω | B t ω ≤ a} := by
   simpa only [Pi.neg_apply, neg_le_neg_iff] using hB.neg.measure_exists_le_ge t (neg_pos.mpr ha)
 
-/-- Real-valued reflection principle for reaching a negative level `a < 0` by time `t`. -/
+/-- Real-valued reflection principle for reaching a negative level $`a < 0` by time {lean}`t`. -/
 theorem measureReal_exists_le_le (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : a < 0) :
     P.real {ω | ∃ s ≤ t, B s ω ≤ a} = 2 * P.real {ω | B t ω ≤ a} := by
   simp [measureReal_def, hB.measure_exists_le_le t ha]
 
-/-- Strict-crossing reflection principle below any nonpositive level `a ≤ 0` by time `t`. -/
+/-- Strict-crossing reflection principle below any nonpositive level $`a \le 0` by time {lean}`t`.
+-/
 theorem measure_exists_le_lt (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : a ≤ 0) :
     P {ω | ∃ s ≤ t, B s ω < a} = 2 * P {ω | B t ω < a} := by
   simpa only [Pi.neg_apply, neg_lt_neg_iff] using hB.neg.measure_exists_le_gt t (neg_nonneg.mpr ha)
 
-/-- Real-valued strict-crossing reflection principle below any nonpositive level `a ≤ 0` by `t`. -/
+/-- Real-valued strict-crossing reflection principle below any nonpositive level $`a \le 0` by
+{lean}`t`. -/
 theorem measureReal_exists_le_lt (hB : IsBrownianReal B P) (t : ℝ≥0) {a : ℝ} (ha : a ≤ 0) :
     P.real {ω | ∃ s ≤ t, B s ω < a} = 2 * P.real {ω | B t ω < a} := by
   simp [measureReal_def, hB.measure_exists_le_lt t ha]
 
-/-- **Immediate positive crossing**: a real Brownian motion enters `(0, ∞)` immediately after `0`
-almost surely. -/
+/-- *Immediate positive crossing*: a real Brownian motion enters $`(0, \infty)` immediately after
+$`0` almost surely. -/
 theorem hittingAfter_Ioi_zero_ae_eq_zero (hB : IsBrownianReal B P) :
     (fun ω ↦ Function.hittingAfter (B · ω) (Ioi 0) 0) =ᵐ[P] 0 := by
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
@@ -393,15 +409,16 @@ theorem hittingAfter_Ioi_zero_ae_eq_zero (hB : IsBrownianReal B P) :
     (Function.hittingAfter_le_of_mem (bot_le : 0 ≤ s) hs0).trans
       (WithTop.coe_le_coe.mpr hsm))) bot_le
 
-/-- **Immediate negative crossing**: a real Brownian motion enters `(-∞, 0)` immediately after `0`
-almost surely. -/
+/-- *Immediate negative crossing*: a real Brownian motion enters $`(-\infty, 0)` immediately after
+$`0` almost surely. -/
 theorem hittingAfter_Iio_zero_ae_eq_zero (hB : IsBrownianReal B P) :
     (fun ω ↦ Function.hittingAfter (B · ω) (Iio 0) 0) =ᵐ[P] 0 := by
   simpa only [hittingAfter_neg, Set.neg_preimage, Set.neg_Ioi, neg_zero] using
     hB.neg.hittingAfter_Ioi_zero_ae_eq_zero
 
-/-- For every time `t ≥ 0` (including `t = 0`), the running maximum `⨆ s : Set.Iic t, B s ω` of a
-real Brownian motion has the same law as `|B t|`, namely `(gaussianReal 0 t).map (|·|)`. -/
+/-- For every time $`t \ge 0` (including $`t = 0`), the running maximum
+$`\sup_{s \in \operatorname{Iic}(t)} B(s, \omega)` of a real Brownian motion has the same law as
+{lean}`|B t|`, namely {lean}`(gaussianReal 0 t).map (|·|)`. -/
 theorem hasLaw_iSup_Iic_map_abs (hB : IsBrownianReal B P) (t : ℝ≥0) :
     HasLaw (fun ω ↦ ⨆ s : Iic t, B s ω) ((gaussianReal 0 t).map (|·|)) P := by
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
@@ -433,7 +450,9 @@ theorem hasLaw_iSup_Iic_map_abs (hB : IsBrownianReal B P) (t : ℝ≥0) :
       (gaussianReal 0 t).measureReal_Ioi_eq_one_sub_cdf x,
       (gaussianReal 0 t).cdf_map_abs_of_isNegInvariant hx]; ring
 
-/-- At positive time `t ≠ 0`, `⨆ s : Set.Iic t, B s ω` has law `foldedNormalMeasure 0 √t`. -/
+/-- At positive time $`t \ne 0`, $`\sup_{s \in \operatorname{Iic}(t)} B(s, \omega)` has law
+{lean}`foldedNormalMeasure 0 √t`.
+-/
 theorem hasLaw_iSup_Iic (hB : IsBrownianReal B P) {t : ℝ≥0} (ht : t ≠ 0) :
     HasLaw (fun ω ↦ ⨆ s : Iic t, B s ω) (foldedNormalMeasure 0 √(t : ℝ)) P :=
   gaussianReal_map_abs_eq_foldedNormalMeasure 0 ht ▸ hB.hasLaw_iSup_Iic_map_abs t

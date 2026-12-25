@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aggregation of Dirichlet coordinates
 
-Merging the coordinates of a Dirichlet vector along a surjection `f : ι → κ`, by replacing the
-coordinates in each fibre of `f` by their total, again gives a Dirichlet vector: the
-concentration parameters are merged the same way.  Surjectivity is what keeps every merged
-parameter positive.  If `ι` is empty then so is `κ`, and the statement degenerates to an identity
-between two zero measures, since `dirichletMeasure` has no probability law to offer on an empty
-index type.
+Merging the coordinates of a Dirichlet vector along a surjection $`f : \iota \to \kappa`, by
+replacing the coordinates in each fibre of $`f` by their total, again gives a Dirichlet vector: the
+concentration parameters are merged the same way. Surjectivity is what keeps every merged parameter
+positive. If $`\iota` is empty then so is $`\kappa`, and the statement degenerates to an identity
+between two zero measures, since {name}`TauCeti.Probability.dirichletMeasure` has no probability law
+to offer on an empty index type.
 
 Aggregation is how a Dirichlet model is coarsened, and it is the source of the laws of the blocks
 of a Dirichlet vector: the law of the total mass carried by a set of coordinates is the
@@ -25,16 +28,16 @@ variance of their total, which is again a case of it.
 
 ## Main results
 
-* `TauCeti.Probability.map_euclideanFiberSum_dirichletMeasure` is the aggregation law.
-* `TauCeti.Probability.map_reindex_dirichletMeasure` transports the law under coordinate
+* {forward}`TauCeti.Probability.map_euclideanFiberSum_dirichletMeasure` is the aggregation law.
+* {forward}`TauCeti.Probability.map_reindex_dirichletMeasure` transports the law under coordinate
   equivalences.
 
-Its random-variable form is `MeasureTheory.MeasurePreserving.fun_comp_hasLaw` applied to the
+Its random-variable form is {name}`MeasureTheory.MeasurePreserving.fun_comp_hasLaw` applied to the
 aggregation law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -63,10 +66,10 @@ theorem euclideanFiberSum_dirichletNormalize (f : ι → κ) (x : ι → ℝ) :
 
 /-! ### The aggregation law -/
 
-/-- **Aggregation law for the Dirichlet distribution.** Replacing the coordinates in each fibre
-of a surjection `f` by their total gives the Dirichlet law whose concentration parameters are the
-fibre totals of the original ones.  On an empty index type, where `dirichletMeasure` is the zero
-measure, this is the identity between two zero measures. -/
+/-- *Aggregation law for the Dirichlet distribution.* Replacing the coordinates in each fibre of a
+surjection {lean}`f` by their total gives the Dirichlet law whose concentration parameters are the
+fibre totals of the original ones. On an empty index type, where {name}`dirichletMeasure` is the
+zero measure, this is the identity between two zero measures. -/
 theorem map_euclideanFiberSum_dirichletMeasure [DecidableEq κ] {f : ι → κ}
     (hf : Function.Surjective f) {a : ι → ℝ} (ha : ∀ i, 0 < a i) :
     (dirichletMeasure a).map (euclideanFiberSum f) =

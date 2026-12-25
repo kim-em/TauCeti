@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Order.SymmDiff
 
+set_option doc.verso true
+
 /-!
 # Symmetric differences of infima
 
 In a generalized co-Heyting algebra, the symmetric difference of an infimum with an element lies
 below the supremum of the symmetric differences. For sets this is the intersection member of
-Mathlib's `Set.union_symmDiff_subset` family.
+Mathlib's {name (scope := "Mathlib.Data.Set.SymmDiff")}`Set.union_symmDiff_subset` family.
 -/
 
 public section
@@ -23,8 +25,8 @@ open scoped symmDiff
 
 variable {α : Type*} [GeneralizedCoheytingAlgebra α] {a b c : α}
 
-/-- The symmetric difference of `a ⊓ b` with `c` lies below the supremum of the symmetric
-differences of `a` and `b` with `c`. -/
+/-- The symmetric difference of $`a \sqcap b` with {lean}`c` lies below the supremum of the
+symmetric differences of {lean}`a` and {lean}`b` with {lean}`c`. -/
 theorem inf_symmDiff_le_symmDiff_sup_symmDiff : (a ⊓ b) ∆ c ≤ a ∆ c ⊔ b ∆ c := by
   rw [symmDiff_def, sdiff_inf]
   exact sup_le (le_sup_of_le_left <| le_sup_of_le_left <| sdiff_le_sdiff_right inf_le_left)

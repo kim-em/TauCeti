@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits along the even and the odd indices
 
-A sequence `f : ℕ → α` tends to a limit along `atTop` as soon as both its even terms `f (2 n)` and
-its odd terms `f (2 n + 1)` tend to it
-(`TauCeti.tendsto_of_tendsto_two_mul_of_tendsto_two_mul_add_one`). This splits the limit of a
-sequence given by different formulas at even and at odd indices into two limits.
+A sequence $`f : \mathbb{N} \to \alpha` tends to a limit along {name (full := Filter.atTop)}`atTop`
+as soon as both its even terms $`f(2n)` and its odd terms $`f(2n + 1)` tend to it
+({forward}`TauCeti.tendsto_of_tendsto_two_mul_of_tendsto_two_mul_add_one`). This splits the limit of
+a sequence given by different formulas at even and at odd indices into two limits.
 -/
 
 public section
@@ -23,8 +26,8 @@ open Filter
 
 namespace TauCeti
 
-/-- A sequence tends to `l` along `atTop` if its even terms `f (2 n)` and its odd terms
-`f (2 n + 1)` both tend to `l`. -/
+/-- A sequence tends to {lean}`l` along {name}`atTop` if its even terms $`f(2n)` and its odd terms
+$`f(2n + 1)` both tend to {lean}`l`. -/
 theorem tendsto_of_tendsto_two_mul_of_tendsto_two_mul_add_one {α : Type*} {f : ℕ → α}
     {l : Filter α} (h₀ : Tendsto (fun n ↦ f (2 * n)) atTop l)
     (h₁ : Tendsto (fun n ↦ f (2 * n + 1)) atTop l) : Tendsto f atTop l := fun s hs ↦ by

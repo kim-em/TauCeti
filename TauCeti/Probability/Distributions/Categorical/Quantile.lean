@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Categorical.Basic
 public import TauCeti.Probability.Quantile.Finite
 
+set_option doc.verso true
+
 /-!
 # Quantiles of labeled categorical laws
 
@@ -17,7 +19,7 @@ positive-weight labels, and their endpoint limits are the smallest and largest s
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -33,7 +35,7 @@ namespace Convexity.StdSimplex
 
 variable {I : Type*} [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I]
 
-/-- At a level in `(0, 1]`, the endpoint level `1` included, a real number is the quantile of a
+/-- At a level in $`(0, 1]`, the endpoint level $`1` included, a real number is the quantile of a
 categorical law with supplied real labels exactly when the level strictly exceeds the total
 weight of smaller labels and is at most the total weight of labels no larger than it. This sorts
 distinct labels and aggregates equal labels automatically. -/
@@ -71,7 +73,7 @@ theorem tendsto_quantile_map_categoricalMeasure_nhdsLT_one
     exact hmax j (by simpa only [categoricalMeasure_real_singleton] using hj)
 
 open Classical in
-/-- Compute a categorical quantile at a level in `(0, 1]`, the endpoint level `1` included, by
+/-- Compute a categorical quantile at a level in $`(0, 1]`, the endpoint level $`1` included, by
 taking the minimum of the distinct positive-weight labels whose cumulative weight reaches the
 level. -/
 theorem quantile_map_categoricalMeasure (p : StdSimplex ℝ≥0 I) (f : I → ℝ)

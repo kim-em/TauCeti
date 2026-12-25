@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Order.Filter.Defs
 
 import Mathlib.Order.Filter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual inequalities under inversion and negation
 
 Pointwise inversion in an ordered group (respectively negation in an ordered additive group)
-reverses eventual inequalities along a filter (`Filter.EventuallyLE.inv` and
-`Filter.EventuallyLE.neg`).
+reverses eventual inequalities along a filter ({forward}`Filter.EventuallyLE.inv` and
+{forward}`Filter.EventuallyLE.neg`).
 -/
 
 public section

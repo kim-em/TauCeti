@@ -11,42 +11,46 @@ import Mathlib.MeasureTheory.Integral.PeakFunction
 import TauCeti.Analysis.Normed.Module.ModulusOfContinuity
 import TauCeti.Probability.Distributions.Cauchy.Basic
 import TauCeti.Probability.Distributions.Cauchy.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy densities as an approximate identity
 
-The Cauchy density of scale `γ`, `P_γ(s) = γ / (π (s ^ 2 + γ ^ 2))`
-(`ProbabilityTheory.cauchyPDFReal 0 γ`), is the Poisson kernel of the upper half-plane at
-height `γ`. As `γ → 0⁺` it concentrates at the origin. This file records the two forms of this
-concentration in the form used for boundary values of holomorphic functions on `ℂ ∖ ℝ`: for a
-bounded uniformly continuous `g`, the Poisson integrals `∫ P_γ(s) g(t - s) ds` converge to `g`
-uniformly in `t`. The kernel may be multiplied by a bounded continuous weight equal to one at the
-origin, such as a bump function, which makes the truncated kernel compactly supported without
-changing the limit.
+The Cauchy density of scale $`\gamma`, $`P_{\gamma}(s) = \gamma / (\pi (s^2 + \gamma^2))`
+({forward_lean}`ProbabilityTheory.cauchyPDFReal 0 γ`), is the Poisson kernel of the upper half-plane
+at height $`\gamma`. As $`\gamma \to 0^+` it concentrates at the origin. This file records the two
+forms of this concentration in the form used for boundary values of holomorphic functions on
+$`\mathbb{C} \setminus \mathbb{R}`: for a bounded uniformly continuous $`g`, the Poisson integrals
+$`\int P_{\gamma}(s) g(t - s) \, ds` converge to $`g` uniformly in $`t`. The kernel may be
+multiplied by a bounded continuous weight equal to one at the origin, such as a bump function, which
+makes the truncated kernel compactly supported without changing the limit.
 
 The concentration of the kernel itself is the weak convergence of Cauchy laws to the Dirac law,
-`TauCeti.Probability.tendsto_cauchyMeasure_nhds_zero_dirac`. Away from the origin `g` changes by
-at most its modulus of continuity, and the rest is controlled by integrating a bounded continuous
-weight vanishing at the origin against `P_γ`; the pointwise split is
-`TauCeti.norm_smul_sub_le_add_mul_min_dist_div`.
+{name}`TauCeti.Probability.tendsto_cauchyMeasure_nhds_zero_dirac`. Away from the origin $`g` changes
+by at most its modulus of continuity, and the rest is controlled by integrating a bounded continuous
+weight vanishing at the origin against $`P_{\gamma}`; the pointwise split is
+{name}`TauCeti.norm_smul_sub_le_add_mul_min_dist_div`.
 
 The pointwise form for integrable functions uses Mathlib's
-`tendsto_integral_comp_smul_smul_of_integrable'` with the unit-scale Cauchy density.
+{name}`tendsto_integral_comp_smul_smul_of_integrable'` with the unit-scale Cauchy density.
 
 ## Main declarations
 
-* `TauCeti.Probability.tendsto_integral_cauchyPDFReal_smul`: convergence at each point of continuity
-  of an integrable function.
+* {forward}`TauCeti.Probability.tendsto_integral_cauchyPDFReal_smul`: convergence at each point of
+  continuity of an integrable function.
 
-* `TauCeti.Probability.tendsto_integral_div_sub_sq_add_sq_smul`: the same convergence for the
-  unnormalized Poisson kernel `ε / ((t - x) ^ 2 + ε ^ 2)`, with limit `π g(x)`.
+* {forward}`TauCeti.Probability.tendsto_integral_div_sub_sq_add_sq_smul`: the same convergence for
+  the unnormalized Poisson kernel $`\varepsilon / ((t - x)^2 + \varepsilon^2)`, with limit
+  $`\pi g(x)`.
 
-* `TauCeti.Probability.tendstoUniformly_integral_mul_cauchyPDFReal_smul`: uniform convergence of
-  the weighted Poisson integrals of a bounded uniformly continuous function.
+* {forward}`TauCeti.Probability.tendstoUniformly_integral_mul_cauchyPDFReal_smul`: uniform
+  convergence of the weighted Poisson integrals of a bounded uniformly continuous function.
 
 ## References
 
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I,
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I,
   §1 (approximate identities and the Poisson kernel).
 -/
 
@@ -92,9 +96,9 @@ theorem tendsto_integral_cauchyPDFReal_smul [CompleteSpace E] {g : ℝ → E}
   rw [← neg_sub t x, mul_neg, neg_sq, ← div_eq_inv_mul]
   ring
 
-/-- **The unnormalized Poisson kernel `ε / ((t - x)² + ε²)` is `π` times an approximate
-identity.** Integrating an integrable function against it tends to `π` times its value at a
-point of continuity as `ε → 0⁺`. -/
+/-- *The unnormalized Poisson kernel $`\varepsilon / ((t - x)^2 + \varepsilon^2)` is $`\pi` times an
+approximate identity.* Integrating an integrable function against it tends to $`\pi` times its value
+at a point of continuity as $`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_div_sub_sq_add_sq_smul [CompleteSpace E] {g : ℝ → E}
     (hg : Integrable g) {x : ℝ} (hx : ContinuousAt g x) :
     Tendsto (fun ε : ℝ ↦ ∫ t, (ε / ((t - x) ^ 2 + ε ^ 2)) • g t)
@@ -107,9 +111,9 @@ theorem tendsto_integral_div_sub_sq_add_sq_smul [CompleteSpace E] {g : ℝ → E
   congr 1
   field_simp
 
-/-- Integrating a bounded continuous function against the Cauchy density of scale `γ` tends to
-its value at the origin as `γ → 0⁺`: the weak convergence of Cauchy laws to `δ₀`, read through
-their densities. -/
+/-- Integrating a bounded continuous function against the Cauchy density of scale $`\gamma` tends to
+its value at the origin as $`\gamma \to 0^+`: the weak convergence of Cauchy laws to $`\delta_0`,
+read through their densities. -/
 private theorem tendsto_integral_cauchyPDFReal_mul (f : BoundedContinuousFunction ℝ ℝ) :
     Tendsto (fun γ : ℝ≥0 ↦ ∫ s, cauchyPDFReal 0 γ s * f s) (𝓝[≠] 0) (𝓝 (f 0)) := by
   have h := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1
@@ -119,8 +123,9 @@ private theorem tendsto_integral_cauchyPDFReal_mul (f : BoundedContinuousFunctio
   filter_upwards [self_mem_nhdsWithin] with γ hγ
   simp only [integral_cauchyMeasure_eq 0 hγ, smul_eq_mul]
 
-/-- If `‖h(s) g(t - s) - g(t)‖ ≤ c + v(s)` for a bounded continuous `v`, then the weighted
-Poisson integral of `g` at `t` differs from `g t` by at most `c + ∫ P_γ v`. -/
+/-- If $`\|h(s) g(t - s) - g(t)\| \le c + v(s)` for a bounded continuous {lean}`v`, then the
+weighted Poisson integral of {lean}`g` at {lean}`t` differs from {lean}`g t` by at most
+$`c + \int P_{\gamma} v`. -/
 private theorem norm_integral_mul_cauchyPDFReal_smul_sub_le [CompleteSpace E] {g : ℝ → E}
     {h : ℝ → ℝ} {γ : ℝ≥0} (hγ : γ ≠ 0) {t : ℝ} (hcont : Continuous fun s ↦ h s • g (t - s))
     {v : ℝ → ℝ} (hv : Continuous v) {c C : ℝ} (hvC : ∀ s, ‖v s‖ ≤ C)
@@ -165,10 +170,12 @@ private theorem norm_integral_mul_cauchyPDFReal_smul_sub_le [CompleteSpace E] {g
         rw [integral_add (hP.mul_const _) hIv, integral_mul_const,
           integral_cauchyPDFReal_eq_one 0 hγ, one_mul]
 
-/-- **The Poisson kernel of the half-plane is an approximate identity.** Let `g` be bounded and
-uniformly continuous, and let `h` be a bounded continuous weight with `h 0 = 1`. Then the weighted
-Poisson integrals `t ↦ ∫ h(s) P_γ(s) g(t - s) ds` converge to `g` uniformly as `γ → 0⁺`, where
-`P_γ = cauchyPDFReal 0 γ`. The weight `h = 1` gives the Poisson integrals themselves. -/
+/-- *The Poisson kernel of the half-plane is an approximate identity.* Let {lean}`g` be bounded and
+uniformly continuous, and let {lean}`h` be a bounded continuous weight with {lean}`h 0 = 1`. Then
+the weighted Poisson integrals $`t \mapsto \int h(s) P_{\gamma}(s) g(t - s) \, ds` converge to
+{lean}`g` uniformly as $`\gamma \to 0^+`, where
+$`P_{\gamma} = \operatorname{cauchyPDFReal}(0, \gamma)`. The weight $`h = 1` gives the Poisson
+integrals themselves. -/
 theorem tendstoUniformly_integral_mul_cauchyPDFReal_smul [CompleteSpace E] {g : ℝ → E}
     (hg : UniformContinuous g) {M : ℝ} (hgM : ∀ t, ‖g t‖ ≤ M) {h : ℝ → ℝ} (hh : Continuous h)
     {H : ℝ} (hhH : ∀ s, |h s| ≤ H) (h0 : h 0 = 1) :

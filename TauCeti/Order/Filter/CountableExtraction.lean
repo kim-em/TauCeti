@@ -8,16 +8,19 @@ module
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+
 /-!
 # Subsequences realizing countably many filter limits
 
-A filter `l` on `ℕ` whose intersection with the cofinite filter is nontrivial admits a strictly
-increasing sequence eventually belonging to each of countably many prescribed members. Consequently,
-countably many limits along `l` into countably generated filters hold along one subsequence.
+A filter $`l` on $`\mathbb{N}` whose intersection with the cofinite filter is nontrivial admits a
+strictly increasing sequence eventually belonging to each of countably many prescribed members.
+Consequently, countably many limits along $`l` into countably generated filters hold along one
+subsequence.
 
 These statements apply in particular to nonprincipal ultrafilters, allowing a construction of
 countably many limits by compactness to be realized along a single subsequence.
-The extraction mechanism is Mathlib's `Filter.subseq_tendsto_of_neBot`.
+The extraction mechanism is Mathlib's {name}`Filter.subseq_tendsto_of_neBot`.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace Filter
 
 variable {l : Filter ℕ}
 
-/-- Countably many members of a filter on `ℕ` whose intersection with cofinite is nontrivial
-contain the tail of one strictly increasing sequence. -/
+/-- Countably many members of a filter on $`\mathbb{N}` whose intersection with cofinite is
+nontrivial contain the tail of one strictly increasing sequence. -/
 theorem exists_strictMono_forall_eventually_mem (hl : (l ⊓ cofinite).NeBot)
     {ι : Type*} [Countable ι] {T : ι → Set ℕ} (hT : ∀ m, T m ∈ l) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m, ∀ᶠ j in atTop, φ j ∈ T m := by
@@ -41,8 +44,8 @@ theorem exists_strictMono_forall_eventually_mem (hl : (l ⊓ cofinite).NeBot)
   obtain ⟨φ, hφ, hφL⟩ := subseq_tendsto_of_neBot this
   exact ⟨φ, hφ, fun m ↦ hφL (mem_iInf_of_mem m (mem_principal_self _))⟩
 
-/-- Countably many limits along a filter on `ℕ` whose intersection with cofinite is nontrivial,
-into countably generated filters, hold along one strictly increasing sequence. -/
+/-- Countably many limits along a filter on $`\mathbb{N}` whose intersection with cofinite is
+nontrivial, into countably generated filters, hold along one strictly increasing sequence. -/
 theorem exists_strictMono_forall_tendsto (hl : (l ⊓ cofinite).NeBot)
     {ι : Type*} [Countable ι] {α : ι → Type*} {u : ∀ m, ℕ → α m} {L : ∀ m, Filter (α m)}
     [∀ m, (L m).IsCountablyGenerated] (h : ∀ m, Tendsto (u m) l (L m)) :

@@ -9,11 +9,13 @@ public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Distributions.Gamma.Support
 public import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Support of chi-squared laws
 
-Positive-degree chi-squared laws have topological support `[0, ∞)`. At degree zero the support is
-the singleton zero; negative degrees give empty support. This also describes the components used
+Positive-degree chi-squared laws have topological support $`[0, \infty)`. At degree zero the support
+is the singleton zero; negative degrees give empty support. This also describes the components used
 in Poisson mixtures of chi-squared laws.
 -/
 

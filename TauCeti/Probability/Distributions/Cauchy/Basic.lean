@@ -16,82 +16,93 @@ public import Mathlib.Probability.Independence.CharacteristicFunction
 public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Analysis.Fourier.ExpNegAbs
 public import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary theory of the Cauchy law
 
 This file develops the elementary transform theory of Mathlib's Cauchy law. For nonzero scale
-`γ` the cumulative distribution function at `x` is
+$`\gamma` the cumulative distribution function at $`x` is
 
-`1 / 2 + arctan ((x - x₀) / γ) / π`,
+$`1 / 2 + \operatorname{arctan}((x - x_0) / \gamma) / \pi`,
 
 and for every scale, including the degenerate one, the characteristic function is
 
-`t ↦ exp (t x₀ i - γ |t|)`.
+$`t \mapsto \exp(t x_0 i - \gamma |t|)`.
 
 The nondegenerate law has no first absolute moment, and its exponential integrand is integrable
 only at rate zero. These statements record the sharp heavy-tail behavior that distinguishes the
 Cauchy family from the light-tailed distributions developed alongside it.
 
-At scale zero Mathlib defines `cauchyMeasure x₀ 0` to be the Dirac mass at `x₀`. The file records
-the corresponding cumulative distribution function, mean, variance, exponential-integrability
-domain, moment-generating function, and cumulant-generating function. Keeping the singular case
-separate prevents the density calculation for positive scale from being applied where the law is
-not absolutely continuous; the characteristic function, by contrast, is a single formula covering
-both cases.
+At scale zero Mathlib defines {forward_lean (ns := ProbabilityTheory.iIndepFun)}`cauchyMeasure x₀ 0`
+to be the Dirac mass at $`x_0`. The file records the corresponding cumulative distribution function,
+mean, variance, exponential-integrability domain, moment-generating function, and
+cumulant-generating function. Keeping the singular case separate prevents the density calculation
+for positive scale from being applied where the law is not absolutely continuous; the characteristic
+function, by contrast, is a single formula covering both cases.
 
 The characteristic function is obtained from the Fourier inversion theorem applied to
-`TauCeti.fourier_exp_neg_mul_abs`: the Fourier transform of the two-sided exponential of rate
-`2 π γ` is the centred Cauchy density of scale `γ`, so inverting it pairs that density against
-`exp (i t x)` and returns the two-sided exponential again. The exponent in the resulting formula
-is linear in `x₀` and `γ`, so products of characteristic functions add the locations and scales.
-Hence convolving Cauchy laws adds their parameters, and scaling a sum of `n` independent copies by
-`1 / n` restores the original parameters. Thus the sample mean of independent Cauchy variables with
-a common location and scale has exactly the parent law.
+{name}`TauCeti.fourier_exp_neg_mul_abs`: the Fourier transform of the two-sided exponential of rate
+$`2 \pi \gamma` is the centred Cauchy density of scale $`\gamma`, so inverting it pairs that density
+against $`\exp(i(t, x))` and returns the two-sided exponential again. The exponent in the resulting
+formula is linear in $`x_0` and $`\gamma`, so products of characteristic functions add the locations
+and scales. Hence convolving Cauchy laws adds their parameters, and scaling a sum of $`n`
+independent copies by $`1 / n` restores the original parameters. Thus the sample mean of independent
+Cauchy variables with a common location and scale has exactly the parent law.
 
 ## Main results
 
-* `TauCeti.Probability.hasDerivAt_arctan_div_pi` — the derivative underlying the cdf formula;
-* `TauCeti.Probability.integral_Iic_cauchyPDFReal` — the integral of the Cauchy density over a left
-  half-line;
-* `TauCeti.Probability.cdf_cauchyMeasure_of_scale_ne_zero` — the Cauchy cdf at nonzero scale;
-* `TauCeti.Probability.cdf_cauchyMeasure_zero_scale` — the cdf of the zero-scale Dirac law;
-* `TauCeti.Probability.not_integrable_id_cauchyMeasure` — a nondegenerate Cauchy law has no first
-  moment;
-* `TauCeti.Probability.integrableExpSet_id_cauchyMeasure` — its exponential-integrability domain is
-  `{0}`;
-* `TauCeti.Probability.integrable_exp_mul_id_cauchyMeasure_iff` — an exponential integrand is
-  integrable exactly when its scale or rate is zero;
-* `TauCeti.Probability.integral_id_cauchyMeasure_zero_scale` and
-  `TauCeti.Probability.variance_id_cauchyMeasure_zero_scale` — the zero-scale mean and variance;
-* `TauCeti.Probability.integrableExpSet_id_cauchyMeasure_zero_scale`,
-  `TauCeti.Probability.mgf_id_cauchyMeasure_zero_scale`, and
-  `TauCeti.Probability.cgf_id_cauchyMeasure_zero_scale` — the zero-scale exponential moments;
-* `TauCeti.Probability.cauchyPDFReal_zero_loc_isBigO_rpow_neg_two` — centred Cauchy density
+* {forward}`TauCeti.Probability.hasDerivAt_arctan_div_pi` — the derivative underlying the cdf
+  formula;
+* {forward}`TauCeti.Probability.integral_Iic_cauchyPDFReal` — the integral of the Cauchy density
+  over a left half-line;
+* {forward}`TauCeti.Probability.cdf_cauchyMeasure_of_scale_ne_zero` — the Cauchy cdf at nonzero
+  scale;
+* {forward}`TauCeti.Probability.cdf_cauchyMeasure_zero_scale` — the cdf of the zero-scale Dirac law;
+* {forward}`TauCeti.Probability.not_integrable_id_cauchyMeasure` — a nondegenerate Cauchy law has no
+  first moment;
+* {forward}`TauCeti.Probability.integrableExpSet_id_cauchyMeasure` — its exponential-integrability
+  domain is {lean}`({0} : Set ℝ)`;
+* {forward}`TauCeti.Probability.integrable_exp_mul_id_cauchyMeasure_iff` — an exponential integrand
+  is integrable exactly when its scale or rate is zero;
+* {forward}`TauCeti.Probability.integral_id_cauchyMeasure_zero_scale` and
+  {forward}`TauCeti.Probability.variance_id_cauchyMeasure_zero_scale` — the zero-scale mean and
+  variance;
+* {forward}`TauCeti.Probability.integrableExpSet_id_cauchyMeasure_zero_scale`,
+  {forward}`TauCeti.Probability.mgf_id_cauchyMeasure_zero_scale`, and
+  {forward}`TauCeti.Probability.cgf_id_cauchyMeasure_zero_scale` — the zero-scale exponential
+  moments;
+* {forward}`TauCeti.Probability.cauchyPDFReal_zero_loc_isBigO_rpow_neg_two` — centred Cauchy density
   has quadratic decay at infinity;
-* `TauCeti.Probability.contDiff_cauchyPDFReal` — the Cauchy density is smooth;
-* `TauCeti.Probability.fourier_exp_neg_mul_abs_eq_cauchyPDFReal_zero_loc` and
-  `TauCeti.Probability.integral_exp_mul_I_mul_cauchyPDFReal_zero_loc` — the Fourier pair behind the
-  transform;
-* `TauCeti.Probability.cauchyMeasure_map_add_const` — translation changes the location parameter;
-* `TauCeti.Probability.charFun_cauchyMeasure` — the characteristic function of `cauchyMeasure x₀ γ`;
-* `TauCeti.Probability.cauchyMeasure_conv_cauchyMeasure` — convolution adds locations and scales;
-* the results in `ProbabilityTheory.HasLaw` transfer the sharp moment and exponential-integrability
-  statements, together with the zero-scale moments and transforms, to Cauchy random variables;
-* `ProbabilityTheory.IndepFun.hasLaw_add_cauchyMeasure` — the same for sums of independent
+* {forward}`TauCeti.Probability.contDiff_cauchyPDFReal` — the Cauchy density is smooth;
+* {forward}`TauCeti.Probability.fourier_exp_neg_mul_abs_eq_cauchyPDFReal_zero_loc` and
+  {forward}`TauCeti.Probability.integral_exp_mul_I_mul_cauchyPDFReal_zero_loc` — the Fourier pair
+  behind the transform;
+* {forward}`TauCeti.Probability.cauchyMeasure_map_add_const` — translation changes the location
+  parameter;
+* {forward}`TauCeti.Probability.charFun_cauchyMeasure` — the characteristic function of
+  {forward_lean (ns := ProbabilityTheory.iIndepFun)}`cauchyMeasure x₀ γ`;
+* {forward}`TauCeti.Probability.cauchyMeasure_conv_cauchyMeasure` — convolution adds locations and
+  scales;
+* the results in {name}`ProbabilityTheory.HasLaw` transfer the sharp moment and
+  exponential-integrability statements, together with the zero-scale moments and transforms, to
+  Cauchy random variables;
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_add_cauchyMeasure` — the same for sums of independent
   Cauchy variables;
-* `ProbabilityTheory.iIndepFun.hasLaw_average_cauchyMeasure` — stability of the family under
-  averaging.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_average_cauchyMeasure` — stability of the family
+  under averaging.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994.
 
 ## Provenance
 
 The centred-density quadratic decay estimate is adapted from the Cauchy-lattice
-Poisson development in the [AIQ-Kitware DKPS formalization]
+Poisson development in the \[AIQ-Kitware DKPS formalization\]
 (https://github.com/AIQ-Kitware/aiq-dkps-formalization), Apache-2.0;
 Jon Crall and GPT 5.6 High.
 -/
@@ -103,7 +114,7 @@ open scoped ENNReal NNReal ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- The centred Cauchy density is `O(|x|⁻²)` at infinity, including zero scale. -/
+/-- The centred Cauchy density is $`O(|x|^{-2})` at infinity, including zero scale. -/
 theorem cauchyPDFReal_zero_loc_isBigO_rpow_neg_two (γ : ℝ≥0) :
     (fun x : ℝ => cauchyPDFReal 0 γ x)
       =O[cocompact ℝ] (fun x : ℝ => |x| ^ (-2 : ℝ)) := by
@@ -181,7 +192,7 @@ theorem integral_Iic_cauchyPDFReal (x₀ : ℝ) {γ : ℝ≥0} (hγ : γ ≠ 0) 
   field_simp [Real.pi_ne_zero]
   ring
 
-/-- **The cumulative distribution function of a nondegenerate Cauchy law.** -/
+/-- *The cumulative distribution function of a nondegenerate Cauchy law.* -/
 @[simp]
 theorem cdf_cauchyMeasure_of_scale_ne_zero (x₀ : ℝ) {γ : ℝ≥0} (hγ : γ ≠ 0) (x : ℝ) :
     cdf (cauchyMeasure x₀ γ) x =
@@ -191,8 +202,8 @@ theorem cdf_cauchyMeasure_of_scale_ne_zero (x₀ : ℝ) {γ : ℝ≥0} (hγ : γ
     nullMeasurableSet_Iic (measurable_cauchyPDFReal x₀ γ).aemeasurable]
   exact integral_Iic_cauchyPDFReal x₀ hγ x
 
-/-- **The cumulative distribution function at zero scale.** Mathlib totalizes the Cauchy family
-by setting `cauchyMeasure x₀ 0 = Measure.dirac x₀`. -/
+/-- *The cumulative distribution function at zero scale.* Mathlib totalizes the Cauchy family
+by setting {lean}`cauchyMeasure x₀ 0 = Measure.dirac x₀`. -/
 theorem cdf_cauchyMeasure_zero_scale (x₀ x : ℝ) :
     cdf (cauchyMeasure x₀ 0) x = if x₀ ≤ x then 1 else 0 := by
   rw [cauchyMeasure_zero_scale, cdf_dirac]
@@ -226,7 +237,7 @@ section Integrability
 
 variable {γ : ℝ≥0}
 
-/-- **Integrability transfer at nonzero scale.** A function is integrable against a nondegenerate
+/-- *Integrability transfer at nonzero scale.* A function is integrable against a nondegenerate
 Cauchy law exactly when its density-weighted version is Lebesgue integrable. -/
 theorem integrable_cauchyMeasure_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x₀ : ℝ) (hγ : γ ≠ 0) {g : ℝ → E} :
@@ -235,7 +246,7 @@ theorem integrable_cauchyMeasure_iff {E : Type*} [NormedAddCommGroup E] [NormedS
   exact MeasureTheory.integrable_withDensity_ofReal_iff (measurable_cauchyPDFReal x₀ γ).aemeasurable
     (ae_of_all _ fun x ↦ (cauchyPDF_pos x₀ hγ x).le)
 
-/-- **Integral transfer at nonzero scale.** An integral against a nondegenerate Cauchy law is the
+/-- *Integral transfer at nonzero scale.* An integral against a nondegenerate Cauchy law is the
 density-weighted Lebesgue integral. -/
 theorem integral_cauchyMeasure_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x₀ : ℝ) (hγ : γ ≠ 0) (g : ℝ → E) :
@@ -363,7 +374,8 @@ theorem integrable_exp_mul_id_cauchyMeasure_iff (x₀ : ℝ) (γ : ℝ≥0) (t :
   simpa only [zero_mul, Real.exp_zero] using (integrable_const (c := (1 : ℝ)) :
     Integrable (fun _ : ℝ ↦ (1 : ℝ)) (cauchyMeasure x₀ γ))
 
-/-- The exponential-integrability domain of a nondegenerate Cauchy law is the singleton `{0}`. -/
+/-- The exponential-integrability domain of a nondegenerate Cauchy law is the singleton
+{lean}`({0} : Set ℝ)`. -/
 @[simp]
 theorem integrableExpSet_id_cauchyMeasure (x₀ : ℝ) (hγ : γ ≠ 0) :
     integrableExpSet id (cauchyMeasure x₀ γ) = {0} := by
@@ -390,9 +402,9 @@ theorem cauchyMeasure_map_add_const (x₀ y : ℝ) (γ : ℝ≥0) :
   congr with x
   simp only [cauchyPDF_def, cauchyPDFReal_def, sub_sub, add_comm y]
 
-/-- The Fourier transform of the two-sided exponential of rate `2 π γ` is the Cauchy density of
-scale `γ` centred at the origin. This is `TauCeti.fourier_exp_neg_mul_abs` at the rate that makes
-the Lorentzian a probability density. -/
+/-- The Fourier transform of the two-sided exponential of rate $`2 \pi \gamma` is the Cauchy density
+of scale {lean}`γ` centred at the origin. This is {name}`TauCeti.fourier_exp_neg_mul_abs` at the
+rate that makes the Lorentzian a probability density. -/
 theorem fourier_exp_neg_mul_abs_eq_cauchyPDFReal_zero_loc (hγ : γ ≠ 0) (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ (Real.exp (-(2 * Real.pi * γ * |x|)) : ℂ)) ξ = (cauchyPDFReal 0 γ ξ : ℂ) := by
   have hγ' : (0 : ℝ) < (γ : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hγ)
@@ -401,8 +413,9 @@ theorem fourier_exp_neg_mul_abs_eq_cauchyPDFReal_zero_loc (hγ : γ ≠ 0) (ξ :
   field_simp
   ring
 
-/-- **The oscillatory integral of the centred Cauchy density.** Pairing the Cauchy density of
-scale `γ` against `exp (i t x)` returns the two-sided exponential `exp (-(γ * |t|))`. -/
+/-- *The oscillatory integral of the centred Cauchy density.* Pairing the Cauchy density of scale
+{lean}`γ` against $`\exp(i(t, x))` returns the two-sided exponential $`\exp (-(\gamma \cdot |t|))`.
+-/
 theorem integral_exp_mul_I_mul_cauchyPDFReal_zero_loc (hγ : γ ≠ 0) (t : ℝ) :
     (∫ x : ℝ, Complex.exp ((t : ℂ) * x * Complex.I) * (cauchyPDFReal 0 γ x : ℂ))
       = (Real.exp (-((γ : ℝ) * |t|)) : ℂ) := by
@@ -437,10 +450,10 @@ private theorem charFun_cauchyMeasure_zero_loc (hγ : γ ≠ 0) (t : ℝ) :
   simpa only [Complex.real_smul, mul_comm] using
     integral_exp_mul_I_mul_cauchyPDFReal_zero_loc hγ t
 
-/-- **The characteristic function of the Cauchy distribution.** For location `x₀` and scale `γ`
-it is `t ↦ exp (t x₀ i - γ |t|)`. The formula is uniform in the scale: at `γ = 0` Mathlib's
-`cauchyMeasure x₀ 0` is the Dirac mass at `x₀`, whose characteristic function is
-`t ↦ exp (t x₀ i)`. -/
+/-- *The characteristic function of the Cauchy distribution.* For location {lean}`x₀` and scale
+{lean}`γ` it is $`t \mapsto \exp(t x_0 i - \gamma |t|)`. The formula is uniform in the scale: at
+$`\gamma = 0` Mathlib's {lean}`cauchyMeasure x₀ 0` is the Dirac mass at {lean}`x₀`, whose
+characteristic function is $`t \mapsto \exp(t x_0 i)`. -/
 @[simp]
 theorem charFun_cauchyMeasure (x₀ : ℝ) (γ : ℝ≥0) (t : ℝ) :
     charFun (cauchyMeasure x₀ γ) t
@@ -457,7 +470,7 @@ theorem charFun_cauchyMeasure (x₀ : ℝ) (γ : ℝ≥0) (t : ℝ) :
     push_cast
     ring
 
-/-- **The Cauchy family is closed under convolution.** Convolving two Cauchy laws adds their
+/-- *The Cauchy family is closed under convolution.* Convolving two Cauchy laws adds their
 locations and their scales, including the zero-scale Dirac laws. -/
 theorem cauchyMeasure_conv_cauchyMeasure (x₁ x₂ : ℝ) (γ₁ γ₂ : ℝ≥0) :
     cauchyMeasure x₁ γ₁ ∗ cauchyMeasure x₂ γ₂ = cauchyMeasure (x₁ + x₂) (γ₁ + γ₂) := by
@@ -528,8 +541,9 @@ namespace ProbabilityTheory
 
 open TauCeti.Probability
 
-/-- **The Cauchy family is stable under averaging.** The sample mean of a nonempty finite family
-of independent Cauchy variables with common location `x₀` and scale `γ` has exactly the same law. -/
+/-- *The Cauchy family is stable under averaging.* The sample mean of a nonempty finite family of
+independent Cauchy variables with common location {lean}`x₀` and scale {lean}`γ` has exactly the
+same law. -/
 theorem iIndepFun.hasLaw_average_cauchyMeasure {Ω ι : Type*} [MeasurableSpace Ω]
     [Fintype ι] [Nonempty ι] {P : Measure Ω} {x₀ : ℝ} {γ : ℝ≥0}
     {X : ι → Ω → ℝ} (hindep : iIndepFun X P)

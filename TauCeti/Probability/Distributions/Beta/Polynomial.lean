@@ -11,18 +11,20 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 import TauCeti.Probability.Distributions.Beta.Symmetric
 import TauCeti.Analysis.MvPolynomial.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Polynomial moments of centered Beta coordinates and their residuals
 
-A polynomial in independent centered symmetric Beta coordinates `z i` and their residual
-square roots `√(1 - z i ^ 2)` has an absolutely convergent expectation. Expanding the polynomial
+A polynomial in independent centered symmetric Beta coordinates $`z_i` and their residual
+square roots $`\sqrt{1 - z i^2}` has an absolutely convergent expectation. Expanding the polynomial
 into monomials evaluates that expectation as a finite sum of products of Beta quotients.
 The left summand of the variable type indexes coordinates, and the right summand indexes
 residual square roots. This allows polynomial matrix constructions involving both kinds of
 factors to be integrated without manually collecting exponents.
 
 The finite-product monomial integration is supplied by
-`integral_prod_pow_mul_one_sub_sq_rpow_map_centered_betaMeasure`.
+{name (full := TauCeti.Probability.integral_prod_pow_mul_one_sub_sq_rpow_map_centered_betaMeasure)}`integral_prod_pow_mul_one_sub_sq_rpow_map_centered_betaMeasure`.
 -/
 
 public section

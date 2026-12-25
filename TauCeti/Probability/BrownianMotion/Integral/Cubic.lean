@@ -11,17 +11,19 @@ import TauCeti.Probability.BrownianMotion.CubicVariation
 import TauCeti.Probability.BrownianMotion.WeightedQuadraticVariation.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # The cubic Brownian Itô partition limit
 
-Left-point sums of `B² dB` converge in native real `L²` to
-`B_T³ / 3 - ∫₀ᵀ B_s ds`. The time integral here is the ordinary Bochner integral of the
-`L²`-valued Brownian evaluation curve. No identification with samplewise time integration,
+Left-point sums of $`B^2\, dB` converge in native real $`L^2` to
+$`B_T^3 / 3 - \int_0^T B_s \, ds`. The time integral here is the ordinary Bochner integral of the
+$`L^2`-valued Brownian evaluation curve. No identification with samplewise time integration,
 or construction of a general stochastic integral, is assumed.
 
 The finite-grid error estimate combines the centered weighted quadratic error, the cubic
 increment sum and the ordinary time-quadrature error. It applies to every nondecreasing
-finite grid starting at `0`, including repeated dates and the empty zero-horizon grid.
+finite grid starting at $`0`, including repeated dates and the empty zero-horizon grid.
 Consequently no nestedness or summability of the meshes is required for mean-square convergence.
 Only pre-Brownian laws are used; path continuity and filtration conditions are unnecessary.
 This polynomial change-of-variables limit is independent of a general
@@ -29,7 +31,7 @@ Itô formula.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -92,8 +94,8 @@ private theorem toLp_sum_eval_sq_mul_sub_eq (hB : IsPreBrownianReal B P)
   linarith
 
 /-- A finite-grid mean-square error bound for the cubic Brownian Itô sums. The error is
-at most `6 T² δ + 6 T δ²` when the grid spans `[0,T]` and has mesh at most `δ`.
-The time integral is taken in native `L²`. -/
+at most $`6 T^2 \delta + 6 T \delta^2` when the grid spans $`[0,T]` and has mesh at most {lean}`δ`.
+The time integral is taken in native $`L^2`. -/
 theorem norm_toLp_sum_eval_sq_mul_sub_sub_sq_le (hB : IsPreBrownianReal B P)
     {t : ℕ → ℝ≥0} {n : ℕ} (ht : MonotoneOn t (Set.Iic n)) (hzero : t 0 = 0)
     {δ : ℝ} (hmesh : ∀ i < n, (t (i + 1) : ℝ) - t i ≤ δ) :
@@ -141,9 +143,9 @@ theorem norm_toLp_sum_eval_sq_mul_sub_sub_sq_le (hB : IsPreBrownianReal B P)
   nlinarith [sq_nonneg (‖z‖ - ‖c‖ / 3), sq_nonneg (‖z‖ - ‖L‖),
     sq_nonneg (‖c‖ / 3 - ‖L‖)]
 
-/-- **The cubic Brownian Itô partition limit.** Along every deterministic vanishing-mesh
-family spanning `[0,T]`, the sums of `B² dB` converge in `L²` to `B_T³/3 - ∫₀ᵀ B_s ds`.
-The integral in the conclusion is an ordinary `L²`-valued time integral. -/
+/-- *The cubic Brownian Itô partition limit.* Along every deterministic vanishing-mesh family
+spanning $`[0,T]`, the sums of $`B^2\, dB` converge in $`L^2` to $`B_T^3/3 - \int_0^T B_s \, ds`.
+The integral in the conclusion is an ordinary $`L^2`-valued time integral. -/
 theorem tendsto_toLp_sum_eval_sq_mul_sub (hB : IsPreBrownianReal B P)
     {ι : Type*} {l : Filter ι} {t : ι → ℕ → ℝ≥0} {n : ι → ℕ} {δ : ι → ℝ}
     {T : ℝ≥0} (ht : ∀ k, MonotoneOn (t k) (Set.Iic (n k)))

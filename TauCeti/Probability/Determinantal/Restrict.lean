@@ -8,19 +8,23 @@ module
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Restrict
 public import TauCeti.Probability.Determinantal.PointProcess
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of a determinantal point process
 
-The points of a determinantal point process that fall in a measurable set `D` form a determinantal
-point process with the same kernel, with respect to the reference measure restricted to `D`.
-Indeed, the count of the restricted process on a bounded window `B` is the count of the original
-process on `B ∩ D`, which is again a bounded window, and the restriction of `μⁿ` to `Dⁿ` is the
-`n`-th power of the restriction of `μ` to `D`. No finiteness of the reference measure is needed.
+The points of a determinantal point process that fall in a measurable set $`D` form a determinantal
+point process with the same kernel, with respect to the reference measure restricted to $`D`.
+Indeed, the count of the restricted process on a bounded window $`B` is the count of the original
+process on $`B \cap D`, which is again a bounded window, and the restriction of $`\mu^n` to $`D^n`
+is the $`n`-th power of the restriction of $`\mu` to $`D`. No finiteness of the reference measure is
+needed.
 
 ## Main results
 
-* `TauCeti.IsDeterminantal.restrict`: the restriction of a determinantal point process to a
+* {forward}`TauCeti.IsDeterminantal.restrict`: the restriction of a determinantal point process to a
   measurable set.
 
 ## References
@@ -40,10 +44,10 @@ namespace TauCeti.IsDeterminantal
 variable {Ω S 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpace S]
   {P : Measure Ω} {N : Ω → PointMeasure S} {K : S → S → 𝕜} {μ : Measure S}
 
-/-- **Restriction of a determinantal point process** (Hough–Krishnapur–Peres–Virág, Remark 4.2.5;
+/-- *Restriction of a determinantal point process* (Hough–Krishnapur–Peres–Virág, Remark 4.2.5;
 Baccelli–Błaszczyszyn–Karray, Lemma 5.1.5). The restriction of a determinantal point process to a
-measurable set `D` is determinantal with the same kernel with respect to the restriction of the
-reference measure to `D`. -/
+measurable set {lean}`D` is determinantal with the same kernel with respect to the restriction of
+the reference measure to {lean}`D`. -/
 theorem restrict (h : IsDeterminantal P N K μ) {D : Set S} (hD : MeasurableSet D) :
     IsDeterminantal P (fun ω ↦ (N ω).restrict D) K (μ.restrict D) where
   measurable := (PointMeasure.measurable_restrict hD).comp h.measurable

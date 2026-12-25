@@ -10,12 +10,14 @@ public import Mathlib.MeasureTheory.Measure.Tilted
 public import TauCeti.Probability.Process.Filtration.Natural
 import TauCeti.Probability.BrownianMotion.ExponentialMartingale
 
+set_option doc.verso true
+
 /-!
 # The augmented natural filtration under a constant Brownian tilt
 
-Let `Q` be the tilt of `P` by `-κ W_T`, with density
-`exp (-κ W_T - κ² T / 2)`. The usual augmented natural filtrations of `W` under `P`
-and of `t ↦ W_t + κ t` under `Q` coincide. This identifies the information available
+Let $`Q` be the tilt of $`P` by $`-\kappa W_T`, with density
+$`\exp(-\kappa(W_T) - \kappa^2(T) / 2)`. The usual augmented natural filtrations of $`W` under $`P`
+and of $`t \mapsto W_t + \kappa t` under $`Q` coincide. This identifies the information available
 in the two descriptions of a constant-coefficient market, as needed when applying
 natural-Brownian martingale representation after a change of measure.
 
@@ -26,8 +28,8 @@ argument does not apply to a random market price of risk.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991, §3.5.
-* S. E. Shreve, *Stochastic Calculus for Finance II*, Springer, 2004, §5.2.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991, §3.5.
+* S. E. Shreve, _Stochastic Calculus for Finance II_, Springer, 2004, §5.2.
 -/
 
 public section
@@ -42,7 +44,7 @@ namespace ProbabilityTheory.IsPreBrownianReal
 variable {Ω : Type*} {m : MeasurableSpace Ω} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
 
 /-- Under the constant-drift exponential change of measure, the usual augmented natural
-σ-algebra of `W_t + κ t` is the usual augmented natural σ-algebra of `W_t` under the
+σ-algebra of $`W_t + \kappa t` is the usual augmented natural σ-algebra of $`W_t` under the
 original measure. The change of measure is constructed here, not assumed equivalent. -/
 theorem rightCont_nullAugment_natural_add_drift_tilted (hW : IsPreBrownianReal W P)
     (hmeas : ∀ t, StronglyMeasurable (W t)) (κ : ℝ) (T t : ℝ≥0) :

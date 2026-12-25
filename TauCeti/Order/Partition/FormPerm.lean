@@ -13,58 +13,67 @@ public import TauCeti.GroupTheory.Perm.Partition
 import Mathlib.Data.Finset.Sort
 import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permutation of a finite partition in a linear order
 
-Let `P` be a finite partition of a finite set `s` of points of a linear order. Reading each part
-`B = {b₁ < b₂ < ⋯ < bₖ}` of `P` as the cycle `b₁ ↦ b₂ ↦ ⋯ ↦ bₖ ↦ b₁` gives a permutation
-`P.formPerm` of the ambient type, which fixes every point outside `s`. This is the permutation
-model of a partition used in the combinatorics of free probability: its cycles are the parts of
-`P`, each traversed in increasing cyclic order, so the partition can be recovered from it, and
-the number of its cycles is the number of parts. For a noncrossing partition the permutation
-of its Kreweras complement is obtained from this one by composing with the full cycle through
-`s`; that comparison lives in `TauCeti/Combinatorics/NoncrossingPartition/FormPerm.lean`.
+Let $`P` be a finite partition of a finite set $`s` of points of a linear order. Reading each part
+$`B = \{b_1 < b_2 < \cdots < b_k\}` of $`P` as the cycle
+$`b_1 \mapsto b_2 \mapsto \cdots \mapsto b_k \mapsto b_1` gives a permutation
+{forward_lean}`(P : Finpartition (s : Finset ℕ)).formPerm` of the ambient type, which fixes every
+point outside $`s`. This is the permutation model of a partition used in the combinatorics of free
+probability: its cycles are the parts of $`P`, each traversed in increasing cyclic order, so the
+partition can be recovered from it, and the number of its cycles is the number of parts. For a
+noncrossing partition the permutation of its Kreweras complement is obtained from this one by
+composing with the full cycle through $`s`; that comparison lives in
+{module -checked}`TauCeti.Combinatorics.NoncrossingPartition.FormPerm`.
 
-The cycle of each part is Mathlib's `List.formPerm` of the increasing enumeration
-`Finset.sort` of the part.
+The cycle of each part is Mathlib's {name}`List.formPerm` of the increasing enumeration
+{name}`Finset.sort` of the part.
 
 ## Main definitions
 
-* `Finpartition.formPerm P`: the permutation cycling each part of `P` in increasing order.
+* {forward}`Finpartition.formPerm` of $`P`: the permutation cycling each part of $`P` in increasing
+  order.
 
 ## Main results
 
-* `Finpartition.formPerm_apply_mem_part`, `Finpartition.part_formPerm_apply`: the permutation
-  maps each part to itself, and so do its inverse and its powers.
-* `Finpartition.formPerm_apply_of_notMem`: points outside `s` are fixed.
-* `Finpartition.formPerm_apply_eq_iff`: the value of the permutation at a point is the next point
-  of its part in increasing cyclic order.
-* `Finpartition.formPerm_symm_apply_eq_iff`: the value of the inverse permutation at a point is
-  the previous point of its part in increasing cyclic order.
-* `Finpartition.formPerm_bot`, `Finpartition.formPerm_top`: the partition into singletons gives
-  the identity, and the partition into one part gives the cycle through `s` in increasing order.
-* `Finpartition.formPerm_top_eq_finRotate`: on `Fin n` the partition into one part has permutation
-  `finRotate n`.
-* `Finpartition.formPerm_top_insert`: adjoining a new largest point `m` to `t` inserts it into the
-  cycle through `t` after the largest point `m'` of `t`, multiplying by `swap m' m` on the right.
-* `Finpartition.orbitCount_formPerm_top_insert_add_one`: adjoining a new largest point to `t`
-  merges its cycle into the cycle through `t`, lowering the number of cycles by one.
-* `Finpartition.formPerm_apply_eq_self_iff`: the fixed points are the singleton parts and the
-  points outside `s`.
-* `Finpartition.sameCycle_formPerm_iff`: two points of `s` lie on a common cycle exactly when
-  they lie in a common part.
-* `Finpartition.formPerm_injective`: the partition is determined by its permutation.
-* `Finpartition.ofSetoid_sameCycle_formPerm`: the partition of a finite type into the cycles of
-  `P.formPerm` is `P`.
-* `Finpartition.fullCycleType_formPerm`, `Finpartition.cycleType_formPerm`,
-  `Finpartition.orbitCount_formPerm`: the cycle lengths of `P.formPerm` are the part sizes of
-  `P`, and its number of cycles, fixed points included, is the number of parts.
+* {forward}`Finpartition.formPerm_apply_mem_part`, {forward}`Finpartition.part_formPerm_apply`: the
+  permutation maps each part to itself, and so do its inverse and its powers.
+* {forward}`Finpartition.formPerm_apply_of_notMem`: points outside $`s` are fixed.
+* {forward}`Finpartition.formPerm_apply_eq_iff`: the value of the permutation at a point is the next
+  point of its part in increasing cyclic order.
+* {forward}`Finpartition.formPerm_symm_apply_eq_iff`: the value of the inverse permutation at a
+  point is the previous point of its part in increasing cyclic order.
+* {forward}`Finpartition.formPerm_bot`, {forward}`Finpartition.formPerm_top`: the partition into
+  singletons gives the identity, and the partition into one part gives the cycle through $`s` in
+  increasing order.
+* {forward}`Finpartition.formPerm_top_eq_finRotate`: on {forward_lean}`Fin n` the partition into one
+  part has permutation {forward_lean}`finRotate n`.
+* {forward}`Finpartition.formPerm_top_insert`: adjoining a new largest point $`m` to $`t` inserts it
+  into the cycle through $`t` after the largest point $`m'` of $`t`, multiplying by
+  $`\operatorname{swap}(m', m)` on the right.
+* {forward}`Finpartition.orbitCount_formPerm_top_insert_add_one`: adjoining a new largest point to
+  $`t` merges its cycle into the cycle through $`t`, lowering the number of cycles by one.
+* {forward}`Finpartition.formPerm_apply_eq_self_iff`: the fixed points are the singleton parts and
+  the points outside $`s`.
+* {forward}`Finpartition.sameCycle_formPerm_iff`: two points of $`s` lie on a common cycle exactly
+  when they lie in a common part.
+* {forward}`Finpartition.formPerm_injective`: the partition is determined by its permutation.
+* {forward}`Finpartition.ofSetoid_sameCycle_formPerm`: the partition of a finite type into the
+  cycles of {forward_lean}`(P : Finpartition (s : Finset ℕ)).formPerm` is $`P`.
+* {forward}`Finpartition.fullCycleType_formPerm`, {forward}`Finpartition.cycleType_formPerm`,
+  {forward}`Finpartition.orbitCount_formPerm`: the cycle lengths of
+  {forward_lean}`(P : Finpartition (s : Finset ℕ)).formPerm` are the part sizes of $`P`, and its
+  number of cycles, fixed points included, is the number of parts.
 
 ## References
 
-* P. Biane, *Some properties of crossings and partitions*, Discrete Math. 175 (1997), 41–53.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 23.
+* P. Biane, _Some properties of crossings and partitions_, Discrete Math. 175 (1997), 41–53.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 23.
 -/
 
 public section
@@ -75,8 +84,8 @@ namespace Finpartition
 
 variable {α : Type*} [LinearOrder α] {s : Finset α} (P : Finpartition s)
 
-/-- The cycle of the part through `x`, read in increasing order, moves `x` within that part;
-it fixes `x` when `x ∉ s`, the part being empty. -/
+/-- The cycle of the part through {lean}`x`, read in increasing order, moves {lean}`x` within that
+part; it fixes {lean}`x` when $`x \notin s`, the part being empty. -/
 private theorem part_sort_formPerm_apply (x : α) :
     P.part ((P.part x).sort.formPerm x) = P.part x := by
   by_cases hx : x ∈ s
@@ -86,7 +95,7 @@ private theorem part_sort_formPerm_apply (x : α) :
     exact P.part_eq_of_mem (P.part_mem.2 hx) hmem
   · simp [P.part_eq_empty.2 hx]
 
-/-- The inverse form of `part_sort_formPerm_apply`. -/
+/-- The inverse form of {name}`part_sort_formPerm_apply`. -/
 private theorem part_sort_formPerm_inv_apply (x : α) :
     P.part ((P.part x).sort.formPerm⁻¹ x) = P.part x := by
   by_cases hx : x ∈ s
@@ -96,9 +105,10 @@ private theorem part_sort_formPerm_inv_apply (x : α) :
     exact P.part_eq_of_mem (P.part_mem.2 hx) hmem
   · simp [P.part_eq_empty.2 hx]
 
-/-- The **permutation of a finite partition** `P` of a finite set `s` in a linear order: it
-cycles each part `{b₁ < b₂ < ⋯ < bₖ}` of `P` as `b₁ ↦ b₂ ↦ ⋯ ↦ bₖ ↦ b₁`, and fixes every point
-outside `s`. Its cycles are the parts of `P` (`Finpartition.sameCycle_formPerm_iff`). -/
+/-- The *permutation of a finite partition* {lean}`P` of a finite set {lean}`s` in a linear order:
+it cycles each part $`\{b_1 < b_2 < \cdots < b_k\}` of {lean}`P` as
+$`b_1 \mapsto b_2 \mapsto \cdots \mapsto b_k \mapsto b_1`, and fixes every point outside {lean}`s`.
+Its cycles are the parts of {lean}`P` ({forward}`Finpartition.sameCycle_formPerm_iff`). -/
 def formPerm : Perm α where
   toFun x := (P.part x).sort.formPerm x
   invFun x := (P.part x).sort.formPerm⁻¹ x
@@ -111,23 +121,25 @@ def formPerm : Perm α where
     rw [P.part_sort_formPerm_inv_apply]
     simp
 
-/-- The permutation of `P` moves `x` along the cycle of its part, read in increasing order. -/
+/-- The permutation of {lean}`P` moves {lean}`x` along the cycle of its part, read in increasing
+order. -/
 theorem formPerm_apply (x : α) : P.formPerm x = (P.part x).sort.formPerm x := (rfl)
 
-/-- The inverse of the permutation of `P` moves `x` backwards along the cycle of its part. -/
+/-- The inverse of the permutation of {lean}`P` moves {lean}`x` backwards along the cycle of its
+part. -/
 theorem formPerm_inv_apply (x : α) : P.formPerm⁻¹ x = (P.part x).sort.formPerm⁻¹ x := (rfl)
 
-/-- The permutation of `P` maps each point to a point of the same part. -/
+/-- The permutation of {lean}`P` maps each point to a point of the same part. -/
 @[simp]
 theorem part_formPerm_apply (x : α) : P.part (P.formPerm x) = P.part x :=
   P.part_sort_formPerm_apply x
 
-/-- The inverse permutation of `P` maps each point to a point of the same part. -/
+/-- The inverse permutation of {lean}`P` maps each point to a point of the same part. -/
 @[simp]
 theorem part_formPerm_symm_apply (x : α) : P.part (P.formPerm.symm x) = P.part x :=
   P.part_sort_formPerm_inv_apply x
 
-/-- Every power of the permutation of `P` maps each point to a point of the same part. -/
+/-- Every power of the permutation of {lean}`P` maps each point to a point of the same part. -/
 @[simp]
 theorem part_formPerm_zpow_apply (k : ℤ) (x : α) : P.part ((P.formPerm ^ k) x) = P.part x := by
   induction k using Int.induction_on generalizing x with
@@ -135,48 +147,49 @@ theorem part_formPerm_zpow_apply (k : ℤ) (x : α) : P.part ((P.formPerm ^ k) x
   | succ k ih => rw [zpow_add_one, Perm.mul_apply, ih, part_formPerm_apply]
   | pred k ih => rw [zpow_sub_one, Perm.mul_apply, ih, Perm.coe_inv, part_formPerm_symm_apply]
 
-/-- Every natural power of the permutation of `P` maps each point to a point of the same part. -/
+/-- Every natural power of the permutation of {lean}`P` maps each point to a point of the same part.
+-/
 @[simp]
 theorem part_formPerm_pow_apply (k : ℕ) (x : α) : P.part ((P.formPerm ^ k) x) = P.part x := by
   simpa using P.part_formPerm_zpow_apply k x
 
-/-- The permutation of `P` maps `s` to itself. -/
+/-- The permutation of {lean}`P` maps {lean}`s` to itself. -/
 @[simp]
 theorem formPerm_apply_mem_iff {x : α} : P.formPerm x ∈ s ↔ x ∈ s := by
   rw [← part_nonempty, part_formPerm_apply, part_nonempty]
 
-/-- The inverse permutation of `P` maps `s` to itself. -/
+/-- The inverse permutation of {lean}`P` maps {lean}`s` to itself. -/
 @[simp]
 theorem formPerm_symm_apply_mem_iff {x : α} : P.formPerm.symm x ∈ s ↔ x ∈ s := by
   rw [← part_nonempty, part_formPerm_symm_apply, part_nonempty]
 
-/-- Every power of the permutation of `P` maps `s` to itself. -/
+/-- Every power of the permutation of {lean}`P` maps {lean}`s` to itself. -/
 @[simp]
 theorem formPerm_zpow_apply_mem_iff (k : ℤ) {x : α} : (P.formPerm ^ k) x ∈ s ↔ x ∈ s := by
   rw [← part_nonempty, part_formPerm_zpow_apply, part_nonempty]
 
-/-- The permutation of `P` maps a point of `s` to a point of its part. -/
+/-- The permutation of {lean}`P` maps a point of {lean}`s` to a point of its part. -/
 theorem formPerm_apply_mem_part {x : α} (hx : x ∈ s) : P.formPerm x ∈ P.part x := by
   rw [← part_formPerm_apply, mem_part_self, formPerm_apply_mem_iff]
   exact hx
 
-/-- The inverse permutation of `P` maps a point of `s` to a point of its part. -/
+/-- The inverse permutation of {lean}`P` maps a point of {lean}`s` to a point of its part. -/
 theorem formPerm_symm_apply_mem_part {x : α} (hx : x ∈ s) : P.formPerm.symm x ∈ P.part x := by
   rw [← part_formPerm_symm_apply, mem_part_self, formPerm_symm_apply_mem_iff]
   exact hx
 
-/-- Every power of the permutation of `P` maps a point of `s` to a point of its part. -/
+/-- Every power of the permutation of {lean}`P` maps a point of {lean}`s` to a point of its part. -/
 theorem formPerm_zpow_apply_mem_part (k : ℤ) {x : α} (hx : x ∈ s) :
     (P.formPerm ^ k) x ∈ P.part x := by
   rw [← part_formPerm_zpow_apply P k, mem_part_self, formPerm_zpow_apply_mem_iff]
   exact hx
 
-/-- The permutation of `P` fixes every point outside `s`. -/
+/-- The permutation of {lean}`P` fixes every point outside {lean}`s`. -/
 theorem formPerm_apply_of_notMem {x : α} (hx : x ∉ s) : P.formPerm x = x := by
   simp [formPerm_apply, P.part_eq_empty.2 hx]
 
-/-- A natural power of the permutation of `P` acts on a point as the same power of the cycle of
-its part. -/
+/-- A natural power of the permutation of {lean}`P` acts on a point as the same power of the cycle
+of its part. -/
 theorem formPerm_pow_apply (k : ℕ) (x : α) :
     (P.formPerm ^ k) x = ((P.part x).sort.formPerm ^ k) x := by
   induction k with
@@ -185,16 +198,16 @@ theorem formPerm_pow_apply (k : ℕ) (x : α) :
     rw [pow_succ', Perm.mul_apply, formPerm_apply, part_formPerm_pow_apply, ih, ← Perm.mul_apply,
       ← pow_succ']
 
-/-- A point is fixed by the permutation of `P` exactly when its part has at most one point:
-it is either a singleton part or a point outside `s`. -/
+/-- A point is fixed by the permutation of {lean}`P` exactly when its part has at most one point:
+it is either a singleton part or a point outside {lean}`s`. -/
 theorem formPerm_apply_eq_self_iff {x : α} : P.formPerm x = x ↔ #(P.part x) ≤ 1 := by
   by_cases hx : x ∈ s
   · rw [formPerm_apply, List.formPerm_apply_mem_eq_self_iff _ (sort_nodup _ _) _
       ((mem_sort _).2 (P.mem_part hx)), length_sort]
   · simp [P.formPerm_apply_of_notMem hx, P.part_eq_empty.2 hx]
 
-/-- Two points of `s` lie on a common cycle of the permutation of `P` exactly when they lie in a
-common part of `P`. -/
+/-- Two points of {lean}`s` lie on a common cycle of the permutation of {lean}`P` exactly when they
+lie in a common part of {lean}`P`. -/
 theorem sameCycle_formPerm_iff {x y : α} (hx : x ∈ s) :
     P.formPerm.SameCycle x y ↔ y ∈ P.part x := by
   constructor
@@ -213,8 +226,8 @@ theorem sameCycle_formPerm_iff {x y : α} (hx : x ∈ s) :
       rw [show i + (j + (L - i)) = j + L by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hjL]
     simp only [key _ hi hj]
 
-/-- The permutation of `P` moves a point `x` of `s` to the next point of its part, or, when `x` is
-the last point of its part, to the first point of its part. -/
+/-- The permutation of {lean}`P` moves a point {lean}`x` of {lean}`s` to the next point of its part,
+or, when {lean}`x` is the last point of its part, to the first point of its part. -/
 private theorem formPerm_apply_spec {x : α} (hx : x ∈ s) :
     (x < P.formPerm x → ∀ w ∈ P.part x, x < w → P.formPerm x ≤ w) ∧
       (P.formPerm x ≤ x → ∀ w ∈ P.part x, P.formPerm x ≤ w ∧ w ≤ x) := by
@@ -238,10 +251,11 @@ private theorem formPerm_apply_spec {x : α} (hx : x ∈ s) :
     rw [hl.getElem_le_getElem_iff, hl.getElem_le_getElem_iff]
     omega
 
-/-- The value of the permutation of `P` at a point `x` of `s` is characterized as the point `z`
-of the part of `x` that follows `x` in increasing cyclic order: either `x < z` and no point of the
-part lies strictly between them, or `z ≤ x` and the part lies between `z` and `x`, so that `x`
-is the last and `z` the first point of the part. -/
+/-- The value of the permutation of {lean}`P` at a point {lean}`x` of {lean}`s` is characterized as
+the point {lean}`z` of the part of {lean}`x` that follows {lean}`x` in increasing cyclic order:
+either $`x < z` and no point of the part lies strictly between them, or $`z \le x` and the part lies
+between {lean}`z` and {lean}`x`, so that {lean}`x` is the last and {lean}`z` the first point of the
+part. -/
 theorem formPerm_apply_eq_iff {x z : α} (hx : x ∈ s) :
     P.formPerm x = z ↔ z ∈ P.part x ∧ (x < z → ∀ w ∈ P.part x, x < w → z ≤ w) ∧
       (z ≤ x → ∀ w ∈ P.part x, z ≤ w ∧ w ≤ x) := by
@@ -255,10 +269,11 @@ theorem formPerm_apply_eq_iff {x z : α} (hx : x ∈ s) :
   · exact absurd (hle hzx _ hy).2 (not_le.2 hxy)
   · exact le_antisymm (hyle hyx z hz).1 (hle hzx _ hy).1
 
-/-- The value of the inverse permutation of `P` at a point `x` of `s` is characterized as the
-point `z` of the part of `x` that precedes `x` in increasing cyclic order: either `z < x` and no
-point of the part lies strictly between them, or `x ≤ z` and the part lies between `x` and `z`,
-so that `x` is the first and `z` the last point of the part. -/
+/-- The value of the inverse permutation of {lean}`P` at a point {lean}`x` of {lean}`s` is
+characterized as the point {lean}`z` of the part of {lean}`x` that precedes {lean}`x` in increasing
+cyclic order: either $`z < x` and no point of the part lies strictly between them, or $`x \le z` and
+the part lies between {lean}`x` and {lean}`z`, so that {lean}`x` is the first and {lean}`z` the last
+point of the part. -/
 theorem formPerm_symm_apply_eq_iff {x z : α} (hx : x ∈ s) :
     P.formPerm.symm x = z ↔ z ∈ P.part x ∧ (z < x → ∀ w ∈ P.part x, w < x → w ≤ z) ∧
       (x ≤ z → ∀ w ∈ P.part x, x ≤ w ∧ w ≤ z) := by
@@ -273,7 +288,7 @@ theorem formPerm_symm_apply_eq_iff {x z : α} (hx : x ∈ s) :
   exact ⟨fun h hwx => not_lt.1 fun hzw => (h hzw).not_gt hwx,
     fun h hzw => not_lt.1 fun hwx => (h hwx).not_gt hzw⟩
 
-/-- The partition of `s` into singletons has the identity permutation. -/
+/-- The partition of {lean}`s` into singletons has the identity permutation. -/
 @[simp]
 theorem formPerm_bot : (⊥ : Finpartition s).formPerm = 1 := by
   ext x
@@ -281,8 +296,8 @@ theorem formPerm_bot : (⊥ : Finpartition s).formPerm = 1 := by
   · simp [formPerm_apply, part_bot hx]
   · exact formPerm_apply_of_notMem _ hx
 
-/-- The partition of `s` into one part has as permutation the cycle through the points of `s` in
-increasing order. -/
+/-- The partition of {lean}`s` into one part has as permutation the cycle through the points of
+{lean}`s` in increasing order. -/
 @[simp]
 theorem formPerm_top : (⊤ : Finpartition s).formPerm = s.sort.formPerm := by
   ext x
@@ -290,14 +305,14 @@ theorem formPerm_top : (⊤ : Finpartition s).formPerm = s.sort.formPerm := by
   · rw [formPerm_apply, part_top hx]
   · rw [formPerm_apply_of_notMem _ hx, List.formPerm_apply_of_notMem (by simpa using hx)]
 
-/-- On `Fin n`, the partition into one part has as permutation the rotation `i ↦ i + 1` modulo
-`n`. -/
+/-- On {lean}`Fin n`, the partition into one part has as permutation the rotation $`i \mapsto i + 1`
+modulo {lean}`n`. -/
 theorem formPerm_top_eq_finRotate {n : ℕ} :
     (⊤ : Finpartition (univ : Finset (Fin n))).formPerm = finRotate n := by
   rw [formPerm_top, Fin.formPerm_sort_univ]
 
-/-- Adjoining to `t` a point `m` above all of its points inserts `m` into the increasing cycle
-through `t` right after the largest point `m'` of `t`. -/
+/-- Adjoining to {lean}`t` a point {lean}`m` above all of its points inserts {lean}`m` into the
+increasing cycle through {lean}`t` right after the largest point {lean}`m'` of {lean}`t`. -/
 theorem formPerm_top_insert {t : Finset α} {m m' : α} (hm : ∀ x ∈ t, x < m) (hm' : m' ∈ t)
     (hm't : ∀ x ∈ t, x ≤ m') :
     (⊤ : Finpartition (insert m t)).formPerm = (⊤ : Finpartition t).formPerm * swap m' m := by
@@ -340,9 +355,9 @@ theorem formPerm_top_insert {t : Finset α} {m m' : α} (hm : ∀ x ∈ t, x < m
     rcases mem_insert.1 hw with rfl | hw
     exacts [(hm _ hy).le, hylt hxy w hw hxw]
 
-/-- Adjoining to a nonempty `t` a point `m` above all of its points merges the fixed point `m`
-into the increasing cycle through `t`, so the number of cycles, fixed points included, drops by
-one. -/
+/-- Adjoining to a nonempty {lean}`t` a point {lean}`m` above all of its points merges the fixed
+point {lean}`m` into the increasing cycle through {lean}`t`, so the number of cycles, fixed points
+included, drops by one. -/
 theorem orbitCount_formPerm_top_insert_add_one [Finite α] {t : Finset α} {m m' : α}
     (hm : ∀ x ∈ t, x < m) (hm' : m' ∈ t) (hm't : ∀ x ∈ t, x ≤ m') :
     TauCeti.orbitCount (⊤ : Finpartition (insert m t)).formPerm + 1 =
@@ -368,16 +383,16 @@ section Fintype
 
 variable [Fintype α] (P : Finpartition (univ : Finset α))
 
-/-- The partition of a finite type into the cycles of the permutation of `P`, fixed points
-included, is `P` itself. -/
+/-- The partition of a finite type into the cycles of the permutation of {lean}`P`, fixed points
+included, is {lean}`P` itself. -/
 theorem ofSetoid_sameCycle_formPerm [DecidableRel (SameCycle.setoid P.formPerm)] :
     ofSetoid (SameCycle.setoid P.formPerm) = P :=
   ext_of_part fun x hx => Finset.ext fun y => by
     rw [mem_part_ofSetoid_iff_rel]
     exact P.sameCycle_formPerm_iff hx
 
-/-- The cycle lengths of the permutation of `P`, one for each fixed point included, are the
-sizes of the parts of `P`. -/
+/-- The cycle lengths of the permutation of {lean}`P`, one for each fixed point included, are the
+sizes of the parts of {lean}`P`. -/
 theorem fullCycleType_formPerm : P.formPerm.fullCycleType = P.parts.val.map card := by
   rw [fullCycleType_eq_map_card_filter P.formPerm P.part fun x y => by
     rw [P.sameCycle_formPerm_iff (mem_univ x), P.mem_part_iff_part_eq_part (mem_univ y)
@@ -393,14 +408,14 @@ theorem fullCycleType_formPerm : P.formPerm.fullCycleType = P.parts.val.map card
     simp only [mem_filter, mem_univ, true_and]
     exact P.part_eq_iff_mem hB
 
-/-- The lengths of the nontrivial cycles of the permutation of `P` are the sizes of the parts of
-`P` with at least two points. -/
+/-- The lengths of the nontrivial cycles of the permutation of {lean}`P` are the sizes of the parts
+of {lean}`P` with at least two points. -/
 theorem cycleType_formPerm :
     P.formPerm.cycleType = (P.parts.val.map card).filter fun k => 2 ≤ k := by
   rw [← filter_fullCycleType_eq_cycleType, fullCycleType_formPerm]
 
-/-- The number of cycles of the permutation of `P`, fixed points included, is the number of parts
-of `P`. -/
+/-- The number of cycles of the permutation of {lean}`P`, fixed points included, is the number of
+parts of {lean}`P`. -/
 @[simp]
 theorem orbitCount_formPerm : TauCeti.orbitCount P.formPerm = #P.parts := by
   classical

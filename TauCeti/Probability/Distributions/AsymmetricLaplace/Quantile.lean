@@ -8,23 +8,26 @@ module
 public import TauCeti.Probability.Distributions.AsymmetricLaplace.Basic
 public import TauCeti.Probability.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of asymmetric Laplace laws
 
-For positive left and right rates `l` and `r`, put `w = r / (l + r)`, the probability mass
-at or below the location `m`. The quantile is `m + log (u / w) / l` for `u ≤ w` and
-`m - log ((1 - u) / (1 - w)) / r` otherwise. Both branches meet at the location.
+For positive left and right rates $`l` and $`r`, put $`w = r / (l + r)`, the probability mass
+at or below the location $`m`. The quantile is $`m + \log (u / w) / l` for $`u \le w` and
+$`m - \log ((1 - u) / (1 - w)) / r` otherwise. Both branches meet at the location.
 
 Interior quantiles are continuous and strictly increasing, with one-sided limits minus
 infinity and plus infinity. All finite formulas assume levels strictly between zero and one.
 
-The inversion uses `cdf_asymmetricLaplaceMeasure_eq` and the shared cdf/quantile inverse API.
-The regularity and endpoint arguments follow
-`TauCeti.Probability.Distributions.GeneralizedNormal.Quantile`.
+The inversion uses
+{name (full := TauCeti.Probability.cdf_asymmetricLaplaceMeasure_eq)}`cdf_asymmetricLaplaceMeasure_eq`
+and the shared cdf/quantile inverse API. The regularity and endpoint arguments follow
+{module -checked}`TauCeti.Probability.Distributions.GeneralizedNormal.Quantile`.
 
 ## References
 
-* S. Kotz, T. J. Kozubowski, K. Podgórski, *The Laplace Distribution and Generalizations*,
+* S. Kotz, T. J. Kozubowski, K. Podgórski, _The Laplace Distribution and Generalizations_,
   Birkhäuser (2001), ch. 3.
 -/
 

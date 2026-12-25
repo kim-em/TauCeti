@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.CompoundPoisson.Basic
 public import TauCeti.MeasureTheory.Group.Convolution.MeasureSupport
 public import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso true
+
 /-!
 # Support of compound Poisson laws
 
@@ -24,7 +26,7 @@ It requires neither moments nor an absolutely continuous jump law.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University
   Press, 1999, §24 (supports of infinitely divisible distributions).
 -/
 

@@ -11,22 +11,24 @@ import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import Mathlib.Probability.Moments.Variance
 import TauCeti.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Cubic sums of Brownian increments
 
-For a deterministic nondecreasing grid, the sum of the cubes of the Brownian increments
-has mean zero and second moment `15 ∑ i, (Δtᵢ)³`. Consequently its second moment is at most
-`15 (t_last - t_first) δ²` when every grid interval has length at most `δ`.
-This gives mean-square convergence to zero along vanishing-mesh grids on a bounded horizon.
-The cubic sum is the remainder in the telescoping expansion used to integrate the square
-of Brownian motion.
+For a deterministic nondecreasing grid, the sum of the cubes of the Brownian increments has mean
+zero and second moment $`15 \sum_i (\Delta t_i)^3`. Consequently its second moment is at most
+$`15 (t_{\mathrm{last}} - t_{\mathrm{first}}) \delta^2` when every grid interval has length at most
+$`\delta`. This gives mean-square convergence to zero along vanishing-mesh grids on a bounded
+horizon. The cubic sum is the remainder in the telescoping expansion used to integrate the square of
+Brownian motion.
 
 Only the finite-dimensional Brownian laws are needed: no path regularity or filtration
 hypothesis is imposed. Empty grids and repeated times are allowed.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -50,7 +52,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   norm_num at h
   simpa using ((hB.hasLaw_sub t s).integral_comp (f := fun x : ℝ => x ^ 3) (by fun_prop)).trans h
 
-/-- The sixth moment of a Brownian increment of length `t - s` is `15 (t - s)³`. -/
+/-- The sixth moment of a Brownian increment of length $`t - s` is $`15 (t - s)^3`. -/
 theorem integral_pow_six_sub (hB : IsPreBrownianReal B P) {s t : ℝ≥0} (hst : s ≤ t) :
     ∫ ω, (B t ω - B s ω) ^ 6 ∂P = 15 * ((t : ℝ) - s) ^ 3 := by
   have h := TauCeti.Probability.integral_sub_pow_two_mul_gaussianReal 0 (t - s) 3
@@ -74,7 +76,7 @@ theorem memLp_cube_sub (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
   exact sum_eq_zero fun i _ => hB.integral_cube_sub _ _
 
 /-- The second moment of the cubic-increment sum on a deterministic nondecreasing grid is
-`15 ∑ i, (Δtᵢ)³`, where `Δtᵢ` is the length of the `i`th grid interval. -/
+$`15 \sum_i (\Delta t_i)^3`, where $`\Delta t_i` is the length of the $`i`th grid interval. -/
 theorem integral_sq_sum_cube_sub (hB : IsPreBrownianReal B P) (hτ : Monotone τ) :
     ∫ ω, (∑ i : Fin n, (B (τ i.succ) ω - B (τ i.castSucc) ω) ^ 3) ^ 2 ∂P =
       15 * ∑ i : Fin n, ((τ i.succ : ℝ) - τ i.castSucc) ^ 3 := by
@@ -154,8 +156,8 @@ theorem tendsto_integral_sq_sum_cube_sub (hB : IsPreBrownianReal B P)
   gcongr
   exact (sub_le_self _ (grid k 0).coe_nonneg).trans (by exact_mod_cast hT k)
 
-/-- On the equal `n`-interval grid of `[0,T]`, the cubic sum has second moment
-`15 T³/n²`. For `n = 0` the sum is empty and both sides are zero. -/
+/-- On the equal {lean}`n`-interval grid of $`[0,T]`, the cubic sum has second moment
+$`15 T^3/n^2`. For $`n = 0` the sum is empty and both sides are zero. -/
 theorem integral_sq_sum_cube_sub_uniform (hB : IsPreBrownianReal B P) (T : ℝ≥0) (n : ℕ) :
     ∫ ω, (∑ i : Fin n,
       (B ((i.succ : ℕ) * T / n) ω - B ((i.castSucc : ℕ) * T / n) ω) ^ 3) ^ 2 ∂P =

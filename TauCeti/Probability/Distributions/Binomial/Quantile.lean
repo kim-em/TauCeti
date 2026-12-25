@@ -9,21 +9,23 @@ public import TauCeti.Probability.Distributions.Binomial.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of binomial laws
 
-An interior lower quantile of the real cast of `Bin(n, p)` is the least natural number at which
-the binomial cumulative mass reaches the requested level.  This file states that crossing directly
-through the regularized incomplete beta formula, and records the zero-trial and deterministic
-success-probability boundaries.
+An interior lower quantile of the real cast of $`\operatorname{Bin}(n, p)` is the least natural
+number at which the binomial cumulative mass reaches the requested level. This file states that
+crossing directly through the regularized incomplete beta formula, and records the zero-trial and
+deterministic success-probability boundaries.
 
 The endpoint limits distinguish those deterministic boundaries: near level zero the quantile tends
-to `n` when `p = 1` and to zero otherwise; near level one it tends to zero when `p = 0` and to `n`
-otherwise.
+to $`n` when $`p = 1` and to zero otherwise; near level one it tends to zero when $`p = 0` and to
+$`n` otherwise.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 3.
 -/
 
@@ -52,7 +54,7 @@ theorem quantile_map_cast_binomial_eq_iff (hu : u ∈ Ioo 0 1) (k : ℕ) :
   · simpa only [binomial_real_Iic] using h
   · simpa only [binomial_real_Iic] using h
 
-/-- The binomial quantile is zero exactly through the mass `(1 - p) ^ n` at zero. -/
+/-- The binomial quantile is zero exactly through the mass $`(1 - p)^n` at zero. -/
 theorem quantile_map_cast_binomial_eq_zero_iff (hu : u ∈ Ioo 0 1) :
     Bin(ℝ, n, p).quantile u = 0 ↔ u ≤ (1 - (p : ℝ)) ^ n := by
   have hleast : IsLeast {j : ℕ | u ≤ Bin(n, p).real (Iic j)} 0 ↔
@@ -67,7 +69,7 @@ theorem quantile_map_cast_binomial_eq_zero_iff (hu : u ∈ Ioo 0 1) :
   simpa only [Nat.cast_zero] using
     (Measure.quantile_map_natCast_eq_iff Bin(n, p) hu 0).trans hleast
 
-/-- Above `1 - p ^ n`, the binomial quantile is the upper support endpoint `n`. -/
+/-- Above $`1 - p^n`, the binomial quantile is the upper support endpoint {lean}`n`. -/
 theorem quantile_map_cast_binomial_eq_self (hu : u ∈ Ioo 0 1)
     (hlevel : 1 - (p : ℝ) ^ n < u) :
     Bin(ℝ, n, p).quantile u = n := by
@@ -113,7 +115,7 @@ theorem quantile_map_cast_binomial_prob_one (n : ℕ) (hu : u ∈ Ioo 0 1) :
   simpa using hu.1
 
 /-- As the level tends to zero from above, binomial quantiles tend to the lower endpoint of their
-support, including the deterministic `p = 1` boundary. -/
+support, including the deterministic $`p = 1` boundary. -/
 theorem tendsto_quantile_map_cast_binomial_nhdsGT_zero (n : ℕ) (p : unitInterval) :
     Tendsto (fun u ↦ (Bin(ℝ, n, p).quantile u : EReal))
       (𝓝[>] 0) (𝓝 (if p = 1 then (n : EReal) else 0)) := by
@@ -135,7 +137,7 @@ theorem tendsto_quantile_map_cast_binomial_nhdsGT_zero (n : ℕ) (p : unitInterv
     rfl
 
 /-- As the level tends to one from below, binomial quantiles tend to the upper endpoint of their
-support, including the deterministic `p = 0` boundary. -/
+support, including the deterministic $`p = 0` boundary. -/
 theorem tendsto_quantile_map_cast_binomial_nhdsLT_one (n : ℕ) (p : unitInterval) :
     Tendsto (fun u ↦ (Bin(ℝ, n, p).quantile u : EReal))
       (𝓝[<] 1) (𝓝 (if p = 0 then 0 else (n : EReal))) := by

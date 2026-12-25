@@ -8,31 +8,37 @@ module
 public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Order.Hom.Set
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating order isomorphisms built as structure instances, subsingleton sets, and fixed points
 
-`OrderIso.Iic` restricts an order isomorphism `e : α ≃o β` to the interval below a point,
-`Set.Iic x ≃o Set.Iic (e x)`. It is built as a structure instance, so an application of it does
-not rewrite on its own: a consumer that meets `(e.Iic x) y` in a goal has to unfold the
-construction to get anywhere.
+{name}`OrderIso.Iic` restricts an order isomorphism $`e : \alpha \simeq o \beta` to the interval
+below a point, an order isomorphism from {name}`Set.Iic` $`x` to {name}`Set.Iic` $`e(x)`. It is
+built as a structure instance, so an application of it does not rewrite on its own: a consumer that
+meets {name}`OrderIso.Iic` of $`e` and $`x` applied to $`y` in a goal has to unfold the construction
+to get anywhere.
 
-The first two lemmas here supply the missing evaluation rules for `OrderIso.Iic`, in both
-directions. All the evaluation lemmas of this file hold by `rfl`, and stating them beside the
+The first two lemmas here supply the missing evaluation rules for {name}`OrderIso.Iic`, in both
+directions. All the evaluation lemmas of this file hold by {name}`rfl`, and stating them beside the
 construction rather than at any use site means no consumer needs the body of a composite order
 isomorphism exposed in order to compute with it.
 
-The same holds for `OrderIso.Set.univ : univ ≃o α`, evaluated by `OrderIso.Set.univ_apply`, and for
-`StrictMonoOn.orderIso`, the order isomorphism `s ≃o f '' s` induced by a map `f` strictly
-monotone on `s`: `StrictMonoOn.orderIso_apply_coe` evaluates it to `f`. These two lemmas evaluate
-the forward direction only.
+The same holds for {name}`OrderIso.Set.univ`, the order isomorphism from {name}`Set.univ` to the
+whole type, evaluated by {forward}`OrderIso.Set.univ_apply`, and for
+{name}`StrictMonoOn.orderIso`, the order isomorphism $`s \simeq o f '' s` induced by a map $`f`
+strictly monotone on $`s`: {forward}`StrictMonoOn.orderIso_apply_coe` evaluates it to $`f`.
+These two lemmas evaluate the forward direction only.
 
 Two subsingleton sets, both empty or both nonempty, are order isomorphic
-(`Set.Subsingleton.nonempty_orderIso`).
+({forward}`Set.Subsingleton.nonempty_orderIso`).
 
-An order automorphism fixing every point outside a set `s` fixes the least and the greatest
-element of `s` (`OrderIso.apply_eq_self_of_isLeast`, `OrderIso.apply_eq_self_of_isGreatest`);
-for instance, an order automorphism that is the identity outside `[a, b]` fixes `a` and `b`.
+An order automorphism fixing every point outside a set $`s` fixes the least and the greatest element
+of $`s` ({forward}`OrderIso.apply_eq_self_of_isLeast`,
+{forward}`OrderIso.apply_eq_self_of_isGreatest`); for instance, an order automorphism that is the
+identity outside $`[a, b]` fixes $`a` and $`b`.
 -/
 
 public section
@@ -41,19 +47,20 @@ namespace OrderIso
 
 variable {α β : Type*} [Lattice α] [Lattice β]
 
-/-- **Applying a restricted order isomorphism is applying the original.** -/
+/-- *Applying a restricted order isomorphism is applying the original.* -/
 @[simp]
 theorem Iic_apply_coe (e : α ≃o β) (x : α) (y : Set.Iic x) : ((e.Iic x) y : β) = e y :=
   rfl
 
-/-- **Applying the inverse of a restricted order isomorphism is applying the original
-inverse.** -/
+/-- *Applying the inverse of a restricted order isomorphism is applying the original
+inverse.* -/
 @[simp]
 theorem Iic_symm_apply_coe (e : α ≃o β) (x : α) (y : Set.Iic (e x)) :
     ((e.Iic x).symm y : α) = e.symm y :=
   rfl
 
-/-- **Applying the order isomorphism `univ ≃o α` is taking the underlying element.** -/
+/-- *Applying the order isomorphism {lean}`(_root_.Set.univ : _root_.Set α) ≃o α` is taking the
+underlying element.* -/
 @[simp]
 theorem Set.univ_apply {α : Type*} [Preorder α] (x : (_root_.Set.univ : _root_.Set α)) :
     OrderIso.Set.univ x = x :=
@@ -61,7 +68,7 @@ theorem Set.univ_apply {α : Type*} [Preorder α] (x : (_root_.Set.univ : _root_
 
 end OrderIso
 
-/-- **Applying the order isomorphism induced by a strictly monotone map is applying the map.** -/
+/-- *Applying the order isomorphism induced by a strictly monotone map is applying the map.* -/
 @[simp]
 theorem StrictMonoOn.orderIso_apply_coe {α β : Type*} [LinearOrder α] [Preorder β] (f : α → β)
     (s : Set α) (hf : StrictMonoOn f s) (x : s) : (hf.orderIso f s x : β) = f x :=
@@ -83,13 +90,15 @@ namespace OrderIso
 
 variable {α : Type*} [PartialOrder α] {f : α ≃o α} {s : Set α} {a : α}
 
-/-- An order automorphism fixing every point outside `s` fixes the least element of `s`. -/
+/-- An order automorphism fixing every point outside {lean}`s` fixes the least element of {lean}`s`.
+-/
 theorem apply_eq_self_of_isLeast (h : ∀ x ∉ s, f x = x) (ha : IsLeast s a) : f a = a := by
   have h' : ∀ x ∉ s, f.symm x = x := fun x hx ↦ f.symm_apply_eq.2 (h x hx).symm
   refine le_antisymm ?_ (ha.2 (f.injective.mapsTo_of_eq_self h ha.1))
   simpa using f.monotone (ha.2 (f.symm.injective.mapsTo_of_eq_self h' ha.1))
 
-/-- An order automorphism fixing every point outside `s` fixes the greatest element of `s`. -/
+/-- An order automorphism fixing every point outside {lean}`s` fixes the greatest element of
+{lean}`s`. -/
 theorem apply_eq_self_of_isGreatest (h : ∀ x ∉ s, f x = x) (ha : IsGreatest s a) : f a = a := by
   have h' : ∀ x ∉ s, f.symm x = x := fun x hx ↦ f.symm_apply_eq.2 (h x hx).symm
   refine le_antisymm (ha.2 (f.injective.mapsTo_of_eq_self h ha.1)) ?_

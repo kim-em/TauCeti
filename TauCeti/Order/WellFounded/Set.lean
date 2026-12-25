@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.WellFoundedSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing partially well-ordered sets
@@ -15,20 +18,21 @@ partially well-ordered. This is how supports of series which are finite below ev
 as Novikov series, become supports of Hahn series.
 
 A set partially well-ordered by any relation lies above finitely many of its own elements. In a
-partial order, when every `Ici a` is itself partially well-ordered, this characterizes
-the partially well-ordered sets as those covered by finitely many `Ici a`. For exponents ordered
-by a finitely generated cone, this identifies supports of Hahn series with sets bounded by
-finitely many translated cones.
+partial order, when every $`\operatorname{Ici}(a)` is itself partially well-ordered, this
+characterizes the partially well-ordered sets as those covered by finitely many
+$`\operatorname{Ici}(a)`. For exponents ordered by a finitely generated cone, this identifies
+supports of Hahn series with sets bounded by finitely many translated cones.
 
 ## Main results
 
-* `Set.IsPWO.of_finite_inter_Iic`: a set of a linear order meeting each `Iic a`, for `a` in the
-  set, in a finite set is partially well-ordered.
-* `Set.PartiallyWellOrderedOn.exists_finset_subset_forall_exists`: a set partially well-ordered
-  by `r` has finitely many elements `a` such that each of its elements `b` satisfies `r a b` for
-  one of them.
-* `Set.isPWO_iff_exists_finset_subset_biUnion_Ici`: if every `Ici a` is partially well-ordered,
-  a set is partially well-ordered exactly when finitely many `Ici a` cover it.
+* {forward}`Set.IsPWO.of_finite_inter_Iic`: a set of a linear order meeting each
+  $`\operatorname{Iic}(a)`, for $`a` in the set, in a finite set is partially well-ordered.
+* {forward}`Set.PartiallyWellOrderedOn.exists_finset_subset_forall_exists`: a set partially
+  well-ordered by $`r` has finitely many elements $`a` such that each of its elements $`b` satisfies
+  $`r(a, b)` for one of them.
+* {forward}`Set.isPWO_iff_exists_finset_subset_biUnion_Ici`: if every $`\operatorname{Ici}(a)` is
+  partially well-ordered, a set is partially well-ordered exactly when finitely many
+  $`\operatorname{Ici}(a)` cover it.
 -/
 
 public section
@@ -55,9 +59,9 @@ theorem IsPWO.of_finite_inter_Iic (hs : ∀ a ∈ s, (s ∩ Iic a).Finite) : s.I
   obtain ⟨m, n, hmn, hfmn⟩ := (hs (f 0) (hf 0)).exists_lt_map_eq_of_forall_mem hmem
   exact ⟨m, n, hmn, hfmn.le⟩
 
-/-- A set partially well-ordered by a relation `r` lies above finitely many of its own elements:
-some finite `t ⊆ s` has, below each `b ∈ s`, an element `a` with `r a b`. Otherwise one could
-choose a sequence in `s` with no element related to a later one. -/
+/-- A set partially well-ordered by a relation {lean}`r` lies above finitely many of its own
+elements: some finite $`t \subseteq s` has, below each $`b \in s`, an element $`a` with $`r(a, b)`.
+Otherwise one could choose a sequence in {lean}`s` with no element related to a later one. -/
 theorem PartiallyWellOrderedOn.exists_finset_subset_forall_exists {α : Type*}
     {r : α → α → Prop} {s : Set α} (hs : s.PartiallyWellOrderedOn r) :
     ∃ t : Finset α, ↑t ⊆ s ∧ ∀ b ∈ s, ∃ a ∈ t, r a b := by
@@ -71,8 +75,8 @@ section PartialOrder
 
 variable {α : Type*} [PartialOrder α] {s : Set α}
 
-/-- If every `Ici a` is partially well-ordered, a set is partially well-ordered exactly when
-finitely many sets `Ici a` cover it. -/
+/-- If every $`\operatorname{Ici}(a)` is partially well-ordered, a set is partially well-ordered
+exactly when finitely many sets $`\operatorname{Ici}(a)` cover it. -/
 theorem isPWO_iff_exists_finset_subset_biUnion_Ici (h : ∀ a : α, (Ici a).IsPWO) :
     s.IsPWO ↔ ∃ t : Finset α, s ⊆ ⋃ a ∈ t, Ici a := by
   refine ⟨fun hs ↦ ?_, ?_⟩

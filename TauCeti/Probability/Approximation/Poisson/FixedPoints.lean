@@ -15,32 +15,36 @@ import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.Probability.Distributions.Poisson.SmallRate
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of a uniform permutation are close to Poisson
 
-Let `σ` be a uniformly random permutation of a finite type `α` with `n` elements. The number of
-fixed points of `σ` takes the value `j` with probability
-`n.choose j * numDerangements (n - j) / n!`. Its law is within `2 ^ (n + 1) / (n + 1)!` of the
-Poisson law with rate `1` in total variation (with Mathlib's normalization, in which the
-distance of two probability measures is at most `2`).
+Let $`\sigma` be a uniformly random permutation of a finite type $`\alpha` with $`n` elements. The
+number of fixed points of $`\sigma` takes the value $`j` with probability
+$`\binom{n}{j} \operatorname{numDerangements}(n - j) / n!`. Its law is within
+$`2^{n + 1} / (n + 1)!` of the Poisson law with rate $`1` in total variation (with Mathlib's
+normalization, in which the distance of two probability measures is at most $`2`).
 
-The mass at `j ≤ n` is `(numDerangements (n - j) / (n - j)!) / j!`, and the proportion of
-derangements differs from `exp (-1)` by at most `1 / (n - j + 1)!`. These differences add up to
-`(2 ^ (n + 1) - 1) / (n + 1)!`, and the Poisson mass above `n` is at most `1 / (n + 1)!`
-(`TauCeti.Probability.poissonMeasure_real_Ici_le`).
+The mass at $`j \le n` is $`(\operatorname{numDerangements}(n - j) / (n - j)!) / j!`, and the
+proportion of derangements differs from $`\exp (-1)` by at most $`1 / (n - j + 1)!`. These
+differences add up to $`(2^{n + 1} - 1) / (n + 1)!`, and the Poisson mass above $`n` is at most
+$`1 / (n + 1)!` ({name}`TauCeti.Probability.poissonMeasure_real_Ici_le`).
 
 ## Main statements
 
-* `measureReal_map_card_fixedPoints_singleton`: the law of the number of fixed points.
-* `tvDist_fixedPoints_le`: the law of the number of fixed points is within
-  `2 ^ (n + 1) / (n + 1)!` of `Po(1)`.
+* {forward (full := TauCeti.Probability.measureReal_map_card_fixedPoints_singleton)}`measureReal_map_card_fixedPoints_singleton`:
+  the law of the number of fixed points.
+* {forward (full := TauCeti.Probability.tvDist_fixedPoints_le)}`tvDist_fixedPoints_le`: the law of
+  the number of fixed points is within $`2^{n + 1} / (n + 1)!` of $`\operatorname{Po}(1)`.
 
 ## References
 
-* Nathan Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210-293;
-  arXiv:1109.1880, version 1. Example 4.21, p. 57, proves the bound `4 / n` in the half
-  normalization by exchangeable pairs; the bound here is smaller for every `n ≥ 1`.
+* Nathan Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210-293;
+  arXiv:1109.1880, version 1. Example 4.21, p. 57, proves the bound $`4 / n` in the half
+  normalization by exchangeable pairs; the bound here is smaller for every $`n \ge 1`.
 -/
 
 public section
@@ -54,8 +58,9 @@ namespace TauCeti.Probability
 variable {α : Type*} [Fintype α] [DecidableEq α] [MeasurableSpace (Perm α)]
   [MeasurableSingletonClass (Perm α)]
 
-/-- Under the uniform law on the permutations of `α`, the number of fixed points takes the value
-`j` with probability `(card α).choose j * numDerangements (card α - j) / (card α)!`. -/
+/-- Under the uniform law on the permutations of {lean}`α`, the number of fixed points takes the
+value {lean}`j` with probability
+{forward_lean}`(card α).choose j * numDerangements (card α - j) / (card α)!`. -/
 theorem measureReal_map_card_fixedPoints_singleton (j : ℕ) :
     ((uniformOn (Set.univ : Set (Perm α))).map fun σ => #{x | σ x = x}).real {j} =
       (Fintype.card α).choose j * numDerangements (Fintype.card α - j) / (Fintype.card α)! := by
@@ -67,13 +72,15 @@ theorem measureReal_map_card_fixedPoints_singleton (j : ℕ) :
     uniformOn_univ_real_finset, card_filter_card_fixedPoints_eq, Fintype.card_perm]
   norm_cast
 
-/-- For `j > card α`, the number of fixed points of a permutation of `α` is never `j`. -/
+/-- For $`j > \operatorname{card} \alpha`, the number of fixed points of a permutation of {lean}`α`
+is never {lean}`j`. -/
 theorem measureReal_map_card_fixedPoints_singleton_eq_zero {j : ℕ} (hj : Fintype.card α < j) :
     ((uniformOn (Set.univ : Set (Perm α))).map fun σ => #{x | σ x = x}).real {j} = 0 := by
   simp [measureReal_map_card_fixedPoints_singleton, Nat.choose_eq_zero_of_lt hj]
 
-/-- The mass at `j` of the law of the number of fixed points of a uniform permutation differs
-from the Poisson mass `exp (-1) / j!` by at most `1 / (j! (card α + 1 - j)!)`. -/
+/-- The mass at {lean}`j` of the law of the number of fixed points of a uniform permutation differs
+from the Poisson mass $`\exp (-1) / j!` by at most
+$`1 / (j! (\operatorname{card} \alpha + 1 - j)!)`. -/
 theorem abs_measureReal_map_card_fixedPoints_sub_poissonMeasure_le (j : ℕ) :
     |((uniformOn (Set.univ : Set (Perm α))).map fun σ => #{x | σ x = x}).real {j} -
         Po(1).real {j}| ≤ 1 / ((j ! : ℝ) * (Fintype.card α + 1 - j)!) := by
@@ -98,8 +105,8 @@ theorem abs_measureReal_map_card_fixedPoints_sub_poissonMeasure_le (j : ℕ) :
     rw [key, abs_div, abs_of_pos (by positivity : (0 : ℝ) < j !), mul_comm, ← div_div]
     exact div_le_div_of_nonneg_right hb (by positivity)
 
-/-- **The matching problem.** The number of fixed points of a uniform random permutation of a
-finite type with `n` elements has a law within `2 ^ (n + 1) / (n + 1)!` of `Po(1)`. -/
+/-- *The matching problem.* The number of fixed points of a uniform random permutation of a
+finite type with $`n` elements has a law within $`2^{n + 1} / (n + 1)!` of {lean}`Po(1)`. -/
 theorem tvDist_fixedPoints_le :
     tvDist ((uniformOn (Set.univ : Set (Perm α))).map fun σ => #{x | σ x = x})
         (poissonMeasure 1) ≤ 2 ^ (Fintype.card α + 1) / ((Fintype.card α + 1)! : ℝ) := by

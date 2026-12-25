@@ -9,24 +9,27 @@ public import TauCeti.Probability.BrownianMotion.Integral.L2
 public import TauCeti.Probability.BrownianMotion.Integral.Wiener
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 
+set_option doc.verso true
+
 /-!
 # Deterministic integrands in the predictable Brownian integral
 
-For a Brownian motion relative to an arbitrary filtration, the predictable L² integral
-of a deterministic integrand equals its Wiener integral. Deterministic time L² classes
-are viewed as predictable classes using Mathlib's native pullback
-`Lp.compMeasurePreserving` along the time projection, bundled as the linear isometry
-`Lp.compMeasurePreservingₗᵢ`. This comparison concerns the
-terminal L² integral at a finite horizon and needs no sample-path continuity.
-The process-level `IsItoIntegral` bridge is in
-`TauCeti.Probability.BrownianMotion.Integral.Ito.Deterministic`.
+For a Brownian motion relative to an arbitrary filtration, the predictable L² integral of a
+deterministic integrand equals its Wiener integral. Deterministic time L² classes are viewed as
+predictable classes using Mathlib's native pullback
+{name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving` along the time
+projection, bundled as the linear isometry
+{name (full := MeasureTheory.Lp.compMeasurePreservingₗᵢ)}`Lp.compMeasurePreservingₗᵢ`. This
+comparison concerns the terminal L² integral at a finite horizon and needs no sample-path
+continuity. The process-level Itô-integral predicate bridge is in
+{module -checked}`TauCeti.Probability.BrownianMotion.Integral.Ito.Deterministic`.
 
 The identification follows from the common elementary increment formula and continuity
 of the two linear maps, using the uniqueness theorem for the Wiener integral.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -82,8 +85,9 @@ theorem l2Integral_compMeasurePreserving_fst (hW : IsFilteredPreBrownianReal ℱ
     Lp.compMeasurePreservingₗᵢ_apply] using
     congrArg (fun J : Lp ℝ 2 (timeMeasure T) →L[ℝ] Lp ℝ 2 P ↦ J f) hmap
 
-/-- Any deterministic `L²` integrand lifted to the predictable time-product measure has the same
-`l2Integral` as its `wienerIntegral`. -/
+/-- Any deterministic $`L^2` integrand lifted to the predictable time-product measure has the same
+{name}`l2Integral` as its
+{name (full := ProbabilityTheory.IsPreBrownianReal.wienerIntegral)}`wienerIntegral`. -/
 theorem l2Integral_uncurry_eq_wienerIntegral (hW : IsFilteredPreBrownianReal ℱ W P)
     (T : ℝ≥0) {h : ℝ≥0 → ℝ} (hh : MemLp h 2 (timeMeasure T)) :
     letI := hW.toIsPreBrownianReal.hasLaw_eval 0 |>.isProbabilityMeasure

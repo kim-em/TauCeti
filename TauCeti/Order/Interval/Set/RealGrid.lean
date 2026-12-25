@@ -9,28 +9,30 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.Interval.Set.Group
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.ToIntervalMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform interval grids on the real line
 
-For a positive width `ε`, the half-open intervals
-`[k * ε, (k + 1) * ε)`, indexed by integers, partition the real line.
-A point belongs to the cell indexed by `⌊s / ε⌋`, and the distance
+For a positive width $`\varepsilon`, the half-open intervals
+$`[k \cdot \varepsilon, (k + 1) \cdot \varepsilon)`, indexed by integers, partition the real line.
+A point belongs to the cell indexed by $`\lfloor s / \varepsilon\rfloor`, and the distance
 from a point to the cell's left endpoint is bounded by the width.
 
-Pairwise disjointness follows from Mathlib's `Set.pairwise_disjoint_Ico_zsmul`.
-Coverage follows from Mathlib's `iUnion_Ico_zsmul`.
-The named grid-cell results provide a partition API for constructions that
-operate on this family. Finite grids are available too: a bounded interval `[a, b]` can be
-subdivided into `N` equal pieces of width below any positive bound
-(`Real.exists_nat_step_lt_of_lt`), giving a strictly increasing subdivision of mesh below that bound
-(`Real.exists_strictMono_subdivision_mesh_lt`). The theorem `Real.exists_interval_grid_point`
-locates a grid point just to the left of any point of a bounded interval. Borel measurability is
-developed in
-`TauCeti.MeasureTheory.Constructions.BorelSpace.Real`.
+Pairwise disjointness follows from Mathlib's {name}`Set.pairwise_disjoint_Ico_zsmul`. Coverage
+follows from Mathlib's {name}`iUnion_Ico_zsmul`. The named grid-cell results provide a partition API
+for constructions that operate on this family. Finite grids are available too: a bounded interval
+$`[a, b]` can be subdivided into $`N` equal pieces of width below any positive bound
+({forward}`Real.exists_nat_step_lt_of_lt`), giving a strictly increasing subdivision of mesh below
+that bound ({forward}`Real.exists_strictMono_subdivision_mesh_lt`). The theorem
+{forward}`Real.exists_interval_grid_point` locates a grid point just to the left of any point of a
+bounded interval. Borel measurability is developed in
+{module -checked}`TauCeti.MeasureTheory.Constructions.BorelSpace.Real`.
 
 Adapted from the Kitware DKPS formalization,
-`ForTauCeti/Analysis/InnerProductSpace/LinearPMap/SpectralGrid.lean`.
+ForTauCeti/Analysis/InnerProductSpace/LinearPMap/SpectralGrid.lean.
 -/
 
 public section
@@ -39,7 +41,7 @@ open Set
 
 namespace Real
 
-/-- The half-open interval between successive integer multiples of `ε`. -/
+/-- The half-open interval between successive integer multiples of {lean}`ε`. -/
 def gridCell (ε : ℝ) (k : ℤ) : Set ℝ :=
   Ico (k • ε) ((k + 1) • ε)
 
@@ -63,7 +65,8 @@ theorem pairwise_disjoint_gridCell (ε : ℝ) :
     (Ico (l • ε) ((l + 1) • ε))
   exact (Set.pairwise_disjoint_Ico_zsmul ε) hkl
 
-/-- For positive width, the index of the grid cell containing `s` is `⌊s / ε⌋`. -/
+/-- For positive width, the index of the grid cell containing {lean}`s` is
+$`\lfloor s / \varepsilon\rfloor`. -/
 theorem mem_gridCell_iff_floor {ε : ℝ} (hε : 0 < ε) (k : ℤ) (s : ℝ) :
     s ∈ gridCell ε k ↔ ⌊s / ε⌋ = k := by
   rw [mem_gridCell, Int.floor_eq_iff]
@@ -114,8 +117,8 @@ theorem abs_le_of_mem_gridCell {ε : ℝ} {k : ℤ} {s : ℝ}
     _ = (|(k : ℝ)| + 1) * ε := by
       rw [add_mul, one_mul, add_comm]
 
-/-- A positive step `delta` and an interval `[a, b]` admit a subdivision of `[a, b]` into `N > 0`
-equal pieces of width `w < delta`. -/
+/-- A positive step {lean}`delta` and an interval $`[a, b]` admit a subdivision of $`[a, b]` into
+$`N > 0` equal pieces of width $`w` with $`w <` {lean}`delta`. -/
 theorem exists_nat_step_lt_of_lt {a b delta : ℝ} (hab : a < b) (hdelta : 0 < delta) :
     ∃ (N : ℕ) (w : ℝ), 0 < N ∧ 0 < w ∧ w < delta ∧ b = a + N * w := by
   obtain ⟨N, hN⟩ := exists_nat_gt ((b - a) / delta)
@@ -130,8 +133,9 @@ theorem exists_nat_step_lt_of_lt {a b delta : ℝ} (hab : a < b) (hdelta : 0 < d
   rw [div_lt_iff₀ hdelta] at hN
   linarith
 
-/-- An interval `[a, b]` with `a < b` admits a strictly increasing subdivision
-`a = τ 0 < τ 1 < ⋯ < τ (k + 1) = b` all of whose steps are shorter than a given `delta > 0`. -/
+/-- An interval $`[a, b]` with $`a < b` admits a strictly increasing subdivision
+$`a = \tau 0 < \tau 1 < \cdots < \tau (k + 1) = b` all of whose steps are shorter than a given
+{lean}`delta > 0`. -/
 theorem exists_strictMono_subdivision_mesh_lt {a b delta : ℝ} (hab : a < b)
     (hdelta : 0 < delta) :
     ∃ (k : ℕ) (τ : Fin (k + 2) → ℝ), StrictMono τ ∧ τ 0 = a ∧ τ (Fin.last (k + 1)) = b ∧
@@ -145,8 +149,8 @@ theorem exists_strictMono_subdivision_mesh_lt {a b delta : ℝ} (hab : a < b)
     gcongr
   · simpa [add_mul] using hwδ
 
-/-- A point `t` of `[a, b]` lies less than one mesh width to the right of a point of the uniform
-grid with `n + 1` cells. -/
+/-- A point {lean}`t` of $`[a, b]` lies less than one mesh width to the right of a point of the
+uniform grid with $`n + 1` cells. -/
 theorem exists_interval_grid_point {a b t : ℝ} (hab : a < b) (ht : t ∈ Icc a b) (n : ℕ) :
     ∃ k ∈ Finset.range (n + 2), a + k * ((b - a) / (n + 1)) ∈ Icc a t ∧
       t - (a + k * ((b - a) / (n + 1))) < (b - a) / (n + 1) := by

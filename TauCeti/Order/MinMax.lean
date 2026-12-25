@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Order.MinMax
 import Mathlib.Tactic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorted pairs and relative orders of triples
 
-An unordered pair of distinct points `x`, `y` of a linear order is recorded as the sorted pair
-`(min x y, max x y)`. This file collects facts about sorted pairs, their images under a function
-and how two of them can overlap, and a comparison of the relative orders of two triples of distinct
-points.
+An unordered pair of distinct points $`x`, $`y` of a linear order is recorded as the sorted pair
+$`(\min(x, y), \max(x, y))`. This file collects facts about sorted pairs, their images under a
+function and how two of them can overlap, and a comparison of the relative orders of two triples of
+distinct points.
 
 ## Main results
 
-* `Function.Involutive.min_eq_min_iff`: two points of an involution have the same least
+* {forward}`Function.Involutive.min_eq_min_iff`: two points of an involution have the same least
   representative exactly when they lie in the same orbit.
-* `TauCeti.min_max_comm`: the sorted pair of `x` and `y` does not depend on their order.
-* `TauCeti.min_apply_min_max`, `TauCeti.max_apply_min_max`: applying a function to the sorted
-  pair of `a` and `b` and sorting again gives the sorted pair of `f a` and `f b`.
-* `TauCeti.min_max_share_coord`: two sorted pairs with a common point share a coordinate.
-* `TauCeti.exists_min_max_of_share_coord`: two distinct increasing pairs sharing a coordinate are
-  the sorted pairs `(min s u, max s u)` and `(min s w, max s w)` of three distinct points.
-* `TauCeti.xor_of_lt_iff`: given triples `s, u, w` and `S, U, W` of distinct points in two linear
-  orders with `s < u ↔ U < S` and `s < w ↔ W < U`, exactly one of two further pairs of order
-  conditions holds.
+* {forward}`TauCeti.min_max_comm`: the sorted pair of $`x` and $`y` does not depend on their order.
+* {forward}`TauCeti.min_apply_min_max`, {forward}`TauCeti.max_apply_min_max`: applying a function to
+  the sorted pair of $`a` and $`b` and sorting again gives the sorted pair of $`f(a)` and $`f(b)`.
+* {forward}`TauCeti.min_max_share_coord`: two sorted pairs with a common point share a coordinate.
+* {forward}`TauCeti.exists_min_max_of_share_coord`: two distinct increasing pairs sharing a
+  coordinate are the sorted pairs $`(\min(s, u), \max(s, u))` and $`(\min(s, w), \max(s, w))` of
+  three distinct points.
+* {forward}`TauCeti.xor_of_lt_iff`: given triples $`s, u, w` and $`S, U, W` of distinct points in
+  two linear orders with $`s < u \leftrightarrow U < S` and $`s < w \leftrightarrow W < U`, exactly
+  one of two further pairs of order conditions holds.
 -/
 
 public section
 
-/-- Two points of an involution `f` have the same least orbit representative exactly when
-they are equal or one is the image of the other under `f`. -/
+/-- Two points of an involution {lean}`f` have the same least orbit representative exactly when
+they are equal or one is the image of the other under {lean}`f`. -/
 theorem Function.Involutive.min_eq_min_iff {α : Type*} [LinearOrder α] {f : α → α}
     (hf : Function.Involutive f) {i j : α} :
     min i (f i) = min j (f j) ↔ i = j ∨ f i = j := by
@@ -54,35 +58,36 @@ namespace TauCeti
 
 variable {α β : Type*} [LinearOrder α] [LinearOrder β]
 
-/-- The sorted pair of `x` and `y` does not depend on their order. -/
+/-- The sorted pair of {lean}`x` and {lean}`y` does not depend on their order. -/
 theorem min_max_comm (x y : α) : (min x y, max x y) = (min y x, max y x) := by
   rw [min_comm, max_comm]
 
-/-- The smaller of the values of `f` at the smaller and the larger of `a` and `b` is the smaller of
-`f a` and `f b`. -/
+/-- The smaller of the values of {lean}`f` at the smaller and the larger of {lean}`a` and {lean}`b`
+is the smaller of {lean}`f a` and {lean}`f b`. -/
 theorem min_apply_min_max (f : α → β) (a b : α) :
     min (f (min a b)) (f (max a b)) = min (f a) (f b) := by
   rcases le_total a b with h | h
   · rw [min_eq_left h, max_eq_right h]
   · rw [min_eq_right h, max_eq_left h, min_comm]
 
-/-- The larger of the values of `f` at the smaller and the larger of `a` and `b` is the larger of
-`f a` and `f b`. -/
+/-- The larger of the values of {lean}`f` at the smaller and the larger of {lean}`a` and {lean}`b`
+is the larger of {lean}`f a` and {lean}`f b`. -/
 theorem max_apply_min_max (f : α → β) (a b : α) :
     max (f (min a b)) (f (max a b)) = max (f a) (f b) := by
   rcases le_total a b with h | h
   · rw [min_eq_left h, max_eq_right h]
   · rw [min_eq_right h, max_eq_left h, max_comm]
 
-/-- Two sorted pairs with the common point `z` share a coordinate: some coordinate of
-`(min y z, max y z)` is a coordinate of `(min x z, max x z)`. -/
+/-- Two sorted pairs with the common point {lean}`z` share a coordinate: some coordinate of
+{lean}`(min y z, max y z)` is a coordinate of {lean}`(min x z, max x z)`. -/
 theorem min_max_share_coord (x y z : α) :
     ¬(min y z ≠ min x z ∧ min y z ≠ max x z ∧ max y z ≠ min x z ∧ max y z ≠ max x z) := by
   rcases le_total x z with h₁ | h₁ <;> rcases le_total y z with h₂ | h₂ <;>
     simp [h₁, h₂]
 
-/-- Two distinct increasing pairs `p` and `q` sharing a coordinate share exactly one point: they are
-the sorted pairs `(min s u, max s u)` and `(min s w, max s w)` for distinct `s`, `u`, `w`. -/
+/-- Two distinct increasing pairs {lean}`p` and {lean}`q` sharing a coordinate share exactly one
+point: they are the sorted pairs $`(\min(s, u), \max(s, u))` and $`(\min(s, w), \max(s, w))` for
+distinct $`s`, $`u`, $`w`. -/
 theorem exists_min_max_of_share_coord {p q : α × α} (hp : p.1 < p.2) (hq : q.1 < q.2)
     (hpq : p ≠ q) (h : ¬(q.1 ≠ p.1 ∧ q.1 ≠ p.2 ∧ q.2 ≠ p.1 ∧ q.2 ≠ p.2)) :
     ∃ s u w : α, s ≠ u ∧ s ≠ w ∧ u ≠ w ∧ p = (min s u, max s u) ∧ q = (min s w, max s w) := by
@@ -105,12 +110,15 @@ theorem exists_min_max_of_share_coord {p q : α × α} (hp : p.1 < p.2) (hq : q.
   refine ⟨q₂, p₁, q₁, hp.ne', hq.ne', fun h ↦ hpq (by rw [h]), by rwa [min_comm, max_comm],
     by rwa [min_comm, max_comm]⟩
 
-/-- A comparison of the relative orders of two triples of distinct points `s, u, w` and `S, U, W`,
-in possibly different linear orders. If `s < u ↔ U < S` and `s < w ↔ W < U`, then exactly one of
-`(s < w ↔ W < S) ∧ (u < w ↔ S < U)` and `(u < w ↔ W < U) ∧ (s < u ↔ W < S)` holds.
+/-- A comparison of the relative orders of two triples of distinct points $`s, u, w` and $`S, U, W`,
+in possibly different linear orders. If $`s < u \leftrightarrow U < S` and
+$`s < w \leftrightarrow W < U`, then exactly one of
+$`(s < w \leftrightarrow W < S) \land (u < w \leftrightarrow S < U)` and
+$`(u < w \leftrightarrow W < U) \land (s < u \leftrightarrow W < S)` holds.
 
-When the strands of a strand diagram starting at `s`, `u`, `w` end at `S`, `U`, `W`, these are the
-crossing conditions for the three ways of resolving two of their crossings in succession. -/
+When the strands of a strand diagram starting at {lean}`s`, {lean}`u`, {lean}`w` end at {lean}`S`,
+{lean}`U`, {lean}`W`, these are the crossing conditions for the three ways of resolving two of their
+crossings in succession. -/
 theorem xor_of_lt_iff {s u w : α} {S U W : β}
     (hsu : s ≠ u) (hsw : s ≠ w) (huw : u ≠ w) (hSU : S ≠ U) (hSW : S ≠ W) (hUW : U ≠ W)
     (h₁ : s < u ↔ U < S) (h₂ : s < w ↔ W < U) :

@@ -8,19 +8,22 @@ module
 public import TauCeti.Probability.DeFinetti.Theorem
 public import TauCeti.Probability.Exchangeability.Family
 import Mathlib.Basic.Denumerable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Finetti's theorem for countable index types
 
 De Finetti's theorem is independent of the particular enumeration of a countably infinite index
-type. This file transports the sequence theorem along an equivalence with `ℕ`.
+type. This file transports the sequence theorem along an equivalence with $`\mathbb{N}`.
 
 ## Main results
 
-* `conditionallyIID_of_exchangeableFamily_of_equiv_nat` gives the transport along an
-  explicit equivalence `ι ≃ ℕ`.
-* `conditionallyIID_of_exchangeableFamily` chooses such an equivalence from `[Countable ι]`
-  and `[Infinite ι]`.
+* {forward (full := TauCeti.Probability.conditionallyIID_of_exchangeableFamily_of_equiv_nat)}`conditionallyIID_of_exchangeableFamily_of_equiv_nat`
+  gives the transport along an explicit equivalence $`\iota \simeq \mathbb{N}`.
+* {forward (full := TauCeti.Probability.conditionallyIID_of_exchangeableFamily)}`conditionallyIID_of_exchangeableFamily`
+  chooses such an equivalence from {forward_lean}`[Countable ι]` and {forward_lean}`[Infinite ι]`.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace Probability
 
 variable {Ω α ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **De Finetti's theorem transported along an explicit enumeration.** Under a finite measure,
-an exchangeable family with measurable coordinates whose index type is equivalent to `ℕ` is
+/-- *De Finetti's theorem transported along an explicit enumeration.* Under a finite measure, an
+exchangeable family with measurable coordinates whose index type is equivalent to $`\mathbb{N}` is
 conditionally i.i.d. -/
 theorem conditionallyIID_of_exchangeableFamily_of_equiv_nat
     [StandardBorelSpace α] {μ : Measure Ω} [IsFiniteMeasure μ]
@@ -54,7 +57,7 @@ theorem conditionallyIID_of_exchangeableFamily_of_equiv_nat
   simpa only [Y, Equiv.symm_apply_apply] using
     hν.comp_injective (f := e) e.injective
 
-/-- **De Finetti's theorem for countably infinite index types.** Under a finite measure, every
+/-- *De Finetti's theorem for countably infinite index types.* Under a finite measure, every
 exchangeable family with measurable coordinates indexed by a countably infinite type, with values
 in a standard Borel space, is conditionally i.i.d. -/
 theorem conditionallyIID_of_exchangeableFamily

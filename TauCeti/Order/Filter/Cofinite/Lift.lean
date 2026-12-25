@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Cofinite
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+
 /-!
 # Lifting cofinite bounds along a map
 
@@ -16,18 +18,20 @@ satisfying every member of a countable decreasing family of bounds eventually. T
 depend on the family index. This supplies a common diagonal choice for lifting convergent
 families and coefficients of weighted restricted series.
 
-`TauCeti.exists_lift_tendsto_cofinite_nhds` is the case of bounds constant in the family index,
-taken from an antitone neighbourhood basis.
+{name (scope := "TauCeti.Topology.LiftTendstoCofinite")}`TauCeti.exists_lift_tendsto_cofinite_nhds`
+is the case of bounds constant in the family index, taken from an antitone neighbourhood basis.
 
 ## Implementation notes
 
-Choose an injection `r : ι → ℕ`, which tends to infinity along the cofinite filter. For each
-`α`, choose a lift in the bound indexed by
-`Nat.findGreatest (fun m ↦ g α ∈ φ '' V m α) (r α)` whenever that image contains `g α`,
-and otherwise use an arbitrary preimage. The cap `r α` makes the search finite even when the
-admissible indices are unbounded; `findGreatest` also handles the empty case. For each fixed
-`j`, eventually `j ≤ r α` and `g α ∈ φ '' V j α`, so the chosen index is at least `j`.
-Antitonicity then puts the chosen lift in `V j α`.
+Choose an injection $`r : \iota \to \mathbb{N}`, which tends to infinity along the cofinite filter.
+For each $`\alpha`, choose a lift in the bound indexed by
+$`\operatorname{Nat.findGreatest}(m \mapsto g \alpha \in \varphi '' V m \alpha,\ r \alpha)`
+whenever that image contains $`g \alpha`, and
+otherwise use an arbitrary preimage. The cap $`r \alpha` makes the search finite even when the
+admissible indices are unbounded; {name (full := Nat.findGreatest)}`findGreatest` also handles the
+empty case. For each fixed $`j`, eventually $`j \le r \alpha` and
+$`g \alpha \in \varphi '' V j \alpha`, so the chosen index is at least $`j`. Antitonicity then puts
+the chosen lift in $`V j \alpha`.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace TauCeti
 
 variable {ι M N : Type*} [Countable ι]
 
-/-- A countable family with values in the range of `φ` lifts along `φ` while eventually
+/-- A countable family with values in the range of {lean}`φ` lifts along {lean}`φ` while eventually
 satisfying every decreasing bound, if its images eventually lie in the images of those bounds.
 Bounds may vary with the family index. -/
 theorem exists_lift_eventually_mem_cofinite (φ : M → N) (V : ℕ → ι → Set M)

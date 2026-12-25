@@ -10,6 +10,8 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments and transforms of labelled categorical laws
 
@@ -22,14 +24,14 @@ singletons. In particular, all natural moments exist and the exponential-integra
 is the whole real line. The variance is the weighted second moment minus the squared weighted
 mean, and the cumulant-generating function is the logarithm of the weighted exponential sum.
 
-The integration formulas use `Convexity.StdSimplex.integral_map_categoricalMeasure`, which also
-applies to labels in other measurable spaces and to Banach-valued observables. Native categorical
-random variables inherit the corresponding expectation, variance, and transform formulas through
-`HasLaw`.
+The integration formulas use {name}`Convexity.StdSimplex.integral_map_categoricalMeasure`, which
+also applies to labels in other measurable spaces and to Banach-valued observables. Native
+categorical random variables inherit the corresponding expectation, variance, and transform formulas
+through {name}`ProbabilityTheory.HasLaw`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -45,7 +47,7 @@ namespace Convexity.StdSimplex
 variable {I : Type*} [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I]
 
 /-- Every natural raw moment of a real-labelled categorical law is its finite weighted power
-sum. Integrability is supplied by `Convexity.StdSimplex.integrable_map_categoricalMeasure`. -/
+sum. Integrability is supplied by {name}`Convexity.StdSimplex.integrable_map_categoricalMeasure`. -/
 theorem integral_pow_id_map_categoricalMeasure (p : StdSimplex ℝ≥0 I) (label : I → ℝ)
     (n : ℕ) :
     ∫ x : ℝ, x ^ n ∂(categoricalMeasure p).map label =
@@ -105,8 +107,8 @@ namespace ProbabilityTheory.HasLaw
 variable {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] [MeasurableSpace I]
   [MeasurableSingletonClass I] {P : Measure Ω} {X : Ω → I} {p : Convexity.StdSimplex ℝ≥0 I}
 
-/-- An observable of a categorical random variable has expectation equal to its weighted
-category sum. Its integrability follows from `HasLaw.integrable_comp` and `Integrable.of_finite`.
+/-- An observable of a categorical random variable has expectation equal to its weighted category
+sum. Its integrability follows from {name}`HasLaw.integrable_comp` and {name}`Integrable.of_finite`.
 Taking the observable to be a power of a real label gives every natural raw moment. -/
 theorem integral_comp_categoricalMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (hX : HasLaw X (categoricalMeasure p) P) (f : I → E) :

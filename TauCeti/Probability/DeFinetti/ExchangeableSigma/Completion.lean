@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.DeFinetti.ExchangeableSigma.Basic
 
+set_option doc.verso true
+
 /-!
 # Null augmentation of the exchangeable σ-algebra
 
@@ -14,21 +16,22 @@ Under a finite contractable law on standard Borel paths, the exchangeable, tail 
 shift-invariant σ-algebras have the same events modulo ambient null sets. This file states that
 relationship as equality of σ-algebras augmented by those null sets.
 
-We use Mathlib's `eventuallyMeasurableSpace m (ae ρ)`: its events agree `ρ`-almost everywhere with
-events of `m`. Thus all three σ-algebras are augmented by the same ambient null sets. This is
-different from separately completing the trimmed measures, which can have fewer null sets.
-The unaugmented σ-algebras need not be equal.
+We use Mathlib's $`\operatorname{eventuallyMeasurableSpace}(m, ae(\rho))`: its events agree
+$`\rho`-almost everywhere with events of $`m`. Thus all three σ-algebras are augmented by the same
+ambient null sets. This is different from separately completing the trimmed measures, which can have
+fewer null sets. The unaugmented σ-algebras need not be equal.
 
 The equalities let a caller transport measurable sets and functions between the three augmented
 σ-algebras by rewriting, without choosing a new event representative for each use.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1,
   for the almost-sure agreement of the exchangeable, tail and invariant σ-fields.
 
-The event representatives are supplied by `ExchangeableSigma.Basic`; the augmentation is
-Mathlib's `eventuallyMeasurableSpace`. No formalization is copied or vendored here.
+The event representatives are supplied by
+{module}`TauCeti.Probability.DeFinetti.ExchangeableSigma.Basic`; the augmentation is Mathlib's
+{name}`eventuallyMeasurableSpace`. No formalization is copied or vendored here.
 -/
 
 public section
@@ -43,7 +46,7 @@ variable {α : Type*} [MeasurableSpace α] [StandardBorelSpace α]
   {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ]
 
 /-- The exchangeable and shift-invariant σ-algebras become equal after adjoining all ambient
-`ρ`-null sets, under a finite contractable path law. -/
+{lean}`ρ`-null sets, under a finite contractable path law. -/
 theorem ContractableLaw.eventuallyMeasurableSpace_exchangeableSigma_eq_invariants
     (hρ : ContractableLaw ρ) :
     eventuallyMeasurableSpace (exchangeableSigma α) (ae ρ) =
@@ -56,7 +59,7 @@ theorem ContractableLaw.eventuallyMeasurableSpace_exchangeableSigma_eq_invariant
     exact ⟨t, pathTail_le_exchangeableSigma t (invariants_shift_le_pathTail t ht), hst⟩
 
 /-- The path tail and shift-invariant σ-algebras become equal after adjoining all ambient
-`ρ`-null sets, under a finite contractable path law. -/
+{lean}`ρ`-null sets, under a finite contractable path law. -/
 theorem ContractableLaw.eventuallyMeasurableSpace_pathTail_eq_invariants
     (hρ : ContractableLaw ρ) :
     eventuallyMeasurableSpace (pathTail α) (ae ρ) =

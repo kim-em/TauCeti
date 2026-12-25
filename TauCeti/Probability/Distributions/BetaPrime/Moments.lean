@@ -9,23 +9,27 @@ public import TauCeti.Probability.Distributions.BetaPrime.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.FisherSnedecor.Moments
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the beta-prime distribution
 
-The beta-prime law with positive shapes `a, b` has real-power moment
-`beta (a + q) (b - q) / beta a b` exactly for `-a < q < b`. The two bounds describe
-the singularity at zero and the polynomial tail, respectively. This file proves the sharp
-criterion, its natural-power specializations, the mean and variance, and the exact
-exponential-integrability domain `Iic 0`.
+The beta-prime law with positive shapes $`a, b` has real-power moment
+$`\operatorname{beta}(a + q, b - q) / \operatorname{beta}(a, b)` exactly for $`-a < q < b`. The two
+bounds describe the singularity at zero and the polynomial tail, respectively. This file proves the
+sharp criterion, its natural-power specializations, the mean and variance, and the exact
+exponential-integrability domain {lean}`Set.Iic (0 : ℝ)`.
 
-The beta-prime law is the odds-map image of `betaMeasure a b`, and equals the law of
-`(a / b) * Y` for `Y` with law `fisherSnedecorMeasure (2 * a) (2 * b)`. These
+The beta-prime law is the odds-map image of $`\operatorname{betaMeasure}(a, b)`, and equals the law
+of $`(a / b) \cdot Y` for $`Y` with law
+{forward_lean (ns := TauCeti.Probability)}`fisherSnedecorMeasure (2 * a) (2 * b)`. These
 integrability criteria identify which powers and exponentials have finite expectation.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 25.
 -/
 
@@ -99,7 +103,7 @@ theorem integrable_sq_betaPrimeMeasure_iff (ha : 0 < a) (hb : 0 < b) :
     Integrable (fun x : ℝ ↦ x ^ 2) (betaPrimeMeasure a b) ↔ 2 < b := by
   simpa only [Nat.cast_ofNat] using integrable_pow_betaPrimeMeasure_iff ha hb 2
 
-/-- The mean of a beta-prime law is `a / (b - 1)` when it is integrable. -/
+/-- The mean of a beta-prime law is $`a / (b - 1)` when it is integrable. -/
 @[simp]
 theorem integral_id_betaPrimeMeasure (ha : 0 < a) (hb : 1 < b) :
     ∫ x, x ∂betaPrimeMeasure a b = a / (b - 1) := by

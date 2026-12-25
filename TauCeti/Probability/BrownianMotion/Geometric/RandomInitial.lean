@@ -8,14 +8,17 @@ module
 public import TauCeti.Probability.BrownianMotion.Geometric.Basic
 public import TauCeti.Probability.Martingale.Local.InitialMultiplier
 import Mathlib.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric Brownian motion with a random initial value
 
-For an initial variable `ξ` known at time zero, the explicit process
-`S_t = ξ exp ((μ - σ² / 2)t + σ W_t)` has absolute moments
+For an initial variable $`\xi` known at time zero, the explicit process
+$`S_t = \xi \exp ((\mu - \sigma^2 / 2)t + \sigma W_t)` has absolute moments
 
-`E[|S_t|^q] = E[|ξ|^q] exp ((q μ + q(q-1)σ²/2)t)`.
+$`E[|S_t|^q] = E[|\xi|^q] \exp ((q \mu + q(q-1)\sigma^2/2)t)`.
 
 Integrability requires only finiteness of the initial moment being estimated.
 Independence from the initial sigma algebra, not a higher initial moment and
@@ -24,16 +27,16 @@ identity needs no moment hypothesis: nonintegrable functions have Bochner integr
 zero. Signed and zero initial values and zero volatility are allowed, as are real
 orders, with Mathlib's convention for real powers at zero.
 
-The exponentially normalized absolute powers are true martingales. Consequently
-the same growth factor gives conditional absolute moments between any two dates.
-Without any initial moment assumption, the discounted process is a native local
-martingale (`locally_martingale_discounted_geometricBrownianMotion_random_initial`).
-These statements concern the explicit exponential process; they do not assert
-that it solves a stochastic differential equation.
+The exponentially normalized absolute powers are true martingales. Consequently the same growth
+factor gives conditional absolute moments between any two dates. Without any initial moment
+assumption, the discounted process is a native local martingale
+({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.locally_martingale_discounted_geometricBrownianMotion_random_initial)}`locally_martingale_discounted_geometricBrownianMotion_random_initial`).
+These statements concern the explicit exponential process; they do not assert that it solves a
+stochastic differential equation.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer,
   1991, §5.6.
 -/
 
@@ -119,7 +122,7 @@ theorem integral_abs_rpow_geometricBrownianMotion_random_initial
       (hW.integrable_exponentialMartingale (q * σ) t).aestronglyMeasurable,
     hW.integral_exponentialMartingale, mul_one]
 
-/-- Finite `Lᵖ` initial data give finite `Lᵖ` values of the explicit GBM at every
+/-- Finite $`L^p` initial data give finite $`L^p` values of the explicit GBM at every
 date, including exponents below one. -/
 theorem memLp_geometricBrownianMotion_random_initial
     (hW : IsFilteredPreBrownianReal ℱ W P) (hξ : Measurable[ℱ 0] ξ)

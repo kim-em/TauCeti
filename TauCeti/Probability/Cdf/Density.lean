@@ -10,6 +10,9 @@ public import TauCeti.Probability.Cdf
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative distribution functions of laws with densities
@@ -21,16 +24,16 @@ continuity point of the density.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_sub_cdf_eq_integral_of_eq_withDensity` identifies cdf increments with
-  density integrals;
-* `TauCeti.Probability.strictMono_cdf_of_eq_withDensity` proves strict increase for an
+* {forward}`TauCeti.Probability.cdf_sub_cdf_eq_integral_of_eq_withDensity` identifies cdf increments
+  with density integrals;
+* {forward}`TauCeti.Probability.strictMono_cdf_of_eq_withDensity` proves strict increase for an
   everywhere positive density;
-* `TauCeti.Probability.absolutelyContinuousOnInterval_cdf_of_eq_withDensity` proves absolute
-  continuity of the cdf;
-* `TauCeti.Probability.ae_hasDerivAt_cdf_of_eq_withDensity` identifies its derivative almost
-  everywhere;
-* `TauCeti.Probability.hasDerivAt_cdf_of_eq_withDensity` identifies its derivative where the
-  density is continuous.
+* {forward}`TauCeti.Probability.absolutelyContinuousOnInterval_cdf_of_eq_withDensity` proves
+  absolute continuity of the cdf;
+* {forward}`TauCeti.Probability.ae_hasDerivAt_cdf_of_eq_withDensity` identifies its derivative
+  almost everywhere;
+* {forward}`TauCeti.Probability.hasDerivAt_cdf_of_eq_withDensity` identifies its derivative where
+  the density is continuous.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace TauCeti.Probability
 
 variable {μ : Measure ℝ} {f : ℝ → ℝ} [IsProbabilityMeasure μ]
 
-/-- **The cdf increment of a law with a density.** For a law with nonnegative density `f`, the
-increment of the cdf over `a..b` is the integral of the density over `a..b`. -/
+/-- *The cdf increment of a law with a density.* For a law with nonnegative density {lean}`f`, the
+increment of the cdf over $`a..b` is the integral of the density over $`a..b`. -/
 theorem cdf_sub_cdf_eq_integral_of_eq_withDensity
     (hμ : μ = volume.withDensity fun t => ENNReal.ofReal (f t)) (hfm : AEMeasurable f)
     (hnn : 0 ≤ᵐ[volume] f) (a b : ℝ) :
@@ -88,8 +91,8 @@ theorem absolutelyContinuousOnInterval_cdf_of_eq_withDensity
   exact hc.add ((MeasureTheory.integrable_of_eq_withDensity hμ hfm hnn).intervalIntegrable
     |>.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc)
 
-/-- **Lebesgue differentiation of the cdf.** The cdf of a law with a nonnegative density `f` has
-derivative `f t` at almost every point `t`. -/
+/-- *Lebesgue differentiation of the cdf.* The cdf of a law with a nonnegative density {lean}`f` has
+derivative $`f(t)` at almost every point $`t`. -/
 theorem ae_hasDerivAt_cdf_of_eq_withDensity
     (hμ : μ = volume.withDensity fun t => ENNReal.ofReal (f t)) (hfm : AEMeasurable f)
     (hnn : 0 ≤ᵐ[volume] f) :
@@ -99,8 +102,8 @@ theorem ae_hasDerivAt_cdf_of_eq_withDensity
   rw [cdf_eq_add_integral_of_eq_withDensity hμ hfm hnn 0]
   exact (ht 0).const_add _
 
-/-- The cdf of a law with a nonnegative density `f` has derivative `f t` at every point `t` where
-the density is continuous. -/
+/-- The cdf of a law with a nonnegative density {lean}`f` has derivative {lean}`f t` at every point
+{lean}`t` where the density is continuous. -/
 theorem hasDerivAt_cdf_of_eq_withDensity
     (hμ : μ = volume.withDensity fun t => ENNReal.ofReal (f t)) (hfm : AEMeasurable f)
     (hnn : 0 ≤ᵐ[volume] f) {t : ℝ} (hft : ContinuousAt f t) :

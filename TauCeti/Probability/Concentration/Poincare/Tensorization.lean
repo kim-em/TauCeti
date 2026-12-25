@@ -14,41 +14,46 @@ import TauCeti.MeasureTheory.Integral.WithLp
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Probability.Concentration.EfronStein
 import TauCeti.MeasureTheory.Integral.Entropy.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré and log-Sobolev tensorization on finite Hilbert products
 
-A finite product of probability measures satisfying Poincaré inequalities with a common
-nonnegative constant satisfies the same inequality on the Hilbert product `PiLp 2 E`.
-For different factor constants, their finite maximum is valid. The product law is transported
-from `Measure.pi` to `PiLp 2 E`; its derivative energy uses the squared Hilbert norm, with no
-factor one half. The statements include the empty product, whose maximum constant is zero.
-Conversely, every marginal of the product inherits the inequality of the product.
+A finite product of probability measures satisfying Poincaré inequalities with a common nonnegative
+constant satisfies the same inequality on the Hilbert product {forward_lean}`PiLp 2 E`. For
+different factor constants, their finite maximum is valid. The product law is transported from
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` to {forward_lean}`PiLp 2 E`; its derivative
+energy uses the squared Hilbert norm, with no factor one half. The statements include the empty
+product, whose maximum constant is zero. Conversely, every marginal of the product inherits the
+inequality of the product.
 
 The same three statements hold for the logarithmic Sobolev inequality
-`MeasureTheory.Measure.LogSobolevInequality`. There the Efron–Stein inequality is replaced by
-the subadditivity of entropy on finite products (`TauCeti.entropy_pi_le`): the entropy of `f²`
-under the product is at most the sum of the mean entropies of its one-coordinate sections, and
-each section satisfies the factor inequality with the matching coordinate of the gradient.
+{name}`MeasureTheory.Measure.LogSobolevInequality`. There the Efron–Stein inequality is replaced by
+the subadditivity of entropy on finite products ({name}`TauCeti.entropy_pi_le`): the entropy of
+$`f^2` under the product is at most the sum of the mean entropies of its one-coordinate sections,
+and each section satisfies the factor inequality with the matching coordinate of the gradient.
 
 ## Main results
 
-* `MeasureTheory.Measure.PoincareInequality.piLp` and
-  `MeasureTheory.Measure.LogSobolevInequality.piLp`: tensorization with a common constant.
-* `MeasureTheory.Measure.PoincareInequality.piLp_sup` and
-  `MeasureTheory.Measure.LogSobolevInequality.piLp_sup`: tensorization with the maximum of the
-  factor constants.
-* `MeasureTheory.Measure.PoincareInequality.of_piLp` and
-  `MeasureTheory.Measure.LogSobolevInequality.of_piLp`: the marginals inherit the inequality.
+* {forward}`MeasureTheory.Measure.PoincareInequality.piLp` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.piLp`: tensorization with a common constant.
+* {forward}`MeasureTheory.Measure.PoincareInequality.piLp_sup` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.piLp_sup`: tensorization with the maximum of
+  the factor constants.
+* {forward}`MeasureTheory.Measure.PoincareInequality.of_piLp` and
+  {forward}`MeasureTheory.Measure.LogSobolevInequality.of_piLp`: the marginals inherit the
+  inequality.
 
-The finite-product statement and Hilbert-space normalization are adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/FiniteProduct/Tensorization.lean).
+The finite-product statement and Hilbert-space normalization are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Poincare/FiniteProduct/Tensorization.lean).
 The fixed-constant tensorization principle is Proposition 4.3.1 in Bakry, Gentil and Ledoux,
-*Analysis and Geometry of Markov Diffusion Operators* (2014). Here it is proved directly for
-smooth L² tests of finite derivative energy using the Efron–Stein inequality; no identification
-with a Markov-generator domain or an optimal spectral-gap constant is asserted. For the
-tensorization of logarithmic Sobolev inequalities see §2.3 of Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010).
+_Analysis and Geometry of Markov Diffusion Operators_ (2014). Here it is proved directly for smooth
+L² tests of finite derivative energy using the Efron–Stein inequality; no identification with a
+Markov-generator domain or an optimal spectral-gap constant is asserted. For the tensorization of
+logarithmic Sobolev inequalities see §2.3 of Anderson, Guionnet and Zeitouni, _An Introduction to
+Random Matrices_ (2010).
 -/
 
 public section
@@ -67,7 +72,7 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*}
   [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
   [∀ i, MeasurableSpace (E i)]
 
-/-- Every marginal of a finite `PiLp 2` product inherits its Poincaré inequality. -/
+/-- Every marginal of a finite {lean}`PiLp 2` product inherits its Poincaré inequality. -/
 theorem PoincareInequality.of_piLp {μ : ∀ i, Measure (E i)}
     [∀ i, IsProbabilityMeasure (μ i)] {C : ℝ}
     (h : PoincareInequality ((Measure.pi μ).map (WithLp.toLp 2)) C) (i : ι) :
@@ -82,7 +87,8 @@ theorem PoincareInequality.of_piLp {μ : ∀ i, Measure (E i)}
   rwa [hm.variance_fun_comp hfL.aemeasurable,
     PiLp.integral_norm_fderiv_comp_proj_sq μ i hdf.aestronglyMeasurable] at hv
 
-/-- Every marginal of a finite `PiLp 2` product inherits its logarithmic Sobolev inequality. -/
+/-- Every marginal of a finite {lean}`PiLp 2` product inherits its logarithmic Sobolev inequality.
+-/
 theorem LogSobolevInequality.of_piLp {μ : ∀ i, Measure (E i)}
     [∀ i, IsProbabilityMeasure (μ i)] {C : ℝ}
     (h : LogSobolevInequality ((Measure.pi μ).map (WithLp.toLp 2)) C) (i : ι) :
@@ -105,8 +111,8 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*}
   [∀ i, CompleteSpace (E i)] [∀ i, MeasurableSpace (E i)]
   [∀ i, BorelSpace (E i)] [∀ i, SecondCountableTopology (E i)]
 
-/-- The energy decomposition `PiLp.sum_lintegral_eNorm_gradient_apply_sq` under the product
-law, with the coordinate energies read on `Measure.pi μ` and the total energy as a Bochner
+/-- The energy decomposition {name}`PiLp.sum_lintegral_eNorm_gradient_apply_sq` under the product
+law, with the coordinate energies read on {lean}`Measure.pi μ` and the total energy as a Bochner
 integral. -/
 private theorem sum_lintegral_norm_gradient_toLp_apply_sq (μ : ∀ i, Measure (E i))
     {f : PiLp 2 E → ℝ}
@@ -121,10 +127,12 @@ private theorem sum_lintegral_norm_gradient_toLp_apply_sq (μ : ∀ i, Measure (
   exact Finset.sum_congr rfl fun i _ ↦ (lintegral_map (f := fun z ↦ ‖gradient f z i‖ₑ ^ 2)
     (by fun_prop) (WithLp.measurable_toLp 2 _)).symm
 
-/-- Let `Φ x` be a quantity attached to the section `y ↦ f (toLp (update x i y))` of a smooth `f`
-on `PiLp 2 E` of finite derivative energy. If almost every section, being smooth and of finite
-derivative energy, satisfies `Φ x ≤ c ∫ ‖D section‖²`, then the mean of `Φ` under the product is
-at most `c` times the energy of the `i`-th coordinate of the gradient of `f`. -/
+/-- Let $`\Phi x` be a quantity attached to the section
+$`y \mapsto f(\operatorname{toLp}(\operatorname{update}(x, i, y)))` of a smooth {lean}`f` on
+{lean}`PiLp 2 E` of finite derivative energy. If almost every section, being smooth and of finite
+derivative energy, satisfies $`\Phi x \le c \int \|D\,\operatorname{section}\|^2`, then the mean of
+{lean}`Φ` under the product is at most {lean}`c` times the energy of the {lean}`i`-th coordinate of
+the gradient of {lean}`f`. -/
 private theorem lintegral_le_of_le_energy_update [DecidableEq ι] (μ : ∀ i, Measure (E i))
     [∀ i, IsProbabilityMeasure (μ i)] (i : ι) {f : PiLp 2 E → ℝ} (hf : ContDiff ℝ ∞ f)
     (hD : MemLp (fun x ↦ ‖fderiv ℝ f x‖) 2 ((Measure.pi μ).map (WithLp.toLp 2)))
@@ -162,8 +170,9 @@ private theorem lintegral_le_of_le_energy_update [DecidableEq ι] (μ : ∀ i, M
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
         TauCeti.lintegral_pi_update μ (hGm.ennreal_ofReal.pow_const 2) i]
 
-/-- The mean variance of the one-coordinate sections of a smooth `f` on `PiLp 2 E` of finite
-derivative energy is bounded by the Poincaré inequality of the factor applied to each section. -/
+/-- The mean variance of the one-coordinate sections of a smooth {lean}`f` on {lean}`PiLp 2 E` of
+finite derivative energy is bounded by the Poincaré inequality of the factor applied to each
+section. -/
 private theorem lintegral_evariance_update_le [DecidableEq ι] (μ : ∀ i, Measure (E i))
     [∀ i, IsProbabilityMeasure (μ i)] {C : ℝ≥0} (i : ι) (hμ : (μ i).PoincareInequality C)
     {f : PiLp 2 E → ℝ} (hf : ContDiff ℝ ∞ f)
@@ -209,9 +218,9 @@ theorem PoincareInequality.piLp_sup (μ : ∀ i, Measure (E i))
   intro i
   exact (hμ i).mono (by exact_mod_cast Finset.le_sup (f := C) (Finset.mem_univ i))
 
-/-- The mean entropy of the one-coordinate sections of `f²`, for a smooth `f` on `PiLp 2 E` of
-finite derivative energy, is bounded by the log-Sobolev inequality of the factor applied to each
-section. -/
+/-- The mean entropy of the one-coordinate sections of $`f^2`, for a smooth {lean}`f` on
+{lean}`PiLp 2 E` of finite derivative energy, is bounded by the log-Sobolev inequality of the factor
+applied to each section. -/
 private theorem lintegral_entropyAlong_sq_le [DecidableEq ι] (μ : ∀ i, Measure (E i))
     [∀ i, IsProbabilityMeasure (μ i)] {C : ℝ≥0} (i : ι) (hμ : (μ i).LogSobolevInequality C)
     {f : PiLp 2 E → ℝ} (hf : ContDiff ℝ ∞ f)
@@ -231,7 +240,7 @@ private theorem lintegral_entropyAlong_sq_le [DecidableEq ι] (μ : ∀ i, Measu
   exact ENNReal.ofReal_le_ofReal (hμ.apply _ hs hsecD (memLp_one_iff_integrable.1 hx2)
     (memLp_one_iff_integrable.1 hxlog))
 
-/-- **Tensorization of the logarithmic Sobolev inequality.** A finite Hilbert product of
+/-- *Tensorization of the logarithmic Sobolev inequality.* A finite Hilbert product of
 probability measures with a common nonnegative log-Sobolev constant satisfies the same
 log-Sobolev inequality. -/
 theorem LogSobolevInequality.piLp (μ : ∀ i, Measure (E i)) [∀ i, IsProbabilityMeasure (μ i)]

@@ -13,17 +13,21 @@ import TauCeti.MeasureTheory.Order.Lattice
 import TauCeti.Probability.Ergodic.PointwiseErgodic
 import TauCeti.Probability.Process.PathLaw.Shift
 import TauCeti.Topology.Order.PartialSups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Billingsley–Ibragimov central limit theorem
 
-Let `X 0, X 1, …` be a sequence of martingale differences for a filtration `ℱ`: each `X j` is
-`ℱ (j + 1)`-measurable with `E[X j | ℱ j] = 0`. If the sequence is stationary and ergodic, in the
-sense that the one-sided shift of `ℕ → ℝ` is ergodic for its path law, and `X 0` is square
-integrable, then the normalized sums `n^{-1/2} (X 0 + ⋯ + X (n - 1))` converge in law to the
-centred Gaussian law `N(0, E[(X 0)²])`
-(`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_ergodic`). For `E[(X 0)²] = 0`
-the limit is the Dirac mass at `0`.
+Let $`X 0, X 1, \ldots` be a sequence of martingale differences for a filtration $`\mathcal{F}`:
+each $`X j` is $`\mathcal{F} (j + 1)`-measurable with $`E[X j | \mathcal{F} j] = 0`. If the sequence
+is stationary and ergodic, in the sense that the one-sided shift of $`\mathbb{N} \to \mathbb{R}` is
+ergodic for its path law, and $`X 0` is square integrable, then the normalized sums
+$`n^{-1/2} (X 0 + \cdots + X (n - 1))` converge in law to the centred Gaussian law
+$`N(0, E[(X 0)^2])`
+({forward}`TauCeti.MeasureTheory.tendstoInDistribution_inv_sqrt_mul_sum_of_ergodic`). For
+$`E[(X 0)^2] = 0` the limit is the Dirac mass at $`0`.
 
 No independence is assumed: the martingale difference property and ergodicity replace it, and
 the theorem extends the central limit theorem for independent identically distributed centred
@@ -33,25 +37,26 @@ filtration.
 ## Implementation notes
 
 The theorem is McLeish's central limit theorem
-(`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`) applied to the
-array `X j / √n`, `j < n`. Its hypotheses all follow from the behaviour of the averages
-`Vₙ = n⁻¹ ∑_{j < n} (X j)²`, the Birkhoff averages of `x ↦ (x 0)²` along the shift of path space.
+({name}`TauCeti.MeasureTheory.IsMartingaleDiffArray.tendstoInDistribution_sum_of_sum_sq`) applied to
+the array $`X j / \sqrt{n}`, $`j < n`. Its hypotheses all follow from the behaviour of the averages
+$`V_n = n^{-1} \sum_{j < n} (X j)^2`, the Birkhoff averages of $`x \mapsto (x 0)^2` along the shift
+of path space.
 
-* By Birkhoff's pointwise ergodic theorem, `Vₙ → E[(X 0)²]` almost everywhere, hence in
+* By Birkhoff's pointwise ergodic theorem, $`V_n \to E[(X 0)^2]` almost everywhere, hence in
   probability: these are the sums of squares of the array.
-* Stationarity makes the `X j` identically distributed, so `E Vₙ = E[(X 0)²]`. The square of the
-  row maximum `maxⱼ |X j| / √n` is at most `Vₙ`, which bounds the row maxima in `L²`.
-* On the almost sure event where `Vₙ` converges, `(X n)² / n → 0`, the term of a Cesàro convergent
-  sequence being sublinear, and then `maxⱼ (X j)² / n → 0` too. So the row maxima tend to `0`
-  almost everywhere, hence in probability.
+* Stationarity makes the $`X j` identically distributed, so $`E V_n = E[(X 0)^2]`. The square of the
+  row maximum $`\max_j |X j| / \sqrt{n}` is at most $`V_n`, which bounds the row maxima in $`L^2`.
+* On the almost sure event where $`V_n` converges, $`(X n)^2 / n \to 0`, the term of a Cesàro
+  convergent sequence being sublinear, and then $`\max_j (X j)^2 / n \to 0` too. So the row maxima
+  tend to $`0` almost everywhere, hence in probability.
 
 ## References
 
-* P. Billingsley, *The Lindeberg–Lévy theorem for martingales*, Proc. Amer. Math. Soc. 12
+* P. Billingsley, _The Lindeberg–Lévy theorem for martingales_, Proc. Amer. Math. Soc. 12
   (1961), 788–792.
-* I. A. Ibragimov, *A central limit theorem for a class of dependent random variables*, Theory
+* I. A. Ibragimov, _A central limit theorem for a class of dependent random variables_, Theory
   Probab. Appl. 8 (1963), 83–89.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 8.3.1, p. 402.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 8.3.1, p. 402.
 -/
 
 public section
@@ -67,8 +72,8 @@ variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
 /-! ### Row maxima of the normalized sequence -/
 
-/-- If `(x j) ^ 2 ≤ B` for every `j < n`, the maximum of `|x j| / √n` over `j < n` is at most
-`√(B / n)`. -/
+/-- If $`(x j)^2 \le B` for every $`j < n`, the maximum of $`|x j| / \sqrt{n}` over $`j < n` is at
+most $`\sqrt{B / n}`. -/
 private lemma sup_nnnorm_inv_sqrt_mul_le {x : ℕ → ℝ} {n : ℕ} {B : ℝ}
     (hB : ∀ j < n, x j ^ 2 ≤ B) :
     (((range n).sup fun j ↦ ‖(√n)⁻¹ * x j‖₊ : ℝ≥0) : ℝ) ≤ √(B / n) := by
@@ -81,8 +86,8 @@ private lemma sup_nnnorm_inv_sqrt_mul_le {x : ℕ → ℝ} {n : ℕ} {B : ℝ}
       exact div_le_div_of_nonneg_right (hB j (mem_range.1 hj)) (Nat.cast_nonneg n)
   exact (NNReal.coe_le_coe.2 hsup).trans_eq (Real.coe_toNNReal _ (Real.sqrt_nonneg _))
 
-/-- The square of the maximum of `|x j| / √n` over `j < n` is at most the average
-`n⁻¹ ∑_{j < n} (x j) ^ 2`. -/
+/-- The square of the maximum of $`|x j| / \sqrt{n}` over $`j < n` is at most the average
+$`n^{-1} \sum_{j < n} (x j)^2`. -/
 private lemma sq_sup_nnnorm_inv_sqrt_mul_le (x : ℕ → ℝ) (n : ℕ) :
     (((range n).sup fun j ↦ ‖(√n)⁻¹ * x j‖₊ : ℝ≥0) : ℝ) ^ 2 ≤
       (n : ℝ)⁻¹ * ∑ j ∈ range n, x j ^ 2 := by
@@ -91,9 +96,9 @@ private lemma sq_sup_nnnorm_inv_sqrt_mul_le (x : ℕ → ℝ) (n : ℕ) :
   rw [← inv_mul_eq_div] at h
   exact (pow_le_pow_left₀ (NNReal.coe_nonneg _) h 2).trans_eq (Real.sq_sqrt (by positivity))
 
-/-- If the averages `n⁻¹ ∑_{j < n} (x j) ^ 2` converge, the maximum of `|x j| / √n` over `j < n`
-tends to `0`: the terms of a Cesàro convergent sequence, and hence their running maxima, are
-`o(n)`. -/
+/-- If the averages $`n^{-1} \sum_{j < n} (x j)^2` converge, the maximum of $`|x j| / \sqrt{n}` over
+$`j < n` tends to $`0`: the terms of a Cesàro convergent sequence, and hence their running maxima,
+are $`o(n)`. -/
 private lemma tendsto_sup_nnnorm_inv_sqrt_mul {x : ℕ → ℝ} {c : ℝ}
     (hx : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * ∑ j ∈ range n, x j ^ 2) atTop (𝓝 c)) :
     Tendsto (fun n : ℕ ↦ (((range n).sup fun j ↦ ‖(√n)⁻¹ * x j‖₊ : ℝ≥0) : ℝ)) atTop (𝓝 0) := by
@@ -107,8 +112,8 @@ private lemma tendsto_sup_nnnorm_inv_sqrt_mul {x : ℕ → ℝ} {c : ℝ}
 
 /-! ### The averages of the squares -/
 
-/-- For a stationary ergodic sequence with `X 0` square integrable, the averages
-`n⁻¹ ∑_{j < n} (X j) ^ 2` converge almost everywhere to `E[(X 0) ^ 2]`, by Birkhoff's pointwise
+/-- For a stationary ergodic sequence with {lean}`X 0` square integrable, the averages
+$`n^{-1} \sum_{j < n} (X j)^2` converge almost everywhere to $`E[(X 0)^2]`, by Birkhoff's pointwise
 ergodic theorem on path space. -/
 private lemma ae_tendsto_inv_mul_sum_sq [IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ}
     (hmeas : ∀ j, Measurable (X j)) (hL2 : MemLp (X 0) 2 μ)
@@ -129,8 +134,8 @@ private lemma ae_tendsto_inv_mul_sum_sq [IsProbabilityMeasure μ] {X : ℕ → �
   simpa only [birkhoffAverage_shift_comp_eval (fun t : ℝ ↦ t ^ 2) 0, zero_add, smul_eq_mul,
     hlim] using h
 
-/-- For identically distributed `X j` with `X 0` square integrable, the row maxima of the array
-`X j / √n`, `j < n`, have second moments at most `E[(X 0) ^ 2]`. -/
+/-- For identically distributed $`X j` with {lean}`X 0` square integrable, the row maxima of the
+array $`X j / \sqrt{n}`, $`j < n`, have second moments at most $`E[(X 0)^2]`. -/
 private lemma lintegral_sq_sup_nnnorm_inv_sqrt_mul_le {X : ℕ → Ω → ℝ}
     (hid : ∀ j, IdentDistrib (X j) (X 0) μ μ) (hL2 : MemLp (X 0) 2 μ) (n : ℕ) :
     ∫⁻ ω, (((range n).sup fun j ↦ ‖(√n)⁻¹ * X j ω‖₊ : ℝ≥0) : ℝ≥0∞) ^ 2 ∂μ ≤
@@ -157,11 +162,12 @@ private lemma lintegral_sq_sup_nnnorm_inv_sqrt_mul_le {X : ℕ → Ω → ℝ}
 
 /-! ### The Billingsley–Ibragimov theorem -/
 
-/-- **The Billingsley–Ibragimov central limit theorem.** Let `X j` be `ℱ (j + 1)`-measurable with
-`E[X j | ℱ j] = 0` for every `j`, and `X 0` square integrable. If the one-sided shift of `ℕ → ℝ`
-is ergodic for the path law of `X` (so that `X` is stationary and ergodic), then
-`n^{-1/2} ∑_{j < n} X j` converges in law to any random variable `Z` with law `N(0, E[(X 0)²])`.
-For `E[(X 0)²] = 0` the limit law is the Dirac mass at `0`. -/
+/-- *The Billingsley–Ibragimov central limit theorem.* Let $`X j` be
+$`\mathcal{F} (j + 1)`-measurable with $`E[X j | \mathcal{F} j] = 0` for every $`j`, and {lean}`X 0`
+square integrable. If the one-sided shift of $`\mathbb{N} \to \mathbb{R}` is ergodic for the path
+law of {lean}`X` (so that {lean}`X` is stationary and ergodic), then $`n^{-1/2} \sum_{j < n} X j`
+converges in law to any random variable {lean}`Z` with law $`N(0, E[(X 0)^2])`. For
+$`E[(X 0)^2] = 0` the limit law is the Dirac mass at $`0`. -/
 theorem tendstoInDistribution_inv_sqrt_mul_sum_of_ergodic [IsProbabilityMeasure μ]
     {ℱ : Filtration ℕ m₀} {X : ℕ → Ω → ℝ}
     (hadapt : ∀ j, StronglyMeasurable[ℱ (j + 1)] (X j)) (hL2 : MemLp (X 0) 2 μ)
